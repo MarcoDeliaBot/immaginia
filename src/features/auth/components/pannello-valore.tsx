@@ -70,9 +70,12 @@ export const PannelloValore = () => {
         <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-primary-foreground/75">
           Immaginia
         </p>
-        <h1 className="mt-2 text-balance font-display text-[26px] font-semibold leading-[1.15] tracking-[-0.02em] text-primary-foreground sm:text-[30px] lg:text-[38px]">
+        {/* h2, non h1: l'H1 della pagina e' il titolo del modulo (es.
+            sign-up-card) — su /sign-up erano in due e l'audit SEO lo segnala.
+            Questo pannello e' un aside, lo stesso su tutte le pagine d'ingresso. */}
+        <h2 className="mt-2 text-balance font-display text-[26px] font-semibold leading-[1.15] tracking-[-0.02em] text-primary-foreground sm:text-[30px] lg:text-[38px]">
           {t("auth.valore.titolo")}
-        </h1>
+        </h2>
         <p className="mt-2.5 text-pretty text-[14px] leading-snug text-primary-foreground/80 lg:mt-3.5 lg:text-[16px]">
           {t("auth.valore.sottotitolo")}
         </p>

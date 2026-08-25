@@ -21,6 +21,11 @@ export const metadata: Metadata = {
     title: "Crea grafiche con il tuo assistente AI · Immaginia",
     description:
       "Una frase al tuo assistente, un progetto vero in Immaginia: elementi separati e modificabili, non un'immagine piatta.",
+    url: "/integrazioni",
+    type: "website",
+    // Next non eredita le immagini del layout radice quando la pagina dichiara
+    // il proprio openGraph: senza questa riga il link resta senza anteprima.
+    images: ["/og.jpg"],
   },
 };
 

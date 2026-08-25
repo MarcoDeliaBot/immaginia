@@ -21,6 +21,11 @@ export const metadata: Metadata = {
     title: "Create designs with your AI assistant · Immaginia",
     description:
       "One sentence to your assistant, a real project in Immaginia: separate, editable elements — not a flat image.",
+    url: "/integrations",
+    type: "website",
+    // Next does not inherit the root layout's images when the page declares
+    // its own openGraph: without this line the link has no preview.
+    images: ["/og.jpg"],
   },
 };
 
