@@ -132,6 +132,23 @@ export function validaTabella(t: TabellaV1): string[] {
 }
 
 /**
+ * La descrizione per il lettore di schermo: «Tabella 4x3. Intestazioni: Nome,
+ * Prezzo, Data». Si DERIVA dal modello, non si chiede all'utente: una tabella
+ * senza descrizione, per chi non la vede, è un rettangolo muto. Le intestazioni
+ * vuote non si annunciano — «, , » sarebbe rumore, non informazione.
+ */
+export function descriviTabella(t: TabellaV1): string {
+  const base = `Tabella ${t.righe.length}x${t.colonne.length}`;
+  const primaRigaIntestazione = t.righe[0]?.intestazione
+    ? t.celle[0] ?? []
+    : [];
+  const titoli = primaRigaIntestazione
+    .map((c) => c.testo.trim())
+    .filter((testo) => testo.length > 0);
+  return titoli.length > 0 ? `${base}. Intestazioni: ${titoli.join(", ")}` : base;
+}
+
+/**
  * Import da CSV/TSV: ogni riga del file diventa una riga della tabella,
  * ogni campo una cella. La prima riga è l'intestazione (convenzione standard).
  */
