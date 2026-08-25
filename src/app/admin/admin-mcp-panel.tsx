@@ -23,7 +23,7 @@
 // nome nuovo delle chiavi sta scritto in `en-mcp.ts`.
 // ─────────────────────────────────────────────────────────────────────────────
 
-import { useEffect, useState } from "react";
+import { useRef, useState } from "react";
 import { Copy, Loader2, Plus, Trash2 } from "lucide-react";
 import { toast } from "sonner";
 
@@ -67,10 +67,20 @@ export const AdminMcpPanel = () => {
     }
   };
 
-  useEffect(() => {
+  // Le chiavi si chiedono alla PRIMA APERTURA del blocco, non al mount: la
+  // scheda vive in un <details> chiuso per difetto, e caricare al mount
+  // significava una GET /api/mcp/tokens a OGNI apertura di /admin — anche per
+  // chi il blocco non lo tocca. Con una sessione che quell'endpoint rifiuta
+  // (la politica di accesso e' la voce 215, ancora aperta) la chiamata era un
+  // 401 con console.error, che la prova 44 conta giustamente come evento non
+  // spiegato. Il blocco chiuso non mostra nulla di quei dati: non c'e' niente
+  // da anticipare.
+  const caricato = useRef(false);
+  const allaPrimaApertura = () => {
+    if (caricato.current) return;
+    caricato.current = true;
     void load();
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []);
+  };
 
   const create = async () => {
     if (!name.trim() || creating) return;
@@ -135,6 +145,7 @@ export const AdminMcpPanel = () => {
       titolo={t("mcp.title")}
       conteggio={loading ? null : tokens.length}
       suffisso="attive"
+      onApri={allaPrimaApertura}
     >
       <div className="adm-pannello">
         <p className="mb-4 text-[14px] leading-relaxed text-adm-muted">

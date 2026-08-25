@@ -70,6 +70,15 @@ interface BloccoProps {
   testIdConteggio?: string;
   /** Identità della sezione: resta sul `<details>`, che si vede anche chiuso. */
   testId?: string;
+  /**
+   * Chiamata a ogni apertura del blocco. Serve a chi dentro ha dati da
+   * chiedere alla rete: un blocco raro e CHIUSO non deve costare una chiamata
+   * a ogni carico della pagina — e se quella chiamata puo' fallire (401 per
+   * chi non ha la sessione giusta), e' rumore in console che le prove
+   * contano come guasto. Chi la usa decide da se' se ricaricare o no alle
+   * aperture successive.
+   */
+  onApri?: () => void;
   children: React.ReactNode;
 }
 
@@ -82,10 +91,14 @@ export const AdminBlocco = ({
   tono = "neutro",
   testIdConteggio,
   testId,
+  onApri,
   children,
 }: BloccoProps) => (
   <details
     open={apertoDiDefault}
+    onToggle={(event) => {
+      if (event.currentTarget.open) onApri?.();
+    }}
     data-testid={testId ?? "admin-blocco"}
     data-blocco="1"
     className="group rounded-2xl border border-adm-bordo bg-adm-surface [&[open]]:pb-4"
