@@ -148,83 +148,159 @@
     "X13": {
       "en": "Destructive actions use a more readable colour",
       "it": "Le azioni distruttive usano un colore più leggibile"
+    },
+    "198": {
+      "en": "On the dark marketing pages, secondary and tertiary text are two distinct grays again — what matters reads first",
+      "it": "Sulle pagine scure, il testo secondario e quello di servizio tornano due grigi diversi: prima si legge quello che conta"
+    },
+    "202": {
+      "en": "The light overlays on dark surfaces now carry their own role, so restyling one area never changes another by accident",
+      "it": "I veli chiari sopra i fondi scuri hanno un ruolo loro: ritoccare un'area non cambia piu' l'altra per sbaglio"
+    },
+    "222": {
+      "en": "Text textures show reliably, and they stay after saving and reopening a project",
+      "it": "Le trame del testo si vedono sempre, e restano dopo il salvataggio e la riapertura del progetto"
+    },
+    "223": {
+      "en": "Photos dropped into a photo collage stay where you put them, instead of appearing and then vanishing",
+      "it": "Le foto del collage restano dove le metti, invece di comparire e poi sparire"
+    },
+    "224": {
+      "en": "Dragging a photo into a collage shows exactly which frame it will land in",
+      "it": "Trascinando una foto nel collage si vede esattamente in quale riquadro finira'"
+    },
+    "225": {
+      "en": "The Layers panel lets you select and move several layers together again",
+      "it": "Dal pannello Livelli si possono di nuovo scegliere piu' livelli insieme"
+    },
+    "227": {
+      "en": "New built-in templates land where the site actually reads them, so every page shows the whole catalog",
+      "it": "I modelli nuovi finiscono dove il sito li legge davvero: ogni pagina mostra il catalogo intero"
     }
   },
   "inCorso": [
     {
-      "voci": ["91", "71", "4", "160"],
+      "voci": [
+        "91",
+        "71",
+        "4",
+        "160"
+      ],
       "en": "Video Studio: a multi-track timeline, audio import, automatic reels and direct publishing to social networks",
       "it": "Studio Video: timeline a più tracce, importazione dell'audio, reel automatici e pubblicazione diretta sulle reti sociali"
     },
     {
-      "voci": ["61", "113"],
+      "voci": [
+        "61",
+        "113"
+      ],
       "en": "One clear entry point for AI in the editor, with explicit retouch brushes — add, remove, recolour",
       "it": "Un ingresso solo per l'AI dentro l'editor, con pennelli di ritocco espliciti — aggiungi, togli, ricolora"
     },
     {
-      "voci": ["148", "153"],
+      "voci": [
+        "148",
+        "153"
+      ],
       "en": "Magic Start and an AI canvas: from a blank page to a first proposal made of real, editable layers — you always confirm",
       "it": "Magic Start e una tela AI: dal foglio bianco a una prima proposta fatta di livelli veri e modificabili — confermi sempre tu"
     },
     {
-      "voci": ["156", "64"],
+      "voci": [
+        "156",
+        "64"
+      ],
       "en": "Full image translation, and OCR that recognises the original font as well as the words",
       "it": "La traduzione completa dell'immagine, e un OCR che riconosce anche il font originale, non solo le parole"
     },
     {
-      "voci": ["110"],
+      "voci": [
+        "110"
+      ],
       "en": "Verifiable quality for 3D renders, measured on a fixed collection of scenes",
       "it": "Qualità verificabile dei render 3D, misurata su una raccolta fissa di scene"
     },
     {
-      "voci": ["138", "139", "140"],
+      "voci": [
+        "138",
+        "139",
+        "140"
+      ],
       "en": "A unified creative library: mosaics, charts you can reopen and edit, animated icons with verified provenance",
       "it": "Una libreria creativa unificata: mosaici, grafici che si riaprono e si modificano, icone animate con provenienza verificata"
     },
     {
-      "voci": ["97", "127", "142"],
+      "voci": [
+        "97",
+        "127",
+        "142"
+      ],
       "en": "Growing template catalogues: curated collections, a richer Planner catalogue, and community templates with named contributors",
       "it": "Cataloghi di modelli che crescono: collezioni curate, un catalogo Planner più ricco e template della community con i loro autori"
     },
     {
-      "voci": ["149", "150"],
+      "voci": [
+        "149",
+        "150"
+      ],
       "en": "Reusable styles with a chain of attribution, and memory collections that are private by default",
       "it": "Stili riusabili con la catena di attribuzione, e raccolte di ricordi private per impostazione"
     },
     {
-      "voci": ["29b", "115", "152"],
+      "voci": [
+        "29b",
+        "115",
+        "152"
+      ],
       "en": "Smarter import and reflow: PSD text that stays text, slides that come back editable, layouts that adapt when the format changes",
       "it": "Import e riflusso più intelligenti: i testi dei PSD restano testo, le diapositive tornano modificabili, il layout si riadatta quando cambia il formato"
     },
     {
-      "voci": ["146"],
+      "voci": [
+        "146"
+      ],
       "en": "Reliable saving, with a visible manual “Save now” and honest error states",
       "it": "Salvataggio affidabile, con un «Salva ora» manuale visibile e stati d'errore onesti"
     },
     {
-      "voci": ["82", "67", "176", "198", "202"],
-      "en": "Interface care across the board: a lighter dashboard, screens verified on phones, tidier panels, clearer text hierarchy and measured contrast",
+      "voci": [
+        "82",
+        "67",
+        "176"
+      ],
+      "en": "Interface care across the board: a lighter dashboard, screens verified on phones, tidier panels",
       "it": "Cura dell'interfaccia dappertutto: una dashboard più leggera, schermate verificate da telefono, pannelli in ordine, gerarchia del testo più chiara e contrasti misurati"
     },
     {
-      "voci": ["40"],
+      "voci": [
+        "40"
+      ],
       "en": "Speaking every language the home page promises, with no English leaking through",
       "it": "Parlare davvero tutte le lingue che la home promette, senza inglese che sfugge"
     },
     {
-      "voci": ["35", "36", "38"],
+      "voci": [
+        "35",
+        "36",
+        "38"
+      ],
       "en": "A community that gives back: rewards you can feel, protected contacts between creators and clients, a feed that values quality and variety",
       "it": "Una community che restituisce: ricompense che si sentono, contatti protetti fra chi crea e chi cerca, un feed che premia qualità e varietà"
     },
     {
-      "voci": ["93"],
+      "voci": [
+        "93"
+      ],
       "en": "Commercial AI models inside the Pro plan, with fair-use limits that keep it sustainable",
       "it": "I modelli AI commerciali dentro il piano Pro, con limiti d'uso equi che lo rendono sostenibile"
     }
   ],
   "prossimi": [
     {
-      "voci": ["39", "60"],
+      "voci": [
+        "39",
+        "60"
+      ],
       "en": {
         "title": "Sharper upscaling and AI vectors",
         "text": "Upscaling that reconstructs detail instead of stretching pixels, and a path from image to editable vector graphics."
@@ -235,7 +311,9 @@
       }
     },
     {
-      "voci": ["12"],
+      "voci": [
+        "12"
+      ],
       "en": {
         "title": "AI hero designs with separate layers",
         "text": "Generated hero visuals where title, subtitle, button and logo stay editable — never baked into the image."
@@ -246,7 +324,9 @@
       }
     },
     {
-      "voci": ["72"],
+      "voci": [
+        "72"
+      ],
       "en": {
         "title": "Design and print 3D die-cuts",
         "text": "Design a die-cut template and take it to print."
@@ -257,7 +337,9 @@
       }
     },
     {
-      "voci": ["X20"],
+      "voci": [
+        "X20"
+      ],
       "en": {
         "title": "Editorial and social calendar",
         "text": "Planning content over time, next to the tools that create it."
@@ -268,7 +350,9 @@
       }
     },
     {
-      "voci": ["164"],
+      "voci": [
+        "164"
+      ],
       "en": {
         "title": "From project to template to community",
         "text": "Share a project as a template with explicit consent, reviewed publication and a withdrawal that never touches other people's copies."
@@ -279,7 +363,9 @@
       }
     },
     {
-      "voci": ["165"],
+      "voci": [
+        "165"
+      ],
       "en": {
         "title": "Deeper audio editing",
         "text": "Cutting a clip in the middle, precise dragging and multiple tracks."
@@ -290,7 +376,9 @@
       }
     },
     {
-      "voci": ["169"],
+      "voci": [
+        "169"
+      ],
       "en": {
         "title": "One photo behind a group of frames",
         "text": "Group several frames and let a single image show through all of them, movable and resizable within the group."
@@ -301,7 +389,9 @@
       }
     },
     {
-      "voci": ["214"],
+      "voci": [
+        "214"
+      ],
       "en": {
         "title": "Fix in progress: selecting dotted text",
         "text": "A reported defect — text with the dots pattern cannot be selected — is under investigation and will be fixed."

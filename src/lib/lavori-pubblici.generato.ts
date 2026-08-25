@@ -13,6 +13,13 @@ export type ConsegnaPubblica = {
 };
 
 export const CONSEGNE_PUBBLICHE: ConsegnaPubblica[] = [
+  { id: "198", data: "2026-08-26", en: "On the dark marketing pages, secondary and tertiary text are two distinct grays again — what matters reads first", it: "Sulle pagine scure, il testo secondario e quello di servizio tornano due grigi diversi: prima si legge quello che conta" },
+  { id: "202", data: "2026-08-26", en: "The light overlays on dark surfaces now carry their own role, so restyling one area never changes another by accident", it: "I veli chiari sopra i fondi scuri hanno un ruolo loro: ritoccare un'area non cambia piu' l'altra per sbaglio" },
+  { id: "222", data: "2026-08-26", en: "Text textures show reliably, and they stay after saving and reopening a project", it: "Le trame del testo si vedono sempre, e restano dopo il salvataggio e la riapertura del progetto" },
+  { id: "223", data: "2026-08-26", en: "Photos dropped into a photo collage stay where you put them, instead of appearing and then vanishing", it: "Le foto del collage restano dove le metti, invece di comparire e poi sparire" },
+  { id: "224", data: "2026-08-26", en: "Dragging a photo into a collage shows exactly which frame it will land in", it: "Trascinando una foto nel collage si vede esattamente in quale riquadro finira'" },
+  { id: "225", data: "2026-08-26", en: "The Layers panel lets you select and move several layers together again", it: "Dal pannello Livelli si possono di nuovo scegliere piu' livelli insieme" },
+  { id: "227", data: "2026-08-26", en: "New built-in templates land where the site actually reads them, so every page shows the whole catalog", it: "I modelli nuovi finiscono dove il sito li legge davvero: ogni pagina mostra il catalogo intero" },
   { id: "166", data: "2026-08-24", en: "Share a project on WhatsApp from the Share menu — the review link is already written in the message", it: "Un progetto si condivide su WhatsApp dal menu «Condividi»: il link di revisione è già scritto nel messaggio" },
   { id: "167", data: "2026-08-24", en: "The project QR code shows right on screen from the Share menu, with an optional PNG download", it: "Il QR del progetto si mostra a schermo dal menu «Condividi», con il PNG scaricabile se serve" },
   { id: "173", data: "2026-08-24", en: "Every layer shows its name in the Layers panel: the text it contains, its kind, or the name you gave it", it: "Ogni livello mostra il suo nome nel pannello Livelli: il testo che contiene, il suo tipo o il nome che gli hai dato" },

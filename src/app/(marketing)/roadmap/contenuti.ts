@@ -75,7 +75,7 @@ const en: ContenutiRoadmap = {
   badgeAnteprima: "Local preview",
   badgeRoadmap: "Roadmap",
   badgeAggiornata: "Updated",
-  dataAggiornamento: "24 August 2026",
+  dataAggiornamento: "26 August 2026",
   titolo: "A creative product that is richer, simpler and more reliable.",
   sottotitolo:
     "This page shows results, priorities and product direction. It does not publish people, internal financial data, credentials, operational incidents or confidential infrastructure details.",
@@ -129,7 +129,7 @@ const en: ContenutiRoadmap = {
     "Reusable styles with a chain of attribution, and memory collections that are private by default",
     "Smarter import and reflow: PSD text that stays text, slides that come back editable, layouts that adapt when the format changes",
     "Reliable saving, with a visible manual “Save now” and honest error states",
-    "Interface care across the board: a lighter dashboard, screens verified on phones, tidier panels, clearer text hierarchy and measured contrast",
+    "Interface care across the board: a lighter dashboard, screens verified on phones, tidier panels",
     "Speaking every language the home page promises, with no English leaking through",
     "A community that gives back: rewards you can feel, protected contacts between creators and clients, a feed that values quality and variety",
     "Commercial AI models inside the Pro plan, with fair-use limits that keep it sustainable",
@@ -182,7 +182,7 @@ const it: ContenutiRoadmap = {
   badgeAnteprima: "Anteprima locale",
   badgeRoadmap: "Roadmap",
   badgeAggiornata: "Aggiornata",
-  dataAggiornamento: "24 agosto 2026",
+  dataAggiornamento: "26 agosto 2026",
   titolo: "Un prodotto creativo più ricco, semplice e affidabile.",
   sottotitolo:
     "Questa pagina mostra risultati, priorità e direzione del prodotto. Non pubblica persone, dati economici interni, credenziali, incidenti operativi o dettagli riservati dell’infrastruttura.",
