@@ -35,16 +35,33 @@ const esegui = async () => {
       // convenzione del catalogo (506x632 per un 1080x1350): niente bordi
       // dell'editor. Il confine della pagina è l'oggetto "clip" che ogni
       // template porta; toDataURL ritaglia da quello.
+      // La miniatura e' un ritaglio ESATTO della pagina dal render vero, alla
+      // convenzione del catalogo (960 di larghezza per un 1920x1080): niente
+      // bordi dell'editor. Il confine della pagina e' l'oggetto "clip" che ogni
+      // template porta.
+      //
+      // ⚠️ `toDataURL` vuole left/top/width/height in pixel della VISTA, cioe'
+      // con viewportTransform e zoom gia' applicati — non nello spazio della
+      // scena, dove vivono `clip.left` e `clip.top`. Passarli come stavano
+      // valeva solo con zoom 1 e tela ferma: nell'editor vero la pagina e'
+      // centrata e adattata alla finestra, e il ritaglio usciva spostato — una
+      // fascia vuota da un lato e il contenuto tagliato dall'altro. Si vedeva
+      // in catalogo, dove i tre hero mostravano un frammento storto invece del
+      // loro design (trovato il 25/8 confrontandoli coi modelli ristorazione).
       const dataUrl = await page.evaluate(() => {
         const c = window.__ed?.canvas ?? window.__ed?.getCanvas?.();
         const clip = c.getObjects().find((o) => o.name === "clip");
+        const zoom = c.getZoom();
+        const vp = c.viewportTransform;
+        const width = clip.getScaledWidth() * zoom;
+        const height = clip.getScaledHeight() * zoom;
         return c.toDataURL({
           format: "png",
-          left: clip.left,
-          top: clip.top,
-          width: clip.width,
-          height: clip.height,
-          multiplier: 960 / clip.width,
+          left: vp[4] + clip.left * zoom,
+          top: vp[5] + clip.top * zoom,
+          width,
+          height,
+          multiplier: 960 / width,
         });
       });
       const shot = Buffer.from(dataUrl.split(",")[1], "base64");
