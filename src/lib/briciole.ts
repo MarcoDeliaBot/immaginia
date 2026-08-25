@@ -76,6 +76,10 @@ export const NOMI_PRIMO_LIVELLO: Record<string, string> = {
   "/collage": "Collage",
   "/diagrammi": "Diagrammi di flusso",
   "/sottotitoli": "Sottotitoli automatici",
+  // La pagina del collegamento AI, nelle sue due lingue: la briciola la legge
+  // chi sta su QUELLA pagina, quindi ognuna porta il nome nella sua lingua.
+  "/integrazioni": "Assistenti AI",
+  "/integrations": "AI assistants",
 };
 
 /**
