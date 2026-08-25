@@ -94,13 +94,13 @@ export default async function ChangelogPage() {
             </Link>
           </nav>
         </header>
-        <Briciole percorso="/changelog" className="mt-6 flex flex-wrap items-center gap-1.5 text-[14px] text-su-palcoscenico" />
+        <Briciole percorso="/changelog" className="mt-6 flex flex-wrap items-center gap-1.5 text-[14px] text-su-scuro-servizio" />
 
         <section className="py-12 sm:py-16">
           <h1 className="text-4xl font-extrabold leading-tight sm:text-5xl">
             {riscrittura(contenuto, "hero", "heading") ?? "Novità e versioni"}
           </h1>
-          <p className="mt-4 max-w-2xl text-[18px] leading-8 text-su-palcoscenico">
+          <p className="mt-4 max-w-2xl text-[18px] leading-8 text-su-scuro-testo">
             {riscrittura(contenuto, "hero", "body") ?? (
               <>
                 Tutto quello che è cambiato, versione per versione. Scritto per
@@ -108,7 +108,7 @@ export default async function ChangelogPage() {
               </>
             )}
           </p>
-          <p className="mt-3 text-[15px] text-su-palcoscenico">
+          <p className="mt-3 text-[15px] text-su-scuro-servizio">
             <span data-testid="changelog-count">{countChanges()}</span> voci ·
             ultima versione{" "}
             <span className="font-semibold text-violet-300">{latest.version}</span>{" "}
@@ -134,7 +134,7 @@ export default async function ChangelogPage() {
                 </h2>
                 <time
                   dateTime={release.date}
-                  className="text-[15px] text-su-palcoscenico"
+                  className="text-[15px] text-su-scuro-testo"
                 >
                   {formatDate(release.date)}
                 </time>
@@ -151,7 +151,7 @@ export default async function ChangelogPage() {
                     >
                       {KIND_LABELS[change.kind]}
                     </span>
-                    <span className="min-w-[240px] flex-1 text-[16px] leading-7 text-su-palcoscenico">
+                    <span className="min-w-[240px] flex-1 text-[16px] leading-7 text-su-scuro-testo">
                       {change.text}
                     </span>
                   </li>
@@ -161,7 +161,7 @@ export default async function ChangelogPage() {
           ))}
         </div>
 
-        <footer className="border-t border-white/10 py-8 text-[15px] text-su-palcoscenico">
+        <footer className="border-t border-white/10 py-8 text-[15px] text-su-scuro-servizio">
           Le versioni precedenti alla beta pubblica non sono elencate qui.{" "}
           <Link href="/roadmap" className="font-semibold text-violet-300 underline">
             La roadmap

@@ -172,6 +172,23 @@ body {
      * `hsl(var(--su-scuro) / 0.03)`: gli stessi identici pixel di prima. */
     --su-scuro: 0 0% 100%;            /* bianco puro, fisso nei due temi */
 
+    /* ── I DUE GRIGI DEL TESTO SU FONDO SCURO FISSO (voce 198, 25/8) ──────
+     * Il ricambio dei colori aveva prestato alle cinque pagine scure di
+     * marketing (/changelog, /genera-immagini, /attestato, /invito, /video)
+     * il grigio del PALCOSCENICO dello Studio Video — per il secondario e
+     * per il terziario INSIEME: stesso identico #94A3B8, la gerarchia
+     * appiattita (misurato il 22/8: 7,37 e 7,37, prima 12,73 e 15,33).
+     * Nessuno dei due era illeggibile: erano INDISTINGUIBILI, e la gerarchia
+     * e' informazione. Qui ci sono i due ruoli con il nome del mestiere,
+     * della stessa famiglia di `--su-scuro` (fondi fissi, fuori dai temi):
+     * `--su-scuro-testo` e' cio' che si LEGGE (descrizioni, corpo): slate-300,
+     * 12,73 sul fondo #0f1115; `--su-scuro-servizio` sono etichette, meta e
+     * aiuti: slate-400, 7,37. Lo stacco si vede, e chi domani ritocca il
+     * grigio dello Studio Video non tocca piu' queste cinque pagine.
+     * ⚠️ TERNE HSL, per l'alfa come `--su-scuro`. */
+    --su-scuro-testo: 213 27% 84%;    /* #CBD5E1, fisso nei due temi */
+    --su-scuro-servizio: 215 20% 65%; /* #94A3B8, fisso nei due temi */
+
     /* ── E IL SUO SPECCHIO: «quello che va SU una superficie CHIARA» (23/8) ──
      * `--su-scuro` copre le superfici fisse SCURE. Mancava l'altra meta', e la
      * mancanza si e' vista in pubblico: la bacheca disegna il pannello con uno

@@ -62,14 +62,14 @@ export const AccettaInvito = ({
       className="mt-8 rounded-2xl border border-white/10 bg-su-scuro/[0.03] p-7"
     >
       <h1 className="text-2xl font-bold">Ti hanno invitato a collaborare</h1>
-      <p className="mt-3 text-base leading-7 text-su-palcoscenico">
+      <p className="mt-3 text-base leading-7 text-su-scuro-testo">
         L&apos;invito è per <b data-testid="invito-email">{invitoEmail}</b>, con il
         ruolo di <b>{ROLE_LABELS[role]}</b>.
       </p>
 
       {!sessionEmail ? (
         <>
-          <p className="mt-4 text-base leading-7 text-su-palcoscenico">
+          <p className="mt-4 text-base leading-7 text-su-scuro-testo">
             Per entrare serve un account: è gratuito. L&apos;indirizzo è già
             compilato — usa quello, o l&apos;invito non si applica.
           </p>
@@ -124,7 +124,7 @@ export const AccettaInvito = ({
             )}
             {busy ? "Entro…" : "Entra nel progetto"}
           </button>
-          <p className="mt-3 text-[14px] text-su-palcoscenico">
+          <p className="mt-3 text-[14px] text-su-scuro-servizio">
             Ti porta alla bacheca dei progetti.
           </p>
         </>

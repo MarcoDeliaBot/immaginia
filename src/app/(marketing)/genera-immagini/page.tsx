@@ -70,13 +70,13 @@ export default async function GeneraImmaginiPage() {
             </Link>
           </nav>
         </header>
-        <Briciole percorso="/genera-immagini" className="mt-6 flex flex-wrap items-center gap-1.5 text-[14px] text-su-palcoscenico" />
+        <Briciole percorso="/genera-immagini" className="mt-6 flex flex-wrap items-center gap-1.5 text-[14px] text-su-scuro-servizio" />
 
         <section className="py-12 sm:py-14">
           <h1 className="text-4xl font-extrabold leading-tight sm:text-5xl">
             Generatore di immagini
           </h1>
-          <p className="mt-4 max-w-2xl text-[18px] leading-8 text-su-palcoscenico">
+          <p className="mt-4 max-w-2xl text-[18px] leading-8 text-su-scuro-testo">
             Descrivi quello che hai in mente e ottieni un&apos;immagine. Gratis,
             senza filigrana, e con i limiti scritti in chiaro qui sotto invece
             che scoperti al terzo tentativo.

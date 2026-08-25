@@ -102,6 +102,11 @@ const config = {
         // emette nessuna classe con l'alfa (`bg-su-scuro/10` sparirebbe in
         // silenzio, come succede oggi a `bg-palcoscenico/15`).
         "su-scuro": "hsl(var(--su-scuro))",
+        // Voce 198: i due GIGRI del testo sopra i fondi scuri fissi di
+        // marketing. Prestati dal palcoscenico, secondario e terziario erano
+        // diventati lo stesso colore. Stessa forma `hsl(var(...))`.
+        "su-scuro-testo": "hsl(var(--su-scuro-testo))",
+        "su-scuro-servizio": "hsl(var(--su-scuro-servizio))",
         // E lo specchio (23/8): «quello che va SU una superficie CHIARA e
         // fissa» — la sfumatura «Grigio» della bacheca, che l'utente sceglie e
         // che non segue il tema. Li' `text-foreground` diventava quasi bianco

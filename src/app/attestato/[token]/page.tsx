@@ -83,7 +83,7 @@ export default async function CertificatePage({
             <h1 className="mt-3 text-3xl font-black leading-tight sm:text-5xl">
               {descriviAttestato(certificate.kind, certificate.subject)}
             </h1>
-            <p className="mt-5 text-lg leading-8 text-su-palcoscenico">
+            <p className="mt-5 text-lg leading-8 text-su-scuro-testo">
               Rilasciato a{" "}
               <Link
                 href={`/u/${encodeURIComponent(certificate.handle)}`}
@@ -103,7 +103,7 @@ export default async function CertificatePage({
             </p>
             <dl className="mt-8 grid gap-3 sm:grid-cols-2">
               <div className="rounded-2xl border border-white/10 bg-su-scuro/5 p-5">
-                <dt className="text-[13px] text-su-palcoscenico">Esperienza maturata</dt>
+                <dt className="text-[13px] text-su-scuro-servizio">Esperienza maturata</dt>
                 <dd
                   data-testid="certificate-xp"
                   className="mt-1 text-[26px] font-black tabular-nums"
@@ -112,13 +112,13 @@ export default async function CertificatePage({
                 </dd>
               </div>
               <div className="rounded-2xl border border-white/10 bg-su-scuro/5 p-5">
-                <dt className="text-[13px] text-su-palcoscenico">Firma</dt>
+                <dt className="text-[13px] text-su-scuro-servizio">Firma</dt>
                 <dd className="mt-1 text-[16px] font-semibold text-emerald-300">
                   Valida
                 </dd>
               </div>
             </dl>
-            <p className="mt-8 text-[15px] leading-7 text-su-palcoscenico">
+            <p className="mt-8 text-[15px] leading-7 text-su-scuro-testo">
               Questo attestato è firmato da Immaginia: chiunque apra questo
               indirizzo vede la stessa verifica, senza doverci chiedere nulla.
               Non certifica il tempo passato nell&apos;app, ma risultati reali.
@@ -132,14 +132,14 @@ export default async function CertificatePage({
             <h1 className="mt-3 text-3xl font-black leading-tight sm:text-4xl">
               Questa firma non corrisponde
             </h1>
-            <p className="mt-5 text-lg leading-8 text-su-palcoscenico">
+            <p className="mt-5 text-lg leading-8 text-su-scuro-testo">
               Il link potrebbe essere incompleto, modificato o non emesso da
               Immaginia. Chiedi a chi te lo ha mandato di ricopiarlo per intero.
             </p>
           </section>
         )}
 
-        <p className="mt-8 text-[15px] text-su-palcoscenico">
+        <p className="mt-8 text-[15px] text-su-scuro-servizio">
           <Link href="/gallery" className="underline underline-offset-4">
             Scopri i progetti pubblici di Immaginia
           </Link>
