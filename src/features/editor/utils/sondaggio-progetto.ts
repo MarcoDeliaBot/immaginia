@@ -154,6 +154,28 @@ export const attaccaSondaggio = (
             (nato as unknown as { objectId: string }).objectId = id;
             canvas.add(nato);
             if (vista.ordine !== null) muoviAlPiano(canvas, nato, vista.ordine);
+            // ⚠️ La foto va aggiornata QUI, per questo id solo. Il confine
+            // (voce 95) e' asincrono, mentre la primitiva grezza di prima
+            // materializzava una forma in modo SINCRONO: il giro faceva
+            // `foto = fotografa(...)` con il neonato gia' sulla tela. Ora il
+            // neonato atterra DOPO quella fotografia, e al giro successivo il
+            // diff lo vedeva come un oggetto mai visto: un secondo `crea`, con
+            // dentro i campi correnti — compreso un eventuale gesto locale
+            // appena fatto, che cosi' viaggiava dentro un `crea` che chi
+            // l'oggetto ce l'ha gia' non applica. E' il modo in cui il colore
+            // di B non arrivava mai ad A (smoke-collab-due-sessioni, passo 2).
+            // Si tocca SOLO l'id appena nato: una fotografia intera qui
+            // assorbirebbe in silenzio i gesti locali fatti nel frattempo.
+            if (foto) {
+              const utente = canvas.getObjects().filter((x) => !eDiServizio(x));
+              const indice = utente.indexOf(nato);
+              if (indice >= 0) {
+                foto = {
+                  ...foto,
+                  [id]: { campi: nato.toObject(JSON_KEYS) as Record<string, unknown>, indice },
+                };
+              }
+            }
             canvas.requestRenderAll();
           })
           .catch((e) => console.error("[sondaggio] reidratazione fallita", e));
