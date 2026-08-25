@@ -128,6 +128,29 @@ export const ensureSupportTables = async (): Promise<void> => {
   }
 };
 
+// ── I LINK CORTI (voce 221, 25/8) ─────────────────────────────────────────────
+// Codice → percorso NOSTRO. Il clic si conta dal primo giorno: aggiungere il
+// conteggio dopo vorrebbe dire perdere i dati dei primi mesi, che sono quelli
+// che dicono se la condivisione funziona.
+let shortLinkPronto = false;
+export const ensureShortLinkTables = async (): Promise<void> => {
+  if (shortLinkPronto) return;
+  await db.execute(sql`
+    CREATE TABLE IF NOT EXISTS "short_link" (
+      "code" text PRIMARY KEY,
+      "target" text NOT NULL,
+      "userId" text NOT NULL,
+      "clicks" integer NOT NULL DEFAULT 0,
+      "createdAt" timestamp NOT NULL DEFAULT now()
+    )
+  `);
+  await db.execute(sql`
+    CREATE UNIQUE INDEX IF NOT EXISTS "short_link_destinazione_idx"
+    ON "short_link" ("userId", "target")
+  `);
+  shortLinkPronto = true;
+};
+
 export const ensureCollaborationTables = async (): Promise<void> => {
   if (collaborationReady) return;
   if (collaborationPending) return collaborationPending;

@@ -382,7 +382,7 @@ export const Navbar = ({
       );
       if (!response.ok) throw new Error();
       const json = await response.json();
-      await navigator.clipboard?.writeText(json.url);
+      await navigator.clipboard?.writeText(await accorcia(json.url));
       toast.success(t("review.linkCreated"));
     } catch {
       toast.error(t("review.linkError"));
@@ -405,8 +405,9 @@ export const Navbar = ({
       );
       if (!response.ok) throw new Error();
       const json = await response.json();
+      const corto = await accorcia(json.url);
       window.open(
-        `https://wa.me/?text=${encodeURIComponent(json.url)}`,
+        `https://wa.me/?text=${encodeURIComponent(corto)}`,
         "_blank",
         "noopener",
       );
@@ -415,6 +416,26 @@ export const Navbar = ({
       toast.error(t("navbar.shareError"));
     } finally {
       setSharing(false);
+    }
+  };
+
+  // ── VOCE 221: il link condiviso e' ENORME (64 caratteri) ────────────────────
+  // Si accorcia prima di mostrarlo: copia, WhatsApp e QR passano tutti da qui.
+  // Se il servizio non risponde, il link intero resta: un link lungo si
+  // condivide lo stesso, un link mancante no.
+  const accorcia = async (url: string): Promise<string> => {
+    try {
+      const percorso = new URL(url).pathname;
+      const risposta = await fetch("/api/short-links", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ percorso }),
+      });
+      if (!risposta.ok) return url;
+      const json = (await risposta.json()) as { url?: string };
+      return json.url ?? url;
+    } catch {
+      return url;
     }
   };
 
@@ -433,7 +454,7 @@ export const Navbar = ({
       );
       if (!response.ok) throw new Error();
       const json = await response.json();
-      setQrUrl(json.url);
+      setQrUrl(await accorcia(json.url));
     } catch {
       toast.error(t("navbar.shareError"));
     } finally {
