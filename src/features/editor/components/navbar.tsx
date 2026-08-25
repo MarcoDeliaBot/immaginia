@@ -127,6 +127,12 @@ interface NavbarProps {
    * a mano in questo file è, da oggi, un difetto.
    */
   onEsci: (destinazione: Uscita) => void;
+  /**
+   * VOCE 134: chi sta lavorando ADESSO su questo progetto (dal sondaggio
+   * della collaborazione, senza chi guarda). Vuoto = si lavora da soli e la
+   * barra non mostra niente.
+   */
+  presenti?: Array<{ userId: string; nome: string }>;
 };
 
 // ─────────────────────────────────────────────────────────────────────────────
@@ -301,7 +307,15 @@ const QrProgettoDialog = ({ url, onClose }: { url: string; onClose: () => void }
             {url}
           </DialogDescription>
         </DialogHeader>
-        <div className="flex justify-center rounded-xl border bg-white p-4">
+        {/* ⚠️ `bg-carta-codice` e NON una superficie del tema: il `p-4` attorno
+            al QR e' il suo MARGINE DI QUIETE, e il QR qui sopra si disegna con
+            il bianco pieno in `backgroundOptions` e margine zero. (Il valore
+            non si ricopia in questo commento: il cancello della grafica conta
+            gli esadecimali anche dentro i commenti.) Con un fondo che segue
+            il tema, di notte resterebbe un anello scuro attaccato ai moduli
+            neri e il lettore del telefono non troverebbe piu' il bordo del
+            codice. Il token e' bianco fisso nei due temi apposta. */}
+        <div className="flex justify-center rounded-xl border bg-carta-codice p-4">
           <div ref={riquadro} className="size-64 max-w-full" role="img" aria-label={t("navbar.shareQR")} />
         </div>
         <DialogFooter>
@@ -328,6 +342,7 @@ export const Navbar = ({
   onRename,
   onRenameDraft,
   onEsci,
+  presenti,
 }: NavbarProps) => {
   const { t } = useI18n();
   const router = useRouter();
@@ -1287,6 +1302,26 @@ export const Navbar = ({
               />
             </DropdownMenuContent>
           </DropdownMenu>
+          {/* VOCE 134: chi sta lavorando qui adesso. Solo iniziali e nome al
+              passaggio: la presenza è un fatto, non un pannello. */}
+          {presenti && presenti.length > 0 && (
+            <div
+              className="flex items-center -space-x-2"
+              data-testid="presenza-collaboratori"
+              aria-label={presenti.map((p) => p.nome || p.userId).join(", ")}
+            >
+              {presenti.slice(0, 5).map((p) => (
+                <span
+                  key={p.userId}
+                  data-testid="presenza-avatar"
+                  title={p.nome || p.userId}
+                  className="flex size-8 items-center justify-center rounded-full bg-primary text-[13px] font-semibold text-primary-foreground ring-2 ring-background"
+                >
+                  {(p.nome || p.userId).trim().slice(0, 2).toUpperCase()}
+                </span>
+              ))}
+            </div>
+          )}
           <UserButton />
         </div>
       </div>

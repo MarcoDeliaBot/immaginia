@@ -25,6 +25,7 @@ import type { enReputazione } from "./en-reputazione";
 import type { enAnalytics } from "./en-analytics";
 import type { enAuth } from "./en-auth";
 import type { enAccount } from "./en-account";
+import type { enMcp } from "./en-mcp";
 import type { enSocial } from "./en-social";
 import type { enDash } from "./en-dash";
 import type { enCollab } from "./en-collab";
@@ -54,6 +55,7 @@ export type TranslationKey =
   | keyof typeof enAnalytics
   | keyof typeof enAuth
   | keyof typeof enAccount
+  | keyof typeof enMcp
   | keyof typeof enSocial
   | keyof typeof enDash
   | keyof typeof enCollab

@@ -293,7 +293,13 @@
         <span class="wordmark wordmark--light"><span class="spark" style="color:var(--scintilla);"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 0c.55 6.1 5.85 11.4 12 12-6.15.6-11.45 5.9-12 12-.55-6.1-5.85-11.4-12-12C6.15 11.4 11.45 6.1 12 0Z"/></svg></span> <span class="wm-word">immag<span class="i-viola">i</span>nia</span></span>
         <p>Editor grafico web con AI integrata. Fatto in Italia, generoso col mondo.</p>
       </div>
-      <div><h4>Prodotto</h4><a href="/demo">Editor desktop</a><a href="/demo">Editor mobile</a><a href="/gallery">Community</a><a href="/rimuovi-sfondo">Rimuovi sfondo</a><a href="/genera-immagini">Genera immagini</a><a href="/prezzi">Prezzi</a></div>
+      <!-- Il link agli assistenti AI porta `data-integrazioni`: la pagina esiste in
+           DUE lingue (it/en), quindi `localizeLandingHtml` lo lascia in italiano
+           qui, lo traduce e lo fa puntare a /integrations sulla home inglese, e
+           lo TOGLIE dalle altre trenta — un'etichetta tradotta su una pagina che
+           resta in un'altra lingua promette una cosa che il clic non mantiene
+           (stessa scelta di `data-solo-it`, 7/8). -->
+      <div><h4>Prodotto</h4><a href="/demo">Editor desktop</a><a href="/demo">Editor mobile</a><a href="/gallery">Community</a><a href="/rimuovi-sfondo">Rimuovi sfondo</a><a href="/genera-immagini">Genera immagini</a><a href="/integrazioni" data-integrazioni>Assistenti AI</a><a href="/prezzi">Prezzi</a></div>
       <div><h4>Strumenti</h4><a href="/rimuovi-sfondo">Rimozione sfondo</a><a href="/genera-immagini">Generatore immagini AI</a><a href="/collage">Collage di foto</a><a href="/diagrammi">Diagrammi di flusso</a><a href="/sottotitoli">Sottotitoli automatici</a><a href="/video">Montaggio video</a><a href="/converti-video-audio">Convertire video in audio</a><a href="#gratis">PNG trasparente</a><a href="#gratis">Resize formati</a></div>
       <!-- Il Blog e' entrato qui il 29/7, e la riga merita una spiegazione: le
            pagine erano online e in sitemap dal giorno prima, ma NESSUNA pagina

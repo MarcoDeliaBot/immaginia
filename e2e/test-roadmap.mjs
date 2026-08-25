@@ -56,18 +56,33 @@ try {
     "nessun overflow orizzontale a 390 px",
   );
   const text = await page.locator("main").innerText();
+  // ⚠️ Dal 25/8 «in corso», «prossimi» e le consegne datate sono GENERATI da
+  // ROADMAP.md (npm run lavori:pubblici): i singoli testi cambiano quando la
+  // coda cambia, quindi qui si verificano le SEZIONI e i conteggi, non frasi
+  // che il generatore ha il diritto di riscrivere domani.
   check(
     text.includes("Available now") &&
       text.includes("Being consolidated") &&
       text.includes("What comes next") &&
-      text.includes("Online version and last update") &&
-      text.includes("A richer creative library") &&
-      text.includes("Professional tables") &&
-      text.includes("Editable mosaics") &&
-      text.includes("Full image translation") &&
-      text.includes("Template Center") &&
+      text.includes("Delivered, with dates") &&
       text.includes("Requested by the community"),
-    "la roadmap canonica espone capacità, priorità e prossimi lavori (in inglese)",
+    "la roadmap canonica espone capacità, consegne, priorità e prossimi lavori (in inglese)",
+  );
+  const consegneContate = await page
+    .locator('[data-testid="roadmap-consegne"] li')
+    .count();
+  check(
+    consegneContate >= 10,
+    `le consegne datate generate sono sulla pagina (${consegneContate} righe)`,
+  );
+  check(
+    (await page.locator('[data-testid="roadmap-consegne"] time').first().textContent())
+      ?.trim().length > 0,
+    "ogni consegna porta la sua data",
+  );
+  check(
+    (await page.locator('[data-testid="roadmap-next"] li').count()) > 0,
+    "i prossimi lavori generati sono sulla pagina",
   );
   check(
     !text.includes("Marco") &&
@@ -79,6 +94,15 @@ try {
       !text.includes("Stripe") &&
       !text.includes("Vercel"),
     "la roadmap pubblica non espone persone, conti o dettagli operativi",
+  );
+  // La voce 215 (24/8): una rotta che si lascia usare senza il ruolo giusto.
+  // Un difetto di sicurezza APERTO non deve comparire qui in NESSUNA forma —
+  // il filtro lo garantisce a monte, questa riga lo verifica sulla pagina servita.
+  check(
+    !text.includes("MCP") &&
+      !/senza (essere )?amministratore/i.test(text) &&
+      !/without (an )?administrator/i.test(text),
+    "nessuna traccia dei difetti di sicurezza aperti sulla pagina servita",
   );
 
   const sitemap = await page.goto(`${BASE_URL}/sitemap.xml`, {

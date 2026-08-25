@@ -1540,6 +1540,7 @@ export const ShapeSidebar = ({
                 min={1}
                 max={12}
                 value={tRows}
+                data-testid="table-rows"
                 onChange={(e) => setTRows(parseInt(e.target.value, 10) || 3)}
                 className="w-16 text-[14px] border rounded-md p-1.5 text-center outline-none focus:border-primary/60"
               />
@@ -1549,6 +1550,7 @@ export const ShapeSidebar = ({
                 min={1}
                 max={8}
                 value={tCols}
+                data-testid="table-cols"
                 onChange={(e) => setTCols(parseInt(e.target.value, 10) || 3)}
                 className="w-16 text-[14px] border rounded-md p-1.5 text-center outline-none focus:border-primary/60"
               />
@@ -1556,6 +1558,7 @@ export const ShapeSidebar = ({
             </div>
             <button
               type="button"
+              data-testid="table-add"
               onClick={() => editor?.addTable(tRows, tCols)}
               className="w-full rounded-md bg-primary text-primary-foreground text-[14px] py-2.5 hover:brightness-105 transition"
             >

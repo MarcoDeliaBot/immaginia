@@ -63,6 +63,60 @@ rinumerata (**112 → 108 aperte**), CODA_CANONICA → CHIUSE con sette frasi
 sorvegliate, cinque promesse spostate in «delivered» sulla pagina pubblica e
 nella colonna «disponibile» in en e it. Gate: **940/940**.
 
+## 24 agosto 2026 — si collaudava l'auto 7 e al cancello usciva l'auto 8
+
+**Il fatto misurato.** `scripts/local-linux/immaginia-publish` leggeva
+`git rev-parse HEAD` **quattro volte in momenti diversi** e spingeva con
+`git push origin HEAD:main`. La parola `HEAD` si risolve nell'**istante della
+spinta**, e fra la prima lettura (riga 108) e il push (riga 266) ci sono i
+controlli, lo staging e il backup: decine di minuti. Su questo Linux lavorano
+piu' agenti sullo stesso `main` locale — e' il 16/8 — quindi in quella finestra
+un altro puo' committare. Con `HEAD:main` sarebbe andato online **codice che
+nessun cancello ha guardato**. Non c'era nessuna protezione in mezzo: letto il
+copione per intero prima di toccarlo.
+
+**La parte che non era nel sospetto e che e' peggio.** Anche il passo **[4/4]**
+— quello del 23/8, che chiede a `/api/health` quale commit sta rispondendo —
+usava il numero **riletto dopo** il push. Cioe' il cancello finale confermava
+online proprio il commit intruso e usciva **verde**. Il difetto non era
+«pubblica la cosa sbagliata»: era «pubblica la cosa sbagliata e ti giura che e'
+quella giusta».
+
+**Vista rossa prima di ripararla.** Due prove nuove in
+`scripts/test-local-publish.mjs`, con lo schema della fixture che c'era gia': il
+finto `git` legge `HEAD` da un file e il finto `staging` lo riscrive a meta'
+corsa. Sul copione di allora la prova del rifiuto e' uscita
+`expected: 0, actual: 0` — la pubblicazione **riusciva**, spingendo il commit
+sopraggiunto — e nel registro degli eventi si leggeva `push HEAD:main` e
+`verifica --commit def5678`. Le tredici prove vecchie erano verdi nella stessa
+corsa: il rosso era solo il difetto nuovo.
+
+**Due cure, non una.** (1) Il commit si **sigilla** in una variabile `readonly`
+alla prima lettura, e da li' in giu' la usano tutti: semaforo, elenco dei commit,
+lettura di `quality.yml`, push (`"$commit_sigillato:main"`) e passo [4/4]. Tolto
+anche il ripiego `|| printf 'sconosciuto'`: quando serviva a nominare un file di
+log era tollerabile, adesso e' il numero che si spinge. (2) Subito prima della
+spinta si **rilegge** `HEAD` e lo si confronta col sigillo: se e' diverso ci si
+**rifiuta**, con tutti e due i numeri nel messaggio. Spingere il numero giusto
+e' la prima cura; accorgersi che qualcuno ha lavorato sotto e raccontarlo e' la
+seconda.
+
+**Una cosa che vale la pena sapere per la prossima volta.** Nessuna delle
+tredici prove esistenti arrivava al push: davano tutte `input: ''`, quindi la
+conferma `PUBBLICA MAIN` falliva e il push non veniva mai eseguito. Il pezzo
+piu' delicato del comando **non era provato da nessuno** — non male, proprio
+assente. Adesso c'e' anche la controprova: a `HEAD` fermo il bersaglio deve
+essere `abc1234:main`, mai la parola `HEAD`.
+
+**Cancelli.** `test:local-publish` **15/15** come utente `immaginia`,
+`test:publish-report` 5/5, `test:semaforo` 8/8, `test:verifica-deploy` verde,
+`test:sintassi-prove` verde, `bash -n` verde, `tsc` e `eslint` verdi.
+⚠️ **Resta da installare la copia riparata** in
+`/home/immaginia/bin/immaginia-publish`: finche' non si fa, la pubblicazione
+vera gira ancora col difetto, perche' il copione che conta e' quello installato
+li'. Non l'ho toccato apposta — cambiarlo mentre un altro agente pubblica
+romperebbe una pubblicazione a meta'.
+
 ## 23 agosto 2026 — lo scrivano: la lista smette di dire «da fare» per roba fatta
 
 **Il fatto misurato.** Il censimento del 23/8 ha verificato **venti voci della

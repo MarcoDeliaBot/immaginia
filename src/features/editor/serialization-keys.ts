@@ -62,6 +62,12 @@ export const JSON_KEYS = [
   // comportavano i grafici prima che questa chiave esistesse.
   "chartOptions",
   "frameName",
+  // Tabelle (voce 154, 25/8): il MODELLO — colonne, righe, celle, unioni.
+  // I rettangoli e i testi li serializza Fabric da solo; senza questa chiave
+  // la tabella riaperta si VEDE uguale ma smette di essere un dato: niente
+  // più celle, unioni o import CSV, e nessun errore a dirlo. Misurato il 25/8
+  // sulla prova e2e: al primo undo il modello spariva in silenzio.
+  "tabella",
   // Connettori dei diagrammi (25/7): senza questa chiave, dopo un salvataggio
   // il legame fra le due caselle si perderebbe e la linea tornerebbe un
   // disegno qualunque, che non segue più nulla.

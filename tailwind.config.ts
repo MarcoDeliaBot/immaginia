@@ -88,6 +88,12 @@ const config = {
         palcoscenico:
           "color-mix(in srgb, var(--palcoscenico) calc(<alpha-value> * 100%), transparent)",
         "su-palcoscenico": "var(--su-palcoscenico)",
+        // La carta sotto un codice da leggere (voce 132): il bianco che un QR
+        // o un codice a barre pretende attorno a se' per essere inquadrato.
+        // ⚠️ `hsl(var(...))`, NON `var(...)`: serve la terna, o Tailwind non
+        // emette le classi con l'alfa — la trappola gia' pagata da
+        // `bg-palcoscenico/15`, che spariva in silenzio.
+        "carta-codice": "hsl(var(--carta-codice))",
         // Il ruolo «quello che va SU una superficie scura»: i veli e le
         // pastiglie chiare sopra i fondi che NON seguono il tema (le pagine
         // pubbliche `#0f1115`, le carte a gradiente del marchio). Prima lo

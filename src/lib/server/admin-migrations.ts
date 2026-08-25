@@ -115,6 +115,8 @@ export const MIGRATED_TABLES = [
   "planner_calendar_sync",
   "richiesta_contatto",
   "publish_run",
+  "project_ops",
+  "project_presence",
 ] as const;
 
 // Applica tutte le migrazioni, in ordine. Idempotente: rilanciarla non fa
@@ -843,6 +845,7 @@ export const runAdminMigrations = async (): Promise<void> => {
   await v60();
   await v61();
   await v62();
+  await v63();
 };
 
 // ─────────────────────────────────────────────────────────────────────────────
@@ -2575,5 +2578,44 @@ const v62 = async () => {
   await db.execute(sql`
     CREATE INDEX IF NOT EXISTS "publish_run_fine_idx"
     ON "publish_run" ("fine" DESC)
+  `);
+};
+
+// ── v63 (25/8, voce 134 — tappa A): LA STORIA DELLE OPERAZIONI E LA PRESENZA ─
+//
+// Il sondaggio con fusione: ogni client manda le sue operazioni e chiede
+// «cosa c'è dopo il mio orologio?». `seq` (bigserial) è quel cursore; `id` è
+// l'id dell'operazione ed è UNICO, così il rinvio dopo una riconnessione
+// (`ON CONFLICT DO NOTHING`) non duplica mai. La presenza è una riga per
+// (progetto, utente): chi ha sondato negli ultimi 10 secondi «c'è» — nessun
+// processo sveglio da nessuna parte, è la tappa A del disegno del 25/8.
+//
+// Additiva e ripetibile: `IF NOT EXISTS`, nessuna riga toccata.
+const v63 = async () => {
+  await db.execute(sql`
+    CREATE TABLE IF NOT EXISTS "project_ops" (
+      "seq" bigserial PRIMARY KEY,
+      "id" text NOT NULL UNIQUE,
+      "projectId" text NOT NULL,
+      "autore" text NOT NULL,
+      "clock" integer NOT NULL,
+      "oggetto" text NOT NULL,
+      "campo" text NOT NULL,
+      "valore" text NOT NULL,
+      "createdAt" timestamp NOT NULL DEFAULT now()
+    )
+  `);
+  await db.execute(sql`
+    CREATE INDEX IF NOT EXISTS "project_ops_project_idx"
+    ON "project_ops" ("projectId", "seq")
+  `);
+  await db.execute(sql`
+    CREATE TABLE IF NOT EXISTS "project_presence" (
+      "projectId" text NOT NULL,
+      "userId" text NOT NULL,
+      "nome" text NOT NULL DEFAULT '',
+      "lastSeenAt" timestamp NOT NULL DEFAULT now(),
+      PRIMARY KEY ("projectId", "userId")
+    )
   `);
 };

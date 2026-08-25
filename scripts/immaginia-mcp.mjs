@@ -240,6 +240,76 @@ export const AMBITO_DEI_TOOL = {
 export const AMBITI_OAUTH_BRIDGE = ["projects:read", "projects:write"];
 
 /**
+ * Le `annotations` della specifica MCP (ToolAnnotations, 24/8): indizi che il
+ * client mostra alla persona PRIMA di approvare una chiamata — «questo legge
+ * soltanto», «questo puo' sovrascrivere». Sono nella specifica (a differenza
+ * di `securitySchemes` qui sopra) e vanno al primo livello del tool: l'SDK le
+ * conosce, non spariscono.
+ *
+ * Sono INDIZI, non permessi: il controllo vero resta negli ambiti dell'API.
+ * Tre scelte che meritano una riga:
+ * · i tre strumenti che CREANO dichiarano `idempotentHint: false` anche se con
+ *   `idempotencyKey` possono non duplicare — la chiave e' facoltativa, e un
+ *   indizio dice il caso peggiore, non quello migliore;
+ * · `immaginia_apply_commands` e `immaginia_draft_ticket_reply` sono
+ *   `destructiveHint: true`: il primo modifica un progetto esistente, il
+ *   secondo SOSTITUISCE la bozza precedente;
+ * · `openWorldHint: false` dappertutto: questi strumenti parlano solo con
+ *   Immaginia, mai con un mondo aperto di entita' esterne.
+ */
+export const ANNOTAZIONI_DEI_TOOL = {
+  immaginia_list_projects: { readOnlyHint: true, openWorldHint: false },
+  immaginia_create_project: {
+    readOnlyHint: false,
+    destructiveHint: false,
+    idempotentHint: false,
+    openWorldHint: false,
+  },
+  immaginia_create_complete_project: {
+    readOnlyHint: false,
+    destructiveHint: false,
+    idempotentHint: false,
+    openWorldHint: false,
+  },
+  immaginia_duplicate_project: {
+    readOnlyHint: false,
+    destructiveHint: false,
+    idempotentHint: false,
+    openWorldHint: false,
+  },
+  immaginia_inspect_project: { readOnlyHint: true, openWorldHint: false },
+  immaginia_command_status: { readOnlyHint: true, openWorldHint: false },
+  immaginia_apply_commands: {
+    readOnlyHint: false,
+    destructiveHint: true,
+    idempotentHint: false,
+    openWorldHint: false,
+  },
+  immaginia_list_tickets: { readOnlyHint: true, openWorldHint: false },
+  immaginia_read_ticket: { readOnlyHint: true, openWorldHint: false },
+  immaginia_draft_ticket_reply: {
+    readOnlyHint: false,
+    destructiveHint: true,
+    idempotentHint: true,
+    openWorldHint: false,
+  },
+  immaginia_list_users: { readOnlyHint: true, openWorldHint: false },
+  immaginia_propose_moderation: {
+    readOnlyHint: false,
+    destructiveHint: false,
+    idempotentHint: false,
+    openWorldHint: false,
+  },
+  immaginia_propose_user_change: {
+    readOnlyHint: false,
+    destructiveHint: false,
+    idempotentHint: false,
+    openWorldHint: false,
+  },
+  immaginia_command_reference: { readOnlyHint: true, openWorldHint: false },
+};
+
+/**
  * Il `_meta` di un tool. Torna `undefined` quando non c'e' niente da
  * dichiarare: un `_meta` vuoto e' rumore che finisce in ogni `tools/list`.
  */
@@ -258,7 +328,15 @@ export const metaDelTool = (nome) => {
  * funziona: semplicemente ChatGPT non offre il collegamento.
  */
 const registra = (server, nome, config, handler) =>
-  server.registerTool(nome, { ...config, _meta: metaDelTool(nome) }, handler);
+  server.registerTool(
+    nome,
+    {
+      ...config,
+      annotations: ANNOTAZIONI_DEI_TOOL[nome],
+      _meta: metaDelTool(nome),
+    },
+    handler,
+  );
 
 const registerTools = (server, apiRequest) => {
 

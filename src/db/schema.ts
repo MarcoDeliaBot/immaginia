@@ -305,6 +305,37 @@ export const projectVersions = pgTable("project_version", {
   index("project_version_idx").on(table.projectId, table.createdAt),
 ]);
 
+// Collaborazione simultanea (voce 134, tappa A): la storia delle operazioni
+// per progetto. `seq` del database è il cursore di sincronizzazione del
+// sondaggio; `id` è l'id dell'operazione, unico, così rimandarla dopo una
+// riconnessione non duplica mai (ON CONFLICT DO NOTHING). ⚠️ La rotta che
+// legge risponde SOLO le operazioni dopo il cursore dichiarato, mai il
+// disegno intero: è la lezione della quota egress del 26/7.
+export const projectOps = pgTable("project_ops", {
+  seq: bigserial("seq", { mode: "number" }).primaryKey(),
+  id: text("id").notNull().unique(),
+  projectId: text("projectId").notNull(),
+  autore: text("autore").notNull(),
+  clock: integer("clock").notNull(),
+  oggetto: text("oggetto").notNull(),
+  campo: text("campo").notNull(),
+  valore: text("valore").notNull(), // JSON serializzato
+  createdAt: timestamp("createdAt", { mode: "date" }).notNull().defaultNow(),
+}, (table) => [
+  index("project_ops_project_idx").on(table.projectId, table.seq),
+]);
+
+// La presenza della tappa A: chi ha sondato negli ultimi 10 secondi «c'è».
+// Una riga per (progetto, utente), aggiornata a ogni giro di sondaggio.
+export const projectPresence = pgTable("project_presence", {
+  projectId: text("projectId").notNull(),
+  userId: text("userId").notNull(),
+  nome: text("nome").notNull().default(""),
+  lastSeenAt: timestamp("lastSeenAt", { mode: "date" }).notNull().defaultNow(),
+}, (table) => [
+  primaryKey({ columns: [table.projectId, table.userId] }),
+]);
+
 // Guardrail social: blocco/silenzia e segnalazioni su profili/design.
 export const userSafety = pgTable("user_safety", {
   id: text("id").primaryKey().$defaultFn(() => crypto.randomUUID()),

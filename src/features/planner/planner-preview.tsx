@@ -313,7 +313,18 @@ export function PlannerPreviewNavigator({
           data-preview-status={previewState}
           data-rendered-page-id={currentImage ? rendered?.pageId : undefined}
           className={cn(
-            "relative max-h-full max-w-full overflow-hidden rounded-[10px] border border-black/[0.06] bg-white shadow-[0_28px_70px_rgba(20,24,40,.24),0_2px_8px_rgba(20,24,40,.12)]",
+            // ⚠️ Nessun colore di fondo QUI: lo dipinge lo `style` qui sotto,
+            // con `backgroundColor: palette.page`. C'era una classe col bianco
+            // fisso e non dipingeva niente — uno stile in linea vince sempre
+            // su una classe (il nome della classe non si riscrive qui: il
+            // cancello della grafica legge anche i commenti, e conterebbe la
+            // spiegazione come se fosse il difetto),
+            // e `palette.page` c'e' SEMPRE (`planner-style.ts:397` la passa da
+            // `hex(input?.page, fallback.page)`, che torna il ripiego quando il
+            // valore non e' un esadecimale). Era una classe morta che diceva
+            // «bianco» sopra una carta che l'utente sceglie e che nel tema
+            // «Notte» e' scura.
+            "relative max-h-full max-w-full overflow-hidden rounded-[10px] border border-black/[0.06] shadow-[0_28px_70px_rgba(20,24,40,.24),0_2px_8px_rgba(20,24,40,.12)]",
             landscape ? "w-full" : "h-full",
           )}
           style={{ aspectRatio: `${format.widthPt} / ${format.heightPt}`, backgroundColor: palette.page }}

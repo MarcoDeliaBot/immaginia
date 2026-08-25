@@ -105,8 +105,27 @@ fi
 # stderr, stesso `read` della conferma.
 log_file=""
 inizio_corsa=$(date --iso-8601=seconds)
-commit_testa=$(git rev-parse HEAD 2>/dev/null || printf 'sconosciuto')
-run_id="$(date '+%Y%m%dT%H%M%S%z')-${commit_testa:0:8}-$mode"
+
+# ── IL COMMIT SI SIGILLA QUI, E NON SI RILEGGE PIU' (24/8) ────────────────────
+# Si collauda l'auto numero 7 e al cancello deve uscire QUELLA. Fino a oggi
+# `git rev-parse HEAD` veniva chiamato quattro volte in momenti diversi e il
+# push spediva la parola `HEAD`, che si risolve nell'istante della spinta: fra
+# la prima lettura e il push passano controlli, staging e backup — decine di
+# minuti — e su questo Linux lavorano piu' agenti sullo stesso `main`. Se uno
+# committa in quella finestra, con `HEAD:main` va online codice che nessun
+# cancello ha guardato, e il registro dice che era tutto verde.
+# Da qui in giu' si usa SOLO questa variabile: semaforo, elenco dei commit,
+# push e verifica finale parlano tutti dello stesso numero.
+#
+# ⚠️ Niente ripiego 'sconosciuto': quando serviva solo a dare un nome al file
+# di log una lettura fallita era tollerabile, adesso questo e' il numero che si
+# spinge. Se non si riesce a leggerlo, non si pubblica.
+commit_sigillato=$(git rev-parse HEAD) \
+  || die "impossibile leggere il commit di HEAD in $REPO"
+[[ "$commit_sigillato" =~ ^[0-9a-f]{7,40}$ ]] \
+  || die "il commit di HEAD non e un numero valido: '$commit_sigillato'"
+readonly commit_sigillato
+run_id="$(date '+%Y%m%dT%H%M%S%z')-${commit_sigillato:0:8}-$mode"
 if install -d -m 0700 -- "$RUNS_DIR" 2>/dev/null && [[ -w "$RUNS_DIR" ]]; then
   log_file="$RUNS_DIR/${run_id}.log"
   if ! : > "$log_file" 2>/dev/null; then
@@ -152,7 +171,7 @@ genera_report() {
   IMMAGINIA_PUBLISH_COMMAND_ID="${IMMAGINIA_COMMAND_ID:-}" \
   IMMAGINIA_REDACT_VALUES="${IMMAGINIA_REDACT_VALUES:-}" \
     node "$REPORT_BIN" genera --log "$log_file" --stato "$1" \
-    --inizio "$RUNS_DIR/${run_id}.inizio.json" --commit "$commit_testa" || true
+    --inizio "$RUNS_DIR/${run_id}.inizio.json" --commit "$commit_sigillato" || true
 }
 
 uscita() {
@@ -163,15 +182,15 @@ uscita() {
 trap uscita EXIT INT TERM
 
 git fetch --prune origin main
-git merge-base --is-ancestor origin/main HEAD || die "main locale non contiene origin/main; integrare prima il remoto"
-ahead=$(git rev-list --count origin/main..HEAD)
+git merge-base --is-ancestor origin/main "$commit_sigillato" || die "main locale non contiene origin/main; integrare prima il remoto"
+ahead=$(git rev-list --count "origin/main..$commit_sigillato")
 if [[ "$verify_only" == false && "$ahead" -eq 0 ]]; then
   die "nessun commit locale da pubblicare"
 fi
 
 quality_state=$(gh api repos/MarcoDeliaBot/immaginia/actions/workflows/quality.yml --jq .state) \
   || die "impossibile verificare lo stato del workflow Quality"
-quality_workflow=$(git show HEAD:.github/workflows/quality.yml) \
+quality_workflow=$(git show "$commit_sigillato:.github/workflows/quality.yml") \
   || die "impossibile leggere Quality dal commit da pubblicare"
 quality_has_automatic_trigger=false
 if printf '%s\n' "$quality_workflow" | awk '
@@ -196,9 +215,9 @@ fi
 
 if [[ "$ahead" -gt 0 ]]; then
   printf '\nCommit locali da pubblicare (%s):\n' "$ahead"
-  git log --oneline --decorate origin/main..HEAD
+  git log --oneline --decorate "origin/main..$commit_sigillato"
   printf '\nFile interessati:\n'
-  git diff --stat origin/main..HEAD
+  git diff --stat "origin/main..$commit_sigillato"
 else
   printf '\nNessun commit locale da pubblicare; verifica del HEAD sincronizzato.\n'
 fi
@@ -206,7 +225,7 @@ fi
 # Il semaforo si accende PRIMA di aspettare, non dopo: cosi' chi sta per
 # avviare un lavoro pesante in questo momento lo vede e si mette in coda,
 # invece di infilarsi nella finestra dell'attesa.
-node "$SEMAFORO" accendi --pid $$ --commit "$(git rev-parse HEAD)" --modo "$mode"
+node "$SEMAFORO" accendi --pid $$ --commit "$commit_sigillato" --modo "$mode"
 semaforo_acceso=true
 
 # Poi si guarda chi stava gia' lavorando: gli altri agenti stanno sullo stesso
@@ -261,11 +280,28 @@ printf 'Digitare PUBBLICA MAIN per eseguire un solo push: '
 IFS= read -r confirmation
 [[ "$confirmation" == 'PUBBLICA MAIN' ]] || die "push annullato"
 
+# ── IL CONTROLLO DEL SIGILLO (24/8) ──────────────────────────────────────────
+# Spingere il numero giusto e' la prima cura; accorgersi che qualcuno ha
+# lavorato sotto e' la seconda, e senza di lei il commit di un altro agente
+# resterebbe li' — non pubblicato, ma nemmeno raccontato. Qui si rilegge HEAD
+# un'ultima volta e lo si confronta col sigillo: se sono diversi ci si RIFIUTA
+# di pubblicare. Non si "aggiusta" spingendo il commit nuovo: quello non e'
+# passato da nessun cancello, e fermarsi e' la risposta giusta.
+commit_adesso=$(git rev-parse HEAD) \
+  || die "impossibile rileggere il commit di HEAD prima del push"
+if [[ "$commit_adesso" != "$commit_sigillato" ]]; then
+  die "il commit e cambiato durante i controlli: sigillato $commit_sigillato, adesso $commit_adesso.
+Nessun push eseguito. I controlli, lo staging e il backup hanno guardato $commit_sigillato:
+di $commit_adesso non sa niente nessuno, e pubblicarlo lo metterebbe online senza verifica.
+Qualcuno ha committato su main mentre questa pubblicazione girava: parlagli, poi rilancia
+la pubblicazione, che ricontrollera tutto sul commit nuovo."
+fi
+
 segnala_passo push
 printf 'PROGRESSO inizio push %s\n' "$(adesso)"
-git push origin HEAD:main
+git push origin "$commit_sigillato:main"
 printf 'PROGRESSO fine push %s esito=0\n' "$(adesso)"
-commit_spinto=$(git rev-parse HEAD)
+commit_spinto="$commit_sigillato"
 if [[ "$mode" == daily ]]; then
   mkdir -p -- "$STATE_DIR"
   printf '%s\n' "$today" > "$DAILY_STATE"

@@ -4854,6 +4854,18 @@ const CODA_CANONICA = [
   { voce: 185, nome: "video importato invisibile nuovo", stato: "Il video importato non si vede", pubblica: null },
   { voce: 213, nome: "trama testo non torna", stato: "La trama del testo non torna riaprendo il progetto", pubblica: null },
   { voce: 214, nome: "trama punti non selezionabile", stato: "Il testo con la trama Punti non si riesce a selezionare", pubblica: null },
+  // ── 24/8: le sei voci delle misure serali. Tutte `pubblica: null`: la 215
+  // e' un difetto di sicurezza APERTO (mai su una pagina pubblica), le altre
+  // sono manutenzione interna. Righe aggiunte il 25/8: erano entrate in
+  // tabella e nell'ordine senza che nessuno aggiornasse questa coda, ed e'
+  // esattamente il rosso che queste due direzioni esistono per dare.
+  { voce: 215, nome: "chiave mcp senza ruolo", stato: "La chiave MCP si puo' ancora creare senza essere amministratore", pubblica: null },
+  { voce: 216, nome: "buchi reconcile 131", stato: "I tre buchi che il ramo reconcile-15-131 aveva chiuso e main no", pubblica: null },
+  { voce: 217, nome: "cron a vuoto", stato: "Un lavoro automatico gira a vuoto ogni cinque minuti da tre giorni", pubblica: null },
+  { voce: 218, nome: "rami doppioni", stato: "Trentadue rami doppioni da archiviare", pubblica: null },
+  { voce: 219, nome: "pr draft dimenticate", stato: "Due pull request in bozza dimenticate su GitHub", pubblica: null },
+  { voce: 220, nome: "voce invisibile nella lista", stato: "Una voce puo' entrare in ROADMAP.md e non comparire nella lista", pubblica: null },
+  { voce: 221, nome: "link brevi", stato: "I link condivisi sono lunghi 64 caratteri", pubblica: null },
   { voce: 186, nome: "tradurre tutto in tutte le lingue", stato: "Tradurre tutto in tutte le lingue partendo dall inglese", pubblica: null },
   { voce: 188, nome: "libreria delle forme frame", stato: "La libreria delle forme da 8 a molte", pubblica: null },
   { voce: 191, nome: "miniature dei template rotte", stato: "Le miniature dei template non si vedono", pubblica: null },

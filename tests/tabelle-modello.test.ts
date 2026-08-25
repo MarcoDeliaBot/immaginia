@@ -1,8 +1,10 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 
+import { JSON_KEYS } from "../src/features/editor/serialization-keys";
 import {
   creaTabella,
+  descriviTabella,
   tabellaDaCSV,
   tabellaInCSV,
   validaTabella,
@@ -78,4 +80,26 @@ test("154: tabella senza intestazione (per i dati che non ne hanno)", () => {
   const t = creaTabella(3, 3, { intestazione: false });
   assert.equal(t.righe[0]!.intestazione, false);
   assert.equal(t.celle[0]![0]!.intestazione, false);
+});
+
+test("154: il modello viaggia nel progetto salvato (chiave in JSON_KEYS)", () => {
+  // Senza questa chiave la tabella si salva come disegno qualunque: riaperta,
+  // le celle e le unioni non esistono più e nessun errore lo dice.
+  assert.ok(JSON_KEYS.includes("tabella"), '"tabella" manca da JSON_KEYS');
+});
+
+test("154: l'altText di una 4x3 dice dimensioni e intestazioni", () => {
+  const t = tabellaDaCSV("Nome,Prezzo,Data\nPenna,2,oggi\nQuaderno,3,ieri\nGomma,1,domani");
+  assert.equal(t.righe.length, 4);
+  assert.equal(t.colonne.length, 3);
+  assert.equal(descriviTabella(t), "Tabella 4x3. Intestazioni: Nome, Prezzo, Data");
+});
+
+test("154: l'altText senza intestazioni non le inventa", () => {
+  const senza = creaTabella(3, 2, { intestazione: false });
+  assert.equal(descriviTabella(senza), "Tabella 2x3");
+
+  // intestazione dichiarata ma vuota: annunciarla come «, , » sarebbe rumore
+  const vuota = creaTabella(2, 2);
+  assert.equal(descriviTabella(vuota), "Tabella 2x2");
 });

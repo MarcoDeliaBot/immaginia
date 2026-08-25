@@ -1,3 +1,20 @@
+// ─────────────────────────────────────────────────────────────────────────────
+// LA SCHEDA MCP NON STA PIÙ NELL'ACCOUNT (24/8, decisione di Marco).
+//
+// Fino a oggi questa suite verificava la scheda «Accesso AI e MCP» dentro
+// /account: creazione, copia e revoca della chiave. Quella scheda ora vive nel
+// pannello di controllo (/admin) — vedi test-mcp-admin.mjs, dove il flusso
+// completo è stato PORTATO, non perso.
+//
+// Qui resta la direzione opposta, che è quella che protegge i clienti: un
+// utente SENZA ruolo non deve trovare la scheda in /account — e non basta che
+// sia invisibile: il codice del pannello non deve proprio viaggiare, quindi
+// nessuna richiesta a /api/mcp/tokens deve partire dalla pagina.
+//
+// ⚠️ Questa prova è stata vista ROSSA sul codice di prima (scheda ancora in
+// /account) prima di applicare lo spostamento: una prova mai vista fallire
+// non aggancia niente (lezione del proxy immagini, 27/7).
+// ─────────────────────────────────────────────────────────────────────────────
 import { chromium } from "playwright";
 import { BASE_URL } from "./e2e-base.mjs";
 
@@ -15,7 +32,6 @@ const browser = await chromium.launch({
 });
 const context = await browser.newContext({
   viewport: { width: 1400, height: 900 },
-  permissions: ["clipboard-read", "clipboard-write"],
 });
 const page = await context.newPage();
 
@@ -53,94 +69,44 @@ await page.route("**/api/users/me", (route) =>
   }),
 );
 
-const rawToken = `img_pat_${"B".repeat(43)}`;
-let storedTokens = [];
-let createBody = null;
-let revokedId = null;
-await page.route("**/api/mcp/tokens**", async (route) => {
-  const method = route.request().method();
-  const url = new URL(route.request().url());
-  if (method === "POST") {
-    createBody = await route.request().postDataJSON();
-    storedTokens = [
-      {
-        id: "token-ui",
-        name: createBody.name,
-        prefix: "img_pat_BBBBBBBB…",
-        expiresAt: "2026-10-19T00:00:00.000Z",
-        lastUsedAt: null,
-      },
-    ];
-    return route.fulfill({
-      status: 200,
-      contentType: "application/json",
-      body: JSON.stringify({ data: { ...storedTokens[0], token: rawToken } }),
-    });
+// Il contatore è la parte che non si può imbrogliare: se il componente fosse
+// solo nascosto con un `if`, la sua fetch d'apertura partirebbe lo stesso.
+let richiesteTokens = 0;
+page.on("request", (request) => {
+  if (new URL(request.url()).pathname.startsWith("/api/mcp/tokens")) {
+    richiesteTokens += 1;
   }
-  if (method === "DELETE") {
-    revokedId = decodeURIComponent(url.pathname.split("/").at(-1));
-    storedTokens = storedTokens.filter((token) => token.id !== revokedId);
-    return route.fulfill({
-      status: 200,
-      contentType: "application/json",
-      body: JSON.stringify({ data: { id: revokedId } }),
-    });
-  }
-  return route.fulfill({
+});
+await page.route("**/api/mcp/tokens**", (route) =>
+  route.fulfill({
     status: 200,
     contentType: "application/json",
-    body: JSON.stringify({ data: storedTokens }),
-  });
-});
-
-const initialTokenLoad = page.waitForResponse(
-  (response) =>
-    new URL(response.url()).pathname === "/api/mcp/tokens" &&
-    response.request().method() === "GET",
+    body: JSON.stringify({ data: [] }),
+  }),
 );
+
 await page.goto(`${BASE_URL}/account`, {
   waitUntil: "domcontentloaded",
   timeout: 60_000,
 });
-await page.waitForSelector('[data-testid="mcp-access-panel"]', { timeout: 45_000 });
-await initialTokenLoad;
-check(await page.locator('[data-testid="mcp-access-panel"]').isVisible(), "l’account espone l’accesso MCP");
-check((await page.locator('[data-testid="mcp-token-secret"]').count()) === 0, "nessun segreto è mostrato prima della creazione");
+// La pagina è davvero montata quando il selettore lingua c'è: solo allora
+// l'assenza della scheda è una scelta e non un caricamento a metà.
+await page.waitForSelector('[data-testid="account-langs"]', { timeout: 45_000 });
 
-await page.fill('[data-testid="mcp-token-name"]', "Assistente personale");
-await page.click('[data-testid="mcp-token-create"]');
-await page.waitForSelector('[data-testid="mcp-token-secret"]');
 check(
-  createBody?.name === "Assistente personale",
-  `crea un PAT con un nome riconoscibile (${JSON.stringify(createBody)})`,
+  (await page.locator('[data-testid="mcp-access-panel"]').count()) === 0,
+  "un utente senza ruolo non trova la scheda MCP in /account",
 );
 check(
-  (await page.locator('[data-testid="mcp-token-secret"] input').inputValue()) === rawToken,
-  "mostra il token completo nella sola risposta di creazione",
+  (await page.locator('[data-testid="mcp-token-create"]').count()) === 0,
+  "nessun pulsante di creazione chiavi nella pagina account",
 );
-check(await page.getByText("img_pat_BBBBBBBB…").isVisible(), "nell’elenco conserva soltanto il prefisso sicuro");
-
-await page.click('[data-testid="mcp-token-copy"]');
-check((await page.evaluate(() => navigator.clipboard.readText())) === rawToken, "copia il PAT negli appunti su richiesta esplicita");
-
-page.once("dialog", (dialog) => dialog.accept());
-await page.click('[data-testid="mcp-token-revoke-token-ui"]');
-await page.waitForSelector('[data-testid="mcp-token-revoke-token-ui"]', { state: "detached" });
-check(revokedId === "token-ui", "la revoca indirizza esclusivamente il token scelto");
-
-storedTokens = [
-  {
-    id: "token-ui-2",
-    name: "Persistito",
-    prefix: "img_pat_CCCCCCCC…",
-    expiresAt: "2026-10-19T00:00:00.000Z",
-    lastUsedAt: null,
-  },
-];
-await page.reload({ waitUntil: "domcontentloaded", timeout: 60_000 });
-await page.waitForSelector('[data-testid="mcp-access-panel"]');
-await page.waitForSelector("text=img_pat_CCCCCCCC…");
-check((await page.locator('[data-testid="mcp-token-secret"]').count()) === 0, "un reload non può recuperare il PAT completo");
+// Due secondi di grazia: una fetch d'apertura non parte sempre nel primo frame.
+await page.waitForTimeout(2_000);
+check(
+  richiesteTokens === 0,
+  `la pagina account non interroga /api/mcp/tokens (partite: ${richiesteTokens})`,
+);
 
 await browser.close();
 console.log(`\nMCP account: ${total - failures.length}/${total} verifiche superate`);
@@ -148,4 +114,3 @@ if (failures.length) {
   console.error(failures.join("\n"));
   process.exit(1);
 }
-
