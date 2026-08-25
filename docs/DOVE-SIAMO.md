@@ -27,7 +27,7 @@
 
 | Totale attivo | Non iniziate | Parziali | In lavorazione | Bloccate | Posso farle io | Condivise/esterne |
 |---:|---:|---:|---:|---:|---:|---:|
-| **132** | **30** | **79** | **1** | **22** | **88** | **44** |
+| **133** | **31** | **79** | **1** | **22** | **89** | **44** |
 
 ## Lista operativa completa, in ordine di priorità
 
@@ -165,9 +165,10 @@
 | **130** | 🔴 **NON INIZIATA** | 🤖 Io | **218** | **Trentadue rami doppioni da archiviare — *censimento dei 44 rami, 24/8*** | NON INIZIATA. Misurato: dei 44 rami non fusi, 32 hanno il lavoro gia' dentro main in altra forma (verificato sul contenuto, non sulla parentela: --no-merged risponde alla domanda sbagliata). Restano 7 DA GUARDARE e 5… |
 | **131** | 🔴 **NON INIZIATA** | 🤖 Io | **219** | **Due pull request in bozza dimenticate su GitHub — *misurate il 24/8*** | NON INIZIATA. #18 «Document Immaginia strategy, economics, costs, and automation» (ramo agent/immaginia-master-plan, 9 agosto) e #7 «Define Immaginia operating system» (ramo agent/immaginia-operating-system, 31 luglio).… |
 | **132** | 🔴 **NON INIZIATA** | 🤖 Io | **220** | **Una voce puo' entrare in ROADMAP.md e non comparire nella lista — *trovato il 25/8 mentre inserivo le voci 215-219*** | Serve un cancello che confronti i due elenchi e diventi rosso se un numero sta di qua e non di la', nei due versi. |
+| **133** | 🔴 **NON INIZIATA** | 🤖 Io | **221** | **I link condivisi sono lunghi 64 caratteri — *chiesto da Marco il 25/8: «quando condividiamo il link e' enorme e brutto»*** | NON INIZIATA. Misurato: https://www.immaginia.com/d/0f26ce72-297b-423e-b675-1b9dbfc00d29 = 64 caratteri — 28 di dominio e percorso, 36 di UUID. La cura non richiede nessun servizio esterno: una tabella codice → progetto,… |
 
 <details>
-<summary><strong>Apri i dettagli completi delle 132 attività</strong></summary>
+<summary><strong>Apri i dettagli completi delle 133 attività</strong></summary>
 
 ### 1 · 106 · Proporzioni native dalla generazione all'editor — *riaperta il 13/8 dopo il collaudo vivo di Marco; integrata in locale il 17/8, non pubblicata*
 
@@ -1522,6 +1523,16 @@
 **Prossimo passo:** Serve un cancello che confronti i due elenchi e diventi rosso se un numero sta di qua e non di la', nei due versi.
 
 **Confine completo:** 🔴 NON INIZIATA. scripts/genera-lista.mjs costruisce docs/DOVE-SIAMO.md partendo dalla tavola «🔢 L'ORDINE DI PRIORITÀ»: una voce scritta solo nella tabella di dettaglio esiste in ROADMAP.md e non compare nel documento che si legge. ⚠️ E' successo davvero stamattina: cinque voci scritte e committate (9d457a2f), zero visibili, e il totale della lista era rimasto identico — me ne sono accorto solo perche' ho ricontato invece di fidarmi del commit. Serve un cancello che confronti i due elenchi e diventi rosso se un numero sta di qua e non di la', nei due versi. E' il difetto che fa perdere le cose: non cancella niente, rende invisibile.
+
+---
+
+### 133 · 221 · I link condivisi sono lunghi 64 caratteri — *chiesto da Marco il 25/8: «quando condividiamo il link e' enorme e brutto»*
+
+**🔴 NON INIZIATA** · **🤖 Io**
+
+**Prossimo passo:** NON INIZIATA. Misurato: https://www.immaginia.com/d/0f26ce72-297b-423e-b675-1b9dbfc00d29 = 64 caratteri — 28 di dominio e percorso, 36 di UUID. La cura non richiede nessun servizio esterno: una tabella codice → progetto,…
+
+**Confine completo:** 🔴 NON INIZIATA. Misurato: https://www.immaginia.com/d/0f26ce72-297b-423e-b675-1b9dbfc00d29 = 64 caratteri — 28 di dominio e percorso, 36 di UUID. La cura non richiede nessun servizio esterno: una tabella codice → progetto, una rotta che reindirizza, e un alfabeto senza caratteri ambigui (niente 0/O, niente 1/l, cosi' un codice si detta al telefono). ~100 righe. ⚠️ Solo indirizzi nostri: un abbreviatore generico sul nostro dominio finisce in tre settimane a servire phishing, e il dominio nelle liste nere. E' lo stesso difetto della release 54 in forma nuova. ⚠️ Con il conteggio dei clic dentro fin dall'inizio: aggiungerlo dopo vuol dire perdere i dati dei primi mesi, che sono quelli che dicono se la condivisione funziona. ⚠️ Da valutare: uno dei 123 domini gia' posseduti, se corto, porta il link a ~22 caratteri senza spendere niente.
 
 ---
 
