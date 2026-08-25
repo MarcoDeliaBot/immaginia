@@ -71,10 +71,12 @@ import { CommandPaletteHost } from "@/features/editor/components/command-palette
 import { useI18n } from "@/lib/i18n";
 import { annunciaDopoInserimento } from "@/features/editor/utils/editor-annuncio";
 import {
+  cellaSotto,
   depositaTrascinata,
   sorgenteTrascinata,
   trascinaUnImmagine,
 } from "@/features/editor/utils/editor-drop";
+import { CellaAccesa } from "@/features/editor/components/cella-accesa";
 // ⚠️ Solo il confronto: lo stato di elaborazione nel main e' quello DIFFERITO
 // (StatoElaborazioneAllaBisogna), che il ramo non conosceva.
 import { ConfrontoPrimaDopo } from "@/features/editor/components/confronto-prima-dopo";
@@ -1109,6 +1111,11 @@ export const Editor = ({ initialData, demo, initialTool }: EditorProps) => {
     targetIsImage: boolean;
   } | null>(null);
 
+  // VOCE 224: la cornice sotto il puntatore mentre si trascina una foto — il
+  // velo che dice «finira' qui». E' stato React, MAI un campo sugli oggetti:
+  // il sondaggio fotografa il canvas a ogni giro e lo spedirebbe come gesto.
+  const [cellaTrascinata, setCellaTrascinata] = useState<fabric.Object | null>(null);
+
   // ⚠️ Il progetto attivo NON si imposta più qui: vive nello stesso
   // `useLayoutEffect` che accende il divieto della demo. Il perché — una
   // corsa vera fra progetto reale e demo — è scritto lassù.
@@ -1648,8 +1655,18 @@ export const Editor = ({ initialData, demo, initialTool }: EditorProps) => {
               if (!editor || !trascinaUnImmagine(e.dataTransfer?.types)) return;
               e.preventDefault();
               e.dataTransfer.dropEffect = "copy";
+              // VOCE 224: il riquadro di destinazione si accende MENTRE si
+              // trascina, non al rilascio — e' li' che serve saperlo.
+              setCellaTrascinata(cellaSotto(editor.canvas, e.nativeEvent));
+            }}
+            onDragLeave={(e) => {
+              // Spegnersi solo uscendo DAVVERO dall'area: il sorvolo dei figli
+              // (canvas, veli) emette dragleave a raffica e farebbe sfarfallio.
+              if (e.currentTarget.contains(e.relatedTarget as Node)) return;
+              setCellaTrascinata(null);
             }}
             onDrop={(e) => {
+              setCellaTrascinata(null);
               if (!editor) return;
               // Si legge PRIMA di fermare l'evento: se non è un'immagine, il
               // rilascio resta di chi lo sa gestire.
@@ -1706,6 +1723,12 @@ export const Editor = ({ initialData, demo, initialTool }: EditorProps) => {
                 lo stesso ancoraggio della barra flottante. Fuori da questo
                 contenitore le coordinate non tornerebbero. */}
             <StatoElaborazioneAllaBisogna canvas={editor?.canvas} />
+            {/* ── IL RIQUADRO CHE SI ACCENDE (voce 224) ──
+                Trascinando una foto, la cella di destinazione; col pannello
+                Immagini aperto e una cornice scelta, la stessa cella — e' la
+                via da tastiera dello stesso gesto. Stesso ancoraggio assoluto
+                dei veli qui sopra. */}
+            <CellaAccesa editor={editor} cella={cellaTrascinata} activeTool={activeTool} />
             {/* ── IL CONFRONTO PRIMA/DOPO (voce 114) ──
                 Accanto allo stato di elaborazione, e per la stessa ragione: si
                 posiziona sulla trasformazione dell'oggetto a schermo, e fuori
