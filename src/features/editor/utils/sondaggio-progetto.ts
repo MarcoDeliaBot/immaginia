@@ -182,14 +182,59 @@ export const attaccaSondaggio = (
         continue;
       }
       if (inTrasformazione(canvas, gia)) continue;
+      // ⚠️ L'ECO NON SI RIAPPLICA (voce 223). Il giro rilegge dal server anche
+      // le PROPRIE operazioni, e qui arrivavano a `set` nella forma
+      // SERIALIZZATA. Per i campi la cui forma viva non e' quella serializzata
+      // — il `fill` di una cornice del collage e' un `fabric.Pattern` con la
+      // foto dentro — quel `set` rimpiazzava il Pattern vivo con l'oggetto
+      // morto: la foto compariva e un giro dopo il riquadro era nero. Un
+      // valore gia' identico alla forma serializzata corrente non si tocca.
+      const correnti = gia.toObject(JSON_KEYS) as Record<string, unknown>;
       const daImpostare: Record<string, unknown> = {};
       for (const campo of campi) {
         if (campo === CAMPO_CREA || campo === CAMPO_ELIMINA || campo === CAMPO_ORDINA) continue;
-        if (campo in vista.campi) daImpostare[campo] = vista.campi[campo];
+        if (!(campo in vista.campi)) continue;
+        if (JSON.stringify(vista.campi[campo] ?? null) === JSON.stringify(correnti[campo] ?? null)) continue;
+        daImpostare[campo] = vista.campi[campo];
       }
       if (Object.keys(daImpostare).length) {
-        gia.set(daImpostare as Partial<fabric.Object>);
-        gia.setCoords();
+        // Un fill/stroke DAVVERO nuovo (di un collaboratore) che ha la forma
+        // di un pattern serializzato non si mette con `set`: arriverebbe morto
+        // — nero — esattamente come l'eco. Si rivivifica prima, come fa il
+        // caricamento di Fabric (`Object._fromObject` → enlivenPatterns).
+        const daRivivere = ["fill", "stroke"].filter((campo) => {
+          const v = daImpostare[campo] as { source?: unknown } | null | undefined;
+          return Boolean(v && typeof v === "object" && v.source);
+        });
+        const applica = () => {
+          gia.set(daImpostare as Partial<fabric.Object>);
+          gia.setCoords();
+        };
+        if (daRivivere.length) {
+          (fabric.util as unknown as {
+            enlivenPatterns: (p: unknown[], cb: (vivi: unknown[]) => void) => void;
+          }).enlivenPatterns(
+            daRivivere.map((campo) => daImpostare[campo]),
+            (vivi) => {
+              if (fermo) return;
+              daRivivere.forEach((campo, i) => { daImpostare[campo] = vivi[i]; });
+              applica();
+              // Il pattern e' atterrato DOPO la fotografia del giro (stessa
+              // lezione di 0f8dd158): la foto si aggiorna per QUESTO id solo,
+              // altrimenti il diff successivo rispedirebbe il valore appena
+              // ricevuto come gesto locale.
+              if (foto && foto[id]) {
+                foto = {
+                  ...foto,
+                  [id]: { campi: gia.toObject(JSON_KEYS) as Record<string, unknown>, indice: foto[id].indice },
+                };
+              }
+              canvas.requestRenderAll();
+            },
+          );
+        } else {
+          applica();
+        }
       }
       if (campi.has(CAMPO_ORDINA) && vista.ordine !== null) muoviAlPiano(canvas, gia, vista.ordine);
     }
