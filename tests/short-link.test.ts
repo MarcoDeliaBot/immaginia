@@ -12,7 +12,7 @@ import {
   CODICE_CORTO,
   generaCodiceCorto,
   PERCORSO_CORTO,
-} from "../src/lib/server/short-link.ts";
+} from "../src/lib/server/short-link";
 
 test("l'alfabeto non contiene i caratteri ambigui", () => {
   for (const vietato of ["0", "O", "1", "l", "I"]) {
