@@ -296,7 +296,7 @@ export const AnteprimaGrande = ({
       <div className="flex shrink-0 items-center justify-between px-4 py-3">
         <span
           data-testid="anteprima-misure-vere"
-          className="text-[14px] font-medium tabular-nums text-primary-foreground/85"
+          className="text-[14px] font-medium tabular-nums text-su-scuro/85"
         >
           {larghezza} × {altezza} px
         </span>
@@ -307,7 +307,7 @@ export const AnteprimaGrande = ({
           aria-label={t("common.close")}
           title={`${t("common.close")} · Esc`}
           onClick={onChiudi}
-          className="rounded-full p-1.5 text-primary-foreground/70 hover:bg-primary-foreground/10 hover:text-primary-foreground"
+          className="rounded-full p-1.5 text-su-scuro/70 hover:bg-su-scuro/10 hover:text-su-scuro"
         >
           <X className="size-6" />
         </button>
