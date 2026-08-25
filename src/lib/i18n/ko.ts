@@ -538,6 +538,8 @@ export const ko: Record<TranslationKey, string> = {
   "account.recesso": "청약 철회 및 환불",
   "account.freeDesc": "무료 요금제를 사용 중입니다. Pro로 업그레이드하면 모든 것이 열립니다.",
   "account.proDesc": "Pro 회원이시네요. 감사합니다!",
+  "account.planProBeta": "Pro plan (open beta)",
+  "account.proBetaDesc": "During the open beta every Pro feature is unlocked for everyone, free. Monthly allowances — AI operations and storage — stay at the Free plan's levels: that's the number shown above. When the beta closes, keeping Pro features will take a subscription.",
   "account.firstName": "이름",
   "account.lastName": "성",
   "account.usageTitle": "Immaginia를 어떤 용도로 쓰시나요?",

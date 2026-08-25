@@ -12,6 +12,7 @@
 import Link from "next/link";
 import { SpazioCard } from "./spazio-card";
 import { QuotaAiCard } from "./quota-ai-card";
+import { useQuotaAi } from "./use-quota-ai";
 import { MetodiAccesso } from "./metodi-accesso";
 import { chiaveErroreAuth } from "@/features/auth/error-key";
 import { useEffect, useRef, useState } from "react";
@@ -143,12 +144,22 @@ const resizeAvatar = (file: File): Promise<Blob> =>
 const AccountPage = () => {
   const { t, lang, setLang } = useI18n();
   const session = useSession();
-  const { shouldBlock, isLoading } = usePaywall();
+  const { shouldBlock, isLoading, beta } = usePaywall();
   const billing = useBilling();
   const checkout = useCheckout();
+  const quotaAi = useQuotaAi();
 
   const email = session.data?.user?.email ?? "";
   const isPro = !shouldBlock && !isLoading;
+  // ── IL PRO DELLA BETA NON È IL PRO PAGATO, E LA SCHEDA LO DICE (24/8) ──
+  // Con la beta aperta /api/subscriptions/current risponde «attivo» a
+  // CHIUNQUE, pagante compreso: il flag `beta` da solo non basta. A separare i
+  // due è il piano delle quote, letto dalla STESSA risposta che riempie il
+  // contatore qui sopra («33 di 40»): finché le due schede leggono una fonte
+  // sola, non possono tornare a contraddirsi — che era il difetto. Se la quota
+  // non arriva, il riquadro suo si nasconde e qui resta il testo di sempre:
+  // nessuna contraddizione a schermo nemmeno nel guasto.
+  const proDallaBeta = isPro && beta && quotaAi.data?.piano === "gratis";
 
   // ── stato del form profilo ──
   const [firstName, setFirstName] = useState("");
@@ -748,14 +759,29 @@ const AccountPage = () => {
         </h2>
         <div className="flex flex-wrap items-center justify-between gap-4">
           <div>
-            <p className="text-[17px] font-semibold text-foreground">
-              {isPro ? t("account.planPro") : t("account.planFree")}
+            <p className="text-[17px] font-semibold text-foreground" data-testid="piano-titolo">
+              {proDallaBeta
+                ? t("account.planProBeta")
+                : isPro
+                ? t("account.planPro")
+                : t("account.planFree")}
             </p>
-            <p className="text-[14px] leading-snug text-muted-foreground">
-              {isPro ? t("account.proDesc") : t("account.freeDesc")}
+            <p
+              className="text-[14px] leading-snug text-muted-foreground"
+              data-testid="piano-descrizione"
+            >
+              {proDallaBeta
+                ? t("account.proBetaDesc")
+                : isPro
+                ? t("account.proDesc")
+                : t("account.freeDesc")}
             </p>
           </div>
-          {isPro ? (
+          {/* A chi ha il Pro dalla beta niente «Gestisci fatturazione»: non ha
+              un cliente Stripe, il portale fallirebbe. Gli si offre la via per
+              pagare davvero, che è anche l'unica risposta vera alla frase qui
+              sopra «quando la beta chiude». */}
+          {isPro && !proDallaBeta ? (
             <button
               type="button"
               data-testid="account-billing"

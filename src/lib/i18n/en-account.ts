@@ -29,6 +29,8 @@ export const enAccount = {
   "account.recesso": "Withdrawal and refunds",
   "account.freeDesc": "You're on the free plan. Upgrade to Pro to unlock everything.",
   "account.proDesc": "You're a Pro member. Thank you!",
+  "account.planProBeta": "Pro plan (open beta)",
+  "account.proBetaDesc": "During the open beta every Pro feature is unlocked for everyone, free. Monthly allowances — AI operations and storage — stay at the Free plan's levels: that's the number shown above. When the beta closes, keeping Pro features will take a subscription.",
   "account.firstName": "First name",
   "account.lastName": "Last name",
   "account.usageTitle": "What do you use Immaginia for?",

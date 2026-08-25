@@ -975,6 +975,8 @@ export const fi: Record<TranslationKey, string> = {
   "account.recesso": "Peruuttaminen ja hyvitys",
   "account.freeDesc": "Sinulla on ilmainen paketti. Siirry Pro-pakettiin avataksesi kaiken.",
   "account.proDesc": "Olet Pro-jäsen. Kiitos!",
+  "account.planProBeta": "Pro plan (open beta)",
+  "account.proBetaDesc": "During the open beta every Pro feature is unlocked for everyone, free. Monthly allowances — AI operations and storage — stay at the Free plan's levels: that's the number shown above. When the beta closes, keeping Pro features will take a subscription.",
 
   // Profilo account: nome, uso, avatar (19/7)
   "account.firstName": "Etunimi",

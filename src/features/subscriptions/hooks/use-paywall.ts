@@ -33,7 +33,7 @@ export const usePaywall = () => {
   const subscriptionModal = useSubscriptionModal();
 
   const dati = subscription as
-    | { active?: boolean; stato?: StatoAbbonamento; puoAprire?: boolean; puoCreare?: boolean }
+    | { active?: boolean; stato?: StatoAbbonamento; puoAprire?: boolean; puoCreare?: boolean; beta?: boolean }
     | undefined;
 
   const shouldBlock = isLoadingSubscription || !dati?.active;
@@ -50,6 +50,13 @@ export const usePaywall = () => {
     puoAprire: dati?.puoAprire ?? false,
     /** Può creare progetti nuovi e usare l'AI del Pro. */
     puoCreare: dati?.puoCreare ?? false,
+    /**
+     * Vero quando l'«attivo» viene dalla beta aperta. ⚠️ Finché la beta è
+     * aperta il server lo dice a CHIUNQUE, pagante compreso: da solo non
+     * distingue chi paga. Chi deve distinguerlo lo incrocia col piano delle
+     * quote (`useQuotaAi`), come fa la scheda del piano su /account.
+     */
+    beta: dati?.beta === true,
     triggerPaywall: () => {
       subscriptionModal.onOpen();
     },

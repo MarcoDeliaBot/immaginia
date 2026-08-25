@@ -183,7 +183,7 @@ export const SubtitlesPanel = ({
                   "rounded-xl border p-2.5",
                   // L'ambra resta ambra: di notte scende al fondo scuro della
                   // stessa famiglia invece di restare la velina chiara, che
-                  // sopra la scheda dava un grigio caldo (#A39FA1) con l'ambra
+                  // sopra la scheda dava un grigio caldo (A39FA1) con l'ambra
                   // scura del testo sopra a 2,71.
                   problems.length
                     ? "border-amber-300 bg-amber-50/60 dark:border-amber-700 dark:bg-amber-950/40"

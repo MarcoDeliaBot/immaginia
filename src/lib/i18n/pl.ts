@@ -975,6 +975,8 @@ export const pl: Record<TranslationKey, string> = {
   "account.recesso": "Odstąpienie od umowy i zwrot pieniędzy",
   "account.freeDesc": "Masz plan darmowy. Przejdź na Pro, aby odblokować wszystko.",
   "account.proDesc": "Jesteś użytkownikiem Pro. Dziękujemy!",
+  "account.planProBeta": "Pro plan (open beta)",
+  "account.proBetaDesc": "During the open beta every Pro feature is unlocked for everyone, free. Monthly allowances — AI operations and storage — stay at the Free plan's levels: that's the number shown above. When the beta closes, keeping Pro features will take a subscription.",
 
   // Profilo account: nome, uso, avatar (19/7)
   "account.firstName": "Imię",

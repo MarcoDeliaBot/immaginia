@@ -22,32 +22,12 @@
 // e chi guarda non penserebbe a un difetto, penserebbe di essersi visto
 // togliere qualcosa.
 // ─────────────────────────────────────────────────────────────────────────────
-import { useCallback, useEffect, useState } from "react";
-
-interface Stato {
-  usate: number;
-  quota: number;
-  restanti: number;
-  percentuale: number;
-  esaurita: boolean;
-  piano: "gratis" | "pro" | "ultra";
-}
+// Dal 24/8 la risposta arriva da `useQuotaAi`, condiviso con la scheda del
+// piano: una richiesta sola, e le due schede non possono più contraddirsi.
+import { useQuotaAi } from "./use-quota-ai";
 
 export const QuotaAiCard = () => {
-  const [dati, setDati] = useState<Stato | null>(null);
-
-  const carica = useCallback(async () => {
-    try {
-      const r = await fetch("/api/quota-ai");
-      const b = r.ok ? await r.json() : null;
-      setDati(b?.data ?? null);
-    } catch {
-      setDati(null);
-    }
-  }, []);
-  useEffect(() => {
-    void carica();
-  }, [carica]);
+  const { data: dati } = useQuotaAi();
 
   if (!dati) return null;
 

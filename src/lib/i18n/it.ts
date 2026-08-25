@@ -994,6 +994,8 @@ export const it: Record<TranslationKey, string> = {
   "account.recesso": "Recesso e rimborso",
   "account.freeDesc": "Stai usando Immaginia gratis. Passa a Pro per sbloccare tutto.",
   "account.proDesc": "Sei un membro Pro. Grazie!",
+  "account.planProBeta": "Piano Pro (beta aperta)",
+  "account.proBetaDesc": "Per tutta la beta aperta le funzioni Pro sono sbloccate per tutti, gratis. Le quote del mese — operazioni AI e spazio — restano quelle del Piano Gratuito: è il numero che leggi qui sopra. Quando la beta chiuderà, per tenere le funzioni Pro servirà l'abbonamento.",
 
   // Profilo account: nome, uso, avatar (19/7)
   "account.firstName": "Nome",

@@ -538,6 +538,8 @@ export const zh: Record<TranslationKey, string> = {
   "account.recesso": "退订与退款",
   "account.freeDesc": "你正在使用免费方案。升级到 Pro，解锁一切。",
   "account.proDesc": "你是 Pro 会员。谢谢！",
+  "account.planProBeta": "Pro plan (open beta)",
+  "account.proBetaDesc": "During the open beta every Pro feature is unlocked for everyone, free. Monthly allowances — AI operations and storage — stay at the Free plan's levels: that's the number shown above. When the beta closes, keeping Pro features will take a subscription.",
   "account.firstName": "名",
   "account.lastName": "姓",
   "account.usageTitle": "你用 Immaginia 做什么？",

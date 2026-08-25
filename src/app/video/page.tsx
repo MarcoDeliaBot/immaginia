@@ -2381,9 +2381,9 @@ export default function VideoStudioPage() {
 
   const canvasAspect = `${res.w} / ${res.h}`;
 
-  // Il guscio era `bg-[#F6F4FF]` e basta: un viola chiarissimo scritto a mano,
-  // che il tema non tocca. Di notte il testo dentro passa ai token
-  // (`--foreground` diventa #F4F3F7) e finiva bianco su bianco — 1,02 misurato
+  // Il guscio era il solo viola chiarissimo F6F4FF scritto a mano, che il tema
+  // non tocca. Di notte il testo dentro passa ai token (`--foreground` diventa
+  // quasi bianco, F4F3F7) e finiva bianco su bianco — 1,02 misurato
   // sul titolone e sui pulsanti, cioe' invisibile. Il fondo della notte e' il
   // token, non un viola nuovo: cosi' `text-foreground` (16,76) e
   // `text-muted-foreground` (7,22) atterrano al contrasto per cui sono stati

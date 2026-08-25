@@ -370,29 +370,46 @@ try {
   const posizioneTel = () =>
     tel.evaluate(() => Number(document.querySelector('[data-testid="confronto"]').dataset.posizione));
   const partenza = await posizioneTel();
-  // ⚠️ Eventi di puntatore con `pointerType: touch`: e' quello che manda un
-  // dito vero. Un `mouse.move` proverebbe un'altra strada del codice.
-  await tel.evaluate((b) => {
-    const m = document.querySelector('[data-testid="confronto-maniglia"]');
-    const cx = b.x + b.width / 2;
-    const cy = b.y + b.height / 2;
-    const opz = (x, y) => ({
-      bubbles: true,
-      cancelable: true,
-      composed: true,
-      pointerId: 7,
-      pointerType: "touch",
-      isPrimary: true,
-      clientX: x,
-      clientY: y,
+  // ── ⚠️ IL DITO E' VERO, NON UN `dispatchEvent` (16/8) ────────────────────
+  // Qui prima si costruivano a mano dei `new PointerEvent(..., {pointerType:
+  // "touch"})` e li si consegnava all'elemento. Quello NON e' un dito: e' un
+  // evento sintetico, `isTrusted` falso, che salta tutto il percorso di input
+  // del browser — la mappatura da tocco a puntatore, `touch-action`, la
+  // cattura del puntatore, la scelta del bersaglio sotto le coordinate. Una
+  // prova cosi' resta verde anche se il prodotto e' inservibile col dito vero:
+  // basta che il gestore React sia agganciato. E' la stessa famiglia di «una
+  // verifica che passa per il motivo sbagliato».
+  //
+  // `Input.dispatchTouchEvent` di CDP entra invece dal lato del BROWSER: gli
+  // eventi nascono fidati, il browser li traduce lui in `pointer*` con
+  // `pointerType: "touch"`, e `touch-action: none` sulla maniglia serve
+  // davvero a impedire lo scorrimento invece di essere una riga decorativa.
+  // Playwright non ha un gesto di trascinamento col dito (`touchscreen` fa
+  // solo `tap`), quindi il gesto si compone dei tre passi qui sotto.
+  const cdp = await ctxTel.newCDPSession(tel);
+  const cxTel = bersaglio.x + bersaglio.width / 2;
+  const cyTel = bersaglio.y + bersaglio.height / 2;
+  const dito = (type, x) =>
+    cdp.send("Input.dispatchTouchEvent", {
+      type,
+      touchPoints: type === "touchEnd" ? [] : [{ x, y: cyTel, id: 7 }],
     });
-    m.dispatchEvent(new PointerEvent("pointerdown", opz(cx, cy)));
-    m.dispatchEvent(new PointerEvent("pointermove", opz(cx - 50, cy)));
-    m.dispatchEvent(new PointerEvent("pointerup", opz(cx - 50, cy)));
-  }, bersaglio);
-  await tel.waitForTimeout(200);
+  await dito("touchStart", cxTel);
+  await dito("touchMove", cxTel - 25);
+  await dito("touchMove", cxTel - 50);
+  await tel.waitForTimeout(150);
   const arrivo = await posizioneTel();
-  check(arrivo !== partenza, `il dito trascina il cursore (${partenza} → ${arrivo})`);
+  await dito("touchEnd", cxTel - 50);
+  // Non basta «si e' mosso»: si chiede la DIREZIONE e la misura. Trascinando
+  // verso sinistra la tenda si chiude, quindi il numero deve SCENDERE, e di
+  // quanto lo dicono i pixel percorsi sulla larghezza dell'immagine.
+  const riquadroTel = await tel.evaluate(() => window.confrontoProva.riquadroOggetto());
+  const attesoTel = partenza - (50 / riquadroTel.width) * 100;
+  check(arrivo < partenza, `il dito VERO trascina il cursore (${partenza} → ${arrivo})`);
+  check(
+    Math.abs(arrivo - attesoTel) <= 3,
+    `e lo porta dove sono arrivati i pixel (${arrivo}, atteso ~${attesoTel.toFixed(1)})`,
+  );
 
   // La barra non deve uscire dallo schermo stretto.
   const dentro = await tel.evaluate(() => {
@@ -402,6 +419,41 @@ try {
     return r.left >= -1 && r.right <= window.innerWidth + 1 && r.top >= -1;
   });
   check(dentro, "sullo schermo stretto la barra resta dentro la finestra");
+  // ── ⚠️ I TRE COMANDI DELLA BARRA, MISURATI SUL TELEFONO (16/8) ──────────
+  // Fino a qui i 44 px erano provati in browser sulla SOLA maniglia; sui tre
+  // pulsanti li garantiva la lettura del foglio di stile in
+  // `confronto-integrazione.test.ts`. Leggere `min-height: 44px` nel CSS non
+  // dice che il pulsante SIA alto 44 px a schermo: una regola più specifica,
+  // un `flex` che comprime o una barra che trabocca lo smentiscono senza
+  // toccare quella riga. E la misura di sopra non basta: guarda il riquadro
+  // della BARRA, che `max-width` tiene dentro la finestra mentre il contenuto
+  // in `white-space: nowrap` le esce — cioè resterebbe verde con «Chiudi»
+  // fuori dallo schermo. Qui si misurano i pulsanti, uno per uno.
+  const comandiTel = await tel.evaluate(() =>
+    ["confronto-centro", "confronto-gira", "confronto-chiudi"].map((id) => {
+      const e = document.querySelector(`[data-testid="${id}"]`);
+      if (!e) return { id, largo: 0, alto: 0, dentro: false };
+      const r = e.getBoundingClientRect();
+      return {
+        id,
+        largo: Math.round(r.width),
+        alto: Math.round(r.height),
+        dentro: r.left >= -1 && r.right <= window.innerWidth + 1,
+      };
+    }),
+  );
+  const piccoli = comandiTel.filter((c) => c.largo < 44 || c.alto < 44);
+  check(
+    piccoli.length === 0,
+    `sul telefono i tre comandi si prendono col dito (${comandiTel
+      .map((c) => `${c.id} ${c.largo}x${c.alto}`)
+      .join(", ")})`,
+  );
+  const fuori = comandiTel.filter((c) => !c.dentro);
+  check(
+    fuori.length === 0,
+    `e restano dentro la finestra da 390 px (${fuori.map((c) => c.id).join(", ") || "tutti dentro"})`,
+  );
 
   check(errori.length === 0, `nessun errore in pagina, telefono compreso (${errori.join(" · ") || "nessuno"})`);
   await tel.close();
@@ -514,6 +566,35 @@ try {
   await vero.goto(`${BASE_URL}/demo`, { waitUntil: "domcontentloaded", timeout: 60_000 });
   await vero.waitForFunction(() => Boolean(window.__ed && window.__fabric), undefined, { timeout: 45_000 });
 
+  // ── ⚠️ L'IMPRONTA DEL FOGLIO, PRESA PRIMA DELL'IMMAGINE (16/8, corretta 25/8)
+  // Serve a provare la PROFONDITA' della cronologia senza indovinare.
+  // `getHistoryIndex()` non è sul contratto pubblico `Editor` — sta in
+  // `BuildEditorProps`, cioè dentro — quindi i passi si misurano per quello che
+  // si vede sul foglio, che è comunque la domanda vera.
+  // ⚠️ La prima stesura (dal ramo salvato il 18/8) pretendeva che UN solo
+  // Annulla dal filtro riportasse a PRIMA dell'immagine. È una premessa falsa:
+  // `object:added` salva (use-canvas-events), quindi aggiungere l'immagine è un
+  // passo SUO, com'è giusto — due gesti, due passi. E l'impronta sola non
+  // vedeva i filtri, cioè era cieca proprio sulla profondità che dichiarava di
+  // misurare. Ora i filtri si contano a parte: un Annulla toglie IL FILTRO,
+  // il secondo l'immagine — se il confronto infilasse un passo suo, il primo
+  // Annulla lascerebbe il filtro acceso e si vedrebbe qui.
+  const impronta = () =>
+    vero.evaluate(() =>
+      JSON.stringify({
+        oggetti: window.__ed.canvas.getObjects().length,
+        tipi: window.__ed.canvas.getObjects().map((o) => o.type),
+        immagini: window.__ed.canvas.getObjects().filter((o) => o.type === "image").length,
+      }),
+    );
+  const filtriAttivi = () =>
+    vero.evaluate(() =>
+      window.__ed.canvas
+        .getObjects()
+        .filter((o) => o.type === "image")
+        .reduce((n, o) => n + (o.filters || []).length, 0),
+    );
+  const improntaVuota = await impronta();
   // Immagine disegnata in casa: il foglio resta "pulito", che e' la condizione
   // in cui l'istantanea si puo' leggere. (Su un foglio "sporco" il confronto
   // non compare, ed e' voluto — lo dice `catturaIstantanea`.)
@@ -543,6 +624,7 @@ try {
   await vero.waitForTimeout(700);
 
   const oggettiPrima = await vero.evaluate(() => window.__ed.canvas.getObjects().length);
+  const improntaConImmagine = await impronta();
   await vero.locator('[data-testid="ft-filters"]').click();
   await vero.waitForTimeout(800);
   // ⚠️ IL FILTRO SI SCEGLIE PER NOME, NON PER POSIZIONE (15/8)
@@ -594,6 +676,15 @@ try {
       oggettiDopo === oggettiPrima,
       `e non aggiunge oggetti al foglio vero (${oggettiPrima} → ${oggettiDopo})`,
     );
+    // ⚠️ La tenda che COMPARE non deve toccare il foglio: nessun oggetto in
+    // più, nessuno di tipo diverso. È la prima metà di «non applica una
+    // seconda modifica»; la seconda metà — la profondità della cronologia — è
+    // in fondo alla sezione, dove un solo Annulla deve bastare.
+    const improntaConTenda = await impronta();
+    check(
+      improntaConTenda === improntaConImmagine,
+      `il confronto non modifica il foglio quando compare (${improntaConTenda})`,
+    );
     // ⚠️ `textContent` e non `innerText`: `innerText` restituisce il testo
     // COME LO DIPINGE IL CSS, quindi con un `text-transform: uppercase` in
     // mezzo si confronterebbe una stringa che nel codice non esiste.
@@ -610,6 +701,53 @@ try {
     await vero.waitForTimeout(300);
     const viviVero = await vero.evaluate(() => window.__blobVivi.size);
     check(viviVero === 0, `e chiudendo nell'editor vero il blob viene revocato (vivi: ${viviVero})`);
+    const improntaChiusa = await impronta();
+    check(
+      improntaChiusa === improntaConImmagine,
+      `e chiudere non applica una seconda modifica (${improntaChiusa})`,
+    );
+
+    // ── ⚠️ E OGNI GESTO VALE UN ANNULLA, NÉ UNO DI PIÙ NÉ UNO DI MENO ──────
+    // È la prova di PROFONDITA', e non si può fare coi booleani: `canUndo()` è
+    // già `true` prima del filtro, quindi un passo in più darebbe `true → true`
+    // e resterebbe verde proprio sul difetto da trovare. Due gesti (immagine,
+    // filtro), due passi: il PRIMO Annulla deve togliere il filtro e lasciare
+    // l'immagine, il SECONDO l'immagine. Se il confronto (o la sua chiusura)
+    // avesse infilato un passo suo, il primo Annulla lascerebbe il filtro
+    // acceso — ed è il controllo sui filtri a vederlo, non l'impronta, che i
+    // filtri non li conta.
+    check((await filtriAttivi()) >= 1, "controllo positivo: il filtro è acceso prima dell'Annulla");
+    await vero.evaluate(() => window.__ed.onUndo());
+    await vero.waitForTimeout(700);
+    const improntaAnnullata = await impronta();
+    check(
+      improntaAnnullata === improntaConImmagine && (await filtriAttivi()) === 0,
+      `il primo Annulla toglie il filtro e lascia l'immagine (${improntaAnnullata}, filtri ${await filtriAttivi()})`,
+    );
+    check(
+      (await vero.locator('[data-testid="confronto-prima"]').count()) === 0,
+      "e nell'editor vero l'Annulla non lascia una tenda appesa nel vuoto",
+    );
+    await vero.evaluate(() => window.__ed.onUndo());
+    await vero.waitForTimeout(700);
+    const improntaAnnullata2 = await impronta();
+    check(
+      improntaAnnullata2 === improntaVuota,
+      `il secondo Annulla riporta allo stato esatto di prima dell'immagine (${improntaAnnullata2} atteso ${improntaVuota})`,
+    );
+    await vero.evaluate(() => window.__ed.onRedo());
+    await vero.waitForTimeout(700);
+    const improntaRifatta = await impronta();
+    check(
+      improntaRifatta === improntaConImmagine && (await filtriAttivi()) === 0,
+      `un Rifai rimette l'immagine, ancora senza filtro (${improntaRifatta})`,
+    );
+    await vero.evaluate(() => window.__ed.onRedo());
+    await vero.waitForTimeout(700);
+    check(
+      (await impronta()) === improntaConImmagine && (await filtriAttivi()) >= 1,
+      "e il secondo Rifai riaccende il filtro: la cronologia è tutta lì",
+    );
   }
   check(errori.length === 0, `nessun errore nell'editor vero (${errori.join(" · ") || "nessuno"})`);
   await vero.close();
