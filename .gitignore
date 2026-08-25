@@ -134,3 +134,5 @@ banco/**/revisione.html
 # NEXT_DIST_DIR RISCRIVE tsconfig.json aggiungendo `.next-f3/types`: la cartella
 # resta fuori dal commit, e il tsconfig si rimette com'era prima di committare.
 .next-f3
+.next-tappaa
+.next-tappaa-rossa

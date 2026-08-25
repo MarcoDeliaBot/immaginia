@@ -11,6 +11,8 @@ import { zValidator } from "@hono/zod-validator";
 
 import { db as dbProduzione } from "@/db/drizzle";
 import {
+  projectOps,
+  projectPresence,
   projectReviewStates,
   projects,
   projectShareLinks,
@@ -19,6 +21,8 @@ import {
 } from "@/db/schema";
 import { consumeRateLimit, getClientIp } from "@/lib/rate-limit";
 import { ensureCollaborationTables } from "@/db/ensure-product-tables";
+import { can, isProjectRole, type ProjectRole } from "@/lib/project-workflow";
+import { rowsOf } from "@/lib/server/sql-rows";
 
 const hashToken = (token: string) =>
   createHash("sha256").update(token).digest("hex");
@@ -131,6 +135,36 @@ const activeLink = async (token: string) => {
   // c'è motivo di spiegare a un estraneo perché quel link non vale.
   if (link && eProgettoDemo(link.projectId)) return null;
   return link;
+};
+
+/**
+ * Il ruolo di chi bussa sul progetto: `owner` dalla riga del progetto, gli
+ * altri dalla tabella dei membri (`project_member`, la squadra della voce
+ * team). Sono i controlli GIÀ scritti — qui si riusano, non se ne inventano.
+ * La tabella dei membri può non esistere su un database giovane: in quel
+ * caso il ruolo è semplicemente nullo, come in `project-team.ts`.
+ */
+const projectRole = async (
+  projectId: string,
+  userId: string,
+): Promise<ProjectRole | null> => {
+  await ensureTables();
+  const own = await db
+    .select({ id: projects.id })
+    .from(projects)
+    .where(and(eq(projects.id, projectId), eq(projects.userId, userId)))
+    .limit(1);
+  if (own[0]) return "owner";
+  try {
+    const rows = rowsOf(await db.execute(sql`
+      SELECT "role" FROM "project_member"
+      WHERE "projectId" = ${projectId} AND "userId" = ${userId} LIMIT 1
+    `));
+    const role = rows[0]?.role;
+    return isProjectRole(role) ? role : null;
+  } catch {
+    return null;
+  }
 };
 
 const app = new Hono()
@@ -572,6 +606,155 @@ const app = new Hono()
               "updatedAt" = now()
         `);
         return c.json({ data: { status, actorName: guestName } });
+      } catch {
+        return c.json({ error: "unavailable" }, 503);
+      }
+    },
+  )
+  // ───────────────────────────────────────────────────────────────────────────
+  // VOCE 134 — TAPPA A: IL SONDAGGIO CON FUSIONE (disegno del 25/8)
+  //
+  // Il sondaggio NON decide niente: ogni client consegna le sue operazioni e
+  // chiede «cosa c'è dopo il mio orologio?». La convergenza la fa il nucleo
+  // (`progetto-collaborativo.ts`) dentro ogni client; qui c'è solo il registro
+  // ordinato (`seq`) e i due cancelli:
+  //  · l'identità è ALLA FONTE: `autore` lo scrive la sessione, mai il corpo
+  //    della richiesta;
+  //  · i permessi sono ALLA FONTE: un'operazione di chi non può scrivere
+  //    (`can(ruolo, "edit")` falso) NON entra nella storia — quindi non può
+  //    vincere una fusione dopo una riconnessione. Non spostare a valle.
+  //  · l'id dell'operazione è unico: rimandare dopo una riconnessione non
+  //    duplica (`ON CONFLICT DO NOTHING`).
+  // ⚠️ Egress (26/7): la lettura risponde SOLO le operazioni dopo il cursore
+  // dichiarato, mai il disegno intero. Una risposta vuota è pochi byte.
+  // ───────────────────────────────────────────────────────────────────────────
+  .post(
+    "/projects/:projectId/ops",
+    verifyAuth(),
+    zValidator("param", z.object({ projectId: z.string().min(1).max(100) })),
+    zValidator(
+      "json",
+      z.object({
+        ops: z
+          .array(
+            z.object({
+              id: z.string().min(1).max(100),
+              clock: z.number().int().min(1).max(1_000_000_000),
+              oggetto: z.string().min(1).max(200),
+              campo: z.string().min(1).max(100),
+              valore: z.unknown(),
+            }),
+          )
+          .min(1)
+          .max(200),
+      }),
+    ),
+    async (c) => {
+      const me = c.get("authUser").token?.id;
+      if (!me) return c.json({ error: "Unauthorized" }, 401);
+      const { projectId } = c.req.valid("param");
+      if (eProgettoDemo(projectId)) return c.json({ error: "not-found" }, 404);
+      const ip = getClientIp(c.req.raw.headers);
+      // Un giro di sondaggio ogni 2-3 s consegna al più una volta per giro:
+      // ~24 richieste al minuto per scheda. Il tetto lascia spazio a due
+      // schede dello stesso utente e ferma un ciclo impazzito.
+      const rate = consumeRateLimit(`collab-ops:${me}:${ip}`, 120, 60_000);
+      if (!rate.allowed) {
+        c.header("Retry-After", String(rate.retryAfter));
+        return c.json({ error: "rate-limit" }, 429);
+      }
+      try {
+        const ruolo = await projectRole(projectId, me);
+        if (!ruolo || !can(ruolo, "view")) return c.json({ error: "not-found" }, 404);
+        if (!can(ruolo, "edit")) return c.json({ error: "forbidden" }, 403);
+        const { ops } = c.req.valid("json");
+        const righe = ops.map((op) => ({
+          id: op.id,
+          projectId,
+          autore: me,
+          clock: op.clock,
+          oggetto: op.oggetto,
+          campo: op.campo,
+          valore: JSON.stringify(op.valore ?? null),
+        }));
+        // Il valore viaggia serializzato: un `crea` porta l'oggetto intero,
+        // ma mai megabyte — il disegno intero resta al salvataggio normale.
+        if (righe.some((r) => r.valore.length > 50_000)) {
+          return c.json({ error: "too-large" }, 413);
+        }
+        await db.insert(projectOps).values(righe).onConflictDoNothing({ target: projectOps.id });
+        return c.json({ data: { ricevute: righe.length } }, 201);
+      } catch {
+        return c.json({ error: "unavailable" }, 503);
+      }
+    },
+  )
+  .get(
+    "/projects/:projectId/ops",
+    verifyAuth(),
+    zValidator("param", z.object({ projectId: z.string().min(1).max(100) })),
+    zValidator("query", z.object({ after: z.coerce.number().int().min(0).default(0) })),
+    async (c) => {
+      const me = c.get("authUser").token?.id;
+      if (!me) return c.json({ error: "Unauthorized" }, 401);
+      const { projectId } = c.req.valid("param");
+      if (eProgettoDemo(projectId)) return c.json({ error: "not-found" }, 404);
+      const ip = getClientIp(c.req.raw.headers);
+      const rate = consumeRateLimit(`collab-poll:${me}:${ip}`, 120, 60_000);
+      if (!rate.allowed) {
+        c.header("Retry-After", String(rate.retryAfter));
+        return c.json({ error: "rate-limit" }, 429);
+      }
+      try {
+        const ruolo = await projectRole(projectId, me);
+        // Chi non ha nessun ruolo non sa nemmeno che il progetto esiste.
+        if (!ruolo || !can(ruolo, "view")) return c.json({ error: "not-found" }, 404);
+        const { after } = c.req.valid("query");
+        const adesso = new Date();
+        const nome = String(c.get("authUser").token?.name ?? "");
+        await db
+          .insert(projectPresence)
+          .values({ projectId, userId: me, nome, lastSeenAt: adesso })
+          .onConflictDoUpdate({
+            target: [projectPresence.projectId, projectPresence.userId],
+            set: { nome, lastSeenAt: adesso },
+          });
+        const [righe, presenze] = await Promise.all([
+          db
+            .select({
+              seq: projectOps.seq,
+              id: projectOps.id,
+              autore: projectOps.autore,
+              clock: projectOps.clock,
+              oggetto: projectOps.oggetto,
+              campo: projectOps.campo,
+              valore: projectOps.valore,
+            })
+            .from(projectOps)
+            .where(and(eq(projectOps.projectId, projectId), gt(projectOps.seq, after)))
+            .orderBy(asc(projectOps.seq))
+            .limit(500),
+          db
+            .select({ userId: projectPresence.userId, nome: projectPresence.nome })
+            .from(projectPresence)
+            .where(
+              and(
+                eq(projectPresence.projectId, projectId),
+                gt(projectPresence.lastSeenAt, new Date(adesso.getTime() - 10_000)),
+              ),
+            ),
+        ]);
+        const ops = righe.map((r) => ({
+          seq: r.seq,
+          id: r.id,
+          autore: r.autore,
+          clock: r.clock,
+          oggetto: r.oggetto,
+          campo: r.campo,
+          valore: JSON.parse(r.valore) as unknown,
+        }));
+        const cursore = ops.length ? ops[ops.length - 1].seq : after;
+        return c.json({ data: { ops, cursore, presenti: presenze, me, ruolo } });
       } catch {
         return c.json({ error: "unavailable" }, 503);
       }

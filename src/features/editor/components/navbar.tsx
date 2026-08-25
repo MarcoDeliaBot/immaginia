@@ -127,6 +127,12 @@ interface NavbarProps {
    * a mano in questo file è, da oggi, un difetto.
    */
   onEsci: (destinazione: Uscita) => void;
+  /**
+   * VOCE 134: chi sta lavorando ADESSO su questo progetto (dal sondaggio
+   * della collaborazione, senza chi guarda). Vuoto = si lavora da soli e la
+   * barra non mostra niente.
+   */
+  presenti?: Array<{ userId: string; nome: string }>;
 };
 
 // ─────────────────────────────────────────────────────────────────────────────
@@ -322,6 +328,7 @@ export const Navbar = ({
   onRename,
   onRenameDraft,
   onEsci,
+  presenti,
 }: NavbarProps) => {
   const { t } = useI18n();
   const router = useRouter();
@@ -1281,6 +1288,26 @@ export const Navbar = ({
               />
             </DropdownMenuContent>
           </DropdownMenu>
+          {/* VOCE 134: chi sta lavorando qui adesso. Solo iniziali e nome al
+              passaggio: la presenza è un fatto, non un pannello. */}
+          {presenti && presenti.length > 0 && (
+            <div
+              className="flex items-center -space-x-2"
+              data-testid="presenza-collaboratori"
+              aria-label={presenti.map((p) => p.nome || p.userId).join(", ")}
+            >
+              {presenti.slice(0, 5).map((p) => (
+                <span
+                  key={p.userId}
+                  data-testid="presenza-avatar"
+                  title={p.nome || p.userId}
+                  className="flex size-8 items-center justify-center rounded-full bg-primary text-[13px] font-semibold text-primary-foreground ring-2 ring-background"
+                >
+                  {(p.nome || p.userId).trim().slice(0, 2).toUpperCase()}
+                </span>
+              ))}
+            </div>
+          )}
           <UserButton />
         </div>
       </div>

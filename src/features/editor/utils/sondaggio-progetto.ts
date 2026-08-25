@@ -1,0 +1,274 @@
+// ─────────────────────────────────────────────────────────────────────────────
+// VOCE 134 — IL MOTORE DEL SONDAGGIO (tappa A del disegno del 25/8).
+//
+// Ogni 2,5 secondi: fotografa il foglio, trasforma i gesti in operazioni
+// (`diffFoto`), le consegna, chiede «cosa c'è dopo il mio cursore?» e applica
+// al canvas i VINCITORI calcolati dal nucleo (`progetto-collaborativo.ts`).
+// Il sondaggio non decide niente: la convergenza è tutta del nucleo, e che le
+// operazioni arrivino da qui o un domani da un WebSocket non cambia una riga
+// della fusione.
+//
+// Questo modulo si carica con un import dinamico dentro l'editor (come
+// `spell-engine`): sta in un chunk suo e non pesa sul bundle iniziale.
+//
+// La riconnessione è la strada normale, non un caso speciale: se la rete
+// cade, la coda locale resta e il cursore non avanza; al ritorno si rimanda
+// tutto, e l'id unico dell'operazione (`ON CONFLICT DO NOTHING` sul server)
+// garantisce che rimandare non duplichi mai.
+// ─────────────────────────────────────────────────────────────────────────────
+
+import { fabric } from "fabric";
+
+import { JSON_KEYS } from "../serialization-keys";
+import { isGuide } from "./grid-guides";
+import { findCanvasObjectById, getEditorObjectId } from "./object-id";
+import {
+  CAMPO_CREA,
+  CAMPO_ELIMINA,
+  CAMPO_ORDINA,
+  PROGETTO_VUOTO,
+  diffFoto,
+  eVivo,
+  fondiProgetto,
+  prossimoClock,
+  vistaOggetto,
+  type FotoCanvas,
+  type FotoOggetto,
+  type OperazioneProgetto,
+  type StatoProgetto,
+} from "./progetto-collaborativo";
+
+export interface PresenzaCollaboratore {
+  userId: string;
+  nome: string;
+}
+
+export interface OpzioniSondaggio {
+  /** Chiamata a ogni giro con chi c'è ADESSO (senza chi guarda). */
+  onPresenti?: (presenti: PresenzaCollaboratore[]) => void;
+  /** Il passo del sondaggio; il disegno dice 2-3 secondi. */
+  intervalloMs?: number;
+}
+
+const nuovoIdOp = () =>
+  `op_${typeof crypto !== "undefined" && crypto.randomUUID ? crypto.randomUUID() : `${Date.now()}_${Math.random().toString(36).slice(2)}`}`;
+
+/** Il foglio di lavoro e le guide sono servizio: non viaggiano mai. */
+const eDiServizio = (o: fabric.Object) => o.name === "clip" || isGuide(o);
+
+/**
+ * La fotografia del canvas. ⚠️ Un oggetto dentro una selezione multipla ha le
+ * coordinate RELATIVE al gruppo: fotografarlo adesso produrrebbe spostamenti
+ * falsi. Si tiene la foto precedente e lo si misura quando la selezione si
+ * scioglie e Fabric gli restituisce le coordinate assolute.
+ */
+const fotografa = (canvas: fabric.Canvas, prima: FotoCanvas): FotoCanvas => {
+  const foto: Record<string, FotoOggetto> = {};
+  let indice = 0;
+  for (const o of canvas.getObjects()) {
+    if (eDiServizio(o)) continue;
+    const id = getEditorObjectId(o);
+    if (!id) { indice += 1; continue; }
+    if ((o as { group?: unknown }).group) {
+      if (prima[id]) foto[id] = { campi: prima[id].campi, indice };
+    } else {
+      foto[id] = { campi: (o.toObject(JSON_KEYS) as Record<string, unknown>), indice };
+    }
+    indice += 1;
+  }
+  return foto;
+};
+
+/** L'utente lo sta trascinando ADESSO: non strappargli l'oggetto di mano. */
+const inTrasformazione = (canvas: fabric.Canvas, o: fabric.Object): boolean => {
+  const t = (canvas as unknown as { _currentTransform?: { target?: fabric.Object } })._currentTransform;
+  return Boolean(t && t.target === o) || Boolean((o as { group?: unknown }).group);
+};
+
+/** Porta `o` al piano `ordine`, contando solo gli oggetti non di servizio. */
+const muoviAlPiano = (canvas: fabric.Canvas, o: fabric.Object, ordine: number) => {
+  const utente = canvas.getObjects().filter((x) => !eDiServizio(x));
+  const bersaglio = utente[Math.min(ordine, utente.length - 1)];
+  const assoluto = bersaglio ? canvas.getObjects().indexOf(bersaglio) : canvas.getObjects().length - 1;
+  if (assoluto >= 0) canvas.moveTo(o, assoluto);
+};
+
+/**
+ * Attacca il sondaggio a un canvas. Restituisce la funzione che lo stacca.
+ * `projectId` è la stanza: stanza = progetto, entra chi passa i controlli
+ * già scritti sul server (padrone o membro).
+ */
+export const attaccaSondaggio = (
+  canvas: fabric.Canvas,
+  projectId: string,
+  opzioni: OpzioniSondaggio = {},
+): (() => void) => {
+  const passo = opzioni.intervalloMs ?? 2500;
+  const via = `/api/collaboration/projects/${encodeURIComponent(projectId)}/ops`;
+
+  let stato: StatoProgetto = PROGETTO_VUOTO;
+  let cursore = 0;
+  let me: string | null = null;
+  let coda: OperazioneProgetto[] = [];
+  /** null = riscaldamento: il caricamento del progetto non è un gesto. */
+  let foto: FotoCanvas | null = null;
+  let giri = 0;
+  let fermo = false;
+  let inGiro = false;
+  let solaLettura = false;
+
+  /** Applica al canvas i vincitori dei campi toccati da queste operazioni. */
+  const applicaVincitori = (ricevute: readonly OperazioneProgetto[]) => {
+    const perOggetto = new Map<string, Set<string>>();
+    for (const op of ricevute) {
+      const campi = perOggetto.get(op.oggetto) ?? new Set<string>();
+      campi.add(op.campo);
+      perOggetto.set(op.oggetto, campi);
+    }
+    for (const [id, campi] of perOggetto) {
+      const gia = findCanvasObjectById(canvas, id);
+      if (!eVivo(stato, id)) {
+        if (gia) canvas.remove(gia);
+        continue;
+      }
+      const vista = vistaOggetto(stato, id);
+      if (!vista) continue;
+      if (!gia) {
+        const seriale = {
+          ...(typeof vista.base === "object" && vista.base ? vista.base : {}),
+          ...vista.campi,
+          objectId: id,
+        };
+        fabric.util.enlivenObjects(
+          [seriale],
+          (nati: fabric.Object[]) => {
+            const nato = nati[0];
+            if (!nato || fermo) return;
+            (nato as unknown as { objectId: string }).objectId = id;
+            canvas.add(nato);
+            if (vista.ordine !== null) muoviAlPiano(canvas, nato, vista.ordine);
+            canvas.requestRenderAll();
+          },
+          "fabric",
+        );
+        continue;
+      }
+      if (inTrasformazione(canvas, gia)) continue;
+      const daImpostare: Record<string, unknown> = {};
+      for (const campo of campi) {
+        if (campo === CAMPO_CREA || campo === CAMPO_ELIMINA || campo === CAMPO_ORDINA) continue;
+        if (campo in vista.campi) daImpostare[campo] = vista.campi[campo];
+      }
+      if (Object.keys(daImpostare).length) {
+        gia.set(daImpostare as Partial<fabric.Object>);
+        gia.setCoords();
+      }
+      if (campi.has(CAMPO_ORDINA) && vista.ordine !== null) muoviAlPiano(canvas, gia, vista.ordine);
+    }
+    canvas.requestRenderAll();
+  };
+
+  const giro = async () => {
+    if (fermo || inGiro) return;
+    // Una scheda nascosta non è una presenza: il sondaggio tace.
+    if (typeof document !== "undefined" && document.hidden) return;
+    inGiro = true;
+    try {
+      giri += 1;
+      // 1) i gesti locali diventano operazioni (solo a riscaldamento finito)
+      if (me && !solaLettura && foto) {
+        const adesso = fotografa(canvas, foto);
+        const cambi = diffFoto(foto, adesso);
+        if (cambi.length) {
+          // ⚠️ La nascita pigra: un campo che cambia su un oggetto che la
+          // storia non conosce (nato nel riscaldamento, o parte del documento
+          // base) viaggia preceduto dal suo `crea`, altrimenti chi riceve non
+          // ha niente da materializzare. Per chi l'oggetto ce l'ha già il
+          // `crea` è innocuo: si applica solo a chi non lo vede.
+          const nascite = new Set<string>();
+          const completi: typeof cambi = [];
+          for (const c of cambi) {
+            if (c.campo === CAMPO_CREA) nascite.add(c.oggetto);
+            else if (
+              c.campo !== CAMPO_ELIMINA &&
+              !nascite.has(c.oggetto) &&
+              !stato.oggetti[c.oggetto]?.campi[CAMPO_CREA] &&
+              adesso[c.oggetto]
+            ) {
+              completi.push({ oggetto: c.oggetto, campo: CAMPO_CREA, valore: adesso[c.oggetto].campi });
+              nascite.add(c.oggetto);
+            }
+            completi.push(c);
+          }
+          const clock = prossimoClock(stato);
+          const nuove = completi.map((c) => ({ id: nuovoIdOp(), autore: me as string, clock, ...c }));
+          stato = fondiProgetto(stato, { operazioni: nuove, oggetti: {} });
+          coda.push(...nuove);
+          foto = adesso;
+        }
+      }
+      // 2) la consegna: se fallisce la coda resta, e rimandare non duplica
+      if (me && !solaLettura && coda.length) {
+        const r = await fetch(via, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            ops: coda.map((op) => ({
+              id: op.id, clock: op.clock, oggetto: op.oggetto, campo: op.campo, valore: op.valore,
+            })),
+          }),
+        });
+        if (r.ok) coda = [];
+        // Il server ha respinto ALLA FONTE: chi non può scrivere smette di
+        // provarci — le sue operazioni non entreranno mai nella storia.
+        else if (r.status === 403 || r.status === 404) { solaLettura = true; coda = []; }
+      }
+      // 3) la lettura: solo ciò che viene dopo il cursore, mai il disegno intero
+      const r = await fetch(`${via}?after=${cursore}`);
+      if (r.ok) {
+        const { data } = (await r.json()) as {
+          data: {
+            ops: Array<OperazioneProgetto & { seq: number }>;
+            cursore: number;
+            presenti: PresenzaCollaboratore[];
+            me: string;
+          };
+        };
+        me ??= String(data.me ?? "");
+        opzioni.onPresenti?.((data.presenti ?? []).filter((p) => p.userId !== data.me));
+        const ricevute: OperazioneProgetto[] = (data.ops ?? []).map((op) => ({
+          id: op.id, autore: op.autore, clock: op.clock,
+          oggetto: op.oggetto, campo: op.campo, valore: op.valore,
+        }));
+        if (ricevute.length) {
+          stato = fondiProgetto(stato, { operazioni: ricevute, oggetti: {} });
+          if (foto) {
+            applicaVincitori(ricevute);
+            foto = fotografa(canvas, foto);
+          }
+        }
+        cursore = data.cursore ?? cursore;
+      }
+      // Il riscaldamento finisce quando il foglio ha caricato (o comunque al
+      // quarto giro, per i progetti vuoti): da lì il diff misura solo i gesti.
+      if (!foto && me) {
+        const caricato = canvas.getObjects().some((o) => !eDiServizio(o));
+        if ((giri >= 2 && caricato) || giri >= 4) {
+          if (stato.operazioni.length) applicaVincitori(stato.operazioni);
+          foto = fotografa(canvas, {});
+        }
+      }
+    } catch {
+      // Rete caduta: coda e cursore restano com'erano, il prossimo giro riprova.
+    } finally {
+      inGiro = false;
+    }
+  };
+
+  void giro();
+  const orologio = setInterval(() => { void giro(); }, passo);
+  return () => {
+    fermo = true;
+    clearInterval(orologio);
+  };
+};

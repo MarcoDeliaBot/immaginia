@@ -167,6 +167,26 @@ export const ensureCollaborationTables = async (): Promise<void> => {
       )
     `);
     await db.execute(sql`CREATE INDEX IF NOT EXISTS "project_version_idx" ON "project_version" ("projectId", "createdAt")`);
+    // Voce 134 (tappa A): la storia delle operazioni e la presenza del
+    // sondaggio. `seq` è il cursore; `id` unico rende idempotente il rinvio.
+    await db.execute(sql`
+      CREATE TABLE IF NOT EXISTS "project_ops" (
+        "seq" bigserial PRIMARY KEY, "id" text NOT NULL UNIQUE,
+        "projectId" text NOT NULL, "autore" text NOT NULL,
+        "clock" integer NOT NULL, "oggetto" text NOT NULL,
+        "campo" text NOT NULL, "valore" text NOT NULL,
+        "createdAt" timestamp NOT NULL DEFAULT now()
+      )
+    `);
+    await db.execute(sql`CREATE INDEX IF NOT EXISTS "project_ops_project_idx" ON "project_ops" ("projectId", "seq")`);
+    await db.execute(sql`
+      CREATE TABLE IF NOT EXISTS "project_presence" (
+        "projectId" text NOT NULL, "userId" text NOT NULL,
+        "nome" text NOT NULL DEFAULT '',
+        "lastSeenAt" timestamp NOT NULL DEFAULT now(),
+        PRIMARY KEY ("projectId", "userId")
+      )
+    `);
     collaborationReady = true;
   })();
   try {

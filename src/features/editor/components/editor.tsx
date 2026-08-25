@@ -1404,6 +1404,40 @@ export const Editor = ({ initialData, demo, initialTool }: EditorProps) => {
       .catch(() => {});
   }, [editor?.canvas]);
 
+  // ── VOCE 134: il sondaggio della collaborazione simultanea (tappa A) ─────
+  // Motore lazy come lo spellcheck: chunk separato, niente peso sul bundle
+  // iniziale. Dipendenze [canvas, id, demo] e NON [editor]: l'editor viene
+  // ricostruito a ogni salvataggio e il ciclo non deve rismontarsi (gotcha
+  // del 26/7 sui pannelli agganciati a `editor`).
+  const [presenti, setPresenti] = useState<Array<{ userId: string; nome: string }>>([]);
+  const canvasPerSondaggio = editor?.canvas;
+  useEffect(() => {
+    if (!canvasPerSondaggio || demo) return;
+    let stacca: (() => void) | undefined;
+    let vivo = true;
+    import("@/features/editor/utils/sondaggio-progetto")
+      .then((m) => {
+        if (!vivo) return;
+        // Il passo si può accorciare SOLO in sviluppo/E2E (stesso cancello
+        // dell'esposizione di `__ed`): le prove non aspettano 2,5 s a giro.
+        const passoDiProva =
+          (process.env.NODE_ENV === "development" ||
+            process.env.NEXT_PUBLIC_E2E === "true") &&
+          typeof (window as unknown as { __SONDAGGIO_MS__?: unknown }).__SONDAGGIO_MS__ === "number"
+            ? (window as unknown as { __SONDAGGIO_MS__: number }).__SONDAGGIO_MS__
+            : undefined;
+        stacca = m.attaccaSondaggio(canvasPerSondaggio, initialData.id, {
+          onPresenti: setPresenti,
+          intervalloMs: passoDiProva,
+        });
+      })
+      .catch(() => {});
+    return () => {
+      vivo = false;
+      stacca?.();
+    };
+  }, [canvasPerSondaggio, demo, initialData.id]);
+
   // Hook di test: disponibile in sviluppo e nel build isolato di GitHub
   // Actions. Vercel non imposta NEXT_PUBLIC_E2E, quindi nel prodotto il ramo
   // resta morto e l'editor non viene esposto su window.
@@ -1538,6 +1572,7 @@ export const Editor = ({ initialData, demo, initialTool }: EditorProps) => {
       <Navbar
 
           onSaveNow={() => editorRef.current?.save?.(true) ?? editor?.save?.(true)}
+        presenti={presenti}
         id={initialData.id}
         editor={editor}
         activeTool={activeTool}
