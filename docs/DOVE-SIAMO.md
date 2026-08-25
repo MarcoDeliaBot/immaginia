@@ -27,7 +27,7 @@
 
 | Totale attivo | Non iniziate | Parziali | In lavorazione | Bloccate | Posso farle io | Condivise/esterne |
 |---:|---:|---:|---:|---:|---:|---:|
-| **136** | **34** | **79** | **1** | **22** | **92** | **44** |
+| **137** | **35** | **79** | **1** | **22** | **93** | **44** |
 
 ## Lista operativa completa, in ordine di priorità
 
@@ -169,9 +169,10 @@
 | **134** | 🔴 **NON INIZIATA** | 🤖 Io | **222** | **Le trame del testo non si vedono, e al rientro sparisce il lavoro — *trovato da Marco il 25/8 alle 21:30, collaudando i 60 commit appena pubblicati*** | NON INIZIATA. Segnalazione con schermata: tre scritte «PUNTI», «QUADRATI», «GRANA», con «Punti» selezionato nel pannello Trame, e sul testo nessuna trama visibile. Secondo sintomo, parole di Marco: *«questo succede ogni… |
 | **135** | 🔴 **NON INIZIATA** | 🤖 Io | **223** | **Nel collage fotografico le foto compaiono e poi spariscono — *trovato da Marco il 25/8, collaudando la pubblicazione*** | Da riprodurre e da confrontare con la voce 222: se il difetto e' lo stesso, va chiuso una volta sola. |
 | **136** | 🔴 **NON INIZIATA** | 🤖 Io | **224** | **Trascinando una foto nel collage non si vede dove finira' — *trovato da Marco il 25/8*** | Serve un segnale visibile sul riquadro di destinazione mentre il puntatore ci passa sopra, e la stessa cosa da tastiera per chi non usa il mouse. |
+| **137** | 🔴 **NON INIZIATA** | 🤖 Io | **225** | **Dal pannello Livelli non si possono scegliere piu' elementi, e provandoci la selezione sparisce — *trovato da Marco il 25/8, collaudando la pubblicazione*** | Serve la scelta multipla con i tasti che chiunque si aspetta (Ctrl/Cmd per aggiungere, Maiusc per l'intervallo), la tela e il pannello che mostrano sempre la stessa scelta, e le stesse operazioni di gruppo gia' possibili… |
 
 <details>
-<summary><strong>Apri i dettagli completi delle 136 attività</strong></summary>
+<summary><strong>Apri i dettagli completi delle 137 attività</strong></summary>
 
 ### 1 · 106 · Proporzioni native dalla generazione all'editor — *riaperta il 13/8 dopo il collaudo vivo di Marco; integrata in locale il 17/8, non pubblicata*
 
@@ -1566,6 +1567,16 @@
 **Prossimo passo:** Serve un segnale visibile sul riquadro di destinazione mentre il puntatore ci passa sopra, e la stessa cosa da tastiera per chi non usa il mouse.
 
 **Confine completo:** 🔴 NON INIZIATA. Difetto d'uso, non di dati. Serve un segnale visibile sul riquadro di destinazione mentre il puntatore ci passa sopra, e la stessa cosa da tastiera per chi non usa il mouse.
+
+---
+
+### 137 · 225 · Dal pannello Livelli non si possono scegliere piu' elementi, e provandoci la selezione sparisce — *trovato da Marco il 25/8, collaudando la pubblicazione*
+
+**🔴 NON INIZIATA** · **🤖 Io**
+
+**Prossimo passo:** Serve la scelta multipla con i tasti che chiunque si aspetta (Ctrl/Cmd per aggiungere, Maiusc per l'intervallo), la tela e il pannello che mostrano sempre la stessa scelta, e le stesse operazioni di gruppo gia' possibili…
+
+**Confine completo:** 🔴 NON INIZIATA. Oggi: un elemento scelto in Livelli si vede selezionato; due e la selezione sparisce. Serve la scelta multipla con i tasti che chiunque si aspetta (Ctrl/Cmd per aggiungere, Maiusc per l'intervallo), la tela e il pannello che mostrano sempre la stessa scelta, e le stesse operazioni di gruppo gia' possibili sulla tela. Da provare anche da tastiera, non solo col mouse. Nessuna prova copriva il caso: il pannello Livelli non ha una prova che scelga due elementi e guardi cosa resta scelto.
 
 ---
 
