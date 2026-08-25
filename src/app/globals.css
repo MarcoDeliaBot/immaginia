@@ -46,6 +46,28 @@ body {
     --palcoscenico: #1B1B1F;
     --su-palcoscenico: #94A3B8;
 
+    /* ── LA CARTA SOTTO UN CODICE DA LEGGERE (voce 132) ──
+     * Il bianco che un QR o un codice a barre PRETENDE sotto e attorno a se'
+     * per essere inquadrato da un telefono. Non e' una scelta di stile: e' il
+     * margine di quiete: senza, il lettore non riconosce dove finisce il
+     * codice. Le librerie disegnano il codice su bianco (`qr-code-styling`
+     * con `backgroundOptions: #ffffff`, `JsBarcode` con `background:
+     * #ffffff`), e il riquadro attorno deve continuare quel bianco, non
+     * interromperlo.
+     * Sta FUORI dai due temi apposta, come `--palcoscenico`: se seguisse il
+     * tema, di notte il margine attorno al codice diventerebbe scuro mentre
+     * il codice resta bianco, e resterebbe una cornice scura a un pixel dalle
+     * barre nere. Sopra un fondo che non puo' cambiare, il pixel non cambia.
+     * ⚠️ Ha il nome del suo MESTIERE, non del suo colore. `bg-white` dice
+     * «bianco» e non fa vedere quando viene violato; `bg-carta-codice` dice
+     * «qui sotto ci va un codice» — e su un pannello qualunque si legge
+     * subito che e' falso. E' la stessa ragione per cui esistono
+     * `--su-scuro` e `--palcoscenico`.
+     * ⚠️ E' una TERNA HSL e si consuma con `hsl(var(--carta-codice))`, per la
+     * ragione dell'alfa gia' scritta sotto `--su-scuro`: un token dichiarato
+     * come colore intero perde in silenzio tutte le classi con l'opacita'. */
+    --carta-codice: 0 0% 100%;         /* bianco puro, fisso nei due temi */
+
     --secondary: 260 53% 97%;          /* surface-2 #F5F2FB */
     --secondary-foreground: 250 42% 14%;
 
