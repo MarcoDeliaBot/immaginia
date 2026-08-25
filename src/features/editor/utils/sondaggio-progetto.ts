@@ -38,6 +38,14 @@ import {
   type StatoProgetto,
 } from "./progetto-collaborativo";
 
+// Il confine del caricamento (voce 95): la reidratazione passa da qui, MAI
+// dalla primitiva grezza — un'immagine filtrata ricevuta da un collaboratore
+// ri-congelerebbe il canvas con applyFilters sincrono. Import dinamico come in
+// use-clipboard: il confine non entra nel chunk del sondaggio.
+const enliveniSenzaCongelare = (
+  ...a: Parameters<typeof import("./carica-async")["enliveniSenzaCongelare"]>
+) => import("./carica-async").then((m) => m.enliveniSenzaCongelare(...a));
+
 export interface PresenzaCollaboratore {
   userId: string;
   nome: string;
@@ -139,18 +147,16 @@ export const attaccaSondaggio = (
           ...vista.campi,
           objectId: id,
         };
-        fabric.util.enlivenObjects(
-          [seriale],
-          (nati: fabric.Object[]) => {
-            const nato = nati[0];
+        void enliveniSenzaCongelare([seriale])
+          .then((nati) => {
+            const nato = nati[0] as fabric.Object | undefined;
             if (!nato || fermo) return;
             (nato as unknown as { objectId: string }).objectId = id;
             canvas.add(nato);
             if (vista.ordine !== null) muoviAlPiano(canvas, nato, vista.ordine);
             canvas.requestRenderAll();
-          },
-          "fabric",
-        );
+          })
+          .catch((e) => console.error("[sondaggio] reidratazione fallita", e));
         continue;
       }
       if (inTrasformazione(canvas, gia)) continue;
