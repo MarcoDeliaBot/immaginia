@@ -77,7 +77,11 @@ const tabelleRete = (): Map<string, { cols: Set<string>; funzione: string }> => 
   funzioni.forEach((f, k) => {
     if (k + 1 < funzioni.length) f.a = funzioni[k + 1].da;
   });
-  const TIPI = "text|boolean|integer|timestamp|serial|jsonb|numeric|bigint|real|date|uuid";
+  // ⚠️ `bigserial` PRIMA di `bigint`/`serial`: e' un tipo a se' in Postgres
+  // (project_ops.seq, 25/8) e nessuna delle due alternative corte lo copre —
+  // senza, il riconoscitore non conta una colonna che la CREATE TABLE crea
+  // davvero, e il rosso accusa la rete di un buco che non ha.
+  const TIPI = "text|boolean|integer|timestamp|bigserial|serial|jsonb|numeric|bigint|real|date|uuid";
   for (const f of funzioni) {
     const blocco = rete.slice(f.da, f.a);
     for (const ct of blocco.matchAll(/CREATE TABLE IF NOT EXISTS "([^"]+)"\s*\(([\s\S]*?)\n\s*\)/g)) {
