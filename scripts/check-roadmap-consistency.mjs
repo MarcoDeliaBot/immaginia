@@ -4871,8 +4871,9 @@ const CODA_CANONICA = [
   { voce: 226, nome: "nascondere i pannelli dell'editor", stato: "Non si possono nascondere i pannelli dell'editor", pubblica: null },
   // ── 26/8: la 228 nasce dal collaudo di Marco su /modelli in produzione
   // (decine di schede rotte). I built-in sono coperti dalla prova della 227;
-  // questa sorveglia i dinamici della tabella `projects`. `pubblica: null`:
-  // e' un difetto da misurare, non una promessa.
+  // questa sorveglia i dinamici della tabella `projects`. Misurato sul vivo
+  // (25/8): 53 immagini, 28 rotte, tutte 422 — la rotta rifiuta gli SVG.
+  // `pubblica: null`: e' un difetto, non una promessa.
   { voce: 228, nome: "miniature dei modelli dal database", stato: "Su /modelli le miniature dei modelli del database si rompono", pubblica: null },
   { voce: 186, nome: "tradurre tutto in tutte le lingue", stato: "Tradurre tutto in tutte le lingue partendo dall inglese", pubblica: null },
   { voce: 188, nome: "libreria delle forme frame", stato: "La libreria delle forme da 8 a molte", pubblica: null },
