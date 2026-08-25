@@ -27,7 +27,7 @@
 
 | Totale attivo | Non iniziate | Parziali | In lavorazione | Bloccate | Posso farle io | Condivise/esterne |
 |---:|---:|---:|---:|---:|---:|---:|
-| **137** | **35** | **79** | **1** | **22** | **93** | **44** |
+| **138** | **36** | **79** | **1** | **22** | **94** | **44** |
 
 ## Lista operativa completa, in ordine di priorità
 
@@ -170,9 +170,10 @@
 | **135** | 🔴 **NON INIZIATA** | 🤖 Io | **223** | **Nel collage fotografico le foto compaiono e poi spariscono — *trovato da Marco il 25/8, collaudando la pubblicazione*** | Da riprodurre e da confrontare con la voce 222: se il difetto e' lo stesso, va chiuso una volta sola. |
 | **136** | 🔴 **NON INIZIATA** | 🤖 Io | **224** | **Trascinando una foto nel collage non si vede dove finira' — *trovato da Marco il 25/8*** | Serve un segnale visibile sul riquadro di destinazione mentre il puntatore ci passa sopra, e la stessa cosa da tastiera per chi non usa il mouse. |
 | **137** | 🔴 **NON INIZIATA** | 🤖 Io | **225** | **Dal pannello Livelli non si possono scegliere piu' elementi, e provandoci la selezione sparisce — *trovato da Marco il 25/8, collaudando la pubblicazione*** | Serve la scelta multipla con i tasti che chiunque si aspetta (Ctrl/Cmd per aggiungere, Maiusc per l'intervallo), la tela e il pannello che mostrano sempre la stessa scelta, e le stesse operazioni di gruppo gia' possibili… |
+| **138** | 🔴 **NON INIZIATA** | 🤖 Io | **226** | **Non si possono nascondere i pannelli dell'editor — *chiesto da Marco il 25/8: barra pagine, note e cronologia, scorciatoie da tastiera*** | La prova che serve: nascondere, chiudere il progetto, riaprire, controllare che sia rimasto nascosto e che si possa riaprire. |
 
 <details>
-<summary><strong>Apri i dettagli completi delle 137 attività</strong></summary>
+<summary><strong>Apri i dettagli completi delle 138 attività</strong></summary>
 
 ### 1 · 106 · Proporzioni native dalla generazione all'editor — *riaperta il 13/8 dopo il collaudo vivo di Marco; integrata in locale il 17/8, non pubblicata*
 
@@ -1577,6 +1578,16 @@
 **Prossimo passo:** Serve la scelta multipla con i tasti che chiunque si aspetta (Ctrl/Cmd per aggiungere, Maiusc per l'intervallo), la tela e il pannello che mostrano sempre la stessa scelta, e le stesse operazioni di gruppo gia' possibili…
 
 **Confine completo:** 🔴 NON INIZIATA. Oggi: un elemento scelto in Livelli si vede selezionato; due e la selezione sparisce. Serve la scelta multipla con i tasti che chiunque si aspetta (Ctrl/Cmd per aggiungere, Maiusc per l'intervallo), la tela e il pannello che mostrano sempre la stessa scelta, e le stesse operazioni di gruppo gia' possibili sulla tela. Da provare anche da tastiera, non solo col mouse. Nessuna prova copriva il caso: il pannello Livelli non ha una prova che scelga due elementi e guardi cosa resta scelto.
+
+---
+
+### 138 · 226 · Non si possono nascondere i pannelli dell'editor — *chiesto da Marco il 25/8: barra pagine, note e cronologia, scorciatoie da tastiera*
+
+**🔴 NON INIZIATA** · **🤖 Io**
+
+**Prossimo passo:** La prova che serve: nascondere, chiudere il progetto, riaprire, controllare che sia rimasto nascosto e che si possa riaprire.
+
+**Confine completo:** 🔴 NON INIZIATA. Tre richieste, una riparazione sola: un modo unico per nascondere e riaprire i pannelli, con la scelta ricordata fra una sessione e l'altra. Requisiti: la scelta sopravvive alla chiusura del progetto; da ogni pannello nascosto si torna indietro senza doverlo cercare; funziona anche da tastiera; su schermo stretto il predefinito puo' essere gia' chiuso. La prova che serve: nascondere, chiudere il progetto, riaprire, controllare che sia rimasto nascosto e che si possa riaprire.
 
 ---
 

@@ -4873,6 +4873,7 @@ const CODA_CANONICA = [
   { voce: 223, nome: "collage: le foto spariscono", stato: "Nel collage fotografico le foto compaiono e poi spariscono", pubblica: null },
   { voce: 224, nome: "collage: dove finisce la foto", stato: "Trascinando una foto nel collage non si vede dove finira'", pubblica: null },
   { voce: 225, nome: "livelli: scelta multipla", stato: "Dal pannello Livelli non si possono scegliere piu' elementi, e provandoci la selezione sparisce", pubblica: null },
+  { voce: 226, nome: "nascondere i pannelli dell'editor", stato: "Non si possono nascondere i pannelli dell'editor", pubblica: null },
   { voce: 186, nome: "tradurre tutto in tutte le lingue", stato: "Tradurre tutto in tutte le lingue partendo dall inglese", pubblica: null },
   { voce: 188, nome: "libreria delle forme frame", stato: "La libreria delle forme da 8 a molte", pubblica: null },
   { voce: 191, nome: "miniature dei template rotte", stato: "Le miniature dei template non si vedono", pubblica: null },
