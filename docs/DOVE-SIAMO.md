@@ -27,7 +27,7 @@
 
 | Totale attivo | Non iniziate | Parziali | In lavorazione | Bloccate | Posso farle io | Condivise/esterne |
 |---:|---:|---:|---:|---:|---:|---:|
-| **134** | **32** | **79** | **1** | **22** | **90** | **44** |
+| **136** | **34** | **79** | **1** | **22** | **92** | **44** |
 
 ## Lista operativa completa, in ordine di priorità
 
@@ -167,9 +167,11 @@
 | **132** | 🔴 **NON INIZIATA** | 🤖 Io | **220** | **Una voce puo' entrare in ROADMAP.md e non comparire nella lista — *trovato il 25/8 mentre inserivo le voci 215-219*** | Serve un cancello che confronti i due elenchi e diventi rosso se un numero sta di qua e non di la', nei due versi. |
 | **133** | 🔴 **NON INIZIATA** | 🤖 Io | **221** | **I link condivisi sono lunghi 64 caratteri — *chiesto da Marco il 25/8: «quando condividiamo il link e' enorme e brutto»*** | NON INIZIATA. Misurato: https://www.immaginia.com/d/0f26ce72-297b-423e-b675-1b9dbfc00d29 = 64 caratteri — 28 di dominio e percorso, 36 di UUID. La cura non richiede nessun servizio esterno: una tabella codice → progetto,… |
 | **134** | 🔴 **NON INIZIATA** | 🤖 Io | **222** | **Le trame del testo non si vedono, e al rientro sparisce il lavoro — *trovato da Marco il 25/8 alle 21:30, collaudando i 60 commit appena pubblicati*** | NON INIZIATA. Segnalazione con schermata: tre scritte «PUNTI», «QUADRATI», «GRANA», con «Punti» selezionato nel pannello Trame, e sul testo nessuna trama visibile. Secondo sintomo, parole di Marco: *«questo succede ogni… |
+| **135** | 🔴 **NON INIZIATA** | 🤖 Io | **223** | **Nel collage fotografico le foto compaiono e poi spariscono — *trovato da Marco il 25/8, collaudando la pubblicazione*** | Da riprodurre e da confrontare con la voce 222: se il difetto e' lo stesso, va chiuso una volta sola. |
+| **136** | 🔴 **NON INIZIATA** | 🤖 Io | **224** | **Trascinando una foto nel collage non si vede dove finira' — *trovato da Marco il 25/8*** | Serve un segnale visibile sul riquadro di destinazione mentre il puntatore ci passa sopra, e la stessa cosa da tastiera per chi non usa il mouse. |
 
 <details>
-<summary><strong>Apri i dettagli completi delle 134 attività</strong></summary>
+<summary><strong>Apri i dettagli completi delle 136 attività</strong></summary>
 
 ### 1 · 106 · Proporzioni native dalla generazione all'editor — *riaperta il 13/8 dopo il collaudo vivo di Marco; integrata in locale il 17/8, non pubblicata*
 
@@ -1544,6 +1546,26 @@
 **Prossimo passo:** NON INIZIATA. Segnalazione con schermata: tre scritte «PUNTI», «QUADRATI», «GRANA», con «Punti» selezionato nel pannello Trame, e sul testo nessuna trama visibile. Secondo sintomo, parole di Marco: *«questo succede ogni…
 
 **Confine completo:** 🔴 NON INIZIATA. Segnalazione con schermata: tre scritte «PUNTI», «QUADRATI», «GRANA», con «Punti» selezionato nel pannello Trame, e sul testo nessuna trama visibile. Secondo sintomo, parole di Marco: *«questo succede ogni volta che uso una trama, esco salvando rientro e a schermo non vedo nulla piu'»*. Da chiarire con Marco: al rientro sparisce solo la trama o l'intero oggetto di testo? Cambia la gravita' e la diagnosi. Pista da verificare: textTexture compare fra le JSON_KEYS, quindi si dovrebbe salvare — il sospetto e' sul ridisegno alla riapertura. Nessuna prova del cancello copriva questo caso: le trame del testo non hanno una prova che le disegni davvero e poi riapra il progetto.
+
+---
+
+### 135 · 223 · Nel collage fotografico le foto compaiono e poi spariscono — *trovato da Marco il 25/8, collaudando la pubblicazione*
+
+**🔴 NON INIZIATA** · **🤖 Io**
+
+**Prossimo passo:** Da riprodurre e da confrontare con la voce 222: se il difetto e' lo stesso, va chiuso una volta sola.
+
+**Confine completo:** 🔴 NON INIZIATA. Segnalazione con schermata: nove riquadri, cinque neri pieni, due col segnaposto, tre con la foto. Il nero pieno dice che il riquadro viene disegnato ma il contenuto no. Da riprodurre e da confrontare con la voce 222: se il difetto e' lo stesso, va chiuso una volta sola. Nessuna prova copriva il caso: il collage non ha una prova che carichi foto vere, le disegni e poi riapra.
+
+---
+
+### 136 · 224 · Trascinando una foto nel collage non si vede dove finira' — *trovato da Marco il 25/8*
+
+**🔴 NON INIZIATA** · **🤖 Io**
+
+**Prossimo passo:** Serve un segnale visibile sul riquadro di destinazione mentre il puntatore ci passa sopra, e la stessa cosa da tastiera per chi non usa il mouse.
+
+**Confine completo:** 🔴 NON INIZIATA. Difetto d'uso, non di dati. Serve un segnale visibile sul riquadro di destinazione mentre il puntatore ci passa sopra, e la stessa cosa da tastiera per chi non usa il mouse.
 
 ---
 

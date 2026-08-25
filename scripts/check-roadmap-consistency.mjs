@@ -4870,6 +4870,8 @@ const CODA_CANONICA = [
   { voce: 220, nome: "voce invisibile nella lista", stato: "Una voce puo' entrare in ROADMAP.md e non comparire nella lista", pubblica: null },
   { voce: 221, nome: "link brevi", stato: "I link condivisi sono lunghi 64 caratteri", pubblica: null },
   { voce: 222, nome: "trame del testo", stato: "Le trame del testo non si vedono, e al rientro sparisce il lavoro", pubblica: null },
+  { voce: 223, nome: "collage: le foto spariscono", stato: "Nel collage fotografico le foto compaiono e poi spariscono", pubblica: null },
+  { voce: 224, nome: "collage: dove finisce la foto", stato: "Trascinando una foto nel collage non si vede dove finira'", pubblica: null },
   { voce: 186, nome: "tradurre tutto in tutte le lingue", stato: "Tradurre tutto in tutte le lingue partendo dall inglese", pubblica: null },
   { voce: 188, nome: "libreria delle forme frame", stato: "La libreria delle forme da 8 a molte", pubblica: null },
   { voce: 191, nome: "miniature dei template rotte", stato: "Le miniature dei template non si vedono", pubblica: null },
