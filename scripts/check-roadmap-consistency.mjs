@@ -1623,12 +1623,15 @@ const rottePubbliche = [
 // conosce l'indirizzo: per tutti gli altri non esiste. E' successo quattro
 // volte (bacchetta magica rel. 19, pagine-strumento rel. 25, menu dei social
 // rel. 51, blog 29/7), e ogni volta il codice era giusto e finito.
-// Le fonti sono le tre superfici che portano la navigazione pubblica: la home,
-// la home localizzata e il guscio delle pagine-strumento.
+// Le fonti sono le superfici che portano la navigazione pubblica: la home,
+// la home localizzata, il guscio delle pagine-strumento e il piede
+// ricostruito per lingua (25/8: `/integrations` vive SOLO nel footer
+// inglese, che non sta in _landing.html — si riscrive in landing-editorial).
 const collegamenti = [
   "src/app/(marketing)/_landing.html",
   "src/app/(marketing)/localized-landing.tsx",
   "src/features/marketing/tool-landing.tsx",
+  "src/lib/landing-editorial.ts",
 ]
   .map((path) => read(path))
   .join("\n");
