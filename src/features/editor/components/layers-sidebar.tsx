@@ -24,6 +24,7 @@ import {
   layerPreview,
   layerPreviewText,
 } from "@/features/editor/utils/layer-preview";
+import { scegliLivelli } from "@/features/editor/utils/livelli-selezione";
 
 import { eSfondoPagina } from "@/features/editor/utils/page-background";
 import { cn } from "@/lib/utils";
@@ -184,8 +185,13 @@ export const LayersSidebar = ({
         .reverse()
     : [];
   const active = canvas?.getActiveObject();
+  // VOCE 225: la scelta si legge da `getActiveObjects`, MAI dal solo
+  // `getActiveObject` — per una selezione multipla quello e' l'ActiveSelection,
+  // che non e' nessuna riga: era il motivo per cui scegliendo due elementi
+  // «la selezione spariva» dal pannello.
+  const attivi = canvas?.getActiveObjects() ?? [];
   // VOCE 174: quanta roba e' scelta, e se quella scelta e' un gruppo.
-  const selezionati = canvas?.getActiveObjects().length ?? 0;
+  const selezionati = attivi.length;
   const selezionatoGruppo = active?.type === "group";
 
   // vista "Sovrapposizione": solo i livelli che intersecano quello selezionato
@@ -234,10 +240,52 @@ export const LayersSidebar = ({
     refresh();
   };
 
-  const select = (o: fabric.Object) => {
-    canvas?.setActiveObject(o);
-    canvas?.renderAll();
+  // ── VOCE 225: la scelta multipla dal pannello, coi tasti che chiunque si
+  // aspetta — Ctrl/Cmd aggiunge o toglie, Maiusc prende l'intervallo. La
+  // DECISIONE e' pura e provata in `livelli-selezione.ts`; qui si disegna:
+  // una sola riga scelta e' `setActiveObject`, piu' righe un'ActiveSelection
+  // nell'ordine del canvas — la stessa che nasce dal rettangolo sulla tela,
+  // cosi' Raggruppa e le operazioni di gruppo funzionano identiche.
+  const ancoraRef = useRef<number | null>(null);
+  const applicaScelta = (scelti: fabric.Object[]) => {
+    if (!canvas) return;
+    canvas.discardActiveObject();
+    if (scelti.length === 1) {
+      canvas.setActiveObject(scelti[0]);
+    } else if (scelti.length > 1) {
+      const inOrdineDiCanvas = canvas.getObjects().filter((x) => scelti.includes(x));
+      canvas.setActiveObject(new fabric.ActiveSelection(inOrdineDiCanvas, { canvas }));
+    }
+    canvas.requestRenderAll();
     refresh();
+  };
+
+  const select = (
+    o: fabric.Object,
+    gesto?: { ctrlKey: boolean; metaKey: boolean; shiftKey: boolean },
+    indice: number | null = null,
+  ) => {
+    if (!canvas) return;
+    const aggiungi = Boolean(gesto && (gesto.ctrlKey || gesto.metaKey));
+    const intervallo = Boolean(gesto?.shiftKey);
+    // Le righe dentro un gruppo restano a scelta singola: Fabric non
+    // seleziona dentro i gruppi, e fingere il contrario sorprenderebbe.
+    if (indice === null || (!aggiungi && !intervallo)) {
+      ancoraRef.current = indice;
+      canvas.setActiveObject(o);
+      canvas.renderAll();
+      refresh();
+      return;
+    }
+    const esito = scegliLivelli({
+      righe: objects,
+      selezione: attivi.filter((x) => objects.includes(x)),
+      indice,
+      gesto: { aggiungi, intervallo },
+      ancora: ancoraRef.current,
+    });
+    ancoraRef.current = esito.ancora;
+    applicaScelta(esito.prossimi);
   };
 
   const moveUp = (o: fabric.Object) => {
@@ -337,7 +385,9 @@ export const LayersSidebar = ({
     index: number | null,
   ): JSX.Element => {
     const Icon = iconFor(o);
-    const isActive = o === active;
+    // VOCE 225: una riga e' accesa se sta NELLA scelta, non solo se e' l'unica
+    // — cosi' tela e pannello mostrano sempre la stessa selezione.
+    const isActive = o === active || attivi.includes(o);
     const locked = !!(o as any).locked;
     const isGroup = o.type === "group";
     const children = isGroup
@@ -365,7 +415,19 @@ export const LayersSidebar = ({
     return (
       <div key={(o as any).__uid ?? `${depth}-${index}-${labelFor(o)}`}>
         <div
-          onClick={() => select(o)}
+          onClick={(e) => select(o, e, index)}
+          // VOCE 225: la scelta anche da tastiera — la riga si raggiunge con
+          // Tab e si sceglie con Invio o Spazio, con gli stessi tasti del
+          // mouse (Ctrl/Cmd aggiunge, Maiusc prende l'intervallo).
+          tabIndex={0}
+          role="button"
+          aria-pressed={isActive}
+          onKeyDown={(e) => {
+            if (e.target !== e.currentTarget) return; // rinomina e pulsanti interni
+            if (e.key !== "Enter" && e.key !== " ") return;
+            e.preventDefault();
+            select(o, e, index);
+          }}
           draggable={draggable}
           data-testid="layer-row"
           data-index={index ?? undefined}
