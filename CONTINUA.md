@@ -1,6 +1,6 @@
 # CONTINUA.md — Stato del progetto Immaginia (per riprendere il lavoro)
 
-> Aggiornato: **24 agosto 2026** · ultima release numerata: roadmap
+> Aggiornato: **25 agosto 2026** · ultima release numerata: roadmap
 > 2026.08.03-103. Questo file È la memoria del progetto.
 > ⚠️ **La versione è ferma al 3 agosto e la data no, ed è giusto così**: dal 3/8
 > le consegne escono **senza numero di release**, quindi il numero non misura
@@ -23,6 +23,44 @@
 > `registraDizionarioExtra`. Il controllo in `check-quality-budgets.mjs` lo
 > pretende, e `e2e/smoke-i18n-estratti.mjs` apre in browser ogni superficie
 > estratta per verificare che non compaia una chiave grezza al posto del testo.
+
+
+## 25 agosto 2026 — dieci rami fusi in `integra/25-agosto`, portati alla soglia del push
+
+**Il fatto.** ZCode non c'è più e il lavoro finito si accumulava su dieci rami,
+ognuno verde per conto suo. Fusi in ordine di invadenza in `integra/25-agosto`
+(cantiere `/home/marco/cantieri/fusione`), un commit di fusione per ramo,
+`tsc --noEmit` verde dopo ognuna: collaudo-beta, ultimi-colori-fissi,
+commit-sigillato, pagina-integrazioni, tabelle-154, tappa-a, pagina-lavori,
+scheda-MCP-in-admin, tre-piccoli (portato avanti prima, era su base del 23/8),
+tabellone-criteri.
+
+**I conflitti, e come sono stati decisi.** `navbar.tsx`: tenute tutte e tre le
+intenzioni (token `bg-carta-codice` + commento, `max-w-full` del 24/8,
+`presenti` della 134, `QR_ASPETTO`). `CONTINUA.md`: additivo, due voci del 24/8
+tenute entrambe. `package.json`: additivo, tutte le righe di script.
+⚠️ `docs/STATO.html` e `check-roadmap-consistency.mjs` fra `main` e
+`pagina-lavori` NON erano additivi: le stesse voci 215-220 scritte due volte
+con parole diverse — tenuta la copia di `main` (quella del cancello 954/954,
+con la 221), del ramo resta il commento. Un «additivo» applicato lì avrebbe
+creato doppioni silenziosi.
+
+**I due rossi che dieci verdi separati non mostravano.** (1) `/integrations`
+orfana: il link sta nel piede inglese, che vive in `landing-editorial.ts`, file
+che il controllo delle rotte orfane non leggeva — ora legge anche quello.
+(2) Il conteggio prove-e2e di STATO.html fermo a 223 con 226 file: riallineato
+con `npm run lista`.
+
+**Le prove sul risultato fuso, la prima volta insieme.** tsc, eslint,
+`next build` (esito 0), budget tutti PASS (editor gzip 494.335/507.400),
+coerenza roadmap 954/954, `check:grafica` NESSUNA misura peggiorata (colori a
+mano 489→484, bottoni grezzi 676→674: la fusione ripaga il debito segnato il
+24/8). Unitarie: tabelle 10/10, chiusura beta 5/5, collaborazione 10/10+9/9,
+ambiti 13/13+16/16. Browser sulla 3210: tabelle, piano-beta 16, collab due
+sessioni, mcp-admin, mcp-account, confronto, roadmap 35/35 — 7 suite, 0 rosse.
+`test-local-publish` come `immaginia`: 15/15 (la versione fusa ne ha due in
+più). ⛔ Nessun push, nessuna fusione su `main`: l'ultimo passo è di Marco.
+Esito completo in `/tmp/fusione-esito.md`.
 
 ## 24 agosto 2026 — sette voci chiuse, quattro rifatte sulle verifiche di Marco, e le carte riallineate
 
