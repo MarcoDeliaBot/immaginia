@@ -90,9 +90,9 @@
     {
       "id": "ternario-che-dice-sono-su-fondo-scuro",
       "motivo": "FALSO POSITIVO. Il bianco esce solo dal ramo di un ternario governato da una proprieta' che dice «sto su un fondo scuro» (light); l'altro ramo usa i token che seguono il tema. Il ruolo e' corretto, e lo decide chi rende il componente — che il fondo lo sa, mentre il componente da solo no.",
-      "premessa": "light ? \"bg-primary-foreground/25",
+      "premessa": "light ? \"bg-su-scuro/25",
       "classi": [
-        "bg-primary-foreground"
+        "bg-su-scuro"
       ],
       "file": {
         "src/components/brand/wordmark.tsx": 1
@@ -103,7 +103,7 @@
       "motivo": "FALSO POSITIVO. Il pulsante sta dentro un velo a tutto schermo bg-palcoscenico/80: --palcoscenico sta FUORI dai due temi apposta (il colore attorno tinge quello che gli sta dentro), quindi sotto c'e' una superficie scura fissa e il velo chiaro dell'hover e' il pixel giusto.",
       "premessa": "bg-palcoscenico/80",
       "classi": [
-        "bg-primary-foreground"
+        "bg-su-scuro"
       ],
       "file": {
         "src/features/editor/components/anteprima-grande.tsx": 1
