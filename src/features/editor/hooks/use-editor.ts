@@ -61,7 +61,6 @@ import { applicaCorpoScelto, installShapeTextWhenReady } from "@/features/editor
 import { FxType } from "@/features/editor/utils/fx-core";
 import { FRAME_PLACEHOLDER_FILL } from "@/features/editor/utils/frame-shapes";
 import { TEXT_PRESETS } from "@/features/editor/utils/text-presets";
-import { buildTable } from "@/features/editor/utils/tables";
 import { startCrop as beginCrop, CropController } from "@/features/editor/utils/crop";
 import type { MagicLayersResult } from "@/lib/magic-layers";
 import { t } from "@/lib/i18n";
@@ -1157,14 +1156,20 @@ const buildEditor = ({
         save();
       }, JSON_KEYS);
     },
-    // ── Tabelle (#73) ──
+    // ── Tabelle (#154): dal modello dati al gruppo di livelli veri ──
+    // L'import è DIFFERITO: il disegno delle tabelle non entra nel pacchetto
+    // di apertura dell'editor di chi non le usa (tetto-editor nei budget).
     addTable: (rows: number, cols: number) => {
       const r = Math.min(Math.max(rows, 1), 12);
       const c = Math.min(Math.max(cols, 1), 8);
-      const group = buildTable(r, c);
-      const ws = getWorkspace();
-      group.scaleToWidth((ws?.width ?? 800) * 0.75);
-      addToCanvas(group);
+      void import("@/features/editor/utils/table-render").then(
+        ({ nuovaTabellaDaInserire, renderTabella }) => {
+          const group = renderTabella(nuovaTabellaDaInserire(c, r));
+          const ws = getWorkspace();
+          group.scaleToWidth((ws?.width ?? 800) * 0.75);
+          addToCanvas(group);
+        },
+      );
     },
     // ── Collage automatico (#73): 2-4 immagini selezionate → griglia ──
     ...createCollageTools({ canvas, save, getWorkspace, isLocked }),
