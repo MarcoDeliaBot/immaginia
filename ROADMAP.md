@@ -443,7 +443,7 @@
 ### 🔢 L'ORDINE DI PRIORITÀ (3/8, chiesto da Marco)
 
 > **Perché un ordine, e perché adesso.** La coda ha sempre detto *che cosa* c'è
-> da fare, mai *in che ordine*. Con **113 voci aperte**, «scegli tu» vuol
+> da fare, mai *in che ordine*. Con **114 voci aperte**, «scegli tu» vuol
 > dire che l'ordine lo decide l'ultima cosa letta. Qui sotto c'è l'ordine, col
 > criterio scritto accanto — **la tabella qui sotto resta il dettaglio**, questo
 > è l'indice.
@@ -808,6 +808,8 @@ blocco»), con la **release 103**.
 | ✅ | ~~**224** — trascinando una foto nel collage non si capiva in quale riquadro andra'~~ | **CHIUSA il 26/8** (`e59e2eca`). Il riquadro sotto il puntatore si accende durante il trascinamento (velo `cella-accesa`), segue il puntatore di cella in cella e si spegne fuori. E' un DIV, non uno stato sugli oggetti — il sondaggio fotografa il canvas a ogni giro e un bordo temporaneo viaggerebbe come gesto vero. La stessa cosa senza mouse: col pannello Immagini aperto e una cornice scelta, il velo dice in quale cornice finira' la foto cliccata. Prove viste rosse: `tests/cella-accesa.test.ts` (geometria pura, zoom e spostamento) e `e2e/smoke-cella-accesa.mjs` (sorvolo vero con DataTransfer: addosso alla cella, la segue, si spegne, e la via del pannello). |
 | ✅ | ~~**225** — dal pannello Livelli non si potevano scegliere piu' elementi, e provandoci la selezione spariva~~ | **CHIUSA il 26/8** (`a91fcf3b`). Riprodotta sul pannello vecchio: 10 verifiche rosse su 10. Erano due mancanze insieme: il clic faceva sempre `setActiveObject` (nessun Ctrl/Cmd, nessun Maiusc), e l'evidenziazione confrontava con `getActiveObject()` — per una selezione multipla e' l'ActiveSelection, mai una riga, quindi anche la scelta fatta sulla TELA spariva dal pannello. Ora: Ctrl/Cmd aggiunge o toglie, Maiusc prende l'intervallo dall'ancora (la decisione e' pura in `livelli-selezione.ts`, otto casi provati), le righe si scelgono anche da tastiera (Invio/Spazio con gli stessi tasti), l'evidenziazione viene da `getActiveObjects` — tela e pannello sempre d'accordo — e piu' righe diventano la stessa ActiveSelection della tela, quindi Raggruppa e le operazioni di gruppo funzionano identiche. Prove: `tests/livelli-selezione.test.ts` e `e2e/smoke-livelli-scelta-multipla.mjs`. |
 | **113** | 🔴 **226** — non si possono nascondere i pannelli dell'editor: barra pagine, note e cronologia, scorciatoie da tastiera *(chiesto da Marco il 25/8)* | Tre richieste arrivate insieme, e sono la stessa: **ridare schermo a chi lavora**. Marco chiede di poter nascondere la **barra delle pagine**, le **note e cronologia**, e le **scorciatoie da tastiera**. Non tre interruttori messi dove capita: **un modo solo**, uguale per tutti i pannelli, che **si ricorda la scelta** al rientro e non costringe a rifarla ogni volta. Se un pannello e' nascosto deve restare evidente come riaprirlo: nascondere non e' perdere. Da guardare anche il rovescio della medaglia: tre richieste di questo tipo in fila dicono che oggi l'editor occupa troppo, e forse qualche pannello andrebbe chiuso di suo la prima volta, su schermo stretto. |
+| ✅ | ~~**227** — i modelli nuovi finivano in un file che non legge nessuno~~ | **CHIUSA il 26/8** (`a29de7e1`, e `30196b63` per gli hero). Il 25/8 i tre modelli per la ristorazione erano stati scritti in `src/data/templates-seed.json`, che NESSUNO legge: l'unica citazione nel repo e' un commento della pagina immaginia-vs-canva. Marco ha aperto /modelli e non li ha trovati — la domanda l'ha fatta lui. Registrati nel catalogo vero, `BUILTIN_TEMPLATES` in `builtin-templates.ts` (da 17 a 20 voci), che /modelli legge con `getAllTemplates()` e il pannello dell'editor con `loadBuiltinTemplates()`; il commit sbagliato annullato; la foto NEL repo sotto `public/templates/foto/` (la lezione di davronov-car-sale); il cerchio della margherita e' un clipPath vero, non una proprieta' inventata; miniature ritagliate dal render VERO nell'editor (`scripts/renders-ristorazione.mjs`). Prova nuova `tests/modelli-ristorazione.test.ts`: per TUTTO il catalogo, ogni file citato (miniatura e foto dentro il fabric JSON) esiste davvero sotto `public/`. Con `30196b63` e' caduta la stessa classe d'errore in `renders-hero.mjs`: i tre hero erano ritagliati storti dal giorno in cui sono nati (voce 15) — `clip.left`/`clip.top` sono coordinate della scena, non pixel dello schermo — e stavano cosi' sul sito pubblico. |
+| **114** | 🔴 **228** — su /modelli le miniature dei modelli del database si rompono *(visto da Marco il 26/8 in produzione)* | Decine di schede col rettangolo rotto del browser al posto della grafica. I built-in ora sono coperti dalla prova della 227; restano i DINAMICI: `getAllTemplates()` prende dalla tabella `projects` le righe con `isTemplate = true` e `thumbnailUrl` non nullo, e punta su `/api/img/template/<id>`. Prima mossa: CONTARE quante righe cadono in ciascuno dei tre casi sospetti (data-URI SVG rifiutato con 422; 302 verso un host che non risponde piu'; valore vuoto o troncato) — misurare, non indovinare. Chiusura: nessuna scheda rotta su /modelli, contando in pagina le `document.images` con `naturalWidth === 0`. |
 | ✅ | ~~**203** — il contrasto notturno a 1,08 non era stato trovato~~ | **CHIUSA il 23/8: il 1,08 È STATO TROVATO**, ed era esattamente quello che la voce chiedeva. È `#FFFFFF` su `#F5F6FA` su `/dev/dashboard-preview`, su due elementi, **di giorno e di notte allo stesso modo** — e quel «allo stesso modo» è la firma della causa: non è un difetto del tema notturno, è un fondo che **non viene dipinto affatto**. `bg-palcoscenico/NN` è una classe che **non esiste**: `--palcoscenico` è dichiarato come esadecimale pieno e Tailwind 3.4 non sa dove mettere l'alfa, quindi non emette nessuna regola — verificato contando le varianti generate nei diciotto fogli di stile della build, dove l'unica stringa presente è `bg-palcoscenico` senza barra. Tre prove indipendenti: la sonda del 22/8, una misura diretta col controllo positivo verde nella stessa corsa (bianco su nero 21,00, `#767676` su bianco 4,54) e l'aritmetica della luminanza. **DOVE SI È GUARDATO** — è la domanda della voce, e la risposta è durevole perché sta nel codice, non in un rapporto: `e2e/test-contrasto-interno.mjs` (1.264 righe, `npm run test:e2e:contrasto-interno`, gruppo `editor`), entrata con `a9a13edc` e resa capace di scrivere man mano da `4cc19630`, visita l'editor vero, la demo senza account, `/video`, `/converti-video-audio`, due articoli del blog, il cruscotto autenticato e ventuno rotte-arnese `/dev/*`. Fusa con `d17e1f7d`. ⚠️ **Il peggiore trovato non è l'1,08 ma 1,02**, su `/video` di notte — una pagina che vedono gli utenti — ed è stato riparato a parte: voce 206. ⚠️ **La cura dei 28 usi di `bg-palcoscenico/NN` in 12 file NON è in questa voce**: questa voce era una misura e chiudeva dicendo dove si è guardato; la riparazione è già affidata altrove. |
 | ✅ | ~~**204** — nessuno misurava la trama sulla tela vera~~ | **CHIUSA il 22/8 sera, e nessuno l'aveva segnata:** commit `f8ddf09f`, fuso con `5d0b6716`. **La prova:** `e2e/smoke-tela-effetti-pixel.ts` (27.459 byte) esiste e si lancia con `npm run test:e2e:tela-pixel`. La lettera disegnata da Fabric con la trama addosso — l'oggetto che finisce nel documento e nel file che l'utente esporta, cioè il posto dove un difetto esce di casa — adesso è misurata in pixel: **23 voci, zero riquadri vuoti**. Restava fuori da ogni misura fino a quella sera. |
 | ✅ | ~~**205** — nove voci di debito già corrette da togliere~~ | **CHIUSA il 23/8**, commit `9a12178f` fuso con `66b9f4ed`. **La prova:** `e2e/test-contrasto-marketing.mjs:179-191` — dove c'erano le nove righe ora c'è il commento «Tolte il 23/8, dopo averle verificate una per una nel browser», e il `DEBITO_NOTO` passa da 31 voci a **22**, con **zero** righe «toglila» a fine corsa. ⚠️ **Non sono state cancellate sulla fiducia:** la riga «toglila» dice solo che la firma non si è vista, quindi ognuna è stata rimisurata nel browser con una sonda che **estrae il calcolo del contrasto dal sorgente vero** invece di riscriverlo — una copia a mano avrebbe parlato di una misura diversa da quella del cancello. Le otto righe a 4,49 leggono adesso 5,51. ⚠️ Le sonde con un `DEBITO_NOTO` erano **due, non una**: `e2e/test-accessibility.mjs` era già a zero, verificata **girando** e non leggendo il sorgente. |
@@ -1032,6 +1034,7 @@ release 75**, il 31/7. La sua sezione è più sotto.)*
 | 220 | **Una voce puo' entrare in ROADMAP.md e non comparire nella lista** — *trovato il 25/8 mentre inserivo le voci 215-219* | 🔴 **NON INIZIATA.** `scripts/genera-lista.mjs` costruisce `docs/DOVE-SIAMO.md` partendo dalla tavola **«🔢 L'ORDINE DI PRIORITÀ»**: una voce scritta **solo** nella tabella di dettaglio esiste in `ROADMAP.md` e **non compare** nel documento che si legge. ⚠️ **E' successo davvero stamattina**: cinque voci scritte e committate (`9d457a2f`), **zero visibili**, e il totale della lista era rimasto identico — me ne sono accorto solo perche' ho ricontato invece di fidarmi del commit. **Serve un cancello** che confronti i due elenchi e diventi rosso se un numero sta di qua e non di la', nei due versi. E' il difetto che fa perdere le cose: non cancella niente, rende invisibile. |
 | 221 | **I link condivisi sono lunghi 64 caratteri** — *chiesto da Marco il 25/8: «quando condividiamo il link e' enorme e brutto»* | 🔴 **NON INIZIATA.** Misurato: `https://www.immaginia.com/d/0f26ce72-297b-423e-b675-1b9dbfc00d29` = **64 caratteri** — 28 di dominio e percorso, 36 di UUID. **La cura non richiede nessun servizio esterno**: una tabella `codice → progetto`, una rotta che reindirizza, e un alfabeto senza caratteri ambigui (niente `0`/`O`, niente `1`/`l`, cosi' un codice si detta al telefono). ~100 righe. ⚠️ **Solo indirizzi nostri**: un abbreviatore generico sul nostro dominio finisce in tre settimane a servire phishing, e il dominio nelle liste nere. E' lo stesso difetto della release 54 in forma nuova. ⚠️ **Con il conteggio dei clic dentro fin dall'inizio**: aggiungerlo dopo vuol dire perdere i dati dei primi mesi, che sono quelli che dicono se la condivisione funziona. ⚠️ **Da valutare**: uno dei 123 domini gia' posseduti, se corto, porta il link a ~22 caratteri senza spendere niente. |
 | 226 | **Non si possono nascondere i pannelli dell'editor** — *chiesto da Marco il 25/8: barra pagine, note e cronologia, scorciatoie da tastiera* | 🔴 **NON INIZIATA.** Tre richieste, una riparazione sola: un modo unico per nascondere e riaprire i pannelli, con la scelta ricordata fra una sessione e l'altra. Requisiti: la scelta sopravvive alla chiusura del progetto; da ogni pannello nascosto si torna indietro senza doverlo cercare; funziona anche da tastiera; su schermo stretto il predefinito puo' essere gia' chiuso. La prova che serve: nascondere, chiudere il progetto, riaprire, controllare che sia rimasto nascosto **e che si possa riaprire**. |
+| 228 | **Su /modelli le miniature dei modelli del database si rompono** — *visto da Marco il 26/8 in produzione: decine di schede col rettangolo rotto del browser al posto della grafica* | 🔴 **NON INIZIATA.** **Tipi: 🐛 correzione bug.** I 20 built-in sono a posto e SORVEGLIATI: `tests/modelli-ristorazione.test.ts` (voce 227) controlla per tutto il catalogo che ogni file citato esista sotto `public/`. Restano i modelli DINAMICI: `getAllTemplates()` in `src/features/templates/catalog.ts` prende dalla tabella `projects` le righe con `isTemplate = true` e `thumbnailUrl` non nullo, e punta la miniatura su `/api/img/template/<id>`. **Tre ipotesi di partenza, DA VERIFICARE, non vangelo** (`src/app/api/img/template/[id]/route.ts`): (a) la rotta accetta come data-URI solo `image/png|jpeg|webp|gif` — un `data:image/svg+xml,...` finisce in **422 `invalid-thumbnail`**, e in pagina e' un'immagine rotta; (b) se `thumbnailUrl` e' un URL `http(s)` la rotta fa un **302** verso quell'host: se l'host non risponde piu' (la storia di davronov-car-sale su UploadThing) la scheda resta rotta; (c) `thumbnailUrl` valorizzato ma con contenuto vuoto o troncato. **Prima cosa da fare quando la voce verra' presa: CONTARE** quante righe `projects` con `isTemplate = true` cadono in ciascuno dei tre casi, cosi' si sa quale sistemare. Non indovinare: misura. **Criterio di chiusura: nessuna scheda rotta su /modelli**, con una prova che lo verifichi — contare in pagina le `document.images` con `naturalWidth === 0` e' il modo diretto. **Collegamenti:** #191 (la misura del 20/8: 28 su 35 in 422, i 23 del seed sono SVG — stessa famiglia, qui si rimisura e si chiude sul vivo), #192 (i 17 predefiniti), voce 227 (i built-in, gia' coperti). |
 
 ### Non miei — aspettano qualcosa che non ho
 
@@ -1108,6 +1111,51 @@ release 75**, il 31/7. La sua sezione è più sotto.)*
 </details>
 
 ---
+
+## ✅ 26 AGOSTO — voce 227 chiusa: i tre modelli della ristorazione dove il sito li legge
+
+<!-- changelog: si · 2026-08-26 -->
+
+Aperta e chiusa nello stesso giro (`a29de7e1`, poi `30196b63` per gli hero).
+Il 25/8 i tre modelli per la ristorazione — «La margherita spiegata»,
+«Offerta del martedì», «Spaghetti al pomodoro» — erano stati scritti in
+`src/data/templates-seed.json`, un file che non legge nessuno: l'unica
+citazione nel repo e' dentro un commento della pagina immaginia-vs-canva.
+Marco ha aperto /modelli e non li ha trovati — la domanda l'ha fatta lui.
+Il catalogo vero e' `BUILTIN_TEMPLATES` in
+`src/features/editor/data/builtin-templates.ts`: /modelli lo legge con
+`getAllTemplates()` e il pannello dell'editor con `loadBuiltinTemplates()`.
+
+La riparazione: i tre modelli registrati nel catalogo vero (da 17 a 20
+voci), il commit sbagliato annullato, la foto dentro il repo sotto
+`public/templates/foto/` — la lezione di davronov-car-sale, la cui immagine
+stava su un host di terzi e non era affidabile —, il cerchio della
+margherita fatto con un clipPath vero (`fabric.Circle` absolutePositioned,
+la forma gia' usata da deck.ts) e non con una proprieta' che l'editor non
+conosce, e le miniature 506x632 ritagliate dal render VERO nell'editor
+(`scripts/renders-ristorazione.mjs`), non disegnate. La prova nuova,
+`tests/modelli-ristorazione.test.ts`, controlla per TUTTO il catalogo che
+ogni file citato — la miniatura e la foto dentro il fabric JSON — esista
+davvero sotto `public/`: e' la classe di difetto piu' silenziosa che
+abbiamo, il modello registrato, la pagina che lo mostra, e al posto della
+grafica il rettangolo rotto del browser.
+
+Con `30196b63` e' caduta anche la stessa classe d'errore in
+`scripts/renders-hero.mjs`: le miniature dei tre hero erano ritagliate
+storte dal giorno in cui sono nate (voce 15) e stavano cosi' sul sito
+pubblico. `clip.left`/`clip.top` sono coordinate della SCENA, non pixel
+dello schermo, e coincidono solo con zoom 1 e tela ferma; nell'editor vero
+la pagina e' centrata e adattata, quindi il ritaglio partiva da un altro
+punto — fascia vuota da un lato, contenuto tagliato dall'altro. Ora la
+posizione passa da `viewportTransform` e zoom prima del ritaglio, ed e' la
+stessa forma di `renders-ristorazione.mjs`. Le tre miniature sono
+rigenerate dal render vero.
+
+E guardando /modelli in produzione Marco ha visto il resto: decine di
+schede dei modelli DINAMICI — quelli della tabella `projects` — col
+rettangolo rotto. E' la voce nuova **228**, aperta con tre ipotesi DA
+MISURARE (non da credere) e il criterio di chiusura scritto nella voce:
+zero schede rotte su /modelli, contate in pagina.
 
 ## ✅ 26 AGOSTO — le quattro voci del collaudo del 25/8, chiuse
 

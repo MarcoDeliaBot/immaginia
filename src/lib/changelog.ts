@@ -51,6 +51,20 @@ export const KIND_LABELS: Record<ChangeKind, string> = {
 export const RELEASES: Release[] = [
   {
     date: "2026-08-26",
+    title: "Tre modelli nuovi per la ristorazione, e le miniature dicono il vero",
+    changes: [
+      {
+        kind: "nuovo",
+        text: "Tre modelli pronti per pizzerie e ristoranti — «La margherita spiegata», «Offerta del martedì» e «Spaghetti al pomodoro» — sono nel catalogo dei modelli e nel pannello dell'editor, con le foto gia' dentro.",
+      },
+      {
+        kind: "corretto",
+        text: "Le miniature dei tre modelli hero mostravano un frammento spostato del design — una fascia vuota da un lato, il contenuto tagliato dall'altro. Ora mostrano la pagina intera, com'e' davvero.",
+      },
+    ],
+  },
+  {
+    date: "2026-08-26",
     title: "Trame, collage e livelli: quattro cose viste collaudando, riparate",
     changes: [
       {

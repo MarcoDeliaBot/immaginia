@@ -27,7 +27,7 @@
 
 | Totale attivo | Non iniziate | Parziali | In lavorazione | Bloccate | Posso farle io | Condivise/esterne |
 |---:|---:|---:|---:|---:|---:|---:|
-| **131** | **31** | **77** | **1** | **22** | **87** | **44** |
+| **132** | **32** | **77** | **1** | **22** | **88** | **44** |
 
 ## Lista operativa completa, in ordine di priorità
 
@@ -164,9 +164,10 @@
 | **129** | 🔴 **NON INIZIATA** | 🤖 Io | **220** | **Una voce puo' entrare in ROADMAP.md e non comparire nella lista — *trovato il 25/8 mentre inserivo le voci 215-219*** | Serve un cancello che confronti i due elenchi e diventi rosso se un numero sta di qua e non di la', nei due versi. |
 | **130** | 🔴 **NON INIZIATA** | 🤖 Io | **221** | **I link condivisi sono lunghi 64 caratteri — *chiesto da Marco il 25/8: «quando condividiamo il link e' enorme e brutto»*** | NON INIZIATA. Misurato: https://www.immaginia.com/d/0f26ce72-297b-423e-b675-1b9dbfc00d29 = 64 caratteri — 28 di dominio e percorso, 36 di UUID. La cura non richiede nessun servizio esterno: una tabella codice → progetto,… |
 | **131** | 🔴 **NON INIZIATA** | 🤖 Io | **226** | **Non si possono nascondere i pannelli dell'editor — *chiesto da Marco il 25/8: barra pagine, note e cronologia, scorciatoie da tastiera*** | La prova che serve: nascondere, chiudere il progetto, riaprire, controllare che sia rimasto nascosto e che si possa riaprire. |
+| **132** | 🔴 **NON INIZIATA** | 🤖 Io | **228** | **Su /modelli le miniature dei modelli del database si rompono — *visto da Marco il 26/8 in produzione: decine di schede col rettangolo rotto del browser al posto della grafica*** | finisce in 422 invalid-thumbnail, e in pagina e' un'immagine rotta; (b) se thumbnailUrl e' un URL http(s) la rotta fa un 302 verso quell'host: se l'host non risponde piu' (la storia di davronov-car-sale su UploadThing)… |
 
 <details>
-<summary><strong>Apri i dettagli completi delle 131 attività</strong></summary>
+<summary><strong>Apri i dettagli completi delle 132 attività</strong></summary>
 
 ### 1 · 106 · Proporzioni native dalla generazione all'editor — *riaperta il 13/8 dopo il collaudo vivo di Marco; integrata in locale il 17/8, non pubblicata*
 
@@ -1514,6 +1515,16 @@
 
 ---
 
+### 132 · 228 · Su /modelli le miniature dei modelli del database si rompono — *visto da Marco il 26/8 in produzione: decine di schede col rettangolo rotto del browser al posto della grafica*
+
+**🔴 NON INIZIATA** · **🤖 Io**
+
+**Prossimo passo:** finisce in 422 invalid-thumbnail, e in pagina e' un'immagine rotta; (b) se thumbnailUrl e' un URL http(s) la rotta fa un 302 verso quell'host: se l'host non risponde piu' (la storia di davronov-car-sale su UploadThing)…
+
+**Confine completo:** 🔴 NON INIZIATA. Tipi: 🐛 correzione bug. I 20 built-in sono a posto e SORVEGLIATI: tests/modelli-ristorazione.test.ts (voce 227) controlla per tutto il catalogo che ogni file citato esista sotto public/. Restano i modelli DINAMICI: getAllTemplates() in src/features/templates/catalog.ts prende dalla tabella projects le righe con isTemplate = true e thumbnailUrl non nullo, e punta la miniatura su /api/img/template/<id>. Tre ipotesi di partenza, DA VERIFICARE, non vangelo (src/app/api/img/template/[id]/route.ts): (a) la rotta accetta come data-URI solo image/png | jpeg | webp | gif — un data:image/svg+xml,... finisce in 422 invalid-thumbnail, e in pagina e' un'immagine rotta; (b) se thumbnailUrl e' un URL http(s) la rotta fa un 302 verso quell'host: se l'host non risponde piu' (la storia di davronov-car-sale su UploadThing) la scheda resta rotta; (c) thumbnailUrl valorizzato ma con contenuto vuoto o troncato. Prima cosa da fare quando la voce verra' presa: CONTARE quante righe projects con isTemplate = true cadono in ciascuno dei tre casi, cosi' si sa quale sistemare. Non indovinare: misura. Criterio di chiusura: nessuna scheda rotta su /modelli, con una prova che lo verifichi — contare in pagina le document.images con naturalWidth === 0 e' il modo diretto. Collegamenti: #191 (la misura del 20/8: 28 su 35 in 422, i 23 del seed sono SVG — stessa famiglia, qui si rimisura e si chiude sul vivo), #192 (i 17 predefiniti), voce 227 (i built-in, gia' coperti).
+
+---
+
 </details>
 
 ## Completate — non tornano nella coda
@@ -1597,6 +1608,7 @@ posizione a ciò che resta da fare.
 | ✅ **COMPLETATA** | **223** | **nel collage fotografico le foto comparivano e poi sparivano** | CHIUSA il 26/8 (276b27bc). Riprodotta: 9/9 Pattern vivi, un giro di sondaggio dopo 0/9 — i riquadri neri pieni. Il sospetto sulla radice comune con 0f8dd158 e' stato verificato e scartato: e' la terza forma dello stesso punto cieco (vivo contro serializzato),… |
 | ✅ **COMPLETATA** | **224** | **trascinando una foto nel collage non si capiva in quale riquadro andra'** | CHIUSA il 26/8 (e59e2eca). Il riquadro sotto il puntatore si accende durante il trascinamento (velo cella-accesa), segue il puntatore di cella in cella e si spegne fuori. E' un DIV, non uno stato sugli oggetti — il sondaggio fotografa il canvas a ogni giro e… |
 | ✅ **COMPLETATA** | **225** | **dal pannello Livelli non si potevano scegliere piu' elementi, e provandoci la selezione spariva** | CHIUSA il 26/8 (a91fcf3b). Riprodotta sul pannello vecchio: 10 verifiche rosse su 10. Erano due mancanze insieme: il clic faceva sempre setActiveObject (nessun Ctrl/Cmd, nessun Maiusc), e l'evidenziazione confrontava con getActiveObject() — per una selezione… |
+| ✅ **COMPLETATA** | **227** | **i modelli nuovi finivano in un file che non legge nessuno** | CHIUSA il 26/8 (a29de7e1, e 30196b63 per gli hero). Il 25/8 i tre modelli per la ristorazione erano stati scritti in src/data/templates-seed.json, che NESSUNO legge: l'unica citazione nel repo e' un commento della pagina immaginia-vs-canva. Marco ha aperto… |
 | ✅ **COMPLETATA** | **203** | **il contrasto notturno a 1,08 non era stato trovato** | CHIUSA il 23/8: il 1,08 È STATO TROVATO, ed era esattamente quello che la voce chiedeva. È #FFFFFF su #F5F6FA su /dev/dashboard-preview, su due elementi, di giorno e di notte allo stesso modo — e quel «allo stesso modo» è la firma della causa: non è un difetto… |
 | ✅ **COMPLETATA** | **204** | **nessuno misurava la trama sulla tela vera** | CHIUSA il 22/8 sera, e nessuno l'aveva segnata: commit f8ddf09f, fuso con 5d0b6716. La prova: e2e/smoke-tela-effetti-pixel.ts (27.459 byte) esiste e si lancia con npm run test:e2e:tela-pixel. La lettera disegnata da Fabric con la trama addosso — l'oggetto che… |
 | ✅ **COMPLETATA** | **205** | **nove voci di debito già corrette da togliere** | CHIUSA il 23/8, commit 9a12178f fuso con 66b9f4ed. La prova: e2e/test-contrasto-marketing.mjs:179-191 — dove c'erano le nove righe ora c'è il commento «Tolte il 23/8, dopo averle verificate una per una nel browser», e il DEBITO_NOTO passa da 31 voci a 22, con… |
@@ -1619,11 +1631,12 @@ posizione a ciò che resta da fare.
 | ✅ **COMPLETATA** | **X96** | **n8n self-hosted disponibile** | Istanza nostra attiva su n8n.primisugoogle.com; l'hosting non è più un blocco per le automazioni. |
 
 <details>
-<summary><strong>Apri lo storico completo delle 126 consegne e release</strong></summary>
+<summary><strong>Apri lo storico completo delle 127 consegne e release</strong></summary>
 
 Lo storico non è una seconda coda: documenta le consegne precedenti, dalla più
 recente alla più antica. Il dettaglio e le prove restano in `ROADMAP.md`.
 
+- ✅ 26 AGOSTO — voce 227 chiusa: i tre modelli della ristorazione dove il sito li legge
 - ✅ 26 AGOSTO — le quattro voci del collaudo del 25/8, chiuse
 - ✅ 20 AGOSTO — voce 168 chiusa: la cornice si rimpicciolisce davvero
 - ✅ 20 AGOSTO — voce 193 chiusa: la miniatura si controlla anche dove si scrive

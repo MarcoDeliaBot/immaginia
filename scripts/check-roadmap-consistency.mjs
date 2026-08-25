@@ -4869,6 +4869,11 @@ const CODA_CANONICA = [
   { voce: 220, nome: "voce invisibile nella lista", stato: "Una voce puo' entrare in ROADMAP.md e non comparire nella lista", pubblica: null },
   { voce: 221, nome: "link brevi", stato: "I link condivisi sono lunghi 64 caratteri", pubblica: null },
   { voce: 226, nome: "nascondere i pannelli dell'editor", stato: "Non si possono nascondere i pannelli dell'editor", pubblica: null },
+  // ── 26/8: la 228 nasce dal collaudo di Marco su /modelli in produzione
+  // (decine di schede rotte). I built-in sono coperti dalla prova della 227;
+  // questa sorveglia i dinamici della tabella `projects`. `pubblica: null`:
+  // e' un difetto da misurare, non una promessa.
+  { voce: 228, nome: "miniature dei modelli dal database", stato: "Su /modelli le miniature dei modelli del database si rompono", pubblica: null },
   { voce: 186, nome: "tradurre tutto in tutte le lingue", stato: "Tradurre tutto in tutte le lingue partendo dall inglese", pubblica: null },
   { voce: 188, nome: "libreria delle forme frame", stato: "La libreria delle forme da 8 a molte", pubblica: null },
   { voce: 191, nome: "miniature dei template rotte", stato: "Le miniature dei template non si vedono", pubblica: null },
@@ -5338,6 +5343,9 @@ for (const voce of CODA_CANONICA) {
 // quella coda sta promettendo il passato. La frase e' scelta corta e propria
 // della voce — non una parola comune che apparirebbe per caso.
 const CHIUSE = [
+  // ── 26/8: la 227, aperta e chiusa nello stesso giro — i tre modelli
+  // ristorazione erano scritti in templates-seed.json, che nessuno legge.
+  { nome: "i modelli ristorazione nel catalogo vero (26/8)", frase: "finivano in un file che non legge nessuno" },
   // ── 26/8: le quattro voci del collaudo del 25/8, chiuse con prove viste
   // rosse prima della cura (222 apertura che non ridisegnava; 223 eco del
   // sondaggio che uccideva i Pattern; 224 velo sulla cella; 225 scelta
