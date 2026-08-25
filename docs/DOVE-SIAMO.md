@@ -27,7 +27,7 @@
 
 | Totale attivo | Non iniziate | Parziali | In lavorazione | Bloccate | Posso farle io | Condivise/esterne |
 |---:|---:|---:|---:|---:|---:|---:|
-| **134** | **32** | **79** | **1** | **22** | **90** | **44** |
+| **131** | **31** | **77** | **1** | **22** | **87** | **44** |
 
 ## Lista operativa completa, in ordine di priorità
 
@@ -152,24 +152,21 @@
 | **117** | 🔴 **NON INIZIATA** | 🤖 Io | **191** | **Le miniature dei template: 28 su 35 sono rotte in produzione — *trovata misurando il 20/8, decisa da Marco lo stesso giorno*** | Criteri di accettazione: tutte e 35 le miniature rispondono 200 sul vivo; il controllo in lettura resta stretto (niente SVG); le due copie della regola diventano una sola, o un controllo dichiara che dicono la stessa… |
 | **118** | 🔴 **NON INIZIATA** | 🤖 Io | **192** | **I 17 template predefiniti vivono nel codice e non si possono modificare — *chiesta da Marco il 20/8*** | Criteri di accettazione: i 17 compaiono in Gestione template e si modificano come gli altri; ⚠️ le pagine pubbliche che già esistono non si sdoppiano — gli indirizzi /modelli/<categoria>/<slug> devono restare quelli, o… |
 | **119** | 🔴 **NON INIZIATA** | 🤖 Io | **195** | **node muore dentro la raccolta rifiuti di V8 su questo computer — *misurata il 20/8 leggendo i due core dump*** | L'HARDWARE NON È ESCLUSO, e va detto: questo è un i5-1135G7 con memoria senza ECC, quindi un errore di memoria silenzioso non lascerebbe traccia. |
-| **120** | 🟡 **PARZIALE** | 🤖 Io | **198** | **La gerarchia del testo appiattita su cinque pagine di marketing — *effetto collaterale del passaggio ai token, misurato il 22/8*** | Quello che NON va fatto: rimettere text-slate-300/200 scritti a mano — tornerebbero a essere colori fuori tema, e check:grafica li riconterebbe (62 → 82). |
-| **121** | ⛔ **BLOCCATA** | 🤝 Io + Marco | **199** | **La carta delle pagine pubbliche resta chiara anche di notte — *misurata il 22/8 dalla sonda del contrasto, appena le e' stato dato un occhio notturno*** | Misurato in un browser vero: in tema notte il token --background diventa 250 42% 11%, ma getComputedStyle(document.body).backgroundColor resta rgb(250, 248, 245). |
-| **122** | ⛔ **BLOCCATA** | 🤝 Io + Marco | **200** | **Il pulsante «Continua» si cancella sotto il mouse — *misurata il 22/8 sul cruscotto, compositando l'alfa a mano*** | Criteri di accettazione: sull'hover la scritta resta sopra 4,5 in tutti e due i temi, misurata compositando l'alfa a mano e non con getComputedStyle; e l'hover scurisce invece di schiarire, come vuole la regola della… |
-| **123** | ⛔ **BLOCCATA** | 🤝 Io + Marco | **201** | **L'intestazione del pannello d'aiuto non segue il tema — *misurata il 22/8, trovata per strada mentre si riparava il suo hover*** | E' anche il motivo per cui la riparazione dell'hover del 22/8 e' arrivata solo a 5,71 di notte: il difetto e' a monte dell'hover, e va detto invece di sembrare un lavoro fatto a meta'. |
-| **124** | 🟡 **PARZIALE** | 🤖 Io | **202** | **Manca il ruolo «velo chiaro su superficie scura» — *censite il 22/8: 48 righe col nome in prestito, i pixel giusti*** | I pixel sono giusti; manca il nome. |
-| **125** | 🔴 **NON INIZIATA** | 🤖 Io | **213** | **La trama del testo non torna riaprendo il progetto — *segnalato da Marco il 22/8 sul progetto 0f26ce72-297b-423e-b675-1b9dbfc00d29: «anche se viene registrato correttamente che ci deve essere l'opzione trame, chiudendo e riaprendo il progetto le modifiche non si vedono»*** | Criteri di accettazione: una prova che applica una trama, salva, ricarica e verifica che il fill sia ancora un Pattern e che il colore di base sia quello scelto; la stessa prova deve essere rossa oggi, o non prova nulla. |
-| **126** | 🔴 **NON INIZIATA** | 🤖 Io | **214** | **Il testo con la trama «Punti» non si riesce a selezionare — *segnalato da Marco il 22/8 sullo stesso progetto: «"punti" non prende il focus in nessun modo, mentre righe quadrati e grana li posso evidenziare, selezionare e prendere il focus per modificarli»*** | QUELLO CHE MI MANCA PER MISURARE: il JSON del progetto, per leggere coordinate, selectable, evented e ordine dei quattro oggetti. |
-| **127** | 🔴 **NON INIZIATA** | 🤖 Io | **215** | **La chiave MCP si puo' ancora creare senza essere amministratore — *trovato il 24/8 dall'agente che ha spostato la scheda*** | NON INIZIATA. src/app/api/[[...route]]/mcp.ts:164 — GET/POST /tokens ha solo verifyAuth(), nessun controllo di ruolo. Spostare la scheda in /admin toglie l'interfaccia ma non chiude la porta: chiunque abbia fatto il… |
-| **128** | 🔴 **NON INIZIATA** | 🤖 Io | **216** | **I tre buchi che il ramo reconcile-15-131 aveva chiuso e main no — *trovati il 24/8 dal verdetto sul ramo*** | Il ramo va archiviato (decisione del 18/8, gia' scritta), ma tre comportamenti che copriva mancano davvero in main. |
-| **129** | 🔴 **NON INIZIATA** | 🤖 Io | **217** | **Un lavoro automatico gira a vuoto ogni cinque minuti da tre giorni — *trovato il 24/8 indagando sulle pubblicazioni*** | Da capire quale servizio, se il credito e' finito, e se il lavoro va riparato o spento — un lavoro che gira e non fa niente e' peggio di un lavoro spento, perche' sembra acceso. |
-| **130** | 🔴 **NON INIZIATA** | 🤖 Io | **218** | **Trentadue rami doppioni da archiviare — *censimento dei 44 rami, 24/8*** | NON INIZIATA. Misurato: dei 44 rami non fusi, 32 hanno il lavoro gia' dentro main in altra forma (verificato sul contenuto, non sulla parentela: --no-merged risponde alla domanda sbagliata). Restano 7 DA GUARDARE e 5… |
-| **131** | 🔴 **NON INIZIATA** | 🤖 Io | **219** | **Due pull request in bozza dimenticate su GitHub — *misurate il 24/8*** | NON INIZIATA. #18 «Document Immaginia strategy, economics, costs, and automation» (ramo agent/immaginia-master-plan, 9 agosto) e #7 «Define Immaginia operating system» (ramo agent/immaginia-operating-system, 31 luglio).… |
-| **132** | 🔴 **NON INIZIATA** | 🤖 Io | **220** | **Una voce puo' entrare in ROADMAP.md e non comparire nella lista — *trovato il 25/8 mentre inserivo le voci 215-219*** | Serve un cancello che confronti i due elenchi e diventi rosso se un numero sta di qua e non di la', nei due versi. |
-| **133** | 🔴 **NON INIZIATA** | 🤖 Io | **221** | **I link condivisi sono lunghi 64 caratteri — *chiesto da Marco il 25/8: «quando condividiamo il link e' enorme e brutto»*** | NON INIZIATA. Misurato: https://www.immaginia.com/d/0f26ce72-297b-423e-b675-1b9dbfc00d29 = 64 caratteri — 28 di dominio e percorso, 36 di UUID. La cura non richiede nessun servizio esterno: una tabella codice → progetto,… |
-| **134** | 🔴 **NON INIZIATA** | 🤖 Io | **226** | **Non si possono nascondere i pannelli dell'editor — *chiesto da Marco il 25/8: barra pagine, note e cronologia, scorciatoie da tastiera*** | La prova che serve: nascondere, chiudere il progetto, riaprire, controllare che sia rimasto nascosto e che si possa riaprire. |
+| **120** | ⛔ **BLOCCATA** | 🤝 Io + Marco | **199** | **La carta delle pagine pubbliche resta chiara anche di notte — *misurata il 22/8 dalla sonda del contrasto, appena le e' stato dato un occhio notturno*** | Misurato in un browser vero: in tema notte il token --background diventa 250 42% 11%, ma getComputedStyle(document.body).backgroundColor resta rgb(250, 248, 245). |
+| **121** | ⛔ **BLOCCATA** | 🤝 Io + Marco | **200** | **Il pulsante «Continua» si cancella sotto il mouse — *misurata il 22/8 sul cruscotto, compositando l'alfa a mano*** | Criteri di accettazione: sull'hover la scritta resta sopra 4,5 in tutti e due i temi, misurata compositando l'alfa a mano e non con getComputedStyle; e l'hover scurisce invece di schiarire, come vuole la regola della… |
+| **122** | ⛔ **BLOCCATA** | 🤝 Io + Marco | **201** | **L'intestazione del pannello d'aiuto non segue il tema — *misurata il 22/8, trovata per strada mentre si riparava il suo hover*** | E' anche il motivo per cui la riparazione dell'hover del 22/8 e' arrivata solo a 5,71 di notte: il difetto e' a monte dell'hover, e va detto invece di sembrare un lavoro fatto a meta'. |
+| **123** | 🔴 **NON INIZIATA** | 🤖 Io | **213** | **La trama del testo non torna riaprendo il progetto — *segnalato da Marco il 22/8 sul progetto 0f26ce72-297b-423e-b675-1b9dbfc00d29: «anche se viene registrato correttamente che ci deve essere l'opzione trame, chiudendo e riaprendo il progetto le modifiche non si vedono»*** | Criteri di accettazione: una prova che applica una trama, salva, ricarica e verifica che il fill sia ancora un Pattern e che il colore di base sia quello scelto; la stessa prova deve essere rossa oggi, o non prova nulla. |
+| **124** | 🔴 **NON INIZIATA** | 🤖 Io | **214** | **Il testo con la trama «Punti» non si riesce a selezionare — *segnalato da Marco il 22/8 sullo stesso progetto: «"punti" non prende il focus in nessun modo, mentre righe quadrati e grana li posso evidenziare, selezionare e prendere il focus per modificarli»*** | QUELLO CHE MI MANCA PER MISURARE: il JSON del progetto, per leggere coordinate, selectable, evented e ordine dei quattro oggetti. |
+| **125** | 🔴 **NON INIZIATA** | 🤖 Io | **216** | **I tre buchi che il ramo reconcile-15-131 aveva chiuso e main no — *trovati il 24/8 dal verdetto sul ramo*** | Il ramo va archiviato (decisione del 18/8, gia' scritta), ma tre comportamenti che copriva mancano davvero in main. |
+| **126** | 🔴 **NON INIZIATA** | 🤖 Io | **217** | **Un lavoro automatico gira a vuoto ogni cinque minuti da tre giorni — *trovato il 24/8 indagando sulle pubblicazioni*** | Da capire quale servizio, se il credito e' finito, e se il lavoro va riparato o spento — un lavoro che gira e non fa niente e' peggio di un lavoro spento, perche' sembra acceso. |
+| **127** | 🔴 **NON INIZIATA** | 🤖 Io | **218** | **Trentadue rami doppioni da archiviare — *censimento dei 44 rami, 24/8*** | NON INIZIATA. Misurato: dei 44 rami non fusi, 32 hanno il lavoro gia' dentro main in altra forma (verificato sul contenuto, non sulla parentela: --no-merged risponde alla domanda sbagliata). Restano 7 DA GUARDARE e 5… |
+| **128** | 🔴 **NON INIZIATA** | 🤖 Io | **219** | **Due pull request in bozza dimenticate su GitHub — *misurate il 24/8*** | NON INIZIATA. #18 «Document Immaginia strategy, economics, costs, and automation» (ramo agent/immaginia-master-plan, 9 agosto) e #7 «Define Immaginia operating system» (ramo agent/immaginia-operating-system, 31 luglio).… |
+| **129** | 🔴 **NON INIZIATA** | 🤖 Io | **220** | **Una voce puo' entrare in ROADMAP.md e non comparire nella lista — *trovato il 25/8 mentre inserivo le voci 215-219*** | Serve un cancello che confronti i due elenchi e diventi rosso se un numero sta di qua e non di la', nei due versi. |
+| **130** | 🔴 **NON INIZIATA** | 🤖 Io | **221** | **I link condivisi sono lunghi 64 caratteri — *chiesto da Marco il 25/8: «quando condividiamo il link e' enorme e brutto»*** | NON INIZIATA. Misurato: https://www.immaginia.com/d/0f26ce72-297b-423e-b675-1b9dbfc00d29 = 64 caratteri — 28 di dominio e percorso, 36 di UUID. La cura non richiede nessun servizio esterno: una tabella codice → progetto,… |
+| **131** | 🔴 **NON INIZIATA** | 🤖 Io | **226** | **Non si possono nascondere i pannelli dell'editor — *chiesto da Marco il 25/8: barra pagine, note e cronologia, scorciatoie da tastiera*** | La prova che serve: nascondere, chiudere il progetto, riaprire, controllare che sia rimasto nascosto e che si possa riaprire. |
 
 <details>
-<summary><strong>Apri i dettagli completi delle 134 attività</strong></summary>
+<summary><strong>Apri i dettagli completi delle 131 attività</strong></summary>
 
 ### 1 · 106 · Proporzioni native dalla generazione all'editor — *riaperta il 13/8 dopo il collaudo vivo di Marco; integrata in locale il 17/8, non pubblicata*
 
@@ -1397,17 +1394,7 @@
 
 ---
 
-### 120 · 198 · La gerarchia del testo appiattita su cinque pagine di marketing — *effetto collaterale del passaggio ai token, misurato il 22/8*
-
-**🟡 PARZIALE** · **🤖 Io**
-
-**Prossimo passo:** Quello che NON va fatto: rimettere text-slate-300/200 scritti a mano — tornerebbero a essere colori fuori tema, e check:grafica li riconterebbe (62 → 82).
-
-**Confine completo:** Stato: 🟡 REGISTRATA, NON RIPARATA — decisione di Marco il 22/8: si pubblica lo stesso. Tipi: 🎨 miglioramento UX · 🔧 miglioramento tecnico. IL FATTO, misurato due volte da due parti indipendenti (l'agente di riparazione e la sessione Cowork, tutte e due con i controlli positivi bianco-su-nero 21,00 e #767676 su bianco 4,54): il ramo grafica/editor-colori ha portato text-slate-300 e text-slate-200 a text-su-palcoscenico su /changelog, /genera-immagini, /attestato, /invito e la landing degli strumenti. Su quel fondo scuro scritto a mano (#0f1115) i contrasti passano così: secondario 12,73 → 7,37 e terziario 15,33 → 7,37. ⚠️ Non è un difetto di leggibilità: nessuno dei due è sotto il minimo. È che i due livelli sono diventati lo stesso identico grigio (#94A3B8): chi legge non distingue più cosa conta di più. La gerarchia è informazione, e questa è stata persa. PERCHÉ È SUCCESSO: globals.css scrive nero su bianco che --su-palcoscenico *«vale SOLO per l'area attorno al filmato»*, e qui è finito su cinque pagine di marketing. Quindi c'è anche un secondo danno, differito: chi domani ritocca il grigio dello Studio Video cambierà quelle cinque pagine senza saperlo. PERCHÉ SI PUBBLICA LO STESSO: Marco l'ha guardata e ha scelto — nel ramo ci sono riparazioni che la gente vera vede adesso (le quattro trame invisibili, la pastiglia illeggibile di notte, due carte col ruolo sbagliato), e questo è marketing che non è rotto. Registrata invece che dimenticata: è la differenza fra un debito e una svista. Criteri di accettazione: sulle cinque pagine secondario e terziario tornano due grigi diversi, con uno stacco che si vede; e il token che si usa lì dentro ha un nome che dice il suo ruolo, non preso in prestito dallo Studio Video. ⚠️ Quello che NON va fatto: rimettere text-slate-300/200 scritti a mano — tornerebbero a essere colori fuori tema, e check:grafica li riconterebbe (62 → 82). Serve il ruolo mancante, non il colore di prima. Collegamenti: il debito di nomi gemello sulle 39 righe bg-primary-foreground/NN usate come velo bianco (stessa famiglia: pixel giusti, nome in prestito), #132 (giorno/notte unica).
-
----
-
-### 121 · 199 · La carta delle pagine pubbliche resta chiara anche di notte — *misurata il 22/8 dalla sonda del contrasto, appena le e' stato dato un occhio notturno*
+### 120 · 199 · La carta delle pagine pubbliche resta chiara anche di notte — *misurata il 22/8 dalla sonda del contrasto, appena le e' stato dato un occhio notturno*
 
 **⛔ BLOCCATA** · **🤝 Io + Marco**
 
@@ -1417,7 +1404,7 @@
 
 ---
 
-### 122 · 200 · Il pulsante «Continua» si cancella sotto il mouse — *misurata il 22/8 sul cruscotto, compositando l'alfa a mano*
+### 121 · 200 · Il pulsante «Continua» si cancella sotto il mouse — *misurata il 22/8 sul cruscotto, compositando l'alfa a mano*
 
 **⛔ BLOCCATA** · **🤝 Io + Marco**
 
@@ -1427,7 +1414,7 @@
 
 ---
 
-### 123 · 201 · L'intestazione del pannello d'aiuto non segue il tema — *misurata il 22/8, trovata per strada mentre si riparava il suo hover*
+### 122 · 201 · L'intestazione del pannello d'aiuto non segue il tema — *misurata il 22/8, trovata per strada mentre si riparava il suo hover*
 
 **⛔ BLOCCATA** · **🤝 Io + Marco**
 
@@ -1437,17 +1424,7 @@
 
 ---
 
-### 124 · 202 · Manca il ruolo «velo chiaro su superficie scura» — *censite il 22/8: 48 righe col nome in prestito, i pixel giusti*
-
-**🟡 PARZIALE** · **🤖 Io**
-
-**Prossimo passo:** I pixel sono giusti; manca il nome.
-
-**Confine completo:** Stato: 🟡 PARZIALE — 42 righe su 48 convertite il 23/8 (9e373cb7 → 084353df → 3e94ba81); il ruolo --su-scuro esiste. Tipi: 🔧 miglioramento tecnico. NON E' UN DIFETTO A SCHERMO, ed e' importante dirlo: sono 48 righe che usano un token di testo (--primary-foreground, bianco puro nei due temi) come velo chiaro sopra fondi scuri e fissi. I pixel sono giusti; manca il nome. Tre gruppi, censiti riga per riga nel rapporto dei gemelli, §4a: le pagine pubbliche su bg-[#0f1115] (attestato, invito, changelog, genera-immagini, tool-landing), le due carte a gradiente viola del cruscotto (resume-card, quest-panel, editor-onboarding) dove il gradiente e' scritto in chiaro e il commento del codice dice che resta identico nei due temi apposta, e il pomello dei sette interruttori. ⚠️ Il ruolo «giusto» di oggi sarebbe un peggioramento: mettere bg-background al pomello lo farebbe diventare un dischetto scuro su una pista grigia, perche' di notte --background e' inchiostro. Quindi non si tocca finche' il ruolo nuovo non esiste. Criteri di accettazione: un token dichiarato in globals.css per «velo chiaro su superficie scura», con il suo valore nei due temi; le 48 righe passate a quel nome; check:grafica fermo o migliore. Collegamenti: i tre gemelli riparati il 22/8, la revisione grafica. ⚠️ AGGIORNATA IL 23/8: il ruolo esiste. --su-scuro è in src/app/globals.css:151 (terna HSL, fuori dai due temi apposta) ed è esposto in tailwind.config.ts:82; 42 classi in 10 file sono migrate. ⚠️ La forma non è un dettaglio: dichiararlo come colore intero e consumarlo con var(...) gli farebbe perdere tutte le classi con l'alfa, in silenzio — misurato con Tailwind 3.4.19. Residuo misurato il 23/8: due soli usi di primary-foreground come fondo, anteprima-grande.tsx:310 e wordmark.tsx:34, da censire contro la premessa «fondo scuro fisso»; gli altri undici sono text-primary-foreground, cioè l'uso proprio del token.
-
----
-
-### 125 · 213 · La trama del testo non torna riaprendo il progetto — *segnalato da Marco il 22/8 sul progetto 0f26ce72-297b-423e-b675-1b9dbfc00d29: «anche se viene registrato correttamente che ci deve essere l'opzione trame, chiudendo e riaprendo il progetto le modifiche non si vedono»*
+### 123 · 213 · La trama del testo non torna riaprendo il progetto — *segnalato da Marco il 22/8 sul progetto 0f26ce72-297b-423e-b675-1b9dbfc00d29: «anche se viene registrato correttamente che ci deve essere l'opzione trame, chiudendo e riaprendo il progetto le modifiche non si vedono»*
 
 **🔴 NON INIZIATA** · **🤖 Io**
 
@@ -1457,27 +1434,17 @@
 
 ---
 
-### 126 · 214 · Il testo con la trama «Punti» non si riesce a selezionare — *segnalato da Marco il 22/8 sullo stesso progetto: «"punti" non prende il focus in nessun modo, mentre righe quadrati e grana li posso evidenziare, selezionare e prendere il focus per modificarli»*
+### 124 · 214 · Il testo con la trama «Punti» non si riesce a selezionare — *segnalato da Marco il 22/8 sullo stesso progetto: «"punti" non prende il focus in nessun modo, mentre righe quadrati e grana li posso evidenziare, selezionare e prendere il focus per modificarli»*
 
 **🔴 NON INIZIATA** · **🤖 Io**
 
 **Prossimo passo:** QUELLO CHE MI MANCA PER MISURARE: il JSON del progetto, per leggere coordinate, selectable, evented e ordine dei quattro oggetti.
 
-**Confine completo:** Stato: 🔴 REGISTRATA, causa non trovata. Tipi: 🐛 correzione bug. QUELLO CHE HO GIÀ ESCLUSO leggendo il codice: il bottone «Punti» del pannello non è diverso dagli altri tre (stesso map su TEXT_TEXTURES, property-sections.tsx:597); il valore è coerente ({ value: "puntini", label: "Punti" }, text-effects.ts:512); il motivo non gira a vuoto (parametriMotivo dà passo: 7, mai zero, text-effects.ts:533). LE DUE PISTE APERTE, in ordine: (a) nella schermata di Marco la barra contestuale fluttuante dell'oggetto selezionato cade esattamente sopra la scritta PUNTI e può intercettare il clic; (b) i quattro riquadri di testo si sovrappongono e il clic prende sempre quello più in alto nello z-order. ⛔ QUELLO CHE MI MANCA PER MISURARE: il JSON del progetto, per leggere coordinate, selectable, evented e ordine dei quattro oggetti. Il database non è raggiungibile dal Linux — .env.local è vuoto, zero righe — quindi la misura è ferma finché non arriva una via d'accesso. Criteri di accettazione: i quattro testi si selezionano tutti con un clic, provato in browser; e il rapporto dice quale delle due piste era il motivo, non «è a posto». Collegamenti: #213 (stessa segnalazione), #196, #204.
+**Confine completo:** Stato: 🔴 REGISTRATA, causa non trovata. Tipi: 🐛 correzione bug. QUELLO CHE HO GIÀ ESCLUSO leggendo il codice: il bottone «Punti» del pannello non è diverso dagli altri tre (stesso map su TEXT_TEXTURES, property-sections.tsx:597); il valore è coerente ({ value: "puntini", label: "Punti" }, text-effects.ts:512); il motivo non gira a vuoto (parametriMotivo dà passo: 7, mai zero, text-effects.ts:533). LE DUE PISTE APERTE, in ordine: (a) nella schermata di Marco la barra contestuale fluttuante dell'oggetto selezionato cade esattamente sopra la scritta PUNTI e può intercettare il clic; (b) i quattro riquadri di testo si sovrappongono e il clic prende sempre quello più in alto nello z-order. ⛔ QUELLO CHE MI MANCA PER MISURARE: il JSON del progetto, per leggere coordinate, selectable, evented e ordine dei quattro oggetti. Il database non è raggiungibile dal Linux — .env.local è vuoto, zero righe — quindi la misura è ferma finché non arriva una via d'accesso. Criteri di accettazione: i quattro testi si selezionano tutti con un clic, provato in browser; e il rapporto dice quale delle due piste era il motivo, non «è a posto». Collegamenti: #213 (stessa segnalazione), #196, #204. | MISURATO IL 26/8 (ZCode, sonda in staging): le due piste della scheda sono CONFUTATE — quattro testi con le quattro trame si selezionano tutti col clic (anche sovrapposti il clic prende il primo per z-order, comportamento normale), e la barra contestuale non intercetta: elementFromPoint sopra il testo coperto restituisce il canvas. La trama non tocca il hit-test (riquadro, non fill). Verosimilmente lo stesso stato corrotto della 222 (giro salva/riapri): si riverifica dopo la chiusura di quella.
 
 ---
 
-### 127 · 215 · La chiave MCP si puo' ancora creare senza essere amministratore — *trovato il 24/8 dall'agente che ha spostato la scheda*
-
-**🔴 NON INIZIATA** · **🤖 Io**
-
-**Prossimo passo:** NON INIZIATA. src/app/api/[[...route]]/mcp.ts:164 — GET/POST /tokens ha solo verifyAuth(), nessun controllo di ruolo. Spostare la scheda in /admin toglie l'interfaccia ma non chiude la porta: chiunque abbia fatto il…
-
-**Confine completo:** 🔴 NON INIZIATA. src/app/api/[[...route]]/mcp.ts:164 — GET/POST /tokens ha solo verifyAuth(), nessun controllo di ruolo. Spostare la scheda in /admin toglie l'interfaccia ma non chiude la porta: chiunque abbia fatto il login puo' ancora farsi una chiave con una chiamata diretta. Non e' una fuga (riceve i soli ambiti personali, fail-closed, e dal 23/8 il ruolo si ricontrolla a ogni chiamata) ma e' una porta di servizio che nessuno sorveglia. ⛔ Decisione di Marco: chiudere l'endpoint ai non-amministratori, oppure lasciarlo aperto e dichiararlo.
-
----
-
-### 128 · 216 · I tre buchi che il ramo reconcile-15-131 aveva chiuso e main no — *trovati il 24/8 dal verdetto sul ramo*
+### 125 · 216 · I tre buchi che il ramo reconcile-15-131 aveva chiuso e main no — *trovati il 24/8 dal verdetto sul ramo*
 
 **🔴 NON INIZIATA** · **🤖 Io**
 
@@ -1487,7 +1454,7 @@
 
 ---
 
-### 129 · 217 · Un lavoro automatico gira a vuoto ogni cinque minuti da tre giorni — *trovato il 24/8 indagando sulle pubblicazioni*
+### 126 · 217 · Un lavoro automatico gira a vuoto ogni cinque minuti da tre giorni — *trovato il 24/8 indagando sulle pubblicazioni*
 
 **🔴 NON INIZIATA** · **🤖 Io**
 
@@ -1497,7 +1464,7 @@
 
 ---
 
-### 130 · 218 · Trentadue rami doppioni da archiviare — *censimento dei 44 rami, 24/8*
+### 127 · 218 · Trentadue rami doppioni da archiviare — *censimento dei 44 rami, 24/8*
 
 **🔴 NON INIZIATA** · **🤖 Io**
 
@@ -1507,7 +1474,7 @@
 
 ---
 
-### 131 · 219 · Due pull request in bozza dimenticate su GitHub — *misurate il 24/8*
+### 128 · 219 · Due pull request in bozza dimenticate su GitHub — *misurate il 24/8*
 
 **🔴 NON INIZIATA** · **🤖 Io**
 
@@ -1517,7 +1484,7 @@
 
 ---
 
-### 132 · 220 · Una voce puo' entrare in ROADMAP.md e non comparire nella lista — *trovato il 25/8 mentre inserivo le voci 215-219*
+### 129 · 220 · Una voce puo' entrare in ROADMAP.md e non comparire nella lista — *trovato il 25/8 mentre inserivo le voci 215-219*
 
 **🔴 NON INIZIATA** · **🤖 Io**
 
@@ -1527,7 +1494,7 @@
 
 ---
 
-### 133 · 221 · I link condivisi sono lunghi 64 caratteri — *chiesto da Marco il 25/8: «quando condividiamo il link e' enorme e brutto»*
+### 130 · 221 · I link condivisi sono lunghi 64 caratteri — *chiesto da Marco il 25/8: «quando condividiamo il link e' enorme e brutto»*
 
 **🔴 NON INIZIATA** · **🤖 Io**
 
@@ -1537,7 +1504,7 @@
 
 ---
 
-### 134 · 226 · Non si possono nascondere i pannelli dell'editor — *chiesto da Marco il 25/8: barra pagine, note e cronologia, scorciatoie da tastiera*
+### 131 · 226 · Non si possono nascondere i pannelli dell'editor — *chiesto da Marco il 25/8: barra pagine, note e cronologia, scorciatoie da tastiera*
 
 **🔴 NON INIZIATA** · **🤖 Io**
 
@@ -1623,6 +1590,9 @@ posizione a ciò che resta da fare.
 | ✅ **COMPLETATA** | **168** | **la cornice inserita non si rimpicciolisce** | CHIUSA il 20/8. La pista era sbagliata: la normalizzazione non funzionava in un verso solo, non funzionava in nessuno dei due. Per un fabric.Path larghezza e altezza sono solo il riquadro delle maniglie: al rilascio la sagoma tornava alla misura naturale del… |
 | ✅ **COMPLETATA** | **196** | **nelle Trame l'anteprima «Aa» non si vede** | CHIUSA il 22/8, in tre commit: 26160621 le quattro trame, 1b1c2d7e il testo nero, a475f884 il cancello che impedisce il ritorno. I quattro riquadri dipingono di nuovo (righe 247, puntini 133, quadretti 250, grana 177 pixel su 7.200, di giorno) e npm run… |
 | ✅ **COMPLETATA** | **197** | **la generazione fallisce sempre: il muro dei 60 secondi** | CHIUSA il 23/8, in due commit fusi con a6bcc931: 20c3706f — si molla a 50 s cronometrati invece di morire a 60 — e 787d4417, che spezza il lavoro in due tempi. La prova: src/app/api/[[...route]]/ai.ts:556 monta POST /generate-image/avvia, che accoda e torna… |
+| ✅ **COMPLETATA** | **198** | **la gerarchia del testo appiattita su cinque pagine** | CHIUSA il 26/8 (ZCode). Due ruoli nuovi della famiglia su-scuro — --su-scuro-testo (slate-300) e --su-scuro-servizio (slate-400) — al posto del grigio del palcoscenico prestato a secondario e terziario insieme. 41 punti di chiamata ricondotti uso per uso su… |
+| ✅ **COMPLETATA** | **202** | **il nome in prestito: 42 righe su 48 convertite** | CHIUSA il 26/8 (ZCode). Zero veli bg-primary-foreground/ rimasti nel sorgente (grep a tappeto): le ultime tre righe — conteggio pixel e chiudi dell'anteprima grande, pastiglia «beta» del wordmark — passate a su-scuro. Stessi pixel, il nome del mestiere. |
+| ✅ **COMPLETATA** | **215** | **la chiave MCP si crea ancora senza essere amministratore** | CHIUSA il 26/8 (ZCode). POST e DELETE /api/mcp/tokens chiedono admin o superuser, fail-closed; la GET resta aperta perché elenca le proprie chiavi e il ponte comandi dell'editor la usa anche per le chiavi OAuth. Prove aggiornate: utente 403 e zero righe,… |
 | ✅ **COMPLETATA** | **222** | **le trame del testo non si vedevano, e dopo il salvataggio spariva il lavoro** | CHIUSA il 26/8 (699beaf8). Riprodotta prima di riparare, come chiedeva la voce — e la riproduzione ha risposto anche alla domanda aperta: al rientro sparisce solo la trama, l'oggetto di testo resta. textTexture si salvava davvero (misurato nel PATCH); a… |
 | ✅ **COMPLETATA** | **223** | **nel collage fotografico le foto comparivano e poi sparivano** | CHIUSA il 26/8 (276b27bc). Riprodotta: 9/9 Pattern vivi, un giro di sondaggio dopo 0/9 — i riquadri neri pieni. Il sospetto sulla radice comune con 0f8dd158 e' stato verificato e scartato: e' la terza forma dello stesso punto cieco (vivo contro serializzato),… |
 | ✅ **COMPLETATA** | **224** | **trascinando una foto nel collage non si capiva in quale riquadro andra'** | CHIUSA il 26/8 (e59e2eca). Il riquadro sotto il puntatore si accende durante il trascinamento (velo cella-accesa), segue il puntatore di cella in cella e si spegne fuori. E' un DIV, non uno stato sugli oggetti — il sondaggio fotografa il canvas a ogni giro e… |

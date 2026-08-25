@@ -4862,7 +4862,6 @@ const CODA_CANONICA = [
   // sono manutenzione interna. Righe aggiunte il 25/8: erano entrate in
   // tabella e nell'ordine senza che nessuno aggiornasse questa coda, ed e'
   // esattamente il rosso che queste due direzioni esistono per dare.
-  { voce: 215, nome: "chiave mcp senza ruolo", stato: "La chiave MCP si puo' ancora creare senza essere amministratore", pubblica: null },
   { voce: 216, nome: "buchi reconcile 131", stato: "I tre buchi che il ramo reconcile-15-131 aveva chiuso e main no", pubblica: null },
   { voce: 217, nome: "cron a vuoto", stato: "Un lavoro automatico gira a vuoto ogni cinque minuti da tre giorni", pubblica: null },
   { voce: 218, nome: "rami doppioni", stato: "Trentadue rami doppioni da archiviare", pubblica: null },
@@ -4875,14 +4874,12 @@ const CODA_CANONICA = [
   { voce: 191, nome: "miniature dei template rotte", stato: "Le miniature dei template non si vedono", pubblica: null },
   { voce: 192, nome: "i 17 predefiniti nel database", stato: "I template predefiniti non si possono modificare", pubblica: null },
   { voce: 195, nome: "node crolla nella raccolta rifiuti di V8", stato: "node crolla dentro la raccolta rifiuti di V8", pubblica: null },
-  { voce: 198, nome: "la gerarchia del testo appiattita", stato: "La gerarchia del testo appiattita su cinque pagine", pubblica: null },
   // ── 22/8, notte: sette voci MISURATE e non riparate dai tre cantieri in
   // parallelo. Tutte `pubblica: null`: sono difetti di contrasto e debiti di
   // nome, non promesse a chi usa Immaginia.
   { voce: 199, nome: "la carta del marketing non si spegne di notte", stato: "La carta delle pagine pubbliche resta chiara anche di notte", pubblica: null },
   { voce: 200, nome: "il testo di Continua sparisce sull hover", stato: "Il pulsante «Continua» si cancella sotto il mouse", pubblica: null },
   { voce: 201, nome: "l intestazione del pannello d aiuto e cieca al tema", stato: "L'intestazione del pannello d'aiuto non segue il tema", pubblica: null },
-  { voce: 202, nome: "48 righe col nome in prestito", stato: "Manca il ruolo «velo chiaro su superficie scura»", pubblica: null },
 ];
 // ═══════════════════════════════════════════════════════════════════════════
 // L'ELENCO SI DERIVA DALLA TABELLA (3/8, voce 0a) — il gesto torna a essere UNO
@@ -5432,6 +5429,10 @@ const CHIUSE = [
   { nome: "icona del salvataggio (24/8)", frase: "Il salvataggio si vede da un'icona: salvato, in corso, non salvato" },
   { nome: "segnaposto nelle cornici vuote (24/8)", frase: "dice qui va una foto" },
   { nome: "traccia del salvataggio fallito (24/8)", frase: "senza traccia leggibile" },
+  // ── 26/8, tre voci chiuse da ZCode.
+  { nome: "ruoli di testo su fondo scuro (26/8)", frase: "text-su-palcoscenico" },
+  { nome: "veli col nome in prestito (26/8)", frase: "bg-primary-foreground/" },
+  { nome: "chiave MCP senza amministratore (26/8)", frase: "senza essere amministratore" },
   { nome: "«Impostazioni» sotto l'avatar (5/8)", frase: "Impostazioni nel menu dell'avatar" },
   { nome: "«Premi» sotto l'avatar (5/8)", frase: "Premi nel menu dell'avatar" },
 ];
