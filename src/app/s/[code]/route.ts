@@ -2,6 +2,10 @@
 // LA ROTTA DEL LINK CORTO (voce 221): /s/<codice> → destinazione nostra.
 //
 // · niente autenticazione: il link e' del destinatario, mica del mittente;
+// · la LETTURA della destinazione passa da cachedPublicRead con tag: ogni
+//   clic non e' una lettura del database (la regola del traffico, la stessa
+//   dei profili pubblici), e la creazione di un codice invalida il tag — un
+//   link appena creato non resta mai fermo su un 404 messo in cache;
 // · il clic si conta SUBITO, prima di rispondere: un redirect che conta
 //   dopo essersene andato perde i clic di chi chiude la scheda in fretta —
 //   e i primi mesi di dati sono quelli che dicono se condividere funziona;
@@ -13,10 +17,24 @@ import { sql } from "drizzle-orm";
 
 import { db } from "@/db/drizzle";
 import { ensureShortLinkTables } from "@/db/ensure-product-tables";
+import { cachedPublicRead } from "@/lib/server/cached-read";
 import { CODICE_CORTO, PERCORSO_CORTO } from "@/lib/server/short-link";
 import { rowsOf } from "@/lib/server/sql-rows";
 
 export const dynamic = "force-dynamic";
+
+const destinazioneDi = cachedPublicRead(
+  "short-link-destinazione",
+  async (code: string): Promise<string | null> => {
+    await ensureShortLinkTables();
+    const r = await db.execute(sql`
+      SELECT "target" FROM "short_link" WHERE "code" = ${code} LIMIT 1
+    `);
+    const riga = rowsOf(r)[0] as { target?: string } | undefined;
+    return riga?.target ?? null;
+  },
+  { revalidate: 3600, tags: ["short-link"] },
+);
 
 export async function GET(
   richiesta: Request,
@@ -26,12 +44,7 @@ export async function GET(
   if (!CODICE_CORTO.test(code)) {
     return NextResponse.json({ error: "not-found" }, { status: 404 });
   }
-  await ensureShortLinkTables();
-  const r = await db.execute(sql`
-    SELECT "target" FROM "short_link" WHERE "code" = ${code} LIMIT 1
-  `);
-  const riga = rowsOf(r)[0] as { target?: string } | undefined;
-  const destinazione = riga?.target;
+  const destinazione = await destinazioneDi(code);
   if (!destinazione || !PERCORSO_CORTO.test(destinazione)) {
     return NextResponse.json({ error: "not-found" }, { status: 404 });
   }
@@ -43,3 +56,4 @@ export async function GET(
     headers: { "Cache-Control": "no-store" },
   });
 }
+

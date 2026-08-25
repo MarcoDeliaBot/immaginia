@@ -16,6 +16,7 @@ import { ensureShortLinkTables } from "@/db/ensure-product-tables";
 import { generaCodiceCorto, PERCORSO_CORTO } from "@/lib/server/short-link";
 import { consumeRateLimit, getClientIp } from "@/lib/rate-limit";
 import { rowsOf } from "@/lib/server/sql-rows";
+import { invalidaShortLink } from "@/lib/server/short-link";
 
 const app = new Hono()
   .post(
@@ -46,6 +47,7 @@ const app = new Hono()
       `);
       const gia = rowsOf(esistente)[0] as { code?: string } | undefined;
       const code = gia?.code ?? (await crea(percorso, me));
+      if (!gia?.code) invalidaShortLink();
       const origin = new URL(c.req.url).origin;
       return c.json({ url: `${origin}/s/${code}` }, gia ? 200 : 201);
     },

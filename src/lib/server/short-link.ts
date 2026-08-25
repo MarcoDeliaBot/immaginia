@@ -34,3 +34,9 @@ export const generaCodiceCorto = (
 
 /** Il codice che arriva dalla rotta: forma giusta prima di toccare il db. */
 export const CODICE_CORTO = new RegExp(`^[${ALFABETO_CORTO}]{4,12}$`);
+
+import { revalidateTag } from "next/cache";
+
+/** Invalida la cache delle destinazioni: la creazione di un codice la chiama,
+    cosi' un link appena creato non resta mai fermo su un 404 in cache. */
+export const invalidaShortLink = () => revalidateTag("short-link");
