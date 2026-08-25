@@ -415,6 +415,33 @@ export const costruisciLista = (roadmap, oggi) => {
     DETTAGLI.set(voce, { titolo, dettaglio, stato: statoDelDettaglio(dettaglio, voce) });
   }
 
+  // ── VOCE 220 (25/8): LA VOCE INVISIBILE ─────────────────────────────────────
+  // È successo davvero: cinque voci scritte nella tabella di dettaglio e
+  // committate (`9d457a2f`), zero visibili nella lista, totale identico —
+  // perché l'ordine di priorità non le conteneva e nessuno confrontava i due
+  // elenchi. Non cancella niente, rende invisibile: è il difetto che fa
+  // perdere le cose in silenzio. Qui la lista si rifiuta di nascere se una
+  // voce sta in una tabella e non nell'altra, NEI DUE VERSI.
+  const senzaPosto = [...DETTAGLI.keys()].filter(
+    (voce) => !idAperti.has(voce.replace(/[a-z]$/i, "")),
+  );
+  if (senzaPosto.length) {
+    throw new Error(
+      `la tabella di dettaglio nomina voci che l'ordine di priorita' non contiene: ${senzaPosto.join(", ")} — o mancano dalla tavola dell'ordine, o sono chiuse e la loro riga di dettaglio e' rimasta indietro`,
+    );
+  }
+  const senzaDettaglio = [...idAperti].filter((voce) => {
+    if (voce.endsWith("b")) return !DETTAGLI.has(voce);
+    // una voce puo' avere il suffisso nella dettaglio (29b) o no: si guarda
+    // a entrambe le forme prima di dichiararla mancante.
+    return !DETTAGLI.has(voce) && !DETTAGLI.has(`${voce}b`);
+  });
+  if (senzaDettaglio.length) {
+    throw new Error(
+      `l'ordine di priorita' contiene voci senza riga di dettaglio: ${senzaDettaglio.join(", ")} — la lista le mostrerebbe col solo motivo sintetico, cioe' direbbe meno della roadmap`,
+    );
+  }
+
   // ── Interventi esterni strutturati ─────────────────────────────────────────
   // Il nuovo formato vive nella stessa sezione «Non miei» di ROADMAP.md:
   // | ordine decimale | ID | stato | chi | cosa | prossimo | dove/tempo |
