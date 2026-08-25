@@ -50,6 +50,28 @@ export const KIND_LABELS: Record<ChangeKind, string> = {
 /** Dalla più recente. L'ordine è quello dell'elenco: non si riordina a runtime. */
 export const RELEASES: Release[] = [
   {
+    date: "2026-08-26",
+    title: "Trame, collage e livelli: quattro cose viste collaudando, riparate",
+    changes: [
+      {
+        kind: "corretto",
+        text: "Le trame del testo (Righe, Punti, Quadri, Grana) sparivano riaprendo il progetto: il nome restava salvato ma il disegno non veniva rifatto. Ora riapri e la trama e' li', e il tuo testo non si tocca.",
+      },
+      {
+        kind: "corretto",
+        text: "Nel collage fotografico le foto comparivano e pochi secondi dopo i riquadri diventavano neri. Le foto adesso restano — mentre lavori, quando salvi e quando riapri.",
+      },
+      {
+        kind: "nuovo",
+        text: "Trascinando una foto sul collage, il riquadro che la ricevera' si accende e segue il puntatore. E se scegli una cornice e apri il pannello Immagini, lo stesso segnale ti dice dove finira' la foto che clicchi.",
+      },
+      {
+        kind: "nuovo",
+        text: "Dal pannello Livelli ora scegli piu' elementi insieme: Ctrl (o Cmd) aggiunge, Maiusc prende l'intervallo, e funziona anche dalla tastiera. Il pannello e la tela mostrano sempre la stessa selezione, e con due elementi scelti puoi gia' raggrupparli.",
+      },
+    ],
+  },
+  {
     date: "2026-08-20",
     title: "Cornici e forme del testo: adesso si torna indietro",
     changes: [

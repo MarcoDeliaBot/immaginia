@@ -27,7 +27,7 @@
 
 | Totale attivo | Non iniziate | Parziali | In lavorazione | Bloccate | Posso farle io | Condivise/esterne |
 |---:|---:|---:|---:|---:|---:|---:|
-| **138** | **36** | **79** | **1** | **22** | **94** | **44** |
+| **134** | **32** | **79** | **1** | **22** | **90** | **44** |
 
 ## Lista operativa completa, in ordine di priorità
 
@@ -166,14 +166,10 @@
 | **131** | 🔴 **NON INIZIATA** | 🤖 Io | **219** | **Due pull request in bozza dimenticate su GitHub — *misurate il 24/8*** | NON INIZIATA. #18 «Document Immaginia strategy, economics, costs, and automation» (ramo agent/immaginia-master-plan, 9 agosto) e #7 «Define Immaginia operating system» (ramo agent/immaginia-operating-system, 31 luglio).… |
 | **132** | 🔴 **NON INIZIATA** | 🤖 Io | **220** | **Una voce puo' entrare in ROADMAP.md e non comparire nella lista — *trovato il 25/8 mentre inserivo le voci 215-219*** | Serve un cancello che confronti i due elenchi e diventi rosso se un numero sta di qua e non di la', nei due versi. |
 | **133** | 🔴 **NON INIZIATA** | 🤖 Io | **221** | **I link condivisi sono lunghi 64 caratteri — *chiesto da Marco il 25/8: «quando condividiamo il link e' enorme e brutto»*** | NON INIZIATA. Misurato: https://www.immaginia.com/d/0f26ce72-297b-423e-b675-1b9dbfc00d29 = 64 caratteri — 28 di dominio e percorso, 36 di UUID. La cura non richiede nessun servizio esterno: una tabella codice → progetto,… |
-| **134** | 🔴 **NON INIZIATA** | 🤖 Io | **222** | **Le trame del testo non si vedono, e al rientro sparisce il lavoro — *trovato da Marco il 25/8 alle 21:30, collaudando i 60 commit appena pubblicati*** | NON INIZIATA. Segnalazione con schermata: tre scritte «PUNTI», «QUADRATI», «GRANA», con «Punti» selezionato nel pannello Trame, e sul testo nessuna trama visibile. Secondo sintomo, parole di Marco: *«questo succede ogni… |
-| **135** | 🔴 **NON INIZIATA** | 🤖 Io | **223** | **Nel collage fotografico le foto compaiono e poi spariscono — *trovato da Marco il 25/8, collaudando la pubblicazione*** | Da riprodurre e da confrontare con la voce 222: se il difetto e' lo stesso, va chiuso una volta sola. |
-| **136** | 🔴 **NON INIZIATA** | 🤖 Io | **224** | **Trascinando una foto nel collage non si vede dove finira' — *trovato da Marco il 25/8*** | Serve un segnale visibile sul riquadro di destinazione mentre il puntatore ci passa sopra, e la stessa cosa da tastiera per chi non usa il mouse. |
-| **137** | 🔴 **NON INIZIATA** | 🤖 Io | **225** | **Dal pannello Livelli non si possono scegliere piu' elementi, e provandoci la selezione sparisce — *trovato da Marco il 25/8, collaudando la pubblicazione*** | Serve la scelta multipla con i tasti che chiunque si aspetta (Ctrl/Cmd per aggiungere, Maiusc per l'intervallo), la tela e il pannello che mostrano sempre la stessa scelta, e le stesse operazioni di gruppo gia' possibili… |
-| **138** | 🔴 **NON INIZIATA** | 🤖 Io | **226** | **Non si possono nascondere i pannelli dell'editor — *chiesto da Marco il 25/8: barra pagine, note e cronologia, scorciatoie da tastiera*** | La prova che serve: nascondere, chiudere il progetto, riaprire, controllare che sia rimasto nascosto e che si possa riaprire. |
+| **134** | 🔴 **NON INIZIATA** | 🤖 Io | **226** | **Non si possono nascondere i pannelli dell'editor — *chiesto da Marco il 25/8: barra pagine, note e cronologia, scorciatoie da tastiera*** | La prova che serve: nascondere, chiudere il progetto, riaprire, controllare che sia rimasto nascosto e che si possa riaprire. |
 
 <details>
-<summary><strong>Apri i dettagli completi delle 138 attività</strong></summary>
+<summary><strong>Apri i dettagli completi delle 134 attività</strong></summary>
 
 ### 1 · 106 · Proporzioni native dalla generazione all'editor — *riaperta il 13/8 dopo il collaudo vivo di Marco; integrata in locale il 17/8, non pubblicata*
 
@@ -1541,47 +1537,7 @@
 
 ---
 
-### 134 · 222 · Le trame del testo non si vedono, e al rientro sparisce il lavoro — *trovato da Marco il 25/8 alle 21:30, collaudando i 60 commit appena pubblicati*
-
-**🔴 NON INIZIATA** · **🤖 Io**
-
-**Prossimo passo:** NON INIZIATA. Segnalazione con schermata: tre scritte «PUNTI», «QUADRATI», «GRANA», con «Punti» selezionato nel pannello Trame, e sul testo nessuna trama visibile. Secondo sintomo, parole di Marco: *«questo succede ogni…
-
-**Confine completo:** 🔴 NON INIZIATA. Segnalazione con schermata: tre scritte «PUNTI», «QUADRATI», «GRANA», con «Punti» selezionato nel pannello Trame, e sul testo nessuna trama visibile. Secondo sintomo, parole di Marco: *«questo succede ogni volta che uso una trama, esco salvando rientro e a schermo non vedo nulla piu'»*. Da chiarire con Marco: al rientro sparisce solo la trama o l'intero oggetto di testo? Cambia la gravita' e la diagnosi. Pista da verificare: textTexture compare fra le JSON_KEYS, quindi si dovrebbe salvare — il sospetto e' sul ridisegno alla riapertura. Nessuna prova del cancello copriva questo caso: le trame del testo non hanno una prova che le disegni davvero e poi riapra il progetto.
-
----
-
-### 135 · 223 · Nel collage fotografico le foto compaiono e poi spariscono — *trovato da Marco il 25/8, collaudando la pubblicazione*
-
-**🔴 NON INIZIATA** · **🤖 Io**
-
-**Prossimo passo:** Da riprodurre e da confrontare con la voce 222: se il difetto e' lo stesso, va chiuso una volta sola.
-
-**Confine completo:** 🔴 NON INIZIATA. Segnalazione con schermata: nove riquadri, cinque neri pieni, due col segnaposto, tre con la foto. Il nero pieno dice che il riquadro viene disegnato ma il contenuto no. Da riprodurre e da confrontare con la voce 222: se il difetto e' lo stesso, va chiuso una volta sola. Nessuna prova copriva il caso: il collage non ha una prova che carichi foto vere, le disegni e poi riapra.
-
----
-
-### 136 · 224 · Trascinando una foto nel collage non si vede dove finira' — *trovato da Marco il 25/8*
-
-**🔴 NON INIZIATA** · **🤖 Io**
-
-**Prossimo passo:** Serve un segnale visibile sul riquadro di destinazione mentre il puntatore ci passa sopra, e la stessa cosa da tastiera per chi non usa il mouse.
-
-**Confine completo:** 🔴 NON INIZIATA. Difetto d'uso, non di dati. Serve un segnale visibile sul riquadro di destinazione mentre il puntatore ci passa sopra, e la stessa cosa da tastiera per chi non usa il mouse.
-
----
-
-### 137 · 225 · Dal pannello Livelli non si possono scegliere piu' elementi, e provandoci la selezione sparisce — *trovato da Marco il 25/8, collaudando la pubblicazione*
-
-**🔴 NON INIZIATA** · **🤖 Io**
-
-**Prossimo passo:** Serve la scelta multipla con i tasti che chiunque si aspetta (Ctrl/Cmd per aggiungere, Maiusc per l'intervallo), la tela e il pannello che mostrano sempre la stessa scelta, e le stesse operazioni di gruppo gia' possibili…
-
-**Confine completo:** 🔴 NON INIZIATA. Oggi: un elemento scelto in Livelli si vede selezionato; due e la selezione sparisce. Serve la scelta multipla con i tasti che chiunque si aspetta (Ctrl/Cmd per aggiungere, Maiusc per l'intervallo), la tela e il pannello che mostrano sempre la stessa scelta, e le stesse operazioni di gruppo gia' possibili sulla tela. Da provare anche da tastiera, non solo col mouse. Nessuna prova copriva il caso: il pannello Livelli non ha una prova che scelga due elementi e guardi cosa resta scelto.
-
----
-
-### 138 · 226 · Non si possono nascondere i pannelli dell'editor — *chiesto da Marco il 25/8: barra pagine, note e cronologia, scorciatoie da tastiera*
+### 134 · 226 · Non si possono nascondere i pannelli dell'editor — *chiesto da Marco il 25/8: barra pagine, note e cronologia, scorciatoie da tastiera*
 
 **🔴 NON INIZIATA** · **🤖 Io**
 
@@ -1667,6 +1623,10 @@ posizione a ciò che resta da fare.
 | ✅ **COMPLETATA** | **168** | **la cornice inserita non si rimpicciolisce** | CHIUSA il 20/8. La pista era sbagliata: la normalizzazione non funzionava in un verso solo, non funzionava in nessuno dei due. Per un fabric.Path larghezza e altezza sono solo il riquadro delle maniglie: al rilascio la sagoma tornava alla misura naturale del… |
 | ✅ **COMPLETATA** | **196** | **nelle Trame l'anteprima «Aa» non si vede** | CHIUSA il 22/8, in tre commit: 26160621 le quattro trame, 1b1c2d7e il testo nero, a475f884 il cancello che impedisce il ritorno. I quattro riquadri dipingono di nuovo (righe 247, puntini 133, quadretti 250, grana 177 pixel su 7.200, di giorno) e npm run… |
 | ✅ **COMPLETATA** | **197** | **la generazione fallisce sempre: il muro dei 60 secondi** | CHIUSA il 23/8, in due commit fusi con a6bcc931: 20c3706f — si molla a 50 s cronometrati invece di morire a 60 — e 787d4417, che spezza il lavoro in due tempi. La prova: src/app/api/[[...route]]/ai.ts:556 monta POST /generate-image/avvia, che accoda e torna… |
+| ✅ **COMPLETATA** | **222** | **le trame del testo non si vedevano, e dopo il salvataggio spariva il lavoro** | CHIUSA il 26/8 (699beaf8). Riprodotta prima di riparare, come chiedeva la voce — e la riproduzione ha risposto anche alla domanda aperta: al rientro sparisce solo la trama, l'oggetto di testo resta. textTexture si salvava davvero (misurato nel PATCH); a… |
+| ✅ **COMPLETATA** | **223** | **nel collage fotografico le foto comparivano e poi sparivano** | CHIUSA il 26/8 (276b27bc). Riprodotta: 9/9 Pattern vivi, un giro di sondaggio dopo 0/9 — i riquadri neri pieni. Il sospetto sulla radice comune con 0f8dd158 e' stato verificato e scartato: e' la terza forma dello stesso punto cieco (vivo contro serializzato),… |
+| ✅ **COMPLETATA** | **224** | **trascinando una foto nel collage non si capiva in quale riquadro andra'** | CHIUSA il 26/8 (e59e2eca). Il riquadro sotto il puntatore si accende durante il trascinamento (velo cella-accesa), segue il puntatore di cella in cella e si spegne fuori. E' un DIV, non uno stato sugli oggetti — il sondaggio fotografa il canvas a ogni giro e… |
+| ✅ **COMPLETATA** | **225** | **dal pannello Livelli non si potevano scegliere piu' elementi, e provandoci la selezione spariva** | CHIUSA il 26/8 (a91fcf3b). Riprodotta sul pannello vecchio: 10 verifiche rosse su 10. Erano due mancanze insieme: il clic faceva sempre setActiveObject (nessun Ctrl/Cmd, nessun Maiusc), e l'evidenziazione confrontava con getActiveObject() — per una selezione… |
 | ✅ **COMPLETATA** | **203** | **il contrasto notturno a 1,08 non era stato trovato** | CHIUSA il 23/8: il 1,08 È STATO TROVATO, ed era esattamente quello che la voce chiedeva. È #FFFFFF su #F5F6FA su /dev/dashboard-preview, su due elementi, di giorno e di notte allo stesso modo — e quel «allo stesso modo» è la firma della causa: non è un difetto… |
 | ✅ **COMPLETATA** | **204** | **nessuno misurava la trama sulla tela vera** | CHIUSA il 22/8 sera, e nessuno l'aveva segnata: commit f8ddf09f, fuso con 5d0b6716. La prova: e2e/smoke-tela-effetti-pixel.ts (27.459 byte) esiste e si lancia con npm run test:e2e:tela-pixel. La lettera disegnata da Fabric con la trama addosso — l'oggetto che… |
 | ✅ **COMPLETATA** | **205** | **nove voci di debito già corrette da togliere** | CHIUSA il 23/8, commit 9a12178f fuso con 66b9f4ed. La prova: e2e/test-contrasto-marketing.mjs:179-191 — dove c'erano le nove righe ora c'è il commento «Tolte il 23/8, dopo averle verificate una per una nel browser», e il DEBITO_NOTO passa da 31 voci a 22, con… |
@@ -1689,11 +1649,12 @@ posizione a ciò che resta da fare.
 | ✅ **COMPLETATA** | **X96** | **n8n self-hosted disponibile** | Istanza nostra attiva su n8n.primisugoogle.com; l'hosting non è più un blocco per le automazioni. |
 
 <details>
-<summary><strong>Apri lo storico completo delle 125 consegne e release</strong></summary>
+<summary><strong>Apri lo storico completo delle 126 consegne e release</strong></summary>
 
 Lo storico non è una seconda coda: documenta le consegne precedenti, dalla più
 recente alla più antica. Il dettaglio e le prove restano in `ROADMAP.md`.
 
+- ✅ 26 AGOSTO — le quattro voci del collaudo del 25/8, chiuse
 - ✅ 20 AGOSTO — voce 168 chiusa: la cornice si rimpicciolisce davvero
 - ✅ 20 AGOSTO — voce 193 chiusa: la miniatura si controlla anche dove si scrive
 - ✅ 20 AGOSTO — voce 194 chiusa: il crollo non era delle prove, era di node

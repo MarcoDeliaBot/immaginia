@@ -4869,10 +4869,6 @@ const CODA_CANONICA = [
   { voce: 219, nome: "pr draft dimenticate", stato: "Due pull request in bozza dimenticate su GitHub", pubblica: null },
   { voce: 220, nome: "voce invisibile nella lista", stato: "Una voce puo' entrare in ROADMAP.md e non comparire nella lista", pubblica: null },
   { voce: 221, nome: "link brevi", stato: "I link condivisi sono lunghi 64 caratteri", pubblica: null },
-  { voce: 222, nome: "trame del testo", stato: "Le trame del testo non si vedono, e al rientro sparisce il lavoro", pubblica: null },
-  { voce: 223, nome: "collage: le foto spariscono", stato: "Nel collage fotografico le foto compaiono e poi spariscono", pubblica: null },
-  { voce: 224, nome: "collage: dove finisce la foto", stato: "Trascinando una foto nel collage non si vede dove finira'", pubblica: null },
-  { voce: 225, nome: "livelli: scelta multipla", stato: "Dal pannello Livelli non si possono scegliere piu' elementi, e provandoci la selezione sparisce", pubblica: null },
   { voce: 226, nome: "nascondere i pannelli dell'editor", stato: "Non si possono nascondere i pannelli dell'editor", pubblica: null },
   { voce: 186, nome: "tradurre tutto in tutte le lingue", stato: "Tradurre tutto in tutte le lingue partendo dall inglese", pubblica: null },
   { voce: 188, nome: "libreria delle forme frame", stato: "La libreria delle forme da 8 a molte", pubblica: null },
@@ -5345,6 +5341,14 @@ for (const voce of CODA_CANONICA) {
 // quella coda sta promettendo il passato. La frase e' scelta corta e propria
 // della voce — non una parola comune che apparirebbe per caso.
 const CHIUSE = [
+  // ── 26/8: le quattro voci del collaudo del 25/8, chiuse con prove viste
+  // rosse prima della cura (222 apertura che non ridisegnava; 223 eco del
+  // sondaggio che uccideva i Pattern; 224 velo sulla cella; 225 scelta
+  // multipla dai Livelli).
+  { nome: "trame del testo che non si vedevano (26/8)", frase: "Le trame del testo non si vedono, e al rientro sparisce il lavoro" },
+  { nome: "collage: le foto che sparivano (26/8)", frase: "Nel collage fotografico le foto compaiono e poi spariscono" },
+  { nome: "collage: dove finisce la foto (26/8)", frase: "Trascinando una foto nel collage non si vede dove finira'" },
+  { nome: "livelli: la scelta multipla (26/8)", frase: "Dal pannello Livelli non si possono scegliere piu' elementi" },
   // ── 23/8, lo scrivano: sei voci chiuse contro il CODICE, non contro le carte.
   // Cinque erano gia' chiuse da giorni e nessuno aveva aggiornato la riga.
   { nome: "il muro dei 60 secondi della generazione (23/8)", frase: "La generazione non arriva mai in tempo" },
