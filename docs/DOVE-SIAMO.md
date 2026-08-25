@@ -27,7 +27,7 @@
 
 | Totale attivo | Non iniziate | Parziali | In lavorazione | Bloccate | Posso farle io | Condivise/esterne |
 |---:|---:|---:|---:|---:|---:|---:|
-| **126** | **24** | **79** | **1** | **22** | **82** | **44** |
+| **132** | **30** | **79** | **1** | **22** | **88** | **44** |
 
 ## Lista operativa completa, in ordine di priorità
 
@@ -159,9 +159,15 @@
 | **124** | 🟡 **PARZIALE** | 🤖 Io | **202** | **Manca il ruolo «velo chiaro su superficie scura» — *censite il 22/8: 48 righe col nome in prestito, i pixel giusti*** | I pixel sono giusti; manca il nome. |
 | **125** | 🔴 **NON INIZIATA** | 🤖 Io | **213** | **La trama del testo non torna riaprendo il progetto — *segnalato da Marco il 22/8 sul progetto 0f26ce72-297b-423e-b675-1b9dbfc00d29: «anche se viene registrato correttamente che ci deve essere l'opzione trame, chiudendo e riaprendo il progetto le modifiche non si vedono»*** | Criteri di accettazione: una prova che applica una trama, salva, ricarica e verifica che il fill sia ancora un Pattern e che il colore di base sia quello scelto; la stessa prova deve essere rossa oggi, o non prova nulla. |
 | **126** | 🔴 **NON INIZIATA** | 🤖 Io | **214** | **Il testo con la trama «Punti» non si riesce a selezionare — *segnalato da Marco il 22/8 sullo stesso progetto: «"punti" non prende il focus in nessun modo, mentre righe quadrati e grana li posso evidenziare, selezionare e prendere il focus per modificarli»*** | QUELLO CHE MI MANCA PER MISURARE: il JSON del progetto, per leggere coordinate, selectable, evented e ordine dei quattro oggetti. |
+| **127** | 🔴 **NON INIZIATA** | 🤖 Io | **215** | **La chiave MCP si puo' ancora creare senza essere amministratore — *trovato il 24/8 dall'agente che ha spostato la scheda*** | NON INIZIATA. src/app/api/[[...route]]/mcp.ts:164 — GET/POST /tokens ha solo verifyAuth(), nessun controllo di ruolo. Spostare la scheda in /admin toglie l'interfaccia ma non chiude la porta: chiunque abbia fatto il… |
+| **128** | 🔴 **NON INIZIATA** | 🤖 Io | **216** | **I tre buchi che il ramo reconcile-15-131 aveva chiuso e main no — *trovati il 24/8 dal verdetto sul ramo*** | Il ramo va archiviato (decisione del 18/8, gia' scritta), ma tre comportamenti che copriva mancano davvero in main. |
+| **129** | 🔴 **NON INIZIATA** | 🤖 Io | **217** | **Un lavoro automatico gira a vuoto ogni cinque minuti da tre giorni — *trovato il 24/8 indagando sulle pubblicazioni*** | Da capire quale servizio, se il credito e' finito, e se il lavoro va riparato o spento — un lavoro che gira e non fa niente e' peggio di un lavoro spento, perche' sembra acceso. |
+| **130** | 🔴 **NON INIZIATA** | 🤖 Io | **218** | **Trentadue rami doppioni da archiviare — *censimento dei 44 rami, 24/8*** | NON INIZIATA. Misurato: dei 44 rami non fusi, 32 hanno il lavoro gia' dentro main in altra forma (verificato sul contenuto, non sulla parentela: --no-merged risponde alla domanda sbagliata). Restano 7 DA GUARDARE e 5… |
+| **131** | 🔴 **NON INIZIATA** | 🤖 Io | **219** | **Due pull request in bozza dimenticate su GitHub — *misurate il 24/8*** | NON INIZIATA. #18 «Document Immaginia strategy, economics, costs, and automation» (ramo agent/immaginia-master-plan, 9 agosto) e #7 «Define Immaginia operating system» (ramo agent/immaginia-operating-system, 31 luglio).… |
+| **132** | 🔴 **NON INIZIATA** | 🤖 Io | **220** | **Una voce puo' entrare in ROADMAP.md e non comparire nella lista — *trovato il 25/8 mentre inserivo le voci 215-219*** | Serve un cancello che confronti i due elenchi e diventi rosso se un numero sta di qua e non di la', nei due versi. |
 
 <details>
-<summary><strong>Apri i dettagli completi delle 126 attività</strong></summary>
+<summary><strong>Apri i dettagli completi delle 132 attività</strong></summary>
 
 ### 1 · 106 · Proporzioni native dalla generazione all'editor — *riaperta il 13/8 dopo il collaudo vivo di Marco; integrata in locale il 17/8, non pubblicata*
 
@@ -1456,6 +1462,66 @@
 **Prossimo passo:** QUELLO CHE MI MANCA PER MISURARE: il JSON del progetto, per leggere coordinate, selectable, evented e ordine dei quattro oggetti.
 
 **Confine completo:** Stato: 🔴 REGISTRATA, causa non trovata. Tipi: 🐛 correzione bug. QUELLO CHE HO GIÀ ESCLUSO leggendo il codice: il bottone «Punti» del pannello non è diverso dagli altri tre (stesso map su TEXT_TEXTURES, property-sections.tsx:597); il valore è coerente ({ value: "puntini", label: "Punti" }, text-effects.ts:512); il motivo non gira a vuoto (parametriMotivo dà passo: 7, mai zero, text-effects.ts:533). LE DUE PISTE APERTE, in ordine: (a) nella schermata di Marco la barra contestuale fluttuante dell'oggetto selezionato cade esattamente sopra la scritta PUNTI e può intercettare il clic; (b) i quattro riquadri di testo si sovrappongono e il clic prende sempre quello più in alto nello z-order. ⛔ QUELLO CHE MI MANCA PER MISURARE: il JSON del progetto, per leggere coordinate, selectable, evented e ordine dei quattro oggetti. Il database non è raggiungibile dal Linux — .env.local è vuoto, zero righe — quindi la misura è ferma finché non arriva una via d'accesso. Criteri di accettazione: i quattro testi si selezionano tutti con un clic, provato in browser; e il rapporto dice quale delle due piste era il motivo, non «è a posto». Collegamenti: #213 (stessa segnalazione), #196, #204.
+
+---
+
+### 127 · 215 · La chiave MCP si puo' ancora creare senza essere amministratore — *trovato il 24/8 dall'agente che ha spostato la scheda*
+
+**🔴 NON INIZIATA** · **🤖 Io**
+
+**Prossimo passo:** NON INIZIATA. src/app/api/[[...route]]/mcp.ts:164 — GET/POST /tokens ha solo verifyAuth(), nessun controllo di ruolo. Spostare la scheda in /admin toglie l'interfaccia ma non chiude la porta: chiunque abbia fatto il…
+
+**Confine completo:** 🔴 NON INIZIATA. src/app/api/[[...route]]/mcp.ts:164 — GET/POST /tokens ha solo verifyAuth(), nessun controllo di ruolo. Spostare la scheda in /admin toglie l'interfaccia ma non chiude la porta: chiunque abbia fatto il login puo' ancora farsi una chiave con una chiamata diretta. Non e' una fuga (riceve i soli ambiti personali, fail-closed, e dal 23/8 il ruolo si ricontrolla a ogni chiamata) ma e' una porta di servizio che nessuno sorveglia. ⛔ Decisione di Marco: chiudere l'endpoint ai non-amministratori, oppure lasciarlo aperto e dichiararlo.
+
+---
+
+### 128 · 216 · I tre buchi che il ramo reconcile-15-131 aveva chiuso e main no — *trovati il 24/8 dal verdetto sul ramo*
+
+**🔴 NON INIZIATA** · **🤖 Io**
+
+**Prossimo passo:** Il ramo va archiviato (decisione del 18/8, gia' scritta), ma tre comportamenti che copriva mancano davvero in main.
+
+**Confine completo:** 🔴 NON INIZIATA. Il ramo va archiviato (decisione del 18/8, gia' scritta), ma tre comportamenti che copriva mancano davvero in main. Da rifare sull'architettura di main, non fondendo — 60-100 righe in tutto: (a) piano ignoto ≠ piano gratis in immagini-generate.ts (~25 righe): se il registro dei piani non risponde l'esito dev'essere «errore», visibile e riprovabile, non «non previsto», muto; (b) l'avviso di conservazione fallita non arriva nell'editor (~30 righe in ai-sidebar.tsx): oggi tenutaErrore lo legge solo /genera-immagini, e il campo nella risposta c'e' gia'; (c) onUnavailable: "throw" non propaga l'errore della beta storica (~10 righe in abbonamento.ts). Facoltativo: riconoscimento del tipo immagine dai byte (~35 righe).
+
+---
+
+### 129 · 217 · Un lavoro automatico gira a vuoto ogni cinque minuti da tre giorni — *trovato il 24/8 indagando sulle pubblicazioni*
+
+**🔴 NON INIZIATA** · **🤖 Io**
+
+**Prossimo passo:** Da capire quale servizio, se il credito e' finito, e se il lavoro va riparato o spento — un lavoro che gira e non fa niente e' peggio di un lavoro spento, perche' sembra acceso.
+
+**Confine completo:** 🔴 NON INIZIATA. Nel crontab di immaginia: */5 * * * * /home/immaginia/bin/immaginia-publish-agent. Il suo registro e' fermo al 21/8 alle 23:55 e finisce con una sequenza che dice cosa e' successo: cinque 401, poi cinque 402, poi 400, un timeout, un 500. Il 402 e' «Payment Required»: un servizio a pagamento ha smesso di rispondere. Da allora il lavoro parte ogni cinque minuti e non scrive piu' niente. Da capire quale servizio, se il credito e' finito, e se il lavoro va riparato o spento — un lavoro che gira e non fa niente e' peggio di un lavoro spento, perche' sembra acceso.
+
+---
+
+### 130 · 218 · Trentadue rami doppioni da archiviare — *censimento dei 44 rami, 24/8*
+
+**🔴 NON INIZIATA** · **🤖 Io**
+
+**Prossimo passo:** NON INIZIATA. Misurato: dei 44 rami non fusi, 32 hanno il lavoro gia' dentro main in altra forma (verificato sul contenuto, non sulla parentela: --no-merged risponde alla domanda sbagliata). Restano 7 DA GUARDARE e 5…
+
+**Confine completo:** 🔴 NON INIZIATA. Misurato: dei 44 rami non fusi, 32 hanno il lavoro gia' dentro main in altra forma (verificato sul contenuto, non sulla parentela: --no-merged risponde alla domanda sbagliata). Restano 7 DA GUARDARE e 5 VIVI. ⛔ Gesto di Marco, perche' pretende git branch -D: -d si rifiuta, ed e' lo stesso comando che il 9/8 ha fatto perdere 184 righe. Prima un'etichetta (git tag archivio/censimento-24-8/<nome>) che rende tutto reversibile, poi la cancellazione. La lista passa da 44 a 12. Comando pronto nel rapporto.
+
+---
+
+### 131 · 219 · Due pull request in bozza dimenticate su GitHub — *misurate il 24/8*
+
+**🔴 NON INIZIATA** · **🤖 Io**
+
+**Prossimo passo:** NON INIZIATA. #18 «Document Immaginia strategy, economics, costs, and automation» (ramo agent/immaginia-master-plan, 9 agosto) e #7 «Define Immaginia operating system» (ramo agent/immaginia-operating-system, 31 luglio).…
+
+**Confine completo:** 🔴 NON INIZIATA. #18 «Document Immaginia strategy, economics, costs, and automation» (ramo agent/immaginia-master-plan, 9 agosto) e #7 «Define Immaginia operating system» (ramo agent/immaginia-operating-system, 31 luglio). Tutte e due in DRAFT, aperte da un agente, mai toccate da nessuno. ⛔ Chiuderle o riprenderle e' un gesto di Marco. ⚠️ Entrambe contengono documenti su economia e costi: se un giorno il repository diventasse pubblico, quelle due PR sono la prima cosa che si legge.
+
+---
+
+### 132 · 220 · Una voce puo' entrare in ROADMAP.md e non comparire nella lista — *trovato il 25/8 mentre inserivo le voci 215-219*
+
+**🔴 NON INIZIATA** · **🤖 Io**
+
+**Prossimo passo:** Serve un cancello che confronti i due elenchi e diventi rosso se un numero sta di qua e non di la', nei due versi.
+
+**Confine completo:** 🔴 NON INIZIATA. scripts/genera-lista.mjs costruisce docs/DOVE-SIAMO.md partendo dalla tavola «🔢 L'ORDINE DI PRIORITÀ»: una voce scritta solo nella tabella di dettaglio esiste in ROADMAP.md e non compare nel documento che si legge. ⚠️ E' successo davvero stamattina: cinque voci scritte e committate (9d457a2f), zero visibili, e il totale della lista era rimasto identico — me ne sono accorto solo perche' ho ricontato invece di fidarmi del commit. Serve un cancello che confronti i due elenchi e diventi rosso se un numero sta di qua e non di la', nei due versi. E' il difetto che fa perdere le cose: non cancella niente, rende invisibile.
 
 ---
 
