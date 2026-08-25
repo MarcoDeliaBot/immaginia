@@ -4,6 +4,10 @@ import { useEffect, useRef } from "react";
 import { JSON_KEYS } from "@/features/editor/serialization-keys";
 import { ensureCanvasObjectIds } from "@/features/editor/utils/object-id";
 import { ensureWorkspace } from "@/features/editor/utils/pages";
+import {
+  normalizzaFormeTesto,
+  senzaTracciatiDelTesto,
+} from "@/features/editor/utils/text-effects";
 import { normalizeWatermarkStack } from "@/features/editor/utils/watermark";
 
 // ⚠️ Confine di caricamento DIFFERITO (voce 95): raggiunto con import() a
@@ -41,7 +45,10 @@ export const useLoadState = ({
     if (!initialized.current && initialState?.current && canvas) {
       let data: any = null;
       try {
-        data = JSON.parse(initialState.current);
+        // I derivati del testo (tracciato, motivo) non entrano nel load: sono
+        // ricalcolabili e serializzati farebbero fallire il disegno — stessa
+        // pulizia degli altri due percorsi (carica-pagina, project-envelope).
+        data = senzaTracciatiDelTesto(JSON.parse(initialState.current));
       } catch {
         data = null; // json corrotto → si riparte dal foglio già creato
       }
@@ -64,6 +71,12 @@ export const useLoadState = ({
           ensureWorkspace(canvas, fallbackWidth || 900, fallbackHeight || 1200);
           ensureCanvasObjectIds(canvas);
           normalizeWatermarkStack(canvas);
+          // VOCE 222: la trama e la forma del testo si salvano come NOME e si
+          // ridisegnano all'apertura. Cambio pagina e import JSON lo facevano
+          // gia'; QUESTO percorso — l'apertura vera di ogni progetto — no: la
+          // trama restava un nome senza disegno, col pannello che la segnava
+          // attiva e lo schermo piatto.
+          normalizzaFormeTesto(canvas);
           canvas.renderAll();
           const currentState = JSON.stringify(canvas.toJSON(JSON_KEYS));
           canvasHistory.current = [currentState];
