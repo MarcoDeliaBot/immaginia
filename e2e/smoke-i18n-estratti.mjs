@@ -61,6 +61,12 @@ const PAGINE = {
   // richiesta firmata: in prova rimanda all'accesso, quindi le sue stringhe
   // non le guarderebbe nessuno. Si monta dall'anteprima.
   oauth: ["/dev/consenso-oauth-preview"],
+  // ⚠️ Gruppo nato il 24/8 col trasloco della scheda MCP in /admin (f4d94b14).
+  // La pagina vera pretende la sessione superuser o la chiave d'avvio: senza,
+  // /admin mostra solo il modulo della chiave e la scheda non c'è. Come per
+  // «oauth», si guarda dall'anteprima — che monta il blocco APERTO, perché un
+  // <details> chiuso non consegna il suo testo a `innerText`.
+  mcp: ["/dev/mcp-preview"],
   an: ["/dev/analytics-preview"],
   support: ["/dev/support-preview"],
   rep: ["/dev/reputazione-preview"],

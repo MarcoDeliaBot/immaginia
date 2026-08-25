@@ -46,7 +46,16 @@ interface ApiTokenView {
   lastUsedAt: string | null;
 }
 
-export const AdminMcpPanel = () => {
+interface AdminMcpPanelProps {
+  /**
+   * Solo per l'anteprima di sviluppo (`/dev/mcp-preview`): il blocco parte
+   * aperto, cosi' `smoke-i18n-estratti` legge le stringhe del gruppo `mcp`
+   * senza dover cliccare. In /admin resta chiuso, come ogni blocco raro.
+   */
+  apertoDiDefault?: boolean;
+}
+
+export const AdminMcpPanel = ({ apertoDiDefault = false }: AdminMcpPanelProps = {}) => {
   const { t, lang } = useI18n();
   const [tokens, setTokens] = useState<ApiTokenView[]>([]);
   const [name, setName] = useState("Claude / Cursor");
@@ -145,6 +154,7 @@ export const AdminMcpPanel = () => {
       titolo={t("mcp.title")}
       conteggio={loading ? null : tokens.length}
       suffisso="attive"
+      apertoDiDefault={apertoDiDefault}
       onApri={allaPrimaApertura}
     >
       <div className="adm-pannello">
