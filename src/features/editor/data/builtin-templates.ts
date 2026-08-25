@@ -45,6 +45,20 @@ import menuRilievo from "./templates/menu-rilievo.json";
 import heroLancio from "./templates/hero-lancio.json";
 import heroConferenza from "./templates/hero-conferenza.json";
 import heroStudio from "./templates/hero-studio.json";
+// ── I TRE DELLA RISTORAZIONE (voce 227, 25/8) ────────────────────────
+// Nati dalle due foto che ha mandato Marco: una margherita e un piatto di
+// spaghetti. UNA foto sola per modello, tutto il resto è testo modificabile:
+// è la lezione del tentativo con dieci slot foto, che senza dieci ritagli
+// non esisteva.
+//
+// ⚠️ La foto NON sta su un host di terzi — è la lezione di car-sale, la cui
+// immagine su UploadThing non era affidabile: sta nel repo, sotto
+// public/templates/foto/, e il `src` è un percorso della nostra origine.
+// Coordinate e miniature vengono dal render VERO nell'editor vero
+// (scripts/renders-ristorazione.mjs), non da coordinate scritte a mano.
+import margheritaSpiegata from "./templates/margherita-spiegata.json";
+import offertaMartedi from "./templates/offerta-martedi.json";
+import spaghettiPomodoro from "./templates/spaghetti-pomodoro.json";
 
 export type BuiltinTemplate = {
   id: string;
@@ -211,5 +225,32 @@ export const BUILTIN_TEMPLATES: BuiltinTemplate[] = [
     height: 1080,
     isPro: false,
     thumbnailUrl: "/templates/hero-studio.png",
+  },
+  {
+    id: "builtin-margherita-spiegata",
+    name: "La margherita spiegata — post",
+    json: asJson(margheritaSpiegata),
+    width: 1080,
+    height: 1350,
+    isPro: false,
+    thumbnailUrl: "/templates/margherita-spiegata.jpg",
+  },
+  {
+    id: "builtin-offerta-martedi",
+    name: "Offerta del martedì — post",
+    json: asJson(offertaMartedi),
+    width: 1080,
+    height: 1350,
+    isPro: false,
+    thumbnailUrl: "/templates/offerta-martedi.jpg",
+  },
+  {
+    id: "builtin-spaghetti-pomodoro",
+    name: "Spaghetti al pomodoro — post",
+    json: asJson(spaghettiPomodoro),
+    width: 1080,
+    height: 1350,
+    isPro: false,
+    thumbnailUrl: "/templates/spaghetti-pomodoro.jpg",
   },
 ];

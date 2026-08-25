@@ -48,6 +48,9 @@ const IDS_ATTESI = [
   "builtin-festival-arco",
   "builtin-citazione-onda",
   "builtin-menu-rilievo",
+  "builtin-margherita-spiegata",
+  "builtin-offerta-martedi",
+  "builtin-spaghetti-pomodoro",
 ];
 
 // ── 1) [runtime] La prima apertura risolve il catalogo vero, completo, in cache
