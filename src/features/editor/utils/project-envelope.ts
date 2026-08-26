@@ -64,6 +64,16 @@ interface CaricaJsonProgettoArgs {
   save: () => void;
   autoZoom: () => void;
   skipSave: MutableRefObject<boolean>;
+  /**
+   * VOCE 229 (revisione 26/8) — lo stesso ref che `switchPage` arma per tutta
+   * la transizione (`pageTransitionRef`): finché è alto, il sondaggio della
+   * collaborazione salta il giro. Senza, «File → Apri» lasciava un buco: fra
+   * lo svuotamento del canvas e la fine del caricamento asincrono un giro
+   * fotografava la tela vuota e spediva `elimina` VERI per tutta la pagina
+   * (prova: tests/file-apri-sondaggio.test.ts). Opzionale solo per i banchi
+   * di prova: l'editor lo passa sempre.
+   */
+  transizione?: MutableRefObject<boolean>;
 }
 
 /**
@@ -80,6 +90,7 @@ export const caricaJsonProgetto = (args: CaricaJsonProgettoArgs): void => {
     save,
     autoZoom,
     skipSave,
+    transizione,
   } = args;
   const busta = bustaProgetto(json);
   if (busta) {
@@ -107,6 +118,10 @@ export const caricaJsonProgetto = (args: CaricaJsonProgettoArgs): void => {
   );
   const previousSkip = skipSave.current;
   skipSave.current = true;
+  // La transizione si arma come in `switchPage`: il sondaggio non deve
+  // fotografare la tela nel buco fra lo svuotamento e la fine del load.
+  const previousTransizione = transizione?.current ?? false;
+  if (transizione) transizione.current = true;
   void caricaEProsegui(canvas, data, {
     suSuccesso: () => {
       ensureWorkspace(canvas);
@@ -114,13 +129,17 @@ export const caricaJsonProgetto = (args: CaricaJsonProgettoArgs): void => {
       normalizeWatermarkStack(canvas);
       normalizzaSfondoPagina(canvas);
       normalizzaFormeTesto(canvas);
-      // ⚠️ ORDINE: si ripristina `skipSave` PRIMA di `save()`, altrimenti il
-      // salvataggio girerebbe soppresso.
+      // ⚠️ ORDINE: si ripristinano `skipSave` e la transizione PRIMA di
+      // `save()`, altrimenti il salvataggio girerebbe soppresso.
       skipSave.current = previousSkip;
+      if (transizione) transizione.current = previousTransizione;
       save();
       autoZoom();
     },
-    // Fallback su fallimento: ripristina comunque lo skip (niente save).
-    sempre: () => { skipSave.current = previousSkip; },
+    // Fallback su fallimento: ripristina comunque lo stato (niente save).
+    sempre: () => {
+      skipSave.current = previousSkip;
+      if (transizione) transizione.current = previousTransizione;
+    },
   }).catch((e) => console.error("[busta] carica", e));
 };

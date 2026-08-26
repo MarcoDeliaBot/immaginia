@@ -338,6 +338,10 @@ const buildEditor = ({
       save,
       autoZoom,
       skipSave,
+      // VOCE 229 (revisione): senza la transizione armata il sondaggio
+      // fotografava la tela svuotata a metà «File → Apri» e spediva
+      // elimina veri per tutta la pagina (vedi project-envelope.ts).
+      transizione: pageTransitionRef,
     });
   };
 
