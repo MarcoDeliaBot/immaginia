@@ -396,7 +396,7 @@ export interface Editor {
    *  sondaggio della collaborazione — `null` durante una transizione di
    *  pagina (tela svuotata o caricata a metà: nessun giro deve fotografarla).
    *  `prima` è la prima pagina: la storia vecchia senza prefisso è sua. */
-  paginaSondaggio: () => { attiva: string; prima: string } | null;
+  paginaSondaggio: () => { attiva: string; prima: string; pagine: number } | null;
   switchPage: (id: string) => void;
   addPage: () => boolean; // false = limite MAX_PAGES raggiunto
   deletePage: (id: string) => void;

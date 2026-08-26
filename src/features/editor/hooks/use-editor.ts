@@ -1303,6 +1303,9 @@ const buildEditor = ({
         : {
             attiva: activePageIdRef.current,
             prima: pagesRef.current[0]?.id ?? activePageIdRef.current,
+            // Il conto delle pagine arma la guardia sul veleno del mondo
+            // vecchio (senzaVelenoDelMondoVecchio, sondaggio-progetto.ts).
+            pagine: pagesRef.current.length,
           },
     esportaProgetto,
     switchPage,

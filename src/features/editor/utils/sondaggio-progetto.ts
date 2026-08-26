@@ -75,6 +75,13 @@ export interface PaginaSondaggio {
   attiva: string;
   /** La prima pagina: le operazioni vecchie, senza prefisso, sono sue. */
   prima: string;
+  /**
+   * Quante pagine ha il progetto ADESSO. Serve alla guardia sul veleno del
+   * mondo vecchio (vedi `senzaVelenoDelMondoVecchio`): solo un progetto
+   * MULTIPAGINA può avere in storia operazioni nude FALSE, scritte dal
+   * sondaggio cieco alla pagina. Assente = 1, nessuna guardia.
+   */
+  pagine?: number;
 }
 
 export interface OpzioniSondaggio {
@@ -189,6 +196,8 @@ export const attaccaSondaggio = (
   let pagina = "";
   /** La prima pagina del progetto: la storia vecchia senza prefisso è sua. */
   let prima = "";
+  /** Il progetto ha più di una pagina: solo lì il mondo vecchio può mentire. */
+  let piuPagine = false;
   /**
    * Le operazioni delle ALTRE pagine, arrivate mentre la tela mostrava
    * questa: si accantonano col loro `seq` e si applicano entrando nella loro
@@ -440,6 +449,45 @@ export const attaccaSondaggio = (
   };
 
   /**
+   * VOCE 229 (revisione 26/8) — IL VELENO DEL MONDO VECCHIO NON BATTE IL JSON.
+   * Le storie scritte prima delle chiavi di pagina possono contenere
+   * operazioni FALSE: il sondaggio cieco alla pagina spediva `elimina` per
+   * tutta la pagina 1 e `crea` nudi per la 2 a ogni cambio pagina (il difetto
+   * curato da questa voce — ma quelle operazioni RESTANO nel registro, e con
+   * un segnalibro assente o più vecchio di loro sembrano collaborazione
+   * fresca: si applicavano, e cancellavano il contenuto per davvero). In un
+   * progetto MULTIPAGINA una chiave nuda è ambigua per costruzione: alla
+   * riconciliazione (riscaldamento e ingresso pagina) non le si lascia
+   * contraddire il foglio appena caricato — un `elimina` nudo non porta via
+   * un oggetto che il json dichiara vivo, un'operazione nuda non materializza
+   * un oggetto che il json non ha. A pagina singola il veleno non può
+   * esistere (nessun'altra pagina con cui confondersi): tutto passa, come
+   * prima. Le chiavi col prefisso (mondo nuovo) passano SEMPRE: il canale
+   * legittimo resta aperto. La prova: tests/storia-avvelenata.test.ts.
+   * Fuori dalla riconciliazione la guardia NON si applica: a metà sessione
+   * un `elimina` nudo può essere la sanatura di un'altra sessione, e deve
+   * arrivare (è il modo in cui i fantasmi spariscono anche altrove).
+   */
+  const senzaVelenoDelMondoVecchio = (
+    ops: readonly OperazioneProgetto[],
+  ): OperazioneProgetto[] => {
+    if (!conPagine || !piuPagine) return [...ops];
+    const suTela = idSuTela();
+    return ops.filter((op) => {
+      if (spaccaChiave(op.oggetto).pagina !== null) return true;
+      // ⚠️ Anche un campo qualunque (o il `crea` stesso) farebbe passare
+      // l'oggetto da `applicaVincitori`, che consulta lo stato COMPLESSIVO:
+      // se lì un elimina avvelenato lo dice morto, verrebbe rimosso lo
+      // stesso. Un oggetto nudo che lo stato dice morto non si tocca affatto.
+      return (
+        suTela.has(op.oggetto) &&
+        op.campo !== CAMPO_ELIMINA &&
+        eVivo(stato, op.oggetto)
+      );
+    });
+  };
+
+  /**
    * L'ingresso in una pagina, al cambio — MAI un diff attraverso il confine:
    * la fotografia della pagina di prima non parla di questa tela. Qui si
    * rifanno, ristrette alla pagina in cui si entra, le due cose che il
@@ -451,7 +499,7 @@ export const attaccaSondaggio = (
   const entraNellaPagina = () => {
     const arrivo = pendenti.get(pagina) ?? [];
     pendenti.delete(pagina);
-    const arretrate = arrivo.map((c) => c.op);
+    const arretrate = senzaVelenoDelMondoVecchio(arrivo.map((c) => c.op));
     sana(fantasmiDaSanare(stato, arretrate, idSuTela(), (k) => paginaDi(k) === pagina));
     if (arretrate.length) applicaVincitori(arretrate);
     foto = fotografa(canvas, {});
@@ -471,6 +519,7 @@ export const attaccaSondaggio = (
       giri += 1;
       if (posizione) {
         prima = posizione.prima;
+        piuPagine = (posizione.pagine ?? 1) > 1;
         if (!foto) {
           // Riscaldamento: la pagina si insegue e basta — la riconciliazione
           // farà i conti con quella attiva alla prima fotografia.
@@ -590,7 +639,7 @@ export const attaccaSondaggio = (
             // un cambio di campo perso tornava indietro. Si applica solo ciò
             // che è arrivato dopo il salvataggio — e SOLO della pagina che
             // la tela mostra: il resto aspetta nelle pendenti (seconda metà).
-            const mie = smista(nuoveDopoIlSalvataggio);
+            const mie = senzaVelenoDelMondoVecchio(smista(nuoveDopoIlSalvataggio));
             sana(
               fantasmiDaSanare(
                 stato,
