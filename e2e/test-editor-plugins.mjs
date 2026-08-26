@@ -71,8 +71,8 @@ const defaultRail = page.locator('[data-testid^="sidebar-"]');
 // dietro le preferenze non lo trova nessuno» — e sta anche nel manifesto,
 // accanto a `defaultVisible: true`.
 check(
-  (await defaultRail.count()) === 15,
-  "la rail mantiene le quindici voci visibili di default (con Penna, Mockup, Anima e Hero)",
+  (await defaultRail.count()) === 16,
+  "la rail mantiene le sedici voci visibili di default (con Penna, Mockup, Anima, Hero e Ridimensiona)",
 );
 check(await page.getByTestId("sidebar-settings").isVisible(), "Impostazioni resta sempre raggiungibile");
 check((await page.getByTestId("sidebar-frames").count()) === 0, "Cornici resta nascosta di default");
