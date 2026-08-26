@@ -4870,6 +4870,14 @@ const CODA_CANONICA = [
   // (25/8): 53 immagini, 28 rotte, tutte 422 — la rotta rifiuta gli SVG.
   // `pubblica: null`: e' un difetto, non una promessa.
   { voce: 228, nome: "miniature dei modelli dal database", stato: "Su /modelli le miniature dei modelli del database si rompono", pubblica: null },
+  // ── 26/8: la 230 nasce dalla schermata di Marco — la scheda «Gradiente»
+  // del pannello proprieta' apre il selettore della tinta unita: il gradiente
+  // si applica (dalla sidebar del riempimento) ma non si definisce, e un
+  // tocco su una tinta lo sostituisce in silenzio. L'editor parziale esiste
+  // gia' (fill-color-sidebar: preset, due colori, angolo); mancano posizioni
+  // degli stop, radiale e il collegamento della scheda. `pubblica: null`:
+  // difetto interno, non una promessa.
+  { voce: 230, nome: "la scheda Gradiente apre il selettore della tinta unita", stato: "Il gradiente si applica ma non si definisce", pubblica: null },
   { voce: 186, nome: "tradurre tutto in tutte le lingue", stato: "Tradurre tutto in tutte le lingue partendo dall inglese", pubblica: null },
   { voce: 188, nome: "libreria delle forme frame", stato: "La libreria delle forme da 8 a molte", pubblica: null },
   { voce: 191, nome: "miniature dei template rotte", stato: "Le miniature dei template non si vedono", pubblica: null },
