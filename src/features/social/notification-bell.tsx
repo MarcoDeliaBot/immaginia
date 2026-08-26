@@ -10,6 +10,8 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
+
+import { useSondaggioVisibile } from "@/hooks/use-sondaggio-visibile";
 import {
   ArrowRightLeft,
   Bell,
@@ -78,20 +80,20 @@ export const NotificationBell = () => {
   const [loading, setLoading] = useState(false);
   const wrap = useRef<HTMLDivElement>(null);
 
-  // conteggio al montaggio + poll leggero ogni 60s
+  // Conteggio al montaggio + sondaggio leggero ogni 60s, ma SOLO a scheda
+  // visibile (voce 234): nascosta non chiama, e chi rientra ha un giro subito.
+  const vivo = useRef(true);
   useEffect(() => {
-    let alive = true;
-    const tick = async () => {
-      const n = await fetchUnreadCount();
-      if (alive) setUnread(n);
-    };
-    tick();
-    const iv = setInterval(tick, 60000);
+    vivo.current = true;
     return () => {
-      alive = false;
-      clearInterval(iv);
+      vivo.current = false;
     };
   }, []);
+  const giroNonLette = useCallback(async () => {
+    const n = await fetchUnreadCount();
+    if (vivo.current) setUnread(n);
+  }, []);
+  useSondaggioVisibile(giroNonLette, 60000);
 
   // chiudi cliccando fuori o con Esc
   useEffect(() => {

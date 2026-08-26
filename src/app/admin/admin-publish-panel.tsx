@@ -3,6 +3,8 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { Clock3, Copy, ExternalLink, RefreshCw, Rocket, ShieldCheck } from "lucide-react";
 
+import { useSondaggioVisibile } from "@/hooks/use-sondaggio-visibile";
+
 import { adminHeaders } from "./admin-types";
 
 interface ProvaFallita {
@@ -175,12 +177,21 @@ export const AdminPublishPanel = ({ adminKey }: { adminKey: string }) => {
     }
   }, [adminKey]);
 
+  // La prima lettura resta com'era; il sondaggio ogni 30s guarda la scheda
+  // (voce 234): a scheda nascosta non interroga, al ritorno rilegge subito.
   useEffect(() => {
     void read();
-    const timer = window.setInterval(() => void read(true), 30_000);
-    return () => window.clearInterval(timer);
   }, [read]);
 
+  const giroPubblicazione = useCallback(() => {
+    void read(true);
+  }, [read]);
+  useSondaggioVisibile(giroPubblicazione, 30_000, { subitoAlMontaggio: false });
+
+  // ⚠️ QUESTO NON È UN SONDAGGIO, È UN OROLOGIO (voce 234). Non chiama nessuna
+  // rotta: fa scorrere i secondi a schermo. Sotto la guardia della visibilità
+  // l'orario si congelerebbe appena la scheda perde il fuoco, e si sarebbe
+  // rotta una cosa che funzionava. Resta un `setInterval` nudo, di proposito.
   useEffect(() => {
     const timer = window.setInterval(() => setAdesso(Date.now()), 1_000);
     return () => window.clearInterval(timer);

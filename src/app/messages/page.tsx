@@ -16,6 +16,7 @@ import { toast } from "sonner";
 import { ArrowLeft, Loader2, Lock, Mail, Send, Sparkles } from "lucide-react";
 
 import { cn } from "@/lib/utils";
+import { useSondaggioVisibile } from "@/hooks/use-sondaggio-visibile";
 import { useI18n } from "@/lib/i18n";
 import { timeAgo } from "@/features/social/notifications";
 import {
@@ -93,13 +94,22 @@ function MessagesInner() {
     [],
   );
 
+  // L'apertura della conversazione resta com'era: svuota e carica con lo
+  // spinner. Il sondaggio silenzioso invece guarda la scheda (voce 234): a
+  // scheda nascosta non chiede niente, e al ritorno riallinea subito.
   useEffect(() => {
     if (!sel) return;
     setView(null);
     loadThread(sel);
-    const iv = setInterval(() => loadThread(sel, true), 20000);
-    return () => clearInterval(iv);
   }, [sel, loadThread]);
+
+  const giroChat = useCallback(() => {
+    if (sel) loadThread(sel, true);
+  }, [sel, loadThread]);
+  useSondaggioVisibile(giroChat, 20000, {
+    attivo: Boolean(sel),
+    subitoAlMontaggio: false,
+  });
 
   // scorri sempre all'ultimo messaggio
   useEffect(() => {
