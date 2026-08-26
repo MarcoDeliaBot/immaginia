@@ -27,7 +27,7 @@
 
 | Totale attivo | Non iniziate | Parziali | In lavorazione | Bloccate | Posso farle io | Condivise/esterne |
 |---:|---:|---:|---:|---:|---:|---:|
-| **120** | **25** | **72** | **1** | **22** | **76** | **44** |
+| **121** | **26** | **72** | **1** | **22** | **77** | **44** |
 
 ## Lista operativa completa, in ordine di priorità
 
@@ -118,7 +118,7 @@
 | **83** | 🟡 **PARZIALE** | 🤖 Io | **151** | **Collaborative Book — un libro a più mani in tempo reale — *recuperata e riconciliata il 16/8*** | Cosa manca: un Collaborative Book con presenza, ruoli e permessi, e convergenza CRDT senza perdite su pagine, testo e immagini. |
 | **84** | 🟡 **PARZIALE** | 🤖 Io | **152** | **Riflusso intelligente del formato — *recuperata e riconciliata il 16/8*** | Cosa manca: un riflusso intelligente che, cambiando formato o dimensione, ricolloca testo e blocchi rispettando gerarchia, zone ammesse, densità e limiti di testo, senza sovrapposizioni né testo tagliato. |
 | **85** | 🟡 **PARZIALE** | 🤖 Io | **153** | **AI canvas — una tela che collabora alla composizione — *recuperata e riconciliata il 16/8*** | Cosa manca: un AI canvas dove l assistente propone, sistema e completa la composizione mantenendo livelli veri — titolo, sottotitolo, pulsante e logo non si cuociono nell immagine. |
-| **86** | 🟡 **PARZIALE** | 🤖 Io | **154** | **Tabelle — *DIREZIONE da Marco 17/8: «yft-design: si prendono gli algoritmi, non i template cinesi». Licenze verificate prima di prendere.* — *recuperata e riconciliata il 16/8*** | Cosa manca: tabelle professionali con righe, colonne, intestazioni, unione celle, stili, allineamenti, Brand Kit e import da CSV/TSV, che restano dati modificabili nel progetto e non immagini. |
+| **86** | 🟡 **PARZIALE** | 🤖 Io | **154** | **Tabelle — *DIREZIONE da Marco 17/8: «yft-design: si prendono gli algoritmi, non i template cinesi». Licenze verificate prima di prendere.* — *recuperata e riconciliata il 16/8*** | Resta da fare: l'export in PDF con th/td veri (oggi l'accessibilità viaggia nell'altText derivato dal modello), e la fusione in main. |
 | **87** | ⛔ **BLOCCATA** | 🌍 Marco + io | **X14** | **Licenza di remix** | Nel database non c'è nessun campo licenza sui progetti: la libertà di copiare ciò che è pubblico è scritta nell'identità del prodotto e non è ancora un dato. Serve la decisione di Marco su quale licenza, più una… |
 | **88** | 🟡 **PARZIALE** | 🤖 Io | **155** | **Strumenti — *DIREZIONE da Marco 17/8: «yft-design: si prendono gli algoritmi, non i template cinesi». Licenze verificate prima di prendere.* — *recuperata e riconciliata il 16/8*** | Cosa manca: griglie e guide, allineamenti e distribuzione intelligenti, blocchi e componenti riusabili, così la composizione è precisa e la bellezza è raggiungibile senza fatica. |
 | **89** | ⛔ **BLOCCATA** | 🌍 Marco + legale | **X15** | **Controllo privacy e minori** | Nessun campo età, nessun trattamento differenziato. È una scelta legale prima che tecnica: sotto una certa età cambiano consensi, visibilità del profilo e trattamento dei dati. |
@@ -153,9 +153,10 @@
 | **118** | 🔴 **NON INIZIATA** | 🤖 Io | **218** | **Trentadue rami doppioni da archiviare — *censimento dei 44 rami, 24/8*** | NON INIZIATA. Misurato: dei 44 rami non fusi, 32 hanno il lavoro gia' dentro main in altra forma (verificato sul contenuto, non sulla parentela: --no-merged risponde alla domanda sbagliata). Restano 7 DA GUARDARE e 5… |
 | **119** | 🔴 **NON INIZIATA** | 🤖 Io | **228** | **Su /modelli le miniature dei modelli del database si rompono — *visto da Marco il 26/8 in produzione: decine di schede col rettangolo rotto del browser al posto della grafica*** | Delle due strade la scelta e' la (2): rigenerare in raster — mai SVG servito dal nostro dominio, la lettura resta stretta. |
 | **120** | 🔴 **NON INIZIATA** | 🤖 Io | **230** | **Il gradiente si applica ma non si definisce: la scheda «Gradiente» del pannello apre il selettore della tinta unita — *segnalato da Marco il 26/8 con schermata: testo selezionato, riempimento a gradiente, il pannello mostra la scheda giusta ma sotto si apre il selettore di UN colore*** | Quindi il gradiente si puo' *applicare* ma non definire: si resta con quello che ha scelto il programma. |
+| **121** | 🔴 **NON INIZIATA** | 🤖 Io | **238** | **Una libreria di musiche libere nello Studio Video — *da Polotno, chiesta da Marco il 26/8*** | Stato: 🔴 NON INIZIATA. Tipi: ✨ nuova implementazione. La strada senza chiave: Openverse Audio (api.openverse.org, CC — ricerca senza chiave, filtri CC0/BY, anteprima dalle CDN delle fonti). Tab «Musica» nel pannello… |
 
 <details>
-<summary><strong>Apri i dettagli completi delle 120 attività</strong></summary>
+<summary><strong>Apri i dettagli completi delle 121 attività</strong></summary>
 
 ### 1 · 132 · Modalità giorno/notte unica in tutto il sito — *chiesta da Marco il 13/8 dopo il collaudo di /roadmap*
 
@@ -1031,9 +1032,9 @@
 
 **🟡 PARZIALE** · **🤖 Io**
 
-**Prossimo passo:** Cosa manca: tabelle professionali con righe, colonne, intestazioni, unione celle, stili, allineamenti, Brand Kit e import da CSV/TSV, che restano dati modificabili nel progetto e non immagini.
+**Prossimo passo:** Resta da fare: l'export in PDF con th/td veri (oggi l'accessibilità viaggia nell'altText derivato dal modello), e la fusione in main.
 
-**Confine completo:** Stato: 🟡 PARZIALE — prima tranche consegnata il 17/8 (e4a62f72): tables-modello.ts, colonne, righe, colspan/rowspan e CSV con virgolette, 7/7; restano l'oggetto tabella nell'editor, gli stili Brand Kit e l'accessibilità. Tipi: ✨ nuova implementazione · 🎨 miglioramento grafico/UX. Cosa esiste: i grafici sono passati a nove tipi e accettano dati testuali, ma non ci sono tabelle vere. Cosa manca: tabelle professionali con righe, colonne, intestazioni, unione celle, stili, allineamenti, Brand Kit e import da CSV/TSV, che restano dati modificabili nel progetto e non immagini. Confine: nessuna rasterizzazione; accessibilità come requisito. Criteri di accettazione: creazione e modifica dopo l inserimento; intestazioni annunciate al lettore di schermo; riapertura, undo ed export verificati; telefono e 36 lingue. Dipendenze/licenze: nessuna dipendenza nuova. Prove: controprove su modifica, accessibilità e riapertura. Collegamenti: #139 (dati visuali completi e modificabili) condivide il modello dati e l import CSV/TSV/JSON; complementare ai grafici senza duplicarne le funzioni.
+**Confine completo:** Stato: 🟡 PARZIALE — TRE tranche consegnate, la terza sul ramo claude/154-tabelle-resto (26/8), non fusa e non pubblicata. (1) 17/8 e4a62f72: il modello dati — colonne, righe, colspan/rowspan, CSV con virgolette, 7/7. (2) 25/8 68b09d09: la tabella come oggetto vero dell'editor, che si salva e si riapre uguale. (3) 26/8: si modifica dopo averla messa — pannello «Modifica tabella» dalla barra, righe e colonne, unioni e divisioni, allineamenti per cella e per colonna, intestazioni di riga E di colonna, sei temi misurati (contrasto ≥ 4,5:1), i colori del Brand Kit col testo scelto dal conto e non per convenzione, import CSV/TSV che conserva il tema e DICHIARA i tagli. 18 prove di unità nuove più una prova in browser (smoke-tabelle-vive.mjs) su modifica, un-solo-annulla, riapertura e telefono. Resta da fare: l'export in PDF con th/td veri (oggi l'accessibilità viaggia nell'altText derivato dal modello), e la fusione in main. Tipi: ✨ nuova implementazione · 🎨 miglioramento grafico/UX. Cosa esiste: i grafici sono passati a nove tipi e accettano dati testuali, ma non ci sono tabelle vere. Cosa manca: tabelle professionali con righe, colonne, intestazioni, unione celle, stili, allineamenti, Brand Kit e import da CSV/TSV, che restano dati modificabili nel progetto e non immagini. Confine: nessuna rasterizzazione; accessibilità come requisito. Criteri di accettazione: creazione e modifica dopo l inserimento; intestazioni annunciate al lettore di schermo; riapertura, undo ed export verificati; telefono e 36 lingue. Dipendenze/licenze: nessuna dipendenza nuova. Prove: controprove su modifica, accessibilità e riapertura. Collegamenti: #139 (dati visuali completi e modificabili) condivide il modello dati e l import CSV/TSV/JSON; complementare ai grafici senza duplicarne le funzioni.
 
 ---
 
@@ -1393,7 +1394,7 @@
 
 ---
 
-### 122 · 238 · Una libreria di musiche libere nello Studio Video — *da Polotno, chiesta da Marco il 26/8*
+### 121 · 238 · Una libreria di musiche libere nello Studio Video — *da Polotno, chiesta da Marco il 26/8*
 
 **🔴 NON INIZIATA** · **🤖 Io**
 
@@ -1437,7 +1438,7 @@ posizione a ciò che resta da fare.
 | ✅ **COMPLETATA** | **111** | **clic e zoom sull'immagine generata** | Chiusa il 13/8. Risultati nuovi e immagini conservate aprono lo stesso visore senza avviare Scarica o Apri nell'editor. Clic/Invio, pulsanti, rotella e pizzico ingrandiscono; trascinamento, Adatta, 100%, Esc, X e tocco esterno sono provati su computer e… |
 | ✅ **COMPLETATA** | **108** | **Home esplicita e uscita sicura dall'editor** | Chiusa il 14/8. Un comando Home con icona e parola nella prima riga della barra — quella che su telefono non scorre — raggiungibile da tastiera, e tutte le uscite passano dallo stesso cancello: logo, «Crea nuovo», collaborazione, registrazione dalla demo e il… |
 | ✅ **COMPLETATA** | **137** | **versione online e data dell'ultimo aggiornamento** | CHIUSA il 26/8, ricontrollata a freddo. La ricevuta canonica è onlineReceipt() (src/lib/server/deploy-receipt.ts): la porta la build stessa, quindi un tentativo fallito non avanza niente e il commit locale non può presentarsi come online. La stessa sorgente la… |
-| ✅ **COMPLETATA** | **237** | **il pannello Media: video di Pexels, icone e forme a un tocco** | CHIUSA il 26/8 (ZCode, da Polotno — le idee, non il codice). Il pannello «Immagini» diventa Media con le tab: Foto (Unsplash/Pexels/Pixabay, com'erano), Video — NUOVO: ricerca e galleria Pexels Video con la STESSA chiave delle foto, badge della durata, proxy… |
+| ✅ **COMPLETATA** | **237** | **il pannello Media: video di Pexels, icone e forme a un tocco** | CHIUSA il 26/8 (ZCode, da Polotno — le idee, non il codice). Il pannello «Immagini» diventa Media con le tab: Foto (Unsplash/Pexels/Pixabay, come erano), Video — NUOVO: ricerca e galleria Pexels Video con la STESSA chiave delle foto, badge della durata, proxy… |
 | ✅ **COMPLETATA** | **104** | **le icone tecniche per i diagrammi** | CHIUSA IL 10/8 COME DOPPIONE, ed era nata da un'analisi mia sbagliata — aperta e chiusa in poche ore. Avevo letto un solo array in shape-sidebar.tsx, contato 48 icone, e concluso che il pannello ne avesse 48, proponendo di portarne 375 da Tabler. ⚠️ Tabler è… |
 | ✅ **COMPLETATA** | **30** | **la pagina dei prezzi promette due cose che il codice non fa** | Chiusa il 5/8. Le due righe false sono uscite da /prezzi — e con loro «rimozione dello sfondo», che era gratis e la stessa pagina lo diceva trenta righe più sotto. È entrata la cosa che mancava: i modelli riservati, l'unica che il codice riserva davvero. ⚠️ E… |
 | ✅ **COMPLETATA** | **83** | **il testo bianco torna nero da solo** | CHIUSA l'8/8, e la causa era una sola riga. ⚠️ Riprodotto in browser prima di correggere, con la sequenza esatta: testo nero → si applica un'ombra (effectBaseFill = #000000) → si cambia il colore in bianco (schermo #ffffff, ricordato #000000) → si cambia… |
