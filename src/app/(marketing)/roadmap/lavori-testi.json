@@ -200,6 +200,18 @@
     "106": {
       "en": "Image generation works again, and every format is born in the proportions you asked for — square, landscape, portrait, 3:4 and 4:3 — with no cropping or stretching, usually in 6–13 seconds",
       "it": "La generazione di immagini funziona di nuovo, e ogni formato nasce nelle proporzioni richieste — quadrato, orizzontale, verticale, 3:4 e 4:3 — senza ritaglio e senza stiramento, di solito in 6–13 secondi"
+    },
+    "46": {
+      "en": "A written evaluation of the WebCodecs engine for video export, with measured facts and a clear recommendation",
+      "it": "Una valutazione scritta del motore WebCodecs per l'export video, con i fatti misurati e una raccomandazione chiara"
+    },
+    "213": {
+      "en": "Text textures survive saving and reopening: the pattern comes back drawn, with the base colour you chose",
+      "it": "Le trame del testo sopravvivono al salvataggio e alla riapertura: il motivo torna disegnato, col colore di base che avevi scelto"
+    },
+    "214": {
+      "en": "Text with the Punti texture can be selected and edited like any other",
+      "it": "Il testo con la trama Punti si seleziona e si modifica come tutti gli altri"
     }
   },
   "inCorso": [
@@ -410,19 +422,6 @@
       "it": {
         "title": "Una foto sotto un gruppo di cornici",
         "text": "Raggruppare più cornici e far vedere una sola immagine attraverso tutti i vuoti, spostabile e ingrandibile dentro il gruppo."
-      }
-    },
-    {
-      "voci": [
-        "214"
-      ],
-      "en": {
-        "title": "Fix in progress: selecting dotted text",
-        "text": "A reported defect — text with the dots pattern cannot be selected — is under investigation and will be fixed."
-      },
-      "it": {
-        "title": "Correzione in corso: selezionare il testo puntinato",
-        "text": "Un difetto segnalato — il testo con la trama a punti non si riesce a selezionare — è in indagine e sarà corretto."
       }
     },
     {
