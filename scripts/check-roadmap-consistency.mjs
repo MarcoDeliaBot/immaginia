@@ -4730,7 +4730,6 @@ const CODA_CANONICA = [
   { voce: 92, nome: "chi c e durante la beta resta gratis", stato: "Chi c e durante la beta resta gratis", pubblica: null },
   { voce: 93, nome: "l AI a pagamento dentro il Pro", stato: "L AI a pagamento dentro il Pro", pubblica: null },
   { voce: 94, nome: "un agente che pubblica sui social ogni giorno", stato: "Un agente che pubblica sui social ogni giorno", pubblica: null },
-  { voce: 95, nome: "lo stato di elaborazione su tutte le operazioni", stato: "Lo stato di elaborazione su tutte le operazioni", pubblica: null },
   { voce: 97, nome: "i poster che dicono qualcosa", stato: "I poster che dicono qualcosa", pubblica: null },
   // ⚠️ LA VOCE 99 E' USCITA DA QUESTO ELENCO IL 9/8, E NON E' UNA CHIUSURA.
   // Non va in `CHIUSE`: quella lista dice «consegnato», e gli otto prezzi su
