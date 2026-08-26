@@ -4883,6 +4883,15 @@ const CODA_CANONICA = [
   // Marco deve lanciare sta nella sezione datata del 26/8 in ROADMAP.md.
   // `pubblica: null`: lavoro di catalogo, nessuna promessa datata.
   { voce: 233, nome: "i cinque modelli nati nel database", stato: "I cinque modelli nati nel database entrano nel catalogo", pubblica: null },
+  // ── 26/8: la 234 — cinque setInterval del client interrogavano il server
+  // senza mai guardare document.visibilityState (bell 60s, busta 60s, contatti
+  // 60s, chat 20s, pannello pubblicazione 30s): circa 4.320 richieste al giorno
+  // da UNA scheda aperta, e il compute Neon che non scendeva mai in riposo
+  // (163,09 CU-ora in 21,3 giorni contro un pavimento di 6,0 al giorno). Curata
+  // per estrazione in src/hooks/use-sondaggio-visibile.ts, consegnata sul ramo
+  // claude/234-timer-visibilita e NON fusa. `pubblica: null`: debito tecnico
+  // interno, nessuna promessa datata.
+  { voce: 234, nome: "i cinque sondaggi che tengono sveglio il database", stato: "I cinque sondaggi del client tengono sveglio il database anche a scheda nascosta", pubblica: null },
   { voce: 186, nome: "tradurre tutto in tutte le lingue", stato: "Tradurre tutto in tutte le lingue partendo dall inglese", pubblica: null },
   { voce: 188, nome: "libreria delle forme frame", stato: "La libreria delle forme da 8 a molte", pubblica: null },
   { voce: 191, nome: "miniature dei template rotte", stato: "Le miniature dei template non si vedono", pubblica: null },

@@ -27,7 +27,7 @@
 
 | Totale attivo | Non iniziate | Parziali | In lavorazione | Bloccate | Posso farle io | Condivise/esterne |
 |---:|---:|---:|---:|---:|---:|---:|
-| **128** | **30** | **75** | **1** | **22** | **84** | **44** |
+| **129** | **30** | **76** | **1** | **22** | **85** | **44** |
 
 ## Lista operativa completa, in ordine di priorità
 
@@ -161,9 +161,10 @@
 | **126** | 🔴 **NON INIZIATA** | 🤖 Io | **228** | **Su /modelli le miniature dei modelli del database si rompono — *visto da Marco il 26/8 in produzione: decine di schede col rettangolo rotto del browser al posto della grafica*** | Delle due strade la scelta e' la (2): rigenerare in raster — mai SVG servito dal nostro dominio, la lettura resta stretta. |
 | **127** | 🔴 **NON INIZIATA** | 🤖 Io | **230** | **Il gradiente si applica ma non si definisce: la scheda «Gradiente» del pannello apre il selettore della tinta unita — *segnalato da Marco il 26/8 con schermata: testo selezionato, riempimento a gradiente, il pannello mostra la scheda giusta ma sotto si apre il selettore di UN colore*** | Quindi il gradiente si puo' *applicare* ma non definire: si resta con quello che ha scelto il programma. |
 | **128** | 🔴 **NON INIZIATA** | 🤖 Io | **233** | **I cinque modelli nati nel database entrano nel catalogo — *deciso da Marco il 26/8: portarli dentro, non solo fotografarli*** | Stato: 🟡 PARZIALE — bloccata sul confine del database, serve l'export di Marco. |
+| **129** | 🟡 **PARZIALE** | 🤖 Io | **234** | **I cinque sondaggi del client tengono sveglio il database anche a scheda nascosta — *misurato il 26/8: 163,09 CU-ora in 21,3 giorni, cioè 7,66 al giorno contro un pavimento di 6,0*** | PARZIALE — codice consegnato sul ramo claude/234-timer-visibilita (830ff2a9), non fuso. Tipi: 🔧 debito tecnico. Cinque setInterval del client interrogano il server a ciclo continuo senza chiedersi mai se la scheda sia… |
 
 <details>
-<summary><strong>Apri i dettagli completi delle 128 attività</strong></summary>
+<summary><strong>Apri i dettagli completi delle 129 attività</strong></summary>
 
 ### 1 · 132 · Modalità giorno/notte unica in tutto il sito — *chiesta da Marco il 13/8 dopo il collaudo di /roadmap*
 
@@ -1478,6 +1479,16 @@
 **Prossimo passo:** Stato: 🟡 PARZIALE — bloccata sul confine del database, serve l'export di Marco.
 
 **Confine completo:** Stato: 🟡 PARZIALE — bloccata sul confine del database, serve l'export di Marco. Tipi: ✨ nuova implementazione · 🔧 miglioramento tecnico. Chi sono: Storia · Saldi -40% (1080×1920), Volantino · Grande apertura (1240×1748), Slide · Pitch 16:9 (1920×1080), Copertina · Podcast (1080×1080), Menù del giorno · A4 (1240×1754) — le cinque «rimaste» della riparazione della 191, nate direttamente nella tabella project di produzione, senza traccia nel repo (non in BUILTIN_TEMPLATES, non in templates-seed.json). Miniatura ancora SVG del vecchio seed → /api/img/template/<id> risponde 422 e su /modelli si vede il buco. Fatto oggi (26/8): i cinque id raccolti dalle pagine pubbliche /modelli/<categoria>/<slug> (stanno nella tabella della sezione datata); verificato con chiamate vere che il json della tela NON si raggiunge da qui — GET /api/projects/templates/<id> risponde 401 senza sessione (rotta chiusa apposta il 2/8, «modelli per abbonati»), l'HTML non incorpora il disegno, /d/<id> legge public_design e non project, e il database di produzione da questa macchina non si vede (CLAUDE.md, 7/8). Il gesto che resta a Marco: UNA riga psql, scritta pronta nella sezione datata del 26/8, che esporta i cinque id in un file json. Col file in mano la strada e' decisa: destinazione BUILTIN_TEMPLATES (il catalogo vero — templates-seed.json lo legge solo la riparazione, lezione della 227); miniature rese nell'editor vero imitando scripts/renders-seed.mjs e renders-ristorazione.mjs (ritaglio di toDataURL in pixel della VISTA, viewportTransform applicata; JPEG qualità ~0,82, 30–63 kB come le altre, mai PNG); categorie dalla formula categorySlugOf: storie-e-reel, poster-e-volantini ×2, presentazioni-e-banner, post-instagram — combaciano con le pagine vive. Criterio di chiusura: i cinque su /modelli con miniatura vera e categoria giusta, tests/modelli-ristorazione.test.ts verde sul catalogo allargato. Collegamenti: #191 (le cinque «rimaste»), #228 (la sonda delle schede rotte), voce 227 (il precedente: i tre modelli ristorazione), voce 232 (la cache che nascondeva le riparazioni).
+
+---
+
+### 129 · 234 · I cinque sondaggi del client tengono sveglio il database anche a scheda nascosta — *misurato il 26/8: 163,09 CU-ora in 21,3 giorni, cioè 7,66 al giorno contro un pavimento di 6,0*
+
+**🟡 PARZIALE** · **🤖 Io**
+
+**Prossimo passo:** PARZIALE — codice consegnato sul ramo claude/234-timer-visibilita (830ff2a9), non fuso. Tipi: 🔧 debito tecnico. Cinque setInterval del client interrogano il server a ciclo continuo senza chiedersi mai se la scheda sia…
+
+**Confine completo:** 🟡 PARZIALE — codice consegnato sul ramo claude/234-timer-visibilita (830ff2a9), non fuso. Tipi: 🔧 debito tecnico. Cinque setInterval del client interrogano il server a ciclo continuo senza chiedersi mai se la scheda sia visibile. Misurato il 26/8 uno per uno, grep -c "visibilityState\\ | document.hidden" risponde 0 su tutti e cinque: src/features/social/notification-bell.tsx:89 (60 s), src/features/social/messages-icon.tsx:24 (60 s), src/features/social/contatti-icon.tsx:51 (60 s), src/app/messages/page.tsx:100 (20 s), src/app/admin/admin-publish-panel.tsx:180 (30 s). Sono circa 4.320 richieste al giorno da UNA sola scheda lasciata aperta, ed è il motivo per cui il compute Neon non scende mai in riposo: 163,09 CU-ora in 21,3 giorni = 7,66 al giorno, contro il pavimento di 6,0 di un compute 0,25 CU sempre acceso — il 78% della bolletta è un database sveglio per niente. La cura, per estrazione: nasce src/hooks/use-sondaggio-visibile.ts, dove la regola vive una volta sola. Il cuore non è un hook: avviaSondaggioVisibile non sa niente di React — riceve l'ambiente (chi dice se la scheda è visibile, chi aggancia il cambio, chi tiene l'orologio) e restituisce la funzione che stacca tutto — ed è l'unico motivo per cui la regola si prova per davvero con un ambiente finto invece di provarla guardando il sorgente; useSondaggioVisibile è il guscio che la monta dentro un useEffect. ⚠️ Il secondo timer di admin-publish-panel.tsx (riga 185) non è stato toccato: è l'orologio dei secondi a schermo, non chiama nessuna rotta, e la prova ha un controllo positivo che pretende sia rimasto un setInterval nudo (verde prima della cura e verde dopo). Prove: tests/sondaggio-visibile.test.ts — rossa 5/5 sulle cinque sedi prima della cura, verde 12/12 dopo; controprova indebolendo il cuore: 3/12 rosse. Cancelli sul ramo: typecheck 0, lint 0.
 
 ---
 
