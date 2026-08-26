@@ -25,6 +25,7 @@
 // girano subito dopo — quindi la corsa complessiva non ne fa uno in piu'.
 // ─────────────────────────────────────────────────────────────────────────────
 import { spawn } from "node:child_process";
+import { readFileSync } from "node:fs";
 
 // ── I WARNING CHE SAPPIAMO DI AVERE ──
 // Uno solo, e con scritto perche' non si chiude: `motivo` risponde alla domanda
@@ -64,10 +65,67 @@ const build = () =>
     };
     figlio.stdout.on("data", raccogli);
     figlio.stderr.on("data", raccogli);
-    figlio.on("close", (codice) => risolvi({ codice, uscita }));
+    figlio.on("close", (codice, segnale) => risolvi({ codice, segnale, uscita }));
   });
 
-const { codice, uscita } = await build();
+// ── IL SEGFAULT SI RACCONTA, E SI RIPROVA UNA VOLTA (26/8) ───────────────────
+// Alle 13:22 del 26/8 il build e' morto cosi':
+//     Next.js build worker exited with code: null and signal: SIGSEGV
+// e la riga qui sotto parlava di warning, come se il codice fosse rosso. Sulla
+// macchina: RAM disponibile 10 GB su 14, ma swap 4,0 su 4,0 — 31 MB liberi. La
+// stessa build era passata alle 12:08 ed e' ripassata alle 13:28: e' un crollo
+// da carico, non un difetto del codice, e chi legge deve saperlo SUBITO, con i
+// numeri della memoria di quel momento. La procedura lo sapeva gia' («139 =
+// segfault da carico, si rifa'»): adesso lo sa anche questo copione, che il
+// giro lo rifa' da solo — UNA volta, dichiarata in chiaro nel log. Un crollo
+// sistematico resta rosso, con uscita 139: e' il numero che i livelli sopra
+// (publish-run-report) classificano gia' come «macchina» e non come prova
+// rossa. Il retry NON tocca i fallimenti normali del build: nascondere un
+// rosso vero dietro un secondo giro sarebbe l'opposto di quello che serve.
+const eCrolloMacchina = ({ codice, segnale, uscita }) =>
+  segnale === "SIGSEGV" || codice === 139 || uscita.includes("SIGSEGV");
+
+const fotografiaMemoria = () => {
+  try {
+    const meminfo = readFileSync("/proc/meminfo", "utf8");
+    const giga = (nome) => {
+      const m = meminfo.match(new RegExp(`^${nome}:\\s+(\\d+) kB`, "m"));
+      return m ? `${(Number(m[1]) / 1024 / 1024).toFixed(1)} GB` : "?";
+    };
+    return (
+      `RAM disponibile ${giga("MemAvailable")} su ${giga("MemTotal")}, ` +
+      `swap libera ${giga("SwapFree")} su ${giga("SwapTotal")}`
+    );
+  } catch {
+    return "memoria non leggibile (niente /proc/meminfo)";
+  }
+};
+
+const raccontaCrollo = () => {
+  console.error(
+    "\n⚠ IL BUILD E' MORTO PER SIGSEGV: crollo da macchina, NON un rosso del codice.",
+  );
+  console.error(`  In questo istante: ${fotografiaMemoria()}.`);
+};
+
+let esito = await build();
+if (esito.codice !== 0 && eCrolloMacchina(esito)) {
+  raccontaCrollo();
+  console.error(
+    "  Si rifa' il giro UNA volta, adesso e in chiaro. Se ricrolla, resta rosso macchina (139).",
+  );
+  console.error("\n↻ secondo tentativo di build, dopo il crollo da macchina");
+  esito = await build();
+  if (esito.codice !== 0 && eCrolloMacchina(esito)) {
+    raccontaCrollo();
+    console.error(
+      "  Crollato anche il secondo giro: non e' il codice, e' la macchina. Uscita 139.",
+    );
+    process.exit(139);
+  }
+}
+
+const { codice, uscita } = esito;
 if (codice !== 0) {
   console.error("\n✗ il build e' fallito: i warning si guardano dopo, non prima.");
   process.exit(codice ?? 1);
