@@ -5,6 +5,7 @@
 // Il divieto della demo ha la sua prova a parte, in `smoke-demo-limitata.mjs`.
 import { readFile } from "node:fs/promises";
 import { chromium } from "playwright";
+import { scattoDiagnostico } from "./e2e-base.mjs";
 import {
   apriEditorReale,
   pretendiNessunaInattesa,
@@ -355,7 +356,7 @@ check(
 );
 
 if (process.env.E2E_SCREENSHOT) {
-  await page.screenshot({ path: process.env.E2E_SCREENSHOT });
+  await scattoDiagnostico(page, { path: process.env.E2E_SCREENSHOT });
 }
 
 await page.locator('[data-testid="watermark-remove"]').click();

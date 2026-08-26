@@ -1,6 +1,6 @@
 // Verifica il livello "Sfondo" nel pannello Livelli (Marco 23/7).
 import { chromium } from "playwright";
-import { BASE_URL, launchOptions } from "./smoke-env.mjs";
+import { BASE_URL, launchOptions, scattoDiagnostico } from "./smoke-env.mjs";
 const b = await chromium.launch(launchOptions);
 const p = await b.newPage({ viewport: { width: 1280, height: 900 } });
 let ok = true;
@@ -35,7 +35,7 @@ try {
   });
   check(!!bgColor && /10,\s*42,\s*82/.test(bgColor), `swatch riflette il navy dello sfondo (${bgColor})`);
   // screenshot del pannello Livelli con la riga Sfondo
-  await p.screenshot({ path: "e2e/_bg-layer.png" });
+  await scattoDiagnostico(p, { path: "e2e/_bg-layer.png" });
   // click sullo sfondo → apre le impostazioni sfondo
   await p.locator('[data-testid="layer-background"]').click();
   await p.waitForTimeout(500);

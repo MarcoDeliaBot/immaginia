@@ -1,6 +1,6 @@
 // /account: lingua ora è un MENU A TENDINA (Marco).
 import { chromium } from "playwright";
-import { BASE_URL } from "./e2e-base.mjs";
+import { BASE_URL, scattoDiagnostico } from "./e2e-base.mjs";
 import { NUMERO_LINGUE } from "./lingue.mjs";
 const ok = [], ko = [];
 const check = (c, m) => { (c ? ok : ko).push(m); console.log(c ? "  ✅" : "  ❌", m); };
@@ -50,7 +50,7 @@ await page.mouse.click(200, 120); // click fuori (header)
 await page.waitForTimeout(300);
 check(await page.locator('[data-testid="lang-menu"]').count() === 0, "click fuori chiude la tendina");
 
-await page.screenshot({ path: "e2e/out-langdrop-final.png" });
+await scattoDiagnostico(page, { path: "e2e/out-langdrop-final.png" });
 console.log(`\n═══ ${ok.length} ok, ${ko.length} falliti ═══`);
 if (ko.length) { console.log("FALLITI:", ko.join(" | ")); process.exitCode = 1; }
 await browser.close();

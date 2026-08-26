@@ -1,6 +1,6 @@
 // Dock del progetto (Marco): Note (post-it esempio) + Cronologia in basso a sx.
 import { chromium } from "playwright";
-import { BASE_URL } from "./e2e-base.mjs";
+import { BASE_URL, scattoDiagnostico } from "./e2e-base.mjs";
 
 const ok = [];
 const ko = [];
@@ -71,7 +71,7 @@ console.log("— A) dock reale su /demo —");
   await page.waitForTimeout(300);
   check(await page.locator('[data-testid="project-log"]').count() === 0, "secondo click chiude il pannello");
 
-  await page.screenshot({ path: "e2e/out-dock-final.png" });
+  await scattoDiagnostico(page, { path: "e2e/out-dock-final.png" });
   await page.close();
 }
 

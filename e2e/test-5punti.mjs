@@ -5,7 +5,7 @@
 // 3) menu tasto destro con 4 opzioni ordine livelli + "Mostra livelli"
 // 4) scorciatoie: Ctrl+[ (indietro), Alt+1 (livelli)
 import { chromium } from "playwright";
-import { BASE_URL } from "./e2e-base.mjs";
+import { BASE_URL, scattoDiagnostico } from "./e2e-base.mjs";
 
 const ok = [], ko = [];
 const check = (c, m) => { (c ? ok : ko).push(m); console.log(c ? "  ✅" : "  ❌", m); };
@@ -139,7 +139,7 @@ await searchFinds("rombo", "basic-diamond");
 await searchFinds("stella", "basic-star");
 await searchFinds("cuore", "basic-heart");
 
-await page.screenshot({ path: "e2e/out-5punti-final.png" });
+await scattoDiagnostico(page, { path: "e2e/out-5punti-final.png" });
 
 console.log(`\n═══ RISULTATO: ${ok.length} ok, ${ko.length} falliti ═══`);
 if (ko.length) { console.log("FALLITI:\n - " + ko.join("\n - ")); process.exitCode = 1; }

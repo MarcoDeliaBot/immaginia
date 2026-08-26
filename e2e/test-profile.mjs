@@ -1,6 +1,6 @@
 // Profilo account (Marco): nome+cognome, "per cosa usi Immaginia", avatar.
 import { chromium } from "playwright";
-import { BASE_URL } from "./e2e-base.mjs";
+import { BASE_URL, scattoDiagnostico } from "./e2e-base.mjs";
 import { writeFileSync } from "node:fs";
 
 const ok = [];
@@ -137,7 +137,7 @@ check(
 const toastTxt = await page.textContent("body");
 check(/Profilo salvato/.test(toastTxt), "toast 'Profilo salvato!'");
 
-await page.screenshot({ path: "e2e/out-profile-final.png" });
+await scattoDiagnostico(page, { path: "e2e/out-profile-final.png" });
 
 console.log(`\n═══ RISULTATO: ${ok.length} ok, ${ko.length} falliti ═══`);
 if (ko.length) { console.log("FALLITI:", ko.join(" | ")); process.exitCode = 1; }

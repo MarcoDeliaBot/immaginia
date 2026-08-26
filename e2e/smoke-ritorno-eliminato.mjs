@@ -25,7 +25,7 @@
 // delle rotte vere come in `smoke-collab-due-sessioni.mjs`.
 // ─────────────────────────────────────────────────────────────────────────────
 import { chromium } from "playwright";
-import { BASE_URL, launchOptions } from "./smoke-env.mjs";
+import { BASE_URL, launchOptions, scattoDiagnostico } from "./smoke-env.mjs";
 
 const PASSO_MS = 600;
 const OGGETTO = "obj_foto_229";
@@ -187,7 +187,7 @@ try {
   // ben oltre il riscaldamento e il primo giro utile (l'incarico dice ≥ 3 s)
   await c.waitForTimeout(PASSO_MS * 9);
   const tornata = await ceLaFoto(c);
-  await c.screenshot({ path: "e2e/out-repro-229-rientro.png" });
+  await scattoDiagnostico(c, { path: "e2e/out-repro-229-rientro.png" });
   check(!tornata, "C) dopo i giri del sondaggio l'immagine cancellata NON è ricomparsa");
   // La sanatura: chi riapre e vede la storia contraddetta dal json più recente
   // emette lui l'`elimina` mancante, così convergono anche le altre sessioni.

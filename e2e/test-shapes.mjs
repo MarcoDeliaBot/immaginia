@@ -1,5 +1,5 @@
 import { chromium } from "playwright";
-import { BASE_URL } from "./e2e-base.mjs";
+import { BASE_URL, scattoDiagnostico } from "./e2e-base.mjs";
 import path from "node:path";
 
 // LIBRERIA FORME V2 (21/7): le nuove forme parametriche entrano sul foglio,
@@ -93,7 +93,7 @@ const previewPath = path.join(
   process.env.TEMP || process.env.TMP || "/tmp",
   "immaginia-shapes-v2.png",
 );
-await pg.locator(".canvas-container").first().screenshot({ path: previewPath });
+await scattoDiagnostico(pg.locator(".canvas-container").first(), { path: previewPath });
 console.log(`  · tavola controllo visivo: ${previewPath}`);
 
 await browser.close();

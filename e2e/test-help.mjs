@@ -1,5 +1,5 @@
 import { chromium } from "playwright";
-import { BASE_URL } from "./e2e-base.mjs";
+import { BASE_URL, scattoDiagnostico } from "./e2e-base.mjs";
 const ok=[],ko=[]; const check=(c,m)=>{(c?ok:ko).push(m);console.log(c?"  ✅":"  ❌",m);};
 const b = await chromium.launch({ executablePath: process.env.CHROMIUM_PATH || undefined, args: ["--no-sandbox"] });
 const p = await b.newPage({ viewport: { width: 1400, height: 950 } });
@@ -33,11 +33,11 @@ check(await p.locator('[data-testid="help-list"]').count() === 1, "«Indietro» 
 // screenshot elenco + dettaglio
 await p.fill('[data-testid="help-search"]', "");
 await p.waitForTimeout(200);
-await p.screenshot({ path:"e2e/out-help-list.png", clip:{x:1030,y:70,width:370,height:600} });
+await scattoDiagnostico(p, { path:"e2e/out-help-list.png", clip:{x:1030,y:70,width:370,height:600} });
 await p.click('[data-testid="help-topic-remove-bg"]');
 await p.waitForSelector('[data-testid="help-detail"]');
 await p.waitForTimeout(500);
-await p.screenshot({ path:"e2e/out-help-detail.png", clip:{x:1030,y:70,width:370,height:600} });
+await scattoDiagnostico(p, { path:"e2e/out-help-detail.png", clip:{x:1030,y:70,width:370,height:600} });
 console.log(`\n═══ ${ok.length} ok, ${ko.length} falliti ═══`);
 if (ko.length){ console.log("FALLITI:", ko.join(" | ")); process.exitCode=1; }
 await b.close();

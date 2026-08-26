@@ -1,7 +1,7 @@
 // NOTE DI PROGETTO (Marco): taccuino richieste cliente nel dock.
 // CRUD completo con mock API + demo hint + badge + post-it secondario.
 import { chromium } from "playwright";
-import { BASE_URL } from "./e2e-base.mjs";
+import { BASE_URL, scattoDiagnostico } from "./e2e-base.mjs";
 
 const ok = [];
 const ko = [];
@@ -147,7 +147,7 @@ console.log("— B) CRUD del pannello vero su /editor/proj-9 (progetto mockato) 
   check(calls.del.includes("n2"), "DELETE della nota giusta");
   check((await page.locator('[data-testid="notes-list"] li').count()) === 1, "una nota rimasta in lista");
 
-  await page.screenshot({ path: "e2e/out-notes-final.png" });
+  await scattoDiagnostico(page, { path: "e2e/out-notes-final.png" });
   await page.close();
 }
 

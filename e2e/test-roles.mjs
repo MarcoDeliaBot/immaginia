@@ -1,7 +1,7 @@
 // Ruoli (#186-189): ingresso /admin via sessione, cambio ruolo, voce menu,
 // superuser intoccabile. Sessione e API simulate con page.route.
 import { chromium } from "playwright";
-import { BASE_URL } from "./e2e-base.mjs";
+import { BASE_URL, scattoDiagnostico } from "./e2e-base.mjs";
 
 const ok = [];
 const ko = [];
@@ -70,7 +70,7 @@ console.log("— A) SUPERUSER loggato: entra in /admin SENZA chiave —");
   check(setRoleCalls.length === 1 && setRoleCalls[0].userId === "u2" && setRoleCalls[0].role === "admin",
     `POST set-role col payload giusto (${JSON.stringify(setRoleCalls[0])})`);
   check(await page.locator('[data-testid="role-select-u2"]').inputValue() === "admin", "la tabella si aggiorna in loco");
-  await page.screenshot({ path: "e2e/out-roles-final.png" });
+  await scattoDiagnostico(page, { path: "e2e/out-roles-final.png" });
   await page.close();
 }
 

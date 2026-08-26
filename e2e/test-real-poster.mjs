@@ -1,5 +1,5 @@
 import { chromium } from "playwright";
-import { BASE_URL } from "./e2e-base.mjs";
+import { BASE_URL, scattoDiagnostico } from "./e2e-base.mjs";
 import fs from "fs";
 
 // ═══ PROVA CON POSTER REALISTICO (21/7, richiesta esplicita di Marco:
@@ -173,7 +173,7 @@ await pg.evaluate(() => {
     window.__ed.addImage(window.__poster);
     await new Promise((r) => setTimeout(r, 700));
   });
-  await pg.screenshot({ path: "/tmp/poster-1-prima.png" });
+  await scattoDiagnostico(pg, { path: "/tmp/poster-1-prima.png" });
 
   // scomposizione con la matte "vera" (soggetto = donna ritagliata dal poster)
   await pg.evaluate(async () => {
@@ -213,7 +213,7 @@ await pg.evaluate(() => {
     undefined,
     { timeout: 15_000 },
   );
-  await pg.screenshot({ path: "/tmp/poster-2-scomposto.png" });
+  await scattoDiagnostico(pg, { path: "/tmp/poster-2-scomposto.png" });
 
   // SPOSTA il soggetto a destra: sotto deve apparire lo sfondo RICOSTRUITO
   const r = await pg.evaluate(async () => {
@@ -235,7 +235,7 @@ await pg.evaluate(() => {
       texts: ed.canvas.getObjects().filter((o) => o.type === "textbox").length,
     };
   });
-  await pg.screenshot({ path: "/tmp/poster-3-soggetto-spostato.png" });
+  await scattoDiagnostico(pg, { path: "/tmp/poster-3-soggetto-spostato.png" });
   check(r.hasSubj && r.hasBg, "flusso: livelli Soggetto + Sfondo (ricostruito) presenti");
   console.log(`  · textbox creati: ${r.texts}`);
   console.log("  · screenshot: /tmp/poster-1-prima.png · poster-2-scomposto.png · poster-3-soggetto-spostato.png");
@@ -385,7 +385,7 @@ await pg.evaluate(() => {
     }
   });
   await pg2.waitForTimeout(400);
-  await pg2.screenshot({ path: "/tmp/poster-4-birefnet-vero.png" });
+  await scattoDiagnostico(pg2, { path: "/tmp/poster-4-birefnet-vero.png" });
   console.log("  · screenshot: /tmp/poster-4-birefnet-vero.png");
   await ctx2.close();
 }

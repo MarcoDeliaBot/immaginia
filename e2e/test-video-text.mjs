@@ -13,7 +13,7 @@
 // distinguono un editor da una demo.
 // ─────────────────────────────────────────────────────────────────────────────
 import { chromium } from "playwright";
-import { BASE_URL } from "./e2e-base.mjs";
+import { BASE_URL, scattoDiagnostico } from "./e2e-base.mjs";
 
 const ok = [];
 const ko = [];
@@ -225,7 +225,7 @@ const bloccanti = errori.filter(
 );
 check(bloccanti.length === 0, `nessun errore bloccante in console (${bloccanti.length})${bloccanti[0] ? " — " + bloccanti[0].slice(0, 120) : ""}`);
 
-await page.screenshot({ path: "e2e/out-video-text.png" });
+await scattoDiagnostico(page, { path: "e2e/out-video-text.png" });
 console.log(`\n═══ RISULTATO: ${ok.length} ok, ${ko.length} falliti ═══`);
 if (ko.length) {
   console.log("FALLITI:", ko.join(" | "));

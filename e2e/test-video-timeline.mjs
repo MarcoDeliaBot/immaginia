@@ -12,7 +12,7 @@
 // c'è ma non si muove sarebbe verde in un test scritto male.
 // ─────────────────────────────────────────────────────────────────────────────
 import { chromium } from "playwright";
-import { BASE_URL } from "./e2e-base.mjs";
+import { BASE_URL, scattoDiagnostico } from "./e2e-base.mjs";
 
 const ok = [];
 const ko = [];
@@ -294,7 +294,7 @@ console.log("— console —");
 const bloccanti = errori.filter((e) => !/favicon|manifest|404|Failed to load resource/i.test(e));
 check(bloccanti.length === 0, `nessun errore bloccante (${bloccanti.length})${bloccanti[0] ? " — " + bloccanti[0].slice(0, 110) : ""}`);
 
-await page.screenshot({ path: "e2e/out-video-timeline.png", fullPage: false });
+await scattoDiagnostico(page, { path: "e2e/out-video-timeline.png", fullPage: false });
 console.log(`\n═══ RISULTATO: ${ok.length} ok, ${ko.length} falliti ═══`);
 if (ko.length) {
   console.log("FALLITI:", ko.join(" | "));

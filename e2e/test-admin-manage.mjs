@@ -1,5 +1,5 @@
 import { chromium } from "playwright";
-import { BASE_URL } from "./e2e-base.mjs";
+import { BASE_URL, scattoDiagnostico } from "./e2e-base.mjs";
 import { apriBlocco } from "./admin-blocchi.mjs";
 
 // PANNELLO ADMIN (richiesta Marco 22/7): il super-admin deve poter CREARE
@@ -153,7 +153,7 @@ try {
   );
   check((await pg.locator('[data-testid="feedback-unread-badge"]').count()) === 0, "il conteggio «da leggere» sparisce");
 
-  await pg.screenshot({ path: "e2e/out-admin-manage.png", fullPage: false });
+  await scattoDiagnostico(pg, { path: "e2e/out-admin-manage.png", fullPage: false });
 
   // ── SCENARIO 2: admin non-superuser → banner diagnosi + auto-promozione ──
   const pg2 = await b.newPage({ viewport: { width: 1300, height: 1000 } });

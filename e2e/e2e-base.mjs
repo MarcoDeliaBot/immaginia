@@ -110,3 +110,36 @@ export const launchOptions = {
   ...(browserScelto ? { executablePath: browserScelto } : {}),
   args: ["--no-sandbox"],
 };
+
+// ─────────────────────────────────────────────────────────────────────────────
+// LO SCATTO DIAGNOSTICO NON FERMA MAI UNA PROVA (26/8).
+//
+// Alle 12:44 del 26/8 `smoke-ritorno-eliminato.mjs` e' morto su
+//     EACCES: permission denied, open 'e2e/out-repro-229-rientro.png'
+// e la pubblicazione si e' fermata per un'immagine: il file era stato creato
+// da un altro utente, e nel container (`--userns=keep-id` toglie i gruppi
+// supplementari) la prova non poteva sovrascriverlo. 99 controlli su 100
+// verdi, e il centesimo era uno screenshot.
+//
+// La regola c'era gia', scritta in `immaginia-publish`: «IL LOG NON DEVE
+// DIVENTARE IL MOTIVO PER CUI NON SI PUBBLICA». Uno screenshot diagnostico E'
+// un log con i pixel: aiuta a capire un rosso, non e' una verifica. Percio'
+// ogni scrittura d'immagine su disco passa da qui: se non riesce, lo dice
+// chiaro e la prova va avanti. `check-sintassi-prove.mjs` impedisce che una
+// prova torni a chiamare `screenshot` con un percorso per conto suo.
+//
+// ⚠️ Vale SOLO per gli scatti su disco. Uno screenshot letto come buffer per
+// un confronto di pixel e' una verifica, non un log: quello deve poter
+// fallire.
+// ─────────────────────────────────────────────────────────────────────────────
+export const scattoDiagnostico = async (bersaglio, opzioni = {}) => {
+  try {
+    return await bersaglio.screenshot(opzioni);
+  } catch (errore) {
+    console.warn(
+      `⚠ scatto diagnostico non riuscito (${opzioni.path ?? "senza percorso"}): ` +
+        `${errore?.message ?? errore} — la prova continua`,
+    );
+    return null;
+  }
+};

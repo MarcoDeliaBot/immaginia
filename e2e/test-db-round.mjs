@@ -7,7 +7,7 @@
 // (export + template), note persistenti. DB simulato con page.route
 // (Neon è irraggiungibile dalla sandbox — i mock verificano il CONTRATTO).
 import { chromium } from "playwright";
-import { BASE_URL } from "./e2e-base.mjs";
+import { BASE_URL, scattoDiagnostico } from "./e2e-base.mjs";
 import { apriBlocco } from "./admin-blocchi.mjs";
 import { apriEditorReale, pretendiNessunaInattesa } from "./editor-reale.mjs";
 
@@ -429,7 +429,7 @@ await shot.addInitScript(() => { try { localStorage.setItem("immaginia.adminKey"
 await shot.goto(`${BASE_URL}/admin`, { waitUntil: "domcontentloaded" });
 await shot.waitForSelector('[data-testid="admin-stats"]', { timeout: 10000 });
 await shot.waitForTimeout(500);
-await shot.screenshot({ path: "e2e/out-admin-final.png", fullPage: true });
+await scattoDiagnostico(shot, { path: "e2e/out-admin-final.png", fullPage: true });
 
 console.log(`\n═══ RISULTATO: ${ok.length} ok, ${ko.length} falliti ═══`);
 if (ko.length) { console.log("FALLITI:", ko.join(" | ")); process.exitCode = 1; }

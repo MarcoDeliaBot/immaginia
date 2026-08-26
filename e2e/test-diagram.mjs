@@ -3,7 +3,7 @@
 // (tests/connectors.test.ts): qui si verifica sul canvas VERO che il
 // connettore segua le forme quando si spostano.
 import { chromium } from "playwright";
-import { BASE_URL } from "./e2e-base.mjs";
+import { BASE_URL, scattoDiagnostico } from "./e2e-base.mjs";
 
 const failures = [];
 let total = 0;
@@ -1323,7 +1323,7 @@ try {
     `svuotare la casella non manda giù un corpo che non è un numero (${dopoVuoto.corpo}px)`,
   );
 
-  await pg.screenshot({ path: "e2e/_testo-diagrammi.png" });
+  await scattoDiagnostico(pg, { path: "e2e/_testo-diagrammi.png" });
   console.log("screenshot: e2e/_testo-diagrammi.png");
 } catch (error) {
   check(false, `eccezione: ${error?.message || error}`);

@@ -1,6 +1,6 @@
 // Test 10 nuove lingue europee: selettore, bandiere, lazy-load, traduzione UI.
 import { chromium } from "playwright";
-import { BASE_URL } from "./e2e-base.mjs";
+import { BASE_URL, scattoDiagnostico } from "./e2e-base.mjs";
 import { CODICI_LINGUA, NUMERO_LINGUE } from "./lingue.mjs";
 
 const ok = [];
@@ -103,7 +103,7 @@ console.log("— 6) screenshot menu aperto (in croato) —");
 await page.locator('[data-testid="lang-dropdown"]').click();
 await page.waitForSelector('[data-testid="lang-menu"]');
 await page.waitForTimeout(400);
-await page.screenshot({ path: "e2e/out-langs-final.png" });
+await scattoDiagnostico(page, { path: "e2e/out-langs-final.png" });
 
 console.log(`\n═══ RISULTATO: ${ok.length} ok, ${ko.length} falliti ═══`);
 if (ko.length) { console.log("FALLITI:", ko.join(" | ")); process.exitCode = 1; }

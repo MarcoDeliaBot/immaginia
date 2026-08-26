@@ -1,5 +1,5 @@
 import { chromium } from "playwright";
-import { BASE_URL } from "./e2e-base.mjs";
+import { BASE_URL, scattoDiagnostico } from "./e2e-base.mjs";
 
 // PANNELLO IMPOSTAZIONI (richiesta Marco 22/7): "tutte le voci che sono in
 // impostazione, mettile in Collapse". Verifichiamo che ogni sezione del
@@ -69,7 +69,7 @@ try {
   check((await pg.locator('[data-testid="settings-spellcheck"]').count()) >= 1, "il toggle del correttore ortografico è nel pannello Impostazioni");
 
   // prova visiva
-  await pg.screenshot({ path: "e2e/out-settings-collapse.png", fullPage: false });
+  await scattoDiagnostico(pg, { path: "e2e/out-settings-collapse.png", fullPage: false });
 } catch (e) {
   check(false, "eccezione: " + (e?.message || e));
 }

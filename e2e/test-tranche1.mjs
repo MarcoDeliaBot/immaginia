@@ -1,7 +1,7 @@
 // Tranche 1 profilo social (Marco): handle+check, bio, nascita, gender,
 // email pubblica, paese, sito, link. Salvataggio PATCH col payload completo.
 import { chromium } from "playwright";
-import { BASE_URL } from "./e2e-base.mjs";
+import { BASE_URL, scattoDiagnostico } from "./e2e-base.mjs";
 
 const ok = [];
 const ko = [];
@@ -111,7 +111,7 @@ await page.waitForTimeout(400);
 const pageTxt = await page.textContent("main");
 check(/almeno 14/i.test(pageTxt), "avviso 'almeno 14 anni' quando la data è recente");
 
-await page.screenshot({ path: "e2e/out-tranche1-final.png", fullPage: true });
+await scattoDiagnostico(page, { path: "e2e/out-tranche1-final.png", fullPage: true });
 
 console.log(`\n═══ RISULTATO: ${ok.length} ok, ${ko.length} falliti ═══`);
 if (ko.length) { console.log("FALLITI:", ko.join(" | ")); process.exitCode = 1; }

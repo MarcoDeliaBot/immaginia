@@ -8,7 +8,7 @@
 // È la lezione del timbro clone (27/7, tre consegne): typecheck pulito e
 // unitarie verdi non dicono se un pulsante è collegato a qualcosa.
 import { chromium } from "playwright";
-import { BASE_URL, launchOptions } from "./smoke-env.mjs";
+import { BASE_URL, launchOptions, scattoDiagnostico } from "./smoke-env.mjs";
 
 const b = await chromium.launch(launchOptions);
 const p = await b.newPage({ viewport: { width: 1400, height: 950 } });
@@ -494,7 +494,7 @@ try {
     `e finisce bianco anche nel progetto salvato (${colore.salvato})`,
   );
 
-  await p.screenshot({ path: "e2e/_forme-testo.png" });
+  await scattoDiagnostico(p, { path: "e2e/_forme-testo.png" });
   console.log("screenshot: e2e/_forme-testo.png");
 } catch (e) {
   check(false, `eccezione: ${e?.message || e}`);

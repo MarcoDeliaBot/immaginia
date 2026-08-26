@@ -30,7 +30,7 @@
 // smoke-ritorno-eliminato.mjs.
 // ─────────────────────────────────────────────────────────────────────────────
 import { chromium } from "playwright";
-import { BASE_URL, launchOptions } from "./smoke-env.mjs";
+import { BASE_URL, launchOptions, scattoDiagnostico } from "./smoke-env.mjs";
 
 const PASSO_MS = 600;
 const OGGETTO = "obj_pagina_229";
@@ -211,7 +211,7 @@ try {
     sblocca(); // il sondaggio può leggere: il riscaldamento finisce QUI
     await p.waitForTimeout(PASSO_MS * 7);
     const copie = await quanti(p);
-    await p.screenshot({ path: "e2e/out-repro-229-pagina2.png" });
+    await scattoDiagnostico(p, { path: "e2e/out-repro-229-pagina2.png" });
     check(copie === 0, `1) la pagina nuova resta vuota: nessuna copia della pagina 1 (trovate ${copie})`);
     await p.context().close();
   }
@@ -236,7 +236,7 @@ try {
     check(eliminaFalsi === 0, `2) nessun elimina di sanatura per l'oggetto della pagina 1 (trovati ${eliminaFalsi})`);
     await a.waitForTimeout(PASSO_MS * 4); // ad A basta un giro per riceverli
     const ancoraDaA = await quanti(a);
-    await a.screenshot({ path: "e2e/out-repro-229-strage.png" });
+    await scattoDiagnostico(a, { path: "e2e/out-repro-229-strage.png" });
     check(ancoraDaA === 1, `2) la sessione sulla pagina 1 conserva il suo oggetto (ne vede ${ancoraDaA})`);
     await a.context().close();
     await p.context().close();

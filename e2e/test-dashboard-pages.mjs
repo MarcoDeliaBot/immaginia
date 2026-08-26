@@ -1,5 +1,5 @@
 import path from "node:path";
-import { BASE_URL } from "./e2e-base.mjs";
+import { BASE_URL, scattoDiagnostico } from "./e2e-base.mjs";
 import { chromium } from "playwright";
 
 const failures = [];
@@ -184,7 +184,7 @@ const screenshotPath = path.join(
   process.env.TEMP || process.env.TMP || "/tmp",
   "immaginia-dashboard-pages.png",
 );
-await card.screenshot({ path: screenshotPath });
+await scattoDiagnostico(card, { path: screenshotPath });
 console.log(`  · tavola controllo visivo: ${screenshotPath}`);
 
 await browser.close();

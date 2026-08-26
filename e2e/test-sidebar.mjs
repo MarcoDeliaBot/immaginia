@@ -1,7 +1,7 @@
 // Sidebar dashboard (Marco): barra APRIBILE con scelta ricordata, niente
 // Billing, supporto in fondo, voce Impostazioni account + pagina /account.
 import { chromium } from "playwright";
-import { BASE_URL } from "./e2e-base.mjs";
+import { BASE_URL, scattoDiagnostico } from "./e2e-base.mjs";
 import { NUMERO_LINGUE } from "./lingue.mjs";
 
 const ok = [];
@@ -171,7 +171,7 @@ const ySupport = perHref("/support")?.y ?? 0;
 check(!!perHref("/support"), "voce Supporto presente");
 check(ySupport > yAccount, `supporto in fondo (account@${Math.round(yAccount)}, supporto@${Math.round(ySupport)})`);
 
-await page.screenshot({ path: "e2e/out-sidebar-final.png" });
+await scattoDiagnostico(page, { path: "e2e/out-sidebar-final.png" });
 
 console.log("— B) pagina /account —");
 // vado diretto su /account (prima compilazione dev può essere lenta)
@@ -207,7 +207,7 @@ await page.waitForFunction(() => /Impostazioni account/.test(document.querySelec
 const titleIt = await page.textContent("main h1");
 check(/Impostazioni account/.test(titleIt), `cambio lingua live (titolo → "${titleIt?.trim()}")`);
 
-await page.screenshot({ path: "e2e/out-account-final.png" });
+await scattoDiagnostico(page, { path: "e2e/out-account-final.png" });
 
 console.log(`\n═══ RISULTATO: ${ok.length} ok, ${ko.length} falliti ═══`);
 if (ko.length) { console.log("FALLITI:", ko.join(" | ")); process.exitCode = 1; }

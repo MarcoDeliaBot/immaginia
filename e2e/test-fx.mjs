@@ -8,6 +8,7 @@
 import { chromium } from "playwright";
 import { readFile } from "node:fs/promises";
 import { apriEditorReale, pretendiNessunaInattesa } from "./editor-reale.mjs";
+import { scattoDiagnostico } from "./e2e-base.mjs";
 
 const ok = [];
 const ko = [];
@@ -387,7 +388,7 @@ check(acceso(pxFx.centro), `e al centro c'e' la foto (${pxFx.centro})`);
 await page.locator('button[data-fx="glitch"]').click();
 await page.waitForTimeout(800);
 if (process.env.E2E_SCREENSHOT) {
-  await page.screenshot({ path: process.env.E2E_SCREENSHOT });
+  await scattoDiagnostico(page, { path: process.env.E2E_SCREENSHOT });
 }
 
 console.log(`\n═══ RISULTATO: ${ok.length} ok, ${ko.length} falliti ═══`);
