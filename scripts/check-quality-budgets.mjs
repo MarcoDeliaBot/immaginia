@@ -513,6 +513,11 @@ check("disabilitazioni ESLint", count(/eslint-disable/g), 46);
 // Da 3.095 a 2.686, e il tetto scende insieme al file: un budget che si alza e
 // non torna mai giù smette di significare qualcosa.
 //
+// 26/8 (voce 154, terza tranche): ottavo split — le tabelle. `addTable` viveva
+// qui, e `updateTable` avrebbe voluto entrarci: il file era a QUATTRO righe dal
+// tetto, quindi le tabelle hanno pagato il posto invece di farlo alzare. Da
+// 2.221 a 2.209, e il tetto scende con loro.
+//
 // 26/8 (revisione voce 229): settimo split — il gradiente lineare, che viveva
 // DUE volte (selezione e workspace, stessa matematica riga per riga), esce in
 // `editor-gradient.ts` col costruttore condiviso. Il lotto della 229 aveva
@@ -520,7 +525,7 @@ check("disabilitazioni ESLint", count(/eslint-disable/g), 46);
 check(
   "dimensione use-editor.ts",
   lines("src/features/editor/hooks/use-editor.ts"),
-  2_225,
+  2_213,
   " righe",
 );
 check(
@@ -685,6 +690,15 @@ const splitModules = [
     module: "src/features/editor/utils/editor-gradient.ts",
     consumer: "src/features/editor/hooks/use-editor.ts",
     marker: "gradienteLineare",
+  },
+  {
+    // Le tabelle: inserire e rimodificare entrano dalla stessa porta, e la
+    // porta sta fuori. Il pannello di modifica ha bisogno di `updateTable`;
+    // riportarlo nell'hook rimetterebbe il file al tetto il giorno dopo.
+    label: "tabelle fuori da use-editor",
+    module: "src/features/editor/utils/editor-table-tools.ts",
+    consumer: "src/features/editor/hooks/use-editor.ts",
+    marker: "createTableTools",
   },
   {
     // Bacchetta e timbro entrano da una porta sola: ogni attrezzo a pixel in

@@ -194,3 +194,56 @@ test("154: larghezze e altezze non scendono sotto il leggibile", () => {
   assert.deepEqual(validaTabella(stretta), []);
   assert.deepEqual(validaTabella(bassa), []);
 });
+
+test("154: l'import CSV conserva il tema e le larghezze, e dichiara i tagli", async () => {
+  const { sostituisciDati, MAX_RIGHE, MAX_COLONNE } = await import(
+    "../src/features/editor/tables-operazioni"
+  );
+  const { STILE_PREDEFINITO } = await import("../src/features/editor/tables-stili");
+  const partenza = larghezzaColonna(
+    { ...creaTabella(2, 2), stile: { ...STILE_PREDEFINITO, zebra: false } },
+    0,
+    200,
+  );
+
+  const esito = sostituisciDati(partenza, 'Nome;Prezzo\n"Rossi; Mario";12,50')!;
+  assert.equal(esito.righe, 2);
+  assert.equal(esito.colonne, 2);
+  assert.equal(esito.tabella.stile!.zebra, false, "il tema si perdeva a ogni import");
+  assert.equal(esito.tabella.colonne[0]!.larghezza, 200, "le larghezze si perdevano");
+  assert.equal(ancoraIn(esito.tabella, 1, 0)!.testo, "Rossi; Mario", "le virgolette proteggono il separatore");
+  assert.equal(ancoraIn(esito.tabella, 0, 1)!.intestazione, true);
+  grigliaSana(esito.tabella, "sostituisciDati");
+
+  // Un file più grande dei tetti si taglia, ma il taglio si DICHIARA.
+  const grosso = Array.from({ length: MAX_RIGHE + 5 }, (_, i) =>
+    Array.from({ length: MAX_COLONNE + 3 }, (_, j) => `${i}-${j}`).join("\t"),
+  ).join("\n");
+  const tagliato = sostituisciDati(partenza, grosso)!;
+  assert.equal(tagliato.righe, MAX_RIGHE);
+  assert.equal(tagliato.colonne, MAX_COLONNE);
+  assert.equal(tagliato.righeTagliate, 5);
+  assert.equal(tagliato.colonneTagliate, 3);
+  grigliaSana(tagliato.tabella, "import tagliato");
+
+  assert.equal(sostituisciDati(partenza, "   "), null, "un file vuoto non svuota la tabella");
+});
+
+test("154: i tetti guardano i pixel, non solo il conto", async () => {
+  const { MAX_RIGHE, MAX_COLONNE } = await import("../src/features/editor/tables-operazioni");
+  let alta = creaTabella(2, 2);
+  for (let i = 0; i < alta.righe.length; i++) alta = altezzaRiga(alta, i, 530);
+  assert.equal(aggiungiRiga(alta, 0), alta, "1.060 + 28 sfonderebbe l'altezza massima di 1.080");
+
+  let larga = creaTabella(2, 2);
+  for (let i = 0; i < larga.colonne.length; i++) larga = larghezzaColonna(larga, i, 900);
+  assert.equal(aggiungiColonna(larga, 0), larga, "1800 + 900 sfonderebbe la larghezza massima");
+
+  // E il conto resta un tetto suo: si arriva al massimo e ci si ferma.
+  let tante = creaTabella(1, 1);
+  for (let i = 0; i < MAX_RIGHE + 5; i++) tante = aggiungiRiga(tante, tante.righe.length - 1);
+  assert.equal(tante.righe.length, MAX_RIGHE);
+  for (let i = 0; i < MAX_COLONNE + 5; i++) tante = aggiungiColonna(tante, tante.colonne.length - 1);
+  assert.equal(tante.colonne.length, MAX_COLONNE);
+  assert.deepEqual(validaTabella(tante), [], "la tabella al tetto deve restare valida");
+});

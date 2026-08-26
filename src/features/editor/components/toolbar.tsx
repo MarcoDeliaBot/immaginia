@@ -12,6 +12,7 @@ import {
   ArrowUp,
   ArrowDown,
   BarChart3,
+  Table2,
   ChevronDown,
   AlignLeft,
   AlignCenter,
@@ -32,6 +33,7 @@ import {
 
 import { isTextType } from "@/features/editor/utils";
 import { eUnGrafico } from "@/features/editor/utils/chart-object";
+import { eUnaTabella } from "@/features/editor/utils/table-object";
 import { FontSizeInput } from "@/features/editor/components/font-size-input";
 import { 
   ActiveTool, 
@@ -100,6 +102,10 @@ export const Toolbar = ({
   // «seleziona un grafico» mentre la barra ne mostra uno — cioè un pulsante che
   // si contraddice da solo.
   const isChart = editor?.selectedObjects.length === 1 && eUnGrafico(selectedObject);
+  // Le tabelle (voce 154), con lo stesso patto del grafico: SOLO con un oggetto
+  // selezionato, e la domanda «è una tabella?» si fa in `table-object.ts`, così
+  // il pulsante e il pannello non possono trovarsi in disaccordo.
+  const isTable = editor?.selectedObjects.length === 1 && eUnaTabella(selectedObject);
 
   // Scoperta progressiva delle tre magie contestuali: una sola per sessione,
   // nell'ordine più utile. Il primo coach mantiene la chiave storica usata dai
@@ -255,6 +261,26 @@ export const Toolbar = ({
           >
             <BarChart3 className="size-4" />
             {t("chart.edit.title")}
+          </Button>
+        </div>
+      )}
+      {/* ── MODIFICA TABELLA (voce 154) ──────────────────────────────────────
+          Stessa regola del grafico: è l'azione principale su quell'oggetto, e
+          una tabella che si può solo cancellare e rifare non è una tabella, è
+          il disegno di una tabella. */}
+      {isTable && (
+        <div className="flex items-center h-full justify-center">
+          <Button
+            onClick={() => onChangeActiveTool("table")}
+            variant="ghost"
+            data-testid="toolbar-table"
+            className={cn(
+              "gap-x-2 px-3 text-[14px] font-medium",
+              activeTool === "table" && "bg-muted",
+            )}
+          >
+            <Table2 className="size-4" />
+            {t("table.edit.title")}
           </Button>
         </div>
       )}

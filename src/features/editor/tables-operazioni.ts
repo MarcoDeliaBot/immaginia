@@ -26,9 +26,14 @@
 // ─────────────────────────────────────────────────────────────────────────────
 
 import {
+  altezzaTabella,
   ancoreTabella,
   daAncore,
+  larghezzaTabella,
   nuovoId,
+  tabellaDaCSV,
+  MAX_ALTEZZA_TOTALE,
+  MAX_LARGHEZZA_TOTALE,
   MIN_ALTEZZA,
   MIN_LARGHEZZA,
   type AllineamentoCella,
@@ -39,9 +44,14 @@ import {
   type TabellaV1,
 } from "@/features/editor/tables-modello";
 
-/** Il tetto: oltre, una tabella non è più una tabella ma un foglio di calcolo. */
-export const MAX_COLONNE = 12;
-export const MAX_RIGHE = 40;
+// ── I tetti, e da dove escono ────────────────────────────────────────────────
+// Non sono numeri tondi scelti a occhio: `validaTabella` rifiuta una tabella
+// più larga di 1920 o più alta di 1080 pixel logici, e con le misure
+// predefinite (120 px per colonna, 28 per riga più 32 di intestazione) sono
+// questi i due conti che ci stanno dentro. Un tetto che contraddice la
+// validazione produrrebbe tabelle che si costruiscono e non si salvano.
+export const MAX_COLONNE = 12; // 12 × 120 = 1440, sotto 1920
+export const MAX_RIGHE = 30; // 32 + 29 × 28 = 844, sotto 1080
 
 const limita = (n: number, min: number, max: number) => Math.min(Math.max(n, min), max);
 
@@ -72,10 +82,16 @@ export function aggiungiRiga(t: TabellaV1, dopo: number): TabellaV1 {
   if (t.righe.length >= MAX_RIGHE) return t;
   const posto = limita(dopo, -1, t.righe.length - 1);
   const modello = t.righe[Math.max(posto, 0)]!;
+  const altezza = modello.intestazione ? 28 : modello.altezza;
+  // ⚠️ Il tetto sul NUMERO non basta: chi ha alzato le righe a 60 pixel sfonda
+  // l'altezza massima molto prima della trentesima. Senza questo controllo la
+  // riga si aggiungerebbe e la tabella diventerebbe invalida — cioè si
+  // salverebbe male molto dopo il gesto che l'ha rotta.
+  if (altezzaTabella(t) + altezza > MAX_ALTEZZA_TOTALE) return t;
   const righe: RigaTabella[] = [...t.righe];
   righe.splice(posto + 1, 0, {
     id: nuovoId(),
-    altezza: modello.intestazione ? 28 : modello.altezza,
+    altezza,
     intestazione: false,
   });
   const ancore = ancoreTabella(t).map((a) => {
@@ -116,6 +132,8 @@ export function aggiungiColonna(t: TabellaV1, dopo: number): TabellaV1 {
   if (t.colonne.length >= MAX_COLONNE) return t;
   const posto = limita(dopo, -1, t.colonne.length - 1);
   const modello = t.colonne[Math.max(posto, 0)]!;
+  // Come per le righe: il tetto vero è la larghezza, non il conto.
+  if (larghezzaTabella(t) + modello.larghezza > MAX_LARGHEZZA_TOTALE) return t;
   const colonne: ColonnaTabella[] = [...t.colonne];
   colonne.splice(posto + 1, 0, {
     id: nuovoId(),
@@ -319,3 +337,81 @@ export const applicaStile = (t: TabellaV1, stile: StileTabella): TabellaV1 => ({
   ...t,
   stile,
 });
+
+// ── I dati da fuori: CSV e TSV ──────────────────────────────────────────────
+
+/** Cosa è successo all'import: serve al pannello per DIRLO invece di tacere. */
+export interface EsitoImport {
+  readonly tabella: TabellaV1;
+  readonly righe: number;
+  readonly colonne: number;
+  /** Quante righe e colonne il file aveva IN PIU' rispetto ai tetti. */
+  readonly righeTagliate: number;
+  readonly colonneTagliate: number;
+}
+
+/**
+ * Rimpiazza i dati della tabella con quelli di un CSV/TSV, CONSERVANDO ciò che
+ * non è un dato: tema, larghezze delle colonne, altezze delle righe e la
+ * scelta sulle intestazioni.
+ *
+ * ⚠️ Se il file è più grande dei tetti si TAGLIA, ma il taglio si dichiara:
+ * un import che silenziosamente butta via metà file è indistinguibile da un
+ * import riuscito, e chi lo usa se ne accorge il giorno della presentazione.
+ *
+ * Torna `null` se non c'è niente da leggere: il pannello mostra l'errore
+ * invece di sostituire una tabella buona con una vuota.
+ */
+export function sostituisciDati(
+  t: TabellaV1,
+  testo: string,
+  separatore?: string,
+): EsitoImport | null {
+  if (testo.trim().length === 0) return null;
+  const letta = tabellaDaCSV(testo, separatore);
+  if (letta.righe.length === 0 || letta.colonne.length === 0) return null;
+
+  const righeTagliate = Math.max(0, letta.righe.length - MAX_RIGHE);
+  const colonneTagliate = Math.max(0, letta.colonne.length - MAX_COLONNE);
+  const nRighe = Math.min(letta.righe.length, MAX_RIGHE);
+  const nColonne = Math.min(letta.colonne.length, MAX_COLONNE);
+
+  const intestazionePrimaRiga = t.righe[0]?.intestazione ?? true;
+  const colonne: ColonnaTabella[] = Array.from({ length: nColonne }, (_, i) => ({
+    id: t.colonne[i]?.id ?? nuovoId(),
+    larghezza: t.colonne[i]?.larghezza ?? 120,
+    intestazione: t.colonne[i]?.intestazione ?? false,
+  }));
+  const righe: RigaTabella[] = Array.from({ length: nRighe }, (_, i) => ({
+    id: t.righe[i]?.id ?? nuovoId(),
+    altezza: t.righe[i]?.altezza ?? (i === 0 && intestazionePrimaRiga ? 32 : 28),
+    intestazione: i === 0 && intestazionePrimaRiga,
+  }));
+
+  // Nessuna unione sopravvive a un import: le celle nuove sono altre celle, e
+  // tenere un colspan che parlava dei dati di prima vorrebbe dire coprire un
+  // dato appena arrivato.
+  const ancore: AncoraCella[] = [];
+  for (let r = 0; r < nRighe; r++) {
+    for (let c = 0; c < nColonne; c++) {
+      ancore.push({
+        id: nuovoId(),
+        testo: letta.celle[r]?.[c]?.testo ?? "",
+        colspan: 1,
+        rowspan: 1,
+        intestazione: righe[r]!.intestazione || colonne[c]!.intestazione,
+        allineamento: t.celle[r]?.[c]?.allineamento,
+        riga: r,
+        colonna: c,
+      });
+    }
+  }
+
+  return {
+    tabella: daAncore(t, colonne, righe, ancore),
+    righe: nRighe,
+    colonne: nColonne,
+    righeTagliate,
+    colonneTagliate,
+  };
+}
