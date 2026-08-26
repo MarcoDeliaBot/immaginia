@@ -810,6 +810,7 @@ blocco»), con la **release 103**.
 | **108** | 🔴 **226** — non si possono nascondere i pannelli dell'editor: barra pagine, note e cronologia, scorciatoie da tastiera *(chiesto da Marco il 25/8)* | Tre richieste arrivate insieme, e sono la stessa: **ridare schermo a chi lavora**. Marco chiede di poter nascondere la **barra delle pagine**, le **note e cronologia**, e le **scorciatoie da tastiera**. Non tre interruttori messi dove capita: **un modo solo**, uguale per tutti i pannelli, che **si ricorda la scelta** al rientro e non costringe a rifarla ogni volta. Se un pannello e' nascosto deve restare evidente come riaprirlo: nascondere non e' perdere. Da guardare anche il rovescio della medaglia: tre richieste di questo tipo in fila dicono che oggi l'editor occupa troppo, e forse qualche pannello andrebbe chiuso di suo la prima volta, su schermo stretto. |
 | ✅ | ~~**227** — i modelli nuovi finivano in un file che non legge nessuno~~ | **CHIUSA il 26/8** (`a29de7e1`, e `30196b63` per gli hero). Il 25/8 i tre modelli per la ristorazione erano stati scritti in `src/data/templates-seed.json`, che NESSUNO legge: l'unica citazione nel repo e' un commento della pagina immaginia-vs-canva. Marco ha aperto /modelli e non li ha trovati — la domanda l'ha fatta lui. Registrati nel catalogo vero, `BUILTIN_TEMPLATES` in `builtin-templates.ts` (da 17 a 20 voci), che /modelli legge con `getAllTemplates()` e il pannello dell'editor con `loadBuiltinTemplates()`; il commit sbagliato annullato; la foto NEL repo sotto `public/templates/foto/` (la lezione di davronov-car-sale); il cerchio della margherita e' un clipPath vero, non una proprieta' inventata; miniature ritagliate dal render VERO nell'editor (`scripts/renders-ristorazione.mjs`). Prova nuova `tests/modelli-ristorazione.test.ts`: per TUTTO il catalogo, ogni file citato (miniatura e foto dentro il fabric JSON) esiste davvero sotto `public/`. Con `30196b63` e' caduta la stessa classe d'errore in `renders-hero.mjs`: i tre hero erano ritagliati storti dal giorno in cui sono nati (voce 15) — `clip.left`/`clip.top` sono coordinate della scena, non pixel dello schermo — e stavano cosi' sul sito pubblico. |
 | **109** | 🔴 **228** — su /modelli le miniature dei modelli del database si rompono *(visto da Marco il 26/8 in produzione)* | Decine di schede col rettangolo rotto del browser al posto della grafica. I built-in ora sono coperti dalla prova della 227; restano i DINAMICI: `getAllTemplates()` prende dalla tabella `projects` le righe con `isTemplate = true` e `thumbnailUrl` non nullo, e punta su `/api/img/template/<id>`. MISURATO sul vivo (25/8, 00:55): **53 immagini in pagina, 28 rotte** — piu' della meta' — e tutte e 28 in **422 `invalid-thumbnail`** da `/api/img/template/<id>`. E' la rotta: accetta solo png/jpeg/webp/gif in base64, e quelle miniature quasi certamente sono SVG URL-encoded (la forma del vecchio seed). Due cure APERTE, la scelta e' di Marco: servire SVG dalla rotta (sanificato: superficie d'attacco) o rigenerare le miniature in raster. Chiusura: nessuna scheda rotta su /modelli, contando in pagina le `document.images` con `naturalWidth === 0`. |
+| ✅ | ~~**229** — un'immagine cancellata e salvata ricompariva da sola alla riapertura~~ | **CHIUSA il 26/8** (`17dba3eb`). Il racconto di Marco (26/8 mattina, progetto `0f26ce72` in produzione) riprodotto per intero in e2e PRIMA della cura, e la prova era rossa: si cancella l'immagine, si salva (il PATCH del json riesce), ma la POST della coda delle operazioni si perde per strada — e' esattamente cio' che l'avviso «Non sappiamo se il salvataggio e' arrivato» aveva segnalato — quindi l'`elimina` non entra MAI nella storia; alla riapertura il json e' giusto per qualche secondo, poi il sondaggio (voce 134), che rilegge la storia da cursore 0, trova l'oggetto «vivo» (`crea` senza `elimina`), non lo vede sulla tela e lo rimaterializza. A ogni apertura, per sempre. **Ed e' simmetrico, provato con una prova rossa:** un cambio di campo con l'operazione persa veniva riportato indietro al valore vecchio della storia. La cura NON e' un rattoppo sulla coda: e' la **riconciliazione delle due memorie all'apertura**. La busta salvata dichiara fin dove la storia era gia' dentro il disegno (`collabCursore` in `pages.ts`, scritto solo a tela CONSOLIDATA — mai in eccesso, al piu' in difetto, che e' innocuo); al riscaldamento il sondaggio applica solo cio' che e' arrivato DOPO quel cursore; e un oggetto vivo per la sola storia vecchia ma assente dal json e' un fantasma: chi riapre emette lui l'`elimina` mancante (`fantasmiDaSanare` nel nucleo), cosi' convergono anche le sessioni aperte altrove. Le buste vecchie (senza cursore) si comportano come prima: il progetto di Marco guarisce alla prima cancellazione rifatta con la rete sana, e da li' il json porta il cursore. Prove: `e2e/smoke-ritorno-eliminato.mjs` (le tre sessioni del racconto, POST persa davvero) e `tests/riapertura-riconcilia.test.ts` (niente ritorno + sanatura, il simmetrico dei campi, le operazioni dopo il cursore si applicano ancora, una nascita nuova non si sana). ⚠️ L'avviso «Non sappiamo se il salvataggio e' arrivato» NON e' stato toccato: e' voluto, e ha detto la verita'. |
 | ✅ | ~~**203** — il contrasto notturno a 1,08 non era stato trovato~~ | **CHIUSA il 23/8: il 1,08 È STATO TROVATO**, ed era esattamente quello che la voce chiedeva. È `#FFFFFF` su `#F5F6FA` su `/dev/dashboard-preview`, su due elementi, **di giorno e di notte allo stesso modo** — e quel «allo stesso modo» è la firma della causa: non è un difetto del tema notturno, è un fondo che **non viene dipinto affatto**. `bg-palcoscenico/NN` è una classe che **non esiste**: `--palcoscenico` è dichiarato come esadecimale pieno e Tailwind 3.4 non sa dove mettere l'alfa, quindi non emette nessuna regola — verificato contando le varianti generate nei diciotto fogli di stile della build, dove l'unica stringa presente è `bg-palcoscenico` senza barra. Tre prove indipendenti: la sonda del 22/8, una misura diretta col controllo positivo verde nella stessa corsa (bianco su nero 21,00, `#767676` su bianco 4,54) e l'aritmetica della luminanza. **DOVE SI È GUARDATO** — è la domanda della voce, e la risposta è durevole perché sta nel codice, non in un rapporto: `e2e/test-contrasto-interno.mjs` (1.264 righe, `npm run test:e2e:contrasto-interno`, gruppo `editor`), entrata con `a9a13edc` e resa capace di scrivere man mano da `4cc19630`, visita l'editor vero, la demo senza account, `/video`, `/converti-video-audio`, due articoli del blog, il cruscotto autenticato e ventuno rotte-arnese `/dev/*`. Fusa con `d17e1f7d`. ⚠️ **Il peggiore trovato non è l'1,08 ma 1,02**, su `/video` di notte — una pagina che vedono gli utenti — ed è stato riparato a parte: voce 206. ⚠️ **La cura dei 28 usi di `bg-palcoscenico/NN` in 12 file NON è in questa voce**: questa voce era una misura e chiudeva dicendo dove si è guardato; la riparazione è già affidata altrove. |
 | ✅ | ~~**204** — nessuno misurava la trama sulla tela vera~~ | **CHIUSA il 22/8 sera, e nessuno l'aveva segnata:** commit `f8ddf09f`, fuso con `5d0b6716`. **La prova:** `e2e/smoke-tela-effetti-pixel.ts` (27.459 byte) esiste e si lancia con `npm run test:e2e:tela-pixel`. La lettera disegnata da Fabric con la trama addosso — l'oggetto che finisce nel documento e nel file che l'utente esporta, cioè il posto dove un difetto esce di casa — adesso è misurata in pixel: **23 voci, zero riquadri vuoti**. Restava fuori da ogni misura fino a quella sera. |
 | ✅ | ~~**205** — nove voci di debito già corrette da togliere~~ | **CHIUSA il 23/8**, commit `9a12178f` fuso con `66b9f4ed`. **La prova:** `e2e/test-contrasto-marketing.mjs:179-191` — dove c'erano le nove righe ora c'è il commento «Tolte il 23/8, dopo averle verificate una per una nel browser», e il `DEBITO_NOTO` passa da 31 voci a **22**, con **zero** righe «toglila» a fine corsa. ⚠️ **Non sono state cancellate sulla fiducia:** la riga «toglila» dice solo che la firma non si è vista, quindi ognuna è stata rimisurata nel browser con una sonda che **estrae il calcolo del contrasto dal sorgente vero** invece di riscriverlo — una copia a mano avrebbe parlato di una misura diversa da quella del cancello. Le otto righe a 4,49 leggono adesso 5,51. ⚠️ Le sonde con un `DEBITO_NOTO` erano **due, non una**: `e2e/test-accessibility.mjs` era già a zero, verificata **girando** e non leggendo il sorgente. |
@@ -1106,6 +1107,49 @@ release 75**, il 31/7. La sua sezione è più sotto.)*
 </details>
 
 ---
+
+## ✅ 26 AGOSTO — voce 229 chiusa: la foto cancellata non torna più da sola
+
+<!-- changelog: si · 2026-08-26 -->
+
+Aperta e chiusa nello stesso giro (`17dba3eb`). Il racconto di Marco, 26/8
+mattina, sul progetto `0f26ce72` in produzione: cancellata un'immagine,
+salvato, verificato che fosse salvata; riaperto il progetto, all'inizio è
+giusto, poi dopo pochi secondi l'immagine ricompare da sola. Nella stessa
+sessione era comparso l'avviso «Non sappiamo se il salvataggio è arrivato».
+
+Il progetto ha DUE memorie indipendenti: il `project.json` (la fotografia che
+l'editor carica) e la storia delle operazioni della collaborazione (voce 134),
+che il sondaggio rilegge da cursore 0 a ogni apertura. La pista di Marco era
+giusta, e la riproduzione e2e l'ha confermata ROSSA prima della cura: la
+cancellazione era finita nel json (PATCH riuscito), ma la POST della coda
+delle operazioni si era persa per strada — è esattamente ciò che quell'avviso
+segnala — quindi l'`elimina` non è mai entrato nella storia. Per la storia
+l'oggetto era «vivo» (`crea` senza `elimina`): al primo giro dopo il
+riscaldamento il sondaggio non lo trovava sulla tela e lo rimaterializzava.
+A ogni apertura, per sempre.
+
+**E il difetto era simmetrico, provato con una seconda prova rossa:** un
+cambio di campo con l'operazione persa (il json dice rosso, la storia dice
+blu) veniva riportato indietro al valore vecchio. Stessa famiglia: quando le
+due memorie divergono, all'apertura vinceva la memoria VECCHIA.
+
+La cura è la riconciliazione, non un rattoppo sulla coda: la busta salvata
+dichiara fin dove la storia era già riflessa nel disegno (`collabCursore`,
+scritto solo a tela CONSOLIDATA — un cursore in difetto è innocuo, uno in
+eccesso farebbe sanare un oggetto vero, per questo si annuncia solo quando
+nessuna materializzazione è in volo); al riscaldamento si applica solo ciò
+che è arrivato DOPO quel cursore; e un oggetto vivo per la sola storia
+vecchia ma assente dal json è un fantasma: chi riapre emette lui l'`elimina`
+mancante (la sanatura), così convergono anche le sessioni aperte altrove.
+Una coda persistente avrebbe curato solo il sintomo di oggi, solo su quel
+browser, e non avrebbe guarito le storie già malate.
+
+Le buste salvate prima di questa voce non hanno il cursore e si comportano
+come prima; il progetto di Marco guarisce alla prima cancellazione rifatta
+con la rete sana, e dal primo salvataggio nuovo il json porta il cursore.
+⚠️ L'avviso «Non sappiamo se il salvataggio è arrivato» non è stato toccato:
+è voluto, e in questa storia ha detto la verità.
 
 ## ✅ 26 AGOSTO — voce 227 chiusa: i tre modelli della ristorazione dove il sito li legge
 

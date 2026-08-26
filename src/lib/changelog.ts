@@ -51,6 +51,16 @@ export const KIND_LABELS: Record<ChangeKind, string> = {
 export const RELEASES: Release[] = [
   {
     date: "2026-08-26",
+    title: "Un'immagine cancellata non torna più da sola",
+    changes: [
+      {
+        kind: "corretto",
+        text: "Cancellare un'immagine e salvare adesso è definitivo anche se la rete perde un colpo: alla riapertura del progetto l'immagine non ricompare più, e la sessione che riapre ripara da sola la storia della collaborazione, così anche chi lavora con te vede il progetto giusto.",
+      },
+    ],
+  },
+  {
+    date: "2026-08-26",
     title: "Tre modelli nuovi per la ristorazione, e le miniature dicono il vero",
     changes: [
       {

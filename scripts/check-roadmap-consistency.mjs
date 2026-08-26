@@ -5339,6 +5339,10 @@ for (const voce of CODA_CANONICA) {
 // quella coda sta promettendo il passato. La frase e' scelta corta e propria
 // della voce — non una parola comune che apparirebbe per caso.
 const CHIUSE = [
+  // ── 26/8: la 229, aperta e chiusa nello stesso giro — la foto cancellata
+  // che tornava da sola: elimina perso per strada, storia riletta da cursore
+  // 0 che rimaterializzava. Cura: riconciliazione (collabCursore) + sanatura.
+  { nome: "la foto cancellata che tornava (26/8)", frase: "ricompariva da sola alla riapertura" },
   // ── 26/8: la 227, aperta e chiusa nello stesso giro — i tre modelli
   // ristorazione erano scritti in templates-seed.json, che nessuno legge.
   { nome: "i modelli ristorazione nel catalogo vero (26/8)", frase: "finivano in un file che non legge nessuno" },
