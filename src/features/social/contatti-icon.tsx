@@ -12,11 +12,12 @@
 // è entrato (l'API risponde zero).
 // ─────────────────────────────────────────────────────────────────────────────
 
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { Inbox } from "lucide-react";
 
 import { useI18n } from "@/lib/i18n";
+import { useSondaggioVisibile } from "@/hooks/use-sondaggio-visibile";
 
 /**
  * Quante richieste sono da guardare. Zero per chi non è entrato.
@@ -41,19 +42,19 @@ export const ContattiIcon = () => {
   const { t } = useI18n();
   const [daLeggere, setDaLeggere] = useState(0);
 
+  // Sondaggio leggero ogni 60s solo a scheda visibile (voce 234).
+  const vivo = useRef(true);
   useEffect(() => {
-    let vivo = true;
-    const giro = async () => {
-      const n = await contaDaLeggere();
-      if (vivo) setDaLeggere(n);
-    };
-    giro();
-    const iv = setInterval(giro, 60000);
+    vivo.current = true;
     return () => {
-      vivo = false;
-      clearInterval(iv);
+      vivo.current = false;
     };
   }, []);
+  const giro = useCallback(async () => {
+    const n = await contaDaLeggere();
+    if (vivo.current) setDaLeggere(n);
+  }, []);
+  useSondaggioVisibile(giro, 60000);
 
   return (
     <Link
