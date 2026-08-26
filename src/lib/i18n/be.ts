@@ -6,7 +6,7 @@ import type { TranslationKey } from "./chiavi";
 export const be: Record<TranslationKey, string> = {
   // ── Бакавая панэль рэдактара ──
   "rail.templates": "Шаблоны",
-  "rail.images": "Выявы",
+  "rail.images": "Медыя",
   "rail.text": "Тэкст",
   "rail.shapes": "Элементы",
   "rail.decor": "Дэкор",
@@ -294,7 +294,16 @@ export const be: Record<TranslationKey, string> = {
   "frames.number": "Лічба",
 
   // ── Бакавая панэль «Выявы» ──
-  "images.title": "Выявы",
+  "images.title": "Медыя",
+  "media.tab.photo": "Фота",
+  "media.tab.video": "Відэа",
+  "media.tab.icons": "Іконкі",
+  "media.tab.shapes": "Фігуры",
+  "media.videos.by": "Відэа ад Pexels",
+  "media.videos.none": "Відэа не знойдзены",
+  "media.videos.error": "Відэа зараз недаступны",
+  "media.videos.adding": "Дадаю відэа…",
+  "media.videos.added": "Відэа дададзена",
   "images.desc": "Шукай бясплатныя фота ці загрузі свае",
   "images.search.placeholder": "Шукай фота (мора, ежа, фоны…)",
   "images.search.clear": "Ачысціць пошук",

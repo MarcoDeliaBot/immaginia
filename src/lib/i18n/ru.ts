@@ -3,7 +3,7 @@ import type { TranslationKey } from "./chiavi";
 export const ru: Record<TranslationKey, string> = {
   // ── Боковая панель редактора ──
   "rail.templates": "Шаблоны",
-  "rail.images": "Изображения",
+  "rail.images": "Медиа",
   "rail.text": "Текст",
   "rail.shapes": "Элементы",
   "rail.decor": "Декор",
@@ -291,7 +291,16 @@ export const ru: Record<TranslationKey, string> = {
   "frames.number": "Цифра",
 
   // ── Боковая панель «Изображения» ──
-  "images.title": "Изображения",
+  "images.title": "Медиа",
+  "media.tab.photo": "Фото",
+  "media.tab.video": "Видео",
+  "media.tab.icons": "Иконки",
+  "media.tab.shapes": "Фигуры",
+  "media.videos.by": "Видео от Pexels",
+  "media.videos.none": "Видео не найдены",
+  "media.videos.error": "Видео сейчас недоступны",
+  "media.videos.adding": "Добавляю видео…",
+  "media.videos.added": "Видео добавлено",
   "images.desc": "Ищи бесплатные фото или загрузи свои",
   "images.search.placeholder": "Поиск фото (море, еда, фоны…)",
   "images.search.clear": "Очистить поиск",

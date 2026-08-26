@@ -48,6 +48,7 @@ export const verifyImageSig = (url: string, sig: string) => {
 // pubbliche delle foto libere. Un redirect fuori da questa lista viene respinto.
 export const PROXY_ALLOWED_HOSTS = new Set([
   "images.pexels.com",
+  "videos.pexels.com",
   "pixabay.com",
   "cdn.pixabay.com",
   "images.unsplash.com",
@@ -136,6 +137,101 @@ export const pexelsSearch = async (
     `search?query=${encodeURIComponent(q)}&per_page=${perPage}&page=${page}`,
   );
   return { images: photos.map(normPexels), hasMore: photos.length >= perPage };
+};
+
+// ── PEXELS VIDEO (voce 237, 26/8 — da Polotno: «Videos by Pexels») ─────────
+// La STESSA chiave delle foto (PEXELS_API_KEY copre anche /videos/). La forma
+// e' pensata per la griglia: un'anteprima immagine, la durata da mostrare sul
+// badge, e UN SOLO file mp4 — il migliore sotto i 1920 px di larghezza, cosi'
+// chi sceglie "HD" non scarica il 4K per un riquadro sulla tela.
+export type StockVideo = {
+  id: string;
+  duration: number;
+  image: string;
+  user: { name: string };
+  url: string;
+  file: string;
+  width: number;
+  height: number;
+};
+
+type PexelsVideoFile = {
+  link: string;
+  width: number;
+  height: number;
+  quality: string;
+  file_type: string;
+};
+
+type PexelsVideo = {
+  id: number;
+  duration: number;
+  image: string;
+  user: { name: string };
+  url: string;
+  video_files: PexelsVideoFile[];
+};
+
+const miglioreFileVideo = (files: PexelsVideoFile[]): PexelsVideoFile | null => {
+  const mp4 = files.filter(
+    (f) => f.file_type === "video/mp4" && f.width > 0 && f.width <= 1920,
+  );
+  if (!mp4.length) return null;
+  return mp4.reduce((migliore, f) => (f.width > migliore.width ? f : migliore));
+};
+
+const normPexelsVideo = (v: PexelsVideo): StockVideo | null => {
+  const file = miglioreFileVideo(v.video_files ?? []);
+  if (!file) return null;
+  return {
+    id: `pexels-v-${v.id}`,
+    duration: v.duration,
+    image: v.image,
+    user: { name: v.user?.name ?? "Pexels" },
+    url: v.url,
+    file: proxied(file.link),
+    width: file.width,
+    height: file.height,
+  };
+};
+
+export const pexelsVideoSearch = async (
+  query: string,
+  perPage = 24,
+): Promise<StockVideo[]> => {
+  const key = process.env.PEXELS_API_KEY?.trim();
+  if (!key) return [];
+  try {
+    const res = await fetch(
+      `https://api.pexels.com/videos/search?per_page=${perPage}&query=${encodeURIComponent(query)}`,
+      { headers: { Authorization: key }, signal: withTimeout(8000) },
+    );
+    if (!res.ok) return [];
+    const json = (await res.json()) as { videos?: PexelsVideo[] };
+    return (json.videos ?? [])
+      .map(normPexelsVideo)
+      .filter((v): v is StockVideo => v !== null);
+  } catch {
+    return [];
+  }
+};
+
+export const pexelsVideoCurated = async (perPage = 24): Promise<StockVideo[]> => {
+  const key = process.env.PEXELS_API_KEY?.trim();
+  if (!key) return [];
+  try {
+    const res = await fetch(
+      `https://api.pexels.com/videos/popular?per_page=${perPage}`,
+      { headers: { Authorization: key }, signal: withTimeout(8000) },
+    );
+    if (!res.ok) return [];
+    const json = (await res.json()) as { videos?: PexelsVideo[] };
+    return (json.videos ?? [])
+      .map(normPexelsVideo)
+      .filter((v): v is StockVideo => v !== null);
+  } catch {
+    return [];
+  }
 };
 
 // ── PIXABAY ───────────────────────────────────────────────────────────────

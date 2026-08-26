@@ -6,7 +6,7 @@ import type { TranslationKey } from "./chiavi";
 export const eu: Record<TranslationKey, string> = {
   // ── Editorearen alboko barra ──
   "rail.templates": "Txantiloiak",
-  "rail.images": "Irudiak",
+  "rail.images": "Multimedia",
   "rail.text": "Testua",
   "rail.shapes": "Elementuak",
   "rail.decor": "Apaingarriak",
@@ -294,7 +294,16 @@ export const eu: Record<TranslationKey, string> = {
   "frames.number": "Zenbakia",
 
   // ── Irudiak alboko barra ──
-  "images.title": "Irudiak",
+  "images.title": "Multimedia",
+  "media.tab.photo": "Argazkiak",
+  "media.tab.video": "Bideoak",
+  "media.tab.icons": "Ikonoak",
+  "media.tab.shapes": "Formak",
+  "media.videos.by": "Pexelsen bideoak",
+  "media.videos.none": "Ez da bideorik aurkitu",
+  "media.videos.error": "Bideoak ez daude erabilgarri orain",
+  "media.videos.adding": "Bideoa gehitzen…",
+  "media.videos.added": "Bideoa gehituta",
   "images.desc": "Bilatu doako argazkiak edo igo zureak",
   "images.search.placeholder": "Bilatu argazkiak (itsasoa, janaria, atzeko planoak…)",
   "images.search.clear": "Garbitu bilaketa",

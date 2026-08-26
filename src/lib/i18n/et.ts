@@ -6,7 +6,7 @@ import type { TranslationKey } from "./chiavi";
 export const et: Record<TranslationKey, string> = {
   // ── Editor rail (sidebar) ──
   "rail.templates": "Mallid",
-  "rail.images": "Pildid",
+  "rail.images": "Meedia",
   "rail.text": "Tekst",
   "rail.shapes": "Elemendid",
   "rail.decor": "Dekoor",
@@ -294,7 +294,16 @@ export const et: Record<TranslationKey, string> = {
   "frames.number": "Number",
 
   // ── Images sidebar ──
-  "images.title": "Pildid",
+  "images.title": "Meedia",
+  "media.tab.photo": "Fotod",
+  "media.tab.video": "Videod",
+  "media.tab.icons": "Ikoonid",
+  "media.tab.shapes": "Kujundid",
+  "media.videos.by": "Videod: Pexels",
+  "media.videos.none": "Ei leitud videoid",
+  "media.videos.error": "Videod pole praegu saadaval",
+  "media.videos.adding": "Lisan videot…",
+  "media.videos.added": "Video lisatud",
   "images.desc": "Otsi tasuta fotosid või laadi üles enda omad",
   "images.search.placeholder": "Otsi fotosid (meri, toit, taustad…)",
   "images.search.clear": "Tühjenda otsing",

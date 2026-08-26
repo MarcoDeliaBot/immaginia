@@ -6,7 +6,7 @@ import type { TranslationKey } from "./chiavi";
 export const bg: Record<TranslationKey, string> = {
   // ── Странична лента на редактора ──
   "rail.templates": "Шаблони",
-  "rail.images": "Изображения",
+  "rail.images": "Медия",
   "rail.text": "Текст",
   "rail.shapes": "Елементи",
   "rail.decor": "Декорация",
@@ -294,7 +294,16 @@ export const bg: Record<TranslationKey, string> = {
   "frames.number": "Цифра",
 
   // ── Странична лента Изображения ──
-  "images.title": "Изображения",
+  "images.title": "Медия",
+  "media.tab.photo": "Снимки",
+  "media.tab.video": "Видеа",
+  "media.tab.icons": "Икони",
+  "media.tab.shapes": "Форми",
+  "media.videos.by": "Видеа от Pexels",
+  "media.videos.none": "Няма намерени видеа",
+  "media.videos.error": "Видеата не са налични сега",
+  "media.videos.adding": "Добавям видеото…",
+  "media.videos.added": "Видеото е добавено",
   "images.desc": "Търси безплатни снимки или качи свои",
   "images.search.placeholder": "Търсене на снимки (море, храна, фонове…)",
   "images.search.clear": "Изчисти търсенето",

@@ -3,7 +3,7 @@ import type { TranslationKey } from "./chiavi";
 export const sq: Record<TranslationKey, string> = {
   // ── Shiriti anësor i redaktuesit ──
   "rail.templates": "Shabllone",
-  "rail.images": "Imazhe",
+  "rail.images": "Media",
   "rail.text": "Tekst",
   "rail.shapes": "Elemente",
   "rail.decor": "Dekor",
@@ -291,7 +291,16 @@ export const sq: Record<TranslationKey, string> = {
   "frames.number": "Numër",
 
   // ── Shiriti anësor Imazhe ──
-  "images.title": "Imazhe",
+  "images.title": "Media",
+  "media.tab.photo": "Fotografitë",
+  "media.tab.video": "Videot",
+  "media.tab.icons": "Ikonat",
+  "media.tab.shapes": "Format",
+  "media.videos.by": "Videot nga Pexels",
+  "media.videos.none": "Nuk u gjetën video",
+  "media.videos.error": "Videot nuk janë të disponueshme tani",
+  "media.videos.adding": "Po shtoj videon…",
+  "media.videos.added": "Videoja u shtua",
   "images.desc": "Kërko foto falas ose ngarko të tuat",
   "images.search.placeholder": "Kërko foto (det, ushqim, sfonde…)",
   "images.search.clear": "Pastro kërkimin",

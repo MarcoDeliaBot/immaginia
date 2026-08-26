@@ -6,7 +6,7 @@ import type { TranslationKey } from "./chiavi";
 export const el: Record<TranslationKey, string> = {
   // ── Πλαϊνή μπάρα επεξεργαστή ──
   "rail.templates": "Πρότυπα",
-  "rail.images": "Εικόνες",
+  "rail.images": "Μέσα",
   "rail.text": "Κείμενο",
   "rail.shapes": "Στοιχεία",
   "rail.decor": "Διακόσμηση",
@@ -294,7 +294,16 @@ export const el: Record<TranslationKey, string> = {
   "frames.number": "Αριθμός",
 
   // ── Πλαϊνή μπάρα εικόνων ──
-  "images.title": "Εικόνες",
+  "images.title": "Μέσα",
+  "media.tab.photo": "Φωτογραφίες",
+  "media.tab.video": "Βίντεο",
+  "media.tab.icons": "Εικονίδια",
+  "media.tab.shapes": "Σχήματα",
+  "media.videos.by": "Βίντεο από Pexels",
+  "media.videos.none": "Δεν βρέθηκαν βίντεο",
+  "media.videos.error": "Τα βίντεο δεν είναι διαθέσιμα τώρα",
+  "media.videos.adding": "Προσθέτω το βίντεο…",
+  "media.videos.added": "Το βίντεο προστέθηκε",
   "images.desc": "Αναζήτησε δωρεάν φωτογραφίες ή μεταφόρτωσε τις δικές σου",
   "images.search.placeholder": "Αναζήτηση φωτογραφιών (θάλασσα, φαγητό, φόντα…)",
   "images.search.clear": "Εκκαθάριση αναζήτησης",

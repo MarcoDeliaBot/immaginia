@@ -6,7 +6,7 @@ import type { TranslationKey } from "./chiavi";
 export const is: Record<TranslationKey, string> = {
   // ── Hliðarstika ritils ──
   "rail.templates": "Sniðmát",
-  "rail.images": "Myndir",
+  "rail.images": "Miðlar",
   "rail.text": "Texti",
   "rail.shapes": "Þættir",
   "rail.decor": "Skraut",
@@ -294,7 +294,16 @@ export const is: Record<TranslationKey, string> = {
   "frames.number": "Tala",
 
   // ── Myndir — hliðarstika ──
-  "images.title": "Myndir",
+  "images.title": "Miðlar",
+  "media.tab.photo": "Myndir",
+  "media.tab.video": "Myndbönd",
+  "media.tab.icons": "Táknmyndir",
+  "media.tab.shapes": "Form",
+  "media.videos.by": "Myndbönd frá Pexels",
+  "media.videos.none": "Engin myndbönd fundust",
+  "media.videos.error": "Myndbönd ekki tiltæk núna",
+  "media.videos.adding": "Bæti við myndbandið…",
+  "media.videos.added": "Myndband bætt við",
   "images.desc": "Leitaðu að ókeypis myndum eða hladdu upp þínum eigin",
   "images.search.placeholder": "Leita að myndum (haf, matur, bakgrunnar…)",
   "images.search.clear": "Hreinsa leit",

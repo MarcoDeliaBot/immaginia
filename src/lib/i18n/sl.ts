@@ -6,7 +6,7 @@ import type { TranslationKey } from "./chiavi";
 export const sl: Record<TranslationKey, string> = {
   // ── Editor rail (sidebar) ──
   "rail.templates": "Predloge",
-  "rail.images": "Slike",
+  "rail.images": "Mediji",
   "rail.text": "Besedilo",
   "rail.shapes": "Elementi",
   "rail.decor": "Okraski",
@@ -294,7 +294,16 @@ export const sl: Record<TranslationKey, string> = {
   "frames.number": "Številka",
 
   // ── Images sidebar ──
-  "images.title": "Slike",
+  "images.title": "Mediji",
+  "media.tab.photo": "Fotografije",
+  "media.tab.video": "Videi",
+  "media.tab.icons": "Ikone",
+  "media.tab.shapes": "Oblike",
+  "media.videos.by": "Videi iz Pexels",
+  "media.videos.none": "Ni najdenih videov",
+  "media.videos.error": "Videi trenutno niso na voljo",
+  "media.videos.adding": "Dodajam video…",
+  "media.videos.added": "Video dodan",
   "images.desc": "Išči brezplačne fotografije ali naloži svoje",
   "images.search.placeholder": "Išči fotografije (morje, hrana, ozadja…)",
   "images.search.clear": "Počisti iskanje",

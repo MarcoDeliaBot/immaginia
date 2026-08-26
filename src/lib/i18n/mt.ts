@@ -6,7 +6,7 @@ import type { TranslationKey } from "./chiavi";
 export const mt: Record<TranslationKey, string> = {
   // ── Bar tal-editur (ġenb) ──
   "rail.templates": "Mudelli",
-  "rail.images": "Immaġni",
+  "rail.images": "Midja",
   "rail.text": "Test",
   "rail.shapes": "Elementi",
   "rail.decor": "Dekor",
@@ -294,7 +294,16 @@ export const mt: Record<TranslationKey, string> = {
   "frames.number": "Numru",
 
   // ── Bar tal-immaġni ──
-  "images.title": "Immaġni",
+  "images.title": "Midja",
+  "media.tab.photo": "Ritratti",
+  "media.tab.video": "Vidjows",
+  "media.tab.icons": "Ikoni",
+  "media.tab.shapes": "Formi",
+  "media.videos.by": "Vidjows minn Pexels",
+  "media.videos.none": "Ma nstabux vidjows",
+  "media.videos.error": "Il-vidjows mhux disponibbli llum",
+  "media.videos.adding": "Nżid il-vidjo…",
+  "media.videos.added": "Vidjo miżjud",
   "images.desc": "Fittex ritratti bla ħlas jew tella' tiegħek",
   "images.search.placeholder": "Fittex ritratti (baħar, ikel, sfondi…)",
   "images.search.clear": "Ħassar it-tfittxija",

@@ -6,7 +6,7 @@ import type { TranslationKey } from "./chiavi";
 export const lt: Record<TranslationKey, string> = {
   // ── Redaktoriaus šoninė juosta ──
   "rail.templates": "Šablonai",
-  "rail.images": "Vaizdai",
+  "rail.images": "Medija",
   "rail.text": "Tekstas",
   "rail.shapes": "Elementai",
   "rail.decor": "Dekoras",
@@ -294,7 +294,16 @@ export const lt: Record<TranslationKey, string> = {
   "frames.number": "Skaičius",
 
   // ── Vaizdų šoninė juosta ──
-  "images.title": "Vaizdai",
+  "images.title": "Medija",
+  "media.tab.photo": "Nuotraukos",
+  "media.tab.video": "Vaizdo įrašai",
+  "media.tab.icons": "Piktogramos",
+  "media.tab.shapes": "Formos",
+  "media.videos.by": "Vaizdo įrašai iš Pexels",
+  "media.videos.none": "Vaizdo įrašų nerasta",
+  "media.videos.error": "Vaizdo įrašai šiuo metu neprieinami",
+  "media.videos.adding": "Pridedu vaizdo įrašą…",
+  "media.videos.added": "Vaizdo įrašas pridėtas",
   "images.desc": "Ieškok nemokamų nuotraukų arba įkelk savo",
   "images.search.placeholder": "Ieškoti nuotraukų (jūra, maistas, fonai…)",
   "images.search.clear": "Išvalyti paiešką",

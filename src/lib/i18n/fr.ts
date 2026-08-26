@@ -3,7 +3,7 @@ import type { TranslationKey } from "./chiavi";
 export const fr: Record<TranslationKey, string> = {
   // ── Barre latérale de l'éditeur ──
   "rail.templates": "Modèles",
-  "rail.images": "Images",
+  "rail.images": "Médias",
   "rail.text": "Texte",
   "rail.shapes": "Éléments",
   "rail.decor": "Décor",
@@ -291,7 +291,16 @@ export const fr: Record<TranslationKey, string> = {
   "frames.number": "Chiffre",
 
   // ── Barre latérale Images ──
-  "images.title": "Images",
+  "images.title": "Médias",
+  "media.tab.photo": "Photos",
+  "media.tab.video": "Vidéos",
+  "media.tab.icons": "Icônes",
+  "media.tab.shapes": "Formes",
+  "media.videos.by": "Vidéos de Pexels",
+  "media.videos.none": "Aucune vidéo trouvée",
+  "media.videos.error": "Vidéos indisponibles pour le moment",
+  "media.videos.adding": "Ajout de la vidéo…",
+  "media.videos.added": "Vidéo ajoutée",
   "images.desc": "Recherchez des photos gratuites ou importez les vôtres",
   "images.search.placeholder": "Rechercher des photos (mer, nourriture, arrière-plans…)",
   "images.search.clear": "Effacer la recherche",

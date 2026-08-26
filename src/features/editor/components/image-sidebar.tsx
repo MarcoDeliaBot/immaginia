@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import Image from "next/image";
-import { useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { AlertTriangle, Loader, Search, X } from "lucide-react";
 
 import { ActiveTool, Editor } from "@/features/editor/types";
@@ -43,6 +43,157 @@ interface ImageSidebarProps {
   onChangeActiveTool: (tool: ActiveTool) => void;
 }
 
+
+// ── IL TAB DEI VIDEO (voce 237, 26/8 — da Polotno: «Videos by Pexels») ──
+// La ricerca passa dalla nostra rotta (stessa chiave Pexels delle foto, stessa
+// firma del proxy), il clic mette il filmato sulla tela con `addVideo` — la
+// strada del caricamento, voce 159. La sorgente è dichiarata come vuole
+// Pexels: «Video di Pexels», con il collegamento.
+type StockVideo = {
+  id: string;
+  duration: number;
+  image: string;
+  user: { name: string };
+  url: string;
+  file: string;
+  width: number;
+  height: number;
+};
+
+const VideoTab = ({
+  editor,
+  lang,
+}: {
+  editor: Editor | undefined;
+  lang: string;
+}) => {
+  const { t } = useI18n();
+  const [term, setTerm] = useState("");
+  const [query, setQuery] = useState("");
+  const [videos, setVideos] = useState<StockVideo[] | null>(null);
+  const [stato, setStato] = useState<"carico" | "ok" | "vuoto" | "errore">("carico");
+  const [inserendo, setInserendo] = useState<string | null>(null);
+
+  useEffect(() => {
+    let vivo = true;
+    setStato("carico");
+    const attesa = setTimeout(() => {
+      fetch(`/api/images/videos/search?q=${encodeURIComponent(query)}`)
+        .then((r) => r.json())
+        .then((json) => {
+          if (!vivo) return;
+          const dati = (json?.data ?? []) as StockVideo[];
+          setVideos(dati);
+          setStato(dati.length ? "ok" : "vuoto");
+        })
+        .catch(() => {
+          if (vivo) setStato("errore");
+        });
+    }, 350);
+    return () => {
+      vivo = false;
+      clearTimeout(attesa);
+    };
+  }, [query]);
+
+  const metti = async (video: StockVideo) => {
+    setInserendo(video.id);
+    const idAttesa = toast.loading(t("media.videos.adding"));
+    try {
+      const messo = await editor?.addVideo(video.file);
+      toast.dismiss(idAttesa);
+      if (messo) toast.success(t("media.videos.added"));
+      else toast.error(t("media.videos.error"));
+    } catch {
+      toast.dismiss(idAttesa);
+      toast.error(t("media.videos.error"));
+    } finally {
+      setInserendo(null);
+    }
+  };
+
+  return (
+    <div className="flex flex-col flex-1 min-h-0">
+      <form
+        onSubmit={(e) => {
+          e.preventDefault();
+          setQuery(term.trim());
+        }}
+        className="p-4 pb-2 relative"
+      >
+        <Search className="absolute left-7 top-1/2 -translate-y-1/2 size-4 text-muted-foreground" />
+        <Input
+          value={term}
+          onChange={(e) => setTerm(e.target.value)}
+          placeholder={t("images.search.placeholder")}
+          className="pl-9"
+          data-testid="video-search"
+        />
+      </form>
+      <p className="px-4 pb-2 text-xs text-muted-foreground">
+        {t("media.videos.by")}{" "}
+        <Link
+          href="https://www.pexels.com/videos/"
+          target="_blank"
+          className="underline hover:text-foreground"
+        >
+          Pexels
+        </Link>
+      </p>
+      {stato === "carico" && (
+        <div className="flex items-center justify-center flex-1">
+          <Loader className="size-4 text-muted-foreground animate-spin" />
+        </div>
+      )}
+      {stato === "errore" && (
+        <div className="flex flex-col items-center justify-center flex-1 gap-2 px-6 text-center">
+          <AlertTriangle className="size-4 text-muted-foreground" />
+          <p className="text-xs text-muted-foreground">{t("media.videos.error")}</p>
+        </div>
+      )}
+      {stato === "vuoto" && (
+        <p className="flex items-center justify-center flex-1 px-6 text-center text-xs text-muted-foreground">
+          {t("media.videos.none", { query })}
+        </p>
+      )}
+      {stato === "ok" && videos && (
+        <ScrollArea className="flex-1">
+          <div className="grid grid-cols-2 gap-3 p-4 pt-0">
+            {videos.map((v) => (
+              <button
+                key={v.id}
+                type="button"
+                data-testid="video-item"
+                disabled={inserendo !== null}
+                onClick={() => void metti(v)}
+                className="group relative w-full overflow-hidden rounded-md border bg-muted hover:opacity-80 transition"
+              >
+                {/* L'anteprima è l'immagine che Pexels dà con il video: nulla
+                    da decodificare in griglia, la rete ringrazia. */}
+                <Image
+                  src={v.image}
+                  alt=""
+                  className="object-cover"
+                  fill
+                  sizes="(max-width: 768px) 50vw, 160px"
+                />
+                <span className="absolute right-1 top-1 rounded bg-palcoscenico/70 px-1 py-0.5 text-[10px] font-medium text-primary-foreground tabular-nums">
+                  {v.duration}s
+                </span>
+                {inserendo === v.id && (
+                  <span className="absolute inset-0 grid place-items-center bg-palcoscenico/50">
+                    <Loader className="size-4 animate-spin text-primary-foreground" />
+                  </span>
+                )}
+              </button>
+            ))}
+          </div>
+        </ScrollArea>
+      )}
+    </div>
+  );
+};
+
 export const ImageSidebar = ({ editor, activeTool, onChangeActiveTool }: ImageSidebarProps) => {
   const campoFile = useRef<HTMLInputElement>(null);
   const [caricando, setCaricando] = useState(false);
@@ -50,6 +201,9 @@ export const ImageSidebar = ({ editor, activeTool, onChangeActiveTool }: ImageSi
   // `shouldBlock` è vero per chi NON ha il Pro: è la stessa fonte che decide il
   // paywall, quindi non esiste una seconda idea di «chi ha pagato».
   const { shouldBlock } = usePaywall();
+  // VOCE 237: il pannello diventa MEDIA — foto, video, e le due strade che
+  // vivono già in Elementi (icone e forme) a un tocco.
+  const [tab, setTab] = useState<"foto" | "video">("foto");
   const [term, setTerm] = useState("");
   const [query, setQuery] = useState("");
 
@@ -144,6 +298,51 @@ export const ImageSidebar = ({ editor, activeTool, onChangeActiveTool }: ImageSi
       )}
     >
       <ToolSidebarHeader title={t("images.title")} description={t("images.desc")} />
+      {/* VOCE 237: le due raccolte nostre (foto e video) come tab; icone e
+          forme vivono in Elementi e i due tasti portano là — una copia sola
+          delle 12.294 icone, mai due. */}
+      <div className="grid grid-cols-4 gap-1 px-4 pb-3" data-testid="media-tabs">
+        {(
+          [
+            ["foto", "media.tab.photo"],
+            ["video", "media.tab.video"],
+          ] as const
+        ).map(([chiave, etichetta]) => (
+          <button
+            key={chiave}
+            type="button"
+            data-testid={`media-tab-${chiave}`}
+            aria-pressed={tab === chiave}
+            onClick={() => setTab(chiave)}
+            className={cn(
+              "rounded-md py-1.5 text-[12px] font-medium transition",
+              tab === chiave
+                ? "bg-primary/10 text-marchio-testo"
+                : "text-muted-foreground hover:text-foreground",
+            )}
+          >
+            {t(etichetta)}
+          </button>
+        ))}
+        <button
+          type="button"
+          data-testid="media-tab-icons"
+          onClick={() => onChangeActiveTool("shapes")}
+          className="rounded-md py-1.5 text-[12px] font-medium text-muted-foreground transition hover:text-foreground"
+        >
+          {t("media.tab.icons")}
+        </button>
+        <button
+          type="button"
+          data-testid="media-tab-shapes"
+          onClick={() => onChangeActiveTool("shapes")}
+          className="rounded-md py-1.5 text-[12px] font-medium text-muted-foreground transition hover:text-foreground"
+        >
+          {t("media.tab.shapes")}
+        </button>
+      </div>
+      {tab === "foto" && (
+      <>
       <div className="p-4 border-b space-y-3">
         <form onSubmit={onSearch} className="relative">
           <Search className="absolute left-3 top-1/2 -translate-y-1/2 size-4 text-muted-foreground" />
@@ -387,6 +586,8 @@ export const ImageSidebar = ({ editor, activeTool, onChangeActiveTool }: ImageSi
           )}
         </div>
       </ScrollArea>
+      </>)}
+      {tab === "video" && <VideoTab editor={editor} lang={lang} />}
       <ToolSidebarClose onClick={onClose} />
     </aside>
   );

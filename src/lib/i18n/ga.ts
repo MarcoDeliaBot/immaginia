@@ -6,7 +6,7 @@ import type { TranslationKey } from "./chiavi";
 export const ga: Record<TranslationKey, string> = {
   // ── Editor rail (sidebar) ──
   "rail.templates": "Teimpléid",
-  "rail.images": "Íomhánna",
+  "rail.images": "Meáin",
   "rail.text": "Téacs",
   "rail.shapes": "Eilimintí",
   "rail.decor": "Maisiú",
@@ -294,7 +294,16 @@ export const ga: Record<TranslationKey, string> = {
   "frames.number": "Uimhir",
 
   // ── Images sidebar ──
-  "images.title": "Íomhánna",
+  "images.title": "Meáin",
+  "media.tab.photo": "Grianghraif",
+  "media.tab.video": "Físeáin",
+  "media.tab.icons": "Deilbhíní",
+  "media.tab.shapes": "Cruthanna",
+  "media.videos.by": "Físeáin ó Pexels",
+  "media.videos.none": "Níor aimsíodh físeáin",
+  "media.videos.error": "Níl físeáin ar fáil faoi láthair",
+  "media.videos.adding": "Ag cur leis an bhfíseán…",
+  "media.videos.added": "Físeán curtha leis",
   "images.desc": "Cuardaigh grianghraif saor in aisce nó uaslódáil do chuid féin",
   "images.search.placeholder": "Cuardaigh grianghraif (muir, bia, cúlraí…)",
   "images.search.clear": "Glan an cuardach",

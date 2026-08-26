@@ -6,7 +6,7 @@ import type { TranslationKey } from "./chiavi";
 export const pl: Record<TranslationKey, string> = {
   // ── Pasek boczny edytora ──
   "rail.templates": "Szablony",
-  "rail.images": "Obrazy",
+  "rail.images": "Media",
   "rail.text": "Tekst",
   "rail.shapes": "Elementy",
   "rail.decor": "Dekoracje",
@@ -294,7 +294,16 @@ export const pl: Record<TranslationKey, string> = {
   "frames.number": "Cyfra",
 
   // ── Pasek boczny Obrazy ──
-  "images.title": "Obrazy",
+  "images.title": "Media",
+  "media.tab.photo": "Zdjęcia",
+  "media.tab.video": "Filmy",
+  "media.tab.icons": "Ikony",
+  "media.tab.shapes": "Kształty",
+  "media.videos.by": "Filmy z Pexels",
+  "media.videos.none": "Nie znaleziono filmów",
+  "media.videos.error": "Filmy są teraz niedostępne",
+  "media.videos.adding": "Dodaję film…",
+  "media.videos.added": "Film dodany",
   "images.desc": "Wyszukaj darmowe zdjęcia lub prześlij własne",
   "images.search.placeholder": "Szukaj zdjęć (morze, jedzenie, tła…)",
   "images.search.clear": "Wyczyść wyszukiwanie",

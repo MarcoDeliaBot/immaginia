@@ -6,7 +6,7 @@ import type { TranslationKey } from "./chiavi";
 export const hr: Record<TranslationKey, string> = {
   // ── Bočna traka uređivača ──
   "rail.templates": "Predlošci",
-  "rail.images": "Slike",
+  "rail.images": "Mediji",
   "rail.text": "Tekst",
   "rail.shapes": "Elementi",
   "rail.decor": "Ukrasi",
@@ -294,7 +294,16 @@ export const hr: Record<TranslationKey, string> = {
   "frames.number": "Broj",
 
   // ── Bočna traka Slike ──
-  "images.title": "Slike",
+  "images.title": "Mediji",
+  "media.tab.photo": "Fotografije",
+  "media.tab.video": "Videozapisi",
+  "media.tab.icons": "Ikone",
+  "media.tab.shapes": "Oblici",
+  "media.videos.by": "Videozapisi s Pexelsa",
+  "media.videos.none": "Nema pronađenih videozapisa",
+  "media.videos.error": "Videozapisi su trenutno nedostupni",
+  "media.videos.adding": "Dodajem videozapis…",
+  "media.videos.added": "Videozapis dodan",
   "images.desc": "Pretraži besplatne fotografije ili učitaj svoje",
   "images.search.placeholder": "Pretraži fotografije (more, hrana, pozadine…)",
   "images.search.clear": "Očisti pretragu",

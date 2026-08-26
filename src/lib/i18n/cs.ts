@@ -6,7 +6,7 @@ import type { TranslationKey } from "./chiavi";
 export const cs: Record<TranslationKey, string> = {
   // ── Postranní panel editoru ──
   "rail.templates": "Šablony",
-  "rail.images": "Obrázky",
+  "rail.images": "Média",
   "rail.text": "Text",
   "rail.shapes": "Prvky",
   "rail.decor": "Dekorace",
@@ -294,7 +294,16 @@ export const cs: Record<TranslationKey, string> = {
   "frames.number": "Číslo",
 
   // ── Postranní panel Obrázky ──
-  "images.title": "Obrázky",
+  "images.title": "Média",
+  "media.tab.photo": "Fotografie",
+  "media.tab.video": "Videa",
+  "media.tab.icons": "Ikony",
+  "media.tab.shapes": "Tvary",
+  "media.videos.by": "Videa od Pexels",
+  "media.videos.none": "Žádná videa nenalezena",
+  "media.videos.error": "Videa nejsou nyní dostupná",
+  "media.videos.adding": "Přidávám video…",
+  "media.videos.added": "Video přidáno",
   "images.desc": "Hledej fotky zdarma nebo nahraj vlastní",
   "images.search.placeholder": "Hledat fotky (moře, jídlo, pozadí…)",
   "images.search.clear": "Vymazat hledání",

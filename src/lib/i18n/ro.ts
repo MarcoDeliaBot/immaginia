@@ -6,7 +6,7 @@ import type { TranslationKey } from "./chiavi";
 export const ro: Record<TranslationKey, string> = {
   // ── Bara laterală a editorului ──
   "rail.templates": "Șabloane",
-  "rail.images": "Imagini",
+  "rail.images": "Media",
   "rail.text": "Text",
   "rail.shapes": "Elemente",
   "rail.decor": "Decoruri",
@@ -294,7 +294,16 @@ export const ro: Record<TranslationKey, string> = {
   "frames.number": "Cifră",
 
   // ── Bara laterală Imagini ──
-  "images.title": "Imagini",
+  "images.title": "Media",
+  "media.tab.photo": "Fotografii",
+  "media.tab.video": "Videoclipuri",
+  "media.tab.icons": "Pictograme",
+  "media.tab.shapes": "Forme",
+  "media.videos.by": "Videoclipuri de la Pexels",
+  "media.videos.none": "Niciun videoclip găsit",
+  "media.videos.error": "Videoclipurile nu sunt disponibile acum",
+  "media.videos.adding": "Adaug videoclipul…",
+  "media.videos.added": "Videoclip adăugat",
   "images.desc": "Caută fotografii gratuite sau încarcă-le pe ale tale",
   "images.search.placeholder": "Caută fotografii (mare, mâncare, fundaluri…)",
   "images.search.clear": "Șterge căutarea",

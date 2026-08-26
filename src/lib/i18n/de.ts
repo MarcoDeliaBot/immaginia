@@ -6,7 +6,7 @@ import type { TranslationKey } from "./chiavi";
 export const de: Record<TranslationKey, string> = {
   // ── Editor-Seitenleiste ──
   "rail.templates": "Vorlagen",
-  "rail.images": "Bilder",
+  "rail.images": "Medien",
   "rail.text": "Text",
   "rail.shapes": "Elemente",
   "rail.decor": "Deko",
@@ -294,7 +294,16 @@ export const de: Record<TranslationKey, string> = {
   "frames.number": "Zahl",
 
   // ── Bilder-Seitenleiste ──
-  "images.title": "Bilder",
+  "images.title": "Medien",
+  "media.tab.photo": "Fotos",
+  "media.tab.video": "Videos",
+  "media.tab.icons": "Symbole",
+  "media.tab.shapes": "Formen",
+  "media.videos.by": "Videos von Pexels",
+  "media.videos.none": "Keine Videos gefunden",
+  "media.videos.error": "Videos gerade nicht verfügbar",
+  "media.videos.adding": "Video wird hinzugefügt…",
+  "media.videos.added": "Video hinzugefügt",
   "images.desc": "Kostenlose Fotos suchen oder eigene hochladen",
   "images.search.placeholder": "Fotos suchen (Meer, Essen, Hintergründe…)",
   "images.search.clear": "Suche löschen",

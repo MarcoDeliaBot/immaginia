@@ -6,7 +6,7 @@ import type { TranslationKey } from "./chiavi";
 export const fi: Record<TranslationKey, string> = {
   // ── Editorin sivupalkki ──
   "rail.templates": "Mallit",
-  "rail.images": "Kuvat",
+  "rail.images": "Media",
   "rail.text": "Teksti",
   "rail.shapes": "Elementit",
   "rail.decor": "Koristeet",
@@ -294,7 +294,16 @@ export const fi: Record<TranslationKey, string> = {
   "frames.number": "Numero",
 
   // ── Kuvien sivupalkki ──
-  "images.title": "Kuvat",
+  "images.title": "Media",
+  "media.tab.photo": "Kuvat",
+  "media.tab.video": "Videot",
+  "media.tab.icons": "Kuvakkeet",
+  "media.tab.shapes": "Muodot",
+  "media.videos.by": "Videot: Pexels",
+  "media.videos.none": "Videoita ei löytynyt",
+  "media.videos.error": "Videot eivät ole käytettävissä",
+  "media.videos.adding": "Lisään videota…",
+  "media.videos.added": "Video lisätty",
   "images.desc": "Hae ilmaisia valokuvia tai lataa omiasi",
   "images.search.placeholder": "Hae valokuvia (meri, ruoka, taustat…)",
   "images.search.clear": "Tyhjennä haku",

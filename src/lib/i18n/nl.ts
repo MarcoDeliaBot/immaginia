@@ -6,7 +6,7 @@ import type { TranslationKey } from "./chiavi";
 export const nl: Record<TranslationKey, string> = {
   // ── Editorbalk (zijbalk) ──
   "rail.templates": "Sjablonen",
-  "rail.images": "Afbeeldingen",
+  "rail.images": "Media",
   "rail.text": "Tekst",
   "rail.shapes": "Elementen",
   "rail.decor": "Decoratie",
@@ -294,7 +294,16 @@ export const nl: Record<TranslationKey, string> = {
   "frames.number": "Cijfer",
 
   // ── Zijbalk Afbeeldingen ──
-  "images.title": "Afbeeldingen",
+  "images.title": "Media",
+  "media.tab.photo": "Foto's",
+  "media.tab.video": "Video's",
+  "media.tab.icons": "Iconen",
+  "media.tab.shapes": "Vormen",
+  "media.videos.by": "Video's van Pexels",
+  "media.videos.none": "Geen video's gevonden",
+  "media.videos.error": "Video's nu niet beschikbaar",
+  "media.videos.adding": "Video wordt toegevoegd…",
+  "media.videos.added": "Video toegevoegd",
   "images.desc": "Zoek gratis foto's of upload de jouwe",
   "images.search.placeholder": "Zoek foto's (zee, eten, achtergronden…)",
   "images.search.clear": "Zoekopdracht wissen",

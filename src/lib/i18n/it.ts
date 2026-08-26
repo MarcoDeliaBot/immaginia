@@ -6,7 +6,7 @@ import type { TranslationKey } from "./chiavi";
 export const it: Record<TranslationKey, string> = {
   // ── Barra laterale editor ──
   "rail.templates": "Template",
-  "rail.images": "Immagini",
+  "rail.images": "Media",
   "rail.text": "Testo",
   "rail.shapes": "Elementi",
   "rail.decor": "Decori",
@@ -302,7 +302,16 @@ export const it: Record<TranslationKey, string> = {
   "frames.number": "Numero",
 
   // ── Sidebar Immagini ──
-  "images.title": "Immagini",
+  "images.title": "Media",
+  "media.tab.photo": "Foto",
+  "media.tab.video": "Video",
+  "media.tab.icons": "Icone",
+  "media.tab.shapes": "Forme",
+  "media.videos.by": "Video di Pexels",
+  "media.videos.none": "Nessun video trovato",
+  "media.videos.error": "Video non disponibili in questo momento",
+  "media.videos.adding": "Aggiungo il video…",
+  "media.videos.added": "Video aggiunto",
   "images.desc": "Cerca foto gratuite o carica le tue",
   "images.search.placeholder": "Cerca foto (mare, cibo, sfondi…)",
   "images.search.clear": "Cancella ricerca",

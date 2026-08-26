@@ -6,7 +6,7 @@ import type { TranslationKey } from "./chiavi";
 export const hu: Record<TranslationKey, string> = {
   // ── Szerkesztő oldalsáv ──
   "rail.templates": "Sablonok",
-  "rail.images": "Képek",
+  "rail.images": "Média",
   "rail.text": "Szöveg",
   "rail.shapes": "Elemek",
   "rail.decor": "Dekoráció",
@@ -294,7 +294,16 @@ export const hu: Record<TranslationKey, string> = {
   "frames.number": "Szám",
 
   // ── Képek oldalsáv ──
-  "images.title": "Képek",
+  "images.title": "Média",
+  "media.tab.photo": "Fotók",
+  "media.tab.video": "Videók",
+  "media.tab.icons": "Ikonok",
+  "media.tab.shapes": "Alakzatok",
+  "media.videos.by": "Videók a Pexels-től",
+  "media.videos.none": "Nem található videó",
+  "media.videos.error": "A videók most nem érhetők el",
+  "media.videos.adding": "Videó hozzáadása…",
+  "media.videos.added": "Videó hozzáadva",
   "images.desc": "Keress ingyenes fotókat, vagy töltsd fel a sajátjaidat",
   "images.search.placeholder": "Fotók keresése (tenger, étel, hátterek…)",
   "images.search.clear": "Keresés törlése",

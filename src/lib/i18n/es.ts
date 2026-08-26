@@ -6,7 +6,7 @@ import type { TranslationKey } from "./chiavi";
 export const es: Record<TranslationKey, string> = {
   // ── Barra lateral del editor ──
   "rail.templates": "Plantillas",
-  "rail.images": "Imágenes",
+  "rail.images": "Medios",
   "rail.text": "Texto",
   "rail.shapes": "Elementos",
   "rail.decor": "Decoración",
@@ -294,7 +294,16 @@ export const es: Record<TranslationKey, string> = {
   "frames.number": "Número",
 
   // ── Barra lateral Imágenes ──
-  "images.title": "Imágenes",
+  "images.title": "Medios",
+  "media.tab.photo": "Fotos",
+  "media.tab.video": "Vídeos",
+  "media.tab.icons": "Iconos",
+  "media.tab.shapes": "Formas",
+  "media.videos.by": "Vídeos de Pexels",
+  "media.videos.none": "No se encontraron vídeos",
+  "media.videos.error": "Vídeos no disponibles ahora",
+  "media.videos.adding": "Añadiendo el vídeo…",
+  "media.videos.added": "Vídeo añadido",
   "images.desc": "Busca fotos gratis o sube las tuyas",
   "images.search.placeholder": "Busca fotos (mar, comida, fondos…)",
   "images.search.clear": "Borrar búsqueda",

@@ -13,6 +13,10 @@ import {
   PROXY_ALLOWED_HOSTS,
   verifyImageSig,
   type StockImage,
+  pexelsVideoCurated,
+  pexelsVideoSearch,
+  type StockVideo,
+  pexelsEnabled,
 } from "@/features/images/providers";
 
 const DEFAULT_COUNT = 40;
@@ -267,6 +271,73 @@ const app = new Hono()
             "cache-control": "public, max-age=86400, s-maxage=604800, immutable",
           },
         });
+      } catch {
+        return c.json({ error: "fetch-failed" }, 502);
+      }
+    },
+  )
+  // ── I VIDEO DI PEXELS (voce 237, 26/8) ─────────────────────────────────────
+  // Stessa chiave, stesso limitatore e stessa forma della ricerca foto. La
+  //丝orgente è dichiarata a schermo come vuole Pexels: «Videos by Pexels».
+  .get(
+    "/videos/search",
+    async (c) => {
+      const ip = getClientIp(c.req.raw.headers);
+      const rate = consumeRateLimit(`videos:${ip}`, 40, 5 * 60_000);
+      if (!rate.allowed) {
+        c.header("Retry-After", String(rate.retryAfter));
+        return c.json({ error: "rate-limit" }, 429);
+      }
+      if (!pexelsEnabled()) {
+        // senza chiave: galleria di riserva vuota ma risposta onesta, come le foto
+        return c.json({ data: [] as StockVideo[] });
+      }
+      const q = (c.req.query("q") ?? "").trim().slice(0, 100);
+      const risultati = q ? await pexelsVideoSearch(q) : await pexelsVideoCurated();
+      return c.json({ data: risultati });
+    },
+  )
+  // Il PROXY dei filmati: come quello delle foto, ma content-type video e
+  // RANGE passato attraverso — senza, lo scorrimento dentro un filmato
+  // scaricato tutto d'un fiato sembra un guasto.
+  .get(
+    "/videos/proxy",
+    zValidator("query", z.object({ u: z.string().url(), s: z.string().min(8) })),
+    async (c) => {
+      const { u, s } = c.req.valid("query");
+      if (!verifyImageSig(u, s)) return c.json({ error: "bad-signature" }, 403);
+      let host = "";
+      try {
+        host = new URL(u).hostname;
+      } catch {
+        return c.json({ error: "bad-url" }, 400);
+      }
+      if (!PROXY_ALLOWED_HOSTS.has(host)) return c.json({ error: "host-not-allowed" }, 403);
+      const range = c.req.header("range");
+      try {
+        const upstream = await fetch(u, {
+          redirect: "follow",
+          headers: range ? { Range: range } : undefined,
+          signal: AbortSignal.timeout(60_000),
+        });
+        if (!upstream.ok && upstream.status !== 206) {
+          return c.json({ error: "upstream" }, 502);
+        }
+        const ct = upstream.headers.get("content-type") || "video/mp4";
+        if (!ct.startsWith("video/") && !ct.startsWith("application/octet-stream")) {
+          return c.json({ error: "not-video" }, 415);
+        }
+        const teste = new Headers({
+          "content-type": ct,
+          "access-control-allow-origin": "*",
+          "accept-ranges": "bytes",
+          "cache-control": "public, max-age=86400",
+        });
+        for (const nome of ["content-length", "content-range"]) {
+          const valore = upstream.headers.get(nome);
+          if (valore) teste.set(nome, valore);
+        }
+        return new Response(upstream.body, { status: upstream.status, headers: teste });
       } catch {
         return c.json({ error: "fetch-failed" }, 502);
       }

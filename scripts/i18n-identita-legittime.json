@@ -1989,7 +1989,13 @@
     "fr"
   ],
   "images.title": [
-    "fr"
+    "fi",
+    "it",
+    "nl",
+    "pl",
+    "ro",
+    "sq",
+    "sv"
   ],
   "layers.tab.overlap": [
     "da"
@@ -2630,7 +2636,13 @@
     "uk"
   ],
   "rail.images": [
-    "fr"
+    "fi",
+    "it",
+    "nl",
+    "pl",
+    "ro",
+    "sq",
+    "sv"
   ],
   "rail.mockup": [
     "da",
@@ -3185,5 +3197,11 @@
     "ro",
     "sk",
     "sv"
+  ],
+  "media.tab.photo": [
+    "fr"
+  ],
+  "media.tab.video": [
+    "de"
   ]
 }

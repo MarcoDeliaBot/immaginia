@@ -34,7 +34,16 @@ export const en = {
   // ── Decor sidebar ──
 
   // ── Images sidebar ──
-  "images.title": "Images",
+  "images.title": "Media",
+  "media.tab.photo": "Photos",
+  "media.tab.video": "Videos",
+  "media.tab.icons": "Icons",
+  "media.tab.shapes": "Shapes",
+  "media.videos.by": "Videos by Pexels",
+  "media.videos.none": "No videos found",
+  "media.videos.error": "Videos unavailable right now",
+  "media.videos.adding": "Adding the video…",
+  "media.videos.added": "Video added",
   "images.desc": "Search free photos or upload yours",
   "images.search.placeholder": "Search photos (sea, food, backgrounds…)",
   "images.search.clear": "Clear search",
@@ -373,7 +382,7 @@ export const en = {
   // all'editor invece di sparire. 550 byte che restano sono il prezzo
   // giusto per non pagarne 41.000 dall'altra parte.
   "rail.templates": "Templates",
-  "rail.images": "Images",
+  "rail.images": "Media",
   "rail.text": "Text",
   "rail.shapes": "Elements",
   "rail.decor": "Decor",

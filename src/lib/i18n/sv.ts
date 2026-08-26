@@ -6,7 +6,7 @@ import type { TranslationKey } from "./chiavi";
 export const sv: Record<TranslationKey, string> = {
   // ── Redigerarens sidofält ──
   "rail.templates": "Mallar",
-  "rail.images": "Bilder",
+  "rail.images": "Media",
   "rail.text": "Text",
   "rail.shapes": "Element",
   "rail.decor": "Dekor",
@@ -294,7 +294,16 @@ export const sv: Record<TranslationKey, string> = {
   "frames.number": "Siffra",
 
   // ── Sidofält Bilder ──
-  "images.title": "Bilder",
+  "images.title": "Media",
+  "media.tab.photo": "Foton",
+  "media.tab.video": "Videor",
+  "media.tab.icons": "Ikoner",
+  "media.tab.shapes": "Former",
+  "media.videos.by": "Videor från Pexels",
+  "media.videos.none": "Inga videor hittades",
+  "media.videos.error": "Videor otillgängliga just nu",
+  "media.videos.adding": "Lägger till videon…",
+  "media.videos.added": "Video tillagd",
   "images.desc": "Sök gratisfoton eller ladda upp dina egna",
   "images.search.placeholder": "Sök foton (hav, mat, bakgrunder…)",
   "images.search.clear": "Rensa sökningen",

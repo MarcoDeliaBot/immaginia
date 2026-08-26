@@ -6,7 +6,7 @@ import type { TranslationKey } from "./chiavi";
 export const lv: Record<TranslationKey, string> = {
   // ── Redaktora sānjosla ──
   "rail.templates": "Veidnes",
-  "rail.images": "Attēli",
+  "rail.images": "Multivide",
   "rail.text": "Teksts",
   "rail.shapes": "Elementi",
   "rail.decor": "Dekori",
@@ -294,7 +294,16 @@ export const lv: Record<TranslationKey, string> = {
   "frames.number": "Cipars",
 
   // ── Attēlu sānjosla ──
-  "images.title": "Attēli",
+  "images.title": "Multivide",
+  "media.tab.photo": "Fotogrāfijas",
+  "media.tab.video": "Video",
+  "media.tab.icons": "Ikonas",
+  "media.tab.shapes": "Formas",
+  "media.videos.by": "Video no Pexels",
+  "media.videos.none": "Video nav atrasti",
+  "media.videos.error": "Video pašlaik nav pieejami",
+  "media.videos.adding": "Pievienoju video…",
+  "media.videos.added": "Video pievienots",
   "images.desc": "Meklē bezmaksas fotoattēlus vai augšupielādē savus",
   "images.search.placeholder": "Meklēt fotoattēlus (jūra, ēdiens, foni…)",
   "images.search.clear": "Notīrīt meklēšanu",
