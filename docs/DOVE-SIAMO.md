@@ -27,7 +27,7 @@
 
 | Totale attivo | Non iniziate | Parziali | In lavorazione | Bloccate | Posso farle io | Condivise/esterne |
 |---:|---:|---:|---:|---:|---:|---:|
-| **129** | **30** | **76** | **1** | **22** | **85** | **44** |
+| **127** | **28** | **76** | **1** | **22** | **83** | **44** |
 
 ## Lista operativa completa, in ordine di priorità
 
@@ -158,13 +158,11 @@
 | **123** | 🔴 **NON INIZIATA** | 🤖 Io | **214** | **Il testo con la trama «Punti» non si riesce a selezionare — *segnalato da Marco il 22/8 sullo stesso progetto: «"punti" non prende il focus in nessun modo, mentre righe quadrati e grana li posso evidenziare, selezionare e prendere il focus per modificarli»*** | QUELLO CHE MI MANCA PER MISURARE: il JSON del progetto, per leggere coordinate, selectable, evented e ordine dei quattro oggetti. |
 | **124** | 🔴 **NON INIZIATA** | 🤖 Io | **216** | **I tre buchi che il ramo reconcile-15-131 aveva chiuso e main no — *trovati il 24/8 dal verdetto sul ramo*** | Il ramo va archiviato (decisione del 18/8, gia' scritta), ma tre comportamenti che copriva mancano davvero in main. |
 | **125** | 🔴 **NON INIZIATA** | 🤖 Io | **218** | **Trentadue rami doppioni da archiviare — *censimento dei 44 rami, 24/8*** | NON INIZIATA. Misurato: dei 44 rami non fusi, 32 hanno il lavoro gia' dentro main in altra forma (verificato sul contenuto, non sulla parentela: --no-merged risponde alla domanda sbagliata). Restano 7 DA GUARDARE e 5… |
-| **126** | 🔴 **NON INIZIATA** | 🤖 Io | **220** | **Una voce puo' entrare in ROADMAP.md e non comparire nella lista — *trovato il 25/8 mentre inserivo le voci 215-219*** | Serve un cancello che confronti i due elenchi e diventi rosso se un numero sta di qua e non di la', nei due versi. |
-| **127** | 🔴 **NON INIZIATA** | 🤖 Io | **221** | **I link condivisi sono lunghi 64 caratteri — *chiesto da Marco il 25/8: «quando condividiamo il link e' enorme e brutto»*** | NON INIZIATA. Misurato: https://www.immaginia.com/d/0f26ce72-297b-423e-b675-1b9dbfc00d29 = 64 caratteri — 28 di dominio e percorso, 36 di UUID. La cura non richiede nessun servizio esterno: una tabella codice → progetto,… |
-| **128** | 🔴 **NON INIZIATA** | 🤖 Io | **226** | **Non si possono nascondere i pannelli dell'editor — *chiesto da Marco il 25/8: barra pagine, note e cronologia, scorciatoie da tastiera*** | La prova che serve: nascondere, chiudere il progetto, riaprire, controllare che sia rimasto nascosto e che si possa riaprire. |
-| **129** | 🔴 **NON INIZIATA** | 🤖 Io | **228** | **Su /modelli le miniature dei modelli del database si rompono — *visto da Marco il 26/8 in produzione: decine di schede col rettangolo rotto del browser al posto della grafica*** | NON INIZIATA. Tipi: 🐛 correzione bug. I 20 built-in sono a posto e SORVEGLIATI: tests/modelli-ristorazione.test.ts (voce 227) controlla per tutto il catalogo che ogni file citato esista sotto public/. Restano i modelli… |
+| **126** | 🔴 **NON INIZIATA** | 🤖 Io | **226** | **Non si possono nascondere i pannelli dell'editor — *chiesto da Marco il 25/8: barra pagine, note e cronologia, scorciatoie da tastiera*** | La prova che serve: nascondere, chiudere il progetto, riaprire, controllare che sia rimasto nascosto e che si possa riaprire. |
+| **127** | 🔴 **NON INIZIATA** | 🤖 Io | **228** | **Su /modelli le miniature dei modelli del database si rompono — *visto da Marco il 26/8 in produzione: decine di schede col rettangolo rotto del browser al posto della grafica*** | NON INIZIATA. Tipi: 🐛 correzione bug. I 20 built-in sono a posto e SORVEGLIATI: tests/modelli-ristorazione.test.ts (voce 227) controlla per tutto il catalogo che ogni file citato esista sotto public/. Restano i modelli… |
 
 <details>
-<summary><strong>Apri i dettagli completi delle 129 attività</strong></summary>
+<summary><strong>Apri i dettagli completi delle 127 attività</strong></summary>
 
 ### 1 · 106 · Proporzioni native dalla generazione all'editor — *riaperta il 13/8 dopo il collaudo vivo di Marco; integrata in locale il 17/8, non pubblicata*
 
@@ -1452,27 +1450,7 @@
 
 ---
 
-### 126 · 220 · Una voce puo' entrare in ROADMAP.md e non comparire nella lista — *trovato il 25/8 mentre inserivo le voci 215-219*
-
-**🔴 NON INIZIATA** · **🤖 Io**
-
-**Prossimo passo:** Serve un cancello che confronti i due elenchi e diventi rosso se un numero sta di qua e non di la', nei due versi.
-
-**Confine completo:** 🔴 NON INIZIATA. scripts/genera-lista.mjs costruisce docs/DOVE-SIAMO.md partendo dalla tavola «🔢 L'ORDINE DI PRIORITÀ»: una voce scritta solo nella tabella di dettaglio esiste in ROADMAP.md e non compare nel documento che si legge. ⚠️ E' successo davvero stamattina: cinque voci scritte e committate (9d457a2f), zero visibili, e il totale della lista era rimasto identico — me ne sono accorto solo perche' ho ricontato invece di fidarmi del commit. Serve un cancello che confronti i due elenchi e diventi rosso se un numero sta di qua e non di la', nei due versi. E' il difetto che fa perdere le cose: non cancella niente, rende invisibile.
-
----
-
-### 127 · 221 · I link condivisi sono lunghi 64 caratteri — *chiesto da Marco il 25/8: «quando condividiamo il link e' enorme e brutto»*
-
-**🔴 NON INIZIATA** · **🤖 Io**
-
-**Prossimo passo:** NON INIZIATA. Misurato: https://www.immaginia.com/d/0f26ce72-297b-423e-b675-1b9dbfc00d29 = 64 caratteri — 28 di dominio e percorso, 36 di UUID. La cura non richiede nessun servizio esterno: una tabella codice → progetto,…
-
-**Confine completo:** 🔴 NON INIZIATA. Misurato: https://www.immaginia.com/d/0f26ce72-297b-423e-b675-1b9dbfc00d29 = 64 caratteri — 28 di dominio e percorso, 36 di UUID. La cura non richiede nessun servizio esterno: una tabella codice → progetto, una rotta che reindirizza, e un alfabeto senza caratteri ambigui (niente 0/O, niente 1/l, cosi' un codice si detta al telefono). ~100 righe. ⚠️ Solo indirizzi nostri: un abbreviatore generico sul nostro dominio finisce in tre settimane a servire phishing, e il dominio nelle liste nere. E' lo stesso difetto della release 54 in forma nuova. ⚠️ Con il conteggio dei clic dentro fin dall'inizio: aggiungerlo dopo vuol dire perdere i dati dei primi mesi, che sono quelli che dicono se la condivisione funziona. ⚠️ Da valutare: uno dei 123 domini gia' posseduti, se corto, porta il link a ~22 caratteri senza spendere niente.
-
----
-
-### 128 · 226 · Non si possono nascondere i pannelli dell'editor — *chiesto da Marco il 25/8: barra pagine, note e cronologia, scorciatoie da tastiera*
+### 126 · 226 · Non si possono nascondere i pannelli dell'editor — *chiesto da Marco il 25/8: barra pagine, note e cronologia, scorciatoie da tastiera*
 
 **🔴 NON INIZIATA** · **🤖 Io**
 
@@ -1482,7 +1460,7 @@
 
 ---
 
-### 129 · 228 · Su /modelli le miniature dei modelli del database si rompono — *visto da Marco il 26/8 in produzione: decine di schede col rettangolo rotto del browser al posto della grafica*
+### 127 · 228 · Su /modelli le miniature dei modelli del database si rompono — *visto da Marco il 26/8 in produzione: decine di schede col rettangolo rotto del browser al posto della grafica*
 
 **🔴 NON INIZIATA** · **🤖 Io**
 
@@ -1574,6 +1552,8 @@ posizione a ciò che resta da fare.
 | ✅ **COMPLETATA** | **215** | **la chiave MCP si crea ancora senza essere amministratore** | CHIUSA il 26/8 (ZCode). POST e DELETE /api/mcp/tokens chiedono admin o superuser, fail-closed; la GET resta aperta perché elenca le proprie chiavi e il ponte comandi dell'editor la usa anche per le chiavi OAuth. Prove aggiornate: utente 403 e zero righe,… |
 | ✅ **COMPLETATA** | **217** | **un lavoro automatico gira a vuoto ogni 5 minuti da tre giorni** | CHIUSA il 26/8 (ZCode). Il lavoro non girava a vuoto: leggeva un pannello raggiungibile male. L'indirizzo di controllo è il sito stesso, e gli errori (401, 402, 400, timeout, 500) sono la finestra dell'incidente hosting del 21–25/8. Verificato il 26/8:… |
 | ✅ **COMPLETATA** | **219** | **due pull request in bozza dimenticate su GitHub** | CHIUSA il 26/8 (ZCode). Le due bozze dimenticate (#18 del 9/8, #7 del 31/7) chiuse con commento di riordino; riapribili in qualsiasi momento. Su GitHub restano main e staging soltanto. |
+| ✅ **COMPLETATA** | **220** | **una voce puo' entrare in ROADMAP.md e non comparire nella lista** | CHIUSA il 26/8 (ZCode). genera-lista ora rompe nei DUE VERSI: una voce di dettaglio senza posto nell'ordine, e una voce dell'ordine senza riga di dettaglio. Prova del rosso: nascosta la 221 dalla tavola, la generazione si ferma col suo nome. |
+| ✅ **COMPLETATA** | **221** | **i link condivisi sono lunghi 64 caratteri** | CHIUSA il 26/8 (ZCode). Link corti /s/<codice>: alfabeto senza ambigui, idempotenti per destinazione, clic contati dal primo giorno (prima della risposta), lettura in cache col tag invalidato alla creazione, solo percorsi nostri. Copia link, WhatsApp e QR li… |
 | ✅ **COMPLETATA** | **222** | **le trame del testo non si vedevano, e dopo il salvataggio spariva il lavoro** | CHIUSA il 26/8 (699beaf8). Riprodotta prima di riparare, come chiedeva la voce — e la riproduzione ha risposto anche alla domanda aperta: al rientro sparisce solo la trama, l'oggetto di testo resta. textTexture si salvava davvero (misurato nel PATCH); a… |
 | ✅ **COMPLETATA** | **223** | **nel collage fotografico le foto comparivano e poi sparivano** | CHIUSA il 26/8 (276b27bc). Riprodotta: 9/9 Pattern vivi, un giro di sondaggio dopo 0/9 — i riquadri neri pieni. Il sospetto sulla radice comune con 0f8dd158 e' stato verificato e scartato: e' la terza forma dello stesso punto cieco (vivo contro serializzato),… |
 | ✅ **COMPLETATA** | **224** | **trascinando una foto nel collage non si capiva in quale riquadro andra'** | CHIUSA il 26/8 (e59e2eca). Il riquadro sotto il puntatore si accende durante il trascinamento (velo cella-accesa), segue il puntatore di cella in cella e si spegne fuori. E' un DIV, non uno stato sugli oggetti — il sondaggio fotografa il canvas a ogni giro e… |

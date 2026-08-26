@@ -4863,8 +4863,6 @@ const CODA_CANONICA = [
   // esattamente il rosso che queste due direzioni esistono per dare.
   { voce: 216, nome: "buchi reconcile 131", stato: "I tre buchi che il ramo reconcile-15-131 aveva chiuso e main no", pubblica: null },
   { voce: 218, nome: "rami doppioni", stato: "Trentadue rami doppioni da archiviare", pubblica: null },
-  { voce: 220, nome: "voce invisibile nella lista", stato: "Una voce puo' entrare in ROADMAP.md e non comparire nella lista", pubblica: null },
-  { voce: 221, nome: "link brevi", stato: "I link condivisi sono lunghi 64 caratteri", pubblica: null },
   { voce: 226, nome: "nascondere i pannelli dell'editor", stato: "Non si possono nascondere i pannelli dell'editor", pubblica: null },
   // ── 26/8: la 228 nasce dal collaudo di Marco su /modelli in produzione
   // (decine di schede rotte). I built-in sono coperti dalla prova della 227;
