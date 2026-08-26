@@ -160,6 +160,7 @@ const PREFERENZE: Record<string, string> = {
   "features/editor/components/properties/property-sections.tsx": "un pannello aperto o chiuso",
   "features/editor/components/font-sidebar.tsx": "font recenti e preferiti",
   "features/editor/components/page-strip.tsx": "dimensione e ingombro della striscia pagine",
+  "features/editor/hooks/use-editor-panels.ts": "VOCE 226: quali pannelli (pagine, dock, barra) sono nascosti - la scelta ricordata",
   "features/editor/components/shape-sidebar.tsx": "le forme usate di recente",
   "features/editor/components/template-sidebar.tsx":
     "come applicare un modello la prossima volta: sostituire il foglio o\n     aggiungere una pagina (`replace`/`page`). Non è «griglia o elenco»:\n     quella descrizione era inventata, e una riga di inventario che\n     descrive male ciò che copre manda a cercare nel posto sbagliato",

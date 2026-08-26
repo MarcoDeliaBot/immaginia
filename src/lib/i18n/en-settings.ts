@@ -9,6 +9,11 @@
 export const enSettings = {
   "settings.rail": "Sidebar items",
   "settings.rail.desc": "Choose which buttons appear in the sidebar — Settings always stays visible. Stickers, Frames and QR also live inside Elements.",
+  "settings.pannelli": "Hidden panels",
+  "settings.pannelli.desc": "Choose which panels to hide: pages strip, notes dock, bottom bar. Bring them back here - this panel never hides. Shortcuts: Alt+P, Alt+N, Alt+B",
+  "settings.pannello.pagine": "Pages strip",
+  "settings.pannello.dock": "Notes and history dock",
+  "settings.pannello.barra": "Bottom bar",
   "settings.title": "Settings",
   "settings.desc": "Resize the page or change its background",
   "settings.width": "Width",

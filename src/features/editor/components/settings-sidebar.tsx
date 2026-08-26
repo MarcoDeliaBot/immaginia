@@ -9,10 +9,13 @@ registraDizionarioExtra(enSettings);
 import {
   Check,
   ChevronDown,
+  LayoutTemplate,
   Lock,
   LockOpen,
   Magnet,
+  PanelBottom,
   Ruler,
+  StickyNote,
   SpellCheck,
   Trash2,
 } from "lucide-react";
@@ -24,6 +27,10 @@ import { ToolSidebarHeader } from "@/features/editor/components/tool-sidebar-hea
 import { ColorPicker } from "@/features/editor/components/color-picker";
 import { WatermarkPanel } from "@/features/editor/components/watermark-panel";
 import { useRailPrefs } from "@/features/editor/hooks/use-rail-prefs";
+import {
+  useEditorPanels,
+  type EditorPanelKey,
+} from "@/features/editor/hooks/use-editor-panels";
 import { EDITOR_CONFIGURABLE_RAIL_PLUGINS } from "@/features/editor/plugins/editor-plugin-manifest";
 
 import { CollapsibleSection } from "@/features/editor/components/collapsible-section";
@@ -75,6 +82,14 @@ const Toggle = ({
   </Button>
 );
 
+// VOCE 226: le icone dei tre pannelli nascosti (risolte qui, fuori dal JSX,
+// per non importare lucide nel corpo del map).
+const ICONE_PANNELLI: Record<string, React.ElementType> = {
+  "layout-template": LayoutTemplate,
+  "sticky-note": StickyNote,
+  "panel-bottom": PanelBottom,
+};
+
 // Icone ed etichette dei toggle "Barra laterale" — stesso ordine della barra.
 // Le etichette riusano le chiavi rail.* già tradotte in tutte le 22 lingue.
 export const SettingsSidebar = ({
@@ -85,6 +100,8 @@ export const SettingsSidebar = ({
   const { t, lang, setLang } = useI18n();
   // Barra laterale personalizzabile (Marco 18/7)
   const { prefs: railPrefs, setPref: setRailPref } = useRailPrefs();
+  // VOCE 226: i pannelli che si nascondono — la via di rientro è qui
+  const { panels: panelPrefs, setPanel: setPanelPref } = useEditorPanels();
   const workspace = editor?.getWorkspace();
 
   const initialWidth = useMemo(() => `${workspace?.width ?? 0}`, [workspace]);
@@ -233,6 +250,43 @@ export const SettingsSidebar = ({
                 testId={`rail-toggle-${rail.key}`}
               >
                 {t(rail.labelKey)}
+              </Toggle>
+            ))}
+          </div>
+        </CollapsibleSection>
+
+        <Separator />
+
+        {/* ── VOCE 226 (Marco 25/8): i pannelli che si nascondono. UN posto
+            solo per nascondere e RIAPRIRE — è la via di rientro: chi nasconde
+            qui dentro non resta mai chiuso fuori, perché questa scheda non
+            si nasconde mai. Tasti rapidi: Alt+P pagine, Alt+N note, Alt+B
+            barra. La scelta è ricordata fra una sessione e l'altra. ── */}
+        <CollapsibleSection
+          id="pannelli"
+          title={t("settings.pannelli")}
+          testid="settings-pannelli"
+          className="p-4"
+        >
+          <p className="text-min text-muted-foreground leading-snug">
+            {t("settings.pannelli.desc")}
+          </p>
+          <div className="grid grid-cols-1 gap-2">
+            {(
+              [
+                ["pagine", "layout-template"],
+                ["dock", "sticky-note"],
+                ["barra", "panel-bottom"],
+              ] as [EditorPanelKey, string][]
+            ).map(([chiave, icona]) => (
+              <Toggle
+                key={chiave}
+                on={panelPrefs[chiave]}
+                onClick={() => setPanelPref(chiave, !panelPrefs[chiave])}
+                icon={ICONE_PANNELLI[icona]}
+                testId={`panel-toggle-${chiave}`}
+              >
+                {t(`settings.pannello.${chiave}`)}
               </Toggle>
             ))}
           </div>

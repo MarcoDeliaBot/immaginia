@@ -47,6 +47,10 @@ import { Navbar } from "@/features/editor/components/navbar";
 import { ShortcutsHelp } from "@/features/editor/help/shortcuts-help";
 import { Footer } from "@/features/editor/components/footer";
 import { PageStrip } from "@/features/editor/components/page-strip";
+import {
+  toggleEditorPanel,
+  useEditorPanels,
+} from "@/features/editor/hooks/use-editor-panels";
 import { ProjectDock } from "@/features/editor/components/project-dock";
 import { HelpAssistant } from "@/features/editor/help/help-assistant";
 import { EditorOnboarding } from "@/features/editor/help/editor-onboarding";
@@ -1105,6 +1109,9 @@ export const Editor = ({ initialData, demo, initialTool }: EditorProps) => {
   const [activeTool, setActiveTool] = useState<ActiveTool>("select");
   const [mobilePropertiesOpen, setMobilePropertiesOpen] = useState(false);
   // Menu tasto destro (Fase 3)
+  // VOCE 226: la visibilita' dei tre pannelli (pagine, dock, barra), scelta
+  // ricordata e condivisa fra i componenti.
+  const { panels } = useEditorPanels();
   const [ctxMenu, setCtxMenu] = useState<{
     x: number;
     y: number;
@@ -1213,6 +1220,22 @@ export const Editor = ({ initialData, demo, initialTool }: EditorProps) => {
       if (e.altKey && e.key === "1") {
         e.preventDefault();
         onChangeActiveTool("layers");
+        return;
+      }
+      // VOCE 226: i pannelli si nascondono anche da tastiera
+      if (e.altKey && (e.key === "p" || e.key === "P")) {
+        e.preventDefault();
+        toggleEditorPanel("pagine");
+        return;
+      }
+      if (e.altKey && (e.key === "n" || e.key === "N")) {
+        e.preventDefault();
+        toggleEditorPanel("dock");
+        return;
+      }
+      if (e.altKey && (e.key === "b" || e.key === "B")) {
+        e.preventDefault();
+        toggleEditorPanel("barra");
         return;
       }
       if (e.altKey) return; // altre combinazioni Alt: non nostre
@@ -1763,11 +1786,13 @@ export const Editor = ({ initialData, demo, initialTool }: EditorProps) => {
             <FloatingToolbar editor={editor} onChangeActiveTool={onChangeActiveTool} />
             {/* Dock del progetto (Marco 19/7): Note (taccuino cliente) +
                 Cronologia in basso a sx — stato pannelli interno al dock */}
-            <ProjectDock
-              editor={editor}
-              projectId={initialData.id}
-              demo={demo}
-            />
+            {panels.dock && (
+              <ProjectDock
+                editor={editor}
+                projectId={initialData.id}
+                demo={demo}
+              />
+            )}
             <button
               type="button"
               data-testid="mobile-properties"
@@ -1793,8 +1818,10 @@ export const Editor = ({ initialData, demo, initialTool }: EditorProps) => {
               onShowLayers={() => onChangeActiveTool("layers")}
             />
           )}
-          <PageStrip editor={editor} />
-          <Footer editor={editor} />
+          {/* VOCE 226: i pannelli che si nascondono. La via di rientro e'
+              Impostazioni, che non si nasconde mai. */}
+          {panels.pagine && <PageStrip editor={editor} />}
+          {panels.barra && <Footer editor={editor} />}
         </main>
         <PropertiesPanel
           editor={editor}

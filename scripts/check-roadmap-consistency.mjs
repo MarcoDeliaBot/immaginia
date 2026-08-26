@@ -4700,7 +4700,6 @@ const CODA_CANONICA = [
   // disco. Queste sono le sue richieste che non erano scritte DA NESSUNA PARTE
   // — alcune vivevano solo in un commento nel codice, che per lui non esiste.
   // ⚠️ Nessuna e' nuova: le aveva gia' chieste, e nessuno le aveva registrate.
-  { voce: 67, nome: "le dieci schermate da telefono", stato: "Le dieci schermate autenticate si verificano da telefono", pubblica: null },
   { voce: 68, nome: "il gemello si verifica da solo", stato: "Il gemello si verifica senza aprire il browser", pubblica: null },
   { voce: 64, nome: "l'OCR riconosce il font", stato: "OCR riconosce anche il font originale", pubblica: null },
   { voce: 69, nome: "il bilancio previsionale", stato: "Il bilancio previsionale copre i primi dodici mesi", pubblica: null },
@@ -4852,7 +4851,6 @@ const CODA_CANONICA = [
   // esattamente il rosso che queste due direzioni esistono per dare.
   { voce: 216, nome: "buchi reconcile 131", stato: "I tre buchi che il ramo reconcile-15-131 aveva chiuso e main no", pubblica: null },
   { voce: 218, nome: "rami doppioni", stato: "Trentadue rami doppioni da archiviare", pubblica: null },
-  { voce: 226, nome: "nascondere i pannelli dell'editor", stato: "Non si possono nascondere i pannelli dell'editor", pubblica: null },
   // ── 26/8: la 228 nasce dal collaudo di Marco su /modelli in produzione
   // (decine di schede rotte). I built-in sono coperti dalla prova della 227;
   // questa sorveglia i dinamici della tabella `projects`. Misurato sul vivo
