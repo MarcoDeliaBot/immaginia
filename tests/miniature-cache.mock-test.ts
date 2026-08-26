@@ -32,6 +32,9 @@ const QUI = path.dirname(fileURLToPath(import.meta.url));
 const RADICE = path.resolve(QUI, "..");
 const f = (rel: string) => path.join(RADICE, rel);
 const SEMINA = pathToFileURL(f("src/lib/server/templates-semina.ts")).href;
+const BUILTIN = pathToFileURL(
+  f("src/features/editor/data/builtin-templates.ts"),
+).href;
 
 const M = mock as unknown as {
   module: (s: string, o: Record<string, unknown>) => void;
@@ -93,6 +96,33 @@ test("⚠️ anche seminaBuiltins butta la cache dopo aver scritto", async () =>
   const { seminaBuiltins } = (await import(SEMINA)) as Semina;
   const esito = await seminaBuiltins();
   assert.equal(esito.inseriti, 0); // coda vuota = tutte già presenti
+  assert.equal(registro.at(-1), "revalidate:template-thumb");
+});
+
+test("⚠️ la semina ripara la miniatura SVG di un builtin già presente — e solo quella", async () => {
+  // I cinque modelli nati nel database (voce 233) stanno nel file con gli id
+  // UUID di produzione: la semina li trova «già presenti» e il DO NOTHING li
+  // lascerebbe con la miniatura SVG del vecchio seed, cioè col buco su
+  // /modelli. Qui la coda simula: ogni INSERT non inserisce (riga presente),
+  // e l'UPDATE guardato (solo se la miniatura è ancora SVG — la guardia sta
+  // nella WHERE) ripara SOLO la Storia. Le altre righe non si sfiorano.
+  pulisci();
+  const { seminaBuiltins } = (await import(SEMINA)) as Semina;
+  const { BUILTIN_TEMPLATES } = (await import(BUILTIN)) as {
+    BUILTIN_TEMPLATES: Array<{ id: string; name: string }>;
+  };
+  const STORIA = "d1c0317e-8d03-419b-9970-b2f11b8adae5";
+  risposte = [[]]; // l'upsert dell'account ufficiale
+  for (const t of BUILTIN_TEMPLATES) {
+    risposte.push([]); // INSERT: già presente
+    risposte.push(t.id === STORIA ? [{ id: t.id, name: t.name }] : []); // UPDATE guardato
+  }
+  const esito = await seminaBuiltins();
+  assert.equal(esito.inseriti, 0);
+  assert.deepEqual(esito.miniatureRiparate, [
+    { id: STORIA, name: "Storia · Saldi -40%" },
+  ]);
+  // e il colpo alla cache resta DOPO tutte le scritture
   assert.equal(registro.at(-1), "revalidate:template-thumb");
 });
 

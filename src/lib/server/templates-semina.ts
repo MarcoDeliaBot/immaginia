@@ -80,6 +80,7 @@ export const seminaBuiltins = async () => {
   `);
   let inseriti = 0;
   const giaPresenti: string[] = [];
+  const miniatureRiparate: Array<{ id: string; name: string }> = [];
   for (const t of BUILTIN_TEMPLATES) {
     const r = await db.execute(sql`
       INSERT INTO "project"
@@ -91,11 +92,39 @@ export const seminaBuiltins = async () => {
       ON CONFLICT ("id") DO NOTHING
       RETURNING "id"
     `);
-    if (rowsOf(r).length > 0) inseriti++;
-    else giaPresenti.push(t.id);
+    if (rowsOf(r).length > 0) {
+      inseriti++;
+      continue;
+    }
+    giaPresenti.push(t.id);
+    // ── LA RIGA GIÀ PRESENTE CON LA MINIATURA SVG SI RIPARA QUI (voce 233) ──
+    // I cinque modelli nati nel database entrano nel file con GLI STESSI id di
+    // produzione: la semina li trova «già presenti», e il DO NOTHING — giusto
+    // per nomi e riserve di Marco — li lascerebbe per sempre con la miniatura
+    // SVG del vecchio seed, cioè col buco su /modelli (la rotta immagine
+    // rifiuta gli SVG apposta). Stessa guardia doppia di riparaMiniatureSeed:
+    // si tocca SOLO la miniatura, e SOLO se è ancora SVG — un nome cambiato
+    // dal pannello o una miniatura già vera non si sfiorano, e il rilancio è
+    // innocuo. `updatedAt` resta com'è, per la ragione detta sopra.
+    const rip = await db.execute(sql`
+      UPDATE "project"
+      SET "thumbnailUrl" = ${t.thumbnailUrl}
+      WHERE "id" = ${t.id}
+        AND "thumbnailUrl" LIKE ${SVG}
+      RETURNING "id", "name"
+    `);
+    for (const riga of rowsOf(rip) as Array<{ id: string; name: string }>) {
+      miniatureRiparate.push(riga);
+    }
   }
   const cacheInvalidata = buttaCacheMiniature();
-  return { totale: BUILTIN_TEMPLATES.length, inseriti, giaPresenti, cacheInvalidata };
+  return {
+    totale: BUILTIN_TEMPLATES.length,
+    inseriti,
+    giaPresenti,
+    miniatureRiparate,
+    cacheInvalidata,
+  };
 };
 
 export const riparaMiniatureSeed = async () => {
