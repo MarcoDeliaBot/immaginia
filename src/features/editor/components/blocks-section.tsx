@@ -3,9 +3,15 @@
 // ─────────────────────────────────────────────────────────────────────────────
 // BLOCCHI DI CONTENUTO E «I MIEI BLOCCHI» — la sezione (27/7, voci C2 e C3).
 //
-// Sta nel pannello Elementi, accanto a forme e statistiche: è lì che si va a
-// cercare «una cosa da mettere nel foglio». Una voce nuova nella barra per
-// quattro blocchi sarebbe rumore.
+// ── DOVE STA, E PERCHÉ NON DOVE STAVA (voce 176, 26/8) ──
+// Sta nel pannello **Testi**. Ci è arrivata per decisione di Marco, e il motivo
+// si vede aprendo i quattro blocchi: intestazione, invito all'azione, citazione
+// e piede sono testo già impaginato, non forme. In Elementi (dove la 144-A gli
+// aveva dato una card fra Forme e Tabelle) chi cercava «una scritta pronta»
+// non li trovava mai. Una voce nuova nella barra per quattro blocchi sarebbe
+// comunque rumore: il posto giusto è dentro un pannello che c'è già.
+// ⛔ Un posto SOLO. Se ricompare anche in Elementi, metà delle persone guarda
+// nella stanza vuota — è esattamente il difetto che la 144-A aveva creato.
 //
 // ── PERCHÉ IL LIMITE È SCRITTO NEL PANNELLO ──
 // «I miei blocchi» vivono nel browser, non nel database: cambiando computer non

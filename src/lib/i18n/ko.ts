@@ -1013,7 +1013,6 @@ export const ko: Record<TranslationKey, string> = {
   "shapes.cat.decor": "장식",
   "shapes.cat.charts": "차트",
   "shapes.cat.tables": "표",
-  "shapes.cat.blocks": "블록",
   "shapes.cat.numbers": "숫자",
   "tema.aspetto": "모양",
   "tema.chiaro": "라이트",

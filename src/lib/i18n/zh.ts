@@ -1013,7 +1013,6 @@ export const zh: Record<TranslationKey, string> = {
   "shapes.cat.decor": "装饰",
   "shapes.cat.charts": "图表",
   "shapes.cat.tables": "表格",
-  "shapes.cat.blocks": "内容块",
   "shapes.cat.numbers": "数字",
   "tema.aspetto": "外观",
   "tema.chiaro": "浅色",

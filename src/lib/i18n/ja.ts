@@ -1013,7 +1013,6 @@ export const ja: Record<TranslationKey, string> = {
   "shapes.cat.decor": "装飾",
   "shapes.cat.charts": "グラフ",
   "shapes.cat.tables": "表",
-  "shapes.cat.blocks": "ブロック",
   "shapes.cat.numbers": "数字",
   "tema.aspetto": "外観",
   "tema.chiaro": "ライト",

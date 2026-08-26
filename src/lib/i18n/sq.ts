@@ -96,7 +96,6 @@ export const sq: Record<TranslationKey, string> = {
   "shapes.cat.decor": "Dekorime",
   "shapes.cat.charts": "Grafikë",
   "shapes.cat.tables": "Tabela",
-  "shapes.cat.blocks": "Blloqe",
   "shapes.cat.numbers": "Numra",
   "tema.aspetto": "Pamja",
   "tema.chiaro": "E çelët",

@@ -99,7 +99,6 @@ export const it: Record<TranslationKey, string> = {
   "shapes.cat.decor": "Decori",
   "shapes.cat.charts": "Grafici",
   "shapes.cat.tables": "Tabelle",
-  "shapes.cat.blocks": "Blocchi",
   "shapes.cat.numbers": "Numeri",
   "tema.aspetto": "Aspetto",
   "tema.chiaro": "Chiaro",

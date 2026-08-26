@@ -99,7 +99,6 @@ export const fi: Record<TranslationKey, string> = {
   "shapes.cat.decor": "Koristeet",
   "shapes.cat.charts": "Kaaviot",
   "shapes.cat.tables": "Taulukot",
-  "shapes.cat.blocks": "Lohkot",
   "shapes.cat.numbers": "Luvut",
   "tema.aspetto": "Ulkoasu",
   "tema.chiaro": "Vaalea",

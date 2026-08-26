@@ -106,6 +106,10 @@ export const EDITOR_PLUGIN_MANIFEST = [
       icon: Type,
       defaultVisible: true,
       configurable: true,
+      // Voce 176 (26/8): i blocchi di contenuto vivono in questo pannello, e
+      // le prove devono poterlo aprire senza agganciarsi all'etichetta
+      // tradotta — che cambia in 36 lingue.
+      testId: "sidebar-text",
     },
   },
   {

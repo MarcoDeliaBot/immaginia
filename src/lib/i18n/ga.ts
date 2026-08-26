@@ -99,7 +99,6 @@ export const ga: Record<TranslationKey, string> = {
   "shapes.cat.decor": "Maisiúcháin",
   "shapes.cat.charts": "Cairteacha",
   "shapes.cat.tables": "Táblaí",
-  "shapes.cat.blocks": "Blocanna",
   "shapes.cat.numbers": "Uimhrí",
   "tema.aspetto": "Cuma",
   "tema.chiaro": "Geal",

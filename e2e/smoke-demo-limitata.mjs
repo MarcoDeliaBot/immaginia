@@ -371,10 +371,11 @@ try {
   check(!p.url().includes("/collaboration/"), "«Collabora» non naviga verso un progetto che non esiste");
 
   // ── 4. «I MIEI BLOCCHI»: IL SEME NON SI VEDE, E NON SI TOCCA ──────────────
-  if (await apriPannello("shapes", '[data-testid="shapes-search"]')) {
-    // Voce 144-B (18/8): la sezione vive nella sua vista — si entra dalla card
-    await p.locator('[data-testid="cat-card-blocks"]').click();
-    await p.waitForSelector('[data-testid="blocks-section"]', { timeout: 15_000 });
+  // Voce 176 (26/8): la sezione NON e' piu' in Elementi — sta sotto i Testi,
+  // per decisione di Marco. Il pannello da aprire e' quello, e la prova del
+  // seme (un blocco salvato da una sessione vera) vale identica: cambia la
+  // stanza, non il divieto.
+  if (await apriPannello("text", '[data-testid="blocks-section"]')) {
     const testoBlocchi = await p.locator('[data-testid="blocks-section"]').innerText();
     check(!testoBlocchi.includes("BLOCCO-STORICO"), "il blocco di una sessione vera NON compare in demo");
     check(await p.locator('[data-testid="my-blocks-empty"]').count() === 1, "l'elenco «I miei blocchi» e' vuoto");

@@ -1,6 +1,6 @@
 # CONTINUA.md — Stato del progetto Immaginia (per riprendere il lavoro)
 
-> Aggiornato: **25 agosto 2026** · ultima release numerata: roadmap
+> Aggiornato: **26 agosto 2026** · ultima release numerata: roadmap
 > 2026.08.03-103. Questo file È la memoria del progetto.
 > ⚠️ **La versione è ferma al 3 agosto e la data no, ed è giusto così**: dal 3/8
 > le consegne escono **senza numero di release**, quindi il numero non misura
@@ -23,6 +23,70 @@
 > `registraDizionarioExtra`. Il controllo in `check-quality-budgets.mjs` lo
 > pretende, e `e2e/smoke-i18n-estratti.mjs` apre in browser ogni superficie
 > estratta per verificare che non compaia una chiave grezza al posto del testo.
+
+
+## 26 agosto 2026 — voce 176: i blocchi di contenuto traslocano sotto i Testi
+
+**Il fatto.** La voce 176 era mezza fatta e nessuno lo aveva scritto. La metà dei
+numeri era stata consegnata il 19/8 — «Numeri e statistiche» ha una categoria sua
+in Elementi, con l'icona `Hash` e la card `cat-card-numbers` — mentre la riga di
+dettaglio in ROADMAP.md continuava a dire «🔴 NON INIZIATA». Oggi è stata fatta
+l'altra metà, quella che Marco aveva deciso il 18/8: **«Blocchi contenuto» va
+sotto i Testi.**
+
+**Che cosa è cambiato, in tre file.** In `shape-sidebar.tsx` è sparita la card
+`cat-card-blocks`, è sparita la voce `"blocks"` dal tipo `ElemView` ed è sparita
+la riga che renderizzava `<BlocksSection>`; in `text-sidebar.tsx` la stessa
+sezione è stata montata in coda allo scorrevole, dopo gli stili pronti; in
+`editor-plugin-manifest.ts` il pannello Testi ha guadagnato
+`testId: "sidebar-text"`. La chiave `shapes.cat.blocks` non la usa più nessuno ed
+è stata tolta da **tutti e 36** i dizionari: `Record<TranslationKey, string>` è
+esatto, quindi o esce da tutti o `tsc` si rompe.
+
+**Perché sotto i Testi e non in Elementi.** I quattro blocchi sono intestazione,
+invito all'azione, citazione e piede: testo già impaginato, non forme. La #144-A
+gli aveva dato una card in Elementi il 18/8 ed era un miglioramento rispetto a
+prima (stavano in coda a *ogni* vista); la decisione di Marco è più recente e la
+ribalta. ⚠️ Un posto solo: se la card riapparisse in Elementi, metà delle persone
+guarderebbe nella stanza vuota — che è esattamente il difetto che la #144-A
+esisteva per chiudere.
+
+**Il difetto trovato per strada, e vale più della voce.** I controlli della
+#144-B in `e2e/smoke-elem-menu.mjs` stavano **in coda al file, dopo
+`process.exit()`**: riga irraggiungibile, browser già chiuso da `finally`. Dal
+18/8 non hanno eseguito una sola volta, e non hanno mai fallito — hanno taciuto.
+È la stessa famiglia del `page.route` che intercetta una richiesta che non parte:
+una verifica che non gira non si vede, perché il verde arriva lo stesso. Adesso
+quei controlli stanno dentro il `try`, riscritti per la disposizione nuova, e non
+si limitano a guardare che la sezione ci sia: contano
+`canvas.getObjects()` prima e dopo un clic su «Intestazione», perché una funzione
+si può benissimo spostare in una stanza dove nessuno preme più il pulsante.
+Aggiornate per lo stesso motivo `smoke-editor-additions.mjs` e
+`smoke-demo-limitata.mjs`, che entravano dalla card vecchia.
+
+**Verificato.** `npx tsc --noEmit` pulito sui file toccati (⚠️ l'unico errore in
+uscita era `src/app/api/[[...route]]/images.ts`, lavoro non committato di un
+altro agente presente nello stesso albero: non è mio e non è stato toccato);
+`node scripts/check-roadmap-consistency.mjs` verde 968/968; `npm run lint`
+pulito; `npm run build` con `NEXT_PUBLIC_E2E=true` verde. E **le tre suite del
+browser sono state eseguite davvero**, contro quella build servita da
+`next start` su una porta libera — non la 3000, che in questo momento può essere
+di un altro agente: `smoke-elem-menu` 10/10, `smoke-editor-additions` 19/19,
+`smoke-demo-limitata` verde. Il controllo che conta è l'ultimo di
+`smoke-elem-menu`: dal pannello Testi un blocco **cade davvero nel foglio**
+(`canvas.getObjects()` cresce), che è la differenza fra «la sezione si vede» e
+«la funzione funziona».
+
+⚠️ **Il typecheck si fa altrove, e va detto perché.** Nell'albero canonico c'è
+il lavoro non committato di un altro agente (`images.ts`, `providers.ts`,
+`image-sidebar.tsx`), e `images.ts` era a metà di una modifica: `tsc` usciva con
+un errore di sintassi **suo**. Verifiche fatte in un `git worktree` staccato sul
+commit di questa voce, così il rosso di un altro non diventa il mio e — più
+importante — il suo lavoro non viene toccato da nessun `stash`, `checkout` o
+`reset`.
+
+**Resta aperto.** Solo la pubblicazione. Finché non è pubblicata, la voce resta
+🟡 e la riga di ROADMAP.md lo dice.
 
 
 ## 25 agosto 2026 — dieci rami fusi in `integra/25-agosto`, portati alla soglia del push
