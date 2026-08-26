@@ -79,7 +79,7 @@ const pulisci = (t) =>
 const PARZIALI = new Set([
   "4", "6", "9", "10", "25", "29", "32", "33", "35", "36", "37",
   "38", "40", "42", "53", "61", "64",
-  "67", "68", "71", "78", "82", "89", "90", "91", "93", "94", "15", "69", "92", "137",
+  "67", "68", "71", "78", "82", "89", "90", "91", "93", "94", "15", "69", "92",
   "95", "97", "100", "101", "102", "110", "112", "113", "115",
   "117", "121", "122", "123", "126", "127", "128",
   "119", "120", "132", "134", "136", "139", "140",
@@ -185,7 +185,6 @@ const PROSSIMI_ESPLICITI = new Map([
   ["134", "Prototipare due sessioni sullo stesso progetto con presenza e CRDT, confrontare trasporto gestito e VPS su costi/affidabilità, poi provare convergenza, permessi e riconnessione senza perdite."],
   ["135", "Costruire rimozione dalla raccolta e archivio separato con ricetta completa, cifratura, accessi motivati e scadenze; prima dell'attivazione far validare Privacy, basi giuridiche, durate e procedura autorità."],
   ["136", "Completare il prototipo del core PhotoBook e della prima proposta intelligente: import robusto, curation, famiglie estetiche, geometria unica editor/PDF e prova di stampa. Non introdurre un secondo canvas o renderer senza una misura che lo giustifichi."],
-  ["137", "Definire una ricevuta canonica dell'ultimo deploy riuscito e far leggere la stessa sorgente ad Admin e footer; distinguere sempre versione online e checkout in preparazione, con prove su successo, fallimento e commit locale avanti."],
   ["138", "Completare foglio vuoto guidato, ricerca trasversale, preferiti/recenti comuni, upload font sicuro e catalogo template/layout. Sono già verdi localmente 8 mosaici, quantità vere, 9 grafici, icone animate e 12 coppie tipografiche."],
   ["139", "Aprire un grafico già inserito e modificarne dati, assi, legenda, etichette, palette/Brand Kit e riepilogo accessibile; poi provare riapertura, undo ed export. I 9 tipi e l'import testo/CSV/TSV/JSON sono già verdi localmente."],
   ["140", "Ampliare i preset già verdi con adesivi animati a provenienza verificata, preferiti, velocità, riduci movimento, fallback statico e una matrice chiara degli export. Le 12.294 icone MIT sono già animabili come SVG senza duplicare il catalogo."],

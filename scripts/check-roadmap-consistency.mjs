@@ -4781,10 +4781,6 @@ const CODA_CANONICA = [
   // iniziato, ma non diventa una promessa pubblica finche' il prototipo e la
   // prova di stampa non dimostrano qualita' tecnica, estetica e d'uso.
   { voce: 136, nome: "PhotoBook da fotografie a un libro gia bello", stato: "Immaginia PhotoBook da fotografie a un libro gia bello", pubblica: null },
-  // 14/8: il pannello di pubblicazione non deve confondere il commit locale con
-  // quello realmente online. La ricevuta dell'ultimo deploy riuscito alimenta
-  // Admin e footer; la preparazione compare soltanto quando i due stati divergono.
-  { voce: 137, nome: "versione online e ultimo aggiornamento", stato: "Versione online e data dell ultimo aggiornamento", pubblica: "Versione online e ultimo aggiornamento" },
   // 16/8 — #143 interna (infrastruttura di prova, fuori dalla roadmap pubblica): pubblica:null.
   // 14/8: confronto chiesto da Marco con HyCanvas e Presenton. La prima voce
   // rende finalmente visibile il valore gia' presente; le altre tre chiudono
@@ -5340,6 +5336,15 @@ for (const voce of CODA_CANONICA) {
 // quella coda sta promettendo il passato. La frase e' scelta corta e propria
 // della voce — non una parola comune che apparirebbe per caso.
 const CHIUSE = [
+  // ── 26/8: la 137, ricontrollata a freddo e chiusa. La ricevuta canonica la
+  // porta la build stessa (`onlineReceipt()`), Admin e piede del sito leggono
+  // quella sorgente sola, e le prove coprono i tre scenari: checkout uguale al
+  // deploy, checkout avanti, ricevuta assente. La home resta senza riga per
+  // decisione di Marco: e' una pagina pubblicitaria e ha un piede suo.
+  // ⚠️ La frase non e' il TITOLO, che sopravvive barrato in STATO.html: e' la
+  // promessa, che li' e' stata tolta. Ripetere il titolo renderebbe questo
+  // controllo rosso per costruzione.
+  { nome: "versione online e ultimo aggiornamento (26/8)", frase: "devono comparire numero, commit breve" },
   // ── 26/8: la 233, chiusa nel pomeriggio — l'export psql di Marco ha
   // portato le cinque tele vere, e i modelli sono entrati in BUILTIN_TEMPLATES
   // con gli UUID di produzione (stesso id: la semina trova la riga presente
@@ -5529,6 +5534,7 @@ check(
 // cita la promessa per dire che e' morta la farebbe risorgere agli occhi del
 // controllo. Sbagliato una volta il 27/7 con il `data-testid` del menu schede.
 const CHIUSE_PUBBLICHE = [
+  { nome: "versione online, consegnata (26/8)", frase: "Versione online e ultimo aggiornamento" },
   { nome: "formati nativi, consegnati (26/8)", frase: "Formati nativi verificati" },
   { nome: "critica dalla pagina pubblica (voce 45)", frase: "hiedere una critica dalla pagina pubblica" },
   { nome: "editoriale completo e RTL/CJK (rel. 100)", frase: "Editoriale completo delle quattro homepage" },

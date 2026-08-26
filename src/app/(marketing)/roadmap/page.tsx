@@ -47,6 +47,9 @@ const UPDATED_AT = "25 agosto 2026";
 // `lib/roadmap-voti.ts`; qui non ne resta nessuna copia.
 
 const delivered = [
+  // ── 26/8: la ricevuta di deploy e' consegnata e ricontrollata a freddo.
+  // Esce da `planned` nello stesso commit in cui entra qui.
+  "In fondo alle pagine pubbliche ci sono la versione online e il giorno e l’ora dell’ultimo aggiornamento davvero pubblicato — non quello che sta ancora sul computer di casa: quello si vede soltanto nel pannello, come versione in preparazione",
   // ── 26/8: la prova dal vivo sul sito vero ha chiuso la voce dei formati
   // nativi. Esce da `planned` nello stesso commit in cui entra qui.
   "La generazione di immagini funziona di nuovo, e ogni formato nasce nelle proporzioni richieste — quadrato, orizzontale, verticale, 3:4 e 4:3 — senza ritaglio e senza stiramento, di solito in 6–13 secondi",
@@ -616,10 +619,6 @@ const active = [
 // controllava NIENTE. Dal 29/7 ci sono quattro controlli al contrario in
 // `scripts/check-roadmap-consistency.mjs`: queste frasi non possono ricomparire.
 const planned = [
-  {
-    title: "Versione online e ultimo aggiornamento",
-    text: "Il pannello Admin e il footer mostreranno il numero di versione, il commit breve e la data dell'ultimo deploy riuscito leggendo la stessa ricevuta reale. Un commit presente soltanto sul computer Linux comparirà come versione in preparazione, mai come versione online.",
-  },
   {
     title: "Modalita' giorno e notte in tutto il sito",
     text: "Una sola scelta — Giorno, Notte o Sistema — per roadmap, pagine pubbliche, accesso, Dashboard, editor, strumenti e pannello Admin. La scelta resta memorizzata e nessuna pagina impone più un tema diverso.",
