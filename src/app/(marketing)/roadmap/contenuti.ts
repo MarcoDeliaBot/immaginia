@@ -129,7 +129,7 @@ const en: ContenutiRoadmap = {
     "Reusable styles with a chain of attribution, and memory collections that are private by default",
     "Smarter import and reflow: PSD text that stays text, slides that come back editable, layouts that adapt when the format changes",
     "Reliable saving, with a visible manual “Save now” and honest error states",
-    "Interface care across the board: a lighter dashboard, screens verified on phones, tidier panels",
+    "Interface care across the board: a lighter dashboard, tidier panels",
     "Speaking every language the home page promises, with no English leaking through",
     "A community that gives back: rewards you can feel, protected contacts between creators and clients, a feed that values quality and variety",
     "Commercial AI models inside the Pro plan, with fair-use limits that keep it sustainable",

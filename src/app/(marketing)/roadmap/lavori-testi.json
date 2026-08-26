@@ -212,6 +212,14 @@
     "214": {
       "en": "Text with the Punti texture can be selected and edited like any other",
       "it": "Il testo con la trama Punti si seleziona e si modifica come tutti gli altri"
+    },
+    "137": {
+      "en": "The version you are running and the date of the last update, shown in the admin panel and the footer, straight from the deploy receipt",
+      "it": "La versione che stai usando e la data dell'ultimo aggiornamento, nel pannello Admin e nel footer, prese dalla ricevuta reale del deploy"
+    },
+    "67": {
+      "en": "Every dashboard screen verified on phones at 320, 375 and 414 px — no overflow, nothing off-screen, touch targets big enough",
+      "it": "Ogni schermata della Dashboard verificata su telefono a 320, 375 e 414 px: niente overflow, niente fuori schermo, tocchi abbastanza grandi"
     }
   },
   "inCorso": [
@@ -301,10 +309,9 @@
     {
       "voci": [
         "82",
-        "67",
         "176"
       ],
-      "en": "Interface care across the board: a lighter dashboard, screens verified on phones, tidier panels",
+      "en": "Interface care across the board: a lighter dashboard, tidier panels",
       "it": "Cura dell'interfaccia dappertutto: una dashboard più leggera, schermate verificate da telefono, pannelli in ordine, gerarchia del testo più chiara e contrasti misurati"
     },
     {
