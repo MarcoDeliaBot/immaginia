@@ -3222,5 +3222,27 @@
   ],
   "fill.grad.direzione": [
     "fr"
+  ],
+  "table.allinea.centro": [
+    "ca",
+    "lt"
+  ],
+  "table.dati": [
+    "cs",
+    "da",
+    "mt",
+    "no",
+    "sv"
+  ],
+  "table.tema.minimo": [
+    "da",
+    "de",
+    "fr",
+    "no",
+    "ro",
+    "sv"
+  ],
+  "table.tema.ambra": [
+    "nl"
   ]
 }
