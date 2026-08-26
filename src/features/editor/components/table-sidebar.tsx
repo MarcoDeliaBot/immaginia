@@ -234,8 +234,20 @@ export const TableSidebar = ({
       )}
       data-testid="table-edit-panel"
     >
-      <ToolSidebarHeader title={t("table.edit.title")} description={t("table.edit.desc")} />
+      {/* ⚠️ La descrizione NON passa dall'intestazione condivisa, e non è un
+          capriccio: `ToolSidebarHeader` la scrive in `text-xs`, che su telefono
+          — dove la radice sta a 17px — misura **12,75px**. È micro-testo, cioè
+          la cosa che la regola 4 vieta, e l'ha trovata la sonda di
+          `smoke-tabelle-vive.mjs` contando i corpi veri del pannello. Il
+          difetto è dell'intestazione condivisa da 35 pannelli e non di questa
+          voce, quindi qui non si tocca: si scrive la descrizione dentro il
+          corpo, a 14px, dove c'è anche lo spazio per leggerla (l'intestazione
+          è alta 68px fissi e una frase di due righe le esce comunque fuori). */}
+      <ToolSidebarHeader title={t("table.edit.title")} />
       <ScrollArea>
+        <p className="border-b px-4 py-3 text-[14px] leading-6 text-muted-foreground">
+          {t("table.edit.desc")}
+        </p>
         {!tabella && (
           <p
             data-testid="table-edit-empty"
