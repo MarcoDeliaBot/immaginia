@@ -344,9 +344,9 @@ Environment Variables**, non su GitHub.
 1. Uno screenshot non scrivibile (EACCES) ha fermato una pubblicazione →
    ogni scatto su disco passa da `scattoDiagnostico` (e2e-base.mjs), che avvisa
    e va avanti; `check-sintassi-prove.mjs` vieta `screenshot` con `path` diretto.
-2. `PUBBLICA_MAIN` col trattino basso, e «push annullato» non diceva cosa era
-   arrivato: mezz'ora rifatta → il cancello mostra atteso e ricevuto (troncato
-   a 40, solo stampabili); un rifiuto che non mostra cosa ha ricevuto si ripete.
+2. «PUBBLICA MAIN» scritto col trattino basso al posto dello spazio, e «push
+   annullato» non diceva cosa era arrivato: mezz'ora rifatta → il cancello mostra
+   atteso e ricevuto (troncato a 40, solo stampabili); un rifiuto muto si ripete.
 3. Il build è morto di SIGSEGV a swap piena ed è sembrato un rosso del codice →
    `check-build-warnings.mjs` racconta il crollo da macchina con RAM e swap del
    momento, rifà UN giro dichiarandolo nel log, esce 139 se ricrolla.
