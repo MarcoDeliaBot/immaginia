@@ -126,7 +126,7 @@ export const uk: Record<TranslationKey, string> = {
   "props.imgStyle.shadow.color": "Колір тіні",
   "settings.rail": "Елементи бічної панелі",
   "settings.pannelli": "Приховані панелі",
-  "settings.pannelli.desc": "Виберіть, які панелі приховати: смугу сторінок, нотатки та історію, нижню панель. Тут ви їх знову відкриєте; ця панель ніколи не ховається. Гарячі клавіші: Alt+P, Alt+N, Alt+B",
+  "settings.pannelli.desc": "Вибері, які панелі приховати: смугу сторінок, нотатки та історію, нижню панель. Тут ви їх знову відкриєте; ця панель ніколи не ховається. Гарячі клавіші: Alt+P, Alt+N, Alt+B",
   "settings.pannello.pagine": "Смуга сторінок",
   "settings.pannello.dock": "Панель нотаток і історії",
   "settings.pannello.barra": "Нижня панель",

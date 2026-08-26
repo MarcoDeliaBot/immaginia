@@ -126,7 +126,7 @@ export const de: Record<TranslationKey, string> = {
   "props.imgStyle.shadow.color": "Schattenfarbe",
   "settings.rail": "Seitenleisten-Elemente",
   "settings.pannelli": "Ausgeblendete Bereiche",
-  "settings.pannelli.desc": "Waehlen Sie, welche Bereiche ausgeblendet werden: Seitenleiste, Notizen und Verlauf, untere Leiste. Hier oeffnen Sie sie wieder; dieser Bereich blendet sich nie aus. Tastenkuerzel: Alt+P, Alt+N, Alt+B",
+  "settings.pannelli.desc": "Waehle, welche Bereiche ausgeblendet werden: Seitenleiste, Notizen und Verlauf, untere Leiste. Hier oeffnest du sie wieder; dieser Bereich blendet sich nie aus. Tastenkuerzel: Alt+P, Alt+N, Alt+B",
   "settings.pannello.pagine": "Seitenleiste",
   "settings.pannello.dock": "Notiz- und Verlaufsbereich",
   "settings.pannello.barra": "Untere Leiste",
