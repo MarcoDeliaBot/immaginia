@@ -339,6 +339,21 @@ Environment Variables**, non su GitHub.
   diceva 1,00 fra testo e fondo). Ogni sonda del contrasto porta un **controllo
   positivo** — bianco su nero deve dare 21,00 e `#767676` su bianco 4,54.
 
+## I quattro errori del 26/8 (una riga ciascuno, e la regola)
+
+1. Uno screenshot non scrivibile (EACCES) ha fermato una pubblicazione →
+   ogni scatto su disco passa da `scattoDiagnostico` (e2e-base.mjs), che avvisa
+   e va avanti; `check-sintassi-prove.mjs` vieta `screenshot` con `path` diretto.
+2. `PUBBLICA_MAIN` col trattino basso, e «push annullato» non diceva cosa era
+   arrivato: mezz'ora rifatta → il cancello mostra atteso e ricevuto (troncato
+   a 40, solo stampabili); un rifiuto che non mostra cosa ha ricevuto si ripete.
+3. Il build è morto di SIGSEGV a swap piena ed è sembrato un rosso del codice →
+   `check-build-warnings.mjs` racconta il crollo da macchina con RAM e swap del
+   momento, rifà UN giro dichiarandolo nel log, esce 139 se ricrolla.
+4. Tre agenti spenti dal guardiano mentre aspettavano un processo in silenzio →
+   chi aspetta scrive comunque nello stato ora + ultima riga del log del
+   processo (regola fissa che `blocchi.sh` accoda a ogni prompt).
+
 ## Gotcha (dal diario — già pagati una volta)
 - **ESLint rules-of-hooks**: una funzione chiamata `useX` è trattata come hook;
   chiamarla in un callback rompe il build. Rinominala (es. `createFromDesign`).
