@@ -51,6 +51,16 @@ export const KIND_LABELS: Record<ChangeKind, string> = {
 export const RELEASES: Release[] = [
   {
     date: "2026-08-26",
+    title: "La pagina dell'account dice il piano giusto anche a chi ha Ultra",
+    changes: [
+      {
+        kind: "corretto",
+        text: "Chi ha il piano Ultra leggeva «Piano Pro — Sei un membro Pro. Grazie!» nella scheda dell'abbonamento del proprio account. Ora la scheda dice Ultra, con il suo testo, in tutte le lingue. Il conteggio delle operazioni AI era già giusto, e chi usa le funzioni Pro grazie alla beta aperta continua a vedere quello che vedeva.",
+      },
+    ],
+  },
+  {
+    date: "2026-08-26",
     title: "La generazione di immagini funziona di nuovo, in tutti i formati",
     changes: [
       {

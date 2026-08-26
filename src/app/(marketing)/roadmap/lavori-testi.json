@@ -5,6 +5,10 @@
       "en": "Fixed template thumbnails now show up right away: the preview cache is cleared the moment a repair writes them",
       "it": "Le miniature dei modelli riparate si vedono subito: la cache delle anteprime si svuota nel momento in cui la riparazione le scrive"
     },
+    "235": {
+      "en": "The account page now shows the right plan to Ultra members: the subscription card said \"Pro\" to those on the highest tier",
+      "it": "La pagina dell'account ora mostra il piano giusto a chi ha Ultra: la scheda dell'abbonamento diceva «Pro» a chi ha il piano più alto"
+    },
     "166": {
       "en": "Share a project on WhatsApp from the Share menu — the review link is already written in the message",
       "it": "Un progetto si condivide su WhatsApp dal menu «Condividi»: il link di revisione è già scritto nel messaggio"

@@ -827,6 +827,7 @@ blocco»), con la **release 103**.
 | ✅ | ~~**212** — la chiave personale non regala più i poteri da amministratore~~ | **APERTA E CHIUSA il 23/8** — ramo `sicurezza/ambiti-chiave`, commit `eb845f93` fuso con `813ccc89`. La chiave personale riceveva **tutti e nove** gli ambiti a chiunque avesse fatto il login, e in `src/app/api/[[...route]]/mcp.ts` non esisteva nessun controllo che li leggesse: gli ambiti erano un'etichetta, non un cancello. Riparato in due fasi su `src/lib/api-token.ts` e `mcp.ts`, **con le prove viste rosse sul codice di ieri** prima di essere viste verdi su quello nuovo — che è l'unico modo di sapere se una prova aggancia davvero, ed è la lezione del proxy immagini del 27/7. ⚠️ **NON fatto, e va detto invece di essere lasciato intendere:** il censimento delle chiavi già emesse contro il database. Su questa macchina `DATABASE_URL` non esiste — dimostrato nel rapporto con un controllo positivo, non supposto — e la query resta pronta per una macchina che veda Neon. |
 | ✅ | ~~**231** — i quattro errori del 26/8 diventano cancelli~~ | **APERTA E CHIUSA il 26/8** (`46e9111e`, `f9a3c64b`, `b761a309`, `40603a78`, `cad154e4`). Tre pubblicazioni fermate in un giorno, due per errori evitabili; Marco ha chiesto di registrarli perche' non ci si caschi piu', e registrare non basta: un promemoria si ignora, un cancello no. Ogni lezione e' un controllo che si oppone da solo, con la prova rossa vista fallire prima della cura. **(1) Lo screenshot delle 12:44**: `smoke-ritorno-eliminato.mjs` morto su EACCES per un'immagine creata da un altro utente — gli scatti su disco passano da `scattoDiagnostico` di `e2e-base.mjs` (se non puo' scrivere avvisa e va avanti), 32 siti in 26 prove bonificati, guardia in `check-sintassi-prove.mjs` che vieta il ritorno del vecchio modo, prova in `tests/scatto-diagnostico.test.ts` (3/3 rosse prima, verdi dopo). **(2) La conferma delle 13:28**: 37 controlli verdi buttati da PUBBLICA_MAIN col trattino basso, e «push annullato» non diceva cosa era arrivato — il cancello di `immaginia-publish` mostra atteso e ricevuto, troncato a 40 caratteri e ripulito dei non stampabili; 17/17 in `test-local-publish.mjs`. **(3) Il segfault delle 13:22**: build morto di SIGSEGV a swap piena (4,0/4,0 GB, 31 MB liberi) e raccontato come un rosso del codice — `check-build-warnings.mjs` adesso lo dichiara crollo da macchina con RAM e swap del momento, rifa' UN giro dicendolo nel log, esce 139 se ricrolla, e non riprova MAI un rosso normale; tre casi in `tests/crollo-build.test.ts`. **(4) L'attesa silenziosa**: tre agenti spenti dal guardiano mentre aspettavano un processo — `blocchi.sh` accoda a ogni prompt la regola fissa (scrivi nello stato l'ora e l'ultima riga del log, o vieni spento), copia versionata in `scripts/local-linux/blocchi.sh`. Le quattro righe stanno anche in `CLAUDE.md`, dove gli agenti leggono. |
 | ✅ | ~~**232** — la cache che nascondeva le riparazioni delle miniature~~ | **APERTA E CHIUSA il 26/8** (`e352152c`). Misurato oggi in produzione: `POST /api/templates/ripara-miniature-seed` risponde «righeAggiornate: 23, rimaste: 5», e /modelli ricaricato mostra ancora **8** schede rotte — tre (Post · Beauty, Post · Palestra, Quadrato · Offerta) erano GIÀ a posto nel database, come la conta diretta `rimaste` dimostra. La rotta `/api/img/template/[id]` legge la miniatura attraverso `cachedPublicRead("template-thumb", …)` con TTL di un'ora, e nessuno buttava quella cache alla scrittura: chi ripara guarda, non vede niente cambiare, e non sa se ha sbagliato lui o il programma. La cura sta nel solco dei tre punti che già invalidano quando scrivono (`short-link`, `blog-store`, `page-content-store`): il tag vive in UN posto solo (`src/lib/server/miniatura-cache.ts`), la rotta lo importa come nome della cache, e `seminaBuiltins` e `riparaMiniatureSeed`, DOPO aver scritto, lo invalidano — col try che ha la ragione di `page-content-core` (15/8): `revalidateTag` fuori da una richiesta Next lancia («Invariant: static generation store missing»), e il guasto dell'invalidazione non deve MAI negare una scrittura confermata, quindi si dice nell'esito (`cacheInvalidata: false`) e nel log. La prova (`tests/miniature-cache.mock-test.ts`, `test:miniature-cache` dentro `check`) è stata vista rossa 5 su 5 prima della cura: l'ordine (prima TUTTE le scritture, poi il colpo alla cache), il guasto che non nega la riparazione, e il tag in un posto solo, verificato sui sorgenti. |
+| ✅ | ~~**235** — chi ha Ultra si vedeva scritto «Pro»~~ | **APERTA E CHIUSA il 26/8** (`c06eb6ab`). Segnalata da Marco con due schermate: il pannello admin diceva Ultra, `/account` «Piano Pro — Sei un membro Pro. Grazie!». L'admin diceva il vero: i tre rami della scheda (beta / Pro / gratis) non nominavano «ultra» da nessuna parte, e chi ce l'ha cadeva nel ramo `isPro`. La cura NON apre una fonte nuova: legge di più dalla STESSA risposta di `/api/quota-ai` che già separa il Pro della beta dal Pro pagato (il principio del 24/8, scritto sopra `proDallaBeta`), con la decisione estratta in `scheda-piano.ts` — funzione pura, finalmente agganciabile da una prova — e le chiavi `account.planUltra`/`account.ultraDesc` in TUTTI e 36 i dizionari, perché il tipo `Record<TranslationKey, string>` le impone tutte (in croato «Ultra plan» coincide con l'inglese come già «Pro plan»: identità dichiarata in `i18n-identita-legittime.json`). Il Pro dalla beta non cambia, e nemmeno l'Ultra REGALATO dalla beta: al pagante vale «gratis», quindi resta nel ramo beta, lontano dal portale Stripe che non ha — c'è la prova. Il contatore invece era GIUSTO: 1500 è il tetto di Ultra (`QUOTE.ultra.aiMese`, `listino.ts`), non quello di Pro; la decisione del 17/8 di scendere a 1.200 resta nella sua voce, aperta, e qui non si tocca. La prova (`tests/scheda-piano.test.ts`, 6 casi) è stata vista rossa prima della cura: il caso Ultra tornava `account.planPro` dove si attendeva `account.planUltra`. ⚠️ **Un difetto contiguo trovato e NON curato, di proposito**: chi ha Ultra ASSEGNATO dal pannello o da allowlist ha pagante «ultra» (`risolviPiano`), quindi vede «Gestisci fatturazione», ma `/api/subscriptions/billing` risponde 404 senza riga Stripe — la risposta di quota-ai porta solo `piano`, non la fonte, e la pagina non può distinguerlo dall'Ultra pagato. Preesisteva identico per il Pro assegnato: è una cura sua, da decidere a parte. |
 ---
 
 ### Miei — li posso fare da solo, non aspettano nessuno
@@ -1112,6 +1113,57 @@ release 75**, il 31/7. La sua sezione è più sotto.)*
 | **Chiavi OAuth, Stripe, certificato di posta, SSH del VPS, licenza dei contenuti** | Account personali. Guide pronte in `docs/CONFIGURAZIONE-SERVIZI-ESTERNI.md` e `LANCIO.md` |
 
 </details>
+
+---
+
+## ✅ 26 AGOSTO — voce 235: chi ha Ultra si vedeva scritto «Pro»
+
+<!-- changelog: si · 2026-08-26 -->
+
+Due schermate di Marco, stesso account: il pannello admin dice **Ultra**
+(colonna Piano), `/account` dice «**Piano Pro** — Sei un membro Pro. Grazie!».
+Non era un difetto dei dati — l'admin diceva il vero — ma della scritta: i tre
+rami della scheda dell'abbonamento (beta / Pro / gratis) non nominavano
+«ultra» da nessuna parte, quindi chi paga il piano più alto cadeva nel ramo
+`isPro` e leggeva il piano sbagliato. In nessuno dei 36 dizionari esisteva un
+testo per Ultra.
+
+La cura rispetta il principio scritto sopra `proDallaBeta` il 24/8 — la fonte
+dev'essere UNA sola — invece di aggirarlo: il piano arriva dalla stessa
+risposta di `/api/quota-ai` che riempie la barra delle operazioni, e quella
+risposta sa già dire «ultra» (è il piano PAGANTE: per l'Ultra regalato dalla
+beta vale «gratis», ed è ciò che lo tiene nel ramo beta, lontano dal portale
+Stripe che non ha). La decisione — quale titolo, quale descrizione, quale
+pulsante — esce dai ternari del JSX ed entra in `scheda-piano.ts`, funzione
+pura: il difetto è vissuto proprio perché nessuna prova poteva agganciare un
+ternario in mezzo al markup.
+
+- **La prova prima della cura**: `tests/scheda-piano.test.ts`, 6 casi, vista
+  ROSSA sulla logica fedele al codice di ieri — il caso Ultra tornava
+  `account.planPro` dove si attendeva `account.planUltra`. Poi 6/6. I casi
+  difendono anche ciò che NON doveva cambiare: il Pro della beta (testo della
+  beta, niente portale), il Pro pagante, il gratuito, e il guasto (quota non
+  arrivata → il testo di sempre, nessuna contraddizione a schermo).
+- **Le chiavi nuove in 36 dizionari**, non in due: ogni dizionario è
+  `Record<TranslationKey, string>`, il typecheck le impone tutte. Ricalcate
+  sulla forma che ogni lingua usa per il Pro; in croato «Ultra plan» coincide
+  con l'inglese come già «Pro plan», e l'identità è dichiarata dove si
+  dichiarano le altre.
+- **Il contatore era giusto e non si tocca**: «38 di 1500» è il tetto di
+  Ultra (`QUOTE.ultra.aiMese = 1_500`, `listino.ts`), non quello di Pro
+  (400). La decisione di Marco del 17/8 di portarlo a 1.200 resta nella sua
+  voce, ancora aperta: non era questo lavoro.
+
+⚠️ **Trovato e registrato, NON curato**: l'Ultra **assegnato** dal pannello o
+da allowlist ha pagante «ultra», quindi da oggi legge «Piano Ultra» (giusto)
+ma vede anche «Gestisci fatturazione» — e `/api/subscriptions/billing`
+risponde 404, perché una riga Stripe non c'è. La risposta di quota-ai porta
+solo `piano`, non la fonte: la pagina non può distinguere l'Ultra pagato
+dall'Ultra regalato a mano. Il buco preesisteva identico per il Pro
+assegnato, quindi non nasce da questa cura: è una voce sua, se Marco la vuole.
+
+Commit della cura: `c06eb6ab`. Cancelli: tsc pulito, eslint 0, test:i18n
+0 difetti, test:i18n-registro 13/13, prova nuova 6/6.
 
 ---
 

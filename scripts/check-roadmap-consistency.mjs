@@ -5352,6 +5352,13 @@ for (const voce of CODA_CANONICA) {
 // quella coda sta promettendo il passato. La frase e' scelta corta e propria
 // della voce — non una parola comune che apparirebbe per caso.
 const CHIUSE = [
+  // ── 26/8: la 235, aperta e chiusa nello stesso giro — la scheda del piano
+  // su /account non nominava «ultra»: chi paga il piano piu' alto leggeva
+  // «Piano Pro». Ora la scheda legge il piano pagante dalla stessa risposta
+  // della barra delle quote (una fonte sola, principio del 24/8), con la
+  // prova vista rossa prima della cura. Mai stata in coda: la frase e' il
+  // titolo della voce, nessuna promessa pubblica da spegnere.
+  { nome: "chi ha Ultra leggeva «Pro» (26/8)", frase: "chi ha Ultra si vedeva scritto «Pro»" },
   // ── 26/8: la 232, aperta e chiusa nello stesso giro — la riparazione
   // delle miniature scriveva nel database ma /modelli non cambiava: la
   // rotta delle anteprime legge da una cache di un'ora che nessuno buttava
