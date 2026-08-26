@@ -123,7 +123,7 @@ export const ru: Record<TranslationKey, string> = {
   "props.imgStyle.shadow.color": "Цвет тени",
   "settings.rail": "Элементы боковой панели",
   "settings.pannelli": "Скрытые панели",
-  "settings.pannelli.desc": "Выберите, какие панели скрыть: полосу страниц, заметки и историю, нижнюю панель. Здесь вы их снова откроете; эта панель никогда не прячется. Горячие клавиши: Alt+P, Alt+N, Alt+B",
+  "settings.pannelli.desc": "Выбери, какие панели скрыть: полосу страниц, заметки и историю, нижнюю панель. Здесь ты их снова откроешь; эта панель никогда не прячется. Горячие клавиши: Alt+P, Alt+N, Alt+B",
   "settings.pannello.pagine": "Полоса страниц",
   "settings.pannello.dock": "Панель заметок и истории",
   "settings.pannello.barra": "Нижняя панель",

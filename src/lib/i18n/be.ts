@@ -126,7 +126,7 @@ export const be: Record<TranslationKey, string> = {
   "props.imgStyle.shadow.color": "Колер ценю",
   "settings.rail": "Элементы бакавой панэлі",
   "settings.pannelli": "Схаваныя панэлі",
-  "settings.pannelli.desc": "Выберыце, якія панэлі схаваць: паласу старонак, нататкі і гісторыю, ніжнюю панэль. Тут вы іх зноў адкрыеце; гэта панэль ніколі не хаваецца. Гарачыя клавішы: Alt+P, Alt+N, Alt+B",
+  "settings.pannelli.desc": "Выберы, якія панэлі схаваць: паласу старонак, нататкі і гісторыю, ніжнюю панэль. Тут ты іх зноў адкроеш; гэта панэль ніколі не хаваецца. Гарачыя клавішы: Alt+P, Alt+N, Alt+B",
   "settings.pannello.pagine": "Паласа старонак",
   "settings.pannello.dock": "Панэль нататкаў і гісторыі",
   "settings.pannello.barra": "Ніжняя панэль",
