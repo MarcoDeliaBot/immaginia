@@ -59,6 +59,24 @@ import heroStudio from "./templates/hero-studio.json";
 import margheritaSpiegata from "./templates/margherita-spiegata.json";
 import offertaMartedi from "./templates/offerta-martedi.json";
 import spaghettiPomodoro from "./templates/spaghetti-pomodoro.json";
+// ── I CINQUE NATI NEL DATABASE (voce 233, 26/8) ─────────────────────────────
+// Esistevano SOLO nella tabella `project` di produzione — le cinque «rimaste»
+// della riparazione della 191 — con la miniatura SVG del vecchio seed:
+// /api/img/template/<id> rispondeva 422 e su /modelli si vedeva il buco.
+// Marco ha deciso di portarli DENTRO il repo, non solo di fotografarli: il
+// json e' l'export vero della tabella (la tela che la gente apre davvero),
+// non una ricostruzione a mano — mai coordinate che nessuno ha visto rendere.
+//
+// ⚠️ Gli id NON sono `builtin-*`: sono gli UUID con cui queste righe esistono
+// in produzione, tenuti APPOSTA. Con lo stesso id la semina li trova «gia'
+// presenti» invece di creare doppioni, la riga del database continua a
+// governare nome e stato come per ogni built-in, e gli indirizzi pubblici
+// /modelli/<categoria>/<slug> restano quelli di oggi.
+import storiaSaldi40 from "./templates/storia-saldi-40.json";
+import volantinoGrandeApertura from "./templates/volantino-grande-apertura.json";
+import slidePitch169 from "./templates/slide-pitch-16-9.json";
+import copertinaPodcast from "./templates/copertina-podcast.json";
+import menuDelGiornoA4 from "./templates/menu-del-giorno-a4.json";
 
 export type BuiltinTemplate = {
   id: string;
@@ -252,5 +270,50 @@ export const BUILTIN_TEMPLATES: BuiltinTemplate[] = [
     height: 1350,
     isPro: false,
     thumbnailUrl: "/templates/spaghetti-pomodoro.jpg",
+  },
+  {
+    id: "d1c0317e-8d03-419b-9970-b2f11b8adae5",
+    name: "Storia · Saldi -40%",
+    json: asJson(storiaSaldi40),
+    width: 1080,
+    height: 1920,
+    isPro: false,
+    thumbnailUrl: "/templates/storia-saldi-40.jpg",
+  },
+  {
+    id: "efc84cc3-3063-411c-b9eb-8e1151f8c5dd",
+    name: "Volantino · Grande apertura",
+    json: asJson(volantinoGrandeApertura),
+    width: 1240,
+    height: 1748,
+    isPro: false,
+    thumbnailUrl: "/templates/volantino-grande-apertura.jpg",
+  },
+  {
+    id: "18cf1245-12c5-45f1-ba60-898f6691530d",
+    name: "Slide · Pitch 16:9",
+    json: asJson(slidePitch169),
+    width: 1920,
+    height: 1080,
+    isPro: false,
+    thumbnailUrl: "/templates/slide-pitch-16-9.jpg",
+  },
+  {
+    id: "9bb1bc82-cd7d-46c8-a5a2-6dae607fa5b1",
+    name: "Copertina · Podcast",
+    json: asJson(copertinaPodcast),
+    width: 1080,
+    height: 1080,
+    isPro: false,
+    thumbnailUrl: "/templates/copertina-podcast.jpg",
+  },
+  {
+    id: "505b555e-7481-4618-ad53-1586371aca75",
+    name: "Menù del giorno · A4",
+    json: asJson(menuDelGiornoA4),
+    width: 1240,
+    height: 1754,
+    isPro: false,
+    thumbnailUrl: "/templates/menu-del-giorno-a4.jpg",
   },
 ];

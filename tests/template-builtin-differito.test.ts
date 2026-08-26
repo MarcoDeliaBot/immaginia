@@ -51,6 +51,12 @@ const IDS_ATTESI = [
   "builtin-margherita-spiegata",
   "builtin-offerta-martedi",
   "builtin-spaghetti-pomodoro",
+  // i cinque nati nel database (voce 233): id UUID di produzione, non builtin-*
+  "d1c0317e-8d03-419b-9970-b2f11b8adae5",
+  "efc84cc3-3063-411c-b9eb-8e1151f8c5dd",
+  "18cf1245-12c5-45f1-ba60-898f6691530d",
+  "9bb1bc82-cd7d-46c8-a5a2-6dae607fa5b1",
+  "505b555e-7481-4618-ad53-1586371aca75",
 ];
 
 // ── 1) [runtime] La prima apertura risolve il catalogo vero, completo, in cache
