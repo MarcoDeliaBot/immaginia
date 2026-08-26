@@ -1,6 +1,7 @@
 import { sql } from "drizzle-orm";
 
 import { db } from "@/db/drizzle";
+import { invalidaMiniatureTemplate } from "@/lib/server/miniatura-cache";
 import { rowsOf } from "@/lib/server/sql-rows";
 
 // ─────────────────────────────────────────────────────────────────────────────
@@ -36,9 +37,36 @@ import { rowsOf } from "@/lib/server/sql-rows";
 //    macchina il loro contenuto non si vede): id e nome, mai il contenuto,
 //    così chi lancia il comando sa esattamente che cosa resta da rifare a
 //    mano dall'editor.
+//
+// ⚠️ CHI SCRIVE LE MINIATURE BUTTA LA CACHE (26/8). La rotta
+// `/api/img/template/[id]` legge attraverso `cachedPublicRead` con TTL di
+// un'ora: senza il colpo alla cache, la riparazione scrive nel database e
+// /modelli continua a mostrare le schede rotte — misurato oggi: 23 righe
+// riparate, 8 rotte a schermo, di cui 3 GIÀ a posto. Chi ripara non può
+// distinguere «ho sbagliato io» da «il programma non funziona».
 // ─────────────────────────────────────────────────────────────────────────────
 
 const SVG = "data:image/svg+xml%";
+
+// Sta in una funzione perché la regola è una e le operazioni sono due — e
+// perché il try ha una ragione che non si deve perdere: `revalidateTag` fuori
+// da una richiesta Next lancia («Invariant: static generation store missing»,
+// misurato il 15/8 — la storia intera sta in `page-content-core.ts`). Il
+// guasto dell'invalidazione NON nega mai una scrittura confermata: si dice
+// nell'esito (`cacheInvalidata: false`) e nel log, e basta.
+const buttaCacheMiniature = () => {
+  try {
+    invalidaMiniatureTemplate();
+    return true;
+  } catch (errore) {
+    console.error(
+      "[templates-semina] scritto, ma la cache delle miniature non si è " +
+        "invalidata: /modelli resta indietro fino alla scadenza (un'ora)",
+      errore,
+    );
+    return false;
+  }
+};
 
 export const seminaBuiltins = async () => {
   const { BUILTIN_TEMPLATES } = await import(
@@ -66,7 +94,8 @@ export const seminaBuiltins = async () => {
     if (rowsOf(r).length > 0) inseriti++;
     else giaPresenti.push(t.id);
   }
-  return { totale: BUILTIN_TEMPLATES.length, inseriti, giaPresenti };
+  const cacheInvalidata = buttaCacheMiniature();
+  return { totale: BUILTIN_TEMPLATES.length, inseriti, giaPresenti, cacheInvalidata };
 };
 
 export const riparaMiniatureSeed = async () => {
@@ -109,5 +138,12 @@ export const riparaMiniatureSeed = async () => {
         AND "thumbnailUrl" LIKE ${SVG}
     `),
   ) as Array<{ id: string; name: string; width: number; height: number }>;
-  return { modelliNelSeed: seed.length, righeAggiornate, aggiornate, rimaste };
+  const cacheInvalidata = buttaCacheMiniature();
+  return {
+    modelliNelSeed: seed.length,
+    righeAggiornate,
+    aggiornate,
+    rimaste,
+    cacheInvalidata,
+  };
 };

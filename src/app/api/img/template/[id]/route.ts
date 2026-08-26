@@ -19,13 +19,19 @@ import { db } from "@/db/drizzle";
 import { projects } from "@/db/schema";
 import { interpretaMiniaturaServita } from "@/lib/miniatura";
 import { cachedPublicRead, TTL_IMMAGINE } from "@/lib/server/cached-read";
+import { TAG_MINIATURE_TEMPLATE } from "@/lib/server/miniatura-cache";
 
 // Gli header CDN qui sotto reggono gia' il grosso e la selezione porta via una
 // colonna sola: questa rotta era la meno grave delle cinque. La cache a monte
 // serve per i mancati colpi — deploy, regioni nuove, scadenza — dove altrimenti
 // si torna a leggere una miniatura dal database.
+//
+// Il tag arriva da `miniatura-cache.ts`, che è anche chi lo invalida quando
+// `templates-semina.ts` scrive: la stringa vive in UN posto solo, perché due
+// copie a mano divergono in silenzio e una cache col tag sbagliato non
+// protesta — semplicemente non si svuota mai (misurato il 26/8 in /modelli).
 const leggiMiniatura = cachedPublicRead(
-  "template-thumb",
+  TAG_MINIATURE_TEMPLATE,
   async (id: string) => {
     const rows = await db
       .select({ thumbnailUrl: projects.thumbnailUrl })
