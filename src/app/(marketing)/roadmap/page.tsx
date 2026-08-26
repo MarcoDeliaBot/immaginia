@@ -47,6 +47,9 @@ const UPDATED_AT = "25 agosto 2026";
 // `lib/roadmap-voti.ts`; qui non ne resta nessuna copia.
 
 const delivered = [
+  // ── 26/8: la prova dal vivo sul sito vero ha chiuso la voce dei formati
+  // nativi. Esce da `planned` nello stesso commit in cui entra qui.
+  "La generazione di immagini funziona di nuovo, e ogni formato nasce nelle proporzioni richieste — quadrato, orizzontale, verticale, 3:4 e 4:3 — senza ritaglio e senza stiramento, di solito in 6–13 secondi",
   // ── 24/8: le cinque richieste dell'editor di Marco, consegnate. Uscite da
   // `autonomous` nello stesso commit in cui entrano qui.
   "Un progetto si condivide anche su WhatsApp, dal menu «Condividi»: il link di revisione è già scritto nel messaggio, e chi lo riceve apre e commenta senza registrarsi",
@@ -616,10 +619,6 @@ const planned = [
   {
     title: "Versione online e ultimo aggiornamento",
     text: "Il pannello Admin e il footer mostreranno il numero di versione, il commit breve e la data dell'ultimo deploy riuscito leggendo la stessa ricevuta reale. Un commit presente soltanto sul computer Linux comparirà come versione in preparazione, mai come versione online.",
-  },
-  {
-    title: "Formati nativi verificati",
-    text: "Il controllo che rifiuta un quadrato sbagliato esiste; manca il risultato. In produzione 16:9, 9:16, 3:4 e 4:3 stanno tornando tutti 1024×1024. La voce si chiude quando ogni formato nasce davvero nelle proporzioni richieste, senza ritaglio o stiramento.",
   },
   {
     title: "Modalita' giorno e notte in tutto il sito",

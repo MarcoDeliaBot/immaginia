@@ -82,7 +82,7 @@ const PARZIALI = new Set([
   "67", "68", "71", "78", "82", "89", "90", "91", "93", "94", "15", "69", "92", "137",
   "95", "97", "100", "101", "102", "110", "112", "113", "115",
   "117", "121", "122", "123", "126", "127", "128",
-  "106", "119", "120", "132", "134", "136", "139", "140",
+  "119", "120", "132", "134", "136", "139", "140",
   // 14/8: la 105 e' implementata, verificata e integrata localmente su main
   // — build di produzione verde e prova anonima 60/60 — ma NON inviata e non
   // rilasciata: nessun deploy, nessuna verifica in produzione. «Parziale» e'
@@ -162,10 +162,6 @@ const PROSSIMI_ESPLICITI = new Map([
   // 17/8: il passo che stava qui chiedeva di «fissare o sostituire il percorso
   // di generazione che oggi restituisce 1024×1024». Era vero fino al 16/8 e non
   // lo e' piu': lo Space ufficiale e' la strada primaria e unica, i cinque
-  // preset passano width/height esatti e una risposta fuori misura viene
-  // rifiutata. Un prossimo passo che descrive un difetto gia' chiuso manda a
-  // rifare un lavoro fatto, ed e' il motivo per cui questa riga si riscrive.
-  ["106", "Lo Space ufficiale e' integrato in locale e verificato con i test. Restano la pubblicazione ufficiale e la prova autenticata dei cinque preset sui byte reali: finche' quella prova non e' verde la voce resta parziale."],
   ["107", "Aggiungere sul server una traduzione/ottimizzazione visiva italiano→inglese che conserva nomi, numeri, colori e negazioni; mostrare il prompt interpretato e usare l'originale se il passaggio fallisce."],
   ["109", "Progettare consenso Drive separato, cartella scelta e permesso minimo; salvare progetto modificabile e anteprima aggiornando lo stesso file. Verificare prima limiti e revisione OAuth di Google."],
   ["110", "Costruire una raccolta fissa di scene e un confronto su geometria, materiali, luce, fedeltà e proporzioni, così ogni cambio di modello rende visibile un peggioramento."],

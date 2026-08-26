@@ -51,6 +51,16 @@ export const KIND_LABELS: Record<ChangeKind, string> = {
 export const RELEASES: Release[] = [
   {
     date: "2026-08-26",
+    title: "La generazione di immagini funziona di nuovo, in tutti i formati",
+    changes: [
+      {
+        kind: "corretto",
+        text: "Generare un'immagine torna a produrre un'immagine: ogni formato — quadrato, orizzontale, verticale, 3:4 e 4:3 — nasce nelle proporzioni richieste, senza ritaglio e senza stiramento, di solito in 6–13 secondi. E se il servizio è lento la richiesta non muore più in silenzio: entro 50 secondi arriva una risposta chiara, con cui si può riprovare.",
+      },
+    ],
+  },
+  {
+    date: "2026-08-26",
     title: "Le pagine non si mescolano più tra loro",
     changes: [
       {

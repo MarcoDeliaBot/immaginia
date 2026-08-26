@@ -188,6 +188,10 @@
     "229": {
       "en": "An image you deleted and saved no longer comes back when you reopen the project: its two memories reconcile on open",
       "it": "Un'immagine cancellata e salvata non ricompare più riaprendo il progetto: le sue due memorie si riconciliano all'apertura"
+    },
+    "106": {
+      "en": "Image generation works again, and every format is born in the proportions you asked for — square, landscape, portrait, 3:4 and 4:3 — with no cropping or stretching, usually in 6–13 seconds",
+      "it": "La generazione di immagini funziona di nuovo, e ogni formato nasce nelle proporzioni richieste — quadrato, orizzontale, verticale, 3:4 e 4:3 — senza ritaglio e senza stiramento, di solito in 6–13 secondi"
     }
   },
   "inCorso": [

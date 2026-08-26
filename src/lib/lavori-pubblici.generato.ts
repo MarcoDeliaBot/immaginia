@@ -13,6 +13,7 @@ export type ConsegnaPubblica = {
 };
 
 export const CONSEGNE_PUBBLICHE: ConsegnaPubblica[] = [
+  { id: "106", data: "2026-08-26", en: "Image generation works again, and every format is born in the proportions you asked for — square, landscape, portrait, 3:4 and 4:3 — with no cropping or stretching, usually in 6–13 seconds", it: "La generazione di immagini funziona di nuovo, e ogni formato nasce nelle proporzioni richieste — quadrato, orizzontale, verticale, 3:4 e 4:3 — senza ritaglio e senza stiramento, di solito in 6–13 secondi" },
   { id: "198", data: "2026-08-26", en: "On the dark marketing pages, secondary and tertiary text are two distinct grays again — what matters reads first", it: "Sulle pagine scure, il testo secondario e quello di servizio tornano due grigi diversi: prima si legge quello che conta" },
   { id: "202", data: "2026-08-26", en: "The light overlays on dark surfaces now carry their own role, so restyling one area never changes another by accident", it: "I veli chiari sopra i fondi scuri hanno un ruolo loro: ritoccare un'area non cambia piu' l'altra per sbaglio" },
   { id: "221", data: "2026-08-26", en: "Shared links are short now — /s/<code>, with an alphabet free of look-alike characters and clicks counted from day one", it: "I link condivisi ora sono corti — /s/<codice>, con un alfabeto senza caratteri ambigui e i clic contati dal primo giorno" },

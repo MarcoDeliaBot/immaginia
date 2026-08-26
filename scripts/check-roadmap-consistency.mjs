@@ -4750,10 +4750,6 @@ const CODA_CANONICA = [
   { voce: 79, nome: "il cestino si svuota dopo 60 giorni", stato: "Il cestino si svuota da solo dopo 60 giorni", pubblica: "cestino si svuota da solo dopo 60 giorni" },
   // 11/8: sette richieste di Marco verificate sul checkout Linux. Restano
   // interne finche' non sono consegnate: un audit non diventa una promessa.
-  // 13/8: il collaudo vivo ha riaperto la 106. Misurare e rifiutare un file
-  // quadrato e' corretto, ma non consegna il rapporto richiesto: in produzione
-  // tutti e quattro i preset non quadrati sono tornati 1024x1024.
-  { voce: 106, nome: "proporzioni native realmente generate", stato: "Proporzioni native realmente generate", pubblica: "Formati nativi verificati" },
   { voce: 109, nome: "salvataggio visibile su Google Drive", stato: "Salvataggio visibile su Google Drive", pubblica: null },
   { voce: 110, nome: "qualita verificabile del Render 3D", stato: "Qualita verificabile del preset Render 3D", pubblica: null },
   // 12/8: copy approvato direttamente da Marco per /sign-in. La pagina e'
@@ -5347,6 +5343,13 @@ for (const voce of CODA_CANONICA) {
 // quella coda sta promettendo il passato. La frase e' scelta corta e propria
 // della voce — non una parola comune che apparirebbe per caso.
 const CHIUSE = [
+  // ── 26/8: la 106, chiusa dalla prova dal vivo di Marco sul sito vero — la
+  // generazione funziona in tutti i formati (6–13 s, punta a ~40), quindi il
+  // muro dei 60 s e' davvero caduto (197 confermata in produzione) e il token
+  // autentica. Margine annotato nella voce: la cura molla a 50 s cronometrati.
+  // (Riaperta il 13/8 proprio perche' in produzione i preset non quadrati
+  // tornavano 1024x1024: quella storia resta scritta nella voce.)
+  { nome: "proporzioni native, provate dal vivo (26/8)", frase: "generi davvero i cinque preset" },
   // ── 26/8: la 229, aperta e chiusa nello stesso giro — la foto cancellata
   // che tornava da sola: elimina perso per strada, storia riletta da cursore
   // 0 che rimaterializzava. Cura: riconciliazione (collabCursore) + sanatura.
@@ -5500,6 +5503,7 @@ check(
 // cita la promessa per dire che e' morta la farebbe risorgere agli occhi del
 // controllo. Sbagliato una volta il 27/7 con il `data-testid` del menu schede.
 const CHIUSE_PUBBLICHE = [
+  { nome: "formati nativi, consegnati (26/8)", frase: "Formati nativi verificati" },
   { nome: "critica dalla pagina pubblica (voce 45)", frase: "hiedere una critica dalla pagina pubblica" },
   { nome: "editoriale completo e RTL/CJK (rel. 100)", frase: "Editoriale completo delle quattro homepage" },
   { nome: "voto sulla roadmap (rel. 95)", frase: "voto e regole di moderazione" },
