@@ -270,6 +270,18 @@ export interface Editor {
   fineModificaSfondoPagina: () => boolean;
   setBackgroundGradient: (colors: string[], angleDeg: number) => void;
   applyGradientFill: (colors: string[], angleDeg: number) => void;
+  /** VOCE 230: gli stop espliciti (posizioni e direzione decise), e la
+      lettura del gradiente attivo per rieditarlo. */
+  applyGradientStops: (
+    stops: { offset: number; color: string }[],
+    angleDeg: number,
+    radiale?: boolean,
+  ) => void;
+  getActiveGradient: () => {
+    stops: { offset: number; color: string }[];
+    angleDeg: number;
+    radiale: boolean;
+  } | null;
   importSvgAsLayers: (svgText: string) => Promise<SvgImportResult>;
   importPsdAsLayers: (buffer: ArrayBuffer) => Promise<{
     imported: number;

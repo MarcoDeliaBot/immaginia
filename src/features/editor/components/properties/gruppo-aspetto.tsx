@@ -2,6 +2,7 @@
 
 import { fabric } from "fabric";
 import { ChevronDown } from "lucide-react";
+import { useState } from "react";
 
 import { Button } from "@/components/ui/button";
 import { ColorPicker } from "@/features/editor/components/color-picker";
@@ -43,6 +44,8 @@ import type {
 import { FRAMES, FrameName } from "@/features/editor/utils/frames";
 import { straightPathPoints } from "@/features/editor/utils/round-corners";
 import { TEXT_EFFECTS } from "@/features/editor/utils/text-effects";
+import { toast } from "sonner";
+
 import { useI18n } from "@/lib/i18n";
 import { cn } from "@/lib/utils";
 
@@ -67,6 +70,199 @@ import { cn } from "@/lib/utils";
 // L'ordine dentro il gruppo e' quello di prima, blocco per blocco: chi
 // conosceva il pannello ritrova le cose dove le aveva lasciate.
 // ──────────────────────────────────────────────────────────────────────────
+
+// ── L'EDITOR DI GRADIENTE (voce 230, 26/8) ──────────────────────────────────
+// Fin qui il gradiente si APPLICAVA ma non si DEFINIVA: la scheda apriva il
+// selettore di tinta unita, e un tocco su un campione cancellava il gradiente
+// in silenzio. Qui: gli stop (colore + posizione), la direzione, il tipo —
+// letti dal gradiente attivo e riapplicati sul vivo. Il motore accetta N
+// colori da sempre (applicaGradienteStops); ora l'interfaccia lo raggiunge.
+const EditorGradiente = ({
+  editor,
+  iniziale,
+}: {
+  editor: Editor | undefined;
+  iniziale: { stops: { offset: number; color: string }[]; angleDeg: number; radiale: boolean };
+}) => {
+  const { t } = useI18n();
+  const [stops, setStops] = useState(iniziale.stops);
+  const [angolo, setAngolo] = useState(iniziale.angleDeg);
+  const [radiale, setRadiale] = useState(iniziale.radiale);
+
+  // ogni modifica si vede SUBITO: il gradiente viene riapplicato alla
+  // selezione ad ogni gesto (l'undo di fabric copre il passo indietro).
+  const applica = (nuoviStops = stops, nuovoAngolo = angolo, nuovaRadiale = radiale) => {
+    editor?.applyGradientStops(nuoviStops, nuovoAngolo, nuovaRadiale);
+  };
+
+  const cambiaStop = (i: number, parziale: Partial<{ offset: number; color: string }>) => {
+    const next = stops.map((s, j) => (j === i ? { ...s, ...parziale } : s));
+    setStops(next);
+    applica(next);
+  };
+
+  const aggiungiStop = () => {
+    if (stops.length >= 6) return;
+    const ord = [...stops].sort((a, b) => a.offset - b.offset);
+    // la nuova tappa entra nel buco piu' largo, a meta' di esso
+    let pos = 0.5;
+    let maxBuco = -1;
+    for (let i = 0; i < ord.length - 1; i += 1) {
+      const buco = ord[i + 1].offset - ord[i].offset;
+      if (buco > maxBuco) {
+        maxBuco = buco;
+        pos = ord[i].offset + buco / 2;
+      }
+    }
+    const next = [...stops, { offset: Math.round(pos * 100) / 100, color: "#ffffff" }];
+    setStops(next);
+    applica(next);
+  };
+
+  const togliStop = (i: number) => {
+    if (stops.length <= 2) return;
+    const next = stops.filter((_, j) => j !== i);
+    setStops(next);
+    applica(next);
+  };
+
+  return (
+    <div data-testid="gradient-editor" className="space-y-3">
+      {/* l'anteprima e' il gradiente stesso, costruito come lo costruisce fabric */}
+      <div
+        data-testid="gradient-preview"
+        className="h-8 rounded-md ring-1 ring-inset ring-black/10"
+        style={
+          radiale
+            ? {
+                backgroundImage: `radial-gradient(circle, ${[...stops]
+                  .sort((a, b) => a.offset - b.offset)
+                  .map((s) => `${s.color} ${Math.round(s.offset * 100)}%`)
+                  .join(", ")})`,
+              }
+            : {
+                backgroundImage: `linear-gradient(${angolo}deg, ${[...stops]
+                  .sort((a, b) => a.offset - b.offset)
+                  .map((s) => `${s.color} ${Math.round(s.offset * 100)}%`)
+                  .join(", ")})`,
+              }
+        }
+      />
+
+      {/* il tipo: lineare o radiale */}
+      <div className="grid grid-cols-2 gap-1">
+        {(
+          [
+            [false, "fill.grad.lineare"],
+            [true, "fill.grad.radiale"],
+          ] as const
+        ).map(([valore, etichetta]) => (
+          <button
+            key={etichetta}
+            type="button"
+            data-testid={`grad-type-${valore ? "radial" : "linear"}`}
+            onClick={() => {
+              setRadiale(valore);
+              applica(stops, angolo, valore);
+            }}
+            className={cn(
+              "rounded-md border py-1.5 text-[12px] font-medium transition",
+              radiale === valore
+                ? "border-primary/60 bg-primary/5 text-marchio-testo"
+                : "border-border text-muted-foreground hover:text-foreground",
+            )}
+          >
+            {t(etichetta)}
+          </button>
+        ))}
+      </div>
+
+      {/* la direzione, solo per il lineare */}
+      {!radiale && (
+        <label className="flex items-center justify-between gap-2 text-[12px] text-muted-foreground">
+          <span>{t("fill.grad.direzione")}</span>
+          <span className="flex items-center gap-2">
+            <input
+              type="range"
+              min={0}
+              max={360}
+              step={5}
+              value={angolo}
+              data-testid="grad-angle"
+              onChange={(e) => {
+                const v = Number(e.target.value);
+                setAngolo(v);
+                applica(stops, v);
+              }}
+              className="w-32"
+            />
+            <span className="w-12 text-right tabular-nums text-foreground">{angolo}°</span>
+          </span>
+        </label>
+      )}
+
+      {/* gli stop: colore e posizione */}
+      <div className="space-y-1.5">
+        {[...stops]
+          .sort((a, b) => a.offset - b.offset)
+          .map((s, i) => (
+            <div key={`${s.color}-${i}`} className="flex items-center gap-2">
+              <input
+                type="color"
+                value={s.color.startsWith("#") ? s.color : "#ffffff"}
+                onChange={(e) => {
+                  const next = stops.map((x, j) => (j === i ? { ...x, color: e.target.value } : x));
+                  setStops(next);
+                  applica(next);
+                }}
+                className="size-7 cursor-pointer rounded border border-border bg-transparent"
+                aria-label={t("fill.grad.colore")}
+              />
+              <input
+                type="range"
+                min={0}
+                max={100}
+                value={Math.round(s.offset * 100)}
+                data-testid={`grad-stop-${i}`}
+                onChange={(e) => {
+                  const next = stops.map((x, j) =>
+                    j === i ? { ...x, offset: Number(e.target.value) / 100 } : x,
+                  );
+                  setStops(next);
+                  applica(next);
+                }}
+                className="flex-1"
+              />
+              <span className="w-10 text-right text-[11px] tabular-nums text-muted-foreground">
+                {Math.round(s.offset * 100)}%
+              </span>
+              {stops.length > 2 && (
+                <button
+                  type="button"
+                  onClick={() => togliStop(i)}
+                  aria-label={t("fill.grad.togli")}
+                  className="text-muted-foreground transition hover:text-foreground"
+                >
+                  ×
+                </button>
+              )}
+            </div>
+          ))}
+        {stops.length < 6 && (
+          <button
+            type="button"
+            data-testid="grad-add-stop"
+            onClick={aggiungiStop}
+            className="w-full rounded-md border border-dashed border-border py-1.5 text-[12px] text-muted-foreground transition hover:text-foreground"
+          >
+            + {t("fill.grad.aggiungi")}
+          </button>
+        )}
+      </div>
+    </div>
+  );
+};
+
 export const GruppoAspetto = ({
   editor,
   selected,
@@ -140,6 +336,15 @@ export const GruppoAspetto = ({
 }) => {
   const { t } = useI18n();
 
+  // VOCE 230: un tocco su una tinta piena quando c'e' un gradiente NON lo
+  // cancella piu' in silenzio — lo sostituisce e lo dice, con l'undo a portata.
+  const applicaConAvviso = (c: string) => {
+    if (fillDisplay.kind === "gradient") {
+      toast.warning(t("fill.gradReplaced"));
+    }
+    applyFill(c);
+  };
+
   // Il valore da mostrare accanto al titolo chiuso: in parole, mai in codice.
   const valoreRiempimento =
     fillDisplay.kind === "gradient"
@@ -203,23 +408,48 @@ export const GruppoAspetto = ({
           />
         </button>
 
-        {/* color picker completo (qualsiasi colore, con opacità) */}
-        {fillPickerOpen && (
-          <div data-testid="fill-picker">
-            <ColorPicker
-              value={fillDisplay.solid ?? currentColor}
-              onChange={(c) => applyFill(c)}
-              onPickFromCanvas={editor ? () => editor.pickColorFromCanvas() : undefined}
-            />
-          </div>
-        )}
+        {/* VOCE 230: il fill è un gradiente? La scheda apre L'EDITOR di
+            gradiente — stop, posizioni, direzione — non più il selettore di
+            tinta unita che cancellava tutto al primo tocco. Sotto resta la
+            via per tornare alla tinta piena, adesso con un avviso. */}
+        {fillPickerOpen && fillDisplay.kind === "gradient" && (() => {
+          const grad = editor?.getActiveGradient?.();
+          if (grad) {
+            return (
+              <>
+                <div data-testid="fill-picker">
+                  <EditorGradiente editor={editor} iniziale={grad} />
+                </div>
+                <p className="text-min text-muted-foreground pt-2">
+                  {t("fill.grad.solidHint")}
+                </p>
+                <div data-testid="fill-picker-solido">
+                  <ColorPicker
+                    value={currentColor}
+                    onChange={(c) => applicaConAvviso(c)}
+                    onPickFromCanvas={editor ? () => editor.pickColorFromCanvas() : undefined}
+                  />
+                </div>
+              </>
+            );
+          }
+          return (
+            <div data-testid="fill-picker">
+              <ColorPicker
+                value={fillDisplay.solid ?? currentColor}
+                onChange={(c) => applyFill(c)}
+                onPickFromCanvas={editor ? () => editor.pickColorFromCanvas() : undefined}
+              />
+            </div>
+          );
+        })()}
 
         {/* campioni rapidi: lo swatch attivo è evidenziato */}
         <div className="flex flex-wrap gap-2">
           {SWATCHES.map((c) => (
             <button
               key={c}
-              onClick={() => applyFill(c)}
+              onClick={() => applicaConAvviso(c)}
               aria-label={c}
               data-testid={`fill-swatch-${c}`}
               style={{ background: c }}

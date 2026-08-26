@@ -3203,5 +3203,24 @@
   ],
   "media.tab.video": [
     "de"
+  ],
+  "fill.grad.radiale": [
+    "ca",
+    "da",
+    "de",
+    "es",
+    "fr",
+    "no",
+    "pt",
+    "ro",
+    "sv"
+  ],
+  "fill.grad.lineare": [
+    "de",
+    "pt",
+    "sq"
+  ],
+  "fill.grad.direzione": [
+    "fr"
   ]
 }
