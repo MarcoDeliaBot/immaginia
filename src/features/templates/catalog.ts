@@ -1,12 +1,13 @@
 // ─────────────────────────────────────────────────────────────────────────────
 // CATALOGO TEMPLATE per la SEO (LEVA 1, 22/7) — la fonte unica per le pagine
-// pubbliche /modelli. Unisce i template BUILT-IN (10 di sistema) e quelli
+// pubbliche /modelli. Unisce i template BUILT-IN (dal file, o dalla loro riga
+// di database una volta seminati — voce 192, vedi buildCatalog) e quelli
 // DINAMICI del DB (project con isTemplate=true), li raggruppa in categorie
 // dedotte dal FORMATO (nessun campo categoria esiste ancora) e genera gli
 // slug. Server-only: usa `db`. Avvolto in unstable_cache (ISR) come la landing.
 // ─────────────────────────────────────────────────────────────────────────────
 import { unstable_cache } from "next/cache";
-import { and, desc, eq, isNotNull, isNull } from "drizzle-orm";
+import { and, desc, eq, inArray, isNotNull, isNull, sql } from "drizzle-orm";
 
 import { db } from "@/db/drizzle";
 import { projects } from "@/db/schema";
@@ -155,21 +156,56 @@ export const slugify = (s: string): string =>
 export const dimLabel = (w: number, h: number): string => `${w} × ${h}`;
 
 const buildCatalog = async (): Promise<CatalogTemplate[]> => {
-  const builtins: CatalogTemplate[] = BUILTIN_TEMPLATES.map((t) => ({
-    id: t.id,
-    name: t.name,
-    width: t.width,
-    height: t.height,
-    isPro: t.isPro,
-    thumb: t.thumbnailUrl,
-    categorySlug: categorySlugOf(t.width, t.height),
-    slug: slugify(t.name),
-    source: "builtin" as const,
-    metaName: t.name,
-  }));
-
+  // ── LA RIGA DEL DATABASE GOVERNA IL BUILT-IN, QUANDO ESISTE (voce 192) ──
+  // La semina (`POST /api/templates/seed-builtins`) porta i built-in nella
+  // tabella `project` con gli stessi id, così il pannello admin li può
+  // rinominare, riservare o togliere. Da quel momento la verità è la riga:
+  // il file resta il ripiego per chi non è ancora stato seminato e per quando
+  // il database non risponde. Tre vincoli, tutti qui:
+  //   • gli INDIRIZZI non si sdoppiano e non si spostano: il built-in tiene
+  //     il suo posto in fila (ordine del file) anche quando i dati vengono
+  //     dalla riga, e finché il nome non cambia lo slug è lo stesso;
+  //   • niente doppioni: le righe con id da built-in NON rientrano fra i
+  //     dinamici;
+  //   • «tolto dal pannello» vale davvero: la riga esiste ma è cancellata o
+  //     spubblicata → il modello sparisce dal catalogo, il file non lo
+  //     resuscita. Per questo la domanda sulle righe built-in NON filtra su
+  //     `deletedAt`/`isTemplate`: deve vedere anche chi è stato tolto.
+  const builtinIds = BUILTIN_TEMPLATES.map((t) => t.id);
+  const righeBuiltin = new Map<
+    string,
+    {
+      name: string;
+      width: number;
+      height: number;
+      isPro: boolean | null;
+      tolto: boolean;
+      thumbPercorso: string | null;
+      updatedAt: Date | null;
+    }
+  >();
   let dynamic: CatalogTemplate[] = [];
   try {
+    const perBuiltin = await db
+      .select({
+        id: projects.id,
+        name: projects.name,
+        width: projects.width,
+        height: projects.height,
+        isPro: projects.isPro,
+        tolto: sql<boolean>`(${projects.deletedAt} IS NOT NULL OR ${projects.isTemplate} IS NOT TRUE)`,
+        // Solo un PERCORSO nostro viaggia fino al catalogo: una miniatura
+        // data-URL (autosave dall'editor) resta nel database e la serve
+        // `/api/img/template/:id` — mai megabyte di base64 dentro l'HTML.
+        thumbPercorso: sql<string | null>`CASE
+          WHEN ${projects.thumbnailUrl} LIKE '/%' AND ${projects.thumbnailUrl} NOT LIKE '//%'
+          THEN ${projects.thumbnailUrl} ELSE NULL END`,
+        updatedAt: projects.updatedAt,
+      })
+      .from(projects)
+      .where(inArray(projects.id, builtinIds));
+    for (const r of perBuiltin) righeBuiltin.set(r.id, r);
+
     const rows = await db
       .select({
         id: projects.id,
@@ -189,21 +225,61 @@ const buildCatalog = async (): Promise<CatalogTemplate[]> => {
       )
       .orderBy(desc(projects.updatedAt))
       .limit(500);
-    dynamic = rows.map((t) => ({
-      id: t.id,
-      name: t.name,
-      width: t.width,
-      height: t.height,
-      isPro: !!t.isPro,
-      thumb: `/api/img/template/${encodeURIComponent(t.id)}`,
-      categorySlug: categorySlugOf(t.width, t.height),
-      slug: slugify(t.name),
-      source: "db" as const,
-      metaName: t.name,
-      aggiornatoIl: t.updatedAt ? new Date(t.updatedAt).toISOString() : null,
-    }));
+    dynamic = rows
+      .filter((t) => !righeBuiltin.has(t.id))
+      .map((t) => ({
+        id: t.id,
+        name: t.name,
+        width: t.width,
+        height: t.height,
+        isPro: !!t.isPro,
+        thumb: `/api/img/template/${encodeURIComponent(t.id)}`,
+        categorySlug: categorySlugOf(t.width, t.height),
+        slug: slugify(t.name),
+        source: "db" as const,
+        metaName: t.name,
+        aggiornatoIl: t.updatedAt ? new Date(t.updatedAt).toISOString() : null,
+      }));
   } catch {
     // Neon irraggiungibile (es. build con URL fittizia): solo i built-in.
+  }
+
+  const builtins: CatalogTemplate[] = [];
+  for (const t of BUILTIN_TEMPLATES) {
+    const riga = righeBuiltin.get(t.id);
+    if (riga?.tolto) continue; // tolto dal pannello: il file non lo resuscita
+    builtins.push(
+      riga
+        ? {
+            id: t.id,
+            name: riga.name,
+            width: riga.width,
+            height: riga.height,
+            isPro: !!riga.isPro,
+            thumb:
+              riga.thumbPercorso ??
+              `/api/img/template/${encodeURIComponent(t.id)}`,
+            categorySlug: categorySlugOf(riga.width, riga.height),
+            slug: slugify(riga.name),
+            source: "db" as const,
+            metaName: riga.name,
+            aggiornatoIl: riga.updatedAt
+              ? new Date(riga.updatedAt).toISOString()
+              : null,
+          }
+        : {
+            id: t.id,
+            name: t.name,
+            width: t.width,
+            height: t.height,
+            isPro: t.isPro,
+            thumb: t.thumbnailUrl,
+            categorySlug: categorySlugOf(t.width, t.height),
+            slug: slugify(t.name),
+            source: "builtin" as const,
+            metaName: t.name,
+          },
+    );
   }
 
   // slug unico dentro la stessa categoria: in caso di collisione, suffisso id.

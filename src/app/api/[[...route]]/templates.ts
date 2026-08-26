@@ -176,6 +176,36 @@ const app = new Hono()
     } catch (e) {
       return c.json({ ok: false, error: String(e).slice(0, 200) }, 500);
     }
+  })
+  // ── LA SEMINA DEI BUILT-IN (voce 192) e LA RIPARAZIONE DELLE MINIATURE DEL
+  // SEED (voce 191). Stessa autenticazione della fabbrica qui sopra: chiave di
+  // setup o superuser. Il lavoro sui dati sta in `lib/server/templates-semina`
+  // (import dinamico: non pesa sul cold-start delle altre rotte); qui resta il
+  // permesso, che è la sola cosa che una rotta deve sapere. POST, non GET:
+  // scrivono — anche se in modo idempotente e rilanciabile.
+  .post("/seed-builtins", async (c) => {
+    if (!hasSetupKey(c) && !(await isSuperuser(c))) {
+      return c.json({ error: "Unauthorized" }, 401);
+    }
+    try {
+      const { seminaBuiltins } = await import("@/lib/server/templates-semina");
+      return c.json({ ok: true, ...(await seminaBuiltins()) });
+    } catch (e) {
+      return c.json({ ok: false, error: String(e).slice(0, 300) }, 500);
+    }
+  })
+  .post("/ripara-miniature-seed", async (c) => {
+    if (!hasSetupKey(c) && !(await isSuperuser(c))) {
+      return c.json({ error: "Unauthorized" }, 401);
+    }
+    try {
+      const { riparaMiniatureSeed } = await import(
+        "@/lib/server/templates-semina"
+      );
+      return c.json({ ok: true, ...(await riparaMiniatureSeed()) });
+    } catch (e) {
+      return c.json({ ok: false, error: String(e).slice(0, 300) }, 500);
+    }
   });
 
 export default app;
