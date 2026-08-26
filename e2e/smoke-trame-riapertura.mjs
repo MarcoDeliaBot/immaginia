@@ -120,6 +120,9 @@ const statoTesto = (p) =>
       esiste: !!t,
       texture: t?.textTexture ?? null,
       fillVivo: !!(f && typeof f === "object" && typeof f.toLive === "function"),
+      // VOCE 213: il colore di base scelto deve restare quello, al rientro —
+      // non il ripiego viola scuro di quando il ricordo si perdeva.
+      baseRicordato: t?.effectBaseFill ?? null,
     };
   });
 
@@ -184,6 +187,10 @@ try {
   check(
     rientro.fillVivo && coloriRientro > 6,
     `4) e SI VEDE: il motivo e' stato ridisegnato all'apertura (${coloriRientro} colori)`,
+  );
+  check(
+    typeof rientro.baseRicordato === "string" && rientro.baseRicordato !== "#1A1533",
+    `4b) VOCE 213: il colore di base scelto e' quello che torna (${rientro.baseRicordato}), non il ripiego`,
   );
   await p2.context().close();
 } catch (e) {

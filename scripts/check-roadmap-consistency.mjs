@@ -4642,7 +4642,6 @@ const CODA_CANONICA = [
   // illeggibile proprio a chi la legge. `null` lo DICHIARA; una stringa vuota
   // sarebbe passata lo stesso (`includes("")` è sempre vero) senza dire perché.
   { voce: 42, nome: "sesto split e as any", stato: "Sesto split", pubblica: null },
-  { voce: 46, nome: "WebCodecs al posto di ffmpeg.wasm", stato: "Valutare WebCodecs", pubblica: null },
   // ═════════════════════════════════════════════════════════════════════════
   // LE RICHIESTE DI MARCO DEL 5 AGOSTO — 51, 52, 53, 54 e 55
   // ═════════════════════════════════════════════════════════════════════════
@@ -4850,8 +4849,6 @@ const CODA_CANONICA = [
   { voce: 183, nome: "url localizzate per ogni pagina", stato: "URL localizzate per ogni pagina, funzione ed elemento", pubblica: null },
   { voce: 184, nome: "creator proposta economica interna", stato: "Programma Creator proposta economica INTERNA", pubblica: null },
   { voce: 185, nome: "video importato invisibile nuovo", stato: "Il video importato non si vede", pubblica: null },
-  { voce: 213, nome: "trama testo non torna", stato: "La trama del testo non torna riaprendo il progetto", pubblica: null },
-  { voce: 214, nome: "trama punti non selezionabile", stato: "Il testo con la trama Punti non si riesce a selezionare", pubblica: null },
   // ── 24/8: le sei voci delle misure serali. Tutte `pubblica: null`: la 215
   // e' un difetto di sicurezza APERTO (mai su una pagina pubblica), le altre
   // sono manutenzione interna. Righe aggiunte il 25/8: erano entrate in
