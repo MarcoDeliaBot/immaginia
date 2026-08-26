@@ -1,4 +1,4 @@
-import { neon } from "@neondatabase/serverless";
+import { neon, neonConfig } from "@neondatabase/serverless";
 import { drizzle } from "drizzle-orm/neon-http";
 
 // ─────────────────────────────────────────────────────────────────────────────
@@ -66,6 +66,18 @@ export const risolviConnessione = (grezza: string | undefined): string => {
   }
   return connessione ?? RIPIEGO_BUILD;
 };
+
+// ── IL BANCO DI PROVA LOCALE (voci 191/192, 26/8) ───────────────────────────
+// Su questo clone nessuna DATABASE_URL raggiunge Neon (misurato il 7/8:
+// «provato in locale» era impossibile per tutto ciò che tocca il database).
+// Con DB_LOCALE_FINTO impostata, il driver manda le sue POST {query, params}
+// al finto endpoint locale di `scripts/db-locale-finto.mjs` — un Postgres
+// vero (PGlite) che parla il protocollo HTTP di Neon. La variabile nei
+// deployment NON esiste: in produzione questo blocco non fa niente, e non
+// c'è nessun ripiego silenzioso — o la imposti, o il driver va da Neon.
+if (process.env.DB_LOCALE_FINTO) {
+  neonConfig.fetchEndpoint = process.env.DB_LOCALE_FINTO;
+}
 
 const sql = neon(risolviConnessione(process.env.DATABASE_URL));
 export const db = drizzle(sql);
