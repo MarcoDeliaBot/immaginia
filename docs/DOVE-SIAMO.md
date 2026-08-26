@@ -27,7 +27,7 @@
 
 | Totale attivo | Non iniziate | Parziali | In lavorazione | Bloccate | Posso farle io | Condivise/esterne |
 |---:|---:|---:|---:|---:|---:|---:|
-| **128** | **30** | **75** | **1** | **22** | **84** | **44** |
+| **127** | **29** | **75** | **1** | **22** | **83** | **44** |
 
 ## Lista operativa completa, in ordine di priorità
 
@@ -160,10 +160,9 @@
 | **125** | 🔴 **NON INIZIATA** | 🤖 Io | **226** | **Non si possono nascondere i pannelli dell'editor — *chiesto da Marco il 25/8: barra pagine, note e cronologia, scorciatoie da tastiera*** | La prova che serve: nascondere, chiudere il progetto, riaprire, controllare che sia rimasto nascosto e che si possa riaprire. |
 | **126** | 🔴 **NON INIZIATA** | 🤖 Io | **228** | **Su /modelli le miniature dei modelli del database si rompono — *visto da Marco il 26/8 in produzione: decine di schede col rettangolo rotto del browser al posto della grafica*** | Delle due strade la scelta e' la (2): rigenerare in raster — mai SVG servito dal nostro dominio, la lettura resta stretta. |
 | **127** | 🔴 **NON INIZIATA** | 🤖 Io | **230** | **Il gradiente si applica ma non si definisce: la scheda «Gradiente» del pannello apre il selettore della tinta unita — *segnalato da Marco il 26/8 con schermata: testo selezionato, riempimento a gradiente, il pannello mostra la scheda giusta ma sotto si apre il selettore di UN colore*** | Quindi il gradiente si puo' *applicare* ma non definire: si resta con quello che ha scelto il programma. |
-| **128** | 🔴 **NON INIZIATA** | 🤖 Io | **233** | **I cinque modelli nati nel database entrano nel catalogo — *deciso da Marco il 26/8: portarli dentro, non solo fotografarli*** | Stato: 🟡 PARZIALE — bloccata sul confine del database, serve l'export di Marco. |
 
 <details>
-<summary><strong>Apri i dettagli completi delle 128 attività</strong></summary>
+<summary><strong>Apri i dettagli completi delle 127 attività</strong></summary>
 
 ### 1 · 132 · Modalità giorno/notte unica in tutto il sito — *chiesta da Marco il 13/8 dopo il collaudo di /roadmap*
 
@@ -1471,16 +1470,6 @@
 
 ---
 
-### 128 · 233 · I cinque modelli nati nel database entrano nel catalogo — *deciso da Marco il 26/8: portarli dentro, non solo fotografarli*
-
-**🔴 NON INIZIATA** · **🤖 Io**
-
-**Prossimo passo:** Stato: 🟡 PARZIALE — bloccata sul confine del database, serve l'export di Marco.
-
-**Confine completo:** Stato: 🟡 PARZIALE — bloccata sul confine del database, serve l'export di Marco. Tipi: ✨ nuova implementazione · 🔧 miglioramento tecnico. Chi sono: Storia · Saldi -40% (1080×1920), Volantino · Grande apertura (1240×1748), Slide · Pitch 16:9 (1920×1080), Copertina · Podcast (1080×1080), Menù del giorno · A4 (1240×1754) — le cinque «rimaste» della riparazione della 191, nate direttamente nella tabella project di produzione, senza traccia nel repo (non in BUILTIN_TEMPLATES, non in templates-seed.json). Miniatura ancora SVG del vecchio seed → /api/img/template/<id> risponde 422 e su /modelli si vede il buco. Fatto oggi (26/8): i cinque id raccolti dalle pagine pubbliche /modelli/<categoria>/<slug> (stanno nella tabella della sezione datata); verificato con chiamate vere che il json della tela NON si raggiunge da qui — GET /api/projects/templates/<id> risponde 401 senza sessione (rotta chiusa apposta il 2/8, «modelli per abbonati»), l'HTML non incorpora il disegno, /d/<id> legge public_design e non project, e il database di produzione da questa macchina non si vede (CLAUDE.md, 7/8). Il gesto che resta a Marco: UNA riga psql, scritta pronta nella sezione datata del 26/8, che esporta i cinque id in un file json. Col file in mano la strada e' decisa: destinazione BUILTIN_TEMPLATES (il catalogo vero — templates-seed.json lo legge solo la riparazione, lezione della 227); miniature rese nell'editor vero imitando scripts/renders-seed.mjs e renders-ristorazione.mjs (ritaglio di toDataURL in pixel della VISTA, viewportTransform applicata; JPEG qualità ~0,82, 30–63 kB come le altre, mai PNG); categorie dalla formula categorySlugOf: storie-e-reel, poster-e-volantini ×2, presentazioni-e-banner, post-instagram — combaciano con le pagine vive. Criterio di chiusura: i cinque su /modelli con miniatura vera e categoria giusta, tests/modelli-ristorazione.test.ts verde sul catalogo allargato. Collegamenti: #191 (le cinque «rimaste»), #228 (la sonda delle schede rotte), voce 227 (il precedente: i tre modelli ristorazione), voce 232 (la cache che nascondeva le riparazioni).
-
----
-
 </details>
 
 ## Completate — non tornano nella coda
@@ -1572,6 +1561,7 @@ posizione a ciò che resta da fare.
 | ✅ **COMPLETATA** | **225** | **dal pannello Livelli non si potevano scegliere piu' elementi, e provandoci la selezione spariva** | CHIUSA il 26/8 (a91fcf3b). Riprodotta sul pannello vecchio: 10 verifiche rosse su 10. Erano due mancanze insieme: il clic faceva sempre setActiveObject (nessun Ctrl/Cmd, nessun Maiusc), e l'evidenziazione confrontava con getActiveObject() — per una selezione… |
 | ✅ **COMPLETATA** | **227** | **i modelli nuovi finivano in un file che non legge nessuno** | CHIUSA il 26/8 (a29de7e1, e 30196b63 per gli hero). Il 25/8 i tre modelli per la ristorazione erano stati scritti in src/data/templates-seed.json, che NESSUNO legge: l'unica citazione nel repo e' un commento della pagina immaginia-vs-canva. Marco ha aperto… |
 | ✅ **COMPLETATA** | **229** | **un'immagine cancellata e salvata ricompariva da sola alla riapertura** | CHIUSA il 26/8 (17dba3eb). Il racconto di Marco (26/8 mattina, progetto 0f26ce72 in produzione) riprodotto per intero in e2e PRIMA della cura, e la prova era rossa: si cancella l'immagine, si salva (il PATCH del json riesce), ma la POST della coda delle… |
+| ✅ **COMPLETATA** | **233** | **i cinque modelli nati nel database entrano nel catalogo** | CHIUSA il 26/8 (faa15857 il catalogo, e2ab9bb2 la semina). L'export psql di Marco è arrivato nel pomeriggio: tutti e cinque hanno la tela vera (6–11 oggetti, primo oggetto clip, font di sistema, nessuna immagine esterna) e sono entrati in BUILTIN_TEMPLATES con… |
 | ✅ **COMPLETATA** | **203** | **il contrasto notturno a 1,08 non era stato trovato** | CHIUSA il 23/8: il 1,08 È STATO TROVATO, ed era esattamente quello che la voce chiedeva. È #FFFFFF su #F5F6FA su /dev/dashboard-preview, su due elementi, di giorno e di notte allo stesso modo — e quel «allo stesso modo» è la firma della causa: non è un difetto… |
 | ✅ **COMPLETATA** | **204** | **nessuno misurava la trama sulla tela vera** | CHIUSA il 22/8 sera, e nessuno l'aveva segnata: commit f8ddf09f, fuso con 5d0b6716. La prova: e2e/smoke-tela-effetti-pixel.ts (27.459 byte) esiste e si lancia con npm run test:e2e:tela-pixel. La lettera disegnata da Fabric con la trama addosso — l'oggetto che… |
 | ✅ **COMPLETATA** | **205** | **nove voci di debito già corrette da togliere** | CHIUSA il 23/8, commit 9a12178f fuso con 66b9f4ed. La prova: e2e/test-contrasto-marketing.mjs:179-191 — dove c'erano le nove righe ora c'è il commento «Tolte il 23/8, dopo averle verificate una per una nel browser», e il DEBITO_NOTO passa da 31 voci a 22, con… |
@@ -1597,11 +1587,12 @@ posizione a ciò che resta da fare.
 | ✅ **COMPLETATA** | **X96** | **n8n self-hosted disponibile** | Istanza nostra attiva su n8n.primisugoogle.com; l'hosting non è più un blocco per le automazioni. |
 
 <details>
-<summary><strong>Apri lo storico completo delle 133 consegne e release</strong></summary>
+<summary><strong>Apri lo storico completo delle 134 consegne e release</strong></summary>
 
 Lo storico non è una seconda coda: documenta le consegne precedenti, dalla più
 recente alla più antica. Il dettaglio e le prove restano in `ROADMAP.md`.
 
+- ✅ 26 AGOSTO — voce 233 chiusa: i cinque modelli nati nel database sono nel catalogo
 - ✅ 26 AGOSTO — voce 235: chi ha Ultra si vedeva scritto «Pro»
 - ✅ 26 AGOSTO — voce 232: la cache che nascondeva le riparazioni delle miniature
 - ✅ 26 AGOSTO — voce 231: i quattro errori del giorno diventano cancelli
