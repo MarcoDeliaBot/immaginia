@@ -5343,6 +5343,13 @@ for (const voce of CODA_CANONICA) {
 // quella coda sta promettendo il passato. La frase e' scelta corta e propria
 // della voce — non una parola comune che apparirebbe per caso.
 const CHIUSE = [
+  // ── 26/8: la 232, aperta e chiusa nello stesso giro — la riparazione
+  // delle miniature scriveva nel database ma /modelli non cambiava: la
+  // rotta delle anteprime legge da una cache di un'ora che nessuno buttava
+  // alla scrittura. Ora il tag vive in un posto solo e chi scrive lo
+  // invalida, senza che un guasto dell'invalidazione neghi una scrittura
+  // confermata. Lavoro di manutenzione: nessuna promessa pubblica.
+  { nome: "la cache che nascondeva le riparazioni (26/8)", frase: "la cache che nascondeva le riparazioni delle miniature" },
   // ── 26/8: la 231, aperta e chiusa nello stesso giro — i quattro errori del
   // giorno (screenshot EACCES che ferma lo staging, conferma rifiutata senza
   // mostrare il ricevuto, SIGSEGV a swap piena scambiato per un rosso del

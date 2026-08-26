@@ -824,6 +824,7 @@ blocco»), con la **release 103**.
 | ✅ | ~~**211** — le cifre di `docs/STATO.html` si derivano, nessuno le ricopia più~~ | **APERTA E CHIUSA il 23/8** — ramo `qualita/numeri-derivati`, commit `38acef86` fuso con `0fac51a7`. Nove numeri di `docs/STATO.html` erano ricopiati a mano da chi passava, e invecchiavano in silenzio: un documento che dichiara una misura e la porta vecchia mente con l'aria di essere preciso. Adesso li scrive `npm run lista` tramite `scripts/numeri-stato.mjs` (308 righe) e il cancello della coerenza li confronta uno per uno. La prosa non è stata toccata: il diff su `docs/STATO.html` è di **due righe**, ed è solo cifre. ⚠️ **Ha funzionato alla prima occasione utile, e non era una prova di laboratorio:** subito dopo le dieci fusioni della notte il cancello ha detto «dice 213 prove e2e, ce ne sono **216**» e «suite-browser: dice 23, è **26**», e `npm run lista` ha riscritto le due cifre da solo — commit `a14f1a10`. |
 | ✅ | ~~**212** — la chiave personale non regala più i poteri da amministratore~~ | **APERTA E CHIUSA il 23/8** — ramo `sicurezza/ambiti-chiave`, commit `eb845f93` fuso con `813ccc89`. La chiave personale riceveva **tutti e nove** gli ambiti a chiunque avesse fatto il login, e in `src/app/api/[[...route]]/mcp.ts` non esisteva nessun controllo che li leggesse: gli ambiti erano un'etichetta, non un cancello. Riparato in due fasi su `src/lib/api-token.ts` e `mcp.ts`, **con le prove viste rosse sul codice di ieri** prima di essere viste verdi su quello nuovo — che è l'unico modo di sapere se una prova aggancia davvero, ed è la lezione del proxy immagini del 27/7. ⚠️ **NON fatto, e va detto invece di essere lasciato intendere:** il censimento delle chiavi già emesse contro il database. Su questa macchina `DATABASE_URL` non esiste — dimostrato nel rapporto con un controllo positivo, non supposto — e la query resta pronta per una macchina che veda Neon. |
 | ✅ | ~~**231** — i quattro errori del 26/8 diventano cancelli~~ | **APERTA E CHIUSA il 26/8** (`46e9111e`, `f9a3c64b`, `b761a309`, `40603a78`, `cad154e4`). Tre pubblicazioni fermate in un giorno, due per errori evitabili; Marco ha chiesto di registrarli perche' non ci si caschi piu', e registrare non basta: un promemoria si ignora, un cancello no. Ogni lezione e' un controllo che si oppone da solo, con la prova rossa vista fallire prima della cura. **(1) Lo screenshot delle 12:44**: `smoke-ritorno-eliminato.mjs` morto su EACCES per un'immagine creata da un altro utente — gli scatti su disco passano da `scattoDiagnostico` di `e2e-base.mjs` (se non puo' scrivere avvisa e va avanti), 32 siti in 26 prove bonificati, guardia in `check-sintassi-prove.mjs` che vieta il ritorno del vecchio modo, prova in `tests/scatto-diagnostico.test.ts` (3/3 rosse prima, verdi dopo). **(2) La conferma delle 13:28**: 37 controlli verdi buttati da PUBBLICA_MAIN col trattino basso, e «push annullato» non diceva cosa era arrivato — il cancello di `immaginia-publish` mostra atteso e ricevuto, troncato a 40 caratteri e ripulito dei non stampabili; 17/17 in `test-local-publish.mjs`. **(3) Il segfault delle 13:22**: build morto di SIGSEGV a swap piena (4,0/4,0 GB, 31 MB liberi) e raccontato come un rosso del codice — `check-build-warnings.mjs` adesso lo dichiara crollo da macchina con RAM e swap del momento, rifa' UN giro dicendolo nel log, esce 139 se ricrolla, e non riprova MAI un rosso normale; tre casi in `tests/crollo-build.test.ts`. **(4) L'attesa silenziosa**: tre agenti spenti dal guardiano mentre aspettavano un processo — `blocchi.sh` accoda a ogni prompt la regola fissa (scrivi nello stato l'ora e l'ultima riga del log, o vieni spento), copia versionata in `scripts/local-linux/blocchi.sh`. Le quattro righe stanno anche in `CLAUDE.md`, dove gli agenti leggono. |
+| ✅ | ~~**232** — la cache che nascondeva le riparazioni delle miniature~~ | **APERTA E CHIUSA il 26/8** (`e352152c`). Misurato oggi in produzione: `POST /api/templates/ripara-miniature-seed` risponde «righeAggiornate: 23, rimaste: 5», e /modelli ricaricato mostra ancora **8** schede rotte — tre (Post · Beauty, Post · Palestra, Quadrato · Offerta) erano GIÀ a posto nel database, come la conta diretta `rimaste` dimostra. La rotta `/api/img/template/[id]` legge la miniatura attraverso `cachedPublicRead("template-thumb", …)` con TTL di un'ora, e nessuno buttava quella cache alla scrittura: chi ripara guarda, non vede niente cambiare, e non sa se ha sbagliato lui o il programma. La cura sta nel solco dei tre punti che già invalidano quando scrivono (`short-link`, `blog-store`, `page-content-store`): il tag vive in UN posto solo (`src/lib/server/miniatura-cache.ts`), la rotta lo importa come nome della cache, e `seminaBuiltins` e `riparaMiniatureSeed`, DOPO aver scritto, lo invalidano — col try che ha la ragione di `page-content-core` (15/8): `revalidateTag` fuori da una richiesta Next lancia («Invariant: static generation store missing»), e il guasto dell'invalidazione non deve MAI negare una scrittura confermata, quindi si dice nell'esito (`cacheInvalidata: false`) e nel log. La prova (`tests/miniature-cache.mock-test.ts`, `test:miniature-cache` dentro `check`) è stata vista rossa 5 su 5 prima della cura: l'ordine (prima TUTTE le scritture, poi il colpo alla cache), il guasto che non nega la riparazione, e il tag in un posto solo, verificato sui sorgenti. |
 ---
 
 ### Miei — li posso fare da solo, non aspettano nessuno
@@ -1108,6 +1109,42 @@ release 75**, il 31/7. La sua sezione è più sotto.)*
 | **Chiavi OAuth, Stripe, certificato di posta, SSH del VPS, licenza dei contenuti** | Account personali. Guide pronte in `docs/CONFIGURAZIONE-SERVIZI-ESTERNI.md` e `LANCIO.md` |
 
 </details>
+
+---
+
+## ✅ 26 AGOSTO — voce 232: la cache che nascondeva le riparazioni delle miniature
+
+<!-- changelog: no · riparazione di uno strumento di manutenzione: per chi usa Immaginia cambia solo che le miniature riparate si vedono subito -->
+
+Misurato oggi, in produzione: `POST /api/templates/ripara-miniature-seed`
+risponde `righeAggiornate: 23, rimaste: 5`, e /modelli ricaricato mostra
+ancora **8** schede rotte — tre (Post · Beauty, Post · Palestra, Quadrato ·
+Offerta) erano GIÀ a posto nel database, come la conta diretta `rimaste`
+dimostra. La rotta `/api/img/template/[id]` legge la miniatura attraverso
+`cachedPublicRead("template-thumb", …)` con TTL di un'ora, e nessuno buttava
+quella cache alla scrittura: chi ripara guarda, non vede niente cambiare, e
+non sa se ha sbagliato lui o il programma. Un utente penserebbe che il sito
+è rotto.
+
+La cura sta nel solco dei tre punti che già invalidano quando scrivono
+(`short-link`, `blog-store`, `page-content-store`):
+
+- **il tag vive in UN posto solo**, `src/lib/server/miniatura-cache.ts`: la
+  rotta lo importa come nome della cache, la semina lo invalida con
+  `invalidaMiniatureTemplate` — due copie a mano divergono in silenzio, e una
+  cache col tag sbagliato non protesta, semplicemente non si svuota mai;
+- `seminaBuiltins` e `riparaMiniatureSeed`, **DOPO aver scritto**, buttano la
+  cache. Il try ha la ragione di `page-content-core` (15/8): `revalidateTag`
+  fuori da una richiesta Next lancia («Invariant: static generation store
+  missing»), e il guasto dell'invalidazione non deve MAI negare una scrittura
+  confermata — si dice nell'esito (`cacheInvalidata: false`) e nel log, e
+  /modelli resta indietro al massimo fino alla scadenza dell'ora.
+
+La prova (`tests/miniature-cache.mock-test.ts`, registrata come
+`test:miniature-cache` dentro `check`) è stata vista rossa 5 su 5 prima della
+cura: l'ordine — prima TUTTE le scritture, poi il colpo alla cache —, il
+guasto che non nega la riparazione, e il tag in un posto solo, verificato sui
+sorgenti. Commit `e352152c`.
 
 ---
 
