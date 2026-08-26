@@ -27,7 +27,7 @@
 
 | Totale attivo | Non iniziate | Parziali | In lavorazione | Bloccate | Posso farle io | Condivise/esterne |
 |---:|---:|---:|---:|---:|---:|---:|
-| **121** | **25** | **73** | **1** | **22** | **77** | **44** |
+| **122** | **26** | **73** | **1** | **22** | **78** | **44** |
 
 ## Lista operativa completa, in ordine di priorità
 
@@ -154,9 +154,10 @@
 | **119** | 🔴 **NON INIZIATA** | 🤖 Io | **218** | **Trentadue rami doppioni da archiviare — *censimento dei 44 rami, 24/8*** | NON INIZIATA. Misurato: dei 44 rami non fusi, 32 hanno il lavoro gia' dentro main in altra forma (verificato sul contenuto, non sulla parentela: --no-merged risponde alla domanda sbagliata). Restano 7 DA GUARDARE e 5… |
 | **120** | 🔴 **NON INIZIATA** | 🤖 Io | **228** | **Su /modelli le miniature dei modelli del database si rompono — *visto da Marco il 26/8 in produzione: decine di schede col rettangolo rotto del browser al posto della grafica*** | Delle due strade la scelta e' la (2): rigenerare in raster — mai SVG servito dal nostro dominio, la lettura resta stretta. |
 | **121** | 🔴 **NON INIZIATA** | 🤖 Io | **230** | **Il gradiente si applica ma non si definisce: la scheda «Gradiente» del pannello apre il selettore della tinta unita — *segnalato da Marco il 26/8 con schermata: testo selezionato, riempimento a gradiente, il pannello mostra la scheda giusta ma sotto si apre il selettore di UN colore*** | Quindi il gradiente si puo' *applicare* ma non definire: si resta con quello che ha scelto il programma. |
+| **122** | 🔴 **NON INIZIATA** | 🤖 Io | **238** | **Una libreria di musiche libere nello Studio Video — *da Polotno, chiesta da Marco il 26/8*** | Stato: 🔴 NON INIZIATA. Tipi: ✨ nuova implementazione. La strada senza chiave: Openverse Audio (api.openverse.org, CC — ricerca senza chiave, filtri CC0/BY, anteprima dalle CDN delle fonti). Tab «Musica» nel pannello… |
 
 <details>
-<summary><strong>Apri i dettagli completi delle 121 attività</strong></summary>
+<summary><strong>Apri i dettagli completi delle 122 attività</strong></summary>
 
 ### 1 · 132 · Modalità giorno/notte unica in tutto il sito — *chiesta da Marco il 13/8 dopo il collaudo di /roadmap*
 
@@ -1401,6 +1402,16 @@
 **Prossimo passo:** Quindi il gradiente si puo' *applicare* ma non definire: si resta con quello che ha scelto il programma.
 
 **Confine completo:** 🔴 NON INIZIATA. Tipi: 🐛 correzione bug. Che cosa ha visto Marco: seleziona un testo, il riempimento e' a gradiente; il pannello proprieta' mostra correttamente la scheda «Gradiente / Tocca per cambiare» con l'anteprima, ma il tocco apre il selettore di tinta unita — quadrato, cursore tinta, campo HEX, tavolozza di tinte piene. Con quello un gradiente non si descrive: servono almeno due colori, le loro posizioni e una direzione. Quindi il gradiente si puo' *applicare* ma non definire: si resta con quello che ha scelto il programma. Il file e la riga: src/features/editor/components/properties/gruppo-aspetto.tsx — la scheda e' il <button data-testid="fill-current"> (~riga 163) che apre fillPickerOpen, cioe' il ColorPicker di tinta unita (~riga 208); i campioni sotto chiamano applyFill. Riprodotto il 26/8 nell'editor vero (porta 3250, apriEditorReale con la finta stretta, persisti: true): 7 verifiche su 7, zero chiamate inattese. Le quattro risposte, coi numeri. (1) Un editor di gradiente ESISTE GIA', parziale, in DUE posti — e questo cambia la dimensione del lavoro: fill-color-sidebar.tsx (sidebar «Colore riempimento», tasto toolbar-fill) ha 12 preset, la coppia personalizzata di due colori e l'angolo 0–360 a passi di 15; background-sidebar.tsx fa lo stesso per lo sfondo pagina. E il motore e' gia' piu' avanti dell'interfaccia: applyGradientFill (use-editor.ts, ~riga 206) accetta N colori e calcola gli offset da solo, getActiveFillDisplay (~riga 1907) legge e mostra anche i radiali. Quel che NON esiste in tutto il prodotto: un controllo per le POSIZIONI degli stop, il radiale dall'interfaccia, e il collegamento fra la scheda del pannello e l'editor che c'e'. (2) In modo Gradiente, un tocco su una tinta piena SOSTITUISCE il gradiente in silenzio: applyFill → changeFillColor (use-editor.ts, ~riga 1761) fa object.set({ fill: value }) senza guardare che cosa c'era. Misurato: gradiente #7C3AED→#EC4899 applicato, tocco sul campione bianco, data-kind passa da gradient a solid, nessun avviso e nessuna via di ritorno offerta. E' la risposta peggiore delle due possibili: chi apre la scheda per REGOLARE il gradiente lo distrugge al primo tocco. (3) Il gradiente iniziale e' quello toccato nella sidebar del riempimento (preset o coppia personalizzata; il primo preset e' #7C3AED→#EC4899 a 90°): dal pannello proprieta' un gradiente non nasce mai, la scheda rispecchia soltanto. (4) SOPRAVVIVE a salvataggio e riapertura: fabric serializza nativamente (colorStops presente nel PATCH salvato, verificato), e dopo ricarica e riselezione la scheda dice ancora Gradiente. NON e' la famiglia dei difetti del 25–26/8 (trame, collage, sondaggio). Criterio di chiusura: dalla scheda «Gradiente» del pannello si scelgono almeno due colori, le loro posizioni e la direzione, e il risultato sopravvive a salvataggio e riapertura, con una prova che lo verifichi; e un tocco su una tinta piena non deve piu' cancellare il gradiente senza dirlo. Collegamenti: la sezione gradienti della sidebar e' la richiesta di Marco del 18/7; la scheda che rispecchia lo stato reale e' del 19/7.
+
+---
+
+### 122 · 238 · Una libreria di musiche libere nello Studio Video — *da Polotno, chiesta da Marco il 26/8*
+
+**🔴 NON INIZIATA** · **🤖 Io**
+
+**Prossimo passo:** Stato: 🔴 NON INIZIATA. Tipi: ✨ nuova implementazione. La strada senza chiave: Openverse Audio (api.openverse.org, CC — ricerca senza chiave, filtri CC0/BY, anteprima dalle CDN delle fonti). Tab «Musica» nel pannello…
+
+**Confine completo:** Stato: 🔴 NON INIZIATA. Tipi: ✨ nuova implementazione. La strada senza chiave: Openverse Audio (api.openverse.org, CC — ricerca senza chiave, filtri CC0/BY, anteprima dalle CDN delle fonti). Tab «Musica» nel pannello Media o nello Studio Video: ricerca, ascolto, trascina sulla timeline come traccia audio (la voce 160 apre la strada del file audio; la 91 la multi-traccia). Le licenze CC si mostrano accanto a ogni traccia e viaggiano con l'export — attribuzione dove la licenza la chiede, la stessa onestà di icone-licenze.ts. NON si usa una libreria che mescola licenze senza filtro: solo CC0 e CC-BY filtrate a monte. Criteri: ricerca che trova, ascolto che parte, traccia sulla timeline che si sente nell'export, licenza mostrata. Collegamenti: #160, #91, #65.
 
 ---
 
