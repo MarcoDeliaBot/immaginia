@@ -17,6 +17,16 @@ export const fi: Record<TranslationKey, string> = {
   "rail.qr": "QR",
   "rail.ai": "Tekoäly",
   "rail.settings": "Asetukset",
+  "rail.resize": "Muuta kokoa",
+  "resize.title": "Muuta kokoa",
+  "resize.desc": "Vaihda canvan muoto käsin tai valmiilla ko'oilla",
+  "resize.width": "Leveys",
+  "resize.height": "Korkeus",
+  "resize.unit": "Yksiköt",
+  "resize.magic": "Älykäs uudelleenjärjestely",
+  "resize.apply": "Muuta kokoa",
+  "resize.group.print": "Tulostus",
+  "resize.group.web": "Web & esitykset",
 
   // ── Yleiset ──
   "common.close": "Sulje",

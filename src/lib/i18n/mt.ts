@@ -17,6 +17,16 @@ export const mt: Record<TranslationKey, string> = {
   "rail.qr": "QR",
   "rail.ai": "AI",
   "rail.settings": "Issettjar",
+  "rail.resize": "Biddel id-daqs",
+  "resize.title": "Biddel id-daqs",
+  "resize.desc": "Biddel il-format tal-kanvas bl-idejn jew bid-daqsijiet lesti",
+  "resize.width": "Wisa'",
+  "resize.height": "Għoli",
+  "resize.unit": "Unitajiet",
+  "resize.magic": "Tqassim intelliġenti",
+  "resize.apply": "Biddel id-daqs",
+  "resize.group.print": "Stampa",
+  "resize.group.web": "Web u preżentazzjonijiet",
 
   // ── Komuni ──
   "common.close": "Agħlaq",

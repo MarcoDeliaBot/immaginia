@@ -17,6 +17,16 @@ export const ro: Record<TranslationKey, string> = {
   "rail.qr": "QR",
   "rail.ai": "AI",
   "rail.settings": "Setări",
+  "rail.resize": "Redimensionează",
+  "resize.title": "Redimensionează",
+  "resize.desc": "Schimbă formatul pânzei manual sau cu dimensiunile gata făcute",
+  "resize.width": "Lățime",
+  "resize.height": "Înălțime",
+  "resize.unit": "Unități",
+  "resize.magic": "Rearanjare inteligentă",
+  "resize.apply": "Redimensionează",
+  "resize.group.print": "Tipar",
+  "resize.group.web": "Web și prezentări",
 
   // ── Comune ──
   "common.close": "Închide",

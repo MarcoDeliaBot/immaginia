@@ -17,6 +17,16 @@ export const eu: Record<TranslationKey, string> = {
   "rail.qr": "QR",
   "rail.ai": "AA",
   "rail.settings": "Ezarpenak",
+  "rail.resize": "Tamaina aldatu",
+  "resize.title": "Tamaina aldatu",
+  "resize.desc": "Aldatu oihalaren formatua eskuz edo neurri prestuekin",
+  "resize.width": "Zabalera",
+  "resize.height": "Altuera",
+  "resize.unit": "Unitateak",
+  "resize.magic": "Berreratze adimenduna",
+  "resize.apply": "Tamaina aldatu",
+  "resize.group.print": "Inprimaketa",
+  "resize.group.web": "Web eta aurkezpenak",
 
   // ── Komunak ──
   "common.close": "Itxi",

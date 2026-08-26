@@ -17,6 +17,16 @@ export const bg: Record<TranslationKey, string> = {
   "rail.qr": "QR",
   "rail.ai": "ИИ",
   "rail.settings": "Настройки",
+  "rail.resize": "Промени размера",
+  "resize.title": "Промени размера",
+  "resize.desc": "Промени формата на платното ръчно или с готовите размери",
+  "resize.width": "Ширина",
+  "resize.height": "Височина",
+  "resize.unit": "Единици",
+  "resize.magic": "Интелигентно пренареждане",
+  "resize.apply": "Промени размера",
+  "resize.group.print": "Печат",
+  "resize.group.web": "Уеб и презентации",
 
   // ── Общи ──
   "common.close": "Затвори",

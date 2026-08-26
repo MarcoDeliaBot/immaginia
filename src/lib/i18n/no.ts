@@ -17,6 +17,16 @@ export const no: Record<TranslationKey, string> = {
   "rail.qr": "QR",
   "rail.ai": "AI",
   "rail.settings": "Innstillinger",
+  "rail.resize": "Endre størrelse",
+  "resize.title": "Endre størrelse",
+  "resize.desc": "Endre lerretformatet manuelt eller med ferdige størrelser",
+  "resize.width": "Bredde",
+  "resize.height": "Høyde",
+  "resize.unit": "Enheter",
+  "resize.magic": "Smart omflytting",
+  "resize.apply": "Endre størrelse",
+  "resize.group.print": "Utskrift",
+  "resize.group.web": "Nett og presentasjoner",
 
   // ── Felles ──
   "common.close": "Lukk",

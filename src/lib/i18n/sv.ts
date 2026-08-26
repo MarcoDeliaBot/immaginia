@@ -17,6 +17,16 @@ export const sv: Record<TranslationKey, string> = {
   "rail.qr": "QR",
   "rail.ai": "AI",
   "rail.settings": "Inställningar",
+  "rail.resize": "Ändra storlek",
+  "resize.title": "Ändra storlek",
+  "resize.desc": "Ändra canvashämtet manuellt eller med färdiga storlekar",
+  "resize.width": "Bredd",
+  "resize.height": "Höjd",
+  "resize.unit": "Enheter",
+  "resize.magic": "Smart omflyttning",
+  "resize.apply": "Ändra storlek",
+  "resize.group.print": "Utskrift",
+  "resize.group.web": "Webb & presentationer",
 
   // ── Gemensamt ──
   "common.close": "Stäng",

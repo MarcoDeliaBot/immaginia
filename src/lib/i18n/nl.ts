@@ -17,6 +17,16 @@ export const nl: Record<TranslationKey, string> = {
   "rail.qr": "QR",
   "rail.ai": "AI",
   "rail.settings": "Instellingen",
+  "rail.resize": "Formaat wijzigen",
+  "resize.title": "Formaat wijzigen",
+  "resize.desc": "Verander het canvasformaat met de hand of met de kant-en-klare maten",
+  "resize.width": "Breedte",
+  "resize.height": "Hoogte",
+  "resize.unit": "Eenheden",
+  "resize.magic": "Slimme herindeling",
+  "resize.apply": "Formaat wijzigen",
+  "resize.group.print": "Drukken",
+  "resize.group.web": "Web & presentaties",
 
   // ── Algemeen ──
   "common.close": "Sluiten",

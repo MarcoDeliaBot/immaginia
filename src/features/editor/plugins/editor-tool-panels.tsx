@@ -152,6 +152,9 @@ const EDITOR_PANEL_COMPONENTS = {
   chart: lazy(() =>
     import("@/features/editor/components/chart-sidebar").then((m) => m.ChartSidebar),
   ),
+  resize: lazy(() =>
+    import("@/features/editor/components/resize-sidebar").then((m) => m.ResizeSidebar),
+  ),
 } satisfies Record<EditorPanelPluginId, ComponentType<EditorToolPanelProps>>;
 
 /** Quanto dura lo scivolamento d'uscita. Sotto i 150 ms si legge come uno scatto. */

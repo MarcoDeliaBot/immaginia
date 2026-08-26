@@ -17,6 +17,16 @@ export const cs: Record<TranslationKey, string> = {
   "rail.qr": "QR",
   "rail.ai": "AI",
   "rail.settings": "Nastavení",
+  "rail.resize": "Změnit velikost",
+  "resize.title": "Změnit velikost",
+  "resize.desc": "Změň formát plátna ručně nebo z hotových rozměrů",
+  "resize.width": "Šířka",
+  "resize.height": "Výška",
+  "resize.unit": "Jednotky",
+  "resize.magic": "Chytré přeuspořádání",
+  "resize.apply": "Změnit velikost",
+  "resize.group.print": "Tisk",
+  "resize.group.web": "Web a prezentace",
 
   // ── Společné ──
   "common.close": "Zavřít",

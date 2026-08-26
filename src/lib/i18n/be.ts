@@ -17,6 +17,16 @@ export const be: Record<TranslationKey, string> = {
   "rail.qr": "QR",
   "rail.ai": "ШІ",
   "rail.settings": "Налады",
+  "rail.resize": "Змяніць памер",
+  "resize.title": "Змяніць памер",
+  "resize.desc": "Мяняй фармат палатна ўручную ці з гатовых памераў",
+  "resize.width": "Шырыня",
+  "resize.height": "Вышыня",
+  "resize.unit": "Адзінкі",
+  "resize.magic": "Разумнае перастанавленне",
+  "resize.apply": "Змяніць памер",
+  "resize.group.print": "Друк",
+  "resize.group.web": "Вэб і прэзентацыі",
 
   // ── Агульныя ──
   "common.close": "Закрыць",

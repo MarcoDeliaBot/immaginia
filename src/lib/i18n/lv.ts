@@ -17,6 +17,16 @@ export const lv: Record<TranslationKey, string> = {
   "rail.qr": "QR",
   "rail.ai": "AI",
   "rail.settings": "Iestatījumi",
+  "rail.resize": "Mainīt izmēru",
+  "resize.title": "Mainīt izmēru",
+  "resize.desc": "Maini audekla formātu ar roku vai no gataviem izmēriem",
+  "resize.width": "Platums",
+  "resize.height": "Augstums",
+  "resize.unit": "Mērvienības",
+  "resize.magic": "Viedā pārkārtošana",
+  "resize.apply": "Mainīt izmēru",
+  "resize.group.print": "Druka",
+  "resize.group.web": "Tīmeklis & prezentācijas",
 
   // ── Kopīgie ──
   "common.close": "Aizvērt",

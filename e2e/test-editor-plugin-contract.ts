@@ -28,16 +28,17 @@ check(
   "il manifesto non contiene id, rail o lifecycle incoerenti",
 );
 // 32 dal 2/8: si aggiunge Hero (zone sicure, anteprima responsive, export SEO).
+// 34 dal 26/8 (voce 236): Ridimensiona come strumento della barra, da Polotno.
 // 33 dal 17/8 (voce 139): la modifica di un grafico già inserito. Non ha una
 // voce nella barra — ci si arriva dal grafico selezionato — quindi i conteggi
 // della rail qui sotto NON cambiano, ed è proprio quello che devono dire.
-check(EDITOR_PLUGIN_MANIFEST.length === 33, "tutti i 33 strumenti esistenti sono registrati");
+check(EDITOR_PLUGIN_MANIFEST.length === 34, "tutti i 33 strumenti esistenti sono registrati");
 check(
-  EDITOR_PLUGIN_MANIFEST.filter(({ panel }) => panel).length === 32,
+  EDITOR_PLUGIN_MANIFEST.filter(({ panel }) => panel).length === 33,
   "ogni strumento tranne Seleziona possiede un pannello dichiarato",
 );
 check(
-  EDITOR_RAIL_PLUGINS.length === 19 && EDITOR_CONFIGURABLE_RAIL_PLUGINS.length === 18,
+  EDITOR_RAIL_PLUGINS.length === 20 && EDITOR_CONFIGURABLE_RAIL_PLUGINS.length === 19,
   "la rail conserva 18 voci configurabili più Impostazioni sempre accessibile",
 );
 check(

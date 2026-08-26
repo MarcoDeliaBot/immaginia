@@ -11,6 +11,7 @@ import {
   PenTool,
   QrCode,
   Rows3,
+  Scaling,
   Settings,
   Shapes,
   Share2,
@@ -247,6 +248,21 @@ export const EDITOR_PLUGIN_MANIFEST = [
       testId: "sidebar-hero",
     },
   },
+  // VOCE 236 (26/8, da Polotno): il ridimensionamento e' uno STRUMENTO, non
+  // una impostazione nascosta. px/cm/in e i formati pronti, col magic resize
+  // (voce 152) acceso per default.
+  {
+    id: "resize",
+    panel: true,
+    rail: {
+      key: "resize",
+      labelKey: "rail.resize",
+      icon: Scaling,
+      defaultVisible: true,
+      configurable: true,
+      testId: "sidebar-resize",
+    },
+  },
   // Modifica di un grafico già inserito (#139). ⚠️ NON ha una voce nella
   // barra, e non è una dimenticanza: senza un grafico selezionato non avrebbe
   // niente da mostrare, e una voce di barra che apre un pannello vuoto insegna
@@ -390,6 +406,7 @@ export const EDITOR_PANEL_PLUGIN_IDS = [
   "animate",
   "hero",
   "chart",
+  "resize",
 ] as const satisfies readonly EditorPanelPluginId[];
 
 export const EDITOR_RAIL_PLUGINS = EDITOR_PLUGIN_MANIFEST.filter(

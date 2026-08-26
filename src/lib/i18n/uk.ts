@@ -17,6 +17,16 @@ export const uk: Record<TranslationKey, string> = {
   "rail.qr": "QR",
   "rail.ai": "ШІ",
   "rail.settings": "Налаштування",
+  "rail.resize": "Змінити розмір",
+  "resize.title": "Змінити розмір",
+  "resize.desc": "Змінюй формат полотна вручну або з готових розмірів",
+  "resize.width": "Ширина",
+  "resize.height": "Висота",
+  "resize.unit": "Одиниці",
+  "resize.magic": "Розумне переставлення",
+  "resize.apply": "Змінити розмір",
+  "resize.group.print": "Друк",
+  "resize.group.web": "Веб і презентації",
 
   // ── Загальні ──
   "common.close": "Закрити",

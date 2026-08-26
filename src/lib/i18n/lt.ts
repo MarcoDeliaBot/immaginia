@@ -17,6 +17,16 @@ export const lt: Record<TranslationKey, string> = {
   "rail.qr": "QR",
   "rail.ai": "AI",
   "rail.settings": "Nustatymai",
+  "rail.resize": "Keisti dydį",
+  "resize.title": "Keisti dydį",
+  "resize.desc": "Keisk drobės formatą rankiniu būdu arba iš paruoštų dydžių",
+  "resize.width": "Plotis",
+  "resize.height": "Aukštis",
+  "resize.unit": "Vienetai",
+  "resize.magic": "Išmanusis persodinimas",
+  "resize.apply": "Keisti dydį",
+  "resize.group.print": "Spausdinimas",
+  "resize.group.web": "Žiniatinklis ir pristatymai",
 
   // ── Bendra ──
   "common.close": "Uždaryti",

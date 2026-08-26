@@ -14,6 +14,16 @@ export const ru: Record<TranslationKey, string> = {
   "rail.qr": "QR",
   "rail.ai": "ИИ",
   "rail.settings": "Настройки",
+  "rail.resize": "Изменить размер",
+  "resize.title": "Изменить размер",
+  "resize.desc": "Меняй формат холста вручную или из готовых размеров",
+  "resize.width": "Ширина",
+  "resize.height": "Высота",
+  "resize.unit": "Единицы",
+  "resize.magic": "Умная перестановка",
+  "resize.apply": "Изменить размер",
+  "resize.group.print": "Печать",
+  "resize.group.web": "Веб и презентации",
 
   // ── Общие ──
   "common.close": "Закрыть",

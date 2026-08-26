@@ -17,6 +17,16 @@ export const hu: Record<TranslationKey, string> = {
   "rail.qr": "QR",
   "rail.ai": "MI",
   "rail.settings": "Beállítások",
+  "rail.resize": "Átméretezés",
+  "resize.title": "Átméretezés",
+  "resize.desc": "Változtasd meg a vászon formátumát kézzel vagy a kész méretekkel",
+  "resize.width": "Szélesség",
+  "resize.height": "Magasság",
+  "resize.unit": "Egységek",
+  "resize.magic": "Okos átrendezés",
+  "resize.apply": "Átméretezés",
+  "resize.group.print": "Nyomtatás",
+  "resize.group.web": "Web és prezentációk",
 
   // ── Általános ──
   "common.close": "Bezárás",

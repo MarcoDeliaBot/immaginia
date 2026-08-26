@@ -17,6 +17,16 @@ export const ga: Record<TranslationKey, string> = {
   "rail.qr": "QR",
   "rail.ai": "AI",
   "rail.settings": "Socruithe",
+  "rail.resize": "Athraigh an méid",
+  "resize.title": "Athraigh an méid",
+  "resize.desc": "Athraigh formáid an chanbais de láimh nó le méideanna réamhdhéanta",
+  "resize.width": "Leithead",
+  "resize.height": "Airde",
+  "resize.unit": "Aonad",
+  "resize.magic": "Athshocrú cliste",
+  "resize.apply": "Athraigh an méid",
+  "resize.group.print": "Priontáil",
+  "resize.group.web": "Gréasán & láithreacha",
 
   // ── Common ──
   "common.close": "Dún",

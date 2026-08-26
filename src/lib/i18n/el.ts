@@ -17,6 +17,16 @@ export const el: Record<TranslationKey, string> = {
   "rail.qr": "QR",
   "rail.ai": "AI",
   "rail.settings": "Ρυθμίσεις",
+  "rail.resize": "Αλλαγή μεγέθους",
+  "resize.title": "Αλλαγή μεγέθους",
+  "resize.desc": "Άλλαξε τη μορφή του καμβά χειροκίνητα ή από έτοιμα μεγέθη",
+  "resize.width": "Πλάτος",
+  "resize.height": "Ύψος",
+  "resize.unit": "Μονάδες",
+  "resize.magic": "Έξυπνη αναδιάταξη",
+  "resize.apply": "Αλλαγή μεγέθους",
+  "resize.group.print": "Εκτύπωση",
+  "resize.group.web": "Web και παρουσιάσεις",
 
   // ── Κοινά ──
   "common.close": "Κλείσιμο",

@@ -17,6 +17,16 @@ export const ca: Record<TranslationKey, string> = {
   "rail.qr": "QR",
   "rail.ai": "IA",
   "rail.settings": "Configuració",
+  "rail.resize": "Redimensiona",
+  "resize.title": "Redimensiona",
+  "resize.desc": "Canvia el format del llenç a mà o amb les mides preparades",
+  "resize.width": "Amplada",
+  "resize.height": "Alçada",
+  "resize.unit": "Unitats",
+  "resize.magic": "Reflussó intel·ligent",
+  "resize.apply": "Redimensiona",
+  "resize.group.print": "Impressió",
+  "resize.group.web": "Web i presentacions",
 
   // ── Comuns ──
   "common.close": "Tancar",

@@ -14,6 +14,16 @@ export const sq: Record<TranslationKey, string> = {
   "rail.qr": "QR",
   "rail.ai": "IA",
   "rail.settings": "Cilësimet",
+  "rail.resize": "Ripërmaso",
+  "resize.title": "Ripërmaso",
+  "resize.desc": "Ndrysho formatin e kanavacës me dorë ose me madhësitë e gatshme",
+  "resize.width": "Gjerësi",
+  "resize.height": "Lartësi",
+  "resize.unit": "Njësi",
+  "resize.magic": "Risistemim i zgjuar",
+  "resize.apply": "Ripërmaso",
+  "resize.group.print": "Shtyp",
+  "resize.group.web": "Web & prezantime",
 
   // ── Të përbashkëta ──
   "common.close": "Mbyll",

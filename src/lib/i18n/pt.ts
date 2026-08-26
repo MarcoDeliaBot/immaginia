@@ -17,6 +17,16 @@ export const pt: Record<TranslationKey, string> = {
   "rail.qr": "QR",
   "rail.ai": "IA",
   "rail.settings": "Definições",
+  "rail.resize": "Redimensionar",
+  "resize.title": "Redimensionar",
+  "resize.desc": "Muda o formato da tela à mão ou com os tamanhos prontos",
+  "resize.width": "Largura",
+  "resize.height": "Altura",
+  "resize.unit": "Unidades",
+  "resize.magic": "Refluxo inteligente",
+  "resize.apply": "Redimensionar",
+  "resize.group.print": "Impressão",
+  "resize.group.web": "Web e apresentações",
 
   // ── Comuns ──
   "common.close": "Fechar",

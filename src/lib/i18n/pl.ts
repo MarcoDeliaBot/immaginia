@@ -17,6 +17,16 @@ export const pl: Record<TranslationKey, string> = {
   "rail.qr": "QR",
   "rail.ai": "AI",
   "rail.settings": "Ustawienia",
+  "rail.resize": "Zmień rozmiar",
+  "resize.title": "Zmień rozmiar",
+  "resize.desc": "Zmień format płótna ręcznie lub z gotowych rozmiarów",
+  "resize.width": "Szerokość",
+  "resize.height": "Wysokość",
+  "resize.unit": "Jednostki",
+  "resize.magic": "Inteligentne przetasowanie",
+  "resize.apply": "Zmień rozmiar",
+  "resize.group.print": "Druk",
+  "resize.group.web": "Web i prezentacje",
 
   // ── Wspólne ──
   "common.close": "Zamknij",

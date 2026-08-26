@@ -17,6 +17,16 @@ export const et: Record<TranslationKey, string> = {
   "rail.qr": "QR",
   "rail.ai": "AI",
   "rail.settings": "Seaded",
+  "rail.resize": "Muuda suurust",
+  "resize.title": "Muuda suurust",
+  "resize.desc": "Muuda lõuendi formaati käsitsi või valmismõõtudega",
+  "resize.width": "Laius",
+  "resize.height": "Kõrgus",
+  "resize.unit": "Ühikud",
+  "resize.magic": "Nutikas ümberkorraldus",
+  "resize.apply": "Muuda suurust",
+  "resize.group.print": "Trükk",
+  "resize.group.web": "Veeb & esitlused",
 
   // ── Common ──
   "common.close": "Sulge",

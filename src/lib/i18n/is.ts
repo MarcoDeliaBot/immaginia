@@ -17,6 +17,16 @@ export const is: Record<TranslationKey, string> = {
   "rail.qr": "QR",
   "rail.ai": "AI",
   "rail.settings": "Stillingar",
+  "rail.resize": "Breyta stærð",
+  "resize.title": "Breyta stærð",
+  "resize.desc": "Breytu strigaformatið handvirkt eða með tilbúnum stærðum",
+  "resize.width": "Breidd",
+  "resize.height": "Hæð",
+  "resize.unit": "Einingar",
+  "resize.magic": "Snjöll endurraðan",
+  "resize.apply": "Breyta stærð",
+  "resize.group.print": "Prentun",
+  "resize.group.web": "Vefur og kynningar",
 
   // ── Almennt ──
   "common.close": "Loka",

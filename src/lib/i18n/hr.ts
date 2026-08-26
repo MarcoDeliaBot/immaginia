@@ -17,6 +17,16 @@ export const hr: Record<TranslationKey, string> = {
   "rail.qr": "QR",
   "rail.ai": "AI",
   "rail.settings": "Postavke",
+  "rail.resize": "Promijeni veličinu",
+  "resize.title": "Promijeni veličinu",
+  "resize.desc": "Promijeni format platna ručno ili s gotovim veličinama",
+  "resize.width": "Širina",
+  "resize.height": "Visina",
+  "resize.unit": "Jedinice",
+  "resize.magic": "Pametno preusmjeravanje",
+  "resize.apply": "Promijeni veličinu",
+  "resize.group.print": "Tisak",
+  "resize.group.web": "Web i prezentacije",
 
   // ── Zajedničko ──
   "common.close": "Zatvori",
