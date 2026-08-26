@@ -25,6 +25,15 @@ interface ProjectPagesEnvelope {
   v: 2;
   activePageId: string;
   pages: PageState[];
+  /**
+   * VOCE 229 — fin dove la storia della collaborazione (registro `seq` delle
+   * operazioni) era GIÀ riflessa in questo json quando è stato salvato. Chi
+   * riapre la usa per non farsi contraddire dalla storia vecchia: un oggetto
+   * assente da qui ma «vivo» per operazioni fino a questo cursore è un
+   * `elimina` perso per strada, non una nascita. Assente nei progetti salvati
+   * prima della voce 229: si legge 0, cioè «riapplica tutto», come prima.
+   */
+  collabCursore?: number;
 }
 
 export const newPageId = () =>
@@ -162,9 +171,44 @@ export function bustaProgetto(raw: string | undefined): {
   return normalizeProjectJson(raw);
 }
 
-export function serializePages(pages: PageState[], activePageId: string): string {
+export function serializePages(
+  pages: PageState[],
+  activePageId: string,
+  collabCursore?: number,
+): string {
   const envelope: ProjectPagesEnvelope = { v: 2, activePageId, pages };
+  // Solo un cursore vero (> 0): scrivere 0 sporcherebbe le buste dei progetti
+  // che la collaborazione non l'hanno mai vista.
+  if (
+    typeof collabCursore === "number" &&
+    Number.isFinite(collabCursore) &&
+    collabCursore > 0
+  ) {
+    envelope.collabCursore = Math.floor(collabCursore);
+  }
   return JSON.stringify(envelope);
+}
+
+/**
+ * Il cursore della collaborazione scritto nella busta, o 0 se non c'è (busta
+ * vecchia, foglio nudo pre-16/7, json malformato). Vedi `collabCursore` qui
+ * sopra: 0 significa «la storia si riapplica tutta», il comportamento di
+ * prima della voce 229.
+ */
+export function cursoreCollaborazioneSalvato(raw: string | undefined): number {
+  if (!raw || !raw.trim()) return 0;
+  let parsed: unknown;
+  try {
+    parsed = JSON.parse(raw);
+  } catch {
+    return 0;
+  }
+  const forse = parsed as Partial<ProjectPagesEnvelope> | null;
+  if (!forse || typeof forse !== "object" || forse.v !== 2) return 0;
+  const cursore = forse.collabCursore;
+  return typeof cursore === "number" && Number.isFinite(cursore) && cursore > 0
+    ? Math.floor(cursore)
+    : 0;
 }
 
 /**

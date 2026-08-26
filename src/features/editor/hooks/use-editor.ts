@@ -1969,6 +1969,7 @@ export const useEditor = ({
   defaultWidth,
   clearSelectionCallback,
   saveCallback,
+  collabCursore,
 }: EditorHookProps) => {
   // Multi-pagina (#35): normalizza SEMPRE il json del progetto (vecchio
   // formato a canvas singolo o nuovo formato a busta multi-pagina) in un
@@ -2038,12 +2039,18 @@ export const useEditor = ({
         p.id === activePageIdRef.current ? { ...p, json: values.json } : p,
       );
       saveCallback?.({
-        json: serializePages(pagesRef.current, activePageIdRef.current),
+        // VOCE 229: la busta porta con sé fin dove la storia della
+        // collaborazione è già riflessa nel disegno (vedi utils/pages.ts).
+        json: serializePages(
+          pagesRef.current,
+          activePageIdRef.current,
+          collabCursore?.(),
+        ),
         height: values.height,
         width: values.width,
       });
     },
-    [saveCallback],
+    [saveCallback, collabCursore],
   );
 
   const {

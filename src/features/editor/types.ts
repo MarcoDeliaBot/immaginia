@@ -144,6 +144,13 @@ export interface EditorHookProps {
     height: number;
     width: number;
   }) => void;
+  /**
+   * VOCE 229: il cursore CONSOLIDATO della collaborazione, letto al momento
+   * in cui la busta viene serializzata — finisce in `collabCursore` e dice a
+   * chi riaprirà fin dove la storia è già dentro il json. Una funzione, non
+   * un valore: il numero giusto è quello di ADESSO, non quello del render.
+   */
+  collabCursore?: () => number;
 };
 
 export type BuildEditorProps = {

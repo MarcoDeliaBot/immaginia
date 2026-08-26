@@ -17,6 +17,7 @@ import {
   esitoComplessivo,
   passiIndietro,
 } from "@/features/editor/utils/uscita-sicura";
+import { cursoreCollaborazioneSalvato } from "@/features/editor/utils/pages";
 import type { EsitoAttesa } from "@/features/editor/utils/uscita-sicura";
 import { useUscitaSicura } from "@/features/editor/hooks/use-uscita-sicura";
 import {
@@ -1126,12 +1127,25 @@ export const Editor = ({ initialData, demo, initialTool }: EditorProps) => {
     }
   }, [activeTool]);
 
+  // ── VOCE 229: il cursore della collaborazione viaggia col salvataggio ────
+  // Parte da quello scritto nella busta caricata (0 per le buste vecchie) e
+  // avanza SOLO quando il sondaggio dichiara la tela consolidata: così ogni
+  // json salvato dice il vero su quanta storia riflette, e chi riapre non si
+  // fa contraddire dalla storia vecchia (la foto cancellata che tornava).
+  // useState con inizializzatore: il parse della busta si paga una volta.
+  const [cursoreCollabIniziale] = useState(() =>
+    cursoreCollaborazioneSalvato(initialData.json),
+  );
+  const cursoreCollabRef = useRef(cursoreCollabIniziale);
+  const leggiCursoreCollab = useCallback(() => cursoreCollabRef.current, []);
+
   const { init, editor } = useEditor({
     defaultState: initialData.json,
     defaultWidth: initialData.width,
     defaultHeight: initialData.height,
     clearSelectionCallback: onClearSelection,
     saveCallback: queueSave,
+    collabCursore: leggiCursoreCollab,
   });
   useMcpCommandBridge({
     editor,
@@ -1436,6 +1450,12 @@ export const Editor = ({ initialData, demo, initialTool }: EditorProps) => {
         stacca = m.attaccaSondaggio(canvasPerSondaggio, initialData.id, {
           onPresenti: setPresenti,
           intervalloMs: passoDiProva,
+          // VOCE 229: le due memorie si riconciliano all'apertura, e il
+          // cursore consolidato torna qui per finire nella busta salvata.
+          cursoreSalvato: cursoreCollabRef.current,
+          onCursoreConsolidato: (cursore) => {
+            cursoreCollabRef.current = cursore;
+          },
         });
       })
       .catch(() => {});

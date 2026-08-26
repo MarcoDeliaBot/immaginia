@@ -29,6 +29,7 @@ import {
   PROGETTO_VUOTO,
   diffFoto,
   eVivo,
+  fantasmiDaSanare,
   fondiProgetto,
   prossimoClock,
   vistaOggetto,
@@ -56,6 +57,24 @@ export interface OpzioniSondaggio {
   onPresenti?: (presenti: PresenzaCollaboratore[]) => void;
   /** Il passo del sondaggio; il disegno dice 2-3 secondi. */
   intervalloMs?: number;
+  /**
+   * VOCE 229 — fin dove la storia era GIÀ dentro il json caricato
+   * (`collabCursore` della busta). La fotografia salvata è più recente di
+   * tutte le operazioni fino a questo cursore: al riscaldamento si applica
+   * solo ciò che è arrivato dopo, e un oggetto vivo per la sola storia
+   * vecchia ma assente dal json è un fantasma da sanare (un `elimina` perso).
+   * Assente o 0 = busta vecchia, senza cursore: si applica tutta la storia,
+   * come prima.
+   */
+  cursoreSalvato?: number;
+  /**
+   * Chiamata quando TUTTE le operazioni fino a `cursore` sono davvero sul
+   * canvas (nessuna materializzazione ancora in volo): è il numero che il
+   * salvataggio può scrivere nella busta senza mentire. Un cursore in DIFETTO
+   * è innocuo (al peggio si riapplica una eco); uno in ECCESSO farebbe sanare
+   * un oggetto vero — per questo si annuncia solo a tela consolidata.
+   */
+  onCursoreConsolidato?: (cursore: number) => void;
 }
 
 const nuovoIdOp = () =>
@@ -124,6 +143,16 @@ export const attaccaSondaggio = (
   let fermo = false;
   let inGiro = false;
   let solaLettura = false;
+  // ── VOCE 229: la riconciliazione delle due memorie all'apertura ───────────
+  const cursoreSalvato = Math.max(0, Math.floor(opzioni.cursoreSalvato ?? 0));
+  /** Le operazioni lette nel riscaldamento arrivate DOPO il salvataggio. */
+  let nuoveDopoIlSalvataggio: OperazioneProgetto[] = [];
+  /** Le applicazioni asincrone (enliven) non ancora atterrate sulla tela. */
+  let materializzazioniInVolo = 0;
+  const consolida = () => {
+    if (fermo || !foto || materializzazioniInVolo > 0) return;
+    opzioni.onCursoreConsolidato?.(cursore);
+  };
 
   /** Applica al canvas i vincitori dei campi toccati da queste operazioni. */
   const applicaVincitori = (ricevute: readonly OperazioneProgetto[]) => {
@@ -147,6 +176,7 @@ export const attaccaSondaggio = (
           ...vista.campi,
           objectId: id,
         };
+        materializzazioniInVolo += 1;
         void enliveniSenzaCongelare([seriale])
           .then((nati) => {
             const nato = nati[0] as fabric.Object | undefined;
@@ -178,7 +208,11 @@ export const attaccaSondaggio = (
             }
             canvas.requestRenderAll();
           })
-          .catch((e) => console.error("[sondaggio] reidratazione fallita", e));
+          .catch((e) => console.error("[sondaggio] reidratazione fallita", e))
+          .finally(() => {
+            materializzazioniInVolo -= 1;
+            consolida();
+          });
         continue;
       }
       if (inTrasformazione(canvas, gia)) continue;
@@ -211,11 +245,13 @@ export const attaccaSondaggio = (
           gia.setCoords();
         };
         if (daRivivere.length) {
+          materializzazioniInVolo += 1;
           (fabric.util as unknown as {
             enlivenPatterns: (p: unknown[], cb: (vivi: unknown[]) => void) => void;
           }).enlivenPatterns(
             daRivivere.map((campo) => daImpostare[campo]),
             (vivi) => {
+              materializzazioniInVolo -= 1;
               if (fermo) return;
               daRivivere.forEach((campo, i) => { daImpostare[campo] = vivi[i]; });
               applica();
@@ -230,6 +266,7 @@ export const attaccaSondaggio = (
                 };
               }
               canvas.requestRenderAll();
+              consolida();
             },
           );
         } else {
@@ -318,6 +355,19 @@ export const attaccaSondaggio = (
           if (foto) {
             applicaVincitori(ricevute);
             foto = fotografa(canvas, foto);
+          } else {
+            // Riscaldamento (voce 229): si tiene da parte SOLO ciò che è
+            // arrivato dopo il salvataggio del json caricato — è l'unica
+            // parte della storia che la fotografia non può già contenere.
+            // Un'operazione SENZA `seq` non si può ordinare rispetto al
+            // salvataggio: vale come «dopo», cioè si applica — al peggio è
+            // il comportamento di prima, mai una sanatura sbagliata.
+            const grezze = data.ops ?? [];
+            for (let i = 0; i < grezze.length; i += 1) {
+              if ((grezze[i].seq ?? Number.POSITIVE_INFINITY) > cursoreSalvato) {
+                nuoveDopoIlSalvataggio.push(ricevute[i]);
+              }
+            }
           }
         }
         cursore = data.cursore ?? cursore;
@@ -327,10 +377,48 @@ export const attaccaSondaggio = (
       if (!foto && me) {
         const caricato = canvas.getObjects().some((o) => !eDiServizio(o));
         if ((giri >= 2 && caricato) || giri >= 4) {
-          if (stato.operazioni.length) applicaVincitori(stato.operazioni);
+          if (stato.operazioni.length) {
+            // ── VOCE 229: le due memorie si riconciliano QUI ──────────────
+            // Il json appena caricato riflette già tutta la storia fino a
+            // `cursoreSalvato` (l'ha scritto un salvataggio consolidato):
+            // riapplicarla sarebbe far vincere la memoria VECCHIA — è così
+            // che un `elimina` perso rimaterializzava la foto cancellata, e
+            // un cambio di campo perso tornava indietro. Si applica solo ciò
+            // che è arrivato dopo il salvataggio.
+            const suTela = new Set<string>();
+            for (const o of canvas.getObjects()) {
+              if (eDiServizio(o)) continue;
+              const id = getEditorObjectId(o);
+              if (id) suTela.add(id);
+            }
+            const fantasmi = fantasmiDaSanare(stato, nuoveDopoIlSalvataggio, suTela);
+            if (fantasmi.length && !solaLettura) {
+              // La sanatura: l'`elimina` perso si riemette adesso, con un
+              // clock che batte tutto il visto — così convergono anche le
+              // sessioni già aperte altrove, non solo questa. Rimandare non
+              // duplica (id unico, ON CONFLICT DO NOTHING).
+              const clock = prossimoClock(stato);
+              const sanatura: OperazioneProgetto[] = fantasmi.map((oggetto) => ({
+                id: nuovoIdOp(),
+                autore: me as string,
+                clock,
+                oggetto,
+                campo: CAMPO_ELIMINA,
+                valore: true,
+              }));
+              // Prima nello stato, POI i vincitori: così un campo cambiato
+              // dopo il salvataggio su un fantasma non lo rimaterializza —
+              // `eVivo` lo vede già morto.
+              stato = fondiProgetto(stato, { operazioni: sanatura, oggetti: {} });
+              coda.push(...sanatura);
+            }
+            if (nuoveDopoIlSalvataggio.length) applicaVincitori(nuoveDopoIlSalvataggio);
+          }
           foto = fotografa(canvas, {});
+          nuoveDopoIlSalvataggio = [];
         }
       }
+      consolida();
     } catch {
       // Rete caduta: coda e cursore restano com'erano, il prossimo giro riprova.
     } finally {

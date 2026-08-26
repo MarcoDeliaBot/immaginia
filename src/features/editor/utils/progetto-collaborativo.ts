@@ -283,3 +283,37 @@ export function prossimoClock(stato: StatoProgetto): number {
   for (const op of stato.operazioni) if (op.clock > massimo) massimo = op.clock;
   return massimo + 1;
 }
+
+// ── La riconciliazione delle due memorie all'apertura (voce 229) ─────────────
+
+/**
+ * I FANTASMI: vivi per la storia, assenti dalla fotografia salvata.
+ *
+ * Il progetto ha due memorie — il project.json e la storia delle operazioni —
+ * e possono divergere: se un `elimina` si perde per strada ma il json viene
+ * salvato senza l'oggetto, la storia lo dice vivo PER SEMPRE, e chi riapre se
+ * lo vede rimaterializzare a ogni apertura (la foto di Marco, 26/8).
+ *
+ * Il criterio: il json salvato dichiara fin dove ha visto la storia
+ * (`collabCursore`); la fotografia è quindi PIÙ RECENTE di tutte le operazioni
+ * fino a quel cursore. Un oggetto vivo per lo stato complessivo, assente dalla
+ * tela appena caricata, e NON tenuto in vita da un'operazione arrivata dopo il
+ * salvataggio (`nuove`), è un fantasma: la cancellazione è nel json ma
+ * l'operazione si è persa. Chi apre emette l'`elimina` mancante — la sanatura
+ * — così anche le altre sessioni convergono, non solo questa.
+ *
+ * ⚠️ `nuove` decide la vita DA SOLA (`eVivo` sulle sole nuove): un `crea`
+ * arrivato dopo il salvataggio è una nascita vera e non si sana; un semplice
+ * cambio di campo dopo il salvataggio invece NON riporta in vita — la vita si
+ * decide fra `crea` ed `elimina`, come in tutto il nucleo.
+ */
+export function fantasmiDaSanare(
+  stato: StatoProgetto,
+  nuoveDopoIlSalvataggio: readonly OperazioneProgetto[],
+  presentiSuTela: ReadonlySet<string>,
+): string[] {
+  const statoNuovo = daOperazioniProgetto(nuoveDopoIlSalvataggio);
+  return Object.keys(stato.oggetti).filter(
+    (id) => eVivo(stato, id) && !presentiSuTela.has(id) && !eVivo(statoNuovo, id),
+  );
+}
