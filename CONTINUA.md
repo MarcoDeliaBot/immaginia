@@ -25,70 +25,69 @@
 > estratta per verificare che non compaia una chiave grezza al posto del testo.
 
 
-## 26 agosto 2026 — voce 154: la tabella smette di essere di pietra
+## 26 agosto 2026 — voce 176: i blocchi di contenuto traslocano sotto i Testi
 
-**Il fatto.** Le tabelle erano arrivate in `main` in due tranche — il modello
-dati il 17/8 (`e4a62f72`), l'oggetto sul foglio il 25/8 (`68b09d09`) — e si
-fermavano lì: si inserivano e restavano **di pietra**. Correggere una cella
-voleva dire cancellare tutto e rifare da capo, perdendo posizione, misura e
-ogni ritocco. È lo stesso difetto che i grafici avevano pagato nella loro
-seconda tranche (#139), con la stessa causa: i dati erano già lì accanto al
-gruppo (`tabella` in JSON_KEYS, messa apposta), mancava il posto dove
-riscriverli. Questa è la terza tranche, sul ramo `claude/154-tabelle-resto`:
-**non è fusa in `main` e non è pubblicata.**
+**Il fatto.** La voce 176 era mezza fatta e nessuno lo aveva scritto. La metà dei
+numeri era stata consegnata il 19/8 — «Numeri e statistiche» ha una categoria sua
+in Elementi, con l'icona `Hash` e la card `cat-card-numbers` — mentre la riga di
+dettaglio in ROADMAP.md continuava a dire «🔴 NON INIZIATA». Oggi è stata fatta
+l'altra metà, quella che Marco aveva deciso il 18/8: **«Blocchi contenuto» va
+sotto i Testi.**
 
-**Che cosa c'è adesso.** Un pannello «Modifica tabella» che si apre dalla barra
-in alto con la tabella selezionata: righe e colonne, la mappa delle celle,
-unisci e dividi, allineamento per cella e per colonna, intestazioni di riga
-**e di colonna**, sei temi, i colori del Brand Kit, righe alternate, bordi, e i
-dati in CSV/TSV incollati o presi da un file. Sotto, tre moduli puri —
-`tables-operazioni.ts` (le regole), `tables-stili.ts` (i colori),
-`editor-table-tools.ts` (il gesto sul canvas).
+**Che cosa è cambiato, in tre file.** In `shape-sidebar.tsx` è sparita la card
+`cat-card-blocks`, è sparita la voce `"blocks"` dal tipo `ElemView` ed è sparita
+la riga che renderizzava `<BlocksSection>`; in `text-sidebar.tsx` la stessa
+sezione è stata montata in coda allo scorrevole, dopo gli stili pronti; in
+`editor-plugin-manifest.ts` il pannello Testi ha guadagnato
+`testId: "sidebar-text"`. La chiave `shapes.cat.blocks` non la usa più nessuno ed
+è stata tolta da **tutti e 36** i dizionari: `Record<TranslationKey, string>` è
+esatto, quindi o esce da tutti o `tsc` si rompe.
 
-**Le tre cose che valeva la pena imparare.**
+**Perché sotto i Testi e non in Elementi.** I quattro blocchi sono intestazione,
+invito all'azione, citazione e piede: testo già impaginato, non forme. La #144-A
+gli aveva dato una card in Elementi il 18/8 ed era un miglioramento rispetto a
+prima (stavano in coda a *ogni* vista); la decisione di Marco è più recente e la
+ribalta. ⚠️ Un posto solo: se la card riapparisse in Elementi, metà delle persone
+guarderebbe nella stanza vuota — che è esattamente il difetto che la #144-A
+esisteva per chiudere.
 
-1. **La stessa regola difficile scritta due volte diverge.** «Questa cella dove
-   comincia?» con le unioni di mezzo è una domanda tutt'altro che ovvia, e la
-   sapeva sia il disegno sia (in arrivo) ogni operazione. Adesso la fa
-   `ancoreTabella` per tutti, e il ritorno — `daAncore` — **riempie i buchi**:
-   nessuna operazione può produrre una griglia scoperta. Una posizione scoperta
-   si disegna come un rettangolo bianco senza bordo, cioè sembra un difetto
-   grafico e nessun errore lo dice.
+**Il difetto trovato per strada, e vale più della voce.** I controlli della
+#144-B in `e2e/smoke-elem-menu.mjs` stavano **in coda al file, dopo
+`process.exit()`**: riga irraggiungibile, browser già chiuso da `finally`. Dal
+18/8 non hanno eseguito una sola volta, e non hanno mai fallito — hanno taciuto.
+È la stessa famiglia del `page.route` che intercetta una richiesta che non parte:
+una verifica che non gira non si vede, perché il verde arriva lo stesso. Adesso
+quei controlli stanno dentro il `try`, riscritti per la disposizione nuova, e non
+si limitano a guardare che la sezione ci sia: contano
+`canvas.getObjects()` prima e dopo un clic su «Intestazione», perché una funzione
+si può benissimo spostare in una stanza dove nessuno preme più il pulsante.
+Aggiornate per lo stesso motivo `smoke-editor-additions.mjs` e
+`smoke-demo-limitata.mjs`, che entravano dalla card vecchia.
 
-2. **Un bordo si misura come si misura il testo.** Il colore predefinito della
-   griglia era `#E7E2F3` su fondo bianco: **1,27:1**. Non è un difetto di
-   contrasto del testo, quindi nessun cancello lo guardava — ma una griglia che
-   non si vede trasforma una tabella in un elenco. La prova dei temi
-   (`tests/tabelle-stili.test.ts`) adesso misura anche i bordi, con due soglie
-   diverse: 1,5:1 dove la griglia accompagna, **3:1** nel tema «minimo», dove i
-   fili orizzontali sono l'unica struttura che c'è. Il predefinito passa a
-   `#C4B5E8` (1,89:1). ⚠️ Il cambio si vede sulle tabelle **nuove e su quelle
-   che vengono modificate**, non su quelle già salvate: alla riapertura Fabric
-   restituisce i figli serializzati e il disegno non si rifà — che è
-   esattamente la scelta che regge il salva-e-riapri.
+**Verificato.** `npx tsc --noEmit` pulito sui file toccati (⚠️ l'unico errore in
+uscita era `src/app/api/[[...route]]/images.ts`, lavoro non committato di un
+altro agente presente nello stesso albero: non è mio e non è stato toccato);
+`node scripts/check-roadmap-consistency.mjs` verde 968/968; `npm run lint`
+pulito; `npm run build` con `NEXT_PUBLIC_E2E=true` verde. E **le tre suite del
+browser sono state eseguite davvero**, contro quella build servita da
+`next start` su una porta libera — non la 3000, che in questo momento può essere
+di un altro agente: `smoke-elem-menu` 10/10, `smoke-editor-additions` 19/19,
+`smoke-demo-limitata` verde. Il controllo che conta è l'ultimo di
+`smoke-elem-menu`: dal pannello Testi un blocco **cade davvero nel foglio**
+(`canvas.getObjects()` cresce), che è la differenza fra «la sezione si vede» e
+«la funzione funziona».
 
-3. **Il Brand Kit non può scegliere il bianco per convenzione.** Il fondo
-   dell'intestazione lo porta il cliente, e può essere giallo canarino: il
-   testo si decide col conto del contrasto, non con l'abitudine. Altrimenti
-   consegneremmo a qualcuno una tabella che non riesce a leggere sul proprio
-   materiale, e il difetto sarebbe nostro.
+⚠️ **Il typecheck si fa altrove, e va detto perché.** Nell'albero canonico c'è
+il lavoro non committato di un altro agente (`images.ts`, `providers.ts`,
+`image-sidebar.tsx`), e `images.ts` era a metà di una modifica: `tsc` usciva con
+un errore di sintassi **suo**. Verifiche fatte in un `git worktree` staccato sul
+commit di questa voce, così il rosso di un altro non diventa il mio e — più
+importante — il suo lavoro non viene toccato da nessun `stash`, `checkout` o
+`reset`.
 
-**Il posto si è pagato, non chiesto.** `use-editor.ts` era a **quattro righe**
-dal tetto bloccante. `addTable` è sceso nel modulo nuovo insieme a
-`updateTable`: il file passa da 2.221 a 2.210 righe e il tetto **scende** con
-lui, ottavo split, con la sua guardia nei budget.
+**Resta aperto.** Solo la pubblicazione. Finché non è pubblicata, la voce resta
+🟡 e la riga di ROADMAP.md lo dice.
 
-**Verifiche.** 18 prove di unità nuove (le operazioni si controllano contando
-la griglia posizione per posizione dopo ogni gesto; i temi con il controllo
-positivo bianco-su-nero = 21,00). Una prova in browser nuova,
-`e2e/smoke-tabelle-vive.mjs`: il pulsante, la riga che nasce, l'unione, il
-tema, l'allineamento che arriva davvero dentro il `Textbox` di Fabric, i dati
-incollati, **un solo passo di Annulla**, salva-e-riapri, e il telefono con la
-sonda che pretende nessun testo sotto i 13px.
-
-**Cosa resta.** L'export in PDF con `th` e `td` veri: oggi l'accessibilità
-viaggia nell'`altText` derivato dal modello, che è giusto ma non è la stessa
-cosa. E la fusione in `main`, che non è mia da fare.
 
 ## 25 agosto 2026 — dieci rami fusi in `integra/25-agosto`, portati alla soglia del push
 

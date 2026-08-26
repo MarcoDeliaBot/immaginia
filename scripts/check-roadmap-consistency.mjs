@@ -4870,6 +4870,7 @@ const CODA_CANONICA = [
   { voce: 191, nome: "miniature dei template rotte", stato: "Le miniature dei template non si vedono", pubblica: null },
   { voce: 192, nome: "i 17 predefiniti nel database", stato: "I template predefiniti non si possono modificare", pubblica: null },
   { voce: 195, nome: "node crolla nella raccolta rifiuti di V8", stato: "node crolla dentro la raccolta rifiuti di V8", pubblica: null },
+  { voce: 238, nome: "libreria di musiche libere", stato: "Una libreria di musiche libere nello Studio Video", pubblica: null },
   // ── 22/8, notte: sette voci MISURATE e non riparate dai tre cantieri in
   // parallelo. Tutte `pubblica: null`: sono difetti di contrasto e debiti di
   // nome, non promesse a chi usa Immaginia.

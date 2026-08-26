@@ -99,7 +99,6 @@ export const et: Record<TranslationKey, string> = {
   "shapes.cat.decor": "Dekoratsioonid",
   "shapes.cat.charts": "Diagrammid",
   "shapes.cat.tables": "Tabelid",
-  "shapes.cat.blocks": "Plokid",
   "shapes.cat.numbers": "Arvud",
   "tema.aspetto": "Välimus",
   "tema.chiaro": "Hele",

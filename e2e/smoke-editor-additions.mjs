@@ -72,7 +72,7 @@ try {
   await pretendiNessunaInattesa(registroEditor);
   await pg.waitForFunction(() => Boolean(window.__ed), undefined, { timeout: 45_000 });
 
-  // ── ELEMENTI: statistiche e blocchi ──────────────────────────────────────
+  // ── ELEMENTI: statistiche · TESTI: blocchi (voce 176) ────────────────────
   await pg.locator('[data-testid="sidebar-shapes"]').click();
   // Voce 176 (19/8): le statistiche hanno una categoria loro — si entra dalla
   // card, non scorrendo il pannello fino in fondo.
@@ -100,12 +100,17 @@ try {
   check(/\d+%/.test(testoAnello), `l'anello porta la percentuale scelta (${testoAnello})`);
 
   const primaBlocco = await quantiOggetti();
-  // Voce 144-B (18/8): la sezione sta solo nella sua vista — si entra dalla
-  // card, e prima SI TORNA alla home del pannello: la prova delle statistiche
-  // ha lasciato aperta la vista Numeri, dove le card non ci sono.
-  await pg.locator('[data-testid="elements-back"]').click();
-  await pg.waitForTimeout(400);
-  await pg.locator('[data-testid="cat-card-blocks"]').click();
+  // Voce 176 (26/8): i blocchi di contenuto NON stanno piu' in Elementi — la
+  // card della 144-A e' sparita e la sezione vive sotto i Testi. Si cambia
+  // pannello, e si controlla prima che di la' non sia rimasta un'ombra:
+  // spostare una funzione senza guardare la stanza che si svuota e' il modo
+  // classico di lasciarne due mezze.
+  check(
+    (await pg.locator('[data-testid="cat-card-blocks"]').count()) === 0,
+    "176: in Elementi non c'e' piu' la card «Blocchi»",
+  );
+  await pg.locator('[data-testid="sidebar-text"]').click();
+  await pg.locator('[data-testid="blocks-section"]').waitFor({ state: "visible", timeout: 10_000 });
   await pg.locator('[data-testid="blocks-section"]').scrollIntoViewIfNeeded();
   await pg.locator('[data-testid="block-header"]').click();
   await pg.waitForTimeout(400);

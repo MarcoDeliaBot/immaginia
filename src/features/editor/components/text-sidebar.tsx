@@ -8,6 +8,7 @@ import { TEXT_PRESETS } from "@/features/editor/utils/text-presets";
 import { FONT_PAIRINGS } from "@/features/editor/utils/font-pairings";
 import { ToolSidebarClose } from "@/features/editor/components/tool-sidebar-close";
 import { ToolSidebarHeader } from "@/features/editor/components/tool-sidebar-header";
+import { BlocksSection } from "@/features/editor/components/blocks-section";
 
 import { cn } from "@/lib/utils";
 import { useI18n } from "@/lib/i18n";
@@ -199,6 +200,15 @@ export const TextSidebar = ({
             ))}
           </div>
         </section>
+
+        {/* ── BLOCCHI DI CONTENUTO (voce 176, 26/8) ────────────────────────
+            Decisione di Marco: stanno «sotto i Testi», non in Elementi. Il
+            motivo si vede aprendoli: intestazione, citazione, elenco puntato,
+            scheda-prezzo — sono testo gia' impaginato, e chi li cerca li cerca
+            qui, dopo le scritte e gli stili pronti. In Elementi (dove la
+            144-A li aveva messi con una card) non esistono piu': un posto
+            solo, altrimenti la meta' delle persone guarda in quello vuoto. */}
+        <BlocksSection editor={editor} />
       </ScrollArea>
       <ToolSidebarClose onClick={onClose} />
     </aside>

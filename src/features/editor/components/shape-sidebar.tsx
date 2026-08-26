@@ -77,7 +77,6 @@ import {
   ChevronLeft,
   Hexagon,
   Pentagon,
-  Blocks,
   Frame,
   Hash,
   LayoutGrid,
@@ -134,7 +133,6 @@ import {
 } from "@/features/editor/utils/frame-shapes";
 import { ShapeTool } from "@/features/editor/components/shape-tool";
 import { ToolSidebarClose } from "@/features/editor/components/tool-sidebar-close";
-import { BlocksSection } from "@/features/editor/components/blocks-section";
 import { ToolSidebarHeader } from "@/features/editor/components/tool-sidebar-header";
 import { ElementActionMenu } from "@/features/editor/components/element-action-menu";
 
@@ -473,7 +471,10 @@ type ElemView =
   | "frames"
   | "charts"
   | "tables"
-  | "blocks"
+  // Voce 176 (26/8): "blocks" NON e' piu' una vista di questo pannello. I
+  // blocchi di contenuto stanno sotto i Testi (decisione di Marco): qui non
+  // resta ne' la card ne' la vista, cosi' non c'e' un secondo posto dove
+  // cercarli.
   | "numbers";
 
 const ICON_MOTIONS: {
@@ -845,10 +846,11 @@ export const ShapeSidebar = ({
     { k: "frames", label: "elements.cat.frames", icon: Frame, tile: "bg-indigo-100 text-indigo-700", count: String(FRAME_CATALOG.length) },
     { k: "charts", label: "shapes.cat.charts", icon: BarChart3, tile: "bg-violet-100 text-violet-700", count: "9" },
     { k: "tables", label: "shapes.cat.tables", icon: Table, tile: "bg-rose-100 text-rose-700" },
-    // Voce 144-A (18/8): i blocchi di contenuto hanno una categoria LORO.
-    // Stare in coda a ogni vista (144-B) li nascondeva esattamente dove
-    // nessuno li cerca: adesso c'e' una card, e la sezione vive solo qui.
-    { k: "blocks", label: "shapes.cat.blocks", icon: Blocks, tile: "bg-cyan-100 text-cyan-700" },
+    // ⚠️ NIENTE CARD «Blocchi» QUI (voce 176, 26/8). La 144-A gliene aveva
+    // data una in questo pannello; Marco ha deciso diversamente: un blocco di
+    // contenuto e' un'intestazione, una citazione, un elenco — cioe' testo
+    // impaginato, non una forma. Adesso vive nel pannello Testi, in un posto
+    // solo. Chi cerca di rimetterla qui riapre la 144-A dalla parte sbagliata.
     // Voce 176 (19/8): i numeri con una categoria loro — una statistica
     // dichiara, un grafico confronta: posti diversi, come i blocchi.
     { k: "numbers", label: "shapes.cat.numbers", icon: Hash, tile: "bg-lime-100 text-lime-700" },
@@ -1566,14 +1568,6 @@ export const ShapeSidebar = ({
             </button>
           </div>
         )}
-
-        {/* Voce 144-B (18/8): la sezione sta SOLO nella sua vista. Fino a
-            ieri era fuori da ogni condizione e compariva in coda a Forme,
-            Frecce e compagnia: persistenza senza appartenenza, cioe' rumore
-            in ogni pannello e nessun posto dove cercarla. La card e' in home
-            (144-A); in ricerca globale (qq) resta visibile come ogni altra
-            sezione, perche' e' il modo in cui si cerca senza sapere dove sia. */}
-        {showSection("blocks") && <BlocksSection editor={editor} />}
 
         {/* ── NUMERI E STATISTICHE (27/7, voce C4; categoria propria il 19/8,
             voce 176) ── Un grafico confronta, una statistica dichiara. Sta
