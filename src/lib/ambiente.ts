@@ -65,6 +65,19 @@ export const AMBIENTE: VoceAmbiente[] = [
     schema: testo,
   },
   {
+    nome: "DB_LOCALE_FINTO",
+    classe: "funzione",
+    // Area SUA, non «database»: quell'area risulta accesa con la sola
+    // DATABASE_URL, e un interruttore da banco di prova non deve farla
+    // sembrare spenta in un deployment sano.
+    area: "prove locali",
+    senza:
+      "niente: e' l'interruttore del banco di prova locale (scripts/db-locale-finto.mjs), e nei deployment non esiste",
+    letta:
+      "src/db/drizzle.ts — se impostata, il driver Neon manda le query al finto endpoint locale; solo per le prove",
+    schema: url,
+  },
+  {
     nome: "AUTH_SECRET",
     classe: "obbligatoria",
     area: "accesso",
