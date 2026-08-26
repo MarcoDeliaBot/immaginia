@@ -4733,7 +4733,6 @@ const CODA_CANONICA = [
   { voce: 93, nome: "l AI a pagamento dentro il Pro", stato: "L AI a pagamento dentro il Pro", pubblica: null },
   { voce: 94, nome: "un agente che pubblica sui social ogni giorno", stato: "Un agente che pubblica sui social ogni giorno", pubblica: null },
   { voce: 95, nome: "lo stato di elaborazione su tutte le operazioni", stato: "Lo stato di elaborazione su tutte le operazioni", pubblica: null },
-  { voce: 96, nome: "i limiti veri sulla pagina di confronto", stato: "I limiti veri sulla pagina di confronto", pubblica: null },
   { voce: 97, nome: "i poster che dicono qualcosa", stato: "I poster che dicono qualcosa", pubblica: null },
   // ⚠️ LA VOCE 99 E' USCITA DA QUESTO ELENCO IL 9/8, E NON E' UNA CHIUSURA.
   // Non va in `CHIUSE`: quella lista dice «consegnato», e gli otto prezzi su
@@ -4863,9 +4862,7 @@ const CODA_CANONICA = [
   // tabella e nell'ordine senza che nessuno aggiornasse questa coda, ed e'
   // esattamente il rosso che queste due direzioni esistono per dare.
   { voce: 216, nome: "buchi reconcile 131", stato: "I tre buchi che il ramo reconcile-15-131 aveva chiuso e main no", pubblica: null },
-  { voce: 217, nome: "cron a vuoto", stato: "Un lavoro automatico gira a vuoto ogni cinque minuti da tre giorni", pubblica: null },
   { voce: 218, nome: "rami doppioni", stato: "Trentadue rami doppioni da archiviare", pubblica: null },
-  { voce: 219, nome: "pr draft dimenticate", stato: "Due pull request in bozza dimenticate su GitHub", pubblica: null },
   { voce: 220, nome: "voce invisibile nella lista", stato: "Una voce puo' entrare in ROADMAP.md e non comparire nella lista", pubblica: null },
   { voce: 221, nome: "link brevi", stato: "I link condivisi sono lunghi 64 caratteri", pubblica: null },
   { voce: 226, nome: "nascondere i pannelli dell'editor", stato: "Non si possono nascondere i pannelli dell'editor", pubblica: null },
@@ -5442,6 +5439,10 @@ const CHIUSE = [
   { nome: "ruoli di testo su fondo scuro (26/8)", frase: "text-su-palcoscenico" },
   { nome: "veli col nome in prestito (26/8)", frase: "bg-primary-foreground/" },
   { nome: "chiave MCP senza amministratore (26/8)", frase: "senza essere amministratore" },
+  // ── 26/8, ZCode: tre voci brevi chiuse.
+  { nome: "limiti veri sulla pagina di confronto (26/8)", frase: "scrivi i limiti giornalieri" },
+  { nome: "lavoro automatico a vuoto (26/8)", frase: "gira a vuoto ogni cinque minuti" },
+  { nome: "due pull request dimenticate (26/8)", frase: "due pull request in bozza dimenticate" },
   { nome: "«Impostazioni» sotto l'avatar (5/8)", frase: "Impostazioni nel menu dell'avatar" },
   { nome: "«Premi» sotto l'avatar (5/8)", frase: "Premi nel menu dell'avatar" },
 ];
