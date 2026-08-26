@@ -1582,12 +1582,13 @@ posizione a ciò che resta da fare.
 | ✅ **COMPLETATA** | **X96** | **n8n self-hosted disponibile** | Istanza nostra attiva su n8n.primisugoogle.com; l'hosting non è più un blocco per le automazioni. |
 
 <details>
-<summary><strong>Apri lo storico completo delle 128 consegne e release</strong></summary>
+<summary><strong>Apri lo storico completo delle 129 consegne e release</strong></summary>
 
 Lo storico non è una seconda coda: documenta le consegne precedenti, dalla più
 recente alla più antica. Il dettaglio e le prove restano in `ROADMAP.md`.
 
 - ✅ 26 AGOSTO — voce 229 chiusa: la foto cancellata non torna più da sola
+- ✅ 26 AGOSTO — voce 229, seconda metà: la stanza è la pagina
 - ✅ 26 AGOSTO — voce 227 chiusa: i tre modelli della ristorazione dove il sito li legge
 - ✅ 26 AGOSTO — le quattro voci del collaudo del 25/8, chiuse
 - ✅ 20 AGOSTO — voce 168 chiusa: la cornice si rimpicciolisce davvero

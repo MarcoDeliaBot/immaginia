@@ -51,6 +51,16 @@ export const KIND_LABELS: Record<ChangeKind, string> = {
 export const RELEASES: Release[] = [
   {
     date: "2026-08-26",
+    title: "Le pagine non si mescolano più tra loro",
+    changes: [
+      {
+        kind: "corretto",
+        text: "Aggiungere una pagina non la popola più con una copia sbagliata della pagina precedente, e passare da una pagina all'altra non può più far sparire o duplicare elementi — nemmeno a chi sta lavorando con te sullo stesso progetto: la collaborazione adesso sa su quale pagina vive ogni elemento.",
+      },
+    ],
+  },
+  {
+    date: "2026-08-26",
     title: "Un'immagine cancellata non torna più da sola",
     changes: [
       {

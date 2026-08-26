@@ -5342,6 +5342,11 @@ const CHIUSE = [
   // ── 26/8: la 229, aperta e chiusa nello stesso giro — la foto cancellata
   // che tornava da sola: elimina perso per strada, storia riletta da cursore
   // 0 che rimaterializzava. Cura: riconciliazione (collabCursore) + sanatura.
+  // SECONDA META', stesso giorno: il sondaggio era cieco alla pagina (copie
+  // sulla pagina nuova, sanatura che uccideva la pagina 1, operazioni false a
+  // ogni cambio pagina). Cura: la pagina dentro la chiave delle operazioni,
+  // fotografia rifatta al cambio, pendenti per le altre pagine. Una radice,
+  // una voce: niente 230.
   { nome: "la foto cancellata che tornava (26/8)", frase: "ricompariva da sola alla riapertura" },
   // ── 26/8: la 227, aperta e chiusa nello stesso giro — i tre modelli
   // ristorazione erano scritti in templates-seed.json, che nessuno legge.
