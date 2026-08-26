@@ -4874,6 +4874,15 @@ const CODA_CANONICA = [
   // degli stop, radiale e il collegamento della scheda. `pubblica: null`:
   // difetto interno, non una promessa.
   { voce: 230, nome: "la scheda Gradiente apre il selettore della tinta unita", stato: "Il gradiente si applica ma non si definisce", pubblica: null },
+  // ── 26/8: la 233 nasce dalla decisione di Marco — i cinque modelli che
+  // esistono solo nella tabella `project` di produzione (le «rimaste» della
+  // riparazione della 191) entrano nel catalogo del repo, con miniature rese
+  // nell'editor vero. BLOCCATA sul confine del database: il json della tela
+  // non e' raggiungibile da questa macchina (pagine pubbliche: solo l'id;
+  // GET /api/projects/templates/<id>: 401 voluto dal 2/8). La riga psql che
+  // Marco deve lanciare sta nella sezione datata del 26/8 in ROADMAP.md.
+  // `pubblica: null`: lavoro di catalogo, nessuna promessa datata.
+  { voce: 233, nome: "i cinque modelli nati nel database", stato: "I cinque modelli nati nel database entrano nel catalogo", pubblica: null },
   { voce: 186, nome: "tradurre tutto in tutte le lingue", stato: "Tradurre tutto in tutte le lingue partendo dall inglese", pubblica: null },
   { voce: 188, nome: "libreria delle forme frame", stato: "La libreria delle forme da 8 a molte", pubblica: null },
   { voce: 191, nome: "miniature dei template rotte", stato: "Le miniature dei template non si vedono", pubblica: null },
