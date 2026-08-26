@@ -29,6 +29,20 @@ export interface RigaTabella {
   readonly intestazione: boolean;
 }
 
+/**
+ * Come si posa il testo dentro la cella. Non è un vezzo grafico: in una
+ * tabella di numeri l'allineamento a destra è ciò che rende le cifre
+ * confrontabili a colpo d'occhio, e allinearli a sinistra è un difetto di
+ * leggibilità anche quando i dati sono giusti.
+ */
+export type AllineamentoCella = "sinistra" | "centro" | "destra";
+
+export const ALLINEAMENTI: readonly AllineamentoCella[] = [
+  "sinistra",
+  "centro",
+  "destra",
+];
+
 /** Una cella: può occupare più colonne (colspan) o più righe (rowspan). */
 export interface CellulaTabella {
   readonly id: string;
@@ -40,6 +54,32 @@ export interface CellulaTabella {
   readonly rowspan: number;
   /** Se `true`, è un'intestazione (th invece di td nel PDF). */
   readonly intestazione: boolean;
+  /**
+   * Dove sta il testo nella cella. ASSENTE vale «sinistra», ed è voluto: le
+   * tabelle salvate prima che questa proprietà esistesse si riaprono
+   * esattamente com'erano, senza una migrazione e senza un valore inventato.
+   */
+  readonly allineamento?: AllineamentoCella;
+}
+
+/**
+ * I colori della tabella. Stanno nel MODELLO e non nel disegno perché
+ * altrimenti un tema scelto oggi sarebbe perso alla prima modifica di una
+ * cella: la tabella si ricostruisce da capo a ogni cambiamento, e ciò che non
+ * è scritto qui non sopravvive a quel giro.
+ */
+export interface StileTabella {
+  readonly intestazioneSfondo: string;
+  readonly intestazioneTesto: string;
+  readonly cellaSfondo: string;
+  /** Il fondo delle righe pari, quando `zebra` è acceso. */
+  readonly cellaAlterna: string;
+  readonly cellaTesto: string;
+  readonly bordo: string;
+  /** Righe a bande alternate: si legge meglio una tabella lunga. */
+  readonly zebra: boolean;
+  /** I bordi che si disegnano: tutti, solo le righe, o nessuno. */
+  readonly bordi: "tutti" | "orizzontali" | "nessuno";
 }
 
 /** La tabella completa, come vive nel progetto. */
@@ -50,6 +90,12 @@ export interface TabellaV1 {
   readonly righe: readonly RigaTabella[];
   /** Una matrice: righe[i] è l'array di celle visibili in quella riga. */
   readonly celle: readonly (readonly CellulaTabella[])[];
+  /**
+   * I colori. ASSENTE vale `STILE_PREDEFINITO` (`tables-stili.ts`): è come si
+   * comportavano le tabelle prima che gli stili esistessero, quindi una
+   * tabella salvata ieri si riapre identica.
+   */
+  readonly stile?: StileTabella;
 }
 
 /** La larghezza/altezza minima di una colonna/riga: sotto, non si legge. */
@@ -60,7 +106,17 @@ export const MIN_ALTEZZA = 18;
 export const MAX_LARGHEZZA_TOTALE = 1920;
 export const MAX_ALTEZZA_TOTALE = 1080;
 
-const id = (): string => `tbl-${crypto.randomUUID().slice(0, 8)}`;
+/**
+ * Un'identità nuova per colonne, righe e celle.
+ *
+ * ⚠️ Esportata perché le OPERAZIONI (`tables-operazioni.ts`) creano celle
+ * quando si aggiunge una riga o si divide un'unione: due generatori diversi
+ * vorrebbero dire due formati di identità nello stesso modello, e la prima
+ * cosa che si rompe sarebbe un confronto fatto per id.
+ */
+export const nuovoId = (): string => `tbl-${crypto.randomUUID().slice(0, 8)}`;
+
+const id = nuovoId;
 
 /**
  * Una tabella nuova: `colonne × righe` celle vuote, con la prima riga
@@ -215,4 +271,117 @@ export function tabellaInCSV(t: TabellaV1, separatore: string = ","): string {
         .join(separatore),
     )
     .join("\n");
+}
+
+// ─────────────────────────────────────────────────────────────────────────────
+// LA GRIGLIA VERA — DOVE CADE OGNI CELLA (voce 154, terza tranche)
+//
+// `celle[i]` è l'elenco delle celle VISIBILI della riga i, non delle sue
+// colonne: con un'unione, la riga sotto ne ha una in meno e le posizioni si
+// spostano. Chi disegna, chi unisce e chi aggiunge una colonna hanno tutti
+// bisogno della stessa risposta — «questa cella dove comincia?» — e finché la
+// calcolavano ognuno per conto proprio potevano darsi risposte diverse: il
+// disegno con l'unione al posto giusto e l'operazione che ne tocca un'altra.
+// Da qui in poi la domanda si fa in un posto solo.
+// ─────────────────────────────────────────────────────────────────────────────
+
+/** Una cella con la posizione che occupa DAVVERO nella griglia. */
+export interface AncoraCella extends CellulaTabella {
+  /** La riga in cui comincia. */
+  readonly riga: number;
+  /** La colonna in cui comincia. */
+  readonly colonna: number;
+}
+
+/**
+ * Le celle con la loro posizione, nell'ordine in cui si leggono.
+ *
+ * Gli span sono TAGLIATI ai confini della tabella: una cella dichiarata su tre
+ * colonne quando ne restano due vale due. Il modello sporco lo segnala
+ * `validaTabella`; qui si legge quello che si vede, perché il disegno e le
+ * operazioni devono essere d'accordo anche su una tabella imperfetta.
+ */
+export function ancoreTabella(t: TabellaV1): AncoraCella[] {
+  const nRighe = t.righe.length;
+  const nColonne = t.colonne.length;
+  const occupata: boolean[][] = Array.from({ length: nRighe }, () =>
+    Array.from({ length: nColonne }, () => false),
+  );
+  const fuori: AncoraCella[] = [];
+
+  for (let i = 0; i < Math.min(t.celle.length, nRighe); i++) {
+    let colonna = 0;
+    for (const cella of t.celle[i]!) {
+      while (colonna < nColonne && occupata[i]![colonna]) colonna++;
+      if (colonna >= nColonne) break; // riga piena: `validaTabella` lo dice
+      const colspan = Math.min(Math.max(cella.colspan, 1), nColonne - colonna);
+      const rowspan = Math.min(Math.max(cella.rowspan, 1), nRighe - i);
+      for (let r = i; r < i + rowspan; r++)
+        for (let c = colonna; c < colonna + colspan; c++) occupata[r]![c] = true;
+      fuori.push({ ...cella, colspan, rowspan, riga: i, colonna });
+      colonna += colspan;
+    }
+  }
+  return fuori;
+}
+
+/**
+ * L'inverso: dalle celle con posizione alla matrice del modello.
+ *
+ * ⚠️ I BUCHI SI RIEMPIONO, e non è una gentilezza. Togliere una colonna che
+ * conteneva metà di un'unione lascia posizioni scoperte: una tabella con un
+ * buco si disegna con un rettangolo bianco senza bordo — cioè sembra un
+ * difetto grafico, e nessun errore lo dice. Riempirli qui vuol dire che
+ * nessuna operazione può produrre una tabella incoerente, per costruzione.
+ */
+export function daAncore(
+  base: TabellaV1,
+  colonne: readonly ColonnaTabella[],
+  righe: readonly RigaTabella[],
+  ancore: readonly AncoraCella[],
+): TabellaV1 {
+  const nRighe = righe.length;
+  const nColonne = colonne.length;
+  const occupata: boolean[][] = Array.from({ length: nRighe }, () =>
+    Array.from({ length: nColonne }, () => false),
+  );
+  const vive: AncoraCella[] = [];
+
+  for (const a of ancore) {
+    if (a.riga < 0 || a.riga >= nRighe || a.colonna < 0 || a.colonna >= nColonne) continue;
+    const colspan = Math.min(Math.max(a.colspan, 1), nColonne - a.colonna);
+    const rowspan = Math.min(Math.max(a.rowspan, 1), nRighe - a.riga);
+    let libera = true;
+    for (let r = a.riga; r < a.riga + rowspan && libera; r++)
+      for (let c = a.colonna; c < a.colonna + colspan && libera; c++)
+        if (occupata[r]![c]) libera = false;
+    if (!libera) continue; // due celle sulla stessa posizione: vince la prima
+    for (let r = a.riga; r < a.riga + rowspan; r++)
+      for (let c = a.colonna; c < a.colonna + colspan; c++) occupata[r]![c] = true;
+    vive.push({ ...a, colspan, rowspan });
+  }
+
+  for (let r = 0; r < nRighe; r++) {
+    for (let c = 0; c < nColonne; c++) {
+      if (occupata[r]![c]) continue;
+      occupata[r]![c] = true;
+      vive.push({
+        id: nuovoId(),
+        testo: "",
+        colspan: 1,
+        rowspan: 1,
+        intestazione: righe[r]!.intestazione || colonne[c]!.intestazione,
+        riga: r,
+        colonna: c,
+      });
+    }
+  }
+
+  const celle: CellulaTabella[][] = Array.from({ length: nRighe }, () => []);
+  for (const a of vive.slice().sort((x, y) => x.riga - y.riga || x.colonna - y.colonna)) {
+    const { riga: _r, colonna: _c, ...cella } = a;
+    celle[a.riga]!.push(cella);
+  }
+
+  return { ...base, colonne, righe, celle };
 }
