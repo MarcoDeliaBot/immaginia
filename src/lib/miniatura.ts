@@ -96,6 +96,45 @@ export const miniaturaAccettabile = (valore: unknown): EsitoMiniatura => {
   return { ok: true };
 };
 
+// ── LA LETTURA, NELLO STESSO POSTO (voci 191/228, 26/8) ──────────────────────
+// Le due strade che SERVONO una miniatura (`/api/img/template/:id` e
+// `/template-previews/:id`) portavano ciascuna una copia scritta a mano di
+// questa regola: due copie che si tenevano allineate a mano, ed erano le
+// ultime due — la scrittura era già stata unificata qui sopra il 20/8.
+// Da oggi leggono entrambe da qui.
+//
+// La lettura NON è la scrittura, e la differenza è dichiarata invece che
+// nascosta: in lettura si tollera anche il GIF (righe storiche: la scrittura
+// non lo accetta più, ma rifiutarlo in lettura spegnerebbe miniature che oggi
+// funzionano). Ciò che NON cambia è il punto di sicurezza: mai SVG servito
+// dal nostro dominio — un SVG è un foglio di istruzioni che il browser
+// esegue, non un elenco di puntini (vedi il commento in cima al file).
+const FORMATI_LETTURA = /^data:(image\/(?:png|jpeg|webp|gif));base64,([A-Za-z0-9+/=]+)$/;
+
+export type MiniaturaServita =
+  | { esito: "redirect"; url: string }
+  | { esito: "inline"; contentType: string; base64: string }
+  | { esito: "invalida" };
+
+/**
+ * Che cosa farne di un `thumbnailUrl` letto dal database. Pura come la
+ * gemella di scrittura: si prova senza database e senza browser.
+ *
+ * ⚠️ `//host/x` NON è un redirect: è un indirizzo senza schema e porta fuori
+ * dal nostro dominio. Le vecchie copie lo lasciavano passare come «percorso»;
+ * la regola di scrittura l'ha sempre rifiutato, e ora lettura e scrittura
+ * dicono la stessa cosa.
+ */
+export const interpretaMiniaturaServita = (valore: string): MiniaturaServita => {
+  const v = valore.trim();
+  if (!v) return { esito: "invalida" };
+  if (/^https?:\/\//i.test(v)) return { esito: "redirect", url: v };
+  if (v.startsWith("/") && !v.startsWith("//")) return { esito: "redirect", url: v };
+  const m = v.match(FORMATI_LETTURA);
+  if (!m || m[2].length > TETTO_BASE64) return { esito: "invalida" };
+  return { esito: "inline", contentType: m[1], base64: m[2] };
+};
+
 /** Il motivo, detto a una persona e non a un programma. */
 export const spiegaMiniatura = (motivo: MotivoMiniatura): string =>
   ({

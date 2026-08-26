@@ -17,6 +17,7 @@ import { and, eq, isNull } from "drizzle-orm";
 
 import { db } from "@/db/drizzle";
 import { projects } from "@/db/schema";
+import { interpretaMiniaturaServita } from "@/lib/miniatura";
 import { cachedPublicRead, TTL_IMMAGINE } from "@/lib/server/cached-read";
 
 // Gli header CDN qui sotto reggono gia' il grosso e la selezione porta via una
@@ -48,21 +49,20 @@ export async function GET(
   try {
     const thumb = (await leggiMiniatura(id))?.trim();
     if (!thumb) return new Response("not-found", { status: 404 });
-    // già un URL http o un path pubblico → redirect (niente byte da Neon)
-    if (/^https?:\/\//i.test(thumb)) return Response.redirect(thumb, 302);
-    if (thumb.startsWith("/")) {
-      return Response.redirect(new URL(thumb, req.url).toString(), 302);
+    // La regola di che cosa si può servire sta in UN posto (`lib/miniatura`,
+    // voci 191/228): qui restano solo gli header e la forma della risposta.
+    const esito = interpretaMiniaturaServita(thumb);
+    // URL o path pubblico → redirect (niente byte da Neon)
+    if (esito.esito === "redirect") {
+      return Response.redirect(new URL(esito.url, req.url).toString(), 302);
     }
-    const m = thumb.match(
-      /^data:(image\/(?:png|jpeg|webp|gif));base64,([A-Za-z0-9+/=]+)$/,
-    );
-    if (!m || m[2].length > 4_000_000) {
+    if (esito.esito === "invalida") {
       return new Response("invalid-thumbnail", { status: 422 });
     }
-    const bytes = Buffer.from(m[2], "base64");
+    const bytes = Buffer.from(esito.base64, "base64");
     return new Response(bytes, {
       headers: {
-        "Content-Type": m[1],
+        "Content-Type": esito.contentType,
         "Cache-Control": CACHE,
         "CDN-Cache-Control": CACHE,
         "X-Content-Type-Options": "nosniff",

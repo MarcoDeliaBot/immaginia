@@ -9,7 +9,12 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 
-import { miniaturaAccettabile, spiegaMiniatura, TETTO_BASE64 } from "@/lib/miniatura";
+import {
+  interpretaMiniaturaServita,
+  miniaturaAccettabile,
+  spiegaMiniatura,
+  TETTO_BASE64,
+} from "@/lib/miniatura";
 
 const JPEG = "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD=";
 const PNG = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUg==";
@@ -105,4 +110,59 @@ test("ogni motivo ha una spiegazione leggibile, e nomina il caso vero", () => {
     assert.ok(testo && testo.length > 12, m);
   }
   assert.match(spiegaMiniatura("formato-non-ammesso"), /SVG/);
+});
+
+// ── LA LETTURA (voci 191/228, 26/8): stessa famiglia, stesso file ──────────
+// Le due rotte che servono le miniature leggevano ciascuna la PROPRIA copia
+// della regola. Ora leggono `interpretaMiniaturaServita`, e questa prova
+// fissa che la regola unificata dica le stesse cose delle vecchie copie —
+// tranne dove le copie sbagliavano (l'indirizzo senza schema).
+
+test("lettura: un percorso nostro e un URL diventano redirect", () => {
+  assert.deepEqual(interpretaMiniaturaServita("/templates/mega-sale.png"), {
+    esito: "redirect",
+    url: "/templates/mega-sale.png",
+  });
+  assert.deepEqual(interpretaMiniaturaServita("https://esempio.it/a.png"), {
+    esito: "redirect",
+    url: "https://esempio.it/a.png",
+  });
+});
+
+test("lettura: png/jpeg/webp in base64 vengono serviti in linea", () => {
+  for (const v of [JPEG, PNG, WEBP]) {
+    const esito = interpretaMiniaturaServita(v);
+    assert.equal(esito.esito, "inline", v.slice(0, 24));
+  }
+});
+
+test("lettura: il GIF storico resta servibile — la scrittura non lo accetta più", () => {
+  const gif = "data:image/gif;base64,R0lGODlhAQABAAAAACw=";
+  assert.equal(interpretaMiniaturaServita(gif).esito, "inline");
+  assert.equal(miniaturaAccettabile(gif).ok, false);
+});
+
+test("⚠️ lettura: un SVG resta FUORI, in tutte e due le forme", () => {
+  const urlEncoded =
+    "data:image/svg+xml,%3Csvg%20xmlns%3D%22http://www.w3.org/2000/svg%22%3E%3C/svg%3E";
+  const base64 = "data:image/svg+xml;base64,PHN2Zz48L3N2Zz4=";
+  assert.deepEqual(interpretaMiniaturaServita(urlEncoded), { esito: "invalida" });
+  assert.deepEqual(interpretaMiniaturaServita(base64), { esito: "invalida" });
+});
+
+test("⚠️ lettura: //altrove NON è un percorso nostro — le vecchie copie lo redirigevano", () => {
+  assert.deepEqual(interpretaMiniaturaServita("//altrove.example/x.png"), {
+    esito: "invalida",
+  });
+});
+
+test("⚠️ lettura: oltre il tetto non si serve, e il tetto è quello condiviso", () => {
+  const oltre = `data:image/png;base64,${"A".repeat(TETTO_BASE64 + 4)}`;
+  assert.deepEqual(interpretaMiniaturaServita(oltre), { esito: "invalida" });
+});
+
+test("lettura: vuoto e stringhe qualunque sono invalide", () => {
+  assert.deepEqual(interpretaMiniaturaServita(""), { esito: "invalida" });
+  assert.deepEqual(interpretaMiniaturaServita("   "), { esito: "invalida" });
+  assert.deepEqual(interpretaMiniaturaServita("miniatura.png"), { esito: "invalida" });
 });

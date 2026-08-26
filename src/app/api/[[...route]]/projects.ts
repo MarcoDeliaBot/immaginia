@@ -27,7 +27,7 @@ import {
   replaceInlineImages,
 } from "@/lib/inline-assets";
 import { recordProductEvent } from "@/lib/server/product-events";
-import { miniaturaAccettabile } from "@/lib/miniatura";
+import { interpretaMiniaturaServita, miniaturaAccettabile } from "@/lib/miniatura";
 
 // Miniatura → STORAGE A OGGETTI (Marco 23/7, taglio egress Neon). Se lo storage
 // è configurato e arriva una miniatura base64, la carichiamo su R2 e nel DB
@@ -181,20 +181,20 @@ const app = new Hono()
           .limit(1);
         const thumbnail = rows[0]?.thumbnailUrl?.trim();
         if (!thumbnail) return c.json({ error: "not-found" }, 404);
-        if (/^https?:\/\//i.test(thumbnail)) return c.redirect(thumbnail, 302);
-        if (thumbnail.startsWith("/")) {
-          return c.redirect(new URL(thumbnail, c.req.url).toString(), 302);
+        // La regola di che cosa si può servire sta in UN posto
+        // (`lib/miniatura`, voci 191/228): era la seconda copia scritta a
+        // mano, e le due copie non erano nemmeno d'accordo fra loro.
+        const esito = interpretaMiniaturaServita(thumbnail);
+        if (esito.esito === "redirect") {
+          return c.redirect(new URL(esito.url, c.req.url).toString(), 302);
         }
-        const match = thumbnail.match(
-          /^data:(image\/(?:png|jpeg|webp|gif));base64,([A-Za-z0-9+/=]+)$/,
-        );
-        if (!match || match[2].length > 4_000_000) {
+        if (esito.esito === "invalida") {
           return c.json({ error: "invalid-thumbnail" }, 422);
         }
-        const bytes = Buffer.from(match[2], "base64");
+        const bytes = Buffer.from(esito.base64, "base64");
         return new Response(bytes, {
           headers: {
-            "Content-Type": match[1],
+            "Content-Type": esito.contentType,
             // Cache lunga (22/7): la miniatura di un template ha id stabile e
             // cambia rarissimamente → 7 giorni sull'edge con revalidate in
             // background, invece di rileggere i byte da Neon ogni volta (era
