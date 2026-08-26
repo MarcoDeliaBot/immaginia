@@ -278,7 +278,18 @@ printf '\nCONSEGUENZA: un push su main avviera il deploy automatico Vercel.\n'
 printf 'Quality non ha trigger push/pull_request attivi oppure risulta disabilitato.\n'
 printf 'Digitare PUBBLICA MAIN per eseguire un solo push: '
 IFS= read -r confirmation
-[[ "$confirmation" == 'PUBBLICA MAIN' ]] || die "push annullato"
+if [[ "$confirmation" != 'PUBBLICA MAIN' ]]; then
+  # ── 26/8: CHI SBAGLIA DEVE POTER CAPIRE DI AVER SBAGLIATO ──────────────────
+  # Alle 13:28 una corsa tutta verde — 37 controlli, staging, backup — e' morta
+  # qui per un trattino basso al posto dello spazio: «push annullato» non
+  # diceva cosa era arrivato, e chi aveva scritto PUBBLICA_MAIN ha rifatto
+  # mezz'ora di controlli senza capire l'errore. La conferma non e' un segreto:
+  # si mostrano l'atteso e il ricevuto. Il ricevuto pero' si tronca a 40
+  # caratteri e si ripulisce dei non stampabili, perche' il cancello non
+  # diventi una via per stampare storture nei log.
+  ricevuto=$(printf '%s' "$confirmation" | LC_ALL=C tr -cd '[:print:]')
+  die "push annullato: atteso 'PUBBLICA MAIN', ricevuto '${ricevuto:0:40}'"
+fi
 
 # ── IL CONTROLLO DEL SIGILLO (24/8) ──────────────────────────────────────────
 # Spingere il numero giusto e' la prima cura; accorgersi che qualcuno ha

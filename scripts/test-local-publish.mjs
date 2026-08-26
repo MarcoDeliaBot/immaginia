@@ -403,3 +403,39 @@ test('senza movimenti si spinge il commit sigillato, mai la parola HEAD', async 
   assert.match(eventi, /verifica --commit abc1234/, 'il passo [4/4] deve guardare il commit sigillato');
   assert.equal(await readFile(f.stateFile, 'utf8'), `${fixedDate}\n`);
 });
+
+// ── LA PAROLA D'ORDINE SBAGLIATA DEVE DIRE COSA HA RICEVUTO (26/8) ───────────
+// Alle 13:28 del 26/8 una corsa tutta verde — 37 controlli, staging, backup —
+// e' morta sull'ultima riga: era stato scritto PUBBLICA_MAIN col trattino
+// basso, e «push annullato» non diceva cosa era arrivato. Chi ha sbagliato non
+// poteva capire di aver sbagliato, e ha rifatto mezz'ora di controlli per un
+// carattere. La conferma non e' un segreto: il messaggio mostra atteso e
+// ricevuto. Ma troncato a 40 caratteri e privato dei non stampabili, perche'
+// il cancello non diventi una via per stampare storture nei log.
+
+test('la conferma sbagliata dice cosa era atteso e cosa e arrivato', async (t) => {
+  const f = await fixture({ ahead: 1, conferma: 'PUBBLICA_MAIN\n' });
+  t.after(() => rm(f.root, { recursive: true, force: true }));
+  const result = f.run('daily');
+
+  assert.notEqual(result.status, 0, 'la conferma sbagliata deve annullare il push');
+  assert.match(result.stderr, /atteso 'PUBBLICA MAIN'/, 'manca l\'atteso nel messaggio');
+  assert.match(result.stderr, /ricevuto 'PUBBLICA_MAIN'/, 'manca il ricevuto nel messaggio');
+  assert.doesNotMatch(await readFile(f.events, 'utf8'), /push/, 'nessun push doveva partire');
+});
+
+test('la conferma storta si mostra troncata a 40 caratteri e senza non stampabili', async (t) => {
+  const f = await fixture({ ahead: 1, conferma: `PUBBLICA\x1b[31m ${'X'.repeat(80)}\n` });
+  t.after(() => rm(f.root, { recursive: true, force: true }));
+  const result = f.run('daily');
+
+  assert.notEqual(result.status, 0);
+  assert.doesNotMatch(result.stderr, /\x1b/, 'i byte di escape non devono arrivare nel log');
+  const mostrato = result.stderr.match(/ricevuto '([^']*)'/);
+  assert.ok(mostrato, 'il messaggio deve mostrare il ricevuto');
+  assert.ok(
+    mostrato[1].length <= 40,
+    `il ricevuto va troncato a 40 caratteri, mostrati ${mostrato[1].length}`,
+  );
+  assert.doesNotMatch(await readFile(f.events, 'utf8'), /push/, 'nessun push doveva partire');
+});
