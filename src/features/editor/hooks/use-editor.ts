@@ -1295,6 +1295,15 @@ const buildEditor = ({
     save,
     getPages: () => pagesRef.current,
     getActivePageId: () => activePageIdRef.current,
+    // VOCE 229 (seconda metà): durante una transizione la tela non parla di
+    // nessuna pagina — il sondaggio salta il giro invece di fotografarla.
+    paginaSondaggio: () =>
+      pageTransitionRef.current
+        ? null
+        : {
+            attiva: activePageIdRef.current,
+            prima: pagesRef.current[0]?.id ?? activePageIdRef.current,
+          },
     esportaProgetto,
     switchPage,
     addPage: () => {

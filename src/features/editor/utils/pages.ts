@@ -43,6 +43,19 @@ export const newPageId = () =>
 
 const newId = newPageId;
 
+/**
+ * VOCE 229 (seconda metà) — l'id della pagina di un progetto SENZA busta
+ * (json vuoto, o foglio nudo pre-16/7) è DETERMINISTICO, non casuale: la
+ * collaborazione scrive la pagina dentro la chiave delle operazioni
+ * (`p::<pagina>::<oggetto>`, vedi progetto-collaborativo.ts), e due sessioni
+ * che aprono lo stesso progetto mai salvato in forma v2 devono chiamare la
+ * stanza allo stesso modo — con un id inventato per sessione non
+ * convergerebbero mai. L'unicità serve solo DENTRO il progetto (le stanze
+ * sono per progetto): la pagina sola non collide con niente, e le pagine
+ * aggiunte dopo prendono id casuali come sempre.
+ */
+export const ID_PAGINA_SOLA = "pagina-1";
+
 // Limite di sicurezza: evita JSON enormi e strisce pagina ingestibili.
 // Nessun piano Pro dietro, solo un tetto ragionevole (Canva free ne mette
 // uno anche più basso su alcuni progetti).
@@ -87,7 +100,8 @@ export function normalizeProjectJson(raw: string | undefined): {
   activePageId: string;
 } {
   const soloPage = (json: string) => {
-    const id = newId();
+    // id deterministico, MAI casuale: vedi ID_PAGINA_SOLA qui sopra.
+    const id = ID_PAGINA_SOLA;
     // name vuoto = nome AUTOMATICO: l'etichetta localizzata ("Page 1" /
     // "Pagina 1") viene calcolata al render da pageDisplayName, così il
     // cambio lingua si riflette subito e nessuna stringa localizzata

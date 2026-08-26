@@ -67,6 +67,39 @@ export interface StatoProgetto {
 
 export const PROGETTO_VUOTO: StatoProgetto = { operazioni: [], oggetti: {} };
 
+// ── La pagina dentro la chiave (voce 229, seconda metà) ──────────────────────
+//
+// La stanza della collaborazione è il PROGETTO (i permessi, il registro, il
+// cursore), ma gli oggetti vivono su UNA pagina: un'operazione che non dice
+// quale pagina tocca è ambigua, e l'ambiguità materializzava gli oggetti
+// della pagina 1 sulla pagina 2. La pagina viaggia DENTRO la chiave
+// (`p::<pagina>::<oggetto>`): nessuna colonna nuova sul server, nessuna
+// migrazione — per il registro è una stringa opaca come prima.
+//
+// Le operazioni VECCHIE (senza prefisso) restano leggibili: `spaccaChiave`
+// le riconosce (pagina null) e chi le applica le attribuisce alla prima
+// pagina del progetto — che per i progetti a pagina singola, cioè tutti
+// quelli della prima metà della 229, è l'unica lettura possibile e identica
+// a prima. Il prefisso `p::` non collide con gli id veri: gli oggetti
+// dell'editor nascono `obj_<uuid>` (object-id.ts).
+
+export const chiaveDiPagina = (pagina: string, oggetto: string): string =>
+  `p::${pagina}::${oggetto}`;
+
+export interface ChiaveSpaccata {
+  /** null = operazione vecchia, senza pagina: si attribuisce alla prima. */
+  readonly pagina: string | null;
+  readonly oggetto: string;
+}
+
+export const spaccaChiave = (chiave: string): ChiaveSpaccata => {
+  if (chiave.startsWith("p::")) {
+    const fine = chiave.indexOf("::", 3);
+    if (fine > 3) return { pagina: chiave.slice(3, fine), oggetto: chiave.slice(fine + 2) };
+  }
+  return { pagina: null, oggetto: chiave };
+};
+
 // ── I permessi: il ruolo decide se si scrive il disegno ──────────────────────
 
 /** Scrive chi può `edit` secondo i permessi già scritti: owner ed editor.
@@ -306,14 +339,26 @@ export function prossimoClock(stato: StatoProgetto): number {
  * arrivato dopo il salvataggio è una nascita vera e non si sana; un semplice
  * cambio di campo dopo il salvataggio invece NON riporta in vita — la vita si
  * decide fra `crea` ed `elimina`, come in tutto il nucleo.
+ *
+ * ⚠️ `dellaTela` (voce 229, seconda metà): la tela che si guarda è UNA
+ * pagina, non il progetto — un oggetto di un'altra pagina è legittimamente
+ * assente e NON è un fantasma. Senza questo confine la sanatura emetteva
+ * `elimina` veri per tutta la pagina 1 quando la si guardava dalla pagina 2:
+ * una sessione aperta sulla pagina 1 se li vedeva sparire davanti agli occhi.
+ * Assente = nessun confine, comportamento a pagina singola.
  */
 export function fantasmiDaSanare(
   stato: StatoProgetto,
   nuoveDopoIlSalvataggio: readonly OperazioneProgetto[],
   presentiSuTela: ReadonlySet<string>,
+  dellaTela?: (chiave: string) => boolean,
 ): string[] {
   const statoNuovo = daOperazioniProgetto(nuoveDopoIlSalvataggio);
   return Object.keys(stato.oggetti).filter(
-    (id) => eVivo(stato, id) && !presentiSuTela.has(id) && !eVivo(statoNuovo, id),
+    (id) =>
+      (!dellaTela || dellaTela(id)) &&
+      eVivo(stato, id) &&
+      !presentiSuTela.has(id) &&
+      !eVivo(statoNuovo, id),
   );
 }

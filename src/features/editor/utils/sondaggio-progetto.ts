@@ -15,6 +15,21 @@
 // cade, la coda locale resta e il cursore non avanza; al ritorno si rimanda
 // tutto, e l'id unico dell'operazione (`ON CONFLICT DO NOTHING` sul server)
 // garantisce che rimandare non duplichi mai.
+//
+// ── VOCE 229 (seconda metà): LA TELA È UNA PAGINA, NON IL PROGETTO ──
+// La stanza resta il progetto (permessi, registro, cursore), ma il canvas di
+// Fabric mostra UNA pagina, e al cambio pagina non viene sostituito: gli
+// cambiano il contenuto dentro. Un sondaggio cieco alla pagina faceva tre
+// danni con una causa sola: rimaterializzava gli oggetti della pagina 1
+// sulla pagina 2 («vivi ma assenti dalla tela» — la tela sbagliata),
+// scambiava per fantasmi gli oggetti delle altre pagine (elimina VERI: una
+// sessione aperta sulla pagina 1 se li vedeva sparire), e a ogni cambio
+// pagina spediva elimina/crea falsi (diff fra fotografie di pagine diverse).
+// Ora: le operazioni portano la pagina nella chiave (`p::<pagina>::<id>`),
+// al cambio pagina la fotografia si RIFÀ (mai un diff attraverso il
+// confine), le operazioni delle altre pagine si accantonano e si applicano
+// entrando nella loro pagina, e sanatura e materializzazioni sono confinate
+// alla pagina attiva. La prova: e2e/smoke-sondaggio-pagine.mjs.
 // ─────────────────────────────────────────────────────────────────────────────
 
 import { fabric } from "fabric";
@@ -27,11 +42,13 @@ import {
   CAMPO_ELIMINA,
   CAMPO_ORDINA,
   PROGETTO_VUOTO,
+  chiaveDiPagina,
   diffFoto,
   eVivo,
   fantasmiDaSanare,
   fondiProgetto,
   prossimoClock,
+  spaccaChiave,
   vistaOggetto,
   type FotoCanvas,
   type FotoOggetto,
@@ -50,6 +67,14 @@ const enliveniSenzaCongelare = (
 export interface PresenzaCollaboratore {
   userId: string;
   nome: string;
+}
+
+/** Di quale pagina parla la tela ADESSO (voce 229, seconda metà). */
+export interface PaginaSondaggio {
+  /** La pagina attiva: la sola di cui la fotografia può dire qualcosa. */
+  attiva: string;
+  /** La prima pagina: le operazioni vecchie, senza prefisso, sono sue. */
+  prima: string;
 }
 
 export interface OpzioniSondaggio {
@@ -75,6 +100,13 @@ export interface OpzioniSondaggio {
    * un oggetto vero — per questo si annuncia solo a tela consolidata.
    */
   onCursoreConsolidato?: (cursore: number) => void;
+  /**
+   * VOCE 229 (seconda metà) — di quale pagina parla la tela adesso. `null` =
+   * la tela è in transizione fra due pagine (svuotata, o caricata a metà): il
+   * giro salta, perché fotografarla produrrebbe elimina falsi per tutto.
+   * Assente = canvas a pagina singola: chiavi nude, comportamento di prima.
+   */
+  pagina?: () => PaginaSondaggio | null;
 }
 
 const nuovoIdOp = () =>
@@ -123,7 +155,9 @@ const muoviAlPiano = (canvas: fabric.Canvas, o: fabric.Object, ordine: number) =
 /**
  * Attacca il sondaggio a un canvas. Restituisce la funzione che lo stacca.
  * `projectId` è la stanza: stanza = progetto, entra chi passa i controlli
- * già scritti sul server (padrone o membro).
+ * già scritti sul server (padrone o membro). DENTRO la stanza però gli
+ * oggetti vivono su una pagina (voce 229, seconda metà): la pagina viaggia
+ * nella chiave delle operazioni, e la tela parla solo della pagina attiva.
  */
 export const attaccaSondaggio = (
   canvas: fabric.Canvas,
@@ -146,12 +180,122 @@ export const attaccaSondaggio = (
   // ── VOCE 229: la riconciliazione delle due memorie all'apertura ───────────
   const cursoreSalvato = Math.max(0, Math.floor(opzioni.cursoreSalvato ?? 0));
   /** Le operazioni lette nel riscaldamento arrivate DOPO il salvataggio. */
-  let nuoveDopoIlSalvataggio: OperazioneProgetto[] = [];
+  let nuoveDopoIlSalvataggio: Array<{ op: OperazioneProgetto; seq: number }> = [];
   /** Le applicazioni asincrone (enliven) non ancora atterrate sulla tela. */
   let materializzazioniInVolo = 0;
+  // ── VOCE 229 (seconda metà): la pagina ────────────────────────────────────
+  const conPagine = Boolean(opzioni.pagina);
+  /** La pagina di cui parlano tela e fotografia in questo momento. */
+  let pagina = "";
+  /** La prima pagina del progetto: la storia vecchia senza prefisso è sua. */
+  let prima = "";
+  /**
+   * Le operazioni delle ALTRE pagine, arrivate mentre la tela mostrava
+   * questa: si accantonano col loro `seq` e si applicano entrando nella loro
+   * pagina. Finché una pendente non è atterrata, il cursore consolidato non
+   * la supera: il salvataggio scriverebbe «rifletto la storia fino a N» su
+   * pagine che quelle operazioni non le hanno mai viste, e alla riapertura
+   * il cancello le butterebbe via.
+   */
+  const pendenti = new Map<string, Array<{ op: OperazioneProgetto; seq: number }>>();
+  /** La chiave con cui un gesto locale viaggia: porta la pagina attiva. */
+  const chiave = (id: string) => (conPagine ? chiaveDiPagina(pagina, id) : id);
+  /** La pagina di una chiave; quelle vecchie, senza prefisso, sono della prima. */
+  const paginaDi = (k: string) => spaccaChiave(k).pagina ?? prima;
+
   const consolida = () => {
     if (fermo || !foto || materializzazioniInVolo > 0) return;
-    opzioni.onCursoreConsolidato?.(cursore);
+    // Un cursore in difetto è innocuo; uno oltre le pendenti mentirebbe.
+    let tetto = cursore;
+    for (const lista of pendenti.values()) {
+      for (const { seq } of lista) if (seq - 1 < tetto) tetto = seq - 1;
+    }
+    opzioni.onCursoreConsolidato?.(tetto);
+  };
+
+  /**
+   * Divide le operazioni fra la pagina attiva (da applicare ORA, come
+   * sempre) e le altre (accantonate in `pendenti` fino all'ingresso nella
+   * loro pagina). Senza pagine tutto è «mio», il comportamento di prima.
+   */
+  const smista = (
+    coppie: ReadonlyArray<{ op: OperazioneProgetto; seq: number }>,
+  ): OperazioneProgetto[] => {
+    if (!conPagine) return coppie.map((c) => c.op);
+    const mie: OperazioneProgetto[] = [];
+    for (const coppia of coppie) {
+      const dove = paginaDi(coppia.op.oggetto);
+      if (dove === pagina) {
+        mie.push(coppia.op);
+      } else {
+        const lista = pendenti.get(dove) ?? [];
+        lista.push(coppia);
+        pendenti.set(dove, lista);
+      }
+    }
+    return mie;
+  };
+
+  /**
+   * Un'applicazione asincrona atterrata quando la tela era già un'altra
+   * pagina non si butta: i suoi campi ripartono dalle pendenti della SUA
+   * pagina, come operazioni sintetiche che copiano il registro dello stato
+   * (id nuovo, mai fuse nello stato: servono solo a riprovare l'atterraggio
+   * al prossimo ingresso in quella pagina).
+   */
+  const rimandaAllaPagina = (dove: string, k: string, campi: Iterable<string>) => {
+    const lista = pendenti.get(dove) ?? [];
+    for (const campo of campi) {
+      const registro = stato.oggetti[k]?.campi[campo];
+      lista.push({
+        op: {
+          id: nuovoIdOp(),
+          autore: registro?.autore ?? "",
+          clock: registro?.clock ?? 0,
+          oggetto: k,
+          campo,
+          valore: registro?.valore ?? null,
+        },
+        seq: cursore,
+      });
+    }
+    pendenti.set(dove, lista);
+  };
+
+  /** Gli id sulla tela, nudi e con la chiave della pagina attiva. */
+  const idSuTela = (): Set<string> => {
+    const suTela = new Set<string>();
+    for (const o of canvas.getObjects()) {
+      if (eDiServizio(o)) continue;
+      const id = getEditorObjectId(o);
+      if (!id) continue;
+      suTela.add(id);
+      if (conPagine) suTela.add(chiaveDiPagina(pagina, id));
+    }
+    return suTela;
+  };
+
+  /**
+   * La sanatura: l'`elimina` perso si riemette adesso, con un clock che
+   * batte tutto il visto — così convergono anche le sessioni già aperte
+   * altrove, non solo questa. Rimandare non duplica (id unico, ON CONFLICT
+   * DO NOTHING). Prima nello stato, POI i vincitori: così un campo cambiato
+   * dopo il salvataggio su un fantasma non lo rimaterializza — `eVivo` lo
+   * vede già morto.
+   */
+  const sana = (fantasmi: readonly string[]) => {
+    if (!fantasmi.length || solaLettura || !me) return;
+    const clock = prossimoClock(stato);
+    const sanatura: OperazioneProgetto[] = fantasmi.map((oggetto) => ({
+      id: nuovoIdOp(),
+      autore: me as string,
+      clock,
+      oggetto,
+      campo: CAMPO_ELIMINA,
+      valore: true,
+    }));
+    stato = fondiProgetto(stato, { operazioni: sanatura, oggetti: {} });
+    coda.push(...sanatura);
   };
 
   /** Applica al canvas i vincitori dei campi toccati da queste operazioni. */
@@ -163,7 +307,9 @@ export const attaccaSondaggio = (
       perOggetto.set(op.oggetto, campi);
     }
     for (const [id, campi] of perOggetto) {
-      const gia = findCanvasObjectById(canvas, id);
+      // La chiave può portare la pagina; sulla tela vive l'id nudo.
+      const idTela = conPagine ? spaccaChiave(id).oggetto : id;
+      const gia = findCanvasObjectById(canvas, idTela);
       if (!eVivo(stato, id)) {
         if (gia) canvas.remove(gia);
         continue;
@@ -174,14 +320,21 @@ export const attaccaSondaggio = (
         const seriale = {
           ...(typeof vista.base === "object" && vista.base ? vista.base : {}),
           ...vista.campi,
-          objectId: id,
+          objectId: idTela,
         };
+        // Il confine è asincrono: la tela di quando l'oggetto ATTERRA può
+        // essere un'altra pagina — in quel caso non si aggiunge qui.
+        const paginaDelVincitore = pagina;
         materializzazioniInVolo += 1;
         void enliveniSenzaCongelare([seriale])
           .then((nati) => {
             const nato = nati[0] as fabric.Object | undefined;
             if (!nato || fermo) return;
-            (nato as unknown as { objectId: string }).objectId = id;
+            if (conPagine && pagina !== paginaDelVincitore) {
+              rimandaAllaPagina(paginaDelVincitore, id, campi);
+              return;
+            }
+            (nato as unknown as { objectId: string }).objectId = idTela;
             canvas.add(nato);
             if (vista.ordine !== null) muoviAlPiano(canvas, nato, vista.ordine);
             // ⚠️ La foto va aggiornata QUI, per questo id solo. Il confine
@@ -202,7 +355,7 @@ export const attaccaSondaggio = (
               if (indice >= 0) {
                 foto = {
                   ...foto,
-                  [id]: { campi: nato.toObject(JSON_KEYS) as Record<string, unknown>, indice },
+                  [idTela]: { campi: nato.toObject(JSON_KEYS) as Record<string, unknown>, indice },
                 };
               }
             }
@@ -245,6 +398,7 @@ export const attaccaSondaggio = (
           gia.setCoords();
         };
         if (daRivivere.length) {
+          const paginaDelCampo = pagina;
           materializzazioniInVolo += 1;
           (fabric.util as unknown as {
             enlivenPatterns: (p: unknown[], cb: (vivi: unknown[]) => void) => void;
@@ -253,16 +407,23 @@ export const attaccaSondaggio = (
             (vivi) => {
               materializzazioniInVolo -= 1;
               if (fermo) return;
+              // Il pattern e' atterrato su un'altra pagina: `gia` non e' piu'
+              // sulla tela — i campi ripartono dalle pendenti della sua.
+              if (conPagine && pagina !== paginaDelCampo) {
+                rimandaAllaPagina(paginaDelCampo, id, campi);
+                consolida();
+                return;
+              }
               daRivivere.forEach((campo, i) => { daImpostare[campo] = vivi[i]; });
               applica();
               // Il pattern e' atterrato DOPO la fotografia del giro (stessa
               // lezione di 0f8dd158): la foto si aggiorna per QUESTO id solo,
               // altrimenti il diff successivo rispedirebbe il valore appena
               // ricevuto come gesto locale.
-              if (foto && foto[id]) {
+              if (foto && foto[idTela]) {
                 foto = {
                   ...foto,
-                  [id]: { campi: gia.toObject(JSON_KEYS) as Record<string, unknown>, indice: foto[id].indice },
+                  [idTela]: { campi: gia.toObject(JSON_KEYS) as Record<string, unknown>, indice: foto[idTela].indice },
                 };
               }
               canvas.requestRenderAll();
@@ -278,13 +439,47 @@ export const attaccaSondaggio = (
     canvas.requestRenderAll();
   };
 
+  /**
+   * L'ingresso in una pagina, al cambio — MAI un diff attraverso il confine:
+   * la fotografia della pagina di prima non parla di questa tela. Qui si
+   * rifanno, ristrette alla pagina in cui si entra, le due cose che il
+   * riscaldamento fa all'apertura: la sanatura dei suoi fantasmi (il foglio
+   * appena caricato è più recente di tutta la storia che ha già visto — un
+   * oggetto vivo solo per quella storia è un `elimina` perso) e
+   * l'applicazione delle operazioni accantonate mentre la tela era altrove.
+   */
+  const entraNellaPagina = () => {
+    const arrivo = pendenti.get(pagina) ?? [];
+    pendenti.delete(pagina);
+    const arretrate = arrivo.map((c) => c.op);
+    sana(fantasmiDaSanare(stato, arretrate, idSuTela(), (k) => paginaDi(k) === pagina));
+    if (arretrate.length) applicaVincitori(arretrate);
+    foto = fotografa(canvas, {});
+  };
+
   const giro = async () => {
     if (fermo || inGiro) return;
     // Una scheda nascosta non è una presenza: il sondaggio tace.
     if (typeof document !== "undefined" && document.hidden) return;
+    // La tela sta cambiando pagina: in questo istante non parla di NESSUNA
+    // pagina (svuotata, o caricata a metà) — fotografarla produrrebbe
+    // elimina falsi per tutto. Il giro salta e si riprova al prossimo.
+    const posizione = conPagine ? opzioni.pagina!() : null;
+    if (conPagine && !posizione) return;
     inGiro = true;
     try {
       giri += 1;
+      if (posizione) {
+        prima = posizione.prima;
+        if (!foto) {
+          // Riscaldamento: la pagina si insegue e basta — la riconciliazione
+          // farà i conti con quella attiva alla prima fotografia.
+          pagina = posizione.attiva;
+        } else if (pagina !== posizione.attiva) {
+          pagina = posizione.attiva;
+          entraNellaPagina();
+        }
+      }
       // 1) i gesti locali diventano operazioni (solo a riscaldamento finito)
       if (me && !solaLettura && foto) {
         const adesso = fotografa(canvas, foto);
@@ -295,20 +490,22 @@ export const attaccaSondaggio = (
           // base) viaggia preceduto dal suo `crea`, altrimenti chi riceve non
           // ha niente da materializzare. Per chi l'oggetto ce l'ha già il
           // `crea` è innocuo: si applica solo a chi non lo vede.
+          // Il diff parla in id nudi di tela; la chiave porta la pagina.
           const nascite = new Set<string>();
-          const completi: typeof cambi = [];
+          const completi: Array<{ oggetto: string; campo: string; valore: unknown }> = [];
           for (const c of cambi) {
-            if (c.campo === CAMPO_CREA) nascite.add(c.oggetto);
+            const k = chiave(c.oggetto);
+            if (c.campo === CAMPO_CREA) nascite.add(k);
             else if (
               c.campo !== CAMPO_ELIMINA &&
-              !nascite.has(c.oggetto) &&
-              !stato.oggetti[c.oggetto]?.campi[CAMPO_CREA] &&
+              !nascite.has(k) &&
+              !stato.oggetti[k]?.campi[CAMPO_CREA] &&
               adesso[c.oggetto]
             ) {
-              completi.push({ oggetto: c.oggetto, campo: CAMPO_CREA, valore: adesso[c.oggetto].campi });
-              nascite.add(c.oggetto);
+              completi.push({ oggetto: k, campo: CAMPO_CREA, valore: adesso[c.oggetto].campi });
+              nascite.add(k);
             }
-            completi.push(c);
+            completi.push({ oggetto: k, campo: c.campo, valore: c.valore });
           }
           const clock = prossimoClock(stato);
           const nuove = completi.map((c) => ({ id: nuovoIdOp(), autore: me as string, clock, ...c }));
@@ -346,27 +543,34 @@ export const attaccaSondaggio = (
         };
         me ??= String(data.me ?? "");
         opzioni.onPresenti?.((data.presenti ?? []).filter((p) => p.userId !== data.me));
-        const ricevute: OperazioneProgetto[] = (data.ops ?? []).map((op) => ({
+        const grezze = data.ops ?? [];
+        const ricevute: OperazioneProgetto[] = grezze.map((op) => ({
           id: op.id, autore: op.autore, clock: op.clock,
           oggetto: op.oggetto, campo: op.campo, valore: op.valore,
         }));
         if (ricevute.length) {
           stato = fondiProgetto(stato, { operazioni: ricevute, oggetti: {} });
+          // Un'operazione SENZA `seq` non si può ordinare rispetto al
+          // salvataggio: vale come «dopo», cioè si applica — al peggio è
+          // il comportamento di prima, mai una sanatura sbagliata.
+          const coppie = ricevute.map((op, i) => ({
+            op,
+            seq: typeof grezze[i]?.seq === "number" ? grezze[i].seq : Number.POSITIVE_INFINITY,
+          }));
           if (foto) {
-            applicaVincitori(ricevute);
-            foto = fotografa(canvas, foto);
+            // Le operazioni delle altre pagine si accantonano (`smista`);
+            // quelle della pagina attiva si applicano subito, come sempre.
+            const mie = smista(coppie);
+            if (mie.length) {
+              applicaVincitori(mie);
+              foto = fotografa(canvas, foto);
+            }
           } else {
             // Riscaldamento (voce 229): si tiene da parte SOLO ciò che è
             // arrivato dopo il salvataggio del json caricato — è l'unica
             // parte della storia che la fotografia non può già contenere.
-            // Un'operazione SENZA `seq` non si può ordinare rispetto al
-            // salvataggio: vale come «dopo», cioè si applica — al peggio è
-            // il comportamento di prima, mai una sanatura sbagliata.
-            const grezze = data.ops ?? [];
-            for (let i = 0; i < grezze.length; i += 1) {
-              if ((grezze[i].seq ?? Number.POSITIVE_INFINITY) > cursoreSalvato) {
-                nuoveDopoIlSalvataggio.push(ricevute[i]);
-              }
+            for (const coppia of coppie) {
+              if (coppia.seq > cursoreSalvato) nuoveDopoIlSalvataggio.push(coppia);
             }
           }
         }
@@ -384,35 +588,18 @@ export const attaccaSondaggio = (
             // riapplicarla sarebbe far vincere la memoria VECCHIA — è così
             // che un `elimina` perso rimaterializzava la foto cancellata, e
             // un cambio di campo perso tornava indietro. Si applica solo ciò
-            // che è arrivato dopo il salvataggio.
-            const suTela = new Set<string>();
-            for (const o of canvas.getObjects()) {
-              if (eDiServizio(o)) continue;
-              const id = getEditorObjectId(o);
-              if (id) suTela.add(id);
-            }
-            const fantasmi = fantasmiDaSanare(stato, nuoveDopoIlSalvataggio, suTela);
-            if (fantasmi.length && !solaLettura) {
-              // La sanatura: l'`elimina` perso si riemette adesso, con un
-              // clock che batte tutto il visto — così convergono anche le
-              // sessioni già aperte altrove, non solo questa. Rimandare non
-              // duplica (id unico, ON CONFLICT DO NOTHING).
-              const clock = prossimoClock(stato);
-              const sanatura: OperazioneProgetto[] = fantasmi.map((oggetto) => ({
-                id: nuovoIdOp(),
-                autore: me as string,
-                clock,
-                oggetto,
-                campo: CAMPO_ELIMINA,
-                valore: true,
-              }));
-              // Prima nello stato, POI i vincitori: così un campo cambiato
-              // dopo il salvataggio su un fantasma non lo rimaterializza —
-              // `eVivo` lo vede già morto.
-              stato = fondiProgetto(stato, { operazioni: sanatura, oggetti: {} });
-              coda.push(...sanatura);
-            }
-            if (nuoveDopoIlSalvataggio.length) applicaVincitori(nuoveDopoIlSalvataggio);
+            // che è arrivato dopo il salvataggio — e SOLO della pagina che
+            // la tela mostra: il resto aspetta nelle pendenti (seconda metà).
+            const mie = smista(nuoveDopoIlSalvataggio);
+            sana(
+              fantasmiDaSanare(
+                stato,
+                mie,
+                idSuTela(),
+                conPagine ? (k) => paginaDi(k) === pagina : undefined,
+              ),
+            );
+            if (mie.length) applicaVincitori(mie);
           }
           foto = fotografa(canvas, {});
           nuoveDopoIlSalvataggio = [];

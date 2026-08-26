@@ -29,6 +29,10 @@ import { BASE_URL, launchOptions } from "./smoke-env.mjs";
 
 const PASSO_MS = 600;
 const OGGETTO = "obj_foto_229";
+// Dalla seconda metà della 229 le operazioni portano la pagina nella chiave
+// (`p::<pagina>::<oggetto>`): nel registro si cerca l'oggetto, non la chiave
+// intera — questa prova non parla di pagine, e non deve dipendere dal prefisso.
+const parlaDi = (r) => r.oggetto === OGGETTO || r.oggetto.endsWith(`::${OGGETTO}`);
 // Un PNG 1×1 vero: l'immagine passa dalla strada vera (fabric.Image.fromURL).
 const PNG =
   "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8BQDwAEhQGAhKmMIQAAAABJRU5ErkJggg==";
@@ -155,7 +159,7 @@ try {
       }),
     [OGGETTO, PNG],
   );
-  await finoA(() => registro.some((r) => r.oggetto === OGGETTO && r.campo === "crea"), 20000, "il crea nella storia");
+  await finoA(() => registro.some((r) => parlaDi(r) && r.campo === "crea"), 20000, "il crea nella storia");
   await finoA(() => progetto.json.includes(OGGETTO), 20000, "il json salvato con l'immagine");
   check(true, "A) l'immagine è nella storia (crea) e nel json salvato");
   await a.context().close();
@@ -188,7 +192,7 @@ try {
   // La sanatura: chi riapre e vede la storia contraddetta dal json più recente
   // emette lui l'`elimina` mancante, così convergono anche le altre sessioni.
   await finoA(
-    () => registro.some((r) => r.oggetto === OGGETTO && r.campo === "elimina"),
+    () => registro.some((r) => parlaDi(r) && r.campo === "elimina"),
     15000,
     "l'elimina di sanatura nella storia",
   ).then(

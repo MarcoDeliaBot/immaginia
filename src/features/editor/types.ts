@@ -392,6 +392,11 @@ export interface Editor {
   // ora può contenere una busta {v:2, pages:[...]} — vedi utils/pages.ts
   getPages: () => import("@/features/editor/utils/pages").PageState[];
   getActivePageId: () => string;
+  /** VOCE 229 (seconda metà): la pagina di cui la tela parla ADESSO, per il
+   *  sondaggio della collaborazione — `null` durante una transizione di
+   *  pagina (tela svuotata o caricata a metà: nessun giro deve fotografarla).
+   *  `prima` è la prima pagina: la storia vecchia senza prefisso è sua. */
+  paginaSondaggio: () => { attiva: string; prima: string } | null;
   switchPage: (id: string) => void;
   addPage: () => boolean; // false = limite MAX_PAGES raggiunto
   deletePage: (id: string) => void;

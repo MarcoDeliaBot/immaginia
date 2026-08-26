@@ -1456,6 +1456,10 @@ export const Editor = ({ initialData, demo, initialTool }: EditorProps) => {
           onCursoreConsolidato: (cursore) => {
             cursoreCollabRef.current = cursore;
           },
+          // VOCE 229 (seconda metà): la tela mostra UNA pagina, e il
+          // sondaggio deve saperlo — via ref, non via `editor` (che cambia
+          // identità a ogni salvataggio e rismonterebbe il ciclo).
+          pagina: () => editorRef.current?.paginaSondaggio() ?? null,
         });
       })
       .catch(() => {});
