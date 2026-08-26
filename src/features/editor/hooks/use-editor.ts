@@ -111,6 +111,7 @@ import { createBulkTools } from "@/features/editor/utils/editor-bulk";
 import { createPaletteTools } from "@/features/editor/utils/editor-palette";
 import { createCollageTools } from "@/features/editor/utils/editor-collage";
 import { createStyleCropTools } from "@/features/editor/utils/editor-style-crop";
+import { applicaGradienteSelezione, gradienteLineare } from "@/features/editor/utils/editor-gradient";
 import { createShapeFactories } from "@/features/editor/utils/editor-shape-factories";
 import { indirizzoInterno, jsonConIndirizziInterni } from "@/lib/storage/indirizzo-interno";
 
@@ -198,38 +199,6 @@ const buildEditor = ({
     cancelShapeCrop,
     removeShapeCrop,
   } = createStyleCropTools({ canvas, save });
-
-  // GRADIENTI (richiesta Marco 18/7): riempimento sfumato per testi, forme
-  // e simboli. Lineare a N colori, angolo in gradi; coords in percentuale
-  // così la sfumatura segue l'oggetto a qualsiasi dimensione. fabric la
-  // serializza nativamente nel JSON (round-trip gratis).
-  const applyGradientFill = (colors: string[], angleDeg: number) => {
-    const objs = canvas.getActiveObjects();
-    if (!objs.length || colors.length < 2) return;
-    const rad = ((angleDeg % 360) * Math.PI) / 180;
-    // direzione: centro 0.5,0.5, semiasse lungo l'angolo
-    const dx = Math.cos(rad) / 2;
-    const dy = Math.sin(rad) / 2;
-    const coords = {
-      x1: 0.5 - dx, y1: 0.5 - dy,
-      x2: 0.5 + dx, y2: 0.5 + dy,
-    };
-    const stops = colors.map((color, i) => ({
-      offset: colors.length === 1 ? 0 : i / (colors.length - 1),
-      color,
-    }));
-    objs.forEach((o) => {
-      const g = new fabric.Gradient({
-        type: "linear",
-        gradientUnits: "percentage",
-        coords,
-        colorStops: stops,
-      });
-      o.set({ fill: g });
-    });
-    canvas.requestRenderAll();
-    save();
-  };
 
   // ── UN'IMMAGINE GIA' SUL FOGLIO DIVENTA LO SFONDO (9/8) ──
   // Marco, con uno scatto del pannello Livelli: «voglio che l'immagine vada
@@ -663,7 +632,9 @@ const buildEditor = ({
     getPresentationImages,
     getThumbnail,
     setImageAsBackground,
-    applyGradientFill,
+    // GRADIENTI (18/7): la logica vive in utils/editor-gradient.ts (settimo split).
+    applyGradientFill: (colors: string[], angleDeg: number) =>
+      applicaGradienteSelezione(canvas, save, colors, angleDeg),
     importSvgAsLayers,
     importPsdAsLayers,
     copyStyle,
@@ -785,23 +756,11 @@ const buildEditor = ({
       return true;
     },
     // Pannello SFONDI ([A5]): riempie la pagina con un gradiente lineare
-    // (stessa matematica di `applyGradientFill`, ma sul workspace).
+    // (lo stesso costruttore di `applyGradientFill`, ma sul workspace).
     setBackgroundGradient: (colors: string[], angleDeg: number) => {
       const workspace = getWorkspace();
       if (!workspace || colors.length < 2) return;
-      const rad = ((angleDeg % 360) * Math.PI) / 180;
-      const dx = Math.cos(rad) / 2;
-      const dy = Math.sin(rad) / 2;
-      const gradient = new fabric.Gradient({
-        type: "linear",
-        gradientUnits: "percentage",
-        coords: { x1: 0.5 - dx, y1: 0.5 - dy, x2: 0.5 + dx, y2: 0.5 + dy },
-        colorStops: colors.map((color, i) => ({
-          offset: colors.length === 1 ? 0 : i / (colors.length - 1),
-          color,
-        })),
-      });
-      workspace.set({ fill: gradient });
+      workspace.set({ fill: gradienteLineare(colors, angleDeg) });
       canvas.renderAll();
       save();
     },

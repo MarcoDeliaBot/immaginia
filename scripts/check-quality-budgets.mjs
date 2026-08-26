@@ -512,10 +512,15 @@ check("disabilitazioni ESLint", count(/eslint-disable/g), 46);
 // sesto split (immagine dentro la forma → `editor-shape-image.ts`, 300 righe).
 // Da 3.095 a 2.686, e il tetto scende insieme al file: un budget che si alza e
 // non torna mai giù smette di significare qualcosa.
+//
+// 26/8 (revisione voce 229): settimo split — il gradiente lineare, che viveva
+// DUE volte (selezione e workspace, stessa matematica riga per riga), esce in
+// `editor-gradient.ts` col costruttore condiviso. Il lotto della 229 aveva
+// portato il file a 2.263, sopra il tetto: da lì a 2.221, e il tetto scende.
 check(
   "dimensione use-editor.ts",
   lines("src/features/editor/hooks/use-editor.ts"),
-  2_245,
+  2_225,
   " righe",
 );
 check(
@@ -672,6 +677,14 @@ const splitModules = [
     module: "src/features/editor/utils/editor-style-crop.ts",
     consumer: "src/features/editor/hooks/use-editor.ts",
     marker: "createStyleCropTools",
+  },
+  {
+    // Settimo split (26/8): un costruttore solo per selezione e workspace —
+    // la stessa matematica non può più divergere fra le due strade.
+    label: "gradiente lineare fuori da use-editor",
+    module: "src/features/editor/utils/editor-gradient.ts",
+    consumer: "src/features/editor/hooks/use-editor.ts",
+    marker: "gradienteLineare",
   },
   {
     // Bacchetta e timbro entrano da una porta sola: ogni attrezzo a pixel in
