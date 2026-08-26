@@ -4863,7 +4863,6 @@ const CODA_CANONICA = [
   // gia' (fill-color-sidebar: preset, due colori, angolo); mancano posizioni
   // degli stop, radiale e il collegamento della scheda. `pubblica: null`:
   // difetto interno, non una promessa.
-  { voce: 230, nome: "la scheda Gradiente apre il selettore della tinta unita", stato: "Il gradiente si applica ma non si definisce", pubblica: null },
   { voce: 186, nome: "tradurre tutto in tutte le lingue", stato: "Tradurre tutto in tutte le lingue partendo dall inglese", pubblica: null },
   { voce: 188, nome: "libreria delle forme frame", stato: "La libreria delle forme da 8 a molte", pubblica: null },
   { voce: 191, nome: "miniature dei template rotte", stato: "Le miniature dei template non si vedono", pubblica: null },
