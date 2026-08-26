@@ -51,6 +51,8 @@ const INTENTIONAL_PROPAGATORS = {
     "e' l'unico chiamante a decidere: `api/planner-calendar-sources.ts` avvolge ogni gestore in try/catch e traduce l'errore in un codice, e `app.onError` classifica comunque il guasto del database in 503",
   "src/lib/server/admin-templates.ts":
     "stessa ragione dei ticket: «nessun template» e «non riesco a leggerli» sono due risposte diverse, e a distinguerle è la rotta — che risponde `ok: false` col motivo invece di un elenco vuoto che sembrerebbe un catalogo svuotato",
+  "src/lib/server/templates-semina.ts":
+    "una semina che fallisce deve dirlo, non fingere di aver seminato: le due rotte POST (/seed-builtins e /ripara-miniature-seed) avvolgono la chiamata e rispondono `ok: false` col motivo — il degrado silenzioso qui sarebbe il difetto",
 };
 
 // Commenti e stringhe possono nominare db.execute senza chiamarlo davvero:
@@ -116,6 +118,17 @@ for (const call of ["contaTicket()", "elencoTicket()"]) {
   check(
     insideTry(adminRoute, call),
     `la rotta admin avvolge ${call} in un try`,
+  );
+}
+
+// La semina dei template propaga per la stessa ragione dei ticket: qui si
+// verifica che le due rotte POST la avvolgano davvero, altrimenti il permesso
+// di propagare diventa un 500 in faccia a chi lancia il comando.
+const templatesRoute = read("src/app/api/[[...route]]/templates.ts");
+for (const call of ["seminaBuiltins()", "riparaMiniatureSeed()"]) {
+  check(
+    insideTry(templatesRoute, call),
+    `la rotta dei template avvolge ${call} in un try`,
   );
 }
 
