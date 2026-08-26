@@ -361,6 +361,10 @@ export interface Editor {
   getImageDominantColor: () => string;
   // Tabelle + collage (#73)
   addTable: (rows: number, cols: number) => void;
+  // Ridisegna la tabella selezionata da un modello nuovo (voce 154, 3ª tranche).
+  // Torna `false` se non c'è una tabella selezionata: il pannello lo usa per
+  // dirlo invece di far finta che sia andata bene.
+  updateTable: (tabella: import("@/features/editor/tables-modello").TabellaV1) => Promise<boolean>;
   makeCollage: () => void;
   duplicate: () => void;
   // Livelli Magici (#76): smonta un'immagine piatta in livelli editabili

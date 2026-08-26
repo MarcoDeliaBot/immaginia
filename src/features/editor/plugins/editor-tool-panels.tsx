@@ -155,6 +155,9 @@ const EDITOR_PANEL_COMPONENTS = {
   resize: lazy(() =>
     import("@/features/editor/components/resize-sidebar").then((m) => m.ResizeSidebar),
   ),
+  table: lazy(() =>
+    import("@/features/editor/components/table-sidebar").then((m) => m.TableSidebar),
+  ),
 } satisfies Record<EditorPanelPluginId, ComponentType<EditorToolPanelProps>>;
 
 /** Quanto dura lo scivolamento d'uscita. Sotto i 150 ms si legge come uno scatto. */

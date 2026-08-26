@@ -271,6 +271,11 @@ export const EDITOR_PLUGIN_MANIFEST = [
   // «Carattere». `requiresSelection` lo richiude da sé quando la selezione
   // cade, che è ciò che deve succedere: il pannello parla di QUEL grafico.
   { id: "chart", panel: true, requiresSelection: true },
+  // Le tabelle (voce 154): stesso ragionamento del grafico qui sopra. Ci si
+  // arriva dalla barra in alto con la tabella selezionata, e `requiresSelection`
+  // richiude il pannello quando la selezione cade — perché il pannello parla di
+  // QUELLA tabella, e su nessuna non avrebbe niente da dire.
+  { id: "table", panel: true, requiresSelection: true },
   { id: "fill", panel: true, requiresSelection: true },
   { id: "stroke-color", panel: true, requiresSelection: true },
   { id: "stroke-width", panel: true, requiresSelection: true },
@@ -407,6 +412,7 @@ export const EDITOR_PANEL_PLUGIN_IDS = [
   "hero",
   "chart",
   "resize",
+  "table",
 ] as const satisfies readonly EditorPanelPluginId[];
 
 export const EDITOR_RAIL_PLUGINS = EDITOR_PLUGIN_MANIFEST.filter(

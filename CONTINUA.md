@@ -1,6 +1,6 @@
 # CONTINUA.md — Stato del progetto Immaginia (per riprendere il lavoro)
 
-> Aggiornato: **25 agosto 2026** · ultima release numerata: roadmap
+> Aggiornato: **26 agosto 2026** · ultima release numerata: roadmap
 > 2026.08.03-103. Questo file È la memoria del progetto.
 > ⚠️ **La versione è ferma al 3 agosto e la data no, ed è giusto così**: dal 3/8
 > le consegne escono **senza numero di release**, quindi il numero non misura
@@ -24,6 +24,71 @@
 > pretende, e `e2e/smoke-i18n-estratti.mjs` apre in browser ogni superficie
 > estratta per verificare che non compaia una chiave grezza al posto del testo.
 
+
+## 26 agosto 2026 — voce 154: la tabella smette di essere di pietra
+
+**Il fatto.** Le tabelle erano arrivate in `main` in due tranche — il modello
+dati il 17/8 (`e4a62f72`), l'oggetto sul foglio il 25/8 (`68b09d09`) — e si
+fermavano lì: si inserivano e restavano **di pietra**. Correggere una cella
+voleva dire cancellare tutto e rifare da capo, perdendo posizione, misura e
+ogni ritocco. È lo stesso difetto che i grafici avevano pagato nella loro
+seconda tranche (#139), con la stessa causa: i dati erano già lì accanto al
+gruppo (`tabella` in JSON_KEYS, messa apposta), mancava il posto dove
+riscriverli. Questa è la terza tranche, sul ramo `claude/154-tabelle-resto`:
+**non è fusa in `main` e non è pubblicata.**
+
+**Che cosa c'è adesso.** Un pannello «Modifica tabella» che si apre dalla barra
+in alto con la tabella selezionata: righe e colonne, la mappa delle celle,
+unisci e dividi, allineamento per cella e per colonna, intestazioni di riga
+**e di colonna**, sei temi, i colori del Brand Kit, righe alternate, bordi, e i
+dati in CSV/TSV incollati o presi da un file. Sotto, tre moduli puri —
+`tables-operazioni.ts` (le regole), `tables-stili.ts` (i colori),
+`editor-table-tools.ts` (il gesto sul canvas).
+
+**Le tre cose che valeva la pena imparare.**
+
+1. **La stessa regola difficile scritta due volte diverge.** «Questa cella dove
+   comincia?» con le unioni di mezzo è una domanda tutt'altro che ovvia, e la
+   sapeva sia il disegno sia (in arrivo) ogni operazione. Adesso la fa
+   `ancoreTabella` per tutti, e il ritorno — `daAncore` — **riempie i buchi**:
+   nessuna operazione può produrre una griglia scoperta. Una posizione scoperta
+   si disegna come un rettangolo bianco senza bordo, cioè sembra un difetto
+   grafico e nessun errore lo dice.
+
+2. **Un bordo si misura come si misura il testo.** Il colore predefinito della
+   griglia era `#E7E2F3` su fondo bianco: **1,27:1**. Non è un difetto di
+   contrasto del testo, quindi nessun cancello lo guardava — ma una griglia che
+   non si vede trasforma una tabella in un elenco. La prova dei temi
+   (`tests/tabelle-stili.test.ts`) adesso misura anche i bordi, con due soglie
+   diverse: 1,5:1 dove la griglia accompagna, **3:1** nel tema «minimo», dove i
+   fili orizzontali sono l'unica struttura che c'è. Il predefinito passa a
+   `#C4B5E8` (1,89:1). ⚠️ Il cambio si vede sulle tabelle **nuove e su quelle
+   che vengono modificate**, non su quelle già salvate: alla riapertura Fabric
+   restituisce i figli serializzati e il disegno non si rifà — che è
+   esattamente la scelta che regge il salva-e-riapri.
+
+3. **Il Brand Kit non può scegliere il bianco per convenzione.** Il fondo
+   dell'intestazione lo porta il cliente, e può essere giallo canarino: il
+   testo si decide col conto del contrasto, non con l'abitudine. Altrimenti
+   consegneremmo a qualcuno una tabella che non riesce a leggere sul proprio
+   materiale, e il difetto sarebbe nostro.
+
+**Il posto si è pagato, non chiesto.** `use-editor.ts` era a **quattro righe**
+dal tetto bloccante. `addTable` è sceso nel modulo nuovo insieme a
+`updateTable`: il file passa da 2.221 a 2.210 righe e il tetto **scende** con
+lui, ottavo split, con la sua guardia nei budget.
+
+**Verifiche.** 18 prove di unità nuove (le operazioni si controllano contando
+la griglia posizione per posizione dopo ogni gesto; i temi con il controllo
+positivo bianco-su-nero = 21,00). Una prova in browser nuova,
+`e2e/smoke-tabelle-vive.mjs`: il pulsante, la riga che nasce, l'unione, il
+tema, l'allineamento che arriva davvero dentro il `Textbox` di Fabric, i dati
+incollati, **un solo passo di Annulla**, salva-e-riapri, e il telefono con la
+sonda che pretende nessun testo sotto i 13px.
+
+**Cosa resta.** L'export in PDF con `th` e `td` veri: oggi l'accessibilità
+viaggia nell'`altText` derivato dal modello, che è giusto ma non è la stessa
+cosa. E la fusione in `main`, che non è mia da fare.
 
 ## 25 agosto 2026 — dieci rami fusi in `integra/25-agosto`, portati alla soglia del push
 

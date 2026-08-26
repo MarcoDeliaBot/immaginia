@@ -67,6 +67,7 @@ import { t } from "@/lib/i18n";
 import { createTextTools } from "@/features/editor/utils/editor-text-tools";
 import { createCreativeLibraryLazy } from "@/features/editor/utils/creative-library-lazy";
 import { createChartEditTools } from "@/features/editor/utils/editor-chart-tools";
+import { createTableTools } from "@/features/editor/utils/editor-table-tools";
 import { useHotkeys } from "@/features/editor/hooks/use-hotkeys";
 import { useClipboard } from "@/features/editor/hooks//use-clipboard";
 import { useAutoResize } from "@/features/editor/hooks/use-auto-resize";
@@ -1119,21 +1120,8 @@ const buildEditor = ({
         save();
       }, JSON_KEYS);
     },
-    // ── Tabelle (#154): dal modello dati al gruppo di livelli veri ──
-    // L'import è DIFFERITO: il disegno delle tabelle non entra nel pacchetto
-    // di apertura dell'editor di chi non le usa (tetto-editor nei budget).
-    addTable: (rows: number, cols: number) => {
-      const r = Math.min(Math.max(rows, 1), 12);
-      const c = Math.min(Math.max(cols, 1), 8);
-      void import("@/features/editor/utils/table-render").then(
-        ({ nuovaTabellaDaInserire, renderTabella }) => {
-          const group = renderTabella(nuovaTabellaDaInserire(c, r));
-          const ws = getWorkspace();
-          group.scaleToWidth((ws?.width ?? 800) * 0.75);
-          addToCanvas(group);
-        },
-      );
-    },
+    // ── Tabelle (#154): inserire E rimodificare, in `editor-table-tools.ts` ──
+    ...createTableTools({ canvas, skipSave, save, getWorkspace, addToCanvas }),
     // ── Collage automatico (#73): 2-4 immagini selezionate → griglia ──
     ...createCollageTools({ canvas, save, getWorkspace, isLocked }),
     // ── Tipografia avanzata (#58) ──

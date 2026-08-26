@@ -32,9 +32,13 @@ check(
 // 33 dal 17/8 (voce 139): la modifica di un grafico già inserito. Non ha una
 // voce nella barra — ci si arriva dal grafico selezionato — quindi i conteggi
 // della rail qui sotto NON cambiano, ed è proprio quello che devono dire.
-check(EDITOR_PLUGIN_MANIFEST.length === 34, "tutti i 33 strumenti esistenti sono registrati");
+// 35 dal 26/8 (voce 154, terza tranche): la modifica di una tabella già
+// inserita. Come il grafico, non ha una voce nella barra laterale — ci si
+// arriva dalla tabella selezionata — quindi i conteggi della rail qui sotto
+// restano fermi, ed è proprio quello che devono dire.
+check(EDITOR_PLUGIN_MANIFEST.length === 35, "tutti i 35 strumenti esistenti sono registrati");
 check(
-  EDITOR_PLUGIN_MANIFEST.filter(({ panel }) => panel).length === 33,
+  EDITOR_PLUGIN_MANIFEST.filter(({ panel }) => panel).length === 34,
   "ogni strumento tranne Seleziona possiede un pannello dichiarato",
 );
 check(
@@ -67,7 +71,7 @@ const selectionTools = EDITOR_PLUGIN_MANIFEST
   .sort();
 check(
   selectionTools.join(",") ===
-    "chart,clone-stamp,fill,filter,font,magic-eraser,magic-wand,mask,opacity,remove-bg,stroke-color,stroke-width",
+    "chart,clone-stamp,fill,filter,font,magic-eraser,magic-wand,mask,opacity,remove-bg,stroke-color,stroke-width,table",
   "i pannelli dipendenti dalla selezione conservano la chiusura automatica",
 );
 check(
