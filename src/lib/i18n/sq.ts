@@ -968,10 +968,12 @@ export const sq: Record<TranslationKey, string> = {
   "mcp.confirmRevoke": "Të anulohet ky çelës MCP? Agjentët e lidhur do të ndalojnë menjëherë.",
   "account.planFree": "Plani falas",
   "account.planPro": "Plani Pro",
+  "account.planUltra": "Plani Ultra",
   "account.manageBilling": "Menaxho abonimin",
   "account.recesso": "Tërheqja nga kontrata dhe rimbursimi",
   "account.freeDesc": "Je në planin falas. Kalo në Pro për të zhbllokuar gjithçka.",
   "account.proDesc": "Je anëtar Pro. Faleminderit!",
+  "account.ultraDesc": "Je anëtar Ultra. Faleminderit!",
   "account.planProBeta": "Pro plan (open beta)",
   "account.proBetaDesc": "During the open beta every Pro feature is unlocked for everyone, free. Monthly allowances — AI operations and storage — stay at the Free plan's levels: that's the number shown above. When the beta closes, keeping Pro features will take a subscription.",
 

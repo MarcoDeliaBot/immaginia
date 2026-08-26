@@ -13,6 +13,7 @@ import Link from "next/link";
 import { SpazioCard } from "./spazio-card";
 import { QuotaAiCard } from "./quota-ai-card";
 import { useQuotaAi } from "./use-quota-ai";
+import { schedaPiano } from "./scheda-piano";
 import { MetodiAccesso } from "./metodi-accesso";
 import { chiaveErroreAuth } from "@/features/auth/error-key";
 import { useEffect, useRef, useState } from "react";
@@ -159,7 +160,11 @@ const AccountPage = () => {
   // sola, non possono tornare a contraddirsi — che era il difetto. Se la quota
   // non arriva, il riquadro suo si nasconde e qui resta il testo di sempre:
   // nessuna contraddizione a schermo nemmeno nel guasto.
-  const proDallaBeta = isPro && beta && quotaAi.data?.piano === "gratis";
+  //
+  // Dal 26/8 la decisione vive in `scheda-piano.ts`, funzione pura e provata:
+  // stessa fonte, un ramo in piu' — il piano «ultra», che questi ternari non
+  // nominavano, per cui chi ha Ultra leggeva «Piano Pro» (schermate di Marco).
+  const scheda = schedaPiano(isPro, beta, quotaAi.data?.piano);
 
   // ── stato del form profilo ──
   const [firstName, setFirstName] = useState("");
@@ -760,28 +765,20 @@ const AccountPage = () => {
         <div className="flex flex-wrap items-center justify-between gap-4">
           <div>
             <p className="text-[17px] font-semibold text-foreground" data-testid="piano-titolo">
-              {proDallaBeta
-                ? t("account.planProBeta")
-                : isPro
-                ? t("account.planPro")
-                : t("account.planFree")}
+              {t(scheda.titolo)}
             </p>
             <p
               className="text-[14px] leading-snug text-muted-foreground"
               data-testid="piano-descrizione"
             >
-              {proDallaBeta
-                ? t("account.proBetaDesc")
-                : isPro
-                ? t("account.proDesc")
-                : t("account.freeDesc")}
+              {t(scheda.descrizione)}
             </p>
           </div>
           {/* A chi ha il Pro dalla beta niente «Gestisci fatturazione»: non ha
               un cliente Stripe, il portale fallirebbe. Gli si offre la via per
               pagare davvero, che è anche l'unica risposta vera alla frase qui
               sopra «quando la beta chiude». */}
-          {isPro && !proDallaBeta ? (
+          {scheda.fatturazione ? (
             <button
               type="button"
               data-testid="account-billing"

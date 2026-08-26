@@ -971,10 +971,12 @@ export const hr: Record<TranslationKey, string> = {
   "mcp.confirmRevoke": "Opozvati ovaj MCP ključ? Povezani agenti odmah će prestati raditi.",
   "account.planFree": "Besplatni plan",
   "account.planPro": "Pro plan",
+  "account.planUltra": "Ultra plan",
   "account.manageBilling": "Upravljaj pretplatom",
   "account.recesso": "Odustanak od ugovora i povrat novca",
   "account.freeDesc": "Na besplatnom si planu. Prijeđi na Pro da otključaš sve.",
   "account.proDesc": "Pro si član. Hvala!",
+  "account.ultraDesc": "Ultra si član. Hvala!",
   "account.planProBeta": "Pro plan (open beta)",
   "account.proBetaDesc": "During the open beta every Pro feature is unlocked for everyone, free. Monthly allowances — AI operations and storage — stay at the Free plan's levels: that's the number shown above. When the beta closes, keeping Pro features will take a subscription.",
 

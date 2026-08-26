@@ -971,10 +971,12 @@ export const de: Record<TranslationKey, string> = {
   "mcp.confirmRevoke": "Diesen MCP-Schlüssel widerrufen? Verbundene Agenten funktionieren sofort nicht mehr.",
   "account.planFree": "Gratis-Tarif",
   "account.planPro": "Pro-Tarif",
+  "account.planUltra": "Ultra-Tarif",
   "account.manageBilling": "Abo verwalten",
   "account.recesso": "Widerruf und Erstattung",
   "account.freeDesc": "Du nutzt den Gratis-Tarif. Wechsle zu Pro, um alles freizuschalten.",
   "account.proDesc": "Du bist Pro-Mitglied. Danke!",
+  "account.ultraDesc": "Du bist Ultra-Mitglied. Danke!",
   "account.planProBeta": "Pro plan (open beta)",
   "account.proBetaDesc": "During the open beta every Pro feature is unlocked for everyone, free. Monthly allowances — AI operations and storage — stay at the Free plan's levels: that's the number shown above. When the beta closes, keeping Pro features will take a subscription.",
 

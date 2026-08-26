@@ -990,10 +990,12 @@ export const it: Record<TranslationKey, string> = {
   "mcp.confirmRevoke": "Revocare questa chiave MCP? Gli agenti collegati smetteranno subito di funzionare.",
   "account.planFree": "Piano Gratuito",
   "account.planPro": "Piano Pro",
+  "account.planUltra": "Piano Ultra",
   "account.manageBilling": "Gestisci abbonamento",
   "account.recesso": "Recesso e rimborso",
   "account.freeDesc": "Stai usando Immaginia gratis. Passa a Pro per sbloccare tutto.",
   "account.proDesc": "Sei un membro Pro. Grazie!",
+  "account.ultraDesc": "Sei un membro Ultra. Grazie!",
   "account.planProBeta": "Piano Pro (beta aperta)",
   "account.proBetaDesc": "Per tutta la beta aperta le funzioni Pro sono sbloccate per tutti, gratis. Le quote del mese — operazioni AI e spazio — restano quelle del Piano Gratuito: è il numero che leggi qui sopra. Quando la beta chiuderà, per tenere le funzioni Pro servirà l'abbonamento.",
 

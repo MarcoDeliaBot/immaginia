@@ -971,10 +971,12 @@ export const lv: Record<TranslationKey, string> = {
   "mcp.confirmRevoke": "Atsaukt šo MCP atslēgu? Savienotie aģenti nekavējoties pārtrauks darbu.",
   "account.planFree": "Bezmaksas plāns",
   "account.planPro": "Pro plāns",
+  "account.planUltra": "Ultra plāns",
   "account.manageBilling": "Pārvaldīt abonementu",
   "account.recesso": "Atteikums no līguma un naudas atmaksa",
   "account.freeDesc": "Tev ir bezmaksas plāns. Pārej uz Pro, lai atbloķētu visu.",
   "account.proDesc": "Tu esi Pro dalībnieks. Paldies!",
+  "account.ultraDesc": "Tu esi Ultra dalībnieks. Paldies!",
   "account.planProBeta": "Pro plan (open beta)",
   "account.proBetaDesc": "During the open beta every Pro feature is unlocked for everyone, free. Monthly allowances — AI operations and storage — stay at the Free plan's levels: that's the number shown above. When the beta closes, keeping Pro features will take a subscription.",
 

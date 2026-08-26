@@ -971,10 +971,12 @@ export const is: Record<TranslationKey, string> = {
   "mcp.confirmRevoke": "Afturkalla þennan MCP-lykil? Tengdir gerendur hætta strax að virka.",
   "account.planFree": "Ókeypis áskrift",
   "account.planPro": "Pro áskrift",
+  "account.planUltra": "Ultra áskrift",
   "account.manageBilling": "Stjórna áskrift",
   "account.recesso": "Riftun og endurgreiðsla",
   "account.freeDesc": "Þú ert með ókeypis áskrift. Uppfærðu í Pro til að opna allt.",
   "account.proDesc": "Þú ert Pro meðlimur. Takk!",
+  "account.ultraDesc": "Þú ert Ultra meðlimur. Takk!",
   "account.planProBeta": "Pro plan (open beta)",
   "account.proBetaDesc": "During the open beta every Pro feature is unlocked for everyone, free. Monthly allowances — AI operations and storage — stay at the Free plan's levels: that's the number shown above. When the beta closes, keeping Pro features will take a subscription.",
 

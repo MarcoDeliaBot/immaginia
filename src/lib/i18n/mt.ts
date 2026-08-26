@@ -971,10 +971,12 @@ export const mt: Record<TranslationKey, string> = {
   "mcp.confirmRevoke": "Tirrevoka din iċ-ċavetta MCP? L-aġenti konnessi jieqfu jaħdmu minnufih.",
   "account.planFree": "Pjan bla ħlas",
   "account.planPro": "Pjan Pro",
+  "account.planUltra": "Pjan Ultra",
   "account.manageBilling": "Immaniġġja l-abbonament",
   "account.recesso": "Reċess u rimborż",
   "account.freeDesc": "Qed tuża l-pjan bla ħlas. Aġġorna għal Pro biex tiżblokka kollox.",
   "account.proDesc": "Int membru Pro. Grazzi!",
+  "account.ultraDesc": "Int membru Ultra. Grazzi!",
   "account.planProBeta": "Pro plan (open beta)",
   "account.proBetaDesc": "During the open beta every Pro feature is unlocked for everyone, free. Monthly allowances — AI operations and storage — stay at the Free plan's levels: that's the number shown above. When the beta closes, keeping Pro features will take a subscription.",
 

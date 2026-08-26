@@ -971,10 +971,12 @@ export const ro: Record<TranslationKey, string> = {
   "mcp.confirmRevoke": "Revoci această cheie MCP? Agenții conectați se vor opri imediat.",
   "account.planFree": "Plan gratuit",
   "account.planPro": "Plan Pro",
+  "account.planUltra": "Plan Ultra",
   "account.manageBilling": "Gestionează abonamentul",
   "account.recesso": "Retragere și rambursare",
   "account.freeDesc": "Ești pe planul gratuit. Treci la Pro pentru a debloca tot.",
   "account.proDesc": "Ești membru Pro. Mulțumim!",
+  "account.ultraDesc": "Ești membru Ultra. Mulțumim!",
   "account.planProBeta": "Pro plan (open beta)",
   "account.proBetaDesc": "During the open beta every Pro feature is unlocked for everyone, free. Monthly allowances — AI operations and storage — stay at the Free plan's levels: that's the number shown above. When the beta closes, keeping Pro features will take a subscription.",
 

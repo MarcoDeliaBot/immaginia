@@ -971,10 +971,12 @@ export const fi: Record<TranslationKey, string> = {
   "mcp.confirmRevoke": "Perutaanko tämä MCP-avain? Yhdistetyt agentit lakkaavat heti toimimasta.",
   "account.planFree": "Ilmainen paketti",
   "account.planPro": "Pro-paketti",
+  "account.planUltra": "Ultra-paketti",
   "account.manageBilling": "Hallitse tilausta",
   "account.recesso": "Peruuttaminen ja hyvitys",
   "account.freeDesc": "Sinulla on ilmainen paketti. Siirry Pro-pakettiin avataksesi kaiken.",
   "account.proDesc": "Olet Pro-jäsen. Kiitos!",
+  "account.ultraDesc": "Olet Ultra-jäsen. Kiitos!",
   "account.planProBeta": "Pro plan (open beta)",
   "account.proBetaDesc": "During the open beta every Pro feature is unlocked for everyone, free. Monthly allowances — AI operations and storage — stay at the Free plan's levels: that's the number shown above. When the beta closes, keeping Pro features will take a subscription.",
 

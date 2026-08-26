@@ -971,10 +971,12 @@ export const ga: Record<TranslationKey, string> = {
   "mcp.confirmRevoke": "An eochair MCP seo a chúlghairm? Stopfaidh na gníomhairí nasctha láithreach.",
   "account.planFree": "Plean saor in aisce",
   "account.planPro": "Plean Pro",
+  "account.planUltra": "Plean Ultra",
   "account.manageBilling": "Bainistigh síntiús",
   "account.recesso": "Tarraingt siar agus aisíocaíocht",
   "account.freeDesc": "Tá tú ar an bplean saor in aisce. Uasghrádaigh go Pro chun gach rud a dhíghlasáil.",
   "account.proDesc": "Is ball Pro thú. Go raibh maith agat!",
+  "account.ultraDesc": "Is ball Ultra thú. Go raibh maith agat!",
   "account.planProBeta": "Pro plan (open beta)",
   "account.proBetaDesc": "During the open beta every Pro feature is unlocked for everyone, free. Monthly allowances — AI operations and storage — stay at the Free plan's levels: that's the number shown above. When the beta closes, keeping Pro features will take a subscription.",
 
