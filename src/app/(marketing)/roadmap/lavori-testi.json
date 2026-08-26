@@ -220,6 +220,10 @@
     "67": {
       "en": "Every dashboard screen verified on phones at 320, 375 and 414 px — no overflow, nothing off-screen, touch targets big enough",
       "it": "Ogni schermata della Dashboard verificata su telefono a 320, 375 e 414 px: niente overflow, niente fuori schermo, tocchi abbastanza grandi"
+    },
+    "237": {
+      "en": "A Media panel with videos by Pexels next to photos, plus icons and shapes one tap away — and the canvas size can be set in px, cm or inches",
+      "it": "Il pannello Media porta i video di Pexels accanto alle foto, icone e forme a un tocco — e il formato si imposta in px, cm o pollici"
     }
   },
   "inCorso": [
