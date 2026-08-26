@@ -823,6 +823,7 @@ blocco»), con la **release 103**.
 | ✅ | ~~**210** — la terza lente, sul FILE che l'utente scarica~~ | **APERTA E CHIUSA il 23/8** — ramo `prove/file-esportato`, commit `db3747b3` fuso con `96a6e85c`. Le due lenti esistenti guardavano i riquadri del pannello e la tela; nessuna guardava il posto dove un difetto costa di più, cioè **il file che esce di casa**. `e2e/smoke-file-esportato.ts` (1.072 righe) più il banco `e2e/banco-file-esportato.ts`, `npm run test:e2e:file-esportato`: **29 controlli su 29 in nove secondi**, due volte di fila, senza server. **Il verdetto:** su PNG, WebP, SVG e PDF quello che si esporta è quello che si vede, pixel per pixel; su **due formati su otto no**, e il perché è scritto nel commit. ⚠️ Il difetto della «tinta invisibile» — l'unico che era autorizzato correggere — nel file esportato **non c'è**: cercato ricostruendolo, il file esce come deve. Non riparare niente era il risultato giusto. |
 | ✅ | ~~**211** — le cifre di `docs/STATO.html` si derivano, nessuno le ricopia più~~ | **APERTA E CHIUSA il 23/8** — ramo `qualita/numeri-derivati`, commit `38acef86` fuso con `0fac51a7`. Nove numeri di `docs/STATO.html` erano ricopiati a mano da chi passava, e invecchiavano in silenzio: un documento che dichiara una misura e la porta vecchia mente con l'aria di essere preciso. Adesso li scrive `npm run lista` tramite `scripts/numeri-stato.mjs` (308 righe) e il cancello della coerenza li confronta uno per uno. La prosa non è stata toccata: il diff su `docs/STATO.html` è di **due righe**, ed è solo cifre. ⚠️ **Ha funzionato alla prima occasione utile, e non era una prova di laboratorio:** subito dopo le dieci fusioni della notte il cancello ha detto «dice 213 prove e2e, ce ne sono **216**» e «suite-browser: dice 23, è **26**», e `npm run lista` ha riscritto le due cifre da solo — commit `a14f1a10`. |
 | ✅ | ~~**212** — la chiave personale non regala più i poteri da amministratore~~ | **APERTA E CHIUSA il 23/8** — ramo `sicurezza/ambiti-chiave`, commit `eb845f93` fuso con `813ccc89`. La chiave personale riceveva **tutti e nove** gli ambiti a chiunque avesse fatto il login, e in `src/app/api/[[...route]]/mcp.ts` non esisteva nessun controllo che li leggesse: gli ambiti erano un'etichetta, non un cancello. Riparato in due fasi su `src/lib/api-token.ts` e `mcp.ts`, **con le prove viste rosse sul codice di ieri** prima di essere viste verdi su quello nuovo — che è l'unico modo di sapere se una prova aggancia davvero, ed è la lezione del proxy immagini del 27/7. ⚠️ **NON fatto, e va detto invece di essere lasciato intendere:** il censimento delle chiavi già emesse contro il database. Su questa macchina `DATABASE_URL` non esiste — dimostrato nel rapporto con un controllo positivo, non supposto — e la query resta pronta per una macchina che veda Neon. |
+| ✅ | ~~**231** — i quattro errori del 26/8 diventano cancelli~~ | **APERTA E CHIUSA il 26/8** (`46e9111e`, `f9a3c64b`, `b761a309`, `40603a78`, `cad154e4`). Tre pubblicazioni fermate in un giorno, due per errori evitabili; Marco ha chiesto di registrarli perche' non ci si caschi piu', e registrare non basta: un promemoria si ignora, un cancello no. Ogni lezione e' un controllo che si oppone da solo, con la prova rossa vista fallire prima della cura. **(1) Lo screenshot delle 12:44**: `smoke-ritorno-eliminato.mjs` morto su EACCES per un'immagine creata da un altro utente — gli scatti su disco passano da `scattoDiagnostico` di `e2e-base.mjs` (se non puo' scrivere avvisa e va avanti), 32 siti in 26 prove bonificati, guardia in `check-sintassi-prove.mjs` che vieta il ritorno del vecchio modo, prova in `tests/scatto-diagnostico.test.ts` (3/3 rosse prima, verdi dopo). **(2) La conferma delle 13:28**: 37 controlli verdi buttati da PUBBLICA_MAIN col trattino basso, e «push annullato» non diceva cosa era arrivato — il cancello di `immaginia-publish` mostra atteso e ricevuto, troncato a 40 caratteri e ripulito dei non stampabili; 17/17 in `test-local-publish.mjs`. **(3) Il segfault delle 13:22**: build morto di SIGSEGV a swap piena (4,0/4,0 GB, 31 MB liberi) e raccontato come un rosso del codice — `check-build-warnings.mjs` adesso lo dichiara crollo da macchina con RAM e swap del momento, rifa' UN giro dicendolo nel log, esce 139 se ricrolla, e non riprova MAI un rosso normale; tre casi in `tests/crollo-build.test.ts`. **(4) L'attesa silenziosa**: tre agenti spenti dal guardiano mentre aspettavano un processo — `blocchi.sh` accoda a ogni prompt la regola fissa (scrivi nello stato l'ora e l'ultima riga del log, o vieni spento), copia versionata in `scripts/local-linux/blocchi.sh`. Le quattro righe stanno anche in `CLAUDE.md`, dove gli agenti leggono. |
 ---
 
 ### Miei — li posso fare da solo, non aspettano nessuno
@@ -1107,6 +1108,43 @@ release 75**, il 31/7. La sua sezione è più sotto.)*
 | **Chiavi OAuth, Stripe, certificato di posta, SSH del VPS, licenza dei contenuti** | Account personali. Guide pronte in `docs/CONFIGURAZIONE-SERVIZI-ESTERNI.md` e `LANCIO.md` |
 
 </details>
+
+---
+
+## ✅ 26 AGOSTO — voce 231: i quattro errori del giorno diventano cancelli
+
+<!-- changelog: no · cancello interno, non cambia niente per chi usa Immaginia -->
+
+Tre pubblicazioni fermate in un giorno: una dalla macchina, due da errori
+evitabili. Marco ha chiesto di registrarli in modo che non ci si caschi piu' —
+e registrare non basta, perche' un promemoria si ignora. Ogni lezione e'
+diventata un controllo che si oppone da solo, ognuno con la prova rossa vista
+fallire prima della cura:
+
+- **screenshot (12:44)** — `smoke-ritorno-eliminato.mjs` e' morto su EACCES
+  scrivendo un'immagine diagnostica creata da un altro utente, e lo staging si
+  e' fermato per uno screenshot. La regola di `immaginia-publish` («il log non
+  deve diventare il motivo per cui non si pubblica») vale anche per i pixel:
+  gli scatti su disco passano da `scattoDiagnostico` (`e2e-base.mjs`), che se
+  non puo' scrivere lo dice e va avanti — 32 siti in 26 prove, guardia in
+  `check-sintassi-prove.mjs`, prova in `tests/scatto-diagnostico.test.ts`;
+- **conferma (13:28)** — 37 controlli verdi, staging verde, backup fatto, e il
+  push annullato per PUBBLICA_MAIN col trattino basso: il messaggio non diceva
+  cosa aveva ricevuto. Adesso mostra atteso e ricevuto, troncato a 40
+  caratteri e solo stampabili; due prove nuove, 17/17 in
+  `test-local-publish.mjs`;
+- **segfault (13:22)** — il build e' morto di SIGSEGV a swap piena (4,0/4,0
+  GB) ed e' stato raccontato come un rosso del codice. `check-build-warnings.mjs`
+  adesso lo dichiara crollo da macchina con RAM e swap del momento, rifa' UN
+  giro dicendolo nel log, esce 139 se ricrolla — e non riprova mai un rosso
+  normale; tre casi in `tests/crollo-build.test.ts`;
+- **attesa silenziosa** — tre agenti spenti da `blocchi.sh` («il blocco non ha
+  cambiato lo stato») mentre aspettavano un processo. La regola fissa entra in
+  ogni prompt: chi aspetta scrive comunque nello stato l'ora e l'ultima riga
+  del log, o il guardiano lo spegne; copia versionata in
+  `scripts/local-linux/blocchi.sh`.
+
+Le quattro righe, asciutte, stanno anche in `CLAUDE.md`.
 
 ---
 

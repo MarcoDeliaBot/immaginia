@@ -1571,6 +1571,7 @@ posizione a ciò che resta da fare.
 | ✅ **COMPLETATA** | **210** | **la terza lente, sul FILE che l'utente scarica** | APERTA E CHIUSA il 23/8 — ramo prove/file-esportato, commit db3747b3 fuso con 96a6e85c. Le due lenti esistenti guardavano i riquadri del pannello e la tela; nessuna guardava il posto dove un difetto costa di più, cioè il file che esce di casa.… |
 | ✅ **COMPLETATA** | **211** | **le cifre di docs/STATO.html si derivano, nessuno le ricopia più** | APERTA E CHIUSA il 23/8 — ramo qualita/numeri-derivati, commit 38acef86 fuso con 0fac51a7. Nove numeri di docs/STATO.html erano ricopiati a mano da chi passava, e invecchiavano in silenzio: un documento che dichiara una misura e la porta vecchia mente con… |
 | ✅ **COMPLETATA** | **212** | **la chiave personale non regala più i poteri da amministratore** | APERTA E CHIUSA il 23/8 — ramo sicurezza/ambiti-chiave, commit eb845f93 fuso con 813ccc89. La chiave personale riceveva tutti e nove gli ambiti a chiunque avesse fatto il login, e in src/app/api/[[...route]]/mcp.ts non esisteva nessun controllo che li… |
+| ✅ **COMPLETATA** | **231** | **i quattro errori del 26/8 diventano cancelli** | APERTA E CHIUSA il 26/8 (46e9111e, f9a3c64b, b761a309, 40603a78, cad154e4). Tre pubblicazioni fermate in un giorno, due per errori evitabili; Marco ha chiesto di registrarli perche' non ci si caschi piu', e registrare non basta: un promemoria si ignora, un… |
 | ✅ **COMPLETATA** | **X01** | **Migrazione v53 per recesso e rimborso applicata** | Marco ha eseguito la migrazione dal pannello il 12/8. Il risultato è rimasto 74 voci applicate, ed è corretto: non sono 74 sole tabelle, ma l'inventario misto di tabelle, colonne e marcatori dello schema; recesso_richiesta era già compresa nelle 74. La salute… |
 | ✅ **COMPLETATA** | **X04** | **Collegamento Google e GitHub provato su un account reale** | Il 12/8 ho eseguito uscita e rientro prima con Google e poi con GitHub nella sessione autorizzata. Entrambi hanno ricondotto allo stesso account marco.delia@gmail.com, con lo stesso profilo, piano Pro, stato dei due provider e progetto «Progetto senza titolo»… |
 | ✅ **COMPLETATA** | **X13** | **Colore distruttivo più leggibile — applicato** | Approvato da Marco il 19/8 («SÌ, e subito: un colore d'avviso che non si legge è un difetto di sicurezza»). Token chiaro 45%→40%: misurato dipingendo la superficie vera, il testo d'avviso sulla tinta passa da 4,32 a 5,16; il riquadro auth torna al token… |
@@ -1583,11 +1584,12 @@ posizione a ciò che resta da fare.
 | ✅ **COMPLETATA** | **X96** | **n8n self-hosted disponibile** | Istanza nostra attiva su n8n.primisugoogle.com; l'hosting non è più un blocco per le automazioni. |
 
 <details>
-<summary><strong>Apri lo storico completo delle 130 consegne e release</strong></summary>
+<summary><strong>Apri lo storico completo delle 131 consegne e release</strong></summary>
 
 Lo storico non è una seconda coda: documenta le consegne precedenti, dalla più
 recente alla più antica. Il dettaglio e le prove restano in `ROADMAP.md`.
 
+- ✅ 26 AGOSTO — voce 231: i quattro errori del giorno diventano cancelli
 - ✅ 26 AGOSTO — voce 229 chiusa: la foto cancellata non torna più da sola
 - ✅ 26 AGOSTO — voce 229, seconda metà: la stanza è la pagina
 - ✅ 26 AGOSTO — la prova dal vivo di Marco: la generazione di immagini funziona, e la 106 si chiude

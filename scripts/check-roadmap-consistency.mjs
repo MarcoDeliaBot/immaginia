@@ -5343,6 +5343,13 @@ for (const voce of CODA_CANONICA) {
 // quella coda sta promettendo il passato. La frase e' scelta corta e propria
 // della voce — non una parola comune che apparirebbe per caso.
 const CHIUSE = [
+  // ── 26/8: la 231, aperta e chiusa nello stesso giro — i quattro errori del
+  // giorno (screenshot EACCES che ferma lo staging, conferma rifiutata senza
+  // mostrare il ricevuto, SIGSEGV a swap piena scambiato per un rosso del
+  // codice, attesa silenziosa spenta dal guardiano) diventano cancelli, ognuno
+  // con la prova rossa vista prima della cura. Lavoro interno: nessuna
+  // promessa pubblica da spegnere, la frase e' la diagnosi del giorno.
+  { nome: "i quattro errori diventano cancelli (26/8)", frase: "tre corse fermate in un giorno da errori evitabili" },
   // ── 26/8: la 106, chiusa dalla prova dal vivo di Marco sul sito vero — la
   // generazione funziona in tutti i formati (6–13 s, punta a ~40), quindi il
   // muro dei 60 s e' davvero caduto (197 confermata in produzione) e il token
