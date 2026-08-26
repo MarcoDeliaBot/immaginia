@@ -168,6 +168,10 @@ const en: ContenutiRoadmap = {
       title: "Fix in progress: selecting dotted text",
       text: "A reported defect — text with the dots pattern cannot be selected — is under investigation and will be fixed.",
     },
+    {
+      title: "Real gradient controls in the panel",
+      text: "The Gradient tab will edit an actual gradient — colors, stops and angle — instead of opening the solid-color picker.",
+    },
   ],
 };
 
@@ -274,6 +278,10 @@ const it: ContenutiRoadmap = {
     {
       title: "Correzione in corso: selezionare il testo puntinato",
       text: "Un difetto segnalato — il testo con la trama a punti non si riesce a selezionare — è in indagine e sarà corretto.",
+    },
+    {
+      title: "Comandi veri per il gradiente nel pannello",
+      text: "La scheda «Gradiente» modificherà un gradiente vero — colori, tappe e angolo — invece di aprire il selettore della tinta unita.",
     },
   ],
 };

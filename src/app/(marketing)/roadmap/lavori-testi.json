@@ -176,6 +176,18 @@
     "227": {
       "en": "New built-in templates land where the site actually reads them, so every page shows the whole catalog",
       "it": "I modelli nuovi finiscono dove il sito li legge davvero: ogni pagina mostra il catalogo intero"
+    },
+    "96": {
+      "en": "The comparison page now states the real limits: every declared rate comes from the same constant that enforces it",
+      "it": "La pagina di confronto dichiara i limiti veri: ogni ritmo scritto viene dalla stessa costante che lo fa rispettare"
+    },
+    "221": {
+      "en": "Shared links are short now — /s/<code>, with an alphabet free of look-alike characters and clicks counted from day one",
+      "it": "I link condivisi ora sono corti — /s/<codice>, con un alfabeto senza caratteri ambigui e i clic contati dal primo giorno"
+    },
+    "229": {
+      "en": "An image you deleted and saved no longer comes back when you reopen the project: its two memories reconcile on open",
+      "it": "Un'immagine cancellata e salvata non ricompare più riaprendo il progetto: le sue due memorie si riconciliano all'apertura"
     }
   },
   "inCorso": [
@@ -399,6 +411,19 @@
       "it": {
         "title": "Correzione in corso: selezionare il testo puntinato",
         "text": "Un difetto segnalato — il testo con la trama a punti non si riesce a selezionare — è in indagine e sarà corretto."
+      }
+    },
+    {
+      "voci": [
+        "230"
+      ],
+      "en": {
+        "title": "Real gradient controls in the panel",
+        "text": "The Gradient tab will edit an actual gradient — colors, stops and angle — instead of opening the solid-color picker."
+      },
+      "it": {
+        "title": "Comandi veri per il gradiente nel pannello",
+        "text": "La scheda «Gradiente» modificherà un gradiente vero — colori, tappe e angolo — invece di aprire il selettore della tinta unita."
       }
     }
   ]
