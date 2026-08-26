@@ -224,6 +224,10 @@
     "237": {
       "en": "A Media panel with videos by Pexels next to photos, plus icons and shapes one tap away — and the canvas size can be set in px, cm or inches",
       "it": "Il pannello Media porta i video di Pexels accanto alle foto, icone e forme a un tocco — e il formato si imposta in px, cm o pollici"
+    },
+    "230": {
+      "en": "Gradients are fully editable: colours, positions, direction and radial — and they survive saving and reopening",
+      "it": "I gradienti si definiscono per intero: colori, posizioni, direzione e radiale — e sopravvivono a salvataggio e riapertura"
     }
   },
   "inCorso": [
