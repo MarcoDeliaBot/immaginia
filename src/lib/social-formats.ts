@@ -35,9 +35,13 @@ import type { TranslationKey } from "@/lib/i18n";
 // voce 32: questo modulo porta le chiavi np.*, quindi le registra:
 // chi importa i formati riceve anche il loro dizionario inglese
 import { enNp } from "@/lib/i18n/en-np";
+import { enSocial } from "@/lib/i18n/en-social";
 import { registraDizionarioExtra } from "@/lib/i18n/extra";
 
 registraDizionarioExtra(enNp);
+// le chiavi social.f.* (post orizzontale, foto profilo...) vivono in en-social:
+// chi importa i formati porta anche quel dizionario, o il registro diventa rosso
+registraDizionarioExtra(enSocial);
 
 export interface FormatoSocial {
   /** Chiave di traduzione già esistente in tutti e 32 i dizionari. */
