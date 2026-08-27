@@ -27,7 +27,7 @@
 
 | Totale attivo | Non iniziate | Parziali | In lavorazione | Bloccate | Posso farle io | Condivise/esterne |
 |---:|---:|---:|---:|---:|---:|---:|
-| **119** | **24** | **72** | **1** | **22** | **75** | **44** |
+| **121** | **26** | **72** | **1** | **22** | **77** | **44** |
 
 ## Lista operativa completa, in ordine di priorità
 
@@ -152,9 +152,11 @@
 | **117** | 🔴 **NON INIZIATA** | 🤖 Io | **218** | **Trentadue rami doppioni da archiviare — *censimento dei 44 rami, 24/8*** | COMPLETATA il 27/8. 57 tag archivio creati (archivio/censimento-27-8/*), 63 rami locali cancellati, 15 rami worktree rimasti. La lista passa da 44 a 12. |
 | **118** | 🔴 **NON INIZIATA** | 🤖 Io | **228** | **Su /modelli le miniature dei modelli del database si rompono — *visto da Marco il 26/8 in produzione: decine di schede col rettangolo rotto del browser al posto della grafica*** | Delle due strade la scelta e' la (2): rigenerare in raster — mai SVG servito dal nostro dominio, la lettura resta stretta. |
 | **119** | 🔴 **NON INIZIATA** | 🤖 Io | **238** | **Una libreria di musiche libere nello Studio Video — *da Polotno, chiesta da Marco il 26/8*** | Stato: 🔴 NON INIZIATA. Tipi: ✨ nuova implementazione. La strada senza chiave: Openverse Audio (api.openverse.org, CC — ricerca senza chiave, filtri CC0/BY, anteprima dalle CDN delle fonti). Tab «Musica» nel pannello… |
+| **120** | 🔴 **NON INIZIATA** | 🤖 Io | **239** | **Animazioni oggetto e gruppo — *da Polotno docs, approvate da Marco il 27/8*** | Stato: 🔴 NON INIZIATA. Tipi: ✨ nuova implementazione · 🎨 UX. Entrata, uscita e loop come proprietà dell'oggetto (obj.animation), gruppi con animazioni proprie composte sopra i figli, anteprima play/stop a scena. Nella… |
+| **121** | 🔴 **NON INIZIATA** | 🤖 Io | **240** | **Export PSD con livelli — *da Polotno/fork Pi3AI, richiesto dall'analisi di Marco il 27/8*** | L'import della 29b resta la metà lettura: questa chiude il cerchio scrivendo. |
 
 <details>
-<summary><strong>Apri i dettagli completi delle 119 attività</strong></summary>
+<summary><strong>Apri i dettagli completi delle 121 attività</strong></summary>
 
 ### 1 · 132 · Modalità giorno/notte unica in tutto il sito — *chiesta da Marco il 13/8 dopo il collaudo di /roadmap*
 
@@ -1382,6 +1384,26 @@
 
 ---
 
+### 120 · 239 · Animazioni oggetto e gruppo — *da Polotno docs, approvate da Marco il 27/8*
+
+**🔴 NON INIZIATA** · **🤖 Io**
+
+**Prossimo passo:** Stato: 🔴 NON INIZIATA. Tipi: ✨ nuova implementazione · 🎨 UX. Entrata, uscita e loop come proprietà dell'oggetto (obj.animation), gruppi con animazioni proprie composte sopra i figli, anteprima play/stop a scena. Nella…
+
+**Confine completo:** Stato: 🔴 NON INIZIATA. Tipi: ✨ nuova implementazione · 🎨 UX. Entrata, uscita e loop come proprietà dell'oggetto (obj.animation), gruppi con animazioni proprie composte sopra i figli, anteprima play/stop a scena. Nella toolbar dell'oggetto selezionato, come le trame. Serializzata col progetto (chiave nuova + tetto). Export: frammenti nel filmato (Studio Video) e GIF/MP4 dall'editor. Prove: avvio/stop, persistenza riapertura, export contiene il movimento. Collegamenti: #140, #12, #91.
+
+---
+
+### 121 · 240 · Export PSD con livelli — *da Polotno/fork Pi3AI, richiesto dall'analisi di Marco il 27/8*
+
+**🔴 NON INIZIATA** · **🤖 Io**
+
+**Prossimo passo:** L'import della 29b resta la metà lettura: questa chiude il cerchio scrivendo.
+
+**Confine completo:** Stato: 🔴 NON INIZIATA. Tipi: ✨ nuova implementazione · 🔧 tecnico. Scrittura PSD a livelli veri via ag-psd (MIT, browser): ogni livello Fabric = un livello PSD, testo come layer testo dove il font lo permette, raster come immagine. L'import della 29b resta la metà lettura: questa chiude il cerchio scrivendo. Il fork Pi3AI non si copia (nessuna licenza): si studia il comportamento. Criteri: file .psd esportato apribile in Photoshop con livelli separati; round-trip import→export→import conserva struttura; tetto peso rispettato. Collegamenti: #29b, #115, #154.
+
+---
+
 </details>
 
 ## Completate — non tornano nella coda
@@ -1416,6 +1438,7 @@ posizione a ciò che resta da fare.
 | ✅ **COMPLETATA** | **111** | **clic e zoom sull'immagine generata** | Chiusa il 13/8. Risultati nuovi e immagini conservate aprono lo stesso visore senza avviare Scarica o Apri nell'editor. Clic/Invio, pulsanti, rotella e pizzico ingrandiscono; trascinamento, Adatta, 100%, Esc, X e tocco esterno sono provati su computer e… |
 | ✅ **COMPLETATA** | **108** | **Home esplicita e uscita sicura dall'editor** | Chiusa il 14/8. Un comando Home con icona e parola nella prima riga della barra — quella che su telefono non scorre — raggiungibile da tastiera, e tutte le uscite passano dallo stesso cancello: logo, «Crea nuovo», collaborazione, registrazione dalla demo e il… |
 | ✅ **COMPLETATA** | **137** | **versione online e data dell'ultimo aggiornamento** | CHIUSA il 26/8, ricontrollata a freddo. La ricevuta canonica è onlineReceipt() (src/lib/server/deploy-receipt.ts): la porta la build stessa, quindi un tentativo fallito non avanza niente e il commit locale non può presentarsi come online. La stessa sorgente la… |
+| ✅ **COMPLETATA** | **236** | **Ridimensiona come strumento della barra (da Polotno)** | CHIUSA il 26/8 (ZCode; idee da Polotno Studio, codice nostro). Voce «Ridimensiona» sulla rail: misura a mano, unità px/cm/in (tavola CSS: 1 in = 96 px) che si riconvertono al cambio, «Ridisposizione intelligente» (voce 152) acceso di default, e i formati… |
 | ✅ **COMPLETATA** | **237** | **il pannello Media: video di Pexels, icone e forme a un tocco** | CHIUSA il 26/8 (ZCode, da Polotno — le idee, non il codice). Il pannello «Immagini» diventa Media con le tab: Foto (Unsplash/Pexels/Pixabay, come erano), Video — NUOVO: ricerca e galleria Pexels Video con la STESSA chiave delle foto, badge della durata, proxy… |
 | ✅ **COMPLETATA** | **104** | **le icone tecniche per i diagrammi** | CHIUSA IL 10/8 COME DOPPIONE, ed era nata da un'analisi mia sbagliata — aperta e chiusa in poche ore. Avevo letto un solo array in shape-sidebar.tsx, contato 48 icone, e concluso che il pannello ne avesse 48, proponendo di portarne 375 da Tabler. ⚠️ Tabler è… |
 | ✅ **COMPLETATA** | **30** | **la pagina dei prezzi promette due cose che il codice non fa** | Chiusa il 5/8. Le due righe false sono uscite da /prezzi — e con loro «rimozione dello sfondo», che era gratis e la stessa pagina lo diceva trenta righe più sotto. È entrata la cosa che mancava: i modelli riservati, l'unica che il codice riserva davvero. ⚠️ E… |
