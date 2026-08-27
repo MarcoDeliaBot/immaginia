@@ -252,6 +252,54 @@ Next.js 15.5.21 (App Router) · React 18 · TypeScript · Fabric.js 5.3 ·
 `social.ts`, `admin.ts`, …) · **Drizzle + Neon Postgres** · NextAuth v5 ·
 font self-hosted `@fontsource/*` · Tailwind/shadcn. Nato con `bun` (ma `npm` va).
 
+
+## ⛔ REGOLA 20 — CONFLITTO TRA AGENTI: STOP IMMEDIATO E REPORT A MARCO (27/8, scritta per ordine di Marco — «MAI PIÙ DEVE CAPITARE»)
+
+**Il fatto che l'ha generata (27/8):** due sessioni agentiche lavoravano sullo
+stesso checkout. Mentre una pubblicava, l'altra cambiava branch, rigenerava i
+documenti e committava. Risultato: **otto tentativi di pubblicazione di fila**,
+ore di cicli inutili, un ordine numerico della roadmap corrotto e riparato due
+volte, token bruciati a vuoto in conflitti che si ricreavano a ogni giro.
+
+**Da oggi, NON SI NEGOZIA SUL TERRITORIO. Appena TUTTE queste condizioni sono
+vere — anche una sola di queste tre situazioni, in qualunque momento:**
+
+1. un gate che prima era verde diventa rosso **per colpa di modifiche fatte
+   da un altro agente** (non le tue);
+2. un `git checkout`/`commit`/`publish` fallisce **perché l'albero è occupato
+   o cambiato da un altro agente**;
+3. riscrivi due volte lo **stesso pezzo di documento** perché un altro agente
+   l'ha toccato nel frattempo.
+
+**→ FERMI TUTTI. Zero nuovi tentativi, zero riparazioni creative, zero giri
+in loop. Si fa SOLO questo:**
+
+- **STOP** dell'azione in corso (anche a metà: i lavori incompleti si
+  lasciano lì, non si "sistemano al volo");
+- **REPORT A MARCO** in cinque righe: che cosa stavi facendo, che cosa ha
+  cambiato l'altro agente, quale delle opzioni di risoluzione esistono
+  (aspettare / coordinarsi / riparare io / ripara lui), e quale raccomandi;
+- **MARCO DECIDE.** Se non risponde, si passa a **un altro task che non tocchi
+  gli stessi file** — mai continuare su quelli contesi.
+
+**Mai più:**
+- ❌ mai `git add -A` / `git commit -a` su un checkout condiviso (si committano
+  i SOLI file che hai toccato tu, a mano, uno per uno);
+- ❌ mai pubblicare con l'albero sporco di un altro agente (si aspetta o si
+  segnala, non si "pulisce");
+- ❌ mai due agenti che toccano ROADMAP.md / DOVE-SIAMO.md / STATO.html nella
+  stessa finestra temporale senza aver preso la voce dalla tavola PRESE;
+- ❌ mai un secondo tentativo di pubblicazione dopo un conflitto da corsa,
+  senza il report e il via di Marco;
+- ❌ mai riparare "al volo" una corruzione creata da un altro agente: è una
+  decisione di Marco, non una cura.
+
+**Check d'ingresso prima di OGNI pubblicazione e OGNI chiusura voce (30
+secondi che oggi avrebbero risparmiato mezza giornata):**
+`git branch --show-current` + `git status --porcelain` + `git log --oneline -1`.
+Se branch ≠ main, o l'ultimo commit non è tuo, o ci sono file tuoi non
+committati: STOP, report, decisione di Marco.
+
 ## Comandi
 ```bash
 npm install                 # dipendenze (o bun install)
