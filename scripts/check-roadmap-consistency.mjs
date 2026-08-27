@@ -4866,6 +4866,7 @@ const CODA_CANONICA = [
   { voce: 238, nome: "libreria di musiche libere", stato: "Una libreria di musiche libere nello Studio Video", pubblica: null },
   { voce: 239, nome: "animazioni oggetto e gruppo", stato: "Animazioni oggetto e gruppo, modello Polotno", pubblica: null },
   { voce: 240, nome: "export psd con livelli", stato: "Export PSD con livelli", pubblica: null },
+  { voce: 241, nome: "ridimensiona revisione card elegant", stato: "Ridimensiona — revisione grafica Card Elegant", pubblica: null },
   // ── 22/8, notte: sette voci MISURATE e non riparate dai tre cantieri in
   // parallelo. Tutte `pubblica: null`: sono difetti di contrasto e debiti di
   // nome, non promesse a chi usa Immaginia.
