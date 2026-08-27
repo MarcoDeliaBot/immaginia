@@ -237,7 +237,7 @@ const SIMBOLI_STATO = {
  *  NON sono stati: dicono che genere di lavoro è la voce, e tacciono su
  *  quanto ne sia fatto. */
 const SIMBOLI_TIPO = new Set(["🐛", "✨", "🎨", "🔧", "🔭"]);
-const SIMBOLI_NOTI = new Set([...Object.keys(SIMBOLI_STATO), ...SIMBOLI_TIPO, ""]);
+const SIMBOLI_NOTI = new Set([...Object.keys(SIMBOLI_STATO), ...SIMBOLI_TIPO, "", "✅"]);
 
 /** Lo stato scritto per esteso nella riga di dettaglio: «**Stato: 🟡 …**».
  *  `pulisci()` ha già tolto il grassetto, quindi si cerca il testo nudo. */
@@ -336,7 +336,9 @@ export const costruisciLista = (roadmap, oggi) => {
   const nonMiei = fetta("\n### Non miei", "\n## ");
 
   // ── L'ordine: `| **N** | **M** — titolo *(nota)* | motivo |` ────────────────
-  const POSIZIONI = [...ordine.matchAll(/^\| \*\*(\d+)\*\* \|([^|]*)\|([^|]*)\|/gm)].map((m) => {
+  const POSIZIONI = [...ordine.matchAll(/^\| \*\*(\d+)\*\* \|([^|]*)\|([^|]*)\|/gm)]
+    .filter((m) => !m[2].includes("✅"))
+    .map((m) => {
     const voce = m[2].match(/\*\*(\d+[a-z]?)\*\*/)?.[1] ?? "?";
     const titolo = pulisci(m[2].replace(/^\s*[^*]*\*\*\d+[a-z]?\*\*\s*—\s*/, "").replace(/\*\([^)]*\)\*/g, ""));
     // ⚠️ VOCE 2 DEL BLOCCO A (19/8): il SIMBOLO della riga è la FONTE dello
@@ -429,6 +431,11 @@ export const costruisciLista = (roadmap, oggi) => {
     if (voce.endsWith("b")) return !DETTAGLI.has(voce);
     // una voce puo' avere il suffisso nella dettaglio (29b) o no: si guarda
     // a entrambe le forme prima di dichiararla mancante.
+    // VOCE 220, affinamento 27/8: le voci chiuse inline (| ✅ | ~~**N**~~)
+    // non hanno piu' riga di dettaglio e non sono piu' aperte — il cancello
+    // non deve pretendere la scheda per una voce che e' storia.
+    const aperte = POSIZIONI.filter((p) => p.simbolo && p.simbolo !== "✅");
+    if (!aperte.some((p2) => p2.voce.replace(/[a-z]$/i, "") === voce)) return false;
     return !DETTAGLI.has(voce) && !DETTAGLI.has(`${voce}b`);
   });
   if (senzaDettaglio.length) {
