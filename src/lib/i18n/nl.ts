@@ -27,6 +27,18 @@ export const nl: Record<TranslationKey, string> = {
   "resize.apply": "Formaat wijzigen",
   "resize.group.print": "Drukken",
   "resize.group.web": "Web & presentaties",
+  "resize.custom": "Eigen formaat",
+  "resize.ratio": "Verhoudingen behouden",
+  "resize.formats": "Snelle formaten",
+  "resize.search": "Formaten zoeken...",
+  "resize.count.one": "1 formaat",
+  "resize.count.many": "{n} formaten",
+  "resize.empty.title": "Geen formaten gevonden",
+  "resize.empty.desc": "Probeer een andere naam of voer de afmetingen handmatig in.",
+  "resize.magicDesc": "Past elementen automatisch aan en schikt ze opnieuw",
+  "resize.tipTitle": "Tip",
+  "resize.tip": "De slimme herindeling past je elementen automatisch aan voor het nieuwe formaat.",
+  "resize.tipClose": "Tip verbergen",
 
   // ── Algemeen ──
   "common.close": "Sluiten",

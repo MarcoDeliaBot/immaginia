@@ -24,6 +24,18 @@ export const sq: Record<TranslationKey, string> = {
   "resize.apply": "Ripërmaso",
   "resize.group.print": "Shtyp",
   "resize.group.web": "Web & prezantime",
+  "resize.custom": "Përmasa vetjake",
+  "resize.ratio": "Mbaj përmasat",
+  "resize.formats": "Formate të shpejta",
+  "resize.search": "Kërko format...",
+  "resize.count.one": "1 format",
+  "resize.count.many": "{n} formate",
+  "resize.empty.title": "Nuk u gjet asnjë format",
+  "resize.empty.desc": "Provo një emër tjetër ose shkruaj përmasat me dorë.",
+  "resize.magicDesc": "I përshtat dhe i rregullon elementet automatikisht",
+  "resize.tipTitle": "Këshillë",
+  "resize.tip": "Risistemi inteligjent i përshtat dhe i rendit elementet automatikisht për formatin e ri.",
+  "resize.tipClose": "Fshih këshillën",
 
   // ── Të përbashkëta ──
   "common.close": "Mbyll",

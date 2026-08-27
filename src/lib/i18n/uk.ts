@@ -27,6 +27,18 @@ export const uk: Record<TranslationKey, string> = {
   "resize.apply": "Змінити розмір",
   "resize.group.print": "Друк",
   "resize.group.web": "Веб і презентації",
+  "resize.custom": "Власний розмір",
+  "resize.ratio": "Зберігати пропорції",
+  "resize.formats": "Швидкі формати",
+  "resize.search": "Пошук формату...",
+  "resize.count.one": "1 формат",
+  "resize.count.many": "{n} форматів",
+  "resize.empty.title": "Формати не знайдено",
+  "resize.empty.desc": "Спробуй іншу назву або введи розмір вручну.",
+  "resize.magicDesc": "Автоматично підлаштовує й переставляє елементи",
+  "resize.tipTitle": "Підказка",
+  "resize.tip": "Розумна перестрова автоматично підлаштовує і розставляє твої елементи під новий формат.",
+  "resize.tipClose": "Сховати підказку",
 
   // ── Загальні ──
   "common.close": "Закрити",

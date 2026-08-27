@@ -27,6 +27,18 @@ export const ga: Record<TranslationKey, string> = {
   "resize.apply": "Athraigh an méid",
   "resize.group.print": "Priontáil",
   "resize.group.web": "Gréasán & láithreacha",
+  "resize.custom": "Méid saincheaptha",
+  "resize.ratio": "Coinnigh na cóimheasa",
+  "resize.formats": "Formáidí tapa",
+  "resize.search": "Cuardaigh formáidí...",
+  "resize.count.one": "1 fhoirm",
+  "resize.count.many": "{n} foirmeacha",
+  "resize.empty.title": "Níor aimsíodh foirm ar bith",
+  "resize.empty.desc": "Bain triail as ainm eile nó cuir na toisí isteach de láimh.",
+  "resize.magicDesc": "Cuirtear na heilimintí in eagar agus socraítear go huathoibríoch iad",
+  "resize.tipTitle": "Leid",
+  "resize.tip": "Cuirfidh an ath-socraithe chliste do heilimintí in eagar go huathoibríoch don fhoirm nua.",
+  "resize.tipClose": "Folaigh an leid",
 
   // ── Common ──
   "common.close": "Dún",

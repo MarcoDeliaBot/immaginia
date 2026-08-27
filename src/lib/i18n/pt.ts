@@ -27,6 +27,18 @@ export const pt: Record<TranslationKey, string> = {
   "resize.apply": "Redimensionar",
   "resize.group.print": "Impressão",
   "resize.group.web": "Web e apresentações",
+  "resize.custom": "Tamanho personalizado",
+  "resize.ratio": "Manter proporções",
+  "resize.formats": "Formatos rápidos",
+  "resize.search": "Procurar formato...",
+  "resize.count.one": "1 formato",
+  "resize.count.many": "{n} formatos",
+  "resize.empty.title": "Nenhum formato encontrado",
+  "resize.empty.desc": "Tenta outro nome ou introduz as medidas à mão.",
+  "resize.magicDesc": "Adapta e reordena os elementos automaticamente",
+  "resize.tipTitle": "Sugestão",
+  "resize.tip": "A reorganização inteligente adapta e reordena os teus elementos automaticamente para o novo formato.",
+  "resize.tipClose": "Esconder sugestão",
 
   // ── Comuns ──
   "common.close": "Fechar",

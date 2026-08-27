@@ -27,6 +27,18 @@ export const ca: Record<TranslationKey, string> = {
   "resize.apply": "Redimensiona",
   "resize.group.print": "Impressió",
   "resize.group.web": "Web i presentacions",
+  "resize.custom": "Mida personalitzada",
+  "resize.ratio": "Mantén les proporcions",
+  "resize.formats": "Formats ràpids",
+  "resize.search": "Cerca un format...",
+  "resize.count.one": "1 format",
+  "resize.count.many": "{n} formats",
+  "resize.empty.title": "No s'ha trobat cap format",
+  "resize.empty.desc": "Prova amb un altre nom o introdueix les mides a mà.",
+  "resize.magicDesc": "Adapta i reordina els elements automàticament",
+  "resize.tipTitle": "Consell",
+  "resize.tip": "La reorganització intel·ligent adapta i reordina els teus elements automàticament per al nou format.",
+  "resize.tipClose": "Amaga el consell",
 
   // ── Comuns ──
   "common.close": "Tancar",

@@ -27,6 +27,18 @@ export const lv: Record<TranslationKey, string> = {
   "resize.apply": "Mainīt izmēru",
   "resize.group.print": "Druka",
   "resize.group.web": "Tīmeklis & prezentācijas",
+  "resize.custom": "Pats izmērs",
+  "resize.ratio": "Saglabāt proporcijas",
+  "resize.formats": "Ātrie formāti",
+  "resize.search": "Meklēt formātu...",
+  "resize.count.one": "1 formāts",
+  "resize.count.many": "{n} formāti",
+  "resize.empty.title": "Formāti nav atrasti",
+  "resize.empty.desc": "Pamēģini citu nosaukumu vai ievadi izmērus pašam.",
+  "resize.magicDesc": "Automātiski pielāgo un pārkārto elementus",
+  "resize.tipTitle": "Padoms",
+  "resize.tip": "Gudrā pārkārtošana automātiski pielāgo un izkārto tavus elementus jaunajam formātam.",
+  "resize.tipClose": "Paslēpt padomu",
 
   // ── Kopīgie ──
   "common.close": "Aizvērt",

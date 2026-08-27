@@ -27,6 +27,18 @@ export const cs: Record<TranslationKey, string> = {
   "resize.apply": "Změnit velikost",
   "resize.group.print": "Tisk",
   "resize.group.web": "Web a prezentace",
+  "resize.custom": "Vlastní rozměr",
+  "resize.ratio": "Zachovat poměry",
+  "resize.formats": "Rychlé formáty",
+  "resize.search": "Hledat formát...",
+  "resize.count.one": "1 formát",
+  "resize.count.many": "{n} formátů",
+  "resize.empty.title": "Žádné formáty nenalezeny",
+  "resize.empty.desc": "Zkus jiný název nebo zadej rozměry ručně.",
+  "resize.magicDesc": "Automaticky přizpůsobí a přeskládá prvky",
+  "resize.tipTitle": "Tip",
+  "resize.tip": "Chytré přeřazení automaticky přizpůsobí a přeskládá tvé prvky pro nový formát.",
+  "resize.tipClose": "Skrýt tip",
 
   // ── Společné ──
   "common.close": "Zavřít",

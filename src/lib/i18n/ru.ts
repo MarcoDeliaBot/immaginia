@@ -24,6 +24,18 @@ export const ru: Record<TranslationKey, string> = {
   "resize.apply": "Изменить размер",
   "resize.group.print": "Печать",
   "resize.group.web": "Веб и презентации",
+  "resize.custom": "Свой размер",
+  "resize.ratio": "Сохранять пропорции",
+  "resize.formats": "Быстрые форматы",
+  "resize.search": "Найти формат...",
+  "resize.count.one": "1 формат",
+  "resize.count.many": "{n} форматов",
+  "resize.empty.title": "Форматы не найдены",
+  "resize.empty.desc": "Попробуй другое название или введи размер вручную.",
+  "resize.magicDesc": "Автоматически подстраивает и переставляет элементы",
+  "resize.tipTitle": "Подсказка",
+  "resize.tip": "Умная перестройка автоматически подстраивает и расставляет твои элементы под новый формат.",
+  "resize.tipClose": "Скрыть подсказку",
 
   // ── Общие ──
   "common.close": "Закрыть",

@@ -27,6 +27,18 @@ export const hr: Record<TranslationKey, string> = {
   "resize.apply": "Promijeni veličinu",
   "resize.group.print": "Tisak",
   "resize.group.web": "Web i prezentacije",
+  "resize.custom": "Vlastita veličina",
+  "resize.ratio": "Zadrži omjer",
+  "resize.formats": "Brzi formati",
+  "resize.search": "Traži format...",
+  "resize.count.one": "1 format",
+  "resize.count.many": "{n} formata",
+  "resize.empty.title": "Nema pronađenih formata",
+  "resize.empty.desc": "Probaj drugi naziv ili upiši mjere ručno.",
+  "resize.magicDesc": "Automatski prilagođava i preuređuje elemente",
+  "resize.tipTitle": "Savjet",
+  "resize.tip": "Pametno preuređivanje automatski prilagođava i raspoređuje tvoje elemente za novi format.",
+  "resize.tipClose": "Sakrij savjet",
 
   // ── Zajedničko ──
   "common.close": "Zatvori",

@@ -27,6 +27,18 @@ export const no: Record<TranslationKey, string> = {
   "resize.apply": "Endre størrelse",
   "resize.group.print": "Utskrift",
   "resize.group.web": "Nett og presentasjoner",
+  "resize.custom": "Eget format",
+  "resize.ratio": "Behold proporsjoner",
+  "resize.formats": "Hurtigformater",
+  "resize.search": "Søk formater...",
+  "resize.count.one": "1 format",
+  "resize.count.many": "{n} formater",
+  "resize.empty.title": "Ingen formater funnet",
+  "resize.empty.desc": "Prøv et annet navn eller skriv inn målene selv.",
+  "resize.magicDesc": "Tilpasser og ordner automatisk elementene",
+  "resize.tipTitle": "Tips",
+  "resize.tip": "Den smarte omorganiseringen tilpasser og ordner elementene dine automatisk for det nye formatet.",
+  "resize.tipClose": "Skjul tips",
 
   // ── Felles ──
   "common.close": "Lukk",

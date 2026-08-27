@@ -27,6 +27,18 @@ export const eu: Record<TranslationKey, string> = {
   "resize.apply": "Tamaina aldatu",
   "resize.group.print": "Inprimaketa",
   "resize.group.web": "Web eta aurkezpenak",
+  "resize.custom": "Neurrri pertsonalizatua",
+  "resize.ratio": "Mantendu proportzioak",
+  "resize.formats": "Formatu azkarrak",
+  "resize.search": "Bilatu formatua...",
+  "resize.count.one": "formatu 1",
+  "resize.count.many": "{n} formatu",
+  "resize.empty.title": "Ez da formaturik aurkitu",
+  "resize.empty.desc": "Saiatu beste izen batekin edo idatzi neurriak eskuz.",
+  "resize.magicDesc": "Elementuak automatikoki egokitzen eta berrantolatzen ditu",
+  "resize.tipTitle": "Aholkua",
+  "resize.tip": "Berrantolaketa adimentsunak zure elementuak automatikoki egokitzen eta antolatzen ditu formatu berrirako.",
+  "resize.tipClose": "Ezkutatu aholkua",
 
   // ── Komunak ──
   "common.close": "Itxi",

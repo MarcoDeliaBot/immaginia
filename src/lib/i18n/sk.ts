@@ -27,6 +27,18 @@ export const sk: Record<TranslationKey, string> = {
   "resize.apply": "Zmeniť veľkosť",
   "resize.group.print": "Tlač",
   "resize.group.web": "Web a prezentácie",
+  "resize.custom": "Vlastná veľkosť",
+  "resize.ratio": "Zachovať pomery",
+  "resize.formats": "Rýchle formáty",
+  "resize.search": "Hľadať formát...",
+  "resize.count.one": "1 formát",
+  "resize.count.many": "{n} formátov",
+  "resize.empty.title": "Nenašli sa žiadne formáty",
+  "resize.empty.desc": "Skús iný názov alebo zadaj rozmery ručne.",
+  "resize.magicDesc": "Automaticky prispôsobí a preskladá prvky",
+  "resize.tipTitle": "Tip",
+  "resize.tip": "Inteligentné preskladanie automaticky prispôsobí a preskladá tvoje prvky pre nový formát.",
+  "resize.tipClose": "Skryť tip",
 
   // ── Spoločné ──
   "common.close": "Zavrieť",

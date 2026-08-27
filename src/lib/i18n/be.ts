@@ -27,6 +27,18 @@ export const be: Record<TranslationKey, string> = {
   "resize.apply": "Змяніць памер",
   "resize.group.print": "Друк",
   "resize.group.web": "Вэб і прэзентацыі",
+  "resize.custom": "Уласны памер",
+  "resize.ratio": "Захоўваць прапорцыі",
+  "resize.formats": "Хуткія фарматы",
+  "resize.search": "Пошук фармату...",
+  "resize.count.one": "1 фармат",
+  "resize.count.many": "{n} фарматоў",
+  "resize.empty.title": "Фарматы не знойдзены",
+  "resize.empty.desc": "Паспрабуй іншую назву ці ўвядзі памер уручную.",
+  "resize.magicDesc": "Аўтаматычна падладжвае і перастаўляе элементы",
+  "resize.tipTitle": "Падказка",
+  "resize.tip": "Разумная перастаноўка аўтаматычна падладжвае і расстаўляе твае элементы пад новы фармат.",
+  "resize.tipClose": "Схаваць падказку",
 
   // ── Агульныя ──
   "common.close": "Закрыць",

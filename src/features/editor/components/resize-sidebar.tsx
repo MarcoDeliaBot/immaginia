@@ -1,39 +1,38 @@
 "use client";
 
 // ─────────────────────────────────────────────────────────────────────────────
-// RIDIMENSIONA (voce 236, 26/8 — dall'idea di Marco, da Polotno Studio:
-// «spostare su un tasto il tasto resize, portarlo sulla colonna di sinistra;
-// il formato si può scegliere tra px, cm e in; ci sono esempi di formati
-// disponibili»).
+// RIDIMENSIONA (voce 236, 26/8 — dall'idea di Marco, da Polotno Studio).
+// Revisione grafica «Card Elegant» (voce 241, 28/8 — capitolato di Marco):
+// la gerarchia diventa tre livelli — misure personali, ridisposizione
+// intelligente, preset per piattaforma in accordion — con card delicate e
+// molto bianco. SOLO presentation layer: la logica di resize resta quella
+// della 236 (changeSize / changeSizeMagic, voce 152) e le misure dei preset
+// vivono ancora in `lib/social-formats.ts`, una sorgente sola.
 //
 // Le IDEE sono di Polotno, il codice è nostro: qui sotto non c'è una riga
-// loro — e non ci può essere (regola 7 di CLAUDE.md). Le misure dei preset
-// vivono già in `lib/social-formats.ts` e nel dialog «Nuovo»: UNA sorgente
-// sola, la stessa ragione del 29/7.
+// loro — e non ci può essere (regola 7 di CLAUDE.md).
 //
 // · px/cm/in: px è la unità canonica del foglio; cm e in sono un modo di
 //   LEGGERLO (tavola CSS: 1 in = 96 px). Cambi unità, i numeri si riconvertono.
-// · Il bottone Ridimensiona usa il ridisposizionamento intelligente
-//   (`changeSizeMagic`, voce 152): il contenuto segue il formato. Lo spegnimento
-//   c'è per chi vuole il foglio nuovo senza toccare il lavoro.
+// · Il lucchetto (voce 241) conserva le proporzioni mentre si scrive una
+//   misura: il rapporto si fotografa quando lo si chiude.
 // · I preset applicano SUBITO, col magic sempre acceso: uno schiaccia
-//   «Instagram Post» e il foglio diventa quello.
+//   «Post Instagram» e il foglio diventa quello.
 // ─────────────────────────────────────────────────────────────────────────────
-import { useMemo, useState } from "react";
-import { Scaling } from "lucide-react";
+import { useMemo, useRef, useState } from "react";
+import { Lightbulb, Lock, LockOpen, Scaling, Sparkles, X } from "lucide-react";
 
 import { ActiveTool, Editor } from "@/features/editor/types";
 import { ToolSidebarClose } from "@/features/editor/components/tool-sidebar-close";
-import { ToolSidebarHeader } from "@/features/editor/components/tool-sidebar-header";
-import { RETI_SOCIAL } from "@/lib/social-formats";
 import {
   aPx,
   daPx,
-  etichettaMisura,
   type UnitàMisura,
 } from "@/lib/unita-misura";
-import { useI18n, type TranslationKey } from "@/lib/i18n";
+import { useI18n } from "@/lib/i18n";
 import { cn } from "@/lib/utils";
+import { Button } from "@/components/ui/button";
+import { RidimensionaFormati } from "@/features/editor/components/resize-formati";
 
 interface ResizeSidebarProps {
   editor: Editor | undefined;
@@ -41,43 +40,24 @@ interface ResizeSidebarProps {
   onChangeActiveTool: (tool: ActiveTool) => void;
 }
 
-/** I gruppi di preset, NELLE stesse misure del dialog «Nuovo». */
-const GRUPPI: { titolo: TranslationKey; preset: { key: TranslationKey; w: number; h: number }[] }[] = [
-  {
-    titolo: "resize.group.print",
-    preset: [
-      { key: "np.f.a4", w: 2480, h: 3508 },
-      { key: "np.f.flyer", w: 1748, h: 2480 },
-      { key: "np.f.poster", w: 2000, h: 2828 },
-      { key: "np.f.bizcard", w: 1050, h: 600 },
-      { key: "np.f.invite", w: 1200, h: 1800 },
-      { key: "np.f.cert", w: 2000, h: 1414 },
-    ],
-  },
-  {
-    titolo: "resize.group.web",
-    preset: [
-      { key: "np.f.pres169", w: 1920, h: 1080 },
-      { key: "np.f.pres43", w: 1600, h: 1200 },
-      { key: "np.f.blogbanner", w: 1200, h: 600 },
-      { key: "np.f.emailheader", w: 1200, h: 400 },
-      { key: "np.f.ebook", w: 1600, h: 2560 },
-      { key: "np.f.podcast", w: 3000, h: 3000 },
-    ],
-  },
-];
-
 export const ResizeSidebar = ({
   editor,
   activeTool,
   onChangeActiveTool,
 }: ResizeSidebarProps) => {
-  const { t } = useI18n();
+  const { t, lang } = useI18n();
   const workspace = editor?.getWorkspace();
   const [unità, setUnità] = useState<UnitàMisura>("px");
   const [magico, setMagico] = useState(true);
   const [larghezza, setLarghezza] = useState(() => `${daPx(workspace?.width ?? 1080, "px")}`);
   const [altezza, setAltezza] = useState(() => `${daPx(workspace?.height ?? 1080, "px")}`);
+  // VOCE 241: il lucchetto delle proporzioni. Il rapporto si fotografa quando
+  // lo si chiude: da lì, scrivere una misura riscrive l'altra.
+  const [blocco, setBlocco] = useState(false);
+  const rapportoRef = useRef<number | null>(null);
+  const [suggerimento, setSuggerimento] = useState(true);
+
+  const decimale = lang === "it" ? "," : ".";
 
   // cambio unità: i due numeri si riconvertono, così «8.5 in» diventa «21.59 cm»
   // senza che nessuno rifaccia la divisione a mente.
@@ -89,6 +69,33 @@ export const ResizeSidebar = ({
     setAltezza(`${daPx(hPx, nuova)}`);
   };
 
+  const alternaBlocco = () => {
+    if (blocco) {
+      rapportoRef.current = null;
+      setBlocco(false);
+      return;
+    }
+    const w = aPx(parseFloat(larghezza) || 0, unità);
+    const h = aPx(parseFloat(altezza) || 0, unità);
+    rapportoRef.current = w > 0 && h > 0 ? w / h : null;
+    setBlocco(true);
+  };
+
+  /** Scrive una misura e, col lucchetto chiuso, tiene l'altra in proporzione. */
+  const scriviMisura = (campo: "w" | "h", valore: string) => {
+    const numero = parseFloat(valore) || 0;
+    if (blocco && rapportoRef.current && numero > 0) {
+      const px = aPx(numero, unità);
+      if (campo === "w") {
+        setAltezza(`${daPx(Math.round(px / rapportoRef.current), unità)}`);
+      } else {
+        setLarghezza(`${daPx(Math.round(px * rapportoRef.current), unità)}`);
+      }
+    }
+    if (campo === "w") setLarghezza(valore);
+    else setAltezza(valore);
+  };
+
   const applica = () => {
     const w = aPx(parseFloat(larghezza) || 0, unità);
     const h = aPx(parseFloat(altezza) || 0, unità);
@@ -97,172 +104,209 @@ export const ResizeSidebar = ({
     else editor?.changeSize({ width: w, height: h });
   };
 
-  const sceltoPreset = useMemo(() => {
-    const wPx = aPx(parseFloat(larghezza) || 0, unità);
-    const hPx = aPx(parseFloat(altezza) || 0, unità);
-    return (w: number, h: number) => Math.abs(wPx - w) < 2 && Math.abs(hPx - h) < 2;
-  }, [larghezza, altezza, unità]);
+  /** Un preset scrive le sue misure nei campi e le applica subito (voce 236). */
+  const applicaPreset = (w: number, h: number) => {
+    setLarghezza(`${daPx(w, unità)}`);
+    setAltezza(`${daPx(h, unità)}`);
+    rapportoRef.current = w > 0 && h > 0 ? w / h : null;
+    editor?.changeSizeMagic({ width: w, height: h });
+  };
 
-  const decimale = useI18n().lang === "it" ? "," : ".";
+  const wPxAdesso = aPx(parseFloat(larghezza) || 0, unità);
+  const hPxAdesso = aPx(parseFloat(altezza) || 0, unità);
+  const eScelto = useMemo(
+    () => (w: number, h: number) =>
+      Math.abs(wPxAdesso - w) < 2 && Math.abs(hPxAdesso - h) < 2,
+    [wPxAdesso, hPxAdesso],
+  );
 
   return (
     <aside
       className={cn(
-        "bg-card relative border-r z-[40] w-[360px] h-full flex flex-col",
+        "bg-card relative border-r z-[40] w-[400px] max-[1200px]:w-[340px] h-full flex flex-col",
         activeTool === "resize" ? "visible" : "hidden",
       )}
+      data-testid="resize-sidebar"
     >
-      <ToolSidebarHeader
-        title={t("resize.title")}
-        description={t("resize.desc")}
-      />
+      <div className="flex-1 overflow-y-auto px-4 py-4 [scrollbar-width:thin] space-y-3">
+        {/* ── LIVELLO 1 — LA CARD INTRODUTTIVA ─────────────────────────── */}
+        <div className="flex items-start gap-3 rounded-2xl border border-border bg-card p-4 shadow-riposo">
+          <span className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-primary/10 text-marchio-testo">
+            <Scaling className="size-5" aria-hidden="true" />
+          </span>
+          <div className="min-w-0">
+            <h2 className="text-forte font-semibold text-foreground">
+              {t("resize.title")}
+            </h2>
+            <p className="mt-0.5 text-min leading-relaxed text-muted-foreground">
+              {t("resize.desc")}
+            </p>
+          </div>
+        </div>
 
-      <div className="flex-1 overflow-y-auto p-4 space-y-5">
-        {/* ── LA MISURA A MANO ── */}
-        <div className="space-y-2">
-          <label className="flex items-center justify-between gap-2 text-[13px] font-medium">
-            <span className="text-muted-foreground">{t("resize.width")}</span>
-            <input
-              type="number"
-              min={16}
-              max={8000}
-              value={larghezza}
-              onChange={(e) => setLarghezza(e.target.value)}
-              data-testid="resize-width"
-              className="w-28 rounded-md border border-border bg-background px-2 py-1.5 text-right tabular-nums outline-none focus:border-primary/50"
-            />
-          </label>
-          <label className="flex items-center justify-between gap-2 text-[13px] font-medium">
-            <span className="text-muted-foreground">{t("resize.height")}</span>
-            <input
-              type="number"
-              min={16}
-              max={8000}
-              value={altezza}
-              onChange={(e) => setAltezza(e.target.value)}
-              data-testid="resize-height"
-              className="w-28 rounded-md border border-border bg-background px-2 py-1.5 text-right tabular-nums outline-none focus:border-primary/50"
-            />
-          </label>
-          <label className="flex items-center justify-between gap-2 text-[13px] font-medium">
-            <span className="text-muted-foreground">{t("resize.unit")}</span>
+        {/* ── LIVELLO 1 — LE MISURE A MANO, col lucchetto di proporzione ── */}
+        <div
+          className="rounded-2xl border border-border bg-card p-4 shadow-riposo"
+          data-testid="resize-custom"
+        >
+          <p className="text-min font-semibold text-foreground">
+            {t("resize.custom")}
+          </p>
+          <div className="mt-3 grid grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-end gap-2">
+            <label className="block min-w-0">
+              <span className="mb-1 block text-min text-muted-foreground">
+                {t("resize.width")}
+              </span>
+              <input
+                type="number"
+                min={16}
+                max={8000}
+                value={larghezza}
+                onChange={(e) => scriviMisura("w", e.target.value)}
+                data-testid="resize-width"
+                className="h-10 w-full rounded-lg border border-border bg-background px-2.5 text-right text-min font-medium tabular-nums outline-none transition focus:border-primary/50"
+              />
+            </label>
+            <button
+              type="button"
+              onClick={alternaBlocco}
+              aria-pressed={blocco}
+              aria-label={t("resize.ratio")}
+              title={t("resize.ratio")}
+              data-testid="resize-ratio"
+              className={cn(
+                "mb-0.5 flex size-9 shrink-0 items-center justify-center rounded-full border transition-colors duration-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary",
+                blocco
+                  ? "border-primary/30 bg-primary/10 text-marchio-testo"
+                  : "border-border bg-background text-muted-foreground hover:text-foreground",
+              )}
+            >
+              {blocco ? (
+                <Lock className="size-4" aria-hidden="true" />
+              ) : (
+                <LockOpen className="size-4" aria-hidden="true" />
+              )}
+            </button>
+            <label className="block min-w-0">
+              <span className="mb-1 block text-min text-muted-foreground">
+                {t("resize.height")}
+              </span>
+              <input
+                type="number"
+                min={16}
+                max={8000}
+                value={altezza}
+                onChange={(e) => scriviMisura("h", e.target.value)}
+                data-testid="resize-height"
+                className="h-10 w-full rounded-lg border border-border bg-background px-2.5 text-right text-min font-medium tabular-nums outline-none transition focus:border-primary/50"
+              />
+            </label>
+          </div>
+          <label className="mt-3 block">
+            <span className="mb-1 block text-min text-muted-foreground">
+              {t("resize.unit")}
+            </span>
             <select
               value={unità}
               onChange={(e) => cambiaUnità(e.target.value as UnitàMisura)}
               data-testid="resize-unit"
-              className="rounded-md border border-border bg-background px-2 py-1.5 outline-none focus:border-primary/50"
+              className="h-10 w-full rounded-lg border border-border bg-background px-2.5 text-min font-medium outline-none transition focus:border-primary/50"
             >
               <option value="px">px</option>
               <option value="cm">cm</option>
               <option value="in">in</option>
             </select>
           </label>
+        </div>
 
-          {/* il magic resize: il contenuto segue il formato (voce 152) */}
+        {/* ── LIVELLO 1 — LA RIDISPOSIZIONE INTELLIGENTE (voce 152) ────── */}
+        <div className="flex items-center justify-between gap-3 rounded-2xl border border-border bg-card p-4 shadow-riposo">
+          <div className="flex min-w-0 items-start gap-2.5">
+            <span className="flex size-9 shrink-0 items-center justify-center rounded-lg bg-primary/10 text-marchio-testo">
+              <Sparkles className="size-4" aria-hidden="true" />
+            </span>
+            <div className="min-w-0">
+              <p className="text-min font-semibold text-foreground">
+                {t("resize.magic")}
+              </p>
+              <p className="mt-0.5 text-min leading-snug text-muted-foreground">
+                {t("resize.magicDesc")}
+              </p>
+            </div>
+          </div>
           <button
             type="button"
+            role="switch"
+            aria-checked={magico}
+            aria-label={t("resize.magic")}
             onClick={() => setMagico((v) => !v)}
             data-testid="resize-magic"
-            aria-pressed={magico}
             className={cn(
-              "flex w-full items-center justify-between rounded-lg border px-3 py-2 text-left text-[13px] transition",
-              magico
-                ? "border-primary/60 bg-primary/5 text-marchio-testo"
-                : "border-border text-muted-foreground",
+              "relative h-[22px] w-10 shrink-0 rounded-full transition-colors duration-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary",
+              magico ? "bg-marchio-testo" : "bg-muted-foreground/30",
             )}
           >
-            <span className="flex items-center gap-2">
-              <Scaling className="size-4" />
-              {t("resize.magic")}
-            </span>
             <span
               className={cn(
-                "h-4 w-7 rounded-full transition",
-                magico ? "bg-marchio-testo" : "bg-muted-foreground/30",
+                "absolute left-0.5 top-0.5 size-[18px] rounded-full bg-card shadow transition-transform duration-200",
+                magico && "translate-x-[18px]",
               )}
-            >
-              <span
-                className={cn(
-                  "block size-4 rounded-full bg-card shadow transition",
-                  magico && "translate-x-3",
-                )}
-              />
-            </span>
-          </button>
-
-          <button
-            type="button"
-            onClick={applica}
-            data-testid="resize-apply"
-            className="w-full rounded-lg bg-primary py-2.5 text-[14px] font-semibold text-primary-foreground transition hover:bg-primary/90"
-          >
-            {t("resize.apply")}
+            />
           </button>
         </div>
 
-        {/* ── I PRESET: social (da RETI_SOCIAL, UNA sorgente), poi stampa e web ── */}
-        {RETI_SOCIAL.map((rete) => (
-          <div key={rete.id}>
-            <p className="mb-1.5 text-min font-semibold uppercase tracking-wide text-muted-foreground">
-              {rete.nome}
-            </p>
-            <div className="space-y-0.5">
-              {rete.formati.map((f) => (
-                <button
-                  key={f.key}
-                  type="button"
-                  data-testid={`resize-preset-${f.key}`}
-                  onClick={() => {
-                    setLarghezza(`${daPx(f.w, unità)}`);
-                    setAltezza(`${daPx(f.h, unità)}`);
-                    editor?.changeSizeMagic({ width: f.w, height: f.h });
-                  }}
-                  className={cn(
-                    "flex w-full items-center justify-between rounded-md px-2 py-1.5 text-left text-[13px] transition hover:bg-muted",
-                    sceltoPreset(f.w, f.h) && "bg-primary/10 text-marchio-testo",
-                  )}
-                >
-                  <span className="truncate font-medium">{t(f.key)}</span>
-                  <span className="shrink-0 tabular-nums text-min text-muted-foreground">
-                    {etichettaMisura(f.w, f.h, unità, decimale)}
-                  </span>
-                </button>
-              ))}
-            </div>
-          </div>
-        ))}
+        {/* ── LA CTA: l'unica sfumatura piena del progetto (Button default) ── */}
+        <Button
+          onClick={applica}
+          data-testid="resize-apply"
+          className="h-12 w-full text-min font-semibold"
+        >
+          <Scaling className="size-4" aria-hidden="true" />
+          {t("resize.apply")}
+        </Button>
 
-        {GRUPPI.map((gruppo) => (
-          <div key={gruppo.titolo}>
-            <p className="mb-1.5 text-min font-semibold uppercase tracking-wide text-muted-foreground">
-              {t(gruppo.titolo)}
-            </p>
-            <div className="space-y-0.5">
-              {gruppo.preset.map((f) => (
-                <button
-                  key={f.key}
-                  type="button"
-                  data-testid={`resize-preset-${f.key}`}
-                  onClick={() => {
-                    setLarghezza(`${daPx(f.w, unità)}`);
-                    setAltezza(`${daPx(f.h, unità)}`);
-                    editor?.changeSizeMagic({ width: f.w, height: f.h });
-                  }}
-                  className={cn(
-                    "flex w-full items-center justify-between rounded-md px-2 py-1.5 text-left text-[13px] transition hover:bg-muted",
-                    sceltoPreset(f.w, f.h) && "bg-primary/10 text-marchio-testo",
-                  )}
-                >
-                  <span className="truncate font-medium">{t(f.key)}</span>
-                  <span className="shrink-0 tabular-nums text-min text-muted-foreground">
-                    {etichettaMisura(f.w, f.h, unità, decimale)}
-                  </span>
-                </button>
-              ))}
-            </div>
-          </div>
-        ))}
+        {/* ── LIVELLO 2 e 3 — I FORMATI: ricerca + accordion per rete ──── */}
+        <div className="pt-1">
+          <p className="text-min font-semibold text-foreground">
+            {t("resize.formats")}
+          </p>
+          <RidimensionaFormati
+            unità={unità}
+            decimale={decimale}
+            eScelto={eScelto}
+            suScelta={applicaPreset}
+          />
+        </div>
       </div>
+
+      {/* ── LA CARD SUGGERIMENTO: si toglie e non torna fino al prossimo giro ── */}
+      {suggerimento && (
+        <div
+          className="mx-4 mb-3 flex items-start gap-3 rounded-2xl border border-primary/15 bg-primary/5 p-3.5"
+          data-testid="resize-tip"
+        >
+          <span className="flex size-9 shrink-0 items-center justify-center rounded-lg bg-primary/10 text-marchio-testo">
+            <Lightbulb className="size-4" aria-hidden="true" />
+          </span>
+          <div className="min-w-0 flex-1">
+            <p className="text-min font-semibold text-marchio-testo">
+              {t("resize.tipTitle")}
+            </p>
+            <p className="mt-0.5 text-min leading-relaxed text-muted-foreground">
+              {t("resize.tip")}
+            </p>
+          </div>
+          <button
+            type="button"
+            onClick={() => setSuggerimento(false)}
+            aria-label={t("resize.tipClose")}
+            data-testid="resize-tip-close"
+            className="rounded-md p-1 text-muted-foreground transition-colors duration-150 hover:text-foreground focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+          >
+            <X className="size-4" aria-hidden="true" />
+          </button>
+        </div>
+      )}
       <ToolSidebarClose onClick={() => onChangeActiveTool("select")} />
     </aside>
   );

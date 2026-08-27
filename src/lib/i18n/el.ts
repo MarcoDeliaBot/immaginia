@@ -27,6 +27,18 @@ export const el: Record<TranslationKey, string> = {
   "resize.apply": "Αλλαγή μεγέθους",
   "resize.group.print": "Εκτύπωση",
   "resize.group.web": "Web και παρουσιάσεις",
+  "resize.custom": "Προσαρμοσμένο μέγεθος",
+  "resize.ratio": "Διατήρηση αναλογιών",
+  "resize.formats": "Γρήγορες μορφές",
+  "resize.search": "Αναζήτηση μορφής...",
+  "resize.count.one": "1 μορφή",
+  "resize.count.many": "{n} μορφές",
+  "resize.empty.title": "Δεν βρέθηκαν μορφές",
+  "resize.empty.desc": "Δοκίμασε άλλο όνομα ή γράψε τις διαστάσεις με το χέρι.",
+  "resize.magicDesc": "Προσαρμόζει και αναδιατάσσει αυτόματα τα στοιχεία",
+  "resize.tipTitle": "Συμβουλή",
+  "resize.tip": "Η έξυπνη αναδιάταξη προσαρμόζει και αναδιατάσσει αυτόματα τα στοιχεία σου για τη νέα μορφή.",
+  "resize.tipClose": "Απόκρυψη συμβουλής",
 
   // ── Κοινά ──
   "common.close": "Κλείσιμο",

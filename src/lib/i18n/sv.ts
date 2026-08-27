@@ -27,6 +27,18 @@ export const sv: Record<TranslationKey, string> = {
   "resize.apply": "Ändra storlek",
   "resize.group.print": "Utskrift",
   "resize.group.web": "Webb & presentationer",
+  "resize.custom": "Eget format",
+  "resize.ratio": "Behåll proportioner",
+  "resize.formats": "Snabbformat",
+  "resize.search": "Sök format...",
+  "resize.count.one": "1 format",
+  "resize.count.many": "{n} format",
+  "resize.empty.title": "Inga format hittades",
+  "resize.empty.desc": "Prova ett annat namn eller ange måtten själv.",
+  "resize.magicDesc": "Anpassar och arrangerar automatiskt elementen",
+  "resize.tipTitle": "Tips",
+  "resize.tip": "Den smarta omorganiseringen anpassar och ordnar dina element automatiskt för det nya formatet.",
+  "resize.tipClose": "Dölj tips",
 
   // ── Gemensamt ──
   "common.close": "Stäng",

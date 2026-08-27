@@ -27,6 +27,18 @@ export const fi: Record<TranslationKey, string> = {
   "resize.apply": "Muuta kokoa",
   "resize.group.print": "Tulostus",
   "resize.group.web": "Web & esitykset",
+  "resize.custom": "Oma koko",
+  "resize.ratio": "Säilytä suhteet",
+  "resize.formats": "Pikamuodot",
+  "resize.search": "Etsi muotoja...",
+  "resize.count.one": "1 muoto",
+  "resize.count.many": "{n} muotoa",
+  "resize.empty.title": "Muotoja ei löytynyt",
+  "resize.empty.desc": "Kokeile toista nimeä tai anna mitat itse.",
+  "resize.magicDesc": "Mukauttaa ja järjestää elementit automaattisesti",
+  "resize.tipTitle": "Vinkki",
+  "resize.tip": "Älykäs uudelleenjärjestely mukauttaa ja järjestää elementtisi automaattisesti uudelle muodolle.",
+  "resize.tipClose": "Piilota vinkki",
 
   // ── Yleiset ──
   "common.close": "Sulje",

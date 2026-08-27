@@ -27,6 +27,18 @@ export const hu: Record<TranslationKey, string> = {
   "resize.apply": "Átméretezés",
   "resize.group.print": "Nyomtatás",
   "resize.group.web": "Web és prezentációk",
+  "resize.custom": "Saját méret",
+  "resize.ratio": "Arányok megtartása",
+  "resize.formats": "Gyors formátumok",
+  "resize.search": "Formátum keresése...",
+  "resize.count.one": "1 formátum",
+  "resize.count.many": "{n} formátum",
+  "resize.empty.title": "Nem található formátum",
+  "resize.empty.desc": "Próbálj másik nevet, vagy írd be a méreteket kézzel.",
+  "resize.magicDesc": "Automatikusan igazítja és átrendezi az elemeket",
+  "resize.tipTitle": "Tipp",
+  "resize.tip": "Az intelligens átrendezés automatikusan igazítja és rendezi az elemeidet az új formátumhoz.",
+  "resize.tipClose": "Tipp elrejtése",
 
   // ── Általános ──
   "common.close": "Bezárás",

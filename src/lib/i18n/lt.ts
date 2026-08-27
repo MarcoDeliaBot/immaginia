@@ -27,6 +27,18 @@ export const lt: Record<TranslationKey, string> = {
   "resize.apply": "Keisti dydį",
   "resize.group.print": "Spausdinimas",
   "resize.group.web": "Žiniatinklis ir pristatymai",
+  "resize.custom": "Savas dydis",
+  "resize.ratio": "Išlaikyti proporcijas",
+  "resize.formats": "Greiti formatai",
+  "resize.search": "Ieškoti formato...",
+  "resize.count.one": "1 formatas",
+  "resize.count.many": "{n} formatų",
+  "resize.empty.title": "Formatų nerasta",
+  "resize.empty.desc": "Pabandyk kitą pavadinimą arba įrašyk matmenis pats.",
+  "resize.magicDesc": "Automatiškai pritaiko ir perrikiuoja elementus",
+  "resize.tipTitle": "Patarimas",
+  "resize.tip": "Išmanusis perrikiavimas automatiškai pritaiko ir išdėsto tavo elementus pagal naują formatą.",
+  "resize.tipClose": "Paslėpti patarimą",
 
   // ── Bendra ──
   "common.close": "Uždaryti",

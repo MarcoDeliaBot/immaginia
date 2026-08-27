@@ -27,6 +27,18 @@ export const da: Record<TranslationKey, string> = {
   "resize.apply": "Ændr størrelse",
   "resize.group.print": "Udskrift",
   "resize.group.web": "Web & præsentationer",
+  "resize.custom": "Eget format",
+  "resize.ratio": "Behold proportioner",
+  "resize.formats": "Hurtige formater",
+  "resize.search": "Søg formater...",
+  "resize.count.one": "1 format",
+  "resize.count.many": "{n} formater",
+  "resize.empty.title": "Ingen formater fundet",
+  "resize.empty.desc": "Prøv et andet navn eller indtast målene selv.",
+  "resize.magicDesc": "Tilpasser og arrangerer automatisk elementerne",
+  "resize.tipTitle": "Tip",
+  "resize.tip": "Den smarte omrokering tilpasser og arrangerer dine elementer automatisk til det nye format.",
+  "resize.tipClose": "Skjul tip",
 
   // ── Fælles ──
   "common.close": "Luk",

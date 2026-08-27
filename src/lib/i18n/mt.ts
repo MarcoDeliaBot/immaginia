@@ -27,6 +27,18 @@ export const mt: Record<TranslationKey, string> = {
   "resize.apply": "Biddel id-daqs",
   "resize.group.print": "Stampa",
   "resize.group.web": "Web u preżentazzjonijiet",
+  "resize.custom": "Daqs proprju",
+  "resize.ratio": "Żomm il-proporzjonijiet",
+  "resize.formats": "Formati mgħaġla",
+  "resize.search": "Fittex format...",
+  "resize.count.one": "1 format",
+  "resize.count.many": "{n} formati",
+  "resize.empty.title": "Ma nstab l-ebda format",
+  "resize.empty.desc": "Ipprova isem ieħor jew introduċi l-miżuri b'idek.",
+  "resize.magicDesc": "Jadatta u jerġa' jordna l-elementi awtomatikament",
+  "resize.tipTitle": "Parir",
+  "resize.tip": "Is-separazzjoni intelliġenti tadatta u tordna l-elementi tiegħek awtomatikament għall-format il-ġdid.",
+  "resize.tipClose": "Aħbi il-parir",
 
   // ── Komuni ──
   "common.close": "Agħlaq",

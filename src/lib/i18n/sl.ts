@@ -27,6 +27,18 @@ export const sl: Record<TranslationKey, string> = {
   "resize.apply": "Spremeni velikost",
   "resize.group.print": "Tisk",
   "resize.group.web": "Splet in predstavitve",
+  "resize.custom": "Lastna velikost",
+  "resize.ratio": "Ohrani razmerje",
+  "resize.formats": "Hitre oblike",
+  "resize.search": "Iskanje oblike...",
+  "resize.count.one": "1 oblika",
+  "resize.count.many": "{n} oblik",
+  "resize.empty.title": "Oblik ni mogoče najti",
+  "resize.empty.desc": "Poskusi z drugim imenom ali vpiši mere ročno.",
+  "resize.magicDesc": "Samodejno prilagodi in prerazporedi elemente",
+  "resize.tipTitle": "Nasvet",
+  "resize.tip": "Pametna prerazporeditev samodejno prilagodi in uredi tvoje elemente za novo obliko.",
+  "resize.tipClose": "Skrij nasvet",
 
   // ── Common ──
   "common.close": "Zapri",

@@ -27,6 +27,18 @@ export const is: Record<TranslationKey, string> = {
   "resize.apply": "Breyta stærð",
   "resize.group.print": "Prentun",
   "resize.group.web": "Vefur og kynningar",
+  "resize.custom": "Eigin stærð",
+  "resize.ratio": "Halda hlutföllum",
+  "resize.formats": "Fljót snið",
+  "resize.search": "Leita að sniði...",
+  "resize.count.one": "1 snið",
+  "resize.count.many": "{n} snið",
+  "resize.empty.title": "Engin snið fundust",
+  "resize.empty.desc": "Prófaðu annað nafn eða sláðu inn stærðina sjálf aleið.",
+  "resize.magicDesc": "Aðlagar og raðar sjálfkrafa hlutum",
+  "resize.tipTitle": "Ábending",
+  "resize.tip": "Snjöll endurraðan aðlagar og raðar hlutunum þínum sjálfkrafa fyrir nýja sniðið.",
+  "resize.tipClose": "Fela ábending",
 
   // ── Almennt ──
   "common.close": "Loka",

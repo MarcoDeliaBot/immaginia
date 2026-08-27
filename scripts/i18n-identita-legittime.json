@@ -3244,5 +3244,27 @@
   ],
   "table.tema.ambra": [
     "nl"
+  ],
+  "resize.count.one": [
+    "ca",
+    "da",
+    "fr",
+    "hr",
+    "mt",
+    "no",
+    "pl",
+    "ro",
+    "sq",
+    "sv"
+  ],
+  "resize.count.many": [
+    "ca",
+    "fr"
+  ],
+  "resize.tipTitle": [
+    "cs",
+    "da",
+    "nl",
+    "sk"
   ]
 }

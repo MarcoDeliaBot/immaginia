@@ -27,6 +27,18 @@ export const ro: Record<TranslationKey, string> = {
   "resize.apply": "Redimensionează",
   "resize.group.print": "Tipar",
   "resize.group.web": "Web și prezentări",
+  "resize.custom": "Dimensiune proprie",
+  "resize.ratio": "Păstrează proporțiile",
+  "resize.formats": "Formate rapide",
+  "resize.search": "Caută un format...",
+  "resize.count.one": "1 format",
+  "resize.count.many": "{n} formate",
+  "resize.empty.title": "Niciun format găsit",
+  "resize.empty.desc": "Încearcă alt nume sau scrie dimensiunile de mână.",
+  "resize.magicDesc": "Adaptează și rearanjează automat elementele",
+  "resize.tipTitle": "Sugestie",
+  "resize.tip": "Rearanjarea inteligentă adaptează și rearanjează automat elementele tale pentru noul format.",
+  "resize.tipClose": "Ascunde sugestia",
 
   // ── Comune ──
   "common.close": "Închide",

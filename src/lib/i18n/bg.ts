@@ -27,6 +27,18 @@ export const bg: Record<TranslationKey, string> = {
   "resize.apply": "Промени размера",
   "resize.group.print": "Печат",
   "resize.group.web": "Уеб и презентации",
+  "resize.custom": "Собствен размер",
+  "resize.ratio": "Запази пропорциите",
+  "resize.formats": "Бързи формати",
+  "resize.search": "Търсене на формат...",
+  "resize.count.one": "1 формат",
+  "resize.count.many": "{n} формата",
+  "resize.empty.title": "Няма намерени формати",
+  "resize.empty.desc": "Пробвай друго име или въведи размерите ръчно.",
+  "resize.magicDesc": "Автоматично нагажда и подрежда елементите",
+  "resize.tipTitle": "Съвет",
+  "resize.tip": "Интелигентното пренареждане автоматично нагажда и подрежда твоите елементи за новия формат.",
+  "resize.tipClose": "Скрий съвета",
 
   // ── Общи ──
   "common.close": "Затвори",

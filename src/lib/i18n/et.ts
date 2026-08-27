@@ -27,6 +27,18 @@ export const et: Record<TranslationKey, string> = {
   "resize.apply": "Muuda suurust",
   "resize.group.print": "Trükk",
   "resize.group.web": "Veeb & esitlused",
+  "resize.custom": "Oma suurus",
+  "resize.ratio": "Säilita proportsioonid",
+  "resize.formats": "Kiirvormingud",
+  "resize.search": "Otsi vormingut...",
+  "resize.count.one": "1 vorming",
+  "resize.count.many": "{n} vormingut",
+  "resize.empty.title": "Vorminguid ei leitud",
+  "resize.empty.desc": "Proovi teist nime või sisesta mõõdud ise.",
+  "resize.magicDesc": "Kohandab ja korraldab elemendid automaatselt ümber",
+  "resize.tipTitle": "Nõuanne",
+  "resize.tip": "Nutikas ümberkorraldus kohandab ja korraldab sinu elemendid automaatselt uue vormingu jaoks.",
+  "resize.tipClose": "Peida nõuanne",
 
   // ── Common ──
   "common.close": "Sulge",
