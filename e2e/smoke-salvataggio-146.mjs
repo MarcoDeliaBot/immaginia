@@ -158,7 +158,15 @@ const aspettaNienteErrore = async (p) => {
   check(stato.salvate === confermePrima + 1, `il clic viene confermato (+${stato.salvate - confermePrima})`);
   check(!(await erroreVisibile(p)), "nessun falso errore a percorso felice");
   const titolo = await p.locator('[data-testid="navbar-save-icon"]').getAttribute("title");
-  check((titolo ?? "").includes("01:00"), `l'ora mostrata e' quella CONFERMATA dal server (title="${titolo ?? ""}")`);
+  // ⚠️ NON si fissa «01:00»: il fuso e la lingua del browser cambiano da
+  // macchina a macchina (nello staging USA la stessa ora si legge «12:00 AM»).
+  // Ci che conta e' che il titolo contenga l'ora formattata NELLO STESSO
+  // ambiente per l'istante che IL SERVER ha confermato (00:00:00.5 UTC).
+  const oraAttesa = await p.evaluate(() =>
+    new Intl.DateTimeFormat(undefined, { hour: "2-digit", minute: "2-digit" })
+      .format(new Date("2030-01-01T00:00:00.500Z")),
+  );
+  check(Boolean(titolo) && (titolo ?? "").includes(oraAttesa), `l'ora mostrata e' quella CONFERMATA dal server (title="${titolo ?? ""}", atteso="${oraAttesa}")`);
 
   // ── 2. RICARICA: torna il JSON CONFERMATO ──
   await p.reload({ waitUntil: "domcontentloaded" });
