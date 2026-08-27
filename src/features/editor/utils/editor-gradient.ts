@@ -129,3 +129,19 @@ export const applicaGradienteStops = (
   canvas.requestRenderAll();
   save();
 };
+
+/** ── L'AGGANCIO PER IL HOOK (voce 230) ──
+    Le due voci dell'API dell'editor come factory: il hook le tiene in due
+    righe invece di dieci — il tetto del file non si alza. */
+export const creaStrumentiGradiente = (
+  canvas: fabric.Canvas,
+  save: () => void,
+  attivo: () => fabric.Object | undefined,
+) => ({
+  applyGradientStops: (
+    stops: { offset: number; color: string }[],
+    angleDeg: number,
+    radiale = false,
+  ) => applicaGradienteStops(canvas, save, stops, angleDeg, radiale),
+  getActiveGradient: () => leggiGradiente(attivo()?.get('fill')),
+});

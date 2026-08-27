@@ -112,12 +112,7 @@ import { createBulkTools } from "@/features/editor/utils/editor-bulk";
 import { createPaletteTools } from "@/features/editor/utils/editor-palette";
 import { createCollageTools } from "@/features/editor/utils/editor-collage";
 import { createStyleCropTools } from "@/features/editor/utils/editor-style-crop";
-import {
-  applicaGradienteSelezione,
-  gradienteLineare,
-  applicaGradienteStops,
-  leggiGradiente,
-} from "@/features/editor/utils/editor-gradient";
+import { applicaGradienteSelezione, gradienteLineare, creaStrumentiGradiente } from "@/features/editor/utils/editor-gradient";
 import { createShapeFactories } from "@/features/editor/utils/editor-shape-factories";
 import { indirizzoInterno, jsonConIndirizziInterni } from "@/lib/storage/indirizzo-interno";
 
@@ -641,13 +636,8 @@ const buildEditor = ({
     // GRADIENTI (18/7): la logica vive in utils/editor-gradient.ts (settimo split).
     applyGradientFill: (colors: string[], angleDeg: number) =>
       applicaGradienteSelezione(canvas, save, colors, angleDeg),
-    // VOCE 230: gli stop con le loro posizioni, e la lettura per rieditare
-    applyGradientStops: (stops, angleDeg, radiale = false) =>
-      applicaGradienteStops(canvas, save, stops, angleDeg, radiale),
-    getActiveGradient: () => {
-      const o = selectedObjects[0] as any;
-      return o ? leggiGradiente(o.get("fill")) : null;
-    },
+    // VOCE 230 (Polotno): stop espliciti e lettura, in una riga di factory
+    ...creaStrumentiGradiente(canvas, save, () => selectedObjects[0] as any),
     importSvgAsLayers,
     importPsdAsLayers,
     copyStyle,
