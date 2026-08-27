@@ -137,6 +137,10 @@ const en: ContenutiRoadmap = {
   prossimi: [
     // ⛔ GENERATO da ROADMAP.md — npm run lavori:pubblici (non scrivere a mano)
     {
+      title: "undefined",
+      text: "undefined",
+    },
+    {
       title: "Sharper upscaling and AI vectors",
       text: "Upscaling that reconstructs detail instead of stretching pixels, and a path from image to editable vector graphics.",
     },
@@ -239,6 +243,10 @@ const it: ContenutiRoadmap = {
   ],
   prossimi: [
     // ⛔ GENERATO da ROADMAP.md — npm run lavori:pubblici (non scrivere a mano)
+    {
+      title: "undefined",
+      text: "undefined",
+    },
     {
       title: "Ingrandimento più nitido e vettoriale AI",
       text: "Un ingrandimento che ricostruisce il dettaglio invece di stirare i pixel, e la strada dall'immagine alla grafica vettoriale modificabile.",
