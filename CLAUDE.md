@@ -300,6 +300,28 @@ secondi che oggi avrebbero risparmiato mezza giornata):**
 Se branch ≠ main, o l'ultimo commit non è tuo, o ci sono file tuoi non
 committati: STOP, report, decisione di Marco.
 
+
+### SPAZI DI LAVORO SEPARATI PERMANENTI (opzione B di Marco, 27/8)
+
+| Percorso | Chi | Che cosa ci si fa | Branch |
+|---|---|---|---|
+| `workspace/immaginia` | NESSUNO lo modifica | **SOLO PUBBLICARE**: sempre su main, albero sempre pulito. Prima di pubblicare: `git reset --hard main` | `main` |
+| `worktrees/zcode` | ZCode | Tutto il lavoro di ZCode (codice, prove, roadmap) | `zcode/lavoro` |
+| `worktrees/gemella` | Altra sessione | Tutto il lavoro della gemella | `gemella/lavoro` |
+
+**Il flusso:**
+1. Ogni agente lavora e committa SOLO nel SUO worktree, sul SUO branch.
+2. Per pubblicare: si va nel checkout di pubblicazione, `git reset --hard main`,
+   `git merge <proprio branch>` (i conflitti si risolvono LÌ, una volta),
+   poi `immaginia-publish`.
+3. L'albero di pubblicazione non ha MAI lavoro in corso: tutto quello che non
+   è committato lì può essere perso con `reset --hard` senza pietà.
+
+⚠️ `node_modules` è un symlink al checkout principale; `.env.local` si copia
+a mano in ogni worktree nuovo. Il checkout di pubblicazione è SACRO: chi lo
+trova sporco NON lo ripulisce da solo — se l'ultimo commit non è suo, vale la
+Regola 20 (stop, report, decisione di Marco).
+
 ## Comandi
 ```bash
 npm install                 # dipendenze (o bun install)
