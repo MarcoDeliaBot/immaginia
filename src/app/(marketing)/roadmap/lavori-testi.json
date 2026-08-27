@@ -228,6 +228,10 @@
     "230": {
       "en": "Gradients are fully editable: colours, positions, direction and radial — and they survive saving and reopening",
       "it": "I gradienti si definiscono per intero: colori, posizioni, direzione e radiale — e sopravvivono a salvataggio e riapertura"
+    },
+    "216": {
+      "en": "When the plan registry is down, saving a generated image reports a visible, retryable error instead of silently skipping retention — and the editor now warns when an image could not be kept in your library",
+      "it": "Se il registro dei piani è giù, il salvataggio di un'immagine genera un errore visibile e riprovabile invece di saltare la conservazione in silenzio — e l'editor avvisa quando un'immagine non riesce a essere tenuta in libreria"
     }
   },
   "inCorso": [
