@@ -75,7 +75,7 @@ const en: ContenutiRoadmap = {
   badgeAnteprima: "Local preview",
   badgeRoadmap: "Roadmap",
   badgeAggiornata: "Updated",
-  dataAggiornamento: "26 August 2026",
+  dataAggiornamento: "27 August 2026",
   titolo: "A creative product that is richer, simpler and more reliable.",
   sottotitolo:
     "This page shows results, priorities and product direction. It does not publish people, internal financial data, credentials, operational incidents or confidential infrastructure details.",
@@ -164,10 +164,6 @@ const en: ContenutiRoadmap = {
       title: "One photo behind a group of frames",
       text: "Group several frames and let a single image show through all of them, movable and resizable within the group.",
     },
-    {
-      title: "Real gradient controls in the panel",
-      text: "The Gradient tab will edit an actual gradient — colors, stops and angle — instead of opening the solid-color picker.",
-    },
   ],
 };
 
@@ -182,7 +178,7 @@ const it: ContenutiRoadmap = {
   badgeAnteprima: "Anteprima locale",
   badgeRoadmap: "Roadmap",
   badgeAggiornata: "Aggiornata",
-  dataAggiornamento: "26 agosto 2026",
+  dataAggiornamento: "27 agosto 2026",
   titolo: "Un prodotto creativo più ricco, semplice e affidabile.",
   sottotitolo:
     "Questa pagina mostra risultati, priorità e direzione del prodotto. Non pubblica persone, dati economici interni, credenziali, incidenti operativi o dettagli riservati dell’infrastruttura.",
@@ -270,10 +266,6 @@ const it: ContenutiRoadmap = {
     {
       title: "Una foto sotto un gruppo di cornici",
       text: "Raggruppare più cornici e far vedere una sola immagine attraverso tutti i vuoti, spostabile e ingrandibile dentro il gruppo.",
-    },
-    {
-      title: "Comandi veri per il gradiente nel pannello",
-      text: "La scheda «Gradiente» modificherà un gradiente vero — colori, tappe e angolo — invece di aprire il selettore della tinta unita.",
     },
   ],
 };

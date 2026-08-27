@@ -13,6 +13,7 @@ export type ConsegnaPubblica = {
 };
 
 export const CONSEGNE_PUBBLICHE: ConsegnaPubblica[] = [
+  { id: "230", data: "2026-08-27", en: "Gradients are fully editable: colours, positions, direction and radial — and they survive saving and reopening", it: "I gradienti si definiscono per intero: colori, posizioni, direzione e radiale — e sopravvivono a salvataggio e riapertura" },
   { id: "106", data: "2026-08-26", en: "Image generation works again, and every format is born in the proportions you asked for — square, landscape, portrait, 3:4 and 4:3 — with no cropping or stretching, usually in 6–13 seconds", it: "La generazione di immagini funziona di nuovo, e ogni formato nasce nelle proporzioni richieste — quadrato, orizzontale, verticale, 3:4 e 4:3 — senza ritaglio e senza stiramento, di solito in 6–13 secondi" },
   { id: "137", data: "2026-08-26", en: "The version you are running and the date of the last update, shown in the admin panel and the footer, straight from the deploy receipt", it: "La versione che stai usando e la data dell'ultimo aggiornamento, nel pannello Admin e nel footer, prese dalla ricevuta reale del deploy" },
   { id: "198", data: "2026-08-26", en: "On the dark marketing pages, secondary and tertiary text are two distinct grays again — what matters reads first", it: "Sulle pagine scure, il testo secondario e quello di servizio tornano due grigi diversi: prima si legge quello che conta" },

@@ -438,19 +438,6 @@
         "title": "Una foto sotto un gruppo di cornici",
         "text": "Raggruppare più cornici e far vedere una sola immagine attraverso tutti i vuoti, spostabile e ingrandibile dentro il gruppo."
       }
-    },
-    {
-      "voci": [
-        "230"
-      ],
-      "en": {
-        "title": "Real gradient controls in the panel",
-        "text": "The Gradient tab will edit an actual gradient — colors, stops and angle — instead of opening the solid-color picker."
-      },
-      "it": {
-        "title": "Comandi veri per il gradiente nel pannello",
-        "text": "La scheda «Gradiente» modificherà un gradiente vero — colori, tappe e angolo — invece di aprire il selettore della tinta unita."
-      }
     }
   ]
 }
