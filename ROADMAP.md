@@ -1038,6 +1038,10 @@ release 75**, il 31/7. La sua sezione è più sotto.)*
 | 239 | **Animazioni oggetto e gruppo** — *da Polotno docs, approvate da Marco il 27/8* | **Stato: 🔴 NON INIZIATA.** Tipi: ✨ nuova implementazione · 🎨 UX. Entrata, uscita e loop come proprietà dell'oggetto (`obj.animation`), gruppi con animazioni proprie composte sopra i figli, anteprima play/stop a scena. Nella toolbar dell'oggetto selezionato, come le trame. Serializzata col progetto (chiave nuova + tetto). Export: frammenti nel filmato (Studio Video) e GIF/MP4 dall'editor. **Prove:** avvio/stop, persistenza riapertura, export contiene il movimento. **Collegamenti:** #140, #12, #91. |
 | 240 | **Export PSD con livelli** — *da Polotno/fork Pi3AI, richiesto dall'analisi di Marco il 27/8* | **Stato: 🔴 NON INIZIATA.** Tipi: ✨ nuova implementazione · 🔧 tecnico. Scrittura PSD a livelli veri via ag-psd (MIT, browser): ogni livello Fabric = un livello PSD, testo come layer testo dove il font lo permette, raster come immagine. L'import della 29b resta la metà lettura: questa chiude il cerchio scrivendo. Il fork Pi3AI non si copia (nessuna licenza): si studia il comportamento. **Criteri:** file .psd esportato apribile in Photoshop con livelli separati; round-trip import→export→import conserva struttura; tetto peso rispettato. **Collegamenti:** #29b, #115, #154. |
 
+| 185 | ✅ **Video importato scala proporzionale** — *fix scaleToWidth/scaleToHeight* | **COMPLETATA 27/8**. `scale = min(w/vw, h/vh)` in `use-editor.ts:1408`. Commit `3629cf5e`. |
+| 218 | ✅ **Archiviazione 32 rami doppioni** — *57 tag archivio, 63 rami cancellati* | **COMPLETATA 27/8**. Lista da 44 a 12. Commit `447b3f26`. |
+| 228 | ✅ **Miniature modelli DB SVG→PNG** — *conversione on-the-fly sharp* | **COMPLETATA 27/8**. Fix in `/api/img/template/[id]/route.ts`. Commit `dc3a8457`. |
+
 ### Non miei — aspettano qualcosa che non ho
 
 > **Questa è l'unica tabella operativa delle azioni di Marco e degli esterni.**
