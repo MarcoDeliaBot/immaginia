@@ -236,6 +236,10 @@
     "236": {
       "en": "Resize the canvas as a dedicated tool: px, cm or inches, smart reflow of your content, and ready-made sizes for every social network and print",
       "it": "Ridimensionare la tela è uno strumento dedicato: px, cm o pollici, ridisposizione intelligente dei contenuti e formati pronti per social e stampa"
+    },
+    "185": {
+      "en": "Imported videos enter the canvas with correct proportions on any page size",
+      "it": "I video importati entrano sulla tela con proporzioni corrette su qualunque formato di pagina"
     }
   },
   "inCorso": [

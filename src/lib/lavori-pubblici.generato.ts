@@ -13,6 +13,7 @@ export type ConsegnaPubblica = {
 };
 
 export const CONSEGNE_PUBBLICHE: ConsegnaPubblica[] = [
+  { id: "185", data: "2026-08-27", en: "Imported videos enter the canvas with correct proportions on any page size", it: "I video importati entrano sulla tela con proporzioni corrette su qualunque formato di pagina" },
   { id: "216", data: "2026-08-27", en: "When the plan registry is down, saving a generated image reports a visible, retryable error instead of silently skipping retention — and the editor now warns when an image could not be kept in your library", it: "Se il registro dei piani è giù, il salvataggio di un'immagine genera un errore visibile e riprovabile invece di saltare la conservazione in silenzio — e l'editor avvisa quando un'immagine non riesce a essere tenuta in libreria" },
   { id: "230", data: "2026-08-27", en: "Gradients are fully editable: colours, positions, direction and radial — and they survive saving and reopening", it: "I gradienti si definiscono per intero: colori, posizioni, direzione e radiale — e sopravvivono a salvataggio e riapertura" },
   { id: "106", data: "2026-08-26", en: "Image generation works again, and every format is born in the proportions you asked for — square, landscape, portrait, 3:4 and 4:3 — with no cropping or stretching, usually in 6–13 seconds", it: "La generazione di immagini funziona di nuovo, e ogni formato nasce nelle proporzioni richieste — quadrato, orizzontale, verticale, 3:4 e 4:3 — senza ritaglio e senza stiramento, di solito in 6–13 secondi" },
