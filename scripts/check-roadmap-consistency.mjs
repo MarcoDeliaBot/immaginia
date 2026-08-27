@@ -4796,7 +4796,6 @@ const CODA_CANONICA = [
   { voce: 115, nome: "una diapositiva-immagine torna modificabile", stato: "Una diapositiva-immagine torna modificabile", pubblica: null },
   { voce: 142, nome: "template community e contributori", stato: "Template professionali, community e contributori", pubblica: null },
   { voce: 144, nome: "sei difetti navigazione e scrittura editor", stato: "Sei difetti di navigazione e scrittura", pubblica: null },
-  { voce: 146, nome: "salvataggio affidabile e salva ora", stato: "Salvataggio affidabile e comando manuale visibile", pubblica: null },
   { voce: 148, nome: "magic start", stato: "Magic Start", pubblica: null },
   { voce: 149, nome: "style e remix", stato: "Style/Remix", pubblica: null },
   { voce: 150, nome: "memories", stato: "Memories", pubblica: null },

@@ -530,6 +530,41 @@ export const Navbar = ({
   const isError = currentStatus === "error";
   const isPending = currentStatus === "pending";
 
+  // VOCE 146: l'ora dell'ultimo salvataggio CONFERMATO. Si legge dal registro
+  // delle mutazioni (dataUpdatedAt dell'ultima riuscita), non da uno stato
+  // locale: cosi' e' vera anche quando l'autosalvataggio ha girato da solo,
+  // senza che nessuno abbia toccato «Salva ora». Zero mentre non c'e' mai
+  // stata una conferma: il posto resta vuoto invece di mentire.
+  const successi = useMutationState({
+    filters: {
+      mutationKey: ["project", { id }],
+      exact: true,
+    },
+    select: (mutation) => {
+      if (mutation.state.status !== "success") return 0;
+      // L'ora confermata e' quella del SERVER (`data.updatedAt` nella
+      // risposta del PATCH), non un orologio locale: se la rete era lenta,
+      // e' comunque quando il documento e' davvero atterrato.
+      const risposta = mutation.state.data as
+        | { data?: { updatedAt?: string } }
+        | undefined;
+      const stampata = risposta?.data?.updatedAt;
+      if (!stampata) return 0;
+      const epoca = new Date(stampata).getTime();
+      return Number.isFinite(epoca) ? epoca : 0;
+    },
+  });
+  const epocaUltimoSalvataggio = successi.length
+    ? Math.max(...successi)
+    : 0;
+  const oraUltimoSalvataggio =
+    epocaUltimoSalvataggio > 0
+      ? new Intl.DateTimeFormat(undefined, {
+          hour: "2-digit",
+          minute: "2-digit",
+        }).format(new Date(epocaUltimoSalvataggio))
+      : null;
+
   // Apri PDF (#28): input nativo (niente librerie), prima pagina sul foglio
   // ── INSERIRE UNA FOTO DA «IMPORTA» (29/7, richiesta di Marco) ──
   // Le foto stavano solo nel pannello Immagini, gli altri formati solo qui:
@@ -850,7 +885,7 @@ export const Navbar = ({
       <div className="order-last flex h-11 w-full min-w-0 items-center gap-x-1 overflow-x-auto overscroll-x-contain [scrollbar-width:none] [&::-webkit-scrollbar]:hidden [&_button]:shrink-0 lg:order-none lg:h-full lg:w-full lg:overflow-visible [@media(max-height:500px)]:order-none [@media(max-height:500px)]:flex-1 [@media(max-height:500px)]:w-auto">
         <DropdownMenu modal={false}>
           <DropdownMenuTrigger asChild>
-            <Button size="sm" variant="ghost">
+            <Button size="sm" variant="ghost" data-testid="navbar-file">
               {t("navbar.file")}
               <ChevronDown className="size-4 ml-2" />
             </Button>
@@ -896,6 +931,36 @@ export const Navbar = ({
               title={t("navbar.openPsd")}
               description={t("navbar.openPsd.desc")}
               onClick={() => openPsdPicker()}
+            />
+            {/* VOCE 146: il salvataggio non vive solo nella barra degli
+                strumenti — su telefono quella riga scorre e «Salva ora» puo'
+                restare fuori vista. Nel menu File il comando si trova
+                sempre, e sotto c'e' l'ora vera dell'ultimo salvataggio
+                confermato. In demo la riga non c'e': non salvare e' il
+                contrario di salvare, e un comando finto e' una bugia. */}
+            {!eProgettoDemo(id) && (
+              <MenuRow
+                testId="navbar-menu-save-now"
+                icon={Cloud}
+                bg="bg-emerald-100"
+                fg="text-emerald-600"
+                title={t("navbar.saveNow")}
+                description={
+                  oraUltimoSalvataggio
+                    ? t("navbar.savedAt", { ora: oraUltimoSalvataggio })
+                    : t("navbar.saveMenuHint")
+                }
+                onClick={() => onSaveNow?.()}
+              />
+            )}
+            <MenuRow
+              testId="navbar-menu-save-offline"
+              icon={Download}
+              bg="bg-muted"
+              fg="text-muted-foreground"
+              title={t("navbar.saveOffline")}
+              description={t("navbar.saveOffline.desc")}
+              onClick={() => editor?.esportaProgetto(defaultName)}
             />
             <DropdownMenuSeparator />
             {/* Feedback online (Marco 18-19/7) */}
@@ -1067,26 +1132,67 @@ export const Navbar = ({
                   return null;
                 })()}
                 <CloudOff className="size-[20px] text-muted-foreground" />
-                {/* VOCE 146: l'errore diventa un pulsante Riprova, non un muro */}
+                {/* VOCE 146: l'errore diventa un pulsante Riprova, non un muro.
+                    Disabled mentre un volo e' in corso: un clic una richiesta. */}
                 <Button
                   size="sm"
                   variant="outline"
                   onClick={() => onSaveNow?.()}
+                  disabled={isPending}
                   data-testid="navbar-save-retry"
                   className="h-7 px-2 text-xs"
                 >
                   {t("navbar.saveRetry")}
                 </Button>
+                {/* VOCE 146: se il server non risponde, l'uscita e' la copia
+                    locale del progetto COMPLETO (busta multipagina, la stessa
+                    che viaggia al salvataggio): un file che non dipende da
+                    nessuna rete. In demo il divieto sta dentro downloadFile,
+                    che mostra la spiegazione. */}
+                <Button
+                  size="sm"
+                  variant="ghost"
+                  onClick={() => editor?.esportaProgetto(defaultName)}
+                  data-testid="navbar-save-offline"
+                  className="h-7 px-2 text-xs"
+                >
+                  <Download className="size-3.5 mr-1.5" />
+                  {t("navbar.saveOffline")}
+                </Button>
               </div>
             )}
             {!isPending && !isError && (
-              <div className="flex items-center" data-testid="navbar-save-icon">
+              <div
+                className="flex items-center"
+                data-testid="navbar-save-icon"
+                title={
+                  oraUltimoSalvataggio
+                    ? t("navbar.savedAt", { ora: oraUltimoSalvataggio })
+                    : t("navbar.saveMenuHint")
+                }
+                aria-label={
+                  oraUltimoSalvataggio
+                    ? t("navbar.savedAt", { ora: oraUltimoSalvataggio })
+                    : t("navbar.saveMenuHint")
+                }
+              >
                 <Cloud className="size-[20px] text-muted-foreground" />
-                {/* VOCE 146: Salva ora visibile e accessibile, non solo Ctrl+S */}
+                {/* VOCE 146: l'ora dell'ultimo salvataggio confermato. Su
+                    telefono non sta in mezzo alla barra (la riga scorre), ma
+                    resta nel titolo accessibile e nel menu File. */}
+                {oraUltimoSalvataggio && (
+                  <span className="hidden md:inline mr-1 text-xs text-muted-foreground">
+                    {oraUltimoSalvataggio}
+                  </span>
+                )}
+                {/* VOCE 146: Salva ora visibile e accessibile, non solo Ctrl+S.
+                    Disabled durante il volo: la coda unica collassa comunque
+                    i doppii, ma il pulsante non fa credere il contrario. */}
                 <Button
                   size="sm"
                   variant="ghost"
                   onClick={() => onSaveNow?.()}
+                  disabled={isPending}
                   data-testid="navbar-save-now"
                   className="h-7 px-2 text-xs"
                 >

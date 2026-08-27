@@ -13,6 +13,7 @@ export type ConsegnaPubblica = {
 };
 
 export const CONSEGNE_PUBBLICHE: ConsegnaPubblica[] = [
+  { id: "146", data: "2026-08-27", en: "Saving is honest and reachable: Save now fires immediately, the save time shown is the one confirmed by the server, and when the server is down you get Retry plus a full offline copy of your project", it: "Il salvataggio dice la verità ed è raggiungibile: «Salva ora» spedisce subito, l'ora mostrata è quella confermata dal server, e se il server non risponde trovi «Riprova» e la copia completa del progetto da scaricare" },
   { id: "185", data: "2026-08-27", en: "Imported videos enter the canvas with correct proportions on any page size", it: "I video importati entrano sulla tela con proporzioni corrette su qualunque formato di pagina" },
   { id: "216", data: "2026-08-27", en: "When the plan registry is down, saving a generated image reports a visible, retryable error instead of silently skipping retention — and the editor now warns when an image could not be kept in your library", it: "Se il registro dei piani è giù, il salvataggio di un'immagine genera un errore visibile e riprovabile invece di saltare la conservazione in silenzio — e l'editor avvisa quando un'immagine non riesce a essere tenuta in libreria" },
   { id: "230", data: "2026-08-27", en: "Gradients are fully editable: colours, positions, direction and radial — and they survive saving and reopening", it: "I gradienti si definiscono per intero: colori, posizioni, direzione e radiale — e sopravvivono a salvataggio e riapertura" },
