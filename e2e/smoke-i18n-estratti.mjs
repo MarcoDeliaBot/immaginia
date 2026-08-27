@@ -92,6 +92,10 @@ const PAGINE = {
   // leggere. È il motivo per cui accanto c'è sempre la misura dei caratteri.
   collab: ["/dev/collaboration-preview/anteprima"],
   board: ["/dev/board-preview"],
+  // VOCE 154 (gemella): le chiavi table.* vivono nell editor; la tranche 2
+  // (il pannello di modifica) le montera — per ora la superficie editor e
+  // /demo, come per np e planner.
+  table: ["/demo"],
   // ── I tre gruppi usciti l'8/8 (voce 32) ────────────────────────────────
   // Ognuno ha la superficie che lo mostra davvero: senza una pagina dove
   // guardarlo, l'estrazione sarebbe verde e le chiavi grezze le vedrebbe solo
