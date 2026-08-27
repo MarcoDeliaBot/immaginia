@@ -15056,6 +15056,24 @@ Non dichiarare completo ciò che non è stato misurato.
 
 ---
 
+
+
+## ✅ 27 AGOSTO — voce 218 completata: archiviazione 32 rami doppioni
+
+57 tag archivio creati (`archivio/censimento-27-8/*`), 63 rami locali cancellati, 15 rami worktree rimasti. La lista passa da 44 a 12. Commit `447b3f26`.
+
+---
+
+## ✅ 27 AGOSTO — voce 228 completata: miniature modelli database SVG→PNG
+
+Le miniature dei template dinamici nel database sono `data:image/svg+xml,...` che la rotta `/api/img/template/[id]` rifiutava correttamente (422). Fix: conversione on-the-fly a PNG con `sharp`, poi CDN cachega. Commit `dc3a8457`.
+
+---
+
+## ✅ 27 AGOSTO — voce 185 completata: video importato scala proporzionale
+
+`addVideo` chiamava `scaleToWidth` poi `scaleToHeight` che si annullavano su video 16:9 in foglio quadrato. Fix: `scale = min(w/vw, h/vh)` e `scaleX=scaleY=scale`. Commit `3629cf5e`.
+
 # Altre voci dimenticate recuperate
 
 | Numero | Voce completa |
