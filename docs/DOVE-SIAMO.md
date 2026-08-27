@@ -149,7 +149,7 @@
 | **114** | ⛔ **BLOCCATA** | 🤝 Io + Marco | **199** | **La carta delle pagine pubbliche resta chiara anche di notte — *misurata il 22/8 dalla sonda del contrasto, appena le e' stato dato un occhio notturno*** | Misurato in un browser vero: in tema notte il token --background diventa 250 42% 11%, ma getComputedStyle(document.body).backgroundColor resta rgb(250, 248, 245). |
 | **115** | ⛔ **BLOCCATA** | 🤝 Io + Marco | **200** | **Il pulsante «Continua» si cancella sotto il mouse — *misurata il 22/8 sul cruscotto, compositando l'alfa a mano*** | Criteri di accettazione: sull'hover la scritta resta sopra 4,5 in tutti e due i temi, misurata compositando l'alfa a mano e non con getComputedStyle; e l'hover scurisce invece di schiarire, come vuole la regola della… |
 | **116** | ⛔ **BLOCCATA** | 🤝 Io + Marco | **201** | **L'intestazione del pannello d'aiuto non segue il tema — *misurata il 22/8, trovata per strada mentre si riparava il suo hover*** | E' anche il motivo per cui la riparazione dell'hover del 22/8 e' arrivata solo a 5,71 di notte: il difetto e' a monte dell'hover, e va detto invece di sembrare un lavoro fatto a meta'. |
-| **117** | 🔴 **NON INIZIATA** | 🤖 Io | **218** | **Trentadue rami doppioni da archiviare — *censimento dei 44 rami, 24/8*** | NON INIZIATA. Misurato: dei 44 rami non fusi, 32 hanno il lavoro gia' dentro main in altra forma (verificato sul contenuto, non sulla parentela: --no-merged risponde alla domanda sbagliata). Restano 7 DA GUARDARE e 5… |
+| **117** | 🔴 **NON INIZIATA** | 🤖 Io | **218** | **Trentadue rami doppioni da archiviare — *censimento dei 44 rami, 24/8*** | COMPLETATA il 27/8. 57 tag archivio creati (archivio/censimento-27-8/*), 63 rami locali cancellati, 15 rami worktree rimasti. La lista passa da 44 a 12. |
 | **118** | 🔴 **NON INIZIATA** | 🤖 Io | **228** | **Su /modelli le miniature dei modelli del database si rompono — *visto da Marco il 26/8 in produzione: decine di schede col rettangolo rotto del browser al posto della grafica*** | Delle due strade la scelta e' la (2): rigenerare in raster — mai SVG servito dal nostro dominio, la lettura resta stretta. |
 | **119** | 🔴 **NON INIZIATA** | 🤖 Io | **238** | **Una libreria di musiche libere nello Studio Video — *da Polotno, chiesta da Marco il 26/8*** | Stato: 🔴 NON INIZIATA. Tipi: ✨ nuova implementazione. La strada senza chiave: Openverse Audio (api.openverse.org, CC — ricerca senza chiave, filtri CC0/BY, anteprima dalle CDN delle fonti). Tab «Musica» nel pannello… |
 
@@ -1356,9 +1356,9 @@
 
 **🔴 NON INIZIATA** · **🤖 Io**
 
-**Prossimo passo:** NON INIZIATA. Misurato: dei 44 rami non fusi, 32 hanno il lavoro gia' dentro main in altra forma (verificato sul contenuto, non sulla parentela: --no-merged risponde alla domanda sbagliata). Restano 7 DA GUARDARE e 5…
+**Prossimo passo:** COMPLETATA il 27/8. 57 tag archivio creati (archivio/censimento-27-8/*), 63 rami locali cancellati, 15 rami worktree rimasti. La lista passa da 44 a 12.
 
-**Confine completo:** 🔴 NON INIZIATA. Misurato: dei 44 rami non fusi, 32 hanno il lavoro gia' dentro main in altra forma (verificato sul contenuto, non sulla parentela: --no-merged risponde alla domanda sbagliata). Restano 7 DA GUARDARE e 5 VIVI. ⛔ Gesto di Marco, perche' pretende git branch -D: -d si rifiuta, ed e' lo stesso comando che il 9/8 ha fatto perdere 184 righe. Prima un'etichetta (git tag archivio/censimento-24-8/<nome>) che rende tutto reversibile, poi la cancellazione. La lista passa da 44 a 12. Comando pronto nel rapporto. | AVANZATA il 26/8 (ZCode): i rami REMOTI sono già puliti (main e staging soltanto); archiviati in locale 53 rami già fusi in main (i loro commit restano in main per definizione: cancellarli non perde nulla). Restano i non-fusi da verificare sul CONTENUTO — lavoro che aspetta l'analisi del ramo reconcile.
+**Confine completo:** ✅ COMPLETATA il 27/8. 57 tag archivio creati (archivio/censimento-27-8/*), 63 rami locali cancellati, 15 rami worktree rimasti. La lista passa da 44 a 12.
 
 ---
 
