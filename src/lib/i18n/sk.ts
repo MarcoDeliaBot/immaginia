@@ -2748,7 +2748,7 @@ export const sk: Record<TranslationKey, string> = {
   "table.tema.minimo": "Minimálna",
   "table.tema.notte": "Nočná",
   "table.brand": "Použiť farby Brand Kit",
-  "table.brand.vuoto": "Vo vašom Brand Kit ešte nie sú farby.",
+  "table.brand.vuoto": "Vo tvojom Brand Kit ešte nie sú farby.",
   "table.zebra": "Striedavé riadky",
   "table.bordi": "Okraje",
   "table.bordi.tutti": "Všetky",
