@@ -236,7 +236,7 @@ export const pt: Record<TranslationKey, string> = {
   "fill.grad.togli": "Remover parada",
   "fill.grad.aggiungi": "Adicionar parada",
   "fill.gradReplaced": "Gradiente substituído pela cor sólida — Ctrl+Z traz de volta",
-  "fill.grad.solidHint": "Abaixo você também pode voltar à cor sólida",
+  "fill.grad.solidHint": "Abaixo também podes voltar à cor sólida",
   "fill.gradient.angle": "Ângulo",
   "fill.gradient.apply": "Aplicar gradiente",
   "fill.gradient.hint": "Funciona em texto, formas e ícones. Escolhe uma cor sólida acima para voltar.",

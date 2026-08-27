@@ -2748,7 +2748,7 @@ export const lt: Record<TranslationKey, string> = {
   "table.tema.minimo": "Minimali",
   "table.tema.notte": "Naktinė",
   "table.brand": "Naudoti Brand Kit spalvas",
-  "table.brand.vuoto": "Jūsų Brand Kit dar neturi spalvų.",
+  "table.brand.vuoto": "Tavo Brand Kit dar neturi spalvų.",
   "table.zebra": "Kintančios eilutės",
   "table.bordi": "Rėmeliai",
   "table.bordi.tutti": "Visi",

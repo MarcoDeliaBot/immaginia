@@ -2745,7 +2745,7 @@ export const ru: Record<TranslationKey, string> = {
   "table.tema.minimo": "Минимальный",
   "table.tema.notte": "Ночной",
   "table.brand": "Использовать цвета Brand Kit",
-  "table.brand.vuoto": "В вашем Brand Kit пока нет цветов.",
+  "table.brand.vuoto": "В твоём Brand Kit пока нет цветов.",
   "table.zebra": "Чередующиеся строки",
   "table.bordi": "Границы",
   "table.bordi.tutti": "Все",

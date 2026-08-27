@@ -2748,7 +2748,7 @@ export const hr: Record<TranslationKey, string> = {
   "table.tema.minimo": "Minimalno",
   "table.tema.notte": "Noćno",
   "table.brand": "Rabite boje Brand Kit-a",
-  "table.brand.vuoto": "U vašem Brand Kit-u još nema boja.",
+  "table.brand.vuoto": "U tvom Brand Kit-u još nema boja.",
   "table.zebra": "Naizmjenični redci",
   "table.bordi": "Obrubi",
   "table.bordi.tutti": "Sve",

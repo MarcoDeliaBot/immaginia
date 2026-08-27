@@ -2710,7 +2710,7 @@ export const sk: Record<TranslationKey, string> = {
   "props.spaceEvenly": "Rozmiestniť rovnomerne",
   "props.spaceEvenly.already": "Už boli rovnomerne rozmiestnené",
   "table.edit.title": "Úprava tabuľky",
-  "table.edit.desc": "Zmeňte dáta, štruktúru a vzhľad vybranej tabuľky.",
+  "table.edit.desc": "Zmeň dáta, štruktúru a vzhľad vybranej tabuľky.",
   "table.edit.none": "Vyberte na stránke tabuľku, ktorú chcete upraviť.",
   "table.dati": "Dáta",
   "table.dati.hint": "Jeden riadok na riadok, bunky oddelené tabulátorom alebo bodkočiarkou. Ctrl+Enter aktualizuje tabuľku.",

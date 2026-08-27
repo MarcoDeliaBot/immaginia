@@ -2748,7 +2748,7 @@ export const uk: Record<TranslationKey, string> = {
   "table.tema.minimo": "Мінімальний",
   "table.tema.notte": "Нічний",
   "table.brand": "Використовувати кольори Brand Kit",
-  "table.brand.vuoto": "У вашому Brand Kit поки немає кольорів.",
+  "table.brand.vuoto": "У твоєму Brand Kit поки немає кольорів.",
   "table.zebra": "Чергові рядки",
   "table.bordi": "Межі",
   "table.bordi.tutti": "Усі",
