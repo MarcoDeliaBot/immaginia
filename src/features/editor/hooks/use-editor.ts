@@ -1402,8 +1402,14 @@ const buildEditor = ({
               }
             ).Video;
             const video = new ClasseVideo(elemento, { crossOrigin: "anonymous" });
-            video.scaleToWidth(foglio.width);
-            video.scaleToHeight(foglio.height);
+            // Voce 185: scala proporzionale per adattare video 16:9 su foglio quadrato
+            // scaleToWidth + scaleToHeight in sequenza si annullano a vicenda.
+            // Calcoliamo il minimo dei due fattori per mantenere le proporzioni.
+            if (!video.width || !video.height) return resolve(null);
+            const scaleX = foglio.width / video.width;
+            const scaleY = foglio.height / video.height;
+            const scale = Math.min(scaleX, scaleY);
+            video.set({ scaleX: scale, scaleY: scale });
             addToCanvas(video);
             void elemento.play().catch(() => {});
             // Il livello creato, non un : il contratto degli inserimenti
