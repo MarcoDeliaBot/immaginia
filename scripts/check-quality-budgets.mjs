@@ -521,11 +521,11 @@ check("disabilitazioni ESLint", count(/eslint-disable/g), 46);
 // 26/8 (revisione voce 229): settimo split — il gradiente lineare, che viveva
 // DUE volte (selezione e workspace, stessa matematica riga per riga), esce in
 // `editor-gradient.ts` col costruttore condiviso. Il lotto della 229 aveva
-// portato il file a 2.263, sopra il tetto: da lì a 2.221, e il tetto scende.
+// portato il file a 2.263, sopra il tetto: da lì a 2.218 (voce 185 di Marco: la scala proporzionale del video importato + commenti).
 check(
   "dimensione use-editor.ts",
   lines("src/features/editor/hooks/use-editor.ts"),
-  2_213,
+  2_218,
   " righe",
 );
 check(
