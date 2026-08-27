@@ -232,6 +232,10 @@
     "216": {
       "en": "When the plan registry is down, saving a generated image reports a visible, retryable error instead of silently skipping retention — and the editor now warns when an image could not be kept in your library",
       "it": "Se il registro dei piani è giù, il salvataggio di un'immagine genera un errore visibile e riprovabile invece di saltare la conservazione in silenzio — e l'editor avvisa quando un'immagine non riesce a essere tenuta in libreria"
+    },
+    "236": {
+      "en": "Resize the canvas as a dedicated tool: px, cm or inches, smart reflow of your content, and ready-made sizes for every social network and print",
+      "it": "Ridimensionare la tela è uno strumento dedicato: px, cm o pollici, ridisposizione intelligente dei contenuti e formati pronti per social e stampa"
     }
   },
   "inCorso": [
