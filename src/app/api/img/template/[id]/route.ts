@@ -20,6 +20,7 @@ import { projects } from "@/db/schema";
 import { interpretaMiniaturaServita } from "@/lib/miniatura";
 import { cachedPublicRead, TTL_IMMAGINE } from "@/lib/server/cached-read";
 import { TAG_MINIATURE_TEMPLATE } from "@/lib/server/miniatura-cache";
+import sharp from "sharp";
 
 // Gli header CDN qui sotto reggono gia' il grosso e la selezione porta via una
 // colonna sola: questa rotta era la meno grave delle cinque. La cache a monte
@@ -46,6 +47,36 @@ const leggiMiniatura = cachedPublicRead(
 const CACHE =
   "public, max-age=86400, s-maxage=2592000, stale-while-revalidate=604800";
 
+// ── SVG LEGACY → PNG (voce 228) ────────────────────────────────────────────
+// Le miniature dei template dinamici sono data-URL SVG (data:image/svg+xml,...)
+// che la regex di interpretaMiniaturaServita rifiuta. Questa funzione le
+// converte a PNG on-the-fly: una tantum, poi la CDN cachega il risultato.
+const SVG_B64 = /^data:image\/svg\+xml(?:;charset=[^;,]+)?;base64,([A-Za-z0-9+/=]+)$/;
+const SVG_ENC = /^data:image\/svg\+xml[^,]*,(.+)$/;
+
+async function svgAPng(valore: string): Promise<string | null> {
+  const m64 = valore.match(SVG_B64);
+  if (m64) {
+    try {
+      const buf = await sharp(Buffer.from(m64[1], "base64")).png().toBuffer();
+      return "data:image/png;base64," + buf.toString("base64");
+    } catch {
+      return null;
+    }
+  }
+  const mEnc = valore.match(SVG_ENC);
+  if (mEnc) {
+    try {
+      const decoded = decodeURIComponent(mEnc[1]);
+      const buf = await sharp(Buffer.from(decoded)).png().toBuffer();
+      return "data:image/png;base64," + buf.toString("base64");
+    } catch {
+      return null;
+    }
+  }
+  return null;
+}
+
 export async function GET(
   req: Request,
   { params }: { params: Promise<{ id: string }> },
@@ -57,7 +88,11 @@ export async function GET(
     if (!thumb) return new Response("not-found", { status: 404 });
     // La regola di che cosa si può servire sta in UN posto (`lib/miniatura`,
     // voci 191/228): qui restano solo gli header e la forma della risposta.
-    const esito = interpretaMiniaturaServita(thumb);
+    // Voce 228: le miniature SVG legacy si convertono a PNG on-the-fly.
+    const thumbEffettiva = thumb.startsWith("data:image/svg")
+      ? (await svgAPng(thumb)) ?? thumb
+      : thumb;
+    const esito = interpretaMiniaturaServita(thumbEffettiva);
     // URL o path pubblico → redirect (niente byte da Neon)
     if (esito.esito === "redirect") {
       return Response.redirect(new URL(esito.url, req.url).toString(), 302);
