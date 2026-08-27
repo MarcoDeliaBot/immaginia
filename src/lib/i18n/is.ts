@@ -302,6 +302,8 @@ export const is: Record<TranslationKey, string> = {
 
   // ── Myndir — hliðarstika ──
   "images.title": "Miðlar",
+  "images.tenuta.spazio": "Ekki tókst að halda þessari mynd í safninu (kvóti) — hún er á blaðinu: sæktu hana til að varðveita hana",
+  "images.tenuta.errore": "Ekki tókst að vista myndina í safnið — hún er á blaðinu; að reyna síðar virkar yfirleitt",
   "media.tab.photo": "Myndir",
   "media.tab.video": "Myndbönd",
   "media.tab.icons": "Táknmyndir",

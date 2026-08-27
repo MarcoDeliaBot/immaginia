@@ -282,7 +282,14 @@ export const pianoDi = async (
       sql`SELECT "betaStorico" FROM "user" WHERE "id" = ${userId} LIMIT 1`,
     );
     betaStorica = (r.rows as { betaStorico?: boolean }[])[0]?.betaStorico === true;
-  } catch {
+  } catch (errore) {
+    // VOCE 216c (27/8): il "throw" di pianoDiAffidabile non si fermava alla
+    // prima lettura — la seconda (beta storica) ingoiava il guasto e una
+    // decisione commerciale partiva con la risposta conservativa «non
+    // storica» senza saperlo. In modalita' throw si propaga come la prima.
+    if (onUnavailable === "throw") {
+      throw new PianoNonDisponibileError(errore);
+    }
     // colonna non ancora migrata o database non raggiungibile: non storica.
   }
 

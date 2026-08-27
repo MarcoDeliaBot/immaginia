@@ -302,6 +302,8 @@ export const ro: Record<TranslationKey, string> = {
 
   // ── Bara laterală Imagini ──
   "images.title": "Media",
+  "images.tenuta.spazio": "Nu s-a putut păstra această imagine în biblioteca ta (cotă) — e pe foaie: descarc-o pentru a o salva",
+  "images.tenuta.errore": "Imaginea nu a putut fi salvată în bibliotecă — e pe foaie; reîncercarea mai târziu funcționează de obicei",
   "media.tab.photo": "Fotografii",
   "media.tab.video": "Videoclipuri",
   "media.tab.icons": "Pictograme",

@@ -302,6 +302,8 @@ export const lv: Record<TranslationKey, string> = {
 
   // ── Attēlu sānjosla ──
   "images.title": "Multivide",
+  "images.tenuta.spazio": "Šo attēlu nevarēja paturēt jūsu bibliotēkā (kvota) — tas uz lapas, lejupielādējiet, lai saglabātu",
+  "images.tenuta.errore": "Attēlu nevarēja saglabāt bibliotēkā — tas ir uz lapas; vēlāk mēģinājums parasti palīdz",
   "media.tab.photo": "Fotogrāfijas",
   "media.tab.video": "Video",
   "media.tab.icons": "Ikonas",

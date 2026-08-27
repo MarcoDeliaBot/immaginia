@@ -302,6 +302,8 @@ export const et: Record<TranslationKey, string> = {
 
   // ── Images sidebar ──
   "images.title": "Meedia",
+  "images.tenuta.spazio": "Seda pilti ei saanud teie raamatukokku hoida (kvoot) — see on lehel, laadige alla säilitamiseks",
+  "images.tenuta.errore": "Pilti ei saanud raamatusse salvestada — see on lehel; hiljem uuesti proovimine aitab tavaliselt",
   "media.tab.photo": "Fotod",
   "media.tab.video": "Videod",
   "media.tab.icons": "Ikoonid",

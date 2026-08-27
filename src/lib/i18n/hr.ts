@@ -302,6 +302,8 @@ export const hr: Record<TranslationKey, string> = {
 
   // ── Bočna traka Slike ──
   "images.title": "Mediji",
+  "images.tenuta.spazio": "Nije bilo moguće zadržati ovu sliku u vašoj knjižnici (kvota) — na je listu, preuzmite je da biste je sačuvali",
+  "images.tenuta.errore": "Sliku nije bilo moguće spremiti u knjižnicu — na je listu; kasniji pokušaj obično uspijeva",
   "media.tab.photo": "Fotografije",
   "media.tab.video": "Videozapisi",
   "media.tab.icons": "Ikone",

@@ -299,6 +299,8 @@ export const fr: Record<TranslationKey, string> = {
 
   // ── Barre latérale Images ──
   "images.title": "Médias",
+  "images.tenuta.spazio": "Impossible de garder cette image dans votre bibliothèque (quota) — elle est sur la feuille : téléchargez-la pour la conserver",
+  "images.tenuta.errore": "Impossible d'enregistrer cette image dans la bibliothèque — elle est sur la feuille ; réessayer plus tard fonctionne généralement",
   "media.tab.photo": "Photos",
   "media.tab.video": "Vidéos",
   "media.tab.icons": "Icônes",

@@ -302,6 +302,8 @@ export const sk: Record<TranslationKey, string> = {
 
   // ── Panel Obrázky ──
   "images.title": "Médiá",
+  "images.tenuta.spazio": "Tento obrázok nebolo možné ponechať vo vašej knižnici (kvóta) — je na hárku, stiahnite si ho na uloženie",
+  "images.tenuta.errore": "Obrázok sa nepodarilo uložiť do knižnice — je na hároku; neskorší pokus zvyčajne funguje",
   "media.tab.photo": "Fotografie",
   "media.tab.video": "Videá",
   "media.tab.icons": "Ikony",

@@ -32,6 +32,8 @@ export const ja: Record<TranslationKey, string> = {
   "settings.pannello.barra": "下部バー",
   "settings.rail.desc": "サイドバーに表示するボタンを選びます — 設定は常に表示されたままです。ステッカー、フレーム、QR は素材の中にもあります。",
   "images.title": "メディア",
+  "images.tenuta.spazio": "この画像をライブラリに保持できませんでした（クォータ）— シート上にあります。保存するにはダウンロードしてください",
+  "images.tenuta.errore": "画像をライブラリに保存できませんでした — シート上にあります。後で再試行すれば通常は成功します",
   "media.tab.photo": "写真",
   "media.tab.video": "動画",
   "media.tab.icons": "アイコン",

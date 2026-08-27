@@ -305,6 +305,8 @@ export const AiSidebar = ({
   // generazione non lavora su un oggetto scelto, e pretenderla la spegnerebbe
   // nel caso normale — foglio aperto e niente selezionato, che è come si genera
   // un'immagine quasi sempre.
+  let tenutaUltima: { stato: "spazio" | "errore"; motivo?: string } | null = null;
+
   const lanciaGenerazione = async () => {
     const esito = await corsaConImmagine({
       canvas: editor?.canvas,
@@ -317,6 +319,13 @@ export const AiSidebar = ({
         // ci sono. Il controllo di prima costruiva un `new Error("")` senza
         // frase proprio quando il server aveva spiegato tutto.
         const res = (await generate.mutateAsync({ prompt: imgPrompt })) as any;
+        // VOCE 216b: il server dice anche COME E' FINITA LA CONSERVAZIONE.
+        // L'immagine c'e' e si vede, ma se il Pro non sta mantenendo «le
+        // ritrovi qui anche domani» lo si dice QUI, nell'editor — non solo
+        // su /genera-immagini.
+        tenutaUltima = (res?.tenutaErrore ?? null) as
+          | { stato: "spazio" | "errore"; motivo?: string }
+          | null;
         return res.data as string;
       },
       inserisci: (src) => editor?.addImage(src) ?? Promise.resolve(false),
@@ -330,6 +339,16 @@ export const AiSidebar = ({
     });
     // Non è partito niente, e va detto: un pulsante che tace è un pulsante
     // rotto — chi lo preme non distingue «manca il foglio» da «non funziona».
+    if (tenutaUltima) {
+      // VOCE 216b: conservazione fallita — il Pro promette «le ritrovi qui
+      // anche domani» e questo guasto va detto nell'editor, non solo in Admin.
+      if (tenutaUltima.stato === "spazio") {
+        toast.warning(t("images.tenuta.spazio"), { duration: 8000 });
+      } else {
+        toast.warning(t("images.tenuta.errore"), { duration: 8000 });
+      }
+      tenutaUltima = null;
+    }
     if (esito === "senza-ancora") toast.error(t("toast.errorRetry"));
   };
 

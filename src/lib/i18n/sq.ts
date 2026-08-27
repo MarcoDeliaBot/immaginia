@@ -299,6 +299,8 @@ export const sq: Record<TranslationKey, string> = {
 
   // ── Shiriti anësor Imazhe ──
   "images.title": "Media",
+  "images.tenuta.spazio": "Nuk mund të mbaje këtë imazh në bibliotekën tënde (kuotë) — është në fletë, shkarkoje për ta ruajtur",
+  "images.tenuta.errore": "Imazhi nuk u ruajt në bibliotekë — është në fletë; riprovimi më vonë zakonisht funksionon",
   "media.tab.photo": "Fotografitë",
   "media.tab.video": "Videot",
   "media.tab.icons": "Ikonat",

@@ -302,6 +302,8 @@ export const fi: Record<TranslationKey, string> = {
 
   // ── Kuvien sivupalkki ──
   "images.title": "Media",
+  "images.tenuta.spazio": "Tätä kuvaa ei voitu pitää kirjastossasi (kiintiö) — se on arkilla: lataa se tallentaaksesi",
+  "images.tenuta.errore": "Kuvaa ei voitu tallentaa kirjastoon — se on arkilla; myöhemmin yrittäminen yleensä auttaa",
   "media.tab.photo": "Kuvat",
   "media.tab.video": "Videot",
   "media.tab.icons": "Kuvakkeet",

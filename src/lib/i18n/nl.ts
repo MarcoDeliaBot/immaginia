@@ -302,6 +302,8 @@ export const nl: Record<TranslationKey, string> = {
 
   // ── Zijbalk Afbeeldingen ──
   "images.title": "Media",
+  "images.tenuta.spazio": "Deze afbeelding kon niet in je bibliotheek worden gehouden (quotum) — hij staat op het vel: download hem om hem te bewaren",
+  "images.tenuta.errore": "Deze afbeelding kon niet worden opgeslagen — hij staat op het vel; later opnieuw lukt meestal",
   "media.tab.photo": "Foto's",
   "media.tab.video": "Video's",
   "media.tab.icons": "Iconen",

@@ -302,6 +302,8 @@ export const es: Record<TranslationKey, string> = {
 
   // ── Barra lateral Imágenes ──
   "images.title": "Medios",
+  "images.tenuta.spazio": "No se pudo guardar esta imagen en tu biblioteca (cuota): está en la hoja, descárgala para conservarla",
+  "images.tenuta.errore": "No se pudo guardar esta imagen en la biblioteca — está en la hoja; reintentando más tarde suele funcionar",
   "media.tab.photo": "Fotos",
   "media.tab.video": "Vídeos",
   "media.tab.icons": "Iconos",

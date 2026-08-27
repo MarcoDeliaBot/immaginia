@@ -302,6 +302,8 @@ export const da: Record<TranslationKey, string> = {
 
   // ── Billeder-sidebjælke ──
   "images.title": "Medier",
+  "images.tenuta.spazio": "Kunne ikke beholde dette billede i dit bibliotek (kvote) — det er på arket: download det for at gemme det",
+  "images.tenuta.errore": "Kunne ikke gemme dette billede i biblioteket — det er på arket; at prøve igen senere virker som regel",
   "media.tab.photo": "Billeder",
   "media.tab.video": "Videoer",
   "media.tab.icons": "Ikoner",

@@ -302,6 +302,8 @@ export const ga: Record<TranslationKey, string> = {
 
   // ── Images sidebar ──
   "images.title": "Meáin",
+  "images.tenuta.spazio": "Níorbh fhéidir an íomhá seo a choinneáil i do leabharlann (cinneadh) — tá sí ar an mbileog, íoslódáil í chun í a shábháil",
+  "images.tenuta.errore": "Níorbh fhéidir an íomhá a shábháil sa leabharlann — tá sí ar an mbileog; oibríonn athwww iarracht níos déanaí de ghnáth",
   "media.tab.photo": "Grianghraif",
   "media.tab.video": "Físeáin",
   "media.tab.icons": "Deilbhíní",

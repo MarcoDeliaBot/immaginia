@@ -302,6 +302,8 @@ export const sv: Record<TranslationKey, string> = {
 
   // ── Sidofält Bilder ──
   "images.title": "Media",
+  "images.tenuta.spazio": "Kunde inte behålla den här bilden i ditt bibliotek (kvot) — den är på arket: ladda ner den för att spara den",
+  "images.tenuta.errore": "Kunde inte spara den här bilden i biblioteket — den är på arket; att försöka senare brukar fungera",
   "media.tab.photo": "Foton",
   "media.tab.video": "Videor",
   "media.tab.icons": "Ikoner",

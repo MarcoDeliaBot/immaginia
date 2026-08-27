@@ -302,6 +302,8 @@ export const pl: Record<TranslationKey, string> = {
 
   // ── Pasek boczny Obrazy ──
   "images.title": "Media",
+  "images.tenuta.spazio": "Nie udało się zachować tego obrazu w bibliotece (limit) — jest na arkuszu, pobierz go, aby go zapisać",
+  "images.tenuta.errore": "Nie udało się zapisać tego obrazu w bibliotece — jest na arkuszu; ponowna próba później zwykle pomaga",
   "media.tab.photo": "Zdjęcia",
   "media.tab.video": "Filmy",
   "media.tab.icons": "Ikony",

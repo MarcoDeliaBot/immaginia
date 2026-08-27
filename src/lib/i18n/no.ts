@@ -302,6 +302,8 @@ export const no: Record<TranslationKey, string> = {
 
   // ── Bilder-sidepanel ──
   "images.title": "Medier",
+  "images.tenuta.spazio": "Klarte ikke å beholde dette bildet i biblioteket (kvote) — det er på arket: last det ned for å ta vare på det",
+  "images.tenuta.errore": "Klarte ikke å lagre dette bildet i biblioteket — det er på arket; å prøve igjen senere virker som regel",
   "media.tab.photo": "Bilder",
   "media.tab.video": "Videoer",
   "media.tab.icons": "Ikoner",

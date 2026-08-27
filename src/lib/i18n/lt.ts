@@ -302,6 +302,8 @@ export const lt: Record<TranslationKey, string> = {
 
   // ── Vaizdų šoninė juosta ──
   "images.title": "Medija",
+  "images.tenuta.spazio": "Šio vaizdo nepavyko išsaugoti jūsų bibliotekoje (kvota) — jis yra lape, atsisiųskite, kad išsaugotumėte",
+  "images.tenuta.errore": "Vaizdo nepavyko išsaugoti bibliotekoje — jis yra lape; vėlesnis bandymas paprastai padeda",
   "media.tab.photo": "Nuotraukos",
   "media.tab.video": "Vaizdo įrašai",
   "media.tab.icons": "Piktogramos",

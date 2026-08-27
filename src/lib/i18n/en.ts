@@ -35,6 +35,8 @@ export const en = {
 
   // ── Images sidebar ──
   "images.title": "Media",
+  "images.tenuta.spazio": "Couldn't keep this image in your library (quota) — it's on the sheet, download it to save it",
+  "images.tenuta.errore": "Couldn't save this image to your library — it's on the sheet; retrying later usually works",
   "media.tab.photo": "Photos",
   "media.tab.video": "Videos",
   "media.tab.icons": "Icons",

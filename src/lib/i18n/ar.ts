@@ -32,6 +32,8 @@ export const ar: Record<TranslationKey, string> = {
   "settings.pannello.barra": "الشريط السفلي",
   "settings.rail.desc": "اختر الأزرار التي تظهر في الشريط الجانبي — تبقى الإعدادات ظاهرة دائمًا. الملصقات والإطارات وQR موجودة أيضًا داخل العناصر.",
   "images.title": "الوسائط",
+  "images.tenuta.spazio": "تعذّر الاحتفاظ بهذه الصورة في مكتبتك (الحصة) — هي على الورقة، نزّلها لحفظها",
+  "images.tenuta.errore": "تعذّر حفظ هذه الصورة في المكتبة — إنها على الورقة؛ إعادة المحاولة لاحقًا تنجح عادة",
   "media.tab.photo": "الصور",
   "media.tab.video": "الفيديوهات",
   "media.tab.icons": "الأيقونات",

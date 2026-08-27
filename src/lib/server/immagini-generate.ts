@@ -32,7 +32,8 @@ import { sql } from "drizzle-orm";
 import { db } from "@/db/drizzle";
 import { TETTO_IMMAGINI_PRO, daPotare } from "@/lib/immagini-tenute";
 import { dimenticaFile, registraFile } from "@/lib/server/spazio";
-import { pianoPerLeQuote } from "@/lib/server/abbonamento";
+import { pianoDi, pianoDiAffidabile } from "@/lib/server/abbonamento";
+import { pianoPagante } from "@/features/subscriptions/piani";
 import { rowsOf } from "@/lib/server/sql-rows";
 import { getStorage } from "@/lib/storage";
 import { scriviConTetto } from "@/lib/server/storage-guard";
@@ -150,8 +151,13 @@ export const salvaImmagineGenerataConEsito = async (
   opzioni?: { deterministica?: boolean },
 ): Promise<EsitoTenuta> => {
   try {
-    const piano = await pianoPerLeQuote(userId);
-    if (piano === "gratis") return { stato: "non-previsto" };
+    // ⚠️ VOCE 216a (27/8): qui il registro dei piani NON puo' usare la via
+    // del ripiego («nel dubbio gratis»): un guasto del database trasformava
+    // un utente PAGANTE in «non previsto» — la conservazione saltata senza
+    // dire niente e senza via di retry. Con "throw" il guasto cade nel catch
+    // esterno e torna come { stato: "errore" }: visibile in Admin,
+    // loggato, riprovabile.
+    const piano = pianoPagante(await pianoDiAffidabile(userId));
 
     // ⚠️ Dal tetto (8/8): prima controllava il PIANO ma non lo SPAZIO, quindi
     // un utente pagante poteva generare oltre la propria quota.

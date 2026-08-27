@@ -32,6 +32,8 @@ export const zh: Record<TranslationKey, string> = {
   "settings.pannello.barra": "底部栏",
   "settings.rail.desc": "选择侧边栏中显示哪些按钮——“设置”始终可见。贴纸、相框和二维码也在“元素”中。",
   "images.title": "媒体",
+  "images.tenuta.spazio": "无法将此图片保留在图库中（配额）——它已在画布上，请下载保存",
+  "images.tenuta.errore": "未能将图片保存到图库——它在画布上；稍后重试通常可以成功",
   "media.tab.photo": "照片",
   "media.tab.video": "视频",
   "media.tab.icons": "图标",

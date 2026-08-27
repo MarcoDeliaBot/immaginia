@@ -302,6 +302,8 @@ export const ca: Record<TranslationKey, string> = {
 
   // ── Barra lateral Imatges ──
   "images.title": "Mitjans",
+  "images.tenuta.spazio": "No s'ha pogut mantenir aquesta imatge a la teva biblioteca (quota) — és al full, descarrega-la per desar-la",
+  "images.tenuta.errore": "No s'ha pogut desar la imatge a la biblioteca — és al full; reintentar-ho més tard sol funcionar",
   "media.tab.photo": "Fotos",
   "media.tab.video": "Vídeos",
   "media.tab.icons": "Icones",

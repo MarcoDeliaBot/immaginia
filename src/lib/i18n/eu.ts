@@ -302,6 +302,8 @@ export const eu: Record<TranslationKey, string> = {
 
   // ── Irudiak alboko barra ──
   "images.title": "Multimedia",
+  "images.tenuta.spazio": "Ezin izan da irudi hori zure liburutegian gorde (kuota) — orrian dago, deskargatu gordetzeko",
+  "images.tenuta.errore": "Ezin izan da irudia liburutean gorde — orrian dago; geroago berriro saiatzea normalean funtzionatzen du",
   "media.tab.photo": "Argazkiak",
   "media.tab.video": "Bideoak",
   "media.tab.icons": "Ikonoak",

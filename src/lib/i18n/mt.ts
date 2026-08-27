@@ -302,6 +302,8 @@ export const mt: Record<TranslationKey, string> = {
 
   // ── Bar tal-immaġni ──
   "images.title": "Midja",
+  "images.tenuta.spazio": "Ma nistax nżomm dan l-istampa fil-librerija tiegħek (kwota) — hija fuq il-weriġa, niżżilha biex issalvaha",
+  "images.tenuta.errore": "Ma setgħetx tintlaża fl-iblioteka — hija fuq il-weriġa; tipprova aktar tard normalment taħdem",
   "media.tab.photo": "Ritratti",
   "media.tab.video": "Vidjows",
   "media.tab.icons": "Ikoni",

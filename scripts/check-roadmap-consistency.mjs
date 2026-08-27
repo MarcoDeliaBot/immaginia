@@ -4848,7 +4848,6 @@ const CODA_CANONICA = [
   // sono manutenzione interna. Righe aggiunte il 25/8: erano entrate in
   // tabella e nell'ordine senza che nessuno aggiornasse questa coda, ed e'
   // esattamente il rosso che queste due direzioni esistono per dare.
-  { voce: 216, nome: "buchi reconcile 131", stato: "I tre buchi che il ramo reconcile-15-131 aveva chiuso e main no", pubblica: null },
   { voce: 218, nome: "rami doppioni", stato: "Trentadue rami doppioni da archiviare", pubblica: null },
   // ── 26/8: la 228 nasce dal collaudo di Marco su /modelli in produzione
   // (decine di schede rotte). I built-in sono coperti dalla prova della 227;

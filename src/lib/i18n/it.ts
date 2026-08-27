@@ -310,6 +310,8 @@ export const it: Record<TranslationKey, string> = {
 
   // ── Sidebar Immagini ──
   "images.title": "Media",
+  "images.tenuta.spazio": "Non sono riuscito a tenere questa immagine nella libreria (quota) — è sul foglio: scaricala per salvarla",
+  "images.tenuta.errore": "Non sono riuscito a salvare questa immagine nella libreria — è sul foglio: riprovando più tardi di solito funziona",
   "media.tab.photo": "Foto",
   "media.tab.video": "Video",
   "media.tab.icons": "Icone",

@@ -302,6 +302,8 @@ export const be: Record<TranslationKey, string> = {
 
   // ── Бакавая панэль «Выявы» ──
   "images.title": "Медыя",
+  "images.tenuta.spazio": "Не ўдалося захаваць гэту выяву ў вашай бібліятэцы (квота) — яна на лісце: спампуйце яе, каб захаваць",
+  "images.tenuta.errore": "Выяву не ўдалося захаваць у бібліятэцы — яна на лісце; паўтарэнне пазней звычайна дапамагае",
   "media.tab.photo": "Фота",
   "media.tab.video": "Відэа",
   "media.tab.icons": "Іконкі",

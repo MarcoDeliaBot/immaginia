@@ -32,6 +32,8 @@ export const ko: Record<TranslationKey, string> = {
   "settings.pannello.barra": "하단 바",
   "settings.rail.desc": "사이드바에 표시할 버튼을 선택하세요 — 설정은 항상 표시됩니다. 스티커, 프레임, QR은 요소 안에도 있습니다.",
   "images.title": "미디어",
+  "images.tenuta.spazio": "이 이미지를 라이브러리에 보관하지 못했습니다(할당량) — 시트에 있습니다. 저장하려면 다운로드하세요",
+  "images.tenuta.errore": "이미지를 라이브러리에 저장하지 못했습니다 — 시트에 있습니다. 나중에 다시 시도하면 보통 됩니다",
   "media.tab.photo": "사진",
   "media.tab.video": "동영상",
   "media.tab.icons": "아이콘",

@@ -302,6 +302,8 @@ export const hu: Record<TranslationKey, string> = {
 
   // ── Képek oldalsáv ──
   "images.title": "Média",
+  "images.tenuta.spazio": "Ezt a képet nem lehetett megtartani a könyvtáradban (kvóta) — a lapon van, töltsd le a mentéséhez",
+  "images.tenuta.errore": "A képet nem sikerült a könyvtárba menteni — a lapon van; később újrapróbálva általában működik",
   "media.tab.photo": "Fotók",
   "media.tab.video": "Videók",
   "media.tab.icons": "Ikonok",

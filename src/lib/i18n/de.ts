@@ -302,6 +302,8 @@ export const de: Record<TranslationKey, string> = {
 
   // ── Bilder-Seitenleiste ──
   "images.title": "Medien",
+  "images.tenuta.spazio": "Dieses Bild konnte nicht in deiner Bibliothek behalten werden (Kontingent) — es ist auf dem Blatt: Lade es herunter, um es zu sichern",
+  "images.tenuta.errore": "Dieses Bild konnte nicht in deiner Bibliothek gespeichert werden — es ist auf dem Blatt; später hilft meistens",
   "media.tab.photo": "Fotos",
   "media.tab.video": "Videos",
   "media.tab.icons": "Symbole",
