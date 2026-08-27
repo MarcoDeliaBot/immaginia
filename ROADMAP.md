@@ -781,9 +781,6 @@ blocco»), con la **release 103**.
 | **83** | 🔴 **164** — dal progetto al template, dal template alla comunità *(Marco, 17/8)* | Un progetto può diventare template e un template può essere dato alla comunità, ma le tre porte non esistono: manca chi decide, chi approva e come si torna indietro. La visibilità è decisa (Marco, 17/8): proposto → approvato, e approvato significa **visibile a Pro e Ultra**; renderlo libero per tutti è un secondo gesto, del solo superuser. Il costo è che ogni modello passa da una persona, quindi la porta della comunità non si apre senza il ruolo revisore della 163. |
 | **84** | 🔴 **165** — superare Canva sull'audio *(voce nuova del 17/8, NON SI APRE prima che la 160 sia chiusa e pubblicata)* | Il punto debole dichiarato di Canva nelle recensioni 2026: split dell'audio, corsia precisa, più tracce fuori dai video. Il modello della #160 nasce lista apposta. |
 | ✅ | ~~**168** — la cornice inserita non si rimpicciolisce~~ | **CHIUSA il 20/8.** La pista era sbagliata: la normalizzazione non funzionava in un verso solo, non funzionava in **nessuno** dei due. Per un `fabric.Path` larghezza e altezza sono solo il riquadro delle maniglie: al rilascio la sagoma tornava alla misura naturale del tracciato. Misurato **contando i pixel dipinti** (cuore: 268 → 200 durante il gesto → **220** dopo, sempre 220 qualunque fosse il gesto). Sciolta la #188 |
-| ✅ | ~~**185** — Video importato scala proporzionale~~ | *Chiusa il 27/8, fusa in main.* |
-| ✅ | ~~**218** — Trentadue rami doppioni archiviati~~ | *Chiusa il 27/8, fusa in main.* |
-| ✅ | ~~**228** — Miniature modelli DB SVG→PNG~~ | *Chiusa il 27/8, fusa in main.* |
 
 | **85** | 🔴 **169** — una foto sotto un gruppo di cornici *(nuova del 18/8)* | Una sola immagine, in sottofondo, che si vede da tutti i buchi del gruppo. |
 | **86** | 🔴 **170** — notifiche sulle note nei progetti condivisi *(nuova del 18/8)* | Nota → campanella per tutti, email solo Pro e Ultra: leva commerciale. |
@@ -1042,9 +1039,6 @@ release 75**, il 31/7. La sua sezione è più sotto.)*
 | 239 | **Animazioni oggetto e gruppo** — *da Polotno docs, approvate da Marco il 27/8* | **Stato: 🔴 NON INIZIATA.** Tipi: ✨ nuova implementazione · 🎨 UX. Entrata, uscita e loop come proprietà dell'oggetto (`obj.animation`), gruppi con animazioni proprie composte sopra i figli, anteprima play/stop a scena. Nella toolbar dell'oggetto selezionato, come le trame. Serializzata col progetto (chiave nuova + tetto). Export: frammenti nel filmato (Studio Video) e GIF/MP4 dall'editor. **Prove:** avvio/stop, persistenza riapertura, export contiene il movimento. **Collegamenti:** #140, #12, #91. |
 | 240 | **Export PSD con livelli** — *da Polotno/fork Pi3AI, richiesto dall'analisi di Marco il 27/8* | **Stato: 🔴 NON INIZIATA.** Tipi: ✨ nuova implementazione · 🔧 tecnico. Scrittura PSD a livelli veri via ag-psd (MIT, browser): ogni livello Fabric = un livello PSD, testo come layer testo dove il font lo permette, raster come immagine. L'import della 29b resta la metà lettura: questa chiude il cerchio scrivendo. Il fork Pi3AI non si copia (nessuna licenza): si studia il comportamento. **Criteri:** file .psd esportato apribile in Photoshop con livelli separati; round-trip import→export→import conserva struttura; tetto peso rispettato. **Collegamenti:** #29b, #115, #154. |
 
-| 185 | ✅ **Video importato scala proporzionale** — *fix scaleToWidth/scaleToHeight* | **COMPLETATA 27/8**. `scale = min(w/vw, h/vh)` in `use-editor.ts:1408`. Commit `3629cf5e`. |
-| 218 | ✅ **Archiviazione 32 rami doppioni** — *57 tag archivio, 63 rami cancellati* | **COMPLETATA 27/8**. Lista da 44 a 12. Commit `447b3f26`. |
-| 228 | ✅ **Miniature modelli DB SVG→PNG** — *conversione on-the-fly sharp* | **COMPLETATA 27/8**. Fix in `/api/img/template/[id]/route.ts`. Commit `dc3a8457`. |
 
 ### Non miei — aspettano qualcosa che non ho
 

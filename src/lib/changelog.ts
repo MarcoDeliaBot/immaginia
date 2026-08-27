@@ -38,9 +38,22 @@ export interface Release {
   /** `YYYY-MM-DD`: si formatta al momento, senza dipendere dalla lingua. */
   date: string;
   title: string;
-  changes: ChangeEntry  {
+  changes: ChangeEntry[];
+}
+
+
+
+export const KIND_LABELS: Record<ChangeKind, string> = {
+  nuovo: "Nuovo",
+  migliorato: "Migliorato",
+  corretto: "Corretto",
+};
+
+/** Dalla più recente. L'ordine è quello dell'elenco: non si riordina a runtime. */
+export const RELEASES: Release[] = [
+{
     date: "2026-08-27",
-    title: "Le tabelle arrivano nell'editor, il video importato torna a vedersi, e i file spazzati via restano archiviati",
+    title: "Tabelle nell'editor, video importato a posto, archivio dei rami",
     changes: [
       {
         kind: "nuovo",
@@ -56,17 +69,6 @@ export interface Release {
       },
     ],
   },
-[];
-}
-
-export const KIND_LABELS: Record<ChangeKind, string> = {
-  nuovo: "Nuovo",
-  migliorato: "Migliorato",
-  corretto: "Corretto",
-};
-
-/** Dalla più recente. L'ordine è quello dell'elenco: non si riordina a runtime. */
-export const RELEASES: Release[] = [
   {
     date: "2026-08-26",
     title: "La pagina dell'account dice il piano giusto anche a chi ha Ultra",
