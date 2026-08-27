@@ -302,7 +302,7 @@ export const cs: Record<TranslationKey, string> = {
 
   // ── Postranní panel Obrázky ──
   "images.title": "Média",
-  "images.tenuta.spazio": "Tento obrázek nelze ponechat ve vaší knihovně (kvóta) — je na listu, stáhněte si jej pro uložení",
+  "images.tenuta.spazio": "Tento obrázek nelze ponechat ve tvé knihovně (kvóta) — je na listu, stáhni si jej pro uložení",
   "images.tenuta.errore": "Obrázek se nepodařilo uložit do knihovny — je na listu; pozdější pokus obvykle funguje",
   "media.tab.photo": "Fotografie",
   "media.tab.video": "Videa",

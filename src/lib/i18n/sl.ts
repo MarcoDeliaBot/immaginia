@@ -302,7 +302,7 @@ export const sl: Record<TranslationKey, string> = {
 
   // ── Images sidebar ──
   "images.title": "Mediji",
-  "images.tenuta.spazio": "Te slike ni bilo mogoče obdržati v vaši knjižnici (kvota) — je na listu, prenesite jo za shranjevanje",
+  "images.tenuta.spazio": "Te slike ni bilo mogoče obdržati v tvoji knjižnici (kvota) — je na listu, prenesi jo za shranjevanje",
   "images.tenuta.errore": "Slike ni bilo mogoče shraniti v knjižnico — je na listu; poznejši poskus običajno deluje",
   "media.tab.photo": "Fotografije",
   "media.tab.video": "Videi",
