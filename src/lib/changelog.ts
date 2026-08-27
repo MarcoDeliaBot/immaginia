@@ -38,7 +38,25 @@ export interface Release {
   /** `YYYY-MM-DD`: si formatta al momento, senza dipendere dalla lingua. */
   date: string;
   title: string;
-  changes: ChangeEntry[];
+  changes: ChangeEntry  {
+    date: "2026-08-27",
+    title: "Le tabelle arrivano nell'editor, il video importato torna a vedersi, e i file spazzati via restano archiviati",
+    changes: [
+      {
+        kind: "nuovo",
+        text: "Nell'editor arrivano le tabelle vere: righe e colonne modificabili, celle che si uniscono, allineamenti, temi pronti e colori del Brand Kit — leggibili anche dagli screen reader.",
+      },
+      {
+        kind: "corretto",
+        text: "Il video importato sull'area di lavoro torna a vedersi: ora entra con proporzioni corrette su qualunque formato di foglio.",
+      },
+      {
+        kind: "migliorato",
+        text: "I file rimossi dal tuo spazio non spariscono: vanno in un cestino di archiviazione controllato.",
+      },
+    ],
+  },
+[];
 }
 
 export const KIND_LABELS: Record<ChangeKind, string> = {

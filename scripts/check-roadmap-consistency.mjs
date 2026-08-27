@@ -4842,19 +4842,16 @@ const CODA_CANONICA = [
   // 18/8, difetto della 159: pubblica null, in vetrina non ci va.
   { voce: 183, nome: "url localizzate per ogni pagina", stato: "URL localizzate per ogni pagina, funzione ed elemento", pubblica: null },
   { voce: 184, nome: "creator proposta economica interna", stato: "Programma Creator proposta economica INTERNA", pubblica: null },
-  { voce: 185, nome: "video importato invisibile nuovo", stato: "Il video importato non si vede", pubblica: null },
   // ── 24/8: le sei voci delle misure serali. Tutte `pubblica: null`: la 215
   // e' un difetto di sicurezza APERTO (mai su una pagina pubblica), le altre
   // sono manutenzione interna. Righe aggiunte il 25/8: erano entrate in
   // tabella e nell'ordine senza che nessuno aggiornasse questa coda, ed e'
   // esattamente il rosso che queste due direzioni esistono per dare.
-  { voce: 218, nome: "rami doppioni", stato: "Trentadue rami doppioni da archiviare", pubblica: null },
   // ── 26/8: la 228 nasce dal collaudo di Marco su /modelli in produzione
   // (decine di schede rotte). I built-in sono coperti dalla prova della 227;
   // questa sorveglia i dinamici della tabella `projects`. Misurato sul vivo
   // (25/8): 53 immagini, 28 rotte, tutte 422 — la rotta rifiuta gli SVG.
   // `pubblica: null`: e' un difetto, non una promessa.
-  { voce: 228, nome: "miniature dei modelli dal database", stato: "Su /modelli le miniature dei modelli del database si rompono", pubblica: null },
   // ── 26/8: la 230 nasce dalla schermata di Marco — la scheda «Gradiente»
   // del pannello proprieta' apre il selettore della tinta unita: il gradiente
   // si applica (dalla sidebar del riempimento) ma non si definisce, e un

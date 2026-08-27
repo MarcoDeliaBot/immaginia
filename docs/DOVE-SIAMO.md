@@ -27,7 +27,7 @@
 
 | Totale attivo | Non iniziate | Parziali | In lavorazione | Bloccate | Posso farle io | Condivise/esterne |
 |---:|---:|---:|---:|---:|---:|---:|
-| **121** | **26** | **72** | **1** | **22** | **77** | **44** |
+| **118** | **23** | **72** | **1** | **22** | **74** | **44** |
 
 ## Lista operativa completa, in ordine di priorità
 
@@ -140,23 +140,20 @@
 | **105** | 🟡 **PARZIALE** | 🤖 Io | **176** | **Riordino del pannello Elementi — *voce nuova richiesta da Marco il 18/8, con decisione già presa*** | In «Elementi» non ci devono stare «Blocchi contenuto» e «Numeri e statistiche». |
 | **106** | 🟡 **PARZIALE** | 🤖 Io | **183** | **URL localizzate per ogni pagina, funzione ed elemento — *principio detto da Marco il 19/8 dopo aver letto la roadmap pubblica: «Immaginia non è un prodotto italiano»*** | Resta (ed è il principio): ogni altra pagina, funzione ed elemento — le pagine-strumento italiane (/prezzi, /genera-immagini…) vanno portate allo stesso trattamento, una tranche per area. |
 | **107** | 🟡 **PARZIALE** | 🤖 Io | **184** | **Programma Creator — proposta economica (INTERNA) — *richiesta di Marco il 19/8: «proposte serie… ma non devi scrivere cose private al pubblico»*** | Stato: 🔴 PROPOSTA, aspetta le decisioni di Marco. Tipi: 🔧 decisione di prodotto + economia. La pagina pubblica ora racconta filosofia, che cosa ci sarà e quando; il denaro sta qui. A · Fondo Creator trimestrale: si… |
-| **108** | 🔴 **NON INIZIATA** | 🤖 Io | **185** | **Il video importato non si vede — *segnalato da Marco il 19/8: «sembra che faccia l'importazione del video, ma poi non si vede»*** | Stato: 🔴 REGISTRATA, in attesa del file. Non è la 177 (quella è online dal 18/8). La prova ha un filmato solo. Le piste già misurate: (a) scaleToWidth annullato da scaleToHeight — un 16:9 su foglio quadrato esce largo… |
-| **109** | 🟡 **PARZIALE** | 🤖 Io | **186** | **Tradurre tutto in tutte le lingue — *ordinato da Marco il 19/8: «la roadmap pubblica deve essere tradotta in tutte le lingue, parti dall'inglese»*** | Il gate di coerenza guadagna 4 controlli: le tre liste devono avere lo stesso numero di voci in ogni lingua — il tipo TypeScript garantisce le chiavi, non le lunghezze — e il ripiego deve puntare a en. |
-| **110** | 🔴 **NON INIZIATA** | 🤖 Io | **188** | **La libreria delle forme: da 8 a molte — *ordinata da Marco il 19/8: «da lidojs.com che trovi su github ruba tutti i temi dei frame»*** | La prima: ogni forma nuova sarà un fabric.Path e passerà per la stessa strada, quindi la prova sul rimpicciolimento va estesa alle forme nuove, non ripetuta a mano. |
-| **111** | 🔴 **NON INIZIATA** | 🤖 Io | **191** | **Le miniature dei template: 28 su 35 sono rotte in produzione — *trovata misurando il 20/8, decisa da Marco lo stesso giorno*** | Criteri di accettazione: tutte e 35 le miniature rispondono 200 sul vivo; il controllo in lettura resta stretto (niente SVG); le due copie della regola diventano una sola, o un controllo dichiara che dicono la stessa… |
-| **112** | 🔴 **NON INIZIATA** | 🤖 Io | **192** | **I 17 template predefiniti vivono nel codice e non si possono modificare — *chiesta da Marco il 20/8*** | Criteri di accettazione: i 17 compaiono in Gestione template e si modificano come gli altri; ⚠️ le pagine pubbliche che già esistono non si sdoppiano — gli indirizzi /modelli/<categoria>/<slug> devono restare quelli, o… |
-| **113** | 🔴 **NON INIZIATA** | 🤖 Io | **195** | **node muore dentro la raccolta rifiuti di V8 su questo computer — *misurata il 20/8 leggendo i due core dump*** | L'HARDWARE NON È ESCLUSO, e va detto: questo è un i5-1135G7 con memoria senza ECC, quindi un errore di memoria silenzioso non lascerebbe traccia. |
-| **114** | ⛔ **BLOCCATA** | 🤝 Io + Marco | **199** | **La carta delle pagine pubbliche resta chiara anche di notte — *misurata il 22/8 dalla sonda del contrasto, appena le e' stato dato un occhio notturno*** | Misurato in un browser vero: in tema notte il token --background diventa 250 42% 11%, ma getComputedStyle(document.body).backgroundColor resta rgb(250, 248, 245). |
-| **115** | ⛔ **BLOCCATA** | 🤝 Io + Marco | **200** | **Il pulsante «Continua» si cancella sotto il mouse — *misurata il 22/8 sul cruscotto, compositando l'alfa a mano*** | Criteri di accettazione: sull'hover la scritta resta sopra 4,5 in tutti e due i temi, misurata compositando l'alfa a mano e non con getComputedStyle; e l'hover scurisce invece di schiarire, come vuole la regola della… |
-| **116** | ⛔ **BLOCCATA** | 🤝 Io + Marco | **201** | **L'intestazione del pannello d'aiuto non segue il tema — *misurata il 22/8, trovata per strada mentre si riparava il suo hover*** | E' anche il motivo per cui la riparazione dell'hover del 22/8 e' arrivata solo a 5,71 di notte: il difetto e' a monte dell'hover, e va detto invece di sembrare un lavoro fatto a meta'. |
-| **117** | 🔴 **NON INIZIATA** | 🤖 Io | **218** | **Trentadue rami doppioni da archiviare — *censimento dei 44 rami, 24/8*** | COMPLETATA il 27/8. 57 tag archivio creati (archivio/censimento-27-8/*), 63 rami locali cancellati, 15 rami worktree rimasti. La lista passa da 44 a 12. |
-| **118** | 🔴 **NON INIZIATA** | 🤖 Io | **228** | **Su /modelli le miniature dei modelli del database si rompono — *visto da Marco il 26/8 in produzione: decine di schede col rettangolo rotto del browser al posto della grafica*** | Delle due strade la scelta e' la (2): rigenerare in raster — mai SVG servito dal nostro dominio, la lettura resta stretta. |
-| **119** | 🔴 **NON INIZIATA** | 🤖 Io | **238** | **Una libreria di musiche libere nello Studio Video — *da Polotno, chiesta da Marco il 26/8*** | Stato: 🔴 NON INIZIATA. Tipi: ✨ nuova implementazione. La strada senza chiave: Openverse Audio (api.openverse.org, CC — ricerca senza chiave, filtri CC0/BY, anteprima dalle CDN delle fonti). Tab «Musica» nel pannello… |
-| **120** | 🔴 **NON INIZIATA** | 🤖 Io | **239** | **Animazioni oggetto e gruppo — *da Polotno docs, approvate da Marco il 27/8*** | Stato: 🔴 NON INIZIATA. Tipi: ✨ nuova implementazione · 🎨 UX. Entrata, uscita e loop come proprietà dell'oggetto (obj.animation), gruppi con animazioni proprie composte sopra i figli, anteprima play/stop a scena. Nella… |
-| **121** | 🔴 **NON INIZIATA** | 🤖 Io | **240** | **Export PSD con livelli — *da Polotno/fork Pi3AI, richiesto dall'analisi di Marco il 27/8*** | L'import della 29b resta la metà lettura: questa chiude il cerchio scrivendo. |
+| **108** | 🟡 **PARZIALE** | 🤖 Io | **186** | **Tradurre tutto in tutte le lingue — *ordinato da Marco il 19/8: «la roadmap pubblica deve essere tradotta in tutte le lingue, parti dall'inglese»*** | Il gate di coerenza guadagna 4 controlli: le tre liste devono avere lo stesso numero di voci in ogni lingua — il tipo TypeScript garantisce le chiavi, non le lunghezze — e il ripiego deve puntare a en. |
+| **109** | 🔴 **NON INIZIATA** | 🤖 Io | **188** | **La libreria delle forme: da 8 a molte — *ordinata da Marco il 19/8: «da lidojs.com che trovi su github ruba tutti i temi dei frame»*** | La prima: ogni forma nuova sarà un fabric.Path e passerà per la stessa strada, quindi la prova sul rimpicciolimento va estesa alle forme nuove, non ripetuta a mano. |
+| **110** | 🔴 **NON INIZIATA** | 🤖 Io | **191** | **Le miniature dei template: 28 su 35 sono rotte in produzione — *trovata misurando il 20/8, decisa da Marco lo stesso giorno*** | Criteri di accettazione: tutte e 35 le miniature rispondono 200 sul vivo; il controllo in lettura resta stretto (niente SVG); le due copie della regola diventano una sola, o un controllo dichiara che dicono la stessa… |
+| **111** | 🔴 **NON INIZIATA** | 🤖 Io | **192** | **I 17 template predefiniti vivono nel codice e non si possono modificare — *chiesta da Marco il 20/8*** | Criteri di accettazione: i 17 compaiono in Gestione template e si modificano come gli altri; ⚠️ le pagine pubbliche che già esistono non si sdoppiano — gli indirizzi /modelli/<categoria>/<slug> devono restare quelli, o… |
+| **112** | 🔴 **NON INIZIATA** | 🤖 Io | **195** | **node muore dentro la raccolta rifiuti di V8 su questo computer — *misurata il 20/8 leggendo i due core dump*** | L'HARDWARE NON È ESCLUSO, e va detto: questo è un i5-1135G7 con memoria senza ECC, quindi un errore di memoria silenzioso non lascerebbe traccia. |
+| **113** | ⛔ **BLOCCATA** | 🤝 Io + Marco | **199** | **La carta delle pagine pubbliche resta chiara anche di notte — *misurata il 22/8 dalla sonda del contrasto, appena le e' stato dato un occhio notturno*** | Misurato in un browser vero: in tema notte il token --background diventa 250 42% 11%, ma getComputedStyle(document.body).backgroundColor resta rgb(250, 248, 245). |
+| **114** | ⛔ **BLOCCATA** | 🤝 Io + Marco | **200** | **Il pulsante «Continua» si cancella sotto il mouse — *misurata il 22/8 sul cruscotto, compositando l'alfa a mano*** | Criteri di accettazione: sull'hover la scritta resta sopra 4,5 in tutti e due i temi, misurata compositando l'alfa a mano e non con getComputedStyle; e l'hover scurisce invece di schiarire, come vuole la regola della… |
+| **115** | ⛔ **BLOCCATA** | 🤝 Io + Marco | **201** | **L'intestazione del pannello d'aiuto non segue il tema — *misurata il 22/8, trovata per strada mentre si riparava il suo hover*** | E' anche il motivo per cui la riparazione dell'hover del 22/8 e' arrivata solo a 5,71 di notte: il difetto e' a monte dell'hover, e va detto invece di sembrare un lavoro fatto a meta'. |
+| **116** | 🔴 **NON INIZIATA** | 🤖 Io | **238** | **Una libreria di musiche libere nello Studio Video — *da Polotno, chiesta da Marco il 26/8*** | Stato: 🔴 NON INIZIATA. Tipi: ✨ nuova implementazione. La strada senza chiave: Openverse Audio (api.openverse.org, CC — ricerca senza chiave, filtri CC0/BY, anteprima dalle CDN delle fonti). Tab «Musica» nel pannello… |
+| **117** | 🔴 **NON INIZIATA** | 🤖 Io | **239** | **Animazioni oggetto e gruppo — *da Polotno docs, approvate da Marco il 27/8*** | Stato: 🔴 NON INIZIATA. Tipi: ✨ nuova implementazione · 🎨 UX. Entrata, uscita e loop come proprietà dell'oggetto (obj.animation), gruppi con animazioni proprie composte sopra i figli, anteprima play/stop a scena. Nella… |
+| **118** | 🔴 **NON INIZIATA** | 🤖 Io | **240** | **Export PSD con livelli — *da Polotno/fork Pi3AI, richiesto dall'analisi di Marco il 27/8*** | L'import della 29b resta la metà lettura: questa chiude il cerchio scrivendo. |
 
 <details>
-<summary><strong>Apri i dettagli completi delle 121 attività</strong></summary>
+<summary><strong>Apri i dettagli completi delle 118 attività</strong></summary>
 
 ### 1 · 132 · Modalità giorno/notte unica in tutto il sito — *chiesta da Marco il 13/8 dopo il collaudo di /roadmap*
 
@@ -1264,17 +1261,7 @@
 
 ---
 
-### 108 · 185 · Il video importato non si vede — *segnalato da Marco il 19/8: «sembra che faccia l'importazione del video, ma poi non si vede»*
-
-**🔴 NON INIZIATA** · **🤖 Io**
-
-**Prossimo passo:** Stato: 🔴 REGISTRATA, in attesa del file. Non è la 177 (quella è online dal 18/8). La prova ha un filmato solo. Le piste già misurate: (a) scaleToWidth annullato da scaleToHeight — un 16:9 su foglio quadrato esce largo…
-
-**Confine completo:** Stato: 🔴 REGISTRATA, in attesa del file. Non è la 177 (quella è online dal 18/8). La prova ha un filmato solo. Le piste già misurate: (a) scaleToWidth annullato da scaleToHeight — un 16:9 su foglio quadrato esce largo quasi il doppio, tagliato ai lati; (b) crossOrigin fragile se i file escono da un dominio diverso; (c) /api/files può 503 prima di leggere. ⛔ Regola 8: si indaga, non si corregge di slancio.
-
----
-
-### 109 · 186 · Tradurre tutto in tutte le lingue — *ordinato da Marco il 19/8: «la roadmap pubblica deve essere tradotta in tutte le lingue, parti dall'inglese»*
+### 108 · 186 · Tradurre tutto in tutte le lingue — *ordinato da Marco il 19/8: «la roadmap pubblica deve essere tradotta in tutte le lingue, parti dall'inglese»*
 
 **🟡 PARZIALE** · **🤖 Io**
 
@@ -1284,7 +1271,7 @@
 
 ---
 
-### 110 · 188 · La libreria delle forme: da 8 a molte — *ordinata da Marco il 19/8: «da lidojs.com che trovi su github ruba tutti i temi dei frame»*
+### 109 · 188 · La libreria delle forme: da 8 a molte — *ordinata da Marco il 19/8: «da lidojs.com che trovi su github ruba tutti i temi dei frame»*
 
 **🔴 NON INIZIATA** · **🤖 Io**
 
@@ -1294,7 +1281,7 @@
 
 ---
 
-### 111 · 191 · Le miniature dei template: 28 su 35 sono rotte in produzione — *trovata misurando il 20/8, decisa da Marco lo stesso giorno*
+### 110 · 191 · Le miniature dei template: 28 su 35 sono rotte in produzione — *trovata misurando il 20/8, decisa da Marco lo stesso giorno*
 
 **🔴 NON INIZIATA** · **🤖 Io**
 
@@ -1304,7 +1291,7 @@
 
 ---
 
-### 112 · 192 · I 17 template predefiniti vivono nel codice e non si possono modificare — *chiesta da Marco il 20/8*
+### 111 · 192 · I 17 template predefiniti vivono nel codice e non si possono modificare — *chiesta da Marco il 20/8*
 
 **🔴 NON INIZIATA** · **🤖 Io**
 
@@ -1314,7 +1301,7 @@
 
 ---
 
-### 113 · 195 · node muore dentro la raccolta rifiuti di V8 su questo computer — *misurata il 20/8 leggendo i due core dump*
+### 112 · 195 · node muore dentro la raccolta rifiuti di V8 su questo computer — *misurata il 20/8 leggendo i due core dump*
 
 **🔴 NON INIZIATA** · **🤖 Io**
 
@@ -1324,7 +1311,7 @@
 
 ---
 
-### 114 · 199 · La carta delle pagine pubbliche resta chiara anche di notte — *misurata il 22/8 dalla sonda del contrasto, appena le e' stato dato un occhio notturno*
+### 113 · 199 · La carta delle pagine pubbliche resta chiara anche di notte — *misurata il 22/8 dalla sonda del contrasto, appena le e' stato dato un occhio notturno*
 
 **⛔ BLOCCATA** · **🤝 Io + Marco**
 
@@ -1334,7 +1321,7 @@
 
 ---
 
-### 115 · 200 · Il pulsante «Continua» si cancella sotto il mouse — *misurata il 22/8 sul cruscotto, compositando l'alfa a mano*
+### 114 · 200 · Il pulsante «Continua» si cancella sotto il mouse — *misurata il 22/8 sul cruscotto, compositando l'alfa a mano*
 
 **⛔ BLOCCATA** · **🤝 Io + Marco**
 
@@ -1344,7 +1331,7 @@
 
 ---
 
-### 116 · 201 · L'intestazione del pannello d'aiuto non segue il tema — *misurata il 22/8, trovata per strada mentre si riparava il suo hover*
+### 115 · 201 · L'intestazione del pannello d'aiuto non segue il tema — *misurata il 22/8, trovata per strada mentre si riparava il suo hover*
 
 **⛔ BLOCCATA** · **🤝 Io + Marco**
 
@@ -1354,27 +1341,7 @@
 
 ---
 
-### 117 · 218 · Trentadue rami doppioni da archiviare — *censimento dei 44 rami, 24/8*
-
-**🔴 NON INIZIATA** · **🤖 Io**
-
-**Prossimo passo:** COMPLETATA il 27/8. 57 tag archivio creati (archivio/censimento-27-8/*), 63 rami locali cancellati, 15 rami worktree rimasti. La lista passa da 44 a 12.
-
-**Confine completo:** ✅ COMPLETATA il 27/8. 57 tag archivio creati (archivio/censimento-27-8/*), 63 rami locali cancellati, 15 rami worktree rimasti. La lista passa da 44 a 12.
-
----
-
-### 118 · 228 · Su /modelli le miniature dei modelli del database si rompono — *visto da Marco il 26/8 in produzione: decine di schede col rettangolo rotto del browser al posto della grafica*
-
-**🔴 NON INIZIATA** · **🤖 Io**
-
-**Prossimo passo:** Delle due strade la scelta e' la (2): rigenerare in raster — mai SVG servito dal nostro dominio, la lettura resta stretta.
-
-**Confine completo:** 🔴 NON INIZIATA. Tipi: 🐛 correzione bug. I 20 built-in sono a posto e SORVEGLIATI: tests/modelli-ristorazione.test.ts (voce 227) controlla per tutto il catalogo che ogni file citato esista sotto public/. Restano i modelli DINAMICI: getAllTemplates() in src/features/templates/catalog.ts prende dalla tabella projects le righe con isTemplate = true e thumbnailUrl non nullo, e punta la miniatura su /api/img/template/<id>. MISURATO sul vivo, non piu' ipotesi — www.immaginia.com/modelli caricata davvero (25/8, 00:55), contando le document.images con naturalWidth === 0: 53 immagini in pagina, 28 rotte — piu' della meta' — e tutte e 28 rispondono 422 invalid-thumbnail, tutte da /api/img/template/<id>. Quindi NON e' il redirect verso un host morto ne' il valore vuoto o troncato: e' la rotta. src/app/api/img/template/[id]/route.ts accetta come data-URI solo ^data:(image/(?:png | jpeg | webp | gif));base64,([A-Za-z0-9+/=]+)$, e quelle miniature non stanno in quella forma — molto probabilmente sono data:image/svg+xml,%3Csvg... (SVG, e per giunta URL-encoded, non base64: esattamente la forma usata da src/data/templates-seed.json). E' la pagina su cui atterrano i visitatori da Google, e per loro piu' della meta' del catalogo e' un rettangolo rotto. Da capire quando la voce verra' presa: chi ha scritto quei projects.thumbnailUrl, e quale cura e' quella giusta — DUE STRADE, entrambe APERTE, la scelta e' di Marco: (1) insegnare alla rotta a servire anche SVG, con sanificazione o conversione, perche' servire SVG arbitrario dal database e' una superficie di attacco; (2) rigenerare quelle miniature in un formato raster. Criterio di chiusura: nessuna scheda rotta su /modelli, con una prova che lo verifichi — contare in pagina le document.images con naturalWidth === 0 e' il modo diretto. Collegamenti: #191 (la misura del 20/8: 28 su 35 in 422, i 23 del seed sono SVG — stessa famiglia, qui si rimisura e si chiude sul vivo), #192 (i 17 predefiniti), voce 227 (i built-in, gia' coperti). | AVANZATA il 26/8 (Fable): rimisurata sul vivo PRIMA della cura, e la misura ora e' uno script ripetibile: scripts/sonda-modelli.mjs conta le document.images con naturalWidth === 0 e chiede alle rotte lo stato HTTP — 28 su 56, tutte 422, stessi numeri del 20/8 e del 25/8. La domanda «chi ha scritto quei thumbnailUrl» ha risposta misurata: 23 righe portano nomi e dimensioni del seed (22 + un doppione di «Post · Nuovo arrivo») e 5 sono nate solo nel database. Delle due strade la scelta e' la (2): rigenerare in raster — mai SVG servito dal nostro dominio, la lettura resta stretta. La cura, il banco su cui e' stata provata (28→0 in locale) e i gesti che restano a Marco stanno nella voce 191; la chiusura di QUESTA voce e' la stessa sonda a zero sul vivo, dopo quei gesti.
-
----
-
-### 119 · 238 · Una libreria di musiche libere nello Studio Video — *da Polotno, chiesta da Marco il 26/8*
+### 116 · 238 · Una libreria di musiche libere nello Studio Video — *da Polotno, chiesta da Marco il 26/8*
 
 **🔴 NON INIZIATA** · **🤖 Io**
 
@@ -1384,7 +1351,7 @@
 
 ---
 
-### 120 · 239 · Animazioni oggetto e gruppo — *da Polotno docs, approvate da Marco il 27/8*
+### 117 · 239 · Animazioni oggetto e gruppo — *da Polotno docs, approvate da Marco il 27/8*
 
 **🔴 NON INIZIATA** · **🤖 Io**
 
@@ -1394,7 +1361,7 @@
 
 ---
 
-### 121 · 240 · Export PSD con livelli — *da Polotno/fork Pi3AI, richiesto dall'analisi di Marco il 27/8*
+### 118 · 240 · Export PSD con livelli — *da Polotno/fork Pi3AI, richiesto dall'analisi di Marco il 27/8*
 
 **🔴 NON INIZIATA** · **🤖 Io**
 
@@ -1485,6 +1452,7 @@ posizione a ciò che resta da fare.
 | ✅ **COMPLETATA** | **143** | **Rilevamento affidabile del browser per l'automazione** | CHIUSA il 23/8, e la riga diceva il falso da una settimana. Dichiarava «codice in un commit locale, non su main e non pubblicato»: il commit è facc038a, è del 16/8, ed è in main da allora — verificato con git merge-base --is-ancestor facc038a main. La prova:… |
 | ✅ **COMPLETATA** | **147** | **«2 mesi gratis» solo sul pagamento annuale** | CHIUSA il 23/8, con la verifica sul sito VIVO che era l'unico residuo. Il codice è 732a8c66; il contrassegno vive in src/app/(marketing)/prezzi/badge-sconto-annuale.tsx, esiste solo se annuale è vero — sul mensile la funzione torna null, quindi non resta né… |
 | ✅ **COMPLETATA** | **168** | **la cornice inserita non si rimpicciolisce** | CHIUSA il 20/8. La pista era sbagliata: la normalizzazione non funzionava in un verso solo, non funzionava in nessuno dei due. Per un fabric.Path larghezza e altezza sono solo il riquadro delle maniglie: al rilascio la sagoma tornava alla misura naturale del… |
+| ✅ **COMPLETATA** | **185** | **Il video importato scala proporzionale** | *Chiusa il 27/8 dalla gemella, fusa in main.* |
 | ✅ **COMPLETATA** | **196** | **nelle Trame l'anteprima «Aa» non si vede** | CHIUSA il 22/8, in tre commit: 26160621 le quattro trame, 1b1c2d7e il testo nero, a475f884 il cancello che impedisce il ritorno. I quattro riquadri dipingono di nuovo (righe 247, puntini 133, quadretti 250, grana 177 pixel su 7.200, di giorno) e npm run… |
 | ✅ **COMPLETATA** | **197** | **la generazione fallisce sempre: il muro dei 60 secondi** | CHIUSA il 23/8, in due commit fusi con a6bcc931: 20c3706f — si molla a 50 s cronometrati invece di morire a 60 — e 787d4417, che spezza il lavoro in due tempi. La prova: src/app/api/[[...route]]/ai.ts:556 monta POST /generate-image/avvia, che accoda e torna… |
 | ✅ **COMPLETATA** | **198** | **la gerarchia del testo appiattita su cinque pagine** | CHIUSA il 26/8 (ZCode). Due ruoli nuovi della famiglia su-scuro — --su-scuro-testo (slate-300) e --su-scuro-servizio (slate-400) — al posto del grigio del palcoscenico prestato a secondario e terziario insieme. 41 punti di chiamata ricondotti uso per uso su… |
@@ -1494,6 +1462,7 @@ posizione a ciò che resta da fare.
 | ✅ **COMPLETATA** | **215** | **la chiave MCP si crea ancora senza essere amministratore** | CHIUSA il 26/8 (ZCode). POST e DELETE /api/mcp/tokens chiedono admin o superuser, fail-closed; la GET resta aperta perché elenca le proprie chiavi e il ponte comandi dell'editor la usa anche per le chiavi OAuth. Prove aggiornate: utente 403 e zero righe,… |
 | ✅ **COMPLETATA** | **216** | **i tre buchi che reconcile-15-131 copriva e main no** | CHIUSA il 27/8 (ZCode). (a) il salvataggio con esito usa pianoDiAffidabile: il registro dei piani giù torna { stato: "errore" } — visibile in Admin, loggato, riprovabile — invece del «non previsto» muto che saltava la conservazione a un pagante; (b) l'avviso… |
 | ✅ **COMPLETATA** | **217** | **un lavoro automatico gira a vuoto ogni 5 minuti da tre giorni** | CHIUSA il 26/8 (ZCode). Il lavoro non girava a vuoto: leggeva un pannello raggiungibile male. L'indirizzo di controllo è il sito stesso, e gli errori (401, 402, 400, timeout, 500) sono la finestra dell'incidente hosting del 21–25/8. Verificato il 26/8:… |
+| ✅ **COMPLETATA** | **218** | **Trentadue rami doppioni archiviati** | *Chiusa il 27/8 dalla gemella, fusa in main.* |
 | ✅ **COMPLETATA** | **219** | **due pull request in bozza dimenticate su GitHub** | CHIUSA il 26/8 (ZCode). Le due bozze dimenticate (#18 del 9/8, #7 del 31/7) chiuse con commento di riordino; riapribili in qualsiasi momento. Su GitHub restano main e staging soltanto. |
 | ✅ **COMPLETATA** | **220** | **una voce puo' entrare in ROADMAP.md e non comparire nella lista** | CHIUSA il 26/8 (ZCode). genera-lista ora rompe nei DUE VERSI: una voce di dettaglio senza posto nell'ordine, e una voce dell'ordine senza riga di dettaglio. Prova del rosso: nascosta la 221 dalla tavola, la generazione si ferma col suo nome. |
 | ✅ **COMPLETATA** | **221** | **i link condivisi sono lunghi 64 caratteri** | CHIUSA il 26/8 (ZCode). Link corti /s/<codice>: alfabeto senza ambigui, idempotenti per destinazione, clic contati dal primo giorno (prima della risposta), lettura in cache col tag invalidato alla creazione, solo percorsi nostri. Copia link, WhatsApp e QR li… |
@@ -1503,6 +1472,7 @@ posizione a ciò che resta da fare.
 | ✅ **COMPLETATA** | **225** | **dal pannello Livelli non si potevano scegliere piu' elementi, e provandoci la selezione spariva** | CHIUSA il 26/8 (a91fcf3b). Riprodotta sul pannello vecchio: 10 verifiche rosse su 10. Erano due mancanze insieme: il clic faceva sempre setActiveObject (nessun Ctrl/Cmd, nessun Maiusc), e l'evidenziazione confrontava con getActiveObject() — per una selezione… |
 | ✅ **COMPLETATA** | **226** | **non si possono nascondere i pannelli dell'editor: barra pagine, note e cronologia, scorciatoie da tastiera** | CHIUSA il 26/8 (ZCode). UN posto solo: Impostazioni → «Pannelli nascosti» (che non si nasconde mai: è la via di rientro), tre interruttori — barra pagine, dock Note/Cronologia, barra inferiore — più i tasti rapidi Alt+P/Alt+N/Alt+B. La scelta è ricordata… |
 | ✅ **COMPLETATA** | **227** | **i modelli nuovi finivano in un file che non legge nessuno** | CHIUSA il 26/8 (a29de7e1, e 30196b63 per gli hero). Il 25/8 i tre modelli per la ristorazione erano stati scritti in src/data/templates-seed.json, che NESSUNO legge: l'unica citazione nel repo e' un commento della pagina immaginia-vs-canva. Marco ha aperto… |
+| ✅ **COMPLETATA** | **228** | **Miniature modelli DB SVG→PNG** | *Chiusa il 27/8 dalla gemella, fusa in main.* |
 | ✅ **COMPLETATA** | **229** | **un'immagine cancellata e salvata ricompariva da sola alla riapertura** | CHIUSA il 26/8 (17dba3eb). Il racconto di Marco (26/8 mattina, progetto 0f26ce72 in produzione) riprodotto per intero in e2e PRIMA della cura, e la prova era rossa: si cancella l'immagine, si salva (il PATCH del json riesce), ma la POST della coda delle… |
 | ✅ **COMPLETATA** | **230** | **il gradiente si applica ma non si definisce** | CHIUSA il 27/8 (ZCode). Dalla scheda «Gradiente» ora si scelgono gli stop (colore + posizione, 2-6), la direzione 0-360 e il tipo lineare/radiale, con anteprima viva e applicazione sul vivo; il risultato sopravvive a serializzazione e ricarica (stop, posizioni… |
 | ✅ **COMPLETATA** | **233** | **i cinque modelli nati nel database entrano nel catalogo** | CHIUSA il 26/8 (faa15857 il catalogo, e2ab9bb2 la semina). L'export psql di Marco è arrivato nel pomeriggio: tutti e cinque hanno la tela vera (6–11 oggetti, primo oggetto clip, font di sistema, nessuna immagine esterna) e sono entrati in BUILTIN_TEMPLATES con… |
@@ -1531,7 +1501,7 @@ posizione a ciò che resta da fare.
 | ✅ **COMPLETATA** | **X96** | **n8n self-hosted disponibile** | Istanza nostra attiva su n8n.primisugoogle.com; l'hosting non è più un blocco per le automazioni. |
 
 <details>
-<summary><strong>Apri lo storico completo delle 134 consegne e release</strong></summary>
+<summary><strong>Apri lo storico completo delle 137 consegne e release</strong></summary>
 
 Lo storico non è una seconda coda: documenta le consegne precedenti, dalla più
 recente alla più antica. Il dettaglio e le prove restano in `ROADMAP.md`.
@@ -1670,6 +1640,9 @@ recente alla più antica. Il dettaglio e le prove restano in `ROADMAP.md`.
 - ✅ RELEASE 2026.07.24-5 — progetti amministrabili per proprietario
 - ✅ RELEASE 2026.07.24-2 — punti autonomi 1–10 completati
 - ✅ FATTO (in produzione) — sintesi
+- ✅ 27 AGOSTO — voce 218 completata: archiviazione 32 rami doppioni
+- ✅ 27 AGOSTO — voce 228 completata: miniature modelli database SVG→PNG
+- ✅ 27 AGOSTO — voce 185 completata: video importato scala proporzionale
 
 </details>
 
