@@ -1625,7 +1625,17 @@ export const Editor = ({ initialData, demo, initialTool }: EditorProps) => {
     <div data-tocco-comodo className="flex h-[100dvh] min-w-0 flex-col overflow-hidden">
       <Navbar
 
-          onSaveNow={() => editorRef.current?.save?.(true) ?? editor?.save?.(true)}
+          onSaveNow={() => {
+            // VOCE 146: «Salva ora» passa dalla STESSA coda dell'autosalvataggio
+            // (una PATCH per volta, mai in parallelo), ma non aspetta i 500 ms
+            // del debounce: il clic dice «adesso». `save(true)` fotografa il
+            // canvas adesso e lo mette in coda, `flush` lo spedisce subito;
+            // se non c'e' niente in coda, `flush` non fa niente — nessuna
+            // richiesta inventata. ⚠️ Niente `??`: `save` torna void, quindi
+            // il vecchio `a ?? b` invocava ENTRAMBE le vie.
+            (editorRef.current ?? editor)?.save?.(true);
+            debouncedSave.flush();
+          }}
         presenti={presenti}
         id={initialData.id}
         editor={editor}

@@ -95,7 +95,10 @@ const PARZIALI = new Set([
   // La 147 aspettava la sola verifica sul vivo, fatta il 23/8 con controllo
   // positivo e negativo. Nessuna delle due e' stata riaperta: nessuno aveva
   // aggiornato la riga, ed e' il difetto che il censimento del 23/8 misura.
-  "142", "146",
+  // 27/8: la 146 esce perche' e' CHIUSA — salvataggio affidabile completato
+  // (menu File, ora confermata dal server, copia offline, cinque controprove
+  // in `e2e/smoke-salvataggio-146.mjs`).
+  "142",
   // 16/8: le tre richieste video/audio di Marco NON sono a zero, ed e' la cosa
   // che la misura ha corretto. «Estrai audio» esiste gia' (158), un video si
   // inserisce gia' nello Studio Video (159) e un audio entra gia' come musica

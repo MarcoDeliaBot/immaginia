@@ -240,6 +240,10 @@
     "185": {
       "en": "Imported videos enter the canvas with correct proportions on any page size",
       "it": "I video importati entrano sulla tela con proporzioni corrette su qualunque formato di pagina"
+    },
+    "146": {
+      "en": "Saving is honest and reachable: Save now fires immediately, the save time shown is the one confirmed by the server, and when the server is down you get Retry plus a full offline copy of your project",
+      "it": "Il salvataggio dice la verità ed è raggiungibile: «Salva ora» spedisce subito, l'ora mostrata è quella confermata dal server, e se il server non risponde trovi «Riprova» e la copia completa del progetto da scaricare"
     }
   },
   "inCorso": [
@@ -318,13 +322,6 @@
       ],
       "en": "Smarter import and reflow: PSD text that stays text, slides that come back editable, layouts that adapt when the format changes",
       "it": "Import e riflusso più intelligenti: i testi dei PSD restano testo, le diapositive tornano modificabili, il layout si riadatta quando cambia il formato"
-    },
-    {
-      "voci": [
-        "146"
-      ],
-      "en": "Reliable saving, with a visible manual “Save now” and honest error states",
-      "it": "Salvataggio affidabile, con un «Salva ora» manuale visibile e stati d'errore onesti"
     },
     {
       "voci": [
