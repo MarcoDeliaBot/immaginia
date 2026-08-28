@@ -32,8 +32,65 @@ export const generaCodiceCorto = (
   return fuori;
 };
 
+/** Il codice personalizzato (voce 247) copre 3–40 caratteri: la rotta di
+    redirect valida con lo stesso range (esteso dal 4–12 dei casuali). */
+/** Il codice personalizzato ammette anche il TRATTINO (tuo-link): 3–40
+    caratteri, senza trattini alle estremità. L'alfabeto dei codici casuali
+    non contiene il trattino, quindi la classe è dedicata. */
+/** Il codice personalizzato: 3–40 caratteri di lettere, cifre e trattini
+    (niente trattini alle estremità). Lo slug lo SCRIVE l'utente, quindi
+    l'ambiguità visiva dei codici casuali non si applica. */
+export const CODICE_PERSONALIZZATO =
+  /^[A-Za-z0-9](?:[A-Za-z0-9-]{1,38}[A-Za-z0-9])?$/;
+
+/** Parole riservate: pagine nostre e percorsi tecnici. Un codice uguale a una
+    di queste creerebbe un link corto che gareggia con il sito stesso. */
+export const PAROLE_RISERVATE = new Set([
+  "login", "signin", "signup", "sign-up", "sign-in", "register", "admin",
+  "api", "dashboard", "account", "editor", "demo", "prezzi", "prezzo",
+  "roadmap", "gallery", "video", "musica", "music", "integrations",
+  "integrazioni", "acquista", "checkout", "paga", "pagamento", "export",
+  "esporta", "stampa", "print", "nuovo", "impostazioni", "settings",
+  "rm-sfondo", "rimuovi-sfondo", "converti-video-audio", "market",
+  "mercato", "help", "aiuto", "support", "supporto", "termini", "privacy",
+  "legal", "beta", "creator", "creators", "community", "u", "d", "review",
+  "s", "sfondo", "animati", "collage", "planner",
+]);
+
+/** Parole volgari it/en: il filtro e' volutamente corto — cattura i casi
+    evidenti, non fa da censore. Chi trova un buco lo segnala e si aggiunge. */
+export const PAROLE_VOLGARI = [
+  "cazzo", "cazza", "minchia", "merda", "stronzo", "stronza", "puttana", "troia",
+  "culo", "frocio", "negro", "fuck", "shit", "bitch", "nigger", "cunt",
+];
+
+export type EsitoCodicePersonale =
+  | { ok: true; codice: string }
+  | { ok: false; motivo: "forma" | "riservata" | "volgare" };
+
+/**
+ * Valida il codice personalizzato scelto dall'utente Pro (voce 247).
+ *
+ * Regole: solo l'alfabeto senza ambigui (un codice si detta al telefono),
+ * da 3 a 40 caratteri, niente parole riservate, niente volgarità evidenti.
+ * Puro: nessun database, nessuna rete — la prova è diretta.
+ */
+export const validaCodicePersonalizzato = (
+  grezzo: string,
+): EsitoCodicePersonale => {
+  const codice = grezzo.trim();
+  if (codice.length < 3 || codice.length > 40) return { ok: false, motivo: "forma" };
+  if (!CODICE_PERSONALIZZATO.test(codice)) return { ok: false, motivo: "forma" };
+  const minuscolo = codice.toLowerCase();
+  if (PAROLE_RISERVATE.has(minuscolo)) return { ok: false, motivo: "riservata" };
+  if (PAROLE_VOLGARI.some((v) => minuscolo.includes(v))) {
+    return { ok: false, motivo: "volgare" };
+  }
+  return { ok: true, codice };
+};
+
 /** Il codice che arriva dalla rotta: forma giusta prima di toccare il db. */
-export const CODICE_CORTO = new RegExp(`^[${ALFABETO_CORTO}]{4,12}$`);
+export const CODICE_CORTO = /^[A-Za-z0-9-]{3,40}$/;
 
 import { revalidateTag } from "next/cache";
 

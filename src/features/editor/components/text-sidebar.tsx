@@ -1,5 +1,6 @@
 "use client";
 
+import { useState } from "react";
 import {
   ActiveTool,
   Editor,
@@ -27,6 +28,14 @@ export const TextSidebar = ({
   onChangeActiveTool,
 }: TextSidebarProps) => {
   const { t } = useI18n();
+
+  // VOCE 244: il catalogo degli stili è a centinaia — ricerca e paginazione
+  // sono ciò che lo rende navigabile. Pagina da 24: abbastanza da riempire lo
+  // sguardo, abbastanza poco da non affogare la ricerca.
+  const [ricercaCoppie, setRicercaCoppie] = useState("");
+  const [coppieVisibili, setCoppieVisibili] = useState(24);
+  const [ricercaPreset, setRicercaPreset] = useState("");
+  const [presetVisibili, setPresetVisibili] = useState(24);
 
   const onClose = () => {
     onChangeActiveTool("select");
@@ -126,11 +135,32 @@ export const TextSidebar = ({
               {t("text.styles.desc")}
             </p>
           </div>
+          <input
+            type="search"
+            value={ricercaCoppie}
+            onChange={(e) => {
+              setRicercaCoppie(e.target.value);
+              setCoppieVisibili(24);
+            }}
+            placeholder={`${t("font.title")} + ${t("text.body")}…`}
+            aria-label={`${t("font.title")} × ${t("text.styles")}`}
+            data-testid="font-pairings-search"
+            className="mt-3 h-9 w-full rounded-lg border border-border bg-background px-3 text-min outline-none transition focus:border-primary/50"
+          />
           <div
             data-testid="font-pairings"
             className="mt-3 grid grid-cols-2 gap-2.5"
           >
-            {FONT_PAIRINGS.map((pairing) => (
+            {FONT_PAIRINGS.filter((pairing) => {
+              const q = ricercaCoppie.trim().toLowerCase();
+              if (!q) return true;
+              return (
+                pairing.titleFont.toLowerCase().includes(q) ||
+                pairing.bodyFont.toLowerCase().includes(q)
+              );
+            })
+              .slice(0, coppieVisibili)
+              .map((pairing) => (
               <button
                 key={pairing.id}
                 type="button"
@@ -171,6 +201,23 @@ export const TextSidebar = ({
                 </span>
               </button>
             ))}
+            {FONT_PAIRINGS.filter((pairing) => {
+              const q = ricercaCoppie.trim().toLowerCase();
+              if (!q) return true;
+              return (
+                pairing.titleFont.toLowerCase().includes(q) ||
+                pairing.bodyFont.toLowerCase().includes(q)
+              );
+            }).length > coppieVisibili && (
+              <button
+                type="button"
+                data-testid="font-pairings-more"
+                onClick={() => setCoppieVisibili((v) => v + 24)}
+                className="col-span-2 rounded-lg border border-border py-2 text-min font-medium text-foreground transition hover:border-primary/50"
+              >
+                Mostra altre ({FONT_PAIRINGS.length - coppieVisibili})
+              </button>
+            )}
           </div>
         </section>
 
@@ -184,8 +231,26 @@ export const TextSidebar = ({
               {t("text.styles.desc")}
             </p>
           </div>
+          <input
+            type="search"
+            value={ricercaPreset}
+            onChange={(e) => {
+              setRicercaPreset(e.target.value);
+              setPresetVisibili(24);
+            }}
+            placeholder={t("text.styles") + "…"}
+            aria-label={t("text.styles")}
+            data-testid="text-presets-search"
+            className="mt-3 h-9 w-full rounded-lg border border-border bg-background px-3 text-min outline-none transition focus:border-primary/50"
+          />
           <div className="mt-3 grid grid-cols-2 gap-2.5 pb-3">
-            {TEXT_PRESETS.map((p) => (
+            {TEXT_PRESETS.filter((p) => {
+              const q = ricercaPreset.trim().toLowerCase();
+              if (!q) return true;
+              return p.text.toLowerCase().includes(q) || p.id.toLowerCase().includes(q);
+            })
+              .slice(0, presetVisibili)
+              .map((p) => (
               <button
                 key={p.id}
                 type="button"
@@ -198,6 +263,24 @@ export const TextSidebar = ({
                 </span>
               </button>
             ))}
+            {TEXT_PRESETS.filter((p) => {
+              const q = ricercaPreset.trim().toLowerCase();
+              if (!q) return true;
+              return p.text.toLowerCase().includes(q) || p.id.toLowerCase().includes(q);
+            }).length > presetVisibili && (
+              <button
+                type="button"
+                data-testid="text-presets-more"
+                onClick={() => setPresetVisibili((v) => v + 24)}
+                className="col-span-2 rounded-lg border border-border py-2 text-min font-medium text-foreground transition hover:border-primary/50"
+              >
+                Mostra altre ({TEXT_PRESETS.filter((p) => {
+                  const q = ricercaPreset.trim().toLowerCase();
+                  if (!q) return true;
+                  return p.text.toLowerCase().includes(q) || p.id.toLowerCase().includes(q);
+                }).length - presetVisibili})
+              </button>
+            )}
           </div>
         </section>
 

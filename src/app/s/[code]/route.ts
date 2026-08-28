@@ -12,6 +12,7 @@
 // · la destinazione si ricontrolla contro PERCORSO_CORTO anche se arriva dal
 //   database: la difesa vive dove si usa, non dove si e' scritta una volta.
 // ─────────────────────────────────────────────────────────────────────────────
+import { randomUUID } from "node:crypto";
 import { NextResponse } from "next/server";
 import { sql } from "drizzle-orm";
 
@@ -51,9 +52,42 @@ export async function GET(
   await db
     .execute(sql`UPDATE "short_link" SET "clicks" = "clicks" + 1 WHERE "code" = ${code}`)
     .catch(() => undefined);
-  return NextResponse.redirect(new URL(destinazione, richiesta.url), {
-    status: 302,
-    headers: { "Cache-Control": "no-store" },
-  });
+
+  // ── VOCE 249: LA VISITA UNICA ────────────────────────────────────────────
+  // Un cookie tecnico anonimo (UUID senza identità): la prima visita del
+  // giorno apre una riga, le successive dello stesso visitatore no. Le
+  // uniche sono un COUNT di righe, non una stima. Tutto in un catch: un
+  // guasto qui non deve mai fermare il reindirizzamento.
+  try {
+    const cookieVisitatore = richiesta.headers.get("cookie") ?? "";
+    let visitatore = /imm-visitatore=([A-Za-z0-9-]+)/.exec(cookieVisitatore)?.[1] ?? "";
+    const risposta = NextResponse.redirect(new URL(destinazione, richiesta.url), {
+      status: 302,
+      headers: { "Cache-Control": "no-store" },
+    });
+    if (!visitatore) {
+      visitatore = randomUUID();
+      risposta.cookies.set("imm-visitatore", visitatore, {
+        httpOnly: true,
+        sameSite: "lax",
+        maxAge: 60 * 60 * 24 * 365,
+        path: "/",
+      });
+    }
+    await db
+      .execute(sql`
+        INSERT INTO "link_visita" ("id", "code", "visitatore")
+        VALUES (${randomUUID()}, ${code}, ${visitatore})
+        ON CONFLICT DO NOTHING
+      `)
+      .catch(() => undefined);
+    return risposta;
+  } catch {
+    // il reindirizzamento non si ferma mai per la misurazione
+    return NextResponse.redirect(new URL(destinazione, richiesta.url), {
+      status: 302,
+      headers: { "Cache-Control": "no-store" },
+    });
+  }
 }
 

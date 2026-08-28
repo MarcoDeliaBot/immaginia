@@ -30,7 +30,7 @@ export type TextPreset = {
   previewCss: CSSProperties;
 };
 
-export const TEXT_PRESETS: TextPreset[] = [
+const PRESET_BASE: TextPreset[] = [
   {
     id: "big-sale",
     text: "BIG SALE",
@@ -197,3 +197,92 @@ export const TEXT_PRESETS: TextPreset[] = [
     },
   },
 ];
+
+// ─────────────────────────────────────────────────────────────────────────────
+// LA MATRICE DEGLI EFFETTI (voce 244, 28/8): tre forme di trattamento
+// (bordo sticker, bagliore neon, ombra secca) per dieci colori curati.
+// Niente combinazioni casuali: le forme sono quelle che il pannello ha già
+// insegnato a fare, i colori sono palette di marca. Zero asset, zero font nuovi.
+// ─────────────────────────────────────────────────────────────────────────────
+const COLORI_MATRICE: { nome: string; fill: string; scuro: string; chiaro: string }[] = [
+  { nome: "limone", fill: "#FACC15", scuro: "#854D0E", chiaro: "#FEF9C3" },
+  { nome: "menta", fill: "#22C55E", scuro: "#14532D", chiaro: "#DCFCE7" },
+  { nome: "ciliegia", fill: "#EF4444", scuro: "#7F1D1D", chiaro: "#FEE2E2" },
+  { nome: "cielo", fill: "#38BDF8", scuro: "#0C4A6E", chiaro: "#E0F2FE" },
+  { nome: "viola", fill: "#A855F7", scuro: "#581C87", chiaro: "#F3E8FF" },
+  { nome: "arancio", fill: "#F97316", scuro: "#7C2D12", chiaro: "#FFEDD5" },
+  { nome: "rosa", fill: "#EC4899", scuro: "#831843", chiaro: "#FCE7F3" },
+  { nome: "indaco", fill: "#6366F1", scuro: "#312E81", chiaro: "#E0E7FF" },
+  { nome: "smeraldo", fill: "#10B981", scuro: "#064E3B", chiaro: "#D1FAE5" },
+  { nome: "carbone", fill: "#18181B", scuro: "#000000", chiaro: "#E4E4E7" },
+];
+
+const PAROLE = ["SALE", "GALA", "FOCUS", "PRIDE", "CINEMA", "DREAM", "BEACH", "BOLD", "VIVA", "ICON"] as const;
+const SOTTOTIPI = ["bordo", "bagliore", "pieno"] as const;
+
+const presetDi = (
+  forma: (typeof SOTTOTIPI)[number],
+  indice: number,
+): TextPreset => {
+  const c = COLORI_MATRICE[indice % COLORI_MATRICE.length];
+  const parola = PAROLE[indice % PAROLE.length];
+  const base = {
+    id: `v244-${forma}-${c.nome}`,
+    text: parola,
+    fontFamily: "Montserrat",
+    fontWeight: 900,
+    fontSize: 96,
+    fill: c.fill,
+  };
+  if (forma === "bordo") {
+    return {
+      ...base,
+      fill: "rgba(0,0,0,0)",
+      stroke: c.fill,
+      strokeWidth: 3,
+      paintFirst: "stroke",
+      previewCss: {
+        fontFamily: "Montserrat, sans-serif",
+        fontWeight: 900,
+        fontSize: 30,
+        color: "transparent",
+        WebkitTextStroke: `1.6px ${c.fill}`,
+        letterSpacing: "0.02em",
+      },
+    };
+  }
+  if (forma === "bagliore") {
+    return {
+      ...base,
+      fill: c.chiaro,
+      shadow: { color: c.fill, blur: 14, offsetX: 0, offsetY: 0 },
+      previewCss: {
+        fontFamily: "Montserrat, sans-serif",
+        fontWeight: 900,
+        fontSize: 30,
+        color: c.chiaro,
+        textShadow: `0 0 12px ${c.fill}`,
+        letterSpacing: "0.02em",
+      },
+    };
+  }
+  return {
+    ...base,
+    shadow: { color: c.scuro, blur: 0, offsetX: 5, offsetY: 5 },
+    previewCss: {
+      fontFamily: "Montserrat, sans-serif",
+      fontWeight: 900,
+      fontSize: 30,
+      color: c.fill,
+      textShadow: `5px 5px 0 ${c.scuro}`,
+      letterSpacing: "0.02em",
+    },
+  };
+};
+
+const PRESET_MATRICE: TextPreset[] = SOTTOTIPI.flatMap((forma) =>
+  COLORI_MATRICE.map((_, indice) => presetDi(forma, indice)),
+);
+
+/** La lista COMPLETA del pannello: 11 originali + la matrice degli effetti. */
+export const TEXT_PRESETS: TextPreset[] = [...PRESET_BASE, ...PRESET_MATRICE];

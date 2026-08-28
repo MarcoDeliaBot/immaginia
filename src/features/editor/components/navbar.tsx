@@ -354,6 +354,11 @@ export const Navbar = ({
   // Modalità presentatore (V2): PNG delle pagine → overlay a schermo intero
   const [presenterImages, setPresenterImages] = useState<string[] | null>(null);
   const [sharing, setSharing] = useState(false);
+  // VOCE 247: il codice personalizzato del link condiviso (solo utenti Pro,
+  // regole verificate dal server — l'interfaccia non decide, riporta).
+  const [codicePersonale, setCodicePersonale] = useState("");
+  const [esitoPersonale, setEsitoPersonale] = useState<string | null>(null);
+  const [salvandoPersonale, setSalvandoPersonale] = useState(false);
   // VOCE 167: il link del QR da MOSTRARE (il popup resta aperto finché c'e').
   const [qrUrl, setQrUrl] = useState<string | null>(null);
   // Controllato, e solo per questo: in demo l'apertura si rifiuta. Vedi la
@@ -416,6 +421,63 @@ export const Navbar = ({
       toast.error(t("navbar.shareError"));
     } finally {
       setSharing(false);
+    }
+  };
+
+  // ── VOCE 247: IL CODICE LO SCEGLIE L'UTENTE ──────────────────────────────
+  // Il percorso è lo stesso della condivisione (il link di revisione): ciò
+  // che cambia è il CODICE. Gli errori del server diventano frasi nella
+  // lingua dell'editor — «solo-pro» incluso: il divieto si dice, non si nasconde.
+  const salvaPersonale = async () => {
+    if (bloccaInDemo("condividi")) return;
+    const codice = codicePersonale.trim();
+    if (!codice) return;
+    setSalvandoPersonale(true);
+    setEsitoPersonale(null);
+    try {
+      const response = await fetch(
+        `/api/collaboration/projects/${encodeURIComponent(id)}/links`,
+        {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ role: "approver", expiresDays: 14 }),
+        },
+      );
+      if (!response.ok) throw new Error();
+      const json = (await response.json()) as { url?: string };
+      const percorso = new URL(json.url ?? "").pathname;
+
+      const risposta = await fetch("/api/short-links", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ percorso, codice }),
+      });
+      if (risposta.ok) {
+        const json2 = (await risposta.json()) as { url?: string };
+        const finale = json2.url ?? "";
+        try {
+          await navigator.clipboard.writeText(finale);
+        } catch {}
+        setEsitoPersonale(t("navbar.personalizzaCopiato"));
+        return;
+      }
+      const corpo = (await risposta.json().catch(() => null)) as
+        | { error?: string }
+        | null;
+      const motivo = corpo?.error ?? "";
+      setEsitoPersonale(
+        motivo === "solo-pro"
+          ? t("navbar.personalizzaSoloPro")
+          : motivo === "codice-in-uso"
+            ? t("navbar.personalizzaInUso")
+            : motivo === "codice-riservata"
+              ? t("navbar.personalizzaRiservata")
+              : t("navbar.personalizzaNonValido"),
+      );
+    } catch {
+      setEsitoPersonale(t("navbar.shareError"));
+    } finally {
+      setSalvandoPersonale(false);
     }
   };
 
@@ -1236,6 +1298,49 @@ export const Navbar = ({
               >
                 <MessageCircle className="size-4 mr-2" /> {t("navbar.shareWhatsApp")}
               </DropdownMenuItem>
+              <DropdownMenuSeparator />
+              <div
+                className="px-2 pb-2 pt-1.5"
+                data-testid="share-personalizza"
+              >
+                <p className="text-[11px] font-medium text-muted-foreground">
+                  {t("navbar.personalizzaLink")}
+                </p>
+                <div className="mt-1.5 flex items-center gap-1.5">
+                  <span className="text-min text-muted-foreground">/s/</span>
+                  <input
+                    value={codicePersonale}
+                    onChange={(e) => setCodicePersonale(e.target.value)}
+                    placeholder="tuo-link"
+                    data-testid="share-personalizza-input"
+                    aria-label={t("navbar.personalizzaLink")}
+                    className="h-8 min-w-0 flex-1 rounded-md border border-border bg-background px-2 text-min outline-none transition focus:border-primary/50"
+                  />
+                  <Button
+                    size="sm"
+                    variant="outline"
+                    disabled={salvandoPersonale || !codicePersonale.trim()}
+                    onClick={() => void salvaPersonale()}
+                    data-testid="share-personalizza-salva"
+                    className="h-8 px-2 text-min"
+                  >
+                    {salvandoPersonale ? (
+                      <Loader className="size-3.5 animate-spin" />
+                    ) : (
+                      t("navbar.personalizzaSalva")
+                    )}
+                  </Button>
+                </div>
+                {esitoPersonale && (
+                  <p
+                    className="mt-1.5 text-[11px] leading-snug text-muted-foreground"
+                    data-testid="share-personalizza-esito"
+                    role="status"
+                  >
+                    {esitoPersonale}
+                  </p>
+                )}
+              </div>
               <DropdownMenuItem
                 data-testid="share-qr"
                 disabled={sharing}

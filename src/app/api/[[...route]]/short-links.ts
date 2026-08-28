@@ -13,20 +13,72 @@ import { zValidator } from "@hono/zod-validator";
 
 import { db } from "@/db/drizzle";
 import { ensureShortLinkTables } from "@/db/ensure-product-tables";
-import { generaCodiceCorto, PERCORSO_CORTO } from "@/lib/server/short-link";
+import {
+  generaCodiceCorto,
+  PERCORSO_CORTO,
+  validaCodicePersonalizzato,
+} from "@/lib/server/short-link";
+import { puoUsareIlPro } from "@/lib/server/abbonamento";
 import { consumeRateLimit, getClientIp } from "@/lib/rate-limit";
 import { rowsOf } from "@/lib/server/sql-rows";
 import { invalidaShortLink } from "@/lib/server/short-link";
 
 const app = new Hono()
-  .post(
+  .get(
     "/",
     verifyAuth(),
-    zValidator("json", z.object({ percorso: z.string().min(1).max(200) }).strict()),
     async (c) => {
       const me = c.get("authUser").token?.id;
       if (!me) return c.json({ error: "Unauthorized" }, 401);
-      const { percorso } = c.req.valid("json");
+      // VOCE 249: l'analisi è per chi paga — il cancello sta QUI, sul server.
+      const pro = await puoUsareIlPro(me, c.get("authUser").token?.email ?? null);
+      if (!pro) return c.json({ error: "solo-pro" }, 403);
+      await ensureShortLinkTables();
+
+      const formato = c.req.query("formato");
+      const righe = await db.execute(sql`
+        SELECT "code", "target", "clicks", "createdAt",
+          (SELECT COUNT(*)::int FROM "link_visita" v WHERE v."code" = "short_link"."code") AS "uniche"
+        FROM "short_link"
+        WHERE "userId" = ${me}
+        ORDER BY "createdAt" DESC
+      `);
+      const dati = rowsOf(righe).map((x) => ({
+        code: String(x.code),
+        target: String(x.target),
+        clicks: Number(x.clicks ?? 0),
+        uniche: Number(x.uniche ?? 0),
+        createdAt: String(x.createdAt ?? ""),
+      }));
+
+      if (formato === "csv") {
+        const righeCsv = [
+          "codice,destinazione,clic,visite_uniche,creato",
+          ...dati.map((d) => `${d.code},${d.target},${d.clicks},${d.uniche},${d.createdAt}`),
+        ];
+        return new Response(righeCsv.join("\n"), {
+          status: 200,
+          headers: {
+            "Content-Type": "text/csv; charset=utf-8",
+            "Content-Disposition": 'attachment; filename="analisi-condivisioni.csv"',
+          },
+        } );
+      }
+      return c.json({ data: dati });
+    },
+  )
+  .post(
+    "/",
+    verifyAuth(),
+    zValidator("json", z.object({
+        percorso: z.string().min(1).max(200),
+        // VOCE 247: il codice personalizzato e' opzionale e solo per chi paga.
+        codice: z.string().min(1).max(60).optional(),
+      }).strict()),
+    async (c) => {
+      const me = c.get("authUser").token?.id;
+      if (!me) return c.json({ error: "Unauthorized" }, 401);
+      const { percorso, codice } = c.req.valid("json");
       // ⚠️ La porta piu' importante: si accorciano SOLO i nostri percorsi.
       if (!PERCORSO_CORTO.test(percorso)) {
         return c.json({ error: "percorso-non-consentito" }, 400);
@@ -46,10 +98,54 @@ const app = new Hono()
         LIMIT 1
       `);
       const gia = rowsOf(esistente)[0] as { code?: string } | undefined;
-      const code = gia?.code ?? (await crea(percorso, me));
-      if (!gia?.code) invalidaShortLink();
+
+      // ── VOCE 247: il codice lo sceglie chi paga ──────────────────────────
+      // Il cancello Pro sta QUI, sul server: l'interfaccia può nascondere il
+      // campo, ma chi chiama a mano deve prendere il rifiuto vero. Le regole
+      // di forma/riservate/volgarità sono pure in short-link.ts e provate a
+      // parte; qui il database dice se il codice è libero.
+      let code = gia?.code;
+      if (codice !== undefined) {
+        const pro = await puoUsareIlPro(me, c.get("authUser").token?.email ?? null);
+        if (!pro) return c.json({ error: "solo-pro" }, 403);
+        const esito = validaCodicePersonalizzato(codice);
+        if (!esito.ok) {
+          return c.json({ error: `codice-${esito.motivo}` }, 400);
+        }
+        if (gia?.code !== esito.codice) {
+          const occupato = await db.execute(sql`
+            SELECT "userId", "target" FROM "short_link"
+            WHERE "code" = ${esito.codice} LIMIT 1
+          `);
+          const riga = rowsOf(occupato)[0] as
+            | { userId?: string; target?: string }
+            | undefined;
+          // Il codice è libero, o è GIÀ il nostro stesso link (rinomina a sé).
+          if (riga && (riga.userId !== me || riga.target !== percorso)) {
+            return c.json({ error: "codice-in-uso" }, 409);
+          }
+          if (gia?.code) {
+            // Rinomina: il codice vecchio cede il posto, come su Canva.
+            await db.execute(sql`
+              UPDATE "short_link" SET "code" = ${esito.codice}
+              WHERE "userId" = ${me} AND "target" = ${percorso}
+            `);
+          } else {
+            await db.execute(sql`
+              INSERT INTO "short_link" ("code", "target", "userId")
+              VALUES (${esito.codice}, ${percorso}, ${me})
+              ON CONFLICT ("code") DO NOTHING
+            `);
+          }
+          code = esito.codice;
+          invalidaShortLink();
+        }
+      }
+
+      const finale = code ?? (await crea(percorso, me));
+      if (code && !gia?.code) invalidaShortLink();
       const origin = new URL(c.req.url).origin;
-      return c.json({ url: `${origin}/s/${code}` }, gia ? 200 : 201);
+      return c.json({ url: `${origin}/s/${finale}` }, gia ? 200 : 201);
     },
   );
 

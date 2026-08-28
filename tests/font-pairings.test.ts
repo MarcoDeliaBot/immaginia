@@ -4,14 +4,31 @@ import test from "node:test";
 
 import { fonts } from "../src/features/editor/catalogs/fonts";
 import {
+  COPPIE_ORIGINALI,
   FONT_PAIRINGS,
   fontPairingById,
   larghezzaCoppia,
 } from "../src/features/editor/utils/font-pairings";
 
-test("dodici coppie curate usano soltanto font gia disponibili", () => {
-  assert.equal(FONT_PAIRINGS.length, 12);
-  assert.equal(new Set(FONT_PAIRINGS.map((pairing) => pairing.id)).size, 12);
+test("le dodici coppie curate originali restano al loro posto", () => {
+  assert.equal(COPPIE_ORIGINALI.length, 12);
+  assert.equal(new Set(COPPIE_ORIGINALI.map((pairing) => pairing.id)).size, 12);
+  for (const pairing of COPPIE_ORIGINALI) {
+    assert.ok(fonts.includes(pairing.titleFont), `${pairing.titleFont} non disponibile`);
+    assert.ok(fonts.includes(pairing.bodyFont), `${pairing.bodyFont} non disponibile`);
+    assert.notEqual(pairing.titleFont, pairing.bodyFont);
+  }
+});
+
+test("la griglia di palette (voce 244) porta il catalogo oltre il centinaio", () => {
+  // 12 basi × 8 palette curate, meno le varianti identiche alle basi.
+  assert.ok(FONT_PAIRINGS.length >= 96, `coppie totali: ${FONT_PAIRINGS.length}`);
+  assert.equal(new Set(FONT_PAIRINGS.map((pairing) => pairing.id)).size, FONT_PAIRINGS.length);
+  // Ogni base ha la sua variante «notte» e la sua «foresta»: la griglia copre tutte.
+  for (const base of COPPIE_ORIGINALI) {
+    assert.ok(FONT_PAIRINGS.some((p) => p.id === `${base.id}-notte`), `manca ${base.id}-notte`);
+    assert.ok(FONT_PAIRINGS.some((p) => p.id === `${base.id}-foresta`), `manca ${base.id}-foresta`);
+  }
   for (const pairing of FONT_PAIRINGS) {
     assert.ok(fonts.includes(pairing.titleFont), `${pairing.titleFont} non disponibile`);
     assert.ok(fonts.includes(pairing.bodyFont), `${pairing.bodyFont} non disponibile`);

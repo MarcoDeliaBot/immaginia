@@ -95,6 +95,7 @@ export const MIGRATED_TABLES = [
   "preferenza_utente",
   "premio_speso",
   "premio_sconto",
+  "link_visita",
   "recesso_richiesta",
   "feedback.esito",
   "feedback.condizioneMancante",
@@ -849,6 +850,8 @@ export const runAdminMigrations = async (): Promise<void> => {
   await v63();
   // Lo sconto dell'invito all'annuale (voce 95, decisa da Marco il 28/8).
   await v64();
+  // Le visite dei link corti (voce 249): uniche per visitatore anonimo.
+  await v65();
 };
 
 // ─────────────────────────────────────────────────────────────────────────────
@@ -2643,5 +2646,33 @@ const v64 = async () => {
   await db.execute(sql`
     CREATE INDEX IF NOT EXISTS "premio_sconto_codice_at_idx"
     ON "premio_sconto" ("codice", "at")
+  `);
+};
+
+// ─────────────────────────────────────────────────────────────────────────────
+// v65 — LE VISITE DEI LINK CORTI (voce 249, 28/8)
+//
+// Una riga per (link, visitatore anonimo): il conteggio DISTINTO è il numero
+// di righe — le visite uniche non si stimano da un contatore che sale. Il
+// visitatore è un UUID in un cookie tecnico: nessuna identità, nessun
+// tracciamento di terzi. `giorno` serve alla serie nel tempo.
+// ─────────────────────────────────────────────────────────────────────────────
+const v65 = async () => {
+  await db.execute(sql`
+    CREATE TABLE IF NOT EXISTS "link_visita" (
+      "id" text PRIMARY KEY,
+      "code" text NOT NULL,
+      "visitatore" text NOT NULL,
+      "giorno" date NOT NULL DEFAULT now(),
+      "at" timestamp NOT NULL DEFAULT now()
+    )
+  `);
+  await db.execute(sql`
+    CREATE UNIQUE INDEX IF NOT EXISTS "link_visita_unica_idx"
+    ON "link_visita" ("code", "visitatore", "giorno")
+  `);
+  await db.execute(sql`
+    CREATE INDEX IF NOT EXISTS "link_visita_code_idx"
+    ON "link_visita" ("code", "at")
   `);
 };
