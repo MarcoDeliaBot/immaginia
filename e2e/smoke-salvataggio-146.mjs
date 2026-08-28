@@ -115,7 +115,7 @@ const apriEditor = async (modalitaIniziale = "ok") => {
 
   await p.goto(`${BASE_URL}/editor/salva-146`, { waitUntil: "domcontentloaded", timeout: 60_000 });
   await p.waitForFunction(() => Boolean(window.__ed), undefined, { timeout: 45_000 });
-  await p.waitForSelector('[data-testid="editor-back-dashboard"]', { timeout: 20_000 });
+  await p.waitForSelector('[data-testid="editor-back-dashboard-wordmark"]', { timeout: 20_000 });
   return { p, contesto, stato };
 };
 
