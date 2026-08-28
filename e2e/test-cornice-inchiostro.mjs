@@ -52,8 +52,8 @@ const page = await context.newPage();
 await apriEditorReale(page);
 await page.waitForFunction(() => window.__ed?.canvas, null, { timeout: 60000 });
 
-/** Il riquadro dei pixel del segnaposto (voce 187: fondo #f5efe6, non più
-    grigio piatto): quello che si vede davvero. */
+/** Il riquadro dei pixel del segnaposto (voce 243: fondo azzurrino in
+    sfumatura, non più il crema del 24/8): quello che si vede davvero. */
 const inchiostro = () =>
   page.evaluate(() => {
     const canvas = window.__ed.canvas;
@@ -64,11 +64,17 @@ const inchiostro = () =>
     for (let y = 0; y < el.height; y += 1) {
       for (let x = 0; x < el.width; x += 1) {
         const i = (y * el.width + x) * 4;
-        // SEGNAPOSTO_SFONDO (frame-placeholder.ts) = #f5efe6 = 245 · 239 · 230
+        // VOCE 243: il fondo del segnaposto e' la sfumatura azzurrina
+        // (#F7FBFF → #EEF5FF) con la luce radiale bianca. Un fondo in
+        // sfumatura non si aggancia a UN colore: si aggancia alla firma del
+        // gambo — molto chiaro ovunque, e il blu sempre sopra il rosso di
+        // almeno 8 canali (il bianco puro della luce non lo passa, ed e'
+        // giusto cosi': il riquadro si vede dalle zone azzurre).
         if (
-          Math.abs(dati[i] - 245) < 6 &&
-          Math.abs(dati[i + 1] - 239) < 6 &&
-          Math.abs(dati[i + 2] - 230) < 6
+          dati[i] > 230 &&
+          dati[i + 1] > 238 &&
+          dati[i + 2] > 240 &&
+          dati[i + 2] - dati[i] >= 8
         ) {
           quanti += 1;
           if (x < minX) minX = x;

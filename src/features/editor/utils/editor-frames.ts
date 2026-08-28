@@ -24,6 +24,8 @@
 // ─────────────────────────────────────────────────────────────────────────────
 import { fabric } from "fabric";
 
+import { t } from "@/lib/i18n";
+
 import { createFrameFillTools } from "@/features/editor/utils/editor-frame-fill";
 import {
   SEGNAPOSTO_SFONDO,
@@ -233,7 +235,11 @@ export const bakeFrameResize = (
       mettiSegnapostoFoto(frame, () => {
         canvas.requestRenderAll();
         done?.();
-      });
+      }, {
+  titolo: t("frame.dropTitle"),
+  sotto: t("frame.dropSub"),
+  clicca: t("frame.dropClick"),
+});
       return true;
     }
     canvas.requestRenderAll();
@@ -493,7 +499,11 @@ export const createFrameTools = ({
               rx: kind === "rounded" ? 24 : 0,
               ry: kind === "rounded" ? 24 : 0,
             });
-      mettiSegnapostoFoto(object, () => canvas.requestRenderAll());
+      mettiSegnapostoFoto(object, () => canvas.requestRenderAll(), {
+  titolo: t("frame.dropTitle"),
+  sotto: t("frame.dropSub"),
+  clicca: t("frame.dropClick"),
+});
       Object.assign(object, {
         isFrame: true,
         frameId: `empty-${kind}`,
@@ -630,7 +640,11 @@ export const createFrameTools = ({
       mettiSegnapostoFoto(frame, () => {
         canvas.requestRenderAll();
         save();
-      });
+      }, {
+  titolo: t("frame.dropTitle"),
+  sotto: t("frame.dropSub"),
+  clicca: t("frame.dropClick"),
+});
       return true;
     },
 

@@ -4867,7 +4867,6 @@ const CODA_CANONICA = [
   { voce: 239, nome: "animazioni oggetto e gruppo", stato: "Animazioni oggetto e gruppo, modello Polotno", pubblica: null },
   { voce: 240, nome: "export psd con livelli", stato: "Export PSD con livelli", pubblica: null },
   { voce: 242, nome: "genera immagini apri nell editor note", stato: "Apri nell'editor: le note portano i dettagli della generazione", pubblica: null },
-  { voce: 243, nome: "cornici empty state azzurro", stato: "Cornici immagine — stato vuoto Card Elegant azzurro", pubblica: null },
   // ── 22/8, notte: sette voci MISURATE e non riparate dai tre cantieri in
   // parallelo. Tutte `pubblica: null`: sono difetti di contrasto e debiti di
   // nome, non promesse a chi usa Immaginia.

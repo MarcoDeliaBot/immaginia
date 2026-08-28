@@ -27,7 +27,7 @@
 
 | Totale attivo | Non iniziate | Parziali | In lavorazione | Bloccate | Posso farle io | Condivise/esterne |
 |---:|---:|---:|---:|---:|---:|---:|
-| **117** | **25** | **71** | **1** | **20** | **75** | **42** |
+| **116** | **24** | **71** | **1** | **20** | **74** | **42** |
 
 ## Lista operativa completa, in ordine di priorità
 
@@ -149,10 +149,9 @@
 | **114** | 🔴 **NON INIZIATA** | 🤖 Io | **239** | **Animazioni oggetto e gruppo — *da Polotno docs, approvate da Marco il 27/8*** | Stato: 🔴 NON INIZIATA. Tipi: ✨ nuova implementazione · 🎨 UX. Entrata, uscita e loop come proprietà dell'oggetto (obj.animation), gruppi con animazioni proprie composte sopra i figli, anteprima play/stop a scena. Nella… |
 | **115** | 🔴 **NON INIZIATA** | 🤖 Io | **240** | **Export PSD con livelli — *da Polotno/fork Pi3AI, richiesto dall'analisi di Marco il 27/8*** | L'import della 29b resta la metà lettura: questa chiude il cerchio scrivendo. |
 | **116** | 🔴 **NON INIZIATA** | 🤖 Io | **242** | **/genera-immagini — «Apri nell'editor» porta nel campo note tutti i dettagli della generazione — *richiesta di Marco il 28/8*** | Quando dalla pagina /genera-immagini si clicca «Apri nell'editor», il progetto che nasce deve portarsi nel campo note tutti i dettagli disponibili della generazione: prompt completo, proporzioni (es. |
-| **117** | 🔴 **NON INIZIATA** | 🤖 Io | **243** | **Cornici immagine — stato vuoto «Card Elegant» azzurro — *capitolato allegato da Marco il 28/8*** | Stato: 🔴 NON INIZIATA. Tipi: 🎨 miglioramento grafico/UX. Il capitolato completo (prompt master, UI spec developer-ready, spec JSON, token CSS, SVG dell'illustrazione, mockup) sta in d… |
 
 <details>
-<summary><strong>Apri i dettagli completi delle 117 attività</strong></summary>
+<summary><strong>Apri i dettagli completi delle 116 attività</strong></summary>
 
 ### 1 · 132 · Modalità giorno/notte unica in tutto il sito — *chiesta da Marco il 13/8 dopo il collaudo di /roadmap*
 
@@ -1346,16 +1345,6 @@
 
 ---
 
-### 117 · 243 · Cornici immagine — stato vuoto «Card Elegant» azzurro — *capitolato allegato da Marco il 28/8*
-
-**🔴 NON INIZIATA** · **🤖 Io**
-
-**Prossimo passo:** Stato: 🔴 NON INIZIATA. Tipi: 🎨 miglioramento grafico/UX. Il capitolato completo (prompt master, UI spec developer-ready, spec JSON, token CSS, SVG dell'illustrazione, mockup) sta in d…
-
-**Confine completo:** Stato: 🔴 NON INIZIATA. Tipi: 🎨 miglioramento grafico/UX. Il capitolato completo (prompt master, UI spec developer-ready, spec JSON, token CSS, SVG dell'illustrazione, mockup) sta in docs/capitolati/voce-243-cornici-empty-state/ ed è la source of truth. In una riga: ogni cornice vuota comunica in meno di un secondo che accetta una foto — trascinarla, cliccarci per sceglierla, o cliccare una foto della sidebar con la cornice selezionata. Fondo azzurrino (#F7FBFF→#EEF5FF), bordo tratteggiato 1.5px #8CB8F5, pittogramma «foto + plus» proprietario con sparkle, densità large/medium/compact per dimensione della cornice (container queries), stati hover/drag-over («Rilascia la foto qui»)/focus (anello viola #6E55D8)/loading/success/error/disabilitato, tastiera Enter/Space, aria-label, prefers-reduced-motion. Al riempimento: cover + clipping alla forma, sparisce ogni UI di invito. ⚠️ Fuori confine: layout generale, sidebar, forme, logica di salvataggio. Colori dal capitolato armonizzati coi token esistenti (preferire i token dove esistono già). Prove: rettangoli e forme (cerchio, cuore, stella, esagono, arco), cornice piccolissima, drag dal desktop, file picker, tastiera, file non valido, tema scuro.
-
----
-
 </details>
 
 ## Completate — non tornano nella coda
@@ -1462,6 +1451,7 @@ posizione a ciò che resta da fare.
 | ✅ **COMPLETATA** | **229** | **un'immagine cancellata e salvata ricompariva da sola alla riapertura** | CHIUSA il 26/8 (17dba3eb). Il racconto di Marco (26/8 mattina, progetto 0f26ce72 in produzione) riprodotto per intero in e2e PRIMA della cura, e la prova era rossa: si cancella l'immagine, si salva (il PATCH del json riesce), ma la POST della coda delle… |
 | ✅ **COMPLETATA** | **230** | **il gradiente si applica ma non si definisce** | CHIUSA il 27/8 (ZCode). Dalla scheda «Gradiente» ora si scelgono gli stop (colore + posizione, 2-6), la direzione 0-360 e il tipo lineare/radiale, con anteprima viva e applicazione sul vivo; il risultato sopravvive a serializzazione e ricarica (stop, posizioni… |
 | ✅ **COMPLETATA** | **241** | **Ridimensiona: revisione grafica «Card Elegant»** | CHIUSA il 28/8 (ZCode; ricevuta nella voce). Tre livelli come da capitolato: card introduttiva, card misure con blocca-proporzioni (rapporto fotografato alla chiusura del lucchetto), card ridisposizione intelligente con interruttore role=switch, CTA con la… |
+| ✅ **COMPLETATA** | **243** | **Cornici immagine: stato vuoto «Card Elegant» azzurro** | CHIUSA il 28/8 (ZCode; ricevuta nella voce). Il segnaposto delle cornici vuote è ridisegnato per il capitolato: fondo azzurrino #F7FBFF→#EEF5FF con luce radiale, pittogramma proprietario «foto + plus» (due card sovrapposte con paesaggio, bottone circolare blu,… |
 | ✅ **COMPLETATA** | **233** | **i cinque modelli nati nel database entrano nel catalogo** | CHIUSA il 26/8 (faa15857 il catalogo, e2ab9bb2 la semina). L'export psql di Marco è arrivato nel pomeriggio: tutti e cinque hanno la tela vera (6–11 oggetti, primo oggetto clip, font di sistema, nessuna immagine esterna) e sono entrati in BUILTIN_TEMPLATES con… |
 | ✅ **COMPLETATA** | **203** | **il contrasto notturno a 1,08 non era stato trovato** | CHIUSA il 23/8: il 1,08 È STATO TROVATO, ed era esattamente quello che la voce chiedeva. È #FFFFFF su #F5F6FA su /dev/dashboard-preview, su due elementi, di giorno e di notte allo stesso modo — e quel «allo stesso modo» è la firma della causa: non è un difetto… |
 | ✅ **COMPLETATA** | **204** | **nessuno misurava la trama sulla tela vera** | CHIUSA il 22/8 sera, e nessuno l'aveva segnata: commit f8ddf09f, fuso con 5d0b6716. La prova: e2e/smoke-tela-effetti-pixel.ts (27.459 byte) esiste e si lancia con npm run test:e2e:tela-pixel. La lettera disegnata da Fabric con la trama addosso — l'oggetto che… |

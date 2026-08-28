@@ -1,5 +1,7 @@
 import { fabric } from "fabric";
 
+import { t } from "@/lib/i18n";
+
 import { JSON_KEYS } from "@/features/editor/serialization-keys";
 import { getContentBlock } from "@/features/editor/utils/content-blocks";
 import {
@@ -603,7 +605,11 @@ export const createShapeFactories = ({
     object.set({ scaleX: s, scaleY: s, name: "picture-frame" });
     Object.assign(object, { isFrame: true, frameId } satisfies FrameMarks);
     addToCanvas(object);
-    mettiSegnapostoFoto(object, () => canvas.requestRenderAll());
+    mettiSegnapostoFoto(object, () => canvas.requestRenderAll(), {
+  titolo: t("frame.dropTitle"),
+  sotto: t("frame.dropSub"),
+  clicca: t("frame.dropClick"),
+});
   },
   // ── COLLAGE FOTOGRAFICO (26/7) ────────────────────────────────────────
   // Griglia di cornici porta-immagine: ogni cella è una cornice vera, quindi
@@ -671,7 +677,11 @@ export const createShapeFactories = ({
         frameId: `collage-${layout.id}`,
       } satisfies FrameMarks);
       canvas.add(cell);
-      mettiSegnapostoFoto(cell);
+      mettiSegnapostoFoto(cell, undefined, {
+  titolo: t("frame.dropTitle"),
+  sotto: t("frame.dropSub"),
+  clicca: t("frame.dropClick"),
+});
       created.push(cell);
     }
     // Selezione multipla alla fine: si vede subito che cosa è stato creato e

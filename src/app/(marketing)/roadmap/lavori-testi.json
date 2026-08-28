@@ -256,6 +256,10 @@
     "X17": {
       "en": "Refunds and card disputes are handled end to end: when a payment goes back, the earned reward months are withdrawn and it stays written in the register with the date",
       "it": "Rimborsi e contestazioni sono gestiti per intero: quando un pagamento torna indietro, i mesi di premio maturati vengono tolti e nel registro resta scritto quando è successo"
+    },
+    "243": {
+      "en": "Empty picture frames have a new inviting look: a pale blue dropzone with a framed-picture pictogram, a dashed outline that follows any shape, and hints in your language",
+      "it": "Le cornici vuote hanno un aspetto nuovo e accogliente: fondo azzurrino con il pittogramma della foto, bordo tratteggiato che segue ogni forma e inviti scritti nella tua lingua"
     }
   },
   "inCorso": [
