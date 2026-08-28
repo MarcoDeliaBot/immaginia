@@ -23,6 +23,7 @@ import premi from "./premi";
 import spazio from "./spazio";
 import quotaAi from "./quota-ai";
 import musica from "./musica";
+import musicaLibera from "./musica-libera";
 import adminConsumi from "./admin-consumi";
 import templates from "./templates";
 import analyticsCreator from "./analytics";
@@ -117,6 +118,7 @@ const routes = app
   .route("/spazio", spazio)
   .route("/quota-ai", quotaAi)
   .route("/musica", musica)
+  .route("/musica-libera", musicaLibera)
   // I consumi dell'AI stanno sotto `/admin` ma in un file loro: `admin.ts`
   // ha un tetto di righe, e questa consegna l'aveva superato (blocco L9, 9/8).
   .route("/admin/consumi-ai", adminConsumi)

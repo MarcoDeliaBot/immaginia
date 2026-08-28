@@ -89,6 +89,7 @@ import {
 } from "@/features/video/transizioni";
 import { bakeOverlaysPng, drawOverlays, measureWith } from "@/features/video/renderer";
 import { GeneraMusica } from "@/features/musica/genera-musica";
+import { MusicaLibera } from "@/features/musica/musica-libera-pannello";
 import { segmentiOverlay } from "@/features/video/overlay-segments";
 import { hitTest, layoutText, overlayVisibleAt } from "@/features/video/text-layout";
 import {
@@ -358,6 +359,9 @@ type AudioVivo = {
   durataSorgente: number;
 };
 
+/** Voce 238 — la ricevuta della musica libera che entra nel documento. */
+type MetaMusica = { crediti: string; licenza: string };
+
 /** L'uscita di oggi è una sola; il controllo del formato sta nel modello. */
 const FORMATO_USCITA: FormatoUscitaDurata = "mp4";
 
@@ -393,8 +397,12 @@ export default function VideoStudioPage() {
   const [selAudioId, setSelAudioId] = useState<string | null>(null);
   // Difetto a: il file che aspetta il SÌ della persona prima di sostituire
   // quello che c'è già. Fino al 17/8 ogni caricamento cancellava il precedente
-  // senza chiedere.
-  const [audioInAttesa, setAudioInAttesa] = useState<File | null>(null);
+  // senza chiedere. Voce 238: vi può viaggiare insieme la ricevuta della
+  // licenza, quando il file viene dalle musiche libere.
+  const [audioInAttesa, setAudioInAttesa] = useState<{
+    file: File;
+    meta?: MetaMusica;
+  } | null>(null);
   // SOTTOTITOLI TEMPORIZZATI (25/7): vivono sul montaggio intero, non sulla
   // singola clip. `burnSubs` decide se finiscono impressi nel file esportato.
   const [subs, setSubs] = useState<SubtitleCue[]>([]);
@@ -1600,13 +1608,23 @@ export default function VideoStudioPage() {
     // Difetto a: se c'è già una traccia, la sostituzione SI CONFERMA. Il file
     // nuovo aspetta: chi rifiuta non perde quello che aveva.
     if (audioStatoRef.current) {
-      setAudioInAttesa(f);
+      setAudioInAttesa({ file: f });
       return;
     }
     void applicaAudio(f);
   };
 
-  const applicaAudio = async (f: File) => {
+  /** Voce 238 — come `addMusic`, ma il brano porta la ricevuta della licenza:
+   *  crediti e licenza entrano nel documento insieme ai byte. */
+  const addMusicaLibera = (file: File, meta: MetaMusica) => {
+    if (audioStatoRef.current) {
+      setAudioInAttesa({ file, meta });
+      return;
+    }
+    void applicaAudio(file, meta);
+  };
+
+  const applicaAudio = async (f: File, meta?: MetaMusica) => {
     setAudioInAttesa(null);
     const assetId = uid();
     // Difetto b, prima metà: i byte partono SUBITO per il deposito. Il
@@ -1620,7 +1638,11 @@ export default function VideoStudioPage() {
     setAudio((prev) => {
       if (prev) URL.revokeObjectURL(prev.url);
       return {
-        traccia: { ...nuovaTraccia(assetId, f.name), trimOut: durataSorgente },
+        traccia: {
+          ...nuovaTraccia(assetId, f.name),
+          trimOut: durataSorgente,
+          ...(meta ?? {}),
+        },
         file: f,
         url,
         durataSorgente,
@@ -2148,13 +2170,22 @@ export default function VideoStudioPage() {
           musicName = "music" + (traccia.file.name.match(/\.\w+$/)?.[0] ?? ".mp3");
           await ff.writeFile(musicName, await fetchFile(traccia.file));
           const etichetta = "a" + traccia.traccia.id;
+          // Voce 238 — la CC-BY si usa citando: se la traccia porta i crediti
+          // (musica libera Openverse), l'attribuzione entra nei METADATI del
+          // file esportato, non resta nel pannello. Fallisce silenzioso: il
+          // credito resta comunque nel pannello e nel documento.
+          const metaArg = traccia.traccia.crediti
+            ? ["-metadata", `comment=${traccia.traccia.crediti}`]
+            : [];
           await ff
             .exec([
               "-i", baseName, "-i", musicName,
               "-filter_complex",
               `${filtroUscita(traccia.traccia, 1)};[0:a][${etichetta}]amix=inputs=2:duration=first:dropout_transition=0[a]`,
               "-map", "0:v", "-map", "[a]",
-              "-c:v", "copy", "-c:a", "aac", "-shortest", "movie_m.mp4",
+              "-c:v", "copy", "-c:a", "aac", "-shortest",
+              ...metaArg,
+              "movie_m.mp4",
             ])
             .catch(() => {});
           if (await segExists(ff, "movie_m.mp4")) finalName = "movie_m.mp4";
@@ -2858,6 +2889,16 @@ export default function VideoStudioPage() {
                   {out.name} · {(out.size / 1024 / 1024).toFixed(2)} MB
                 </a>
               )}
+              {out && audioStatoRef.current?.traccia.crediti && (
+                // Voce 238 — il credito esce TOSTO con il file: chi scarica
+                // vede da chi è la musica, senza aprire i metadati.
+                <p
+                  data-testid="video-out-crediti"
+                  className="mt-1.5 text-min leading-4 text-muted-foreground"
+                >
+                  🎵 {audioStatoRef.current.traccia.crediti}
+                </p>
+              )}
               {out && condivisibile && (
                 <Button
                   variant="outline"
@@ -2896,7 +2937,7 @@ export default function VideoStudioPage() {
                 <div className="mt-2 space-y-2 rounded-lg border border-amber-200 bg-amber-50 p-3" data-testid="music-replace">
                   <p className="text-[13px] leading-snug text-amber-900">
                     {t("video.musicReplaceAsk", {
-                      nuova: audioInAttesa.name.slice(0, 24),
+                      nuova: audioInAttesa.file.name.slice(0, 24),
                       vecchia: audio?.traccia.name.slice(0, 24) ?? "",
                     })}
                   </p>
@@ -2904,7 +2945,9 @@ export default function VideoStudioPage() {
                     <Button
                       size="sm"
                       data-testid="music-replace-yes"
-                      onClick={() => void applicaAudio(audioInAttesa)}
+                      onClick={() =>
+                        void applicaAudio(audioInAttesa.file, audioInAttesa.meta)
+                      }
                     >
                       {t("video.musicReplaceYes")}
                     </Button>
@@ -2934,6 +2977,19 @@ export default function VideoStudioPage() {
                       <Trash2 className="size-3.5" />
                     </button>
                   </div>
+                  {audio.traccia.licenza && (
+                    // Voce 238 — la licenza si VEDE, non sta in un file a parte:
+                    // CC-BY si usa liberamente citando, e qui la citazione resta
+                    // davanti agli occhi di chi la sta usando.
+                    <div className="space-y-0.5 rounded-lg border bg-muted/40 p-2" data-testid="music-crediti">
+                      <span className="inline-block rounded bg-primary px-1 text-min font-semibold leading-4 text-primary-foreground">
+                        {audio.traccia.licenza}
+                      </span>
+                      <p className="text-min leading-4 text-muted-foreground">
+                        {audio.traccia.crediti}
+                      </p>
+                    </div>
+                  )}
                   <label
                     className="flex cursor-pointer items-center justify-center gap-1.5 rounded-lg border border-dashed px-3 py-1.5 text-min text-muted-foreground transition hover:border-primary/60 hover:text-marchio-testo"
                     data-testid="music-add"
@@ -3016,6 +3072,7 @@ export default function VideoStudioPage() {
                   sapere da dove arriva. Il piano Ultra la vendeva da settimane
                   con il motore nemmeno scelto. */}
               <GeneraMusica onCanzone={(file) => addMusic([file])} />
+              <MusicaLibera onBrano={addMusicaLibera} />
             </div>
 
             {/* ── TESTO SELEZIONATO (28/7) ──

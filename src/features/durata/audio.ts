@@ -53,6 +53,15 @@ export interface TracciaAudio {
   readonly fadeIn: number;
   /** Dissolvenza in uscita, secondi. */
   readonly fadeOut: number;
+  /**
+   * Voce 238 — l'attribuzione della musica libera, quando la traccia viene da
+   * Openverse: la frase di credito che la licenza pretende (CC0 esime, CC-BY
+   * no). Viaggia col documento e con l'export; assente sui caricamenti.
+   */
+  readonly crediti?: string;
+  /** Voce 238 — la licenza in forma leggibile («CC0 1.0», «CC BY 4.0»), per
+   *  il badge accanto alla traccia. Assente sui caricamenti. */
+  readonly licenza?: string;
 }
 
 export const nuovaTraccia = (
