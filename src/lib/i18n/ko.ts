@@ -2706,4 +2706,9 @@ export const ko: Record<TranslationKey, string> = {
   "stickers.removeFavorite": "TODO",
   "stickers.speed": "TODO",
   "stickers.reducedMotion": "TODO",
+  "shapes.iconify": "온라인 아이콘 — Iconify",
+  "shapes.iconify.count": "{n}개 결과 — 클릭하여 추가",
+  "shapes.iconify.desc": "오픈 라이선스 컬렉션의 {tot}개 이상 SVG 아이콘을 웹에서 검색합니다.",
+  "shapes.iconify.licenses": "Immaginia가 오픈 라이선스 컬렉션에서 선택: {licenze}",
+  "shapes.iconify.licenses.aria": "Iconify 컬렉션 라이선스",
 };

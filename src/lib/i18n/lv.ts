@@ -2794,4 +2794,9 @@ export const lv: Record<TranslationKey, string> = {
   "stickers.removeFavorite": "TODO",
   "stickers.speed": "TODO",
   "stickers.reducedMotion": "TODO",
+  "shapes.iconify": "Ikonas no interneta — Iconify",
+  "shapes.iconify.count": "{n} rezultāti — noklikšķiniet, lai pievienotu",
+  "shapes.iconify.desc": "Vairāk nekā {tot} SVG ikonas no atvērtas licences kolekcijām — meklē tīmeklī.",
+  "shapes.iconify.licenses": "Izvēlējās Immaginia no atvērtas licences kolekcijām: {licenze}",
+  "shapes.iconify.licenses.aria": "Iconify kolekciju licences",
 };

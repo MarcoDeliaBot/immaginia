@@ -2706,4 +2706,9 @@ export const ja: Record<TranslationKey, string> = {
   "stickers.removeFavorite": "TODO",
   "stickers.speed": "TODO",
   "stickers.reducedMotion": "TODO",
+  "shapes.iconify": "オンラインのアイコン — Iconify",
+  "shapes.iconify.count": "{n} 件 — クリックで追加",
+  "shapes.iconify.desc": "オープンライセンスのコレクションから {tot} 超のSVGアイコンをウェブで検索。",
+  "shapes.iconify.licenses": "Immaginia がオープンライセンスのコレクションから選定: {licenze}",
+  "shapes.iconify.licenses.aria": "Iconify コレクションのライセンス",
 };

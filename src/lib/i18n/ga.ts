@@ -2794,4 +2794,9 @@ export const ga: Record<TranslationKey, string> = {
   "stickers.removeFavorite": "TODO",
   "stickers.speed": "TODO",
   "stickers.reducedMotion": "TODO",
+  "shapes.iconify": "Deilbhíní ar líne — Iconify",
+  "shapes.iconify.count": "{n} toradh — cliceáil chun cur leis",
+  "shapes.iconify.desc": "Níos mó ná {tot} deilbhín SVG ó bhailiúcháin faoi cheadúnas oscailte — cuardaíonn sé ar an ngréasán.",
+  "shapes.iconify.licenses": "Roghnaithe ag Immaginia ó bhailiúcháin faoi cheadúnas oscailte: {licenze}",
+  "shapes.iconify.licenses.aria": "Ceadúnais bhailiúcháin Iconify",
 };

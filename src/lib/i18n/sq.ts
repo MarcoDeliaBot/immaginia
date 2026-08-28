@@ -2791,4 +2791,9 @@ export const sq: Record<TranslationKey, string> = {
   "stickers.removeFavorite": "TODO",
   "stickers.speed": "TODO",
   "stickers.reducedMotion": "TODO",
+  "shapes.iconify": "Ikona nga interneti — Iconify",
+  "shapes.iconify.count": "{n} rezultate — klikoni për të shtuar",
+  "shapes.iconify.desc": "Mbi {tot} ikona SVG nga koleksione me licencë të hapur — kërkohen në web.",
+  "shapes.iconify.licenses": "Zgjedhur nga Immaginia mes koleksioneve me licencë të hapur: {licenze}",
+  "shapes.iconify.licenses.aria": "Licencat e koleksioneve Iconify",
 };

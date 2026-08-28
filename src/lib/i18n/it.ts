@@ -2794,4 +2794,9 @@ export const it: Record<TranslationKey, string> = {
   "stickers.removeFavorite": "TODO",
   "stickers.speed": "TODO",
   "stickers.reducedMotion": "TODO",
+  "shapes.iconify": "Icone online — Iconify",
+  "shapes.iconify.count": "{n} risultati — clic per aggiungere",
+  "shapes.iconify.desc": "Oltre {tot} icone SVG da collezioni con licenza aperta, cercate sul web.",
+  "shapes.iconify.licenses": "Scelte da Immaginia tra le collezioni con licenza aperta: {licenze}",
+  "shapes.iconify.licenses.aria": "Licenze delle collezioni Iconify",
 };

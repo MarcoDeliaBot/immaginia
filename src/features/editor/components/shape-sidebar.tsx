@@ -127,7 +127,17 @@ import { STICKERS } from "@/features/editor/data/stickers";
 import {
   ELENCO_LICENZE_ICONE,
   TOTALE_ICONE,
-} from "@/features/editor/utils/icone-licenze";
+} from "@/features/editor/utils/icone-licenze";import {
+  LICENZE_DISTINTE_ICONIFY,
+  TOTALE_ICONE_ICONIFY,
+  coloreAnteprimaIconify,
+  descrizioneIconify,
+  filtraRisultatoIconify,
+  nomeIconaIconify,
+  urlRicercaIconify,
+  urlSvgIconify,
+} from "@/features/editor/utils/icone-iconify";
+
 import {
   FRAME_CATALOG,
 } from "@/features/editor/utils/frame-shapes";
@@ -593,6 +603,33 @@ export const ShapeSidebar = ({
     });
   };
 
+  // L'inserimento passa dallo stesso `addSvg` delle icone locali: SVG →
+  // gruppo vettoriale colorabile. ⚠️ Silenzioso anche qui: un click che non
+  // inserisce perche' la rete e' caduta resta un click senza effetto, non un
+  // alert — la stessa scelta di `addSticker`.
+  const addIconaIconify = async (id: string) => {
+    const url = urlSvgIconify(id);
+    if (!url) return;
+    try {
+      const res = await fetch(url);
+      if (!res.ok) return;
+      const svg = await res.text();
+      editor?.addSvg(svg, {
+        label: nomeIconaIconify(id),
+        meta: { name: iconMotion === "nessuno" ? "icon" : "animated-icon" },
+        animation:
+          iconMotion === "nessuno"
+            ? undefined
+            : {
+                entry: "ingrandisci",
+                exit: "dissolvenza",
+                loop: iconMotion,
+                duration: 0.6,
+              },
+      });
+    } catch {}
+  };
+
   // Tabelle (#73)
   // Statistiche (27/7, C4): percentuale e didascalia si scelgono PRIMA di
   // mettere la forma nel foglio, cosi' nasce gia' giusta invece di doverla
@@ -743,6 +780,44 @@ export const ShapeSidebar = ({
   const libTutte =
     qq.length >= 2 && iconLib ? iconLib.filter(([label]) => label.includes(qLib)) : [];
   const libMatches = libTutte.slice(0, LIB_MOSTRATE);
+  // ── ICONIFY: il catalogo lungo arriva dalla rete (censimento bucket 1) ──
+  // La libreria locale (12.294 icone) risponde anche offline; questa cerca
+  // su ~219mila icone di collezioni con licenza aperta. La chiamata parte
+  // solo a ricerca fermo da 400ms — una per battuta e` un attacco al CDN,
+  // non una ricerca — e SI DEGRADA IN SILENZIO: se la rete manca la sezione
+  // non compare e la libreria locale resta. ⚠️ `null` copre tre casi che la
+  // UI NON distingue (query corta, zero risultati, rete assente): per un
+  // arricchimento opzionale un messaggio d'errore e` rumore, non onesta`.
+  const [iconifyId, setIconifyId] = useState<string[] | null>(null);
+  useEffect(() => {
+    if (qq.length < 2) {
+      setIconifyId(null);
+      return;
+    }
+    const governo = new AbortController();
+    const attesa = setTimeout(() => {
+      fetch(urlRicercaIconify(qLib), { signal: governo.signal })
+        .then((res) => (res.ok ? res.json() : Promise.reject(new Error("rete"))))
+        .then((dati: { icons?: unknown }) => {
+          const ids = Array.isArray(dati?.icons) ? dati.icons : [];
+          setIconifyId(
+            filtraRisultatoIconify(
+              ids.filter((i): i is string => typeof i === "string"),
+            ),
+          );
+        })
+        .catch(() => {
+          // Una richiesta ABORTITA non deve cancellare i risultati di prima:
+          // l'abort e` il cleanup di una ricerca nuova, che ha gia` i suoi.
+          if (!governo.signal.aborted) setIconifyId(null);
+        });
+    }, 400);
+    return () => {
+      clearTimeout(attesa);
+      governo.abort();
+    };
+  }, [qLib]);
+
   const shapeMatches = SHAPE_CATALOG.filter(
     (s) =>
       !qq ||
@@ -1284,6 +1359,55 @@ export const ShapeSidebar = ({
                   className="aspect-square border rounded-md p-2 hover:border-primary/60 hover:bg-primary/5 transition text-[#453F5C]"
                 >
                   <Icon className="h-full w-full" />
+                </button>
+              ))}
+            </div>
+          </div>
+        )}
+
+        {/* ── ICONIFY (censimento bucket 1): il catalogo lungo, dalla rete ──
+            Sotto la libreria locale, NON mescolata: due fonti, due contratti.
+            Quella locale non ha mai bisogno di rete; da qui ogni icona dice
+            nel titolo da dove viene (`prefisso · Nome · SPDX`). Se la sezione
+            non compare, la rete non c'era: degrado previsto, non difetto. */}
+        {qq.length >= 2 && iconifyId !== null && iconifyId.length > 0 && (
+          <div data-testid="iconify-section">
+            <div className="px-4 pt-2 pb-1">
+              <SectionTitle>{t("shapes.iconify")}</SectionTitle>
+              <p className="text-min text-muted-foreground mt-0.5">
+                {t("shapes.iconify.count", { n: iconifyId.length })}
+              </p>
+              <p className="text-min text-muted-foreground">
+                {t(
+                  "shapes.iconify.desc",
+                  { tot: TOTALE_ICONE_ICONIFY.toLocaleString(lang) },
+                )}
+              </p>
+              <p
+                data-testid="iconify-licenses"
+                role="note"
+                aria-label={t("shapes.iconify.licenses.aria")}
+                className="mt-1 text-[11px] leading-4 text-muted-foreground"
+              >
+                {t("shapes.iconify.licenses", { licenze: LICENZE_DISTINTE_ICONIFY })}
+              </p>
+            </div>
+            <div className="grid grid-cols-6 gap-2 p-4 pt-2">
+              {iconifyId.map((id) => (
+                <button
+                  key={id}
+                  title={descrizioneIconify(id)}
+                  data-testid="iconify-icon"
+                  data-motion={iconMotion}
+                  onClick={() => addIconaIconify(id)}
+                  className="aspect-square border rounded-md p-2 hover:border-primary/60 hover:bg-primary/5 transition text-[#453F5C]"
+                >
+                  <img
+                    src={urlSvgIconify(id, coloreAnteprimaIconify) ?? undefined}
+                    alt=""
+                    loading="lazy"
+                    className="h-full w-full"
+                  />
                 </button>
               ))}
             </div>

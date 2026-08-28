@@ -2794,4 +2794,9 @@ export const mt: Record<TranslationKey, string> = {
   "stickers.removeFavorite": "TODO",
   "stickers.speed": "TODO",
   "stickers.reducedMotion": "TODO",
+  "shapes.iconify": "Idejni mill-internet — Iconify",
+  "shapes.iconify.count": "{n} riżultati — ikklikkja biex iżżid",
+  "shapes.iconify.desc": "Iktar minn {tot} ikona SVG minn kollezzjonijiet b'liċenzja miftuħa — tfittex fuq il-web.",
+  "shapes.iconify.licenses": "Magħżula minn Immaginia fost kollezzjonijiet b'liċenzja miftuħa: {licenze}",
+  "shapes.iconify.licenses.aria": "Liċenzji tal-kollezzjonijiet Iconify",
 };

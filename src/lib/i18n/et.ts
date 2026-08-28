@@ -2794,4 +2794,9 @@ export const et: Record<TranslationKey, string> = {
   "stickers.removeFavorite": "TODO",
   "stickers.speed": "TODO",
   "stickers.reducedMotion": "TODO",
+  "shapes.iconify": "Ikoonid internetist — Iconify",
+  "shapes.iconify.count": "{n} tulemust — lisamiseks klõpsa",
+  "shapes.iconify.desc": "Üle {tot} SVG-ikooni avatud litsentsiga kogudest, otsitakse veebist.",
+  "shapes.iconify.licenses": "Immaginia valik avatud litsentsiga kogude hulgast: {licenze}",
+  "shapes.iconify.licenses.aria": "Iconify kogude litsentsid",
 };

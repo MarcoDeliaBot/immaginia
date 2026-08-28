@@ -2794,4 +2794,9 @@ export const fi: Record<TranslationKey, string> = {
   "stickers.removeFavorite": "TODO",
   "stickers.speed": "TODO",
   "stickers.reducedMotion": "TODO",
+  "shapes.iconify": "Kuvakkeet verkosta — Iconify",
+  "shapes.iconify.count": "{n} tulosta — napsauta lisätäksesi",
+  "shapes.iconify.desc": "Yli {tot} SVG-kuvaketta avoimen lisenssin kokoelmista — haetaan verkosta.",
+  "shapes.iconify.licenses": "Immaginian valitsema avoimen lisenssin kokoelmista: {licenze}",
+  "shapes.iconify.licenses.aria": "Iconify-kokoelmien lisenssit",
 };

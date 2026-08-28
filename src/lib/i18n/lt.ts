@@ -2794,4 +2794,9 @@ export const lt: Record<TranslationKey, string> = {
   "stickers.removeFavorite": "TODO",
   "stickers.speed": "TODO",
   "stickers.reducedMotion": "TODO",
+  "shapes.iconify": "Piktogramos iš interneto — Iconify",
+  "shapes.iconify.count": "{n} rezultatų — spustelėkite, norėdami pridėti",
+  "shapes.iconify.desc": "Daugiau nei {tot} SVG piktogramų iš kolekcijų su atvira licencija — ieškoma internete.",
+  "shapes.iconify.licenses": "Immaginia pasirinko iš kolekcijų su atvira licencija: {licenze}",
+  "shapes.iconify.licenses.aria": "Iconify rinkinių licencijos",
 };

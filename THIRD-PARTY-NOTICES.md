@@ -150,3 +150,17 @@ che il repository contiene.
   da video YouTube. La licenza MIT non le copre.
 - `MoneyPrinterTurbo/resource/fonts/` — Microsoft YaHei e Apple STHeiti: font
   proprietari, redistribuzione a rischio.
+
+## Iconify API (icone in streaming, censimento bucket 1 — 28/8/2026)
+
+Il pannello Elementi cerca icone supplementari tramite l'API pubblica di
+Iconify (https://api.iconify.design). La ricerca e l'inserimento sono limitati
+a una lista chiusa di collezioni con licenza aperta (MIT, Apache-2.0, CC0-1.0,
+ISC), mantenuta con token SPDX in
+`src/features/editor/utils/icone-iconify.ts`; collezioni con licenze copy-left
+o personalizzate sono escluse a monte. Ogni icona inserita in un progetto
+arriva in forma SVG originale, e l'oggetto conserva nel titolo prefisso, nome
+della collezione e token SPDX. Le icone restano coperte dalle rispettive
+licenze delle collezioni, consultabili su
+https://api.iconify.design/collections; per i token SPDX della distribuzione
+vale quanto sopra, senza accorpamenti tra licenze omonime.

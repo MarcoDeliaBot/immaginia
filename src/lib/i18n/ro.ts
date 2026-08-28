@@ -2794,4 +2794,9 @@ export const ro: Record<TranslationKey, string> = {
   "stickers.removeFavorite": "TODO",
   "stickers.speed": "TODO",
   "stickers.reducedMotion": "TODO",
+  "shapes.iconify": "Pictograme online — Iconify",
+  "shapes.iconify.count": "{n} rezultate — dați clic pentru a adăuga",
+  "shapes.iconify.desc": "Peste {tot} pictograme SVG din colecții cu licență deschisă — căutate pe web.",
+  "shapes.iconify.licenses": "Alese de Immaginia dintre colecțiile cu licență deschisă: {licenze}",
+  "shapes.iconify.licenses.aria": "Licențele colecțiilor Iconify",
 };

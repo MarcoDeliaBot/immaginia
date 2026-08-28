@@ -981,4 +981,9 @@ export const enEditor = {
   "table.bordi.nessuno": "None",
   "table.descrizione": "How it is read aloud",
   "table.dati.tagliato": "The file was bigger: {righe} rows and {colonne} columns were kept.",
+  "shapes.iconify": "Icons online — Iconify",
+  "shapes.iconify.count": "{n} results — click to add",
+  "shapes.iconify.desc": "Over {tot} SVG icons from open-licence collections, searched on the web.",
+  "shapes.iconify.licenses": "Chosen by Immaginia among open-licence collections: {licenze}",
+  "shapes.iconify.licenses.aria": "Iconify collection licences",
 } as const;

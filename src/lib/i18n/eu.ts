@@ -2794,4 +2794,9 @@ export const eu: Record<TranslationKey, string> = {
   "stickers.removeFavorite": "TODO",
   "stickers.speed": "TODO",
   "stickers.reducedMotion": "TODO",
+  "shapes.iconify": "Interneteko ikonoak — Iconify",
+  "shapes.iconify.count": "{n} emaitza — egin klik gehitzeko",
+  "shapes.iconify.desc": "{tot} SVG ikono baino gehiago lizentzia irekiko bildumetatik — webean bilatuta.",
+  "shapes.iconify.licenses": "Immaginiak hautatuak, lizentzia irekidun bildumetatik: {licenze}",
+  "shapes.iconify.licenses.aria": "Iconify bildumen lizentziak",
 };

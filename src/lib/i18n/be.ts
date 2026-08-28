@@ -2794,4 +2794,9 @@ export const be: Record<TranslationKey, string> = {
   "stickers.removeFavorite": "TODO",
   "stickers.speed": "TODO",
   "stickers.reducedMotion": "TODO",
+  "shapes.iconify": "Значкі ў інтэрнэце — Iconify",
+  "shapes.iconify.count": "{n} вынікаў — націсніце, каб дадаць",
+  "shapes.iconify.desc": "Больш за {tot} значкоў SVG з калекцый з адкрытай ліцэнзіяй — пошук у сеціве.",
+  "shapes.iconify.licenses": "Абраныя Immaginia сярод калекцый з адкрытай ліцэнзіяй: {licenze}",
+  "shapes.iconify.licenses.aria": "Ліцэнзіі калекцый Iconify",
 };

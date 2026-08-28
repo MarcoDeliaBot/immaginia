@@ -2706,4 +2706,9 @@ export const ar: Record<TranslationKey, string> = {
   "stickers.removeFavorite": "TODO",
   "stickers.speed": "TODO",
   "stickers.reducedMotion": "TODO",
+  "shapes.iconify": "أيقونات من الإنترنت — Iconify",
+  "shapes.iconify.count": "{n} نتيجة — انقر للإضافة",
+  "shapes.iconify.desc": "أكثر من {tot} أيقونة SVG من مجموعات برخصة مفتوحة، نبحث بها في الويب.",
+  "shapes.iconify.licenses": "اختارها Immaginia من بين المجموعات ذات الرخص المفتوحة: {licenze}",
+  "shapes.iconify.licenses.aria": "تراخيص مجموعات Iconify",
 };

@@ -2706,4 +2706,9 @@ export const zh: Record<TranslationKey, string> = {
   "stickers.removeFavorite": "TODO",
   "stickers.speed": "TODO",
   "stickers.reducedMotion": "TODO",
+  "shapes.iconify": "在线图标 — Iconify",
+  "shapes.iconify.count": "{n} 个结果 — 点击添加",
+  "shapes.iconify.desc": "来自开放许可合集的 {tot} 多个 SVG 图标，联网搜索。",
+  "shapes.iconify.licenses": "由 Immaginia 从开放许可合集中挑选：{licenze}",
+  "shapes.iconify.licenses.aria": "Iconify 合集的许可证",
 };

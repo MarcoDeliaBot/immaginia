@@ -2794,4 +2794,9 @@ export const uk: Record<TranslationKey, string> = {
   "stickers.removeFavorite": "TODO",
   "stickers.speed": "TODO",
   "stickers.reducedMotion": "TODO",
+  "shapes.iconify": "Значки з інтернету — Iconify",
+  "shapes.iconify.count": "{n} результатів — натисніть, щоб додати",
+  "shapes.iconify.desc": "Понад {tot} значків SVG із колекцій з відкритою ліцензією — пошук в інтернеті.",
+  "shapes.iconify.licenses": "Вибрано Immaginia серед колекцій з відкритою ліцензією: {licenze}",
+  "shapes.iconify.licenses.aria": "Ліцензії колекцій Iconify",
 };

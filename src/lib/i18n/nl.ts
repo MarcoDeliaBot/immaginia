@@ -2794,4 +2794,9 @@ export const nl: Record<TranslationKey, string> = {
   "stickers.removeFavorite": "TODO",
   "stickers.speed": "TODO",
   "stickers.reducedMotion": "TODO",
+  "shapes.iconify": "Iconen online — Iconify",
+  "shapes.iconify.count": "{n} resultaten — klik om toe te voegen",
+  "shapes.iconify.desc": "Meer dan {tot} SVG-iconen uit collecties met open licentie — online gezocht.",
+  "shapes.iconify.licenses": "Gekozen door Immaginia uit collecties met open licentie: {licenze}",
+  "shapes.iconify.licenses.aria": "Licenties van Iconify-collecties",
 };

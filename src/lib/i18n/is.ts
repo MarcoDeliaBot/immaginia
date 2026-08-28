@@ -2794,4 +2794,9 @@ export const is: Record<TranslationKey, string> = {
   "stickers.removeFavorite": "TODO",
   "stickers.speed": "TODO",
   "stickers.reducedMotion": "TODO",
+  "shapes.iconify": "Tákn af netinu — Iconify",
+  "shapes.iconify.count": "{n} niðurstöður — smelltu til að bæta við",
+  "shapes.iconify.desc": "Yfir {tot} SVG-tákn úr söfnum með opna leyfi — leitað á netinu.",
+  "shapes.iconify.licenses": "Valið af Immaginia úr söfnum með opna leyfi: {licenze}",
+  "shapes.iconify.licenses.aria": "Leyfi Iconify-safna",
 };

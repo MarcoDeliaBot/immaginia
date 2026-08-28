@@ -2794,4 +2794,9 @@ export const hu: Record<TranslationKey, string> = {
   "stickers.removeFavorite": "TODO",
   "stickers.speed": "TODO",
   "stickers.reducedMotion": "TODO",
+  "shapes.iconify": "Ikonok az internetről — Iconify",
+  "shapes.iconify.count": "{n} találat — kattints a hozzáadáshoz",
+  "shapes.iconify.desc": "Több mint {tot} SVG-ikon nyílt licencű gyűjteményekből — az interneten keressük.",
+  "shapes.iconify.licenses": "Az Immaginia választotta nyílt licencű gyűjteményekből: {licenze}",
+  "shapes.iconify.licenses.aria": "Az Iconify-gyűjtemények licencei",
 };
