@@ -114,7 +114,7 @@ const apriEditor = async (config = {}) => {
 
   await p.goto(`${BASE_URL}/editor/uscita-108`, { waitUntil: "domcontentloaded", timeout: 60_000 });
   await p.waitForFunction(() => Boolean(window.__ed), undefined, { timeout: 45_000 });
-  await p.waitForSelector('[data-testid="editor-home"]', { timeout: 20_000 });
+  await p.waitForSelector('[data-testid="editor-back-dashboard"]', { timeout: 20_000 });
   return { p, contesto, stato };
 };
 
@@ -273,7 +273,7 @@ try {
   {
     const { p, contesto } = await apriEditor();
     const raggiungibili = await chiSopraIlCentro(p, [
-      { nome: "editor-home", sel: '[data-testid="editor-home"]' },
+      { nome: "editor-back-dashboard", sel: '[data-testid="editor-back-dashboard"]' },
       { nome: "logo", sel: '[data-testid="editor-back-dashboard-wordmark"]' },
       { nome: "navbar-new", sel: '[data-testid="navbar-new"]' },
     ]);
@@ -283,7 +283,7 @@ try {
 
     // E il clic normale di Playwright, con la conseguenza attesa: niente
     // `force`, niente coordinate inventate, niente scorciatoie da tastiera.
-    await p.click('[data-testid="editor-home"]');
+    await p.click('[data-testid="editor-back-dashboard"]');
     await p.waitForURL(() => fuori(p), { timeout: 15_000 });
     check(fuori(p), "e un clic normale sul comando Home porta davvero fuori");
     await contesto.close();
@@ -292,7 +292,7 @@ try {
   // ── IL COMANDO C'E', SI VEDE, NON COPRE IL FOGLIO, VA A TASTIERA ─────────
   {
     const { p, contesto } = await apriEditor();
-    const scatola = await p.locator('[data-testid="editor-home"]').boundingBox();
+    const scatola = await p.locator('[data-testid="editor-back-dashboard"]').boundingBox();
     const foglio = await p.locator('[data-testid="editor-canvas-area"]').boundingBox();
     check(Boolean(scatola) && scatola.height >= 32, `il comando Home e' sullo schermo (h=${Math.round(scatola?.height)})`);
     const sovrapposto =
@@ -301,8 +301,8 @@ try {
       scatola.y < foglio.y + foglio.height && scatola.y + scatola.height > foglio.y;
     check(!sovrapposto, `il comando non copre l'area del foglio (home y=${Math.round(scatola?.y)} h=${Math.round(scatola?.height)} · foglio y=${Math.round(foglio?.y)})`);
 
-    await p.focus('[data-testid="editor-home"]');
-    const haIlFuoco = await p.evaluate(() => document.activeElement?.getAttribute("data-testid") === "editor-home");
+    await p.focus('[data-testid="editor-back-dashboard"]');
+    const haIlFuoco = await p.evaluate(() => document.activeElement?.getAttribute("data-testid") === "editor-back-dashboard");
     check(haIlFuoco, "il comando prende il fuoco da tastiera");
     await p.keyboard.press("Enter");
     await p.waitForURL(() => fuori(p), { timeout: 15_000 });
@@ -318,8 +318,8 @@ try {
     await p.route("**/api/projects/uscita-108**", (r) =>
       r.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify({ data: PROGETTO }) }));
     await p.goto(`${BASE_URL}/editor/uscita-108`, { waitUntil: "domcontentloaded", timeout: 60_000 });
-    await p.waitForSelector('[data-testid="editor-home"]', { timeout: 45_000 });
-    const s = await p.locator('[data-testid="editor-home"]').boundingBox();
+    await p.waitForSelector('[data-testid="editor-back-dashboard"]', { timeout: 45_000 });
+    const s = await p.locator('[data-testid="editor-back-dashboard"]').boundingBox();
     check(Boolean(s) && s.x >= 0 && s.x + s.width <= 375, `su 375px il comando sta dentro lo schermo (x=${Math.round(s?.x)} w=${Math.round(s?.width)})`);
     check(Boolean(s) && s.height >= 44, `e rispetta il tocco comodo di 44px (h=${Math.round(s?.height)})`);
 
@@ -330,7 +330,7 @@ try {
     // Sul telefono il marchio esteso e' nascosto (`hidden sm:inline-flex`):
     // la porta del logo e' la scintilla, quindi si prova quella.
     const raggiungibiliTelefono = await chiSopraIlCentro(p, [
-      { nome: "editor-home", sel: '[data-testid="editor-home"]' },
+      { nome: "editor-back-dashboard", sel: '[data-testid="editor-back-dashboard"]' },
       { nome: "logo (scintilla)", sel: '[data-testid="editor-back-dashboard"]' },
       { nome: "navbar-new", sel: '[data-testid="navbar-new"]' },
     ]);
@@ -339,7 +339,7 @@ try {
     }
 
     // E un clic normale, con la conseguenza attesa. Niente `force`.
-    await p.click('[data-testid="editor-home"]');
+    await p.click('[data-testid="editor-back-dashboard"]');
     await p.waitForURL(() => fuori(p), { timeout: 15_000 });
     check(fuori(p), "⚠️ e su telefono un clic normale su Home porta davvero fuori");
     await contesto.close();
@@ -351,7 +351,7 @@ try {
     console.log(`INFO · salvataggi prodotti dall'apertura: ${stato.patch.length}`);
     const prima = stato.patch.length;
     await sporca(p);
-    await p.click('[data-testid="editor-home"]');
+    await p.click('[data-testid="editor-back-dashboard"]');
     await p.waitForTimeout(700);
     check(!fuori(p), "durante il salvataggio la pagina resta nell'editor");
     check(stato.patch.length > prima, `il salvataggio parte subito, senza aspettare il debounce (PATCH: ${stato.patch.length})`);
@@ -372,7 +372,7 @@ try {
     // per un motivo che non c'entra niente con la guardia. Misurato il 13/8,
     // e la prima stesura passava solo per fortuna.
     await p.evaluate(() => {
-      const comando = document.querySelector('[data-testid="editor-home"]');
+      const comando = document.querySelector('[data-testid="editor-back-dashboard"]');
       comando.click();
       comando.click();
       comando.click();
@@ -450,7 +450,7 @@ try {
   {
     const { p, contesto, stato } = await apriEditor({ esito: 500 });
     await sporca(p, "questo non deve sparire");
-    await p.click('[data-testid="editor-home"]');
+    await p.click('[data-testid="editor-back-dashboard"]');
     await p.waitForSelector('[data-testid="uscita-dialog"][data-fase="scelta"]', { timeout: 20_000 });
 
     check(!fuori(p), "⚠️ salvataggio fallito: la pagina NON se ne va");
@@ -490,7 +490,7 @@ try {
     const pagine = await p.evaluate(() => window.__ed.getPages().length);
     check(pagine === 2, `il progetto di prova ha due pagine (${pagine})`);
 
-    await p.click('[data-testid="editor-home"]');
+    await p.click('[data-testid="editor-back-dashboard"]');
     await p.waitForSelector('[data-testid="uscita-dialog"][data-fase="scelta"]', { timeout: 20_000 });
     const attesa = p.waitForEvent("download", { timeout: 20_000 });
     await p.click('[data-testid="uscita-scarica"]');
@@ -525,7 +525,7 @@ try {
   {
     const { p, contesto, stato } = await apriEditor({ esito: 500 });
     await sporca(p);
-    await p.click('[data-testid="editor-home"]');
+    await p.click('[data-testid="editor-back-dashboard"]');
     await p.waitForSelector('[data-testid="uscita-dialog"][data-fase="scelta"]', { timeout: 20_000 });
     check(!fuori(p), "col server rotto si resta nell'editor");
     stato.esito = 200; // il server torna in salute
@@ -553,7 +553,7 @@ try {
   {
     const { p, contesto } = await apriEditor({ ritardoMs: 4000 });
     await sporca(p);
-    await p.click('[data-testid="editor-home"]');
+    await p.click('[data-testid="editor-back-dashboard"]');
     await p.waitForSelector('[data-testid="uscita-dialog"][data-fase="salvataggio"]', { timeout: 20_000 });
     await p.keyboard.press("Escape");
     await p.waitForSelector('[data-testid="uscita-dialog"]', { state: "detached", timeout: 10_000 });
@@ -610,7 +610,7 @@ try {
     // pulsante, che non e' una parola tradotta ma un'etichetta fissa.)
     await p.click('[data-testid="newdesign-dialog"] button[aria-label="close"]');
     await p.waitForSelector('[data-testid="newdesign-dialog"]', { state: "detached", timeout: 10_000 });
-    await p.click('[data-testid="editor-home"]');
+    await p.click('[data-testid="editor-back-dashboard"]');
     await p.waitForURL(() => fuori(p), { timeout: 15_000 });
     check(fuori(p), "⚠️ dopo una creazione fallita si puo' ancora uscire");
     await contesto.close();
@@ -740,7 +740,7 @@ try {
     );
     await Promise.all([
       attesaSalvataggio,
-      p.click('[data-testid="editor-home"]', { noWaitAfter: true }),
+      p.click('[data-testid="editor-back-dashboard"]', { noWaitAfter: true }),
     ]);
     check(!fuori(p), "⚠️ e Home non porta fuori con il titolo ancora per strada");
     await p.waitForURL(() => fuori(p), { timeout: 25_000 });
@@ -809,7 +809,7 @@ try {
     await p.keyboard.press("Enter");
     await p.waitForTimeout(1500);
     check(await sporcoSecondoLEditor(p), "una rinomina fallita lascia il progetto sporco");
-    await p.click('[data-testid="editor-home"]');
+    await p.click('[data-testid="editor-back-dashboard"]');
     await p.waitForSelector('[data-testid="uscita-dialog"][data-fase="scelta"]', { timeout: 20_000 });
     const motivo = await p.getAttribute('[data-testid="uscita-dialog"]', "data-motivo");
     check(motivo === "errore", `la finestra dichiara un errore esplicito (${motivo})`);
@@ -824,7 +824,7 @@ try {
   {
     const { p, contesto, stato } = await apriEditor({ ritardoMs: 30_000 });
     await sporca(p, "richiesta che non torna");
-    await p.click('[data-testid="editor-home"]');
+    await p.click('[data-testid="editor-back-dashboard"]');
     await p.waitForSelector('[data-testid="uscita-dialog"][data-fase="scelta"]', {
       timeout: 30_000,
     });
@@ -850,7 +850,7 @@ try {
   {
     const { p, contesto } = await apriEditor({ ritardoMs: 4000 });
     await sporca(p);
-    await p.click('[data-testid="editor-home"]');
+    await p.click('[data-testid="editor-back-dashboard"]');
     await p.waitForSelector('[data-testid="uscita-dialog"][data-fase="salvataggio"]', { timeout: 20_000 });
     await p.click('[data-testid="uscita-resta"]');
     await p.waitForSelector('[data-testid="uscita-dialog"]', { state: "detached", timeout: 10_000 });
@@ -873,7 +873,7 @@ try {
     // Si arriva DA una pagina vera, cosi' «indietro» ha un posto dove tornare.
     await p.goto(`${BASE_URL}/dashboard`, { waitUntil: "domcontentloaded", timeout: 60_000 });
     await p.goto(`${BASE_URL}/editor/uscita-108`, { waitUntil: "domcontentloaded", timeout: 60_000 });
-    await p.waitForSelector('[data-testid="editor-home"]', { timeout: 45_000 });
+    await p.waitForSelector('[data-testid="editor-back-dashboard"]', { timeout: 45_000 });
 
     await p.goBack();
     await p.waitForTimeout(1500);
@@ -913,7 +913,7 @@ try {
     await p.goto(`${BASE_URL}/dashboard`, { waitUntil: "domcontentloaded", timeout: 60_000 });
     await p.goto(`${BASE_URL}/editor/uscita-108`, { waitUntil: "domcontentloaded", timeout: 60_000 });
     await p.waitForFunction(() => Boolean(window.__ed), undefined, { timeout: 45_000 });
-    await p.waitForSelector('[data-testid="editor-home"]', { timeout: 20_000 });
+    await p.waitForSelector('[data-testid="editor-back-dashboard"]', { timeout: 20_000 });
     await p.evaluate(() => window.__ed.addText("lavoro da difendere"));
     await p.waitForTimeout(200);
 
@@ -964,7 +964,7 @@ try {
     // Si arriva DA una pagina vera, cosi' «indietro» ha un posto dove tornare.
     await p.goto(`${BASE_URL}/dashboard`, { waitUntil: "domcontentloaded", timeout: 60_000 });
     await p.goto(`${BASE_URL}/editor/uscita-108`, { waitUntil: "domcontentloaded", timeout: 60_000 });
-    await p.waitForSelector('[data-testid="editor-home"]', { timeout: 45_000 });
+    await p.waitForSelector('[data-testid="editor-back-dashboard"]', { timeout: 45_000 });
 
     // Solo il titolo, e il fuoco resta nel campo: nessun blur, nessun Invio.
     await p.click('[data-testid="editor-navbar"] input');
@@ -1109,7 +1109,7 @@ try {
 
     await p.goto(`${BASE_URL}/editor/uscita-108`, { waitUntil: "domcontentloaded", timeout: 60_000 });
     await p.waitForFunction(() => Boolean(window.__ed), undefined, { timeout: 45_000 });
-    await p.waitForSelector('[data-testid="editor-home"]', { timeout: 20_000 });
+    await p.waitForSelector('[data-testid="editor-back-dashboard"]', { timeout: 20_000 });
     const campo = '[data-testid="editor-navbar"] input';
 
     await p.evaluate(() => window.__ed.addText("DISEGNO NUOVO"));
@@ -1149,7 +1149,7 @@ try {
       (await p.locator('[data-testid="uscita-dialog"]').count()) === 0,
       "nessuna finestra d'errore e' comparsa",
     );
-    await p.click('[data-testid="editor-home"]');
+    await p.click('[data-testid="editor-back-dashboard"]');
     await p.waitForURL(() => fuori(p), { timeout: 20_000 });
     check(fuori(p), "e Home porta fuori subito, senza scelte da fare");
     await contesto.close();
@@ -1206,7 +1206,7 @@ try {
 
     await p.goto(`${BASE_URL}/editor/uscita-108`, { waitUntil: "domcontentloaded", timeout: 60_000 });
     await p.waitForFunction(() => Boolean(window.__ed), undefined, { timeout: 45_000 });
-    await p.waitForSelector('[data-testid="editor-home"]', { timeout: 20_000 });
+    await p.waitForSelector('[data-testid="editor-back-dashboard"]', { timeout: 20_000 });
 
     await p.fill('[data-testid="editor-navbar"] input', "Rinomina appesa");
     await p.keyboard.press("Enter");
@@ -1221,7 +1221,7 @@ try {
     check(disegniPrima === 0, `il disegno e' in coda dietro la rinomina, non partito (${disegniPrima})`);
 
     // L'attesa scade davvero: la scelta che compare e' quella ambigua.
-    await p.click('[data-testid="editor-home"]');
+    await p.click('[data-testid="editor-back-dashboard"]');
     await p.waitForSelector('[data-testid="uscita-dialog"][data-fase="scelta"]', { timeout: 40_000 });
     const motivo = await p.getAttribute('[data-testid="uscita-dialog"]', "data-motivo");
     check(motivo === "ambiguo", `con la richiesta appesa l'esito e' ambiguo (${motivo})`);
@@ -1282,13 +1282,13 @@ try {
     });
     await p.goto(`${BASE_URL}/demo`, { waitUntil: "domcontentloaded", timeout: 60_000 });
     await p.waitForFunction(() => Boolean(window.__ed), undefined, { timeout: 45_000 });
-    await p.waitForSelector('[data-testid="editor-home"]', { timeout: 20_000 });
+    await p.waitForSelector('[data-testid="editor-back-dashboard"]', { timeout: 20_000 });
     await p.evaluate(() => window.__ed.addText("prova in demo"));
     await p.waitForTimeout(1800); // si lascia scadere il debounce da 500 ms
     await p.evaluate(() => window.__ed.addText("e un altro"));
     await p.waitForTimeout(1800);
 
-    await p.click('[data-testid="editor-home"]');
+    await p.click('[data-testid="editor-back-dashboard"]');
     await p.waitForSelector('[data-testid="uscita-dialog"][data-fase="scelta"]', { timeout: 20_000 });
     const motivo = await p.getAttribute('[data-testid="uscita-dialog"]', "data-motivo");
     check(motivo === "demo", `in demo la finestra dichiara la demo, non un errore (${motivo})`);
