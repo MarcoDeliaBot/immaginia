@@ -1,0 +1,80 @@
+:root {
+  --img-frame-bg-top: #F7FBFF;
+  --img-frame-bg-bottom: #EEF5FF;
+  --img-frame-border: #8CB8F5;
+  --img-frame-border-hover: #6FA4F2;
+  --img-frame-border-drag: #5F91F0;
+  --img-frame-text-strong: #173A78;
+  --img-frame-text-muted: #667399;
+  --img-frame-icon-stroke: #7DA8EE;
+  --img-frame-icon-fill: #DCEAFE;
+  --img-frame-plus: #3972CB;
+  --img-frame-sparkle: #A9C9FA;
+  --img-frame-focus: #6E55D8;
+  --img-frame-error: #D96A74;
+  --img-frame-radius: 22px;
+  --img-frame-ease: cubic-bezier(.2,.7,.2,1);
+  --img-frame-duration: 160ms;
+}
+
+.image-frame-empty-state {
+  position: relative;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  border: 1.5px dashed var(--img-frame-border);
+  border-radius: var(--img-frame-radius);
+  background:
+    radial-gradient(circle at 50% 38%, rgba(255,255,255,.72) 0%, rgba(255,255,255,0) 46%),
+    linear-gradient(180deg, var(--img-frame-bg-top) 0%, var(--img-frame-bg-bottom) 100%);
+  cursor: pointer;
+  transition:
+    border-color var(--img-frame-duration) var(--img-frame-ease),
+    background var(--img-frame-duration) var(--img-frame-ease),
+    box-shadow var(--img-frame-duration) var(--img-frame-ease);
+}
+
+.image-frame-empty-state:hover {
+  border-color: var(--img-frame-border-hover);
+}
+
+.image-frame-empty-state:focus-visible {
+  outline: 3px solid var(--img-frame-focus);
+  outline-offset: 2px;
+  box-shadow: 0 0 0 2px #fff;
+}
+
+.image-frame-empty-state[data-dragging="true"] {
+  border-width: 2px;
+  border-color: var(--img-frame-border-drag);
+  background:
+    radial-gradient(circle at 50% 38%, rgba(255,255,255,.78) 0%, rgba(255,255,255,0) 48%),
+    linear-gradient(180deg, #F2F8FF 0%, #EAF3FF 100%);
+  box-shadow: inset 0 0 0 1px rgba(95,145,240,.08), inset 0 0 26px rgba(95,145,240,.06);
+}
+
+.image-frame-empty-state__content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.image-frame-empty-state__illustration {
+  transition: transform var(--img-frame-duration) var(--img-frame-ease), filter var(--img-frame-duration) var(--img-frame-ease);
+}
+
+.image-frame-empty-state:hover .image-frame-empty-state__illustration {
+  transform: translateY(-2px) scale(1.015);
+}
+
+.image-frame-empty-state[data-dragging="true"] .image-frame-empty-state__illustration {
+  transform: translateY(-2px) scale(1.04);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .image-frame-empty-state,
+  .image-frame-empty-state__illustration {
+    transition: none !important;
+  }
+}

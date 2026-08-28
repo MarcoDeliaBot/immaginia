@@ -8,7 +8,7 @@
 > nella stessa graduatoria. Il criterio resta il costo di lasciarle aperte un
 > mese. Le completate stanno sotto e non rientrano in coda.
 >
-> Aggiornato: 2026-08-27
+> Aggiornato: 2026-08-28
 
 ## Legenda fissa
 
@@ -27,7 +27,7 @@
 
 | Totale attivo | Non iniziate | Parziali | In lavorazione | Bloccate | Posso farle io | Condivise/esterne |
 |---:|---:|---:|---:|---:|---:|---:|
-| **117** | **23** | **71** | **1** | **22** | **73** | **44** |
+| **119** | **25** | **71** | **1** | **22** | **75** | **44** |
 
 ## Lista operativa completa, in ordine di priorità
 
@@ -150,9 +150,11 @@
 | **115** | 🔴 **NON INIZIATA** | 🤖 Io | **238** | **Una libreria di musiche libere nello Studio Video — *da Polotno, chiesta da Marco il 26/8*** | Stato: 🔴 NON INIZIATA. Tipi: ✨ nuova implementazione. La strada senza chiave: Openverse Audio (api.openverse.org, CC — ricerca senza chiave, filtri CC0/BY, anteprima dalle CDN delle fonti). Tab «Musica» nel pannello… |
 | **116** | 🔴 **NON INIZIATA** | 🤖 Io | **239** | **Animazioni oggetto e gruppo — *da Polotno docs, approvate da Marco il 27/8*** | Stato: 🔴 NON INIZIATA. Tipi: ✨ nuova implementazione · 🎨 UX. Entrata, uscita e loop come proprietà dell'oggetto (obj.animation), gruppi con animazioni proprie composte sopra i figli, anteprima play/stop a scena. Nella… |
 | **117** | 🔴 **NON INIZIATA** | 🤖 Io | **240** | **Export PSD con livelli — *da Polotno/fork Pi3AI, richiesto dall'analisi di Marco il 27/8*** | L'import della 29b resta la metà lettura: questa chiude il cerchio scrivendo. |
+| **118** | 🔴 **NON INIZIATA** | 🤖 Io | **242** | **/genera-immagini — «Apri nell'editor» porta nel campo note tutti i dettagli della generazione — *richiesta di Marco il 28/8*** | Quando dalla pagina /genera-immagini si clicca «Apri nell'editor», il progetto che nasce deve portarsi nel campo note tutti i dettagli disponibili della generazione: prompt completo, proporzioni (es. |
+| **119** | 🔴 **NON INIZIATA** | 🤖 Io | **243** | **Cornici immagine — stato vuoto «Card Elegant» azzurro — *capitolato allegato da Marco il 28/8*** | Stato: 🔴 NON INIZIATA. Tipi: 🎨 miglioramento grafico/UX. Il capitolato completo (prompt master, UI spec developer-ready, spec JSON, token CSS, SVG dell'illustrazione, mockup) sta in d… |
 
 <details>
-<summary><strong>Apri i dettagli completi delle 117 attività</strong></summary>
+<summary><strong>Apri i dettagli completi delle 119 attività</strong></summary>
 
 ### 1 · 132 · Modalità giorno/notte unica in tutto il sito — *chiesta da Marco il 13/8 dopo il collaudo di /roadmap*
 
@@ -1357,6 +1359,26 @@
 **Prossimo passo:** L'import della 29b resta la metà lettura: questa chiude il cerchio scrivendo.
 
 **Confine completo:** Stato: 🔴 NON INIZIATA. Tipi: ✨ nuova implementazione · 🔧 tecnico. Scrittura PSD a livelli veri via ag-psd (MIT, browser): ogni livello Fabric = un livello PSD, testo come layer testo dove il font lo permette, raster come immagine. L'import della 29b resta la metà lettura: questa chiude il cerchio scrivendo. Il fork Pi3AI non si copia (nessuna licenza): si studia il comportamento. Criteri: file .psd esportato apribile in Photoshop con livelli separati; round-trip import→export→import conserva struttura; tetto peso rispettato. Collegamenti: #29b, #115, #154.
+
+---
+
+### 118 · 242 · /genera-immagini — «Apri nell'editor» porta nel campo note tutti i dettagli della generazione — *richiesta di Marco il 28/8*
+
+**🔴 NON INIZIATA** · **🤖 Io**
+
+**Prossimo passo:** Quando dalla pagina /genera-immagini si clicca «Apri nell'editor», il progetto che nasce deve portarsi nel campo note tutti i dettagli disponibili della generazione: prompt completo, proporzioni (es.
+
+**Confine completo:** Stato: 🔴 NON INIZIATA. Tipi: ✨ nuova implementazione · 🔧 tecnico. Quando dalla pagina /genera-immagini si clicca «Apri nell'editor», il progetto che nasce deve portarsi nel campo note tutti i dettagli disponibili della generazione: prompt completo, proporzioni (es. Quadrato 1:1, Orizzontale 16:9), stile (Archetipo, Fotografia, Illustrazione, Acquerello, Minimalista, Design a matita), modello, tempo di resa, utente che l'ha generata, data e ora. Confine: il campo note è di chi usa il prodotto, non un log tecnico — testo leggibile, niente dati sensibili altrui. Criteri: un progetto nato da «Apri nell'editor» mostra le sue origini; i dettagli sopravvivono a salvataggio e riapertura. Prove: generare, aprire nell'editor, leggere il campo note, salvare e riaprire.
+
+---
+
+### 119 · 243 · Cornici immagine — stato vuoto «Card Elegant» azzurro — *capitolato allegato da Marco il 28/8*
+
+**🔴 NON INIZIATA** · **🤖 Io**
+
+**Prossimo passo:** Stato: 🔴 NON INIZIATA. Tipi: 🎨 miglioramento grafico/UX. Il capitolato completo (prompt master, UI spec developer-ready, spec JSON, token CSS, SVG dell'illustrazione, mockup) sta in d…
+
+**Confine completo:** Stato: 🔴 NON INIZIATA. Tipi: 🎨 miglioramento grafico/UX. Il capitolato completo (prompt master, UI spec developer-ready, spec JSON, token CSS, SVG dell'illustrazione, mockup) sta in docs/capitolati/voce-243-cornici-empty-state/ ed è la source of truth. In una riga: ogni cornice vuota comunica in meno di un secondo che accetta una foto — trascinarla, cliccarci per sceglierla, o cliccare una foto della sidebar con la cornice selezionata. Fondo azzurrino (#F7FBFF→#EEF5FF), bordo tratteggiato 1.5px #8CB8F5, pittogramma «foto + plus» proprietario con sparkle, densità large/medium/compact per dimensione della cornice (container queries), stati hover/drag-over («Rilascia la foto qui»)/focus (anello viola #6E55D8)/loading/success/error/disabilitato, tastiera Enter/Space, aria-label, prefers-reduced-motion. Al riempimento: cover + clipping alla forma, sparisce ogni UI di invito. ⚠️ Fuori confine: layout generale, sidebar, forme, logica di salvataggio. Colori dal capitolato armonizzati coi token esistenti (preferire i token dove esistono già). Prove: rettangoli e forme (cerchio, cuore, stella, esagono, arco), cornice piccolissima, drag dal desktop, file picker, tastiera, file non valido, tema scuro.
 
 ---
 

@@ -1,0 +1,70 @@
+{
+  "component": "ImageFrameEmptyState",
+  "version": "1.0.0",
+  "referenceViewport": {"width": 1448, "height": 1086, "aspectRatio": "4:3"},
+  "goal": "Communicate immediately that an empty frame accepts an image via drag-and-drop, click-to-upload, or assignment from the Images sidebar.",
+  "visual": {
+    "radiusPx": 22,
+    "border": {"widthPx": 1.5, "style": "dashed", "dashPx": 8, "gapPx": 6},
+    "background": {"top": "#F7FBFF", "bottom": "#EEF5FF"},
+    "colors": {
+      "borderDefault": "#8CB8F5",
+      "borderHover": "#6FA4F2",
+      "borderDrag": "#5F91F0",
+      "textStrong": "#173A78",
+      "textMuted": "#667399",
+      "iconStroke": "#7DA8EE",
+      "iconFill": "#DCEAFE",
+      "plus": "#3972CB",
+      "sparkle": "#A9C9FA",
+      "focus": "#6E55D8",
+      "error": "#D96A74"
+    }
+  },
+  "variants": {
+    "large": {
+      "minWidthPx": 320,
+      "minHeightPx": 300,
+      "illustrationWidthPx": [150, 170],
+      "copy": {
+        "primary": "Trascina la tua foto qui",
+        "secondary": "o clicca per inserire un’immagine"
+      }
+    },
+    "medium": {
+      "minWidthPx": 180,
+      "minHeightPx": 160,
+      "illustrationWidthPx": [110, 135],
+      "copy": {"primary": "Clicca per inserire un’immagine"}
+    },
+    "compact": {
+      "illustrationWidthPx": [72, 92],
+      "copy": null
+    }
+  },
+  "states": {
+    "default": {"cursor": "pointer"},
+    "hover": {"iconTranslateYPx": -2, "iconScale": 1.015, "durationMs": 160},
+    "active": {"iconScale": 0.985, "durationMs": 90},
+    "dragOver": {"borderWidthPx": 2, "iconScale": 1.04, "copyPrimary": "Rilascia la foto qui", "durationMs": 140},
+    "loading": {"preferLocalPreview": true, "showProgress": true},
+    "success": {"transition": "crossfade", "durationMs": 160, "objectFit": "cover"},
+    "error": {"message": "Immagine non caricata. Riprova."},
+    "disabled": {"opacity": 0.58}
+  },
+  "accessibility": {
+    "keyboardActivation": ["Enter", "Space"],
+    "ariaLabel": "Inserisci un’immagine in questa cornice",
+    "focusVisible": true,
+    "reducedMotion": true,
+    "errorLiveRegion": "polite"
+  },
+  "acceptedImageTypes": ["image/jpeg", "image/png", "image/webp", "image/heic"],
+  "implementationNotes": [
+    "Reuse existing frame geometry/mask system.",
+    "Prefer inline SVG for the placeholder illustration.",
+    "Use container queries for internal density when available.",
+    "Do not introduce new dependencies unless unavoidable.",
+    "When a frame is filled, remove all empty-state UI and use editor selection styling only."
+  ]
+}

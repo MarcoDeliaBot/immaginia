@@ -1,0 +1,42 @@
+<svg width="160" height="140" viewBox="0 0 160 140" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="cardFill" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#FFFFFF" stop-opacity="0.96"/>
+      <stop offset="1" stop-color="#EEF5FF" stop-opacity="0.88"/>
+    </linearGradient>
+    <linearGradient id="mountainFill" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#CFE1FF"/>
+      <stop offset="1" stop-color="#8DB6F6"/>
+    </linearGradient>
+    <filter id="shadow" x="-30%" y="-30%" width="160%" height="180%">
+      <feDropShadow dx="0" dy="5" stdDeviation="6" flood-color="#4D76B7" flood-opacity="0.14"/>
+    </filter>
+  </defs>
+
+  <g opacity="0.78" fill="#A9C9FA">
+    <path d="M24 26c0-5 2-7 7-7-5 0-7-2-7-7 0 5-2 7-7 7 5 0 7 2 7 7Z"/>
+    <path d="M133 35c0-4 1.6-5.6 5.6-5.6-4 0-5.6-1.6-5.6-5.6 0 4-1.6 5.6-5.6 5.6 4 0 5.6 1.6 5.6 5.6Z"/>
+    <circle cx="124" cy="18" r="2.5"/>
+  </g>
+
+  <g transform="translate(38 24) rotate(-6 38 35)" opacity="0.62" filter="url(#shadow)">
+    <rect x="0.75" y="0.75" width="76.5" height="69.5" rx="12.25" fill="url(#cardFill)" stroke="#A9C6F4" stroke-width="1.5"/>
+  </g>
+
+  <g transform="translate(49 31)" filter="url(#shadow)">
+    <rect x="0.9" y="0.9" width="78.2" height="73.2" rx="12.1" fill="url(#cardFill)" stroke="#7DA8EE" stroke-width="1.8"/>
+    <circle cx="27" cy="23" r="6.5" fill="#AFCBF7"/>
+    <path d="M12 62 31 39l12 14 10-11 16 20H12Z" fill="url(#mountainFill)"/>
+  </g>
+
+  <g filter="url(#shadow)">
+    <circle cx="118" cy="99" r="25" fill="#F8FBFF" stroke="#B7D2FA" stroke-width="1.5"/>
+    <path d="M118 88v22M107 99h22" stroke="#3972CB" stroke-width="4.5" stroke-linecap="round"/>
+  </g>
+
+  <g opacity="0.72" fill="#A9C9FA">
+    <path d="M33 101c0-4.4 1.8-6.2 6.2-6.2-4.4 0-6.2-1.8-6.2-6.2 0 4.4-1.8 6.2-6.2 6.2 4.4 0 6.2 1.8 6.2 6.2Z"/>
+    <circle cx="27" cy="117" r="2.4"/>
+    <circle cx="144" cy="77" r="2"/>
+  </g>
+</svg>
