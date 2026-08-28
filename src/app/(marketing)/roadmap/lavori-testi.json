@@ -487,16 +487,15 @@
     },
     {
       "voci": [
-        "244",
-        "245"
+        "244"
       ],
       "en": {
-        "title": "Hundreds of ready-made text styles, governed from the admin panel",
-        "text": "The text panel grows past a hundred styles — pairings and effect presets — searchable and paginated, and the admin panel will add, edit, duplicate and remove them."
+        "title": "Hundreds of ready-made text styles",
+        "text": "The text panel grows past a hundred styles — pairings and effect presets — searchable and paginated, so the right look is one click away."
       },
       "it": {
-        "title": "Centinaia di stili di testo pronti, governati dal pannello di amministrazione",
-        "text": "Il pannello Testo cresce oltre un centinaio di stili — coppie tipografiche e preset di effetto — con ricerca e paginazione, e dall'Admin si potranno aggiungere, modificare, duplicare ed eliminare."
+        "title": "Centinaia di stili di testo pronti",
+        "text": "Il pannello Testo cresce oltre un centinaio di stili — coppie tipografiche e preset di effetto — con ricerca e paginazione: l'aspetto giusto è a un clic."
       }
     }
   ]

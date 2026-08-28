@@ -171,6 +171,10 @@ const en: ContenutiRoadmap = {
       title: "The generator hands its story to the editor",
       text: "Projects opened from the image generator carry prompt, format, style, model, timing and author in the notes.",
     },
+    {
+      title: "Hundreds of ready-made text styles",
+      text: "The text panel grows past a hundred styles — pairings and effect presets — searchable and paginated, so the right look is one click away.",
+    },
   ],
 };
 
@@ -280,6 +284,10 @@ const it: ContenutiRoadmap = {
     {
       title: "Il generatore consegna la sua storia all’editor",
       text: "I progetti aperti dal generatore portano nelle note prompt, formato, stile, modello, tempo e autore.",
+    },
+    {
+      title: "Centinaia di stili di testo pronti",
+      text: "Il pannello Testo cresce oltre un centinaio di stili — coppie tipografiche e preset di effetto — con ricerca e paginazione: l'aspetto giusto è a un clic.",
     },
   ],
 };
