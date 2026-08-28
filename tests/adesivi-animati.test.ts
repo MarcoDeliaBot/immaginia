@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { readFileSync, existsSync } from "node:fs";
+import { readFileSync, existsSync, readdirSync } from "node:fs";
 import { join } from "node:path";
 import { describe, it } from "node:test";
 
@@ -8,6 +8,14 @@ import {
   type AdesivoAnimato,
 } from "../src/features/editor/data/adesivi-animati";
 import { STICKERS } from "../src/features/editor/data/stickers";
+import {
+  presetEffettivo,
+  velocitaConsentita,
+  VELOCITA,
+  RECENT_MAX,
+  FAV_MAX,
+} from "../src/features/editor/utils/sticker-preferiti";
+import { DURATA_MIN, DURATA_MAX } from "../src/features/editor/utils/animation";
 
 // ─────────────────────────────────────────────────────────────────────────────
 // ADESIVI ANIMATI (#140) — la collezione non può mentire sulla provenienza.
@@ -81,6 +89,97 @@ describe("adesivi animati (#140)", () => {
       assert.ok(typeof riga.gif === "boolean", `${a.id}: gif non booleano`);
       assert.ok(typeof riga.pdf === "boolean", `${a.id}: pdf non booleano`);
       assert.ok(typeof riga.staticFallback === "boolean", `${a.id}: fallback non booleano`);
+    }
+  });
+});
+
+// ─────────────────────────────────────────────────────────────────────────────
+// TERZA TRANCHE (#140) — preferiti, recenti, velocità e «riduci movimento».
+//
+// La regola vive in utils/sticker-preferiti.ts come funzione pura apposta:
+// qui si verifica per intero, senza aprire un browser.
+// ─────────────────────────────────────────────────────────────────────────────
+describe("adesivi animati, terza tranche: velocità e movimento ridotto (#140)", () => {
+  it("la velocità divide la durata del preset e resta nei limiti del modello temporale", () => {
+    for (const a of ADESIVI_ANIMATI) {
+      for (const v of VELOCITA) {
+        const effetto = presetEffettivo(a.preset, v, false);
+        assert.ok(effetto, `${a.id} @ ${v}×: preset mancante`);
+        assert.equal(effetto.loop, a.preset.loop, `${a.id} @ ${v}×: loop cambiato`);
+        const durata = effetto.duration;
+        assert.ok(
+          durata !== undefined && durata >= DURATA_MIN && durata <= DURATA_MAX,
+          `${a.id} @ ${v}×: durata ${effetto.duration} fuori da [${DURATA_MIN}, ${DURATA_MAX}]`,
+        );
+      }
+    }
+  });
+
+  it("2× significa ciclo della metà, 0.5× ciclo del doppio", () => {
+    const a = ADESIVI_ANIMATI[0];
+    const normale = presetEffettivo(a.preset, 1, false)?.duration ?? 0;
+    assert.ok(
+      Math.abs((presetEffettivo(a.preset, 2, false)?.duration ?? 0) - normale / 2) < 1e-9,
+      "2× non dimezza la durata",
+    );
+    assert.ok(
+      Math.abs((presetEffettivo(a.preset, 0.5, false)?.duration ?? 0) - normale * 2) < 1e-9,
+      "0.5× non raddoppia la durata",
+    );
+  });
+
+  it("«riduci movimento» restituisce il fallback statico, mai un'animazione forzata", () => {
+    for (const a of ADESIVI_ANIMATI) {
+      for (const v of VELOCITA) {
+        assert.equal(
+          presetEffettivo(a.preset, v, true),
+          undefined,
+          `${a.id} @ ${v}×: animazione non tolta col movimento ridotto`,
+        );
+      }
+    }
+    assert.equal(presetEffettivo(undefined, 1, false), undefined, "sticker fermo con preset assente");
+  });
+
+  it("una velocità sporca dal localStorage torna a 1, non a un moltiplicatore a caso", () => {
+    assert.equal(velocitaConsentita(7), 1);
+    assert.equal(velocitaConsentita(null), 1);
+    assert.equal(velocitaConsentita(Number.NaN), 1);
+    assert.equal(velocitaConsentita("2"), 2);
+    assert.equal(velocitaConsentita(1.5), 1.5);
+  });
+
+  it("i confini delle liste sono dichiarati nel modulo, non indovinati nel pannello", () => {
+    assert.equal(RECENT_MAX, 10);
+    assert.equal(FAV_MAX, 50);
+  });
+
+  it("le sette chiavi della tranche esistono tradotte in tutte le lingue, mai più «TODO»", () => {
+    const CHIAVI = [
+      "stickers.favorites",
+      "stickers.recents",
+      "stickers.all",
+      "stickers.addFavorite",
+      "stickers.removeFavorite",
+      "stickers.speed",
+      "stickers.reducedMotion",
+    ];
+    const dir = join(process.cwd(), "src", "lib", "i18n");
+    // en.ts è il dizionario base, senza le chiavi dell'editor: le 36 attese
+    // sono i 35 paesi + en-editor.ts (dove sta l'inglese dell'editor).
+    const dizionari = readdirSync(dir).filter(
+      (f) => f === "en-editor.ts" || (/^[a-z]{2}\.ts$/.test(f) && f !== "en.ts"),
+    );
+    assert.ok(dizionari.length >= 36, `attesi almeno 36 dizionari, trovati ${dizionari.length}`);
+    for (const f of dizionari) {
+      const testo = readFileSync(join(dir, f), "utf8");
+      for (const k of CHIAVI) {
+        const riga = testo.split("\n").find((r) => r.includes(`"${k}":`));
+        assert.ok(riga, `${f}: chiave ${k} mancante`);
+        const valore = /: "((?:[^"\\]|\\.)*)"/.exec(riga)?.[1] ?? "";
+        assert.ok(valore.length > 0, `${f}: ${k} vuota`);
+        assert.notEqual(valore, "TODO", `${f}: ${k} ancora segnaposto`);
+      }
     }
   });
 });
