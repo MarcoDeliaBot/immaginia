@@ -4869,6 +4869,7 @@ const CODA_CANONICA = [
   { voce: 242, nome: "genera immagini apri nell editor note", stato: "Apri nell'editor: le note portano i dettagli della generazione", pubblica: null },
   { voce: 244, nome: "stili di testo a centinaia", stato: "Stili di testo: da 23 a centinaia, navigabili", pubblica: null },
   { voce: 245, nome: "stili governati da admin", stato: "Gli stili si governano da Admin: CRUD completo", pubblica: null },
+  { voce: 246, nome: "censimento app e integrazioni", stato: "Il censimento delle app: cosa esiste gratis e come entra da noi", pubblica: null },
   // ── 22/8, notte: sette voci MISURATE e non riparate dai tre cantieri in
   // parallelo. Tutte `pubblica: null`: sono difetti di contrasto e debiti di
   // nome, non promesse a chi usa Immaginia.
