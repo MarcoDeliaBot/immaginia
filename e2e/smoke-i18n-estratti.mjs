@@ -186,6 +186,11 @@ const PAGINE = {
   toolbar: ["/demo"],
   wand: ["/demo"],
   watermark: ["/demo"],
+  // ⚠️ Gruppo nato il 28/8 con la voce 243: le chiavi `frame.*` NON sono
+  // nodi di testo — si DISEGNANO dentro la cornice vuota sul canvas
+  // (fillText del segnaposto). La pagina dove «si vedono» è l'editor della
+  // demo: il pittogramma e i testi d'invito sono lì, dipinti.
+  frame: ["/demo"],
 };
 
 const dirI18n = path.join(process.cwd(), "src", "lib", "i18n");
@@ -210,6 +215,16 @@ for (const g of gruppi) {
 
 const browser = await chromium.launch(launchOptions);
 const ctx = await browser.newContext({ locale: "en-US" });
+
+// VOCE 243: il gruppo «frame» si vede nell'editor della demo, ma SOLO con il
+// pannello Cornici aperto (nella rail di default è spento). Con il pannello
+// acceso la pagina mostra i suggerimenti del gruppo, e il pittogramma con i
+// suoi testi è disegnato nella cornice vuota.
+await ctx.addInitScript(() => {
+  try {
+    localStorage.setItem("imm-rail-prefs", JSON.stringify({ frames: true }));
+  } catch {}
+});
 
 // Una chiave grezza si riconosce da sola: prefisso noto, punto, e nessuno
 // spazio. Il confronto è ristretto ai prefissi ESTRATTI, così una frase inglese
@@ -237,6 +252,12 @@ for (const [gruppo, pagine] of Object.entries(PAGINE)) {
       await page.goto(BASE_URL + url, { waitUntil: "domcontentloaded", timeout: 30_000 });
       // Il dizionario si carica dopo il mount: senza attesa si legge la pagina
       // prima che `t()` abbia qualcosa da dire, e ogni chiave sembra grezza.
+      // L'editor della demo monta pigro (fabric, dizionari extra): il
+      // DOMContentLoaded lo becca ancora sul giradischi. Si aspetta che la
+      // rete si acquieti — con il vecchio attesa come minimo garantito.
+      await page
+        .waitForLoadState("networkidle", { timeout: 8_000 })
+        .catch(() => {});
       await page.waitForTimeout(1200);
       testo = await page.evaluate(() => document.body.innerText);
     } catch (e) {
