@@ -207,6 +207,11 @@ const app = new Hono()
     // Quanti mesi questo buono consuma. Viaggia fino al webhook nei metadata:
     // e' li' che la spesa si scrive, e li' non c'e' piu' modo di ricavarla.
     let mesiPremio = 0;
+    // VOCE 95: il codice di chi ha invitato, se lo sconto dell'invito parte.
+    // Viaggia nei metadata fino al webhook, che consuma uno dei cinque slot
+    // mensili DEL CODICE al pagamento — non alla cassa, perche' un carrello
+    // abbandonato non deve bruciare un posto.
+    let codiceInvito: string | null = null;
 
     // ── ⚠️ IL «PRIMO MESE A 1 €» È STATO TOLTO L'8/8, PER ORDINE DI MARCO ────
     // La correzione vincolante al mandato di lancio elimina tre cose dal
@@ -260,6 +265,43 @@ const app = new Hono()
         });
         sconto = [{ coupon: coupon.id }];
         mesiPremio = decisione.mesi;
+      }
+      // ── LO SCONTO DELL'INVITO ALL'ANNUALE (voce 95, decisa da Marco il 28/8) ──
+      // Solo se il premio non c'e' (uno sconto per persona, e quello maturato
+      // vale il 100%), solo sull'ANNUALE (Marco: «se paga il mensile non ci
+      // sono sconti aggiuntivi»), solo entro un mese dall'iscrizione e solo se
+      // il codice di chi invita non ha gia' scontato 5 amici questo mese. Le
+      // regole sono pure in `features/premi/sconti.ts` e hanno le loro prove;
+      // qui c'e' solo la cassa: coupon a un uso, 20% della prima fattura
+      // annuale, e se qualcosa alza si va avanti senza sconto.
+      else if (decisione.tipo === "campo") {
+        const { scontoInvitoAnnuale, SCONTO_INVITO_PERCENTUALE } = await import(
+          "@/features/premi/sconti"
+        );
+        const { usoInvito, giorniDiIscrizione, scontiDelMese } = await import(
+          "@/lib/server/premi"
+        );
+        const uso = await usoInvito(auth.token.id);
+        if (uso) {
+          const giorni = await giorniDiIscrizione(auth.token.id);
+          const decisioneInvito = scontoInvitoAnnuale({
+            periodicita,
+            haUso: true,
+            iscrittoDaGiorni: giorni ?? Number.POSITIVE_INFINITY,
+            scontiGiaUsatiQuestoMese: await scontiDelMese(uso.codice),
+          });
+          if (decisioneInvito.tipo === "sconto") {
+            const coupon = await stripe.coupons.create({
+              percent_off: SCONTO_INVITO_PERCENTUALE,
+              duration: "once",
+              max_redemptions: 1,
+              name: "Invito Immaginia — 2 mesi extra sull'annuale",
+              metadata: { userId: auth.token.id, codice: uso.codice },
+            });
+            sconto = [{ coupon: coupon.id }];
+            codiceInvito = uso.codice;
+          }
+        }
       }
     } catch (e) {
       // ⚠️ QUESTO `catch` ERA VUOTO, ed era il piu' caro di tutti. `/beta`
@@ -351,6 +393,9 @@ const app = new Hono()
       // farebbe leggere al webhook una spesa che non esiste. E i metadata di
       // Stripe sono stringhe, sempre.
       ...(mesiPremio > 0 ? { mesiPremio: String(mesiPremio) } : {}),
+      // VOCE 95: solo se lo sconto dell'invito e' davvero partito. Il webhook
+      // legge questa chiave per consumare uno dei cinque slot del mese.
+      ...(codiceInvito ? { invitoSconto: codiceInvito } : {}),
     };
 
     // ── ⚠️ UN PAGAMENTO CHE NON SI APRE DEVE DIRE PERCHÉ (10/8) ──────────────
@@ -723,6 +768,22 @@ const app = new Hono()
           // Chi ha portato questa persona non riceve il suo mese, e senza
           // questa riga non lo saprebbe nessuno.
           console.error("[premi] pagamento NON segnato:", session.metadata.userId, e);
+        }
+
+        // ── E LO SCONTO DELL'INVITO SI CONSUMA QUI (voce 95) ─────────────────
+        // La cassa puo' essere abbandonata a meta': consumare uno dei cinque
+        // slot mensili del codice alla cassa li brucerebbe per chi ci ripensa.
+        // Come per il premio, il fatto si scrive quando il pagamento e' vero.
+        if (session.metadata.invitoSconto) {
+          try {
+            const { registraScontoInvito } = await import("@/lib/server/premi");
+            await registraScontoInvito(
+              session.metadata.invitoSconto,
+              session.metadata.userId,
+            );
+          } catch (e) {
+            console.error("[premi] sconto invito NON registrato:", session.metadata.userId, e);
+          }
         }
 
         // ── ⚠️ E IL PREMIO SI SPENDE QUI, NON ALLA CASSA (9/8) ───────────────

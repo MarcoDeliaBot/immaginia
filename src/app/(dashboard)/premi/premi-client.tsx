@@ -170,20 +170,25 @@ export const PremiClient = () => {
           <Gift className="size-5 text-marchio-testo" /> Porta un amico
         </h2>
         <p className="mt-1 text-[15px] leading-6 text-muted-foreground">
-          {/* ⚠️ DUE PROMESSE MORTE STAVANO QUI, sulla stessa riga (corrette il 9/8).
-              «Lui paga 1 € il primo mese»: quella promozione e' stata TOLTA l'8/8 per
-              ordine di Marco, e il checkout non la applica piu' — chi entra con un
-              codice invito paga il prezzo pieno di listino. E «mesi l'anno»: nel
-              codice il tetto e' sul TOTALE DI SEMPRE, non annuale — `mesiInviti =
-              min(12, invitiPaganti)` non ha nessuna finestra temporale, nessun
-              anno solare, nessun azzeramento. Prometteva il doppio di quello che
-              da'. ⚠️ E si dice che chi usa il codice NON riceve niente, invece di
-              tacerlo: un vantaggio taciuto lo si scopre alla cassa. */}
+          {/* ⚠️ STORIA DELLA RIGA: l'8/8 Marco tolse «il primo mese a 1 €» e dal
+              9/8 la riga diceva che chi usa il codice non riceve niente. Dal
+              28/8 (voce 95) la politica e' decisa da Marco e il testo la dice
+              per intero: sconto SOLO sull'annuale (2 mesi extra, cioe' il 20%
+              della prima fattura), mensile a prezzo pieno, scadenza a un mese
+              dall'iscrizione, tetto di 5 amici al mese per codice. Chi invita
+              resta come era: 1 mese di Pro per amico che paga, max 12 in tutto
+              (tetto sul totale di sempre: `min(12, invitiPaganti)`, nessun
+              azzeramento annuale). */}
           Per ogni amico che si abbona con il tuo codice ricevi{" "}
           <strong>{MESI_PER_INVITO} mese di Pro gratis</strong>, fino a{" "}
           {TETTO_MESI_INVITI} mesi in tutto. Il mese arriva quando il tuo amico{" "}
-          <strong>paga</strong>, non quando si iscrive. Chi usa il tuo codice oggi non
-          riceve uno sconto: paga il prezzo di listino.
+          <strong>paga</strong>, non quando si iscrive. E per il tuo amico: se{" "}
+          <strong>sceglie l&apos;annuale</strong> col tuo codice,{" "}
+          <strong>2 mesi in più sono gratis</strong> (circa il 20% in meno sulla
+          prima fattura). Se sceglie il mensile, paga il prezzo di listino: lo
+          sconto vale solo sull&apos;annuale, entro un mese
+          dall&apos;iscrizione, e ogni codice può scontare al massimo 5 amici
+          al mese.
         </p>
 
         {dati?.codice ? (

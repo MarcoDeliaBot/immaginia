@@ -167,6 +167,10 @@ const en: ContenutiRoadmap = {
       title: "One photo behind a group of frames",
       text: "Group several frames and let a single image show through all of them, movable and resizable within the group.",
     },
+    {
+      title: "The generator hands its story to the editor",
+      text: "Projects opened from the image generator carry prompt, format, style, model, timing and author in the notes.",
+    },
   ],
 };
 
@@ -272,6 +276,10 @@ const it: ContenutiRoadmap = {
     {
       title: "Una foto sotto un gruppo di cornici",
       text: "Raggruppare più cornici e far vedere una sola immagine attraverso tutti i vuoti, spostabile e ingrandibile dentro il gruppo.",
+    },
+    {
+      title: "Il generatore consegna la sua storia all’editor",
+      text: "I progetti aperti dal generatore portano nelle note prompt, formato, stile, modello, tempo e autore.",
     },
   ],
 };

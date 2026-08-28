@@ -308,3 +308,71 @@ export const annullaPremio = async (userId: string): Promise<void> => {
     if (usoId) await scriviFatto(usoId, "annullato");
   } catch {}
 };
+
+// ── LO SCONTO DELL'INVITO ALL'ANNUALE (voce 95, 28/8) ──────────────────────
+// Tre letture e una scrittura, tutte indulgenti: finche' la migrazione v64
+// non e' passata le query alzano, e alzare qui vuol dire «sconto non
+// applicato» o «conteggio a zero» — mai un pagamento bloccato.
+
+/** Il codice che questa persona ha collegato alla iscrizione, se c'e'. */
+export const usoInvito = async (
+  userId: string,
+): Promise<{ codice: string } | null> => {
+  try {
+    const r = await db.execute(sql`
+      SELECT "codice" FROM "premio_uso" WHERE "userId" = ${userId} LIMIT 1
+    `);
+    const c = rowsOf(r)[0]?.codice;
+    return c ? { codice: String(c) } : null;
+  } catch {
+    return null;
+  }
+};
+
+/** Giorni dall'iscrizione di una persona, o `null` se non si sa. */
+export const giorniDiIscrizione = async (userId: string): Promise<number | null> => {
+  try {
+    const r = await db.execute(sql`
+      SELECT "createdAt" FROM "users" WHERE "id" = ${userId} LIMIT 1
+    `);
+    const at = rowsOf(r)[0]?.createdAt;
+    if (!at) return null;
+    const ms = at instanceof Date ? at.getTime() : new Date(String(at)).getTime();
+    if (!Number.isFinite(ms)) return null;
+    return Math.floor((Date.now() - ms) / 86_400_000);
+  } catch {
+    return null;
+  }
+};
+
+/** Quanti sconti d'invito il codice ha gia' regalato in questo mese di calendario. */
+export const scontiDelMese = async (codice: string): Promise<number> => {
+  try {
+    const r = await db.execute(sql`
+      SELECT COUNT(*)::int AS "n" FROM "premio_sconto"
+      WHERE "codice" = ${codice}
+        AND "at" >= date_trunc('month', now())
+    `);
+    return Number(rowsOf(r)[0]?.n ?? 0);
+  } catch {
+    return 0;
+  }
+};
+
+/**
+ * Segna che il codice ha scontato questa persona (lo chiama il webhook al
+ * pagamento, non la cassa: un carrello abbandonato non brucia uno dei cinque).
+ * Una persona una volta sola: lo sconto non si accumula.
+ */
+export const registraScontoInvito = async (
+  codice: string,
+  userId: string,
+): Promise<void> => {
+  try {
+    await db.execute(sql`
+      INSERT INTO "premio_sconto" ("id", "codice", "userId")
+      VALUES (${crypto.randomUUID()}, ${normalizzaCodice(codice)}, ${userId})
+      ON CONFLICT ("userId") DO NOTHING
+    `);
+  } catch {}
+};

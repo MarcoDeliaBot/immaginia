@@ -94,6 +94,7 @@ export const MIGRATED_TABLES = [
   "consenso_ordine.lingua",
   "preferenza_utente",
   "premio_speso",
+  "premio_sconto",
   "recesso_richiesta",
   "feedback.esito",
   "feedback.condizioneMancante",
@@ -846,6 +847,8 @@ export const runAdminMigrations = async (): Promise<void> => {
   await v61();
   await v62();
   await v63();
+  // Lo sconto dell'invito all'annuale (voce 95, decisa da Marco il 28/8).
+  await v64();
 };
 
 // ─────────────────────────────────────────────────────────────────────────────
@@ -2617,5 +2620,28 @@ const v63 = async () => {
       "lastSeenAt" timestamp NOT NULL DEFAULT now(),
       PRIMARY KEY ("projectId", "userId")
     )
+  `);
+};
+
+// ─────────────────────────────────────────────────────────────────────────────
+// v64 — LO SCONTO DELL'INVITO ALL'ANNUALE (voce 95, decisa da Marco il 28/8)
+//
+// Una tabella sola: chi ha ricevuto lo sconto, col codice che l'ha regalato.
+// Serve alle due regole del tetto — «uno sconto per persona» (userId UNIQUE)
+// e «massimo 5 amici al mese per codice» (contate per mese di calendario).
+// Finche' non esiste, lo sconto non parte e nessun pagamento si guasta.
+// ─────────────────────────────────────────────────────────────────────────────
+const v64 = async () => {
+  await db.execute(sql`
+    CREATE TABLE IF NOT EXISTS "premio_sconto" (
+      "id" text PRIMARY KEY,
+      "codice" text NOT NULL,
+      "userId" text NOT NULL UNIQUE,
+      "at" timestamp NOT NULL DEFAULT now()
+    )
+  `);
+  await db.execute(sql`
+    CREATE INDEX IF NOT EXISTS "premio_sconto_codice_at_idx"
+    ON "premio_sconto" ("codice", "at")
   `);
 };

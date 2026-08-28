@@ -72,3 +72,59 @@ export const scontoAllaCassa = ({
 
 /** Vero se alla cassa va offerto il campo per digitare un codice. */
 export const offreIlCampo = (s: ScontoAllaCassa): boolean => s.tipo === "campo";
+
+// ─────────────────────────────────────────────────────────────────────────────
+// LO SCONTO DELL'INVITO ALL'ANNUALE (voce 95, decisa da Marco il 28/8)
+//
+// Le regole, come le ha dette Marco:
+//   · lo sconto va all'INVITATO (chi invita ha gia' i suoi mesi: 1 per amico
+//     pagante, fino a 12);
+//   · vale SOLO sull'annuale: chi paga il mensile non prende nessuno sconto —
+//     «attenzione: se paga il mensile non ci sono sconti aggiuntivi»;
+//   · sono 2 mesi extra gratis, cioe' il 20% della prima fattura annuale
+//     (l'annuale vale 10 mensilita', quindi 2 mesi = 2/10 = 20%);
+//   · lo sconto vale se l'amico si abbona entro un mese dall'iscrizione;
+//   · massimo 5 amici al mese per codice invitante;
+//   · uno sconto per persona, mai sommato ad altri (e la scelta di chi gira
+//     la cassa resta: il premio in mesi maturati vince, perche' e' al 100%).
+// ─────────────────────────────────────────────────────────────────────────────
+
+/** Quanto toglie il coupon sull'annuale: 2 mesi gratis = 20% della fattura. */
+export const SCONTO_INVITO_PERCENTUALE = 20;
+/** Quanti amici al mese possono usare il codice di una persona. */
+export const TETTO_INVITI_AL_MESE = 5;
+/** Quanti giorni dall'iscrizione lo sconto dell'invito resta valido. */
+export const GIORNI_VALIDITA_INVITO = 30;
+
+export interface DatiInvito {
+  periodicita: Periodicita;
+  /** L'amico ha collegato il codice di chi l'ha invitato. */
+  haUso: boolean;
+  /** Giorni dall'iscrizione dell'amico. */
+  iscrittoDaGiorni: number;
+  /** Quante volte il codice di chi invita ha gia' scontato questo mese. */
+  scontiGiaUsatiQuestoMese: number;
+}
+
+export type DecisioneInvito = { tipo: "sconto" } | { tipo: "niente" };
+
+/**
+ * Decide se la cassa annuale applica lo sconto dell'invito.
+ *
+ * Ogni condizione che manca produce «niente», mai un errore: un regalo
+ * mancato non deve mai bloccare un pagamento.
+ */
+export const scontoInvitoAnnuale = ({
+  periodicita,
+  haUso,
+  iscrittoDaGiorni,
+  scontiGiaUsatiQuestoMese,
+}: DatiInvito): DecisioneInvito => {
+  if (periodicita !== "annuale") return { tipo: "niente" };
+  if (!haUso) return { tipo: "niente" };
+  if (!(iscrittoDaGiorni >= 0) || iscrittoDaGiorni > GIORNI_VALIDITA_INVITO) {
+    return { tipo: "niente" };
+  }
+  if (scontiGiaUsatiQuestoMese >= TETTO_INVITI_AL_MESE) return { tipo: "niente" };
+  return { tipo: "sconto" };
+};
