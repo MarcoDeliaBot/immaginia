@@ -2779,4 +2779,12 @@ export const sk: Record<TranslationKey, string> = {
   "table.bordi.nessuno": "Žiadne",
   "table.descrizione": "Ako sa číta nahlas",
   "table.dati.tagliato": "Súbor bol väčší: zachovaných {righe} riadkov a {colonne} stĺpcov.",
+  "stickers.cat.animati": "Animované",
+  "stickers.favorites": "TODO",
+  "stickers.recents": "TODO",
+  "stickers.all": "TODO",
+  "stickers.addFavorite": "TODO",
+  "stickers.removeFavorite": "TODO",
+  "stickers.speed": "TODO",
+  "stickers.reducedMotion": "TODO",
 };

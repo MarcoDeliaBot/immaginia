@@ -15,7 +15,8 @@ export type StickerCategory =
   | "lavoro"
   | "viaggio"
   | "persone"
-  | "varie";
+  | "varie"
+  | "animati";
 
 export const STICKER_CATEGORIES: { value: StickerCategory | "tutti"; label: string }[] = [
   { value: "tutti", label: "Tutti" },
@@ -28,13 +29,42 @@ export const STICKER_CATEGORIES: { value: StickerCategory | "tutti"; label: stri
   { value: "viaggio", label: "Viaggio" },
   { value: "persone", label: "Persone" },
   { value: "varie", label: "Varie" },
+  { value: "animati", label: "Animati" },
 ];
+
+export type StickerFormat = "svg" | "lottie";
+
+export interface StickerLicense {
+  /** Token SPDX esatto (es. "CC0-1.0", "CC-BY-4.0", "MIT"). */
+  spdx: string;
+  /** Nome del progetto/autore a monte. */
+  source: string;
+  /** URL ufficiale per verifica. */
+  url: string;
+  /** Attribuzione richiesta nell'export? */
+  requiresAttribution: boolean;
+  /** Testo di attribuzione (se richiesto). */
+  attributionText?: string;
+}
 
 export interface StickerDef {
   file: string;
   label: string;
   category: StickerCategory;
   keywords: string[];
+  /** Formato file: "svg" (statico o SMIL) o "lottie" (JSON). Default: "svg". */
+  format?: StickerFormat;
+  /** Metadati animazione per gli adesivi animati. */
+  animation?: {
+    /** Durata del ciclo in ms. */
+    duration?: number;
+    /** Loop infinito. */
+    loop?: boolean;
+    /** Velocità default (1 = normale). */
+    speed?: number;
+  };
+  /** Licenza e provenienza — obbligatoria per category "animati". */
+  license?: StickerLicense;
 }
 
 export const STICKERS: StickerDef[] = [

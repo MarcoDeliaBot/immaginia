@@ -2779,4 +2779,12 @@ export const hu: Record<TranslationKey, string> = {
   "table.bordi.nessuno": "Nincsenek",
   "table.descrizione": "Hogyan hangzik el felolvasva",
   "table.dati.tagliato": "A fájl nagyobb volt: {righe} sor és {colonne} oszlop maradt meg.",
+  "stickers.cat.animati": "Animált",
+  "stickers.favorites": "TODO",
+  "stickers.recents": "TODO",
+  "stickers.all": "TODO",
+  "stickers.addFavorite": "TODO",
+  "stickers.removeFavorite": "TODO",
+  "stickers.speed": "TODO",
+  "stickers.reducedMotion": "TODO",
 };

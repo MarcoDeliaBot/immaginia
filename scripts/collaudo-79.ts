@@ -30,7 +30,7 @@ const mascherata = RAMO.replace(/\/\/[^@]+@/, "//***@");
 console.log("[isolamento] connessione al ramo:", mascherata.slice(0, 70), "…");
 
 let ok = true;
-const check = (c, l) => { console.log(`${c ? "PASS" : "FAIL"} · ${l}`); if (!c) ok = false; };
+const check = (c: boolean, l: string): void => { console.log(`${c ? "PASS" : "FAIL"} · ${l}`); if (!c) ok = false; };
 
 async function main() {
   const { db } = await import("@/db/drizzle");

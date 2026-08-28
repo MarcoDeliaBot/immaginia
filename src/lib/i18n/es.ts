@@ -2779,4 +2779,12 @@ export const es: Record<TranslationKey, string> = {
   "table.bordi.nessuno": "Ninguno",
   "table.descrizione": "Cómo se lee en voz alta",
   "table.dati.tagliato": "El archivo era más grande: se han conservado {righe} filas y {colonne} columnas.",
+  "stickers.cat.animati": "Animados",
+  "stickers.favorites": "TODO",
+  "stickers.recents": "TODO",
+  "stickers.all": "TODO",
+  "stickers.addFavorite": "TODO",
+  "stickers.removeFavorite": "TODO",
+  "stickers.speed": "TODO",
+  "stickers.reducedMotion": "TODO",
 };

@@ -2779,4 +2779,12 @@ export const be: Record<TranslationKey, string> = {
   "table.bordi.nessuno": "Ніякіх",
   "table.descrizione": "Як чытаецца ўслых",
   "table.dati.tagliato": "Файл быў большая: захавана {righe} радкоў і {colonne} слупкоў.",
+  "stickers.cat.animati": "Анімаваныя",
+  "stickers.favorites": "TODO",
+  "stickers.recents": "TODO",
+  "stickers.all": "TODO",
+  "stickers.addFavorite": "TODO",
+  "stickers.removeFavorite": "TODO",
+  "stickers.speed": "TODO",
+  "stickers.reducedMotion": "TODO",
 };

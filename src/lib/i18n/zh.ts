@@ -2691,4 +2691,12 @@ export const zh: Record<TranslationKey, string> = {
   "table.bordi.nessuno": "无",
   "table.descrizione": "朗读方式",
   "table.dati.tagliato": "文件更大：已保留 {righe} 行 × {colonne} 列。",
+  "stickers.cat.animati": "动画",
+  "stickers.favorites": "TODO",
+  "stickers.recents": "TODO",
+  "stickers.all": "TODO",
+  "stickers.addFavorite": "TODO",
+  "stickers.removeFavorite": "TODO",
+  "stickers.speed": "TODO",
+  "stickers.reducedMotion": "TODO",
 };

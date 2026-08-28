@@ -2779,4 +2779,12 @@ export const mt: Record<TranslationKey, string> = {
   "table.bordi.nessuno": "Xejn",
   "table.descrizione": "Kif jinqara bl-ilsien",
   "table.dati.tagliato": "Il-fajl kien akbar: żammna {righe} ringieli u {colonne} kolonni.",
+  "stickers.cat.animati": "Animati",
+  "stickers.favorites": "TODO",
+  "stickers.recents": "TODO",
+  "stickers.all": "TODO",
+  "stickers.addFavorite": "TODO",
+  "stickers.removeFavorite": "TODO",
+  "stickers.speed": "TODO",
+  "stickers.reducedMotion": "TODO",
 };

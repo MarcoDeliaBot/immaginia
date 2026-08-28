@@ -2779,4 +2779,12 @@ export const hr: Record<TranslationKey, string> = {
   "table.bordi.nessuno": "Ništa",
   "table.descrizione": "Kako se čita naglas",
   "table.dati.tagliato": "Datoteka je bila veća: zadržano {righe} redaka i {colonne} stupaca.",
+  "stickers.cat.animati": "Animirani",
+  "stickers.favorites": "TODO",
+  "stickers.recents": "TODO",
+  "stickers.all": "TODO",
+  "stickers.addFavorite": "TODO",
+  "stickers.removeFavorite": "TODO",
+  "stickers.speed": "TODO",
+  "stickers.reducedMotion": "TODO",
 };

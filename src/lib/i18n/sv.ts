@@ -2779,4 +2779,12 @@ export const sv: Record<TranslationKey, string> = {
   "table.bordi.nessuno": "Inga",
   "table.descrizione": "Hur det läses upp",
   "table.dati.tagliato": "Filen var större: {righe} rader och {colonne} kolumner behölls.",
+  "stickers.cat.animati": "Animerade",
+  "stickers.favorites": "TODO",
+  "stickers.recents": "TODO",
+  "stickers.all": "TODO",
+  "stickers.addFavorite": "TODO",
+  "stickers.removeFavorite": "TODO",
+  "stickers.speed": "TODO",
+  "stickers.reducedMotion": "TODO",
 };

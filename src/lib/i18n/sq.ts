@@ -2776,4 +2776,12 @@ export const sq: Record<TranslationKey, string> = {
   "table.bordi.nessuno": "Asnjë",
   "table.descrizione": "Si lexohet me zë",
   "table.dati.tagliato": "Skedari ishte më e madhe: u mbajtën {righe} rreshta dhe {colonne} kolona.",
+  "stickers.cat.animati": "Të animuara",
+  "stickers.favorites": "TODO",
+  "stickers.recents": "TODO",
+  "stickers.all": "TODO",
+  "stickers.addFavorite": "TODO",
+  "stickers.removeFavorite": "TODO",
+  "stickers.speed": "TODO",
+  "stickers.reducedMotion": "TODO",
 };

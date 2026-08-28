@@ -2779,4 +2779,12 @@ export const lv: Record<TranslationKey, string> = {
   "table.bordi.nessuno": "Nevienas",
   "table.descrizione": "Kā to lasa skaļi",
   "table.dati.tagliato": "Fails bija lielāks: saglabātas {righe} rindas un {colonne} kolonnas.",
+  "stickers.cat.animati": "Animēti",
+  "stickers.favorites": "TODO",
+  "stickers.recents": "TODO",
+  "stickers.all": "TODO",
+  "stickers.addFavorite": "TODO",
+  "stickers.removeFavorite": "TODO",
+  "stickers.speed": "TODO",
+  "stickers.reducedMotion": "TODO",
 };

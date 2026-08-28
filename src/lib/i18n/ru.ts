@@ -2776,4 +2776,12 @@ export const ru: Record<TranslationKey, string> = {
   "table.bordi.nessuno": "Никаких",
   "table.descrizione": "Как это читается вслух",
   "table.dati.tagliato": "Файл был больше: сохранено {righe} строк и {colonne} столбцов.",
+  "stickers.cat.animati": "Анимированные",
+  "stickers.favorites": "TODO",
+  "stickers.recents": "TODO",
+  "stickers.all": "TODO",
+  "stickers.addFavorite": "TODO",
+  "stickers.removeFavorite": "TODO",
+  "stickers.speed": "TODO",
+  "stickers.reducedMotion": "TODO",
 };

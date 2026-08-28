@@ -2779,4 +2779,12 @@ export const is: Record<TranslationKey, string> = {
   "table.bordi.nessuno": "Engir",
   "table.descrizione": "Hvernig það er lesið upphátt",
   "table.dati.tagliato": "Skráin var stærri: {righe} raðir og {colonne} dálkar voru geymdir.",
+  "stickers.cat.animati": "Hreyfð",
+  "stickers.favorites": "TODO",
+  "stickers.recents": "TODO",
+  "stickers.all": "TODO",
+  "stickers.addFavorite": "TODO",
+  "stickers.removeFavorite": "TODO",
+  "stickers.speed": "TODO",
+  "stickers.reducedMotion": "TODO",
 };

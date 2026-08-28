@@ -2691,4 +2691,12 @@ export const ar: Record<TranslationKey, string> = {
   "table.bordi.nessuno": "بلا",
   "table.descrizione": "كيف تُقرأ بصوت عالٍ",
   "table.dati.tagliato": "كان الملف أكبر: حُفظ {righe} صفوف و{colonne} أعمدة.",
+  "stickers.cat.animati": "متحركة",
+  "stickers.favorites": "TODO",
+  "stickers.recents": "TODO",
+  "stickers.all": "TODO",
+  "stickers.addFavorite": "TODO",
+  "stickers.removeFavorite": "TODO",
+  "stickers.speed": "TODO",
+  "stickers.reducedMotion": "TODO",
 };

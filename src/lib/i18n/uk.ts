@@ -2779,4 +2779,12 @@ export const uk: Record<TranslationKey, string> = {
   "table.bordi.nessuno": "Жодних",
   "table.descrizione": "Як це читається вголос",
   "table.dati.tagliato": "Файл був більший: збережено {righe} рядків і {colonne} стовпців.",
+  "stickers.cat.animati": "Анімовані",
+  "stickers.favorites": "TODO",
+  "stickers.recents": "TODO",
+  "stickers.all": "TODO",
+  "stickers.addFavorite": "TODO",
+  "stickers.removeFavorite": "TODO",
+  "stickers.speed": "TODO",
+  "stickers.reducedMotion": "TODO",
 };

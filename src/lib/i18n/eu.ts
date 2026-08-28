@@ -2779,4 +2779,12 @@ export const eu: Record<TranslationKey, string> = {
   "table.bordi.nessuno": "Bat ere ez",
   "table.descrizione": "Nola irakurtzen den ozenki",
   "table.dati.tagliato": "Fitxategia handiagoa zen: {righe} errenkada eta {colonne} zutabe gorde dira.",
+  "stickers.cat.animati": "Animatuak",
+  "stickers.favorites": "TODO",
+  "stickers.recents": "TODO",
+  "stickers.all": "TODO",
+  "stickers.addFavorite": "TODO",
+  "stickers.removeFavorite": "TODO",
+  "stickers.speed": "TODO",
+  "stickers.reducedMotion": "TODO",
 };

@@ -50,13 +50,6 @@ async function main() {
     type: "oauth" as const,
     provider,
     providerAccountId: esterno,
-    expires_at: null,
-    token_type: null,
-    scope: null,
-    access_token: null,
-    refresh_token: null,
-    id_token: null,
-    session_state: null,
   });
 
   console.log("[gara] due linkAccount partono insieme…");

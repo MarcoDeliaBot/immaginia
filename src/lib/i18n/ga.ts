@@ -2779,4 +2779,12 @@ export const ga: Record<TranslationKey, string> = {
   "table.bordi.nessuno": "Faic",
   "table.descrizione": "Conas a léitear é os ard",
   "table.dati.tagliato": "Bhí an comhad níos mó: coimeádadh {righe} ró agus {colonne} colún.",
+  "stickers.cat.animati": "Beoichte",
+  "stickers.favorites": "TODO",
+  "stickers.recents": "TODO",
+  "stickers.all": "TODO",
+  "stickers.addFavorite": "TODO",
+  "stickers.removeFavorite": "TODO",
+  "stickers.speed": "TODO",
+  "stickers.reducedMotion": "TODO",
 };

@@ -2779,4 +2779,12 @@ export const ca: Record<TranslationKey, string> = {
   "table.bordi.nessuno": "Cap",
   "table.descrizione": "Com es llegeix en veu alta",
   "table.dati.tagliato": "El fitxer era més gran: s'han conservat {righe} files i {colonne} columnes.",
+  "stickers.cat.animati": "Animats",
+  "stickers.favorites": "TODO",
+  "stickers.recents": "TODO",
+  "stickers.all": "TODO",
+  "stickers.addFavorite": "TODO",
+  "stickers.removeFavorite": "TODO",
+  "stickers.speed": "TODO",
+  "stickers.reducedMotion": "TODO",
 };

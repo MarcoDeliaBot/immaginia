@@ -2779,4 +2779,12 @@ export const nl: Record<TranslationKey, string> = {
   "table.bordi.nessuno": "Geen",
   "table.descrizione": "Hoe die wordt voorgelezen",
   "table.dati.tagliato": "Het bestand was groter: {righe} rijen en {colonne} kolommen zijn bewaard.",
+  "stickers.cat.animati": "Geanimeerd",
+  "stickers.favorites": "TODO",
+  "stickers.recents": "TODO",
+  "stickers.all": "TODO",
+  "stickers.addFavorite": "TODO",
+  "stickers.removeFavorite": "TODO",
+  "stickers.speed": "TODO",
+  "stickers.reducedMotion": "TODO",
 };

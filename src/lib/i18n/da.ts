@@ -2779,4 +2779,12 @@ export const da: Record<TranslationKey, string> = {
   "table.bordi.nessuno": "Ingen",
   "table.descrizione": "Hvordan det læses højt",
   "table.dati.tagliato": "Filen var større: {righe} rækker og {colonne} kolonner blev bevaret.",
+  "stickers.cat.animati": "Animeret",
+  "stickers.favorites": "TODO",
+  "stickers.recents": "TODO",
+  "stickers.all": "TODO",
+  "stickers.addFavorite": "TODO",
+  "stickers.removeFavorite": "TODO",
+  "stickers.speed": "TODO",
+  "stickers.reducedMotion": "TODO",
 };

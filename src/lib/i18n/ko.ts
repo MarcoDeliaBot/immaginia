@@ -2691,4 +2691,12 @@ export const ko: Record<TranslationKey, string> = {
   "table.bordi.nessuno": "없음",
   "table.descrizione": "소리 내어 읽히는 방식",
   "table.dati.tagliato": "파일이 더 컸습니다: {righe}행 × {colonne}열을 유지했습니다.",
+  "stickers.cat.animati": "애니메이션",
+  "stickers.favorites": "TODO",
+  "stickers.recents": "TODO",
+  "stickers.all": "TODO",
+  "stickers.addFavorite": "TODO",
+  "stickers.removeFavorite": "TODO",
+  "stickers.speed": "TODO",
+  "stickers.reducedMotion": "TODO",
 };

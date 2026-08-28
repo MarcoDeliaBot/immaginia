@@ -2779,4 +2779,12 @@ export const lt: Record<TranslationKey, string> = {
   "table.bordi.nessuno": "Jokių",
   "table.descrizione": "Kaip skaitoma garsiai",
   "table.dati.tagliato": "Failas buvo didesnis: išsaugota {righe} eilučių ir {colonne} stulpelių.",
+  "stickers.cat.animati": "Animuoti",
+  "stickers.favorites": "TODO",
+  "stickers.recents": "TODO",
+  "stickers.all": "TODO",
+  "stickers.addFavorite": "TODO",
+  "stickers.removeFavorite": "TODO",
+  "stickers.speed": "TODO",
+  "stickers.reducedMotion": "TODO",
 };

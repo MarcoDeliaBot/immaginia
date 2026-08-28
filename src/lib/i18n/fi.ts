@@ -2779,4 +2779,12 @@ export const fi: Record<TranslationKey, string> = {
   "table.bordi.nessuno": "Ei mitään",
   "table.descrizione": "Miten se luetaan ääneen",
   "table.dati.tagliato": "Tiedosto oli suurempi: säilytettiin {righe} riviä ja {colonne} saraketta.",
+  "stickers.cat.animati": "Animoitu",
+  "stickers.favorites": "TODO",
+  "stickers.recents": "TODO",
+  "stickers.all": "TODO",
+  "stickers.addFavorite": "TODO",
+  "stickers.removeFavorite": "TODO",
+  "stickers.speed": "TODO",
+  "stickers.reducedMotion": "TODO",
 };

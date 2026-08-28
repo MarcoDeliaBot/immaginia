@@ -2779,4 +2779,12 @@ export const el: Record<TranslationKey, string> = {
   "table.bordi.nessuno": "Καθόλου",
   "table.descrizione": "Πώς διαβάζεται δυνατά",
   "table.dati.tagliato": "Το αρχείο ήταν μεγαλύτερο: κρατήθηκαν {righe} γραμμές και {colonne} στήλες.",
+  "stickers.cat.animati": "Κινούμενα",
+  "stickers.favorites": "TODO",
+  "stickers.recents": "TODO",
+  "stickers.all": "TODO",
+  "stickers.addFavorite": "TODO",
+  "stickers.removeFavorite": "TODO",
+  "stickers.speed": "TODO",
+  "stickers.reducedMotion": "TODO",
 };

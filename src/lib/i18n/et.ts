@@ -2779,4 +2779,12 @@ export const et: Record<TranslationKey, string> = {
   "table.bordi.nessuno": "Puuduvad",
   "table.descrizione": "Kuidas ette loetakse",
   "table.dati.tagliato": "Fail oli suurem: säilitati {righe} rida ja {colonne} veergu.",
+  "stickers.cat.animati": "Animeeritud",
+  "stickers.favorites": "TODO",
+  "stickers.recents": "TODO",
+  "stickers.all": "TODO",
+  "stickers.addFavorite": "TODO",
+  "stickers.removeFavorite": "TODO",
+  "stickers.speed": "TODO",
+  "stickers.reducedMotion": "TODO",
 };

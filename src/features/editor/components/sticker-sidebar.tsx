@@ -9,6 +9,10 @@ import {
   STICKER_CATEGORIES,
   StickerCategory,
 } from "@/features/editor/data/stickers";
+import {
+  ADESIVI_ANIMATI,
+  type AdesivoAnimatoPreset,
+} from "@/features/editor/data/adesivi-animati";
 import { ToolSidebarClose } from "@/features/editor/components/tool-sidebar-close";
 import { ToolSidebarHeader } from "@/features/editor/components/tool-sidebar-header";
 
@@ -47,6 +51,18 @@ export const StickerSidebar = ({
 
   const filtered = useMemo(() => {
     const q = search.trim().toLowerCase();
+
+    // Categoria "Animati": solo la collezione con provenienza e preset (#140).
+    if (category === "animati") {
+      return ADESIVI_ANIMATI.filter((s) => {
+        if (!q) return true;
+        return (
+          s.label.toLowerCase().includes(q) ||
+          s.keywords.some((k) => k.toLowerCase().includes(q))
+        );
+      });
+    }
+
     return STICKERS.filter((s) => {
       if (category !== "tutti" && s.category !== category) return false;
       if (!q) return true;
@@ -61,13 +77,15 @@ export const StickerSidebar = ({
   // browser) — solo quando l'utente ne sceglie uno si legge il markup SVG
   // per passarlo a editor.addSvg, che lo aggiunge come oggetto vero e
   // colorabile sul foglio (stesso motore delle Icone, #63).
-  const onAdd = async (file: string) => {
+  const onAdd = async (file: string, preset?: AdesivoAnimatoPreset) => {
     if (addingFile) return;
     setAddingFile(file);
     try {
       const res = await fetch(`/stickers/${file}`);
       const svg = await res.text();
-      editor?.addSvg(svg);
+      // Gli adesivi animati nascono con il preset del documento (#140):
+      // loop + durata, tutto reversibile e persistito nel modello temporale.
+      editor?.addSvg(svg, preset ? { animation: { loop: preset.loop, duration: preset.duration } } : undefined);
     } catch {
       // rete/file non disponibile: nessun crash, l'utente può riprovare
     } finally {
@@ -132,28 +150,39 @@ export const StickerSidebar = ({
           </div>
         ) : (
           <div className="grid grid-cols-3 gap-2 p-4">
-            {filtered.map((s) => (
-              <button
-                key={s.file}
-                type="button"
-                title={s.label}
-                onClick={() => onAdd(s.file)}
-                disabled={addingFile !== null}
-                className="relative aspect-square border rounded-lg p-2 hover:border-primary/60 hover:bg-primary/5 transition flex items-center justify-center disabled:opacity-60"
-              >
-                {addingFile === s.file ? (
-                  <Loader className="size-5 animate-spin text-marchio-testo" />
-                ) : (
-                  // eslint-disable-next-line @next/next/no-img-element
-                  <img
-                    src={`/stickers/${s.file}`}
-                    alt={s.label}
-                    loading="lazy"
-                    className="h-full w-full object-contain"
-                  />
-                )}
-              </button>
-            ))}
+            {filtered.map((s) => {
+              const preset = "preset" in s ? s.preset : undefined;
+              return (
+                <button
+                  key={s.file}
+                  type="button"
+                  title={s.label}
+                  onClick={() => onAdd(s.file, preset)}
+                  disabled={addingFile !== null}
+                  className="relative aspect-square border rounded-lg p-2 hover:border-primary/60 hover:bg-primary/5 transition flex items-center justify-center disabled:opacity-60"
+                >
+                  {addingFile === s.file ? (
+                    <Loader className="size-5 animate-spin text-marchio-testo" />
+                  ) : (
+                    // eslint-disable-next-line @next/next/no-img-element
+                    <img
+                      src={`/stickers/${s.file}`}
+                      alt={s.label}
+                      loading="lazy"
+                      className="h-full w-full object-contain"
+                    />
+                  )}
+                  {preset && (
+                    <span
+                      className="absolute bottom-1 right-1 rounded bg-primary px-1 text-[10px] leading-4 text-primary-foreground"
+                      title={`${preset.loop} · ${preset.duration}s`}
+                    >
+                      ▶ {preset.speed}x
+                    </span>
+                  )}
+                </button>
+              );
+            })}
           </div>
         )}
         <p className="px-4 pb-4 text-min text-muted-foreground">

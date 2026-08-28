@@ -2691,4 +2691,12 @@ export const ja: Record<TranslationKey, string> = {
   "table.bordi.nessuno": "なし",
   "table.descrizione": "読み上げられ方",
   "table.dati.tagliato": "ファイルはより大きかったです: {righe} 行 × {colonne} 列を保持しました。",
+  "stickers.cat.animati": "アニメーション",
+  "stickers.favorites": "TODO",
+  "stickers.recents": "TODO",
+  "stickers.all": "TODO",
+  "stickers.addFavorite": "TODO",
+  "stickers.removeFavorite": "TODO",
+  "stickers.speed": "TODO",
+  "stickers.reducedMotion": "TODO",
 };

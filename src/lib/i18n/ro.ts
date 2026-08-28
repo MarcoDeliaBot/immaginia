@@ -2779,4 +2779,12 @@ export const ro: Record<TranslationKey, string> = {
   "table.bordi.nessuno": "Niciunul",
   "table.descrizione": "Cum se citește cu voce tare",
   "table.dati.tagliato": "Fișierul era mai mare: s-au păstrat {righe} rânduri și {colonne} coloane.",
+  "stickers.cat.animati": "Animate",
+  "stickers.favorites": "TODO",
+  "stickers.recents": "TODO",
+  "stickers.all": "TODO",
+  "stickers.addFavorite": "TODO",
+  "stickers.removeFavorite": "TODO",
+  "stickers.speed": "TODO",
+  "stickers.reducedMotion": "TODO",
 };

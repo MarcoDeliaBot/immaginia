@@ -2779,4 +2779,12 @@ export const sl: Record<TranslationKey, string> = {
   "table.bordi.nessuno": "Brez",
   "table.descrizione": "Kako se bere na glas",
   "table.dati.tagliato": "Datoteka je bila večja: ohranjenih {righe} vrstic in {colonne} stolpcev.",
+  "stickers.cat.animati": "Animirani",
+  "stickers.favorites": "TODO",
+  "stickers.recents": "TODO",
+  "stickers.all": "TODO",
+  "stickers.addFavorite": "TODO",
+  "stickers.removeFavorite": "TODO",
+  "stickers.speed": "TODO",
+  "stickers.reducedMotion": "TODO",
 };
