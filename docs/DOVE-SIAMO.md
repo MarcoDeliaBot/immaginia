@@ -27,7 +27,7 @@
 
 | Totale attivo | Non iniziate | Parziali | In lavorazione | Bloccate | Posso farle io | Condivise/esterne |
 |---:|---:|---:|---:|---:|---:|---:|
-| **118** | **25** | **71** | **1** | **21** | **75** | **43** |
+| **117** | **25** | **71** | **1** | **20** | **75** | **42** |
 
 ## Lista operativa completa, in ordine di priorità
 
@@ -125,35 +125,34 @@
 | **90** | 🟡 **PARZIALE** | 🤖 Io | **160** | **Importare un audio — *perimetro DECISO da Marco il 17/8: «prima #160 (audio nell'editor), poi #159 (video)»*** | Con «anche nell'editor» la voce resta autonoma. |
 | **91** | ⛔ **BLOCCATA** | 🤝 Marco + io | **X16** | **Generatore video e generatore suoni** | Da valutare, e la valutazione è di Marco perché è una decisione di spesa: senza provider gratuiti seri, ogni generazione costa. ⚠️ Proposta di separazione (da confermare): Marco ha chiesto i suoni il 19/8 — «generatore… |
 | **92** | 🔴 **NON INIZIATA** | 🤖 Io | **162** | **I numeri dei limiti AI, decisi — *decisi da Marco il 17/8*** | Portare l'Ultra da 1.500 a 1.200 al mese ovunque sia scritto, costruire il tetto giornaliero che oggi non esiste (circa 5 Free, 25 Pro, nessuno per Ultra) e spostare l'anti-raffica dall'indirizzo di rete alla persona. In pubblico si dichiara solo il mese, scritto «fino a»; il numero giornaliero va nelle condizioni d'uso e nel messaggio del blocco, e il conto interno si tiene a crediti. Poi le quattro leve: messaggio del blocco che vende, ricarica una-tantum, primo muro sbloccabile una volta sola, rollover al 20%. |
-| **93** | ⛔ **BLOCCATA** | 🤝 Marco + io | **X17** | **Il webhook deve sentire anche i rimborsi e le contestazioni** | Nel cruscotto Stripe, l'endpoint del nostro webhook va iscritto anche a charge.refunded e charge.dispute.created. Il codice che toglie il premio quando un pagamento torna indietro c'è ed è provato, ma Stripe quegli… |
-| **94** | 🔴 **NON INIZIATA** | 🤖 Io | **161** | **Chi può regalare quota AI, e chi no — *decisa da Marco il 17/8*** | Separare nel server i due poteri: l'admin frena o sospende, solo il superuser aumenta la quota oltre il piano pagato. Il pulsante vietato si mostra disabilitato con la spiegazione, e ogni regalo entra nel registro della voce 133 con chi, quando, quanto e perche'. |
-| **95** | 🔴 **NON INIZIATA** | 🤖 Io | **163** | **La scala dei ruoli, e la moderazione dei contenuti pubblici — *decisa da Marco il 17/8*** | Aggiungere revisore e moderatore ai tre ruoli di oggi, scrivendo per ognuno anche cio' che NON puo' fare, e costruire coda delle segnalazioni, motivazione scritta, appello a una persona diversa e registro non riscrivibile. La notte e' decisa: si risponde la mattina e lo si dichiara, poi un sistema automatico propone e una persona decide, motiva e risponde ai ricorsi. |
-| **96** | ⛔ **BLOCCATA** | 🤝 Marco + ramo Neon | **X19** | **La collisione concorrente sul collegamento** | L'integrità è garantita dalla chiave primaria composta, l'esperienza no: che cosa vede una persona quando due linkAccount corrono insieme non è stato misurato. Serve un ramo di database su Neon per provarlo. |
-| **97** | 🔴 **NON INIZIATA** | 🤖 Io | **164** | **Dal progetto al template, dal template alla comunità — *decisa da Marco il 17/8*** | Costruire le tre porte — progetto, template, comunita' — con consenso separato, approvazione nostra e ritiro che non tocca le copie altrui. La visibilita' e' decisa: proposto, poi approvato e visibile a Pro e Ultra, poi eventualmente reso libero per tutti dal solo superuser, con ogni passaggio registrato e sempre reversibile. |
-| **98** | 🔴 **NON INIZIATA** | 🤝 Marco + io | **X20** | **Calendario editoriale e social** | Calendario ed esportazione sono lavoro mio; la pubblicazione automatica no: richiede approvazioni delle piattaforme e, in alcuni casi, una società verificata. |
-| **99** | 🔴 **NON INIZIATA** | 🤖 Io | **165** | **Superare Canva sull'audio — taglio in mezzo, trascinamento preciso, più tracce — *voce nuova voluta da Marco il 17/8: «il punto interrogativo si toglie, è deciso»*** | Stato: 🔴 NON INIZIATA, e ⛔ NON SI APRE prima che la #160 sia chiusa E pubblicata. Tipi: ✨ nuova implementazione · 🎨 miglioramento grafico/UX. Perché esiste: le recensioni del 2026 dicono che l'audio è il punto DEBOLE… |
-| **100** | 🟡 **PARZIALE** | 🤝 Marco + io | **X21** | **I minuti di GitHub Actions** | Rientrata il 10/8: il workflow Quality è attivo ma con solo workflow_dispatch (manuale) come trigger — nessuna corsa automatica dal 10/8, quindi nessun minuto consumato. L'allarme era reale al 3/8 (2.028 minuti su 2.000… |
-| **101** | 🔴 **NON INIZIATA** | 🤖 Io | **169** | **Una foto sotto un gruppo di cornici — *voce nuova richiesta da Marco il 18/8*** | La foto si deve poter spostare e ingrandire dentro il gruppo (una volta sola, per tutte le cornici). |
-| **102** | 🔴 **NON INIZIATA** | 🤖 Io | **170** | **Notifiche sulle note nei progetti condivisi — *voce nuova richiesta da Marco il 18/8, con decisione già presa*** | Stato: 🔴 NON INIZIATA. Tipi: ✨ nuova implementazione · 💰 leva commerciale. Una nota aggiunta a un progetto condiviso avvisa le persone con cui è condiviso. DECISO DA MARCO: utenti FREE → solo campanella dentro il sito;… |
-| **103** | 🟡 **PARZIALE** | 🤖 Io | **176** | **Riordino del pannello Elementi — *voce nuova richiesta da Marco il 18/8, con decisione già presa*** | In «Elementi» non ci devono stare «Blocchi contenuto» e «Numeri e statistiche». |
-| **104** | 🟡 **PARZIALE** | 🤖 Io | **183** | **URL localizzate per ogni pagina, funzione ed elemento — *principio detto da Marco il 19/8 dopo aver letto la roadmap pubblica: «Immaginia non è un prodotto italiano»*** | Resta (ed è il principio): ogni altra pagina, funzione ed elemento — le pagine-strumento italiane (/prezzi, /genera-immagini…) vanno portate allo stesso trattamento, una tranche per area. |
-| **105** | 🟡 **PARZIALE** | 🤖 Io | **184** | **Programma Creator — proposta economica (INTERNA) — *richiesta di Marco il 19/8: «proposte serie… ma non devi scrivere cose private al pubblico»*** | Stato: 🔴 PROPOSTA, aspetta le decisioni di Marco. Tipi: 🔧 decisione di prodotto + economia. La pagina pubblica ora racconta filosofia, che cosa ci sarà e quando; il denaro sta qui. A · Fondo Creator trimestrale: si… |
-| **106** | 🟡 **PARZIALE** | 🤖 Io | **186** | **Tradurre tutto in tutte le lingue — *ordinato da Marco il 19/8: «la roadmap pubblica deve essere tradotta in tutte le lingue, parti dall'inglese»*** | Il gate di coerenza guadagna 4 controlli: le tre liste devono avere lo stesso numero di voci in ogni lingua — il tipo TypeScript garantisce le chiavi, non le lunghezze — e il ripiego deve puntare a en. |
-| **107** | 🔴 **NON INIZIATA** | 🤖 Io | **188** | **La libreria delle forme: da 8 a molte — *ordinata da Marco il 19/8: «da lidojs.com che trovi su github ruba tutti i temi dei frame»*** | La prima: ogni forma nuova sarà un fabric.Path e passerà per la stessa strada, quindi la prova sul rimpicciolimento va estesa alle forme nuove, non ripetuta a mano. |
-| **108** | 🔴 **NON INIZIATA** | 🤖 Io | **191** | **Le miniature dei template: 28 su 35 sono rotte in produzione — *trovata misurando il 20/8, decisa da Marco lo stesso giorno*** | Criteri di accettazione: tutte e 35 le miniature rispondono 200 sul vivo; il controllo in lettura resta stretto (niente SVG); le due copie della regola diventano una sola, o un controllo dichiara che dicono la stessa… |
-| **109** | 🔴 **NON INIZIATA** | 🤖 Io | **192** | **I 17 template predefiniti vivono nel codice e non si possono modificare — *chiesta da Marco il 20/8*** | Criteri di accettazione: i 17 compaiono in Gestione template e si modificano come gli altri; ⚠️ le pagine pubbliche che già esistono non si sdoppiano — gli indirizzi /modelli/<categoria>/<slug> devono restare quelli, o… |
-| **110** | 🔴 **NON INIZIATA** | 🤖 Io | **195** | **node muore dentro la raccolta rifiuti di V8 su questo computer — *misurata il 20/8 leggendo i due core dump*** | L'HARDWARE NON È ESCLUSO, e va detto: questo è un i5-1135G7 con memoria senza ECC, quindi un errore di memoria silenzioso non lascerebbe traccia. |
-| **111** | ⛔ **BLOCCATA** | 🤝 Io + Marco | **199** | **La carta delle pagine pubbliche resta chiara anche di notte — *misurata il 22/8 dalla sonda del contrasto, appena le e' stato dato un occhio notturno*** | Misurato in un browser vero: in tema notte il token --background diventa 250 42% 11%, ma getComputedStyle(document.body).backgroundColor resta rgb(250, 248, 245). |
-| **112** | ⛔ **BLOCCATA** | 🤝 Io + Marco | **200** | **Il pulsante «Continua» si cancella sotto il mouse — *misurata il 22/8 sul cruscotto, compositando l'alfa a mano*** | Criteri di accettazione: sull'hover la scritta resta sopra 4,5 in tutti e due i temi, misurata compositando l'alfa a mano e non con getComputedStyle; e l'hover scurisce invece di schiarire, come vuole la regola della… |
-| **113** | ⛔ **BLOCCATA** | 🤝 Io + Marco | **201** | **L'intestazione del pannello d'aiuto non segue il tema — *misurata il 22/8, trovata per strada mentre si riparava il suo hover*** | E' anche il motivo per cui la riparazione dell'hover del 22/8 e' arrivata solo a 5,71 di notte: il difetto e' a monte dell'hover, e va detto invece di sembrare un lavoro fatto a meta'. |
-| **114** | 🔴 **NON INIZIATA** | 🤖 Io | **238** | **Una libreria di musiche libere nello Studio Video — *da Polotno, chiesta da Marco il 26/8*** | Stato: 🔴 NON INIZIATA. Tipi: ✨ nuova implementazione. La strada senza chiave: Openverse Audio (api.openverse.org, CC — ricerca senza chiave, filtri CC0/BY, anteprima dalle CDN delle fonti). Tab «Musica» nel pannello… |
-| **115** | 🔴 **NON INIZIATA** | 🤖 Io | **239** | **Animazioni oggetto e gruppo — *da Polotno docs, approvate da Marco il 27/8*** | Stato: 🔴 NON INIZIATA. Tipi: ✨ nuova implementazione · 🎨 UX. Entrata, uscita e loop come proprietà dell'oggetto (obj.animation), gruppi con animazioni proprie composte sopra i figli, anteprima play/stop a scena. Nella… |
-| **116** | 🔴 **NON INIZIATA** | 🤖 Io | **240** | **Export PSD con livelli — *da Polotno/fork Pi3AI, richiesto dall'analisi di Marco il 27/8*** | L'import della 29b resta la metà lettura: questa chiude il cerchio scrivendo. |
-| **117** | 🔴 **NON INIZIATA** | 🤖 Io | **242** | **/genera-immagini — «Apri nell'editor» porta nel campo note tutti i dettagli della generazione — *richiesta di Marco il 28/8*** | Quando dalla pagina /genera-immagini si clicca «Apri nell'editor», il progetto che nasce deve portarsi nel campo note tutti i dettagli disponibili della generazione: prompt completo, proporzioni (es. |
-| **118** | 🔴 **NON INIZIATA** | 🤖 Io | **243** | **Cornici immagine — stato vuoto «Card Elegant» azzurro — *capitolato allegato da Marco il 28/8*** | Stato: 🔴 NON INIZIATA. Tipi: 🎨 miglioramento grafico/UX. Il capitolato completo (prompt master, UI spec developer-ready, spec JSON, token CSS, SVG dell'illustrazione, mockup) sta in d… |
+| **93** | 🔴 **NON INIZIATA** | 🤖 Io | **161** | **Chi può regalare quota AI, e chi no — *decisa da Marco il 17/8*** | Separare nel server i due poteri: l'admin frena o sospende, solo il superuser aumenta la quota oltre il piano pagato. Il pulsante vietato si mostra disabilitato con la spiegazione, e ogni regalo entra nel registro della voce 133 con chi, quando, quanto e perche'. |
+| **94** | 🔴 **NON INIZIATA** | 🤖 Io | **163** | **La scala dei ruoli, e la moderazione dei contenuti pubblici — *decisa da Marco il 17/8*** | Aggiungere revisore e moderatore ai tre ruoli di oggi, scrivendo per ognuno anche cio' che NON puo' fare, e costruire coda delle segnalazioni, motivazione scritta, appello a una persona diversa e registro non riscrivibile. La notte e' decisa: si risponde la mattina e lo si dichiara, poi un sistema automatico propone e una persona decide, motiva e risponde ai ricorsi. |
+| **95** | ⛔ **BLOCCATA** | 🤝 Marco + ramo Neon | **X19** | **La collisione concorrente sul collegamento** | L'integrità è garantita dalla chiave primaria composta, l'esperienza no: che cosa vede una persona quando due linkAccount corrono insieme non è stato misurato. Serve un ramo di database su Neon per provarlo. |
+| **96** | 🔴 **NON INIZIATA** | 🤖 Io | **164** | **Dal progetto al template, dal template alla comunità — *decisa da Marco il 17/8*** | Costruire le tre porte — progetto, template, comunita' — con consenso separato, approvazione nostra e ritiro che non tocca le copie altrui. La visibilita' e' decisa: proposto, poi approvato e visibile a Pro e Ultra, poi eventualmente reso libero per tutti dal solo superuser, con ogni passaggio registrato e sempre reversibile. |
+| **97** | 🔴 **NON INIZIATA** | 🤝 Marco + io | **X20** | **Calendario editoriale e social** | Calendario ed esportazione sono lavoro mio; la pubblicazione automatica no: richiede approvazioni delle piattaforme e, in alcuni casi, una società verificata. |
+| **98** | 🔴 **NON INIZIATA** | 🤖 Io | **165** | **Superare Canva sull'audio — taglio in mezzo, trascinamento preciso, più tracce — *voce nuova voluta da Marco il 17/8: «il punto interrogativo si toglie, è deciso»*** | Stato: 🔴 NON INIZIATA, e ⛔ NON SI APRE prima che la #160 sia chiusa E pubblicata. Tipi: ✨ nuova implementazione · 🎨 miglioramento grafico/UX. Perché esiste: le recensioni del 2026 dicono che l'audio è il punto DEBOLE… |
+| **99** | 🟡 **PARZIALE** | 🤝 Marco + io | **X21** | **I minuti di GitHub Actions** | Rientrata il 10/8: il workflow Quality è attivo ma con solo workflow_dispatch (manuale) come trigger — nessuna corsa automatica dal 10/8, quindi nessun minuto consumato. L'allarme era reale al 3/8 (2.028 minuti su 2.000… |
+| **100** | 🔴 **NON INIZIATA** | 🤖 Io | **169** | **Una foto sotto un gruppo di cornici — *voce nuova richiesta da Marco il 18/8*** | La foto si deve poter spostare e ingrandire dentro il gruppo (una volta sola, per tutte le cornici). |
+| **101** | 🔴 **NON INIZIATA** | 🤖 Io | **170** | **Notifiche sulle note nei progetti condivisi — *voce nuova richiesta da Marco il 18/8, con decisione già presa*** | Stato: 🔴 NON INIZIATA. Tipi: ✨ nuova implementazione · 💰 leva commerciale. Una nota aggiunta a un progetto condiviso avvisa le persone con cui è condiviso. DECISO DA MARCO: utenti FREE → solo campanella dentro il sito;… |
+| **102** | 🟡 **PARZIALE** | 🤖 Io | **176** | **Riordino del pannello Elementi — *voce nuova richiesta da Marco il 18/8, con decisione già presa*** | In «Elementi» non ci devono stare «Blocchi contenuto» e «Numeri e statistiche». |
+| **103** | 🟡 **PARZIALE** | 🤖 Io | **183** | **URL localizzate per ogni pagina, funzione ed elemento — *principio detto da Marco il 19/8 dopo aver letto la roadmap pubblica: «Immaginia non è un prodotto italiano»*** | Resta (ed è il principio): ogni altra pagina, funzione ed elemento — le pagine-strumento italiane (/prezzi, /genera-immagini…) vanno portate allo stesso trattamento, una tranche per area. |
+| **104** | 🟡 **PARZIALE** | 🤖 Io | **184** | **Programma Creator — proposta economica (INTERNA) — *richiesta di Marco il 19/8: «proposte serie… ma non devi scrivere cose private al pubblico»*** | Stato: 🔴 PROPOSTA, aspetta le decisioni di Marco. Tipi: 🔧 decisione di prodotto + economia. La pagina pubblica ora racconta filosofia, che cosa ci sarà e quando; il denaro sta qui. A · Fondo Creator trimestrale: si… |
+| **105** | 🟡 **PARZIALE** | 🤖 Io | **186** | **Tradurre tutto in tutte le lingue — *ordinato da Marco il 19/8: «la roadmap pubblica deve essere tradotta in tutte le lingue, parti dall'inglese»*** | Il gate di coerenza guadagna 4 controlli: le tre liste devono avere lo stesso numero di voci in ogni lingua — il tipo TypeScript garantisce le chiavi, non le lunghezze — e il ripiego deve puntare a en. |
+| **106** | 🔴 **NON INIZIATA** | 🤖 Io | **188** | **La libreria delle forme: da 8 a molte — *ordinata da Marco il 19/8: «da lidojs.com che trovi su github ruba tutti i temi dei frame»*** | La prima: ogni forma nuova sarà un fabric.Path e passerà per la stessa strada, quindi la prova sul rimpicciolimento va estesa alle forme nuove, non ripetuta a mano. |
+| **107** | 🔴 **NON INIZIATA** | 🤖 Io | **191** | **Le miniature dei template: 28 su 35 sono rotte in produzione — *trovata misurando il 20/8, decisa da Marco lo stesso giorno*** | Criteri di accettazione: tutte e 35 le miniature rispondono 200 sul vivo; il controllo in lettura resta stretto (niente SVG); le due copie della regola diventano una sola, o un controllo dichiara che dicono la stessa… |
+| **108** | 🔴 **NON INIZIATA** | 🤖 Io | **192** | **I 17 template predefiniti vivono nel codice e non si possono modificare — *chiesta da Marco il 20/8*** | Criteri di accettazione: i 17 compaiono in Gestione template e si modificano come gli altri; ⚠️ le pagine pubbliche che già esistono non si sdoppiano — gli indirizzi /modelli/<categoria>/<slug> devono restare quelli, o… |
+| **109** | 🔴 **NON INIZIATA** | 🤖 Io | **195** | **node muore dentro la raccolta rifiuti di V8 su questo computer — *misurata il 20/8 leggendo i due core dump*** | L'HARDWARE NON È ESCLUSO, e va detto: questo è un i5-1135G7 con memoria senza ECC, quindi un errore di memoria silenzioso non lascerebbe traccia. |
+| **110** | ⛔ **BLOCCATA** | 🤝 Io + Marco | **199** | **La carta delle pagine pubbliche resta chiara anche di notte — *misurata il 22/8 dalla sonda del contrasto, appena le e' stato dato un occhio notturno*** | Misurato in un browser vero: in tema notte il token --background diventa 250 42% 11%, ma getComputedStyle(document.body).backgroundColor resta rgb(250, 248, 245). |
+| **111** | ⛔ **BLOCCATA** | 🤝 Io + Marco | **200** | **Il pulsante «Continua» si cancella sotto il mouse — *misurata il 22/8 sul cruscotto, compositando l'alfa a mano*** | Criteri di accettazione: sull'hover la scritta resta sopra 4,5 in tutti e due i temi, misurata compositando l'alfa a mano e non con getComputedStyle; e l'hover scurisce invece di schiarire, come vuole la regola della… |
+| **112** | ⛔ **BLOCCATA** | 🤝 Io + Marco | **201** | **L'intestazione del pannello d'aiuto non segue il tema — *misurata il 22/8, trovata per strada mentre si riparava il suo hover*** | E' anche il motivo per cui la riparazione dell'hover del 22/8 e' arrivata solo a 5,71 di notte: il difetto e' a monte dell'hover, e va detto invece di sembrare un lavoro fatto a meta'. |
+| **113** | 🔴 **NON INIZIATA** | 🤖 Io | **238** | **Una libreria di musiche libere nello Studio Video — *da Polotno, chiesta da Marco il 26/8*** | Stato: 🔴 NON INIZIATA. Tipi: ✨ nuova implementazione. La strada senza chiave: Openverse Audio (api.openverse.org, CC — ricerca senza chiave, filtri CC0/BY, anteprima dalle CDN delle fonti). Tab «Musica» nel pannello… |
+| **114** | 🔴 **NON INIZIATA** | 🤖 Io | **239** | **Animazioni oggetto e gruppo — *da Polotno docs, approvate da Marco il 27/8*** | Stato: 🔴 NON INIZIATA. Tipi: ✨ nuova implementazione · 🎨 UX. Entrata, uscita e loop come proprietà dell'oggetto (obj.animation), gruppi con animazioni proprie composte sopra i figli, anteprima play/stop a scena. Nella… |
+| **115** | 🔴 **NON INIZIATA** | 🤖 Io | **240** | **Export PSD con livelli — *da Polotno/fork Pi3AI, richiesto dall'analisi di Marco il 27/8*** | L'import della 29b resta la metà lettura: questa chiude il cerchio scrivendo. |
+| **116** | 🔴 **NON INIZIATA** | 🤖 Io | **242** | **/genera-immagini — «Apri nell'editor» porta nel campo note tutti i dettagli della generazione — *richiesta di Marco il 28/8*** | Quando dalla pagina /genera-immagini si clicca «Apri nell'editor», il progetto che nasce deve portarsi nel campo note tutti i dettagli disponibili della generazione: prompt completo, proporzioni (es. |
+| **117** | 🔴 **NON INIZIATA** | 🤖 Io | **243** | **Cornici immagine — stato vuoto «Card Elegant» azzurro — *capitolato allegato da Marco il 28/8*** | Stato: 🔴 NON INIZIATA. Tipi: 🎨 miglioramento grafico/UX. Il capitolato completo (prompt master, UI spec developer-ready, spec JSON, token CSS, SVG dell'illustrazione, mockup) sta in d… |
 
 <details>
-<summary><strong>Apri i dettagli completi delle 118 attività</strong></summary>
+<summary><strong>Apri i dettagli completi delle 117 attività</strong></summary>
 
 ### 1 · 132 · Modalità giorno/notte unica in tutto il sito — *chiesta da Marco il 13/8 dopo il collaudo di /roadmap*
 
@@ -1101,19 +1100,7 @@
 
 ---
 
-### 93 · X17 · Il webhook deve sentire anche i rimborsi e le contestazioni
-
-**⛔ BLOCCATA** · **🤝 Marco + io**
-
-**Prossimo passo:** Nel cruscotto Stripe, l'endpoint del nostro webhook va iscritto anche a charge.refunded e charge.dispute.created. Il codice che toglie il premio quando un pagamento torna indietro c'è ed è provato, ma Stripe quegli…
-
-**Dove e tempo:** [Stripe Dashboard](https://dashboard.stripe.com/webhooks) · 2 minuti di Marco
-
-**Confine completo:** Nel cruscotto Stripe, l'endpoint del nostro webhook va iscritto anche a charge.refunded e charge.dispute.created. Il codice che toglie il premio quando un pagamento torna indietro c'è ed è provato, ma Stripe quegli eventi non ce li manda finché nessuno glielo chiede.
-
----
-
-### 94 · 161 · Chi può regalare quota AI, e chi no — *decisa da Marco il 17/8*
+### 93 · 161 · Chi può regalare quota AI, e chi no — *decisa da Marco il 17/8*
 
 **🔴 NON INIZIATA** · **🤖 Io**
 
@@ -1123,7 +1110,7 @@
 
 ---
 
-### 95 · 163 · La scala dei ruoli, e la moderazione dei contenuti pubblici — *decisa da Marco il 17/8*
+### 94 · 163 · La scala dei ruoli, e la moderazione dei contenuti pubblici — *decisa da Marco il 17/8*
 
 **🔴 NON INIZIATA** · **🤖 Io**
 
@@ -1133,7 +1120,7 @@
 
 ---
 
-### 96 · X19 · La collisione concorrente sul collegamento
+### 95 · X19 · La collisione concorrente sul collegamento
 
 **⛔ BLOCCATA** · **🤝 Marco + ramo Neon**
 
@@ -1145,7 +1132,7 @@
 
 ---
 
-### 97 · 164 · Dal progetto al template, dal template alla comunità — *decisa da Marco il 17/8*
+### 96 · 164 · Dal progetto al template, dal template alla comunità — *decisa da Marco il 17/8*
 
 **🔴 NON INIZIATA** · **🤖 Io**
 
@@ -1155,7 +1142,7 @@
 
 ---
 
-### 98 · X20 · Calendario editoriale e social
+### 97 · X20 · Calendario editoriale e social
 
 **🔴 NON INIZIATA** · **🤝 Marco + io**
 
@@ -1167,7 +1154,7 @@
 
 ---
 
-### 99 · 165 · Superare Canva sull'audio — taglio in mezzo, trascinamento preciso, più tracce — *voce nuova voluta da Marco il 17/8: «il punto interrogativo si toglie, è deciso»*
+### 98 · 165 · Superare Canva sull'audio — taglio in mezzo, trascinamento preciso, più tracce — *voce nuova voluta da Marco il 17/8: «il punto interrogativo si toglie, è deciso»*
 
 **🔴 NON INIZIATA** · **🤖 Io**
 
@@ -1177,7 +1164,7 @@
 
 ---
 
-### 100 · X21 · I minuti di GitHub Actions
+### 99 · X21 · I minuti di GitHub Actions
 
 **🟡 PARZIALE** · **🤝 Marco + io**
 
@@ -1189,7 +1176,7 @@
 
 ---
 
-### 101 · 169 · Una foto sotto un gruppo di cornici — *voce nuova richiesta da Marco il 18/8*
+### 100 · 169 · Una foto sotto un gruppo di cornici — *voce nuova richiesta da Marco il 18/8*
 
 **🔴 NON INIZIATA** · **🤖 Io**
 
@@ -1199,7 +1186,7 @@
 
 ---
 
-### 102 · 170 · Notifiche sulle note nei progetti condivisi — *voce nuova richiesta da Marco il 18/8, con decisione già presa*
+### 101 · 170 · Notifiche sulle note nei progetti condivisi — *voce nuova richiesta da Marco il 18/8, con decisione già presa*
 
 **🔴 NON INIZIATA** · **🤖 Io**
 
@@ -1209,7 +1196,7 @@
 
 ---
 
-### 103 · 176 · Riordino del pannello Elementi — *voce nuova richiesta da Marco il 18/8, con decisione già presa*
+### 102 · 176 · Riordino del pannello Elementi — *voce nuova richiesta da Marco il 18/8, con decisione già presa*
 
 **🟡 PARZIALE** · **🤖 Io**
 
@@ -1219,7 +1206,7 @@
 
 ---
 
-### 104 · 183 · URL localizzate per ogni pagina, funzione ed elemento — *principio detto da Marco il 19/8 dopo aver letto la roadmap pubblica: «Immaginia non è un prodotto italiano»*
+### 103 · 183 · URL localizzate per ogni pagina, funzione ed elemento — *principio detto da Marco il 19/8 dopo aver letto la roadmap pubblica: «Immaginia non è un prodotto italiano»*
 
 **🟡 PARZIALE** · **🤖 Io**
 
@@ -1229,7 +1216,7 @@
 
 ---
 
-### 105 · 184 · Programma Creator — proposta economica (INTERNA) — *richiesta di Marco il 19/8: «proposte serie… ma non devi scrivere cose private al pubblico»*
+### 104 · 184 · Programma Creator — proposta economica (INTERNA) — *richiesta di Marco il 19/8: «proposte serie… ma non devi scrivere cose private al pubblico»*
 
 **🟡 PARZIALE** · **🤖 Io**
 
@@ -1239,7 +1226,7 @@
 
 ---
 
-### 106 · 186 · Tradurre tutto in tutte le lingue — *ordinato da Marco il 19/8: «la roadmap pubblica deve essere tradotta in tutte le lingue, parti dall'inglese»*
+### 105 · 186 · Tradurre tutto in tutte le lingue — *ordinato da Marco il 19/8: «la roadmap pubblica deve essere tradotta in tutte le lingue, parti dall'inglese»*
 
 **🟡 PARZIALE** · **🤖 Io**
 
@@ -1249,7 +1236,7 @@
 
 ---
 
-### 107 · 188 · La libreria delle forme: da 8 a molte — *ordinata da Marco il 19/8: «da lidojs.com che trovi su github ruba tutti i temi dei frame»*
+### 106 · 188 · La libreria delle forme: da 8 a molte — *ordinata da Marco il 19/8: «da lidojs.com che trovi su github ruba tutti i temi dei frame»*
 
 **🔴 NON INIZIATA** · **🤖 Io**
 
@@ -1259,7 +1246,7 @@
 
 ---
 
-### 108 · 191 · Le miniature dei template: 28 su 35 sono rotte in produzione — *trovata misurando il 20/8, decisa da Marco lo stesso giorno*
+### 107 · 191 · Le miniature dei template: 28 su 35 sono rotte in produzione — *trovata misurando il 20/8, decisa da Marco lo stesso giorno*
 
 **🔴 NON INIZIATA** · **🤖 Io**
 
@@ -1269,7 +1256,7 @@
 
 ---
 
-### 109 · 192 · I 17 template predefiniti vivono nel codice e non si possono modificare — *chiesta da Marco il 20/8*
+### 108 · 192 · I 17 template predefiniti vivono nel codice e non si possono modificare — *chiesta da Marco il 20/8*
 
 **🔴 NON INIZIATA** · **🤖 Io**
 
@@ -1279,7 +1266,7 @@
 
 ---
 
-### 110 · 195 · node muore dentro la raccolta rifiuti di V8 su questo computer — *misurata il 20/8 leggendo i due core dump*
+### 109 · 195 · node muore dentro la raccolta rifiuti di V8 su questo computer — *misurata il 20/8 leggendo i due core dump*
 
 **🔴 NON INIZIATA** · **🤖 Io**
 
@@ -1289,7 +1276,7 @@
 
 ---
 
-### 111 · 199 · La carta delle pagine pubbliche resta chiara anche di notte — *misurata il 22/8 dalla sonda del contrasto, appena le e' stato dato un occhio notturno*
+### 110 · 199 · La carta delle pagine pubbliche resta chiara anche di notte — *misurata il 22/8 dalla sonda del contrasto, appena le e' stato dato un occhio notturno*
 
 **⛔ BLOCCATA** · **🤝 Io + Marco**
 
@@ -1299,7 +1286,7 @@
 
 ---
 
-### 112 · 200 · Il pulsante «Continua» si cancella sotto il mouse — *misurata il 22/8 sul cruscotto, compositando l'alfa a mano*
+### 111 · 200 · Il pulsante «Continua» si cancella sotto il mouse — *misurata il 22/8 sul cruscotto, compositando l'alfa a mano*
 
 **⛔ BLOCCATA** · **🤝 Io + Marco**
 
@@ -1309,7 +1296,7 @@
 
 ---
 
-### 113 · 201 · L'intestazione del pannello d'aiuto non segue il tema — *misurata il 22/8, trovata per strada mentre si riparava il suo hover*
+### 112 · 201 · L'intestazione del pannello d'aiuto non segue il tema — *misurata il 22/8, trovata per strada mentre si riparava il suo hover*
 
 **⛔ BLOCCATA** · **🤝 Io + Marco**
 
@@ -1319,7 +1306,7 @@
 
 ---
 
-### 114 · 238 · Una libreria di musiche libere nello Studio Video — *da Polotno, chiesta da Marco il 26/8*
+### 113 · 238 · Una libreria di musiche libere nello Studio Video — *da Polotno, chiesta da Marco il 26/8*
 
 **🔴 NON INIZIATA** · **🤖 Io**
 
@@ -1329,7 +1316,7 @@
 
 ---
 
-### 115 · 239 · Animazioni oggetto e gruppo — *da Polotno docs, approvate da Marco il 27/8*
+### 114 · 239 · Animazioni oggetto e gruppo — *da Polotno docs, approvate da Marco il 27/8*
 
 **🔴 NON INIZIATA** · **🤖 Io**
 
@@ -1339,7 +1326,7 @@
 
 ---
 
-### 116 · 240 · Export PSD con livelli — *da Polotno/fork Pi3AI, richiesto dall'analisi di Marco il 27/8*
+### 115 · 240 · Export PSD con livelli — *da Polotno/fork Pi3AI, richiesto dall'analisi di Marco il 27/8*
 
 **🔴 NON INIZIATA** · **🤖 Io**
 
@@ -1349,7 +1336,7 @@
 
 ---
 
-### 117 · 242 · /genera-immagini — «Apri nell'editor» porta nel campo note tutti i dettagli della generazione — *richiesta di Marco il 28/8*
+### 116 · 242 · /genera-immagini — «Apri nell'editor» porta nel campo note tutti i dettagli della generazione — *richiesta di Marco il 28/8*
 
 **🔴 NON INIZIATA** · **🤖 Io**
 
@@ -1359,7 +1346,7 @@
 
 ---
 
-### 118 · 243 · Cornici immagine — stato vuoto «Card Elegant» azzurro — *capitolato allegato da Marco il 28/8*
+### 117 · 243 · Cornici immagine — stato vuoto «Card Elegant» azzurro — *capitolato allegato da Marco il 28/8*
 
 **🔴 NON INIZIATA** · **🤖 Io**
 
@@ -1492,6 +1479,7 @@ posizione a ciò che resta da fare.
 | ✅ **COMPLETATA** | **X01** | **Migrazione v53 per recesso e rimborso applicata** | Marco ha eseguito la migrazione dal pannello il 12/8. Il risultato è rimasto 74 voci applicate, ed è corretto: non sono 74 sole tabelle, ma l'inventario misto di tabelle, colonne e marcatori dello schema; recesso_richiesta era già compresa nelle 74. La salute… |
 | ✅ **COMPLETATA** | **X04** | **Collegamento Google e GitHub provato su un account reale** | Il 12/8 ho eseguito uscita e rientro prima con Google e poi con GitHub nella sessione autorizzata. Entrambi hanno ricondotto allo stesso account marco.delia@gmail.com, con lo stesso profilo, piano Pro, stato dei due provider e progetto «Progetto senza titolo»… |
 | ✅ **COMPLETATA** | **X13** | **Colore distruttivo più leggibile — applicato** | Approvato da Marco il 19/8 («SÌ, e subito: un colore d'avviso che non si legge è un difetto di sicurezza»). Token chiaro 45%→40%: misurato dipingendo la superficie vera, il testo d'avviso sulla tinta passa da 4,32 a 5,16; il riquadro auth torna al token… |
+| ✅ **COMPLETATA** | **X17** | **Il webhook deve sentire anche i rimborsi e le contestazioni** | VERIFICATO IN LIVE dall'operatore di Marco il 28/8: i due eventi erano GIÀ iscritti. Nell'endpoint https://www.immaginia.com/api/subscriptions/webhook risultano in ascolto 7 eventi, fra cui charge.refunded e charge.dispute.created (con… |
 | ✅ **COMPLETATA** | **X18** | **Quanto sconto riceve chi usa un codice invito** | DECISA da Marco il 28/8 e consegnata. Lo sconto va all'INVITATO e vale SOLO sull'annuale: 2 mesi extra gratis, cioè il 20% della prima fattura (59 € → 47,20 €; l'annuale vale 10 mensilità, quindi 2 mesi = 20%). Il MENSILE non prende nessuno sconto (ordine di… |
 | ✅ **COMPLETATA** | **X90** | **Stripe live: otto prezzi e webhook completo** | Verificato il 10/8 in produzione: presenti: 8, attese: 8, nessun mancante/duplicato; endpoint con sette eventi, compresi rimborso e contestazione. |
 | ✅ **COMPLETATA** | **X91** | **Search Console non segnala più pagine ingannevoli** | Il pannello Problemi di sicurezza mostra “Nessun problema rilevato”; la causa tecnica era già stata rimossa. |

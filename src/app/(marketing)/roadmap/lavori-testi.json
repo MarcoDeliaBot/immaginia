@@ -252,6 +252,10 @@
     "X18": {
       "en": "Invites now reward the friend too: subscribe to the yearly plan with an invite code and two extra months are free (about 20% off the first invoice), valid within a month of signing up, up to five friends per code each month",
       "it": "Gli inviti ora premiano anche l'amico invitato: con un codice invito, abbonandosi all'annuale 2 mesi in più sono gratis (circa il 20% in meno sulla prima fattura), valido entro un mese dall'iscrizione, fino a 5 amici per codice ogni mese"
+    },
+    "X17": {
+      "en": "Refunds and card disputes are handled end to end: when a payment goes back, the earned reward months are withdrawn and it stays written in the register with the date",
+      "it": "Rimborsi e contestazioni sono gestiti per intero: quando un pagamento torna indietro, i mesi di premio maturati vengono tolti e nel registro resta scritto quando è successo"
     }
   },
   "inCorso": [
