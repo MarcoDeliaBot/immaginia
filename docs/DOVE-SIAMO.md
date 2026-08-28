@@ -27,7 +27,7 @@
 
 | Totale attivo | Non iniziate | Parziali | In lavorazione | Bloccate | Posso farle io | Condivise/esterne |
 |---:|---:|---:|---:|---:|---:|---:|
-| **116** | **24** | **71** | **1** | **20** | **74** | **42** |
+| **118** | **26** | **71** | **1** | **20** | **76** | **42** |
 
 ## Lista operativa completa, in ordine di priorità
 
@@ -149,9 +149,11 @@
 | **114** | 🔴 **NON INIZIATA** | 🤖 Io | **239** | **Animazioni oggetto e gruppo — *da Polotno docs, approvate da Marco il 27/8*** | Stato: 🔴 NON INIZIATA. Tipi: ✨ nuova implementazione · 🎨 UX. Entrata, uscita e loop come proprietà dell'oggetto (obj.animation), gruppi con animazioni proprie composte sopra i figli, anteprima play/stop a scena. Nella… |
 | **115** | 🔴 **NON INIZIATA** | 🤖 Io | **240** | **Export PSD con livelli — *da Polotno/fork Pi3AI, richiesto dall'analisi di Marco il 27/8*** | L'import della 29b resta la metà lettura: questa chiude il cerchio scrivendo. |
 | **116** | 🔴 **NON INIZIATA** | 🤖 Io | **242** | **/genera-immagini — «Apri nell'editor» porta nel campo note tutti i dettagli della generazione — *richiesta di Marco il 28/8*** | Quando dalla pagina /genera-immagini si clicca «Apri nell'editor», il progetto che nasce deve portarsi nel campo note tutti i dettagli disponibili della generazione: prompt completo, proporzioni (es. |
+| **117** | 🔴 **NON INIZIATA** | 🤖 Io | **244** | **Stili di testo: da 23 a centinaia, navigabili — *chiesta da Marco il 28/8*** | Stato: 🔴 NON INIZIATA. Tipi: ✨ nuova implementazione · 🎨 miglioramento grafico/UX. Generazione a griglia curata sulle famiglie già self-hosted (pesi dichiarati: il test font-pairings lega), matrice di effetti per i… |
+| **118** | 🔴 **NON INIZIATA** | 🤖 Io | **245** | **Gli stili si governano da Admin — *chiesta da Marco il 28/8*** | Stato: 🔴 NON INIZIATA. Tipi: ✨ nuova implementazione · 🔧 tecnico · 🎨 Admin. Gli stili passano dal codice al database: tabella + semina idempotente dei built-in (voce 244 è la base), pannello Admin con… |
 
 <details>
-<summary><strong>Apri i dettagli completi delle 116 attività</strong></summary>
+<summary><strong>Apri i dettagli completi delle 118 attività</strong></summary>
 
 ### 1 · 132 · Modalità giorno/notte unica in tutto il sito — *chiesta da Marco il 13/8 dopo il collaudo di /roadmap*
 
@@ -1342,6 +1344,26 @@
 **Prossimo passo:** Quando dalla pagina /genera-immagini si clicca «Apri nell'editor», il progetto che nasce deve portarsi nel campo note tutti i dettagli disponibili della generazione: prompt completo, proporzioni (es.
 
 **Confine completo:** Stato: 🔴 NON INIZIATA. Tipi: ✨ nuova implementazione · 🔧 tecnico. Quando dalla pagina /genera-immagini si clicca «Apri nell'editor», il progetto che nasce deve portarsi nel campo note tutti i dettagli disponibili della generazione: prompt completo, proporzioni (es. Quadrato 1:1, Orizzontale 16:9), stile (Archetipo, Fotografia, Illustrazione, Acquerello, Minimalista, Design a matita), modello, tempo di resa, utente che l'ha generata, data e ora. Confine: il campo note è di chi usa il prodotto, non un log tecnico — testo leggibile, niente dati sensibili altrui. Criteri: un progetto nato da «Apri nell'editor» mostra le sue origini; i dettagli sopravvivono a salvataggio e riapertura. Prove: generare, aprire nell'editor, leggere il campo note, salvare e riaprire.
+
+---
+
+### 117 · 244 · Stili di testo: da 23 a centinaia, navigabili — *chiesta da Marco il 28/8*
+
+**🔴 NON INIZIATA** · **🤖 Io**
+
+**Prossimo passo:** Stato: 🔴 NON INIZIATA. Tipi: ✨ nuova implementazione · 🎨 miglioramento grafico/UX. Generazione a griglia curata sulle famiglie già self-hosted (pesi dichiarati: il test font-pairings lega), matrice di effetti per i…
+
+**Confine completo:** Stato: 🔴 NON INIZIATA. Tipi: ✨ nuova implementazione · 🎨 miglioramento grafico/UX. Generazione a griglia curata sulle famiglie già self-hosted (pesi dichiarati: il test font-pairings lega), matrice di effetti per i preset con filtro di curation (niente combinazioni casuali brutte), obiettivo minimo 100 nuovi stili totali. Pannello Testo: ricerca + paginazione (le card a infinito non sono navigabili). Criteri: almeno 100 stili nuovi visibili e applicabili, ricerca che trova per nome/famiglia, nessun peso non dichiarato, nessun peggioramento del peso del pacchetto. Prove: conteggio misurato, applicazione di un campione, test font-pairings verde.
+
+---
+
+### 118 · 245 · Gli stili si governano da Admin — *chiesta da Marco il 28/8*
+
+**🔴 NON INIZIATA** · **🤖 Io**
+
+**Prossimo passo:** Stato: 🔴 NON INIZIATA. Tipi: ✨ nuova implementazione · 🔧 tecnico · 🎨 Admin. Gli stili passano dal codice al database: tabella + semina idempotente dei built-in (voce 244 è la base), pannello Admin con…
+
+**Confine completo:** Stato: 🔴 NON INIZIATA. Tipi: ✨ nuova implementazione · 🔧 tecnico · 🎨 Admin. Gli stili passano dal codice al database: tabella + semina idempotente dei built-in (voce 244 è la base), pannello Admin con aggiungi/modifica/duplica/elimina e anteprima, l'editor legge dall'API con ripiego sui built-in. Criteri: dall'Admin uno stile aggiunto si vede nell'editor; eliminato sparisce; duplicato si crea; l'editor senza API mostra i built-in. Prove: CRUD dall'Admin verificato nell'editor, API giù = built-in presenti. Dipende dalla 244.
 
 ---
 
