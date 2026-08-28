@@ -9,6 +9,10 @@
 
 | Voce | Agente | Presa il | Note |
 |---|---|---|---|
+| **249** | ZCode | 28/8 | **PRESA.** Analisi delle condivisioni: pagina per progetto con totali/uniche/serie/CSV, cancello Pro lato server, migrazione per le visite uniche. |
+| **248** | — | 28/8 | ⚠️ NON PRESA (è la più delicata: apre la scrittura pubblica — serve un collaudo dedicato a due sessioni). |
+| **247** | ZCode | 28/8 | **PRESA.** Link personalizzato: l'utente Pro sceglie il codice, regole server (alfabeto, riservate, unicità, cancello abbonamento verificato lato server). |
+| **244** | ZCode | 28/8 | **PRESA.** Stili a centinaia: griglia curata sulle famiglie self-hosted (pesi già dichiarati — il test font-pairings resta il vincolo) + matrice effetti; pannello con ricerca e paginazione. |
 | **243** | ZCode | 28/8 | **LIBERATA · CHIUSA.** ⚠️ **Presa scritta in chiusura, non prima del lavoro**: scappellotto registrato, non succede più. Ricevuta nella riga dell'ordine. |
 | **241** | ZCode | 28/8 | **LIBERATA · CHIUSA.** «Card Elegant» consegnata: tre livelli, lucchetto proporzioni nuovo, accordion con loghi (simple-icons CC0) e conteggi, ricerca con stato vuoto, suggerimento smettibile. Tutto dai token del tema; logica 236 intatta. Prove: `e2e/smoke-ridimensiona-241.mjs` 27/27 nei due temi; screenshot giorno/notte visti. Ricevuta nella riga ordine. |
 | **146** | ZCode | 27/8 | **PRESA.** La metà del 17/8 ("Salva ora"/"Riprova" in navbar, f21eb68c) c'è; si prende il resto: menu mobile, ora dell'ultimo salvataggio confermato, copia offline, le cinque controprove di errore (rete, 401, 409, 413, 500) e il percorso felice. Lavoro in `worktrees/zcode` sul branch `zcode/lavoro` (Regola 20). |
