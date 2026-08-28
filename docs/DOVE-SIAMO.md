@@ -27,7 +27,7 @@
 
 | Totale attivo | Non iniziate | Parziali | In lavorazione | Bloccate | Posso farle io | Condivise/esterne |
 |---:|---:|---:|---:|---:|---:|---:|
-| **119** | **27** | **71** | **1** | **20** | **77** | **42** |
+| **122** | **30** | **71** | **1** | **20** | **80** | **42** |
 
 ## Lista operativa completa, in ordine di priorità
 
@@ -152,9 +152,12 @@
 | **117** | 🔴 **NON INIZIATA** | 🤖 Io | **244** | **Stili di testo: da 23 a centinaia, navigabili — *chiesta da Marco il 28/8*** | Stato: 🔴 NON INIZIATA. Tipi: ✨ nuova implementazione · 🎨 miglioramento grafico/UX. Generazione a griglia curata sulle famiglie già self-hosted (pesi dichiarati: il test font-pairings lega), matrice di effetti per i… |
 | **118** | 🔴 **NON INIZIATA** | 🤖 Io | **245** | **Gli stili si governano da Admin — *chiesta da Marco il 28/8*** | Stato: 🔴 NON INIZIATA. Tipi: ✨ nuova implementazione · 🔧 tecnico · 🎨 Admin. Gli stili passano dal codice al database: tabella + semina idempotente dei built-in (voce 244 è la base), pannello Admin con… |
 | **119** | 🔴 **NON INIZIATA** | 🤖 Io | **246** | **Il censimento delle app: cosa esiste gratis e come entra da noi — *ricerca chiesta da Marco il 28/8*** | Primo seme raccolto: la consegna stampa è PDF export (ce l'abbiamo) + API di fulfillment (Lulu: API gratuita, SDK ufficiale su GitHub) — la decisione economica sul partner resta di Marco. |
+| **120** | 🔴 **NON INIZIATA** | 🤖 Io | **247** | **Link personalizzato: il codice lo sceglie chi paga — *chiesta da Marco il 28/8, solo utenti paganti*** | Il casuale resta gratuito. |
+| **121** | 🔴 **NON INIZIATA** | 🤖 Io | **248** | **Condivisione: solo vista o editabile — *chiesta da Marco il 28/8, solo utenti paganti*** | Il confine pesante: un link editabile apre la scrittura a sconosciuti — servono token di modifica revocabili, attribuzione delle modifiche (chi ha cambiato cosa), la decisione sui limiti del piano e la revoca senza… |
+| **122** | 🔴 **NON INIZIATA** | 🤖 Io | **249** | **Analisi delle condivisioni — *chiesta da Marco il 28/8 con lo screenshot di Canva, solo utenti paganti*** | Stato: 🔴 NON INIZIATA. Tipi: ✨ nuova implementazione · 📊 dati. I clic dei link corti (voce 221) diventano una pagina per progetto: visite totali, visite UNICHE (visitatore anonimo via cookie tecnico, nessuna identità),… |
 
 <details>
-<summary><strong>Apri i dettagli completi delle 119 attività</strong></summary>
+<summary><strong>Apri i dettagli completi delle 122 attività</strong></summary>
 
 ### 1 · 132 · Modalità giorno/notte unica in tutto il sito — *chiesta da Marco il 13/8 dopo il collaudo di /roadmap*
 
@@ -1375,6 +1378,36 @@
 **Prossimo passo:** Primo seme raccolto: la consegna stampa è PDF export (ce l'abbiamo) + API di fulfillment (Lulu: API gratuita, SDK ufficiale su GitHub) — la decisione economica sul partner resta di Marco.
 
 **Confine completo:** Stato: 🔴 NON INIZIATA. Tipi: 🔧 ricerca · 📋 piano. Confronto con l'ecosistema app di Canva, categoria per categoria: integrazioni file e social (Drive, Dropbox, Instagram, YouTube, Facebook), consegna stampa, studio vocale (TTS), animazione AI, strumenti tipografici. Per ognuna: i candidati gratuiti/open-source su GitHub con licenza, peso e costo, il verdetto di compatibilità coi nostri vincoli (browser-first, gratis, niente chiavi dove possibile) e la voce proposta con il primo passo misurato. ⚠️ Ciò che abbiamo GIÀ non si riscopre: musica AI, studio video completo, QR e link corti, export PDF multipagina, rimuovi-sfondo, programmabilità via MCP. Primo seme raccolto: la consegna stampa è PDF export (ce l'abbiamo) + API di fulfillment (Lulu: API gratuita, SDK ufficiale su GitHub) — la decisione economica sul partner resta di Marco. Consegna: docs/RICERCA-APPS.md + il lotto di voci proposte.
+
+---
+
+### 120 · 247 · Link personalizzato: il codice lo sceglie chi paga — *chiesta da Marco il 28/8, solo utenti paganti*
+
+**🔴 NON INIZIATA** · **🤖 Io**
+
+**Prossimo passo:** Il casuale resta gratuito.
+
+**Confine completo:** Stato: 🔴 NON INIZIATA. Tipi: ✨ nuova implementazione · 🔧 tecnico. La base c'è (voce 221: /s/codice, conteggio dei clic). Nuovo: l'utente PAGANTE sceglie il codice. Regole server: alfabeto senza ambigui, min 3 e max 40 caratteri, unicità, parole riservate (login, admin, api, dashboard, prezzi, roadmap…), filtro volgarità, cancelllo dell'abbonamento verificato lato server (mai solo a schermo). Il casuale resta gratuito. Criteri: scelta → link funzionante e conteggio che continua; rifiuti con motivo; non pagante vede l'invito a Pro. Prove: e2e scelta+rifiuti+non-pagante.
+
+---
+
+### 121 · 248 · Condivisione: solo vista o editabile — *chiesta da Marco il 28/8, solo utenti paganti*
+
+**🔴 NON INIZIATA** · **🤖 Io**
+
+**Prossimo passo:** Il confine pesante: un link editabile apre la scrittura a sconosciuti — servono token di modifica revocabili, attribuzione delle modifiche (chi ha cambiato cosa), la decisione sui limiti del piano e la revoca senza…
+
+**Confine completo:** Stato: 🔴 NON INIZIATA. Tipi: ✨ nuova implementazione · 🔧 tecnico · 🔐 sorveglianza. Il flusso di condivisione (voce 221) offre la scelta del permesso: vista (oggi) o EDITABILE. ⚠️ Il confine pesante: un link editabile apre la scrittura a sconosciuti — servono token di modifica revocabili, attribuzione delle modifiche (chi ha cambiato cosa), la decisione sui limiti del piano e la revoca senza cambiare il link a tutti. La collaborazione in tempo reale c'è già; qui si apre all'ospite col cancelllo Pro sul server. Criteri: scelta e revoca del proprietario funzionano; l'ospite editabile scrive davvero; revocato → sola lettura a caldo. Prove: due sessioni + revoca a caldo.
+
+---
+
+### 122 · 249 · Analisi delle condivisioni — *chiesta da Marco il 28/8 con lo screenshot di Canva, solo utenti paganti*
+
+**🔴 NON INIZIATA** · **🤖 Io**
+
+**Prossimo passo:** Stato: 🔴 NON INIZIATA. Tipi: ✨ nuova implementazione · 📊 dati. I clic dei link corti (voce 221) diventano una pagina per progetto: visite totali, visite UNICHE (visitatore anonimo via cookie tecnico, nessuna identità),…
+
+**Confine completo:** Stato: 🔴 NON INIZIATA. Tipi: ✨ nuova implementazione · 📊 dati. I clic dei link corti (voce 221) diventano una pagina per progetto: visite totali, visite UNICHE (visitatore anonimo via cookie tecnico, nessuna identità), serie nel tempo, riga per link, esportazione CSV, stato vuoto onesto senza visite. Cancello privacy: conteggi solo, niente identità, niente tracciamento di terzi. Cancelllo Pro sul server. Criteri: un clic compare nell'analisi, l'unico regge sullo stesso browser, il CSV scende, un non pagante non entra. Prove: e2e conteggio+pagina+CSV.
 
 ---
 

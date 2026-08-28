@@ -175,6 +175,14 @@ const en: ContenutiRoadmap = {
       title: "Hundreds of ready-made text styles",
       text: "The text panel grows past a hundred styles — pairings and effect presets — searchable and paginated, so the right look is one click away.",
     },
+    {
+      title: "Choose your own share link",
+      text: "Paying users will pick their own short link — immaginia.com/s/your-name — with server-side rules against abuse and reserved words.",
+    },
+    {
+      title: "Analytics for shared projects",
+      text: "Total and unique visits per share link, over time, with CSV export — counts only, no visitor identities.",
+    },
   ],
 };
 
@@ -288,6 +296,14 @@ const it: ContenutiRoadmap = {
     {
       title: "Centinaia di stili di testo pronti",
       text: "Il pannello Testo cresce oltre un centinaio di stili — coppie tipografiche e preset di effetto — con ricerca e paginazione: l'aspetto giusto è a un clic.",
+    },
+    {
+      title: "Scegli il tuo link di condivisione",
+      text: "Gli utenti paganti potranno scegliere il proprio link corto — immaginia.com/s/il-tuo-nome — con regole lato server contro abusi e parole riservate.",
+    },
+    {
+      title: "Analisi dei progetti condivisi",
+      text: "Visite totali e uniche per link di condivisione, nel tempo, con esportazione CSV — solo conteggi, nessuna identità dei visitatori.",
     },
   ],
 };
