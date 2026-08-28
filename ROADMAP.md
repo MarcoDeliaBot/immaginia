@@ -9,6 +9,7 @@
 
 | Voce | Agente | Presa il | Note |
 |---|---|---|---|
+| **140** | Gemella (sessione Windows) | 28/8 | **PRESA — a lavoro ripreso, non prima del lavoro** (dichiarato, non nascosto): la terza tranche era cominciata nella sessione gemella precedente ed è sopravvissuta allo stop come UN file non committato. Quello che resta da fare: recenti e preferiti nel pannello Sticker (schema di font-sidebar), velocità dei preset, «riduci movimento» con fallback statico, e le 7 chiavi i18n — già committate con la seconda tranche — riempite nelle 35 lingue, ancora «TODO». Lavoro in `worktrees/gemella` sul branch `gemella/lavoro` (Regola 20). |
 | **249** | ZCode | 28/8 | **PRESA.** Analisi delle condivisioni: pagina per progetto con totali/uniche/serie/CSV, cancello Pro lato server, migrazione per le visite uniche. |
 | **248** | — | 28/8 | ⚠️ NON PRESA (è la più delicata: apre la scrittura pubblica — serve un collaudo dedicato a due sessioni). |
 | **247** | ZCode | 28/8 | **PRESA.** Link personalizzato: l'utente Pro sceglie il codice, regole server (alfabeto, riservate, unicità, cancello abbonamento verificato lato server). |
