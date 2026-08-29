@@ -27,7 +27,7 @@
 
 | Totale attivo | Non iniziate | Parziali | In lavorazione | Bloccate | Posso farle io | Condivise/esterne |
 |---:|---:|---:|---:|---:|---:|---:|
-| **121** | **28** | **72** | **2** | **19** | **80** | **41** |
+| **122** | **29** | **72** | **2** | **19** | **81** | **41** |
 
 ## Lista operativa completa, in ordine di priorità
 
@@ -154,9 +154,10 @@
 | **119** | 🔴 **NON INIZIATA** | 🤖 Io | **258** | **Le foto dei template col nostro generatore — *autorizzazione di Marco il 29/8*** | Stato: 🔴 NON INIZIATA. Tipi: ✨ nuova implementazione · 🖼️ contenuti. ~20 foto generate col nostro generatore (Fotografia, proporzioni dello slot, niente testo/volti/loghi) per i template piatti della voce 233,… |
 | **120** | 🔴 **NON INIZIATA** | 🤖 Io | **261** | **Il catalogo template si espande a categorie di mercato, generato a griglia — *da Marco il 29/8*** | Stato: 🔴 NON INIZIATA. Tipi: ✨ nuova implementazione · 🎨 miglioramento grafico/UX. Generatore a griglia puro (categoria × layout × coppie × palette × archetipo × slot foto), ~60 template nuovi in ~12 categorie di… |
 | **121** | 🔴 **NON INIZIATA** | 🤖 Io | **263** | **Nel toast di pubblicazione, il link veloce al progetto pubblicato — *chiesto da Marco il 30/8 con lo screenshot*** | Stato: 🔴 NON INIZIATA. Tipi: ✨ nuova implementazione · 🎨 miglioramento grafico/UX. Il toast di pubblicazione (use-publish-design.ts, chiave social.publish.done) aggiunge l'azione «Apri il progetto» verso /d/{id} (l'id… |
+| **122** | 🔴 **NON INIZIATA** | 🤖 Io | **264** | **Admin, stili di testo: anteprima in tempo reale e sezione collassabile — *IMPORTANTISSIMO, da Marco il 30/8 con screenshot*** | Nell'editor dello stile (admin-text-styles-section.tsx): anteprima live di titolo e corpo con i font self-hosted veri aggiornata a ogni modifica (idealmente con campi strutturati: select font, pesi, color picker,… |
 
 <details>
-<summary><strong>Apri i dettagli completi delle 121 attività</strong></summary>
+<summary><strong>Apri i dettagli completi delle 122 attività</strong></summary>
 
 ### 1 · 132 · Modalità giorno/notte unica in tutto il sito — *chiesta da Marco il 13/8 dopo il collaudo di /roadmap*
 
@@ -1395,6 +1396,16 @@
 **Prossimo passo:** Stato: 🔴 NON INIZIATA. Tipi: ✨ nuova implementazione · 🎨 miglioramento grafico/UX. Il toast di pubblicazione (use-publish-design.ts, chiave social.publish.done) aggiunge l'azione «Apri il progetto» verso /d/{id} (l'id…
 
 **Confine completo:** Stato: 🔴 NON INIZIATA. Tipi: ✨ nuova implementazione · 🎨 miglioramento grafico/UX. Il toast di pubblicazione (use-publish-design.ts, chiave social.publish.done) aggiunge l'azione «Apri il progetto» verso /d/{id} (l'id dello snapshot torna dalla rotta): un tocco e apri quello che hai appena pubblicato, senza passare dal profilo. Criteri: il toast contiene il link all'URL esatto, raggiungibile da tastiera e telefono; il ritiro non cambia. Prove: e2e pubblica → toast con link all'URL esatto.
+
+---
+
+### 122 · 264 · Admin, stili di testo: anteprima in tempo reale e sezione collassabile — *IMPORTANTISSIMO, da Marco il 30/8 con screenshot*
+
+**🔴 NON INIZIATA** · **🤖 Io**
+
+**Prossimo passo:** Nell'editor dello stile (admin-text-styles-section.tsx): anteprima live di titolo e corpo con i font self-hosted veri aggiornata a ogni modifica (idealmente con campi strutturati: select font, pesi, color picker,…
+
+**Confine completo:** Stato: 🔴 NON INIZIATA. Tipi: ✨ nuova implementazione · 🎨 Admin. Nell'editor dello stile (admin-text-styles-section.tsx): anteprima live di titolo e corpo con i font self-hosted veri aggiornata a ogni modifica (idealmente con campi strutturati: select font, pesi, color picker, allineamento — il JSON resta vista avanzata); la sezione «Stili di testo» diventa collassabile come le altre di Admin. Criteri: l'anteprima segue ogni battitura senza salvare; collassabile come le sorelle; zero dipendenze nuove. Prove: e2e modifica→anteprima, collassa/riapre; i18n ×36.
 
 ---
 

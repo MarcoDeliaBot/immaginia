@@ -4873,6 +4873,7 @@ const CODA_CANONICA = [
   { voce: 258, nome: "foto dei template col nostro generatore", stato: "Le foto dei template col nostro generatore", pubblica: null },
   { voce: 261, nome: "catalogo template a categorie di mercato", stato: "Il catalogo template si espande: categorie di mercato, generato a griglia, con foto vere", pubblica: null },
   { voce: 263, nome: "link veloce al progetto pubblicato", stato: "Nel toast di pubblicazione, il link veloce per aprire il progetto pubblicato", pubblica: null },
+  { voce: 264, nome: "admin stili anteprima e collassabile", stato: "Admin, stili di testo: anteprima in tempo reale e sezione collassabile", pubblica: null },
   // ── 22/8, notte: sette voci MISURATE e non riparate dai tre cantieri in
   // parallelo. Tutte `pubblica: null`: sono difetti di contrasto e debiti di
   // nome, non promesse a chi usa Immaginia.
