@@ -907,8 +907,15 @@ const buildEditor = ({
       if (cropRef.current) return;
       const obj = canvas.getActiveObject();
       if (!obj || obj.type !== "image" || isLocked(obj)) return;
+      // 144-C: mentre il ritaglio è attivo il puntatore è un crosshair, non
+      // la freccia — stesso schema di salvataggio/ripristino della pipetta.
+      const prima = { d: canvas.defaultCursor, h: canvas.hoverCursor };
+      canvas.defaultCursor = "crosshair";
+      canvas.hoverCursor = "crosshair";
       cropRef.current = beginCrop(canvas, obj as fabric.Image, () => {
         cropRef.current = null;
+        canvas.defaultCursor = prima.d;
+        canvas.hoverCursor = prima.h;
         canvas.fire("crop:changed" as any);
       });
       canvas.fire("crop:changed" as any);

@@ -56,6 +56,7 @@ import { HelpAssistant } from "@/features/editor/help/help-assistant";
 import { EditorOnboarding } from "@/features/editor/help/editor-onboarding";
 import { setActiveProject } from "@/lib/activity-client";
 import { useEditor } from "@/features/editor/hooks/use-editor";
+import { applicaCursoriTool } from "@/features/editor/utils/cursori-tool";
 import { Sidebar } from "@/features/editor/components/sidebar";
 import { Toolbar } from "@/features/editor/components/toolbar";
 import { EditorToolPanels } from "@/features/editor/plugins/editor-tool-panels";
@@ -1154,6 +1155,16 @@ export const Editor = ({ initialData, demo, initialTool }: EditorProps) => {
     saveCallback: queueSave,
     collabCursore: leggiCursoreCollab,
   });
+
+  // ── 144-C: IL CURSORE DICE COSA FA IL PROSSIMO CLIC ──
+  // A ogni cambio di tool la mappa in `cursori-tool.ts` scrive
+  // `defaultCursor`/`hoverCursor`/`freeDrawingCursor` sulla tela, e al ritorno
+  // a «select» rimette quelli di riposo. La logica è in un modulo puro e
+  // provato; qui resta solo il cablaggio sul tool attivo.
+  useEffect(() => {
+    if (!editor) return;
+    applicaCursoriTool(editor.canvas, activeTool);
+  }, [editor, activeTool]);
   useMcpCommandBridge({
     editor,
     projectId: initialData.id,

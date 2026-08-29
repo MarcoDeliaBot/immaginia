@@ -30,7 +30,10 @@ registraDizionarioExtra(enSocial);
 registraDizionarioExtra(enNp);
 registraDizionarioExtra(enSettings);
 
-type Cat = "hero" | "social" | "print" | "web" | "business";
+// ⚠️ «all» NON è una sesta categoria: è una VISTA (voce 144-F, Marco 29/8)
+// che mostra gli stessi FORMATS in un'unica griglia, senza gruppi, con la
+// ricerca per nome. Nessuna copia dei dati: la lista è la stessa, filtrata.
+type Cat = "all" | "hero" | "social" | "print" | "web" | "business";
 
 interface Fmt {
   key: TranslationKey;
@@ -166,6 +169,8 @@ export const NewDesignDialog = ({
 }: NewDesignDialogProps) => {
   const { t } = useI18n();
   const [cat, setCat] = useState<Cat>("social");
+  // 144-F: la ricerca della vista «Tutti» — vive solo in quella vista.
+  const [ricerca, setRicerca] = useState("");
   // formato personalizzato
   const [cw, setCw] = useState("1080");
   const [ch, setCh] = useState("1080");
@@ -178,7 +183,16 @@ export const NewDesignDialog = ({
 
   if (!open) return null;
 
-  const list = FORMATS.filter((f) => f.cat === cat);
+  // «all» = tutti i formati, senza eccezioni; nelle altre viste solo i loro.
+  const list =
+    cat === "all" ? FORMATS : FORMATS.filter((f) => f.cat === cat);
+  // La ricerca guarda il NOME nella lingua di chi cerca: la misura in px è
+  // già visibile su ogni card, e il nome tradotto è quello che si sa dire.
+  const q = ricerca.trim().toLowerCase();
+  const risultati =
+    cat === "all" && q
+      ? list.filter((f) => t(f.key).toLowerCase().includes(q))
+      : list;
 
   const changeW = (v: string) => {
     setCw(v);
@@ -223,6 +237,21 @@ export const NewDesignDialog = ({
 
         {/* tab categorie */}
         <div className="flex flex-wrap gap-1.5 px-5">
+          {/* 144-F: «Tutti» sta PRIMA delle categorie — è la vista che non
+              chiede di sapere dove si pubblica. */}
+          <button
+            type="button"
+            data-testid="np-cat-all"
+            onClick={() => setCat("all")}
+            className={cn(
+              "rounded-full border px-3 py-1.5 text-[13px] font-medium transition",
+              cat === "all"
+                ? "border-primary bg-primary text-primary-foreground"
+                : "text-muted-foreground hover:border-primary/50",
+            )}
+          >
+            {t("np.cat.all")}
+          </button>
           {CATS.map((c) => (
             <button
               key={c.k}
@@ -243,6 +272,37 @@ export const NewDesignDialog = ({
 
         {/* griglia formati */}
         <div className="min-h-0 flex-1 overflow-y-auto p-5 pt-4">
+          {/* 144-F: la vista «Tutti» — una griglia sola, senza categorie né
+              raggruppamenti per rete, con la ricerca per nome. */}
+          {cat === "all" && (
+            <>
+              <Input
+                type="search"
+                data-testid="np-all-search"
+                value={ricerca}
+                onChange={(e) => setRicerca(e.target.value)}
+                placeholder={t("np.all.search")}
+                aria-label={t("np.all.search")}
+                className="mb-4"
+              />
+              <div data-testid="np-all-grid" className="grid grid-cols-2 gap-2 sm:grid-cols-3">
+                {risultati.map((f) => (
+                  <FormatoBottone
+                    key={`${f.key}-${f.w}x${f.h}`}
+                    f={f}
+                    creating={creating}
+                    onCreate={onCreate}
+                    t={t}
+                  />
+                ))}
+              </div>
+              {risultati.length === 0 && (
+                <p data-testid="np-all-vuoto" className="py-6 text-center text-[13px] text-muted-foreground">
+                  {t("np.all.vuoto")}
+                </p>
+              )}
+            </>
+          )}
           {cat === "social" &&
             [...new Set(list.map((f) => reteDi(f.key)))].filter(Boolean).map((rete) => (
               <section key={rete} className="mb-5">
@@ -274,7 +334,7 @@ export const NewDesignDialog = ({
               </p>
             </>
           )}
-          <div className={cat === "social" ? "hidden" : "grid grid-cols-2 gap-2 sm:grid-cols-3"}>
+          <div className={cat === "social" || cat === "all" ? "hidden" : "grid grid-cols-2 gap-2 sm:grid-cols-3"}>
             {list.map((f) => (
               <button
                 key={`${f.key}-${f.w}x${f.h}`}
