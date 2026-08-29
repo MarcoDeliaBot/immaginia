@@ -1,5 +1,35 @@
 # PASSAGGIO DI CONSEGNA — 29 agosto 2026, notte
 
+## 29/8 SERA — ZCode (stato e gesti pendenti, scritto per ordine di Marco: «non lasciare nulla appeso»)
+
+- **Voci registrate e spinte**: 252 (Media solo Foto/Video/Musica), 253
+  (tooltip Presenta/Condividi), 254 (Espandi immagine), 255 (sezione App nel
+  registro), 256 (sottotitoli automatici), 257 (voce narrante TTS a crediti,
+  clonazione esclusa), 258 (foto dei template, tetto 50 generazioni —
+  opzione 3 di Marco: solo il nostro generatore, **il token HF non serve**),
+  250 (Livelli Magici V2, presa della gemella + pipeline decisa: Grounded
+  SAM 2 → Qwen-Image-Layered → Qwen-Image-Edit, pilot GPU solo col tetto di
+  spesa di Marco). VTracer annotato in voce 60. Regola 23 scritta in
+  CLAUDE.md (ricevuta = commit spinto e ispezionabile).
+- **Prompt per la gemella (in repo, committati)**: `docs/PROMPT-GEMELLA-251.md`
+  (catalogo OFL, implementazione completa) e `docs/PROMPT-GEMELLA-CODA.md`
+  (10 prompt autonomi, senza intervento di Marco).
+- **GESTI PENDENTI DI MARCO**: (1) il tetto di spesa per la pilot GPU dei
+  Livelli Magici; (2) conferma cancellazione del ramo Neon staging
+  (ep-tiny-cake-asq3r6ny — nessun riferimento nel repo, consiglio: cancella);
+  (3) se il pannello stili non è popolato, ripremere «Esegui la migrazione»
+  (v66 fixata + v67 sono sul main dal 19:02); (4) la coda dei prompt è da
+  dare alla gemella (una riga: leggi PROMPT-GEMELLA-CODA.md).
+- **Sospesi in attesa della gemella**: il ramo `voce-245-stili` NON è su
+  origin — fino allo push niente verifica né fusione (Regola 23). Il collaudo
+  della 238 è fatto col browser, resta «l'export sentito» (orecchio di Marco).
+- **Ambiente Windows**: node_modules del checkout di pubblicazione è stato
+  rigenerato (`npm install`) dopo la cancellazione accidentale per junction
+  (colpa di ZCode, ammessa). Le riparazioni della batteria su Windows
+  (glob cmd.exe, reporter TAP, chiavi mock, CRLF) sono descritte nella
+  PARTE 0 di `docs/PROMPT-GEMELLA-251.md` e vanno applicate prima del primo
+  `npm run check` locale.
+
 ## ONLINE (publish80, head 20a9e57… — lint/unit/budget, e2e 0 rossi, deploy e verifica ok)
 - **CENSIMENTO BUCKET 1 CHIUSO** (docs/RICERCA-APPS.md):
   - **Iconify** — ~219mila icone cercabili nel pannello Elementi, accanto alla

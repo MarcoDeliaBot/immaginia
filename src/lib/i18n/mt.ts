@@ -2860,4 +2860,5 @@ export const mt: Record<TranslationKey, string> = {
   "props.upscale.tempo": "2x jieħu sekondi; 4x u 8x jitħbtu għall-pazjenza (sa kafè).",
   "animate.kind.rimbalzo": "Tqibdig",
   "animate.duration": "Tul in-ħin",
+  "media.tab.music": "Mużika",
 };

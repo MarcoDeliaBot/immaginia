@@ -2860,4 +2860,5 @@ export const lt: Record<TranslationKey, string> = {
   "props.upscale.tempo": "2x trunka sekundes; 4x ir 8x reikalauja kantrybės (iki kavos).",
   "animate.kind.rimbalzo": "Šuolis",
   "animate.duration": "Trukmė",
+  "media.tab.music": "Muzika",
 };

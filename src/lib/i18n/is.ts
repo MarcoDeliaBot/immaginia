@@ -2860,4 +2860,5 @@ export const is: Record<TranslationKey, string> = {
   "props.upscale.tempo": "2x tekur sekúndur; 4x og 8x krefjast þolinmæði (upp í kaffi).",
   "animate.kind.rimbalzo": "Stökk",
   "animate.duration": "Tímalengd",
+  "media.tab.music": "Tónlist",
 };

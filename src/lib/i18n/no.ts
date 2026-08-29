@@ -2860,4 +2860,5 @@ export const no: Record<TranslationKey, string> = {
   "props.upscale.tempo": "2x tar sekunder; 4x og 8x krever tålmodighet (opp til en kaffe).",
   "animate.kind.rimbalzo": "Sprett",
   "animate.duration": "Varighet",
+  "media.tab.music": "Musikk",
 };

@@ -23,6 +23,7 @@ interface Opzioni {
 export const usePaletteImmagine = ({ canvas, applyDesignPalette, t }: Opzioni) => {
   const [colori, setColori] = useState<string[]>([]);
   const [nota, setNota] = useState<string | null>(null);
+  const [salvato, setSalvato] = useState(false);
 
   const onPaletteImmagine = useCallback(async () => {
     const obj = canvas?.getActiveObject();
@@ -57,5 +58,21 @@ export const usePaletteImmagine = ({ canvas, applyDesignPalette, t }: Opzioni) =
     setNota(n ? t("props.paletteImmagine.done", { n }) : t("props.paletteImmagine.vuota"));
   }, [canvas, applyDesignPalette, t]);
 
-  return { colori, nota, setNota, onPaletteImmagine };
+  // VOCE 246/Brand Kit: salva i colori estratti nel Brand Kit dell'utente
+  // (persistenti fra progetti, via API brand esistente).
+  const salvaNelBrandKit = useCallback(async () => {
+    if (!colori.length) return;
+    try {
+      const r = await fetch("/api/brand", {
+        method: "PUT",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ colori }),
+      });
+      setSalvato(r.ok);
+    } catch {
+      setSalvato(false);
+    }
+  }, [colori]);
+
+  return { colori, nota, salvato, salvaNelBrandKit, onPaletteImmagine };
 };

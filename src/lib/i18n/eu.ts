@@ -2860,4 +2860,5 @@ export const eu: Record<TranslationKey, string> = {
   "props.upscale.tempo": "2k segundo bat behar du; 4k eta 8k pazientzia eskatzen dute (kafe bat arte).",
   "animate.kind.rimbalzo": "Salto",
   "animate.duration": "Iraupena",
+  "media.tab.music": "Musika",
 };

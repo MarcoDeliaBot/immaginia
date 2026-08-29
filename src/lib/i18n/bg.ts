@@ -2860,4 +2860,5 @@ export const bg: Record<TranslationKey, string> = {
   "props.upscale.tempo": "2x отнема секунди; 4x и 8x изискват търпение (до едно кафе).",
   "animate.kind.rimbalzo": "Отскачане",
   "animate.duration": "Продължителност",
+  "media.tab.music": "Музика",
 };

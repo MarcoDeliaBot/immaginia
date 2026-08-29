@@ -27,7 +27,11 @@
 
 | Totale attivo | Non iniziate | Parziali | In lavorazione | Bloccate | Posso farle io | Condivise/esterne |
 |---:|---:|---:|---:|---:|---:|---:|
+
 | **119** | **26** | **73** | **1** | **19** | **78** | **41** |
+
+| **126** | **33** | **72** | **2** | **19** | **85** | **41** |
+
 
 ## Lista operativa completa, in ordine di priorità
 
@@ -145,6 +149,7 @@
 | **110** | ⛔ **BLOCCATA** | 🤝 Io + Marco | **200** | **Il pulsante «Continua» si cancella sotto il mouse — *misurata il 22/8 sul cruscotto, compositando l'alfa a mano*** | Criteri di accettazione: sull'hover la scritta resta sopra 4,5 in tutti e due i temi, misurata compositando l'alfa a mano e non con getComputedStyle; e l'hover scurisce invece di schiarire, come vuole la regola della… |
 | **111** | ⛔ **BLOCCATA** | 🤝 Io + Marco | **201** | **L'intestazione del pannello d'aiuto non segue il tema — *misurata il 22/8, trovata per strada mentre si riparava il suo hover*** | E' anche il motivo per cui la riparazione dell'hover del 22/8 e' arrivata solo a 5,71 di notte: il difetto e' a monte dell'hover, e va detto invece di sembrare un lavoro fatto a meta'. |
 | **112** | 🟡 **PARZIALE** | 🤖 Io | **238** | **Una libreria di musiche libere nello Studio Video — *da Polotno, chiesta da Marco il 26/8*** | Stato: 🟡 PARZIALE — codice completo e provato, resta il collaudo sul vivo (ricevuta 29/8). |
+
 | **113** | 🔴 **NON INIZIATA** | 🤖 Io | **246** | **Il censimento delle app: cosa esiste gratis e come entra da noi — *ricerca chiesta da Marco il 28/8*** | Primo seme raccolto: la consegna stampa è PDF export (ce l'abbiamo) + API di fulfillment (Lulu: API gratuita, SDK ufficiale su GitHub) — la decisione economica sul partner resta di Marco. |
 | **114** | 🔴 **NON INIZIATA** | 🤖 Io | **248** | **Condivisione: solo vista o editabile — *chiesta da Marco il 28/8, solo utenti paganti*** | Il confine pesante: un link editabile apre la scrittura a sconosciuti — servono token di modifica revocabili, attribuzione delle modifiche (chi ha cambiato cosa), la decisione sui limiti del piano e la revoca senza… |
 | **115** | 🟡 **PARZIALE** | 🤖 Io | **250** | **Livelli Magici V2: istanze, IoU e ordine z misurati sul banco — *chiesta da Marco il 29/8 (diagnosi: BiRefNet trova il soggetto saliente, non le istanze)*** | Stato: 🟡 PARZIALE — F0 (banco di misura) consegnata il 29/8. Pipeline a stadi: detection open-vocabulary (OWLv2 browser / Grounded-SAM2 server), segmentazione per box, consolidamento (riusa separa-oggetti.ts), grafo… |
@@ -155,6 +160,25 @@
 
 <details>
 <summary><strong>Apri i dettagli completi delle 119 attività</strong></summary>
+
+| **113** | 🔴 **NON INIZIATA** | 🤖 Io | **242** | **/genera-immagini — «Apri nell'editor» porta nel campo note tutti i dettagli della generazione — *richiesta di Marco il 28/8*** | Quando dalla pagina /genera-immagini si clicca «Apri nell'editor», il progetto che nasce deve portarsi nel campo note tutti i dettagli disponibili della generazione: prompt completo, proporzioni (es. |
+| **114** | 🔴 **NON INIZIATA** | 🤖 Io | **244** | **Stili di testo: da 23 a centinaia, navigabili — *chiesta da Marco il 28/8*** | Stato: 🔴 NON INIZIATA. Tipi: ✨ nuova implementazione · 🎨 miglioramento grafico/UX. Generazione a griglia curata sulle famiglie già self-hosted (pesi dichiarati: il test font-pairings lega), matrice di effetti per i… |
+| **115** | 🔴 **NON INIZIATA** | 🤖 Io | **245** | **Gli stili si governano da Admin — *chiesta da Marco il 28/8*** | Stato: 🔴 NON INIZIATA. Tipi: ✨ nuova implementazione · 🔧 tecnico · 🎨 Admin. Gli stili passano dal codice al database: tabella + semina idempotente dei built-in (voce 244 è la base), pannello Admin con… |
+| **116** | 🔴 **NON INIZIATA** | 🤖 Io | **246** | **Il censimento delle app: cosa esiste gratis e come entra da noi — *ricerca chiesta da Marco il 28/8*** | Primo seme raccolto: la consegna stampa è PDF export (ce l'abbiamo) + API di fulfillment (Lulu: API gratuita, SDK ufficiale su GitHub) — la decisione economica sul partner resta di Marco. |
+| **117** | 🔴 **NON INIZIATA** | 🤖 Io | **247** | **Link personalizzato: il codice lo sceglie chi paga — *chiesta da Marco il 28/8, solo utenti paganti*** | Il casuale resta gratuito. |
+| **118** | 🔴 **NON INIZIATA** | 🤖 Io | **248** | **Condivisione: solo vista o editabile — *chiesta da Marco il 28/8, solo utenti paganti*** | Il confine pesante: un link editabile apre la scrittura a sconosciuti — servono token di modifica revocabili, attribuzione delle modifiche (chi ha cambiato cosa), la decisione sui limiti del piano e la revoca senza… |
+| **119** | 🔴 **NON INIZIATA** | 🤖 Io | **249** | **Analisi delle condivisioni — *chiesta da Marco il 28/8 con lo screenshot di Canva, solo utenti paganti*** | Stato: 🔴 NON INIZIATA. Tipi: ✨ nuova implementazione · 📊 dati. I clic dei link corti (voce 221) diventano una pagina per progetto: visite totali, visite UNICHE (visitatore anonimo via cookie tecnico, nessuna identità),… |
+| **120** | 🔴 **NON INIZIATA** | 🤖 Io | **254** | **Espandi immagine (outpainting) — *chiesta da Marco il 29/8; oggi è solo un bottone «in arrivo»*** | Stato: 🔴 NON INIZIATA. Tipi: ✨ nuova implementazione · 🤖 AI. Il bottone ai.expand esiste e dice «in arrivo ✨»: qui diventa vero — estendere un'immagine oltre i bordi verso il formato scelto, col provider che già genera… |
+| **121** | 🔴 **NON INIZIATA** | 🤖 Io | **255** | **La sezione App entra nel registro — *verificato da ZCode il 29/8: pannello esistente ma non registrato*** | Prove: la smoke resta verde a ogni card nuova. |
+| **122** | 🔴 **NON INIZIATA** | 🤖 Io | **256** | **Sottotitoli automatici — *dalla ricerca repo di Marco il 29/8*** | Stato: 🔴 NON INIZIATA. Tipi: ✨ nuova implementazione · 🎬 video. faster-whisper (MIT, trascrizione con timestamp) + WebAV (MIT, composizione browser): sottotitoli automatici nello Studio Video, testo modificabile, stile… |
+| **123** | 🔴 **NON INIZIATA** | 🤖 Io | **257** | **Voce narrante italiana (TTS) a crediti — *dalla ricerca repo di Marco il 29/8*** | Fuori confine: la clonazione di voce (consenso, anti-impersonazione) è una voce a parte e va da Marco. |
+| **124** | 🔵 **IN LAVORAZIONE** | 🤖 Io | **250** | **Livelli Magici V2 — *voce di Marco; pipeline decisa il 29/8*** | Stato: 🔵 IN LAVORAZIONE (gemella, worktree locale — presa da spingere, Regola 23). Tipi: ✨ nuova implementazione · 🤖 AI. Pipeline decisa da Marco: Grounded SAM 2 → Qwen-Image-Layered → Qwen-Image-Edit, con il controllo… |
+| **125** | 🔴 **NON INIZIATA** | 🤖 Io | **258** | **Le foto dei template col nostro generatore — *autorizzazione di Marco il 29/8*** | Stato: 🔴 NON INIZIATA. Tipi: ✨ nuova implementazione · 🖼️ contenuti. ~20 foto generate col nostro generatore (Fotografia, proporzioni dello slot, niente testo/volti/loghi) per i template piatti della voce 233,… |
+| **126** | 🔴 **NON INIZIATA** | 🤖 Io | **261** | **Il catalogo template si espande a categorie di mercato, generato a griglia — *da Marco il 29/8*** | Stato: 🔴 NON INIZIATA. Tipi: ✨ nuova implementazione · 🎨 miglioramento grafico/UX. Generatore a griglia puro (categoria × layout × coppie × palette × archetipo × slot foto), ~60 template nuovi in ~12 categorie di… |
+
+<details>
+<summary><strong>Apri i dettagli completi delle 126 attività</strong></summary>
+
 
 ### 1 · 132 · Modalità giorno/notte unica in tutto il sito — *chiesta da Marco il 13/8 dopo il collaudo di /roadmap*
 
@@ -418,7 +442,7 @@
 
 **Prossimo passo:** (b) La generazione vettoriale da una frase pretende un modello che produca tracciati, non pixel: va scelto, e va misurato quanto costa per immagine.
 
-**Confine completo:** Sono DUE lavori, e conviene tenerli separati. (a) Il vectorizer raster→SVG si fa in casa e non dipende da nessuno: nel repo non c'e' nulla del genere (nessun potrace/imagetracer), mentre l'export SVG vero esiste gia' (editor-exporters.ts). E' la meta' che possiamo consegnare da soli. (b) La generazione vettoriale da una frase pretende un modello che produca tracciati, non pixel: va scelto, e va misurato quanto costa per immagine. ⚠️ Perche' e' la piu' visibile: chi arriva da Illustrator prova subito «trasformo questo PNG in vettoriale», non trova il pulsante, e archivia Immaginia come «filtro per immagini». Il confine da non fingere consegnato: un SVG che si riapre nell'editor con i tracciati modificabili, non un PNG dentro un <image>.
+**Confine completo:** Sono DUE lavori, e conviene tenerli separati. (a) Il vectorizer raster→SVG si fa in casa e non dipende da nessuno: nel repo non c'e' nulla del genere (nessun potrace/imagetracer), mentre l'export SVG vero esiste gia' (editor-exporters.ts). E' la meta' che possiamo consegnare da soli. (b) La generazione vettoriale da una frase pretende un modello che produca tracciati, non pixel: va scelto, e va misurato quanto costa per immagine. ⚠️ Perche' e' la piu' visibile: chi arriva da Illustrator prova subito «trasformo questo PNG in vettoriale», non trova il pulsante, e archivia Immaginia come «filtro per immagini». Il confine da non fingere consegnato: un SVG che si riapre nell'editor con i tracciati modificabili, non un PNG dentro un <image>. | 29/8 — dalla ricerca repo di Marco: il motore candidato per il salto qualità della vettorializzazione è VTracer (MIT, PNG/JPG → SVG colorato compatto): da valutare come motore alternativo a imagetracerjs, con prove di fedeltà sui loghi veri.
 
 ---
 
@@ -1336,6 +1360,7 @@
 
 ---
 
+
 ### 116 · 252 · Media: solo Foto, Video, Musica — *ordine preciso di Marco il 29/8*
 
 **🔴 NON INIZIATA** · **🤖 Io**
@@ -1358,6 +1383,9 @@
 
 ### 118 · 254 · Espandi immagine (outpainting) — *chiesta da Marco il 29/8; oggi è solo un bottone «in arrivo»*
 
+### 120 · 254 · Espandi immagine (outpainting) — *chiesta da Marco il 29/8; oggi è solo un bottone «in arrivo»*
+
+
 **🔴 NON INIZIATA** · **🤖 Io**
 
 **Prossimo passo:** Stato: 🔴 NON INIZIATA. Tipi: ✨ nuova implementazione · 🤖 AI. Il bottone ai.expand esiste e dice «in arrivo ✨»: qui diventa vero — estendere un'immagine oltre i bordi verso il formato scelto, col provider che già genera…
@@ -1366,13 +1394,67 @@
 
 ---
 
+
 ### 119 · 255 · La sezione App entra nel registro — *verificato da ZCode il 29/8: pannello esistente ma non registrato*
+
+### 121 · 255 · La sezione App entra nel registro — *verificato da ZCode il 29/8: pannello esistente ma non registrato*
+
 
 **🔴 NON INIZIATA** · **🤖 Io**
 
 **Prossimo passo:** Prove: la smoke resta verde a ogni card nuova.
 
 **Confine completo:** Stato: 🟡 PARZIALE — il codice c'è e è provato, la voce ora formalizza e governa il seguito. Tipi: 🔧 tecnico · 📋 piano. Il pannello App (apps-sidebar.tsx, prova e2e/smoke-apps.mjs) esiste: card-strumento che aprono i pannelli veri, card-rotta verso le pagine. La voce tiene il registro del seguito: le funzioni nuove entrano come card di App invece di allargare la barra, e nessuna card può restare «in arrivo» senza una voce che la sviluppi. Prove: la smoke resta verde a ogni card nuova.
+
+---
+
+### 122 · 256 · Sottotitoli automatici — *dalla ricerca repo di Marco il 29/8*
+
+**🔴 NON INIZIATA** · **🤖 Io**
+
+**Prossimo passo:** Stato: 🔴 NON INIZIATA. Tipi: ✨ nuova implementazione · 🎬 video. faster-whisper (MIT, trascrizione con timestamp) + WebAV (MIT, composizione browser): sottotitoli automatici nello Studio Video, testo modificabile, stile…
+
+**Confine completo:** Stato: 🔴 NON INIZIATA. Tipi: ✨ nuova implementazione · 🎬 video. faster-whisper (MIT, trascrizione con timestamp) + WebAV (MIT, composizione browser): sottotitoli automatici nello Studio Video, testo modificabile, stile e posizione regolabili, export nell'MP4. Soglia browser dichiarata (Chrome 102+, ~50 KB gzip). Criteri: parlato → sottotitoli sincronizzati modificabili, esportati col video. Prove: e2e su video corto con parlato.
+
+---
+
+### 123 · 257 · Voce narrante italiana (TTS) a crediti — *dalla ricerca repo di Marco il 29/8*
+
+**🔴 NON INIZIATA** · **🤖 Io**
+
+**Prossimo passo:** Fuori confine: la clonazione di voce (consenso, anti-impersonazione) è una voce a parte e va da Marco.
+
+**Confine completo:** Stato: 🔴 NON INIZIATA. Tipi: ✨ nuova implementazione · 🤖 AI · 💰 piano. Qwen3-TTS (Apache-2.0, italiano esplicito): il testo diventa voce off per video e presentazioni, traccia audio della voce 160. A crediti nei piani superiori col cancello sul server. ⛔ Fuori confine: la clonazione di voce (consenso, anti-impersonazione) è una voce a parte e va da Marco. Criteri: testo → audio sulla timeline, crediti scalati e mostrati. Prove: e2e testo → traccia.
+
+---
+
+### 124 · 250 · Livelli Magici V2 — *voce di Marco; pipeline decisa il 29/8*
+
+**🔵 IN LAVORAZIONE** · **🤖 Io**
+
+**Prossimo passo:** Stato: 🔵 IN LAVORAZIONE (gemella, worktree locale — presa da spingere, Regola 23). Tipi: ✨ nuova implementazione · 🤖 AI. Pipeline decisa da Marco: Grounded SAM 2 → Qwen-Image-Layered → Qwen-Image-Edit, con il controllo…
+
+**Confine completo:** Stato: 🔵 IN LAVORAZIONE (gemella, worktree locale — presa da spingere, Regola 23). Tipi: ✨ nuova implementazione · 🤖 AI. Pipeline decisa da Marco: Grounded SAM 2 → Qwen-Image-Layered → Qwen-Image-Edit, con il controllo di riconciliazione (ogni oggetto inventariato ha maschera/livello o motivo scritto). F0 consegnato: banco /dev/livelli-v2-banco, IoU medio 0,767 su 6 istanze, l'occluso perso — il numero che giustifica la pipeline. Licenze: repo Apache-2.0, pesi da verificare prima di produzione. ⚠️ La pilot GPU a consumo parte solo col tetto di spesa di Marco. Prove: banco con numeri, poi collaudo dal vivo.
+
+---
+
+### 125 · 258 · Le foto dei template col nostro generatore — *autorizzazione di Marco il 29/8*
+
+**🔴 NON INIZIATA** · **🤖 Io**
+
+**Prossimo passo:** Stato: 🔴 NON INIZIATA. Tipi: ✨ nuova implementazione · 🖼️ contenuti. ~20 foto generate col nostro generatore (Fotografia, proporzioni dello slot, niente testo/volti/loghi) per i template piatti della voce 233,…
+
+**Confine completo:** Stato: 🔴 NON INIZIATA. Tipi: ✨ nuova implementazione · 🖼️ contenuti. ~20 foto generate col nostro generatore (Fotografia, proporzioni dello slot, niente testo/volti/loghi) per i template piatti della voce 233, miniature rigenerate (riparaMiniatureSeed). Tetto autorizzato: 50 generazioni — al limite ci si ferma e si riporta. Criteri: miniature vere, foto nei template, peso editor invariato. Prove: e2e catalogo + apertura template.
+
+---
+
+### 126 · 261 · Il catalogo template si espande a categorie di mercato, generato a griglia — *da Marco il 29/8*
+
+**🔴 NON INIZIATA** · **🤖 Io**
+
+**Prossimo passo:** Stato: 🔴 NON INIZIATA. Tipi: ✨ nuova implementazione · 🎨 miglioramento grafico/UX. Generatore a griglia puro (categoria × layout × coppie × palette × archetipo × slot foto), ~60 template nuovi in ~12 categorie di…
+
+**Confine completo:** Stato: 🔴 NON INIZIATA. Tipi: ✨ nuova implementazione · 🎨 miglioramento grafico/UX. Generatore a griglia puro (categoria × layout × coppie × palette × archetipo × slot foto), ~60 template nuovi in ~12 categorie di mercato, combinazioni fisse curate; foto vere dalla voce 258; semina idempotente come la 233; miniature rese nell'editor. Criteri: ≥4 template per categoria, anteprime vere, nessuna miniatura rotta, peso invariato. Prove: griglia pura provata, catalogo e apertura verificati, banco miniature.
 
 ---
 
@@ -1482,13 +1564,19 @@ posizione a ciò che resta da fare.
 | ✅ **COMPLETATA** | **229** | **un'immagine cancellata e salvata ricompariva da sola alla riapertura** | CHIUSA il 26/8 (17dba3eb). Il racconto di Marco (26/8 mattina, progetto 0f26ce72 in produzione) riprodotto per intero in e2e PRIMA della cura, e la prova era rossa: si cancella l'immagine, si salva (il PATCH del json riesce), ma la POST della coda delle… |
 | ✅ **COMPLETATA** | **230** | **il gradiente si applica ma non si definisce** | CHIUSA il 27/8 (ZCode). Dalla scheda «Gradiente» ora si scelgono gli stop (colore + posizione, 2-6), la direzione 0-360 e il tipo lineare/radiale, con anteprima viva e applicazione sul vivo; il risultato sopravvive a serializzazione e ricarica (stop, posizioni… |
 | ✅ **COMPLETATA** | **241** | **Ridimensiona: revisione grafica «Card Elegant»** | CHIUSA il 28/8 (ZCode; ricevuta nella voce). Tre livelli come da capitolato: card introduttiva, card misure con blocca-proporzioni (rapporto fotografato alla chiusura del lucchetto), card ridisposizione intelligente con interruttore role=switch, CTA con la… |
+| ✅ **COMPLETATA** | **251** | **Il catalogo Iconify si apre a OFL-1.1** | CHIUSA il 29/8 (decisione di Marco: «confermo B»). L'analisi aveva stimato +70k icone OFL; la fotografia API del 29/8 dice la verità: le collezioni OFL-1.1 su Iconify sono 7, per 2.634 icone — niente 300k via OFL (la crescita vera sta altrove: le 52 collezioni… |
 | ✅ **COMPLETATA** | **243** | **Cornici immagine: stato vuoto «Card Elegant» azzurro** | CHIUSA il 28/8 (ZCode; ricevuta nella voce). Il segnaposto delle cornici vuote è ridisegnato per il capitolato: fondo azzurrino #F7FBFF→#EEF5FF con luce radiale, pittogramma proprietario «foto + plus» (due card sovrapposte con paesaggio, bottone circolare blu,… |
+
 | ✅ **COMPLETATA** | **242** | **/genera-immagini: «Apri nell'editor» porta nel campo note i dettagli della generazione** | CONSEGNATA (ZCode; d7fdd728 la ricetta nel progetto con migrazione v67 — colonna note — e 4879da46 l'allineamento alla seconda versione della specifica: etichette Tempo e Utente, login prima di creare). Da /genera-immagini, «Apri nell'editor» porta prompt,… |
 | ✅ **COMPLETATA** | **244** | **Stili di testo: da 23 a centinaia, navigabili** | ONLINE (ZCode; 77cfed56 la consegna, fd5a0a4a la suite icone-libreria che non pretende più esattamente 12 coppie — il catalogo è paginato a centinaia). 117 stili di testo nuovi con ricerca e paginazione nel pannello Testo. |
 | ✅ **COMPLETATA** | **245** | **Gli stili si governano da Admin** | ONLINE + SEMINA v66 APPLICATA il 29/8 dopo l'incidente chiuso (ZCode; 3d87ef5b la consegna — migrazione v66 con semina idempotente dei 40 preset e 108 coppie, CRUD Admin sotto /admin/text-styles, endpoint pubblico autenticato, editor con ripiego sui built-in;… |
 | ✅ **COMPLETATA** | **247** | **Link personalizzato: il codice lo sceglie chi paga** | ONLINE (ZCode; 77cfed56). L'utente Pro sceglie il codice del proprio link corto, con regole server (alfabeto senza ambigui, unicità, parole riservate) e cancello abbonamento verificato lato server. |
 | ✅ **COMPLETATA** | **249** | **Analisi delle condivisioni: visite uniche, totali ed esportazione** | ONLINE (ZCode; 77cfed56, con migrazione v65 per le visite uniche). Pagina di analisi per progetto: visite totali e uniche, serie per link, esportazione CSV, cancello Pro sul server. |
 | ✅ **COMPLETATA** | **260** | **GIF nel menu Esporta (annesso alla famiglia export; PROMPT 4 di Marco, 29/8)** | CONSEGNATA dalla gemella (sul branch gemella/lavoro, in attesa di fusione). Il menu Esporta offre la GIF: documento piatto = la pagina corrente come GIF ferma; documento con animazioni = la GIF animata dell'intero documento, riusando il codificatore LZW della… |
+
+| ✅ **COMPLETATA** | **252** | **Media: solo Foto, Video, Musica** | CHIUSA il 29/8 (gemella, 950e35ce; verificata da ZCode sul ramo e fusa). Il pannello Media ha esattamente tre schede: Foto, Video, Musica — Icone e Forme sono tornate a Elementi dove vivono, la Musica arriva dalla voce 238. |
+| ✅ **COMPLETATA** | **253** | **Tooltip sui bottoni Presenta e Condividi** | CHIUSA il 29/8 (gemella, 7e32b36a; verificata da ZCode sul ramo e fusa). Tooltip nativo (title) su entrambi i bottoni con la stessa chiave dell'aria-label — zero chiavi nuove — e la prova e2e/smoke-tooltip-bottoni.mjs su hover e focus. |
+
 | ✅ **COMPLETATA** | **233** | **i cinque modelli nati nel database entrano nel catalogo** | CHIUSA il 26/8 (faa15857 il catalogo, e2ab9bb2 la semina). L'export psql di Marco è arrivato nel pomeriggio: tutti e cinque hanno la tela vera (6–11 oggetti, primo oggetto clip, font di sistema, nessuna immagine esterna) e sono entrati in BUILTIN_TEMPLATES con… |
 | ✅ **COMPLETATA** | **203** | **il contrasto notturno a 1,08 non era stato trovato** | CHIUSA il 23/8: il 1,08 È STATO TROVATO, ed era esattamente quello che la voce chiedeva. È #FFFFFF su #F5F6FA su /dev/dashboard-preview, su due elementi, di giorno e di notte allo stesso modo — e quel «allo stesso modo» è la firma della causa: non è un difetto… |
 | ✅ **COMPLETATA** | **204** | **nessuno misurava la trama sulla tela vera** | CHIUSA il 22/8 sera, e nessuno l'aveva segnata: commit f8ddf09f, fuso con 5d0b6716. La prova: e2e/smoke-tela-effetti-pixel.ts (27.459 byte) esiste e si lancia con npm run test:e2e:tela-pixel. La lettera disegnata da Fabric con la trama addosso — l'oggetto che… |

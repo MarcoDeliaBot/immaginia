@@ -2772,4 +2772,5 @@ export const ar: Record<TranslationKey, string> = {
   "props.upscale.tempo": "يستغرق 2x ثوانٍ؛ 4x و 8x يطلبان صبراً (حتى فنجان قهوة).",
   "animate.kind.rimbalzo": "ارتداد",
   "animate.duration": "المدة",
+  "media.tab.music": "الموسيقى",
 };

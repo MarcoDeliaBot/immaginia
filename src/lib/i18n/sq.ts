@@ -2857,4 +2857,5 @@ export const sq: Record<TranslationKey, string> = {
   "props.upscale.tempo": "2x merr sekonda; 4x dhe 8x kërkojnë durim (der në një kafe).",
   "animate.kind.rimbalzo": "Rrëshqitje me kërcim",
   "animate.duration": "Kohëzgjatja",
+  "media.tab.music": "Muzika",
 };

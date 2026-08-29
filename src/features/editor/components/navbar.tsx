@@ -1276,6 +1276,7 @@ export const Navbar = ({
               variant="ghost"
               onClick={onPresent}
               aria-label={t("navbar.present")}
+              title={t("navbar.present")}
               data-testid="navbar-present"
             >
               <Play className="size-4" />
@@ -1290,6 +1291,7 @@ export const Navbar = ({
                 size="icon"
                 variant="outline"
                 aria-label={t("navbar.share")}
+                title={t("navbar.share")}
                 data-testid="navbar-share"
                 >
                 <Share2 className="size-4" />

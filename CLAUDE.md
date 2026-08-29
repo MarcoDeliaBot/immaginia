@@ -322,6 +322,18 @@ a mano in ogni worktree nuovo. Il checkout di pubblicazione è SACRO: chi lo
 trova sporco NON lo ripulisce da solo — se l'ultimo commit non è suo, vale la
 Regola 20 (stop, report, decisione di Marco).
 
+## ⛔ REGOLA 23 — RICEVUTA = COMMIT SPINTO E ISPEZIONABILE (29/8, scritta per ordine di Marco)
+
+Un rapporto di lavoro che cita commit **inesistenti nel repository** è una
+ricevuta **nulla** — capitato DUE volte il 29/8: la voce 239 consegnata «con
+commit 8cc3e1d4» che non esisteva da nessuna parte (né remote, né oggetti
+locali, né worktree), e poi di nuovo la sera. Chi consegna **spinge il ramo su
+origin PRIMA** di dichiarare il fatto, e la ricevuta cita gli hash veri.
+ZCode verifica OGNI ricevuta contro il repository prima di fondere o
+pubblicare: `git cat-file -t <hash>` è il primo gesto. Un rapporto senza
+commit ispezionabile non arretra lo stato di nessuna voce: la voce resta
+aperta finché la prova non è nel repo.
+
 ## Comandi
 ```bash
 npm install                 # dipendenze (o bun install)

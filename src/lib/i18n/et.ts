@@ -2860,4 +2860,5 @@ export const et: Record<TranslationKey, string> = {
   "props.upscale.tempo": "2x võtab sekundeid; 4x ja 8x nõuavad kannatust (kuni kohvini).",
   "animate.kind.rimbalzo": "Põrk",
   "animate.duration": "Kestus",
+  "media.tab.music": "Muusika",
 };

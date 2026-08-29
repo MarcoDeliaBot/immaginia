@@ -570,11 +570,15 @@ export const en = {
   "rail.apps": "Apps",
   "navbar.download.psd": "PSD (layered)",
   "navbar.download.psd.desc": "Opens in Photoshop with editable layers",
+<<<<<<< HEAD
   "navbar.download.gif": "GIF",
   "navbar.download.gif.desc": "GIF of the page, animated when the project has animations",
   "navbar.download.gif.loading": "Generating the GIF…",
   "navbar.download.gif.done": "GIF downloaded",
   "navbar.download.gif.error": "The GIF did not download: try again.",
+=======
+  "media.tab.music": "Music",
+>>>>>>> origin/main
 } as const;
 
 export type TranslationKey = keyof typeof en;

@@ -1,6 +1,10 @@
 {
   "_nota": "I TESTI PUBBLICI DEI LAVORI, PER VOCE (25/8). L'inglese si scrive PRIMA ed è la versione canonica; l'italiano subito dopo. QUALI voci compaiono e in QUALE sezione lo decide il filtro (scripts/lavori-pubblici-lib.mjs) leggendo ROADMAP.md: questo file dà solo le parole. Il generatore diventa ROSSO se una voce pubblicabile non ha il suo testo qui, o se un testo qui punta a una voce che non è più in quello stato: è il cancello che impedisce alla pagina di mentire. Le chiavi di `consegnate` sono gli ID della coda; `inCorso` e `prossimi` raggruppano più voci in una riga pubblica (capacità, mai promesse datate).",
   "consegnate": {
+    "251": {
+      "en": "The icon catalog now also includes OFL-licensed collections: seven classic icon fonts (Weather Icons, Academicons, Map Icons and more) add 2,634 niche icons, searchable and clearly labelled with their license, with no extra obligations in your exported images",
+      "it": "Il catalogo di icone accoglie anche le collezioni con licenza OFL: sette storiche famiglie (Weather Icons, Academicons, Map Icons e altre) portano 2.634 icone di nicchia, cercabili e con la licenza dichiarata accanto, senza obblighi nuovi sulle immagini che esporti"
+    },
     "232": {
       "en": "Fixed template thumbnails now show up right away: the preview cache is cleared the moment a repair writes them",
       "it": "Le miniature dei modelli riparate si vedono subito: la cache delle anteprime si svuota nel momento in cui la riparazione le scrive"
@@ -260,6 +264,14 @@
     "243": {
       "en": "Empty picture frames have a new inviting look: a pale blue dropzone with a framed-picture pictogram, a dashed outline that follows any shape, and hints in your language",
       "it": "Le cornici vuote hanno un aspetto nuovo e accogliente: fondo azzurrino con il pittogramma della foto, bordo tratteggiato che segue ogni forma e inviti scritti nella tua lingua"
+    },
+    "252": {
+      "en": "The Media panel is now exactly three tabs — Photos, Videos, Music — and icons and shapes live only in Elements where they belong",
+      "it": "Il pannello Media ora ha esattamente tre schede — Foto, Video, Musica — e icone e forme stanno solo in Elementi, dove devono stare"
+    },
+    "253": {
+      "en": "Hovering the Present and Share buttons shows the classic tooltip with the full action name",
+      "it": "Passando col mouse su Presenta e Condividi compare il classico tooltip con il nome completo dell'azione"
     }
   },
   "inCorso": [
@@ -518,24 +530,31 @@
     },
     {
       "voci": [
-        "252"
-      ],
-      "en": "The Media panel becomes exactly three tabs — Photos, Videos, Music — with icons and shapes living only in Elements where they belong",
-      "it": "Il pannello Media diventa esattamente tre schede — Foto, Video, Musica — e icone e forme restano solo in Elementi, dove stanno"
-    },
-    {
-      "voci": [
-        "253"
-      ],
-      "en": "Hovering the Present and Share buttons shows a classic tooltip with the full action name",
-      "it": "Passando col mouse su Presenta e Condividi compare il classico tooltip con il nome completo dell'azione"
-    },
-    {
-      "voci": [
         "254"
       ],
       "en": "Expand image: grow a picture beyond its borders into the format you choose, without cutting anything away",
       "it": "Espandi immagine: allarga una foto oltre i suoi bordi verso il formato che scegli, senza tagliare via niente"
+    },
+    {
+      "voci": [
+        "256"
+      ],
+      "en": "Automatic subtitles: your video's speech becomes editable, synchronized captions without uploading the video anywhere",
+      "it": "Sottotitoli automatici: il parlato del tuo video diventa didascalie sincronizzate e modificabili, senza caricare il video da nessuna parte"
+    },
+    {
+      "voci": [
+        "258"
+      ],
+      "en": "Real photos inside the built-in templates, generated with our own image engine — with rebuilt thumbnails and a hard cap on generations",
+      "it": "Fotografie vere dentro i template pronti, generate col nostro motore di immagini — miniature ricostruite e tetto rigido sulle generazioni"
+    },
+    {
+      "voci": [
+        "261"
+      ],
+      "en": "A much bigger template catalog: real categories like social posts, CVs, menus and flyers, designed on our fonts and colors with real photos inside",
+      "it": "Un catalogo template molto più grande: categorie vere come post social, CV, menu e volantini, disegnati sui nostri font e colori con foto vere dentro"
     }
   ]
 }

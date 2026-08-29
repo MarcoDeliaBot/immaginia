@@ -43,8 +43,22 @@ describe("icone-iconify — la tabella delle collezioni", () => {
 
   it("non contiene collezioni minuscole (la tabella paga in byte)", () => {
     for (const c of COLLEZIONI_ICONIFY) {
-      assert.ok(c.icone >= 500, `${c.prefisso} porta ${c.icone} icone`);
+      if (c.licenza === "OFL-1.1") {
+        assert.ok(c.icone >= 100, `${c.prefisso} (OFL) porta ${c.icone} icone`);
+      } else {
+        assert.ok(c.icone >= 500, `${c.prefisso} porta ${c.icone} icone`);
+      }
     }
+  });
+
+  it("l'allegato OFL porta le sette collezioni della fotografia del 29/8", () => {
+    const ofl = COLLEZIONI_ICONIFY.filter((c) => c.licenza === "OFL-1.1");
+    assert.equal(ofl.length, 7, `sette collezioni OFL (${ofl.map((c) => c.prefisso).join(", ")})`);
+    assert.equal(
+      ofl.reduce((s, c) => s + c.icone, 0),
+      2_634,
+      "il totale OFL dichiarato nell'intestazione",
+    );
   });
 
   it("sostiene il numero che il pannello dichiara", () => {
@@ -53,7 +67,7 @@ describe("icone-iconify — la tabella delle collezioni", () => {
     assert.ok(TOTALE_ICONE_ICONIFY > 200_000, `totale ${TOTALE_ICONE_ICONIFY}`);
   });
 
-  it("la nota licenze elenca tutti i token SPDX usati, e solo permissive", () => {
+  it("la nota licenze elenca tutti i token SPDX usati, e solo ammesse", () => {
     const usate = new Set(COLLEZIONI_ICONIFY.map((c) => c.licenza));
     const elencate = LICENZE_DISTINTE_ICONIFY.split(" · ");
     assert.deepEqual(new Set(elencate), usate);
@@ -91,7 +105,16 @@ describe("icone-iconify — gli URL che partono verso l'API", () => {
   });
 
   it("rifiuta id che non tornano: prefissi estranei e traversie di percorso", () => {
-    assert.equal(urlSvgIconify("fa:home"), null, "fa è OFL, non è nella tabella");
+    assert.equal(
+      urlSvgIconify("fa:home"),
+      "https://api.iconify.design/fa/home.svg?color=%231A1533&height=140",
+      "fa è nell'allegato OFL (voce 251): passa",
+    );
+    assert.equal(
+      urlSvgIconify("openmoji:heart"),
+      null,
+      "openmoji è CC-BY-SA-4.0, copy-left: resta fuori",
+    );
     assert.equal(urlSvgIconify("nope:x"), null);
     assert.equal(urlSvgIconify("mdi:"), null);
     assert.equal(urlSvgIconify(":cloud"), null);
@@ -101,9 +124,9 @@ describe("icone-iconify — gli URL che partono verso l'API", () => {
 });
 
 describe("icone-iconify — il filtro degli id restituiti", () => {
-  it("tiene solo i prefissi della tabella, anche se l'API ne mandasse altri", () => {
+  it("tiene solo i prefissi della tabella, anche se l'API ne mandassero altri", () => {
     assert.deepEqual(
-      filtraRisultatoIconify(["mdi:cloud", "fa:home", "zz:strano", "ph:heart"]),
+      filtraRisultatoIconify(["mdi:cloud", "openmoji:heart", "zz:strano", "ph:heart"]),
       ["mdi:cloud", "ph:heart"],
     );
   });
