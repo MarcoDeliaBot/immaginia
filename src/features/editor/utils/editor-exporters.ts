@@ -8,6 +8,7 @@ import type { MutableRefObject } from "react";
 
 import { JSON_KEYS } from "@/features/editor/serialization-keys";
 import { downloadFile, sanitizeFilename } from "@/features/editor/utils";
+import { esportaPsd } from "@/features/editor/utils/psd-export";
 import { isGuide } from "@/features/editor/utils/grid-guides";
 import type { PageState } from "@/features/editor/utils/pages";
 import { logClientActivity } from "@/lib/activity-client";
@@ -29,9 +30,8 @@ export interface Exporters {
   /** Torna `false` se il browser non sa produrre WebP: vedi la nota su `saveWebp`. */
   saveWebp: (filename?: string) => boolean;
   savePdf: (filename?: string, variant?: "standard" | "stampa") => Promise<void>;
-  savePptx: (filename?: string) => Promise<void>;
-  /** PSD a livelli veri (voce 240): ag-psd caricato solo al primo export. */
   savePsd: (filename?: string) => Promise<void>;
+  savePptx: (filename?: string) => Promise<void>;
   /**
    * L'immagine del foglio come `data:` URL, **senza scaricarla** (2/8).
    *
@@ -291,28 +291,16 @@ export const createExporters = (ctx: ExporterCtx): Exporters => {
     trackExport("pptx");
   };
 
-  // PSD a livelli (voce 240): l'altra metà dell'import della 29b. Il modulo
-  // si carica SOLO qui, come jsPDF e pptxgenjs — l'editor non lo paga.
-  // I limiti violati (foglio enorme, troppi livelli) escono come
-  // `PsdExportError`: chi chiama mostra la frase giusta, qui non si mentisce.
+  // PSD A LIVELLI (voce 240): il testo resta testo, il resto diventa
+  // raster fedele al foglio. ag-psd entra con import() dal modulo dedicato
+  // (`psd-export.ts`) — qui solo il permesso e i gesti di sempre.
   const savePsd = async (filename?: string) => {
-    const { esportaPsd } = await import("@/features/editor/utils/psd-export");
-    const buffer = await esportaPsd(canvas, getWorkspace() as fabric.Object);
-    // Blob → data URL: il downloadFile accetta solo data URL, e il PSD è
-    // binario — la conversione passa da FileReader.
-    const blob = new Blob([buffer as unknown as BlobPart], {
-      type: "image/vnd.adobe.photoshop",
-    });
-    const dataUrl = await new Promise<string>((resolve) => {
-      const reader = new FileReader();
-      reader.onload = () => resolve(reader.result as string);
-      reader.readAsDataURL(blob);
-    });
-    const scaricato = downloadFile(dataUrl, "psd", filename);
-    if (scaricato) {
-      logClientActivity("export.psd", undefined, `${blob.size} bytes`);
-      trackExport("psd");
-    }
+    canvas.setViewportTransform([1, 0, 0, 1, 0, 0]);
+    await withExportObjectsHidden(() =>
+      esportaPsd(canvas, getWorkspace() as fabric.Object, filename),
+    );
+    logClientActivity("export.psd");
+    trackExport("psd");
     autoZoom();
   };
 
@@ -344,8 +332,8 @@ export const createExporters = (ctx: ExporterCtx): Exporters => {
     saveJpg,
     saveWebp,
     savePdf,
-    savePptx,
     savePsd,
+    savePptx,
     immagineDataUrl,
   };
 };

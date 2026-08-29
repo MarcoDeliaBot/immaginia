@@ -2844,4 +2844,6 @@ export const mt: Record<TranslationKey, string> = {
   "apps.analisi.t": "Analiżi tal-qsim",
   "apps.analisi.d": "Min jżur u jaqsm il-proġetti ppubblikati tiegħek.",
   "props.upscale.tempo": "2x jieħu sekondi; 4x u 8x jitħbtu għall-pazjenza (sa kafè).",
+  "navbar.download.psd": "PSD b'saffi",
+  "navbar.download.psd.desc": "Jifttaħ f'Photoshop b'saffi li tista' teditja",
 };

@@ -568,6 +568,8 @@ export const en = {
   "ctx.fillImage.clipboardEmpty": "There is no image in the clipboard: copy one and try again.",
   "ctx.fillImage.failed": "I couldn't put this photo inside the shape.",
   "rail.apps": "Apps",
+  "navbar.download.psd": "PSD (layered)",
+  "navbar.download.psd.desc": "Opens in Photoshop with editable layers",
 } as const;
 
 export type TranslationKey = keyof typeof en;

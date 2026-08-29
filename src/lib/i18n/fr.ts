@@ -2841,4 +2841,6 @@ export const fr: Record<TranslationKey, string> = {
   "apps.analisi.t": "Analytique des partages",
   "apps.analisi.d": "Qui visite et partage vos projets publiés.",
   "props.upscale.tempo": "2x prend des secondes ; 4x et 8x demandent de la patience (jusqu'à un café).",
+  "navbar.download.psd": "PSD avec calques",
+  "navbar.download.psd.desc": "S'ouvre dans Photoshop avec des calques modifiables",
 };

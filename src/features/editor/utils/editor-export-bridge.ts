@@ -66,7 +66,8 @@ const PONTI = new WeakMap<
  */
 const esitoBloccato = (nome: string): unknown => {
   if (nome === "saveWebp") return true;
-  if (nome === "savePdf" || nome === "savePptx") return Promise.resolve();
+  if (nome === "savePdf" || nome === "savePptx" || nome === "savePsd")
+    return Promise.resolve();
   return undefined;
 };
 
@@ -138,6 +139,9 @@ export const createExportBridge = (opts: OpzioniExport & { canvas: fabric.Canvas
       void carica();
     },
     savePng: giro("savePng"),
+    savePsd: giro("savePsd"),
+    // (voce 240: il PSD entra nel ponte come gli altri — e in demo
+    // viene bloccato dal stesso cancello di sopra)
     saveSvg: giro("saveSvg"),
     savePngTransparent: giro("savePngTransparent"),
     saveJpg: giro("saveJpg"),

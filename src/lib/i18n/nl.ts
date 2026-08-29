@@ -2844,4 +2844,6 @@ export const nl: Record<TranslationKey, string> = {
   "apps.analisi.t": "Deelanalyses",
   "apps.analisi.d": "Wie je gepubliceerde projecten bezoekt en deelt.",
   "props.upscale.tempo": "2x duurt seconden; 4x en 8x vragen geduld (tot aan een koffie).",
+  "navbar.download.psd": "PSD met lagen",
+  "navbar.download.psd.desc": "Opent in Photoshop met bewerkbare lagen",
 };

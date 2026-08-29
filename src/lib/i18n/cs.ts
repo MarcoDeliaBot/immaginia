@@ -2844,4 +2844,6 @@ export const cs: Record<TranslationKey, string> = {
   "apps.analisi.t": "Analytika sdílení",
   "apps.analisi.d": "Kdo navštěvuje a sdílí tvoje zveřejněné projekty.",
   "props.upscale.tempo": "2x zabere sekundy; 4x a 8x chtějí trpělivost (až na kávu).",
+  "navbar.download.psd": "PSD s vrstvami",
+  "navbar.download.psd.desc": "Otevře se ve Photoshopu s upravitelnými vrstvami",
 };

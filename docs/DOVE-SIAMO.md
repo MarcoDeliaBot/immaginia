@@ -1667,4 +1667,5 @@ recente alla più antica. Il dettaglio e le prove restano in `ROADMAP.md`.
 - **voce 238**: musiche libere Openverse (CC0/CC-BY) nello Studio Video, senza chiavi
 - **voce 246**: Iconify nel pannello Elementi (~219.000 icone, tab locale/online, cache ricerche) · upscale 2x/4x/8x con i tempi detti prima · palette da immagine nella tavolozza del documento
 
+- **voce 240**: export PSD a livelli (ag-psd, import pigro) — il testo resta testo, forme e gruppi diventano raster fedeli al foglio; giù nel funnello downloadFile
 In attesa: 20 foto AI per i template (HF_TOKEN), scelta collezioni OFL, prove vive a deploy (v66/v67 e note generazioni).

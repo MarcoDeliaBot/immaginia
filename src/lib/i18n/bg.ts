@@ -2844,4 +2844,6 @@ export const bg: Record<TranslationKey, string> = {
   "apps.analisi.t": "Аналитика на споделянията",
   "apps.analisi.d": "Кой посещава и споделя твоите публикувани проекти.",
   "props.upscale.tempo": "2x отнема секунди; 4x и 8x изискват търпение (до едно кафе).",
+  "navbar.download.psd": "PSD със слоеве",
+  "navbar.download.psd.desc": "Отваря се в Photoshop с редактируеми слоеве",
 };

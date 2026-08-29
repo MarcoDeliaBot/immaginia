@@ -2844,4 +2844,6 @@ export const fi: Record<TranslationKey, string> = {
   "apps.analisi.t": "Jakotilastot",
   "apps.analisi.d": "Kuka vierailee ja jakaa julkaistut projektisi.",
   "props.upscale.tempo": "2x kestää sekunteja; 4x ja 8x vaativat kärsivällisyyttä (kahviin asti).",
+  "navbar.download.psd": "PSD tasoilla",
+  "navbar.download.psd.desc": "Avautuu Photoshopiin muokattavina tasinä",
 };

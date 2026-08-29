@@ -2844,4 +2844,6 @@ export const sv: Record<TranslationKey, string> = {
   "apps.analisi.t": "Delningsanalys",
   "apps.analisi.d": "Vem som besöker och delar dina publicerade projekt.",
   "props.upscale.tempo": "2x tar sekunder; 4x och 8x kräver tålamod (upp till en kaffe).",
+  "navbar.download.psd": "PSD med lager",
+  "navbar.download.psd.desc": "Öppnas i Photoshop med redigerbara lager",
 };

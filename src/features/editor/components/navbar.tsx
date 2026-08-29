@@ -1503,6 +1503,16 @@ export const Navbar = ({
               />
               <DropdownMenuSeparator className="my-1" />
               <MenuRow
+                icon={FileImage}
+                bg="bg-purple-100"
+                fg="text-purple-700"
+                title={t("navbar.download.psd")}
+                description={t("navbar.download.psd.desc")}
+                onClick={async () => {
+                  await editor?.savePsd(name);
+                }}
+              />
+              <MenuRow
                 icon={FileText}
                 bg="bg-rose-100"
                 fg="text-rose-600"

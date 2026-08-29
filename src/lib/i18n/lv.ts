@@ -2844,4 +2844,6 @@ export const lv: Record<TranslationKey, string> = {
   "apps.analisi.t": "Kopīgošanas analītika",
   "apps.analisi.d": "Kas apmeklē un dalās ar taviem publicētajiem projektiem.",
   "props.upscale.tempo": "2x aizņem sekundes; 4x un 8x prasa pacietību (līdz kafijai).",
+  "navbar.download.psd": "PSD ar slāņiem",
+  "navbar.download.psd.desc": "Atveras Photoshop ar rediģējamiem slāņiem",
 };

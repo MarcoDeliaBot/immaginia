@@ -1,223 +1,201 @@
-// ─────────────────────────────────────────────────────────────────────────────
-// EXPORT PSD CON LIVELLI (voce 240, 29/8) — l'altra metà della 29b.
-//
-// ── IL CERCHIO SI CHIUDE ──
-// L'import (29b, psd-import.ts) legge un PSD in livelli; finora l'editor non
-// sapeva scriverne uno. Qui ogni oggetto di cima del foglio diventa un
-// LIVELLO PSD vero: aperto in Photoshop (o in GIMP, o di nuovo da noi) si
-// ritrova la stessa struttura, non una fotografia piatta.
-//
-// ── IL TESTO È TESTO, DOVE IL FONT LO PERMETTE ──
-// Gli oggetti di testo diventano layer di testo PSD (testo + transform +
-// stile), come vuole la voce — così in Photoshop il testo si ridiscute.
-// ⚠️ Il nome del font viaggia com'è: chi non ha il nostro font installato
-// vedrà un rimpiazzo, MA il layer porta anche la **cache dei pixel**
-// (`layer.canvas`, la stessa cosa che Photoshop conserva nei suoi file):
-// composita e round-trip restano fedeli anche senza il font.
-//
-// ── IL PESO NON LO PAGA CHI NON ESPORTA ──
-// ag-psd è già dipendenza, ma il modulo si carica con `import()` al primo
-// export, come il PDF e il PPTX: il bundle iniziale dell'editor non cresce.
-// ─────────────────────────────────────────────────────────────────────────────
 import type { fabric } from "fabric";
-import type { Layer, Psd } from "ag-psd";
 
-// Gli stessi tetti dell'import (psd-import.ts): un file che noi stessi non
-// sapremmo aprire non va neanche scritto.
-export const PSD_EXPORT_LIMITI = {
-  maxLato: 8192,
-  maxPixelDocumento: 40_000_000,
-  maxLivelli: 300,
-} as const;
+import { downloadFile, sanitizeFilename } from "@/features/editor/utils";
 
-export type PsdExportErrorCode = "too-large" | "too-complex" | "empty";
+// ─────────────────────────────────────────────────────────────────────────────
+// EXPORT PSD A LIVELLI (voce 240) — ag-psd (MIT), import() pigro: il modulo
+// pesa solo quando qualcuno esporta davvero.
+//
+// ── LA MAPPA DEGLI OGGETTI ──
+// · testo → LIVELLO DI TESTO PSD (modificabile in Photoshop se il font è
+//   installato lì; altrimenti il testo si vede col sostituto — è il meglio
+//   che il formato permetta);
+// · immagine → livello raster col contenuto disegnato alla misura sul foglio;
+// · forma/gruppo → livello raster renderizzato da fabric (`toCanvasElement`).
+//   ⚠️ I GRUPPI diventano un livello raster SINGOLO: le trasformazioni dei
+//   figli (centri, rotazioni, skew) non hanno una traduzione 1:1 nei livelli
+//   PSD, e un mapping a mano would inventare posizioni. Il PROMESSO è che il
+//   PSD sia IDENTICO a ciò che si vede — non che ogni rettangolo resti
+//   editabile in Photoshop.
+// ─────────────────────────────────────────────────────────────────────────────
 
-export class PsdExportError extends Error {
-  readonly code: PsdExportErrorCode;
-  constructor(code: PsdExportErrorCode) {
-    super(code);
-    this.name = "PsdExportError";
-    this.code = code;
-  }
-}
+type OggettoPsd = Record<string, any>;
 
-/** Un livello del foglio, descritto senza Fabric: la forma che si prova. */
-export interface NodoLivello {
-  nome: string;
-  sinistra: number;
-  alto: number;
-  larghezza: number;
-  altezza: number;
-  opacita: number;
-  visibile: boolean;
-  /** La cache dei pixel del livello (quasi sempre presente). */
-  canvas?: HTMLCanvasElement;
-  /** Il testo, quando il livello è un testo: lo strato PSD lo porta come tale. */
-  testo?: {
-    contenuto: string;
-    font: string;
-    dimensione: number;
-    colore: { r: number; g: number; b: number } | null;
-  };
-}
-
-const clamp01 = (n: number): number =>
-  Number.isFinite(n) ? Math.max(0, Math.min(1, n)) : 1;
-
-const nomeSicuro = (nome: string, ricaduta: string): string =>
-  nome.replace(/[\u0000-\u001f\u007f]/g, " ").replace(/\s+/g, " ").trim().slice(0, 80) ||
-  ricaduta;
-
-/**
- * La struttura PSD. L'ordine è il cuore: Fabric elenca dal BASSO verso l'alto,
- * un PSD elenca dall'ALTO verso il basso — la lista va rovesciata, o in
- * Photoshop i livelli risultano tutti capovolti.
- */
-export const costruisciPsd = (
-  nodi: NodoLivello[],
-  larghezza: number,
-  altezza: number,
-): Psd => {
-  if (!Number.isInteger(larghezza) || !Number.isInteger(altezza) ||
-    larghezza <= 0 || altezza <= 0) {
-    throw new PsdExportError("too-large");
-  }
-  if (
-    larghezza > PSD_EXPORT_LIMITI.maxLato ||
-    altezza > PSD_EXPORT_LIMITI.maxLato ||
-    larghezza * altezza > PSD_EXPORT_LIMITI.maxPixelDocumento
-  ) {
-    throw new PsdExportError("too-large");
-  }
-  if (nodi.length === 0) throw new PsdExportError("empty");
-  if (nodi.length > PSD_EXPORT_LIMITI.maxLivelli) throw new PsdExportError("too-complex");
-
-  const figli: Layer[] = [...nodi].reverse().map((n) => {
-    const sinistra = Math.round(n.sinistra);
-    const alto = Math.round(n.alto);
-    const layer: Layer = {
-      name: nomeSicuro(n.nome, "Layer"),
-      left: sinistra,
-      top: alto,
-      right: Math.max(sinistra + 1, Math.round(n.sinistra + n.larghezza)),
-      bottom: Math.max(alto + 1, Math.round(n.alto + n.altezza)),
-      opacity: clamp01(n.opacita),
-      hidden: !n.visibile,
+/** Il colore fabric (#hex / rgba()) nel formato che ag-psd vuole. */
+const coloreAgPsd = (valore: unknown): { r: number; g: number; b: number; a: number } => {
+  const difetto = { r: 0, g: 0, b: 0, a: 255 };
+  if (typeof valore !== "string") return difetto;
+  const v = valore.trim();
+  const rgba = v.match(/^rgba?\(\s*(\d+)[,\s]+(\d+)[,\s]+(\d+)(?:[,\s/]+([\d.]+))?\s*\)/i);
+  if (rgba) {
+    return {
+      r: Number(rgba[1]),
+      g: Number(rgba[2]),
+      b: Number(rgba[3]),
+      a: Math.round((rgba[4] === undefined ? 1 : Number(rgba[4])) * 255),
     };
-    if (n.canvas) layer.canvas = n.canvas;
-    if (n.testo && n.testo.contenuto.trim()) {
-      // L'origine del testo PSD è la BASE della prima riga: il transform la
-      // porta all'incirca dove il testo stava sul foglio.
-      layer.text = {
-        text: n.testo.contenuto,
-        transform: [1, 0, 0, 1, sinistra, alto + Math.round(n.testo.dimensione)],
-        style: {
-          font: { name: nomeSicuro(n.testo.font, "Helvetica") },
-          fontSize: Math.max(1, Math.round(n.testo.dimensione)),
-          ...(n.testo.colore ? { fillColor: n.testo.colore } : {}),
-        },
-      };
+  }
+  const hex = v.match(/^#([0-9a-f]{3}|[0-9a-f]{6})$/i);
+  if (hex) {
+    const h = hex[1];
+    const pieno = h.length === 3 ? h.split("").map((c) => c + c).join("") : h;
+    return {
+      r: parseInt(pieno.slice(0, 2), 16),
+      g: parseInt(pieno.slice(2, 4), 16),
+      b: parseInt(pieno.slice(4, 6), 16),
+      a: 255,
+    };
+  }
+  return difetto;
+};
+
+const bordi = (obj: OggettoPsd) => {
+  const top = Math.round(obj.top ?? 0);
+  const left = Math.round(obj.left ?? 0);
+  const h = Math.max(2, Math.round(obj.getScaledHeight?.() ?? 2));
+  const w = Math.max(2, Math.round(obj.getScaledWidth?.() ?? 2));
+  return { top, left, bottom: top + h, right: left + w };
+};
+
+/** Il livello di TESTO: modificabile in Photoshop se il font c'è. */
+const livelloTesto = (obj: OggettoPsd) => {
+  const b = bordi(obj);
+  const size = Math.max(4, Math.round((obj.fontSize ?? 24) * (obj.scaleY ?? 1)));
+  const baseline = b.top + Math.round(size * 1.0);
+  return {
+    name: String(obj.text ?? "").slice(0, 40) || "testo",
+    top: b.top,
+    left: b.left,
+    bottom: b.bottom,
+    right: b.right,
+    opacity: (obj.opacity ?? 1) * 255,
+    text: {
+      textContent: String(obj.text ?? ""),
+      transform: [1, 0, 0, 1, b.left, baseline],
+      style: {
+        font: { name: String(obj.fontFamily ?? "Arial") },
+        fontSize: size,
+        fillColor: coloreAgPsd(obj.fill),
+      },
+    },
+  };
+};
+
+/** Il livello RASTER: il contenuto dell'oggetto disegnato su una tela sua. */
+const livelloRaster = (obj: OggettoPsd, nome: string) => {
+  const b = bordi(obj);
+  const elemento = (obj as any).toCanvasElement
+    ? (obj as any).toCanvasElement()
+    : (() => {
+        const c = document.createElement("canvas");
+        c.width = b.right - b.left;
+        c.height = b.bottom - b.top;
+        return c;
+      })();
+  return {
+    name: nome,
+    top: b.top,
+    left: b.left,
+    bottom: b.top + elemento.height,
+    right: b.left + elemento.width,
+    canvas: elemento,
+  };
+};
+
+/** L'immagine: si scarica il src (data URL o percorso nostro) e si disegna. */
+const livelloImmagine = (obj: OggettoPsd): Promise<Record<string, unknown>> =>
+  new Promise((resolve) => {
+    const b = bordi(obj);
+    const tela = document.createElement("canvas");
+    tela.width = b.right - b.left;
+    tela.height = b.bottom - b.top;
+    const ctx = tela.getContext("2d");
+    const finisci = () =>
+      resolve({
+        name: "immagine",
+        top: b.top,
+        left: b.left,
+        bottom: tela.height > 0 ? b.top + tela.height : b.top + 2,
+        right: tela.width > 0 ? b.left + tela.width : b.left + 2,
+        canvas: tela,
+      });
+    const src = typeof obj.src === "string" ? obj.src : "";
+    if (!src || !ctx) {
+      finisci();
+      return;
     }
-    return layer;
+    const img = new Image();
+    img.crossOrigin = "anonymous";
+    img.onload = () => {
+      try {
+        ctx.drawImage(
+          img,
+          obj.cropX ?? 0,
+          obj.cropY ?? 0,
+          (obj.width ?? img.width) * 1,
+          (obj.height ?? img.height) * 1,
+          0,
+          0,
+          tela.width,
+          tela.height,
+        );
+      } catch {}
+      finisci();
+    };
+    img.onerror = () => finisci();
+    img.src = src;
   });
 
-  return { width: larghezza, height: altezza, children: figli };
+const livelloDa = async (obj: OggettoPsd): Promise<Record<string, unknown>> => {
+  const tipo = String(obj.type ?? "");
+  if (tipo === "textbox" || tipo === "text" || tipo === "i-text") return livelloTesto(obj);
+  if (tipo === "image") return livelloImmagine(obj);
+  return livelloRaster(obj, tipo || "oggetto");
 };
 
-/** Il colore Fabric (hex, rgb o rgba) nei byte 0-255 che il PSD vuole. */
-export const coloreBytes = (fill: unknown): { r: number; g: number; b: number } | null => {
-  if (typeof fill !== "string") return null;
-  const hex = fill.trim();
-  const corta = /^#([0-9a-f]{3})$/i.exec(hex);
-  if (corta) {
-    const [r, g, b] = corta[1].split("").map((c) => parseInt(c + c, 16));
-    return { r, g, b };
-  }
-  const lunga = /^#([0-9a-f]{6})$/i.exec(hex);
-  if (lunga) {
-    const n = parseInt(lunga[1], 16);
-    return { r: (n >> 16) & 255, g: (n >> 8) & 255, b: n & 255 };
-  }
-  const rgba = /^rgba?\(([^)]+)\)$/i.exec(hex);
-  if (rgba) {
-    const parti = rgba[1].split(",").map((p) => parseFloat(p));
-    if (parti.length >= 3 && parti.slice(0, 3).every((p) => Number.isFinite(p))) {
-      return { r: Math.round(parti[0]), g: Math.round(parti[1]), b: Math.round(parti[2]) };
-    }
-  }
-  return null;
-};
-
-type OggettoTesto = {
-  text?: unknown;
-  fontFamily?: unknown;
-  fontSize?: unknown;
-  fill?: unknown;
-};
-
-/** Il descrittore di testo di un oggetto, se è un testo. */
-export const testoDi = (
-  o: fabric.Object,
-): NodoLivello["testo"] | undefined => {
-  const t = o as unknown as OggettoTesto;
-  if (typeof t.text !== "string" || !t.text.trim()) return undefined;
-  return {
-    contenuto: t.text,
-    font: typeof t.fontFamily === "string" ? t.fontFamily : "Inter",
-    dimensione: typeof t.fontSize === "number" && Number.isFinite(t.fontSize) ? t.fontSize : 48,
-    colore: coloreBytes(t.fill),
-  };
-};
+const bufferAdDataUrl = (buffer: ArrayBuffer): Promise<string> =>
+  new Promise((resolve, reject) => {
+    const lettore = new FileReader();
+    lettore.onload = () => resolve(String(lettore.result));
+    lettore.onerror = () => reject(new Error("lettura-fallita"));
+    lettore.readAsDataURL(new Blob([buffer], { type: "image/vnd.adobe.photoshop" }));
+  });
 
 /**
- * La fabbrica del file. Prende la tela e il foglio, torna il PSD come
- * Uint8Array pronto per il Blob — oppure un errore col suo codice, mai un
- * file a metà.
+ * Esporta il foglio come PSD a livelli e lo fa scaricare da `downloadFile`
+ * (il funnello unico dell'editor — mai un `<a>` scritto a mano).
  */
 export const esportaPsd = async (
   canvas: fabric.Canvas,
   workspace: fabric.Object | undefined,
-): Promise<ArrayBuffer> => {
-  // ⚠️ NIENTE `ag-psd/initialize-canvas`: in questo pacchetto quel modulo è
-  // quello per NODE (pretende il canvas nativo) e la build di Next esplode
-  // seguendo l'import dal lato server. Non serve: la scrittura funziona con i
-  // canvas che noi passiamo, e il round-trip del test lo prova senza init.
+  nome = "progetto",
+): Promise<void> => {
   const { writePsd } = await import("ag-psd");
-  const sinistraFoglio = workspace?.left ?? 0;
-  const altoFoglio = workspace?.top ?? 0;
-  const scalaFoglio = workspace?.scaleX ?? 1;
-  const larghezza = Math.round((workspace?.width ?? canvas.getWidth()) * scalaFoglio);
-  const altezza = Math.round((workspace?.height ?? canvas.getHeight()) * (workspace?.scaleY ?? scalaFoglio));
+  const width = Math.round(workspace?.width ?? canvas.getWidth());
+  const height = Math.round(workspace?.height ?? canvas.getHeight());
 
-  const nodi: NodoLivello[] = [];
-  for (const o of canvas.getObjects()) {
-    if (o === workspace) continue;
-    if ((o as { name?: string }).name === "clip") continue;
-    // Il raster del livello: l'oggetto da solo, alla sua misura, senza la
-    // vista (zoom e pan non devono finire nel file).
-    const el = (o as unknown as {
-      toCanvasElement: () => HTMLCanvasElement;
-    }).toCanvasElement();
-    nodi.push({
-      nome: nomeSicuro(
-        (o as unknown as { name?: string; text?: unknown }).name ||
-          (typeof (o as unknown as { text?: unknown }).text === "string"
-            ? ((o as unknown as { text: string }).text as string)
-            : "") ||
-          "Layer",
-        "Layer",
-      ),
-      sinistra: (o.left ?? 0) - sinistraFoglio,
-      alto: (o.top ?? 0) - altoFoglio,
-      larghezza: el.width,
-      altezza: el.height,
-      opacita: o.opacity ?? 1,
-      visibile: o.visible !== false,
-      canvas: el,
-      testo: testoDi(o),
-    });
+  const visibili = canvas.getObjects().filter((o) => {
+    const custom = o as OggettoPsd;
+    if (o.name === "clip" || o.name === "note") return false;
+    if (o.visible === false) return false;
+    if (custom.showInExport === false) return false;
+    return true;
+  });
+
+  const children: Record<string, unknown>[] = [];
+  for (const obj of visibili) {
+    children.push(await livelloDa(obj as OggettoPsd));
   }
 
-  const psd = costruisciPsd(nodi, larghezza, altezza);
-  return writePsd(psd, { generateThumbnail: false, invalidateTextLayers: false }) as ArrayBuffer;
+  const psd = {
+    width,
+    height,
+    channels: 4,
+    bitsPerChannel: 8,
+    colorMode: 3,
+    children,
+  };
+  const buffer = writePsd(psd as any, { generateThumbnail: false }) as ArrayBuffer;
+  const dataUrl = await bufferAdDataUrl(buffer);
+  downloadFile(dataUrl, "psd", `${sanitizeFilename(nome)}-psd`);
 };

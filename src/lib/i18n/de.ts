@@ -2844,4 +2844,6 @@ export const de: Record<TranslationKey, string> = {
   "apps.analisi.t": "Freigabe-Analyse",
   "apps.analisi.d": "Wer deine veröffentlichten Projekte besucht und teilt.",
   "props.upscale.tempo": "2× dauert Sekunden; 4× und 8× verlangen Geduld (bis zu einem Kaffee).",
+  "navbar.download.psd": "PSD mit Ebenen",
+  "navbar.download.psd.desc": "Öffnet in Photoshop mit bearbeitbaren Ebenen",
 };

@@ -2844,4 +2844,6 @@ export const el: Record<TranslationKey, string> = {
   "apps.analisi.t": "Αναλυτικά κοινοποίησεων",
   "apps.analisi.d": "Ποιοι επισκέπτονται και κοινοποιούν τα δημοσιευμένα έργα σου.",
   "props.upscale.tempo": "Το 2x χρειάζεται δευτερόλεπτα· το 4x και το 8x ζητούν υπομονή (μέχρι έναν καφέ).",
+  "navbar.download.psd": "PSD με επίπεδα",
+  "navbar.download.psd.desc": "Ανοίγει στο Photoshop με επεξεργάσιμα επίπεδα",
 };
