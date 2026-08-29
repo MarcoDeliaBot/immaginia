@@ -151,14 +151,19 @@ che il repository contiene.
 - `MoneyPrinterTurbo/resource/fonts/` — Microsoft YaHei e Apple STHeiti: font
   proprietari, redistribuzione a rischio.
 
-## Iconify API (icone in streaming, censimento bucket 1 — 28/8/2026)
+## Iconify API (icone in streaming, censimento bucket 1 — 28/8/2026; allegato OFL voce 251 — 29/8/2026)
 
 Il pannello Elementi cerca icone supplementari tramite l'API pubblica di
 Iconify (https://api.iconify.design). La ricerca e l'inserimento sono limitati
 a una lista chiusa di collezioni con licenza aperta (MIT, Apache-2.0, CC0-1.0,
-ISC), mantenuta con token SPDX in
-`src/features/editor/utils/icone-iconify.ts`; collezioni con licenze copy-left
-o personalizzate sono escluse a monte. Ogni icona inserita in un progetto
+ISC, Unlicense) più un allegato di sette collezioni OFL-1.1 (picon, Font Awesome 4,
+Elusive Icons, Material Design Light, Weather Icons, Map Icons, Academicons), mantenuta con token SPDX in
+`src/features/editor/utils/icone-iconify.ts`; collezioni con licenze copy-left (CC-BY-SA, GPL), non commerciali (CC-BY-NC) o senza
+licenza dichiarata sono escluse a monte. Per le collezioni OFL-1.1: la licenza copre il
+software del font di origine; le sezioni 1-2 dell'OFL escludono espressamente dall'ambito
+della licenza i documenti creati usando il font, quindi le immagini esportate dagli utenti
+di Immaginia non ereditano obblighi di attribuzione o ricomposizione — l'attribuzione verso
+le collezioni resta dichiarata in questa pagina e nel pannello. Ogni icona inserita in un progetto
 arriva in forma SVG originale, e l'oggetto conserva nel titolo prefisso, nome
 della collezione e token SPDX. Le icone restano coperte dalle rispettive
 licenze delle collezioni, consultabili su
