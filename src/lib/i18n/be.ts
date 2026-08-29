@@ -2846,4 +2846,5 @@ export const be: Record<TranslationKey, string> = {
   "props.upscale.tempo": "2x гатавіцца сякунды; 4x і 8x патрабуюць цярпення (да кавы).",
   "animate.kind.rimbalzo": "Адскок",
   "animate.duration": "Працягласць",
+  "media.tab.music": "Музыка",
 };

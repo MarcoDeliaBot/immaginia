@@ -2846,4 +2846,5 @@ export const lv: Record<TranslationKey, string> = {
   "props.upscale.tempo": "2x aizņem sekundes; 4x un 8x prasa pacietību (līdz kafijai).",
   "animate.kind.rimbalzo": "Atleciens",
   "animate.duration": "Ilgums",
+  "media.tab.music": "Mūzika",
 };

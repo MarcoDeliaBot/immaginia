@@ -2758,4 +2758,5 @@ export const zh: Record<TranslationKey, string> = {
   "props.upscale.tempo": "2× 需要几秒钟；4× 和 8× 需要一点耐心（喝杯咖啡的工夫）。",
   "animate.kind.rimbalzo": "弹跳",
   "animate.duration": "持续时间",
+  "media.tab.music": "音乐",
 };

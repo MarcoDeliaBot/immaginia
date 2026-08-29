@@ -570,6 +570,7 @@ export const en = {
   "rail.apps": "Apps",
   "navbar.download.psd": "PSD (layered)",
   "navbar.download.psd.desc": "Opens in Photoshop with editable layers",
+  "media.tab.music": "Music",
 } as const;
 
 export type TranslationKey = keyof typeof en;

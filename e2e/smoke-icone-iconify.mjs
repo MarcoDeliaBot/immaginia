@@ -60,7 +60,7 @@ const ID_PROVA = [
   "mdi:nuvola-di-prova",
   "ph:nuvola-di-prova",
   "mdi:nuvola-doppia",
-  "fa:nuvola-di-prova",
+  "openmoji:nuvola-di-prova",
 ];
 const SVG_PROVA =
   '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">' +
@@ -103,7 +103,7 @@ console.log("\n── 1. la sezione di rete appare, con i soli prefissi ammessi 
   );
   check(
     (urlRicerca.match(/prefixes=/) ? urlRicerca.split("prefixes=")[1] : "").includes("tabler"),
-    "l'elenco dei prefissi è quello della tabella (tabler dentro, fa fuori)",
+    "l'elenco dei prefissi è quello della tabella (tabler dentro, openmoji fuori)",
   );
   check(
     await pg.locator('[data-testid="iconify-licenses"]').count() === 1,
@@ -176,7 +176,7 @@ console.log("\n── 3. la nota licenze è un ELENCO con token SPDX, non una fr
   const testo = (await nota.textContent()) ?? "";
   check((await nota.getAttribute("role")) === "note", "ha il ruolo di nota");
   check(((await nota.getAttribute("aria-label")) ?? "").trim().length > 0, "ha un nome accessibile");
-  for (const token of ["MIT", "Apache-2.0", "CC0-1.0", "ISC"]) {
+  for (const token of ["MIT", "Apache-2.0", "CC0-1.0", "ISC", "OFL-1.1"]) {
     check(testo.includes(token), `dichiara il token SPDX «${token}»`);
   }
   await ctx.close();

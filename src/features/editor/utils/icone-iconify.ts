@@ -1,5 +1,5 @@
 // ─────────────────────────────────────────────────────────────────────────────
-// IL CATALOGO LUNGO: 218.964 icone da 87 collezioni Iconify (censimento
+// IL CATALOGO LUNGO: 221.598 icone da 94 collezioni Iconify (censimento
 // bucket 1 di docs/RICERCA-APPS.md — 28/8/2026).
 //
 // ── PERCHE' LA RETE, E PERCHE' QUESTA LISTA ──
@@ -7,10 +7,13 @@
 // npm: zero rete, ma cresce solo ricompilando. Iconify e` il contrario: un
 // indice unico su ~150 collezioni open source, interrogabile al volo. Il
 // pannello cerca su ENTRAMBI: la locale risponde sempre (anche offline),
-// questa allunga il catalogo di un fattore ~18.
+// questa allunga il catalogo di un fattore ~18. L'allegato OFL del 29/8
+// (voce 251) aggiunge 7 collezioni di nicchia sotto i 500 icone, esenti
+// dalla soglia di proposito: il loro valore è proprio la nicchia (meteo,
+// accademico, mappe).
 //
 // ⚠️ La ricerca NON copre Iconify tutto: copre QUESTA lista — sole collezioni
-// con licenza aperta e permissiva (Apache-2.0 · CC0-1.0 · ISC · MIT), scartate quelle copy-left o
+// con licenza aperta e permissiva (Apache-2.0 · CC0-1.0 · ISC · MIT · OFL-1.1), scartate quelle copy-left o
 // "custom". Non e` pudore: e` lo stesso contratto di `icone-licenze.ts` —
 // ogni icona che finisce su un foglio esporta in PNG/PDF, e chi la usa deve
 // potere dire da dove viene e con che licenza, senza un parere legale a
@@ -45,6 +48,8 @@ export const LICENZE_PERMESSE: readonly string[] = [
   "CC0-1.0",
   "ISC",
   "Unlicense",
+  // Voce 251: Marco ha confermato l'apertura alle collezioni di nicchia OFL.
+  "OFL-1.1",
 ];
 
 export const COLLEZIONI_ICONIFY: readonly CollezioneIconify[] = [
@@ -135,6 +140,17 @@ export const COLLEZIONI_ICONIFY: readonly CollezioneIconify[] = [
   { prefisso: "proicons", nome: "ProIcons", licenza: "MIT", icone: 544 },
   { prefisso: "flag", nome: "Flag Icons", licenza: "MIT", icone: 542 },
   { prefisso: "vadivam", nome: "Vadivam", licenza: "MIT", icone: 508 },
+  // ── Allegato OFL-1.1 (voce 251, decisione di Marco del 29/8/2026) ──
+  // Sette collezioni, 2.634 icone: la fotografia API del 29/8/2026. Sotto la
+  // soglia da 500 di proposito — vedi l'intestazione. Licenza OFL-1.1 ESATTA
+  // come la scrive l'API (non "OFL"): il pannello mostra il token.
+  { prefisso: "picon", nome: "Pico-icon", licenza: "OFL-1.1", icone: 824 },
+  { prefisso: "fa", nome: "Font Awesome 4", licenza: "OFL-1.1", icone: 678 },
+  { prefisso: "el", nome: "Elusive Icons", licenza: "OFL-1.1", icone: 304 },
+  { prefisso: "mdi-light", nome: "Material Design Light", licenza: "OFL-1.1", icone: 284 },
+  { prefisso: "wi", nome: "Weather Icons", licenza: "OFL-1.1", icone: 219 },
+  { prefisso: "map", nome: "Map Icons", licenza: "OFL-1.1", icone: 167 },
+  { prefisso: "academicons", nome: "Academicons", licenza: "OFL-1.1", icone: 158 },
 ];
 
 /** La fotografia del catalogo, derivata dalla tabella invece che riscritta. */

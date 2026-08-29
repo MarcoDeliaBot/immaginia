@@ -1019,4 +1019,5 @@ export const enEditor = {
   "props.upscale.tempo": "2× takes seconds; 4× and 8× ask for patience (up to a coffee).",
   "animate.kind.rimbalzo": "Bounce",
   "animate.duration": "Duration",
+  "media.tab.music": "Music",
 } as const;

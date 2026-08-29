@@ -2846,4 +2846,5 @@ export const fi: Record<TranslationKey, string> = {
   "props.upscale.tempo": "2x kestää sekunteja; 4x ja 8x vaativat kärsivällisyyttä (kahviin asti).",
   "animate.kind.rimbalzo": "Pomppu",
   "animate.duration": "Kesto",
+  "media.tab.music": "Musiikki",
 };
