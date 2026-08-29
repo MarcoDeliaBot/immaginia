@@ -2728,7 +2728,10 @@ const v66 = async () => {
   const { seminaStiliTesto } = await import("@/lib/server/stili-testo");
   const { TEXT_PRESETS } = await import("@/features/editor/utils/text-presets");
   const { FONT_PAIRINGS } = await import("@/features/editor/utils/font-pairings");
-  await seminaStiliTesto(db.execute, TEXT_PRESETS, FONT_PAIRINGS);
+  // ⚠️ IL CONTESTO NON SI STACCA (bug in produzione, 30/8): passare
+  // db.execute come funzione nuda perde il questo di drizzle e la semina
+  // esplode con "reading 'dialect'". Si passa una freccia legata.
+  await seminaStiliTesto((query) => db.execute(sql.raw(query)), TEXT_PRESETS, FONT_PAIRINGS);
 };
 
 // ─────────────────────────────────────────────────────────────────────────────
