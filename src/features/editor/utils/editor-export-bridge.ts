@@ -66,7 +66,14 @@ const PONTI = new WeakMap<
  */
 const esitoBloccato = (nome: string): unknown => {
   if (nome === "saveWebp") return true;
-  if (nome === "savePdf" || nome === "savePptx" || nome === "savePsd")
+  if (
+    nome === "savePdf" ||
+    nome === "savePptx" ||
+    nome === "savePsd" ||
+    // La GIF (PROMPT 4) è asincrona come PDF/PPTX/PSD: bloccata in demo torna
+    // una promessa mantenuta, e il `.then()` del pulsante non si rompe.
+    nome === "saveGif"
+  )
     return Promise.resolve();
   return undefined;
 };
@@ -142,6 +149,8 @@ export const createExportBridge = (opts: OpzioniExport & { canvas: fabric.Canvas
     savePsd: giro("savePsd"),
     // (voce 240: il PSD entra nel ponte come gli altri — e in demo
     // viene bloccato dal stesso cancello di sopra)
+    // La GIF (PROMPT 4): stessa strada del PSD — modulo pigro, giro, demo chiusa.
+    saveGif: giro("saveGif"),
     saveSvg: giro("saveSvg"),
     savePngTransparent: giro("savePngTransparent"),
     saveJpg: giro("saveJpg"),

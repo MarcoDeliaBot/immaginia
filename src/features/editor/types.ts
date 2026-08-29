@@ -254,6 +254,9 @@ export interface Editor {
   // variant "stampa" = stessa PDF ma a risoluzione tripla, per la stampa
   savePdf: (filename?: string, variant?: "standard" | "stampa") => Promise<void>;
   savePsd: (filename?: string) => Promise<void>;
+  // La GIF (PROMPT 4): pagina corrente per i documenti piatti, GIF animata
+  // dell'intero documento quando ci sono animazioni (stesso motore dell'Anima).
+  saveGif: (filename?: string) => Promise<void>;
   savePptx: (filename?: string) => Promise<void>;
   // PSD a livelli veri (voce 240): ag-psd caricato solo al primo export.
   getPresentationImages: () => Promise<string[]>;

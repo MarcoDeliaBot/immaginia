@@ -61,6 +61,48 @@ try {
   await expectDownload("saveSvg", () => window.__ed.saveSvg("test"));
   await expectDownload("savePngTransparent", () => window.__ed.savePngTransparent("test"));
   await expectDownload("savePdf", () => window.__ed.savePdf("test", "standard"));
+
+  // ── GIF (PROMPT 4): documento PIATTO → la pagina corrente come GIF ferma.
+  // La firma del file è «GIF89a»: il contenuto lo prova il codificatore (che
+  // si rilegge da solo nei suoi test), qui si prova che il FILE SCENDE.
+  await expectDownload("saveGif (documento piatto)", () => window.__ed.saveGif("test"));
+  const gifName = await (async () => {
+    const [dl] = await Promise.all([
+      p.waitForEvent("download", { timeout: 20000 }),
+      p.evaluate(() => window.__ed.saveGif("gif-check")),
+    ]);
+    return dl.suggestedFilename();
+  })();
+  check(gifName.endsWith(".gif"), `il file scende con estensione .gif (${gifName})`);
+
+  // il MENU offre la GIF: apre l'export e cerca la voce con il suo testid
+  await p.click('[data-testid="navbar-export"]');
+  await pg_gif(p);
+  async function pg_gif(pagina) {
+    const voce = pagina.locator('[data-testid="navbar-download-gif"]');
+    await voce.waitFor({ state: "visible", timeout: 5000 });
+    const testo = (await voce.textContent()) ?? "";
+    check(/GIF/i.test(testo), `il menu Esporta offre la GIF («${testo.trim().slice(0, 30)}»)`);
+
+    // ── DEMO (voce 105): nel demo-block il download è BLOCCATO come gli altri.
+    // L'imbuto downloadFile è chiuso: `saveGif` in demo non produce nessun
+    // evento di download — attesa BREVE e negativa, come vuole la voce 105.
+    const demo = await (await pagina.context().browser().newContext({ acceptDownloads: true })).newPage();
+    await demo.goto(pagina.url().replace(/\/editor\/.*$/, "/demo"), { waitUntil: "networkidle", timeout: 60_000 });
+    await demo.waitForFunction(() => !!window.__ed, { timeout: 45_000 });
+    let caduto = false;
+    try {
+      await Promise.all([
+        demo.waitForEvent("download", { timeout: 4000 }),
+        demo.evaluate(() => window.__ed.saveGif("demo")),
+      ]);
+      caduto = true;
+    } catch {
+      caduto = false;
+    }
+    check(!caduto, "in demo la GIF NON scende: il blocco vale come per gli altri");
+    await demo.close();
+  }
   check(errs.length === 0, `nessun errore JS (${errs.length})`);
   if (errs.length) console.log("ERR:", errs.slice(0,3).join("\n"));
 } catch (e) { check(false, "eccezione: " + String(e).slice(0,150)); }

@@ -102,6 +102,7 @@ import type { EsitoFiltro } from "@/features/editor/utils/filtri-fuori-thread";
 import { createAlignTools } from "@/features/editor/utils/align-distribute";
 import { createExportBridge } from "@/features/editor/utils/editor-export-bridge";
 import { createImportBridge } from "@/features/editor/utils/editor-import-bridge";
+import { createAnimationBridge } from "@/features/editor/utils/editor-animation-bridge";
 import { createAllFrameTools } from "@/features/editor/utils/editor-frames";
 import { createShapeImageTools } from "@/features/editor/utils/editor-shape-image";
 import { createDecomposeTools } from "@/features/editor/utils/editor-decompose";
@@ -331,12 +332,18 @@ const buildEditor = ({
 
   // Gli export restano nel ponte differito e ricevono solo le dipendenze che
   // usano; l'oggetto viene montato più sotto senza duplicarne tutte le chiavi.
+  // Il ponte delle animazioni serve ANCHE all'export GIF (PROMPT 4 del 29/8):
+  // la stessa porta del pannello Anima, per lo stesso canvas — il cassetto è
+  // condiviso nella WeakMap del ponte, quindi nessuna doppia istanza.
+  const ponteAnimazioni = createAnimationBridge({ canvas, save });
   const exporters = createExportBridge({
     canvas,
     getWorkspace,
     autoZoom,
     pagesRef,
     activePageIdRef,
+    animatedCount: () => ponteAnimazioni.animatedCount(),
+    animGifExport: (durata, opzioni) => ponteAnimazioni.animGifExport(durata, opzioni),
   });
 
   const center = (object: fabric.Object) => {

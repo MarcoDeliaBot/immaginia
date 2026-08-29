@@ -20,6 +20,17 @@ export interface ExporterCtx {
   autoZoom: () => void;
   pagesRef: MutableRefObject<PageState[]>;
   activePageIdRef: MutableRefObject<string>;
+  /**
+   * Le due porte al ponte delle animazioni (voce 250-F4): servono a `saveGif`
+   * per decidere se il documento è animato e per produrre la GIF dell'intero
+   * documento riusando l'esportatore del pannello Anima. Opzionali: chi non le
+   * passa ottiene solo la GIF della pagina corrente (documento piatto).
+   */
+  animatedCount?: () => number;
+  animGifExport?: (
+    durata: number,
+    opzioni?: { fps?: number; latoMax?: number },
+  ) => Promise<{ url: string; bytes: number; fotogrammi: number } | null>;
 }
 
 export interface Exporters {
@@ -31,6 +42,7 @@ export interface Exporters {
   saveWebp: (filename?: string) => boolean;
   savePdf: (filename?: string, variant?: "standard" | "stampa") => Promise<void>;
   savePsd: (filename?: string) => Promise<void>;
+  saveGif: (filename?: string) => Promise<void>;
   savePptx: (filename?: string) => Promise<void>;
   /**
    * L'immagine del foglio come `data:` URL, **senza scaricarla** (2/8).
@@ -316,6 +328,90 @@ export const createExporters = (ctx: ExporterCtx): Exporters => {
     autoZoom();
   };
 
+  /**
+   * GIF (annesso alla voce 65 — PROMPT 4 di Marco, 29/8): il menu Esporta non
+   * offriva il formato che l'editor produce già dal pannello Anima (il
+   * codificatore LZW di `lib/gif-encoder.ts`, release 55). Due strade:
+   *  · documento ANIMATO → la GIF animata dell'intero documento, riusando
+   *    `animGifExport` (lo stesso motore dell'Anima, caricamento pigro);
+   *  · documento PIATTO → la pagina corrente come GIF ferma: un fotogramma
+   *    solo, codificato dallo stesso motore.
+   * Il file passa dall'imbuto `downloadFile` come tutti gli altri (voce 105:
+   * in demo l'imbuto è chiuso) e il log `export.gif` esce SOLO se il download
+   * è davvero partito — lo stesso contratto di PNG e JPG.
+   */
+  const saveGif = async (filename?: string): Promise<void> => {
+    const { quantizza, codificaGif } = await import("@/lib/gif-encoder");
+
+    let blob: Blob | null = null;
+
+    const animato = (ctx.animatedCount?.() ?? 0) > 0 && Boolean(ctx.animGifExport);
+    if (animato && ctx.animGifExport) {
+      // La durata è la più lunga fra le animazioni del foglio (ingresso+uscita):
+      // tagliarla col default perderebbe le uscite. Minimo 2 s.
+      let durata = 0;
+      for (const o of canvas.getObjects()) {
+        const a = (o as unknown as { anim?: { delay?: number; duration?: number } }).anim;
+        if (!a) continue;
+        durata = Math.max(durata, (a.delay ?? 0) + (a.duration ?? 0));
+      }
+      const esito = await ctx.animGifExport(Math.max(2, Math.ceil(durata)));
+      // Stessa guardia del pannello Anima: una GIF da pochi byte non è una GIF.
+      if (esito && esito.bytes >= 200) {
+        blob = await fetch(esito.url).then((r) => r.blob());
+        URL.revokeObjectURL(esito.url);
+      }
+    }
+
+    if (!blob) {
+      // Documento piatto (o animazione non riuscita): la pagina corrente come
+      // GIF ferma — ridisegnata senza vista e senza segnaposto, come il PNG.
+      canvas.setViewportTransform([1, 0, 0, 1, 0, 0]);
+      const ws = getWorkspace() as fabric.Object;
+      const w = Math.round(ws?.width ?? canvas.getWidth());
+      const h = Math.round(ws?.height ?? canvas.getHeight());
+      const scala = Math.min(1, 1080 / Math.max(w, h));
+      const larghezza = Math.max(1, Math.round(w * scala));
+      const altezza = Math.max(1, Math.round(h * scala));
+      const tela = document.createElement("canvas");
+      tela.width = larghezza;
+      tela.height = altezza;
+      const c2 = tela.getContext("2d", { willReadFrequently: true });
+      const el = (canvas as unknown as { lowerCanvasEl?: HTMLCanvasElement }).lowerCanvasEl;
+      if (!c2 || !el) return;
+      withExportObjectsHidden(() => {
+        c2.drawImage(el, 0, 0, larghezza, altezza);
+      });
+      const dati = c2.getImageData(0, 0, larghezza, altezza);
+      const q = quantizza(dati.data);
+      const byte = codificaGif({
+        larghezza,
+        altezza,
+        fotogrammi: [
+          {
+            indici: q.indici,
+            tavolozza: q.tavolozza,
+            ritardoMs: 100,
+            indiceTrasparente: q.indiceTrasparente,
+          },
+        ],
+      });
+      blob = new Blob([byte as unknown as BlobPart], { type: "image/gif" });
+    }
+
+    // Blob → data URL: il downloadFile accetta solo data URL, e la GIF è
+    // binaria — la stessa conversione del PSD via FileReader.
+    const dataUrl = await new Promise<string>((resolve) => {
+      const reader = new FileReader();
+      reader.onload = () => resolve(reader.result as string);
+      reader.readAsDataURL(blob as Blob);
+    });
+    if (!downloadFile(dataUrl, "gif", filename)) return;
+    logClientActivity("export.gif");
+    trackExport("gif");
+    autoZoom();
+  };
+
   const immagineDataUrl = (
     kind: "png" | "jpg" | "webp" = "png",
     multiplier = 1,
@@ -345,6 +441,7 @@ export const createExporters = (ctx: ExporterCtx): Exporters => {
     saveWebp,
     savePdf,
     savePsd,
+    saveGif,
     savePptx,
     immagineDataUrl,
   };

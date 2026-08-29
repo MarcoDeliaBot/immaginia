@@ -23,6 +23,10 @@ const CLIENT_ACTIONS = [
   "export.png-transparent",
   "export.jpg",
   "export.svg",
+  "export.gif",
+  // export.psd era chiamato dal client ma non era nell'elenco: il log della
+  // voce 240 moriva nella validazione e nessuno se ne accorgeva.
+  "export.psd",
   "export.pdf",
   "export.pptx",
   "export.json",
