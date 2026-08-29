@@ -502,6 +502,7 @@ export const ko: Record<TranslationKey, string> = {
   "dash.adminPanel": "제어판",
   "dash.myProfile": "내 프로필로 가기",
   "social.publish.done": "게시했어요! 프로필에서 확인해 보세요.",
+  "social.publish.open": "공개된 프로젝트 열기",
   "social.publish.noHandle": "먼저 계정 설정에서 @핸들을 정하세요.",
   "social.publish.failed": "게시하지 못했어요.",
   "social.unpublish.done": "게시를 내렸어요.",

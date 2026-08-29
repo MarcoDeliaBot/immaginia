@@ -1099,6 +1099,7 @@ export const cs: Record<TranslationKey, string> = {
   "social.publish": "Zveřejnit na profilu",
   "social.unpublish": "Zrušit zveřejnění",
   "social.publish.done": "Zveřejněno! Najdeš ho na svém profilu.",
+  "social.publish.open": "Otevřít publikovaný projekt",
   "social.publish.noHandle": "Nejprve si zvol svůj @handle v nastavení účtu.",
   "social.publish.failed": "Zveřejnění se nezdařilo.",
   "social.unpublish.done": "Zveřejnění zrušeno.",

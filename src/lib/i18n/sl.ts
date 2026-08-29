@@ -1099,6 +1099,7 @@ export const sl: Record<TranslationKey, string> = {
   "social.publish": "Objavi na profilu",
   "social.unpublish": "Umakni objavo",
   "social.publish.done": "Objavljeno! Oglej si ga na svojem profilu.",
+  "social.publish.open": "Odpri objavljeni projekt",
   "social.publish.noHandle": "Najprej izberi svoj @handle v nastavitvah računa.",
   "social.publish.failed": "Objava ni uspela.",
   "social.unpublish.done": "Umaknjeno iz objave.",

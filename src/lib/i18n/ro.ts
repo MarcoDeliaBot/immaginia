@@ -1099,6 +1099,7 @@ export const ro: Record<TranslationKey, string> = {
   "social.publish": "Publică în profil",
   "social.unpublish": "Retrage publicarea",
   "social.publish.done": "Publicat! Vezi-l pe profilul tău.",
+  "social.publish.open": "Deschide proiectul publicat",
   "social.publish.noHandle": "Mai întâi alege-ți @handle-ul în Setări cont.",
   "social.publish.failed": "Publicarea a eșuat.",
   "social.unpublish.done": "Eliminat din publicare.",

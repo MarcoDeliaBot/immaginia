@@ -502,6 +502,7 @@ export const ja: Record<TranslationKey, string> = {
   "dash.adminPanel": "コントロールパネル",
   "dash.myProfile": "マイプロフィールへ",
   "social.publish.done": "公開しました！プロフィールで確認できます。",
+  "social.publish.open": "公開したプロジェクトを開く",
   "social.publish.noHandle": "先に「アカウント設定」で @ハンドルを決めてください。",
   "social.publish.failed": "公開できませんでした。",
   "social.unpublish.done": "公開を取り下げました。",

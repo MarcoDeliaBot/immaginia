@@ -1099,6 +1099,7 @@ export const bg: Record<TranslationKey, string> = {
   "social.publish": "Публикувай в профила",
   "social.unpublish": "Оттегли",
   "social.publish.done": "Публикувано! Виж го в профила си.",
+  "social.publish.open": "Отвори публикувания проект",
   "social.publish.noHandle": "Първо избери своя @handle в настройките на акаунта.",
   "social.publish.failed": "Публикуването е неуспешно.",
   "social.unpublish.done": "Оттеглено от публикуване.",

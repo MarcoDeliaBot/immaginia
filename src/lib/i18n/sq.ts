@@ -1096,6 +1096,7 @@ export const sq: Record<TranslationKey, string> = {
   "social.publish": "Publiko në profil",
   "social.unpublish": "Hiq publikimin",
   "social.publish.done": "U publikua! Shikoje në profilin tënd.",
+  "social.publish.open": "Hap projektin e publikuar",
   "social.publish.noHandle": "Fillimisht zgjidh @handle-in tënd te Cilësimet e llogarisë.",
   "social.publish.failed": "Publikimi dështoi.",
   "social.unpublish.done": "U hoq nga publikimi.",

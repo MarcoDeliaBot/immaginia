@@ -502,6 +502,7 @@ export const ar: Record<TranslationKey, string> = {
   "dash.adminPanel": "لوحة التحكّم",
   "dash.myProfile": "اذهب إلى ملفي الشخصي",
   "social.publish.done": "تم النشر! شاهده في ملفك الشخصي.",
+  "social.publish.open": "افتح المشروع المنشور",
   "social.publish.noHandle": "اختر أولًا معرّفك @ في إعدادات الحساب.",
   "social.publish.failed": "فشل النشر.",
   "social.unpublish.done": "تم سحبه من النشر.",

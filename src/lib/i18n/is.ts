@@ -1099,6 +1099,7 @@ export const is: Record<TranslationKey, string> = {
   "social.publish": "Birta á prófíl",
   "social.unpublish": "Taka úr birtingu",
   "social.publish.done": "Birt! Sjáðu hana á prófílnum þínum.",
+  "social.publish.open": "Opna birta verkefnið",
   "social.publish.noHandle": "Veldu fyrst @handle þitt í reikningsstillingum.",
   "social.publish.failed": "Birting mistókst.",
   "social.unpublish.done": "Fjarlægt úr birtingu.",

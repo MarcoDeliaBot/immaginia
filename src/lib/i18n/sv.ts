@@ -1099,6 +1099,7 @@ export const sv: Record<TranslationKey, string> = {
   "social.publish": "Publicera på profilen",
   "social.unpublish": "Avpublicera",
   "social.publish.done": "Publicerad! Se den på din profil.",
+  "social.publish.open": "Öppna det publicerade projektet",
   "social.publish.noHandle": "Välj först ditt @handle i Kontoinställningar.",
   "social.publish.failed": "Publiceringen misslyckades.",
   "social.unpublish.done": "Borttagen från publicering.",

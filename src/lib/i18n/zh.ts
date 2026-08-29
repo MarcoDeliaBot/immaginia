@@ -502,6 +502,7 @@ export const zh: Record<TranslationKey, string> = {
   "dash.adminPanel": "控制面板",
   "dash.myProfile": "前往我的个人主页",
   "social.publish.done": "已发布！去你的个人主页看看。",
+  "social.publish.open": "打开已发布的项目",
   "social.publish.noHandle": "请先在“账户设置”里选择你的 @用户名。",
   "social.publish.failed": "发布失败。",
   "social.unpublish.done": "已取消发布。",

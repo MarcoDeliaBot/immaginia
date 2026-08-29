@@ -353,11 +353,14 @@ const app = new Hono()
             "publishedAt" = now()
           RETURNING "id"
         `);
+      // L'id pubblico dello snapshot: dichiarato fuori dal try perché il
+      // toast di pubblicazione lo usa per il link veloce a /d/<id> (voce 263).
+      let designId: string | undefined;
       try {
         const published: any = await insertPublicDesign(true).catch(() =>
           insertPublicDesign(false),
         );
-        const designId = rowsOf(published)[0]?.id;
+        designId = rowsOf(published)[0]?.id;
         await recordProductEvent({
           name: "design_publish",
           userId: id,
@@ -370,7 +373,7 @@ const app = new Hono()
       }
 
       logActivity(id, "design.publish", projectId, p.name);
-      return c.json({ ok: true, published: true, handle });
+      return c.json({ ok: true, published: true, handle, id: designId });
     },
   )
   // ── Ritira dalla pubblicazione ──

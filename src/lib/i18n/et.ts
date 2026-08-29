@@ -1099,6 +1099,7 @@ export const et: Record<TranslationKey, string> = {
   "social.publish": "Avalda profiilil",
   "social.unpublish": "Tühista avaldamine",
   "social.publish.done": "Avaldatud! Vaata seda oma profiilil.",
+  "social.publish.open": "Ava avaldatud projekt",
   "social.publish.noHandle": "Vali esmalt konto seadetes oma @handle.",
   "social.publish.failed": "Avaldamine ebaõnnestus.",
   "social.unpublish.done": "Avaldamine tühistatud.",

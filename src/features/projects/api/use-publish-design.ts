@@ -17,10 +17,18 @@ export const usePublishDesign = () => {
       return json;
     },
     onSuccess: (json: any) => {
-      toast.success(
-        t("social.publish.done"),
-        json?.handle ? { description: `@${json.handle}` } : undefined,
-      );
+      // Voce 263: il link veloce a /d/<id> nel toast. Se l'id pubblico dello
+      // snapshot è nella risposta, l'azione lo apre in un tocco — telefono e
+      // tastiera. Senza id, il toast resta informativo e non crassa.
+      toast.success(t("social.publish.done"), {
+        description: json?.handle ? `@${json.handle}` : undefined,
+        action: json?.id
+          ? {
+              label: t("social.publish.open"),
+              onClick: () => window.open(`${location.origin}/d/${json.id}`, "_blank"),
+            }
+          : undefined,
+      });
     },
     onError: (e: Error) => {
       // deve prima scegliere l'@handle (l'URL del profilo)

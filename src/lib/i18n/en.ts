@@ -370,6 +370,7 @@ export const en = {
   "dash.adminPanel": "Control panel",
   "dash.myProfile": "Go to my profile",
   "social.publish.done": "Published! See it on your profile.",
+  "social.publish.open": "Open the published project",
   "social.publish.noHandle": "First choose your @handle in Account settings.",
   "social.publish.failed": "Publishing failed.",
   "social.unpublish.done": "Removed from publication.",

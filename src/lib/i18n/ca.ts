@@ -1099,6 +1099,7 @@ export const ca: Record<TranslationKey, string> = {
   "social.publish": "Publica al perfil",
   "social.unpublish": "Retira la publicació",
   "social.publish.done": "Publicat! Mira'l al teu perfil.",
+  "social.publish.open": "Obre el projecte publicat",
   "social.publish.noHandle": "Primer tria el teu @handle a la configuració del compte.",
   "social.publish.failed": "No s'ha pogut publicar.",
   "social.unpublish.done": "Publicació retirada.",

@@ -1099,6 +1099,7 @@ export const hu: Record<TranslationKey, string> = {
   "social.publish": "Közzététel a profilon",
   "social.unpublish": "Közzététel visszavonása",
   "social.publish.done": "Közzétéve! Nézd meg a profilodon.",
+  "social.publish.open": "Nyisd meg a közzétett projektet",
   "social.publish.noHandle": "Először válaszd ki a @handle-edet a Fiókbeállításokban.",
   "social.publish.failed": "A közzététel nem sikerült.",
   "social.unpublish.done": "A közzététel visszavonva.",

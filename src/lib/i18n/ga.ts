@@ -1099,6 +1099,7 @@ export const ga: Record<TranslationKey, string> = {
   "social.publish": "Foilsigh sa phróifíl",
   "social.unpublish": "Dífhoilsigh",
   "social.publish.done": "Foilsithe! Féach air ar do phróifíl.",
+  "social.publish.open": "Oscail an tionscadal foilsithe",
   "social.publish.noHandle": "Roghnaigh do @handle i Socruithe an chuntais ar dtús.",
   "social.publish.failed": "Theip ar an bhfoilsiú.",
   "social.unpublish.done": "Bainte den fhoilsiú.",

@@ -1099,6 +1099,7 @@ export const mt: Record<TranslationKey, string> = {
   "social.publish": "Ippubblika fil-profil",
   "social.unpublish": "Neħħi mill-pubblikazzjoni",
   "social.publish.done": "Ippubblikat! Arah fil-profil tiegħek.",
+  "social.publish.open": "Iftaħ il-proġett ppubblikat",
   "social.publish.noHandle": "L-ewwel agħżel l-@handle tiegħek fl-Impostazzjonijiet tal-kont.",
   "social.publish.failed": "Il-pubblikazzjoni ma rnexxietx.",
   "social.unpublish.done": "Imneħħi mill-pubblikazzjoni.",

@@ -1099,6 +1099,7 @@ export const lv: Record<TranslationKey, string> = {
   "social.publish": "Publicēt profilā",
   "social.unpublish": "Atsaukt publikāciju",
   "social.publish.done": "Publicēts! Apskati to savā profilā.",
+  "social.publish.open": "Atvērt publicēto projektu",
   "social.publish.noHandle": "Vispirms izvēlies savu @handle sadaļā Konta iestatījumi.",
   "social.publish.failed": "Publicēšana neizdevās.",
   "social.unpublish.done": "Publikācija atsaukta.",

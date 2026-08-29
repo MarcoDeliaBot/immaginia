@@ -1099,6 +1099,7 @@ export const fi: Record<TranslationKey, string> = {
   "social.publish": "Julkaise profiiliin",
   "social.unpublish": "Poista julkaisu",
   "social.publish.done": "Julkaistu! Katso se profiilistasi.",
+  "social.publish.open": "Avaa julkaistu projekti",
   "social.publish.noHandle": "Valitse ensin @handle tilin asetuksista.",
   "social.publish.failed": "Julkaisu epäonnistui.",
   "social.unpublish.done": "Julkaisu poistettu.",

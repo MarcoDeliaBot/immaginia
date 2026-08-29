@@ -1099,6 +1099,7 @@ export const eu: Record<TranslationKey, string> = {
   "social.publish": "Argitaratu profilean",
   "social.unpublish": "Kendu argitalpena",
   "social.publish.done": "Argitaratuta! Ikusi zure profilean.",
+  "social.publish.open": "Ireki argitaratutako proiektua",
   "social.publish.noHandle": "Lehenengo aukeratu zure @handle Kontuaren ezarpenetan.",
   "social.publish.failed": "Argitalpenak huts egin du.",
   "social.unpublish.done": "Argitalpenetik kenduta.",

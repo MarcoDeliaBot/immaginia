@@ -1099,6 +1099,7 @@ export const nl: Record<TranslationKey, string> = {
   "social.publish": "Op profiel publiceren",
   "social.unpublish": "Publicatie intrekken",
   "social.publish.done": "Gepubliceerd! Bekijk het op je profiel.",
+  "social.publish.open": "Open het gepubliceerde project",
   "social.publish.noHandle": "Kies eerst je @handle in Accountinstellingen.",
   "social.publish.failed": "Publiceren mislukt.",
   "social.unpublish.done": "Uit publicatie verwijderd.",

@@ -1099,6 +1099,7 @@ export const el: Record<TranslationKey, string> = {
   "social.publish": "Δημοσίευση στο προφίλ",
   "social.unpublish": "Κατάργηση δημοσίευσης",
   "social.publish.done": "Δημοσιεύτηκε! Δες το στο προφίλ σου.",
+  "social.publish.open": "Άνοιγμα του δημοσιευμένου project",
   "social.publish.noHandle": "Πρώτα επίλεξε το @handle σου στις Ρυθμίσεις λογαριασμού.",
   "social.publish.failed": "Η δημοσίευση απέτυχε.",
   "social.unpublish.done": "Η δημοσίευση καταργήθηκε.",

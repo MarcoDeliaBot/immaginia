@@ -1099,6 +1099,7 @@ export const da: Record<TranslationKey, string> = {
   "social.publish": "Udgiv på profil",
   "social.unpublish": "Fjern udgivelse",
   "social.publish.done": "Udgivet! Se det på din profil.",
+  "social.publish.open": "Åbn det publicerede projekt",
   "social.publish.noHandle": "Vælg først dit @handle i kontoindstillinger.",
   "social.publish.failed": "Udgivelse mislykkedes.",
   "social.unpublish.done": "Fjernet fra udgivelse.",

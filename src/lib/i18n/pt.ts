@@ -1099,6 +1099,7 @@ export const pt: Record<TranslationKey, string> = {
   "social.publish": "Publicar no perfil",
   "social.unpublish": "Remover da publicação",
   "social.publish.done": "Publicado! Vê no teu perfil.",
+  "social.publish.open": "Abrir o projeto publicado",
   "social.publish.noHandle": "Escolhe primeiro o teu @handle nas Definições da conta.",
   "social.publish.failed": "Falha na publicação.",
   "social.unpublish.done": "Removido da publicação.",

@@ -1099,6 +1099,7 @@ export const lt: Record<TranslationKey, string> = {
   "social.publish": "Paskelbti profilyje",
   "social.unpublish": "Nebeskelbti",
   "social.publish.done": "Paskelbta! Pažiūrėk savo profilyje.",
+  "social.publish.open": "Atidaryti paskelbtą projektą",
   "social.publish.noHandle": "Pirmiausia paskyros nustatymuose pasirink savo @handle.",
   "social.publish.failed": "Paskelbti nepavyko.",
   "social.unpublish.done": "Nebeskelbiama.",
