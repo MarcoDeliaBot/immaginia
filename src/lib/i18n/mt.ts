@@ -2807,4 +2807,9 @@ export const mt: Record<TranslationKey, string> = {
   "video.musicaLiberaErrore": "It-tfittxija ma ħdimx. Erġa' pprova.",
   "video.musicaLiberaAscolta": "Isma {title}",
   "video.musicaLiberaFonte": "Sors",
+  "navbar.download.psd": "Fajl ta' Photoshop (.psd)",
+  "navbar.download.psd.desc": "Fajl b'saffi: kull oġġett jifttaħ bħala saff għalih",
+  "navbar.download.psd.loading": "Nhejji l-fajl ta' Photoshop…",
+  "navbar.download.psd.done": "Il-fajl ta' Photoshop tnissel",
+  "navbar.download.psd.error": "L-esportazzjoni lejn Photoshop faliet — il-waraja tista' taqbeż il-limiti tal-format",
 };

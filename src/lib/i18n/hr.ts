@@ -2807,4 +2807,9 @@ export const hr: Record<TranslationKey, string> = {
   "video.musicaLiberaErrore": "Pretraga nije radila. Pokušaj ponovno.",
   "video.musicaLiberaAscolta": "Poslušaj {title}",
   "video.musicaLiberaFonte": "Izvor",
+  "navbar.download.psd": "Photoshop datoteka (.psd)",
+  "navbar.download.psd.desc": "Datoteka sa slojevima: svaki se objekt otvara kao vlastiti sloj",
+  "navbar.download.psd.loading": "Pripremam Photoshop datoteku…",
+  "navbar.download.psd.done": "Photoshop datoteka je preuzeta",
+  "navbar.download.psd.error": "Izvoz u Photoshop nije uspio — list može premašiti granice formata",
 };

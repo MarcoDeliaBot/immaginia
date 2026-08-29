@@ -2807,4 +2807,9 @@ export const uk: Record<TranslationKey, string> = {
   "video.musicaLiberaErrore": "Пошук не спрацював. Спробуйте ще раз.",
   "video.musicaLiberaAscolta": "Послухати {title}",
   "video.musicaLiberaFonte": "Джерело",
+  "navbar.download.psd": "Файл Photoshop (.psd)",
+  "navbar.download.psd.desc": "Файл зі шарами: кожен об'єкт відкривається як окремий шар",
+  "navbar.download.psd.loading": "Готую файл Photoshop…",
+  "navbar.download.psd.done": "Файл Photoshop завантажено",
+  "navbar.download.psd.error": "Експорт у Photoshop не вдався — аркуш може перевищити межі формату",
 };

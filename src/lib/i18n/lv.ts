@@ -2807,4 +2807,9 @@ export const lv: Record<TranslationKey, string> = {
   "video.musicaLiberaErrore": "Meklēšana nedarbojās. Mēģiniet vēlreiz.",
   "video.musicaLiberaAscolta": "Klausīties {title}",
   "video.musicaLiberaFonte": "Avots",
+  "navbar.download.psd": "Photoshop fails (.psd)",
+  "navbar.download.psd.desc": "Fails ar slāņiem: katrs objekts atveras kā atsevišķs slānis",
+  "navbar.download.psd.loading": "Sagatavoju Photoshop failu…",
+  "navbar.download.psd.done": "Photoshop fails lejupielādēts",
+  "navbar.download.psd.error": "Photoshop eksports neizdevās — lapa var pārsniegt formāta robežas",
 };

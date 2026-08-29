@@ -2719,4 +2719,9 @@ export const zh: Record<TranslationKey, string> = {
   "video.musicaLiberaErrore": "搜索未能完成。请重试。",
   "video.musicaLiberaAscolta": "试听 {title}",
   "video.musicaLiberaFonte": "来源",
+  "navbar.download.psd": "Photoshop 文件（.psd）",
+  "navbar.download.psd.desc": "分层文件：每个对象都会作为独立图层打开",
+  "navbar.download.psd.loading": "正在生成 Photoshop 文件…",
+  "navbar.download.psd.done": "Photoshop 文件已下载",
+  "navbar.download.psd.error": "导出 Photoshop 失败 — 画布可能超出该格式的限制",
 };

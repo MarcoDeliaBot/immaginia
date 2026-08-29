@@ -2807,4 +2807,9 @@ export const hu: Record<TranslationKey, string> = {
   "video.musicaLiberaErrore": "A keresés nem működött. Próbáld újra.",
   "video.musicaLiberaAscolta": "Hallgasd: {title}",
   "video.musicaLiberaFonte": "Forrás",
+  "navbar.download.psd": "Photoshop fájl (.psd)",
+  "navbar.download.psd.desc": "Réteges fájl: minden objektum saját rétegként nyílik meg",
+  "navbar.download.psd.loading": "A Photoshop fájl elkészítése…",
+  "navbar.download.psd.done": "A Photoshop fájl letöltve",
+  "navbar.download.psd.error": "A Photoshop-export sikertelen — a lap átlépheti a formátum határait",
 };

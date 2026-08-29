@@ -2807,4 +2807,9 @@ export const fi: Record<TranslationKey, string> = {
   "video.musicaLiberaErrore": "Haku ei toiminut. Yritä uudelleen.",
   "video.musicaLiberaAscolta": "Kuuntele {title}",
   "video.musicaLiberaFonte": "Lähde",
+  "navbar.download.psd": "Photoshop-tiedosto (.psd)",
+  "navbar.download.psd.desc": "Tasotiedosto: jokainen objekti avautuu omaksi tasokseen",
+  "navbar.download.psd.loading": "Valmistan Photoshop-tiedostoa…",
+  "navbar.download.psd.done": "Photoshop-tiedosto ladattu",
+  "navbar.download.psd.error": "Photoshop-vienti epäonnistui — arkki voi ylittää muodon rajat",
 };

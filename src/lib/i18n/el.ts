@@ -2807,4 +2807,9 @@ export const el: Record<TranslationKey, string> = {
   "video.musicaLiberaErrore": "Η αναζήτηση δεν λειτούργησε. Δοκιμάστε ξανά.",
   "video.musicaLiberaAscolta": "Ακούστε {title}",
   "video.musicaLiberaFonte": "Πηγή",
+  "navbar.download.psd": "Αρχείο Photoshop (.psd)",
+  "navbar.download.psd.desc": "Αρχείο με στρώσεις: κάθε αντικείμενο ανοίγει ως δική του στρώση",
+  "navbar.download.psd.loading": "Προετοιμάζω το αρχείο Photoshop…",
+  "navbar.download.psd.done": "Το αρχείο Photoshop κατέβηκε",
+  "navbar.download.psd.error": "Η εξαγωγή Photoshop απέτυχε — το φύλλο μπορεί να ξεπερνά τα όρια της μορφής",
 };

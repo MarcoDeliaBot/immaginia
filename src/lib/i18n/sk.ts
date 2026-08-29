@@ -2807,4 +2807,9 @@ export const sk: Record<TranslationKey, string> = {
   "video.musicaLiberaErrore": "Hľadanie nefungovalo. Skúste to znova.",
   "video.musicaLiberaAscolta": "Prehrať {title}",
   "video.musicaLiberaFonte": "Zdroj",
+  "navbar.download.psd": "Súbor Photoshopu (.psd)",
+  "navbar.download.psd.desc": "Súbor s vrstvami: každý objekt sa otvorí ako vlastná vrstva",
+  "navbar.download.psd.loading": "Pripravujem súbor Photoshopu…",
+  "navbar.download.psd.done": "Súbor Photoshopu stiahnutý",
+  "navbar.download.psd.error": "Export do Photoshopu zlyhal — list môže prekročiť limity formátu",
 };

@@ -2807,4 +2807,9 @@ export const ga: Record<TranslationKey, string> = {
   "video.musicaLiberaErrore": "Níor oibrigh an cuardach. Bain triail eile as.",
   "video.musicaLiberaAscolta": "Éist le {title}",
   "video.musicaLiberaFonte": "Foinse",
+  "navbar.download.psd": "Comhad Photoshop (.psd)",
+  "navbar.download.psd.desc": "Comhad le huillinneacha: osclóidh gach oibiacht mar uillinn ar leith",
+  "navbar.download.psd.loading": "Ag ullmhú an chomhaid Photoshop…",
+  "navbar.download.psd.done": "Íoslódáladh an comhad Photoshop",
+  "navbar.download.psd.error": "Theip ar easpórtáil Photoshop — féadfaidh an bhileog teorainneacha an fhormáide a shárú",
 };

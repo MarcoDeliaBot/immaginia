@@ -2807,4 +2807,9 @@ export const nl: Record<TranslationKey, string> = {
   "video.musicaLiberaErrore": "De zoekopdracht werkte niet. Probeer het opnieuw.",
   "video.musicaLiberaAscolta": "Beluister {title}",
   "video.musicaLiberaFonte": "Bron",
+  "navbar.download.psd": "Photoshop-bestand (.psd)",
+  "navbar.download.psd.desc": "Bestand met lagen: elk object opent als eigen laag",
+  "navbar.download.psd.loading": "Photoshop-bestand wordt gemaakt…",
+  "navbar.download.psd.done": "Photoshop-bestand gedownload",
+  "navbar.download.psd.error": "Photoshop-export mislukt — het vel overschrijdt misschien de formatgrenzen",
 };

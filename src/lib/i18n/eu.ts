@@ -2807,4 +2807,9 @@ export const eu: Record<TranslationKey, string> = {
   "video.musicaLiberaErrore": "Bilaketak ez du funtzionatu. Saiatu berriro.",
   "video.musicaLiberaAscolta": "Entzun {title}",
   "video.musicaLiberaFonte": "Iturria",
+  "navbar.download.psd": "Photoshop fitxategia (.psd)",
+  "navbar.download.psd.desc": "Geruzadun fitxategia: objektu bakoitza bere geruza gisa irekitzen da",
+  "navbar.download.psd.loading": "Photoshop fitxategia prestatzen…",
+  "navbar.download.psd.done": "Photoshop fitxategia deskargatu da",
+  "navbar.download.psd.error": "Photoshop esportazioak huts egin du — orriak formatuaren mugak gainditu ditzake",
 };

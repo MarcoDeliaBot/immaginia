@@ -2719,4 +2719,9 @@ export const ja: Record<TranslationKey, string> = {
   "video.musicaLiberaErrore": "検索できませんでした。もう一度お試しください。",
   "video.musicaLiberaAscolta": "{title} を再生",
   "video.musicaLiberaFonte": "出典",
+  "navbar.download.psd": "Photoshop ファイル（.psd）",
+  "navbar.download.psd.desc": "レイヤー形式：オブジェクトごとに独立したレイヤーで開きます",
+  "navbar.download.psd.loading": "Photoshop ファイルを作成中…",
+  "navbar.download.psd.done": "Photoshop ファイルをダウンロードしました",
+  "navbar.download.psd.error": "Photoshop への書き出しに失敗しました — シートが形式の上限を超えた可能性があります",
 };

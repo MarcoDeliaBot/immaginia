@@ -2807,4 +2807,9 @@ export const et: Record<TranslationKey, string> = {
   "video.musicaLiberaErrore": "Otsing ei töötanud. Proovi uuesti.",
   "video.musicaLiberaAscolta": "Kuula {title}",
   "video.musicaLiberaFonte": "Allikas",
+  "navbar.download.psd": "Photoshopi fail (.psd)",
+  "navbar.download.psd.desc": "Kihiline fail: iga objekt avaneb oma kihina",
+  "navbar.download.psd.loading": "Valmist Photoshopi faili…",
+  "navbar.download.psd.done": "Photoshopi fail on alla laaditud",
+  "navbar.download.psd.error": "Photoshopi eksport ebaõnnestus — leht võib ületada vormi piirid",
 };

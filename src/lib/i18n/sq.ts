@@ -2804,4 +2804,9 @@ export const sq: Record<TranslationKey, string> = {
   "video.musicaLiberaErrore": "Kërkimi nuk funksionoi. Provo përsëri.",
   "video.musicaLiberaAscolta": "Dëgjo {title}",
   "video.musicaLiberaFonte": "Burimi",
+  "navbar.download.psd": "Skedar Photoshop (.psd)",
+  "navbar.download.psd.desc": "Skedar me shtresa: çdo objekt hapet si shtresë e vetë",
+  "navbar.download.psd.loading": "Përgatit skedarin e Photoshop…",
+  "navbar.download.psd.done": "Skedari i Photoshop u shkarkua",
+  "navbar.download.psd.error": "Eksportimi në Photoshop dështoi — fletushka mund ta kalojë kufirin e formatit",
 };

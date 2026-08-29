@@ -2807,4 +2807,9 @@ export const ca: Record<TranslationKey, string> = {
   "video.musicaLiberaErrore": "La cerca no ha funcionat. Torna-ho a provar.",
   "video.musicaLiberaAscolta": "Escolta {title}",
   "video.musicaLiberaFonte": "Font",
+  "navbar.download.psd": "Fitxer de Photoshop (.psd)",
+  "navbar.download.psd.desc": "Fitxer per capes: cada objecte s'obre com a capa pròpia",
+  "navbar.download.psd.loading": "Preparant el fitxer de Photoshop…",
+  "navbar.download.psd.done": "Fitxer de Photoshop baixat",
+  "navbar.download.psd.error": "L'exportació a Photoshop ha fallat — el full pot superar els límits del format",
 };

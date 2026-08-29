@@ -1515,6 +1515,22 @@ export const Navbar = ({
                 }}
               />
               <MenuRow
+                icon={Layers3}
+                bg="bg-violet-100"
+                fg="text-violet-600"
+                title={t("navbar.download.psd")}
+                description={t("navbar.download.psd.desc")}
+                onClick={() => {
+                  // Voce 240 — come il PowerPoint: il modulo pesante arriva al
+                  // primo clic, e la persona vede che sta lavorando.
+                  const toastId = toast.loading(t("navbar.download.psd.loading"));
+                  editor
+                    ?.savePsd(name)
+                    .then(() => toast.success(t("navbar.download.psd.done"), { id: toastId }))
+                    .catch(() => toast.error(t("navbar.download.psd.error"), { id: toastId }));
+                }}
+              />
+              <MenuRow
                 icon={PenTool}
                 bg="bg-violet-100"
                 fg="text-violet-600"

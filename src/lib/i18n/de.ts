@@ -2807,4 +2807,9 @@ export const de: Record<TranslationKey, string> = {
   "video.musicaLiberaErrore": "Die Suche hat nicht funktioniert. Versuch es erneut.",
   "video.musicaLiberaAscolta": "{title} anhören",
   "video.musicaLiberaFonte": "Quelle",
+  "navbar.download.psd": "Photoshop-Datei (.psd)",
+  "navbar.download.psd.desc": "Datei mit Ebenen: Jedes Objekt öffnet als eigene Ebene",
+  "navbar.download.psd.loading": "Photoshop-Datei wird erstellt…",
+  "navbar.download.psd.done": "Photoshop-Datei geladen",
+  "navbar.download.psd.error": "Photoshop-Export fehlgeschlagen — das Blatt überschreitet vielleicht die Grenzen des Formats",
 };

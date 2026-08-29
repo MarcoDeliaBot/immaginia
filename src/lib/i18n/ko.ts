@@ -2719,4 +2719,9 @@ export const ko: Record<TranslationKey, string> = {
   "video.musicaLiberaErrore": "검색이 작동하지 않았습니다. 다시 시도해 주세요.",
   "video.musicaLiberaAscolta": "{title} 미리 듣기",
   "video.musicaLiberaFonte": "출처",
+  "navbar.download.psd": "포토샵 파일 (.psd)",
+  "navbar.download.psd.desc": "레이어 파일: 각 개체가 자체 레이어로 열립니다",
+  "navbar.download.psd.loading": "포토샵 파일을 만드는 중…",
+  "navbar.download.psd.done": "포토샵 파일이 다운로드되었습니다",
+  "navbar.download.psd.error": "포토샵 내보내기 실패 — 시트가 형식 한도를 초과했을 수 있습니다",
 };

@@ -2807,4 +2807,9 @@ export const da: Record<TranslationKey, string> = {
   "video.musicaLiberaErrore": "Søgningen virkede ikke. Prøv igen.",
   "video.musicaLiberaAscolta": "Lyt til {title}",
   "video.musicaLiberaFonte": "Kilde",
+  "navbar.download.psd": "Photoshop-fil (.psd)",
+  "navbar.download.psd.desc": "Filer med lag: hvert objekt åbnes som sit eget lag",
+  "navbar.download.psd.loading": "Forbereder Photoshop-filen…",
+  "navbar.download.psd.done": "Photoshop-filen er hentet",
+  "navbar.download.psd.error": "Photoshop-eksporten mislykkedes — arket kan overskride formatets grænser",
 };

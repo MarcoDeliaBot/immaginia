@@ -2807,4 +2807,9 @@ export const is: Record<TranslationKey, string> = {
   "video.musicaLiberaErrore": "Leitin tókst ekki. Reyndu aftur.",
   "video.musicaLiberaAscolta": "Hlustaðu á {title}",
   "video.musicaLiberaFonte": "Uppruni",
+  "navbar.download.psd": "Photoshop skrá (.psd)",
+  "navbar.download.psd.desc": "Skrá með lögum: hvort addi opnast sem sitt eigið lag",
+  "navbar.download.psd.loading": "Undirbý Photoshop skrána…",
+  "navbar.download.psd.done": "Photoshop skráin niðurhalað",
+  "navbar.download.psd.error": "Ekki tókst að flytja út í Photoshop — blaðið getur farið yfir mörk sniðsins",
 };

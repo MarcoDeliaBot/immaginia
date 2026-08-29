@@ -2807,4 +2807,9 @@ export const ro: Record<TranslationKey, string> = {
   "video.musicaLiberaErrore": "Căutarea nu a funcționat. Încearcă din nou.",
   "video.musicaLiberaAscolta": "Ascultă {title}",
   "video.musicaLiberaFonte": "Sursă",
+  "navbar.download.psd": "Fișier Photoshop (.psd)",
+  "navbar.download.psd.desc": "Fișier pe straturi: fiecare obiect se deschide ca strat propriu",
+  "navbar.download.psd.loading": "Pregătesc fișierul Photoshop…",
+  "navbar.download.psd.done": "Fișierul Photoshop a fost descărcat",
+  "navbar.download.psd.error": "Exportul către Photoshop a eșuat — foaia poate depăși limitele formatului",
 };

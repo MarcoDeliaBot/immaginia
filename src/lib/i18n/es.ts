@@ -2807,4 +2807,9 @@ export const es: Record<TranslationKey, string> = {
   "video.musicaLiberaErrore": "La búsqueda no funcionó. Inténtalo de nuevo.",
   "video.musicaLiberaAscolta": "Escuchar {title}",
   "video.musicaLiberaFonte": "Fuente",
+  "navbar.download.psd": "Archivo de Photoshop (.psd)",
+  "navbar.download.psd.desc": "Archivo por capas: cada objeto se abre como capa propia",
+  "navbar.download.psd.loading": "Preparando el archivo de Photoshop…",
+  "navbar.download.psd.done": "Archivo de Photoshop descargado",
+  "navbar.download.psd.error": "La exportación a Photoshop falló — la hoja puede superar los límites del formato",
 };

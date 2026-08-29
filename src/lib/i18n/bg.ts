@@ -2807,4 +2807,9 @@ export const bg: Record<TranslationKey, string> = {
   "video.musicaLiberaErrore": "Търсенето не сработи. Опитайте отново.",
   "video.musicaLiberaAscolta": "Слушай {title}",
   "video.musicaLiberaFonte": "Източник",
+  "navbar.download.psd": "Файл за Photoshop (.psd)",
+  "navbar.download.psd.desc": "Файл със слоеве: всеки обект се отваря като отделен слой",
+  "navbar.download.psd.loading": "Подготвям файла за Photoshop…",
+  "navbar.download.psd.done": "Файлът за Photoshop е изтеглен",
+  "navbar.download.psd.error": "Експортът към Photoshop не успя — листът може да надхвърли границите на формата",
 };

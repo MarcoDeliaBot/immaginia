@@ -2807,4 +2807,9 @@ export const lt: Record<TranslationKey, string> = {
   "video.musicaLiberaErrore": "Paieška neveikė. Pabandykite dar kartą.",
   "video.musicaLiberaAscolta": "Klausyti {title}",
   "video.musicaLiberaFonte": "Šaltinis",
+  "navbar.download.psd": "Photoshop failas (.psd)",
+  "navbar.download.psd.desc": "Sluoksniuotas failas: kiekvienas objektas atsiverčia kaip atskiras sluoksnis",
+  "navbar.download.psd.loading": "Ruošiu Photoshop failą…",
+  "navbar.download.psd.done": "Photoshop failas atsisiųstas",
+  "navbar.download.psd.error": "Photoshop eksportas nepavyko — lapas gali viršyti formato ribas",
 };

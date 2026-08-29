@@ -2807,4 +2807,9 @@ export const pl: Record<TranslationKey, string> = {
   "video.musicaLiberaErrore": "Wyszukiwanie nie działało. Spróbuj ponownie.",
   "video.musicaLiberaAscolta": "Posłuchaj {title}",
   "video.musicaLiberaFonte": "Źródło",
+  "navbar.download.psd": "Plik Photoshopa (.psd)",
+  "navbar.download.psd.desc": "Plik z warstwami: każdy obiekt otwiera się jako osobna warstwa",
+  "navbar.download.psd.loading": "Przygotowuję plik Photoshopa…",
+  "navbar.download.psd.done": "Plik Photoshopa pobrany",
+  "navbar.download.psd.error": "Eksport do Photoshopa nie powiódł się — arkusz może przekraczać limity formatu",
 };

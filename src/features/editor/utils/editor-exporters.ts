@@ -30,6 +30,8 @@ export interface Exporters {
   saveWebp: (filename?: string) => boolean;
   savePdf: (filename?: string, variant?: "standard" | "stampa") => Promise<void>;
   savePptx: (filename?: string) => Promise<void>;
+  /** PSD a livelli veri (voce 240): ag-psd caricato solo al primo export. */
+  savePsd: (filename?: string) => Promise<void>;
   /**
    * L'immagine del foglio come `data:` URL, **senza scaricarla** (2/8).
    *
@@ -289,6 +291,27 @@ export const createExporters = (ctx: ExporterCtx): Exporters => {
     trackExport("pptx");
   };
 
+  // PSD a livelli (voce 240): l'altra metà dell'import della 29b. Il modulo
+  // si carica SOLO qui, come jsPDF e pptxgenjs — l'editor non lo paga.
+  // I limiti violati (foglio enorme, troppi livelli) escono come
+  // `PsdExportError`: chi chiama mostra la frase giusta, qui non si mentisce.
+  const savePsd = async (filename?: string) => {
+    const { esportaPsd } = await import("@/features/editor/utils/psd-export");
+    const buffer = await esportaPsd(canvas, getWorkspace() as fabric.Object);
+    const blob = new Blob([buffer as unknown as BlobPart], {
+      type: "image/vnd.adobe.photoshop",
+    });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = `${sanitizeFilename(filename)}.psd`;
+    a.click();
+    URL.revokeObjectURL(url);
+    logClientActivity("export.psd", undefined, `${blob.size} bytes`);
+    trackExport("psd");
+    autoZoom();
+  };
+
   const immagineDataUrl = (
     kind: "png" | "jpg" | "webp" = "png",
     multiplier = 1,
@@ -318,6 +341,7 @@ export const createExporters = (ctx: ExporterCtx): Exporters => {
     saveWebp,
     savePdf,
     savePptx,
+    savePsd,
     immagineDataUrl,
   };
 };

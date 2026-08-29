@@ -2719,4 +2719,9 @@ export const ar: Record<TranslationKey, string> = {
   "video.musicaLiberaErrore": "لم ينجح البحث. حاول مجددًا.",
   "video.musicaLiberaAscolta": "استمع إلى {title}",
   "video.musicaLiberaFonte": "المصدر",
+  "navbar.download.psd": "ملف فوتوشوب (.psd)",
+  "navbar.download.psd.desc": "ملف بطبقات: كل عنصر يُفتح كطبقة مستقلة",
+  "navbar.download.psd.loading": "جارٍ إعداد ملف فوتوشوب…",
+  "navbar.download.psd.done": "تم تنزيل ملف فوتوشوب",
+  "navbar.download.psd.error": "فشل تصدير فوتوشوب — قد تتجاوز الصفحة حدود الصيغة",
 };

@@ -2804,4 +2804,9 @@ export const ru: Record<TranslationKey, string> = {
   "video.musicaLiberaErrore": "Поиск не сработал. Попробуйте ещё раз.",
   "video.musicaLiberaAscolta": "Послушать {title}",
   "video.musicaLiberaFonte": "Источник",
+  "navbar.download.psd": "Файл Photoshop (.psd)",
+  "navbar.download.psd.desc": "Файл со слоями: каждый объект открывается как отдельный слой",
+  "navbar.download.psd.loading": "Готовлю файл Photoshop…",
+  "navbar.download.psd.done": "Файл Photoshop скачан",
+  "navbar.download.psd.error": "Экспорт в Photoshop не удался — лист может превысить границы формата",
 };
