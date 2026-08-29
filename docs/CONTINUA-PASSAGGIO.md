@@ -72,5 +72,4 @@
   (voce 192), griglia layout × coppie × palette; le immagini AI vengono da
   `/genera-immagini`.
 - **4× upscale**: da decidere con Marco (il 2× c'è già).
-- Ramo Neon `collaudi-95-97`: aspetta ancora l'autorizzazione per essere
-  cancellato.
+- Ramo Neon collaudi-95-97: NON compare piu nella console (29/8, dopo il giro con ChatGPT) — restano solo production (Default) e staging. Da chiarire se staging sia il ramo dei collaudi: cliccarlo e leggere lel endpoint prima di toccarlo. Autorizzazione di Marco valeva per il solo collaudi-95-97.
