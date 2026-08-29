@@ -1,12 +1,13 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import {
   ActiveTool,
   Editor,
 } from "@/features/editor/types";
-import { TEXT_PRESETS } from "@/features/editor/utils/text-presets";
-import { FONT_PAIRINGS } from "@/features/editor/utils/font-pairings";
+import { TEXT_PRESETS, type TextPreset } from "@/features/editor/utils/text-presets";
+import { unisciCataloghi } from "@/features/editor/utils/stili-editor";
+import { FONT_PAIRINGS, type FontPairing } from "@/features/editor/utils/font-pairings";
 import { ToolSidebarClose } from "@/features/editor/components/tool-sidebar-close";
 import { ToolSidebarHeader } from "@/features/editor/components/tool-sidebar-header";
 import { BlocksSection } from "@/features/editor/components/blocks-section";
@@ -32,6 +33,43 @@ export const TextSidebar = ({
   // VOCE 244: il catalogo degli stili è a centinaia — ricerca e paginazione
   // sono ciò che lo rende navigabile. Pagina da 24: abbastanza da riempire lo
   // sguardo, abbastanza poco da non affogare la ricerca.
+  // ── VOCE 245: gli stili dell'Admin, dal database ──
+  // Al mount l'editor chiede /api/text-styles: se risponde, le righe del
+  // database SI AGGIUNGONO ai cataloghi statici e, a parita` di id, vincono
+  // (l'Admin ha modificato uno built-in). Se non risponde — rete giu`, 401,
+  // demo — resta tutto come sempre: il ripiego e` qui, non e` un difetto.
+  const [stiliDb, setStiliDb] = useState<{
+    presets: TextPreset[] | null;
+    coppie: FontPairing[] | null;
+  }>({ presets: null, coppie: null });
+  useEffect(() => {
+    let vivo = true;
+    fetch("/api/text-styles")
+      .then((r) => (r.ok ? r.json() : Promise.reject(new Error(String(r.status)))))
+      .then((d: { presets?: unknown; coppie?: unknown }) => {
+        if (!vivo) return;
+        const pulisci = <T extends { id: string }>(lista: unknown): T[] =>
+          Array.isArray(lista) ? (lista.filter((x): x is T => Boolean(x && typeof x === "object" && typeof (x as T).id === "string")) as T[]) : [];
+        setStiliDb({
+          presets: pulisci<TextPreset>(d.presets),
+          coppie: pulisci<FontPairing>(d.coppie),
+        });
+      })
+      .catch(() => {
+        // Silenzio: i cataloghi statici sono la risposta giusta al buio.
+      });
+    return () => {
+      vivo = false;
+    };
+  }, []);
+  const presetFinali = useMemo(
+    () => unisciCataloghi(TEXT_PRESETS, stiliDb.presets),
+    [stiliDb.presets],
+  );
+  const coppieFinali = useMemo(
+    () => unisciCataloghi(FONT_PAIRINGS, stiliDb.coppie),
+    [stiliDb.coppie],
+  );
   const [ricercaCoppie, setRicercaCoppie] = useState("");
   const [coppieVisibili, setCoppieVisibili] = useState(24);
   const [ricercaPreset, setRicercaPreset] = useState("");
@@ -57,14 +95,18 @@ export const TextSidebar = ({
     afterAdd();
   };
   const addPreset = (id: string) => {
-    editor?.addTextPreset(id);
+    editor?.addTextPreset(id, presetFinali.find((p) => p.id === id));
     afterAdd();
   };
   const addPairing = (id: string) => {
-    editor?.addTextPairing(id, {
+    editor?.addTextPairing(
+      id,
+      {
       heading: t("text.heading"),
       body: t("text.body"),
-    });
+      },
+      coppieFinali.find((p) => p.id === id),
+    );
     afterAdd();
   };
 
@@ -151,7 +193,7 @@ export const TextSidebar = ({
             data-testid="font-pairings"
             className="mt-3 grid grid-cols-2 gap-2.5"
           >
-            {FONT_PAIRINGS.filter((pairing) => {
+            {coppieFinali.filter((pairing) => {
               const q = ricercaCoppie.trim().toLowerCase();
               if (!q) return true;
               return (
@@ -201,7 +243,7 @@ export const TextSidebar = ({
                 </span>
               </button>
             ))}
-            {FONT_PAIRINGS.filter((pairing) => {
+            {coppieFinali.filter((pairing) => {
               const q = ricercaCoppie.trim().toLowerCase();
               if (!q) return true;
               return (
@@ -244,7 +286,7 @@ export const TextSidebar = ({
             className="mt-3 h-9 w-full rounded-lg border border-border bg-background px-3 text-min outline-none transition focus:border-primary/50"
           />
           <div className="mt-3 grid grid-cols-2 gap-2.5 pb-3">
-            {TEXT_PRESETS.filter((p) => {
+            {presetFinali.filter((p) => {
               const q = ricercaPreset.trim().toLowerCase();
               if (!q) return true;
               return p.text.toLowerCase().includes(q) || p.id.toLowerCase().includes(q);
@@ -263,7 +305,7 @@ export const TextSidebar = ({
                 </span>
               </button>
             ))}
-            {TEXT_PRESETS.filter((p) => {
+            {presetFinali.filter((p) => {
               const q = ricercaPreset.trim().toLowerCase();
               if (!q) return true;
               return p.text.toLowerCase().includes(q) || p.id.toLowerCase().includes(q);
@@ -274,7 +316,7 @@ export const TextSidebar = ({
                 onClick={() => setPresetVisibili((v) => v + 24)}
                 className="col-span-2 rounded-lg border border-border py-2 text-min font-medium text-foreground transition hover:border-primary/50"
               >
-                Mostra altre ({TEXT_PRESETS.filter((p) => {
+                Mostra altre ({presetFinali.filter((p) => {
                   const q = ricercaPreset.trim().toLowerCase();
                   if (!q) return true;
                   return p.text.toLowerCase().includes(q) || p.id.toLowerCase().includes(q);

@@ -39,6 +39,32 @@
   il semaforo la mette in attesa (e il suo `pkill` si uccide da solo se il
   pattern matcha il wrapper — chiudere il server per PID di ascolto, `ss -tlnp`).
 
+## ONLINE ANCHE (publish86, 29/8 pomeriggio)
+- **FASE 2 — le App**: pulsante in fondo alla rail, pannello con le sei card
+  (Icone, Musica, Video, Upscale, GIF, Analisi). ULTIMA voce della barra: le
+  funzioni nuove del censimento entrano nel pannello, non allungano la rail
+  (il contratto conta 36/35/21/20 e la suite UI della rail vuole 17 voci).
+- **FASE 3 — pipeline dei 20 template COMPLETA MA NON ATTIVA**: la griglia
+  (4 layout × 5 temi, coppia+palette a rotazione) genera i JSON
+  (scripts/griglia-246-genera.mjs → src/features/editor/data/templates/
+  griglia-*.json), le foto AI escono con
+  `HF_TOKEN=… npx tsx scripts/foto-griglia-246.ts` (usa generaConSpace, la
+  strada del prodotto) e il render-verify con miniature vere e` verde 20/20
+  (scripts/renders-griglia-246.mjs). MANCANO SOLO LE 20 FOTO: HF_TOKEN non e`
+  sul box (il Vercel token non puo` leggere i valori decriptati, 403). Quando
+  ci sono: foto → render --rifai → registrazione in builtin-templates.ts
+  (voce per ognuna, id builtin-griglia-*) → POST /api/templates/seed-builtins
+  (chiave di setup o superuser).
+
+## GOTCHAS DI OGGI (aggiunta)
+- **Ogni prova e2e nuova sposta il contatore di docs/STATO.html**: girare
+  `npm run lista` prima di pubblicare (publish82/83 cadute per questo).
+- **Il registro della cortesia** (i18n-registro): il prodotto da del tu —
+  le traduzioni in lv/lt/cs/sk/sl/pt/hr/el/bg/ru/uk/be con «vostra/jūsų»
+  fuori dai blocchi legali falliscono il gate.
+- **Prefisso i18n nuovo = gruppo nuovo** = pagina da dichiarare nella mappa
+  PAGINE di e2e/smoke-i18n-estratti.mjs (successo per elab e apps).
+
 ## RESTA (in ordine)
 - **FASE 2** — pulsante App nella barra: punto d'ingresso unico per le funzioni
   aggiuntive; la barra non si allarga.
@@ -46,5 +72,4 @@
   (voce 192), griglia layout × coppie × palette; le immagini AI vengono da
   `/genera-immagini`.
 - **4× upscale**: da decidere con Marco (il 2× c'è già).
-- Ramo Neon `collaudi-95-97`: aspetta ancora l'autorizzazione per essere
-  cancellato.
+- Ramo Neon collaudi-95-97: NON compare piu nella console (29/8, dopo il giro con ChatGPT) — restano solo production (Default) e staging. Da chiarire se staging sia il ramo dei collaudi: cliccarlo e leggere lel endpoint prima di toccarlo. Autorizzazione di Marco valeva per il solo collaudi-95-97.

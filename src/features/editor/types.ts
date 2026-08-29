@@ -773,12 +773,16 @@ export interface Editor {
   zoomShapeImage: (factor: number) => void;
   endImageShift: () => void;
   // Preset di testo stilizzati (#77)
-  addTextPreset: (presetId: string) => void;
+  addTextPreset: (
+    presetId: string,
+    override?: import("@/features/editor/utils/text-presets").TextPreset,
+  ) => void;
   // Attende le facce esatte della coppia prima di costruire i due Textbox:
   // il chiamante puo' ignorare la promessa, il tipo non deve mentire.
   addTextPairing: (
     pairingId: string,
     copy: { heading: string; body: string },
+    override?: import("@/features/editor/utils/font-pairings").FontPairing,
   ) => Promise<void>;
   // QR con cornice grafica (#78)
   addQrComposition: (opts: {
