@@ -240,6 +240,7 @@ export const PropertiesPanel = ({
     colori: paletteColori,
     nota: paletteNota,
     onPaletteImmagine,
+    salvaNelBrandKit: paletteNelBrandKit,
   } = usePaletteImmagine({
     canvas: editor?.canvas,
     applyDesignPalette: (nuova) => editor?.applyDesignPalette(nuova) ?? 0,
@@ -561,6 +562,7 @@ export const PropertiesPanel = ({
             paletteColori={paletteColori}
             paletteNota={paletteNota}
             onPaletteImmagine={onPaletteImmagine}
+            paletteNelBrandKit={paletteNelBrandKit}
             ocrBusy={ocrBusy}
             ocrMsg={ocrMsg}
             onOcr={onOcr}

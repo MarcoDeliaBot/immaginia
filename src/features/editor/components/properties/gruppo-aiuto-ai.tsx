@@ -47,6 +47,7 @@ export const GruppoAiutoAi = ({
   paletteColori,
   paletteNota,
   onPaletteImmagine,
+  paletteNelBrandKit,
   ocrBusy,
   ocrMsg,
   onOcr,
@@ -75,6 +76,7 @@ export const GruppoAiutoAi = ({
   paletteColori: string[];
   paletteNota: string | null;
   onPaletteImmagine: () => void;
+  paletteNelBrandKit: () => void;
   ocrBusy: boolean;
   ocrMsg: string;
   onOcr: () => void;
@@ -234,6 +236,16 @@ export const GruppoAiutoAi = ({
             <p className="text-[13px] text-muted-foreground leading-snug" data-testid="palette-immagine-nota">
               {paletteNota}
             </p>
+          )}
+          {paletteColori.length > 0 && (
+            <button
+              type="button"
+              onClick={paletteNelBrandKit}
+              data-testid="palette-brand-kit"
+              className="text-[12px] underline text-muted-foreground hover:text-foreground"
+            >
+              Salva nel Brand Kit
+            </button>
           )}
           <Button
             variant="outline"
