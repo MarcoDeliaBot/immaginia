@@ -27,7 +27,7 @@
 
 | Totale attivo | Non iniziate | Parziali | In lavorazione | Bloccate | Posso farle io | Condivise/esterne |
 |---:|---:|---:|---:|---:|---:|---:|
-| **125** | **32** | **72** | **2** | **19** | **84** | **41** |
+| **126** | **33** | **72** | **2** | **19** | **85** | **41** |
 
 ## Lista operativa completa, in ordine di priorità
 
@@ -158,9 +158,10 @@
 | **123** | 🔴 **NON INIZIATA** | 🤖 Io | **257** | **Voce narrante italiana (TTS) a crediti — *dalla ricerca repo di Marco il 29/8*** | Fuori confine: la clonazione di voce (consenso, anti-impersonazione) è una voce a parte e va da Marco. |
 | **124** | 🔵 **IN LAVORAZIONE** | 🤖 Io | **250** | **Livelli Magici V2 — *voce di Marco; pipeline decisa il 29/8*** | Stato: 🔵 IN LAVORAZIONE (gemella, worktree locale — presa da spingere, Regola 23). Tipi: ✨ nuova implementazione · 🤖 AI. Pipeline decisa da Marco: Grounded SAM 2 → Qwen-Image-Layered → Qwen-Image-Edit, con il controllo… |
 | **125** | 🔴 **NON INIZIATA** | 🤖 Io | **258** | **Le foto dei template col nostro generatore — *autorizzazione di Marco il 29/8*** | Stato: 🔴 NON INIZIATA. Tipi: ✨ nuova implementazione · 🖼️ contenuti. ~20 foto generate col nostro generatore (Fotografia, proporzioni dello slot, niente testo/volti/loghi) per i template piatti della voce 233,… |
+| **126** | 🔴 **NON INIZIATA** | 🤖 Io | **261** | **Il catalogo template si espande a categorie di mercato, generato a griglia — *da Marco il 29/8*** | Stato: 🔴 NON INIZIATA. Tipi: ✨ nuova implementazione · 🎨 miglioramento grafico/UX. Generatore a griglia puro (categoria × layout × coppie × palette × archetipo × slot foto), ~60 template nuovi in ~12 categorie di… |
 
 <details>
-<summary><strong>Apri i dettagli completi delle 125 attività</strong></summary>
+<summary><strong>Apri i dettagli completi delle 126 attività</strong></summary>
 
 ### 1 · 132 · Modalità giorno/notte unica in tutto il sito — *chiesta da Marco il 13/8 dopo il collaudo di /roadmap*
 
@@ -1439,6 +1440,16 @@
 **Prossimo passo:** Stato: 🔴 NON INIZIATA. Tipi: ✨ nuova implementazione · 🖼️ contenuti. ~20 foto generate col nostro generatore (Fotografia, proporzioni dello slot, niente testo/volti/loghi) per i template piatti della voce 233,…
 
 **Confine completo:** Stato: 🔴 NON INIZIATA. Tipi: ✨ nuova implementazione · 🖼️ contenuti. ~20 foto generate col nostro generatore (Fotografia, proporzioni dello slot, niente testo/volti/loghi) per i template piatti della voce 233, miniature rigenerate (riparaMiniatureSeed). Tetto autorizzato: 50 generazioni — al limite ci si ferma e si riporta. Criteri: miniature vere, foto nei template, peso editor invariato. Prove: e2e catalogo + apertura template.
+
+---
+
+### 126 · 261 · Il catalogo template si espande a categorie di mercato, generato a griglia — *da Marco il 29/8*
+
+**🔴 NON INIZIATA** · **🤖 Io**
+
+**Prossimo passo:** Stato: 🔴 NON INIZIATA. Tipi: ✨ nuova implementazione · 🎨 miglioramento grafico/UX. Generatore a griglia puro (categoria × layout × coppie × palette × archetipo × slot foto), ~60 template nuovi in ~12 categorie di…
+
+**Confine completo:** Stato: 🔴 NON INIZIATA. Tipi: ✨ nuova implementazione · 🎨 miglioramento grafico/UX. Generatore a griglia puro (categoria × layout × coppie × palette × archetipo × slot foto), ~60 template nuovi in ~12 categorie di mercato, combinazioni fisse curate; foto vere dalla voce 258; semina idempotente come la 233; miniature rese nell'editor. Criteri: ≥4 template per categoria, anteprime vere, nessuna miniatura rotta, peso invariato. Prove: griglia pura provata, catalogo e apertura verificati, banco miniature.
 
 ---
 
