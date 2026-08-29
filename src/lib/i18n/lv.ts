@@ -2824,5 +2824,5 @@ export const lv: Record<TranslationKey, string> = {
   "apps.gif.t": "GIF eksports",
   "apps.gif.d": "Pārvēršiet animāciju cilpveida GIF formātā.",
   "apps.analisi.t": "Kopīgošanas analītika",
-  "apps.analisi.d": "Kas apmeklē un dalās ar jūsu publicētajiem projektiem.",
+  "apps.analisi.d": "Kas apmeklē un dalās ar taviem publicētajiem projektiem.",
 };

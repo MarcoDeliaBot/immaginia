@@ -2824,5 +2824,5 @@ export const be: Record<TranslationKey, string> = {
   "apps.gif.t": "Экспарт GIF",
   "apps.gif.d": "Пераўтварыце анімацыю ў зациклены GIF.",
   "apps.analisi.t": "Аналітыка абмену",
-  "apps.analisi.d": "Хто наведвае і дзеліцца вашымі апублікаванымі праектамі.",
+  "apps.analisi.d": "Хто наведвае і дзеліцца тваімі апублікаванымі праектамі.",
 };

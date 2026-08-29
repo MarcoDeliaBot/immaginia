@@ -2824,5 +2824,5 @@ export const uk: Record<TranslationKey, string> = {
   "apps.gif.t": "Експорт GIF",
   "apps.gif.d": "Перетворіть анімацію на зациклений GIF.",
   "apps.analisi.t": "Аналітика поширення",
-  "apps.analisi.d": "Хто відвідує та поширює ваші опубліковані проєкти.",
+  "apps.analisi.d": "Хто відвідує та поширює твої опубліковані проєкти.",
 };

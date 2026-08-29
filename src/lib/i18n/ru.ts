@@ -2821,5 +2821,5 @@ export const ru: Record<TranslationKey, string> = {
   "apps.gif.t": "Экспорт GIF",
   "apps.gif.d": "Превратите анимацию в зацикленный GIF.",
   "apps.analisi.t": "Аналитика публикаций",
-  "apps.analisi.d": "Кто посещает и делится вашими опубликованными проектами.",
+  "apps.analisi.d": "Кто посещает и делится твоими опубликованными проектами.",
 };

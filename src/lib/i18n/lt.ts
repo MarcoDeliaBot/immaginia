@@ -2824,5 +2824,5 @@ export const lt: Record<TranslationKey, string> = {
   "apps.gif.t": "GIF eksportas",
   "apps.gif.d": "Paverskite animaciją besikartojančiu GIF.",
   "apps.analisi.t": "Bendrinimo analitika",
-  "apps.analisi.d": "Kas lanko ir dalijasi jūsų paskelbtais projektais.",
+  "apps.analisi.d": "Kas lanko ir dalijasi tavo paskelbtais projektais.",
 };
