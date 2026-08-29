@@ -75,7 +75,7 @@ const en: ContenutiRoadmap = {
   badgeAnteprima: "Local preview",
   badgeRoadmap: "Roadmap",
   badgeAggiornata: "Updated",
-  dataAggiornamento: "28 August 2026",
+  dataAggiornamento: "29 August 2026",
   titolo: "A creative product that is richer, simpler and more reliable.",
   sottotitolo:
     "This page shows results, priorities and product direction. It does not publish people, internal financial data, credentials, operational incidents or confidential infrastructure details.",
@@ -136,10 +136,6 @@ const en: ContenutiRoadmap = {
   prossimi: [
     // ⛔ GENERATO da ROADMAP.md — npm run lavori:pubblici (non scrivere a mano)
     {
-      title: "undefined",
-      text: "undefined",
-    },
-    {
       title: "Sharper upscaling and AI vectors",
       text: "Upscaling that reconstructs detail instead of stretching pixels, and a path from image to editable vector graphics.",
     },
@@ -197,7 +193,7 @@ const it: ContenutiRoadmap = {
   badgeAnteprima: "Anteprima locale",
   badgeRoadmap: "Roadmap",
   badgeAggiornata: "Aggiornata",
-  dataAggiornamento: "28 agosto 2026",
+  dataAggiornamento: "29 agosto 2026",
   titolo: "Un prodotto creativo più ricco, semplice e affidabile.",
   sottotitolo:
     "Questa pagina mostra risultati, priorità e direzione del prodotto. Non pubblica persone, dati economici interni, credenziali, incidenti operativi o dettagli riservati dell’infrastruttura.",
@@ -257,10 +253,6 @@ const it: ContenutiRoadmap = {
   ],
   prossimi: [
     // ⛔ GENERATO da ROADMAP.md — npm run lavori:pubblici (non scrivere a mano)
-    {
-      title: "undefined",
-      text: "undefined",
-    },
     {
       title: "Ingrandimento più nitido e vettoriale AI",
       text: "Un ingrandimento che ricostruisce il dettaglio invece di stirare i pixel, e la strada dall'immagine alla grafica vettoriale modificabile.",
