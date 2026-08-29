@@ -63,6 +63,18 @@ export const CHIAVE_TEMA = "immaginia.tema";
 /** La domanda che si fa al sistema operativo. */
 export const QUERY_SCURO = "(prefers-color-scheme: dark)";
 
+/**
+ * La scelta che viene dopo, nell'ordine in cui le mostra l'interruttore
+ * della console: un solo pulsante che cicla chiaro → scuro → automatico →
+ * chiaro (Marco, 29/8: «il pulsante è solo uno, non tre pulsanti»).
+ * Pura e qui nel nucleo perché il giro è una regola del tema, non un dettaglio
+ * del foglio di stile — e si prova senza browser.
+ */
+export const sceltaSuccessiva = (scelta: SceltaTema): SceltaTema => {
+  const indice = SCELTE_TEMA.indexOf(scelta);
+  return SCELTE_TEMA[(indice + 1) % SCELTE_TEMA.length];
+};
+
 export const eScelta = (valore: unknown): valore is SceltaTema =>
   typeof valore === "string" && (SCELTE_TEMA as readonly string[]).includes(valore);
 

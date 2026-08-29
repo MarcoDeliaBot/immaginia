@@ -1,7 +1,7 @@
 "use client";
 
 import { useTema } from "@/components/tema/fornitore-tema";
-import { SelettoreTema, type EtichetteTema } from "@/components/tema/selettore-tema";
+import { sceltaSuccessiva } from "@/lib/tema/nucleo";
 
 // ─────────────────────────────────────────────────────────────────────────────
 // L'INTERRUTTORE DEL TEMA DELLA CONSOLE (fase 1, 8/8 — riportato sul tema
@@ -58,37 +58,56 @@ import { SelettoreTema, type EtichetteTema } from "@/components/tema/selettore-t
 // tutta in italiano, per una persona sola. Aggiungere quattro chiavi a 32
 // dizionari per una superficie che non le legge sarebbe debito, non i18n.
 //
-// ── IL 29/8 LE PAROLE ESCONO DALLA VISTA, NON DALLA PAGINA ──
-// Marco ha chiesto di togliere le scritte e mettere le icone — e, visto il
-// primo tentativo con icone a tratto («icone pessime»), di fare scene
-// disegnate come i comandi giorno/notte animati che circolano in giro: sole
-// con nuvole, luna con crateri e stelle, «A» per automatico. La variante
-// `variante="scena"` del selettore fa proprio questo, e le parole restano
-// nell'`aria-label` e nel `title`: a chi ascolta e a chi passa col mouse
-// arriva sempre «Chiaro / Scuro / Automatico». I disegni vivono in
-// `admin-tema.css` — che è già il pittore dello stato scelto — e sono CSS
-// nostro, scritto da zero: i riferimenti guardati per il gusto non dichiarano
-// licenza, quindi da quelli prendiamo l'idea e non il codice.
+// ── IL 29/8 LE PAROLE ESCONO DALLA VISTA: RESTA UN SOLO INTERRUTTORE ──
+// Marco ha chiesto di togliere le scritte e ha indicato il modello: un
+// interruttore giorno/notte ANIMATO, uno solo («il pulsante è solo uno, non
+// tre pulsanti») — la pillola-cielo con il sole che scivola fino a destra
+// diventando luna, le nuvole che scivolano via, le stelle che accendono.
+// La prima versione (tre sezioni affiancate) era una lettura sbagliata del
+// riferimento ed è stata tolta.
+//
+// Le vie restano TRE: al clic l'interruttore passa alla scelta successiva —
+// chiaro → scuro → automatico → chiaro — e la manopola racconta dov'è: sole
+// a sinistra (chiaro), luna a destra (scuro), al centro metà e metà con la
+// «A» (automatico). Il giro sta in `sceltaSuccessiva` (`lib/tema/nucleo.ts`),
+// pura e provata. I disegni vivono in `admin-tema.css` e sono CSS nostro:
+// il riferimento guardato per il gusto non dichiara licenza, quindi da quelli
+// prendiamo l'idea e non il codice.
 // ─────────────────────────────────────────────────────────────────────────────
 
-/** Le tre parole della console. Vedi sopra: qui e non nei dizionari. */
-const ETICHETTE: EtichetteTema = {
-  gruppo: "Aspetto",
-  giorno: "Chiaro",
-  notte: "Scuro",
-  sistema: "Automatico",
-};
+/** Che cosa dice il comando a chi ascolta. Fissa, per la stessa ragione (3)
+ *  di sopra: dipendere dallo stato riporterebbe il lampo dell'idratazione.
+ *  Lo stato CORRENTE lo annuncia il testo descritto da `aria-describedby`,
+ *  che il CSS scrive leggendo `:root[data-scelta-tema]` — sempre vero, dal
+ *  primo fotogramma, senza toccare React. */
+const NOME_COMANDO = "Cambia aspetto: chiaro, scuro o automatico";
 
 export const InterruttoreTema = () => {
   const { scelta, imposta } = useTema();
   return (
-    <SelettoreTema
-      valore={scelta}
-      onCambia={imposta}
-      etichette={ETICHETTE}
-      pittura="css"
-      variante="scena"
-      className="adm-tema-gruppo"
-    />
+    <button
+      type="button"
+      className="adm-interruttore"
+      onClick={() => imposta(sceltaSuccessiva(scelta))}
+      aria-label={NOME_COMANDO}
+      title={NOME_COMANDO}
+      aria-describedby="adm-interruttore-stato"
+      data-testid="adm-interruttore"
+    >
+      {/* Solo disegno: le classi sono ganci per il foglio, la scena è
+          decorazione e il suo stato lo dipinge il CSS (vedi sopra). La
+          «A» dell'automatico NON è nel DOM: la scrive il foglio come
+          contenuto del ::before della manopola — è puro disegno, e un
+          testo invisibile nel DOM sarebbe un punto cieco per le sonde di
+          contrasto. */}
+      <span className="adm-interruttore-cielo adm-interruttore-cielo-giorno" aria-hidden="true" />
+      <span className="adm-interruttore-cielo adm-interruttore-cielo-notte" aria-hidden="true" />
+      <span className="adm-interruttore-stelle" aria-hidden="true" />
+      <span className="adm-interruttore-nuvole" aria-hidden="true" />
+      <span className="adm-interruttore-manopola" aria-hidden="true" />
+      {/* Il testo lo scrive il CSS con `content`, per stato: vedi
+          `.adm-interruttore-stato` in admin-tema.css. */}
+      <span id="adm-interruttore-stato" className="adm-interruttore-stato" />
+    </button>
   );
 };

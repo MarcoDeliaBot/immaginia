@@ -29,6 +29,7 @@ import { notFound } from "next/navigation";
 
 import { SelettoreTema, type EtichetteTema } from "@/components/tema/selettore-tema";
 import { useTema } from "@/components/tema/fornitore-tema";
+import { InterruttoreTema } from "@/app/admin/admin-tema";
 
 import "@/app/admin/admin-tema.css";
 
@@ -71,22 +72,12 @@ const ComandoCollegato = () => {
   );
 };
 
-const ComandoConsole = () => {
-  const { scelta, imposta } = useTema();
-  return (
-    <SelettoreTema
-      valore={scelta}
-      onCambia={imposta}
-      etichette={ETICHETTE}
-      pittura="css"
-      // Dal 29/8 la console mostra le scene (sole/nuvole, luna/stelle, «A»):
-      // qui sotto si vede la stessa cosa che monta /admin, così il comando
-      // si guarda e si misura senza passare dalla console.
-      variante="scena"
-      className="adm-tema-gruppo"
-    />
-  );
-};
+const ComandoConsole = () => (
+  // Il comando VERO della console, dal 29/8: un solo interruttore animato
+  // (sole → luna → «A» al centro) che al clic passa alla scelta successiva.
+  // Qui si vede e si misura senza passare dalla console.
+  <InterruttoreTema />
+);
 
 export default function AnteprimaTema() {
   if (

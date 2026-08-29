@@ -310,26 +310,28 @@ try {
   );
   await pg.emulateMedia({ colorScheme: "light" });
 
-  // ── 13) il comando nella veste della console si accende via CSS ──
-  // E' la variante `pittura="css"`, e dal 29/8 è anche `variante="scena"`:
-  // niente più testo, tre cieli in miniatura (sole/nuvole, luna/stelle, «A»).
-  // Lo stato «scelto» lo dipinge SEMPRE il foglio leggendo
-  // `:root[data-scelta-tema]`, cosi' la barra non lampeggia in idratazione.
-  // Qui si verifica che quella pittura ARRIVI davvero: la voce scelta è a
-  // piena luce, le altre sono attenuate, e ogni cielo ha il suo colore.
+  // ── 13) il comando della console è UN interruttore, e si accende via CSS ──
+  // Marco, 29/8: «il pulsante è solo uno, non tre pulsanti» — la pillola-cielo
+  // che al clic passa alla scelta successiva. Quale scena mostrare (sole/luna/A)
+  // la dipinge SEMPRE il foglio leggendo `:root[data-scelta-tema]`, cosi' la
+  // pillola non lampeggia in idratazione. Qui si verifica che quella pittura
+  // ARRIVI davvero: a questo punto della prova la scelta è «giorno» (sez. 12).
   const console_ = await pg.evaluate(`(() => {
     ${SONDA}
     const zona = document.querySelector('[data-testid="zona-console"]');
-    const scelta = zona.querySelector('[data-scelta="giorno"]');
-    const altra = zona.querySelector('[data-scelta="notte"]');
-    const cieloDi = (e) => {
-      const scena = e.querySelector('.sel-tema-scena');
-      return scena ? getComputedStyle(scena).backgroundImage : 'manca';
-    };
+    const bottoni = zona.querySelectorAll('button.adm-interruttore');
+    const radio = zona.querySelectorAll('[role="radio"]');
+    const giorno = zona.querySelector('.adm-interruttore-cielo-giorno');
+    const notte = zona.querySelector('.adm-interruttore-cielo-notte');
+    const manopola = zona.querySelector('.adm-interruttore-manopola');
     return {
       controllo,
-      scelta: { opacita: getComputedStyle(scelta).opacity, cielo: cieloDi(scelta) },
-      altra: { opacita: getComputedStyle(altra).opacity, cielo: cieloDi(altra) },
+      bottoni: bottoni.length,
+      radio: radio.length,
+      giorno: giorno ? getComputedStyle(giorno).opacity : 'manca',
+      notte: notte ? getComputedStyle(notte).opacity : 'manca',
+      manopola: manopola ? getComputedStyle(manopola).left : 'manca',
+      scelta: document.documentElement.dataset.sceltaTema,
     };
   })()`);
   check(
@@ -337,25 +339,33 @@ try {
     "la sonda e' tarata sulla veste console",
   );
   check(
-    console_.scelta.opacita === "1" && Number(console_.altra.opacita) < 1,
-    `la voce scelta e' a piena luce e l'altra e' attenuata (${console_.scelta.opacita} contro ${console_.altra.opacita})`,
+    console_.bottoni === 1,
+    `un solo pulsante, non tre (${console_.bottoni}) — come chiesto da Marco`,
   );
   check(
-    console_.scelta.cielo !== "manca" && console_.scelta.cielo !== console_.altra.cielo,
-    `ogni voce dipinge il suo cielo, e sono cieli diversi (${console_.scelta.cielo.slice(0, 40)}… contro ${console_.altra.cielo.slice(0, 40)}…)`,
+    console_.radio === 0,
+    "il gruppo di radio della console e' andato: al suo posto c'e' l'interruttore",
+  );
+  check(
+    console_.scelta === "giorno" && console_.giorno === "1" && Number(console_.notte) === 0,
+    `a «giorno» il cielo giorno e' acceso e quello notte spento, dipinti dal CSS (${console_.giorno}/${console_.notte})`,
+  );
+  check(
+    console_.manopola !== "manca" && parseFloat(console_.manopola) < 20,
+    `a «giorno» la manopola-sole sta a sinistra (${console_.manopola})`,
   );
 
   // ── 14) il bersaglio di tocco su telefono ──
   await pg.setViewportSize({ width: 375, height: 812 });
   await pg.waitForTimeout(200);
   const bersagli = await pg.evaluate(() =>
-    [...document.querySelectorAll('[data-testid="zona-console"] [role="radio"]')].map(
+    [...document.querySelectorAll('[data-testid="zona-console"] .adm-interruttore')].map(
       (v) => Math.round(v.getBoundingClientRect().height),
     ),
   );
   check(
     bersagli.every((h) => h >= 44),
-    `su telefono ogni voce e' alta almeno 44px (${bersagli.join(", ")})`,
+    `su telefono l'interruttore e' alto almeno 44px (${bersagli.join(", ")})`,
   );
 
   check(errori.length === 0, `nessun errore in pagina${errori.length ? ": " + errori.join(" | ") : ""}`);

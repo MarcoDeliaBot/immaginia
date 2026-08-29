@@ -10,6 +10,7 @@ import {
   attributiPerIlServer,
   eScelta,
   risolviTema,
+  sceltaSuccessiva,
   sceltaSicura,
 } from "@/lib/tema/nucleo";
 
@@ -172,5 +173,29 @@ describe("la chiave di memoria è UNA SOLA", () => {
     // ogni persona che aveva già scelto un tema se lo vede dimenticato: questa
     // riga costringe a decidere che è quello che si vuole.
     assert.equal(CHIAVE_TEMA, "immaginia.tema");
+  });
+});
+
+describe("il giro dell'interruttore (sceltaSuccessiva, 29/8)", () => {
+  // Nella console il comando è UN solo interruttore che al clic passa alla
+  // scelta successiva: chiaro → scuro → automatico → chiaro. Il giro è una
+  // regola del tema, quindi sta nel nucleo e si prova qui, senza browser.
+
+  it("percorre le tre scelte nell'ordine in cui si mostrano", () => {
+    assert.equal(sceltaSuccessiva("giorno"), "notte");
+    assert.equal(sceltaSuccessiva("notte"), "sistema");
+    assert.equal(sceltaSuccessiva("sistema"), "giorno");
+  });
+
+  it("il giro si chiude: mai una scelta che non esiste", () => {
+    // Due giri completi tornano al punto di partenza, qualunque esso sia.
+    for (const partenza of SCELTE_TEMA) {
+      let scelta = partenza;
+      for (let passo = 0; passo < SCELTE_TEMA.length; passo += 1) {
+        scelta = sceltaSuccessiva(scelta);
+        assert.ok(eScelta(scelta), `passo fuori dal giro da ${partenza}: ${scelta}`);
+      }
+      assert.equal(scelta, partenza, `da ${partenza} il giro non torna al via`);
+    }
   });
 });
