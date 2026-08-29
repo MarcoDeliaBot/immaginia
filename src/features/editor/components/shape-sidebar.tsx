@@ -127,16 +127,7 @@ import { STICKERS } from "@/features/editor/data/stickers";
 import {
   ELENCO_LICENZE_ICONE,
   TOTALE_ICONE,
-} from "@/features/editor/utils/icone-licenze";import {
-  LICENZE_DISTINTE_ICONIFY,
-  TOTALE_ICONE_ICONIFY,
-  coloreAnteprimaIconify,
-  descrizioneIconify,
-  filtraRisultatoIconify,
-  nomeIconaIconify,
-  urlRicercaIconify,
-  urlSvgIconify,
-} from "@/features/editor/utils/icone-iconify";
+} from "@/features/editor/utils/icone-licenze";type ModuloIconify = typeof import("@/features/editor/utils/icone-iconify");
 
 import {
   FRAME_CATALOG,
@@ -608,14 +599,15 @@ export const ShapeSidebar = ({
   // inserisce perche' la rete e' caduta resta un click senza effetto, non un
   // alert — la stessa scelta di `addSticker`.
   const addIconaIconify = async (id: string) => {
-    const url = urlSvgIconify(id);
+    if (!modIconify) return;
+    const url = modIconify.urlSvgIconify(id);
     if (!url) return;
     try {
       const res = await fetch(url);
       if (!res.ok) return;
       const svg = await res.text();
       editor?.addSvg(svg, {
-        label: nomeIconaIconify(id),
+        label: modIconify.nomeIconaIconify(id),
         meta: { name: iconMotion === "nessuno" ? "icon" : "animated-icon" },
         animation:
           iconMotion === "nessuno"
@@ -789,19 +781,36 @@ export const ShapeSidebar = ({
   // UI NON distingue (query corta, zero risultati, rete assente): per un
   // arricchimento opzionale un messaggio d'errore e` rumore, non onesta`.
   const [iconifyId, setIconifyId] = useState<string[] | null>(null);
+  // ⚠️ IL CATALOGO LUNGO ENTRA ALLA PRIMA RICERCA, NON ALL'APERTURA (regola
+  // 18): l'elenco delle 87 collezioni e i costruttori d'URL sono ~2 kB gzip
+  // che servono solo a chi cerca. Stessa strada della libreria locale qui
+  // sopra: import() differito, un modulo per tutta la vita del pannello.
+  const serveIconify = qq.length >= 2;
+  const [modIconify, setModIconify] = useState<ModuloIconify | null>(null);
   useEffect(() => {
-    if (qq.length < 2) {
+    if (!serveIconify || modIconify) return;
+    let alive = true;
+    import("@/features/editor/utils/icone-iconify").then((m) => {
+      if (alive) setModIconify(m);
+    });
+    return () => {
+      alive = false;
+    };
+  }, [serveIconify, modIconify]);
+  useEffect(() => {
+    if (!serveIconify) {
       setIconifyId(null);
       return;
     }
+    if (!modIconify) return;
     const governo = new AbortController();
     const attesa = setTimeout(() => {
-      fetch(urlRicercaIconify(qLib), { signal: governo.signal })
+      fetch(modIconify.urlRicercaIconify(qLib), { signal: governo.signal })
         .then((res) => (res.ok ? res.json() : Promise.reject(new Error("rete"))))
         .then((dati: { icons?: unknown }) => {
           const ids = Array.isArray(dati?.icons) ? dati.icons : [];
           setIconifyId(
-            filtraRisultatoIconify(
+            modIconify.filtraRisultatoIconify(
               ids.filter((i): i is string => typeof i === "string"),
             ),
           );
@@ -816,9 +825,7 @@ export const ShapeSidebar = ({
       clearTimeout(attesa);
       governo.abort();
     };
-    // `qq` copre anche `qq.length`: il guard corto usa la lunghezza, la
-    // ricerca la parola — due letture della stessa stringa, un solo moto.
-  }, [qLib, qq]);
+  }, [qLib, serveIconify, modIconify]);
 
   const shapeMatches = SHAPE_CATALOG.filter(
     (s) =>
@@ -1372,7 +1379,7 @@ export const ShapeSidebar = ({
             Quella locale non ha mai bisogno di rete; da qui ogni icona dice
             nel titolo da dove viene (`prefisso · Nome · SPDX`). Se la sezione
             non compare, la rete non c'era: degrado previsto, non difetto. */}
-        {qq.length >= 2 && iconifyId !== null && iconifyId.length > 0 && (
+        {serveIconify && modIconify !== null && iconifyId !== null && iconifyId.length > 0 && (
           <div data-testid="iconify-section">
             <div className="px-4 pt-2 pb-1">
               <SectionTitle>{t("shapes.iconify")}</SectionTitle>
@@ -1382,7 +1389,7 @@ export const ShapeSidebar = ({
               <p className="text-min text-muted-foreground">
                 {t(
                   "shapes.iconify.desc",
-                  { tot: TOTALE_ICONE_ICONIFY.toLocaleString(lang) },
+                  { tot: modIconify!.TOTALE_ICONE_ICONIFY.toLocaleString(lang) },
                 )}
               </p>
               <p
@@ -1391,14 +1398,17 @@ export const ShapeSidebar = ({
                 aria-label={t("shapes.iconify.licenses.aria")}
                 className="mt-1 text-[11px] leading-4 text-muted-foreground"
               >
-                {t("shapes.iconify.licenses", { licenze: LICENZE_DISTINTE_ICONIFY })}
+                {t(
+                  "shapes.iconify.licenses",
+                  { licenze: modIconify!.LICENZE_DISTINTE_ICONIFY },
+                )}
               </p>
             </div>
             <div className="grid grid-cols-6 gap-2 p-4 pt-2">
               {iconifyId.map((id) => (
                 <button
                   key={id}
-                  title={descrizioneIconify(id)}
+                  title={modIconify!.descrizioneIconify(id)}
                   data-testid="iconify-icon"
                   data-motion={iconMotion}
                   onClick={() => addIconaIconify(id)}
@@ -1409,7 +1419,10 @@ export const ShapeSidebar = ({
                       la stessa resa immediata delle tile vicine. */}
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img
-                    src={urlSvgIconify(id, coloreAnteprimaIconify) ?? undefined}
+                    src={
+                      modIconify!.urlSvgIconify(id, modIconify.coloreAnteprimaIconify) ??
+                      undefined
+                    }
                     alt=""
                     loading="lazy"
                     className="h-full w-full"

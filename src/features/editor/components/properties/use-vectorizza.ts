@@ -4,10 +4,7 @@ import { fabric } from "fabric";
 import { useCallback, useState } from "react";
 
 import { aiErrorDetail } from "@/lib/transformers-runtime";
-import {
-  traccia,
-  type PresetVectorizza,
-} from "@/lib/vectorizza";
+import type { PresetVectorizza } from "@/lib/vectorizza";
 import type { TranslationKey } from "@/lib/i18n";
 
 // ─────────────────────────────────────────────────────────────────────────────
@@ -88,6 +85,10 @@ export const useVectorizza = ({ canvas, commit, t }: Opzioni) => {
       contesto.drawImage(el, 0, 0, tela.width, tela.height);
       const dati = contesto.getImageData(0, 0, tela.width, tela.height);
 
+      // ⚠️ IL MOTORE ENTRA AL CLICK, NON ALL'APERTURA (regola 18): il
+      // budget gzip dell'editor non paga imagetracerjs per chi vectorizza
+      // mai — si carica alla prima pressione del pulsante, e solo lì.
+      const { traccia } = await import("@/lib/vectorizza");
       const svg = traccia(dati, preset);
 
       const nuovo = await new Promise<fabric.Object>((resolve, reject) => {

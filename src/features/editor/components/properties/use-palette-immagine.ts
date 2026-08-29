@@ -3,10 +3,6 @@
 import { fabric } from "fabric";
 import { useCallback, useState } from "react";
 
-import {
-  estraiColoriDominanti,
-  PALETTE_QUANTE,
-} from "@/lib/palette-immagine";
 import type { TranslationKey } from "@/lib/i18n";
 
 // ─────────────────────────────────────────────────────────────────────────────
@@ -28,7 +24,7 @@ export const usePaletteImmagine = ({ canvas, applyDesignPalette, t }: Opzioni) =
   const [colori, setColori] = useState<string[]>([]);
   const [nota, setNota] = useState<string | null>(null);
 
-  const onPaletteImmagine = useCallback(() => {
+  const onPaletteImmagine = useCallback(async () => {
     const obj = canvas?.getActiveObject();
     if (!obj || obj.type !== "image") return;
     const img = obj as unknown as {
@@ -47,6 +43,10 @@ export const usePaletteImmagine = ({ canvas, applyDesignPalette, t }: Opzioni) =
     contesto.drawImage(el, 0, 0, tela.width, tela.height);
     const dati = contesto.getImageData(0, 0, tela.width, tela.height);
 
+    // Come vectorizza: il quantizzatore entra al click, non nell'apertura.
+    const { estraiColoriDominanti, PALETTE_QUANTE } = await import(
+      "@/lib/palette-immagine"
+    );
     const estratti = estraiColoriDominanti(dati, PALETTE_QUANTE);
     setColori(estratti);
     if (!estratti.length) {
