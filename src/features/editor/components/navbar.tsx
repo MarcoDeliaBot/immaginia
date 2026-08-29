@@ -56,6 +56,12 @@ import { PresenterMode } from "@/features/editor/components/presenter-mode";
 import { cn } from "@/lib/utils";
 import { useI18n } from "@/lib/i18n";
 import { Hint } from "@/components/hint";
+import {
+  Tooltip,
+  TooltipContent,
+  TooltipProvider,
+  TooltipTrigger,
+} from "@/components/ui/tooltip";
 import { Button } from "@/components/ui/button";
 import {
   Dialog,
@@ -1027,33 +1033,41 @@ export const Navbar = ({
         </DropdownMenu>
         {/* Tasto NUOVO sempre visibile (Marco, 17/7: non lo trovava nel
             menu File → deve stare in bella vista, come su Canva) */}
-        <Hint label={t("navbar.new.desc")} side="bottom" sideOffset={10}>
+        {/* SOLO ICONE NELLA TOPBAR (Marco 29/8, come Canva): il nome del
+           comando vive nel tooltip scuro e in aria-label, non nella barra. */}
+        <Hint label={t("navbar.newShort")} side="bottom" sideOffset={10}>
           <Button
-            size="sm"
+            size="icon"
             variant="outline"
-            className="gap-x-1.5 border-primary/40 text-marchio-testo hover:bg-primary/10 hover:text-marchio-testo"
+            className="border-primary/40 text-marchio-testo hover:bg-primary/10 hover:text-marchio-testo"
             onClick={onNewProject}
             disabled={createProject.isPending}
+            aria-label={t("navbar.newShort")}
             data-testid="navbar-new"
           >
             <FilePlus2 className="size-4" />
-            {t("navbar.newShort")}
           </Button>
         </Hint>
         {/* Tasto IMPORTA sempre visibile (Marco, 18/7: "Ci vuole il tasto
             import") — SVG come livelli, PDF, JSON senza passare dal menu File */}
+        <TooltipProvider>
+        <Tooltip>
         <DropdownMenu modal={false}>
-          <DropdownMenuTrigger asChild>
-            <Button
-              size="sm"
+          <TooltipTrigger asChild>
+            <DropdownMenuTrigger asChild>
+              <Button
+              size="icon"
               variant="ghost"
-              className="gap-x-1.5"
+              aria-label={t("navbar.import")}
               data-testid="navbar-import"
-            >
+              >
               <Upload className="size-4" />
-              {t("navbar.import")}
-            </Button>
-          </DropdownMenuTrigger>
+              </Button>
+            </DropdownMenuTrigger>
+          </TooltipTrigger>
+          <TooltipContent className="text-background bg-foreground border-foreground" side="bottom" sideOffset={10}>
+            <p className="font-semibold">{t("navbar.import")}</p>
+          </TooltipContent>
           <DropdownMenuContent align="start" className="min-w-72 p-1.5">
             {/* LE FOTO ANCHE QUI (29/7, Marco: «aggiungi al pulsante import
                 l'inserimento immagine»). Stavano solo nel pannello Immagini:
@@ -1113,6 +1127,8 @@ export const Navbar = ({
             />
           </DropdownMenuContent>
         </DropdownMenu>
+      </Tooltip>
+        </TooltipProvider>
         <Separator orientation="vertical" className="mx-2" />
         <Hint label={t("navbar.select")} side="bottom" sideOffset={10}>
           <Button
@@ -1254,24 +1270,35 @@ export const Navbar = ({
           </>
         )}
         <div className="ml-auto flex items-center gap-x-3">
-          <Hint label={t("navbar.present.desc")} side="bottom" sideOffset={10}>
+          <Hint label={t("navbar.present")} side="bottom" sideOffset={10}>
             <Button
-              size="sm"
+              size="icon"
               variant="ghost"
               onClick={onPresent}
+              aria-label={t("navbar.present")}
               data-testid="navbar-present"
             >
-              <Play className="size-4 mr-2" />
-              {t("navbar.present")}
+              <Play className="size-4" />
             </Button>
           </Hint>
+          <TooltipProvider>
+          <Tooltip>
           <DropdownMenu modal={false}>
-            <DropdownMenuTrigger asChild>
-              <Button size="sm" variant="outline" data-testid="navbar-share">
-                <Share2 className="size-4 mr-2" />
-                {t("navbar.share")}
-              </Button>
-            </DropdownMenuTrigger>
+            <TooltipTrigger asChild>
+              <DropdownMenuTrigger asChild>
+                <Button
+                size="icon"
+                variant="outline"
+                aria-label={t("navbar.share")}
+                data-testid="navbar-share"
+                >
+                <Share2 className="size-4" />
+                </Button>
+              </DropdownMenuTrigger>
+            </TooltipTrigger>
+            <TooltipContent className="text-background bg-foreground border-foreground" side="bottom" sideOffset={10}>
+              <p className="font-semibold">{t("navbar.share")}</p>
+            </TooltipContent>
             <DropdownMenuContent align="end" className="min-w-[15rem]">
               <DropdownMenuItem
                 data-testid="share-copy-link"
@@ -1391,6 +1418,8 @@ export const Navbar = ({
                   uno si registra. */}
             </DropdownMenuContent>
           </DropdownMenu>
+        </Tooltip>
+          </TooltipProvider>
           {/* Il modulo di export si carica APRENDO il menu, non cliccando il
               formato (29/7, voce 2g): mentre l'utente legge le sei voci il
               codice arriva, e il clic resta immediato come prima. */}
