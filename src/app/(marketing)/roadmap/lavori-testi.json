@@ -543,6 +543,13 @@
       ],
       "en": "Automatic subtitles: your video's speech becomes editable, synchronized captions without uploading the video anywhere",
       "it": "Sottotitoli automatici: il parlato del tuo video diventa didascalie sincronizzate e modificabili, senza caricare il video da nessuna parte"
+    },
+    {
+      "voci": [
+        "258"
+      ],
+      "en": "Real photos inside the built-in templates, generated with our own image engine — with rebuilt thumbnails and a hard cap on generations",
+      "it": "Fotografie vere dentro i template pronti, generate col nostro motore di immagini — miniature ricostruite e tetto rigido sulle generazioni"
     }
   ]
 }

@@ -195,6 +195,10 @@ const en: ContenutiRoadmap = {
       title: "undefined",
       text: "undefined",
     },
+    {
+      title: "undefined",
+      text: "undefined",
+    },
   ],
 };
 
@@ -312,6 +316,10 @@ const it: ContenutiRoadmap = {
     {
       title: "Analisi dei progetti condivisi",
       text: "Visite totali e uniche per link di condivisione, nel tempo, con esportazione CSV — solo conteggi, nessuna identità dei visitatori.",
+    },
+    {
+      title: "undefined",
+      text: "undefined",
     },
     {
       title: "undefined",

@@ -27,7 +27,7 @@
 
 | Totale attivo | Non iniziate | Parziali | In lavorazione | Bloccate | Posso farle io | Condivise/esterne |
 |---:|---:|---:|---:|---:|---:|---:|
-| **125** | **33** | **72** | **1** | **19** | **84** | **41** |
+| **127** | **34** | **72** | **2** | **19** | **86** | **41** |
 
 ## Lista operativa completa, in ordine di priorità
 
@@ -158,9 +158,11 @@
 | **123** | 🔴 **NON INIZIATA** | 🤖 Io | **255** | **La sezione App entra nel registro — *verificato da ZCode il 29/8: pannello esistente ma non registrato*** | Prove: la smoke resta verde a ogni card nuova. |
 | **124** | 🔴 **NON INIZIATA** | 🤖 Io | **256** | **Sottotitoli automatici — *dalla ricerca repo di Marco il 29/8*** | Stato: 🔴 NON INIZIATA. Tipi: ✨ nuova implementazione · 🎬 video. faster-whisper (MIT, trascrizione con timestamp) + WebAV (MIT, composizione browser): sottotitoli automatici nello Studio Video, testo modificabile, stile… |
 | **125** | 🔴 **NON INIZIATA** | 🤖 Io | **257** | **Voce narrante italiana (TTS) a crediti — *dalla ricerca repo di Marco il 29/8*** | Fuori confine: la clonazione di voce (consenso, anti-impersonazione) è una voce a parte e va da Marco. |
+| **126** | 🔵 **IN LAVORAZIONE** | 🤖 Io | **250** | **Livelli Magici V2 — *voce di Marco; pipeline decisa il 29/8*** | Stato: 🔵 IN LAVORAZIONE (gemella, worktree locale — presa da spingere, Regola 23). Tipi: ✨ nuova implementazione · 🤖 AI. Pipeline decisa da Marco: Grounded SAM 2 → Qwen-Image-Layered → Qwen-Image-Edit, con il controllo… |
+| **127** | 🔴 **NON INIZIATA** | 🤖 Io | **258** | **Le foto dei template col nostro generatore — *autorizzazione di Marco il 29/8*** | Stato: 🔴 NON INIZIATA. Tipi: ✨ nuova implementazione · 🖼️ contenuti. ~20 foto generate col nostro generatore (Fotografia, proporzioni dello slot, niente testo/volti/loghi) per i template piatti della voce 233,… |
 
 <details>
-<summary><strong>Apri i dettagli completi delle 125 attività</strong></summary>
+<summary><strong>Apri i dettagli completi delle 127 attività</strong></summary>
 
 ### 1 · 132 · Modalità giorno/notte unica in tutto il sito — *chiesta da Marco il 13/8 dopo il collaudo di /roadmap*
 
@@ -1439,6 +1441,26 @@
 **Prossimo passo:** Fuori confine: la clonazione di voce (consenso, anti-impersonazione) è una voce a parte e va da Marco.
 
 **Confine completo:** Stato: 🔴 NON INIZIATA. Tipi: ✨ nuova implementazione · 🤖 AI · 💰 piano. Qwen3-TTS (Apache-2.0, italiano esplicito): il testo diventa voce off per video e presentazioni, traccia audio della voce 160. A crediti nei piani superiori col cancello sul server. ⛔ Fuori confine: la clonazione di voce (consenso, anti-impersonazione) è una voce a parte e va da Marco. Criteri: testo → audio sulla timeline, crediti scalati e mostrati. Prove: e2e testo → traccia.
+
+---
+
+### 126 · 250 · Livelli Magici V2 — *voce di Marco; pipeline decisa il 29/8*
+
+**🔵 IN LAVORAZIONE** · **🤖 Io**
+
+**Prossimo passo:** Stato: 🔵 IN LAVORAZIONE (gemella, worktree locale — presa da spingere, Regola 23). Tipi: ✨ nuova implementazione · 🤖 AI. Pipeline decisa da Marco: Grounded SAM 2 → Qwen-Image-Layered → Qwen-Image-Edit, con il controllo…
+
+**Confine completo:** Stato: 🔵 IN LAVORAZIONE (gemella, worktree locale — presa da spingere, Regola 23). Tipi: ✨ nuova implementazione · 🤖 AI. Pipeline decisa da Marco: Grounded SAM 2 → Qwen-Image-Layered → Qwen-Image-Edit, con il controllo di riconciliazione (ogni oggetto inventariato ha maschera/livello o motivo scritto). F0 consegnato: banco /dev/livelli-v2-banco, IoU medio 0,767 su 6 istanze, l'occluso perso — il numero che giustifica la pipeline. Licenze: repo Apache-2.0, pesi da verificare prima di produzione. ⚠️ La pilot GPU a consumo parte solo col tetto di spesa di Marco. Prove: banco con numeri, poi collaudo dal vivo.
+
+---
+
+### 127 · 258 · Le foto dei template col nostro generatore — *autorizzazione di Marco il 29/8*
+
+**🔴 NON INIZIATA** · **🤖 Io**
+
+**Prossimo passo:** Stato: 🔴 NON INIZIATA. Tipi: ✨ nuova implementazione · 🖼️ contenuti. ~20 foto generate col nostro generatore (Fotografia, proporzioni dello slot, niente testo/volti/loghi) per i template piatti della voce 233,…
+
+**Confine completo:** Stato: 🔴 NON INIZIATA. Tipi: ✨ nuova implementazione · 🖼️ contenuti. ~20 foto generate col nostro generatore (Fotografia, proporzioni dello slot, niente testo/volti/loghi) per i template piatti della voce 233, miniature rigenerate (riparaMiniatureSeed). Tetto autorizzato: 50 generazioni — al limite ci si ferma e si riporta. Criteri: miniature vere, foto nei template, peso editor invariato. Prove: e2e catalogo + apertura template.
 
 ---
 
