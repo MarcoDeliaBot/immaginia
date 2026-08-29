@@ -4864,14 +4864,13 @@ const CODA_CANONICA = [
   { voce: 192, nome: "i 17 predefiniti nel database", stato: "I template predefiniti non si possono modificare", pubblica: null },
   { voce: 195, nome: "node crolla nella raccolta rifiuti di V8", stato: "node crolla dentro la raccolta rifiuti di V8", pubblica: null },
   { voce: 238, nome: "libreria di musiche libere", stato: "Una libreria di musiche libere nello Studio Video", pubblica: null },
-  { voce: 242, nome: "genera immagini apri nell editor note", stato: "Apri nell'editor: le note portano i dettagli della generazione", pubblica: null },
-  { voce: 244, nome: "stili di testo a centinaia", stato: "Stili di testo: da 23 a centinaia, navigabili", pubblica: null },
-  { voce: 245, nome: "stili governati da admin", stato: "Gli stili si governano da Admin: CRUD completo", pubblica: null },
   { voce: 246, nome: "censimento app e integrazioni", stato: "Il censimento delle app: cosa esiste gratis e come entra da noi", pubblica: null },
-  { voce: 247, nome: "link personalizzato paganti", stato: "Link personalizzato: il codice lo sceglie chi paga", pubblica: null },
   { voce: 248, nome: "condivisione editabile o vista", stato: "Condivisione: solo vista o editabile, lo decide chi condivide", pubblica: null },
-  { voce: 249, nome: "analisi delle condivisioni", stato: "Analisi delle condivisioni: visite uniche, totali ed esportazione", pubblica: null },
   { voce: 250, nome: "livelli magici v2", stato: "Livelli Magici V2: istanze, IoU e ordine z misurati sul banco", pubblica: null },
+  { voce: 252, nome: "media solo foto video musica", stato: "Media: solo Foto, Video, Musica", pubblica: null },
+  { voce: 253, nome: "tooltip presenta e condividi", stato: "Tooltip sui bottoni Presenta e Condividi", pubblica: null },
+  { voce: 254, nome: "espandi immagine", stato: "Espandi immagine: dalla vetrina al vero", pubblica: null },
+  { voce: 255, nome: "sezione app nel registro", stato: "La sezione App entra nel registro", pubblica: null },
   // ── 22/8, notte: sette voci MISURATE e non riparate dai tre cantieri in
   // parallelo. Tutte `pubblica: null`: sono difetti di contrasto e debiti di
   // nome, non promesse a chi usa Immaginia.
@@ -5336,6 +5335,16 @@ for (const voce of CODA_CANONICA) {
 // quella coda sta promettendo il passato. La frase e' scelta corta e propria
 // della voce — non una parola comune che apparirebbe per caso.
 const CHIUSE = [
+  // 29/8, igiene del registro (PROMPT 3 di Marco): la voce è CONSEGNATA E ONLINE — la frase «Apri nell'editor: le note portano i dettagli della generazione» non deve più comparire nelle liste aperte.
+  { voce: 242, nome: "apri nell'editor con la ricetta", frase: "Apri nell'editor: le note portano i dettagli della generazione" },
+  // 29/8, igiene del registro (PROMPT 3 di Marco): la voce è CONSEGNATA E ONLINE — la frase «Stili di testo: da 23 a centinaia, navigabili» non deve più comparire nelle liste aperte.
+  { voce: 244, nome: "stili di testo a centinaia", frase: "Stili di testo: da 23 a centinaia, navigabili" },
+  // 29/8, igiene del registro (PROMPT 3 di Marco): la voce è CONSEGNATA E ONLINE — la frase «Gli stili si governano da Admin» non deve più comparire nelle liste aperte.
+  { voce: 245, nome: "stili governati da admin", frase: "Gli stili si governano da Admin" },
+  // 29/8, igiene del registro (PROMPT 3 di Marco): la voce è CONSEGNATA E ONLINE — la frase «Link personalizzato: il codice lo sceglie chi paga» non deve più comparire nelle liste aperte.
+  { voce: 247, nome: "link personalizzato paganti", frase: "Link personalizzato: il codice lo sceglie chi paga" },
+  // 29/8, igiene del registro (PROMPT 3 di Marco): la voce è CONSEGNATA E ONLINE — la frase «Analisi delle condivisioni: visite uniche, totali ed esportazione» non deve più comparire nelle liste aperte.
+  { voce: 249, nome: "analisi delle condivisioni", frase: "Analisi delle condivisioni: visite uniche, totali ed esportazione" },
   // ── 26/8: la 137, ricontrollata a freddo e chiusa. La ricevuta canonica la
   // porta la build stessa (`onlineReceipt()`), Admin e piede del sito leggono
   // quella sorgente sola, e le prove coprono i tre scenari: checkout uguale al

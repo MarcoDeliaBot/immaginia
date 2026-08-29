@@ -13,6 +13,7 @@ import {
   totalSeconds,
   type ObjectAnimation,
   type PageAnimation,
+  statoSenzaMovimento,
 } from "../src/features/editor/utils/animation";
 
 const anim = (over: Partial<ObjectAnimation> = {}): ObjectAnimation => ({
@@ -153,4 +154,29 @@ test("gli istanti non dipendono dal frame rate scelto oggi", () => {
   const b = frameTimes(4, 50);
   assert.equal(a[0], b[0]);
   assert.equal(a[a.length - 1], b[b.length - 1]);
+});
+
+// ─────────────────────────────────────────────────────────────────────────────
+// VOCE 239 — il rimbalzo e il rispetto di chi chiede meno movimento.
+// ─────────────────────────────────────────────────────────────────────────────
+test("voce 239 — il rimbalzo supera il punto d'arrivo a metà corsa e ci rientra", () => {
+  const meta = effectState("rimbalzo", 0.7, "entra");
+  const fine = effectState("rimbalzo", 1, "entra");
+  assert.ok((meta.scale ?? 1) > 1, "a metà supera 1 (" + meta.scale + ")");
+  assert.equal(fine.scale, 1, "alla fine è a posto");
+  assert.equal(fine.opacity, 1);
+});
+
+test("voce 239 — il rimbalzo non parte da un punto", () => {
+  const inizio = effectState("rimbalzo", 0, "entra");
+  assert.ok((inizio.scale ?? 0) > 0.05);
+});
+
+test("voce 239 — lo stato senza movimento tiene la dissolvenza e toglie il resto", () => {
+  const s = statoSenzaMovimento({ opacity: 0.4, dx: 0.8, dy: -0.5, scale: 1.3, angle: 12 });
+  assert.equal(s.opacity, 0.4);
+  assert.equal(s.dx, 0);
+  assert.equal(s.dy, 0);
+  assert.equal(s.scale, 1);
+  assert.equal(s.angle, 0);
 });

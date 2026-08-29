@@ -2852,4 +2852,7 @@ export const be: Record<TranslationKey, string> = {
   "apps.gif.d": "Пераўтварыце анімацыю ў зациклены GIF.",
   "apps.analisi.t": "Аналітыка абмену",
   "apps.analisi.d": "Хто наведвае і дзеліцца тваімі апублікаванымі праектамі.",
+  "props.upscale.tempo": "2x гатавіцца сякунды; 4x і 8x патрабуюць цярпення (да кавы).",
+  "animate.kind.rimbalzo": "Адскок",
+  "animate.duration": "Працягласць",
 };

@@ -122,6 +122,8 @@ export const MIGRATED_TABLES = [
   // Voce 245: gli stili di testo su database (preset + coppie tipografiche).
   "text_style",
   "font_pairing_db",
+  // Voce 242: il campo note del progetto (leggibile nella dashboard).
+  "project.note",
 ] as const;
 
 // Applica tutte le migrazioni, in ordine. Idempotente: rilanciarla non fa
@@ -857,6 +859,8 @@ export const runAdminMigrations = async (): Promise<void> => {
   await v65();
   // Gli stili di testo su database (voce 245): tabelle + semina built-in.
   await v66();
+  // Il campo note dei progetti (voce 242): dettagli leggibili della generazione.
+  await v67();
 };
 
 // ─────────────────────────────────────────────────────────────────────────────
@@ -2724,5 +2728,22 @@ const v66 = async () => {
   const { seminaStiliTesto } = await import("@/lib/server/stili-testo");
   const { TEXT_PRESETS } = await import("@/features/editor/utils/text-presets");
   const { FONT_PAIRINGS } = await import("@/features/editor/utils/font-pairings");
-  await seminaStiliTesto(db.execute, TEXT_PRESETS, FONT_PAIRINGS);
+  // ⚠️ IL CONTESTO NON SI STACCA (bug in produzione, 30/8): passare
+  // db.execute come funzione nuda perde il questo di drizzle e la semina
+  // esplode con "reading 'dialect'". Si passa una freccia legata.
+  await seminaStiliTesto((query) => db.execute(sql.raw(query)), TEXT_PRESETS, FONT_PAIRINGS);
+};
+
+// ─────────────────────────────────────────────────────────────────────────────
+// v67 — IL CAMPO NOTE DEI PROGETTI (voce 242)
+//
+// Le immagini nate da /genera-immagini portano nel progetto la ricetta che le
+// ha fatte: prompt, formato, stile, modello, tempo, chi e quando. Testo
+// LIBERO della persona (nullable, mai richiesto): la migrazione aggiunge solo
+// la colonna, idempotente per costruzione.
+// ─────────────────────────────────────────────────────────────────────────────
+const v67 = async () => {
+  await db.execute(sql`
+    ALTER TABLE "project" ADD COLUMN IF NOT EXISTS "note" text
+  `);
 };

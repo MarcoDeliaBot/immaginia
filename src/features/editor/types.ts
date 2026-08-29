@@ -253,9 +253,9 @@ export interface Editor {
   saveSvg: (filename?: string) => void;
   // variant "stampa" = stessa PDF ma a risoluzione tripla, per la stampa
   savePdf: (filename?: string, variant?: "standard" | "stampa") => Promise<void>;
+  savePsd: (filename?: string) => Promise<void>;
   savePptx: (filename?: string) => Promise<void>;
   // PSD a livelli veri (voce 240): ag-psd caricato solo al primo export.
-  savePsd: (filename?: string) => Promise<void>;
   getPresentationImages: () => Promise<string[]>;
   getThumbnail: () => Promise<string>;
   setImageAsBackground: () => boolean;

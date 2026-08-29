@@ -71,7 +71,11 @@ import {
   timeAgo,
   type GenerationEntry,
 } from "@/lib/generation-history";
-import { buildImageProject } from "@/lib/image-to-project";
+import {
+  buildImageProject,
+  costruNotaGenerazione,
+} from "@/lib/image-to-project";
+import { SPACE } from "@/lib/fornitori-immagine";
 // La mappa motivo -> frase, condivisa con la barra AI dell'editor.
 import { fraseDiAttesa, spiegaRisposta, type FaseAttesa } from "@/lib/frasi-generazione";
 // Il tetto si legge da dove e' definito: scriverlo «100» qui sarebbe la
@@ -102,6 +106,10 @@ interface Generated {
   url: string;
   prompt: string;
   ratio: string;
+  // Voce 242: la ricetta della generazione, per la nota del progetto.
+  stile?: string;
+  modello?: string;
+  tempoMs?: number;
   // ⚠️ Le misure VERE dell'immagine, non quelle del preset: `ratio` resta la
   // ricetta — ciò che si è chiesto, e che «rigenera» rimanda — ma le misure le
   // manda il server dopo averle lette sul file.
@@ -225,7 +233,15 @@ const Ingrandibile = ({
   </button>
 );
 
-export const GeneraClient = ({ isLoggedIn }: { isLoggedIn: boolean }) => {
+export const GeneraClient = ({
+  isLoggedIn,
+  email = "",
+}: {
+  isLoggedIn: boolean;
+  // Voce 242: facoltativa — la pagina dev di anteprima non ce l'ha, e la
+  // nota dice "non registrato" invece di rompere chi la apre.
+  email?: string;
+}) => {
   const router = useRouter();
   const [prompt, setPrompt] = useState("");
   const [storico, setStorico] = useState<GenerationEntry[]>([]);
@@ -329,7 +345,11 @@ export const GeneraClient = ({ isLoggedIn }: { isLoggedIn: boolean }) => {
     }
   };
 
-  const size = ratioSize(ratio);
+  // Voce 242: il modello si legge dal contratto dei fornitori — se un giorno
+// cambia, la nota cambia con lui senza toccare questo file.
+const MODELLO_GENERAZIONE = SPACE.modello.split("/").pop() ?? SPACE.modello;
+
+const size = ratioSize(ratio);
   const ready = canGenerate(prompt) && !busy;
 
   // La cronologia vive nel browser: si legge una volta al montaggio. Se non è
@@ -383,6 +403,13 @@ export const GeneraClient = ({ isLoggedIn }: { isLoggedIn: boolean }) => {
    * tre gesti per una sola intenzione.
    */
   const apriNellEditor = async (image: Generated) => {
+    // Voce 242: il progetto nasce legato all'account (la nota con la ricetta
+    // della generazione viaggia con lui) — senza sessione si chiede il login
+    // PRIMA, invece di far partire la creazione per vederla fallire.
+    if (!isLoggedIn) {
+      router.push("/sign-up");
+      return;
+    }
     setApertura(image.id);
     setError(null);
     try {
@@ -390,6 +417,19 @@ export const GeneraClient = ({ isLoggedIn }: { isLoggedIn: boolean }) => {
       // l'editor aprirebbe una pagina della forma sbagliata intorno
       // all'immagine, e Fabric la stirerebbe per farcela stare — senza errori e
       // senza avvisi.
+      // Voce 242: il progetto nasce con la ricetta leggibile della
+      // generazione — chi riapre il progetto tra un mese trova il prompt,
+      // il formato, lo stile, il modello e i tempi.
+      const nota = costruNotaGenerazione({
+        prompt: image.prompt,
+        formato:
+          IMAGE_RATIOS.find((r) => r.id === image.ratio)?.label ?? image.ratio,
+        stile: image.stile,
+        modello: image.modello,
+        tempoMs: image.tempoMs,
+        utente: email,
+        data: new Date().toLocaleString("it-IT"),
+      });
       const response = await fetch("/api/projects", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
@@ -399,6 +439,7 @@ export const GeneraClient = ({ isLoggedIn }: { isLoggedIn: boolean }) => {
             width: image.width,
             height: image.height,
             prompt: image.prompt,
+            note: nota,
           }),
         ),
       });
@@ -494,6 +535,9 @@ export const GeneraClient = ({ isLoggedIn }: { isLoggedIn: boolean }) => {
     setError(null);
     setFase("accodo");
     setAscoltoMs(null);
+    // Voce 242: il tempo di resa si misura dal primo gesto della persona,
+    // non dalla risposta del server — è questo che lei ha aspettato.
+    const avvioGenerazione = Date.now();
     // Le misure chieste si fissano adesso, non dopo la risposta: in mezzo
     // passano decine di secondi e la persona può aver premuto un'altra
     // proporzione. Confrontare con quella nuova direbbe «sbagliata» a
@@ -575,6 +619,9 @@ export const GeneraClient = ({ isLoggedIn }: { isLoggedIn: boolean }) => {
           ratio,
           width: misura.width,
           height: misura.height,
+          stile: IMAGE_STYLES.find((s) => s.id === style)?.label ?? style,
+          modello: MODELLO_GENERAZIONE,
+          tempoMs: Date.now() - avvioGenerazione,
         },
         ...current,
       ]);

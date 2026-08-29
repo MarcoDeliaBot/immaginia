@@ -988,21 +988,31 @@ const app = new Hono()
         json: true,
         width: true,
         height: true,
+        // Voce 242: la nota leggibile che nasce con il progetto.
+        note: true,
       }),
     ),
     async (c) => {
       const auth = c.get("authUser");
-      const { name, json, height, width } = c.req.valid("json");
+      const { name, json, height, width, note } = c.req.valid("json");
 
       if (!auth.token?.id) {
         return c.json({ error: "Unauthorized" }, 401);
       }
+
+      // Voce 242: testo leggibile della persona, non un log — un tetto di
+      // 2000 caratteri basta a una nota e toglie il divertimento degli abusi.
+      const notaBuona =
+        typeof note === "string" && note.trim() && note.length <= 2000
+          ? note
+          : undefined;
 
       const data = await db
         .insert(projects)
         .values({
           name,
           json,
+          ...(notaBuona ? { note: notaBuona } : {}),
           // stessa blindatura del PATCH: mai dimensioni < 10px nel DB
           width: width >= 10 ? width : 900,
           height: height >= 10 ? height : 1200,

@@ -2852,4 +2852,7 @@ export const lv: Record<TranslationKey, string> = {
   "apps.gif.d": "Pārvēršiet animāciju cilpveida GIF formātā.",
   "apps.analisi.t": "Kopīgošanas analītika",
   "apps.analisi.d": "Kas apmeklē un dalās ar taviem publicētajiem projektiem.",
+  "props.upscale.tempo": "2x aizņem sekundes; 4x un 8x prasa pacietību (līdz kafijai).",
+  "animate.kind.rimbalzo": "Atleciens",
+  "animate.duration": "Ilgums",
 };

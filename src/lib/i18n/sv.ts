@@ -2852,4 +2852,7 @@ export const sv: Record<TranslationKey, string> = {
   "apps.gif.d": "Gör om animationen till en loopande GIF.",
   "apps.analisi.t": "Delningsanalys",
   "apps.analisi.d": "Vem som besöker och delar dina publicerade projekt.",
+  "props.upscale.tempo": "2x tar sekunder; 4x och 8x kräver tålamod (upp till en kaffe).",
+  "animate.kind.rimbalzo": "Studs",
+  "animate.duration": "Längd",
 };

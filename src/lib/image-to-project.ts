@@ -21,7 +21,43 @@ export interface ProjectDraft {
   json: string;
   width: number;
   height: number;
+  note?: string;
 }
+
+export interface DatiNotaGenerazione {
+  prompt: string;
+  formato: string;
+  stile?: string;
+  modello?: string;
+  tempoMs?: number;
+  utente?: string;
+  data?: string;
+}
+
+/**
+ * La nota che accompagna un'immagine generata nel suo progetto (voce 242).
+ * PURA e leggibile da una persona: niente log tecnico. Ciò che non è noto
+ * diventa «non registrato» — mentire con un punto interrogativo sarebbe
+ * peggio di un campo che ammette di non sapere.
+ */
+export const costruNotaGenerazione = (d: DatiNotaGenerazione): string => {
+  const riga = (etichetta: string, valore?: string) =>
+    `${etichetta}: ${valore && valore.trim() ? valore : "non registrato"}`;
+  const secondi =
+    typeof d.tempoMs === "number" && d.tempoMs > 0
+      ? `${(d.tempoMs / 1000).toFixed(1).replace(".", ",")} s`
+      : undefined;
+  return [
+    "Generato da Immaginia AI",
+    `Prompt: ${d.prompt.trim() || "non registrato"}`,
+    riga("Formato", d.formato),
+    riga("Stile", d.stile),
+    riga("Modello", d.modello),
+    riga("Tempo", secondi),
+    riga("Utente", d.utente),
+    riga("Data", d.data),
+  ].join("\n");
+};
 
 /**
  * Il nome del progetto, ricavato dal testo della generazione.
@@ -43,11 +79,13 @@ export const buildImageProject = ({
   width,
   height,
   prompt,
+  note,
 }: {
   dataUrl: string;
   width: number;
   height: number;
   prompt: string;
+  note?: string;
 }): ProjectDraft => {
   const json = {
     version: "5.3.0",
@@ -85,5 +123,6 @@ export const buildImageProject = ({
     json: JSON.stringify(json),
     width,
     height,
+    ...(note?.trim() ? { note } : {}),
   };
 };

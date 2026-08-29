@@ -73,3 +73,12 @@
   `/genera-immagini`.
 - **4× upscale**: da decidere con Marco (il 2× c'è già).
 - Ramo Neon collaudi-95-97: NON compare piu nella console (29/8, dopo il giro con ChatGPT) — restano solo production (Default) e staging. Da chiarire se staging sia il ramo dei collaudi: cliccarlo e leggere lel endpoint prima di toccarlo. Autorizzazione di Marco valeva per il solo collaudi-95-97.
+
+## INCIDENTE 30/8 — chiuso
+La v66 in produzione esplodeva con reading dialect: la semina riceveva
+db.execute STACCATO dal suo oggetto (il questo di drizzle perso). Fix: la
+semina riceve una freccia legata (444f062c). Niente dati toccati: la migrazione
+si era fermata prima di scrivere. Rilanciare la migrazione dal pannello Admin
+dopo il deploy del fix: completa semina (148 righe) e v67 (colonna note).
+Lezione: i test con collector finto non vedono il questo perso — le semine
+vanno provate contro un database vero almeno una volta.

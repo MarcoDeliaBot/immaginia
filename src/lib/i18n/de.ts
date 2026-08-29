@@ -2852,4 +2852,7 @@ export const de: Record<TranslationKey, string> = {
   "apps.gif.d": "Verwandle die Animation in ein endlos laufendes GIF.",
   "apps.analisi.t": "Freigabe-Analyse",
   "apps.analisi.d": "Wer deine veröffentlichten Projekte besucht und teilt.",
+  "props.upscale.tempo": "2× dauert Sekunden; 4× und 8× verlangen Geduld (bis zu einem Kaffee).",
+  "animate.kind.rimbalzo": "Abpraller",
+  "animate.duration": "Dauer",
 };

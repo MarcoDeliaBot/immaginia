@@ -44,6 +44,7 @@ interface Props {
 
 const ENTRATE: AnimKind[] = [
   "nessuna",
+  "rimbalzo",
   "dissolvenza",
   "scorri-su",
   "scorri-giu",
@@ -270,6 +271,24 @@ export const AnimateSidebar = ({ editor, activeTool, onChangeActiveTool }: Props
                 value={anim?.delay ?? 0}
                 data-testid="animate-delay"
                 onChange={(e) => void cambia({ delay: Number(e.target.value) })}
+                className="mt-1 w-full"
+              />
+            </label>
+
+            {/* VOCE 239: la durata PER OGGETTO — prima esisteva solo quella
+                della pagina intera. Un titolo entra in 0,5s, una foto in 2s. */}
+            <label className="block">
+              <span className="text-min font-medium text-foreground">
+                {t("animate.duration")}: {(anim?.duration ?? 0.6).toFixed(1)}s
+              </span>
+              <input
+                type="range"
+                min={0.5}
+                max={5}
+                step={0.1}
+                value={anim?.duration ?? 0.6}
+                data-testid="animate-duration"
+                onChange={(e) => void cambia({ duration: Number(e.target.value) })}
                 className="mt-1 w-full"
               />
             </label>

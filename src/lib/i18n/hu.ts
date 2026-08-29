@@ -2852,4 +2852,7 @@ export const hu: Record<TranslationKey, string> = {
   "apps.gif.d": "Alakítsd az animációt ismétlődő GIF-fé.",
   "apps.analisi.t": "Megosztás-elemzés",
   "apps.analisi.d": "Ki látogatja és osztja meg a közzétett projekjeidet.",
+  "props.upscale.tempo": "A 2x másodpercet igényel; a 4x és a 8x türelmet kér (egy kávéig).",
+  "animate.kind.rimbalzo": "Pattanás",
+  "animate.duration": "Időtartam",
 };

@@ -8,6 +8,7 @@ import type { MutableRefObject } from "react";
 
 import { JSON_KEYS } from "@/features/editor/serialization-keys";
 import { downloadFile, sanitizeFilename } from "@/features/editor/utils";
+import { esportaPsd } from "@/features/editor/utils/psd-export";
 import { isGuide } from "@/features/editor/utils/grid-guides";
 import type { PageState } from "@/features/editor/utils/pages";
 import { logClientActivity } from "@/lib/activity-client";
@@ -29,9 +30,8 @@ export interface Exporters {
   /** Torna `false` se il browser non sa produrre WebP: vedi la nota su `saveWebp`. */
   saveWebp: (filename?: string) => boolean;
   savePdf: (filename?: string, variant?: "standard" | "stampa") => Promise<void>;
-  savePptx: (filename?: string) => Promise<void>;
-  /** PSD a livelli veri (voce 240): ag-psd caricato solo al primo export. */
   savePsd: (filename?: string) => Promise<void>;
+  savePptx: (filename?: string) => Promise<void>;
   /**
    * L'immagine del foglio come `data:` URL, **senza scaricarla** (2/8).
    *
@@ -344,8 +344,8 @@ export const createExporters = (ctx: ExporterCtx): Exporters => {
     saveJpg,
     saveWebp,
     savePdf,
-    savePptx,
     savePsd,
+    savePptx,
     immagineDataUrl,
   };
 };

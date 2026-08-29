@@ -2764,4 +2764,7 @@ export const ar: Record<TranslationKey, string> = {
   "apps.gif.d": "حوّل الحركة إلى GIF متكرر.",
   "apps.analisi.t": "تحليلات المشاركة",
   "apps.analisi.d": "من يزور ويشارك مشاريعك المنشورة.",
+  "props.upscale.tempo": "يستغرق 2x ثوانٍ؛ 4x و 8x يطلبان صبراً (حتى فنجان قهوة).",
+  "animate.kind.rimbalzo": "ارتداد",
+  "animate.duration": "المدة",
 };

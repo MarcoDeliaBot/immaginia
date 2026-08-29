@@ -2852,4 +2852,7 @@ export const ga: Record<TranslationKey, string> = {
   "apps.gif.d": "Tiontaigh an bheochan ina GIF lúbtha.",
   "apps.analisi.t": "Anailísí ar roinnt",
   "apps.analisi.d": "Cé a thugann cuairt agus a roinneann do thograí foilsithe.",
+  "props.upscale.tempo": "Tógann 2x soicindí; éilíonn 4x agus 8x foighne (go dtí caife).",
+  "animate.kind.rimbalzo": "Preab",
+  "animate.duration": "Fad",
 };

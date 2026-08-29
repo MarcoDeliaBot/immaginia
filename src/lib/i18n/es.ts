@@ -2852,4 +2852,7 @@ export const es: Record<TranslationKey, string> = {
   "apps.gif.d": "Convierte la animación en un GIF en bucle.",
   "apps.analisi.t": "Analítica de compartidos",
   "apps.analisi.d": "Quién visita y comparte tus proyectos publicados.",
+  "props.upscale.tempo": "2x tarda segundos; 4x y 8x piden paciencia (hasta un café).",
+  "animate.kind.rimbalzo": "Rebote",
+  "animate.duration": "Duración",
 };
