@@ -14,7 +14,8 @@
 // ─────────────────────────────────────────────────────────────────────────────
 import { readFileSync, writeFileSync, existsSync } from "node:fs";
 
-import { generaConSpace, SPACE } from "@/lib/server/flux-space";
+import { SPACE } from "@/lib/fornitori-immagine";
+import { generaConSpace } from "@/lib/server/flux-space";
 
 const token = process.env.HF_TOKEN ?? "";
 if (!token.trim()) {
