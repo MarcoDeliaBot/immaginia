@@ -155,6 +155,9 @@ const PAGINE = {
   // vectorizza col censimento bucket 1. La pagina dove «si vedono» e` /demo
   // come gli altri gruppi dell'editor.
   elab: ["/demo"],
+  // Gruppo «apps» (Fase 2): le card del pannello App — si vedono aprendo
+  // l'omonimo strumento nella rail, cioe` su /demo come gli altri gruppi.
+  apps: ["/demo"],
   effects: ["/demo"],
   elements: ["/demo"],
   fill: ["/demo"],
