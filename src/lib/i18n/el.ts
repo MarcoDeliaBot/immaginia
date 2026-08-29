@@ -2846,4 +2846,6 @@ export const el: Record<TranslationKey, string> = {
   "props.upscale.tempo": "Το 2x χρειάζεται δευτερόλεπτα· το 4x και το 8x ζητούν υπομονή (μέχρι έναν καφέ).",
   "navbar.download.psd": "PSD με επίπεδα",
   "navbar.download.psd.desc": "Ανοίγει στο Photoshop με επεξεργάσιμα επίπεδα",
+  "animate.kind.rimbalzo": "Αναπήδηση",
+  "animate.duration": "Διάρκεια",
 };

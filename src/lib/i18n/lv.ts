@@ -2846,4 +2846,6 @@ export const lv: Record<TranslationKey, string> = {
   "props.upscale.tempo": "2x aizņem sekundes; 4x un 8x prasa pacietību (līdz kafijai).",
   "navbar.download.psd": "PSD ar slāņiem",
   "navbar.download.psd.desc": "Atveras Photoshop ar rediģējamiem slāņiem",
+  "animate.kind.rimbalzo": "Atleciens",
+  "animate.duration": "Ilgums",
 };

@@ -2846,4 +2846,6 @@ export const et: Record<TranslationKey, string> = {
   "props.upscale.tempo": "2x võtab sekundeid; 4x ja 8x nõuavad kannatust (kuni kohvini).",
   "navbar.download.psd": "PSD kihtidega",
   "navbar.download.psd.desc": "Avaneb Photoshopis redigeeritavate kihtidega",
+  "animate.kind.rimbalzo": "Põrk",
+  "animate.duration": "Kestus",
 };

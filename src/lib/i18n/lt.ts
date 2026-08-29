@@ -2846,4 +2846,6 @@ export const lt: Record<TranslationKey, string> = {
   "props.upscale.tempo": "2x trunka sekundes; 4x ir 8x reikalauja kantrybės (iki kavos).",
   "navbar.download.psd": "PSD su sluoksniais",
   "navbar.download.psd.desc": "Atsidaro Photoshop su redaguojamais sluoksniais",
+  "animate.kind.rimbalzo": "Šuolis",
+  "animate.duration": "Trukmė",
 };

@@ -2843,4 +2843,6 @@ export const ru: Record<TranslationKey, string> = {
   "props.upscale.tempo": "2x занимает секунды; 4x и 8x просят терпения (до чашки кофе).",
   "navbar.download.psd": "PSD со слоями",
   "navbar.download.psd.desc": "Открывается в Photoshop с редактируемыми слоями",
+  "animate.kind.rimbalzo": "Отскок",
+  "animate.duration": "Длительность",
 };

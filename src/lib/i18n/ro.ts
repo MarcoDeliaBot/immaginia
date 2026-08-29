@@ -2846,4 +2846,6 @@ export const ro: Record<TranslationKey, string> = {
   "props.upscale.tempo": "2x durează secunde; 4x și 8x cer răbdare (până la o cafea).",
   "navbar.download.psd": "PSD cu straturi",
   "navbar.download.psd.desc": "Se deschide în Photoshop cu straturi editabile",
+  "animate.kind.rimbalzo": "Rebond",
+  "animate.duration": "Durată",
 };

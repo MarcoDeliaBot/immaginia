@@ -2846,4 +2846,6 @@ export const eu: Record<TranslationKey, string> = {
   "props.upscale.tempo": "2k segundo bat behar du; 4k eta 8k pazientzia eskatzen dute (kafe bat arte).",
   "navbar.download.psd": "PSD geruzekin",
   "navbar.download.psd.desc": "Photoshopen zabaltzen da geruza editagarriekin",
+  "animate.kind.rimbalzo": "Salto",
+  "animate.duration": "Iraupena",
 };

@@ -2846,4 +2846,6 @@ export const pl: Record<TranslationKey, string> = {
   "props.upscale.tempo": "2x zajmuje sekundy; 4x i 8x wymagają cierpliwości (aż do kawy).",
   "navbar.download.psd": "PSD z warstwami",
   "navbar.download.psd.desc": "Otwiera się w Photoshop z edytowalnymi warstwami",
+  "animate.kind.rimbalzo": "Odbicie",
+  "animate.duration": "Czas trwania",
 };

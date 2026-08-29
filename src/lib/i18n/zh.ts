@@ -2758,4 +2758,6 @@ export const zh: Record<TranslationKey, string> = {
   "props.upscale.tempo": "2× 需要几秒钟；4× 和 8× 需要一点耐心（喝杯咖啡的工夫）。",
   "navbar.download.psd": "分层 PSD",
   "navbar.download.psd.desc": "在 Photoshop 中以可编辑图层打开",
+  "animate.kind.rimbalzo": "弹跳",
+  "animate.duration": "持续时间",
 };

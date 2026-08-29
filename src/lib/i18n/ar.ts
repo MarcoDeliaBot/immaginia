@@ -2758,4 +2758,6 @@ export const ar: Record<TranslationKey, string> = {
   "props.upscale.tempo": "يستغرق 2x ثوانٍ؛ 4x و 8x يطلبان صبراً (حتى فنجان قهوة).",
   "navbar.download.psd": "PSD بالطبقات",
   "navbar.download.psd.desc": "يُفتح في فوتوشوب بطبقات قابلة للتحرير",
+  "animate.kind.rimbalzo": "ارتداد",
+  "animate.duration": "المدة",
 };

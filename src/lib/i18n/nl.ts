@@ -2846,4 +2846,6 @@ export const nl: Record<TranslationKey, string> = {
   "props.upscale.tempo": "2x duurt seconden; 4x en 8x vragen geduld (tot aan een koffie).",
   "navbar.download.psd": "PSD met lagen",
   "navbar.download.psd.desc": "Opent in Photoshop met bewerkbare lagen",
+  "animate.kind.rimbalzo": "Stuiter",
+  "animate.duration": "Duur",
 };

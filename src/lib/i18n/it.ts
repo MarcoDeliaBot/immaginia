@@ -2846,4 +2846,6 @@ export const it: Record<TranslationKey, string> = {
   "props.upscale.tempo": "2× arriva in secondi; 4× e 8× chiedono pazienza (fino a un caffè).",
   "navbar.download.psd": "PSD a livelli",
   "navbar.download.psd.desc": "Si apre in Photoshop con livelli modificabili",
+  "animate.kind.rimbalzo": "Rimbalzo",
+  "animate.duration": "Durata",
 };

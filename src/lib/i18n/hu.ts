@@ -2846,4 +2846,6 @@ export const hu: Record<TranslationKey, string> = {
   "props.upscale.tempo": "A 2x másodpercet igényel; a 4x és a 8x türelmet kér (egy kávéig).",
   "navbar.download.psd": "PSD rétegekkel",
   "navbar.download.psd.desc": "Photoshopban nyílik, szerkeszthető rétegekkel",
+  "animate.kind.rimbalzo": "Pattanás",
+  "animate.duration": "Időtartam",
 };

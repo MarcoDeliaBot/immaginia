@@ -2846,4 +2846,6 @@ export const fi: Record<TranslationKey, string> = {
   "props.upscale.tempo": "2x kestää sekunteja; 4x ja 8x vaativat kärsivällisyyttä (kahviin asti).",
   "navbar.download.psd": "PSD tasoilla",
   "navbar.download.psd.desc": "Avautuu Photoshopiin muokattavina tasinä",
+  "animate.kind.rimbalzo": "Pomppu",
+  "animate.duration": "Kesto",
 };

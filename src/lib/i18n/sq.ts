@@ -2843,4 +2843,6 @@ export const sq: Record<TranslationKey, string> = {
   "props.upscale.tempo": "2x merr sekonda; 4x dhe 8x kërkojnë durim (der në një kafe).",
   "navbar.download.psd": "PSD me shtresa",
   "navbar.download.psd.desc": "Hapet në Photoshop me shtresa të redaktueshme",
+  "animate.kind.rimbalzo": "Rrëshqitje me kërcim",
+  "animate.duration": "Kohëzgjatja",
 };

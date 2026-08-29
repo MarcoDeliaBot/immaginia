@@ -2846,4 +2846,6 @@ export const hr: Record<TranslationKey, string> = {
   "props.upscale.tempo": "2x traje sekunde; 4x i 8x traže strpljenje (do kave).",
   "navbar.download.psd": "PSD sa slojevima",
   "navbar.download.psd.desc": "Otvara se u Photoshopu s uredivim slojevima",
+  "animate.kind.rimbalzo": "Odskok",
+  "animate.duration": "Trajanje",
 };

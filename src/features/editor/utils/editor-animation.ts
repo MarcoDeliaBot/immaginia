@@ -58,6 +58,7 @@ import {
   type NodoAnimabile,
 } from "@/features/editor/utils/animation-gruppi";
 import { getEditorObjectId } from "@/features/editor/utils/object-id";
+import { statoSenzaMovimento } from "@/features/editor/utils/animation";
 
 type Animabile = fabric.Object & {
   anim?: ObjectAnimation;
@@ -157,7 +158,12 @@ export const createAnimationTools = ({
       ripristina(o);
       return;
     }
-    const s = objectStateAt(a, t, durata);
+    // VOCE 239: chi ha chiesto meno movimento riceve solo le dissolvenze.
+    const grezzo = objectStateAt(a, t, durata);
+    const riduci =
+      typeof window !== "undefined" &&
+      window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
+    const s = riduci ? statoSenzaMovimento(grezzo) : grezzo;
     // Lo spostamento è in frazione della MISURA dell'oggetto, non in pixel: così
     // un titolo grande e un'icona piccola scorrono in modo proporzionato invece
     // che di venti pixel entrambi.

@@ -2846,4 +2846,6 @@ export const cs: Record<TranslationKey, string> = {
   "props.upscale.tempo": "2x zabere sekundy; 4x a 8x chtějí trpělivost (až na kávu).",
   "navbar.download.psd": "PSD s vrstvami",
   "navbar.download.psd.desc": "Otevře se ve Photoshopu s upravitelnými vrstvami",
+  "animate.kind.rimbalzo": "Odráz",
+  "animate.duration": "Doba trvání",
 };

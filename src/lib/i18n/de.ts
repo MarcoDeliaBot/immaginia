@@ -2846,4 +2846,6 @@ export const de: Record<TranslationKey, string> = {
   "props.upscale.tempo": "2× dauert Sekunden; 4× und 8× verlangen Geduld (bis zu einem Kaffee).",
   "navbar.download.psd": "PSD mit Ebenen",
   "navbar.download.psd.desc": "Öffnet in Photoshop mit bearbeitbaren Ebenen",
+  "animate.kind.rimbalzo": "Abpraller",
+  "animate.duration": "Dauer",
 };

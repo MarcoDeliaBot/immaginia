@@ -25,6 +25,7 @@
 
 export type AnimKind =
   | "nessuna"
+  | "rimbalzo"
   | "dissolvenza"
   | "scorri-su"
   | "scorri-giu"
@@ -52,6 +53,19 @@ export interface PageAnimation {
   seconds: number;
   objects: ObjectAnimation[];
 }
+
+/**
+ * VOCE 239 — chi ha chiesto meno movimento nel sistema (prefers-reduced-motion)
+ * riceve solo la dissolvenza: opacità sì, spostamenti e scalature no. Lo stato
+ * torna nella stessa forma, così chi lo applica non ha ramificazioni.
+ */
+export const statoSenzaMovimento = (s: ObjectState): ObjectState => ({
+  opacity: s.opacity,
+  dx: 0,
+  dy: 0,
+  scale: 1,
+  angle: 0,
+});
 
 /** Come dev'essere disegnato un elemento in un dato istante. */
 export interface ObjectState {
@@ -113,6 +127,13 @@ export const effectState = (kind: AnimKind, p: number, verso: "entra" | "esce"):
       return { ...NEUTRO, opacity: t, dx: mancante };
     case "scorri-destra":
       return { ...NEUTRO, opacity: t, dx: -mancante };
+    case "rimbalzo":
+      // VOCE 239: il rimbalzo supera il punto d'arrivo e ci torna — la curva
+      // easeOutBack supera 1 e rientra. Parte da 0,6 come l'ingrandisci.
+      {
+        const rimbalzo = 1 + 1.70158 * Math.pow(t - 1, 3) + 2.70158 * Math.pow(t - 1, 2);
+        return { ...NEUTRO, opacity: t, scale: Math.max(0.05, 0.6 + 0.4 * rimbalzo) };
+      }
     case "ingrandisci":
       // Da 0,6 e non da 0: un oggetto che nasce da un punto sembra un difetto
       // di disegno, non un'entrata.

@@ -2846,4 +2846,6 @@ export const be: Record<TranslationKey, string> = {
   "props.upscale.tempo": "2x гатавіцца сякунды; 4x і 8x патрабуюць цярпення (да кавы).",
   "navbar.download.psd": "PSD са слаямі",
   "navbar.download.psd.desc": "Адкрываецца ў Photoshop з рэдагавальнымі слаямі",
+  "animate.kind.rimbalzo": "Адскок",
+  "animate.duration": "Працягласць",
 };
