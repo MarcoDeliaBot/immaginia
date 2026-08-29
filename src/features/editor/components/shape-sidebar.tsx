@@ -89,7 +89,7 @@ import {
   MousePointerClick,
 } from "lucide-react";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import type { IconType } from "react-icons";
 
 import { ActiveTool, Editor } from "@/features/editor/types";
@@ -781,11 +781,18 @@ export const ShapeSidebar = ({
   // UI NON distingue (query corta, zero risultati, rete assente): per un
   // arricchimento opzionale un messaggio d'errore e` rumore, non onesta`.
   const [iconifyId, setIconifyId] = useState<string[] | null>(null);
+  // Cache delle ricerche recenti (voce 246): la stessa parola non rimanda la
+  // stessa richiesta. In memoria per la vita del pannello, con un tetto che
+  // nessuna sessione di ricerca reale raggiunge.
+  const cacheIconify = useRef(new Map<string, string[]>());
   // ⚠️ IL CATALOGO LUNGO ENTRA ALLA PRIMA RICERCA, NON ALL'APERTURA (regola
   // 18): l'elenco delle 87 collezioni e i costruttori d'URL sono ~2 kB gzip
   // che servono solo a chi cerca. Stessa strada della libreria locale qui
   // sopra: import() differito, un modulo per tutta la vita del pannello.
   const serveIconify = qq.length >= 2;
+  // Le DUE fonti in due tab: la libreria locale è la prima (funziona sempre),
+  // Iconify è accanto — stessa stanza, non una sezione in fondo alla pagina.
+  const [vistaIcone, setVistaIcone] = useState<"locale" | "iconify">("locale");
   const [modIconify, setModIconify] = useState<ModuloIconify | null>(null);
   useEffect(() => {
     if (!serveIconify || modIconify) return;
@@ -805,22 +812,33 @@ export const ShapeSidebar = ({
     if (!modIconify) return;
     const governo = new AbortController();
     const attesa = setTimeout(() => {
+      // Voce 246: prima la cache, poi la rete. Una ricerca già fatta torna
+      // istantanea e non consuma il limite dell'API.
+      const inCache = cacheIconify.current.get(qLib);
+      if (inCache) {
+        setIconifyId(inCache);
+        return;
+      }
       fetch(modIconify.urlRicercaIconify(qLib), { signal: governo.signal })
         .then((res) => (res.ok ? res.json() : Promise.reject(new Error("rete"))))
         .then((dati: { icons?: unknown }) => {
           const ids = Array.isArray(dati?.icons) ? dati.icons : [];
-          setIconifyId(
-            modIconify.filtraRisultatoIconify(
-              ids.filter((i): i is string => typeof i === "string"),
-            ),
+          const pulite = modIconify.filtraRisultatoIconify(
+            ids.filter((i): i is string => typeof i === "string"),
           );
+          cacheIconify.current.set(qLib, pulite);
+          if (cacheIconify.current.size > 30) {
+            const prima = cacheIconify.current.keys().next().value;
+            if (prima) cacheIconify.current.delete(prima);
+          }
+          setIconifyId(pulite);
         })
         .catch(() => {
           // Una richiesta ABORTITA non deve cancellare i risultati di prima:
           // l'abort e` il cleanup di una ricerca nuova, che ha gia` i suoi.
           if (!governo.signal.aborted) setIconifyId(null);
         });
-    }, 400);
+    }, 300);
     return () => {
       clearTimeout(attesa);
       governo.abort();
@@ -1328,7 +1346,7 @@ export const ShapeSidebar = ({
         )}
 
         {/* ── LIBRERIA Tabler + Bootstrap + Material: appare cercando ── */}
-        {qq.length >= 2 && (
+        {qq.length >= 2 && (vistaIcone === "locale" || !modIconify) && (
           <div data-testid="library-section">
             <div className="px-4 pt-2 pb-1">
               <SectionTitle>{t("shapes.library")}</SectionTitle>
@@ -1374,12 +1392,35 @@ export const ShapeSidebar = ({
           </div>
         )}
 
+        {/* ── LE DUE TAB DELLE ICONE (voce 246): locale e Iconify ── */}
+        {qq.length >= 2 && (
+          <div className="flex gap-1.5 px-4 pt-3" data-testid="icone-tabs">
+            {(["locale", "iconify"] as const).map((v) => (
+              <button
+                key={v}
+                type="button"
+                data-testid={`icone-tab-${v}`}
+                aria-pressed={vistaIcone === v}
+                onClick={() => setVistaIcone(v)}
+                className={cn(
+                  "min-h-9 rounded-full border px-3 text-[13px] font-medium transition",
+                  vistaIcone === v
+                    ? "border-primary bg-primary text-primary-foreground"
+                    : "border-border text-muted-foreground hover:border-primary/50",
+                )}
+              >
+                {v === "locale" ? t("shapes.library") : t("shapes.iconify")}
+              </button>
+            ))}
+          </div>
+        )}
+
         {/* ── ICONIFY (censimento bucket 1): il catalogo lungo, dalla rete ──
             Sotto la libreria locale, NON mescolata: due fonti, due contratti.
             Quella locale non ha mai bisogno di rete; da qui ogni icona dice
             nel titolo da dove viene (`prefisso · Nome · SPDX`). Se la sezione
             non compare, la rete non c'era: degrado previsto, non difetto. */}
-        {serveIconify && modIconify !== null && iconifyId !== null && iconifyId.length > 0 && (
+        {serveIconify && vistaIcone === "iconify" && modIconify !== null && iconifyId !== null && iconifyId.length > 0 && (
           <div data-testid="iconify-section">
             <div className="px-4 pt-2 pb-1">
               <SectionTitle>{t("shapes.iconify")}</SectionTitle>

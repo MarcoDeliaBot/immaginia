@@ -91,6 +91,9 @@ console.log("\n── 1. la sezione di rete appare, con i soli prefissi ammessi 
   const { ctx, pg } = await apriElementi({ width: 1500, height: 1000 });
   await imitaRete(pg);
   await cerca(pg, "nuvola");
+  // Voce 246: i risultati di rete stanno nella TAB Iconify — la libreria
+  // locale resta la prima, come da contratto della barra.
+  await pg.click('[data-testid="icone-tab-iconify"]');
   await pg.waitForSelector('[data-testid="iconify-section"]', { timeout: 15_000 });
   const quante = await pg.locator('[data-testid="iconify-icon"]').count();
   check(quante === 3, `le icone mostrate sono 3, non 4: il prefisso estraneo è filtrato (${quante})`);
@@ -114,6 +117,9 @@ console.log("\n── 2. ⚠️ un'icona di rete DIVENTA un oggetto vettoriale s
   const { ctx, pg } = await apriElementi({ width: 1500, height: 1000 });
   await imitaRete(pg);
   await cerca(pg, "nuvola");
+  // Voce 246: i risultati di rete stanno nella TAB Iconify — la libreria
+  // locale resta la prima, come da contratto della barra.
+  await pg.click('[data-testid="icone-tab-iconify"]');
   await pg.waitForSelector('[data-testid="iconify-icon"]', { timeout: 15_000 });
   const prima = await pg.evaluate(() => window.__ed.canvas.getObjects().length);
   await pg.locator('[data-testid="iconify-icon"]').first().click();
@@ -162,6 +168,9 @@ console.log("\n── 3. la nota licenze è un ELENCO con token SPDX, non una fr
   const { ctx, pg } = await apriElementi({ width: 1500, height: 1000 });
   await imitaRete(pg);
   await cerca(pg, "nuvola");
+  // Voce 246: i risultati di rete stanno nella TAB Iconify — la libreria
+  // locale resta la prima, come da contratto della barra.
+  await pg.click('[data-testid="icone-tab-iconify"]');
   await pg.waitForSelector('[data-testid="iconify-licenses"]', { timeout: 15_000 });
   const nota = pg.locator('[data-testid="iconify-licenses"]');
   const testo = (await nota.textContent()) ?? "";
