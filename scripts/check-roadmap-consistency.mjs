@@ -4864,7 +4864,6 @@ const CODA_CANONICA = [
   { voce: 192, nome: "i 17 predefiniti nel database", stato: "I template predefiniti non si possono modificare", pubblica: null },
   { voce: 195, nome: "node crolla nella raccolta rifiuti di V8", stato: "node crolla dentro la raccolta rifiuti di V8", pubblica: null },
   { voce: 238, nome: "libreria di musiche libere", stato: "Una libreria di musiche libere nello Studio Video", pubblica: null },
-  { voce: 240, nome: "export psd con livelli", stato: "Export PSD con livelli", pubblica: null },
   { voce: 242, nome: "genera immagini apri nell editor note", stato: "Apri nell'editor: le note portano i dettagli della generazione", pubblica: null },
   { voce: 244, nome: "stili di testo a centinaia", stato: "Stili di testo: da 23 a centinaia, navigabili", pubblica: null },
   { voce: 245, nome: "stili governati da admin", stato: "Gli stili si governano da Admin: CRUD completo", pubblica: null },
@@ -5484,6 +5483,7 @@ const CHIUSE = [
   { nome: "icona del salvataggio (24/8)", frase: "Il salvataggio si vede da un'icona: salvato, in corso, non salvato" },
   { nome: "segnaposto nelle cornici vuote (24/8)", frase: "dice qui va una foto" },
   { nome: "animazioni oggetto e gruppo (29/8)", frase: "Animazioni oggetto e gruppo, modello Polotno" },
+  { nome: "export psd con livelli (29/8)", frase: "Export PSD con livelli" },
   { nome: "traccia del salvataggio fallito (24/8)", frase: "senza traccia leggibile" },
   // ── 26/8, tre voci chiuse da ZCode.
   { nome: "ruoli di testo su fondo scuro (26/8)", frase: "text-su-palcoscenico" },
