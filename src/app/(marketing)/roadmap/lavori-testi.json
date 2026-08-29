@@ -536,6 +536,13 @@
       ],
       "en": "Expand image: grow a picture beyond its borders into the format you choose, without cutting anything away",
       "it": "Espandi immagine: allarga una foto oltre i suoi bordi verso il formato che scegli, senza tagliare via niente"
+    },
+    {
+      "voci": [
+        "256"
+      ],
+      "en": "Automatic subtitles: your video's speech becomes editable, synchronized captions without uploading the video anywhere",
+      "it": "Sottotitoli automatici: il parlato del tuo video diventa didascalie sincronizzate e modificabili, senza caricare il video da nessuna parte"
     }
   ]
 }

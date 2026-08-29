@@ -27,7 +27,7 @@
 
 | Totale attivo | Non iniziate | Parziali | In lavorazione | Bloccate | Posso farle io | Condivise/esterne |
 |---:|---:|---:|---:|---:|---:|---:|
-| **123** | **31** | **72** | **1** | **19** | **82** | **41** |
+| **125** | **33** | **72** | **1** | **19** | **84** | **41** |
 
 ## Lista operativa completa, in ordine di priorità
 
@@ -156,9 +156,11 @@
 | **121** | 🔴 **NON INIZIATA** | 🤖 Io | **253** | **Tooltip su Presenta e Condividi — *ordine di Marco il 29/8*** | Stato: 🔴 NON INIZIATA. Tipi: ✨ nuova implementazione · ♿ accessibilità. Al passaggio del mouse (e al focus da tastiera) i due bottoni mostrano il tooltip classico con il testo completo dell'azione; si riusa la stringa… |
 | **122** | 🔴 **NON INIZIATA** | 🤖 Io | **254** | **Espandi immagine (outpainting) — *chiesta da Marco il 29/8; oggi è solo un bottone «in arrivo»*** | Stato: 🔴 NON INIZIATA. Tipi: ✨ nuova implementazione · 🤖 AI. Il bottone ai.expand esiste e dice «in arrivo ✨»: qui diventa vero — estendere un'immagine oltre i bordi verso il formato scelto, col provider che già genera… |
 | **123** | 🔴 **NON INIZIATA** | 🤖 Io | **255** | **La sezione App entra nel registro — *verificato da ZCode il 29/8: pannello esistente ma non registrato*** | Prove: la smoke resta verde a ogni card nuova. |
+| **124** | 🔴 **NON INIZIATA** | 🤖 Io | **256** | **Sottotitoli automatici — *dalla ricerca repo di Marco il 29/8*** | Stato: 🔴 NON INIZIATA. Tipi: ✨ nuova implementazione · 🎬 video. faster-whisper (MIT, trascrizione con timestamp) + WebAV (MIT, composizione browser): sottotitoli automatici nello Studio Video, testo modificabile, stile… |
+| **125** | 🔴 **NON INIZIATA** | 🤖 Io | **257** | **Voce narrante italiana (TTS) a crediti — *dalla ricerca repo di Marco il 29/8*** | Fuori confine: la clonazione di voce (consenso, anti-impersonazione) è una voce a parte e va da Marco. |
 
 <details>
-<summary><strong>Apri i dettagli completi delle 123 attività</strong></summary>
+<summary><strong>Apri i dettagli completi delle 125 attività</strong></summary>
 
 ### 1 · 132 · Modalità giorno/notte unica in tutto il sito — *chiesta da Marco il 13/8 dopo il collaudo di /roadmap*
 
@@ -422,7 +424,7 @@
 
 **Prossimo passo:** (b) La generazione vettoriale da una frase pretende un modello che produca tracciati, non pixel: va scelto, e va misurato quanto costa per immagine.
 
-**Confine completo:** Sono DUE lavori, e conviene tenerli separati. (a) Il vectorizer raster→SVG si fa in casa e non dipende da nessuno: nel repo non c'e' nulla del genere (nessun potrace/imagetracer), mentre l'export SVG vero esiste gia' (editor-exporters.ts). E' la meta' che possiamo consegnare da soli. (b) La generazione vettoriale da una frase pretende un modello che produca tracciati, non pixel: va scelto, e va misurato quanto costa per immagine. ⚠️ Perche' e' la piu' visibile: chi arriva da Illustrator prova subito «trasformo questo PNG in vettoriale», non trova il pulsante, e archivia Immaginia come «filtro per immagini». Il confine da non fingere consegnato: un SVG che si riapre nell'editor con i tracciati modificabili, non un PNG dentro un <image>.
+**Confine completo:** Sono DUE lavori, e conviene tenerli separati. (a) Il vectorizer raster→SVG si fa in casa e non dipende da nessuno: nel repo non c'e' nulla del genere (nessun potrace/imagetracer), mentre l'export SVG vero esiste gia' (editor-exporters.ts). E' la meta' che possiamo consegnare da soli. (b) La generazione vettoriale da una frase pretende un modello che produca tracciati, non pixel: va scelto, e va misurato quanto costa per immagine. ⚠️ Perche' e' la piu' visibile: chi arriva da Illustrator prova subito «trasformo questo PNG in vettoriale», non trova il pulsante, e archivia Immaginia come «filtro per immagini». Il confine da non fingere consegnato: un SVG che si riapre nell'editor con i tracciati modificabili, non un PNG dentro un <image>. | 29/8 — dalla ricerca repo di Marco: il motore candidato per il salto qualità della vettorializzazione è VTracer (MIT, PNG/JPG → SVG colorato compatto): da valutare come motore alternativo a imagetracerjs, con prove di fedeltà sui loghi veri.
 
 ---
 
@@ -1417,6 +1419,26 @@
 **Prossimo passo:** Prove: la smoke resta verde a ogni card nuova.
 
 **Confine completo:** Stato: 🟡 PARZIALE — il codice c'è e è provato, la voce ora formalizza e governa il seguito. Tipi: 🔧 tecnico · 📋 piano. Il pannello App (apps-sidebar.tsx, prova e2e/smoke-apps.mjs) esiste: card-strumento che aprono i pannelli veri, card-rotta verso le pagine. La voce tiene il registro del seguito: le funzioni nuove entrano come card di App invece di allargare la barra, e nessuna card può restare «in arrivo» senza una voce che la sviluppi. Prove: la smoke resta verde a ogni card nuova.
+
+---
+
+### 124 · 256 · Sottotitoli automatici — *dalla ricerca repo di Marco il 29/8*
+
+**🔴 NON INIZIATA** · **🤖 Io**
+
+**Prossimo passo:** Stato: 🔴 NON INIZIATA. Tipi: ✨ nuova implementazione · 🎬 video. faster-whisper (MIT, trascrizione con timestamp) + WebAV (MIT, composizione browser): sottotitoli automatici nello Studio Video, testo modificabile, stile…
+
+**Confine completo:** Stato: 🔴 NON INIZIATA. Tipi: ✨ nuova implementazione · 🎬 video. faster-whisper (MIT, trascrizione con timestamp) + WebAV (MIT, composizione browser): sottotitoli automatici nello Studio Video, testo modificabile, stile e posizione regolabili, export nell'MP4. Soglia browser dichiarata (Chrome 102+, ~50 KB gzip). Criteri: parlato → sottotitoli sincronizzati modificabili, esportati col video. Prove: e2e su video corto con parlato.
+
+---
+
+### 125 · 257 · Voce narrante italiana (TTS) a crediti — *dalla ricerca repo di Marco il 29/8*
+
+**🔴 NON INIZIATA** · **🤖 Io**
+
+**Prossimo passo:** Fuori confine: la clonazione di voce (consenso, anti-impersonazione) è una voce a parte e va da Marco.
+
+**Confine completo:** Stato: 🔴 NON INIZIATA. Tipi: ✨ nuova implementazione · 🤖 AI · 💰 piano. Qwen3-TTS (Apache-2.0, italiano esplicito): il testo diventa voce off per video e presentazioni, traccia audio della voce 160. A crediti nei piani superiori col cancello sul server. ⛔ Fuori confine: la clonazione di voce (consenso, anti-impersonazione) è una voce a parte e va da Marco. Criteri: testo → audio sulla timeline, crediti scalati e mostrati. Prove: e2e testo → traccia.
 
 ---
 

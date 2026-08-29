@@ -4875,6 +4875,8 @@ const CODA_CANONICA = [
   { voce: 253, nome: "tooltip presenta e condividi", stato: "Tooltip sui bottoni Presenta e Condividi", pubblica: null },
   { voce: 254, nome: "espandi immagine", stato: "Espandi immagine: dalla vetrina al vero", pubblica: null },
   { voce: 255, nome: "sezione app nel registro", stato: "La sezione App entra nel registro", pubblica: null },
+  { voce: 256, nome: "sottotitoli automatici", stato: "Sottotitoli automatici nel video", pubblica: null },
+  { voce: 257, nome: "voce narrante italiana tts", stato: "Voce narrante italiana (TTS) a crediti", pubblica: null },
   // ── 22/8, notte: sette voci MISURATE e non riparate dai tre cantieri in
   // parallelo. Tutte `pubblica: null`: sono difetti di contrasto e debiti di
   // nome, non promesse a chi usa Immaginia.
