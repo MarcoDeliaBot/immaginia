@@ -1,0 +1,101 @@
+{
+ "version": "5.3.0",
+ "objects": [
+  {
+   "type": "rect",
+   "name": "clip",
+   "left": 0,
+   "top": 0,
+   "width": 1240,
+   "height": 1754,
+   "fill": "#f8fafc",
+   "selectable": false,
+   "objectCaching": false
+  },
+  {
+   "type": "image",
+   "name": "foto",
+   "left": 80,
+   "top": 0,
+   "width": 1024,
+   "height": 576,
+   "scaleX": 1.0546875,
+   "scaleY": 1.0555555555555556,
+   "src": "/templates/foto/griglia-saldi-poster.jpg",
+   "crossOrigin": "anonymous",
+   "objectCaching": false
+  },
+  {
+   "type": "rect",
+   "name": "accento",
+   "left": 87,
+   "top": 704,
+   "width": 64,
+   "height": 8,
+   "objectCaching": false
+  },
+  {
+   "type": "textbox",
+   "text": "Saldi di fine stagione",
+   "originX": "left",
+   "originY": "top",
+   "fill": "#0f172a",
+   "fontFamily": "Oswald",
+   "fontSize": 72,
+   "fontWeight": "bold",
+   "textAlign": "left",
+   "width": 1066,
+   "left": 87,
+   "top": 732,
+   "objectCaching": false,
+   "ry": 0,
+   "rx": 0
+  },
+  {
+   "type": "textbox",
+   "text": "Fino al 50% su tutta la collezione · solo per una settimana",
+   "originX": "left",
+   "originY": "top",
+   "fill": "#0f172a",
+   "fontFamily": "Poppins",
+   "fontSize": 30,
+   "fontWeight": "normal",
+   "textAlign": "left",
+   "width": 1066,
+   "left": 87,
+   "top": 864,
+   "objectCaching": false,
+   "ry": 0,
+   "rx": 0
+  },
+  {
+   "type": "rect",
+   "name": "cta",
+   "left": 87,
+   "top": 1024,
+   "width": 360,
+   "height": 72,
+   "rx": 36,
+   "ry": 36,
+   "objectCaching": false
+  },
+  {
+   "type": "textbox",
+   "text": "Approfittane ora",
+   "originX": "left",
+   "originY": "top",
+   "fill": "#ffffff",
+   "fontFamily": "Poppins",
+   "fontSize": 26,
+   "fontWeight": "bold",
+   "textAlign": "left",
+   "width": 340,
+   "left": 111,
+   "top": 1046,
+   "objectCaching": false,
+   "ry": 0,
+   "rx": 0
+  }
+ ],
+ "background": "#f8fafc"
+}
