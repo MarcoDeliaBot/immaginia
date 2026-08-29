@@ -582,7 +582,6 @@ export const en = {
   "navbar.download.gif.error": "The GIF did not download: try again.",
 
 
-  "media.tab.music": "Music",
 
 
 
