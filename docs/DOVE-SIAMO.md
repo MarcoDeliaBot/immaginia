@@ -1659,3 +1659,12 @@ recente alla più antica. Il dettaglio e le prove restano in `ROADMAP.md`.
 ---
 
 *Generato da `scripts/genera-lista.mjs` leggendo `ROADMAP.md`.*
+
+## 29 agosto 2026 — voci nuove nel ramo `voce-245-stili` (in attesa di pubblicazione)
+
+- **voce 245**: gli stili di testo (40 preset + 108 coppie) su database con semina idempotente e CRUD Admin
+- **voce 242**: le immagini di /genera-immagini portano prompt, formato, stile, modello, tempo e autore nel campo note del progetto
+- **voce 238**: musiche libere Openverse (CC0/CC-BY) nello Studio Video, senza chiavi
+- **voce 246**: Iconify nel pannello Elementi (~219.000 icone, tab locale/online, cache ricerche) · upscale 2x/4x/8x con i tempi detti prima · palette da immagine nella tavolozza del documento
+
+In attesa: 20 foto AI per i template (HF_TOKEN), scelta collezioni OFL, prove vive a deploy (v66/v67 e note generazioni).
