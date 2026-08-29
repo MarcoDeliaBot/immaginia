@@ -36,14 +36,22 @@ check(
 // inserita. Come il grafico, non ha una voce nella barra laterale — ci si
 // arriva dalla tabella selezionata — quindi i conteggi della rail qui sotto
 // restano fermi, ed è proprio quello che devono dire.
-check(EDITOR_PLUGIN_MANIFEST.length === 35, "tutti i 35 strumenti esistenti sono registrati");
+// 36 dal 29/8 (Fase 2, richiesta Marco): le App — l'ULTIMA voce della rail.
+// Da qui in poi le funzioni aggiuntive del censimento entrano nel pannello
+// App, NON allungano la barra: questi conteggi sono la contromisura.
+check(EDITOR_PLUGIN_MANIFEST.length === 36, "tutti i 36 strumenti esistenti sono registrati");
 check(
-  EDITOR_PLUGIN_MANIFEST.filter(({ panel }) => panel).length === 34,
+  EDITOR_PLUGIN_MANIFEST.filter(({ panel }) => panel).length === 35,
   "ogni strumento tranne Seleziona possiede un pannello dichiarato",
 );
 check(
-  EDITOR_RAIL_PLUGINS.length === 20 && EDITOR_CONFIGURABLE_RAIL_PLUGINS.length === 19,
-  "la rail conserva 18 voci configurabili più Impostazioni sempre accessibile",
+  EDITOR_RAIL_PLUGINS.length === 21 && EDITOR_CONFIGURABLE_RAIL_PLUGINS.length === 20,
+  "la rail conserva 19 voci configurabili più Impostazioni sempre accessibile",
+);
+check(
+  getEditorPlugin("apps")?.rail?.testId === "sidebar-apps" &&
+    getEditorPlugin("apps")?.rail?.defaultVisible === true,
+  "le App sono l'ultimo pulsante, trovabile senza preferenze",
 );
 check(
   getEditorPlugin("settings")?.rail?.configurable === false &&

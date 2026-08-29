@@ -3266,5 +3266,18 @@
     "da",
     "nl",
     "sk"
+  ],
+  "rail.apps": [
+    "de",
+    "mt",
+    "nl"
+  ],
+  "apps.title": [
+    "de",
+    "mt",
+    "nl"
+  ],
+  "apps.icone.t": [
+    "de"
   ]
 }
