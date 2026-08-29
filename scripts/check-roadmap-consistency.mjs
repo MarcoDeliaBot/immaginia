@@ -4875,6 +4875,8 @@ const CODA_CANONICA = [
   { voce: 263, nome: "link veloce al progetto pubblicato", stato: "Nel toast di pubblicazione, il link veloce per aprire il progetto pubblicato", pubblica: null },
   { voce: 264, nome: "admin stili anteprima e collassabile", stato: "Admin, stili di testo: anteprima in tempo reale e sezione collassabile", pubblica: null },
   { voce: 265, nome: "il blog si scrive con l'ai", stato: "Il Blog si scrive con l&rsquo;AI", pubblica: null },
+  { voce: 266, nome: "generazione in serie da csv", stato: "Generazione in serie: modello + CSV = cento file pronti", pubblica: null },
+  { voce: 267, nome: "modalità stampa unità bleed guide", stato: "Modalità stampa: unità mm/pollici, bleed e guide trascinabili", pubblica: null },
   // ── 22/8, notte: sette voci MISURATE e non riparate dai tre cantieri in
   // parallelo. Tutte `pubblica: null`: sono difetti di contrasto e debiti di
   // nome, non promesse a chi usa Immaginia.

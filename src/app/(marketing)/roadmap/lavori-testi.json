@@ -478,13 +478,6 @@
     },
     {
       "voci": [
-        "254"
-      ],
-      "en": "Expand image: grow a picture beyond its borders into the format you choose, without cutting anything away",
-      "it": "Espandi immagine: allarga una foto oltre i suoi bordi verso il formato che scegli, senza tagliare via niente"
-    },
-    {
-      "voci": [
         "256"
       ],
       "en": "Automatic subtitles: your video's speech becomes editable, synchronized captions without uploading the video anywhere",
@@ -510,6 +503,20 @@
       ],
       "en": "AI-written blog posts: give the topic, title and tags, answer two quick questions, and get a complete SEO article with generated, properly tagged images — ready for your review",
       "it": "Articoli del blog scritti con l'AI: dai argomento, titolo e tags, rispondi a due domande rapide e ottieni un articolo SEO completo con immagini generate ed etichettate — pronto per la tua revisione"
+    },
+    {
+      "voci": [
+        "266"
+      ],
+      "en": "Batch generate: one template plus a spreadsheet becomes a hundred ready files — certificates, badges, invitations for everyone on your list",
+      "it": "Generazione in serie: un template più un foglio di calcolo diventa cento file pronti — attestati, tessere, inviti per ognuno della tua lista"
+    },
+    {
+      "voci": [
+        "267"
+      ],
+      "en": "Print mode: switch to millimetres or inches, see the bleed area that printers cut away, and drag guides that snap your layout into place",
+      "it": "Modalità stampa: passi a millimetri o pollici, vedi l'area di taglio che la stampante porta via e trascini le guide che agganciano il tuo layout"
     }
   ]
 }
