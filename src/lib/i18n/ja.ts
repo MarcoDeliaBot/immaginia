@@ -2758,4 +2758,5 @@ export const ja: Record<TranslationKey, string> = {
   "props.upscale.tempo": "2x は数秒。4x と 8x は忍耐が必要（コーヒー一杯分）。",
   "animate.kind.rimbalzo": "バウンス",
   "animate.duration": "時間の長さ",
+  "media.tab.music": "音楽",
 };

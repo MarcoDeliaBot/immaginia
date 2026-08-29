@@ -2846,4 +2846,5 @@ export const ca: Record<TranslationKey, string> = {
   "props.upscale.tempo": "2x triga segons; 4x i 8x demanen paciència (fins a un cafè).",
   "animate.kind.rimbalzo": "Rebot",
   "animate.duration": "Durada",
+  "media.tab.music": "Música",
 };

@@ -2843,4 +2843,5 @@ export const ru: Record<TranslationKey, string> = {
   "props.upscale.tempo": "2x занимает секунды; 4x и 8x просят терпения (до чашки кофе).",
   "animate.kind.rimbalzo": "Отскок",
   "animate.duration": "Длительность",
+  "media.tab.music": "Музыка",
 };

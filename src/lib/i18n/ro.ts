@@ -2846,4 +2846,5 @@ export const ro: Record<TranslationKey, string> = {
   "props.upscale.tempo": "2x durează secunde; 4x și 8x cer răbdare (până la o cafea).",
   "animate.kind.rimbalzo": "Rebond",
   "animate.duration": "Durată",
+  "media.tab.music": "Muzică",
 };

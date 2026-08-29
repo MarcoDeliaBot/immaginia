@@ -2846,4 +2846,5 @@ export const uk: Record<TranslationKey, string> = {
   "props.upscale.tempo": "2x триває секунди; 4x і 8x просять терпіння (до кави).",
   "animate.kind.rimbalzo": "Відскок",
   "animate.duration": "Тривалість",
+  "media.tab.music": "Музика",
 };

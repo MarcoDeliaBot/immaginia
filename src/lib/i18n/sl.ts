@@ -2846,4 +2846,5 @@ export const sl: Record<TranslationKey, string> = {
   "props.upscale.tempo": "2x traja sekunde; 4x in 8x zahtevata potrpenje (do kave).",
   "animate.kind.rimbalzo": "Odboj",
   "animate.duration": "Trajanje",
+  "media.tab.music": "Glasba",
 };

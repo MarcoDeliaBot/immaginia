@@ -2846,4 +2846,5 @@ export const el: Record<TranslationKey, string> = {
   "props.upscale.tempo": "Το 2x χρειάζεται δευτερόλεπτα· το 4x και το 8x ζητούν υπομονή (μέχρι έναν καφέ).",
   "animate.kind.rimbalzo": "Αναπήδηση",
   "animate.duration": "Διάρκεια",
+  "media.tab.music": "Μουσική",
 };

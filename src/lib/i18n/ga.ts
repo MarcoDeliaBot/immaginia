@@ -2846,4 +2846,5 @@ export const ga: Record<TranslationKey, string> = {
   "props.upscale.tempo": "Tógann 2x soicindí; éilíonn 4x agus 8x foighne (go dtí caife).",
   "animate.kind.rimbalzo": "Preab",
   "animate.duration": "Fad",
+  "media.tab.music": "Ceol",
 };

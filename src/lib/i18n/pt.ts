@@ -2846,4 +2846,5 @@ export const pt: Record<TranslationKey, string> = {
   "props.upscale.tempo": "2x demora segundos; 4x e 8x pedem paciência (até um café).",
   "animate.kind.rimbalzo": "Quique",
   "animate.duration": "Duração",
+  "media.tab.music": "Música",
 };

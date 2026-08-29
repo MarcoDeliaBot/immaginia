@@ -24,6 +24,7 @@ import { usePaywall } from "@/features/subscriptions/hooks/use-paywall";
 import { caricaImmagine, caricaVideo, preparaVideo } from "@/features/storage/carica";
 import { annunciaDopoInserimento } from "@/features/editor/utils/editor-annuncio";
 import { MAX_UPLOAD_MB, MAX_VIDEO_MB } from "@/lib/upload-limits";
+import { MusicaMedia } from "./musica-media";
 
 // Attribuzione richiesta dalle linee guida Unsplash
 const UTM = "?utm_source=immaginia&utm_medium=referral";
@@ -203,7 +204,7 @@ export const ImageSidebar = ({ editor, activeTool, onChangeActiveTool }: ImageSi
   const { shouldBlock } = usePaywall();
   // VOCE 237: il pannello diventa MEDIA — foto, video, e le due strade che
   // vivono già in Elementi (icone e forme) a un tocco.
-  const [tab, setTab] = useState<"foto" | "video">("foto");
+  const [tab, setTab] = useState<"foto" | "video" | "musica">("foto");
   const [term, setTerm] = useState("");
   const [query, setQuery] = useState("");
 
@@ -298,14 +299,15 @@ export const ImageSidebar = ({ editor, activeTool, onChangeActiveTool }: ImageSi
       )}
     >
       <ToolSidebarHeader title={t("images.title")} description={t("images.desc")} />
-      {/* VOCE 237: le due raccolte nostre (foto e video) come tab; icone e
-          forme vivono in Elementi e i due tasti portano là — una copia sola
-          delle 12.294 icone, mai due. */}
-      <div className="grid grid-cols-4 gap-1 px-4 pb-3" data-testid="media-tabs">
+      {/* VOCE 252: tre sole tab — Foto, Video, Musica. Icone e forme tornano
+          in Elementi (un posto solo, voce 237). La Musica usa la strada della
+          voce 238: ricerca Openverse senza chiavi, anteprima, download. */}
+      <div className="grid grid-cols-3 gap-1 px-4 pb-3" data-testid="media-tabs">
         {(
           [
             ["foto", "media.tab.photo"],
             ["video", "media.tab.video"],
+            ["musica", "media.tab.music"],
           ] as const
         ).map(([chiave, etichetta]) => (
           <button
@@ -324,22 +326,6 @@ export const ImageSidebar = ({ editor, activeTool, onChangeActiveTool }: ImageSi
             {t(etichetta)}
           </button>
         ))}
-        <button
-          type="button"
-          data-testid="media-tab-icons"
-          onClick={() => onChangeActiveTool("shapes")}
-          className="rounded-md py-1.5 text-[12px] font-medium text-muted-foreground transition hover:text-foreground"
-        >
-          {t("media.tab.icons")}
-        </button>
-        <button
-          type="button"
-          data-testid="media-tab-shapes"
-          onClick={() => onChangeActiveTool("shapes")}
-          className="rounded-md py-1.5 text-[12px] font-medium text-muted-foreground transition hover:text-foreground"
-        >
-          {t("media.tab.shapes")}
-        </button>
       </div>
       {tab === "foto" && (
       <>
@@ -588,6 +574,7 @@ export const ImageSidebar = ({ editor, activeTool, onChangeActiveTool }: ImageSi
       </ScrollArea>
       </>)}
       {tab === "video" && <VideoTab editor={editor} lang={lang} />}
+      {tab === "musica" && <MusicaMedia />}
       <ToolSidebarClose onClick={onClose} />
     </aside>
   );
