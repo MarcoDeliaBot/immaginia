@@ -2711,4 +2711,12 @@ export const ja: Record<TranslationKey, string> = {
   "shapes.iconify.desc": "オープンライセンスのコレクションから {tot} 超のSVGアイコンをウェブで検索。",
   "shapes.iconify.licenses": "Immaginia がオープンライセンスのコレクションから選定: {licenze}",
   "shapes.iconify.licenses.aria": "Iconify コレクションのライセンス",
+  "elab.vectorizza": "画像をベクトル化しています…",
+  "props.vectorizza.action": "SVGにベクトル化",
+  "props.vectorizza.busy": "輪郭をトレース中…",
+  "props.vectorizza.done": "完了：編集可能なベクター画像になりました。",
+  "props.vectorizza.desc": "写真を色替えできるSVGパスに変換します。",
+  "props.vectorizza.preset.logo": "スタイル：ロゴ",
+  "props.vectorizza.preset.disegno": "スタイル：イラスト",
+  "props.vectorizza.preset.foto": "スタイル：写真",
 };

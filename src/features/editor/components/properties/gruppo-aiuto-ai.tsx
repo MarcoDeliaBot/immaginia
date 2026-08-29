@@ -1,7 +1,7 @@
 "use client";
 
 import { fabric } from "fabric";
-import { Layers, Sparkles, SquareSplitHorizontal } from "lucide-react";
+import { Layers, PenTool, Sparkles, SquareSplitHorizontal } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
 import { isText } from "@/features/editor/components/properties/property-labels";
@@ -38,6 +38,11 @@ export const GruppoAiutoAi = ({
   upscaling,
   upMsg,
   onUpscale,
+  vectorizzando,
+  vecMsg,
+  onVectorizza,
+  presetVectorizza,
+  onPresetVectorizza,
   ocrBusy,
   ocrMsg,
   onOcr,
@@ -57,6 +62,11 @@ export const GruppoAiutoAi = ({
   upscaling: boolean;
   upMsg: string | null;
   onUpscale: () => void;
+  vectorizzando: boolean;
+  vecMsg: string | null;
+  onVectorizza: () => void;
+  presetVectorizza: "logo" | "disegno" | "foto";
+  onPresetVectorizza: (v: "logo" | "disegno" | "foto") => void;
   ocrBusy: boolean;
   ocrMsg: string;
   onOcr: () => void;
@@ -131,6 +141,42 @@ export const GruppoAiutoAi = ({
           </Button>
           {upMsg && (
             <p className="text-[13px] text-muted-foreground leading-snug">{upMsg}</p>
+          )}
+          {/* ── VECTORIZZA (censimento bucket 1): foto → tracciati SVG ──
+              Lo stile si sceglie PRIMA: i tre preset sono tre calibrature di
+              colori e soglie, e la scelta resta un comando puro (nessuna
+              conversione finche' non si preme il pulsante). */}
+          <select
+            value={presetVectorizza}
+            onChange={(e) => onPresetVectorizza(e.target.value as "logo" | "disegno" | "foto")}
+            disabled={vectorizzando}
+            data-testid="vectorizza-preset"
+            className="h-9 rounded-md border bg-transparent px-2 text-xs"
+            aria-label={t("props.vectorizza.action")}
+          >
+            <option value="logo">{t("props.vectorizza.preset.logo")}</option>
+            <option value="disegno">{t("props.vectorizza.preset.disegno")}</option>
+            <option value="foto">{t("props.vectorizza.preset.foto")}</option>
+          </select>
+          <Button
+            variant="outline"
+            className="w-full justify-start gap-2"
+            disabled={vectorizzando}
+            onClick={onVectorizza}
+            data-testid="vectorizza-action"
+          >
+            <PenTool className="size-4 text-marchio-testo" />
+            {vectorizzando ? t("props.vectorizza.busy") : t("props.vectorizza.action")}
+          </Button>
+          {vecMsg && (
+            <p className="text-[13px] text-muted-foreground leading-snug" data-testid="vectorizza-msg">
+              {vecMsg}
+            </p>
+          )}
+          {!vecMsg && (
+            <p className="text-[13px] text-muted-foreground leading-snug">
+              {t("props.vectorizza.desc")}
+            </p>
           )}
           <Button
             variant="outline"

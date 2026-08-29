@@ -2799,4 +2799,12 @@ export const ro: Record<TranslationKey, string> = {
   "shapes.iconify.desc": "Peste {tot} pictograme SVG din colecții cu licență deschisă — căutate pe web.",
   "shapes.iconify.licenses": "Alese de Immaginia dintre colecțiile cu licență deschisă: {licenze}",
   "shapes.iconify.licenses.aria": "Licențele colecțiilor Iconify",
+  "elab.vectorizza": "Vectorizează imaginea…",
+  "props.vectorizza.action": "Vectorizează în SVG",
+  "props.vectorizza.busy": "Trasează contururile…",
+  "props.vectorizza.done": "Gata: acum este un desen vectorial editabil.",
+  "props.vectorizza.desc": "Transformă fotografia în trasee SVG recolorabile.",
+  "props.vectorizza.preset.logo": "Stil: logo",
+  "props.vectorizza.preset.disegno": "Stil: desen",
+  "props.vectorizza.preset.foto": "Stil: foto",
 };

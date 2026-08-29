@@ -2799,4 +2799,12 @@ export const lt: Record<TranslationKey, string> = {
   "shapes.iconify.desc": "Daugiau nei {tot} SVG piktogramų iš kolekcijų su atvira licencija — ieškoma internete.",
   "shapes.iconify.licenses": "Immaginia pasirinko iš kolekcijų su atvira licencija: {licenze}",
   "shapes.iconify.licenses.aria": "Iconify rinkinių licencijos",
+  "elab.vectorizza": "Vektorizuojamas vaizdas…",
+  "props.vectorizza.action": "Konvertuoti į SVG",
+  "props.vectorizza.busy": "Seku kontūras…",
+  "props.vectorizza.done": "Atlikta: dabar tai redaguojamas vektorinis piešinys.",
+  "props.vectorizza.desc": "Paverčia nuotrauką perspalvintinas SVG linijomis.",
+  "props.vectorizza.preset.logo": "Stilius: logotipas",
+  "props.vectorizza.preset.disegno": "Stilius: piešinys",
+  "props.vectorizza.preset.foto": "Stilius: nuotrauka",
 };

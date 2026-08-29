@@ -2799,4 +2799,12 @@ export const mt: Record<TranslationKey, string> = {
   "shapes.iconify.desc": "Iktar minn {tot} ikona SVG minn kollezzjonijiet b'liċenzja miftuħa — tfittex fuq il-web.",
   "shapes.iconify.licenses": "Magħżula minn Immaginia fost kollezzjonijiet b'liċenzja miftuħa: {licenze}",
   "shapes.iconify.licenses.aria": "Liċenzji tal-kollezzjonijiet Iconify",
+  "elab.vectorizza": "Inqabbad l-immagini f'vetturi…",
+  "props.vectorizza.action": "Baddel f'SVG",
+  "props.vectorizza.busy": "Insegwi l-kontorni…",
+  "props.vectorizza.done": "Sar: issa huwa tpinġija vettorjali li tista' teditja.",
+  "props.vectorizza.desc": "Ittrasformi r-ritratt f'kontorni SVG li tista' terġa' tpinġihom.",
+  "props.vectorizza.preset.logo": "Stil: logo",
+  "props.vectorizza.preset.disegno": "Stil: tpinġija",
+  "props.vectorizza.preset.foto": "Stil: ritratt",
 };

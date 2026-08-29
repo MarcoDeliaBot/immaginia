@@ -2799,4 +2799,12 @@ export const sk: Record<TranslationKey, string> = {
   "shapes.iconify.desc": "Viac ako {tot} SVG ikoniek z kolekcií s otvorenou licenciou — hľadá sa na webe.",
   "shapes.iconify.licenses": "Vybrané projektom Immaginia z kolekcií s otvorenou licenciou: {licenze}",
   "shapes.iconify.licenses.aria": "Licencie kolekcií Iconify",
+  "elab.vectorizza": "Vektorizujem obrázok…",
+  "props.vectorizza.action": "Previesť na SVG",
+  "props.vectorizza.busy": "Sledujem obrysy…",
+  "props.vectorizza.done": "Hotovo: teraz je to upraviteľná vektorová kresba.",
+  "props.vectorizza.desc": "Zmení fotografiu na prefarbiteľné SVG čiary.",
+  "props.vectorizza.preset.logo": "Štýl: logo",
+  "props.vectorizza.preset.disegno": "Štýl: kresba",
+  "props.vectorizza.preset.foto": "Štýl: fotka",
 };

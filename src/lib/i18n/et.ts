@@ -2799,4 +2799,12 @@ export const et: Record<TranslationKey, string> = {
   "shapes.iconify.desc": "Üle {tot} SVG-ikooni avatud litsentsiga kogudest, otsitakse veebist.",
   "shapes.iconify.licenses": "Immaginia valik avatud litsentsiga kogude hulgast: {licenze}",
   "shapes.iconify.licenses.aria": "Iconify kogude litsentsid",
+  "elab.vectorizza": "Vektoriseerin pilti…",
+  "props.vectorizza.action": "Teisenda SVG-ks",
+  "props.vectorizza.busy": "Jälgin kontuure…",
+  "props.vectorizza.done": "Valmis: nüüd on see redigeeritav vektorjoonistus.",
+  "props.vectorizza.desc": "Muudab foto värvilisteks SVG-kõverateks, mida saab ümber värvida.",
+  "props.vectorizza.preset.logo": "Stiil: logo",
+  "props.vectorizza.preset.disegno": "Stiil: joonistus",
+  "props.vectorizza.preset.foto": "Stiil: foto",
 };

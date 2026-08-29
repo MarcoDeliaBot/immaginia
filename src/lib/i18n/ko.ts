@@ -2711,4 +2711,12 @@ export const ko: Record<TranslationKey, string> = {
   "shapes.iconify.desc": "오픈 라이선스 컬렉션의 {tot}개 이상 SVG 아이콘을 웹에서 검색합니다.",
   "shapes.iconify.licenses": "Immaginia가 오픈 라이선스 컬렉션에서 선택: {licenze}",
   "shapes.iconify.licenses.aria": "Iconify 컬렉션 라이선스",
+  "elab.vectorizza": "이미지를 벡터화하는 중…",
+  "props.vectorizza.action": "SVG로 벡터화",
+  "props.vectorizza.busy": "윤곽선 추적 중…",
+  "props.vectorizza.done": "완료: 이제 편집 가능한 벡터 드로잉입니다.",
+  "props.vectorizza.desc": "사진을 다시 색칠할 수 있는 SVG 경로로 바꿉니다.",
+  "props.vectorizza.preset.logo": "스타일: 로고",
+  "props.vectorizza.preset.disegno": "스타일: 드로잉",
+  "props.vectorizza.preset.foto": "스타일: 사진",
 };

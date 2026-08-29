@@ -2799,4 +2799,12 @@ export const lv: Record<TranslationKey, string> = {
   "shapes.iconify.desc": "Vairāk nekā {tot} SVG ikonas no atvērtas licences kolekcijām — meklē tīmeklī.",
   "shapes.iconify.licenses": "Izvēlējās Immaginia no atvērtas licences kolekcijām: {licenze}",
   "shapes.iconify.licenses.aria": "Iconify kolekciju licences",
+  "elab.vectorizza": "Vektorizēju attēlu…",
+  "props.vectorizza.action": "Vektorizēt SVG formātā",
+  "props.vectorizza.busy": "Izsekoju kontūras…",
+  "props.vectorizza.done": "Gatavs: tagad tas ir rediģējams vektoru zīmējums.",
+  "props.vectorizza.desc": "Pārvērš fotogrāfiju pārkrāsojamās SVG līnijās.",
+  "props.vectorizza.preset.logo": "Stils: logotips",
+  "props.vectorizza.preset.disegno": "Stils: zīmējums",
+  "props.vectorizza.preset.foto": "Stils: fotogrāfija",
 };

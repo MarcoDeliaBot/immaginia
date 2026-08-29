@@ -2799,4 +2799,12 @@ export const hu: Record<TranslationKey, string> = {
   "shapes.iconify.desc": "Több mint {tot} SVG-ikon nyílt licencű gyűjteményekből — az interneten keressük.",
   "shapes.iconify.licenses": "Az Immaginia választotta nyílt licencű gyűjteményekből: {licenze}",
   "shapes.iconify.licenses.aria": "Az Iconify-gyűjtemények licencei",
+  "elab.vectorizza": "A kép vektorizálása…",
+  "props.vectorizza.action": "Átalakítás SVG-vé",
+  "props.vectorizza.busy": "A körvonalak követése…",
+  "props.vectorizza.done": "Kész: most már szerkeszthető vektoros rajz.",
+  "props.vectorizza.desc": "A fotót újraszínezhető SVG-vonalakká alakítja.",
+  "props.vectorizza.preset.logo": "Stílus: logó",
+  "props.vectorizza.preset.disegno": "Stílus: rajz",
+  "props.vectorizza.preset.foto": "Stílus: fotó",
 };

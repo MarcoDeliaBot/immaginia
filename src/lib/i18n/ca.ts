@@ -2799,4 +2799,12 @@ export const ca: Record<TranslationKey, string> = {
   "shapes.iconify.desc": "Més de {tot} icones SVG de col·leccions amb llicència oberta, cercades al web.",
   "shapes.iconify.licenses": "Escollides per Immaginia entre col·leccions amb llicència oberta: {licenze}",
   "shapes.iconify.licenses.aria": "Llicències de les col·leccions Iconify",
+  "elab.vectorizza": "Vectoritzant la imatge…",
+  "props.vectorizza.action": "Vectoritza a SVG",
+  "props.vectorizza.busy": "Traçant els contorns…",
+  "props.vectorizza.done": "Fet: ara és un dibuix vectorial editable.",
+  "props.vectorizza.desc": "Converteix la foto en traçats SVG acoloribles.",
+  "props.vectorizza.preset.logo": "Estil: logotip",
+  "props.vectorizza.preset.disegno": "Estil: dibuix",
+  "props.vectorizza.preset.foto": "Estil: fotografia",
 };

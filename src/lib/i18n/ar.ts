@@ -2711,4 +2711,12 @@ export const ar: Record<TranslationKey, string> = {
   "shapes.iconify.desc": "أكثر من {tot} أيقونة SVG من مجموعات برخصة مفتوحة، نبحث بها في الويب.",
   "shapes.iconify.licenses": "اختارها Immaginia من بين المجموعات ذات الرخص المفتوحة: {licenze}",
   "shapes.iconify.licenses.aria": "تراخيص مجموعات Iconify",
+  "elab.vectorizza": "أحوّل الصورة إلى متجهات…",
+  "props.vectorizza.action": "حوّل إلى SVG متجهي",
+  "props.vectorizza.busy": "أتابع الحدود…",
+  "props.vectorizza.done": "تم: أصبح الآن رسماً متجهياً قابلاً للتحرير.",
+  "props.vectorizza.desc": "يحوّل الصورة إلى مسارات SVG ملوّنة يمكنك إعادة تلوينها.",
+  "props.vectorizza.preset.logo": "النمط: شعار",
+  "props.vectorizza.preset.disegno": "النمط: رسم",
+  "props.vectorizza.preset.foto": "النمط: صورة",
 };

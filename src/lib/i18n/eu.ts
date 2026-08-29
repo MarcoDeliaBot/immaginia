@@ -2799,4 +2799,12 @@ export const eu: Record<TranslationKey, string> = {
   "shapes.iconify.desc": "{tot} SVG ikono baino gehiago lizentzia irekiko bildumetatik — webean bilatuta.",
   "shapes.iconify.licenses": "Immaginiak hautatuak, lizentzia irekidun bildumetatik: {licenze}",
   "shapes.iconify.licenses.aria": "Iconify bildumen lizentziak",
+  "elab.vectorizza": "Irudia bektoretzen…",
+  "props.vectorizza.action": "Bihurtu SVGra",
+  "props.vectorizza.busy": "Zirriborroak aztertzen…",
+  "props.vectorizza.done": "Prest: orain bektore-dibu editagarria da.",
+  "props.vectorizza.desc": "Argazkia kolorez alda daitezkeen SVG bide bihurtzen du.",
+  "props.vectorizza.preset.logo": "Estiloa: logotipoa",
+  "props.vectorizza.preset.disegno": "Estiloa: marrazkia",
+  "props.vectorizza.preset.foto": "Estiloa: argazkia",
 };

@@ -986,4 +986,12 @@ export const enEditor = {
   "shapes.iconify.desc": "Over {tot} SVG icons from open-licence collections, searched on the web.",
   "shapes.iconify.licenses": "Chosen by Immaginia among open-licence collections: {licenze}",
   "shapes.iconify.licenses.aria": "Iconify collection licences",
+  "elab.vectorizza": "Vectorizing the image…",
+  "props.vectorizza.action": "Vectorize into SVG",
+  "props.vectorizza.busy": "Tracing the outlines…",
+  "props.vectorizza.done": "Done: it is now an editable vector drawing.",
+  "props.vectorizza.desc": "Turns the photo into coloured SVG paths you can recolour.",
+  "props.vectorizza.preset.logo": "Style: logo",
+  "props.vectorizza.preset.disegno": "Style: drawing",
+  "props.vectorizza.preset.foto": "Style: photo",
 } as const;

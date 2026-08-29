@@ -2799,4 +2799,12 @@ export const ga: Record<TranslationKey, string> = {
   "shapes.iconify.desc": "Níos mó ná {tot} deilbhín SVG ó bhailiúcháin faoi cheadúnas oscailte — cuardaíonn sé ar an ngréasán.",
   "shapes.iconify.licenses": "Roghnaithe ag Immaginia ó bhailiúcháin faoi cheadúnas oscailte: {licenze}",
   "shapes.iconify.licenses.aria": "Ceadúnais bhailiúcháin Iconify",
+  "elab.vectorizza": "Ag veicteoiriú na híomhá…",
+  "props.vectorizza.action": "Veicteoirigh go SVG",
+  "props.vectorizza.busy": "Ag rianú na gcríoch…",
+  "props.vectorizza.done": "Déanta: is líníocht veicteoir in-eagarthóir é anois.",
+  "props.vectorizza.desc": "Tiontaíonn sé an ghrianghraf i gconairí SVG a athdhathfar.",
+  "props.vectorizza.preset.logo": "Stíl: lógó",
+  "props.vectorizza.preset.disegno": "Stíl: líníocht",
+  "props.vectorizza.preset.foto": "Stíl: grianghraf",
 };

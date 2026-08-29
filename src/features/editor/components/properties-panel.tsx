@@ -13,6 +13,7 @@ import { straightPathPoints } from "@/features/editor/utils/round-corners";
 import { VideoAnteprima } from "./properties/video-anteprima";
 import type { FrameName } from "@/features/editor/utils/frames";
 import { useUpscale } from "./properties/use-upscale";
+import { useVectorizza } from "./properties/use-vectorizza";
 import { decomposeFlatImage } from "@/lib/magic-layers";
 import { useWriteText } from "@/features/ai/api/use-write-text";
 import { useTranslateText } from "@/features/ai/api/use-translate-text";
@@ -226,6 +227,13 @@ export const PropertiesPanel = ({
     commit,
     t,
   });
+  const {
+    vectorizzando,
+    vecMsg,
+    onVectorizza,
+    preset: presetVectorizza,
+    setPreset: onPresetVectorizza,
+  } = useVectorizza({ canvas: editor?.canvas, commit, t });
   const selectedText = () => {
     const o = editor?.canvas.getActiveObject() as any;
     return o && isText(o.type) ? (o.text as string) ?? "" : "";
@@ -533,6 +541,11 @@ export const PropertiesPanel = ({
             upscaling={upscaling}
             upMsg={upMsg}
             onUpscale={onUpscale}
+            vectorizzando={vectorizzando}
+            vecMsg={vecMsg}
+            onVectorizza={onVectorizza}
+            presetVectorizza={presetVectorizza}
+            onPresetVectorizza={onPresetVectorizza}
             ocrBusy={ocrBusy}
             ocrMsg={ocrMsg}
             onOcr={onOcr}

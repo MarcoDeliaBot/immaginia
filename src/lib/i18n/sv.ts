@@ -2799,4 +2799,12 @@ export const sv: Record<TranslationKey, string> = {
   "shapes.iconify.desc": "Över {tot} SVG-ikoner från samlingar med öppen licens — söks på nätet.",
   "shapes.iconify.licenses": "Valda av Immaginia bland samlingar med öppen licens: {licenze}",
   "shapes.iconify.licenses.aria": "Licenser för Iconify-samlingar",
+  "elab.vectorizza": "Vektoriserar bilden…",
+  "props.vectorizza.action": "Vektorisera till SVG",
+  "props.vectorizza.busy": "Spårar konturerna…",
+  "props.vectorizza.done": "Klart: nu är det en redigerbar vektorritning.",
+  "props.vectorizza.desc": "Gör om fotoet till färgbara SVG-kurvor.",
+  "props.vectorizza.preset.logo": "Stil: logotyp",
+  "props.vectorizza.preset.disegno": "Stil: teckning",
+  "props.vectorizza.preset.foto": "Stil: foto",
 };

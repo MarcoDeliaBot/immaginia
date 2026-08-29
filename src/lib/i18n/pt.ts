@@ -2799,4 +2799,12 @@ export const pt: Record<TranslationKey, string> = {
   "shapes.iconify.desc": "Mais de {tot} ícones SVG de coleções com licença aberta, pesquisados na web.",
   "shapes.iconify.licenses": "Escolhidas pela Immaginia entre coleções com licença aberta: {licenze}",
   "shapes.iconify.licenses.aria": "Licenças das coleções Iconify",
+  "elab.vectorizza": "A vetorizar a imagem…",
+  "props.vectorizza.action": "Vetorizar em SVG",
+  "props.vectorizza.busy": "A traçar os contornos…",
+  "props.vectorizza.done": "Feito: agora é um desenho vetorial editável.",
+  "props.vectorizza.desc": "Transforma a foto em traços SVG recoloríveis.",
+  "props.vectorizza.preset.logo": "Estilo: logotipo",
+  "props.vectorizza.preset.disegno": "Estilo: desenho",
+  "props.vectorizza.preset.foto": "Estilo: foto",
 };

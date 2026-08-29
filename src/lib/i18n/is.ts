@@ -2799,4 +2799,12 @@ export const is: Record<TranslationKey, string> = {
   "shapes.iconify.desc": "Yfir {tot} SVG-tákn úr söfnum með opna leyfi — leitað á netinu.",
   "shapes.iconify.licenses": "Valið af Immaginia úr söfnum með opna leyfi: {licenze}",
   "shapes.iconify.licenses.aria": "Leyfi Iconify-safna",
+  "elab.vectorizza": "Vektora myndina…",
+  "props.vectorizza.action": "Umbreyta í SVG",
+  "props.vectorizza.busy": "Rek útlínur…",
+  "props.vectorizza.done": "Búið: nú er þetta breytileg vigurteikning.",
+  "props.vectorizza.desc": "Breytir myndinni í litarefna SVG-leiðir sem hægt er að lita.",
+  "props.vectorizza.preset.logo": "Stíll: vörumerki",
+  "props.vectorizza.preset.disegno": "Stíll: teikning",
+  "props.vectorizza.preset.foto": "Stíll: ljósmynd",
 };

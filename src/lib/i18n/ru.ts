@@ -2796,4 +2796,12 @@ export const ru: Record<TranslationKey, string> = {
   "shapes.iconify.desc": "Более {tot} значков SVG из коллекций с открытой лицензией — поиск в интернете.",
   "shapes.iconify.licenses": "Выбрано Immaginia среди коллекций с открытой лицензией: {licenze}",
   "shapes.iconify.licenses.aria": "Лицензии коллекций Iconify",
+  "elab.vectorizza": "Векторизую изображение…",
+  "props.vectorizza.action": "Векторизовать в SVG",
+  "props.vectorizza.busy": "Обвожу контуры…",
+  "props.vectorizza.done": "Готово: теперь это редактируемый векторный рисунок.",
+  "props.vectorizza.desc": "Превращает фото в перекрашиваемые контуры SVG.",
+  "props.vectorizza.preset.logo": "Стиль: логотип",
+  "props.vectorizza.preset.disegno": "Стиль: рисунок",
+  "props.vectorizza.preset.foto": "Стиль: фото",
 };

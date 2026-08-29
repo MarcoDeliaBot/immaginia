@@ -2799,4 +2799,12 @@ export const sl: Record<TranslationKey, string> = {
   "shapes.iconify.desc": "Več kot {tot} ikon SVG iz zbirk z odprto licenco — iskanje po spletu.",
   "shapes.iconify.licenses": "Immaginia jih je izbrala med zbirkami z odprto licenco: {licenze}",
   "shapes.iconify.licenses.aria": "Licence zbirk Iconify",
+  "elab.vectorizza": "Vektoriziram sliko…",
+  "props.vectorizza.action": "Vektoriziraj v SVG",
+  "props.vectorizza.busy": "Sledim obrisom…",
+  "props.vectorizza.done": "Končano: zdaj je to uredljiva vektorska risba.",
+  "props.vectorizza.desc": "Pretvori fotografijo v prebarvane SVG poti.",
+  "props.vectorizza.preset.logo": "Slog: logotip",
+  "props.vectorizza.preset.disegno": "Slog: risba",
+  "props.vectorizza.preset.foto": "Slog: fotografija",
 };

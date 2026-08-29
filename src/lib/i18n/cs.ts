@@ -2799,4 +2799,12 @@ export const cs: Record<TranslationKey, string> = {
   "shapes.iconify.desc": "Více než {tot} ikon SVG z kolekcí s otevřenou licencí — hledá se na webu.",
   "shapes.iconify.licenses": "Vybráno projektem Immaginia z kolekcí s otevřenou licencí: {licenze}",
   "shapes.iconify.licenses.aria": "Licence kolekcí Iconify",
+  "elab.vectorizza": "Vektorizuji obrázek…",
+  "props.vectorizza.action": "Převést na SVG",
+  "props.vectorizza.busy": "Vyhledávám obrysy…",
+  "props.vectorizza.done": "Hotovo: nyní je to upravitelná vektorová kresba.",
+  "props.vectorizza.desc": "Převede fotku na barevné SVG tvary, které můžete přebarvit.",
+  "props.vectorizza.preset.logo": "Styl: logo",
+  "props.vectorizza.preset.disegno": "Styl: kresba",
+  "props.vectorizza.preset.foto": "Styl: fotka",
 };

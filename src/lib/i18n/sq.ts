@@ -2796,4 +2796,12 @@ export const sq: Record<TranslationKey, string> = {
   "shapes.iconify.desc": "Mbi {tot} ikona SVG nga koleksione me licencë të hapur — kërkohen në web.",
   "shapes.iconify.licenses": "Zgjedhur nga Immaginia mes koleksioneve me licencë të hapur: {licenze}",
   "shapes.iconify.licenses.aria": "Licencat e koleksioneve Iconify",
+  "elab.vectorizza": "Po e vektorizoj imazhin…",
+  "props.vectorizza.action": "Vektorizo në SVG",
+  "props.vectorizza.busy": "Po ndjek konturet…",
+  "props.vectorizza.done": "U krye: tani është vizatim vektorial i redaktueshëm.",
+  "props.vectorizza.desc": "E kthen foton në shtigje SVG të ringjyrosshme.",
+  "props.vectorizza.preset.logo": "Stili: logotip",
+  "props.vectorizza.preset.disegno": "Stili: vizatim",
+  "props.vectorizza.preset.foto": "Stili: foto",
 };

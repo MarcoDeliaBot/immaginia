@@ -2799,4 +2799,12 @@ export const el: Record<TranslationKey, string> = {
   "shapes.iconify.desc": "Πάνω από {tot} εικονίδια SVG από συλλογές με ανοιχτή άδεια — αναζήτηση στο διαδίκτυο.",
   "shapes.iconify.licenses": "Επιλεγμένα από το Immaginia μεταξύ συλλογών με ανοιχτή άδεια: {licenze}",
   "shapes.iconify.licenses.aria": "Άδειες των συλλογών Iconify",
+  "elab.vectorizza": "Διανθίζω την εικόνα…",
+  "props.vectorizza.action": "Μετατροπή σε SVG",
+  "props.vectorizza.busy": "Παρακολουθώ τα περιγράμματα…",
+  "props.vectorizza.done": "Έγινε: τώρα είναι ένα επεξεργάσιμο διανυσματικό σχέδιο.",
+  "props.vectorizza.desc": "Μετρέπει τη φωτογραφία σε χρωματιστά SVG μονοπάτια που ξαναβάφονται.",
+  "props.vectorizza.preset.logo": "Στυλ: λογότυπο",
+  "props.vectorizza.preset.disegno": "Στυλ: σχέδιο",
+  "props.vectorizza.preset.foto": "Στυλ: φωτογραφία",
 };

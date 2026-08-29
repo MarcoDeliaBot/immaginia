@@ -2799,4 +2799,12 @@ export const be: Record<TranslationKey, string> = {
   "shapes.iconify.desc": "Больш за {tot} значкоў SVG з калекцый з адкрытай ліцэнзіяй — пошук у сеціве.",
   "shapes.iconify.licenses": "Абраныя Immaginia сярод калекцый з адкрытай ліцэнзіяй: {licenze}",
   "shapes.iconify.licenses.aria": "Ліцэнзіі калекцый Iconify",
+  "elab.vectorizza": "Перавяду выяву ў вектары…",
+  "props.vectorizza.action": "Перавесці ў SVG",
+  "props.vectorizza.busy": "Адсочваю контуры…",
+  "props.vectorizza.done": "Гатова: цяпер гэта рэдагаваны вектарны малюнак.",
+  "props.vectorizza.desc": "Ператварае фота ў каляровыя SVG контуры, якія можна перафарбаваць.",
+  "props.vectorizza.preset.logo": "Стыль: лагатып",
+  "props.vectorizza.preset.disegno": "Стыль: малюнак",
+  "props.vectorizza.preset.foto": "Стыль: фота",
 };

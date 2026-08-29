@@ -2799,4 +2799,12 @@ export const uk: Record<TranslationKey, string> = {
   "shapes.iconify.desc": "Понад {tot} значків SVG із колекцій з відкритою ліцензією — пошук в інтернеті.",
   "shapes.iconify.licenses": "Вибрано Immaginia серед колекцій з відкритою ліцензією: {licenze}",
   "shapes.iconify.licenses.aria": "Ліцензії колекцій Iconify",
+  "elab.vectorizza": "Векторизую зображення…",
+  "props.vectorizza.action": "Векторизувати в SVG",
+  "props.vectorizza.busy": "Обводжу контури…",
+  "props.vectorizza.done": "Готово: тепер це редагований векторний малюнок.",
+  "props.vectorizza.desc": "Перетворює фото на перефарбовувані контури SVG.",
+  "props.vectorizza.preset.logo": "Стиль: логотип",
+  "props.vectorizza.preset.disegno": "Стиль: малюнок",
+  "props.vectorizza.preset.foto": "Стиль: фото",
 };

@@ -2799,4 +2799,12 @@ export const nl: Record<TranslationKey, string> = {
   "shapes.iconify.desc": "Meer dan {tot} SVG-iconen uit collecties met open licentie — online gezocht.",
   "shapes.iconify.licenses": "Gekozen door Immaginia uit collecties met open licentie: {licenze}",
   "shapes.iconify.licenses.aria": "Licenties van Iconify-collecties",
+  "elab.vectorizza": "Afbeelding wordt gevectoriseerd…",
+  "props.vectorizza.action": "Naar SVG vectoriseren",
+  "props.vectorizza.busy": "Contouren worden getraceerd…",
+  "props.vectorizza.done": "Klaar: het is nu een bewerkbare vectortekening.",
+  "props.vectorizza.desc": "Maakt van de foto hertekenbare SVG-paden.",
+  "props.vectorizza.preset.logo": "Stijl: logo",
+  "props.vectorizza.preset.disegno": "Stijl: tekening",
+  "props.vectorizza.preset.foto": "Stijl: foto",
 };

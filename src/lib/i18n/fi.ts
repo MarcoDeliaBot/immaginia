@@ -2799,4 +2799,12 @@ export const fi: Record<TranslationKey, string> = {
   "shapes.iconify.desc": "Yli {tot} SVG-kuvaketta avoimen lisenssin kokoelmista — haetaan verkosta.",
   "shapes.iconify.licenses": "Immaginian valitsema avoimen lisenssin kokoelmista: {licenze}",
   "shapes.iconify.licenses.aria": "Iconify-kokoelmien lisenssit",
+  "elab.vectorizza": "Vektoroin kuvaa…",
+  "props.vectorizza.action": "Muunna SVG-kuvaksi",
+  "props.vectorizza.busy": "Piirrän ääriviivoja…",
+  "props.vectorizza.done": "Valmis: nyt se on muokattava vektoripiirros.",
+  "props.vectorizza.desc": "Muuttaa valokuvan värittäviksi SVG-poluiksi.",
+  "props.vectorizza.preset.logo": "Tyyli: logo",
+  "props.vectorizza.preset.disegno": "Tyyli: piirros",
+  "props.vectorizza.preset.foto": "Tyyli: valokuva",
 };

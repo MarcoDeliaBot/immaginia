@@ -816,7 +816,9 @@ export const ShapeSidebar = ({
       clearTimeout(attesa);
       governo.abort();
     };
-  }, [qLib]);
+    // `qq` copre anche `qq.length`: il guard corto usa la lunghezza, la
+    // ricerca la parola — due letture della stessa stringa, un solo moto.
+  }, [qLib, qq]);
 
   const shapeMatches = SHAPE_CATALOG.filter(
     (s) =>
@@ -1402,6 +1404,10 @@ export const ShapeSidebar = ({
                   onClick={() => addIconaIconify(id)}
                   className="aspect-square border rounded-md p-2 hover:border-primary/60 hover:bg-primary/5 transition text-[#453F5C]"
                 >
+                  {/* Anteprime SVG minuscole da CDN: next/image non ha
+                      nulla da ottimizzare, e le regole del pannello vogliono
+                      la stessa resa immediata delle tile vicine. */}
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img
                     src={urlSvgIconify(id, coloreAnteprimaIconify) ?? undefined}
                     alt=""

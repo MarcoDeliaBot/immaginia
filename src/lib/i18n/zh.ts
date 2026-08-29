@@ -2711,4 +2711,12 @@ export const zh: Record<TranslationKey, string> = {
   "shapes.iconify.desc": "来自开放许可合集的 {tot} 多个 SVG 图标，联网搜索。",
   "shapes.iconify.licenses": "由 Immaginia 从开放许可合集中挑选：{licenze}",
   "shapes.iconify.licenses.aria": "Iconify 合集的许可证",
+  "elab.vectorizza": "正在将图像矢量化…",
+  "props.vectorizza.action": "矢量化为 SVG",
+  "props.vectorizza.busy": "正在描摹轮廓…",
+  "props.vectorizza.done": "完成：现在是一幅可编辑的矢量图。",
+  "props.vectorizza.desc": "将照片转换为可重新上色的 SVG 路径。",
+  "props.vectorizza.preset.logo": "风格：标志",
+  "props.vectorizza.preset.disegno": "风格：插画",
+  "props.vectorizza.preset.foto": "风格：照片",
 };
