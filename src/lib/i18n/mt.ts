@@ -2847,4 +2847,5 @@ export const mt: Record<TranslationKey, string> = {
   "animate.kind.rimbalzo": "Tqibdig",
   "animate.duration": "Tul in-ħin",
   "media.tab.music": "Mużika",
+  "social.publish.view": "Ara l-proġett",
 };

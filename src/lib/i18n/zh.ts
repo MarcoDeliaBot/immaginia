@@ -2759,4 +2759,5 @@ export const zh: Record<TranslationKey, string> = {
   "animate.kind.rimbalzo": "弹跳",
   "animate.duration": "持续时间",
   "media.tab.music": "音乐",
+  "social.publish.view": "查看项目",
 };

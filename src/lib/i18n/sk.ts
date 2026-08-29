@@ -2847,4 +2847,5 @@ export const sk: Record<TranslationKey, string> = {
   "animate.kind.rimbalzo": "Odraz",
   "animate.duration": "Trvanie",
   "media.tab.music": "Hudba",
+  "social.publish.view": "Zobraziť projekt",
 };

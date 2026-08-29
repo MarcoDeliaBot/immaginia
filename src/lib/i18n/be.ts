@@ -2847,4 +2847,5 @@ export const be: Record<TranslationKey, string> = {
   "animate.kind.rimbalzo": "Адскок",
   "animate.duration": "Працягласць",
   "media.tab.music": "Музыка",
+  "social.publish.view": "Праглядзець праект",
 };

@@ -2847,4 +2847,5 @@ export const lv: Record<TranslationKey, string> = {
   "animate.kind.rimbalzo": "Atleciens",
   "animate.duration": "Ilgums",
   "media.tab.music": "Mūzika",
+  "social.publish.view": "Skatīt projektu",
 };

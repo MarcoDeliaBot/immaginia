@@ -2847,4 +2847,5 @@ export const fi: Record<TranslationKey, string> = {
   "animate.kind.rimbalzo": "Pomppu",
   "animate.duration": "Kesto",
   "media.tab.music": "Musiikki",
+  "social.publish.view": "Näytä projekti",
 };

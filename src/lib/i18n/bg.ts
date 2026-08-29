@@ -2847,4 +2847,5 @@ export const bg: Record<TranslationKey, string> = {
   "animate.kind.rimbalzo": "Отскачане",
   "animate.duration": "Продължителност",
   "media.tab.music": "Музика",
+  "social.publish.view": "Прегледай проекта",
 };

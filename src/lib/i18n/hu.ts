@@ -2847,4 +2847,5 @@ export const hu: Record<TranslationKey, string> = {
   "animate.kind.rimbalzo": "Pattanás",
   "animate.duration": "Időtartam",
   "media.tab.music": "Zene",
+  "social.publish.view": "Projekt megtekintése",
 };

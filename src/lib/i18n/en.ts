@@ -571,6 +571,7 @@ export const en = {
   "navbar.download.psd": "PSD (layered)",
   "navbar.download.psd.desc": "Opens in Photoshop with editable layers",
   "media.tab.music": "Music",
+  "social.publish.view": "View project",
 } as const;
 
 export type TranslationKey = keyof typeof en;

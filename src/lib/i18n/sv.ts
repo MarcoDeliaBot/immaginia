@@ -2847,4 +2847,5 @@ export const sv: Record<TranslationKey, string> = {
   "animate.kind.rimbalzo": "Studs",
   "animate.duration": "Längd",
   "media.tab.music": "Musik",
+  "social.publish.view": "Visa projektet",
 };

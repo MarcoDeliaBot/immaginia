@@ -2847,4 +2847,5 @@ export const el: Record<TranslationKey, string> = {
   "animate.kind.rimbalzo": "Αναπήδηση",
   "animate.duration": "Διάρκεια",
   "media.tab.music": "Μουσική",
+  "social.publish.view": "Προβολή έργου",
 };

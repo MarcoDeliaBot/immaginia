@@ -2847,4 +2847,5 @@ export const it: Record<TranslationKey, string> = {
   "animate.kind.rimbalzo": "Rimbalzo",
   "animate.duration": "Durata",
   "media.tab.music": "Musica",
+  "social.publish.view": "Vedi il progetto",
 };

@@ -2759,4 +2759,5 @@ export const ar: Record<TranslationKey, string> = {
   "animate.kind.rimbalzo": "ارتداد",
   "animate.duration": "المدة",
   "media.tab.music": "الموسيقى",
+  "social.publish.view": "عرض المشروع",
 };

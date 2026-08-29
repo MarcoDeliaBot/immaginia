@@ -16,11 +16,16 @@ export const usePublishDesign = () => {
       if (!res.ok) throw new Error((json as any)?.error || "failed");
       return json;
     },
-    onSuccess: (json: any) => {
-      toast.success(
-        t("social.publish.done"),
-        json?.handle ? { description: `@${json.handle}` } : undefined,
-      );
+    onSuccess: (json: any, projectId: string) => {
+      // VOCE 263: il toast porta il link diretto a /d/{id} — chi pubblica non
+      // deve cercare il progetto nella dashboard per vedere la vetrina.
+      toast.success(t("social.publish.done"), {
+        description: json?.handle ? `@${json.handle}` : undefined,
+        action: {
+          label: t("social.publish.view"),
+          onClick: () => window.open(`/d/${projectId}`, "_blank"),
+        },
+      });
     },
     onError: (e: Error) => {
       // deve prima scegliere l'@handle (l'URL del profilo)

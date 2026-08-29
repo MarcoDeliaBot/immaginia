@@ -2847,4 +2847,5 @@ export const ga: Record<TranslationKey, string> = {
   "animate.kind.rimbalzo": "Preab",
   "animate.duration": "Fad",
   "media.tab.music": "Ceol",
+  "social.publish.view": "Féach ar an tionscadal",
 };
