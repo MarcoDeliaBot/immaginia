@@ -403,6 +403,13 @@ const size = ratioSize(ratio);
    * tre gesti per una sola intenzione.
    */
   const apriNellEditor = async (image: Generated) => {
+    // Voce 242: il progetto nasce legato all'account (la nota con la ricetta
+    // della generazione viaggia con lui) — senza sessione si chiede il login
+    // PRIMA, invece di far partire la creazione per vederla fallire.
+    if (!isLoggedIn) {
+      router.push("/sign-up");
+      return;
+    }
     setApertura(image.id);
     setError(null);
     try {

@@ -53,8 +53,8 @@ export const costruNotaGenerazione = (d: DatiNotaGenerazione): string => {
     riga("Formato", d.formato),
     riga("Stile", d.stile),
     riga("Modello", d.modello),
-    riga("Tempo di resa", secondi),
-    riga("Generato da", d.utente),
+    riga("Tempo", secondi),
+    riga("Utente", d.utente),
     riga("Data", d.data),
   ].join("\n");
 };
