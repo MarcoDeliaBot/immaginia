@@ -298,17 +298,21 @@ export const createExporters = (ctx: ExporterCtx): Exporters => {
   const savePsd = async (filename?: string) => {
     const { esportaPsd } = await import("@/features/editor/utils/psd-export");
     const buffer = await esportaPsd(canvas, getWorkspace() as fabric.Object);
+    // Blob → data URL: il downloadFile accetta solo data URL, e il PSD è
+    // binario — la conversione passa da FileReader.
     const blob = new Blob([buffer as unknown as BlobPart], {
       type: "image/vnd.adobe.photoshop",
     });
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement("a");
-    a.href = url;
-    a.download = `${sanitizeFilename(filename)}.psd`;
-    a.click();
-    URL.revokeObjectURL(url);
-    logClientActivity("export.psd", undefined, `${blob.size} bytes`);
-    trackExport("psd");
+    const dataUrl = await new Promise<string>((resolve) => {
+      const reader = new FileReader();
+      reader.onload = () => resolve(reader.result as string);
+      reader.readAsDataURL(blob);
+    });
+    const scaricato = downloadFile(dataUrl, "psd", filename);
+    if (scaricato) {
+      logClientActivity("export.psd", undefined, `${blob.size} bytes`);
+      trackExport("psd");
+    }
     autoZoom();
   };
 
