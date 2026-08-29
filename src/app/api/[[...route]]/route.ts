@@ -24,6 +24,8 @@ import spazio from "./spazio";
 import quotaAi from "./quota-ai";
 import musica from "./musica";
 import adminConsumi from "./admin-consumi";
+import adminTextStyles from "./admin-text-styles";
+import textStyles from "./text-styles";
 import templates from "./templates";
 import analyticsCreator from "./analytics";
 import brand from "./brand";
@@ -120,6 +122,10 @@ const routes = app
   // I consumi dell'AI stanno sotto `/admin` ma in un file loro: `admin.ts`
   // ha un tetto di righe, e questa consegna l'aveva superato (blocco L9, 9/8).
   .route("/admin/consumi-ai", adminConsumi)
+  // Gli stili di testo su database (voce 245): scrittura per l'Admin,
+  // lettura autenticata per l'editor. Moduli loro, admin.ts e` al tetto.
+  .route("/admin/text-styles", adminTextStyles)
+  .route("/text-styles", textStyles)
   .route("/templates", templates)
   .route("/notes", notes)
   .route("/preferenze", preferenze)

@@ -43,6 +43,7 @@ import { AdminMcpRegistro } from "./admin-mcp-registro";
 import { AdminMaintenanceSection } from "./admin-maintenance-section";
 import { AdminSystemSection } from "./admin-system-section";
 import { AdminTemplatesSection } from "./admin-templates-section";
+import { AdminTextStylesSection } from "./admin-text-styles-section";
 // Quarto split (24/7): le cinque sezioni analitiche vivono in admin-sections.tsx.
 import { AdminAnalyticsSections } from "./admin-sections";
 import {
@@ -612,6 +613,8 @@ const AdminPage = () => {
         {mostra("contenuti") && (
           <AdminTemplatesSection adminKey={key} canEditRoles={canEditRoles} authed={authed} />
         )}
+        {/* Voce 245: gli stili di testo (preset e coppie) su database. */}
+        {mostra("contenuti") && <AdminTextStylesSection adminKey={key} />}
 
         {/* proposte dell'assistente (1/8, voci 20 e 21): stanno SOPRA la coda
             antifrode perché aspettano una persona, mentre la coda è una
