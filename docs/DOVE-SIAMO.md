@@ -27,7 +27,7 @@
 
 | Totale attivo | Non iniziate | Parziali | In lavorazione | Bloccate | Posso farle io | Condivise/esterne |
 |---:|---:|---:|---:|---:|---:|---:|
-| **119** | **27** | **72** | **1** | **19** | **78** | **41** |
+| **120** | **27** | **73** | **1** | **19** | **79** | **41** |
 
 ## Lista operativa completa, in ordine di priorità
 
@@ -152,9 +152,10 @@
 | **117** | 🔴 **NON INIZIATA** | 🤖 Io | **247** | **Link personalizzato: il codice lo sceglie chi paga — *chiesta da Marco il 28/8, solo utenti paganti*** | Il casuale resta gratuito. |
 | **118** | 🔴 **NON INIZIATA** | 🤖 Io | **248** | **Condivisione: solo vista o editabile — *chiesta da Marco il 28/8, solo utenti paganti*** | Il confine pesante: un link editabile apre la scrittura a sconosciuti — servono token di modifica revocabili, attribuzione delle modifiche (chi ha cambiato cosa), la decisione sui limiti del piano e la revoca senza… |
 | **119** | 🔴 **NON INIZIATA** | 🤖 Io | **249** | **Analisi delle condivisioni — *chiesta da Marco il 28/8 con lo screenshot di Canva, solo utenti paganti*** | Stato: 🔴 NON INIZIATA. Tipi: ✨ nuova implementazione · 📊 dati. I clic dei link corti (voce 221) diventano una pagina per progetto: visite totali, visite UNICHE (visitatore anonimo via cookie tecnico, nessuna identità),… |
+| **120** | 🟡 **PARZIALE** | 🤖 Io | **250** | **Livelli Magici V2: istanze, IoU e ordine z misurati sul banco — *chiesta da Marco il 29/8 (diagnosi: BiRefNet trova il soggetto saliente, non le istanze)*** | Stato: 🟡 PARZIALE — F0 (banco di misura) consegnata il 29/8. Pipeline a stadi: detection open-vocabulary (OWLv2 browser / Grounded-SAM2 server), segmentazione per box, consolidamento (riusa separa-oggetti.ts), grafo… |
 
 <details>
-<summary><strong>Apri i dettagli completi delle 119 attività</strong></summary>
+<summary><strong>Apri i dettagli completi delle 120 attività</strong></summary>
 
 ### 1 · 132 · Modalità giorno/notte unica in tutto il sito — *chiesta da Marco il 13/8 dopo il collaudo di /roadmap*
 
@@ -1373,6 +1374,16 @@
 **Prossimo passo:** Stato: 🔴 NON INIZIATA. Tipi: ✨ nuova implementazione · 📊 dati. I clic dei link corti (voce 221) diventano una pagina per progetto: visite totali, visite UNICHE (visitatore anonimo via cookie tecnico, nessuna identità),…
 
 **Confine completo:** Stato: 🔴 NON INIZIATA. Tipi: ✨ nuova implementazione · 📊 dati. I clic dei link corti (voce 221) diventano una pagina per progetto: visite totali, visite UNICHE (visitatore anonimo via cookie tecnico, nessuna identità), serie nel tempo, riga per link, esportazione CSV, stato vuoto onesto senza visite. Cancello privacy: conteggi solo, niente identità, niente tracciamento di terzi. Cancelllo Pro sul server. Criteri: un clic compare nell'analisi, l'unico regge sullo stesso browser, il CSV scende, un non pagante non entra. Prove: e2e conteggio+pagina+CSV.
+
+---
+
+### 120 · 250 · Livelli Magici V2: istanze, IoU e ordine z misurati sul banco — *chiesta da Marco il 29/8 (diagnosi: BiRefNet trova il soggetto saliente, non le istanze)*
+
+**🟡 PARZIALE** · **🤖 Io**
+
+**Prossimo passo:** Stato: 🟡 PARZIALE — F0 (banco di misura) consegnata il 29/8. Pipeline a stadi: detection open-vocabulary (OWLv2 browser / Grounded-SAM2 server), segmentazione per box, consolidamento (riusa separa-oggetti.ts), grafo…
+
+**Confine completo:** Stato: 🟡 PARZIALE — F0 (banco di misura) consegnata il 29/8. Pipeline a stadi: detection open-vocabulary (OWLv2 browser / Grounded-SAM2 server), segmentazione per box, consolidamento (riusa separa-oggetti.ts), grafo occlusione, object completion (pix2gestalt/SD-inpaint), background completion (inpaintMasked esistente), assemblaggio con z-order. F0: banco su foto reale CC0 annotata a mano (6 istanze), braccio browser misurato, braccio server dietro endpoint env documentato in docs/BANCO-LIVELLI-V2-F0.md. Prove: metriche pure unitarie + run reale con numeri nel documento.
 
 ---
 

@@ -4871,6 +4871,7 @@ const CODA_CANONICA = [
   { voce: 247, nome: "link personalizzato paganti", stato: "Link personalizzato: il codice lo sceglie chi paga", pubblica: null },
   { voce: 248, nome: "condivisione editabile o vista", stato: "Condivisione: solo vista o editabile, lo decide chi condivide", pubblica: null },
   { voce: 249, nome: "analisi delle condivisioni", stato: "Analisi delle condivisioni: visite uniche, totali ed esportazione", pubblica: null },
+  { voce: 250, nome: "livelli magici v2", stato: "Livelli Magici V2: istanze, IoU e ordine z misurati sul banco", pubblica: null },
   // ── 22/8, notte: sette voci MISURATE e non riparate dai tre cantieri in
   // parallelo. Tutte `pubblica: null`: sono difetti di contrasto e debiti di
   // nome, non promesse a chi usa Immaginia.
