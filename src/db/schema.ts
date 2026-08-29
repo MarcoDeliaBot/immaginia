@@ -120,6 +120,9 @@ export const projects = pgTable("project", {
   // Dashboard V2 (Fase 1-2 del percorso in docs/ANALISI-CANVA-2026.md)
   archived: boolean("archived").notNull().default(false),
   folderId: text("folderId"),
+  // Voce 242: le note leggibili della persona — da /genera-immagini portano
+  // i dettagli della generazione. Testo libero della persona, non un log.
+  note: text("note"),
   starred: boolean("starred").notNull().default(false),
   deletedAt: timestamp("deletedAt", { mode: "date" }),
   createdAt: timestamp("createdAt", { mode: "date" }).notNull(),

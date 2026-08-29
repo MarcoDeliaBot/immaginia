@@ -84,7 +84,7 @@ export default async function GeneraImmaginiPage() {
         </section>
       </div>
 
-      <GeneraClient isLoggedIn={Boolean(session?.user)} />
+      <GeneraClient isLoggedIn={Boolean(session?.user)} email={session?.user?.email ?? ""} />
     </main>
   );
 }
