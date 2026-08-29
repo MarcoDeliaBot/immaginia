@@ -2807,4 +2807,7 @@ export const hu: Record<TranslationKey, string> = {
   "props.vectorizza.preset.logo": "Stílus: logó",
   "props.vectorizza.preset.disegno": "Stílus: rajz",
   "props.vectorizza.preset.foto": "Stílus: fotó",
+  "props.paletteImmagine.action": "Paletta a képből",
+  "props.paletteImmagine.done": "{n} szín alkalmazva a dokumentumra.",
+  "props.paletteImmagine.vuota": "Ebben a képben nincsenek látható színek.",
 };

@@ -2807,4 +2807,7 @@ export const fi: Record<TranslationKey, string> = {
   "props.vectorizza.preset.logo": "Tyyli: logo",
   "props.vectorizza.preset.disegno": "Tyyli: piirros",
   "props.vectorizza.preset.foto": "Tyyli: valokuva",
+  "props.paletteImmagine.action": "Paletti kuvasta",
+  "props.paletteImmagine.done": "Käytettiin {n} väriä asiakirjaan.",
+  "props.paletteImmagine.vuota": "Kuvassa ei ole näkyviä värejä.",
 };

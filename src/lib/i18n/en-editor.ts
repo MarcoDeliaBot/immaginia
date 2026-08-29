@@ -994,4 +994,7 @@ export const enEditor = {
   "props.vectorizza.preset.logo": "Style: logo",
   "props.vectorizza.preset.disegno": "Style: drawing",
   "props.vectorizza.preset.foto": "Style: photo",
+  "props.paletteImmagine.action": "Palette from image",
+  "props.paletteImmagine.done": "Applied {n} colours to the document.",
+  "props.paletteImmagine.vuota": "No visible colours in this image.",
 } as const;

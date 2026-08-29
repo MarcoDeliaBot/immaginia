@@ -2807,4 +2807,7 @@ export const sl: Record<TranslationKey, string> = {
   "props.vectorizza.preset.logo": "Slog: logotip",
   "props.vectorizza.preset.disegno": "Slog: risba",
   "props.vectorizza.preset.foto": "Slog: fotografija",
+  "props.paletteImmagine.action": "Paleta iz slike",
+  "props.paletteImmagine.done": "Na dokument je bilo uporabljenih {n} barv.",
+  "props.paletteImmagine.vuota": "V tej sliki ni vidljivih barv.",
 };

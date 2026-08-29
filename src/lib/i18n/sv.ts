@@ -2807,4 +2807,7 @@ export const sv: Record<TranslationKey, string> = {
   "props.vectorizza.preset.logo": "Stil: logotyp",
   "props.vectorizza.preset.disegno": "Stil: teckning",
   "props.vectorizza.preset.foto": "Stil: foto",
+  "props.paletteImmagine.action": "Palett från bilden",
+  "props.paletteImmagine.done": "Använde {n} färger i dokumentet.",
+  "props.paletteImmagine.vuota": "Inga synliga färger i denna bild.",
 };

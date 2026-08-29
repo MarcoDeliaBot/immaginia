@@ -2719,4 +2719,7 @@ export const ko: Record<TranslationKey, string> = {
   "props.vectorizza.preset.logo": "스타일: 로고",
   "props.vectorizza.preset.disegno": "스타일: 드로잉",
   "props.vectorizza.preset.foto": "스타일: 사진",
+  "props.paletteImmagine.action": "이미지에서 팔레트",
+  "props.paletteImmagine.done": "문서에 {n}가지 색상을 적용했습니다.",
+  "props.paletteImmagine.vuota": "이 이미지에는 보이는 색상이 없습니다.",
 };

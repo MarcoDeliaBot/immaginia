@@ -14,6 +14,7 @@ import { VideoAnteprima } from "./properties/video-anteprima";
 import type { FrameName } from "@/features/editor/utils/frames";
 import { useUpscale } from "./properties/use-upscale";
 import { useVectorizza } from "./properties/use-vectorizza";
+import { usePaletteImmagine } from "./properties/use-palette-immagine";
 import { decomposeFlatImage } from "@/lib/magic-layers";
 import { useWriteText } from "@/features/ai/api/use-write-text";
 import { useTranslateText } from "@/features/ai/api/use-translate-text";
@@ -234,6 +235,15 @@ export const PropertiesPanel = ({
     preset: presetVectorizza,
     setPreset: onPresetVectorizza,
   } = useVectorizza({ canvas: editor?.canvas, commit, t });
+  const {
+    colori: paletteColori,
+    nota: paletteNota,
+    onPaletteImmagine,
+  } = usePaletteImmagine({
+    canvas: editor?.canvas,
+    applyDesignPalette: (nuova) => editor?.applyDesignPalette(nuova) ?? 0,
+    t,
+  });
   const selectedText = () => {
     const o = editor?.canvas.getActiveObject() as any;
     return o && isText(o.type) ? (o.text as string) ?? "" : "";
@@ -546,6 +556,9 @@ export const PropertiesPanel = ({
             onVectorizza={onVectorizza}
             presetVectorizza={presetVectorizza}
             onPresetVectorizza={onPresetVectorizza}
+            paletteColori={paletteColori}
+            paletteNota={paletteNota}
+            onPaletteImmagine={onPaletteImmagine}
             ocrBusy={ocrBusy}
             ocrMsg={ocrMsg}
             onOcr={onOcr}

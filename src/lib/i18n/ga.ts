@@ -2807,4 +2807,7 @@ export const ga: Record<TranslationKey, string> = {
   "props.vectorizza.preset.logo": "Stíl: lógó",
   "props.vectorizza.preset.disegno": "Stíl: líníocht",
   "props.vectorizza.preset.foto": "Stíl: grianghraf",
+  "props.paletteImmagine.action": "Pailéad ón íomhá",
+  "props.paletteImmagine.done": "Cuireadh {n} dathanna i bhfeidhm ar an gcáipéis.",
+  "props.paletteImmagine.vuota": "Níl aon dathanna infheicthe sa híomhá seo.",
 };

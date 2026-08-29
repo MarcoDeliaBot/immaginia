@@ -2719,4 +2719,7 @@ export const ja: Record<TranslationKey, string> = {
   "props.vectorizza.preset.logo": "スタイル：ロゴ",
   "props.vectorizza.preset.disegno": "スタイル：イラスト",
   "props.vectorizza.preset.foto": "スタイル：写真",
+  "props.paletteImmagine.action": "画像からパレットを作成",
+  "props.paletteImmagine.done": "{n} 色をドキュメントに適用しました。",
+  "props.paletteImmagine.vuota": "この画像に表示可能な色はありません。",
 };

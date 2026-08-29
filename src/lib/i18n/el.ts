@@ -2807,4 +2807,7 @@ export const el: Record<TranslationKey, string> = {
   "props.vectorizza.preset.logo": "Στυλ: λογότυπο",
   "props.vectorizza.preset.disegno": "Στυλ: σχέδιο",
   "props.vectorizza.preset.foto": "Στυλ: φωτογραφία",
+  "props.paletteImmagine.action": "Παλέτα από την εικόνα",
+  "props.paletteImmagine.done": "Εφαρμόστηκαν {n} χρώματα στο έγγραφο.",
+  "props.paletteImmagine.vuota": "Δεν υπάρχουν ορατά χρώματα σε αυτή την εικόνα.",
 };

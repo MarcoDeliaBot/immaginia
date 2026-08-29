@@ -2807,4 +2807,7 @@ export const et: Record<TranslationKey, string> = {
   "props.vectorizza.preset.logo": "Stiil: logo",
   "props.vectorizza.preset.disegno": "Stiil: joonistus",
   "props.vectorizza.preset.foto": "Stiil: foto",
+  "props.paletteImmagine.action": "Palett pildist",
+  "props.paletteImmagine.done": "Rakendati {n} värvi dokumendile.",
+  "props.paletteImmagine.vuota": "Selles pildis pole nähtavaid värve.",
 };

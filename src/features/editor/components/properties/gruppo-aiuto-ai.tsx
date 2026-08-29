@@ -1,7 +1,7 @@
 "use client";
 
 import { fabric } from "fabric";
-import { Layers, PenTool, Sparkles, SquareSplitHorizontal } from "lucide-react";
+import { Layers, Palette, PenTool, Sparkles, SquareSplitHorizontal } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
 import { isText } from "@/features/editor/components/properties/property-labels";
@@ -43,6 +43,9 @@ export const GruppoAiutoAi = ({
   onVectorizza,
   presetVectorizza,
   onPresetVectorizza,
+  paletteColori,
+  paletteNota,
+  onPaletteImmagine,
   ocrBusy,
   ocrMsg,
   onOcr,
@@ -67,6 +70,9 @@ export const GruppoAiutoAi = ({
   onVectorizza: () => void;
   presetVectorizza: "logo" | "disegno" | "foto";
   onPresetVectorizza: (v: "logo" | "disegno" | "foto") => void;
+  paletteColori: string[];
+  paletteNota: string | null;
+  onPaletteImmagine: () => void;
   ocrBusy: boolean;
   ocrMsg: string;
   onOcr: () => void;
@@ -176,6 +182,35 @@ export const GruppoAiutoAi = ({
           {!vecMsg && (
             <p className="text-[13px] text-muted-foreground leading-snug">
               {t("props.vectorizza.desc")}
+            </p>
+          )}
+          {/* ── PALETTE DALL'IMMAGINE (censimento bucket 1) ──
+              I dominanti della foto diventano la tavolozza del documento:
+              l'applicazione e` la machineria gia` provata di applyDesignPalette. */}
+          <Button
+            variant="outline"
+            className="w-full justify-start gap-2"
+            onClick={onPaletteImmagine}
+            data-testid="palette-immagine-action"
+          >
+            <Palette className="size-4 text-marchio-testo" />
+            {t("props.paletteImmagine.action")}
+          </Button>
+          {paletteColori.length > 0 && (
+            <div className="flex flex-wrap gap-1.5" data-testid="palette-immagine-colori">
+              {paletteColori.map((c) => (
+                <span
+                  key={c}
+                  title={c}
+                  className="size-5 rounded-md border border-black/10"
+                  style={{ backgroundColor: c }}
+                />
+              ))}
+            </div>
+          )}
+          {paletteNota && (
+            <p className="text-[13px] text-muted-foreground leading-snug" data-testid="palette-immagine-nota">
+              {paletteNota}
             </p>
           )}
           <Button

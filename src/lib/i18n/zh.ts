@@ -2719,4 +2719,7 @@ export const zh: Record<TranslationKey, string> = {
   "props.vectorizza.preset.logo": "风格：标志",
   "props.vectorizza.preset.disegno": "风格：插画",
   "props.vectorizza.preset.foto": "风格：照片",
+  "props.paletteImmagine.action": "从图像提取调色板",
+  "props.paletteImmagine.done": "已将 {n} 种颜色应用到文档。",
+  "props.paletteImmagine.vuota": "此图像中没有可见的颜色。",
 };

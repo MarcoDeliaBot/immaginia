@@ -2804,4 +2804,7 @@ export const sq: Record<TranslationKey, string> = {
   "props.vectorizza.preset.logo": "Stili: logotip",
   "props.vectorizza.preset.disegno": "Stili: vizatim",
   "props.vectorizza.preset.foto": "Stili: foto",
+  "props.paletteImmagine.action": "Paleta nga imazhi",
+  "props.paletteImmagine.done": "U aplikuan {n} ngjyra në dokument.",
+  "props.paletteImmagine.vuota": "Nuk ka ngjyra të dukshme në këtë imazh.",
 };

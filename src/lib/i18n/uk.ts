@@ -2807,4 +2807,7 @@ export const uk: Record<TranslationKey, string> = {
   "props.vectorizza.preset.logo": "Стиль: логотип",
   "props.vectorizza.preset.disegno": "Стиль: малюнок",
   "props.vectorizza.preset.foto": "Стиль: фото",
+  "props.paletteImmagine.action": "Палітра із зображення",
+  "props.paletteImmagine.done": "До документа застосовано {n} кольорів.",
+  "props.paletteImmagine.vuota": "У цьому зображенні немає видимих кольорів.",
 };

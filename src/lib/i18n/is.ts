@@ -2807,4 +2807,7 @@ export const is: Record<TranslationKey, string> = {
   "props.vectorizza.preset.logo": "Stíll: vörumerki",
   "props.vectorizza.preset.disegno": "Stíll: teikning",
   "props.vectorizza.preset.foto": "Stíll: ljósmynd",
+  "props.paletteImmagine.action": "Litapalletta úr mynd",
+  "props.paletteImmagine.done": "Lagt {n} litum við skjalið.",
+  "props.paletteImmagine.vuota": "Engir sýnilegir litir í þessari mynd.",
 };

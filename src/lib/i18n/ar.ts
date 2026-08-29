@@ -2719,4 +2719,7 @@ export const ar: Record<TranslationKey, string> = {
   "props.vectorizza.preset.logo": "النمط: شعار",
   "props.vectorizza.preset.disegno": "النمط: رسم",
   "props.vectorizza.preset.foto": "النمط: صورة",
+  "props.paletteImmagine.action": "لوحة الألوان من الصورة",
+  "props.paletteImmagine.done": "طُبِّق {n} من الألوان على المستند.",
+  "props.paletteImmagine.vuota": "لا توجد ألوان مرئية في هذه الصورة.",
 };

@@ -2807,4 +2807,7 @@ export const nl: Record<TranslationKey, string> = {
   "props.vectorizza.preset.logo": "Stijl: logo",
   "props.vectorizza.preset.disegno": "Stijl: tekening",
   "props.vectorizza.preset.foto": "Stijl: foto",
+  "props.paletteImmagine.action": "Palet uit de afbeelding",
+  "props.paletteImmagine.done": "{n} kleuren op het document toegepast.",
+  "props.paletteImmagine.vuota": "Geen zichtbare kleuren in deze afbeelding.",
 };

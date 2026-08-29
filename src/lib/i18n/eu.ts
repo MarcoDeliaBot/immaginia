@@ -2807,4 +2807,7 @@ export const eu: Record<TranslationKey, string> = {
   "props.vectorizza.preset.logo": "Estiloa: logotipoa",
   "props.vectorizza.preset.disegno": "Estiloa: marrazkia",
   "props.vectorizza.preset.foto": "Estiloa: argazkia",
+  "props.paletteImmagine.action": "Paleta iruditik",
+  "props.paletteImmagine.done": "{n} kolore aplikatu zaizkio dokumentuari.",
+  "props.paletteImmagine.vuota": "Ez dago ikusgai dagoen kolorerik irudi honetan.",
 };

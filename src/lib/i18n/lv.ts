@@ -2807,4 +2807,7 @@ export const lv: Record<TranslationKey, string> = {
   "props.vectorizza.preset.logo": "Stils: logotips",
   "props.vectorizza.preset.disegno": "Stils: zīmējums",
   "props.vectorizza.preset.foto": "Stils: fotogrāfija",
+  "props.paletteImmagine.action": "Palete no attēla",
+  "props.paletteImmagine.done": "Dokumentam piemērotas {n} krāsas.",
+  "props.paletteImmagine.vuota": "Šajā attēlā nav redzamu krāsu.",
 };

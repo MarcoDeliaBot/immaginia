@@ -2807,4 +2807,7 @@ export const ro: Record<TranslationKey, string> = {
   "props.vectorizza.preset.logo": "Stil: logo",
   "props.vectorizza.preset.disegno": "Stil: desen",
   "props.vectorizza.preset.foto": "Stil: foto",
+  "props.paletteImmagine.action": "Paletă din imagine",
+  "props.paletteImmagine.done": "Aplicate {n} culori documentului.",
+  "props.paletteImmagine.vuota": "Nu există culori vizibile în această imagine.",
 };

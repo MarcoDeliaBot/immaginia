@@ -2807,4 +2807,7 @@ export const lt: Record<TranslationKey, string> = {
   "props.vectorizza.preset.logo": "Stilius: logotipas",
   "props.vectorizza.preset.disegno": "Stilius: piešinys",
   "props.vectorizza.preset.foto": "Stilius: nuotrauka",
+  "props.paletteImmagine.action": "Paletė iš vaizdo",
+  "props.paletteImmagine.done": "Dokumentui pritaikyta {n} spalvų.",
+  "props.paletteImmagine.vuota": "Šiame vaizde nė matomų spalvų.",
 };
