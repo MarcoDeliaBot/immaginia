@@ -4860,18 +4860,20 @@ const CODA_CANONICA = [
   // difetto interno, non una promessa.
   { voce: 186, nome: "tradurre tutto in tutte le lingue", stato: "Tradurre tutto in tutte le lingue partendo dall inglese", pubblica: null },
   { voce: 188, nome: "libreria delle forme frame", stato: "La libreria delle forme da 8 a molte", pubblica: null },
-  { voce: 191, nome: "miniature dei template rotte", stato: "Le miniature dei template non si vedono", pubblica: null },
   { voce: 192, nome: "i 17 predefiniti nel database", stato: "I template predefiniti non si possono modificare", pubblica: null },
   { voce: 195, nome: "node crolla nella raccolta rifiuti di V8", stato: "node crolla dentro la raccolta rifiuti di V8", pubblica: null },
   { voce: 238, nome: "libreria di musiche libere", stato: "Una libreria di musiche libere nello Studio Video", pubblica: null },
   { voce: 246, nome: "censimento app e integrazioni", stato: "Il censimento delle app: cosa esiste gratis e come entra da noi", pubblica: null },
   { voce: 248, nome: "condivisione editabile o vista", stato: "Condivisione: solo vista o editabile, lo decide chi condivide", pubblica: null },
 <<<<<<< HEAD
+<<<<<<< HEAD
   { voce: 250, nome: "livelli magici v2", stato: "Livelli Magici V2: istanze, IoU e ordine z misurati sul banco", pubblica: null },
   { voce: 252, nome: "media solo foto video musica", stato: "Media: solo Foto, Video, Musica", pubblica: null },
   { voce: 253, nome: "tooltip presenta e condividi", stato: "Tooltip sui bottoni Presenta e Condividi", pubblica: null },
 =======
   { voce: 249, nome: "analisi delle condivisioni", stato: "Analisi delle condivisioni: visite uniche, totali ed esportazione", pubblica: null },
+>>>>>>> origin/main
+=======
 >>>>>>> origin/main
   { voce: 254, nome: "espandi immagine", stato: "Espandi immagine: dalla vetrina al vero", pubblica: null },
   { voce: 255, nome: "sezione app nel registro", stato: "La sezione App entra nel registro", pubblica: null },
@@ -4880,6 +4882,9 @@ const CODA_CANONICA = [
   { voce: 250, nome: "livelli magici v2", stato: "Livelli Magici V2: da immagine a livelli modificabili", pubblica: null },
   { voce: 258, nome: "foto dei template col nostro generatore", stato: "Le foto dei template col nostro generatore", pubblica: null },
   { voce: 261, nome: "catalogo template a categorie di mercato", stato: "Il catalogo template si espande: categorie di mercato, generato a griglia, con foto vere", pubblica: null },
+  { voce: 263, nome: "link veloce al progetto pubblicato", stato: "Nel toast di pubblicazione, il link veloce per aprire il progetto pubblicato", pubblica: null },
+  { voce: 264, nome: "admin stili anteprima e collassabile", stato: "Admin, stili di testo: anteprima in tempo reale e sezione collassabile", pubblica: null },
+  { voce: 265, nome: "il blog si scrive con l'ai", stato: "Il Blog si scrive con l&rsquo;AI", pubblica: null },
   // ── 22/8, notte: sette voci MISURATE e non riparate dai tre cantieri in
   // parallelo. Tutte `pubblica: null`: sono difetti di contrasto e debiti di
   // nome, non promesse a chi usa Immaginia.
@@ -5345,6 +5350,16 @@ for (const voce of CODA_CANONICA) {
 // della voce — non una parola comune che apparirebbe per caso.
 const CHIUSE = [
 <<<<<<< HEAD
+<<<<<<< HEAD
+=======
+  // ── 29/8: 191 (miniature, causa SVG del seed originale) e 219 (PR chiuse,
+  // riverificate con gh) — consegna della gemella, verifica ZCode.
+  { nome: "miniature dei template rotte (29/8)", frase: "Le miniature dei template non si vedono" },
+  // ── 29/8: 252 (Media tre schede) e 253 (tooltip Presenta/Condividi),
+  // consegnate dalla gemella e verificate da ZCode prima della fusione.
+  { nome: "media solo foto video musica (29/8)", frase: "tre sole schede" },
+  { nome: "tooltip presenta e condividi (29/8)", frase: "tooltip nativo" },
+>>>>>>> origin/main
   // 29/8, igiene del registro (PROMPT 3 di Marco): la voce è CONSEGNATA E ONLINE — la frase «Apri nell'editor: le note portano i dettagli della generazione» non deve più comparire nelle liste aperte.
   { voce: 242, nome: "apri nell'editor con la ricetta", frase: "Apri nell'editor: le note portano i dettagli della generazione" },
   // 29/8, igiene del registro (PROMPT 3 di Marco): la voce è CONSEGNATA E ONLINE — la frase «Stili di testo: da 23 a centinaia, navigabili» non deve più comparire nelle liste aperte.
@@ -5355,11 +5370,14 @@ const CHIUSE = [
   { voce: 247, nome: "link personalizzato paganti", frase: "Link personalizzato: il codice lo sceglie chi paga" },
   // 29/8, igiene del registro (PROMPT 3 di Marco): la voce è CONSEGNATA E ONLINE — la frase «Analisi delle condivisioni: visite uniche, totali ed esportazione» non deve più comparire nelle liste aperte.
   { voce: 249, nome: "analisi delle condivisioni", frase: "Analisi delle condivisioni: visite uniche, totali ed esportazione" },
+<<<<<<< HEAD
 =======
   // ── 29/8: 252 (Media tre schede) e 253 (tooltip Presenta/Condividi),
   // consegnate dalla gemella e verificate da ZCode prima della fusione.
   { nome: "media solo foto video musica (29/8)", frase: "tre sole schede" },
   { nome: "tooltip presenta e condividi (29/8)", frase: "tooltip nativo" },
+>>>>>>> origin/main
+=======
 >>>>>>> origin/main
   // ── 26/8: la 137, ricontrollata a freddo e chiusa. La ricevuta canonica la
   // porta la build stessa (`onlineReceipt()`), Admin e piede del sito leggono

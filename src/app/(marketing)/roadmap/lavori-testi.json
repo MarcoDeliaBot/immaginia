@@ -478,58 +478,6 @@
     },
     {
       "voci": [
-        "242"
-      ],
-      "en": {
-        "title": "The generator hands its story to the editor",
-        "text": "Projects opened from the image generator carry prompt, format, style, model, timing and author in the notes."
-      },
-      "it": {
-        "title": "Il generatore consegna la sua storia all’editor",
-        "text": "I progetti aperti dal generatore portano nelle note prompt, formato, stile, modello, tempo e autore."
-      }
-    },
-    {
-      "voci": [
-        "244"
-      ],
-      "en": {
-        "title": "Hundreds of ready-made text styles",
-        "text": "The text panel grows past a hundred styles — pairings and effect presets — searchable and paginated, so the right look is one click away."
-      },
-      "it": {
-        "title": "Centinaia di stili di testo pronti",
-        "text": "Il pannello Testo cresce oltre un centinaio di stili — coppie tipografiche e preset di effetto — con ricerca e paginazione: l'aspetto giusto è a un clic."
-      }
-    },
-    {
-      "voci": [
-        "247"
-      ],
-      "en": {
-        "title": "Choose your own share link",
-        "text": "Paying users will pick their own short link — immaginia.com/s/your-name — with server-side rules against abuse and reserved words."
-      },
-      "it": {
-        "title": "Scegli il tuo link di condivisione",
-        "text": "Gli utenti paganti potranno scegliere il proprio link corto — immaginia.com/s/il-tuo-nome — con regole lato server contro abusi e parole riservate."
-      }
-    },
-    {
-      "voci": [
-        "249"
-      ],
-      "en": {
-        "title": "Analytics for shared projects",
-        "text": "Total and unique visits per share link, over time, with CSV export — counts only, no visitor identities."
-      },
-      "it": {
-        "title": "Analisi dei progetti condivisi",
-        "text": "Visite totali e uniche per link di condivisione, nel tempo, con esportazione CSV — solo conteggi, nessuna identità dei visitatori."
-      }
-    },
-    {
-      "voci": [
         "254"
       ],
       "en": "Expand image: grow a picture beyond its borders into the format you choose, without cutting anything away",
@@ -555,6 +503,13 @@
       ],
       "en": "A much bigger template catalog: real categories like social posts, CVs, menus and flyers, designed on our fonts and colors with real photos inside",
       "it": "Un catalogo template molto più grande: categorie vere come post social, CV, menu e volantini, disegnati sui nostri font e colori con foto vere dentro"
+    },
+    {
+      "voci": [
+        "265"
+      ],
+      "en": "AI-written blog posts: give the topic, title and tags, answer two quick questions, and get a complete SEO article with generated, properly tagged images — ready for your review",
+      "it": "Articoli del blog scritti con l'AI: dai argomento, titolo e tags, rispondi a due domande rapide e ottieni un articolo SEO completo con immagini generate ed etichettate — pronto per la tua revisione"
     }
   ]
 }

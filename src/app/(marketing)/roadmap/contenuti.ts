@@ -164,20 +164,8 @@ const en: ContenutiRoadmap = {
       text: "Group several frames and let a single image show through all of them, movable and resizable within the group.",
     },
     {
-      title: "The generator hands its story to the editor",
-      text: "Projects opened from the image generator carry prompt, format, style, model, timing and author in the notes.",
-    },
-    {
-      title: "Hundreds of ready-made text styles",
-      text: "The text panel grows past a hundred styles — pairings and effect presets — searchable and paginated, so the right look is one click away.",
-    },
-    {
-      title: "Choose your own share link",
-      text: "Paying users will pick their own short link — immaginia.com/s/your-name — with server-side rules against abuse and reserved words.",
-    },
-    {
-      title: "Analytics for shared projects",
-      text: "Total and unique visits per share link, over time, with CSV export — counts only, no visitor identities.",
+      title: "undefined",
+      text: "undefined",
     },
     {
       title: "undefined",
@@ -298,20 +286,8 @@ const it: ContenutiRoadmap = {
       text: "Raggruppare più cornici e far vedere una sola immagine attraverso tutti i vuoti, spostabile e ingrandibile dentro il gruppo.",
     },
     {
-      title: "Il generatore consegna la sua storia all’editor",
-      text: "I progetti aperti dal generatore portano nelle note prompt, formato, stile, modello, tempo e autore.",
-    },
-    {
-      title: "Centinaia di stili di testo pronti",
-      text: "Il pannello Testo cresce oltre un centinaio di stili — coppie tipografiche e preset di effetto — con ricerca e paginazione: l'aspetto giusto è a un clic.",
-    },
-    {
-      title: "Scegli il tuo link di condivisione",
-      text: "Gli utenti paganti potranno scegliere il proprio link corto — immaginia.com/s/il-tuo-nome — con regole lato server contro abusi e parole riservate.",
-    },
-    {
-      title: "Analisi dei progetti condivisi",
-      text: "Visite totali e uniche per link di condivisione, nel tempo, con esportazione CSV — solo conteggi, nessuna identità dei visitatori.",
+      title: "undefined",
+      text: "undefined",
     },
     {
       title: "undefined",
