@@ -2840,4 +2840,5 @@ export const fr: Record<TranslationKey, string> = {
   "apps.gif.d": "Transformez l'animation en GIF en boucle.",
   "apps.analisi.t": "Analytique des partages",
   "apps.analisi.d": "Qui visite et partage vos projets publiés.",
+  "props.upscale.tempo": "2x prend des secondes ; 4x et 8x demandent de la patience (jusqu'à un café).",
 };

@@ -2843,4 +2843,5 @@ export const et: Record<TranslationKey, string> = {
   "apps.gif.d": "Muuda animatsioon silmuseks GIF-iks.",
   "apps.analisi.t": "Jagamisanalüütika",
   "apps.analisi.d": "Kes külastab ja jagab sinu avaldatud projekte.",
+  "props.upscale.tempo": "2x võtab sekundeid; 4x ja 8x nõuavad kannatust (kuni kohvini).",
 };

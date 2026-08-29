@@ -38,6 +38,7 @@ export const GruppoAiutoAi = ({
   upscaling,
   upMsg,
   onUpscale,
+  onUpscaleFattore,
   vectorizzando,
   vecMsg,
   onVectorizza,
@@ -65,6 +66,7 @@ export const GruppoAiutoAi = ({
   upscaling: boolean;
   upMsg: string | null;
   onUpscale: () => void;
+  onUpscaleFattore: (fattore: 2 | 4 | 8) => void;
   vectorizzando: boolean;
   vecMsg: string | null;
   onVectorizza: () => void;
@@ -136,6 +138,26 @@ export const GruppoAiutoAi = ({
             <SquareSplitHorizontal className="size-4 text-marchio-testo" />
             {t("removeBg.action")}
           </Button>
+          {/* ── VOCE 246: i tre ingrandimenti, coi TEMPI DETTI PRIMA ──
+              Il 2x arriva in secondi; il 4x e l'8x chiedono pazienza e il
+              modello (gratuito) si scarica una volta sola. La barra libera
+              non esiste: i modelli imparano passi fissi. */}
+          <div className="grid grid-cols-3 gap-1.5" data-testid="upscale-fattori">
+            {([2, 4, 8] as const).map((fattore) => (
+              <Button
+                key={fattore}
+                variant="outline"
+                className="justify-center px-1"
+                disabled={upscaling}
+                onClick={() => onUpscaleFattore(fattore)}
+                data-testid={`upscale-fattore-${fattore}`}
+                aria-label={`${t("props.upscale.action")} ${fattore}x`}
+              >
+                {fattore}×
+              </Button>
+            ))}
+          </div>
+          <p className="text-min text-muted-foreground">{t("props.upscale.tempo")}</p>
           <Button
             variant="outline"
             className="w-full justify-start gap-2"

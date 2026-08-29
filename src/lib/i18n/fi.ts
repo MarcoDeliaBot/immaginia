@@ -2843,4 +2843,5 @@ export const fi: Record<TranslationKey, string> = {
   "apps.gif.d": "Muuta animaatio jatkuvaksi GIFiksi.",
   "apps.analisi.t": "Jakotilastot",
   "apps.analisi.d": "Kuka vierailee ja jakaa julkaistut projektisi.",
+  "props.upscale.tempo": "2x kestää sekunteja; 4x ja 8x vaativat kärsivällisyyttä (kahviin asti).",
 };

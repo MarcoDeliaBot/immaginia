@@ -228,6 +228,7 @@ export const PropertiesPanel = ({
     commit,
     t,
   });
+  const onUpscaleFattore = (fattore: 2 | 4 | 8) => void onUpscale(fattore);
   const {
     vectorizzando,
     vecMsg,
@@ -551,6 +552,7 @@ export const PropertiesPanel = ({
             upscaling={upscaling}
             upMsg={upMsg}
             onUpscale={onUpscale}
+            onUpscaleFattore={onUpscaleFattore}
             vectorizzando={vectorizzando}
             vecMsg={vecMsg}
             onVectorizza={onVectorizza}

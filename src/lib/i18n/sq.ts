@@ -2840,4 +2840,5 @@ export const sq: Record<TranslationKey, string> = {
   "apps.gif.d": "Kthe animimin në GIF me cikël.",
   "apps.analisi.t": "Analiza e ndarjeve",
   "apps.analisi.d": "Kush viziton dhe ndan projektet e tua të publikuara.",
+  "props.upscale.tempo": "2x merr sekonda; 4x dhe 8x kërkojnë durim (der në një kafe).",
 };

@@ -2843,4 +2843,5 @@ export const sk: Record<TranslationKey, string> = {
   "apps.gif.d": "Premiestnite animáciu do opakujúceho sa GIF.",
   "apps.analisi.t": "Analýza zdieľaní",
   "apps.analisi.d": "Kto navštevuje a zdieľa tvoje publikované projekty.",
+  "props.upscale.tempo": "2x trvá sekundy; 4x a 8x vyžadujú trpezlivosť (až po kávu).",
 };

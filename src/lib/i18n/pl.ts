@@ -2843,4 +2843,5 @@ export const pl: Record<TranslationKey, string> = {
   "apps.gif.d": "Zamień animację na zapętlony GIF.",
   "apps.analisi.t": "Analiza udostępnień",
   "apps.analisi.d": "Kto odwiedza i udostępnia Twoje opublikowane projekty.",
+  "props.upscale.tempo": "2x zajmuje sekundy; 4x i 8x wymagają cierpliwości (aż do kawy).",
 };

@@ -2840,4 +2840,5 @@ export const ru: Record<TranslationKey, string> = {
   "apps.gif.d": "Превратите анимацию в зацикленный GIF.",
   "apps.analisi.t": "Аналитика публикаций",
   "apps.analisi.d": "Кто посещает и делится твоими опубликованными проектами.",
+  "props.upscale.tempo": "2x занимает секунды; 4x и 8x просят терпения (до чашки кофе).",
 };

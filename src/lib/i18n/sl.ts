@@ -2843,4 +2843,5 @@ export const sl: Record<TranslationKey, string> = {
   "apps.gif.d": "Pretvori animacijo v zanko GIF.",
   "apps.analisi.t": "Analitika deljenja",
   "apps.analisi.d": "Kdo obiskuje in deli tvoje objavljene projekte.",
+  "props.upscale.tempo": "2x traja sekunde; 4x in 8x zahtevata potrpenje (do kave).",
 };

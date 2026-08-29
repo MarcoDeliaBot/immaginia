@@ -4,7 +4,12 @@ import { useCallback, useState } from "react";
 
 import { aiErrorDetail } from "@/lib/transformers-runtime";
 import { conConfronto } from "@/features/editor/utils/editor-confronto";
-import { upscaleImage, MAX_SIDE } from "@/lib/upscale";
+import {
+  upscaleImage,
+  MAX_SIDE,
+  capIngresso,
+  type FattoreUpscale,
+} from "@/lib/upscale";
 import type { TranslationKey } from "@/lib/i18n";
 
 // ─────────────────────────────────────────────────────────────────────────────
@@ -36,7 +41,8 @@ export const useUpscale = ({ canvas, commit, t }: Opzioni) => {
   const [upscaling, setUpscaling] = useState(false);
   const [upMsg, setUpMsg] = useState<string | null>(null);
 
-  const onUpscale = useCallback(async () => {
+  const onUpscale = useCallback(
+    async (fattore: FattoreUpscale = 2) => {
     const obj = canvas?.getActiveObject();
     if (!obj || obj.type !== "image" || upscaling) return;
     const img = obj as unknown as {
@@ -51,8 +57,9 @@ export const useUpscale = ({ canvas, commit, t }: Opzioni) => {
     };
     const el = img._originalElement || img._element;
     const side = Math.max(el?.naturalWidth ?? 0, el?.naturalHeight ?? 0);
-    if (side > MAX_SIDE) {
-      setUpMsg(t("props.upscale.tooLarge", { max: MAX_SIDE }));
+    const cap = capIngresso(fattore);
+    if (side > cap) {
+      setUpMsg(t("props.upscale.tooLarge", { max: cap }));
       return;
     }
     // ⚠️ Prima del 7/8 questa era l'unica operazione lenta senza NESSUN segnale
@@ -81,7 +88,7 @@ export const useUpscale = ({ canvas, commit, t }: Opzioni) => {
       // revocare l'istantanea se qualcosa va storto.
       await conConfronto(canvas, obj, "confronto.op.ingrandisci", async () => {
         // passa anche l'elemento GIÀ decodificato («se la vedi, ce l'hai»)
-        const dataUrl = await upscaleImage(img.getSrc(), setUpMsg, el);
+        const dataUrl = await upscaleImage(img.getSrc(), setUpMsg, el, fattore);
         await new Promise<void>((resolve) => {
           img.setSrc(dataUrl, () => resolve(), { crossOrigin: "anonymous" });
         });
@@ -101,7 +108,9 @@ export const useUpscale = ({ canvas, commit, t }: Opzioni) => {
       erroreElaborazione(canvas, testo, () => void onUpscale());
     }
     setUpscaling(false);
-  }, [canvas, commit, t, upscaling]);
+    },
+    [canvas, commit, t, upscaling],
+  );
 
   return { upscaling, upMsg, setUpMsg, onUpscale };
 };

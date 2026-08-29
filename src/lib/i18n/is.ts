@@ -2843,4 +2843,5 @@ export const is: Record<TranslationKey, string> = {
   "apps.gif.d": "Umbreyttu hreyfingu í endurtekið GIF.",
   "apps.analisi.t": "Deilingagreining",
   "apps.analisi.d": "Hver heimsækir og deilir útgefnum verkefnum þínum.",
+  "props.upscale.tempo": "2x tekur sekúndur; 4x og 8x krefjast þolinmæði (upp í kaffi).",
 };

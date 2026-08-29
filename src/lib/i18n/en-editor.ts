@@ -1016,4 +1016,5 @@ export const enEditor = {
   "apps.gif.d": "Turn the animation into a looping GIF.",
   "apps.analisi.t": "Share analytics",
   "apps.analisi.d": "Who visits and shares your published projects.",
+  "props.upscale.tempo": "2× takes seconds; 4× and 8× ask for patience (up to a coffee).",
 } as const;

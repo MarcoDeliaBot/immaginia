@@ -2755,4 +2755,5 @@ export const zh: Record<TranslationKey, string> = {
   "apps.gif.d": "将动画转换为循环 GIF。",
   "apps.analisi.t": "分享分析",
   "apps.analisi.d": "谁在访问和分享你发布的项目。",
+  "props.upscale.tempo": "2× 需要几秒钟；4× 和 8× 需要一点耐心（喝杯咖啡的工夫）。",
 };

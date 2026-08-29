@@ -2843,4 +2843,5 @@ export const eu: Record<TranslationKey, string> = {
   "apps.gif.d": "Bihurtu animazioa begiztatzeko GIF batean.",
   "apps.analisi.t": "Partekatze-analitika",
   "apps.analisi.d": "Nork bisitatzen eta partekatzen ditu zure argitaratutako proiektuak.",
+  "props.upscale.tempo": "2k segundo bat behar du; 4k eta 8k pazientzia eskatzen dute (kafe bat arte).",
 };

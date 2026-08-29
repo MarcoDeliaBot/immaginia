@@ -2843,4 +2843,5 @@ export const ro: Record<TranslationKey, string> = {
   "apps.gif.d": "Transformă animația într-un GIF în buclă.",
   "apps.analisi.t": "Analiza distribuirilor",
   "apps.analisi.d": "Cine vizitează și distribuie proiectele tale publicate.",
+  "props.upscale.tempo": "2x durează secunde; 4x și 8x cer răbdare (până la o cafea).",
 };

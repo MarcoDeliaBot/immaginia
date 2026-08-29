@@ -2755,4 +2755,5 @@ export const ja: Record<TranslationKey, string> = {
   "apps.gif.d": "アニメーションをループGIFに変換。",
   "apps.analisi.t": "シェア分析",
   "apps.analisi.d": "公開プロジェクトの訪問者とシェアを確認。",
+  "props.upscale.tempo": "2x は数秒。4x と 8x は忍耐が必要（コーヒー一杯分）。",
 };

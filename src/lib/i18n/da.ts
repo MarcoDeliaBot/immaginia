@@ -2843,4 +2843,5 @@ export const da: Record<TranslationKey, string> = {
   "apps.gif.d": "Gør animationen til en løbende GIF.",
   "apps.analisi.t": "Deleanalyse",
   "apps.analisi.d": "Hvem besøger og deler dine publicerede projekter.",
+  "props.upscale.tempo": "2x tager sekunder; 4x og 8x kræver tålmodighed (op til en kop kaffe).",
 };

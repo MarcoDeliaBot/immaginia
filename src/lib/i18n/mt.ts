@@ -2843,4 +2843,5 @@ export const mt: Record<TranslationKey, string> = {
   "apps.gif.d": "Ibdel l-animazzjoni f'GIF li jdur.",
   "apps.analisi.t": "Analiżi tal-qsim",
   "apps.analisi.d": "Min jżur u jaqsm il-proġetti ppubblikati tiegħek.",
+  "props.upscale.tempo": "2x jieħu sekondi; 4x u 8x jitħbtu għall-pazjenza (sa kafè).",
 };

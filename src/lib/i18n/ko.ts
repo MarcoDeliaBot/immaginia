@@ -2755,4 +2755,5 @@ export const ko: Record<TranslationKey, string> = {
   "apps.gif.d": "애니메이션을 반복 GIF로 변환하세요.",
   "apps.analisi.t": "공유 분석",
   "apps.analisi.d": "공개된 프로젝트의 방문과 공유를 확인하세요.",
+  "props.upscale.tempo": "2x는 몇 초, 4x와 8x는 인내심이 필요합니다(커피 한 잔).",
 };

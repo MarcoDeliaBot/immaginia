@@ -2843,4 +2843,5 @@ export const nl: Record<TranslationKey, string> = {
   "apps.gif.d": "Maak van de animatie een oneindig herhalende GIF.",
   "apps.analisi.t": "Deelanalyses",
   "apps.analisi.d": "Wie je gepubliceerde projecten bezoekt en deelt.",
+  "props.upscale.tempo": "2x duurt seconden; 4x en 8x vragen geduld (tot aan een koffie).",
 };
