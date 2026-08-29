@@ -264,14 +264,6 @@
     "243": {
       "en": "Empty picture frames have a new inviting look: a pale blue dropzone with a framed-picture pictogram, a dashed outline that follows any shape, and hints in your language",
       "it": "Le cornici vuote hanno un aspetto nuovo e accogliente: fondo azzurrino con il pittogramma della foto, bordo tratteggiato che segue ogni forma e inviti scritti nella tua lingua"
-    },
-    "239": {
-      "en": "Every object can now be animated: entrance, exit and continuous motion with delay and duration controls. Groups animate as one, and reduced-motion preferences are respected. Plus a new bounce entrance effect",
-      "it": "Ogni oggetto ora può essere animato: entrata, uscita e movimento continuo con ritardo e durata. I gruppi si animano come uno, e chi preferisce meno movimento nel sistema vede solo dissolvenze. Più la nuova entrata con rimbalzo"
-    },
-    "240": {
-      "en": "Export your design as a layered PSD: text stays as editable text layers, images and shapes become faithful raster layers, ready for Photoshop",
-      "it": "Esporta il tuo disegno come PSD a livelli: il testo resta modificabile, le immagini e le forme diventano raster fedeli al foglio, pronte per Photoshop"
     }
   },
   "inCorso": [
@@ -384,14 +376,6 @@
     }
   ],
   "prossimi": [
-    {
-      "voci": [
-        "239",
-        "240"
-      ],
-      "en": "Object and group animations (enter/exit/loop), and true layered PSD export",
-      "it": "Animazioni di oggetti e gruppi (entrata/uscita/loop) ed export PSD a livelli veri"
-    },
     {
       "voci": [
         "39",
