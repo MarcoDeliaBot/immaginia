@@ -510,6 +510,13 @@
       ],
       "en": "Batch generate: one template plus a spreadsheet becomes a hundred ready files — certificates, badges, invitations for everyone on your list",
       "it": "Generazione in serie: un template più un foglio di calcolo diventa cento file pronti — attestati, tessere, inviti per ognuno della tua lista"
+    },
+    {
+      "voci": [
+        "267"
+      ],
+      "en": "Print mode: switch to millimetres or inches, see the bleed area that printers cut away, and drag guides that snap your layout into place",
+      "it": "Modalità stampa: passi a millimetri o pollici, vedi l'area di taglio che la stampante porta via e trascini le guide che agganciano il tuo layout"
     }
   ]
 }
