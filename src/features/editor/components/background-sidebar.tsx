@@ -18,6 +18,7 @@ import { ToolSidebarHeader } from "@/features/editor/components/tool-sidebar-hea
 import { ColorPicker } from "@/features/editor/components/color-picker";
 
 import { useGetImages } from "@/features/images/api/use-get-images";
+import { useBrandColors } from "@/features/brand/api/use-brand-colors";
 
 import { cn } from "@/lib/utils";
 import { useI18n } from "@/lib/i18n";
@@ -92,6 +93,7 @@ export const BackgroundSidebar = ({
 }: BackgroundSidebarProps) => {
   const { t, lang } = useI18n();
   const [tab, setTab] = useState<"colors" | "photos">("colors");
+  const coloriBrand = useBrandColors();
   const [term, setTerm] = useState("");
   const [query, setQuery] = useState("");
   const [customColor, setCustomColor] = useState("#FFFFFF");
@@ -332,6 +334,16 @@ export const BackgroundSidebar = ({
               </div>
             </div>
 
+            {coloriBrand.length > 0 && (
+              <div className="space-y-3" data-testid="brand-palette">
+                <p className="text-[13px] font-medium text-muted-foreground">Brand Kit</p>
+                <div className="grid grid-cols-6 gap-2">
+                  {coloriBrand.map((color) => (
+                    <button key={color} type="button" data-testid="bg-brand-color" data-color={color} aria-label={color} title={color} onClick={() => applyColor(color)} className="aspect-square rounded-md border transition-transform hover:scale-110 hover:shadow-md" style={{ background: color }} />
+                  ))}
+                </div>
+              </div>
+            )}
             <div className="space-y-3">
               <p className="text-[13px] font-medium text-muted-foreground">
                 {t("bg.colors.gradient")}
