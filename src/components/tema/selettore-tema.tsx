@@ -72,6 +72,30 @@ export interface SelettoreTemaProps {
    * lampeggiare.
    */
   pittura?: "tailwind" | "css";
+  /**
+   * Che cosa mostra ogni voce.
+   *
+   * `"testo"` (il default) mostra la parola — «Chiaro», «Scuro»… — e il nome
+   * accessibile arriva dal contenuto, come sempre è stato.
+   *
+   * `"scena"` (richiesta di Marco, 29/8: «il sole per il chiaro, la mezza luna
+   * per la notte, la A di automatico» — e non le icone a tratto) mostra un
+   * cielo in miniatura: sole e nuvole di giorno, luna con crateri e stelle di
+   * notte, la «A» su un cielo spartito giorno/notte. La PAROLA non si perde:
+   * diventa `aria-label` e `title`, quindi gli screen reader annunciano la
+   * stessa cosa di prima e al passaggio del mouse ricompare il nome. Le scene
+   * NON sono disegnate qui: questo file emette soltanto ganci di classe
+   * stabili (`sel-tema-scena`, `sel-scena-*`) — stessa architettura del
+   * resto del componente, dove a dipingere pensa il foglio della pagina che
+   * monta la variante. A disegnarle per la console pensa `admin-tema.css`.
+   *
+   * ⚠️ La variante è sicura per l'idratazione per lo stesso motivo di
+   * `pittura="css"`: il DOM della scena è identico da server e client, e
+   * l'unica cosa che dipende dalla scelta — quale voce è piena e quali
+   * attenuate — la decide il CSS leggendo `:root[data-scelta-tema]`, scritto
+   * dallo script d'avvio prima del primo disegno.
+   */
+  variante?: "testo" | "scena";
 }
 
 /** Le tre voci nell'ordine in cui si mostrano e in cui le frecce le percorrono. */
@@ -83,6 +107,7 @@ export const SelettoreTema = ({
   etichette,
   className,
   pittura = "tailwind",
+  variante = "testo",
 }: SelettoreTemaProps) => {
   const gruppo = useRef<HTMLDivElement>(null);
 
@@ -148,6 +173,11 @@ export const SelettoreTema = ({
             role="radio"
             aria-checked={scelto}
             data-scelta={scelta}
+            // Nella variante a scena il testo visibile non c'è: il nome
+            // accessibile lo dà `aria-label` (la stessa parola delle
+            // etichette) e `title` lo ridà al passaggio del mouse.
+            aria-label={variante === "scena" ? etichette[scelta] : undefined}
+            title={variante === "scena" ? etichette[scelta] : undefined}
             // ⚠️ Il tabindex mobile: fuori dal gruppo si entra sulla voce
             // scelta, non sulla prima. Senza, il Tab si ferma tre volte e il
             // gruppo smette di comportarsi da gruppo.
@@ -179,7 +209,29 @@ export const SelettoreTema = ({
                 : []),
             ].join(" ")}
           >
-            {etichette[scelta]}
+            {variante === "scena" ? (
+              // Solo disegno, zero parole: `aria-hidden` perché il nome
+              // accessibile arriva già da `aria-label` e non va letto due
+              // volte. Le classi sono ganci per il foglio ospite.
+              <span className="sel-tema-scena" aria-hidden="true">
+                {scelta === "giorno" && (
+                  <>
+                    <span className="sel-scena-sole" />
+                    <span className="sel-scena-nuvola sel-scena-nuvola-alta" />
+                    <span className="sel-scena-nuvola sel-scena-nuvola-bassa" />
+                  </>
+                )}
+                {scelta === "notte" && (
+                  <>
+                    <span className="sel-scena-stelle" />
+                    <span className="sel-scena-luna" />
+                  </>
+                )}
+                {scelta === "sistema" && <span className="sel-scena-auto">A</span>}
+              </span>
+            ) : (
+              etichette[scelta]
+            )}
           </button>
         );
       })}

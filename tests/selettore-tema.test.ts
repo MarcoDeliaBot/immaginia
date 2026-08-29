@@ -433,3 +433,85 @@ describe("chi dipinge lo stato «scelto»", () => {
     }
   });
 });
+
+describe("la variante a scena (29/8: sole, luna e «A» al posto delle parole)", () => {
+  // Marco ha chiesto voci iconiche disegnate — e non le icone a tratto del
+  // primo tentativo. Qui si verificano le cose che il CSS NON può riparare:
+  // il nome accessibile, l'assenza del testo visibile e i ganci di classe su
+  // cui il foglio della console disegna. Che il sole sia bello lo dice il
+  // browser, non jsdom.
+
+  it("il nome accessibile resta la parola, spostata in aria-label e title", () => {
+    monta(
+      createElement(SelettoreTema, {
+        valore: "giorno",
+        onCambia: () => {},
+        etichette: ETICHETTE,
+        variante: "scena",
+      }),
+    );
+    for (const scelta of ["giorno", "notte", "sistema"] as const) {
+      const v = voce(scelta);
+      assert.equal(v.getAttribute("aria-label"), ETICHETTE[scelta], `aria di ${scelta}`);
+      assert.equal(v.getAttribute("title"), ETICHETTE[scelta], `title di ${scelta}`);
+    }
+    smonta();
+  });
+
+  it("il testo visibile NON c'è più: le voci contengono solo la scena, nascosta agli screen reader", () => {
+    monta(
+      createElement(SelettoreTema, {
+        valore: "giorno",
+        onCambia: () => {},
+        etichette: ETICHETTE,
+        variante: "scena",
+      }),
+    );
+    // Le parole inventate (VOCE-GIORNO…) non devono ricomparire da nessuna
+    // parte: se riappariscono, qualcuno ha rimesso il testo accanto al cielo.
+    assert.ok(
+      !contenitore.textContent?.includes("VOCE-"),
+      "una parola delle etichette è tornata visibile nel DOM della scena",
+    );
+    // Ogni voce contiene esattamente una scena, e la scena è decorazione:
+    // il nome arriva da `aria-label`, e leggerlo due volte confonderebbe.
+    const scene = contenitore.querySelectorAll(".sel-tema-scena");
+    assert.equal(scene.length, 3);
+    for (const s of scene) assert.equal(s.getAttribute("aria-hidden"), "true");
+    smonta();
+  });
+
+  it("ogni cielo porta i suoi elementi: sole e nuvole, luna e stelle, la «A»", () => {
+    monta(
+      createElement(SelettoreTema, {
+        valore: "sistema",
+        onCambia: () => {},
+        etichette: ETICHETTE,
+        variante: "scena",
+      }),
+    );
+    assert.ok(voce("giorno").querySelector(".sel-scena-sole"), "manca il sole");
+    assert.equal(voce("giorno").querySelectorAll(".sel-scena-nuvola").length, 2, "nuvole");
+    assert.ok(voce("notte").querySelector(".sel-scena-luna"), "manca la luna");
+    assert.ok(voce("notte").querySelector(".sel-scena-stelle"), "mancano le stelle");
+    // La «A» è l'unico contenuto testuale, ed è voluto (richiesta di Marco).
+    assert.equal(voce("sistema").querySelector(".sel-scena-auto")?.textContent, "A");
+    smonta();
+  });
+
+  it("il comportamento da gruppo NON cambia: clic e frecce scelgono come prima", () => {
+    const prese: string[] = [];
+    monta(
+      createElement(SelettoreTema, {
+        valore: "giorno",
+        onCambia: (scelta) => prese.push(scelta),
+        etichette: ETICHETTE,
+        variante: "scena",
+      }),
+    );
+    clicca(voce("notte"));
+    premi(voce("notte"), "ArrowRight");
+    assert.deepEqual(prese, ["notte", "sistema"], "la scena non deve toccare il comportamento");
+    smonta();
+  });
+});

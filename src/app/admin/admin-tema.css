@@ -748,34 +748,34 @@
 /* ─────────────────────────────────────────────────────────────────────────────
  * IL COMANDO DEL TEMA A TRE VIE — Chiaro / Scuro / Automatico (voce 132, 16/8)
  *
- * Qui c'erano due regole che nascondevano una delle due icone del vecchio
- * interruttore. Sono sparite con lui: quel comando sapeva andare solo fra
- * chiaro e scuro, e da lì non si poteva TORNARE ad «Automatico».
+ * ── 29/8: LE TRE VOCI DIVENTANO TRE CIELI IN MINIATURA ──
+ * Marco ha tolto le parole («il sole per il chiaro, la mezza luna per la
+ * notte, la A di automatico») e ha respinto le icone a tratto del primo
+ * tentativo: voleva i disegni pieni che si vedono nei comandi giorno/notte
+ * che circolano in giro — sole giallo con nuvole su cielo azzurro, luna con
+ * crateri e stelline su notte blu. Queste scene sono CSS nostro, scritto da
+ * zero: i riferimenti guardati per il gusto non dichiarano licenza, quindi
+ * prendiamo l'idea e non il codice. Le parole non si perdono: il componente
+ * le mette in `aria-label` e `title`, e qui sotto le nascondiamo soltanto
+ * dalla vista (il componente, in variante «scena», non le scrive proprio).
  *
  * ── ⚠️ LO STATO «SCELTO» LO DIPINGE IL CSS, NON REACT ──
- * Ed è la stessa ragione per cui prima l'icona la sceglieva il CSS. Questa
- * barra è nell'HTML della prima risposta, e React la idrata con l'istantanea
- * del SERVER, che non sa quale tema hai scelto: con le classi di React la voce
- * evidenziata sarebbe quella sbagliata per un fotogramma a ogni caricamento.
- * `:root[data-scelta-tema]` invece lo scrive lo script d'avvio PRIMA del primo
- * disegno, quindi il comando nasce già giusto. React tiene `aria-checked` e il
- * `tabIndex`, che sono stato accessibile e non si «vedono» lampeggiare.
- *
- * ── PERCHÉ NON È UN PULSANTE PIENO ──
- * La regola della console è **un solo pulsante pieno per schermata**, e quello
- * è già speso dall'azione principale di ogni pagina. Questo è un selettore a
- * segmenti: il gruppo è INCASSATO nel fondo, la voce scelta è SOLLEVATA sulla
- * superficie. Si distingue per rilievo e per peso del testo, non per colore
- * acceso — così dice «quale delle tre» senza gridare più forte del comando
- * principale della pagina.
+ * Questa barra è nell'HTML della prima risposta, e React la idrata con
+ * l'istantanea del SERVER, che non sa quale tema hai scelto: con le classi di
+ * React la voce evidenziata sarebbe quella sbagliata per un fotogramma a ogni
+ * caricamento. `:root[data-scelta-tema]` invece lo scrive lo script d'avvio
+ * PRIMA del primo disegno, quindi il comando nasce già giusto — ed è per
+ * questo che anche «quale cielo è acceso e quali sono attenuati» lo decide
+ * una regola qui sotto e non una classe di React. React tiene `aria-checked`
+ * e il `tabIndex`, che sono stato accessibile e non si «vedono» lampeggiare.
  * ───────────────────────────────────────────────────────────────────────────── */
 .adm-tema-gruppo {
   display: inline-flex;
   flex: none;
   /* e non allarga il documento: se la riga è stretta, va sotto da sola */
   min-width: 0;
-  gap: 2px;
-  padding: 3px;
+  gap: 4px;
+  padding: 4px;
   border: 1px solid var(--adm-border);
   border-radius: 999px;
   /* Incassato: il gruppo sta SOTTO il piano della barra, la voce scelta sopra. */
@@ -783,46 +783,44 @@
 }
 
 .adm-tema-gruppo .sel-tema-voce {
-  /* ⚠️ 14px e non 12: la regola non negoziabile del progetto è testo ≥13-15px,
-   * e «Automatico» a 12px in una barra scura è esattamente il micro-testo che
-   * quella regola vieta.
-   * Proprietà separate e non la scorciatoia `font:`: quella pretende famiglia e
-   * dimensione insieme e azzera in silenzio tutto ciò che non si nomina. */
-  font-family: var(--adm-font-body);
-  font-size: 14px;
-  font-weight: 500;
-  line-height: 1;
-  padding: 0 14px;
+  position: relative;
   /* 36px col mouse; più sotto diventano 44 dove si tocca davvero — stessa
    * soglia e stessa ragione di `.adm-icon-btn`. */
   min-height: 36px;
-  display: inline-flex;
-  align-items: center;
+  width: 64px;
+  padding: 0;
   border: 0;
   border-radius: 999px;
   background: none;
-  color: var(--adm-muted);
   cursor: pointer;
-  white-space: nowrap;
+  /* Le nuvole restano nel loro cielo. */
+  overflow: hidden;
+  /* Le voci NON scelte sono attenuate: è il modo in cui il gruppo dice
+   * «quale delle tre» senza anelli né colori accesi sopra la barra — e la
+   * regola vale da stato iniziale, così la voce accesa è decisa solo dalle
+   * regole `:root[data-scelta-tema]` più sotto. ⚠️ 0.62 e non di più: sotto
+   * la notte spenta diventava grigia lavata e si perdeva che è NOTTE. */
+  opacity: 0.62;
+  filter: saturate(0.8);
   transition:
-    background 0.14s ease,
-    color 0.14s ease;
+    opacity 0.16s ease,
+    filter 0.16s ease,
+    box-shadow 0.16s ease;
 }
 
 @media (max-width: 920px), (pointer: coarse) {
   .adm-tema-gruppo .sel-tema-voce {
     min-height: 44px;
-    padding: 0 16px;
+    width: 74px;
   }
 }
 
-/* ⚠️ L'hover SCURISCE IL FONDO e non schiarisce il testo — regola della console,
- * e qui il testo va anzi verso `--adm-fg`, cioè il contrasto SALE invece di
- * scendere. Vale solo sulle voci non scelte: sulla voce attiva un hover che
- * cambia fondo la farebbe sembrare un'altra cosa. */
+/* ⚠️ L'hover RAISE attenua un po' meno la voce, non tocca i colori della
+ * scena: su un cielo un hover che cambia fondo sembrerebbe un'altra scelta.
+ * Vale solo sulle voci non scelte — la voce accesa resta com'è. */
 .adm-tema-gruppo .sel-tema-voce:hover:not([aria-checked="true"]) {
-  background: var(--adm-fg-soft);
-  color: var(--adm-fg);
+  opacity: 0.8;
+  filter: none;
 }
 
 /* Il fuoco si VEDE, ed è dentro il gruppo: `outline` con `offset` negativo,
@@ -832,17 +830,178 @@
   outline-offset: -2px;
 }
 
-/* La voce scelta: sollevata sulla superficie, testo pieno, peso maggiore.
- * Le tre regole sono scritte per esteso e non con un selettore costruito,
- * perché il CSS non ha modo di legare l'attributo della radice al valore di
- * `data-scelta` del figlio. */
+/* La voce scelta: cielo a piena luce e un anello che la stacca dal fondo
+ * incassato. Le tre regole sono scritte per esteso e non con un selettore
+ * costruito, perché il CSS non ha modo di legare l'attributo della radice al
+ * valore di `data-scelta` del figlio — ed è lo stesso schema del vecchio
+ * stato a testo. */
 :root[data-scelta-tema="giorno"] .adm-tema-gruppo [data-scelta="giorno"],
 :root[data-scelta-tema="notte"] .adm-tema-gruppo [data-scelta="notte"],
 :root[data-scelta-tema="sistema"] .adm-tema-gruppo [data-scelta="sistema"] {
-  background: var(--adm-surface);
-  color: var(--adm-fg);
-  font-weight: 600;
-  box-shadow: 0 1px 2px rgb(0 0 0 / 0.18);
+  opacity: 1;
+  filter: none;
+  box-shadow:
+    0 0 0 2px var(--adm-accent-text),
+    0 1px 4px rgb(0 0 0 / 0.3);
+}
+
+/* ── LE SCENE ──
+ * Ogni voce contiene uno span (`sel-tema-scena`) che riempie il pulsante e
+ * fa da cielo; il resto sono 2-4 span vuoti che il CSS trasforma in sole,
+ * nuvole, luna e stelle. Tutti gli elementi sono statici e identici fra
+ * server e client: niente di ciò che si vede dipende da React. */
+
+.adm-tema-gruppo .sel-tema-scena {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  overflow: hidden;
+}
+
+/* GIORNO — cielo azzurro che schiarisce verso il basso, sole a sinistra,
+ * due nuvole a destra. È la composizione del riferimento che ha approvato
+ * Marco: astro a sinistra, nuvole in lontananza a destra. */
+.adm-tema-gruppo [data-scelta="giorno"] .sel-tema-scena {
+  background: linear-gradient(180deg, #2e79c4 0%, #5ba5e2 55%, #a3d4f0 100%);
+}
+
+.sel-scena-sole {
+  position: absolute;
+  top: 50%;
+  left: 10px;
+  width: 16px;
+  height: 16px;
+  transform: translateY(-50%);
+  border-radius: 50%;
+  /* Sfera, non tondino piatto: il punto luce in alto a sinistra e il bordo
+   * più scuro fanno il volume; il bagliore esterno è il alone del sole. */
+  background: radial-gradient(circle at 35% 35%, #fff6c9, #ffd84d 60%, #f0a90a);
+  box-shadow: 0 0 10px 2px rgb(255 213 79 / 0.8);
+}
+
+/* La nuvola è una pillola bianca con due bombature (::before/::after): tre
+ * cerchi sovrapposti letti come una nuvola, senza immagini. `background:
+ * inherit` tiene le bombature dello stesso bianco del corpo. */
+.sel-scena-nuvola {
+  position: absolute;
+  width: 18px;
+  height: 7px;
+  border-radius: 999px;
+  background: #fff;
+}
+.sel-scena-nuvola::before,
+.sel-scena-nuvola::after {
+  content: "";
+  position: absolute;
+  border-radius: 50%;
+  background: inherit;
+}
+.sel-scena-nuvola::before {
+  width: 8px;
+  height: 8px;
+  top: -4px;
+  left: 3px;
+}
+.sel-scena-nuvola::after {
+  width: 6px;
+  height: 6px;
+  top: -3px;
+  right: 3px;
+}
+.sel-scena-nuvola-alta {
+  top: 7px;
+  right: 8px;
+  transform: scale(0.75);
+  opacity: 0.95;
+}
+.sel-scena-nuvola-bassa {
+  bottom: 5px;
+  right: 18px;
+}
+
+/* NOTTE — blu notte con stelle a destra e luna piena a sinistra, crateri
+ * compresi: sono i puntini scuri dentro la luna del riferimento. */
+.adm-tema-gruppo [data-scelta="notte"] .sel-tema-scena {
+  background: linear-gradient(180deg, #0b1128 0%, #1b2a55 60%, #2d3f74 100%);
+}
+
+.sel-scena-luna {
+  position: absolute;
+  top: 50%;
+  left: 10px;
+  width: 16px;
+  height: 16px;
+  transform: translateY(-50%);
+  border-radius: 50%;
+  /* I crateri sono tre radial-gradient SCURI elencati PRIMA della sfera
+   * chiara: in CSS il primo elemento di `background` è il più in cima. */
+  background:
+    radial-gradient(circle at 62% 36%, rgb(70 66 40 / 0.4) 0 2px, transparent 2.8px),
+    radial-gradient(circle at 36% 60%, rgb(70 66 40 / 0.32) 0 1.6px, transparent 2.4px),
+    radial-gradient(circle at 68% 66%, rgb(70 66 40 / 0.28) 0 1.3px, transparent 2px),
+    radial-gradient(circle at 34% 34%, #fbf8e4, #e8e4c6 55%, #c9c5a4);
+  box-shadow: 0 0 8px 1px rgb(226 230 255 / 0.35);
+}
+
+/* Le stelle sono UN punto di 2px ripetuto con `box-shadow`: ogni ombra è una
+ * stella, e qualche tonalità calda le fa meno uguali. */
+.sel-scena-stelle {
+  position: absolute;
+  top: 9px;
+  left: 30px;
+  width: 2px;
+  height: 2px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow:
+    4px 3px 0 0 #fff,
+    11px -2px 0 0 #ffe9a8,
+    18px 7px 0 0 #fff,
+    7px 13px 0 0 #cfe0ff,
+    15px 16px 0 0 #fff,
+    25px 13px 0 0.5px #fff3c4,
+    30px 2px 0 0 #fff;
+  animation: adm-scena-luccichio 2.6s ease-in-out infinite alternate;
+}
+
+@keyframes adm-scena-luccichio {
+  from {
+    opacity: 0.6;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* AUTOMATICO — il cielo spartito: giorno a sinistra, notte a destra, e la
+ * «A» in mezzo (la lettera voluta da Marco), seduta su un cuscino scuro. */
+.adm-tema-gruppo [data-scelta="sistema"] .sel-tema-scena {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(102deg, #3579bd 0 46%, #101a3d 54% 100%);
+}
+
+.sel-scena-auto {
+  /* ⚠️ IL CUSCINO È UN COLORE PIENO e non un gradiente, e non è decorazione:
+   * le sonde di contrasto impilano i `background-color` fino al primo opaco e
+   * i gradienti (che sono `background-image`) per loro NON ESISTONO — senza
+   * cuscino la «A» bianca verrebbe misurata contro il fondo della barra e
+   * letta come bianco su bianco. Col cuscino il fondo misurato è questo
+   * blu notte, e bianco sopra sta a più di 10:1. Vale nei due temi.
+   * ⚠️ 19px in grassetto e non 15: sotto i 18,66px la «A» sarebbe testo
+   * «normale» e le sonde gli chiederebbero 4,5:1 — a 19px è testo grande e
+   * la soglia scende a 3. */
+  padding: 3px 9px;
+  border-radius: 999px;
+  background-color: #16224e;
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.16);
+  font-family: var(--adm-font-body);
+  font-size: 19px;
+  font-weight: 700;
+  line-height: 1;
+  color: #fff;
+  text-shadow: 0 1px 2px rgb(0 0 0 / 0.6);
 }
 
 /* Chi ha chiesto meno animazioni ne riceve meno. Vale per tutta la console. */

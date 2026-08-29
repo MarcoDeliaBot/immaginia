@@ -311,19 +311,25 @@ try {
   await pg.emulateMedia({ colorScheme: "light" });
 
   // ── 13) il comando nella veste della console si accende via CSS ──
-  // E' la variante `pittura="css"`: lo stato «scelto» lo dipinge il foglio
-  // leggendo `:root[data-scelta-tema]`, cosi' la barra non lampeggia in
-  // idratazione. Qui si verifica che quella pittura ARRIVI davvero.
+  // E' la variante `pittura="css"`, e dal 29/8 è anche `variante="scena"`:
+  // niente più testo, tre cieli in miniatura (sole/nuvole, luna/stelle, «A»).
+  // Lo stato «scelto» lo dipinge SEMPRE il foglio leggendo
+  // `:root[data-scelta-tema]`, cosi' la barra non lampeggia in idratazione.
+  // Qui si verifica che quella pittura ARRIVI davvero: la voce scelta è a
+  // piena luce, le altre sono attenuate, e ogni cielo ha il suo colore.
   const console_ = await pg.evaluate(`(() => {
     ${SONDA}
     const zona = document.querySelector('[data-testid="zona-console"]');
     const scelta = zona.querySelector('[data-scelta="giorno"]');
     const altra = zona.querySelector('[data-scelta="notte"]');
-    const sfondoDi = (e) => getComputedStyle(e).backgroundColor;
+    const cieloDi = (e) => {
+      const scena = e.querySelector('.sel-tema-scena');
+      return scena ? getComputedStyle(scena).backgroundImage : 'manca';
+    };
     return {
       controllo,
-      scelta: { sfondo: sfondoDi(scelta), contrasto: contrastoDi(scelta) },
-      altra: { sfondo: sfondoDi(altra), contrasto: contrastoDi(altra) },
+      scelta: { opacita: getComputedStyle(scelta).opacity, cielo: cieloDi(scelta) },
+      altra: { opacita: getComputedStyle(altra).opacity, cielo: cieloDi(altra) },
     };
   })()`);
   check(
@@ -331,12 +337,12 @@ try {
     "la sonda e' tarata sulla veste console",
   );
   check(
-    console_.scelta.sfondo !== console_.altra.sfondo,
-    `la voce scelta si distingue da quella a riposo (${console_.scelta.sfondo} contro ${console_.altra.sfondo})`,
+    console_.scelta.opacita === "1" && Number(console_.altra.opacita) < 1,
+    `la voce scelta e' a piena luce e l'altra e' attenuata (${console_.scelta.opacita} contro ${console_.altra.opacita})`,
   );
   check(
-    console_.scelta.contrasto >= 4.5 && console_.altra.contrasto >= 4.5,
-    `nella console tutte e due stanno sopra 4,5:1 (scelta ${console_.scelta.contrasto}, riposo ${console_.altra.contrasto})`,
+    console_.scelta.cielo !== "manca" && console_.scelta.cielo !== console_.altra.cielo,
+    `ogni voce dipinge il suo cielo, e sono cieli diversi (${console_.scelta.cielo.slice(0, 40)}… contro ${console_.altra.cielo.slice(0, 40)}…)`,
   );
 
   // ── 14) il bersaglio di tocco su telefono ──

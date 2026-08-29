@@ -79,6 +79,10 @@ const ComandoConsole = () => {
       onCambia={imposta}
       etichette={ETICHETTE}
       pittura="css"
+      // Dal 29/8 la console mostra le scene (sole/nuvole, luna/stelle, «A»):
+      // qui sotto si vede la stessa cosa che monta /admin, così il comando
+      // si guarda e si misura senza passare dalla console.
+      variante="scena"
       className="adm-tema-gruppo"
     />
   );
