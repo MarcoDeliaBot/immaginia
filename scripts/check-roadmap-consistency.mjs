@@ -4871,8 +4871,6 @@ const CODA_CANONICA = [
   { voce: 247, nome: "link personalizzato paganti", stato: "Link personalizzato: il codice lo sceglie chi paga", pubblica: null },
   { voce: 248, nome: "condivisione editabile o vista", stato: "Condivisione: solo vista o editabile, lo decide chi condivide", pubblica: null },
   { voce: 249, nome: "analisi delle condivisioni", stato: "Analisi delle condivisioni: visite uniche, totali ed esportazione", pubblica: null },
-  { voce: 252, nome: "media solo foto video musica", stato: "Media: solo Foto, Video, Musica", pubblica: null },
-  { voce: 253, nome: "tooltip presenta e condividi", stato: "Tooltip sui bottoni Presenta e Condividi", pubblica: null },
   { voce: 254, nome: "espandi immagine", stato: "Espandi immagine: dalla vetrina al vero", pubblica: null },
   { voce: 255, nome: "sezione app nel registro", stato: "La sezione App entra nel registro", pubblica: null },
   { voce: 256, nome: "sottotitoli automatici", stato: "Sottotitoli automatici nel video", pubblica: null },
@@ -5343,6 +5341,10 @@ for (const voce of CODA_CANONICA) {
 // quella coda sta promettendo il passato. La frase e' scelta corta e propria
 // della voce — non una parola comune che apparirebbe per caso.
 const CHIUSE = [
+  // ── 29/8: 252 (Media tre schede) e 253 (tooltip Presenta/Condividi),
+  // consegnate dalla gemella e verificate da ZCode prima della fusione.
+  { nome: "media solo foto video musica (29/8)", frase: "tre sole schede" },
+  { nome: "tooltip presenta e condividi (29/8)", frase: "tooltip nativo" },
   // ── 26/8: la 137, ricontrollata a freddo e chiusa. La ricevuta canonica la
   // porta la build stessa (`onlineReceipt()`), Admin e piede del sito leggono
   // quella sorgente sola, e le prove coprono i tre scenari: checkout uguale al

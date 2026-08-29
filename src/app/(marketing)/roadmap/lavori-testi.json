@@ -264,6 +264,14 @@
     "243": {
       "en": "Empty picture frames have a new inviting look: a pale blue dropzone with a framed-picture pictogram, a dashed outline that follows any shape, and hints in your language",
       "it": "Le cornici vuote hanno un aspetto nuovo e accogliente: fondo azzurrino con il pittogramma della foto, bordo tratteggiato che segue ogni forma e inviti scritti nella tua lingua"
+    },
+    "252": {
+      "en": "The Media panel is now exactly three tabs — Photos, Videos, Music — and icons and shapes live only in Elements where they belong",
+      "it": "Il pannello Media ora ha esattamente tre schede — Foto, Video, Musica — e icone e forme stanno solo in Elementi, dove devono stare"
+    },
+    "253": {
+      "en": "Hovering the Present and Share buttons shows the classic tooltip with the full action name",
+      "it": "Passando col mouse su Presenta e Condividi compare il classico tooltip con il nome completo dell'azione"
     }
   },
   "inCorso": [
@@ -519,20 +527,6 @@
         "title": "Analisi dei progetti condivisi",
         "text": "Visite totali e uniche per link di condivisione, nel tempo, con esportazione CSV — solo conteggi, nessuna identità dei visitatori."
       }
-    },
-    {
-      "voci": [
-        "252"
-      ],
-      "en": "The Media panel becomes exactly three tabs — Photos, Videos, Music — with icons and shapes living only in Elements where they belong",
-      "it": "Il pannello Media diventa esattamente tre schede — Foto, Video, Musica — e icone e forme restano solo in Elementi, dove stanno"
-    },
-    {
-      "voci": [
-        "253"
-      ],
-      "en": "Hovering the Present and Share buttons shows a classic tooltip with the full action name",
-      "it": "Passando col mouse su Presenta e Condividi compare il classico tooltip con il nome completo dell'azione"
     },
     {
       "voci": [
