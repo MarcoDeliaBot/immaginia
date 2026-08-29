@@ -137,6 +137,9 @@ const EDITOR_PANEL_COMPONENTS = {
   mask: lazy(() =>
     import("@/features/editor/components/mask-sidebar").then((m) => m.MaskSidebar),
   ),
+  apps: lazy(() =>
+    import("@/features/editor/components/apps-sidebar").then((m) => m.AppsSidebar),
+  ),
   bulk: lazy(() =>
     import("@/features/editor/components/bulk-sidebar").then((m) => m.BulkSidebar),
   ),

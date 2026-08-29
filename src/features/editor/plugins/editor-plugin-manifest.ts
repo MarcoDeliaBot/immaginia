@@ -4,6 +4,7 @@ import {
   Frame,
   ImageIcon,
   Layers,
+  LayoutGrid,
   LayoutTemplate,
   Package,
   Palette,
@@ -368,6 +369,24 @@ export const EDITOR_PLUGIN_MANIFEST = [
       testId: "sidebar-bulk",
     },
   },
+  // LE APP (richiesta Marco, 29/8): «un punto d'ingresso unico per tutte le
+  // funzioni aggiuntive. La barra non si allarga: le funzioni nuove entrano
+  // nelle App». ⚠️ QUESTA e` l'ultima voce che la barra si prende: ogni
+  // funzione del censimento che arriva d'ora in poi (onde audio, emoji,
+  // video Pexels...) compare qui dentro, non allunga la rail. Il contratto
+  // (e2e/test-editor-plugin-contract.ts) conserva i conteggi per ricordarlo.
+  {
+    id: "apps",
+    panel: true,
+    rail: {
+      key: "apps",
+      labelKey: "rail.apps",
+      icon: LayoutGrid,
+      defaultVisible: true,
+      configurable: true,
+      testId: "sidebar-apps",
+    },
+  },
 ] as const satisfies readonly EditorPluginDefinition[];
 
 export type EditorPluginId = (typeof EDITOR_PLUGIN_MANIFEST)[number]["id"];
@@ -417,6 +436,9 @@ export const EDITOR_PANEL_PLUGIN_IDS = [
   "chart",
   "resize",
   "table",
+  // In coda, come tutte le voci nuove: l'ordine di questo elenco e` ordine
+  // nel DOM ed e` parte del contratto (focus, overlay, selettori E2E).
+  "apps",
 ] as const satisfies readonly EditorPanelPluginId[];
 
 export const EDITOR_RAIL_PLUGINS = EDITOR_PLUGIN_MANIFEST.filter(

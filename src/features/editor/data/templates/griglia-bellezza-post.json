@@ -1,0 +1,101 @@
+{
+ "version": "5.3.0",
+ "objects": [
+  {
+   "type": "rect",
+   "name": "clip",
+   "left": 0,
+   "top": 0,
+   "width": 1080,
+   "height": 1080,
+   "fill": "#ccfbf1",
+   "selectable": false,
+   "objectCaching": false
+  },
+  {
+   "type": "image",
+   "name": "foto",
+   "left": 0,
+   "top": 0,
+   "width": 1024,
+   "height": 576,
+   "scaleX": 1.0546875,
+   "scaleY": 1.0555555555555556,
+   "src": "/templates/foto/griglia-bellezza-post.jpg",
+   "crossOrigin": "anonymous",
+   "objectCaching": false
+  },
+  {
+   "type": "rect",
+   "name": "accento",
+   "left": 76,
+   "top": 667,
+   "width": 64,
+   "height": 8,
+   "objectCaching": false
+  },
+  {
+   "type": "textbox",
+   "text": "Rituali di bellezza",
+   "originX": "left",
+   "originY": "top",
+   "fill": "#0b3b38",
+   "fontFamily": "Arial Black",
+   "fontSize": 72,
+   "fontWeight": "bold",
+   "textAlign": "left",
+   "width": 928,
+   "left": 76,
+   "top": 695,
+   "objectCaching": false,
+   "ry": 0,
+   "rx": 0
+  },
+  {
+   "type": "textbox",
+   "text": "Trattamenti viso e corpo con prodotti naturali",
+   "originX": "left",
+   "originY": "top",
+   "fill": "#0b3b38",
+   "fontFamily": "Georgia",
+   "fontSize": 30,
+   "fontWeight": "normal",
+   "textAlign": "left",
+   "width": 928,
+   "left": 76,
+   "top": 827,
+   "objectCaching": false,
+   "ry": 0,
+   "rx": 0
+  },
+  {
+   "type": "rect",
+   "name": "cta",
+   "left": 76,
+   "top": 987,
+   "width": 360,
+   "height": 72,
+   "rx": 36,
+   "ry": 36,
+   "objectCaching": false
+  },
+  {
+   "type": "textbox",
+   "text": "Riserva il tuo",
+   "originX": "left",
+   "originY": "top",
+   "fill": "#ffffff",
+   "fontFamily": "Georgia",
+   "fontSize": 26,
+   "fontWeight": "bold",
+   "textAlign": "left",
+   "width": 340,
+   "left": 100,
+   "top": 1009,
+   "objectCaching": false,
+   "ry": 0,
+   "rx": 0
+  }
+ ],
+ "background": "#ccfbf1"
+}

@@ -1,0 +1,162 @@
+[
+ {
+  "id": "griglia-ristorazione-post",
+  "file": "griglia-ristorazione-post.jpg",
+  "prompt": "fotografia professionale di piatti di pasta fresca italiana su tavolo in legno, luce calda da trattoria, profondità di campo morbida, nessun testo",
+  "layout": "post",
+  "tema": "ristorazione",
+  "nome": "La serata della pasta fresca — post"
+ },
+ {
+  "id": "griglia-ristorazione-storia",
+  "file": "griglia-ristorazione-storia.jpg",
+  "prompt": "fotografia professionale di piatti di pasta fresca italiana su tavolo in legno, luce calda da trattoria, profondità di campo morbida, nessun testo",
+  "layout": "storia",
+  "tema": "ristorazione",
+  "nome": "La serata della pasta fresca — storia"
+ },
+ {
+  "id": "griglia-ristorazione-scheda",
+  "file": "griglia-ristorazione-scheda.jpg",
+  "prompt": "fotografia professionale di piatti di pasta fresca italiana su tavolo in legno, luce calda da trattoria, profondità di campo morbida, nessun testo",
+  "layout": "scheda",
+  "tema": "ristorazione",
+  "nome": "La serata della pasta fresca — scheda"
+ },
+ {
+  "id": "griglia-ristorazione-poster",
+  "file": "griglia-ristorazione-poster.jpg",
+  "prompt": "fotografia professionale di piatti di pasta fresca italiana su tavolo in legno, luce calda da trattoria, profondità di campo morbida, nessun testo",
+  "layout": "poster",
+  "tema": "ristorazione",
+  "nome": "La serata della pasta fresca — poster"
+ },
+ {
+  "id": "griglia-eventi-post",
+  "file": "griglia-eventi-post.jpg",
+  "prompt": "fotografia di palco all'aperto al tramonto con luci calde e folla in controluce, atmosfera di festival estivo, nessun testo",
+  "layout": "post",
+  "tema": "eventi",
+  "nome": "Concerto sotto le stelle — post"
+ },
+ {
+  "id": "griglia-eventi-storia",
+  "file": "griglia-eventi-storia.jpg",
+  "prompt": "fotografia di palco all'aperto al tramonto con luci calde e folla in controluce, atmosfera di festival estivo, nessun testo",
+  "layout": "storia",
+  "tema": "eventi",
+  "nome": "Concerto sotto le stelle — storia"
+ },
+ {
+  "id": "griglia-eventi-scheda",
+  "file": "griglia-eventi-scheda.jpg",
+  "prompt": "fotografia di palco all'aperto al tramonto con luci calde e folla in controluce, atmosfera di festival estivo, nessun testo",
+  "layout": "scheda",
+  "tema": "eventi",
+  "nome": "Concerto sotto le stelle — scheda"
+ },
+ {
+  "id": "griglia-eventi-poster",
+  "file": "griglia-eventi-poster.jpg",
+  "prompt": "fotografia di palco all'aperto al tramonto con luci calde e folla in controluce, atmosfera di festival estivo, nessun testo",
+  "layout": "poster",
+  "tema": "eventi",
+  "nome": "Concerto sotto le stelle — poster"
+ },
+ {
+  "id": "griglia-saldi-post",
+  "file": "griglia-saldi-post.jpg",
+  "prompt": "fotografia di boutique moderna con abiti colorati su appendini e luce naturale intensa, stile editoriale, nessun testo",
+  "layout": "post",
+  "tema": "saldi",
+  "nome": "Saldi di fine stagione — post"
+ },
+ {
+  "id": "griglia-saldi-storia",
+  "file": "griglia-saldi-storia.jpg",
+  "prompt": "fotografia di boutique moderna con abiti colorati su appendini e luce naturale intensa, stile editoriale, nessun testo",
+  "layout": "storia",
+  "tema": "saldi",
+  "nome": "Saldi di fine stagione — storia"
+ },
+ {
+  "id": "griglia-saldi-scheda",
+  "file": "griglia-saldi-scheda.jpg",
+  "prompt": "fotografia di boutique moderna con abiti colorati su appendini e luce naturale intensa, stile editoriale, nessun testo",
+  "layout": "scheda",
+  "tema": "saldi",
+  "nome": "Saldi di fine stagione — scheda"
+ },
+ {
+  "id": "griglia-saldi-poster",
+  "file": "griglia-saldi-poster.jpg",
+  "prompt": "fotografia di boutique moderna con abiti colorati su appendini e luce naturale intensa, stile editoriale, nessun testo",
+  "layout": "poster",
+  "tema": "saldi",
+  "nome": "Saldi di fine stagione — poster"
+ },
+ {
+  "id": "griglia-bellezza-post",
+  "file": "griglia-bellezza-post.jpg",
+  "prompt": "fotografia spa di prodotti cosmetici naturali su pietra chiara con fiori e acqua, luce morbida e diffusa, nessun testo",
+  "layout": "post",
+  "tema": "bellezza",
+  "nome": "Rituali di bellezza — post"
+ },
+ {
+  "id": "griglia-bellezza-storia",
+  "file": "griglia-bellezza-storia.jpg",
+  "prompt": "fotografia spa di prodotti cosmetici naturali su pietra chiara con fiori e acqua, luce morbida e diffusa, nessun testo",
+  "layout": "storia",
+  "tema": "bellezza",
+  "nome": "Rituali di bellezza — storia"
+ },
+ {
+  "id": "griglia-bellezza-scheda",
+  "file": "griglia-bellezza-scheda.jpg",
+  "prompt": "fotografia spa di prodotti cosmetici naturali su pietra chiara con fiori e acqua, luce morbida e diffusa, nessun testo",
+  "layout": "scheda",
+  "tema": "bellezza",
+  "nome": "Rituali di bellezza — scheda"
+ },
+ {
+  "id": "griglia-bellezza-poster",
+  "file": "griglia-bellezza-poster.jpg",
+  "prompt": "fotografia spa di prodotti cosmetici naturali su pietra chiara con fiori e acqua, luce morbida e diffusa, nessun testo",
+  "layout": "poster",
+  "tema": "bellezza",
+  "nome": "Rituali di bellezza — poster"
+ },
+ {
+  "id": "griglia-immobili-post",
+  "file": "griglia-immobili-post.jpg",
+  "prompt": "fotografia architettonica di soggiorno luminoso con grandi finestre, arredi moderni in toni caldi, luce del mattino, nessun testo",
+  "layout": "post",
+  "tema": "immobili",
+  "nome": "Casa nuova, vita nuova — post"
+ },
+ {
+  "id": "griglia-immobili-storia",
+  "file": "griglia-immobili-storia.jpg",
+  "prompt": "fotografia architettonica di soggiorno luminoso con grandi finestre, arredi moderni in toni caldi, luce del mattino, nessun testo",
+  "layout": "storia",
+  "tema": "immobili",
+  "nome": "Casa nuova, vita nuova — storia"
+ },
+ {
+  "id": "griglia-immobili-scheda",
+  "file": "griglia-immobili-scheda.jpg",
+  "prompt": "fotografia architettonica di soggiorno luminoso con grandi finestre, arredi moderni in toni caldi, luce del mattino, nessun testo",
+  "layout": "scheda",
+  "tema": "immobili",
+  "nome": "Casa nuova, vita nuova — scheda"
+ },
+ {
+  "id": "griglia-immobili-poster",
+  "file": "griglia-immobili-poster.jpg",
+  "prompt": "fotografia architettonica di soggiorno luminoso con grandi finestre, arredi moderni in toni caldi, luce del mattino, nessun testo",
+  "layout": "poster",
+  "tema": "immobili",
+  "nome": "Casa nuova, vita nuova — poster"
+ }
+]

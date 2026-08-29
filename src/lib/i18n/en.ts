@@ -567,6 +567,7 @@ export const en = {
   "ctx.fillImage.clipboardAsk": "Press Ctrl+V (or ⌘V) now: the copied image goes inside the shape.",
   "ctx.fillImage.clipboardEmpty": "There is no image in the clipboard: copy one and try again.",
   "ctx.fillImage.failed": "I couldn't put this photo inside the shape.",
+  "rail.apps": "Apps",
 } as const;
 
 export type TranslationKey = keyof typeof en;

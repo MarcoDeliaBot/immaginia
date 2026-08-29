@@ -71,8 +71,10 @@ const defaultRail = page.locator('[data-testid^="sidebar-"]');
 // dietro le preferenze non lo trova nessuno» — e sta anche nel manifesto,
 // accanto a `defaultVisible: true`.
 check(
-  (await defaultRail.count()) === 16,
-  "la rail mantiene le sedici voci visibili di default (con Penna, Mockup, Anima, Hero e Ridimensiona)",
+  // 17 dal 29/8 (Fase 2): le App — e restano ULTIME: le funzioni aggiuntive
+  // del censimento entrano nel pannello App, non allungano la barra.
+  (await defaultRail.count()) === 17,
+  "la rail mantiene le diciassette voci visibili di default (con Penna, Mockup, Anima, Hero, Ridimensiona e App)",
 );
 check(await page.getByTestId("sidebar-settings").isVisible(), "Impostazioni resta sempre raggiungibile");
 check((await page.getByTestId("sidebar-frames").count()) === 0, "Cornici resta nascosta di default");
