@@ -179,6 +179,10 @@ const en: ContenutiRoadmap = {
       title: "undefined",
       text: "undefined",
     },
+    {
+      title: "undefined",
+      text: "undefined",
+    },
   ],
 };
 
@@ -280,6 +284,10 @@ const it: ContenutiRoadmap = {
     {
       title: "Una foto sotto un gruppo di cornici",
       text: "Raggruppare più cornici e far vedere una sola immagine attraverso tutti i vuoti, spostabile e ingrandibile dentro il gruppo.",
+    },
+    {
+      title: "undefined",
+      text: "undefined",
     },
     {
       title: "undefined",
