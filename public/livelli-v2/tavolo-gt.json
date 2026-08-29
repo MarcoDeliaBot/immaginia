@@ -1,0 +1,15 @@
+{
+  "fonte": "StockSnap CSIKYFED44 — «Office Work» — licenza CC0 (ricerca Openverse, 29/8)",
+  "nota": "Verità a terra annotata A MANO sulla foto 960×640: box approssimate, adatte a misurare la pipeline (IoU@0.5), non a certificare un modello.",
+  "larghezza": 960,
+  "altezza": 640,
+  "query": ["potted plant", "glasses", "computer keyboard", "computer monitor", "cell phone", "computer mouse"],
+  "gt": [
+    { "etichetta": "pianta", "box": [0, 0, 215, 210] },
+    { "etichetta": "occhiali", "box": [175, 105, 460, 185] },
+    { "etichetta": "tastiera", "box": [300, 115, 960, 375] },
+    { "etichetta": "monitor", "box": [405, 0, 760, 115] },
+    { "etichetta": "telefono", "box": [0, 235, 645, 565] },
+    { "etichetta": "mouse", "box": [465, 95, 625, 145] }
+  ]
+}
