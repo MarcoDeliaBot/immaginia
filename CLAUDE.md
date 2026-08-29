@@ -136,6 +136,30 @@
     stargliela per dare per la settima volta, il difetto non è la risposta: è
     che qualcuno ha tolto queste righe.
 
+## REGOLA 22 — DOPO ogni modifica a `ROADMAP.md`: `npm run lista`. Subito.
+
+**29/8, scritta perché TRE agenti (ZCode, gemella, operator) hanno perso
+mezz'ora ciascuno sulla stessa cosa.** Cambi `ROADMAP.md` (voce, presa,
+chiusura, registrazione), giri i gate — e il gate della coerenza è rosso
+perché `docs/DOVE-SIAMO.md` è stantio. La soluzione è UNA RIGA:
+
+```
+npm run lista
+```
+
+Non serve capire perché è rosso. Non serve ragionarci. Non serve leggere il
+log del cancello. Gira `npm run lista` e il gate diventa verde.
+
+**Quando**: ogni volta che tocchi `ROADMAP.md` — anche solo per aggiungere
+una presa sulla lavagna, una voce nuova, una chiusura. Prima di girare
+QUALSIASI altro gate. Prima di committare.
+
+**Perché non l'ho scritto prima**: il comando esiste da luglio, il cancello
+della coerenza da agosto, e ogni agente ha perso i suoi 30 minuti da solo.
+Questa regola lo dice una volta per tutte.
+
+---
+
 ## Lavoro con più agenti (16/8, decisione di Marco)
 Sulla macchina lavorano agenti diversi da Claude Code — oggi **ZCode** — e sono
 lavoratori legittimi: seguono queste stesse regole, il pannello di pubblicazione
