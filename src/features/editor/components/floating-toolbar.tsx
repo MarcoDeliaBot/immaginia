@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { toast } from "sonner";
 import {
   Shrink,
@@ -18,6 +18,7 @@ import {
   Loader,
   Lock,
   LockOpen,
+  SpellCheck,
   SquareSplitHorizontal,
   Trash2,
   X,
@@ -27,6 +28,17 @@ import { RxTransparencyGrid } from "react-icons/rx";
 
 import { ActiveTool, Editor } from "@/features/editor/types";
 import { isTextType } from "@/features/editor/utils";
+import {
+  aggiungiParolaPersonale,
+  caricaDizionario,
+  costruisciIndice,
+  leggiParolePersonali,
+  paroleSconosciute,
+  sostituisci,
+  suggerimenti,
+  type IndiceDizionario,
+  type TokenParola,
+} from "@/features/editor/utils/correttore";
 import { isGuide } from "@/features/editor/utils/grid-guides";
 import { removeBackground } from "@/lib/remove-bg";
 import { eSfondoPagina } from "@/features/editor/utils/page-background";
@@ -42,7 +54,22 @@ interface FloatingToolbarProps {
   onChangeActiveTool: (tool: ActiveTool) => void;
 }
 
-type PopoverKind = "flip" | "opacity" | "position" | null;
+type PopoverKind = "flip" | "opacity" | "position" | "spell" | null;
+
+/** La fetta di un oggetto testo che il correttore tocca: bastano queste cose,
+ *  e così il file non paga l'import di fabric solo per i tipi. */
+interface TestoFabric {
+  text?: string;
+  styles: unknown;
+  dirty: boolean;
+  set: (chiave: string, valore: unknown) => void;
+  setCoords: () => void;
+  setSelectionStyles: (
+    stili: Record<string, unknown>,
+    inizio: number,
+    fine: number,
+  ) => void;
+}
 
 // Pulsante icona tondo: stesso stile per tutte le azioni della barra,
 // vecchie e nuove, così il set arricchito resta visivamente coerente.
@@ -111,6 +138,119 @@ export const FloatingToolbar = ({ editor, onChangeActiveTool }: FloatingToolbarP
   const [openPopover, setOpenPopover] = useState<PopoverKind>(null);
   const [bgLoading, setBgLoading] = useState(false);
   const [opacity, setOpacity] = useState(1);
+
+  // ── 144-E: IL CORRETTORE ORTOGRAFICO (solo su UN oggetto di testo) ───────
+  // Il dizionario è `public/dict/it.txt`, caricato una volta e tenuto in
+  // cache dal modulo puro; le parole personali («Aggiungi al dizionario»)
+  // vivono in localStorage. Mentre il pannello è aperto le parole
+  // sconosciute vengono sottolineate sulla tela con lo stile per carattere
+  // di fabric — e gli stili originali tornano alla chiusura: è una
+  // linterna, non una modifica al testo. ⚠️ fabric non sa disegnare una
+  // sottolineatura ROSSA separata dal colore del testo: il rosso sta nel
+  // pannello, sulla tela la sottolineatura viaggia col colore delle lettere.
+  type StatoSpell =
+    | { fase: "caricamento" }
+    | { fase: "errore" }
+    | { fase: "pronto"; errori: TokenParola[]; suggeriti: Record<string, string[]> };
+  const [spellStato, setSpellStato] = useState<StatoSpell>({ fase: "caricamento" });
+  const dizRef = useRef<{
+    diz: Set<string>;
+    personali: Set<string>;
+    indice: IndiceDizionario;
+  } | null>(null);
+  const stiliPrimaRef = useRef<string | null>(null);
+
+  const testoAttivo = useCallback((): TestoFabric | null => {
+    const obj = canvas?.getActiveObject() as unknown;
+    if (!obj || !isTextType((obj as { type?: string }).type ?? "")) return null;
+    return obj as TestoFabric;
+  }, [canvas]);
+
+  const ripristinaStili = useCallback(() => {
+    if (stiliPrimaRef.current === null) return;
+    const obj = testoAttivo();
+    if (obj) {
+      try {
+        obj.styles = JSON.parse(stiliPrimaRef.current);
+        obj.dirty = true;
+        canvas?.requestRenderAll();
+      } catch {
+        // stili illeggibili non devono mai abbattere l'editor
+      }
+    }
+    stiliPrimaRef.current = null;
+  }, [canvas, testoAttivo]);
+
+  const analizza = useCallback(() => {
+    const diz = dizRef.current;
+    const obj = testoAttivo();
+    if (!diz || !obj) return;
+    const testo = String(obj.text ?? "");
+    // pulisci prima, segna dopo: le sottolineature non si impilano
+    if (stiliPrimaRef.current !== null) {
+      try {
+        obj.styles = JSON.parse(stiliPrimaRef.current);
+      } catch {
+        // come sopra: si prosegue senza segna
+      }
+    }
+    const errori = paroleSconosciute(testo, diz.diz, diz.personali);
+    for (const token of errori) {
+      obj.setSelectionStyles({ underline: true }, token.inizio, token.fine);
+    }
+    obj.dirty = true;
+    stiliPrimaRef.current = JSON.stringify(obj.styles ?? {});
+    canvas?.requestRenderAll();
+    const suggeriti: Record<string, string[]> = {};
+    for (const token of errori) {
+      suggeriti[token.parola.toLowerCase()] = suggerimenti(token.parola, diz.indice);
+    }
+    setSpellStato({ fase: "pronto", errori, suggeriti });
+  }, [canvas, testoAttivo]);
+
+  useEffect(() => {
+    if (openPopover !== "spell") return;
+    let vivo = true;
+    setSpellStato({ fase: "caricamento" });
+    caricaDizionario()
+      .then((diz) => {
+        if (!vivo) return;
+        dizRef.current = {
+          diz,
+          personali: leggiParolePersonali(),
+          indice: costruisciIndice(diz),
+        };
+        analizza();
+      })
+      .catch(() => {
+        if (vivo) setSpellStato({ fase: "errore" });
+      });
+    return () => {
+      vivo = false;
+      // chiudi la linterna: gli stili originali tornano sul testo
+      ripristinaStili();
+    };
+  }, [openPopover, analizza, ripristinaStili]);
+
+  const sostituisciParola = (token: TokenParola, nuova: string) => {
+    const obj = testoAttivo();
+    if (!obj || stiliPrimaRef.current === null) return;
+    obj.styles = JSON.parse(stiliPrimaRef.current); // togli le sottolineature
+    obj.set("text", sostituisci(String(obj.text ?? ""), token, nuova));
+    obj.setCoords();
+    // il testo è cambiato: lo snapshot degli stili riparte da qui
+    stiliPrimaRef.current = JSON.stringify(obj.styles ?? {});
+    canvas?.fire("object:modified", { target: obj });
+    canvas?.requestRenderAll();
+    analizza();
+  };
+
+  const aggiungiAlDizionario = (parola: string) => {
+    aggiungiParolaPersonale(parola);
+    if (dizRef.current) dizRef.current.personali = leggiParolePersonali();
+    analizza();
+  };
+
 
   useEffect(() => {
     if (!canvas) return;
@@ -568,6 +708,18 @@ export const FloatingToolbar = ({ editor, onChangeActiveTool }: FloatingToolbarP
             </Btn>
           )}
 
+          {/* ── CORREGGI (144-E): solo su UN oggetto di testo selezionato ── */}
+          {isText && quantiSelezionati === 1 && (
+            <Btn
+              testid="ft-spell"
+              label={t("toolbar.spell")}
+              onClick={() => togglePopover("spell")}
+              active={openPopover === "spell"}
+            >
+              <SpellCheck className="size-3.5" />
+            </Btn>
+          )}
+
           {/* ── SPAZIA UNIFORMEMENTE (23/8) ─────────────────────────────────
               Marco ha messo sei rettangoli a distanze diverse ed e' andato a
               cercare il comando di Canva. C'era gia', in tre posti su quattro
@@ -681,6 +833,77 @@ export const FloatingToolbar = ({ editor, onChangeActiveTool }: FloatingToolbarP
                     editor?.changeOpacity(v / 100);
                   }}
                 />
+              </div>
+            )}
+
+            {openPopover === "spell" && (
+              <div
+                data-testid="ft-spell-panel"
+                className={cn(
+                  "absolute left-1/2 -translate-x-1/2 bg-card border rounded-lg shadow-[0_4px_14px_rgba(26,21,51,0.12)] p-3 w-72 z-[51]",
+                  popSide,
+                )}
+              >
+                <p className="mb-2 text-[13px] font-semibold text-foreground">
+                  {t("spell.title")}
+                </p>
+                {spellStato.fase === "caricamento" && (
+                  <p data-testid="ft-spell-loading" className="text-[13px] text-muted-foreground">
+                    {t("spell.loading")}
+                  </p>
+                )}
+                {spellStato.fase === "errore" && (
+                  <p data-testid="ft-spell-errore" className="text-[13px] text-destructive">
+                    {t("spell.errore")}
+                  </p>
+                )}
+                {spellStato.fase === "pronto" && spellStato.errori.length === 0 && (
+                  <p data-testid="ft-spell-empty" className="text-[13px] text-muted-foreground">
+                    {t("spell.empty")}
+                  </p>
+                )}
+                {spellStato.fase === "pronto" && spellStato.errori.length > 0 && (
+                  <div className="flex max-h-56 flex-col gap-2 overflow-y-auto">
+                    {spellStato.errori.map((token) => {
+                      const chiave = token.parola.toLowerCase();
+                      return (
+                        <div
+                          key={chiave}
+                          data-testid={`ft-spell-word-${chiave}`}
+                          className="flex flex-col gap-1"
+                        >
+                          <span
+                            className="w-fit text-[13px] font-medium text-foreground underline decoration-wavy"
+                            style={{ textDecorationColor: "hsl(var(--destructive))" }}
+                          >
+                            {token.parola}
+                          </span>
+                          <div className="flex flex-wrap gap-1">
+                            {(spellStato.suggeriti[chiave] ?? []).map((s, i) => (
+                              <button
+                                key={s}
+                                type="button"
+                                data-testid={`ft-spell-sugg-${chiave}-${i}`}
+                                onClick={() => sostituisciParola(token, s)}
+                                className="rounded-full border px-2 py-0.5 text-[13px] text-foreground transition hover:border-primary/60 hover:bg-primary/5"
+                              >
+                                {s}
+                              </button>
+                            ))}
+                            <button
+                              type="button"
+                              data-testid={`ft-spell-add-${chiave}`}
+                              onClick={() => aggiungiAlDizionario(token.parola)}
+                              className="rounded-full border px-2 py-0.5 text-[13px] text-muted-foreground transition hover:border-primary/40 hover:text-foreground"
+                            >
+                              {t("spell.add")}
+                            </button>
+                          </div>
+                        </div>
+                      );
+                    })}
+                  </div>
+                )}
               </div>
             )}
 

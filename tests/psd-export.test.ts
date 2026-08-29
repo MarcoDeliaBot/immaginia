@@ -4,6 +4,7 @@ import { describe, it } from "node:test";
 import {
   coloreBytes,
   costruisciPsd,
+  mascheraDaAlpha,
   PSD_EXPORT_LIMITI,
   PsdExportError,
   testoDi,
@@ -120,6 +121,40 @@ describe("export psd (#240): il builder", () => {
     assert.deepEqual(testo?.colore, { r: 255, g: 0, b: 0 });
     assert.equal(testoDi({ left: 5 } as never), undefined);
   });
+  it("mascheraDaAlpha: l'alfa del raster diventa il canale rosso della maschera", () => {
+    // 2×2: due pixel opachi (uno pieno, uno semitrasparente), due invisibili
+    const dati = new Uint8ClampedArray([10, 20, 30, 255, 1, 2, 3, 128, 0, 0, 0, 0, 9, 9, 9, 0]);
+    const m = mascheraDaAlpha(dati, 2, 2);
+    assert.equal(m.width, 2);
+    assert.equal(m.height, 2);
+    assert.equal(m.data.length, 16);
+    // canale rosso = alfa di partenza (255 pieno, 128 mezzo, 0 nero)
+    assert.equal(m.data[0], 255);
+    assert.equal(m.data[4], 128);
+    assert.equal(m.data[8], 0);
+    assert.equal(m.data[12], 0);
+    // il PSD legge il canale 0: gli altri canali sono riempimento
+    assert.equal(m.data[1], 255);
+    assert.equal(m.data[15], 255);
+  });
+
+  it("il livello con clipPath porta la sua maschera nel PSD", () => {
+    const maschera = mascheraDaAlpha(
+      new Uint8ClampedArray([0, 0, 0, 255, 0, 0, 0, 255, 0, 0, 0, 255, 0, 0, 0, 255]),
+      2,
+      2,
+    );
+    const psd = costruisciPsd(
+      [nodo({ nome: "ritagliata", maschera: { imageData: maschera } })],
+      800,
+      600,
+    );
+    const l = psd.children![0];
+    assert.ok(l.mask, "manca la maschera");
+    assert.equal(l.mask!.left, l.left);
+    assert.equal(l.mask!.top, l.top);
+    assert.equal(l.mask!.imageData?.width, 2);
+  });
 });
 
 describe("export psd (#240): il round-trip", () => {
@@ -163,5 +198,51 @@ describe("export psd (#240): il round-trip", () => {
     const titolo = riletto.children?.[0];
     assert.equal(titolo?.text?.text, "Benvenuto");
     assert.ok((titolo?.left ?? -1) >= 0 && (titolo?.top ?? -1) >= 0);
+  });
+
+  it("tre oggetti → tre livelli: testo, raster e raster con maschera (gate di Marco)", async () => {
+    const maschera = mascheraDaAlpha(
+      new Uint8ClampedArray([
+        0, 0, 0, 255, 0, 0, 0, 255,
+        0, 0, 0, 128, 0, 0, 0, 128,
+      ]),
+      2,
+      2,
+    );
+    const psd = costruisciPsd(
+      [
+        nodo({ nome: "Sfondo colorato", larghezza: 400, altezza: 300 }),
+        nodo({
+          nome: "Titolo",
+          sinistra: 40,
+          alto: 30,
+          larghezza: 200,
+          altezza: 60,
+          testo: { contenuto: "Benvenuto", font: "Helvetica", dimensione: 36, colore: { r: 0, g: 0, b: 0 } },
+        }),
+        nodo({ nome: "Foto ritagliata", sinistra: 100, alto: 100, larghezza: 2, altezza: 2, maschera: { imageData: maschera } }),
+      ],
+      400,
+      300,
+    );
+    const buffer = writePsd(psd, { generateThumbnail: false });
+    const riletto: Psd = readPsd(buffer, {
+      skipCompositeImageData: true,
+      skipThumbnail: true,
+      // I pixel dei canali li decodifica il browser (dove c'è il canvas); in
+      // node il lettore pretenderebbe initializeCanvas: a noi bastano i nomi,
+      // l'ordine e i CONFINI della maschera, che stanno nelle informazioni.
+      skipLayerImageData: true,
+    });
+    // i tre livelli CI SONO, nell'ordine PSD (dall'alto)
+    assert.deepEqual(
+      riletto.children?.map((l) => l.name),
+      ["Foto ritagliata", "Titolo", "Sfondo colorato"],
+    );
+    // e la maschera sopravvive alla scrittura: confini coincidenti col livello
+    const mascherato = riletto.children?.[0];
+    assert.ok(mascherato?.mask, "la maschera si è persa in scrittura");
+    assert.equal(mascherato.mask!.left, mascherato.left);
+    assert.equal(mascherato.mask!.top, mascherato.top);
   });
 });

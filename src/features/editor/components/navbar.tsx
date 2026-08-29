@@ -1503,6 +1503,24 @@ export const Navbar = ({
                   }
                 }}
               />
+              {/* GIF (PROMPT 4): il formato che l'Anima produceva da solo, ora
+                  nel menu. Documento animato = GIF animata dell'intero foglio;
+                  documento piatto = la pagina corrente come immagine GIF. */}
+              <MenuRow
+                testId="navbar-download-gif"
+                icon={FileImage}
+                bg="bg-emerald-100"
+                fg="text-emerald-600"
+                title={t("navbar.download.gif")}
+                description={t("navbar.download.gif.desc")}
+                onClick={async () => {
+                  const toastId = toast.loading(t("navbar.download.gif.loading"));
+                  editor
+                    ?.saveGif(name)
+                    .then(() => toast.success(t("navbar.download.gif.done"), { id: toastId }))
+                    .catch(() => toast.error(t("navbar.download.gif.error"), { id: toastId }));
+                }}
+              />
               <DropdownMenuSeparator className="my-1" />
               <MenuRow
                 icon={FileImage}

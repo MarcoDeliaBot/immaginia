@@ -4860,17 +4860,11 @@ const CODA_CANONICA = [
   // difetto interno, non una promessa.
   { voce: 186, nome: "tradurre tutto in tutte le lingue", stato: "Tradurre tutto in tutte le lingue partendo dall inglese", pubblica: null },
   { voce: 188, nome: "libreria delle forme frame", stato: "La libreria delle forme da 8 a molte", pubblica: null },
-  { voce: 191, nome: "miniature dei template rotte", stato: "Le miniature dei template non si vedono", pubblica: null },
   { voce: 192, nome: "i 17 predefiniti nel database", stato: "I template predefiniti non si possono modificare", pubblica: null },
   { voce: 195, nome: "node crolla nella raccolta rifiuti di V8", stato: "node crolla dentro la raccolta rifiuti di V8", pubblica: null },
   { voce: 238, nome: "libreria di musiche libere", stato: "Una libreria di musiche libere nello Studio Video", pubblica: null },
-  { voce: 242, nome: "genera immagini apri nell editor note", stato: "Apri nell'editor: le note portano i dettagli della generazione", pubblica: null },
-  { voce: 244, nome: "stili di testo a centinaia", stato: "Stili di testo: da 23 a centinaia, navigabili", pubblica: null },
-  { voce: 245, nome: "stili governati da admin", stato: "Gli stili si governano da Admin: CRUD completo", pubblica: null },
   { voce: 246, nome: "censimento app e integrazioni", stato: "Il censimento delle app: cosa esiste gratis e come entra da noi", pubblica: null },
-  { voce: 247, nome: "link personalizzato paganti", stato: "Link personalizzato: il codice lo sceglie chi paga", pubblica: null },
   { voce: 248, nome: "condivisione editabile o vista", stato: "Condivisione: solo vista o editabile, lo decide chi condivide", pubblica: null },
-  { voce: 249, nome: "analisi delle condivisioni", stato: "Analisi delle condivisioni: visite uniche, totali ed esportazione", pubblica: null },
   { voce: 254, nome: "espandi immagine", stato: "Espandi immagine: dalla vetrina al vero", pubblica: null },
   { voce: 255, nome: "sezione app nel registro", stato: "La sezione App entra nel registro", pubblica: null },
   { voce: 256, nome: "sottotitoli automatici", stato: "Sottotitoli automatici nel video", pubblica: null },
@@ -5342,10 +5336,23 @@ for (const voce of CODA_CANONICA) {
 // quella coda sta promettendo il passato. La frase e' scelta corta e propria
 // della voce — non una parola comune che apparirebbe per caso.
 const CHIUSE = [
+  // ── 29/8: 191 (miniature, causa SVG del seed originale) e 219 (PR chiuse,
+  // riverificate con gh) — consegna della gemella, verifica ZCode.
+  { nome: "miniature dei template rotte (29/8)", frase: "Le miniature dei template non si vedono" },
   // ── 29/8: 252 (Media tre schede) e 253 (tooltip Presenta/Condividi),
   // consegnate dalla gemella e verificate da ZCode prima della fusione.
   { nome: "media solo foto video musica (29/8)", frase: "tre sole schede" },
   { nome: "tooltip presenta e condividi (29/8)", frase: "tooltip nativo" },
+  // 29/8, igiene del registro (PROMPT 3 di Marco): la voce è CONSEGNATA E ONLINE — la frase «Apri nell'editor: le note portano i dettagli della generazione» non deve più comparire nelle liste aperte.
+  { voce: 242, nome: "apri nell'editor con la ricetta", frase: "Apri nell'editor: le note portano i dettagli della generazione" },
+  // 29/8, igiene del registro (PROMPT 3 di Marco): la voce è CONSEGNATA E ONLINE — la frase «Stili di testo: da 23 a centinaia, navigabili» non deve più comparire nelle liste aperte.
+  { voce: 244, nome: "stili di testo a centinaia", frase: "Stili di testo: da 23 a centinaia, navigabili" },
+  // 29/8, igiene del registro (PROMPT 3 di Marco): la voce è CONSEGNATA E ONLINE — la frase «Gli stili si governano da Admin» non deve più comparire nelle liste aperte.
+  { voce: 245, nome: "stili governati da admin", frase: "Gli stili si governano da Admin" },
+  // 29/8, igiene del registro (PROMPT 3 di Marco): la voce è CONSEGNATA E ONLINE — la frase «Link personalizzato: il codice lo sceglie chi paga» non deve più comparire nelle liste aperte.
+  { voce: 247, nome: "link personalizzato paganti", frase: "Link personalizzato: il codice lo sceglie chi paga" },
+  // 29/8, igiene del registro (PROMPT 3 di Marco): la voce è CONSEGNATA E ONLINE — la frase «Analisi delle condivisioni: visite uniche, totali ed esportazione» non deve più comparire nelle liste aperte.
+  { voce: 249, nome: "analisi delle condivisioni", frase: "Analisi delle condivisioni: visite uniche, totali ed esportazione" },
   // ── 26/8: la 137, ricontrollata a freddo e chiusa. La ricevuta canonica la
   // porta la build stessa (`onlineReceipt()`), Admin e piede del sito leggono
   // quella sorgente sola, e le prove coprono i tre scenari: checkout uguale al
