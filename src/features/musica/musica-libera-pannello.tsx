@@ -18,7 +18,7 @@
 // i byte passano dal proxy `/api/musica-libera/scarica`, firmato — così il
 // download non dipende dal CORS di decine di sorgenti diverse.
 // ─────────────────────────────────────────────────────────────────────────────
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { ExternalLink, Loader2, Music } from "lucide-react";
 
 import {
@@ -77,6 +77,18 @@ export const MusicaLibera = ({ onBrano }: Props) => {
       setOccupata(false);
     }
   };
+
+  // ⚠️ RICERCA LIVE CON DEBOUNCE 300 ms (spec di Marco, voce 238): ogni pausa
+  // della digitazione parte la ricerca da capo. La pulizia del timer al cambio
+  // di `cerca` è la guardia: scatta solo l'ultimo timer, mai quello vecchio.
+  useEffect(() => {
+    const q = cerca.trim();
+    if (!q) return;
+    const t = setTimeout(() => void cerca2(1), 300);
+    return () => clearTimeout(t);
+    // cerca2 cambia identità a ogni render di proposito: conta solo `cerca`
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [cerca]);
 
   const usa = async (brano: BranoLibero) => {
     if (scarico) return;
