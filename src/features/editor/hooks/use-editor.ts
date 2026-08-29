@@ -1,4 +1,5 @@
 import { fabric } from "fabric";
+import type { TextPreset } from "@/features/editor/utils/text-presets";
 import { useCallback, useState, useMemo, useRef } from "react";
 
 import { 
@@ -1786,8 +1787,10 @@ const buildEditor = ({
     // dove la foto fosse finita, quindi al primo ridimensionamento si stirava.
     ...createAllFrameTools({ canvas, save, selectedObjects, isLocked }),
     // ── Preset di testo stilizzati (#77) ──────────────────────────────────
-    addTextPreset: (presetId: string) => {
-      const preset = TEXT_PRESETS.find((p) => p.id === presetId);
+    addTextPreset: (presetId: string, presetOverride?: TextPreset) => {
+      // Voce 245: gli stili venuti dal database non stanno nell'array
+      // statico — l'override del pannello vince, l'id resta il ripiego.
+      const preset = presetOverride ?? TEXT_PRESETS.find((p) => p.id === presetId);
       if (!preset) return;
       const object = new fabric.Textbox(preset.text, {
         ...TEXT_OPTIONS,

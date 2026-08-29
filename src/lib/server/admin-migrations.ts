@@ -119,6 +119,9 @@ export const MIGRATED_TABLES = [
   "publish_run",
   "project_ops",
   "project_presence",
+  // Voce 245: gli stili di testo su database (preset + coppie tipografiche).
+  "text_style",
+  "font_pairing_db",
 ] as const;
 
 // Applica tutte le migrazioni, in ordine. Idempotente: rilanciarla non fa
@@ -852,6 +855,8 @@ export const runAdminMigrations = async (): Promise<void> => {
   await v64();
   // Le visite dei link corti (voce 249): uniche per visitatore anonimo.
   await v65();
+  // Gli stili di testo su database (voce 245): tabelle + semina built-in.
+  await v66();
 };
 
 // ─────────────────────────────────────────────────────────────────────────────
@@ -2675,4 +2680,49 @@ const v65 = async () => {
     CREATE INDEX IF NOT EXISTS "link_visita_code_idx"
     ON "link_visita" ("code", "at")
   `);
+};
+
+// ─────────────────────────────────────────────────────────────────────────────
+// v66 — GLI STILI DI TESTO SU DATABASE (voce 245)
+//
+// Fin qui preset di effetto e coppie tipografiche vivevano SOLO negli array
+// statici (`text-presets.ts`, `font-pairings.ts`): l'Admin non poteva crearli,
+// modificarli né duplicarli. Due tabelle, una per tipo. La colonna
+// "modificato" è il segnale che una riga nata built-in è stata toccata
+// dall'Admin: la semina qui sotto non la riscrive MAI (ON CONFLICT DO
+// NOTHING, e il flag resta come doppia guardia per chi dopo di noi aggiungesse
+// un UPDATE).
+//
+// ⚠️ La semina legge i cataloghi con import() dinamico: questi moduli sono
+// del client (usano React CSSProperties nei tipi) e non devono pesare nel
+// bundle server — e la migrazione gira una volta, non a ogni richiesta.
+// ─────────────────────────────────────────────────────────────────────────────
+const v66 = async () => {
+  await db.execute(sql`
+    CREATE TABLE IF NOT EXISTS "text_style" (
+      "id" text PRIMARY KEY,
+      "tipo" text NOT NULL DEFAULT 'preset',
+      "nome" text NOT NULL,
+      "json" text NOT NULL,
+      "origine" text NOT NULL DEFAULT 'admin',
+      "modificato" boolean NOT NULL DEFAULT false,
+      "createdAt" timestamp NOT NULL DEFAULT now(),
+      "updatedAt" timestamp NOT NULL DEFAULT now()
+    )
+  `);
+  await db.execute(sql`
+    CREATE TABLE IF NOT EXISTS "font_pairing_db" (
+      "id" text PRIMARY KEY,
+      "nome" text NOT NULL,
+      "json" text NOT NULL,
+      "origine" text NOT NULL DEFAULT 'admin',
+      "modificato" boolean NOT NULL DEFAULT false,
+      "createdAt" timestamp NOT NULL DEFAULT now(),
+      "updatedAt" timestamp NOT NULL DEFAULT now()
+    )
+  `);
+  const { seminaStiliTesto } = await import("@/lib/server/stili-testo");
+  const { TEXT_PRESETS } = await import("@/features/editor/utils/text-presets");
+  const { FONT_PAIRINGS } = await import("@/features/editor/utils/font-pairings");
+  await seminaStiliTesto(db.execute, TEXT_PRESETS, FONT_PAIRINGS);
 };

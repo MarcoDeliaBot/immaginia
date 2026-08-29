@@ -1,6 +1,7 @@
 import { fabric } from "fabric";
 
 import { TEXT_OPTIONS, type SvgAnimationOptions } from "@/features/editor/types";
+import type { FontPairing } from "@/features/editor/utils/font-pairings";
 import {
   fontPairingById,
   larghezzaCoppia,
@@ -91,8 +92,10 @@ export const createCreativeLibraryTools = ({
     addTextPairing: async (
       pairingId: string,
       copy: { heading: string; body: string },
+      pairingOverride?: FontPairing,
     ) => {
-      const pairing = fontPairingById(pairingId);
+      // Voce 245: le coppie del database arrivano per oggetto intero.
+      const pairing = pairingOverride ?? fontPairingById(pairingId);
       if (!pairing || !getWorkspace()) return;
 
       // ⚠️ SI MISURA DOPO AVER CARICATO, NON PRIMA. Un Textbox decide dove
