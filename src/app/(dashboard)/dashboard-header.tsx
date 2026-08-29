@@ -47,7 +47,9 @@ import { useI18n } from "@/lib/i18n";
 
 import { useDashboardSearch } from "./dashboard-search";
 
-/** Il tema nella barra Dashboard: tre voci, memoria nel browser e account. */
+/** Il tema nella barra Dashboard: tre voci, memoria nel browser e account.
+ *  Dal 29/8 solo icone (sole, luna, mezzo e mezzo), come le altre della barra:
+ *  le parole restano nell'`aria-label` tradotto e nel title. */
 const TemaNellaBarra = () => {
   const { scelta, imposta } = useTema();
   const { t } = useI18n();
@@ -55,6 +57,7 @@ const TemaNellaBarra = () => {
     <SelettoreTema
       valore={scelta}
       onCambia={imposta}
+      icone
       etichette={{
         gruppo: t("tema.aspetto"),
         giorno: t("tema.chiaro"),

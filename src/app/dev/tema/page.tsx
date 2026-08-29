@@ -67,6 +67,9 @@ const ComandoCollegato = () => {
       valore={scelta}
       onCambia={imposta}
       etichette={ETICHETTE}
+      // Dal 29/8 la barra della Dashboard monta la variante a icone: qui
+      // sotto si vede la stessa cosa, senza passare dalla Dashboard.
+      icone
       className="inline-flex gap-1 rounded-full border border-border p-1"
     />
   );

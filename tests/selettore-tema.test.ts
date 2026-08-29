@@ -433,3 +433,78 @@ describe("chi dipinge lo stato «scelto»", () => {
     }
   });
 });
+
+describe("la variante a icone (dashboard, 29/8)", () => {
+  // Marco: «metti solo le icone, coerenti con la grafica del sito». Qui si
+  // verificano le cose che il browser da solo non garantisce: che il nome
+  // accessibile sia la parola tradotta spostata in aria-label/title, che il
+  // testo visibile sia sparito, e che il gruppo di radio si comporti come
+  // prima. Che il sole sia bello lo dice lo screenshot, non jsdom.
+
+  it("il nome accessibile è la parola, in aria-label e title", () => {
+    monta(
+      createElement(SelettoreTema, {
+        valore: "giorno",
+        onCambia: () => {},
+        etichette: ETICHETTE,
+        icone: true,
+      }),
+    );
+    for (const scelta of ["giorno", "notte", "sistema"] as const) {
+      const v = voce(scelta);
+      assert.equal(v.getAttribute("aria-label"), ETICHETTE[scelta], `aria di ${scelta}`);
+      assert.equal(v.getAttribute("title"), ETICHETTE[scelta], `title di ${scelta}`);
+    }
+    smonta();
+  });
+
+  it("il testo visibile non c'è: al suo posto l'icona, decorazione", () => {
+    monta(
+      createElement(SelettoreTema, {
+        valore: "giorno",
+        onCambia: () => {},
+        etichette: ETICHETTE,
+        icone: true,
+      }),
+    );
+    // Le parole inventate non devono comparire: se riappariscono, qualcuno ha
+    // rimesso la scritta accanto all'icona.
+    assert.ok(
+      !contenitore.textContent?.includes("VOCE-"),
+      "una parola è tornata visibile accanto alle icone",
+    );
+    // Tre icone, una per voce, tutte `aria-hidden` (il nome viene da aria-label).
+    const icone = contenitore.querySelectorAll("svg");
+    assert.equal(icone.length, 3, `le icone sono tre, non ${icone.length}`);
+    for (const i of icone) assert.equal(i.getAttribute("aria-hidden"), "true");
+    smonta();
+  });
+
+  it("il gruppo resta un gruppo: il clic sceglie e il tabindex resta mobile", () => {
+    const prese: string[] = [];
+    monta(
+      createElement(SelettoreTema, {
+        valore: "giorno",
+        onCambia: (scelta) => prese.push(scelta),
+        etichette: ETICHETTE,
+        icone: true,
+      }),
+    );
+    clicca(voce("notte"));
+    assert.deepEqual(prese, ["notte"], "il clic sull'icona sceglie come il clic sulla parola");
+    smonta();
+    // Il tabindex mobile segue la voce scelta (prop `valore`): montata con
+    // «notte», solo quella si raggiunge con Tab.
+    monta(
+      createElement(SelettoreTema, {
+        valore: "notte",
+        onCambia: () => {},
+        etichette: ETICHETTE,
+        icone: true,
+      }),
+    );
+    assert.equal(voce("notte").getAttribute("tabindex"), "0");
+    assert.equal(voce("giorno").getAttribute("tabindex"), "-1");
+    smonta();
+  });
+});

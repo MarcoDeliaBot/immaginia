@@ -1,8 +1,18 @@
 "use client";
 
+import { Moon, Sun, SunMoon } from "lucide-react";
 import { useRef } from "react";
 
 import { SCELTE_TEMA, type SceltaTema } from "@/lib/tema/nucleo";
+
+/** Le icone della variante a icone (dashboard, 29/8): la stessa linea a tratto
+ * di tutte le icone della barra. Per «sistema» il mezzo sole e la mezza luna:
+ * è la scelta che guarda entrambe. */
+const ICONE = {
+  giorno: Sun,
+  notte: Moon,
+  sistema: SunMoon,
+} as const;
 
 // ─────────────────────────────────────────────────────────────────────────────
 // IL COMANDO A TRE VIE — Giorno / Notte / Sistema (voce 132)
@@ -72,6 +82,16 @@ export interface SelettoreTemaProps {
    * lampeggiare.
    */
   pittura?: "tailwind" | "css";
+  /**
+   * Voci solo-icona (Marco, 29/8: «nella dashboard metti solo le icone»).
+   * Chiaro diventa il sole, scuro la luna, automatico il mezzo sole e mezza
+   * luna — la linea a tratto lucide, la stessa delle icone vicine nella barra,
+   * e non i cieli animati della console che restano un pezzo da solo.
+   * La PAROLA non si perde: diventa `aria-label` e `title`, quindi lo screen
+   * reader annuncia la voce tradotta («Chiaro», «Light», …) e al passaggio
+   * del mouse ricompare il nome.
+   */
+  icone?: boolean;
 }
 
 /** Le tre voci nell'ordine in cui si mostrano e in cui le frecce le percorrono. */
@@ -83,6 +103,7 @@ export const SelettoreTema = ({
   etichette,
   className,
   pittura = "tailwind",
+  icone = false,
 }: SelettoreTemaProps) => {
   const gruppo = useRef<HTMLDivElement>(null);
 
@@ -141,6 +162,7 @@ export const SelettoreTema = ({
     >
       {ORDINE.map((scelta, indice) => {
         const scelto = scelta === valore;
+        const Icona = ICONE[scelta];
         return (
           <button
             key={scelta}
@@ -148,6 +170,11 @@ export const SelettoreTema = ({
             role="radio"
             aria-checked={scelto}
             data-scelta={scelta}
+            // Nella variante a icone il nome accessibile lo dà `aria-label`
+            // (la parola tradotta delle etichette) e `title` lo ridà al
+            // passaggio del mouse — come fanno le altre icone della barra.
+            aria-label={icone ? etichette[scelta] : undefined}
+            title={icone ? etichette[scelta] : undefined}
             // ⚠️ Il tabindex mobile: fuori dal gruppo si entra sulla voce
             // scelta, non sulla prima. Senza, il Tab si ferma tre volte e il
             // gruppo smette di comportarsi da gruppo.
@@ -164,7 +191,9 @@ export const SelettoreTema = ({
                     // dato il 4/8, e vale anche qui perché questo comando
                     // finirà in una barra su telefono.
                     "inline-flex min-h-[44px] min-w-[44px] items-center justify-center",
-                    "rounded-full px-4 text-sm font-semibold",
+                    // A icona piena il padding orizzontale esce: il quadrato
+                    // da 44 lo dà il min-w, non il testo intorno.
+                    icone ? "rounded-full" : "rounded-full px-4 text-sm font-semibold",
                     // Il fuoco si VEDE: `focus-visible` e non `focus`, così il
                     // contorno compare a chi naviga da tastiera e non a chi clicca.
                     "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
@@ -179,7 +208,13 @@ export const SelettoreTema = ({
                 : []),
             ].join(" ")}
           >
-            {etichette[scelta]}
+            {icone ? (
+              // Solo disegno: la parola per gli screen reader arriva già da
+              // `aria-label` e non va letta due volte.
+              <Icona className="size-5" aria-hidden="true" />
+            ) : (
+              etichette[scelta]
+            )}
           </button>
         );
       })}
