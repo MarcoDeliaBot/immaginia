@@ -1482,6 +1482,7 @@ posizione a ciò che resta da fare.
 | ✅ **COMPLETATA** | **229** | **un'immagine cancellata e salvata ricompariva da sola alla riapertura** | CHIUSA il 26/8 (17dba3eb). Il racconto di Marco (26/8 mattina, progetto 0f26ce72 in produzione) riprodotto per intero in e2e PRIMA della cura, e la prova era rossa: si cancella l'immagine, si salva (il PATCH del json riesce), ma la POST della coda delle… |
 | ✅ **COMPLETATA** | **230** | **il gradiente si applica ma non si definisce** | CHIUSA il 27/8 (ZCode). Dalla scheda «Gradiente» ora si scelgono gli stop (colore + posizione, 2-6), la direzione 0-360 e il tipo lineare/radiale, con anteprima viva e applicazione sul vivo; il risultato sopravvive a serializzazione e ricarica (stop, posizioni… |
 | ✅ **COMPLETATA** | **241** | **Ridimensiona: revisione grafica «Card Elegant»** | CHIUSA il 28/8 (ZCode; ricevuta nella voce). Tre livelli come da capitolato: card introduttiva, card misure con blocca-proporzioni (rapporto fotografato alla chiusura del lucchetto), card ridisposizione intelligente con interruttore role=switch, CTA con la… |
+| ✅ **COMPLETATA** | **251** | **Il catalogo Iconify si apre a OFL-1.1** | CHIUSA il 29/8 (decisione di Marco: «confermo B»). L'analisi aveva stimato +70k icone OFL; la fotografia API del 29/8 dice la verità: le collezioni OFL-1.1 su Iconify sono 7, per 2.634 icone — niente 300k via OFL (la crescita vera sta altrove: le 52 collezioni… |
 | ✅ **COMPLETATA** | **243** | **Cornici immagine: stato vuoto «Card Elegant» azzurro** | CHIUSA il 28/8 (ZCode; ricevuta nella voce). Il segnaposto delle cornici vuote è ridisegnato per il capitolato: fondo azzurrino #F7FBFF→#EEF5FF con luce radiale, pittogramma proprietario «foto + plus» (due card sovrapposte con paesaggio, bottone circolare blu,… |
 | ✅ **COMPLETATA** | **233** | **i cinque modelli nati nel database entrano nel catalogo** | CHIUSA il 26/8 (faa15857 il catalogo, e2ab9bb2 la semina). L'export psql di Marco è arrivato nel pomeriggio: tutti e cinque hanno la tela vera (6–11 oggetti, primo oggetto clip, font di sistema, nessuna immagine esterna) e sono entrati in BUILTIN_TEMPLATES con… |
 | ✅ **COMPLETATA** | **203** | **il contrasto notturno a 1,08 non era stato trovato** | CHIUSA il 23/8: il 1,08 È STATO TROVATO, ed era esattamente quello che la voce chiedeva. È #FFFFFF su #F5F6FA su /dev/dashboard-preview, su due elementi, di giorno e di notte allo stesso modo — e quel «allo stesso modo» è la firma della causa: non è un difetto… |
@@ -1659,13 +1660,3 @@ recente alla più antica. Il dettaglio e le prove restano in `ROADMAP.md`.
 ---
 
 *Generato da `scripts/genera-lista.mjs` leggendo `ROADMAP.md`.*
-
-## 29 agosto 2026 — voci nuove nel ramo `voce-245-stili` (in attesa di pubblicazione)
-
-- **voce 245**: gli stili di testo (40 preset + 108 coppie) su database con semina idempotente e CRUD Admin
-- **voce 242**: le immagini di /genera-immagini portano prompt, formato, stile, modello, tempo e autore nel campo note del progetto
-- **voce 238**: musiche libere Openverse (CC0/CC-BY) nello Studio Video, senza chiavi
-- **voce 246**: Iconify nel pannello Elementi (~219.000 icone, tab locale/online, cache ricerche) · upscale 2x/4x/8x con i tempi detti prima · palette da immagine nella tavolozza del documento
-
-- **voce 240**: export PSD a livelli (ag-psd, import pigro) — il testo resta testo, forme e gruppi diventano raster fedeli al foglio; giù nel funnello downloadFile
-In attesa: 20 foto AI per i template (HF_TOKEN), scelta collezioni OFL, prove vive a deploy (v66/v67 e note generazioni).

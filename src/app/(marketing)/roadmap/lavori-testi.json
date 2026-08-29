@@ -1,6 +1,10 @@
 {
   "_nota": "I TESTI PUBBLICI DEI LAVORI, PER VOCE (25/8). L'inglese si scrive PRIMA ed è la versione canonica; l'italiano subito dopo. QUALI voci compaiono e in QUALE sezione lo decide il filtro (scripts/lavori-pubblici-lib.mjs) leggendo ROADMAP.md: questo file dà solo le parole. Il generatore diventa ROSSO se una voce pubblicabile non ha il suo testo qui, o se un testo qui punta a una voce che non è più in quello stato: è il cancello che impedisce alla pagina di mentire. Le chiavi di `consegnate` sono gli ID della coda; `inCorso` e `prossimi` raggruppano più voci in una riga pubblica (capacità, mai promesse datate).",
   "consegnate": {
+    "251": {
+      "en": "The icon catalog now also includes OFL-licensed collections: seven classic icon fonts (Weather Icons, Academicons, Map Icons and more) add 2,634 niche icons, searchable and clearly labelled with their license, with no extra obligations in your exported images",
+      "it": "Il catalogo di icone accoglie anche le collezioni con licenza OFL: sette storiche famiglie (Weather Icons, Academicons, Map Icons e altre) portano 2.634 icone di nicchia, cercabili e con la licenza dichiarata accanto, senza obblighi nuovi sulle immagini che esporti"
+    },
     "232": {
       "en": "Fixed template thumbnails now show up right away: the preview cache is cleared the moment a repair writes them",
       "it": "Le miniature dei modelli riparate si vedono subito: la cache delle anteprime si svuota nel momento in cui la riparazione le scrive"
@@ -260,6 +264,14 @@
     "243": {
       "en": "Empty picture frames have a new inviting look: a pale blue dropzone with a framed-picture pictogram, a dashed outline that follows any shape, and hints in your language",
       "it": "Le cornici vuote hanno un aspetto nuovo e accogliente: fondo azzurrino con il pittogramma della foto, bordo tratteggiato che segue ogni forma e inviti scritti nella tua lingua"
+    },
+    "239": {
+      "en": "Every object can now be animated: entrance, exit and continuous motion with delay and duration controls. Groups animate as one, and reduced-motion preferences are respected. Plus a new bounce entrance effect",
+      "it": "Ogni oggetto ora può essere animato: entrata, uscita e movimento continuo con ritardo e durata. I gruppi si animano come uno, e chi preferisce meno movimento nel sistema vede solo dissolvenze. Più la nuova entrata con rimbalzo"
+    },
+    "240": {
+      "en": "Export your design as a layered PSD: text stays as editable text layers, images and shapes become faithful raster layers, ready for Photoshop",
+      "it": "Esporta il tuo disegno come PSD a livelli: il testo resta modificabile, le immagini e le forme diventano raster fedeli al foglio, pronte per Photoshop"
     }
   },
   "inCorso": [
