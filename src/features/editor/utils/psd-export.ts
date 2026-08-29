@@ -18,6 +18,13 @@
 // ── IL PESO NON LO PAGA CHI NON ESPORTA ──
 // ag-psd è già dipendenza, ma il modulo si carica con `import()` al primo
 // export, come il PDF e il PPTX: il bundle iniziale dell'editor non cresce.
+//
+// ── LE MASCHERE (aggiunta del 29/8, spec di Marco) ──
+// Un oggetto con clipPath (angoli arrotondati, cornici #61) esporta anche la
+// MASCHERA di livello: i pixel visibili del raster diventano la parte bianca.
+// Il raster resta la composita vera (il clip è già cotto nei pixel), la
+// maschera dice a Photoshop DOVE il livello è tagliato. I limiti della
+// maschera coincidono col rettangolo del livello.
 // ─────────────────────────────────────────────────────────────────────────────
 import type { fabric } from "fabric";
 import type { Layer, Psd } from "ag-psd";
@@ -59,7 +66,38 @@ export interface NodoLivello {
     dimensione: number;
     colore: { r: number; g: number; b: number } | null;
   };
+  /** La maschera del livello (144… la richiede la voce 240): nasce dal
+   *  clipPath di Fabric — i pixel che il clip lascia vedere sono bianchi. */
+  maschera?: MascheraPsd;
 }
+
+/** La maschera di livello PSD: i pixel in cui il canale ROSSO è ciò che resta
+ *  (bianco = si vede, nero = tagliato). ag-psd legge il canale 0. */
+export interface MascheraPsd {
+  imageData: { width: number; height: number; data: Uint8ClampedArray };
+}
+
+/**
+ * La maschera dall'ALFA del raster di un livello: dove il clipPath (o chi per
+ * lui) ha reso un pixel trasparente, la maschera è nera. È la traduzione più
+ * onesta del clipPath: il pixel visibile su Fabric è il pixel mascherato-aperto
+ * su Photoshop, e le forme antialiasate restano tali.
+ */
+export const mascheraDaAlpha = (
+  dati: Uint8ClampedArray | Uint8Array,
+  larghezza: number,
+  altezza: number,
+): MascheraPsd["imageData"] => {
+  const data = new Uint8ClampedArray(larghezza * altezza * 4);
+  for (let i = 0; i < larghezza * altezza; i += 1) {
+    const valore = dati[i * 4 + 3];
+    data[i * 4] = valore;
+    data[i * 4 + 1] = valore;
+    data[i * 4 + 2] = valore;
+    data[i * 4 + 3] = 255;
+  }
+  return { width: larghezza, height: altezza, data };
+};
 
 const clamp01 = (n: number): number =>
   Number.isFinite(n) ? Math.max(0, Math.min(1, n)) : 1;
@@ -105,6 +143,18 @@ export const costruisciPsd = (
       hidden: !n.visibile,
     };
     if (n.canvas) layer.canvas = n.canvas;
+    if (n.maschera) {
+      // La maschera sta sul rettangolo del livello (ag-psd ricalcola
+      // right/bottom dalle dimensioni dei pixel al momento della scrittura).
+      layer.mask = {
+        top: alto,
+        left: sinistra,
+        right: sinistra + n.maschera.imageData.width,
+        bottom: alto + n.maschera.imageData.height,
+        positionRelativeToLayer: false,
+        imageData: n.maschera.imageData,
+      };
+    }
     if (n.testo && n.testo.contenuto.trim()) {
       // L'origine del testo PSD è la BASE della prima riga: il transform la
       // porta all'incirca dove il testo stava sul foglio.
@@ -198,6 +248,16 @@ export const esportaPsd = async (
     const el = (o as unknown as {
       toCanvasElement: () => HTMLCanvasElement;
     }).toCanvasElement();
+    // Un clipPath diventa una MASCHERA di livello: i pixel che il clip lascia
+    // vedere (l'alfa del raster) sono la parte bianca della maschera.
+    let maschera: MascheraPsd | undefined;
+    if ((o as unknown as { clipPath?: unknown }).clipPath && el.width > 0 && el.height > 0) {
+      const contesto = el.getContext("2d");
+      if (contesto) {
+        const pixel = contesto.getImageData(0, 0, el.width, el.height);
+        maschera = { imageData: mascheraDaAlpha(pixel.data, el.width, el.height) };
+      }
+    }
     nodi.push({
       nome: nomeSicuro(
         (o as unknown as { name?: string; text?: unknown }).name ||
@@ -215,6 +275,7 @@ export const esportaPsd = async (
       visibile: o.visible !== false,
       canvas: el,
       testo: testoDi(o),
+      maschera,
     });
   }
 
