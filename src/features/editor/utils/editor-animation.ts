@@ -52,6 +52,11 @@ import {
   type LoopKind,
   type ObjectAnimation,
 } from "@/features/editor/utils/animation";
+import {
+  haAnimazioneVera,
+  raccogliBersagli,
+  type NodoAnimabile,
+} from "@/features/editor/utils/animation-gruppi";
 import { getEditorObjectId } from "@/features/editor/utils/object-id";
 
 type Animabile = fabric.Object & {
@@ -117,10 +122,13 @@ export const createAnimationTools = ({
 }) => {
   const S = statoDi(canvas);
 
+  // VOCE 239 — i bersagli vengono dall'albero, non dalla sola cima: un figlio
+  // di gruppo con un'animazione vera si muove DENTRO il moto del gruppo (la
+  // regola di chi si anima sta in animation-gruppi.ts, provata senza canvas).
   const animabili = (): Animabile[] =>
-    (canvas.getObjects() as Animabile[]).filter(
-      (o) => (o as { name?: string }).name !== "clip" && Boolean(getEditorObjectId(o)),
-    );
+    raccogliBersagli(canvas.getObjects() as unknown as NodoAnimabile[], {
+      escludi: (o) => (o as { name?: string }).name === "clip",
+    }).map((b) => b.oggetto as Animabile);
 
   /** Fotografa la posizione a riposo. Senza, l'anteprima lascerebbe tutto storto. */
   const memorizza = (o: Animabile) => {
@@ -193,11 +201,9 @@ export const createAnimationTools = ({
       return true;
     },
 
-    /** Quanti oggetti della pagina hanno un'animazione vera. */
+    /** Quanti bersagli della pagina hanno un'animazione vera — di cima o dentro un gruppo. */
     animatedCount: (): number =>
-      animabili().filter(
-        (o) => o.anim && (o.anim.entry !== "nessuna" || o.anim.exit !== "nessuna" || o.anim.loop !== "nessuno"),
-      ).length,
+      animabili().filter((o) => haAnimazioneVera(o.anim)).length,
 
     /**
      * Riproduce l'anteprima sul foglio.

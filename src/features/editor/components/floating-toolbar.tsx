@@ -8,6 +8,7 @@ import {
   ArrowDown,
   ArrowUp,
   Check,
+  Clapperboard,
   Copy,
   Crop,
   FlipHorizontal2,
@@ -262,6 +263,14 @@ export const FloatingToolbar = ({ editor, onChangeActiveTool }: FloatingToolbarP
   const quantiSelezionati = (editor?.selectedObjects ?? []).filter(
     (o) => !isGuide(o),
   ).length;
+
+  // VOCE 239 — Anima sta nella toolbar dell'oggetto selezionato: la porta del
+  // pannello è qui, non solo nella rail. Un pulsante che non farebbe niente
+  // non compare: serve un oggetto con identità (la stessa regola del pannello).
+  const animabile = Boolean(
+    (editor?.canvas.getActiveObject() as { objectId?: string } | undefined)
+      ?.objectId,
+  );
 
   // I popover (Specchia/Opacità/Posizione) si aprono sempre VERSO l'oggetto,
   // mai verso il bordo del canvas: se la barra sta sopra l'oggetto il
@@ -602,6 +611,15 @@ export const FloatingToolbar = ({ editor, onChangeActiveTool }: FloatingToolbarP
           <Btn label={t("toolbar.duplicate")} onClick={() => editor?.duplicate()}>
             <Copy className="size-3.5" />
           </Btn>
+          {animabile && (
+            <Btn
+              label={t("rail.animate")}
+              testid="ft-animate"
+              onClick={() => onChangeActiveTool("animate")}
+            >
+              <Clapperboard className="size-3.5" />
+            </Btn>
+          )}
           <Btn label={t("toolbar.lock")} onClick={() => editor?.toggleLock()}>
             <LockOpen className="size-3.5" />
           </Btn>
