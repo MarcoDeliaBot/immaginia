@@ -2844,8 +2844,6 @@ export const uk: Record<TranslationKey, string> = {
   "apps.analisi.t": "Аналітика поширення",
   "apps.analisi.d": "Хто відвідує та поширює твої опубліковані проєкти.",
   "props.upscale.tempo": "2x триває секунди; 4x і 8x просять терпіння (до кави).",
-  "navbar.download.psd": "PSD зі шарами",
-  "navbar.download.psd.desc": "Відкривається у Photoshop з редагованими шарами",
   "animate.kind.rimbalzo": "Відскок",
   "animate.duration": "Тривалість",
 };

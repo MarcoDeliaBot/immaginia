@@ -2844,8 +2844,6 @@ export const et: Record<TranslationKey, string> = {
   "apps.analisi.t": "Jagamisanalüütika",
   "apps.analisi.d": "Kes külastab ja jagab sinu avaldatud projekte.",
   "props.upscale.tempo": "2x võtab sekundeid; 4x ja 8x nõuavad kannatust (kuni kohvini).",
-  "navbar.download.psd": "PSD kihtidega",
-  "navbar.download.psd.desc": "Avaneb Photoshopis redigeeritavate kihtidega",
   "animate.kind.rimbalzo": "Põrk",
   "animate.duration": "Kestus",
 };

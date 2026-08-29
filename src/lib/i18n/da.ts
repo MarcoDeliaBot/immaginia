@@ -2844,8 +2844,6 @@ export const da: Record<TranslationKey, string> = {
   "apps.analisi.t": "Deleanalyse",
   "apps.analisi.d": "Hvem besøger og deler dine publicerede projekter.",
   "props.upscale.tempo": "2x tager sekunder; 4x og 8x kræver tålmodighed (op til en kop kaffe).",
-  "navbar.download.psd": "PSD med lag",
-  "navbar.download.psd.desc": "Åbnes i Photoshop med redigerbare lag",
   "animate.kind.rimbalzo": "Prellen",
   "animate.duration": "Varighed",
 };

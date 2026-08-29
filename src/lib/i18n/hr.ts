@@ -2844,8 +2844,6 @@ export const hr: Record<TranslationKey, string> = {
   "apps.analisi.t": "Analitika dijeljenja",
   "apps.analisi.d": "Tko posjećuje i dijeli tvoje objavljene projekte.",
   "props.upscale.tempo": "2x traje sekunde; 4x i 8x traže strpljenje (do kave).",
-  "navbar.download.psd": "PSD sa slojevima",
-  "navbar.download.psd.desc": "Otvara se u Photoshopu s uredivim slojevima",
   "animate.kind.rimbalzo": "Odskok",
   "animate.duration": "Trajanje",
 };

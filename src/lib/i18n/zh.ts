@@ -2756,8 +2756,6 @@ export const zh: Record<TranslationKey, string> = {
   "apps.analisi.t": "分享分析",
   "apps.analisi.d": "谁在访问和分享你发布的项目。",
   "props.upscale.tempo": "2× 需要几秒钟；4× 和 8× 需要一点耐心（喝杯咖啡的工夫）。",
-  "navbar.download.psd": "分层 PSD",
-  "navbar.download.psd.desc": "在 Photoshop 中以可编辑图层打开",
   "animate.kind.rimbalzo": "弹跳",
   "animate.duration": "持续时间",
 };

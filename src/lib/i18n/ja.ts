@@ -2756,8 +2756,6 @@ export const ja: Record<TranslationKey, string> = {
   "apps.analisi.t": "シェア分析",
   "apps.analisi.d": "公開プロジェクトの訪問者とシェアを確認。",
   "props.upscale.tempo": "2x は数秒。4x と 8x は忍耐が必要（コーヒー一杯分）。",
-  "navbar.download.psd": "レイヤー付きPSD",
-  "navbar.download.psd.desc": "Photoshopで編集可能なレイヤーとして開く",
   "animate.kind.rimbalzo": "バウンス",
   "animate.duration": "時間の長さ",
 };

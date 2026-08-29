@@ -2844,8 +2844,6 @@ export const ca: Record<TranslationKey, string> = {
   "apps.analisi.t": "Analítica de comparticions",
   "apps.analisi.d": "Qui visita i comparteix els teus projectes publicats.",
   "props.upscale.tempo": "2x triga segons; 4x i 8x demanen paciència (fins a un cafè).",
-  "navbar.download.psd": "PSD amb capes",
-  "navbar.download.psd.desc": "S'obre a Photoshop amb capes editables",
   "animate.kind.rimbalzo": "Rebot",
   "animate.duration": "Durada",
 };

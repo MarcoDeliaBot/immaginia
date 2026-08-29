@@ -256,7 +256,6 @@ export interface Editor {
   savePsd: (filename?: string) => Promise<void>;
   savePptx: (filename?: string) => Promise<void>;
   // PSD a livelli veri (voce 240): ag-psd caricato solo al primo export.
-  savePsd: (filename?: string) => Promise<void>;
   getPresentationImages: () => Promise<string[]>;
   getThumbnail: () => Promise<string>;
   setImageAsBackground: () => boolean;

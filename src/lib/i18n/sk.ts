@@ -2844,8 +2844,6 @@ export const sk: Record<TranslationKey, string> = {
   "apps.analisi.t": "Analýza zdieľaní",
   "apps.analisi.d": "Kto navštevuje a zdieľa tvoje publikované projekty.",
   "props.upscale.tempo": "2x trvá sekundy; 4x a 8x vyžadujú trpezlivosť (až po kávu).",
-  "navbar.download.psd": "PSD s vrstvami",
-  "navbar.download.psd.desc": "Otvorí sa v Photoshop s upraviteľnými vrstvami",
   "animate.kind.rimbalzo": "Odraz",
   "animate.duration": "Trvanie",
 };
