@@ -146,7 +146,7 @@
 | **111** | 🟡 **PARZIALE** | 🤖 Io | **238** | **Una libreria di musiche libere nello Studio Video — *da Polotno, chiesta da Marco il 26/8*** | Stato: 🟡 PARZIALE — codice completo e provato, resta il collaudo sul vivo (ricevuta 29/8). |
 | **112** | 🔴 **NON INIZIATA** | 🤖 Io | **246** | **Il censimento delle app: cosa esiste gratis e come entra da noi — *ricerca chiesta da Marco il 28/8*** | Primo seme raccolto: la consegna stampa è PDF export (ce l'abbiamo) + API di fulfillment (Lulu: API gratuita, SDK ufficiale su GitHub) — la decisione economica sul partner resta di Marco. |
 | **113** | 🔴 **NON INIZIATA** | 🤖 Io | **248** | **Condivisione: solo vista o editabile — *chiesta da Marco il 28/8, solo utenti paganti*** | Il confine pesante: un link editabile apre la scrittura a sconosciuti — servono token di modifica revocabili, attribuzione delle modifiche (chi ha cambiato cosa), la decisione sui limiti del piano e la revoca senza… |
-| **114** | 🔴 **NON INIZIATA** | 🤖 Io | **254** | **Espandi immagine (outpainting) — *chiesta da Marco il 29/8; oggi è solo un bottone «in arrivo»*** | Stato: 🔴 NON INIZIATA. Tipi: ✨ nuova implementazione · 🤖 AI. Il bottone ai.expand esiste e dice «in arrivo ✨»: qui diventa vero — estendere un'immagine oltre i bordi verso il formato scelto, col provider che già genera… |
+| **114** | 🔴 **NON INIZIATA** | 🤖 Io | **254** | **Espandi immagine (outpainting) — *chiesta da Marco il 29/8; sbloccata il 30/8*** | Stato: 🔴 NON INIZIATA — SBLLOCCATA. Tipi: ✨ nuova implementazione · 🤖 AI. Decisioni di Marco (30/8): modello FLUX.1 Fill [dev] via API Replicate ($0,04/immagine — ⚠️ pesi non commerciali: SOLO API, mai self-host);… |
 | **115** | 🔴 **NON INIZIATA** | 🤖 Io | **255** | **La sezione App entra nel registro — *verificato da ZCode il 29/8: pannello esistente ma non registrato*** | Prove: la smoke resta verde a ogni card nuova. |
 | **116** | 🔴 **NON INIZIATA** | 🤖 Io | **256** | **Sottotitoli automatici — *dalla ricerca repo di Marco il 29/8*** | Stato: 🔴 NON INIZIATA. Tipi: ✨ nuova implementazione · 🎬 video. faster-whisper (MIT, trascrizione con timestamp) + WebAV (MIT, composizione browser): sottotitoli automatici nello Studio Video, testo modificabile, stile… |
 | **117** | 🔴 **NON INIZIATA** | 🤖 Io | **257** | **Voce narrante italiana (TTS) a crediti — *dalla ricerca repo di Marco il 29/8*** | Fuori confine: la clonazione di voce (consenso, anti-impersonazione) è una voce a parte e va da Marco. |
@@ -1320,13 +1320,13 @@
 
 ---
 
-### 114 · 254 · Espandi immagine (outpainting) — *chiesta da Marco il 29/8; oggi è solo un bottone «in arrivo»*
+### 114 · 254 · Espandi immagine (outpainting) — *chiesta da Marco il 29/8; sbloccata il 30/8*
 
 **🔴 NON INIZIATA** · **🤖 Io**
 
-**Prossimo passo:** Stato: 🔴 NON INIZIATA. Tipi: ✨ nuova implementazione · 🤖 AI. Il bottone ai.expand esiste e dice «in arrivo ✨»: qui diventa vero — estendere un'immagine oltre i bordi verso il formato scelto, col provider che già genera…
+**Prossimo passo:** Stato: 🔴 NON INIZIATA — SBLLOCCATA. Tipi: ✨ nuova implementazione · 🤖 AI. Decisioni di Marco (30/8): modello FLUX.1 Fill [dev] via API Replicate ($0,04/immagine — ⚠️ pesi non commerciali: SOLO API, mai self-host);…
 
-**Confine completo:** Stato: 🔴 NON INIZIATA. Tipi: ✨ nuova implementazione · 🤖 AI. Il bottone ai.expand esiste e dice «in arrivo ✨»: qui diventa vero — estendere un'immagine oltre i bordi verso il formato scelto, col provider che già genera per noi (nessun fornitore nuovo a pagamento senza decisione di Marco), quota di piano come la generazione. Criteri: immagine espansa che entra sul foglio come oggetto modificabile, quota mostrata. Prove: e2e su immagine vera, dimensioni misurate.
+**Confine completo:** Stato: 🔴 NON INIZIATA — SBLLOCCATA. Tipi: ✨ nuova implementazione · 🤖 AI. Decisioni di Marco (30/8): modello FLUX.1 Fill [dev] via API Replicate ($0,04/immagine — ⚠️ pesi non commerciali: SOLO API, mai self-host); outpainting della FOTO selezionata; quota = quella del generatore immagini (gratis ridotta, Pro/Ultra ampia), costo scalato sui crediti. Documento: docs/OUTPAINTING-SCELTA.md. Criteri: immagine espansa a formato scelto, entra come oggetto modificabile, quota mostrata. Prove: e2e su immagine vera, dimensioni misurate.
 
 ---
 
