@@ -498,7 +498,7 @@ try {
   await p.waitForFunction(() => typeof window.__rilascia === "function", undefined, { timeout: 10_000 });
   check(true, "la callback del clone e' sospesa: la gara e' aperta");
 
-  await cliccaObbligatorio('[data-testid="editor-home"]', "comando Home");
+  await cliccaObbligatorio('[data-testid="editor-back-dashboard-wordmark"]', "comando Home");
   await p.waitForSelector('[data-testid="uscita-dialog"][data-fase="scelta"]', { timeout: 20_000 });
   check(await p.locator('[data-testid="uscita-scarica"]').count() === 0, "l'uscita NON offre la copia di soccorso");
   check(await p.locator('[data-testid="uscita-registrati"]').count() === 1, "al suo posto c'e' la registrazione");

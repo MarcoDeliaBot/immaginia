@@ -58,7 +58,7 @@ const apri = async (tema) => {
 
   await p.goto(`${BASE_URL}/editor/ridim-241`, { waitUntil: "domcontentloaded", timeout: 60_000 });
   await p.waitForFunction(() => Boolean(window.__ed), undefined, { timeout: 45_000 });
-  await p.waitForSelector('[data-testid="editor-home"]', { timeout: 20_000 });
+  await p.waitForSelector('[data-testid="editor-back-dashboard-wordmark"]', { timeout: 20_000 });
   await p.locator('[data-testid="sidebar-resize"]').click();
   await p.waitForSelector('[data-testid="resize-sidebar"]', { timeout: 10_000 });
   return { p, contesto, guastiConsole };

@@ -13,6 +13,8 @@ import { straightPathPoints } from "@/features/editor/utils/round-corners";
 import { VideoAnteprima } from "./properties/video-anteprima";
 import type { FrameName } from "@/features/editor/utils/frames";
 import { useUpscale } from "./properties/use-upscale";
+import { useVectorizza } from "./properties/use-vectorizza";
+import { usePaletteImmagine } from "./properties/use-palette-immagine";
 import { decomposeFlatImage } from "@/lib/magic-layers";
 import { useWriteText } from "@/features/ai/api/use-write-text";
 import { useTranslateText } from "@/features/ai/api/use-translate-text";
@@ -224,6 +226,22 @@ export const PropertiesPanel = ({
   const { upscaling, upMsg, setUpMsg, onUpscale } = useUpscale({
     canvas: editor?.canvas,
     commit,
+    t,
+  });
+  const {
+    vectorizzando,
+    vecMsg,
+    onVectorizza,
+    preset: presetVectorizza,
+    setPreset: onPresetVectorizza,
+  } = useVectorizza({ canvas: editor?.canvas, commit, t });
+  const {
+    colori: paletteColori,
+    nota: paletteNota,
+    onPaletteImmagine,
+  } = usePaletteImmagine({
+    canvas: editor?.canvas,
+    applyDesignPalette: (nuova) => editor?.applyDesignPalette(nuova) ?? 0,
     t,
   });
   const selectedText = () => {
@@ -533,6 +551,14 @@ export const PropertiesPanel = ({
             upscaling={upscaling}
             upMsg={upMsg}
             onUpscale={onUpscale}
+            vectorizzando={vectorizzando}
+            vecMsg={vecMsg}
+            onVectorizza={onVectorizza}
+            presetVectorizza={presetVectorizza}
+            onPresetVectorizza={onPresetVectorizza}
+            paletteColori={paletteColori}
+            paletteNota={paletteNota}
+            onPaletteImmagine={onPaletteImmagine}
             ocrBusy={ocrBusy}
             ocrMsg={ocrMsg}
             onOcr={onOcr}

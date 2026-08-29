@@ -1,7 +1,7 @@
 "use client";
 
 import { fabric } from "fabric";
-import { Layers, Sparkles, SquareSplitHorizontal } from "lucide-react";
+import { Layers, Palette, PenTool, Sparkles, SquareSplitHorizontal } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
 import { isText } from "@/features/editor/components/properties/property-labels";
@@ -38,6 +38,14 @@ export const GruppoAiutoAi = ({
   upscaling,
   upMsg,
   onUpscale,
+  vectorizzando,
+  vecMsg,
+  onVectorizza,
+  presetVectorizza,
+  onPresetVectorizza,
+  paletteColori,
+  paletteNota,
+  onPaletteImmagine,
   ocrBusy,
   ocrMsg,
   onOcr,
@@ -57,6 +65,14 @@ export const GruppoAiutoAi = ({
   upscaling: boolean;
   upMsg: string | null;
   onUpscale: () => void;
+  vectorizzando: boolean;
+  vecMsg: string | null;
+  onVectorizza: () => void;
+  presetVectorizza: "logo" | "disegno" | "foto";
+  onPresetVectorizza: (v: "logo" | "disegno" | "foto") => void;
+  paletteColori: string[];
+  paletteNota: string | null;
+  onPaletteImmagine: () => void;
   ocrBusy: boolean;
   ocrMsg: string;
   onOcr: () => void;
@@ -131,6 +147,71 @@ export const GruppoAiutoAi = ({
           </Button>
           {upMsg && (
             <p className="text-[13px] text-muted-foreground leading-snug">{upMsg}</p>
+          )}
+          {/* ── VECTORIZZA (censimento bucket 1): foto → tracciati SVG ──
+              Lo stile si sceglie PRIMA: i tre preset sono tre calibrature di
+              colori e soglie, e la scelta resta un comando puro (nessuna
+              conversione finche' non si preme il pulsante). */}
+          <select
+            value={presetVectorizza}
+            onChange={(e) => onPresetVectorizza(e.target.value as "logo" | "disegno" | "foto")}
+            disabled={vectorizzando}
+            data-testid="vectorizza-preset"
+            className="h-9 rounded-md border bg-transparent px-2 text-xs"
+            aria-label={t("props.vectorizza.action")}
+          >
+            <option value="logo">{t("props.vectorizza.preset.logo")}</option>
+            <option value="disegno">{t("props.vectorizza.preset.disegno")}</option>
+            <option value="foto">{t("props.vectorizza.preset.foto")}</option>
+          </select>
+          <Button
+            variant="outline"
+            className="w-full justify-start gap-2"
+            disabled={vectorizzando}
+            onClick={onVectorizza}
+            data-testid="vectorizza-action"
+          >
+            <PenTool className="size-4 text-marchio-testo" />
+            {vectorizzando ? t("props.vectorizza.busy") : t("props.vectorizza.action")}
+          </Button>
+          {vecMsg && (
+            <p className="text-[13px] text-muted-foreground leading-snug" data-testid="vectorizza-msg">
+              {vecMsg}
+            </p>
+          )}
+          {!vecMsg && (
+            <p className="text-[13px] text-muted-foreground leading-snug">
+              {t("props.vectorizza.desc")}
+            </p>
+          )}
+          {/* ── PALETTE DALL'IMMAGINE (censimento bucket 1) ──
+              I dominanti della foto diventano la tavolozza del documento:
+              l'applicazione e` la machineria gia` provata di applyDesignPalette. */}
+          <Button
+            variant="outline"
+            className="w-full justify-start gap-2"
+            onClick={onPaletteImmagine}
+            data-testid="palette-immagine-action"
+          >
+            <Palette className="size-4 text-marchio-testo" />
+            {t("props.paletteImmagine.action")}
+          </Button>
+          {paletteColori.length > 0 && (
+            <div className="flex flex-wrap gap-1.5" data-testid="palette-immagine-colori">
+              {paletteColori.map((c) => (
+                <span
+                  key={c}
+                  title={c}
+                  className="size-5 rounded-md border border-black/10"
+                  style={{ backgroundColor: c }}
+                />
+              ))}
+            </div>
+          )}
+          {paletteNota && (
+            <p className="text-[13px] text-muted-foreground leading-snug" data-testid="palette-immagine-nota">
+              {paletteNota}
+            </p>
           )}
           <Button
             variant="outline"

@@ -17,7 +17,6 @@ import {
   Video,
   FileText,
   Globe,
-  Home,
   Link2,
   Layers3,
   Loader,
@@ -915,18 +914,8 @@ export const Navbar = ({
           l'utente sta disegnando, e non può finire sopra un elemento in alto
           a sinistra del disegno. È il motivo per cui non è un pulsante
           flottante. */}
-      <Hint label={t("editor.exit.homeHint")} side="bottom" sideOffset={10}>
-        <Button
-          size="sm"
-          variant="ghost"
-          data-testid="editor-home"
-          onClick={() => onEsci("/dashboard")}
-          className="shrink-0 gap-x-1.5 px-2 sm:px-3"
-        >
-          <Home className="size-4" />
-          {t("dash.home")}
-        </Button>
-      </Hint>
+      {/* Il tasto Home è stato tolto (Marco, 28/8): il logo a sinistra e il
+          tasto Indietro del browser fanno già la navigazione. */}
       <input
         value={name}
         onChange={(e) => {
