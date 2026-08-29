@@ -318,8 +318,8 @@ try {
     await p.route("**/api/projects/uscita-108**", (r) =>
       r.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify({ data: PROGETTO }) }));
     await p.goto(`${BASE_URL}/editor/uscita-108`, { waitUntil: "domcontentloaded", timeout: 60_000 });
-    await p.waitForSelector('[data-testid="editor-back-dashboard-wordmark"]', { timeout: 45_000 });
-    const s = await p.locator('[data-testid="editor-back-dashboard-wordmark"]').boundingBox();
+    await p.waitForSelector('[data-testid="editor-back-dashboard"]', { timeout: 45_000 });
+    const s = await p.locator('[data-testid="editor-back-dashboard"]').boundingBox();
     check(Boolean(s) && s.x >= 0 && s.x + s.width <= 375, `su 375px il comando sta dentro lo schermo (x=${Math.round(s?.x)} w=${Math.round(s?.width)})`);
     check(Boolean(s) && s.height >= 44, `e rispetta il tocco comodo di 44px (h=${Math.round(s?.height)})`);
 
@@ -330,8 +330,8 @@ try {
     // Sul telefono il marchio esteso e' nascosto (`hidden sm:inline-flex`):
     // la porta del logo e' la scintilla, quindi si prova quella.
     const raggiungibiliTelefono = await chiSopraIlCentro(p, [
-      { nome: "editor-back-dashboard-wordmark", sel: '[data-testid="editor-back-dashboard-wordmark"]' },
-      { nome: "logo (scintilla)", sel: '[data-testid="editor-back-dashboard-wordmark"]' },
+      { nome: "editor-back-dashboard (scintilla)", sel: '[data-testid="editor-back-dashboard"]' },
+      { nome: "logo (scintilla)", sel: '[data-testid="editor-back-dashboard"]' },
       { nome: "navbar-new", sel: '[data-testid="navbar-new"]' },
     ]);
     for (const c of raggiungibiliTelefono) {
@@ -339,7 +339,7 @@ try {
     }
 
     // E un clic normale, con la conseguenza attesa. Niente `force`.
-    await p.click('[data-testid="editor-back-dashboard-wordmark"]');
+    await p.click('[data-testid="editor-back-dashboard"]');
     await p.waitForURL(() => fuori(p), { timeout: 15_000 });
     check(fuori(p), "⚠️ e su telefono un clic normale su Home porta davvero fuori");
     await contesto.close();
