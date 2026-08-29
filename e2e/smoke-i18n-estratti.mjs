@@ -150,6 +150,11 @@ const PAGINE = {
   dock: ["/demo"],
   draw: ["/demo"],
   editor: ["/demo"],
+  // Gruppo «elab» (le scritte dell'overlay di elaborazione): si vedono nel
+  // guscio dell'editor mentre un'operazione gira — ingrandisci dal 7/8,
+  // vectorizza col censimento bucket 1. La pagina dove «si vedono» e` /demo
+  // come gli altri gruppi dell'editor.
+  elab: ["/demo"],
   effects: ["/demo"],
   elements: ["/demo"],
   fill: ["/demo"],
