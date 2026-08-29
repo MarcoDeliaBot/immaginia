@@ -27,7 +27,7 @@
 
 | Totale attivo | Non iniziate | Parziali | In lavorazione | Bloccate | Posso farle io | Condivise/esterne |
 |---:|---:|---:|---:|---:|---:|---:|
-| **119** | **27** | **72** | **1** | **19** | **78** | **41** |
+| **123** | **31** | **72** | **1** | **19** | **82** | **41** |
 
 ## Lista operativa completa, in ordine di priorità
 
@@ -152,9 +152,13 @@
 | **117** | 🔴 **NON INIZIATA** | 🤖 Io | **247** | **Link personalizzato: il codice lo sceglie chi paga — *chiesta da Marco il 28/8, solo utenti paganti*** | Il casuale resta gratuito. |
 | **118** | 🔴 **NON INIZIATA** | 🤖 Io | **248** | **Condivisione: solo vista o editabile — *chiesta da Marco il 28/8, solo utenti paganti*** | Il confine pesante: un link editabile apre la scrittura a sconosciuti — servono token di modifica revocabili, attribuzione delle modifiche (chi ha cambiato cosa), la decisione sui limiti del piano e la revoca senza… |
 | **119** | 🔴 **NON INIZIATA** | 🤖 Io | **249** | **Analisi delle condivisioni — *chiesta da Marco il 28/8 con lo screenshot di Canva, solo utenti paganti*** | Stato: 🔴 NON INIZIATA. Tipi: ✨ nuova implementazione · 📊 dati. I clic dei link corti (voce 221) diventano una pagina per progetto: visite totali, visite UNICHE (visitatore anonimo via cookie tecnico, nessuna identità),… |
+| **120** | 🔴 **NON INIZIATA** | 🤖 Io | **252** | **Media: solo Foto, Video, Musica — *ordine preciso di Marco il 29/8*** | Stato: 🔴 NON INIZIATA. Tipi: ✨ nuova implementazione · 🎨 miglioramento grafico/UX. Il pannello Media (voce 237) perde Icone e Forme (restano in Elementi) e guadagna la scheda Musica della voce 238: tre schede, nessun… |
+| **121** | 🔴 **NON INIZIATA** | 🤖 Io | **253** | **Tooltip su Presenta e Condividi — *ordine di Marco il 29/8*** | Stato: 🔴 NON INIZIATA. Tipi: ✨ nuova implementazione · ♿ accessibilità. Al passaggio del mouse (e al focus da tastiera) i due bottoni mostrano il tooltip classico con il testo completo dell'azione; si riusa la stringa… |
+| **122** | 🔴 **NON INIZIATA** | 🤖 Io | **254** | **Espandi immagine (outpainting) — *chiesta da Marco il 29/8; oggi è solo un bottone «in arrivo»*** | Stato: 🔴 NON INIZIATA. Tipi: ✨ nuova implementazione · 🤖 AI. Il bottone ai.expand esiste e dice «in arrivo ✨»: qui diventa vero — estendere un'immagine oltre i bordi verso il formato scelto, col provider che già genera… |
+| **123** | 🔴 **NON INIZIATA** | 🤖 Io | **255** | **La sezione App entra nel registro — *verificato da ZCode il 29/8: pannello esistente ma non registrato*** | Prove: la smoke resta verde a ogni card nuova. |
 
 <details>
-<summary><strong>Apri i dettagli completi delle 119 attività</strong></summary>
+<summary><strong>Apri i dettagli completi delle 123 attività</strong></summary>
 
 ### 1 · 132 · Modalità giorno/notte unica in tutto il sito — *chiesta da Marco il 13/8 dopo il collaudo di /roadmap*
 
@@ -1376,6 +1380,46 @@
 
 ---
 
+### 120 · 252 · Media: solo Foto, Video, Musica — *ordine preciso di Marco il 29/8*
+
+**🔴 NON INIZIATA** · **🤖 Io**
+
+**Prossimo passo:** Stato: 🔴 NON INIZIATA. Tipi: ✨ nuova implementazione · 🎨 miglioramento grafico/UX. Il pannello Media (voce 237) perde Icone e Forme (restano in Elementi) e guadagna la scheda Musica della voce 238: tre schede, nessun…
+
+**Confine completo:** Stato: 🔴 NON INIZIATA. Tipi: ✨ nuova implementazione · 🎨 miglioramento grafico/UX. Il pannello Media (voce 237) perde Icone e Forme (restano in Elementi) e guadagna la scheda Musica della voce 238: tre schede, nessun collegamento morto, la musica si inserisce dal pannello Media senza aprire lo Studio Video. Criteri: tre schede esatte, musica che inserisce, Elementi intatto. Prove: e2e pannello + inserimento traccia.
+
+---
+
+### 121 · 253 · Tooltip su Presenta e Condividi — *ordine di Marco il 29/8*
+
+**🔴 NON INIZIATA** · **🤖 Io**
+
+**Prossimo passo:** Stato: 🔴 NON INIZIATA. Tipi: ✨ nuova implementazione · ♿ accessibilità. Al passaggio del mouse (e al focus da tastiera) i due bottoni mostrano il tooltip classico con il testo completo dell'azione; si riusa la stringa…
+
+**Confine completo:** Stato: 🔴 NON INIZIATA. Tipi: ✨ nuova implementazione · ♿ accessibilità. Al passaggio del mouse (e al focus da tastiera) i due bottoni mostrano il tooltip classico con il testo completo dell'azione; si riusa la stringa dell'aria-label esistente, zero chiavi nuove. Confine: solo questi due bottoni. Criteri: hover e focus mostrano il tooltip pieno. Prove: e2e hover+focus.
+
+---
+
+### 122 · 254 · Espandi immagine (outpainting) — *chiesta da Marco il 29/8; oggi è solo un bottone «in arrivo»*
+
+**🔴 NON INIZIATA** · **🤖 Io**
+
+**Prossimo passo:** Stato: 🔴 NON INIZIATA. Tipi: ✨ nuova implementazione · 🤖 AI. Il bottone ai.expand esiste e dice «in arrivo ✨»: qui diventa vero — estendere un'immagine oltre i bordi verso il formato scelto, col provider che già genera…
+
+**Confine completo:** Stato: 🔴 NON INIZIATA. Tipi: ✨ nuova implementazione · 🤖 AI. Il bottone ai.expand esiste e dice «in arrivo ✨»: qui diventa vero — estendere un'immagine oltre i bordi verso il formato scelto, col provider che già genera per noi (nessun fornitore nuovo a pagamento senza decisione di Marco), quota di piano come la generazione. Criteri: immagine espansa che entra sul foglio come oggetto modificabile, quota mostrata. Prove: e2e su immagine vera, dimensioni misurate.
+
+---
+
+### 123 · 255 · La sezione App entra nel registro — *verificato da ZCode il 29/8: pannello esistente ma non registrato*
+
+**🔴 NON INIZIATA** · **🤖 Io**
+
+**Prossimo passo:** Prove: la smoke resta verde a ogni card nuova.
+
+**Confine completo:** Stato: 🟡 PARZIALE — il codice c'è e è provato, la voce ora formalizza e governa il seguito. Tipi: 🔧 tecnico · 📋 piano. Il pannello App (apps-sidebar.tsx, prova e2e/smoke-apps.mjs) esiste: card-strumento che aprono i pannelli veri, card-rotta verso le pagine. La voce tiene il registro del seguito: le funzioni nuove entrano come card di App invece di allargare la barra, e nessuna card può restare «in arrivo» senza una voce che la sviluppi. Prove: la smoke resta verde a ogni card nuova.
+
+---
+
 </details>
 
 ## Completate — non tornano nella coda
@@ -1659,13 +1703,3 @@ recente alla più antica. Il dettaglio e le prove restano in `ROADMAP.md`.
 ---
 
 *Generato da `scripts/genera-lista.mjs` leggendo `ROADMAP.md`.*
-
-## 29 agosto 2026 — voci nuove nel ramo `voce-245-stili` (in attesa di pubblicazione)
-
-- **voce 245**: gli stili di testo (40 preset + 108 coppie) su database con semina idempotente e CRUD Admin
-- **voce 242**: le immagini di /genera-immagini portano prompt, formato, stile, modello, tempo e autore nel campo note del progetto
-- **voce 238**: musiche libere Openverse (CC0/CC-BY) nello Studio Video, senza chiavi
-- **voce 246**: Iconify nel pannello Elementi (~219.000 icone, tab locale/online, cache ricerche) · upscale 2x/4x/8x con i tempi detti prima · palette da immagine nella tavolozza del documento
-
-- **voce 240**: export PSD a livelli (ag-psd, import pigro) — il testo resta testo, forme e gruppi diventano raster fedeli al foglio; giù nel funnello downloadFile
-In attesa: 20 foto AI per i template (HF_TOKEN), scelta collezioni OFL, prove vive a deploy (v66/v67 e note generazioni).

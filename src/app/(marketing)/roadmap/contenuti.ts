@@ -136,10 +136,6 @@ const en: ContenutiRoadmap = {
   prossimi: [
     // ⛔ GENERATO da ROADMAP.md — npm run lavori:pubblici (non scrivere a mano)
     {
-      title: "undefined",
-      text: "undefined",
-    },
-    {
       title: "Sharper upscaling and AI vectors",
       text: "Upscaling that reconstructs detail instead of stretching pixels, and a path from image to editable vector graphics.",
     },
@@ -182,6 +178,18 @@ const en: ContenutiRoadmap = {
     {
       title: "Analytics for shared projects",
       text: "Total and unique visits per share link, over time, with CSV export — counts only, no visitor identities.",
+    },
+    {
+      title: "undefined",
+      text: "undefined",
+    },
+    {
+      title: "undefined",
+      text: "undefined",
+    },
+    {
+      title: "undefined",
+      text: "undefined",
     },
   ],
 };
@@ -258,10 +266,6 @@ const it: ContenutiRoadmap = {
   prossimi: [
     // ⛔ GENERATO da ROADMAP.md — npm run lavori:pubblici (non scrivere a mano)
     {
-      title: "undefined",
-      text: "undefined",
-    },
-    {
       title: "Ingrandimento più nitido e vettoriale AI",
       text: "Un ingrandimento che ricostruisce il dettaglio invece di stirare i pixel, e la strada dall'immagine alla grafica vettoriale modificabile.",
     },
@@ -304,6 +308,18 @@ const it: ContenutiRoadmap = {
     {
       title: "Analisi dei progetti condivisi",
       text: "Visite totali e uniche per link di condivisione, nel tempo, con esportazione CSV — solo conteggi, nessuna identità dei visitatori.",
+    },
+    {
+      title: "undefined",
+      text: "undefined",
+    },
+    {
+      title: "undefined",
+      text: "undefined",
+    },
+    {
+      title: "undefined",
+      text: "undefined",
     },
   ],
 };

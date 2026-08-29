@@ -4871,6 +4871,10 @@ const CODA_CANONICA = [
   { voce: 247, nome: "link personalizzato paganti", stato: "Link personalizzato: il codice lo sceglie chi paga", pubblica: null },
   { voce: 248, nome: "condivisione editabile o vista", stato: "Condivisione: solo vista o editabile, lo decide chi condivide", pubblica: null },
   { voce: 249, nome: "analisi delle condivisioni", stato: "Analisi delle condivisioni: visite uniche, totali ed esportazione", pubblica: null },
+  { voce: 252, nome: "media solo foto video musica", stato: "Media: solo Foto, Video, Musica", pubblica: null },
+  { voce: 253, nome: "tooltip presenta e condividi", stato: "Tooltip sui bottoni Presenta e Condividi", pubblica: null },
+  { voce: 254, nome: "espandi immagine", stato: "Espandi immagine: dalla vetrina al vero", pubblica: null },
+  { voce: 255, nome: "sezione app nel registro", stato: "La sezione App entra nel registro", pubblica: null },
   // ── 22/8, notte: sette voci MISURATE e non riparate dai tre cantieri in
   // parallelo. Tutte `pubblica: null`: sono difetti di contrasto e debiti di
   // nome, non promesse a chi usa Immaginia.
