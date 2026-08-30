@@ -2859,4 +2859,5 @@ export const sq: Record<TranslationKey, string> = {
   "animate.kind.rimbalzo": "Rrëshqitje me kërcim",
   "animate.duration": "Kohëzgjatja",
   "media.tab.music": "Muzika",
+  "social.publish.view": "Shiko projektin",
 };

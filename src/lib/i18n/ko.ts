@@ -2774,4 +2774,5 @@ export const ko: Record<TranslationKey, string> = {
   "animate.kind.rimbalzo": "바운스",
   "animate.duration": "지속 시간",
   "media.tab.music": "음악",
+  "social.publish.view": "프로젝트 보기",
 };

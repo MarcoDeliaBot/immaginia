@@ -2862,4 +2862,5 @@ export const nl: Record<TranslationKey, string> = {
   "animate.kind.rimbalzo": "Stuiter",
   "animate.duration": "Duur",
   "media.tab.music": "Muziek",
+  "social.publish.view": "Project bekijken",
 };

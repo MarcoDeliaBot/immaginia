@@ -2859,4 +2859,5 @@ export const ru: Record<TranslationKey, string> = {
   "animate.kind.rimbalzo": "Отскок",
   "animate.duration": "Длительность",
   "media.tab.music": "Музыка",
+  "social.publish.view": "Открыть проект",
 };

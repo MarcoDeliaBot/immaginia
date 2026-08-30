@@ -2862,4 +2862,5 @@ export const ro: Record<TranslationKey, string> = {
   "animate.kind.rimbalzo": "Rebond",
   "animate.duration": "Durată",
   "media.tab.music": "Muzică",
+  "social.publish.view": "Vezi proiectul",
 };

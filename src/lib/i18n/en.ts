@@ -586,6 +586,7 @@ export const en = {
 
 
 
+  "social.publish.view": "View project",
 } as const;
 
 export type TranslationKey = keyof typeof en;

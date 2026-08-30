@@ -2862,4 +2862,5 @@ export const uk: Record<TranslationKey, string> = {
   "animate.kind.rimbalzo": "Відскок",
   "animate.duration": "Тривалість",
   "media.tab.music": "Музика",
+  "social.publish.view": "Відкрити проєкт",
 };

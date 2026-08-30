@@ -2862,4 +2862,5 @@ export const eu: Record<TranslationKey, string> = {
   "animate.kind.rimbalzo": "Salto",
   "animate.duration": "Iraupena",
   "media.tab.music": "Musika",
+  "social.publish.view": "Ikusi proiektua",
 };

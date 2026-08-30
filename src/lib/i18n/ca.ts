@@ -2862,4 +2862,5 @@ export const ca: Record<TranslationKey, string> = {
   "animate.kind.rimbalzo": "Rebot",
   "animate.duration": "Durada",
   "media.tab.music": "Música",
+  "social.publish.view": "Veure el projecte",
 };

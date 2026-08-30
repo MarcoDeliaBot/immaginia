@@ -2862,4 +2862,5 @@ export const et: Record<TranslationKey, string> = {
   "animate.kind.rimbalzo": "Põrk",
   "animate.duration": "Kestus",
   "media.tab.music": "Muusika",
+  "social.publish.view": "Vaata projekti",
 };

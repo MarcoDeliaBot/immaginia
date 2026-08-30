@@ -2774,4 +2774,5 @@ export const ja: Record<TranslationKey, string> = {
   "animate.kind.rimbalzo": "バウンス",
   "animate.duration": "時間の長さ",
   "media.tab.music": "音楽",
+  "social.publish.view": "プロジェクトを見る",
 };

@@ -2862,4 +2862,5 @@ export const lt: Record<TranslationKey, string> = {
   "animate.kind.rimbalzo": "Šuolis",
   "animate.duration": "Trukmė",
   "media.tab.music": "Muzika",
+  "social.publish.view": "Žiūrėti projektą",
 };
