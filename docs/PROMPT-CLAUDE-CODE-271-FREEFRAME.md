@@ -21,11 +21,19 @@ sempre acceso.
 2. **Verifica le licenze di TUTTO ciò che installi**: il codice è MIT, ma
    controlla dipendenze e asset uno per uno (la lista di ciò che è VIETATO
    per noi: tldraw, AGPL, pesi non commerciali — la stessa dei giorni scorsi).
-3. Scegli l'hosting: un mini-server (VPS ~5€/mese) o Railway/Fly. Marco ha
-   approvato UNA spesa piccola di hosting: **documenta il costo esatto prima
-   di installare** — se supera 15€/mese, fermati e segnala.
-4. Consegna parziale: `docs/FREEFRAME-DEPLOY-PIANO.md` (requisiti, hosting
-   scelto, costo, piano di deploy) — poi procedi.
+3. Scegli l'hosting CON AUTO-STOP (decisione di Marco: «metti in pausa il
+   server se non viene chiamato»): Fly.io con `auto_stop_machines = "stop"` o
+   Railway serverless — la macchina SI SPEGNE da sola quando nessuno la usa e
+   si riaccende alla prima richiesta. Si paga solo il tempo acceso: con poco
+   uso il costo tende a zero. ⚠️ Documenta il COSTO A FREDDO: la prima
+   richiesta dopo la pausa aspetta il riavvio (10-60 secondi) — va bene per
+   uno strumento di revisione, ma va scritto.
+4. ⚠️ I BACKUP con la macchina ferma: programma un risveglio pianificato
+   (una volta al giorno) per il backup del database e dei file, verificato
+   con un ripristino vero. Un backup che non parte perché la macchina dorme
+   non è un backup.
+5. Consegna parziale: `docs/FREEFRAME-DEPLOY-PIANO.md` (requisiti, hosting
+   scelto, costi acceso/spento, piano di deploy) — poi procedi.
 
 ## PASSO 2 — DEPLOY (il giorno dopo)
 1. Installa FreeFrame sul server scelto: PostgreSQL + Redis + storage (lo
@@ -39,11 +47,19 @@ sempre acceso.
    telefono, approva, scarica. Carica un'immagine e disegna sopra. Riavvia il
    server: niente perso.
 
-## PASSO 3 — RIPARA GLI ERRORI (come concordato con Marco)
+## PASSO 3 — RIPARA GLI ERRORI: presenti, futuri e ipotizzati (mandato di Marco)
 Gli errori che trovi in FreeFrame: li ripari TU (patch locali documentate in
 `docs/FREEFRAME-PATCHES.md` — ogni patch con il perché e l'upstream dove
-proporla). Se un difetto è troppo grosso (settimane di lavoro), STOP e
-segnala: non diventare manutentore perpetuo di un progetto altrui.
+proporla). Marco aggiunge: **anche i problemi FUTURI e IPOTIZZATI**. Quindi:
+1. Fai la **revisione dei rischi** del deployment: cosa rompe un riavvio, un
+   aggiornamento di FreeFrame, un disco pieno, un video da 2 GB, dieci utenti
+   contemporanei, un attacco alla pagina di login.
+2. Per ogni rischio: o lo RIPARI ORA (script di guardia, limiti, aggiornamenti
+   bloccati a versione nota) o lo DOCUMENTI in `docs/FREEFRAME-RISCHI.md` con
+   la contromisura pronta.
+3. **Timebox**: la revisione dei rischi è 1 giornata. I rischi che restano
+   aperti vanno in lista con il costo stimato — decide Marco, non si allarga
+   il perimetro da solo.
 
 ## PASSO 4 — RICEVUTA
 `docs/FREEFRAME-DEPLOY.md` con: URL, versione installata, hash, licenze
