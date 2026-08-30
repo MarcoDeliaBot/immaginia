@@ -122,5 +122,34 @@
       "nome": "Progetto senza titolo",
       "problema": "redirect a file JPEG mancante (404), non SVG e non una delle cinque righe autorizzate; nessuna modifica eseguita"
     }
+  },
+  {
+    "data": "2026-08-30T11:25:35.282Z",
+    "fase": "chiusura-scheda-orfana-3b52574b",
+    "id": "3b52574b-17b1-4fb5-810e-f994f1ff5652",
+    "riparazioneProduzione": {
+      "httpStatus": 200,
+      "righeAggiornate": 1,
+      "nonTrovate": 0,
+      "nonRiconosciuti": 0,
+      "guardiaNonCombacia": 0,
+      "svgRimasti": 0,
+      "miniatureNoteRotte": 0,
+      "cacheInvalidata": true
+    },
+    "verifica": {
+      "httpStatusMiniatura": 200,
+      "contentType": "image/jpeg",
+      "byte": 42331,
+      "dimensioni": "506x506",
+      "immaginiModelli": 56,
+      "immaginiRotte": 0,
+      "immaginiIncomplete": 0,
+      "erroriConsole": 0,
+      "jsonIdenticoAlBackup": true,
+      "oggetti": 12,
+      "fotoUnsplashPresente": true,
+      "updatedAtInvariato": true
+    }
   }
 ]
