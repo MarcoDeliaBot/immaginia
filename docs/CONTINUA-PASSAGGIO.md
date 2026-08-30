@@ -1,5 +1,24 @@
 # PASSAGGIO DI CONSEGNA — 29 agosto 2026, notte
 
+## REGOLA ADOZIONI — "GATE 0" (dalla ricerca repo dell'operatore, 30/8)
+Prima di adottare QUALSIASI repo esterna: (1) versione e commit bloccati e
+scritti; (2) SBOM + registro licenze (codice, PESI e asset — tre licenze
+diverse); (3) benchmark su casi nostri veri; (4) golden test; (5) mai cloni
+integrali alla cieca. Vale per tutte le voci 2xx/26x che adottano repo.
+
+## CANDIDATI DALL'AUDIT (22 nomi letti — primo vaglio ZCode, 31/8)
+- **pdfme** → è ESATTamente lo strumento della voce 266 (template + dati → PDF): candidato primo.
+- **whisper.cpp** → alternativa LOCALE (browser/machine, zero cloud) per la voce 256 sottotitoli: meglio del cloud se regge.
+- **Loro / TinyBase / LiveStore** → alternative a Yjs/Hocuspocus per il kernel collaborativo (voce 269): arricchiscono la decisione di Marco.
+- **C2PA JS** → provenienza e autenticità delle immagini AI (Content Credentials): candidata voce futura (direzione EU/trasparenza).
+- **Mediabunny** → elaborazione media nel browser: candidato per le voci video.
+- **EmailBuilder.js / Maily / Puck / GrapesJS** → newsletter e micro-siti (voce 269, onda successiva).
+- **OpenPencil / Grida / Graphite / miniPaint** → editor: SOLO riferimento, mai sostituire il nostro (come da ricerca del 29/8).
+**Il file Excel dell'audit NON è su questa macchina**: serve che l'operatore lo salvi qui (es. in Downloads) per il pass completo di ZCode sulle 139 voci.
+
+---
+
+
 # ⏸️ IL PUNTO — stato unico al 31/8 (leggi solo questo, il resto è storia)
 
 ## IL SITO È VIVO E AGGIORNATO. Tutto il resto aspetta il suo turno.
