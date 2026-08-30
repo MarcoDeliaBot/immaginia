@@ -517,6 +517,13 @@
       ],
       "en": "Print mode: switch to millimetres or inches, see the bleed area that printers cut away, and drag guides that snap your layout into place",
       "it": "Modalità stampa: passi a millimetri o pollici, vedi l'area di taglio che la stampante porta via e trascini le guide che agganciano il tuo layout"
+    },
+    {
+      "voci": [
+        "268"
+      ],
+      "en": "Immaginia Review: pin comments to points and areas of your design, compare versions side by side, and get to an approved state — with your team or your client",
+      "it": "Immaginia Review: commenti ancorati a punti e aree del tuo design, confronto tra versioni affiancate e approvazione finale — con il tuo team o il tuo cliente"
     }
   ]
 }
