@@ -48,6 +48,62 @@ import { rowsOf } from "@/lib/server/sql-rows";
 
 const SVG = "data:image/svg+xml%";
 
+// ── L'UPGRADE FOTO DELLA VOCE 258 (30/8) ────────────────────────────────────
+// I cinque template della 233 ricevono UNA foto ciascuno (generata col nostro
+// generatore, decisione di Marco del 29/8: opzione 3, tetto 50 generazioni).
+// La riga di produzione esiste già e `ON CONFLICT DO NOTHING` — giustamente —
+// non la tocca: senza un aggiornamento mirato il catalogo continuerebbe a
+// mostrare le tele grigie.
+//
+// ⚠️ LA GUARDIA È LA FORMA DELLA CONSEGNA, NON UNA SCELTA: il json della riga
+// viene aggiornato SOLO se combacia ESATTAMENTE con la tela come la 233 l'ha
+// consegnata — impronta SHA-256 del json compatto, calcolata sui file di git
+// prima dell'attacco delle foto. Una riga solo rinominata nel pannello va bene
+// lo stesso (il nome non sta nel json); una tela toccata a mano NON viene
+// sfiorata e finisce in `fotoSaltate`, dove chi rilancia la vede e decide.
+const FOTO_258 = {
+  // objectId della foto dentro il json nuovo: chi ce l'ha è già a posto
+  marker: "obj_foto258-",
+  impronte: {
+    "d1c0317e-8d03-419b-9970-b2f11b8adae5":
+      "37086983aaca3b28d408009bf6e939e2ff9e49ff1bd0f8b7444fba4ace3b41e3",
+    "efc84cc3-3063-411c-b9eb-8e1151f8c5dd":
+      "29b9b6f15d5f976bfdbc3765449b3f0457360fe84255838fb6cbd16871aef435",
+    "18cf1245-12c5-45f1-ba60-898f6691530d":
+      "15ab9ccba73800cf89cf9e02ef40ff1d2bda639df93ad21b64625d5b9e4667d1",
+    "9bb1bc82-cd7d-46c8-a5a2-6dae607fa5b1":
+      "fef4f4ce600d717bb32806d24bb897878cce10b4063aa6538d08df4e87ce4037",
+    "505b555e-7481-4618-ad53-1586371aca75":
+      "b1e7776041f35d01c63a2253b8914a6e7e045ded3551500183a9631a81201437",
+  } as Record<string, string>,
+};
+
+/** L'upgrade del json: legge la riga, verifica l'impronta, scrive SOLO se
+ * intatta. Il confronto ripassa nella WHERE dell'UPDATE: nessuno può scrivere
+ * una riga che nel frattempo sia cambiata. Restituisce l'esito da riferire. */
+const aggiornaJsonFoto = async (
+  id: string,
+  jsonNuovo: string,
+): Promise<"aggiornato" | "gia-a-posto" | "divergente"> => {
+  if (!jsonNuovo.includes(FOTO_258.marker)) return "gia-a-posto"; // il file non ha (ancora) la foto
+  const attuale = rowsOf(
+    await db.execute(sql`SELECT "json" FROM "project" WHERE "id" = ${id}`),
+  )[0]?.json as string | undefined;
+  if (attuale === undefined) return "divergente";
+  if (attuale.includes(FOTO_258.marker)) return "gia-a-posto";
+  const { createHash } = await import("node:crypto");
+  const impronta = createHash("sha256").update(attuale).digest("hex");
+  if (impronta !== FOTO_258.impronte[id]) return "divergente";
+  const scritto = await db.execute(sql`
+    UPDATE "project"
+    SET "json" = ${jsonNuovo}
+    WHERE "id" = ${id}
+      AND "json" = ${attuale}
+    RETURNING "id"
+  `);
+  return rowsOf(scritto).length > 0 ? "aggiornato" : "divergente";
+};
+
 // Sta in una funzione perché la regola è una e le operazioni sono due — e
 // perché il try ha una ragione che non si deve perdere: `revalidateTag` fuori
 // da una richiesta Next lancia («Invariant: static generation store missing»,
@@ -81,6 +137,8 @@ export const seminaBuiltins = async () => {
   let inseriti = 0;
   const giaPresenti: string[] = [];
   const miniatureRiparate: Array<{ id: string; name: string }> = [];
+  const fotoAggiornate: string[] = [];
+  const fotoSaltate: string[] = [];
   for (const t of BUILTIN_TEMPLATES) {
     const r = await db.execute(sql`
       INSERT INTO "project"
@@ -116,6 +174,12 @@ export const seminaBuiltins = async () => {
     for (const riga of rowsOf(rip) as Array<{ id: string; name: string }>) {
       miniatureRiparate.push(riga);
     }
+    // ── L'UPGRADE FOTO (voce 258): solo le tele della 233, solo se intatte ──
+    const esitoFoto = FOTO_258.impronte[t.id]
+      ? await aggiornaJsonFoto(t.id, t.json)
+      : null;
+    if (esitoFoto === "aggiornato") fotoAggiornate.push(t.id);
+    if (esitoFoto === "divergente") fotoSaltate.push(t.id);
   }
   const cacheInvalidata = buttaCacheMiniature();
   return {
@@ -123,6 +187,8 @@ export const seminaBuiltins = async () => {
     inseriti,
     giaPresenti,
     miniatureRiparate,
+    fotoAggiornate,
+    fotoSaltate,
     cacheInvalidata,
   };
 };

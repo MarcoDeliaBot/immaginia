@@ -1,0 +1,870 @@
+{
+  "usate": 3,
+  "casi": [
+    {
+      "quando": "2026-08-30T00:01:01.971Z",
+      "file": "storia-saldi-40-a.jpg",
+      "slot": "storia-saldi-40"
+    },
+    {
+      "quando": "2026-08-30T00:01:05.908Z",
+      "file": "storia-saldi-40-b.jpg",
+      "slot": "storia-saldi-40"
+    },
+    {
+      "quando": "2026-08-30T00:01:09.870Z",
+      "file": "storia-saldi-40-c.jpg",
+      "slot": "storia-saldi-40"
+    },
+    {
+      "quando": "2026-08-30T00:01:10.124Z",
+      "file": "storia-saldi-40-d.jpg",
+      "errore": "flusso senza file: null"
+    },
+    {
+      "quando": "2026-08-30T00:01:10.375Z",
+      "file": "volantino-grande-apertura-a.jpg",
+      "errore": "flusso senza file: null"
+    },
+    {
+      "quando": "2026-08-30T00:01:10.624Z",
+      "file": "volantino-grande-apertura-b.jpg",
+      "errore": "flusso senza file: null"
+    },
+    {
+      "quando": "2026-08-30T00:01:10.878Z",
+      "file": "volantino-grande-apertura-c.jpg",
+      "errore": "flusso senza file: null"
+    },
+    {
+      "quando": "2026-08-30T00:01:11.134Z",
+      "file": "volantino-grande-apertura-d.jpg",
+      "errore": "flusso senza file: null"
+    },
+    {
+      "quando": "2026-08-30T00:01:11.461Z",
+      "file": "slide-pitch-16-9-a.jpg",
+      "errore": "flusso senza file: null"
+    },
+    {
+      "quando": "2026-08-30T00:01:11.723Z",
+      "file": "slide-pitch-16-9-b.jpg",
+      "errore": "flusso senza file: null"
+    },
+    {
+      "quando": "2026-08-30T00:01:11.973Z",
+      "file": "slide-pitch-16-9-c.jpg",
+      "errore": "flusso senza file: null"
+    },
+    {
+      "quando": "2026-08-30T00:01:12.224Z",
+      "file": "slide-pitch-16-9-d.jpg",
+      "errore": "flusso senza file: null"
+    },
+    {
+      "quando": "2026-08-30T00:01:12.475Z",
+      "file": "copertina-podcast-a.jpg",
+      "errore": "flusso senza file: null"
+    },
+    {
+      "quando": "2026-08-30T00:01:12.724Z",
+      "file": "copertina-podcast-b.jpg",
+      "errore": "flusso senza file: null"
+    },
+    {
+      "quando": "2026-08-30T00:01:12.977Z",
+      "file": "copertina-podcast-c.jpg",
+      "errore": "flusso senza file: null"
+    },
+    {
+      "quando": "2026-08-30T00:01:13.228Z",
+      "file": "copertina-podcast-d.jpg",
+      "errore": "flusso senza file: null"
+    },
+    {
+      "quando": "2026-08-30T00:01:13.477Z",
+      "file": "menu-del-giorno-a4-a.jpg",
+      "errore": "flusso senza file: null"
+    },
+    {
+      "quando": "2026-08-30T00:01:13.728Z",
+      "file": "menu-del-giorno-a4-b.jpg",
+      "errore": "flusso senza file: null"
+    },
+    {
+      "quando": "2026-08-30T00:01:13.976Z",
+      "file": "menu-del-giorno-a4-c.jpg",
+      "errore": "flusso senza file: null"
+    },
+    {
+      "quando": "2026-08-30T00:01:14.226Z",
+      "file": "menu-del-giorno-a4-d.jpg",
+      "errore": "flusso senza file: null"
+    },
+    {
+      "quando": "2026-08-30T00:02:08.797Z",
+      "file": "storia-saldi-40-d.jpg",
+      "errore": "flusso senza file: null"
+    },
+    {
+      "quando": "2026-08-30T00:02:09.050Z",
+      "file": "volantino-grande-apertura-a.jpg",
+      "errore": "flusso senza file: null"
+    },
+    {
+      "quando": "2026-08-30T00:02:09.384Z",
+      "file": "volantino-grande-apertura-b.jpg",
+      "errore": "flusso senza file: null"
+    },
+    {
+      "quando": "2026-08-30T00:02:09.717Z",
+      "file": "volantino-grande-apertura-c.jpg",
+      "errore": "flusso senza file: null"
+    },
+    {
+      "quando": "2026-08-30T00:02:09.982Z",
+      "file": "volantino-grande-apertura-d.jpg",
+      "errore": "flusso senza file: null"
+    },
+    {
+      "quando": "2026-08-30T00:02:10.234Z",
+      "file": "slide-pitch-16-9-a.jpg",
+      "errore": "flusso senza file: null"
+    },
+    {
+      "quando": "2026-08-30T00:02:10.486Z",
+      "file": "slide-pitch-16-9-b.jpg",
+      "errore": "flusso senza file: null"
+    },
+    {
+      "quando": "2026-08-30T00:02:10.737Z",
+      "file": "slide-pitch-16-9-c.jpg",
+      "errore": "flusso senza file: null"
+    },
+    {
+      "quando": "2026-08-30T00:02:11.005Z",
+      "file": "slide-pitch-16-9-d.jpg",
+      "errore": "flusso senza file: null"
+    },
+    {
+      "quando": "2026-08-30T00:02:11.256Z",
+      "file": "copertina-podcast-a.jpg",
+      "errore": "flusso senza file: null"
+    },
+    {
+      "quando": "2026-08-30T00:02:11.506Z",
+      "file": "copertina-podcast-b.jpg",
+      "errore": "flusso senza file: null"
+    },
+    {
+      "quando": "2026-08-30T00:02:11.757Z",
+      "file": "copertina-podcast-c.jpg",
+      "errore": "flusso senza file: null"
+    },
+    {
+      "quando": "2026-08-30T00:02:12.023Z",
+      "file": "copertina-podcast-d.jpg",
+      "errore": "flusso senza file: null"
+    },
+    {
+      "quando": "2026-08-30T00:02:12.274Z",
+      "file": "menu-del-giorno-a4-a.jpg",
+      "errore": "flusso senza file: null"
+    },
+    {
+      "quando": "2026-08-30T00:02:12.525Z",
+      "file": "menu-del-giorno-a4-b.jpg",
+      "errore": "flusso senza file: null"
+    },
+    {
+      "quando": "2026-08-30T00:02:12.775Z",
+      "file": "menu-del-giorno-a4-c.jpg",
+      "errore": "flusso senza file: null"
+    },
+    {
+      "quando": "2026-08-30T00:02:13.049Z",
+      "file": "menu-del-giorno-a4-d.jpg",
+      "errore": "flusso senza file: null"
+    },
+    {
+      "quando": "2026-08-30T00:03:43.569Z",
+      "file": "storia-saldi-40-d.jpg",
+      "errore": "flusso senza file: null"
+    },
+    {
+      "quando": "2026-08-30T00:03:43.972Z",
+      "file": "volantino-grande-apertura-a.jpg",
+      "errore": "flusso senza file: null"
+    },
+    {
+      "quando": "2026-08-30T00:03:44.225Z",
+      "file": "volantino-grande-apertura-b.jpg",
+      "errore": "flusso senza file: null"
+    },
+    {
+      "quando": "2026-08-30T00:03:44.477Z",
+      "file": "volantino-grande-apertura-c.jpg",
+      "errore": "flusso senza file: null"
+    },
+    {
+      "quando": "2026-08-30T00:03:44.731Z",
+      "file": "volantino-grande-apertura-d.jpg",
+      "errore": "flusso senza file: null"
+    },
+    {
+      "quando": "2026-08-30T00:03:44.980Z",
+      "file": "slide-pitch-16-9-a.jpg",
+      "errore": "flusso senza file: null"
+    },
+    {
+      "quando": "2026-08-30T00:03:45.225Z",
+      "file": "slide-pitch-16-9-b.jpg",
+      "errore": "flusso senza file: null"
+    },
+    {
+      "quando": "2026-08-30T00:03:45.476Z",
+      "file": "slide-pitch-16-9-c.jpg",
+      "errore": "flusso senza file: null"
+    },
+    {
+      "quando": "2026-08-30T00:03:45.723Z",
+      "file": "slide-pitch-16-9-d.jpg",
+      "errore": "flusso senza file: null"
+    },
+    {
+      "quando": "2026-08-30T00:03:45.990Z",
+      "file": "copertina-podcast-a.jpg",
+      "errore": "flusso senza file: null"
+    },
+    {
+      "quando": "2026-08-30T00:03:46.238Z",
+      "file": "copertina-podcast-b.jpg",
+      "errore": "flusso senza file: null"
+    },
+    {
+      "quando": "2026-08-30T00:03:46.486Z",
+      "file": "copertina-podcast-c.jpg",
+      "errore": "flusso senza file: null"
+    },
+    {
+      "quando": "2026-08-30T00:03:46.737Z",
+      "file": "copertina-podcast-d.jpg",
+      "errore": "flusso senza file: null"
+    },
+    {
+      "quando": "2026-08-30T00:03:46.986Z",
+      "file": "menu-del-giorno-a4-a.jpg",
+      "errore": "flusso senza file: null"
+    },
+    {
+      "quando": "2026-08-30T00:03:47.234Z",
+      "file": "menu-del-giorno-a4-b.jpg",
+      "errore": "flusso senza file: null"
+    },
+    {
+      "quando": "2026-08-30T00:03:47.482Z",
+      "file": "menu-del-giorno-a4-c.jpg",
+      "errore": "flusso senza file: null"
+    },
+    {
+      "quando": "2026-08-30T00:03:47.734Z",
+      "file": "menu-del-giorno-a4-d.jpg",
+      "errore": "flusso senza file: null"
+    },
+    {
+      "quando": "2026-08-30T00:05:52.478Z",
+      "file": "volantino-grande-apertura-a.jpg",
+      "errore": "flusso senza file: null"
+    },
+    {
+      "quando": "2026-08-30T00:05:52.815Z",
+      "file": "slide-pitch-16-9-a.jpg",
+      "errore": "flusso senza file: null"
+    },
+    {
+      "quando": "2026-08-30T00:05:53.066Z",
+      "file": "copertina-podcast-a.jpg",
+      "errore": "flusso senza file: null"
+    },
+    {
+      "quando": "2026-08-30T00:05:53.326Z",
+      "file": "menu-del-giorno-a4-a.jpg",
+      "errore": "flusso senza file: null"
+    },
+    {
+      "quando": "2026-08-30T00:05:53.660Z",
+      "file": "volantino-grande-apertura-b.jpg",
+      "errore": "flusso senza file: null"
+    },
+    {
+      "quando": "2026-08-30T00:05:53.920Z",
+      "file": "slide-pitch-16-9-b.jpg",
+      "errore": "flusso senza file: null"
+    },
+    {
+      "quando": "2026-08-30T00:05:54.172Z",
+      "file": "copertina-podcast-b.jpg",
+      "errore": "flusso senza file: null"
+    },
+    {
+      "quando": "2026-08-30T00:05:54.430Z",
+      "file": "menu-del-giorno-a4-b.jpg",
+      "errore": "flusso senza file: null"
+    },
+    {
+      "quando": "2026-08-30T00:05:54.682Z",
+      "file": "volantino-grande-apertura-c.jpg",
+      "errore": "flusso senza file: null"
+    },
+    {
+      "quando": "2026-08-30T00:05:54.933Z",
+      "file": "slide-pitch-16-9-c.jpg",
+      "errore": "flusso senza file: null"
+    },
+    {
+      "quando": "2026-08-30T00:05:55.187Z",
+      "file": "copertina-podcast-c.jpg",
+      "errore": "flusso senza file: null"
+    },
+    {
+      "quando": "2026-08-30T00:05:55.441Z",
+      "file": "menu-del-giorno-a4-c.jpg",
+      "errore": "flusso senza file: null"
+    },
+    {
+      "quando": "2026-08-30T00:05:55.692Z",
+      "file": "storia-saldi-40-d.jpg",
+      "errore": "flusso senza file: null"
+    },
+    {
+      "quando": "2026-08-30T00:05:56.080Z",
+      "file": "volantino-grande-apertura-d.jpg",
+      "errore": "flusso senza file: null"
+    },
+    {
+      "quando": "2026-08-30T00:05:56.426Z",
+      "file": "slide-pitch-16-9-d.jpg",
+      "errore": "flusso senza file: null"
+    },
+    {
+      "quando": "2026-08-30T00:05:56.714Z",
+      "file": "copertina-podcast-d.jpg",
+      "errore": "flusso senza file: null"
+    },
+    {
+      "quando": "2026-08-30T00:05:56.966Z",
+      "file": "menu-del-giorno-a4-d.jpg",
+      "errore": "flusso senza file: null"
+    },
+    {
+      "quando": "2026-08-30T00:10:57.594Z",
+      "file": "volantino-grande-apertura-a.jpg",
+      "errore": "flusso senza file: null"
+    },
+    {
+      "quando": "2026-08-30T00:10:57.927Z",
+      "file": "slide-pitch-16-9-a.jpg",
+      "errore": "flusso senza file: null"
+    },
+    {
+      "quando": "2026-08-30T00:10:58.262Z",
+      "file": "copertina-podcast-a.jpg",
+      "errore": "flusso senza file: null"
+    },
+    {
+      "quando": "2026-08-30T00:10:58.515Z",
+      "file": "menu-del-giorno-a4-a.jpg",
+      "errore": "flusso senza file: null"
+    },
+    {
+      "quando": "2026-08-30T00:10:58.767Z",
+      "file": "volantino-grande-apertura-b.jpg",
+      "errore": "flusso senza file: null"
+    },
+    {
+      "quando": "2026-08-30T00:10:59.068Z",
+      "file": "slide-pitch-16-9-b.jpg",
+      "errore": "flusso senza file: null"
+    },
+    {
+      "quando": "2026-08-30T00:10:59.321Z",
+      "file": "copertina-podcast-b.jpg",
+      "errore": "flusso senza file: null"
+    },
+    {
+      "quando": "2026-08-30T00:10:59.573Z",
+      "file": "menu-del-giorno-a4-b.jpg",
+      "errore": "flusso senza file: null"
+    },
+    {
+      "quando": "2026-08-30T00:10:59.826Z",
+      "file": "volantino-grande-apertura-c.jpg",
+      "errore": "flusso senza file: null"
+    },
+    {
+      "quando": "2026-08-30T00:11:00.077Z",
+      "file": "slide-pitch-16-9-c.jpg",
+      "errore": "flusso senza file: null"
+    },
+    {
+      "quando": "2026-08-30T00:11:00.331Z",
+      "file": "copertina-podcast-c.jpg",
+      "errore": "flusso senza file: null"
+    },
+    {
+      "quando": "2026-08-30T00:11:00.586Z",
+      "file": "menu-del-giorno-a4-c.jpg",
+      "errore": "flusso senza file: null"
+    },
+    {
+      "quando": "2026-08-30T00:11:00.840Z",
+      "file": "storia-saldi-40-d.jpg",
+      "errore": "flusso senza file: null"
+    },
+    {
+      "quando": "2026-08-30T00:11:01.143Z",
+      "file": "volantino-grande-apertura-d.jpg",
+      "errore": "flusso senza file: null"
+    },
+    {
+      "quando": "2026-08-30T00:11:01.395Z",
+      "file": "slide-pitch-16-9-d.jpg",
+      "errore": "flusso senza file: null"
+    },
+    {
+      "quando": "2026-08-30T00:11:01.646Z",
+      "file": "copertina-podcast-d.jpg",
+      "errore": "flusso senza file: null"
+    },
+    {
+      "quando": "2026-08-30T00:11:01.897Z",
+      "file": "menu-del-giorno-a4-d.jpg",
+      "errore": "flusso senza file: null"
+    },
+    {
+      "quando": "2026-08-30T00:16:02.468Z",
+      "file": "volantino-grande-apertura-a.jpg",
+      "errore": "flusso senza file: null"
+    },
+    {
+      "quando": "2026-08-30T00:16:02.794Z",
+      "file": "slide-pitch-16-9-a.jpg",
+      "errore": "flusso senza file: null"
+    },
+    {
+      "quando": "2026-08-30T00:16:03.209Z",
+      "file": "copertina-podcast-a.jpg",
+      "errore": "flusso senza file: null"
+    },
+    {
+      "quando": "2026-08-30T00:16:03.460Z",
+      "file": "menu-del-giorno-a4-a.jpg",
+      "errore": "flusso senza file: null"
+    },
+    {
+      "quando": "2026-08-30T00:16:03.710Z",
+      "file": "volantino-grande-apertura-b.jpg",
+      "errore": "flusso senza file: null"
+    },
+    {
+      "quando": "2026-08-30T00:16:03.978Z",
+      "file": "slide-pitch-16-9-b.jpg",
+      "errore": "flusso senza file: null"
+    },
+    {
+      "quando": "2026-08-30T00:16:04.232Z",
+      "file": "copertina-podcast-b.jpg",
+      "errore": "flusso senza file: null"
+    },
+    {
+      "quando": "2026-08-30T00:16:04.484Z",
+      "file": "menu-del-giorno-a4-b.jpg",
+      "errore": "flusso senza file: null"
+    },
+    {
+      "quando": "2026-08-30T00:16:04.737Z",
+      "file": "volantino-grande-apertura-c.jpg",
+      "errore": "flusso senza file: null"
+    },
+    {
+      "quando": "2026-08-30T00:16:04.998Z",
+      "file": "slide-pitch-16-9-c.jpg",
+      "errore": "flusso senza file: null"
+    },
+    {
+      "quando": "2026-08-30T00:16:05.246Z",
+      "file": "copertina-podcast-c.jpg",
+      "errore": "flusso senza file: null"
+    },
+    {
+      "quando": "2026-08-30T00:16:05.495Z",
+      "file": "menu-del-giorno-a4-c.jpg",
+      "errore": "flusso senza file: null"
+    },
+    {
+      "quando": "2026-08-30T00:16:05.746Z",
+      "file": "storia-saldi-40-d.jpg",
+      "errore": "flusso senza file: null"
+    },
+    {
+      "quando": "2026-08-30T00:16:06.024Z",
+      "file": "volantino-grande-apertura-d.jpg",
+      "errore": "flusso senza file: null"
+    },
+    {
+      "quando": "2026-08-30T00:16:06.275Z",
+      "file": "slide-pitch-16-9-d.jpg",
+      "errore": "flusso senza file: null"
+    },
+    {
+      "quando": "2026-08-30T00:16:06.525Z",
+      "file": "copertina-podcast-d.jpg",
+      "errore": "flusso senza file: null"
+    },
+    {
+      "quando": "2026-08-30T00:16:06.779Z",
+      "file": "menu-del-giorno-a4-d.jpg",
+      "errore": "flusso senza file: null"
+    },
+    {
+      "quando": "2026-08-30T00:21:07.322Z",
+      "file": "volantino-grande-apertura-a.jpg",
+      "errore": "flusso senza file: null"
+    },
+    {
+      "quando": "2026-08-30T00:21:07.657Z",
+      "file": "slide-pitch-16-9-a.jpg",
+      "errore": "flusso senza file: null"
+    },
+    {
+      "quando": "2026-08-30T00:21:07.988Z",
+      "file": "copertina-podcast-a.jpg",
+      "errore": "flusso senza file: null"
+    },
+    {
+      "quando": "2026-08-30T00:21:08.237Z",
+      "file": "menu-del-giorno-a4-a.jpg",
+      "errore": "flusso senza file: null"
+    },
+    {
+      "quando": "2026-08-30T00:21:08.496Z",
+      "file": "volantino-grande-apertura-b.jpg",
+      "errore": "flusso senza file: null"
+    },
+    {
+      "quando": "2026-08-30T00:21:08.748Z",
+      "file": "slide-pitch-16-9-b.jpg",
+      "errore": "flusso senza file: null"
+    },
+    {
+      "quando": "2026-08-30T00:21:08.999Z",
+      "file": "copertina-podcast-b.jpg",
+      "errore": "flusso senza file: null"
+    },
+    {
+      "quando": "2026-08-30T00:21:09.249Z",
+      "file": "menu-del-giorno-a4-b.jpg",
+      "errore": "flusso senza file: null"
+    },
+    {
+      "quando": "2026-08-30T00:21:09.501Z",
+      "file": "volantino-grande-apertura-c.jpg",
+      "errore": "flusso senza file: null"
+    },
+    {
+      "quando": "2026-08-30T00:21:09.775Z",
+      "file": "slide-pitch-16-9-c.jpg",
+      "errore": "flusso senza file: null"
+    },
+    {
+      "quando": "2026-08-30T00:21:10.027Z",
+      "file": "copertina-podcast-c.jpg",
+      "errore": "flusso senza file: null"
+    },
+    {
+      "quando": "2026-08-30T00:21:10.282Z",
+      "file": "menu-del-giorno-a4-c.jpg",
+      "errore": "flusso senza file: null"
+    },
+    {
+      "quando": "2026-08-30T00:21:10.533Z",
+      "file": "storia-saldi-40-d.jpg",
+      "errore": "flusso senza file: null"
+    },
+    {
+      "quando": "2026-08-30T00:21:10.794Z",
+      "file": "volantino-grande-apertura-d.jpg",
+      "errore": "flusso senza file: null"
+    },
+    {
+      "quando": "2026-08-30T00:21:11.045Z",
+      "file": "slide-pitch-16-9-d.jpg",
+      "errore": "flusso senza file: null"
+    },
+    {
+      "quando": "2026-08-30T00:21:11.296Z",
+      "file": "copertina-podcast-d.jpg",
+      "errore": "flusso senza file: null"
+    },
+    {
+      "quando": "2026-08-30T00:21:11.544Z",
+      "file": "menu-del-giorno-a4-d.jpg",
+      "errore": "flusso senza file: null"
+    },
+    {
+      "quando": "2026-08-30T00:26:12.149Z",
+      "file": "volantino-grande-apertura-a.jpg",
+      "errore": "flusso senza file: null"
+    },
+    {
+      "quando": "2026-08-30T00:26:12.562Z",
+      "file": "slide-pitch-16-9-a.jpg",
+      "errore": "flusso senza file: null"
+    },
+    {
+      "quando": "2026-08-30T00:26:12.864Z",
+      "file": "copertina-podcast-a.jpg",
+      "errore": "flusso senza file: null"
+    },
+    {
+      "quando": "2026-08-30T00:26:13.115Z",
+      "file": "menu-del-giorno-a4-a.jpg",
+      "errore": "flusso senza file: null"
+    },
+    {
+      "quando": "2026-08-30T00:26:13.364Z",
+      "file": "volantino-grande-apertura-b.jpg",
+      "errore": "flusso senza file: null"
+    },
+    {
+      "quando": "2026-08-30T00:26:13.618Z",
+      "file": "slide-pitch-16-9-b.jpg",
+      "errore": "flusso senza file: null"
+    },
+    {
+      "quando": "2026-08-30T00:26:13.867Z",
+      "file": "copertina-podcast-b.jpg",
+      "errore": "flusso senza file: null"
+    },
+    {
+      "quando": "2026-08-30T00:26:14.134Z",
+      "file": "menu-del-giorno-a4-b.jpg",
+      "errore": "flusso senza file: null"
+    },
+    {
+      "quando": "2026-08-30T00:26:14.385Z",
+      "file": "volantino-grande-apertura-c.jpg",
+      "errore": "flusso senza file: null"
+    },
+    {
+      "quando": "2026-08-30T00:26:14.716Z",
+      "file": "slide-pitch-16-9-c.jpg",
+      "errore": "flusso senza file: null"
+    },
+    {
+      "quando": "2026-08-30T00:26:14.970Z",
+      "file": "copertina-podcast-c.jpg",
+      "errore": "flusso senza file: null"
+    },
+    {
+      "quando": "2026-08-30T00:26:15.222Z",
+      "file": "menu-del-giorno-a4-c.jpg",
+      "errore": "flusso senza file: null"
+    },
+    {
+      "quando": "2026-08-30T00:26:15.472Z",
+      "file": "storia-saldi-40-d.jpg",
+      "errore": "flusso senza file: null"
+    },
+    {
+      "quando": "2026-08-30T00:26:15.731Z",
+      "file": "volantino-grande-apertura-d.jpg",
+      "errore": "flusso senza file: null"
+    },
+    {
+      "quando": "2026-08-30T00:26:15.980Z",
+      "file": "slide-pitch-16-9-d.jpg",
+      "errore": "flusso senza file: null"
+    },
+    {
+      "quando": "2026-08-30T00:26:16.229Z",
+      "file": "copertina-podcast-d.jpg",
+      "errore": "flusso senza file: null"
+    },
+    {
+      "quando": "2026-08-30T00:26:16.479Z",
+      "file": "menu-del-giorno-a4-d.jpg",
+      "errore": "flusso senza file: null"
+    },
+    {
+      "quando": "2026-08-30T00:31:17.098Z",
+      "file": "volantino-grande-apertura-a.jpg",
+      "errore": "flusso senza file: null"
+    },
+    {
+      "quando": "2026-08-30T00:31:17.428Z",
+      "file": "slide-pitch-16-9-a.jpg",
+      "errore": "flusso senza file: null"
+    },
+    {
+      "quando": "2026-08-30T00:31:17.763Z",
+      "file": "copertina-podcast-a.jpg",
+      "errore": "flusso senza file: null"
+    },
+    {
+      "quando": "2026-08-30T00:31:18.016Z",
+      "file": "menu-del-giorno-a4-a.jpg",
+      "errore": "flusso senza file: null"
+    },
+    {
+      "quando": "2026-08-30T00:31:18.272Z",
+      "file": "volantino-grande-apertura-b.jpg",
+      "errore": "flusso senza file: null"
+    },
+    {
+      "quando": "2026-08-30T00:31:18.520Z",
+      "file": "slide-pitch-16-9-b.jpg",
+      "errore": "flusso senza file: null"
+    },
+    {
+      "quando": "2026-08-30T00:31:18.774Z",
+      "file": "copertina-podcast-b.jpg",
+      "errore": "flusso senza file: null"
+    },
+    {
+      "quando": "2026-08-30T00:31:19.025Z",
+      "file": "menu-del-giorno-a4-b.jpg",
+      "errore": "flusso senza file: null"
+    },
+    {
+      "quando": "2026-08-30T00:31:19.276Z",
+      "file": "volantino-grande-apertura-c.jpg",
+      "errore": "flusso senza file: null"
+    },
+    {
+      "quando": "2026-08-30T00:31:19.525Z",
+      "file": "slide-pitch-16-9-c.jpg",
+      "errore": "flusso senza file: null"
+    },
+    {
+      "quando": "2026-08-30T00:31:19.776Z",
+      "file": "copertina-podcast-c.jpg",
+      "errore": "flusso senza file: null"
+    },
+    {
+      "quando": "2026-08-30T00:31:20.034Z",
+      "file": "menu-del-giorno-a4-c.jpg",
+      "errore": "flusso senza file: null"
+    },
+    {
+      "quando": "2026-08-30T00:31:20.280Z",
+      "file": "storia-saldi-40-d.jpg",
+      "errore": "flusso senza file: null"
+    },
+    {
+      "quando": "2026-08-30T00:31:20.532Z",
+      "file": "volantino-grande-apertura-d.jpg",
+      "errore": "flusso senza file: null"
+    },
+    {
+      "quando": "2026-08-30T00:31:20.782Z",
+      "file": "slide-pitch-16-9-d.jpg",
+      "errore": "flusso senza file: null"
+    },
+    {
+      "quando": "2026-08-30T00:31:21.053Z",
+      "file": "copertina-podcast-d.jpg",
+      "errore": "flusso senza file: null"
+    },
+    {
+      "quando": "2026-08-30T00:31:21.315Z",
+      "file": "menu-del-giorno-a4-d.jpg",
+      "errore": "flusso senza file: null"
+    },
+    {
+      "quando": "2026-08-30T00:36:21.860Z",
+      "file": "volantino-grande-apertura-a.jpg",
+      "errore": "flusso senza file: null"
+    },
+    {
+      "quando": "2026-08-30T00:36:22.192Z",
+      "file": "slide-pitch-16-9-a.jpg",
+      "errore": "flusso senza file: null"
+    },
+    {
+      "quando": "2026-08-30T00:36:22.442Z",
+      "file": "copertina-podcast-a.jpg",
+      "errore": "flusso senza file: null"
+    },
+    {
+      "quando": "2026-08-30T00:36:22.774Z",
+      "file": "menu-del-giorno-a4-a.jpg",
+      "errore": "flusso senza file: null"
+    },
+    {
+      "quando": "2026-08-30T00:36:23.025Z",
+      "file": "volantino-grande-apertura-b.jpg",
+      "errore": "flusso senza file: null"
+    },
+    {
+      "quando": "2026-08-30T00:36:23.274Z",
+      "file": "slide-pitch-16-9-b.jpg",
+      "errore": "flusso senza file: null"
+    },
+    {
+      "quando": "2026-08-30T00:36:23.523Z",
+      "file": "copertina-podcast-b.jpg",
+      "errore": "flusso senza file: null"
+    },
+    {
+      "quando": "2026-08-30T00:36:23.774Z",
+      "file": "menu-del-giorno-a4-b.jpg",
+      "errore": "flusso senza file: null"
+    },
+    {
+      "quando": "2026-08-30T00:36:24.025Z",
+      "file": "volantino-grande-apertura-c.jpg",
+      "errore": "flusso senza file: null"
+    },
+    {
+      "quando": "2026-08-30T00:36:24.276Z",
+      "file": "slide-pitch-16-9-c.jpg",
+      "errore": "flusso senza file: null"
+    },
+    {
+      "quando": "2026-08-30T00:36:24.530Z",
+      "file": "copertina-podcast-c.jpg",
+      "errore": "flusso senza file: null"
+    },
+    {
+      "quando": "2026-08-30T00:36:24.795Z",
+      "file": "menu-del-giorno-a4-c.jpg",
+      "errore": "flusso senza file: null"
+    },
+    {
+      "quando": "2026-08-30T00:36:25.044Z",
+      "file": "storia-saldi-40-d.jpg",
+      "errore": "flusso senza file: null"
+    },
+    {
+      "quando": "2026-08-30T00:36:25.293Z",
+      "file": "volantino-grande-apertura-d.jpg",
+      "errore": "flusso senza file: null"
+    },
+    {
+      "quando": "2026-08-30T00:36:25.557Z",
+      "file": "slide-pitch-16-9-d.jpg",
+      "errore": "flusso senza file: null"
+    },
+    {
+      "quando": "2026-08-30T00:36:25.806Z",
+      "file": "copertina-podcast-d.jpg",
+      "errore": "flusso senza file: null"
+    },
+    {
+      "quando": "2026-08-30T00:36:26.057Z",
+      "file": "menu-del-giorno-a4-d.jpg",
+      "errore": "flusso senza file: null"
+    }
+  ]
+}
