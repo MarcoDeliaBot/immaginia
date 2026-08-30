@@ -9,6 +9,9 @@ import {
   estensioneDaTipo,
   LICENZE_AMMESSE,
   contentTypeAudio,
+  hostRispettabile,
+  scaricaConSalti,
+  SALTI_MAX,
   nomeFileSicuro,
   pulisciRisposta,
   rigaAttribuzione,
@@ -142,5 +145,128 @@ describe("musica libera (#238): il cancello delle licenze", () => {
         assert.ok(riga.includes(atteso), `${f}: ${k} ha perso ${atteso}`);
       }
     }
+  });
+});
+
+// ─────────────────────────────────────────────────────────────────────────────
+// VOCE 272 (M2) — le 13 sonde della revisione sicurezza del 30/8, diventate
+// prove. La revisione ha eseguito la vecchia `hostRispettabile` su 12
+// indirizzi e ha misurato i buchi: passava tutto `172.16.0.0/12` (la rete
+// interna di Docker), passava il loopback IPv6-mappato `[::ffff:127.0.0.1]`,
+// e — sonda 13 — il ricontrollo dopo un redirect girava DOPO che la richiesta
+// all'host interno era già partita. Prima della cura le quattro sonde dei
+// buchi PASSAVANO (corsa rossa del 30/8); adesso devono essere TUTTE respinte.
+// ─────────────────────────────────────────────────────────────────────────────
+
+const sonda = (host: string) => hostRispettabile(new URL(`https://${host}/brano.mp3`));
+
+describe("musica libera (#272 · M2): le 13 sonde della revisione sicurezza", () => {
+  it("sonde 1–8: gli indirizzi che la vecchia lista già respingeva restano respinti", () => {
+    for (const host of [
+      "localhost",
+      "127.0.0.1",
+      "10.0.0.5",
+      "192.168.1.1",
+      "169.254.169.254", // i metadati del cloud
+      "2130706433", // 127.0.0.1 in decimale: new URL lo normalizza
+      "0177.0.0.1", // 127.0.0.1 in ottale: idem
+    ]) {
+      assert.equal(sonda(host), false, `${host} deve restare respinto`);
+    }
+    // sonda 8: lo schema — http non è mai rispettabile, nemmeno verso un host pubblico
+    assert.equal(hostRispettabile(new URL("http://esempio.com/brano.mp3")), false);
+  });
+
+  it("sonde 9–11: TUTTO 172.16.0.0/12 è respinto — non solo 172.16.*", () => {
+    assert.equal(sonda("172.16.0.1"), false, "l'inizio del blocco");
+    assert.equal(sonda("172.17.0.1"), false, "la rete predefinita di Docker");
+    assert.equal(sonda("172.31.255.1"), false, "la fine del blocco");
+    // e il resto del /12, che un prefisso testuale «172.16.» avrebbe lasciato passare
+    for (const host of ["172.18.0.1", "172.20.10.10", "172.24.0.1", "172.29.1.1", "172.30.0.1"]) {
+      assert.equal(sonda(host), false, `${host} sta nel /12 e deve essere respinto`);
+    }
+  });
+
+  it("i confini del /12 sono PUBBLICI e passano: 172.15.* e 172.32.*", () => {
+    assert.equal(sonda("172.15.255.1"), true, "172.15 è fuori dal blocco privato");
+    assert.equal(sonda("172.32.0.1"), true, "172.32 è fuori dal blocco privato");
+    assert.equal(sonda("cdn.freesound.org"), true, "un host pubblico vero passa");
+  });
+
+  it("sonda 12: il loopback IPv6-mappato è respinto, in tutte le grafie", () => {
+    // new URL normalizza [::ffff:127.0.0.1] in [::ffff:7f00:1]: si provano
+    // tutte e due, così la prova non dipende dalla normalizzazione del runtime
+    assert.equal(sonda("[::ffff:127.0.0.1]"), false, "la grafia col quad puntato");
+    assert.equal(sonda("[::ffff:7f00:1]"), false, "la grafia esadecimale");
+    assert.equal(sonda("[0:0:0:0:0:ffff:7f00:1]"), false, "la grafia distesa");
+  });
+
+  it("sonda 13: il redirect verso un host interno NON emette la richiesta interna", async () => {
+    const richieste: string[] = [];
+    const fintoFetch = (async (url: RequestInfo | URL) => {
+      richieste.push(String(url));
+      return new Response(null, {
+        status: 302,
+        headers: { location: "https://172.17.0.1/interno.mp3" },
+      });
+    }) as typeof fetch;
+
+    const esito = await scaricaConSalti("https://cdn.esempio.org/brano.mp3", {}, fintoFetch);
+    assert.deepEqual(esito, { ok: false, errore: "redirect-host" });
+    // il punto della sonda: verso 172.17.0.1 non parte PROPRIO NIENTE —
+    // prima della cura (`redirect: "follow"`) la richiesta interna partiva
+    // e solo la risposta veniva scartata, a danno fatto
+    assert.equal(richieste.length, 1, "una sola richiesta emessa: quella al CDN");
+    assert.ok(
+      richieste.every((r) => !r.includes("172.17.0.1")),
+      "nessuna richiesta emessa verso l'host interno",
+    );
+  });
+
+  it("controprova: un redirect verso un host rispettabile si segue e arriva in fondo", async () => {
+    const richieste: string[] = [];
+    const fintoFetch = (async (url: RequestInfo | URL) => {
+      richieste.push(String(url));
+      if (richieste.length === 1) {
+        return new Response(null, {
+          status: 302,
+          // relativa: si risolve contro la URL corrente, come nel browser
+          headers: { location: "/cdn/brano-vero.mp3" },
+        });
+      }
+      return new Response("audio", { status: 200, headers: { "content-type": "audio/mpeg" } });
+    }) as typeof fetch;
+
+    const esito = await scaricaConSalti("https://cdn.esempio.org/brano.mp3", {}, fintoFetch);
+    assert.equal(esito.ok, true);
+    assert.deepEqual(richieste, [
+      "https://cdn.esempio.org/brano.mp3",
+      "https://cdn.esempio.org/cdn/brano-vero.mp3",
+    ]);
+  });
+
+  it("un url iniziale interno non emette nessuna richiesta, nemmeno la prima", async () => {
+    const richieste: string[] = [];
+    const fintoFetch = (async (url: RequestInfo | URL) => {
+      richieste.push(String(url));
+      return new Response("x", { status: 200 });
+    }) as typeof fetch;
+    const esito = await scaricaConSalti("https://172.16.0.1/brano.mp3", {}, fintoFetch);
+    assert.deepEqual(esito, { ok: false, errore: "host-not-allowed" });
+    assert.equal(richieste.length, 0, "zero richieste emesse");
+  });
+
+  it("un giro di redirect senza fine si ferma al tetto dei salti", async () => {
+    let contate = 0;
+    const fintoFetch = (async () => {
+      contate += 1;
+      return new Response(null, {
+        status: 302,
+        headers: { location: `https://cdn.esempio.org/giro-${contate}.mp3` },
+      });
+    }) as typeof fetch;
+    const esito = await scaricaConSalti("https://cdn.esempio.org/brano.mp3", {}, fintoFetch);
+    assert.deepEqual(esito, { ok: false, errore: "troppi-salti" });
+    assert.equal(contate, SALTI_MAX + 1, "la prima richiesta più i salti ammessi");
   });
 });
