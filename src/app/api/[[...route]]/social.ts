@@ -25,6 +25,7 @@ import { esploraGalleria } from "@/lib/server/feed-esplora";
 import { isDuplicateRecentComment } from "@/lib/server/social-integrity";
 import { statoModerazione } from "@/lib/server/moderazione";
 import { ritiraPubblicazione } from "@/lib/server/ritiro-pubblicazione";
+import { registraSegnalazione } from "@/lib/server/social-segnalazioni";
 import {
   notificheDaLeggere,
   notifichePerUtente,
@@ -1065,7 +1066,8 @@ app.get("/safety", verifyAuth(), async (c) => {
 });
 
 // Segnalazioni di profili e design: tracciate e inoltrate automaticamente
-// alla stessa coda ticket usata dal supporto.
+// alla stessa coda ticket usata dal supporto. Le tre scritture vivono in
+// `lib/server/social-segnalazioni.ts`: qui restano accesso e difese.
 app.post(
   "/report",
   verifyAuth(),
@@ -1087,40 +1089,10 @@ app.post(
     if (input.targetType === "design" && (await designPubblicoEDemo(input.targetId))) {
       return c.json({ error: "not-found" }, 404);
     }
-    try {
-      await Promise.all([ensureSocialSafetyTables(), ensureSupportTables()]);
-      const reportId = crypto.randomUUID();
-      const inserted: any = await db.execute(sql`
-        INSERT INTO "social_report"
-          ("id", "reporterId", "targetType", "targetId", "reason")
-        VALUES (${reportId}, ${me}, ${input.targetType}, ${input.targetId}, ${input.reason})
-        ON CONFLICT ("reporterId", "targetType", "targetId") DO NOTHING
-        RETURNING "id"
-      `);
-      if (!rowsOf(inserted).length) return c.json({ ok: true, reported: true });
-
-      const subject = `${input.targetType === "profile" ? "Profilo" : "Design"} segnalato: ${input.targetId}`;
-      const ticketId = crypto.randomUUID();
-      const ticketResult: any = await db.execute(sql`
-        INSERT INTO "ticket"
-          ("id", "userId", "subject", "category", "status", "priority",
-           "source", "refId", "createdAt", "updatedAt")
-        VALUES (${ticketId}, ${me}, ${subject}, 'segnalazione', 'aperto', 'alta',
-                ${"social-" + input.targetType}, ${input.targetId}, now(), now())
-        ON CONFLICT ("source", "refId") DO UPDATE SET "updatedAt" = now()
-        RETURNING "id"
-      `);
-      const actualTicketId = rowsOf(ticketResult)[0]?.id ?? ticketId;
-      await db.execute(sql`
-        INSERT INTO "ticket_message"
-          ("id", "ticketId", "authorId", "fromAdmin", "text", "createdAt")
-        VALUES (${crypto.randomUUID()}, ${actualTicketId}, ${me}, false,
-                ${`Motivo: ${input.reason}\n${input.details ?? ""}`.trim()}, now())
-      `);
-      return c.json({ ok: true, reported: true });
-    } catch {
+    if (!(await registraSegnalazione(me, input))) {
       return c.json({ error: "unavailable" }, 503);
     }
+    return c.json({ ok: true, reported: true });
   },
 );
 

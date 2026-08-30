@@ -500,6 +500,14 @@ check("disabilitazioni ESLint", count(/eslint-disable/g), 46);
 // l'oggetto intero, e un formato nuovo ora costa ZERO righe. Il tetto e sceso
 // aggiungendo una funzione, che e il modo giusto di usarlo.
 //
+// 2.181 dal 30/8 (nono split, −37 sotto il tetto di ieri). ⚠️ QUESTO FILE ERA
+// GIA' ROSSO SU `main` PRIMA DELLA VOCE 272: 2.232 su 2.218, e il rosso non
+// veniva da chi l'ha trovato. La porta di griglia e guide — otto getter/setter
+// per griglia, guide di ancoraggio, righelli e lucchetto — è scesa in
+// `utils/grid-guides.ts`, che il MOTORE di quelle stesse cose lo teneva già:
+// le due metà di un concetto solo stavano in due file, e chi aggiungeva
+// un'opzione doveva indovinare in quale aprirla. Da 2.232 a 2.181, e il tetto
+// scende con il file — come le otto volte precedenti.
 // 2.447 (settimo split): la scomposizione di una foto in livelli —
 // sfondo, soggetto, scritte modificabili — è uscita in `editor-decompose.ts`.
 // Erano tre funzioni in punti distanti dell'hook che ricopiavano le stesse due
@@ -525,7 +533,7 @@ check("disabilitazioni ESLint", count(/eslint-disable/g), 46);
 check(
   "dimensione use-editor.ts",
   lines("src/features/editor/hooks/use-editor.ts"),
-  2_218,
+  2_181,
   " righe",
 );
 check(
@@ -556,6 +564,14 @@ check(
   1_108,
   " righe",
 );
+// 1.082 dal 30/8 (−12): il freno su `POST /publish/:projectId` (voce 272, M1)
+// ha portato il file a 1.110 su 1.094, e la regola scritta qui sopra il 30/7
+// vale identica: si ESTRAE, non si alza. Le tre scritture della segnalazione —
+// `social_report`, `ticket`, `ticket_message` — sono uscite in
+// `lib/server/social-segnalazioni.ts`, la rotta ha tenuto accesso, freno e
+// difesa dalla demo, e il tetto SCENDE di 12 righe sotto il valore di ieri.
+// Il freno costa 14 righe e il file ne ha restituite 28: il bilancio è in
+// attivo, che è l'unico modo in cui un budget resta un budget.
 // 1.094 dal 31/7 (−11): il controllo di moderazione su «pubblica» e «commenta»
 // (voce 2) l'aveva portato a 1.121. Le tre query della campanella sono uscite
 // in `lib/server/social-notifiche.ts` e il tetto e' sceso con loro.
@@ -567,7 +583,7 @@ check(
 check(
   "dimensione API social.ts",
   lines("src/app/api/[[...route]]/social.ts"),
-  1_094,
+  1_082,
   " righe",
 );
 // 1.146 dal 31/7 (−44): le rotte della moderazione (voce 2) l'avevano portato a
@@ -655,6 +671,14 @@ const splitModules = [
     module: "src/features/editor/utils/editor-shape-factories.ts",
     consumer: "src/features/editor/hooks/use-editor.ts",
     marker: "createShapeFactories",
+  },
+  {
+    // Nono split (30/8): la porta di griglia e guide sta nello stesso file del
+    // motore. Riportarla nell'hook rimetterebbe il file al tetto il giorno dopo.
+    label: "griglia e guide fuori da use-editor",
+    module: "src/features/editor/utils/grid-guides.ts",
+    consumer: "src/features/editor/hooks/use-editor.ts",
+    marker: "creaGridGuides",
   },
   {
     label: "scomposizione in livelli fuori da use-editor",
