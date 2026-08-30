@@ -31,6 +31,7 @@ import {
   transformText
 } from "@/features/editor/utils";
 import {
+  applicaBleed,
   GridState,
   initGridGuides,
   isGuide,
@@ -447,6 +448,11 @@ const buildEditor = ({
     getGrid: () => gridRef.current,
     setGrid: (patch: Partial<GridState>) => {
       gridRef.current = { ...gridRef.current, ...patch };
+      // Modalita' stampa (voce 267): il bleed si comanda dal pannello e il
+      // suo rettangolo si ricostruisce in `applicaBleed` (grid-guides).
+      if (patch.bleedMm !== undefined) {
+        applicaBleed(canvas, getWorkspace(), patch.bleedMm);
+      }
       fireGridChanged();
     },
     getSmartGuides: () => smartRef.current,
@@ -1968,7 +1974,7 @@ export const useEditor = ({
   const [strokeDashArray, setStrokeDashArray] = useState<number[]>(STROKE_DASH_ARRAY);
 
   // Stato griglia/guide/righelli (#55-#56) — refs: letti dal motore a ogni render
-  const gridRef = useRef<GridState>({ mode: "off", size: 50, snap: true });
+  const gridRef = useRef<GridState>({ mode: "off", size: 50, snap: true, unita: "px", bleedMm: 0 });
   // Guide di ancoraggio persistite (bug 7): se le hai spente, restano spente.
   const smartRef = useRef(
     typeof window !== "undefined" &&

@@ -1597,7 +1597,12 @@ if (!existsSync(percorsoLoadable) || !existsSync(percorsoApp)) {
 // `serie-export.ts`, raggiunto con import(): −102 B rispetto al baseline) e
 // il tetto torna un tetto solo se segue il peso ACCETTATO, non il sogno:
 // 507.400 → 508.100.
-      check("Peso totale per aprire l'editor (gzip)", gzipTot, 508_100, " B");
+      // 30/8 (voce 267): la modalità stampa è funzione nuova, non grasso —
+  // unità px/mm/pollici sui righelli, drag delle guide con aggancio, bleed
+  // comandabile e motore di conversione. Costo misurato: +823 B gzip sul
+  // tetto che la 266 aveva lasciato. 508.100 → 508.950, scritto qui perché
+  // un tetto che cambia in silenzio non è un tetto.
+  check("Peso totale per aprire l'editor (gzip)", gzipTot, 508_950, " B");
 
       // ── ⚠️ I TRE NUMERI CHE NESSUNO GUARDAVA (7/8) ───────────────────────
       //

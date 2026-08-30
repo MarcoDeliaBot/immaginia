@@ -16,11 +16,176 @@ import { applyCurve } from "@/features/editor/utils/text-effects";
 
 export type GridMode = "off" | "3x3" | "cols6" | "cols12" | "squares";
 
+// ── MODALITÀ STAMPA (voce 267) ──────────────────────────────────────────────
+// Le unità del foglio: il pixel del canvas resta la unità VERA di Fabric, ma
+// si mostra e si inserisce in millimetri o pollici con la conversione fissa
+// del CSS (96 px = 1 pollice, 25.4 mm = 1 pollice). Costanti, non costanti
+// «circa»: una stampa si misura una volta sola.
+export type UnitaStampa = "px" | "mm" | "in";
+
+export const PX_PER_INCH = 96;
+export const MM_PER_INCH = 25.4;
+
+/** Quanti px del canvas valgono 1 unità scelta. */
+export const pxPerUnita = (unita: UnitaStampa): number =>
+  unita === "mm" ? PX_PER_INCH / MM_PER_INCH : unita === "in" ? PX_PER_INCH : 1;
+
+/** Da unità scelte a px del canvas (la misura che muove le cose). */
+export const daUnitaAPx = (valore: number, unita: UnitaStampa): number =>
+  valore * pxPerUnita(unita);
+
+/** Da px del canvas all'unità scelta, arrotondata per ESSERE LETTA. */
+export const daPxAUnita = (px: number, unita: UnitaStampa): number => {
+  const v = px / pxPerUnita(unita);
+  const cifre = unita === "mm" ? 1 : unita === "in" ? 2 : 0;
+  const f = 10 ** cifre;
+  return Math.round(v * f) / f;
+};
+
+/** Le tacche che stanno leggibili a quello zoom, nell'unità scelta. */
+export const passoRighello = (zoom: number, unita: UnitaStampa): number => {
+  if (unita === "px") {
+    const steps = [5, 10, 25, 50, 100, 200, 250, 500, 1000, 2000];
+    for (const s of steps) if (s * zoom >= 44) return s;
+    return steps[steps.length - 1];
+  }
+  if (unita === "mm") {
+    const steps = [1, 2, 5, 10, 20, 25, 50, 100, 200, 250, 500];
+    for (const s of steps) if (s * (PX_PER_INCH / MM_PER_INCH) * zoom >= 44) return s;
+    return steps[steps.length - 1];
+  }
+  const steps = [0.125, 0.25, 0.5, 1, 2, 4];
+  for (const s of steps) if (s * PX_PER_INCH * zoom >= 44) return s;
+  return steps[steps.length - 1];
+};
+
 export interface GridState {
   mode: GridMode;
   size: number; // lato dei quadretti in px (solo mode "squares")
   snap: boolean; // aggancia alla griglia
+  unita: UnitaStampa; // unità dei righelli e degli inserimenti (voce 267)
+  bleedMm: number; // area di taglio in mm (0 = spenta), voce 267
 }
+
+/** Il colore dell'area di taglio: lo stesso magenta delle guide, famiglia «aiuti». */
+export const BLEED_COLOR = "#C026D3";
+
+/**
+ * Il rettangolo dell'area di taglio (bleed) attorno al foglio.
+ *
+ * Sta FUORI dal foglio di `bleedPx`, è una guida a tutti gli effetti —
+ * name:"guide" lo esclude da ogni export come le altre guide — ma non si
+ * seleziona e non si trascina: si comanda dal pannello Stampa, non dal foglio.
+ */
+export const makeGuidaBleed = (
+  ws: fabric.Object,
+  bleedPx: number,
+): fabric.Rect => {
+  const left = (ws.left ?? 0) - bleedPx;
+  const top = (ws.top ?? 0) - bleedPx;
+  const w = (ws.width ?? 0) * (ws.scaleX ?? 1) + bleedPx * 2;
+  const h = (ws.height ?? 0) * (ws.scaleY ?? 1) + bleedPx * 2;
+  const rect = new fabric.Rect({
+    name: "guide",
+    left,
+    top,
+    width: w,
+    height: h,
+    fill: "",
+    stroke: BLEED_COLOR,
+    strokeWidth: 1,
+    strokeUniform: true,
+    strokeDashArray: [4, 4],
+    hasControls: false,
+    hasBorders: false,
+    objectCaching: false,
+    selectable: false,
+    evented: false,
+    excludeFromExport: false,
+  });
+  // La scelta negativa è l'unica che vale la pena serializzare (come fa
+  // setShowInExport): fuori dall'export è il suo mestiere, voce 267.
+  (rect as unknown as { showInExport: boolean }).showInExport = false;
+  return rect;
+};
+
+/**
+ * Il bleed si COMANDA qui e il suo rettangolo si ricostruisce, non si
+ * trascina (voce 267). Rimuove i rettangoli vecchi e, se il bleed è attivo,
+ * ne disegna uno nuovo attorno al foglio — name "guide": ogni export lo
+ * esclude come le altre guide.
+ */
+export const applicaBleed = (
+  canvas: fabric.StaticCanvas,
+  ws: fabric.Object | undefined,
+  bleedMm: number,
+): void => {
+  canvas
+    .getObjects()
+    .filter((o) => (o as { bleed?: boolean }).bleed)
+    .forEach((o) => canvas.remove(o));
+  if (bleedMm > 0 && ws) {
+    const rett = makeGuidaBleed(ws, daUnitaAPx(bleedMm, "mm"));
+    (rett as { bleed?: boolean }).bleed = true;
+    canvas.add(rett);
+  }
+};
+
+/**
+ * Le posizioni a cui una guida in drag si AGGANCIA (voce 267).
+ *
+ * Bordo e centro del foglio, e per ogni oggetto i tre assi che contano
+ * (inizio, centro, fine). Torna coordinate foglio, ordinate e senza doppioni.
+ */
+export const posizioniAggancio = (
+  ws: fabric.Object,
+  oggetti: readonly fabric.Object[],
+  orientamento: "h" | "v",
+): number[] => {
+  const pos = new Set<number>();
+  const aggiungi = (o: fabric.Object | undefined, che: "x" | "y") => {
+    if (!o) return;
+    const l = o.left ?? 0;
+    const t = o.top ?? 0;
+    const w = (o.width ?? 0) * (o.scaleX ?? 1);
+    const h = (o.height ?? 0) * (o.scaleY ?? 1);
+    if (che === "x") {
+      pos.add(l);
+      pos.add(l + w / 2);
+      pos.add(l + w);
+    } else {
+      pos.add(t);
+      pos.add(t + h / 2);
+      pos.add(t + h);
+    }
+  };
+  aggiungi(ws, orientamento === "v" ? "x" : "y");
+  for (const o of oggetti) aggiungi(o, orientamento === "v" ? "x" : "y");
+  return [...pos].sort((a, b) => a - b);
+};
+
+/**
+ * La posizione agganciata: la candidata più vicina entro `sogliaPx` schermo,
+ * oppure la posizione libera se nessuna cade vicino. Zoom converte schermo→foglio.
+ */
+export const aggancia = (
+  pos: number,
+  candidati: readonly number[],
+  zoom: number,
+  sogliaPx = SNAP_PX,
+): number => {
+  const soglia = sogliaPx / (zoom || 1);
+  let migliore = pos;
+  let distanza = soglia;
+  for (const c of candidati) {
+    const d = Math.abs(c - pos);
+    if (d <= distanza) {
+      distanza = d;
+      migliore = c;
+    }
+  }
+  return migliore;
+};
 
 const SNAP_PX = 6; // soglia calamita in pixel a schermo
 const GUIDE_COLOR = "#C026D3";
@@ -40,6 +205,10 @@ export const guideOrientation = (o: fabric.Object): "h" | "v" => {
 
 /** Ri-applica le proprietà "da guida" (dopo load JSON, paste, undo/redo). */
 export const applyGuideProps = (o: fabric.Object, locked = false) => {
+  // Il ritaglio di stampa (voce 267) è «guida» a tutti gli effetti per
+  // export e salvataggio, ma non è una Linea: le sue proprietà le decide
+  // makeGuidaBleed e restano quelle.
+  if ((o as unknown as { type?: string }).type !== "line") return;
   const orient = guideOrientation(o);
   o.set({
     stroke: GUIDE_COLOR,

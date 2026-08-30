@@ -3,6 +3,13 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 
 import { Editor } from "@/features/editor/types";
+import {
+  aggancia,
+  daPxAUnita,
+  passoRighello,
+  posizioniAggancio,
+  type UnitaStampa,
+} from "@/features/editor/utils/grid-guides";
 
 // ─────────────────────────────────────────────────────────────────────────────
 // Righelli stile Canva/Photoshop: coordinate del foglio (0 = angolo del
@@ -11,14 +18,6 @@ import { Editor } from "@/features/editor/types";
 // ─────────────────────────────────────────────────────────────────────────────
 
 const THICK = 22; // spessore righelli in px
-
-const pickStep = (zoom: number) => {
-  const steps = [5, 10, 25, 50, 100, 200, 250, 500, 1000, 2000];
-  for (const s of steps) {
-    if (s * zoom >= 44) return s;
-  }
-  return steps[steps.length - 1];
-};
 
 interface RulersProps {
   editor: Editor | undefined;
@@ -46,8 +45,12 @@ export const Rulers = ({ editor }: RulersProps) => {
     const wsW = ws.width ?? 0;
     const wsH = ws.height ?? 0;
 
-    const step = pickStep(zoom);
+    // Modalita' stampa (voce 267): tacche ed etichette nell'unita' scelta,
+    // con la conversione fissa 96 px = 1 in = 25.4 mm.
+    const unita: UnitaStampa = editor?.getGrid()?.unita ?? "px";
+    const step = passoRighello(zoom, unita);
     const minor = step / 5;
+    const etichetta = (c: number) => String(daPxAUnita(c, unita));
 
     const setup = (el: HTMLCanvasElement, w: number, hh: number) => {
       const bw = Math.max(1, Math.round(w * dpr));
@@ -99,7 +102,7 @@ export const Rulers = ({ editor }: RulersProps) => {
         const isMajor = Math.round(c / minor) % 5 === 0;
         ctx.moveTo(sx, isMajor ? 8 : 15);
         ctx.lineTo(sx, THICK);
-        if (isMajor) ctx.fillText(String(Math.round(c)), sx + 3, 2);
+        if (isMajor) ctx.fillText(etichetta(c), sx + 3, 2);
       }
       ctx.stroke();
 
@@ -154,7 +157,7 @@ export const Rulers = ({ editor }: RulersProps) => {
           // col calcolo della matrice di trasformazione prima del fix.
           ctx.textBaseline = "top";
           ctx.textAlign = "right";
-          ctx.fillText(String(Math.round(c)), 0, 0);
+          ctx.fillText(etichetta(c), 0, 0);
           ctx.restore();
         }
       }
@@ -207,28 +210,86 @@ export const Rulers = ({ editor }: RulersProps) => {
 
   if (!visible) return null;
 
-  // clic sul righello in alto → guida VERTICALE in quella X
-  // NB: rect è il bounding box del canvas del RIGHELLO, che è spostato di
-  // THICK px rispetto al canvas Fabric vero — va sommato THICK prima di
-  // togliere il pan (vpt[4]), stessa correzione applicata in draw().
-  const onClickH = (e: React.MouseEvent<HTMLCanvasElement>) => {
-    const canvas = editor?.canvas;
-    const vpt = canvas?.viewportTransform;
-    if (!canvas || !vpt) return;
-    const rect = e.currentTarget.getBoundingClientRect();
-    const x = (e.clientX - rect.left + THICK - vpt[4]) / (vpt[0] || 1);
-    editor?.addGuide("v", x);
-  };
+  // ── TRASCINAMENTO DAL RIGHELLO (voce 267) ──
+  // Premere sul righello crea la guida e la tiene APPESA al puntatore finché
+  // il pulsante non si rilascia: si vede dove va a finire PRIMA di mollare.
+  // Durante il drag la guida si AGGANCIA a bordi e centri del foglio e degli
+  // oggetti entro 6 px a schermo (la stessa calamita degli smart guides) e,
+  // se la griglia a quadretti è attiva con snap, alle sue linee.
+  //
+  // NB: rect è il bounding box del canvas del RIGHELLO, spostato di THICK px
+  // rispetto al canvas Fabric vero — va sommato THICK prima di togliere il
+  // pan (vpt[4]/vpt[5]), stessa correzione applicata in draw().
+  const startDrag =
+    (orientamento: "h" | "v") =>
+    (e: React.MouseEvent<HTMLCanvasElement>) => {
+      const canvas = editor?.canvas;
+      const vpt = canvas?.viewportTransform;
+      if (!canvas || !vpt || !editor) return;
+      const rect = e.currentTarget.getBoundingClientRect();
+      const zoom = vpt[0] || 1;
+      // Guida VERTICALE = posizione su X (clientX, vpt[4], zoom vpt[0]);
+      // guida ORIZZONTALE = posizione su Y (clientY, vpt[5], zoom vpt[3]).
+      // Gli assi qui sotto NON si scambiano: invertirli mette la guida a
+      // mezzo schermo dal puntatore — visto in prova, non immaginato.
+      const asse = orientamento === "v" ? vpt[0] : vpt[3];
+      const offset = orientamento === "v" ? vpt[4] : vpt[5];
+      const coordSchermo = orientamento === "v" ? e.clientX - rect.left : e.clientY - rect.top;
+      const iniziale = (coordSchermo + THICK - offset) / (asse || 1);
 
-  // clic sul righello a sinistra → guida ORIZZONTALE in quella Y
-  const onClickV = (e: React.MouseEvent<HTMLCanvasElement>) => {
-    const canvas = editor?.canvas;
-    const vpt = canvas?.viewportTransform;
-    if (!canvas || !vpt) return;
-    const rect = e.currentTarget.getBoundingClientRect();
-    const y = (e.clientY - rect.top + THICK - vpt[5]) / (vpt[3] || 1);
-    editor?.addGuide("h", y);
-  };
+      editor.addGuide(orientamento, iniziale);
+      const guida = canvas.getActiveObject() as fabric.Line | undefined;
+      if (!guida) return;
+
+      const muovi = (ev: MouseEvent) => {
+        const vp = canvas.viewportTransform;
+        if (!vp) return;
+        const a = orientamento === "v" ? vp[0] : vp[3];
+        const off = orientamento === "v" ? vp[4] : vp[5];
+        // la guida VERTICALE nasce dal righello SUPERO (hRef): è LÌ che la
+        // posizione del mouse si legge. Invertire i due rettangoli sposta la
+        // guida di mezzo schermo — difetto visto in prova prima che in pagina.
+        const cr = (orientamento === "v" ? hRef.current : vRef.current)?.getBoundingClientRect();
+        if (!cr) return;
+        const s = orientamento === "v" ? ev.clientX - cr.left : ev.clientY - cr.top;
+        let pos = (s + THICK - off) / (a || 1);
+
+        // ── l'aggancio ──
+        const grid = editor.getGrid();
+        const candidati = posizioniAggancio(
+          editor.getWorkspace() as fabric.Object,
+          canvas.getObjects().filter((o) => o.name !== "clip" && o.visible !== false),
+          orientamento,
+        );
+        if (grid.mode === "squares" && grid.snap) {
+          const q = grid.size;
+          const inizioFoglio = orientamento === "v"
+            ? (editor.getWorkspace()?.left ?? 0)
+            : (editor.getWorkspace()?.top ?? 0);
+          for (let g = inizioFoglio; g < inizioFoglio + 6000; g += q) candidati.push(g);
+        }
+        pos = aggancia(pos, candidati, vp[0] || 1);
+
+        if (orientamento === "v") guida.set({ x1: pos, x2: pos });
+        else guida.set({ y1: pos, y2: pos });
+        guida.setCoords();
+        canvas.requestRenderAll();
+      };
+
+      const mollailTutto = () => {
+        window.removeEventListener("mousemove", muovi);
+        window.removeEventListener("mouseup", mollailTutto);
+        // le guide vivono nel JSON del progetto: il salvataggio automatico
+        // le prende, ma il segnale alla UI (footer/righelli) va dato.
+        canvas.fire("gridguides:changed");
+      };
+
+      window.addEventListener("mousemove", muovi);
+      window.addEventListener("mouseup", mollailTutto);
+    };
+
+  const onMouseDownH = startDrag("v"); // righello in alto → guida VERTICALE
+  const onMouseDownV = startDrag("h"); // righello a sinistra → guida ORIZZONTALE
 
   // THICK guida sia il disegno (sopra) sia il posizionamento CSS qui sotto:
   // un'unica fonte di verità, per non poter più disallineare i due lati
@@ -237,14 +298,14 @@ export const Rulers = ({ editor }: RulersProps) => {
     <>
       <canvas
         ref={hRef}
-        onMouseDown={onClickH}
+        onMouseDown={onMouseDownH}
         title="Clic per aggiungere una guida verticale"
         style={{ left: THICK, height: THICK, width: `calc(100% - ${THICK}px)` }}
         className="absolute top-0 right-0 z-[45] cursor-crosshair select-none"
       />
       <canvas
         ref={vRef}
-        onMouseDown={onClickV}
+        onMouseDown={onMouseDownV}
         title="Clic per aggiungere una guida orizzontale"
         style={{ top: THICK, width: THICK, height: `calc(100% - ${THICK}px)` }}
         className="absolute left-0 bottom-0 z-[45] cursor-crosshair select-none"
