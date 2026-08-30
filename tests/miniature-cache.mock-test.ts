@@ -52,7 +52,7 @@ const db = {
     return { rows: risposte.shift() ?? [] };
   },
 };
-M.module(f("src/db/drizzle.ts"), { namedExports: { db } });
+M.module(pathToFileURL(f("src/db/drizzle.ts")).href, { namedExports: { db } });
 
 // ── il finto next/cache: i tag invalidati finiscono nello stesso registro ───
 // così l'ORDINE si legge: l'invalidazione deve stare DOPO le scritture.
@@ -166,6 +166,21 @@ test("gli id espliciti riparano la miniatura versionata senza passare dal seed",
   assert.deepEqual(esito.aggiornate, [
     { id: STORIA, name: "Storia · Saldi -40%" },
   ]);
+  assert.equal(registro.at(-1), "revalidate:template-thumb");
+});
+
+test("l'id 3b52574b sostituisce solo il JPEG 404 noto, senza toccare la tela", async () => {
+  pulisci();
+  const { riparaMiniatureSeed } = (await import(SEMINA)) as Semina;
+  const ORFANA = "3b52574b-17b1-4fb5-810e-f994f1ff5652";
+  risposte = [[{ id: ORFANA, name: "Progetto senza titolo" }], [], []];
+  const esito = await riparaMiniatureSeed([ORFANA]);
+  assert.equal(esito.righeAggiornate, 1);
+  assert.deepEqual(esito.aggiornate, [
+    { id: ORFANA, name: "Progetto senza titolo" },
+  ]);
+  assert.deepEqual(esito.rimaste, []);
+  assert.deepEqual(esito.miniatureNoteRotte, []);
   assert.equal(registro.at(-1), "revalidate:template-thumb");
 });
 

@@ -51,6 +51,18 @@ import { rowsOf } from "@/lib/server/sql-rows";
 
 const SVG = "data:image/svg+xml%";
 
+// Una riga reale, non appartenente al seed né ai cinque built-in, aveva una
+// tela valida ma la miniatura puntava a un file già scomparso. La riparazione
+// per id resta chiusa su due impronte versionate: id esatto + URL rotto esatto.
+// Un'altra miniatura, anche sullo stesso progetto, non viene sovrascritta.
+const MINIATURE_PER_ID_EXTRA = {
+  "3b52574b-17b1-4fb5-810e-f994f1ff5652": {
+    thumbnailUrl: "/templates/progetto-senza-titolo-3b52574b.jpg",
+    thumbnailUrlRotto:
+      "/api/files/thumbs/3b52574b-17b1-4fb5-810e-f994f1ff5652/db107d33484e7d23dd63a54f2850c75c31b7b7913452c4dcfaf182f09e9d23f2.jpg",
+  },
+} as const;
+
 // ── L'UPGRADE FOTO DELLA VOCE 258 (30/8) ────────────────────────────────────
 // I cinque template della 233 ricevono UNA foto ciascuno (generata col nostro
 // generatore, decisione di Marco del 29/8: opzione 3, tetto 50 generazioni).
@@ -210,6 +222,7 @@ export const riparaMiniatureSeed = async (idsEspliciti: string[] = []) => {
   const giaServibili: Array<{ id: string; name: string }> = [];
   const nonTrovate: string[] = [];
   const nonRiconosciuti: string[] = [];
+  const guardiaNonCombacia: Array<{ id: string; name: string }> = [];
 
   for (const t of perId ? [] : seed) {
     // Se qualcuno riportasse il file ai vecchi SVG, questa rotta NON deve
@@ -238,7 +251,12 @@ export const riparaMiniatureSeed = async (idsEspliciti: string[] = []) => {
     const { BUILTIN_TEMPLATES } = await import(
       "@/features/editor/data/builtin-templates"
     );
-    const versionati = new Map(BUILTIN_TEMPLATES.map((t) => [t.id, t]));
+    const versionati = new Map<string, { thumbnailUrl: string }>(
+      BUILTIN_TEMPLATES.map((t) => [t.id, t]),
+    );
+    for (const [id, t] of Object.entries(MINIATURE_PER_ID_EXTRA)) {
+      versionati.set(id, t);
+    }
     for (const id of richiesti) {
       const t = versionati.get(id);
       // Un id arbitrario non può trasformare questa rotta in un editor: si
@@ -251,6 +269,12 @@ export const riparaMiniatureSeed = async (idsEspliciti: string[] = []) => {
         nonRiconosciuti.push(id);
         continue;
       }
+      const extra = MINIATURE_PER_ID_EXTRA[
+        id as keyof typeof MINIATURE_PER_ID_EXTRA
+      ];
+      const guardiaMiniatura = extra
+        ? sql`"thumbnailUrl" = ${extra.thumbnailUrlRotto}`
+        : sql`"thumbnailUrl" LIKE ${SVG}`;
       const scritto = rowsOf(
         await db.execute(sql`
           UPDATE "project"
@@ -258,7 +282,7 @@ export const riparaMiniatureSeed = async (idsEspliciti: string[] = []) => {
           WHERE "id" = ${id}
             AND "isTemplate" = true
             AND "deletedAt" IS NULL
-            AND "thumbnailUrl" LIKE ${SVG}
+            AND ${guardiaMiniatura}
           RETURNING "id", "name"
         `),
       ) as Array<{ id: string; name: string }>;
@@ -269,17 +293,23 @@ export const riparaMiniatureSeed = async (idsEspliciti: string[] = []) => {
       }
       const stato = rowsOf(
         await db.execute(sql`
-          SELECT "id", "name",
-            ("thumbnailUrl" LIKE ${SVG}) AS "ancoraSvg"
+          SELECT "id", "name", "thumbnailUrl"
           FROM "project"
           WHERE "id" = ${id}
             AND "isTemplate" = true
             AND "deletedAt" IS NULL
         `),
-      )[0] as { id: string; name: string; ancoraSvg: boolean } | undefined;
+      )[0] as
+        | { id: string; name: string; thumbnailUrl: string | null }
+        | undefined;
       if (!stato) nonTrovate.push(id);
-      else if (!stato.ancoraSvg) {
+      else if (
+        stato.thumbnailUrl === t.thumbnailUrl ||
+        (!extra && !stato.thumbnailUrl?.startsWith(SVG))
+      ) {
         giaServibili.push({ id: stato.id, name: stato.name });
+      } else {
+        guardiaNonCombacia.push({ id: stato.id, name: stato.name });
       }
     }
   }
@@ -304,6 +334,17 @@ export const riparaMiniatureSeed = async (idsEspliciti: string[] = []) => {
       ? "richiede-ids-espliciti"
       : "nessuna-corrispondenza-seed-per-nome-e-dimensioni",
   }));
+  const miniatureNoteRotte = rowsOf(
+    await db.execute(sql`
+      SELECT "id", "name"
+      FROM "project"
+      WHERE "isTemplate" = true
+        AND "deletedAt" IS NULL
+        AND "thumbnailUrl" IN (
+          ${MINIATURE_PER_ID_EXTRA["3b52574b-17b1-4fb5-810e-f994f1ff5652"].thumbnailUrlRotto}
+        )
+    `),
+  ) as Array<{ id: string; name: string }>;
   const cacheInvalidata = buttaCacheMiniature();
   return {
     modalita: perId ? "ids-espliciti" : "seed",
@@ -311,8 +352,11 @@ export const riparaMiniatureSeed = async (idsEspliciti: string[] = []) => {
     modelliNelSeed: seed.length,
     righeAggiornate,
     aggiornate,
-    ...(perId ? { giaServibili, nonTrovate, nonRiconosciuti } : {}),
+    ...(perId
+      ? { giaServibili, nonTrovate, nonRiconosciuti, guardiaNonCombacia }
+      : {}),
     rimaste: rimasteConMotivo,
+    miniatureNoteRotte,
     cacheInvalidata,
   };
 };
