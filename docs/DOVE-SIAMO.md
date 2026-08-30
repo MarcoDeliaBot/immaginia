@@ -27,7 +27,7 @@
 
 | Totale attivo | Non iniziate | Parziali | In lavorazione | Bloccate | Posso farle io | Condivise/esterne |
 |---:|---:|---:|---:|---:|---:|---:|
-| **137** | **38** | **77** | **3** | **19** | **96** | **41** |
+| **138** | **39** | **77** | **3** | **19** | **97** | **41** |
 
 ## Lista operativa completa, in ordine di priorità
 
@@ -159,20 +159,21 @@
 | **124** | 🔴 **NON INIZIATA** | 🤖 Io | **271** | **FreeFrame: revisione video self-hosted, servizio separato — *decisione di Marco il 30/8: si installa ora, lo fa Claude Code*** | Stato: 🔴 NON INIZIATA. Tipi: ✨ nuova implementazione · 🎬 video · 🤝 collaborazione. Deploy self-hosted di FreeFrame (MIT) come servizio ISOLATO (niente dentro il monolite: se si rompe, Immaginia non sa nemmeno chi è),… |
 | **125** | 🔴 **NON INIZIATA** | 🤖 Io | **272** | **Indurimento musica-libera e publish (i tre MEDI) — *revisione sicurezza di Claude Code, 30/8*** | Stato: 🔴 NON INIZIATA. Tipi: 🐛 correzione bug · 🔐 sicurezza. M1: rate-limit su POST /publish (come le altre rotte di scrittura). M2: hostRispettabile blocca 172.16-31 e [::ffff: + redirect: "manual" con validazione di… |
 | **126** | 🔴 **NON INIZIATA** | 🤖 Io | **273** | **Il secondo pacchetto di app: 10 idee vagliate — *dall'operatore, 30/8*** | Stato: 🔴 NON INIZIATA (pacchetto-voce: le 4 valide diventano voci proprie quando programmate). Tipi: 📋 piano · ✨ nuove implementazioni. Le NUOVE: (a) archivio intelligente — ricerca foto/video/progetti per testo, tag e… |
-| **127** | 🔴 **NON INIZIATA** | 🤖 Io | **270** | **Analisi condivisioni: link completi e cliccabili — *bug di produzione, segnalato da Marco il 30/8 con screenshot*** | Stato: 🔴 NON INIZIATA. Tipi: 🐛 correzione bug · 🎨 miglioramento grafico/UX. In analisi-client.tsx (righe ~136-140) le celle Link e Destinazione sono testo nudo: diventano anchor con URL assoluti (location.origin +… |
-| **128** | 🔴 **NON INIZIATA** | 🤖 Io | **268** | **Immaginia Review: annotazioni posizionali e approvazioni — *dalla ricerca app dell'operatore, 30/8*** | Stato: 🔴 NON INIZIATA. Tipi: ✨ nuova implementazione · 🤝 collaborazione. Commenti ancorati a punti/aree dell'immagine, confronto prima/dopo e tra versioni (slider), ciclo bozza→revisione→approvato→modifche richieste,… |
-| **129** | 🔴 **NON INIZIATA** | 🤖 Io | **269** | **Le app dell'Hub: nucleo condiviso e roadmap successive — *dalla ricerca app dell'operatore, 30/8*** | Stato: 🔴 NON INIZIATA — contiene le decisioni di architettura di Marco. Tipi: 📋 piano · 🤝 collaborazione. Boards/Moodboard (Excalidraw vs template nostro), Brief creativo (Yjs+Y-Sweet vs Hocuspocus — WebSocket… |
-| **130** | 🟡 **PARZIALE** | 🤖 Io | **264** | **Admin, stili di testo: anteprima in tempo reale e sezione collassabile — *IMPORTANTISSIMO, da Marco il 30/8 con screenshot*** | Nell'editor dello stile (admin-text-styles-section.tsx): anteprima live di titolo e corpo con i font self-hosted veri aggiornata a ogni modifica (idealmente con campi strutturati: select font, pesi, color picker,… |
-| **131** | 🔴 **NON INIZIATA** | 🤖 Io | **265** | **Il Blog si scrive con l'AI — *IMPORTANTISSIMO, da Marco il 30/8*** | Stato: 🔴 NON INIZIATA. Tipi: ✨ nuova implementazione · 🤖 AI · 📝 contenuti. Admin → Blog → «Crea con l'AI»: argomento + titolo + tags; l'AI chiede quante parole e in che lingua (max 4 domande); genera articolo SEO —… |
-| **132** | 🟡 **PARZIALE** | 🤖 Io | **271** | **FreeFrame: revisione video self-hosted, servizio separato — *decisione di Marco il 30/8: si installa ora, lo fa Claude Code*** | Stato: 🔴 NON INIZIATA. Tipi: ✨ nuova implementazione · 🎬 video · 🤝 collaborazione. Deploy self-hosted di FreeFrame (MIT) come servizio ISOLATO (niente dentro il monolite: se si rompe, Immaginia non sa nemmeno chi è),… |
-| **133** | 🔴 **NON INIZIATA** | 🤖 Io | **270** | **Analisi condivisioni: link completi e cliccabili — *bug di produzione, segnalato da Marco il 30/8 con screenshot*** | Stato: 🔴 NON INIZIATA. Tipi: 🐛 correzione bug · 🎨 miglioramento grafico/UX. In analisi-client.tsx (righe ~136-140) le celle Link e Destinazione sono testo nudo: diventano anchor con URL assoluti (location.origin +… |
-| **134** | 🟡 **PARZIALE** | 🤖 Io | **268** | **Immaginia Review: annotazioni posizionali e approvazioni — *dalla ricerca app dell'operatore, 30/8*** | Stato: 🔴 NON INIZIATA. Tipi: ✨ nuova implementazione · 🤝 collaborazione. Commenti ancorati a punti/aree dell'immagine, confronto prima/dopo e tra versioni (slider), ciclo bozza→revisione→approvato→modifche richieste,… |
-| **135** | 🔴 **NON INIZIATA** | 🤖 Io | **269** | **Le app dell'Hub: nucleo condiviso e roadmap successive — *dalla ricerca app dell'operatore, 30/8*** | Stato: 🔴 NON INIZIATA — contiene le decisioni di architettura di Marco. Tipi: 📋 piano · 🤝 collaborazione. Boards/Moodboard (Excalidraw vs template nostro), Brief creativo (Yjs+Y-Sweet vs Hocuspocus — WebSocket… |
-| **136** | 🟡 **PARZIALE** | 🤖 Io | **264** | **Admin, stili di testo: anteprima in tempo reale e sezione collassabile — *IMPORTANTISSIMO, da Marco il 30/8 con screenshot*** | Nell'editor dello stile (admin-text-styles-section.tsx): anteprima live di titolo e corpo con i font self-hosted veri aggiornata a ogni modifica (idealmente con campi strutturati: select font, pesi, color picker,… |
-| **137** | 🔵 **IN LAVORAZIONE** | 🤖 Io | **265** | **Il Blog si scrive con l'AI — *IMPORTANTISSIMO, da Marco il 30/8*** | Stato: 🔴 NON INIZIATA. Tipi: ✨ nuova implementazione · 🤖 AI · 📝 contenuti. Admin → Blog → «Crea con l'AI»: argomento + titolo + tags; l'AI chiede quante parole e in che lingua (max 4 domande); genera articolo SEO —… |
+| **127** | 🔴 **NON INIZIATA** | 🤖 Io | **274** | **Scorciatoie da tastiera nel menu ? — *chiesto da Marco il 30/8 con screenshot*** | Il contenuto resta identico. |
+| **128** | 🔴 **NON INIZIATA** | 🤖 Io | **270** | **Analisi condivisioni: link completi e cliccabili — *bug di produzione, segnalato da Marco il 30/8 con screenshot*** | Stato: 🔴 NON INIZIATA. Tipi: 🐛 correzione bug · 🎨 miglioramento grafico/UX. In analisi-client.tsx (righe ~136-140) le celle Link e Destinazione sono testo nudo: diventano anchor con URL assoluti (location.origin +… |
+| **129** | 🔴 **NON INIZIATA** | 🤖 Io | **268** | **Immaginia Review: annotazioni posizionali e approvazioni — *dalla ricerca app dell'operatore, 30/8*** | Stato: 🔴 NON INIZIATA. Tipi: ✨ nuova implementazione · 🤝 collaborazione. Commenti ancorati a punti/aree dell'immagine, confronto prima/dopo e tra versioni (slider), ciclo bozza→revisione→approvato→modifche richieste,… |
+| **130** | 🔴 **NON INIZIATA** | 🤖 Io | **269** | **Le app dell'Hub: nucleo condiviso e roadmap successive — *dalla ricerca app dell'operatore, 30/8*** | Stato: 🔴 NON INIZIATA — contiene le decisioni di architettura di Marco. Tipi: 📋 piano · 🤝 collaborazione. Boards/Moodboard (Excalidraw vs template nostro), Brief creativo (Yjs+Y-Sweet vs Hocuspocus — WebSocket… |
+| **131** | 🟡 **PARZIALE** | 🤖 Io | **264** | **Admin, stili di testo: anteprima in tempo reale e sezione collassabile — *IMPORTANTISSIMO, da Marco il 30/8 con screenshot*** | Nell'editor dello stile (admin-text-styles-section.tsx): anteprima live di titolo e corpo con i font self-hosted veri aggiornata a ogni modifica (idealmente con campi strutturati: select font, pesi, color picker,… |
+| **132** | 🔴 **NON INIZIATA** | 🤖 Io | **265** | **Il Blog si scrive con l'AI — *IMPORTANTISSIMO, da Marco il 30/8*** | Stato: 🔴 NON INIZIATA. Tipi: ✨ nuova implementazione · 🤖 AI · 📝 contenuti. Admin → Blog → «Crea con l'AI»: argomento + titolo + tags; l'AI chiede quante parole e in che lingua (max 4 domande); genera articolo SEO —… |
+| **133** | 🟡 **PARZIALE** | 🤖 Io | **271** | **FreeFrame: revisione video self-hosted, servizio separato — *decisione di Marco il 30/8: si installa ora, lo fa Claude Code*** | Stato: 🔴 NON INIZIATA. Tipi: ✨ nuova implementazione · 🎬 video · 🤝 collaborazione. Deploy self-hosted di FreeFrame (MIT) come servizio ISOLATO (niente dentro il monolite: se si rompe, Immaginia non sa nemmeno chi è),… |
+| **134** | 🔴 **NON INIZIATA** | 🤖 Io | **270** | **Analisi condivisioni: link completi e cliccabili — *bug di produzione, segnalato da Marco il 30/8 con screenshot*** | Stato: 🔴 NON INIZIATA. Tipi: 🐛 correzione bug · 🎨 miglioramento grafico/UX. In analisi-client.tsx (righe ~136-140) le celle Link e Destinazione sono testo nudo: diventano anchor con URL assoluti (location.origin +… |
+| **135** | 🟡 **PARZIALE** | 🤖 Io | **268** | **Immaginia Review: annotazioni posizionali e approvazioni — *dalla ricerca app dell'operatore, 30/8*** | Stato: 🔴 NON INIZIATA. Tipi: ✨ nuova implementazione · 🤝 collaborazione. Commenti ancorati a punti/aree dell'immagine, confronto prima/dopo e tra versioni (slider), ciclo bozza→revisione→approvato→modifche richieste,… |
+| **136** | 🔴 **NON INIZIATA** | 🤖 Io | **269** | **Le app dell'Hub: nucleo condiviso e roadmap successive — *dalla ricerca app dell'operatore, 30/8*** | Stato: 🔴 NON INIZIATA — contiene le decisioni di architettura di Marco. Tipi: 📋 piano · 🤝 collaborazione. Boards/Moodboard (Excalidraw vs template nostro), Brief creativo (Yjs+Y-Sweet vs Hocuspocus — WebSocket… |
+| **137** | 🟡 **PARZIALE** | 🤖 Io | **264** | **Admin, stili di testo: anteprima in tempo reale e sezione collassabile — *IMPORTANTISSIMO, da Marco il 30/8 con screenshot*** | Nell'editor dello stile (admin-text-styles-section.tsx): anteprima live di titolo e corpo con i font self-hosted veri aggiornata a ogni modifica (idealmente con campi strutturati: select font, pesi, color picker,… |
+| **138** | 🔵 **IN LAVORAZIONE** | 🤖 Io | **265** | **Il Blog si scrive con l'AI — *IMPORTANTISSIMO, da Marco il 30/8*** | Stato: 🔴 NON INIZIATA. Tipi: ✨ nuova implementazione · 🤖 AI · 📝 contenuti. Admin → Blog → «Crea con l'AI»: argomento + titolo + tags; l'AI chiede quante parole e in che lingua (max 4 domande); genera articolo SEO —… |
 
 <details>
-<summary><strong>Apri i dettagli completi delle 137 attività</strong></summary>
+<summary><strong>Apri i dettagli completi delle 138 attività</strong></summary>
 
 ### 1 · 132 · Modalità giorno/notte unica in tutto il sito — *chiesta da Marco il 13/8 dopo il collaudo di /roadmap*
 
@@ -1464,7 +1465,17 @@
 
 ---
 
-### 127 · 270 · Analisi condivisioni: link completi e cliccabili — *bug di produzione, segnalato da Marco il 30/8 con screenshot*
+### 127 · 274 · Scorciatoie da tastiera nel menu ? — *chiesto da Marco il 30/8 con screenshot*
+
+**🔴 NON INIZIATA** · **🤖 Io**
+
+**Prossimo passo:** Il contenuto resta identico.
+
+**Confine completo:** Stato: 🔴 NON INIZIATA. Tipi: ✨ nuova implementazione · 🎨 miglioramento grafico/UX. Il bottone dedicato delle scorciatorie esce dalla barra e si sposta nel menu ? (punto interrogativo), insieme alle voci di aiuto (assistente AI, tutorial, feedback). Il contenuto resta identico. Criteri: niente bottone dedicato sulla barra, il menu ? contiene la voce scorciatorie. Prove: e2e del menu ? con la voce scorciatorie.
+
+---
+
+### 128 · 270 · Analisi condivisioni: link completi e cliccabili — *bug di produzione, segnalato da Marco il 30/8 con screenshot*
 
 **🔴 NON INIZIATA** · **🤖 Io**
 
@@ -1474,7 +1485,7 @@
 
 ---
 
-### 128 · 268 · Immaginia Review: annotazioni posizionali e approvazioni — *dalla ricerca app dell'operatore, 30/8*
+### 129 · 268 · Immaginia Review: annotazioni posizionali e approvazioni — *dalla ricerca app dell'operatore, 30/8*
 
 **🔴 NON INIZIATA** · **🤖 Io**
 
@@ -1484,7 +1495,7 @@
 
 ---
 
-### 129 · 269 · Le app dell'Hub: nucleo condiviso e roadmap successive — *dalla ricerca app dell'operatore, 30/8*
+### 130 · 269 · Le app dell'Hub: nucleo condiviso e roadmap successive — *dalla ricerca app dell'operatore, 30/8*
 
 **🔴 NON INIZIATA** · **🤖 Io**
 
@@ -1494,7 +1505,7 @@
 
 ---
 
-### 130 · 264 · Admin, stili di testo: anteprima in tempo reale e sezione collassabile — *IMPORTANTISSIMO, da Marco il 30/8 con screenshot*
+### 131 · 264 · Admin, stili di testo: anteprima in tempo reale e sezione collassabile — *IMPORTANTISSIMO, da Marco il 30/8 con screenshot*
 
 **🟡 PARZIALE** · **🤖 Io**
 
@@ -1504,7 +1515,7 @@
 
 ---
 
-### 131 · 265 · Il Blog si scrive con l'AI — *IMPORTANTISSIMO, da Marco il 30/8*
+### 132 · 265 · Il Blog si scrive con l'AI — *IMPORTANTISSIMO, da Marco il 30/8*
 
 **🔴 NON INIZIATA** · **🤖 Io**
 
@@ -1514,7 +1525,7 @@
 
 ---
 
-### 132 · 271 · FreeFrame: revisione video self-hosted, servizio separato — *decisione di Marco il 30/8: si installa ora, lo fa Claude Code*
+### 133 · 271 · FreeFrame: revisione video self-hosted, servizio separato — *decisione di Marco il 30/8: si installa ora, lo fa Claude Code*
 
 **🟡 PARZIALE** · **🤖 Io**
 
@@ -1524,7 +1535,7 @@
 
 ---
 
-### 133 · 270 · Analisi condivisioni: link completi e cliccabili — *bug di produzione, segnalato da Marco il 30/8 con screenshot*
+### 134 · 270 · Analisi condivisioni: link completi e cliccabili — *bug di produzione, segnalato da Marco il 30/8 con screenshot*
 
 **🔴 NON INIZIATA** · **🤖 Io**
 
@@ -1534,7 +1545,7 @@
 
 ---
 
-### 134 · 268 · Immaginia Review: annotazioni posizionali e approvazioni — *dalla ricerca app dell'operatore, 30/8*
+### 135 · 268 · Immaginia Review: annotazioni posizionali e approvazioni — *dalla ricerca app dell'operatore, 30/8*
 
 **🟡 PARZIALE** · **🤖 Io**
 
@@ -1544,7 +1555,7 @@
 
 ---
 
-### 135 · 269 · Le app dell'Hub: nucleo condiviso e roadmap successive — *dalla ricerca app dell'operatore, 30/8*
+### 136 · 269 · Le app dell'Hub: nucleo condiviso e roadmap successive — *dalla ricerca app dell'operatore, 30/8*
 
 **🔴 NON INIZIATA** · **🤖 Io**
 
@@ -1554,7 +1565,7 @@
 
 ---
 
-### 136 · 264 · Admin, stili di testo: anteprima in tempo reale e sezione collassabile — *IMPORTANTISSIMO, da Marco il 30/8 con screenshot*
+### 137 · 264 · Admin, stili di testo: anteprima in tempo reale e sezione collassabile — *IMPORTANTISSIMO, da Marco il 30/8 con screenshot*
 
 **🟡 PARZIALE** · **🤖 Io**
 
@@ -1564,7 +1575,7 @@
 
 ---
 
-### 137 · 265 · Il Blog si scrive con l'AI — *IMPORTANTISSIMO, da Marco il 30/8*
+### 138 · 265 · Il Blog si scrive con l'AI — *IMPORTANTISSIMO, da Marco il 30/8*
 
 **🔵 IN LAVORAZIONE** · **🤖 Io**
 
