@@ -16,33 +16,35 @@
 // · **Pagine** — fino ai posti liberi. Restano nel progetto, si modificano una
 //   per una, si riordinano. È quello che serve per dieci varianti.
 //
-// · **Scarica tutte** — ogni riga diventa un PNG dentro un file zip, senza
-//   toccare il progetto. È quello che serve per duecento prodotti: non li si
-//   modifica a mano uno per uno, li si manda in stampa.
+// · **Scarica tutte** — ogni riga diventa UN file (PNG o PDF, voce 266) dentro
+//   un file zip, senza toccare il progetto. È quello che serve per duecento
+//   prodotti: non li si modifica a mano uno per uno, li si manda in stampa.
 //
 // ── LA SOSTITUZIONE SI FA SUL JSON, NON SUGLI OGGETTI VIVI ──
 // Si serializza la pagina una volta, si sostituisce nel testo, e si ricarica.
 // Toccare gli oggetti sul canvas e riserializzare a ogni riga sarebbe più
 // lento e — soprattutto — lascerebbe il disegno originale modificato se
 // qualcosa andasse storto a metà.
+//
+// ── VOCE 266 — GENERAZIONE IN SERIE ──
+// Il formato si sceglie (PNG per il web, PDF per la stampa) e la PRIMA riga si
+// guarda prima di generare — duecento grafiche sbagliate per un segnaposto
+// mangiato sono duecento file da buttare, non uno. Il MOTORE (raster, zip,
+// jsPDF) sta in `serie-export.ts`, raggiunto con import(): è peso da export,
+// non da apertura.
 // ─────────────────────────────────────────────────────────────────────────────
 import { fabric } from "fabric";
 
 import { JSON_KEYS } from "@/features/editor/serialization-keys";
 import {
   applyRow,
+  BULK_MAX,
   matchColumns,
   placeholdersOf,
   type CsvTable,
 } from "@/features/editor/utils/csv-bulk";
 
-// ⚠️ Confine di caricamento DIFFERITO (voce 95): raggiunto con import() a
-// runtime, cosi' worker/kernel E la logica leggera del confine restano FUORI
-// dal budget dell'apertura editor. Le semantiche (await/errore/atomicita')
-// restano quelle del modulo.
-const caricaJsonSenzaCongelare = (
-  ...a: Parameters<typeof import("@/features/editor/utils/carica-async")["caricaJsonSenzaCongelare"]>
-) => import("@/features/editor/utils/carica-async").then((m) => m.caricaJsonSenzaCongelare(...a));
+export type FormatoSerie = "png" | "pdf";
 
 /** I campi di un oggetto Fabric in cui può esserci un segnaposto. */
 const CAMPI_TESTO = ["text", "label", "altText", "frameName"] as const;
@@ -130,6 +132,26 @@ export const createBulkTools = ({
     getFreePageSlots: (): number => Math.max(0, maxPages - pagesRef.current.length),
 
     /**
+     * Il disegno con i valori della PRIMA riga, reso in un'immagine piccola.
+     *
+     * L'anteprima della voce 266: si vede che cosa uscirà PRIMA di generare
+     * duecento file. Gira sul canvas separato, come lo zip — il foglio
+     * dell'utente non lampeggia nemmeno questa volta.
+     */
+    bulkPreview: async (table: CsvTable): Promise<string | null> => {
+      const base = pageJson();
+      const segnaposto = segnapostoDi(base);
+      if (!segnaposto.length || !table.rows.length) return null;
+      const { mapping } = matchColumns(segnaposto, table.headers);
+      const { anteprimaSerie } = await import("@/features/editor/utils/serie-export");
+      return anteprimaSerie(
+        jsonPerRiga(base, table.rows[0], mapping),
+        canvas.getWidth(),
+        canvas.getHeight(),
+      );
+    },
+
+    /**
      * Crea una pagina per ogni riga, fino ai posti liberi.
      *
      * Le pagine si costruiscono **direttamente nell'elenco**, senza passare dal
@@ -167,48 +189,37 @@ export const createBulkTools = ({
     },
 
     /**
-     * Ogni riga diventa un PNG dentro un file zip.
+     * Ogni riga diventa UN file (PNG o PDF) dentro uno zip.
      *
      * Il progetto non viene toccato: alla fine il disegno è quello di prima.
      * Per duecento prodotti è l'unico modo sensato — non si modificano a mano
      * uno per uno, si mandano in stampa.
+     *
+     * I JSON delle righe si preparano qui (sostituzione sui dati, non sul
+     * canvas); il motore che rasterizza e zippa è caricato adesso e solo
+     * adesso — chi non esporta in serie non lo porta dietro.
      */
     bulkZip: async (
       table: CsvTable,
       nome: (row: readonly string[], index: number) => string,
       onProgress?: (fatte: number, totale: number) => void,
+      formato: FormatoSerie = "png",
     ): Promise<Blob | null> => {
       const base = pageJson();
       const { mapping } = matchColumns(segnapostoDi(base), table.headers);
-      // Il caricamento è dinamico: chi non usa la creazione in blocco non si
-      // porta dietro la libreria dello zip nel pacchetto iniziale.
-      const { default: JSZip } = await import("jszip");
-      const zip = new JSZip();
-
-      // Si lavora su un canvas SEPARATO: quello dell'utente resta intatto anche
-      // se qualcosa va storto a metà, e non lampeggia duecento volte.
-      const scratch = new fabric.StaticCanvas(null, {
-        width: canvas.getWidth(),
-        height: canvas.getHeight(),
+      const righeJson = table.rows
+        .slice(0, BULK_MAX)
+        .map((row) => jsonPerRiga(base, row, mapping));
+      const { creaZipSerie } = await import("@/features/editor/utils/serie-export");
+      return creaZipSerie({
+        righeJson,
+        table,
+        latoX: canvas.getWidth(),
+        latoY: canvas.getHeight(),
+        nome,
+        formato,
+        onProgress,
       });
-
-      try {
-        for (let i = 0; i < table.rows.length; i++) {
-          const row = table.rows[i];
-          const json = jsonPerRiga(base, row, mapping);
-          await caricaJsonSenzaCongelare(scratch, json);
-          scratch.renderAll();
-          const dataUrl = scratch.toDataURL({ format: "png", quality: 1 });
-          const base64 = dataUrl.split(",")[1] ?? "";
-          zip.file(`${nome(row, i)}.png`, base64, { base64: true });
-          onProgress?.(i + 1, table.rows.length);
-        }
-        return await zip.generateAsync({ type: "blob" });
-      } catch {
-        return null;
-      } finally {
-        scratch.dispose();
-      }
     },
   };
 };

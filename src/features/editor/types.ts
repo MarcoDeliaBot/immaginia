@@ -626,11 +626,17 @@ export interface Editor {
   getFreePageSlots: () => number;
   /** Una pagina per riga, fino ai posti liberi. Torna quante ne ha create. */
   bulkPages: (table: { headers: string[]; rows: string[][] }) => number;
-  /** Un PNG per riga dentro uno zip, senza toccare il progetto. */
+  /**
+   * Il disegno con i valori della PRIMA riga del foglio, reso piccolo per
+   * l'anteprima (voce 266). Null se non ci sono segnaposto o righe.
+   */
+  bulkPreview: (table: { headers: string[]; rows: string[][] }) => Promise<string | null>;
+  /** Un file per riga (PNG o PDF, voce 266) dentro uno zip, senza toccare il progetto. */
   bulkZip: (
     table: { headers: string[]; rows: string[][] },
     nome: (row: readonly string[], index: number) => string,
     onProgress?: (fatte: number, totale: number) => void,
+    formato?: "png" | "pdf",
   ) => Promise<Blob | null>;
   /** Blocchi di contenuto (27/7, C2): pezzi mezzi disegnati da lasciar cadere. */
   addContentBlock: (blockId: string) => void;

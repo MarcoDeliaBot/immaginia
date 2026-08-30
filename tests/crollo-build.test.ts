@@ -20,8 +20,18 @@ import { chmodSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import test from "node:test";
+import { fileURLToPath } from "node:url";
 
-const copione = new URL("../scripts/check-build-warnings.mjs", import.meta.url).pathname;
+// ⚠️ `.pathname` su Windows torna `/C:/...`: passato a node come modulo
+// diventava `C:\C:\...` e MODULE_NOT_FOUND. `fileURLToPath` è la via giusta
+// su tutti i sistemi.
+const copione = fileURLToPath(new URL("../scripts/check-build-warnings.mjs", import.meta.url));
+
+// La scena di queste prove è UNIX di suo: il finto `npm` è uno script bash
+// che fa `kill -SEGV`, e l'uscita 139 È il semaforo del segnale — su
+// Windows i segnali non arrivano come codice d'uscita e cmd non esegue mai
+// il finto npm. Dove la scena non può accadere, la prova non finge di girare.
+const saltaSuWindows = process.platform === "win32";
 
 // La riga stabile del warning dichiarato, come la stampa webpack: serve al
 // finto build verde per superare i controlli sui warning che vengono dopo.
@@ -46,7 +56,7 @@ const lancia = (cartella: string) =>
     },
   });
 
-test("un segfault sistematico resta rosso 139, raccontato come macchina e mai come warning", (t) => {
+test("un segfault sistematico resta rosso 139, raccontato come macchina e mai come warning", { skip: saltaSuWindows }, (t) => {
   const cartella = finto("#!/usr/bin/env bash\nkill -SEGV $$\n");
   t.after(() => rmSync(cartella, { recursive: true, force: true }));
   const esito = lancia(cartella);
@@ -63,7 +73,7 @@ test("un segfault sistematico resta rosso 139, raccontato come macchina e mai co
   );
 });
 
-test("un segfault isolato si rifa da solo: secondo giro verde, corsa verde", (t) => {
+test("un segfault isolato si rifa da solo: secondo giro verde, corsa verde", { skip: saltaSuWindows }, (t) => {
   const cartella = finto(
     '#!/usr/bin/env bash\n' +
       'if [[ ! -e "$FINTO_MARKER" ]]; then\n' +
@@ -86,7 +96,7 @@ test("un segfault isolato si rifa da solo: secondo giro verde, corsa verde", (t)
   assert.match(log, /✓ warning del build/, "dopo il retry i warning si controllano davvero");
 });
 
-test("un rosso normale resta rosso subito: nessun retry che lo nasconda", (t) => {
+test("un rosso normale resta rosso subito: nessun retry che lo nasconda", { skip: saltaSuWindows }, (t) => {
   const cartella = finto("#!/usr/bin/env bash\nexit 1\n");
   t.after(() => rmSync(cartella, { recursive: true, force: true }));
   const esito = lancia(cartella);

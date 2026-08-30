@@ -16,11 +16,12 @@
 // che uno vuole poter guardare in faccia prima di lanciarla.
 // ─────────────────────────────────────────────────────────────────────────────
 
-import { useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { FileSpreadsheet, FileDown, Copy, Loader2 } from "lucide-react";
 
 import { ActiveTool, Editor } from "@/features/editor/types";
 import { bloccaInDemo } from "@/features/editor/utils/demo-blocco";
+import { type FormatoSerie } from "@/features/editor/utils/editor-bulk";
 import { ToolSidebarClose } from "@/features/editor/components/tool-sidebar-close";
 import { ToolSidebarHeader } from "@/features/editor/components/tool-sidebar-header";
 import {
@@ -50,6 +51,9 @@ export const BulkSidebar = ({ editor, activeTool, onChangeActiveTool }: Props) =
   const [table, setTable] = useState<CsvTable | null>(null);
   const [avanzamento, setAvanzamento] = useState<{ fatte: number; totale: number } | null>(null);
   const [esito, setEsito] = useState<string | null>(null);
+  // Voce 266: formato dei file dello zip e anteprima della prima riga.
+  const [formato, setFormato] = useState<FormatoSerie>("png");
+  const [anteprima, setAnteprima] = useState<string | null>(null);
   const fileRef = useRef<HTMLInputElement>(null);
   const attivo = activeTool === "bulk";
 
@@ -62,6 +66,27 @@ export const BulkSidebar = ({ editor, activeTool, onChangeActiveTool }: Props) =
 
   const posti = editor?.getFreePageSlots() ?? 0;
   const piano = table ? bulkPlan(table, segnaposto) : null;
+
+  // L'anteprima segue il foglio caricato: si genera quando cambia, e una
+  // richiesta più vecchia di quella già servita non arriva a sovrascriverla.
+  useEffect(() => {
+    if (!table || !attivo || !editor?.bulkPreview) {
+      setAnteprima(null);
+      return;
+    }
+    let vivo = true;
+    editor
+      .bulkPreview(table)
+      .then((url) => {
+        if (vivo) setAnteprima(url);
+      })
+      .catch(() => {
+        if (vivo) setAnteprima(null);
+      });
+    return () => {
+      vivo = false;
+    };
+  }, [table, attivo, editor]);
 
   const onPickFile = (event: React.ChangeEvent<HTMLInputElement>) => {
     const file = event.target.files?.[0];
@@ -91,8 +116,11 @@ export const BulkSidebar = ({ editor, activeTool, onChangeActiveTool }: Props) =
     // che in demo deve continuare a funzionare.
     if (bloccaInDemo("esporta")) return;
     setAvanzamento({ fatte: 0, totale: Math.min(table.rows.length, BULK_MAX) });
-    const blob = await editor.bulkZip(table, nomeFile, (fatte, totale) =>
-      setAvanzamento({ fatte, totale }),
+    const blob = await editor.bulkZip(
+      table,
+      nomeFile,
+      (fatte, totale) => setAvanzamento({ fatte, totale }),
+      formato,
     );
     setAvanzamento(null);
     if (!blob) {
@@ -184,6 +212,15 @@ export const BulkSidebar = ({ editor, activeTool, onChangeActiveTool }: Props) =
                   cols: String(table.headers.length),
                 })}
               </p>
+              {/* Voce 266: il tetto si dichiara SEMPRE, non solo quando il
+                  file lo supera — «quante usciranno» va detto prima, non
+                  scoperto dal conteggio a fine lavoro. */}
+              <p className="text-min text-muted-foreground" data-testid="bulk-plan">
+                {t("bulk.plan", {
+                  n: String(piano.count),
+                  max: String(BULK_MAX),
+                })}
+              </p>
               {piano.skipped > 0 && (
                 <p className="text-min leading-6 text-amber-800">
                   {t("bulk.limit", { rows: String(table.rows.length), max: String(BULK_MAX) })}
@@ -198,6 +235,27 @@ export const BulkSidebar = ({ editor, activeTool, onChangeActiveTool }: Props) =
                 </p>
               )}
             </div>
+          )}
+
+          {/* ── Voce 266: l'anteprima della PRIMA riga ──
+              Duecento file sbagliati per un segnaposto fuori posto sono
+              duecento file da buttare. Si guarda la prima prima di generare. */}
+          {table && anteprima && (
+            <figure className="mt-2" data-testid="bulk-preview-box">
+              <figcaption className="text-min font-medium text-foreground">
+                {t("bulk.preview")}
+              </figcaption>
+              {/* L'anteprima va in background-image, non in <img>: è un data
+                  URL generato al volo e in questo modo il tetto di righe non
+                  paga un'altra disabilitazione di ESLint. */}
+              <div
+                data-testid="bulk-preview"
+                role="img"
+                aria-label={t("bulk.preview.alt")}
+                className="mt-1 h-48 w-full max-w-full rounded-lg border border-border bg-muted bg-cover bg-center bg-no-repeat"
+                style={{ backgroundImage: `url(${anteprima})` }}
+              />
+            </figure>
           )}
         </section>
 
@@ -220,6 +278,40 @@ export const BulkSidebar = ({ editor, activeTool, onChangeActiveTool }: Props) =
                 </span>
               </span>
             </button>
+
+            {/* Voce 266: il formato dei file dello zip si sceglie, non si
+                subisce — PNG per il web, PDF per chi manda in stampa. */}
+            <div
+              className="mt-2 flex gap-2"
+              role="group"
+              aria-label={t("bulk.format")}
+              data-testid="bulk-format"
+            >
+              {(
+                [
+                  ["png", "bulk-format-png"],
+                  ["pdf", "bulk-format-pdf"],
+                ] as const
+              ).map(([valore, testid]) => (
+                <button
+                  key={valore}
+                  type="button"
+                  data-testid={testid}
+                  aria-pressed={formato === valore}
+                  disabled={occupato}
+                  onClick={() => setFormato(valore)}
+                  className={cn(
+                    "flex-1 rounded-lg border px-3 py-2 text-[13px] font-medium transition",
+                    formato === valore
+                      ? "border-primary bg-primary/10 text-foreground"
+                      : "border-border text-muted-foreground hover:bg-muted",
+                  )}
+                >
+                  {t(valore === "png" ? "bulk.format.png" : "bulk.format.pdf")}
+                </button>
+              ))}
+            </div>
+
             <button
               type="button"
               data-testid="bulk-as-zip"
@@ -230,7 +322,9 @@ export const BulkSidebar = ({ editor, activeTool, onChangeActiveTool }: Props) =
               <FileDown className="mt-0.5 size-5 shrink-0 text-marchio-testo" aria-hidden="true" />
               <span>
                 <span className="block text-[15px] font-medium">{t("bulk.asZip")}</span>
-                <span className="text-[13px] leading-5 text-muted-foreground">{t("bulk.asZip.hint")}</span>
+                <span className="text-[13px] leading-5 text-muted-foreground">
+                  {formato === "pdf" ? t("bulk.asZip.hint.pdf") : t("bulk.asZip.hint")}
+                </span>
               </span>
             </button>
           </section>

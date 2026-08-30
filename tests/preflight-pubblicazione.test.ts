@@ -20,7 +20,9 @@ import {
 
 // ── 1 · MEMORIA ──────────────────────────────────────────────────────────────
 
-test("la memoria si legge davvero dal /proc (non e' un numero inventato)", () => {
+// /proc/meminfo è Linux: su Windows la fonte non esiste e la prova non può
+// fingere di leggerla.
+test("la memoria si legge davvero dal /proc (non e' un numero inventato)", { skip: process.platform === "win32" }, () => {
   const mem = memoriaDisponibile();
   assert.ok(mem !== null, "deve leggere MemAvailable");
   assert.ok(mem > 0, "la macchina ha piu' di zero byte liberi");

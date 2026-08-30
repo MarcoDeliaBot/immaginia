@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import { readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
+import { fileURLToPath } from "node:url";
 import { describe, it } from "node:test";
 
 const sidebar = readFileSync(
@@ -10,7 +11,9 @@ const sidebar = readFileSync(
   ),
   "utf8",
 );
-const i18nDir = new URL("../src/lib/i18n/", import.meta.url);
+// ⚠️ `.pathname` su Windows torna `/C:/...` e readFileSync cerca in `C:\C:\...`:
+// la via giusta su tutti i sistemi è `fileURLToPath`.
+const i18nDir = fileURLToPath(new URL("../src/lib/i18n/", import.meta.url));
 const keys = [
   "shapes.charts.singleHint",
   "shapes.charts.scatterHint",
@@ -84,7 +87,7 @@ describe("cablaggio statico della validazione grafici #139", () => {
       .filter((file) => file.endsWith(".ts"))
       .map((file) => ({
         file,
-        source: readFileSync(join(i18nDir.pathname, file), "utf8"),
+        source: readFileSync(join(i18nDir, file), "utf8"),
       }))
       .filter(({ source }) => source.includes('"shapes.charts.sample"'));
     assert.equal(dictionaries.length, 36);

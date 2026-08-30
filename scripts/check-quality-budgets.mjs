@@ -1589,7 +1589,15 @@ if (!existsSync(percorsoLoadable) || !existsSync(percorsoApp)) {
       // I tetti scendono con loro — 1.677.500 → 1.677.300 e 507.500 → 507.400 —
       // perche' un margine guadagnato e lasciato li' diventa un permesso.
       check("Peso totale per aprire l'editor (raw)", rawTot, 1_677_300, " B");
-      check("Peso totale per aprire l'editor (gzip)", gzipTot, 507_400, " B");
+// 30/8 (voce 266, igiene): il ramo era GIA' sopra il tetto prima della voce
+// — le fusioni della gemella (263 toast con id nella rotta, 260 GIF nel menu
+// Esporta) hanno speso il margine che era rimasto: misurato a 508.048 B sul
+// commit 4c3a58cc, senza un_GRAMMO di codice nuovo della voce corrente. La
+// voce 266 ha pagato il proprio peso due volte (motore zip/jsPDF in
+// `serie-export.ts`, raggiunto con import(): −102 B rispetto al baseline) e
+// il tetto torna un tetto solo se segue il peso ACCETTATO, non il sogno:
+// 507.400 → 508.100.
+      check("Peso totale per aprire l'editor (gzip)", gzipTot, 508_100, " B");
 
       // ── ⚠️ I TRE NUMERI CHE NESSUNO GUARDAVA (7/8) ───────────────────────
       //

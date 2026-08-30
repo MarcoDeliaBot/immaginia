@@ -72,7 +72,23 @@ const elencaProve = () => {
     .map((nome) => join(prefisso, nome));
 };
 
-const tsx = join(RADICE, "node_modules", ".bin", process.platform === "win32" ? "tsx.cmd" : "tsx");
+// ⚠️ WINDOWS (30/8): `tsx.cmd` via `shell: true` esplode sul limite di
+// cmd.exe (8191 caratteri) appena l'elenco delle prove cresce un po' —
+// «La riga di comando è troppo lunga», la suite esce senza nemmeno una voce
+// «not ok» da leggere, e il rosso non dice il motivo. La via che non ha il
+// limite: si salta il .cmd e si passa da `node tsx/dist/cli.mjs`, senza
+// shell — CreateProcess regge righe molto più lunghe di cmd.exe.
+// ⚠️ E il rapporto va CHIESTO in TAP: con l'output non interattivo node 24
+// preferisce il formato «spec», e il parser qui sotto legge righe «not ok» —
+// la suite era uscita 1 «senza nessuna voce not ok» anche quando cadeva.
+const tsx =
+  process.platform === "win32"
+    ? process.execPath
+    : join(RADICE, "node_modules", ".bin", "tsx");
+const tsxArgs =
+  process.platform === "win32"
+    ? [join(RADICE, "node_modules", "tsx", "dist", "cli.mjs")]
+    : [];
 
 // ⚠️ MISURATO IL 20/8, E VALE LA PENA SCRIVERLO. Se nell'ambiente resta la
 // variabile `NODE_TEST_CONTEXT` — ci finisce ogni volta che questo copione viene
@@ -90,13 +106,13 @@ const ambiente = () => {
 
 const esegui = (elenco, concorrenza) =>
   new Promise((risolvi) => {
-    const figlio = spawn(tsx, ["--test", `--test-concurrency=${concorrenza}`, ...elenco], {
+        const figlio = spawn(tsx, [...tsxArgs, "--test", "--test-reporter=tap", `--test-concurrency=${concorrenza}`, ...elenco], {
       cwd: RADICE,
       env: ambiente(),
       stdio: ["inherit", "pipe", "inherit"],
-      // ⚠️ `shell: true` su Windows e non è stile: da Node 20.12 `spawn` rifiuta
-      // i `.cmd` senza shell. Stessa ragione scritta in run-suite-group.mjs.
-      shell: process.platform === "win32",
+      // Niente `shell: true`: da Node 20.12 `spawn` rifiuta i `.cmd` senza
+      // shell, e con `node cli.mjs` la shell non serve più — su nessun SO.
+      shell: false,
     });
     let testo = "";
     figlio.stdout.setEncoding("utf8");

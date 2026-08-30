@@ -110,6 +110,7 @@ import { createBlendTools } from "@/features/editor/utils/editor-blend";
 import { createPixelTools } from "@/features/editor/utils/editor-pixel-tools";
 import { createQrCompositionTools } from "@/features/editor/utils/editor-qr-composition";
 import { createBulkTools } from "@/features/editor/utils/editor-bulk";
+import { createPresentazioneTools } from "@/features/editor/utils/editor-presentazione";
 import { createPaletteTools } from "@/features/editor/utils/editor-palette";
 import { createCollageTools } from "@/features/editor/utils/editor-collage";
 import { createStyleCropTools } from "@/features/editor/utils/editor-style-crop";
@@ -233,42 +234,6 @@ const buildEditor = ({
   // Dashboard V2: anteprima del progetto (SEMPRE pagina 1, come Canva) da
   // salvare in project.thumbnailUrl a ogni autosalvataggio. JPEG piccolo
   // (~400px, sfondo bianco) per non appesantire il DB.
-  const getThumbnail = async (): Promise<string> => {
-    const currentJson = JSON.stringify(canvas.toJSON(JSON_KEYS));
-    const pages = pagesRef.current.map((p) =>
-      p.id === activePageIdRef.current ? { ...p, json: currentJson } : p,
-    );
-    const first = pages[0];
-    if (!first?.json) return "";
-    const { renderPageToPng } = await import(
-      "@/features/editor/utils/page-render"
-    );
-    const ws = getWorkspace();
-    const w = ws?.width ?? 900;
-    return renderPageToPng(first.json, {
-      multiplier: Math.min(1, 420 / w),
-      format: "jpeg",
-      quality: 0.78,
-      background: "#ffffff",
-    });
-  };
-
-  // Modalità presentatore (V2): tutte le pagine come PNG per lo schermo
-  // intero. La pagina attiva viene serializzata al volo (come savePptx).
-  const getPresentationImages = async (): Promise<string[]> => {
-    const currentJson = JSON.stringify(canvas.toJSON(JSON_KEYS));
-    const pages = pagesRef.current.map((p) =>
-      p.id === activePageIdRef.current ? { ...p, json: currentJson } : p,
-    );
-    const { renderPageToPng } = await import(
-      "@/features/editor/utils/page-render"
-    );
-    const out: string[] = [];
-    for (const p of pages) {
-      out.push(await renderPageToPng(p.json, { multiplier: 1 }));
-    }
-    return out.filter(Boolean);
-  };
 
   const saveJson = async (filename?: string) => {
     const dataUrl = canvas.toJSON(JSON_KEYS);
@@ -322,6 +287,16 @@ const buildEditor = ({
     .find((object) => object.name === "clip");
   };
 
+
+  // Miniatura e pagine del presentatore vivono in `editor-presentazione.ts`
+  // (voce 266, igiene del tetto): due letture dello stesso documento, un solo
+  // posto per la regola «la pagina attiva si serializza al volo».
+  const { getThumbnail, getPresentationImages } = createPresentazioneTools({
+    canvas,
+    pagesRef,
+    activePageIdRef,
+    getWorkspace,
+  });
   const { importSvgAsLayers, importPsdAsLayers } = createImportBridge({
     canvas,
     getWorkspace,

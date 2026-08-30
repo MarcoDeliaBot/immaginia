@@ -47,7 +47,7 @@ cammina(RADICE);
 const CALLSITE = [
   "hooks/use-load-state.ts", "hooks/use-history.ts", "utils/carica-pagina.ts",
   "hooks/use-clipboard.ts", "utils/project-envelope.ts", "utils/pages.ts",
-  "utils/editor-pdf-export.ts", "utils/editor-bulk.ts", "utils/editor-commands.ts",
+  "utils/editor-pdf-export.ts", "utils/serie-export.ts", "utils/editor-commands.ts",
   "utils/page-render.ts", "utils/editor-shape-factories.ts",
 ];
 
