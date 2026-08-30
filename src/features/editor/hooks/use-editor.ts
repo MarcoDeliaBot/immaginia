@@ -31,14 +31,12 @@ import {
   transformText
 } from "@/features/editor/utils";
 import {
-  applicaBleed,
+  creaGridGuides,
   GridState,
   initGridGuides,
   isGuide,
-  makeGuide,
 } from "@/features/editor/utils/grid-guides";
 import { applyLockProps, isLocked } from "@/features/editor/utils/lock";
-import { assicuraMisureVere, sincronizzaMisureQuandoArrivanoIFont } from "@/features/editor/utils/caret-font-sync";
 import { attivaScalaProporzionaleSulleFoto } from "@/features/editor/utils/scala-proporzionale";
 import {
   apriModificaSfondo,
@@ -112,7 +110,6 @@ import { createBlendTools } from "@/features/editor/utils/editor-blend";
 import { createPixelTools } from "@/features/editor/utils/editor-pixel-tools";
 import { createQrCompositionTools } from "@/features/editor/utils/editor-qr-composition";
 import { createBulkTools } from "@/features/editor/utils/editor-bulk";
-import { createPresentazioneTools } from "@/features/editor/utils/editor-presentazione";
 import { createPaletteTools } from "@/features/editor/utils/editor-palette";
 import { createCollageTools } from "@/features/editor/utils/editor-collage";
 import { createStyleCropTools } from "@/features/editor/utils/editor-style-crop";
@@ -236,6 +233,42 @@ const buildEditor = ({
   // Dashboard V2: anteprima del progetto (SEMPRE pagina 1, come Canva) da
   // salvare in project.thumbnailUrl a ogni autosalvataggio. JPEG piccolo
   // (~400px, sfondo bianco) per non appesantire il DB.
+  const getThumbnail = async (): Promise<string> => {
+    const currentJson = JSON.stringify(canvas.toJSON(JSON_KEYS));
+    const pages = pagesRef.current.map((p) =>
+      p.id === activePageIdRef.current ? { ...p, json: currentJson } : p,
+    );
+    const first = pages[0];
+    if (!first?.json) return "";
+    const { renderPageToPng } = await import(
+      "@/features/editor/utils/page-render"
+    );
+    const ws = getWorkspace();
+    const w = ws?.width ?? 900;
+    return renderPageToPng(first.json, {
+      multiplier: Math.min(1, 420 / w),
+      format: "jpeg",
+      quality: 0.78,
+      background: "#ffffff",
+    });
+  };
+
+  // Modalità presentatore (V2): tutte le pagine come PNG per lo schermo
+  // intero. La pagina attiva viene serializzata al volo (come savePptx).
+  const getPresentationImages = async (): Promise<string[]> => {
+    const currentJson = JSON.stringify(canvas.toJSON(JSON_KEYS));
+    const pages = pagesRef.current.map((p) =>
+      p.id === activePageIdRef.current ? { ...p, json: currentJson } : p,
+    );
+    const { renderPageToPng } = await import(
+      "@/features/editor/utils/page-render"
+    );
+    const out: string[] = [];
+    for (const p of pages) {
+      out.push(await renderPageToPng(p.json, { multiplier: 1 }));
+    }
+    return out.filter(Boolean);
+  };
 
   const saveJson = async (filename?: string) => {
     const dataUrl = canvas.toJSON(JSON_KEYS);
@@ -289,16 +322,6 @@ const buildEditor = ({
     .find((object) => object.name === "clip");
   };
 
-
-  // Miniatura e pagine del presentatore vivono in `editor-presentazione.ts`
-  // (voce 266, igiene del tetto): due letture dello stesso documento, un solo
-  // posto per la regola «la pagina attiva si serializza al volo».
-  const { getThumbnail, getPresentationImages } = createPresentazioneTools({
-    canvas,
-    pagesRef,
-    activePageIdRef,
-    getWorkspace,
-  });
   const { importSvgAsLayers, importPsdAsLayers } = createImportBridge({
     canvas,
     getWorkspace,
@@ -439,75 +462,19 @@ const buildEditor = ({
   };
 
   // ── Griglia, guide e righelli (#55) ──────────────────────────────────────
-  const fireGridChanged = () => {
-    // notifica UI (footer, settings, righelli) che lo stato è cambiato
-    fireCanvasEvent(canvas, "gridguides:changed");
-    canvas.requestRenderAll();
-  };
-
-  const gridGuides = {
-    getGrid: () => gridRef.current,
-    setGrid: (patch: Partial<GridState>) => {
-      gridRef.current = { ...gridRef.current, ...patch };
-      // Modalita' stampa (voce 267): il bleed si comanda dal pannello e il
-      // suo rettangolo si ricostruisce in `applicaBleed` (grid-guides).
-      if (patch.bleedMm !== undefined) {
-        applicaBleed(canvas, getWorkspace(), patch.bleedMm);
-      }
-      fireGridChanged();
-    },
-    getSmartGuides: () => smartRef.current,
-    setSmartGuides: (on: boolean) => {
-      smartRef.current = on;
-      // Bug 7 (Marco 23/7): la scelta va PERSISTITA, altrimenti le guide di
-      // ancoraggio tornavano ad attivarsi a ogni ricarica ("non si possono
-      // togliere"). Ora resta spenta finché non la riaccendi.
-      try {
-        localStorage.setItem("imm-smart-guides", on ? "1" : "0");
-      } catch {}
-      fireGridChanged();
-    },
-    getRulersVisible: () => rulersRef.current,
-    setRulersVisible: (on: boolean) => {
-      rulersRef.current = on;
-      fireGridChanged();
-    },
-    getGuidesLocked: () => guidesLockedRef.current,
-    setGuidesLocked: (locked: boolean) => {
-      guidesLockedRef.current = locked;
-      canvas
-        .getObjects()
-        .filter(isGuide)
-        .forEach((g) => g.set({ selectable: !locked, evented: !locked }));
-      if (locked) canvas.discardActiveObject();
-      fireGridChanged();
-    },
-    addGuide: (orientation: "h" | "v", pos?: number) => {
-      const ws = getWorkspace();
-      if (!ws) return;
-      const fallback =
-        orientation === "v"
-          ? (ws.left ?? 0) + (ws.width ?? 0) / 2
-          : (ws.top ?? 0) + (ws.height ?? 0) / 2;
-      const guide = makeGuide(
-        orientation,
-        pos ?? fallback,
-        ws,
-        guidesLockedRef.current,
-      );
-      canvas.add(guide);
-      if (!guidesLockedRef.current) canvas.setActiveObject(guide);
-      canvas.requestRenderAll();
-    },
-    clearGuides: () => {
-      const gs = canvas.getObjects().filter(isGuide);
-      if (!gs.length) return;
-      gs.forEach((g) => canvas.remove(g));
-      canvas.discardActiveObject();
-      canvas.requestRenderAll();
-      save();
-    },
-  };
+  // Nono split (30/8): gli otto getter/setter sono scesi in `grid-guides.ts`,
+  // accanto al motore che governano. `fireCanvasEvent` viaggia con loro
+  // perché l'asserzione sugli eventi personalizzati resta una sola, qui.
+  const gridGuides = creaGridGuides({
+    canvas,
+    gridRef,
+    smartRef,
+    rulersRef,
+    guidesLockedRef,
+    getWorkspace,
+    save,
+    fireCanvasEvent,
+  });
 
   // ── Raggruppa / separa + Blocca (#60) ────────────────────────────────────
   const groupSelection = () => {
@@ -1703,12 +1670,18 @@ const buildEditor = ({
         }
       });
       canvas.renderAll();
-      // I font web (fontsource) si scaricano SOLO quando servono: fino ad allora
-      // la tela mostra un ripiego, e Fabric ne archivia le larghezze sotto il nome
-      // della famiglia VERA — da cui il caret fuori posto (voce 144-C). Questo è
-      // IL PUNTO D'USO: si attende il file, si buttano quelle larghezze e si
-      // rimisura. Stessa attesa di prima, con in più la rimisura.
-      void assicuraMisureVere(canvas, value);
+      // I font web (fontsource) si scaricano SOLO quando servono: senza questo
+      // la tela mostrerebbe un ripiego finché il font non è pronto. Lo carichiamo
+      // e ri-renderizziamo appena disponibile — così ogni famiglia (Cormorant
+      // Garamond compreso) appare subito corretta.
+      if (typeof document !== "undefined" && document.fonts?.load) {
+        Promise.all([
+          document.fonts.load(`16px "${value}"`),
+          document.fonts.load(`700 16px "${value}"`),
+        ])
+          .then(() => canvas.requestRenderAll())
+          .catch(() => {});
+      }
     },
     changeFillColor: (value: string) => {
       setFillColor(value);
@@ -1969,7 +1942,7 @@ export const useEditor = ({
   const [strokeDashArray, setStrokeDashArray] = useState<number[]>(STROKE_DASH_ARRAY);
 
   // Stato griglia/guide/righelli (#55-#56) — refs: letti dal motore a ogni render
-  const gridRef = useRef<GridState>({ mode: "off", size: 50, snap: true, unita: "px", bleedMm: 0 });
+  const gridRef = useRef<GridState>({ mode: "off", size: 50, snap: true });
   // Guide di ancoraggio persistite (bug 7): se le hai spente, restano spente.
   const smartRef = useRef(
     typeof window !== "undefined" &&
@@ -2177,8 +2150,6 @@ export const useEditor = ({
           initialCanvas.getObjects().find((o) => o.name === "clip"),
       });
 
-      // Voce 144-C: i font pigri arrivano DOPO, e le misure del testo — caret compreso — vanno rifatte (`utils/caret-font-sync.ts`).
-      const staccaFont = sincronizzaMisureQuandoArrivanoIFont(initialCanvas);
       // Testo dentro le forme col doppio click (Marco 19/7). Il motore arriva
       // differito ma il canvas NON diventa interattivo prima che i suoi otto
       // gestori siano installati: `installShapeTextWhenReady` (shape-text.ts)
@@ -2186,7 +2157,7 @@ export const useEditor = ({
       // e SOLO ALLORA — via `onReady` — espone il canvas e semina la cronologia.
       // Nessuna corsa sul primo gesto (doppio clic o F2); il ritorno è il
       // cleanup dello smontaggio, eseguito una volta sola.
-      const staccaForme = installShapeTextWhenReady(initialCanvas, {
+      return installShapeTextWhenReady(initialCanvas, {
         skipSave,
         onReady: () => {
           setCanvas(initialCanvas);
@@ -2197,7 +2168,6 @@ export const useEditor = ({
           setHistoryIndex(0);
         },
       });
-      return () => (staccaFont(), staccaForme());
     },
     [
       canvasHistory, // No need, this is from useRef

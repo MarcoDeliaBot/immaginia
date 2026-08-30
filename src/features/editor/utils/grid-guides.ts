@@ -1,4 +1,5 @@
 import { fabric } from "fabric";
+import type { MutableRefObject } from "react";
 
 import { applyLockProps } from "@/features/editor/utils/lock";
 import { applyCurve } from "@/features/editor/utils/text-effects";
@@ -1075,5 +1076,108 @@ export const initGridGuides = (
     canvas.off("object:rotating", onRotating);
     canvas.off("mouse:up", onMouseUp);
     canvas.off("object:added", onAdded);
+  };
+};
+
+// ─────────────────────────────────────────────────────────────────────────────
+// NONO SPLIT DI `use-editor.ts` (30/8) — LA PORTA DI GRIGLIA E GUIDE.
+//
+// Il motore stava già qui; l'API che l'editor espone al resto dell'app — gli
+// otto getter/setter di griglia, guide di ancoraggio, righelli e lucchetto —
+// stava invece dentro l'hook, che ha un budget bloccante ed era sopra il
+// tetto. Le due metà dello stesso concetto vivono ora nello stesso file: chi
+// aggiunge un'opzione di griglia non deve più scegliere in quale dei due
+// aprirla.
+//
+// L'unica dipendenza non ovvia è `fireCanvasEvent`: gli eventi personalizzati
+// di Fabric richiedono un'asserzione, e quella asserzione resta UNA SOLA, in
+// `use-editor.ts`, dove è stata scritta e spiegata. Qui si riceve, non si
+// riscrive.
+// ─────────────────────────────────────────────────────────────────────────────
+
+export interface GridGuidesDeps {
+  canvas: fabric.Canvas;
+  gridRef: MutableRefObject<GridState>;
+  smartRef: MutableRefObject<boolean>;
+  rulersRef: MutableRefObject<boolean>;
+  guidesLockedRef: MutableRefObject<boolean>;
+  getWorkspace: () => fabric.Object | undefined;
+  save: (skip?: boolean) => void;
+  fireCanvasEvent: (canvas: fabric.Canvas, name: string) => void;
+}
+
+export const creaGridGuides = ({
+  canvas,
+  gridRef,
+  smartRef,
+  rulersRef,
+  guidesLockedRef,
+  getWorkspace,
+  save,
+  fireCanvasEvent,
+}: GridGuidesDeps) => {
+  const fireGridChanged = () => {
+    // notifica UI (footer, settings, righelli) che lo stato è cambiato
+    fireCanvasEvent(canvas, "gridguides:changed");
+    canvas.requestRenderAll();
+  };
+
+  return {
+    getGrid: () => gridRef.current,
+    setGrid: (patch: Partial<GridState>) => {
+      gridRef.current = { ...gridRef.current, ...patch };
+      fireGridChanged();
+    },
+    getSmartGuides: () => smartRef.current,
+    setSmartGuides: (on: boolean) => {
+      smartRef.current = on;
+      // Bug 7 (Marco 23/7): la scelta va PERSISTITA, altrimenti le guide di
+      // ancoraggio tornavano ad attivarsi a ogni ricarica ("non si possono
+      // togliere"). Ora resta spenta finché non la riaccendi.
+      try {
+        localStorage.setItem("imm-smart-guides", on ? "1" : "0");
+      } catch {}
+      fireGridChanged();
+    },
+    getRulersVisible: () => rulersRef.current,
+    setRulersVisible: (on: boolean) => {
+      rulersRef.current = on;
+      fireGridChanged();
+    },
+    getGuidesLocked: () => guidesLockedRef.current,
+    setGuidesLocked: (locked: boolean) => {
+      guidesLockedRef.current = locked;
+      canvas
+        .getObjects()
+        .filter(isGuide)
+        .forEach((g) => g.set({ selectable: !locked, evented: !locked }));
+      if (locked) canvas.discardActiveObject();
+      fireGridChanged();
+    },
+    addGuide: (orientation: "h" | "v", pos?: number) => {
+      const ws = getWorkspace();
+      if (!ws) return;
+      const fallback =
+        orientation === "v"
+          ? (ws.left ?? 0) + (ws.width ?? 0) / 2
+          : (ws.top ?? 0) + (ws.height ?? 0) / 2;
+      const guide = makeGuide(
+        orientation,
+        pos ?? fallback,
+        ws,
+        guidesLockedRef.current,
+      );
+      canvas.add(guide);
+      if (!guidesLockedRef.current) canvas.setActiveObject(guide);
+      canvas.requestRenderAll();
+    },
+    clearGuides: () => {
+      const gs = canvas.getObjects().filter(isGuide);
+      if (!gs.length) return;
+      gs.forEach((g) => canvas.remove(g));
+      canvas.discardActiveObject();
+      canvas.requestRenderAll();
+      save();
+    },
   };
 };
