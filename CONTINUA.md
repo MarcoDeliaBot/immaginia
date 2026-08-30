@@ -34,9 +34,12 @@ conferma `project.create` dello stesso utente; il 24/8 è stata pubblicata come
 template e il 25/8 come design. Il JSON non è vuoto: una pagina 1080×1080,
 12 oggetti, una fotografia Unsplash e i testi «Immaginia» e «Just do it!».
 Perciò **non è stata cancellata**. Il backup integrale della riga, con autore e
-traccia attività, è in `docs/backup-template-3b52574b.json`. Resta da decidere
-se riparare la miniatura JPEG mancante o togliere consapevolmente il progetto
-dal catalogo; nessuna delle due azioni è stata autorizzata da questa indagine.
+traccia attività, è in `docs/backup-template-3b52574b.json`. Marco ha poi scelto
+«RIPARA»: il render nell'editor vero ha conservato 12/12 oggetti e la fotografia
+Unsplash, e la produzione ha aggiornato soltanto `thumbnailUrl` sull'id esatto.
+Verifica finale: `200 image/jpeg` (42.331 byte), 56/56 immagini complete in
+`/modelli`, zero SVG, zero 404 e zero errori console; JSON identico al backup e
+`updatedAt` invariato.
 
 ## 26 agosto 2026 — voce 176: i blocchi di contenuto traslocano sotto i Testi
 

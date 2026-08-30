@@ -1501,6 +1501,16 @@ in `docs/backup-template-3b52574b.json`; **NON cancellata** perché non è junk:
 testi «Immaginia» e «Just do it!». La miniatura punta a un JPEG mancante, ma
 il contenuto del progetto è sensato.
 
+**Chiusura completa 30 agosto — scheda `3b52574b` RIPARATA.** Marco ha scelto
+«RIPARA»: render nell'editor vero, JPEG versionato da 42.331 byte e POST di
+produzione per l'id esatto. Esito: 1 riga aggiornata, 0 non trovate, 0 non
+riconosciute, 0 guardie fallite, cache invalidata; `rimaste: []` e
+`miniatureNoteRotte: []`. Controprova nel Chrome di Marco: **56/56 immagini
+complete, zero rotte, zero incomplete, zero errori console**; la miniatura
+risponde `200 image/jpeg` (506×506). Il JSON vivo è identico byte per byte al
+backup: 12 oggetti e fotografia Unsplash presenti, `updatedAt` invariato.
+**Tutte le righe template sono ora servibili: zero SVG e zero 404.**
+
 ## ✅ 26 AGOSTO — voce 229 chiusa: la foto cancellata non torna più da sola
 
 <!-- changelog: si · 2026-08-26 -->
