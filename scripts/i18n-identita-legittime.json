@@ -3325,5 +3325,18 @@
   ],
   "review.areaTool": [
     "it"
+  ],
+  "serie.formato": [
+    "ca",
+    "da",
+    "de",
+    "fr",
+    "hr",
+    "mt",
+    "no",
+    "sv",
+    "pl",
+    "ro",
+    "sl"
   ]
 }

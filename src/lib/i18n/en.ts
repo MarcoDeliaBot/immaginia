@@ -620,6 +620,21 @@ export const en = {
   "review.comparePrima": "Before",
   "review.compareDopo": "After",
   "review.currentVersion": "Current version",
+  "serie.titolo": "Bulk generation from CSV",
+  "serie.desc": "The open project is the template: one CSV row = one file. The ZIP is downloaded, nothing gets published.",
+  "serie.scegli": "Choose the CSV file",
+  "serie.righe": "Rows",
+  "serie.campi": "Fields in the model",
+  "serie.formato": "Format",
+  "serie.anteprima": "Preview with the first row",
+  "serie.genera": "Generate the ZIP",
+  "serie.inCorso": "Row {n} of {totale}…",
+  "serie.fatto": "ZIP downloaded: {n} files.",
+  "serie.erroreCampi": "Fields missing from the CSV: {campi}",
+  "serie.erroreRighe": "Too many rows: the cap is 100 per run.",
+  "serie.erroreCsv": "File not readable as CSV: the first row must hold the field names.",
+  "serie.erroreGenera": "Generation failed midway: the canvas has been restored, try again.",
+  "serie.annulla": "Close",
 } as const;
 
 export type TranslationKey = keyof typeof en;

@@ -4874,7 +4874,6 @@ const CODA_CANONICA = [
   { voce: 261, nome: "catalogo template a categorie di mercato", stato: "Il catalogo template si espande: categorie di mercato, generato a griglia, con foto vere", pubblica: null },
   { voce: 263, nome: "link veloce al progetto pubblicato", stato: "Nel toast di pubblicazione, il link veloce per aprire il progetto pubblicato", pubblica: null },
   { voce: 264, nome: "admin stili anteprima e collassabile", stato: "Admin, stili di testo: anteprima in tempo reale e sezione collassabile", pubblica: null },
-  { voce: 266, nome: "generazione in serie da csv", stato: "Generazione in serie: modello + CSV = cento file pronti", pubblica: null },
   { voce: 267, nome: "modalità stampa unità bleed guide", stato: "Modalità stampa: unità mm/pollici, bleed e guide trascinabili", pubblica: null },
   { voce: 269, nome: "app hub nucleo condiviso", stato: "Le app dell'Hub: nucleo condiviso e roadmap successive", pubblica: null },
   { voce: 271, nome: "freeframe revisione video self-hosted", stato: "FreeFrame: la revisione video self-hosted, accanto a Immaginia", pubblica: null },
