@@ -23,6 +23,7 @@ import {
 import { esploraGalleria } from "@/lib/server/feed-esplora";
 import { isDuplicateRecentComment } from "@/lib/server/social-integrity";
 import { statoModerazione } from "@/lib/server/moderazione";
+import { ritiraPubblicazione } from "@/lib/server/ritiro-pubblicazione";
 import {
   notificheDaLeggere,
   notifichePerUtente,
@@ -392,11 +393,13 @@ const app = new Hono()
       const id = c.get("authUser").token?.id;
       if (!id) return c.json({ error: "Unauthorized" }, 401);
       const { projectId } = c.req.valid("param");
+      // Il ritiro vive in ritiro-pubblicazione.ts (voce 272, M3): la DELETE
+      // più le cache d'anteprima buttate — chi ritira si aspetta che sparisca,
+      // non che la miniatura resti servita per un'ora. Un guasto della sola
+      // invalidazione NON diventa 503: il ritiro c'è stato.
+      let esito: { anteprimeInvalidate: boolean };
       try {
-        await db.execute(sql`
-          DELETE FROM "public_design"
-          WHERE "projectId" = ${projectId} AND "userId" = ${id}
-        `);
+        esito = await ritiraPubblicazione(projectId, id);
       } catch {
         return c.json({ error: "unavailable" }, 503);
       }
@@ -415,7 +418,11 @@ const app = new Hono()
         console.error("[social] ritirato ma cache anteprima non svuotata", e);
       }
       logActivity(id, "design.unpublish", projectId);
-      return c.json({ ok: true, published: false });
+      return c.json({
+        ok: true,
+        published: false,
+        anteprimeInvalidate: esito.anteprimeInvalidate,
+      });
     },
   )
   // ── MI PIACE: aggiungi (login) ──

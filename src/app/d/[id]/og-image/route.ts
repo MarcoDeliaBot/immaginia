@@ -6,6 +6,7 @@
 import { sql } from "drizzle-orm";
 
 import { db } from "@/db/drizzle";
+import { TAG_OG_DESIGN } from "@/lib/server/anteprima-design-cache";
 import { cachedPublicRead, TTL_IMMAGINE } from "@/lib/server/cached-read";
 import { nienteDemo } from "@/lib/server/demo-sql";
 
@@ -14,8 +15,10 @@ import { nienteDemo } from "@/lib/server/demo-sql";
 // nuova, deploy, scadenza — si rileggeva dal DB una colonna che contiene
 // l'immagine intera in base64. E' la lettura piu' pesante fra le pubbliche,
 // quindi vale la pena presidiarla anche a monte.
+// Il nome è anche il TAG della cache, e vive in anteprima-design-cache.ts:
+// il ritiro dalla pubblicazione lo butta (voce 272, M3).
 const leggiMiniatura = cachedPublicRead(
-  "design-og",
+  TAG_OG_DESIGN,
   async (id: string) => {
     const r: any = await db.execute(sql`
       SELECT "thumbnailUrl" FROM "public_design"
