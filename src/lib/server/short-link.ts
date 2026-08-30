@@ -97,3 +97,25 @@ import { revalidateTag } from "next/cache";
 /** Invalida la cache delle destinazioni: la creazione di un codice la chiama,
     cosi' un link appena creato non resta mai fermo su un 404 in cache. */
 export const invalidaShortLink = () => revalidateTag("short-link");
+
+// ── VOCE 270: IL CSV DELL'ANALISI CON URL ASSOLUTI ──────────────────────────
+// Marco scarica questo file nei suoi report: un percorso nudo lì è una riga da
+// ricostruire a mano ogni volta. Le due colonne («link» e «destinazione») sono
+// URL interi costruiti sull'origine della richiesta. Puro: preso in prova con
+// origini finte, senza toccare la rotta.
+export interface RigaAnalisi {
+  code: string;
+  target: string;
+  clicks: number;
+  uniche: number;
+  createdAt: string;
+}
+
+export const csvAnalisi = (righe: RigaAnalisi[], origine: string): string =>
+  [
+    "codice,link,destinazione,clic,visite_uniche,creato",
+    ...righe.map(
+      (d) =>
+        `${d.code},${origine}/s/${d.code},${origine}${d.target},${d.clicks},${d.uniche},${d.createdAt}`,
+    ),
+  ].join("\n");
