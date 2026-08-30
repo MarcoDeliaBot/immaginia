@@ -1,0 +1,126 @@
+[
+  {
+    "data": "2026-08-30T09:56:12.1695581Z",
+    "fase": "riparazione-seed-produzione",
+    "httpStatus": 200,
+    "motivoRigheRimaste": "richiede-ids-espliciti: righe nate direttamente nel database, senza corrispondenza col seed per nome e dimensioni",
+    "risposta": {
+      "ok": true,
+      "modelliNelSeed": 22,
+      "righeAggiornate": 0,
+      "aggiornate": [],
+      "rimaste": [
+        {
+          "id": "d1c0317e-8d03-419b-9970-b2f11b8adae5",
+          "name": "Storia · Saldi -40%",
+          "width": 1080,
+          "height": 1920
+        },
+        {
+          "id": "efc84cc3-3063-411c-b9eb-8e1151f8c5dd",
+          "name": "Volantino · Grande apertura",
+          "width": 1240,
+          "height": 1748
+        },
+        {
+          "id": "18cf1245-12c5-45f1-ba60-898f6691530d",
+          "name": "Slide · Pitch 16:9",
+          "width": 1920,
+          "height": 1080
+        },
+        {
+          "id": "9bb1bc82-cd7d-46c8-a5a2-6dae607fa5b1",
+          "name": "Copertina · Podcast",
+          "width": 1080,
+          "height": 1080
+        },
+        {
+          "id": "505b555e-7481-4618-ad53-1586371aca75",
+          "name": "Menù del giorno · A4",
+          "width": 1240,
+          "height": 1754
+        }
+      ],
+      "cacheInvalidata": true
+    }
+  },
+  {
+    "data": "2026-08-30T10:12:47.8372665Z",
+    "fase": "riparazione-ids-produzione",
+    "httpStatus": 200,
+    "ids": [
+      "d1c0317e-8d03-419b-9970-b2f11b8adae5",
+      "efc84cc3-3063-411c-b9eb-8e1151f8c5dd",
+      "18cf1245-12c5-45f1-ba60-898f6691530d",
+      "9bb1bc82-cd7d-46c8-a5a2-6dae607fa5b1",
+      "505b555e-7481-4618-ad53-1586371aca75"
+    ],
+    "risposta": {
+      "ok": true,
+      "modalita": "ids-espliciti",
+      "idsRichiesti": [
+        "d1c0317e-8d03-419b-9970-b2f11b8adae5",
+        "efc84cc3-3063-411c-b9eb-8e1151f8c5dd",
+        "18cf1245-12c5-45f1-ba60-898f6691530d",
+        "9bb1bc82-cd7d-46c8-a5a2-6dae607fa5b1",
+        "505b555e-7481-4618-ad53-1586371aca75"
+      ],
+      "modelliNelSeed": 22,
+      "righeAggiornate": 5,
+      "aggiornate": [
+        {
+          "id": "d1c0317e-8d03-419b-9970-b2f11b8adae5",
+          "name": "Storia · Saldi -40%"
+        },
+        {
+          "id": "efc84cc3-3063-411c-b9eb-8e1151f8c5dd",
+          "name": "Volantino · Grande apertura"
+        },
+        {
+          "id": "18cf1245-12c5-45f1-ba60-898f6691530d",
+          "name": "Slide · Pitch 16:9"
+        },
+        {
+          "id": "9bb1bc82-cd7d-46c8-a5a2-6dae607fa5b1",
+          "name": "Copertina · Podcast"
+        },
+        {
+          "id": "505b555e-7481-4618-ad53-1586371aca75",
+          "name": "Menù del giorno · A4"
+        }
+      ],
+      "giaServibili": [],
+      "nonTrovate": [],
+      "nonRiconosciuti": [],
+      "rimaste": [],
+      "cacheInvalidata": true
+    }
+  },
+  {
+    "data": "2026-08-30T10:14:32.5745882Z",
+    "fase": "verifica-live-finale",
+    "modelli": {
+      "httpStatus": 200,
+      "svgNelSorgente": 0,
+      "cardVisibili": 35
+    },
+    "seed": {
+      "righeTrovate": 22,
+      "http200ImageJpeg": 22,
+      "mancanti": 0
+    },
+    "cinqueIds": {
+      "http200ImageJpeg": 5,
+      "problemi": 0
+    },
+    "storiaSaldi40": {
+      "fotoPresenteNelRenderLocale": true,
+      "fotoPresenteNellaJpegDiProduzione": true
+    },
+    "segnalazioneFuoriPerimetro191": {
+      "id": "3b52574b-17b1-4fb5-810e-f994f1ff5652",
+      "nome": "Progetto senza titolo",
+      "problema": "redirect a file JPEG mancante (404), non SVG e non una delle cinque righe autorizzate; nessuna modifica eseguita"
+    }
+  }
+]
