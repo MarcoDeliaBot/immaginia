@@ -8,8 +8,9 @@
 // Il render è insieme la miniatura e la PROVA che le coordinate esistono
 // davvero: queste cinque tele arrivano dall'export della tabella `project` di
 // produzione, e nessuno su questa macchina le aveva mai viste rendere.
-// Nessuna foto da incorporare: sono tutte testo e forme (lo fissa
-// tests/modelli-database.test.ts).
+// Le tele vengono caricate intere: in particolare Storia · Saldi -40% deve
+// conservare l'oggetto foto della voce 258. Il marker viene verificato prima
+// del render, così una regressione non può produrre una miniatura senza foto.
 import { readFileSync, writeFileSync, mkdirSync } from "node:fs";
 import { chromium } from "playwright";
 
@@ -30,6 +31,12 @@ const esegui = async () => {
   const esiti = [];
   for (const t of TEMPLATES) {
     const json = readFileSync(t.file, "utf-8");
+    if (
+      t.slug === "storia-saldi-40" &&
+      !json.includes("obj_foto258-storia-saldi-40")
+    ) {
+      throw new Error("Storia · Saldi -40% ha perso la foto della voce 258");
+    }
     const attesi = JSON.parse(json).objects.length;
     let esito = null;
     // due tentativi con una pagina nuova: il dev server sotto carico può

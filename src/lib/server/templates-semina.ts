@@ -36,7 +36,10 @@ import { rowsOf } from "@/lib/server/sql-rows";
 //    (misurate sul vivo: 5, nate direttamente nel database — da questa
 //    macchina il loro contenuto non si vede): id e nome, mai il contenuto,
 //    così chi lancia il comando sa esattamente che cosa resta da rifare a
-//    mano dall'editor.
+//    mano dall'editor. Passando una lista esplicita di id, invece, si usano
+//    le miniature rese dall'editor vero e versionate nei built-in: anche in
+//    quel caso si aggiorna SOLO `thumbnailUrl`, SOLO finché è SVG. Il json
+//    della tela (foto comprese) non entra mai nell'UPDATE.
 //
 // ⚠️ CHI SCRIVE LE MINIATURE BUTTA LA CACHE (26/8). La rotta
 // `/api/img/template/[id]` legge attraverso `cachedPublicRead` con TTL di
@@ -193,7 +196,7 @@ export const seminaBuiltins = async () => {
   };
 };
 
-export const riparaMiniatureSeed = async () => {
+export const riparaMiniatureSeed = async (idsEspliciti: string[] = []) => {
   const seed = (await import("@/data/templates-seed.json")).default as Array<{
     name: string;
     width: number;
@@ -202,7 +205,13 @@ export const riparaMiniatureSeed = async () => {
   }>;
   let righeAggiornate = 0;
   const aggiornate: Array<{ id: string; name: string }> = [];
-  for (const t of seed) {
+  const richiesti = [...new Set(idsEspliciti)];
+  const perId = richiesti.length > 0;
+  const giaServibili: Array<{ id: string; name: string }> = [];
+  const nonTrovate: string[] = [];
+  const nonRiconosciuti: string[] = [];
+
+  for (const t of perId ? [] : seed) {
     // Se qualcuno riportasse il file ai vecchi SVG, questa rotta NON deve
     // scrivere un data-URI nel database: solo percorsi nostri.
     if (!t.thumbnailUrl.startsWith("/") || t.thumbnailUrl.startsWith("//")) {
@@ -224,6 +233,57 @@ export const riparaMiniatureSeed = async () => {
       aggiornate.push({ id: riga.id, name: riga.name });
     }
   }
+
+  if (perId) {
+    const { BUILTIN_TEMPLATES } = await import(
+      "@/features/editor/data/builtin-templates"
+    );
+    const versionati = new Map(BUILTIN_TEMPLATES.map((t) => [t.id, t]));
+    for (const id of richiesti) {
+      const t = versionati.get(id);
+      // Un id arbitrario non può trasformare questa rotta in un editor: si
+      // riparano solo righe per cui esiste una miniatura resa e versionata.
+      if (
+        !t ||
+        !t.thumbnailUrl.startsWith("/") ||
+        t.thumbnailUrl.startsWith("//")
+      ) {
+        nonRiconosciuti.push(id);
+        continue;
+      }
+      const scritto = rowsOf(
+        await db.execute(sql`
+          UPDATE "project"
+          SET "thumbnailUrl" = ${t.thumbnailUrl}
+          WHERE "id" = ${id}
+            AND "isTemplate" = true
+            AND "deletedAt" IS NULL
+            AND "thumbnailUrl" LIKE ${SVG}
+          RETURNING "id", "name"
+        `),
+      ) as Array<{ id: string; name: string }>;
+      if (scritto.length > 0) {
+        righeAggiornate += scritto.length;
+        aggiornate.push(...scritto);
+        continue;
+      }
+      const stato = rowsOf(
+        await db.execute(sql`
+          SELECT "id", "name",
+            ("thumbnailUrl" LIKE ${SVG}) AS "ancoraSvg"
+          FROM "project"
+          WHERE "id" = ${id}
+            AND "isTemplate" = true
+            AND "deletedAt" IS NULL
+        `),
+      )[0] as { id: string; name: string; ancoraSvg: boolean } | undefined;
+      if (!stato) nonTrovate.push(id);
+      else if (!stato.ancoraSvg) {
+        giaServibili.push({ id: stato.id, name: stato.name });
+      }
+    }
+  }
+
   const rimaste = rowsOf(
     await db.execute(sql`
       SELECT "id", "name", "width", "height"
@@ -233,12 +293,26 @@ export const riparaMiniatureSeed = async () => {
         AND "thumbnailUrl" LIKE ${SVG}
     `),
   ) as Array<{ id: string; name: string; width: number; height: number }>;
+  const idsVersionati = new Set(
+    (await import("@/features/editor/data/builtin-templates")).BUILTIN_TEMPLATES.map(
+      (t) => t.id,
+    ),
+  );
+  const rimasteConMotivo = rimaste.map((riga) => ({
+    ...riga,
+    motivo: idsVersionati.has(riga.id)
+      ? "richiede-ids-espliciti"
+      : "nessuna-corrispondenza-seed-per-nome-e-dimensioni",
+  }));
   const cacheInvalidata = buttaCacheMiniature();
   return {
+    modalita: perId ? "ids-espliciti" : "seed",
+    ...(perId ? { idsRichiesti: richiesti } : {}),
     modelliNelSeed: seed.length,
     righeAggiornate,
     aggiornate,
-    rimaste,
+    ...(perId ? { giaServibili, nonTrovate, nonRiconosciuti } : {}),
+    rimaste: rimasteConMotivo,
     cacheInvalidata,
   };
 };

@@ -69,7 +69,7 @@ M.module("next/cache", {
 
 type Semina = {
   seminaBuiltins: () => Promise<Record<string, unknown>>;
-  riparaMiniatureSeed: () => Promise<Record<string, unknown>>;
+  riparaMiniatureSeed: (ids?: string[]) => Promise<Record<string, unknown>>;
 };
 
 const pulisci = () => {
@@ -151,6 +151,32 @@ test("quando l'invalidazione riesce, il chiamante lo legge nell'esito", async ()
   const { riparaMiniatureSeed } = (await import(SEMINA)) as Semina;
   const esito = await riparaMiniatureSeed();
   assert.equal(esito.cacheInvalidata, true);
+});
+
+test("gli id espliciti riparano la miniatura versionata senza passare dal seed", async () => {
+  pulisci();
+  const { riparaMiniatureSeed } = (await import(SEMINA)) as Semina;
+  const STORIA = "d1c0317e-8d03-419b-9970-b2f11b8adae5";
+  // UPDATE per id riuscito; SELECT finale: nessun SVG residuo.
+  risposte = [[{ id: STORIA, name: "Storia · Saldi -40%" }], []];
+  const esito = await riparaMiniatureSeed([STORIA, STORIA]);
+  assert.equal(esito.modalita, "ids-espliciti");
+  assert.deepEqual(esito.idsRichiesti, [STORIA]);
+  assert.equal(esito.righeAggiornate, 1);
+  assert.deepEqual(esito.aggiornate, [
+    { id: STORIA, name: "Storia · Saldi -40%" },
+  ]);
+  assert.equal(registro.at(-1), "revalidate:template-thumb");
+});
+
+test("la riparazione per id può scrivere SOLO thumbnailUrl", () => {
+  const sorgente = readFileSync(f("src/lib/server/templates-semina.ts"), "utf8");
+  const blocco = sorgente.slice(
+    sorgente.indexOf('UPDATE "project"', sorgente.indexOf("if (perId)")),
+    sorgente.indexOf('RETURNING "id", "name"', sorgente.indexOf("if (perId)")),
+  );
+  assert.match(blocco, /SET "thumbnailUrl"/);
+  assert.doesNotMatch(blocco, /SET "json"|SET "name"|"updatedAt"\s*=/);
 });
 
 test("il tag vive in UN posto solo e gli altri lo importano", () => {

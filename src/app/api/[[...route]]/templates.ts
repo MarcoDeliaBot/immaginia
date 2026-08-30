@@ -198,11 +198,28 @@ const app = new Hono()
     if (!hasSetupKey(c) && !(await isSuperuser(c))) {
       return c.json({ error: "Unauthorized" }, 401);
     }
+    const parametroIds = c.req.query("ids");
+    let ids: string[] = [];
+    if (parametroIds !== undefined) {
+      ids = [...new Set(parametroIds.split(",").map((id) => id.trim()))];
+      const uuid =
+        /^[0-9a-f]{8}-[0-9a-f]{4}-[1-5][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
+      if (
+        ids.length === 0 ||
+        ids.length > 50 ||
+        ids.some((id) => !uuid.test(id))
+      ) {
+        return c.json(
+          { error: "invalid-ids", spiegazione: "ids deve contenere da 1 a 50 UUID separati da virgole" },
+          422,
+        );
+      }
+    }
     try {
       const { riparaMiniatureSeed } = await import(
         "@/lib/server/templates-semina"
       );
-      return c.json({ ok: true, ...(await riparaMiniatureSeed()) });
+      return c.json({ ok: true, ...(await riparaMiniatureSeed(ids)) });
     } catch (e) {
       return c.json({ ok: false, error: String(e).slice(0, 300) }, 500);
     }

@@ -6,7 +6,7 @@
 //   3. node scripts/banco-191.mjs
 import { readFileSync } from "fs";
 
-const BASE = "http://127.0.0.1:3220";
+const BASE = process.env.BANCO_BASE ?? "http://127.0.0.1:3220";
 const FINTO = "http://127.0.0.1:4499/sql";
 const CHIAVE = "banco";
 const H = { "x-admin-key": CHIAVE, "Content-Type": "application/json" };
@@ -38,7 +38,7 @@ const api = async (percorso, init) => {
     if (r.status !== 404 || tentativo === 3) {
       let j = null;
       try { j = JSON.parse(corpo); } catch {}
-      return { status: r.status, j, corpo };
+      return { status: r.status, j, corpo, contentType: r.headers.get("content-type") };
     }
     await new Promise((fine) => setTimeout(fine, 2000));
   }
@@ -50,7 +50,11 @@ check(mig.status === 200 && mig.j?.ok === true, `migrazioni applicate (${mig.sta
 
 // ── 2) RIPRODUZIONE: le righe nascono come le aveva fatte il vecchio seed
 // one-shot (4bcefa87): miniature SVG generate al volo, PRIMA della regola.
-const vecchio = JSON.parse(readFileSync("C:/tmp/seed-vecchio.json", "utf8"));
+const seedAttuale = JSON.parse(readFileSync("src/data/templates-seed.json", "utf8"));
+const vecchio = seedAttuale.map((t) => ({
+  ...t,
+  thumbnailUrl: `data:image/svg+xml,${encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="${t.width}" height="${t.height}"/>`)}`,
+}));
 await sql(
   `INSERT INTO "user" ("id", "name", "email", "handle") VALUES ('vecchio-seed', 'Seed vecchio', 'vecchio@banco.local', 'vecchio')
    ON CONFLICT ("id") DO NOTHING`,
@@ -73,16 +77,69 @@ const contPrima = await sql(
 const svgPrima = Number(contPrima[0][0]);
 check(svgPrima === vecchio.length, `PRIMA (guasto riprodotto): ${svgPrima} miniature SVG su ${vecchio.length} righe seminate`);
 
-// la LETTURA rifiuta l'SVG: la card è rotta, come in produzione
-const idTest = vecchio[0].id;
-const imgPrima = await api(`/api/img/template/${idTest}`);
-check(imgPrima.status !== 200, `PRIMA: /api/img/template rifiuta l'SVG (${imgPrima.status})`);
+// La 228 protegge comunque la card convertendo il vecchio SVG al volo; qui si
+// misura il debito alla fonte nel DB, perché la cache della rotta immagine può
+// legittimamente conservare il risultato di un giro precedente del banco.
+const idTest = "vecchio-seed-0";
 
-// ── 3) LA CURA: la riparazione del seed (nome+misure) e la semina dei built-in
+// Le cinque righe nate direttamente nel DB: stessi UUID del vivo, miniature
+// SVG, ma JSON attuale completo. La Storia contiene già la foto della 258.
+const CINQUE = [
+  ["d1c0317e-8d03-419b-9970-b2f11b8adae5", "Storia · Saldi -40%", 1080, 1920, "src/features/editor/data/templates/storia-saldi-40.json"],
+  ["efc84cc3-3063-411c-b9eb-8e1151f8c5dd", "Volantino · Grande apertura", 1240, 1748, "src/features/editor/data/templates/volantino-grande-apertura.json"],
+  ["18cf1245-12c5-45f1-ba60-898f6691530d", "Slide · Pitch 16:9", 1920, 1080, "src/features/editor/data/templates/slide-pitch-16-9.json"],
+  ["9bb1bc82-cd7d-46c8-a5a2-6dae607fa5b1", "Copertina · Podcast", 1080, 1080, "src/features/editor/data/templates/copertina-podcast.json"],
+  ["505b555e-7481-4618-ad53-1586371aca75", "Menù del giorno · A4", 1240, 1754, "src/features/editor/data/templates/menu-del-giorno-a4.json"],
+];
+const jsonPrima = new Map();
+for (const [id, name, width, height, file] of CINQUE) {
+  const json = readFileSync(file, "utf8").trim();
+  jsonPrima.set(id, json);
+  await sql(
+    `INSERT INTO "project"
+       ("id", "name", "userId", "json", "width", "height", "thumbnailUrl",
+        "isTemplate", "isPro", "createdAt", "updatedAt")
+     VALUES (${esc(id)}, ${esc(name)}, 'vecchio-seed', ${esc(json)}, ${width}, ${height},
+       'data:image/svg+xml,%3Csvg%2F%3E', true, false, now(), now())`,
+  );
+}
+check(
+  jsonPrima.get(CINQUE[0][0]).includes("obj_foto258-storia-saldi-40"),
+  "PRIMA: la Storia contiene la foto della voce 258",
+);
+
+// ── 3) LA CURA: prima nome+misure del seed, poi SOLO i cinque UUID espliciti
 const rip = await api("/api/templates/ripara-miniature-seed", { method: "POST" });
 check(
-  rip.status === 200,
+  rip.status === 200 && rip.j?.righeAggiornate === 22 && rip.j?.rimaste?.length === 5,
   `ripara-miniature-seed → ${rip.status} (aggiornate: ${rip.j?.righeAggiornate ?? "?"}, rimaste SVG: ${rip.j?.rimaste?.length ?? "?"})`,
+);
+check(
+  rip.j?.rimaste?.every((r) => r.motivo === "richiede-ids-espliciti"),
+  "le 5 residue dichiarano il motivo: richiede-ids-espliciti",
+);
+
+const ids = CINQUE.map(([id]) => id).join(",");
+const ripIds = await api(`/api/templates/ripara-miniature-seed?ids=${ids}`, {
+  method: "POST",
+});
+check(
+  ripIds.status === 200 && ripIds.j?.righeAggiornate === 5 && ripIds.j?.rimaste?.length === 0,
+  `riparazione ids= → ${ripIds.status} (aggiornate: ${ripIds.j?.righeAggiornate ?? "?"}, rimaste SVG: ${ripIds.j?.rimaste?.length ?? "?"})`,
+);
+
+let contenutoIntatto = true;
+for (const [id] of CINQUE) {
+  const righe = await sql(`SELECT "json" FROM "project" WHERE "id" = ${esc(id)}`);
+  contenutoIntatto &&= righe[0]?.[0] === jsonPrima.get(id);
+}
+check(contenutoIntatto, "i JSON delle 5 righe sono identici prima/dopo");
+const storiaDopo = await sql(
+  `SELECT "json" FROM "project" WHERE "id" = ${esc(CINQUE[0][0])}`,
+);
+check(
+  storiaDopo[0]?.[0]?.includes("obj_foto258-storia-saldi-40"),
+  "DOPO: la foto della Storia è ancora presente",
 );
 
 const sem = await api("/api/templates/seed-builtins", { method: "POST" });
@@ -101,7 +158,7 @@ const svgDopo = Number(contDopo[0][0]);
 check(svgDopo === 0, `DOPO: zero miniature SVG residue (${svgDopo})`);
 
 const idRiparata = rip.j?.aggiornate?.[0]?.id ?? idTest;
-const imgDopo = await api(`/api/img/template/${idRiparata}`);
+const imgDopo = await api(`/api/img/template/${idRiparata}`, { redirect: "manual" });
 check(
   imgDopo.status === 200 || imgDopo.status === 307 || imgDopo.status === 302,
   `DOPO: /api/img/template serve la miniatura riparata (${imgDopo.status})`,
