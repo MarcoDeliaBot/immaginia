@@ -607,6 +607,19 @@ export const en = {
   "blogAi.erroreModello": "The model did not answer (or answered off-format twice). Try again in a while.",
   "blogAi.immagineMancata": "One image failed: the draft was saved without it. You can add one by hand.",
   "blogAi.annulla": "Cancel",
+  "review.pinTool": "Pin",
+  "review.areaTool": "Area",
+  "review.areaHint": "Drag on the image to select an area",
+  "review.areaPlaced": "Area selected: write the comment",
+  "review.reply": "Reply",
+  "review.replyPlaceholder": "Your reply…",
+  "review.replySent": "Reply sent",
+  "review.compare": "Compare versions",
+  "review.compareHint": "Drag the slider for before/after",
+  "review.closeCompare": "Close",
+  "review.comparePrima": "Before",
+  "review.compareDopo": "After",
+  "review.currentVersion": "Current version",
 } as const;
 
 export type TranslationKey = keyof typeof en;

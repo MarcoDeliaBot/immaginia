@@ -532,15 +532,28 @@ const app = new Hono()
           updatedAt: projects.updatedAt,
         }).from(projects).where(eq(projects.id, link.projectId)).limit(1);
         if (!project[0]) return c.json({ error: "expired" }, 404);
-        const [comments, states] = await Promise.all([
+        const [comments, states, versions] = await Promise.all([
           db.select().from(reviewComments).where(eq(reviewComments.projectId, link.projectId)).orderBy(asc(reviewComments.createdAt)),
           db.select().from(projectReviewStates).where(eq(projectReviewStates.projectId, link.projectId)).limit(1),
+          // ── VOCE 268: le versioni per il confronto prima/dopo ── solo le
+          // colonne leggere (mai il json del disegno: megabyte inutili a chi
+          // commenta), le più recenti, con un tetto.
+          db.select({
+            id: projectVersions.id,
+            name: projectVersions.name,
+            thumbnailUrl: projectVersions.thumbnailUrl,
+            createdAt: projectVersions.createdAt,
+          }).from(projectVersions)
+            .where(eq(projectVersions.projectId, link.projectId))
+            .orderBy(desc(projectVersions.createdAt))
+            .limit(12),
         ]);
         return c.json({
           project: project[0],
           role: link.role,
           expiresAt: link.expiresAt,
           comments,
+          versions,
           review: states[0] ?? { status: "in_review", actorName: null },
         });
       } catch {
@@ -556,6 +569,14 @@ const app = new Hono()
       text: z.string().trim().min(1).max(4_000),
       x: z.number().int().min(0).max(10_000).nullable().optional(),
       y: z.number().int().min(0).max(10_000).nullable().optional(),
+      // ── VOCE 268: l'ancora ad AREA ── larghezza e altezza nella stessa
+      // scala di x/y. Un'area senza x/y non ha senso e si rifiuta.
+      w: z.number().int().min(1).max(10_000).nullable().optional(),
+      h: z.number().int().min(1).max(10_000).nullable().optional(),
+      // La RISPOSTA: punta a un commento radice dello stesso progetto. Una
+      // risposta a una risposta si aggancia alla radice: i filoni restano
+      // piatti e leggibili.
+      parentCommentId: z.string().max(100).optional(),
     })),
     async (c) => {
       const { token } = c.req.valid("param");
@@ -567,6 +588,24 @@ const app = new Hono()
       if (!rate.allowed) return c.json({ error: "rate-limit" }, 429);
       try {
         const input = c.req.valid("json");
+        // La risposta deve puntare a un commento VERO dello stesso progetto,
+        // e si aggancia sempre alla RADICE del filone: l'ancora visiva resta
+        // quella del primo commento.
+        let parentRoot: string | null = null;
+        if (input.parentCommentId) {
+          const padri = await db
+            .select({ id: reviewComments.id, parent: reviewComments.parentCommentId })
+            .from(reviewComments)
+            .where(and(
+              eq(reviewComments.id, input.parentCommentId),
+              eq(reviewComments.projectId, link.projectId),
+            ))
+            .limit(1);
+          if (!padri[0]) return c.json({ error: "parent-not-found" }, 404);
+          parentRoot = padri[0].parent ?? padri[0].id;
+        }
+        const haAncoraPunto = input.x !== null && input.x !== undefined &&
+          input.y !== null && input.y !== undefined;
         const data = await db.insert(reviewComments).values({
           projectId: link.projectId,
           shareId: link.id,
@@ -574,6 +613,11 @@ const app = new Hono()
           text: input.text,
           x: input.x ?? null,
           y: input.y ?? null,
+          // L'area solo se c'è il punto: w/h senza x/y sarebbero un rettangolo
+          // senza origine, cioè un difetto silenzioso a schermo.
+          w: haAncoraPunto ? input.w ?? null : null,
+          h: haAncoraPunto ? input.h ?? null : null,
+          parentCommentId: parentRoot,
           status: "open",
           createdAt: new Date(),
           updatedAt: new Date(),

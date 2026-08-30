@@ -256,6 +256,14 @@ export const reviewComments = pgTable("review_comment", {
   text: text("text").notNull(),
   x: integer("x"), // coordinate normalizzate 0..10000
   y: integer("y"),
+  // ── VOCE 268: l'ancora ad AREA ── w e h sono la larghezza e l'altezza del
+  // rettangolo nella STESSA scala di x/y (0..10000). `null` = ancora a punto,
+  // com'era prima: le annotazioni vecchie restano punti senza toccarle.
+  w: integer("w"),
+  h: integer("h"),
+  // Le RISPOSTE (voce 268): il commento-risposta punta al commento radice del
+  // filone. `null` = commento di primo livello.
+  parentCommentId: text("parentCommentId"),
   pageId: text("pageId"),
   elementId: text("elementId"),
   status: text("status").notNull().default("open"),
