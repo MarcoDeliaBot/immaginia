@@ -470,6 +470,42 @@ export const AMBIENTE: VoceAmbiente[] = [
     senza: "niente. Alzandola si invalidano in blocco i cursori già emessi: è ciò che rende un rollback immediato invece che «da quando ognuno ricomincia»",
     schema: testo,
   },
+
+  // ── LA MUSICA LIBERA (voce 238) ─────────────────────────────────────────
+  // Openverse funziona ANCHE senza chiave (anonimo: 20 richieste/minuto,
+  // 200 al giorno): la chiave alza solo i tetti. Per questo è «funzione» e
+  // non «obbligatoria»: senza, la libreria di musiche libere continua a
+  // cercare — solo con la quota di chi arriva senza presentarsi.
+  // ⚠️ Perse in una fusione e ripristinate il 30/8 (riparazione cancello):
+  // la dichiarazione mancate non rompeva la ricerca, rompeva la DIAGNOSTICA —
+  // l'area «musica libera» non esisteva più e il gate la dava per mai nata.
+  {
+    nome: "OPENVERSE_API_KEY",
+    classe: "funzione",
+    area: "musica libera",
+    senza:
+      "la libreria di musiche libere resta sulla quota anonima di Openverse (20 richieste/minuto, 200/giorno): funziona, ma senza il tetto di chi si presenta",
+    letta: "src/app/api/[[...route]]/musica-libera.ts — la chiave va nell'header Authorization delle richieste Openverse",
+    schema: testo,
+  },
+
+  // ── IL BRACCIO SERVER DEL BANCO LIVELLI V2 (voce 250) ───────────────────
+  // Grounded-SAM2 gira su GPU che non abbiamo: l'endpoint è il server CHE SI
+  // MONTA A PARTE (pesi da verificare prima di produzione, dice la voce).
+  // Senza, il banco non muore: il braccio browser (OWLv2 + SlimSAM) continua
+  // a misurare, e il braccio server si dichiara «non-configurato» — che è il
+  // ripiego voluto, non un guasto.
+  {
+    nome: "NEXT_PUBLIC_BANCO_SAM_ENDPOINT",
+    // ⚠️ CON prefisso pubblico, di proposito (l'opposto di MODALITA_VENDITE):
+    // lo legge il BROWSER dalla pagina del banco (src/app/dev/livelli-v2-banco/
+    // page.tsx) per raggiungere il braccio server, e non porta segreti.
+    classe: "funzione",
+    area: "AI",
+    senza: "il braccio server Grounded-SAM2 del banco livelli si dichiara «non-configurato»: le misure vengono solo dal braccio browser",
+    letta: "src/app/dev/livelli-v2-banco/page.tsx — URL base del server Grounded-SAM2 da interrogare",
+    schema: url,
+  },
 ];
 
 export const NOMI_AMBIENTE: string[] = AMBIENTE.map((v) => v.nome);

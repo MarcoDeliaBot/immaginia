@@ -159,6 +159,8 @@ const PREFERENZE: Record<string, string> = {
   "features/editor/components/collapsible-section.tsx": "un pannello aperto o chiuso",
   "features/editor/components/properties/property-sections.tsx": "un pannello aperto o chiuso",
   "features/editor/components/font-sidebar.tsx": "font recenti e preferiti",
+  "features/editor/utils/sticker-preferiti.ts":
+    "voce 140: adesivi recenti, preferiti e velocità ricordati — lo stesso\n     schema imm-* di font-sidebar, chiavi per superficie. ⚠️ Perse in una\n     fusione e ripristinate il 30/8 (riparazione cancello)",
   "features/editor/components/page-strip.tsx": "dimensione e ingombro della striscia pagine",
   "features/editor/hooks/use-editor-panels.ts": "VOCE 226: quali pannelli (pagine, dock, barra) sono nascosti - la scelta ricordata",
   "features/editor/components/shape-sidebar.tsx": "le forme usate di recente",
@@ -405,6 +407,17 @@ test("⚠️ un download bloccato non lascia dietro un log di export", () => {
   // guardia che non può esistere avrebbe voluto dire o un rosso perenne o,
   // peggio, aggiungere finta protezione per far tacere un cancello.
   const SENZA_IMBUTO = /export\.(pdf|pptx)/;
+  // ⚠️ DUE FORME ONESTE (riparazione cancello del 30/8, da PROMPT-GEMELLA-251
+  // PARTE 0.5b): il cancello accettava solo l'uscita anticipata
+  // `if (!downloadFile(...)) return` — ma `savePsd` (voce 240) protegge con
+  // `const scaricato = downloadFile(...); if (scaricato) { log }`, cioè con
+  // il backreference: il log sta sotto la condizione nominata dal RISULTATO
+  // di `downloadFile`, che è la stessa promessa scritta al rovescio. La
+  // seconda forma era rossa per costruzione: un difetto del cannone, non
+  // della protezione. `\2` è il backreference: la stessa variabile.
+  const protetto = (prima: string) =>
+    /if \(!downloadFile\([\s\S]*?\)\)\s*\n?\s*return/.test(prima) ||
+    /\b(const|let)\s+(\w+)\s*=\s*downloadFile\([\s\S]*?\);[\s\S]{0,160}?if\s*\(\2\)/.test(prima);
   for (const m of exp.matchAll(/logClientActivity\("export\.[a-z-]+"/g)) {
     if (SENZA_IMBUTO.test(m[0])) continue;
     const prima = exp.slice(Math.max(0, m.index! - 400), m.index!);
@@ -412,9 +425,8 @@ test("⚠️ un download bloccato non lascia dietro un log di export", () => {
     // `${sanitizeFilename(filename)}`, cioè parentesi chiuse in mezzo — e la
     // prima versione di questa riga dichiarava scoperto un log che era
     // protetto benissimo. Un cancello che sbaglia si impara a ignorare.
-    assert.match(
-      prima,
-      /if \(!downloadFile\([\s\S]*?\)\)\s*\n?\s*return/,
+    assert.ok(
+      protetto(prima),
       `il log ${m[0]} non è protetto dall'esito del download`,
     );
   }
