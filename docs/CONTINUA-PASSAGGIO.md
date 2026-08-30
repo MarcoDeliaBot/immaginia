@@ -1,5 +1,32 @@
 # PASSAGGIO DI CONSEGNA — 29 agosto 2026, notte
 
+# ⏸️ IL PUNTO — stato unico al 31/8 (leggi solo questo, il resto è storia)
+
+## IL SITO È VIVO E AGGIORNATO. Tutto il resto aspetta il suo turno.
+
+## MARCO FA SOLO QUESTE 4 COSE (tutte brevi)
+1. **Console Neon** → leggi il consumo e scrivilo a ZCode: è la foto X06 «prima della cura» (base dell'8/8: 37,89 CU-ore).
+2. **Curl miniature** (comando già pronto da ChatGPT, chiave admin) → poi apri /modelli e guarda.
+3. **Studio Video → Musica libera → esporta** → se senti la musica, scrivi «sentita».
+4. **Console Neon** → cancella il branch staging `ep-tiny-cake-asq3r6ny` (NON quello di produzione).
+
+## GLI ALTRI FANNO IL RESTO
+- **GEMELLA** (codice): sta eseguendo la CODA-2 (`docs/PROMPT-GEMELLA-CODA-2.md`) e il completamento 264 (`docs/PROMPT-GEMELLA-264-COMPLETAMENTO.md`). ZCode verifica e pubblica ogni consegna.
+- **CHATGPT/OPERATORE**: mani su produzione e console quando serve (chiavi, Letture Neon).
+- **CLAUDE CODE: FUORI.** I suoi lavori sono ridirigeti (234 fusa da ZCode; 195/10/68/rev-sicurezza ridirigeti a gemella e ZCode).
+
+## DECISIONI GIÀ PRESE — non si riaprono
+- FreeFrame: ACCANTO a Immaginia, mai dentro (voce 271, Claude Code... il deployment fa Claude Code).
+- Moodboard: template del NOSTRO editor (niente Excalidraw).
+- Brief: Hocuspocus + grafica curata.
+- Outpainting 254: FLUX.1 Fill via API Replicate, foto selezionata, quota generatore.
+- Foto template: generatore nostro, tetto 50 (voce 258).
+
+## APERTO CHE ASPETTA SOLO MARCO (1 solo, non urgentissimo)
+- **Il tetto GPU per i Livelli Magici (250)**: 20$ già proposti — un «ok 20$» e parte il pilot.
+
+---
+
 ## 30/8 POMERIGGIO — ZCode: fusioni pubblicate, collaudo browser assegnato alla gemella
 
 - **Fusi e pubblicati** (`ee18d77a` + `507b67b4` + commit di chiusura): ramo
