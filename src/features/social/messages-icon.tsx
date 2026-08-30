@@ -3,30 +3,31 @@
 // SOCIAL S4 — icona BUSTA in navbar (dashboard): porta a /messages e mostra il
 // badge coi messaggi non letti (poll leggero ogni 60s, come la campanella).
 
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { Mail } from "lucide-react";
 
 import { useI18n } from "@/lib/i18n";
 import { fetchUnreadMessages } from "@/features/social/messages";
+import { useSondaggioVisibile } from "@/hooks/use-sondaggio-visibile";
 
 export const MessagesIcon = () => {
   const { t } = useI18n();
   const [unread, setUnread] = useState(0);
 
+  // Sondaggio leggero ogni 60s solo a scheda visibile (voce 234).
+  const vivo = useRef(true);
   useEffect(() => {
-    let alive = true;
-    const tick = async () => {
-      const n = await fetchUnreadMessages();
-      if (alive) setUnread(n);
-    };
-    tick();
-    const iv = setInterval(tick, 60000);
+    vivo.current = true;
     return () => {
-      alive = false;
-      clearInterval(iv);
+      vivo.current = false;
     };
   }, []);
+  const giroNonLetti = useCallback(async () => {
+    const n = await fetchUnreadMessages();
+    if (vivo.current) setUnread(n);
+  }, []);
+  useSondaggioVisibile(giroNonLetti, 60000);
 
   return (
     <Link
