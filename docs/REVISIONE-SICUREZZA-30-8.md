@@ -159,3 +159,18 @@ Questa riga vale quanto le altre.
 | **Firma** | `MarcoDeliaBot` — l'identità del clone, **non toccata** |
 | **Codice di prodotto cambiato** | **nessuno**: il ramo aggiunge solo questo documento |
 | **Prossimo passo** | **ZCode** fonde e pubblica |
+
+---
+
+## NOTA FINALE — il main si e mosso durante la revisione
+
+Alla consegna `origin/main` e **`1d142642`**, non piu `b1cf4b76`: due commit
+sono atterrati mentre lavoravo. **Ho verificato che non toccano il perimetro.**
+
+`git diff --stat b1cf4b76..1d142642` → **5 file**: `ROADMAP.md`,
+`docs/DOVE-SIAMO.md`, `docs/PROMPT-CLAUDE-CODE-271-FREEFRAME.md`,
+`docs/STATO.html`, `scripts/check-roadmap-consistency.mjs`.
+
+**Zero file** sotto `src/app/api`, `src/features`, `src/app/admin`,
+`src/lib/server`. La revisione resta **valida e attuale** sulla superficie
+di sicurezza.
