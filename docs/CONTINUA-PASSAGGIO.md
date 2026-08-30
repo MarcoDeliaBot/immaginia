@@ -13,7 +13,7 @@
 ## GLI ALTRI FANNO IL RESTO
 - **GEMELLA** (codice): sta eseguendo la CODA-2 (`docs/PROMPT-GEMELLA-CODA-2.md`) e il completamento 264 (`docs/PROMPT-GEMELLA-264-COMPLETAMENTO.md`). ZCode verifica e pubblica ogni consegna.
 - **CHATGPT/OPERATORE**: mani su produzione e console quando serve (chiavi, Letture Neon).
-- **CLAUDE CODE: FUORI.** I suoi lavori sono ridirigeti (234 fusa da ZCode; 195/10/68/rev-sicurezza ridirigeti a gemella e ZCode).
+- **CLAUDE CODE — RIENTRA per le cose ESTREMAMENTE DIFFICILI** (234 fusa e pubblicata da ZCode; il resto del suo mestiere torna a lui). La sua coda: `docs/PROMPT-CLAUDE-CODE-CODA.md`.
 
 ## DECISIONI GIÀ PRESE — non si riaprono
 - FreeFrame: ACCANTO a Immaginia, mai dentro (voce 271, Claude Code... il deployment fa Claude Code).
