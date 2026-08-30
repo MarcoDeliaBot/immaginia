@@ -332,6 +332,51 @@ export const AdminTextStylesSection = ({ adminKey }: { adminKey: string }) => {
                 </div>
               )}
 
+              {/* ── ANTEPRIMA DEI PRESET DI EFFETTO (voce 264, completamento) ──
+                Marco stava modificando BEACH e non vedeva nulla: l'anteprima
+                live era nata solo per le coppie. Il JSON di un preset porta
+                GIÀ tutto quello che serve — `previewCss` (fontFamily,
+                fontWeight, fontSize, color, textShadow, letterSpacing) — e si
+                renderizza così com'è, con il ripiego su
+                fontFamily/fontWeight/fill quando `previewCss` manca. Lo stesso
+                `parsed` delle coppie fa da parser: JSON rotto = nessun
+                ridisegno (resta l'ultimo render) + il messaggio già a schermo.
+                Nessun dato inventato: si mostra solo ciò che il JSON dice. */}
+              {forma.tipo === "preset" && parsed && (() => {
+                const pc = parsed.previewCss;
+                const stile: React.CSSProperties =
+                  typeof pc === "object" && pc !== null
+                    ? (pc as React.CSSProperties)
+                    : {
+                        fontFamily: typeof parsed.fontFamily === "string" ? parsed.fontFamily : undefined,
+                        fontWeight: typeof parsed.fontWeight === "number" ? parsed.fontWeight : undefined,
+                        color: typeof parsed.fill === "string" ? parsed.fill : undefined,
+                        fontSize: typeof parsed.fontSize === "number" ? parsed.fontSize : undefined,
+                      };
+                return (
+                  <div
+                    className="overflow-hidden rounded-lg border bg-slate-50 p-4 text-center dark:bg-slate-900"
+                    data-testid="admin-style-preview-preset"
+                  >
+                    <span
+                      style={{
+                        ...stile,
+                        // il testo del preset è scritto per il foglio, non per
+                        // la casella: senza il limite un corpo grande esce dai
+                        // bordi e l'anteprima sembra rotta quando funziona
+                        fontSize: typeof stile.fontSize === "number" && stile.fontSize > 96 ? 96 : (stile.fontSize ?? 32),
+                        lineHeight: 1.25,
+                        wordBreak: "break-word",
+                        display: "inline-block",
+                        maxWidth: "100%",
+                      }}
+                    >
+                      {typeof parsed.text === "string" && parsed.text ? parsed.text : forma.nome}
+                    </span>
+                  </div>
+                );
+              })()}
+
               <textarea
                 value={forma.json}
                 onChange={(e) => {
