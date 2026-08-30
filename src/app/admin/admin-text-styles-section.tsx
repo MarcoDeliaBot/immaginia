@@ -1,8 +1,8 @@
 "use client";
 
 import { useCallback, useEffect, useMemo, useState } from "react";
-import { ChevronDown, ChevronUp } from "lucide-react";
 
+import { AdminBlocco } from "./admin-blocco";
 import { adminHeaders } from "./admin-types";
 import { fonts } from "@/features/editor/catalogs/fonts";
 
@@ -24,9 +24,6 @@ type Forma = {
 const VUOTA: Forma = { tipo: "preset", nome: "", json: "" };
 
 export const AdminTextStylesSection = ({ adminKey }: { adminKey: string }) => {
-  const [collassato, setCollassato] = useState(
-    () => localStorage.getItem("admin.textStyles.collapsed") === "1",
-  );
   const [righe, setRighe] = useState<Riga[]>([]);
   const [caricamento, setCaricamento] = useState(true);
   const [nota, setNota] = useState<string | null>(null);
@@ -53,14 +50,6 @@ export const AdminTextStylesSection = ({ adminKey }: { adminKey: string }) => {
   useEffect(() => {
     void carica();
   }, [carica]);
-
-  const toggleCollasso = () => {
-    const nuovo = !collassato;
-    setCollassato(nuovo);
-    try {
-      localStorage.setItem("admin.textStyles.collapsed", nuovo ? "1" : "0");
-    } catch {}
-  };
 
   const salva = useCallback(async () => {
     if (!forma || !forma.nome.trim()) return;
@@ -182,27 +171,13 @@ export const AdminTextStylesSection = ({ adminKey }: { adminKey: string }) => {
   const allineamento = typeof parsed?.align === "string" ? parsed.align : "left";
 
   return (
-    <section className="rounded-xl border bg-card" data-testid="admin-text-styles">
-      <button
-        type="button"
-        className="flex w-full items-center justify-between p-4 text-left"
-        onClick={toggleCollasso}
-        data-testid="admin-text-styles-toggle"
-        aria-expanded={!collassato}
-      >
-        <span className="text-[15px] font-semibold">Stili di testo</span>
-        {collassato ? (
-          <ChevronDown className="size-4 text-muted-foreground" />
-        ) : (
-          <ChevronUp className="size-4 text-muted-foreground" />
-        )}
-      </button>
-
-      {!collassato && (
-        <div className="space-y-3 p-4 pt-0">
-          <p className="text-[13px] text-muted-foreground">
-            Preset di effetto e coppie tipografiche: crea, modifica, duplica.
-          </p>
+    <AdminBlocco
+      titolo="Stili di testo"
+      sottotitolo="Preset di effetto e coppie tipografiche: crea, modifica, duplica."
+      conteggio={righe.length}
+      testId="admin-text-styles"
+    >
+        <div className="space-y-3">
 
           {nota && <p className="text-[13px] text-muted-foreground">{nota}</p>}
 
@@ -461,7 +436,6 @@ export const AdminTextStylesSection = ({ adminKey }: { adminKey: string }) => {
             </table>
           </div>
         </div>
-      )}
-    </section>
+    </AdminBlocco>
   );
 };

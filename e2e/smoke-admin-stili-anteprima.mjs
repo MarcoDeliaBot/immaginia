@@ -85,7 +85,30 @@ try {
   const sezione = page.locator('[data-testid="admin-text-styles"]');
   await sezione.waitFor({ state: "visible", timeout: 30_000 });
 
-  // ── 1. si apre l'editor del PRESET e l'anteprima c'è, coi dati del JSON ──
+  // ── 1. il guscio è il blocco Admin condiviso e collassa nativamente ──
+  const strutturaChiusa = await sezione.evaluate((el) => ({
+    tag: el.tagName.toLowerCase(),
+    open: el.open,
+  }));
+  check(strutturaChiusa.tag === "details", "la sezione è un <details>");
+  check(!strutturaChiusa.open, "la sezione parte chiusa");
+  check(
+    await sezione.getByRole("heading", { name: "Stili di testo" }).isVisible(),
+    "il titolo resta visibile quando la sezione è chiusa",
+  );
+  check(
+    !(await page.locator('[data-testid="admin-text-styles-add"]').isVisible()),
+    "il contenuto è nascosto quando la sezione è chiusa",
+  );
+
+  await sezione.locator("summary").click();
+  check(await sezione.evaluate((el) => el.open), "la sezione si apre dal summary");
+  check(
+    await page.locator('[data-testid="admin-text-styles-add"]').isVisible(),
+    "il contenuto appare quando la sezione è aperta",
+  );
+
+  // ── 2. si apre l'editor del PRESET e l'anteprima c'è, coi dati del JSON ──
   await page
     .locator("tr", { hasText: "BEACH" })
     .getByRole("button", { name: "Modifica" })
@@ -99,7 +122,7 @@ try {
   const testo = await anteprima.evaluate((el) => el.querySelector("span").textContent);
   check(testo === "BEACH PARTY", `l'anteprima mostra il testo del preset («${testo}»)`);
 
-  // ── 2. una modifica al JSON segue a ogni battitura ──
+  // ── 3. una modifica al JSON segue a ogni battitura ──
   const campo = page.locator('textarea[aria-label="JSON dello stile"]');
   const valore = await campo.inputValue();
   const modificato = JSON.parse(valore);
@@ -114,7 +137,7 @@ try {
   );
   check(true, "modificato previewCss.color nel JSON: l'anteprima segue (rosso)");
 
-  // ── 3. senza previewCss, il ripiego su fill ──
+  // ── 4. senza previewCss, il ripiego su fill ──
   await campo.fill(
     JSON.stringify({ text: "FALLBACK", fontFamily: "Georgia", fontWeight: 700, fontSize: 40, fill: "#123456" }),
   );
@@ -127,7 +150,7 @@ try {
   );
   check(true, "senza previewCss l'anteprima ripiega su fill");
 
-  // ── 4. JSON rotto: l'anteprima sparisce, nessun crash ──
+  // ── 5. JSON rotto: l'anteprima sparisce, nessun crash ──
   await campo.fill("non-json");
   await anteprima.waitFor({ state: "detached", timeout: 5_000 });
   check(true, "con il JSON rotto l'anteprima non renderizza più");
@@ -139,7 +162,7 @@ try {
   const viva = await page.evaluate(() => 1 + 1);
   check(viva === 2, "la pagina risponde: nessun crash");
 
-  // ── 5. si riparte: JSON buono di nuovo, anteprima di nuovo lì ──
+  // ── 6. si riparte: JSON buono di nuovo, anteprima di nuovo lì ──
   await campo.fill(
     JSON.stringify({ text: "FALLBACK", fontFamily: "Georgia", fontWeight: 700, fill: "#123456" }),
   );
