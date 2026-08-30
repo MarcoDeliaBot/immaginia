@@ -1,5 +1,7 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
+import { readFileSync } from "node:fs";
+import { join } from "node:path";
 
 import {
   DEFAULT_ABUSE_THRESHOLDS,
@@ -8,6 +10,7 @@ import {
   type AbuseSignals,
 } from "../src/lib/abuse-detection";
 import { createMemoryRateLimitStore } from "../src/lib/rate-limit-store";
+import { consumeSocialMutation } from "../src/lib/server/social-integrity";
 
 const clean: AbuseSignals = {
   likesReceived: 40,
@@ -149,5 +152,55 @@ describe("rate-limit store", () => {
     const store = createMemoryRateLimitStore();
     assert.equal(store.distributed, false);
     assert.equal(store.name, "memoria");
+  });
+});
+
+// ─────────────────────────────────────────────────────────────────────────────
+// VOCE 272 (M1) — POST /publish/:projectId ha il freno come le altre rotte.
+// La revisione sicurezza del 30/8 ha misurato che like, follow, remix,
+// comment e report chiamano socialMutationLimit e publish NO: era l'unica
+// mutazione sociale senza freno (preesistente, non una regressione). Vista
+// ROSSA prima della cura: la politica «publish» non esisteva e la rotta non
+// chiamava il freno.
+// ─────────────────────────────────────────────────────────────────────────────
+
+describe("rate limit publish (#272 · M1)", () => {
+  it("la politica «publish» esiste e il freno scatta al tetto", () => {
+    const utente = `utente-272-${process.pid}`;
+    let concesse = 0;
+    for (let giro = 0; giro < 40; giro += 1) {
+      const esito = consumeSocialMutation("publish", utente);
+      if (!esito.allowed) {
+        assert.ok(esito.retryAfter > 0, "il rifiuto dice quando riprovare");
+        break;
+      }
+      concesse += 1;
+    }
+    assert.ok(concesse >= 10, `il tetto non strozza l'uso normale (${concesse} concesse)`);
+    assert.ok(concesse < 40, `il tetto esiste: un ciclo stretto si ferma (${concesse} concesse)`);
+  });
+
+  it("la rotta POST /publish chiama il freno, come le altre cinque mutazioni", () => {
+    const sorgente = readFileSync(
+      join(process.cwd(), "src", "app", "api", "[[...route]]", "social.ts"),
+      "utf8",
+    );
+    const inizio = sorgente.indexOf('"/publish/:projectId"');
+    const fine = sorgente.indexOf(".delete(", inizio);
+    assert.ok(inizio > 0 && fine > inizio, "la rotta di pubblicazione esiste");
+    const handler = sorgente.slice(inizio, fine);
+    assert.ok(
+      handler.includes('socialMutationLimit("publish"'),
+      "publish ha il freno sullo stampo delle altre mutazioni",
+    );
+    assert.ok(handler.includes(", 429)"), "e risponde 429 quando scatta");
+    // l'invariante che avrebbe fatto trovare M1 da sola: OGNI mutazione
+    // sociale scrivente passa dal freno
+    for (const azione of ["like", "follow", "remix", "comment", "report", "publish"]) {
+      assert.ok(
+        sorgente.includes(`socialMutationLimit("${azione}"`),
+        `la mutazione «${azione}» passa dal freno`,
+      );
+    }
   });
 });

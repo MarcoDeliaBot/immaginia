@@ -313,6 +313,13 @@ const app = new Hono()
         return c.json({ error: "account-limitato", motivo: moderazione.motivo }, 403);
       }
 
+      // Il freno, sullo stampo delle altre cinque mutazioni (voce 272, M1):
+      // publish era l'unica senza, e ogni chiamata costa una SELECT + un
+      // upsert + evento + attività. Sta DOPO la moderazione (un account
+      // limitato prende 403, non 429) e PRIMA di ogni lettura dal database.
+      const rateLimit = socialMutationLimit("publish", id);
+      if (rateLimit) return c.json(rateLimit, 429);
+
       // deve possedere il progetto · egress-ok: pubblicare significa copiarne il disegno
       const rows = await db
         .select()
