@@ -4879,6 +4879,7 @@ const CODA_CANONICA = [
   { voce: 267, nome: "modalità stampa unità bleed guide", stato: "Modalità stampa: unità mm/pollici, bleed e guide trascinabili", pubblica: null },
   { voce: 268, nome: "immaginia review annotazioni e approvazioni", stato: "Immaginia Review: annotazioni posizionali, confronti e approvazioni", pubblica: null },
   { voce: 269, nome: "app hub nucleo condiviso", stato: "Le app dell'Hub: nucleo condiviso e roadmap successive", pubblica: null },
+  { voce: 270, nome: "analisi condivisioni link completi", stato: "Analisi delle condivisioni: Link e Destinazione devono essere link completi e cliccabili", pubblica: null },
   // ── 22/8, notte: sette voci MISURATE e non riparate dai tre cantieri in
   // parallelo. Tutte `pubblica: null`: sono difetti di contrasto e debiti di
   // nome, non promesse a chi usa Immaginia.

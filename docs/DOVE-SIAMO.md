@@ -27,7 +27,7 @@
 
 | Totale attivo | Non iniziate | Parziali | In lavorazione | Bloccate | Posso farle io | Condivise/esterne |
 |---:|---:|---:|---:|---:|---:|---:|
-| **127** | **33** | **73** | **2** | **19** | **86** | **41** |
+| **128** | **34** | **73** | **2** | **19** | **87** | **41** |
 
 ## Lista operativa completa, in ordine di priorità
 
@@ -156,13 +156,14 @@
 | **121** | 🔴 **NON INIZIATA** | 🤖 Io | **263** | **Nel toast di pubblicazione, il link veloce al progetto pubblicato — *chiesto da Marco il 30/8 con lo screenshot*** | Stato: 🔴 NON INIZIATA. Tipi: ✨ nuova implementazione · 🎨 miglioramento grafico/UX. Il toast di pubblicazione (use-publish-design.ts, chiave social.publish.done) aggiunge l'azione «Apri il progetto» verso /d/{id} (l'id… |
 | **122** | 🔴 **NON INIZIATA** | 🤖 Io | **266** | **Generazione in serie: modello + CSV = cento file — *idea dai cloni di Canva, segnalata da Marco il 30/8*** | Stato: 🔴 NON INIZIATA. Tipi: ✨ nuova implementazione · 🛠 tecnico. Un template con campi segnaposto + un CSV = esportazione in serie in ZIP (PNG o PDF), con anteprima della prima riga prima di generare, tetto dichiarato… |
 | **123** | 🔴 **NON INIZIATA** | 🤖 Io | **267** | **Modalità stampa: unità, bleed e guide — *dai menu dei cloni, segnalati da Marco il 30/8*** | Stato: 🔴 NON INIZIATA. Tipi: ✨ nuova implementazione · 🖨️ stampa. Unità commutabili px/mm/pollici con conversione vera su tutti i valori; bleed configurabile e visualizzato sul foglio (escluso dall'export visibile);… |
-| **124** | 🔴 **NON INIZIATA** | 🤖 Io | **268** | **Immaginia Review: annotazioni posizionali e approvazioni — *dalla ricerca app dell'operatore, 30/8*** | Stato: 🔴 NON INIZIATA. Tipi: ✨ nuova implementazione · 🤝 collaborazione. Commenti ancorati a punti/aree dell'immagine, confronto prima/dopo e tra versioni (slider), ciclo bozza→revisione→approvato→modifche richieste,… |
-| **125** | 🔴 **NON INIZIATA** | 🤖 Io | **269** | **Le app dell'Hub: nucleo condiviso e roadmap successive — *dalla ricerca app dell'operatore, 30/8*** | Stato: 🔴 NON INIZIATA — contiene le decisioni di architettura di Marco. Tipi: 📋 piano · 🤝 collaborazione. Boards/Moodboard (Excalidraw vs template nostro), Brief creativo (Yjs+Y-Sweet vs Hocuspocus — WebSocket… |
-| **126** | 🔴 **NON INIZIATA** | 🤖 Io | **264** | **Admin, stili di testo: anteprima in tempo reale e sezione collassabile — *IMPORTANTISSIMO, da Marco il 30/8 con screenshot*** | Nell'editor dello stile (admin-text-styles-section.tsx): anteprima live di titolo e corpo con i font self-hosted veri aggiornata a ogni modifica (idealmente con campi strutturati: select font, pesi, color picker,… |
-| **127** | 🔴 **NON INIZIATA** | 🤖 Io | **265** | **Il Blog si scrive con l'AI — *IMPORTANTISSIMO, da Marco il 30/8*** | Stato: 🔴 NON INIZIATA. Tipi: ✨ nuova implementazione · 🤖 AI · 📝 contenuti. Admin → Blog → «Crea con l'AI»: argomento + titolo + tags; l'AI chiede quante parole e in che lingua (max 4 domande); genera articolo SEO —… |
+| **124** | 🔴 **NON INIZIATA** | 🤖 Io | **270** | **Analisi condivisioni: link completi e cliccabili — *bug di produzione, segnalato da Marco il 30/8 con screenshot*** | Stato: 🔴 NON INIZIATA. Tipi: 🐛 correzione bug · 🎨 miglioramento grafico/UX. In analisi-client.tsx (righe ~136-140) le celle Link e Destinazione sono testo nudo: diventano anchor con URL assoluti (location.origin +… |
+| **125** | 🔴 **NON INIZIATA** | 🤖 Io | **268** | **Immaginia Review: annotazioni posizionali e approvazioni — *dalla ricerca app dell'operatore, 30/8*** | Stato: 🔴 NON INIZIATA. Tipi: ✨ nuova implementazione · 🤝 collaborazione. Commenti ancorati a punti/aree dell'immagine, confronto prima/dopo e tra versioni (slider), ciclo bozza→revisione→approvato→modifche richieste,… |
+| **126** | 🔴 **NON INIZIATA** | 🤖 Io | **269** | **Le app dell'Hub: nucleo condiviso e roadmap successive — *dalla ricerca app dell'operatore, 30/8*** | Stato: 🔴 NON INIZIATA — contiene le decisioni di architettura di Marco. Tipi: 📋 piano · 🤝 collaborazione. Boards/Moodboard (Excalidraw vs template nostro), Brief creativo (Yjs+Y-Sweet vs Hocuspocus — WebSocket… |
+| **127** | 🔴 **NON INIZIATA** | 🤖 Io | **264** | **Admin, stili di testo: anteprima in tempo reale e sezione collassabile — *IMPORTANTISSIMO, da Marco il 30/8 con screenshot*** | Nell'editor dello stile (admin-text-styles-section.tsx): anteprima live di titolo e corpo con i font self-hosted veri aggiornata a ogni modifica (idealmente con campi strutturati: select font, pesi, color picker,… |
+| **128** | 🔴 **NON INIZIATA** | 🤖 Io | **265** | **Il Blog si scrive con l'AI — *IMPORTANTISSIMO, da Marco il 30/8*** | Stato: 🔴 NON INIZIATA. Tipi: ✨ nuova implementazione · 🤖 AI · 📝 contenuti. Admin → Blog → «Crea con l'AI»: argomento + titolo + tags; l'AI chiede quante parole e in che lingua (max 4 domande); genera articolo SEO —… |
 
 <details>
-<summary><strong>Apri i dettagli completi delle 127 attività</strong></summary>
+<summary><strong>Apri i dettagli completi delle 128 attività</strong></summary>
 
 ### 1 · 132 · Modalità giorno/notte unica in tutto il sito — *chiesta da Marco il 13/8 dopo il collaudo di /roadmap*
 
@@ -1424,7 +1425,17 @@
 
 ---
 
-### 124 · 268 · Immaginia Review: annotazioni posizionali e approvazioni — *dalla ricerca app dell'operatore, 30/8*
+### 124 · 270 · Analisi condivisioni: link completi e cliccabili — *bug di produzione, segnalato da Marco il 30/8 con screenshot*
+
+**🔴 NON INIZIATA** · **🤖 Io**
+
+**Prossimo passo:** Stato: 🔴 NON INIZIATA. Tipi: 🐛 correzione bug · 🎨 miglioramento grafico/UX. In analisi-client.tsx (righe ~136-140) le celle Link e Destinazione sono testo nudo: diventano anchor con URL assoluti (location.origin +…
+
+**Confine completo:** Stato: 🔴 NON INIZIATA. Tipi: 🐛 correzione bug · 🎨 miglioramento grafico/UX. In analisi-client.tsx (righe ~136-140) le celle Link e Destinazione sono testo nudo: diventano anchor con URL assoluti (location.origin + percorso), target _blank, e l'export CSV (/api/short-links?formato=csv) contiene gli URL assoluti. Criteri: clic su link o destinazione apre la pagina condivisa; CSV con URL completi. Prove: e2e con dati imitati → anchor con href esatti, CSV con URL assoluti.
+
+---
+
+### 125 · 268 · Immaginia Review: annotazioni posizionali e approvazioni — *dalla ricerca app dell'operatore, 30/8*
 
 **🔴 NON INIZIATA** · **🤖 Io**
 
@@ -1434,7 +1445,7 @@
 
 ---
 
-### 125 · 269 · Le app dell'Hub: nucleo condiviso e roadmap successive — *dalla ricerca app dell'operatore, 30/8*
+### 126 · 269 · Le app dell'Hub: nucleo condiviso e roadmap successive — *dalla ricerca app dell'operatore, 30/8*
 
 **🔴 NON INIZIATA** · **🤖 Io**
 
@@ -1444,7 +1455,7 @@
 
 ---
 
-### 126 · 264 · Admin, stili di testo: anteprima in tempo reale e sezione collassabile — *IMPORTANTISSIMO, da Marco il 30/8 con screenshot*
+### 127 · 264 · Admin, stili di testo: anteprima in tempo reale e sezione collassabile — *IMPORTANTISSIMO, da Marco il 30/8 con screenshot*
 
 **🔴 NON INIZIATA** · **🤖 Io**
 
@@ -1454,7 +1465,7 @@
 
 ---
 
-### 127 · 265 · Il Blog si scrive con l'AI — *IMPORTANTISSIMO, da Marco il 30/8*
+### 128 · 265 · Il Blog si scrive con l'AI — *IMPORTANTISSIMO, da Marco il 30/8*
 
 **🔴 NON INIZIATA** · **🤖 Io**
 
