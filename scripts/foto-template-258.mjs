@@ -187,7 +187,7 @@ const genera = async (fermoAlPrimoGuasto = false) => {
 // di tentativi per foto è limitato: il report alla fine dice cosa è mancata.
 const ritenta = async () => {
   const MAX_GIRI = Number(process.argv[3] ?? 60);
-  const PAUSA_MS = Number(process.argv[4] ?? 300_000); // la finestra anonima non si ricarica in fretta
+  const PAUSA_MS = Number(process.argv[4] ?? 900_000); // la finestra anonima non si ricarica in fretta
   for (let giro = 1; giro <= MAX_GIRI; giro++) {
     const mancanti = MANIFESTO.filter((v) => !existsSync(`${CARTELLA_FOTO}/${v.file}`));
     if (mancanti.length === 0) break;
