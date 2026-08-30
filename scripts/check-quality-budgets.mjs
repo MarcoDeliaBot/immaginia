@@ -530,10 +530,23 @@ check("disabilitazioni ESLint", count(/eslint-disable/g), 46);
 // DUE volte (selezione e workspace, stessa matematica riga per riga), esce in
 // `editor-gradient.ts` col costruttore condiviso. Il lotto della 229 aveva
 // portato il file a 2.263, sopra il tetto: da lì a 2.218 (voce 185 di Marco: la scala proporzionale del video importato + commenti).
+// 30/8 (voce 272): il nono split si e' pagato da solo. La prima stesura
+// scendeva a 2.181 ma iniettava OTTO dipendenze in `creaGridGuides`, e le
+// chiavi di un oggetto di dipendenze non si minificano: +227 byte grezzi /
+// +144 compressi sul pacchetto dell'editor, misurati ricostruendo
+// `origin/main` a fianco (gzip 507.264) e il ramo (507.408) su un tetto di
+// 507.400. La cura non e' stata alzare quel tetto: e' stato guardare COSA si
+// stava iniettando. I quattro ref di griglia/guide/righelli/lucchetto non
+// erano letti da nessuna riga di `use-editor.ts` — esistevano solo per essere
+// passati a `grid-guides.ts`, e da DUE porte diverse (quattro closure a
+// `initGridGuides`, quattro ref all'API). Sono scesi col loro concetto in un
+// oggetto solo, `StatoGriglia`, e con loro se n'e' andato anche il foglio
+// riscritto a mano (`getWorkspace` ora chiama `trovaFoglio`). Da 2.181 a
+// 2.154, e il tetto scende con il file: la nona volta come le otto prime.
 check(
   "dimensione use-editor.ts",
   lines("src/features/editor/hooks/use-editor.ts"),
-  2_181,
+  2_154,
   " righe",
 );
 check(

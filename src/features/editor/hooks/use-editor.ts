@@ -32,9 +32,11 @@ import {
 } from "@/features/editor/utils";
 import {
   creaGridGuides,
-  GridState,
+  creaStatoGriglia,
   initGridGuides,
   isGuide,
+  opzioniMotore,
+  trovaFoglio,
 } from "@/features/editor/utils/grid-guides";
 import { applyLockProps, isLocked } from "@/features/editor/utils/lock";
 import { attivaScalaProporzionaleSulleFoto } from "@/features/editor/utils/scala-proporzionale";
@@ -159,10 +161,7 @@ const buildEditor = ({
   selectedObjects,
   strokeDashArray,
   setStrokeDashArray,
-  gridRef,
-  smartRef,
-  rulersRef,
-  guidesLockedRef,
+  grigliaRef,
   cropRef,
   pagesRef,
   activePageIdRef,
@@ -316,11 +315,7 @@ const buildEditor = ({
     });
   };
 
-  const getWorkspace = () => {
-    return canvas
-    .getObjects()
-    .find((object) => object.name === "clip");
-  };
+  const getWorkspace = () => trovaFoglio(canvas);
 
   const { importSvgAsLayers, importPsdAsLayers } = createImportBridge({
     canvas,
@@ -462,19 +457,11 @@ const buildEditor = ({
   };
 
   // ── Griglia, guide e righelli (#55) ──────────────────────────────────────
-  // Nono split (30/8): gli otto getter/setter sono scesi in `grid-guides.ts`,
-  // accanto al motore che governano. `fireCanvasEvent` viaggia con loro
-  // perché l'asserzione sugli eventi personalizzati resta una sola, qui.
-  const gridGuides = creaGridGuides({
-    canvas,
-    gridRef,
-    smartRef,
-    rulersRef,
-    guidesLockedRef,
-    getWorkspace,
-    save,
-    fireCanvasEvent,
-  });
+  // Nono split (30/8): gli otto getter/setter — e lo stato che leggono — sono
+  // scesi in `grid-guides.ts`, accanto al motore che governano. Qui resta il
+  // solo `fireCanvasEvent`, perché l'asserzione sugli eventi personalizzati di
+  // Fabric deve restare una sola, ed e' scritta e spiegata in questo file.
+  const gridGuides = creaGridGuides(canvas, grigliaRef.current, save, fireCanvasEvent);
 
   // ── Raggruppa / separa + Blocca (#60) ────────────────────────────────────
   const groupSelection = () => {
@@ -1941,17 +1928,9 @@ export const useEditor = ({
   const [strokeWidth, setStrokeWidth] = useState(STROKE_WIDTH);
   const [strokeDashArray, setStrokeDashArray] = useState<number[]>(STROKE_DASH_ARRAY);
 
-  // Stato griglia/guide/righelli (#55-#56) — refs: letti dal motore a ogni render
-  const gridRef = useRef<GridState>({ mode: "off", size: 50, snap: true });
-  // Guide di ancoraggio persistite (bug 7): se le hai spente, restano spente.
-  const smartRef = useRef(
-    typeof window !== "undefined" &&
-      window.localStorage?.getItem("imm-smart-guides") === "0"
-      ? false
-      : true,
-  );
-  const rulersRef = useRef(true);
-  const guidesLockedRef = useRef(false);
+  // Stato griglia/guide/righelli (#55-#56) — letto dal motore a ogni render.
+  // Questo file lo tiene in vita e basta: i campi li conosce `grid-guides.ts`.
+  const grigliaRef = useRef(creaStatoGriglia());
   const cropRef = useRef<CropController | null>(null);
   // Journal V1 in memoria: sopravvive ai re-render del React editor e resta
   // limitato. È la stessa sequenza serializzabile che useranno AI e MCP.
@@ -2058,10 +2037,7 @@ export const useEditor = ({
         setStrokeDashArray,
         fontFamily,
         setFontFamily,
-        gridRef,
-        smartRef,
-        rulersRef,
-        guidesLockedRef,
+        grigliaRef,
         cropRef,
         pagesRef,
         activePageIdRef,
@@ -2142,13 +2118,10 @@ export const useEditor = ({
       ensureCanvasObjectIds(initialCanvas);
 
       // Motore griglia + guide + calamita (#55-#56)
-      initGridGuides(initialCanvas, {
-        getGrid: () => gridRef.current,
-        getSmart: () => smartRef.current,
-        getGuidesLocked: () => guidesLockedRef.current,
-        getWorkspace: () =>
-          initialCanvas.getObjects().find((o) => o.name === "clip"),
-      });
+      initGridGuides(
+        initialCanvas,
+        opzioniMotore(initialCanvas, grigliaRef.current),
+      );
 
       // Testo dentro le forme col doppio click (Marco 19/7). Il motore arriva
       // differito ma il canvas NON diventa interattivo prima che i suoi otto

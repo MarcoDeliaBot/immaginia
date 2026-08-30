@@ -1078,44 +1078,74 @@ export const initGridGuides = (
     canvas.off("object:added", onAdded);
   };
 };
-
 // ─────────────────────────────────────────────────────────────────────────────
-// NONO SPLIT DI `use-editor.ts` (30/8) — LA PORTA DI GRIGLIA E GUIDE.
+// NONO SPLIT DI `use-editor.ts` (30/8) — LA PORTA DI GRIGLIA E GUIDE,
+// E LO STATO CHE LE STA DIETRO.
 //
 // Il motore stava già qui; l'API che l'editor espone al resto dell'app — gli
 // otto getter/setter di griglia, guide di ancoraggio, righelli e lucchetto —
-// stava invece dentro l'hook, che ha un budget bloccante ed era sopra il
-// tetto. Le due metà dello stesso concetto vivono ora nello stesso file: chi
-// aggiunge un'opzione di griglia non deve più scegliere in quale dei due
-// aprirla.
+// stava invece dentro l'hook, che ha un budget bloccante ed era sopra il tetto.
 //
-// L'unica dipendenza non ovvia è `fireCanvasEvent`: gli eventi personalizzati
-// di Fabric richiedono un'asserzione, e quella asserzione resta UNA SOLA, in
-// `use-editor.ts`, dove è stata scritta e spiegata. Qui si riceve, non si
-// riscrive.
+// ⚠️ E con l'API è sceso anche **lo stato**. I quattro `useRef` (griglia,
+// guide, righelli, lucchetto) vivevano in `use-editor.ts`, che non li leggeva
+// mai: esistevano solo per essere passati quaggiù, e da **due porte diverse** —
+// `initGridGuides` li riceveva come quattro closure, l'API come quattro ref.
+// Un concetto solo, la sua metà di stato scritta due volte in un file che non
+// la usa. Ora è **un oggetto**, `StatoGriglia`, e sta nel file che lo governa:
+// l'hook lo tiene in vita dentro un ref e non ne conosce più i campi.
+//
+// ⚠️ La firma è POSIZIONALE apposta, e non è uno stile: le chiavi di un
+// oggetto di dipendenze non si possono accorciare, e si pagano DUE volte — al
+// richiamo e nella destrutturazione. Sul pacchetto dell'editor, che ha un tetto
+// in byte, la prima versione di questo split ne iniettava otto ed è costata
+// 227 byte grezzi / 144 compressi di sola impalcatura — misurati ricostruendo
+// `origin/main` a fianco (507.264) e questo ramo (507.408), su un tetto di
+// 507.400. Qui i quattro argomenti hanno quattro tipi diversi e nessuna coppia
+// è scambiabile senza che `tsc` se ne accorga: il nome non comprava sicurezza,
+// la faceva solo pagare.
 // ─────────────────────────────────────────────────────────────────────────────
 
-export interface GridGuidesDeps {
-  canvas: fabric.Canvas;
-  gridRef: MutableRefObject<GridState>;
-  smartRef: MutableRefObject<boolean>;
-  rulersRef: MutableRefObject<boolean>;
-  guidesLockedRef: MutableRefObject<boolean>;
-  getWorkspace: () => fabric.Object | undefined;
-  save: (skip?: boolean) => void;
-  fireCanvasEvent: (canvas: fabric.Canvas, name: string) => void;
+export interface StatoGriglia {
+  grid: GridState;
+  smart: boolean;
+  rulers: boolean;
+  guidesLocked: boolean;
 }
 
-export const creaGridGuides = ({
-  canvas,
-  gridRef,
-  smartRef,
-  rulersRef,
-  guidesLockedRef,
-  getWorkspace,
-  save,
-  fireCanvasEvent,
-}: GridGuidesDeps) => {
+export const creaStatoGriglia = (): StatoGriglia => ({
+  grid: { mode: "off", size: 50, snap: true },
+  // Guide di ancoraggio persistite (bug 7): se le hai spente, restano spente.
+  smart:
+    typeof window === "undefined" ||
+    window.localStorage?.getItem("imm-smart-guides") !== "0",
+  rulers: true,
+  guidesLocked: false,
+});
+
+/** Il foglio: l'oggetto `clip` che delimita l'area di lavoro. */
+export const trovaFoglio = (canvas: fabric.Canvas) =>
+  canvas.getObjects().find((o) => o.name === "clip");
+
+/** Le quattro letture che il motore (`initGridGuides`) chiede sullo stato. */
+export const opzioniMotore = (
+  canvas: fabric.Canvas,
+  stato: StatoGriglia,
+): GridGuidesOptions => ({
+  getGrid: () => stato.grid,
+  getSmart: () => stato.smart,
+  getGuidesLocked: () => stato.guidesLocked,
+  getWorkspace: () => trovaFoglio(canvas),
+});
+
+export const creaGridGuides = (
+  canvas: fabric.Canvas,
+  stato: StatoGriglia,
+  save: (skip?: boolean) => void,
+  // L'unica dipendenza non ovvia: gli eventi personalizzati di Fabric
+  // richiedono un'asserzione, e quella asserzione resta UNA SOLA, in
+  // `use-editor.ts`, dove è stata scritta e spiegata. Qui si riceve.
+  fireCanvasEvent: (canvas: fabric.Canvas, name: string) => void,
+) => {
   const fireGridChanged = () => {
     // notifica UI (footer, settings, righelli) che lo stato è cambiato
     fireCanvasEvent(canvas, "gridguides:changed");
@@ -1123,14 +1153,14 @@ export const creaGridGuides = ({
   };
 
   return {
-    getGrid: () => gridRef.current,
+    getGrid: () => stato.grid,
     setGrid: (patch: Partial<GridState>) => {
-      gridRef.current = { ...gridRef.current, ...patch };
+      stato.grid = { ...stato.grid, ...patch };
       fireGridChanged();
     },
-    getSmartGuides: () => smartRef.current,
+    getSmartGuides: () => stato.smart,
     setSmartGuides: (on: boolean) => {
-      smartRef.current = on;
+      stato.smart = on;
       // Bug 7 (Marco 23/7): la scelta va PERSISTITA, altrimenti le guide di
       // ancoraggio tornavano ad attivarsi a ogni ricarica ("non si possono
       // togliere"). Ora resta spenta finché non la riaccendi.
@@ -1139,14 +1169,14 @@ export const creaGridGuides = ({
       } catch {}
       fireGridChanged();
     },
-    getRulersVisible: () => rulersRef.current,
+    getRulersVisible: () => stato.rulers,
     setRulersVisible: (on: boolean) => {
-      rulersRef.current = on;
+      stato.rulers = on;
       fireGridChanged();
     },
-    getGuidesLocked: () => guidesLockedRef.current,
+    getGuidesLocked: () => stato.guidesLocked,
     setGuidesLocked: (locked: boolean) => {
-      guidesLockedRef.current = locked;
+      stato.guidesLocked = locked;
       canvas
         .getObjects()
         .filter(isGuide)
@@ -1155,7 +1185,7 @@ export const creaGridGuides = ({
       fireGridChanged();
     },
     addGuide: (orientation: "h" | "v", pos?: number) => {
-      const ws = getWorkspace();
+      const ws = trovaFoglio(canvas);
       if (!ws) return;
       const fallback =
         orientation === "v"
@@ -1165,10 +1195,10 @@ export const creaGridGuides = ({
         orientation,
         pos ?? fallback,
         ws,
-        guidesLockedRef.current,
+        stato.guidesLocked,
       );
       canvas.add(guide);
-      if (!guidesLockedRef.current) canvas.setActiveObject(guide);
+      if (!stato.guidesLocked) canvas.setActiveObject(guide);
       canvas.requestRenderAll();
     },
     clearGuides: () => {
