@@ -4880,6 +4880,7 @@ const CODA_CANONICA = [
   { voce: 268, nome: "immaginia review annotazioni e approvazioni", stato: "Immaginia Review: annotazioni posizionali, confronti e approvazioni", pubblica: null },
   { voce: 269, nome: "app hub nucleo condiviso", stato: "Le app dell'Hub: nucleo condiviso e roadmap successive", pubblica: null },
   { voce: 270, nome: "analisi condivisioni link completi", stato: "Analisi delle condivisioni: Link e Destinazione devono essere link completi e cliccabili", pubblica: null },
+  { voce: 271, nome: "freeframe revisione video self-hosted", stato: "FreeFrame: la revisione video self-hosted, accanto a Immaginia", pubblica: null },
   // ── 22/8, notte: sette voci MISURATE e non riparate dai tre cantieri in
   // parallelo. Tutte `pubblica: null`: sono difetti di contrasto e debiti di
   // nome, non promesse a chi usa Immaginia.
