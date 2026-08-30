@@ -37,6 +37,7 @@ import {
   MARCATORE_ARCHIVIATO,
   sanificaArticolo,
   slugDaChiave,
+  slugValido,
 } from "@/lib/blog-sanitize";
 
 /** L'etichetta della cache: il salvataggio la invalida, e basta quella. */
@@ -128,6 +129,102 @@ export const archiviaArticolo = async (
   slug: string,
   autore: string | null,
 ): Promise<boolean> => scriviRiga(slug, JSON.stringify(MARCATORE_ARCHIVIATO), autore);
+
+// ── LE BOZZE (voce 265, 31/8) ───────────────────────────────────────────────
+// L'AI NON pubblica mai: il risultato della generazione atterra sotto una
+// chiave SUA, `blog-bozza:<slug>`, e le rotte pubbliche del blog non la
+// guardano mai. È la stessa tabella — niente migrazioni — e la sicurezza è
+// nella chiave: `leggiSalvati` legge `LIKE 'blog:%'` e poi passa ogni chiave
+// da `slugDaChiave` → `slugValido`, che rifiuta i due punti: `bozza:qualcosa`
+// non è mai uno slug valido, quindi una bozza NON PUÒ trapelare sul sito
+// nemmeno per il bug più stupido. Pubblicare è un gesto a parte di Marco.
+//
+// La struttura è un `Articolo` identico: «Modifica» nel pannello lo carica
+// nello stesso form di sempre, e «Pubblica» lo riscrive sotto `blog:<slug>` e
+// archivia la bozza.
+
+/** La chiave della bozza di uno slug. */
+export const chiaveBozza = (slug: string): string => `blog-bozza:${slug}`;
+
+const scriviBozza = async (
+  slug: string,
+  contenuto: string,
+  autore: string | null,
+): Promise<boolean> => {
+  try {
+    await db.execute(sql`
+      INSERT INTO "page_content" ("id", "page", "content", "authorId")
+      VALUES (
+        ${crypto.randomUUID()},
+        ${chiaveBozza(slug)},
+        ${contenuto},
+        ${autore}
+      )
+    `);
+    return true;
+  } catch {
+    return false;
+  }
+};
+
+/** La bozza atterra qui. Nessuna invalidazione della cache pubblica: il sito
+ * non cambia, perché il sito non la vede. */
+export const salvaBozza = async (
+  articolo: Articolo,
+  autore: string | null,
+): Promise<boolean> => scriviBozza(articolo.slug, JSON.stringify(articolo), autore);
+
+/** Le bozze in attesa di una persona che decida. Le più recenti per slug. */
+export const tutteLeBozze = async (): Promise<Articolo[]> => {
+  try {
+    const risultato = await db.execute(sql`
+      SELECT DISTINCT ON ("page") "page", "content"
+      FROM "page_content"
+      WHERE "page" LIKE 'blog-bozza:%'
+      ORDER BY "page", "createdAt" DESC
+      LIMIT ${MAX_ARTICOLI}
+    `);
+    const fuori: Articolo[] = [];
+    for (const riga of rowsOf(risultato) as Record<string, unknown>[]) {
+      let grezzo: unknown = riga.content;
+      if (typeof grezzo === "string") {
+        try {
+          grezzo = JSON.parse(grezzo);
+        } catch {
+          continue;
+        }
+      }
+      if (eArchiviato(grezzo)) continue;
+      const bozza = grezzo as Record<string, unknown>;
+      const slug = slugValido(bozza.slug);
+      if (!slug) continue;
+      const articolo = sanificaArticolo({ ...bozza, slug });
+      if (articolo) fuori.push(articolo);
+    }
+    return fuori.sort((a, b) => (a.data < b.data ? 1 : -1));
+  } catch {
+    return [];
+  }
+};
+
+/** Pubblicata a mano: la riga pubblica entra e la bozza esce dall'elenco. */
+export const pubblicaBozza = async (
+  articolo: Articolo,
+  autore: string | null,
+): Promise<boolean> => {
+  const pubblicato = await salvaArticolo(articolo, autore);
+  if (!pubblicato) return false;
+  // La lapide sulla bozza: come per gli articoli, «non c'è più» senza
+  // cancellare lo storico.
+  await scriviBozza(articolo.slug, JSON.stringify(MARCATORE_ARCHIVIATO), autore);
+  return true;
+};
+
+/** Scartata: la lapide basta, lo storico resta. */
+export const archiviaBozza = async (
+  slug: string,
+  autore: string | null,
+): Promise<boolean> => scriviBozza(slug, JSON.stringify(MARCATORE_ARCHIVIATO), autore);
 
 /** L'unico punto che scrive in `page_content` per il blog, e che invalida. */
 const scriviRiga = async (

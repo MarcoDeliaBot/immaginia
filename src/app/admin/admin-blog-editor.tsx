@@ -31,6 +31,7 @@ import { useEffect, useState } from "react";
 import { Loader2, Plus, Trash2 } from "lucide-react";
 
 import { AdminBlocco } from "./admin-blocco";
+import { AdminBlogAi } from "./admin-blog-ai";
 import { toast } from "sonner";
 
 import type { Articolo, BlocoArticolo } from "@/lib/blog";
@@ -60,7 +61,12 @@ const VUOTO: Articolo = {
 
 export const AdminBlogEditor = () => {
   const [elenco, setElenco] = useState<ArticoloConSeme[]>([]);
+  const [bozze, setBozze] = useState<Articolo[]>([]);
   const [bozza, setBozza] = useState<Articolo | null>(null);
+  // ⚠️ VERO quando ciò che c'è nel form è una BOZZA (dall'AI o dalla lista
+  // bozze): «Salva» allora AGGIORNA la bozza e non tocca il sito; l'unico
+  // gesto che pubblica è il bottone separato, che appare solo qui.
+  const [eBozza, setEBozza] = useState(false);
   const [caricando, setCaricando] = useState(true);
   const [salvando, setSalvando] = useState(false);
 
@@ -76,14 +82,48 @@ export const AdminBlogEditor = () => {
     }
   };
 
+  const ricaricaBozze = async () => {
+    try {
+      const r = await fetch("/api/admin/blog/bozze");
+      const b = r.ok ? await r.json() : null;
+      setBozze(Array.isArray(b?.data) ? b.data : []);
+    } catch {
+      setBozze([]);
+    }
+  };
+
   useEffect(() => {
     void ricarica();
+    void ricaricaBozze();
   }, []);
 
   const pubblica = async () => {
     if (!bozza || salvando) return;
     setSalvando(true);
     try {
+      // ── UNA BOZZA NON TOCCA IL SITO ── «Salva» su una bozza aggiorna la
+      // bozza, e basta. L'unico gesto che pubblica è `pubblicaOra`, il
+      // bottone separato che esiste solo finché il form contiene una bozza.
+      if (eBozza) {
+        const r = await fetch("/api/admin/blog/bozza", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ articolo: bozza }),
+        });
+        const b = await r.json().catch(() => null);
+        if (!r.ok) {
+          toast.error(
+            b?.error === "articolo-incompleto"
+              ? "Servono indirizzo, titolo, descrizione e almeno un blocco con del testo."
+              : "Non è stato possibile salvare la bozza. Riprova tra un momento.",
+          );
+          return;
+        }
+        if (b?.data) setBozza(b.data as Articolo);
+        toast.success("Bozza aggiornata. Il sito non è cambiato: pubblicare tocca a te.");
+        await ricaricaBozze();
+        return;
+      }
       const r = await fetch("/api/admin/blog", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
@@ -154,6 +194,47 @@ export const AdminBlogEditor = () => {
   const togliBlocco = (i: number) =>
     setBozza((b) => (b ? { ...b, corpo: b.corpo.filter((_, k) => k !== i) } : b));
 
+  // ── IL GESTO CHE PUBBLICA (voce 265) ── esiste SOLO mentre nel form c'è
+  // una bozza: la rotta pubblica entra, la bozza esce dall'elenco, e il sito
+  // cambia perché UNA PERSONA ha deciso — mai perché l'AI ha finito di scrivere.
+  const pubblicaOra = async () => {
+    if (!bozza || salvando || !eBozza) return;
+    setSalvando(true);
+    try {
+      const r = await fetch(
+        `/api/admin/blog/bozze/${encodeURIComponent(bozza.slug)}/pubblica`,
+        {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ articolo: bozza }),
+        },
+      );
+      const b = await r.json().catch(() => null);
+      if (!r.ok) {
+        toast.error(
+          b?.error === "articolo-nel-codice"
+            ? "Questo indirizzo appartiene a un articolo del codice: cambiane lo slug."
+            : b?.error === "articolo-incompleto"
+              ? "Servono indirizzo, titolo, descrizione e almeno un blocco con del testo."
+              : "Non è stato possibile pubblicare. Riprova tra un momento.",
+        );
+        return;
+      }
+      if (b?.data) setBozza(b.data as Articolo);
+      setEBozza(false);
+      toast.success("Articolo pubblicato. È già online su /blog.");
+      await Promise.all([ricarica(), ricaricaBozze()]);
+    } finally {
+      setSalvando(false);
+    }
+  };
+
+  const scartaBozza = async (slug: string) => {
+    await fetch(`/api/admin/blog/bozze/${encodeURIComponent(slug)}`, { method: "DELETE" });
+    if (bozza?.slug === slug) setBozza(null);
+    await ricaricaBozze();
+  };
+
   return (
     <AdminBlocco
       testId="admin-blog"
@@ -162,6 +243,53 @@ export const AdminBlogEditor = () => {
       conteggio={elenco.length}
     >
       <div className="space-y-3">
+
+      <AdminBlogAi
+        onBozza={(a) => {
+          setBozza(a);
+          setEBozza(true);
+          void ricaricaBozze();
+        }}
+      />
+
+      {/* ── LE BOZZE (voce 265) ── in attesa di una persona che decida.
+          «Salva» su una bozza non tocca il sito; pubblicare è un bottone
+          separato che esiste solo mentre una bozza è nel form. */}
+      {bozze.length > 0 && (
+        <div className="flex flex-wrap items-center gap-2" data-testid="admin-blog-bozze">
+          <span className="text-[13px] font-medium text-adm-muted">
+            Bozze (pubblicazione solo a mano):
+          </span>
+          {bozze.map((b) => (
+            <span
+              key={b.slug}
+              className="inline-flex items-center rounded-full border border-dashed text-[14px] font-medium text-adm-muted"
+            >
+              <button
+                type="button"
+                data-testid={`admin-blog-bozza-${b.slug}`}
+                onClick={() => {
+                  setBozza({ ...b });
+                  setEBozza(true);
+                }}
+                className="min-h-11 rounded-l-full px-4 transition hover:bg-adm-surface-2"
+              >
+                {b.titolo}
+              </button>
+              <button
+                type="button"
+                data-testid={`admin-blog-scarta-${b.slug}`}
+                onClick={() => void scartaBozza(b.slug)}
+                title={`Scarta la bozza «${b.titolo}»`}
+                aria-label={`Scarta la bozza «${b.titolo}»`}
+                className="min-h-11 rounded-r-full border-l border-dashed px-3 text-adm-muted transition hover:bg-adm-guasto-soft hover:text-adm-guasto"
+              >
+                <Trash2 className="size-4" />
+              </button>
+            </span>
+          ))}
+        </div>
+      )}
 
       {caricando ? (
         <p className="adm-stato-vuoto">
@@ -178,7 +306,10 @@ export const AdminBlogEditor = () => {
               <button
                 type="button"
                 data-testid={`admin-blog-open-${a.slug}`}
-                onClick={() => setBozza({ ...a })}
+                onClick={() => {
+                  setBozza({ ...a });
+                  setEBozza(false);
+                }}
                 className="min-h-11 rounded-l-full px-4 transition hover:bg-adm-surface-2"
               >
                 {a.titolo}
@@ -208,7 +339,10 @@ export const AdminBlogEditor = () => {
           <button
             type="button"
             data-testid="admin-blog-new"
-            onClick={() => setBozza({ ...VUOTO, corpo: [{ tipo: "paragrafo", testo: "" }] })}
+            onClick={() => {
+              setBozza({ ...VUOTO, corpo: [{ tipo: "paragrafo", testo: "" }] });
+              setEBozza(false);
+            }}
             className="flex min-h-11 items-center gap-1.5 rounded-full border border-dashed px-4 text-[14px] font-medium text-adm-muted transition hover:bg-adm-surface-2"
           >
             <Plus className="size-4" /> Articolo nuovo
@@ -355,6 +489,33 @@ export const AdminBlogEditor = () => {
                     placeholder="Una voce per riga"
                     className="w-full rounded-lg border px-3 py-2 text-[16px] outline-none focus:border-adm-accento-testo"
                   />
+                ) : b.tipo === "immagine" ? (
+                  // L'immagine del corpo (voce 265): l'indirizzo non si tocca
+                  // a mano (nasce dal generatore), i testi sì — sono ciò che
+                  // la sanificazione pretende e ciò che i lettori leggono.
+                  <div className="space-y-2">
+                    <p className="truncate text-[13px] text-adm-muted" title={b.src}>
+                      🖼 {b.src}
+                    </p>
+                    <input
+                      data-testid={`admin-blog-blocco-${i}-alt`}
+                      value={b.alt}
+                      onChange={(e) =>
+                        aggiornaBlocco(i, { ...b, alt: e.target.value })
+                      }
+                      placeholder="Testo alternativo (obbligatorio)"
+                      className="w-full rounded-lg border px-3 py-2 text-[15px] outline-none focus:border-adm-accento-testo"
+                    />
+                    <input
+                      data-testid={`admin-blog-blocco-${i}-didascalia`}
+                      value={b.didascalia ?? ""}
+                      onChange={(e) =>
+                        aggiornaBlocco(i, { ...b, didascalia: e.target.value })
+                      }
+                      placeholder="Didascalia (facoltativa)"
+                      className="w-full rounded-lg border px-3 py-2 text-[15px] outline-none focus:border-adm-accento-testo"
+                    />
+                  </div>
                 ) : b.tipo === "tabella" ? (
                   // Si mostra, non si modifica: costruire una griglia a mano è
                   // un lavoro di interfaccia a sé, e farlo a metà darebbe
@@ -394,11 +555,27 @@ export const AdminBlogEditor = () => {
           </div>
 
           <div className="flex items-center gap-3 pt-1">
+            {/* Su una bozza il bottone accent è «Pubblica» (il gesto che tocca
+                il sito, rotta /bozze/.../pubblica) e accanto c'è «Salva bozza»
+                che aggiorna SOLO la bozza. Su un articolo normale «Pubblica»
+                salva-e-pubblica come da sempre. */}
+            {eBozza && (
+              <button
+                type="button"
+                data-testid="admin-blog-salva-bozza"
+                disabled={salvando}
+                onClick={() => void pubblica()}
+                className="inline-flex min-h-11 items-center gap-2 rounded-xl border px-5 text-[15px] font-semibold transition hover:bg-adm-surface-2 disabled:opacity-50"
+              >
+                {salvando && <Loader2 className="size-4 animate-spin" />}
+                Salva bozza
+              </button>
+            )}
             <button
               type="button"
               data-testid="admin-blog-publish"
               disabled={salvando}
-              onClick={() => void pubblica()}
+              onClick={() => void (eBozza ? pubblicaOra() : pubblica())}
               className="inline-flex min-h-11 items-center gap-2 rounded-xl bg-adm-accento px-5 text-[15px] font-semibold text-adm-su-accento transition hover:brightness-110 disabled:opacity-50"
             >
               {salvando && <Loader2 className="size-4 animate-spin" />}

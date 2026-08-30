@@ -175,6 +175,12 @@ export const ensureCollaborationTables = async (): Promise<void> => {
       )
     `);
     await db.execute(sql`CREATE INDEX IF NOT EXISTS "review_comment_project_idx" ON "review_comment" ("projectId", "createdAt")`);
+    // ── VOCE 268: aree e risposte sulle annotazioni ── le colonne si aggiungono
+    // con IF NOT EXISTS: su un database già vivo il CREATE TABLE qui sopra non
+    // fa nulla, e senza questi ALTER le colonne nuove non esisterebbero mai.
+    await db.execute(sql`ALTER TABLE "review_comment" ADD COLUMN IF NOT EXISTS "w" integer`);
+    await db.execute(sql`ALTER TABLE "review_comment" ADD COLUMN IF NOT EXISTS "h" integer`);
+    await db.execute(sql`ALTER TABLE "review_comment" ADD COLUMN IF NOT EXISTS "parentCommentId" text`);
     await db.execute(sql`
       CREATE TABLE IF NOT EXISTS "project_review_state" (
         "projectId" text PRIMARY KEY, "status" text NOT NULL DEFAULT 'draft',
