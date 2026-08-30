@@ -27,7 +27,7 @@
 
 | Totale attivo | Non iniziate | Parziali | In lavorazione | Bloccate | Posso farle io | Condivise/esterne |
 |---:|---:|---:|---:|---:|---:|---:|
-| **129** | **33** | **75** | **2** | **19** | **88** | **41** |
+| **128** | **32** | **75** | **2** | **19** | **87** | **41** |
 
 ## Lista operativa completa, in ordine di priorità
 
@@ -156,15 +156,14 @@
 | **121** | 🔴 **NON INIZIATA** | 🤖 Io | **263** | **Nel toast di pubblicazione, il link veloce al progetto pubblicato — *chiesto da Marco il 30/8 con lo screenshot*** | Stato: 🔴 NON INIZIATA. Tipi: ✨ nuova implementazione · 🎨 miglioramento grafico/UX. Il toast di pubblicazione (use-publish-design.ts, chiave social.publish.done) aggiunge l'azione «Apri il progetto» verso /d/{id} (l'id… |
 | **122** | 🔴 **NON INIZIATA** | 🤖 Io | **266** | **Generazione in serie: modello + CSV = cento file — *idea dai cloni di Canva, segnalata da Marco il 30/8*** | Stato: 🔴 NON INIZIATA. Tipi: ✨ nuova implementazione · 🛠 tecnico. Un template con campi segnaposto + un CSV = esportazione in serie in ZIP (PNG o PDF), con anteprima della prima riga prima di generare, tetto dichiarato… |
 | **123** | 🔴 **NON INIZIATA** | 🤖 Io | **267** | **Modalità stampa: unità, bleed e guide — *dai menu dei cloni, segnalati da Marco il 30/8*** | Stato: 🔴 NON INIZIATA. Tipi: ✨ nuova implementazione · 🖨️ stampa. Unità commutabili px/mm/pollici con conversione vera su tutti i valori; bleed configurabile e visualizzato sul foglio (escluso dall'export visibile);… |
-| **124** | 🔴 **NON INIZIATA** | 🤖 Io | **272** | **Indurimento musica-libera e publish (i tre MEDI) — *revisione sicurezza di Claude Code, 30/8*** | Stato: 🔴 NON INIZIATA. Tipi: 🐛 correzione bug · 🔐 sicurezza. M1: rate-limit su POST /publish (come le altre rotte di scrittura). M2: hostRispettabile blocca 172.16-31 e [::ffff: + redirect: "manual" con validazione di… |
-| **125** | 🔴 **NON INIZIATA** | 🤖 Io | **273** | **Il secondo pacchetto di app: 10 idee vagliate — *dall'operatore, 30/8*** | Stato: 🔴 NON INIZIATA (pacchetto-voce: le 4 valide diventano voci proprie quando programmate). Tipi: 📋 piano · ✨ nuove implementazioni. Le NUOVE: (a) archivio intelligente — ricerca foto/video/progetti per testo, tag e… |
-| **126** | 🔴 **NON INIZIATA** | 🤖 Io | **274** | **Scorciatoie da tastiera nel menu ? — *chiesto da Marco il 30/8 con screenshot*** | Il contenuto resta identico. |
-| **127** | 🔴 **NON INIZIATA** | 🤖 Io | **269** | **Le app dell'Hub: nucleo condiviso e roadmap successive — *dalla ricerca app dell'operatore, 30/8*** | Stato: 🔴 NON INIZIATA — contiene le decisioni di architettura di Marco. Tipi: 📋 piano · 🤝 collaborazione. Boards/Moodboard (Excalidraw vs template nostro), Brief creativo (Yjs+Y-Sweet vs Hocuspocus — WebSocket… |
-| **128** | 🟡 **PARZIALE** | 🤖 Io | **264** | **Admin, stili di testo: anteprima in tempo reale e sezione collassabile — *IMPORTANTISSIMO, da Marco il 30/8 con screenshot*** | Nell'editor dello stile (admin-text-styles-section.tsx): anteprima live di titolo e corpo con i font self-hosted veri aggiornata a ogni modifica (idealmente con campi strutturati: select font, pesi, color picker,… |
-| **129** | 🟡 **PARZIALE** | 🤖 Io | **271** | **FreeFrame: revisione video self-hosted, servizio separato — *decisione di Marco il 30/8: si installa ora, lo fa Claude Code*** | Stato: 🔴 NON INIZIATA. Tipi: ✨ nuova implementazione · 🎬 video · 🤝 collaborazione. Deploy self-hosted di FreeFrame (MIT) come servizio ISOLATO (niente dentro il monolite: se si rompe, Immaginia non sa nemmeno chi è),… |
+| **124** | 🔴 **NON INIZIATA** | 🤖 Io | **273** | **Il secondo pacchetto di app: 10 idee vagliate — *dall'operatore, 30/8*** | Stato: 🔴 NON INIZIATA (pacchetto-voce: le 4 valide diventano voci proprie quando programmate). Tipi: 📋 piano · ✨ nuove implementazioni. Le NUOVE: (a) archivio intelligente — ricerca foto/video/progetti per testo, tag e… |
+| **125** | 🔴 **NON INIZIATA** | 🤖 Io | **274** | **Scorciatoie da tastiera nel menu ? — *chiesto da Marco il 30/8 con screenshot*** | Il contenuto resta identico. |
+| **126** | 🔴 **NON INIZIATA** | 🤖 Io | **269** | **Le app dell'Hub: nucleo condiviso e roadmap successive — *dalla ricerca app dell'operatore, 30/8*** | Stato: 🔴 NON INIZIATA — contiene le decisioni di architettura di Marco. Tipi: 📋 piano · 🤝 collaborazione. Boards/Moodboard (Excalidraw vs template nostro), Brief creativo (Yjs+Y-Sweet vs Hocuspocus — WebSocket… |
+| **127** | 🟡 **PARZIALE** | 🤖 Io | **264** | **Admin, stili di testo: anteprima in tempo reale e sezione collassabile — *IMPORTANTISSIMO, da Marco il 30/8 con screenshot*** | Nell'editor dello stile (admin-text-styles-section.tsx): anteprima live di titolo e corpo con i font self-hosted veri aggiornata a ogni modifica (idealmente con campi strutturati: select font, pesi, color picker,… |
+| **128** | 🟡 **PARZIALE** | 🤖 Io | **271** | **FreeFrame: revisione video self-hosted, servizio separato — *decisione di Marco il 30/8: si installa ora, lo fa Claude Code*** | Stato: 🔴 NON INIZIATA. Tipi: ✨ nuova implementazione · 🎬 video · 🤝 collaborazione. Deploy self-hosted di FreeFrame (MIT) come servizio ISOLATO (niente dentro il monolite: se si rompe, Immaginia non sa nemmeno chi è),… |
 
 <details>
-<summary><strong>Apri i dettagli completi delle 129 attività</strong></summary>
+<summary><strong>Apri i dettagli completi delle 128 attività</strong></summary>
 
 ### 1 · 132 · Modalità giorno/notte unica in tutto il sito — *chiesta da Marco il 13/8 dopo il collaudo di /roadmap*
 
@@ -1426,17 +1425,7 @@
 
 ---
 
-### 124 · 272 · Indurimento musica-libera e publish (i tre MEDI) — *revisione sicurezza di Claude Code, 30/8*
-
-**🔴 NON INIZIATA** · **🤖 Io**
-
-**Prossimo passo:** Stato: 🔴 NON INIZIATA. Tipi: 🐛 correzione bug · 🔐 sicurezza. M1: rate-limit su POST /publish (come le altre rotte di scrittura). M2: hostRispettabile blocca 172.16-31 e [::ffff: + redirect: "manual" con validazione di…
-
-**Confine completo:** Stato: 🔴 NON INIZIATA. Tipi: 🐛 correzione bug · 🔐 sicurezza. M1: rate-limit su POST /publish (come le altre rotte di scrittura). M2: hostRispettabile blocca 172.16-31 e [::ffff: + redirect: "manual" con validazione di ogni salto (oggi la richiesta all'host interno parte comunque). M3: il ritiro invalida le cache d'anteprima. Le 13 sonde della revisione diventano test unitari. Criteri: sonde tutte respinte, ritiro che svuota, zero regressioni. Prove: unit + e2e ritiro.
-
----
-
-### 125 · 273 · Il secondo pacchetto di app: 10 idee vagliate — *dall'operatore, 30/8*
+### 124 · 273 · Il secondo pacchetto di app: 10 idee vagliate — *dall'operatore, 30/8*
 
 **🔴 NON INIZIATA** · **🤖 Io**
 
@@ -1446,7 +1435,7 @@
 
 ---
 
-### 126 · 274 · Scorciatoie da tastiera nel menu ? — *chiesto da Marco il 30/8 con screenshot*
+### 125 · 274 · Scorciatoie da tastiera nel menu ? — *chiesto da Marco il 30/8 con screenshot*
 
 **🔴 NON INIZIATA** · **🤖 Io**
 
@@ -1456,7 +1445,7 @@
 
 ---
 
-### 127 · 269 · Le app dell'Hub: nucleo condiviso e roadmap successive — *dalla ricerca app dell'operatore, 30/8*
+### 126 · 269 · Le app dell'Hub: nucleo condiviso e roadmap successive — *dalla ricerca app dell'operatore, 30/8*
 
 **🔴 NON INIZIATA** · **🤖 Io**
 
@@ -1466,7 +1455,7 @@
 
 ---
 
-### 128 · 264 · Admin, stili di testo: anteprima in tempo reale e sezione collassabile — *IMPORTANTISSIMO, da Marco il 30/8 con screenshot*
+### 127 · 264 · Admin, stili di testo: anteprima in tempo reale e sezione collassabile — *IMPORTANTISSIMO, da Marco il 30/8 con screenshot*
 
 **🟡 PARZIALE** · **🤖 Io**
 
@@ -1476,7 +1465,7 @@
 
 ---
 
-### 129 · 271 · FreeFrame: revisione video self-hosted, servizio separato — *decisione di Marco il 30/8: si installa ora, lo fa Claude Code*
+### 128 · 271 · FreeFrame: revisione video self-hosted, servizio separato — *decisione di Marco il 30/8: si installa ora, lo fa Claude Code*
 
 **🟡 PARZIALE** · **🤖 Io**
 
@@ -1597,6 +1586,7 @@ posizione a ciò che resta da fare.
 | ✅ **COMPLETATA** | **252** | **Media: solo Foto, Video, Musica** | CHIUSA il 29/8 (gemella, 950e35ce; verificata da ZCode sul ramo e fusa). Il pannello Media ha esattamente tre schede: Foto, Video, Musica — Icone e Forme sono tornate a Elementi dove vivono, la Musica arriva dalla voce 238. |
 | ✅ **COMPLETATA** | **253** | **Tooltip sui bottoni Presenta e Condividi** | CHIUSA il 29/8 (gemella, 7e32b36a; verificata da ZCode sul ramo e fusa). Tooltip nativo (title) su entrambi i bottoni con la stessa chiave dell'aria-label — zero chiavi nuove — e la prova e2e/smoke-tooltip-bottoni.mjs su hover e focus. |
 | ✅ **COMPLETATA** | **260** | **GIF nel menu Esporta (annesso alla famiglia export; PROMPT 4 di Marco, 29/8)** | CONSEGNATA dalla gemella (sul branch gemella/lavoro, in attesa di fusione). Il menu Esporta offre la GIF: documento piatto = la pagina corrente come GIF ferma; documento con animazioni = la GIF animata dell'intero documento, riusando il codificatore LZW della… |
+| ✅ **COMPLETATA** | **272** | **Indurimento musica-libera e publish: i tre MEDI della revisione sicurezza** | CONSEGNATA dalla gemella (31/8, sul branch gemella/lavoro, in attesa di fusione e verifica ZCode) — M1: publish entra fra le mutazioni social governate (20/ora, la più pesante fra le scritture); M2: hostRispettabile rifiuta 172.16–31 e ogni host… |
 | ✅ **COMPLETATA** | **270** | **Analisi delle condivisioni: Link e Destinazione devono essere link completi e cliccabili** | CONSEGNATA dalla gemella (31/8, sul branch gemella/lavoro, in attesa di fusione e verifica ZCode) — le due celle sono ANCHOR con URL assoluti (origine + /s/{code} e origine + {destinazione}, target _blank), la GET di /api/short-links porta anche il campo url… |
 | ✅ **COMPLETATA** | **268** | **Immaginia Review: annotazioni posizionali, confronti e approvazioni** | CONSEGNATA dalla gemella e FUSA da ZCode (06ea2e5b), online. |
 | ✅ **COMPLETATA** | **265** | **Il Blog si scrive con l'AI: argomento, titolo e tags → articolo SEO completo** | CONSEGNATA dalla gemella e FUSA da ZCode (06ea2e5b), online. |

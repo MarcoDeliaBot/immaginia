@@ -51,11 +51,63 @@ const freno = (c: Context, nome: string, quante: number): number | null => {
 
 /** Solo https e niente host di rete privata: la firma chiude SSRF a monte,
  *  questo chiude il redirect che smaschera. La lista è testuale apposta —
- *  le sorgenti di Openverse sono decine e crescono. */
-const hostRispettabile = (u: URL): boolean =>
+ *  le sorgenti di Openverse sono decine e crescono.
+ *
+ *  ⚠️ VOCE 272, M2 — i due buchi chiusi (revisione sicurezza, 30/8):
+ *  · `172.16-31.x.x` è DICCIOTTOREDECI reti private Docker/azienda: la vecchia
+ *    regex bloccava solo `10.` e `192.168.` e lasciava passare tutto il
+ *    172.16/12;
+ *  · `[::ffff:127.0.0.1]` e sorelle sono il loopback e le reti private in
+ *    FORMA IPv6-mappata: la vecchia regex conosceva solo `[::1]`.
+ *  Ora una qualunque forma mappata è rifiutata di principio (le sorgenti
+ *  Openverse sono https pubbliche: non hanno nessun motivo di avere un host
+ *  che comincia per `::ffff:`), e il 172.16–31 è coperto per esteso. */
+export const hostRispettabile = (u: URL): boolean =>
   u.protocol === "https:" &&
-  !/^(localhost|127\.|10\.|192\.168\.|169\.254\.|0\.|\[::1\]|\[fc|\[fd|\[fe80)/i.test(u.hostname) &&
+  !/^(localhost|127\.|10\.|192\.168\.|169\.254\.|0\.|\[::1\]|\[fc|\[fd|\[fe80|\[::ffff:)/i.test(u.hostname) &&
+  !/^172\.(1[6-9]|2\d|3[01])\./.test(u.hostname) &&
   !/\.local$/i.test(u.hostname);
+
+/** Quanti salti di redirect seguiamo al massimo. Cinque è più di quanti ne
+ * usino le CDN reali; oltre, qualcosa non va. */
+export const MAX_SALTI = 5;
+
+/**
+ * IL SEGUIMENTO SICURO DEI REDIRECT (voce 272, M2). Prima: `redirect: "follow"`
+ * lasciava che fetch raggiungesse CHIUNQUE anche in mezzo ai salti, e il
+ * ricontrollo dell'host girava DOPO — la richiesta all'host interno era già
+ * partita. Ora ogni salto è una richiesta nuova con `redirect: "manual"`, e
+ * l'host del Location viene VALIDATO PRIMA di emettere la richiesta seguente:
+ * a un host non rispettabile non arriva nemmeno un pacchetto.
+ *
+ * `fetchImpl` entra come parametro: è ciò che rende la funzione provabile
+ * senza rete (le sonde della revisione sono test unitari).
+ */
+export const seguiRedirectSicuro = async (
+  url: string,
+  fetchImpl: typeof fetch,
+  segnale: AbortSignal,
+): Promise<Response> => {
+  let corrente = new URL(url);
+  for (let salto = 0; ; salto++) {
+    if (salto > MAX_SALTI) throw new Error("troppi-redirect");
+    // La validazione sta PRIMA della richiesta, a ogni salto: è questo il
+    // punto che la revisione ha segnato.
+    if (!hostRispettabile(corrente)) throw new Error("host-not-allowed");
+    const risposta = await fetchImpl(corrente.toString(), {
+      redirect: "manual",
+      headers: { "User-Agent": "Immaginia/1.0 (musica libera per lo Studio Video)" },
+      signal: segnale,
+    });
+    if ([301, 302, 303, 307, 308].includes(risposta.status)) {
+      const destinazione = risposta.headers.get("location");
+      if (!destinazione) return risposta; // 3xx senza dove andare: si consegna e il chiamante la valuta
+      corrente = new URL(destinazione, corrente);
+      continue;
+    }
+    return risposta;
+  }
+};
 
 const app = new Hono()
   .get(
@@ -131,20 +183,26 @@ const app = new Hono()
       }
       if (!hostRispettabile(destino)) return c.json({ error: "host-not-allowed" }, 403);
 
+      // VOCE 272, M2: i redirect si seguono a mano, validando l'host di OGNI
+      // salto prima di emettere la richiesta — più la stessa sveglia di prima.
       let upstream: Response;
       try {
-        upstream = await fetch(u, {
-          redirect: "follow",
-          headers: { "User-Agent": "Immaginia/1.0 (musica libera per lo Studio Video)" },
-          signal: AbortSignal.timeout(20_000),
-        });
-      } catch {
+        upstream = await seguiRedirectSicuro(
+          u,
+          fetch,
+          AbortSignal.timeout(20_000),
+        );
+      } catch (e) {
+        const motivo = String((e as Error)?.message ?? e);
+        if (motivo === "host-not-allowed") return c.json({ error: "redirect-host" }, 403);
+        if (motivo === "troppi-redirect") return c.json({ error: "redirect-troppi" }, 508);
         return c.json({ error: "sorgente-irraggiungibile" }, 502);
       }
       if (!upstream.ok) return c.json({ error: "sorgente" }, 502);
+      // Il controllo finale resta: `seguiRedirectSicuro` ha già validato ogni
+      // hop, ma l'URL FINALE si riverifica qui — due chiavi della stessa porta,
+      // perché è la porta che non deve dipendere da una sola riga.
       try {
-        // Il redirect può cambiare host: chi decide il redirect è la sorgente,
-        // e qui ricontrolla dove si è davvero finiti.
         if (!hostRispettabile(new URL(upstream.url))) {
           return c.json({ error: "redirect-host" }, 403);
         }

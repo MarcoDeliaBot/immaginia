@@ -4878,7 +4878,6 @@ const CODA_CANONICA = [
   { voce: 267, nome: "modalità stampa unità bleed guide", stato: "Modalità stampa: unità mm/pollici, bleed e guide trascinabili", pubblica: null },
   { voce: 269, nome: "app hub nucleo condiviso", stato: "Le app dell'Hub: nucleo condiviso e roadmap successive", pubblica: null },
   { voce: 271, nome: "freeframe revisione video self-hosted", stato: "FreeFrame: la revisione video self-hosted, accanto a Immaginia", pubblica: null },
-  { voce: 272, nome: "indurimento musica-libera e publish", stato: "Indurimento musica-libera e publish: i tre MEDI della revisione sicurezza", pubblica: null },
   { voce: 273, nome: "secondo pacchetto di app vagliato", stato: "Il secondo pacchetto di app dell'operatore: 10 idee vagliate da ZCode", pubblica: null },
   { voce: 274, nome: "scorciatoie nel menu punto interrogativo", stato: "Le scorciatoie da tastiera si aprono dal menu punto interrogativo", pubblica: null },
   // ── 22/8, notte: sette voci MISURATE e non riparate dai tre cantieri in
