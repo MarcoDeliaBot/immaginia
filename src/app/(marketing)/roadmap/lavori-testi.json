@@ -381,6 +381,13 @@
       ],
       "en": "Commercial AI models inside the Pro plan, with fair-use limits that keep it sustainable",
       "it": "I modelli AI commerciali dentro il piano Pro, con limiti d'uso equi che lo rendono sostenibile"
+    },
+    {
+      "voci": [
+        "258"
+      ],
+      "en": "Real photos are landing in the built-in templates: the first one is in, the next ones arrive as the free generation window reopens — the hard cap stays at 50",
+      "it": "Le fotografie vere entrano nei template pronti: la prima è dentro, le prossime arrivano appena la finestra gratuita di generazione si riapre — il tetto resta fermo a 50"
     }
   ],
   "prossimi": [
@@ -482,13 +489,6 @@
       ],
       "en": "Automatic subtitles: your video's speech becomes editable, synchronized captions without uploading the video anywhere",
       "it": "Sottotitoli automatici: il parlato del tuo video diventa didascalie sincronizzate e modificabili, senza caricare il video da nessuna parte"
-    },
-    {
-      "voci": [
-        "258"
-      ],
-      "en": "Real photos inside the built-in templates, generated with our own image engine — with rebuilt thumbnails and a hard cap on generations",
-      "it": "Fotografie vere dentro i template pronti, generate col nostro motore di immagini — miniature ricostruite e tetto rigido sulle generazioni"
     },
     {
       "voci": [

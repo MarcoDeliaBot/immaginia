@@ -48,7 +48,9 @@ export interface PosizioneImmagine {
 }
 
 /** Estrae le righe di testo dalla gerarchia tesseract.js v5 (blocks→lines). */
-export const estraiRighe = (blocks: any[]): RigaOcr[] => {
+// ⚠️ null/undefined sono input legittimi (nessun OCR, OCR fallito): la
+// funzione li gestisce con ?? [] e torna a lista vuota, mai un crash.
+export const estraiRighe = (blocks: any[] | null | undefined): RigaOcr[] => {
   const righe: RigaOcr[] = [];
   for (const blocco of blocks ?? []) {
     for (const paragrafo of blocco.paragraphs ?? []) {

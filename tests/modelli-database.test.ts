@@ -69,7 +69,7 @@ const CINQUE: Array<{
   },
 ];
 
-type Oggetto = { type: string; name?: string };
+type Oggetto = { type: string; name?: string; objectId?: string; src?: string; clipPath?: { absolutePositioned?: boolean } };
 
 const trova = (id: string) => {
   const t = BUILTIN_TEMPLATES.find((x) => x.id === id);

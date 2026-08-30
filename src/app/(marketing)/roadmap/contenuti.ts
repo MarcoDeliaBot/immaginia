@@ -132,6 +132,7 @@ const en: ContenutiRoadmap = {
     "Speaking every language the home page promises, with no English leaking through",
     "A community that gives back: rewards you can feel, protected contacts between creators and clients, a feed that values quality and variety",
     "Commercial AI models inside the Pro plan, with fair-use limits that keep it sustainable",
+    "Real photos are landing in the built-in templates: the first one is in, the next ones arrive as the free generation window reopens — the hard cap stays at 50",
   ],
   prossimi: [
     // ⛔ GENERATO da ROADMAP.md — npm run lavori:pubblici (non scrivere a mano)
@@ -162,10 +163,6 @@ const en: ContenutiRoadmap = {
     {
       title: "One photo behind a group of frames",
       text: "Group several frames and let a single image show through all of them, movable and resizable within the group.",
-    },
-    {
-      title: "undefined",
-      text: "undefined",
     },
     {
       title: "undefined",
@@ -258,6 +255,7 @@ const it: ContenutiRoadmap = {
     "Parlare davvero tutte le lingue che la home promette, senza inglese che sfugge",
     "Una community che restituisce: ricompense che si sentono, contatti protetti fra chi crea e chi cerca, un feed che premia qualità e varietà",
     "I modelli AI commerciali dentro il piano Pro, con limiti d'uso equi che lo rendono sostenibile",
+    "Le fotografie vere entrano nei template pronti: la prima è dentro, le prossime arrivano appena la finestra gratuita di generazione si riapre — il tetto resta fermo a 50",
   ],
   prossimi: [
     // ⛔ GENERATO da ROADMAP.md — npm run lavori:pubblici (non scrivere a mano)
@@ -288,10 +286,6 @@ const it: ContenutiRoadmap = {
     {
       title: "Una foto sotto un gruppo di cornici",
       text: "Raggruppare più cornici e far vedere una sola immagine attraverso tutti i vuoti, spostabile e ingrandibile dentro il gruppo.",
-    },
-    {
-      title: "undefined",
-      text: "undefined",
     },
     {
       title: "undefined",
