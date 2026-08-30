@@ -27,7 +27,7 @@
 
 | Totale attivo | Non iniziate | Parziali | In lavorazione | Bloccate | Posso farle io | Condivise/esterne |
 |---:|---:|---:|---:|---:|---:|---:|
-| **128** | **34** | **73** | **2** | **19** | **87** | **41** |
+| **128** | **33** | **74** | **2** | **19** | **87** | **41** |
 
 ## Lista operativa completa, in ordine di priorità
 
@@ -159,7 +159,7 @@
 | **124** | 🔴 **NON INIZIATA** | 🤖 Io | **270** | **Analisi condivisioni: link completi e cliccabili — *bug di produzione, segnalato da Marco il 30/8 con screenshot*** | Stato: 🔴 NON INIZIATA. Tipi: 🐛 correzione bug · 🎨 miglioramento grafico/UX. In analisi-client.tsx (righe ~136-140) le celle Link e Destinazione sono testo nudo: diventano anchor con URL assoluti (location.origin +… |
 | **125** | 🔴 **NON INIZIATA** | 🤖 Io | **268** | **Immaginia Review: annotazioni posizionali e approvazioni — *dalla ricerca app dell'operatore, 30/8*** | Stato: 🔴 NON INIZIATA. Tipi: ✨ nuova implementazione · 🤝 collaborazione. Commenti ancorati a punti/aree dell'immagine, confronto prima/dopo e tra versioni (slider), ciclo bozza→revisione→approvato→modifche richieste,… |
 | **126** | 🔴 **NON INIZIATA** | 🤖 Io | **269** | **Le app dell'Hub: nucleo condiviso e roadmap successive — *dalla ricerca app dell'operatore, 30/8*** | Stato: 🔴 NON INIZIATA — contiene le decisioni di architettura di Marco. Tipi: 📋 piano · 🤝 collaborazione. Boards/Moodboard (Excalidraw vs template nostro), Brief creativo (Yjs+Y-Sweet vs Hocuspocus — WebSocket… |
-| **127** | 🔴 **NON INIZIATA** | 🤖 Io | **264** | **Admin, stili di testo: anteprima in tempo reale e sezione collassabile — *IMPORTANTISSIMO, da Marco il 30/8 con screenshot*** | Nell'editor dello stile (admin-text-styles-section.tsx): anteprima live di titolo e corpo con i font self-hosted veri aggiornata a ogni modifica (idealmente con campi strutturati: select font, pesi, color picker,… |
+| **127** | 🟡 **PARZIALE** | 🤖 Io | **264** | **Admin, stili di testo: anteprima in tempo reale e sezione collassabile — *IMPORTANTISSIMO, da Marco il 30/8 con screenshot*** | Nell'editor dello stile (admin-text-styles-section.tsx): anteprima live di titolo e corpo con i font self-hosted veri aggiornata a ogni modifica (idealmente con campi strutturati: select font, pesi, color picker,… |
 | **128** | 🔴 **NON INIZIATA** | 🤖 Io | **265** | **Il Blog si scrive con l'AI — *IMPORTANTISSIMO, da Marco il 30/8*** | Stato: 🔴 NON INIZIATA. Tipi: ✨ nuova implementazione · 🤖 AI · 📝 contenuti. Admin → Blog → «Crea con l'AI»: argomento + titolo + tags; l'AI chiede quante parole e in che lingua (max 4 domande); genera articolo SEO —… |
 
 <details>
@@ -1457,7 +1457,7 @@
 
 ### 127 · 264 · Admin, stili di testo: anteprima in tempo reale e sezione collassabile — *IMPORTANTISSIMO, da Marco il 30/8 con screenshot*
 
-**🔴 NON INIZIATA** · **🤖 Io**
+**🟡 PARZIALE** · **🤖 Io**
 
 **Prossimo passo:** Nell'editor dello stile (admin-text-styles-section.tsx): anteprima live di titolo e corpo con i font self-hosted veri aggiornata a ogni modifica (idealmente con campi strutturati: select font, pesi, color picker,…
 
