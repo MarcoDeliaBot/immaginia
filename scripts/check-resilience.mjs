@@ -125,10 +125,13 @@ for (const call of ["contaTicket()", "elencoTicket()"]) {
 // verifica che le due rotte POST la avvolgano davvero, altrimenti il permesso
 // di propagare diventa un 500 in faccia a chi lancia il comando.
 const templatesRoute = read("src/app/api/[[...route]]/templates.ts");
-for (const call of ["seminaBuiltins()", "riparaMiniatureSeed()"]) {
+for (const call of ["seminaBuiltins", "riparaMiniatureSeed"]) {
+  // Si aggancia alla parentesi aperta, non a "()": la riparazione delle
+  // miniature ha guadagnato un parametro (ids) e il controllo non deve
+  // rompersi a ogni ritocco della firma.
   check(
-    insideTry(templatesRoute, call),
-    `la rotta dei template avvolge ${call} in un try`,
+    insideTry(templatesRoute, `${call}(`),
+    `la rotta dei template avvolge ${call}() in un try`,
   );
 }
 
