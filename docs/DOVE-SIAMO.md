@@ -8,7 +8,7 @@
 > nella stessa graduatoria. Il criterio resta il costo di lasciarle aperte un
 > mese. Le completate stanno sotto e non rientrano in coda.
 >
-> Aggiornato: 2026-08-29
+> Aggiornato: 2026-08-30
 
 ## Legenda fissa
 
@@ -27,7 +27,7 @@
 
 | Totale attivo | Non iniziate | Parziali | In lavorazione | Bloccate | Posso farle io | Condivise/esterne |
 |---:|---:|---:|---:|---:|---:|---:|
-| **125** | **32** | **72** | **2** | **19** | **84** | **41** |
+| **125** | **31** | **73** | **2** | **19** | **84** | **41** |
 
 ## Lista operativa completa, in ordine di priorità
 
@@ -151,7 +151,7 @@
 | **116** | 🔴 **NON INIZIATA** | 🤖 Io | **256** | **Sottotitoli automatici — *dalla ricerca repo di Marco il 29/8*** | Stato: 🔴 NON INIZIATA. Tipi: ✨ nuova implementazione · 🎬 video. faster-whisper (MIT, trascrizione con timestamp) + WebAV (MIT, composizione browser): sottotitoli automatici nello Studio Video, testo modificabile, stile… |
 | **117** | 🔴 **NON INIZIATA** | 🤖 Io | **257** | **Voce narrante italiana (TTS) a crediti — *dalla ricerca repo di Marco il 29/8*** | Fuori confine: la clonazione di voce (consenso, anti-impersonazione) è una voce a parte e va da Marco. |
 | **118** | 🔵 **IN LAVORAZIONE** | 🤖 Io | **250** | **Livelli Magici V2 — *voce di Marco; pipeline decisa il 29/8*** | Stato: 🔵 IN LAVORAZIONE (gemella, worktree locale — presa da spingere, Regola 23). Tipi: ✨ nuova implementazione · 🤖 AI. Pipeline decisa da Marco: Grounded SAM 2 → Qwen-Image-Layered → Qwen-Image-Edit, con il controllo… |
-| **119** | 🔴 **NON INIZIATA** | 🤖 Io | **258** | **Le foto dei template col nostro generatore — *autorizzazione di Marco il 29/8*** | Stato: 🔴 NON INIZIATA. Tipi: ✨ nuova implementazione · 🖼️ contenuti. ~20 foto generate col nostro generatore (Fotografia, proporzioni dello slot, niente testo/volti/loghi) per i template piatti della voce 233,… |
+| **119** | 🟡 **PARZIALE** | 🤖 Io | **258** | **Le foto dei template col nostro generatore — *autorizzazione di Marco il 29/8*** | Stato: 🔴 NON INIZIATA. Tipi: ✨ nuova implementazione · 🖼️ contenuti. ~20 foto generate col nostro generatore (Fotografia, proporzioni dello slot, niente testo/volti/loghi) per i template piatti della voce 233,… |
 | **120** | 🔴 **NON INIZIATA** | 🤖 Io | **261** | **Il catalogo template si espande a categorie di mercato, generato a griglia — *da Marco il 29/8*** | Stato: 🔴 NON INIZIATA. Tipi: ✨ nuova implementazione · 🎨 miglioramento grafico/UX. Generatore a griglia puro (categoria × layout × coppie × palette × archetipo × slot foto), ~60 template nuovi in ~12 categorie di… |
 | **121** | 🔴 **NON INIZIATA** | 🤖 Io | **263** | **Nel toast di pubblicazione, il link veloce al progetto pubblicato — *chiesto da Marco il 30/8 con lo screenshot*** | Stato: 🔴 NON INIZIATA. Tipi: ✨ nuova implementazione · 🎨 miglioramento grafico/UX. Il toast di pubblicazione (use-publish-design.ts, chiave social.publish.done) aggiunge l'azione «Apri il progetto» verso /d/{id} (l'id… |
 | **122** | 🔴 **NON INIZIATA** | 🤖 Io | **266** | **Generazione in serie: modello + CSV = cento file — *idea dai cloni di Canva, segnalata da Marco il 30/8*** | Stato: 🔴 NON INIZIATA. Tipi: ✨ nuova implementazione · 🛠 tecnico. Un template con campi segnaposto + un CSV = esportazione in serie in ZIP (PNG o PDF), con anteprima della prima riga prima di generare, tetto dichiarato… |
@@ -1374,7 +1374,7 @@
 
 ### 119 · 258 · Le foto dei template col nostro generatore — *autorizzazione di Marco il 29/8*
 
-**🔴 NON INIZIATA** · **🤖 Io**
+**🟡 PARZIALE** · **🤖 Io**
 
 **Prossimo passo:** Stato: 🔴 NON INIZIATA. Tipi: ✨ nuova implementazione · 🖼️ contenuti. ~20 foto generate col nostro generatore (Fotografia, proporzioni dello slot, niente testo/volti/loghi) per i template piatti della voce 233,…
 

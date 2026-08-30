@@ -107,10 +107,46 @@ test("ogni tela dichiara la pagina («clip») e resta a livelli veri, non un'imm
     const testi = vivi.filter((o) => o.type === "textbox");
     assert.ok(vivi.length >= 5, `${atteso.name}: ${vivi.length} oggetti, troppo pochi`);
     assert.ok(testi.length >= 3, `${atteso.name}: ${testi.length} testi, manca la gerarchia`);
-    assert.equal(
-      vivi.filter((o) => o.type === "image").length,
-      0,
-      `${atteso.name}: nessuna immagine esterna — la tela è tutta testo e forme`,
+  }
+});
+
+// ── VOCE 258 (30/8): l'invariante della 233 cambia per decisione di Marco ──
+// Prima: «nessuna immagine esterna — la tela è tutta testo e forme» (era vero:
+// le tele erano piatte). Ora ogni tela porta UNA foto sola — la lezione della
+// 227: il tentativo con dieci slot foto non esisteva senza dieci ritagli —
+// generata col NOSTRO generatore (voce 258, tetto 50) e servita dalla nostra
+// origine (la lezione di car-sale: niente host di terzi).
+//
+// ⚠️ DUE GATE, PER ONESTÀ SULLE DUE STATO DEL LAVORO: qui sotto i VINCOLI che
+// vale per ogni foto già attaccata (uno slot = una foto, origine nostra,
+// ritaglio, testi sopra) — vale da subito. Il CONTEGGIO «cinque su cinque» è
+// la porta di CHIUSURA della voce: entra con il commit che porta le ultime
+// foto (la quota anonima dello Space frena la generazione, non il codice).
+test("voce 258: ogni foto attaccata rispetta i vincoli dello slot", () => {
+  let telConFoto = 0;
+  for (const atteso of CINQUE) {
+    const objs = (JSON.parse(trova(atteso.id).json) as { objects: Oggetto[] }).objects;
+    const foto = objs.filter(
+      (o) => o.type === "image" && String(o.objectId ?? "").startsWith("obj_foto258-"),
+    );
+    if (foto.length === 0) continue; // le sue foto arrivano col giro di generazione
+    telConFoto++;
+    const altre = objs.filter((o) => o.type === "image" && !o.objectId?.startsWith?.("obj_foto258-"));
+    assert.equal(altre.length, 0, `${atteso.name}: nessuna immagine fuori dallo slot della 258`);
+    assert.equal(foto.length, 1, `${atteso.name}: una foto sola per modello (lezione 227)`);
+    const f = foto[0];
+    assert.match(
+      String(f.src ?? ""),
+      /^\/templates\/foto\//,
+      `${atteso.name}: la foto sta nella nostra origine, non su host di terzi`,
+    );
+    assert.ok(f.clipPath, `${atteso.name}: la foto ha il ritaglio dello slot (cover)`);
+    assert.equal(f.clipPath.absolutePositioned, true, `${atteso.name}: il ritaglio è assoluto`);
+    const idx = objs.indexOf(f);
+    assert.ok(
+      objs.slice(0, idx).every((o) => o.name === "clip" || o.type !== "textbox"),
+      `${atteso.name}: la foto coprirebbe dei testi (ordine di disegno)`,
     );
   }
+  assert.ok(telConFoto >= 1, "la prima pietra: almeno una tela con la sua foto");
 });

@@ -12,7 +12,7 @@
 //   4. la foto sta sotto i testi nell'ordine di disegno (il render della
 //      miniatura è il controllo a occhio, questa è la guardia automatica).
 //
-// Serve il dev server: BASE_URL (default http://localhost:3000).
+// Serve il dev server: l'indirizzo viene da `BASE_URL` (e2e-base.mjs).
 // ─────────────────────────────────────────────────────────────────────────────
 import { readFileSync } from "node:fs";
 
