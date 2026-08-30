@@ -18,6 +18,37 @@ export const BloccoArticolo = ({ blocco }: { blocco: BlocoArticolo }) => {
           {blocco.testo}
         </h2>
       );
+    case "sottotitolo":
+      // L'H3 della piramide (voce 265): sotto un H2, mai al posto di uno.
+      return (
+        <h3 className="mt-8 text-[21px] font-semibold leading-snug text-foreground">
+          {blocco.testo}
+        </h3>
+      );
+    case "immagine":
+      // L'immagine dentro il corpo (voce 265): `alt` arriva obbligatorio dalla
+      // sanificazione, la didascalia e i tag ci sono quando il JSON li porta.
+      // `<img>` e non `next/image`: le immagini dell'AI passano da /api/files,
+      // e la larghezza piena del corpo è già la misura giusta.
+      return (
+        <figure className="mt-6">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src={blocco.src}
+            alt={blocco.alt}
+            loading="lazy"
+            className="w-full rounded-xl border border-border"
+          />
+          {(blocco.didascalia || (blocco.tags && blocco.tags.length > 0)) && (
+            <figcaption className="mt-2 text-[14px] leading-snug text-muted-foreground">
+              {blocco.didascalia}
+              {blocco.tags && blocco.tags.length > 0 && (
+                <span className="mt-1 block">Tag: {blocco.tags.join(", ")}</span>
+              )}
+            </figcaption>
+          )}
+        </figure>
+      );
     case "paragrafo":
       // 18px e interlinea larga: è un testo lungo, e la regola del progetto sui
       // testi grandi vale a maggior ragione dove si legge per due minuti.

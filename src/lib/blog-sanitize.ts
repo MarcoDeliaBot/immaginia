@@ -39,6 +39,12 @@ export const LIMITI = {
   copertinaSrc: 500,
   /** Testo alternativo della copertina: una frase, non un paragrafo. */
   copertinaAlt: 250,
+  /** La didascalia di un'immagine (voce 265): una frase, non un paragrafo. */
+  didascalia: 250,
+  /** Un tag è una parola o due, non una frase. */
+  tag: 40,
+  /** Quanti tag per immagine o per articolo. Un blog non ha bisogno di nuvole. */
+  tags: 10,
   testo: 4_000,
   voci: 30,
   righe: 60,
@@ -91,16 +97,36 @@ const srcCopertinaValido = (grezzo: string): string | null => {
  *
  * ⚠️ Senza `alt` non c'è copertina: il tipo lo pretende, e qui si pretende
  * anche dai dati che arrivano dal database — dove il tipo non è mai passato.
+ *
+ * Voce 265: la copertina può portare didascalia e tags — ma una copertina
+ * che oggi non li ha resta com'era: sono campi **aggiuntivi**, e il valore
+ * mancante non è un difetto.
  */
-export const copertinaValida = (v: unknown): { src: string; alt: string } | null => {
+export const copertinaValida = (
+  v: unknown,
+): { src: string; alt: string; didascalia?: string; tags?: string[] } | null => {
   if (!v || typeof v !== "object") return null;
   const c = v as Record<string, unknown>;
   const src = srcCopertinaValido(stringa(c.src, LIMITI.copertinaSrc));
   if (!src) return null;
   const alt = stringa(c.alt, LIMITI.copertinaAlt);
   if (!alt) return null;
-  return { src, alt };
+  const didascalia = stringa(c.didascalia, LIMITI.didascalia);
+  const tags = tagsValidi(c.tags);
+  return {
+    src,
+    alt,
+    ...(didascalia ? { didascalia } : {}),
+    ...(tags.length ? { tags } : {}),
+  };
 };
+
+/** I tag di un'immagine o di un articolo: corti, in numero limite, puliti. */
+export const tagsValidi = (v: unknown): string[] =>
+  (Array.isArray(v) ? v : [])
+    .map((t) => stringa(t, LIMITI.tag))
+    .filter(Boolean)
+    .slice(0, LIMITI.tags);
 
 export const slugValido = (v: unknown): string | null => {
   const s = stringa(v, LIMITI.slug).toLowerCase();
@@ -124,9 +150,30 @@ export const sanificaBlocco = (grezzo: unknown): BlocoArticolo | null => {
   const b = grezzo as Record<string, unknown>;
   switch (b.tipo) {
     case "paragrafo":
-    case "titolo": {
+    case "titolo":
+    case "sottotitolo": {
       const testo = stringa(b.testo, LIMITI.testo);
       return testo ? ({ tipo: b.tipo, testo } as BlocoArticolo) : null;
+    }
+    // ── L'IMMAGINE NEL CORPO (voce 265) ──────────────────────────────────────
+    // Stesso contratto della copertina: l'indirizzo passa da
+    // `srcCopertinaValido` (percorso interno o host dei nostri caricamenti —
+    // le stesse due vie, niente terze), l'`alt` è obbligatorio, e senza
+    // l'uno o l'altro il blocco NON esiste: meglio un'immagine in meno che
+    // un'immagine di cui non rispondiamo in una pagina pubblica.
+    case "immagine": {
+      const src = srcCopertinaValido(stringa(b.src, LIMITI.copertinaSrc));
+      const alt = stringa(b.alt, LIMITI.copertinaAlt);
+      if (!src || !alt) return null;
+      const didascalia = stringa(b.didascalia, LIMITI.didascalia);
+      const tags = tagsValidi(b.tags);
+      return {
+        tipo: "immagine",
+        src,
+        alt,
+        ...(didascalia ? { didascalia } : {}),
+        ...(tags.length ? { tags } : {}),
+      };
     }
     case "citazione": {
       const testo = stringa(b.testo, LIMITI.testo);
@@ -200,12 +247,16 @@ export const sanificaArticolo = (grezzo: unknown): Articolo | null => {
   // unitarie che la seguono in tutte e due le direzioni — scrittura e rilettura.
   const copertina = copertinaValida(a.copertina);
 
+  // I tag dell'articolo (voce 265): come i blocchi, ricostruiti e non
+  // fidati — ciò che non è un tag non passa.
+  const tags = tagsValidi(a.tags);
   return {
     slug,
     titolo,
     descrizione,
     ...(copertina ? { copertina } : {}),
     corpo,
+    ...(tags.length ? { tags } : {}),
     // La lingua non è limitata alle 32 dell'interfaccia: vedi la testa di
     // `blog.ts` — il giorno che si scrive in swahili non si tocca niente.
     lang: stringa(a.lang, LIMITI.lang) || "it",

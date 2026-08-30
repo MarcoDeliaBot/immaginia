@@ -106,6 +106,22 @@ export default async function ArticoloPage({
               componente: è condiviso con l'indice e con la pagina di anteprima. */}
           <BlogCopertina copertina={a.copertina} variante="articolo" />
 
+          {/* I tag dell'articolo (voce 265): sotto l'immagine, prima del corpo.
+              Sono i termini con cui l'articolo si ritrova — non categorie, non
+              navighabili: una riga che descrive, e aiuta chi cerca. */}
+          {a.tags && a.tags.length > 0 && (
+            <p className="mt-3 flex flex-wrap gap-2">
+              {a.tags.map((t) => (
+                <span
+                  key={t}
+                  className="rounded-full border border-border px-3 py-1 text-[13px] text-muted-foreground"
+                >
+                  {t}
+                </span>
+              ))}
+            </p>
+          )}
+
           <div className="mt-8">
             {a.corpo.map((blocco, i) => (
               <BloccoArticolo key={`${blocco.tipo}-${i}`} blocco={blocco} />

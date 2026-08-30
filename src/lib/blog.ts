@@ -32,8 +32,22 @@
 export type BlocoArticolo =
   | { tipo: "paragrafo"; testo: string }
   | { tipo: "titolo"; testo: string }
+  // La sottosezione (voce 265): il `titolo` è l'H2 di sezione, questa è
+  // l'H3 — la piramide SEO senza salti di livello. Nasce per gli articoli
+  // scritti con l'AI, ma è un blocco del blog, quindi di tutti.
+  | { tipo: "sottotitolo"; testo: string }
   | { tipo: "elenco"; voci: string[] }
   | { tipo: "citazione"; testo: string; fonte?: string }
+  // Un'immagine DENTRO il corpo (voce 265). ⚠️ `alt` obbligatorio, stessa
+  // ragione della copertina: senza testo alternativo la sanificazione
+  // scarta il blocco — un'immagine muta non entra in una pagina pubblica.
+  | {
+      tipo: "immagine";
+      src: string;
+      alt: string;
+      didascalia?: string;
+      tags?: string[];
+    }
   /** Una tabella semplice: intestazioni e righe. Serve alle misure dei social. */
   | { tipo: "tabella"; intestazioni: string[]; righe: string[][] };
 
@@ -67,6 +81,16 @@ export interface Copertina {
   src: string;
   /** Testo alternativo. Obbligatorio: vedi sopra. */
   alt: string;
+  /**
+   * La riga sotto l'immagine (voce 265). Facoltativa: la copertina è nata
+   * senza, e gli articoli di prima restano tali. L'AI la produce sempre.
+   */
+  didascalia?: string;
+  /**
+   * Le etichette dell'immagine (voce 265: «le immagini devono avere i tags»).
+   * Descrivono il soggetto per chi cerca e per chi riorganizza il blog.
+   */
+  tags?: string[];
 }
 
 export interface Articolo {
@@ -96,6 +120,12 @@ export interface Articolo {
    * un comunicato stampa, e il blog non serve a quello.
    */
   domanda: string;
+  /**
+   * Le etichette dell'articolo (voce 265: i «tags» che Marco dà in input e
+   * quelli che il modello aggiunge). Non entrano nell'indirizzo e non
+   * sostituiscono le categorie: sono i termini con cui l'articolo si ritrova.
+   */
+  tags?: string[];
 }
 
 // ─────────────────────────────────────────────────────────────────────────────
@@ -399,6 +429,10 @@ export const testoSemplice = (a: Articolo): string =>
           return b.voci.join(" ");
         case "tabella":
           return [...b.intestazioni, ...b.righe.flat()].join(" ");
+        // L'immagine non è testo: contano il suo alt e la didascalia — è
+        // ciò che legge chi non vede la foto, e chi indicizza.
+        case "immagine":
+          return [b.alt, b.didascalia ?? "", ...(b.tags ?? [])].join(" ");
         default:
           return b.testo;
       }

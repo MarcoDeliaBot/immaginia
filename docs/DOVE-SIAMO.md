@@ -27,7 +27,7 @@
 
 | Totale attivo | Non iniziate | Parziali | In lavorazione | Bloccate | Posso farle io | Condivise/esterne |
 |---:|---:|---:|---:|---:|---:|---:|
-| **129** | **34** | **74** | **2** | **19** | **88** | **41** |
+| **129** | **33** | **74** | **3** | **19** | **88** | **41** |
 
 ## Lista operativa completa, in ordine di priorità
 
@@ -161,7 +161,7 @@
 | **126** | 🔴 **NON INIZIATA** | 🤖 Io | **268** | **Immaginia Review: annotazioni posizionali e approvazioni — *dalla ricerca app dell'operatore, 30/8*** | Stato: 🔴 NON INIZIATA. Tipi: ✨ nuova implementazione · 🤝 collaborazione. Commenti ancorati a punti/aree dell'immagine, confronto prima/dopo e tra versioni (slider), ciclo bozza→revisione→approvato→modifche richieste,… |
 | **127** | 🔴 **NON INIZIATA** | 🤖 Io | **269** | **Le app dell'Hub: nucleo condiviso e roadmap successive — *dalla ricerca app dell'operatore, 30/8*** | Stato: 🔴 NON INIZIATA — contiene le decisioni di architettura di Marco. Tipi: 📋 piano · 🤝 collaborazione. Boards/Moodboard (Excalidraw vs template nostro), Brief creativo (Yjs+Y-Sweet vs Hocuspocus — WebSocket… |
 | **128** | 🟡 **PARZIALE** | 🤖 Io | **264** | **Admin, stili di testo: anteprima in tempo reale e sezione collassabile — *IMPORTANTISSIMO, da Marco il 30/8 con screenshot*** | Nell'editor dello stile (admin-text-styles-section.tsx): anteprima live di titolo e corpo con i font self-hosted veri aggiornata a ogni modifica (idealmente con campi strutturati: select font, pesi, color picker,… |
-| **129** | 🔴 **NON INIZIATA** | 🤖 Io | **265** | **Il Blog si scrive con l'AI — *IMPORTANTISSIMO, da Marco il 30/8*** | Stato: 🔴 NON INIZIATA. Tipi: ✨ nuova implementazione · 🤖 AI · 📝 contenuti. Admin → Blog → «Crea con l'AI»: argomento + titolo + tags; l'AI chiede quante parole e in che lingua (max 4 domande); genera articolo SEO —… |
+| **129** | 🔵 **IN LAVORAZIONE** | 🤖 Io | **265** | **Il Blog si scrive con l'AI — *IMPORTANTISSIMO, da Marco il 30/8*** | Stato: 🔴 NON INIZIATA. Tipi: ✨ nuova implementazione · 🤖 AI · 📝 contenuti. Admin → Blog → «Crea con l'AI»: argomento + titolo + tags; l'AI chiede quante parole e in che lingua (max 4 domande); genera articolo SEO —… |
 
 <details>
 <summary><strong>Apri i dettagli completi delle 129 attività</strong></summary>
@@ -1478,7 +1478,7 @@
 
 ### 129 · 265 · Il Blog si scrive con l'AI — *IMPORTANTISSIMO, da Marco il 30/8*
 
-**🔴 NON INIZIATA** · **🤖 Io**
+**🔵 IN LAVORAZIONE** · **🤖 Io**
 
 **Prossimo passo:** Stato: 🔴 NON INIZIATA. Tipi: ✨ nuova implementazione · 🤖 AI · 📝 contenuti. Admin → Blog → «Crea con l'AI»: argomento + titolo + tags; l'AI chiede quante parole e in che lingua (max 4 domande); genera articolo SEO —…
 

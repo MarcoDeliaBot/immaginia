@@ -131,11 +131,17 @@ export const leggiConfig = (
  * Chiede al modello. Torna `null` se non risponde nessuno — e chi chiama, in
  * quel caso, **non scrive nessuna bozza**: meglio niente che una risposta a
  * meta'.
+ *
+ * `opzioni.maxTokens` (voce 265): chi scrive un ARTICOLO chiede più spazio dei
+ * 2000 delle bozze ticket — un testo lungo troncato a metà è il guasto peggiore
+ * («finish_reason: length», HTTP 200, contenuto mutato). Il valore di default
+ * resta quello misurato l'8/8: chi non chiede, non cambia.
  */
 export const chiediAlModello = async (
   sistema: string,
   domanda: string,
   env: Record<string, string | undefined> = process.env,
+  opzioni?: { maxTokens?: number },
 ): Promise<{ testo: string; modello: string } | null> => {
   const cfg = leggiConfig(env);
   // Su OpenRouter senza chiave non si va da nessuna parte. In locale la chiave
@@ -169,7 +175,7 @@ export const chiediAlModello = async (
           // e **contenuto vuoto**. Cioe' tredici secondi e nessuna bozza,
           // senza niente da leggere. Con spazio a sufficienza la stessa
           // domanda produce una risposta giusta in 733 token.
-          max_tokens: 2000,
+          max_tokens: opzioni?.maxTokens ?? 2000,
         }),
       });
       if (!risposta.ok) {
