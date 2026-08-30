@@ -1,6 +1,6 @@
 # CONTINUA.md — Stato del progetto Immaginia (per riprendere il lavoro)
 
-> Aggiornato: **26 agosto 2026** · ultima release numerata: roadmap
+> Aggiornato: **30 agosto 2026** · ultima release numerata: roadmap
 > 2026.08.03-103. Questo file È la memoria del progetto.
 > ⚠️ **La versione è ferma al 3 agosto e la data no, ed è giusto così**: dal 3/8
 > le consegne escono **senza numero di release**, quindi il numero non misura
@@ -24,6 +24,19 @@
 > pretende, e `e2e/smoke-i18n-estratti.mjs` apre in browser ogni superficie
 > estratta per verificare che non compaia una chiave grezza al posto del testo.
 
+
+## 30 agosto 2026 — voce 191: la scheda orfana 3b52574b non è junk
+
+Indagata in produzione la scheda «Progetto senza titolo»
+`3b52574b-17b1-4fb5-810e-f994f1ff5652`, proprietario
+`marco.delia@gmail.com`. La riga è nata il 23/8 alle 20:06:39 UTC e il registro
+conferma `project.create` dello stesso utente; il 24/8 è stata pubblicata come
+template e il 25/8 come design. Il JSON non è vuoto: una pagina 1080×1080,
+12 oggetti, una fotografia Unsplash e i testi «Immaginia» e «Just do it!».
+Perciò **non è stata cancellata**. Il backup integrale della riga, con autore e
+traccia attività, è in `docs/backup-template-3b52574b.json`. Resta da decidere
+se riparare la miniatura JPEG mancante o togliere consapevolmente il progetto
+dal catalogo; nessuna delle due azioni è stata autorizzata da questa indagine.
 
 ## 26 agosto 2026 — voce 176: i blocchi di contenuto traslocano sotto i Testi
 
