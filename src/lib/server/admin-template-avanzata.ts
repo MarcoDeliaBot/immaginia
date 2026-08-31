@@ -89,6 +89,11 @@ export const miniaturaPerClone = (
  */
 export const valoriClone = (
   riga: RigaTemplate,
+  /** CHI CLONA (voce 275-bis, decisione Marco 1/9): il clone appartiene a
+   * chi lo crea, non a chi possiede l'originale — altrimenti l'Admin che
+   * clona il template di un altro non potrebbe mai aprirlo (l'editor apre
+   * solo i progetti PROPRI, projects.ts:971). */
+  clonerId: string,
 ): {
   name: string;
   json: string;
@@ -96,7 +101,7 @@ export const valoriClone = (
   height: number;
   thumbnailUrl: string | null;
   isPro: boolean;
-  userId: string | null;
+  userId: string;
   motivoMiniatura: MotivoMiniatura | null;
 } => {
   const miniatura = miniaturaPerClone(riga);
@@ -107,21 +112,33 @@ export const valoriClone = (
     height: riga.height,
     thumbnailUrl: miniatura.valore,
     isPro: riga.isPro ?? false,
-    userId: riga.userId,
+    userId: clonerId,
     motivoMiniatura: miniatura.motivo,
   };
 };
 
 export type EsitoClona =
   | { ok: true; data: { id: string; name: string; motivoMiniatura: MotivoMiniatura | null } }
-  | { ok: false; errore: "not-found" | "no-owner" };
+  | { ok: false; errore: "not-found" };
 
-/** Legge la riga template viva e ne inserisce la copia. L'owner resta quello
- * dell'originale: il clone è un template dello stesso gestore, e cambiarlo
- * qui sarebbe una riassegnazione travestita (quella ha la sua rotta). Se la
- * riga storica fosse orfana, subentra il superuser — la colonna non accetta
- * null, e una riga senza padrone non si può inserire. */
-export const clonaTemplate = async (projectId: string): Promise<EsitoClona> => {
+/** Legge la riga template viva e ne inserisce la copia.
+ *
+ * ⚠️ DECISIONE MARCO 1/9 (voce 275-bis): il clone va a CHI LO CLONA. Prima
+ * qui c'era la scelta opposta — «l'owner resta quello dell'originale:
+ * cambiarlo sarebbe una riassegnazione travestita» — ed era scritta per il
+ * caso in cui il clone dovesse STARE AL POSTO dell'originale nello stesso
+ * spazio di catalogo. Il caso d'uso vero dell'Admin è l'opposto: clonare il
+ * template di un altro per LAVORARLO, e l'editor apre solo i progetti
+ * proprietari (projects.ts:971) — con l'owner dell'originale il clone era
+ * un luminoso 404. La preoccupazione originale resta valida dove resta vero
+ * quell'assunto: la RIASSEGNAZIONE (portare a sé una riga ESISTENTE) ha
+ * ancora la sua rotta dedicata e non passa da qui. Il clone ora nasce con
+ * il proprietario di chi clona: nessuno perde nulla, e chi clona può
+ * modificare. */
+export const clonaTemplate = async (
+  projectId: string,
+  clonerId: string,
+): Promise<EsitoClona> => {
   const righe = await db
     .select({
       id: projects.id,
@@ -145,10 +162,7 @@ export const clonaTemplate = async (projectId: string): Promise<EsitoClona> => {
   const riga = righe[0];
   if (!riga) return { ok: false, errore: "not-found" };
 
-  const ownerId = riga.userId ?? (await idSuperuser());
-  if (!ownerId) return { ok: false, errore: "no-owner" };
-
-  const v = valoriClone(riga);
+  const v = valoriClone(riga, clonerId);
   const inserted = await db
     .insert(projects)
     .values({
@@ -158,7 +172,7 @@ export const clonaTemplate = async (projectId: string): Promise<EsitoClona> => {
       height: v.height,
       thumbnailUrl: v.thumbnailUrl,
       isPro: v.isPro,
-      userId: ownerId,
+      userId: clonerId,
       isTemplate: true,
       createdAt: new Date(),
       updatedAt: new Date(),
