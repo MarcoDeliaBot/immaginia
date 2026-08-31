@@ -1625,6 +1625,7 @@ export const ar: Record<TranslationKey, string> = {
   "bg.apply": "استخدمها كخلفية",
   "navbar.openSvg.extWarn": "تعذّر تضمين {n} صورة خارجية: قد لا تظهر أو لا تُصدَّر.",
   "font.search": "ابحث عن خط",
+  "font.licenze": "تراخيص الخطوط",
   "font.noResults": "لا توجد خطوط",
   "font.favorites": "المفضلة",
   "font.recents": "الأخيرة",

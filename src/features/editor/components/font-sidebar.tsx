@@ -175,6 +175,16 @@ export const FontSidebar = ({
             data-testid="font-search"
           />
         </div>
+        {/* Voce 37, TRANCHE 0: la licenza OFL vuole attribuzioni raggiungibili */}
+        <a
+          href="/font"
+          target="_blank"
+          rel="noreferrer"
+          data-testid="font-licenze-link"
+          className="mt-2 mb-1 inline-flex items-center gap-1 text-[12px] text-muted-foreground hover:text-foreground underline"
+        >
+          {t("font.licenze")}
+        </a>
       </div>
       <ScrollArea>
         <UploadFontPanel

@@ -1501,6 +1501,7 @@ export const ru: Record<TranslationKey, string> = {
   "account.email.sent": "Ссылка для подтверждения отправлена — проверь почту.",
   "account.email.notConfigured": "Отправка email пока не настроена. Повтори попытку позже.",
   "font.search": "Поиск шрифтов",
+  "font.licenze": "Лицензии шрифтов",
   "font.noResults": "Шрифты не найдены",
   "font.favorites": "Избранное",
   "font.recents": "Недавние",

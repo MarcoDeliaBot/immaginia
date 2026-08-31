@@ -1504,6 +1504,7 @@ export const lt: Record<TranslationKey, string> = {
   "account.email.sent": "Patvirtinimo nuoroda išsiųsta — patikrink pašto dėžutę.",
   "account.email.notConfigured": "El. pašto siuntimas dar nesukonfigūruotas. Bandyk vėliau.",
   "font.search": "Ieškok šrifto",
+  "font.licenze": "Šriftų licencijos",
   "font.noResults": "Šriftų nerasta",
   "font.favorites": "Mėgstamiausi",
   "font.recents": "Naujausi",

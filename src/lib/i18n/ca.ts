@@ -1504,6 +1504,7 @@ export const ca: Record<TranslationKey, string> = {
   "account.email.sent": "Enllaç de verificació enviat — revisa la safata d'entrada.",
   "account.email.notConfigured": "L'enviament de correus encara no està configurat. Torna-ho a provar més tard.",
   "font.search": "Cerca una tipografia",
+  "font.licenze": "Llicències de les fonts",
   "font.noResults": "No s'ha trobat cap tipografia",
   "font.favorites": "Preferits",
   "font.recents": "Recents",

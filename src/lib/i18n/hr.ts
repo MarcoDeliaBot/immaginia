@@ -1504,6 +1504,7 @@ export const hr: Record<TranslationKey, string> = {
   "account.email.sent": "Poveznica za potvrdu poslana — provjeri poštu.",
   "account.email.notConfigured": "Slanje e-pošte još nije postavljeno. Pokušaj ponovno kasnije.",
   "font.search": "Traži pismo",
+  "font.licenze": "Licencije fontova",
   "font.noResults": "Nije pronađeno nijedno pismo",
   "font.favorites": "Omiljeni",
   "font.recents": "Nedavni",

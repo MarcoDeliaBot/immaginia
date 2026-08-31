@@ -655,6 +655,7 @@ export const enEditor = {
   "bg.apply": "Use as background",
   "navbar.openSvg.extWarn": "{n} external image(s) couldn’t be embedded: they may not display or export.",
   "font.search": "Search fonts",
+  "font.licenze": "Font licenses",
   "font.noResults": "No fonts found",
   "font.favorites": "Favorites",
   "font.recents": "Recent",

@@ -1504,6 +1504,7 @@ export const da: Record<TranslationKey, string> = {
   "account.email.sent": "Bekræftelseslink sendt — tjek din indbakke.",
   "account.email.notConfigured": "Afsendelse af e-mail er ikke konfigureret endnu. Prøv igen senere.",
   "font.search": "Søg skrifttype",
+  "font.licenze": "Skriftlicenser",
   "font.noResults": "Ingen skrifttyper fundet",
   "font.favorites": "Favoritter",
   "font.recents": "Seneste",

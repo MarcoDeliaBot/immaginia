@@ -1504,6 +1504,7 @@ export const pl: Record<TranslationKey, string> = {
   "account.email.sent": "Link weryfikacyjny wysłany — sprawdź skrzynkę.",
   "account.email.notConfigured": "Wysyłanie e-maili nie jest jeszcze skonfigurowane. Spróbuj później.",
   "font.search": "Szukaj czcionek",
+  "font.licenze": "Licencje czcionek",
   "font.noResults": "Nie znaleziono czcionek",
   "font.favorites": "Ulubione",
   "font.recents": "Ostatnie",

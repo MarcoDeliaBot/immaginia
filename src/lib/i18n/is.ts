@@ -1504,6 +1504,7 @@ export const is: Record<TranslationKey, string> = {
   "account.email.sent": "Staðfestingarhlekkur sendur — athugaðu pósthólfið þitt.",
   "account.email.notConfigured": "Póstsending er ekki uppsett ennþá. Reyndu aftur síðar.",
   "font.search": "Leitaðu að letri",
+  "font.licenze": "Leturleyfi",
   "font.noResults": "Ekkert letur fannst",
   "font.favorites": "Uppáhalds",
   "font.recents": "Nýleg",

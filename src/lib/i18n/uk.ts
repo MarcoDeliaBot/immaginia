@@ -1504,6 +1504,7 @@ export const uk: Record<TranslationKey, string> = {
   "account.email.sent": "Посилання для підтвердження надіслано — перевір пошту.",
   "account.email.notConfigured": "Надсилання листів ще не налаштоване. Спробуй пізніше.",
   "font.search": "Пошук шрифтів",
+  "font.licenze": "Ліцензії шрифтів",
   "font.noResults": "Шрифти не знайдено",
   "font.favorites": "Обране",
   "font.recents": "Нещодавні",

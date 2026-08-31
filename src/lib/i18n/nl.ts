@@ -1504,6 +1504,7 @@ export const nl: Record<TranslationKey, string> = {
   "account.email.sent": "Verificatielink verzonden — controleer je inbox.",
   "account.email.notConfigured": "E-mailverzending is nog niet ingesteld. Probeer het later opnieuw.",
   "font.search": "Lettertypen zoeken",
+  "font.licenze": "Lettertype-licenties",
   "font.noResults": "Geen lettertypen gevonden",
   "font.favorites": "Favorieten",
   "font.recents": "Recent",

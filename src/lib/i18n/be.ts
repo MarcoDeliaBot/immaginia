@@ -1504,6 +1504,7 @@ export const be: Record<TranslationKey, string> = {
   "account.email.sent": "Спасылка для пацвярджэння адпраўлена — правер пошту.",
   "account.email.notConfigured": "Адпраўка email яшчэ не наладжана. Паспрабуй пазней.",
   "font.search": "Шукай шрыфт",
+  "font.licenze": "Ліцэнзіі шрыфтоў",
   "font.noResults": "Шрыфтоў не знойдзена",
   "font.favorites": "Улюбёныя",
   "font.recents": "Нядаўнія",

@@ -1504,6 +1504,7 @@ export const bg: Record<TranslationKey, string> = {
   "account.email.sent": "Връзката за потвърждение е изпратена — провери пощата си.",
   "account.email.notConfigured": "Изпращането на имейли още не е настроено. Опитай по-късно.",
   "font.search": "Търси шрифт",
+  "font.licenze": "Лицензии на шрифтовете",
   "font.noResults": "Не е намерен шрифт",
   "font.favorites": "Любими",
   "font.recents": "Скорошни",

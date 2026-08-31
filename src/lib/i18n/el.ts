@@ -1504,6 +1504,7 @@ export const el: Record<TranslationKey, string> = {
   "account.email.sent": "Ο σύνδεσμος επαλήθευσης στάλθηκε — έλεγξε τα εισερχόμενά σου.",
   "account.email.notConfigured": "Η αποστολή email δεν έχει ρυθμιστεί ακόμη. Δοκίμασε ξανά αργότερα.",
   "font.search": "Ψάξε γραμματοσειρά",
+  "font.licenze": "Άδειες των γραμματοσειρών",
   "font.noResults": "Δεν βρέθηκε γραμματοσειρά",
   "font.favorites": "Αγαπημένα",
   "font.recents": "Πρόσφατα",

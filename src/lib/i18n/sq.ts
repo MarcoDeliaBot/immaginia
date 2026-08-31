@@ -1501,6 +1501,7 @@ export const sq: Record<TranslationKey, string> = {
   "account.email.sent": "Linku i verifikimit u dërgua — kontrollo kutinë postare.",
   "account.email.notConfigured": "Dërgimi i email-eve ende nuk është konfiguruar. Provo më vonë.",
   "font.search": "Kërko një shkronjë",
+  "font.licenze": "Licencat e fonteve",
   "font.noResults": "Nuk u gjet asnjë shkronjë",
   "font.favorites": "Të preferuara",
   "font.recents": "Të fundit",

@@ -1504,6 +1504,7 @@ export const lv: Record<TranslationKey, string> = {
   "account.email.sent": "Verifikācijas saite nosūtīta — pārbaudi savu iesūtni.",
   "account.email.notConfigured": "E-pasta sūtīšana vēl nav iestatīta. Mēģini vēlāk vēlreiz.",
   "font.search": "Meklē fontu",
+  "font.licenze": "Fontu licences",
   "font.noResults": "Neviens fonts nav atrasts",
   "font.favorites": "Izlase",
   "font.recents": "Nesenie",
