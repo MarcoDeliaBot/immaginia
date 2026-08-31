@@ -409,6 +409,9 @@ export default function VideoStudioPage() {
   const [burnSubs, setBurnSubs] = useState(true);
   const [asrBusy, setAsrBusy] = useState(false);
   const [asrStatus, setAsrStatus] = useState<string | null>(null);
+  // VOCE 256, decisione 1: i segmenti del servizio restano in QUESTA finestra
+  // finché l'utente non li conferma — mai sottotitoli sparati in tela.
+  const [revisione, setRevisione] = useState<SubtitleCue[] | null>(null);
 
   // ── TESTI SOVRIMPRESSI (28/7) ──
   // Non sono piu' un campo della clip con tre posizioni: sono OGGETTI con una
@@ -2233,7 +2236,8 @@ export default function VideoStudioPage() {
       const { fetchFile } = await import("@ffmpeg/util");
 
       // Un solo WAV per l'intero montaggio: i tempi dei sottotitoli devono
-      // riferirsi al video finale, non alla singola clip.
+      // riferirsi al video finale, non alla singola clip. (Invariato dalla
+      // strada di prima: è questo WAV che va al servizio, voce 256.)
       const parts: string[] = [];
       for (let i = 0; i < clips.length; i++) {
         const c = clips[i];
@@ -2252,7 +2256,7 @@ export default function VideoStudioPage() {
           await ff.writeFile(src, await fetchFile(c.file));
           // Anche qui la velocita' conta: i tempi dei sottotitoli si riferiscono
           // al montaggio finale, e un'estrazione a velocita' naturale li
-          // sposterebbe tutti in avanti a partire dalla prima clip accelerata.
+          // sposterebbero tutti in avanti a partire dalla prima clip accelerata.
           const af = c.kind === "video" ? espressioneAtempo(c.speed) : null;
           await ff.exec([
             "-ss", String(c.start), "-to", String(c.end), "-i", src,
@@ -2280,41 +2284,50 @@ export default function VideoStudioPage() {
         await ff.deleteFile(n).catch(() => {});
       }
 
-      // Da WAV a campioni: lo fa il browser, che sa già decodificare l'audio.
-      const AudioCtx =
-        window.AudioContext ??
-        (window as unknown as { webkitAudioContext: typeof AudioContext })
-          .webkitAudioContext;
-      const audioCtx = new AudioCtx({ sampleRate: 16000 });
-      const buffer = await audioCtx.decodeAudioData(
-        (wav as Uint8Array).slice().buffer as ArrayBuffer,
+      // ── VOCE 256: l'audio va al SERVIZIO self-hosted (faster-whisper), non
+      // più al modello del browser. La rotta conta i crediti SOLO se i
+      // segmenti arrivano: un servizio assente o muto costa zero.
+      const forma = new FormData();
+      forma.append(
+        "audio",
+        new Blob([new Uint8Array(wav as Uint8Array)], { type: "audio/wav" }),
+        "montaggio.wav",
       );
-      const samples = buffer.getChannelData(0);
-      await audioCtx.close().catch(() => {});
-
-      const { transcribeAudio } = await import("@/lib/speech-engine");
-      const { chunksToCues } = await import("@/lib/subtitles-transcribe");
-      const chunks = await transcribeAudio({
-        samples,
-        language: lang?.slice(0, 2),
-        onProgress: ({ stage, ratio }) => {
-          setAsrStatus(
-            stage === "download"
-              ? t("video.subsAutoDownload", { pct: Math.round(ratio * 100) })
-              : t("video.subsAutoWorking"),
-          );
-        },
+      forma.append("lingua", (lang ?? "it").slice(0, 2));
+      const risposta = await fetch("/api/video-trascrivi", {
+        method: "POST",
+        body: forma,
       });
-      const produced = chunksToCues({ chunks, totalDuration: totalDur }).map((cue) => ({
-        ...cue,
-        id: "s" + Math.random().toString(36).slice(2, 9),
-      }));
-      if (!produced.length) {
+      const corpo = (await risposta.json().catch(() => null)) as
+        | { ok?: boolean; segmenti?: Array<{ inizio: number; fine: number | null; testo: string }>; error?: string }
+        | null;
+      if (!risposta.ok || !corpo?.ok || !Array.isArray(corpo.segmenti)) {
+        setAsrStatus(
+          corpo?.error === "servizio-assente"
+            ? t("video.subsAutoAssente")
+            : risposta.status === 429 || corpo?.error === "quota-ai"
+              ? t("video.subsAutoQuota")
+              : t("video.subsAutoFailed"),
+        );
+        return;
+      }
+
+      // Dai segmenti ai sottotitoli: la traduzione è la stessa di prima
+      // (chunksToCues, pura) — cambiano i tempi, non le regole di lettura.
+      const { chunksToCues } = await import("@/lib/subtitles-transcribe");
+      const proposte = chunksToCues({
+        chunks: corpo.segmenti.map((s) => ({ timestamp: [s.inizio, s.fine], text: s.testo })),
+        totalDuration: totalDur,
+      });
+      if (!proposte.length) {
         setAsrStatus(t("video.subsAutoNoAudio"));
         return;
       }
-      setSubs(produced);
-      setAsrStatus(t("video.subsAutoDone", { n: produced.length }));
+
+      // DECISIONE 1 (voce 256): si apre la finestra di revisione. Niente
+      // setSubs qui — i sottotitoli entrano solo dopo «Applica».
+      setRevisione(proposte);
+      setAsrStatus(null);
     } catch {
       // I sottotitoli già scritti restano dove sono: una funzione che fallisce
       // non deve portarsi via il lavoro fatto a mano.
@@ -3101,6 +3114,78 @@ export default function VideoStudioPage() {
               transcribing={asrBusy}
               transcribeStatus={asrStatus}
             />
+
+            {/* ── VOCE 256: la REVISIONE prima dell'applicazione (decisione 1).
+                I segmenti arrivano con i loro tempi, il testo si corregge qui,
+                e «Applica» è l'unico posto che tocca i sottotitoli veri. */}
+            {revisione !== null && (
+              <div
+                className="fixed inset-0 z-50 grid place-items-center bg-black/60 p-4"
+                data-testid="subs-review"
+              >
+                <div className="max-h-[80vh] w-full max-w-2xl overflow-y-auto rounded-2xl border bg-card p-4">
+                  <p className="text-[16px] font-semibold text-foreground">
+                    {t("video.subsReviewTitolo")}
+                  </p>
+                  <p className="mt-1 text-min leading-6 text-muted-foreground">
+                    {t("video.subsReviewHint", { n: revisione.length })}
+                  </p>
+                  <ul className="mt-3 flex flex-col gap-2">
+                    {revisione.map((cue, indice) => (
+                      <li
+                        key={cue.id}
+                        data-testid={`review-${indice}`}
+                        className="rounded-xl border border-border p-2.5"
+                      >
+                        <p className="text-[13px] text-muted-foreground">
+                          {cue.start.toFixed(1)}s → {cue.end.toFixed(1)}s
+                        </p>
+                        <textarea
+                          value={cue.text}
+                          rows={2}
+                          data-testid={`review-text-${indice}`}
+                          onChange={(event) =>
+                            setRevisione(
+                              revisione.map((c2, j) =>
+                                j === indice ? { ...c2, text: event.target.value } : c2,
+                              ),
+                            )
+                          }
+                          className="mt-1 w-full resize-y rounded-lg border px-2.5 py-1.5 text-[14px] leading-6"
+                        />
+                      </li>
+                    ))}
+                  </ul>
+                  <div className="mt-3 flex justify-end gap-2">
+                    <button
+                      type="button"
+                      data-testid="subs-review-cancel"
+                      onClick={() => setRevisione(null)}
+                      className="rounded-lg border px-3 py-2 text-[14px] font-medium text-muted-foreground transition hover:border-primary/60"
+                    >
+                      {t("video.subsReviewAnnulla")}
+                    </button>
+                    <button
+                      type="button"
+                      data-testid="subs-review-apply"
+                      onClick={() => {
+                        setSubs(
+                          revisione.map((cue) => ({
+                            ...cue,
+                            id: "s" + Math.random().toString(36).slice(2, 9),
+                          })),
+                        );
+                        setAsrStatus(t("video.subsAutoDone", { n: revisione.length }));
+                        setRevisione(null);
+                      }}
+                      className="rounded-lg bg-foreground px-3 py-2 text-[14px] font-medium text-background"
+                    >
+                      {t("video.subsReviewConferma")}
+                    </button>
+                  </div>
+                </div>
+              </div>
+            )}
 
             {sel && (
               <div className="rounded-2xl border bg-card p-4" data-testid="clip-panel">

@@ -272,11 +272,17 @@ export const SubtitlesPanel = ({
             <Mic className="size-4" aria-hidden />
             {transcribing ? t("video.subsAutoWorking") : t("video.subsAuto")}
           </button>
-          <p className="mt-2 text-[13px] leading-5 text-muted-foreground">
-            {t("video.subsAutoHint", { mb: transcriptionEstimate(totalDur).downloadMB })}
+          {/* ── VOCE 256, decisioni 3 e 4: privacy DIRETTA E VERA — l'audio va
+              sul nostro servizio faster-whisper e non viene conservato — e i
+              crediti Detti prima: la trascrizione consuma la quota AI. */}
+          <p
+            data-testid="subs-auto-privacy"
+            className="mt-2 text-[13px] leading-5 text-muted-foreground"
+          >
+            {t("video.subsAutoPrivacy")}
           </p>
-          <p className="mt-1 text-[13px] leading-5 text-amber-800 dark:text-amber-200">
-            {t("video.subsAutoWarn")}
+          <p className="mt-1 text-[13px] leading-5 text-muted-foreground">
+            {t("video.subsAutoCrediti", { minuti: transcriptionEstimate(totalDur).minutes })}
           </p>
           {transcribeStatus && (
             <p

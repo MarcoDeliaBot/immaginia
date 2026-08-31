@@ -115,9 +115,8 @@ describe("da parlato a sottotitoli", () => {
 });
 
 describe("attesa dichiarata prima di cominciare", () => {
-  it("dice quanto pesa il modello e quanto ci vorrà", () => {
+  it("dice quanto ci vorrà (voce 256: niente più download di modello nel browser)", () => {
     const stima = transcriptionEstimate(120);
-    assert.ok(stima.downloadMB > 0);
     assert.ok(stima.minutes >= 1);
   });
 
