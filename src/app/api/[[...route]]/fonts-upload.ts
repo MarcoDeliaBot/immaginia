@@ -9,6 +9,15 @@
 //
 // ── PRIVACY DEI FONT ── la chiave porta l'utente nel percorso: i TUOI font
 // sono tuoi. Nessun elenco condiviso, nessun font admin.
+//
+// ── ⚠️ DEBITO 31/8 — LA PORTA È UNA SOLA ── alla prima fusione questa rotta
+// chiamava `storage.put` direttamente: i font erano l'unica cosa che entrava
+// su R2 senza contatore di quota, e la prova «in TUTTO src/ nessuno chiama
+// put() fuori dalla guardia» l'ha preso. Ora la scrittura passa da
+// `scriviConTetto` come tutte le altre: il font entra nella quota dell'utente,
+// la chiave è derivata dal CONTENUTO (due volte lo stesso font = un oggetto,
+// e un PUT tardivo non tocca un oggetto già confermato), e lo spazio esaurito
+// torna 507 coi numeri — la stessa risposta di /api/upload.
 // ─────────────────────────────────────────────────────────────────────────────
 import { Hono } from "hono";
 import { verifyAuth } from "@hono/auth-js";
@@ -19,11 +28,21 @@ import {
   TETTO_FONT_BYTES,
   validaUploadFont,
 } from "@/lib/server/font-upload";
-import { getStorage, isStorageConfigured } from "@/lib/storage";
+import { isStorageConfigured } from "@/lib/storage";
+import { spazioDelPiano } from "@/features/storage/quota";
+import {
+  scriviConTetto,
+  sha256Di,
+  StorageBloccato,
+} from "@/lib/server/storage-guard";
+import { chiaveCaricamento } from "@/features/storage/prenotazione-logica";
+import { pianoPerLeQuote } from "@/lib/server/abbonamento";
 
 const app = new Hono().post("/", verifyAuth(), async (c) => {
-  const me = c.get("authUser").token?.id;
-  if (!me) return c.json({ error: "Unauthorized" }, 401);
+  const auth = c.get("authUser");
+  const token = auth?.token;
+  const me = token?.id;
+  if (!me || !token) return c.json({ error: "Unauthorized" }, 401);
 
   let form: FormData;
   try {
@@ -47,15 +66,36 @@ const app = new Hono().post("/", verifyAuth(), async (c) => {
     return c.json({ error: `font-${esito.motivo}` }, 415);
   }
 
-  const storage = getStorage();
   if (!isStorageConfigured()) return c.json({ error: "storage-non-configurato" }, 503);
 
-  const chiave = `font/${me}/${Date.now()}-${Math.random().toString(36).slice(2, 8)}.${esito.formato}`;
+  const dati = Buffer.from(bytes);
+  const chiave = chiaveCaricamento(me, sha256Di(dati), esito.formato);
   try {
-    await storage.put(chiave, Buffer.from(bytes), {
+    const quota = spazioDelPiano(
+      await pianoPerLeQuote(me, token.email as string | undefined),
+    );
+    await scriviConTetto({
+      chiave,
+      userId: me,
+      dati,
       contentType: contentTypeFont(esito.formato),
+      quotaUtente: quota,
     });
-  } catch {
+  } catch (errore) {
+    if (errore instanceof StorageBloccato) {
+      // Stessa risposta di /api/upload: causa E numeri, così «spazio esaurito»
+      // si legge come un limite e non come un guasto.
+      return c.json(
+        {
+          error: errore.motivo === "utente" ? "spazio-esaurito" : "storage-bloccato",
+          motivo: errore.motivo,
+          messaggio: errore.message,
+          usato: errore.usato,
+          totale: errore.quota,
+        },
+        507,
+      );
+    }
     return c.json({ error: "storage-non-disponibile" }, 503);
   }
 

@@ -25,6 +25,9 @@ import { FileSpreadsheet, Loader2, X } from "lucide-react";
 import { toast } from "sonner";
 
 import { useI18n } from "@/lib/i18n";
+// La legge della voce 105 vale anche per la serie: in demo lo ZIP non
+// esce, nemmeno costruito a pezzi nel browser (debito 31/8, inventario sink).
+import { bloccaInDemo } from "@/features/editor/utils/demo-blocco";
 import { JSON_KEYS } from "@/features/editor/serialization-keys";
 import {
   applicaRiga,
@@ -139,6 +142,8 @@ export const GenerazioneSerieDialog = ({
   // ── IL GIRO: una copia per riga, lo ZIP alla fine ──
   const genera = async () => {
     if (!dati || !dati.righe.length) return;
+    // La guardia è la PRIMA istruzione: dopo, il disegno è già entrato nello ZIP.
+    if (bloccaInDemo("esporta")) return;
     setFase("genera");
     setProgresso(0);
     let originale: string | null = null;

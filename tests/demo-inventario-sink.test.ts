@@ -101,6 +101,13 @@ const DIRETTI: Record<string, string> = {
   "features/editor/components/qr-sidebar.tsx": "l'SVG del codice a barre, scaricato E copiato",
   "features/editor/components/blocks-section.tsx": "«I miei blocchi»: salvataggio e cestino",
   "features/editor/hooks/use-clipboard.ts": "gli appunti persistenti, scritti e letti",
+  // Debito 31/8 (voce 266 fusa senza classificazione): il dialogo della serie
+  // costruisce lo ZIP nel browser e lo scarica con un'ancora sua — la stessa
+  // famiglia di `bulk-sidebar`. Aveva l'ingresso nel menu Scarica SENZA guardia:
+  // la prova d'inventario l'ha presa ed è uscito un difetto nel CODICE (ora
+  // `bloccaInDemo("esporta")` è la prima istruzione di `genera`), non nella prova.
+  "features/editor/components/generazione-serie-dialog.tsx":
+    "voce 266: lo ZIP della serie — blob e ancora dentro `genera`, guardia come prima istruzione",
 };
 
 /**
@@ -170,6 +177,13 @@ const PREFERENZE: Record<string, string> = {
   "features/editor/help/editor-onboarding.tsx": "«non mostrarmelo più»",
   "features/editor/help/toolbar-feature-coach.tsx": "«questo suggerimento l'ho già visto»",
   "features/editor/hooks/use-rail-prefs.ts": "l'ordine della barra degli strumenti",
+  // ── Debito 31/8: tre file fusi senza classificazione, tutti PREFERENZE ──
+  "features/editor/components/resize-sidebar.tsx":
+    "voce 267: il bleed in mm ricordato fra le sessioni («immaginia.bleedMm») —\n     una preferenza dello strumento di stampa, non pezzo del disegno",
+  "features/editor/components/editor.tsx":
+    "voce 267: l'overlay del bleed LEGGE «immaginia.bleedMm» scritta da resize-sidebar —\n     la stessa preferenza, vista dal posto che la disegna",
+  "features/editor/components/upload-font-panel.tsx":
+    "voci 138/140: l'elenco dei MIEI font caricati (nomi e URL dei file propri) —\n     lo stesso schema di font-sidebar; i file restano nello storage dell'utente\n     e ricaricarli non ricostruisce niente di ciò che è sul foglio",
 };
 
 /**

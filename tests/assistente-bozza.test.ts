@@ -205,11 +205,22 @@ test("⚠️ c'e' spazio per il ragionamento, o la risposta esce vuota", () => {
     new URL("../src/lib/server/assistente-llm.ts", import.meta.url),
     "utf8",
   );
-  const m = llm.match(/max_tokens:\s*(\d+)/);
-  assert.ok(m, "manca `max_tokens`");
+  // ⚠️ DEBITO 31/8 — prova aggiornata al contratto della voce 265 (5f80c947):
+  // `max_tokens` non è più un numero fisso, è `opzioni?.maxTokens ?? DEFAULT`
+  // (chi scrive un articolo chiede più spazio di una bozza di ticket). Il
+  // CONTRATTO della prova resta intatto e resta controllato: il DEFAULT deve
+  // essere ≥ 1500, perché è quello che pagano i chiamanti che non passano
+  // nulla — gli assistenti che ragionano bruciano il budget col pensiero.
+  // La forma vecchia (`max_tokens: 2000` letterale) resta accettata perché la
+  // prova deve rompersi se qualcuno RIMPICCIOLISCE il budget, non se la
+  // riscrive con lo stesso senso.
+  const m =
+    llm.match(/max_tokens:\s*(?:opzioni\?\.)?maxTokens\s*\?\?\s*(\d+)/) ??
+    llm.match(/max_tokens:\s*(\d+)/);
+  assert.ok(m, "manca `max_tokens` (né fisso né con default)");
   assert.ok(
     Number(m[1]) >= 1500,
-    `max_tokens e' ${m[1]}: sotto i 1500 un modello che ragiona non arriva alla risposta`,
+    `max_tokens di default e' ${m[1]}: sotto i 1500 un modello che ragiona non arriva alla risposta`,
   );
   // E la risposta vuota con stato 200 deve lasciare una traccia, altrimenti e'
   // indistinguibile da un'astensione voluta.
