@@ -1610,7 +1610,11 @@ if (!existsSync(percorsoLoadable) || !existsSync(percorsoApp)) {
   // del riempimento — il MOTORE invece è pigro (gruppo-cornici-riempimento
   // via import(), come la serie della 266). Costo misurato: +301 B dopo il
   // trasferimento lato differito. 509.000 → 509.500.
-  check("Peso totale per aprire l'editor (gzip)", gzipTot, 509_500, " B");
+  // 31/8 (voce 115): «Rendi modificabile» nel pannello proprietà — anteprima
+  // righe OCR + conferma, dizionario 6 chiavi × 37 lingue. I motori (OCR,
+  // estrazione, creazione textbox) sono pigri; ciò che resta è il gestore
+  // sottile, la UI e il dizionario: +572 B misurati. 509.500 → 510.100.
+  check("Peso totale per aprire l'editor (gzip)", gzipTot, 510_100, " B");
 
       // ── ⚠️ I TRE NUMERI CHE NESSUNO GUARDAVA (7/8) ───────────────────────
       //

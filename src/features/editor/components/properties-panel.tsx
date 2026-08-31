@@ -11,6 +11,9 @@ import {
 } from "@/features/editor/types";
 import { straightPathPoints } from "@/features/editor/utils/round-corners";
 import { VideoAnteprima } from "./properties/video-anteprima";
+// Voce 115: solo i TIPI arrivano statici (azzerati a runtime) — le funzioni
+// di conversione sono peso da primo uso e arrivano pigre nel gestore.
+import type { RigaEditabile } from "@/features/editor/utils/slide-editabile";
 import type { FrameName } from "@/features/editor/utils/frames";
 import { useUpscale } from "./properties/use-upscale";
 import { useVectorizza } from "./properties/use-vectorizza";
@@ -86,6 +89,10 @@ export const PropertiesPanel = ({
   // OCR (#26)
   const [ocrBusy, setOcrBusy] = useState(false);
   const [ocrMsg, setOcrMsg] = useState("");
+  // DIAPOSITIVA MODIFICABILE (voce 115)
+  const [diapBusy, setDiapBusy] = useState(false);
+  const [diapRighe, setDiapRighe] = useState<RigaEditabile[] | null>(null);
+  const [diapMsg, setDiapMsg] = useState("");
   // Livelli Magici (#76)
   const [lmBusy, setLmBusy] = useState(false);
   const [lmMsg, setLmMsg] = useState("");
@@ -322,6 +329,62 @@ export const PropertiesPanel = ({
       );
     }
     setOcrBusy(false);
+  };
+
+  // ── VOCE 115: LA DIAPOSITIVA TORNA MODIFICABILE ──
+  // Il pannello resta sottile: OCR, raster e conversione vivono nel modulo
+  // pigro `slide-diapositiva-estrazione.ts`, che arriva al primo gesto.
+  const onDiapositiva = async () => {
+    const obj = editor?.canvas.getActiveObject() as any;
+    if (!obj || obj.type !== "image" || diapBusy) return;
+    setDiapBusy(true);
+    setDiapMsg("");
+    setDiapRighe(null);
+    try {
+      const { estraiRigheDiapositiva } = await import(
+        "@/features/editor/utils/slide-diapositiva-estrazione"
+      );
+      const esito = await estraiRigheDiapositiva(obj);
+      if (esito.motivo === "cropped") {
+        setDiapMsg(t("props.magicLayers.cropped"));
+      } else if (esito.motivo === "errore") {
+        setDiapMsg(
+          esito.detail
+            ? `${t("props.ai.failedRetryLater")} — ${esito.detail}`
+            : t("props.ai.failedRetryLater"),
+        );
+      } else if (esito.righe.length > 0) {
+        setDiapRighe(esito.righe);
+      } else {
+        setDiapMsg(t("props.diapositiva.none"));
+      }
+    } finally {
+      setDiapBusy(false);
+    }
+  };
+
+  const onConfermaDiapositiva = async () => {
+    if (!editor || !diapRighe?.length || diapBusy) return;
+    setDiapBusy(true);
+    try {
+      // il motore di creazione è un uso raro: arriva pigro
+      const { creaTestiDiapositiva } = await import(
+        "@/features/editor/utils/slide-editabile-crea"
+      );
+      const n = creaTestiDiapositiva(editor.canvas, diapRighe);
+      if (n > 0) {
+        editor.save();
+        setDiapMsg(t("props.diapositiva.done", { n: String(n) }));
+        setDiapRighe(null);
+      }
+    } finally {
+      setDiapBusy(false);
+    }
+  };
+
+  const onChiudiDiapositiva = () => {
+    setDiapRighe(null);
+    setDiapMsg("");
   };
 
   const onMagicLayers = async () => {
@@ -566,6 +629,12 @@ export const PropertiesPanel = ({
             ocrBusy={ocrBusy}
             ocrMsg={ocrMsg}
             onOcr={onOcr}
+            diapBusy={diapBusy}
+            diapRighe={diapRighe}
+            diapMsg={diapMsg}
+            onDiapositiva={onDiapositiva}
+            onConfermaDiapositiva={onConfermaDiapositiva}
+            onChiudiDiapositiva={onChiudiDiapositiva}
             lmBusy={lmBusy}
             lmMsg={lmMsg}
             onMagicLayers={onMagicLayers}
