@@ -1197,6 +1197,10 @@ release 75**, il 31/7. La sua sezione è più sotto.)*
 
 ---
 
+## ✅ 31 AGOSTO — bonifica roadmap v2 (Claude Code, incarico docs/PROMPT-CLAUDE-CODE-BONIFICA-ROADMAP-2.md)
+
+Quattro passi, quattro commit verificati da ZCode con `git cat-file` PRIMA della fusione (Regola 23): `caad4c68` lo snapshot storico duplicato della coda esce da ROADMAP e vive in `docs/ARCHIVIO-CODA-26-AGOSTO.md` (273 righe byte per byte — il nome onesto chiesto dall'agente: lo snapshot porta 98 voci e si ferma alla 238, non era «di inizio agosto» come diceva l'incarico); `bc5efb3c` la tavola PRESE torna a rispondere alla sua domanda (14 prese vive in cima, 73 ricevute sotto il marker di storia; il criterio dell'incarico era troppo stretto e l'agente l'ha corretto col segnale della colonna Agente, annullando il primo tentativo prima di committare); `b631f9d6` sei 🔴 smentiti dal loro stesso testo → 🟡 (120/121/122/128 contraddicevano già DOVE-SIAMO, che le dava parziali; i conteggi muovono solo su 141 e 255: non iniziate 32→30, parziali 75→77; 161/164/188 scartate come 🔴 giusti dopo lettura); `21108b90` la ricevuta `docs/RICEVUTA-BONIFICA-ROADMAP-2.md`. Cancelli alla consegna: lista 0, coerenza 1008/1008, tsc 0, lint 0 (tre 139 prima: esaurimento heap V8 del worktree con node_modules agganciato a copia invece che a symlink, diagnosticato col controllo positivo sul clone canonico — non il codice). Scoperta dichiarata e NON toccata: metà del file è duplicata (10.692 righe non vuote con gemella esatta a 13.983 righe di distanza, 182 intestazioni ## su 184 due volte, ~1 MB su 2,14) e le due copie sono DERIVATE, non contigue — serve l'analisi riga per riga prima di qualunque taglio. La decisione su di essa è di Marco.
+
 ## ✅ 26 AGOSTO — voce 233 chiusa: i cinque modelli nati nel database sono nel catalogo
 
 <!-- changelog: no · i cinque modelli erano già su /modelli: per chi usa il sito cambia che le miniature diventano vere (e il buco 422 sparisce) al prossimo deploy con semina -->

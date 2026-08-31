@@ -1620,11 +1620,12 @@ posizione a ciò che resta da fare.
 | ✅ **COMPLETATA** | **X96** | **n8n self-hosted disponibile** | Istanza nostra attiva su n8n.primisugoogle.com; l'hosting non è più un blocco per le automazioni. |
 
 <details>
-<summary><strong>Apri lo storico completo delle 137 consegne e release</strong></summary>
+<summary><strong>Apri lo storico completo delle 138 consegne e release</strong></summary>
 
 Lo storico non è una seconda coda: documenta le consegne precedenti, dalla più
 recente alla più antica. Il dettaglio e le prove restano in `ROADMAP.md`.
 
+- ✅ 31 AGOSTO — bonifica roadmap v2 (Claude Code, incarico docs/PROMPT-CLAUDE-CODE-BONIFICA-ROADMAP-2.md)
 - ✅ 26 AGOSTO — voce 233 chiusa: i cinque modelli nati nel database sono nel catalogo
 - ✅ 26 AGOSTO — voce 235: chi ha Ultra si vedeva scritto «Pro»
 - ✅ 26 AGOSTO — voce 232: la cache che nascondeva le riparazioni delle miniature
