@@ -8,7 +8,7 @@
 // ─────────────────────────────────────────────────────────────────────────────
 
 import { useEffect, useMemo, useRef, useState } from "react";
-import { ChevronLeft, PlayCircle, Search, Sparkles, Volume2, Square, X } from "lucide-react";
+import { ChevronLeft, Keyboard, PlayCircle, Search, Sparkles, Volume2, Square, X } from "lucide-react";
 
 import { cn } from "@/lib/utils";
 import { useI18n } from "@/lib/i18n";
@@ -181,6 +181,24 @@ export const HelpAssistant = () => {
                 </div>
               </div>
               <div className="overflow-y-auto p-2" data-testid="help-list">
+                {!query.trim() && (
+                  <button
+                    type="button"
+                    data-testid="help-shortcuts"
+                    onClick={() => {
+                      window.dispatchEvent(new Event("immaginia.sc-apri"));
+                      setOpen(false);
+                    }}
+                    className="mb-1 w-full flex items-center gap-3 rounded-xl px-3 py-2.5 text-left hover:bg-muted transition"
+                  >
+                    <span className="size-9 shrink-0 rounded-lg bg-primary/10 text-marchio-testo flex items-center justify-center">
+                      <Keyboard className="size-[18px]" />
+                    </span>
+                    <span className="text-[14px] font-medium text-foreground">
+                      {t("sc.title")}
+                    </span>
+                  </button>
+                )}
                 {!query.trim() && (
                   <button
                     type="button"

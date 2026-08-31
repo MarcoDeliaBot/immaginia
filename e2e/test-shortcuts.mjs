@@ -23,12 +23,16 @@ await pg.route("**/api/admin/me**", (r) => r.fulfill({ status: 200, contentType:
 
 try {
   await pg.goto(`${BASE_URL}/demo`, { waitUntil: "domcontentloaded", timeout: 60_000 });
-  // l'editor monta il bottoncino "?" quando è pronto (niente dipendenza da __ed)
-  await pg.waitForSelector('[data-testid="shortcuts-open"]', { timeout: 45_000 });
-  check(true, "l'editor demo si carica e mostra il bottoncino scorciatoie");
+  // VOCE 274: il bottoncino dedicato È STATO TOLTO — le scorciatoie si aprono
+  // col tasto «?» e dal menu ?. Qui si verifica l'assenza del bottone.
+  // l'editor è pronto quando window.__ed esiste: il listener del tasto «?» è
+  // attaccato al mount di ShortcutsHelp, che segue l'editor
+  await pg.waitForFunction(() => !!window.__ed, { timeout: 45_000 });
+  const bottone = await pg.locator('[data-testid="shortcuts-open"]').count();
+  check(bottone === 0, "l'editor demo si carica SENZA il bottoncino dedicato (voce 274)");
 
-  // 2) clic → si apre il pannello con l'elenco
-  await pg.locator('[data-testid="shortcuts-open"]').click();
+  // 2) il tasto «?» apre il pannello con l'elenco
+  await pg.keyboard.press("Shift+Slash"); // "?"
   await pg.waitForSelector('[data-testid="shortcuts-panel"]', { timeout: 8_000 });
   const rows = await pg.locator('[data-testid="shortcuts-panel"] kbd').count();
   check(rows === 13, `il pannello elenca 13 scorciatoie (trovate ${rows})`);

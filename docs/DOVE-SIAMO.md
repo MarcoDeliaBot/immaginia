@@ -27,7 +27,7 @@
 
 | Totale attivo | Non iniziate | Parziali | In lavorazione | Bloccate | Posso farle io | Condivise/esterne |
 |---:|---:|---:|---:|---:|---:|---:|
-| **127** | **31** | **75** | **2** | **19** | **86** | **41** |
+| **126** | **30** | **75** | **2** | **19** | **85** | **41** |
 
 ## Lista operativa completa, in ordine di priorità
 
@@ -156,13 +156,12 @@
 | **121** | 🔴 **NON INIZIATA** | 🤖 Io | **263** | **Nel toast di pubblicazione, il link veloce al progetto pubblicato — *chiesto da Marco il 30/8 con lo screenshot*** | Stato: 🔴 NON INIZIATA. Tipi: ✨ nuova implementazione · 🎨 miglioramento grafico/UX. Il toast di pubblicazione (use-publish-design.ts, chiave social.publish.done) aggiunge l'azione «Apri il progetto» verso /d/{id} (l'id… |
 | **122** | 🔴 **NON INIZIATA** | 🤖 Io | **267** | **Modalità stampa: unità, bleed e guide — *dai menu dei cloni, segnalati da Marco il 30/8*** | Stato: 🔴 NON INIZIATA. Tipi: ✨ nuova implementazione · 🖨️ stampa. Unità commutabili px/mm/pollici con conversione vera su tutti i valori; bleed configurabile e visualizzato sul foglio (escluso dall'export visibile);… |
 | **123** | 🔴 **NON INIZIATA** | 🤖 Io | **273** | **Il secondo pacchetto di app: 10 idee vagliate — *dall'operatore, 30/8*** | Stato: 🔴 NON INIZIATA (pacchetto-voce: le 4 valide diventano voci proprie quando programmate). Tipi: 📋 piano · ✨ nuove implementazioni. Le NUOVE: (a) archivio intelligente — ricerca foto/video/progetti per testo, tag e… |
-| **124** | 🔴 **NON INIZIATA** | 🤖 Io | **274** | **Scorciatoie da tastiera nel menu ? — *chiesto da Marco il 30/8 con screenshot*** | Il contenuto resta identico. |
-| **125** | 🔴 **NON INIZIATA** | 🤖 Io | **269** | **Le app dell'Hub: nucleo condiviso e roadmap successive — *dalla ricerca app dell'operatore, 30/8*** | Stato: 🔴 NON INIZIATA — contiene le decisioni di architettura di Marco. Tipi: 📋 piano · 🤝 collaborazione. Boards/Moodboard (Excalidraw vs template nostro), Brief creativo (Yjs+Y-Sweet vs Hocuspocus — WebSocket… |
-| **126** | 🟡 **PARZIALE** | 🤖 Io | **264** | **Admin, stili di testo: anteprima in tempo reale e sezione collassabile — *IMPORTANTISSIMO, da Marco il 30/8 con screenshot*** | Nell'editor dello stile (admin-text-styles-section.tsx): anteprima live di titolo e corpo con i font self-hosted veri aggiornata a ogni modifica (idealmente con campi strutturati: select font, pesi, color picker,… |
-| **127** | 🟡 **PARZIALE** | 🤖 Io | **271** | **FreeFrame: revisione video self-hosted, servizio separato — *decisione di Marco il 30/8: si installa ora, lo fa Claude Code*** | Stato: 🔴 NON INIZIATA. Tipi: ✨ nuova implementazione · 🎬 video · 🤝 collaborazione. Deploy self-hosted di FreeFrame (MIT) come servizio ISOLATO (niente dentro il monolite: se si rompe, Immaginia non sa nemmeno chi è),… |
+| **124** | 🔴 **NON INIZIATA** | 🤖 Io | **269** | **Le app dell'Hub: nucleo condiviso e roadmap successive — *dalla ricerca app dell'operatore, 30/8*** | Stato: 🔴 NON INIZIATA — contiene le decisioni di architettura di Marco. Tipi: 📋 piano · 🤝 collaborazione. Boards/Moodboard (Excalidraw vs template nostro), Brief creativo (Yjs+Y-Sweet vs Hocuspocus — WebSocket… |
+| **125** | 🟡 **PARZIALE** | 🤖 Io | **264** | **Admin, stili di testo: anteprima in tempo reale e sezione collassabile — *IMPORTANTISSIMO, da Marco il 30/8 con screenshot*** | Nell'editor dello stile (admin-text-styles-section.tsx): anteprima live di titolo e corpo con i font self-hosted veri aggiornata a ogni modifica (idealmente con campi strutturati: select font, pesi, color picker,… |
+| **126** | 🟡 **PARZIALE** | 🤖 Io | **271** | **FreeFrame: revisione video self-hosted, servizio separato — *decisione di Marco il 30/8: si installa ora, lo fa Claude Code*** | Stato: 🔴 NON INIZIATA. Tipi: ✨ nuova implementazione · 🎬 video · 🤝 collaborazione. Deploy self-hosted di FreeFrame (MIT) come servizio ISOLATO (niente dentro il monolite: se si rompe, Immaginia non sa nemmeno chi è),… |
 
 <details>
-<summary><strong>Apri i dettagli completi delle 127 attività</strong></summary>
+<summary><strong>Apri i dettagli completi delle 126 attività</strong></summary>
 
 ### 1 · 132 · Modalità giorno/notte unica in tutto il sito — *chiesta da Marco il 13/8 dopo il collaudo di /roadmap*
 
@@ -1424,17 +1423,7 @@
 
 ---
 
-### 124 · 274 · Scorciatoie da tastiera nel menu ? — *chiesto da Marco il 30/8 con screenshot*
-
-**🔴 NON INIZIATA** · **🤖 Io**
-
-**Prossimo passo:** Il contenuto resta identico.
-
-**Confine completo:** Stato: 🔴 NON INIZIATA. Tipi: ✨ nuova implementazione · 🎨 miglioramento grafico/UX. Il bottone dedicato delle scorciatorie esce dalla barra e si sposta nel menu ? (punto interrogativo), insieme alle voci di aiuto (assistente AI, tutorial, feedback). Il contenuto resta identico. Criteri: niente bottone dedicato sulla barra, il menu ? contiene la voce scorciatorie. Prove: e2e del menu ? con la voce scorciatorie.
-
----
-
-### 125 · 269 · Le app dell'Hub: nucleo condiviso e roadmap successive — *dalla ricerca app dell'operatore, 30/8*
+### 124 · 269 · Le app dell'Hub: nucleo condiviso e roadmap successive — *dalla ricerca app dell'operatore, 30/8*
 
 **🔴 NON INIZIATA** · **🤖 Io**
 
@@ -1444,7 +1433,7 @@
 
 ---
 
-### 126 · 264 · Admin, stili di testo: anteprima in tempo reale e sezione collassabile — *IMPORTANTISSIMO, da Marco il 30/8 con screenshot*
+### 125 · 264 · Admin, stili di testo: anteprima in tempo reale e sezione collassabile — *IMPORTANTISSIMO, da Marco il 30/8 con screenshot*
 
 **🟡 PARZIALE** · **🤖 Io**
 
@@ -1454,7 +1443,7 @@
 
 ---
 
-### 127 · 271 · FreeFrame: revisione video self-hosted, servizio separato — *decisione di Marco il 30/8: si installa ora, lo fa Claude Code*
+### 126 · 271 · FreeFrame: revisione video self-hosted, servizio separato — *decisione di Marco il 30/8: si installa ora, lo fa Claude Code*
 
 **🟡 PARZIALE** · **🤖 Io**
 
@@ -1577,6 +1566,7 @@ posizione a ciò che resta da fare.
 | ✅ **COMPLETATA** | **260** | **GIF nel menu Esporta (annesso alla famiglia export; PROMPT 4 di Marco, 29/8)** | CONSEGNATA dalla gemella (sul branch gemella/lavoro, in attesa di fusione). Il menu Esporta offre la GIF: documento piatto = la pagina corrente come GIF ferma; documento con animazioni = la GIF animata dell'intero documento, riusando il codificatore LZW della… |
 | ✅ **COMPLETATA** | **266** | **Generazione in serie: un modello + un CSV = cento file pronti** | CONSEGNATA dalla gemella (31/8, sul branch gemella/lavoro, in attesa di fusione e verifica ZCode) — nel menu Scarica c'è «Generazione in serie da CSV»: il progetto aperto è il modello con campi {{campo}} nei testi, il CSV (separatore , o ; dedotto, virgolette… |
 | ✅ **COMPLETATA** | **272** | **Indurimento musica-libera e publish: i tre MEDI della revisione sicurezza** | CONSEGNATA dalla gemella (31/8, sul branch gemella/lavoro, in attesa di fusione e verifica ZCode) — M1: publish entra fra le mutazioni social governate (20/ora, la più pesante fra le scritture); M2: hostRispettabile rifiuta 172.16–31 e ogni host… |
+| ✅ **COMPLETATA** | **274** | **Le scorciatoie da tastiera si aprono dal menu ? (punto interrogativo), non da un bottone dedicato** | CONSEGNATA dalla gemella (31/8, sul branch gemella/lavoro, in attesa di fusione e verifica ZCode) — il bottone fluttuante dedicato è TOLTO dalla barra (shortcuts-open non esiste più: misurato in e2e) e le scorciatoie si aprono SOLO dal menu ? dell'assistente… |
 | ✅ **COMPLETATA** | **270** | **Analisi delle condivisioni: Link e Destinazione devono essere link completi e cliccabili** | CONSEGNATA dalla gemella (31/8, sul branch gemella/lavoro, in attesa di fusione e verifica ZCode) — le due celle sono ANCHOR con URL assoluti (origine + /s/{code} e origine + {destinazione}, target _blank), la GET di /api/short-links porta anche il campo url… |
 | ✅ **COMPLETATA** | **268** | **Immaginia Review: annotazioni posizionali, confronti e approvazioni** | CONSEGNATA dalla gemella e FUSA da ZCode (06ea2e5b), online. |
 | ✅ **COMPLETATA** | **265** | **Il Blog si scrive con l'AI: argomento, titolo e tags → articolo SEO completo** | CONSEGNATA dalla gemella e FUSA da ZCode (06ea2e5b), online. |
