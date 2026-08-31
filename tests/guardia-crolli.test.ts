@@ -106,7 +106,11 @@ test("A · una prova rossa resta rossa e non viene ripetuta nemmeno una volta", 
   assert.match(String(esito.stderr), /prove rosse/i);
 });
 
-test("B · un processo che muore sempre resta rosso dopo la ripetizione", () => {
+// I segnali Unix non esistono come codice d'uscita su Windows: il finto
+// test «muore» lì termina in altro modo e la ripetizione non è osservabile.
+// Dove la scena non può accadere, la prova non finge di girare.
+const saltaSuWindows = process.platform === "win32";
+test("B · un processo che muore sempre resta rosso dopo la ripetizione", { skip: saltaSuWindows }, () => {
   const banco = prepara("sempre", { "passa.test.ts": PASSA, "muore.test.ts": MUORE_SEMPRE });
   const esito = lancia(banco);
   assert.notEqual(esito.status, 0, "un crollo che si ripete deve restare rosso");
@@ -121,7 +125,7 @@ test("B · un processo che muore sempre resta rosso dopo la ripetizione", () => 
   );
 });
 
-test("C · un processo che muore una volta sola torna verde, ma lascia l'avviso e la riga scritta", () => {
+test("C · un processo che muore una volta sola torna verde, ma lascia l'avviso e la riga scritta", { skip: saltaSuWindows }, () => {
   const banco = prepara("unavolta", { "passa.test.ts": PASSA, "traballa.test.ts": MUORE_UNA_VOLTA });
   const esito = lancia(banco);
   assert.equal(esito.status, 0, "alla ripetizione passa: la guardia deve chiudere verde");

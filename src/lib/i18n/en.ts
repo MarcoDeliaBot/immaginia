@@ -561,6 +561,13 @@ export const en = {
   // giusto per non pagarne 41.000 dall'altra parte.
   "notif.contatto_richiesta": "{name} sent you a contact request",
   "notif.contatto_accettato": "{name} accepted your contact request",
+  "notif.project_note": "{name} added a note on {title}: '{testo}'",
+  "props.diapositiva.action": "Make editable",
+  "props.diapositiva.busy": "Reading the slide…",
+  "props.diapositiva.preview": "Text found ({n} lines)",
+  "props.diapositiva.confirm": "Add to the sheet",
+  "props.diapositiva.done": "Added {n} text boxes above the image.",
+  "props.diapositiva.none": "No text readable with enough confidence.",
   "nav.contatti": "Contact requests",
   "ctx.fillImage.clipboard": "From the clipboard",
   "ctx.fillImage.file": "A file from your computer",

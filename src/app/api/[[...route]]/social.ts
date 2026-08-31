@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { profiloPerHandle } from "@/lib/server/social-profile";
+import { handleDiUtente, profiloPerHandle } from "@/lib/server/social-profile";
 import { Hono } from "hono";
 import { and, eq, sql } from "drizzle-orm";
 import { verifyAuth } from "@hono/auth-js";
@@ -322,13 +322,7 @@ const app = new Hono()
       if (!p) return c.json({ error: "not-found" }, 404);
 
       // serve l'@handle: è l'URL del profilo su cui compare il design
-      let handle: string | null = null;
-      try {
-        const hr: any = await db.execute(
-          sql`SELECT "handle" FROM "user" WHERE "id" = ${id} LIMIT 1`,
-        );
-        handle = rowsOf(hr)[0]?.handle ?? null;
-      } catch {}
+      const handle = await handleDiUtente(id);
       if (!handle) return c.json({ error: "no-handle" }, 400);
 
       // MUSA V2 (24/7): i segnali visuali si calcolano QUI, una volta sola,

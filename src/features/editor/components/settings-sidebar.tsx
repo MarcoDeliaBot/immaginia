@@ -144,7 +144,7 @@ export const SettingsSidebar = ({
     };
   }, [editor]);
 
-  const grid = editor?.getGrid() ?? { mode: "off" as GridMode, size: 50, snap: true };
+  const grid = editor?.getGrid() ?? { mode: "off" as GridMode, size: 50, snap: true, unita: "px" as const, bleedMm: 0 };
   const smart = editor?.getSmartGuides() ?? true;
   const rulers = editor?.getRulersVisible() ?? true;
   const locked = editor?.getGuidesLocked() ?? false;
@@ -399,6 +399,48 @@ export const SettingsSidebar = ({
           <p className="text-[13px] text-muted-foreground leading-relaxed">
             {t("settings.guides.hint")}
           </p>
+        </CollapsibleSection>
+
+        <Separator />
+
+        {/* ── Stampa (voce 267): unità del foglio e area di taglio ── */}
+        <CollapsibleSection id="stampa" title={t("settings.stampa.title")} className="p-4">
+          <p className="text-[13px] font-medium text-foreground">{t("settings.stampa.unita")}</p>
+          <div className="mt-1 grid grid-cols-3 gap-1" data-testid="settings-stampa-unita">
+            {(["px", "mm", "in"] as const).map((u) => (
+              <button
+                key={u}
+                type="button"
+                data-testid={`settings-unita-${u}`}
+                aria-pressed={grid.unita === u}
+                onClick={() => editor?.setGrid({ unita: u })}
+                className={
+                  "rounded-md border px-2 py-1.5 text-[13px] font-medium transition " +
+                  (grid.unita === u
+                    ? "border-primary bg-primary/10 text-foreground"
+                    : "border-border text-muted-foreground hover:bg-muted")
+                }
+              >
+                {t(`settings.unita.${u}`)}
+              </button>
+            ))}
+          </div>
+          <p className="mt-3 text-[13px] font-medium text-foreground">{t("settings.stampa.bleed")}</p>
+          <input
+            data-testid="settings-bleed"
+            type="number"
+            min={0}
+            max={10}
+            step={0.5}
+            value={grid.bleedMm}
+            onChange={(e) => {
+              const v = parseFloat(e.target.value);
+              editor?.setGrid({ bleedMm: Number.isFinite(v) ? Math.min(10, Math.max(0, v)) : 0 });
+            }}
+            className="mt-1 h-9 w-full rounded-md border bg-transparent px-2 text-[14px]"
+            aria-label={t("settings.stampa.bleed")}
+          />
+          <p className="mt-1 text-xs text-muted-foreground">{t("settings.stampa.bleed.hint")}</p>
         </CollapsibleSection>
 
         <Separator />

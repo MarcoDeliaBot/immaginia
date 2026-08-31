@@ -5,6 +5,7 @@ import { Layers, Palette, PenTool, Sparkles, SquareSplitHorizontal } from "lucid
 
 import { Button } from "@/components/ui/button";
 import { isText } from "@/features/editor/components/properties/property-labels";
+import type { RigaEditabile } from "@/features/editor/utils/slide-editabile";
 import {
   Gruppo,
   PropertySection as Section,
@@ -51,6 +52,12 @@ export const GruppoAiutoAi = ({
   ocrBusy,
   ocrMsg,
   onOcr,
+  diapBusy,
+  diapRighe,
+  diapMsg,
+  onDiapositiva,
+  onConfermaDiapositiva,
+  onChiudiDiapositiva,
   lmBusy,
   lmMsg,
   onMagicLayers,
@@ -80,6 +87,12 @@ export const GruppoAiutoAi = ({
   ocrBusy: boolean;
   ocrMsg: string;
   onOcr: () => void;
+  diapBusy: boolean;
+  diapRighe: RigaEditabile[] | null;
+  diapMsg: string;
+  onDiapositiva: () => void;
+  onConfermaDiapositiva: () => void;
+  onChiudiDiapositiva: () => void;
   lmBusy: boolean;
   lmMsg: string;
   onMagicLayers: () => void;
@@ -259,6 +272,61 @@ export const GruppoAiutoAi = ({
           </Button>
           {ocrMsg && (
             <p className="text-[13px] text-muted-foreground leading-snug" data-testid="ocr-msg">{ocrMsg}</p>
+          )}
+          {/* ── VOCE 115: la diapositiva torna modificabile ── */}
+          {immagine && (
+            <Button
+              variant="outline"
+              className="w-full justify-start gap-2"
+              disabled={diapBusy}
+              onClick={onDiapositiva}
+              data-testid="diapositiva-action"
+            >
+              <PenTool className="size-4 text-marchio-testo" />
+              {diapBusy ? t("props.diapositiva.busy") : t("props.diapositiva.action")}
+            </Button>
+          )}
+          {diapMsg && (
+            <p className="text-[13px] text-muted-foreground leading-snug" data-testid="diapositiva-msg">{diapMsg}</p>
+          )}
+          {diapRighe && diapRighe.length > 0 && (
+            <div
+              className="rounded-lg border p-2.5 space-y-1.5"
+              data-testid="diapositiva-anteprima"
+            >
+              <p className="text-[13px] font-medium text-foreground">
+                {t("props.diapositiva.preview", { n: String(diapRighe.length) })}
+              </p>
+              <ul className="max-h-32 space-y-0.5 overflow-y-auto">
+                {diapRighe.map((r, i) => (
+                  <li
+                    key={i}
+                    data-testid="diapositiva-riga"
+                    className="truncate text-[12px] text-muted-foreground"
+                  >
+                    {r.testo}
+                  </li>
+                ))}
+              </ul>
+              <div className="flex gap-1.5">
+                <Button
+                  size="sm"
+                  className="h-8 flex-1"
+                  onClick={onConfermaDiapositiva}
+                  data-testid="diapositiva-conferma"
+                >
+                  {t("props.diapositiva.confirm")}
+                </Button>
+                <Button
+                  size="sm"
+                  variant="ghost"
+                  className="h-8"
+                  onClick={onChiudiDiapositiva}
+                >
+                  {t("common.cancel")}
+                </Button>
+              </div>
+            </div>
           )}
           <Button
             variant="outline"

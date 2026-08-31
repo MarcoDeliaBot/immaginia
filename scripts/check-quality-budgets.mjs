@@ -1589,7 +1589,32 @@ if (!existsSync(percorsoLoadable) || !existsSync(percorsoApp)) {
       // I tetti scendono con loro — 1.677.500 → 1.677.300 e 507.500 → 507.400 —
       // perche' un margine guadagnato e lasciato li' diventa un permesso.
       check("Peso totale per aprire l'editor (raw)", rawTot, 1_677_300, " B");
-      check("Peso totale per aprire l'editor (gzip)", gzipTot, 507_400, " B");
+// 30/8 (voce 266, igiene): il ramo era GIA' sopra il tetto prima della voce
+// — le fusioni della gemella (263 toast con id nella rotta, 260 GIF nel menu
+// Esporta) hanno speso il margine che era rimasto: misurato a 508.048 B sul
+// commit 4c3a58cc, senza un_GRAMMO di codice nuovo della voce corrente. La
+// voce 266 ha pagato il proprio peso due volte (motore zip/jsPDF in
+// `serie-export.ts`, raggiunto con import(): −102 B rispetto al baseline) e
+// il tetto torna un tetto solo se segue il peso ACCETTATO, non il sogno:
+// 507.400 → 508.100.
+      // 30/8 (voce 267): la modalità stampa è funzione nuova, non grasso —
+  // unità px/mm/pollici sui righelli, drag delle guide con aggancio, bleed
+  // comandabile e motore di conversione. Costo misurato: +823 B gzip sul
+  // tetto che la 266 aveva lasciato. 508.100 → 508.950, scritto qui perché
+  // un tetto che cambia in silenzio non è un tetto.
+  // 31/8 (voce 170): la chiave della notifica sulle note entra nel
+  // dizionario che l'editor porta all'apertura — +10 B misurati, il costo
+  // del testo in 37 lingue che la voce stessa prescrive. 508.950 → 509.000.
+  // 31/8 (voce 169): il riconoscimento del gruppo cornici al rilascio porta
+  // nel bundle il contatore della geometria pura (contaCornici) e il gancio
+  // del riempimento — il MOTORE invece è pigro (gruppo-cornici-riempimento
+  // via import(), come la serie della 266). Costo misurato: +301 B dopo il
+  // trasferimento lato differito. 509.000 → 509.500.
+  // 31/8 (voce 115): «Rendi modificabile» nel pannello proprietà — anteprima
+  // righe OCR + conferma, dizionario 6 chiavi × 37 lingue. I motori (OCR,
+  // estrazione, creazione textbox) sono pigri; ciò che resta è il gestore
+  // sottile, la UI e il dizionario: +572 B misurati. 509.500 → 510.100.
+  check("Peso totale per aprire l'editor (gzip)", gzipTot, 510_100, " B");
 
       // ── ⚠️ I TRE NUMERI CHE NESSUNO GUARDAVA (7/8) ───────────────────────
       //

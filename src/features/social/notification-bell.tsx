@@ -22,6 +22,7 @@ import {
   MessageCircle,
   MessageSquareQuote,
   Send,
+  StickyNote,
   UserPlus,
   Users,
   StickyNote,
@@ -59,6 +60,8 @@ const ICON: Record<NotifType, typeof Bell> = {
   // decisione da prendere, verde = e' andata.
   contatto_richiesta: Send,
   contatto_accettato: Check,
+  // Voce 170: la nota è un foglietto appuntato, non un messaggio.
+  project_note: StickyNote,
 };
 const ICON_COLOR: Record<NotifType, string> = {
   follow: "text-sky-500",
@@ -73,6 +76,7 @@ const ICON_COLOR: Record<NotifType, string> = {
   critique: "text-teal-500",
   contatto_richiesta: "text-amber-500",
   contatto_accettato: "text-emerald-500",
+  project_note: "text-yellow-500",
 };
 
 export const NotificationBell = () => {
@@ -173,6 +177,21 @@ export const NotificationBell = () => {
           return t("notif.contatto_richiesta", { name });
         case "contatto_accettato":
           return t("notif.contatto_accettato", { name });
+        // Voce 170: `meta` porta (in JSON) il titolo del progetto e i PRIMI
+        // 80 caratteri della nota — un assaggio, mai il contenuto intero.
+        // Un meta che non si parsa resta testo nudo: la riga non è mai vuota.
+        case "project_note": {
+          let titolo = "";
+          let assaggio = "";
+          try {
+            const m = JSON.parse(n.meta ?? "") as { t?: unknown; n?: unknown };
+            titolo = typeof m.t === "string" ? m.t : "";
+            assaggio = typeof m.n === "string" ? m.n : "";
+          } catch {
+            titolo = n.meta ?? "";
+          }
+          return t("notif.project_note", { name, title: titolo, testo: assaggio });
+        }
         default:
           return name;
       }

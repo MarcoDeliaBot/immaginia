@@ -75,7 +75,10 @@ export type NotificationKind =
   // «ti ho rifiutato» non esiste di proposito — non aiuta chi lo riceve, e
   // conferma a chi manda volantini che dall'altra parte qualcuno legge.
   | "contatto_richiesta"
-  | "contatto_accettato";
+  | "contatto_accettato"
+// Voce 170: una nota in un progetto condiviso riguarda tutti i collaboratori.
+// Non e' un commento (sta sotto un'opera pubblica): e' il taccuino del lavoro.
+  | "project_note";
 
 /**
  * Esito di un avviso. `saltata` NON è un errore: è «non andava mandato» —

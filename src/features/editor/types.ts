@@ -626,11 +626,17 @@ export interface Editor {
   getFreePageSlots: () => number;
   /** Una pagina per riga, fino ai posti liberi. Torna quante ne ha create. */
   bulkPages: (table: { headers: string[]; rows: string[][] }) => number;
-  /** Un PNG per riga dentro uno zip, senza toccare il progetto. */
+  /**
+   * Il disegno con i valori della PRIMA riga del foglio, reso piccolo per
+   * l'anteprima (voce 266). Null se non ci sono segnaposto o righe.
+   */
+  bulkPreview: (table: { headers: string[]; rows: string[][] }) => Promise<string | null>;
+  /** Un file per riga (PNG o PDF, voce 266) dentro uno zip, senza toccare il progetto. */
   bulkZip: (
     table: { headers: string[]; rows: string[][] },
     nome: (row: readonly string[], index: number) => string,
     onProgress?: (fatte: number, totale: number) => void,
+    formato?: "png" | "pdf",
   ) => Promise<Blob | null>;
   /** Blocchi di contenuto (27/7, C2): pezzi mezzi disegnati da lasciar cadere. */
   addContentBlock: (blockId: string) => void;
@@ -736,6 +742,12 @@ export interface Editor {
    */
   // Voce 179: lo stesso contratto di addImage — l'oggetto entrato o null.
   fillFrameWithImage: (url: string, target?: fabric.Object) => Promise<fabric.Image | null>;
+  /**
+   * Voce 169: una foto su un GRUPPO di cornici si riparte per geometria.
+   * Torna quante cornici hanno ricevuto la foto; 0 se il gruppo non ha
+   * cornici o la foto non è entrata.
+   */
+  riempiGruppoCornici: (url: string, gruppo: fabric.Group) => Promise<number>;
   /**
    * Riempie le celle vuote del collage in ordine di lettura.
    *

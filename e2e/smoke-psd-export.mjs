@@ -67,6 +67,19 @@ await pg.waitForFunction(
 );
 check(true, "tre oggetti in tela");
 
+// I nomi dei livelli nel PSD sono i nomi degli oggetti sul canvas: le forme
+// nate dalle fabbriche non ne hanno uno, e senza assegnarlo qui la ricerca
+// del nome nei byte era una lettura della fortuna (il testo ce l'ha: la sua
+// parola E' il nome del livello).
+await pg.evaluate(() => {
+  const oggetti = window.__ed.canvas.getObjects();
+  const rettangolo = oggetti.find((o) => o.type === "rect" && o.name !== "clip");
+  if (rettangolo) rettangolo.name = "rect";
+  const cerchio = oggetti.find((o) => o.type === "circle");
+  if (cerchio) cerchio.name = "circle";
+  window.__ed.canvas.requestRenderAll();
+});
+
 console.log("\n── 2. l'export PSD parte dal progetto vero ──");
 const scarica = pg.waitForEvent("download", { timeout: 30_000 });
 await pg.evaluate(() => window.__ed.savePsd("prova-tre-oggetti"));

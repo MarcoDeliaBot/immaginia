@@ -85,3 +85,21 @@ export const profiloPerHandle = async (
     contatto: { contatti },
   };
 };
+
+/**
+ * L'@handle di un utente, o `null` se non ce l'ha ancora (o la colonna non
+ * risponde). Nata dentro la rotta di pubblicazione come try/catch generico:
+ * qui perché «chi è questa persona» è il mestiere di questo modulo, non di
+ * una rotta — e la rotta resta sottile.
+ */
+export const handleDiUtente = async (userId: string): Promise<string | null> => {
+  try {
+    const hr = await db.execute(
+      sql`SELECT "handle" FROM "user" WHERE "id" = ${userId} LIMIT 1`,
+    );
+    const handle = (rowsOf(hr)[0] as Record<string, unknown> | undefined)?.handle;
+    return typeof handle === "string" && handle ? handle : null;
+  } catch {
+    return null;
+  }
+};

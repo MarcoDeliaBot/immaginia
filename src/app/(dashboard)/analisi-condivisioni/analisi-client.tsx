@@ -160,6 +160,9 @@ export const AnalisiCondivisioniClient = () => {
                       >
                         {origine}{r.target}
                       </a>
+                    <td className="px-3 py-2 font-medium"><a href={window.location.origin + "/s/" + r.code} target="_blank" rel="noreferrer noopener" data-testid="analisi-link-corto" className="underline hover:text-primary transition">/s/{r.code}</a></td>
+                    <td className="max-w-[16rem] truncate px-3 py-2 text-muted-foreground">
+                      <a href={r.target} target="_blank" rel="noreferrer noopener" data-testid="analisi-link-destinazione" className="underline hover:text-primary transition">{r.target}</a>
                     </td>
                     <td className="px-3 py-2 text-right tabular-nums">{r.clicks}</td>
                     <td className="px-3 py-2 text-right tabular-nums">{r.uniche}</td>
