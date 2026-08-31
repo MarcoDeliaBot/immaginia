@@ -743,6 +743,12 @@ export interface Editor {
   // Voce 179: lo stesso contratto di addImage — l'oggetto entrato o null.
   fillFrameWithImage: (url: string, target?: fabric.Object) => Promise<fabric.Image | null>;
   /**
+   * Voce 169: una foto su un GRUPPO di cornici si riparte per geometria.
+   * Torna quante cornici hanno ricevuto la foto; 0 se il gruppo non ha
+   * cornici o la foto non è entrata.
+   */
+  riempiGruppoCornici: (url: string, gruppo: fabric.Group) => Promise<number>;
+  /**
    * Riempie le celle vuote del collage in ordine di lettura.
    *
    * ⚠️ **TORNA UNA PROMESSA, E IL NUMERO È QUELLO VERO** (voce 95). Prima

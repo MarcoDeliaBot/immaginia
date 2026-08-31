@@ -38,6 +38,8 @@ import {
   getFrameName,
   type FrameName,
 } from "@/features/editor/utils/frames";
+import { copreGruppo } from "@/features/editor/utils/gruppo-cornici-geometria";
+import { porzioneCornice } from "@/features/editor/utils/gruppo-cornici-porzioni";
 import {
   DEFAULT_PLACEMENT,
   fotoNellaCornice,
@@ -569,6 +571,39 @@ export const createFrameTools = ({
           "anonymous",
         );
       }),
+
+    /**
+     * UNA foto lasciata su un GRUPPO di cornici (voce 169): la foto copre il
+     * gruppo (cover fit, geometria pura `copreGruppo`) e ogni cornice riceve
+     * la SUA porzione come pattern — lo stesso meccanismo della voce 61, con
+     * la posa calcolata perché le finestre combacino.
+     *
+     * La foto è REFERENZIATA, non duplicata: `frameImageSrc` è la stessa
+     * sorgente su tutte, la porzione è solo la posa del disegno.
+     *
+     * Un solo `save()` alla fine: l'annulla torna al gruppo vuoto in un
+     * passo, non a metà del riempimento. Torna quante cornici hanno preso
+     * la foto.
+     */
+    riempiGruppoCornici: (url: string, gruppo: fabric.Group): Promise<number> => {
+      // Il riconoscimento resta qui (gratuito); il motore — caricare la foto,
+      // chiedere la copertura alla geometria pura, posare le porzioni — è
+      // peso da primo uso, non da apertura (voce 169, come la serie della 266).
+      const cornici = (gruppo.getObjects?.() ?? []).filter(isPictureFrame);
+      if (!cornici.length) return Promise.resolve(0);
+      return import(
+        "@/features/editor/utils/gruppo-cornici-riempimento"
+      ).then((m) =>
+        m.riempiGruppoCornici({
+          canvas,
+          save,
+          cornici: cornici as FrameObject[],
+          gruppo,
+          url,
+          paint,
+        }),
+      );
+    },
 
     /** Sposta la foto DENTRO la cornice: il contenitore non si muove. */
     panFrameImage: (dx: number, dy: number): boolean => {

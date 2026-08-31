@@ -1605,7 +1605,12 @@ if (!existsSync(percorsoLoadable) || !existsSync(percorsoApp)) {
   // 31/8 (voce 170): la chiave della notifica sulle note entra nel
   // dizionario che l'editor porta all'apertura — +10 B misurati, il costo
   // del testo in 37 lingue che la voce stessa prescrive. 508.950 → 509.000.
-  check("Peso totale per aprire l'editor (gzip)", gzipTot, 509_000, " B");
+  // 31/8 (voce 169): il riconoscimento del gruppo cornici al rilascio porta
+  // nel bundle il contatore della geometria pura (contaCornici) e il gancio
+  // del riempimento — il MOTORE invece è pigro (gruppo-cornici-riempimento
+  // via import(), come la serie della 266). Costo misurato: +301 B dopo il
+  // trasferimento lato differito. 509.000 → 509.500.
+  check("Peso totale per aprire l'editor (gzip)", gzipTot, 509_500, " B");
 
       // ── ⚠️ I TRE NUMERI CHE NESSUNO GUARDAVA (7/8) ───────────────────────
       //

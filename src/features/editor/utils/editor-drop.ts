@@ -33,6 +33,7 @@ import { fabric } from "fabric";
 
 import type { Editor } from "@/features/editor/types";
 import { isPictureFrame } from "@/features/editor/utils/editor-frames";
+import { contaCornici } from "@/features/editor/utils/gruppo-cornici-geometria";
 
 /** Che cosa è stato lasciato cadere: un file dal computer, o un indirizzo. */
 export type SorgenteTrascinata =
@@ -123,12 +124,35 @@ export const cellaSotto = (
   return isPictureFrame(bersaglio) ? (bersaglio as fabric.Object) : null;
 };
 
+/**
+ * Il GRUPPO di cornici sotto il punto del rilascio, se c'è (voce 169).
+ *
+ * Fabric, su un oggetto raggruppato, consegna il GRUPPO e non la cella: il
+ * drop di una foto su un collage raggruppato finiva sul foglio come immagine
+ * libera, perché `isPictureFrame` su un gruppo risponde no. Qui si conta
+ * quante cornici contiene — con la geometria pura della voce 169 — e basta
+ * una per parlare di gruppo cornici.
+ */
+export const gruppoCorniciSotto = (
+  canvas: fabric.Canvas,
+  evento: Event,
+): fabric.Group | null => {
+  const bersaglio = canvas.findTarget(evento as unknown as Event, false) as
+    | (fabric.Group & { getObjects?: () => unknown[] })
+    | undefined;
+  if (!bersaglio || bersaglio.type !== "group") return null;
+  const figli: Array<{ isFrame?: boolean }> =
+    (bersaglio.getObjects?.() ?? []) as Array<{ isFrame?: boolean }>;
+  return contaCornici(figli) > 0 ? bersaglio : null;
+};
+
 /** Com'è finita: dove si è provato a mettere la foto, e se è entrata. */
 export interface EsitoDeposito {
   // Dal 18/8 l'inserimento puo' tornare l'oggetto creato (voce 114): la
   // veridicita' resta quella di prima — l'oggetto e' dentro, null non e'.
   entrata: boolean | object | null;
-  dove: "cella" | "foglio";
+  // "gruppo" dal 31/8 (voce 169): il rilascio su un gruppo di cornici.
+  dove: "cella" | "gruppo" | "foglio";
 }
 
 /**
@@ -154,7 +178,10 @@ export const depositaTrascinata = async (
   comprimi: (dataUrl: string) => Promise<string>,
 ): Promise<EsitoDeposito> => {
   const cella = cellaSotto(editor.canvas, evento);
-  const dove = cella ? "cella" : "foglio";
+  // Il gruppo cornici si cerca SOLO se sotto non c'è una cella singola:
+  // il rilascio su una cornice libera resta il percorso della voce 61.
+  const gruppo = cella ? null : gruppoCorniciSotto(editor.canvas, evento);
+  const dove = cella ? "cella" : gruppo ? "gruppo" : "foglio";
 
   let url: string | null = null;
   if (sorgente.tipo === "url") {
@@ -176,6 +203,12 @@ export const depositaTrascinata = async (
   if (cella) {
     const entrata = await editor.fillFrameWithImage(url, cella);
     return { entrata, dove };
+  }
+  if (gruppo) {
+    // Voce 169: la foto si RIPARTE per geometria — porzioni diverse della
+    // stessa sorgente, referenziata non duplicata.
+    const riempite = await editor.riempiGruppoCornici(url, gruppo);
+    return { entrata: riempite > 0, dove };
   }
   const entrata = await editor.addImage(url);
   return { entrata, dove };
