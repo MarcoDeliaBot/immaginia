@@ -1,0 +1,44 @@
+
+▶ e2e/smoke-tooltip-bottoni.mjs
+node:internal/modules/run_main:107
+    triggerUncaughtException(
+    ^
+
+page.waitForFunction: Timeout 30000ms exceeded.
+    at C:\immaginia\e2e\smoke-tooltip-bottoni.mjs:19:10 {
+  log: [],
+  name: 'TimeoutError'
+}
+
+Node.js v24.12.0
+
+✗ e2e/smoke-tooltip-bottoni.mjs (riprovo dopo)
+
+↻ e2e/smoke-tooltip-bottoni.mjs (tentativo 2/2, seriale)
+
+▶ e2e/smoke-tooltip-bottoni.mjs
+node:internal/modules/run_main:107
+    triggerUncaughtException(
+    ^
+
+page.waitForFunction: Timeout 30000ms exceeded.
+    at C:\immaginia\e2e\smoke-tooltip-bottoni.mjs:19:10 {
+  log: [],
+  name: 'TimeoutError'
+}
+
+Node.js v24.12.0
+✗ e2e/smoke-tooltip-bottoni.mjs fallito dopo 2 tentativi
+
+────────────────────────────────────────────────────────────
+RIEPILOGO E2E · 1 test · retry extra: 1
+  ✓ verdi:  0
+  ⚠ flaky:  0
+  ✗ rossi:  1
+
+✗ FALLITI:
+   · e2e/smoke-tooltip-bottoni.mjs
+
+⏱ più lenti:
+   · e2e/smoke-tooltip-bottoni.mjs: 30.7s
+────────────────────────────────────────────────────────────

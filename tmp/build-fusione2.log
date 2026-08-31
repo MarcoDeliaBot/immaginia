@@ -1,0 +1,16 @@
+   ▲ Next.js 15.5.21
+   - Environments: .env.local
+
+   Creating an optimized production build ...
+ ⚠ Compiled with warnings in 49s
+
+./node_modules/@huggingface/transformers/dist/transformers.web.js
+Critical dependency: Accessing import.meta directly is unsupported (only property access or destructuring is supported)
+
+Import trace for requested module:
+./node_modules/@huggingface/transformers/dist/transformers.web.js
+./src/lib/transformers-runtime.ts
+./src/app/(marketing)/rimuovi-sfondo/strumento-sfondo.tsx
+
+   Linting and checking validity of types ...
+Next.js build worker exited with code: 3221225794 and signal: null

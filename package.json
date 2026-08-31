@@ -145,6 +145,7 @@
     "test:health-senza-db": "node --import tsx --experimental-test-module-mocks --test tests/health-senza-database.mock-test.ts",
     "test:catalogo-semina": "node --import tsx --experimental-test-module-mocks --test tests/catalogo-semina.mock-test.ts",
     "test:forme-188": "node e2e/run.mjs e2e/test-forme-188.mjs",
+    "test:template-avanzata-275": "node e2e/run.mjs e2e/test-template-avanzata-275.mjs",
     "test:miniature-cache": "node --import tsx --experimental-test-module-mocks --test tests/miniature-cache.mock-test.ts"
   },
   "dependencies": {

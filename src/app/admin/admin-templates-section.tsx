@@ -26,7 +26,21 @@
 // ─────────────────────────────────────────────────────────────────────────────
 
 import { useCallback, useEffect, useState } from "react";
-import { Crown, LayoutTemplate, Pencil, RefreshCw, Save, Trash2, X } from "lucide-react";
+import { useRouter } from "next/navigation";
+import {
+  Copy,
+  Crown,
+  LayoutTemplate,
+  PenLine,
+  Pencil,
+  Plus,
+  RefreshCw,
+  Save,
+  Trash2,
+  X,
+} from "lucide-react";
+
+import { useI18n } from "@/lib/i18n";
 
 import { AdminBlocco } from "./admin-blocco";
 import { adminHeaders, type TemplateRow, type UserLite } from "./admin-types";
@@ -34,6 +48,20 @@ import {
   freschezzaModelli,
   spiegaFreschezza,
 } from "@/features/templates/freschezza";
+
+// Le categorie di «Crea nuovo» (voce 275): gli STESSI slug del catalogo
+// (`features/templates/categorie.ts` — l'uguaglianza è provata nelle unit),
+// con l'etichetta tradotta. La rotta li riverifica con lo zod: uno slug
+// sbagliato non arriva al database.
+const CATEGORIE_CREA = [
+  { slug: "post-instagram", etichetta: "admin.tpl.cat.post-instagram" },
+  { slug: "storie-e-reel", etichetta: "admin.tpl.cat.storie-e-reel" },
+  { slug: "poster-e-volantini", etichetta: "admin.tpl.cat.poster-e-volantini" },
+  {
+    slug: "presentazioni-e-banner",
+    etichetta: "admin.tpl.cat.presentazioni-e-banner",
+  },
+] as const;
 
 export const AdminTemplatesSection = ({
   adminKey,
@@ -49,6 +77,27 @@ export const AdminTemplatesSection = ({
   const [tplLoading, setTplLoading] = useState(false);
   const [tplEditId, setTplEditId] = useState<string | null>(null);
   const [tplEditName, setTplEditName] = useState("");
+  // ⚠️ alias `label`, non `t`: dentro l'elenco la `t` è la RIGA del
+  // template (`tpls.map((t) => …)`) da prima che questo file parlasse i18n.
+  const { t: label } = useI18n();
+  const router = useRouter();
+
+  // ── VOCE 275: MODIFICA · CLONA · CREA ──
+  // Tre stati minimi per le tre operazioni: `clonando` è l'id della riga in
+  // lavorazione (un solo clone alla volta: il bottone della riga dice
+  // «Clonazione…» e gli altri si spengono), `clonaMotivo` porta l'avviso
+  // della legge 193 quando il clone nasce senza miniatura, e il quartetto
+  // `crea*` governa il form del foglio bianco.
+  const [clonando, setClonando] = useState<string | null>(null);
+  const [clonaMotivo, setClonaMotivo] = useState<string | null>(null);
+  const [clonaErrore, setClonaErrore] = useState<string | null>(null);
+  const [creaAperto, setCreaAperto] = useState(false);
+  const [creaNome, setCreaNome] = useState("");
+  const [creaCategoria, setCreaCategoria] = useState<string>(
+    CATEGORIE_CREA[0].slug,
+  );
+  const [creaBusy, setCreaBusy] = useState(false);
+  const [creaErrore, setCreaErrore] = useState<string | null>(null);
 
   // ── carica l'elenco (cross-owner) + gli utenti a cui si può riassegnare ──
   const loadTemplates = useCallback(async () => {
@@ -68,6 +117,67 @@ export const AdminTemplatesSection = ({
       setTplLoading(false);
     }
   }, [adminKey]);
+
+  // ── VOCE 275: MODIFICA · CLONA · CREA ─────────────────────────────────────
+  // Decisione chiusa: «Modifica» è RIMPIAZZO, non fork. Il pannello lo DICE
+  // prima di navigare — chi voleva lavorare su una copia ha «Clona» a un
+  // bottone di distanza — e poi apre il template nell'editor COLLEGATO: il
+  // salvataggio passa dall'autosave normale, che già rigenera la miniatura.
+  const modificaNelleditor = useCallback(
+    (id: string, nome: string) => {
+      if (!window.confirm(label("admin.tpl.confermaModifica", { nome }))) return;
+      router.push(`/editor/${id}`);
+    },
+    [router, label],
+  );
+
+  const clonaTemplate = useCallback(
+    async (id: string) => {
+      setClonaErrore(null);
+      setClonando(id);
+      try {
+        const r = await fetch(
+          `/api/admin/manage-templates/${encodeURIComponent(id)}/clona`,
+          { method: "POST", headers: adminHeaders(adminKey) },
+        );
+        const j = await r.json().catch(() => null);
+        if (!r.ok) throw new Error();
+        // La legge 193 in viaggio: se il server non ha copiato la miniatura
+        // dice PERCHÉ, e il pannello lo mostra invece di tacere.
+        setClonaMotivo((j?.data?.motivoMiniatura as string | undefined) ?? null);
+        await loadTemplates(); // il clone entra nella lista come una riga sua
+      } catch {
+        setClonaMotivo(null);
+        setClonaErrore(label("admin.tpl.clonaErrore"));
+      } finally {
+        setClonando(null);
+      }
+    },
+    [adminKey, label, loadTemplates],
+  );
+
+  const creaTemplate = useCallback(async () => {
+    if (!creaNome.trim() || creaBusy) return;
+    setCreaBusy(true);
+    try {
+      const r = await fetch("/api/admin/manage-templates", {
+        method: "POST",
+        headers: adminHeaders(adminKey, true),
+        body: JSON.stringify({ name: creaNome.trim(), categoria: creaCategoria }),
+      });
+      const j = await r.json().catch(() => null);
+      const id = j?.data?.id;
+      if (!r.ok || !id) throw new Error();
+      // Foglio bianco nell'editor: l'autosave del primo lavoro porta il
+      // contenuto e la miniatura rigenerata — il template «entra nel
+      // catalogo come gli altri».
+      router.push(`/editor/${id}`);
+    } catch {
+      setCreaErrore(label("admin.tpl.creaErrore"));
+    } finally {
+      setCreaBusy(false);
+    }
+  }, [adminKey, creaBusy, creaCategoria, creaNome, router, label]);
 
   const renameTemplate = useCallback(
     async (id: string, name: string) => {
@@ -189,7 +299,20 @@ export const AdminTemplatesSection = ({
       )}
       {/* «Aggiorna» sta QUI e non nel titolo: un pulsante dentro un `<summary>`
           richiude il blocco mentre lo premi — il click risale al `<details>`. */}
-      <div className="flex items-center justify-end pb-2">
+      <div className="flex items-center justify-end gap-2 pb-2">
+        {/* VOCE 275, decisione 3: «Crea nuovo» apre il form del foglio bianco.
+            Nome e categoria si chiedono QUI, all'atto della creazione: il
+            progetto nasce già con il formato della categoria (le categorie del
+            catalogo SONO formati), e il primo salvataggio nell'editor porta
+            contenuto e miniatura. */}
+        <button
+          type="button"
+          data-testid="admin-template-crea"
+          onClick={() => setCreaAperto((aperto) => !aperto)}
+          className="inline-flex h-11 items-center gap-1.5 rounded-lg border bg-adm-surface px-3.5 text-[14px] font-medium text-adm-muted transition hover:border-adm-accento-testo"
+        >
+          <Plus className="size-4" /> {label("admin.tpl.crea")}
+        </button>
         <button
           type="button"
           onClick={() => void loadTemplates()}
@@ -200,6 +323,67 @@ export const AdminTemplatesSection = ({
           <RefreshCw className={tplLoading ? "size-4 animate-spin" : "size-4"} /> Aggiorna
         </button>
       </div>
+      {creaAperto && (
+        <div
+          data-testid="admin-template-crea-form"
+          className="mb-3 flex flex-wrap items-end gap-2 adm-pannello"
+        >
+          <label className="flex flex-col gap-1 text-[13px] text-adm-muted">
+            {label("admin.tpl.creaNome")}
+            <input
+              value={creaNome}
+              onChange={(e) => setCreaNome(e.target.value)}
+              data-testid="admin-template-crea-nome"
+              className="h-11 w-56 rounded-lg border px-3 text-[16px] outline-none focus:border-adm-accento-testo"
+            />
+          </label>
+          <label className="flex flex-col gap-1 text-[13px] text-adm-muted">
+            {label("admin.tpl.creaCategoria")}
+            <select
+              value={creaCategoria}
+              onChange={(e) => setCreaCategoria(e.target.value)}
+              data-testid="admin-template-crea-categoria"
+              className="h-11 rounded-lg border px-2 text-[16px] outline-none focus:border-adm-accento-testo"
+            >
+              {CATEGORIE_CREA.map((categoria) => (
+                <option key={categoria.slug} value={categoria.slug}>
+                  {label(categoria.etichetta)}
+                </option>
+              ))}
+            </select>
+          </label>
+          <button
+            type="button"
+            data-testid="admin-template-crea-conferma"
+            onClick={() => void creaTemplate()}
+            disabled={creaBusy || !creaNome.trim()}
+            className="inline-flex h-11 items-center gap-1.5 rounded-lg bg-adm-accento px-3.5 text-[14px] font-semibold text-adm-su-accento transition hover:opacity-90 disabled:opacity-50"
+          >
+            {label("admin.tpl.creaConferma")}
+          </button>
+          <button
+            type="button"
+            onClick={() => setCreaAperto(false)}
+            title="Annulla"
+            className="grid size-11 place-items-center rounded-lg border bg-adm-surface text-adm-muted transition hover:border-adm-bordo"
+          >
+            <X className="size-4" />
+          </button>
+          {creaErrore && (
+            <p data-testid="admin-template-crea-errore" className="w-full text-[13px] text-adm-guasto">
+              {creaErrore}
+            </p>
+          )}
+        </div>
+      )}
+      {clonaMotivo && (
+        <p
+          data-testid="admin-template-clona-motivo"
+          className="mb-3 rounded-xl bg-adm-allerta-soft px-3 py-2 text-[15px] leading-6 text-adm-allerta"
+        >
+          {label("admin.tpl.clonaSenzaMiniatura", { motivo: clonaMotivo })}
+        </p>
+      )}
       {tplLoading && tpls.length === 0 ? (
         <p className="adm-stato-vuoto">Carico i template…</p>
       ) : tpls.length === 0 ? (
@@ -319,6 +503,38 @@ export const AdminTemplatesSection = ({
                     className="inline-flex h-11 items-center gap-1.5 rounded-lg border bg-adm-surface px-3.5 text-[14px] font-medium text-adm-muted transition hover:border-adm-accento-testo"
                   >
                     <Pencil className="size-4" /> Rinomina
+                  </button>
+                  {/* VOCE 275, decisione 1: apre il template nell'editor
+                      COLLEGATO al progetto — un rimpiazzo, non un fork. La
+                      conferma lo dice prima, così nessuno rovina un built-in
+                      per sbaglio: chi voleva una copia ha «Clona» qui accanto. */}
+                  <button
+                    type="button"
+                    data-testid="admin-template-modifica"
+                    onClick={() => modificaNelleditor(t.id, t.name)}
+                    title={label("admin.tpl.modifica")}
+                    className="inline-flex h-11 items-center gap-1.5 rounded-lg border bg-adm-surface px-3.5 text-[14px] font-medium text-adm-muted transition hover:border-adm-accento-testo"
+                  >
+                    <PenLine className="size-4" /> {label("admin.tpl.modifica")}
+                  </button>
+                  {/* Decisione 2: il clone è una riga NUOVA; l'originale non
+                      viene toccato, nemmeno nel json. Mentre lavora, il
+                      bottone della riga dice «Clonazione…» e gli altri si
+                      spengono: un solo clone alla volta, e si vede quale. */}
+                  <button
+                    type="button"
+                    data-testid="admin-template-clona"
+                    onClick={() => void clonaTemplate(t.id)}
+                    disabled={clonando !== null}
+                    title={label("admin.tpl.clona")}
+                    className="inline-flex h-11 items-center gap-1.5 rounded-lg border bg-adm-surface px-3.5 text-[14px] font-medium text-adm-muted transition hover:border-adm-accento-testo disabled:opacity-50"
+                  >
+                    <Copy
+                      className={clonando === t.id ? "size-4 animate-spin" : "size-4"}
+                    />
+                    {clonando === t.id
+                      ? label("admin.tpl.clonaInCorso")
+                      : label("admin.tpl.clona")}
                   </button>
                   <button
                     type="button"

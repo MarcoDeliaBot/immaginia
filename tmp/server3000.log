@@ -1,0 +1,58 @@
+   ▲ Next.js 15.5.21
+   - Local:        http://localhost:3000
+   - Network:      http://192.168.1.117:3000
+
+ ✓ Starting...
+ ✓ Ready in 615ms
+[31m[auth][error][0m UntrustedHost: Host must be trusted. URL was: http://localhost:3000/api/auth/session. Read more at https://errors.authjs.dev#untrustedhost
+    at C:\immaginia\.next\server\middleware.js:418:51652
+    at fK (C:\immaginia\.next\server\middleware.js:418:54325)
+    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+[31m[auth][error][0m MissingSecret: Please define a `secret`. Read more at https://errors.authjs.dev#missingsecret
+    at C:\immaginia\.next\server\chunks\3063.js:404:52800
+    at fa (C:\immaginia\.next\server\chunks\3063.js:404:55430)
+    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+[31m[auth][error][0m UntrustedHost: Host must be trusted. URL was: http://localhost:3000/api/auth/session. Read more at https://errors.authjs.dev#untrustedhost
+    at C:\immaginia\.next\server\middleware.js:418:51652
+    at fK (C:\immaginia\.next\server\middleware.js:418:54325)
+    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+[31m[auth][error][0m UntrustedHost: Host must be trusted. URL was: http://localhost:3000/auth/session. Read more at https://errors.authjs.dev#untrustedhost
+    at C:\immaginia\.next\server\chunks\3063.js:404:52720
+    at fa (C:\immaginia\.next\server\chunks\3063.js:404:55430)
+    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    at async h (C:\immaginia\.next\server\app\api\[[...route]]\route.js:4077:18686)
+    at async i (C:\immaginia\.next\server\app\api\[[...route]]\route.js:427:10987)
+    at async j (C:\immaginia\.next\server\app\api\[[...route]]\route.js:427:11049)
+    at async o (C:\immaginia\.next\server\app\api\[[...route]]\route.js:427:11689)
+    at async D (C:\immaginia\.next\server\app\api\[[...route]]\route.js:912:2866)
+    at async g (C:\immaginia\.next\server\app\api\[[...route]]\route.js:4192:11939)
+[31m[auth][error][0m UntrustedHost: Host must be trusted. URL was: http://localhost:3000/auth/session. Read more at https://errors.authjs.dev#untrustedhost
+    at C:\immaginia\.next\server\chunks\3063.js:404:52720
+    at fa (C:\immaginia\.next\server\chunks\3063.js:404:55430)
+    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    at async h (C:\immaginia\.next\server\app\api\[[...route]]\route.js:4077:18686)
+    at async i (C:\immaginia\.next\server\app\api\[[...route]]\route.js:427:10987)
+    at async j (C:\immaginia\.next\server\app\api\[[...route]]\route.js:427:11049)
+    at async o (C:\immaginia\.next\server\app\api\[[...route]]\route.js:427:11689)
+    at async D (C:\immaginia\.next\server\app\api\[[...route]]\route.js:912:2866)
+    at async g (C:\immaginia\.next\server\app\api\[[...route]]\route.js:4192:11939)
+[31m[auth][error][0m UntrustedHost: Host must be trusted. URL was: http://localhost:3000/api/auth/session. Read more at https://errors.authjs.dev#untrustedhost
+    at C:\immaginia\.next\server\middleware.js:418:51652
+    at fK (C:\immaginia\.next\server\middleware.js:418:54325)
+    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+[31m[auth][error][0m UntrustedHost: Host must be trusted. URL was: http://localhost:3000/api/auth/session. Read more at https://errors.authjs.dev#untrustedhost
+    at C:\immaginia\.next\server\middleware.js:418:51652
+    at fK (C:\immaginia\.next\server\middleware.js:418:54325)
+    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+[31m[auth][error][0m UntrustedHost: Host must be trusted. URL was: http://localhost:3000/api/auth/session. Read more at https://errors.authjs.dev#untrustedhost
+    at C:\immaginia\.next\server\middleware.js:418:51652
+    at fK (C:\immaginia\.next\server\middleware.js:418:54325)
+    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+[31m[auth][error][0m UntrustedHost: Host must be trusted. URL was: http://localhost:3000/api/auth/session. Read more at https://errors.authjs.dev#untrustedhost
+    at C:\immaginia\.next\server\middleware.js:418:51652
+    at fK (C:\immaginia\.next\server\middleware.js:418:54325)
+    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+[31m[auth][error][0m UntrustedHost: Host must be trusted. URL was: http://localhost:3000/api/auth/session. Read more at https://errors.authjs.dev#untrustedhost
+    at C:\immaginia\.next\server\middleware.js:418:51652
+    at fK (C:\immaginia\.next\server\middleware.js:418:54325)
+    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)

@@ -1,0 +1,14 @@
+import { chromium } from "playwright";
+const browser = await chromium.launch({ args: ["--no-sandbox"] });
+const pg = await (await browser.newContext({ viewport: { width: 1500, height: 1000 } })).newPage();
+const errori = [];
+pg.on("pageerror", (e) => errori.push("PAGEERROR: " + String(e).slice(0, 300)));
+pg.on("console", (m) => { if (m.type() === "error") errori.push("CONSOLE: " + m.text().slice(0, 200)); });
+await pg.goto("http://localhost:3000/demo", { waitUntil: "domcontentloaded", timeout: 90_000 });
+await pg.waitForTimeout(12_000);
+const ed = await pg.evaluate(() => typeof window.__ed).catch(() => "eval-failed");
+const titolo = await pg.title();
+console.log("titolo pagina:", titolo);
+console.log("window.__ed:", ed);
+console.log("errori:", JSON.stringify(errori.slice(0, 5), null, 1));
+await browser.close();

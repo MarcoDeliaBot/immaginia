@@ -1,0 +1,149 @@
+
+> the-canvas@0.1.0 dev
+> next dev
+
+   ▲ Next.js 15.5.21
+   - Local:        http://localhost:3000
+   - Network:      http://192.168.1.117:3000
+   - Environments: .env.local
+
+ ✓ Starting...
+ ✓ Ready in 3.5s
+ ○ Compiling /middleware ...
+ ✓ Compiled /middleware in 802ms (223 modules)
+[31m[auth][error][0m MissingSecret: Please define a `secret`. Read more at https://errors.authjs.dev#missingsecret
+    at assertConfig (webpack-internal:///(middleware)/./node_modules/@auth/core/lib/utils/assert.js:66:16)
+    at Auth (webpack-internal:///(middleware)/./node_modules/@auth/core/index.js:91:95)
+ ○ Compiling /demo ...
+ ⚠ ./node_modules/@huggingface/transformers/dist/transformers.web.js
+Critical dependency: Accessing import.meta directly is unsupported (only property access or destructuring is supported)
+
+Import trace for requested module:
+./node_modules/@huggingface/transformers/dist/transformers.web.js
+./src/lib/transformers-runtime.ts
+./src/lib/remove-bg.ts
+./src/features/editor/components/editor.tsx
+./src/app/demo/page.tsx
+[31m[auth][error][0m MissingSecret: Please define a `secret`. Read more at https://errors.authjs.dev#missingsecret
+    at assertConfig (webpack-internal:///(rsc)/./node_modules/@auth/core/lib/utils/assert.js:66:16)
+    at Auth (webpack-internal:///(rsc)/./node_modules/@auth/core/index.js:91:95)
+    at runNextTicks (node:internal/process/task_queues:64:5)
+    at process.processTimers (node:internal/timers:538:9)
+ GET /demo 200 in 30096ms
+ ⚠ ./node_modules/@huggingface/transformers/dist/transformers.web.js
+Critical dependency: Accessing import.meta directly is unsupported (only property access or destructuring is supported)
+
+Import trace for requested module:
+./node_modules/@huggingface/transformers/dist/transformers.web.js
+./src/lib/transformers-runtime.ts
+./src/features/editor/components/floating-toolbar.tsx
+./src/features/editor/components/editor.tsx
+./src/app/demo/page.tsx
+[31m[auth][error][0m MissingSecret: Please define a `secret`. Read more at https://errors.authjs.dev#missingsecret
+    at assertConfig (webpack-internal:///(middleware)/./node_modules/@auth/core/lib/utils/assert.js:66:16)
+    at Auth (webpack-internal:///(middleware)/./node_modules/@auth/core/index.js:91:95)
+[31m[auth][error][0m MissingSecret: Please define a `secret`. Read more at https://errors.authjs.dev#missingsecret
+    at assertConfig (webpack-internal:///(rsc)/./node_modules/@auth/core/lib/utils/assert.js:66:16)
+    at Auth (webpack-internal:///(rsc)/./node_modules/@auth/core/index.js:91:95)
+ GET /demo 200 in 89ms
+ ⚠ ./node_modules/@huggingface/transformers/dist/transformers.web.js
+Critical dependency: Accessing import.meta directly is unsupported (only property access or destructuring is supported)
+
+Import trace for requested module:
+./node_modules/@huggingface/transformers/dist/transformers.web.js
+./src/lib/transformers-runtime.ts
+./src/features/editor/components/floating-toolbar.tsx
+./src/features/editor/components/editor.tsx
+./src/app/demo/page.tsx
+ ⚠ ./node_modules/@huggingface/transformers/dist/transformers.web.js
+Critical dependency: Accessing import.meta directly is unsupported (only property access or destructuring is supported)
+
+Import trace for requested module:
+./node_modules/@huggingface/transformers/dist/transformers.web.js
+./src/lib/transformers-runtime.ts
+./src/features/editor/components/floating-toolbar.tsx
+./src/features/editor/components/editor.tsx
+./src/app/demo/page.tsx
+[31m[auth][error][0m MissingSecret: Please define a `secret`. Read more at https://errors.authjs.dev#missingsecret
+    at assertConfig (webpack-internal:///(middleware)/./node_modules/@auth/core/lib/utils/assert.js:66:16)
+    at Auth (webpack-internal:///(middleware)/./node_modules/@auth/core/index.js:91:95)
+[31m[auth][error][0m MissingSecret: Please define a `secret`. Read more at https://errors.authjs.dev#missingsecret
+    at assertConfig (webpack-internal:///(middleware)/./node_modules/@auth/core/lib/utils/assert.js:66:16)
+    at Auth (webpack-internal:///(middleware)/./node_modules/@auth/core/index.js:91:95)
+[31m[auth][error][0m MissingSecret: Please define a `secret`. Read more at https://errors.authjs.dev#missingsecret
+    at assertConfig (webpack-internal:///(middleware)/./node_modules/@auth/core/lib/utils/assert.js:66:16)
+    at Auth (webpack-internal:///(middleware)/./node_modules/@auth/core/index.js:91:95)
+[31m[auth][error][0m MissingSecret: Please define a `secret`. Read more at https://errors.authjs.dev#missingsecret
+    at assertConfig (webpack-internal:///(middleware)/./node_modules/@auth/core/lib/utils/assert.js:66:16)
+    at Auth (webpack-internal:///(middleware)/./node_modules/@auth/core/index.js:91:95)
+[31m[auth][error][0m MissingSecret: Please define a `secret`. Read more at https://errors.authjs.dev#missingsecret
+    at assertConfig (webpack-internal:///(rsc)/./node_modules/@auth/core/lib/utils/assert.js:66:16)
+    at Auth (webpack-internal:///(rsc)/./node_modules/@auth/core/index.js:91:95)
+ GET /demo 200 in 292ms
+[31m[auth][error][0m MissingSecret: Please define a `secret`. Read more at https://errors.authjs.dev#missingsecret
+    at assertConfig (webpack-internal:///(rsc)/./node_modules/@auth/core/lib/utils/assert.js:66:16)
+    at Auth (webpack-internal:///(rsc)/./node_modules/@auth/core/index.js:91:95)
+    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    at async getAuthUser (webpack-internal:///(rsc)/./node_modules/@hono/auth-js/dist/index.js:64:20)
+    at async eval (webpack-internal:///(rsc)/./node_modules/@hono/auth-js/dist/index.js:81:22)
+    at async dispatch (webpack-internal:///(rsc)/./node_modules/hono/dist/compose.js:26:17)
+[31m[auth][error][0m MissingSecret: Please define a `secret`. Read more at https://errors.authjs.dev#missingsecret
+    at assertConfig (webpack-internal:///(rsc)/./node_modules/@auth/core/lib/utils/assert.js:66:16)
+    at Auth (webpack-internal:///(rsc)/./node_modules/@auth/core/index.js:91:95)
+    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    at async getAuthUser (webpack-internal:///(rsc)/./node_modules/@hono/auth-js/dist/index.js:64:20)
+    at async eval (webpack-internal:///(rsc)/./node_modules/@hono/auth-js/dist/index.js:81:22)
+    at async dispatch (webpack-internal:///(rsc)/./node_modules/hono/dist/compose.js:26:17)
+[31m[auth][error][0m MissingSecret: Please define a `secret`. Read more at https://errors.authjs.dev#missingsecret
+    at assertConfig (webpack-internal:///(rsc)/./node_modules/@auth/core/lib/utils/assert.js:66:16)
+    at Auth (webpack-internal:///(rsc)/./node_modules/@auth/core/index.js:91:95)
+    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    at async getAuthUser (webpack-internal:///(rsc)/./node_modules/@hono/auth-js/dist/index.js:64:20)
+    at async eval (webpack-internal:///(rsc)/./node_modules/@hono/auth-js/dist/index.js:81:22)
+    at async dispatch (webpack-internal:///(rsc)/./node_modules/hono/dist/compose.js:26:17)
+[31m[auth][error][0m MissingSecret: Please define a `secret`. Read more at https://errors.authjs.dev#missingsecret
+    at assertConfig (webpack-internal:///(rsc)/./node_modules/@auth/core/lib/utils/assert.js:66:16)
+    at Auth (webpack-internal:///(rsc)/./node_modules/@auth/core/index.js:91:95)
+    at async getAuthUser (webpack-internal:///(rsc)/./node_modules/@hono/auth-js/dist/index.js:64:20)
+    at async eval (webpack-internal:///(rsc)/./node_modules/@hono/auth-js/dist/index.js:81:22)
+    at async dispatch (webpack-internal:///(rsc)/./node_modules/hono/dist/compose.js:26:17)
+ GET /api/subscriptions/current 401 in 75ms
+[31m[auth][error][0m MissingSecret: Please define a `secret`. Read more at https://errors.authjs.dev#missingsecret
+    at assertConfig (webpack-internal:///(rsc)/./node_modules/@auth/core/lib/utils/assert.js:66:16)
+    at Auth (webpack-internal:///(rsc)/./node_modules/@auth/core/index.js:91:95)
+    at async getAuthUser (webpack-internal:///(rsc)/./node_modules/@hono/auth-js/dist/index.js:64:20)
+    at async eval (webpack-internal:///(rsc)/./node_modules/@hono/auth-js/dist/index.js:81:22)
+    at async dispatch (webpack-internal:///(rsc)/./node_modules/hono/dist/compose.js:26:17)
+[31m[auth][error][0m MissingSecret: Please define a `secret`. Read more at https://errors.authjs.dev#missingsecret
+    at assertConfig (webpack-internal:///(rsc)/./node_modules/@auth/core/lib/utils/assert.js:66:16)
+    at Auth (webpack-internal:///(rsc)/./node_modules/@auth/core/index.js:91:95)
+    at async getAuthUser (webpack-internal:///(rsc)/./node_modules/@hono/auth-js/dist/index.js:64:20)
+    at async eval (webpack-internal:///(rsc)/./node_modules/@hono/auth-js/dist/index.js:81:22)
+    at async dispatch (webpack-internal:///(rsc)/./node_modules/hono/dist/compose.js:26:17)
+ GET /api/preferenze/barra-editor 401 in 111ms
+ GET /api/brand 401 in 111ms
+[31m[auth][error][0m MissingSecret: Please define a `secret`. Read more at https://errors.authjs.dev#missingsecret
+    at assertConfig (webpack-internal:///(rsc)/./node_modules/@auth/core/lib/utils/assert.js:66:16)
+    at Auth (webpack-internal:///(rsc)/./node_modules/@auth/core/index.js:91:95)
+    at async getAuthUser (webpack-internal:///(rsc)/./node_modules/@hono/auth-js/dist/index.js:64:20)
+    at async eval (webpack-internal:///(rsc)/./node_modules/@hono/auth-js/dist/index.js:81:22)
+    at async dispatch (webpack-internal:///(rsc)/./node_modules/hono/dist/compose.js:26:17)
+ GET /api/preferenze/barra-editor 401 in 93ms
+[31m[auth][error][0m MissingSecret: Please define a `secret`. Read more at https://errors.authjs.dev#missingsecret
+    at assertConfig (webpack-internal:///(middleware)/./node_modules/@auth/core/lib/utils/assert.js:66:16)
+    at Auth (webpack-internal:///(middleware)/./node_modules/@auth/core/index.js:91:95)
+[31m[auth][error][0m MissingSecret: Please define a `secret`. Read more at https://errors.authjs.dev#missingsecret
+    at assertConfig (webpack-internal:///(middleware)/./node_modules/@auth/core/lib/utils/assert.js:66:16)
+    at Auth (webpack-internal:///(middleware)/./node_modules/@auth/core/index.js:91:95)
+[31m[auth][error][0m MissingSecret: Please define a `secret`. Read more at https://errors.authjs.dev#missingsecret
+    at assertConfig (webpack-internal:///(middleware)/./node_modules/@auth/core/lib/utils/assert.js:66:16)
+    at Auth (webpack-internal:///(middleware)/./node_modules/@auth/core/index.js:91:95)
+ POST /api/analytics/events 503 in 152ms
+[31m[auth][error][0m MissingSecret: Please define a `secret`. Read more at https://errors.authjs.dev#missingsecret
+    at assertConfig (webpack-internal:///(rsc)/./node_modules/@auth/core/lib/utils/assert.js:66:16)
+    at Auth (webpack-internal:///(rsc)/./node_modules/@auth/core/index.js:91:95)
+    at async getAuthUser (webpack-internal:///(rsc)/./node_modules/@hono/auth-js/dist/index.js:64:20)
+    at async eval (webpack-internal:///(rsc)/./node_modules/@hono/auth-js/dist/index.js:81:22)
+    at async dispatch (webpack-internal:///(rsc)/./node_modules/hono/dist/compose.js:26:17)
+ GET /api/subscriptions/current 401 in 38ms
+[?25h
