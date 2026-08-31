@@ -1,6 +1,6 @@
 # PROMPT — VOCE 276: Export PSD solo PRO con la corona (+ soppressione della riga doppia)
 
-> Assegnato al **Gemello (ChatGPT)** il 30/8. Presa scritta nella tavola PRESE
+> Assegnato al **Gemello 1** il 30/8 (riassegnato da ZCode la sera stessa: il lavoro non richiede ChatGPT — le decisioni sono chiuse nel prompt, resta esecuzione accurata). Presa scritta nella tavola PRESE
 > di `ROADMAP.md`. Lavori su un ramo nuovo partendo da `origin/main` fresco:
 > `gemello/276-psd-pro`. Consegni con commit pushati (Regola 23 di CLAUDE.md:
 > la ricevuta è il commit ispezionabile, non la descrizione di ciò che avresti
