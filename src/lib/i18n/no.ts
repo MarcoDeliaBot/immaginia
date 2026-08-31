@@ -2860,4 +2860,5 @@ export const no: Record<TranslationKey, string> = {
   "video.subsReviewHint": "Tjenesten fant {n} segmenter. Rett teksten der det trengs, og bruk.",
   "video.subsReviewConferma": "Bruk på undertekstene",
   "video.subsReviewAnnulla": "Forkast",
+  "admin.tpl.modificaAltrui": "Fra {proprietario}: editoren åpner bare dine egne prosjekter.",
 };

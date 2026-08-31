@@ -2860,4 +2860,5 @@ export const cs: Record<TranslationKey, string> = {
   "video.subsReviewHint": "Služba našla {n} segmentů. Opravte text, kde je potřeba, a použijte.",
   "video.subsReviewConferma": "Použít na titulky",
   "video.subsReviewAnnulla": "Zahodit",
+  "admin.tpl.modificaAltrui": "Od {proprietario}: editor otevírá pouze vlastní projekty.",
 };

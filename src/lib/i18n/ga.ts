@@ -2860,4 +2860,5 @@ export const ga: Record<TranslationKey, string> = {
   "video.subsReviewHint": "Fuair an tseirbhís {n} codanna. Ceartaigh an téacs áit is gá, agus cuir i bhfeidhm.",
   "video.subsReviewConferma": "Cuir i bhfeidhm ar na fóscríbhinní",
   "video.subsReviewAnnulla": "Cait AMach",
+  "admin.tpl.modificaAltrui": "Ó {proprietario}: níl osclaíonn an t-eagarthór ach do thionscadailí féin.",
 };

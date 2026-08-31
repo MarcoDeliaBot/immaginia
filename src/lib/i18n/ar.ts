@@ -2867,4 +2867,5 @@ export const ar: Record<TranslationKey, string> = {
   "video.subsReviewHint": "وجدت الخدمة {n} مقاطع. صحح النص حيث يلزم ثم طبّق.",
   "video.subsReviewConferma": "تطبيق على الترجمة",
   "video.subsReviewAnnulla": "تجاهل",
+  "admin.tpl.modificaAltrui": "من {proprietario}: المحرر يفتح مشاريعك أنت فقط.",
 };

@@ -2860,4 +2860,5 @@ export const lt: Record<TranslationKey, string> = {
   "video.subsReviewHint": "Paslauga rado {n} segmentų. Pataisykite tekstą, kur reikia, ir pritaikykite.",
   "video.subsReviewConferma": "Taikyti subtitrams",
   "video.subsReviewAnnulla": "Atmesti",
+  "admin.tpl.modificaAltrui": "Nuo {proprietario}: rengyklė atveria tik savo projektus.",
 };

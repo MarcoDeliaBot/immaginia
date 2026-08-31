@@ -2857,4 +2857,5 @@ export const sq: Record<TranslationKey, string> = {
   "video.subsReviewHint": "Shërbimi gjeti {n} segmente. Rregullo tekstin ku duhet, pastaj apliko.",
   "video.subsReviewConferma": "Apliko nënë tituj",
   "video.subsReviewAnnulla": "Hidh poshtë",
+  "admin.tpl.modificaAltrui": "Nga {proprietario}: redaktuesi hap vetëm projektet e tua.",
 };

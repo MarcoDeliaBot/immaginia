@@ -2860,4 +2860,5 @@ export const uk: Record<TranslationKey, string> = {
   "video.subsReviewHint": "Сервіс знайшов {n} сегментів. Виправте текст, де треба, і застосуйте.",
   "video.subsReviewConferma": "Застосувати до субтитрів",
   "video.subsReviewAnnulla": "Відкинути",
+  "admin.tpl.modificaAltrui": "Від {proprietario}: редактор відкриває лише ваші проєкти.",
 };

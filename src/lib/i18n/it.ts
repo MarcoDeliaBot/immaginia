@@ -2860,4 +2860,5 @@ export const it: Record<TranslationKey, string> = {
   "video.subsReviewHint": "Il servizio ha trovato {n} segmenti. Correggi il testo dove serve, poi applica.",
   "video.subsReviewConferma": "Applica ai sottotitoli",
   "video.subsReviewAnnulla": "Scarta",
+  "admin.tpl.modificaAltrui": "Di {proprietario}: l'editor apre solo i progetti tuoi.",
 };

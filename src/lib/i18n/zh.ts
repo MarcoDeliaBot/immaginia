@@ -2867,4 +2867,5 @@ export const zh: Record<TranslationKey, string> = {
   "video.subsReviewHint": "服务找到了 {n} 个片段。请修正需要的文本，然后应用。",
   "video.subsReviewConferma": "应用到字幕",
   "video.subsReviewAnnulla": "丢弃",
+  "admin.tpl.modificaAltrui": "来自 {proprietario}：编辑器只能打开你自己的项目。",
 };

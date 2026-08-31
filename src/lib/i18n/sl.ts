@@ -2860,4 +2860,5 @@ export const sl: Record<TranslationKey, string> = {
   "video.subsReviewHint": "Storitev je našla {n} segmentov. Popravite besedilo, kjer je treba, in uporabite.",
   "video.subsReviewConferma": "Uporabi za podnapise",
   "video.subsReviewAnnulla": "Zavrži",
+  "admin.tpl.modificaAltrui": "Od {proprietario}: urejevalnik odpira samo lastne projekte.",
 };

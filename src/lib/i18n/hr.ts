@@ -2860,4 +2860,5 @@ export const hr: Record<TranslationKey, string> = {
   "video.subsReviewHint": "Usluga je pronašla {n} segmenata. Ispravite tekst gdje treba i primijenite.",
   "video.subsReviewConferma": "Primijeni na titlove",
   "video.subsReviewAnnulla": "Odbaci",
+  "admin.tpl.modificaAltrui": "Od {proprietario}: uređivač otvara samo vlastite projekte.",
 };

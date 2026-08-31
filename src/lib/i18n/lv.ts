@@ -2860,4 +2860,5 @@ export const lv: Record<TranslationKey, string> = {
   "video.subsReviewHint": "Pakalpojums atrada {n} segmentus. Izlabo tekstu, kur vajadzīgs, un piemēro.",
   "video.subsReviewConferma": "Piemērot subtitriem",
   "video.subsReviewAnnulla": "Atmest",
+  "admin.tpl.modificaAltrui": "No {proprietario}: redaktors atver tikai savus projektus.",
 };

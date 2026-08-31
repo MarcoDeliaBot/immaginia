@@ -2860,4 +2860,5 @@ export const mt: Record<TranslationKey, string> = {
   "video.subsReviewHint": "Is-servizz sab {n} segmenti. Korraġi t-test fejn serve u applika.",
   "video.subsReviewConferma": "Applika għas-sottotitoli",
   "video.subsReviewAnnulla": "Intela'",
+  "admin.tpl.modificaAltrui": "Minn {proprietario}: l-editur jiftaħ biss il-proġetti tiegħek.",
 };

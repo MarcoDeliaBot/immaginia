@@ -2860,4 +2860,5 @@ export const eu: Record<TranslationKey, string> = {
   "video.subsReviewHint": "Zerbitzuak {n} segmentu aurkitu ditu. Zuzendu testua non behar den eta aplikatu.",
   "video.subsReviewConferma": "Aplikatu azpitituluetan",
   "video.subsReviewAnnulla": "Baztertu",
+  "admin.tpl.modificaAltrui": "{proprietario} erabiltzailearena: editoreak zure proiekuak bakarrik irekiten ditu.",
 };

@@ -2860,4 +2860,5 @@ export const el: Record<TranslationKey, string> = {
   "video.subsReviewHint": "Η υπηρεσία βρήκε {n} τμήματα. Διορθώστε το κείμενο όπου χρειάζεται και εφαρμόστε.",
   "video.subsReviewConferma": "Εφαρμογή στους υπότιτλους",
   "video.subsReviewAnnulla": "Απόρριψη",
+  "admin.tpl.modificaAltrui": "Από {proprietario}: ο επεξεργαστής ανοίγει μόνο τα δικά σας έργα.",
 };

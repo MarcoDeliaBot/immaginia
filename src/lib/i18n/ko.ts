@@ -2867,4 +2867,5 @@ export const ko: Record<TranslationKey, string> = {
   "video.subsReviewHint": "서비스가 {n}개 구간을 찾았습니다. 필요한 곳의 텍스트를 고친 뒤 적용하세요.",
   "video.subsReviewConferma": "자막에 적용",
   "video.subsReviewAnnulla": "버리기",
+  "admin.tpl.modificaAltrui": "{proprietario} 소유: 에디터는 본인의 프로젝트만 엽니다.",
 };

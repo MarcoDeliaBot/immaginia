@@ -2860,4 +2860,5 @@ export const bg: Record<TranslationKey, string> = {
   "video.subsReviewHint": "Услугата намери {n} сегмента. Поправете текста, където е нужно, и приложете.",
   "video.subsReviewConferma": "Прилагане към субтитрите",
   "video.subsReviewAnnulla": "Отхвърли",
+  "admin.tpl.modificaAltrui": "От {proprietario}: редакторът отваря само вашите проекти.",
 };

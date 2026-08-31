@@ -2860,4 +2860,5 @@ export const hu: Record<TranslationKey, string> = {
   "video.subsReviewHint": "A szolgáltatás {n} szakaszt talált. Javítsa a szöveget, ahol kell, majd alkalmazza.",
   "video.subsReviewConferma": "Alkalmazás a feliratokra",
   "video.subsReviewAnnulla": "Elvetés",
+  "admin.tpl.modificaAltrui": "{proprietario} tulajdona: a szerkesztő csak a saját projekteket nyitja meg.",
 };

@@ -2860,4 +2860,5 @@ export const is: Record<TranslationKey, string> = {
   "video.subsReviewHint": "Þjónustan fann {n} kafla. Leiðréttu textann þar sem þarf og notaðu.",
   "video.subsReviewConferma": "Nota á skjátextana",
   "video.subsReviewAnnulla": "Fleygja",
+  "admin.tpl.modificaAltrui": "Frá {proprietario}: ritillinn opnar aðeins eigin verkefni.",
 };

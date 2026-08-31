@@ -2857,4 +2857,5 @@ export const ru: Record<TranslationKey, string> = {
   "video.subsReviewHint": "Сервис нашёл {n} сегментов. Исправьте текст, где нужно, и примените.",
   "video.subsReviewConferma": "Применить к субтитрам",
   "video.subsReviewAnnulla": "Отменить",
+  "admin.tpl.modificaAltrui": "От {proprietario}: редактор открывает только ваши проекты.",
 };

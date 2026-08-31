@@ -2860,4 +2860,5 @@ export const ro: Record<TranslationKey, string> = {
   "video.subsReviewHint": "Serviciul a găsit {n} segmente. Corectează textul unde e nevoie, apoi aplică.",
   "video.subsReviewConferma": "Aplică la subtitrări",
   "video.subsReviewAnnulla": "Renunță",
+  "admin.tpl.modificaAltrui": "De la {proprietario}: editorul deschide doar propriile proiecte.",
 };

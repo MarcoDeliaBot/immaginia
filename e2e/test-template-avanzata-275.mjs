@@ -48,6 +48,18 @@ const lista = [
     updatedAt: "2026-08-31T10:00:00Z",
   },
   {
+    id: "t3",
+    name: "Menu di Anna (di un altro utente)",
+    thumbnailUrl: `data:image/png;base64,${PNG_1PX}`,
+    width: 794,
+    height: 1123,
+    isPro: false,
+    userId: "u2",
+    ownerEmail: "anna@studio.it",
+    ownerName: "Anna",
+    updatedAt: "2026-08-29T10:00:00Z",
+  },
+  {
     id: "t2",
     name: "Volantino Storico (miniatura SVG)",
     thumbnailUrl: SVG_TRAVESTITO,
@@ -152,10 +164,16 @@ await pg.route("**/api/admin/**", async (route) => {
 // Il finto server CONSERVA: il PATCH di «Modifica» aggiorna la riga della
 // lista (miniatura compresa), così il ritorno al pannello mostra ciò che un
 // database vero mostrerebbe dopo il salvataggio.
+// ⚠️ INCARICO 06: il finto server ora rispetta il filtro del PROPRIETARIO
+// come la rotta vera (eq(projects.userId, auth.token.id) → 404): l'utente in
+// sessione è u1, quindi un progetto di u2 NON si apre. Senza questo, la
+// suite era verde su un difetto vivo.
+const UTENTE_IN_SESSIONE = "u1";
 const progetti = {
   t1: {
     id: "t1",
     name: "Poster Estate",
+    userId: "u1",
     width: 1080,
     height: 1350,
     isTemplate: true,
@@ -167,6 +185,7 @@ const progetti = {
   "tpl-nuovo-275": {
     id: "tpl-nuovo-275",
     name: "Volantino Nuovo",
+    userId: "u1",
     width: 794,
     height: 1123,
     isTemplate: true,
@@ -179,12 +198,20 @@ const progetti = {
 const patchRicevuti = [];
 await pg.route("**/api/projects/t1**", (r) => {
   const m = r.request().method();
-  if (m === "GET")
+  if (m === "GET") {
+    if (progetti.t1.userId !== UTENTE_IN_SESSIONE) {
+      return r.fulfill({
+        status: 404,
+        contentType: "application/json",
+        body: JSON.stringify({ error: "Not found" }),
+      });
+    }
     return r.fulfill({
       status: 200,
       contentType: "application/json",
       body: JSON.stringify({ data: progetti.t1 }),
     });
+  }
   if (m === "PATCH") {
     const corpo = r.request().postDataJSON() ?? {};
     patchRicevuti.push({ id: "t1", ...corpo });
@@ -241,6 +268,14 @@ await pg.route("**/api/projects/templates**", (r) => {
 await pg.route("**/api/img/template/**", (r) =>
   r.fulfill({ status: 200, contentType: "image/png", body: Buffer.from(PNG_1PX, "base64") }),
 );
+await pg.route("**/api/projects/t3**", (r) => {
+  // t3 è di u2: il filtro del proprietario della rotta vera lo rifiuta
+  return r.fulfill({
+    status: 404,
+    contentType: "application/json",
+    body: JSON.stringify({ error: "Not found" }),
+  });
+});
 await pg.route("**/api/brand/**", (r) => r.fulfill({ status: 200, contentType: "application/json", body: "[]" }));
 await pg.route("**/api/quality/**", (r) => r.fulfill({ status: 200, contentType: "application/json", body: "{}" }));
 await pg.route("**/api/auth/session**", (r) =>
@@ -285,7 +320,7 @@ try {
     `il confirm DICE che si modifica l'originale («${dialoghi[0]?.slice(0, 60) ?? "nessun dialogo"}…»)`,
   );
   await pg.waitForURL("**/editor/t1**", { timeout: 30_000 });
-  await pg.waitForFunction(() => !!window.__ed, { timeout: 60_000 });
+  await pg.waitForFunction(() => !!window.__ed, undefined, { timeout: 60_000 });
 
   // un oggetto entra nel template, come farebbe l'Admin nell'editor
   await pg.evaluate(() => {
@@ -327,6 +362,42 @@ try {
     undefined,
     { timeout: 10_000 },
   );
+  // ── INCARICO 06: sulla riga di un ALTRO utente il bottone non deve essere
+  // premibile (la rotta dell'editor risponderebbe 404). Sul codice di oggi il
+  // bottone è sempre attivo → questa asserzione deve essere ROSSA.
+  const bottoneAltrui = await pg.evaluate(() => {
+    const righe = [...document.querySelectorAll('[data-testid="tpl-item"]')];
+    const riga = righe.find((r) => r.textContent?.includes("Menu di Anna"));
+    const bottone = riga?.querySelector('[data-testid="admin-template-modifica"]');
+    if (!bottone) return { presente: false, disabilitato: true };
+    return {
+      presente: true,
+      disabilitato:
+        bottone.disabled === true || bottone.getAttribute("aria-disabled") === "true",
+    };
+  });
+  check(
+    bottoneAltrui.presente === false || bottoneAltrui.disabilitato === true,
+    `sul template di un altro utente «Modifica contenuto» non è premibile (${JSON.stringify(bottoneAltrui)})`,
+  );
+  // e sul PROPRIO template resta premibile (non-regressione della cura)
+  const bottoneProprio = await pg.evaluate(() => {
+    const righe = [...document.querySelectorAll('[data-testid="tpl-item"]')];
+    const riga = righe.find((r) => r.textContent?.includes("Poster Estate (copia)"))
+      ?? righe.find((r) => r.textContent?.includes("Poster Estate"));
+    const bottone = riga?.querySelector('[data-testid="admin-template-modifica"]');
+    return {
+      presente: Boolean(bottone),
+      disabilitato: bottone
+        ? bottone.disabled === true || bottone.getAttribute("aria-disabled") === "true"
+        : null,
+    };
+  });
+  check(
+    bottoneProprio.presente === true && bottoneProprio.disabilitato === false,
+    `sul template PROPRIO «Modifica contenuto» resta premibile (${JSON.stringify(bottoneProprio)})`,
+  );
+
   check(clonaCalls[0] === "t1", `la chiamata di clonazione va sulla rotta giusta (${clonaCalls[0] ?? "mai partita"})`);
   const nomeCloneRiga = await pg.evaluate(() => {
     const riga = [...document.querySelectorAll('[data-testid="tpl-item"]')].find((r) =>
@@ -348,7 +419,11 @@ try {
   );
 
   // ── 3. CLONA COL MOTIVO: la legge 193 in viaggio ─────────────────────────
-  await pg.locator('[data-testid="admin-template-clona"]').nth(1).click();
+  await pg
+    .locator('[data-testid="tpl-item"]')
+    .filter({ hasText: "Volantino Storico" })
+    .locator('[data-testid="admin-template-clona"]')
+    .click();
   await pg.waitForSelector('[data-testid="admin-template-clona-motivo"]', { timeout: 10_000 });
   const motivo = await pg.locator('[data-testid="admin-template-clona-motivo"]').innerText();
   check(
@@ -364,7 +439,7 @@ try {
     .selectOption("poster-e-volantini");
   await pg.locator('[data-testid="admin-template-crea-conferma"]').click();
   await pg.waitForURL("**/editor/tpl-nuovo-275**", { timeout: 30_000 });
-  await pg.waitForFunction(() => !!window.__ed, { timeout: 60_000 });
+  await pg.waitForFunction(() => !!window.__ed, undefined, { timeout: 60_000 });
   check(
     creaCalls[0]?.name === "Volantino Nuovo" &&
       creaCalls[0]?.categoria === "poster-e-volantini",
@@ -394,6 +469,7 @@ try {
   console.log(fallite.length ? "\n❌ TEMPLATE AVANZATA FALLITO" : "\n✅ TEMPLATE AVANZATA OK");
 } catch (e) {
   console.log("ERRORE:", String(e).slice(0, 300));
+  console.log("STACK:", e && e.stack ? String(e.stack).split("\n").slice(0, 6).join(" | ") : "niente stack");
   fallite.push("errore");
 }
 

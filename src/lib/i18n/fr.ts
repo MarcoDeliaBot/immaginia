@@ -2857,4 +2857,5 @@ export const fr: Record<TranslationKey, string> = {
   "video.subsReviewHint": "Le service a trouvé {n} segments. Corrigez le texte où nécessaire, puis appliquez.",
   "video.subsReviewConferma": "Appliquer aux sous-titres",
   "video.subsReviewAnnulla": "Écarter",
+  "admin.tpl.modificaAltrui": "De {proprietario} : l'éditeur n'ouvre que vos propres projets.",
 };

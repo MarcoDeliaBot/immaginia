@@ -2867,4 +2867,5 @@ export const ja: Record<TranslationKey, string> = {
   "video.subsReviewHint": "サービスが{n}個のセグメントを見つけました。必要に応じて本文を直してから適用してください。",
   "video.subsReviewConferma": "字幕に適用",
   "video.subsReviewAnnulla": "破棄",
+  "admin.tpl.modificaAltrui": "{proprietario} の所有:エディターで開けるのは自分のプロジェクトだけです。",
 };

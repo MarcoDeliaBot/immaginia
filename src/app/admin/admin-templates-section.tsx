@@ -98,6 +98,27 @@ export const AdminTemplatesSection = ({
   );
   const [creaBusy, setCreaBusy] = useState(false);
   const [creaErrore, setCreaErrore] = useState<string | null>(null);
+  // ── INCARICO 06: l'editor apre solo i progetti dell'utente IN SESSIONE
+  // (projects.ts:971 mette il userId nella WHERE). Chi non è il proprietario
+  // e preme «Modifica contenuto» si prende un 404 muto: quindi il bottone
+  // si attiva solo quando l'email della riga combacia con la sessione.
+  // L'identità arriva da /api/admin/whoami (l'email è già in minuscolo lì).
+  const [sessioneEmail, setSessioneEmail] = useState<string | null>(null);
+  useEffect(() => {
+    if (!authed) return;
+    let vivo = true;
+    fetch("/api/admin/whoami", { headers: adminHeaders(adminKey) })
+      .then((r) => r.json())
+      .then((j) => {
+        if (vivo && typeof j?.email === "string" && j.email) {
+          setSessioneEmail(j.email);
+        }
+      })
+      .catch(() => {});
+    return () => {
+      vivo = false;
+    };
+  }, [authed, adminKey]);
 
   // ── carica l'elenco (cross-owner) + gli utenti a cui si può riassegnare ──
   const loadTemplates = useCallback(async () => {
@@ -266,6 +287,17 @@ export const AdminTemplatesSection = ({
   useEffect(() => {
     if (authed) void loadTemplates();
   }, [authed, loadTemplates]);
+
+  // INCARICO 06: il template è dell'utente in sessione? La riga porta già
+  // l'email del proprietario (il JOIN su user dell'elenco). Con ingresso da
+  // sola CHIAVE admin non c'è sessione: nessuna riga è «tua», e il bottone
+  // lo dice — l'editor, senza un proprietario in sessione, risponderebbe
+  // 404 a chiunque.
+  const tua = (riga: TemplateRow): boolean => {
+    if (!sessioneEmail) return false;
+    const proprietario = (riga.ownerEmail ?? "").trim().toLowerCase();
+    return Boolean(proprietario) && proprietario === sessioneEmail.trim().toLowerCase();
+  };
 
   // ── LA PROMESSA «NE NASCONO OGNI GIORNO», MISURATA (voce 33, 7/8) ──
   // ⚠️ Nessuna chiamata in più: le date sono gia' nelle righe che questa
@@ -512,8 +544,15 @@ export const AdminTemplatesSection = ({
                     type="button"
                     data-testid="admin-template-modifica"
                     onClick={() => modificaNelleditor(t.id, t.name)}
-                    title={label("admin.tpl.modifica")}
-                    className="inline-flex h-11 items-center gap-1.5 rounded-lg border bg-adm-surface px-3.5 text-[14px] font-medium text-adm-muted transition hover:border-adm-accento-testo"
+                    disabled={!tua(t)}
+                    title={
+                      tua(t)
+                        ? label("admin.tpl.modifica")
+                        : label("admin.tpl.modificaAltrui", {
+                            proprietario: t.ownerEmail ?? "sconosciuto",
+                          })
+                    }
+                    className="inline-flex h-11 items-center gap-1.5 rounded-lg border bg-adm-surface px-3.5 text-[14px] font-medium text-adm-muted transition hover:border-adm-accento-testo disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:border-border"
                   >
                     <PenLine className="size-4" /> {label("admin.tpl.modifica")}
                   </button>

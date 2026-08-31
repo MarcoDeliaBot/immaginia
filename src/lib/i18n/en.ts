@@ -531,4 +531,5 @@ export const en = {
   "video.subsReviewHint": "The service found {n} segments. Fix the text where needed, then apply.",
   "video.subsReviewConferma": "Apply to subtitles",
   "video.subsReviewAnnulla": "Discard",
+  "admin.tpl.modificaAltrui": "Owned by {proprietario}: the editor only opens your own projects.",
 };
