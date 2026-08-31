@@ -104,9 +104,21 @@ export const TemplateSidebar = ({
   // coda compare il loader: nessuna card built-in è cliccabile prima di essere
   // caricata, quindi nessun "primo clic" può andare perso.
   const loadedBuiltins = builtins ?? [];
+  // ── VOCE 192: LA RIGA GOVERNA ANCHE QUESTO PANNELLO ──
+  // Era il limite dichiarato: un template rinominato in Gestione
+  // template compariva qui col nome del file. Ora la riga del database
+  // vince su nome e riserva; il json resta quello locale finché il modello
+  // non viene aperto (resolveJson passa per la rotta, che legge la riga),
+  // e la miniatura resta il file /templates/* versionato che già funziona.
+  const remoti = data ?? [];
   const templates = [
-    ...loadedBuiltins,
-    ...(data ?? []).filter(
+    ...loadedBuiltins.map((b) => {
+      const riga = remoti.find((r) => r.id === b.id);
+      return riga
+        ? { ...b, name: riga.name || b.name, isPro: riga.isPro ?? b.isPro }
+        : b;
+    }),
+    ...remoti.filter(
       (remote) => !loadedBuiltins.some((b) => b.id === remote.id),
     ),
   ];
