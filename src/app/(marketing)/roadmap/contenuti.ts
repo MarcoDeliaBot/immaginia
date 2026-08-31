@@ -161,14 +161,6 @@ const en: ContenutiRoadmap = {
       text: "Cutting a clip in the middle, precise dragging and multiple tracks.",
     },
     {
-      title: "One photo behind a group of frames",
-      text: "Group several frames and let a single image show through all of them, movable and resizable within the group.",
-    },
-    {
-      title: "undefined",
-      text: "undefined",
-    },
-    {
       title: "undefined",
       text: "undefined",
     },
@@ -278,14 +270,6 @@ const it: ContenutiRoadmap = {
     {
       title: "Montaggio audio più profondo",
       text: "Tagliare una clip nel mezzo, trascinare con precisione, più tracce.",
-    },
-    {
-      title: "Una foto sotto un gruppo di cornici",
-      text: "Raggruppare più cornici e far vedere una sola immagine attraverso tutti i vuoti, spostabile e ingrandibile dentro il gruppo.",
-    },
-    {
-      title: "undefined",
-      text: "undefined",
     },
     {
       title: "undefined",

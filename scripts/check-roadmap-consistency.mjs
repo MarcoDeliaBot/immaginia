@@ -4793,7 +4793,7 @@ const CODA_CANONICA = [
   // richieste sue. Prometterle su www.immaginia.com e' una sua decisione.
   { voce: 112, nome: "ritocco del ritratto ed effetti cartone", stato: "Ritocco del ritratto ed effetti cartone", pubblica: null },
   { voce: 113, nome: "il pennello dice cosa vuole, non solo dove", stato: "Il pennello dice cosa vuole, non solo dove", pubblica: null },
-  { voce: 115, nome: "una diapositiva-immagine torna modificabile", stato: "Una diapositiva-immagine torna modificabile", pubblica: null },
+
   { voce: 142, nome: "template community e contributori", stato: "Template professionali, community e contributori", pubblica: null },
   { voce: 144, nome: "sei difetti navigazione e scrittura editor", stato: "Sei difetti di navigazione e scrittura", pubblica: null },
   { voce: 148, nome: "magic start", stato: "Magic Start", pubblica: null },
@@ -4835,8 +4835,8 @@ const CODA_CANONICA = [
   // chiusura della pagina è una casa senza fondamenta.
   { voce: 165, nome: "sorpasso audio", stato: "Superare Canva sull'audio", pubblica: "Superare Canva sull'audio: tagliare l'audio in mezzo, trascinarlo con precisione, più di una traccia anche fuori dai video" },  // ── Le undici richieste di Marco del 17-18/8 (166-176). La 168 e' un
   // DIFETTO: pubblica null, e sulla pagina pubblica non ci va.
-  { voce: 169, nome: "foto sotto gruppo cornici", stato: "Una foto sotto un gruppo di cornici", pubblica: "Una sola foto in sottofondo, visibile da tutti i buchi di un gruppo di cornici" },
-  { voce: 170, nome: "notifiche note condivise", stato: "Notifiche sulle note nei progetti condivisi", pubblica: "Le note nei progetti condivisi avvisano gli altri: subito nel sito, e anche via email con Pro" },
+
+
   { voce: 176, nome: "riordino elementi", stato: "Riordino del pannello Elementi", pubblica: "Il pannello Elementi si riordina: i blocchi sotto i Testi, i numeri con una categoria loro" },
   // 18/8, difetto della 159: pubblica null, in vetrina non ci va.
   { voce: 183, nome: "url localizzate per ogni pagina", stato: "URL localizzate per ogni pagina, funzione ed elemento", pubblica: null },
@@ -4872,9 +4872,9 @@ const CODA_CANONICA = [
   { voce: 250, nome: "livelli magici v2", stato: "Livelli Magici V2: da immagine a livelli modificabili", pubblica: null },
   { voce: 258, nome: "foto dei template col nostro generatore", stato: "Le foto dei template col nostro generatore", pubblica: null },
   { voce: 261, nome: "catalogo template a categorie di mercato", stato: "Il catalogo template si espande: categorie di mercato, generato a griglia, con foto vere", pubblica: null },
-  { voce: 263, nome: "link veloce al progetto pubblicato", stato: "Nel toast di pubblicazione, il link veloce per aprire il progetto pubblicato", pubblica: null },
+
   { voce: 264, nome: "admin stili anteprima e collassabile", stato: "Admin, stili di testo: anteprima in tempo reale e sezione collassabile", pubblica: null },
-  { voce: 267, nome: "modalità stampa unità bleed guide", stato: "Modalità stampa: unità mm/pollici, bleed e guide trascinabili", pubblica: null },
+
   { voce: 269, nome: "app hub nucleo condiviso", stato: "Le app dell'Hub: nucleo condiviso e roadmap successive", pubblica: null },
   { voce: 271, nome: "freeframe revisione video self-hosted", stato: "FreeFrame: la revisione video self-hosted, accanto a Immaginia", pubblica: null },
   { voce: 273, nome: "secondo pacchetto di app vagliato", stato: "Il secondo pacchetto di app dell'operatore: 10 idee vagliate da ZCode", pubblica: null },

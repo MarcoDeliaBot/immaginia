@@ -85,6 +85,10 @@
    "en": "Generated images open in a viewer with click, zoom and pinch, on desktop and phone",
    "it": "Le immagini generate si aprono in un visore con clic, zoom e pizzico, su computer e telefono"
   },
+  "115": {
+   "en": "An imported slide image becomes editable again: real OCR finds the lines and turns them into text boxes you can rewrite, with the image kept as the background.",
+   "it": "Un’immagine di una diapositiva torna modificabile: l’OCR vero trova le righe e le trasforma in caselle di testo riscrivibili, con l’immagine come sfondo."
+  },
   "116": {
    "en": "The sign-in page speaks with Immaginia's voice, in all 36 supported languages",
    "it": "La pagina di accesso parla con la voce di Immaginia, in tutte le 36 lingue supportate"
@@ -120,6 +124,14 @@
   "168": {
    "en": "Fixed: an inserted frame no longer shrinks on its own",
    "it": "Corretto: una cornice inserita non si rimpicciolisce più da sola"
+  },
+  "169": {
+   "en": "Drop a photo over a group of frames and each frame receives its own share of the picture — one photo, many windows.",
+   "it": "Trascina una foto sopra un gruppo di cornici e ognuna riceve la sua porzione dell’immagine — una foto sola, tante finestre."
+  },
+  "170": {
+   "en": "Notes in shared projects now notify every other collaborator with a bell entry that leads straight to the project.",
+   "it": "Le note nei progetti condivisi ora avvisano tutti gli altri collaboratori con una campanella che porta direttamente al progetto."
   },
   "173": {
    "en": "Every layer shows its name in the Layers panel: the text it contains, its kind, or the name you gave it",
@@ -257,6 +269,10 @@
    "en": "Hovering the Present and Share buttons shows the classic tooltip with the full action name",
    "it": "Passando col mouse su Presenta e Condividi compare il classico tooltip con il nome completo dell'azione"
   },
+  "263": {
+   "en": "When you publish, the toast now carries the quick link to the published project.",
+   "it": "Quando pubblichi, il toast ora porta il link veloce al progetto pubblicato."
+  },
   "265": {
    "en": "Write blog posts with AI: give a topic and get a complete, SEO-ready article with a title and tags you can edit before publishing",
    "it": "Scrivere gli articoli del blog con l’AI: dai un argomento e ottieni un articolo completo e ottimizzato SEO, con titolo e tags modificabili prima di pubblicare"
@@ -264,6 +280,10 @@
   "266": {
    "en": "Series generation: one model plus a CSV row set becomes a hundred ready files, downloaded as a single ZIP — all rendered in your browser",
    "it": "Generazione in serie: un modello più le righe di un CSV diventano cento file pronti, scaricati in un unico ZIP — tutto disegnato nel tuo browser"
+  },
+  "267": {
+   "en": "Print mode: switch between px, mm, cm and inches, see the bleed line that never exports, and drag guides where you need them.",
+   "it": "Modalità stampa: passa tra px, mm, cm e pollici, vedi la linea del bleed che non si esporta mai e trascina le guide dove servono."
   },
   "268": {
    "en": "Immaginia Review: share a design for review, collect pinned annotations directly on the canvas, compare versions and mark approvals",
@@ -369,7 +389,6 @@
   {
    "voci": [
     "29b",
-    "115",
     "152"
    ],
    "en": "Smarter import and reflow: PSD text that stays text, slides that come back editable, layouts that adapt when the format changes",
@@ -496,19 +515,6 @@
   },
   {
    "voci": [
-    "169"
-   ],
-   "en": {
-    "title": "One photo behind a group of frames",
-    "text": "Group several frames and let a single image show through all of them, movable and resizable within the group."
-   },
-   "it": {
-    "title": "Una foto sotto un gruppo di cornici",
-    "text": "Raggruppare più cornici e far vedere una sola immagine attraverso tutti i vuoti, spostabile e ingrandibile dentro il gruppo."
-   }
-  },
-  {
-   "voci": [
     "256"
    ],
    "en": "Automatic subtitles: your video's speech becomes editable, synchronized captions without uploading the video anywhere",
@@ -520,13 +526,6 @@
    ],
    "en": "A much bigger template catalog: real categories like social posts, CVs, menus and flyers, designed on our fonts and colors with real photos inside",
    "it": "Un catalogo template molto più grande: categorie vere come post social, CV, menu e volantini, disegnati sui nostri font e colori con foto vere dentro"
-  },
-  {
-   "voci": [
-    "267"
-   ],
-   "en": "Print mode: switch to millimetres or inches, see the bleed area that printers cut away, and drag guides that snap your layout into place",
-   "it": "Modalità stampa: passi a millimetri o pollici, vedi l'area di taglio che la stampante porta via e trascini le guide che agganciano il tuo layout"
   },
   {
    "voci": [
