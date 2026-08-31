@@ -38,6 +38,7 @@ import {
   makeGuide,
 } from "@/features/editor/utils/grid-guides";
 import { applyLockProps, isLocked } from "@/features/editor/utils/lock";
+import { sincronizzaMisureQuandoArrivanoIFont } from "@/features/editor/utils/caret-font-sync";
 import { attivaScalaProporzionaleSulleFoto } from "@/features/editor/utils/scala-proporzionale";
 import {
   apriModificaSfondo,
@@ -2182,6 +2183,8 @@ export const useEditor = ({
           initialCanvas.getObjects().find((o) => o.name === "clip"),
       });
 
+      // Voce 144-C: i font pigri arrivano DOPO, e le misure del testo — caret compreso — vanno rifatte (`utils/caret-font-sync.ts`).
+      const staccaFont = sincronizzaMisureQuandoArrivanoIFont(initialCanvas);
       // Testo dentro le forme col doppio click (Marco 19/7). Il motore arriva
       // differito ma il canvas NON diventa interattivo prima che i suoi otto
       // gestori siano installati: `installShapeTextWhenReady` (shape-text.ts)
@@ -2189,7 +2192,7 @@ export const useEditor = ({
       // e SOLO ALLORA — via `onReady` — espone il canvas e semina la cronologia.
       // Nessuna corsa sul primo gesto (doppio clic o F2); il ritorno è il
       // cleanup dello smontaggio, eseguito una volta sola.
-      return installShapeTextWhenReady(initialCanvas, {
+      const staccaForme = installShapeTextWhenReady(initialCanvas, {
         skipSave,
         onReady: () => {
           setCanvas(initialCanvas);
@@ -2200,6 +2203,7 @@ export const useEditor = ({
           setHistoryIndex(0);
         },
       });
+      return () => (staccaFont(), staccaForme());
     },
     [
       canvasHistory, // No need, this is from useRef
