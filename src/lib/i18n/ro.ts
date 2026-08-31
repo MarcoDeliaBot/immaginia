@@ -2945,4 +2945,10 @@ export const ro: Record<TranslationKey, string> = {
   "font.uploadTetto": "Fișier prea mare: limita este 5 MB per font.",
   "font.uploadChiudi": "Închide",
   "font.miei": "Fonturile mele",
+  "shapes.gruppo.base": "Forme de bază",
+  "shapes.gruppo.frecce": "Săgeți",
+  "shapes.gruppo.stelle-poligoni": "Stele și poligoane",
+  "shapes.gruppo.onde-archi": "Valuri și arce",
+  "shapes.gruppo.cornici": "Cadre decorative",
+  "shapes.gruppo.separatrici": "Separatori",
 };

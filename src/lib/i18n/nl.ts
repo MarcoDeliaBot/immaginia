@@ -2945,4 +2945,10 @@ export const nl: Record<TranslationKey, string> = {
   "font.uploadTetto": "Bestand te groot: het maximum is 5 MB per lettertype.",
   "font.uploadChiudi": "Sluiten",
   "font.miei": "Mijn lettertypes",
+  "shapes.gruppo.base": "Basisvormen",
+  "shapes.gruppo.frecce": "Pijlen",
+  "shapes.gruppo.stelle-poligoni": "Sterren & veelhoeken",
+  "shapes.gruppo.onde-archi": "Golven & bogen",
+  "shapes.gruppo.cornici": "Decoratieve kaders",
+  "shapes.gruppo.separatrici": "Scheidingslijnen",
 };

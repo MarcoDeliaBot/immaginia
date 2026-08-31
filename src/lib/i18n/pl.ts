@@ -2945,4 +2945,10 @@ export const pl: Record<TranslationKey, string> = {
   "font.uploadTetto": "Plik za duży: limit to 5 MB na czcionkę.",
   "font.uploadChiudi": "Zamknij",
   "font.miei": "Moje czcionki",
+  "shapes.gruppo.base": "Kształty podstawowe",
+  "shapes.gruppo.frecce": "Strzałki",
+  "shapes.gruppo.stelle-poligoni": "Gwiazdy i wielokąty",
+  "shapes.gruppo.onde-archi": "Fale i łuki",
+  "shapes.gruppo.cornici": "Ramki dekoracyjne",
+  "shapes.gruppo.separatrici": "Separatory",
 };

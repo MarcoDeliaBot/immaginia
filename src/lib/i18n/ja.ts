@@ -2857,4 +2857,10 @@ export const ja: Record<TranslationKey, string> = {
   "font.uploadTetto": "ファイルが大きすぎます：フォントごとの上限は5MBです。",
   "font.uploadChiudi": "閉じる",
   "font.miei": "マイフォント",
+  "shapes.gruppo.base": "基本の図形",
+  "shapes.gruppo.frecce": "矢印",
+  "shapes.gruppo.stelle-poligoni": "星形と多角形",
+  "shapes.gruppo.onde-archi": "波とアーチ",
+  "shapes.gruppo.cornici": "飾りフレーム",
+  "shapes.gruppo.separatrici": "区切り線",
 };

@@ -2945,4 +2945,10 @@ export const sk: Record<TranslationKey, string> = {
   "font.uploadTetto": "Súbor je príliš veľký: limit je 5 MB na písmo.",
   "font.uploadChiudi": "Zavrieť",
   "font.miei": "Moje písma",
+  "shapes.gruppo.base": "Základné tvary",
+  "shapes.gruppo.frecce": "Šípky",
+  "shapes.gruppo.stelle-poligoni": "Hviezdy a mnohouholníky",
+  "shapes.gruppo.onde-archi": "Vlny a oblúky",
+  "shapes.gruppo.cornici": "Dekoratívne rámy",
+  "shapes.gruppo.separatrici": "Oddeľovače",
 };

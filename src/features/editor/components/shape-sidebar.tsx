@@ -107,6 +107,10 @@ import {
   LineStyle,
   LineMarker,
   toSvgPoints,
+  CATEGORIE_FORME,
+  FORME_BASE,
+  testidDi,
+  senzaAccenti,
 } from "@/features/editor/utils/shapes";
 import {
   DECOR_CATALOG,
@@ -636,7 +640,10 @@ export const ShapeSidebar = ({
   const [tCols, setTCols] = useState(3);
   // Ricerca (richiesta Marco 18/7)
   const [q, setQ] = useState("");
-  const qq = q.trim().toLowerCase();
+  // Voce 188: la domanda della ricerca perde gli accenti PRIMA di cercare —
+  // «giu» trova «giù», «perche» trova «perché». Le parole chiave sono
+  // normalizzate allo stesso modo qui sotto.
+  const qq = senzaAccenti(q.trim().toLowerCase());
   // Vista categoria (null = home con card, stile Canva)
   const [view, setView] = useState<ElemView>(null);
   // Usati di recente
@@ -690,11 +697,22 @@ export const ShapeSidebar = ({
     line: "line linea riga tratto",
     heart: "heart cuore amore love",
   };
+  // I titoli dei gruppi della libreria forme (voce 188): chiavi dicizionate,
+  // mai costruite a runtime — il tipo TranslationKey non si negozia.
+  const TITOLO_GRUPPO_FORME = {
+    base: "shapes.gruppo.base",
+    frecce: "shapes.gruppo.frecce",
+    "stelle-poligoni": "shapes.gruppo.stelle-poligoni",
+    "onde-archi": "shapes.gruppo.onde-archi",
+    cornici: "shapes.gruppo.cornici",
+    separatrici: "shapes.gruppo.separatrici",
+  } as const;
   const basicMatches = Object.keys(BASIC).filter(
     (id) =>
       !qq ||
-      id.replace(/-/g, " ").includes(qq) ||
-      (BASIC_KEYWORDS[id]?.includes(qq) ?? false),
+      senzaAccenti(id.replace(/-/g, " ")).includes(qq) ||
+      (BASIC_KEYWORDS[id] !== undefined &&
+        senzaAccenti(BASIC_KEYWORDS[id]).includes(qq)),
   );
   const addShape = (id: string) => {
     editor?.addCatalogShape(id);
@@ -852,8 +870,8 @@ export const ShapeSidebar = ({
   const shapeMatches = SHAPE_CATALOG.filter(
     (s) =>
       !qq ||
-      s.id.replace(/-/g, " ").includes(qq) ||
-      (s.keywords ?? []).some((k) => k.includes(qq)),
+      senzaAccenti(s.id.replace(/-/g, " ")).includes(qq) ||
+      (s.keywords ?? []).some((k) => senzaAccenti(k).includes(qq)),
   );
   const lineMatches = LINE_CATALOG.filter(
     (l) =>
@@ -1230,34 +1248,82 @@ export const ShapeSidebar = ({
                 <SectionTitle>{t("shapes.cat.shapes")}</SectionTitle>
               </div>
             )}
-            <div className="grid grid-cols-3 gap-4 p-4">
-              {/* forme base: tutte a riposo, solo quelle che combaciano in ricerca */}
-              {(qq ? basicMatches : Object.keys(BASIC)).map((id) => {
-                const B = BASIC[id];
-                const I = B.icon as any;
+            {/* VOCE 188: in ricerca la griglia resta UNA (si cerca fra TUTTE
+                le forme, le categorie non filtrano); a riposo la libreria si
+                mostra per gruppi, come dichiara la mappa CATEGORIE_FORME —
+                dato, non condizioni sparse (la legge della 144-B). */}
+            {qq !== "" && (
+              <div className="grid grid-cols-3 gap-4 p-4">
+                {/* forme base: tutte a riposo, solo quelle che combaciano in ricerca */}
+                {basicMatches.map((id) => {
+                  const B = BASIC[id];
+                  const I = B.icon as any;
+                  return (
+                    <ShapeTool
+                      key={id}
+                      onClick={() => addBasic(id)}
+                      icon={I}
+                      iconClassName={B.cls}
+                      testid={`basic-${id}`}
+                      label={id}
+                    />
+                  );
+                })}
+                {shapeMatches.map((s) => (
+                  <button
+                    key={s.id}
+                    onClick={() => addShape(s.id)}
+                    className="aspect-square border rounded-md p-3 hover:border-primary/60 hover:bg-primary/5 transition text-[#453F5C]"
+                    aria-label={s.id}
+                    data-testid={testidDi(s.id)}
+                  >
+                    <CatalogShapePreview id={s.id} />
+                  </button>
+                ))}
+              </div>
+            )}
+            {qq === "" &&
+              CATEGORIE_FORME.map((c) => {
+                const voci =
+                  c.id === "base"
+                    ? []
+                    : SHAPE_CATALOG.filter((f) => f.categoria === c.id);
                 return (
-                  <ShapeTool
-                    key={id}
-                    onClick={() => addBasic(id)}
-                    icon={I}
-                    iconClassName={B.cls}
-                    testid={`basic-${id}`}
-                    label={id}
-                  />
+                  <div key={c.id} data-testid={c.testid}>
+                    <div className="px-4 pt-3 pb-1">
+                      <SectionTitle>{t(TITOLO_GRUPPO_FORME[c.id])}</SectionTitle>
+                    </div>
+                    <div className="grid grid-cols-3 gap-4 p-4">
+                      {c.id === "base" &&
+                        Object.keys(BASIC).map((id) => {
+                          const B = BASIC[id];
+                          const I = B.icon as any;
+                          return (
+                            <ShapeTool
+                              key={id}
+                              onClick={() => addBasic(id)}
+                              icon={I}
+                              iconClassName={B.cls}
+                              testid={`basic-${id}`}
+                              label={id}
+                            />
+                          );
+                        })}
+                      {voci.map((s) => (
+                        <button
+                          key={s.id}
+                          onClick={() => addShape(s.id)}
+                          className="aspect-square border rounded-md p-3 hover:border-primary/60 hover:bg-primary/5 transition text-[#453F5C]"
+                          aria-label={s.id}
+                          data-testid={testidDi(s.id)}
+                        >
+                          <CatalogShapePreview id={s.id} />
+                        </button>
+                      ))}
+                    </div>
+                  </div>
                 );
               })}
-              {shapeMatches.map((s) => (
-                <button
-                  key={s.id}
-                  onClick={() => addShape(s.id)}
-                  className="aspect-square border rounded-md p-3 hover:border-primary/60 hover:bg-primary/5 transition text-[#453F5C]"
-                  aria-label={s.id}
-                  data-testid={`shape-${s.id}`}
-                >
-                  <CatalogShapePreview id={s.id} />
-                </button>
-              ))}
-            </div>
           </div>
         )}
 

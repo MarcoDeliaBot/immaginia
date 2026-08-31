@@ -2945,4 +2945,10 @@ export const no: Record<TranslationKey, string> = {
   "font.uploadTetto": "Filen er for stor: grensen er 5 MB per skrifttype.",
   "font.uploadChiudi": "Lukk",
   "font.miei": "Mine skrifttyper",
+  "shapes.gruppo.base": "Grunnformer",
+  "shapes.gruppo.frecce": "Piler",
+  "shapes.gruppo.stelle-poligoni": "Stjerner & polygoner",
+  "shapes.gruppo.onde-archi": "Bølger & buer",
+  "shapes.gruppo.cornici": "Dekorative rammer",
+  "shapes.gruppo.separatrici": "Delelinjer",
 };

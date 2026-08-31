@@ -2945,4 +2945,10 @@ export const et: Record<TranslationKey, string> = {
   "font.uploadTetto": "Fail on liiga suur: piir on 5 MB fondi kohta.",
   "font.uploadChiudi": "Sulge",
   "font.miei": "Minu fondid",
+  "shapes.gruppo.base": "Põhikujud",
+  "shapes.gruppo.frecce": "Nooled",
+  "shapes.gruppo.stelle-poligoni": "Tähed ja hulknurgad",
+  "shapes.gruppo.onde-archi": "Lained ja kaared",
+  "shapes.gruppo.cornici": "Dekoraatraamid",
+  "shapes.gruppo.separatrici": "Eraldajad",
 };

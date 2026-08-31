@@ -2857,4 +2857,10 @@ export const ko: Record<TranslationKey, string> = {
   "font.uploadTetto": "파일이 너무 큽니다. 폰트당 최대 5MB입니다.",
   "font.uploadChiudi": "닫기",
   "font.miei": "내 폰트",
+  "shapes.gruppo.base": "기본 도형",
+  "shapes.gruppo.frecce": "화살표",
+  "shapes.gruppo.stelle-poligoni": "별과 다각형",
+  "shapes.gruppo.onde-archi": "물결과 아치",
+  "shapes.gruppo.cornici": "장식 프레임",
+  "shapes.gruppo.separatrici": "구분선",
 };

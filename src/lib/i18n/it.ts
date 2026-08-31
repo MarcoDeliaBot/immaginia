@@ -2945,4 +2945,10 @@ export const it: Record<TranslationKey, string> = {
   "font.uploadTetto": "File troppo grande: il limite è 5 MB per font.",
   "font.uploadChiudi": "Chiudi",
   "font.miei": "I miei font",
+  "shapes.gruppo.base": "Forme base",
+  "shapes.gruppo.frecce": "Frecce",
+  "shapes.gruppo.stelle-poligoni": "Stelle e poligoni",
+  "shapes.gruppo.onde-archi": "Onde e archi",
+  "shapes.gruppo.cornici": "Cornici decorative",
+  "shapes.gruppo.separatrici": "Separatrici",
 };

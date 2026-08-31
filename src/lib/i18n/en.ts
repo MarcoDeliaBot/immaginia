@@ -654,6 +654,12 @@ export const en = {
   "font.uploadTetto": "File too large: the limit is 5 MB per font.",
   "font.uploadChiudi": "Close",
   "font.miei": "My fonts",
+  "shapes.gruppo.base": "Basic shapes",
+  "shapes.gruppo.frecce": "Arrows",
+  "shapes.gruppo.stelle-poligoni": "Stars & polygons",
+  "shapes.gruppo.onde-archi": "Waves & arches",
+  "shapes.gruppo.cornici": "Decorative frames",
+  "shapes.gruppo.separatrici": "Dividers",
 } as const;
 
 export type TranslationKey = keyof typeof en;

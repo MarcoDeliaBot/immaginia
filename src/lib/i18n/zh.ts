@@ -2857,4 +2857,10 @@ export const zh: Record<TranslationKey, string> = {
   "font.uploadTetto": "文件过大：每个字体上限 5 MB。",
   "font.uploadChiudi": "关闭",
   "font.miei": "我的字体",
+  "shapes.gruppo.base": "基本形状",
+  "shapes.gruppo.frecce": "箭头",
+  "shapes.gruppo.stelle-poligoni": "星形和多边形",
+  "shapes.gruppo.onde-archi": "波浪和拱形",
+  "shapes.gruppo.cornici": "装饰边框",
+  "shapes.gruppo.separatrici": "分隔线",
 };

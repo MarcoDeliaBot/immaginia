@@ -2945,4 +2945,10 @@ export const is: Record<TranslationKey, string> = {
   "font.uploadTetto": "Skráin er of stór: hámarkið er 5 MB fyrir hvert letur.",
   "font.uploadChiudi": "Loka",
   "font.miei": "Mín letur",
+  "shapes.gruppo.base": "Grunnform",
+  "shapes.gruppo.frecce": "Örar",
+  "shapes.gruppo.stelle-poligoni": "Stjörnur og marghyrningar",
+  "shapes.gruppo.onde-archi": "Bylgjur og bogar",
+  "shapes.gruppo.cornici": "Skreytir rammar",
+  "shapes.gruppo.separatrici": "Aðskiljarar",
 };

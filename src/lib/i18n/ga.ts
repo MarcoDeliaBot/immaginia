@@ -2945,4 +2945,10 @@ export const ga: Record<TranslationKey, string> = {
   "font.uploadTetto": "Comhad rómhór: 5 MB an t-uasmhéid per cló.",
   "font.uploadChiudi": "Dún",
   "font.miei": "Mo chlófhoirne",
+  "shapes.gruppo.base": "Bunchruthanna",
+  "shapes.gruppo.frecce": "Saighead",
+  "shapes.gruppo.stelle-poligoni": "Réiltíní agus polagáin",
+  "shapes.gruppo.onde-archi": "Tonnta agus boghanna",
+  "shapes.gruppo.cornici": "Frámaí maisiúla",
+  "shapes.gruppo.separatrici": "Deighilteoirí",
 };

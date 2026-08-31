@@ -2945,4 +2945,10 @@ export const mt: Record<TranslationKey, string> = {
   "font.uploadTetto": "Il-fajl huwa kbir wisq: il-limitu huwa 5 MB għal kull font.",
   "font.uploadChiudi": "Agħlaq",
   "font.miei": "Il-fonti tiegħi",
+  "shapes.gruppo.base": "Forom bażiċi",
+  "shapes.gruppo.frecce": "Vleġġi",
+  "shapes.gruppo.stelle-poligoni": "Stilejni u poligoni",
+  "shapes.gruppo.onde-archi": "Mewġ u blatek",
+  "shapes.gruppo.cornici": "Korni decorattivi",
+  "shapes.gruppo.separatrici": "Separaturi",
 };

@@ -2945,4 +2945,10 @@ export const bg: Record<TranslationKey, string> = {
   "font.uploadTetto": "Файлът е твърде голям: лимитът е 5 MB на шрифт.",
   "font.uploadChiudi": "Затвори",
   "font.miei": "Моите шрифтове",
+  "shapes.gruppo.base": "Основни фигури",
+  "shapes.gruppo.frecce": "Стрелки",
+  "shapes.gruppo.stelle-poligoni": "Звезди и многоъгълници",
+  "shapes.gruppo.onde-archi": "Вълни и арки",
+  "shapes.gruppo.cornici": "Декоративни рамки",
+  "shapes.gruppo.separatrici": "Разделители",
 };

@@ -2945,4 +2945,10 @@ export const uk: Record<TranslationKey, string> = {
   "font.uploadTetto": "Файл завеликий: ліміт 5 MB на шрифт.",
   "font.uploadChiudi": "Закрити",
   "font.miei": "Мої шрифти",
+  "shapes.gruppo.base": "Базові фігури",
+  "shapes.gruppo.frecce": "Стрілки",
+  "shapes.gruppo.stelle-poligoni": "Зірки та многокутники",
+  "shapes.gruppo.onde-archi": "Хвилі та арки",
+  "shapes.gruppo.cornici": "Декоративні рамки",
+  "shapes.gruppo.separatrici": "Розділювачі",
 };

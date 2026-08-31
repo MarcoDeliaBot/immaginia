@@ -2945,4 +2945,10 @@ export const pt: Record<TranslationKey, string> = {
   "font.uploadTetto": "Arquivo muito grande: o limite é 5 MB por fonte.",
   "font.uploadChiudi": "Fechar",
   "font.miei": "Minhas fontes",
+  "shapes.gruppo.base": "Formas básicas",
+  "shapes.gruppo.frecce": "Setas",
+  "shapes.gruppo.stelle-poligoni": "Estrelas e polígonos",
+  "shapes.gruppo.onde-archi": "Ondas e arcos",
+  "shapes.gruppo.cornici": "Molduras decorativas",
+  "shapes.gruppo.separatrici": "Separadores",
 };
