@@ -4874,16 +4874,10 @@ const CODA_CANONICA = [
   { voce: 261, nome: "catalogo template a categorie di mercato", stato: "Il catalogo template si espande: categorie di mercato, generato a griglia, con foto vere", pubblica: null },
   { voce: 263, nome: "link veloce al progetto pubblicato", stato: "Nel toast di pubblicazione, il link veloce per aprire il progetto pubblicato", pubblica: null },
   { voce: 264, nome: "admin stili anteprima e collassabile", stato: "Admin, stili di testo: anteprima in tempo reale e sezione collassabile", pubblica: null },
-  { voce: 265, nome: "il blog si scrive con l'ai", stato: "Il Blog si scrive con l&rsquo;AI", pubblica: null },
-  { voce: 266, nome: "generazione in serie da csv", stato: "Generazione in serie: modello + CSV = cento file pronti", pubblica: null },
   { voce: 267, nome: "modalità stampa unità bleed guide", stato: "Modalità stampa: unità mm/pollici, bleed e guide trascinabili", pubblica: null },
-  { voce: 268, nome: "immaginia review annotazioni e approvazioni", stato: "Immaginia Review: annotazioni posizionali, confronti e approvazioni", pubblica: null },
   { voce: 269, nome: "app hub nucleo condiviso", stato: "Le app dell'Hub: nucleo condiviso e roadmap successive", pubblica: null },
-  { voce: 270, nome: "analisi condivisioni link completi", stato: "Analisi delle condivisioni: Link e Destinazione devono essere link completi e cliccabili", pubblica: null },
   { voce: 271, nome: "freeframe revisione video self-hosted", stato: "FreeFrame: la revisione video self-hosted, accanto a Immaginia", pubblica: null },
-  { voce: 272, nome: "indurimento musica-libera e publish", stato: "Indurimento musica-libera e publish: i tre MEDI della revisione sicurezza", pubblica: null },
   { voce: 273, nome: "secondo pacchetto di app vagliato", stato: "Il secondo pacchetto di app dell'operatore: 10 idee vagliate da ZCode", pubblica: null },
-  { voce: 274, nome: "scorciatoie nel menu punto interrogativo", stato: "Le scorciatoie da tastiera si aprono dal menu punto interrogativo", pubblica: null },
   // ── 22/8, notte: sette voci MISURATE e non riparate dai tre cantieri in
   // parallelo. Tutte `pubblica: null`: sono difetti di contrasto e debiti di
   // nome, non promesse a chi usa Immaginia.

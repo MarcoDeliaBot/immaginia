@@ -11,6 +11,7 @@ export type NotifType =
   | "support_reply"
   | "project_invite"
   | "project_stage"
+  | "project_note"
   | "critique"
   | "contatto_richiesta"
   | "contatto_accettato";
@@ -75,6 +76,11 @@ export function notifLink(n: Notification): string {
   // inutile: da lì non si fa niente.
   if (n.type === "project_invite" || n.type === "project_stage") {
     return "/board";
+  }
+  // VOCE 170: una nota su un progetto condiviso porta DIRETTO al progetto
+  // (nell'editor, dove si legge il contesto della nota).
+  if (n.type === "project_note") {
+    return n.targetId ? `/editor/${n.targetId}` : "/board";
   }
   // Voce 36: una richiesta si DECIDE, quindi porta dove ci sono i pulsanti;
   // un si' porta dove si parla, cioe' nella conversazione.

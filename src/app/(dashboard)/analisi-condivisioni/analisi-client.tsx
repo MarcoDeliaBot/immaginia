@@ -80,6 +80,12 @@ export const AnalisiCondivisioniClient = () => {
 
   const totaleClic = righe.reduce((somma, r) => somma + r.clicks, 0);
   const totaleUniche = righe.reduce((somma, r) => somma + r.uniche, 0);
+  // ── VOCE 270: LINK E DESTINAZIONE CLICCABILI ── la tabella mostrava percorsi
+  // nudi (`/s/dvUuMRhr`) che nessuno poteva aprire: le due celle diventano
+  // anchor con l'URL assoluto, così un clic apre davvero la pagina condivisa.
+  // L'origine è quella della pagina: il link corto vale sul dominio che la
+  // sta guardando, ed è lo stesso che il server risponde nel campo `url`.
+  const origine = typeof window !== "undefined" ? window.location.origin : "";
 
   return (
     <div className="mx-auto max-w-4xl p-6" data-testid="analisi-condivisioni">
@@ -133,9 +139,27 @@ export const AnalisiCondivisioniClient = () => {
               <tbody>
                 {righe.map((r) => (
                   <tr key={r.code} className="border-b border-border/60 last:border-0">
-                    <td className="px-3 py-2 font-medium">/s/{r.code}</td>
+                    <td className="px-3 py-2 font-medium">
+                      <a
+                        href={`${origine}/s/${r.code}`}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        data-testid={`analisi-link-${r.code}`}
+                        className="text-primary underline-offset-2 hover:underline"
+                      >
+                        {origine}/s/{r.code}
+                      </a>
+                    </td>
                     <td className="max-w-[16rem] truncate px-3 py-2 text-muted-foreground">
-                      {r.target}
+                      <a
+                        href={`${origine}${r.target}`}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        data-testid={`analisi-dest-${r.code}`}
+                        className="underline-offset-2 hover:text-foreground hover:underline"
+                      >
+                        {origine}{r.target}
+                      </a>
                     </td>
                     <td className="px-3 py-2 text-right tabular-nums">{r.clicks}</td>
                     <td className="px-3 py-2 text-right tabular-nums">{r.uniche}</td>

@@ -299,6 +299,12 @@ const app = new Hono()
       if (!id) return c.json({ error: "Unauthorized" }, 401);
       const { projectId } = c.req.valid("param");
 
+      // ── VOCE 272, M1: il freno a raffica ── pubblicare copia il disegno
+      // intero: senza limite, un ciclo impazzito del client (o chi chiama a
+      // mano) moltiplicava le scritture più pesanti del social.
+      const limitePublish = socialMutationLimit("publish", id);
+      if (limitePublish) return c.json(limitePublish, 429);
+
       // MODERAZIONE (31/7, voce 2). Prima di tutto il resto: un account
       // limitato non deve arrivare a scrivere in `public_design`, nemmeno
       // chiamando l'API direttamente.
@@ -392,6 +398,20 @@ const app = new Hono()
         `);
       } catch {
         return c.json({ error: "unavailable" }, 503);
+      }
+      // ── VOCE 272, M3: il ritiro svuota le cache d'anteprima ── senza questo,
+      // la pagina /d/<id> e la sua og-image continuavano a usare i dati in
+      // cache fino a scadenza: un progetto RITIRATO sembrava online ancora
+      // per cinque minuti (pagina) o un'ora (miniatura social). I due nomi
+      // sono quelli di `cachedPublicRead` in `d/[id]/page.tsx` e
+      // `d/[id]/og-image/route.ts` — se lì cambiano, cambiano qui.
+      try {
+        const { revalidateTag } = await import("next/cache");
+        revalidateTag("design-meta");
+        revalidateTag("design-og");
+      } catch (e) {
+        // Il ritiro è avvenuto: l'invalidazione mancata non lo nega, si dice.
+        console.error("[social] ritirato ma cache anteprima non svuotata", e);
       }
       logActivity(id, "design.unpublish", projectId);
       return c.json({ ok: true, published: false });

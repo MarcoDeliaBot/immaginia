@@ -24,6 +24,7 @@ import {
   Send,
   UserPlus,
   Users,
+  StickyNote,
 } from "lucide-react";
 
 import { cn } from "@/lib/utils";
@@ -49,6 +50,8 @@ const ICON: Record<NotifType, typeof Bell> = {
   // mosso», così si distinguono senza leggere.
   project_invite: FolderPlus,
   project_stage: ArrowRightLeft,
+  // VOCE 170: una nota di un collaboratore — si distingue dall'icona.
+  project_note: StickyNote,
   // Voce 45: una critica non è un commento — si distingue senza leggere.
   critique: MessageSquareQuote,
   // Voce 36: la richiesta e la sua accettazione condividono l'icona — sono la
@@ -66,6 +69,7 @@ const ICON_COLOR: Record<NotifType, string> = {
   support_reply: "text-marchio-testo",
   project_invite: "text-fuchsia-500",
   project_stage: "text-cyan-500",
+  project_note: "text-amber-500",
   critique: "text-teal-500",
   contatto_richiesta: "text-amber-500",
   contatto_accettato: "text-emerald-500",
@@ -153,6 +157,11 @@ export const NotificationBell = () => {
           return t("notif.project_invite", { name, title });
         case "project_stage":
           return t("notif.project_stage", { name, title });
+        // VOCE 170: la nota di un collaboratore. `meta` porta le prime 80
+        // lettere della nota (tagliate sul server) — nel messaggio non finisce
+        // mai la nota intera, né altro del progetto.
+        case "project_note":
+          return t("notif.project_note", { name, testo: title });
         // `meta` porta il titolo del lavoro: «ha criticato X» senza dire quale
         // costringerebbe ad aprire per sapere di cosa si parla.
         case "critique":

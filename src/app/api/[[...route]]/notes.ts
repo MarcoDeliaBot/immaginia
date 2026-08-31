@@ -68,12 +68,25 @@ const app = new Hono()
             updatedAt: new Date(),
           })
           .returning();
+        // ── VOCE 170: la nota avvisa gli ALTRI collaboratori del progetto ──
+        // Progetto condiviso = c'è un team: una nota è un messaggio fra
+        // persone, e se nessuno lo avvisa si scopre per caso. Mai per chi ha
+        // scritto (getStageRecipients esclude l'autore; progetto solitario →
+        // nessun destinatario, nessuna notifica). Non blocca la risposta.
+        void notificaCollaboratori(
+          projectId,
+          auth.token.id,
+          text.trim(),
+        ).catch(() => {});
         return c.json({ data: data[0] });
       } catch {
         return c.json({ error: "unavailable" }, 503);
       }
     },
   )
+
+  /** Le notifiche per gli altri collaboratori: fuori dalla risposta, mai
+   * lancianti. Un errore qui non nega la nota già salvata. */
   .patch(
     "/:id",
     verifyAuth(),
@@ -117,3 +130,31 @@ const app = new Hono()
   });
 
 export default app;
+
+async function notificaCollaboratori(
+  projectId: string,
+  autore: string,
+  testo: string,
+): Promise<void> {
+  try {
+    const { getStageRecipients } = await import("@/lib/server/project-team");
+    const { notify } = await import("@/lib/server/social-graph");
+    const destinatari = await getStageRecipients(projectId, autore);
+    for (const persona of destinatari) {
+      await notify({
+        userId: persona.id,
+        type: "project_note",
+        actorId: autore,
+        targetId: projectId,
+        meta: primi80(testo),
+      });
+    }
+  } catch {
+    /* l'avviso è un di più: la nota è già salvata */
+  }
+}
+
+/** Le prime 80 caratteri della nota (il capitolato della 170): nel messaggio
+ * della campanella non finisce mai la nota intera. */
+export const primi80 = (testo: string): string =>
+  testo.trim().replace(/\s+/g, " ").slice(0, 80);

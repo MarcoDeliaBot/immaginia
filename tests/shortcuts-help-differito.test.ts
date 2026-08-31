@@ -50,7 +50,8 @@ describe("shortcuts-help: pannello ? differito (voce 95, residuo apertura editor
 
   it("2. l'HOST conserva bottone e listener ?, e carica il shell con import() dinamico", () => {
     const host = leggi("shortcuts-help.tsx");
-    assert.ok(/data-testid="shortcuts-open"/.test(host), "l'host conserva il bottone ? (shortcuts-open)");
+    assert.ok(!/data-testid="shortcuts-open"/.test(host), "VOCE 274: il bottone fluttuante e' stato tolto dalla barra");
+    assert.ok(/immaginia.sc-apri/.test(host), "l'host ascolta l'evento del menu ? (voce 274)");
     assert.ok(/e\.key === "\?"/.test(host), "l'host conserva il listener del tasto ?");
     assert.ok(/Escape/.test(host), "l'host conserva la chiusura con Escape");
     assert.ok(

@@ -13,23 +13,40 @@
 // arrotonda a due decimali per mostrare, e a px interi per applicare.
 // ─────────────────────────────────────────────────────────────────────────────
 
-export type UnitàMisura = "px" | "cm" | "in";
+// Il millimetro (voce 267, 31/8 — modalità stampa): la unità della
+// tipografia, accanto a cm e in. Stessa tavola CSS: 1 mm = 96/25,4 px.
+export type UnitàMisura = "px" | "mm" | "cm" | "in";
 
 /** px per pollice: la tavola CSS. */
 export const PX_PER_IN = 96;
 /** px per centimetro: 96 / 2.54. */
 export const PX_PER_CM = PX_PER_IN / 2.54;
+/** px per millimetro (voce 267): 96 / 25,4 ≈ 3,7795. */
+export const PX_PER_MM = PX_PER_IN / 25.4;
 
 /** Da px all'unità chiesta, arrotondato a 2 decimali (a px interi). */
 export const daPx = (px: number, unità: UnitàMisura): number => {
   if (unità === "px") return Math.round(px);
-  const valore = unità === "in" ? px / PX_PER_IN : px / PX_PER_CM;
+  const valore =
+    unità === "in"
+      ? px / PX_PER_IN
+      : unità === "mm"
+        ? px / PX_PER_MM
+        : px / PX_PER_CM;
   return Math.round(valore * 100) / 100;
 };
 
 /** Dall'unità chiesta a px, arrotondato all'intero: il foglio vive in px. */
 export const aPx = (valore: number, unità: UnitàMisura): number =>
-  Math.round(unità === "px" ? valore : unità === "in" ? valore * PX_PER_IN : valore * PX_PER_CM);
+  Math.round(
+    unità === "px"
+      ? valore
+      : unità === "in"
+        ? valore * PX_PER_IN
+        : unità === "mm"
+          ? valore * PX_PER_MM
+          : valore * PX_PER_CM,
+  );
 
 /** L'etichetta della misura nel formato della lingua: «1080 px», «21 × 29,7 cm».
     Qui solo numero+unità: la lingua la mette chi chiama. */

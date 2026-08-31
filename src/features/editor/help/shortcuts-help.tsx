@@ -1,18 +1,21 @@
 "use client";
 
 // Pannello "?" delle scorciatoie da tastiera — HOST LEGGERO (voce 95, residuo
-// apertura editor). Resta eager solo lo stretto necessario: il bottone "?", lo
-// stato e il listener del tasto. Il corpo pesante (isMac/MOD/ALT, le righe con
-// tutte le `sc.*`, il dialogo, `createPortal`) vive nel SHELL differito
-// `shortcuts-help-shell.tsx`, montato via next/dynamic SOLO a pannello aperto —
-// cosi' non scende all'apertura dell'editor.
+// apertura editor). Resta eager solo lo stretto necessario: lo stato, il
+// listener del tasto «?» e — dalla voce 274 — il listener dell'EVENTO
+// «immaginia.sc-apri» con cui il menu ? apre il pannello. Il corpo pesante
+// (isMac/MOD/ALT, le righe con tutte le `sc.*`, il dialogo, `createPortal`)
+// vive nel SHELL differito `shortcuts-help-shell.tsx`, montato via
+// next/dynamic SOLO a pannello aperto — cosi' non scende all'apertura
+// dell'editor.
 // Le scorciatoie rispecchiano src/features/editor/hooks/use-hotkeys.ts.
+//
+// ⚠️ VOCE 274 (31/8): il BOTTONCINO fluttuante È STATO TOLTO — le scorciatoie
+// si raggiungono SOLO dal menu ? (HelpAssistant), che manda l'evento
+// `immaginia.sc-apri`. Il tasto «?» continua ad aprire e chiudere, come prima.
 
 import { useEffect, useState } from "react";
-import { Keyboard } from "lucide-react";
 import dynamic from "next/dynamic";
-
-import { useI18n } from "@/lib/i18n";
 
 // Il corpo del pannello scende SOLO quando serve (alla prima apertura).
 const ShortcutsHelpShell = dynamic(
@@ -23,8 +26,10 @@ const ShortcutsHelpShell = dynamic(
   { ssr: false, loading: () => null },
 );
 
+/** L'evento con cui il menu ? (HelpAssistant) apre il pannello (voce 274). */
+export const SC_APRI_EVENTO = "immaginia.sc-apri";
+
 export const ShortcutsHelp = () => {
-  const { t } = useI18n();
   const [open, setOpen] = useState(false);
 
   useEffect(() => {
@@ -43,26 +48,17 @@ export const ShortcutsHelp = () => {
       }
     };
     window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
+    // VOCE 274: il menu ? apre il pannello con questo evento — il bottone
+    // fluttuante è stato tolto dalla barra.
+    const apri = () => setOpen(true);
+    window.addEventListener(SC_APRI_EVENTO, apri);
+    return () => {
+      window.removeEventListener("keydown", onKey);
+      window.removeEventListener(SC_APRI_EVENTO, apri);
+    };
   }, []);
 
   if (typeof document === "undefined") return null;
 
-  return (
-    <>
-      {/* bottoncino fluttuante sempre disponibile */}
-      <button
-        type="button"
-        data-testid="shortcuts-open"
-        onClick={() => setOpen(true)}
-        title={`${t("sc.title")} (?)`}
-        aria-label={t("sc.title")}
-        className="fixed bottom-[calc(env(safe-area-inset-bottom)+5.5rem)] left-4 z-[80] grid size-10 place-items-center rounded-full border border-border bg-card/90 text-muted-foreground shadow-md backdrop-blur transition hover:text-marchio-testo hover:shadow-lg lg:bottom-16 lg:left-[108px] lg:size-9"
-      >
-        <Keyboard className="size-4.5" />
-      </button>
-
-      {open && <ShortcutsHelpShell onClose={() => setOpen(false)} />}
-    </>
-  );
+  return <>{open && <ShortcutsHelpShell onClose={() => setOpen(false)} />}</>;
 };

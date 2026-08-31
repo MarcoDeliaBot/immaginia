@@ -36,6 +36,10 @@ const app = new Hono()
       await ensureShortLinkTables();
 
       const formato = c.req.query("formato");
+      // L'origine serve a costruire URL ASSOLUTI (voce 270): l'analisi e il CSV
+      // devono mostrare link cliccabili, non percorsi nudi. Stessa forma della
+      // rotta di creazione, che già rispondeva con l'URL intero.
+      const origine = new URL(c.req.url).origin;
       const righe = await db.execute(sql`
         SELECT "code", "target", "clicks", "createdAt",
           (SELECT COUNT(*)::int FROM "link_visita" v WHERE v."code" = "short_link"."code") AS "uniche"
@@ -52,11 +56,12 @@ const app = new Hono()
       }));
 
       if (formato === "csv") {
-        const righeCsv = [
-          "codice,destinazione,clic,visite_uniche,creato",
-          ...dati.map((d) => `${d.code},${d.target},${d.clicks},${d.uniche},${d.createdAt}`),
-        ];
-        return new Response(righeCsv.join("\n"), {
+        // VOCE 270: il CSV porta GLI URL COMPLETI — il file finisce nei
+        // report di Marco, e un percorso nudo lì è una riga da ricostruire
+        // a mano ogni volta. La costruzione è pura e provata in
+        // `tests/short-link-csv.test.ts`.
+        const { csvAnalisi } = await import("@/lib/server/short-link");
+        return new Response(csvAnalisi(dati, origine), {
           status: 200,
           headers: {
             "Content-Type": "text/csv; charset=utf-8",
@@ -64,7 +69,7 @@ const app = new Hono()
           },
         } );
       }
-      return c.json({ data: dati });
+      return c.json({ data: dati.map((d) => ({ ...d, url: `${origine}/s/${d.code}` })) });
     },
   )
   .post(

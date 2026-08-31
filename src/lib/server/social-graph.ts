@@ -63,6 +63,10 @@ export type NotificationKind =
   // progetto deve trovare l'avviso **dove sta lavorando**, non solo in casella.
   | "project_invite"
   | "project_stage"
+  // Voce 170: una nota scritta da un collaboratore avvisa gli ALTRI (mai
+  // l'autore — vedi notes.ts). Il messaggio della campanella porta chi ha
+  // scritto e le prime 80 lettere della nota; il link porta al progetto.
+  | "project_note"
   // Voce 45: una critica è un lavoro serio fatto sul lavoro di un altro. Chi
   // la riceve deve saperlo, o resta scritta sotto un'opera che nessuno
   // ricarica. Non è un `comment`: la campanella lo dice con parole sue.

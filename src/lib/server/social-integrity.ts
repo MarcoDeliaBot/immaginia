@@ -3,18 +3,24 @@ import { sql } from "drizzle-orm";
 import { db } from "@/db/drizzle";
 import { consumeRateLimit } from "@/lib/rate-limit";
 
+// «publish» (voce 272, M1): pubblicare copia il disegno intero in public_design
+// ed è una scrittura come le altre — prima non aveva nessun freno a raffica.
 export type SocialMutation =
   | "like"
   | "follow"
   | "comment"
   | "remix"
   | "report"
-  | "contatto";
+  | "contatto"
+  | "publish";
 
 const POLICIES: Record<
   SocialMutation,
   { limit: number; windowMs: number }
 > = {
+  // Ventall'ora: pubblicare è raro per una persona vera (si pubblica una
+  // volta finito il lavoro) e pesante per il server (copia il disegno intero).
+  publish: { limit: 20, windowMs: 60 * 60_000 },
   like: { limit: 80, windowMs: 15 * 60_000 },
   follow: { limit: 40, windowMs: 60 * 60_000 },
   comment: { limit: 30, windowMs: 15 * 60_000 },

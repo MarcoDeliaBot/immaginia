@@ -35,6 +35,8 @@ import notes from "./notes";
 import preferenze from "./preferenze";
 import social from "./social";
 import shortLinks from "./short-links";
+import serieApp from "./serie";
+import fontsUpload from "./fonts-upload";
 import tickets from "./tickets";
 import ticketCicloUtente from "./ticket-ciclo-utente";
 import adminTicketCiclo from "./admin-ticket-ciclo";
@@ -136,6 +138,8 @@ const routes = app
   .route("/analytics/mine", analyticsCreator)
   .route("/social", social)
   .route("/short-links", shortLinks)
+  .route("/serie", serieApp)
+  .route("/fonts-upload", fontsUpload)
   .route("/tickets", tickets)
   .route("/tickets", ticketCicloUtente)
   .route("/collaboration", collaboration)

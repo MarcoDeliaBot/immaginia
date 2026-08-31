@@ -32,7 +32,8 @@ import {
   Share2,
   Users,
   Undo2,
-  Upload
+  Upload,
+  FileSpreadsheet,
 } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
 
@@ -93,6 +94,7 @@ import {
   DropdownMenuSeparator,
 } from "@/components/ui/dropdown-menu";
 import { enEditor } from "@/lib/i18n/en-editor";
+import { GenerazioneSerieDialog } from "./generazione-serie-dialog";
 import { registraDizionarioExtra } from "@/lib/i18n/extra";
 
 // Le stringhe dei pannelli dell'editor vivono fuori dal dizionario base
@@ -369,6 +371,8 @@ export const Navbar = ({
   // Controllato, e solo per questo: in demo l'apertura si rifiuta. Vedi la
   // nota sul menu «Scarica» piu' sotto.
   const [exportAperto, setExportAperto] = useState(false);
+  // VOCE 266: la generazione in serie apre il SUO dialogo dal menu Scarica.
+  const [serieAperta, setSerieAperta] = useState(false);
 
   const copyReviewLink = async () => {
     // ── ⚠️ IN DEMO NON SI COPIA NIENTE (voce 105) ────────────────────────
@@ -1521,6 +1525,22 @@ export const Navbar = ({
                     .catch(() => toast.error(t("navbar.download.gif.error"), { id: toastId }));
                 }}
               />
+              {/* GENERAZIONE IN SERIE (voce 266): il progetto aperto è il
+                  modello, un CSV con una riga per copia, e lo ZIP esce dal
+                  browser. Il dialogo chiede lui il file e mostra l'anteprima
+                  della prima riga prima di generare. */}
+              <MenuRow
+                testId="navbar-download-serie"
+                icon={FileSpreadsheet}
+                bg="bg-cyan-100"
+                fg="text-cyan-700"
+                title={t("serie.titolo")}
+                description={t("serie.desc")}
+                onClick={() => {
+                  setExportAperto(false);
+                  setSerieAperta(true);
+                }}
+              />
               <DropdownMenuSeparator className="my-1" />
               <MenuRow
                 icon={FileImage}
@@ -1629,6 +1649,14 @@ export const Navbar = ({
       )}
       {qrUrl && (
         <QrProgettoDialog url={qrUrl} onClose={() => setQrUrl(null)} />
+      )}
+      {serieAperta && editor && (
+        <GenerazioneSerieDialog
+          open
+          onClose={() => setSerieAperta(false)}
+          editor={editor}
+          nomeBase={name}
+        />
       )}
     </nav>
   );
