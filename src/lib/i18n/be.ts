@@ -2945,4 +2945,10 @@ export const be: Record<TranslationKey, string> = {
   "font.uploadTetto": "Файл занадта вялікі: ліміт 5 MB на шрыфт.",
   "font.uploadChiudi": "Закрыць",
   "font.miei": "Маё шрыфты",
+  "shapes.gruppo.base": "Асноўныя фігуры",
+  "shapes.gruppo.frecce": "Стрелкі",
+  "shapes.gruppo.stelle-poligoni": "Зоркі і мнагакутнікі",
+  "shapes.gruppo.onde-archi": "Хвалі і аркі",
+  "shapes.gruppo.cornici": "Дэкаратыўныя рамкі",
+  "shapes.gruppo.separatrici": "Падзяляльнікі",
 };

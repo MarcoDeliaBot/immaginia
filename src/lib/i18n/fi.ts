@@ -2945,4 +2945,10 @@ export const fi: Record<TranslationKey, string> = {
   "font.uploadTetto": "Tiedosto on liian suuri: raja on 5 MB per fontti.",
   "font.uploadChiudi": "Sulje",
   "font.miei": "Fonttini",
+  "shapes.gruppo.base": "Perusmuodot",
+  "shapes.gruppo.frecce": "Nuolet",
+  "shapes.gruppo.stelle-poligoni": "Tähdet ja monikulmiot",
+  "shapes.gruppo.onde-archi": "Aallot ja kaaret",
+  "shapes.gruppo.cornici": "Koristekehykset",
+  "shapes.gruppo.separatrici": "Erottimet",
 };

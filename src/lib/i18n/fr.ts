@@ -2942,4 +2942,10 @@ export const fr: Record<TranslationKey, string> = {
   "font.uploadTetto": "Fichier trop volumineux : la limite est de 5 Mo par police.",
   "font.uploadChiudi": "Fermer",
   "font.miei": "Mes polices",
+  "shapes.gruppo.base": "Formes de base",
+  "shapes.gruppo.frecce": "Flèches",
+  "shapes.gruppo.stelle-poligoni": "Étoiles et polygones",
+  "shapes.gruppo.onde-archi": "Vagues et arcs",
+  "shapes.gruppo.cornici": "Cadres décoratifs",
+  "shapes.gruppo.separatrici": "Séparateurs",
 };

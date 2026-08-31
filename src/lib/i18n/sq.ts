@@ -2942,4 +2942,10 @@ export const sq: Record<TranslationKey, string> = {
   "font.uploadTetto": "Skedari është shumë e madhe: kufiri është 5 MB për font.",
   "font.uploadChiudi": "Mbyll",
   "font.miei": "Fontet e mia",
+  "shapes.gruppo.base": "Forma bazike",
+  "shapes.gruppo.frecce": "Shigjeta",
+  "shapes.gruppo.stelle-poligoni": "Yje dhe shumëkëndësha",
+  "shapes.gruppo.onde-archi": "Valat dhe harqet",
+  "shapes.gruppo.cornici": "Korniza dekorative",
+  "shapes.gruppo.separatrici": "Ndarësit",
 };

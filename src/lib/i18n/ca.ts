@@ -2945,4 +2945,10 @@ export const ca: Record<TranslationKey, string> = {
   "font.uploadTetto": "Fitxer massa gran: el límit és 5 MB per font.",
   "font.uploadChiudi": "Tanca",
   "font.miei": "Les meves fonts",
+  "shapes.gruppo.base": "Formes bàsiques",
+  "shapes.gruppo.frecce": "Fletxes",
+  "shapes.gruppo.stelle-poligoni": "Estels i polígons",
+  "shapes.gruppo.onde-archi": "Ones i arcs",
+  "shapes.gruppo.cornici": "Marcs decoratius",
+  "shapes.gruppo.separatrici": "Separadors",
 };

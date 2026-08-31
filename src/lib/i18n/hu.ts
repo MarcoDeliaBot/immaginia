@@ -2945,4 +2945,10 @@ export const hu: Record<TranslationKey, string> = {
   "font.uploadTetto": "A fájl túl nagy: a limit 5 MB fontonként.",
   "font.uploadChiudi": "Bezárás",
   "font.miei": "Saját betűtípusaim",
+  "shapes.gruppo.base": "Alapformák",
+  "shapes.gruppo.frecce": "Nyilak",
+  "shapes.gruppo.stelle-poligoni": "Csillagok és sokszögek",
+  "shapes.gruppo.onde-archi": "Hullámok és ívek",
+  "shapes.gruppo.cornici": "Dekoratív keretek",
+  "shapes.gruppo.separatrici": "Elválasztók",
 };

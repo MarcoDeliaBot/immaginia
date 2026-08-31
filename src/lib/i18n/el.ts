@@ -2945,4 +2945,10 @@ export const el: Record<TranslationKey, string> = {
   "font.uploadTetto": "Το αρχείο είναι πολύ μεγάλο: το όριο είναι 5 MB ανά γραμματοσειρά.",
   "font.uploadChiudi": "Κλείσιμο",
   "font.miei": "Οι γραμματοσειρές μου",
+  "shapes.gruppo.base": "Βασικά σχήματα",
+  "shapes.gruppo.frecce": "Βέλη",
+  "shapes.gruppo.stelle-poligoni": "Αστέρια και πολύγωνα",
+  "shapes.gruppo.onde-archi": "Κύματα και καμάρες",
+  "shapes.gruppo.cornici": "Διακοσμητικά πλαίσια",
+  "shapes.gruppo.separatrici": "Διαχωριστικά",
 };

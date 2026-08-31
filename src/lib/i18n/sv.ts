@@ -2945,4 +2945,10 @@ export const sv: Record<TranslationKey, string> = {
   "font.uploadTetto": "Filen är för stor: gränsen är 5 MB per typsnitt.",
   "font.uploadChiudi": "Stäng",
   "font.miei": "Mina typsnitt",
+  "shapes.gruppo.base": "Grundformer",
+  "shapes.gruppo.frecce": "Pilar",
+  "shapes.gruppo.stelle-poligoni": "Stjärnor & polygoner",
+  "shapes.gruppo.onde-archi": "Vågor & bågar",
+  "shapes.gruppo.cornici": "Dekorativa ramar",
+  "shapes.gruppo.separatrici": "Avdelare",
 };

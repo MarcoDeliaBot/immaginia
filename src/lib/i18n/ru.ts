@@ -2942,4 +2942,10 @@ export const ru: Record<TranslationKey, string> = {
   "font.uploadTetto": "Файл слишком большой: лимит 5 MB на шрифт.",
   "font.uploadChiudi": "Закрыть",
   "font.miei": "Мои шрифты",
+  "shapes.gruppo.base": "Базовые фигуры",
+  "shapes.gruppo.frecce": "Стрелки",
+  "shapes.gruppo.stelle-poligoni": "Звёзды и многоугольники",
+  "shapes.gruppo.onde-archi": "Волны и арки",
+  "shapes.gruppo.cornici": "Декоративные рамки",
+  "shapes.gruppo.separatrici": "Разделители",
 };

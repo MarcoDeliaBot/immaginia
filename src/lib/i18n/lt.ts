@@ -2945,4 +2945,10 @@ export const lt: Record<TranslationKey, string> = {
   "font.uploadTetto": "Failas per didelis: riba 5 MB vienam šriftui.",
   "font.uploadChiudi": "Uždaryti",
   "font.miei": "Mano šriftai",
+  "shapes.gruppo.base": "Pagrindinės formos",
+  "shapes.gruppo.frecce": "Rodyklės",
+  "shapes.gruppo.stelle-poligoni": "Žvaigždės ir daugiakampiai",
+  "shapes.gruppo.onde-archi": "Bangos ir lankai",
+  "shapes.gruppo.cornici": "Dekoratyviniai rėmai",
+  "shapes.gruppo.separatrici": "Skirtukai",
 };

@@ -2945,4 +2945,10 @@ export const eu: Record<TranslationKey, string> = {
   "font.uploadTetto": "Fitxategia handiegia da: muga 5 MB da letra bakoitzeko.",
   "font.uploadChiudi": "Itxi",
   "font.miei": "Nire letra-tipoak",
+  "shapes.gruppo.base": "Oinarrizko formak",
+  "shapes.gruppo.frecce": "Geziak",
+  "shapes.gruppo.stelle-poligoni": "Izarrak eta poligonoak",
+  "shapes.gruppo.onde-archi": "Uhinak eta arkuak",
+  "shapes.gruppo.cornici": "Marko dekoratiboak",
+  "shapes.gruppo.separatrici": "Bereizleak",
 };

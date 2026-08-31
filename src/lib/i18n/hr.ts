@@ -2945,4 +2945,10 @@ export const hr: Record<TranslationKey, string> = {
   "font.uploadTetto": "Datoteka je prevelika: ograničenje je 5 MB po fontu.",
   "font.uploadChiudi": "Zatvori",
   "font.miei": "Moji fontovi",
+  "shapes.gruppo.base": "Osnovni oblici",
+  "shapes.gruppo.frecce": "Strelice",
+  "shapes.gruppo.stelle-poligoni": "Zvijezde i poligoni",
+  "shapes.gruppo.onde-archi": "Valovi i lukovi",
+  "shapes.gruppo.cornici": "Ukrasni okviri",
+  "shapes.gruppo.separatrici": "Razdjelnici",
 };

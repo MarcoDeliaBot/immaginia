@@ -2857,4 +2857,10 @@ export const ar: Record<TranslationKey, string> = {
   "font.uploadTetto": "الملف كبير جداً: الحد 5 ميغابايت لكل خط.",
   "font.uploadChiudi": "إغلاق",
   "font.miei": "خطوطي",
+  "shapes.gruppo.base": "أشكال أساسية",
+  "shapes.gruppo.frecce": "أسهم",
+  "shapes.gruppo.stelle-poligoni": "نجوم ومضلعات",
+  "shapes.gruppo.onde-archi": "أمواج وأقواس",
+  "shapes.gruppo.cornici": "إطارات زخرفية",
+  "shapes.gruppo.separatrici": "فواصل",
 };

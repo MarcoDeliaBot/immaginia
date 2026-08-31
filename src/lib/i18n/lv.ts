@@ -2945,4 +2945,10 @@ export const lv: Record<TranslationKey, string> = {
   "font.uploadTetto": "Fails pārāk liels: robeža ir 5 MB uz fontu.",
   "font.uploadChiudi": "Aizvērt",
   "font.miei": "Mani fonti",
+  "shapes.gruppo.base": "Pamatformas",
+  "shapes.gruppo.frecce": "Bultas",
+  "shapes.gruppo.stelle-poligoni": "Zvaigznes un daudzstūri",
+  "shapes.gruppo.onde-archi": "Viļņi un loki",
+  "shapes.gruppo.cornici": "Dekoratīvie rāmji",
+  "shapes.gruppo.separatrici": "Atdalītāji",
 };
