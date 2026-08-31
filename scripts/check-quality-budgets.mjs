@@ -1602,7 +1602,10 @@ if (!existsSync(percorsoLoadable) || !existsSync(percorsoApp)) {
   // comandabile e motore di conversione. Costo misurato: +823 B gzip sul
   // tetto che la 266 aveva lasciato. 508.100 → 508.950, scritto qui perché
   // un tetto che cambia in silenzio non è un tetto.
-  check("Peso totale per aprire l'editor (gzip)", gzipTot, 508_950, " B");
+  // 31/8 (voce 170): la chiave della notifica sulle note entra nel
+  // dizionario che l'editor porta all'apertura — +10 B misurati, il costo
+  // del testo in 37 lingue che la voce stessa prescrive. 508.950 → 509.000.
+  check("Peso totale per aprire l'editor (gzip)", gzipTot, 509_000, " B");
 
       // ── ⚠️ I TRE NUMERI CHE NESSUNO GUARDAVA (7/8) ───────────────────────
       //

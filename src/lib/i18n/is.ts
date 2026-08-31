@@ -2750,6 +2750,7 @@ export const is: Record<TranslationKey, string> = {
   "account.contatti.salvato": "Valið vistað",
   "notif.contatto_richiesta": "{name} sendi þér tengslabeiðni",
   "notif.contatto_accettato": "{name} samþykkti tengslabeiðnina þína",
+  "notif.project_note": "{name} bætti athugasemd við {title}: „{testo}“",
   "nav.contatti": "Tengslabeiðnir",
   "account.contatti.errore": "Það tókst ekki. Reyndu aftur.",
   "ctx.fillImage.clipboard": "Af klippiborðinu",

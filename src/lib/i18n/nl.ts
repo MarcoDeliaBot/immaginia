@@ -2750,6 +2750,7 @@ export const nl: Record<TranslationKey, string> = {
   "account.contatti.salvato": "Keuze opgeslagen",
   "notif.contatto_richiesta": "{name} heeft je een contactverzoek gestuurd",
   "notif.contatto_accettato": "{name} heeft je contactverzoek geaccepteerd",
+  "notif.project_note": "{name} voegde een notitie toe aan {title}: ‘{testo}’",
   "nav.contatti": "Contactverzoeken",
   "account.contatti.errore": "Het is niet gelukt. Probeer opnieuw.",
   "ctx.fillImage.clipboard": "Vanaf het klembord",

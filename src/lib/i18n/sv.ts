@@ -2750,6 +2750,7 @@ export const sv: Record<TranslationKey, string> = {
   "account.contatti.salvato": "Valet sparat",
   "notif.contatto_richiesta": "{name} har skickat dig en kontaktförfrågan",
   "notif.contatto_accettato": "{name} har tagit emot din kontaktförfrågan",
+  "notif.project_note": "{name} lade till en anteckning i {title}: ”{testo}”",
   "nav.contatti": "Kontaktförfrågningar",
   "account.contatti.errore": "Det funkade inte. Försök igen.",
   "ctx.fillImage.clipboard": "Från urklipp",

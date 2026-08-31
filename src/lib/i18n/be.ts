@@ -2750,6 +2750,7 @@ export const be: Record<TranslationKey, string> = {
   "account.contatti.salvato": "Выбар захаваны",
   "notif.contatto_richiesta": "{name} адправіў табе запыт на кантакт",
   "notif.contatto_accettato": "{name} прыняў твой запыт на кантакт",
+  "notif.project_note": "{name} дадаў нататку да «{title}»: «{testo}»",
   "nav.contatti": "Запыты на кантакт",
   "account.contatti.errore": "Не атрымалася. Паспрабуй яшчэ раз.",
   "ctx.fillImage.clipboard": "З буфера абмену",

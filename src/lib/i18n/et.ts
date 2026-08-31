@@ -2750,6 +2750,7 @@ export const et: Record<TranslationKey, string> = {
   "account.contatti.salvato": "Valik salvestatud",
   "notif.contatto_richiesta": "{name} saatis sulle kontaktitaotluse",
   "notif.contatto_accettato": "{name} võttis sinu kontaktitaotluse vastu",
+  "notif.project_note": "{name} lisas {title} märkuse: „{testo}“",
   "nav.contatti": "Kontaktitaotlused",
   "account.contatti.errore": "Ei õnnestunud. Proovi uuesti.",
   "ctx.fillImage.clipboard": "Lõikelaualt",

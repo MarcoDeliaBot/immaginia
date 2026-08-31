@@ -2750,6 +2750,7 @@ export const lt: Record<TranslationKey, string> = {
   "account.contatti.salvato": "Pasirinkimas išsaugotas",
   "notif.contatto_richiesta": "{name} atsiuntė tau kontakto prašymą",
   "notif.contatto_accettato": "{name} priėmė tavo kontakto prašymą",
+  "notif.project_note": "{name} pridėjo pastabą prie {title}: „{testo}“",
   "nav.contatti": "Kontakto prašymai",
   "account.contatti.errore": "Nepavyko. Bandyk dar kartą.",
   "ctx.fillImage.clipboard": "Iš iškarpinės",

@@ -2750,6 +2750,7 @@ export const el: Record<TranslationKey, string> = {
   "account.contatti.salvato": "Η επιλογή αποθηκεύτηκε",
   "notif.contatto_richiesta": "Ο/Η {name} σου έστειλε αίτημα επικοινωνίας",
   "notif.contatto_accettato": "Ο/Η {name} δέχτηκε το αίτημα επικοινωνίας σου",
+  "notif.project_note": "{name} πρόσθεσε μια σημείωση στο {title}: «{testo}»",
   "nav.contatti": "Αιτήματα επικοινωνίας",
   "account.contatti.errore": "Δεν δούλεψε. Δοκίμασε ξανά.",
   "ctx.fillImage.clipboard": "Από το πρόχειρο",

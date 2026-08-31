@@ -2662,6 +2662,7 @@ export const ar: Record<TranslationKey, string> = {
   "account.contatti.salvato": "تم حفظ الاختيار",
   "notif.contatto_richiesta": "أرسل لك {name} طلب تواصل",
   "notif.contatto_accettato": "قبل {name} طلب التواصل الخاص بك",
+  "notif.project_note": "أضاف {name} ملاحظة إلى {title}: «{testo}»",
   "nav.contatti": "طلبات التواصل",
   "account.contatti.errore": "لم ينجح. حاول مرة أخرى.",
   "ctx.fillImage.clipboard": "من الحافظة",

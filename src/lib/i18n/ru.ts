@@ -2747,6 +2747,7 @@ export const ru: Record<TranslationKey, string> = {
   "account.contatti.salvato": "Выбор сохранён",
   "notif.contatto_richiesta": "{name} отправил тебе запрос на контакт",
   "notif.contatto_accettato": "{name} принял твой запрос на контакт",
+  "notif.project_note": "{name} добавил заметку к «{title}»: «{testo}»",
   "nav.contatti": "Запросы на контакт",
   "account.contatti.errore": "Не получилось. Попробуй ещё раз.",
   "ctx.fillImage.clipboard": "Из буфера обмена",

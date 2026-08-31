@@ -2750,6 +2750,7 @@ export const bg: Record<TranslationKey, string> = {
   "account.contatti.salvato": "Изборът е запазен",
   "notif.contatto_richiesta": "{name} ти изпрати заявка за контакт",
   "notif.contatto_accettato": "{name} прие твоята заявка за контакт",
+  "notif.project_note": "{name} добави бележка към {title}: „{testo}“",
   "nav.contatti": "Заявки за контакт",
   "account.contatti.errore": "Не се получи. Опитай пак.",
   "ctx.fillImage.clipboard": "От клипборда",

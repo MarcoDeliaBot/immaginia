@@ -8,7 +8,14 @@ import { notFound } from "next/navigation";
 import { NotificationBell } from "@/features/social/notification-bell";
 
 export default function NotifPreview() {
-  if (process.env.NODE_ENV !== "development") notFound();
+  // Come le altre rotte-arnese: anche nel build di prova (NEXT_PUBLIC_E2E)
+  // la campanella deve essere raggiungibile, altrimenti la prova prova un muro.
+  if (
+    process.env.NODE_ENV !== "development" &&
+    process.env.NEXT_PUBLIC_E2E !== "true"
+  ) {
+    notFound();
+  }
   return (
     <div className="min-h-screen bg-muted">
       <nav className="w-full flex items-center p-4 h-[68px] border-b bg-card">

@@ -2662,6 +2662,7 @@ export const ko: Record<TranslationKey, string> = {
   "account.contatti.salvato": "선택을 저장했어",
   "notif.contatto_richiesta": "{name} 님이 연락 요청을 보냈어",
   "notif.contatto_accettato": "{name} 님이 네 연락 요청을 수락했어",
+  "notif.project_note": "{name} 님이 {title}에 메모를 추가했어요: “{testo}”",
   "nav.contatti": "연락 요청",
   "account.contatti.errore": "실패했어. 다시 시도해 봐.",
   "ctx.fillImage.clipboard": "클립보드에서",

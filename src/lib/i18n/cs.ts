@@ -2750,6 +2750,7 @@ export const cs: Record<TranslationKey, string> = {
   "account.contatti.salvato": "Volba uložena",
   "notif.contatto_richiesta": "{name} ti poslal žádost o kontakt",
   "notif.contatto_accettato": "{name} přijal tvoji žádost o kontakt",
+  "notif.project_note": "{name} přidal poznámku k {title}: „{testo}“",
   "nav.contatti": "Žádosti o kontakt",
   "account.contatti.errore": "Nepovedlo se. Zkus to znovu.",
   "ctx.fillImage.clipboard": "Ze schránky",

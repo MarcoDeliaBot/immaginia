@@ -2747,6 +2747,7 @@ export const fr: Record<TranslationKey, string> = {
   "account.contatti.salvato": "Choix enregistré",
   "notif.contatto_richiesta": "{name} t'a envoyé une demande de contact",
   "notif.contatto_accettato": "{name} a accepté ta demande de contact",
+  "notif.project_note": "{name} a ajouté une note à {title} : « {testo} »",
   "nav.contatti": "Demandes de contact",
   "account.contatti.errore": "Ça n'a pas marché. Réessaie.",
   "ctx.fillImage.clipboard": "Depuis le presse-papiers",

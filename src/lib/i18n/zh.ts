@@ -2662,6 +2662,7 @@ export const zh: Record<TranslationKey, string> = {
   "account.contatti.salvato": "选择已保存",
   "notif.contatto_richiesta": "{name} 给你发来了联系请求",
   "notif.contatto_accettato": "{name} 接受了你的联系请求",
+  "notif.project_note": "{name} 在「{title}」中添加了一条备注：“{testo}”",
   "nav.contatti": "联系请求",
   "account.contatti.errore": "没有成功。再试一次。",
   "ctx.fillImage.clipboard": "从剪贴板",

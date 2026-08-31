@@ -2750,6 +2750,7 @@ export const ga: Record<TranslationKey, string> = {
   "account.contatti.salvato": "Rogha sábháilte",
   "notif.contatto_richiesta": "Sheol {name} iarratas teagmhála chugat",
   "notif.contatto_accettato": "Ghlac {name} le d'iarratas teagmhála",
+  "notif.project_note": "Chuir {name} nóta le {title}: «{testo}»",
   "nav.contatti": "Iarratais teagmhála",
   "account.contatti.errore": "Níor oibrigh sé. Bain triail eile as.",
   "ctx.fillImage.clipboard": "Ón ngearrthaisce",

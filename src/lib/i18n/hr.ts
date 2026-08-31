@@ -2750,6 +2750,7 @@ export const hr: Record<TranslationKey, string> = {
   "account.contatti.salvato": "Odabir spremljen",
   "notif.contatto_richiesta": "{name} ti je poslao zahtjev za kontakt",
   "notif.contatto_accettato": "{name} je prihvatio tvoj zahtjev za kontakt",
+  "notif.project_note": "{name} je dodao bilješku na {title}: „{testo}“",
   "nav.contatti": "Zahtjevi za kontakt",
   "account.contatti.errore": "Nije uspjelo. Pokušaj ponovno.",
   "ctx.fillImage.clipboard": "Iz međuspremnika",

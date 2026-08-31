@@ -15,6 +15,11 @@ import { zValidator } from "@hono/zod-validator";
 
 import { db } from "@/db/drizzle";
 import { projectNotes } from "@/db/schema";
+import { getProjectName } from "@/lib/server/project-team";
+import {
+  destinatariNota,
+  notificaNotaDiProgetto,
+} from "@/lib/server/notifica-note";
 
 const app = new Hono()
   .get(
@@ -68,6 +73,25 @@ const app = new Hono()
             updatedAt: new Date(),
           })
           .returning();
+        // VOCE 170 — in un progetto condiviso la nota riguarda tutti: un
+        // avviso in campanella per ogni altro collaboratore, mai per chi
+        // l'ha scritta. Progetto solitario = nessun destinatario = nulla.
+        // L'avviso non fa mai fallire il salvataggio: è un di più.
+        try {
+          const [titolo, destinatari] = await Promise.all([
+            getProjectName(projectId),
+            destinatariNota(projectId, auth.token.id),
+          ]);
+          await notificaNotaDiProgetto({
+            projectId,
+            actorId: auth.token.id,
+            testo: text,
+            titolo,
+            destinatari,
+          });
+        } catch {
+          /* la campanella non spegne il taccuino */
+        }
         return c.json({ data: data[0] });
       } catch {
         return c.json({ error: "unavailable" }, 503);

@@ -2750,6 +2750,7 @@ export const es: Record<TranslationKey, string> = {
   "account.contatti.salvato": "Elección guardada",
   "notif.contatto_richiesta": "{name} te ha enviado una solicitud de contacto",
   "notif.contatto_accettato": "{name} ha aceptado tu solicitud de contacto",
+  "notif.project_note": "{name} añadió una nota a {title}: «{testo}»",
   "nav.contatti": "Solicitudes de contacto",
   "account.contatti.errore": "No ha funcionado. Inténtalo otra vez.",
   "ctx.fillImage.clipboard": "Desde el portapapeles",

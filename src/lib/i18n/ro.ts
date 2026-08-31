@@ -2750,6 +2750,7 @@ export const ro: Record<TranslationKey, string> = {
   "account.contatti.salvato": "Alegere salvată",
   "notif.contatto_richiesta": "{name} ți-a trimis o cerere de contact",
   "notif.contatto_accettato": "{name} ți-a acceptat cererea de contact",
+  "notif.project_note": "{name} a adăugat o notă la {title}: „{testo}”",
   "nav.contatti": "Cereri de contact",
   "account.contatti.errore": "Nu a mers. Încearcă din nou.",
   "ctx.fillImage.clipboard": "Din clipboard",

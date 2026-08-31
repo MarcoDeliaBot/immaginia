@@ -2750,6 +2750,7 @@ export const mt: Record<TranslationKey, string> = {
   "account.contatti.salvato": "L-għażla ġiet issejvjata",
   "notif.contatto_richiesta": "{name} bagħatlek talba ta' kuntatt",
   "notif.contatto_accettato": "{name} aċċetta t-talba ta' kuntatt tiegħek",
+  "notif.project_note": "{name} żied nota fuq {title}: «{testo}»",
   "nav.contatti": "Talbiet ta' kuntatt",
   "account.contatti.errore": "Ma rnexxiex. Erġa' pprova.",
   "ctx.fillImage.clipboard": "Mill-clipboard",

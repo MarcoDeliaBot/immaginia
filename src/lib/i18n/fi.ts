@@ -2750,6 +2750,7 @@ export const fi: Record<TranslationKey, string> = {
   "account.contatti.salvato": "Valinta tallennettu",
   "notif.contatto_richiesta": "{name} lähetti sinulle yhteydenottopyynnön",
   "notif.contatto_accettato": "{name} hyväksyi yhteydenottopyyntösi",
+  "notif.project_note": "{name} lisäsi muistiinpanon kohteeseen {title}: ”{testo}”",
   "nav.contatti": "Yhteydenottopyynnöt",
   "account.contatti.errore": "Ei onnistunut. Yritä uudelleen.",
   "ctx.fillImage.clipboard": "Leikepöydältä",

@@ -2750,6 +2750,7 @@ export const eu: Record<TranslationKey, string> = {
   "account.contatti.salvato": "Aukera gordeta",
   "notif.contatto_richiesta": "{name} erabiltzaileak kontaktu-eskaera bat bidali dizu",
   "notif.contatto_accettato": "{name} erabiltzaileak zure kontaktu-eskaera onartu du",
+  "notif.project_note": "{name} ohar bat gehitu du {title}(e)ri: «{testo}»",
   "nav.contatti": "Kontaktu-eskaerak",
   "account.contatti.errore": "Ez du funtzionatu. Saiatu berriro.",
   "ctx.fillImage.clipboard": "Arbeletik",

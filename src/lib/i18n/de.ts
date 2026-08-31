@@ -2750,6 +2750,7 @@ export const de: Record<TranslationKey, string> = {
   "account.contatti.salvato": "Auswahl gespeichert",
   "notif.contatto_richiesta": "{name} hat dir eine Kontaktanfrage geschickt",
   "notif.contatto_accettato": "{name} hat deine Kontaktanfrage angenommen",
+  "notif.project_note": "{name} hat eine Notiz zu {title} hinzugefügt: „{testo}“",
   "nav.contatti": "Kontaktanfragen",
   "account.contatti.errore": "Hat nicht geklappt. Versuch es noch mal.",
   "ctx.fillImage.clipboard": "Aus der Zwischenablage",

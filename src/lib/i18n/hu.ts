@@ -2750,6 +2750,7 @@ export const hu: Record<TranslationKey, string> = {
   "account.contatti.salvato": "Választás elmentve",
   "notif.contatto_richiesta": "{name} kapcsolatfelvételi kérést küldött neked",
   "notif.contatto_accettato": "{name} elfogadta a kapcsolatfelvételi kérésedet",
+  "notif.project_note": "{name} jegyzetet fűzött ahhoz: {title} – „{testo}”",
   "nav.contatti": "Kapcsolatfelvételi kérések",
   "account.contatti.errore": "Nem sikerült. Próbáld újra.",
   "ctx.fillImage.clipboard": "A vágólapról",

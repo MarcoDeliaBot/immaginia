@@ -2662,6 +2662,7 @@ export const ja: Record<TranslationKey, string> = {
   "account.contatti.salvato": "選択を保存しました",
   "notif.contatto_richiesta": "{name} から連絡のリクエストが届きました",
   "notif.contatto_accettato": "{name} があなたの連絡リクエストを承諾しました",
+  "notif.project_note": "{name}が{title}にメモを追加しました：「{testo}」",
   "nav.contatti": "連絡のリクエスト",
   "account.contatti.errore": "うまくいきませんでした。もう一度お試しください。",
   "ctx.fillImage.clipboard": "クリップボードから",

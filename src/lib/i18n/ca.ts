@@ -2750,6 +2750,7 @@ export const ca: Record<TranslationKey, string> = {
   "account.contatti.salvato": "Tria desada",
   "notif.contatto_richiesta": "{name} t'ha enviat una sol·licitud de contacte",
   "notif.contatto_accettato": "{name} ha acceptat la teva sol·licitud de contacte",
+  "notif.project_note": "{name} ha afegit una nota a {title}: «{testo}»",
   "nav.contatti": "Sol·licituds de contacte",
   "account.contatti.errore": "No ha funcionat. Torna-ho a provar.",
   "ctx.fillImage.clipboard": "Des del porta-retalls",

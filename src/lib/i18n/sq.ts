@@ -2747,6 +2747,7 @@ export const sq: Record<TranslationKey, string> = {
   "account.contatti.salvato": "Zgjedhja u ruajt",
   "notif.contatto_richiesta": "{name} të dërgoi një kërkesë kontakti",
   "notif.contatto_accettato": "{name} pranoi kërkesën tënde të kontaktit",
+  "notif.project_note": "{name} shtoi një shënim në {title}: «{testo}»",
   "nav.contatti": "Kërkesa kontakti",
   "account.contatti.errore": "Nuk funksionoi. Provo përsëri.",
   "ctx.fillImage.clipboard": "Nga kujtesa e fragmenteve",

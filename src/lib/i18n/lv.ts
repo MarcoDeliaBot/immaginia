@@ -2750,6 +2750,7 @@ export const lv: Record<TranslationKey, string> = {
   "account.contatti.salvato": "Izvēle saglabāta",
   "notif.contatto_richiesta": "{name} nosūtīja tev saziņas pieprasījumu",
   "notif.contatto_accettato": "{name} pieņēma tavu saziņas pieprasījumu",
+  "notif.project_note": "{name} pievienoja piezīmi {title}: „{testo}“",
   "nav.contatti": "Saziņas pieprasījumi",
   "account.contatti.errore": "Neizdevās. Mēģini vēlreiz.",
   "ctx.fillImage.clipboard": "No starpliktuves",

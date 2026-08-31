@@ -2750,6 +2750,7 @@ export const da: Record<TranslationKey, string> = {
   "account.contatti.salvato": "Valget er gemt",
   "notif.contatto_richiesta": "{name} har sendt dig en kontaktanmodning",
   "notif.contatto_accettato": "{name} har taget imod din kontaktanmodning",
+  "notif.project_note": "{name} tilføjede en note til {title}: »{testo}«",
   "nav.contatti": "Kontaktanmodninger",
   "account.contatti.errore": "Det virkede ikke. Prøv igen.",
   "ctx.fillImage.clipboard": "Fra udklipsholderen",
