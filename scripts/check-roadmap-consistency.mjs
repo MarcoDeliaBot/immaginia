@@ -4863,7 +4863,7 @@ const CODA_CANONICA = [
   // degli stop, radiale e il collegamento della scheda. `pubblica: null`:
   // difetto interno, non una promessa.
   { voce: 186, nome: "tradurre tutto in tutte le lingue", stato: "Tradurre tutto in tutte le lingue partendo dall inglese", pubblica: null },
-  { voce: 188, nome: "libreria delle forme frame", stato: "La libreria delle forme da 8 a molte", pubblica: null },
+
   { voce: 192, nome: "i 17 predefiniti nel database", stato: "I template predefiniti non si possono modificare", pubblica: null },
   { voce: 195, nome: "node crolla nella raccolta rifiuti di V8", stato: "node crolla dentro la raccolta rifiuti di V8", pubblica: null },
   { voce: 238, nome: "libreria di musiche libere", stato: "Una libreria di musiche libere nello Studio Video", pubblica: null },
@@ -4871,7 +4871,7 @@ const CODA_CANONICA = [
   { voce: 248, nome: "condivisione editabile o vista", stato: "Condivisione: solo vista o editabile, lo decide chi condivide", pubblica: null },
   { voce: 254, nome: "espandi immagine", stato: "Espandi immagine: dalla vetrina al vero", pubblica: null },
   { voce: 255, nome: "sezione app nel registro", stato: "La sezione App entra nel registro", pubblica: null },
-  { voce: 256, nome: "sottotitoli automatici", stato: "Sottotitoli automatici nel video", pubblica: null },
+
   { voce: 257, nome: "voce narrante italiana tts", stato: "Voce narrante italiana (TTS) a crediti", pubblica: null },
   { voce: 250, nome: "livelli magici v2", stato: "Livelli Magici V2: da immagine a livelli modificabili", pubblica: null },
   { voce: 258, nome: "foto dei template col nostro generatore", stato: "Le foto dei template col nostro generatore", pubblica: null },
@@ -4884,7 +4884,7 @@ const CODA_CANONICA = [
   { voce: 273, nome: "secondo pacchetto di app vagliato", stato: "Il secondo pacchetto di app dell'operatore: 10 idee vagliate da ZCode", pubblica: null },
   // 30/8: richiesta di Marco del 20/8 rimasta fuori dalla registrazione per colpa
   // di ZCode; entrata in coda alla fusione del 30/8 con la sua carta nell'ordine (112).
-  { voce: 275, nome: "admin gestione template avanzata", stato: "Admin: Gestione template AVANZATA — modifica il contenuto, clona, crea", pubblica: null },
+
   // 30/8: decisione di Marco dopo la segnalazione della riga PSD doppia — resta
   // la riga con l'icona a livelli, il PSD diventa PRO con la corona stile Canva.
   { voce: 276, nome: "export psd solo pro corona", stato: "Export PSD solo PRO, con la corona", pubblica: null },

@@ -164,14 +164,6 @@ const en: ContenutiRoadmap = {
       title: "undefined",
       text: "undefined",
     },
-    {
-      title: "undefined",
-      text: "undefined",
-    },
-    {
-      title: "Advanced template management in Admin",
-      text: "Edit the content of built-in templates, clone them and create new ones — no longer read-only files.",
-    },
   ],
 };
 
@@ -274,14 +266,6 @@ const it: ContenutiRoadmap = {
     {
       title: "undefined",
       text: "undefined",
-    },
-    {
-      title: "undefined",
-      text: "undefined",
-    },
-    {
-      title: "Gestione template avanzata nell’Admin",
-      text: "Modificare il contenuto dei template predefiniti, clonarli e crearne di nuovi — non più file di sola lettura.",
     },
   ],
 };

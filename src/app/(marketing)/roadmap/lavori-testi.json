@@ -153,6 +153,10 @@
    "en": "Empty photo frames show a clear pictogram, so you can tell at a glance where a photo goes",
    "it": "Le cornici vuote mostrano un pittogramma chiaro: si vede al volo dove va una foto"
   },
+  "188": {
+   "en": "The shape library grows to 60 shapes in six groups — arrows, stars, waves, frames, separators — with search that forgives typos and accents.",
+   "it": "La libreria delle forme cresce a 60 forme in sei gruppi — frecce, stelle, onde, cornici, separatrici — con la ricerca che perdona errori e accenti."
+  },
   "190": {
    "en": "A save that fails now leaves a visible trace instead of failing silently",
    "it": "Un salvataggio che non riesce lascia una traccia visibile invece di fallire in silenzio"
@@ -269,6 +273,10 @@
    "en": "Hovering the Present and Share buttons shows the classic tooltip with the full action name",
    "it": "Passando col mouse su Presenta e Condividi compare il classico tooltip con il nome completo dell'azione"
   },
+  "256": {
+   "en": "Automatic video subtitles: real transcription on our own server, you review the lines before applying, and they burn into the exported video.",
+   "it": "Sottotitoli automatici per il video: trascrizione vera sul nostro server, rivedi le battute prima di applicarle e vengono incise nel video esportato."
+  },
   "263": {
    "en": "When you publish, the toast now carries the quick link to the published project.",
    "it": "Quando pubblichi, il toast ora porta il link veloce al progetto pubblicato."
@@ -300,6 +308,10 @@
   "274": {
    "en": "Keyboard shortcuts now open from the ? help menu, together with the other help entries — no more dedicated button on the toolbar",
    "it": "Le scorciatoie da tastiera si aprono ora dal menu ? di aiuto, insieme alle altre voci — niente più bottone dedicato sulla barra"
+  },
+  "275": {
+   "en": "Advanced template management: edit the content of built-in templates (with a clear warning), clone them, and create new ones — all from the admin panel.",
+   "it": "Gestione template avanzata: modifica il contenuto dei template predefiniti (con avviso chiaro), clonali e creane di nuovi — tutto dal pannello Admin."
   },
   "L10": {
    "en": "A music engine for original soundtracks, built on an open model with a verified licence",
@@ -515,30 +527,10 @@
   },
   {
    "voci": [
-    "256"
-   ],
-   "en": "Automatic subtitles: your video's speech becomes editable, synchronized captions without uploading the video anywhere",
-   "it": "Sottotitoli automatici: il parlato del tuo video diventa didascalie sincronizzate e modificabili, senza caricare il video da nessuna parte"
-  },
-  {
-   "voci": [
     "261"
    ],
    "en": "A much bigger template catalog: real categories like social posts, CVs, menus and flyers, designed on our fonts and colors with real photos inside",
    "it": "Un catalogo template molto più grande: categorie vere come post social, CV, menu e volantini, disegnati sui nostri font e colori con foto vere dentro"
-  },
-  {
-   "voci": [
-    "275"
-   ],
-   "en": {
-    "title": "Advanced template management in Admin",
-    "text": "Edit the content of built-in templates, clone them and create new ones — no longer read-only files."
-   },
-   "it": {
-    "title": "Gestione template avanzata nell’Admin",
-    "text": "Modificare il contenuto dei template predefiniti, clonarli e crearne di nuovi — non più file di sola lettura."
-   }
   }
  ]
 }

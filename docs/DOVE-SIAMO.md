@@ -27,7 +27,7 @@
 
 | Totale attivo | Non iniziate | Parziali | In lavorazione | Bloccate | Posso farle io | Condivise/esterne |
 |---:|---:|---:|---:|---:|---:|---:|
-| **124** | **27** | **76** | **2** | **19** | **83** | **41** |
+| **121** | **24** | **76** | **2** | **19** | **80** | **41** |
 
 ## Lista operativa completa, in ordine di priorità
 
@@ -134,32 +134,29 @@
 | **99** | 🟡 **PARZIALE** | 🤖 Io | **183** | **URL localizzate per ogni pagina, funzione ed elemento — *principio detto da Marco il 19/8 dopo aver letto la roadmap pubblica: «Immaginia non è un prodotto italiano»*** | Resta (ed è il principio): ogni altra pagina, funzione ed elemento — le pagine-strumento italiane (/prezzi, /genera-immagini…) vanno portate allo stesso trattamento, una tranche per area. |
 | **100** | 🟡 **PARZIALE** | 🤖 Io | **184** | **Programma Creator — proposta economica (INTERNA) — *richiesta di Marco il 19/8: «proposte serie… ma non devi scrivere cose private al pubblico»*** | Stato: 🔴 PROPOSTA, aspetta le decisioni di Marco. Tipi: 🔧 decisione di prodotto + economia. La pagina pubblica ora racconta filosofia, che cosa ci sarà e quando; il denaro sta qui. A · Fondo Creator trimestrale: si… |
 | **101** | 🟡 **PARZIALE** | 🤖 Io | **186** | **Tradurre tutto in tutte le lingue — *ordinato da Marco il 19/8: «la roadmap pubblica deve essere tradotta in tutte le lingue, parti dall'inglese»*** | Il gate di coerenza guadagna 4 controlli: le tre liste devono avere lo stesso numero di voci in ogni lingua — il tipo TypeScript garantisce le chiavi, non le lunghezze — e il ripiego deve puntare a en. |
-| **102** | 🔴 **NON INIZIATA** | 🤖 Io | **188** | **La libreria delle forme: da 8 a molte — *ordinata da Marco il 19/8: «da lidojs.com che trovi su github ruba tutti i temi dei frame»*** | La prima: ogni forma nuova sarà un fabric.Path e passerà per la stessa strada, quindi la prova sul rimpicciolimento va estesa alle forme nuove, non ripetuta a mano. |
-| **103** | 🔴 **NON INIZIATA** | 🤖 Io | **192** | **I 17 template predefiniti vivono nel codice e non si possono modificare — *chiesta da Marco il 20/8*** | Criteri di accettazione: i 17 compaiono in Gestione template e si modificano come gli altri; ⚠️ le pagine pubbliche che già esistono non si sdoppiano — gli indirizzi /modelli/<categoria>/<slug> devono restare quelli, o… |
-| **104** | 🔴 **NON INIZIATA** | 🤖 Io | **195** | **node muore dentro la raccolta rifiuti di V8 su questo computer — *misurata il 20/8 leggendo i due core dump*** | L'HARDWARE NON È ESCLUSO, e va detto: questo è un i5-1135G7 con memoria senza ECC, quindi un errore di memoria silenzioso non lascerebbe traccia. |
-| **105** | ⛔ **BLOCCATA** | 🤝 Io + Marco | **199** | **La carta delle pagine pubbliche resta chiara anche di notte — *misurata il 22/8 dalla sonda del contrasto, appena le e' stato dato un occhio notturno*** | Misurato in un browser vero: in tema notte il token --background diventa 250 42% 11%, ma getComputedStyle(document.body).backgroundColor resta rgb(250, 248, 245). |
-| **106** | ⛔ **BLOCCATA** | 🤝 Io + Marco | **200** | **Il pulsante «Continua» si cancella sotto il mouse — *misurata il 22/8 sul cruscotto, compositando l'alfa a mano*** | Criteri di accettazione: sull'hover la scritta resta sopra 4,5 in tutti e due i temi, misurata compositando l'alfa a mano e non con getComputedStyle; e l'hover scurisce invece di schiarire, come vuole la regola della… |
-| **107** | ⛔ **BLOCCATA** | 🤝 Io + Marco | **201** | **L'intestazione del pannello d'aiuto non segue il tema — *misurata il 22/8, trovata per strada mentre si riparava il suo hover*** | E' anche il motivo per cui la riparazione dell'hover del 22/8 e' arrivata solo a 5,71 di notte: il difetto e' a monte dell'hover, e va detto invece di sembrare un lavoro fatto a meta'. |
-| **108** | 🟡 **PARZIALE** | 🤖 Io | **238** | **Una libreria di musiche libere nello Studio Video — *da Polotno, chiesta da Marco il 26/8*** | Stato: 🟡 PARZIALE — codice completo e provato, resta il collaudo sul vivo (ricevuta 29/8). |
-| **109** | 🔴 **NON INIZIATA** | 🤖 Io | **246** | **Il censimento delle app: cosa esiste gratis e come entra da noi — *ricerca chiesta da Marco il 28/8*** | Primo seme raccolto: la consegna stampa è PDF export (ce l'abbiamo) + API di fulfillment (Lulu: API gratuita, SDK ufficiale su GitHub) — la decisione economica sul partner resta di Marco. |
-| **110** | 🔴 **NON INIZIATA** | 🤖 Io | **248** | **Condivisione: solo vista o editabile — *chiesta da Marco il 28/8, solo utenti paganti*** | Il confine pesante: un link editabile apre la scrittura a sconosciuti — servono token di modifica revocabili, attribuzione delle modifiche (chi ha cambiato cosa), la decisione sui limiti del piano e la revoca senza… |
-| **111** | 🔴 **NON INIZIATA** | 🤖 Io | **254** | **Espandi immagine (outpainting) — *chiesta da Marco il 29/8; sbloccata il 30/8*** | Stato: 🔴 NON INIZIATA — SBLLOCCATA. Tipi: ✨ nuova implementazione · 🤖 AI. Decisioni di Marco (30/8): modello FLUX.1 Fill [dev] via API Replicate ($0,04/immagine — ⚠️ pesi non commerciali: SOLO API, mai self-host);… |
-| **112** | 🟡 **PARZIALE** | 🤖 Io | **255** | **La sezione App entra nel registro — *verificato da ZCode il 29/8: pannello esistente ma non registrato*** | Prove: la smoke resta verde a ogni card nuova. |
-| **113** | 🔴 **NON INIZIATA** | 🤖 Io | **256** | **Sottotitoli automatici — *dalla ricerca repo di Marco il 29/8*** | Stato: 🔴 NON INIZIATA. Tipi: ✨ nuova implementazione · 🎬 video. faster-whisper (MIT, trascrizione con timestamp) + WebAV (MIT, composizione browser): sottotitoli automatici nello Studio Video, testo modificabile, stile… |
-| **114** | 🔴 **NON INIZIATA** | 🤖 Io | **257** | **Voce narrante italiana (TTS) a crediti — *dalla ricerca repo di Marco il 29/8*** | Fuori confine: la clonazione di voce (consenso, anti-impersonazione) è una voce a parte e va da Marco. |
-| **115** | 🔵 **IN LAVORAZIONE** | 🤖 Io | **250** | **Livelli Magici V2 — *voce di Marco; pipeline decisa il 29/8*** | Stato: 🔵 IN LAVORAZIONE (gemella). Tipi: ✨ nuova implementazione · 🤖 AI. Pipeline decisa da Marco: Grounded SAM 2 → Qwen-Image-Layered → Qwen-Image-Edit, con il controllo di riconciliazione (ogni oggetto inventariato… |
-| **116** | 🟡 **PARZIALE** | 🤖 Io | **258** | **Le foto dei template col nostro generatore — *autorizzazione di Marco il 29/8*** | Stato: 🔴 NON INIZIATA. Tipi: ✨ nuova implementazione · 🖼️ contenuti. ~20 foto generate col nostro generatore (Fotografia, proporzioni dello slot, niente testo/volti/loghi) per i template piatti della voce 233,… |
-| **117** | 🔴 **NON INIZIATA** | 🤖 Io | **261** | **Il catalogo template si espande a categorie di mercato, generato a griglia — *da Marco il 29/8*** | Stato: 🔴 NON INIZIATA. Tipi: ✨ nuova implementazione · 🎨 miglioramento grafico/UX. Generatore a griglia puro (categoria × layout × coppie × palette × archetipo × slot foto), ~60 template nuovi in ~12 categorie di… |
-| **118** | 🔴 **NON INIZIATA** | 🤖 Io | **273** | **Il secondo pacchetto di app: 10 idee vagliate — *dall'operatore, 30/8*** | Stato: 🔴 NON INIZIATA (pacchetto-voce: le 4 valide diventano voci proprie quando programmate). Tipi: 📋 piano · ✨ nuove implementazioni. Le NUOVE: (a) archivio intelligente — ricerca foto/video/progetti per testo, tag e… |
-| **119** | 🔴 **NON INIZIATA** | 🤖 Io | **269** | **Le app dell'Hub: nucleo condiviso e roadmap successive — *dalla ricerca app dell'operatore, 30/8*** | Stato: 🔴 NON INIZIATA — contiene le decisioni di architettura di Marco. Tipi: 📋 piano · 🤝 collaborazione. Boards/Moodboard (Excalidraw vs template nostro), Brief creativo (Yjs+Y-Sweet vs Hocuspocus — WebSocket… |
-| **120** | 🟡 **PARZIALE** | 🤖 Io | **264** | **Admin, stili di testo: anteprima in tempo reale e sezione collassabile — *IMPORTANTISSIMO, da Marco il 30/8 con screenshot*** | Nell'editor dello stile (admin-text-styles-section.tsx): anteprima live di titolo e corpo con i font self-hosted veri aggiornata a ogni modifica (idealmente con campi strutturati: select font, pesi, color picker,… |
-| **121** | 🟡 **PARZIALE** | 🤖 Io | **271** | **FreeFrame: revisione video self-hosted, servizio separato — *decisione di Marco il 30/8: si installa ora, lo fa Claude Code*** | Stato: 🔴 NON INIZIATA. Tipi: ✨ nuova implementazione · 🎬 video · 🤝 collaborazione. Deploy self-hosted di FreeFrame (MIT) come servizio ISOLATO (niente dentro il monolite: se si rompe, Immaginia non sa nemmeno chi è),… |
-| **122** | 🔴 **NON INIZIATA** | 🤖 Io | **275** | **Admin: Gestione template AVANZATA — *chiesta da Marco il 20/8, mai registrata*** | Stato: 🔴 NON INIZIATA. Tipi: ✅ nuova implementazione · 🔧 Admin. L'Admin gestisce i metadati ma NON il contenuto. Tre operazioni: (1) Modifica il contenuto — apri il template nell'editor dall'Admin, modifichi, salvi →… |
-| **123** | 🔴 **NON INIZIATA** | 🤖 Io | **276** | **Export PSD solo PRO, con la corona — *deciso da Marco il 30/8*** | Col beta aperta il server dice «attivo» a tutti: la corona non si vede e il PSD resta aperto, com'è già per i template Pro — quando la beta si chiude il cancello si stringe da solo. |
-| **124** | 🔴 **NON INIZIATA** | 🤖 Io | **277** | **Composizioni di testo a più livelli — *volute da Marco*** | Si costruisce dall'Admin accanto agli stili di testo esistenti (admin-text-styles-section.tsx, rotte admin-text-styles.ts) e viaggia sugli stessi binari delle voci 192/264 (json valido, anteprima vera, ripiego dichiarato… |
+| **102** | 🔴 **NON INIZIATA** | 🤖 Io | **192** | **I 17 template predefiniti vivono nel codice e non si possono modificare — *chiesta da Marco il 20/8*** | Criteri di accettazione: i 17 compaiono in Gestione template e si modificano come gli altri; ⚠️ le pagine pubbliche che già esistono non si sdoppiano — gli indirizzi /modelli/<categoria>/<slug> devono restare quelli, o… |
+| **103** | 🔴 **NON INIZIATA** | 🤖 Io | **195** | **node muore dentro la raccolta rifiuti di V8 su questo computer — *misurata il 20/8 leggendo i due core dump*** | L'HARDWARE NON È ESCLUSO, e va detto: questo è un i5-1135G7 con memoria senza ECC, quindi un errore di memoria silenzioso non lascerebbe traccia. |
+| **104** | ⛔ **BLOCCATA** | 🤝 Io + Marco | **199** | **La carta delle pagine pubbliche resta chiara anche di notte — *misurata il 22/8 dalla sonda del contrasto, appena le e' stato dato un occhio notturno*** | Misurato in un browser vero: in tema notte il token --background diventa 250 42% 11%, ma getComputedStyle(document.body).backgroundColor resta rgb(250, 248, 245). |
+| **105** | ⛔ **BLOCCATA** | 🤝 Io + Marco | **200** | **Il pulsante «Continua» si cancella sotto il mouse — *misurata il 22/8 sul cruscotto, compositando l'alfa a mano*** | Criteri di accettazione: sull'hover la scritta resta sopra 4,5 in tutti e due i temi, misurata compositando l'alfa a mano e non con getComputedStyle; e l'hover scurisce invece di schiarire, come vuole la regola della… |
+| **106** | ⛔ **BLOCCATA** | 🤝 Io + Marco | **201** | **L'intestazione del pannello d'aiuto non segue il tema — *misurata il 22/8, trovata per strada mentre si riparava il suo hover*** | E' anche il motivo per cui la riparazione dell'hover del 22/8 e' arrivata solo a 5,71 di notte: il difetto e' a monte dell'hover, e va detto invece di sembrare un lavoro fatto a meta'. |
+| **107** | 🟡 **PARZIALE** | 🤖 Io | **238** | **Una libreria di musiche libere nello Studio Video — *da Polotno, chiesta da Marco il 26/8*** | Stato: 🟡 PARZIALE — codice completo e provato, resta il collaudo sul vivo (ricevuta 29/8). |
+| **108** | 🔴 **NON INIZIATA** | 🤖 Io | **246** | **Il censimento delle app: cosa esiste gratis e come entra da noi — *ricerca chiesta da Marco il 28/8*** | Primo seme raccolto: la consegna stampa è PDF export (ce l'abbiamo) + API di fulfillment (Lulu: API gratuita, SDK ufficiale su GitHub) — la decisione economica sul partner resta di Marco. |
+| **109** | 🔴 **NON INIZIATA** | 🤖 Io | **248** | **Condivisione: solo vista o editabile — *chiesta da Marco il 28/8, solo utenti paganti*** | Il confine pesante: un link editabile apre la scrittura a sconosciuti — servono token di modifica revocabili, attribuzione delle modifiche (chi ha cambiato cosa), la decisione sui limiti del piano e la revoca senza… |
+| **110** | 🔴 **NON INIZIATA** | 🤖 Io | **254** | **Espandi immagine (outpainting) — *chiesta da Marco il 29/8; sbloccata il 30/8*** | Stato: 🔴 NON INIZIATA — SBLLOCCATA. Tipi: ✨ nuova implementazione · 🤖 AI. Decisioni di Marco (30/8): modello FLUX.1 Fill [dev] via API Replicate ($0,04/immagine — ⚠️ pesi non commerciali: SOLO API, mai self-host);… |
+| **111** | 🟡 **PARZIALE** | 🤖 Io | **255** | **La sezione App entra nel registro — *verificato da ZCode il 29/8: pannello esistente ma non registrato*** | Prove: la smoke resta verde a ogni card nuova. |
+| **112** | 🔴 **NON INIZIATA** | 🤖 Io | **257** | **Voce narrante italiana (TTS) a crediti — *dalla ricerca repo di Marco il 29/8*** | Fuori confine: la clonazione di voce (consenso, anti-impersonazione) è una voce a parte e va da Marco. |
+| **113** | 🔵 **IN LAVORAZIONE** | 🤖 Io | **250** | **Livelli Magici V2 — *voce di Marco; pipeline decisa il 29/8*** | Stato: 🔵 IN LAVORAZIONE (gemella). Tipi: ✨ nuova implementazione · 🤖 AI. Pipeline decisa da Marco: Grounded SAM 2 → Qwen-Image-Layered → Qwen-Image-Edit, con il controllo di riconciliazione (ogni oggetto inventariato… |
+| **114** | 🟡 **PARZIALE** | 🤖 Io | **258** | **Le foto dei template col nostro generatore — *autorizzazione di Marco il 29/8*** | Stato: 🔴 NON INIZIATA. Tipi: ✨ nuova implementazione · 🖼️ contenuti. ~20 foto generate col nostro generatore (Fotografia, proporzioni dello slot, niente testo/volti/loghi) per i template piatti della voce 233,… |
+| **115** | 🔴 **NON INIZIATA** | 🤖 Io | **261** | **Il catalogo template si espande a categorie di mercato, generato a griglia — *da Marco il 29/8*** | Stato: 🔴 NON INIZIATA. Tipi: ✨ nuova implementazione · 🎨 miglioramento grafico/UX. Generatore a griglia puro (categoria × layout × coppie × palette × archetipo × slot foto), ~60 template nuovi in ~12 categorie di… |
+| **116** | 🔴 **NON INIZIATA** | 🤖 Io | **273** | **Il secondo pacchetto di app: 10 idee vagliate — *dall'operatore, 30/8*** | Stato: 🔴 NON INIZIATA (pacchetto-voce: le 4 valide diventano voci proprie quando programmate). Tipi: 📋 piano · ✨ nuove implementazioni. Le NUOVE: (a) archivio intelligente — ricerca foto/video/progetti per testo, tag e… |
+| **117** | 🔴 **NON INIZIATA** | 🤖 Io | **269** | **Le app dell'Hub: nucleo condiviso e roadmap successive — *dalla ricerca app dell'operatore, 30/8*** | Stato: 🔴 NON INIZIATA — contiene le decisioni di architettura di Marco. Tipi: 📋 piano · 🤝 collaborazione. Boards/Moodboard (Excalidraw vs template nostro), Brief creativo (Yjs+Y-Sweet vs Hocuspocus — WebSocket… |
+| **118** | 🟡 **PARZIALE** | 🤖 Io | **264** | **Admin, stili di testo: anteprima in tempo reale e sezione collassabile — *IMPORTANTISSIMO, da Marco il 30/8 con screenshot*** | Nell'editor dello stile (admin-text-styles-section.tsx): anteprima live di titolo e corpo con i font self-hosted veri aggiornata a ogni modifica (idealmente con campi strutturati: select font, pesi, color picker,… |
+| **119** | 🟡 **PARZIALE** | 🤖 Io | **271** | **FreeFrame: revisione video self-hosted, servizio separato — *decisione di Marco il 30/8: si installa ora, lo fa Claude Code*** | Stato: 🔴 NON INIZIATA. Tipi: ✨ nuova implementazione · 🎬 video · 🤝 collaborazione. Deploy self-hosted di FreeFrame (MIT) come servizio ISOLATO (niente dentro il monolite: se si rompe, Immaginia non sa nemmeno chi è),… |
+| **120** | 🔴 **NON INIZIATA** | 🤖 Io | **276** | **Export PSD solo PRO, con la corona — *deciso da Marco il 30/8*** | Col beta aperta il server dice «attivo» a tutti: la corona non si vede e il PSD resta aperto, com'è già per i template Pro — quando la beta si chiude il cancello si stringe da solo. |
+| **121** | 🔴 **NON INIZIATA** | 🤖 Io | **277** | **Composizioni di testo a più livelli — *volute da Marco*** | Si costruisce dall'Admin accanto agli stili di testo esistenti (admin-text-styles-section.tsx, rotte admin-text-styles.ts) e viaggia sugli stessi binari delle voci 192/264 (json valido, anteprima vera, ripiego dichiarato… |
 
 <details>
-<summary><strong>Apri i dettagli completi delle 124 attività</strong></summary>
+<summary><strong>Apri i dettagli completi delle 121 attività</strong></summary>
 
 ### 1 · 132 · Modalità giorno/notte unica in tutto il sito — *chiesta da Marco il 13/8 dopo il collaudo di /roadmap*
 
@@ -1201,17 +1198,7 @@
 
 ---
 
-### 102 · 188 · La libreria delle forme: da 8 a molte — *ordinata da Marco il 19/8: «da lidojs.com che trovi su github ruba tutti i temi dei frame»*
-
-**🔴 NON INIZIATA** · **🤖 Io**
-
-**Prossimo passo:** La prima: ogni forma nuova sarà un fabric.Path e passerà per la stessa strada, quindi la prova sul rimpicciolimento va estesa alle forme nuove, non ripetuta a mano.
-
-**Confine completo:** Stato: 🔴 NON INIZIATA. Tipi: ✨ nuova implementazione. Misurato: il catalogo è di 44 frame — 8 forme (BASE_FRAMES: cerchio, arrotondato, blob, pennellata, arco, stella, cuore, esagono) più 36 lettere e cifre generate da Montserrat 900. ⛔ DUE COSE LA BLOCCAVANO: la prima è sciolta dal 20/8, la seconda no. (a) Il bug #168 — ✅ SCIOLTO il 20/8. Non era la normalizzazione a funzionare in un verso solo: per un fabric.Path larghezza e altezza sono solo il riquadro delle maniglie, e al rilascio la sagoma tornava alla misura naturale del tracciato. Corretto incorporando la scala nei comandi del tracciato, e coperto da e2e/test-cornice-inchiostro.mjs (21 verifiche sui pixel dipinti, 5/21 sul codice vecchio). ⚠️ Due conseguenze dirette per questa voce. La prima: ogni forma nuova sarà un fabric.Path e passerà per la stessa strada, quindi la prova sul rimpicciolimento va estesa alle forme nuove, non ripetuta a mano. La seconda: il criterio «si rimpicciolisce» qui sotto ora ha un modo di essere verificato che non mente — si contano i pixel, non il riquadro. (b) La licenza. Verificato il 19/8: github.com/lidojs/canva-clone non ha un file LICENSE; il README dice solo che *loro* non hanno debiti verso terzi. Un repository pubblico senza licenza è, per impostazione predefinita, *tutti i diritti riservati*. Copiarne i path va contro la regola 7 di CLAUDE.md, scritta da Marco. ⚠️ La deroga può darla solo Marco, e finché non la dà si segue la strada qui sotto — che ottiene lo stesso risultato. La strada: la tassonomia si guarda liberamente (quali famiglie servono è un'idea, non un'espressione protetta): geometriche, organiche, pennellate, strappi, etichette, cornici fotografiche, archi, cuori e gocce. Metà delle nostre otto forme è già generata da funzioni — starPath calcola le punte con seno e coseno, hexPath idem: nessuna è stata copiata da nessuno, e la stessa strada copre tutte le geometriche e, con Bézier parametriche, blob e gocce. Per pennellate e strappi si attinge solo a raccolte con licenza esplicita CC0 o MIT. Criteri di accettazione: almeno 40 forme non-lettera (da 8 a 48, oltre 84 in tutto); ogni forma dichiara la sua origine — generata da noi, oppure fonte e licenza, scritte accanto alla definizione; un controllo automatico rifiuta una forma senza provenienza (la regola senza cancello non è una regola); categorie nel pannello, non un elenco piatto da 84 voci; ogni forma passa quattro prove — path chiuso e valido, riempimento in cover, si rimpicciolisce (#168), export vettoriale; il tetto sul peso dell'editor (rel. 75) deve dirlo se non ci stanno, non scoprirlo dopo. Confini: non cambia il motore delle maschere, non tocca le 12.294 icone né i 100 sticker. Collegamenti: 187, #168 ⛔ *blocca questa*, #169, #172, #138. ⚠️ Due cose storte trovate misurando, e una correzione del 20/8. (1) Il 19/8 avevo scritto che *il* commento in frame-shapes.ts rimanda alla voce «#76», che in ROADMAP.md non esiste. Rimisurato il 20/8: non e' un commento, sono undici, in otto file (frame-shapes.ts, editor-shape-factories.ts, shapes.ts, text-presets.ts, builtin-templates.ts, use-editor.ts, qr-sidebar.tsx, text-sidebar.tsx), che rimandano alle voci #75, #76, #77, #78, #79. Le prime tre non esistono; #78 e #79 esistono ma parlano d'altro (la 79 e' «il cestino si svuota da solo dopo 60 giorni»): un rimando che porta alla scheda sbagliata e' peggio di uno rotto, perche' sembra funzionare. ⚠️ Non sono stati corretti il 20/8: sistemarli dentro la correzione di un bug avrebbe mescolato otto file estranei a una riga di cura. Vanno fatti in un passaggio loro. (2) Scrivevo anche che «LidoJS» compare zero volte in ROADMAP.md: oggi ne compare 6, tutte in questa scheda — cioe' il buco si e' chiuso scrivendola. Resta vero il punto: era il posto esatto in cui una questione di licenza passava inosservata, dichiarata nei commenti del codice e in nessun documento. Bellezza: quaranta path importati e buttati in un elenco piatto sono tecnicamente completi e restano PARZIALE. Il limite non è quante ne abbiamo: è che una persona apra il pannello e in due gesti trovi la forma che aveva in testa.
-
----
-
-### 103 · 192 · I 17 template predefiniti vivono nel codice e non si possono modificare — *chiesta da Marco il 20/8*
+### 102 · 192 · I 17 template predefiniti vivono nel codice e non si possono modificare — *chiesta da Marco il 20/8*
 
 **🔴 NON INIZIATA** · **🤖 Io**
 
@@ -1221,7 +1208,7 @@
 
 ---
 
-### 104 · 195 · node muore dentro la raccolta rifiuti di V8 su questo computer — *misurata il 20/8 leggendo i due core dump*
+### 103 · 195 · node muore dentro la raccolta rifiuti di V8 su questo computer — *misurata il 20/8 leggendo i due core dump*
 
 **🔴 NON INIZIATA** · **🤖 Io**
 
@@ -1231,7 +1218,7 @@
 
 ---
 
-### 105 · 199 · La carta delle pagine pubbliche resta chiara anche di notte — *misurata il 22/8 dalla sonda del contrasto, appena le e' stato dato un occhio notturno*
+### 104 · 199 · La carta delle pagine pubbliche resta chiara anche di notte — *misurata il 22/8 dalla sonda del contrasto, appena le e' stato dato un occhio notturno*
 
 **⛔ BLOCCATA** · **🤝 Io + Marco**
 
@@ -1241,7 +1228,7 @@
 
 ---
 
-### 106 · 200 · Il pulsante «Continua» si cancella sotto il mouse — *misurata il 22/8 sul cruscotto, compositando l'alfa a mano*
+### 105 · 200 · Il pulsante «Continua» si cancella sotto il mouse — *misurata il 22/8 sul cruscotto, compositando l'alfa a mano*
 
 **⛔ BLOCCATA** · **🤝 Io + Marco**
 
@@ -1251,7 +1238,7 @@
 
 ---
 
-### 107 · 201 · L'intestazione del pannello d'aiuto non segue il tema — *misurata il 22/8, trovata per strada mentre si riparava il suo hover*
+### 106 · 201 · L'intestazione del pannello d'aiuto non segue il tema — *misurata il 22/8, trovata per strada mentre si riparava il suo hover*
 
 **⛔ BLOCCATA** · **🤝 Io + Marco**
 
@@ -1261,7 +1248,7 @@
 
 ---
 
-### 108 · 238 · Una libreria di musiche libere nello Studio Video — *da Polotno, chiesta da Marco il 26/8*
+### 107 · 238 · Una libreria di musiche libere nello Studio Video — *da Polotno, chiesta da Marco il 26/8*
 
 **🟡 PARZIALE** · **🤖 Io**
 
@@ -1271,7 +1258,7 @@
 
 ---
 
-### 109 · 246 · Il censimento delle app: cosa esiste gratis e come entra da noi — *ricerca chiesta da Marco il 28/8*
+### 108 · 246 · Il censimento delle app: cosa esiste gratis e come entra da noi — *ricerca chiesta da Marco il 28/8*
 
 **🔴 NON INIZIATA** · **🤖 Io**
 
@@ -1281,7 +1268,7 @@
 
 ---
 
-### 110 · 248 · Condivisione: solo vista o editabile — *chiesta da Marco il 28/8, solo utenti paganti*
+### 109 · 248 · Condivisione: solo vista o editabile — *chiesta da Marco il 28/8, solo utenti paganti*
 
 **🔴 NON INIZIATA** · **🤖 Io**
 
@@ -1291,7 +1278,7 @@
 
 ---
 
-### 111 · 254 · Espandi immagine (outpainting) — *chiesta da Marco il 29/8; sbloccata il 30/8*
+### 110 · 254 · Espandi immagine (outpainting) — *chiesta da Marco il 29/8; sbloccata il 30/8*
 
 **🔴 NON INIZIATA** · **🤖 Io**
 
@@ -1301,7 +1288,7 @@
 
 ---
 
-### 112 · 255 · La sezione App entra nel registro — *verificato da ZCode il 29/8: pannello esistente ma non registrato*
+### 111 · 255 · La sezione App entra nel registro — *verificato da ZCode il 29/8: pannello esistente ma non registrato*
 
 **🟡 PARZIALE** · **🤖 Io**
 
@@ -1311,17 +1298,7 @@
 
 ---
 
-### 113 · 256 · Sottotitoli automatici — *dalla ricerca repo di Marco il 29/8*
-
-**🔴 NON INIZIATA** · **🤖 Io**
-
-**Prossimo passo:** Stato: 🔴 NON INIZIATA. Tipi: ✨ nuova implementazione · 🎬 video. faster-whisper (MIT, trascrizione con timestamp) + WebAV (MIT, composizione browser): sottotitoli automatici nello Studio Video, testo modificabile, stile…
-
-**Confine completo:** Stato: 🔴 NON INIZIATA. Tipi: ✨ nuova implementazione · 🎬 video. faster-whisper (MIT, trascrizione con timestamp) + WebAV (MIT, composizione browser): sottotitoli automatici nello Studio Video, testo modificabile, stile e posizione regolabili, export nell'MP4. Soglia browser dichiarata (Chrome 102+, ~50 KB gzip). Criteri: parlato → sottotitoli sincronizzati modificabili, esportati col video. Prove: e2e su video corto con parlato.
-
----
-
-### 114 · 257 · Voce narrante italiana (TTS) a crediti — *dalla ricerca repo di Marco il 29/8*
+### 112 · 257 · Voce narrante italiana (TTS) a crediti — *dalla ricerca repo di Marco il 29/8*
 
 **🔴 NON INIZIATA** · **🤖 Io**
 
@@ -1331,7 +1308,7 @@
 
 ---
 
-### 115 · 250 · Livelli Magici V2 — *voce di Marco; pipeline decisa il 29/8*
+### 113 · 250 · Livelli Magici V2 — *voce di Marco; pipeline decisa il 29/8*
 
 **🔵 IN LAVORAZIONE** · **🤖 Io**
 
@@ -1341,7 +1318,7 @@
 
 ---
 
-### 116 · 258 · Le foto dei template col nostro generatore — *autorizzazione di Marco il 29/8*
+### 114 · 258 · Le foto dei template col nostro generatore — *autorizzazione di Marco il 29/8*
 
 **🟡 PARZIALE** · **🤖 Io**
 
@@ -1351,7 +1328,7 @@
 
 ---
 
-### 117 · 261 · Il catalogo template si espande a categorie di mercato, generato a griglia — *da Marco il 29/8*
+### 115 · 261 · Il catalogo template si espande a categorie di mercato, generato a griglia — *da Marco il 29/8*
 
 **🔴 NON INIZIATA** · **🤖 Io**
 
@@ -1361,7 +1338,7 @@
 
 ---
 
-### 118 · 273 · Il secondo pacchetto di app: 10 idee vagliate — *dall'operatore, 30/8*
+### 116 · 273 · Il secondo pacchetto di app: 10 idee vagliate — *dall'operatore, 30/8*
 
 **🔴 NON INIZIATA** · **🤖 Io**
 
@@ -1371,7 +1348,7 @@
 
 ---
 
-### 119 · 269 · Le app dell'Hub: nucleo condiviso e roadmap successive — *dalla ricerca app dell'operatore, 30/8*
+### 117 · 269 · Le app dell'Hub: nucleo condiviso e roadmap successive — *dalla ricerca app dell'operatore, 30/8*
 
 **🔴 NON INIZIATA** · **🤖 Io**
 
@@ -1381,7 +1358,7 @@
 
 ---
 
-### 120 · 264 · Admin, stili di testo: anteprima in tempo reale e sezione collassabile — *IMPORTANTISSIMO, da Marco il 30/8 con screenshot*
+### 118 · 264 · Admin, stili di testo: anteprima in tempo reale e sezione collassabile — *IMPORTANTISSIMO, da Marco il 30/8 con screenshot*
 
 **🟡 PARZIALE** · **🤖 Io**
 
@@ -1391,7 +1368,7 @@
 
 ---
 
-### 121 · 271 · FreeFrame: revisione video self-hosted, servizio separato — *decisione di Marco il 30/8: si installa ora, lo fa Claude Code*
+### 119 · 271 · FreeFrame: revisione video self-hosted, servizio separato — *decisione di Marco il 30/8: si installa ora, lo fa Claude Code*
 
 **🟡 PARZIALE** · **🤖 Io**
 
@@ -1401,17 +1378,7 @@
 
 ---
 
-### 122 · 275 · Admin: Gestione template AVANZATA — *chiesta da Marco il 20/8, mai registrata*
-
-**🔴 NON INIZIATA** · **🤖 Io**
-
-**Prossimo passo:** Stato: 🔴 NON INIZIATA. Tipi: ✅ nuova implementazione · 🔧 Admin. L'Admin gestisce i metadati ma NON il contenuto. Tre operazioni: (1) Modifica il contenuto — apri il template nell'editor dall'Admin, modifichi, salvi →…
-
-**Confine completo:** Stato: 🔴 NON INIZIATA. Tipi: ✅ nuova implementazione · 🔧 Admin. L'Admin gestisce i metadati ma NON il contenuto. Tre operazioni: (1) Modifica il contenuto — apri il template nell'editor dall'Admin, modifichi, salvi → catalogo aggiornato; (2) Clona — duplica un template, modifica la copia senza toccare l'originale; (3) Crea nuovo — foglio vuoto → disegni → salvi come template. Ognuna con miniatura rigenerata. Criteri: dal pannello Admin crei, modifichi il contenuto, cloni, elimini — il catalogo pubblica sempre l'ultima versione. Prove: e2e su ogni operazione + salvataggio/riapertura.
-
----
-
-### 123 · 276 · Export PSD solo PRO, con la corona — *deciso da Marco il 30/8*
+### 120 · 276 · Export PSD solo PRO, con la corona — *deciso da Marco il 30/8*
 
 **🔴 NON INIZIATA** · **🤖 Io**
 
@@ -1421,7 +1388,7 @@
 
 ---
 
-### 124 · 277 · Composizioni di testo a più livelli — *volute da Marco*
+### 121 · 277 · Composizioni di testo a più livelli — *volute da Marco*
 
 **🔴 NON INIZIATA** · **🤖 Io**
 
@@ -1517,6 +1484,7 @@ posizione a ciò che resta da fare.
 | ✅ **COMPLETATA** | **169** | **una foto sotto un gruppo di cornici** | CONSEGNATA dalla gemella, fusa da ZCode il 30/8 (43934081): il drop della foto su un gruppo di cornici riconosce il gruppo, la foto copre il gruppo e ogni cornice riceve la sua porzione come pattern della voce 61; foto referenziata non duplicata; unitarie +… |
 | ✅ **COMPLETATA** | **170** | **notifiche sulle note nei progetti condivisi** | CONSEGNATA e fusa da ZCode il 30/8 (59a8129e + 9a8f4421): il salvataggio di una nota avvisa in campanella ogni altro collaboratore (mai l'autore), meta con titolo del progetto e assaggio di 80 caratteri, il clic porta all'editor; unitarie 5/5 e smoke con… |
 | ✅ **COMPLETATA** | **185** | **Il video importato scala proporzionale** | *Chiusa il 27/8 dalla gemella, fusa in main.* |
+| ✅ **COMPLETATA** | **188** | **la libreria delle forme, da 8 a oltre 40** | CONSEGNATA da Gemello 1, fusa da ZCode il 31/8 (4f20ab15→fafdfb68): catalogo forme da 34 a 60 voci di dati puri, gruppi (base, frecce, stelle-poligoni, onde-archi, cornici, separatrici), ricerca senza accenti; le 8 forme esistenti intatte; e2e nell'editor… |
 | ✅ **COMPLETATA** | **196** | **nelle Trame l'anteprima «Aa» non si vede** | CHIUSA il 22/8, in tre commit: 26160621 le quattro trame, 1b1c2d7e il testo nero, a475f884 il cancello che impedisce il ritorno. I quattro riquadri dipingono di nuovo (righe 247, puntini 133, quadretti 250, grana 177 pixel su 7.200, di giorno) e npm run… |
 | ✅ **COMPLETATA** | **197** | **la generazione fallisce sempre: il muro dei 60 secondi** | CHIUSA il 23/8, in due commit fusi con a6bcc931: 20c3706f — si molla a 50 s cronometrati invece di morire a 60 — e 787d4417, che spezza il lavoro in due tempi. La prova: src/app/api/[[...route]]/ai.ts:556 monta POST /generate-image/avvia, che accoda e torna… |
 | ✅ **COMPLETATA** | **198** | **la gerarchia del testo appiattita su cinque pagine** | CHIUSA il 26/8 (ZCode). Due ruoli nuovi della famiglia su-scuro — --su-scuro-testo (slate-300) e --su-scuro-servizio (slate-400) — al posto del grigio del palcoscenico prestato a secondario e terziario insieme. 41 punti di chiamata ricondotti uso per uso su… |
@@ -1544,6 +1512,7 @@ posizione a ciò che resta da fare.
 | ✅ **COMPLETATA** | **243** | **Cornici immagine: stato vuoto «Card Elegant» azzurro** | CHIUSA il 28/8 (ZCode; ricevuta nella voce). Il segnaposto delle cornici vuote è ridisegnato per il capitolato: fondo azzurrino #F7FBFF→#EEF5FF con luce radiale, pittogramma proprietario «foto + plus» (due card sovrapposte con paesaggio, bottone circolare blu,… |
 | ✅ **COMPLETATA** | **252** | **Media: solo Foto, Video, Musica** | CHIUSA il 29/8 (gemella, 950e35ce; verificata da ZCode sul ramo e fusa). Il pannello Media ha esattamente tre schede: Foto, Video, Musica — Icone e Forme sono tornate a Elementi dove vivono, la Musica arriva dalla voce 238. |
 | ✅ **COMPLETATA** | **253** | **Tooltip sui bottoni Presenta e Condividi** | CHIUSA il 29/8 (gemella, 7e32b36a; verificata da ZCode sul ramo e fusa). Tooltip nativo (title) su entrambi i bottoni con la stessa chiave dell'aria-label — zero chiavi nuove — e la prova e2e/smoke-tooltip-bottoni.mjs su hover e focus. |
+| ✅ **COMPLETATA** | **256** | **Sottotitoli automatici nel video** | CONSEGNATA da Gemello 1, fusa da ZCode il 31/8 (fe126092→dc398608): trascrizione self-hosted faster-whisper coi crediti («trascrivi-audio» fra le operazioni care), revisione dei segmenti PRIMA di applicare, burn-in nell'esportazione con prova pixel; e2e VERDE… |
 | ✅ **COMPLETATA** | **260** | **GIF nel menu Esporta (annesso alla famiglia export; PROMPT 4 di Marco, 29/8)** | CONSEGNATA dalla gemella (sul branch gemella/lavoro, in attesa di fusione). Il menu Esporta offre la GIF: documento piatto = la pagina corrente come GIF ferma; documento con animazioni = la GIF animata dell'intero documento, riusando il codificatore LZW della… |
 | ✅ **COMPLETATA** | **263** | **nel toast di pubblicazione, il link veloce per aprire il progetto pubblicato** | CONSEGNATA dalla gemella, fusa da ZCode il 31/8 (ed2c79e8 → 428aadcb): il toast di pubblicazione porta il link diretto a /d/{id}; e2e vera dalla UI (sezione Progetti in anteprima). |
 | ✅ **COMPLETATA** | **266** | **Generazione in serie: un modello + un CSV = cento file pronti** | CONSEGNATA dalla gemella (31/8, branch gemella/lavoro; fusa in main da ZCode il 30/8) — nel menu Scarica c'è «Generazione in serie da CSV»: il progetto aperto è il modello con campi {{campo}} nei testi, il CSV (separatore , o ; dedotto, virgolette e a-capo… |
@@ -1567,6 +1536,7 @@ posizione a ciò che resta da fare.
 | ✅ **COMPLETATA** | **231** | **i quattro errori del 26/8 diventano cancelli** | APERTA E CHIUSA il 26/8 (46e9111e, f9a3c64b, b761a309, 40603a78, cad154e4). Tre pubblicazioni fermate in un giorno, due per errori evitabili; Marco ha chiesto di registrarli perche' non ci si caschi piu', e registrare non basta: un promemoria si ignora, un… |
 | ✅ **COMPLETATA** | **232** | **la cache che nascondeva le riparazioni delle miniature** | APERTA E CHIUSA il 26/8 (e352152c). Misurato oggi in produzione: POST /api/templates/ripara-miniature-seed risponde «righeAggiornate: 23, rimaste: 5», e /modelli ricaricato mostra ancora 8 schede rotte — tre (Post · Beauty, Post · Palestra, Quadrato · Offerta)… |
 | ✅ **COMPLETATA** | **235** | **chi ha Ultra si vedeva scritto «Pro»** | APERTA E CHIUSA il 26/8 (c06eb6ab). Segnalata da Marco con due schermate: il pannello admin diceva Ultra, /account «Piano Pro — Sei un membro Pro. Grazie!». L'admin diceva il vero: i tre rami della scheda (beta / Pro / gratis) non nominavano «ultra» da nessuna… |
+| ✅ **COMPLETATA** | **275** | **Admin: Gestione template AVANZATA — modifica il contenuto, clona, crea** | CONSEGNATA da Gemello 2, fusa da ZCode il 31/8 (2ffd8b56+e6c4e072): modifica con avviso «stai modificando l'originale», clona con suffisso copia e originale intatto, crea nuovo con categoria; rotte dedicate, i18n ×37; e2e del giro completo VERDE alla verifica… |
 | ✅ **COMPLETATA** | **X01** | **Migrazione v53 per recesso e rimborso applicata** | Marco ha eseguito la migrazione dal pannello il 12/8. Il risultato è rimasto 74 voci applicate, ed è corretto: non sono 74 sole tabelle, ma l'inventario misto di tabelle, colonne e marcatori dello schema; recesso_richiesta era già compresa nelle 74. La salute… |
 | ✅ **COMPLETATA** | **X04** | **Collegamento Google e GitHub provato su un account reale** | Il 12/8 ho eseguito uscita e rientro prima con Google e poi con GitHub nella sessione autorizzata. Entrambi hanno ricondotto allo stesso account marco.delia@gmail.com, con lo stesso profilo, piano Pro, stato dei due provider e progetto «Progetto senza titolo»… |
 | ✅ **COMPLETATA** | **X13** | **Colore distruttivo più leggibile — applicato** | Approvato da Marco il 19/8 («SÌ, e subito: un colore d'avviso che non si legge è un difetto di sicurezza»). Token chiaro 45%→40%: misurato dipingendo la superficie vera, il testo d'avviso sulla tinta passa da 4,32 a 5,16; il riquadro auth torna al token… |
