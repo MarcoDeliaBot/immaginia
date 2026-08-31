@@ -167,6 +167,12 @@ const testo = (
     fontSize: Math.round(fontSize),
     textAlign: coppia.align === "center" ? "center" : "left",
     lineHeight: 1.25,
+    // ⚠️ fabric 5 (stylesToArray) legge `styles` a ogni load: senza questa
+    // mappa vuota il loadFromJSON lancia e il caricamento del progetto muore
+    // a metà (trovato in e2e, non nel render: le due strade normalizzano
+    // diversamente). Anche i built-in lo portano sempre.
+    styles: {},
+    textBaseline: "alphabetic",
   });
 
 type Geometria = {
@@ -252,6 +258,8 @@ const oggettiLayout = (g: Geometria): OggettoFabric[] => {
         fontSize: Math.max(14, Math.round(h * 0.018)),
         textAlign: "center",
         lineHeight: 1.2,
+        styles: {},
+        textBaseline: "alphabetic",
       }),
     );
   }
