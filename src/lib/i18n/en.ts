@@ -3,9 +3,6 @@
 // it.ts must mirror every key. Add keys here first.
 
 export const en = {
-  // ── Editor rail (sidebar) ──
-
-  // ── Common ──
   "common.close": "Close",
   "common.add": "Add",
   "common.delete": "Delete",
@@ -18,22 +15,6 @@ export const en = {
   "common.upload": "Upload",
   "common.back": "Back",
   "common.language": "Language",
-
-  // ── Navbar ──
-  // ── Canvas context menu ──
-
-
-  // ── Share ──
-
-  // ── Text sidebar ──
-
-  // ── Shape sidebar ──
-
-  // ── Frames sidebar ──
-
-  // ── Decor sidebar ──
-
-  // ── Images sidebar ──
   "images.title": "Media",
   "images.tenuta.spazio": "Couldn't keep this image in your library (quota) — it's on the sheet, download it to save it",
   "images.tenuta.errore": "Couldn't save this image to your library — it's on the sheet; retrying later usually works",
@@ -55,40 +36,10 @@ export const en = {
   "images.results": "{count} photos for “{query}”",
   "images.loadMore": "Load more photos",
   "images.frameHint": "Frame selected: the next photo you click will fill the shape.",
-
-  // ── Sticker sidebar ──
-
-  // ── Draw sidebar ──
-
-  // ── Layers sidebar ──
-
-  // ── QR sidebar ──
-
-  // ── AI sidebar ──
-
-  // ── Remove BG / Magic eraser ──
-
-  // ── Filter sidebar ──
-
-  // ── Fill / stroke sidebars ──
-
-  // ── Opacity ──
-
-  // ── Font sidebar ──
-
-  // ── Settings sidebar ──
-
-  // ── Templates sidebar ──
   "templates.title": "Templates",
   "templates.desc": "Start from a ready-made design",
   "templates.empty": "No templates available yet",
   "templates.replaceWarning": "The template replaces the current page content",
-
-  // ── Properties panel ──
-
-  // ── Toolbar / floating toolbar ──
-
-  // ── Page strip (multi-page) ──
   "pages.page": "Page",
   "pages.of": "of",
   "pages.add": "Add page",
@@ -98,22 +49,14 @@ export const en = {
   "pages.moveLeft": "Move left",
   "pages.moveRight": "Move right",
   "pages.max": "Limit reached: max {max} pages per project",
-
-  // ── Footer ──
   "footer.zoomIn": "Zoom in",
   "footer.zoomOut": "Zoom out",
   "footer.zoomFit": "Fit to screen",
   "footer.grid": "Grid",
   "footer.guides": "Guides",
   "footer.rulers": "Rulers",
-
-  // ── Dashboard ──
   "dash.untitled": "Untitled project",
-
-  // ── Auth ──
   "auth.error.generic": "Something went wrong. Try again.",
-
-  // ── Subscriptions / paywall ──
   "pro.title": "Upgrade to Immaginia Pro",
   "pro.desc": "Unlock all the magic tools",
   "pro.feature.ai": "Coming: shared boards, full Video Studio, generated images that stay yours",
@@ -122,8 +65,6 @@ export const en = {
   "pro.manage": "Manage subscription",
   "pro.success": "Welcome to {piano}!",
   "pro.canceled": "Checkout canceled",
-
-  // ── Toasts / errors ──
   "toast.projectCreated": "Project created",
   "toast.projectCreateFailed": "Could not create the project",
   "toast.projectDeleted": "Project deleted",
@@ -134,46 +75,14 @@ export const en = {
   "toast.imageFailed": "Could not load the image",
   "toast.genericError": "Something went wrong",
   "toast.sessionFailed": "Failed to create session",
-
-  // ── Common (extra) ──
   "common.image": "Image",
   "common.areYouSure": "Are you sure?",
   "common.confirm": "Confirm",
   "common.continue": "Continue",
-
-  // ── Stickers (extra) ──
-
-  // ── Shapes / Images (extra) ──
   "images.alt": "Image",
-
-  // ── AI hub ──
-
-  // ── Remove BG / Magic eraser (extra) ──
-
-  // ── Filters (extra) ──
-
-  // ── Settings: grid, guides, helpers ──
-
-  // ── Templates (extra) ──
   "templates.loadError": "Failed to fetch templates",
-
-  // ── Navbar (extra) ──
-
-  // ── Toolbar (extra) ──
-
-  // ── Layers (extra) ──
-
-  // ── Pages (extra) ──
   "pages.options": "Page {n} options",
   "pages.copySuffix": "(copy)",
-
-  // ── Mask frames (properties panel) ──
-
-  // ── Properties panel (extra) ──
-
-  // ── Dashboard (extra) ──
-
-  // ── Dashboard V2 ──
   "dash.preset.post": "Social post",
   "dash.preset.story": "Story",
   "dash.preset.presentation": "Presentation",
@@ -181,17 +90,9 @@ export const en = {
   "dash.preset.poster": "Poster",
   "dash.preset.card": "Cover",
   "dash.preset.video": "Video",
-
-  // ── Pro (extra) ──
   "pro.feature.projects": "Up to 5 Brand Kits instead of one",
   "pro.canceled.desc": "We could not process your payment",
   "pro.success.desc": "Your {piano} plan is active.",
-
-  // ── Auth (extra) ──
-
-  // ── Sticker categories ──
-
-  // ── Text effects (proper names like Lift/Neon/Splice/Glitch stay) ──
   "templates.dialog.title": "Replace the template?",
   "templates.dialog.desc": "Start fresh with the new template or add it as a page to your current project.",
   "templates.addAsPage": "Add as new page",
@@ -211,22 +112,8 @@ export const en = {
   "activity.duplicate": "Project duplicated",
   "activity.delete": "Project deleted",
   "activity.other": "Action",
-
-  // Effetti immagine V2 (posterize, retino, puntini, glitch)
-
-  // Log attività: export e template (19/7)
   "activity.exportFmt": "Design exported ({fmt})",
   "activity.template": "Template applied",
-
-  // Dock del progetto: Note + Cronologia (19/7)
-
-  // Note di progetto: taccuino richieste cliente (19/7)
-
-  // Impostazioni account (Marco 19/7)
-
-  // Profilo account: nome, uso, avatar (19/7)
-
-  // Profilo social Tranche 1: handle, bio, nascita, gender, ecc (19/7)
   "social.publish": "Publish to profile",
   "social.unpublish": "Unpublish",
   "notif.title": "Notifications",
@@ -278,7 +165,6 @@ export const en = {
   "review.linkCreated": "Private review link copied",
   "review.linkError": "Could not create the review link",
   "collab.manage": "Manage review and versions",
-  // Filigrana creativa volontaria (testo/logo, design o solo export)
   "format.postInstagram": "Instagram post",
   "format.story": "Story / Reel",
   "format.postFacebook": "Facebook post",
@@ -375,15 +261,6 @@ export const en = {
   "social.publish.failed": "Publishing failed.",
   "social.unpublish.done": "Removed from publication.",
   "social.limited": "Your account is limited: you can't publish or comment right now. Write to us from Support if you think this is a mistake.",
-  // ⚠️ `rail.*` RESTA QUI, ed è una scelta misurata (voce 82). Sono le
-  // etichette degli strumenti dentro `editor-plugin-manifest.ts`, che la
-  // PAGINA dell'editor importa staticamente per leggere `?strumento=`.
-  // Estraendole, il controllo pretendeva che quella pagina registrasse il
-  // pezzo — e siccome la pagina è statica, i 44 KB delle stringhe dei
-  // pannelli finivano nel pacchetto INIZIALE dell'editor: misurato,
-  // 433.814 → 475.093 byte. Cioè il peso si spostava dalla Dashboard
-  // all'editor invece di sparire. 550 byte che restano sono il prezzo
-  // giusto per non pagarne 41.000 dall'altra parte.
   "rail.templates": "Templates",
   "rail.images": "Media",
   "rail.text": "Text",
@@ -516,7 +393,6 @@ export const en = {
   "chart.edit.err.emptyLabel": "Row {row}, column {col}: the category name is missing.",
   "chart.edit.err.quote": "Row {row}, column {col}: a quotation mark is opened and never closed.",
   "chart.edit.err.json": "Row {row}, column {col}: the text starts out as JSON but breaks off right here.",
-  // Filigrana creativa volontaria (testo/logo, design o solo export)
   "settings.spellcheck.title": "Spell check",
   "settings.spellcheck.on": "Spell check on",
   "settings.spellcheck.off": "Spell check off",
@@ -530,15 +406,6 @@ export const en = {
   "np.f.heroShopifyDesktop": "Shopify hero, desktop",
   "np.f.heroShopifyMobile": "Shopify hero, phone",
   "np.hero.shopifyNote": "What you see can change with your Shopify theme: themes crop full-width banners differently on each screen. Keep the important part in the middle.",
-  // ⚠️ `rail.*` RESTA QUI, ed è una scelta misurata (voce 82). Sono le
-  // etichette degli strumenti dentro `editor-plugin-manifest.ts`, che la
-  // PAGINA dell'editor importa staticamente per leggere `?strumento=`.
-  // Estraendole, il controllo pretendeva che quella pagina registrasse il
-  // pezzo — e siccome la pagina è statica, i 44 KB delle stringhe dei
-  // pannelli finivano nel pacchetto INIZIALE dell'editor: misurato,
-  // 433.814 → 475.093 byte. Cioè il peso si spostava dalla Dashboard
-  // all'editor invece di sparire. 550 byte che restano sono il prezzo
-  // giusto per non pagarne 41.000 dall'altra parte.
   "confronto.titolo": "Before and after",
   "confronto.cursore": "Comparison slider — drag, or use the arrow keys",
   "confronto.valore": "{n}% of the original",
@@ -549,16 +416,6 @@ export const en = {
   "confronto.op.ingrandisci": "Enlarged",
   "confronto.op.gomma": "Magic eraser",
   "confronto.op.filtro": "Effect applied",
-  // Filigrana creativa volontaria (testo/logo, design o solo export)
-  // ⚠️ `rail.*` RESTA QUI, ed è una scelta misurata (voce 82). Sono le
-  // etichette degli strumenti dentro `editor-plugin-manifest.ts`, che la
-  // PAGINA dell'editor importa staticamente per leggere `?strumento=`.
-  // Estraendole, il controllo pretendeva che quella pagina registrasse il
-  // pezzo — e siccome la pagina è statica, i 44 KB delle stringhe dei
-  // pannelli finivano nel pacchetto INIZIALE dell'editor: misurato,
-  // 433.814 → 475.093 byte. Cioè il peso si spostava dalla Dashboard
-  // all'editor invece di sparire. 550 byte che restano sono il prezzo
-  // giusto per non pagarne 41.000 dall'altra parte.
   "notif.contatto_richiesta": "{name} sent you a contact request",
   "notif.contatto_accettato": "{name} accepted your contact request",
   "notif.project_note": "{name} added a note on {title}: '{testo}'",
@@ -578,21 +435,12 @@ export const en = {
   "rail.apps": "Apps",
   "navbar.download.psd": "PSD (layered)",
   "navbar.download.psd.desc": "Opens in Photoshop with editable layers",
-
-
-
   "media.tab.music": "Music",
-
   "navbar.download.gif": "GIF",
   "navbar.download.gif.desc": "GIF of the page, animated when the project has animations",
   "navbar.download.gif.loading": "Generating the GIF…",
   "navbar.download.gif.done": "GIF downloaded",
   "navbar.download.gif.error": "The GIF did not download: try again.",
-
-
-
-
-
   "social.publish.view": "View project",
   "blogAi.titolo": "Create with AI",
   "blogAi.nota": "The assistant writes a draft: you read it, change it and publish it yourself. It never publishes on its own.",
@@ -683,6 +531,4 @@ export const en = {
   "video.subsReviewHint": "The service found {n} segments. Fix the text where needed, then apply.",
   "video.subsReviewConferma": "Apply to subtitles",
   "video.subsReviewAnnulla": "Discard",
-} as const;
-
-export type TranslationKey = keyof typeof en;
+};
