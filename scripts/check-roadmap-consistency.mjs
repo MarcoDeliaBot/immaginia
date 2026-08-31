@@ -4891,6 +4891,7 @@ const CODA_CANONICA = [
   // 30/8: le composizioni di testo a piu' livelli volute da Marco (mini-loghi,
   // titoli composti) — costruite dall'Admin, applicate nel pannello Testo.
   { voce: 277, nome: "composizioni testo multilivello", stato: "Composizioni di testo a più livelli: mini-loghi e titoli composti", pubblica: null },
+  { voce: 278, nome: "musica riga viva barra progresso", stato: "Musica: la riga in ascolto si vede, e la barra di progresso comanda il brano", pubblica: null },
   // ── 22/8, notte: sette voci MISURATE e non riparate dai tre cantieri in
   // parallelo. Tutte `pubblica: null`: sono difetti di contrasto e debiti di
   // nome, non promesse a chi usa Immaginia.

@@ -164,6 +164,10 @@ const en: ContenutiRoadmap = {
       title: "undefined",
       text: "undefined",
     },
+    {
+      title: "Music: you can see what is playing",
+      text: "A rotating glow marks the track that is playing, and a draggable progress bar lets you move forward or back inside the song.",
+    },
   ],
 };
 
@@ -266,6 +270,10 @@ const it: ContenutiRoadmap = {
     {
       title: "undefined",
       text: "undefined",
+    },
+    {
+      title: "Musica: si vede cosa sta suonando",
+      text: "Una luce rotante segna la traccia in riproduzione, e una barra trascinabile ti fa andare avanti e indietro nel brano.",
     },
   ],
 };

@@ -27,7 +27,7 @@
 
 | Totale attivo | Non iniziate | Parziali | In lavorazione | Bloccate | Posso farle io | Condivise/esterne |
 |---:|---:|---:|---:|---:|---:|---:|
-| **121** | **24** | **76** | **2** | **19** | **80** | **41** |
+| **122** | **25** | **76** | **2** | **19** | **81** | **41** |
 
 ## Lista operativa completa, in ordine di priorità
 
@@ -154,9 +154,10 @@
 | **119** | 🟡 **PARZIALE** | 🤖 Io | **271** | **FreeFrame: revisione video self-hosted, servizio separato — *decisione di Marco il 30/8: si installa ora, lo fa Claude Code*** | Stato: 🔴 NON INIZIATA. Tipi: ✨ nuova implementazione · 🎬 video · 🤝 collaborazione. Deploy self-hosted di FreeFrame (MIT) come servizio ISOLATO (niente dentro il monolite: se si rompe, Immaginia non sa nemmeno chi è),… |
 | **120** | 🔴 **NON INIZIATA** | 🤖 Io | **276** | **Export PSD solo PRO, con la corona — *deciso da Marco il 30/8*** | Col beta aperta il server dice «attivo» a tutti: la corona non si vede e il PSD resta aperto, com'è già per i template Pro — quando la beta si chiude il cancello si stringe da solo. |
 | **121** | 🔴 **NON INIZIATA** | 🤖 Io | **277** | **Composizioni di testo a più livelli — *volute da Marco*** | Si costruisce dall'Admin accanto agli stili di testo esistenti (admin-text-styles-section.tsx, rotte admin-text-styles.ts) e viaggia sugli stessi binari delle voci 192/264 (json valido, anteprima vera, ripiego dichiarato… |
+| **122** | 🔴 **NON INIZIATA** | 🤖 Io | **278** | **Musica: riga viva e barra di progresso — *chiesta da Marco il 31/8*** | Criteri: nessun nuovo state globale, l'effetto sparisce in pausa (resta un bordo tenue), il seek non fa partire download nuovi. |
 
 <details>
-<summary><strong>Apri i dettagli completi delle 121 attività</strong></summary>
+<summary><strong>Apri i dettagli completi delle 122 attività</strong></summary>
 
 ### 1 · 132 · Modalità giorno/notte unica in tutto il sito — *chiesta da Marco il 13/8 dopo il collaudo di /roadmap*
 
@@ -1395,6 +1396,16 @@
 **Prossimo passo:** Si costruisce dall'Admin accanto agli stili di testo esistenti (admin-text-styles-section.tsx, rotte admin-text-styles.ts) e viaggia sugli stessi binari delle voci 192/264 (json valido, anteprima vera, ripiego dichiarato…
 
 **Confine completo:** Stato: 🔴 NON INIZIATA. Tipi: ✨ nuova implementazione · 🎨 Admin + editor. Una composizione è una lista ordinata di righe, ognuna con testo esemplificativo, stile (font, peso, colore, effetto ombra/bordo) e trasformazione (rotazione, offset x/y). Si costruisce dall'Admin accanto agli stili di testo esistenti (admin-text-styles-section.tsx, rotte admin-text-styles.ts) e viaggia sugli stessi binari delle voci 192/264 (json valido, anteprima vera, ripiego dichiarato sul json rotto). Nel pannello Testo dell'editor (text-sidebar.tsx, che già unisce catalogo locale e del database con unisciCataloghi da text-presets.ts) la composizione appare in una sezione propria; applicarla crea un gruppo fabric di caselle di testo posizionate per offset, ognuna subito modificabile (la legge di casa: niente oggetti morti, voce 223). Criteri: composizione a 1..N righe (N senza tetto rigido), applicazione in un solo gesto con annulla unico, ogni riga ristilizzabile dopo. Prove: unitarie sul generatore di gruppo da composizione (offset e rotazioni al grado), e2e costruzione dall'Admin + applicazione nell'editor + modifica di una riga, json rotto senza incidenti.
+
+---
+
+### 122 · 278 · Musica: riga viva e barra di progresso — *chiesta da Marco il 31/8*
+
+**🔴 NON INIZIATA** · **🤖 Io**
+
+**Prossimo passo:** Criteri: nessun nuovo state globale, l'effetto sparisce in pausa (resta un bordo tenue), il seek non fa partire download nuovi.
+
+**Confine completo:** Stato: 🔴 NON INIZIATA. Tipi: 🎨 miglioramento grafico/UX · ✨ piccola implementazione. File: \src/features/editor/components/musica-media.tsx\ (150 righe, un solo \Audio\ condiviso in \audioRef\, stato \inAscolto\ = id della riga in riproduzione, righe con classe \rounded-lg border border-border/70 p-2 text-[13px]\). Tre cure: (1) luce che gira attorno alla riga in ascolto — anello conico CSS in rotazione (\conic-gradient\ + keyframes, GPU, solo sulla riga attiva, \prefers-reduced-motion\ rispettato); (2) barra di progresso con \timeupdate\: avanzamento, trascinamento per il seek, tempo trascorso/totale; (3) igiene: cleanup alla smontatura, una sola fonte sonora, pausa al cambio riga. Criteri: nessun nuovo state globale, l'effetto sparisce in pausa (resta un bordo tenue), il seek non fa partire download nuovi. Prove: e2e con audio di prova servito da rotta locale — play accende l'effetto (testid), la barra avanza, il trascinamento cambia \currentTime\, pausa ferma tutto; unitarie sulla formattazione del tempo.
 
 ---
 
