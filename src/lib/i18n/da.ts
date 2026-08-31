@@ -2840,6 +2840,7 @@ export const da: Record<TranslationKey, string> = {
   "video.musicaLiberaAscolta": "Lyt til {title}",
   "video.musicaLiberaFonte": "Kilde",
   "navbar.download.psd": "Photoshop-fil (.psd)",
+  "navbar.download.pro": "Pro-funktion",
   "navbar.download.psd.desc": "Filer med lag: hvert objekt åbnes som sit eget lag",
   "navbar.download.gif": "GIF",
   "navbar.download.gif.desc": "GIF af siden, animeret hvis projektet har animationer",

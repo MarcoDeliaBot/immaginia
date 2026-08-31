@@ -2840,6 +2840,7 @@ export const is: Record<TranslationKey, string> = {
   "video.musicaLiberaAscolta": "Hlustaðu á {title}",
   "video.musicaLiberaFonte": "Uppruni",
   "navbar.download.psd": "Photoshop skrá (.psd)",
+  "navbar.download.pro": "Pro-eiginleiki",
   "navbar.download.psd.desc": "Skrá með lögum: hvort addi opnast sem sitt eigið lag",
   "navbar.download.gif": "GIF",
   "navbar.download.gif.desc": "GIF síðunnar, hreyfð ef verkefnið hefur hreyfingar",

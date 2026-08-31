@@ -2837,6 +2837,7 @@ export const ru: Record<TranslationKey, string> = {
   "video.musicaLiberaAscolta": "Послушать {title}",
   "video.musicaLiberaFonte": "Источник",
   "navbar.download.psd": "Файл Photoshop (.psd)",
+  "navbar.download.pro": "Функция Pro",
   "navbar.download.psd.desc": "Файл со слоями: каждый объект открывается как отдельный слой",
   "navbar.download.gif": "GIF",
   "navbar.download.gif.desc": "GIF страницы, анимированная если в проекте есть анимации",

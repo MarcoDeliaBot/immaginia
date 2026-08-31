@@ -2840,6 +2840,7 @@ export const cs: Record<TranslationKey, string> = {
   "video.musicaLiberaAscolta": "Přehrát {title}",
   "video.musicaLiberaFonte": "Zdroj",
   "navbar.download.psd": "Soubor Photoshopu (.psd)",
+  "navbar.download.pro": "Funkce Pro",
   "navbar.download.psd.desc": "Soubor s vrstvami: každý objekt se otevře jako vlastní vrstva",
   "navbar.download.gif": "GIF",
   "navbar.download.gif.desc": "GIF stránky, animovaná pokud projekt má animace",

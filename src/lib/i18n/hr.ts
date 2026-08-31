@@ -2840,6 +2840,7 @@ export const hr: Record<TranslationKey, string> = {
   "video.musicaLiberaAscolta": "Poslušaj {title}",
   "video.musicaLiberaFonte": "Izvor",
   "navbar.download.psd": "Photoshop datoteka (.psd)",
+  "navbar.download.pro": "Pro funkcija",
   "navbar.download.psd.desc": "Datoteka sa slojevima: svaki se objekt otvara kao vlastiti sloj",
   "navbar.download.gif": "GIF",
   "navbar.download.gif.desc": "GIF stranice, animirana ako projekt ima animacija",

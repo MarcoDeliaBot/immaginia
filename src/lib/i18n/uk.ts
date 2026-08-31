@@ -2840,6 +2840,7 @@ export const uk: Record<TranslationKey, string> = {
   "video.musicaLiberaAscolta": "Послухати {title}",
   "video.musicaLiberaFonte": "Джерело",
   "navbar.download.psd": "Файл Photoshop (.psd)",
+  "navbar.download.pro": "Функція Pro",
   "navbar.download.psd.desc": "Файл зі шарами: кожен об'єкт відкривається як окремий шар",
   "navbar.download.gif": "GIF",
   "navbar.download.gif.desc": "GIF сторінки, анімована якщо проєкт має анімації",

@@ -2840,6 +2840,7 @@ export const et: Record<TranslationKey, string> = {
   "video.musicaLiberaAscolta": "Kuula {title}",
   "video.musicaLiberaFonte": "Allikas",
   "navbar.download.psd": "Photoshopi fail (.psd)",
+  "navbar.download.pro": "Pro funktsioon",
   "navbar.download.psd.desc": "Kihiline fail: iga objekt avaneb oma kihina",
   "navbar.download.gif": "GIF",
   "navbar.download.gif.desc": "Lehe GIF, animeeritud kui projektis on animatsioonid",

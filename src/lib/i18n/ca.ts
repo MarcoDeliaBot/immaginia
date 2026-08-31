@@ -2840,6 +2840,7 @@ export const ca: Record<TranslationKey, string> = {
   "video.musicaLiberaAscolta": "Escolta {title}",
   "video.musicaLiberaFonte": "Font",
   "navbar.download.psd": "Fitxer de Photoshop (.psd)",
+  "navbar.download.pro": "Funció Pro",
   "navbar.download.psd.desc": "Fitxer per capes: cada objecte s'obre com a capa pròpia",
   "navbar.download.gif": "GIF",
   "navbar.download.gif.desc": "GIF de la pàgina, animada si el projecte té animacions",

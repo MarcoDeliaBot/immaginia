@@ -2840,6 +2840,7 @@ export const ro: Record<TranslationKey, string> = {
   "video.musicaLiberaAscolta": "Ascultă {title}",
   "video.musicaLiberaFonte": "Sursă",
   "navbar.download.psd": "Fișier Photoshop (.psd)",
+  "navbar.download.pro": "Funcție Pro",
   "navbar.download.psd.desc": "Fișier pe straturi: fiecare obiect se deschide ca strat propriu",
   "navbar.download.gif": "GIF",
   "navbar.download.gif.desc": "GIF-ul paginii, animată dacă proiectul are animații",

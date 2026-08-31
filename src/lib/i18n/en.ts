@@ -577,6 +577,7 @@ export const en = {
   "ctx.fillImage.failed": "I couldn't put this photo inside the shape.",
   "rail.apps": "Apps",
   "navbar.download.psd": "PSD (layered)",
+  "navbar.download.pro": "Pro feature",
   "navbar.download.psd.desc": "Opens in Photoshop with editable layers",
 
 

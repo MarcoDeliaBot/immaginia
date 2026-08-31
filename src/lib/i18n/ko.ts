@@ -2752,6 +2752,7 @@ export const ko: Record<TranslationKey, string> = {
   "video.musicaLiberaAscolta": "{title} 미리 듣기",
   "video.musicaLiberaFonte": "출처",
   "navbar.download.psd": "포토샵 파일 (.psd)",
+  "navbar.download.pro": "Pro 기능",
   "navbar.download.psd.desc": "레이어 파일: 각 개체가 자체 레이어로 열립니다",
   "navbar.download.gif": "GIF",
   "navbar.download.gif.desc": "페이지의 GIF, 프로젝트에 애니메이션이 있으면 애니메이션",

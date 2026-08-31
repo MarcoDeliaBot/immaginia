@@ -2840,6 +2840,7 @@ export const mt: Record<TranslationKey, string> = {
   "video.musicaLiberaAscolta": "Isma {title}",
   "video.musicaLiberaFonte": "Sors",
   "navbar.download.psd": "Fajl ta' Photoshop (.psd)",
+  "navbar.download.pro": "Funzjoni Pro",
   "navbar.download.psd.desc": "Fajl b'saffi: kull oġġett jifttaħ bħala saff għalih",
   "navbar.download.gif": "GIF",
   "navbar.download.gif.desc": "GIF tal-paġna, animata jekk il-proġett għandu animazzjonijiet",

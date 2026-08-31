@@ -2840,6 +2840,7 @@ export const lt: Record<TranslationKey, string> = {
   "video.musicaLiberaAscolta": "Klausyti {title}",
   "video.musicaLiberaFonte": "Šaltinis",
   "navbar.download.psd": "Photoshop failas (.psd)",
+  "navbar.download.pro": "Pro funkcija",
   "navbar.download.psd.desc": "Sluoksniuotas failas: kiekvienas objektas atsiverčia kaip atskiras sluoksnis",
   "navbar.download.gif": "GIF",
   "navbar.download.gif.desc": "Puslapio GIF, animuota jei projekte yra animacijų",

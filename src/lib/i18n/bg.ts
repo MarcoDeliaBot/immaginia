@@ -2840,6 +2840,7 @@ export const bg: Record<TranslationKey, string> = {
   "video.musicaLiberaAscolta": "Слушай {title}",
   "video.musicaLiberaFonte": "Източник",
   "navbar.download.psd": "Файл за Photoshop (.psd)",
+  "navbar.download.pro": "Функция Pro",
   "navbar.download.psd.desc": "Файл със слоеве: всеки обект се отваря като отделен слой",
   "navbar.download.gif": "GIF",
   "navbar.download.gif.desc": "GIF на страницата, анимирана ако проектът има анимации",
