@@ -42,7 +42,7 @@ import {
 
 const HF_ROUTER = "https://router.huggingface.co/hf-inference/models";
 
-const enforceAiRateLimit = (
+export const enforceAiRateLimit = (
   c: Context,
   scope: string,
   limit: number,
@@ -83,7 +83,7 @@ const enforceAiRateLimit = (
 // vorrebbe dire far pagare all'utente un problema nostro. È il verso opposto a
 // quello del pagamento, dove il dubbio si risolve rifiutando — lì il dubbio
 // costa a noi, qui costerebbe a lui.
-const quotaEsaurita = async (c: Context, operazione: OperazioneAi) => {
+export const quotaEsaurita = async (c: Context, operazione: OperazioneAi) => {
   // ── PRIMA L'INTERRUTTORE, POI LA QUOTA ───────────────────────────────────
   // La quota per piano protegge da UNA persona che consuma troppo. Non
   // protegge da noi: un difetto che rilancia in ciclo, una campagna che porta
@@ -136,7 +136,7 @@ const quotaEsaurita = async (c: Context, operazione: OperazioneAi) => {
 };
 
 /** Segna il consumo **dopo** che l'operazione è riuscita. Mai prima. */
-const segnaOperazione = async (c: Context, operazione: OperazioneAi) => {
+export const segnaOperazione = async (c: Context, operazione: OperazioneAi) => {
   const userId = c.get("authUser")?.token?.id;
   if (!userId) return;
   try {

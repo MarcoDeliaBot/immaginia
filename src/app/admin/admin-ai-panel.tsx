@@ -43,6 +43,7 @@ const NOMI: Record<string, string> = {
   "generate-image": "Generare immagini",
   "remove-bg": "Togliere lo sfondo",
   "magic-eraser": "Gomma magica",
+  "trascrivi-audio": "Sottotitoli automatici",
 };
 
 export const AdminAiPanel = ({ adminKey }: { adminKey: string }) => {

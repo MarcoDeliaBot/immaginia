@@ -37,6 +37,7 @@ import social from "./social";
 import shortLinks from "./short-links";
 import serieApp from "./serie";
 import fontsUpload from "./fonts-upload";
+import videoTrascrivi from "./video-trascrivi";
 import tickets from "./tickets";
 import ticketCicloUtente from "./ticket-ciclo-utente";
 import adminTicketCiclo from "./admin-ticket-ciclo";
@@ -140,6 +141,7 @@ const routes = app
   .route("/short-links", shortLinks)
   .route("/serie", serieApp)
   .route("/fonts-upload", fontsUpload)
+  .route("/video-trascrivi", videoTrascrivi)
   .route("/tickets", tickets)
   .route("/tickets", ticketCicloUtente)
   .route("/collaboration", collaboration)
