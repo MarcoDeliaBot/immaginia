@@ -125,6 +125,10 @@ import {
 } from "@/features/editor/utils/arrows";
 import { STICKERS } from "@/features/editor/data/stickers";
 import {
+  vistaHa,
+  type VistaElementi,
+} from "@/features/editor/data/sottocategorie-elementi";
+import {
   ELENCO_LICENZE_ICONE,
   TOTALE_ICONE,
 } from "@/features/editor/utils/icone-licenze";type ModuloIconify = typeof import("@/features/editor/utils/icone-iconify");
@@ -959,8 +963,14 @@ export const ShapeSidebar = ({
   ];
 
   const home = !qq && view === null;
-  const showSection = (c: Exclude<ElemView, null>) =>
-    qq ? true : view === c;
+  // ── VOCE 144-B: L'APPARTENENZA ALLA VISTA È UN DATO ──
+  // Chi può stare in che vista lo dice la mappa `SOTTOCATEGORIE`
+  // (sottocategorie-elementi.ts), non più ternari sparsi. In ricerca la
+  // mappa non veto: cercare attraversa le categorie di proposito (Canva).
+  const inVista = (id: string): boolean =>
+    qq ? true : vistaHa(view, id);
+  const inVistaSenzaRicerca = (id: string): boolean =>
+    !qq && vistaHa(view, id);
 
   // Render di un elemento "usato di recente"
   const RecentTile = ({ r }: { r: RecentItem }) => {
@@ -1212,9 +1222,9 @@ export const ShapeSidebar = ({
         )}
 
         {/* ── FORME ── */}
-        {showSection("shapes") &&
+        {inVista("forme") &&
           (!qq || basicMatches.length > 0 || shapeMatches.length > 0) && (
-          <>
+          <div data-testid="shapes-section">
             {qq !== "" && (basicMatches.length > 0 || shapeMatches.length > 0) && (
               <div className="px-4 pt-3 pb-1">
                 <SectionTitle>{t("shapes.cat.shapes")}</SectionTitle>
@@ -1248,13 +1258,13 @@ export const ShapeSidebar = ({
                 </button>
               ))}
             </div>
-          </>
+          </div>
         )}
 
         {/* ── FRECCE (23 vettoriali originali) — UNITE a "Linee e frecce"
             su richiesta Marco 19/7: una sola categoria, prima le frecce
             piene, sotto le linee coi terminali ── */}
-        {(qq ? arrowMatches.length > 0 : view === "lines") && (
+        {(qq ? arrowMatches.length > 0 : vistaHa(view, "frecce")) && (
           <div data-testid="arrows-section">
             <div className="px-4 pt-3 pb-1">
               <SectionTitle>{t("shapes.cat.arrows")}</SectionTitle>
@@ -1277,8 +1287,8 @@ export const ShapeSidebar = ({
         )}
 
         {/* ── LINEE E FRECCE ── */}
-        {showSection("lines") && lineMatches.length > 0 && (
-          <>
+        {inVista("linee") && lineMatches.length > 0 && (
+          <div data-testid="lines-section">
             <div className="px-4 pt-3 pb-1">
               <SectionTitle>{t("shapes.cat.lines")}</SectionTitle>
             </div>
@@ -1295,7 +1305,7 @@ export const ShapeSidebar = ({
                 </button>
               ))}
             </div>
-          </>
+          </div>
         )}
 
         {/* ── ICONE: le stesse 12k+ forme possono nascere ferme o animate ── */}
@@ -1311,8 +1321,8 @@ export const ShapeSidebar = ({
             />
           )}
 
-        {showSection("icons") && iconMatches.length > 0 && (
-          <>
+        {inVista("locale") && iconMatches.length > 0 && (
+          <div data-testid="icons-section">
             <div className="px-4 pt-3 pb-1">
               <SectionTitle>{t("shapes.cat.icons")}</SectionTitle>
               {!qq && (
@@ -1342,7 +1352,7 @@ export const ShapeSidebar = ({
                 </button>
               ))}
             </div>
-          </>
+          </div>
         )}
 
         {/* ── LIBRERIA Tabler + Bootstrap + Material: appare cercando ── */}
@@ -1475,7 +1485,7 @@ export const ShapeSidebar = ({
         )}
 
         {/* ── DECORI ── */}
-        {showSection("buttons") && buttonMatches.length > 0 && (
+        {inVista("pulsanti") && buttonMatches.length > 0 && (
           <div data-testid="buttons-section">
             <div className="px-4 pt-3 pb-1">
               <SectionTitle>{t("shapes.cat.buttons")}</SectionTitle>
@@ -1514,7 +1524,7 @@ export const ShapeSidebar = ({
           </div>
         )}
 
-        {showSection("decor") && decorMatches.length > 0 && (
+        {inVista("decors") && decorMatches.length > 0 && (
           <div data-testid="decor-section">
             <div className="px-4 pt-3 pb-1">
               <SectionTitle>{t("shapes.cat.decor")}</SectionTitle>
@@ -1551,7 +1561,7 @@ export const ShapeSidebar = ({
         )}
 
         {/* ── ADESIVI (101 illustrazioni MIT, #69) ── */}
-        {showSection("stickers") && stickerMatches.length > 0 && (
+        {inVista("adesivi") && stickerMatches.length > 0 && (
           <div data-testid="stickers-section">
             <div className="px-4 pt-3 pb-1">
               <SectionTitle>{t("elements.cat.stickers")}</SectionTitle>
@@ -1586,7 +1596,7 @@ export const ShapeSidebar = ({
         )}
 
         {/* ── CORNICI porta-foto (#76) ── */}
-        {showSection("frames") && !qq && (
+        {vistaHa(view, "cornici") && !qq && (
           <div data-testid="frames-section">
             <div className="px-4 pt-3 pb-1">
               <SectionTitle>{t("elements.cat.frames")}</SectionTitle>
@@ -1628,8 +1638,8 @@ export const ShapeSidebar = ({
         )}
 
         {/* ── GRAFICI (#62) ── */}
-        {showSection("charts") && !qq && (
-          <div className="px-4 pb-5 pt-3">
+        {vistaHa(view, "grafici") && !qq && (
+          <div className="px-4 pb-5 pt-3" data-testid="charts-section">
             <section
               aria-labelledby="chart-builder-title"
               className="space-y-3 rounded-2xl border border-slate-200/80 bg-gradient-to-b from-white to-slate-50/70 p-3.5 shadow-[0_12px_30px_-24px_rgba(15,23,42,0.65)]"
@@ -1717,8 +1727,8 @@ export const ShapeSidebar = ({
         )}
 
         {/* ── TABELLE (#73) ── */}
-        {showSection("tables") && !qq && (
-          <div className="px-4 pt-3 pb-4 space-y-2.5">
+        {vistaHa(view, "tabelle") && !qq && (
+          <div className="px-4 pt-3 pb-4 space-y-2.5" data-testid="tables-section">
             <SectionTitle>{t("shapes.cat.tables")}</SectionTitle>
             <div className="flex items-center gap-2">
               <input
@@ -1756,7 +1766,7 @@ export const ShapeSidebar = ({
         {/* ── NUMERI E STATISTICHE (27/7, voce C4; categoria propria il 19/8,
             voce 176) ── Un grafico confronta, una statistica dichiara. Sta
             solo nella sua vista, raggiungibile dalla card in home. */}
-        {showSection("numbers") && (
+        {inVista("statistiche") && (
         <section className="border-t px-4 py-4" data-testid="stats-section">
           <h3 className="text-nota font-semibold text-foreground">{t("stats.title")}</h3>
           <p className="mt-1 text-[13px] leading-5 text-muted-foreground">{t("stats.hint")}</p>
