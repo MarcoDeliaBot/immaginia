@@ -2733,6 +2733,7 @@ export const ja: Record<TranslationKey, string> = {
   "video.musicaLiberaAscolta": "{title} を再生",
   "video.musicaLiberaFonte": "出典",
   "navbar.download.psd": "Photoshop ファイル（.psd）",
+  "navbar.download.pro": "Pro機能",
   "navbar.download.psd.desc": "レイヤー形式：オブジェクトごとに独立したレイヤーで開きます",
   "navbar.download.gif": "GIF",
   "navbar.download.gif.desc": "ページのGIF、プロジェクトにアニメーションがあれば動く",

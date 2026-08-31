@@ -18,6 +18,7 @@ import {
   FileText,
   Globe,
   Link2,
+  Crown,
   Layers3,
   Loader,
   MessageCircle,
@@ -38,6 +39,7 @@ import {
 import type { LucideIcon } from "lucide-react";
 
 import { toast } from "sonner";
+import { usePaywall } from "@/features/subscriptions/hooks/use-paywall";
 import { annunciaDopoInserimento } from "@/features/editor/utils/editor-annuncio";
 
 import { UserButton } from "@/features/auth/components/user-button";
@@ -199,6 +201,8 @@ interface MenuRowProps {
   title: string;
   description: string;
   badge?: { label: string; tone: BadgeTone };
+  /** Voce 276: la corona Pro (solo per chi è bloccato — la decide chi chiama). */
+  corona?: boolean;
   onClick: () => void;
 }
 
@@ -211,8 +215,11 @@ const MenuRow = ({
   title,
   description,
   badge,
+  corona,
   onClick,
-}: MenuRowProps) => (
+}: MenuRowProps) => {
+  const { t } = useI18n();
+  return (
   <DropdownMenuItem
     data-testid={testId}
     onClick={onClick}
@@ -224,6 +231,18 @@ const MenuRow = ({
         <p className="text-[13px] font-semibold leading-none text-foreground">
           {title}
         </p>
+        {corona && (
+          // Voce 276: la corona di Canva è un'icona, non la pillola del badge.
+          // Stile casa: fill giallo come la corona delle template-card. Il
+          // title accessibile sta sul wrapper (l'icona lucide non accetta title).
+          <span title={t("navbar.download.pro")}>
+            <Crown
+              data-testid="psd-pro-crown"
+              aria-label={t("navbar.download.pro")}
+              className="size-4 shrink-0 fill-yellow-500 text-yellow-500"
+            />
+          </span>
+        )}
         {badge && (
           <span
             className={cn(
@@ -240,7 +259,8 @@ const MenuRow = ({
       </p>
     </div>
   </DropdownMenuItem>
-);
+  );
+};
 
 // ── VOCE 167: il QR del progetto, A SCHERMO ──────────────────────────────────
 // Marco 24/8: «non si doveva scaricare il png, ma deve mostrare a schermo il
@@ -352,6 +372,16 @@ export const Navbar = ({
   presenti,
 }: NavbarProps) => {
   const { t } = useI18n();
+  // ── VOCE 276: l'export PSD è PRO ──
+  // Il permesso lo decide il SERVER (permessiAbbonamento): qui si legge solo.
+  // ⚠️ NON shouldBlock (vale true mentre l'abbonamento carica e per gli
+  // «in ritardo», contro la legge del blocco morbido scritta nell'hook):
+  // l'export è SCARICARE il progetto aperto → `puoAprire`.
+  // ⚠️ Beta aperta: il server dice «attivo» a tutti → la corona non si vede e
+  // il PSD resta aperto per tutti, come già per i template Pro. È voluto:
+  // quando la beta si chiude, il cancello si stringe da solo.
+  const { isLoading: paywallCarica, puoAprire, triggerPaywall } = usePaywall();
+  const bloccatoPsd = !paywallCarica && !puoAprire;
   const router = useRouter();
   const createProject = useCreateProject();
   // Social S1: pubblica/ritira il progetto corrente dallo stesso menu Condividi
@@ -1543,16 +1573,6 @@ export const Navbar = ({
               />
               <DropdownMenuSeparator className="my-1" />
               <MenuRow
-                icon={FileImage}
-                bg="bg-purple-100"
-                fg="text-purple-700"
-                title={t("navbar.download.psd")}
-                description={t("navbar.download.psd.desc")}
-                onClick={async () => {
-                  await editor?.savePsd(name);
-                }}
-              />
-              <MenuRow
                 icon={FileText}
                 bg="bg-rose-100"
                 fg="text-rose-600"
@@ -1583,12 +1603,23 @@ export const Navbar = ({
                 }}
               />
               <MenuRow
+                testId="export-psd-riga"
                 icon={Layers3}
                 bg="bg-violet-100"
                 fg="text-violet-600"
                 title={t("navbar.download.psd")}
                 description={t("navbar.download.psd.desc")}
+                corona={bloccatoPsd}
                 onClick={() => {
+                  // Voce 276 — l'export è PRO: chi è bloccato vede la finestra
+                  // dell'abbonamento, non un download. Mentre l'abbonamento
+                  // carica il clic è un no-op (un abbonato che clicca prima
+                  // dell'idratazione non deve vedere il paywall).
+                  if (paywallCarica) return;
+                  if (bloccatoPsd) {
+                    triggerPaywall();
+                    return;
+                  }
                   // Voce 240 — come il PowerPoint: il modulo pesante arriva al
                   // primo clic, e la persona vede che sta lavorando.
                   const toastId = toast.loading(t("navbar.download.psd.loading"));

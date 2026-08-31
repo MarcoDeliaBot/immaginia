@@ -2726,6 +2726,7 @@ export const ga: Record<TranslationKey, string> = {
   "video.musicaLiberaAscolta": "Éist le {title}",
   "video.musicaLiberaFonte": "Foinse",
   "navbar.download.psd": "Comhad Photoshop (.psd)",
+  "navbar.download.pro": "Gné Pro",
   "navbar.download.psd.desc": "Comhad le huillinneacha: osclóidh gach oibiacht mar uillinn ar leith",
   "navbar.download.gif": "GIF",
   "navbar.download.gif.desc": "GIF an leathanaigh, beochanta má tá beochaintí sa tionscadal",

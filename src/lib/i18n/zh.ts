@@ -2733,6 +2733,7 @@ export const zh: Record<TranslationKey, string> = {
   "video.musicaLiberaAscolta": "试听 {title}",
   "video.musicaLiberaFonte": "来源",
   "navbar.download.psd": "Photoshop 文件（.psd）",
+  "navbar.download.pro": "Pro 功能",
   "navbar.download.psd.desc": "分层文件：每个对象都会作为独立图层打开",
   "navbar.download.gif": "GIF",
   "navbar.download.gif.desc": "页面GIF,项目有动画时为动图",

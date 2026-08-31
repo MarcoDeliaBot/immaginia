@@ -2726,6 +2726,7 @@ export const pt: Record<TranslationKey, string> = {
   "video.musicaLiberaAscolta": "Ouvir {title}",
   "video.musicaLiberaFonte": "Fonte",
   "navbar.download.psd": "Ficheiro do Photoshop (.psd)",
+  "navbar.download.pro": "Função Pro",
   "navbar.download.psd.desc": "Ficheiro em camadas: cada objeto abre como camada própria",
   "navbar.download.gif": "GIF",
   "navbar.download.gif.desc": "GIF da página, animada se o projeto tiver animações",

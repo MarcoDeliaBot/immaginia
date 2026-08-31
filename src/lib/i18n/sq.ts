@@ -2723,6 +2723,7 @@ export const sq: Record<TranslationKey, string> = {
   "video.musicaLiberaAscolta": "Dëgjo {title}",
   "video.musicaLiberaFonte": "Burimi",
   "navbar.download.psd": "Skedar Photoshop (.psd)",
+  "navbar.download.pro": "Funksioni Pro",
   "navbar.download.psd.desc": "Skedar me shtresa: çdo objekt hapet si shtresë e vetë",
   "navbar.download.gif": "GIF",
   "navbar.download.gif.desc": "GIF e faqes, e animuar nëse projekti ka animacione",
