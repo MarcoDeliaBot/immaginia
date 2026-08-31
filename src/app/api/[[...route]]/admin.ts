@@ -24,6 +24,9 @@ import bcrypt from "bcryptjs";
 import { db } from "@/db/drizzle";
 import { segnaBetaStorica } from "@/lib/server/abbonamento";
 import feedbackRoutes from "./admin-feedback-rotte";
+// voce 275: le due scritture nuove (clona, crea) in un file loro — il tetto
+// di questo file si paga estraendo, e qui resta solo il montaggio.
+import avanzataRoutes from "./admin-template-avanzata";
 import {
   activityLog,
   feedback,
@@ -381,6 +384,9 @@ const app = new Hono<{ Variables: AdminVariables }>()
     return c.json({ data: await elencoChiaviMcp() });
   })
   .route("/feedback", feedbackRoutes)
+  // voce 275: POST /manage-templates/:id/clona e POST /manage-templates
+  // (crea nuovo). I metodi non collidono con GET/PATCH/DELETE qui sotto.
+  .route("/manage-templates", avanzataRoutes)
   // ── LO STATO DEI PAGAMENTI, IN UN POSTO SOLO (10/8) ───────────────────────
   // Prima non esisteva: nessuna superficie diceva quanti abbonati ci fossero,
   // a chi non fosse arrivata la conferma d'ordine, o quale degli otto Price ID
