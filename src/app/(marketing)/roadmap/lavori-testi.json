@@ -1,522 +1,545 @@
 {
-  "_nota": "I TESTI PUBBLICI DEI LAVORI, PER VOCE (25/8). L'inglese si scrive PRIMA ed è la versione canonica; l'italiano subito dopo. QUALI voci compaiono e in QUALE sezione lo decide il filtro (scripts/lavori-pubblici-lib.mjs) leggendo ROADMAP.md: questo file dà solo le parole. Il generatore diventa ROSSO se una voce pubblicabile non ha il suo testo qui, o se un testo qui punta a una voce che non è più in quello stato: è il cancello che impedisce alla pagina di mentire. Le chiavi di `consegnate` sono gli ID della coda; `inCorso` e `prossimi` raggruppano più voci in una riga pubblica (capacità, mai promesse datate).",
-  "consegnate": {
-    "45": {
-      "en": "“Ask for a critique” sits on the public page of a published work — structured feedback where the work is seen",
-      "it": "«Chiedo una critica» sta sulla pagina pubblica del lavoro: un giudizio strutturato dove il lavoro si guarda"
-    },
-    "46": {
-      "en": "A written evaluation of the WebCodecs engine for video export, with measured facts and a clear recommendation",
-      "it": "Una valutazione scritta del motore WebCodecs per l'export video, con i fatti misurati e una raccomandazione chiara"
-    },
-    "51": {
-      "en": "Settings now lives in the menu under your avatar, with your personal things",
-      "it": "«Impostazioni» ora sta nel menu sotto il tuo avatar, con le cose tue"
-    },
-    "52": {
-      "en": "Rewards moved under the avatar menu too, next to Settings",
-      "it": "Anche «Premi» è passato nel menu sotto l'avatar, accanto a «Impostazioni»"
-    },
-    "62": {
-      "en": "Real text effects, applied directly on the canvas",
-      "it": "Effetti veri sul testo, direttamente sulla tela"
-    },
-    "65": {
-      "en": "The music engine was chosen by comparing established open libraries, on licence and quality",
-      "it": "Il motore musicale è stato scelto confrontando librerie aperte affermate, per licenza e qualità"
-    },
-    "67": {
-      "en": "Every dashboard screen verified on phones at 320, 375 and 414 px — no overflow, nothing off-screen, touch targets big enough",
-      "it": "Ogni schermata della Dashboard verificata su telefono a 320, 375 e 414 px: niente overflow, niente fuori schermo, tocchi abbastanza grandi"
-    },
-    "74": {
-      "en": "The blog publishes with real cover images, verified down to the social preview",
-      "it": "Il blog esce con copertine vere, verificate fino all'anteprima social"
-    },
-    "75": {
-      "en": "Fixed: the navigation no longer duplicates the link to Home",
-      "it": "Corretto: la navigazione non duplica più il collegamento alla Home"
-    },
-    "77": {
-      "en": "The sign-up page presents the product properly instead of a bare form",
-      "it": "La pagina d'ingresso presenta il prodotto come si deve, non un modulo spoglio"
-    },
-    "83": {
-      "en": "Fixed: after applying an effect, changing the text colour could leave white text on a white page — the colour now follows what you chose",
-      "it": "Corretto: dopo un effetto, cambiare il colore del testo poteva lasciare bianco su bianco — ora il colore segue quello che scegli"
-    },
-    "84": {
-      "en": "The background image can no longer be dragged out of place by accident",
-      "it": "L'immagine di sfondo non si sposta più per sbaglio"
-    },
-    "85": {
-      "en": "An assistant can draft replies to support tickets; a person always reviews and sends them",
-      "it": "Un assistente prepara le bozze di risposta ai ticket; una persona le rivede e le invia, sempre"
-    },
-    "86": {
-      "en": "Planner Studio: digital, print and KDP profiles, 7 formats, 4 layout systems, year, month, week and day pages, trackers, notes and bookmarks — with a theme library",
-      "it": "Planner Studio: profili digitale, stampa e KDP, 7 formati, 4 sistemi di impaginazione, pagine anno, mese, settimana e giorno, tracker, note e segnalibri — con la libreria dei temi"
-    },
-    "87": {
-      "en": "Community left the sidebar and lives under the avatar menu: the sidebar is for creating",
-      "it": "«Community» esce dalla barra laterale e va sotto l'avatar: la barra serve a creare"
-    },
-    "88": {
-      "en": "Your AI quota follows your plan",
-      "it": "La quota AI segue il tuo piano"
-    },
-    "96": {
-      "en": "The comparison page now states the real limits: every declared rate comes from the same constant that enforces it",
-      "it": "La pagina di confronto dichiara i limiti veri: ogni ritmo scritto viene dalla stessa costante che lo fa rispettare"
-    },
-    "103": {
-      "en": "Fixed: buying Ultra granted 5 GB of storage instead of the promised 100 GB",
-      "it": "Corretto: chi comprava Ultra riceveva 5 GB di spazio invece dei 100 promessi"
-    },
-    "106": {
-      "en": "Image generation works again, and every format is born in the proportions you asked for — square, landscape, portrait, 3:4 and 4:3 — with no cropping or stretching, usually in 6–13 seconds",
-      "it": "La generazione di immagini funziona di nuovo, e ogni formato nasce nelle proporzioni richieste — quadrato, orizzontale, verticale, 3:4 e 4:3 — senza ritaglio e senza stiramento, di solito in 6–13 secondi"
-    },
-    "108": {
-      "en": "An explicit Home command in the editor bar, and every exit goes through the same safe path — no work lost on the way out",
-      "it": "Un comando Home esplicito nella barra dell'editor, e ogni uscita passa dallo stesso percorso sicuro: niente lavoro perso uscendo"
-    },
-    "111": {
-      "en": "Generated images open in a viewer with click, zoom and pinch, on desktop and phone",
-      "it": "Le immagini generate si aprono in un visore con clic, zoom e pizzico, su computer e telefono"
-    },
-    "116": {
-      "en": "The sign-in page speaks with Immaginia's voice, in all 36 supported languages",
-      "it": "La pagina di accesso parla con la voce di Immaginia, in tutte le 36 lingue supportate"
-    },
-    "118": {
-      "en": "The Planner is a first-class path in the Dashboard and opens its configurator directly",
-      "it": "Il Planner è un percorso a pieno titolo della Dashboard e apre direttamente il suo configuratore"
-    },
-    "124": {
-      "en": "In the Planner you can move any page — even a single week or day — first, up, down or last, instantly even in very long documents",
-      "it": "Nel Planner qualunque pagina — anche una settimana o un giorno — si porta prima, su, giù o in fondo, all'istante anche nei documenti lunghissimi"
-    },
-    "137": {
-      "en": "The version you are running and the date of the last update, shown in the admin panel and the footer, straight from the deploy receipt",
-      "it": "La versione che stai usando e la data dell'ultimo aggiornamento, nel pannello Admin e nel footer, prese dalla ricevuta reale del deploy"
-    },
-    "146": {
-      "en": "Saving is honest and reachable: Save now fires immediately, the save time shown is the one confirmed by the server, and when the server is down you get Retry plus a full offline copy of your project",
-      "it": "Il salvataggio dice la verità ed è raggiungibile: «Salva ora» spedisce subito, l'ora mostrata è quella confermata dal server, e se il server non risponde trovi «Riprova» e la copia completa del progetto da scaricare"
-    },
-    "147": {
-      "en": "Fixed: the “2 months free” note now shows only where it is true — on annual billing",
-      "it": "Corretto: la nota «2 mesi gratis» compare solo dove è vera, cioè sul pagamento annuale"
-    },
-    "166": {
-      "en": "Share a project on WhatsApp from the Share menu — the review link is already written in the message",
-      "it": "Un progetto si condivide su WhatsApp dal menu «Condividi»: il link di revisione è già scritto nel messaggio"
-    },
-    "167": {
-      "en": "The project QR code shows right on screen from the Share menu, with an optional PNG download",
-      "it": "Il QR del progetto si mostra a schermo dal menu «Condividi», con il PNG scaricabile se serve"
-    },
-    "168": {
-      "en": "Fixed: an inserted frame no longer shrinks on its own",
-      "it": "Corretto: una cornice inserita non si rimpicciolisce più da sola"
-    },
-    "173": {
-      "en": "Every layer shows its name in the Layers panel: the text it contains, its kind, or the name you gave it",
-      "it": "Ogni livello mostra il suo nome nel pannello Livelli: il testo che contiene, il suo tipo o il nome che gli hai dato"
-    },
-    "174": {
-      "en": "Group and ungroup straight from the Layers panel, without leaving it",
-      "it": "Raggruppa e separa direttamente dal pannello Livelli, senza lasciarlo"
-    },
-    "175": {
-      "en": "Save status is one icon next to the project name — saved, saving, or failed with a retry button",
-      "it": "Lo stato del salvataggio è un'icona sola accanto al nome del progetto: salvato, in corso, o non riuscito col pulsante per riprovare"
-    },
-    "185": {
-      "en": "Imported videos enter the canvas with correct proportions on any page size",
-      "it": "I video importati entrano sulla tela con proporzioni corrette su qualunque formato di pagina"
-    },
-    "187": {
-      "en": "Empty photo frames show a clear pictogram, so you can tell at a glance where a photo goes",
-      "it": "Le cornici vuote mostrano un pittogramma chiaro: si vede al volo dove va una foto"
-    },
-    "190": {
-      "en": "A save that fails now leaves a visible trace instead of failing silently",
-      "it": "Un salvataggio che non riesce lascia una traccia visibile invece di fallire in silenzio"
-    },
-    "196": {
-      "en": "Fixed: the pattern previews — lines, dots, squares, grain — render again in the Patterns panel",
-      "it": "Corretto: le anteprime delle Trame — righe, puntini, quadretti, grana — si vedono di nuovo"
-    },
-    "197": {
-      "en": "Image generation no longer dies against a fixed time wall: the job is queued and completes even when the model is slow",
-      "it": "La generazione di immagini non muore più contro un muro di tempo fisso: il lavoro va in coda e si completa anche quando il modello è lento"
-    },
-    "198": {
-      "en": "On the dark marketing pages, secondary and tertiary text are two distinct grays again — what matters reads first",
-      "it": "Sulle pagine scure, il testo secondario e quello di servizio tornano due grigi diversi: prima si legge quello che conta"
-    },
-    "202": {
-      "en": "The light overlays on dark surfaces now carry their own role, so restyling one area never changes another by accident",
-      "it": "I veli chiari sopra i fondi scuri hanno un ruolo loro: ritoccare un'area non cambia piu' l'altra per sbaglio"
-    },
-    "203": {
-      "en": "Fixed: a dark-mode contrast defect — white text on a near-white surface — was measured and corrected",
-      "it": "Corretto: un difetto di contrasto notturno — testo bianco su una superficie quasi bianca — misurato e corretto"
-    },
-    "204": {
-      "en": "Text patterns are now verified on the real canvas, pixel by pixel: what you see is what renders",
-      "it": "Le trame sul testo ora si verificano sulla tela vera, pixel per pixel: quello che vedi è quello che viene disegnato"
-    },
-    "206": {
-      "en": "Fixed: the Video Studio page was unreadable in dark mode — the worst contrast measured in the product, now corrected",
-      "it": "Corretto: la pagina dello Studio Video era illeggibile di notte — il peggior contrasto misurato nel prodotto, ora sistemato"
-    },
-    "212": {
-      "en": "Security fix: a personal API key no longer grants administrator powers",
-      "it": "Correzione di sicurezza: una chiave personale non regala più i poteri da amministratore"
-    },
-    "213": {
-      "en": "Text textures survive saving and reopening: the pattern comes back drawn, with the base colour you chose",
-      "it": "Le trame del testo sopravvivono al salvataggio e alla riapertura: il motivo torna disegnato, col colore di base che avevi scelto"
-    },
-    "214": {
-      "en": "Text with the Punti texture can be selected and edited like any other",
-      "it": "Il testo con la trama Punti si seleziona e si modifica come tutti gli altri"
-    },
-    "216": {
-      "en": "When the plan registry is down, saving a generated image reports a visible, retryable error instead of silently skipping retention — and the editor now warns when an image could not be kept in your library",
-      "it": "Se il registro dei piani è giù, il salvataggio di un'immagine genera un errore visibile e riprovabile invece di saltare la conservazione in silenzio — e l'editor avvisa quando un'immagine non riesce a essere tenuta in libreria"
-    },
-    "221": {
-      "en": "Shared links are short now — /s/<code>, with an alphabet free of look-alike characters and clicks counted from day one",
-      "it": "I link condivisi ora sono corti — /s/<codice>, con un alfabeto senza caratteri ambigui e i clic contati dal primo giorno"
-    },
-    "222": {
-      "en": "Text textures show reliably, and they stay after saving and reopening a project",
-      "it": "Le trame del testo si vedono sempre, e restano dopo il salvataggio e la riapertura del progetto"
-    },
-    "223": {
-      "en": "Photos dropped into a photo collage stay where you put them, instead of appearing and then vanishing",
-      "it": "Le foto del collage restano dove le metti, invece di comparire e poi sparire"
-    },
-    "224": {
-      "en": "Dragging a photo into a collage shows exactly which frame it will land in",
-      "it": "Trascinando una foto nel collage si vede esattamente in quale riquadro finira'"
-    },
-    "225": {
-      "en": "The Layers panel lets you select and move several layers together again",
-      "it": "Dal pannello Livelli si possono di nuovo scegliere piu' livelli insieme"
-    },
-    "227": {
-      "en": "New built-in templates land where the site actually reads them, so every page shows the whole catalog",
-      "it": "I modelli nuovi finiscono dove il sito li legge davvero: ogni pagina mostra il catalogo intero"
-    },
-    "229": {
-      "en": "An image you deleted and saved no longer comes back when you reopen the project: its two memories reconcile on open",
-      "it": "Un'immagine cancellata e salvata non ricompare più riaprendo il progetto: le sue due memorie si riconciliano all'apertura"
-    },
-    "230": {
-      "en": "Gradients are fully editable: colours, positions, direction and radial — and they survive saving and reopening",
-      "it": "I gradienti si definiscono per intero: colori, posizioni, direzione e radiale — e sopravvivono a salvataggio e riapertura"
-    },
-    "232": {
-      "en": "Fixed template thumbnails now show up right away: the preview cache is cleared the moment a repair writes them",
-      "it": "Le miniature dei modelli riparate si vedono subito: la cache delle anteprime si svuota nel momento in cui la riparazione le scrive"
-    },
-    "235": {
-      "en": "The account page now shows the right plan to Ultra members: the subscription card said \"Pro\" to those on the highest tier",
-      "it": "La pagina dell'account ora mostra il piano giusto a chi ha Ultra: la scheda dell'abbonamento diceva «Pro» a chi ha il piano più alto"
-    },
-    "236": {
-      "en": "Resize the canvas as a dedicated tool: px, cm or inches, smart reflow of your content, and ready-made sizes for every social network and print",
-      "it": "Ridimensionare la tela è uno strumento dedicato: px, cm o pollici, ridisposizione intelligente dei contenuti e formati pronti per social e stampa"
-    },
-    "237": {
-      "en": "A Media panel with videos by Pexels next to photos, plus icons and shapes one tap away — and the canvas size can be set in px, cm or inches",
-      "it": "Il pannello Media porta i video di Pexels accanto alle foto, icone e forme a un tocco — e il formato si imposta in px, cm o pollici"
-    },
-    "241": {
-      "en": "The Resize panel is redesigned: clearer steps, a proportions lock, searchable formats grouped by platform with collapsible sections, and a cleaner look in both light and dark themes",
-      "it": "Il pannello Ridimensiona è ridisegnato: passaggi più chiari, blocca-proporzioni, formati ricercabili e raggruppati per piattaforma con sezioni a apertura singola, e un aspetto più pulito sia di giorno che in tema scuro"
-    },
-    "243": {
-      "en": "Empty picture frames have a new inviting look: a pale blue dropzone with a framed-picture pictogram, a dashed outline that follows any shape, and hints in your language",
-      "it": "Le cornici vuote hanno un aspetto nuovo e accogliente: fondo azzurrino con il pittogramma della foto, bordo tratteggiato che segue ogni forma e inviti scritti nella tua lingua"
-    },
-    "251": {
-      "en": "The icon catalog now also includes OFL-licensed collections: seven classic icon fonts (Weather Icons, Academicons, Map Icons and more) add 2,634 niche icons, searchable and clearly labelled with their license, with no extra obligations in your exported images",
-      "it": "Il catalogo di icone accoglie anche le collezioni con licenza OFL: sette storiche famiglie (Weather Icons, Academicons, Map Icons e altre) portano 2.634 icone di nicchia, cercabili e con la licenza dichiarata accanto, senza obblighi nuovi sulle immagini che esporti"
-    },
-    "252": {
-      "en": "The Media panel is now exactly three tabs — Photos, Videos, Music — and icons and shapes live only in Elements where they belong",
-      "it": "Il pannello Media ora ha esattamente tre schede — Foto, Video, Musica — e icone e forme stanno solo in Elementi, dove devono stare"
-    },
-    "253": {
-      "en": "Hovering the Present and Share buttons shows the classic tooltip with the full action name",
-      "it": "Passando col mouse su Presenta e Condividi compare il classico tooltip con il nome completo dell'azione"
-    },
-    "L10": {
-      "en": "A music engine for original soundtracks, built on an open model with a verified licence",
-      "it": "Un motore musicale per colonne sonore originali, costruito su un modello aperto con licenza verificata"
-    },
-    "X13": {
-      "en": "Destructive actions use a more readable colour",
-      "it": "Le azioni distruttive usano un colore più leggibile"
-    },
-    "X18": {
-      "en": "Invites now reward the friend too: subscribe to the yearly plan with an invite code and two extra months are free (about 20% off the first invoice), valid within a month of signing up, up to five friends per code each month",
-      "it": "Gli inviti ora premiano anche l'amico invitato: con un codice invito, abbonandosi all'annuale 2 mesi in più sono gratis (circa il 20% in meno sulla prima fattura), valido entro un mese dall'iscrizione, fino a 5 amici per codice ogni mese"
-    },
-    "X17": {
-      "en": "Refunds and card disputes are handled end to end: when a payment goes back, the earned reward months are withdrawn and it stays written in the register with the date",
-      "it": "Rimborsi e contestazioni sono gestiti per intero: quando un pagamento torna indietro, i mesi di premio maturati vengono tolti e nel registro resta scritto quando è successo"
-    }
+ "_nota": "I TESTI PUBBLICI DEI LAVORI, PER VOCE (25/8). L'inglese si scrive PRIMA ed è la versione canonica; l'italiano subito dopo. QUALI voci compaiono e in QUALE sezione lo decide il filtro (scripts/lavori-pubblici-lib.mjs) leggendo ROADMAP.md: questo file dà solo le parole. Il generatore diventa ROSSO se una voce pubblicabile non ha il suo testo qui, o se un testo qui punta a una voce che non è più in quello stato: è il cancello che impedisce alla pagina di mentire. Le chiavi di `consegnate` sono gli ID della coda; `inCorso` e `prossimi` raggruppano più voci in una riga pubblica (capacità, mai promesse datate).",
+ "consegnate": {
+  "45": {
+   "en": "“Ask for a critique” sits on the public page of a published work — structured feedback where the work is seen",
+   "it": "«Chiedo una critica» sta sulla pagina pubblica del lavoro: un giudizio strutturato dove il lavoro si guarda"
   },
-  "inCorso": [
-    {
-      "voci": [
-        "91",
-        "71",
-        "4",
-        "160"
-      ],
-      "en": "Video Studio: a multi-track timeline, audio import, automatic reels and direct publishing to social networks",
-      "it": "Studio Video: timeline a più tracce, importazione dell'audio, reel automatici e pubblicazione diretta sulle reti sociali"
-    },
-    {
-      "voci": [
-        "61",
-        "113"
-      ],
-      "en": "One clear entry point for AI in the editor, with explicit retouch brushes — add, remove, recolour",
-      "it": "Un ingresso solo per l'AI dentro l'editor, con pennelli di ritocco espliciti — aggiungi, togli, ricolora"
-    },
-    {
-      "voci": [
-        "148",
-        "153"
-      ],
-      "en": "Magic Start and an AI canvas: from a blank page to a first proposal made of real, editable layers — you always confirm",
-      "it": "Magic Start e una tela AI: dal foglio bianco a una prima proposta fatta di livelli veri e modificabili — confermi sempre tu"
-    },
-    {
-      "voci": [
-        "156",
-        "64"
-      ],
-      "en": "Full image translation, and OCR that recognises the original font as well as the words",
-      "it": "La traduzione completa dell'immagine, e un OCR che riconosce anche il font originale, non solo le parole"
-    },
-    {
-      "voci": [
-        "110"
-      ],
-      "en": "Verifiable quality for 3D renders, measured on a fixed collection of scenes",
-      "it": "Qualità verificabile dei render 3D, misurata su una raccolta fissa di scene"
-    },
-    {
-      "voci": [
-        "138",
-        "139",
-        "140"
-      ],
-      "en": "A unified creative library: mosaics, charts you can reopen and edit, animated icons with verified provenance",
-      "it": "Una libreria creativa unificata: mosaici, grafici che si riaprono e si modificano, icone animate con provenienza verificata"
-    },
-    {
-      "voci": [
-        "97",
-        "127",
-        "142"
-      ],
-      "en": "Growing template catalogues: curated collections, a richer Planner catalogue, and community templates with named contributors",
-      "it": "Cataloghi di modelli che crescono: collezioni curate, un catalogo Planner più ricco e template della community con i loro autori"
-    },
-    {
-      "voci": [
-        "149",
-        "150"
-      ],
-      "en": "Reusable styles with a chain of attribution, and memory collections that are private by default",
-      "it": "Stili riusabili con la catena di attribuzione, e raccolte di ricordi private per impostazione"
-    },
-    {
-      "voci": [
-        "29b",
-        "115",
-        "152"
-      ],
-      "en": "Smarter import and reflow: PSD text that stays text, slides that come back editable, layouts that adapt when the format changes",
-      "it": "Import e riflusso più intelligenti: i testi dei PSD restano testo, le diapositive tornano modificabili, il layout si riadatta quando cambia il formato"
-    },
-    {
-      "voci": [
-        "82",
-        "176"
-      ],
-      "en": "Interface care across the board: a lighter dashboard, tidier panels",
-      "it": "Cura dell'interfaccia dappertutto: una dashboard più leggera, schermate verificate da telefono, pannelli in ordine, gerarchia del testo più chiara e contrasti misurati"
-    },
-    {
-      "voci": [
-        "40"
-      ],
-      "en": "Speaking every language the home page promises, with no English leaking through",
-      "it": "Parlare davvero tutte le lingue che la home promette, senza inglese che sfugge"
-    },
-    {
-      "voci": [
-        "35",
-        "36",
-        "38"
-      ],
-      "en": "A community that gives back: rewards you can feel, protected contacts between creators and clients, a feed that values quality and variety",
-      "it": "Una community che restituisce: ricompense che si sentono, contatti protetti fra chi crea e chi cerca, un feed che premia qualità e varietà"
-    },
-    {
-      "voci": [
-        "93"
-      ],
-      "en": "Commercial AI models inside the Pro plan, with fair-use limits that keep it sustainable",
-      "it": "I modelli AI commerciali dentro il piano Pro, con limiti d'uso equi che lo rendono sostenibile"
-    },
-    {
-      "voci": [
-        "258"
-      ],
-      "en": "Real photos are landing in the built-in templates: the first one is in, the next ones arrive as the free generation window reopens — the hard cap stays at 50",
-      "it": "Le fotografie vere entrano nei template pronti: la prima è dentro, le prossime arrivano appena la finestra gratuita di generazione si riapre — il tetto resta fermo a 50"
-    }
-  ],
-  "prossimi": [
-    {
-      "voci": [
-        "39",
-        "60"
-      ],
-      "en": {
-        "title": "Sharper upscaling and AI vectors",
-        "text": "Upscaling that reconstructs detail instead of stretching pixels, and a path from image to editable vector graphics."
-      },
-      "it": {
-        "title": "Ingrandimento più nitido e vettoriale AI",
-        "text": "Un ingrandimento che ricostruisce il dettaglio invece di stirare i pixel, e la strada dall'immagine alla grafica vettoriale modificabile."
-      }
-    },
-    {
-      "voci": [
-        "12"
-      ],
-      "en": {
-        "title": "AI hero designs with separate layers",
-        "text": "Generated hero visuals where title, subtitle, button and logo stay editable — never baked into the image."
-      },
-      "it": {
-        "title": "Hero generati con i livelli separati",
-        "text": "Immagini di testata generate dove titolo, sottotitolo, pulsante e logo restano modificabili — mai cotti dentro l'immagine."
-      }
-    },
-    {
-      "voci": [
-        "72"
-      ],
-      "en": {
-        "title": "Design and print 3D die-cuts",
-        "text": "Design a die-cut template and take it to print."
-      },
-      "it": {
-        "title": "La fustella 3D si progetta e si stampa",
-        "text": "Progettare una fustella e portarla in stampa."
-      }
-    },
-    {
-      "voci": [
-        "X20"
-      ],
-      "en": {
-        "title": "Editorial and social calendar",
-        "text": "Planning content over time, next to the tools that create it."
-      },
-      "it": {
-        "title": "Calendario editoriale e social",
-        "text": "Programmare i contenuti nel tempo, accanto agli strumenti che li creano."
-      }
-    },
-    {
-      "voci": [
-        "164"
-      ],
-      "en": {
-        "title": "From project to template to community",
-        "text": "Share a project as a template with explicit consent, reviewed publication and a withdrawal that never touches other people's copies."
-      },
-      "it": {
-        "title": "Dal progetto al template, dal template alla comunità",
-        "text": "Trasformare un progetto in template con un consenso esplicito, una pubblicazione rivista e un ritiro che non tocca mai le copie degli altri."
-      }
-    },
-    {
-      "voci": [
-        "165"
-      ],
-      "en": {
-        "title": "Deeper audio editing",
-        "text": "Cutting a clip in the middle, precise dragging and multiple tracks."
-      },
-      "it": {
-        "title": "Montaggio audio più profondo",
-        "text": "Tagliare una clip nel mezzo, trascinare con precisione, più tracce."
-      }
-    },
-    {
-      "voci": [
-        "169"
-      ],
-      "en": {
-        "title": "One photo behind a group of frames",
-        "text": "Group several frames and let a single image show through all of them, movable and resizable within the group."
-      },
-      "it": {
-        "title": "Una foto sotto un gruppo di cornici",
-        "text": "Raggruppare più cornici e far vedere una sola immagine attraverso tutti i vuoti, spostabile e ingrandibile dentro il gruppo."
-      }
-    },
-    {
-      "voci": [
-        "256"
-      ],
-      "en": "Automatic subtitles: your video's speech becomes editable, synchronized captions without uploading the video anywhere",
-      "it": "Sottotitoli automatici: il parlato del tuo video diventa didascalie sincronizzate e modificabili, senza caricare il video da nessuna parte"
-    },
-    {
-      "voci": [
-        "261"
-      ],
-      "en": "A much bigger template catalog: real categories like social posts, CVs, menus and flyers, designed on our fonts and colors with real photos inside",
-      "it": "Un catalogo template molto più grande: categorie vere come post social, CV, menu e volantini, disegnati sui nostri font e colori con foto vere dentro"
-    },
-    {
-      "voci": [
-        "266"
-      ],
-      "en": "Batch generate: one template plus a spreadsheet becomes a hundred ready files — certificates, badges, invitations for everyone on your list",
-      "it": "Generazione in serie: un template più un foglio di calcolo diventa cento file pronti — attestati, tessere, inviti per ognuno della tua lista"
-    },
-    {
-      "voci": [
-        "267"
-      ],
-      "en": "Print mode: switch to millimetres or inches, see the bleed area that printers cut away, and drag guides that snap your layout into place",
-      "it": "Modalità stampa: passi a millimetri o pollici, vedi l'area di taglio che la stampante porta via e trascini le guide che agganciano il tuo layout"
-    },
-    {
-      "voci": [
-        "274"
-      ],
-      "en": "Keyboard shortcuts move to the question-mark menu: one place for all your help and settings",
-      "it": "Le scorciatorie da tastiera si aprono dal menu del punto interrogativo: un solo posto per tutto l'aiuto e le impostazioni"
-    }
-  ]
+  "46": {
+   "en": "A written evaluation of the WebCodecs engine for video export, with measured facts and a clear recommendation",
+   "it": "Una valutazione scritta del motore WebCodecs per l'export video, con i fatti misurati e una raccomandazione chiara"
+  },
+  "51": {
+   "en": "Settings now lives in the menu under your avatar, with your personal things",
+   "it": "«Impostazioni» ora sta nel menu sotto il tuo avatar, con le cose tue"
+  },
+  "52": {
+   "en": "Rewards moved under the avatar menu too, next to Settings",
+   "it": "Anche «Premi» è passato nel menu sotto l'avatar, accanto a «Impostazioni»"
+  },
+  "62": {
+   "en": "Real text effects, applied directly on the canvas",
+   "it": "Effetti veri sul testo, direttamente sulla tela"
+  },
+  "65": {
+   "en": "The music engine was chosen by comparing established open libraries, on licence and quality",
+   "it": "Il motore musicale è stato scelto confrontando librerie aperte affermate, per licenza e qualità"
+  },
+  "67": {
+   "en": "Every dashboard screen verified on phones at 320, 375 and 414 px — no overflow, nothing off-screen, touch targets big enough",
+   "it": "Ogni schermata della Dashboard verificata su telefono a 320, 375 e 414 px: niente overflow, niente fuori schermo, tocchi abbastanza grandi"
+  },
+  "74": {
+   "en": "The blog publishes with real cover images, verified down to the social preview",
+   "it": "Il blog esce con copertine vere, verificate fino all'anteprima social"
+  },
+  "75": {
+   "en": "Fixed: the navigation no longer duplicates the link to Home",
+   "it": "Corretto: la navigazione non duplica più il collegamento alla Home"
+  },
+  "77": {
+   "en": "The sign-up page presents the product properly instead of a bare form",
+   "it": "La pagina d'ingresso presenta il prodotto come si deve, non un modulo spoglio"
+  },
+  "83": {
+   "en": "Fixed: after applying an effect, changing the text colour could leave white text on a white page — the colour now follows what you chose",
+   "it": "Corretto: dopo un effetto, cambiare il colore del testo poteva lasciare bianco su bianco — ora il colore segue quello che scegli"
+  },
+  "84": {
+   "en": "The background image can no longer be dragged out of place by accident",
+   "it": "L'immagine di sfondo non si sposta più per sbaglio"
+  },
+  "85": {
+   "en": "An assistant can draft replies to support tickets; a person always reviews and sends them",
+   "it": "Un assistente prepara le bozze di risposta ai ticket; una persona le rivede e le invia, sempre"
+  },
+  "86": {
+   "en": "Planner Studio: digital, print and KDP profiles, 7 formats, 4 layout systems, year, month, week and day pages, trackers, notes and bookmarks — with a theme library",
+   "it": "Planner Studio: profili digitale, stampa e KDP, 7 formati, 4 sistemi di impaginazione, pagine anno, mese, settimana e giorno, tracker, note e segnalibri — con la libreria dei temi"
+  },
+  "87": {
+   "en": "Community left the sidebar and lives under the avatar menu: the sidebar is for creating",
+   "it": "«Community» esce dalla barra laterale e va sotto l'avatar: la barra serve a creare"
+  },
+  "88": {
+   "en": "Your AI quota follows your plan",
+   "it": "La quota AI segue il tuo piano"
+  },
+  "96": {
+   "en": "The comparison page now states the real limits: every declared rate comes from the same constant that enforces it",
+   "it": "La pagina di confronto dichiara i limiti veri: ogni ritmo scritto viene dalla stessa costante che lo fa rispettare"
+  },
+  "103": {
+   "en": "Fixed: buying Ultra granted 5 GB of storage instead of the promised 100 GB",
+   "it": "Corretto: chi comprava Ultra riceveva 5 GB di spazio invece dei 100 promessi"
+  },
+  "106": {
+   "en": "Image generation works again, and every format is born in the proportions you asked for — square, landscape, portrait, 3:4 and 4:3 — with no cropping or stretching, usually in 6–13 seconds",
+   "it": "La generazione di immagini funziona di nuovo, e ogni formato nasce nelle proporzioni richieste — quadrato, orizzontale, verticale, 3:4 e 4:3 — senza ritaglio e senza stiramento, di solito in 6–13 secondi"
+  },
+  "108": {
+   "en": "An explicit Home command in the editor bar, and every exit goes through the same safe path — no work lost on the way out",
+   "it": "Un comando Home esplicito nella barra dell'editor, e ogni uscita passa dallo stesso percorso sicuro: niente lavoro perso uscendo"
+  },
+  "111": {
+   "en": "Generated images open in a viewer with click, zoom and pinch, on desktop and phone",
+   "it": "Le immagini generate si aprono in un visore con clic, zoom e pizzico, su computer e telefono"
+  },
+  "116": {
+   "en": "The sign-in page speaks with Immaginia's voice, in all 36 supported languages",
+   "it": "La pagina di accesso parla con la voce di Immaginia, in tutte le 36 lingue supportate"
+  },
+  "118": {
+   "en": "The Planner is a first-class path in the Dashboard and opens its configurator directly",
+   "it": "Il Planner è un percorso a pieno titolo della Dashboard e apre direttamente il suo configuratore"
+  },
+  "124": {
+   "en": "In the Planner you can move any page — even a single week or day — first, up, down or last, instantly even in very long documents",
+   "it": "Nel Planner qualunque pagina — anche una settimana o un giorno — si porta prima, su, giù o in fondo, all'istante anche nei documenti lunghissimi"
+  },
+  "137": {
+   "en": "The version you are running and the date of the last update, shown in the admin panel and the footer, straight from the deploy receipt",
+   "it": "La versione che stai usando e la data dell'ultimo aggiornamento, nel pannello Admin e nel footer, prese dalla ricevuta reale del deploy"
+  },
+  "146": {
+   "en": "Saving is honest and reachable: Save now fires immediately, the save time shown is the one confirmed by the server, and when the server is down you get Retry plus a full offline copy of your project",
+   "it": "Il salvataggio dice la verità ed è raggiungibile: «Salva ora» spedisce subito, l'ora mostrata è quella confermata dal server, e se il server non risponde trovi «Riprova» e la copia completa del progetto da scaricare"
+  },
+  "147": {
+   "en": "Fixed: the “2 months free” note now shows only where it is true — on annual billing",
+   "it": "Corretto: la nota «2 mesi gratis» compare solo dove è vera, cioè sul pagamento annuale"
+  },
+  "166": {
+   "en": "Share a project on WhatsApp from the Share menu — the review link is already written in the message",
+   "it": "Un progetto si condivide su WhatsApp dal menu «Condividi»: il link di revisione è già scritto nel messaggio"
+  },
+  "167": {
+   "en": "The project QR code shows right on screen from the Share menu, with an optional PNG download",
+   "it": "Il QR del progetto si mostra a schermo dal menu «Condividi», con il PNG scaricabile se serve"
+  },
+  "168": {
+   "en": "Fixed: an inserted frame no longer shrinks on its own",
+   "it": "Corretto: una cornice inserita non si rimpicciolisce più da sola"
+  },
+  "173": {
+   "en": "Every layer shows its name in the Layers panel: the text it contains, its kind, or the name you gave it",
+   "it": "Ogni livello mostra il suo nome nel pannello Livelli: il testo che contiene, il suo tipo o il nome che gli hai dato"
+  },
+  "174": {
+   "en": "Group and ungroup straight from the Layers panel, without leaving it",
+   "it": "Raggruppa e separa direttamente dal pannello Livelli, senza lasciarlo"
+  },
+  "175": {
+   "en": "Save status is one icon next to the project name — saved, saving, or failed with a retry button",
+   "it": "Lo stato del salvataggio è un'icona sola accanto al nome del progetto: salvato, in corso, o non riuscito col pulsante per riprovare"
+  },
+  "185": {
+   "en": "Imported videos enter the canvas with correct proportions on any page size",
+   "it": "I video importati entrano sulla tela con proporzioni corrette su qualunque formato di pagina"
+  },
+  "187": {
+   "en": "Empty photo frames show a clear pictogram, so you can tell at a glance where a photo goes",
+   "it": "Le cornici vuote mostrano un pittogramma chiaro: si vede al volo dove va una foto"
+  },
+  "190": {
+   "en": "A save that fails now leaves a visible trace instead of failing silently",
+   "it": "Un salvataggio che non riesce lascia una traccia visibile invece di fallire in silenzio"
+  },
+  "196": {
+   "en": "Fixed: the pattern previews — lines, dots, squares, grain — render again in the Patterns panel",
+   "it": "Corretto: le anteprime delle Trame — righe, puntini, quadretti, grana — si vedono di nuovo"
+  },
+  "197": {
+   "en": "Image generation no longer dies against a fixed time wall: the job is queued and completes even when the model is slow",
+   "it": "La generazione di immagini non muore più contro un muro di tempo fisso: il lavoro va in coda e si completa anche quando il modello è lento"
+  },
+  "198": {
+   "en": "On the dark marketing pages, secondary and tertiary text are two distinct grays again — what matters reads first",
+   "it": "Sulle pagine scure, il testo secondario e quello di servizio tornano due grigi diversi: prima si legge quello che conta"
+  },
+  "202": {
+   "en": "The light overlays on dark surfaces now carry their own role, so restyling one area never changes another by accident",
+   "it": "I veli chiari sopra i fondi scuri hanno un ruolo loro: ritoccare un'area non cambia piu' l'altra per sbaglio"
+  },
+  "203": {
+   "en": "Fixed: a dark-mode contrast defect — white text on a near-white surface — was measured and corrected",
+   "it": "Corretto: un difetto di contrasto notturno — testo bianco su una superficie quasi bianca — misurato e corretto"
+  },
+  "204": {
+   "en": "Text patterns are now verified on the real canvas, pixel by pixel: what you see is what renders",
+   "it": "Le trame sul testo ora si verificano sulla tela vera, pixel per pixel: quello che vedi è quello che viene disegnato"
+  },
+  "206": {
+   "en": "Fixed: the Video Studio page was unreadable in dark mode — the worst contrast measured in the product, now corrected",
+   "it": "Corretto: la pagina dello Studio Video era illeggibile di notte — il peggior contrasto misurato nel prodotto, ora sistemato"
+  },
+  "212": {
+   "en": "Security fix: a personal API key no longer grants administrator powers",
+   "it": "Correzione di sicurezza: una chiave personale non regala più i poteri da amministratore"
+  },
+  "213": {
+   "en": "Text textures survive saving and reopening: the pattern comes back drawn, with the base colour you chose",
+   "it": "Le trame del testo sopravvivono al salvataggio e alla riapertura: il motivo torna disegnato, col colore di base che avevi scelto"
+  },
+  "214": {
+   "en": "Text with the Punti texture can be selected and edited like any other",
+   "it": "Il testo con la trama Punti si seleziona e si modifica come tutti gli altri"
+  },
+  "216": {
+   "en": "When the plan registry is down, saving a generated image reports a visible, retryable error instead of silently skipping retention — and the editor now warns when an image could not be kept in your library",
+   "it": "Se il registro dei piani è giù, il salvataggio di un'immagine genera un errore visibile e riprovabile invece di saltare la conservazione in silenzio — e l'editor avvisa quando un'immagine non riesce a essere tenuta in libreria"
+  },
+  "221": {
+   "en": "Shared links are short now — /s/<code>, with an alphabet free of look-alike characters and clicks counted from day one",
+   "it": "I link condivisi ora sono corti — /s/<codice>, con un alfabeto senza caratteri ambigui e i clic contati dal primo giorno"
+  },
+  "222": {
+   "en": "Text textures show reliably, and they stay after saving and reopening a project",
+   "it": "Le trame del testo si vedono sempre, e restano dopo il salvataggio e la riapertura del progetto"
+  },
+  "223": {
+   "en": "Photos dropped into a photo collage stay where you put them, instead of appearing and then vanishing",
+   "it": "Le foto del collage restano dove le metti, invece di comparire e poi sparire"
+  },
+  "224": {
+   "en": "Dragging a photo into a collage shows exactly which frame it will land in",
+   "it": "Trascinando una foto nel collage si vede esattamente in quale riquadro finira'"
+  },
+  "225": {
+   "en": "The Layers panel lets you select and move several layers together again",
+   "it": "Dal pannello Livelli si possono di nuovo scegliere piu' livelli insieme"
+  },
+  "227": {
+   "en": "New built-in templates land where the site actually reads them, so every page shows the whole catalog",
+   "it": "I modelli nuovi finiscono dove il sito li legge davvero: ogni pagina mostra il catalogo intero"
+  },
+  "229": {
+   "en": "An image you deleted and saved no longer comes back when you reopen the project: its two memories reconcile on open",
+   "it": "Un'immagine cancellata e salvata non ricompare più riaprendo il progetto: le sue due memorie si riconciliano all'apertura"
+  },
+  "230": {
+   "en": "Gradients are fully editable: colours, positions, direction and radial — and they survive saving and reopening",
+   "it": "I gradienti si definiscono per intero: colori, posizioni, direzione e radiale — e sopravvivono a salvataggio e riapertura"
+  },
+  "232": {
+   "en": "Fixed template thumbnails now show up right away: the preview cache is cleared the moment a repair writes them",
+   "it": "Le miniature dei modelli riparate si vedono subito: la cache delle anteprime si svuota nel momento in cui la riparazione le scrive"
+  },
+  "235": {
+   "en": "The account page now shows the right plan to Ultra members: the subscription card said \"Pro\" to those on the highest tier",
+   "it": "La pagina dell'account ora mostra il piano giusto a chi ha Ultra: la scheda dell'abbonamento diceva «Pro» a chi ha il piano più alto"
+  },
+  "236": {
+   "en": "Resize the canvas as a dedicated tool: px, cm or inches, smart reflow of your content, and ready-made sizes for every social network and print",
+   "it": "Ridimensionare la tela è uno strumento dedicato: px, cm o pollici, ridisposizione intelligente dei contenuti e formati pronti per social e stampa"
+  },
+  "237": {
+   "en": "A Media panel with videos by Pexels next to photos, plus icons and shapes one tap away — and the canvas size can be set in px, cm or inches",
+   "it": "Il pannello Media porta i video di Pexels accanto alle foto, icone e forme a un tocco — e il formato si imposta in px, cm o pollici"
+  },
+  "241": {
+   "en": "The Resize panel is redesigned: clearer steps, a proportions lock, searchable formats grouped by platform with collapsible sections, and a cleaner look in both light and dark themes",
+   "it": "Il pannello Ridimensiona è ridisegnato: passaggi più chiari, blocca-proporzioni, formati ricercabili e raggruppati per piattaforma con sezioni a apertura singola, e un aspetto più pulito sia di giorno che in tema scuro"
+  },
+  "243": {
+   "en": "Empty picture frames have a new inviting look: a pale blue dropzone with a framed-picture pictogram, a dashed outline that follows any shape, and hints in your language",
+   "it": "Le cornici vuote hanno un aspetto nuovo e accogliente: fondo azzurrino con il pittogramma della foto, bordo tratteggiato che segue ogni forma e inviti scritti nella tua lingua"
+  },
+  "251": {
+   "en": "The icon catalog now also includes OFL-licensed collections: seven classic icon fonts (Weather Icons, Academicons, Map Icons and more) add 2,634 niche icons, searchable and clearly labelled with their license, with no extra obligations in your exported images",
+   "it": "Il catalogo di icone accoglie anche le collezioni con licenza OFL: sette storiche famiglie (Weather Icons, Academicons, Map Icons e altre) portano 2.634 icone di nicchia, cercabili e con la licenza dichiarata accanto, senza obblighi nuovi sulle immagini che esporti"
+  },
+  "252": {
+   "en": "The Media panel is now exactly three tabs — Photos, Videos, Music — and icons and shapes live only in Elements where they belong",
+   "it": "Il pannello Media ora ha esattamente tre schede — Foto, Video, Musica — e icone e forme stanno solo in Elementi, dove devono stare"
+  },
+  "253": {
+   "en": "Hovering the Present and Share buttons shows the classic tooltip with the full action name",
+   "it": "Passando col mouse su Presenta e Condividi compare il classico tooltip con il nome completo dell'azione"
+  },
+  "265": {
+   "en": "Write blog posts with AI: give a topic and get a complete, SEO-ready article with a title and tags you can edit before publishing",
+   "it": "Scrivere gli articoli del blog con l’AI: dai un argomento e ottieni un articolo completo e ottimizzato SEO, con titolo e tags modificabili prima di pubblicare"
+  },
+  "266": {
+   "en": "Series generation: one model plus a CSV row set becomes a hundred ready files, downloaded as a single ZIP — all rendered in your browser",
+   "it": "Generazione in serie: un modello più le righe di un CSV diventano cento file pronti, scaricati in un unico ZIP — tutto disegnato nel tuo browser"
+  },
+  "268": {
+   "en": "Immaginia Review: share a design for review, collect pinned annotations directly on the canvas, compare versions and mark approvals",
+   "it": "Immaginia Review: condividi un progetto per la revisione, raccogli annotazioni puntate direttamente sulla tela, confronta le versioni e segna le approvazioni"
+  },
+  "270": {
+   "en": "In the share analysis, Link and Destination are now complete, clickable addresses that open in a new tab — and the CSV export carries full URLs too",
+   "it": "Nell’analisi delle condivisioni, Link e Destinazione sono ora indirizzi completi e cliccabili che si aprono in una nuova scheda — e l’esportazione CSV porta URL assoluti"
+  },
+  "272": {
+   "en": "Security hardening for the free-music library and publishing: three medium-severity findings from the security review are fixed",
+   "it": "Indurimento della sicurezza per la libreria di musiche libere e la pubblicazione: tre segnalazioni di gravità media della revisione sono corrette"
+  },
+  "274": {
+   "en": "Keyboard shortcuts now open from the ? help menu, together with the other help entries — no more dedicated button on the toolbar",
+   "it": "Le scorciatoie da tastiera si aprono ora dal menu ? di aiuto, insieme alle altre voci — niente più bottone dedicato sulla barra"
+  },
+  "L10": {
+   "en": "A music engine for original soundtracks, built on an open model with a verified licence",
+   "it": "Un motore musicale per colonne sonore originali, costruito su un modello aperto con licenza verificata"
+  },
+  "X13": {
+   "en": "Destructive actions use a more readable colour",
+   "it": "Le azioni distruttive usano un colore più leggibile"
+  },
+  "X18": {
+   "en": "Invites now reward the friend too: subscribe to the yearly plan with an invite code and two extra months are free (about 20% off the first invoice), valid within a month of signing up, up to five friends per code each month",
+   "it": "Gli inviti ora premiano anche l'amico invitato: con un codice invito, abbonandosi all'annuale 2 mesi in più sono gratis (circa il 20% in meno sulla prima fattura), valido entro un mese dall'iscrizione, fino a 5 amici per codice ogni mese"
+  },
+  "X17": {
+   "en": "Refunds and card disputes are handled end to end: when a payment goes back, the earned reward months are withdrawn and it stays written in the register with the date",
+   "it": "Rimborsi e contestazioni sono gestiti per intero: quando un pagamento torna indietro, i mesi di premio maturati vengono tolti e nel registro resta scritto quando è successo"
+  }
+ },
+ "inCorso": [
+  {
+   "voci": [
+    "91",
+    "71",
+    "4",
+    "160"
+   ],
+   "en": "Video Studio: a multi-track timeline, audio import, automatic reels and direct publishing to social networks",
+   "it": "Studio Video: timeline a più tracce, importazione dell'audio, reel automatici e pubblicazione diretta sulle reti sociali"
+  },
+  {
+   "voci": [
+    "61",
+    "113"
+   ],
+   "en": "One clear entry point for AI in the editor, with explicit retouch brushes — add, remove, recolour",
+   "it": "Un ingresso solo per l'AI dentro l'editor, con pennelli di ritocco espliciti — aggiungi, togli, ricolora"
+  },
+  {
+   "voci": [
+    "148",
+    "153"
+   ],
+   "en": "Magic Start and an AI canvas: from a blank page to a first proposal made of real, editable layers — you always confirm",
+   "it": "Magic Start e una tela AI: dal foglio bianco a una prima proposta fatta di livelli veri e modificabili — confermi sempre tu"
+  },
+  {
+   "voci": [
+    "156",
+    "64"
+   ],
+   "en": "Full image translation, and OCR that recognises the original font as well as the words",
+   "it": "La traduzione completa dell'immagine, e un OCR che riconosce anche il font originale, non solo le parole"
+  },
+  {
+   "voci": [
+    "110"
+   ],
+   "en": "Verifiable quality for 3D renders, measured on a fixed collection of scenes",
+   "it": "Qualità verificabile dei render 3D, misurata su una raccolta fissa di scene"
+  },
+  {
+   "voci": [
+    "138",
+    "139",
+    "140"
+   ],
+   "en": "A unified creative library: mosaics, charts you can reopen and edit, animated icons with verified provenance",
+   "it": "Una libreria creativa unificata: mosaici, grafici che si riaprono e si modificano, icone animate con provenienza verificata"
+  },
+  {
+   "voci": [
+    "97",
+    "127",
+    "142"
+   ],
+   "en": "Growing template catalogues: curated collections, a richer Planner catalogue, and community templates with named contributors",
+   "it": "Cataloghi di modelli che crescono: collezioni curate, un catalogo Planner più ricco e template della community con i loro autori"
+  },
+  {
+   "voci": [
+    "149",
+    "150"
+   ],
+   "en": "Reusable styles with a chain of attribution, and memory collections that are private by default",
+   "it": "Stili riusabili con la catena di attribuzione, e raccolte di ricordi private per impostazione"
+  },
+  {
+   "voci": [
+    "29b",
+    "115",
+    "152"
+   ],
+   "en": "Smarter import and reflow: PSD text that stays text, slides that come back editable, layouts that adapt when the format changes",
+   "it": "Import e riflusso più intelligenti: i testi dei PSD restano testo, le diapositive tornano modificabili, il layout si riadatta quando cambia il formato"
+  },
+  {
+   "voci": [
+    "82",
+    "176"
+   ],
+   "en": "Interface care across the board: a lighter dashboard, tidier panels",
+   "it": "Cura dell'interfaccia dappertutto: una dashboard più leggera, schermate verificate da telefono, pannelli in ordine, gerarchia del testo più chiara e contrasti misurati"
+  },
+  {
+   "voci": [
+    "40"
+   ],
+   "en": "Speaking every language the home page promises, with no English leaking through",
+   "it": "Parlare davvero tutte le lingue che la home promette, senza inglese che sfugge"
+  },
+  {
+   "voci": [
+    "35",
+    "36",
+    "38"
+   ],
+   "en": "A community that gives back: rewards you can feel, protected contacts between creators and clients, a feed that values quality and variety",
+   "it": "Una community che restituisce: ricompense che si sentono, contatti protetti fra chi crea e chi cerca, un feed che premia qualità e varietà"
+  },
+  {
+   "voci": [
+    "93"
+   ],
+   "en": "Commercial AI models inside the Pro plan, with fair-use limits that keep it sustainable",
+   "it": "I modelli AI commerciali dentro il piano Pro, con limiti d'uso equi che lo rendono sostenibile"
+  },
+  {
+   "voci": [
+    "258"
+   ],
+   "en": "Real photos are landing in the built-in templates: the first one is in, the next ones arrive as the free generation window reopens — the hard cap stays at 50",
+   "it": "Le fotografie vere entrano nei template pronti: la prima è dentro, le prossime arrivano appena la finestra gratuita di generazione si riapre — il tetto resta fermo a 50"
+  }
+ ],
+ "prossimi": [
+  {
+   "voci": [
+    "39",
+    "60"
+   ],
+   "en": {
+    "title": "Sharper upscaling and AI vectors",
+    "text": "Upscaling that reconstructs detail instead of stretching pixels, and a path from image to editable vector graphics."
+   },
+   "it": {
+    "title": "Ingrandimento più nitido e vettoriale AI",
+    "text": "Un ingrandimento che ricostruisce il dettaglio invece di stirare i pixel, e la strada dall'immagine alla grafica vettoriale modificabile."
+   }
+  },
+  {
+   "voci": [
+    "12"
+   ],
+   "en": {
+    "title": "AI hero designs with separate layers",
+    "text": "Generated hero visuals where title, subtitle, button and logo stay editable — never baked into the image."
+   },
+   "it": {
+    "title": "Hero generati con i livelli separati",
+    "text": "Immagini di testata generate dove titolo, sottotitolo, pulsante e logo restano modificabili — mai cotti dentro l'immagine."
+   }
+  },
+  {
+   "voci": [
+    "72"
+   ],
+   "en": {
+    "title": "Design and print 3D die-cuts",
+    "text": "Design a die-cut template and take it to print."
+   },
+   "it": {
+    "title": "La fustella 3D si progetta e si stampa",
+    "text": "Progettare una fustella e portarla in stampa."
+   }
+  },
+  {
+   "voci": [
+    "X20"
+   ],
+   "en": {
+    "title": "Editorial and social calendar",
+    "text": "Planning content over time, next to the tools that create it."
+   },
+   "it": {
+    "title": "Calendario editoriale e social",
+    "text": "Programmare i contenuti nel tempo, accanto agli strumenti che li creano."
+   }
+  },
+  {
+   "voci": [
+    "164"
+   ],
+   "en": {
+    "title": "From project to template to community",
+    "text": "Share a project as a template with explicit consent, reviewed publication and a withdrawal that never touches other people's copies."
+   },
+   "it": {
+    "title": "Dal progetto al template, dal template alla comunità",
+    "text": "Trasformare un progetto in template con un consenso esplicito, una pubblicazione rivista e un ritiro che non tocca mai le copie degli altri."
+   }
+  },
+  {
+   "voci": [
+    "165"
+   ],
+   "en": {
+    "title": "Deeper audio editing",
+    "text": "Cutting a clip in the middle, precise dragging and multiple tracks."
+   },
+   "it": {
+    "title": "Montaggio audio più profondo",
+    "text": "Tagliare una clip nel mezzo, trascinare con precisione, più tracce."
+   }
+  },
+  {
+   "voci": [
+    "169"
+   ],
+   "en": {
+    "title": "One photo behind a group of frames",
+    "text": "Group several frames and let a single image show through all of them, movable and resizable within the group."
+   },
+   "it": {
+    "title": "Una foto sotto un gruppo di cornici",
+    "text": "Raggruppare più cornici e far vedere una sola immagine attraverso tutti i vuoti, spostabile e ingrandibile dentro il gruppo."
+   }
+  },
+  {
+   "voci": [
+    "256"
+   ],
+   "en": "Automatic subtitles: your video's speech becomes editable, synchronized captions without uploading the video anywhere",
+   "it": "Sottotitoli automatici: il parlato del tuo video diventa didascalie sincronizzate e modificabili, senza caricare il video da nessuna parte"
+  },
+  {
+   "voci": [
+    "261"
+   ],
+   "en": "A much bigger template catalog: real categories like social posts, CVs, menus and flyers, designed on our fonts and colors with real photos inside",
+   "it": "Un catalogo template molto più grande: categorie vere come post social, CV, menu e volantini, disegnati sui nostri font e colori con foto vere dentro"
+  },
+  {
+   "voci": [
+    "267"
+   ],
+   "en": "Print mode: switch to millimetres or inches, see the bleed area that printers cut away, and drag guides that snap your layout into place",
+   "it": "Modalità stampa: passi a millimetri o pollici, vedi l'area di taglio che la stampante porta via e trascini le guide che agganciano il tuo layout"
+  },
+  {
+   "voci": [
+    "275"
+   ],
+   "en": {
+    "title": "Advanced template management in Admin",
+    "text": "Edit the content of built-in templates, clone them and create new ones — no longer read-only files."
+   },
+   "it": {
+    "title": "Gestione template avanzata nell’Admin",
+    "text": "Modificare il contenuto dei template predefiniti, clonarli e crearne di nuovi — non più file di sola lettura."
+   }
+  }
+ ]
 }

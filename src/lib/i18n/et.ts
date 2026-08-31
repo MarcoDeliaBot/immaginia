@@ -2937,7 +2937,6 @@ export const et: Record<TranslationKey, string> = {
   "serie.cost": "Maksumus: 0 krediiti — joonistamine toimub teie brauseris.",
   "resize.bleed": "Lõikevaru (mm)",
   "resize.bleedDesc": "Veeris, mille printer ära lõikab. Nähtav oranži katkendjoonena lehel; kunagi ei ekspordita.",
-  "notif.project_note": "{name} lisas märkuse: {testo}",
   "font.upload": "Laadi font üles",
   "font.uploadFormats": "Ainult .ttf, .otf või .woff2 — kuni 5 MB. Neid fonte näeb ainult sina.",
   "font.license": "Kinnitan, et mul on selle fondi kasutusõigus",

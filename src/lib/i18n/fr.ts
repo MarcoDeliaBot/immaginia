@@ -2934,7 +2934,6 @@ export const fr: Record<TranslationKey, string> = {
   "serie.cost": "Coût : 0 crédit — le dessin se fait dans votre navigateur.",
   "resize.bleed": "Fonds perdus (mm)",
   "resize.bleedDesc": "La marge rognée par l'imprimante. Visible en pointillés orange sur la feuille ; jamais exporté.",
-  "notif.project_note": "{name} a ajouté une note : {testo}",
   "font.upload": "Importer une police",
   "font.uploadFormats": "Seulement .ttf, .otf ou .woff2 — 5 Mo max. Vos polices ne sont visibles que par vous.",
   "font.license": "Je déclare détenir le droit d'usage de cette police",

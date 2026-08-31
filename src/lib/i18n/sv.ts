@@ -2937,7 +2937,6 @@ export const sv: Record<TranslationKey, string> = {
   "serie.cost": "Kostnad: 0 credits — ritningen sker i din webbläsare.",
   "resize.bleed": "Utanför kant (mm)",
   "resize.bleedDesc": "Margenen som skrivaren skär. Syns som orange streckad linje på arket; exporteras aldrig.",
-  "notif.project_note": "{name} lade till en anteckning: {testo}",
   "font.upload": "Ladda upp typsnitt",
   "font.uploadFormats": "Endast .ttf, .otf eller .woff2 — max 5 MB. Dina typsnitt syns bara för dig.",
   "font.license": "Jag intygar att jag har rätt att använda detta typsnitt",

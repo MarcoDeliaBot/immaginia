@@ -2937,7 +2937,6 @@ export const lt: Record<TranslationKey, string> = {
   "serie.cost": "Kaina: 0 kreditų — piešimas vyksta jūsų naršyklėje.",
   "resize.bleed": "Iškarpos (mm)",
   "resize.bleedDesc": "Maršką, kurį pjauna spausdintuvas. Matoma kaip oranžinė punktyrinė linija lape; niekada neeksportuojama.",
-  "notif.project_note": "{name} pridėjo pastabą: {testo}",
   "font.upload": "Įkelti šriftą",
   "font.uploadFormats": "Tik .ttf, .otf arba .woff2 — ne daugiau kaip 5 MB. Jūsų šriftus matote tik jūs.",
   "font.license": "Patvirtinu, hogy turiu teisę naudoti šį šriftą",

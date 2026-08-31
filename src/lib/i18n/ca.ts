@@ -2937,7 +2937,6 @@ export const ca: Record<TranslationKey, string> = {
   "serie.cost": "Cost: 0 crèdits — el dibuix passa al teu navegador.",
   "resize.bleed": "Sangrat (mm)",
   "resize.bleedDesc": "El marge que retalla la impressora. Visible com a línia taronja discontínua al full; mai exportat.",
-  "notif.project_note": "{name} ha afegit una nota: {testo}",
   "font.upload": "Puja una font",
   "font.uploadFormats": "Només .ttf, .otf o .woff2 — màxim 5 MB. Les teves fonts només les veus tu.",
   "font.license": "Declaro que tinc el dret d'ús d'aquesta font",

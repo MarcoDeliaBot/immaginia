@@ -4878,6 +4878,9 @@ const CODA_CANONICA = [
   { voce: 269, nome: "app hub nucleo condiviso", stato: "Le app dell'Hub: nucleo condiviso e roadmap successive", pubblica: null },
   { voce: 271, nome: "freeframe revisione video self-hosted", stato: "FreeFrame: la revisione video self-hosted, accanto a Immaginia", pubblica: null },
   { voce: 273, nome: "secondo pacchetto di app vagliato", stato: "Il secondo pacchetto di app dell'operatore: 10 idee vagliate da ZCode", pubblica: null },
+  // 30/8: richiesta di Marco del 20/8 rimasta fuori dalla registrazione per colpa
+  // di ZCode; entrata in coda alla fusione del 30/8 con la sua carta nell'ordine (112).
+  { voce: 275, nome: "admin gestione template avanzata", stato: "Admin: Gestione template AVANZATA — modifica il contenuto, clona, crea", pubblica: null },
   // ── 22/8, notte: sette voci MISURATE e non riparate dai tre cantieri in
   // parallelo. Tutte `pubblica: null`: sono difetti di contrasto e debiti di
   // nome, non promesse a chi usa Immaginia.

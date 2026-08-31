@@ -27,7 +27,7 @@
 
 | Totale attivo | Non iniziate | Parziali | In lavorazione | Bloccate | Posso farle io | Condivise/esterne |
 |---:|---:|---:|---:|---:|---:|---:|
-| **126** | **30** | **75** | **2** | **19** | **85** | **41** |
+| **127** | **31** | **75** | **2** | **19** | **86** | **41** |
 
 ## Lista operativa completa, in ordine di priorità
 
@@ -159,9 +159,10 @@
 | **124** | 🔴 **NON INIZIATA** | 🤖 Io | **269** | **Le app dell'Hub: nucleo condiviso e roadmap successive — *dalla ricerca app dell'operatore, 30/8*** | Stato: 🔴 NON INIZIATA — contiene le decisioni di architettura di Marco. Tipi: 📋 piano · 🤝 collaborazione. Boards/Moodboard (Excalidraw vs template nostro), Brief creativo (Yjs+Y-Sweet vs Hocuspocus — WebSocket… |
 | **125** | 🟡 **PARZIALE** | 🤖 Io | **264** | **Admin, stili di testo: anteprima in tempo reale e sezione collassabile — *IMPORTANTISSIMO, da Marco il 30/8 con screenshot*** | Nell'editor dello stile (admin-text-styles-section.tsx): anteprima live di titolo e corpo con i font self-hosted veri aggiornata a ogni modifica (idealmente con campi strutturati: select font, pesi, color picker,… |
 | **126** | 🟡 **PARZIALE** | 🤖 Io | **271** | **FreeFrame: revisione video self-hosted, servizio separato — *decisione di Marco il 30/8: si installa ora, lo fa Claude Code*** | Stato: 🔴 NON INIZIATA. Tipi: ✨ nuova implementazione · 🎬 video · 🤝 collaborazione. Deploy self-hosted di FreeFrame (MIT) come servizio ISOLATO (niente dentro il monolite: se si rompe, Immaginia non sa nemmeno chi è),… |
+| **127** | 🔴 **NON INIZIATA** | 🤖 Io | **275** | **Admin: Gestione template AVANZATA — *chiesta da Marco il 20/8, mai registrata*** | Stato: 🔴 NON INIZIATA. Tipi: ✅ nuova implementazione · 🔧 Admin. L'Admin gestisce i metadati ma NON il contenuto. Tre operazioni: (1) Modifica il contenuto — apri il template nell'editor dall'Admin, modifichi, salvi →… |
 
 <details>
-<summary><strong>Apri i dettagli completi delle 126 attività</strong></summary>
+<summary><strong>Apri i dettagli completi delle 127 attività</strong></summary>
 
 ### 1 · 132 · Modalità giorno/notte unica in tutto il sito — *chiesta da Marco il 13/8 dopo il collaudo di /roadmap*
 
@@ -1453,6 +1454,16 @@
 
 ---
 
+### 127 · 275 · Admin: Gestione template AVANZATA — *chiesta da Marco il 20/8, mai registrata*
+
+**🔴 NON INIZIATA** · **🤖 Io**
+
+**Prossimo passo:** Stato: 🔴 NON INIZIATA. Tipi: ✅ nuova implementazione · 🔧 Admin. L'Admin gestisce i metadati ma NON il contenuto. Tre operazioni: (1) Modifica il contenuto — apri il template nell'editor dall'Admin, modifichi, salvi →…
+
+**Confine completo:** Stato: 🔴 NON INIZIATA. Tipi: ✅ nuova implementazione · 🔧 Admin. L'Admin gestisce i metadati ma NON il contenuto. Tre operazioni: (1) Modifica il contenuto — apri il template nell'editor dall'Admin, modifichi, salvi → catalogo aggiornato; (2) Clona — duplica un template, modifica la copia senza toccare l'originale; (3) Crea nuovo — foglio vuoto → disegni → salvi come template. Ognuna con miniatura rigenerata. Criteri: dal pannello Admin crei, modifichi il contenuto, cloni, elimini — il catalogo pubblica sempre l'ultima versione. Prove: e2e su ogni operazione + salvataggio/riapertura.
+
+---
+
 </details>
 
 ## Completate — non tornano nella coda
@@ -1564,10 +1575,10 @@ posizione a ciò che resta da fare.
 | ✅ **COMPLETATA** | **252** | **Media: solo Foto, Video, Musica** | CHIUSA il 29/8 (gemella, 950e35ce; verificata da ZCode sul ramo e fusa). Il pannello Media ha esattamente tre schede: Foto, Video, Musica — Icone e Forme sono tornate a Elementi dove vivono, la Musica arriva dalla voce 238. |
 | ✅ **COMPLETATA** | **253** | **Tooltip sui bottoni Presenta e Condividi** | CHIUSA il 29/8 (gemella, 7e32b36a; verificata da ZCode sul ramo e fusa). Tooltip nativo (title) su entrambi i bottoni con la stessa chiave dell'aria-label — zero chiavi nuove — e la prova e2e/smoke-tooltip-bottoni.mjs su hover e focus. |
 | ✅ **COMPLETATA** | **260** | **GIF nel menu Esporta (annesso alla famiglia export; PROMPT 4 di Marco, 29/8)** | CONSEGNATA dalla gemella (sul branch gemella/lavoro, in attesa di fusione). Il menu Esporta offre la GIF: documento piatto = la pagina corrente come GIF ferma; documento con animazioni = la GIF animata dell'intero documento, riusando il codificatore LZW della… |
-| ✅ **COMPLETATA** | **266** | **Generazione in serie: un modello + un CSV = cento file pronti** | CONSEGNATA dalla gemella (31/8, sul branch gemella/lavoro, in attesa di fusione e verifica ZCode) — nel menu Scarica c'è «Generazione in serie da CSV»: il progetto aperto è il modello con campi {{campo}} nei testi, il CSV (separatore , o ; dedotto, virgolette… |
-| ✅ **COMPLETATA** | **272** | **Indurimento musica-libera e publish: i tre MEDI della revisione sicurezza** | CONSEGNATA dalla gemella (31/8, sul branch gemella/lavoro, in attesa di fusione e verifica ZCode) — M1: publish entra fra le mutazioni social governate (20/ora, la più pesante fra le scritture); M2: hostRispettabile rifiuta 172.16–31 e ogni host… |
-| ✅ **COMPLETATA** | **274** | **Le scorciatoie da tastiera si aprono dal menu ? (punto interrogativo), non da un bottone dedicato** | CONSEGNATA dalla gemella (31/8, sul branch gemella/lavoro, in attesa di fusione e verifica ZCode) — il bottone fluttuante dedicato è TOLTO dalla barra (shortcuts-open non esiste più: misurato in e2e) e le scorciatoie si aprono SOLO dal menu ? dell'assistente… |
-| ✅ **COMPLETATA** | **270** | **Analisi delle condivisioni: Link e Destinazione devono essere link completi e cliccabili** | CONSEGNATA dalla gemella (31/8, sul branch gemella/lavoro, in attesa di fusione e verifica ZCode) — le due celle sono ANCHOR con URL assoluti (origine + /s/{code} e origine + {destinazione}, target _blank), la GET di /api/short-links porta anche il campo url… |
+| ✅ **COMPLETATA** | **266** | **Generazione in serie: un modello + un CSV = cento file pronti** | CONSEGNATA dalla gemella (31/8, branch gemella/lavoro; fusa in main da ZCode il 30/8) — nel menu Scarica c'è «Generazione in serie da CSV»: il progetto aperto è il modello con campi {{campo}} nei testi, il CSV (separatore , o ; dedotto, virgolette e a-capo… |
+| ✅ **COMPLETATA** | **272** | **Indurimento musica-libera e publish: i tre MEDI della revisione sicurezza** | CONSEGNATA dalla gemella (31/8, branch gemella/lavoro; fusa in main da ZCode il 30/8) — M1: publish entra fra le mutazioni social governate (20/ora, la più pesante fra le scritture); M2: hostRispettabile rifiuta 172.16–31 e ogni host [::ffff:-mappato, e… |
+| ✅ **COMPLETATA** | **274** | **Le scorciatoie da tastiera si aprono dal menu ? (punto interrogativo), non da un bottone dedicato** | CONSEGNATA dalla gemella (31/8, branch gemella/lavoro; fusa in main da ZCode il 30/8) — il bottone fluttuante dedicato è TOLTO dalla barra (shortcuts-open non esiste più: misurato in e2e) e le scorciatoie si aprono SOLO dal menu ? dell'assistente (voce… |
+| ✅ **COMPLETATA** | **270** | **Analisi delle condivisioni: Link e Destinazione devono essere link completi e cliccabili** | CONSEGNATA dalla gemella (31/8, branch gemella/lavoro; fusa in main da ZCode il 30/8) — le due celle sono ANCHOR con URL assoluti (origine + /s/{code} e origine + {destinazione}, target _blank), la GET di /api/short-links porta anche il campo url assoluto, e… |
 | ✅ **COMPLETATA** | **268** | **Immaginia Review: annotazioni posizionali, confronti e approvazioni** | CONSEGNATA dalla gemella e FUSA da ZCode (06ea2e5b), online. |
 | ✅ **COMPLETATA** | **265** | **Il Blog si scrive con l'AI: argomento, titolo e tags → articolo SEO completo** | CONSEGNATA dalla gemella e FUSA da ZCode (06ea2e5b), online. |
 | ✅ **COMPLETATA** | **233** | **i cinque modelli nati nel database entrano nel catalogo** | CHIUSA il 26/8 (faa15857 il catalogo, e2ab9bb2 la semina). L'export psql di Marco è arrivato nel pomeriggio: tutti e cinque hanno la tela vera (6–11 oggetti, primo oggetto clip, font di sistema, nessuna immagine esterna) e sono entrati in BUILTIN_TEMPLATES con… |

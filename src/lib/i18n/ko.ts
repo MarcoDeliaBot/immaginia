@@ -2849,7 +2849,6 @@ export const ko: Record<TranslationKey, string> = {
   "serie.cost": "비용: 0 크레딧 — 그리기는 브라우저에서 진행됩니다.",
   "resize.bleed": "블리드 (mm)",
   "resize.bleedDesc": "프린터가 잘라내는 여백입니다. 시트에 주황색 점선으로 표시되며 내보내지지 않습니다.",
-  "notif.project_note": "{name}이(가) 메모를 추가했습니다: {testo}",
   "font.upload": "폰트 업로드",
   "font.uploadFormats": ".ttf, .otf, .woff2만 — 최대 5MB. 폰트는 나만 볼 수 있습니다.",
   "font.license": "이 폰트의 사용 권한이 있음을 확인합니다",

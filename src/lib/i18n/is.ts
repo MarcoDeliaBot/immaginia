@@ -2937,7 +2937,6 @@ export const is: Record<TranslationKey, string> = {
   "serie.cost": "Kostnaður: 0 kreddir — teikningin gerist í vafranum þínum.",
   "resize.bleed": "Útfall (mm)",
   "resize.bleedDesc": "Spássían sem prentarinn skýr. Sýnileg sem appelsínugul brotinn lína á blaði; aldrei flutt út.",
-  "notif.project_note": "{name} bætti við minnispunkti: {testo}",
   "font.upload": "Hlaða upp letri",
   "font.uploadFormats": "Aðeins .ttf, .otf eða .woff2 — hámark 5 MB. Leturn eru aðeins hjá þér.",
   "font.license": "Ég staðfesti að ég hef rétt á að nota þetta letur",

@@ -2937,7 +2937,6 @@ export const no: Record<TranslationKey, string> = {
   "serie.cost": "Kostnad: 0 kreditter — tegningen skjer i nettleseren din.",
   "resize.bleed": "Utfall (mm)",
   "resize.bleedDesc": "Margen skriveren skjærer. Vises som oransje stiplet linje på arket; eksporteres aldri.",
-  "notif.project_note": "{name} la til et notat: {testo}",
   "font.upload": "Last opp skrifttype",
   "font.uploadFormats": "Bare .ttf, .otf eller .woff2 — maks 5 MB. Skrifttypene dine ser bare du.",
   "font.license": "Jeg erklærer at jeg har rett til å bruke denne skrifttypen",

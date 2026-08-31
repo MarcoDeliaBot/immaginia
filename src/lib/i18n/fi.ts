@@ -2937,7 +2937,6 @@ export const fi: Record<TranslationKey, string> = {
   "serie.cost": "Kustannus: 0 krediitti — piirtäminen tapahtuu selaimessasi.",
   "resize.bleed": "Leikkausvara (mm)",
   "resize.bleedDesc": "Reuna, jonka tulostin leikkaa. Näkyy oranssina katkoviivana arkilla; ei koskaan vientiin.",
-  "notif.project_note": "{name} lisäsi muistiinpanon: {testo}",
   "font.upload": "Lataa fontti",
   "font.uploadFormats": "Vain .ttf, .otf tai .woff2 — enintään 5 MB. Fontit näkyvät vain sinulle.",
   "font.license": "Vakuutan, että minulla on oikeus käyttää tätä fonttia",

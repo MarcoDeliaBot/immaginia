@@ -75,7 +75,7 @@ const en: ContenutiRoadmap = {
   badgeAnteprima: "Local preview",
   badgeRoadmap: "Roadmap",
   badgeAggiornata: "Updated",
-  dataAggiornamento: "29 August 2026",
+  dataAggiornamento: "31 August 2026",
   titolo: "A creative product that is richer, simpler and more reliable.",
   sottotitolo:
     "This page shows results, priorities and product direction. It does not publish people, internal financial data, credentials, operational incidents or confidential infrastructure details.",
@@ -133,8 +133,6 @@ const en: ContenutiRoadmap = {
     "A community that gives back: rewards you can feel, protected contacts between creators and clients, a feed that values quality and variety",
     "Commercial AI models inside the Pro plan, with fair-use limits that keep it sustainable",
     "Real photos are landing in the built-in templates: the first one is in, the next ones arrive as the free generation window reopens — the hard cap stays at 50",
-    "Immaginia Review: pin comments to points and areas of your design, compare versions side by side, and get to an approved state — with your team or your client",
-    "AI-written blog posts: give the topic, title and tags, answer two quick questions, and get a complete SEO article with generated, properly tagged images — ready for your review",
   ],
   prossimi: [
     // ⛔ GENERATO da ROADMAP.md — npm run lavori:pubblici (non scrivere a mano)
@@ -179,20 +177,8 @@ const en: ContenutiRoadmap = {
       text: "undefined",
     },
     {
-      title: "undefined",
-      text: "undefined",
-    },
-    {
-      title: "undefined",
-      text: "undefined",
-    },
-    {
-      title: "undefined",
-      text: "undefined",
-    },
-    {
-      title: "undefined",
-      text: "undefined",
+      title: "Advanced template management in Admin",
+      text: "Edit the content of built-in templates, clone them and create new ones — no longer read-only files.",
     },
   ],
 };
@@ -208,7 +194,7 @@ const it: ContenutiRoadmap = {
   badgeAnteprima: "Anteprima locale",
   badgeRoadmap: "Roadmap",
   badgeAggiornata: "Aggiornata",
-  dataAggiornamento: "29 agosto 2026",
+  dataAggiornamento: "31 agosto 2026",
   titolo: "Un prodotto creativo più ricco, semplice e affidabile.",
   sottotitolo:
     "Questa pagina mostra risultati, priorità e direzione del prodotto. Non pubblica persone, dati economici interni, credenziali, incidenti operativi o dettagli riservati dell’infrastruttura.",
@@ -266,8 +252,6 @@ const it: ContenutiRoadmap = {
     "Una community che restituisce: ricompense che si sentono, contatti protetti fra chi crea e chi cerca, un feed che premia qualità e varietà",
     "I modelli AI commerciali dentro il piano Pro, con limiti d'uso equi che lo rendono sostenibile",
     "Le fotografie vere entrano nei template pronti: la prima è dentro, le prossime arrivano appena la finestra gratuita di generazione si riapre — il tetto resta fermo a 50",
-    "Immaginia Review: commenti ancorati a punti e aree del tuo design, confronto tra versioni affiancate e approvazione finale — con il tuo team o il tuo cliente",
-    "Articoli del blog scritti con l'AI: dai argomento, titolo e tags, rispondi a due domande rapide e ottieni un articolo SEO completo con immagini generate ed etichettate — pronto per la tua revisione",
   ],
   prossimi: [
     // ⛔ GENERATO da ROADMAP.md — npm run lavori:pubblici (non scrivere a mano)
@@ -312,20 +296,8 @@ const it: ContenutiRoadmap = {
       text: "undefined",
     },
     {
-      title: "undefined",
-      text: "undefined",
-    },
-    {
-      title: "undefined",
-      text: "undefined",
-    },
-    {
-      title: "undefined",
-      text: "undefined",
-    },
-    {
-      title: "undefined",
-      text: "undefined",
+      title: "Gestione template avanzata nell’Admin",
+      text: "Modificare il contenuto dei template predefiniti, clonarli e crearne di nuovi — non più file di sola lettura.",
     },
   ],
 };

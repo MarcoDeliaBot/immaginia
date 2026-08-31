@@ -2937,7 +2937,6 @@ export const sl: Record<TranslationKey, string> = {
   "serie.cost": "Strošek: 0 kreditov — risanje poteka v vašem brskalniku.",
   "resize.bleed": "Rez (mm)",
   "resize.bleedDesc": "Rob, ki ga obreže tiskalnik. Viden kot oranžna črtkana črta na listu; nikoli ni izvožen.",
-  "notif.project_note": "{name} je dodal opombo: {testo}",
   "font.upload": "Naloži pisavo",
   "font.uploadFormats": "Le .ttf, .otf ali .woff2 — največ 5 MB. Vaše pisave vidite samo vi.",
   "font.license": "Izjavljam, da imam pravico do uporabe te pisave",

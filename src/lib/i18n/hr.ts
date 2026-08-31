@@ -2937,7 +2937,6 @@ export const hr: Record<TranslationKey, string> = {
   "serie.cost": "Trošak: 0 kredita — crtanje se odvija u vašem pregledniku.",
   "resize.bleed": "Obrez (mm)",
   "resize.bleedDesc": "Margin koji reže pisač. Vidljiv kao narančasta isprekidana linija na listu; nikad se ne izvozi.",
-  "notif.project_note": "{name} je dodao bilješku: {testo}",
   "font.upload": "Učitaj font",
   "font.uploadFormats": "Samo .ttf, .otf ili .woff2 — najviše 5 MB. Vaše fontove vidite samo vi.",
   "font.license": "Izjavljujem da imam pravo korištenja ovog fonta",

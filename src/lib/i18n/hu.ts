@@ -2937,7 +2937,6 @@ export const hu: Record<TranslationKey, string> = {
   "serie.cost": "Költség: 0 kredit — a rajzolás a böngészőjében történik.",
   "resize.bleed": "Vágási ráhagyás (mm)",
   "resize.bleedDesc": "A nyomtató által levágott margó. Narancssárga szaggatott vonalként látszik a lapon; soha nem exportált.",
-  "notif.project_note": "{name} hozzáadott egy jegyzetet: {testo}",
   "font.upload": "Betűtípus feltöltése",
   "font.uploadFormats": "Csak .ttf, .otf vagy .woff2 — legfeljebb 5 MB. A betűtípusaid csak neked látszanak.",
   "font.license": "Kijelentem, hogy jogom van ennek a betűtípusnak a használatához",

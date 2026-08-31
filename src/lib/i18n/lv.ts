@@ -2937,7 +2937,6 @@ export const lv: Record<TranslationKey, string> = {
   "serie.cost": "Izmaksas: 0 kredītu — zīmēšana notiek jūsu pārlūkā.",
   "resize.bleed": "Atgriezums (mm)",
   "resize.bleedDesc": "Malu, ko nogriež printeris. Redzama kā oranža pārtraukta līnija uz lapas; nekad netiek eksportēta.",
-  "notif.project_note": "{name} pievienoja piezīmi: {testo}",
   "font.upload": "Augšupielādēt fontu",
   "font.uploadFormats": "Tikai .ttf, .otf vai .woff2 — ne vairāk kā 5 MB. Savus fontus redzat tikai jūs.",
   "font.license": "Apstiprinu, ka man ir tiesības izmantot šo fontu",

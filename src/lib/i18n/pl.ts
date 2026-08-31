@@ -2937,7 +2937,6 @@ export const pl: Record<TranslationKey, string> = {
   "serie.cost": "Koszt: 0 kredytów — rysowanie odbywa się w Twojej przeglądarce.",
   "resize.bleed": "Spad (mm)",
   "resize.bleedDesc": "Margines przycinany przez drukarkę. Widoczny jako pomarańczowa linia przerywana na arkuszu; nigdy nie eksportowany.",
-  "notif.project_note": "{name} dodał notatkę: {testo}",
   "font.upload": "Wgraj czcionkę",
   "font.uploadFormats": "Tylko .ttf, .otf lub .woff2 — maks. 5 MB. Twoje czcionki widzisz tylko ty.",
   "font.license": "Oświadczam, że mam prawo do użycia tej czcionki",

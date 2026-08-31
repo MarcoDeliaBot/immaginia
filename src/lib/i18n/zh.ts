@@ -2849,7 +2849,6 @@ export const zh: Record<TranslationKey, string> = {
   "serie.cost": "费用：0 积分 — 绘制在您的浏览器中完成。",
   "resize.bleed": "出血（毫米）",
   "resize.bleedDesc": "打印机裁切的边距。在纸张上显示为橙色虚线；永远不会导出。",
-  "notif.project_note": "{name}添加了一条笔记：{testo}",
   "font.upload": "上传字体",
   "font.uploadFormats": "仅支持 .ttf、.otf 或 .woff2 — 最大 5 MB。字体只有你自己可见。",
   "font.license": "我声明拥有使用此字体的权利",

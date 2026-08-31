@@ -73,18 +73,6 @@ const app = new Hono()
             updatedAt: new Date(),
           })
           .returning();
-<<<<<<< HEAD
-        // ── VOCE 170: la nota avvisa gli ALTRI collaboratori del progetto ──
-        // Progetto condiviso = c'è un team: una nota è un messaggio fra
-        // persone, e se nessuno lo avvisa si scopre per caso. Mai per chi ha
-        // scritto (getStageRecipients esclude l'autore; progetto solitario →
-        // nessun destinatario, nessuna notifica). Non blocca la risposta.
-        void notificaCollaboratori(
-          projectId,
-          auth.token.id,
-          text.trim(),
-        ).catch(() => {});
-=======
         // VOCE 170 — in un progetto condiviso la nota riguarda tutti: un
         // avviso in campanella per ogni altro collaboratore, mai per chi
         // l'ha scritta. Progetto solitario = nessun destinatario = nulla.
@@ -104,7 +92,6 @@ const app = new Hono()
         } catch {
           /* la campanella non spegne il taccuino */
         }
->>>>>>> origin/voce-245-stili
         return c.json({ data: data[0] });
       } catch {
         return c.json({ error: "unavailable" }, 503);
@@ -157,29 +144,6 @@ const app = new Hono()
   });
 
 export default app;
-
-async function notificaCollaboratori(
-  projectId: string,
-  autore: string,
-  testo: string,
-): Promise<void> {
-  try {
-    const { getStageRecipients } = await import("@/lib/server/project-team");
-    const { notify } = await import("@/lib/server/social-graph");
-    const destinatari = await getStageRecipients(projectId, autore);
-    for (const persona of destinatari) {
-      await notify({
-        userId: persona.id,
-        type: "project_note",
-        actorId: autore,
-        targetId: projectId,
-        meta: primi80(testo),
-      });
-    }
-  } catch {
-    /* l'avviso è un di più: la nota è già salvata */
-  }
-}
 
 /** Le prime 80 caratteri della nota (il capitolato della 170): nel messaggio
  * della campanella non finisce mai la nota intera. */

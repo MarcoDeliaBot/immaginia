@@ -2937,7 +2937,6 @@ export const ro: Record<TranslationKey, string> = {
   "serie.cost": "Cost: 0 credite — desenul are loc în browserul tău.",
   "resize.bleed": "Bloc de tăiere (mm)",
   "resize.bleedDesc": "Marginea pe care o taie imprimanta. Vizibilă ca linie portocalie punctată pe foaie; niciodată exportată.",
-  "notif.project_note": "{name} a adăugat o notă: {testo}",
   "font.upload": "Încarcă un font",
   "font.uploadFormats": "Doar .ttf, .otf sau .woff2 — maxim 5 MB. Fonturile tale sunt vizibile doar pentru tine.",
   "font.license": "Declar că am dreptul de utilizare a acestui font",

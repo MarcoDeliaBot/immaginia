@@ -25,7 +25,6 @@ import {
   StickyNote,
   UserPlus,
   Users,
-  StickyNote,
 } from "lucide-react";
 
 import { cn } from "@/lib/utils";
@@ -60,8 +59,6 @@ const ICON: Record<NotifType, typeof Bell> = {
   // decisione da prendere, verde = e' andata.
   contatto_richiesta: Send,
   contatto_accettato: Check,
-  // Voce 170: la nota è un foglietto appuntato, non un messaggio.
-  project_note: StickyNote,
 };
 const ICON_COLOR: Record<NotifType, string> = {
   follow: "text-sky-500",
@@ -76,7 +73,6 @@ const ICON_COLOR: Record<NotifType, string> = {
   critique: "text-teal-500",
   contatto_richiesta: "text-amber-500",
   contatto_accettato: "text-emerald-500",
-  project_note: "text-yellow-500",
 };
 
 export const NotificationBell = () => {
@@ -161,11 +157,6 @@ export const NotificationBell = () => {
           return t("notif.project_invite", { name, title });
         case "project_stage":
           return t("notif.project_stage", { name, title });
-        // VOCE 170: la nota di un collaboratore. `meta` porta le prime 80
-        // lettere della nota (tagliate sul server) — nel messaggio non finisce
-        // mai la nota intera, né altro del progetto.
-        case "project_note":
-          return t("notif.project_note", { name, testo: title });
         // `meta` porta il titolo del lavoro: «ha criticato X» senza dire quale
         // costringerebbe ad aprire per sapere di cosa si parla.
         case "critique":

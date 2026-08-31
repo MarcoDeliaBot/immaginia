@@ -17,7 +17,15 @@ const check = (c, m) => {
 };
 
 const browser = await chromium.launch({ executablePath: process.env.CHROMIUM_PATH || undefined });
-const page = await (await browser.newContext({ viewport: { width: 1600, height: 1000 } })).newPage();
+const ctx = await browser.newContext({ viewport: { width: 1600, height: 1000 } });
+// La prova nomina l'etichetta del menu («Scorciatoie da tastiera»): la lingua
+// va fissata, altrimenti dipende da come arriva il browser.
+await ctx.addInitScript(() => {
+  try {
+    localStorage.setItem("immaginia.lang", "it");
+  } catch {}
+});
+const page = await ctx.newPage();
 
 try {
   await page.goto(`${BASE_URL}/demo`, { waitUntil: "domcontentloaded", timeout: 60_000 });

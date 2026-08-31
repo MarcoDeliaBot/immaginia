@@ -2937,7 +2937,6 @@ export const it: Record<TranslationKey, string> = {
   "serie.cost": "Costo: 0 crediti — il disegno avviene nel tuo browser.",
   "resize.bleed": "Bleed (mm)",
   "resize.bleedDesc": "Il margine che la stampante taglia. Visibile come linea arancione tratteggiata sul foglio; mai esportato.",
-  "notif.project_note": "{name} ha aggiunto una nota: {testo}",
   "font.upload": "Carica font",
   "font.uploadFormats": "Solo .ttf, .otf o .woff2 — massimo 5 MB. I tuoi font sono visibili solo a te.",
   "font.license": "Dichiaro di avere il diritto d'uso di questo font",
