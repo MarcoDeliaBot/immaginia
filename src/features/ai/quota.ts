@@ -39,12 +39,7 @@ import type { Piano } from "@/features/prezzi/listino";
 // Voce 256 (decisione chiusa): la trascrizione dei sottotitoli CONTA, anche se
 // il motore è self-hosted — il conteggio AI è la strada decisa da Marco, non
 // un'opinione sul costo marginale di una GPU nostra.
-export const OPERAZIONI_CARE = [
-  "generate-image",
-  "remove-bg",
-  "magic-eraser",
-  "trascrivi-audio",
-] as const;
+export const OPERAZIONI_CARE = ["generate-image", "remove-bg", "magic-eraser", "trascrivi-audio"] as const;
 export type OperazioneAi = (typeof OPERAZIONI_CARE)[number];
 
 export const consumaQuota = (op: string): op is OperazioneAi =>
