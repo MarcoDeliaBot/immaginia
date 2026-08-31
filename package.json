@@ -146,6 +146,8 @@
     "test:catalogo-semina": "node --import tsx --experimental-test-module-mocks --test tests/catalogo-semina.mock-test.ts",
     "test:forme-188": "node e2e/run.mjs e2e/test-forme-188.mjs",
     "test:template-avanzata-275": "node e2e/run.mjs e2e/test-template-avanzata-275.mjs",
+    "test:sottotitoli-256": "node e2e/run.mjs e2e/test-sottotitoli-256.mjs",
+    "test:sottotitoli-burn-256": "node e2e/run.mjs e2e/test-sottotitoli-burn-256.mjs",
     "test:miniature-cache": "node --import tsx --experimental-test-module-mocks --test tests/miniature-cache.mock-test.ts"
   },
   "dependencies": {

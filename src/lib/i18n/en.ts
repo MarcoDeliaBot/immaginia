@@ -675,6 +675,14 @@ export const en = {
   "admin.tpl.cat.storie-e-reel": "Stories and Reels",
   "admin.tpl.cat.poster-e-volantini": "Posters and Flyers",
   "admin.tpl.cat.presentazioni-e-banner": "Presentations and Banners",
+  "video.subsAutoPrivacy": "The audio goes to our own server, is transcribed there, and is not stored: no copy is kept anywhere.",
+  "video.subsAutoCrediti": "Transcription uses AI credits and takes a few minutes on long timelines (estimate: {minuti} min).",
+  "video.subsAutoAssente": "The transcription service is not reachable right now: no credits were used. Try again shortly.",
+  "video.subsAutoQuota": "AI credits for this month are used up: the transcription did not start.",
+  "video.subsReviewTitolo": "Review the detected subtitles",
+  "video.subsReviewHint": "The service found {n} segments. Fix the text where needed, then apply.",
+  "video.subsReviewConferma": "Apply to subtitles",
+  "video.subsReviewAnnulla": "Discard",
 } as const;
 
 export type TranslationKey = keyof typeof en;

@@ -3609,8 +3609,12 @@ check(
   "il limite a raffica non e' stato sostituito dalla quota: convivono",
 );
 // E IL TESTO NON CONSUMA NIENTE: e' una scelta, non una dimenticanza.
+// ⚠️ Voce 256 (decisione chiusa): «trascrivi-audio» entra fra le operazioni
+// care — la trascrizione dei sottotitoli CONTA anche se il motore è
+// self-hosted. La lista si è allargata per decisione di Marco, non per
+// distrazione: la prova che la difende resta lì.
 check(
-  /OPERAZIONI_CARE = \["generate-image", "remove-bg", "magic-eraser"\]/.test(quotaPura) &&
+  /OPERAZIONI_CARE = \["generate-image", "remove-bg", "magic-eraser", "trascrivi-audio"\]/.test(quotaPura) &&
     read("tests/quota-ai.test.ts").includes("consumano quota solo le operazioni care"),
   "solo le operazioni care consumano quota, e una prova lo difende",
 );

@@ -206,6 +206,14 @@ export const AMBIENTE: VoceAmbiente[] = [
     senza: "si usa `auto`, che va bene per R2 e non per tutti gli altri",
     schema: testo,
   },
+  // ── Voce 256: faster-whisper self-hosted (sottotitoli automatici) ──────
+  {
+    nome: "WHISPER_ENDPOINT",
+    classe: "funzione",
+    area: "sottotitoli",
+    senza: "i sottotitoli automatici restano sulla strada del browser: niente crash, ma niente motore server",
+    schema: url,
+  },
   {
     nome: "STORAGE_PUBLIC_URL",
     classe: "funzione",

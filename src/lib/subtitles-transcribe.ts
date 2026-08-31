@@ -150,9 +150,12 @@ export const chunksToCues = ({
  * Serve a scrivere l'avviso: un'attesa dichiarata è attesa, un'attesa muta è
  * un blocco.
  */
+// Voce 256: la trascrizione gira sul SERVIZIO self-hosted — niente modello
+// da scaricare nel browser, quindi niente «downloadMB». Resta la stima di
+// TEMPO, che l'utente deve leggere PRIMA di premere: un'attesa dichiarata è
+// attesa, un'attesa muta è un blocco.
 export const transcriptionEstimate = (durationSeconds: number) => ({
-  /** Il modello si scarica una volta sola e resta nella cache del browser. */
-  downloadMB: 42,
-  /** Stima larga: sul telefono va più lento, e prometterlo veloce sarebbe una bugia. */
+  /** Stima larga: coda e lunghezza del montaggio contano, e prometterlo
+   * veloce sarebbe una bugia. */
   minutes: Math.max(1, Math.ceil((durationSeconds / 60) * 1.5)),
 });
