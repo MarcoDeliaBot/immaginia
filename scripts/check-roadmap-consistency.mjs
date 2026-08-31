@@ -4884,6 +4884,9 @@ const CODA_CANONICA = [
   // 30/8: decisione di Marco dopo la segnalazione della riga PSD doppia — resta
   // la riga con l'icona a livelli, il PSD diventa PRO con la corona stile Canva.
   { voce: 276, nome: "export psd solo pro corona", stato: "Export PSD solo PRO, con la corona", pubblica: null },
+  // 30/8: le composizioni di testo a piu' livelli volute da Marco (mini-loghi,
+  // titoli composti) — costruite dall'Admin, applicate nel pannello Testo.
+  { voce: 277, nome: "composizioni testo multilivello", stato: "Composizioni di testo a più livelli: mini-loghi e titoli composti", pubblica: null },
   // ── 22/8, notte: sette voci MISURATE e non riparate dai tre cantieri in
   // parallelo. Tutte `pubblica: null`: sono difetti di contrasto e debiti di
   // nome, non promesse a chi usa Immaginia.

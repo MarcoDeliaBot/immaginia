@@ -27,7 +27,7 @@
 
 | Totale attivo | Non iniziate | Parziali | In lavorazione | Bloccate | Posso farle io | Condivise/esterne |
 |---:|---:|---:|---:|---:|---:|---:|
-| **128** | **30** | **77** | **2** | **19** | **87** | **41** |
+| **129** | **31** | **77** | **2** | **19** | **88** | **41** |
 
 ## Lista operativa completa, in ordine di priorità
 
@@ -161,9 +161,10 @@
 | **126** | 🟡 **PARZIALE** | 🤖 Io | **271** | **FreeFrame: revisione video self-hosted, servizio separato — *decisione di Marco il 30/8: si installa ora, lo fa Claude Code*** | Stato: 🔴 NON INIZIATA. Tipi: ✨ nuova implementazione · 🎬 video · 🤝 collaborazione. Deploy self-hosted di FreeFrame (MIT) come servizio ISOLATO (niente dentro il monolite: se si rompe, Immaginia non sa nemmeno chi è),… |
 | **127** | 🔴 **NON INIZIATA** | 🤖 Io | **275** | **Admin: Gestione template AVANZATA — *chiesta da Marco il 20/8, mai registrata*** | Stato: 🔴 NON INIZIATA. Tipi: ✅ nuova implementazione · 🔧 Admin. L'Admin gestisce i metadati ma NON il contenuto. Tre operazioni: (1) Modifica il contenuto — apri il template nell'editor dall'Admin, modifichi, salvi →… |
 | **128** | 🔴 **NON INIZIATA** | 🤖 Io | **276** | **Export PSD solo PRO, con la corona — *deciso da Marco il 30/8*** | Col beta aperta il server dice «attivo» a tutti: la corona non si vede e il PSD resta aperto, com'è già per i template Pro — quando la beta si chiude il cancello si stringe da solo. |
+| **129** | 🔴 **NON INIZIATA** | 🤖 Io | **277** | **Composizioni di testo a più livelli — *volute da Marco*** | Si costruisce dall'Admin accanto agli stili di testo esistenti (admin-text-styles-section.tsx, rotte admin-text-styles.ts) e viaggia sugli stessi binari delle voci 192/264 (json valido, anteprima vera, ripiego dichiarato… |
 
 <details>
-<summary><strong>Apri i dettagli completi delle 128 attività</strong></summary>
+<summary><strong>Apri i dettagli completi delle 129 attività</strong></summary>
 
 ### 1 · 132 · Modalità giorno/notte unica in tutto il sito — *chiesta da Marco il 13/8 dopo il collaudo di /roadmap*
 
@@ -1472,6 +1473,16 @@
 **Prossimo passo:** Col beta aperta il server dice «attivo» a tutti: la corona non si vede e il PSD resta aperto, com'è già per i template Pro — quando la beta si chiude il cancello si stringe da solo.
 
 **Confine completo:** Stato: 🔴 NON INIZIATA. Tipi: ✨ nuova implementazione · 🔒 riservata agli abbonati. Una sola riga PSD nel menu Esporta (icona a livelli, toast, caricamento pigro — la voce 240); l'altra (icona documento, senza feedback) esce. Corona stile Canva sulle righe riservate, il permesso deciso da usePaywall: puoAprire (i permessi li dice il server, qui non si ricalcolano — la regola è scritta nell'hook). ⚠️ Col beta aperta il server dice «attivo» a tutti: la corona non si vede e il PSD resta aperto, com'è già per i template Pro — quando la beta si chiude il cancello si stringe da solo. Criteri: una riga PSD sola, corona per chi è bloccato, clic → paywall esistente, nessun ricalcolo locale dei permessi. Prove: e2e a due stati (bloccato: corona + paywall, niente download; dentro: niente corona + download con toast) + prova che nel menu Esporta non ci sono due righe con la stessa etichetta.
+
+---
+
+### 129 · 277 · Composizioni di testo a più livelli — *volute da Marco*
+
+**🔴 NON INIZIATA** · **🤖 Io**
+
+**Prossimo passo:** Si costruisce dall'Admin accanto agli stili di testo esistenti (admin-text-styles-section.tsx, rotte admin-text-styles.ts) e viaggia sugli stessi binari delle voci 192/264 (json valido, anteprima vera, ripiego dichiarato…
+
+**Confine completo:** Stato: 🔴 NON INIZIATA. Tipi: ✨ nuova implementazione · 🎨 Admin + editor. Una composizione è una lista ordinata di righe, ognuna con testo esemplificativo, stile (font, peso, colore, effetto ombra/bordo) e trasformazione (rotazione, offset x/y). Si costruisce dall'Admin accanto agli stili di testo esistenti (admin-text-styles-section.tsx, rotte admin-text-styles.ts) e viaggia sugli stessi binari delle voci 192/264 (json valido, anteprima vera, ripiego dichiarato sul json rotto). Nel pannello Testo dell'editor (text-sidebar.tsx, che già unisce catalogo locale e del database con unisciCataloghi da text-presets.ts) la composizione appare in una sezione propria; applicarla crea un gruppo fabric di caselle di testo posizionate per offset, ognuna subito modificabile (la legge di casa: niente oggetti morti, voce 223). Criteri: composizione a 1..N righe (N senza tetto rigido), applicazione in un solo gesto con annulla unico, ogni riga ristilizzabile dopo. Prove: unitarie sul generatore di gruppo da composizione (offset e rotazioni al grado), e2e costruzione dall'Admin + applicazione nell'editor + modifica di una riga, json rotto senza incidenti.
 
 ---
 
