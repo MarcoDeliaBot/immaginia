@@ -159,20 +159,44 @@ const creaTesto = (pg, { testo, famiglia, peso, scala, zoom }) =>
     }
   }, { testo, famiglia, peso, scala, zoom });
 
-// Attesa onesta: la faccia ESATTA (peso compreso), poi `fonts.ready` — cioe'
-// «il browser ha finito con i font di questa pagina» — e due giri di disegno.
-// Si aspetta il FATTO (il font c'e'), non un tempo a caso: e' la stessa
-// condizione in cui si trova l'utente un istante dopo aver scelto la famiglia.
-const attendiFont = (pg, famiglia, peso) =>
+// ─────────────────────────────────────────────────────────────────────────────
+// L'ATTESA: LO STESSO SEGNALE CHE ASPETTA LA CURA. UNA SOLA FONTE DI VERITA'.
+//
+// Questo e' il punto in cui la prima stesura di questa prova era BALLERINA, e
+// il motivo e' istruttivo: la cura si sincronizzava su un evento
+// (`document.fonts` `loadingdone`) e la prova su un'altra cosa
+// (`document.fonts.load` + `fonts.ready` + due giri di disegno). Due segnali
+// diversi = una corsa. E siccome l'ATTESO qui sotto si calcola con
+// `ctx.measureText`, che dipende anch'esso dal font caricato, quando la corsa
+// si perdeva sbagliavano **tutti e due i lati del confronto**, in direzioni
+// diverse a ogni giro: ecco perche' il rosso cambiava posto (A, poi D3, poi B).
+//
+// Adesso la cura PUBBLICA il suo segnale — `window.__caretFontSync.pronte()`,
+// che risolve quando nessuna famiglia ha piu' una rimisura in volo — e la prova
+// attende ESATTAMENTE quella promessa, prima di leggere sia l'ATTESO sia il
+// VERO. Nessun tempo, nessun `setTimeout`, nessun conteggio di frame.
+//
+// Se il segnale non c'e' (linea di base su `main`: la cura non e' installata),
+// si ripiega sull'unico disponibile e lo si DICHIARA nella tavola. E' onesto:
+// senza cura non esiste nessun altro segnale da attendere, ed e' proprio quella
+// la differenza che la prova misura.
+// ─────────────────────────────────────────────────────────────────────────────
+const attendiSegnale = (pg, famiglia, peso) =>
   pg.evaluate(
     async (o) => {
+      const sync = window.__caretFontSync;
+      if (sync?.pronte) {
+        // La stessa funzione che la cura chiama dai suoi punti d'uso, e la
+        // stessa promessa che la cura attende prima di rimisurare.
+        await sync.assicura?.(o.famiglia, o.peso);
+        await sync.pronte();
+        return "cura";
+      }
       try {
         await document.fonts.load(`${o.peso} 48px "${o.famiglia}"`);
         await document.fonts.ready;
       } catch {}
-      await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
-      window.__ed.canvas.requestRenderAll();
-      await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
+      return "ripiego";
     },
     { famiglia, peso: peso ?? 400 },
   );
@@ -226,8 +250,9 @@ for (const c of CONDIZIONI) {
       scala: c.scala,
       zoom: c.zoom,
     });
-    await attendiFont(pg, c.famiglia, c.peso);
+    const segnale = await attendiSegnale(pg, c.famiglia, c.peso);
     const m = await misura(pg, INDICE);
+    m.segnale = segnale;
     if (m.errore) {
       check(false, `${c.nome}: ${m.errore}`);
       continue;
@@ -284,8 +309,9 @@ for (const c of CONDIZIONI) {
         }),
       json,
     );
-    await attendiFont(p2, "Cormorant Garamond", 400);
+    const segnale = await attendiSegnale(p2, "Cormorant Garamond", 400);
     const m = await misura(p2, INDICE);
+    m.segnale = segnale;
     if (m.errore) check(false, `${nome}: ${m.errore}`);
     else {
       riporta(nome, m);
@@ -306,7 +332,7 @@ console.log("\n── TAVOLA DELLE MISURE ────────────�
 for (const m of misure) {
   console.log(
     `${m.nome.padEnd(40)} scarto ${String(m.scartoOggetto?.toFixed(3)).padStart(9)} u.ogg` +
-      ` → ${String(m.scartoPx?.toFixed(3)).padStart(9)} px schermo`,
+      ` → ${String(m.scartoPx?.toFixed(3)).padStart(9)} px schermo   [segnale: ${m.segnale}]`,
   );
 }
 console.log(`\n${total - failures.length}/${total} verifiche`);
