@@ -24,8 +24,19 @@ import { fileURLToPath } from "node:url";
 // nessuno ha filtrato».
 // ─────────────────────────────────────────────────────────────────────────────
 
+// ⚠️ DEBITO 31/8 — LA LETTURA NORMALIZZA I FINE RIGA, e non è pignoleria:
+// su questa macchina `core.autocrlf=true` e ogni checkout fresco mette CRLF
+// nei sorgenti. Le ancore qui sotto contengono «\n» scritto a mano: contro un
+// file CRLF non trovano più niente — cinque prove rosse che non dipendevano
+// né dal codice né dal loro contratto, solo da dove è nato il file. Il
+// normalizzare alla porta della prova è il difetto dell'AMBIENTE che si paga
+// una volta sola; il predicato vero (che la demo non esca dalle vetrine) non
+// cambia e resta inchiodato dal resto del file.
 const leggi = (rel: string) =>
-  readFileSync(fileURLToPath(new URL(`../${rel}`, import.meta.url)), "utf8");
+  readFileSync(fileURLToPath(new URL(`../${rel}`, import.meta.url)), "utf8").replace(
+    /\r\n/g,
+    "\n",
+  );
 
 /**
  * I file che servono al pubblico titolo e copertina di uno snapshot, con il
