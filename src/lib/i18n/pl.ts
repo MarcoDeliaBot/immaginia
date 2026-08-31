@@ -2911,4 +2911,6 @@ export const pl: Record<TranslationKey, string> = {
   "serie.erroreCsv": "Plik nieczytelny jako CSV: pierwszy wiersz musi zawierać nazwy pól.",
   "serie.erroreGenera": "Generowanie przerwano w połowie: płótno zostało przywrócone, spróbuj ponownie.",
   "serie.annulla": "Zamknij",
+  "serie.zipInCorso": "Zamykam ZIP…",
+  "serie.cost": "Koszt: 0 kredytów — rysowanie odbywa się w Twojej przeglądarce.",
 };

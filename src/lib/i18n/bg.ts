@@ -2911,4 +2911,6 @@ export const bg: Record<TranslationKey, string> = {
   "serie.erroreCsv": "Файлът не се чете като CSV: първият ред трябва да съдържа имената на полетата.",
   "serie.erroreGenera": "Генерирането прекъсна по средата: платното е възстановено, опитайте отново.",
   "serie.annulla": "Затвори",
+  "serie.zipInCorso": "Затварям ZIP…",
+  "serie.cost": "Цена: 0 кредита — чертането става във вашия браузър.",
 };

@@ -2911,4 +2911,6 @@ export const hu: Record<TranslationKey, string> = {
   "serie.erroreCsv": "A fájl nem olvasható CSV-ként: az első sornak a mezőneveket kell tartalmaznia.",
   "serie.erroreGenera": "A generálás félbeszakadt: a vászon vissza lett állítva, próbáld újra.",
   "serie.annulla": "Bezárás",
+  "serie.zipInCorso": "ZIP bezárása…",
+  "serie.cost": "Költség: 0 kredit — a rajzolás a böngészőjében történik.",
 };

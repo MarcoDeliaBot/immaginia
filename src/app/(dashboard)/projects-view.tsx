@@ -18,6 +18,7 @@ import {
   FolderInput,
   FolderPlus,
   Globe,
+  FileSpreadsheet,
   LayoutGrid,
   LayoutTemplate,
   List,
@@ -57,6 +58,7 @@ import {
 import { ProjectPagePreview } from "./project-page-preview";
 import { ThumbImg } from "./thumb-img";
 import { CardQuickActions } from "./card-quick-actions";
+import { SeriePannello } from "@/features/serie/serie-pannello";
 import { enDash } from "@/lib/i18n/en-dash";
 import { registraDizionarioExtra } from "@/lib/i18n/extra";
 
@@ -401,6 +403,7 @@ export const ProjectsView = (props: ProjectsViewProps) => {
     setRenaming(p.id);
   };
 
+  const [serieProgetto, setSerieProgetto] = useState<ProjectItem | null>(null);
   const Menu = ({ p }: { p: ProjectItem }) => (
     <DropdownMenu modal={false}>
       <DropdownMenuTrigger asChild>
@@ -438,6 +441,9 @@ export const ProjectsView = (props: ProjectsViewProps) => {
           <>
         <DropdownMenuItem onClick={() => startRename(p)}>
           <Pencil className="size-4 mr-2" /> {t("dash.action.rename")}
+        </DropdownMenuItem>
+        <DropdownMenuItem onClick={() => setSerieProgetto(p)} data-testid="card-menu-serie">
+          <FileSpreadsheet className="size-4 mr-2" /> {t("serie.titolo")}
         </DropdownMenuItem>
         <DropdownMenuItem onClick={() => props.onDuplicate(p.id)}>
           <CopyIcon className="size-4 mr-2" /> {t("dash.action.duplicate")}
@@ -1055,13 +1061,23 @@ export const ProjectsView = (props: ProjectsViewProps) => {
                     <Menu p={p} />
                   </div>
                 ) : (
-                  <CardQuickActions
-                    projectId={p.id}
-                    isPublic={p.isPublic}
-                    onDuplicate={props.onDuplicate}
-                    onPublish={props.onPublish}
-                    menu={<Menu p={p} />}
-                  />
+                  <>
+                    {serieProgetto && (
+                      <SeriePannello
+                        projectId={serieProgetto.id}
+                        nome={serieProgetto.name}
+                        onClose={() => setSerieProgetto(null)}
+                        onFatto={() => setSerieProgetto(null)}
+                      />
+                    )}
+                    <CardQuickActions
+                      projectId={p.id}
+                      isPublic={p.isPublic}
+                      onDuplicate={props.onDuplicate}
+                      onPublish={props.onPublish}
+                      menu={<Menu p={p} />}
+                    />
+                  </>
                 )}
               </div>
               {/* stella preferiti: sempre visibile se attiva, al hover se no */}

@@ -112,7 +112,10 @@ export const applicaRiga = (json: string, riga: Record<string, string>): string 
       const chiave = Object.keys(riga).find(
         (k) => k.trim().toLowerCase() === nome.trim().toLowerCase(),
       );
-      return chiave !== undefined ? riga[chiave] : intero;
+      // ── NUOVO CAPITOLATO (31/8): il campo senza colonna nel CSV resta VUOTO
+      // (o col valore predefinito che il modello ha attorno), non un
+      // segnaposto stampato sull'attestato.
+      return chiave !== undefined ? riga[chiave] : "";
     });
 
   const ricorsivo = (nodo: unknown): void => {

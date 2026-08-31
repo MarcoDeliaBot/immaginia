@@ -2911,4 +2911,6 @@ export const be: Record<TranslationKey, string> = {
   "serie.erroreCsv": "Файл не чытаецца як CSV: першы радок павінен змяшчаць назвы палёў.",
   "serie.erroreGenera": "Генерацыя перарвалася на сярэдзіне: палатно адноўлена, паспрабуйце зноў.",
   "serie.annulla": "Закрыць",
+  "serie.zipInCorso": "Завяршаю ZIP…",
+  "serie.cost": "Кошт: 0 крэдытаў — маляванне адбываецца ў вашым браўзеры.",
 };

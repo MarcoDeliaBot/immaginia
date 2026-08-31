@@ -2823,4 +2823,6 @@ export const ko: Record<TranslationKey, string> = {
   "serie.erroreCsv": "CSV로 읽을 수 없습니다. 첫 행에 필드 이름이 있어야 합니다.",
   "serie.erroreGenera": "생성이 중간에 실패했습니다. 캔버스가 복원되었습니다. 다시 시도하세요.",
   "serie.annulla": "닫기",
+  "serie.zipInCorso": "ZIP 마무리 중…",
+  "serie.cost": "비용: 0 크레딧 — 그리기는 브라우저에서 진행됩니다.",
 };

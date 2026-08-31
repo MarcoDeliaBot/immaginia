@@ -2911,4 +2911,6 @@ export const is: Record<TranslationKey, string> = {
   "serie.erroreCsv": "Skráin er ekki lesanleg sem CSV: fyrsta línan verður að innihalda reitananöfn.",
   "serie.erroreGenera": "Gerðin stoppaði í miðju: strigan hefur verið endurheimtur, reyndu aftur.",
   "serie.annulla": "Loka",
+  "serie.zipInCorso": "Ljúka ZIP-skrá…",
+  "serie.cost": "Kostnaður: 0 kreddir — teikningin gerist í vafranum þínum.",
 };

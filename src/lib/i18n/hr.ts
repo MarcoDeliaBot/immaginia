@@ -2911,4 +2911,6 @@ export const hr: Record<TranslationKey, string> = {
   "serie.erroreCsv": "Datoteka nije čitljiva kao CSV: prvi redak mora sadržavati nazive polja.",
   "serie.erroreGenera": "Generiranje je prekinuto na pola: platno je vraćeno, pokušaj ponovno.",
   "serie.annulla": "Zatvori",
+  "serie.zipInCorso": "Zatvaram ZIP…",
+  "serie.cost": "Trošak: 0 kredita — crtanje se odvija u vašem pregledniku.",
 };

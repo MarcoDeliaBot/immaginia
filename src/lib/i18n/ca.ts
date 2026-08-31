@@ -2911,4 +2911,6 @@ export const ca: Record<TranslationKey, string> = {
   "serie.erroreCsv": "Fitxer illegible com a CSV: la primera fila ha de contenir els noms dels camps.",
   "serie.erroreGenera": "La generació s'ha interromput a mig: la tela ha estat restaurada, torna-ho a provar.",
   "serie.annulla": "Tanca",
+  "serie.zipInCorso": "Tancant el ZIP…",
+  "serie.cost": "Cost: 0 crèdits — el dibuix passa al teu navegador.",
 };

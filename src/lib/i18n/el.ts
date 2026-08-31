@@ -2911,4 +2911,6 @@ export const el: Record<TranslationKey, string> = {
   "serie.erroreCsv": "Το αρχείο δεν διαβάζεται ως CSV: η πρώτη γραμμή πρέπει να έχει τα ονόματα των πεδίων.",
   "serie.erroreGenera": "Η δημιουργία διακόπηκε στη μέση: ο καμβάς έχει επαναφερθεί, δοκίμασε ξανά.",
   "serie.annulla": "Κλείσιμο",
+  "serie.zipInCorso": "Ολοκληρώνω το ZIP…",
+  "serie.cost": "Κόστος: 0 πιστώσεις — το σχέδιο γίνεται στο browser σας.",
 };

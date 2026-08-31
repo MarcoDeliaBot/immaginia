@@ -2911,4 +2911,6 @@ export const uk: Record<TranslationKey, string> = {
   "serie.erroreCsv": "Файл не читається як CSV: перший рядок має містити назви полів.",
   "serie.erroreGenera": "Генерацію перервано на середині: полотно відновлено, спробуйте ще раз.",
   "serie.annulla": "Закрити",
+  "serie.zipInCorso": "Завершую ZIP…",
+  "serie.cost": "Вартість: 0 кредитів — малювання відбувається у вашому браузері.",
 };

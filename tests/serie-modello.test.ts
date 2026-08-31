@@ -9,7 +9,7 @@ import {
   leggiCsv,
   nomeCopia,
   TETTO_RIGHE,
-} from "@/lib/generazione-serie";
+} from "@/features/serie/serie-modello";
 
 // ═══════════════════════════════════════════════════════════════════════════
 // VOCE 266 — il CSV, i campi e la sostituzione. La promessa è: cento attestati
@@ -63,10 +63,13 @@ test("la sostituzione tocca i soli testi, anche nei gruppi, e non corrompe il JS
   assert.equal(gruppo.objects[0].text, "relatore: Sig. Rossi");
 });
 
-test("un campo mancante nel CSV NON viene cancellato: resta il segnaposto", () => {
+test("un campo mancante nel CSV resta VUOTO (capitolato 31/8: vuoto o predefinito)", () => {
   const out = applicaRiga(MODELLO, { Nome: "Anna" });
-  assert.ok(out.includes("{{Classe}}"), "il segnaposto senza valore sparisce in silenzio");
-  assert.ok(out.includes("{{corso}}"));
+  assert.ok(!out.includes("{{Classe}}"), "il segnaposto senza colonna NON si stampa");
+  assert.ok(!out.includes("{{corso}}"), "nemmeno gli altri");
+  const tela = JSON.parse(out);
+  const testi = tela.objects.filter((o: { text?: string }) => o.text).map((o: { text: string }) => o.text);
+  assert.ok(testi.some((x: string) => x.includes("Anna")), "il valore presente c'è");
 });
 
 test("i campi mancanti si dichiarano prima di generare", () => {

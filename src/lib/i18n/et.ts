@@ -2911,4 +2911,6 @@ export const et: Record<TranslationKey, string> = {
   "serie.erroreCsv": "Faili ei saa lugeda CSV-na: esimesel real peavad olema väljade nimed.",
   "serie.erroreGenera": "Generatsioon katkes poolel: lõuend on taastatud, proovi uuesti.",
   "serie.annulla": "Sulge",
+  "serie.zipInCorso": "Lõpetan ZIP…",
+  "serie.cost": "Maksumus: 0 krediiti — joonistamine toimub teie brauseris.",
 };

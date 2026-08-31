@@ -2911,4 +2911,6 @@ export const sv: Record<TranslationKey, string> = {
   "serie.erroreCsv": "Filen går inte att läsa som CSV: första raden måste innehålla fältnamnen.",
   "serie.erroreGenera": "Genereringen avbröts halvvägs: duken har återställts, försök igen.",
   "serie.annulla": "Stäng",
+  "serie.zipInCorso": "Avslutar ZIP…",
+  "serie.cost": "Kostnad: 0 credits — ritningen sker i din webbläsare.",
 };

@@ -2911,4 +2911,6 @@ export const mt: Record<TranslationKey, string> = {
   "serie.erroreCsv": "Il-fajl ma jistax jinqara bħala CSV: l-ewwel ringiela trid fiha l-ismijiet tal-ħwidiet.",
   "serie.erroreGenera": "Il-ġenerazzjoni waqfet fin-nofs: il-kanvas ġie restawrat, erġa' pprova.",
   "serie.annulla": "Agħlaq",
+  "serie.zipInCorso": "Thadd il- ŻIP…",
+  "serie.cost": "Tiswija: 0 krediti — it-tpinija tisħab fil-browsing tiegħek.",
 };

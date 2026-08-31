@@ -2911,4 +2911,6 @@ export const fi: Record<TranslationKey, string> = {
   "serie.erroreCsv": "Tiedostoa ei voi lukea CSV:nä: ensimmäisellä rivillä on oltava kenttien nimet.",
   "serie.erroreGenera": "Generointi keskeytyi puolivälissä: kangas on palautettu, yritä uudelleen.",
   "serie.annulla": "Sulje",
+  "serie.zipInCorso": "Viimeistelen ZIP…",
+  "serie.cost": "Kustannus: 0 krediitti — piirtäminen tapahtuu selaimessasi.",
 };

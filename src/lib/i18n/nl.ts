@@ -2911,4 +2911,6 @@ export const nl: Record<TranslationKey, string> = {
   "serie.erroreCsv": "Bestand niet leesbaar als CSV: de eerste rij moet de veldnamen bevatten.",
   "serie.erroreGenera": "De generatie is halverwege afgebroken: het canvas is hersteld, probeer opnieuw.",
   "serie.annulla": "Sluiten",
+  "serie.zipInCorso": "ZIP wordt afgesloten…",
+  "serie.cost": "Kosten: 0 credits — het tekenen gebeurt in je browser.",
 };

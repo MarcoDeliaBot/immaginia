@@ -2911,4 +2911,6 @@ export const eu: Record<TranslationKey, string> = {
   "serie.erroreCsv": "Fitxategia ezin da CSV gisa irakurri: lehen errenkadak eremu-izenak izan behar ditu.",
   "serie.erroreGenera": "Sorkuntza erdian eten da: oihala berrezarri da, saiatu berriro.",
   "serie.annulla": "Itxi",
+  "serie.zipInCorso": "ZIPa amaitzen…",
+  "serie.cost": "Kostua: 0 kreditu — marrazkia zure nabigatzailean gertatzen da.",
 };

@@ -2908,4 +2908,6 @@ export const ru: Record<TranslationKey, string> = {
   "serie.erroreCsv": "Файл не читается как CSV: первая строка должна содержать имена полей.",
   "serie.erroreGenera": "Генерация прервалась на середине: холст восстановлен, попробуйте снова.",
   "serie.annulla": "Закрыть",
+  "serie.zipInCorso": "Завершаю ZIP…",
+  "serie.cost": "Стоимость: 0 кредитов — рисование происходит в вашем браузере.",
 };

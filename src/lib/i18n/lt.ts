@@ -2911,4 +2911,6 @@ export const lt: Record<TranslationKey, string> = {
   "serie.erroreCsv": "Failo nepavyksta skaityti kaip CSV: pirmoje eilutėje turi būti laukų pavadinimai.",
   "serie.erroreGenera": "Generacija nutrūko pusiaukelėje: drobė atkurta, pabandykite dar kartą.",
   "serie.annulla": "Uždaryti",
+  "serie.zipInCorso": "Uždarau ZIP…",
+  "serie.cost": "Kaina: 0 kreditų — piešimas vyksta jūsų naršyklėje.",
 };

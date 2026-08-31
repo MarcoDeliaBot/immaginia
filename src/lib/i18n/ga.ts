@@ -2911,4 +2911,6 @@ export const ga: Record<TranslationKey, string> = {
   "serie.erroreCsv": "Ní féidir an comhad a léamh mar CSV: ní mór ainmneacha na ngort a bheith sa chéad ró.",
   "serie.erroreGenera": "Theip ar an nginiúint sa lár: athraíodh an chanbhás, bain triail eile as.",
   "serie.annulla": "Dún",
+  "serie.zipInCorso": "Ag cur críoch ar an ZIP…",
+  "serie.cost": "Costas: 0 creidmheas — tarlaíonn an tarraingt i do bhrabhsálaí.",
 };

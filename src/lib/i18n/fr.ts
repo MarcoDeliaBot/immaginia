@@ -2908,4 +2908,6 @@ export const fr: Record<TranslationKey, string> = {
   "serie.erroreCsv": "Fichier illisible en CSV : la première ligne doit contenir les noms des champs.",
   "serie.erroreGenera": "La génération s'est interrompue à mi-chemin : la toile a été restaurée, réessayez.",
   "serie.annulla": "Fermer",
+  "serie.zipInCorso": "Finalisation du ZIP…",
+  "serie.cost": "Coût : 0 crédit — le dessin se fait dans votre navigateur.",
 };

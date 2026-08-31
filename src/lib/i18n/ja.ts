@@ -2823,4 +2823,6 @@ export const ja: Record<TranslationKey, string> = {
   "serie.erroreCsv": "CSVとして読み取れません：最初の行にフィールド名が必要です。",
   "serie.erroreGenera": "生成が途中で失敗しました。キャンバスは復元済みです。もう一度お試しください。",
   "serie.annulla": "閉じる",
+  "serie.zipInCorso": "ZIPを仕上げています…",
+  "serie.cost": "コスト：0クレジット。描画はブラウザー内で行われます。",
 };

@@ -2911,4 +2911,6 @@ export const ro: Record<TranslationKey, string> = {
   "serie.erroreCsv": "Fișier ilizibil ca CSV: primul rând trebuie să conțină numele câmpurilor.",
   "serie.erroreGenera": "Generarea s-a oprit la jumătate: pânza a fost restaurată, încearcă din nou.",
   "serie.annulla": "Închide",
+  "serie.zipInCorso": "Închid ZIP-ul…",
+  "serie.cost": "Cost: 0 credite — desenul are loc în browserul tău.",
 };

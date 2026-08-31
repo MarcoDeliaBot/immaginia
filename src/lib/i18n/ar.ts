@@ -2823,4 +2823,6 @@ export const ar: Record<TranslationKey, string> = {
   "serie.erroreCsv": "الملف غير قابل للقراءة كملف CSV: يجب أن يحتوي الصف الأول على أسماء الحقول.",
   "serie.erroreGenera": "توقفت التوليد في المنتصف: تمت استعادة اللوحة، حاول مجدداً.",
   "serie.annulla": "إغلاق",
+  "serie.zipInCorso": "إغلاق الملف المضغوط…",
+  "serie.cost": "التكلفة: 0 رصيد — يحدث الرسم في متصفحك.",
 };

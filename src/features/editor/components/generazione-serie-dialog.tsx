@@ -34,7 +34,7 @@ import {
   leggiCsv,
   nomeCopia,
   TETTO_RIGHE,
-} from "@/lib/generazione-serie";
+} from "@/features/serie/serie-modello";
 
 type EditorMinimo = {
   canvas: {

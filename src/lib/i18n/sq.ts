@@ -2908,4 +2908,6 @@ export const sq: Record<TranslationKey, string> = {
   "serie.erroreCsv": "Skedari nuk lexohet si CSV: rreshti i parë duhet të përmbajë emrat e fushave.",
   "serie.erroreGenera": "Gjenerimi u ndërpre në mes: kanavasa u rikthye, provo përsëri.",
   "serie.annulla": "Mbyll",
+  "serie.zipInCorso": "Po mbyll ZIP-in…",
+  "serie.cost": "Kosto: 0 kredite — vizatimi ndodh në shfletuesin tuaj.",
 };

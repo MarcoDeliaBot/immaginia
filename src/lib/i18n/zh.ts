@@ -2823,4 +2823,6 @@ export const zh: Record<TranslationKey, string> = {
   "serie.erroreCsv": "文件无法按 CSV 读取：第一行必须包含字段名。",
   "serie.erroreGenera": "生成中途失败：画布已恢复，请重试。",
   "serie.annulla": "关闭",
+  "serie.zipInCorso": "正在完成 ZIP…",
+  "serie.cost": "费用：0 积分 — 绘制在您的浏览器中完成。",
 };

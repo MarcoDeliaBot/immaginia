@@ -2911,4 +2911,6 @@ export const it: Record<TranslationKey, string> = {
   "serie.erroreCsv": "File non leggibile come CSV: la prima riga deve contenere i nomi dei campi.",
   "serie.erroreGenera": "La generazione si è interrotta a metà: la tela è stata ripristinata, riprova.",
   "serie.annulla": "Chiudi",
+  "serie.zipInCorso": "Chiudo lo ZIP…",
+  "serie.cost": "Costo: 0 crediti — il disegno avviene nel tuo browser.",
 };

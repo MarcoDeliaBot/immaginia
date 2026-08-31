@@ -2911,4 +2911,6 @@ export const lv: Record<TranslationKey, string> = {
   "serie.erroreCsv": "Failu nevar nolasīt kā CSV: pirmajā rindā jābūt lauku nosaukumiem.",
   "serie.erroreGenera": "Ģenerēšana pārtrūka pusceļā: audekls atjaunots, mēģiniet vēlreiz.",
   "serie.annulla": "Aizvērt",
+  "serie.zipInCorso": "Pabeidzu ZIP…",
+  "serie.cost": "Izmaksas: 0 kredītu — zīmēšana notiek jūsu pārlūkā.",
 };

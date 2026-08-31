@@ -2911,4 +2911,6 @@ export const no: Record<TranslationKey, string> = {
   "serie.erroreCsv": "Filen kan ikke leses som CSV: første rad må inneholde feltnavnene.",
   "serie.erroreGenera": "Genereringen stoppet halvveis: lerretet er gjenopprettet, prøv igjen.",
   "serie.annulla": "Lukk",
+  "serie.zipInCorso": "Fullfører ZIP…",
+  "serie.cost": "Kostnad: 0 kreditter — tegningen skjer i nettleseren din.",
 };

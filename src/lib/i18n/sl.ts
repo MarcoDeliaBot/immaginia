@@ -2911,4 +2911,6 @@ export const sl: Record<TranslationKey, string> = {
   "serie.erroreCsv": "Datoteke ni mogoče brati kot CSV: prva vrstica mora vsebovati imena polj.",
   "serie.erroreGenera": "Izdelava se je ustavila na pol: platno je bilo obnovljeno, poskusi znova.",
   "serie.annulla": "Zapri",
+  "serie.zipInCorso": "Zapiram ZIP…",
+  "serie.cost": "Strošek: 0 kreditov — risanje poteka v vašem brskalniku.",
 };

@@ -2911,4 +2911,6 @@ export const sk: Record<TranslationKey, string> = {
   "serie.erroreCsv": "Súbor nečitateľný ako CSV: prvý riadok musí obsahovať názvy polí.",
   "serie.erroreGenera": "Generácia sa prerušila v polovici: plátno bolo obnovené, skús to znova.",
   "serie.annulla": "Zavrieť",
+  "serie.zipInCorso": "Dokončujem ZIP…",
+  "serie.cost": "Cena: 0 kreditov — kreslenie prebieha vo vašom prehliadači.",
 };

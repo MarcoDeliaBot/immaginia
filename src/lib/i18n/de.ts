@@ -2911,4 +2911,6 @@ export const de: Record<TranslationKey, string> = {
   "serie.erroreCsv": "Datei nicht als CSV lesbar: Die erste Zeile muss die Feldnamen enthalten.",
   "serie.erroreGenera": "Die Generierung wurde abgebrochen: Die Leinwand wurde wiederhergestellt, versuche es erneut.",
   "serie.annulla": "Schließen",
+  "serie.zipInCorso": "ZIP wird abgeschlossen…",
+  "serie.cost": "Kosten: 0 Credits — das Zeichnen passiert in deinem Browser.",
 };

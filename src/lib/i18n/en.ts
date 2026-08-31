@@ -635,6 +635,8 @@ export const en = {
   "serie.erroreCsv": "File not readable as CSV: the first row must hold the field names.",
   "serie.erroreGenera": "Generation failed midway: the canvas has been restored, try again.",
   "serie.annulla": "Close",
+  "serie.zipInCorso": "Sealing the ZIP…",
+  "serie.cost": "Cost: 0 credits — the rendering happens in your browser.",
 } as const;
 
 export type TranslationKey = keyof typeof en;
