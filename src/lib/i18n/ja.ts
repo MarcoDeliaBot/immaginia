@@ -2828,4 +2828,12 @@ export const ja: Record<TranslationKey, string> = {
   "resize.bleed": "塗り足し (mm)",
   "resize.bleedDesc": "プリンターが切断する余白。シート上にオレンジの破線で表示され、出力はされません。",
   "notif.project_note": "{name}がメモを追加しました：{testo}",
+  "font.upload": "フォントをアップロード",
+  "font.uploadFormats": ".ttf・.otf・.woff2 のみ — 最大5MB。フォントは自分だけのものです。",
+  "font.license": "このフォントを使用する権利を有することを確認します",
+  "font.uploadInvia": "アップロード",
+  "font.uploadErrore": "ファイルをフォントとして認識できません：.ttf、.otf、.woff2が必要です。",
+  "font.uploadTetto": "ファイルが大きすぎます：フォントごとの上限は5MBです。",
+  "font.uploadChiudi": "閉じる",
+  "font.miei": "マイフォント",
 };

@@ -2916,4 +2916,12 @@ export const lv: Record<TranslationKey, string> = {
   "resize.bleed": "Atgriezums (mm)",
   "resize.bleedDesc": "Malu, ko nogriež printeris. Redzama kā oranža pārtraukta līnija uz lapas; nekad netiek eksportēta.",
   "notif.project_note": "{name} pievienoja piezīmi: {testo}",
+  "font.upload": "Augšupielādēt fontu",
+  "font.uploadFormats": "Tikai .ttf, .otf vai .woff2 — ne vairāk kā 5 MB. Savus fontus redzat tikai jūs.",
+  "font.license": "Apstiprinu, ka man ir tiesības izmantot šo fontu",
+  "font.uploadInvia": "Augšupielādēt",
+  "font.uploadErrore": "Datni neatzina kā fontu: vajag .ttf, .otf vai .woff2.",
+  "font.uploadTetto": "Fails pārāk liels: robeža ir 5 MB uz fontu.",
+  "font.uploadChiudi": "Aizvērt",
+  "font.miei": "Mani fonti",
 };

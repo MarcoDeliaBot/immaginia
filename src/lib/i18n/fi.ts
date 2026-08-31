@@ -2916,4 +2916,12 @@ export const fi: Record<TranslationKey, string> = {
   "resize.bleed": "Leikkausvara (mm)",
   "resize.bleedDesc": "Reuna, jonka tulostin leikkaa. Näkyy oranssina katkoviivana arkilla; ei koskaan vientiin.",
   "notif.project_note": "{name} lisäsi muistiinpanon: {testo}",
+  "font.upload": "Lataa fontti",
+  "font.uploadFormats": "Vain .ttf, .otf tai .woff2 — enintään 5 MB. Fontit näkyvät vain sinulle.",
+  "font.license": "Vakuutan, että minulla on oikeus käyttää tätä fonttia",
+  "font.uploadInvia": "Lataa",
+  "font.uploadErrore": "Tiedostoa ei tunnistettu fontiksi: tarvitaan .ttf, .otf tai .woff2.",
+  "font.uploadTetto": "Tiedosto on liian suuri: raja on 5 MB per fontti.",
+  "font.uploadChiudi": "Sulje",
+  "font.miei": "Fonttini",
 };

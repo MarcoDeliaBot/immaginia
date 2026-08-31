@@ -2916,4 +2916,12 @@ export const sl: Record<TranslationKey, string> = {
   "resize.bleed": "Rez (mm)",
   "resize.bleedDesc": "Rob, ki ga obreže tiskalnik. Viden kot oranžna črtkana črta na listu; nikoli ni izvožen.",
   "notif.project_note": "{name} je dodal opombo: {testo}",
+  "font.upload": "Naloži pisavo",
+  "font.uploadFormats": "Le .ttf, .otf ali .woff2 — največ 5 MB. Vaše pisave vidite samo vi.",
+  "font.license": "Izjavljam, da imam pravico do uporabe te pisave",
+  "font.uploadInvia": "Naloži",
+  "font.uploadErrore": "Datoteke ni mogoče prepoznati kot pisavo: potrebna je .ttf, .otf ali .woff2.",
+  "font.uploadTetto": "Datoteka je prevelika: omejitev je 5 MB na pisavo.",
+  "font.uploadChiudi": "Zapri",
+  "font.miei": "Moje pisave",
 };

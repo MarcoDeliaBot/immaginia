@@ -2916,4 +2916,12 @@ export const sk: Record<TranslationKey, string> = {
   "resize.bleed": "Orez (mm)",
   "resize.bleedDesc": "Okraj, ktorý tlačiareň odreže. Viditeľný ako oranžová prerušovaná čiara na liste; nikdy sa neexportuje.",
   "notif.project_note": "{name} pridal poznámku: {testo}",
+  "font.upload": "Nahrať písmo",
+  "font.uploadFormats": "Iba .ttf, .otf alebo .woff2 — maximálne 5 MB. Vaše písma vidíte len vy.",
+  "font.license": "Vyhlasujem, že mám právo používať toto písmo",
+  "font.uploadInvia": "Nahrať",
+  "font.uploadErrore": "Súbor nerozpoznaný ako písmo: treba .ttf, .otf alebo .woff2.",
+  "font.uploadTetto": "Súbor je príliš veľký: limit je 5 MB na písmo.",
+  "font.uploadChiudi": "Zavrieť",
+  "font.miei": "Moje písma",
 };

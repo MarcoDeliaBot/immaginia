@@ -2916,4 +2916,12 @@ export const be: Record<TranslationKey, string> = {
   "resize.bleed": "Вылёты (мм)",
   "resize.bleedDesc": "Поле, які абразае прынтар. Бачна як памаранчавая пункцірная лінія на лісце; ніколі не экспартуецца.",
   "notif.project_note": "{name} дадаў нататку: {testo}",
+  "font.upload": "Загрузіць шрыфт",
+  "font.uploadFormats": "Толькі .ttf, .otf або .woff2 — максімум 5 MB. Вашы шрыфты бачыце толькі вы.",
+  "font.license": "Пацвярджаю, што маю права выкарыстоўваць гэты шрыфт",
+  "font.uploadInvia": "Загрузіць",
+  "font.uploadErrore": "Файл не пазнаны як шрыфт: патрэбны .ttf, .otf або .woff2.",
+  "font.uploadTetto": "Файл занадта вялікі: ліміт 5 MB на шрыфт.",
+  "font.uploadChiudi": "Закрыць",
+  "font.miei": "Маё шрыфты",
 };

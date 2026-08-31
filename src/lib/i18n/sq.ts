@@ -2913,4 +2913,12 @@ export const sq: Record<TranslationKey, string> = {
   "resize.bleed": "Prerja (mm)",
   "resize.bleedDesc": "Mënyra që printeri pret. Shfaqet si vijë portokalli e ndërprerë në fletë; nuk eksportohet kurrë.",
   "notif.project_note": "{name} shtoi një shënim: {testo}",
+  "font.upload": "Ngarko fontin",
+  "font.uploadFormats": "Vetëm .ttf, .otf ose .woff2 — maks 5 MB. Fontet i shihni vetëm ju.",
+  "font.license": "Konfirmoj se kam të drejtën ta përdor këtë font",
+  "font.uploadInvia": "Ngarko",
+  "font.uploadErrore": "Skedari nuk njihet si font: duhen .ttf, .otf ose .woff2.",
+  "font.uploadTetto": "Skedari është shumë e madhe: kufiri është 5 MB për font.",
+  "font.uploadChiudi": "Mbyll",
+  "font.miei": "Fontet e mia",
 };

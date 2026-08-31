@@ -2916,4 +2916,12 @@ export const uk: Record<TranslationKey, string> = {
   "resize.bleed": "Вильоти (мм)",
   "resize.bleedDesc": "Поле, яке обрізає принтер. Видно як помаранчеву пунктирну лінію на аркуші; ніколи не експортується.",
   "notif.project_note": "{name} додав нотатку: {testo}",
+  "font.upload": "Завантажити шрифт",
+  "font.uploadFormats": "Лише .ttf, .otf або .woff2 — щонайбільше 5 MB. Ваші шрифти бачите тільки ви.",
+  "font.license": "Підтверджую, що маю право використовувати цей шрифт",
+  "font.uploadInvia": "Завантажити",
+  "font.uploadErrore": "Файл не розпізнано як шрифт: потрібні .ttf, .otf або .woff2.",
+  "font.uploadTetto": "Файл завеликий: ліміт 5 MB на шрифт.",
+  "font.uploadChiudi": "Закрити",
+  "font.miei": "Мої шрифти",
 };

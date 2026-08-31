@@ -2916,4 +2916,12 @@ export const el: Record<TranslationKey, string> = {
   "resize.bleed": "Περιοχή κοπής (mm)",
   "resize.bleedDesc": "Το περιθώριο που κόβει ο εκτυπωτής. Ορατό ως πορτοκαλί διακοπτόμενη γραμμή στο φύλλο· δεν εξάγεται ποτέ.",
   "notif.project_note": "{name} πρόσθεσε μια σημείωση: {testo}",
+  "font.upload": "Μεταφόρτωση γραμματοσειράς",
+  "font.uploadFormats": "Μόνο .ttf, .otf ή .woff2 — έως 5 MB. Οι γραμματοσειρές σας τις βλέπετε μόνο εσείς.",
+  "font.license": "Δηλώνω ότι έχω το δικαίωμα χρήσης αυτής της γραμματοσειράς",
+  "font.uploadInvia": "Μεταφόρτωση",
+  "font.uploadErrore": "Το αρχείο δεν αναγνωρίζεται ως γραμματοσειρά: χρειάζεται .ttf, .otf ή .woff2.",
+  "font.uploadTetto": "Το αρχείο είναι πολύ μεγάλο: το όριο είναι 5 MB ανά γραμματοσειρά.",
+  "font.uploadChiudi": "Κλείσιμο",
+  "font.miei": "Οι γραμματοσειρές μου",
 };

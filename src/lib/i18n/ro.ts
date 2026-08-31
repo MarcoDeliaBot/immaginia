@@ -2916,4 +2916,12 @@ export const ro: Record<TranslationKey, string> = {
   "resize.bleed": "Bloc de tăiere (mm)",
   "resize.bleedDesc": "Marginea pe care o taie imprimanta. Vizibilă ca linie portocalie punctată pe foaie; niciodată exportată.",
   "notif.project_note": "{name} a adăugat o notă: {testo}",
+  "font.upload": "Încarcă un font",
+  "font.uploadFormats": "Doar .ttf, .otf sau .woff2 — maxim 5 MB. Fonturile tale sunt vizibile doar pentru tine.",
+  "font.license": "Declar că am dreptul de utilizare a acestui font",
+  "font.uploadInvia": "Încarcă",
+  "font.uploadErrore": "Fișier nerecunoscut ca font: e nevoie de .ttf, .otf sau .woff2.",
+  "font.uploadTetto": "Fișier prea mare: limita este 5 MB per font.",
+  "font.uploadChiudi": "Închide",
+  "font.miei": "Fonturile mele",
 };

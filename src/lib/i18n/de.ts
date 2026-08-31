@@ -2916,4 +2916,12 @@ export const de: Record<TranslationKey, string> = {
   "resize.bleed": "Anschnitt (mm)",
   "resize.bleedDesc": "Der Rand, den der Drucker abschneidet. Als orange gestrichelte Linie auf dem Blatt sichtbar; nie exportiert.",
   "notif.project_note": "{name} hat eine Notiz hinzugefügt: {testo}",
+  "font.upload": "Schrift hochladen",
+  "font.uploadFormats": "Nur .ttf, .otf oder .woff2 — maximal 5 MB. Deine Schriften sieht nur du.",
+  "font.license": "Ich erkläre, dass ich das Recht zur Nutzung dieser Schrift habe",
+  "font.uploadInvia": "Hochladen",
+  "font.uploadErrore": "Datei nicht als Schrift erkannt: .ttf, .otf oder .woff2 nötig.",
+  "font.uploadTetto": "Datei zu groß: Das Limit sind 5 MB pro Schrift.",
+  "font.uploadChiudi": "Schließen",
+  "font.miei": "Meine Schriften",
 };

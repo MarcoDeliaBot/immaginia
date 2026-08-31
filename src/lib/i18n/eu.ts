@@ -2916,4 +2916,12 @@ export const eu: Record<TranslationKey, string> = {
   "resize.bleed": "Mozkura (mm)",
   "resize.bleedDesc": "Mozkura, inprimagailuak ebakiko duena. Lerro laranja etenez ikusten da orrian; inoiz ez da esportatzen.",
   "notif.project_note": "{name} ohar bat gehitu du: {testo}",
+  "font.upload": "Igo letra-tipoa",
+  "font.uploadFormats": "Soilik .ttf, .otf edo .woff2 — gehienez 5 MB. Zure letra-tipoak zu bakarrik ikusten duzu.",
+  "font.license": "Baieztatzen dut letra-tipo hau erabiltzeko eskubidea dudala",
+  "font.uploadInvia": "Igo",
+  "font.uploadErrore": "Fitxategia ez da letra-tipo gisa ezagutu: .ttf, .otf edo .woff2 behar dira.",
+  "font.uploadTetto": "Fitxategia handiegia da: muga 5 MB da letra bakoitzeko.",
+  "font.uploadChiudi": "Itxi",
+  "font.miei": "Nire letra-tipoak",
 };

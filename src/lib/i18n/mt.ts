@@ -2916,4 +2916,12 @@ export const mt: Record<TranslationKey, string> = {
   "resize.bleed": "Titqigħ (mm)",
   "resize.bleedDesc": "Il-marġini li l-printer jaqta'. Jidher bħala linja oranġji brindata fuq il-werqa'; qatt ma jiġi esportat.",
   "notif.project_note": "{name} żied nota: {testo}",
+  "font.upload": "Tella font",
+  "font.uploadFormats": "Biss .ttf, .otf jew .woff2 — massimu 5 MB. Il-fonti huma viżibbli biss għalik.",
+  "font.license": "Nikkonferma li għandi d-dritt użu ta' dan il-font",
+  "font.uploadInvia": "Tella",
+  "font.uploadErrore": "Il-fajl mhux rikonoxxut bħala font: jiservu .ttf, .otf jew .woff2.",
+  "font.uploadTetto": "Il-fajl huwa kbir wisq: il-limitu huwa 5 MB għal kull font.",
+  "font.uploadChiudi": "Agħlaq",
+  "font.miei": "Il-fonti tiegħi",
 };

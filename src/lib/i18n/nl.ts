@@ -2916,4 +2916,12 @@ export const nl: Record<TranslationKey, string> = {
   "resize.bleed": "Bleed (mm)",
   "resize.bleedDesc": "De marge die de printer bijsnijdt. Zichtbaar als oranje gestippelde lijn op het vel; nooit geëxporteerd.",
   "notif.project_note": "{name} heeft een notitie toegevoegd: {testo}",
+  "font.upload": "Lettertype uploaden",
+  "font.uploadFormats": "Alleen .ttf, .otf of .woff2 — max 5 MB. Je lettertypes zijn alleen voor jou zichtbaar.",
+  "font.license": "Ik verklaar het gebruiksrecht van dit lettertype te hebben",
+  "font.uploadInvia": "Uploaden",
+  "font.uploadErrore": "Bestand niet herkend als lettertype: .ttf, .otf of .woff2 nodig.",
+  "font.uploadTetto": "Bestand te groot: het maximum is 5 MB per lettertype.",
+  "font.uploadChiudi": "Sluiten",
+  "font.miei": "Mijn lettertypes",
 };

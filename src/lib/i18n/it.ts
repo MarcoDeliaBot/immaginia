@@ -2916,4 +2916,12 @@ export const it: Record<TranslationKey, string> = {
   "resize.bleed": "Bleed (mm)",
   "resize.bleedDesc": "Il margine che la stampante taglia. Visibile come linea arancione tratteggiata sul foglio; mai esportato.",
   "notif.project_note": "{name} ha aggiunto una nota: {testo}",
+  "font.upload": "Carica font",
+  "font.uploadFormats": "Solo .ttf, .otf o .woff2 — massimo 5 MB. I tuoi font sono visibili solo a te.",
+  "font.license": "Dichiaro di avere il diritto d'uso di questo font",
+  "font.uploadInvia": "Carica",
+  "font.uploadErrore": "File non riconosciuto come font: servono .ttf, .otf o .woff2.",
+  "font.uploadTetto": "File troppo grande: il limite è 5 MB per font.",
+  "font.uploadChiudi": "Chiudi",
+  "font.miei": "I miei font",
 };

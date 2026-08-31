@@ -8,6 +8,12 @@ import {
   Editor,
 } from "@/features/editor/types";
 import { fonts } from "@/features/editor/catalogs/fonts";
+import {
+  leggiFontMiei,
+  registraFontMiei,
+  type FontMio,
+} from "@/features/editor/components/upload-font-panel";
+import { UploadFontPanel } from "@/features/editor/components/upload-font-panel";
 import { ToolSidebarClose } from "@/features/editor/components/tool-sidebar-close";
 import { ToolSidebarHeader } from "@/features/editor/components/tool-sidebar-header";
 
@@ -49,7 +55,14 @@ export const FontSidebar = ({
   const [query, setQuery] = useState("");
   const [favorites, setFavorites] = useState<string[]>([]);
   const [recents, setRecents] = useState<string[]>([]);
+  // ── VOCE 170/138-140: i font CARICATI dall'utente («Miei font») ──
+  const [miei, setMiei] = useState<FontMio[]>([]);
 
+  // VOCE 267/138-140: i MIEI font si registrano nel documento (FontFace) al
+  // mount, così un testo riaperto con un font caricato si vede col font vero.
+  useEffect(() => {
+    void registraFontMiei().then(setMiei);
+  }, []);
   useEffect(() => {
     setFavorites(readList(FAV_KEY));
     setRecents(readList(RECENT_KEY));
@@ -164,6 +177,33 @@ export const FontSidebar = ({
         </div>
       </div>
       <ScrollArea>
+        <UploadFontPanel
+          onAggiunta={(font) => {
+            setMiei((prev) => [font, ...prev.filter((x) => x.nome !== font.nome)]);
+          }}
+        />
+        {miei.length > 0 && !q && (
+          <div className="p-4 pb-2">
+            {label(t("font.miei"), "pt-1")}
+            <div className="space-y-1">
+              {miei.map((f) => (
+                <button
+                  key={f.nome}
+                  type="button"
+                  data-testid={`font-mio-${f.nome}`}
+                  onClick={() => pick(f.nome)}
+                  className={cn(
+                    "w-full rounded-xl border px-3 py-2 text-left text-[15px] transition hover:bg-muted",
+                    value === f.nome && "border-2 border-primary",
+                  )}
+                  style={{ fontFamily: f.nome }}
+                >
+                  {f.nome}
+                </button>
+              ))}
+            </div>
+          </div>
+        )}
         <div className="p-4 space-y-1 border-b">
           {!q && favFonts.length > 0 && (
             <>

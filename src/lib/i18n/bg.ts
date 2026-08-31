@@ -2916,4 +2916,12 @@ export const bg: Record<TranslationKey, string> = {
   "resize.bleed": "Отстъп (мм)",
   "resize.bleedDesc": "Полето, което принтерът отрязва. Видимо като оранжева прекъсната линия на листа; никога не се експортира.",
   "notif.project_note": "{name} добави бележка: {testo}",
+  "font.upload": "Качване на шрифт",
+  "font.uploadFormats": "Само .ttf, .otf или .woff2 — максимум 5 MB. Вашите шрифтове ги виждате само вие.",
+  "font.license": "Декларирам, че имам право да използвам този шрифт",
+  "font.uploadInvia": "Качване",
+  "font.uploadErrore": "Файлът не е разпознат като шрифт: трябват .ttf, .otf или .woff2.",
+  "font.uploadTetto": "Файлът е твърде голям: лимитът е 5 MB на шрифт.",
+  "font.uploadChiudi": "Затвори",
+  "font.miei": "Моите шрифтове",
 };

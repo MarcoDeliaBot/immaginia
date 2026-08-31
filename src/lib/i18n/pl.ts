@@ -2916,4 +2916,12 @@ export const pl: Record<TranslationKey, string> = {
   "resize.bleed": "Spad (mm)",
   "resize.bleedDesc": "Margines przycinany przez drukarkę. Widoczny jako pomarańczowa linia przerywana na arkuszu; nigdy nie eksportowany.",
   "notif.project_note": "{name} dodał notatkę: {testo}",
+  "font.upload": "Wgraj czcionkę",
+  "font.uploadFormats": "Tylko .ttf, .otf lub .woff2 — maks. 5 MB. Twoje czcionki widzisz tylko ty.",
+  "font.license": "Oświadczam, że mam prawo do użycia tej czcionki",
+  "font.uploadInvia": "Wyślij",
+  "font.uploadErrore": "Plik nierozpoznany jako czcionka: potrzebne .ttf, .otf lub .woff2.",
+  "font.uploadTetto": "Plik za duży: limit to 5 MB na czcionkę.",
+  "font.uploadChiudi": "Zamknij",
+  "font.miei": "Moje czcionki",
 };

@@ -2916,4 +2916,12 @@ export const pt: Record<TranslationKey, string> = {
   "resize.bleed": "Sangria (mm)",
   "resize.bleedDesc": "A margem que a impressora corta. Visível como linha laranja tracejada na folha; nunca exportado.",
   "notif.project_note": "{name} adicionou uma nota: {testo}",
+  "font.upload": "Carregar fonte",
+  "font.uploadFormats": "Apenas .ttf, .otf ou .woff2 — máximo 5 MB. Suas fontes são visíveis só para você.",
+  "font.license": "Declaro que tenho o direito de uso desta fonte",
+  "font.uploadInvia": "Enviar",
+  "font.uploadErrore": "Arquivo não reconhecido como fonte: é preciso .ttf, .otf ou .woff2.",
+  "font.uploadTetto": "Arquivo muito grande: o limite é 5 MB por fonte.",
+  "font.uploadChiudi": "Fechar",
+  "font.miei": "Minhas fontes",
 };

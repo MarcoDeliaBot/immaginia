@@ -2916,4 +2916,12 @@ export const da: Record<TranslationKey, string> = {
   "resize.bleed": "Beskæring (mm)",
   "resize.bleedDesc": "Margenen printeren skærer. Vises som orange stiplet linje på arket; eksporteres aldrig.",
   "notif.project_note": "{name} tilføjede en note: {testo}",
+  "font.upload": "Upload skrifttype",
+  "font.uploadFormats": "Kun .ttf, .otf eller .woff2 — maks 5 MB. Dine skrifttyper er kun synlige for dig.",
+  "font.license": "Jeg erklærer, at jeg har retten til at bruge denne skrifttype",
+  "font.uploadInvia": "Upload",
+  "font.uploadErrore": "Filen genkendes ikke som skrifttype: der kræves .ttf, .otf eller .woff2.",
+  "font.uploadTetto": "Filen er for stor: grænsen er 5 MB pr. skrifttype.",
+  "font.uploadChiudi": "Luk",
+  "font.miei": "Mine skrifttyper",
 };

@@ -2916,4 +2916,12 @@ export const hr: Record<TranslationKey, string> = {
   "resize.bleed": "Obrez (mm)",
   "resize.bleedDesc": "Margin koji reže pisač. Vidljiv kao narančasta isprekidana linija na listu; nikad se ne izvozi.",
   "notif.project_note": "{name} je dodao bilješku: {testo}",
+  "font.upload": "Učitaj font",
+  "font.uploadFormats": "Samo .ttf, .otf ili .woff2 — najviše 5 MB. Vaše fontove vidite samo vi.",
+  "font.license": "Izjavljujem da imam pravo korištenja ovog fonta",
+  "font.uploadInvia": "Učitaj",
+  "font.uploadErrore": "Datoteka nije prepoznata kao font: treba .ttf, .otf ili .woff2.",
+  "font.uploadTetto": "Datoteka je prevelika: ograničenje je 5 MB po fontu.",
+  "font.uploadChiudi": "Zatvori",
+  "font.miei": "Moji fontovi",
 };

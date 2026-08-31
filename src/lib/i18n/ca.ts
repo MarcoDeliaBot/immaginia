@@ -2916,4 +2916,12 @@ export const ca: Record<TranslationKey, string> = {
   "resize.bleed": "Sangrat (mm)",
   "resize.bleedDesc": "El marge que retalla la impressora. Visible com a línia taronja discontínua al full; mai exportat.",
   "notif.project_note": "{name} ha afegit una nota: {testo}",
+  "font.upload": "Puja una font",
+  "font.uploadFormats": "Només .ttf, .otf o .woff2 — màxim 5 MB. Les teves fonts només les veus tu.",
+  "font.license": "Declaro que tinc el dret d'ús d'aquesta font",
+  "font.uploadInvia": "Puja",
+  "font.uploadErrore": "Fitxer no reconegut com a font: cal .ttf, .otf o .woff2.",
+  "font.uploadTetto": "Fitxer massa gran: el límit és 5 MB per font.",
+  "font.uploadChiudi": "Tanca",
+  "font.miei": "Les meves fonts",
 };

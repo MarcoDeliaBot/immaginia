@@ -2916,4 +2916,12 @@ export const sv: Record<TranslationKey, string> = {
   "resize.bleed": "Utanför kant (mm)",
   "resize.bleedDesc": "Margenen som skrivaren skär. Syns som orange streckad linje på arket; exporteras aldrig.",
   "notif.project_note": "{name} lade till en anteckning: {testo}",
+  "font.upload": "Ladda upp typsnitt",
+  "font.uploadFormats": "Endast .ttf, .otf eller .woff2 — max 5 MB. Dina typsnitt syns bara för dig.",
+  "font.license": "Jag intygar att jag har rätt att använda detta typsnitt",
+  "font.uploadInvia": "Ladda upp",
+  "font.uploadErrore": "Filen känns inte igen som typsnitt: .ttf, .otf eller .woff2 krävs.",
+  "font.uploadTetto": "Filen är för stor: gränsen är 5 MB per typsnitt.",
+  "font.uploadChiudi": "Stäng",
+  "font.miei": "Mina typsnitt",
 };

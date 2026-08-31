@@ -2916,4 +2916,12 @@ export const ga: Record<TranslationKey, string> = {
   "resize.bleed": "Sceitheadh (mm)",
   "resize.bleedDesc": "An imallach a ghearrann an printéir. Feicthe mar líne oráiste briste ar an bpáipéar; ní easpórtáilte riamh.",
   "notif.project_note": "{name} chuir nóta leis: {testo}",
+  "font.upload": "Uaslódáil cló",
+  "font.uploadFormats": "Ná .ttf, .otf nó .woff2 amháin — 5 MB ar a mhéad. Do chlóí féin amháin.",
+  "font.license": "Deimhním go bhfuil an ceart agam an cló seo a úsáid",
+  "font.uploadInvia": "Uaslódáil",
+  "font.uploadErrore": "Níorbh aithint ar chló é an comhad: tá .ttf, .otf nó .woff2 de dhíth.",
+  "font.uploadTetto": "Comhad rómhór: 5 MB an t-uasmhéid per cló.",
+  "font.uploadChiudi": "Dún",
+  "font.miei": "Mo chlófhoirne",
 };

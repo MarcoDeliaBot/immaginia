@@ -2828,4 +2828,12 @@ export const ar: Record<TranslationKey, string> = {
   "resize.bleed": "القص (مم)",
   "resize.bleedDesc": "الهامش الذي تقصّه الطابعة. يظهر كخط برتقالي متقطع على الورقة؛ لا يُصدَّر أبداً.",
   "notif.project_note": "{name} أضاف ملاحظة: {testo}",
+  "font.upload": "تحميل خط",
+  "font.uploadFormats": "ملفات .ttf أو .otf أو .woff2 فقط — حتى 5 ميغابايت. خطوطك لا يراها سواك.",
+  "font.license": "أقر بأن لديّ حق استخدام هذا الخط",
+  "font.uploadInvia": "تحميل",
+  "font.uploadErrore": "الملف غير معروف كخط: يلزم .ttf أو .otf أو .woff2.",
+  "font.uploadTetto": "الملف كبير جداً: الحد 5 ميغابايت لكل خط.",
+  "font.uploadChiudi": "إغلاق",
+  "font.miei": "خطوطي",
 };

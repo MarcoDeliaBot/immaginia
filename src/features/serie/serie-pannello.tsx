@@ -199,7 +199,7 @@ export const SeriePannello = ({
       URL.revokeObjectURL(url);
       onFatto?.(dati.righe.length);
     } catch (e) {
-      setErrore("DEBUG-GENERA: " + String((e as Error)?.stack ?? e).slice(0, 220));
+      setErrore(t("serie.erroreGenera"));
     } finally {
       setFase(null);
     }

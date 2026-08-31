@@ -2828,4 +2828,12 @@ export const ko: Record<TranslationKey, string> = {
   "resize.bleed": "블리드 (mm)",
   "resize.bleedDesc": "프린터가 잘라내는 여백입니다. 시트에 주황색 점선으로 표시되며 내보내지지 않습니다.",
   "notif.project_note": "{name}이(가) 메모를 추가했습니다: {testo}",
+  "font.upload": "폰트 업로드",
+  "font.uploadFormats": ".ttf, .otf, .woff2만 — 최대 5MB. 폰트는 나만 볼 수 있습니다.",
+  "font.license": "이 폰트의 사용 권한이 있음을 확인합니다",
+  "font.uploadInvia": "업로드",
+  "font.uploadErrore": "파일을 폰트로 인식하지 못했습니다. .ttf, .otf 또는 .woff2가 필요합니다.",
+  "font.uploadTetto": "파일이 너무 큽니다. 폰트당 최대 5MB입니다.",
+  "font.uploadChiudi": "닫기",
+  "font.miei": "내 폰트",
 };

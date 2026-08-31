@@ -2916,4 +2916,12 @@ export const hu: Record<TranslationKey, string> = {
   "resize.bleed": "Vágási ráhagyás (mm)",
   "resize.bleedDesc": "A nyomtató által levágott margó. Narancssárga szaggatott vonalként látszik a lapon; soha nem exportált.",
   "notif.project_note": "{name} hozzáadott egy jegyzetet: {testo}",
+  "font.upload": "Betűtípus feltöltése",
+  "font.uploadFormats": "Csak .ttf, .otf vagy .woff2 — legfeljebb 5 MB. A betűtípusaid csak neked látszanak.",
+  "font.license": "Kijelentem, hogy jogom van ennek a betűtípusnak a használatához",
+  "font.uploadInvia": "Feltöltés",
+  "font.uploadErrore": "A fájlt nem ismeri fel betűtípusként: .ttf, .otf vagy .woff2 kell.",
+  "font.uploadTetto": "A fájl túl nagy: a limit 5 MB fontonként.",
+  "font.uploadChiudi": "Bezárás",
+  "font.miei": "Saját betűtípusaim",
 };

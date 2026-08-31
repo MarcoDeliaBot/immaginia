@@ -2916,4 +2916,12 @@ export const is: Record<TranslationKey, string> = {
   "resize.bleed": "Útfall (mm)",
   "resize.bleedDesc": "Spássían sem prentarinn skýr. Sýnileg sem appelsínugul brotinn lína á blaði; aldrei flutt út.",
   "notif.project_note": "{name} bætti við minnispunkti: {testo}",
+  "font.upload": "Hlaða upp letri",
+  "font.uploadFormats": "Aðeins .ttf, .otf eða .woff2 — hámark 5 MB. Leturn eru aðeins hjá þér.",
+  "font.license": "Ég staðfesti að ég hef rétt á að nota þetta letur",
+  "font.uploadInvia": "Hlaða upp",
+  "font.uploadErrore": "Skráin er ekki þekkt sem letur: vantar .ttf, .otf eða .woff2.",
+  "font.uploadTetto": "Skráin er of stór: hámarkið er 5 MB fyrir hvert letur.",
+  "font.uploadChiudi": "Loka",
+  "font.miei": "Mín letur",
 };

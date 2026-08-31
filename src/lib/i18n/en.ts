@@ -640,6 +640,14 @@ export const en = {
   "resize.bleed": "Bleed (mm)",
   "resize.bleedDesc": "The margin the printer trims. Shown as an orange dashed line on the sheet; never exported.",
   "notif.project_note": "{name} added a note: {testo}",
+  "font.upload": "Upload font",
+  "font.uploadFormats": "Only .ttf, .otf or .woff2 — max 5 MB. Your fonts are visible only to you.",
+  "font.license": "I declare that I have the right to use this font",
+  "font.uploadInvia": "Upload",
+  "font.uploadErrore": "File not recognized as a font: .ttf, .otf or .woff2 needed.",
+  "font.uploadTetto": "File too large: the limit is 5 MB per font.",
+  "font.uploadChiudi": "Close",
+  "font.miei": "My fonts",
 } as const;
 
 export type TranslationKey = keyof typeof en;

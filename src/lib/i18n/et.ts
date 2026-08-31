@@ -2916,4 +2916,12 @@ export const et: Record<TranslationKey, string> = {
   "resize.bleed": "Lõikevaru (mm)",
   "resize.bleedDesc": "Veeris, mille printer ära lõikab. Nähtav oranži katkendjoonena lehel; kunagi ei ekspordita.",
   "notif.project_note": "{name} lisas märkuse: {testo}",
+  "font.upload": "Laadi font üles",
+  "font.uploadFormats": "Ainult .ttf, .otf või .woff2 — kuni 5 MB. Neid fonte näeb ainult sina.",
+  "font.license": "Kinnitan, et mul on selle fondi kasutusõigus",
+  "font.uploadInvia": "Lae üles",
+  "font.uploadErrore": "Faili ei tuvastatud fondina: vaja on .ttf, .otf või .woff2.",
+  "font.uploadTetto": "Fail on liiga suur: piir on 5 MB fondi kohta.",
+  "font.uploadChiudi": "Sulge",
+  "font.miei": "Minu fondid",
 };

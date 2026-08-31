@@ -2916,4 +2916,12 @@ export const lt: Record<TranslationKey, string> = {
   "resize.bleed": "Iškarpos (mm)",
   "resize.bleedDesc": "Maršką, kurį pjauna spausdintuvas. Matoma kaip oranžinė punktyrinė linija lape; niekada neeksportuojama.",
   "notif.project_note": "{name} pridėjo pastabą: {testo}",
+  "font.upload": "Įkelti šriftą",
+  "font.uploadFormats": "Tik .ttf, .otf arba .woff2 — ne daugiau kaip 5 MB. Jūsų šriftus matote tik jūs.",
+  "font.license": "Patvirtinu, hogy turiu teisę naudoti šį šriftą",
+  "font.uploadInvia": "Įkelti",
+  "font.uploadErrore": "Failas neatpažintas kaip šriftas: reikia .ttf, .otf arba .woff2.",
+  "font.uploadTetto": "Failas per didelis: riba 5 MB vienam šriftui.",
+  "font.uploadChiudi": "Uždaryti",
+  "font.miei": "Mano šriftai",
 };
