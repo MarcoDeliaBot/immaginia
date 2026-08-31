@@ -4881,6 +4881,9 @@ const CODA_CANONICA = [
   // 30/8: richiesta di Marco del 20/8 rimasta fuori dalla registrazione per colpa
   // di ZCode; entrata in coda alla fusione del 30/8 con la sua carta nell'ordine (112).
   { voce: 275, nome: "admin gestione template avanzata", stato: "Admin: Gestione template AVANZATA — modifica il contenuto, clona, crea", pubblica: null },
+  // 30/8: decisione di Marco dopo la segnalazione della riga PSD doppia — resta
+  // la riga con l'icona a livelli, il PSD diventa PRO con la corona stile Canva.
+  { voce: 276, nome: "export psd solo pro corona", stato: "Export PSD solo PRO, con la corona", pubblica: null },
   // ── 22/8, notte: sette voci MISURATE e non riparate dai tre cantieri in
   // parallelo. Tutte `pubblica: null`: sono difetti di contrasto e debiti di
   // nome, non promesse a chi usa Immaginia.

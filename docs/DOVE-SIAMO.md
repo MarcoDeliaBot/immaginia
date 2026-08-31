@@ -27,7 +27,7 @@
 
 | Totale attivo | Non iniziate | Parziali | In lavorazione | Bloccate | Posso farle io | Condivise/esterne |
 |---:|---:|---:|---:|---:|---:|---:|
-| **127** | **31** | **75** | **2** | **19** | **86** | **41** |
+| **128** | **32** | **75** | **2** | **19** | **87** | **41** |
 
 ## Lista operativa completa, in ordine di priorità
 
@@ -160,9 +160,10 @@
 | **125** | 🟡 **PARZIALE** | 🤖 Io | **264** | **Admin, stili di testo: anteprima in tempo reale e sezione collassabile — *IMPORTANTISSIMO, da Marco il 30/8 con screenshot*** | Nell'editor dello stile (admin-text-styles-section.tsx): anteprima live di titolo e corpo con i font self-hosted veri aggiornata a ogni modifica (idealmente con campi strutturati: select font, pesi, color picker,… |
 | **126** | 🟡 **PARZIALE** | 🤖 Io | **271** | **FreeFrame: revisione video self-hosted, servizio separato — *decisione di Marco il 30/8: si installa ora, lo fa Claude Code*** | Stato: 🔴 NON INIZIATA. Tipi: ✨ nuova implementazione · 🎬 video · 🤝 collaborazione. Deploy self-hosted di FreeFrame (MIT) come servizio ISOLATO (niente dentro il monolite: se si rompe, Immaginia non sa nemmeno chi è),… |
 | **127** | 🔴 **NON INIZIATA** | 🤖 Io | **275** | **Admin: Gestione template AVANZATA — *chiesta da Marco il 20/8, mai registrata*** | Stato: 🔴 NON INIZIATA. Tipi: ✅ nuova implementazione · 🔧 Admin. L'Admin gestisce i metadati ma NON il contenuto. Tre operazioni: (1) Modifica il contenuto — apri il template nell'editor dall'Admin, modifichi, salvi →… |
+| **128** | 🔴 **NON INIZIATA** | 🤖 Io | **276** | **Export PSD solo PRO, con la corona — *deciso da Marco il 30/8*** | Col beta aperta il server dice «attivo» a tutti: la corona non si vede e il PSD resta aperto, com'è già per i template Pro — quando la beta si chiude il cancello si stringe da solo. |
 
 <details>
-<summary><strong>Apri i dettagli completi delle 127 attività</strong></summary>
+<summary><strong>Apri i dettagli completi delle 128 attività</strong></summary>
 
 ### 1 · 132 · Modalità giorno/notte unica in tutto il sito — *chiesta da Marco il 13/8 dopo il collaudo di /roadmap*
 
@@ -1461,6 +1462,16 @@
 **Prossimo passo:** Stato: 🔴 NON INIZIATA. Tipi: ✅ nuova implementazione · 🔧 Admin. L'Admin gestisce i metadati ma NON il contenuto. Tre operazioni: (1) Modifica il contenuto — apri il template nell'editor dall'Admin, modifichi, salvi →…
 
 **Confine completo:** Stato: 🔴 NON INIZIATA. Tipi: ✅ nuova implementazione · 🔧 Admin. L'Admin gestisce i metadati ma NON il contenuto. Tre operazioni: (1) Modifica il contenuto — apri il template nell'editor dall'Admin, modifichi, salvi → catalogo aggiornato; (2) Clona — duplica un template, modifica la copia senza toccare l'originale; (3) Crea nuovo — foglio vuoto → disegni → salvi come template. Ognuna con miniatura rigenerata. Criteri: dal pannello Admin crei, modifichi il contenuto, cloni, elimini — il catalogo pubblica sempre l'ultima versione. Prove: e2e su ogni operazione + salvataggio/riapertura.
+
+---
+
+### 128 · 276 · Export PSD solo PRO, con la corona — *deciso da Marco il 30/8*
+
+**🔴 NON INIZIATA** · **🤖 Io**
+
+**Prossimo passo:** Col beta aperta il server dice «attivo» a tutti: la corona non si vede e il PSD resta aperto, com'è già per i template Pro — quando la beta si chiude il cancello si stringe da solo.
+
+**Confine completo:** Stato: 🔴 NON INIZIATA. Tipi: ✨ nuova implementazione · 🔒 riservata agli abbonati. Una sola riga PSD nel menu Esporta (icona a livelli, toast, caricamento pigro — la voce 240); l'altra (icona documento, senza feedback) esce. Corona stile Canva sulle righe riservate, il permesso deciso da usePaywall: puoAprire (i permessi li dice il server, qui non si ricalcolano — la regola è scritta nell'hook). ⚠️ Col beta aperta il server dice «attivo» a tutti: la corona non si vede e il PSD resta aperto, com'è già per i template Pro — quando la beta si chiude il cancello si stringe da solo. Criteri: una riga PSD sola, corona per chi è bloccato, clic → paywall esistente, nessun ricalcolo locale dei permessi. Prove: e2e a due stati (bloccato: corona + paywall, niente download; dentro: niente corona + download con toast) + prova che nel menu Esporta non ci sono due righe con la stessa etichetta.
 
 ---
 
