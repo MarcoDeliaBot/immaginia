@@ -2910,4 +2910,6 @@ export const fr: Record<TranslationKey, string> = {
   "serie.annulla": "Fermer",
   "serie.zipInCorso": "Finalisation du ZIP…",
   "serie.cost": "Coût : 0 crédit — le dessin se fait dans votre navigateur.",
+  "resize.bleed": "Fonds perdus (mm)",
+  "resize.bleedDesc": "La marge rognée par l'imprimante. Visible en pointillés orange sur la feuille ; jamais exporté.",
 };

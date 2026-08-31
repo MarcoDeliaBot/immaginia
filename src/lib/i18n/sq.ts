@@ -2910,4 +2910,6 @@ export const sq: Record<TranslationKey, string> = {
   "serie.annulla": "Mbyll",
   "serie.zipInCorso": "Po mbyll ZIP-in…",
   "serie.cost": "Kosto: 0 kredite — vizatimi ndodh në shfletuesin tuaj.",
+  "resize.bleed": "Prerja (mm)",
+  "resize.bleedDesc": "Mënyra që printeri pret. Shfaqet si vijë portokalli e ndërprerë në fletë; nuk eksportohet kurrë.",
 };

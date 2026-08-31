@@ -2913,4 +2913,6 @@ export const ca: Record<TranslationKey, string> = {
   "serie.annulla": "Tanca",
   "serie.zipInCorso": "Tancant el ZIP…",
   "serie.cost": "Cost: 0 crèdits — el dibuix passa al teu navegador.",
+  "resize.bleed": "Sangrat (mm)",
+  "resize.bleedDesc": "El marge que retalla la impressora. Visible com a línia taronja discontínua al full; mai exportat.",
 };

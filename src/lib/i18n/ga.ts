@@ -2913,4 +2913,6 @@ export const ga: Record<TranslationKey, string> = {
   "serie.annulla": "Dún",
   "serie.zipInCorso": "Ag cur críoch ar an ZIP…",
   "serie.cost": "Costas: 0 creidmheas — tarlaíonn an tarraingt i do bhrabhsálaí.",
+  "resize.bleed": "Sceitheadh (mm)",
+  "resize.bleedDesc": "An imallach a ghearrann an printéir. Feicthe mar líne oráiste briste ar an bpáipéar; ní easpórtáilte riamh.",
 };

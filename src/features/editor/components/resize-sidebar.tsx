@@ -120,6 +120,20 @@ export const ResizeSidebar = ({
     [wPxAdesso, hPxAdesso],
   );
 
+  // ── VOCE 267: IL BLEED (la zona che la stampante taglia) ── in mm,
+  // predefinito 3 (offset). Il valore vive in localStorage e viaggia con un
+  // evento sulla finestra: l'overlay del canvas lo legge e si ridisegna senza
+  // fili fra i due componenti. L'overlay è HTML, NON un oggetto fabric: per
+  // costruzione non può finire in nessun export.
+  const [bleedMm, setBleedMm] = useState(() => {
+    try { return Number(localStorage.getItem("immaginia.bleedMm")) || 0; } catch { return 0; }
+  });
+  const cambiaBleed = (mm: number) => {
+    setBleedMm(mm);
+    try { localStorage.setItem("immaginia.bleedMm", String(mm)); } catch {}
+    window.dispatchEvent(new CustomEvent("immaginia.bleed", { detail: mm }));
+  };
+
   return (
     <aside
       className={cn(
@@ -128,6 +142,23 @@ export const ResizeSidebar = ({
       )}
       data-testid="resize-sidebar"
     >
+      {/* ── MODALITÀ STAMPA (voce 267): bleed in millimetri ── */}
+      <div className="rounded-2xl border border-border bg-card p-4 shadow-riposo" data-testid="stampa-bleed-card">
+        <label className="block">
+          <span className="text-[13.5px] font-semibold text-foreground">{t("resize.bleed")}</span>
+          <span className="mt-1 block text-min text-muted-foreground">{t("resize.bleedDesc")}</span>
+          <input
+            type="number"
+            min={0}
+            max={20}
+            step={1}
+            data-testid="stampa-bleed-input"
+            value={bleedMm}
+            onChange={(e) => cambiaBleed(Math.max(0, Math.min(20, Number(e.target.value) || 0)))}
+            className="mt-2 w-full rounded-xl border px-3 py-2 text-[15px] outline-none focus:border-adm-accento-testo"
+          />
+        </label>
+      </div>
       <div className="flex-1 overflow-y-auto px-4 py-4 [scrollbar-width:thin] space-y-3">
         {/* ── LIVELLO 1 — LA CARD INTRODUTTIVA ─────────────────────────── */}
         <div className="flex items-start gap-3 rounded-2xl border border-border bg-card p-4 shadow-riposo">
@@ -213,6 +244,7 @@ export const ResizeSidebar = ({
               className="h-10 w-full rounded-lg border border-border bg-background px-2.5 text-min font-medium outline-none transition focus:border-primary/50"
             >
               <option value="px">px</option>
+              <option value="mm">mm</option>
               <option value="cm">cm</option>
               <option value="in">in</option>
             </select>

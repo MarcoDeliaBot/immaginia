@@ -2913,4 +2913,6 @@ export const bg: Record<TranslationKey, string> = {
   "serie.annulla": "Затвори",
   "serie.zipInCorso": "Затварям ZIP…",
   "serie.cost": "Цена: 0 кредита — чертането става във вашия браузър.",
+  "resize.bleed": "Отстъп (мм)",
+  "resize.bleedDesc": "Полето, което принтерът отрязва. Видимо като оранжева прекъсната линия на листа; никога не се експортира.",
 };

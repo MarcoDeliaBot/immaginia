@@ -2913,4 +2913,6 @@ export const sk: Record<TranslationKey, string> = {
   "serie.annulla": "Zavrieť",
   "serie.zipInCorso": "Dokončujem ZIP…",
   "serie.cost": "Cena: 0 kreditov — kreslenie prebieha vo vašom prehliadači.",
+  "resize.bleed": "Orez (mm)",
+  "resize.bleedDesc": "Okraj, ktorý tlačiareň odreže. Viditeľný ako oranžová prerušovaná čiara na liste; nikdy sa neexportuje.",
 };

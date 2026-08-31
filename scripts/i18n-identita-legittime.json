@@ -3338,5 +3338,9 @@
     "pl",
     "ro",
     "sl"
+  ],
+  "resize.bleed": [
+    "it",
+    "nl"
   ]
 }

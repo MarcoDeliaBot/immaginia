@@ -2913,4 +2913,6 @@ export const ro: Record<TranslationKey, string> = {
   "serie.annulla": "Închide",
   "serie.zipInCorso": "Închid ZIP-ul…",
   "serie.cost": "Cost: 0 credite — desenul are loc în browserul tău.",
+  "resize.bleed": "Bloc de tăiere (mm)",
+  "resize.bleedDesc": "Marginea pe care o taie imprimanta. Vizibilă ca linie portocalie punctată pe foaie; niciodată exportată.",
 };

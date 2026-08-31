@@ -2913,4 +2913,6 @@ export const fi: Record<TranslationKey, string> = {
   "serie.annulla": "Sulje",
   "serie.zipInCorso": "Viimeistelen ZIP…",
   "serie.cost": "Kustannus: 0 krediitti — piirtäminen tapahtuu selaimessasi.",
+  "resize.bleed": "Leikkausvara (mm)",
+  "resize.bleedDesc": "Reuna, jonka tulostin leikkaa. Näkyy oranssina katkoviivana arkilla; ei koskaan vientiin.",
 };

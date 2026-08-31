@@ -2913,4 +2913,6 @@ export const lt: Record<TranslationKey, string> = {
   "serie.annulla": "Uždaryti",
   "serie.zipInCorso": "Uždarau ZIP…",
   "serie.cost": "Kaina: 0 kreditų — piešimas vyksta jūsų naršyklėje.",
+  "resize.bleed": "Iškarpos (mm)",
+  "resize.bleedDesc": "Maršką, kurį pjauna spausdintuvas. Matoma kaip oranžinė punktyrinė linija lape; niekada neeksportuojama.",
 };

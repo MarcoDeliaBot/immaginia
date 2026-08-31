@@ -2825,4 +2825,6 @@ export const ar: Record<TranslationKey, string> = {
   "serie.annulla": "إغلاق",
   "serie.zipInCorso": "إغلاق الملف المضغوط…",
   "serie.cost": "التكلفة: 0 رصيد — يحدث الرسم في متصفحك.",
+  "resize.bleed": "القص (مم)",
+  "resize.bleedDesc": "الهامش الذي تقصّه الطابعة. يظهر كخط برتقالي متقطع على الورقة؛ لا يُصدَّر أبداً.",
 };

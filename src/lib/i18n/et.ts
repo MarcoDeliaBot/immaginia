@@ -2913,4 +2913,6 @@ export const et: Record<TranslationKey, string> = {
   "serie.annulla": "Sulge",
   "serie.zipInCorso": "Lõpetan ZIP…",
   "serie.cost": "Maksumus: 0 krediiti — joonistamine toimub teie brauseris.",
+  "resize.bleed": "Lõikevaru (mm)",
+  "resize.bleedDesc": "Veeris, mille printer ära lõikab. Nähtav oranži katkendjoonena lehel; kunagi ei ekspordita.",
 };

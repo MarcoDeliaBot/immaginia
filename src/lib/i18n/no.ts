@@ -2913,4 +2913,6 @@ export const no: Record<TranslationKey, string> = {
   "serie.annulla": "Lukk",
   "serie.zipInCorso": "Fullfører ZIP…",
   "serie.cost": "Kostnad: 0 kreditter — tegningen skjer i nettleseren din.",
+  "resize.bleed": "Utfall (mm)",
+  "resize.bleedDesc": "Margen skriveren skjærer. Vises som oransje stiplet linje på arket; eksporteres aldri.",
 };

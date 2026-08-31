@@ -2910,4 +2910,6 @@ export const ru: Record<TranslationKey, string> = {
   "serie.annulla": "Закрыть",
   "serie.zipInCorso": "Завершаю ZIP…",
   "serie.cost": "Стоимость: 0 кредитов — рисование происходит в вашем браузере.",
+  "resize.bleed": "Вылеты (мм)",
+  "resize.bleedDesc": "Поле, которое обрезает принтер. Видно как оранжевая пунктирная линия на листе; никогда не экспортируется.",
 };

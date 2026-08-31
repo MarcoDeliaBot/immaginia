@@ -2913,4 +2913,6 @@ export const el: Record<TranslationKey, string> = {
   "serie.annulla": "Κλείσιμο",
   "serie.zipInCorso": "Ολοκληρώνω το ZIP…",
   "serie.cost": "Κόστος: 0 πιστώσεις — το σχέδιο γίνεται στο browser σας.",
+  "resize.bleed": "Περιοχή κοπής (mm)",
+  "resize.bleedDesc": "Το περιθώριο που κόβει ο εκτυπωτής. Ορατό ως πορτοκαλί διακοπτόμενη γραμμή στο φύλλο· δεν εξάγεται ποτέ.",
 };

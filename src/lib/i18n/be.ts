@@ -2913,4 +2913,6 @@ export const be: Record<TranslationKey, string> = {
   "serie.annulla": "Закрыць",
   "serie.zipInCorso": "Завяршаю ZIP…",
   "serie.cost": "Кошт: 0 крэдытаў — маляванне адбываецца ў вашым браўзеры.",
+  "resize.bleed": "Вылёты (мм)",
+  "resize.bleedDesc": "Поле, які абразае прынтар. Бачна як памаранчавая пункцірная лінія на лісце; ніколі не экспартуецца.",
 };

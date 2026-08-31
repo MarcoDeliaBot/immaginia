@@ -2825,4 +2825,6 @@ export const ko: Record<TranslationKey, string> = {
   "serie.annulla": "닫기",
   "serie.zipInCorso": "ZIP 마무리 중…",
   "serie.cost": "비용: 0 크레딧 — 그리기는 브라우저에서 진행됩니다.",
+  "resize.bleed": "블리드 (mm)",
+  "resize.bleedDesc": "프린터가 잘라내는 여백입니다. 시트에 주황색 점선으로 표시되며 내보내지지 않습니다.",
 };

@@ -2913,4 +2913,6 @@ export const lv: Record<TranslationKey, string> = {
   "serie.annulla": "Aizvērt",
   "serie.zipInCorso": "Pabeidzu ZIP…",
   "serie.cost": "Izmaksas: 0 kredītu — zīmēšana notiek jūsu pārlūkā.",
+  "resize.bleed": "Atgriezums (mm)",
+  "resize.bleedDesc": "Malu, ko nogriež printeris. Redzama kā oranža pārtraukta līnija uz lapas; nekad netiek eksportēta.",
 };

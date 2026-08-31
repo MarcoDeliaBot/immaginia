@@ -2913,4 +2913,6 @@ export const eu: Record<TranslationKey, string> = {
   "serie.annulla": "Itxi",
   "serie.zipInCorso": "ZIPa amaitzen…",
   "serie.cost": "Kostua: 0 kreditu — marrazkia zure nabigatzailean gertatzen da.",
+  "resize.bleed": "Mozkura (mm)",
+  "resize.bleedDesc": "Mozkura, inprimagailuak ebakiko duena. Lerro laranja etenez ikusten da orrian; inoiz ez da esportatzen.",
 };

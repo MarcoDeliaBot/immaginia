@@ -2913,4 +2913,6 @@ export const de: Record<TranslationKey, string> = {
   "serie.annulla": "Schließen",
   "serie.zipInCorso": "ZIP wird abgeschlossen…",
   "serie.cost": "Kosten: 0 Credits — das Zeichnen passiert in deinem Browser.",
+  "resize.bleed": "Anschnitt (mm)",
+  "resize.bleedDesc": "Der Rand, den der Drucker abschneidet. Als orange gestrichelte Linie auf dem Blatt sichtbar; nie exportiert.",
 };

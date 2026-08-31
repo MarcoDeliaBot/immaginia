@@ -87,6 +87,7 @@ import { CellaAccesa } from "@/features/editor/components/cella-accesa";
 // (StatoElaborazioneAllaBisogna), che il ramo non conosceva.
 import { ConfrontoPrimaDopo } from "@/features/editor/components/confronto-prima-dopo";
 import { enEditor } from "@/lib/i18n/en-editor";
+import { PX_PER_MM } from "@/lib/unita-misura";
 import { registraDizionarioExtra } from "@/lib/i18n/extra";
 
 // ── ⚠️ LE STRINGHE DEI PANNELLI VIVONO FUORI DAL DIZIONARIO BASE (voce 82) ───
@@ -236,6 +237,65 @@ const shrinkDataUrl = (src: string): Promise<string> =>
     img.onerror = () => resolve(src);
     img.src = src;
   });
+
+// ─────────────────────────────────────────────────────────────────────────────
+// IL VELO DEL BLEED (voce 267, modalità stampa) — la zona che la stampante
+// taglia, attorno al foglio. Velo HTML e non oggetto fabric: per costruzione
+// non entra in nessun toDataURL/PDF, che è il capitolato («il bleed non è
+// incluso nell'export standard»). Il valore in mm arriva dal pannello
+// Ridimensiona (localStorage + evento «immaginia.bleed»).
+// ─────────────────────────────────────────────────────────────────────────────
+const BleedOverlay = ({ editor }: { editor: EditorType | undefined }) => {
+  const [mm, setMm] = useState(0);
+  const [rettangolo, setRettangolo] = useState<{ left: number; top: number; width: number; height: number } | null>(null);
+
+  useEffect(() => {
+    try { setMm(Number(localStorage.getItem("immaginia.bleedMm")) || 0); } catch {}
+    const rileggi = (e: Event) => {
+      const dettaglio = (e as CustomEvent).detail;
+      setMm(typeof dettaglio === "number" ? dettaglio : 0);
+    };
+    window.addEventListener("immaginia.bleed", rileggi);
+    return () => window.removeEventListener("immaginia.bleed", rileggi);
+  }, []);
+
+  useEffect(() => {
+    const canvas = editor?.canvas;
+    if (!canvas) return;
+    const aggiorna = () => {
+      const ws = editor?.getWorkspace();
+      if (!ws) return;
+      const zoom = canvas.getZoom() || 1;
+      const vp = canvas.viewportTransform ?? [1, 0, 0, 1, 0, 0];
+      setRettangolo({
+        left: vp[4] + (ws.left ?? 0) * zoom,
+        top: vp[5] + (ws.top ?? 0) * zoom,
+        width: ws.getScaledWidth() * zoom,
+        height: ws.getScaledHeight() * zoom,
+      });
+    };
+    aggiorna();
+    canvas.on("after:render", aggiorna);
+    return () => { canvas.off("after:render", aggiorna); };
+  }, [editor]);
+
+  if (!mm || mm <= 0 || !rettangolo) return null;
+  return (
+    <div
+      data-testid="stampa-bleed-overlay"
+      className="pointer-events-none absolute z-10"
+      style={{
+        left: rettangolo.left,
+        top: rettangolo.top,
+        width: rettangolo.width,
+        height: rettangolo.height,
+        boxShadow: `0 0 0 ${mm * PX_PER_MM * 1.2}px rgba(234, 88, 12, 0.12)`,
+        outline: "2px dashed rgba(234, 88, 12, 0.85)",
+        outlineOffset: `-${Math.min(12, mm * PX_PER_MM * 0.35)}px`,
+      }}
+    />
+  );
+};
 
 export const Editor = ({ initialData, demo, initialTool }: EditorProps) => {
   const { t } = useI18n();
@@ -1785,6 +1845,7 @@ export const Editor = ({ initialData, demo, initialTool }: EditorProps) => {
             }}
           >
             <canvas ref={canvasRef} />
+            <BleedOverlay editor={editor} />
             {/* ── LO STATO DI ELABORAZIONE (5/8, voce 55) ──
                 Sta QUI, dentro il riquadro posizionato del canvas, perché si
                 posiziona in assoluto sul rettangolo a schermo dell'oggetto —

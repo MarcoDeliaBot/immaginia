@@ -2913,4 +2913,6 @@ export const is: Record<TranslationKey, string> = {
   "serie.annulla": "Loka",
   "serie.zipInCorso": "Ljúka ZIP-skrá…",
   "serie.cost": "Kostnaður: 0 kreddir — teikningin gerist í vafranum þínum.",
+  "resize.bleed": "Útfall (mm)",
+  "resize.bleedDesc": "Spássían sem prentarinn skýr. Sýnileg sem appelsínugul brotinn lína á blaði; aldrei flutt út.",
 };

@@ -2913,4 +2913,6 @@ export const hu: Record<TranslationKey, string> = {
   "serie.annulla": "Bezárás",
   "serie.zipInCorso": "ZIP bezárása…",
   "serie.cost": "Költség: 0 kredit — a rajzolás a böngészőjében történik.",
+  "resize.bleed": "Vágási ráhagyás (mm)",
+  "resize.bleedDesc": "A nyomtató által levágott margó. Narancssárga szaggatott vonalként látszik a lapon; soha nem exportált.",
 };

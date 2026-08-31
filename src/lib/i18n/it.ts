@@ -2913,4 +2913,6 @@ export const it: Record<TranslationKey, string> = {
   "serie.annulla": "Chiudi",
   "serie.zipInCorso": "Chiudo lo ZIP…",
   "serie.cost": "Costo: 0 crediti — il disegno avviene nel tuo browser.",
+  "resize.bleed": "Bleed (mm)",
+  "resize.bleedDesc": "Il margine che la stampante taglia. Visibile come linea arancione tratteggiata sul foglio; mai esportato.",
 };

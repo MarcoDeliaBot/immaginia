@@ -2913,4 +2913,6 @@ export const uk: Record<TranslationKey, string> = {
   "serie.annulla": "Закрити",
   "serie.zipInCorso": "Завершую ZIP…",
   "serie.cost": "Вартість: 0 кредитів — малювання відбувається у вашому браузері.",
+  "resize.bleed": "Вильоти (мм)",
+  "resize.bleedDesc": "Поле, яке обрізає принтер. Видно як помаранчеву пунктирну лінію на аркуші; ніколи не експортується.",
 };

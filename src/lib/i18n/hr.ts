@@ -2913,4 +2913,6 @@ export const hr: Record<TranslationKey, string> = {
   "serie.annulla": "Zatvori",
   "serie.zipInCorso": "Zatvaram ZIP…",
   "serie.cost": "Trošak: 0 kredita — crtanje se odvija u vašem pregledniku.",
+  "resize.bleed": "Obrez (mm)",
+  "resize.bleedDesc": "Margin koji reže pisač. Vidljiv kao narančasta isprekidana linija na listu; nikad se ne izvozi.",
 };

@@ -637,6 +637,8 @@ export const en = {
   "serie.annulla": "Close",
   "serie.zipInCorso": "Sealing the ZIP…",
   "serie.cost": "Cost: 0 credits — the rendering happens in your browser.",
+  "resize.bleed": "Bleed (mm)",
+  "resize.bleedDesc": "The margin the printer trims. Shown as an orange dashed line on the sheet; never exported.",
 } as const;
 
 export type TranslationKey = keyof typeof en;
