@@ -2915,4 +2915,5 @@ export const ro: Record<TranslationKey, string> = {
   "serie.cost": "Cost: 0 credite — desenul are loc în browserul tău.",
   "resize.bleed": "Bloc de tăiere (mm)",
   "resize.bleedDesc": "Marginea pe care o taie imprimanta. Vizibilă ca linie portocalie punctată pe foaie; niciodată exportată.",
+  "notif.project_note": "{name} a adăugat o notă: {testo}",
 };

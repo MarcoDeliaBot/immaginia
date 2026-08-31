@@ -2915,4 +2915,5 @@ export const de: Record<TranslationKey, string> = {
   "serie.cost": "Kosten: 0 Credits — das Zeichnen passiert in deinem Browser.",
   "resize.bleed": "Anschnitt (mm)",
   "resize.bleedDesc": "Der Rand, den der Drucker abschneidet. Als orange gestrichelte Linie auf dem Blatt sichtbar; nie exportiert.",
+  "notif.project_note": "{name} hat eine Notiz hinzugefügt: {testo}",
 };

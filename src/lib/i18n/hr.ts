@@ -2915,4 +2915,5 @@ export const hr: Record<TranslationKey, string> = {
   "serie.cost": "Trošak: 0 kredita — crtanje se odvija u vašem pregledniku.",
   "resize.bleed": "Obrez (mm)",
   "resize.bleedDesc": "Margin koji reže pisač. Vidljiv kao narančasta isprekidana linija na listu; nikad se ne izvozi.",
+  "notif.project_note": "{name} je dodao bilješku: {testo}",
 };

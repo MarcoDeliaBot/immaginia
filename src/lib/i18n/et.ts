@@ -2915,4 +2915,5 @@ export const et: Record<TranslationKey, string> = {
   "serie.cost": "Maksumus: 0 krediiti — joonistamine toimub teie brauseris.",
   "resize.bleed": "Lõikevaru (mm)",
   "resize.bleedDesc": "Veeris, mille printer ära lõikab. Nähtav oranži katkendjoonena lehel; kunagi ei ekspordita.",
+  "notif.project_note": "{name} lisas märkuse: {testo}",
 };

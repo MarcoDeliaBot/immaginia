@@ -2915,4 +2915,5 @@ export const lt: Record<TranslationKey, string> = {
   "serie.cost": "Kaina: 0 kreditų — piešimas vyksta jūsų naršyklėje.",
   "resize.bleed": "Iškarpos (mm)",
   "resize.bleedDesc": "Maršką, kurį pjauna spausdintuvas. Matoma kaip oranžinė punktyrinė linija lape; niekada neeksportuojama.",
+  "notif.project_note": "{name} pridėjo pastabą: {testo}",
 };

@@ -2915,4 +2915,5 @@ export const no: Record<TranslationKey, string> = {
   "serie.cost": "Kostnad: 0 kreditter — tegningen skjer i nettleseren din.",
   "resize.bleed": "Utfall (mm)",
   "resize.bleedDesc": "Margen skriveren skjærer. Vises som oransje stiplet linje på arket; eksporteres aldri.",
+  "notif.project_note": "{name} la til et notat: {testo}",
 };

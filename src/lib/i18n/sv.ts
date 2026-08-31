@@ -2915,4 +2915,5 @@ export const sv: Record<TranslationKey, string> = {
   "serie.cost": "Kostnad: 0 credits — ritningen sker i din webbläsare.",
   "resize.bleed": "Utanför kant (mm)",
   "resize.bleedDesc": "Margenen som skrivaren skär. Syns som orange streckad linje på arket; exporteras aldrig.",
+  "notif.project_note": "{name} lade till en anteckning: {testo}",
 };

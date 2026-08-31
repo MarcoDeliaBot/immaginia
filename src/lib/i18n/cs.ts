@@ -2915,4 +2915,5 @@ export const cs: Record<TranslationKey, string> = {
   "serie.cost": "Cena: 0 kreditů — kreslení probíhá ve vašem prohlížeči.",
   "resize.bleed": "Ořez (mm)",
   "resize.bleedDesc": "Okraj, který tiskárna ořízne. Viditelný jako oranžová přerušovaná čára na listu; nikdy se neexportuje.",
+  "notif.project_note": "{name} přidal poznámku: {testo}",
 };

@@ -2912,4 +2912,5 @@ export const sq: Record<TranslationKey, string> = {
   "serie.cost": "Kosto: 0 kredite — vizatimi ndodh në shfletuesin tuaj.",
   "resize.bleed": "Prerja (mm)",
   "resize.bleedDesc": "Mënyra që printeri pret. Shfaqet si vijë portokalli e ndërprerë në fletë; nuk eksportohet kurrë.",
+  "notif.project_note": "{name} shtoi një shënim: {testo}",
 };

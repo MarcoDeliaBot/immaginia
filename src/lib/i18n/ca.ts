@@ -2915,4 +2915,5 @@ export const ca: Record<TranslationKey, string> = {
   "serie.cost": "Cost: 0 crèdits — el dibuix passa al teu navegador.",
   "resize.bleed": "Sangrat (mm)",
   "resize.bleedDesc": "El marge que retalla la impressora. Visible com a línia taronja discontínua al full; mai exportat.",
+  "notif.project_note": "{name} ha afegit una nota: {testo}",
 };

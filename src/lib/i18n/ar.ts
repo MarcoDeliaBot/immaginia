@@ -2827,4 +2827,5 @@ export const ar: Record<TranslationKey, string> = {
   "serie.cost": "التكلفة: 0 رصيد — يحدث الرسم في متصفحك.",
   "resize.bleed": "القص (مم)",
   "resize.bleedDesc": "الهامش الذي تقصّه الطابعة. يظهر كخط برتقالي متقطع على الورقة؛ لا يُصدَّر أبداً.",
+  "notif.project_note": "{name} أضاف ملاحظة: {testo}",
 };

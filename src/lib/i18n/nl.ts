@@ -2915,4 +2915,5 @@ export const nl: Record<TranslationKey, string> = {
   "serie.cost": "Kosten: 0 credits — het tekenen gebeurt in je browser.",
   "resize.bleed": "Bleed (mm)",
   "resize.bleedDesc": "De marge die de printer bijsnijdt. Zichtbaar als oranje gestippelde lijn op het vel; nooit geëxporteerd.",
+  "notif.project_note": "{name} heeft een notitie toegevoegd: {testo}",
 };

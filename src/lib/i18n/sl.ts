@@ -2915,4 +2915,5 @@ export const sl: Record<TranslationKey, string> = {
   "serie.cost": "Strošek: 0 kreditov — risanje poteka v vašem brskalniku.",
   "resize.bleed": "Rez (mm)",
   "resize.bleedDesc": "Rob, ki ga obreže tiskalnik. Viden kot oranžna črtkana črta na listu; nikoli ni izvožen.",
+  "notif.project_note": "{name} je dodal opombo: {testo}",
 };

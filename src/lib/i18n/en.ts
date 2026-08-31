@@ -639,6 +639,7 @@ export const en = {
   "serie.cost": "Cost: 0 credits — the rendering happens in your browser.",
   "resize.bleed": "Bleed (mm)",
   "resize.bleedDesc": "The margin the printer trims. Shown as an orange dashed line on the sheet; never exported.",
+  "notif.project_note": "{name} added a note: {testo}",
 } as const;
 
 export type TranslationKey = keyof typeof en;

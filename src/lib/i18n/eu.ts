@@ -2915,4 +2915,5 @@ export const eu: Record<TranslationKey, string> = {
   "serie.cost": "Kostua: 0 kreditu — marrazkia zure nabigatzailean gertatzen da.",
   "resize.bleed": "Mozkura (mm)",
   "resize.bleedDesc": "Mozkura, inprimagailuak ebakiko duena. Lerro laranja etenez ikusten da orrian; inoiz ez da esportatzen.",
+  "notif.project_note": "{name} ohar bat gehitu du: {testo}",
 };

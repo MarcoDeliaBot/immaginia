@@ -2915,4 +2915,5 @@ export const es: Record<TranslationKey, string> = {
   "serie.cost": "Coste: 0 créditos — el dibujo ocurre en tu navegador.",
   "resize.bleed": "Sangrado (mm)",
   "resize.bleedDesc": "El margen que recorta la impresora. Visible como línea naranja discontinua en la hoja; nunca exportado.",
+  "notif.project_note": "{name} ha añadido una nota: {testo}",
 };

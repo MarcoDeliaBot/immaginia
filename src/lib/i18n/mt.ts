@@ -2915,4 +2915,5 @@ export const mt: Record<TranslationKey, string> = {
   "serie.cost": "Tiswija: 0 krediti — it-tpinija tisħab fil-browsing tiegħek.",
   "resize.bleed": "Titqigħ (mm)",
   "resize.bleedDesc": "Il-marġini li l-printer jaqta'. Jidher bħala linja oranġji brindata fuq il-werqa'; qatt ma jiġi esportat.",
+  "notif.project_note": "{name} żied nota: {testo}",
 };

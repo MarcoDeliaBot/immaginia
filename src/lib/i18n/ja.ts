@@ -2827,4 +2827,5 @@ export const ja: Record<TranslationKey, string> = {
   "serie.cost": "コスト：0クレジット。描画はブラウザー内で行われます。",
   "resize.bleed": "塗り足し (mm)",
   "resize.bleedDesc": "プリンターが切断する余白。シート上にオレンジの破線で表示され、出力はされません。",
+  "notif.project_note": "{name}がメモを追加しました：{testo}",
 };

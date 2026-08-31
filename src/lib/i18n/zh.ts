@@ -2827,4 +2827,5 @@ export const zh: Record<TranslationKey, string> = {
   "serie.cost": "费用：0 积分 — 绘制在您的浏览器中完成。",
   "resize.bleed": "出血（毫米）",
   "resize.bleedDesc": "打印机裁切的边距。在纸张上显示为橙色虚线；永远不会导出。",
+  "notif.project_note": "{name}添加了一条笔记：{testo}",
 };

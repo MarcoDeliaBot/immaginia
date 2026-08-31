@@ -2915,4 +2915,5 @@ export const bg: Record<TranslationKey, string> = {
   "serie.cost": "Цена: 0 кредита — чертането става във вашия браузър.",
   "resize.bleed": "Отстъп (мм)",
   "resize.bleedDesc": "Полето, което принтерът отрязва. Видимо като оранжева прекъсната линия на листа; никога не се експортира.",
+  "notif.project_note": "{name} добави бележка: {testo}",
 };
