@@ -265,17 +265,45 @@ test("cancellare o segnalare un commento su uno snapshot demo", () => {
   }
 });
 
+// ⚠️ DAL 30/8 LA SCRITTURA È DELEGATA, E LA PROVA SEGUE LA CATENA.
+// Le tre INSERT (`social_report`, `ticket`, `ticket_message`) stavano nella
+// rotta; il nono split di `social.ts` le ha portate in
+// `lib/server/social-segnalazioni.ts`. Cercare qui una INSERT che non c'è più
+// avrebbe reso la prova rossa per il motivo sbagliato — ma cancellarla, o
+// accontentarsi del solo rifiuto, avrebbe lasciato aperta la strada vera: una
+// rotta che chiama il modulo PRIMA di guardare se il design è della demo.
+// Quindi si inchiodano DUE cose invece di una: il rifiuto precede la CHIAMATA,
+// e la chiamata è l'unica porta — nella rotta non è rimasta nessuna INSERT.
 test("segnalare un design demo non apre né segnalazione né ticket", () => {
   const corpo = dopo(social(), 'app.post(\n  "/report"', 2200);
   const rifiuto = corpo.indexOf('designPubblicoEDemo(input.targetId)');
-  const segnalazione = corpo.indexOf('INSERT INTO "social_report"');
+  const scrittura = corpo.indexOf('registraSegnalazione(me, input)');
   assert.ok(rifiuto > -1, "manca il rifiuto sul design demo");
-  assert.ok(segnalazione > -1);
-  assert.ok(rifiuto < segnalazione, "⚠️ e precede l'inserimento della segnalazione (e quindi del ticket)");
+  assert.ok(scrittura > -1, "la rotta non chiama più `registraSegnalazione`: la catena si è rotta");
+  assert.ok(rifiuto < scrittura, "⚠️ e precede la scrittura della segnalazione (e quindi del ticket)");
+  assert.doesNotMatch(
+    corpo,
+    /INSERT INTO/,
+    "⚠️ la rotta è tornata a scrivere da sé: una seconda porta sfugge al rifiuto",
+  );
+});
+
+// E la catena regge dall'altro capo: il modulo delegato esiste e scrive davvero
+// le tre righe. Senza questa metà, cancellare il modulo renderebbe VERDE la
+// prova qui sopra — che è il modo in cui una delega si rompe in silenzio.
+test("⚠️ la segnalazione delegata scrive davvero le tre righe", () => {
+  const modulo = senzaCommenti(leggi("src/lib/server/social-segnalazioni.ts"));
+  for (const tabella of ['"social_report"', '"ticket"', '"ticket_message"']) {
+    assert.match(
+      modulo,
+      new RegExp(`INSERT INTO\\s+${tabella}`),
+      `social-segnalazioni.ts non scrive più ${tabella}`,
+    );
+  }
 });
 
 test("«è pubblicato?» non dice sì per una riga legacy della demo", () => {
-  const corpo = dopo(social(), '"/status/:projectId"');
+  const corpo = leggi("src/lib/server/social-stato.ts");
   assert.match(corpo, /AND \$\{nienteDemo\(\)\} LIMIT 1/);
 });
 

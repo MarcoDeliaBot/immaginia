@@ -25,6 +25,9 @@ import { esploraGalleria } from "@/lib/server/feed-esplora";
 import { isDuplicateRecentComment } from "@/lib/server/social-integrity";
 import { statoModerazione } from "@/lib/server/moderazione";
 import { ritiraPubblicazione } from "@/lib/server/ritiro-pubblicazione";
+import { guardiaScritturaSocial, anonIdDa } from "@/lib/server/social-write-guard";
+import { statoPubblicazioneDi } from "@/lib/server/social-stato";
+import { registraSegnalazione } from "@/lib/server/social-segnalazioni";
 import {
   notificheDaLeggere,
   notifichePerUtente,
@@ -70,20 +73,10 @@ import { nienteDemo, designPubblicoEDemo, commentoSuDesignDemo } from "@/lib/ser
 // ─────────────────────────────────────────────────────────────────────────────
 
 // Guardrail gratuito contro automazioni e spam su tutte le mutazioni social.
-// Le letture pubbliche restano libere e indicizzabili.
+// Le letture pubbliche restano libere e indicizzabili. La guardia vive in
+// `social-write-guard.ts` (voce 282: estratta per il tetto di riga).
 const app = new Hono()
-  .use("*", async (c, next) => {
-    if (["POST", "PATCH", "DELETE"].includes(c.req.method)) {
-      const ip = getClientIp(c.req.raw.headers);
-      const rate = consumeRateLimit(`social-write:${ip}`, 120, 15 * 60_000);
-      c.header("X-RateLimit-Remaining", String(rate.remaining));
-      if (!rate.allowed) {
-        c.header("Retry-After", String(rate.retryAfter));
-        return c.json({ error: "rate-limit", retryAfter: rate.retryAfter }, 429);
-      }
-    }
-    await next();
-  })
+  .use("*", guardiaScritturaSocial)
   // ── Galleria pubblica (Esplora) — con RICERCA (q) e CATEGORIE (kind, S4) ──
   .get(
     "/explore",
@@ -116,10 +109,7 @@ const app = new Hono()
         }
         if (kind) conds.push(kindCond(kind));
         const me = await optionalUserId(c);
-        const anonymousId = c.req
-          .header("x-immaginia-anonymous-id")
-          ?.replace(/[^a-zA-Z0-9_-]/g, "")
-          .slice(0, 80);
+        const anonymousId = anonIdDa(c.req.raw.headers);
         return c.json(
           await esploraGalleria({
             sort,
@@ -279,16 +269,7 @@ const app = new Hono()
       const id = c.get("authUser").token?.id;
       if (!id) return c.json({ error: "Unauthorized" }, 401);
       const { projectId } = c.req.valid("param");
-      try {
-        const r: any = await db.execute(sql`
-          SELECT "id" FROM "public_design"
-          WHERE "projectId" = ${projectId} AND "userId" = ${id}
-            AND ${nienteDemo()} LIMIT 1
-        `);
-        return c.json({ published: rowsOf(r).length > 0 });
-      } catch {
-        return c.json({ published: false });
-      }
+      return c.json({ published: await statoPubblicazioneDi(projectId, id) });
     },
   )
   // ── Pubblica / ripubblica (snapshot dal progetto) ──
@@ -1065,7 +1046,8 @@ app.get("/safety", verifyAuth(), async (c) => {
 });
 
 // Segnalazioni di profili e design: tracciate e inoltrate automaticamente
-// alla stessa coda ticket usata dal supporto.
+// alla stessa coda ticket usata dal supporto. Le tre scritture vivono in
+// `lib/server/social-segnalazioni.ts`: qui restano accesso e difese.
 app.post(
   "/report",
   verifyAuth(),
@@ -1087,40 +1069,10 @@ app.post(
     if (input.targetType === "design" && (await designPubblicoEDemo(input.targetId))) {
       return c.json({ error: "not-found" }, 404);
     }
-    try {
-      await Promise.all([ensureSocialSafetyTables(), ensureSupportTables()]);
-      const reportId = crypto.randomUUID();
-      const inserted: any = await db.execute(sql`
-        INSERT INTO "social_report"
-          ("id", "reporterId", "targetType", "targetId", "reason")
-        VALUES (${reportId}, ${me}, ${input.targetType}, ${input.targetId}, ${input.reason})
-        ON CONFLICT ("reporterId", "targetType", "targetId") DO NOTHING
-        RETURNING "id"
-      `);
-      if (!rowsOf(inserted).length) return c.json({ ok: true, reported: true });
-
-      const subject = `${input.targetType === "profile" ? "Profilo" : "Design"} segnalato: ${input.targetId}`;
-      const ticketId = crypto.randomUUID();
-      const ticketResult: any = await db.execute(sql`
-        INSERT INTO "ticket"
-          ("id", "userId", "subject", "category", "status", "priority",
-           "source", "refId", "createdAt", "updatedAt")
-        VALUES (${ticketId}, ${me}, ${subject}, 'segnalazione', 'aperto', 'alta',
-                ${"social-" + input.targetType}, ${input.targetId}, now(), now())
-        ON CONFLICT ("source", "refId") DO UPDATE SET "updatedAt" = now()
-        RETURNING "id"
-      `);
-      const actualTicketId = rowsOf(ticketResult)[0]?.id ?? ticketId;
-      await db.execute(sql`
-        INSERT INTO "ticket_message"
-          ("id", "ticketId", "authorId", "fromAdmin", "text", "createdAt")
-        VALUES (${crypto.randomUUID()}, ${actualTicketId}, ${me}, false,
-                ${`Motivo: ${input.reason}\n${input.details ?? ""}`.trim()}, now())
-      `);
-      return c.json({ ok: true, reported: true });
-    } catch {
+    if (!(await registraSegnalazione(me, input))) {
       return c.json({ error: "unavailable" }, 503);
     }
+    return c.json({ ok: true, reported: true });
   },
 );
 

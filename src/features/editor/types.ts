@@ -3,7 +3,10 @@ import type { EsitoFiltro } from "@/features/editor/utils/filtri-fuori-thread";
 import { ITextboxOptions } from "fabric/fabric-impl";
 
 import type { EsitoSpaziatura } from "@/features/editor/utils/align-distribute";
-import type { GridState } from "@/features/editor/utils/grid-guides";
+import type {
+  GridState,
+  StatoGriglia,
+} from "@/features/editor/utils/grid-guides";
 import type { EsitoCollage } from "@/features/editor/utils/frame-fill-run";
 import type { EditorPluginId } from "@/features/editor/plugins/editor-plugin-manifest";
 import type {
@@ -174,10 +177,7 @@ export type BuildEditorProps = {
   setStrokeColor: (value: string) => void;
   setStrokeWidth: (value: number) => void;
   setFontFamily: (value: string) => void;
-  gridRef: React.MutableRefObject<GridState>;
-  smartRef: React.MutableRefObject<boolean>;
-  rulersRef: React.MutableRefObject<boolean>;
-  guidesLockedRef: React.MutableRefObject<boolean>;
+  grigliaRef: React.MutableRefObject<StatoGriglia>;
   cropRef: React.MutableRefObject<import("@/features/editor/utils/crop").CropController | null>;
   // Multi-pagina (#35)
   pagesRef: React.MutableRefObject<import("@/features/editor/utils/pages").PageState[]>;

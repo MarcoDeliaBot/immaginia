@@ -184,6 +184,8 @@ const PREFERENZE: Record<string, string> = {
     "voce 267: l'overlay del bleed LEGGE «immaginia.bleedMm» scritta da resize-sidebar —\n     la stessa preferenza, vista dal posto che la disegna",
   "features/editor/components/upload-font-panel.tsx":
     "voci 138/140: l'elenco dei MIEI font caricati (nomi e URL dei file propri) —\n     lo stesso schema di font-sidebar; i file restano nello storage dell'utente\n     e ricaricarli non ricostruisce niente di ciò che è sul foglio",
+  "features/editor/utils/grid-guides.ts":
+    "le guide di ancoraggio accese o spente (`imm-smart-guides`). La riga non è\n     nuova: viveva in `use-editor.ts`, dove la copriva la classificazione\n     DELEGATI di quel file, e il nono split (30/8) l'ha portata accanto al suo\n     motore. Cambiando file ha smesso di essere classificata, e questa prova se\n     n'è accorta — che è esattamente il mestiere per cui esiste. Resta libera:\n     ricorda una scelta sullo STRUMENTO, non un pezzo del foglio, ed è la stessa\n     cosa che il confine in cima a questo file nomina per esteso («pannelli\n     aperti, font recenti, GUIDE»)",
 };
 
 /**

@@ -5367,6 +5367,12 @@ for (const voce of CODA_CANONICA) {
 // quella coda sta promettendo il passato. La frase e' scelta corta e propria
 // della voce — non una parola comune che apparirebbe per caso.
 const CHIUSE = [
+  // ── 30/8: la 272, aperta e chiusa nello stesso giro — i tre MEDI della
+  // revisione sicurezza del 30/8 (musica-libera, publish, cache d'anteprima
+  // al ritiro), curati con le tredici sonde diventate prove viste rosse
+  // prima. Lavoro difensivo su difetti preesistenti: la consegna si pubblica
+  // (un registro che ammette costruisce fiducia), la promessa aperta no.
+  { voce: 272, nome: "indurimento musica-libera e publish (30/8)", frase: "blocco delle reti private (172.16/12, IPv6-mappate) con validazione" },
   // ── 29/8: 191 (miniature, causa SVG del seed originale) e 219 (PR chiuse,
   // riverificate con gh) — consegna della gemella, verifica ZCode.
   { nome: "miniature dei template rotte (29/8)", frase: "Le miniature dei template non si vedono" },
