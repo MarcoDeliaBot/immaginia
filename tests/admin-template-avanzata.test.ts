@@ -63,15 +63,26 @@ test("CONTROPROVA nomeClone: senza suffisso la prova è rossa", () => {
 });
 
 test("valoriClone: il json passa BYTE-PER-BYTE, non ricomposto", () => {
-  const v = valoriClone(riga());
+  const v = valoriClone(riga(), "u1-clonatore");
   assert.equal(v.json, riga().json, "il json del clone è la STESSA stringa");
   assert.equal(v.name, "Poster Estate (copia)");
   assert.equal(v.width, 1080);
   assert.equal(v.height, 1350);
   assert.equal(v.isPro, false);
-  assert.equal(v.userId, "u1");
   assert.equal(v.thumbnailUrl, PNG_OK, "la miniatura buona si copia intatta");
   assert.equal(v.motivoMiniatura, null);
+});
+
+test("⚠️ il clone va a CHI LO CLONA, non all'originale (decisione Marco 1/9)", () => {
+  // A2: prima il clone nasceva col proprietario dell'originale — e un Admin
+  // che clonava il template di un altro si prendeva lo stesso 404
+  // dell'originale, perché l'editor apre solo i progetti PROPRI.
+  const v = valoriClone(riga({ userId: "u2" }), "u1-clonatore");
+  assert.equal(
+    v.userId,
+    "u1-clonatore",
+    "il proprietario del clone è CHI CLONA, mai chi possiede l'originale",
+  );
 });
 
 test("CONTROPROVA valoriClone: un json ricomposto NON è uguale byte-per-byte", () => {
@@ -88,7 +99,7 @@ test("CONTROPROVA valoriClone: un json ricomposto NON è uguale byte-per-byte", 
 });
 
 test("valoriClone: isPro assente diventa false, json assente diventa vuoto", () => {
-  const v = valoriClone(riga({ isPro: null, json: null }));
+  const v = valoriClone(riga({ isPro: null, json: null }), "u1-clonatore");
   assert.equal(v.isPro, false);
   assert.equal(v.json, "");
 });

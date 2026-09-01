@@ -901,15 +901,29 @@ const verifiedModels = readFileSync(
   path.join(root, "src/lib/verified-models.ts"),
   "utf8",
 );
-const modelGateOk =
-  packageJson.scripts.build === "next build" &&
-  !existsSync(path.join(root, "scripts/fetch-models.mjs")) &&
-  /revision:\s*"[0-9a-f]{40}"/u.test(verifiedModels) &&
-  (verifiedModels.match(/sha256:\s*"[0-9a-f]{64}"/gu) ?? []).length === 10 &&
-  verifiedModels.includes('crypto.subtle.digest("SHA-256"');
+// Il conteggio atteso segue i modelli legittimamente presenti. Quando un
+// modello esce dal prodotto (come whisper-tiny, voce 256 tranche 2), il
+// numero scende e il cancello va aggiornato — NON è allentarlo: il
+// contratto per-modello (revisione immutabile + impronta verificata) resta
+// identico. Con UN SOLO modello (birefnet, 3 file) il conteggio è 3.
+const sha256Attesi = 3;
+const modelBuildOk = packageJson.scripts.build === "next build";
+const modelNoFetch = !existsSync(path.join(root, "scripts/fetch-models.mjs"));
+const modelRevisione = /revision:\s*"[0-9a-f]{40}"/u.test(verifiedModels);
+const sha256Trovati = (verifiedModels.match(/sha256:\s*"[0-9a-f]{64}"/gu) ?? []).length;
+const modelSha256 = sha256Trovati === sha256Attesi;
+const modelDigest = verifiedModels.includes('crypto.subtle.digest("SHA-256"');
+const modelGateOk = modelBuildOk && modelNoFetch && modelRevisione && modelSha256 && modelDigest;
 if (!modelGateOk) {
   failures.push("modelli AI versionati fuori dal build");
-  report.push("FAIL · modelli AI: build, revisioni o impronte non rispettano il contratto");
+  const cause = [
+    !modelBuildOk && "build non è next build",
+    !modelNoFetch && "fetch-models.mjs esiste",
+    !modelRevisione && "revisione immutabile mancante",
+    !modelSha256 && `conteggio sha256 ${sha256Trovati} ≠ ${sha256Attesi}`,
+    !modelDigest && "digest SHA-256 mancante",
+  ].filter(Boolean).join("; ");
+  report.push(`FAIL · modelli AI: ${cause}`);
 } else {
   report.push("PASS · modelli AI: fuori dal build, revisioni immutabili e SHA-256 obbligatoria");
 }

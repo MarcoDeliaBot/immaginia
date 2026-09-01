@@ -2726,6 +2726,7 @@ export const el: Record<TranslationKey, string> = {
   "video.musicaLiberaAscolta": "Ακούστε {title}",
   "video.musicaLiberaFonte": "Πηγή",
   "navbar.download.psd": "Αρχείο Photoshop (.psd)",
+  "navbar.download.pro": "Λειτουργία Pro",
   "navbar.download.psd.desc": "Αρχείο με στρώσεις: κάθε αντικείμενο ανοίγει ως δική του στρώση",
   "navbar.download.gif": "GIF",
   "navbar.download.gif.desc": "GIF της σελίδας, κινούμενη αν το project έχει animations",

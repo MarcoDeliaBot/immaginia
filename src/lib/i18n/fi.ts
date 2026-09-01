@@ -2726,6 +2726,7 @@ export const fi: Record<TranslationKey, string> = {
   "video.musicaLiberaAscolta": "Kuuntele {title}",
   "video.musicaLiberaFonte": "Lähde",
   "navbar.download.psd": "Photoshop-tiedosto (.psd)",
+  "navbar.download.pro": "Pro-ominaisuus",
   "navbar.download.psd.desc": "Tasotiedosto: jokainen objekti avautuu omaksi tasokseen",
   "navbar.download.gif": "GIF",
   "navbar.download.gif.desc": "Sivun GIF, animoitu jos projektissa on animaatioita",

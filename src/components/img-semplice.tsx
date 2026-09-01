@@ -24,6 +24,6 @@ import type { ComponentPropsWithoutRef } from "react";
 type Props = ComponentPropsWithoutRef<"img"> & { src: string; testid?: string };
 
 export const ImgSemplice = ({ alt = "", testid, ...resto }: Props) => (
-  // eslint-disable-next-line @next/next/no-img-element
+// eslint-disable-next-line @next/next/no-img-element
   <img alt={alt} data-testid={testid} {...resto} />
 );

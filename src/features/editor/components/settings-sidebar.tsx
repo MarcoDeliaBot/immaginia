@@ -583,7 +583,7 @@ const FlagImg = ({ src, emoji }: { src: string; emoji?: string }) =>
   !src ? (
     <span aria-hidden className="w-[22px] text-[16px] leading-none text-center shrink-0">{emoji}</span>
   ) : (
-  // eslint-disable-next-line @next/next/no-img-element
+// eslint-disable-next-line @next/next/no-img-element
   <img
     src={src}
     alt=""

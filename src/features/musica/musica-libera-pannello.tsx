@@ -87,7 +87,7 @@ export const MusicaLibera = ({ onBrano }: Props) => {
     const t = setTimeout(() => void cerca2(1), 300);
     return () => clearTimeout(t);
     // cerca2 cambia identità a ogni render di proposito: conta solo `cerca`
-    // eslint-disable-next-line react-hooks/exhaustive-deps
+// eslint-disable-next-line react-hooks/exhaustive-deps
   }, [cerca]);
 
   const usa = async (brano: BranoLibero) => {

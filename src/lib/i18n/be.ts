@@ -2726,6 +2726,7 @@ export const be: Record<TranslationKey, string> = {
   "video.musicaLiberaAscolta": "Паслухаць {title}",
   "video.musicaLiberaFonte": "Крыніца",
   "navbar.download.psd": "Файл Photoshop (.psd)",
+  "navbar.download.pro": "Функцыя Pro",
   "navbar.download.psd.desc": "Файл са пластамі: кожны аб'ект адчыняецца як асобны пласт",
   "navbar.download.gif": "GIF",
   "navbar.download.gif.desc": "GIF старонкі, анімаваная калі праект мае анімацыі",

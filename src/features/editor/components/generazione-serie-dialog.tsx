@@ -283,7 +283,7 @@ export const GenerazioneSerieDialog = ({
               {fase === "anteprima" ? <Loader2 className="mx-auto size-4 animate-spin" /> : t("serie.anteprima")}
             </button>
             {anteprima && (
-              // eslint-disable-next-line @next/next/no-img-element -- dataURL locale di anteprima: next/image non ha nulla da ottimizzare
+// eslint-disable-next-line @next/next/no-img-element -- dataURL locale di anteprima: next/image non ha nulla da ottimizzare
               <img
                 src={anteprima}
                 alt={t("serie.anteprima")}

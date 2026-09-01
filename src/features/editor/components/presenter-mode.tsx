@@ -46,7 +46,7 @@ export const PresenterMode = ({ images, onClose }: PresenterModeProps) => {
       data-testid="presenter-mode"
       onClick={next}
     >
-      {/* eslint-disable-next-line @next/next/no-img-element */}
+{/* eslint-disable-next-line @next/next/no-img-element */}
       <img
         src={images[index]}
         alt={`Slide ${index + 1}`}

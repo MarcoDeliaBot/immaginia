@@ -215,7 +215,7 @@ export function CommentsSection({ designId }: { designId: string }) {
               className="flex items-start gap-3 group"
             >
               {c.authorImage ? (
-                // eslint-disable-next-line @next/next/no-img-element
+// eslint-disable-next-line @next/next/no-img-element
                 <img src={c.authorImage} alt="" className="size-9 rounded-full object-cover shrink-0" />
               ) : (
                 <span className="size-9 rounded-full bg-primary/15 text-marchio-testo text-[14px] font-semibold grid place-items-center shrink-0">

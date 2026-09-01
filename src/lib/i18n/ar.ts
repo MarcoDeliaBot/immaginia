@@ -2733,6 +2733,7 @@ export const ar: Record<TranslationKey, string> = {
   "video.musicaLiberaAscolta": "استمع إلى {title}",
   "video.musicaLiberaFonte": "المصدر",
   "navbar.download.psd": "ملف فوتوشوب (.psd)",
+  "navbar.download.pro": "ميزة Pro",
   "navbar.download.psd.desc": "ملف بطبقات: كل عنصر يُفتح كطبقة مستقلة",
   "navbar.download.gif": "GIF",
   "navbar.download.gif.desc": "GIF della pagina, animata se il progetto ha animazioni",

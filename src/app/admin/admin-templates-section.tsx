@@ -433,7 +433,7 @@ export const AdminTemplatesSection = ({
             >
               <div className="grid h-16 w-16 shrink-0 place-items-center overflow-hidden rounded-lg bg-adm-surface-2">
                 {t.thumbnailUrl ? (
-                  // eslint-disable-next-line @next/next/no-img-element
+// eslint-disable-next-line @next/next/no-img-element
                   <img src={t.thumbnailUrl} alt="" className="max-h-full max-w-full object-contain" />
                 ) : (
                   <LayoutTemplate className="size-6 text-adm-muted" />

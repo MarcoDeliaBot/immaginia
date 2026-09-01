@@ -426,7 +426,7 @@ const AccountPage = () => {
           >
             <span className="flex size-24 items-center justify-center overflow-hidden rounded-full bg-blue-500 text-[34px] font-semibold text-primary-foreground">
               {avatar ? (
-                // eslint-disable-next-line @next/next/no-img-element
+// eslint-disable-next-line @next/next/no-img-element
                 <img src={avatar} alt="" className="size-full object-cover" />
               ) : (
                 initial
@@ -840,7 +840,7 @@ const AccountPage = () => {
             className="flex w-full items-center gap-2.5 rounded-xl border bg-card px-3 h-11 text-[15px] transition hover:border-primary/50"
           >
             {currentLang.flagSrc ? (
-              // eslint-disable-next-line @next/next/no-img-element
+// eslint-disable-next-line @next/next/no-img-element
               <img src={currentLang.flagSrc} alt="" className="h-4 w-6 shrink-0 rounded-sm object-cover" />
             ) : (
               <span aria-hidden className="h-4 w-6 shrink-0 text-center text-[15px] leading-4">{currentLang.flag}</span>
@@ -870,7 +870,7 @@ const AccountPage = () => {
                   )}
                 >
                   {l.flagSrc ? (
-                    // eslint-disable-next-line @next/next/no-img-element
+// eslint-disable-next-line @next/next/no-img-element
                     <img src={l.flagSrc} alt="" className="h-4 w-6 shrink-0 rounded-sm object-cover" />
                   ) : (
                     <span aria-hidden className="h-4 w-6 shrink-0 text-center text-[15px] leading-4">{l.flag}</span>

@@ -42,8 +42,22 @@ const app = new Hono<{ Variables: AdminVariables }>()
     async (c) => {
       if (!(await allow(c))) return c.json({ error: "Unauthorized" }, 401);
       const { projectId } = c.req.valid("param");
+      // DECISIONE 1/9: il clone appartiene a CHI LO CLONA → serve la
+      // sessione per sapere di chi è. Con la sola chiave admin non c'è
+      // proprietario possibile: si rifiuta e si dice.
+      const clonerId = adminAuthUserId(await getAdminAuth(c));
+      if (!clonerId) {
+        return c.json(
+          {
+            error: "clona-richiede-sessione",
+            spiegazione:
+              "il clone appartiene a chi lo clona: entra con il tuo account per clonare",
+          },
+          400,
+        );
+      }
       try {
-        const esito = await clonaTemplate(projectId);
+        const esito = await clonaTemplate(projectId, clonerId);
         if (!esito.ok) {
           return c.json(
             { error: esito.errore },

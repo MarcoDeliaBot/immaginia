@@ -1000,7 +1000,7 @@ export default function VideoStudioPage() {
   // clip va disegnata intera.
   useEffect(() => {
     drawFrame(curRef.current);
-    // eslint-disable-next-line react-hooks/exhaustive-deps
+// eslint-disable-next-line react-hooks/exhaustive-deps
   }, [clips, resId, modoInq, selId]);
 
   useEffect(() => () => stop(), []);
@@ -1401,7 +1401,7 @@ export default function VideoStudioPage() {
       vivo = false;
     };
     // Il disegno avviene dopo: al montaggio il canvas c'e' ma i media no.
-    // eslint-disable-next-line react-hooks/exhaustive-deps
+// eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   // ── CONDIVIDI (28/7) ──
@@ -3627,7 +3627,6 @@ export default function VideoStudioPage() {
             cosi' le prove che le usavano continuano a valere. */}
 
         {/* elemento audio nascosto per la musica di sottofondo (anteprima) */}
-        {/* eslint-disable-next-line jsx-a11y/media-has-caption */}
         <audio ref={musicRef} src={audio?.url} preload="auto" className="hidden" />
       </main>
     </div>

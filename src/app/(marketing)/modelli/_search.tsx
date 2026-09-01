@@ -48,7 +48,7 @@ export const TemplateSearch = ({ items }: { items: SearchItem[] }) => {
             <Link key={t.id} href={t.href} className="tpl" data-testid="modelli-card">
               {t.isPro && <span className="pro-tag">PRO</span>}
               <div className="thumb real">
-                {/* eslint-disable-next-line @next/next/no-img-element */}
+{/* eslint-disable-next-line @next/next/no-img-element */}
                 <img src={t.thumb} alt={t.name} loading="lazy" />
               </div>
               <div className="cap">

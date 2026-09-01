@@ -359,7 +359,7 @@ export const useI18n = () => {
     (key: TranslationKey, params?: Record<string, string | number>) =>
       translate(lang, key, params),
     // snap cambia sia al cambio lingua sia a dizionario caricato
-    // eslint-disable-next-line react-hooks/exhaustive-deps
+// eslint-disable-next-line react-hooks/exhaustive-deps
     [snap],
   );
   return { lang, setLang, t: tBound };
