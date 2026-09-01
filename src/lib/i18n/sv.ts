@@ -1390,6 +1390,7 @@ export const sv: Record<TranslationKey, string> = {
   "account.email.sent": "Verifieringslänk skickad — kolla din inkorg.",
   "account.email.notConfigured": "E-postutskick är inte konfigurerat än. Försök igen senare.",
   "font.search": "Sök typsnitt",
+  "font.licenze": "Typsnittslicenser",
   "font.noResults": "Inga typsnitt hittades",
   "font.favorites": "Favoriter",
   "font.recents": "Senaste",

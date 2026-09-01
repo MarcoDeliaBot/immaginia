@@ -1390,6 +1390,7 @@ export const de: Record<TranslationKey, string> = {
   "account.email.sent": "Bestätigungslink gesendet — sieh in deinem Posteingang nach.",
   "account.email.notConfigured": "Der E-Mail-Versand ist noch nicht eingerichtet. Versuche es später erneut.",
   "font.search": "Schriften suchen",
+  "font.licenze": "Schriftlizenzen",
   "font.noResults": "Keine Schriften gefunden",
   "font.favorites": "Favoriten",
   "font.recents": "Zuletzt verwendet",

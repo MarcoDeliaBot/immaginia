@@ -1614,6 +1614,7 @@ export const zh: Record<TranslationKey, string> = {
   "bg.apply": "用作背景",
   "navbar.openSvg.extWarn": "有 {n} 张外部图片无法嵌入：它们可能无法显示或导出。",
   "font.search": "搜索字体",
+  "font.licenze": "字体许可",
   "font.noResults": "未找到字体",
   "font.favorites": "收藏",
   "font.recents": "最近使用",

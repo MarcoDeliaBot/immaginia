@@ -1614,6 +1614,7 @@ export const ko: Record<TranslationKey, string> = {
   "bg.apply": "배경으로 사용",
   "navbar.openSvg.extWarn": "외부 이미지 {n}개를 포함하지 못했어요. 표시되지 않거나 내보내기에 빠질 수 있습니다.",
   "font.search": "글꼴 검색",
+  "font.licenze": "글꼴 라이선스",
   "font.noResults": "글꼴을 찾지 못했어요",
   "font.favorites": "즐겨찾기",
   "font.recents": "최근 항목",

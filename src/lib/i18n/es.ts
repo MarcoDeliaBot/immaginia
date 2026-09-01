@@ -1390,6 +1390,7 @@ export const es: Record<TranslationKey, string> = {
   "account.email.sent": "Enlace de verificación enviado: revisa tu bandeja de entrada.",
   "account.email.notConfigured": "El envío de emails aún no está configurado. Inténtalo más tarde.",
   "font.search": "Buscar fuentes",
+  "font.licenze": "Licencias de las fuentes",
   "font.noResults": "No se han encontrado fuentes",
   "font.favorites": "Favoritos",
   "font.recents": "Recientes",

@@ -1,6 +1,7 @@
 "use client";
 
 import { fabric } from "fabric";
+import { caricaFontFamiglie } from "@/features/editor/utils/carica-font";
 import debounce from "lodash.debounce";
 import dynamic from "next/dynamic";
 import { useRouter } from "next/navigation";
@@ -248,6 +249,30 @@ const shrinkDataUrl = (src: string): Promise<string> =>
 const BleedOverlay = ({ editor }: { editor: EditorType | undefined }) => {
   const [mm, setMm] = useState(0);
   const [rettangolo, setRettangolo] = useState<{ left: number; top: number; width: number; height: number } | null>(null);
+
+  // ── VOCE 37, TRANCHE 1: i font CITATI dal documento partono a richiesta ──
+  // All'avvio (json caricato) e a ogni nuovo oggetto di testo, la famiglia
+  // citata entra con il suo <link>. Niente caricamento preventivo di tutto.
+  useEffect(() => {
+    const canvas = editor?.canvas;
+    if (!canvas) return;
+    const caricaDaTela = () => {
+      const nomi = canvas
+        .getObjects()
+        .filter((o) => ["textbox", "i-text", "text"].includes(String(o.type)))
+        .flatMap((o) => (o as { fontFamily?: string }).fontFamily
+          ? [(o as { fontFamily?: string }).fontFamily as string]
+          : []);
+      void caricaFontFamiglie(nomi);
+    };
+    caricaDaTela();
+    canvas.on("object:added", caricaDaTela);
+    canvas.on("object:modified", caricaDaTela);
+    return () => {
+      canvas.off("object:added", caricaDaTela);
+      canvas.off("object:modified", caricaDaTela);
+    };
+  }, [editor]);
 
   useEffect(() => {
     try { setMm(Number(localStorage.getItem("immaginia.bleedMm")) || 0); } catch {}

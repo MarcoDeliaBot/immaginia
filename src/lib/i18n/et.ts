@@ -1390,6 +1390,7 @@ export const et: Record<TranslationKey, string> = {
   "account.email.sent": "Kinnituslink saadetud — kontrolli postkasti.",
   "account.email.notConfigured": "E-posti saatmine pole veel seadistatud. Proovi hiljem uuesti.",
   "font.search": "Otsi kirjatüüpi",
+  "font.licenze": "Fondi litsentsid",
   "font.noResults": "Kirjatüüpe ei leitud",
   "font.favorites": "Lemmikud",
   "font.recents": "Hiljutised",

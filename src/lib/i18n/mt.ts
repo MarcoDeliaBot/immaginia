@@ -1390,6 +1390,7 @@ export const mt: Record<TranslationKey, string> = {
   "account.email.sent": "Link ta' verifika mibgħut — iċċekkja l-inbox tiegħek.",
   "account.email.notConfigured": "L-invjar tal-email għadu mhux issettjat. Erġa' pprova aktar tard.",
   "font.search": "Fittex font",
+  "font.licenze": "Il-liċenzji tal-fonts",
   "font.noResults": "Ma nstab l-ebda font",
   "font.favorites": "Favoriti",
   "font.recents": "Reċenti",

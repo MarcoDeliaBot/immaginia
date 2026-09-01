@@ -1387,6 +1387,7 @@ export const fr: Record<TranslationKey, string> = {
   "account.email.sent": "Lien de vérification envoyé — consultez votre boîte de réception.",
   "account.email.notConfigured": "L’envoi d’e-mails n’est pas encore configuré. Réessayez plus tard.",
   "font.search": "Rechercher des polices",
+  "font.licenze": "Licences des polices",
   "font.noResults": "Aucune police trouvée",
   "font.favorites": "Favoris",
   "font.recents": "Récents",

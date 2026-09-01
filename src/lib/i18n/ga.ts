@@ -1390,6 +1390,7 @@ export const ga: Record<TranslationKey, string> = {
   "account.email.sent": "Nasc fíoraithe seolta — seiceáil do bhosca isteach.",
   "account.email.notConfigured": "Níl seoladh ríomhphoist socraithe fós. Bain triail eile as níos déanaí.",
   "font.search": "Cuardaigh clófhoireann",
+  "font.licenze": "Ceadúnais na gclófónt",
   "font.noResults": "Níor aimsíodh clófhoireann ar bith",
   "font.favorites": "Na cinn is fearr leat",
   "font.recents": "Le déanaí",

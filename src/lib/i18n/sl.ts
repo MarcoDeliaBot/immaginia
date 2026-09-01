@@ -1390,6 +1390,7 @@ export const sl: Record<TranslationKey, string> = {
   "account.email.sent": "Povezava za preverjanje poslana — preveri nabiralnik.",
   "account.email.notConfigured": "Pošiljanje e-pošte še ni nastavljeno. Poskusi pozneje.",
   "font.search": "Išči pisavo",
+  "font.licenze": "Licence pisav",
   "font.noResults": "Nobena pisava ni bila najdena",
   "font.favorites": "Priljubljene",
   "font.recents": "Nedavne",

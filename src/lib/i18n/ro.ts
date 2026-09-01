@@ -1390,6 +1390,7 @@ export const ro: Record<TranslationKey, string> = {
   "account.email.sent": "Link de verificare trimis — verifică-ți căsuța de email.",
   "account.email.notConfigured": "Trimiterea emailurilor nu este încă configurată. Încearcă mai târziu.",
   "font.search": "Caută un font",
+  "font.licenze": "Licențele fonturilor",
   "font.noResults": "Niciun font găsit",
   "font.favorites": "Favorite",
   "font.recents": "Recente",

@@ -1390,6 +1390,7 @@ export const sk: Record<TranslationKey, string> = {
   "account.email.sent": "Overovací odkaz odoslaný — skontroluj si schránku.",
   "account.email.notConfigured": "Odosielanie e-mailov zatiaľ nie je nastavené. Skús to neskôr.",
   "font.search": "Hľadaj písmo",
+  "font.licenze": "Licencie písiem",
   "font.noResults": "Nenašlo sa žiadne písmo",
   "font.favorites": "Obľúbené",
   "font.recents": "Nedávne",

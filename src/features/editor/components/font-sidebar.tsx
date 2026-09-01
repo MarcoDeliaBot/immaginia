@@ -1,6 +1,6 @@
 "use client";
 
-import { type MouseEvent, useCallback, useEffect, useState } from "react";
+import { type MouseEvent, useCallback, useEffect, useRef, useState } from "react";
 import { Search, Star } from "lucide-react";
 
 import {
@@ -8,6 +8,15 @@ import {
   Editor,
 } from "@/features/editor/types";
 import { fonts } from "@/features/editor/catalogs/fonts";
+import {
+  caricaFontFamiglie,
+  caricaFontFamily,
+  fontCaricato,
+} from "@/features/editor/utils/carica-font";
+import {
+  finestraRighe,
+  ALTEZZA_RIGA,
+} from "@/features/editor/utils/finestra-font";
 import {
   leggiFontMiei,
   registraFontMiei,
@@ -45,6 +54,50 @@ const readList = (key: string): string[] => {
   }
 };
 
+// ── VOCE 37, TRANCHE 1: la riga carica il SUO font al mount ──
+// Mentre il CSS arriva, la riga mostra il font dell'interfaccia
+// (font-display:swap sul lato @font-face fa lo stesso lavoro).
+const RigaFont = ({
+  font,
+  selected,
+  onPick,
+  carica,
+}: {
+  font: string;
+  selected: boolean;
+  onPick: (font: string) => void;
+  carica: (font: string) => Promise<void>;
+}) => {
+  const [pronta, setPronta] = useState(() => fontCaricato(font));
+  useEffect(() => {
+    if (fontCaricato(font)) {
+      setPronta(true);
+      return;
+    }
+    let vivo = true;
+    void carica(font).then(() => {
+      if (vivo) setPronta(true);
+    });
+    return () => {
+      vivo = false;
+    };
+  }, [font, carica]);
+  return (
+    <Button
+      variant="secondary"
+      size="lg"
+      className={cn(
+        "w-full h-16 justify-start text-left pr-11",
+        selected && "border-2 border-primary",
+      )}
+      style={{ fontFamily: pronta ? font : undefined, fontSize: "16px", padding: "8px 16px" }}
+      onClick={() => onPick(font)}
+    >
+      {font}
+    </Button>
+  );
+};
+
 export const FontSidebar = ({
   editor,
   activeTool,
@@ -75,9 +128,42 @@ export const FontSidebar = ({
   const q = norm(query.trim());
   const visibleFonts = q ? fonts.filter((f) => norm(f).includes(q)) : fonts;
 
+  // ── VOCE 37, TRANCHE 1: FINESTRAMENTO + CARICAMENTO A RICHIESTA ──
+  // La lista intera (155→350 famiglie) disegna solo la finestra visibile;
+  // le famiglie delle righe disegnate partono SOLO allora (non tutte insieme
+  // all'apertura). Con la ricerca attiva le righe sono poche: niente finestre.
+  const [scrollY, setScrollY] = useState(0);
+  const [viewportH, setViewportH] = useState(700);
+  const agganciaScroll = useCallback((nodo: HTMLDivElement | null) => {
+    const vp = nodo?.closest("[data-radix-scroll-area-viewport]") as HTMLElement | null;
+    if (!vp) return;
+    setViewportH(vp.clientHeight || 700);
+    vp.addEventListener("scroll", () => setScrollY(vp.scrollTop), { passive: true });
+    setScrollY(vp.scrollTop);
+  }, []);
+  const usaFinestra = !q;
+  const fin = finestraRighe(
+    usaFinestra ? visibleFonts.length : 0,
+    scrollY,
+    viewportH,
+  );
+  const chiaveVisibili = visibleFonts.join("|");
+  useEffect(() => {
+    // le famiglie delle righe disegnate (con margine) partono SOLO allora:
+    // non tutte insieme all'apertura del pannello.
+    const daCaricare = usaFinestra
+      ? visibleFonts.slice(fin.inizio, fin.fine)
+      : visibleFonts;
+    void caricaFontFamiglie(daCaricare);
+    // la lista è un dato stabile: la chiave stringa evita re-trigger inutili
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [usaFinestra, fin.inizio, fin.fine, chiaveVisibili]);
+
   const pick = useCallback(
     (font: string) => {
-      editor?.changeFontFamily(font);
+      // il CSS deve essere lì PRIMA che la tela disegni: fabric non si
+      // ri-rende da solo quando un font arriva dopo
+      void caricaFontFamily(font).then(() => editor?.changeFontFamily(font));
       setRecents((prev) => {
         const next = [font, ...prev.filter((f) => f !== font)].slice(0, RECENT_MAX);
         try {
@@ -109,18 +195,7 @@ export const FontSidebar = ({
     const isFav = favorites.includes(font);
     return (
       <div key={`${prefix}-${font}`} className="relative">
-        <Button
-          variant="secondary"
-          size="lg"
-          className={cn(
-            "w-full h-16 justify-start text-left pr-11",
-            value === font && "border-2 border-primary",
-          )}
-          style={{ fontFamily: font, fontSize: "16px", padding: "8px 16px" }}
-          onClick={() => pick(font)}
-        >
-          {font}
-        </Button>
+        <RigaFont font={font} selected={value === font} onPick={pick} carica={caricaFontFamily} />
         <button
           type="button"
           aria-label={isFav ? t("font.unfavorite") : t("font.favorite")}
@@ -175,8 +250,19 @@ export const FontSidebar = ({
             data-testid="font-search"
           />
         </div>
+        {/* Voce 37, TRANCHE 0: la licenza OFL vuole attribuzioni raggiungibili */}
+        <a
+          href="/font"
+          target="_blank"
+          rel="noreferrer"
+          data-testid="font-licenze-link"
+          className="mt-2 mb-1 inline-flex items-center gap-1 text-[12px] text-muted-foreground hover:text-foreground underline"
+        >
+          {t("font.licenze")}
+        </a>
       </div>
       <ScrollArea>
+        <div ref={agganciaScroll}>
         <UploadFontPanel
           onAggiunta={(font) => {
             setMiei((prev) => [font, ...prev.filter((x) => x.nome !== font.nome)]);
@@ -218,12 +304,23 @@ export const FontSidebar = ({
             </>
           )}
           {hasTop && label(t("font.all"), "pt-3")}
-          {visibleFonts.map((f) => row(f, "all"))}
+          {/* VOCE 37: la lista intera è FINESTRATA — spaziatori tengono
+              l'altezza, le righe fuori viewport non esistono nel DOM */}
+          {usaFinestra ? (
+            <>
+              <div style={{ height: fin.padSu }} />
+              {visibleFonts.slice(fin.inizio, fin.fine).map((f) => row(f, "all"))}
+              <div style={{ height: fin.padGiu }} />
+            </>
+          ) : (
+            visibleFonts.map((f) => row(f, "all"))
+          )}
           {visibleFonts.length === 0 && (
             <p className="py-6 text-center text-sm text-muted-foreground">
               {t("font.noResults")}
             </p>
           )}
+        </div>
         </div>
       </ScrollArea>
       <ToolSidebarClose onClick={onClose} />

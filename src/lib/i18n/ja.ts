@@ -1614,6 +1614,7 @@ export const ja: Record<TranslationKey, string> = {
   "bg.apply": "背景に使う",
   "navbar.openSvg.extWarn": "外部画像 {n} 件を埋め込めませんでした。表示されない、または書き出せない場合があります。",
   "font.search": "フォントを検索",
+  "font.licenze": "フォントのライセンス",
   "font.noResults": "フォントが見つかりません",
   "font.favorites": "お気に入り",
   "font.recents": "最近使ったもの",

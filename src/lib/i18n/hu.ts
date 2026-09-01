@@ -1390,6 +1390,7 @@ export const hu: Record<TranslationKey, string> = {
   "account.email.sent": "Megerősítő link elküldve — nézd meg a postaládád.",
   "account.email.notConfigured": "Az e-mail-küldés még nincs beállítva. Próbáld újra később.",
   "font.search": "Betűtípus keresése",
+  "font.licenze": "Betűtípus-licencek",
   "font.noResults": "Nem található betűtípus",
   "font.favorites": "Kedvencek",
   "font.recents": "Legutóbbi",

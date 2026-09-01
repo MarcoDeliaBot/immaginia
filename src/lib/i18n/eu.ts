@@ -1390,6 +1390,7 @@ export const eu: Record<TranslationKey, string> = {
   "account.email.sent": "Egiaztapen-esteka bidalita — begiratu zure sarrera-ontzia.",
   "account.email.notConfigured": "Email-bidalketa ez dago oraindik konfiguratuta. Saiatu berriro geroago.",
   "font.search": "Bilatu letra-tipoa",
+  "font.licenze": "Letra-tipoen lizentziak",
   "font.noResults": "Ez da letra-tiporik aurkitu",
   "font.favorites": "Gogokoak",
   "font.recents": "Azkenak",

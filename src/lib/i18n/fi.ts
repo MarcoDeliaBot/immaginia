@@ -1390,6 +1390,7 @@ export const fi: Record<TranslationKey, string> = {
   "account.email.sent": "Vahvistuslinkki lähetetty — tarkista sähköpostisi.",
   "account.email.notConfigured": "Sähköpostin lähetystä ei ole vielä määritetty. Yritä myöhemmin uudelleen.",
   "font.search": "Etsi kirjasinta",
+  "font.licenze": "Kirjasinlisenssit",
   "font.noResults": "Kirjasimia ei löytynyt",
   "font.favorites": "Suosikit",
   "font.recents": "Viimeisimmät",
