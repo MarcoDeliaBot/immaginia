@@ -119,7 +119,14 @@ export const HelpAssistant = () => {
           className="fixed bottom-[calc(144px+env(safe-area-inset-bottom))] right-3 z-[67] flex max-h-[64vh] w-[360px] max-w-[calc(100vw-1.5rem)] flex-col overflow-hidden rounded-2xl border bg-card shadow-2xl lg:bottom-20 lg:right-4 lg:z-[46] lg:max-h-[74vh] lg:max-w-[calc(100vw-2rem)]"
         >
           {/* header */}
-          <div className="flex items-center gap-2 px-4 py-3 border-b bg-gradient-to-r from-violet-50 to-fuchsia-50">
+          {/* La fascia segue il tema (bg-muted, il ruolo delle superfici
+              secondarie — lo stesso delle intestazioni vicine): prima portava
+              from-violet-50 to-fuchsia-50 FISSI, e di notte il titolo misurava
+              1,01 e il secondario 2,34 (voce 201; prova
+              test-voce-201-aiuto.mjs: rossa prima, verde dopo). Le anteprime
+              vuote degli altri file che portano lo stesso gradiente restano
+              come sono: li' non c'e' testo sopra, ed e' legittimo. */}
+          <div className="flex items-center gap-2 px-4 py-3 border-b bg-muted">
             {topic ? (
               <button
                 type="button"
