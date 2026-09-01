@@ -141,7 +141,7 @@ export const SeriePannello = ({
   // dell'utente non si perde per una corsa interna.
   useEffect(() => {
     if (modello && file) void leggiFile(file);
-    // eslint-disable-next-line react-hooks/exhaustive-deps -- solo al arrivo del modello
+// eslint-disable-next-line react-hooks/exhaustive-deps -- solo al arrivo del modello
   }, [modello]);
 
   // ── L'ANTEPRIMA: la PRIMA riga renderizzata, mostrata sopra il pannello ──
@@ -293,7 +293,7 @@ export const SeriePannello = ({
               {fase === "anteprima" ? <Loader2 className="mx-auto size-4 animate-spin" /> : t("serie.anteprima")}
             </button>
             {anteprima && (
-              // eslint-disable-next-line @next/next/no-img-element -- dataURL di anteprima generato in locale
+// eslint-disable-next-line @next/next/no-img-element -- dataURL di anteprima generato in locale
               <img
                 src={anteprima}
                 alt={t("serie.anteprima")}

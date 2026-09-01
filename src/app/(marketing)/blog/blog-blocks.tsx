@@ -32,7 +32,7 @@ export const BloccoArticolo = ({ blocco }: { blocco: BlocoArticolo }) => {
       // e la larghezza piena del corpo è già la misura giusta.
       return (
         <figure className="mt-6">
-          {/* eslint-disable-next-line @next/next/no-img-element */}
+{/* eslint-disable-next-line @next/next/no-img-element */}
           <img
             src={blocco.src}
             alt={blocco.alt}

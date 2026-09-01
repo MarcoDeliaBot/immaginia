@@ -222,7 +222,7 @@ export const ProjectPagePreview = ({ project }: { project: PreviewProject }) => 
                   )}
                 >
                   {url ? (
-                    // eslint-disable-next-line @next/next/no-img-element
+// eslint-disable-next-line @next/next/no-img-element
                     <img
                       src={url}
                       alt={`${project.name} · ${index + 1}`}

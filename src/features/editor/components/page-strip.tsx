@@ -148,7 +148,7 @@ export const PageStrip = ({ editor }: PageStripProps) => {
     return () => {
       cancelled = true;
     };
-    // eslint-disable-next-line react-hooks/exhaustive-deps
+// eslint-disable-next-line react-hooks/exhaustive-deps
   }, [pages.map((p) => `${p.id}:${p.json.length}`).join("|"), wsWidth, wsHeight]);
 
   if (!editor) return null;
@@ -264,7 +264,7 @@ export const PageStrip = ({ editor }: PageStripProps) => {
                 )}
               >
                 {thumbs[p.id] ? (
-                  // eslint-disable-next-line @next/next/no-img-element
+// eslint-disable-next-line @next/next/no-img-element
                   <img
                     src={thumbs[p.id]}
                     alt={displayName}

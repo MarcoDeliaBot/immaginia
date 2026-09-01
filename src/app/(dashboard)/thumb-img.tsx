@@ -22,6 +22,6 @@ interface ThumbImgProps {
 }
 
 export const ThumbImg = ({ src, alt, className, style }: ThumbImgProps) => (
-  // eslint-disable-next-line @next/next/no-img-element
+// eslint-disable-next-line @next/next/no-img-element
   <img src={src} alt={alt} className={className} style={style} loading="lazy" />
 );

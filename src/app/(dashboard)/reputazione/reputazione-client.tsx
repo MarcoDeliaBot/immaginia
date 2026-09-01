@@ -231,7 +231,7 @@ export const ReputazioneClient = () => {
                   className="block overflow-hidden rounded-xl border border-border transition hover:border-slate-400"
                 >
                   {item.thumbnailUrl ? (
-                    // eslint-disable-next-line @next/next/no-img-element
+// eslint-disable-next-line @next/next/no-img-element
                     <img
                       src={item.thumbnailUrl}
                       alt=""

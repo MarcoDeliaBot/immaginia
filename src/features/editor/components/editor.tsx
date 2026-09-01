@@ -548,7 +548,7 @@ export const Editor = ({ initialData, demo, initialTool }: EditorProps) => {
     }
   }, []);
 
-  // eslint-disable-next-line react-hooks/exhaustive-deps
+// eslint-disable-next-line react-hooks/exhaustive-deps
   const debouncedSave = useCallback(
     debounce(
       async (carico: {

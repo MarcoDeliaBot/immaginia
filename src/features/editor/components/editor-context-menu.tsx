@@ -483,7 +483,7 @@ export const EditorContextMenu = ({
                                 decisi a tempo di esecuzione: `next/image` vorrebbe
                                 un elenco di host, e questo non e' un elenco che si
                                 puo' scrivere in anticipo. */}
-                            {/* eslint-disable-next-line @next/next/no-img-element */}
+{/* eslint-disable-next-line @next/next/no-img-element */}
                             <img
                               src={foto.src}
                               alt=""

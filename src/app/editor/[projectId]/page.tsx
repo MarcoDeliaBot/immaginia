@@ -52,7 +52,7 @@ const EditorProjectIdPage = () => {
           Failed to fetch project
         </p>
         {/* Link nativo intenzionale: evita di ricaricare il componente Button nel primo bundle. */}
-        {/* eslint-disable-next-line @next/next/no-html-link-for-pages */}
+{/* eslint-disable-next-line @next/next/no-html-link-for-pages */}
         <a
           href="/dashboard"
           className="inline-flex h-10 items-center justify-center rounded-md bg-secondary px-4 py-2 text-sm font-medium text-secondary-foreground transition-colors hover:bg-secondary/80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
