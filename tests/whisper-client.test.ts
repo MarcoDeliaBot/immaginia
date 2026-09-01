@@ -66,9 +66,18 @@ test("una fine mancante sull'ultimo segmento è lecita (la sistema chunksToCues)
 
 test("risposta lenta: oltre il limite smette e dice «timeout», non resta appesa", async () => {
   const fetchFinto = (async (_: string | URL, init?: RequestInit) => {
-    // una risposta che non arriva mai, ma si ferma col segnale del client
+    // una risposta che non arriva mai, ma si ferma col segnale del client.
+    // VOCE 281: un socket VERO, mentre è aperto, tiene sveglio il ciclo degli
+    // eventi (è `ref`); il finto qui sotto non aveva nulla di ref, quindi il
+    // ciclo si svuotava prima che scattasse il timer `unref` di
+    // AbortSignal.timeout: la promessa restava appesa e il corridore uccideva
+    // tutto quello che veniva dopo. Questo timer è la simulazione del socket:
+    // tiene il ciclo vivo per il tempo dell'attesa e viene pulito all'abort —
+    // la prova continua a promettere esattamente quello che prometteva.
     return new Promise<Response>((_, reject) => {
+      const socketFinto = setTimeout(() => {}, 10_000);
       init?.signal?.addEventListener("abort", () => {
+        clearTimeout(socketFinto);
         const e = new Error("The operation was aborted.");
         e.name = "AbortError";
         reject(e);
