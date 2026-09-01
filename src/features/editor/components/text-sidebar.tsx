@@ -375,7 +375,7 @@ export const TextSidebar = ({
                       {comp.nome}
                     </span>
                     <span className="text-[11px] text-muted-foreground">
-                      {comp.righe.length} {t("text.composizioni.righe")}
+                      {comp.righe?.length ?? 0} {t("text.composizioni.righe")}
                     </span>
                   </span>
                 </button>
