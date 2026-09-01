@@ -38,6 +38,7 @@ import {
   makeGuide,
 } from "@/features/editor/utils/grid-guides";
 import { applyLockProps, isLocked } from "@/features/editor/utils/lock";
+import { assicuraMisureVere, sincronizzaMisureQuandoArrivanoIFont } from "@/features/editor/utils/caret-font-sync";
 import { attivaScalaProporzionaleSulleFoto } from "@/features/editor/utils/scala-proporzionale";
 import {
   apriModificaSfondo,
@@ -1702,18 +1703,12 @@ const buildEditor = ({
         }
       });
       canvas.renderAll();
-      // I font web (fontsource) si scaricano SOLO quando servono: senza questo
-      // la tela mostrerebbe un ripiego finché il font non è pronto. Lo carichiamo
-      // e ri-renderizziamo appena disponibile — così ogni famiglia (Cormorant
-      // Garamond compreso) appare subito corretta.
-      if (typeof document !== "undefined" && document.fonts?.load) {
-        Promise.all([
-          document.fonts.load(`16px "${value}"`),
-          document.fonts.load(`700 16px "${value}"`),
-        ])
-          .then(() => canvas.requestRenderAll())
-          .catch(() => {});
-      }
+      // I font web (fontsource) si scaricano SOLO quando servono: fino ad allora
+      // la tela mostra un ripiego, e Fabric ne archivia le larghezze sotto il nome
+      // della famiglia VERA — da cui il caret fuori posto (voce 144-C). Questo è
+      // IL PUNTO D'USO: si attende il file, si buttano quelle larghezze e si
+      // rimisura. Stessa attesa di prima, con in più la rimisura.
+      void assicuraMisureVere(canvas, value);
     },
     changeFillColor: (value: string) => {
       setFillColor(value);
@@ -2182,6 +2177,8 @@ export const useEditor = ({
           initialCanvas.getObjects().find((o) => o.name === "clip"),
       });
 
+      // Voce 144-C: i font pigri arrivano DOPO, e le misure del testo — caret compreso — vanno rifatte (`utils/caret-font-sync.ts`).
+      const staccaFont = sincronizzaMisureQuandoArrivanoIFont(initialCanvas);
       // Testo dentro le forme col doppio click (Marco 19/7). Il motore arriva
       // differito ma il canvas NON diventa interattivo prima che i suoi otto
       // gestori siano installati: `installShapeTextWhenReady` (shape-text.ts)
@@ -2189,7 +2186,7 @@ export const useEditor = ({
       // e SOLO ALLORA — via `onReady` — espone il canvas e semina la cronologia.
       // Nessuna corsa sul primo gesto (doppio clic o F2); il ritorno è il
       // cleanup dello smontaggio, eseguito una volta sola.
-      return installShapeTextWhenReady(initialCanvas, {
+      const staccaForme = installShapeTextWhenReady(initialCanvas, {
         skipSave,
         onReady: () => {
           setCanvas(initialCanvas);
@@ -2200,6 +2197,7 @@ export const useEditor = ({
           setHistoryIndex(0);
         },
       });
+      return () => (staccaFont(), staccaForme());
     },
     [
       canvasHistory, // No need, this is from useRef
