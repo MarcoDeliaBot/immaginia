@@ -6,6 +6,8 @@ import {
   Editor,
 } from "@/features/editor/types";
 import { TEXT_PRESETS, type TextPreset } from "@/features/editor/utils/text-presets";
+import { composizioneSuFoglio } from "@/features/editor/utils/composizioni-foglio";
+import type { Composizione } from "@/features/editor/utils/composizioni";
 import { unisciCataloghi } from "@/features/editor/utils/stili-editor";
 import { FONT_PAIRINGS, type FontPairing } from "@/features/editor/utils/font-pairings";
 import { ToolSidebarClose } from "@/features/editor/components/tool-sidebar-close";
@@ -41,18 +43,20 @@ export const TextSidebar = ({
   const [stiliDb, setStiliDb] = useState<{
     presets: TextPreset[] | null;
     coppie: FontPairing[] | null;
-  }>({ presets: null, coppie: null });
+    composizioni: Composizione[] | null;
+  }>({ presets: null, coppie: null, composizioni: null });
   useEffect(() => {
     let vivo = true;
     fetch("/api/text-styles")
       .then((r) => (r.ok ? r.json() : Promise.reject(new Error(String(r.status)))))
-      .then((d: { presets?: unknown; coppie?: unknown }) => {
+      .then((d: { presets?: unknown; coppie?: unknown; composizioni?: unknown }) => {
         if (!vivo) return;
         const pulisci = <T extends { id: string }>(lista: unknown): T[] =>
           Array.isArray(lista) ? (lista.filter((x): x is T => Boolean(x && typeof x === "object" && typeof (x as T).id === "string")) as T[]) : [];
         setStiliDb({
           presets: pulisci<TextPreset>(d.presets),
           coppie: pulisci<FontPairing>(d.coppie),
+          composizioni: pulisci<Composizione>(d.composizioni),
         });
       })
       .catch(() => {
@@ -69,6 +73,13 @@ export const TextSidebar = ({
   const coppieFinali = useMemo(
     () => unisciCataloghi(FONT_PAIRINGS, stiliDb.coppie),
     [stiliDb.coppie],
+  );
+  // Voce 277, tranche 2a: le composizioni non hanno catalogo statico — se il
+  // database non ne ha (o non risponde), la sezione non esiste e il pannello
+  // resta identico a prima. Il ripiego è «nessuna sezione», scritto qui.
+  const composizioniFinali = useMemo(
+    () => stiliDb.composizioni ?? [],
+    [stiliDb.composizioni],
   );
   const [ricercaCoppie, setRicercaCoppie] = useState("");
   const [coppieVisibili, setCoppieVisibili] = useState(24);
@@ -107,6 +118,12 @@ export const TextSidebar = ({
       },
       coppieFinali.find((p) => p.id === id),
     );
+    afterAdd();
+  };
+  // Un clic, un gruppo, un annulla: la meccanica sta in composizioni-foglio.
+  const addComposizione = (comp: Composizione) => {
+    if (!editor?.canvas) return;
+    composizioneSuFoglio(editor.canvas, comp);
     afterAdd();
   };
 
@@ -325,6 +342,47 @@ export const TextSidebar = ({
             )}
           </div>
         </section>
+
+        {/* ── COMPOSIZIONI DI TESTO (voce 277, tranche 2a) ─────────────────
+            Costruite dall'Admin, arrivano qui dal database senza nuove uscite
+            di sviluppo. Un clic: il gruppo entra in tela in un solo gesto e
+            ogni riga resta sua (subTargetCheck, voce 223). Se il database non
+            ne ha, la sezione sparisce: nessun ripiego inventato. */}
+        {composizioniFinali.length > 0 && (
+          <section
+            className="border-t border-slate-100 px-4 py-5"
+            aria-labelledby="text-composizioni-title"
+          >
+            <div>
+              <h2 id="text-composizioni-title" className="text-[14px] font-semibold text-foreground">
+                {t("text.composizioni")}
+              </h2>
+              <p className="mt-1 text-[13px] leading-5 text-muted-foreground">
+                {t("text.composizioni.desc")}
+              </p>
+            </div>
+            <div className="mt-3 grid grid-cols-2 gap-2.5 pb-3">
+              {composizioniFinali.map((comp) => (
+                <button
+                  key={comp.id}
+                  type="button"
+                  onClick={() => addComposizione(comp)}
+                  data-testid={`text-composizione-${comp.id}`}
+                  className="grid min-h-[88px] place-items-center overflow-hidden rounded-2xl border border-slate-200/80 bg-gradient-to-b from-white to-slate-50/75 px-3 py-4 text-center shadow-[0_10px_24px_-22px_rgba(15,23,42,0.65)] transition duration-150 hover:-translate-y-0.5 hover:border-primary/50 hover:shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-violet-500 focus-visible:ring-offset-2"
+                >
+                  <span className="flex flex-col items-center gap-1">
+                    <span className="text-[13px] font-semibold leading-tight text-foreground">
+                      {comp.nome}
+                    </span>
+                    <span className="text-[11px] text-muted-foreground">
+                      {comp.righe.length} {t("text.composizioni.righe")}
+                    </span>
+                  </span>
+                </button>
+              ))}
+            </div>
+          </section>
+        )}
 
         {/* ── BLOCCHI DI CONTENUTO (voce 176, 26/8) ────────────────────────
             Decisione di Marco: stanno «sotto i Testi», non in Elementi. Il

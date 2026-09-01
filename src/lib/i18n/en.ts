@@ -534,4 +534,7 @@ export const en = {
   "video.subsReviewAnnulla": "Discard",
   "admin.tpl.modificaAltrui": "Owned by {proprietario}: the editor only opens your own projects.",
   "navbar.download.segniTaglio": "Crop marks",
+  "text.composizioni": "Compositions",
+  "text.composizioni.desc": "Text sets built in the Admin: one click puts them on the sheet, every line stays editable.",
+  "text.composizioni.righe": "lines",
 };

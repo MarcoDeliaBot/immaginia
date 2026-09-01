@@ -2864,4 +2864,7 @@ export const sk: Record<TranslationKey, string> = {
   "video.subsReviewAnnulla": "Zahodiť",
   "admin.tpl.modificaAltrui": "Od {proprietario}: editor otvára iba vlastné projekty.",
   "navbar.download.segniTaglio": "Rezové značky",
+  "text.composizioni": "Kompozície",
+  "text.composizioni.desc": "Sady textu z administrácie: jedno kliknutie ich umiestni na hárok, každý riadok zostane upraviteľný.",
+  "text.composizioni.righe": "riadky",
 };

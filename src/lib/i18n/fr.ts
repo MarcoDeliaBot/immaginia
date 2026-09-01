@@ -2861,4 +2861,7 @@ export const fr: Record<TranslationKey, string> = {
   "video.subsReviewAnnulla": "Écarter",
   "admin.tpl.modificaAltrui": "De {proprietario} : l'éditeur n'ouvre que vos propres projets.",
   "navbar.download.segniTaglio": "Traits de coupe",
+  "text.composizioni": "Compositions",
+  "text.composizioni.desc": "Ensembles de texte créés dans l'Admin : un clic les place sur la feuille, chaque ligne reste modifiable.",
+  "text.composizioni.righe": "lignes",
 };

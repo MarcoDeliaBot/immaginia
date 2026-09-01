@@ -2861,4 +2861,7 @@ export const ru: Record<TranslationKey, string> = {
   "video.subsReviewAnnulla": "Отменить",
   "admin.tpl.modificaAltrui": "От {proprietario}: редактор открывает только ваши проекты.",
   "navbar.download.segniTaglio": "Метки реза",
+  "text.composizioni": "Композиции",
+  "text.composizioni.desc": "Наборы текста из админки: один клик — и они на листе, каждая строка остаётся редактируемой.",
+  "text.composizioni.righe": "строки",
 };

@@ -2864,4 +2864,7 @@ export const it: Record<TranslationKey, string> = {
   "video.subsReviewAnnulla": "Scarta",
   "admin.tpl.modificaAltrui": "Di {proprietario}: l'editor apre solo i progetti tuoi.",
   "navbar.download.segniTaglio": "Segni di taglio",
+  "text.composizioni": "Composizioni",
+  "text.composizioni.desc": "Insiemi di testo costruiti nell'Admin: un clic li mette sul foglio, ogni riga resta sua.",
+  "text.composizioni.righe": "righe",
 };

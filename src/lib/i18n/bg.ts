@@ -2864,4 +2864,7 @@ export const bg: Record<TranslationKey, string> = {
   "video.subsReviewAnnulla": "Отхвърли",
   "admin.tpl.modificaAltrui": "От {proprietario}: редакторът отваря само вашите проекти.",
   "navbar.download.segniTaglio": "Марки за рязане",
+  "text.composizioni": "Композиции",
+  "text.composizioni.desc": "Текстови комплекси от админ панела: един клик ги поставя на листа, всеки ред остава редактируем.",
+  "text.composizioni.righe": "реда",
 };

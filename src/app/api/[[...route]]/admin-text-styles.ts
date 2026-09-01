@@ -14,6 +14,10 @@ import {
   nomeDuplicato,
   validaJsonStile,
 } from "@/lib/server/stili-testo";
+import {
+  leggiRigheDaCorpo,
+  validaComposizione,
+} from "@/features/editor/utils/composizioni";
 
 // ─────────────────────────────────────────────────────────────────────────────
 // GLI STILI DI TESTO, SCRITTI DALL'ADMIN (voce 245) — sotto /admin come
@@ -29,15 +33,19 @@ const adminTextStyles = new Hono<{ Variables: AdminVariables }>()
   .get("/", async (c) => {
     if (!(await allow(c))) return c.json({ error: "Unauthorized" }, 401);
     try {
-      const presets = rowsOf(
+      const righeStili = rowsOf(
         await db.execute(sql`SELECT * FROM "text_style" ORDER BY "nome" ASC`),
       );
       const coppie = rowsOf(
         await db.execute(sql`SELECT * FROM "font_pairing_db" ORDER BY "nome" ASC`),
       );
-      return c.json({ ok: true, presets, coppie });
+      // Le composizioni (voce 277) viaggiano nella stessa tabella con tipo
+      // proprio: non vanno mischiate ai preset, l'Admin le costruisce altra.
+      const presets = righeStili.filter((r) => r.tipo !== "composizione");
+      const composizioni = righeStili.filter((r) => r.tipo === "composizione");
+      return c.json({ ok: true, presets, coppie, composizioni });
     } catch (e) {
-      return c.json({ ok: false, error: String(e).slice(0, 200), presets: [], coppie: [] });
+      return c.json({ ok: false, error: String(e).slice(0, 200), presets: [], coppie: [], composizioni: [] });
     }
   })
   .post(
@@ -53,6 +61,27 @@ const adminTextStyles = new Hono<{ Variables: AdminVariables }>()
     async (c) => {
       if (!(await allow(c))) return c.json({ error: "Unauthorized" }, 401);
       const { tipo, nome, json } = c.req.valid("json");
+      // Una composizione (voce 277, tranche 2a) non passa da validaJsonStile:
+      // il suo json è { righe: [...] } e le righe vogliono la LORO validazione
+      // — gli errori tornano leggibili all'Admin, non «json non valido».
+      if (tipo === "composizione") {
+        const righe = leggiRigheDaCorpo(json);
+        if (!righe)
+          return c.json({ ok: false, error: "composizione non valida: atteso { righe: [...] }" }, 400);
+        const errori = validaComposizione(righe);
+        if (errori.length)
+          return c.json({ ok: false, error: `composizione non valida: ${errori.join("; ")}` }, 400);
+        const id = idStileNuovo();
+        try {
+          await db.execute(
+            sql`INSERT INTO "text_style" ("id", "tipo", "nome", "json", "origine")
+                VALUES (${id}, 'composizione', ${nome}, ${JSON.stringify({ righe })}, 'admin')`,
+          );
+          return c.json({ ok: true, id });
+        } catch (e) {
+          return c.json({ ok: false, error: String(e).slice(0, 200) }, 500);
+        }
+      }
       const jsonBuono = validaJsonStile(json);
       if (!jsonBuono) return c.json({ ok: false, error: "json non valido" }, 400);
       const id = idStileNuovo();
@@ -143,7 +172,11 @@ const adminTextStyles = new Hono<{ Variables: AdminVariables }>()
         if (trovati.length === 0) return c.json({ ok: false, error: "non trovato" }, 404);
         const riga = trovati[0];
         const nuovoId = idStileNuovo();
-        const tabella = riga.tipo === "preset" ? "text_style" : "font_pairing_db";
+        // La destinazione guarda a cosa CONTIENE la riga, non al suo nome:
+        // solo le coppie abitano font_pairing_db — preset E composizioni
+        // (voce 277) stanno in text_style. Prima una composizione duplicata
+        // finiva nella tabella sbagliata e spariva dalla sua lista.
+        const tabella = riga.tipo === "coppia" ? "font_pairing_db" : "text_style";
         await db.execute(
           sql`INSERT INTO ${sql.raw(`"${tabella}"`)} ("id", "tipo", "nome", "json", "origine", "modificato")
               VALUES (${nuovoId}, ${riga.tipo}, ${nomeDuplicato(riga.nome)}, ${riga.json}, 'admin', true)`,

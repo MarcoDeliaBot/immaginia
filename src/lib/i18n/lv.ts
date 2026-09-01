@@ -2864,4 +2864,7 @@ export const lv: Record<TranslationKey, string> = {
   "video.subsReviewAnnulla": "Atmest",
   "admin.tpl.modificaAltrui": "No {proprietario}: redaktors atver tikai savus projektus.",
   "navbar.download.segniTaglio": "Griešanas atzīmes",
+  "text.composizioni": "Kompozīcijas",
+  "text.composizioni.desc": "Adminā izveidotie tekstu komplekti: viens klikšķis tos uzliek uz lapas, katra rinda paliek rediģējama.",
+  "text.composizioni.righe": "rindas",
 };

@@ -2864,4 +2864,7 @@ export const uk: Record<TranslationKey, string> = {
   "video.subsReviewAnnulla": "Відкинути",
   "admin.tpl.modificaAltrui": "Від {proprietario}: редактор відкриває лише ваші проєкти.",
   "navbar.download.segniTaglio": "Мітки різу",
+  "text.composizioni": "Композиції",
+  "text.composizioni.desc": "Набори тексту з адмінки: один клік — і вони на аркуші, кожен рядок залишається редагованим.",
+  "text.composizioni.righe": "рядки",
 };

@@ -2871,4 +2871,7 @@ export const ja: Record<TranslationKey, string> = {
   "video.subsReviewAnnulla": "破棄",
   "admin.tpl.modificaAltrui": "{proprietario} の所有:エディターで開けるのは自分のプロジェクトだけです。",
   "navbar.download.segniTaglio": "トンボ（切断マーク）",
+  "text.composizioni": "テキスト構成",
+  "text.composizioni.desc": "管理画面で作ったテキストセット：ワンクリックでシートに置け、各行はそのまま編集できます。",
+  "text.composizioni.righe": "行",
 };

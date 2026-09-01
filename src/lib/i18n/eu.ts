@@ -2864,4 +2864,7 @@ export const eu: Record<TranslationKey, string> = {
   "video.subsReviewAnnulla": "Baztertu",
   "admin.tpl.modificaAltrui": "{proprietario} erabiltzailearena: editoreak zure proiekuak bakarrik irekiten ditu.",
   "navbar.download.segniTaglio": "Mozketa-markak",
+  "text.composizioni": "Konposizioak",
+  "text.composizioni.desc": "Adminean sortutako testu-multzoak: klik batek orrialdean jartzen ditu, lerro bakoitza editagarri izaten jarraitzen du.",
+  "text.composizioni.righe": "lerro",
 };

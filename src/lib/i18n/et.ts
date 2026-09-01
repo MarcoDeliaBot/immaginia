@@ -2864,4 +2864,7 @@ export const et: Record<TranslationKey, string> = {
   "video.subsReviewAnnulla": "Loobu",
   "admin.tpl.modificaAltrui": "Kasutajalt {proprietario}: redaktor avab ainult sinu enda projekte.",
   "navbar.download.segniTaglio": "Lõikemärgid",
+  "text.composizioni": "Kompositsioonid",
+  "text.composizioni.desc": "Adminis koostatud tekstikomplektid: üks klõps asetab need lehele, iga rida jääb muudetavaks.",
+  "text.composizioni.righe": "rida",
 };

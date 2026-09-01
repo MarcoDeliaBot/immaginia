@@ -2864,4 +2864,7 @@ export const hu: Record<TranslationKey, string> = {
   "video.subsReviewAnnulla": "Elvetés",
   "admin.tpl.modificaAltrui": "{proprietario} tulajdona: a szerkesztő csak a saját projekteket nyitja meg.",
   "navbar.download.segniTaglio": "Vágójelek",
+  "text.composizioni": "Kompozíciók",
+  "text.composizioni.desc": "Az Adminban készített szövegegyüttesek: egy kattintás a lapra teszi őket, minden sor szerkeszthető marad.",
+  "text.composizioni.righe": "sor",
 };

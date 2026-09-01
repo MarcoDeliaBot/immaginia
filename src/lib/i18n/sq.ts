@@ -2861,4 +2861,7 @@ export const sq: Record<TranslationKey, string> = {
   "video.subsReviewAnnulla": "Hidh poshtë",
   "admin.tpl.modificaAltrui": "Nga {proprietario}: redaktuesi hap vetëm projektet e tua.",
   "navbar.download.segniTaglio": "Shenjat e prerjes",
+  "text.composizioni": "Kompozicionet",
+  "text.composizioni.desc": "Setet e tekstit të ndërtuara në Admin: një klikim i vendos në fletë, çdo rresht mbetet i redaktueshëm.",
+  "text.composizioni.righe": "rreshta",
 };

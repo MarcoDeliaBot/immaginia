@@ -2864,4 +2864,7 @@ export const nl: Record<TranslationKey, string> = {
   "video.subsReviewAnnulla": "Verwerpen",
   "admin.tpl.modificaAltrui": "Van {proprietario}: de editor opent alleen je eigen projecten.",
   "navbar.download.segniTaglio": "Snijmarken",
+  "text.composizioni": "Composities",
+  "text.composizioni.desc": "In de Admin gebouwde tekstsets: één klik zet ze op het vel, elke regel blijft bewerkbaar.",
+  "text.composizioni.righe": "regels",
 };

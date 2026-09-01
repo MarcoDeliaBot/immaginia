@@ -2864,4 +2864,7 @@ export const is: Record<TranslationKey, string> = {
   "video.subsReviewAnnulla": "Fleygja",
   "admin.tpl.modificaAltrui": "Frá {proprietario}: ritillinn opnar aðeins eigin verkefni.",
   "navbar.download.segniTaglio": "Skurðmerki",
+  "text.composizioni": "Samsetningar",
+  "text.composizioni.desc": "Textasett gerð í Admin: einn smellur setur þau á blaðið, hver lína er breytileg.",
+  "text.composizioni.righe": "línur",
 };

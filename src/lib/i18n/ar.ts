@@ -2871,4 +2871,7 @@ export const ar: Record<TranslationKey, string> = {
   "video.subsReviewAnnulla": "تجاهل",
   "admin.tpl.modificaAltrui": "من {proprietario}: المحرر يفتح مشاريعك أنت فقط.",
   "navbar.download.segniTaglio": "علامات القص",
+  "text.composizioni": "تركيبات النص",
+  "text.composizioni.desc": "مجموعات نصية أُنشئت في لوحة الإدارة: نقرة واحدة تضعها على الصفحة، وكل سطر يبقى قابلاً للتعديل.",
+  "text.composizioni.righe": "أسطر",
 };

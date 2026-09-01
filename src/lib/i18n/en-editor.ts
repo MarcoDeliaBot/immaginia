@@ -1048,4 +1048,7 @@ export const enEditor = {
   "animate.kind.rimbalzo": "Bounce",
   "animate.duration": "Duration",
   "media.tab.music": "Music",
+  "text.composizioni": "Compositions",
+  "text.composizioni.desc": "Text sets built in the Admin: one click puts them on the sheet, every line stays editable.",
+  "text.composizioni.righe": "lines",
 } as const;
