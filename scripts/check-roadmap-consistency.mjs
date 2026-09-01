@@ -4887,7 +4887,6 @@ const CODA_CANONICA = [
 
   // 30/8: decisione di Marco dopo la segnalazione della riga PSD doppia — resta
   // la riga con l'icona a livelli, il PSD diventa PRO con la corona stile Canva.
-  { voce: 276, nome: "export psd solo pro corona", stato: "Export PSD solo PRO, con la corona", pubblica: null },
   // 30/8: le composizioni di testo a piu' livelli volute da Marco (mini-loghi,
   // titoli composti) — costruite dall'Admin, applicate nel pannello Testo.
   { voce: 277, nome: "composizioni testo multilivello", stato: "Composizioni di testo a più livelli: mini-loghi e titoli composti", pubblica: null },
@@ -4904,8 +4903,6 @@ const CODA_CANONICA = [
   // 286, 287), quattro decisioni di Marco (288, 289, 290, 291) e la 283, che e' la
   // ristrutturazione del registro stesso. Tutte `pubblica: null`: sono difetti e
   // decisioni interne, non promesse a chi usa Immaginia.
-  { voce: 279, nome: "admin modifica contenuto 404", stato: "Admin: «Modifica contenuto» apre un 404 sui template di altri", pubblica: null },
-  { voce: 280, nome: "clona proprietario sbagliato", stato: "«Clona» consegna il clone al proprietario dell'originale", pubblica: null },
   { voce: 281, nome: "quattro rosse client trascrizione", stato: "Quattro prove rosse nel client di trascrizione: il timer che non tiene sveglio il ciclo", pubblica: null },
   { voce: 283, nome: "registro cartella una voce un file", stato: "Il registro diventa una cartella: una voce, un file", pubblica: null },
   { voce: 284, nome: "contratto modelli ai revisioni impronte", stato: "Il contratto dei modelli AI: revisioni fissate e impronte per tutti e cinque", pubblica: null },

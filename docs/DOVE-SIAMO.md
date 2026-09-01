@@ -27,7 +27,7 @@
 
 | Totale attivo | Non iniziate | Parziali | In lavorazione | Bloccate | Posso farle io | Condivise/esterne |
 |---:|---:|---:|---:|---:|---:|---:|
-| **134** | **37** | **76** | **2** | **19** | **93** | **41** |
+| **131** | **34** | **76** | **2** | **19** | **90** | **41** |
 
 ## Lista operativa completa, in ordine di priorità
 
@@ -152,24 +152,21 @@
 | **117** | 🔴 **NON INIZIATA** | 🤖 Io | **269** | **Le app dell'Hub: nucleo condiviso e roadmap successive — *dalla ricerca app dell'operatore, 30/8*** | Stato: 🔴 NON INIZIATA — contiene le decisioni di architettura di Marco. Tipi: 📋 piano · 🤝 collaborazione. Boards/Moodboard (Excalidraw vs template nostro), Brief creativo (Yjs+Y-Sweet vs Hocuspocus — WebSocket… |
 | **118** | 🟡 **PARZIALE** | 🤖 Io | **264** | **Admin, stili di testo: anteprima in tempo reale e sezione collassabile — *IMPORTANTISSIMO, da Marco il 30/8 con screenshot*** | Nell'editor dello stile (admin-text-styles-section.tsx): anteprima live di titolo e corpo con i font self-hosted veri aggiornata a ogni modifica (idealmente con campi strutturati: select font, pesi, color picker,… |
 | **119** | 🟡 **PARZIALE** | 🤖 Io | **271** | **FreeFrame: revisione video self-hosted, servizio separato — *decisione di Marco il 30/8: si installa ora, lo fa Claude Code*** | Stato: 🔴 NON INIZIATA. Tipi: ✨ nuova implementazione · 🎬 video · 🤝 collaborazione. Deploy self-hosted di FreeFrame (MIT) come servizio ISOLATO (niente dentro il monolite: se si rompe, Immaginia non sa nemmeno chi è),… |
-| **120** | 🔴 **NON INIZIATA** | 🤖 Io | **276** | **Export PSD solo PRO, con la corona — *deciso da Marco il 30/8*** | Col beta aperta il server dice «attivo» a tutti: la corona non si vede e il PSD resta aperto, com'è già per i template Pro — quando la beta si chiude il cancello si stringe da solo. |
-| **121** | 🔴 **NON INIZIATA** | 🤖 Io | **277** | **Composizioni di testo a più livelli — *volute da Marco*** | Si costruisce dall'Admin accanto agli stili di testo esistenti (admin-text-styles-section.tsx, rotte admin-text-styles.ts) e viaggia sugli stessi binari delle voci 192/264 (json valido, anteprima vera, ripiego dichiarato… |
-| **122** | 🔴 **NON INIZIATA** | 🤖 Io | **278** | **Musica: riga viva e barra di progresso — *chiesta da Marco il 31/8*** | Criteri: nessun nuovo state globale, l'effetto sparisce in pausa (resta un bordo tenue), il seek non fa partire download nuovi. |
-| **123** | 🔴 **NON INIZIATA** | 🤖 Io | **279** | **Admin: «Modifica contenuto» apre un 404 — *difetto vivo, misurato il 31/8*** | Prove: e2e a due utenti — l'admin apre il catalogo, il pulsante non c'è sui template altrui, c'è sui suoi; unitaria sulla rotta che il 404 resta per chi non possiede. |
-| **124** | 🔴 **NON INIZIATA** | 🤖 Io | **280** | **«Clona» consegna il clone al proprietario sbagliato — *difetto vivo, misurato il 31/8*** | Il clone resta dell'altro, quindi si riapre lo stesso 404 della voce 279: oggi, per un template non suo, l'Admin non ha nessuna strada che funzioni — né modificare, né clonare. |
-| **125** | 🔴 **NON INIZIATA** | 🤖 Io | **289** | **Premi: due riscossioni in parallelo passano entrambe — *misurata l'1/9*** | Oggi non costa perché i pagamenti sono spenti: va chiusa prima di riaccenderli, ed è la decisione già presa da Marco il 31/8. |
-| **126** | 🔴 **NON INIZIATA** | 🤖 Io | **281** | **Quattro rosse nel client di trascrizione — *dalla voce 256, misurate su main il 31/8*** | Stato: 🔴 NON INIZIATA. Tipi: 🐞 difetto · 🧪 prove. Quattro prove rosse stabili in 3 giri su 3 su main, arrivate con la voce 256 fusa il 31/8. ⚠️ È un difetto solo, non quattro: src/features/.../whisper-client.ts:76 usa… |
-| **127** | 🔴 **NON INIZIATA** | 🤖 Io | **283** | **Il registro diventa una cartella: una voce, un file — *decisa da Marco il 1/9*** | La parte delicata è il giudice (scripts/check-roadmap-consistency.mjs, 6.934 righe): va riscritto, non ritoccato, e non va dato a un esecutore esterno. |
-| **128** | 🔴 **NON INIZIATA** | 🤖 Io | **284** | **Il contratto dei modelli AI è rotto — *cancello passato a rosso il 31/8*** | Stato: 🔴 NON INIZIATA. Tipi: 🐞 difetto · 🔒 integrità. Il budget *«modelli AI: build, revisioni o impronte non rispettano il contratto»* era PASS alle 19:40 e FAIL alle 22:20 dopo un build da zero — quindi non è un… |
-| **129** | 🔴 **NON INIZIATA** | 🤖 Io | **285** | **Il # fail mente — la REGOLA 23 da scrivere in CLAUDE.md — *scoperto l'1/9*** | Cura in due pezzi: (1) la regola 23 in CLAUDE.md — si contano i not ok per nome, mai il # fail; (2) un piccolo lettore di TAP che somma fail e cancelled e fa rosso il comando, così la regola ha un esecutore e non resta… |
-| **130** | 🔴 **NON INIZIATA** | 🤖 Io | **287** | **Sei stringhe inglesi fuori dal dizionario — *segnalate da Marco il 31/8*** | «Failed to fetch project», «Back to Home» e cinque throw new Error(...) scritti a mano fuori dal dizionario — l'utente italiano legge inglese quando qualcosa va storto, cioè nel momento peggiore. |
-| **131** | 🔴 **NON INIZIATA** | 🤖 Io | **286** | **Prova ballerina: tests/planner-theme-transfer.test.ts — *misurata su main, mai indagata*** | Stato: 🔴 NON INIZIATA. Tipi: 🐞 difetto · 🧪 prove. Rossa in 1 giro su 3, e nel giro rosso spariscono 21 prove dal conteggio (5.336 invece di 5.357): non è una prova che fallisce, è un worker che muore e si porta via il… |
-| **132** | 🔴 **NON INIZIATA** | 🤖 Io | **291** | **La corona Pro va sul CMYK, non sul PDF da stampa — *decisa da Marco l'1/9*** | Decisione di Marco dell'1/9: la corona va su CMYK. |
-| **133** | 🔴 **NON INIZIATA** | 🤖 Io | **290** | **Pannello Scarica: Digitale ⇄ Stampa, profilo colore, avanzate — *dal confronto col pannello Canva, Marco l'1/9*** | In ordine di valore: (1) preimpostazioni Digitale ⇄ Stampa, che unificano «Documento PDF» e «PDF da stampa»; (2) profilo colore RGB ⇄ CMYK, che oggi non esiste ed è ciò che separa un file «per la stampa» da uno vero; (3)… |
-| **134** | 🔴 **NON INIZIATA** | 🤖 Io | **288** | **Formati personalizzati anche in cm — *chiesta da Marco il 31/8*** | Stato: 🔴 NON INIZIATA — SERVE UNA DECISIONE DI MARCO PRIMA DI PARTIRE. |
+| **120** | 🔴 **NON INIZIATA** | 🤖 Io | **277** | **Composizioni di testo a più livelli — *volute da Marco*** | Si costruisce dall'Admin accanto agli stili di testo esistenti (admin-text-styles-section.tsx, rotte admin-text-styles.ts) e viaggia sugli stessi binari delle voci 192/264 (json valido, anteprima vera, ripiego dichiarato… |
+| **121** | 🔴 **NON INIZIATA** | 🤖 Io | **278** | **Musica: riga viva e barra di progresso — *chiesta da Marco il 31/8*** | Criteri: nessun nuovo state globale, l'effetto sparisce in pausa (resta un bordo tenue), il seek non fa partire download nuovi. |
+| **122** | 🔴 **NON INIZIATA** | 🤖 Io | **289** | **Premi: due riscossioni in parallelo passano entrambe — *misurata l'1/9*** | Oggi non costa perché i pagamenti sono spenti: va chiusa prima di riaccenderli, ed è la decisione già presa da Marco il 31/8. |
+| **123** | 🔴 **NON INIZIATA** | 🤖 Io | **281** | **Quattro rosse nel client di trascrizione — *dalla voce 256, misurate su main il 31/8*** | Stato: 🟡 CONSEGNATA SUL RAMO, aspetta la fusione. Ramo gemello/281-prova-trascrizione (754a1b03), incarico 23. ⚠️ La diagnosi ereditata era sbagliata a metà: il timer unref è reale, ma il difetto è nella PROVA, non nel… |
+| **124** | 🔴 **NON INIZIATA** | 🤖 Io | **283** | **Il registro diventa una cartella: una voce, un file — *decisa da Marco il 1/9*** | La parte delicata è il giudice (scripts/check-roadmap-consistency.mjs, 6.934 righe): va riscritto, non ritoccato, e non va dato a un esecutore esterno. |
+| **125** | 🔴 **NON INIZIATA** | 🤖 Io | **284** | **Il contratto dei modelli AI è rotto — *cancello passato a rosso il 31/8*** | Stato: 🔴 NON INIZIATA. Tipi: 🐞 difetto · 🔒 integrità. Il budget *«modelli AI: build, revisioni o impronte non rispettano il contratto»* era PASS alle 19:40 e FAIL alle 22:20 dopo un build da zero — quindi non è un… |
+| **126** | 🔴 **NON INIZIATA** | 🤖 Io | **285** | **Il # fail mente — la REGOLA 23 da scrivere in CLAUDE.md — *scoperto l'1/9*** | Cura in due pezzi: (1) la regola 23 in CLAUDE.md — si contano i not ok per nome, mai il # fail; (2) un piccolo lettore di TAP che somma fail e cancelled e fa rosso il comando, così la regola ha un esecutore e non resta… |
+| **127** | 🔴 **NON INIZIATA** | 🤖 Io | **287** | **Sei stringhe inglesi fuori dal dizionario — *segnalate da Marco il 31/8*** | «Failed to fetch project», «Back to Home» e cinque throw new Error(...) scritti a mano fuori dal dizionario — l'utente italiano legge inglese quando qualcosa va storto, cioè nel momento peggiore. |
+| **128** | 🔴 **NON INIZIATA** | 🤖 Io | **286** | **Prova ballerina: tests/planner-theme-transfer.test.ts — *misurata su main, mai indagata*** | Stato: 🔴 NON INIZIATA. Tipi: 🐞 difetto · 🧪 prove. Rossa in 1 giro su 3, e nel giro rosso spariscono 21 prove dal conteggio (5.336 invece di 5.357): non è una prova che fallisce, è un worker che muore e si porta via il… |
+| **129** | 🔴 **NON INIZIATA** | 🤖 Io | **291** | **La corona Pro va sul CMYK, non sul PDF da stampa — *decisa da Marco l'1/9*** | Decisione di Marco dell'1/9: la corona va su CMYK. |
+| **130** | 🔴 **NON INIZIATA** | 🤖 Io | **290** | **Pannello Scarica: Digitale ⇄ Stampa, profilo colore, avanzate — *dal confronto col pannello Canva, Marco l'1/9*** | In ordine di valore: (1) preimpostazioni Digitale ⇄ Stampa, che unificano «Documento PDF» e «PDF da stampa»; (2) profilo colore RGB ⇄ CMYK, che oggi non esiste ed è ciò che separa un file «per la stampa» da uno vero; (3)… |
+| **131** | 🔴 **NON INIZIATA** | 🤖 Io | **288** | **Formati personalizzati anche in cm — *chiesta da Marco il 31/8*** | Stato: 🔴 NON INIZIATA — SERVE UNA DECISIONE DI MARCO PRIMA DI PARTIRE. |
 
 <details>
-<summary><strong>Apri i dettagli completi delle 134 attività</strong></summary>
+<summary><strong>Apri i dettagli completi delle 131 attività</strong></summary>
 
 ### 1 · 132 · Modalità giorno/notte unica in tutto il sito — *chiesta da Marco il 13/8 dopo il collaudo di /roadmap*
 
@@ -1391,17 +1388,7 @@
 
 ---
 
-### 120 · 276 · Export PSD solo PRO, con la corona — *deciso da Marco il 30/8*
-
-**🔴 NON INIZIATA** · **🤖 Io**
-
-**Prossimo passo:** Col beta aperta il server dice «attivo» a tutti: la corona non si vede e il PSD resta aperto, com'è già per i template Pro — quando la beta si chiude il cancello si stringe da solo.
-
-**Confine completo:** Stato: 🔴 NON INIZIATA. Tipi: ✨ nuova implementazione · 🔒 riservata agli abbonati. Una sola riga PSD nel menu Esporta (icona a livelli, toast, caricamento pigro — la voce 240); l'altra (icona documento, senza feedback) esce. Corona stile Canva sulle righe riservate, il permesso deciso da usePaywall: puoAprire (i permessi li dice il server, qui non si ricalcolano — la regola è scritta nell'hook). ⚠️ Col beta aperta il server dice «attivo» a tutti: la corona non si vede e il PSD resta aperto, com'è già per i template Pro — quando la beta si chiude il cancello si stringe da solo. Criteri: una riga PSD sola, corona per chi è bloccato, clic → paywall esistente, nessun ricalcolo locale dei permessi. Prove: e2e a due stati (bloccato: corona + paywall, niente download; dentro: niente corona + download con toast) + prova che nel menu Esporta non ci sono due righe con la stessa etichetta. ⚠️ AGGIORNAMENTO 1/9, misurato: la cura esiste su gemello/276-psd-pro (56c3dd97) e NON è fusa (merge-base --is-ancestor → esito 1). E la guardia anti-doppioni fusa il 31/8 (44241048) tollera esplicitamente proprio questo doppione in TOLLERANZE righe 127-132: il cancello è verde perché il doppione è nella lista dei perdonati, non perché non ci sia. Prima di chiudere la voce va tolta la tolleranza, altrimenti il cancello continuerà a dire di sì a una riga doppia.
-
----
-
-### 121 · 277 · Composizioni di testo a più livelli — *volute da Marco*
+### 120 · 277 · Composizioni di testo a più livelli — *volute da Marco*
 
 **🔴 NON INIZIATA** · **🤖 Io**
 
@@ -1411,7 +1398,7 @@
 
 ---
 
-### 122 · 278 · Musica: riga viva e barra di progresso — *chiesta da Marco il 31/8*
+### 121 · 278 · Musica: riga viva e barra di progresso — *chiesta da Marco il 31/8*
 
 **🔴 NON INIZIATA** · **🤖 Io**
 
@@ -1421,27 +1408,7 @@
 
 ---
 
-### 123 · 279 · Admin: «Modifica contenuto» apre un 404 — *difetto vivo, misurato il 31/8*
-
-**🔴 NON INIZIATA** · **🤖 Io**
-
-**Prossimo passo:** Prove: e2e a due utenti — l'admin apre il catalogo, il pulsante non c'è sui template altrui, c'è sui suoi; unitaria sulla rotta che il 404 resta per chi non possiede.
-
-**Confine completo:** Stato: 🔴 NON INIZIATA — È VIVA IN PRODUZIONE. Tipi: 🐞 difetto · 🔒 Admin. La voce 275 è fusa il 31/8 (5cf797c5) e pubblicata: il pulsante «Modifica contenuto» dell'Admin porta a /editor/<id> e la rotta risponde 404 su ogni template che non appartiene all'amministratore. Misurato dal vivo, non dedotto: GET /api/projects/:id 404, GET /api/preferenze/tema 200 (quindi la sessione è valida), GET /api/projects/templates/:id 200 (quindi la riga esiste). La causa è una sola riga: il filtro eq(projects.userId, auth.token.id) dentro la WHERE di src/app/api/[[...route]]/projects.ts:971. ⚠️ Non è la voce 192: quella riguarda i predefiniti nati nel file, che in Admin non compaiono nemmeno. Strada scelta da Marco: l'Admin non offre l'azione dove non può mantenerla — un file solo, src/app/admin/admin-templates-section.tsx:128-129, 514. Criteri: nessun percorso dell'Admin porta a un 404; la rotta non viene allargata (chi non possiede un progetto continua a non vederlo). Prove: e2e a due utenti — l'admin apre il catalogo, il pulsante non c'è sui template altrui, c'è sui suoi; unitaria sulla rotta che il 404 resta per chi non possiede.
-
----
-
-### 124 · 280 · «Clona» consegna il clone al proprietario sbagliato — *difetto vivo, misurato il 31/8*
-
-**🔴 NON INIZIATA** · **🤖 Io**
-
-**Prossimo passo:** Il clone resta dell'altro, quindi si riapre lo stesso 404 della voce 279: oggi, per un template non suo, l'Admin non ha nessuna strada che funzioni — né modificare, né clonare.
-
-**Confine completo:** Stato: 🔴 NON INIZIATA — È VIVA IN PRODUZIONE. Tipi: 🐞 difetto · 🔒 Admin. Il confirm dice *«per lavorare su una copia usa Clona»*, ma clonaTemplate scrive il clone col proprietario dell'originale (src/lib/server/admin-template-avanzata.ts:119-123, 148, 161). Il clone resta dell'altro, quindi si riapre lo stesso 404 della voce 279: oggi, per un template non suo, l'Admin non ha nessuna strada che funzioni — né modificare, né clonare. Il messaggio del confirm promette un'uscita che non esiste. ✅ Deciso da Marco il 1/9: il clone va a CHI LO CLONA. Criteri: dopo il clone l'amministratore apre la copia senza 404; il catalogo pubblico non cambia (il clone nasce non pubblicato); l'originale resta intatto e del suo proprietario. Prove: unitaria sul proprietario scritto nel clone, e2e che clona e apre, e una prova negativa che l'originale non ha cambiato padrone.
-
----
-
-### 125 · 289 · Premi: due riscossioni in parallelo passano entrambe — *misurata l'1/9*
+### 122 · 289 · Premi: due riscossioni in parallelo passano entrambe — *misurata l'1/9*
 
 **🔴 NON INIZIATA** · **🤖 Io**
 
@@ -1451,17 +1418,17 @@
 
 ---
 
-### 126 · 281 · Quattro rosse nel client di trascrizione — *dalla voce 256, misurate su main il 31/8*
+### 123 · 281 · Quattro rosse nel client di trascrizione — *dalla voce 256, misurate su main il 31/8*
 
 **🔴 NON INIZIATA** · **🤖 Io**
 
-**Prossimo passo:** Stato: 🔴 NON INIZIATA. Tipi: 🐞 difetto · 🧪 prove. Quattro prove rosse stabili in 3 giri su 3 su main, arrivate con la voce 256 fusa il 31/8. ⚠️ È un difetto solo, non quattro: src/features/.../whisper-client.ts:76 usa…
+**Prossimo passo:** Stato: 🟡 CONSEGNATA SUL RAMO, aspetta la fusione. Ramo gemello/281-prova-trascrizione (754a1b03), incarico 23. ⚠️ La diagnosi ereditata era sbagliata a metà: il timer unref è reale, ma il difetto è nella PROVA, non nel…
 
-**Confine completo:** Stato: 🔴 NON INIZIATA. Tipi: 🐞 difetto · 🧪 prove. Quattro prove rosse stabili in 3 giri su 3 su main, arrivate con la voce 256 fusa il 31/8. ⚠️ È un difetto solo, non quattro: src/features/.../whisper-client.ts:76 usa AbortSignal.timeout(), il cui timer è unref e non tiene sveglio il ciclo degli eventi — il processo esce e il ciclo uccide le prove in attesa. Le altre tre sono sane: 3/3 verdi eseguite da sole. Cura di tre righe, già verificata in isolamento. ⚠️ Si legge insieme alla voce 285: il file dichiara # fail 0 con quattro not ok sotto, perché node conta come cancelled una prova uccisa dal ciclo. Criteri: 4/4 verdi in 3 giri consecutivi, e il conteggio letto dai nomi delle prove, mai da # fail. Prove: le quattro esistenti più una controprova che rimettendo AbortSignal.timeout() tornano rosse.
+**Confine completo:** Stato: 🟡 CONSEGNATA SUL RAMO, aspetta la fusione. Ramo gemello/281-prova-trascrizione (754a1b03), incarico 23. ⚠️ La diagnosi ereditata era sbagliata a metà: il timer unref è reale, ma il difetto è nella PROVA, non nel client — in produzione il socket vero è ref e il timeout scatta, e AbortSignal.timeout() è usato 24 volte nel repo senza che le altre 23 producano rosse. Curata la prova (un timer ref che simula il socket, pulito all'abort); whisper-client.ts non toccato. Verificato dal Cervello, non creduto: un file +10/−1, src/ e registro a zero file, e tre giri miei 6/6 verdi (esiti 0/0/0). Controprova di ZCode: col client rotto la prova torna rossa. Tipi: 🐞 difetto · 🧪 prove. Quattro prove rosse stabili in 3 giri su 3 su main, arrivate con la voce 256 fusa il 31/8. ⚠️ È un difetto solo, non quattro: src/features/.../whisper-client.ts:76 usa AbortSignal.timeout(), il cui timer è unref e non tiene sveglio il ciclo degli eventi — il processo esce e il ciclo uccide le prove in attesa. Le altre tre sono sane: 3/3 verdi eseguite da sole. Cura di tre righe, già verificata in isolamento. ⚠️ Si legge insieme alla voce 285: il file dichiara # fail 0 con quattro not ok sotto, perché node conta come cancelled una prova uccisa dal ciclo. Criteri: 4/4 verdi in 3 giri consecutivi, e il conteggio letto dai nomi delle prove, mai da # fail. Prove: le quattro esistenti più una controprova che rimettendo AbortSignal.timeout() tornano rosse.
 
 ---
 
-### 127 · 283 · Il registro diventa una cartella: una voce, un file — *decisa da Marco il 1/9*
+### 124 · 283 · Il registro diventa una cartella: una voce, un file — *decisa da Marco il 1/9*
 
 **🔴 NON INIZIATA** · **🤖 Io**
 
@@ -1471,7 +1438,7 @@
 
 ---
 
-### 128 · 284 · Il contratto dei modelli AI è rotto — *cancello passato a rosso il 31/8*
+### 125 · 284 · Il contratto dei modelli AI è rotto — *cancello passato a rosso il 31/8*
 
 **🔴 NON INIZIATA** · **🤖 Io**
 
@@ -1481,7 +1448,7 @@
 
 ---
 
-### 129 · 285 · Il # fail mente — la REGOLA 23 da scrivere in CLAUDE.md — *scoperto l'1/9*
+### 126 · 285 · Il # fail mente — la REGOLA 23 da scrivere in CLAUDE.md — *scoperto l'1/9*
 
 **🔴 NON INIZIATA** · **🤖 Io**
 
@@ -1491,7 +1458,7 @@
 
 ---
 
-### 130 · 287 · Sei stringhe inglesi fuori dal dizionario — *segnalate da Marco il 31/8*
+### 127 · 287 · Sei stringhe inglesi fuori dal dizionario — *segnalate da Marco il 31/8*
 
 **🔴 NON INIZIATA** · **🤖 Io**
 
@@ -1501,7 +1468,7 @@
 
 ---
 
-### 131 · 286 · Prova ballerina: tests/planner-theme-transfer.test.ts — *misurata su main, mai indagata*
+### 128 · 286 · Prova ballerina: tests/planner-theme-transfer.test.ts — *misurata su main, mai indagata*
 
 **🔴 NON INIZIATA** · **🤖 Io**
 
@@ -1511,7 +1478,7 @@
 
 ---
 
-### 132 · 291 · La corona Pro va sul CMYK, non sul PDF da stampa — *decisa da Marco l'1/9*
+### 129 · 291 · La corona Pro va sul CMYK, non sul PDF da stampa — *decisa da Marco l'1/9*
 
 **🔴 NON INIZIATA** · **🤖 Io**
 
@@ -1521,7 +1488,7 @@
 
 ---
 
-### 133 · 290 · Pannello Scarica: Digitale ⇄ Stampa, profilo colore, avanzate — *dal confronto col pannello Canva, Marco l'1/9*
+### 130 · 290 · Pannello Scarica: Digitale ⇄ Stampa, profilo colore, avanzate — *dal confronto col pannello Canva, Marco l'1/9*
 
 **🔴 NON INIZIATA** · **🤖 Io**
 
@@ -1531,7 +1498,7 @@
 
 ---
 
-### 134 · 288 · Formati personalizzati anche in cm — *chiesta da Marco il 31/8*
+### 131 · 288 · Formati personalizzati anche in cm — *chiesta da Marco il 31/8*
 
 **🔴 NON INIZIATA** · **🤖 Io**
 
@@ -1694,11 +1661,12 @@ posizione a ciò che resta da fare.
 | ✅ **COMPLETATA** | **X96** | **n8n self-hosted disponibile** | Istanza nostra attiva su n8n.primisugoogle.com; l'hosting non è più un blocco per le automazioni. |
 
 <details>
-<summary><strong>Apri lo storico completo delle 140 consegne e release</strong></summary>
+<summary><strong>Apri lo storico completo delle 141 consegne e release</strong></summary>
 
 Lo storico non è una seconda coda: documenta le consegne precedenti, dalla più
 recente alla più antica. Il dettaglio e le prove restano in `ROADMAP.md`.
 
+- ✅ 1 SETTEMBRE, pomeriggio — tre voci chiuse perché erano già curate, e la 281 consegnata
 - ✅ 1 SETTEMBRE — il registro deduplicato, il box riconciliato, e quattordici voci scritte
 - ✅ 31 AGOSTO — cinque voci consegnate e fuse registrate come chiuse (169, 115, 170, 263, 267)
 - ✅ 31 AGOSTO — bonifica roadmap v2 (Claude Code, incarico docs/PROMPT-CLAUDE-CODE-BONIFICA-ROADMAP-2.md)
