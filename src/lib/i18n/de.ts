@@ -2862,4 +2862,5 @@ export const de: Record<TranslationKey, string> = {
   "video.subsReviewConferma": "Auf die Untertitel anwenden",
   "video.subsReviewAnnulla": "Verwerfen",
   "admin.tpl.modificaAltrui": "Von {proprietario}: Der Editor öffnet nur deine eigenen Projekte.",
+  "navbar.download.segniTaglio": "Beschnittmarken",
 };

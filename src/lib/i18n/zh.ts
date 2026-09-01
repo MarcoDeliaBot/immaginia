@@ -2869,4 +2869,5 @@ export const zh: Record<TranslationKey, string> = {
   "video.subsReviewConferma": "应用到字幕",
   "video.subsReviewAnnulla": "丢弃",
   "admin.tpl.modificaAltrui": "来自 {proprietario}：编辑器只能打开你自己的项目。",
+  "navbar.download.segniTaglio": "裁切标记",
 };

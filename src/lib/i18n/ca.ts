@@ -2862,4 +2862,5 @@ export const ca: Record<TranslationKey, string> = {
   "video.subsReviewConferma": "Aplica als subtítols",
   "video.subsReviewAnnulla": "Descarta",
   "admin.tpl.modificaAltrui": "De {proprietario}: l'editor només obre els projectes teus.",
+  "navbar.download.segniTaglio": "Marques de tall",
 };

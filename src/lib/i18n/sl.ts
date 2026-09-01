@@ -2862,4 +2862,5 @@ export const sl: Record<TranslationKey, string> = {
   "video.subsReviewConferma": "Uporabi za podnapise",
   "video.subsReviewAnnulla": "Zavrži",
   "admin.tpl.modificaAltrui": "Od {proprietario}: urejevalnik odpira samo lastne projekte.",
+  "navbar.download.segniTaglio": "Rezalne oznake",
 };

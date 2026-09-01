@@ -2862,4 +2862,5 @@ export const el: Record<TranslationKey, string> = {
   "video.subsReviewConferma": "Εφαρμογή στους υπότιτλους",
   "video.subsReviewAnnulla": "Απόρριψη",
   "admin.tpl.modificaAltrui": "Από {proprietario}: ο επεξεργαστής ανοίγει μόνο τα δικά σας έργα.",
+  "navbar.download.segniTaglio": "Σημάδια κοπής",
 };

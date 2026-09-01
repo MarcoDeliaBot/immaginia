@@ -2862,4 +2862,5 @@ export const be: Record<TranslationKey, string> = {
   "video.subsReviewConferma": "Ужыць да субтытраў",
   "video.subsReviewAnnulla": "Адкінуць",
   "admin.tpl.modificaAltrui": "Ад {proprietario}: рэдактар адкрывае толькі ўласныя праекты.",
+  "navbar.download.segniTaglio": "Меткі разу",
 };

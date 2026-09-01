@@ -2859,4 +2859,5 @@ export const ru: Record<TranslationKey, string> = {
   "video.subsReviewConferma": "Применить к субтитрам",
   "video.subsReviewAnnulla": "Отменить",
   "admin.tpl.modificaAltrui": "От {proprietario}: редактор открывает только ваши проекты.",
+  "navbar.download.segniTaglio": "Метки реза",
 };

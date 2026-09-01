@@ -2862,4 +2862,5 @@ export const lt: Record<TranslationKey, string> = {
   "video.subsReviewConferma": "Taikyti subtitrams",
   "video.subsReviewAnnulla": "Atmesti",
   "admin.tpl.modificaAltrui": "Nuo {proprietario}: rengyklė atveria tik savo projektus.",
+  "navbar.download.segniTaglio": "Kirpimo žymės",
 };

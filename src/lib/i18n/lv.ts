@@ -2862,4 +2862,5 @@ export const lv: Record<TranslationKey, string> = {
   "video.subsReviewConferma": "Piemērot subtitriem",
   "video.subsReviewAnnulla": "Atmest",
   "admin.tpl.modificaAltrui": "No {proprietario}: redaktors atver tikai savus projektus.",
+  "navbar.download.segniTaglio": "Griešanas atzīmes",
 };

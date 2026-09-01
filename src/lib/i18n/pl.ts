@@ -2862,4 +2862,5 @@ export const pl: Record<TranslationKey, string> = {
   "video.subsReviewConferma": "Zastosuj do napisów",
   "video.subsReviewAnnulla": "Odrzuć",
   "admin.tpl.modificaAltrui": "Od {proprietario}: edytor otwiera tylko własne projekty.",
+  "navbar.download.segniTaglio": "Znaczniki cięcia",
 };

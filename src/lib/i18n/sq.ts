@@ -2859,4 +2859,5 @@ export const sq: Record<TranslationKey, string> = {
   "video.subsReviewConferma": "Apliko nënë tituj",
   "video.subsReviewAnnulla": "Hidh poshtë",
   "admin.tpl.modificaAltrui": "Nga {proprietario}: redaktuesi hap vetëm projektet e tua.",
+  "navbar.download.segniTaglio": "Shenjat e prerjes",
 };

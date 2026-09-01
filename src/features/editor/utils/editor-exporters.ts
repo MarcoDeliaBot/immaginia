@@ -40,7 +40,13 @@ export interface Exporters {
   saveJpg: (filename?: string) => void;
   /** Torna `false` se il browser non sa produrre WebP: vedi la nota su `saveWebp`. */
   saveWebp: (filename?: string) => boolean;
-  savePdf: (filename?: string, variant?: "standard" | "stampa") => Promise<void>;
+  savePdf: (
+    filename?: string,
+    variant?: "standard" | "stampa",
+    /** VOCE 19 (pezzo 3): segni di taglio — hanno senso solo in stampa e solo
+     * con bleed attivo; il margine lo misura il rettangolo di bleed in tela. */
+    opzioni?: { segniTaglio?: boolean },
+  ) => Promise<void>;
   savePsd: (filename?: string) => Promise<void>;
   saveGif: (filename?: string) => Promise<void>;
   savePptx: (filename?: string) => Promise<void>;
@@ -259,8 +265,29 @@ export const createExporters = (ctx: ExporterCtx): Exporters => {
   const savePdf = async (
     filename?: string,
     variant: "standard" | "stampa" = "standard",
+    opzioni?: { segniTaglio?: boolean },
   ) => {
     const multiplier = variant === "stampa" ? 3 : 1;
+    // VOCE 19 (pezzo 3): il margine dei segni È il bleed già in tela (voce
+    // 267): il rettangolo-guida attorno al foglio ne porta la misura, e dalla
+    // sua larghezza la si ricava — nessuno stato nuovo, nessuna sincronizzazione.
+    const rettBleed = canvas
+      .getObjects()
+      .find((o) => (o as { bleed?: boolean }).bleed) as fabric.Rect | undefined;
+    const foglio = getWorkspace() as fabric.Rect;
+    const bleedPx =
+      variant === "stampa" && rettBleed && foglio
+        ? Math.max(
+            0,
+            Math.round(
+              ((rettBleed.width ?? 0) * (rettBleed.scaleX ?? 1) -
+                (foglio.width ?? 0) * (foglio.scaleX ?? 1)) /
+                2,
+            ),
+          )
+        : 0;
+    const conSegni =
+      variant === "stampa" && opzioni?.segniTaglio === true && bleedPx > 0;
 
     canvas.setViewportTransform([1, 0, 0, 1, 0, 0]);
     // jsPDF pesa parecchio (~350KB minificati) e serve SOLO all'export PDF:
@@ -274,6 +301,8 @@ export const createExporters = (ctx: ExporterCtx): Exporters => {
       pages: pagesRef.current,
       activePageId: activePageIdRef.current,
       multiplier,
+      segniTaglio: conSegni,
+      bleedPx: conSegni ? bleedPx : 0,
     });
 
     const base = sanitizeFilename(filename);

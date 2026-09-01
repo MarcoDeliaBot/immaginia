@@ -2862,4 +2862,5 @@ export const nl: Record<TranslationKey, string> = {
   "video.subsReviewConferma": "Toepassen op de ondertitels",
   "video.subsReviewAnnulla": "Verwerpen",
   "admin.tpl.modificaAltrui": "Van {proprietario}: de editor opent alleen je eigen projecten.",
+  "navbar.download.segniTaglio": "Snijmarken",
 };

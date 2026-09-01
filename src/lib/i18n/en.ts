@@ -533,4 +533,5 @@ export const en = {
   "video.subsReviewConferma": "Apply to subtitles",
   "video.subsReviewAnnulla": "Discard",
   "admin.tpl.modificaAltrui": "Owned by {proprietario}: the editor only opens your own projects.",
+  "navbar.download.segniTaglio": "Crop marks",
 };

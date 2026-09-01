@@ -2869,4 +2869,5 @@ export const ko: Record<TranslationKey, string> = {
   "video.subsReviewConferma": "자막에 적용",
   "video.subsReviewAnnulla": "버리기",
   "admin.tpl.modificaAltrui": "{proprietario} 소유: 에디터는 본인의 프로젝트만 엽니다.",
+  "navbar.download.segniTaglio": "재단 표시",
 };

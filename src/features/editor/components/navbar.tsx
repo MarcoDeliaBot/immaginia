@@ -206,6 +206,9 @@ interface MenuRowProps {
   /** Voce 19: l'interruttore Digitale ⇄ Stampa — una voce, due preimpostazioni.
    * Il clic sull'interruttore NON scarica: cambia solo la preimpostazione. */
   interruttore?: { acceso: boolean; onCambia: () => void; etichetta: string };
+  /** Voce 19 (pezzo 3): un secondo grilletto (i segni di taglio) — sta accanto
+   * al primo e compare solo quando ha senso (in stampa). */
+  interruttore2?: { acceso: boolean; onCambia: () => void; etichetta: string };
   onClick: () => void;
 }
 
@@ -220,6 +223,7 @@ const MenuRow = ({
   badge,
   corona,
   interruttore,
+  interruttore2,
   onClick,
 }: MenuRowProps) => {
   const { t } = useI18n();
@@ -264,6 +268,27 @@ const MenuRow = ({
             className={cn(
               "ml-1 inline-flex h-[18px] w-[32px] shrink-0 items-center rounded-full border px-[2px] transition-colors",
               interruttore.acceso
+                ? "justify-end bg-rose-600 border-rose-600"
+                : "justify-start bg-muted-foreground/30 border-muted-foreground/40",
+            )}
+          >
+            <span className="size-[12px] rounded-full bg-white shadow" />
+          </button>
+        )}
+        {interruttore2 && (
+          <button
+            type="button"
+            data-testid="pdf-segni-interruttore"
+            aria-pressed={interruttore2.acceso}
+            title={interruttore2.etichetta}
+            aria-label={interruttore2.etichetta}
+            onClick={(e) => {
+              e.stopPropagation();
+              interruttore2.onCambia();
+            }}
+            className={cn(
+              "ml-1 inline-flex h-[18px] w-[32px] shrink-0 items-center rounded-full border px-[2px] transition-colors",
+              interruttore2.acceso
                 ? "justify-end bg-rose-600 border-rose-600"
                 : "justify-start bg-muted-foreground/30 border-muted-foreground/40",
             )}
@@ -425,6 +450,10 @@ export const Navbar = ({
   // VOCE 19: la preimpostazione del PDF (digitale ⇄ stampa). Stato del menu,
   // resta in memoria: se l'utente riapre, ricomincia da digitale.
   const [pdfStampa, setPdfStampa] = useState(false);
+  // VOCE 19 (pezzo 3): i segni di taglio — hanno senso solo in stampa e solo
+  // con bleed attivo; il margine lo misura il rettangolo di bleed in tela al
+  // momento del download (editor-exporters), non qui.
+  const [segniTaglio, setSegniTaglio] = useState(false);
   const [esitoPersonale, setEsitoPersonale] = useState<string | null>(null);
   const [salvandoPersonale, setSalvandoPersonale] = useState(false);
   // VOCE 167: il link del QR da MOSTRARE (il popup resta aperto finché c'e').
@@ -1621,7 +1650,20 @@ export const Navbar = ({
                   onCambia: () => setPdfStampa((v) => !v),
                   etichetta: t("navbar.download.pdfPrint"),
                 }}
-                onClick={() => editor?.savePdf(name, pdfStampa ? "stampa" : "standard")}
+                interruttore2={
+                  pdfStampa
+                    ? {
+                        acceso: segniTaglio,
+                        onCambia: () => setSegniTaglio((v) => !v),
+                        etichetta: t("navbar.download.segniTaglio"),
+                      }
+                    : undefined
+                }
+                onClick={() =>
+                  editor?.savePdf(name, pdfStampa ? "stampa" : "standard", {
+                    segniTaglio,
+                  })
+                }
               />
               <MenuRow
                 icon={Presentation}

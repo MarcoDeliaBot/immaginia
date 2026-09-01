@@ -2862,4 +2862,5 @@ export const eu: Record<TranslationKey, string> = {
   "video.subsReviewConferma": "Aplikatu azpitituluetan",
   "video.subsReviewAnnulla": "Baztertu",
   "admin.tpl.modificaAltrui": "{proprietario} erabiltzailearena: editoreak zure proiekuak bakarrik irekiten ditu.",
+  "navbar.download.segniTaglio": "Mozketa-markak",
 };
