@@ -2864,4 +2864,7 @@ export const ga: Record<TranslationKey, string> = {
   "video.subsReviewAnnulla": "Cait AMach",
   "admin.tpl.modificaAltrui": "Ó {proprietario}: níl osclaíonn an t-eagarthór ach do thionscadailí féin.",
   "navbar.download.segniTaglio": "Marcanna bearrtha",
+  "text.composizioni": "Cumadóireachtaí",
+  "text.composizioni.desc": "Tacair téacs a cruthaíodh sa Riar: cliceád amháin a chuireann ar an mbileog iad, fanann gach líne in mhodhnú.",
+  "text.composizioni.righe": "línte",
 };

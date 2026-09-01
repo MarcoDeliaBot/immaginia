@@ -2864,4 +2864,7 @@ export const fi: Record<TranslationKey, string> = {
   "video.subsReviewAnnulla": "Hylkää",
   "admin.tpl.modificaAltrui": "Käyttäjältä {proprietario}: editori avaa vain omat projektisi.",
   "navbar.download.segniTaglio": "Leikkausmerkit",
+  "text.composizioni": "Kompositiot",
+  "text.composizioni.desc": "Adminissa rakennetut tekstisarjat: yksi napsautus vie ne arkille, jokainen rivi säilyy muokattavana.",
+  "text.composizioni.righe": "riviä",
 };

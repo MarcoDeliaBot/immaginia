@@ -2864,4 +2864,7 @@ export const da: Record<TranslationKey, string> = {
   "video.subsReviewAnnulla": "Kassér",
   "admin.tpl.modificaAltrui": "Fra {proprietario}: editoren åbner kun dine egne projekter.",
   "navbar.download.segniTaglio": "Skærtemærker",
+  "text.composizioni": "Kompositioner",
+  "text.composizioni.desc": "Tekstsæt bygget i Admin: ét klik sætter dem på arket, hver linje forbliver redigerbar.",
+  "text.composizioni.righe": "linjer",
 };

@@ -161,3 +161,41 @@ export const geometriaComposizione = (
     angle: r.rotazione,
   }));
 };
+
+
+/**
+ * Il corpo dell'API dell'Admin (voce 277, tranche 2a): una composizione
+ * viaggia come `{ righe: [...] }` — un OGGETTO, perché `validaJsonStile`
+ * (giusto per i preset) rifiuta gli array e le stesse righe devono poter
+ * stare in `text_style` accanto a preset e coppie. Torna le righe, o null
+ * se il corpo non ha la forma — senza mai crassare.
+ */
+export const leggiRigheDaCorpo = (json: string): RigaComposizione[] | null => {
+  try {
+    const d: unknown = JSON.parse(json);
+    if (!d || typeof d !== "object" || Array.isArray(d)) return null;
+    const righe = (d as { righe?: unknown }).righe;
+    if (!Array.isArray(righe)) return null;
+    return leggiComposizione(JSON.stringify(righe));
+  } catch {
+    return null;
+  }
+};
+
+/**
+ * La riga di `text_style` con tipo «composizione» rivista per chi la deve
+ * usare (pannello Testo, tabella Admin). `null` = riga rotta o non è una
+ * composizione: chi riceve la salta e basta — il ripiego sul json rotto è
+ * lo stesso delle voci 192/264, senza incidenti.
+ */
+export const composizioneDaRiga = (
+  riga: { id?: unknown; nome?: unknown; json?: unknown } | null | undefined,
+): Composizione | null => {
+  if (!riga) return null;
+  if (typeof riga.id !== "string" || !riga.id) return null;
+  if (typeof riga.nome !== "string" || !riga.nome) return null;
+  if (typeof riga.json !== "string") return null;
+  const righe = leggiRigheDaCorpo(riga.json);
+  if (!righe || righe.length === 0) return null;
+  return { id: riga.id, nome: riga.nome, righe };
+};

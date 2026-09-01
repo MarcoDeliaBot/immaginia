@@ -2864,4 +2864,7 @@ export const mt: Record<TranslationKey, string> = {
   "video.subsReviewAnnulla": "Intela'",
   "admin.tpl.modificaAltrui": "Minn {proprietario}: l-editur jiftaħ biss il-proġetti tiegħek.",
   "navbar.download.segniTaglio": "Marki tat-tqattigħ",
+  "text.composizioni": "Kompożizzjonijiet",
+  "text.composizioni.desc": "Settijiet ta' test mibnija fl-Admin: klikk wieħed iqegħilhom fuq il-folja, kull linja tibqa' editabbli.",
+  "text.composizioni.righe": "linji",
 };

@@ -2864,4 +2864,7 @@ export const el: Record<TranslationKey, string> = {
   "video.subsReviewAnnulla": "Απόρριψη",
   "admin.tpl.modificaAltrui": "Από {proprietario}: ο επεξεργαστής ανοίγει μόνο τα δικά σας έργα.",
   "navbar.download.segniTaglio": "Σημάδια κοπής",
+  "text.composizioni": "Συνθέσεις",
+  "text.composizioni.desc": "Σύνολα κειμένου από το Admin: ένα κλικ τα τοποθετεί στο φύλλο, κάθε γραμμή παραμένει επεξεργάσιμη.",
+  "text.composizioni.righe": "γραμμές",
 };

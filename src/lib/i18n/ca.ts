@@ -2864,4 +2864,7 @@ export const ca: Record<TranslationKey, string> = {
   "video.subsReviewAnnulla": "Descarta",
   "admin.tpl.modificaAltrui": "De {proprietario}: l'editor només obre els projectes teus.",
   "navbar.download.segniTaglio": "Marques de tall",
+  "text.composizioni": "Composicions",
+  "text.composizioni.desc": "Conjunts de text fets a l'Admin: un clic els posa al full, cada línia segueix sent editable.",
+  "text.composizioni.righe": "línies",
 };

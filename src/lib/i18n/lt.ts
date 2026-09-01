@@ -2864,4 +2864,7 @@ export const lt: Record<TranslationKey, string> = {
   "video.subsReviewAnnulla": "Atmesti",
   "admin.tpl.modificaAltrui": "Nuo {proprietario}: rengyklė atveria tik savo projektus.",
   "navbar.download.segniTaglio": "Kirpimo žymės",
+  "text.composizioni": "Kompozicijos",
+  "text.composizioni.desc": "Administravime sukurti tekstų rinkiniai: vienas paspaudimas padeda juos į lapą, kiekviena eilutė lieka redaguojama.",
+  "text.composizioni.righe": "eilutės",
 };

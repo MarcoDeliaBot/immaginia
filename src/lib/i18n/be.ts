@@ -2864,4 +2864,7 @@ export const be: Record<TranslationKey, string> = {
   "video.subsReviewAnnulla": "Адкінуць",
   "admin.tpl.modificaAltrui": "Ад {proprietario}: рэдактар адкрывае толькі ўласныя праекты.",
   "navbar.download.segniTaglio": "Меткі разу",
+  "text.composizioni": "Кампазіцыі",
+  "text.composizioni.desc": "Наборы тэксту з адмінкі: адзін клік — і яны на лісце, кожны радок рэдагавальны.",
+  "text.composizioni.righe": "радкі",
 };

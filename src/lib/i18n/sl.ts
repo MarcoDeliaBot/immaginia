@@ -2864,4 +2864,7 @@ export const sl: Record<TranslationKey, string> = {
   "video.subsReviewAnnulla": "Zavrži",
   "admin.tpl.modificaAltrui": "Od {proprietario}: urejevalnik odpira samo lastne projekte.",
   "navbar.download.segniTaglio": "Rezalne oznake",
+  "text.composizioni": "Kompozicije",
+  "text.composizioni.desc": "Nabori besedila iz Admina: en klik jih postavi na list, vsaka vrstica ostane uredljiva.",
+  "text.composizioni.righe": "vrstice",
 };

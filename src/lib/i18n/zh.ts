@@ -2871,4 +2871,7 @@ export const zh: Record<TranslationKey, string> = {
   "video.subsReviewAnnulla": "丢弃",
   "admin.tpl.modificaAltrui": "来自 {proprietario}：编辑器只能打开你自己的项目。",
   "navbar.download.segniTaglio": "裁切标记",
+  "text.composizioni": "文字组合",
+  "text.composizioni.desc": "在后台创建的文字组合：一键放到画布上，每一行都可单独编辑。",
+  "text.composizioni.righe": "行",
 };

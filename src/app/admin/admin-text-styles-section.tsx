@@ -5,6 +5,11 @@ import { useCallback, useEffect, useMemo, useState } from "react";
 import { AdminBlocco } from "./admin-blocco";
 import { adminHeaders } from "./admin-types";
 import { fonts } from "@/features/editor/catalogs/fonts";
+import {
+  leggiRigheDaCorpo,
+  validaComposizione,
+  type RigaComposizione,
+} from "@/features/editor/utils/composizioni";
 
 type Riga = {
   id: string;
@@ -16,7 +21,7 @@ type Riga = {
 };
 
 type Forma = {
-  tipo: "preset" | "coppia";
+  tipo: "preset" | "coppia" | "composizione";
   nome: string;
   json: string;
 };
@@ -30,6 +35,10 @@ export const AdminTextStylesSection = ({ adminKey }: { adminKey: string }) => {
   const [forma, setForma] = useState<Forma | null>(null);
   const [editId, setEditId] = useState<string | null>(null);
   const [jsonValido, setJsonValido] = useState(true);
+  // Voce 277, tranche 2a: le righe della composizione in costruzione. Non
+  // passano dal textarea: l'Admin le costruisce a campi, e il json vero
+  // ({ righe: [...] }) lo compone «salva».
+  const [righeComp, setRigheComp] = useState<RigaComposizione[]>([]);
 
   const carica = useCallback(async () => {
     setCaricamento(true);
@@ -39,7 +48,7 @@ export const AdminTextStylesSection = ({ adminKey }: { adminKey: string }) => {
         cache: "no-store",
       });
       const j = await r.json().catch(() => ({ presets: [], coppie: [] }));
-      setRighe([...(j.presets ?? []), ...(j.coppie ?? [])]);
+      setRighe([...(j.presets ?? []), ...(j.coppie ?? []), ...(j.composizioni ?? [])]);
     } catch {
       setRighe([]);
     } finally {
@@ -53,13 +62,22 @@ export const AdminTextStylesSection = ({ adminKey }: { adminKey: string }) => {
 
   const salva = useCallback(async () => {
     if (!forma || !forma.nome.trim()) return;
+    // Voce 277: una composizione con righe rotte non parte — l'errore è
+    // già a schermo, ma il cancello sta anche qui, sull'invio.
+    if (forma.tipo === "composizione" && validaComposizione(righeComp).length > 0) return;
     const url = editId
       ? `/api/admin/text-styles/${encodeURIComponent(editId)}`
       : "/api/admin/text-styles";
+    // La composizione (voce 277) non passa dal textarea: il suo json lo
+    // compone qui, nella forma { righe: [...] } che l'API sa validare.
+    const json =
+      forma.tipo === "composizione"
+        ? JSON.stringify({ righe: righeComp })
+        : forma.json;
     const r = await fetch(url, {
       method: editId ? "PATCH" : "POST",
       headers: adminHeaders(adminKey, true),
-      body: JSON.stringify({ tipo: forma.tipo, nome: forma.nome.trim(), json: forma.json }),
+      body: JSON.stringify({ tipo: forma.tipo, nome: forma.nome.trim(), json }),
     });
     const j = await r.json().catch(() => ({ ok: false }));
     if (j.ok) {
@@ -70,7 +88,7 @@ export const AdminTextStylesSection = ({ adminKey }: { adminKey: string }) => {
     } else {
       setNota(j.error ?? "Errore di salvataggio.");
     }
-  }, [adminKey, forma, editId, carica]);
+  }, [adminKey, forma, editId, carica, righeComp]);
 
   const duplica = useCallback(
     async (id: string) => {
@@ -108,6 +126,28 @@ export const AdminTextStylesSection = ({ adminKey }: { adminKey: string }) => {
   const anteprimaStile = (riga: Riga) => {
     try {
       const dati = JSON.parse(riga.json);
+      if (riga.tipo === "composizione") {
+        const righe = leggiRigheDaCorpo(riga.json);
+        if (!righe) return <span className="text-red-600">JSON illeggibile</span>;
+        return (
+          <span className="inline-flex flex-col items-center" data-testid="admin-composizioni-anteprima-riga">
+            {righe.map((r, i) => (
+              <span
+                key={i}
+                className="whitespace-nowrap leading-tight"
+                style={{
+                  fontFamily: r.fontFamily,
+                  fontSize: Math.min(20, r.fontSize),
+                  color: r.fill,
+                  transform: `rotate(${r.rotazione}deg)`,
+                }}
+              >
+                {r.testo}
+              </span>
+            ))}
+          </span>
+        );
+      }
       if (riga.tipo === "preset") {
         return (
           <span style={dati.previewCss ?? { fontFamily: dati.fontFamily }} className="whitespace-nowrap">
@@ -173,7 +213,7 @@ export const AdminTextStylesSection = ({ adminKey }: { adminKey: string }) => {
   return (
     <AdminBlocco
       titolo="Stili di testo"
-      sottotitolo="Preset di effetto e coppie tipografiche: crea, modifica, duplica."
+      sottotitolo="Preset di effetto, coppie tipografiche e composizioni: crea, modifica, duplica."
       conteggio={righe.length}
       testId="admin-text-styles"
     >
@@ -193,18 +233,34 @@ export const AdminTextStylesSection = ({ adminKey }: { adminKey: string }) => {
             Aggiungi stile
           </button>
 
+          <button
+            type="button"
+            data-testid="admin-composizioni-add"
+            onClick={() => {
+              setForma({ tipo: "composizione", nome: "", json: "" });
+              setRigheComp([]);
+              setEditId(null);
+            }}
+            className="ml-2 rounded-lg border px-3 py-2 text-[13px] font-medium transition hover:border-primary/50"
+          >
+            Aggiungi composizione
+          </button>
+
           {forma && (
             <div className="space-y-2 rounded-lg border bg-background p-3" data-testid="admin-text-styles-form">
               <div className="flex flex-wrap gap-2">
                 <select
                   value={forma.tipo}
                   disabled={Boolean(editId)}
-                  onChange={(e) => setForma({ ...forma, tipo: e.target.value as "preset" | "coppia" })}
+                  onChange={(e) =>
+                    setForma({ ...forma, tipo: e.target.value as "preset" | "coppia" | "composizione" })
+                  }
                   className="h-9 rounded-md border bg-transparent px-2 text-[13px]"
                   aria-label="Tipo di stile"
                 >
                   <option value="preset">Preset di effetto</option>
                   <option value="coppia">Coppia tipografica</option>
+                  <option value="composizione">Composizione di testo</option>
                 </select>
                 <input
                   value={forma.nome}
@@ -352,6 +408,171 @@ export const AdminTextStylesSection = ({ adminKey }: { adminKey: string }) => {
                 );
               })()}
 
+              {forma.tipo === "composizione" && (() => {
+                const errori = validaComposizione(righeComp);
+                return (
+                  <div className="space-y-2" data-testid="admin-composizioni-builder">
+                    <p className="text-[12px] text-muted-foreground">
+                      Righe della composizione: la prima è l&apos;origine, le
+                      altre si posizionano con l&apos;offset rispetto a lei.
+                    </p>
+                    {righeComp.map((riga, i) => (
+                      <div
+                        key={i}
+                        className="grid grid-cols-[1fr_auto] gap-2 rounded-lg border p-2"
+                        data-testid={`admin-composizioni-riga-${i}`}
+                      >
+                        <div className="space-y-1.5">
+                          <input
+                            value={riga.testo}
+                            onChange={(e) =>
+                              setRigheComp(righeComp.map((r, j) => (j === i ? { ...r, testo: e.target.value } : r)))
+                            }
+                            placeholder={`Riga ${i + 1}`}
+                            aria-label={`Testo riga ${i + 1}`}
+                            className="h-8 w-full rounded-md border bg-transparent px-2 text-[13px]"
+                          />
+                          <div className="flex flex-wrap items-center gap-1.5">
+                            <select
+                              value={riga.fontFamily}
+                              onChange={(e) =>
+                                setRigheComp(righeComp.map((r, j) => (j === i ? { ...r, fontFamily: e.target.value } : r)))
+                              }
+                              aria-label={`Font riga ${i + 1}`}
+                              className="h-8 rounded-md border bg-transparent px-1 text-[12px]"
+                            >
+                              {fonts.map((f) => (
+                                <option key={f} value={f}>
+                                  {f}
+                                </option>
+                              ))}
+                            </select>
+                            <label className="text-[11px] text-muted-foreground">
+                              corpo
+                              <input
+                                type="number"
+                                min={8}
+                                max={400}
+                                value={riga.fontSize}
+                                onChange={(e) =>
+                                  setRigheComp(righeComp.map((r, j) => (j === i ? { ...r, fontSize: Number(e.target.value) || 8 } : r)))
+                                }
+                                aria-label={`Corpo riga ${i + 1}`}
+                                className="ml-1 h-8 w-16 rounded-md border bg-transparent px-1 text-[12px]"
+                              />
+                            </label>
+                            <input
+                              type="color"
+                              value={riga.fill}
+                              onChange={(e) =>
+                                setRigheComp(righeComp.map((r, j) => (j === i ? { ...r, fill: e.target.value } : r)))
+                              }
+                              aria-label={`Colore riga ${i + 1}`}
+                              className="h-8 w-8 rounded border"
+                            />
+                            <label className="text-[11px] text-muted-foreground">
+                              ruota
+                              <input
+                                type="number"
+                                min={-180}
+                                max={180}
+                                value={riga.rotazione}
+                                onChange={(e) =>
+                                  setRigheComp(righeComp.map((r, j) => (j === i ? { ...r, rotazione: Number(e.target.value) || 0 } : r)))
+                                }
+                                aria-label={`Rotazione riga ${i + 1}`}
+                                className="ml-1 h-8 w-16 rounded-md border bg-transparent px-1 text-[12px]"
+                              />
+                            </label>
+                            <label className="text-[11px] text-muted-foreground">
+                              x
+                              <input
+                                type="number"
+                                value={riga.offset.x}
+                                onChange={(e) =>
+                                  setRigheComp(righeComp.map((r, j) => (j === i ? { ...r, offset: { ...r.offset, x: Number(e.target.value) || 0 } } : r)))
+                                }
+                                aria-label={`Offset x riga ${i + 1}`}
+                                className="ml-1 h-8 w-16 rounded-md border bg-transparent px-1 text-[12px]"
+                              />
+                            </label>
+                            <label className="text-[11px] text-muted-foreground">
+                              y
+                              <input
+                                type="number"
+                                value={riga.offset.y}
+                                onChange={(e) =>
+                                  setRigheComp(righeComp.map((r, j) => (j === i ? { ...r, offset: { ...r.offset, y: Number(e.target.value) || 0 } } : r)))
+                                }
+                                aria-label={`Offset y riga ${i + 1}`}
+                                className="ml-1 h-8 w-16 rounded-md border bg-transparent px-1 text-[12px]"
+                              />
+                            </label>
+                          </div>
+                        </div>
+                        <button
+                          type="button"
+                          onClick={() => setRigheComp(righeComp.filter((_, j) => j !== i))}
+                          aria-label={`Togli riga ${i + 1}`}
+                          className="self-start rounded border px-2 py-1 text-[12px] text-red-700 hover:border-red-400"
+                        >
+                          Togli
+                        </button>
+                      </div>
+                    ))}
+                    <button
+                      type="button"
+                      data-testid="admin-composizioni-riga-nuova"
+                      onClick={() =>
+                        setRigheComp([
+                          ...righeComp,
+                          {
+                            testo: "",
+                            fontFamily: fonts[0] ?? "Montserrat",
+                            fontSize: 48,
+                            fill: "#1a1a2e",
+                            rotazione: 0,
+                            offset: { x: 0, y: righeComp.length * 80 },
+                          },
+                        ])
+                      }
+                      className="rounded-lg border px-3 py-1.5 text-[13px] hover:border-primary/50"
+                    >
+                      Aggiungi riga
+                    </button>
+                    {errori.length > 0 && (
+                      <p className="text-[11px] text-red-600" data-testid="admin-composizioni-errori">
+                        {errori.join("; ")}
+                      </p>
+                    )}
+                    {!errori.length && righeComp.length > 0 && (
+                      <div
+                        className="relative h-40 overflow-hidden rounded-lg border bg-slate-50 p-3 dark:bg-slate-900"
+                        data-testid="admin-composizioni-preview"
+                      >
+                        {righeComp.map((riga, i) => (
+                          <span
+                            key={i}
+                            className="absolute whitespace-nowrap"
+                            style={{
+                              fontFamily: riga.fontFamily,
+                              fontSize: Math.min(48, riga.fontSize),
+                              color: riga.fill,
+                              left: `calc(50% + ${riga.offset.x}px)`,
+                              top: `calc(50% + ${riga.offset.y - (righeComp[0]?.offset.y ?? 0)}px)`,
+                              transform: `translateX(-50%) rotate(${riga.rotazione}deg)`,
+                            }}
+                          >
+                            {riga.testo || `riga ${i + 1}`}
+                          </span>
+                        ))}
+                      </div>
+                    )}
+                  </div>
+                );
+              })()}
+
+              {forma.tipo !== "composizione" && (
               <textarea
                 value={forma.json}
                 onChange={(e) => {
@@ -368,7 +589,8 @@ export const AdminTextStylesSection = ({ adminKey }: { adminKey: string }) => {
                 className="w-full rounded-md border bg-transparent p-2 font-mono text-[12px]"
                 aria-label="JSON dello stile"
               />
-              {!jsonValido && (
+              )}
+              {!jsonValido && forma.tipo !== "composizione" && (
                 <p className="text-[11px] text-red-600">JSON non valido</p>
               )}
 
@@ -382,7 +604,7 @@ export const AdminTextStylesSection = ({ adminKey }: { adminKey: string }) => {
                 </button>
                 <button
                   type="button"
-                  onClick={() => { setForma(null); setEditId(null); }}
+                  onClick={() => { setForma(null); setEditId(null); setRigheComp([]); }}
                   className="rounded-lg border px-3 py-2 text-[13px]"
                 >
                   Annulla
@@ -417,13 +639,25 @@ export const AdminTextStylesSection = ({ adminKey }: { adminKey: string }) => {
                         <span className="ml-2 rounded bg-amber-100 px-1.5 text-[11px] text-amber-800">modificato</span>
                       )}
                     </td>
-                    <td className="py-2 pr-3">{riga.tipo === "preset" ? "Preset" : "Coppia"}</td>
+                    <td className="py-2 pr-3">
+                      {riga.tipo === "preset" ? "Preset" : riga.tipo === "coppia" ? "Coppia" : "Composizione"}
+                    </td>
                     <td className="py-2 pr-3">{anteprimaStile(riga)}</td>
                     <td className="py-2 pr-3">{riga.origine}</td>
                     <td className="py-2">
                       <div className="flex flex-wrap gap-1.5">
                         <button type="button" onClick={() => {
-                          setForma({ tipo: riga.tipo === "preset" ? "preset" : "coppia", nome: riga.nome, json: riga.json });
+                          setForma({
+                            tipo: riga.tipo === "preset" ? "preset" : riga.tipo === "coppia" ? "coppia" : "composizione",
+                            nome: riga.nome,
+                            json: riga.json,
+                          });
+                          if (riga.tipo === "composizione") {
+                            const righe = leggiRigheDaCorpo(riga.json);
+                            setRigheComp(righe ?? []);
+                          } else {
+                            setRigheComp([]);
+                          }
                           setEditId(riga.id);
                         }} className="rounded border px-2 py-1 text-[12px] hover:border-primary/50">Modifica</button>
                         <button type="button" onClick={() => void duplica(riga.id)} className="rounded border px-2 py-1 text-[12px] hover:border-primary/50">Duplica</button>

@@ -2871,4 +2871,7 @@ export const ko: Record<TranslationKey, string> = {
   "video.subsReviewAnnulla": "버리기",
   "admin.tpl.modificaAltrui": "{proprietario} 소유: 에디터는 본인의 프로젝트만 엽니다.",
   "navbar.download.segniTaglio": "재단 표시",
+  "text.composizioni": "텍스트 구성",
+  "text.composizioni.desc": "관리자에서 만든 텍스트 세트: 한 번의 클릭으로 시트에 놓이며 각 줄은 계속 편집할 수 있습니다.",
+  "text.composizioni.righe": "줄",
 };

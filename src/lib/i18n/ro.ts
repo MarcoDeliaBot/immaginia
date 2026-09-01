@@ -2864,4 +2864,7 @@ export const ro: Record<TranslationKey, string> = {
   "video.subsReviewAnnulla": "Renunță",
   "admin.tpl.modificaAltrui": "De la {proprietario}: editorul deschide doar propriile proiecte.",
   "navbar.download.segniTaglio": "Repere de tăiere",
+  "text.composizioni": "Compoziții",
+  "text.composizioni.desc": "Seturi de text construite în Admin: un clic le pune pe foaie, fiecare linie rămâne editabilă.",
+  "text.composizioni.righe": "linii",
 };

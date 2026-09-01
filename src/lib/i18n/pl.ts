@@ -2864,4 +2864,7 @@ export const pl: Record<TranslationKey, string> = {
   "video.subsReviewAnnulla": "Odrzuć",
   "admin.tpl.modificaAltrui": "Od {proprietario}: edytor otwiera tylko własne projekty.",
   "navbar.download.segniTaglio": "Znaczniki cięcia",
+  "text.composizioni": "Kompozycje",
+  "text.composizioni.desc": "Zestawy tekstu zbudowane w Adminie: jedno kliknięcie umieszcza je na arkuszu, każda linia pozostaje edytowalna.",
+  "text.composizioni.righe": "linie",
 };
