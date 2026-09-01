@@ -252,7 +252,11 @@ export interface Editor {
   ) => (string | null) | Promise<string | null>;
   saveSvg: (filename?: string) => void;
   // variant "stampa" = stessa PDF ma a risoluzione tripla, per la stampa
-  savePdf: (filename?: string, variant?: "standard" | "stampa") => Promise<void>;
+  savePdf: (
+    filename?: string,
+    variant?: "standard" | "stampa",
+    opzioni?: { segniTaglio?: boolean },
+  ) => Promise<void>;
   savePsd: (filename?: string) => Promise<void>;
   // La GIF (PROMPT 4): pagina corrente per i documenti piatti, GIF animata
   // dell'intero documento quando ci sono animazioni (stesso motore dell'Anima).

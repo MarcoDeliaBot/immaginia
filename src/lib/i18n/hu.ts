@@ -2862,4 +2862,5 @@ export const hu: Record<TranslationKey, string> = {
   "video.subsReviewConferma": "Alkalmazás a feliratokra",
   "video.subsReviewAnnulla": "Elvetés",
   "admin.tpl.modificaAltrui": "{proprietario} tulajdona: a szerkesztő csak a saját projekteket nyitja meg.",
+  "navbar.download.segniTaglio": "Vágójelek",
 };

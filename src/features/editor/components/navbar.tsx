@@ -203,6 +203,12 @@ interface MenuRowProps {
   badge?: { label: string; tone: BadgeTone };
   /** Voce 276: la corona Pro (solo per chi è bloccato — la decide chi chiama). */
   corona?: boolean;
+  /** Voce 19: l'interruttore Digitale ⇄ Stampa — una voce, due preimpostazioni.
+   * Il clic sull'interruttore NON scarica: cambia solo la preimpostazione. */
+  interruttore?: { acceso: boolean; onCambia: () => void; etichetta: string };
+  /** Voce 19 (pezzo 3): un secondo grilletto (i segni di taglio) — sta accanto
+   * al primo e compare solo quando ha senso (in stampa). */
+  interruttore2?: { acceso: boolean; onCambia: () => void; etichetta: string };
   onClick: () => void;
 }
 
@@ -216,6 +222,8 @@ const MenuRow = ({
   description,
   badge,
   corona,
+  interruttore,
+  interruttore2,
   onClick,
 }: MenuRowProps) => {
   const { t } = useI18n();
@@ -242,6 +250,51 @@ const MenuRow = ({
               className="size-4 shrink-0 fill-yellow-500 text-yellow-500"
             />
           </span>
+        )}
+        {interruttore && (
+          // Voce 19: il grilletto del Digitale ⇄ Stampa. stopPropagation: è un
+          // cambio di preimpostazione, NON un download — la voce scarica solo
+          // quando si clicca il resto della riga.
+          <button
+            type="button"
+            data-testid="pdf-stampa-interruttore"
+            aria-pressed={interruttore.acceso}
+            title={interruttore.etichetta}
+            aria-label={interruttore.etichetta}
+            onClick={(e) => {
+              e.stopPropagation();
+              interruttore.onCambia();
+            }}
+            className={cn(
+              "ml-1 inline-flex h-[18px] w-[32px] shrink-0 items-center rounded-full border px-[2px] transition-colors",
+              interruttore.acceso
+                ? "justify-end bg-rose-600 border-rose-600"
+                : "justify-start bg-muted-foreground/30 border-muted-foreground/40",
+            )}
+          >
+            <span className="size-[12px] rounded-full bg-white shadow" />
+          </button>
+        )}
+        {interruttore2 && (
+          <button
+            type="button"
+            data-testid="pdf-segni-interruttore"
+            aria-pressed={interruttore2.acceso}
+            title={interruttore2.etichetta}
+            aria-label={interruttore2.etichetta}
+            onClick={(e) => {
+              e.stopPropagation();
+              interruttore2.onCambia();
+            }}
+            className={cn(
+              "ml-1 inline-flex h-[18px] w-[32px] shrink-0 items-center rounded-full border px-[2px] transition-colors",
+              interruttore2.acceso
+                ? "justify-end bg-rose-600 border-rose-600"
+                : "justify-start bg-muted-foreground/30 border-muted-foreground/40",
+            )}
+          >
+            <span className="size-[12px] rounded-full bg-white shadow" />
+          </button>
         )}
         {badge && (
           <span
@@ -394,6 +447,37 @@ export const Navbar = ({
   // VOCE 247: il codice personalizzato del link condiviso (solo utenti Pro,
   // regole verificate dal server — l'interfaccia non decide, riporta).
   const [codicePersonale, setCodicePersonale] = useState("");
+  // VOCE 19 (pezzo 4): le impostazioni di download SORVIVONO al menu e alla
+  // sessione — chi esporta in stampa lo fa venti volte al giorno, e
+  // riaccendere a mano ogni volta è un lavoro nostro delegato all'utente.
+  // La chiave è una sola (`immaginia.export.pdf`) per le due scelte.
+  const leggeExport = (): { stampa: boolean; segni: boolean } => {
+    try {
+      const g = JSON.parse(localStorage.getItem("immaginia.export.pdf") ?? "{}");
+      return { stampa: g.stampa === true, segni: g.segni === true };
+    } catch {
+      return { stampa: false, segni: false };
+    }
+  };
+  const scriveExport = (stampa: boolean, segni: boolean) => {
+    try {
+      localStorage.setItem("immaginia.export.pdf", JSON.stringify({ stampa, segni }));
+    } catch {}
+  };
+  const iniziale = leggeExport();
+  const [pdfStampa, setPdfStampa] = useState(iniziale.stampa);
+  // VOCE 19 (pezzo 3): i segni di taglio — hanno senso solo in stampa e solo
+  // con bleed attivo; il margine lo misura il rettangolo di bleed in tela al
+  // momento del download (editor-exporters), non qui.
+  const [segniTaglio, setSegniTaglio] = useState(iniziale.segni);
+  const cambiaPdfStampa = (v: boolean) => {
+    setPdfStampa(v);
+    scriveExport(v, segniTaglio);
+  };
+  const cambiaSegniTaglio = (v: boolean) => {
+    setSegniTaglio(v);
+    scriveExport(pdfStampa, v);
+  };
   const [esitoPersonale, setEsitoPersonale] = useState<string | null>(null);
   const [salvandoPersonale, setSalvandoPersonale] = useState(false);
   // VOCE 167: il link del QR da MOSTRARE (il popup resta aperto finché c'e').
@@ -1572,21 +1656,38 @@ export const Navbar = ({
                 }}
               />
               <DropdownMenuSeparator className="my-1" />
+              {/* VOCE 19: una voce, due preimpostazioni — il modello di Canva.
+                  «PDF da stampa» non è più una voce in più: è l'interruttore.
+                  Restano gratis entrambe (decisione 1/9: la corona, quando
+                  arriverà, sta su CMYK — che oggi non esiste; niente ganci
+                  finti). La chiave pdfPrint sopravvive come etichetta del
+                  grilletto, e così non nasce nessuna chiave nuova ×37. */}
               <MenuRow
+                testId="navbar-download-pdf"
                 icon={FileText}
                 bg="bg-rose-100"
                 fg="text-rose-600"
                 title={t("navbar.download.pdf")}
                 description={t("navbar.download.pdf.desc")}
-                onClick={() => editor?.savePdf(name, "standard")}
-              />
-              <MenuRow
-                icon={Printer}
-                bg="bg-rose-100"
-                fg="text-rose-600"
-                title={t("navbar.download.pdfPrint")}
-                description={t("navbar.download.pdfPrint.desc")}
-                onClick={() => editor?.savePdf(name, "stampa")}
+                interruttore={{
+                  acceso: pdfStampa,
+                  onCambia: () => cambiaPdfStampa(!pdfStampa),
+                  etichetta: t("navbar.download.pdfPrint"),
+                }}
+                interruttore2={
+                  pdfStampa
+                    ? {
+                        acceso: segniTaglio,
+                        onCambia: () => cambiaSegniTaglio(!segniTaglio),
+                        etichetta: t("navbar.download.segniTaglio"),
+                      }
+                    : undefined
+                }
+                onClick={() =>
+                  editor?.savePdf(name, pdfStampa ? "stampa" : "standard", {
+                    segniTaglio,
+                  })
+                }
               />
               <MenuRow
                 icon={Presentation}

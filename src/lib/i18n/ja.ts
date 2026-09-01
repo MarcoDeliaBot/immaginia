@@ -2869,4 +2869,5 @@ export const ja: Record<TranslationKey, string> = {
   "video.subsReviewConferma": "字幕に適用",
   "video.subsReviewAnnulla": "破棄",
   "admin.tpl.modificaAltrui": "{proprietario} の所有:エディターで開けるのは自分のプロジェクトだけです。",
+  "navbar.download.segniTaglio": "トンボ（切断マーク）",
 };

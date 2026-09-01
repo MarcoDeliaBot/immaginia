@@ -2862,4 +2862,5 @@ export const da: Record<TranslationKey, string> = {
   "video.subsReviewConferma": "Anvend på underteksterne",
   "video.subsReviewAnnulla": "Kassér",
   "admin.tpl.modificaAltrui": "Fra {proprietario}: editoren åbner kun dine egne projekter.",
+  "navbar.download.segniTaglio": "Skærtemærker",
 };

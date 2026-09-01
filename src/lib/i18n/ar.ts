@@ -2869,4 +2869,5 @@ export const ar: Record<TranslationKey, string> = {
   "video.subsReviewConferma": "تطبيق على الترجمة",
   "video.subsReviewAnnulla": "تجاهل",
   "admin.tpl.modificaAltrui": "من {proprietario}: المحرر يفتح مشاريعك أنت فقط.",
+  "navbar.download.segniTaglio": "علامات القص",
 };

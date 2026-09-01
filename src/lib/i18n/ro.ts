@@ -2862,4 +2862,5 @@ export const ro: Record<TranslationKey, string> = {
   "video.subsReviewConferma": "Aplică la subtitrări",
   "video.subsReviewAnnulla": "Renunță",
   "admin.tpl.modificaAltrui": "De la {proprietario}: editorul deschide doar propriile proiecte.",
+  "navbar.download.segniTaglio": "Repere de tăiere",
 };

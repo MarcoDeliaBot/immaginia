@@ -1,4 +1,5 @@
 import { fabric } from "fabric";
+import { geometriaSegniTaglio } from "@/features/editor/utils/segni-taglio";
 import { jsPDF } from "jspdf";
 
 import { JSON_KEYS } from "@/features/editor/serialization-keys";
@@ -44,6 +45,9 @@ interface ExportEditorPdfOptions {
   pages: PageState[];
   activePageId: string;
   multiplier: number;
+  /** VOCE 19 (pezzo 3): segni di taglio nel margine di bleed (se > 0). */
+  segniTaglio?: boolean;
+  bleedPx?: number;
 }
 
 const exportVisibility = (canvas: fabric.StaticCanvas) => {
@@ -137,7 +141,7 @@ const rasterizeStoredPage = (page: PageState, multiplier: number, fallbackWidth:
     }
   });
 
-export async function buildEditorPagesPdf({ canvas, workspace, pages, activePageId, multiplier }: ExportEditorPdfOptions): Promise<jsPDF> {
+export async function buildEditorPagesPdf({ canvas, workspace, pages, activePageId, multiplier, segniTaglio = false, bleedPx = 0 }: ExportEditorPdfOptions): Promise<jsPDF> {
   const currentJson = JSON.stringify(canvas.toJSON(JSON_KEYS));
   const completePages = pages.map((page) => page.id === activePageId ? { ...page, json: currentJson } : page);
   const fallbackWidth = Number(workspace.width) || 900;
@@ -150,23 +154,40 @@ export async function buildEditorPagesPdf({ canvas, workspace, pages, activePage
   }
 
   const first = rasters[0];
+  // VOCE 19 (pezzo 3): con i segni di taglio la pagina è il foglio ALLARGATO
+  // del bleed per lato; il disegno resta del foglio vero, centrato.
+  const aggiunta =
+    segniTaglio && bleedPx > 0 ? bleedPx : 0;
   const pdf = new jsPDF({
     orientation: first.width >= first.height ? "landscape" : "portrait",
     unit: "px",
-    format: [first.width, first.height],
+    format: [first.width + aggiunta * 2, first.height + aggiunta * 2],
     hotfixes: ["px_scaling"],
     compress: true,
     putOnlyUsedFonts: true,
   });
   const pageNumberById = new Map(completePages.map((page, index) => [page.id, index + 1]));
   rasters.forEach((page, index) => {
-    if (index > 0) pdf.addPage([page.width, page.height], page.width >= page.height ? "landscape" : "portrait");
-    pdf.addImage(page.dataUrl, "PNG", 0, 0, page.width, page.height, undefined, "FAST");
+    if (index > 0)
+      pdf.addPage(
+        [page.width + aggiunta * 2, page.height + aggiunta * 2],
+        page.width >= page.height ? "landscape" : "portrait",
+      );
+    pdf.addImage(page.dataUrl, "PNG", aggiunta, aggiunta, page.width, page.height, undefined, "FAST");
     page.links.forEach((link) => {
-      if (link.url) pdf.link(link.x, link.y, link.width, link.height, { url: link.url });
+      if (link.url) pdf.link(link.x + aggiunta, link.y + aggiunta, link.width, link.height, { url: link.url });
       const destination = link.pageId ? pageNumberById.get(link.pageId) : undefined;
-      if (destination) pdf.link(link.x, link.y, link.width, link.height, { pageNumber: destination, top: 0 });
+      if (destination)
+        pdf.link(link.x + aggiunta, link.y + aggiunta, link.width, link.height, { pageNumber: destination, top: 0 });
     });
+    if (aggiunta > 0) {
+      // I segni si disegnano DOPO l'immagine: su un raster che copre il margine
+      // resterebbero sotto — sono linee, devono vedersi.
+      const segni = geometriaSegniTaglio(page.width, page.height, aggiunta);
+      pdf.setDrawColor(0);
+      pdf.setLineWidth(0.4);
+      for (const s of segni) pdf.line(s.x1, s.y1, s.x2, s.y2);
+    }
   });
   return pdf;
 }

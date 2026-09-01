@@ -2862,4 +2862,5 @@ export const et: Record<TranslationKey, string> = {
   "video.subsReviewConferma": "Rakenda subtiitritele",
   "video.subsReviewAnnulla": "Loobu",
   "admin.tpl.modificaAltrui": "Kasutajalt {proprietario}: redaktor avab ainult sinu enda projekte.",
+  "navbar.download.segniTaglio": "Lõikemärgid",
 };

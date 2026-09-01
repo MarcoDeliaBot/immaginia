@@ -2862,4 +2862,5 @@ export const ga: Record<TranslationKey, string> = {
   "video.subsReviewConferma": "Cuir i bhfeidhm ar na fóscríbhinní",
   "video.subsReviewAnnulla": "Cait AMach",
   "admin.tpl.modificaAltrui": "Ó {proprietario}: níl osclaíonn an t-eagarthór ach do thionscadailí féin.",
+  "navbar.download.segniTaglio": "Marcanna bearrtha",
 };

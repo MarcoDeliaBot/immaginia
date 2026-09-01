@@ -2862,4 +2862,5 @@ export const sk: Record<TranslationKey, string> = {
   "video.subsReviewConferma": "Použiť na titulky",
   "video.subsReviewAnnulla": "Zahodiť",
   "admin.tpl.modificaAltrui": "Od {proprietario}: editor otvára iba vlastné projekty.",
+  "navbar.download.segniTaglio": "Rezové značky",
 };

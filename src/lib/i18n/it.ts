@@ -2862,4 +2862,5 @@ export const it: Record<TranslationKey, string> = {
   "video.subsReviewConferma": "Applica ai sottotitoli",
   "video.subsReviewAnnulla": "Scarta",
   "admin.tpl.modificaAltrui": "Di {proprietario}: l'editor apre solo i progetti tuoi.",
+  "navbar.download.segniTaglio": "Segni di taglio",
 };

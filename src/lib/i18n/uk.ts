@@ -2862,4 +2862,5 @@ export const uk: Record<TranslationKey, string> = {
   "video.subsReviewConferma": "Застосувати до субтитрів",
   "video.subsReviewAnnulla": "Відкинути",
   "admin.tpl.modificaAltrui": "Від {proprietario}: редактор відкриває лише ваші проєкти.",
+  "navbar.download.segniTaglio": "Мітки різу",
 };
