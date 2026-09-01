@@ -1,0 +1,126 @@
+// ─────────────────────────────────────────────────────────────────────────────
+// IL CANCELLO DEL TETTO DI USO EQUO, LATO SERVER (voce 93).
+//
+// Un tetto che vive solo nel browser non è un tetto: la decisione la prende
+// qui, davanti al fornitore, e il fornitore lo chiama solo se qui è passato.
+// La regola pura sta in `features/ai/tetto.ts`; qui c'è ciò che non si può
+// provare senza il resto del sistema: leggere piano, tetto e consumo.
+//
+// ── L'INTERFACCIA CHE IL FORNITORE VERO DOVRÀ AVERE ──
+// Chi chiama `eseguiConTetto` porta DUE motori come funzioni: `premium`
+// (quello a pagamento, che Marco accenderà col proprio account) e `gratuito`
+// (quello che oggi serve il prodotto). Nessun nome di fornitore sta qui:
+// cambiare fornitore è cambiare la funzione che si passa — la regola del
+// documento dei costi, «uno strato agnostico e il #1 del mese si aggancia con
+// una riga».
+//
+// ── DOVE STANO I NUMERI ──
+// Il tetto NON è scritto qui: è `aiMese` del piano, letto da `limiti-piani`
+// (voce 133) — la configurazione che l'Admin cambia dal pannello senza un
+// rilascio. Il consumo sta in `consumo_ai` (voce 88): persistente, per
+// utente, per mese UTC, per operazione.
+// ─────────────────────────────────────────────────────────────────────────────
+import type { OperazioneAi } from "@/features/ai/quota";
+import type { Piano } from "@/features/prezzi/listino";
+import {
+  COSTI_STIMATI_EURO,
+  decidiTetto,
+  type EsitoTetto,
+  type MotoreAi,
+} from "@/features/ai/tetto";
+import { pianoPerLeQuote } from "@/lib/server/abbonamento";
+import { consumoDelMese, segnaConsumo } from "@/lib/server/consumo-ai";
+import { leggiLimiti } from "@/lib/server/limiti-piani";
+
+/**
+ * Le dipendenze del cancello, iniettate. Le REALI leggono il database; le
+ * prove passano delle finte e così il fornitore è finto anche lui, e il
+ * contratto si prova senza account veri (divieto dell'incarico: nessuna
+ * credenziale reale entra in questo lavoro).
+ */
+export interface DipendenzeTetto {
+  pianoDi: (userId: string) => Promise<Piano>;
+  tettoDi: (piano: Piano) => Promise<number>;
+  usateDi: (userId: string) => Promise<number>;
+  segna: (userId: string, operazione: OperazioneAi) => Promise<void>;
+}
+
+const reali: DipendenzeTetto = {
+  pianoDi: (userId) => pianoPerLeQuote(userId),
+  tettoDi: async (piano) => (await leggiLimiti()).effettivi[piano].aiMese,
+  usateDi: (userId) => consumoDelMese(userId),
+  segna: (userId, operazione) => segnaConsumo(userId, operazione),
+};
+
+/**
+ * Lo stato del tetto per una persona: piano, quante operazioni care ha fatte
+ * questo mese, quanto le spetta, e la decisione che ne segue.
+ */
+export const statoTetto = async (
+  userId: string,
+  deps: DipendenzeTetto = reali,
+): Promise<{
+  piano: Piano;
+  usate: number;
+  tetto: number;
+  decisione: MotoreAi;
+}> => {
+  const piano = await deps.pianoDi(userId);
+  const [tetto, usate] = await Promise.all([deps.tettoDi(piano), deps.usateDi(userId)]);
+  return { piano, usate, tetto, decisione: decidiTetto(usate, tetto) };
+};
+
+/**
+ * Esegue un'operazione AI dietro il tetto.
+ *
+ * ── Sotto il tetto → `premium`, e si conta DOPO il successo (la regola di
+ * `segnaOperazione`: nessuno paga una quota per una cosa che non ha ricevuto).
+ *
+ * ── Al tetto → `premium` NON viene mai chiamata, si passa al motore
+ * gratuito, e la risposta dice perché: `ripiego: true, motivo: "tetto-di-uso"`.
+ * Il gratuito NON consuma quota: costa zero e contarlo ruberebbe margine alla
+ * persona senza darle niente in cambio.
+ *
+ * ── Se il conto non si può leggere → si va sul premium lo stesso. È il verso
+ * già scelto due volte in casa (quota e interruttore): bloccare una funzione
+ * perché NON SIAMO RIUSCITI A CONTARE farebbe pagare all'utente un problema
+ * nostro. Il freno di emergenza sulla spesa TOTALE è l'interruttore globale
+ * (`interruttore-ai`), che sta a monte di qui.
+ *
+ * ── Se `premium` fallisce → l'errore sale. Nessun tentativo silenzioso col
+ * gratuito: sarebbe una seconda generazione, un secondo costo, e chi ha
+ * scritto la porta unica della consegna ha già misurato cosa costa «provare
+ * l'altra strada sperando che vada meglio».
+ */
+export const eseguiConTetto = async <T>({
+  userId,
+  operazione,
+  premium,
+  gratuito,
+  deps = reali,
+}: {
+  userId: string;
+  operazione: OperazioneAi;
+  premium: () => Promise<T>;
+  gratuito: () => Promise<T>;
+  deps?: DipendenzeTetto;
+}): Promise<EsitoTetto<T>> => {
+  let decisione: MotoreAi;
+  try {
+    decisione = (await statoTetto(userId, deps)).decisione;
+  } catch {
+    decisione = "premium"; // fail-open, con il freno globale a monte — vedi sopra
+  }
+  if (decisione === "gratuito") {
+    const dato = await gratuito();
+    return { dato, motore: "gratuito", ripiego: true, motivo: "tetto-di-uso" };
+  }
+  const dato = await premium();
+  await deps.segna(userId, operazione);
+  return {
+    dato,
+    motore: "premium",
+    ripiego: false,
+    costoStimatoEuro: COSTI_STIMATI_EURO[operazione],
+  };
+};
