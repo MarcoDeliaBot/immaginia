@@ -4732,8 +4732,7 @@ const CODA_CANONICA = [
   { voce: 90, nome: "l editor delle pagine funziona solo per la home", stato: "L editor delle pagine funziona solo per la home", pubblica: null },
   { voce: 91, nome: "la timeline video a piu tracce", stato: "La timeline video a piu tracce", pubblica: null },
   { voce: 92, nome: "chi c e durante la beta resta gratis", stato: "Chi c e durante la beta resta gratis", pubblica: null },
-  { voce: 93, nome: "l AI a pagamento dentro il Pro", stato: "L AI a pagamento dentro il Pro", pubblica: null },
-  { voce: 94, nome: "un agente che pubblica sui social ogni giorno", stato: "Un agente che pubblica sui social ogni giorno", pubblica: null },
+    { voce: 94, nome: "un agente che pubblica sui social ogni giorno", stato: "Un agente che pubblica sui social ogni giorno", pubblica: null },
   { voce: 97, nome: "i poster che dicono qualcosa", stato: "I poster che dicono qualcosa", pubblica: null },
   // ⚠️ LA VOCE 99 E' USCITA DA QUESTO ELENCO IL 9/8, E NON E' UNA CHIUSURA.
   // Non va in `CHIUSE`: quella lista dice «consegnato», e gli otto prezzi su
@@ -4864,8 +4863,7 @@ const CODA_CANONICA = [
   // difetto interno, non una promessa.
   { voce: 186, nome: "tradurre tutto in tutte le lingue", stato: "Tradurre tutto in tutte le lingue partendo dall inglese", pubblica: null },
 
-  { voce: 192, nome: "i 17 predefiniti nel database", stato: "I template predefiniti non si possono modificare", pubblica: null },
-  { voce: 195, nome: "node crolla nella raccolta rifiuti di V8", stato: "node crolla dentro la raccolta rifiuti di V8", pubblica: null },
+    { voce: 195, nome: "node crolla nella raccolta rifiuti di V8", stato: "node crolla dentro la raccolta rifiuti di V8", pubblica: null },
   { voce: 238, nome: "libreria di musiche libere", stato: "Una libreria di musiche libere nello Studio Video", pubblica: null },
   { voce: 246, nome: "censimento app e integrazioni", stato: "Il censimento delle app: cosa esiste gratis e come entra da noi", pubblica: null },
   { voce: 248, nome: "condivisione editabile o vista", stato: "Condivisione: solo vista o editabile, lo decide chi condivide", pubblica: null },
@@ -4896,15 +4894,13 @@ const CODA_CANONICA = [
   // nome, non promesse a chi usa Immaginia.
   { voce: 199, nome: "la carta del marketing non si spegne di notte", stato: "La carta delle pagine pubbliche resta chiara anche di notte", pubblica: null },
   { voce: 200, nome: "il testo di Continua sparisce sull hover", stato: "Il pulsante «Continua» si cancella sotto il mouse", pubblica: null },
-  { voce: 201, nome: "l intestazione del pannello d aiuto e cieca al tema", stato: "L'intestazione del pannello d'aiuto non segue il tema", pubblica: null },
-
+  
   // ── 1/9: le dodici voci scritte dal Cervello dopo la deduplica. Quattro difetti
   // VIVI in produzione (279, 280, 281), quattro di integrita' e misura (284, 285,
   // 286, 287), quattro decisioni di Marco (288, 289, 290, 291) e la 283, che e' la
   // ristrutturazione del registro stesso. Tutte `pubblica: null`: sono difetti e
   // decisioni interne, non promesse a chi usa Immaginia.
-  { voce: 281, nome: "quattro rosse client trascrizione", stato: "Quattro prove rosse nel client di trascrizione: il timer che non tiene sveglio il ciclo", pubblica: null },
-  { voce: 283, nome: "registro cartella una voce un file", stato: "Il registro diventa una cartella: una voce, un file", pubblica: null },
+    { voce: 283, nome: "registro cartella una voce un file", stato: "Il registro diventa una cartella: una voce, un file", pubblica: null },
   { voce: 284, nome: "contratto modelli ai revisioni impronte", stato: "Il contratto dei modelli AI: revisioni fissate e impronte per tutti e cinque", pubblica: null },
   { voce: 285, nome: "conteggio prove cancellate regola 23", stato: "Il conteggio delle prove non vede quelle cancellate: la regola 23", pubblica: null },
   { voce: 286, nome: "prova ballerina trasferimento tema", stato: "La prova del trasferimento tema balla, e nel giro rosso spariscono 21 prove", pubblica: null },
