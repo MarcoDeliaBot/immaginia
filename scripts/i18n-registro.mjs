@@ -63,7 +63,9 @@ const CORTESIA = {
   lv: /(?<![\p{L}])(jūs|jūsu|jums)(?![\p{L}])/giu,
   sl: /(?<![\p{L}])(vi|vas|vam|vaš\p{L}*)(?![\p{L}])/giu,
   hr: /(?<![\p{L}])(vi|vas|vam|vaš\p{L}*)(?![\p{L}])/giu,
-  pt: /(?<![\p{L}])(você|vocês)(?![\p{L}])|(?<![\p{L}])(o|a|os|as)\s+(seu|sua|seus|suas)(?![\p{L}])/giu,
+  // «você» NON e' cortesia: in portoghese brasiliano e' la forma informale
+  // (quella di cortesia e' «o senhor / a senhora»). Resta «o seu / a sua».
+  pt: /(?<![\p{L}])(o|a|os|as)\s+(seu|sua|seus|suas)(?![\p{L}])/giu,
   // Solo le maiuscole: «sie» e «ihr» minuscoli sono «essi» e «suo», non cortesia.
   de: /(?<![\p{L}])(Sie|Ihnen|Ihr|Ihre|Ihren|Ihrem|Ihrer|Ihres)(?![\p{L}])/gu,
 };
