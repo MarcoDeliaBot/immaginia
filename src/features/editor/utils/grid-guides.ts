@@ -1113,7 +1113,7 @@ export interface StatoGriglia {
 }
 
 export const creaStatoGriglia = (): StatoGriglia => ({
-  grid: { mode: "off", size: 50, snap: true },
+  grid: { mode: "off", size: 50, snap: true, unita: "px", bleedMm: 0 },
   // Guide di ancoraggio persistite (bug 7): se le hai spente, restano spente.
   smart:
     typeof window === "undefined" ||
@@ -1156,6 +1156,16 @@ export const creaGridGuides = (
     getGrid: () => stato.grid,
     setGrid: (patch: Partial<GridState>) => {
       stato.grid = { ...stato.grid, ...patch };
+      // Modalità stampa (voce 267): il bleed si comanda dal pannello e il suo
+      // rettangolo si ricostruisce qui — il cablaggio che la versione inline
+      // aveva e che lo split non doveva perdere.
+      if (patch.bleedMm !== undefined) {
+        applicaBleed(
+          canvas,
+          canvas.getObjects().find((o) => o.name === "clip"),
+          patch.bleedMm,
+        );
+      }
       fireGridChanged();
     },
     getSmartGuides: () => stato.smart,

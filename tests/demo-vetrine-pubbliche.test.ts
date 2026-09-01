@@ -303,7 +303,7 @@ test("⚠️ la segnalazione delegata scrive davvero le tre righe", () => {
 });
 
 test("«è pubblicato?» non dice sì per una riga legacy della demo", () => {
-  const corpo = dopo(social(), '"/status/:projectId"');
+  const corpo = leggi("src/lib/server/social-stato.ts");
   assert.match(corpo, /AND \$\{nienteDemo\(\)\} LIMIT 1/);
 });
 
