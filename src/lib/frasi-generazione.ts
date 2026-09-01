@@ -239,3 +239,15 @@ export const fraseDiAttesa = (
     `è la fila.${quanto}`
   );
 };
+
+// ── IL RIPIEGO DEL TETTO (voce 93) ──────────────────────────────────────────
+// Non è un motivo di fallimento: è un SUCCESSO del motore gratuito che dice
+// anche il perché. La frase sta qui con le sue sorelle (l'unica che scrive
+// queste parole, per le due superfici che non devono divergere) e viene
+// usata quando una risposta porta `ripiego: true, motivo: "tetto-di-uso"`.
+// L'onestà ha tre pezzi, e la prova li inchioda: dice CHE motore risponde
+// (gratuito), PERCHÉ (il tetto di uso equo), e QUANDO torna (il mese).
+export const fraseRipiegoTetto = (): string =>
+  "Hai raggiunto il tetto di uso equo dell'AI di questo mese: per ora " +
+  "risponde il motore gratuito, senza limiti di qualità del risultato. " +
+  "Dal primo del mese torna tutto come prima.";
