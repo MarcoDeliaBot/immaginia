@@ -14,6 +14,7 @@ import {
 } from "@/db/ensure-product-tables";
 import { projects } from "@/db/schema";
 import { logActivity } from "@/lib/activity";
+import { TAG_META_DESIGN, TAG_OG_DESIGN } from "@/lib/server/anteprima-design-cache";
 import { consumeRateLimit, getClientIp } from "@/lib/rate-limit";
 import { recordProductEvent } from "@/lib/server/product-events";
 import {
@@ -407,12 +408,15 @@ const app = new Hono()
       // la pagina /d/<id> e la sua og-image continuavano a usare i dati in
       // cache fino a scadenza: un progetto RITIRATO sembrava online ancora
       // per cinque minuti (pagina) o un'ora (miniatura social). I due nomi
-      // sono quelli di `cachedPublicRead` in `d/[id]/page.tsx` e
-      // `d/[id]/og-image/route.ts` — se lì cambiano, cambiano qui.
+      // sono le COSTANTI di `anteprima-design-cache` — le stesse che legge
+      // `d/[id]/page.tsx` e `d/[id]/og-image/route.ts` — quindi non possono
+      // divergere per costruzione (incarico 34): prima si riscrivevano a mano
+      // qui, e bastavano due stringhe storte a lasciare un progetto ritirato
+      // visibile in cache fino a scadenza.
       try {
         const { revalidateTag } = await import("next/cache");
-        revalidateTag("design-meta");
-        revalidateTag("design-og");
+        revalidateTag(TAG_META_DESIGN);
+        revalidateTag(TAG_OG_DESIGN);
       } catch (e) {
         // Il ritiro è avvenuto: l'invalidazione mancata non lo nega, si dice.
         console.error("[social] ritirato ma cache anteprima non svuotata", e);

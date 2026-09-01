@@ -22,7 +22,7 @@
     "start": "next start",
     "lint": "eslint . --max-warnings=0",
     "mcp": "node scripts/immaginia-mcp.mjs",
-    "typecheck": "tsc --noEmit",
+    "typecheck": "node scripts/typecheck.mjs",
     "check:grafica": "node scripts/check-grafica.mjs",
     "precheck": "node scripts/semaforo-pubblicazione.mjs aspetta \"npm run check\"",
     "check": "npm run typecheck && npm run lint && npm run audit:runtime && npm run test:unit && npm run test:coverage && npm run test:patch-guard && npm run test:storage && npm run test:rotation && npm run test:env && npm run test:roadmap-consistency && npm run test:lavori-pubblici && npm run test:prove-tradotte && npm run test:ruoli-colore && npm run test:classi-fantasma && npm run test:i18n && npm run test:i18n-registro && npm run test:e2e-orphans && npm run test:suite-groups && npm run test:resilience && npm run test:plugin-contract && npm run test:images-providers && npm run test:banco-tempi && npm run test:verify-token && npm run test:mcp-contract && npm run test:mcp-remote && npm run test:chiavi-ambiti && npm run test:health-senza-db && npm run test:catalogo-semina && npm run test:miniature-cache && npm run test:anteprime-design && npm run test:e2e:mcp && npm run test:n8n-workflow && npm run test:warnings && npm run test:budgets && npm run test:local-publish && npm run test:verifica-deploy && npm run test:sintassi-prove && npm run test:publish-report && npm run test:semaforo",
