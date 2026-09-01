@@ -17,15 +17,33 @@ const ROTTA = "src/app/api/[[...route]]/social.ts";
 test("il ritiro invalida le cache d'anteprima (design-meta e design-og)", () => {
   const src = readFileSync(ROTTA, "utf8");
   const dalRitiro = src.slice(src.indexOf('"/publish/:projectId"'), src.indexOf("design.unpublish"));
-  assert.ok(dalRitiro.includes('revalidateTag("design-meta")'), "manca l'invalidazione di design-meta");
-  assert.ok(dalRitiro.includes('revalidateTag("design-og")'), "manca l'invalidazione di design-og");
+  assert.ok(dalRitiro.includes("revalidateTag(TAG_META_DESIGN)"), "manca l'invalidazione di design-meta");
+  assert.ok(dalRitiro.includes("revalidateTag(TAG_OG_DESIGN)"), "manca l'invalidazione di design-og");
 });
 
 test("i nomi delle cache combaciano con quelli delle letture pubbliche", () => {
+  // Il contratto è la COSTANTE, non letterali sparsi nei consumatori
+  // (incarico 34): prima la prova cercava «design-meta» nella pagina, che
+  // nel frattempo era diventata una costante — falso allarme — mentre
+  // social.ts riscriveva il nome a mano: due stringhe storte e un progetto
+  // ritirato restava in cache fino a scadenza. Ora il modulo che dichiara
+  // i nomi inchioda i valori, e i tre consumatori citano le costanti.
+  const cache = readFileSync("src/lib/server/anteprima-design-cache.ts", "utf8");
+  assert.ok(
+    cache.includes('export const TAG_META_DESIGN = "design-meta"'),
+    "il valore di TAG_META_DESIGN è il contratto del nome cache della pagina /d/<id>",
+  );
+  assert.ok(
+    cache.includes('export const TAG_OG_DESIGN = "design-og"'),
+    "il valore di TAG_OG_DESIGN è il contratto del nome cache della miniatura social",
+  );
   const pagina = readFileSync("src/app/d/[id]/page.tsx", "utf8");
   const og = readFileSync("src/app/d/[id]/og-image/route.ts", "utf8");
-  assert.ok(pagina.includes('"design-meta"'), "la pagina legge da design-meta: il nome è il contratto");
-  assert.ok(og.includes('"design-og"'), "l'og-image legge da design-og: il nome è il contratto");
+  assert.ok(pagina.includes("cachedPublicRead(TAG_META_DESIGN"), "la pagina non legge più dalla costante design-meta");
+  assert.ok(og.includes("TAG_OG_DESIGN"), "l'og-image non legge più dalla costante design-og");
+  const social = readFileSync(ROTTA, "utf8");
+  assert.ok(social.includes("revalidateTag(TAG_META_DESIGN)"), "il ritiro riscrive design-meta a mano: i nomi possono di nuovo divergere");
+  assert.ok(social.includes("revalidateTag(TAG_OG_DESIGN)"), "il ritiro riscrive design-og a mano: i nomi possono di nuovo divergere");
 });
 
 test("M1 — pubblicare ha il freno a raffica come le altre mutazioni", () => {
