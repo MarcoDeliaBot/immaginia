@@ -212,6 +212,26 @@ const RIGHE_ESENTATE: { file: string; riga: RegExp; perche: string }[] = [
       "`paste` «l'ultima copia è interna». Toglierla romperebbe l'incolla, che " +
       "in demo deve continuare a funzionare — e non porta fuori un solo pixel",
   },
+  {
+    file: "features/editor/components/navbar.tsx",
+    riga: /localStorage\.setItem\("immaginia\.export\.pdf"/,
+    perche:
+      "voce 19 pezzo 4 (6aec8f65): è una PREFERENZA, non un pezzo del foglio. " +
+      "La chiave contiene { stampa, segni } — i due grilletti del menu Scarica — " +
+      "e leggeExport() la legge solo per inizializzare gli useState di quei " +
+      "grilletti: ricaricando la pagina il foglio NON cambia, cambia solo COME " +
+      "lo si esporta. È lo stesso caso del bleed in mm di resize-sidebar " +
+      "(voce 267): un'impostazione dello strumento di stampa ricordata fra le " +
+      "sessioni. navbar.tsx resta in DIRETTI per gli appunti — l'esenzione è " +
+      "per riga, come vuole l'intestazione di questo array",
+  },
+  {
+    file: "features/editor/components/navbar.tsx",
+    riga: /localStorage\.getItem\("immaginia\.export\.pdf"/,
+    perche:
+      "voce 19 pezzo 4: la LETTURA della stessa preferenza, dentro leggeExport() " +
+      "— vale il perché della riga di scrittura qui sopra",
+  },
 ];
 
 // ═══════════════════════════════════════════════════════════════════════════
