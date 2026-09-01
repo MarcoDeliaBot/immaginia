@@ -2946,4 +2946,13 @@ export const be: Record<TranslationKey, string> = {
   "font.uploadTetto": "Файл занадта вялікі: ліміт 5 MB на шрыфт.",
   "font.uploadChiudi": "Закрыць",
   "font.miei": "Маё шрыфты",
+  "font.cat.tutte": "Усе",
+  "font.cat.sans": "Без засечак",
+  "font.cat.serif": "З засечкамі",
+  "font.cat.display": "Дэкаратыўныя",
+  "font.cat.script": "Рукапісныя",
+  "font.cat.mono": "Монашырокія",
+  "font.cat.ricorrenze": "Святы",
+  "font.cat.mondo": "Шрыфты свету",
+  "font.conteggio": "{n} шрыфтоў",
 };

@@ -2943,4 +2943,13 @@ export const ru: Record<TranslationKey, string> = {
   "font.uploadTetto": "Файл слишком большой: лимит 5 MB на шрифт.",
   "font.uploadChiudi": "Закрыть",
   "font.miei": "Мои шрифты",
+  "font.cat.tutte": "Все",
+  "font.cat.sans": "Без засечек",
+  "font.cat.serif": "С засечками",
+  "font.cat.display": "Акцидентные",
+  "font.cat.script": "Рукописные",
+  "font.cat.mono": "Моноширинные",
+  "font.cat.ricorrenze": "Праздники",
+  "font.cat.mondo": "Шрифты мира",
+  "font.conteggio": "{n} шрифтов",
 };

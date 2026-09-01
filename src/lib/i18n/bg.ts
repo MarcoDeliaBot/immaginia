@@ -2946,4 +2946,13 @@ export const bg: Record<TranslationKey, string> = {
   "font.uploadTetto": "Файлът е твърде голям: лимитът е 5 MB на шрифт.",
   "font.uploadChiudi": "Затвори",
   "font.miei": "Моите шрифтове",
+  "font.cat.tutte": "Всички",
+  "font.cat.sans": "Без серифи",
+  "font.cat.serif": "С серифи",
+  "font.cat.display": "Декоративни",
+  "font.cat.script": "Ръкописни",
+  "font.cat.mono": "Моноширинни",
+  "font.cat.ricorrenze": "Празници",
+  "font.cat.mondo": "Шрифтове от света",
+  "font.conteggio": "{n} шрифта",
 };

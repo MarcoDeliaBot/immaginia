@@ -2946,4 +2946,13 @@ export const uk: Record<TranslationKey, string> = {
   "font.uploadTetto": "Файл завеликий: ліміт 5 MB на шрифт.",
   "font.uploadChiudi": "Закрити",
   "font.miei": "Мої шрифти",
+  "font.cat.tutte": "Усі",
+  "font.cat.sans": "Без зарубок",
+  "font.cat.serif": "Із зарубками",
+  "font.cat.display": "Акцидентні",
+  "font.cat.script": "Рукописні",
+  "font.cat.mono": "Моноширинні",
+  "font.cat.ricorrenze": "Свята",
+  "font.cat.mondo": "Шрифти світу",
+  "font.conteggio": "{n} шрифтів",
 };

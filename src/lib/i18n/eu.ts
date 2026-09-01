@@ -2946,4 +2946,13 @@ export const eu: Record<TranslationKey, string> = {
   "font.uploadTetto": "Fitxategia handiegia da: muga 5 MB da letra bakoitzeko.",
   "font.uploadChiudi": "Itxi",
   "font.miei": "Nire letra-tipoak",
+  "font.cat.tutte": "Denak",
+  "font.cat.sans": "Sans",
+  "font.cat.serif": "Serif",
+  "font.cat.display": "Display",
+  "font.cat.script": "Esku-letra",
+  "font.cat.mono": "Mono",
+  "font.cat.ricorrenze": "Jaiegunak",
+  "font.cat.mondo": "Munduko letra-tipoak",
+  "font.conteggio": "{n} letra-tipo",
 };

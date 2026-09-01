@@ -2946,4 +2946,13 @@ export const ga: Record<TranslationKey, string> = {
   "font.uploadTetto": "Comhad rómhór: 5 MB an t-uasmhéid per cló.",
   "font.uploadChiudi": "Dún",
   "font.miei": "Mo chlófhoirne",
+  "font.cat.tutte": "Gach",
+  "font.cat.sans": "Sans",
+  "font.cat.serif": "Serif",
+  "font.cat.display": "Display",
+  "font.cat.script": "Scríobh láimhe",
+  "font.cat.mono": "Mono",
+  "font.cat.ricorrenze": "Ocáidí",
+  "font.cat.mondo": "Clófhoirne an domhain",
+  "font.conteggio": "{n} clófhoirne",
 };

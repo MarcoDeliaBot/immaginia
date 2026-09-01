@@ -2946,4 +2946,13 @@ export const ca: Record<TranslationKey, string> = {
   "font.uploadTetto": "Fitxer massa gran: el límit és 5 MB per font.",
   "font.uploadChiudi": "Tanca",
   "font.miei": "Les meves fonts",
+  "font.cat.tutte": "Totes",
+  "font.cat.sans": "Sans",
+  "font.cat.serif": "Serif",
+  "font.cat.display": "Display",
+  "font.cat.script": "Escriptura a mà",
+  "font.cat.mono": "Mono",
+  "font.cat.ricorrenze": "Ocasions",
+  "font.cat.mondo": "Fonts del món",
+  "font.conteggio": "{n} famílies",
 };

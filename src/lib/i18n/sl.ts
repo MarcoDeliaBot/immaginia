@@ -2946,4 +2946,13 @@ export const sl: Record<TranslationKey, string> = {
   "font.uploadTetto": "Datoteka je prevelika: omejitev je 5 MB na pisavo.",
   "font.uploadChiudi": "Zapri",
   "font.miei": "Moje pisave",
+  "font.cat.tutte": "Vse",
+  "font.cat.sans": "Sans",
+  "font.cat.serif": "Serifne",
+  "font.cat.display": "Dekorativne",
+  "font.cat.script": "Ročno pisane",
+  "font.cat.mono": "Mono",
+  "font.cat.ricorrenze": "Priložnosti",
+  "font.cat.mondo": "Fonti sveta",
+  "font.conteggio": "{n} pisav",
 };

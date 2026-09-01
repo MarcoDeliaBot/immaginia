@@ -2946,4 +2946,13 @@ export const ro: Record<TranslationKey, string> = {
   "font.uploadTetto": "Fișier prea mare: limita este 5 MB per font.",
   "font.uploadChiudi": "Închide",
   "font.miei": "Fonturile mele",
+  "font.cat.tutte": "Toate",
+  "font.cat.sans": "Sans",
+  "font.cat.serif": "Serif",
+  "font.cat.display": "Display",
+  "font.cat.script": "Scris de mână",
+  "font.cat.mono": "Mono",
+  "font.cat.ricorrenze": "Sărbători",
+  "font.cat.mondo": "Fonturi din lume",
+  "font.conteggio": "{n} fonturi",
 };

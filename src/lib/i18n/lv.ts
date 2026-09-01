@@ -2946,4 +2946,13 @@ export const lv: Record<TranslationKey, string> = {
   "font.uploadTetto": "Fails pārāk liels: robeža ir 5 MB uz fontu.",
   "font.uploadChiudi": "Aizvērt",
   "font.miei": "Mani fonti",
+  "font.cat.tutte": "Visi",
+  "font.cat.sans": "Sans",
+  "font.cat.serif": "Serif",
+  "font.cat.display": "Display",
+  "font.cat.script": "Rokasraksti",
+  "font.cat.mono": "Mono",
+  "font.cat.ricorrenze": "Svētki",
+  "font.cat.mondo": "Pasaules fonti",
+  "font.conteggio": "{n} fonti",
 };

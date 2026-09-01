@@ -2858,4 +2858,13 @@ export const ar: Record<TranslationKey, string> = {
   "font.uploadTetto": "الملف كبير جداً: الحد 5 ميغابايت لكل خط.",
   "font.uploadChiudi": "إغلاق",
   "font.miei": "خطوطي",
+  "font.cat.tutte": "الكل",
+  "font.cat.sans": "سنسريف",
+  "font.cat.serif": "سيريف",
+  "font.cat.display": "للعناوين",
+  "font.cat.script": "خط اليد",
+  "font.cat.mono": "ثابت العرض",
+  "font.cat.ricorrenze": "المناسبات",
+  "font.cat.mondo": "خطوط العالم",
+  "font.conteggio": "{n} عائلات",
 };

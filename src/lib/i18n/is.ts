@@ -2946,4 +2946,13 @@ export const is: Record<TranslationKey, string> = {
   "font.uploadTetto": "Skráin er of stór: hámarkið er 5 MB fyrir hvert letur.",
   "font.uploadChiudi": "Loka",
   "font.miei": "Mín letur",
+  "font.cat.tutte": "Allar",
+  "font.cat.sans": "Sans",
+  "font.cat.serif": "Serif",
+  "font.cat.display": "Display",
+  "font.cat.script": "Handrit",
+  "font.cat.mono": "Mono",
+  "font.cat.ricorrenze": "Hátíðir",
+  "font.cat.mondo": "Alþjóðaletur",
+  "font.conteggio": "{n} leturgerðir",
 };

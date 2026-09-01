@@ -2858,4 +2858,13 @@ export const ja: Record<TranslationKey, string> = {
   "font.uploadTetto": "ファイルが大きすぎます：フォントごとの上限は5MBです。",
   "font.uploadChiudi": "閉じる",
   "font.miei": "マイフォント",
+  "font.cat.tutte": "すべて",
+  "font.cat.sans": "サンセリフ",
+  "font.cat.serif": "セリフ",
+  "font.cat.display": "ディスプレイ",
+  "font.cat.script": "手書き",
+  "font.cat.mono": "等幅",
+  "font.cat.ricorrenze": "行事",
+  "font.cat.mondo": "世界のフォント",
+  "font.conteggio": "{n} フォント",
 };

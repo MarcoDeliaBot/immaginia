@@ -2946,4 +2946,13 @@ export const hr: Record<TranslationKey, string> = {
   "font.uploadTetto": "Datoteka je prevelika: ograničenje je 5 MB po fontu.",
   "font.uploadChiudi": "Zatvori",
   "font.miei": "Moji fontovi",
+  "font.cat.tutte": "Sve",
+  "font.cat.sans": "Sans",
+  "font.cat.serif": "Serifni",
+  "font.cat.display": "Dekorativni",
+  "font.cat.script": "Rukopisni",
+  "font.cat.mono": "Mono",
+  "font.cat.ricorrenze": "Prigode",
+  "font.cat.mondo": "Fontovi svijeta",
+  "font.conteggio": "{n} fontova",
 };

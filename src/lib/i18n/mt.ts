@@ -2946,4 +2946,13 @@ export const mt: Record<TranslationKey, string> = {
   "font.uploadTetto": "Il-fajl huwa kbir wisq: il-limitu huwa 5 MB għal kull font.",
   "font.uploadChiudi": "Agħlaq",
   "font.miei": "Il-fonti tiegħi",
+  "font.cat.tutte": "Il-koll",
+  "font.cat.sans": "Sans",
+  "font.cat.serif": "Serif",
+  "font.cat.display": "Display",
+  "font.cat.script": "Miktub bl-idejn",
+  "font.cat.mono": "Mono",
+  "font.cat.ricorrenze": "Okkażjonijiet",
+  "font.cat.mondo": "Fonts tad-dinja",
+  "font.conteggio": "{n} fonts",
 };

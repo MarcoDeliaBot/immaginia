@@ -2946,4 +2946,13 @@ export const hu: Record<TranslationKey, string> = {
   "font.uploadTetto": "A fájl túl nagy: a limit 5 MB fontonként.",
   "font.uploadChiudi": "Bezárás",
   "font.miei": "Saját betűtípusaim",
+  "font.cat.tutte": "Mind",
+  "font.cat.sans": "Sans",
+  "font.cat.serif": "Serif",
+  "font.cat.display": "Display",
+  "font.cat.script": "Kézírás",
+  "font.cat.mono": "Mono",
+  "font.cat.ricorrenze": "Ünnepek",
+  "font.cat.mondo": "Világ betűtípusai",
+  "font.conteggio": "{n} betűtípus",
 };

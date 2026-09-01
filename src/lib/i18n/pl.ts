@@ -2946,4 +2946,13 @@ export const pl: Record<TranslationKey, string> = {
   "font.uploadTetto": "Plik za duży: limit to 5 MB na czcionkę.",
   "font.uploadChiudi": "Zamknij",
   "font.miei": "Moje czcionki",
+  "font.cat.tutte": "Wszystkie",
+  "font.cat.sans": "Sans",
+  "font.cat.serif": "Serif",
+  "font.cat.display": "Display",
+  "font.cat.script": "Odręczne",
+  "font.cat.mono": "Mono",
+  "font.cat.ricorrenze": "Okazje",
+  "font.cat.mondo": "Fonty świata",
+  "font.conteggio": "{n} fontów",
 };

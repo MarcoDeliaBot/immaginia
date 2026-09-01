@@ -2946,4 +2946,13 @@ export const lt: Record<TranslationKey, string> = {
   "font.uploadTetto": "Failas per didelis: riba 5 MB vienam šriftui.",
   "font.uploadChiudi": "Uždaryti",
   "font.miei": "Mano šriftai",
+  "font.cat.tutte": "Visi",
+  "font.cat.sans": "Sans",
+  "font.cat.serif": "Serif",
+  "font.cat.display": "Display",
+  "font.cat.script": "Rašoma ranka",
+  "font.cat.mono": "Mono",
+  "font.cat.ricorrenze": "Šventės",
+  "font.cat.mondo": "Pasaulio šriftai",
+  "font.conteggio": "{n} šriftai",
 };

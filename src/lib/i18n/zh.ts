@@ -2858,4 +2858,13 @@ export const zh: Record<TranslationKey, string> = {
   "font.uploadTetto": "文件过大：每个字体上限 5 MB。",
   "font.uploadChiudi": "关闭",
   "font.miei": "我的字体",
+  "font.cat.tutte": "全部",
+  "font.cat.sans": "无衬线",
+  "font.cat.serif": "衬线",
+  "font.cat.display": "展示",
+  "font.cat.script": "手写",
+  "font.cat.mono": "等宽",
+  "font.cat.ricorrenze": "节日",
+  "font.cat.mondo": "世界字体",
+  "font.conteggio": "{n} 个字体",
 };

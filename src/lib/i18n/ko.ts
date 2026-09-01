@@ -2858,4 +2858,13 @@ export const ko: Record<TranslationKey, string> = {
   "font.uploadTetto": "파일이 너무 큽니다. 폰트당 최대 5MB입니다.",
   "font.uploadChiudi": "닫기",
   "font.miei": "내 폰트",
+  "font.cat.tutte": "전체",
+  "font.cat.sans": "산세리프",
+  "font.cat.serif": "세리프",
+  "font.cat.display": "디스플레이",
+  "font.cat.script": "손글씨",
+  "font.cat.mono": "고정폭",
+  "font.cat.ricorrenze": "행사",
+  "font.cat.mondo": "세계의 폰트",
+  "font.conteggio": "{n}개 폰트",
 };

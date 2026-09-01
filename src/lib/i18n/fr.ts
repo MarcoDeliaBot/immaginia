@@ -2943,4 +2943,13 @@ export const fr: Record<TranslationKey, string> = {
   "font.uploadTetto": "Fichier trop volumineux : la limite est de 5 Mo par police.",
   "font.uploadChiudi": "Fermer",
   "font.miei": "Mes polices",
+  "font.cat.tutte": "Toutes",
+  "font.cat.sans": "Sans",
+  "font.cat.serif": "Serif",
+  "font.cat.display": "Display",
+  "font.cat.script": "Écriture manuscrite",
+  "font.cat.mono": "Mono",
+  "font.cat.ricorrenze": "Occasions",
+  "font.cat.mondo": "Polices du monde",
+  "font.conteggio": "{n} polices",
 };

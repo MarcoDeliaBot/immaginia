@@ -2946,4 +2946,13 @@ export const de: Record<TranslationKey, string> = {
   "font.uploadTetto": "Datei zu groß: Das Limit sind 5 MB pro Schrift.",
   "font.uploadChiudi": "Schließen",
   "font.miei": "Meine Schriften",
+  "font.cat.tutte": "Alle",
+  "font.cat.sans": "Sans",
+  "font.cat.serif": "Serif",
+  "font.cat.display": "Display",
+  "font.cat.script": "Handschrift",
+  "font.cat.mono": "Mono",
+  "font.cat.ricorrenze": "Anlässe",
+  "font.cat.mondo": "Weltschriften",
+  "font.conteggio": "{n} Schriften",
 };

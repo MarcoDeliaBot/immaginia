@@ -2946,4 +2946,13 @@ export const el: Record<TranslationKey, string> = {
   "font.uploadTetto": "Το αρχείο είναι πολύ μεγάλο: το όριο είναι 5 MB ανά γραμματοσειρά.",
   "font.uploadChiudi": "Κλείσιμο",
   "font.miei": "Οι γραμματοσειρές μου",
+  "font.cat.tutte": "Όλες",
+  "font.cat.sans": "Sans",
+  "font.cat.serif": "Serif",
+  "font.cat.display": "Display",
+  "font.cat.script": "Χειρόγραφες",
+  "font.cat.mono": "Mono",
+  "font.cat.ricorrenze": "Εορτές",
+  "font.cat.mondo": "Γραμματοσειρές του κόσμου",
+  "font.conteggio": "{n} γραμματοσειρές",
 };

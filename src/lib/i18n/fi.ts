@@ -2946,4 +2946,13 @@ export const fi: Record<TranslationKey, string> = {
   "font.uploadTetto": "Tiedosto on liian suuri: raja on 5 MB per fontti.",
   "font.uploadChiudi": "Sulje",
   "font.miei": "Fonttini",
+  "font.cat.tutte": "Kaikki",
+  "font.cat.sans": "Sans",
+  "font.cat.serif": "Serif",
+  "font.cat.display": "Display",
+  "font.cat.script": "Käsiala",
+  "font.cat.mono": "Mono",
+  "font.cat.ricorrenze": "Juhlat",
+  "font.cat.mondo": "Maailman fontit",
+  "font.conteggio": "{n} fonttia",
 };

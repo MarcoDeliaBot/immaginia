@@ -2946,4 +2946,13 @@ export const no: Record<TranslationKey, string> = {
   "font.uploadTetto": "Filen er for stor: grensen er 5 MB per skrifttype.",
   "font.uploadChiudi": "Lukk",
   "font.miei": "Mine skrifttyper",
+  "font.cat.tutte": "Alle",
+  "font.cat.sans": "Sans",
+  "font.cat.serif": "Serif",
+  "font.cat.display": "Display",
+  "font.cat.script": "Håndskrift",
+  "font.cat.mono": "Mono",
+  "font.cat.ricorrenze": "Høytider",
+  "font.cat.mondo": "Verdensfont",
+  "font.conteggio": "{n} skrifttyper",
 };

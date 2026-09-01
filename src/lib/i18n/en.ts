@@ -654,6 +654,15 @@ export const en = {
   "font.uploadTetto": "File too large: the limit is 5 MB per font.",
   "font.uploadChiudi": "Close",
   "font.miei": "My fonts",
+  "font.cat.tutte": "All",
+  "font.cat.sans": "Sans",
+  "font.cat.serif": "Serif",
+  "font.cat.display": "Display",
+  "font.cat.script": "Handwriting",
+  "font.cat.mono": "Mono",
+  "font.cat.ricorrenze": "Occasions",
+  "font.cat.mondo": "World fonts",
+  "font.conteggio": "{n} families",
 } as const;
 
 export type TranslationKey = keyof typeof en;

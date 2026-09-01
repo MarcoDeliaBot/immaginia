@@ -6,8 +6,21 @@
 // link discreto «Licenze dei font» porta lì.
 // ─────────────────────────────────────────────────────────────────────────────
 import { chromium } from "playwright";
+import { execSync } from "node:child_process";
 
 import { BASE_URL } from "./e2e-base.mjs";
+
+// voce 37, tranche 2: il conteggio atteso NON è scritto a mano — arriva dal
+// catalogo vero (la stessa lettura che fa il generatore dei CSS), così la
+// prova resta verde quando la curatela cresce.
+const ATTESE = Number(
+  execSync(
+    'node node_modules/tsx/dist/cli.mjs -e "const {fonts}=require(\'./src/features/editor/catalogs/fonts.ts\'); console.log(fonts.length)"',
+    { cwd: process.cwd() },
+  )
+    .toString()
+    .trim(),
+);
 
 const fallite = [];
 const check = (c, m) => {
@@ -35,7 +48,7 @@ try {
     const h2 = [...document.querySelectorAll("h2")].find((e) => e.textContent?.includes("Elenco completo"));
     return h2 ? Number((h2.textContent?.match(/\d+/) ?? ["0"])[0]) : 0;
   });
-  check(righe === 155, `le righe renderizzate sono ${righe} (catalogo: 155)`);
+  check(righe === ATTESE, `le righe renderizzate sono ${righe} (catalogo: ${ATTESE})`);
   check(dichiarate === righe, `il numero dichiarato coincide (${dichiarate} = ${righe})`);
 
   // ── 2. nessuna licenza o autore vuoto ──

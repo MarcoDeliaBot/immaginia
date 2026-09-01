@@ -2946,4 +2946,13 @@ export const sv: Record<TranslationKey, string> = {
   "font.uploadTetto": "Filen är för stor: gränsen är 5 MB per typsnitt.",
   "font.uploadChiudi": "Stäng",
   "font.miei": "Mina typsnitt",
+  "font.cat.tutte": "Alla",
+  "font.cat.sans": "Sans",
+  "font.cat.serif": "Serif",
+  "font.cat.display": "Display",
+  "font.cat.script": "Handskrifter",
+  "font.cat.mono": "Mono",
+  "font.cat.ricorrenze": "Högtider",
+  "font.cat.mondo": "Världsfont",
+  "font.conteggio": "{n} typsnitt",
 };

@@ -2946,4 +2946,13 @@ export const et: Record<TranslationKey, string> = {
   "font.uploadTetto": "Fail on liiga suur: piir on 5 MB fondi kohta.",
   "font.uploadChiudi": "Sulge",
   "font.miei": "Minu fondid",
+  "font.cat.tutte": "Kõik",
+  "font.cat.sans": "Sans",
+  "font.cat.serif": "Serif",
+  "font.cat.display": "Display",
+  "font.cat.script": "Käsikiri",
+  "font.cat.mono": "Mono",
+  "font.cat.ricorrenze": "Pühad",
+  "font.cat.mondo": "Maailma fondid",
+  "font.conteggio": "{n} fonti",
 };
