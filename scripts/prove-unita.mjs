@@ -44,7 +44,7 @@
 // che deve restare rosso.
 // ─────────────────────────────────────────────────────────────────────────────
 import { spawn } from "node:child_process";
-import { appendFileSync, mkdirSync, readdirSync } from "node:fs";
+import { appendFileSync, mkdirSync, readdirSync, readFileSync } from "node:fs";
 import { homedir, hostname } from "node:os";
 import { dirname, isAbsolute, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -150,6 +150,30 @@ const leggiCadute = (testo) => {
   return { uccisi, rosse };
 };
 
+// ── LA FOTOGRAFIA DELLA MEMORIA (voce 195 — 30/8/2026) ──
+// I crolli dal 26/8 in poi sono avvenuti tutti con la swap satura (99,5-100%
+// nei file di sar), ma nessuna riga del registro lo diceva: la correlazione
+// s'e' dovuta ricostruire a mano, e per i crolli del 17-19/8 non si puo' piu'
+// (sysstat tiene 7 giorni). Da oggi ogni riga CROLLO porta i numeri della
+// memoria — stessa foto, stesse parole di check-build-warnings.mjs. La foto
+// e' scattata alla FINE della corsa, non nell'istante esatto del crollo: per
+// il minuto preciso resta sar, che campiona ogni 10.
+const fotografiaMemoria = () => {
+  try {
+    const meminfo = readFileSync("/proc/meminfo", "utf8");
+    const giga = (nome) => {
+      const m = meminfo.match(new RegExp(`^${nome}:\\s+(\\d+) kB`, "m"));
+      return m ? `${(Number(m[1]) / 1024 / 1024).toFixed(1)} GB` : "?";
+    };
+    return (
+      `RAM disponibile ${giga("MemAvailable")} su ${giga("MemTotal")}, ` +
+      `swap libera ${giga("SwapFree")} su ${giga("SwapTotal")}`
+    );
+  } catch {
+    return "memoria non leggibile (niente /proc/meminfo)";
+  }
+};
+
 const scriviRegistro = (riga) => {
   const percorso = percorsoRegistro();
   try {
@@ -177,7 +201,9 @@ const dove = `${hostname()} node ${process.version} concorrenza ${CONCORRENZA} s
 
 if (uccisi.length > 0) {
   const elenco = uccisi.map((u) => `${u.file}:${u.segnale}`).join(" ");
-  scriviRegistro(`${quando} CROLLO ${dove} — uccisi: ${elenco} — rosse nella stessa corsa: ${rosse.length}`);
+  scriviRegistro(
+    `${quando} CROLLO ${dove} — uccisi: ${elenco} — rosse nella stessa corsa: ${rosse.length} — macchina: ${fotografiaMemoria()}`,
+  );
 }
 
 if (rosse.length > 0) {
@@ -215,7 +241,7 @@ if (secondo.codice === 0) {
 
 const dopo = leggiCadute(secondo.testo);
 scriviRegistro(
-  `${quando} CROLLO ripetizione ROSSA — uccisi: ${dopo.uccisi.length} rosse: ${dopo.rosse.length}`,
+  `${quando} CROLLO ripetizione ROSSA — uccisi: ${dopo.uccisi.length} rosse: ${dopo.rosse.length} — macchina: ${fotografiaMemoria()}`,
 );
 console.error(`\n✗ la ripetizione è caduta di nuovo: questo non è un crollo di passaggio.`);
 process.exit(secondo.codice ?? 1);

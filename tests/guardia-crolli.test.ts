@@ -118,6 +118,11 @@ test("B · un processo che muore sempre resta rosso dopo la ripetizione", { skip
   assert.match(String(esito.stderr), /PROCESSI UCCISI/);
   assert.match(String(esito.stderr), /muore\.test\.ts/, "la guardia deve dire QUALE file è morto");
   assert.match(readFileSync(banco.registro, "utf8"), /ripetizione ROSSA/);
+  assert.match(
+    readFileSync(banco.registro, "utf8"),
+    /macchina: .*swap libera/,
+    "anche la riga della ripetizione rossa deve portare i numeri della memoria (voce 195)",
+  );
   assert.doesNotMatch(
     String(esito.stderr),
     /called recursively/,
@@ -135,4 +140,9 @@ test("C · un processo che muore una volta sola torna verde, ma lascia l'avviso 
   assert.match(registro, /CROLLO/);
   assert.match(registro, /ripetizione VERDE/);
   assert.match(registro, /traballa\.test\.ts:SIGKILL/, "il registro deve dire quale file e quale segnale");
+  assert.match(
+    registro,
+    /macchina: RAM disponibile .* su .*, swap libera .* su /,
+    "la riga CROLLO deve portare i numeri della memoria del momento (voce 195)",
+  );
 });
