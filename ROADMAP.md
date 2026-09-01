@@ -1554,6 +1554,8 @@ risponde `200 image/jpeg` (506×506). Il JSON vivo è identico byte per byte al
 backup: 12 oggetti e fotografia Unsplash presenti, `updatedAt` invariato.
 **Tutte le righe template sono ora servibili: zero SVG e zero 404.**
 ## ✅ 26 AGOSTO — voce 229 chiusa: la foto cancellata non torna più da sola
+
+<!-- changelog: si · 2026-08-26 -->
 Aperta e chiusa nello stesso giro (`17dba3eb`). Il racconto di Marco, 26/8
 mattina, sul progetto `0f26ce72` in produzione: cancellata un'immagine,
 salvato, verificato che fosse salvata; riaperto il progetto, all'inizio è
@@ -1589,6 +1591,8 @@ con la rete sana, e dal primo salvataggio nuovo il json porta il cursore.
 ⚠️ L'avviso «Non sappiamo se il salvataggio è arrivato» non è stato toccato:
 è voluto, e in questa storia ha detto la verità.
 ## ✅ 26 AGOSTO — voce 229, seconda metà: la stanza è la pagina
+
+<!-- changelog: si · 2026-08-26 -->
 Stesso giorno, stessa voce (`fbfc2d88`). Marco ha aggiunto un terzo sintomo
 sullo stesso progetto: aperto il progetto, **aggiunta una pagina**, la pagina
 nuova si è popolata con una copia mal riuscita della pagina 1. Le sue parole:
@@ -1639,6 +1643,8 @@ le pagine senza armare la transizione — è la stessa classe, molto più rara
 (un file aperto sopra un progetto con la stessa pagina attiva), e merita una
 voce sua se mai si vedrà.
 ## ✅ 26 AGOSTO — la prova dal vivo di Marco: la generazione di immagini funziona, e la 106 si chiude
+
+<!-- changelog: si · 2026-08-26 -->
 La prova che la 106 aspettava — «la prova viva post-pubblicazione,
 autenticata, mostra i cinque preset nativi» — l'ha fatta Marco il 26/8 sul
 sito vero, ed è andata bene: la generazione funziona, le immagini escono
@@ -1661,6 +1667,8 @@ Le sedi aggiornate insieme: la riga ✅ 106 nell'ordine e nella tavola «Miei»
 `docs/STATO.html`, la roadmap pubblica (da «pianificate» a «consegnate»), il
 changelog, `docs/DOVE-SIAMO.md` rigenerato con `npm run lista`.
 ## ✅ 26 AGOSTO — voce 227 chiusa: i tre modelli della ristorazione dove il sito li legge
+
+<!-- changelog: si · 2026-08-26 -->
 Aperta e chiusa nello stesso giro (`a29de7e1`, poi `30196b63` per gli hero).
 Il 25/8 i tre modelli per la ristorazione — «La margherita spiegata»,
 «Offerta del martedì», «Spaghetti al pomodoro» — erano stati scritti in
@@ -1702,6 +1710,8 @@ miniature sono SVG. Le due cure (servire SVG sanificato o rigenerare in
 raster) restano aperte nella voce, col criterio di chiusura: zero schede
 rotte su /modelli, contate in pagina.
 ## ✅ 26 AGOSTO — le quattro voci del collaudo del 25/8, chiuse
+
+<!-- changelog: si · 2026-08-26 -->
 Marco le aveva trovate collaudando i 60 commit appena pubblicati, e la domanda
 che veniva prima di tutto era sua: il difetto di `260b284f` era uno o erano
 tre? **Erano tre radici diverse.** La 222 non c'entrava col confine asincrono
@@ -1717,6 +1727,8 @@ cui erano passate.
 | 224 | ✅ **CHIUSA il 26/8** (`e59e2eca`). Il segnale c'e' nelle due vie chieste dalla voce: sorvolando una cella col trascinamento il velo si accende addosso a lei, la segue di cella in cella e si spegne fuori; da tastiera, col pannello Immagini aperto e una cornice scelta, lo stesso velo dice in quale cornice finira' la foto cliccata. E' un DIV (`cella-accesa`), non uno stato sugli oggetti: il sondaggio fotografa il canvas a ogni giro, e un bordo temporaneo scritto sull'oggetto viaggerebbe come gesto vero e sporcherebbe Annulla. Geometria pura provata con zoom e spostamento (`tests/cella-accesa.test.ts`); in browser `e2e/smoke-cella-accesa.mjs` fa il sorvolo VERO con DataTransfer e misura che il velo stia addosso alla cella. |
 | 225 | ✅ **CHIUSA il 26/8** (`a91fcf3b`). Riprodotta sul pannello vecchio (10 verifiche rosse su 10) ed erano due mancanze insieme: il clic faceva sempre `setActiveObject` — la scelta multipla non esisteva — e l'evidenziazione confrontava con `getActiveObject()`, che per una selezione multipla e' l'ActiveSelection, mai una riga: anche la scelta fatta sulla TELA spariva dal pannello. Ora ci sono i tasti che chiunque si aspetta (Ctrl/Cmd aggiunge o toglie, Maiusc prende l'intervallo dall'ancora), la decisione e' pura e provata su otto casi (`livelli-selezione.ts`), tela e pannello mostrano sempre la stessa scelta nei due versi (`getActiveObjects`), piu' righe diventano la stessa ActiveSelection della tela — quindi Raggruppa e le operazioni di gruppo funzionano identiche — e le righe si scelgono anche da tastiera (Tab + Invio/Spazio con gli stessi tasti). La prova che mancava ora c'e': `e2e/smoke-livelli-scelta-multipla.mjs` sceglie due elementi e guarda cosa resta scelto, col mouse e senza. |
 ## ✅ 20 AGOSTO — voce 168 chiusa: la cornice si rimpicciolisce davvero
+
+<!-- changelog: si · 2026-08-20 -->
 **Segnalata da Marco il 18/8:** «vado in Elementi, prendo una cornice — cuore, tondo, quello che vuoi — la inserisco cliccandoci sopra, poi provo a renderla più piccola e questo non funziona». Il 20/8, alla domanda su quali forme: «lo fa con tutte le forme».
 ### La pista scritta in questa roadmap era sbagliata, ed è la parte che conta
 La scheda diceva: «se quella normalizzazione funziona in un verso solo, ingrandire va e rimpicciolire no — cercare il SECONDO difetto». **La normalizzazione non funzionava in nessuno dei due versi.**
@@ -1736,6 +1748,8 @@ La cornice tonda vuota era un `fabric.Circle`, e **un raggio solo non può obbed
 ### ⚠️ La lezione, che vale oltre questa voce
 **Una prova che misura il riquadro può essere verde mentre chi usa il programma vede la cosa rotta.** Quando la segnalazione parla di quello che si VEDE, la prova deve misurare quello che si vede. È la stessa famiglia di «una verifica che passa per il motivo sbagliato», già scritta in questo file — ma qui non passava per fortuna: passava perché guardava il numero sbagliato.
 ## ✅ 20 AGOSTO — voce 193 chiusa: la miniatura si controlla anche dove si scrive
+
+<!-- changelog: no · cancello interno, non cambia niente per chi usa Immaginia -->
 **Da dove nasce.** Marco chiedeva perché in `/admin` vede 35 template. Cercando la risposta è uscita una catena che nessuno aveva seguito per intero.
 ### La catena, passo per passo nel codice
 > **Questa fotografia della coda e' stata archiviata** in
@@ -1749,6 +1763,8 @@ voci), e la decisione sulle 5 righe nate solo nel database — rifarle
 dall'editor o toglierle: il loro contenuto da questa macchina non si vede.
 La 228 si chiude con la stessa sonda a zero sul vivo, dopo quei gesti.
 ## ✅ 26 AGOSTO — voce 229 chiusa: la foto cancellata non torna più da sola
+
+<!-- changelog: si · 2026-08-26 -->
 Aperta e chiusa nello stesso giro (`17dba3eb`). Il racconto di Marco, 26/8
 mattina, sul progetto `0f26ce72` in produzione: cancellata un'immagine,
 salvato, verificato che fosse salvata; riaperto il progetto, all'inizio è
@@ -1784,6 +1800,8 @@ con la rete sana, e dal primo salvataggio nuovo il json porta il cursore.
 ⚠️ L'avviso «Non sappiamo se il salvataggio è arrivato» non è stato toccato:
 è voluto, e in questa storia ha detto la verità.
 ## ✅ 26 AGOSTO — voce 229, seconda metà: la stanza è la pagina
+
+<!-- changelog: si · 2026-08-26 -->
 Stesso giorno, stessa voce (`fbfc2d88`). Marco ha aggiunto un terzo sintomo
 sullo stesso progetto: aperto il progetto, **aggiunta una pagina**, la pagina
 nuova si è popolata con una copia mal riuscita della pagina 1. Le sue parole:
@@ -1834,6 +1852,8 @@ le pagine senza armare la transizione — è la stessa classe, molto più rara
 (un file aperto sopra un progetto con la stessa pagina attiva), e merita una
 voce sua se mai si vedrà.
 ## ✅ 26 AGOSTO — la prova dal vivo di Marco: la generazione di immagini funziona, e la 106 si chiude
+
+<!-- changelog: si · 2026-08-26 -->
 La prova che la 106 aspettava — «la prova viva post-pubblicazione,
 autenticata, mostra i cinque preset nativi» — l'ha fatta Marco il 26/8 sul
 sito vero, ed è andata bene: la generazione funziona, le immagini escono
@@ -1856,6 +1876,8 @@ Le sedi aggiornate insieme: la riga ✅ 106 nell'ordine e nella tavola «Miei»
 `docs/STATO.html`, la roadmap pubblica (da «pianificate» a «consegnate»), il
 changelog, `docs/DOVE-SIAMO.md` rigenerato con `npm run lista`.
 ## ✅ 26 AGOSTO — voce 227 chiusa: i tre modelli della ristorazione dove il sito li legge
+
+<!-- changelog: si · 2026-08-26 -->
 Aperta e chiusa nello stesso giro (`a29de7e1`, poi `30196b63` per gli hero).
 Il 25/8 i tre modelli per la ristorazione — «La margherita spiegata»,
 «Offerta del martedì», «Spaghetti al pomodoro» — erano stati scritti in
@@ -1897,6 +1919,8 @@ miniature sono SVG. Le due cure (servire SVG sanificato o rigenerare in
 raster) restano aperte nella voce, col criterio di chiusura: zero schede
 rotte su /modelli, contate in pagina.
 ## ✅ 26 AGOSTO — le quattro voci del collaudo del 25/8, chiuse
+
+<!-- changelog: si · 2026-08-26 -->
 Marco le aveva trovate collaudando i 60 commit appena pubblicati, e la domanda
 che veniva prima di tutto era sua: il difetto di `260b284f` era uno o erano
 tre? **Erano tre radici diverse.** La 222 non c'entrava col confine asincrono
@@ -1912,6 +1936,8 @@ cui erano passate.
 | 224 | ✅ **CHIUSA il 26/8** (`e59e2eca`). Il segnale c'e' nelle due vie chieste dalla voce: sorvolando una cella col trascinamento il velo si accende addosso a lei, la segue di cella in cella e si spegne fuori; da tastiera, col pannello Immagini aperto e una cornice scelta, lo stesso velo dice in quale cornice finira' la foto cliccata. E' un DIV (`cella-accesa`), non uno stato sugli oggetti: il sondaggio fotografa il canvas a ogni giro, e un bordo temporaneo scritto sull'oggetto viaggerebbe come gesto vero e sporcherebbe Annulla. Geometria pura provata con zoom e spostamento (`tests/cella-accesa.test.ts`); in browser `e2e/smoke-cella-accesa.mjs` fa il sorvolo VERO con DataTransfer e misura che il velo stia addosso alla cella. |
 | 225 | ✅ **CHIUSA il 26/8** (`a91fcf3b`). Riprodotta sul pannello vecchio (10 verifiche rosse su 10) ed erano due mancanze insieme: il clic faceva sempre `setActiveObject` — la scelta multipla non esisteva — e l'evidenziazione confrontava con `getActiveObject()`, che per una selezione multipla e' l'ActiveSelection, mai una riga: anche la scelta fatta sulla TELA spariva dal pannello. Ora ci sono i tasti che chiunque si aspetta (Ctrl/Cmd aggiunge o toglie, Maiusc prende l'intervallo dall'ancora), la decisione e' pura e provata su otto casi (`livelli-selezione.ts`), tela e pannello mostrano sempre la stessa scelta nei due versi (`getActiveObjects`), piu' righe diventano la stessa ActiveSelection della tela — quindi Raggruppa e le operazioni di gruppo funzionano identiche — e le righe si scelgono anche da tastiera (Tab + Invio/Spazio con gli stessi tasti). La prova che mancava ora c'e': `e2e/smoke-livelli-scelta-multipla.mjs` sceglie due elementi e guarda cosa resta scelto, col mouse e senza. |
 ## ✅ 20 AGOSTO — voce 168 chiusa: la cornice si rimpicciolisce davvero
+
+<!-- changelog: si · 2026-08-20 -->
 **Segnalata da Marco il 18/8:** «vado in Elementi, prendo una cornice — cuore, tondo, quello che vuoi — la inserisco cliccandoci sopra, poi provo a renderla più piccola e questo non funziona». Il 20/8, alla domanda su quali forme: «lo fa con tutte le forme».
 ### La pista scritta in questa roadmap era sbagliata, ed è la parte che conta
 La scheda diceva: «se quella normalizzazione funziona in un verso solo, ingrandire va e rimpicciolire no — cercare il SECONDO difetto». **La normalizzazione non funzionava in nessuno dei due versi.**
@@ -1931,6 +1957,8 @@ La cornice tonda vuota era un `fabric.Circle`, e **un raggio solo non può obbed
 ### ⚠️ La lezione, che vale oltre questa voce
 **Una prova che misura il riquadro può essere verde mentre chi usa il programma vede la cosa rotta.** Quando la segnalazione parla di quello che si VEDE, la prova deve misurare quello che si vede. È la stessa famiglia di «una verifica che passa per il motivo sbagliato», già scritta in questo file — ma qui non passava per fortuna: passava perché guardava il numero sbagliato.
 ## ✅ 20 AGOSTO — voce 193 chiusa: la miniatura si controlla anche dove si scrive
+
+<!-- changelog: no · cancello interno, non cambia niente per chi usa Immaginia -->
 **Da dove nasce.** Marco chiedeva perché in `/admin` vede 35 template. Cercando la risposta è uscita una catena che nessuno aveva seguito per intero.
 ### La catena, passo per passo nel codice
 
