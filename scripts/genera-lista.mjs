@@ -79,7 +79,7 @@ const pulisci = (t) =>
 const PARZIALI = new Set([
   "4", "6", "9", "10", "25", "29", "32", "33", "35", "36", "37",
   "38", "40", "42", "53", "61", "64",
-  "68", "71", "78", "82", "89", "90", "91", "94", "15", "69", "92",
+  "68", "71", "78", "82", "89", "90", "91", "93", "94", "15", "69", "92",
   "97", "100", "101", "102", "110", "112", "113",
   "117", "121", "122", "123", "126", "127", "128",
   "119", "120", "132", "134", "136", "139", "140",
@@ -122,7 +122,7 @@ const BLOCCATE = new Set(["11", "22", "26", "73", "79"]);
 // «Miei» significa che posso scrivere il codice, non sempre che posso anche
 // accenderlo, spendere, firmare o approvarlo su un servizio di terzi.
 const CONDIVISE_CON_MARCO = new Set([
-  "10", "22", "25", "26", "33", "73", "79", "89", "92",
+  "10", "22", "25", "26", "33", "73", "79", "89", "92", "93",
   "100", "101", "102", "119", "120",
   // 22/8, notte: le tre voci di grafica misurate e non riparate. Non sono
   // «mie» perche' il prossimo gesto e' una SCELTA di Marco, non una riga di
