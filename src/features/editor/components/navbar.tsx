@@ -447,13 +447,37 @@ export const Navbar = ({
   // VOCE 247: il codice personalizzato del link condiviso (solo utenti Pro,
   // regole verificate dal server — l'interfaccia non decide, riporta).
   const [codicePersonale, setCodicePersonale] = useState("");
-  // VOCE 19: la preimpostazione del PDF (digitale ⇄ stampa). Stato del menu,
-  // resta in memoria: se l'utente riapre, ricomincia da digitale.
-  const [pdfStampa, setPdfStampa] = useState(false);
+  // VOCE 19 (pezzo 4): le impostazioni di download SORVIVONO al menu e alla
+  // sessione — chi esporta in stampa lo fa venti volte al giorno, e
+  // riaccendere a mano ogni volta è un lavoro nostro delegato all'utente.
+  // La chiave è una sola (`immaginia.export.pdf`) per le due scelte.
+  const leggeExport = (): { stampa: boolean; segni: boolean } => {
+    try {
+      const g = JSON.parse(localStorage.getItem("immaginia.export.pdf") ?? "{}");
+      return { stampa: g.stampa === true, segni: g.segni === true };
+    } catch {
+      return { stampa: false, segni: false };
+    }
+  };
+  const scriveExport = (stampa: boolean, segni: boolean) => {
+    try {
+      localStorage.setItem("immaginia.export.pdf", JSON.stringify({ stampa, segni }));
+    } catch {}
+  };
+  const iniziale = leggeExport();
+  const [pdfStampa, setPdfStampa] = useState(iniziale.stampa);
   // VOCE 19 (pezzo 3): i segni di taglio — hanno senso solo in stampa e solo
   // con bleed attivo; il margine lo misura il rettangolo di bleed in tela al
   // momento del download (editor-exporters), non qui.
-  const [segniTaglio, setSegniTaglio] = useState(false);
+  const [segniTaglio, setSegniTaglio] = useState(iniziale.segni);
+  const cambiaPdfStampa = (v: boolean) => {
+    setPdfStampa(v);
+    scriveExport(v, segniTaglio);
+  };
+  const cambiaSegniTaglio = (v: boolean) => {
+    setSegniTaglio(v);
+    scriveExport(pdfStampa, v);
+  };
   const [esitoPersonale, setEsitoPersonale] = useState<string | null>(null);
   const [salvandoPersonale, setSalvandoPersonale] = useState(false);
   // VOCE 167: il link del QR da MOSTRARE (il popup resta aperto finché c'e').
@@ -1647,14 +1671,14 @@ export const Navbar = ({
                 description={t("navbar.download.pdf.desc")}
                 interruttore={{
                   acceso: pdfStampa,
-                  onCambia: () => setPdfStampa((v) => !v),
+                  onCambia: () => cambiaPdfStampa(!pdfStampa),
                   etichetta: t("navbar.download.pdfPrint"),
                 }}
                 interruttore2={
                   pdfStampa
                     ? {
                         acceso: segniTaglio,
-                        onCambia: () => setSegniTaglio((v) => !v),
+                        onCambia: () => cambiaSegniTaglio(!segniTaglio),
                         etichetta: t("navbar.download.segniTaglio"),
                       }
                     : undefined
