@@ -434,7 +434,7 @@ export const FxSection = ({
               // poi `cover` le buttava via ritagliando. Con `contain` la cella
               // resta della stessa altezza — la griglia non si scompone — e la
               // foto ci sta intera. Stesso difetto di «Rimozione sfondo».
-              // eslint-disable-next-line @next/next/no-img-element
+// eslint-disable-next-line @next/next/no-img-element
               <img
                 src={thumbs[item.id]}
                 alt=""

@@ -2726,6 +2726,7 @@ export const et: Record<TranslationKey, string> = {
   "video.musicaLiberaAscolta": "Kuula {title}",
   "video.musicaLiberaFonte": "Allikas",
   "navbar.download.psd": "Photoshopi fail (.psd)",
+  "navbar.download.pro": "Pro funktsioon",
   "navbar.download.psd.desc": "Kihiline fail: iga objekt avaneb oma kihina",
   "navbar.download.gif": "GIF",
   "navbar.download.gif.desc": "Lehe GIF, animeeritud kui projektis on animatsioonid",
@@ -2860,4 +2861,5 @@ export const et: Record<TranslationKey, string> = {
   "video.subsReviewHint": "Teenus leidis {n} lõiku. Paranda tekst vajaduse korral ja rakenda.",
   "video.subsReviewConferma": "Rakenda subtiitritele",
   "video.subsReviewAnnulla": "Loobu",
+  "admin.tpl.modificaAltrui": "Kasutajalt {proprietario}: redaktor avab ainult sinu enda projekte.",
 };

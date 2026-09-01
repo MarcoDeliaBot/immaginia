@@ -2726,6 +2726,7 @@ export const eu: Record<TranslationKey, string> = {
   "video.musicaLiberaAscolta": "Entzun {title}",
   "video.musicaLiberaFonte": "Iturria",
   "navbar.download.psd": "Photoshop fitxategia (.psd)",
+  "navbar.download.pro": "Pro eginbidea",
   "navbar.download.psd.desc": "Geruzadun fitxategia: objektu bakoitza bere geruza gisa irekitzen da",
   "navbar.download.gif": "GIF",
   "navbar.download.gif.desc": "Orrialdeko GIF, animatua proiektuak animazioak baditu",
@@ -2860,4 +2861,5 @@ export const eu: Record<TranslationKey, string> = {
   "video.subsReviewHint": "Zerbitzuak {n} segmentu aurkitu ditu. Zuzendu testua non behar den eta aplikatu.",
   "video.subsReviewConferma": "Aplikatu azpitituluetan",
   "video.subsReviewAnnulla": "Baztertu",
+  "admin.tpl.modificaAltrui": "{proprietario} erabiltzailearena: editoreak zure proiekuak bakarrik irekiten ditu.",
 };

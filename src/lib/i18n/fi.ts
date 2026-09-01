@@ -2726,6 +2726,7 @@ export const fi: Record<TranslationKey, string> = {
   "video.musicaLiberaAscolta": "Kuuntele {title}",
   "video.musicaLiberaFonte": "Lähde",
   "navbar.download.psd": "Photoshop-tiedosto (.psd)",
+  "navbar.download.pro": "Pro-ominaisuus",
   "navbar.download.psd.desc": "Tasotiedosto: jokainen objekti avautuu omaksi tasokseen",
   "navbar.download.gif": "GIF",
   "navbar.download.gif.desc": "Sivun GIF, animoitu jos projektissa on animaatioita",
@@ -2860,4 +2861,5 @@ export const fi: Record<TranslationKey, string> = {
   "video.subsReviewHint": "Palvelu löysi {n} osaa. Korjaa teksti tarvittaessa ja käytä.",
   "video.subsReviewConferma": "Käytä tekstityksiin",
   "video.subsReviewAnnulla": "Hylkää",
+  "admin.tpl.modificaAltrui": "Käyttäjältä {proprietario}: editori avaa vain omat projektisi.",
 };

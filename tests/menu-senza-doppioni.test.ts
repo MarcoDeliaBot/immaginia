@@ -124,12 +124,10 @@ const MENU: Array<{ file: string; nome: string }> = [
 // doppio sparisce, l'aggancio resta a vuoto, e «le tolleranze non marciscono»
 // diventa rossa chiedendo di togliere questa riga. Nessun doppione dorme
 // sotto un permesso.
-const TOLLERANZE: Record<string, string> = {
-  "navbar.download.psd":
-    "voce 276: riga A doppia (relitto fusione 240) — la cura è sul ramo\n     gemello/276-psd-pro (56c3dd97); fusa la 276, questa riga resta senza\n     aggancio e va TOLTA (la prova «le tolleranze non marciscono» lo chiede)",
-  "navbar.download.psd.desc":
-    "stesso relitto della riga sopra: la descrizione è doppia perché le DUE righe\n     PSD lo sono — stessa cura, stessa fusione in attesa, stesso da togliere",
-};
+// Le TOLLERANZE sono state VUOTATE dall'incarico 10 (1/9): la cura della
+// voce 276 (ramo gemello/276-psd-pro, 56c3dd97) è stata fusa e il doppione PSD
+// non esiste più. Nessun doppione noto resta tollerato.
+const TOLLERANZE: Record<string, string> = {};
 
 // ── LE PROVE ─────────────────────────────────────────────────────────────────
 

@@ -2726,6 +2726,7 @@ export const pl: Record<TranslationKey, string> = {
   "video.musicaLiberaAscolta": "Posłuchaj {title}",
   "video.musicaLiberaFonte": "Źródło",
   "navbar.download.psd": "Plik Photoshopa (.psd)",
+  "navbar.download.pro": "Funkcja Pro",
   "navbar.download.psd.desc": "Plik z warstwami: każdy obiekt otwiera się jako osobna warstwa",
   "navbar.download.gif": "GIF",
   "navbar.download.gif.desc": "GIF strony, animowana gdy projekt ma animacje",
@@ -2860,4 +2861,5 @@ export const pl: Record<TranslationKey, string> = {
   "video.subsReviewHint": "Usługa znalazła {n} segmentów. Popraw tekst tam, gdzie trzeba, i zastosuj.",
   "video.subsReviewConferma": "Zastosuj do napisów",
   "video.subsReviewAnnulla": "Odrzuć",
+  "admin.tpl.modificaAltrui": "Od {proprietario}: edytor otwiera tylko własne projekty.",
 };

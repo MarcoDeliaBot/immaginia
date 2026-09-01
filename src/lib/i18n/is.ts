@@ -2726,6 +2726,7 @@ export const is: Record<TranslationKey, string> = {
   "video.musicaLiberaAscolta": "Hlustaðu á {title}",
   "video.musicaLiberaFonte": "Uppruni",
   "navbar.download.psd": "Photoshop skrá (.psd)",
+  "navbar.download.pro": "Pro-eiginleiki",
   "navbar.download.psd.desc": "Skrá með lögum: hvort addi opnast sem sitt eigið lag",
   "navbar.download.gif": "GIF",
   "navbar.download.gif.desc": "GIF síðunnar, hreyfð ef verkefnið hefur hreyfingar",
@@ -2860,4 +2861,5 @@ export const is: Record<TranslationKey, string> = {
   "video.subsReviewHint": "Þjónustan fann {n} kafla. Leiðréttu textann þar sem þarf og notaðu.",
   "video.subsReviewConferma": "Nota á skjátextana",
   "video.subsReviewAnnulla": "Fleygja",
+  "admin.tpl.modificaAltrui": "Frá {proprietario}: ritillinn opnar aðeins eigin verkefni.",
 };

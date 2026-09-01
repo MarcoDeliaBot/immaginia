@@ -2726,6 +2726,7 @@ export const da: Record<TranslationKey, string> = {
   "video.musicaLiberaAscolta": "Lyt til {title}",
   "video.musicaLiberaFonte": "Kilde",
   "navbar.download.psd": "Photoshop-fil (.psd)",
+  "navbar.download.pro": "Pro-funktion",
   "navbar.download.psd.desc": "Filer med lag: hvert objekt åbnes som sit eget lag",
   "navbar.download.gif": "GIF",
   "navbar.download.gif.desc": "GIF af siden, animeret hvis projektet har animationer",
@@ -2860,4 +2861,5 @@ export const da: Record<TranslationKey, string> = {
   "video.subsReviewHint": "Tjenesten fandt {n} segmenter. Ret teksten, hvor det er nødvendigt, og anvend.",
   "video.subsReviewConferma": "Anvend på underteksterne",
   "video.subsReviewAnnulla": "Kassér",
+  "admin.tpl.modificaAltrui": "Fra {proprietario}: editoren åbner kun dine egne projekter.",
 };

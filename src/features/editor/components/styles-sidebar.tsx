@@ -101,7 +101,7 @@ export const StylesSidebar = ({
       if (typeof o.fill === "string" && o.fill.startsWith("#")) set.add(o.fill);
     });
     return Array.from(set).slice(0, 10);
-    // eslint-disable-next-line react-hooks/exhaustive-deps
+// eslint-disable-next-line react-hooks/exhaustive-deps
   }, [editor, activeTool, appliedPal, appliedPair]);
 
   const applyPalette = (pal: { id: string; colors: string[] }) => {

@@ -350,7 +350,7 @@ export function ProfileClient({
               className="flex flex-col sm:flex-row sm:items-center gap-5 mb-8"
             >
               {profile.image ? (
-                // eslint-disable-next-line @next/next/no-img-element
+// eslint-disable-next-line @next/next/no-img-element
                 <img
                   src={profile.image}
                   alt={profile.name ?? profile.handle}
@@ -521,7 +521,7 @@ export function ProfileClient({
                   {requests.map((r) => (
                     <div key={r.id} className="flex flex-wrap items-center gap-3">
                       {r.image ? (
-                        // eslint-disable-next-line @next/next/no-img-element
+// eslint-disable-next-line @next/next/no-img-element
                         <img src={r.image} alt="" className="size-9 rounded-full object-cover shrink-0" />
                       ) : (
                         <span className="size-9 rounded-full bg-primary/15 text-marchio-testo text-[13px] font-semibold grid place-items-center shrink-0">

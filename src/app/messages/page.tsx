@@ -214,7 +214,7 @@ function MessagesInner() {
                     )}
                   >
                     {th.image ? (
-                      // eslint-disable-next-line @next/next/no-img-element
+// eslint-disable-next-line @next/next/no-img-element
                       <img src={th.image} alt="" className="size-10 rounded-full object-cover shrink-0" />
                     ) : (
                       <span className="size-10 rounded-full bg-primary/15 text-marchio-testo text-[15px] font-semibold grid place-items-center shrink-0">

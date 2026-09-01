@@ -2726,6 +2726,7 @@ export const sl: Record<TranslationKey, string> = {
   "video.musicaLiberaAscolta": "Poslušaj {title}",
   "video.musicaLiberaFonte": "Vir",
   "navbar.download.psd": "Photoshop datoteka (.psd)",
+  "navbar.download.pro": "Funkcija Pro",
   "navbar.download.psd.desc": "Datoteka s plastmi: vsak objekt se odpre kot svoja plast",
   "navbar.download.gif": "GIF",
   "navbar.download.gif.desc": "GIF strani, animirana če projekt ima animacije",
@@ -2860,4 +2861,5 @@ export const sl: Record<TranslationKey, string> = {
   "video.subsReviewHint": "Storitev je našla {n} segmentov. Popravite besedilo, kjer je treba, in uporabite.",
   "video.subsReviewConferma": "Uporabi za podnapise",
   "video.subsReviewAnnulla": "Zavrži",
+  "admin.tpl.modificaAltrui": "Od {proprietario}: urejevalnik odpira samo lastne projekte.",
 };

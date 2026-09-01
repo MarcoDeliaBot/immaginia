@@ -153,7 +153,7 @@ export const PropertiesPanel = ({
     }
     setOcrMsg("");
     setLmMsg("");
-    // eslint-disable-next-line react-hooks/exhaustive-deps
+// eslint-disable-next-line react-hooks/exhaustive-deps
   }, [selected]);
 
   // il pannello cambia faccia quando parte/finisce il ritaglio

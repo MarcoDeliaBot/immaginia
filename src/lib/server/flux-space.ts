@@ -294,7 +294,6 @@ const SEGNAPOSTO_CREDENZIALE = "[credenziale rimossa]";
 /** Via i caratteri di controllo, e gli spazi ripetuti che restano al loro posto. */
 export const senzaControlli = (testo: string): string =>
   testo
-    // eslint-disable-next-line no-control-regex
     .replace(/[\u0000-\u001f\u007f]/g, " ")
     .replace(/\s+/g, " ")
     .trim();

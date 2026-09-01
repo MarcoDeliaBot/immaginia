@@ -186,7 +186,7 @@ export const StickerSidebar = ({
           ) : (
             // Gli adesivi sono file statici di /public e spesso ANIMATI:
             // next/image li ri-encoderebbe e fermerebbe il movimento.
-            // eslint-disable-next-line @next/next/no-img-element
+// eslint-disable-next-line @next/next/no-img-element
             <img
               src={`/stickers/${s.file}`}
               alt={s.label}

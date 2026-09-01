@@ -2726,6 +2726,7 @@ export const ga: Record<TranslationKey, string> = {
   "video.musicaLiberaAscolta": "Éist le {title}",
   "video.musicaLiberaFonte": "Foinse",
   "navbar.download.psd": "Comhad Photoshop (.psd)",
+  "navbar.download.pro": "Gné Pro",
   "navbar.download.psd.desc": "Comhad le huillinneacha: osclóidh gach oibiacht mar uillinn ar leith",
   "navbar.download.gif": "GIF",
   "navbar.download.gif.desc": "GIF an leathanaigh, beochanta má tá beochaintí sa tionscadal",
@@ -2860,4 +2861,5 @@ export const ga: Record<TranslationKey, string> = {
   "video.subsReviewHint": "Fuair an tseirbhís {n} codanna. Ceartaigh an téacs áit is gá, agus cuir i bhfeidhm.",
   "video.subsReviewConferma": "Cuir i bhfeidhm ar na fóscríbhinní",
   "video.subsReviewAnnulla": "Cait AMach",
+  "admin.tpl.modificaAltrui": "Ó {proprietario}: níl osclaíonn an t-eagarthór ach do thionscadailí féin.",
 };

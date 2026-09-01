@@ -135,7 +135,7 @@ export default async function TemplatePage({
 
           <section className="sec tpl-detail" style={{ paddingTop: 24 }}>
             <div className="tpl-preview">
-              {/* eslint-disable-next-line @next/next/no-img-element */}
+{/* eslint-disable-next-line @next/next/no-img-element */}
               <img src={t.thumb} alt={`Anteprima del modello ${t.name}`} />
             </div>
 
@@ -202,7 +202,7 @@ export default async function TemplatePage({
                   >
                     {r.isPro && <span className="pro-tag">PRO</span>}
                     <div className="thumb real">
-                      {/* eslint-disable-next-line @next/next/no-img-element */}
+{/* eslint-disable-next-line @next/next/no-img-element */}
                       <img src={r.thumb} alt={r.name} loading="lazy" />
                     </div>
                     <div className="cap">

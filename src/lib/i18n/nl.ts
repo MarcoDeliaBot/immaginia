@@ -2726,6 +2726,7 @@ export const nl: Record<TranslationKey, string> = {
   "video.musicaLiberaAscolta": "Beluister {title}",
   "video.musicaLiberaFonte": "Bron",
   "navbar.download.psd": "Photoshop-bestand (.psd)",
+  "navbar.download.pro": "Pro-functie",
   "navbar.download.psd.desc": "Bestand met lagen: elk object opent als eigen laag",
   "navbar.download.gif": "GIF",
   "navbar.download.gif.desc": "GIF van de pagina, geanimeerd als het project animaties heeft",
@@ -2860,4 +2861,5 @@ export const nl: Record<TranslationKey, string> = {
   "video.subsReviewHint": "De dienst vond {n} segmenten. Verbeter de tekst waar nodig en pas toe.",
   "video.subsReviewConferma": "Toepassen op de ondertitels",
   "video.subsReviewAnnulla": "Verwerpen",
+  "admin.tpl.modificaAltrui": "Van {proprietario}: de editor opent alleen je eigen projecten.",
 };

@@ -305,7 +305,7 @@ export const MagicEraserSidebar = ({
                   working && "opacity-50",
                 )}
               >
-                {/* eslint-disable-next-line @next/next/no-img-element */}
+{/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
                   src={imageSrc}
                   alt={t("common.image")}

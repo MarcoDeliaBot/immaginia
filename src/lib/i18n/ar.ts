@@ -2733,6 +2733,7 @@ export const ar: Record<TranslationKey, string> = {
   "video.musicaLiberaAscolta": "استمع إلى {title}",
   "video.musicaLiberaFonte": "المصدر",
   "navbar.download.psd": "ملف فوتوشوب (.psd)",
+  "navbar.download.pro": "ميزة Pro",
   "navbar.download.psd.desc": "ملف بطبقات: كل عنصر يُفتح كطبقة مستقلة",
   "navbar.download.gif": "GIF",
   "navbar.download.gif.desc": "GIF della pagina, animata se il progetto ha animazioni",
@@ -2867,4 +2868,5 @@ export const ar: Record<TranslationKey, string> = {
   "video.subsReviewHint": "وجدت الخدمة {n} مقاطع. صحح النص حيث يلزم ثم طبّق.",
   "video.subsReviewConferma": "تطبيق على الترجمة",
   "video.subsReviewAnnulla": "تجاهل",
+  "admin.tpl.modificaAltrui": "من {proprietario}: المحرر يفتح مشاريعك أنت فقط.",
 };

@@ -2726,6 +2726,7 @@ export const hu: Record<TranslationKey, string> = {
   "video.musicaLiberaAscolta": "Hallgasd: {title}",
   "video.musicaLiberaFonte": "Forrás",
   "navbar.download.psd": "Photoshop fájl (.psd)",
+  "navbar.download.pro": "Pro funkció",
   "navbar.download.psd.desc": "Réteges fájl: minden objektum saját rétegként nyílik meg",
   "navbar.download.gif": "GIF",
   "navbar.download.gif.desc": "Az oldal GIF-je, animált ha a projekt animációkat tartalmaz",
@@ -2860,4 +2861,5 @@ export const hu: Record<TranslationKey, string> = {
   "video.subsReviewHint": "A szolgáltatás {n} szakaszt talált. Javítsa a szöveget, ahol kell, majd alkalmazza.",
   "video.subsReviewConferma": "Alkalmazás a feliratokra",
   "video.subsReviewAnnulla": "Elvetés",
+  "admin.tpl.modificaAltrui": "{proprietario} tulajdona: a szerkesztő csak a saját projekteket nyitja meg.",
 };

@@ -587,7 +587,7 @@ export const VideoTimeline = ({
                   {clip.thumb && (
                     // La miniatura porta il filtro colore applicato: e' il modo di
                     // vedere l'effetto senza far partire la riproduzione.
-                    // eslint-disable-next-line @next/next/no-img-element
+// eslint-disable-next-line @next/next/no-img-element
                     <img
                       src={clip.thumb}
                       alt=""

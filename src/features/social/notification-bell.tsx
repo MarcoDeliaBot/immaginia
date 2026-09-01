@@ -260,7 +260,7 @@ export const NotificationBell = () => {
                       >
                         <span className="relative shrink-0">
                           {n.actorImage ? (
-                            // eslint-disable-next-line @next/next/no-img-element
+// eslint-disable-next-line @next/next/no-img-element
                             <img
                               src={n.actorImage}
                               alt=""

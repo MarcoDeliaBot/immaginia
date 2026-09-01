@@ -2726,6 +2726,7 @@ export const mt: Record<TranslationKey, string> = {
   "video.musicaLiberaAscolta": "Isma {title}",
   "video.musicaLiberaFonte": "Sors",
   "navbar.download.psd": "Fajl ta' Photoshop (.psd)",
+  "navbar.download.pro": "Funzjoni Pro",
   "navbar.download.psd.desc": "Fajl b'saffi: kull oġġett jifttaħ bħala saff għalih",
   "navbar.download.gif": "GIF",
   "navbar.download.gif.desc": "GIF tal-paġna, animata jekk il-proġett għandu animazzjonijiet",
@@ -2860,4 +2861,5 @@ export const mt: Record<TranslationKey, string> = {
   "video.subsReviewHint": "Is-servizz sab {n} segmenti. Korraġi t-test fejn serve u applika.",
   "video.subsReviewConferma": "Applika għas-sottotitoli",
   "video.subsReviewAnnulla": "Intela'",
+  "admin.tpl.modificaAltrui": "Minn {proprietario}: l-editur jiftaħ biss il-proġetti tiegħek.",
 };

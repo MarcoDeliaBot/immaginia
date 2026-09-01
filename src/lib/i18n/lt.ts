@@ -2726,6 +2726,7 @@ export const lt: Record<TranslationKey, string> = {
   "video.musicaLiberaAscolta": "Klausyti {title}",
   "video.musicaLiberaFonte": "Šaltinis",
   "navbar.download.psd": "Photoshop failas (.psd)",
+  "navbar.download.pro": "Pro funkcija",
   "navbar.download.psd.desc": "Sluoksniuotas failas: kiekvienas objektas atsiverčia kaip atskiras sluoksnis",
   "navbar.download.gif": "GIF",
   "navbar.download.gif.desc": "Puslapio GIF, animuota jei projekte yra animacijų",
@@ -2860,4 +2861,5 @@ export const lt: Record<TranslationKey, string> = {
   "video.subsReviewHint": "Paslauga rado {n} segmentų. Pataisykite tekstą, kur reikia, ir pritaikykite.",
   "video.subsReviewConferma": "Taikyti subtitrams",
   "video.subsReviewAnnulla": "Atmesti",
+  "admin.tpl.modificaAltrui": "Nuo {proprietario}: rengyklė atveria tik savo projektus.",
 };

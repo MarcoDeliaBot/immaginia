@@ -2733,6 +2733,7 @@ export const zh: Record<TranslationKey, string> = {
   "video.musicaLiberaAscolta": "试听 {title}",
   "video.musicaLiberaFonte": "来源",
   "navbar.download.psd": "Photoshop 文件（.psd）",
+  "navbar.download.pro": "Pro 功能",
   "navbar.download.psd.desc": "分层文件：每个对象都会作为独立图层打开",
   "navbar.download.gif": "GIF",
   "navbar.download.gif.desc": "页面GIF,项目有动画时为动图",
@@ -2867,4 +2868,5 @@ export const zh: Record<TranslationKey, string> = {
   "video.subsReviewHint": "服务找到了 {n} 个片段。请修正需要的文本，然后应用。",
   "video.subsReviewConferma": "应用到字幕",
   "video.subsReviewAnnulla": "丢弃",
+  "admin.tpl.modificaAltrui": "来自 {proprietario}：编辑器只能打开你自己的项目。",
 };

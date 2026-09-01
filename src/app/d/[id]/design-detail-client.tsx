@@ -254,7 +254,7 @@ export function DesignDetailClient({
             {/* anteprima grande */}
             <div className="rounded-2xl border bg-card overflow-hidden shadow-sm">
               {design.thumbnailUrl ? (
-                // eslint-disable-next-line @next/next/no-img-element
+// eslint-disable-next-line @next/next/no-img-element
                 <img src={design.thumbnailUrl} alt={design.title} className="w-full object-contain" style={{ aspectRatio: `${design.width}/${design.height}` }} />
               ) : (
                 <div className="w-full bg-gradient-to-br from-violet-50 to-fuchsia-50 flex items-center justify-center text-violet-300" style={{ aspectRatio: `${design.width}/${design.height}` }}>
@@ -272,7 +272,7 @@ export function DesignDetailClient({
               {design.authorHandle && (
                 <Link href={`/u/${design.authorHandle}`} className="inline-flex items-center gap-2 group">
                   {design.authorImage ? (
-                    // eslint-disable-next-line @next/next/no-img-element
+// eslint-disable-next-line @next/next/no-img-element
                     <img src={design.authorImage} alt="" className="size-8 rounded-full object-cover" />
                   ) : (
                     <span className="size-8 rounded-full bg-primary/15 text-marchio-testo text-[13px] font-semibold grid place-items-center">

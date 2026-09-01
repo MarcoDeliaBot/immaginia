@@ -3,6 +3,7 @@ import { useEffect } from "react";
 
 import { ensureAddedObjectId } from "@/features/editor/utils/object-id";
 import { attachConnectorSync } from "@/features/editor/utils/connector-links";
+import { compensaAngoli } from "@/features/editor/utils/angoli-scaling";
 import {
   assorbiFotoNellaCella,
   attachFramePan,
@@ -98,6 +99,26 @@ export const useCanvasEvents = ({
         // Salva da sé dopo il ridisegno, esattamente come `bakeFrameResize`:
         // per questo si esce invece di salvare due volte.
         if (assorbiFotoNellaCella(canvas, event.target, save)) return;
+        // ANGOLI (incarico 11): a fine gesto Fabric ha la misura intatta e la
+        // deformazione in scaleX/scaleY, quindi l’angolo tondo finisce «a
+        // goccia». Qui si riscrivono rx/ry perché i raggi visivi tornino
+        // uguali — la matematica sta tutta in `angoli-scaling.ts`. Con scala
+        // uniforme torna `null` e qui non succede niente. Sta qui e non nel
+        // pannello per la stessa ragione delle due vie sopra: è il GESTO.
+        const bers = event.target as fabric.Rect | undefined;
+        if (bers && bers.type === "rect" && (bers.rx ?? 0) > 0) {
+          const c = compensaAngoli(
+            bers.rx ?? 0,
+            bers.ry ?? 0,
+            bers.scaleX ?? 1,
+            bers.scaleY ?? 1,
+          );
+          if (c) {
+            bers.set({ rx: c.rx, ry: c.ry });
+            bers.dirty = true; // la cache del disegno non deve restare vecchia
+            canvas.requestRenderAll();
+          }
+        }
         save();
       };
       const onSelectionCleared = () => {

@@ -434,6 +434,7 @@ export const en = {
   "ctx.fillImage.failed": "I couldn't put this photo inside the shape.",
   "rail.apps": "Apps",
   "navbar.download.psd": "PSD (layered)",
+  "navbar.download.pro": "Pro feature",
   "navbar.download.psd.desc": "Opens in Photoshop with editable layers",
   "media.tab.music": "Music",
   "navbar.download.gif": "GIF",
@@ -531,4 +532,5 @@ export const en = {
   "video.subsReviewHint": "The service found {n} segments. Fix the text where needed, then apply.",
   "video.subsReviewConferma": "Apply to subtitles",
   "video.subsReviewAnnulla": "Discard",
+  "admin.tpl.modificaAltrui": "Owned by {proprietario}: the editor only opens your own projects.",
 };

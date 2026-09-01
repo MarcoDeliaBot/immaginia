@@ -85,7 +85,7 @@ export default function GlobalError({
               </button>
               {/* Un normale link è intenzionale: questa UI deve funzionare
                   anche se router/provider Next sono la parte guasta. */}
-              {/* eslint-disable-next-line @next/next/no-html-link-for-pages */}
+{/* eslint-disable-next-line @next/next/no-html-link-for-pages */}
               <a
                 href="/"
                 style={{

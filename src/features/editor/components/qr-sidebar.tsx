@@ -640,7 +640,7 @@ export const QrSidebar = ({
             />
             {logo ? (
               <div className="flex items-center gap-3 rounded-lg border p-2">
-                {/* eslint-disable-next-line @next/next/no-img-element */}
+{/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
                   src={logo}
                   alt="Logo"

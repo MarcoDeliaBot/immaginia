@@ -2726,6 +2726,7 @@ export const uk: Record<TranslationKey, string> = {
   "video.musicaLiberaAscolta": "Послухати {title}",
   "video.musicaLiberaFonte": "Джерело",
   "navbar.download.psd": "Файл Photoshop (.psd)",
+  "navbar.download.pro": "Функція Pro",
   "navbar.download.psd.desc": "Файл зі шарами: кожен об'єкт відкривається як окремий шар",
   "navbar.download.gif": "GIF",
   "navbar.download.gif.desc": "GIF сторінки, анімована якщо проєкт має анімації",
@@ -2860,4 +2861,5 @@ export const uk: Record<TranslationKey, string> = {
   "video.subsReviewHint": "Сервіс знайшов {n} сегментів. Виправте текст, де треба, і застосуйте.",
   "video.subsReviewConferma": "Застосувати до субтитрів",
   "video.subsReviewAnnulla": "Відкинути",
+  "admin.tpl.modificaAltrui": "Від {proprietario}: редактор відкриває лише ваші проєкти.",
 };

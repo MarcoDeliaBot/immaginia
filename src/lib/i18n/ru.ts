@@ -2723,6 +2723,7 @@ export const ru: Record<TranslationKey, string> = {
   "video.musicaLiberaAscolta": "Послушать {title}",
   "video.musicaLiberaFonte": "Источник",
   "navbar.download.psd": "Файл Photoshop (.psd)",
+  "navbar.download.pro": "Функция Pro",
   "navbar.download.psd.desc": "Файл со слоями: каждый объект открывается как отдельный слой",
   "navbar.download.gif": "GIF",
   "navbar.download.gif.desc": "GIF страницы, анимированная если в проекте есть анимации",
@@ -2857,4 +2858,5 @@ export const ru: Record<TranslationKey, string> = {
   "video.subsReviewHint": "Сервис нашёл {n} сегментов. Исправьте текст, где нужно, и примените.",
   "video.subsReviewConferma": "Применить к субтитрам",
   "video.subsReviewAnnulla": "Отменить",
+  "admin.tpl.modificaAltrui": "От {proprietario}: редактор открывает только ваши проекты.",
 };

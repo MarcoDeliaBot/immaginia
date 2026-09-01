@@ -2726,6 +2726,7 @@ export const de: Record<TranslationKey, string> = {
   "video.musicaLiberaAscolta": "{title} anhören",
   "video.musicaLiberaFonte": "Quelle",
   "navbar.download.psd": "Photoshop-Datei (.psd)",
+  "navbar.download.pro": "Pro-Funktion",
   "navbar.download.psd.desc": "Datei mit Ebenen: Jedes Objekt öffnet als eigene Ebene",
   "navbar.download.gif": "GIF",
   "navbar.download.gif.desc": "GIF der Seite, animiert wenn das Projekt Animationen hat",
@@ -2860,4 +2861,5 @@ export const de: Record<TranslationKey, string> = {
   "video.subsReviewHint": "Der Dienst hat {n} Abschnitte gefunden. Korrigiere den Text bei Bedarf und wende an.",
   "video.subsReviewConferma": "Auf die Untertitel anwenden",
   "video.subsReviewAnnulla": "Verwerfen",
+  "admin.tpl.modificaAltrui": "Von {proprietario}: Der Editor öffnet nur deine eigenen Projekte.",
 };

@@ -2733,6 +2733,7 @@ export const ko: Record<TranslationKey, string> = {
   "video.musicaLiberaAscolta": "{title} 미리 듣기",
   "video.musicaLiberaFonte": "출처",
   "navbar.download.psd": "포토샵 파일 (.psd)",
+  "navbar.download.pro": "Pro 기능",
   "navbar.download.psd.desc": "레이어 파일: 각 개체가 자체 레이어로 열립니다",
   "navbar.download.gif": "GIF",
   "navbar.download.gif.desc": "페이지의 GIF, 프로젝트에 애니메이션이 있으면 애니메이션",
@@ -2867,4 +2868,5 @@ export const ko: Record<TranslationKey, string> = {
   "video.subsReviewHint": "서비스가 {n}개 구간을 찾았습니다. 필요한 곳의 텍스트를 고친 뒤 적용하세요.",
   "video.subsReviewConferma": "자막에 적용",
   "video.subsReviewAnnulla": "버리기",
+  "admin.tpl.modificaAltrui": "{proprietario} 소유: 에디터는 본인의 프로젝트만 엽니다.",
 };
