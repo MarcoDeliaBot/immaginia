@@ -45,7 +45,7 @@ const adminTextStyles = new Hono<{ Variables: AdminVariables }>()
     zValidator(
       "json",
       z.object({
-        tipo: z.enum(["preset", "coppia"]),
+        tipo: z.enum(["preset", "coppia", "composizione"]),
         nome: z.string().min(1).max(120),
         json: z.string().min(2).max(20_000),
       }),
@@ -56,7 +56,7 @@ const adminTextStyles = new Hono<{ Variables: AdminVariables }>()
       const jsonBuono = validaJsonStile(json);
       if (!jsonBuono) return c.json({ ok: false, error: "json non valido" }, 400);
       const id = idStileNuovo();
-      const tabella = tipo === "preset" ? "text_style" : "font_pairing_db";
+      const tabella = tipo === "coppia" ? "font_pairing_db" : "text_style";
       try {
         await db.execute(
           sql`INSERT INTO ${sql.raw(`"${tabella}"`)} ("id", "tipo", "nome", "json", "origine")
