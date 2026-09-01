@@ -10,6 +10,7 @@ import type { Metadata } from "next";
 import { sql } from "drizzle-orm";
 
 import { db } from "@/db/drizzle";
+import { TAG_META_DESIGN } from "@/lib/server/anteprima-design-cache";
 import { cachedPublicRead } from "@/lib/server/cached-read";
 import { DesignDetailClient } from "./design-detail-client";
 import { nienteDemo } from "@/lib/server/demo-sql";
@@ -18,7 +19,9 @@ import { nienteDemo } from "@/lib/server/demo-sql";
 // traffico (`scripts/db-egress-audit.mjs`) l'ha indicata come prima voce da
 // presidiare. Adesso una sola lettura serve tutti i visitatori per cinque
 // minuti — il prezzo e' che un titolo appena cambiato compare con quel ritardo.
-const leggiDesign = cachedPublicRead("design-meta", async (id: string) => {
+// Il nome è anche il TAG della cache, e vive in anteprima-design-cache.ts:
+// il ritiro dalla pubblicazione lo butta (voce 272, M3).
+const leggiDesign = cachedPublicRead(TAG_META_DESIGN, async (id: string) => {
   const r: any = await db.execute(sql`
     SELECT pd."title", pd."thumbnailUrl",
            u."name" AS "authorName", u."handle" AS "authorHandle"

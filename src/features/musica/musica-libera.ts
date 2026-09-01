@@ -188,3 +188,107 @@ export const contentTypeAudio = (ct: string): boolean => {
     c === "binary/octet-stream"
   );
 };
+
+// ─────────────────────────────────────────────────────────────────────────────
+// IL CANCELLO DEGLI HOST E I SALTI DEL REDIRECT (voce 272 — i tre MEDI della
+// revisione sicurezza del 30/8, qui il M2).
+//
+// La revisione ha eseguito la vecchia lista su 13 sonde e ha misurato tre
+// buchi: passava TUTTO `172.16.0.0/12` (la rete interna di Docker), passava il
+// loopback in forma IPv6-mappata `[::ffff:...]`, e il ricontrollo dopo un
+// redirect girava DOPO che la richiesta allhost
+
+// ─────────────────────────────────────────────────────────────────────────────
+// IL CANCELLO DEGLI HOST E I SALTI DEL REDIRECT (voce 272 — i tre MEDI della
+// revisione sicurezza del 30/8, qui il M2).
+//
+// La revisione ha eseguito la vecchia lista su 13 sonde e ha misurato tre
+// buchi: passava TUTTO `172.16.0.0/12` (la rete interna di Docker), passava il
+// loopback in forma IPv6-mappata `[::ffff:...]`, e il ricontrollo dopo un
+// redirect girava DOPO che la richiesta all'host interno era già partita.
+// Le sonde sono diventate test (`tests/musica-libera.test.ts`) e la funzione
+// vive QUI, senza rete, dove si prova per intero.
+// ─────────────────────────────────────────────────────────────────────────────
+
+/** Solo https e niente host di rete privata: la firma chiude SSRF a monte,
+ *  questo chiude il redirect che smaschera. La lista è testuale apposta —
+ *  le sorgenti di Openverse sono decine e crescono.
+ *  ⚠️ `172.16/12` NON è «172.16.*»: va da 172.16.0.0 a 172.31.255.255, e un
+ *  prefisso testuale `172.16.` avrebbe lasciato fuori quindici /16 —
+ *  l'alternanza `1[6-9]|2[0-9]|3[01]` copre il blocco intero e i confini
+ *  (172.15.* e 172.32.* sono pubblici e passano, provato nei test).
+ *  ⚠️ `[::ffff:` prende il loopback IPv6-mappato in TUTTE le grafie: `new URL`
+ *  normalizza `[::ffff:127.0.0.1]` in `[::ffff:7f00:1]`, e tutte e due
+ *  cominciano così (misurato, sta nei test). Decimali e ottali
+ *  (`2130706433`, `0177.0.0.1`) li normalizza sempre `new URL` in `127.0.0.1`:
+ *  per questo il cancello vuole un oggetto URL, non una stringa. */
+export const hostRispettabile = (u: URL): boolean =>
+  u.protocol === "https:" &&
+  !/^(localhost|127\.|10\.|192\.168\.|172\.(1[6-9]|2[0-9]|3[01])\.|169\.254\.|0\.|\[::1\]|\[::ffff:|\[fc|\[fd|\[fe80)/i.test(
+    u.hostname,
+  ) &&
+  !/\.local$/i.test(u.hostname);
+
+/** Openverse rimbalza sui CDN delle sorgenti: un salto è normale, cinque sono
+ *  già un sospetto. Il tetto chiude anche i giri di redirect infiniti. */
+export const SALTI_MAX = 5;
+
+export type EsitoScarico =
+  | { ok: true; risposta: Response }
+  | {
+      ok: false;
+      errore:
+        | "host-not-allowed"
+        | "redirect-host"
+        | "bad-final-url"
+        | "troppi-salti"
+        | "sorgente-irraggiungibile";
+    };
+
+/** Scarica seguendo i redirect A MANO, e valida OGNI salto PRIMA di seguirlo.
+ *
+ *  Con `redirect: "follow"` il ricontrollo sull'URL finale arriva a danno
+ *  fatto: la richiesta verso l'host interno è già partita, e scartare la
+ *  risposta non la ritira (il buco misurato dalla revisione del 30/8). Qui
+ *  ogni `Location` passa da `hostRispettabile` prima che si emetta il fetch
+ *  successivo: verso un host privato non parte proprio niente.
+ *
+ *  `fetchImpl` si inietta nei test: la prova della sonda 13 conta le richieste
+ *  emesse e pretende che verso l'host interno siano ZERO. */
+export const scaricaConSalti = async (
+  urlIniziale: string,
+  opzioni: RequestInit,
+  fetchImpl: typeof fetch = fetch,
+): Promise<EsitoScarico> => {
+  let corrente: URL;
+  try {
+    corrente = new URL(urlIniziale);
+  } catch {
+    return { ok: false, errore: "bad-final-url" };
+  }
+  if (!hostRispettabile(corrente)) return { ok: false, errore: "host-not-allowed" };
+
+  for (let salto = 0; salto <= SALTI_MAX; salto += 1) {
+    let risposta: Response;
+    try {
+      risposta = await fetchImpl(corrente.toString(), { ...opzioni, redirect: "manual" });
+    } catch {
+      return { ok: false, errore: "sorgente-irraggiungibile" };
+    }
+    const posizione = risposta.headers.get("location");
+    if (risposta.status >= 300 && risposta.status < 400 && posizione) {
+      let prossima: URL;
+      try {
+        // relativa alla URL corrente, come farebbe il browser
+        prossima = new URL(posizione, corrente);
+      } catch {
+        return { ok: false, errore: "bad-final-url" };
+      }
+      if (!hostRispettabile(prossima)) return { ok: false, errore: "redirect-host" };
+      corrente = prossima;
+      continue;
+    }
+    return { ok: true, risposta };
+  }
+  return { ok: false, errore: "troppi-salti" };
+};
