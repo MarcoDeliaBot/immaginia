@@ -34,7 +34,7 @@ export default function BlogAiPreview() {
   }
   return (
     <main className="mx-auto max-w-3xl p-6">
-      <AdminBlogAi onBozza={() => {}} />
+      <AdminBlogAi onBozza={() => {}} apertoDiDefault />
     </main>
   );
 }

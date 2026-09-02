@@ -91,9 +91,23 @@ const LINGUE = [
   { codice: "pt", nome: "Português" },
 ] as const;
 
-export const AdminBlogAi = ({ onBozza }: { onBozza: (a: Articolo) => void }) => {
+// ⚠️ `apertoDiDefault` ESISTE PER L'ANTEPRIMA, e non cambia il prodotto.
+// Nel pannello vero il blocco nasce CHIUSO e resta chiuso: la prop non e'
+// passata da /admin. Serve a /dev/blog-ai-preview, dove le stringhe del
+// gruppo `blogAi` devono essere LEGGIBILI: chiuso, il pannello consegna solo
+// l'etichetta del suo interruttore — quattordici caratteri, misurati il 2/9 —
+// e `smoke-i18n-estratti` giustamente non li accetta come «una pagina dove il
+// gruppo si vede». E' la stessa prop, con lo stesso nome e per lo stesso
+// motivo, di `AdminMcpPanel` (admin-mcp-panel.tsx:55).
+export const AdminBlogAi = ({
+  onBozza,
+  apertoDiDefault = false,
+}: {
+  onBozza: (a: Articolo) => void;
+  apertoDiDefault?: boolean;
+}) => {
   const { t } = useI18n();
-  const [aperto, setAperto] = useState(false);
+  const [aperto, setAperto] = useState(apertoDiDefault);
   const [argomento, setArgomento] = useState("");
   const [titolo, setTitolo] = useState("");
   const [tags, setTags] = useState("");
