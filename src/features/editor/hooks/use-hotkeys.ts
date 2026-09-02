@@ -29,7 +29,7 @@ interface UseHotkeysProps {
   paste: () => void;
 }
 
-const isLocked = (o: fabric.Object) => !!(o as any).locked;
+const isLocked = (o: fabric.Object) => !o.locked;
 
 export const useHotkeys = ({ canvas, undo, redo, save, copy, paste }: UseHotkeysProps) => {
   // Una raffica di frecce = UN solo passo di undo: salviamo poco dopo l'ultima.

@@ -607,8 +607,8 @@ const buildEditor = ({
           if (v && v !== "transparent" && v !== "rgba(0,0,0,0)" && !seen.includes(v)) {
             seen.push(v);
           }
-        } else if (c && typeof c === "object" && Array.isArray((c as any).colorStops)) {
-          (c as any).colorStops.forEach((s: any) => {
+        } else if (c && typeof c === "object" && "colorStops" in c && Array.isArray(c.colorStops)) {
+          c.colorStops.forEach((s) => {
             if (typeof s?.color === "string" && !seen.includes(s.color)) seen.push(s.color);
           });
         }
@@ -736,9 +736,9 @@ const buildEditor = ({
         if (object.type === "image") {
           const current = {
             ...DEFAULT_ADJUST,
-            ...((object as any).adjust ?? {}),
+            ...(object.adjust ?? {}),
           };
-          (object as any).adjust = { ...current, ...patch };
+          object.adjust = { ...current, ...patch };
           rebuildImageFilters(object as fabric.Image);
         }
       });
@@ -746,7 +746,7 @@ const buildEditor = ({
     },
     getImageAdjust: (): ImageAdjust => {
       const o = selectedObjects[0];
-      return { ...DEFAULT_ADJUST, ...(((o as any)?.adjust as ImageAdjust) ?? {}) };
+      return { ...DEFAULT_ADJUST, ...(o?.adjust ?? {}) };
     },
     // ── Effetti V2 (Marco 19/7): un effetto artistico alla volta, con
     // intensità 1..10. Persistenza via prop custom `fx` (in JSON_KEYS) +

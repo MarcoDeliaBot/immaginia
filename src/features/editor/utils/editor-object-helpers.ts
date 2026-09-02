@@ -16,7 +16,7 @@ export function setupRotationControl() {
   if (__rotationReady || typeof window === "undefined") return;
   __rotationReady = true;
 
-  (fabric.Object.prototype as any).snapAngle = 15;
+  fabric.Object.prototype.snapAngle = 15;
   (fabric.Object.prototype as any).snapThreshold = 8;
 
   const mtr = (fabric.Object.prototype.controls as any)?.mtr;
@@ -143,10 +143,10 @@ export const getStyledLineColor = (group: fabric.Group): string | null => {
 // Ricostruisce la catena filtri di un'immagine: preset + regolazioni live.
 // Persistenza gratis: Fabric serializza `filters` da solo nel JSON.
 export const costruisciCatenaFiltri = (image: fabric.Image) => {
-  const name = (image as any).filterName as string | undefined;
+  const name = image.filterName;
   const adj: ImageAdjust = {
     ...DEFAULT_ADJUST,
-    ...(((image as any).adjust as ImageAdjust) ?? {}),
+    ...(image.adjust ?? {}),
   };
 
   const filters: fabric.IBaseFilter[] = [];
@@ -165,7 +165,7 @@ export const costruisciCatenaFiltri = (image: fabric.Image) => {
 
   // Effetti V2 (posterize/halftone/dot/glitch, Marco 19/7): in coda alla
   // catena, così lavorano sul risultato di preset+regolazioni
-  const fx = (image as any).fx as { type?: string; amount?: number } | undefined;
+  const fx = image.fx;
   if (fx?.type && fx.type !== "none") {
     const fxFilter = makeFxFilter(fx.type as any, fx.amount ?? 5);
     if (fxFilter) filters.push(fxFilter);

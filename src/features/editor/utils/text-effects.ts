@@ -83,7 +83,7 @@ function setupTextFxRender() {
   }
 
   proto._render = function (this: fabric.Textbox, ctx: CanvasRenderingContext2D) {
-    const effect = (this as any).textEffect as TextEffect | undefined;
+    const effect = this.textEffect as TextEffect | undefined;
     const fontSize = this.fontSize ?? 32;
     const baseAlpha = ctx.globalAlpha;
 
@@ -222,8 +222,8 @@ setupTextFxRender();
 // Fabric usa per la cache offscreen: senza disattivarla verrebbero tagliate.
 // Stessa necessità della curva qui sotto — le due condizioni si combinano.
 const needsUncachedRender = (o: fabric.Object): boolean => {
-  const effect = (o as any).textEffect as TextEffect | undefined;
-  const curve = (o as any).curve as number | undefined;
+  const effect = o.textEffect as TextEffect | undefined;
+  const curve = o.curve as number | undefined;
   // ⚠️ Blocco e rilievo entrano in questo elenco per la stessa ragione di
   // eco e glitch: disegnano copie FUORI dal riquadro che Fabric ritaglia per
   // la cache. Dimenticarli qui non darebbe un errore — darebbe un'ombra
@@ -268,15 +268,15 @@ const NON_COLORI = new Set(["", "transparent", "none", "rgba(0,0,0,0)"]);
 const baseFill = (o: fabric.Object): string => {
   const f = o.fill;
   if (typeof f === "string" && !NON_COLORI.has(f.trim().toLowerCase())) return f;
-  const saved = (o as any).effectBaseFill;
+  const saved = o.effectBaseFill;
   return typeof saved === "string" && saved ? saved : "#1A1533";
 };
 
 export const applyTextEffect = (o: fabric.Object, effect: TextEffect) => {
   const t = o as fabric.Textbox;
   const fill = baseFill(t);
-  (t as any).effectBaseFill = fill; // ricordiamo il colore "vero"
-  (t as any).textEffect = effect;
+  t.effectBaseFill = fill; // ricordiamo il colore "vero"
+  t.textEffect = effect;
 
   const fontSize = t.fontSize ?? 32;
 
@@ -378,7 +378,7 @@ export const applyTextEffect = (o: fabric.Object, effect: TextEffect) => {
 };
 
 export const getTextEffect = (o?: fabric.Object | null): TextEffect =>
-  ((o as any)?.textEffect as TextEffect) ?? "none";
+  o?.textEffect ?? "none";
 
 // ── FORME DEL TESTO (voce 62, 8/8) ──────────────────────────────────────────
 // Fino a oggi c'era UNA sola deformazione: l'arco. Kittl ne ha sei, ed è la

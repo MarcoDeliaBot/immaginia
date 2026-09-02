@@ -388,7 +388,7 @@ export const LayersSidebar = ({
     // VOCE 225: una riga e' accesa se sta NELLA scelta, non solo se e' l'unica
     // — cosi' tela e pannello mostrano sempre la stessa selezione.
     const isActive = o === active || attivi.includes(o);
-    const locked = !!(o as any).locked;
+    const locked = !!o.locked;
     const isGroup = o.type === "group";
     const children = isGroup
       ? [...(o as fabric.Group).getObjects()].reverse()

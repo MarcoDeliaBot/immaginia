@@ -380,11 +380,11 @@ export const initGridGuides = (
   const rot = { active: false, angle: 0, x: 0, y: 0 };
   // misure di distanza correnti (#153) — riferimento vivo esposto per i test
   const meas: Measure[] = [];
-  (canvas as any).__measures = meas;
+  canvas.__measures = meas;
   // badge con la POSIZIONE della guida mentre la trascini (Marco 19/7):
   // coordinate del foglio, come i righelli (0 = bordo alto/sinistro).
   const guideBadge = { active: false, x: 0, y: 0, label: "" };
-  (canvas as any).__guideBadge = guideBadge;
+  canvas.__guideBadge = guideBadge;
 
   /** Vicino più prossimo per ciascun lato del target (fallback: bordi foglio). */
   const findNeighbors = (t: fabric.Object, ws: fabric.Object) => {
@@ -1014,7 +1014,7 @@ export const initGridGuides = (
     const t = e.target;
     if (!t) return;
     const me = e.e as MouseEvent | undefined;
-    (t as any).snapAngle = me?.shiftKey ? 0 : 15;
+    t.snapAngle = me?.shiftKey ? 0 : 15;
 
     rot.active = true;
     rot.angle = Math.round(t.angle ?? 0);
@@ -1046,13 +1046,13 @@ export const initGridGuides = (
     // trascinabile una guida appena deserializzata.
     if (isGuide(t)) applyGuideProps(t, opts.getGuidesLocked());
     // ri-applica il blocco dopo load JSON / undo / redo / paste
-    if ((t as any).locked) applyLockProps(t, true);
+    if (t.locked) applyLockProps(t, true);
     // ri-applica la curva del testo (il path non sempre sopravvive al JSON)
     if (
-      (t as any).curve &&
+      t.curve &&
       (t.type === "textbox" || t.type === "text" || t.type === "i-text")
     ) {
-      applyCurve(t, Number((t as any).curve) || 0);
+      applyCurve(t, Number(t.curve) || 0);
     }
     if (!raiseQueued) {
       raiseQueued = true;

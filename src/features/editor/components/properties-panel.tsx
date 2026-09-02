@@ -493,7 +493,7 @@ export const PropertiesPanel = ({
         </div>
       )}
 
-      {!cropping && selected && !!(selected as any).locked && (
+      {!cropping && selected && !!selected.locked && (
         <div className="p-4 space-y-4">
           <span className="inline-flex items-center gap-2 text-[13px] font-mono uppercase tracking-wide text-marchio-testo bg-primary/10 px-2.5 py-1 rounded-full">
             🔒 {t("props.locked.badge", { label: displayLabel(selected) })}
@@ -511,7 +511,7 @@ export const PropertiesPanel = ({
         </div>
       )}
 
-      {!cropping && selected && !(selected as any).locked && (
+      {!cropping && selected && !selected.locked && (
         <div className="p-4 space-y-5">
           <span className="inline-flex items-center gap-2 text-[13px] font-mono uppercase tracking-wide text-marchio-testo bg-primary/10 px-2.5 py-1 rounded-full">
             {displayLabel(selected)}
