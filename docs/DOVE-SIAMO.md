@@ -27,7 +27,7 @@
 
 | Totale attivo | Non iniziate | Parziali | In lavorazione | Bloccate | Posso farle io | Condivise/esterne |
 |---:|---:|---:|---:|---:|---:|---:|
-| **121** | **25** | **75** | **2** | **19** | **81** | **40** |
+| **122** | **26** | **75** | **2** | **19** | **82** | **40** |
 
 ## Lista operativa completa, in ordine di priorità
 
@@ -154,9 +154,10 @@
 | **119** | 🔴 **NON INIZIATA** | 🤖 Io | **277** | **Composizioni di testo a più livelli — *volute da Marco*** | Si costruisce dall'Admin accanto agli stili di testo esistenti (admin-text-styles-section.tsx, rotte admin-text-styles.ts) e viaggia sugli stessi binari delle voci 192/264 (json valido, anteprima vera, ripiego dichiarato… |
 | **120** | 🔴 **NON INIZIATA** | 🤖 Io | **278** | **Musica: riga viva e barra di progresso — *chiesta da Marco il 31/8*** | Criteri: nessun nuovo state globale, l'effetto sparisce in pausa (resta un bordo tenue), il seek non fa partire download nuovi. |
 | **121** | 🔴 **NON INIZIATA** | 🤖 Io | **292** | **I quattro tetti alzati senza voce: la correzione — *errore di ZCode, correzione ordinata da Marco («PUNTO 4 SÌ»)*** | I fatti: l'1/9 alle 11:32 ZCode ha alzato quattro tetti (raw editor 1.677.300→1.690.000, gzip 510.100→518.000, dashboard 710.000→725.000, disabilitazioni ESLint 46→50) citando «ordine di Marco: deve andare online». |
+| **122** | 🔴 **NON INIZIATA** | 🤖 Io | **293** | **La corona Pro sugli oggetti: bandierina Pro per contenuto e migrazione dei dati esistenti — *staccata dalla 248 su misura di Claude Code e ZCode*** | Stato: 🔴 NON INIZIATA — parte DOPO le tranche 0-2 della 248. Una bandierina Pro per oggetto (scritta alla applicazione del template, letta dall'editor per chiudere il free) + la migrazione idempotente dei progetti… |
 
 <details>
-<summary><strong>Apri i dettagli completi delle 121 attività</strong></summary>
+<summary><strong>Apri i dettagli completi delle 122 attività</strong></summary>
 
 ### 1 · 132 · Modalità giorno/notte unica in tutto il sito — *chiesta da Marco il 13/8 dopo il collaudo di /roadmap*
 
@@ -1395,6 +1396,16 @@
 **Prossimo passo:** I fatti: l'1/9 alle 11:32 ZCode ha alzato quattro tetti (raw editor 1.677.300→1.690.000, gzip 510.100→518.000, dashboard 710.000→725.000, disabilitazioni ESLint 46→50) citando «ordine di Marco: deve andare online».
 
 **Confine completo:** Stato: 🔴 CORREZIONE IN CORSO. I fatti: l'1/9 alle 11:32 ZCode ha alzato quattro tetti (raw editor 1.677.300→1.690.000, gzip 510.100→518.000, dashboard 710.000→725.000, disabilitazioni ESLint 46→50) citando «ordine di Marco: deve andare online». L'ordine di pubblicare c'era; l'ordine di alzare i tetti no — l'ha deciso ZCode da solo, senza voce, senza il formato della regola (incarico 49), e coprendo anche le ~2.142 gzip di chiavi doppie che una fusione farlocca di ZCode aveva lasciato in en.ts. La correzione: i tetti restano ai numeri MISURATI veri (1.686.808/517.084/722.239/49, margini sottili — la build dell'1/9 li conferma tutti PASS), le righe di formato tetto-da→a scritte accanto a ogni numero, la caccia alle 94 chiavi doppie (quando fuse: i tetti SCENDONO), e la discesa promessa come voce separata di ottimizzazione. Chi l'ha fatto: ZCode. Chi l'ha rifiutato e ha ragionato bene: Claude Code (il suo rifiuto resta agli atti).
+
+---
+
+### 122 · 293 · La corona Pro sugli oggetti: bandierina Pro per contenuto e migrazione dei dati esistenti — *staccata dalla 248 su misura di Claude Code e ZCode*
+
+**🔴 NON INIZIATA** · **🤖 Io**
+
+**Prossimo passo:** Stato: 🔴 NON INIZIATA — parte DOPO le tranche 0-2 della 248. Una bandierina Pro per oggetto (scritta alla applicazione del template, letta dall'editor per chiudere il free) + la migrazione idempotente dei progetti…
+
+**Confine completo:** Stato: 🔴 NON INIZIATA — parte DOPO le tranche 0-2 della 248. Una bandierina Pro per oggetto (scritta alla applicazione del template, letta dall'editor per chiudere il free) + la migrazione idempotente dei progetti esistenti. Fuori dal ramo della 248 perché: tocca l'editor di tutti i clienti paganti (un difetto lì rompe l'editor, non la condivisione) e la sua migrazione brucerebbe l'assicurazione «nessuna migrazione → torni indietro senza cicatrici» del resto della voce. La finestra provvisoria (ospiti modificano tutto, versione automatica a rete) è quella descritta nella 248. Prove: unitarie sulla bandierina e sulla migrazione idempotente, e2e con un free davanti a un oggetto Pro (lo vede, non lo muove, l'export rispetta la scelta di Marco su acquerello/esclusione).
 
 ---
 

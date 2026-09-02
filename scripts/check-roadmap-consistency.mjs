@@ -4895,6 +4895,9 @@ const CODA_CANONICA = [
   // 2/9: i quattro tetti alzati la notte dell'1/9 senza voce — la correzione
   // ordinata da Marco («PUNTO 4 SÌ»): misura vera, formato giusto, discesa promessa.
   { voce: 292, nome: "tetti alzati senza voce correzione", stato: "I quattro tetti alzati senza voce: la correzione e la discesa", pubblica: null },
+  // 2/9: la corona Pro sugli oggetti — la tranche 3 della 248 staccata in voce
+  // propria: macchinario che tocca l'editor di tutti, merita la sua corsa.
+  { voce: 293, nome: "corona pro sugli oggetti", stato: "La corona Pro sugli oggetti: bandierina Pro per contenuto e migrazione dei dati esistenti", pubblica: null },
   // ── 22/8, notte: sette voci MISURATE e non riparate dai tre cantieri in
   // parallelo. Tutte `pubblica: null`: sono difetti di contrasto e debiti di
   // nome, non promesse a chi usa Immaginia.
