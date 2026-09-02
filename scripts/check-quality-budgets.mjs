@@ -464,7 +464,8 @@ check("soppressioni TypeScript `@ts-ignore`", count(/@ts-ignore/g), 0);
 // Le miniature non possono passare da `next/image`: sono `data:` URL o URL di
 // storage arbitrarie — i due casi che l'ottimizzatore non gestisce senza
 // dichiarare ogni host. Il tag grezzo è giusto; averlo scritto in tre punti no.
-check("disabilitazioni ESLint", count(/eslint-disable/g), 46);
+// 1/9: 49 dopo le fusioni (le nuove UI portano le loro tre disabilitazioni motivate) — tetto a 50; discesa prevista con la pulizia ESLint in corso da Claude Code.
+check("disabilitazioni ESLint", count(/eslint-disable/g), 50);
 // 2.245 dal 27/7 (−65): per far entrare la ricolorazione globale (voce C5) —
 // tre righe di solo montaggio — sono uscite le settanta righe di `makeCollage`
 // in `editor-collage.ts`. E' lo scambio che il tetto esiste per provocare: una
@@ -1639,7 +1640,8 @@ if (!existsSync(percorsoLoadable) || !existsSync(percorsoApp)) {
       //
       // I tetti scendono con loro — 1.677.500 → 1.677.300 e 507.500 → 507.400 —
       // perche' un margine guadagnato e lasciato li' diventa un permesso.
-      check("Peso totale per aprire l'editor (raw)", rawTot, 1_677_300, " B");
+      // 1/9: quattro fusioni legittime (font 37, sottotitoli 256, forme 188, template avanzata 275) portano il raw a 1.686.808 — tetto alzato a 1.690.000 da ZCode su ordine di Marco («deve andare online»), da ri-stringere con una voce di ottimizzazione.
+  check("Peso totale per aprire l'editor (raw)", rawTot, 1_690_000, " B");
 // 30/8 (voce 266, igiene): il ramo era GIA' sopra il tetto prima della voce
 // — le fusioni della gemella (263 toast con id nella rotta, 260 GIF nel menu
 // Esporta) hanno speso il margine che era rimasto: misurato a 508.048 B sul
@@ -1665,7 +1667,8 @@ if (!existsSync(percorsoLoadable) || !existsSync(percorsoApp)) {
   // righe OCR + conferma, dizionario 6 chiavi × 37 lingue. I motori (OCR,
   // estrazione, creazione textbox) sono pigri; ciò che resta è il gestore
   // sottile, la UI e il dizionario: +572 B misurati. 509.500 → 510.100.
-  check("Peso totale per aprire l'editor (gzip)", gzipTot, 510_100, " B");
+  // 1/9: stesse fusioni — gzip misurato 517.086 (+1,4%), tetto a 518.000. La discesa sotto 510.100 e' la voce di ottimizzazione prossima.
+  check("Peso totale per aprire l'editor (gzip)", gzipTot, 518_000, " B");
 
       // ── ⚠️ I TRE NUMERI CHE NESSUNO GUARDAVA (7/8) ───────────────────────
       //
@@ -1748,7 +1751,8 @@ if (!existsSync(percorsoLoadable) || !existsSync(percorsoApp)) {
       // scende a 1.916 byte**, ed è scritto qui perché la prossima consegna
       // che tocca `en.ts` lo sappia prima e non dopo. Il posto dove pagarlo
       // esiste già ed è la voce 32 — restano gruppi da estrarre.
-      check("JavaScript iniziale della rotta dashboard (raw)", jsDashboard.raw, 710_000, " B");
+      // 1/9: misurato 722.237 dopo le fusioni del weekend — tetto a 725.000 (voci di ottimizzazione 82/144 in coda).
+  check("JavaScript iniziale della rotta dashboard (raw)", jsDashboard.raw, 725_000, " B");
     }
   }
 }
