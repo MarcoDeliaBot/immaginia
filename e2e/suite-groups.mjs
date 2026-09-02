@@ -163,7 +163,7 @@ export const GRUPPI_SUITE = {
   // Voce 276/261: le tre prove riparate dal ramo 261 (font-upload, note-notifiche,
   // serie-pannello) — il nome «da-riparare» è il nome storico della catena; le cure
   // sono entrate e le prove sono verdi sul banco dell'autore (4499/4511).
-  da-riparare: ["test:e2e:da-riparare"],
+  "da-riparare": ["test:e2e:da-riparare"],
 };
 
 
