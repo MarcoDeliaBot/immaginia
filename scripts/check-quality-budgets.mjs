@@ -450,6 +450,42 @@ const lines = (relativePath) =>
   }
 }
 
+// ═══════════════════════════════════════════════════════════════════════════
+// LA REGOLA DEI TETTI (incarico 49, 1/9/2026) — UNA SOLA, PER TUTTI I TETTI
+// che stanno qui sotto. La prova che la tiene viva è `tests/tetti-regola.test.ts`:
+// cambia un tetto senza la motivazione nella forma qui scritta e la prova
+// diventa rossa; scrivila e torna verde.
+// ═══════════════════════════════════════════════════════════════════════════
+//
+// 1. SCENDE DA SOLO. Quando una cura toglie righe o byte, il tetto segue la
+//    misura nella STESSA consegna: il margine guadagnato si incassa, non si
+//    lascia lì. Un margine guadagnato e lasciato libero è un permesso che si
+//    concede da solo — ed è così che un budget smette di essere un budget.
+//
+// 2. SALE SOLO MOTIVATO, E LA DECISIONE È DI MARCO. Un rialzo esiste solo se
+//    porta DUE scritture, nello stesso commit:
+//      a) un commento `perché:` accanto al numero, con il riferimento
+//         (voce o commit) e, se il rialzo è un ponte, la scadenza scritta;
+//      b) nel messaggio di commit, una riga nella forma
+//         `tetto: <etichetta> <vecchio> → <nuovo> — <perché> (voce <n>)`.
+//    Un tetto che cambia in silenzio non è un tetto: è una cifra che si è
+//    mossa mentre nessuno guardava.
+//
+// 3. NESSUN TETTO NASCE SENZA MARGINE. Il margine minimo alla nascita non è
+//    un numero fisso: è il DOPPIO dell'oscillazione misurata di quel metro su
+//    due build pulite di fila (per il gzip del pacchetto dell'editor: 1 B,
+//    misurato il 9/8; per il raw: ±130 B, 8/8). Un tetto appiccicato al
+//    valore misurato dà rossi a caso — e un rosso a caso è il modo più
+//    rapido per insegnare a tutti a ignorare il cancello.
+//
+// 4. DUE TETTI SULLA STESSA COSA SI DICHIARANO INSIEME. raw e gzip dello
+//    stesso pacchetto si muovono nello stesso commit, e la riga `tetto:` li
+//    nomina ENTRAMBI anche quando uno dei due resta fermo
+//    («…, raw fermo perché …»). Chi muove uno e tace sull'altro ha già rotto
+//    la catena: è così che due misure della stessa cosa finiscono per
+//    raccontare due storie diverse — che è esattamente quello che è successo
+//    al peso dell'editor fra il 9/8 e il 31/8, e che sta descritto qui sotto.
+
 // 238 dal 26/7 (settimo split): la scomposizione in livelli è uscita
 // **tipizzata** in `editor-decompose.ts`, non solo spostata. Il tetto scende
 // insieme al debito, come per le dimensioni dei file: un numero che si alza e
