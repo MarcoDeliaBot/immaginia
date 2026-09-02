@@ -4892,6 +4892,9 @@ const CODA_CANONICA = [
   // titoli composti) — costruite dall'Admin, applicate nel pannello Testo.
   { voce: 277, nome: "composizioni testo multilivello", stato: "Composizioni di testo a più livelli: mini-loghi e titoli composti", pubblica: null },
   { voce: 278, nome: "musica riga viva barra progresso", stato: "Musica: la riga in ascolto si vede, e la barra di progresso comanda il brano", pubblica: null },
+  // 2/9: i quattro tetti alzati la notte dell'1/9 senza voce — la correzione
+  // ordinata da Marco («PUNTO 4 SÌ»): misura vera, formato giusto, discesa promessa.
+  { voce: 292, nome: "tetti alzati senza voce correzione", stato: "I quattro tetti alzati senza voce: la correzione e la discesa", pubblica: null },
   // ── 22/8, notte: sette voci MISURATE e non riparate dai tre cantieri in
   // parallelo. Tutte `pubblica: null`: sono difetti di contrasto e debiti di
   // nome, non promesse a chi usa Immaginia.
