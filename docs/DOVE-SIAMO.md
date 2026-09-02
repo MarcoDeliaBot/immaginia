@@ -27,7 +27,7 @@
 
 | Totale attivo | Non iniziate | Parziali | In lavorazione | Bloccate | Posso farle io | Condivise/esterne |
 |---:|---:|---:|---:|---:|---:|---:|
-| **120** | **24** | **75** | **2** | **19** | **79** | **41** |
+| **120** | **24** | **75** | **2** | **19** | **80** | **40** |
 
 ## Lista operativa completa, in ordine di priorità
 
@@ -137,7 +137,7 @@
 | **102** | 🔴 **NON INIZIATA** | 🤖 Io | **195** | **node muore dentro la raccolta rifiuti di V8 su questo computer — *misurata il 20/8 leggendo i due core dump*** | L'HARDWARE NON È ESCLUSO, e va detto: questo è un i5-1135G7 con memoria senza ECC, quindi un errore di memoria silenzioso non lascerebbe traccia. |
 | **103** | ⛔ **BLOCCATA** | 🤝 Io + Marco | **199** | **La carta delle pagine pubbliche resta chiara anche di notte — *misurata il 22/8 dalla sonda del contrasto, appena le e' stato dato un occhio notturno*** | Misurato in un browser vero: in tema notte il token --background diventa 250 42% 11%, ma getComputedStyle(document.body).backgroundColor resta rgb(250, 248, 245). |
 | **104** | ⛔ **BLOCCATA** | 🤝 Io + Marco | **200** | **Il pulsante «Continua» si cancella sotto il mouse — *misurata il 22/8 sul cruscotto, compositando l'alfa a mano*** | Criteri di accettazione: sull'hover la scritta resta sopra 4,5 in tutti e due i temi, misurata compositando l'alfa a mano e non con getComputedStyle; e l'hover scurisce invece di schiarire, come vuole la regola della… |
-| **105** | ⛔ **BLOCCATA** | 🤝 Io + Marco | **201** | **L'intestazione del pannello d'aiuto non segue il tema — *misurata il 22/8, trovata per strada mentre si riparava il suo hover*** | E' anche il motivo per cui la riparazione dell'hover del 22/8 e' arrivata solo a 5,71 di notte: il difetto e' a monte dell'hover, e va detto invece di sembrare un lavoro fatto a meta'. |
+| **105** | ⛔ **BLOCCATA** | 🤖 Io | **201** | **L'intestazione del pannello d'aiuto non segue il tema — *misurata il 22/8, trovata per strada mentre si riparava il suo hover*** | E' anche il motivo per cui la riparazione dell'hover del 22/8 e' arrivata solo a 5,71 di notte: il difetto e' a monte dell'hover, e va detto invece di sembrare un lavoro fatto a meta'. |
 | **106** | 🟡 **PARZIALE** | 🤖 Io | **238** | **Una libreria di musiche libere nello Studio Video — *da Polotno, chiesta da Marco il 26/8*** | Stato: 🟡 PARZIALE — codice completo e provato, resta il collaudo sul vivo (ricevuta 29/8). |
 | **107** | 🔴 **NON INIZIATA** | 🤖 Io | **246** | **Il censimento delle app: cosa esiste gratis e come entra da noi — *ricerca chiesta da Marco il 28/8*** | Primo seme raccolto: la consegna stampa è PDF export (ce l'abbiamo) + API di fulfillment (Lulu: API gratuita, SDK ufficiale su GitHub) — la decisione economica sul partner resta di Marco. |
 | **108** | 🔴 **NON INIZIATA** | 🤖 Io | **248** | **Condivisione: solo vista o editabile — *chiesta da Marco il 28/8, solo utenti paganti*** | Il confine pesante: un link editabile apre la scrittura a sconosciuti — servono token di modifica revocabili, attribuzione delle modifiche (chi ha cambiato cosa), la decisione sui limiti del piano e la revoca senza… |
@@ -1229,7 +1229,7 @@
 
 ### 105 · 201 · L'intestazione del pannello d'aiuto non segue il tema — *misurata il 22/8, trovata per strada mentre si riparava il suo hover*
 
-**⛔ BLOCCATA** · **🤝 Io + Marco**
+**⛔ BLOCCATA** · **🤖 Io**
 
 **Prossimo passo:** E' anche il motivo per cui la riparazione dell'hover del 22/8 e' arrivata solo a 5,71 di notte: il difetto e' a monte dell'hover, e va detto invece di sembrare un lavoro fatto a meta'.
 

@@ -164,14 +164,6 @@ const en: ContenutiRoadmap = {
       title: "Music: you can see what is playing",
       text: "A rotating glow marks the track that is playing, and a draggable progress bar lets you move forward or back inside the song.",
     },
-    {
-      title: "Every message in your language",
-      text: "When something goes wrong, the message you read is written in your language — not in English.",
-    },
-    {
-      title: "A download panel that knows screen from print",
-      text: "One switch between Digital and Print, with colour profile, crop marks and bleed where they belong — and your settings remembered.",
-    },
   ],
 };
 
@@ -274,14 +266,6 @@ const it: ContenutiRoadmap = {
     {
       title: "Musica: si vede cosa sta suonando",
       text: "Una luce rotante segna la traccia in riproduzione, e una barra trascinabile ti fa andare avanti e indietro nel brano.",
-    },
-    {
-      title: "Ogni messaggio nella tua lingua",
-      text: "Quando qualcosa va storto, il messaggio che leggi è scritto nella tua lingua — non in inglese.",
-    },
-    {
-      title: "Un pannello Scarica che distingue schermo e stampa",
-      text: "Un interruttore fra Digitale e Stampa, con profilo colore, indicatori di taglio e stampa al vivo al loro posto — e le tue impostazioni ricordate.",
     },
   ],
 };

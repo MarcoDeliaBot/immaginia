@@ -2867,7 +2867,6 @@ export const pt: Record<TranslationKey, string> = {
   "text.composizioni": "Composições",
   "text.composizioni.desc": "Conjuntos de texto criados no Admin: um clique os coloca na folha, cada linha continua editável.",
   "text.composizioni.righe": "linhas",
-  "admin.tpl.modificaAltrui": "De {proprietario}: o editor abre apenas os seus próprios projetos.",
   "font.cat.tutte": "Todas",
   "font.cat.sans": "Sans",
   "font.cat.serif": "Serif",

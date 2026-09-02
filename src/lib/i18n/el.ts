@@ -2867,7 +2867,6 @@ export const el: Record<TranslationKey, string> = {
   "text.composizioni": "Συνθέσεις",
   "text.composizioni.desc": "Σύνολα κειμένου από το Admin: ένα κλικ τα τοποθετεί στο φύλλο, κάθε γραμμή παραμένει επεξεργάσιμη.",
   "text.composizioni.righe": "γραμμές",
-  "admin.tpl.modificaAltrui": "Από {proprietario}: ο επεξεργαστής ανοίγει μόνο τα δικά σας έργα.",
   "font.cat.tutte": "Όλες",
   "font.cat.sans": "Sans",
   "font.cat.serif": "Serif",

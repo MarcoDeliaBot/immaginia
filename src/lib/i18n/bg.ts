@@ -2867,7 +2867,6 @@ export const bg: Record<TranslationKey, string> = {
   "text.composizioni": "Композиции",
   "text.composizioni.desc": "Текстови комплекси от админ панела: един клик ги поставя на листа, всеки ред остава редактируем.",
   "text.composizioni.righe": "реда",
-  "admin.tpl.modificaAltrui": "От {proprietario}: редакторът отваря само вашите проекти.",
   "font.cat.tutte": "Всички",
   "font.cat.sans": "Без серифи",
   "font.cat.serif": "С серифи",

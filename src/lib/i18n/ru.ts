@@ -2864,7 +2864,6 @@ export const ru: Record<TranslationKey, string> = {
   "text.composizioni": "Композиции",
   "text.composizioni.desc": "Наборы текста из админки: один клик — и они на листе, каждая строка остаётся редактируемой.",
   "text.composizioni.righe": "строки",
-  "admin.tpl.modificaAltrui": "От {proprietario}: редактор открывает только ваши проекты.",
   "font.cat.tutte": "Все",
   "font.cat.sans": "Без засечек",
   "font.cat.serif": "С засечками",

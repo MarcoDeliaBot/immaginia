@@ -2867,7 +2867,6 @@ export const uk: Record<TranslationKey, string> = {
   "text.composizioni": "Композиції",
   "text.composizioni.desc": "Набори тексту з адмінки: один клік — і вони на аркуші, кожен рядок залишається редагованим.",
   "text.composizioni.righe": "рядки",
-  "admin.tpl.modificaAltrui": "Від {proprietario}: редактор відкриває лише ваші проєкти.",
   "font.cat.tutte": "Усі",
   "font.cat.sans": "Без зарубок",
   "font.cat.serif": "Із зарубками",

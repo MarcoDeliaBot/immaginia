@@ -4725,7 +4725,6 @@ const CODA_CANONICA = [
   // 7/8: trovata rimisurando i criteri della issue #3 prima di chiuderla su
   // richiesta di Marco. La issue resta aperta con altri tre pezzi; questo
   // e' il solo che possa gia' fare danno, perche' il MCP remoto e' vivo.
-  { voce: 93, nome: "l AI a pagamento dentro il Pro", stato: "L AI a pagamento dentro il Pro", pubblica: null },
   { voce: 100, nome: "i prezzi salgono dal secondo anno", stato: "I prezzi salgono dal secondo anno", pubblica: null },
   { voce: 101, nome: "i primi 500 valgono anche in annuale", stato: "I primi 500 valgono anche in annuale", pubblica: null },
   { voce: 102, nome: "avviso 30 giorni prima di ogni aumento", stato: "Avviso 30 giorni prima di ogni aumento", pubblica: null },
@@ -4733,7 +4732,8 @@ const CODA_CANONICA = [
   { voce: 90, nome: "l editor delle pagine funziona solo per la home", stato: "L editor delle pagine funziona solo per la home", pubblica: null },
   { voce: 91, nome: "la timeline video a piu tracce", stato: "La timeline video a piu tracce", pubblica: null },
   { voce: 92, nome: "chi c e durante la beta resta gratis", stato: "Chi c e durante la beta resta gratis", pubblica: null },
-    { voce: 94, nome: "un agente che pubblica sui social ogni giorno", stato: "Un agente che pubblica sui social ogni giorno", pubblica: null },
+  { voce: 93, nome: "l AI a pagamento dentro il Pro", stato: "L AI a pagamento dentro il Pro", pubblica: null },
+  { voce: 94, nome: "un agente che pubblica sui social ogni giorno", stato: "Un agente che pubblica sui social ogni giorno", pubblica: null },
   { voce: 97, nome: "i poster che dicono qualcosa", stato: "I poster che dicono qualcosa", pubblica: null },
   // ⚠️ LA VOCE 99 E' USCITA DA QUESTO ELENCO IL 9/8, E NON E' UNA CHIUSURA.
   // Non va in `CHIUSE`: quella lista dice «consegnato», e gli otto prezzi su
@@ -4864,7 +4864,8 @@ const CODA_CANONICA = [
   // difetto interno, non una promessa.
   { voce: 186, nome: "tradurre tutto in tutte le lingue", stato: "Tradurre tutto in tutte le lingue partendo dall inglese", pubblica: null },
 
-    { voce: 195, nome: "node crolla nella raccolta rifiuti di V8", stato: "node crolla dentro la raccolta rifiuti di V8", pubblica: null },
+  { voce: 192, nome: "i 17 predefiniti nel database", stato: "I template predefiniti non si possono modificare", pubblica: null },
+  { voce: 195, nome: "node crolla nella raccolta rifiuti di V8", stato: "node crolla dentro la raccolta rifiuti di V8", pubblica: null },
   { voce: 238, nome: "libreria di musiche libere", stato: "Una libreria di musiche libere nello Studio Video", pubblica: null },
   { voce: 246, nome: "censimento app e integrazioni", stato: "Il censimento delle app: cosa esiste gratis e come entra da noi", pubblica: null },
   { voce: 248, nome: "condivisione editabile o vista", stato: "Condivisione: solo vista o editabile, lo decide chi condivide", pubblica: null },
@@ -4886,6 +4887,7 @@ const CODA_CANONICA = [
 
   // 30/8: decisione di Marco dopo la segnalazione della riga PSD doppia — resta
   // la riga con l'icona a livelli, il PSD diventa PRO con la corona stile Canva.
+  { voce: 276, nome: "export psd solo pro corona", stato: "Export PSD solo PRO, con la corona", pubblica: null },
   // 30/8: le composizioni di testo a piu' livelli volute da Marco (mini-loghi,
   // titoli composti) — costruite dall'Admin, applicate nel pannello Testo.
   { voce: 277, nome: "composizioni testo multilivello", stato: "Composizioni di testo a più livelli: mini-loghi e titoli composti", pubblica: null },
@@ -4895,21 +4897,7 @@ const CODA_CANONICA = [
   // nome, non promesse a chi usa Immaginia.
   { voce: 199, nome: "la carta del marketing non si spegne di notte", stato: "La carta delle pagine pubbliche resta chiara anche di notte", pubblica: null },
   { voce: 200, nome: "il testo di Continua sparisce sull hover", stato: "Il pulsante «Continua» si cancella sotto il mouse", pubblica: null },
-  
-  // ── 1/9: le dodici voci scritte dal Cervello dopo la deduplica. Quattro difetti
-  // VIVI in produzione (279, 280, 281), quattro di integrita' e misura (284, 285,
-  // 286, 287), quattro decisioni di Marco (288, 289, 290, 291) e la 283, che e' la
-  // ristrutturazione del registro stesso. Tutte `pubblica: null`: sono difetti e
-  // decisioni interne, non promesse a chi usa Immaginia.
-    { voce: 283, nome: "registro cartella una voce un file", stato: "Il registro diventa una cartella: una voce, un file", pubblica: null },
-  { voce: 284, nome: "contratto modelli ai revisioni impronte", stato: "Il contratto dei modelli AI: revisioni fissate e impronte per tutti e cinque", pubblica: null },
-  { voce: 285, nome: "conteggio prove cancellate regola 23", stato: "Il conteggio delle prove non vede quelle cancellate: la regola 23", pubblica: null },
-  { voce: 286, nome: "prova ballerina trasferimento tema", stato: "La prova del trasferimento tema balla, e nel giro rosso spariscono 21 prove", pubblica: null },
-  { voce: 287, nome: "sei stringhe inglesi fuori dizionario", stato: "Sei stringhe inglesi fuori dal dizionario, e l'errore che l'utente legge", pubblica: null },
-  { voce: 288, nome: "formati personalizzati in centimetri", stato: "Formati personalizzati anche in centimetri, con il DPI dichiarato", pubblica: null },
-  { voce: 289, nome: "premi riscossioni parallele", stato: "Premi: due riscossioni aperte in parallelo passano entrambe", pubblica: null },
-  { voce: 290, nome: "pannello scarica digitale stampa", stato: "Pannello Scarica: preimpostazioni Digitale e Stampa, profilo colore, opzioni avanzate", pubblica: null },
-  { voce: 291, nome: "corona pro su cmyk", stato: "La corona Pro va sul CMYK, non sul PDF da stampa", pubblica: null },
+  { voce: 201, nome: "l intestazione del pannello d aiuto e cieca al tema", stato: "L'intestazione del pannello d'aiuto non segue il tema", pubblica: null },
 ];
 // ═══════════════════════════════════════════════════════════════════════════
 // L'ELENCO SI DERIVA DALLA TABELLA (3/8, voce 0a) — il gesto torna a essere UNO
@@ -5368,12 +5356,6 @@ for (const voce of CODA_CANONICA) {
 // quella coda sta promettendo il passato. La frase e' scelta corta e propria
 // della voce — non una parola comune che apparirebbe per caso.
 const CHIUSE = [
-  // ── 30/8: la 272, aperta e chiusa nello stesso giro — i tre MEDI della
-  // revisione sicurezza del 30/8 (musica-libera, publish, cache d'anteprima
-  // al ritiro), curati con le tredici sonde diventate prove viste rosse
-  // prima. Lavoro difensivo su difetti preesistenti: la consegna si pubblica
-  // (un registro che ammette costruisce fiducia), la promessa aperta no.
-  { voce: 272, nome: "indurimento musica-libera e publish (30/8)", frase: "blocco delle reti private (172.16/12, IPv6-mappate) con validazione" },
   // ── 29/8: 191 (miniature, causa SVG del seed originale) e 219 (PR chiuse,
   // riverificate con gh) — consegna della gemella, verifica ZCode.
   { nome: "miniature dei template rotte (29/8)", frase: "Le miniature dei template non si vedono" },
