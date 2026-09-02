@@ -2876,4 +2876,5 @@ export const fi: Record<TranslationKey, string> = {
   "font.cat.ricorrenze": "Juhlat",
   "font.cat.mondo": "Maailman fontit",
   "font.conteggio": "{n} fonttia",
+  "stickers.licenze": "Tarrat: {dettagli} — lisenssi tarkistettu: public/stickers/LICENSE.md",
 };

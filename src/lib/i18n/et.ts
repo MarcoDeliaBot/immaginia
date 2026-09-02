@@ -2876,4 +2876,5 @@ export const et: Record<TranslationKey, string> = {
   "font.cat.ricorrenze": "Pühad",
   "font.cat.mondo": "Maailma fondid",
   "font.conteggio": "{n} fonti",
+  "stickers.licenze": "Kleepsud: {dettagli} — litsents kontrollitud: public/stickers/LICENSE.md",
 };

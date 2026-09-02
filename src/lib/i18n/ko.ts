@@ -2883,4 +2883,5 @@ export const ko: Record<TranslationKey, string> = {
   "font.cat.ricorrenze": "행사",
   "font.cat.mondo": "세계의 폰트",
   "font.conteggio": "{n}개 폰트",
+  "stickers.licenze": "스티커: {dettagli} — 라이선스 확인됨 (public/stickers/LICENSE.md)",
 };

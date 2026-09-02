@@ -2876,4 +2876,5 @@ export const sk: Record<TranslationKey, string> = {
   "font.cat.ricorrenze": "Príležitosti",
   "font.cat.mondo": "Fonty sveta",
   "font.conteggio": "{n} písiem",
+  "stickers.licenze": "Samolepky: {dettagli} — licencia overená v public/stickers/LICENSE.md",
 };

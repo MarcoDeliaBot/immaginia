@@ -2876,4 +2876,5 @@ export const ga: Record<TranslationKey, string> = {
   "font.cat.ricorrenze": "Ocáidí",
   "font.cat.mondo": "Clófhoirne an domhain",
   "font.conteggio": "{n} clófhoirne",
+  "stickers.licenze": "Greamáin: {dettagli} — ceadúnas fíoraithe i public/stickers/LICENSE.md",
 };

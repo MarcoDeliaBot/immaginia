@@ -2876,4 +2876,5 @@ export const sv: Record<TranslationKey, string> = {
   "font.cat.ricorrenze": "Högtider",
   "font.cat.mondo": "Världsfont",
   "font.conteggio": "{n} typsnitt",
+  "stickers.licenze": "Klistermärken: {dettagli} — licens kontrollerad i public/stickers/LICENSE.md",
 };

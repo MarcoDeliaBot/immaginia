@@ -2876,4 +2876,5 @@ export const nl: Record<TranslationKey, string> = {
   "font.cat.ricorrenze": "Gelegenheden",
   "font.cat.mondo": "Wereldlettertypen",
   "font.conteggio": "{n} lettertypen",
+  "stickers.licenze": "Stickers: {dettagli} — licentie gecontroleerd in public/stickers/LICENSE.md",
 };

@@ -2873,4 +2873,5 @@ export const sq: Record<TranslationKey, string> = {
   "font.cat.ricorrenze": "Festat",
   "font.cat.mondo": "Fontet e botës",
   "font.conteggio": "{n} fonte",
+  "stickers.licenze": "Ngjitëset: {dettagli} — licenca e verifikuar në public/stickers/LICENSE.md",
 };

@@ -2876,4 +2876,5 @@ export const uk: Record<TranslationKey, string> = {
   "font.cat.ricorrenze": "Свята",
   "font.cat.mondo": "Шрифти світу",
   "font.conteggio": "{n} шрифтів",
+  "stickers.licenze": "Стікери: {dettagli} — ліцензію перевірено (public/stickers/LICENSE.md)",
 };

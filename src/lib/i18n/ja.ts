@@ -2883,4 +2883,5 @@ export const ja: Record<TranslationKey, string> = {
   "font.cat.ricorrenze": "行事",
   "font.cat.mondo": "世界のフォント",
   "font.conteggio": "{n} フォント",
+  "stickers.licenze": "ステッカー: {dettagli} — ライセンス確認済み (public/stickers/LICENSE.md)",
 };

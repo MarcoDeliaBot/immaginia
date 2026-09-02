@@ -2876,4 +2876,5 @@ export const lv: Record<TranslationKey, string> = {
   "font.cat.ricorrenze": "Svētki",
   "font.cat.mondo": "Pasaules fonti",
   "font.conteggio": "{n} fonti",
+  "stickers.licenze": "Uzlīmes: {dettagli} — licence pārbaudīta public/stickers/LICENSE.md",
 };

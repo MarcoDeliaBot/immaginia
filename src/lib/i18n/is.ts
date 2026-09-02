@@ -2876,4 +2876,5 @@ export const is: Record<TranslationKey, string> = {
   "font.cat.ricorrenze": "Hátíðir",
   "font.cat.mondo": "Alþjóðaletur",
   "font.conteggio": "{n} leturgerðir",
+  "stickers.licenze": "Miðar: {dettagli} — leyfi staðfest í public/stickers/LICENSE.md",
 };
