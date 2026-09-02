@@ -278,6 +278,38 @@ del server** (404/403), non il banner — il banner è cortesia.
 
 ---
 
+## Come si comportano gli altri — Canva, Google, Microsoft, Figma (2/9)
+
+Marco ha chiesto: «gli altri come si comportano?». Comportamenti noti e stabili
+del mercato (non uno studio commissionato): servono a dire che le scelte qui
+sopra non sono state inventate nel vuoto — e a nominare i tre punti in cui
+**siamo volutamente più severi** del mercato.
+
+| | Modifica senza account? | Il link scade? | Limite di persone? | L'ospite carica file? | Il piano conta? |
+|---|---|---|---|---|---|
+| **Canva** | Sì (ma spinge a registrarsi) | No, finché non lo revoci | No | Sì, nella sessione | Gli **ospiti no**; si paga il Teams/workspace |
+| **Google Docs** | **Sì** — «chiunque col link può modificare» | No (la scadenza esiste solo nei panni a pagamento) | No (fino a 100 editor) | **Sì** | Gratis per gli ospiti: è il loro imbuto |
+| **Microsoft 365** | Sì | Sì, ma solo nei piani aziendali | No | Sì | Gratis per gli ospiti |
+| **Figma** | **No** — per modificare serve un posto a pagamento | — | I posti SONO il prezzo (il modello più odiato del settore) | Con account | Sì, a persona |
+| **Immaginia (voce 248)** | **Sì, senza account** | **Sì — 7 giorni di default, 90 al massimo** | **5 sessioni per link** | **No, in v1** | **Gli ospiti no; creare il link editabile è Pro; i tetti sulle risorse sì** |
+
+I tre punti in cui siamo **più severi del mercato**, e perché è voluto:
+
+1. **La scadenza** (nessuno dei grandi la fa di default): «un permesso di
+   scrittura non deve sopravvivere alla memoria di averlo dato». Il
+   proprietario può allungare fino a 90 giorni.
+2. **Il tetto di 5 sessioni per link** (nessuno limita le persone): è il
+   paracadute contro la «folla da chat», non contro i clienti legittimi.
+3. **Niente caricamenti dell'ospite in v1** (Canva, Google e Microsoft li
+   permettono): lo spazio lo paghiamo noi a consumo. Si aprirà quando un
+   cliente lo chiederà per nome, con un tetto per link.
+
+E il punto in cui siamo **più generosi**: gli ospiti non consumano AI né
+pagano, e il modello «limita le risorse, non le persone» è l'opposto del
+prezzo-a-persona di Figma — che è la cosa che gli utenti gli rinfacciano di più.
+
+---
+
 ## Cosa NON ho deciso — serve una parola di Marco
 
 1. **Durata di default del link editabile**: propongo 7 giorni (la revisione
