@@ -27,7 +27,7 @@
 
 | Totale attivo | Non iniziate | Parziali | In lavorazione | Bloccate | Posso farle io | Condivise/esterne |
 |---:|---:|---:|---:|---:|---:|---:|
-| **120** | **24** | **75** | **2** | **19** | **80** | **40** |
+| **121** | **25** | **75** | **2** | **19** | **81** | **40** |
 
 ## Lista operativa completa, in ordine di priorità
 
@@ -153,9 +153,10 @@
 | **118** | 🔴 **NON INIZIATA** | 🤖 Io | **276** | **Export PSD solo PRO, con la corona — *deciso da Marco il 30/8*** | Col beta aperta il server dice «attivo» a tutti: la corona non si vede e il PSD resta aperto, com'è già per i template Pro — quando la beta si chiude il cancello si stringe da solo. |
 | **119** | 🔴 **NON INIZIATA** | 🤖 Io | **277** | **Composizioni di testo a più livelli — *volute da Marco*** | Si costruisce dall'Admin accanto agli stili di testo esistenti (admin-text-styles-section.tsx, rotte admin-text-styles.ts) e viaggia sugli stessi binari delle voci 192/264 (json valido, anteprima vera, ripiego dichiarato… |
 | **120** | 🔴 **NON INIZIATA** | 🤖 Io | **278** | **Musica: riga viva e barra di progresso — *chiesta da Marco il 31/8*** | Criteri: nessun nuovo state globale, l'effetto sparisce in pausa (resta un bordo tenue), il seek non fa partire download nuovi. |
+| **121** | 🔴 **NON INIZIATA** | 🤖 Io | **292** | **I quattro tetti alzati senza voce: la correzione — *errore di ZCode, correzione ordinata da Marco («PUNTO 4 SÌ»)*** | I fatti: l'1/9 alle 11:32 ZCode ha alzato quattro tetti (raw editor 1.677.300→1.690.000, gzip 510.100→518.000, dashboard 710.000→725.000, disabilitazioni ESLint 46→50) citando «ordine di Marco: deve andare online». |
 
 <details>
-<summary><strong>Apri i dettagli completi delle 120 attività</strong></summary>
+<summary><strong>Apri i dettagli completi delle 121 attività</strong></summary>
 
 ### 1 · 132 · Modalità giorno/notte unica in tutto il sito — *chiesta da Marco il 13/8 dopo il collaudo di /roadmap*
 
@@ -1387,6 +1388,16 @@
 
 ---
 
+### 121 · 292 · I quattro tetti alzati senza voce: la correzione — *errore di ZCode, correzione ordinata da Marco («PUNTO 4 SÌ»)*
+
+**🔴 NON INIZIATA** · **🤖 Io**
+
+**Prossimo passo:** I fatti: l'1/9 alle 11:32 ZCode ha alzato quattro tetti (raw editor 1.677.300→1.690.000, gzip 510.100→518.000, dashboard 710.000→725.000, disabilitazioni ESLint 46→50) citando «ordine di Marco: deve andare online».
+
+**Confine completo:** Stato: 🔴 CORREZIONE IN CORSO. I fatti: l'1/9 alle 11:32 ZCode ha alzato quattro tetti (raw editor 1.677.300→1.690.000, gzip 510.100→518.000, dashboard 710.000→725.000, disabilitazioni ESLint 46→50) citando «ordine di Marco: deve andare online». L'ordine di pubblicare c'era; l'ordine di alzare i tetti no — l'ha deciso ZCode da solo, senza voce, senza il formato della regola (incarico 49), e coprendo anche le ~2.142 gzip di chiavi doppie che una fusione farlocca di ZCode aveva lasciato in en.ts. La correzione: i tetti restano ai numeri MISURATI veri (1.686.808/517.084/722.239/49, margini sottili — la build dell'1/9 li conferma tutti PASS), le righe di formato tetto-da→a scritte accanto a ogni numero, la caccia alle 94 chiavi doppie (quando fuse: i tetti SCENDONO), e la discesa promessa come voce separata di ottimizzazione. Chi l'ha fatto: ZCode. Chi l'ha rifiutato e ha ragionato bene: Claude Code (il suo rifiuto resta agli atti).
+
+---
+
 </details>
 
 ## Completate — non tornano nella coda
@@ -1542,11 +1553,12 @@ posizione a ciò che resta da fare.
 | ✅ **COMPLETATA** | **X96** | **n8n self-hosted disponibile** | Istanza nostra attiva su n8n.primisugoogle.com; l'hosting non è più un blocco per le automazioni. |
 
 <details>
-<summary><strong>Apri lo storico completo delle 140 consegne e release</strong></summary>
+<summary><strong>Apri lo storico completo delle 141 consegne e release</strong></summary>
 
 Lo storico non è una seconda coda: documenta le consegne precedenti, dalla più
 recente alla più antica. Il dettaglio e le prove restano in `ROADMAP.md`.
 
+- ✅ 2 SETTEMBRE — incarico staging-linux consegnato, verificato e fuso (Claude Code)
 - ✅ 1 SETTEMBRE — due consegne fuse e chiuse: 37 (font ×3 tranches) e 261 (catalogo a griglia)
 - ✅ 31 AGOSTO — cinque voci consegnate e fuse registrate come chiuse (169, 115, 170, 263, 267)
 - ✅ 31 AGOSTO — bonifica roadmap v2 (Claude Code, incarico docs/PROMPT-CLAUDE-CODE-BONIFICA-ROADMAP-2.md)

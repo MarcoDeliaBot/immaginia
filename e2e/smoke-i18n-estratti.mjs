@@ -67,6 +67,12 @@ const PAGINE = {
   // «oauth», si guarda dall'anteprima — che monta il blocco APERTO, perché un
   // <details> chiuso non consegna il suo testo a `innerText`.
   mcp: ["/dev/mcp-preview"],
+  // ⚠️ Gruppo nato con la voce 265, «Crea con l'AI» in /admin → Blog. La
+  // pagina vera pretende la sessione superuser: senza, /admin mostra solo il
+  // modulo della chiave e il pannello non c'e'. Il 2/9 questo gruppo era
+  // l'unico senza pagina, e questa prova lo diceva — l'anteprima e' la stessa
+  // strada gia' battuta da «oauth» e «mcp».
+  blogAi: ["/dev/blog-ai-preview"],
   an: ["/dev/analytics-preview"],
   support: ["/dev/support-preview"],
   rep: ["/dev/reputazione-preview"],

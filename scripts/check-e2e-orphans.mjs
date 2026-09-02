@@ -68,6 +68,106 @@ if (orfane.length) {
   report.push(`PASS · tutte le ${prove.length} prove sono citate in package.json`);
 }
 
+// ── 1b) «Citata» non vuol dire «ESEGUITA»: le chiavi doppie di package.json ──
+// ⚠️ MISURATO IL 2/9, ED È IL DIFETTO CHE QUESTO CANCELLO NON VEDEVA. package.json
+// aveva `test:e2e:smoke` scritta QUATTRO volte e `test:e2e:editor-color` DUE, con
+// liste di prove diverse. In JSON l'ultima chiave vince e le altre spariscono, ma
+// il controllo qui sopra legge `packageJson` come TESTO e le vedeva tutte: la riga
+// «tutte le prove sono citate» usciva VERDE mentre TREDICI prove non venivano
+// eseguite da nessuno — e nel riepilogo della pubblicazione comparivano come suite
+// rosse «senza controllo nominato». Un cancello che legge la scatola invece del
+// numero è peggio di un cancello che manca: mente con l'autorevolezza di un verde.
+// Qui si guarda l'OGGETTO, cioè quello che `npm` esegue davvero.
+const scripts = JSON.parse(packageJson).scripts ?? {};
+
+/** Il testo del solo blocco `"scripts"`, ritagliato contando le graffe. */
+const bloccoScripts = (() => {
+  const i = packageJson.indexOf('"scripts": {');
+  if (i < 0) return "";
+  let profondita = 0;
+  for (let k = packageJson.indexOf("{", i); k < packageJson.length; k += 1) {
+    if (packageJson[k] === "{") profondita += 1;
+    else if (packageJson[k] === "}") {
+      profondita -= 1;
+      if (profondita === 0) return packageJson.slice(i, k);
+    }
+  }
+  return "";
+})();
+
+const chiaviScritte = [...bloccoScripts.matchAll(/\n\s+"([^"]+)":/g)].map((m) => m[1]);
+const doppie = [...new Set(chiaviScritte.filter((k, i) => chiaviScritte.indexOf(k) !== i))];
+if (doppie.length) {
+  failures.push("chiavi doppie in package.json");
+  report.push(
+    `FAIL · package.json definisce ${doppie.length} script più di una volta: ${doppie.join(", ")}`,
+  );
+  report.push(
+    "         npm ne esegue UNA sola, l'ultima: le altre sono copertura immaginaria.",
+  );
+} else {
+  report.push(`PASS · nessuno script è definito due volte (${chiaviScritte.length} letti)`);
+}
+
+// E la rete sotto, che regge anche se le chiavi doppie sparissero per altre vie:
+// una prova citata nel testo ma non raggiungibile dall'OGGETTO non gira mai.
+const raggiungibili = new Set(
+  [
+    ...Object.values(scripts)
+      .join(" ")
+      .matchAll(/e2e\/([A-Za-z0-9._-]+\.(?:mjs|ts))/g),
+  ].map((m) => m[1]),
+);
+const morte = prove.filter(
+  (nome) => packageJson.includes(`e2e/${nome}`) && !raggiungibili.has(nome),
+);
+if (morte.length) {
+  failures.push("prove citate ma non eseguite");
+  report.push(
+    `FAIL · ${morte.length} prove sono CITATE in package.json ma nessuno script le esegue:`,
+  );
+  for (const nome of morte) report.push(`         · e2e/${nome}`);
+  report.push("         Di solito è una chiave scritta due volte: vince l'ultima.");
+} else {
+  report.push(
+    `PASS · le ${raggiungibili.size} prove citate sono davvero raggiungibili da npm`,
+  );
+}
+
+// ⚠️ CONTROLLO POSITIVO delle due sonde qui sopra, su un package.json finto: se
+// non riconoscono il difetto quando c'è per costruzione, i due PASS non vogliono
+// dire niente. È la stessa regola che questo repo pretende dalle prove.
+{
+  const finto = [
+    "{",
+    '  "scripts": {',
+    '    "a": "node e2e/test-uno.mjs",',
+    '    "a": "node e2e/test-due.mjs"',
+    "  }",
+    "}",
+  ].join("\n");
+  const blocco = finto.slice(finto.indexOf('"scripts": {'), finto.lastIndexOf("}"));
+  const chiavi = [...blocco.matchAll(/\n\s+"([^"]+)":/g)].map((m) => m[1]);
+  const doppieFinte = chiavi.filter((k, i) => chiavi.indexOf(k) !== i);
+  const vive = new Set(
+    [
+      ...Object.values(JSON.parse(finto).scripts)
+        .join(" ")
+        .matchAll(/e2e\/([A-Za-z0-9._-]+\.(?:mjs|ts))/g),
+    ].map((m) => m[1]),
+  );
+  if (doppieFinte.length !== 1 || vive.has("test-uno.mjs") || !vive.has("test-due.mjs")) {
+    failures.push("sonda delle chiavi doppie rotta");
+    report.push(
+      "FAIL · controllo positivo: la sonda non riconosce una chiave doppia costruita apposta",
+    );
+  } else {
+    report.push(
+      "PASS · controllo positivo: su una chiave doppia finta le due sonde scattano",
+    );
+  }
+}
+
 // ── 2) Nessun percorso del vecchio sandbox ──
 // Nove prove salvavano gli screenshot in `/root/progetto-canva/`: sul computer
 // di sviluppo Playwright creava la cartella e non se ne accorgeva nessuno, ma

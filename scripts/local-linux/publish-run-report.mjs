@@ -241,10 +241,33 @@ export const analizzaLog = (testo) => {
   const proveFallite = [];
   let suiteCorrente = "";
   let nonAssegnate = [];
+  // ⚠️ I ROSSI VOLUTI DI UN CONTROLLO POSITIVO NON SONO GUASTI (misurato il 2/9).
+  // `e2e/test-banco-tempi.ts` finisce con un caso costruito per FALLIRE — un
+  // fornitore da 70 s dove il codice ne regge 42 — e stampa due righe `FAIL`
+  // che sono la sua RIUSCITA: subito dopo scrive «lo strumento sa dire di no:
+  // 2 righe rosse, come dovevano essere» e la suite chiude «✓ banco-tempi:
+  // 5/5 casi». Il 2/9 questo lettore le ha raccolte come due prove fallite, le
+  // ha attribuite al file sbagliato (`test-analisi-link-270.mjs`, che era solo
+  // il marcatore `✗` piu' vicino) e le ha messe davanti a Marco come difetti da
+  // riparare: due voci su undici del riepilogo erano il contrario di un guasto.
+  // Un banco che non sa diventare rosso non vale niente, e un lettore che
+  // scambia la sua prova di saperlo fare per un difetto non vale di piu'.
+  // NON si nascondono: si contano, e il numero entra nel report.
+  let dentroControlloPositivo = false;
+  let rossiVoluti = 0;
   for (const riga of righe) {
+    // Il blocco comincia col titolo del caso e finisce al titolo successivo o
+    // alla riga di riepilogo della suite: si guarda il confine, non la distanza.
+    const titoloCaso = riga.match(/^\s*▸\s+(.+)$/);
+    if (titoloCaso) {
+      dentroControlloPositivo = /CONTROLLO POSITIVO/.test(titoloCaso[1]);
+      continue;
+    }
+    if (/^\s*[✓✗]\s/.test(riga) || /^═+/.test(riga.trim())) dentroControlloPositivo = false;
     const blocco = riga.match(/^─+ (.+?) ─+$/);
     if (blocco) {
       suiteCorrente = blocco[1].replace(/ \(\d+\/\d+\)$/, "");
+      dentroControlloPositivo = false;
       continue;
     }
     if (/^═+ STAGING ═+$/.test(riga.trim())) suiteCorrente = "";
@@ -256,6 +279,10 @@ export const analizzaLog = (testo) => {
     }
     const browser = riga.match(/^\s*(?:FAIL|❌)\s+(.{4,300})$/);
     if (browser) {
+      if (dentroControlloPositivo) {
+        rossiVoluti += 1;
+        continue;
+      }
       const prova = { suite: suiteCorrente, file: null, nome: browser[1].trim(), messaggio: "" };
       proveFallite.push(prova);
       nonAssegnate.push(prova);
@@ -275,7 +302,7 @@ export const analizzaLog = (testo) => {
   }
   if (proveFallite.length > MAX_PROVE_FALLITE) proveFallite.length = MAX_PROVE_FALLITE;
 
-  return { passi, suite, proveFallite };
+  return { passi, suite, proveFallite, rossiVoluti };
 };
 
 // ── LA CLASSIFICAZIONE ───────────────────────────────────────────────────────
