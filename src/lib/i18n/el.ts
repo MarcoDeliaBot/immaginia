@@ -2876,5 +2876,5 @@ export const el: Record<TranslationKey, string> = {
   "font.cat.ricorrenze": "Εορτές",
   "font.cat.mondo": "Γραμματοσειρές του κόσμου",
   "font.conteggio": "{n} γραμματοσειρές",
-"stickers.licenze": "Αυτοκόλλητα: {dettagli} — η άδεια επαληθεύτηκε στο public/stickers/LICENSE.md",,
+"stickers.licenze": "Αυτοκόλλητα: {dettagli} — η άδεια επαληθεύτηκε στο public/stickers/LICENSE.md",
 };

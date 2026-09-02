@@ -2883,5 +2883,5 @@ export const ar: Record<TranslationKey, string> = {
   "font.cat.ricorrenze": "المناسبات",
   "font.cat.mondo": "خطوط العالم",
   "font.conteggio": "{n} عائلات",
-"stickers.licenze": "الملصقات: {dettagli} — الترخيص مُتحقق منه في public/stickers/LICENSE.md",,
+"stickers.licenze": "الملصقات: {dettagli} — الترخيص مُتحقق منه في public/stickers/LICENSE.md",
 };

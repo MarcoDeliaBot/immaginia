@@ -1,0 +1,5 @@
+
+> the-canvas@0.1.0 typecheck
+> node scripts/typecheck.mjs
+
+src/lib/i18n/pl.ts(6,14): error TS2741: Property '"stickers.licenze"' is missing in type '{ "rail.templates": string; "rail.images": string; "rail.text": string; "rail.shapes": string; "rail.decor": string; "rail.frames": string; "rail.stickers": string; "rail.draw": string; "rail.layers": string; ... 2862 more ...; "font.conteggio": string; }' but required in type 'Record<TranslationKey, string>'.
