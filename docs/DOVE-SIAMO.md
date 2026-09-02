@@ -1553,11 +1553,12 @@ posizione a ciò che resta da fare.
 | ✅ **COMPLETATA** | **X96** | **n8n self-hosted disponibile** | Istanza nostra attiva su n8n.primisugoogle.com; l'hosting non è più un blocco per le automazioni. |
 
 <details>
-<summary><strong>Apri lo storico completo delle 140 consegne e release</strong></summary>
+<summary><strong>Apri lo storico completo delle 141 consegne e release</strong></summary>
 
 Lo storico non è una seconda coda: documenta le consegne precedenti, dalla più
 recente alla più antica. Il dettaglio e le prove restano in `ROADMAP.md`.
 
+- ✅ 2 SETTEMBRE — incarico staging-linux consegnato, verificato e fuso (Claude Code)
 - ✅ 1 SETTEMBRE — due consegne fuse e chiuse: 37 (font ×3 tranches) e 261 (catalogo a griglia)
 - ✅ 31 AGOSTO — cinque voci consegnate e fuse registrate come chiuse (169, 115, 170, 263, 267)
 - ✅ 31 AGOSTO — bonifica roadmap v2 (Claude Code, incarico docs/PROMPT-CLAUDE-CODE-BONIFICA-ROADMAP-2.md)
