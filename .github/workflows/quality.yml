@@ -205,7 +205,7 @@ jobs:
       # minuti e costerebbe un secondo giro per scoprire il resto.
       fail-fast: false
       matrix:
-        gruppo: [social, core, editor, smoke]
+        gruppo: [social, core, editor, smoke, da-riparare]
     env:
       NEXT_PUBLIC_E2E: "true"
       AUTH_SECRET: "immaginia-ci-e2e-only-not-for-production-2026"
