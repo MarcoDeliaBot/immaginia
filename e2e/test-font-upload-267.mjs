@@ -24,6 +24,7 @@ const check = (c, m) => {
 // riconosce. La rotta di upload è IMITATA (risponde ok con l'url) — ciò che
 // si verifica è il flusso del pannello e la registrazione nel documento.
 const TTF_SISTEMA = "C:\\Windows\\Fonts\\arial.ttf";
+const TTF_SISTEMA_BYTES = readFileSync(TTF_SISTEMA);
 
 const browser = await chromium.launch({ executablePath: process.env.CHROMIUM_PATH || undefined });
 const ctx = await browser.newContext({ viewport: { width: 1600, height: 1000 } });
@@ -34,7 +35,9 @@ try {
   const registro = await apriEditorReale(page);
   await paginaUpload(page); // il mio mock, registrato per ultimo: vince
   await pretendiNessunaInattesa(registro);
-  await page.waitForFunction(() => !!window.__ed, { timeout: 45_000 });
+  // Le opzioni vanno al TERZO argomento: al secondo c'è l'arg del predicato e
+  // il timeout scritto lì viene ignorato (scadeva col default di 30 s).
+  await page.waitForFunction(() => !!window.__ed, undefined, { timeout: 45_000 });
 
   // il pannello font è `requiresSelection`: un testo selezionato lo apre
   await page.evaluate(() => window.__ed.addText?.("Prova font caricato"));
@@ -57,7 +60,8 @@ try {
   check(await invia.isDisabled(), "senza la dichiarazione di licenza il bottone è disabilitato");
   await page.locator('[data-testid="font-upload-licenza"]').check();
   check(!(await invia.isDisabled()), "con la licenza il bottone si abilita");
-
+  // l'upload parte col CLIC (come per l'utente): senza clic niente «Miei font»
+  await invia.click();
   await paginaUpload(page);
   await page.waitForTimeout(1_200);
   const miei = await page.evaluate(() => {
@@ -66,18 +70,23 @@ try {
   check(miei.length > 0 && miei[0].nome, `il font è nei «Miei font» (${miei[0]?.nome ?? "niente"})`);
 
   // ── 2. il rifiuto onesto: un .txt travestito da .ttf ──
+  // l'upload riuscito chiude il pannello: lo si riapre per il tentativo finto
+  await page.locator('[data-testid="font-upload-apri"]').click();
+  await page.locator('[data-testid="font-upload-panello"]').waitFor({ state: "visible", timeout: 10_000 });
   await page.locator('[data-testid="font-upload-file"]').setInputFiles({
     name: "finto.ttf",
     mimeType: "font/ttf",
     buffer: Buffer.from("questo è un testo, non un font", "utf-8"),
   });
+  await page.locator('[data-testid="font-upload-licenza"]').check();
+  await page.locator('[data-testid="font-upload-invia"]').click();
   await page.waitForTimeout(800);
   const errore = await page.evaluate(() => document.querySelector('[data-testid="font-upload-panello"]')?.innerText ?? "");
   check(/non riconosciuto|non si carica|\.ttf, .otf/i.test(errore), "il finto font viene rifiutato con un messaggio onesto");
 
   // ── 3. persistenza: ricarico la pagina, i «Miei font» restano ──
   await page.reload({ waitUntil: "domcontentloaded" });
-  await page.waitForFunction(() => !!window.__ed, { timeout: 45_000 });
+  await page.waitForFunction(() => !!window.__ed, undefined, { timeout: 45_000 });
   await page.waitForTimeout(1_200);
   const mieiDopo = await page.evaluate(() => {
     try { return (JSON.parse(localStorage.getItem("immaginia.font-mie") || "[]")).length; } catch { return 0; }
@@ -103,6 +112,17 @@ async function paginaUpload(page) {
       }),
     });
   });
+  // l'URL che la rotta restituisce va finto ANCHE lui: il pannello registra il
+  // FontFace e scrive i «Miei font» SOLO dopo il suo caricamento — se la
+  // richiesta va al server vero la prima risposta può tardare (compilazione
+  // della rotta in dev) e la prova legge lo storage prima del tempo.
+  await page.route("**/api/files/font/**", (route) =>
+    route.fulfill({
+      status: 200,
+      contentType: "font/ttf",
+      body: TTF_SISTEMA_BYTES,
+    }),
+  );
 }
 
 await ctx.close();

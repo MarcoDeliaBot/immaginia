@@ -11,6 +11,7 @@ import {
   getCategory,
   getNonEmptyCategories,
 } from "@/features/templates/catalog";
+import { CATEGORIE_MERCATO } from "@/lib/griglia-mercato";
 import { SiteHeader, SiteFooter, JsonLd } from "./_chrome";
 import { Briciole } from "@/components/briciole";
 import { TemplateSearch, type SearchItem } from "./_search";
@@ -56,16 +57,29 @@ export default async function ModelliIndex() {
 
   const items: SearchItem[] = all.map((t) => {
     const cat = getCategory(t.categorySlug);
+    const mercatoNome = t.mercato
+      ? CATEGORIE_MERCATO.find((c) => c.id === t.mercato)?.nome
+      : undefined;
     return {
       id: t.id,
       name: t.name,
       thumb: t.thumb,
       href: `/modelli/${t.categorySlug}/${t.slug}`,
-      category: cat?.title ?? "Modello",
+      category: mercatoNome ?? cat?.title ?? "Modello",
       dim: dimLabel(t.width, t.height),
       isPro: t.isPro,
+      mercato: t.mercato,
+      mercatoNome,
     };
   });
+
+  // I chip delle categorie di mercato: SOLO quelle con almeno un template
+  // (un chip vuoto è una porta che non porta da nessuna parte).
+  const chipsMercato = CATEGORIE_MERCATO.map((c) => ({
+    id: c.id,
+    nome: c.nome,
+    conteggio: all.filter((t) => t.mercato === c.id).length,
+  })).filter((c) => c.conteggio > 0);
 
   const jsonLd = {
     "@context": "https://schema.org",
@@ -132,7 +146,7 @@ export default async function ModelliIndex() {
             <div className="sec-head">
               <h2>Tutti i modelli</h2>
             </div>
-            <TemplateSearch items={items} />
+            <TemplateSearch items={items} chips={chipsMercato} />
           </section>
 
           <BlocchiPagina contenuto={contenuto} />

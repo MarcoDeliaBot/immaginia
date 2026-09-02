@@ -12,6 +12,7 @@ import { and, desc, eq, inArray, isNotNull, isNull, sql } from "drizzle-orm";
 import { db } from "@/db/drizzle";
 import { projects } from "@/db/schema";
 import { BUILTIN_TEMPLATES } from "@/features/editor/data/builtin-templates";
+import { mercatoDi } from "@/lib/griglia-mercato";
 
 // ── LE CATEGORIE VIVO IN `categorie.ts` (voce 275, 31/8) ─────────────────────
 // Tipi, CATEGORIES, getCategory, categorySlugOf, slugify e dimLabel sono puri
@@ -52,6 +53,9 @@ export type CatalogTemplate = {
   metaName: string;
   /** true se il nome è duplicato: utile a segnalarlo in Admin. */
   duplicateName?: boolean;
+  /** La categoria di MERCATO (voce 261) per i template della griglia:
+   * undefined per i built-in storici e per i template degli utenti. */
+  mercato?: string;
   /**
    * Quando è stato toccato l'ultima volta, in ISO. `null` per i built-in, che
    * non hanno una data: nascono col codice.
@@ -155,6 +159,7 @@ const buildCatalog = async (): Promise<CatalogTemplate[]> => {
         source: "db" as const,
         metaName: t.name,
         aggiornatoIl: t.updatedAt ? new Date(t.updatedAt).toISOString() : null,
+        mercato: mercatoDi.get(t.id),
       }));
   } catch {
     // Neon irraggiungibile (es. build con URL fittizia): solo i built-in.

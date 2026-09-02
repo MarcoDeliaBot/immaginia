@@ -29,6 +29,18 @@ import { creaZipSerie } from "@/features/serie/serie-zip";
 
 type Fase = null | "anteprima" | "render" | "zip";
 
+/** Un dataURL diventa Blob SENZA fetch: Chromium vieta `fetch("data:…")`
+ * («Fetch API cannot load data: …») e la generazione moriva a metà giro con
+ * il pannello aperto e lo ZIP mai partito. Il tipo arriva dal dataURL stesso. */
+const dataUrlAblob = (dataUrl: string): Blob => {
+  const base64 = dataUrl.slice(dataUrl.indexOf(",") + 1);
+  const binario = atob(base64);
+  const byte = new Uint8Array(binario.length);
+  for (let i = 0; i < binario.length; i++) byte[i] = binario.charCodeAt(i);
+  const tipo = dataUrl.slice(5, dataUrl.indexOf(";")) || "image/png";
+  return new Blob([byte], { type: tipo });
+};
+
 export const SeriePannello = ({
   projectId,
   nome,
@@ -173,7 +185,7 @@ export const SeriePannello = ({
         const dataUrl = await renderCopia(tela, jsonCopia);
         const nome = nomeCopia(i, formato);
         if (formato === "png") {
-          parti.push({ nome, blob: await (await fetch(dataUrl)).blob() });
+          parti.push({ nome, blob: dataUrlAblob(dataUrl) });
         } else {
           const { default: JsPDF } = await import("jspdf");
           const w = tela.getWidth();
