@@ -293,20 +293,17 @@ sopra non sono state inventate nel vuoto — e a nominare i tre punti in cui
 | **Figma** | **No** — per modificare serve un posto a pagamento | — | I posti SONO il prezzo (il modello più odiato del settore) | Con account | Sì, a persona |
 | **Immaginia (voce 248)** | **Sì, senza account** | **No — vive finché il proprietario non lo spegne** | **No** | **Sì, nella sessione (nello spazio del proprietario, con limite di peso)** | **Gli ospiti no; link editabile = Pro; tetti sulle risorse sì; e i contenuti Pro restano Pro anche dentro il progetto condiviso** |
 
-I tre punti in cui siamo **più severi del mercato**, e perché è voluto:
+Dove siamo allineati al mercato e dove no:
 
-1. **La scadenza** (nessuno dei grandi la fa di default): «un permesso di
-   scrittura non deve sopravvivere alla memoria di averlo dato». Il
-   proprietario può allungare fino a 90 giorni.
-2. **Il tetto di 5 sessioni per link** (nessuno limita le persone): è il
-   paracadute contro la «folla da chat», non contro i clienti legittimi.
-3. **Niente caricamenti dell'ospite in v1** (Canva, Google e Microsoft li
-   permettono): lo spazio lo paghiamo noi a consumo. Si aprirà quando un
-   cliente lo chiederà per nome, con un tetto per link.
-
-E il punto in cui siamo **più generosi**: gli ospiti non consumano AI né
-pagano, e il modello «limita le risorse, non le persone» è l'opposto del
-prezzo-a-persona di Figma — che è la cosa che gli utenti gli rinfacciano di più.
+- **Allineati**: modifica senza account, nessun limite di persone, l'ospite
+  carica file nella sessione. Canva, Google e Microsoft fanno esattamente così.
+- **L'unico punto dove vendiamo qualcosa**: creare il link editabile è Pro —
+  e perfino Canva sta restringendo i template-link ai suoi account gratuiti:
+  il mercato si sta muovendo nella nostra direzione.
+- **La sicurezza non si butta**: niente AI per gli ospiti, tetti su peso e
+  numero delle operazioni, versioni automatiche, revoca a caldo, e la lista
+  dei link sempre visibile al proprietario. Il link non scade, ma si spegne
+  in un click — e il server riverifica a ogni richiesta.
 
 ---
 
