@@ -2876,4 +2876,5 @@ export const be: Record<TranslationKey, string> = {
   "font.cat.ricorrenze": "Святы",
   "font.cat.mondo": "Шрыфты свету",
   "font.conteggio": "{n} шрыфтоў",
+"stickers.licenze": "Стыкеры: {dettagli} — ліцэнзія праверана ў public/stickers/LICENSE.md",,
 };

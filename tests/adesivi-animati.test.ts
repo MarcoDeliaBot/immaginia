@@ -5,9 +5,14 @@ import { describe, it } from "node:test";
 
 import {
   ADESIVI_ANIMATI,
+  adesiviConProvenienza,
   type AdesivoAnimato,
 } from "../src/features/editor/data/adesivi-animati";
-import { STICKERS } from "../src/features/editor/data/stickers";
+import {
+  ELENCO_LICENZE_STICKER,
+  PROVENIENZA_STICKER,
+  STICKERS,
+} from "../src/features/editor/data/stickers";
 import {
   presetEffettivo,
   velocitaConsentita,
@@ -212,3 +217,42 @@ export function matriceExport(voci: AdesivoAnimato[]): Record<string, RigaMatric
   }
   return out;
 }
+
+// ─────────────────────────────────────────────────────────────────────────────
+// INCARICO 63 — LA PROVENIENZA SI VEDE, E CHI NON CE L'HA NON ENTRA.
+//   1. La provenienza degli statici è DATO dichiarato (PROVENIENZA_STICKER),
+//      non solo un commento d'intestazione;
+//   2. un adesivo animato senza licenza completa NON entra in libreria:
+//      adesiviConProvenienza lo scarta (prova con voce difettosa finta);
+//   3. l'elenco che il pannello mostra porta autore e token SPDX.
+// ─────────────────────────────────────────────────────────────────────────────
+describe("la provenienza si vede (incarico 63, voci 138+140)", () => {
+  it("la provenienza degli statici è DATO: SPDX, autore e URL non vuoti", () => {
+    assert.equal(PROVENIENZA_STICKER.spdx, "MIT");
+    assert.ok(PROVENIENZA_STICKER.source.includes("Vijay Verma"));
+    assert.ok(PROVENIENZA_STICKER.url.startsWith("https://"));
+  });
+
+  it("un adesivo animato senza provenienza completa NON entra nella libreria", () => {
+    const difettoso = {
+      ...ADESIVI_ANIMATI[0],
+      id: "anim-senza-licenza",
+      license: { spdx: "", source: "", url: "" },
+    } as unknown as AdesivoAnimato;
+    const garantiti = adesiviConProvenienza([difettoso, ...ADESIVI_ANIMATI]);
+    assert.ok(
+      !garantiti.some((a) => a.id === "anim-senza-licenza"),
+      "la voce senza provenienza è entrata in libreria",
+    );
+    assert.equal(garantiti.length, ADESIVI_ANIMATI.length);
+  });
+
+  it("tutti gli adesivi del catalogo vero passano la guardia", () => {
+    assert.equal(adesiviConProvenienza().length, ADESIVI_ANIMATI.length);
+  });
+
+  it("l'elenco che il pannello mostra porta autore e token SPDX", () => {
+    assert.ok(ELENCO_LICENZE_STICKER.includes("Vijay Verma"), ELENCO_LICENZE_STICKER);
+    assert.ok(ELENCO_LICENZE_STICKER.includes("MIT"), ELENCO_LICENZE_STICKER);
+  });
+});

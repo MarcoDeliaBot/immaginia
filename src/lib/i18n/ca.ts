@@ -2876,4 +2876,5 @@ export const ca: Record<TranslationKey, string> = {
   "font.cat.ricorrenze": "Ocasions",
   "font.cat.mondo": "Fonts del món",
   "font.conteggio": "{n} famílies",
+"stickers.licenze": "Adhesius: {dettagli} — llicència verificada a public/stickers/LICENSE.md",,
 };
