@@ -1,4 +1,5 @@
 import { fabric } from "fabric";
+import { FAMIGLIE_DI_SISTEMA } from "./famiglie-di-sistema";
 
 // ─────────────────────────────────────────────────────────────────────────────
 // DISEGNARE UNA PAGINA DI UNA VERSIONE SALVATA, SENZA APRIRE L'EDITOR (voce 41)
@@ -73,24 +74,14 @@ export const fontiDelDisegno = (json: string): string[] => {
   return [...trovate];
 };
 
-/** Famiglie che il browser risolve da se': non sono un carattere mancante. */
-const GENERICHE = new Set([
-  "serif",
-  "sans-serif",
-  "monospace",
-  "cursive",
-  "fantasy",
-  "system-ui",
-  "ui-sans-serif",
-  "ui-serif",
-  "ui-monospace",
-  "arial",
-  "helvetica",
-  "times new roman",
-  "georgia",
-  "courier new",
-  "verdana",
-]);
+/**
+ * Famiglie che il browser risolve da se': non sono un carattere mancante.
+ * ⚠️ L'elenco viveva QUI, copiato a mano. Dal 2/9 e' uno solo, condiviso col
+ * caricatore dei font (`famiglie-di-sistema.ts`), che deve sapere le stesse
+ * quindici per non andare a chiedere un CSS che non esiste. Due copie della
+ * stessa verita' divergono: questa non puo' piu'.
+ */
+const GENERICHE = FAMIGLIE_DI_SISTEMA;
 
 /**
  * I caratteri che il browser NON ha, fra quelli chiesti.
