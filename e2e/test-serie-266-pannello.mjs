@@ -87,9 +87,12 @@ try {
   await page.goto(`${BASE_URL}/dev/serie-preview`, { waitUntil: "domcontentloaded", timeout: 90_000 });
   await page.locator('[data-testid="serie-dialog"]').waitFor({ state: "visible", timeout: 20_000 });
   // il JSON del progetto arriva con la fetch: si aspetta che il modello sia in
-  // pannello prima di scegliere il file (la rotta è imitata, quindi istantanea)
+  // pannello prima di scegliere il file (la rotta è imitata, quindi istantanea).
+  // Le opzioni vanno al TERZO argomento: al secondo c'è l'arg del predicato e
+  // il timeout scritto lì viene ignorato (scadeva col default di 30 s).
   await page.waitForFunction(
-    () => document.querySelector('[data-testid="serie-dialog"]')?.textContent.includes("Rows"),
+    () => document.querySelector('[data-testid="serie-dialog"]')?.textContent.includes("Righe"),
+    undefined,
     { timeout: 15_000 },
   ).catch(() => {});
 

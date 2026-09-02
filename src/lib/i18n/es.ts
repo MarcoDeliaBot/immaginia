@@ -2867,4 +2867,13 @@ export const es: Record<TranslationKey, string> = {
   "text.composizioni": "Composiciones",
   "text.composizioni.desc": "Conjuntos de texto creados en el Admin: un clic los pone en la hoja, cada línea sigue siendo editable.",
   "text.composizioni.righe": "líneas",
+  "font.cat.tutte": "Todas",
+  "font.cat.sans": "Sans",
+  "font.cat.serif": "Serif",
+  "font.cat.display": "Display",
+  "font.cat.script": "Escritura a mano",
+  "font.cat.mono": "Mono",
+  "font.cat.ricorrenze": "Ocasiones",
+  "font.cat.mondo": "Fuentes del mundo",
+  "font.conteggio": "{n} familias",
 };

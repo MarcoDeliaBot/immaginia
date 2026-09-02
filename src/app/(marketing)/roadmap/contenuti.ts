@@ -75,7 +75,7 @@ const en: ContenutiRoadmap = {
   badgeAnteprima: "Local preview",
   badgeRoadmap: "Roadmap",
   badgeAggiornata: "Updated",
-  dataAggiornamento: "31 August 2026",
+  dataAggiornamento: "1 September 2026",
   titolo: "A creative product that is richer, simpler and more reliable.",
   sottotitolo:
     "This page shows results, priorities and product direction. It does not publish people, internal financial data, credentials, operational incidents or confidential infrastructure details.",
@@ -161,10 +161,6 @@ const en: ContenutiRoadmap = {
       text: "Cutting a clip in the middle, precise dragging and multiple tracks.",
     },
     {
-      title: "undefined",
-      text: "undefined",
-    },
-    {
       title: "Music: you can see what is playing",
       text: "A rotating glow marks the track that is playing, and a draggable progress bar lets you move forward or back inside the song.",
     },
@@ -190,7 +186,7 @@ const it: ContenutiRoadmap = {
   badgeAnteprima: "Anteprima locale",
   badgeRoadmap: "Roadmap",
   badgeAggiornata: "Aggiornata",
-  dataAggiornamento: "31 agosto 2026",
+  dataAggiornamento: "1 settembre 2026",
   titolo: "Un prodotto creativo più ricco, semplice e affidabile.",
   sottotitolo:
     "Questa pagina mostra risultati, priorità e direzione del prodotto. Non pubblica persone, dati economici interni, credenziali, incidenti operativi o dettagli riservati dell’infrastruttura.",
@@ -274,10 +270,6 @@ const it: ContenutiRoadmap = {
     {
       title: "Montaggio audio più profondo",
       text: "Tagliare una clip nel mezzo, trascinare con precisione, più tracce.",
-    },
-    {
-      title: "undefined",
-      text: "undefined",
     },
     {
       title: "Musica: si vede cosa sta suonando",

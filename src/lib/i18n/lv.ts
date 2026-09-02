@@ -2867,4 +2867,13 @@ export const lv: Record<TranslationKey, string> = {
   "text.composizioni": "Kompozīcijas",
   "text.composizioni.desc": "Adminā izveidotie tekstu komplekti: viens klikšķis tos uzliek uz lapas, katra rinda paliek rediģējama.",
   "text.composizioni.righe": "rindas",
+  "font.cat.tutte": "Visi",
+  "font.cat.sans": "Sans",
+  "font.cat.serif": "Serif",
+  "font.cat.display": "Display",
+  "font.cat.script": "Rokasraksti",
+  "font.cat.mono": "Mono",
+  "font.cat.ricorrenze": "Svētki",
+  "font.cat.mondo": "Pasaules fonti",
+  "font.conteggio": "{n} fonti",
 };

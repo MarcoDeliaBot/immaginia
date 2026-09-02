@@ -2874,4 +2874,13 @@ export const ja: Record<TranslationKey, string> = {
   "text.composizioni": "テキスト構成",
   "text.composizioni.desc": "管理画面で作ったテキストセット：ワンクリックでシートに置け、各行はそのまま編集できます。",
   "text.composizioni.righe": "行",
+  "font.cat.tutte": "すべて",
+  "font.cat.sans": "サンセリフ",
+  "font.cat.serif": "セリフ",
+  "font.cat.display": "ディスプレイ",
+  "font.cat.script": "手書き",
+  "font.cat.mono": "等幅",
+  "font.cat.ricorrenze": "行事",
+  "font.cat.mondo": "世界のフォント",
+  "font.conteggio": "{n} フォント",
 };

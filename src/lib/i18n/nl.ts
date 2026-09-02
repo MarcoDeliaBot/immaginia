@@ -2867,4 +2867,13 @@ export const nl: Record<TranslationKey, string> = {
   "text.composizioni": "Composities",
   "text.composizioni.desc": "In de Admin gebouwde tekstsets: één klik zet ze op het vel, elke regel blijft bewerkbaar.",
   "text.composizioni.righe": "regels",
+  "font.cat.tutte": "Alle",
+  "font.cat.sans": "Sans",
+  "font.cat.serif": "Serif",
+  "font.cat.display": "Display",
+  "font.cat.script": "Handschrift",
+  "font.cat.mono": "Mono",
+  "font.cat.ricorrenze": "Gelegenheden",
+  "font.cat.mondo": "Wereldlettertypen",
+  "font.conteggio": "{n} lettertypen",
 };

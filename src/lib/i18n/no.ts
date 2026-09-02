@@ -2867,4 +2867,13 @@ export const no: Record<TranslationKey, string> = {
   "text.composizioni": "Komposisjoner",
   "text.composizioni.desc": "Tekstsett bygget i Admin: ett klikk plasserer dem på arket, hver linje forblir redigerbar.",
   "text.composizioni.righe": "linjer",
+  "font.cat.tutte": "Alle",
+  "font.cat.sans": "Sans",
+  "font.cat.serif": "Serif",
+  "font.cat.display": "Display",
+  "font.cat.script": "Håndskrift",
+  "font.cat.mono": "Mono",
+  "font.cat.ricorrenze": "Høytider",
+  "font.cat.mondo": "Verdensfont",
+  "font.conteggio": "{n} skrifttyper",
 };

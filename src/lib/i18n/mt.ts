@@ -2867,4 +2867,13 @@ export const mt: Record<TranslationKey, string> = {
   "text.composizioni": "Kompożizzjonijiet",
   "text.composizioni.desc": "Settijiet ta' test mibnija fl-Admin: klikk wieħed iqegħilhom fuq il-folja, kull linja tibqa' editabbli.",
   "text.composizioni.righe": "linji",
+  "font.cat.tutte": "Il-koll",
+  "font.cat.sans": "Sans",
+  "font.cat.serif": "Serif",
+  "font.cat.display": "Display",
+  "font.cat.script": "Miktub bl-idejn",
+  "font.cat.mono": "Mono",
+  "font.cat.ricorrenze": "Okkażjonijiet",
+  "font.cat.mondo": "Fonts tad-dinja",
+  "font.conteggio": "{n} fonts",
 };

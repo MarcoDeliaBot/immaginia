@@ -2874,4 +2874,13 @@ export const ko: Record<TranslationKey, string> = {
   "text.composizioni": "텍스트 구성",
   "text.composizioni.desc": "관리자에서 만든 텍스트 세트: 한 번의 클릭으로 시트에 놓이며 각 줄은 계속 편집할 수 있습니다.",
   "text.composizioni.righe": "줄",
+  "font.cat.tutte": "전체",
+  "font.cat.sans": "산세리프",
+  "font.cat.serif": "세리프",
+  "font.cat.display": "디스플레이",
+  "font.cat.script": "손글씨",
+  "font.cat.mono": "고정폭",
+  "font.cat.ricorrenze": "행사",
+  "font.cat.mondo": "세계의 폰트",
+  "font.conteggio": "{n}개 폰트",
 };

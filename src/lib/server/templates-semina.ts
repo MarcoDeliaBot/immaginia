@@ -143,6 +143,24 @@ export const seminaBuiltins = async () => {
   const { BUILTIN_TEMPLATES } = await import(
     "@/features/editor/data/builtin-templates"
   );
+  // ── VOCE 261: la griglia di mercato entra con lo STESSO meccanismo ──
+  // Stesso INSERT, stesso `ON CONFLICT ("id") DO NOTHING`: una riga già
+  // presente (rinominata o riservata da Marco) non viene mai riscritta, e
+  // rilanciare la semina non duplica niente. Le miniature puntano ai file
+  // resi dall'editor (`/templates/griglia/*.jpg`, scripts/renders-griglia-mercato.mjs).
+  const { GRIGLIA_MERCATO } = await import("@/lib/griglia-mercato");
+  const tutti = [
+    ...BUILTIN_TEMPLATES,
+    ...GRIGLIA_MERCATO.map((g) => ({
+      id: g.id,
+      name: g.nome,
+      json: g.json,
+      width: g.width,
+      height: g.height,
+      isPro: g.isPro,
+      thumbnailUrl: g.thumbnailUrl,
+    })),
+  ];
   // Lo stesso account ufficiale della galleria (`/api/admin/seed-gallery`).
   await db.execute(sql`
     INSERT INTO "user" ("id", "name", "email", "handle")
@@ -154,7 +172,7 @@ export const seminaBuiltins = async () => {
   const miniatureRiparate: Array<{ id: string; name: string }> = [];
   const fotoAggiornate: string[] = [];
   const fotoSaltate: string[] = [];
-  for (const t of BUILTIN_TEMPLATES) {
+  for (const t of tutti) {
     const r = await db.execute(sql`
       INSERT INTO "project"
         ("id", "name", "userId", "json", "width", "height",
@@ -198,7 +216,7 @@ export const seminaBuiltins = async () => {
   }
   const cacheInvalidata = buttaCacheMiniature();
   return {
-    totale: BUILTIN_TEMPLATES.length,
+    totale: tutti.length,
     inseriti,
     giaPresenti,
     miniatureRiparate,

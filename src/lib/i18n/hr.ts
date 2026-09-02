@@ -2867,4 +2867,13 @@ export const hr: Record<TranslationKey, string> = {
   "text.composizioni": "Kompozicije",
   "text.composizioni.desc": "Skupovi teksta iz Admina: jedan klik stavlja ih na list, svaki red ostaje uređiv.",
   "text.composizioni.righe": "reda",
+  "font.cat.tutte": "Sve",
+  "font.cat.sans": "Sans",
+  "font.cat.serif": "Serifni",
+  "font.cat.display": "Dekorativni",
+  "font.cat.script": "Rukopisni",
+  "font.cat.mono": "Mono",
+  "font.cat.ricorrenze": "Prigode",
+  "font.cat.mondo": "Fontovi svijeta",
+  "font.conteggio": "{n} fontova",
 };

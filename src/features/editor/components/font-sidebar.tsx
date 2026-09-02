@@ -9,6 +9,13 @@ import {
 } from "@/features/editor/types";
 import { fonts } from "@/features/editor/catalogs/fonts";
 import {
+  categoriaDi,
+  CATEGORIE_FONT,
+  conteggiDaDati,
+  DATI_FONT,
+  type CategoriaFont,
+} from "@/features/editor/catalogs/font-categorie";
+import {
   caricaFontFamiglie,
   caricaFontFamily,
   fontCaricato,
@@ -86,6 +93,7 @@ const RigaFont = ({
     <Button
       variant="secondary"
       size="lg"
+      data-testid={`font-riga-${font}`}
       className={cn(
         "w-full h-16 justify-start text-left pr-11",
         selected && "border-2 border-primary",
@@ -126,7 +134,25 @@ export const FontSidebar = ({
   const norm = (s: string) =>
     s.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "");
   const q = norm(query.trim());
-  const visibleFonts = q ? fonts.filter((f) => norm(f).includes(q)) : fonts;
+  // ── VOCE 37, TRANCHE 2: le CATEGORIE tengono la lista orientabile ──
+  // Ricerca e categoria si sommano; «tutte» non filtra. La riga di conteggio
+  // dice quanti risultati ci sono DAVVERO (la lista è finestra: il DOM ne
+  // mostra solo una parte).
+  const [cat, setCat] = useState<CategoriaFont | "tutte">("tutte");
+  const etichetteCat: Record<CategoriaFont | "tutte", string> = {
+    tutte: t("font.cat.tutte"),
+    sans: t("font.cat.sans"),
+    serif: t("font.cat.serif"),
+    display: t("font.cat.display"),
+    script: t("font.cat.script"),
+    mono: t("font.cat.mono"),
+    ricorrenze: t("font.cat.ricorrenze"),
+    mondo: t("font.cat.mondo"),
+  };
+  const conteggi = conteggiDaDati(DATI_FONT);
+  const filtra = (f: string) =>
+    (cat === "tutte" || categoriaDi(f) === cat) && (!q || norm(f).includes(q));
+  const visibleFonts = q || cat !== "tutte" ? fonts.filter(filtra) : fonts;
 
   // ── VOCE 37, TRANCHE 1: FINESTRAMENTO + CARICAMENTO A RICHIESTA ──
   // La lista intera (155→350 famiglie) disegna solo la finestra visibile;
@@ -134,9 +160,11 @@ export const FontSidebar = ({
   // all'apertura). Con la ricerca attiva le righe sono poche: niente finestre.
   const [scrollY, setScrollY] = useState(0);
   const [viewportH, setViewportH] = useState(700);
+  const vpRef = useRef<HTMLElement | null>(null);
   const agganciaScroll = useCallback((nodo: HTMLDivElement | null) => {
     const vp = nodo?.closest("[data-radix-scroll-area-viewport]") as HTMLElement | null;
     if (!vp) return;
+    vpRef.current = vp;
     setViewportH(vp.clientHeight || 700);
     vp.addEventListener("scroll", () => setScrollY(vp.scrollTop), { passive: true });
     setScrollY(vp.scrollTop);
@@ -260,6 +288,31 @@ export const FontSidebar = ({
         >
           {t("font.licenze")}
         </a>
+        {/* Voce 37, TRANCHE 2: le categorie — con 300+ voci la lista resta
+            orientabile. Il conteggio sta sull'attributo per la prova e2e. */}
+        <div className="flex flex-wrap gap-1 pb-2" data-testid="font-categorie">
+          {(["tutte", ...CATEGORIE_FONT] as const).map((c, i) => (
+            <button
+              key={c}
+              type="button"
+              data-testid={`font-cat-${c}`}
+              data-conteggio={c === "tutte" ? fonts.length : conteggi[i - 1]}
+              onClick={() => {
+                setCat(c);
+                vpRef.current?.scrollTo({ top: 0 });
+                setScrollY(0);
+              }}
+              className={cn(
+                "rounded-full border px-2.5 py-1 text-[12px] transition",
+                cat === c
+                  ? "border-primary bg-primary/10 text-foreground"
+                  : "border-transparent text-muted-foreground hover:bg-foreground/5",
+              )}
+            >
+              {etichetteCat[c]}
+            </button>
+          ))}
+        </div>
       </div>
       <ScrollArea>
         <div ref={agganciaScroll}>
@@ -290,7 +343,15 @@ export const FontSidebar = ({
             </div>
           </div>
         )}
-        <div className="p-4 space-y-1 border-b">
+        <div className="p-4 space-y-1 border-b" data-testid="font-lista">
+          {(q || cat !== "tutte") && (
+            <p
+              className="pt-1 text-[12px] text-muted-foreground"
+              data-testid="font-conteggio"
+            >
+              {t("font.conteggio", { n: visibleFonts.length })}
+            </p>
+          )}
           {!q && favFonts.length > 0 && (
             <>
               {label(t("font.favorites"), "pt-1")}

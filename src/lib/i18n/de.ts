@@ -2867,4 +2867,13 @@ export const de: Record<TranslationKey, string> = {
   "text.composizioni": "Kompositionen",
   "text.composizioni.desc": "Im Admin erstattete Textsets: ein Klick setzt sie aufs Blatt, jede Zeile bleibt bearbeitbar.",
   "text.composizioni.righe": "Zeilen",
+  "font.cat.tutte": "Alle",
+  "font.cat.sans": "Sans",
+  "font.cat.serif": "Serif",
+  "font.cat.display": "Display",
+  "font.cat.script": "Handschrift",
+  "font.cat.mono": "Mono",
+  "font.cat.ricorrenze": "Anlässe",
+  "font.cat.mondo": "Weltschriften",
+  "font.conteggio": "{n} Schriften",
 };

@@ -2867,4 +2867,13 @@ export const ro: Record<TranslationKey, string> = {
   "text.composizioni": "Compoziții",
   "text.composizioni.desc": "Seturi de text construite în Admin: un clic le pune pe foaie, fiecare linie rămâne editabilă.",
   "text.composizioni.righe": "linii",
+  "font.cat.tutte": "Toate",
+  "font.cat.sans": "Sans",
+  "font.cat.serif": "Serif",
+  "font.cat.display": "Display",
+  "font.cat.script": "Scris de mână",
+  "font.cat.mono": "Mono",
+  "font.cat.ricorrenze": "Sărbători",
+  "font.cat.mondo": "Fonturi din lume",
+  "font.conteggio": "{n} fonturi",
 };

@@ -2867,4 +2867,13 @@ export const be: Record<TranslationKey, string> = {
   "text.composizioni": "Кампазіцыі",
   "text.composizioni.desc": "Наборы тэксту з адмінкі: адзін клік — і яны на лісце, кожны радок рэдагавальны.",
   "text.composizioni.righe": "радкі",
+  "font.cat.tutte": "Усе",
+  "font.cat.sans": "Без засечак",
+  "font.cat.serif": "З засечкамі",
+  "font.cat.display": "Дэкаратыўныя",
+  "font.cat.script": "Рукапісныя",
+  "font.cat.mono": "Монашырокія",
+  "font.cat.ricorrenze": "Святы",
+  "font.cat.mondo": "Шрыфты свету",
+  "font.conteggio": "{n} шрыфтоў",
 };

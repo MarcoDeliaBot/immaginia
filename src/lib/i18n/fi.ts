@@ -2867,4 +2867,13 @@ export const fi: Record<TranslationKey, string> = {
   "text.composizioni": "Kompositiot",
   "text.composizioni.desc": "Adminissa rakennetut tekstisarjat: yksi napsautus vie ne arkille, jokainen rivi säilyy muokattavana.",
   "text.composizioni.righe": "riviä",
+  "font.cat.tutte": "Kaikki",
+  "font.cat.sans": "Sans",
+  "font.cat.serif": "Serif",
+  "font.cat.display": "Display",
+  "font.cat.script": "Käsiala",
+  "font.cat.mono": "Mono",
+  "font.cat.ricorrenze": "Juhlat",
+  "font.cat.mondo": "Maailman fontit",
+  "font.conteggio": "{n} fonttia",
 };

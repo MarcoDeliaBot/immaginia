@@ -1,6 +1,10 @@
 {
  "_nota": "I TESTI PUBBLICI DEI LAVORI, PER VOCE (25/8). L'inglese si scrive PRIMA ed è la versione canonica; l'italiano subito dopo. QUALI voci compaiono e in QUALE sezione lo decide il filtro (scripts/lavori-pubblici-lib.mjs) leggendo ROADMAP.md: questo file dà solo le parole. Il generatore diventa ROSSO se una voce pubblicabile non ha il suo testo qui, o se un testo qui punta a una voce che non è più in quello stato: è il cancello che impedisce alla pagina di mentire. Le chiavi di `consegnate` sono gli ID della coda; `inCorso` e `prossimi` raggruppano più voci in una riga pubblica (capacità, mai promesse datate).",
  "consegnate": {
+  "37": {
+   "en": "The font catalog grows to 312 curated families in categories (sans, serif, display, handwriting, mono, occasions and world fonts), loads on demand so the editor stays fast, and a public page lists every license.",
+   "it": "Il catalogo font cresce a 312 famiglie curate per categorie (sans, serif, display, scrittura a mano, mono, ricorrenze e font del mondo), si carica a richiesta così l’editor resta veloce, e una pagina pubblica elenca tutte le licenze."
+  },
   "45": {
    "en": "“Ask for a critique” sits on the public page of a published work — structured feedback where the work is seen",
    "it": "«Chiedo una critica» sta sulla pagina pubblica del lavoro: un giudizio strutturato dove il lavoro si guarda"
@@ -277,6 +281,10 @@
    "en": "Automatic video subtitles: real transcription on our own server, you review the lines before applying, and they burn into the exported video.",
    "it": "Sottotitoli automatici per il video: trascrizione vera sul nostro server, rivedi le battute prima di applicarle e vengono incise nel video esportato."
   },
+  "261": {
+   "en": "The template catalog expands to market categories — restaurants, gyms, real estate and more — generated on a curated grid with real previews.",
+   "it": "Il catalogo template si espande a categorie di mercato — ristorazione, palestra, immobiliare e altre — generato su una griglia curata con anteprime vere."
+  },
   "263": {
    "en": "When you publish, the toast now carries the quick link to the published project.",
    "it": "Quando pubblichi, il toast ora porta il link veloce al progetto pubblicato."
@@ -524,13 +532,6 @@
     "title": "Montaggio audio più profondo",
     "text": "Tagliare una clip nel mezzo, trascinare con precisione, più tracce."
    }
-  },
-  {
-   "voci": [
-    "261"
-   ],
-   "en": "A much bigger template catalog: real categories like social posts, CVs, menus and flyers, designed on our fonts and colors with real photos inside",
-   "it": "Un catalogo template molto più grande: categorie vere come post social, CV, menu e volantini, disegnati sui nostri font e colori con foto vere dentro"
   },
   {
    "voci": [

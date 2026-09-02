@@ -4636,7 +4636,7 @@ const CODA_CANONICA = [
   // altri sei lavori stavano solo dentro sezioni vecchie di ROADMAP.md.
   { voce: 35, nome: "premio concreto per gli XP", stato: "Ricompense che si sentono", pubblica: "Ricompense che si sentono" },
   { voce: 36, nome: "contatti fra chi crea e chi cerca", stato: "Contatti fra chi crea e chi cerca", pubblica: "Contatti fra chi crea e chi cerca" },
-  { voce: 37, nome: "font gratuiti in crescita", stato: "Font gratuiti in crescita", pubblica: "Font gratuiti in crescita" },
+
   { voce: 38, nome: "feed per qualita e diversita", stato: "Feed con qualit&agrave; e diversit&agrave;", pubblica: "feed che non premi solo la popolarit" },
   { voce: 39, nome: "upscale V2 Real-ESRGAN", stato: "Upscale V2", pubblica: "ngrandire una foto senza sgranarla" },
   { voce: 40, nome: "le lingue che la home promette", stato: "lingue che la home promette e l&apos;applicazione non parla", pubblica: "ingue oltre le 32 di oggi" },
@@ -4874,7 +4874,7 @@ const CODA_CANONICA = [
   { voce: 257, nome: "voce narrante italiana tts", stato: "Voce narrante italiana (TTS) a crediti", pubblica: null },
   { voce: 250, nome: "livelli magici v2", stato: "Livelli Magici V2: da immagine a livelli modificabili", pubblica: null },
   { voce: 258, nome: "foto dei template col nostro generatore", stato: "Le foto dei template col nostro generatore", pubblica: null },
-  { voce: 261, nome: "catalogo template a categorie di mercato", stato: "Il catalogo template si espande: categorie di mercato, generato a griglia, con foto vere", pubblica: null },
+
 
   { voce: 264, nome: "admin stili anteprima e collassabile", stato: "Admin, stili di testo: anteprima in tempo reale e sezione collassabile", pubblica: null },
 

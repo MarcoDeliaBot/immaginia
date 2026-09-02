@@ -2867,4 +2867,13 @@ export const ga: Record<TranslationKey, string> = {
   "text.composizioni": "Cumadóireachtaí",
   "text.composizioni.desc": "Tacair téacs a cruthaíodh sa Riar: cliceád amháin a chuireann ar an mbileog iad, fanann gach líne in mhodhnú.",
   "text.composizioni.righe": "línte",
+  "font.cat.tutte": "Gach",
+  "font.cat.sans": "Sans",
+  "font.cat.serif": "Serif",
+  "font.cat.display": "Display",
+  "font.cat.script": "Scríobh láimhe",
+  "font.cat.mono": "Mono",
+  "font.cat.ricorrenze": "Ocáidí",
+  "font.cat.mondo": "Clófhoirne an domhain",
+  "font.conteggio": "{n} clófhoirne",
 };

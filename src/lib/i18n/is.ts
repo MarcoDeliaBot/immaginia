@@ -2867,4 +2867,13 @@ export const is: Record<TranslationKey, string> = {
   "text.composizioni": "Samsetningar",
   "text.composizioni.desc": "Textasett gerð í Admin: einn smellur setur þau á blaðið, hver lína er breytileg.",
   "text.composizioni.righe": "línur",
+  "font.cat.tutte": "Allar",
+  "font.cat.sans": "Sans",
+  "font.cat.serif": "Serif",
+  "font.cat.display": "Display",
+  "font.cat.script": "Handrit",
+  "font.cat.mono": "Mono",
+  "font.cat.ricorrenze": "Hátíðir",
+  "font.cat.mondo": "Alþjóðaletur",
+  "font.conteggio": "{n} leturgerðir",
 };

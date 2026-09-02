@@ -2874,4 +2874,13 @@ export const ar: Record<TranslationKey, string> = {
   "text.composizioni": "تركيبات النص",
   "text.composizioni.desc": "مجموعات نصية أُنشئت في لوحة الإدارة: نقرة واحدة تضعها على الصفحة، وكل سطر يبقى قابلاً للتعديل.",
   "text.composizioni.righe": "أسطر",
+  "font.cat.tutte": "الكل",
+  "font.cat.sans": "سنسريف",
+  "font.cat.serif": "سيريف",
+  "font.cat.display": "للعناوين",
+  "font.cat.script": "خط اليد",
+  "font.cat.mono": "ثابت العرض",
+  "font.cat.ricorrenze": "المناسبات",
+  "font.cat.mondo": "خطوط العالم",
+  "font.conteggio": "{n} عائلات",
 };

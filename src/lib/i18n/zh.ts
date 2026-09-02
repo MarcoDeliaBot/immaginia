@@ -2874,4 +2874,13 @@ export const zh: Record<TranslationKey, string> = {
   "text.composizioni": "文字组合",
   "text.composizioni.desc": "在后台创建的文字组合：一键放到画布上，每一行都可单独编辑。",
   "text.composizioni.righe": "行",
+  "font.cat.tutte": "全部",
+  "font.cat.sans": "无衬线",
+  "font.cat.serif": "衬线",
+  "font.cat.display": "展示",
+  "font.cat.script": "手写",
+  "font.cat.mono": "等宽",
+  "font.cat.ricorrenze": "节日",
+  "font.cat.mondo": "世界字体",
+  "font.conteggio": "{n} 个字体",
 };

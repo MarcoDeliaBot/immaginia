@@ -2867,4 +2867,13 @@ export const ca: Record<TranslationKey, string> = {
   "text.composizioni": "Composicions",
   "text.composizioni.desc": "Conjunts de text fets a l'Admin: un clic els posa al full, cada línia segueix sent editable.",
   "text.composizioni.righe": "línies",
+  "font.cat.tutte": "Totes",
+  "font.cat.sans": "Sans",
+  "font.cat.serif": "Serif",
+  "font.cat.display": "Display",
+  "font.cat.script": "Escriptura a mà",
+  "font.cat.mono": "Mono",
+  "font.cat.ricorrenze": "Ocasions",
+  "font.cat.mondo": "Fonts del món",
+  "font.conteggio": "{n} famílies",
 };

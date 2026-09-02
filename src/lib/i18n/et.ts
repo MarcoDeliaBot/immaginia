@@ -2867,4 +2867,13 @@ export const et: Record<TranslationKey, string> = {
   "text.composizioni": "Kompositsioonid",
   "text.composizioni.desc": "Adminis koostatud tekstikomplektid: üks klõps asetab need lehele, iga rida jääb muudetavaks.",
   "text.composizioni.righe": "rida",
+  "font.cat.tutte": "Kõik",
+  "font.cat.sans": "Sans",
+  "font.cat.serif": "Serif",
+  "font.cat.display": "Display",
+  "font.cat.script": "Käsikiri",
+  "font.cat.mono": "Mono",
+  "font.cat.ricorrenze": "Pühad",
+  "font.cat.mondo": "Maailma fondid",
+  "font.conteggio": "{n} fonti",
 };

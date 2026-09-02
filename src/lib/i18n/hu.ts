@@ -2867,4 +2867,13 @@ export const hu: Record<TranslationKey, string> = {
   "text.composizioni": "Kompozíciók",
   "text.composizioni.desc": "Az Adminban készített szövegegyüttesek: egy kattintás a lapra teszi őket, minden sor szerkeszthető marad.",
   "text.composizioni.righe": "sor",
+  "font.cat.tutte": "Mind",
+  "font.cat.sans": "Sans",
+  "font.cat.serif": "Serif",
+  "font.cat.display": "Display",
+  "font.cat.script": "Kézírás",
+  "font.cat.mono": "Mono",
+  "font.cat.ricorrenze": "Ünnepek",
+  "font.cat.mondo": "Világ betűtípusai",
+  "font.conteggio": "{n} betűtípus",
 };

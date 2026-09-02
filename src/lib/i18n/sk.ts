@@ -2867,4 +2867,13 @@ export const sk: Record<TranslationKey, string> = {
   "text.composizioni": "Kompozície",
   "text.composizioni.desc": "Sady textu z administrácie: jedno kliknutie ich umiestni na hárok, každý riadok zostane upraviteľný.",
   "text.composizioni.righe": "riadky",
+  "font.cat.tutte": "Všetky",
+  "font.cat.sans": "Bezpatkové",
+  "font.cat.serif": "Patkové",
+  "font.cat.display": "Dekoratívne",
+  "font.cat.script": "Ručne písané",
+  "font.cat.mono": "Monospace",
+  "font.cat.ricorrenze": "Príležitosti",
+  "font.cat.mondo": "Fonty sveta",
+  "font.conteggio": "{n} písiem",
 };

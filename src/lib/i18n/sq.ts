@@ -2864,4 +2864,13 @@ export const sq: Record<TranslationKey, string> = {
   "text.composizioni": "Kompozicionet",
   "text.composizioni.desc": "Setet e tekstit të ndërtuara në Admin: një klikim i vendos në fletë, çdo rresht mbetet i redaktueshëm.",
   "text.composizioni.righe": "rreshta",
+  "font.cat.tutte": "Të gjitha",
+  "font.cat.sans": "Sans",
+  "font.cat.serif": "Serif",
+  "font.cat.display": "Display",
+  "font.cat.script": "Shkrim me dorë",
+  "font.cat.mono": "Mono",
+  "font.cat.ricorrenze": "Festat",
+  "font.cat.mondo": "Fontet e botës",
+  "font.conteggio": "{n} fonte",
 };

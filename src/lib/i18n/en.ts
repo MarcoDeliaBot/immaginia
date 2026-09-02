@@ -538,3 +538,13 @@ export const en = {
   "text.composizioni.desc": "Text sets built in the Admin: one click puts them on the sheet, every line stays editable.",
   "text.composizioni.righe": "lines",
 };
+  "font.cat.tutte": "All",
+  "font.cat.sans": "Sans",
+  "font.cat.serif": "Serif",
+  "font.cat.display": "Display",
+  "font.cat.script": "Handwriting",
+  "font.cat.mono": "Mono",
+  "font.cat.ricorrenze": "Occasions",
+  "font.cat.mondo": "World fonts",
+  "font.conteggio": "{n} families",
+} as const;

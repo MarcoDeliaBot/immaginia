@@ -7,10 +7,16 @@
 //     mostra «Anna ha aggiunto una nota: …» e il click porta al progetto.
 // La notifica per Anna NON esiste: chi scrive non si avvisa da solo.
 // Serve il dev server: l'indirizzo viene da `BASE_URL` (e2e-base.mjs).
+//
+// La sessione A apre l'editor con l'arnese `apriEditorReale`: senza la finta
+// del progetto la pagina vera non trova il progetto (il banco ha il DB finto
+// VUOTO) e `window.__ed` non arriva mai — il guasto per cui questa prova era
+// nella lista «da riparare».
 // ─────────────────────────────────────────────────────────────────────────────
 import { chromium } from "playwright";
 
 import { BASE_URL } from "./e2e-base.mjs";
+import { apriEditorReale } from "./editor-reale.mjs";
 
 const fallite = [];
 const check = (c, m) => {
@@ -19,6 +25,10 @@ const check = (c, m) => {
 };
 
 const PROGETTO = "progetto-condiviso-170";
+const TITOLO = "Progetto di prova";
+const NOTA = "Il cliente vuole il logo centrato e il fondo crema";
+// La forma VERA della voce 170 (lib/server/notifica-note.ts): `meta` è JSON
+// con il titolo del progetto e l'assaggio della nota, mai il testo intero.
 const NOTIFICA = {
   id: "n-170",
   type: "project_note",
@@ -27,7 +37,7 @@ const NOTIFICA = {
   actorHandle: "anna",
   actorImage: null,
   targetId: PROGETTO,
-  meta: "Il cliente vuole il logo centrato e il fondo crema",
+  meta: JSON.stringify({ t: TITOLO, n: NOTA }),
   read: false,
   createdAt: new Date().toISOString(),
 };
@@ -79,18 +89,17 @@ try {
       body: JSON.stringify({ data: [] }),
     });
   });
-  await paginaA.goto(`${BASE_URL}/editor/${PROGETTO}`, { waitUntil: "domcontentloaded", timeout: 90_000 });
-  await paginaA.waitForFunction(() => !!window.__ed, { timeout: 45_000 });
-  await paginaA.waitForTimeout(1_500);
+  await apriEditorReale(paginaA, { id: PROGETTO });
 
-  // il pannello delle note (project-dock) scrive via POST /api/notes
+  // il pannello delle note (project-dock) parte CHIUSO: lo apre il tab del dock
+  await paginaA.locator('[data-testid="dock-note"]').click();
   const inputNota = paginaA.locator('[data-testid="notes-input"]');
   await inputNota.waitFor({ state: "visible", timeout: 20_000 });
-  await inputNota.fill(NOTIFICA.meta);
+  await inputNota.fill(NOTA);
   await paginaA.locator('[data-testid="notes-add"]').click();
   await paginaA
     .waitForTimeout(800)
-    .then(() => check(notaInviata !== null, `la nota di Anna è inviata (testo: ${NOTIFICA.meta.slice(0, 30)}…)`))
+    .then(() => check(notaInviata !== null, `la nota di Anna è inviata (testo: ${NOTA.slice(0, 30)}…)`))
     .catch(() => check(false, "la nota non è partita"));
   await paginaA.close();
 
@@ -99,21 +108,24 @@ try {
   const paginaB = await ctx.newPage();
   await intercettaB(paginaB);
   await paginaB.goto(`${BASE_URL}/dev/notif-preview`, { waitUntil: "domcontentloaded", timeout: 60_000 });
-  await paginaB.locator('[data-testid="notif-bell"], button').first().waitFor({ state: "visible", timeout: 20_000 });
-  await paginaB.waitForTimeout(800);
+  await paginaB.locator('[data-testid="notif-bell"]').waitFor({ state: "visible", timeout: 20_000 });
+  await paginaB.locator('[data-testid="notif-badge"]').waitFor({ state: "visible", timeout: 20_000 });
 
-  const conteggio = await paginaB.evaluate(() => document.body.innerText.match(/\b1\b/)?.[0] ?? "");
+  const conteggio = (await paginaB.locator('[data-testid="notif-badge"]').innerText()).trim();
   check(conteggio === "1", `la campanella conta 1 notifica non letta (letto: «${conteggio}»)`);
-  await paginaB.locator('[data-testid="notif-bell"], nav button').first().click().catch(() => {});
-  await paginaB.waitForTimeout(800);
-  const testo = await paginaB.evaluate(() => document.body.innerText.replace(/\n/g, " | ").slice(0, 400));
+  await paginaB.locator('[data-testid="notif-bell"]').click();
+  const riga = paginaB.locator('[data-testid="notif-item"]').first();
+  await riga.waitFor({ state: "visible", timeout: 10_000 });
+  const testo = await riga.innerText();
   check(testo.includes("Anna"), `il messaggio porta CHI ha scritto (Anna)`);
-  check(testo.includes(NOTIFICA.meta.slice(0, 30)), `il messaggio porta l'inizio della nota`);
-  const linkGiusto = await paginaB.evaluate(() => {
-    const a = [...document.querySelectorAll("a")].find((x) => x.href.includes(`/${PROGETTO}`));
-    return a ? a.getAttribute("href") : null;
-  });
-  check(!!linkGiusto, `la notifica linka il progetto (${linkGiusto ?? "nessun link"})`);
+  check(testo.includes(NOTA.slice(0, 30)), `il messaggio porta l'assaggio della nota`);
+  // il click sulla voce porta AL PROGETTO (notifLink: /editor/<targetId>)
+  await riga.click();
+  await paginaB.waitForTimeout(1_500);
+  check(
+    paginaB.url().includes(`/editor/${PROGETTO}`),
+    `la notifica linka il progetto (${paginaB.url().slice(0, 80)})`,
+  );
   await paginaB.close();
 } catch (e) {
   check(false, `guasto: ${String(e.message ?? e).slice(0, 200)}`);
