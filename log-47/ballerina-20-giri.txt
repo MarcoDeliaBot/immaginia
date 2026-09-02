@@ -1,0 +1,40 @@
+== tmp/ballerina/giro-01.txt
+    ok 1 - dopo l'eco delle proprie operazioni il fill della cornice resta un Pattern VIVO
+    ok 2 - un fill di forma-pattern di un COLLABORATORE passa da enlivenPatterns, non da un set morto
+ok 1 - sondaggio-progetto: l'eco non uccide i pattern vivi (INVOCATO davvero)
+== tmp/ballerina/giro-02.txt
+    ok 1 - dopo l'eco delle proprie operazioni il fill della cornice resta un Pattern VIVO
+    ok 2 - un fill di forma-pattern di un COLLABORATORE passa da enlivenPatterns, non da un set morto
+ok 1 - sondaggio-progetto: l'eco non uccide i pattern vivi (INVOCATO davvero)
+== tmp/ballerina/giro-03.txt
+    ok 1 - dopo l'eco delle proprie operazioni il fill della cornice resta un Pattern VIVO
+    ok 2 - un fill di forma-pattern di un COLLABORATORE passa da enlivenPatterns, non da un set morto
+ok 1 - sondaggio-progetto: l'eco non uccide i pattern vivi (INVOCATO davvero)
+== tmp/ballerina/giro-04.txt
+    ok 1 - dopo l'eco delle proprie operazioni il fill della cornice resta un Pattern VIVO
+    ok 2 - un fill di forma-pattern di un COLLABORATORE passa da enlivenPatterns, non da un set morto
+ok 1 - sondaggio-progetto: l'eco non uccide i pattern vivi (INVOCATO davvero)
+== tmp/ballerina/giro-05.txt
+    ok 1 - dopo l'eco delle proprie operazioni il fill della cornice resta un Pattern VIVO
+    ok 2 - un fill di forma-pattern di un COLLABORATORE passa da enlivenPatterns, non da un set morto
+ok 1 - sondaggio-progetto: l'eco non uccide i pattern vivi (INVOCATO davvero)
+== tmp/ballerina/giro-06.txt
+    ok 1 - dopo l'eco delle proprie operazioni il fill della cornice resta un Pattern VIVO
+    ok 2 - un fill di forma-pattern di un COLLABORATORE passa da enlivenPatterns, non da un set morto
+ok 1 - sondaggio-progetto: l'eco non uccide i pattern vivi (INVOCATO davvero)
+== tmp/ballerina/giro-07.txt
+    ok 1 - dopo l'eco delle proprie operazioni il fill della cornice resta un Pattern VIVO
+    ok 2 - un fill di forma-pattern di un COLLABORATORE passa da enlivenPatterns, non da un set morto
+ok 1 - sondaggio-progetto: l'eco non uccide i pattern vivi (INVOCATO davvero)
+== tmp/ballerina/giro-08.txt
+    ok 1 - dopo l'eco delle proprie operazioni il fill della cornice resta un Pattern VIVO
+    ok 2 - un fill di forma-pattern di un COLLABORATORE passa da enlivenPatterns, non da un set morto
+ok 1 - sondaggio-progetto: l'eco non uccide i pattern vivi (INVOCATO davvero)
+== tmp/ballerina/giro-09.txt
+    ok 1 - dopo l'eco delle proprie operazioni il fill della cornice resta un Pattern VIVO
+    ok 2 - un fill di forma-pattern di un COLLABORATORE passa da enlivenPatterns, non da un set morto
+ok 1 - sondaggio-progetto: l'eco non uccide i pattern vivi (INVOCATO davvero)
+== tmp/ballerina/giro-10.txt
+    ok 1 - dopo l'eco delle proprie operazioni il fill della cornice resta un Pattern VIVO
+    ok 2 - un fill di forma-pattern di un COLLABORATORE passa da enlivenPatterns, non da un set morto
+ok 1 - sondaggio-progetto: l'eco non uccide i pattern vivi (INVOCATO davvero)

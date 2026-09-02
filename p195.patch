@@ -1,0 +1,157 @@
+diff --git a/scripts/check-build-warnings.mjs b/scripts/check-build-warnings.mjs
+index 43132d2e..d1c3ea7e 100644
+--- a/scripts/check-build-warnings.mjs
++++ b/scripts/check-build-warnings.mjs
+@@ -26,6 +26,21 @@
+ // ─────────────────────────────────────────────────────────────────────────────
+ import { spawn } from "node:child_process";
+ import { readFileSync } from "node:fs";
++import os from "node:os";
++
++// ── VOCE 195, LA SECONDA CAUSA: il tetto dell'heap (incarico 34) ──
++// Il build chiede ~3 GiB di picco (indagine 195 §1c) ma il tetto DI DEFAULT
++// dell'heap di node dipende dalla macchina: dove è più piccolo del picco, la
++// build muore con «exit 134 · JavaScript heap out of memory» e chi legge
++// crede a un rosso di codice che non esiste. Il tetto lo dichiara QUI, in un
++// punto solo — questo è il posto legittimo dove la build viene lanciata e
++// catturata (vedi il perché qui sotto: `npm run build` resta a Vercel, il
++// giudice lo pretende). 8192 come l'heap del typecheck (regola comune 3):
++// margine sul picco misurato, non una stretta.
++// ⚠️ Non è la cura della PRIMA causa (la swap satura, 11 crolli su 12
++// nell'indagine): quella è di sistema — svuotare/allargare la swap,
++// vm.swappiness — serve root ed è decisione di Marco.
++const TETTO_HEAP_BUILD_MB = 8192;
+ 
+ // ── I WARNING CHE SAPPIAMO DI AVERE ──
+ // Uno solo, e con scritto perche' non si chiude: `motivo` risponde alla domanda
+@@ -54,7 +69,17 @@ const build = () =>
+     let uscita = "";
+     const figlio = spawn(npm, ["run", "build"], {
+       shell: process.platform === "win32",
+-      env: process.env,
++      env: {
++        ...process.env,
++        // il tetto dell'heap viaggia coi NODE_OPTIONS del figlio: i worker che
++        // next lancia da sé lo ereditano, e qui è l'unico punto in cui è scritto
++        NODE_OPTIONS: [
++          process.env.NODE_OPTIONS,
++          `--max-old-space-size=${TETTO_HEAP_BUILD_MB}`,
++        ]
++          .filter(Boolean)
++          .join(" "),
++      },
+     });
+     // Si stampa MENTRE si cattura: un build che sembra fermo per quattro minuti
+     // e' il modo piu' veloce per far premere Ctrl-C a chi guarda.
+@@ -68,7 +93,7 @@ const build = () =>
+     figlio.on("close", (codice, segnale) => risolvi({ codice, segnale, uscita }));
+   });
+ 
+-// ── IL SEGFAULT SI RACCONTA, E SI RIPROVA UNA VOLTA (26/8) ───────────────────
++// ── IL CROLLO DA MACCHINA SI RACCONTA, E SI RIPROVA UNA VOLTA (26/8) ─────────
+ // Alle 13:22 del 26/8 il build e' morto cosi':
+ //     Next.js build worker exited with code: null and signal: SIGSEGV
+ // e la riga qui sotto parlava di warning, come se il codice fosse rosso. Sulla
+@@ -82,46 +107,82 @@ const build = () =>
+ // (publish-run-report) classificano gia' come «macchina» e non come prova
+ // rossa. Il retry NON tocca i fallimenti normali del build: nascondere un
+ // rosso vero dietro un secondo giro sarebbe l'opposto di quello che serve.
++//
++// ── VOCE 195: IL CROLLO DA HEAP ESAURITO E' LA SECONDA SPECIE (incarico 34) ──
++//     exit 134 · FatalProcessOutOfMemory / «Ineffective mark-compacts near
++//     heap limit Allocation failed - JavaScript heap out of memory»
++// E' la firma del TETTO DELL'HEAP, non del segfault: riprodotta a comando
++// (incarico 48: heap 512 e 768 MB → 134/134 a swap ferma al 26%). Stessa
++// famiglia «macchina, non codice»: stesso racconto, stessa una-volta-sola di
++// retry, uscita vera conservata (134) perché i livelli sopra la classifichino.
++const firmaOom = (uscita) =>
++  /heap out of memory|Ineffective mark-compacts|FatalProcessOutOfMemory/i.test(uscita);
++
+ const eCrolloMacchina = ({ codice, segnale, uscita }) =>
+-  segnale === "SIGSEGV" || codice === 139 || uscita.includes("SIGSEGV");
++  segnale === "SIGSEGV" ||
++  codice === 139 ||
++  uscita.includes("SIGSEGV") ||
++  codice === 134 ||
++  firmaOom(uscita);
+ 
+ const fotografiaMemoria = () => {
+   try {
+-    const meminfo = readFileSync("/proc/meminfo", "utf8");
+-    const giga = (nome) => {
+-      const m = meminfo.match(new RegExp(`^${nome}:\\s+(\\d+) kB`, "m"));
+-      return m ? `${(Number(m[1]) / 1024 / 1024).toFixed(1)} GB` : "?";
+-    };
+-    return (
+-      `RAM disponibile ${giga("MemAvailable")} su ${giga("MemTotal")}, ` +
+-      `swap libera ${giga("SwapFree")} su ${giga("SwapTotal")}`
+-    );
++    // RAM da node (uguale su Linux e Windows); la swap resta /proc, dove c'è
++    const giga = (n) => `${(n / 1024 / 1024 / 1024).toFixed(1)} GB`;
++    let foto = `RAM disponibile ${giga(os.freemem())} su ${giga(os.totalmem())}`;
++    try {
++      const meminfo = readFileSync("/proc/meminfo", "utf8");
++      const g = (nome) => {
++        const m = meminfo.match(new RegExp(`^${nome}:\\s+(\\d+) kB`, "m"));
++        return m ? `${(Number(m[1]) / 1024 / 1024).toFixed(1)} GB` : "?";
++      };
++      foto += `, swap libera ${g("SwapFree")} su ${g("SwapTotal")}`;
++    } catch {
++      // niente /proc (Windows): il pagefile si campiona a parte (tmp/memoria.ps1)
++    }
++    return foto;
+   } catch {
+-    return "memoria non leggibile (niente /proc/meminfo)";
++    return "memoria non leggibile";
+   }
+ };
+ 
+-const raccontaCrollo = () => {
+-  console.error(
+-    "\n⚠ IL BUILD E' MORTO PER SIGSEGV: crollo da macchina, NON un rosso del codice.",
+-  );
++const raccontaCrollo = ({ uscita }) => {
++  if (firmaOom(uscita)) {
++    console.error(
++      "\n⚠ IL BUILD È CADUTO PER MEMORIA: heap di Node esaurito — NON è un errore del codice.",
++    );
++    console.error(
++      `  Il tetto dell'heap della build è dichiarato in UN punto solo: TETTO_HEAP_BUILD_MB = ${TETTO_HEAP_BUILD_MB} in scripts/check-build-warnings.mjs — alzalo lì e rilancia.`,
++    );
++    console.error(
++      "  (8192 MB sono margine sul picco misurato ~3 GiB: alzare il tetto non è allentare un cancello — indagine 195 §1c.)",
++    );
++    console.error(
++      "  Se cade ancora col tetto alto, la causa candidata è l'altra della voce 195: la swap satura —",
++      "rimedio di sistema (svuotare/allargare la swap, vm.swappiness): decisione di Marco, serve root.",
++    );
++  } else {
++    console.error(
++      "\n⚠ IL BUILD E' MORTO PER SIGSEGV: crollo da macchina, NON un rosso del codice.",
++    );
++  }
+   console.error(`  In questo istante: ${fotografiaMemoria()}.`);
+ };
+ 
+ let esito = await build();
+ if (esito.codice !== 0 && eCrolloMacchina(esito)) {
+-  raccontaCrollo();
++  raccontaCrollo(esito);
+   console.error(
+-    "  Si rifa' il giro UNA volta, adesso e in chiaro. Se ricrolla, resta rosso macchina (139).",
++    "  Si rifa' il giro UNA volta, adesso e in chiaro. Se ricrolla, resta rosso macchina.",
+   );
+   console.error("\n↻ secondo tentativo di build, dopo il crollo da macchina");
+   esito = await build();
+   if (esito.codice !== 0 && eCrolloMacchina(esito)) {
+-    raccontaCrollo();
++    raccontaCrollo(esito);
+     console.error(
+-      "  Crollato anche il secondo giro: non e' il codice, e' la macchina. Uscita 139.",
++      `  Crollato anche il secondo giro: non e' il codice, e' la macchina. Uscita ${esito.codice ?? 139}.`,
+     );
+-    process.exit(139);
++    process.exit(esito.codice ?? 139);
+   }
+ }
+ 
