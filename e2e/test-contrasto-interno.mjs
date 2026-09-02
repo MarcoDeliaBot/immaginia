@@ -1105,6 +1105,37 @@ const preparaContesto = async (schermo, tema) => {
   await c.route("**/api/analytics/events", (r) =>
     r.fulfill({ status: 202, contentType: "application/json", body: "{}" }),
   );
+  // ⚠️ `/dev/spazio-preview` SENZA QUESTA RIGA NON RENDE NIENTE, e il 2/9 e'
+  // costata una pubblicazione. La pagina monta `SpazioCard`, che chiede
+  // `/api/spazio` e fa `if (!dati) return null`: su questa macchina la rotta
+  // vera non risponde (nessuna sessione, nessun database), quindi la scheda non
+  // esiste e la pagina e' vuota. Le passate del telefono lo dicevano gia' —
+  // «0 misurati» — e la passata del giorno su desktop e' morta con «Execution
+  // context was destroyed»; la notte poi falliva per l'unica ragione che
+  // restava, «manca la misura del giorno con cui confrontare».
+  // ⚠️ IL DIFETTO NON ERA IL TEMA. Il riepilogo della pubblicazione diceva «il
+  // tema notte non e' sulla pagina» perche' quello e' il titolo del blocco, ma
+  // le sei controprove del tema erano tutte passate: l'unica riga sbagliata
+  // parlava della misura mancante del giorno. Una pagina che non rende niente
+  // non e' una pagina che sbaglia i colori.
+  // La forma del corpo e' quella di `e2e/smoke-spazio.mjs`, che questa scheda
+  // la prova davvero: qui serve solo che la scheda ESISTA per essere misurata.
+  await c.route("**/api/spazio**", (r) =>
+    r.fulfill({
+      status: 200,
+      contentType: "application/json",
+      body: JSON.stringify({
+        data: {
+          usato: 100 * 1024 * 1024,
+          totale: 500 * 1024 * 1024,
+          perc: 20,
+          quasiPieno: false,
+          pieno: false,
+          pro: false,
+        },
+      }),
+    }),
+  );
   return c;
 };
 

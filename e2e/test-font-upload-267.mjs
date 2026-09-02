@@ -20,11 +20,27 @@ const check = (c, m) => {
   if (!c) fallite.push(m);
 };
 
-// Un TTF VERO di sistema: magic number corretto e FontFace che il browser
+// Un TTF VERO: magic number corretto (0x00010000) e FontFace che il browser
 // riconosce. La rotta di upload è IMITATA (risponde ok con l'url) — ciò che
 // si verifica è il flusso del pannello e la registrazione nel documento.
-const TTF_SISTEMA = "C:\\Windows\\Fonts\\arial.ttf";
+// ⚠️ IL FONT VIENE DAL REPO, NON DALLA MACCHINA (2/9). Qui c'era
+// `C:\\Windows\\Fonts\\arial.ttf`, letto al CARICAMENTO del modulo: sulla
+// macchina di pubblicazione, che è Linux, questa prova moriva alla prima riga
+// con `ENOENT: no such file or directory` — prima di aprire il browser e
+// prima di qualunque asserzione. Nel riepilogo della pubblicazione del 2/9
+// compariva come quattro timeout in quattro suite diverse, che non erano
+// suoi: era il file più vicino al marcatore, e il vero motivo — un percorso
+// di Windows — non si leggeva da nessuna parte.
+// `public/planner-fonts/NotoSans-Variable.ttf` è versionato in questo
+// repository: c'è su ogni macchina che ha fatto `git clone`, Windows
+// compresa, e la prova smette di dipendere da quale sistema la esegue.
+const TTF_SISTEMA = new URL("../public/planner-fonts/NotoSans-Variable.ttf", import.meta.url);
 const TTF_SISTEMA_BYTES = readFileSync(TTF_SISTEMA);
+// Controllo POSITIVO del file scelto: se un giorno diventasse un altro
+// formato, meglio dirlo qui che dentro un'asserzione sul pannello.
+if (TTF_SISTEMA_BYTES.readUInt32BE(0) !== 0x00010000) {
+  throw new Error("il font di prova non ha il magic number di un TTF");
+}
 
 const browser = await chromium.launch({ executablePath: process.env.CHROMIUM_PATH || undefined });
 const ctx = await browser.newContext({ viewport: { width: 1600, height: 1000 } });
@@ -52,7 +68,7 @@ try {
   // ── 1. carico il font VERO: la licenza è obbligatoria ──
   const bytesTtf = readFileSync(TTF_SISTEMA);
   await page.locator('[data-testid="font-upload-file"]').setInputFiles({
-    name: "arial.ttf",
+    name: "noto-sans.ttf",
     mimeType: "font/ttf",
     buffer: bytesTtf,
   });
@@ -99,7 +115,7 @@ try {
 async function paginaUpload(page) {
   await page.route("**/api/fonts-upload**", (route) => {
     uploadOk++;
-    const nome = uploadOk === 1 ? "arial-caricato" : "arial-2";
+    const nome = uploadOk === 1 ? "noto-caricato" : "noto-2";
     return route.fulfill({
       status: 200,
       contentType: "application/json",

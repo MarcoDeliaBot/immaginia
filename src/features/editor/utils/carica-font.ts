@@ -8,12 +8,24 @@
 // Memoizzato per famiglia; il CSS usa font-display:swap, quindi la riga si
 // vede subito col font di ripiego e scatta al font vero.
 //
-// ── haCssFont: la scelta è PROVA-PER-ERRORI, non un elenco nel bundle ──
-// Un link che dà 404 (font di sistema, slug assente) accende onerror, la
-// famiglia entra in cache come «caricate» e non si riprova: zero byte di
-// elenco nel bundle. La lista completa resta in
-// scripts/prepara-font-public.mjs, che genera i file in public/.
+// ── haCssFont: PROVA-PER-ERRORI per le sconosciute, elenco per le note ──
+// Per una famiglia che non si conosce il 404 resta la risposta più
+// economica: accende onerror, la famiglia entra in cache come «caricate» e
+// non si riprova, senza un elenco di 294 nomi nel bundle. La lista completa
+// resta in scripts/prepara-font-public.mjs, che genera i file in public/.
+// ⚠️ MA PER LE FAMIGLIE DI SISTEMA IL 404 NON ERA GRATIS (misurato il 2/9).
+// `haCssFont` diceva sempre `true` ignorando il nome — il suo stesso
+// commento diceva «i font di sistema: no», e nessuno la chiamava — quindi
+// l'editor chiedeva `/fonts/arial/400.css`, Next rispondeva col 404 in HTML
+// e il browser scriveva in console «Refused to apply style … MIME type
+// ('text/html')». Quattro prove smoke — editor-split, export,
+// project-colors, split2 — cadevano su «nessun errore console», e la
+// pubblicazione del 2/9 si e' fermata anche per questo.
+// Le quindici famiglie che il browser ha già si sanno in anticipo: chiederle
+// è l'unico caso in cui la prova-per-errori costa più di quanto risparmi.
 // ─────────────────────────────────────────────────────────────────────────────
+
+import { eFamigliaDiSistema } from "./famiglie-di-sistema";
 
 const caricate = new Set<string>();
 const inCorso = new Map<string, Promise<void>>();
@@ -33,7 +45,7 @@ const iniettaLink = (href: string): Promise<void> =>
   });
 
 /** La famiglia ha css scaricabile da /fonts/? (i font di sistema: no) */
-export const haCssFont = (_nome: string): boolean => true;
+export const haCssFont = (nome: string): boolean => !eFamigliaDiSistema(nome);
 
 /** I pesi predefiniti: il pannello non ha bisogno dell'elenco completo. */
 export const pesiFont = (_nome: string): readonly string[] => PESI_PREDEFINITI;
@@ -45,6 +57,12 @@ export const pesiFont = (_nome: string): readonly string[] => PESI_PREDEFINITI;
  */
 export const caricaFontFamily = (nome: string | null | undefined): Promise<void> => {
   if (!nome || caricate.has(nome)) return Promise.resolve();
+  // Le famiglie che il browser ha già non si vanno a chiedere: il 404 in HTML
+  // costerebbe un errore in console su ogni pagina dell'editor.
+  if (!haCssFont(nome)) {
+    caricate.add(nome);
+    return Promise.resolve();
+  }
   const giaInCorso = inCorso.get(nome);
   if (giaInCorso) return giaInCorso;
   if (typeof document === "undefined") return Promise.resolve();

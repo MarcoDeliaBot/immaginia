@@ -132,3 +132,64 @@ test("la rotazione tiene le ultime 20 corse e niente più vecchio di 30 giorni",
   const rimasti = (await readdir(dir)).filter((f) => f.endsWith(".log"));
   assert.equal(rimasti.length, 20, `rimasti ${rimasti.length}, dovevano essere 20`);
 });
+
+// ── I ROSSI VOLUTI DI UN CONTROLLO POSITIVO (2/9) ────────────────────────────
+// La corsa del 2/9 ha messo davanti a Marco undici prove fallite, e DUE erano
+// il contrario di un guasto: le due righe che `e2e/test-banco-tempi.ts` stampa
+// apposta per dimostrare di saper diventare rosso. Erano anche attribuite al
+// file sbagliato, perche' il lettore le legava al marcatore `✗` piu' vicino.
+// La forma qui sotto e' copiata dal log vero (/home/immaginia/publish-emergency7.log,
+// righe 80103-80108), non inventata.
+const LOG_CONTROLLO_POSITIVO = [
+  "──── test:unit ────",
+  "▸ risponde in 45 s — si accoda e si ritira, senza toccare il muro?",
+  "  OK   l'immagine arriva",
+  "▸ CONTROLLO POSITIVO · 70 s dove il codice ne regge 42 — il banco sa dire di no?",
+  "  FAIL l'immagine arriva",
+  "  FAIL la seconda chiamata dura 42,2 s, sotto la scadenza di 42,0 s",
+  "  · 433 ms di macchina",
+  "  ✓ lo strumento sa dire di no: 2 righe rosse, come dovevano essere.",
+  "",
+  "✓ banco-tempi: 5/5 casi, 2.21 s",
+  "✗ e2e/test-analisi-link-270.mjs fallito dopo 2 tentativi",
+].join("\n");
+
+test("i rossi VOLUTI di un controllo positivo non diventano prove fallite", () => {
+  const { proveFallite, rossiVoluti } = analizzaLog(LOG_CONTROLLO_POSITIVO);
+  assert.equal(
+    proveFallite.filter((p) => p.nome.includes("l'immagine arriva")).length,
+    0,
+    "il rosso voluto del controllo positivo e' finito fra i guasti",
+  );
+  assert.equal(
+    proveFallite.filter((p) => p.nome.includes("la seconda chiamata dura")).length,
+    0,
+    "il secondo rosso voluto e' finito fra i guasti",
+  );
+  assert.equal(rossiVoluti, 2, `i rossi voluti vanno CONTATI, non nascosti (${rossiVoluti})`);
+  assert.equal(
+    proveFallite.some((p) => p.file === "e2e/test-analisi-link-270.mjs" && p.nome),
+    false,
+    "un rosso voluto e' stato attribuito al file del marcatore piu' vicino",
+  );
+});
+
+// ⚠️ CONTROLLO POSITIVO DELLA CURA: la sonda deve continuare a vedere un FAIL
+// VERO. Senza questa prova, «zero prove fallite» sarebbe verde anche se avessi
+// spento la raccolta del tutto — che e' esattamente il modo in cui una cura
+// contro i falsi rossi diventa una cura contro i rossi.
+test("un FAIL fuori dal controllo positivo resta una prova fallita", () => {
+  const log = [
+    "──── test:e2e:contrasto-interno ────",
+    "▸ CONTROLLO POSITIVO · il banco sa dire di no?",
+    "  FAIL rosso voluto, non conta",
+    "  ✓ lo strumento sa dire di no: 1 righe rosse, come dovevano essere.",
+    "FAIL · /dev/spazio-preview [desktop · notte]: il tema notte non è sulla pagina",
+    "✗ e2e/test-contrasto-interno.mjs fallito dopo 2 tentativi",
+  ].join("\n");
+  const { proveFallite, rossiVoluti } = analizzaLog(log);
+  assert.equal(rossiVoluti, 1, "il rosso voluto non e' stato contato");
+  assert.equal(proveFallite.length, 1, `il FAIL vero doveva restare uno solo (${proveFallite.length})`);
+  assert.match(proveFallite[0].nome, /spazio-preview/);
+  assert.equal(proveFallite[0].file, "e2e/test-contrasto-interno.mjs", "il FAIL vero ha perso il suo file");
+});

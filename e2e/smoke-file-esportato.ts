@@ -454,6 +454,17 @@ const main = async () => {
         "non e' un'immagine: si leggono le dimensioni del raster incorporato dai byte del PDF (vedi il capitolo della scala)",
       savePptx:
         "e' uno zip: si apre e si contano i pixel dell'immagine di sfondo che ci sta dentro",
+      // ⚠️ AGGIUNTE IL 2/9, ED ERANO IL DEBITO VERO DELLE FUSIONI DI IERI.
+      // `savePsd` (voce 240) e `saveGif` (voce 260) sono nate in
+      // `editor-exporters.ts` senza entrare in nessuno dei due elenchi, e questa
+      // riga e' diventata rossa il giorno stesso: e' il suo mestiere. Stanno
+      // qui e non fra i MISURATI perche' nessuno dei due e' un fotogramma che
+      // il browser sappia decodificare e contare — ma misurati lo sono, e la
+      // prova che li misura e' nominata qui accanto, non sottintesa.
+      savePsd:
+        "non e' un'immagine decodificabile dal browser: i byte si leggono con ag-psd in e2e/smoke-psd-export.mjs — firma 8BPS, peso del file, e i nomi dei livelli ritrovati dentro i byte",
+      saveGif:
+        "e' un'animazione, non un fotogramma: e2e/smoke-gif.mjs controlla la firma GIF89a, il terminatore 0x3B e l'estensione NETSCAPE senza la quale non ripete — contare i pixel del primo fotogramma direbbe meno, non di piu'",
     };
 
     const scoperti = formati.filter(
