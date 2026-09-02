@@ -287,7 +287,7 @@ sopra non sono state inventate nel vuoto — e a nominare i tre punti in cui
 
 | | Modifica senza account? | Il link scade? | Limite di persone? | L'ospite carica file? | Il piano conta? |
 |---|---|---|---|---|---|
-| **Canva** | Sì (ma spinge a registrarsi) | No, finché non lo revoci | No | Sì, nella sessione | Gli **ospiti no**; si paga il Teams/workspace |
+| **Canva** | Sì (ma spinge a registrarsi) | No, finché non lo revoci | No | Sì, nella sessione | Il posto no — MA gli elementi Pro dentro il progetto restano CHIUSI e marchiati per il non pagante: il lucchetto segue il contenuto, non il link |
 | **Google Docs** | **Sì** — «chiunque col link può modificare» | No (la scadenza esiste solo nei panni a pagamento) | No (fino a 100 editor) | **Sì** | Gratis per gli ospiti: è il loro imbuto |
 | **Microsoft 365** | Sì | Sì, ma solo nei piani aziendali | No | Sì | Gratis per gli ospiti |
 | **Figma** | **No** — per modificare serve un posto a pagamento | — | I posti SONO il prezzo (il modello più odiato del settore) | Con account | Sì, a persona |
@@ -309,6 +309,10 @@ pagano, e il modello «limita le risorse, non le persone» è l'opposto del
 prezzo-a-persona di Figma — che è la cosa che gli utenti gli rinfacciano di più.
 
 ---
+
+## Cosa NON ho deciso — serve una parola di Marco
+
+0. **L'ospite e i contenuti Pro dentro il progetto (portata in casa da Canva, 2/9)**: su Canva, chi non paga apre un progetto condiviso e trova gli elementi Pro VISIBILI MA CHIUSI — non li modifica, e all'export escono con l'acquerello. Il lucchetto segue il CONTENUTO, non il link. Noi non abbiamo bandierine Pro sugli oggetti: un template Pro applicato diventa contenuto normale. Tre strade, costo diverso: **(a)** l'ospite modifica ed esporta tutto (semplice, ma il contenuto Pro esce gratis tramite il link); **(b)** l'ospite vede gli oggetti nati da template Pro CON LA CORONA e non li può muovere né esportare (serve una bandierina Pro per oggetto: macchinario nuovo); **(c)** l'export dell'ospite porta l'acquerello sui contenuti Pro (servono due immagini per oggetto: anche questo è macchinario). Le tre sono decisioni di ricavo e di prodotto, non tecnica difficile. **Nota che aiuta la strada (a)**: chi riceve il link editabile lo riceve dal cliente che paga — è una scelta sua consegnare il progetto a qualcuno.
 
 ## Cosa NON ho deciso — serve una parola di Marco
 
