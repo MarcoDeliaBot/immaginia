@@ -7,6 +7,7 @@ import { useParams } from "next/navigation";
 import { Loader, Lock, TriangleAlert } from "lucide-react";
 
 import EditorLoading from "@/app/editor/[projectId]/loading";
+import { impostaGettoneOspite } from "@/features/collaborazione/contesto-ospite";
 import type { OspiteEditor } from "@/features/editor/components/editor";
 import { Logo } from "@/features/editor/components/logo";
 import type { ResponseType } from "@/features/projects/api/use-get-project";
@@ -73,6 +74,13 @@ export const OspiteClient = () => {
     try { setNome(localStorage.getItem(CHIAVE_NOME) ?? ""); } catch {}
     void carica();
   }, [carica]);
+
+  // Tranche 2: chi carica un'immagine dall'editor deve passare dalla porta
+  // dell'ospite (`/api/upload?token=…`). Il gettone lo verifica il server.
+  useEffect(() => {
+    impostaGettoneOspite(token);
+    return () => impostaGettoneOspite(null);
+  }, [token]);
 
   const entra = (e: FormEvent) => {
     e.preventDefault();

@@ -28,6 +28,8 @@ import {
   identitaOspite,
   nomeOspite,
   nuovaSessioneOspite,
+  NOME_VERSIONE_OSPITE,
+  decidiIngressoOspite,
   sessioneOspiteValida,
 } from "@/features/collaborazione/ospite";
 import {
@@ -310,12 +312,13 @@ const ospiteDalLink = async (
   | { ok: true; link: { id: string; projectId: string; userId: string; role: string }; me: string }
 > => {
   const link = await activeLink(token).catch(() => null);
+  // UNA decisione per tutte le porte (anche quella di caricamento, che non
+  // e' Hono): gli ingredienti si raccolgono qui, la regola sta in ospite.ts.
+  const accesa = link ? await condivisioneModificabile() : false;
+  const piano = link && accesa ? await pianoDelProprietarioConCache((userId) => pianoDelProprietario(userId), link.userId) : null;
+  const esito = decidiIngressoOspite({ link, accesa, piano });
+  if (!esito.ok) return esito;
   if (!link) return { ok: false, stato: 404, errore: "expired" };
-  if (link.role !== "editor") return { ok: false, stato: 403, errore: "forbidden" };
-  if (!(await condivisioneModificabile())) return { ok: false, stato: 403, errore: ERRORE_LINK_EDITOR_SPENTO };
-  const piano = await pianoDelProprietarioConCache((userId) => pianoDelProprietario(userId), link.userId);
-  if (piano === null) return { ok: false, stato: 503, errore: ERRORE_PIANO_NON_LEGGIBILE };
-  if (piano === "gratis") return { ok: false, stato: 403, errore: ERRORE_PIANO_RICHIESTO };
   const ip = getClientIp(c.req.raw.headers);
   const rate = consumeRateLimit(`${secchiello}:${link.id}:${ip}`, alMinuto, 60_000);
   if (!rate.allowed) {
@@ -989,6 +992,27 @@ const app = new Hono()
           ))[0];
           if (!stato || (stato.revokedAt !== null && stato.revokedAt !== undefined)) return "expired" as const;
           if (stato.role !== "editor") return "forbidden" as const;
+          // ── LA VERSIONE AUTOMATICA DI SICUREZZA (tranche 2, A4-bis del disegno) ──
+          // Alla PRIMA scrittura di ogni sessione ospite si congela il progetto
+          // com'era: un ospite autorizzato ma ostile puo' svuotarlo con
+          // operazioni formalmente valide, e il proprietario deve poter tornare
+          // indietro. `userId` porta la STESSA stringa dell'attribuzione,
+          // `ospite:<link>:<sessione>` (colonna text, nessun vincolo verso
+          // `user.id`: misurato, e per questo il vocabolario e' uno solo).
+          // Nessun nome di persona: nel registro permanente resta l'id tecnico.
+          const giaVersionato = rowsOf(await tx.execute(
+            sql`SELECT "id" FROM "project_version" WHERE "projectId" = ${link.projectId} AND "userId" = ${me} LIMIT 1`,
+          ))[0];
+          if (!giaVersionato) {
+            const p = rowsOf(await tx.execute(
+              sql`SELECT "json", "width", "height", "thumbnailUrl" FROM "project" WHERE "id" = ${link.projectId} LIMIT 1`,
+            ))[0];
+            if (p) {
+              await tx.execute(
+                sql`INSERT INTO "project_version" ("id", "projectId", "userId", "name", "json", "width", "height", "thumbnailUrl", "createdAt") VALUES (${crypto.randomUUID()}, ${link.projectId}, ${me}, ${NOME_VERSIONE_OSPITE}, ${String(p.json ?? "")}, ${Number(p.width ?? 0)}, ${Number(p.height ?? 0)}, ${p.thumbnailUrl == null ? null : String(p.thumbnailUrl)}, now())`,
+              );
+            }
+          }
           for (const r of righe) {
             await tx.execute(
               sql`INSERT INTO "project_ops" ("id", "projectId", "autore", "clock", "oggetto", "campo", "valore") VALUES (${r.id}, ${r.projectId}, ${r.autore}, ${r.clock}, ${r.oggetto}, ${r.campo}, ${r.valore}) ON CONFLICT ("id") DO NOTHING`,

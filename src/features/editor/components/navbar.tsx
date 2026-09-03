@@ -98,6 +98,7 @@ import {
 import { enEditor } from "@/lib/i18n/en-editor";
 import { GenerazioneSerieDialog } from "./generazione-serie-dialog";
 import { registraDizionarioExtra } from "@/lib/i18n/extra";
+import { urlCaricamento } from "@/features/collaborazione/contesto-ospite";
 
 // Le stringhe dei pannelli dell'editor vivono fuori dal dizionario base
 // (voce 82): chi le mostra le registra all'import, in modo sincrono — un
@@ -785,7 +786,7 @@ export const Navbar = ({
         try {
           const corpo = new FormData();
           corpo.append("file", file);
-          const risposta = await fetch("/api/upload", { method: "POST", body: corpo });
+          const risposta = await fetch(urlCaricamento(), { method: "POST", body: corpo });
           const esito = await risposta.json().catch(() => null);
           if (!risposta.ok || !esito?.url) throw new Error(esito?.error ?? "ko");
           return String(esito.url);

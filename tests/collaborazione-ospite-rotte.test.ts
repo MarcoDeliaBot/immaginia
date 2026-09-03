@@ -9,7 +9,7 @@ import { Hono } from "hono";
 
 import { creaApp } from "@/app/api/[[...route]]/collaboration";
 import { ERRORE_LINK_EDITOR_SPENTO, ERRORE_PIANO_NON_LEGGIBILE, ERRORE_PIANO_RICHIESTO } from "@/features/collaborazione/finestra";
-import { NOME_COOKIE_OSPITE, PREFISSO_OSPITE, spaccaIdentitaOspite } from "@/features/collaborazione/ospite";
+import { NOME_COOKIE_OSPITE, NOME_VERSIONE_OSPITE, PREFISSO_OSPITE, spaccaIdentitaOspite } from "@/features/collaborazione/ospite";
 import { PianoNonDisponibileError } from "@/lib/server/abbonamento";
 import { chiaveLucchettoProgetto } from "@/lib/server/project-team";
 
@@ -87,6 +87,7 @@ const banco = (padrone: string) => {
   const link: Riga[] = [];
   const ops: Riga[] = [];
   const presenze: Riga[] = [];
+  const versioni: Riga[] = []; // le versioni automatiche di sicurezza (tranche 2)
   const nelLucchetto: string[] = []; // le istruzioni passate dalla transazione
   let seq = 0;
   let n = 0;
@@ -118,8 +119,27 @@ const banco = (padrone: string) => {
       if (!ops.some((o) => o.id === id)) ops.push({ seq: ++seq, id, projectId, autore, clock, oggetto, campo, valore });
       return { rows: [] };
     }
+    // Tranche 2: la versione di sicurezza — PRIMA del ripiego generico sulle INSERT.
+    // ⚠️ Si riconosce dalla FORMA grezza della rotta (`VALUES ($1 … $8, now())`),
+    // non dal nome della tabella: anche la creazione del link congela una
+    // versione (drizzle, `values (default, $1, …)`), e quella non e' dell'ospite.
+    if (/INSERT INTO "project_version" \(.+\) VALUES \(\$1, \$2, \$3, \$4, \$5, \$6, \$7, \$8, now\(\)\)/.test(sql)) {
+      const [id, projectId, userId, name, json, width, height, thumbnailUrl] = params;
+      versioni.push({ id, projectId, userId, name, json, width, height, thumbnailUrl });
+      return { rows: [] };
+    }
     if (/insert into/i.test(sql)) return { rows: [] };
 
+    // Tranche 2: la versione automatica di sicurezza, dentro il lucchetto.
+    if (/SELECT "id" FROM "project_version" WHERE "projectId" = \$1 AND "userId" = \$2/i.test(sql)) {
+      const [projectId, userId] = params as string[];
+      const v = versioni.find((x) => x.projectId === projectId && x.userId === userId);
+      return { rows: v ? [{ id: v.id }] : [] };
+    }
+    if (/SELECT "json", "width", "height", "thumbnailUrl" FROM "project" WHERE "id" = \$1/i.test(sql)) {
+      const p = PROGETTI.find((x) => x.id === params[0]);
+      return { rows: p ? [{ json: p.json, width: p.width, height: p.height, thumbnailUrl: p.thumbnailUrl }] : [] };
+    }
     if (/SELECT "role", "revokedAt" FROM "project_share_link" WHERE "id" = \$1/i.test(sql)) {
       ganci.allaRilettura?.();
       const r = link.find((l) => l.id === params[0]);
@@ -185,7 +205,7 @@ const banco = (padrone: string) => {
       }),
   });
 
-  return { db, getDbTx, chiamate, link, ops, presenze, nelLucchetto, ganci };
+  return { db, getDbTx, chiamate, link, ops, presenze, versioni, nelLucchetto, ganci };
 };
 
 type Deps = NonNullable<Parameters<typeof creaApp>[0]>;
@@ -276,11 +296,27 @@ test("⚠️ l'autore lo scrive IL SERVER: il corpo che dichiara un altro autore
   assert.match(b.nelLucchetto[0] ?? "", /pg_advisory_xact_lock/i);
   assert.ok(b.nelLucchetto[0].includes(chiaveLucchettoProgetto(PROGETTO)));
   assert.ok(b.nelLucchetto.some((t) => /SELECT "role", "revokedAt" FROM "project_share_link"/i.test(t)), "il gettone si RILEGGE dentro il lucchetto");
-  // senza cookie: un'altra sessione, stesso link
+  // ⚠️ LA VERSIONE AUTOMATICA DI SICUREZZA (tranche 2): alla PRIMA scrittura
+  // della sessione, dentro il lucchetto, con l'identita' dell'ospite e senza
+  // nome di persona; alla seconda scrittura della stessa sessione NON si ripete.
+  assert.equal(b.versioni.length, 1, "la prima scrittura congela una versione");
+  assert.equal(b.versioni[0].userId, me, "la versione porta la STESSA stringa dell'attribuzione");
+  assert.equal(b.versioni[0].name, NOME_VERSIONE_OSPITE);
+  assert.equal(b.versioni[0].json, "{\"objects\":[]}", "e' il progetto com'era PRIMA della scrittura");
+  assert.ok(!String(b.versioni[0].name).includes("Giulia"), "nessun nome di persona nel registro permanente");
+  const ancora = await chiama(app, `${via}/ops`, "POST", { cookie, corpo: { ops: [op("op-1b")] } });
+  assert.equal(ancora.status, 201);
+  assert.equal(b.versioni.length, 1, "la seconda scrittura della stessa sessione non versiona di nuovo");
+  const posizioneVersione = b.nelLucchetto.findIndex((t) => /INSERT INTO "project_version"/i.test(t));
+  const posizionePrimaOp = b.nelLucchetto.findIndex((t) => /INSERT INTO "project_ops"/i.test(t));
+  assert.ok(posizioneVersione >= 0 && posizioneVersione < posizionePrimaOp, "la versione nasce PRIMA della prima operazione, nella stessa transazione");
+  // senza cookie: un'altra sessione, stesso link → una versione SUA
   const altro = await chiama(app, `${via}/ops`, "POST", { corpo: { ops: [op("op-2")] } });
   assert.equal(altro.status, 201);
-  assert.notEqual(b.ops[1].autore, me, "senza cookie nasce una sessione nuova");
-  assert.equal(spaccaIdentitaOspite(String(b.ops[1].autore))?.linkId, linkId);
+  const opAltro = b.ops.find((o) => o.id === "op-2");
+  assert.notEqual(opAltro?.autore, me, "senza cookie nasce una sessione nuova");
+  assert.equal(spaccaIdentitaOspite(String(opAltro?.autore))?.linkId, linkId);
+  assert.equal(b.versioni.length, 2, "ogni sessione ospite ha la sua versione di sicurezza");
 });
 
 test("la lettura: le operazioni dopo il cursore, `me`, e agli ospiti SOLO i nomi — mai un identificativo interno", async () => {
