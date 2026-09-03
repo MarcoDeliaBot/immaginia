@@ -55,10 +55,23 @@ import {
   DialogTitle,
 } from "@/components/ui/dialog";
 
+import dynamic from "next/dynamic";
+
+// Il pannello delle SERIE apre solo al clic di un progetto con serie attiva
+// (voce 82: non paghi al primo carico ciò che usi dopo): next/dynamic con
+// ssr:false, l'idioma di casa (incarico 75, blocco errore dell'editor).
+const SeriePannello = dynamic(
+  () => import("@/features/serie/serie-pannello").then((m) => m.SeriePannello),
+  { ssr: false },
+);
 import { ProjectPagePreview } from "./project-page-preview";
 import { ThumbImg } from "./thumb-img";
-import { CardQuickActions } from "./card-quick-actions";
-import { SeriePannello } from "@/features/serie/serie-pannello";
+// Anche il menu rapido delle card arriva solo alla selezione: fuori dal
+// primo carico (voce 82).
+const CardQuickActions = dynamic(
+  () => import("./card-quick-actions").then((m) => m.CardQuickActions),
+  { ssr: false },
+);
 import { enDash } from "@/lib/i18n/en-dash";
 import { registraDizionarioExtra } from "@/lib/i18n/extra";
 
