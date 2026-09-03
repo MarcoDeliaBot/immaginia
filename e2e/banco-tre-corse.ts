@@ -172,6 +172,11 @@ export const preparaSchemaCollaborazione = async (base: NeonDatabase<Record<stri
       "createdAt" timestamp NOT NULL DEFAULT now()
     )
   `);
+  // Lo stesso indice della produzione (admin-migrations.ts, `project_member_unique`):
+  // e' quello su cui `upsertProjectMember` fa ON CONFLICT.
+  await base.execute(sql`
+    CREATE UNIQUE INDEX IF NOT EXISTS "project_member_unique" ON "project_member" ("projectId", "userId")
+  `);
   await base.execute(sql`
     CREATE TABLE IF NOT EXISTS "project_share_link" (
       "id" text PRIMARY KEY, "projectId" text NOT NULL, "userId" text NOT NULL,

@@ -10,9 +10,10 @@
 // `project.userId`. Duplicarlo creerebbe due verità sullo stesso fatto, e
 // prima o poi divergerebbero.
 // ─────────────────────────────────────────────────────────────────────────────
-import { sql } from "drizzle-orm";
+import { sql, type SQL } from "drizzle-orm";
 
 import { db } from "@/db/drizzle";
+import { getDbTx } from "@/db/drizzle-tx";
 import { rowsOf } from "@/lib/server/sql-rows";
 import {
   isProjectRole,
@@ -87,6 +88,40 @@ export const getProjectMembers = async (
   }
 };
 
+/**
+ * La chiave del lucchetto del PROGETTO (corsa 3, tranche 0 della 248, 3/9).
+ * La prendono in due: chi scrive operazioni (`collaboration.ts`, la rotta
+ * `/projects/:id/ops`) e chi cambia i membri, qui sotto. E' del progetto,
+ * non della persona: due progetti non si aspettano a vicenda.
+ */
+export const chiaveLucchettoProgetto = (projectId: string): string => `collab:${projectId}`;
+
+/**
+ * Una scrittura sui membri, sotto il lucchetto del progetto. Prima queste
+ * due scritture andavano con `db` (neon-http), cioe' su una connessione
+ * dove nessun lucchetto vale: una revoca poteva infilarsi fra la lettura del
+ * ruolo e l'INSERT di un'operazione, che poi restava nella storia.
+ * Stesso idioma di `contatti-store.ts` (`scriviSottoIlTetto`).
+ * Il contratto di questo file non cambia: guasto → `false`, mai un 500.
+ */
+const sottoIlLucchettoDelProgetto = async (
+  projectId: string,
+  scrivi: (tx: { execute: (q: SQL) => Promise<unknown> }) => Promise<void>,
+): Promise<boolean> => {
+  try {
+    const connessione = await getDbTx();
+    await connessione.transaction(async (tx) => {
+      await tx.execute(sql`
+        SELECT pg_advisory_xact_lock(hashtext(${chiaveLucchettoProgetto(projectId)}))
+      `);
+      await scrivi(tx);
+    });
+    return true;
+  } catch {
+    return false;
+  }
+};
+
 /** Aggiunge o aggiorna un membro. Idempotente sulla coppia progetto+persona. */
 export const upsertProjectMember = async ({
   projectId,
@@ -98,33 +133,26 @@ export const upsertProjectMember = async ({
   userId: string;
   role: ProjectRole;
   invitedBy: string | null;
-}): Promise<boolean> => {
-  try {
-    await db.execute(sql`
+}): Promise<boolean> =>
+  // Un cambio di ruolo e' una revoca parziale (editor → commenter): stesso lucchetto.
+  sottoIlLucchettoDelProgetto(projectId, async (tx) => {
+    await tx.execute(sql`
       INSERT INTO "project_member" ("id", "projectId", "userId", "role", "invitedBy")
       VALUES (${crypto.randomUUID()}, ${projectId}, ${userId}, ${role}, ${invitedBy})
       ON CONFLICT ("projectId", "userId") DO UPDATE SET "role" = EXCLUDED."role"
     `);
-    return true;
-  } catch {
-    return false;
-  }
-};
+  });
 
 export const removeProjectMember = async (
   projectId: string,
   userId: string,
-): Promise<boolean> => {
-  try {
-    await db.execute(sql`
+): Promise<boolean> =>
+  sottoIlLucchettoDelProgetto(projectId, async (tx) => {
+    await tx.execute(sql`
       DELETE FROM "project_member"
       WHERE "projectId" = ${projectId} AND "userId" = ${userId}
     `);
-    return true;
-  } catch {
-    return false;
-  }
-};
+  });
 
 export const getProjectStage = async (
   projectId: string,
