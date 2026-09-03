@@ -222,3 +222,104 @@ describe("corsa 1 · i premi alla cassa", () => {
     assert.equal(esiti.reduce((a, e) => a + e.mesi, 0), puri.TETTO_MESI_INVITI, "quaranta amici valgono dodici mesi, non uno di piu'");
   });
 });
+
+// ═══ CORSA 2 — LO SCONTO D'INVITO (voce 95: cinque amici al mese per codice) ═══
+
+describe("corsa 2 · lo sconto d'invito alla cassa", () => {
+  const CODICE = "INVITOX";
+  const TETTO = 5; // TETTO_INVITI_AL_MESE, letto dal modulo puro qui sotto
+
+  /** Quattro sconti gia' concessi questo mese a quel codice: ne resta UNO. */
+  const seminaQuattroGiaScontati = async () => {
+    for (let i = 0; i < TETTO - 1; i += 1) {
+      await banco.execute(sql`
+        INSERT INTO "premio_sconto" ("id", "codice", "userId") VALUES (${`gia-${i}`}, ${CODICE}, ${`amico-gia-${i}`})
+      `);
+    }
+  };
+  const scontiDelMeseDalBanco = async () =>
+    Number(
+      (
+        await guarda<{ n: number }>(
+          banco,
+          sql`SELECT COUNT(*)::int AS n FROM "premio_sconto" WHERE "codice" = ${CODICE} AND "at" >= date_trunc('month', now())`,
+        )
+      )[0]?.n ?? 0,
+    );
+  /** La decisione della cassa, com'e' nel prodotto: annuale, con uso, iscritto da 3 giorni. */
+  const decidiComeLaCassa = (usati: number) =>
+    sconti.scontoInvitoAnnuale({
+      periodicita: "annuale",
+      haUso: true,
+      iscrittoDaGiorni: 3,
+      scontiGiaUsatiQuestoMese: usati,
+    }).tipo === "sconto";
+
+  test("controllo positivo: il tetto e' cinque, e il banco ne vede quattro", async () => {
+    await seminaQuattroGiaScontati();
+    assert.equal(sconti.TETTO_INVITI_AL_MESE, TETTO);
+    assert.equal(await scontiDelMeseDalBanco(), TETTO - 1);
+    assert.equal(decidiComeLaCassa(TETTO - 1), true, "con quattro su cinque lo sconto va concesso");
+    assert.equal(decidiComeLaCassa(TETTO), false, "con cinque su cinque no");
+  });
+
+  test("IL ROSSO, riprodotto: quattro amici leggono «4 su 5» insieme e passano tutti", async () => {
+    await seminaQuattroGiaScontati();
+    // Due tempi, come nel prodotto: prima tutte le casse LEGGONO il conteggio,
+    // poi tutti i webhook SCRIVONO la riga (`registraScontoInvito`).
+    const letture = await Promise.all(Array.from({ length: PARALLELE }, () => scontiDelMeseDalBanco()));
+    const concessi = letture.map((usati) => decidiComeLaCassa(usati));
+    await Promise.all(
+      concessi.map((ok, i) =>
+        ok
+          ? banco.execute(sql`
+              INSERT INTO "premio_sconto" ("id", "codice", "userId")
+              VALUES (${`vecchio-${i}`}, ${CODICE}, ${`amico-nuovo-${i}`})
+              ON CONFLICT ("userId") DO NOTHING
+            `)
+          : Promise.resolve(),
+      ),
+    );
+    const totale = await scontiDelMeseDalBanco();
+    console.log(`[corsa 2] ROSSO riprodotto: parallele=${PARALLELE} letture=[${letture.join(",")}] concessi=${concessi.filter(Boolean).length} totale_del_mese=${totale} (tetto ${TETTO})`);
+    assert.ok(totale > TETTO, `la forma vecchia doveva sfondare il tetto e non l'ha fatto (${totale} su ${TETTO}): il banco non misura la corsa`);
+  });
+
+  test(`IL VERDE: ${PARALLELE} amici insieme, con la funzione di PRODUZIONE, uno solo passa`, async () => {
+    await seminaQuattroGiaScontati();
+    const esiti = await Promise.all(
+      Array.from({ length: PARALLELE }, (_, i) =>
+        premi.prenotaScontoInvito(CODICE, `amico-nuovo-${i}`, decidiComeLaCassa),
+      ),
+    );
+    const concessi = esiti.filter((e) => e.concesso).length;
+    const totale = await scontiDelMeseDalBanco();
+    console.log(`[corsa 2] VERDE: parallele=${PARALLELE} concessi=${concessi} totale_del_mese=${totale} (tetto ${TETTO})`);
+    assert.equal(concessi, 1, "un solo sconto: l'unico slot rimasto");
+    assert.equal(totale, TETTO, "il mese chiude esattamente al tetto");
+    assert.ok(esiti.find((e) => e.concesso)?.id, "la riga concessa ha il suo id per la scadenza");
+  });
+
+  test("uno sconto per persona, per sempre: l'indice unico decide anche sotto lucchetto", async () => {
+    const primo = await premi.prenotaScontoInvito(CODICE, "amico-uno", decidiComeLaCassa);
+    const secondo = await premi.prenotaScontoInvito(CODICE, "amico-uno", decidiComeLaCassa);
+    assert.equal(primo.concesso, true);
+    assert.equal(secondo.concesso, false, "la stessa persona non prende due sconti");
+    assert.equal(await conta(banco, "premio_sconto"), 1);
+  });
+
+  test("la cassa scade: la riga si toglie e lo slot del mese torna al codice", async () => {
+    await seminaQuattroGiaScontati();
+    const p = await premi.prenotaScontoInvito(CODICE, "amico-che-ci-ripensa", decidiComeLaCassa);
+    assert.equal(p.concesso, true);
+    assert.equal(await scontiDelMeseDalBanco(), TETTO, "al tetto");
+    assert.equal(await premi.annullaPrenotazioneSconto(p.id), true);
+    assert.equal(await scontiDelMeseDalBanco(), TETTO - 1, "lo slot e' tornato");
+    assert.equal(await premi.annullaPrenotazioneSconto(p.id), false, "una seconda scadenza non trova niente");
+    // E il webhook che arriva DOPO la prenotazione (pagamento vero) non duplica.
+    const q = await premi.prenotaScontoInvito(CODICE, "amico-che-paga", decidiComeLaCassa);
+    assert.equal(q.concesso, true);
+    await premi.registraScontoInvito(CODICE, "amico-che-paga");
+    assert.equal(await scontiDelMeseDalBanco(), TETTO, "registraScontoInvito dopo la prenotazione e' un no-op");
+  });
+});

@@ -209,6 +209,8 @@ const app = new Hono()
     let mesiPremio = 0;
     /** Il riferimento provvisorio della spesa prenotata: il webhook lo conferma, la scadenza lo libera. */
     let premioPrenotazione: string | null = null;
+    /** L'id della riga di sconto prenotata (corsa 2): la scadenza della cassa la toglie. */
+    let invitoPrenotazione: string | null = null;
     // VOCE 95: il codice di chi ha invitato, se lo sconto dell'invito parte.
     // Viaggia nei metadata fino al webhook, che consuma uno dei cinque slot
     // mensili DEL CODICE al pagamento — non alla cassa, perche' un carrello
@@ -317,28 +319,44 @@ const app = new Hono()
         const { scontoInvitoAnnuale, SCONTO_INVITO_PERCENTUALE } = await import(
           "@/features/premi/sconti"
         );
-        const { usoInvito, giorniDiIscrizione, scontiDelMese } = await import(
+        const { usoInvito, giorniDiIscrizione, prenotaScontoInvito, annullaPrenotazioneSconto } = await import(
           "@/lib/server/premi"
         );
         const uso = await usoInvito(auth.token.id);
         if (uso) {
           const giorni = await giorniDiIscrizione(auth.token.id);
-          const decisioneInvito = scontoInvitoAnnuale({
-            periodicita,
-            haUso: true,
-            iscrittoDaGiorni: giorni ?? Number.POSITIVE_INFINITY,
-            scontiGiaUsatiQuestoMese: await scontiDelMese(uso.codice),
-          });
-          if (decisioneInvito.tipo === "sconto") {
-            const coupon = await stripe.coupons.create({
-              percent_off: SCONTO_INVITO_PERCENTUALE,
-              duration: "once",
-              max_redemptions: 1,
-              name: "Invito Immaginia — 2 mesi extra sull'annuale",
-              metadata: { userId: auth.token.id, codice: uso.codice },
-            });
-            sconto = [{ coupon: coupon.id }];
-            codiceInvito = uso.codice;
+          // ── ⚠️ CORSA 2 (tranche 0 della 248, 3/9): `scontiDelMese` si leggeva
+          // qui, fuori da ogni transazione, e la riga la scriveva il webhook
+          // dopo Stripe. Cinque amici alle casse insieme leggevano tutti «4 su
+          // 5». Adesso `prenotaScontoInvito` conta e scrive nello stesso
+          // lucchetto — la chiave e' il CODICE, che e' cio' che ha il tetto — e
+          // la regola `scontoInvitoAnnuale` resta pura: viene solo chiamata
+          // dentro il lucchetto, col conteggio letto li'.
+          const prenotazioneInvito = await prenotaScontoInvito(uso.codice, auth.token.id, (usati) =>
+            scontoInvitoAnnuale({
+              periodicita,
+              haUso: true,
+              iscrittoDaGiorni: giorni ?? Number.POSITIVE_INFINITY,
+              scontiGiaUsatiQuestoMese: usati,
+            }).tipo === "sconto",
+          );
+          if (prenotazioneInvito.concesso) {
+            try {
+              const coupon = await stripe.coupons.create({
+                percent_off: SCONTO_INVITO_PERCENTUALE,
+                duration: "once",
+                max_redemptions: 1,
+                name: "Invito Immaginia — 2 mesi extra sull'annuale",
+                metadata: { userId: auth.token.id, codice: uso.codice },
+              });
+              sconto = [{ coupon: coupon.id }];
+              codiceInvito = uso.codice;
+              invitoPrenotazione = prenotazioneInvito.id;
+            } catch (e) {
+              // Il buono non e' nato: lo slot del mese torna al codice ADESSO.
+              await annullaPrenotazioneSconto(prenotazioneInvito.id);
+              throw e;
+            }
           }
         }
       }
@@ -438,6 +456,7 @@ const app = new Hono()
       // VOCE 95: solo se lo sconto dell'invito e' davvero partito. Il webhook
       // legge questa chiave per consumare uno dei cinque slot del mese.
       ...(codiceInvito ? { invitoSconto: codiceInvito } : {}),
+      ...(invitoPrenotazione ? { invitoPrenotazione } : {}),
     };
 
     // ── ⚠️ UN PAGAMENTO CHE NON SI APRE DEVE DIRE PERCHÉ (10/8) ──────────────
@@ -1237,6 +1256,18 @@ const app = new Hono()
         // quando Stripe dice che quella sessione non si paghera' piu'. Tocca
         // SOLO righe provvisorie: una spesa confermata ha un altro riferimento.
         const scaduta = event.data.object as Stripe.Checkout.Session;
+        // E lo stesso per lo sconto d'invito (corsa 2): la riga prenotata alla
+        // cassa si toglie, e lo slot del mese torna al codice.
+        const idSconto = scaduta?.metadata?.invitoPrenotazione ?? null;
+        if (idSconto) {
+          try {
+            const { annullaPrenotazioneSconto } = await import("@/lib/server/premi");
+            const tolta = await annullaPrenotazioneSconto(idSconto);
+            console.log(`[premi] cassa scaduta: sconto d'invito ${tolta ? "liberato" : "gia' assente"}`, idSconto);
+          } catch (e) {
+            console.error("[premi] sconto d'invito NON liberato alla scadenza:", idSconto, e);
+          }
+        }
         const riferimento = scaduta?.metadata?.premioPrenotazione ?? null;
         if (riferimento) {
           try {

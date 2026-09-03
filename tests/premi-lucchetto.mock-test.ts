@@ -201,3 +201,100 @@ test("sotto il saldo si scrive, con i mesi decisi e un riferimento provvisorio",
   assert.ok(ins[0].testo.includes("prenotazione:"), "il riferimento non e' provvisorio");
   assert.ok(ins[0].testo.includes(PERSONA));
 });
+
+// ═══ CORSA 2 — LO SCONTO D'INVITO: LA STESSA MANO, LA CHIAVE DEL CODICE ══════
+
+/** Come `conTransazione`, ma per `prenotaScontoInvito`: il conteggio del mese lo sceglie la prova. */
+const conTransazioneInvito = async (usati: number, caso: string) => {
+  M.reset();
+  const registro: Registro = { istruzioni: [], transazioni: 0, fuoriTransazione: [] };
+  M.module(DRIZZLE, {
+    namedExports: {
+      db: {
+        execute: async (q: unknown): Promise<Righe> => {
+          registro.fuoriTransazione.push(testoSql(q));
+          return { rows: [] };
+        },
+      },
+      risolviConnessione: () => "finto",
+    },
+  });
+  M.module(DRIZZLE_TX, {
+    namedExports: {
+      getDbTx: async () => ({
+        transaction: async (corpo: (tx: unknown) => Promise<unknown>) => {
+          registro.transazioni += 1;
+          const maniglia = { nome: `tx-${registro.transazioni}` };
+          const tx = {
+            ...maniglia,
+            execute: async (q: unknown): Promise<Righe> => {
+              const testo = testoSql(q);
+              registro.istruzioni.push({ maniglia, testo });
+              if (/SELECT COUNT/i.test(testo)) return { rows: [{ n: usati }] };
+              if (/INSERT INTO "premio_sconto"/i.test(testo)) return { rows: [{ id: "x" }] };
+              return { rows: [] };
+            },
+          };
+          return corpo(tx);
+        },
+        execute: async () => ({ rows: [] }),
+      }),
+      chiudiDbTx: async () => {},
+    },
+  });
+  const modulo = (await import(`${PREMI}?caso=invito-${caso}`)) as {
+    prenotaScontoInvito: (
+      codice: string,
+      userId: string,
+      decidi: (usati: number) => boolean,
+    ) => Promise<{ concesso: boolean; id: string | null }>;
+  };
+  return { prenota: modulo.prenotaScontoInvito, registro };
+};
+
+const CODICE = "INVITOX";
+const sottoIlTetto = (usati: number) => usati < 5;
+
+test("invito: la prima istruzione e' il lock, con la chiave del CODICE (e' lui che ha il tetto)", async () => {
+  const { prenota, registro } = await conTransazioneInvito(4, "lock");
+  const esito = await prenota(CODICE, "amico-1", sottoIlTetto);
+  assert.equal(esito.concesso, true);
+  const prima = registro.istruzioni[0]?.testo ?? "";
+  assert.match(prima, /pg_advisory_xact_lock/i, `la prima istruzione non e' il lock: «${prima.slice(0, 80)}»`);
+  assert.ok(prima.includes(CODICE), "la chiave del lock non contiene il codice");
+  assert.match(prima, /premi:invito:/, "la chiave non e' nello spazio dei nomi dello sconto d'invito");
+  assert.equal(prima.includes("amico-1"), false, "la chiave e' della PERSONA: due amici dello stesso codice non si aspetterebbero");
+});
+
+test("invito: conteggio e scrittura DOPO il lock, sulla STESSA transazione, niente da neon-http", async () => {
+  const { prenota, registro } = await conTransazioneInvito(4, "ordine");
+  await prenota(CODICE, "amico-1", sottoIlTetto);
+  const posizione = (schema: RegExp) => registro.istruzioni.findIndex((i) => schema.test(i.testo));
+  const lock = posizione(/pg_advisory_xact_lock/i);
+  const conteggio = posizione(/SELECT COUNT/i);
+  const inserimento = posizione(/INSERT INTO "premio_sconto"/i);
+  assert.ok(lock >= 0 && conteggio >= 0 && inserimento >= 0);
+  assert.ok(lock < conteggio, "il lock arriva dopo il conteggio: non protegge niente");
+  assert.ok(conteggio < inserimento, "si scrive prima di aver contato");
+  assert.equal(new Set(registro.istruzioni.map((i) => i.maniglia)).size, 1);
+  assert.equal(registro.transazioni, 1);
+  assert.deepEqual(registro.fuoriTransazione.filter((t) => /premio_/i.test(t)), []);
+});
+
+test("invito: al tetto si conta dentro il lock e NON si scrive", async () => {
+  const { prenota, registro } = await conTransazioneInvito(5, "tetto");
+  const esito = await prenota(CODICE, "amico-6", sottoIlTetto);
+  assert.equal(esito.concesso, false);
+  assert.equal(esito.id, null);
+  assert.equal(registro.istruzioni.filter((i) => /INSERT INTO/i.test(i.testo)).length, 0, "al tetto e' partita una INSERT lo stesso");
+});
+
+test("invito: la scrittura porta il codice e la persona, e l'id torna alla cassa", async () => {
+  const { prenota, registro } = await conTransazioneInvito(0, "sotto");
+  const esito = await prenota(CODICE, "amico-2", sottoIlTetto);
+  assert.equal(esito.concesso, true);
+  assert.ok(esito.id, "senza id la scadenza non saprebbe cosa togliere");
+  const ins = registro.istruzioni.filter((i) => /INSERT INTO "premio_sconto"/i.test(i.testo));
+  assert.equal(ins.length, 1);
+  assert.ok(ins[0].testo.includes(CODICE) && ins[0].testo.includes("amico-2"));
+});
