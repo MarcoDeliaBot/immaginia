@@ -80,4 +80,11 @@ export const enCollab = {
   "collab.diffObjects": "Objects on this page",
   "collab.diffNothing": "Nothing changed on this page.",
   "collab.compareError": "The comparison could not be loaded.",
+  "collab.role.editor": "Can edit",
+  "collab.editorOff": "Editable sharing is not enabled yet: the link was not created.",
+  "collab.editorPro": "Creating an editable link requires a Pro or Ultra plan.",
+  "collab.lastUsed": "last used",
+  "collab.neverUsed": "never used",
+  "collab.downgrade": "Make view-only",
+  "collab.noExpiry": "does not expire",
 } as const;

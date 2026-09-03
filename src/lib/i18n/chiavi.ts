@@ -29,6 +29,7 @@ import type { enMcp } from "./en-mcp";
 import type { enSocial } from "./en-social";
 import type { enDash } from "./en-dash";
 import type { enCollab } from "./en-collab";
+import type { enOspite } from "./en-ospite";
 import type { enBoard } from "./en-board";
 import type { enBrandKit } from "./en-brandkit";
 import type { enTodo } from "./en-todo";
@@ -59,6 +60,7 @@ export type TranslationKey =
   | keyof typeof enSocial
   | keyof typeof enDash
   | keyof typeof enCollab
+  | keyof typeof enOspite
   | keyof typeof enBoard
   | keyof typeof enBrandKit
   | keyof typeof enTodo

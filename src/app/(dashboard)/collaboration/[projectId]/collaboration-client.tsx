@@ -37,6 +37,7 @@ type ShareLink = {
   role: string;
   expiresAt: string;
   revokedAt: string | null;
+  lastUsedAt?: string | null;
   createdAt: string;
 };
 type ReviewComment = {
@@ -108,13 +109,38 @@ export const CollaborationClient = () => {
           body: JSON.stringify({ role, expiresDays: days }),
         },
       );
-      if (!response.ok) throw new Error();
+      if (!response.ok) {
+        // VOCE 248: il no del server ha un nome — l'interruttore spento o il
+        // piano — e va detto con le sue parole, non con «errore».
+        const { error } = (await response.json().catch(() => ({}))) as { error?: string };
+        if (error === "editor-links-off") { toast.error(t("collab.editorOff")); return; }
+        if (error === "plan-required") { toast.error(t("collab.editorPro")); return; }
+        throw new Error();
+      }
       const json = await response.json();
       await navigator.clipboard?.writeText(json.url);
       toast.success(t("review.linkCreated"));
       await load();
     } catch {
       toast.error(t("review.linkError"));
+    } finally {
+      setBusy(null);
+    }
+  };
+
+  // VOCE 248: il declassamento cambia SOLO il ruolo della riga — «revoca e
+  // ricrea» cambierebbe il link a tutti. Per l'ospite e' immediato.
+  const declassa = async (id: string) => {
+    setBusy(id);
+    try {
+      const response = await fetch(
+        `/api/collaboration/projects/${encodeURIComponent(projectId)}/links/${encodeURIComponent(id)}`,
+        { method: "PATCH", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ role: "viewer" }) },
+      );
+      if (!response.ok) throw new Error();
+      await load();
+    } catch {
+      toast.error(t("collab.error"));
     } finally {
       setBusy(null);
     }
@@ -249,13 +275,13 @@ export const CollaborationClient = () => {
       <section className="space-y-4 rounded-2xl border bg-card p-5 md:p-6">
         <div><h2 className="flex items-center gap-2 text-xl font-bold"><Link2 className="size-5 text-marchio-testo" />{t("collab.privateLinks")}</h2><p className="mt-1 text-sm text-muted-foreground">{t("collab.privateLinksDesc")}</p></div>
         <div className="grid gap-2 sm:grid-cols-[1fr_1fr_auto]">
-          <select value={role} onChange={(e) => setRole(e.target.value)} className="h-11 rounded-xl border bg-card px-3"><option value="viewer">{t("collab.role.viewer")}</option><option value="commenter">{t("collab.role.commenter")}</option><option value="approver">{t("collab.role.approver")}</option></select>
+          <select value={role} onChange={(e) => setRole(e.target.value)} className="h-11 rounded-xl border bg-card px-3"><option value="viewer">{t("collab.role.viewer")}</option><option value="commenter">{t("collab.role.commenter")}</option><option value="approver">{t("collab.role.approver")}</option><option value="editor">{t("collab.role.editor")}</option></select>
           <select value={days} onChange={(e) => setDays(Number(e.target.value))} className="h-11 rounded-xl border bg-card px-3"><option value={7}>7 {t("collab.days")}</option><option value={14}>14 {t("collab.days")}</option><option value={30}>30 {t("collab.days")}</option><option value={90}>90 {t("collab.days")}</option></select>
           <button data-testid="collab-create-link" onClick={() => void createLink()} disabled={busy === "create"} className="inline-flex h-11 items-center justify-center gap-2 rounded-xl bg-primary px-4 font-semibold text-primary-foreground disabled:opacity-50">{busy === "create" ? <Loader2 className="size-4 animate-spin" /> : <Copy className="size-4" />}{t("collab.createCopy")}</button>
         </div>
         {data.links.length > 0 && <ul className="divide-y rounded-xl border">{data.links.map((link) => {
           const active = !link.revokedAt && new Date(link.expiresAt) > new Date();
-          return <li key={link.id} className="flex flex-wrap items-center gap-3 p-3 text-sm"><span className={cn("size-2 rounded-full", active ? "bg-emerald-500" : "bg-muted-foreground/30")} /><span className="font-medium">{t(`collab.role.${link.role}` as any)}</span><span className="text-muted-foreground"><Clock3 className="mr-1 inline size-3.5" />{date(link.expiresAt)}</span><span className="ml-auto text-xs text-muted-foreground">{active ? t("collab.active") : t("collab.inactive")}</span>{active && <button aria-label={t("collab.revoke")} disabled={busy === link.id} onClick={() => void revoke(link.id)} className="grid size-9 place-items-center rounded-lg text-red-600 hover:bg-red-500/10"><Trash2 className="size-4" /></button>}</li>;
+          return <li key={link.id} className="flex flex-wrap items-center gap-3 p-3 text-sm"><span className={cn("size-2 rounded-full", active ? "bg-emerald-500" : "bg-muted-foreground/30")} /><span className="font-medium">{t(`collab.role.${link.role}` as any)}</span><span className="text-muted-foreground"><Clock3 className="mr-1 inline size-3.5" />{link.role === "editor" ? t("collab.noExpiry") : date(link.expiresAt)}</span>{link.role === "editor" && <span className="text-xs text-muted-foreground" data-testid="collab-ultimo-uso">{link.lastUsedAt ? `${t("collab.lastUsed")}: ${date(link.lastUsedAt)}` : t("collab.neverUsed")}</span>}{active && link.role === "editor" && <button type="button" data-testid="collab-declassa" disabled={busy === link.id} onClick={() => void declassa(link.id)} className="rounded-lg border px-2 py-1 text-xs font-semibold">{t("collab.downgrade")}</button>}<span className="ml-auto text-xs text-muted-foreground">{active ? t("collab.active") : t("collab.inactive")}</span>{active && <button aria-label={t("collab.revoke")} disabled={busy === link.id} onClick={() => void revoke(link.id)} className="grid size-9 place-items-center rounded-lg text-red-600 hover:bg-red-500/10"><Trash2 className="size-4" /></button>}</li>;
         })}</ul>}
       </section>
 
