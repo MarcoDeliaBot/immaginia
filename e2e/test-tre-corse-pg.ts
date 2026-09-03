@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import test, { after, before, beforeEach, describe } from "node:test";
-import { sql } from "drizzle-orm";
+import { Param, SQL, sql, StringChunk, type SQLChunk } from "drizzle-orm";
 import type { NeonDatabase } from "drizzle-orm/neon-serverless";
 
 import {
@@ -8,8 +8,10 @@ import {
   chiudiBanco,
   conta,
   guarda,
+  preparaSchemaCollaborazione,
   preparaSchemaPremi,
   seminaAmiciPaganti,
+  svuotaCollaborazione,
   svuotaPremi,
 } from "./banco-tre-corse";
 
@@ -321,5 +323,215 @@ describe("corsa 2 · lo sconto d'invito alla cassa", () => {
     assert.equal(q.concesso, true);
     await premi.registraScontoInvito(CODICE, "amico-che-paga");
     assert.equal(await scontiDelMeseDalBanco(), TETTO, "registraScontoInvito dopo la prenotazione e' un no-op");
+  });
+});
+
+// ═══ CORSA 3 — I PERMESSI DELLE OPERAZIONI (collaboration.ts, rotta /ops) ═════
+//
+// Qui la corsa e' fra CHI SCRIVE un'operazione e CHI REVOCA il suo ruolo. La
+// forma vecchia leggeva il ruolo con `db` (neon-http, un'altra connessione) e
+// scriveva l'INSERT diciotto righe dopo: una revoca in mezzo trovava
+// l'operazione gia' nella storia. La cura: ruolo e INSERT nella STESSA
+// transazione, sotto il lucchetto `collab:<progetto>`, che anche
+// `removeProjectMember` (project-team.ts) prende.
+//
+// La misura e' DETERMINISTICA: la transazione della rotta viene PARCHEGGIATA
+// subito dopo la lettura del ruolo (una barriera nella `getDbTx` iniettata),
+// la revoca parte mentre e' parcheggiata, e si guarda chi finisce prima.
+
+describe("corsa 3 · i permessi delle operazioni sotto il lucchetto del progetto", () => {
+  const SEGRETO = "prova-locale-corsa-3-non-per-produzione";
+  const COOKIE = "authjs.session-token";
+  const PADRONE = "padrone-248";
+  const REDATTORE = "redattore-248";
+  const COMMENTATORE = "commentatore-248";
+  const PROGETTO = "prog-248";
+  const VIA = `/collaboration/projects/${PROGETTO}/ops`;
+
+  type Collab = typeof import("../src/app/api/[[...route]]/collaboration");
+  type Team = typeof import("../src/lib/server/project-team");
+  type Jwt = typeof import("@auth/core/jwt");
+  type AuthJs = typeof import("@hono/auth-js");
+  type HonoMod = typeof import("hono");
+  let collab: Collab;
+  let team: Team;
+  let jwt: Jwt;
+  let authJs: AuthJs;
+  let hono: HonoMod;
+
+  const testoSql = (q: unknown): string => {
+    const render = (c: SQLChunk): string =>
+      typeof c === "string"
+        ? c
+        : c instanceof StringChunk
+        ? c.value.join("")
+        : c instanceof SQL
+          ? c.queryChunks.map(render).join("")
+          : c instanceof Param
+            ? String(c.value)
+            : "?";
+    return q instanceof SQL ? render(q) : String(q);
+  };
+
+  /**
+   * L'app con la rotta VERA di produzione sul banco: `db` e `getDbTx` sono il
+   * Postgres di questo banco; la `barriera`, se c'e', parcheggia la
+   * transazione appena letto `project_member`.
+   */
+  const apri = (barriera?: { arrivato: () => void; via: Promise<void> }) => {
+    const getDbTx = async () => ({
+      transaction: <T>(corpo: (tx: { execute: (q: SQL) => Promise<unknown> }) => Promise<T>) =>
+        banco.transaction(async (tx) =>
+          corpo({
+            execute: async (q: SQL) => {
+              const r = await tx.execute(q);
+              if (barriera && /FROM "project_member"/i.test(testoSql(q))) {
+                barriera.arrivato();
+                await barriera.via;
+              }
+              return r;
+            },
+          }),
+        ),
+    });
+    return new hono.Hono()
+      .use("*", authJs.initAuthConfig(() => ({ secret: SEGRETO, providers: [], session: { strategy: "jwt" as const } })))
+      .route("/collaboration", collab.creaApp({ db: banco, ensureTables: async () => {}, getDbTx }));
+  };
+  const cookieDi = async (chi: string) =>
+    `${COOKIE}=${await jwt.encode({ token: { sub: chi, id: chi, name: chi }, secret: SEGRETO, salt: COOKIE, maxAge: 3600 })}`;
+  let ip = 0;
+  const consegna = async (app: ReturnType<typeof apri>, chi: string, id: string) =>
+    app.request(VIA, {
+      method: "POST",
+      headers: {
+        cookie: await cookieDi(chi),
+        "x-forwarded-for": `203.0.113.${++ip % 250}`,
+        host: "localhost",
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify({ ops: [{ id, clock: 1, oggetto: "obj_1", campo: "left", valore: 42 }] }),
+    });
+  const opsScritte = async () => conta(banco, "project_ops");
+  const ruoloDalBanco = async (chi: string) =>
+    (await guarda<{ role: string }>(banco, sql`SELECT "role" FROM "project_member" WHERE "projectId" = ${PROGETTO} AND "userId" = ${chi}`))[0]?.role ?? null;
+  const dormi = (ms: number) => new Promise<void>((r) => setTimeout(r, ms));
+
+  before(async () => {
+    await preparaSchemaCollaborazione(banco);
+    collab = await import("../src/app/api/[[...route]]/collaboration");
+    team = await import("../src/lib/server/project-team");
+    jwt = await import("@auth/core/jwt");
+    authJs = await import("@hono/auth-js");
+    hono = await import("hono");
+  });
+
+  beforeEach(async () => {
+    await svuotaCollaborazione(banco);
+    await banco.execute(sql`
+      INSERT INTO "project" ("id", "name", "userId", "json", "height", "width")
+      VALUES (${PROGETTO}, 'Progetto 248', ${PADRONE}, '{}', 100, 100)
+    `);
+    await banco.execute(sql`
+      INSERT INTO "project_member" ("id", "projectId", "userId", "role")
+      VALUES ('m-red', ${PROGETTO}, ${REDATTORE}, 'editor'), ('m-com', ${PROGETTO}, ${COMMENTATORE}, 'commenter')
+    `);
+  });
+
+  test("controllo positivo: la rotta vera scrive per il redattore, respinge il commentatore, e dopo la revoca non conosce piu' il redattore", async () => {
+    const app = apri();
+    assert.equal((await consegna(app, REDATTORE, "op-1")).status, 201);
+    assert.equal(await opsScritte(), 1);
+    assert.equal((await consegna(app, COMMENTATORE, "op-2")).status, 403);
+    assert.equal(await opsScritte(), 1);
+    assert.equal(await team.removeProjectMember(PROGETTO, REDATTORE), true, "la revoca di produzione, sul banco");
+    assert.equal(await ruoloDalBanco(REDATTORE), null);
+    const dopo = await consegna(app, REDATTORE, "op-3");
+    assert.equal(dopo.status, 404, "revocato: il progetto non esiste piu' per lui");
+    assert.deepEqual(await dopo.json(), { error: "not-found" });
+    assert.equal(await opsScritte(), 1, "ZERO righe nuove dopo la revoca");
+  });
+
+  test("IL ROSSO, riprodotto: ruolo letto fuori dalla transazione, revoca in mezzo, e l'operazione entra nella storia lo stesso", async () => {
+    // La forma vecchia, sullo stesso banco: (1) ruolo con una lettura sciolta,
+    // (2) la revoca, (3) l'INSERT deciso al passo 1.
+    const ruolo = await ruoloDalBanco(REDATTORE);
+    assert.equal(ruolo, "editor");
+    await banco.execute(sql`DELETE FROM "project_member" WHERE "projectId" = ${PROGETTO} AND "userId" = ${REDATTORE}`);
+    if (ruolo === "editor") {
+      await banco.execute(sql`
+        INSERT INTO "project_ops" ("id", "projectId", "autore", "clock", "oggetto", "campo", "valore")
+        VALUES ('op-vecchia', ${PROGETTO}, ${REDATTORE}, 1, 'obj_1', 'left', '42') ON CONFLICT ("id") DO NOTHING
+      `);
+    }
+    const scritte = await opsScritte();
+    console.log(`[corsa 3] ROSSO riprodotto: ruolo_letto=${ruolo} ruolo_al_momento_della_scrittura=${await ruoloDalBanco(REDATTORE)} ops_scritte=${scritte}`);
+    assert.equal(scritte, 1, "la forma vecchia doveva far entrare l'operazione dopo la revoca: il banco non misura la corsa");
+  });
+
+  test("IL VERDE: la revoca ASPETTA la scrittura in corso, e la richiesta successiva e' respinta senza righe", async () => {
+    let arrivato!: () => void;
+    let via!: () => void;
+    const barriera = {
+      arrivato: () => arrivato(),
+      via: new Promise<void>((r) => { via = r; }),
+    };
+    const parcheggiata = new Promise<void>((r) => { arrivato = r; });
+    const app = apri(barriera);
+    const ordine: string[] = [];
+
+    const scrittura = consegna(app, REDATTORE, "op-in-corso").then((r) => { ordine.push("scrittura"); return r; });
+    await parcheggiata; // il ruolo e' letto, la transazione e' aperta e ferma
+    const revoca = team.removeProjectMember(PROGETTO, REDATTORE).then((ok) => { ordine.push("revoca"); return ok; });
+    const chiPrima = await Promise.race([revoca.then(() => "revoca" as const), dormi(400).then(() => "nessuno" as const)]);
+    console.log(`[corsa 3] VERDE: con la transazione parcheggiata dopo il ruolo, in 400 ms ha finito: ${chiPrima}`);
+    // ⚠️ Si rilascia PRIMA di asserire: se l'asserzione fallisce (controprova
+    // col lucchetto tolto) la transazione parcheggiata resterebbe aperta,
+    // terrebbe una connessione del pool e bloccherebbe la corsa intera
+    // (misurato il 3/9: la prova andava uccisa a mano).
+    via();
+    assert.equal(chiPrima, "nessuno", "la revoca NON deve passare mentre la scrittura tiene il lucchetto");
+    const [risposta, ok] = await Promise.all([scrittura, revoca]);
+    assert.equal(risposta.status, 201, "la scrittura iniziata prima della revoca si completa (e' la regola: consegnate prima, restano)");
+    assert.equal(ok, true);
+    assert.deepEqual(ordine, ["scrittura", "revoca"], "la revoca finisce DOPO la scrittura che ha aspettato");
+    assert.equal(await opsScritte(), 1);
+    assert.equal(await ruoloDalBanco(REDATTORE), null);
+    const dopo = await consegna(app, REDATTORE, "op-dopo");
+    assert.equal(dopo.status, 404);
+    assert.equal(await opsScritte(), 1, "dopo la revoca: ZERO righe nuove");
+  });
+
+  test(`IL VERDE in parallelo: ${PARALLELE} consegne e una revoca insieme — ogni riga scritta ha un 201, ogni 404 ha zero righe`, async () => {
+    const app = apri();
+    const [esiti, ok] = await Promise.all([
+      Promise.all(Array.from({ length: PARALLELE }, (_, i) => consegna(app, REDATTORE, `op-par-${i}`))),
+      team.removeProjectMember(PROGETTO, REDATTORE),
+    ]);
+    assert.equal(ok, true);
+    const stati = esiti.map((r) => r.status);
+    const accettate = stati.filter((s) => s === 201).length;
+    const scritte = await opsScritte();
+    console.log(`[corsa 3] VERDE parallelo: stati=[${stati.join(",")}] accettate=${accettate} ops_scritte=${scritte}`);
+    assert.ok(stati.every((s) => s === 201 || s === 404), `stati inattesi: ${stati.join(",")}`);
+    assert.equal(scritte, accettate, "nella storia ci sono ESATTAMENTE le operazioni che hanno avuto un 201");
+    assert.equal(await ruoloDalBanco(REDATTORE), null);
+    assert.equal((await consegna(app, REDATTORE, "op-tardi")).status, 404);
+    assert.equal(await opsScritte(), accettate);
+  });
+
+  test("il cambio di ruolo e' una revoca parziale: editor → commenter, e la scrittura successiva e' 403", async () => {
+    const app = apri();
+    assert.equal((await consegna(app, REDATTORE, "op-prima")).status, 201);
+    assert.equal(await team.upsertProjectMember({ projectId: PROGETTO, userId: REDATTORE, role: "commenter", invitedBy: PADRONE }), true);
+    const dopo = await consegna(app, REDATTORE, "op-dopo");
+    assert.equal(dopo.status, 403);
+    assert.equal(await opsScritte(), 1);
+  });
+
+  test("il padrone scrive senza riga di appartenenza: il lucchetto non lo tiene fuori", async () => {
+    const app = apri();
+    assert.equal((await consegna(app, PADRONE, "op-padrone")).status, 201);
+    assert.equal(await opsScritte(), 1);
   });
 });
