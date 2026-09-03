@@ -1,11 +1,8 @@
 import { createHash, randomBytes } from "node:crypto";
 
 import { z } from "zod";
-<<<<<<< HEAD
 import { Hono } from "hono";
-=======
 import { Hono, type Context } from "hono";
->>>>>>> origin/claude/248-implementazione
 import { and, asc, desc, eq, gt, isNull, sql, type SQL } from "drizzle-orm";
 import type { PgDatabase, PgQueryResultHKT } from "drizzle-orm/pg-core";
 import { verifyAuth } from "@hono/auth-js";
