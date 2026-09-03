@@ -12,6 +12,14 @@ import { zValidator } from "@hono/zod-validator";
 import { db as dbProduzione } from "@/db/drizzle";
 import { getDbTx as getDbTxProduzione } from "@/db/drizzle-tx";
 import { chiaveLucchettoProgetto } from "@/lib/server/project-team";
+import { condivisioneModificabileOra } from "@/lib/server/finestra-condivisione";
+import { PianoNonDisponibileError, pianoDiAffidabile } from "@/lib/server/abbonamento";
+import { pianoPagante, type Piano } from "@/features/subscriptions/piani";
+import {
+  ERRORE_LINK_EDITOR_SPENTO,
+  ERRORE_PIANO_NON_LEGGIBILE,
+  ERRORE_PIANO_RICHIESTO,
+} from "@/features/collaborazione/finestra";
 import {
   projectOps,
   projectPresence,
@@ -84,18 +92,37 @@ export type DipendenzeCollaborazione = {
   getDbTx?: () => Promise<{
     transaction: <T>(corpo: (tx: { execute: (q: SQL) => Promise<unknown> }) => Promise<T>) => Promise<T>;
   }>;
+  /**
+   * L'interruttore della finestra (voce 248, decisione di Marco del 2/9):
+   * in produzione legge `app_setting`; nasce SPENTO. Vedi `finestra.ts`.
+   */
+  condivisioneModificabile?: () => Promise<boolean>;
+  /**
+   * Il piano PAGANTE del proprietario, per il cancello del link `editor`.
+   * In produzione `pianoPagante(await pianoDiAffidabile(...))`; lancia
+   * `PianoNonDisponibileError` quando il database non risponde — che NON
+   * e' «gratis»: la rotta risponde 503, non 403.
+   */
+  pianoDelProprietario?: (userId: string, email?: string | null) => Promise<Piano>;
 };
+
+const pianoDelProprietarioVero = async (userId: string, email?: string | null): Promise<Piano> =>
+  pianoPagante(await pianoDiAffidabile(userId, email));
 
 const DIPENDENZE_VERE: DipendenzeCollaborazione = {
   db: dbProduzione,
   ensureTables: ensureCollaborationTables,
   getDbTx: getDbTxProduzione,
+  condivisioneModificabile: condivisioneModificabileOra,
+  pianoDelProprietario: pianoDelProprietarioVero,
 };
 
 export const creaApp = ({
   db,
   ensureTables,
   getDbTx = getDbTxProduzione,
+  condivisioneModificabile = condivisioneModificabileOra,
+  pianoDelProprietario = pianoDelProprietarioVero,
 }: DipendenzeCollaborazione = DIPENDENZE_VERE) => {
 /** Il progetto e' suo? Torna id e nome, niente disegno. */
 const ownsProject = async (projectId: string, userId: string) => {
@@ -221,7 +248,9 @@ const app = new Hono()
     zValidator(
       "json",
       z.object({
-        role: z.enum(["viewer", "commenter", "approver"]).default("approver"),
+        // `editor` (voce 248): la colonna `project_share_link.role` e' text,
+        // nessun CHECK, nessuna migrazione. Nasce dietro due cancelli, sotto.
+        role: z.enum(["viewer", "commenter", "approver", "editor"]).default("approver"),
         expiresDays: z.coerce.number().int().min(1).max(90).default(14),
       }),
     ),
@@ -240,6 +269,31 @@ const app = new Hono()
         await ensureTables();
         const project = await ownProject(projectId, me);
         if (!project) return c.json({ error: "not-found" }, 404);
+        if (role === "editor") {
+          // ── ⚠️ DUE CANCELLI, LATO SERVER, PRIMA DI QUALSIASI SCRITTURA ──
+          // (1) L'INTERRUTTORE DELLA FINESTRA: la condivisione modificabile
+          // nasce spenta (decisione di Marco del 2/9) e la accende lui dal
+          // pannello quando la voce 293 e' verde. Spento = il server RIFIUTA
+          // di creare il link: un bottone nascosto non e' un interruttore.
+          if (!(await condivisioneModificabile())) {
+            return c.json({ error: ERRORE_LINK_EDITOR_SPENTO }, 403);
+          }
+          // (2) IL CANCELLO DEL PIANO: la modifica condivisa e' una funzione
+          // Pro/Ultra del PROPRIETARIO. `pianoPagante` restituisce un `Piano`
+          // ("gratis" | "pro" | "ultra"), una stringa sempre vera dentro un
+          // `if`: la condizione e' il confronto con "gratis", non la verita'.
+          // Un database che non risponde NON e' gratis: 503, e si riprova.
+          let piano: Piano;
+          try {
+            piano = await pianoDelProprietario(me, c.get("authUser").token?.email ?? null);
+          } catch (errore) {
+            if (errore instanceof PianoNonDisponibileError) {
+              return c.json({ error: ERRORE_PIANO_NON_LEGGIBILE }, 503);
+            }
+            throw errore;
+          }
+          if (piano === "gratis") return c.json({ error: ERRORE_PIANO_RICHIESTO }, 403);
+        }
         const rawToken = randomBytes(32).toString("base64url");
         const expiresAt = new Date(Date.now() + expiresDays * 86_400_000);
         // Ogni invio in revisione congela automaticamente una versione.
