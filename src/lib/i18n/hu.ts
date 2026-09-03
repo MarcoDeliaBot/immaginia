@@ -2876,4 +2876,5 @@ export const hu: Record<TranslationKey, string> = {
   "font.cat.ricorrenze": "Ünnepek",
   "font.cat.mondo": "Világ betűtípusai",
   "font.conteggio": "{n} betűtípus",
+  "stickers.licenze": "Matricák: {dettagli} — licenc ellenőrizve: public/stickers/LICENSE.md",
 };

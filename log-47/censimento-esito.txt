@@ -1,0 +1,306 @@
+SONDA shapes-cat-: include=true esito=OK-letterale-in-template come=starts-with+starts-with
+SONDA picker-progetto-: include=true esito=OK-inizia-letterale come=starts-with
+SONDA text-preset-: include=true esito=OK-inizia-letterale come=starts-with
+cercati distinti (prova·testid): 1975
+  esatti OK: 1424
+  dinamici OK: 316
+  starts-with OK: 7
+  ORFANI-VERI: 56
+
+── ORFANI (prova · testid · riga · cerca-assenza?) ──
+e2e\admin-blocchi.mjs · ${testid} · riga 36 · cerca-esistenza
+e2e\elaborazione-ui-reale.mjs · ${tid} · riga 130 · cerca-esistenza
+e2e\smoke-admin-stili-anteprima.mjs · admin-text-styles-toggle · riga 213 · cerca-esistenza
+e2e\smoke-barcode-artistico.mjs · sidebar-qr · riga 105 · cerca-esistenza
+e2e\smoke-barra-account.mjs · rail-toggle-qr · riga 163 · cerca-esistenza
+e2e\smoke-barra-account.mjs · sidebar-qr · riga 165 · ASSERT-ASSENZA
+e2e\smoke-cella-accesa.mjs · sidebar-images · riga 105 · cerca-esistenza
+e2e\smoke-confronto-versioni.mjs · confronto-lato-dopo-tela · riga 183 · cerca-esistenza
+e2e\smoke-demo-senza-account.mjs · ${v} · riga 116 · cerca-esistenza
+e2e\smoke-diapositiva-115.mjs · sidebar-styles · riga 98 · cerca-esistenza
+e2e\smoke-editor-additions.mjs · sidebar-styles · riga 145 · cerca-esistenza
+e2e\smoke-filtri-premi.mjs · carta-c · riga 89 · cerca-esistenza
+e2e\smoke-forme-testo.mjs · ${testid} · riga 197 · cerca-esistenza
+e2e\smoke-forme-testo.mjs · shape-onda · riga 81 · cerca-esistenza
+e2e\smoke-foto-senza-account.mjs · sidebar-images · riga 95 · cerca-esistenza
+e2e\smoke-modifica-grafici.mjs · chart-edit-color-0 · riga 493 · cerca-esistenza
+e2e\smoke-peso-dashboard.mjs · ${testid} · riga 171 · cerca-esistenza
+e2e\smoke-prezzi-invito.mjs · acquista-spunta-${q} · riga 469 · cerca-esistenza
+e2e\smoke-subcategorie-144b.mjs · ${g} · riga 62 · cerca-esistenza
+e2e\smoke-tabelle-vive.mjs · ${testid} · riga 170 · cerca-esistenza
+e2e\smoke-tavola-mobile.mjs · ${voce} · riga 89 · cerca-esistenza
+e2e\smoke-tavola-mobile.mjs · sidebar-frames · riga 374 · cerca-esistenza
+e2e\smoke-template-192.mjs · sidebar-templates · riga 180 · cerca-esistenza
+e2e\smoke-template-192.mjs · templates-grid · riga 131 · cerca-esistenza
+e2e\smoke-touch-layers.mjs · ${dove} · riga 105 · cerca-esistenza
+e2e\smoke-upload-guard.mjs · sidebar-images · riga 54 · cerca-esistenza
+e2e\smoke-video-editor-159.mjs · sidebar-images · riga 115 · cerca-esistenza
+e2e\test-5punti.mjs · ${expectTid} · riga 131 · cerca-esistenza
+e2e\test-5punti.mjs · ${tid} · riga 79 · cerca-esistenza
+e2e\test-analytics.mjs · admin-user-project-list-u1 · riga 145 · cerca-esistenza
+e2e\test-card-actions.mjs · sidebar-create · riga 253 · ASSERT-ASSENZA
+e2e\test-collage-drop.mjs · sidebar-images · riga 175 · cerca-esistenza
+e2e\test-community-125.mjs · planner-profile-${PROFILO_INCOMPATIBILE} · riga 861 · cerca-esistenza
+e2e\test-editor-plugins.mjs · rail-toggle-frames · riga 89 · cerca-esistenza
+e2e\test-editor-plugins.mjs · rail-toggle-settings · riga 87 · ASSERT-ASSENZA
+e2e\test-editor-plugins.mjs · sidebar-draw · riga 101 · cerca-esistenza
+e2e\test-editor-plugins.mjs · sidebar-frames · riga 109 · ASSERT-ASSENZA
+e2e\test-forme-188.mjs · basic- · riga 71 · cerca-esistenza
+e2e\test-forme-188.mjs · basic-triangle-down · riga 105 · cerca-esistenza
+e2e\test-forme-188.mjs · shape- · riga 71 · cerca-esistenza
+e2e\test-forme-188.mjs · shape-freccia-curva · riga 116 · cerca-esistenza
+e2e\test-forme-188.mjs · shape-scintilla · riga 79 · cerca-esistenza
+e2e\test-magic-layers.mjs · ${feature.button} · riga 445 · cerca-esistenza
+e2e\test-planner-studio.mjs ·  + t +  · riga 922 · cerca-esistenza
+e2e\test-planner-studio.mjs · export-planner-studio · riga 58 · ASSERT-ASSENZA
+e2e\test-planner-studio.mjs · planner-profile-kdp · riga 626 · cerca-esistenza
+e2e\test-psd-pro-276.mjs · sidebar-styles · riga 117 · cerca-esistenza
+e2e\test-reputation.mjs · brief-b · riga 224 · cerca-esistenza
+e2e\test-sc-menu-274.mjs · shortcuts-open · riga 36 · cerca-esistenza
+e2e\test-shortcuts.mjs · shortcuts-open · riga 31 · cerca-esistenza
+e2e\test-tool-pages.mjs · ${page.testId} · riga 96 · cerca-esistenza
+e2e\test-tool-pages.mjs · clone-stamp-panel · riga 216 · cerca-esistenza
+e2e\test-tranche1.mjs · ${tid} · riga 59 · cerca-esistenza
+e2e\test-video-text.mjs · video-res · riga 148 · cerca-esistenza
+e2e\test-video-timeline.mjs · track-${t} · riga 46 · cerca-esistenza
+tests\shortcuts-help-differito.test.ts · shortcuts-open · riga 53 · cerca-esistenza
+
+e2e\admin-blocchi.mjs · ${testid}
+  git log -S:
+    
+
+e2e\elaborazione-ui-reale.mjs · ${tid}
+  git log -S:
+    
+
+e2e\smoke-admin-stili-anteprima.mjs · admin-text-styles-toggle
+  git log -S:
+    531144ee fix(admin): allinea Stili di testo agli altri blocchi
+    af09a56e voce 264: anteprima in tempo reale nell editor degli stili Admin — titolo e corpo resi coi font self-hosted scelti, sezione collassabile con memoria localStorage, deps adminKey aggiunte ai useCallback
+
+e2e\smoke-barcode-artistico.mjs · sidebar-qr
+  git log -S:
+    
+
+e2e\smoke-barra-account.mjs · rail-toggle-qr
+  git log -S:
+    
+
+e2e\smoke-cella-accesa.mjs · sidebar-images
+  git log -S:
+    
+
+e2e\smoke-confronto-versioni.mjs · confronto-lato-dopo-tela
+  git log -S:
+    
+
+e2e\smoke-demo-senza-account.mjs · ${v}
+  git log -S:
+    d74fcfe1 voce 246: le icone in due tab — Libreria locale di default, Iconify accanto (stessa stanza, non sezioni impilate); debounce a 300ms come da specifica e cache delle ricerche recenti in memoria con tetto 30: la stessa parola non rimanda la stessa richiesta
+    20c3706f immagini: la generazione moriva a 60s senza lasciare niente — adesso molliamo noi a 50s, cronometrati
+    e83b42a8 nessun cliente avrebbe potuto pagare: gli indirizzi di ritorno erano relativi
+    e8303a57 il registro dei recessi non aveva porte
+    a25a6ff6 feat(n8n): la fabbrica dei modelli, col codice generato invece che copiato
+    8cb87a8f feat(barcode): la modalita' artistica, con le sagome e il logo dell'utente
+    f4bbe4b2 Release 2026.07.30-63: le presentazioni col tuo brand, le clip a velocita' variabile
+
+e2e\smoke-diapositiva-115.mjs · sidebar-styles
+  git log -S:
+    
+
+e2e\smoke-editor-additions.mjs · sidebar-styles
+  git log -S:
+    
+
+e2e\smoke-filtri-premi.mjs · carta-c
+  git log -S:
+    5309c6cf 132: gli ultimi tre colori fissi fuori da /admin
+    557a706e La scheda della bacheca si apre: descrizione, etichette, scadenza, checklist, commenti, colori, sfondo
+
+e2e\smoke-forme-testo.mjs · ${testid}
+  git log -S:
+    
+
+e2e\smoke-forme-testo.mjs · shape-onda
+  git log -S:
+    
+
+e2e\smoke-foto-senza-account.mjs · sidebar-images
+  git log -S:
+    
+
+e2e\smoke-modifica-grafici.mjs · chart-edit-color-0
+  git log -S:
+    
+
+e2e\smoke-peso-dashboard.mjs · ${testid}
+  git log -S:
+    
+
+e2e\smoke-prezzi-invito.mjs · acquista-spunta-${q}
+  git log -S:
+    
+
+e2e\smoke-subcategorie-144b.mjs · ${g}
+  git log -S:
+    959ba23e voce 33: la promessa «ne nascono ogni giorno» adesso si misura
+    9c8a70cf feat: cinque blocchi autonomi (quarto split, staging, antifrode, MUSA V2, Quest V2)
+    8f00bfd0 Stile immagine (angoli arrotondati + ombra colorata, da ShadowImageView) + guida DNS + PaddleOCR in roadmap
+    87b1efdf Livelli Magici V1 (#76): immagine piatta → livelli editabili
+
+e2e\smoke-tabelle-vive.mjs · ${testid}
+  git log -S:
+    
+
+e2e\smoke-tavola-mobile.mjs · ${voce}
+  git log -S:
+    
+
+e2e\smoke-tavola-mobile.mjs · sidebar-frames
+  git log -S:
+    
+
+e2e\smoke-template-192.mjs · sidebar-templates
+  git log -S:
+    
+
+e2e\smoke-template-192.mjs · templates-grid
+  git log -S:
+    
+
+e2e\smoke-touch-layers.mjs · ${dove}
+  git log -S:
+    84937fb0 feat(105): demo provabile ma non conservabile — divieti sotto le funzioni
+    7825098e feat(110): banco di prova del preset Render 3D
+    86266fe6 integra(feed): voce 38 tranche 1 su main — motore di ranking, cursore firmato, scorsa congelata
+
+e2e\smoke-upload-guard.mjs · sidebar-images
+  git log -S:
+    
+
+e2e\smoke-video-editor-159.mjs · sidebar-images
+  git log -S:
+    
+
+e2e\test-5punti.mjs · ${expectTid}
+  git log -S:
+    
+
+e2e\test-5punti.mjs · ${tid}
+  git log -S:
+    
+
+e2e\test-analytics.mjs · admin-user-project-list-u1
+  git log -S:
+    
+
+e2e\test-collage-drop.mjs · sidebar-images
+  git log -S:
+    
+
+e2e\test-community-125.mjs · planner-profile-${PROFILO_INCOMPATIBILE}
+  git log -S:
+    
+
+e2e\test-editor-plugins.mjs · rail-toggle-frames
+  git log -S:
+    
+
+e2e\test-editor-plugins.mjs · sidebar-draw
+  git log -S:
+    
+
+e2e\test-forme-188.mjs · basic-
+  git log -S:
+    89d3fe66 voce 188 seconda pietra: la vista forme si mostra per GRUPPI e cerca senza accenti. shape-sidebar: a riposo la sezione Forme non è più una griglia piatta da 68 — legge la mappa CATEGORIE_FORME (dato, non condizioni sparse: la legge 144-B) e rende sei gruppi con testid shapes-cat-* (base, frecce, stelle-poligoni, onde-archi, cornici, separatrici), titoli shapes.gruppo.* ×37 (0 difetti, chiavi dizione intera mai costruite a runtime); in ricerca la griglia resta UNA come prima — le categorie non filtrano, si cerca fra tutte. I testid dei bottoni passano da testidDi() (stessa forma shape-<id> di ieri: nessun progetto di prova si rompe). La ricerca perde gli accenti su ENTRAMBE le sponde: la domanda (senzaAccenti(qq)) e le parole chiave delle base e del catalogo — «giu» trova «giù», «perche» trova «perché»; niente minuscole in senzaAccenti, quello resta lavoro della vista. tsc 0
+    0d53bafa Editor: ricerca forme base + bordo forme (no nero default) + menu ordine livelli Canva + scorciatoie
+
+e2e\test-forme-188.mjs · basic-triangle-down
+  git log -S:
+    
+
+e2e\test-forme-188.mjs · shape-
+  git log -S:
+    89d3fe66 voce 188 seconda pietra: la vista forme si mostra per GRUPPI e cerca senza accenti. shape-sidebar: a riposo la sezione Forme non è più una griglia piatta da 68 — legge la mappa CATEGORIE_FORME (dato, non condizioni sparse: la legge 144-B) e rende sei gruppi con testid shapes-cat-* (base, frecce, stelle-poligoni, onde-archi, cornici, separatrici), titoli shapes.gruppo.* ×37 (0 difetti, chiavi dizione intera mai costruite a runtime); in ricerca la griglia resta UNA come prima — le categorie non filtrano, si cerca fra tutte. I testid dei bottoni passano da testidDi() (stessa forma shape-<id> di ieri: nessun progetto di prova si rompe). La ricerca perde gli accenti su ENTRAMBE le sponde: la domanda (senzaAccenti(qq)) e le parole chiave delle base e del catalogo — «giu» trova «giù», «perche» trova «perché»; niente minuscole in senzaAccenti, quello resta lavoro della vista. tsc 0
+    4f20ab15 voce 188 prima pietra: il catalogo delle forme cresce da 34 a 60 voci di dati puri, in sei categorie. shapes.ts esteso (il catalogo resta UNO: alias CATALOGO_FORME su SHAPE_CATALOG, nessuna copia): ogni voce porta la sua categoria (base/frecce/stelle-poligoni/onde-archi/cornici/separatrici, mappa dati alla 144-B con testid shapes-cat-*), e 26 forme nuove nascono tutte da GENERATRICI nostre — scintilla coi fianchi incavati, arco-banda (mezza corona), foglia-lente, arco acuto, onda piena sinusoidale, banda ondulata/zigzag/scallop, cornice conchiglia coi morsi regolari sui quattro lati, biglietto coi morsi tondi, nastro con le code a V, croce sottile, cuscino, chevron doppio, arco-quarto, freccia curva calcolata sugli angoli — ZERo path presi da cataloghi altrui: la legge delle licenze di Marco (voci 141/154/155) dettata prima del contenuto, tutta matematica in casa. Le 12 forme base restano condotte dai METODI dell'editor (FORME_BASE dichiarato, geometrie non duplicate) e le 8 cornici BASE_FRAMES non toccate (prova di non-regressione con id/w/h congelati nella prova + divieto di collisione id col catalogo nuovo). testidDi() standardizza il gancio; senzaAccenti() (NFD, toglie i diacritici — niente minuscole: quello lo fa già la vista) apre la ricerca senza accenti. Unit forme-catalogo 9/9 con controprove (id doppi, categoria inventata, NaN nel path, punti fuori dal box); prima rosse (1/9), poi verdi
+    444a74aa grafica: il pannello proprietà in quattro gruppi, e ogni riga col suo valore
+    2d37e3bd feat(139): un grafico gia' sul foglio si modifica — dati, assi, legenda, etichette, colori, alt
+    33c7b7d0 salva(43): lavoro non committato messo al sicuro prima di proseguire
+    b3dd5de8 fix(editor): restore quality budgets via lazy boundaries; fix planner i18n false-positive gate
+    e29f623c integra(#43): il testo resta dentro la forma e una freccia si cancella per intero
+    f30cbaf0 documenti riallineati: la fila di pulsanti non esiste piu', e una prova prometteva troppo
+    dda56fd3 voce 62: le forme del testo, e due difetti vecchi che stavano sotto
+    accb7c81 feat(barcode): il motore del barcode artistico, con 51 prove
+    f7970a41 feat(editor): C1 — maschere pronte, un clic invece di disegnarsi la forma
+    0129953a Release 2026.07.26-17: generatore, critica, email e sesto split
+    4b9e97a5 feat: bacheca con ruoli e approvazioni, sottotitoli video, app mobile, reputazione, diagrammi
+    68fe35a1 refactor: terzo split Editor/Social/Admin e tipi di dominio
+    82a1f714 refactor: register editor tools as typed plugins
+    c2379e66 Testo DENTRO le forme + angoli arrotondati + pannello STILI
+    737cdb18 Cornici porta-immagine, forme+linee estese, preset testo, QR con cornici (parità LidoJS)
+    8d35886d Nascita di Immaginia: fondazione dal fork canva-clone (Apache 2.0) + documenti di progetto
+
+e2e\test-forme-188.mjs · shape-freccia-curva
+  git log -S:
+    
+
+e2e\test-forme-188.mjs · shape-scintilla
+  git log -S:
+    
+
+e2e\test-magic-layers.mjs · ${feature.button}
+  git log -S:
+    
+
+e2e\test-planner-studio.mjs ·  + t + 
+  git log -S:
+    
+
+e2e\test-planner-studio.mjs · planner-profile-kdp
+  git log -S:
+    
+
+e2e\test-psd-pro-276.mjs · sidebar-styles
+  git log -S:
+    
+
+e2e\test-reputation.mjs · brief-b
+  git log -S:
+    
+
+e2e\test-sc-menu-274.mjs · shortcuts-open
+  git log -S:
+    19d43d50 voce 274: le scorciatoie da tastiera si aprono SOLO dal menu ? — tolto il bottone fluttuante dedicato dalla barra (shortcuts-open non esiste più), ShortcutsHelp ascolta l'evento immaginia.sc-apri che HelpAssistant manda dalla voce «Scorciatorie da tastiera» (icona tastiera, chiave esistente sc.title, nessuna chiave nuova); il tasto «?» continua ad aprire/chiudere, il contenuto del pannello (shell differito, 13 voci) è intatto. Prove: e2e/test-sc-menu-274.mjs 4/4 (bottone assente, voce nel menu ?, clic che apre il pannello, Esc chiude), e2e/test-shortcuts.mjs 7/7 aggiornato, unit differito aggiornato, tsc 0, eslint 0, i18n 0 difetti, gate 1004/1004
+    7dd696db editor: pannello scorciatoie "?" che le elenca tutte (roadmap B)
+
+e2e\test-shortcuts.mjs · shortcuts-open
+  git log -S:
+    19d43d50 voce 274: le scorciatoie da tastiera si aprono SOLO dal menu ? — tolto il bottone fluttuante dedicato dalla barra (shortcuts-open non esiste più), ShortcutsHelp ascolta l'evento immaginia.sc-apri che HelpAssistant manda dalla voce «Scorciatorie da tastiera» (icona tastiera, chiave esistente sc.title, nessuna chiave nuova); il tasto «?» continua ad aprire/chiudere, il contenuto del pannello (shell differito, 13 voci) è intatto. Prove: e2e/test-sc-menu-274.mjs 4/4 (bottone assente, voce nel menu ?, clic che apre il pannello, Esc chiude), e2e/test-shortcuts.mjs 7/7 aggiornato, unit differito aggiornato, tsc 0, eslint 0, i18n 0 difetti, gate 1004/1004
+    7dd696db editor: pannello scorciatoie "?" che le elenca tutte (roadmap B)
+
+e2e\test-tool-pages.mjs · ${page.testId}
+  git log -S:
+    
+
+e2e\test-tool-pages.mjs · clone-stamp-panel
+  git log -S:
+    
+
+e2e\test-tranche1.mjs · ${tid}
+  git log -S:
+    
+
+e2e\test-video-text.mjs · video-res
+  git log -S:
+    
+
+e2e\test-video-timeline.mjs · track-${t}
+  git log -S:
+    
+
+tests\shortcuts-help-differito.test.ts · shortcuts-open
+  git log -S:
+    19d43d50 voce 274: le scorciatoie da tastiera si aprono SOLO dal menu ? — tolto il bottone fluttuante dedicato dalla barra (shortcuts-open non esiste più), ShortcutsHelp ascolta l'evento immaginia.sc-apri che HelpAssistant manda dalla voce «Scorciatorie da tastiera» (icona tastiera, chiave esistente sc.title, nessuna chiave nuova); il tasto «?» continua ad aprire/chiudere, il contenuto del pannello (shell differito, 13 voci) è intatto. Prove: e2e/test-sc-menu-274.mjs 4/4 (bottone assente, voce nel menu ?, clic che apre il pannello, Esc chiude), e2e/test-shortcuts.mjs 7/7 aggiornato, unit differito aggiornato, tsc 0, eslint 0, i18n 0 difetti, gate 1004/1004
+    7dd696db editor: pannello scorciatoie "?" che le elenca tutte (roadmap B)
+
+censimento completo scritto in tmp/censimento-testid-47-completo.txt

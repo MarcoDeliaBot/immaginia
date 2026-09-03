@@ -2876,4 +2876,5 @@ export const ro: Record<TranslationKey, string> = {
   "font.cat.ricorrenze": "Sărbători",
   "font.cat.mondo": "Fonturi din lume",
   "font.conteggio": "{n} fonturi",
+  "stickers.licenze": "Abțibilduri: {dettagli} — licență verificată în public/stickers/LICENSE.md",
 };

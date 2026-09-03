@@ -1,0 +1,650 @@
+diff --git a/e2e/test-sticker-licenze-63.mjs b/e2e/test-sticker-licenze-63.mjs
+new file mode 100644
+index 00000000..c5d76870
+--- /dev/null
++++ b/e2e/test-sticker-licenze-63.mjs
+@@ -0,0 +1,77 @@
++// ─────────────────────────────────────────────────────────────────────────────
++// INCARICO 63 — LA PROVENIENZA DEGLI ADESIVI SI VEDE, E UN FILE ROTTO NON
++// FA CADERE IL PANNELLO (voci 138+140).
++//
++//   1. il pannello Sticker mostra licenza e autore dove l'utente li guarda
++//      (nota data-testid="sticker-library-licenses", con SPDX e autore);
++//   2. un file rotto (servito rotto qui via route) non fa cadere il pannello:
++//      nessun pageerror, il pannello resta operativo;
++//   3. un adesivo sano si aggiunge davvero alla tela.
++// ─────────────────────────────────────────────────────────────────────────────
++import { chromium } from "playwright";
++
++import { BASE_URL } from "./e2e-base.mjs";
++
++const fallite = [];
++const check = (c, m) => { console.log(c ? "  OK" : "  FAIL", m); if (!c) fallite.push(m); };
++
++const browser = await chromium.launch({
++  executablePath: process.env.CHROMIUM_PATH || undefined,
++  args: ["--no-sandbox"],
++});
++const ctx = await browser.newContext({ viewport: { width: 1500, height: 1000 } });
++const pg = await ctx.newPage();
++const errori = [];
++pg.on("pageerror", (e) => errori.push(String(e).slice(0, 160)));
++await pg.addInitScript(() => {
++  try {
++    localStorage.setItem("immaginia.lang", "it");
++    localStorage.setItem("immaginia.onboarding.v1", "1");
++    // il bottone degli Sticker è configurabile e nascosto di default:
++    // la prova lo accende come farebbe Marco da Impostazioni
++    localStorage.setItem("imm-rail-prefs", JSON.stringify({ stickers: true }));
++  } catch {}
++});
++await pg.route("**/api/brand/**", (r) => r.fulfill({ status: 200, contentType: "application/json", body: "[]" }));
++await pg.route("**/api/quality/**", (r) => r.fulfill({ status: 200, contentType: "application/json", body: "{}" }));
++// il file ROTTO: la rotta esiste ma il contenuto non è un SVG
++await pg.route("**/stickers/day35-firework.svg", (r) =>
++  r.fulfill({ status: 200, contentType: "image/svg+xml", body: "questo non è un svg" }),
++);
++
++try {
++  await pg.goto(`${BASE_URL}/demo`, { waitUntil: "domcontentloaded", timeout: 90_000 });
++  await pg.waitForFunction(() => !!window.__ed, { timeout: 60_000 });
++  await pg.click('[data-testid="sidebar-stickers"]');
++  await pg.waitForSelector('[data-testid="sticker-library-licenses"]', { timeout: 30_000 });
++
++  // ── 1. la provenienza SI VEDE: licenza e autore nel pannello ──
++  const nota = await pg.textContent('[data-testid="sticker-library-licenses"]');
++  check(nota.includes("MIT"), `la nota mostra la licenza («${nota.slice(0, 60)}…»)`);
++  check(nota.includes("Vijay Verma"), `la nota mostra l'autore («${nota.slice(0, 60)}…»)`);
++  check(nota.includes("{dettagli}") === false, "nessun segnaposto grezzo a schermo");
++
++  // ── 2. un file ROTTO non fa cadere il pannello ──
++  const oggettiPrima = await pg.evaluate(() => window.__ed.canvas.getObjects().length);
++  await pg.click('[data-testid="sticker-add-day35-firework.svg"]');
++  await pg.waitForTimeout(800);
++  const erroriDopoRotto = errori.length;
++  check(erroriDopoRotto === 0, `nessun pageerror col file rotto (${errori.join(" | ")})`);
++
++  // ── 3. un adesivo sano si aggiunge: il pannello resta operativo ──
++  await pg.click('[data-testid="sticker-add-day26-rainbow.svg"]');
++  await pg.waitForFunction(
++    (n) => window.__ed.canvas.getObjects().length > n,
++    oggettiPrima,
++    { timeout: 15_000 },
++  );
++  check(true, "l'adesivo sano arriva sulla tela");
++  check(errori.length === erroriDopoRotto, "nessun pageerror nuovo dopo l'aggiunta sana");
++} catch (e) {
++  console.log("ERRORE:", String(e).slice(0, 300));
++  fallite.push("errore");
++} finally {
++  await browser.close();
++}
++if (fallite.length) { console.error(`ROSSO: ${fallite.length} falliti`); process.exit(1); }
++console.log("VERDE: la provenienza si vede e un file rotto non fa danno.");
+diff --git a/package.json b/package.json
+index 76146f5e..5f0a9840 100644
+--- a/package.json
++++ b/package.json
+@@ -44,7 +44,7 @@
+     "test:e2e:dev-only": "node e2e/run.mjs e2e/test-eyedropper.mjs e2e/test-s1-badge.mjs e2e/test-s4-notif.mjs",
+     "test:e2e:prompt-italiano": "node e2e/test-prompt-italiano.mjs",
+     "test:e2e-orphans": "node scripts/check-e2e-orphans.mjs",
+-    "test:e2e:smoke": "node e2e/run.mjs e2e/run.mjs e2e/smoke-admin-roadmap.mjs e2e/smoke-bg-layer.mjs e2e/smoke-buttons.mjs e2e/smoke-clone-stamp.mjs e2e/smoke-csp.mjs e2e/smoke-editor-additions.mjs e2e/smoke-editor-split.mjs e2e/smoke-elem-menu.mjs e2e/smoke-mask-shapes.mjs e2e/smoke-export.mjs e2e/smoke-new-fonts.mjs e2e/smoke-project-colors.mjs e2e/smoke-split2.mjs e2e/smoke-pen.mjs e2e/smoke-mockup.mjs e2e/smoke-animate.mjs e2e/smoke-campaign.mjs e2e/smoke-command-palette.mjs e2e/smoke-fit-box.mjs e2e/smoke-flip.mjs e2e/smoke-touch-layers.mjs e2e/smoke-upload-guard.mjs e2e/smoke-thumbs-tainted.mjs e2e/smoke-filter-preview.mjs e2e/smoke-project-views.mjs e2e/smoke-social-picker.mjs e2e/smoke-piu-oggetti.mjs e2e/smoke-blog.mjs e2e/smoke-quality-fix.mjs e2e/smoke-tocca-oggetto.mjs e2e/smoke-gif.mjs e2e/smoke-admin-aree.mjs e2e/smoke-admin-mobile.mjs e2e/smoke-modelli-pro.mjs e2e/smoke-brand-template.mjs e2e/smoke-attestato-immagine.mjs e2e/smoke-pagamento-in-ritardo.mjs e2e/smoke-bacheche.mjs e2e/smoke-attestati-profilo.mjs e2e/smoke-video-velocita.mjs e2e/smoke-scheda-bacheca.mjs e2e/smoke-filtri-premi.mjs e2e/smoke-prezzi-invito.mjs e2e/smoke-consenso-landing.mjs e2e/smoke-spazio.mjs e2e/smoke-selezione-cad.mjs e2e/smoke-hero-formati.mjs e2e/smoke-account-limitato.mjs e2e/smoke-proposte.mjs e2e/smoke-traguardi.mjs e2e/smoke-cartello-prova.mjs e2e/smoke-roadmap-voti.mjs e2e/smoke-diagramma-testo.mjs e2e/smoke-hero-zone.mjs e2e/smoke-barcode-artistico.mjs e2e/smoke-video-transizioni.mjs e2e/smoke-video-inquadratura.mjs e2e/smoke-creators.mjs e2e/smoke-salvataggio-concorrente.mjs e2e/smoke-blog-copertina.mjs e2e/smoke-admin-piani.mjs e2e/smoke-elaborazione.mjs e2e/smoke-i18n-estratti.mjs e2e/smoke-forme-testo.mjs e2e/smoke-admin-ui.mjs e2e/smoke-peso-dashboard.mjs e2e/smoke-quota-ai.mjs e2e/smoke-rimuovi-sfondo.mjs e2e/smoke-consumi-ai.mjs e2e/smoke-demo-limitata.mjs e2e/smoke-demo-senza-account.mjs e2e/smoke-foto-senza-account.mjs e2e/smoke-scala-foto.mjs e2e/smoke-musica-ai.mjs e2e/smoke-icone-libreria.mjs e2e/smoke-icone-iconify.mjs e2e/smoke-tooltip-bottoni.mjs e2e/smoke-vectorizza.mjs e2e/smoke-palette-immagine.mjs e2e/smoke-apps.mjs e2e/smoke-psd-export.mjs e2e/smoke-migrate-contrasto.mjs e2e/smoke-barra-account.mjs e2e/smoke-recesso.mjs e2e/smoke-zoom-immagini.mjs e2e/smoke-scollega-account.mjs e2e/smoke-uscita-editor.mjs e2e/smoke-salvataggio-146.mjs e2e/smoke-ridimensiona-241.mjs e2e/smoke-confronto-versioni.mjs e2e/smoke-tema.mjs e2e/smoke-modifica-grafici.mjs e2e/smoke-admin-superuser.mjs e2e/smoke-converti-audio.mjs e2e/smoke-audio-160.mjs e2e/smoke-video-editor-159.mjs e2e/smoke-tavola-mobile.mjs e2e/smoke-barra-ai-due-fasi.mjs e2e/smoke-riempi-sorgenti.mjs e2e/smoke-spazia-uniformemente.mjs e2e/smoke-collab-due-sessioni.mjs e2e/smoke-piano-beta.mjs e2e/smoke-trame-riapertura.mjs e2e/smoke-collage-foto-vive.mjs e2e/smoke-livelli-scelta-multipla.mjs e2e/smoke-cella-accesa.mjs e2e/smoke-ritorno-eliminato.mjs e2e/smoke-sondaggio-pagine.mjs e2e/smoke-tabelle-vive.mjs e2e/livelli-v2-banco.mjs e2e/smoke-toast-pubblicazione.mjs e2e/smoke-serie-266.mjs e2e/smoke-admin-stili-anteprima.mjs e2e/smoke-stampa-267.mjs e2e/smoke-notifiche-note-170.mjs e2e/smoke-subcategorie-144b.mjs e2e/smoke-gruppo-cornici-169.mjs e2e/smoke-diapositiva-115.mjs e2e/smoke-template-192.mjs e2e/smoke-admin-blog-ai.mjs",
++    "test:e2e:smoke": "node e2e/run.mjs e2e/run.mjs e2e/smoke-admin-roadmap.mjs e2e/smoke-bg-layer.mjs e2e/smoke-buttons.mjs e2e/smoke-clone-stamp.mjs e2e/smoke-csp.mjs e2e/smoke-editor-additions.mjs e2e/smoke-editor-split.mjs e2e/smoke-elem-menu.mjs e2e/smoke-mask-shapes.mjs e2e/smoke-export.mjs e2e/smoke-new-fonts.mjs e2e/smoke-project-colors.mjs e2e/smoke-split2.mjs e2e/smoke-pen.mjs e2e/smoke-mockup.mjs e2e/smoke-animate.mjs e2e/smoke-campaign.mjs e2e/smoke-command-palette.mjs e2e/smoke-fit-box.mjs e2e/smoke-flip.mjs e2e/smoke-touch-layers.mjs e2e/smoke-upload-guard.mjs e2e/smoke-thumbs-tainted.mjs e2e/smoke-filter-preview.mjs e2e/smoke-project-views.mjs e2e/smoke-social-picker.mjs e2e/smoke-piu-oggetti.mjs e2e/smoke-blog.mjs e2e/smoke-quality-fix.mjs e2e/smoke-tocca-oggetto.mjs e2e/smoke-gif.mjs e2e/smoke-admin-aree.mjs e2e/smoke-admin-mobile.mjs e2e/smoke-modelli-pro.mjs e2e/smoke-brand-template.mjs e2e/smoke-attestato-immagine.mjs e2e/smoke-pagamento-in-ritardo.mjs e2e/smoke-bacheche.mjs e2e/smoke-attestati-profilo.mjs e2e/smoke-video-velocita.mjs e2e/smoke-scheda-bacheca.mjs e2e/smoke-filtri-premi.mjs e2e/smoke-prezzi-invito.mjs e2e/smoke-consenso-landing.mjs e2e/smoke-spazio.mjs e2e/smoke-selezione-cad.mjs e2e/smoke-hero-formati.mjs e2e/smoke-account-limitato.mjs e2e/smoke-proposte.mjs e2e/smoke-traguardi.mjs e2e/smoke-cartello-prova.mjs e2e/smoke-roadmap-voti.mjs e2e/smoke-diagramma-testo.mjs e2e/smoke-hero-zone.mjs e2e/smoke-barcode-artistico.mjs e2e/smoke-video-transizioni.mjs e2e/smoke-video-inquadratura.mjs e2e/smoke-creators.mjs e2e/smoke-salvataggio-concorrente.mjs e2e/smoke-blog-copertina.mjs e2e/smoke-admin-piani.mjs e2e/smoke-elaborazione.mjs e2e/smoke-i18n-estratti.mjs e2e/smoke-forme-testo.mjs e2e/smoke-admin-ui.mjs e2e/smoke-peso-dashboard.mjs e2e/smoke-quota-ai.mjs e2e/smoke-rimuovi-sfondo.mjs e2e/smoke-consumi-ai.mjs e2e/smoke-demo-limitata.mjs e2e/smoke-demo-senza-account.mjs e2e/smoke-foto-senza-account.mjs e2e/smoke-scala-foto.mjs e2e/smoke-musica-ai.mjs e2e/smoke-icone-libreria.mjs e2e/smoke-icone-iconify.mjs e2e/smoke-tooltip-bottoni.mjs e2e/smoke-vectorizza.mjs e2e/smoke-palette-immagine.mjs e2e/smoke-apps.mjs e2e/smoke-psd-export.mjs e2e/smoke-migrate-contrasto.mjs e2e/smoke-barra-account.mjs e2e/smoke-recesso.mjs e2e/smoke-zoom-immagini.mjs e2e/smoke-scollega-account.mjs e2e/smoke-uscita-editor.mjs e2e/smoke-salvataggio-146.mjs e2e/smoke-ridimensiona-241.mjs e2e/smoke-confronto-versioni.mjs e2e/smoke-tema.mjs e2e/smoke-modifica-grafici.mjs e2e/smoke-admin-superuser.mjs e2e/smoke-converti-audio.mjs e2e/smoke-audio-160.mjs e2e/smoke-video-editor-159.mjs e2e/smoke-tavola-mobile.mjs e2e/smoke-barra-ai-due-fasi.mjs e2e/smoke-riempi-sorgenti.mjs e2e/smoke-spazia-uniformemente.mjs e2e/smoke-collab-due-sessioni.mjs e2e/smoke-piano-beta.mjs e2e/smoke-trame-riapertura.mjs e2e/smoke-collage-foto-vive.mjs e2e/smoke-livelli-scelta-multipla.mjs e2e/smoke-cella-accesa.mjs e2e/smoke-ritorno-eliminato.mjs e2e/smoke-sondaggio-pagine.mjs e2e/smoke-tabelle-vive.mjs e2e/livelli-v2-banco.mjs e2e/smoke-toast-pubblicazione.mjs e2e/smoke-serie-266.mjs e2e/smoke-admin-stili-anteprima.mjs e2e/smoke-stampa-267.mjs e2e/smoke-notifiche-note-170.mjs e2e/smoke-subcategorie-144b.mjs e2e/smoke-gruppo-cornici-169.mjs e2e/smoke-diapositiva-115.mjs e2e/smoke-template-192.mjs e2e/smoke-admin-blog-ai.mjs e2e/test-sticker-licenze-63.mjs",
+ "test:psd-pro-276": "node e2e/run.mjs e2e/test-psd-pro-276.mjs",
+ 
+     "posttest:e2e:smoke": "node e2e/run.mjs e2e/smoke-admin-stili-anteprima.mjs",
+diff --git a/src/features/editor/components/sticker-sidebar.tsx b/src/features/editor/components/sticker-sidebar.tsx
+index 48e2d274..8184bb6d 100644
+--- a/src/features/editor/components/sticker-sidebar.tsx
++++ b/src/features/editor/components/sticker-sidebar.tsx
+@@ -5,12 +5,14 @@ import { Search, X, Loader, Star, ZapOff } from "lucide-react";
+ 
+ import { ActiveTool, Editor } from "@/features/editor/types";
+ import {
++  ELENCO_LICENZE_STICKER,
+   STICKERS,
+   STICKER_CATEGORIES,
+   StickerCategory,
+ } from "@/features/editor/data/stickers";
+ import {
+   ADESIVI_ANIMATI,
++  adesiviConProvenienza,
+   type AdesivoAnimatoPreset,
+ } from "@/features/editor/data/adesivi-animati";
+ import {
+@@ -100,7 +102,7 @@ export const StickerSidebar = ({
+ 
+     // Categoria "Animati": solo la collezione con provenienza e preset (#140).
+     if (category === "animati") {
+-      return ADESIVI_ANIMATI.filter((s) => {
++      return adesiviConProvenienza(ADESIVI_ANIMATI).filter((s) => {
+         if (!q) return true;
+         return (
+           s.label.toLowerCase().includes(q) ||
+@@ -119,7 +121,7 @@ export const StickerSidebar = ({
+     });
+   }, [category, search]);
+ 
+-  const allStickers = category === "animati" ? ADESIVI_ANIMATI : STICKERS;
++  const allStickers = category === "animati" ? adesiviConProvenienza(ADESIVI_ANIMATI) : STICKERS;
+ 
+   const favIds = new Set(favorites);
+   const isFav = (id: StickerId) => favIds.has(id);
+@@ -266,6 +268,15 @@ export const StickerSidebar = ({
+             </button>
+           )}
+         </div>
++        {/* Voce 63: la provenienza NON resta nei dati — l'utente la vede
++            qui, come per le icone (icon-library-licenses). */}
++        <p
++          data-testid="sticker-library-licenses"
++          role="note"
++          className="text-[11px] leading-4 text-muted-foreground"
++        >
++          {t("stickers.licenze", { dettagli: ELENCO_LICENZE_STICKER })}
++        </p>
+         <div className="flex flex-wrap gap-1.5">
+           {STICKER_CATEGORIES.map((c) => (
+             <button
+diff --git a/src/features/editor/data/adesivi-animati.ts b/src/features/editor/data/adesivi-animati.ts
+index 8e5d7f0f..a1cf56d6 100644
+--- a/src/features/editor/data/adesivi-animati.ts
++++ b/src/features/editor/data/adesivi-animati.ts
+@@ -19,7 +19,11 @@
+ // ─────────────────────────────────────────────────────────────────────────────
+ 
+ import type { LoopKind } from "@/features/editor/utils/animation";
+-import type { StickerCategory, StickerLicense } from "@/features/editor/data/stickers";
++import {
++  PROVENIENZA_STICKER,
++  type StickerCategory,
++  type StickerLicense,
++} from "@/features/editor/data/stickers";
+ 
+ /** Preset di animazione del documento applicato all'adesivo. */
+ export interface AdesivoAnimatoPreset {
+@@ -50,12 +54,7 @@ export interface AdesivoAnimato {
+ }
+ 
+ // ── LA LICENZA DEGLI STICKER MIT (Vijay Verma) ──────────────────────────────
+-const MIT_VIJAY_VERMA: StickerLicense = {
+-  spdx: "MIT",
+-  source: "Vijay Verma — illlustrations.co (100 days of illustrations)",
+-  url: "https://illlustrations.co/",
+-  requiresAttribution: false,
+-};
++const MIT_VIJAY_VERMA: StickerLicense = PROVENIENZA_STICKER;
+ 
+ /**
+  * La collezione. Ogni voce riusa UN file già in `public/stickers/` (MIT) e gli
+@@ -63,6 +62,22 @@ const MIT_VIJAY_VERMA: StickerLicense = {
+  * Le etichette rispecchiano quelle di stickers.ts — sono gli stessi file,
+  * quindi i nomi mostrati all'utente non devono sorprendere.
+  */
++/**
++ * La guardia della provenienza (incarico 63): un adesivo senza licenza
++ * completa (SPDX, sorgente, URL) NON entra nella libreria, anche se qualcuno
++ * lo aggiunge al catalogo per errore. Pura: la prova la esercita con una voce
++ * difettosa finta senza toccare il catalogo vero.
++ */
++export const adesiviConProvenienza = (
++  voci: readonly AdesivoAnimato[] = ADESIVI_ANIMATI,
++): AdesivoAnimato[] =>
++  voci.filter(
++    (a) =>
++      a.license.spdx.trim().length > 0 &&
++      a.license.source.trim().length > 0 &&
++      a.license.url.trim().length > 0,
++  );
++
+ export const ADESIVI_ANIMATI: AdesivoAnimato[] = [
+   {
+     id: "anim-firework",
+diff --git a/src/features/editor/data/stickers.ts b/src/features/editor/data/stickers.ts
+index 53eae1ce..732b4d18 100644
+--- a/src/features/editor/data/stickers.ts
++++ b/src/features/editor/data/stickers.ts
+@@ -34,6 +34,19 @@ export const STICKER_CATEGORIES: { value: StickerCategory | "tutti"; label: stri
+ 
+ export type StickerFormat = "svg" | "lottie";
+ 
++// ── LA PROVENIENZA DEGLI STICKER, dichiarata nei dati e non nei commenti ──
++// (incarico 63: «licenza e autore dove l'utente li vede»). Una fonte sola per
++// i statici e gli animati: Vijay Verma, MIT, verifica in public/stickers/LICENSE.md.
++export const PROVENIENZA_STICKER: StickerLicense = {
++  spdx: "MIT",
++  source: "Vijay Verma — illlustrations.co (100 days of illustrations)",
++  url: "https://illlustrations.co/",
++  requiresAttribution: false,
++};
++
++/** La riga che il pannello cita: autore e token SPDX, derivati dai dati. */
++export const ELENCO_LICENZE_STICKER = `${PROVENIENZA_STICKER.source} (${PROVENIENZA_STICKER.spdx})`;
++
+ export interface StickerLicense {
+   /** Token SPDX esatto (es. "CC0-1.0", "CC-BY-4.0", "MIT"). */
+   spdx: string;
+diff --git a/src/lib/i18n/ar.ts b/src/lib/i18n/ar.ts
+index 394096da..135bc8f2 100644
+--- a/src/lib/i18n/ar.ts
++++ b/src/lib/i18n/ar.ts
+@@ -2869,4 +2869,5 @@ export const ar: Record<TranslationKey, string> = {
+   "video.subsReviewConferma": "تطبيق على الترجمة",
+   "video.subsReviewAnnulla": "تجاهل",
+   "admin.tpl.modificaAltrui": "من {proprietario}: المحرر يفتح مشاريعك أنت فقط.",
++  "stickers.licenze": "الملصقات: {dettagli} — الترخيص مُتحقق منه في public/stickers/LICENSE.md",
+ };
+diff --git a/src/lib/i18n/be.ts b/src/lib/i18n/be.ts
+index c69bf4f3..55f1fd41 100644
+--- a/src/lib/i18n/be.ts
++++ b/src/lib/i18n/be.ts
+@@ -2862,4 +2862,5 @@ export const be: Record<TranslationKey, string> = {
+   "video.subsReviewConferma": "Ужыць да субтытраў",
+   "video.subsReviewAnnulla": "Адкінуць",
+   "admin.tpl.modificaAltrui": "Ад {proprietario}: рэдактар адкрывае толькі ўласныя праекты.",
++  "stickers.licenze": "Стыкеры: {dettagli} — ліцэнзія праверана ў public/stickers/LICENSE.md",
+ };
+diff --git a/src/lib/i18n/bg.ts b/src/lib/i18n/bg.ts
+index 615100a7..01dc9a25 100644
+--- a/src/lib/i18n/bg.ts
++++ b/src/lib/i18n/bg.ts
+@@ -2862,4 +2862,5 @@ export const bg: Record<TranslationKey, string> = {
+   "video.subsReviewConferma": "Прилагане към субтитрите",
+   "video.subsReviewAnnulla": "Отхвърли",
+   "admin.tpl.modificaAltrui": "От {proprietario}: редакторът отваря само вашите проекти.",
++  "stickers.licenze": "Стикери: {dettagli} — лицензът е проверен в public/stickers/LICENSE.md",
+ };
+diff --git a/src/lib/i18n/ca.ts b/src/lib/i18n/ca.ts
+index 8be11634..590f75b6 100644
+--- a/src/lib/i18n/ca.ts
++++ b/src/lib/i18n/ca.ts
+@@ -2862,4 +2862,5 @@ export const ca: Record<TranslationKey, string> = {
+   "video.subsReviewConferma": "Aplica als subtítols",
+   "video.subsReviewAnnulla": "Descarta",
+   "admin.tpl.modificaAltrui": "De {proprietario}: l'editor només obre els projectes teus.",
++  "stickers.licenze": "Adhesius: {dettagli} — llicència verificada a public/stickers/LICENSE.md",
+ };
+diff --git a/src/lib/i18n/cs.ts b/src/lib/i18n/cs.ts
+index 7f311fbb..ef5a638e 100644
+--- a/src/lib/i18n/cs.ts
++++ b/src/lib/i18n/cs.ts
+@@ -2862,4 +2862,5 @@ export const cs: Record<TranslationKey, string> = {
+   "video.subsReviewConferma": "Použít na titulky",
+   "video.subsReviewAnnulla": "Zahodit",
+   "admin.tpl.modificaAltrui": "Od {proprietario}: editor otevírá pouze vlastní projekty.",
++  "stickers.licenze": "Samolepky: {dettagli} — licence ověřena v public/stickers/LICENSE.md",
+ };
+diff --git a/src/lib/i18n/da.ts b/src/lib/i18n/da.ts
+index ed3a7bc4..c292b78a 100644
+--- a/src/lib/i18n/da.ts
++++ b/src/lib/i18n/da.ts
+@@ -2862,4 +2862,5 @@ export const da: Record<TranslationKey, string> = {
+   "video.subsReviewConferma": "Anvend på underteksterne",
+   "video.subsReviewAnnulla": "Kassér",
+   "admin.tpl.modificaAltrui": "Fra {proprietario}: editoren åbner kun dine egne projekter.",
++  "stickers.licenze": "Klistermærker: {dettagli} — licens verificeret i public/stickers/LICENSE.md",
+ };
+diff --git a/src/lib/i18n/de.ts b/src/lib/i18n/de.ts
+index 317d054b..5d05f206 100644
+--- a/src/lib/i18n/de.ts
++++ b/src/lib/i18n/de.ts
+@@ -2862,4 +2862,5 @@ export const de: Record<TranslationKey, string> = {
+   "video.subsReviewConferma": "Auf die Untertitel anwenden",
+   "video.subsReviewAnnulla": "Verwerfen",
+   "admin.tpl.modificaAltrui": "Von {proprietario}: Der Editor öffnet nur deine eigenen Projekte.",
++  "stickers.licenze": "Sticker: {dettagli} — Lizenz geprüft in public/stickers/LICENSE.md",
+ };
+diff --git a/src/lib/i18n/el.ts b/src/lib/i18n/el.ts
+index f08df538..13926d33 100644
+--- a/src/lib/i18n/el.ts
++++ b/src/lib/i18n/el.ts
+@@ -2862,4 +2862,5 @@ export const el: Record<TranslationKey, string> = {
+   "video.subsReviewConferma": "Εφαρμογή στους υπότιτλους",
+   "video.subsReviewAnnulla": "Απόρριψη",
+   "admin.tpl.modificaAltrui": "Από {proprietario}: ο επεξεργαστής ανοίγει μόνο τα δικά σας έργα.",
++  "stickers.licenze": "Αυτοκόλλητα: {dettagli} — η άδεια επαληθεύτηκε στο public/stickers/LICENSE.md",
+ };
+diff --git a/src/lib/i18n/en-editor.ts b/src/lib/i18n/en-editor.ts
+index a7838bf9..316cbf02 100644
+--- a/src/lib/i18n/en-editor.ts
++++ b/src/lib/i18n/en-editor.ts
+@@ -1047,4 +1047,5 @@ export const enEditor = {
+   "animate.kind.rimbalzo": "Bounce",
+   "animate.duration": "Duration",
+   "media.tab.music": "Music",
++  "stickers.licenze": "Stickers: {dettagli} — licence verified in public/stickers/LICENSE.md",
+ } as const;
+diff --git a/src/lib/i18n/es.ts b/src/lib/i18n/es.ts
+index 8fb92e89..37cda3ac 100644
+--- a/src/lib/i18n/es.ts
++++ b/src/lib/i18n/es.ts
+@@ -2862,4 +2862,5 @@ export const es: Record<TranslationKey, string> = {
+   "video.subsReviewConferma": "Aplicar a los subtítulos",
+   "video.subsReviewAnnulla": "Descartar",
+   "admin.tpl.modificaAltrui": "De {proprietario}: el editor solo abre tus propios proyectos.",
++  "stickers.licenze": "Stickers: {dettagli} — licencia verificada en public/stickers/LICENSE.md",
+ };
+diff --git a/src/lib/i18n/et.ts b/src/lib/i18n/et.ts
+index e43cc1f0..8dfe29ab 100644
+--- a/src/lib/i18n/et.ts
++++ b/src/lib/i18n/et.ts
+@@ -2862,4 +2862,5 @@ export const et: Record<TranslationKey, string> = {
+   "video.subsReviewConferma": "Rakenda subtiitritele",
+   "video.subsReviewAnnulla": "Loobu",
+   "admin.tpl.modificaAltrui": "Kasutajalt {proprietario}: redaktor avab ainult sinu enda projekte.",
++  "stickers.licenze": "Kleepsud: {dettagli} — litsents kontrollitud: public/stickers/LICENSE.md",
+ };
+diff --git a/src/lib/i18n/eu.ts b/src/lib/i18n/eu.ts
+index be606559..4f3a0e53 100644
+--- a/src/lib/i18n/eu.ts
++++ b/src/lib/i18n/eu.ts
+@@ -2862,4 +2862,5 @@ export const eu: Record<TranslationKey, string> = {
+   "video.subsReviewConferma": "Aplikatu azpitituluetan",
+   "video.subsReviewAnnulla": "Baztertu",
+   "admin.tpl.modificaAltrui": "{proprietario} erabiltzailearena: editoreak zure proiekuak bakarrik irekiten ditu.",
++  "stickers.licenze": "Filmoxak: {dettagli} — lizentzia egiaztatuta public/stickers/LICENSE.md",
+ };
+diff --git a/src/lib/i18n/fi.ts b/src/lib/i18n/fi.ts
+index 3fd4e388..9ff03a02 100644
+--- a/src/lib/i18n/fi.ts
++++ b/src/lib/i18n/fi.ts
+@@ -2862,4 +2862,5 @@ export const fi: Record<TranslationKey, string> = {
+   "video.subsReviewConferma": "Käytä tekstityksiin",
+   "video.subsReviewAnnulla": "Hylkää",
+   "admin.tpl.modificaAltrui": "Käyttäjältä {proprietario}: editori avaa vain omat projektisi.",
++  "stickers.licenze": "Tarrat: {dettagli} — lisenssi tarkistettu: public/stickers/LICENSE.md",
+ };
+diff --git a/src/lib/i18n/fr.ts b/src/lib/i18n/fr.ts
+index ccf153f4..fd5f7fde 100644
+--- a/src/lib/i18n/fr.ts
++++ b/src/lib/i18n/fr.ts
+@@ -2859,4 +2859,5 @@ export const fr: Record<TranslationKey, string> = {
+   "video.subsReviewConferma": "Appliquer aux sous-titres",
+   "video.subsReviewAnnulla": "Écarter",
+   "admin.tpl.modificaAltrui": "De {proprietario} : l'éditeur n'ouvre que vos propres projets.",
++  "stickers.licenze": "Stickers : {dettagli} — licence vérifiée dans public/stickers/LICENSE.md",
+ };
+diff --git a/src/lib/i18n/ga.ts b/src/lib/i18n/ga.ts
+index f7b556ee..82b50bab 100644
+--- a/src/lib/i18n/ga.ts
++++ b/src/lib/i18n/ga.ts
+@@ -2862,4 +2862,5 @@ export const ga: Record<TranslationKey, string> = {
+   "video.subsReviewConferma": "Cuir i bhfeidhm ar na fóscríbhinní",
+   "video.subsReviewAnnulla": "Cait AMach",
+   "admin.tpl.modificaAltrui": "Ó {proprietario}: níl osclaíonn an t-eagarthór ach do thionscadailí féin.",
++  "stickers.licenze": "Greamáin: {dettagli} — ceadúnas fíoraithe i public/stickers/LICENSE.md",
+ };
+diff --git a/src/lib/i18n/hr.ts b/src/lib/i18n/hr.ts
+index a4ba581e..d08f4504 100644
+--- a/src/lib/i18n/hr.ts
++++ b/src/lib/i18n/hr.ts
+@@ -2862,4 +2862,5 @@ export const hr: Record<TranslationKey, string> = {
+   "video.subsReviewConferma": "Primijeni na titlove",
+   "video.subsReviewAnnulla": "Odbaci",
+   "admin.tpl.modificaAltrui": "Od {proprietario}: uređivač otvara samo vlastite projekte.",
++  "stickers.licenze": "Nalepnice: {dettagli} — licenca provjerena u public/stickers/LICENSE.md",
+ };
+diff --git a/src/lib/i18n/hu.ts b/src/lib/i18n/hu.ts
+index 3f58d792..d2a49190 100644
+--- a/src/lib/i18n/hu.ts
++++ b/src/lib/i18n/hu.ts
+@@ -2862,4 +2862,5 @@ export const hu: Record<TranslationKey, string> = {
+   "video.subsReviewConferma": "Alkalmazás a feliratokra",
+   "video.subsReviewAnnulla": "Elvetés",
+   "admin.tpl.modificaAltrui": "{proprietario} tulajdona: a szerkesztő csak a saját projekteket nyitja meg.",
++  "stickers.licenze": "Matricák: {dettagli} — licenc ellenőrizve: public/stickers/LICENSE.md",
+ };
+diff --git a/src/lib/i18n/is.ts b/src/lib/i18n/is.ts
+index cf868e86..6c81934f 100644
+--- a/src/lib/i18n/is.ts
++++ b/src/lib/i18n/is.ts
+@@ -2862,4 +2862,5 @@ export const is: Record<TranslationKey, string> = {
+   "video.subsReviewConferma": "Nota á skjátextana",
+   "video.subsReviewAnnulla": "Fleygja",
+   "admin.tpl.modificaAltrui": "Frá {proprietario}: ritillinn opnar aðeins eigin verkefni.",
++  "stickers.licenze": "Miðar: {dettagli} — leyfi staðfest í public/stickers/LICENSE.md",
+ };
+diff --git a/src/lib/i18n/it.ts b/src/lib/i18n/it.ts
+index fe3d4e1f..d4cc4fdf 100644
+--- a/src/lib/i18n/it.ts
++++ b/src/lib/i18n/it.ts
+@@ -2862,4 +2862,5 @@ export const it: Record<TranslationKey, string> = {
+   "video.subsReviewConferma": "Applica ai sottotitoli",
+   "video.subsReviewAnnulla": "Scarta",
+   "admin.tpl.modificaAltrui": "Di {proprietario}: l'editor apre solo i progetti tuoi.",
++  "stickers.licenze": "Sticker: {dettagli} — licenza verificata in public/stickers/LICENSE.md",
+ };
+diff --git a/src/lib/i18n/ja.ts b/src/lib/i18n/ja.ts
+index debd5e66..4e05f9ee 100644
+--- a/src/lib/i18n/ja.ts
++++ b/src/lib/i18n/ja.ts
+@@ -2869,4 +2869,5 @@ export const ja: Record<TranslationKey, string> = {
+   "video.subsReviewConferma": "字幕に適用",
+   "video.subsReviewAnnulla": "破棄",
+   "admin.tpl.modificaAltrui": "{proprietario} の所有:エディターで開けるのは自分のプロジェクトだけです。",
++  "stickers.licenze": "ステッカー: {dettagli} — ライセンス確認済み (public/stickers/LICENSE.md)",
+ };
+diff --git a/src/lib/i18n/ko.ts b/src/lib/i18n/ko.ts
+index b1889074..43efb6c8 100644
+--- a/src/lib/i18n/ko.ts
++++ b/src/lib/i18n/ko.ts
+@@ -2869,4 +2869,5 @@ export const ko: Record<TranslationKey, string> = {
+   "video.subsReviewConferma": "자막에 적용",
+   "video.subsReviewAnnulla": "버리기",
+   "admin.tpl.modificaAltrui": "{proprietario} 소유: 에디터는 본인의 프로젝트만 엽니다.",
++  "stickers.licenze": "스티커: {dettagli} — 라이선스 확인됨 (public/stickers/LICENSE.md)",
+ };
+diff --git a/src/lib/i18n/lt.ts b/src/lib/i18n/lt.ts
+index b414b9ff..9fda40bb 100644
+--- a/src/lib/i18n/lt.ts
++++ b/src/lib/i18n/lt.ts
+@@ -2862,4 +2862,5 @@ export const lt: Record<TranslationKey, string> = {
+   "video.subsReviewConferma": "Taikyti subtitrams",
+   "video.subsReviewAnnulla": "Atmesti",
+   "admin.tpl.modificaAltrui": "Nuo {proprietario}: rengyklė atveria tik savo projektus.",
++  "stickers.licenze": "Lipdukai: {dettagli} — licencija patikrinta public/stickers/LICENSE.md",
+ };
+diff --git a/src/lib/i18n/lv.ts b/src/lib/i18n/lv.ts
+index 5a8765d8..33f5f6a4 100644
+--- a/src/lib/i18n/lv.ts
++++ b/src/lib/i18n/lv.ts
+@@ -2862,4 +2862,5 @@ export const lv: Record<TranslationKey, string> = {
+   "video.subsReviewConferma": "Piemērot subtitriem",
+   "video.subsReviewAnnulla": "Atmest",
+   "admin.tpl.modificaAltrui": "No {proprietario}: redaktors atver tikai savus projektus.",
++  "stickers.licenze": "Uzlīmes: {dettagli} — licence pārbaudīta public/stickers/LICENSE.md",
+ };
+diff --git a/src/lib/i18n/mt.ts b/src/lib/i18n/mt.ts
+index f6c97b16..73ddeda3 100644
+--- a/src/lib/i18n/mt.ts
++++ b/src/lib/i18n/mt.ts
+@@ -2862,4 +2862,5 @@ export const mt: Record<TranslationKey, string> = {
+   "video.subsReviewConferma": "Applika għas-sottotitoli",
+   "video.subsReviewAnnulla": "Intela'",
+   "admin.tpl.modificaAltrui": "Minn {proprietario}: l-editur jiftaħ biss il-proġetti tiegħek.",
++  "stickers.licenze": "Stickers: {dettagli} — liċenzja vverifikata f'public/stickers/LICENSE.md",
+ };
+diff --git a/src/lib/i18n/nl.ts b/src/lib/i18n/nl.ts
+index 955e40d7..f011c8a4 100644
+--- a/src/lib/i18n/nl.ts
++++ b/src/lib/i18n/nl.ts
+@@ -2862,4 +2862,5 @@ export const nl: Record<TranslationKey, string> = {
+   "video.subsReviewConferma": "Toepassen op de ondertitels",
+   "video.subsReviewAnnulla": "Verwerpen",
+   "admin.tpl.modificaAltrui": "Van {proprietario}: de editor opent alleen je eigen projecten.",
++  "stickers.licenze": "Stickers: {dettagli} — licentie gecontroleerd in public/stickers/LICENSE.md",
+ };
+diff --git a/src/lib/i18n/no.ts b/src/lib/i18n/no.ts
+index 8a0302f4..870ce568 100644
+--- a/src/lib/i18n/no.ts
++++ b/src/lib/i18n/no.ts
+@@ -2862,4 +2862,5 @@ export const no: Record<TranslationKey, string> = {
+   "video.subsReviewConferma": "Bruk på undertekstene",
+   "video.subsReviewAnnulla": "Forkast",
+   "admin.tpl.modificaAltrui": "Fra {proprietario}: editoren åpner bare dine egne prosjekter.",
++  "stickers.licenze": "Klistremerker: {dettagli} — lisens verifisert i public/stickers/LICENSE.md",
+ };
+diff --git a/src/lib/i18n/pl.ts b/src/lib/i18n/pl.ts
+index c6f7b9e1..f43ed79e 100644
+--- a/src/lib/i18n/pl.ts
++++ b/src/lib/i18n/pl.ts
+@@ -2862,4 +2862,5 @@ export const pl: Record<TranslationKey, string> = {
+   "video.subsReviewConferma": "Zastosuj do napisów",
+   "video.subsReviewAnnulla": "Odrzuć",
+   "admin.tpl.modificaAltrui": "Od {proprietario}: edytor otwiera tylko własne projekty.",
++  "stickers.licenze": "Naklejki: {dettagli} — licencja sprawdzona w public/stickers/LICENSE.md",
+ };
+diff --git a/src/lib/i18n/pt.ts b/src/lib/i18n/pt.ts
+index f8c3ed94..095e18f6 100644
+--- a/src/lib/i18n/pt.ts
++++ b/src/lib/i18n/pt.ts
+@@ -2862,4 +2862,5 @@ export const pt: Record<TranslationKey, string> = {
+   "video.subsReviewConferma": "Aplicar às legendas",
+   "video.subsReviewAnnulla": "Descartar",
+   "admin.tpl.modificaAltrui": "De {proprietario}: o editor abre apenas os seus próprios projetos.",
++  "stickers.licenze": "Stickers: {dettagli} — licença verificada em public/stickers/LICENSE.md",
+ };
+diff --git a/src/lib/i18n/ro.ts b/src/lib/i18n/ro.ts
+index a468c7d8..8a847b3b 100644
+--- a/src/lib/i18n/ro.ts
++++ b/src/lib/i18n/ro.ts
+@@ -2862,4 +2862,5 @@ export const ro: Record<TranslationKey, string> = {
+   "video.subsReviewConferma": "Aplică la subtitrări",
+   "video.subsReviewAnnulla": "Renunță",
+   "admin.tpl.modificaAltrui": "De la {proprietario}: editorul deschide doar propriile proiecte.",
++  "stickers.licenze": "Abțibilduri: {dettagli} — licență verificată în public/stickers/LICENSE.md",
+ };
+diff --git a/src/lib/i18n/ru.ts b/src/lib/i18n/ru.ts
+index a4629060..105ac1fa 100644
+--- a/src/lib/i18n/ru.ts
++++ b/src/lib/i18n/ru.ts
+@@ -2859,4 +2859,5 @@ export const ru: Record<TranslationKey, string> = {
+   "video.subsReviewConferma": "Применить к субтитрам",
+   "video.subsReviewAnnulla": "Отменить",
+   "admin.tpl.modificaAltrui": "От {proprietario}: редактор открывает только ваши проекты.",
++  "stickers.licenze": "Стикеры: {dettagli} — лицензия проверена (public/stickers/LICENSE.md)",
+ };
+diff --git a/src/lib/i18n/sk.ts b/src/lib/i18n/sk.ts
+index 457285c1..685cfd21 100644
+--- a/src/lib/i18n/sk.ts
++++ b/src/lib/i18n/sk.ts
+@@ -2862,4 +2862,5 @@ export const sk: Record<TranslationKey, string> = {
+   "video.subsReviewConferma": "Použiť na titulky",
+   "video.subsReviewAnnulla": "Zahodiť",
+   "admin.tpl.modificaAltrui": "Od {proprietario}: editor otvára iba vlastné projekty.",
++  "stickers.licenze": "Samolepky: {dettagli} — licencia overená v public/stickers/LICENSE.md",
+ };
+diff --git a/src/lib/i18n/sl.ts b/src/lib/i18n/sl.ts
+index 5427b4bf..cbfa4790 100644
+--- a/src/lib/i18n/sl.ts
++++ b/src/lib/i18n/sl.ts
+@@ -2862,4 +2862,5 @@ export const sl: Record<TranslationKey, string> = {
+   "video.subsReviewConferma": "Uporabi za podnapise",
+   "video.subsReviewAnnulla": "Zavrži",
+   "admin.tpl.modificaAltrui": "Od {proprietario}: urejevalnik odpira samo lastne projekte.",
++  "stickers.licenze": "Nalepke: {dettagli} — licenca preverjena v public/stickers/LICENSE.md",
+ };
+diff --git a/src/lib/i18n/sq.ts b/src/lib/i18n/sq.ts
+index 875d4b08..9dce7d86 100644
+--- a/src/lib/i18n/sq.ts
++++ b/src/lib/i18n/sq.ts
+@@ -2859,4 +2859,5 @@ export const sq: Record<TranslationKey, string> = {
+   "video.subsReviewConferma": "Apliko nënë tituj",
+   "video.subsReviewAnnulla": "Hidh poshtë",
+   "admin.tpl.modificaAltrui": "Nga {proprietario}: redaktuesi hap vetëm projektet e tua.",
++  "stickers.licenze": "Ngjitëset: {dettagli} — licenca e verifikuar në public/stickers/LICENSE.md",
+ };
+diff --git a/src/lib/i18n/sv.ts b/src/lib/i18n/sv.ts
+index db6832d1..b3474a45 100644
+--- a/src/lib/i18n/sv.ts
++++ b/src/lib/i18n/sv.ts
+@@ -2862,4 +2862,5 @@ export const sv: Record<TranslationKey, string> = {
+   "video.subsReviewConferma": "Använd på undertexterna",
+   "video.subsReviewAnnulla": "Kassera",
+   "admin.tpl.modificaAltrui": "Från {proprietario}: redigeraren öppnar bara dina egna projekt.",
++  "stickers.licenze": "Klistermärken: {dettagli} — licens kontrollerad i public/stickers/LICENSE.md",
+ };
+diff --git a/src/lib/i18n/uk.ts b/src/lib/i18n/uk.ts
+index 70f6b3ac..d0fec216 100644
+--- a/src/lib/i18n/uk.ts
++++ b/src/lib/i18n/uk.ts
+@@ -2862,4 +2862,5 @@ export const uk: Record<TranslationKey, string> = {
+   "video.subsReviewConferma": "Застосувати до субтитрів",
+   "video.subsReviewAnnulla": "Відкинути",
+   "admin.tpl.modificaAltrui": "Від {proprietario}: редактор відкриває лише ваші проєкти.",
++  "stickers.licenze": "Стікери: {dettagli} — ліцензію перевірено (public/stickers/LICENSE.md)",
+ };
+diff --git a/src/lib/i18n/zh.ts b/src/lib/i18n/zh.ts
+index 32d407a7..37cfe7f8 100644
+--- a/src/lib/i18n/zh.ts
++++ b/src/lib/i18n/zh.ts
+@@ -2869,4 +2869,5 @@ export const zh: Record<TranslationKey, string> = {
+   "video.subsReviewConferma": "应用到字幕",
+   "video.subsReviewAnnulla": "丢弃",
+   "admin.tpl.modificaAltrui": "来自 {proprietario}：编辑器只能打开你自己的项目。",
++  "stickers.licenze": "贴纸：{dettagli} — 许可证已核验（public/stickers/LICENSE.md）",
+ };
+diff --git a/tests/adesivi-animati.test.ts b/tests/adesivi-animati.test.ts
+index edc76d15..998828c5 100644
+--- a/tests/adesivi-animati.test.ts
++++ b/tests/adesivi-animati.test.ts
+@@ -5,9 +5,14 @@ import { describe, it } from "node:test";
+ 
+ import {
+   ADESIVI_ANIMATI,
++  adesiviConProvenienza,
+   type AdesivoAnimato,
+ } from "../src/features/editor/data/adesivi-animati";
+-import { STICKERS } from "../src/features/editor/data/stickers";
++import {
++  ELENCO_LICENZE_STICKER,
++  PROVENIENZA_STICKER,
++  STICKERS,
++} from "../src/features/editor/data/stickers";
+ import {
+   presetEffettivo,
+   velocitaConsentita,
+@@ -212,3 +217,42 @@ export function matriceExport(voci: AdesivoAnimato[]): Record<string, RigaMatric
+   }
+   return out;
+ }
++
++// ─────────────────────────────────────────────────────────────────────────────
++// INCARICO 63 — LA PROVENIENZA SI VEDE, E CHI NON CE L'HA NON ENTRA.
++//   1. La provenienza degli statici è DATO dichiarato (PROVENIENZA_STICKER),
++//      non solo un commento d'intestazione;
++//   2. un adesivo animato senza licenza completa NON entra in libreria:
++//      adesiviConProvenienza lo scarta (prova con voce difettosa finta);
++//   3. l'elenco che il pannello mostra porta autore e token SPDX.
++// ─────────────────────────────────────────────────────────────────────────────
++describe("la provenienza si vede (incarico 63, voci 138+140)", () => {
++  it("la provenienza degli statici è DATO: SPDX, autore e URL non vuoti", () => {
++    assert.equal(PROVENIENZA_STICKER.spdx, "MIT");
++    assert.ok(PROVENIENZA_STICKER.source.includes("Vijay Verma"));
++    assert.ok(PROVENIENZA_STICKER.url.startsWith("https://"));
++  });
++
++  it("un adesivo animato senza provenienza completa NON entra nella libreria", () => {
++    const difettoso = {
++      ...ADESIVI_ANIMATI[0],
++      id: "anim-senza-licenza",
++      license: { spdx: "", source: "", url: "" },
++    } as unknown as AdesivoAnimato;
++    const garantiti = adesiviConProvenienza([difettoso, ...ADESIVI_ANIMATI]);
++    assert.ok(
++      !garantiti.some((a) => a.id === "anim-senza-licenza"),
++      "la voce senza provenienza è entrata in libreria",
++    );
++    assert.equal(garantiti.length, ADESIVI_ANIMATI.length);
++  });
++
++  it("tutti gli adesivi del catalogo vero passano la guardia", () => {
++    assert.equal(adesiviConProvenienza().length, ADESIVI_ANIMATI.length);
++  });
++
++  it("l'elenco che il pannello mostra porta autore e token SPDX", () => {
++    assert.ok(ELENCO_LICENZE_STICKER.includes("Vijay Verma"), ELENCO_LICENZE_STICKER);
++    assert.ok(ELENCO_LICENZE_STICKER.includes("MIT"), ELENCO_LICENZE_STICKER);
++  });
++});

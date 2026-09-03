@@ -5,12 +5,14 @@ import { Search, X, Loader, Star, ZapOff } from "lucide-react";
 
 import { ActiveTool, Editor } from "@/features/editor/types";
 import {
+  ELENCO_LICENZE_STICKER,
   STICKERS,
   STICKER_CATEGORIES,
   StickerCategory,
 } from "@/features/editor/data/stickers";
 import {
   ADESIVI_ANIMATI,
+  adesiviConProvenienza,
   type AdesivoAnimatoPreset,
 } from "@/features/editor/data/adesivi-animati";
 import {
@@ -100,7 +102,7 @@ export const StickerSidebar = ({
 
     // Categoria "Animati": solo la collezione con provenienza e preset (#140).
     if (category === "animati") {
-      return ADESIVI_ANIMATI.filter((s) => {
+      return adesiviConProvenienza(ADESIVI_ANIMATI).filter((s) => {
         if (!q) return true;
         return (
           s.label.toLowerCase().includes(q) ||
@@ -119,7 +121,7 @@ export const StickerSidebar = ({
     });
   }, [category, search]);
 
-  const allStickers = category === "animati" ? ADESIVI_ANIMATI : STICKERS;
+  const allStickers = category === "animati" ? adesiviConProvenienza(ADESIVI_ANIMATI) : STICKERS;
 
   const favIds = new Set(favorites);
   const isFav = (id: StickerId) => favIds.has(id);
@@ -266,6 +268,15 @@ export const StickerSidebar = ({
             </button>
           )}
         </div>
+        {/* Voce 63: la provenienza NON resta nei dati — l'utente la vede
+            qui, come per le icone (icon-library-licenses). */}
+        <p
+          data-testid="sticker-library-licenses"
+          role="note"
+          className="text-[11px] leading-4 text-muted-foreground"
+        >
+          {t("stickers.licenze", { dettagli: ELENCO_LICENZE_STICKER })}
+        </p>
         <div className="flex flex-wrap gap-1.5">
           {STICKER_CATEGORIES.map((c) => (
             <button

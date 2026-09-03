@@ -2876,4 +2876,5 @@ export const hr: Record<TranslationKey, string> = {
   "font.cat.ricorrenze": "Prigode",
   "font.cat.mondo": "Fontovi svijeta",
   "font.conteggio": "{n} fontova",
+  "stickers.licenze": "Nalepnice: {dettagli} — licenca provjerena u public/stickers/LICENSE.md",
 };

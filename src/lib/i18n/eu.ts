@@ -2876,4 +2876,5 @@ export const eu: Record<TranslationKey, string> = {
   "font.cat.ricorrenze": "Jaiegunak",
   "font.cat.mondo": "Munduko letra-tipoak",
   "font.conteggio": "{n} letra-tipo",
+  "stickers.licenze": "Filmoxak: {dettagli} — lizentzia egiaztatuta public/stickers/LICENSE.md",
 };

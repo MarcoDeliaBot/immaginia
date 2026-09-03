@@ -2876,4 +2876,5 @@ export const de: Record<TranslationKey, string> = {
   "font.cat.ricorrenze": "Anlässe",
   "font.cat.mondo": "Weltschriften",
   "font.conteggio": "{n} Schriften",
+"stickers.licenze": "Sticker: {dettagli} — Lizenz geprüft in public/stickers/LICENSE.md",
 };

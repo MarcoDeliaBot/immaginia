@@ -2883,4 +2883,5 @@ export const zh: Record<TranslationKey, string> = {
   "font.cat.ricorrenze": "节日",
   "font.cat.mondo": "世界字体",
   "font.conteggio": "{n} 个字体",
+  "stickers.licenze": "贴纸：{dettagli} — 许可证已核验（public/stickers/LICENSE.md）",
 };
