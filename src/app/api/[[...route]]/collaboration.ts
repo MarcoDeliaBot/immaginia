@@ -1,7 +1,6 @@
 import { createHash, randomBytes } from "node:crypto";
 
 import { z } from "zod";
-import { Hono } from "hono";
 import { Hono, type Context } from "hono";
 import { and, asc, desc, eq, gt, isNull, sql, type SQL } from "drizzle-orm";
 import type { PgDatabase, PgQueryResultHKT } from "drizzle-orm/pg-core";
@@ -22,8 +21,6 @@ import {
   ERRORE_PIANO_NON_LEGGIBILE,
   ERRORE_PIANO_RICHIESTO,
 } from "@/features/collaborazione/finestra";
-<<<<<<< HEAD
-=======
 import {
   NOME_COOKIE_OSPITE,
   SENZA_SCADENZA_LINK_EDITOR,
@@ -35,7 +32,6 @@ import {
   decidiIngressoOspite,
   sessioneOspiteValida,
 } from "@/features/collaborazione/ospite";
->>>>>>> origin/claude/248-implementazione
 import {
   projectOps,
   projectPresence,
