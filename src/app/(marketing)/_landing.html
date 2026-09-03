@@ -75,12 +75,24 @@
               <span class="ed-item"><svg viewBox="0 0 24 24" fill="currentColor"><circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/></svg>Altro</span>
             </div>
             <div class="ed-stage">
-              <div class="ed-canvas">
+              <div class="ed-canvas" data-testid="hero-desktop">
                 <div class="ec-promo">
                   <span class="ec-kick">Solo online</span>
                   <span class="ec-big">SALDI<br>FINO AL<br><b>-40%</b></span>
                   <span class="ec-cta">Acquista ora</span>
                   <span class="ec-fine">Offerta valida fino al 30/06</span>
+                </div>
+                <!-- VOCE 11 (incarico 98): la COPPIA DESKTOP + TELEFONO.
+                     Lo stesso progetto («SALDI -40%») vive su entrambi gli
+                     schermi: questo e' il senso di «collegata» alla lettura
+                     statica (a). Disegnato in HTML/CSS, zero asset, zero
+                     peso per la home. -->
+                <div data-testid="hero-phone" aria-hidden="true"
+                     style="position:absolute;right:10px;bottom:10px;width:78px;height:156px;border-radius:16px;border:2px solid var(--border-2,#DED7EC);background:var(--surface,#FFFFFF);box-shadow:var(--shadow-2,0 4px 14px rgba(26,21,51,.07));overflow:hidden;">
+                  <div style="width:100%;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;padding:8px 4px;">
+                    <span style="font-family:var(--font-display,'Space Grotesk',sans-serif);font-weight:700;font-size:12px;line-height:1.15;color:var(--ink,#1A1533);text-align:center;">SALDI<br>FINO AL<br><span style="color:var(--magia,#7C3AED);">-40%</span></span>
+                    <span style="font-size:7px;color:var(--muted,#6E6A85);">Acquista ora</span>
+                  </div>
                 </div>
                 <div class="ec-subj">
                   <span class="ec-figure"></span>
