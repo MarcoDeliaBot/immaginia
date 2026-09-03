@@ -7,6 +7,18 @@
    ═══════════════════════════════════════════════════════════════════════ */
 
 
+/*
+ * ── STRADA (b), DECISA DA MARCO IL 3/9 ──────────────────────────────────
+ * Il marketing resta SEMPRE CHIARO: i token di questo foglio sono FISSI e
+ * non seguono il tema. Il perché: la prima impressione non cambia mai —
+ * e sopra un fondo fisso l'inchiostro dev'essere fisso (precedente voce 53).
+ * Misurato (voce 199): di notte i token che seguono il tema scendevano a
+ * 2,42 di contrasto sulla carta chiara, contro il minimo 4,5.
+ * La scelta vive nel blocco `html.dark` sotto il `:root`: stessa palette,
+ * dichiarata due volte, cosí il blocco scuro dell'applicazione perde per
+ * specificitá (0,1,1 contro 0,1,0) a qualunque ordine di caricamento.
+ * ────────────────────────────────────────────────────────────────────────
+ */
 :root {
   /* ── palette brand (§2) ─────────────────────────────────────────── */
   --ink:        #1A1533;   /* inchiostro — testi e superfici scure */
@@ -51,6 +63,27 @@
 
   --container: 1568px;
   --gutter: 40px;
+}
+
+/* ── LA PALETTE È FISSA ANCHE DI NOTTE (strada b, vedi in testa) ────────
+   Stessi valori di giorno, ri-dichiarati con specificitá maggiore: chi ha
+   il tema notte vede le STESSE pagine di chi ha il giorno, per decreto e
+   non per caso. globals.css non batte piu' questi token. */
+html.dark {
+  --ink:        #1A1533;
+  --magia:      #7C3AED;
+  --scintilla:  #FFB13D;
+  --carta:      #FAF8F5;
+  --fucsia:     #C026D3;
+  --bg:         var(--carta);
+  --surface:    #FFFFFF;
+  --surface-2:  #F5F2FB;
+  --fg:         var(--ink);
+  --muted:      #6E6A85;
+  --faint:      #9A96AE;
+  --border:     #ECE7F3;
+  --border-2:   #DED7EC;
+  --page-accent: var(--ink);
 }
 
 * , *::before, *::after { box-sizing: border-box; }
