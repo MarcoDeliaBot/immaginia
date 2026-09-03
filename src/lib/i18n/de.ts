@@ -303,8 +303,6 @@ export const de: Record<TranslationKey, string> = {
   "images.tenuta.errore": "Dieses Bild konnte nicht in deiner Bibliothek gespeichert werden — es ist auf dem Blatt; später hilft meistens",
   "media.tab.photo": "Fotos",
   "media.tab.video": "Videos",
-  "media.tab.icons": "Symbole",
-  "media.tab.shapes": "Formen",
   "media.videos.by": "Videos von Pexels",
   "media.videos.none": "Keine Videos gefunden",
   "media.videos.error": "Videos gerade nicht verfügbar",

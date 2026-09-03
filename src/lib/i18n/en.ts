@@ -20,8 +20,6 @@ export const en = {
   "images.tenuta.errore": "Couldn't save this image to your library — it's on the sheet; retrying later usually works",
   "media.tab.photo": "Photos",
   "media.tab.video": "Videos",
-  "media.tab.icons": "Icons",
-  "media.tab.shapes": "Shapes",
   "media.videos.by": "Videos by Pexels",
   "media.videos.none": "No videos found",
   "media.videos.error": "Videos unavailable right now",

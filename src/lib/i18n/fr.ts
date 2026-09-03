@@ -300,8 +300,6 @@ export const fr: Record<TranslationKey, string> = {
   "images.tenuta.errore": "Impossible d'enregistrer cette image dans la bibliothèque — elle est sur la feuille ; réessayer plus tard fonctionne généralement",
   "media.tab.photo": "Photos",
   "media.tab.video": "Vidéos",
-  "media.tab.icons": "Icônes",
-  "media.tab.shapes": "Formes",
   "media.videos.by": "Vidéos de Pexels",
   "media.videos.none": "Aucune vidéo trouvée",
   "media.videos.error": "Vidéos indisponibles pour le moment",

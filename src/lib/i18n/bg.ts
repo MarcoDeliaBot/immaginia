@@ -303,8 +303,6 @@ export const bg: Record<TranslationKey, string> = {
   "images.tenuta.errore": "Изображението не беше запазено в библиотеката — то е на листа; по-късен опит обикновено работи",
   "media.tab.photo": "Снимки",
   "media.tab.video": "Видеа",
-  "media.tab.icons": "Икони",
-  "media.tab.shapes": "Форми",
   "media.videos.by": "Видеа от Pexels",
   "media.videos.none": "Няма намерени видеа",
   "media.videos.error": "Видеата не са налични сега",

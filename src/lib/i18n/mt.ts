@@ -303,8 +303,6 @@ export const mt: Record<TranslationKey, string> = {
   "images.tenuta.errore": "Ma setgħetx tintlaża fl-iblioteka — hija fuq il-weriġa; tipprova aktar tard normalment taħdem",
   "media.tab.photo": "Ritratti",
   "media.tab.video": "Vidjows",
-  "media.tab.icons": "Ikoni",
-  "media.tab.shapes": "Formi",
   "media.videos.by": "Vidjows minn Pexels",
   "media.videos.none": "Ma nstabux vidjows",
   "media.videos.error": "Il-vidjows mhux disponibbli llum",

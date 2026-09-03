@@ -303,8 +303,6 @@ export const nl: Record<TranslationKey, string> = {
   "images.tenuta.errore": "Deze afbeelding kon niet worden opgeslagen — hij staat op het vel; later opnieuw lukt meestal",
   "media.tab.photo": "Foto's",
   "media.tab.video": "Video's",
-  "media.tab.icons": "Iconen",
-  "media.tab.shapes": "Vormen",
   "media.videos.by": "Video's van Pexels",
   "media.videos.none": "Geen video's gevonden",
   "media.videos.error": "Video's nu niet beschikbaar",

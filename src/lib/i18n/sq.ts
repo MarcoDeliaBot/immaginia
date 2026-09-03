@@ -300,8 +300,6 @@ export const sq: Record<TranslationKey, string> = {
   "images.tenuta.errore": "Imazhi nuk u ruajt në bibliotekë — është në fletë; riprovimi më vonë zakonisht funksionon",
   "media.tab.photo": "Fotografitë",
   "media.tab.video": "Videot",
-  "media.tab.icons": "Ikonat",
-  "media.tab.shapes": "Format",
   "media.videos.by": "Videot nga Pexels",
   "media.videos.none": "Nuk u gjetën video",
   "media.videos.error": "Videot nuk janë të disponueshme tani",

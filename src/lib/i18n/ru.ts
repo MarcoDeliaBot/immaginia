@@ -300,8 +300,6 @@ export const ru: Record<TranslationKey, string> = {
   "images.tenuta.errore": "Не удалось сохранить изображение в библиотеку — оно на листе; повторная попытка позже обычно помогает",
   "media.tab.photo": "Фото",
   "media.tab.video": "Видео",
-  "media.tab.icons": "Иконки",
-  "media.tab.shapes": "Фигуры",
   "media.videos.by": "Видео от Pexels",
   "media.videos.none": "Видео не найдены",
   "media.videos.error": "Видео сейчас недоступны",

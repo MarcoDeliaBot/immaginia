@@ -35,8 +35,6 @@ export const ar: Record<TranslationKey, string> = {
   "images.tenuta.errore": "تعذّر حفظ هذه الصورة في المكتبة — إنها على الورقة؛ إعادة المحاولة لاحقًا تنجح عادة",
   "media.tab.photo": "الصور",
   "media.tab.video": "الفيديوهات",
-  "media.tab.icons": "الأيقونات",
-  "media.tab.shapes": "الأشكال",
   "media.videos.by": "فيديوهات من Pexels",
   "media.videos.none": "لا توجد فيديوهات",
   "media.videos.error": "الفيديوهات غير متاحة الآن",

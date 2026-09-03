@@ -303,8 +303,6 @@ export const ca: Record<TranslationKey, string> = {
   "images.tenuta.errore": "No s'ha pogut desar la imatge a la biblioteca — és al full; reintentar-ho més tard sol funcionar",
   "media.tab.photo": "Fotos",
   "media.tab.video": "Vídeos",
-  "media.tab.icons": "Icones",
-  "media.tab.shapes": "Formes",
   "media.videos.by": "Vídeos de Pexels",
   "media.videos.none": "No s'han trobat vídeos",
   "media.videos.error": "Vídeos no disponibles ara",

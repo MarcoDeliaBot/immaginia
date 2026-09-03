@@ -303,8 +303,6 @@ export const lv: Record<TranslationKey, string> = {
   "images.tenuta.errore": "Attēlu nevarēja saglabāt bibliotēkā — tas ir uz lapas; vēlāk mēģinājums parasti palīdz",
   "media.tab.photo": "Fotogrāfijas",
   "media.tab.video": "Video",
-  "media.tab.icons": "Ikonas",
-  "media.tab.shapes": "Formas",
   "media.videos.by": "Video no Pexels",
   "media.videos.none": "Video nav atrasti",
   "media.videos.error": "Video pašlaik nav pieejami",

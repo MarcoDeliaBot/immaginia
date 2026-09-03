@@ -35,8 +35,6 @@ export const ja: Record<TranslationKey, string> = {
   "images.tenuta.errore": "画像をライブラリに保存できませんでした — シート上にあります。後で再試行すれば通常は成功します",
   "media.tab.photo": "写真",
   "media.tab.video": "動画",
-  "media.tab.icons": "アイコン",
-  "media.tab.shapes": "図形",
   "media.videos.by": "動画提供：Pexels",
   "media.videos.none": "動画が見つかりません",
   "media.videos.error": "現在動画は利用できません",

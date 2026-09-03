@@ -303,8 +303,6 @@ export const ga: Record<TranslationKey, string> = {
   "images.tenuta.errore": "Níorbh fhéidir an íomhá a shábháil sa leabharlann — tá sí ar an mbileog; oibríonn athwww iarracht níos déanaí de ghnáth",
   "media.tab.photo": "Grianghraif",
   "media.tab.video": "Físeáin",
-  "media.tab.icons": "Deilbhíní",
-  "media.tab.shapes": "Cruthanna",
   "media.videos.by": "Físeáin ó Pexels",
   "media.videos.none": "Níor aimsíodh físeáin",
   "media.videos.error": "Níl físeáin ar fáil faoi láthair",

@@ -303,8 +303,6 @@ export const eu: Record<TranslationKey, string> = {
   "images.tenuta.errore": "Ezin izan da irudia liburutean gorde — orrian dago; geroago berriro saiatzea normalean funtzionatzen du",
   "media.tab.photo": "Argazkiak",
   "media.tab.video": "Bideoak",
-  "media.tab.icons": "Ikonoak",
-  "media.tab.shapes": "Formak",
   "media.videos.by": "Pexelsen bideoak",
   "media.videos.none": "Ez da bideorik aurkitu",
   "media.videos.error": "Bideoak ez daude erabilgarri orain",

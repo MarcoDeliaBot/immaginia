@@ -303,8 +303,6 @@ export const sl: Record<TranslationKey, string> = {
   "images.tenuta.errore": "Slike ni bilo mogoče shraniti v knjižnico — je na listu; poznejši poskus običajno deluje",
   "media.tab.photo": "Fotografije",
   "media.tab.video": "Videi",
-  "media.tab.icons": "Ikone",
-  "media.tab.shapes": "Oblike",
   "media.videos.by": "Videi iz Pexels",
   "media.videos.none": "Ni najdenih videov",
   "media.videos.error": "Videi trenutno niso na voljo",

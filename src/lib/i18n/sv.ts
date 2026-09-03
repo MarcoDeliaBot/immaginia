@@ -303,8 +303,6 @@ export const sv: Record<TranslationKey, string> = {
   "images.tenuta.errore": "Kunde inte spara den här bilden i biblioteket — den är på arket; att försöka senare brukar fungera",
   "media.tab.photo": "Foton",
   "media.tab.video": "Videor",
-  "media.tab.icons": "Ikoner",
-  "media.tab.shapes": "Former",
   "media.videos.by": "Videor från Pexels",
   "media.videos.none": "Inga videor hittades",
   "media.videos.error": "Videor otillgängliga just nu",
