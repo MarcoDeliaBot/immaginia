@@ -1,0 +1,182 @@
+
+▶ e2e/smoke-admin-blog-ai.mjs
+  FAIL guasto: locator.waitFor: Timeout 30000ms exceeded.
+Call log:
+[2m  - waiting for locator('[data-testid="admin-blog"]') to be visible[22m
+
+
+ROSSO: 1 controlli falliti
+
+✗ e2e/smoke-admin-blog-ai.mjs (riprovo dopo)
+
+▶ e2e/test-analisi-link-270.mjs
+  OK il Link è un anchor assoluto (http://localhost:3000/s/dvUuMRhr)
+  OK il link si apre in un'altra scheda (target=_blank)
+  OK la Destinazione è un anchor assoluto (http://localhost:3000/review/p9I0vYEs-token-lungo-abbastanza)
+  OK un clic sul Link apre la pagina condivisa in un'altra scheda (http://localhost:3000/s/dvUuMRhr)
+  OK il CSV porta URL assoluti (2 righe)
+
+VERDE: Link e Destinazione sono link completi, e il CSV anche.
+
+✓ e2e/test-analisi-link-270.mjs
+
+▶ e2e/test-font-upload-267.mjs
+  OK senza la dichiarazione di licenza il bottone è disabilitato
+  OK con la licenza il bottone si abilita
+  FAIL il font è nei «Miei font» (niente)
+  OK il finto font viene rifiutato con un messaggio onesto
+  FAIL i «Miei font» sopravvivono al ricaricamento (0)
+
+ROSSO: 2 controlli falliti
+
+✗ e2e/test-font-upload-267.mjs (riprovo dopo)
+
+▶ e2e/test-generazione-serie-266.mjs
+  debug dialog:  Generazione in serie da CSVIl progetto aperto è il modello: una riga del CSV = un file. Lo ZIP si scarica, niente viene pubblicato.Scegli il file CSVRighe: 5 / 100Campi nel modello: nome, ruoloFormatoPNGPDFAnteprima con la prima rigaGenera lo ZIP
+  OK il conto delle righe è 5 (Righe: 5 / 100 |  | Campi nel modello: nome, ruolo)
+  OK i campi sono nome e ruolo
+  OK l'anteprima della prima riga è apparsa
+  OK il file scaricato è uno ZIP (Progetto di prova-serie.zip)
+  OK cinque file dentro lo ZIP (serie-001.png, serie-002.png, serie-003.png, serie-004.png, serie-005.png)
+  OK i nomi sono serie-001…serie-005, nell'ordine del CSV
+  OK firme PNG valide (1 distinta)
+  OK i cinque PNG sono DIVERSI fra loro (dimensioni: 115104, 119391, 113559, 118050, 114218)
+  OK la tela è tornata al modello con i segnaposto («Attestato per {{nome}} -…»)
+
+VERDE: un modello, un CSV, cinque file nel cestino — la voce 266 tiene.
+
+✓ e2e/test-generazione-serie-266.mjs
+
+▶ e2e/test-note-notifiche-170.mjs
+── SESSIONE A (Anna): scrive la nota ──
+  FAIL guasto: page.waitForFunction: Timeout 30000ms exceeded.
+
+ROSSO: 1 controlli falliti
+
+✗ e2e/test-note-notifiche-170.mjs (riprovo dopo)
+
+▶ e2e/test-review-268.mjs
+
+── SESSIONE B (commenter): annota un'AREA ──
+  OK l'area annotata appare sulla tela (rettangolo)
+  OK l'area ha le dimensioni del trascinamento (310×259)
+
+── SESSIONE A (approver): risponde e approva ──
+  OK Marco vede l'area annotata da Claudia
+  OK la risposta appare nel filone
+  OK il confronto prima/dopo si apre e il cursore si muove
+  OK l'approvazione passa
+
+── LO STATO FINITO ──
+  OK una annotazione con area (viste: 1)
+  OK una risposta agganciata al filone (viste: 1)
+  OK la risposta punta al commento radice dell'area
+  OK lo stato della revisione è approved (approved)
+
+VERDE: annotazione ad area, risposta e approvazione, a due sessioni.
+
+✓ e2e/test-review-268.mjs
+
+▶ e2e/test-sc-menu-274.mjs
+  OK nessun bottone dedicato delle scorciatoie (trovati: 0)
+  OK la voce del menu ? c'è («Scorciatoie da tastiera»)
+  OK il pannello scorciatoie si apre con l'elenco (13 voci)
+  OK Esc chiude il pannello
+
+VERDE: le scorciatoie vivono nel menu ?, il bottone dedicato non c'è più.
+
+✓ e2e/test-sc-menu-274.mjs
+
+▶ e2e/test-serie-266-pannello.mjs
+  debug stato: file=attestati.csv modello=si dati=5 fase=null errore=-
+  OK il conto delle righe è 5 (Righe: 5 / 100 |  | Campi nel modello: nome, classe)
+  OK i campi sono nome e classe
+  OK l'anteprima della prima riga è apparsa
+  FAIL il pannello non si è chiuso
+  FAIL cinque file inviati alla rotta (0)
+  debug finale:  Generazione in serie da CSVIl progetto aperto è il modello: una riga del CSV = un file. Lo ZIP si scarica, niente viene pubblicato.Scegli il file CSVRighe: 5 / 100Campi nel modello: nome, classeFormatoPNGPDFAnteprima con la prima rigaCosto: 0 crediti — il dis
+  FAIL i nomi sono serie-001…serie-005 ()
+  FAIL la rotta ha risposto con lo ZIP
+
+ROSSO: 4 controlli falliti
+
+✗ e2e/test-serie-266-pannello.mjs (riprovo dopo)
+
+▶ e2e/test-stampa-267.mjs
+  OK cambiando unità la larghezza si converte in mm (1080 px → 285.75 mm, atteso ≈ 285.75)
+  OK il velo del bleed compare sul foglio
+  OK gli oggetti fabric restano quelli del disegno (1)
+  OK dopo il ricaricamento il bleed persiste (localStorage)
+
+VERDE: modalità stampa — mm convertiti, bleed visibile e persistente.
+
+✓ e2e/test-stampa-267.mjs
+
+↻ e2e/smoke-admin-blog-ai.mjs (tentativo 2/2, seriale)
+
+▶ e2e/smoke-admin-blog-ai.mjs
+  OK la bozza è nell'editor («Come scegliere i colori del brand»)
+  OK nessuna pubblicazione automatica (la rotta pubblica non è stata chiamata)
+  OK la copertina è l'immagine conservata (/api/files/blog-ai-0.png)
+  OK il bottone «Pubblica» esiste per chi decide
+  OK la pubblicazione avviene SOLO al click di Marco
+  OK due immagini generate e conservate (2)
+
+VERDE: il Blog si scrive con l'AI, ma lo pubblica una persona.
+
+↻ e2e/test-font-upload-267.mjs (tentativo 2/2, seriale)
+
+▶ e2e/test-font-upload-267.mjs
+  OK senza la dichiarazione di licenza il bottone è disabilitato
+  OK con la licenza il bottone si abilita
+  FAIL il font è nei «Miei font» (niente)
+  OK il finto font viene rifiutato con un messaggio onesto
+  FAIL i «Miei font» sopravvivono al ricaricamento (0)
+
+ROSSO: 2 controlli falliti
+✗ e2e/test-font-upload-267.mjs fallito dopo 2 tentativi
+
+↻ e2e/test-note-notifiche-170.mjs (tentativo 2/2, seriale)
+
+▶ e2e/test-note-notifiche-170.mjs
+── SESSIONE A (Anna): scrive la nota ──
+  FAIL guasto: page.waitForFunction: Timeout 30000ms exceeded.
+
+ROSSO: 1 controlli falliti
+✗ e2e/test-note-notifiche-170.mjs fallito dopo 2 tentativi
+
+↻ e2e/test-serie-266-pannello.mjs (tentativo 2/2, seriale)
+
+▶ e2e/test-serie-266-pannello.mjs
+  debug stato: file=attestati.csv modello=si dati=5 fase=null errore=-
+  OK il conto delle righe è 5 (Righe: 5 / 100 |  | Campi nel modello: nome, classe)
+  OK i campi sono nome e classe
+  OK l'anteprima della prima riga è apparsa
+  FAIL il pannello non si è chiuso
+  FAIL cinque file inviati alla rotta (0)
+  debug finale:  Generazione in serie da CSVIl progetto aperto è il modello: una riga del CSV = un file. Lo ZIP si scarica, niente viene pubblicato.Scegli il file CSVRighe: 5 / 100Campi nel modello: nome, classeFormatoPNGPDFAnteprima con la prima rigaCosto: 0 crediti — il dis
+  FAIL i nomi sono serie-001…serie-005 ()
+  FAIL la rotta ha risposto con lo ZIP
+
+ROSSO: 4 controlli falliti
+✗ e2e/test-serie-266-pannello.mjs fallito dopo 2 tentativi
+
+────────────────────────────────────────────────────────────
+RIEPILOGO E2E · 9 test · retry extra: 1
+  ✓ verdi:  5
+  ⚠ flaky:  1
+  ✗ rossi:  3
+
+⚠ FLAKY (falliti poi verdi al retry — da stabilizzare):
+   · e2e/smoke-admin-blog-ai.mjs (verde al tentativo 2)
+
+✗ FALLITI:
+   · e2e/test-font-upload-267.mjs
+   · e2e/test-note-notifiche-170.mjs
+   · e2e/test-serie-266-pannello.mjs
+
+⏱ più lenti:
+   · e2e/test-serie-266-pannello.mjs: 64.1s
+   · e2e/test-note-notifiche-170.mjs: 30.7s
+   · e2e/test-analisi-link-270.mjs: 12.3s
+────────────────────────────────────────────────────────────

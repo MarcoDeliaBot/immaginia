@@ -1,10 +1,15 @@
 import { createHash, randomBytes } from "node:crypto";
 
 import { z } from "zod";
+<<<<<<< HEAD
 import { Hono } from "hono";
+=======
+import { Hono, type Context } from "hono";
+>>>>>>> origin/claude/248-implementazione
 import { and, asc, desc, eq, gt, isNull, sql, type SQL } from "drizzle-orm";
 import type { PgDatabase, PgQueryResultHKT } from "drizzle-orm/pg-core";
 import { verifyAuth } from "@hono/auth-js";
+import { getCookie, setCookie } from "hono/cookie";
 
 import { eProgettoDemo } from "@/lib/demo";
 import { zValidator } from "@hono/zod-validator";
@@ -20,6 +25,20 @@ import {
   ERRORE_PIANO_NON_LEGGIBILE,
   ERRORE_PIANO_RICHIESTO,
 } from "@/features/collaborazione/finestra";
+<<<<<<< HEAD
+=======
+import {
+  NOME_COOKIE_OSPITE,
+  SENZA_SCADENZA_LINK_EDITOR,
+  etichettaPresenzaOspite,
+  identitaOspite,
+  nomeOspite,
+  nuovaSessioneOspite,
+  NOME_VERSIONE_OSPITE,
+  decidiIngressoOspite,
+  sessioneOspiteValida,
+} from "@/features/collaborazione/ospite";
+>>>>>>> origin/claude/248-implementazione
 import {
   projectOps,
   projectPresence,
@@ -240,6 +259,94 @@ const projectRole = async (
   }
 };
 
+/** Il lotto di operazioni, uguale per membri e ospiti: 200 al massimo, id e clock obbligatori. */
+const SCHEMA_LOTTO_OPS = z.object({
+  ops: z
+    .array(
+      z.object({
+        id: z.string().min(1).max(100),
+        clock: z.number().int().min(1).max(1_000_000_000),
+        oggetto: z.string().min(1).max(200),
+        campo: z.string().min(1).max(100),
+        valore: z.unknown(),
+      }),
+    )
+    .min(1)
+    .max(200),
+});
+
+const SCHEMA_TOKEN = z.object({ token: z.string().min(20).max(200) });
+
+/**
+ * Il piano del PROPRIETARIO di un link, con una cache di 60 s (il disegno la
+ * tollera: il cancello del piano non ha bisogno della precisione al secondo,
+ * mentre la revoca si' — e quella non si cacha). Un piano non leggibile NON
+ * e' gratis: torna `null`, e la rotta risponde 503.
+ */
+const CACHE_PIANO_MS = 60_000;
+const cachePiano = new Map<string, { piano: Piano; a: number }>();
+const pianoDelProprietarioConCache = async (
+  leggi: (userId: string) => Promise<Piano>,
+  userId: string,
+): Promise<Piano | null> => {
+  const voce = cachePiano.get(userId);
+  if (voce && Date.now() - voce.a < CACHE_PIANO_MS) return voce.piano;
+  try {
+    const piano = await leggi(userId);
+    cachePiano.set(userId, { piano, a: Date.now() });
+    return piano;
+  } catch (errore) {
+    if (errore instanceof PianoNonDisponibileError) return null;
+    throw errore;
+  }
+};
+
+/**
+ * L'unico modo di entrare da ospite. In ordine: gettone vivo (`activeLink`:
+ * revoca, scadenza, demo → 404), ruolo `editor` (→ 403), interruttore della
+ * finestra acceso (→ 403 `editor-links-off`), proprietario pagante (cache 60 s;
+ * gratis → 403 `plan-required`, il link DEGRADA senza `revokedAt`; illeggibile
+ * → 503), rate-limit per link+IP (→ 429). Poi la sessione: dal cookie
+ * httpOnly legato al percorso del link, o emessa adesso.
+ */
+const ospiteDalLink = async (
+  c: Context,
+  token: string,
+  secchiello: string,
+  alMinuto: number,
+): Promise<
+  | { ok: false; stato: 403 | 404 | 429 | 503; errore: string }
+  | { ok: true; link: { id: string; projectId: string; userId: string; role: string }; me: string }
+> => {
+  const link = await activeLink(token).catch(() => null);
+  // UNA decisione per tutte le porte (anche quella di caricamento, che non
+  // e' Hono): gli ingredienti si raccolgono qui, la regola sta in ospite.ts.
+  const accesa = link ? await condivisioneModificabile() : false;
+  const piano = link && accesa ? await pianoDelProprietarioConCache((userId) => pianoDelProprietario(userId), link.userId) : null;
+  const esito = decidiIngressoOspite({ link, accesa, piano });
+  if (!esito.ok) return esito;
+  if (!link) return { ok: false, stato: 404, errore: "expired" };
+  const ip = getClientIp(c.req.raw.headers);
+  const rate = consumeRateLimit(`${secchiello}:${link.id}:${ip}`, alMinuto, 60_000);
+  if (!rate.allowed) {
+    c.header("Retry-After", String(rate.retryAfter));
+    return { ok: false, stato: 429, errore: "rate-limit" };
+  }
+  let sessione = getCookie(c, NOME_COOKIE_OSPITE);
+  if (!sessioneOspiteValida(sessione)) {
+    sessione = nuovaSessioneOspite();
+    setCookie(c, NOME_COOKIE_OSPITE, sessione, {
+      httpOnly: true,
+      sameSite: "Lax",
+      secure: c.req.url.startsWith("https://"),
+      // Legato al percorso del link: un altro link, un'altra sessione.
+      path: `/api/collaboration/review/${encodeURIComponent(token)}`,
+      maxAge: 60 * 60 * 24 * 30,
+    });
+  }
+  return { ok: true, link: { id: link.id, projectId: link.projectId, userId: link.userId, role: link.role }, me: identitaOspite(link.id, sessione) };
+};
+
 const app = new Hono()
   .post(
     "/projects/:projectId/links",
@@ -295,7 +402,10 @@ const app = new Hono()
           if (piano === "gratis") return c.json({ error: ERRORE_PIANO_RICHIESTO }, 403);
         }
         const rawToken = randomBytes(32).toString("base64url");
-        const expiresAt = new Date(Date.now() + expiresDays * 86_400_000);
+        // Il link `editor` NON scade (decisione di Marco del 2/9): vive finche'
+        // il proprietario non lo spegne. La colonna e' NOT NULL e non si migra:
+        // una data oltre ogni orizzonte, con un nome, in un posto solo.
+        const expiresAt = role === "editor" ? SENZA_SCADENZA_LINK_EDITOR : new Date(Date.now() + expiresDays * 86_400_000);
         // Ogni invio in revisione congela automaticamente una versione.
         await db.insert(projectVersions).values({
           projectId,
@@ -354,6 +464,7 @@ const app = new Hono()
             role: projectShareLinks.role,
             expiresAt: projectShareLinks.expiresAt,
             revokedAt: projectShareLinks.revokedAt,
+            lastUsedAt: projectShareLinks.lastUsedAt,
             createdAt: projectShareLinks.createdAt,
           }).from(projectShareLinks).where(eq(projectShareLinks.projectId, projectId)).orderBy(desc(projectShareLinks.createdAt)),
           db.select().from(reviewComments).where(eq(reviewComments.projectId, projectId)).orderBy(asc(reviewComments.createdAt)),
@@ -389,17 +500,22 @@ const app = new Hono()
       const { projectId, id } = c.req.valid("param");
       try {
         await ensureTables();
-        const data = await db
-          .update(projectShareLinks)
-          .set({ revokedAt: new Date() })
-          .where(and(
-            eq(projectShareLinks.id, id),
-            eq(projectShareLinks.projectId, projectId),
-            eq(projectShareLinks.userId, me),
-          ))
-          .returning({ id: projectShareLinks.id });
-        if (!data[0]) return c.json({ error: "not-found" }, 404);
-        return c.json({ data: data[0] });
+        // ⚠️ LA REVOCA PRENDE LO STESSO LUCCHETTO DELLE SCRITTURE (voce 248,
+        // tranche 1): un ospite che sta consegnando in quell'istante o finisce
+        // prima, o trova il link spento. Idempotente: rispegnere un link
+        // gia' spento non sposta la data.
+        const connessione = await getDbTx();
+        const revocato = await connessione.transaction(async (tx) => {
+          await tx.execute(sql`
+            SELECT pg_advisory_xact_lock(hashtext(${chiaveLucchettoProgetto(projectId)}))
+          `);
+          const righe = rowsOf(await tx.execute(
+            sql`UPDATE "project_share_link" SET "revokedAt" = COALESCE("revokedAt", now()) WHERE "id" = ${id} AND "projectId" = ${projectId} AND "userId" = ${me} RETURNING "id"`,
+          ));
+          return righe[0] ? { id: String(righe[0].id) } : null;
+        });
+        if (!revocato) return c.json({ error: "not-found" }, 404);
+        return c.json({ data: revocato });
       } catch {
         return c.json({ error: "unavailable" }, 503);
       }
@@ -772,27 +888,228 @@ const app = new Hono()
   // ⚠️ Egress (26/7): la lettura risponde SOLO le operazioni dopo il cursore
   // dichiarato, mai il disegno intero. Una risposta vuota è pochi byte.
   // ───────────────────────────────────────────────────────────────────────────
+  // ── IL DECLASSAMENTO (voce 248, tranche 1): «revoca e ricrea» cambia il
+  // link a tutti, che e' esattamente cio' che la voce vieta. Qui si cambia
+  // SOLO il ruolo della riga, sotto il lucchetto del progetto: per un ospite
+  // che scrive e' una revoca parziale (editor → commenter), immediata.
+  .patch(
+    "/projects/:projectId/links/:id",
+    verifyAuth(),
+    zValidator("param", z.object({ projectId: z.string().min(1).max(100), id: z.string().min(1).max(100) })),
+    zValidator("json", z.object({ role: z.enum(["viewer", "commenter", "approver", "editor"]) })),
+    async (c) => {
+      const me = c.get("authUser").token?.id;
+      if (!me) return c.json({ error: "Unauthorized" }, 401);
+      const { projectId, id } = c.req.valid("param");
+      const { role } = c.req.valid("json");
+      try {
+        await ensureTables();
+        const project = await ownProject(projectId, me);
+        if (!project) return c.json({ error: "not-found" }, 404);
+        if (role === "editor") {
+          // Salire a `editor` passa dagli stessi due cancelli della creazione.
+          if (!(await condivisioneModificabile())) return c.json({ error: ERRORE_LINK_EDITOR_SPENTO }, 403);
+          let piano: Piano;
+          try {
+            piano = await pianoDelProprietario(me, c.get("authUser").token?.email ?? null);
+          } catch (errore) {
+            if (errore instanceof PianoNonDisponibileError) return c.json({ error: ERRORE_PIANO_NON_LEGGIBILE }, 503);
+            throw errore;
+          }
+          if (piano === "gratis") return c.json({ error: ERRORE_PIANO_RICHIESTO }, 403);
+        }
+        const connessione = await getDbTx();
+        const aggiornato = await connessione.transaction(async (tx) => {
+          await tx.execute(sql`
+            SELECT pg_advisory_xact_lock(hashtext(${chiaveLucchettoProgetto(projectId)}))
+          `);
+          const righe = rowsOf(await tx.execute(
+            sql`UPDATE "project_share_link" SET "role" = ${role} WHERE "id" = ${id} AND "projectId" = ${projectId} AND "userId" = ${me} AND "revokedAt" IS NULL RETURNING "id", "role"`,
+          ));
+          return righe[0] ? { id: String(righe[0].id), role: String(righe[0].role) } : null;
+        });
+        if (!aggiornato) return c.json({ error: "not-found" }, 404);
+        return c.json({ data: aggiornato });
+      } catch {
+        return c.json({ error: "unavailable" }, 503);
+      }
+    },
+  )
+  // ── L'OSPITE CHE MODIFICA (voce 248, tranche 1) ──────────────────────────
+  // Tre rotte, e un solo modo di entrare: `ospiteDalLink`. Il gettone si
+  // rivalida a OGNI richiesta (`activeLink`: revoca, scadenza, demo); il ruolo
+  // dev'essere `editor`; l'interruttore della finestra dev'essere acceso; il
+  // proprietario del link dev'essere pagante (cache 60 s: i link DEGRADANO,
+  // non muoiono — la riga resta intatta e riparte da sola quando torna Pro).
+  // L'identita' `ospite:<link>:<sessione>` la costruisce il server, dal cookie
+  // httpOnly legato al percorso del link; il corpo non puo' dichiararla.
+  .get(
+    "/review/:token/progetto",
+    zValidator("param", SCHEMA_TOKEN),
+    async (c) => {
+      const { token } = c.req.valid("param");
+      const ingresso = await ospiteDalLink(c, token, "collab-ospite-progetto", 30);
+      if (!ingresso.ok) return c.json({ error: ingresso.errore }, ingresso.stato);
+      try {
+        const righe = await db
+          // egress-ok: e' l'apertura del progetto nell'editor dell'ospite, come /api/projects/:id per il proprietario.
+          .select()
+          .from(projects)
+          .where(eq(projects.id, ingresso.link.projectId))
+          .limit(1);
+        if (!righe[0]) return c.json({ error: "expired" }, 404);
+        return c.json({ data: righe[0], me: ingresso.me, link: { id: ingresso.link.id, role: ingresso.link.role } });
+      } catch {
+        return c.json({ error: "unavailable" }, 503);
+      }
+    },
+  )
+  .post(
+    "/review/:token/ops",
+    zValidator("param", SCHEMA_TOKEN),
+    zValidator("json", SCHEMA_LOTTO_OPS),
+    async (c) => {
+      const { token } = c.req.valid("param");
+      const ingresso = await ospiteDalLink(c, token, "collab-ospite-ops", 120);
+      if (!ingresso.ok) return c.json({ error: ingresso.errore }, ingresso.stato);
+      const { link, me } = ingresso;
+      try {
+        const { ops } = c.req.valid("json");
+        const righe = ops.map((op) => ({
+          id: op.id,
+          projectId: link.projectId,
+          autore: me,
+          clock: op.clock,
+          oggetto: op.oggetto,
+          campo: op.campo,
+          valore: JSON.stringify(op.valore ?? null),
+        }));
+        if (righe.some((r) => r.valore.length > 50_000)) return c.json({ error: "too-large" }, 413);
+        await ensureTables();
+        // Stessa mano della corsa 3: il gettone si RILEGGE dentro il lucchetto
+        // del progetto — che la revoca e il declassamento prendono anche loro —
+        // e il lotto entra tutto o non entra affatto.
+        const connessione = await getDbTx();
+        const esito = await connessione.transaction(async (tx) => {
+          await tx.execute(sql`
+            SELECT pg_advisory_xact_lock(hashtext(${chiaveLucchettoProgetto(link.projectId)}))
+          `);
+          const stato = rowsOf(await tx.execute(
+            sql`SELECT "role", "revokedAt" FROM "project_share_link" WHERE "id" = ${link.id} LIMIT 1`,
+          ))[0];
+          if (!stato || (stato.revokedAt !== null && stato.revokedAt !== undefined)) return "expired" as const;
+          if (stato.role !== "editor") return "forbidden" as const;
+          // ── LA VERSIONE AUTOMATICA DI SICUREZZA (tranche 2, A4-bis del disegno) ──
+          // Alla PRIMA scrittura di ogni sessione ospite si congela il progetto
+          // com'era: un ospite autorizzato ma ostile puo' svuotarlo con
+          // operazioni formalmente valide, e il proprietario deve poter tornare
+          // indietro. `userId` porta la STESSA stringa dell'attribuzione,
+          // `ospite:<link>:<sessione>` (colonna text, nessun vincolo verso
+          // `user.id`: misurato, e per questo il vocabolario e' uno solo).
+          // Nessun nome di persona: nel registro permanente resta l'id tecnico.
+          const giaVersionato = rowsOf(await tx.execute(
+            sql`SELECT "id" FROM "project_version" WHERE "projectId" = ${link.projectId} AND "userId" = ${me} LIMIT 1`,
+          ))[0];
+          if (!giaVersionato) {
+            const p = rowsOf(await tx.execute(
+              sql`SELECT "json", "width", "height", "thumbnailUrl" FROM "project" WHERE "id" = ${link.projectId} LIMIT 1`,
+            ))[0];
+            if (p) {
+              await tx.execute(
+                sql`INSERT INTO "project_version" ("id", "projectId", "userId", "name", "json", "width", "height", "thumbnailUrl", "createdAt") VALUES (${crypto.randomUUID()}, ${link.projectId}, ${me}, ${NOME_VERSIONE_OSPITE}, ${String(p.json ?? "")}, ${Number(p.width ?? 0)}, ${Number(p.height ?? 0)}, ${p.thumbnailUrl == null ? null : String(p.thumbnailUrl)}, now())`,
+              );
+            }
+          }
+          for (const r of righe) {
+            await tx.execute(
+              sql`INSERT INTO "project_ops" ("id", "projectId", "autore", "clock", "oggetto", "campo", "valore") VALUES (${r.id}, ${r.projectId}, ${r.autore}, ${r.clock}, ${r.oggetto}, ${r.campo}, ${r.valore}) ON CONFLICT ("id") DO NOTHING`,
+            );
+          }
+          await tx.execute(sql`UPDATE "project_share_link" SET "lastUsedAt" = now() WHERE "id" = ${link.id}`);
+          return "scritte" as const;
+        });
+        if (esito === "expired") return c.json({ error: "expired" }, 404);
+        if (esito === "forbidden") return c.json({ error: "forbidden" }, 403);
+        return c.json({ data: { ricevute: righe.length } }, 201);
+      } catch {
+        return c.json({ error: "unavailable" }, 503);
+      }
+    },
+  )
+  .get(
+    "/review/:token/ops",
+    zValidator("param", SCHEMA_TOKEN),
+    zValidator("query", z.object({ after: z.coerce.number().int().min(0).default(0), nome: z.string().max(200).optional() })),
+    async (c) => {
+      const { token } = c.req.valid("param");
+      const ingresso = await ospiteDalLink(c, token, "collab-ospite-poll", 120);
+      if (!ingresso.ok) return c.json({ error: ingresso.errore }, ingresso.stato);
+      const { link, me } = ingresso;
+      try {
+        const { after, nome } = c.req.valid("query");
+        const adesso = new Date();
+        // Il nome scelto vive SOLO nella presenza effimera (10 s), mai nel
+        // registro: un dato personale di chi non ha un account non si archivia.
+        const etichetta = etichettaPresenzaOspite(nomeOspite(nome) ?? "Ospite");
+        await ensureTables();
+        await db
+          .insert(projectPresence)
+          .values({ projectId: link.projectId, userId: me, nome: etichetta, lastSeenAt: adesso })
+          .onConflictDoUpdate({
+            target: [projectPresence.projectId, projectPresence.userId],
+            set: { nome: etichetta, lastSeenAt: adesso },
+          });
+        const [righe, presenze] = await Promise.all([
+          db
+            .select({
+              seq: projectOps.seq,
+              id: projectOps.id,
+              autore: projectOps.autore,
+              clock: projectOps.clock,
+              oggetto: projectOps.oggetto,
+              campo: projectOps.campo,
+              valore: projectOps.valore,
+            })
+            .from(projectOps)
+            .where(and(eq(projectOps.projectId, link.projectId), gt(projectOps.seq, after)))
+            .orderBy(asc(projectOps.seq))
+            .limit(500),
+          db
+            .select({ userId: projectPresence.userId, nome: projectPresence.nome })
+            .from(projectPresence)
+            .where(
+              and(
+                eq(projectPresence.projectId, link.projectId),
+                gt(projectPresence.lastSeenAt, new Date(adesso.getTime() - 10_000)),
+              ),
+            ),
+        ]);
+        const ops = righe.map((r) => ({
+          seq: r.seq,
+          id: r.id,
+          autore: r.autore,
+          clock: r.clock,
+          oggetto: r.oggetto,
+          campo: r.campo,
+          valore: JSON.parse(r.valore) as unknown,
+        }));
+        const cursore = ops.length ? ops[ops.length - 1].seq : after;
+        // ⚠️ AGLI OSPITI SOLO I NOMI VISIBILI, MAI GLI IDENTIFICATIVI INTERNI
+        // (difetto dell'audit, chiuso qui per costruzione): uno sconosciuto non
+        // deve imparare l'id interno del proprietario. `userId` vuoto apposta:
+        // il client lo usa solo per escludere se stesso, e qui e' gia' escluso.
+        const presenti = presenze.filter((p) => p.userId !== me).map((p) => ({ userId: "", nome: p.nome }));
+        return c.json({ data: { ops, cursore, presenti, me, ruolo: "editor" as const } });
+      } catch {
+        return c.json({ error: "unavailable" }, 503);
+      }
+    },
+  )
   .post(
     "/projects/:projectId/ops",
     verifyAuth(),
     zValidator("param", z.object({ projectId: z.string().min(1).max(100) })),
-    zValidator(
-      "json",
-      z.object({
-        ops: z
-          .array(
-            z.object({
-              id: z.string().min(1).max(100),
-              clock: z.number().int().min(1).max(1_000_000_000),
-              oggetto: z.string().min(1).max(200),
-              campo: z.string().min(1).max(100),
-              valore: z.unknown(),
-            }),
-          )
-          .min(1)
-          .max(200),
-      }),
-    ),
+    zValidator("json", SCHEMA_LOTTO_OPS),
     async (c) => {
       const me = c.get("authUser").token?.id;
       if (!me) return c.json({ error: "Unauthorized" }, 401);

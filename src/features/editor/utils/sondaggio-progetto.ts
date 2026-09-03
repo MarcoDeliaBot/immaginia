@@ -85,6 +85,21 @@ export interface PaginaSondaggio {
 }
 
 export interface OpzioniSondaggio {
+  /**
+   * VOCE 248 — l'indirizzo delle due rotte (POST e GET). Assente = le rotte
+   * dei membri (`/projects/:id/ops`); l'ospite passa la sua
+   * (`/review/:token/ops`), dove l'identita' la scrive il server.
+   */
+  via?: string;
+  /** VOCE 248 — il nome scelto dall'ospite, per la presenza effimera (mai nel registro). */
+  nome?: string;
+  /**
+   * VOCE 248 — il server ha detto di no (403) o il gettone non vale piu'
+   * (404): da qui in poi solo lettura, la coda locale NON si spedisce e non
+   * si finge salvata. Chiamata UNA volta, al primo rifiuto: e' la cortesia
+   * del banner — la sicurezza sta nel server, che rifiuta comunque.
+   */
+  onSolaLettura?: (motivo: "expired" | "forbidden") => void;
   /** Chiamata a ogni giro con chi c'è ADESSO (senza chi guarda). */
   onPresenti?: (presenti: PresenzaCollaboratore[]) => void;
   /** Il passo del sondaggio; il disegno dice 2-3 secondi. */
@@ -172,7 +187,15 @@ export const attaccaSondaggio = (
   opzioni: OpzioniSondaggio = {},
 ): (() => void) => {
   const passo = opzioni.intervalloMs ?? 2500;
-  const via = `/api/collaboration/projects/${encodeURIComponent(projectId)}/ops`;
+  const via = opzioni.via ?? `/api/collaboration/projects/${encodeURIComponent(projectId)}/ops`;
+  const codaLettura = opzioni.nome ? `&nome=${encodeURIComponent(opzioni.nome)}` : "";
+  /** Il primo rifiuto del server spegne la scrittura e avvisa; i seguenti tacciono. */
+  const passaASolaLettura = (stato: number) => {
+    if (solaLettura) return;
+    solaLettura = true;
+    coda = [];
+    opzioni.onSolaLettura?.(stato === 404 ? "expired" : "forbidden");
+  };
 
   let stato: StatoProgetto = PROGETTO_VUOTO;
   let cursore = 0;
@@ -577,10 +600,13 @@ export const attaccaSondaggio = (
         if (r.ok) coda = [];
         // Il server ha respinto ALLA FONTE: chi non può scrivere smette di
         // provarci — le sue operazioni non entreranno mai nella storia.
-        else if (r.status === 403 || r.status === 404) { solaLettura = true; coda = []; }
+        else if (r.status === 403 || r.status === 404) passaASolaLettura(r.status);
       }
       // 3) la lettura: solo ciò che viene dopo il cursore, mai il disegno intero
-      const r = await fetch(`${via}?after=${cursore}`);
+      const r = await fetch(`${via}?after=${cursore}${codaLettura}`);
+      // VOCE 248: anche la LETTURA puo' dire che il gettone non vale piu'
+      // (revoca a caldo, declassamento): l'ospite lo sa entro un giro.
+      if (r.status === 403 || r.status === 404) passaASolaLettura(r.status);
       if (r.ok) {
         const { data } = (await r.json()) as {
           data: {
