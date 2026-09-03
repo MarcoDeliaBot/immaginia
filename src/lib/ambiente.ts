@@ -306,6 +306,7 @@ export const AMBIENTE: VoceAmbiente[] = [
 
   // ── AI e immagini di repertorio ─────────────────────────────────────────
   { nome: "REPLICATE_API_TOKEN", classe: "funzione", area: "AI", senza: "generazione immagini e rimozione sfondo con i modelli a pagamento", schema: testo },
+  { nome: "FAL_KEY", classe: "funzione", area: "AI", senza: "espansione immagini e separazione in livelli con fal.ai", schema: testo },
   { nome: "OPENROUTER_API_KEY", classe: "funzione", area: "AI", senza: "i testi scritti dall'assistente", schema: testo },
   // ── L'assistente che propone le bozze di risposta ai ticket (8/8) ──
   // ⚠️ `ASSISTENTE_MODALITA` decide **a chi si mandano i ticket**, che

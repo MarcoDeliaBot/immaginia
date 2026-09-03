@@ -481,6 +481,13 @@ export interface Editor {
   addImage: (value: string) => Promise<fabric.Image | null>;
   /** Il video della tela (voce 159): un filmato muto che si muove sul foglio. */
   addVideo: (value: string) => Promise<fabric.Image | null>;
+  /** Sostituisce una foto con la sua versione espansa, mantenendo allineati i pixel originali. */
+  replaceWithExpandedImage: (
+    value: string,
+    direction: "sinistra" | "destra" | "alto" | "basso",
+    pixels: number,
+    target?: fabric.Image,
+  ) => Promise<fabric.Image | null>;
   /** Livelli Magici: sostituisce l'immagine indicata (o quella attiva) con
    *  Sfondo + Soggetto. `target` va passato dal chiamante e catturato PRIMA
    *  dell'elaborazione asincrona, così la selezione può cambiare senza danni. */

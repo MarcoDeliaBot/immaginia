@@ -35,7 +35,12 @@ import {
   sanitizeSpec,
 } from "@/features/editor/utils/magic-design";
 import { buildDeck, fontForStyle, sanitizeDeck } from "@/features/editor/utils/deck";
-import { corsaConImmagine } from "@/features/editor/utils/editor-elaborazione";
+import {
+  avviaElaborazione,
+  corsaConImmagine,
+  erroreElaborazione,
+  fineElaborazione,
+} from "@/features/editor/utils/editor-elaborazione";
 import { useBrandKit } from "@/features/brand/api/use-brand-kit";
 import {
   brandDeckApplicabile,
@@ -59,7 +64,7 @@ interface AiSidebarProps {
 /** Dove si ricorda che le presentazioni vanno fatte col Brand Kit. */
 const CHIAVE_BRAND_DECK = "immaginia.deck.conBrand";
 
-type Mode = "menu" | "genera" | "scrivi" | "magic" | "presentazione" | "switch";
+type Mode = "menu" | "genera" | "scrivi" | "magic" | "presentazione" | "switch" | "expand";
 
 const Action = ({
   icon: Icon,
@@ -108,6 +113,9 @@ export const AiSidebar = ({
   const [txtPrompt, setTxtPrompt] = useState("");
   const [magicPrompt, setMagicPrompt] = useState("");
   const [deckPrompt, setDeckPrompt] = useState("");
+  const [expandDirection, setExpandDirection] = useState<"sinistra" | "destra" | "alto" | "basso">("destra");
+  const [expandPixels, setExpandPixels] = useState(256);
+  const [expandBusy, setExpandBusy] = useState(false);
 
   // ── LA PRESENTAZIONE COL TUO BRAND (30/7) ──
   // La scelta si ricorda, come per i modelli in Dashboard: chi ha un Brand Kit
@@ -284,6 +292,62 @@ export const AiSidebar = ({
       return false;
     }
     return true;
+  };
+
+  const runExpand = async () => {
+    const target = editor?.canvas.getActiveObject();
+    if (!editor || !target || target.type !== "image" || expandBusy) return;
+    const image = target as fabric.Image;
+    // @ts-expect-error — Fabric conserva qui l'elemento immagine decodificato.
+    const original = image._originalElement as HTMLImageElement | undefined;
+    const fallback = original?.currentSrc || original?.src;
+    if (!fallback || !avviaElaborazione(editor.canvas, image, "elab.generico")) return;
+
+    setExpandBusy(true);
+    try {
+      const { sorgenteOggettoPerFal } = await import(
+        "@/features/editor/utils/fal-image-layers"
+      );
+      const response = await fetch("/api/outpaint", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          image: sorgenteOggettoPerFal(image, fallback),
+          direzione: expandDirection,
+          pixel: expandPixels,
+        }),
+      });
+      const body = await response.json().catch(() => null) as {
+        url?: string;
+        message?: string;
+      } | null;
+      if (response.status === 403) {
+        fineElaborazione(editor.canvas);
+        triggerPaywall();
+        return;
+      }
+      if (!response.ok || !body?.url) {
+        throw new Error(body?.message || "Non sono riuscito a espandere l'immagine.");
+      }
+      const expanded = await editor.replaceWithExpandedImage(
+        body.url,
+        expandDirection,
+        expandPixels,
+        image,
+      );
+      if (!expanded) throw new Error("L'immagine espansa non si può caricare.");
+      toast.success(t("ai.expand.title"));
+      setMode("menu");
+      fineElaborazione(editor.canvas);
+    } catch (error) {
+      const message = error instanceof Error
+        ? error.message
+        : "Non sono riuscito a espandere l'immagine.";
+      toast.error(message);
+      erroreElaborazione(editor.canvas, message, () => void runExpand());
+    } finally {
+      setExpandBusy(false);
+    }
   };
 
   // ── LA GENERAZIONE DICE ANCHE SUL FOGLIO CHE STA LAVORANDO (voce 95) ──
@@ -499,8 +563,68 @@ export const AiSidebar = ({
               icon={Expand}
               title={t("ai.expand.title")}
               subtitle={t("ai.expand.subtitle")}
-              onClick={() => toast(t("ai.expand.comingSoon"))}
+              onClick={() => {
+                if (!guard()) return;
+                if (editor?.canvas.getActiveObject()?.type !== "image") {
+                  toast(t("ai.magicLayers.pick"));
+                  return;
+                }
+                setMode("expand");
+              }}
             />
+          </div>
+        )}
+
+        {mode === "expand" && (
+          <div className="p-4 space-y-4">
+            <button
+              onClick={() => setMode("menu")}
+              className="flex items-center gap-1 text-[13px] text-muted-foreground hover:text-foreground transition"
+            >
+              <ChevronLeft className="size-4" /> {t("common.back")}
+            </button>
+            <div>
+              <p className="text-nota font-semibold text-foreground">{t("ai.expand.title")}</p>
+              <p className="mt-1 text-[13px] leading-snug text-muted-foreground">
+                {t("ai.expand.subtitle")}
+              </p>
+            </div>
+            <label className="block space-y-1.5 text-[13px] text-muted-foreground">
+              <span>Direzione</span>
+              <select
+                value={expandDirection}
+                onChange={(event) => setExpandDirection(event.target.value as typeof expandDirection)}
+                className="h-10 w-full rounded-xl border bg-card px-3 text-[14px] outline-none focus:border-primary/50"
+              >
+                <option value="sinistra">Sinistra</option>
+                <option value="destra">Destra</option>
+                <option value="alto">Alto</option>
+                <option value="basso">Basso</option>
+              </select>
+            </label>
+            <label className="block space-y-1.5 text-[13px] text-muted-foreground">
+              <span>Espansione: {expandPixels} px</span>
+              <input
+                type="range"
+                min={64}
+                max={1024}
+                step={64}
+                value={expandPixels}
+                onChange={(event) => setExpandPixels(Number(event.target.value))}
+                className="w-full"
+              />
+            </label>
+            <Button
+              className="h-11 w-full grad-magia text-[14px] text-primary-foreground hover:brightness-105"
+              disabled={expandBusy}
+              onClick={() => void runExpand()}
+            >
+              {expandBusy ? (
+                <Loader className="size-4 animate-spin" />
+              ) : (
+                <><Expand className="mr-2 size-4" /> Espandi immagine</>
+              )}
+            </Button>
           </div>
         )}
 
