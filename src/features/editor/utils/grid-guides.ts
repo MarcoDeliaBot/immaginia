@@ -1,4 +1,6 @@
 import { fabric } from "fabric";
+
+import { siScalaInProporzione } from "@/features/editor/utils/scala-regola";
 import type { MutableRefObject } from "react";
 
 import { applyLockProps } from "@/features/editor/utils/lock";
@@ -953,6 +955,22 @@ export const initGridGuides = (
     const bestTop = movesTop ? closest(hT, br.top) : null;
     const bestBottom = movesBottom ? closest(hT, br.top + br.height) : null;
 
+    // ── LA PROPORZIONE DEL GESTO (Marco: «gli elementi si deformano quando
+    // li ingrandisci») ── Un gesto d'ANGOLO con uniformScaling attivo (lo
+    // Shift la libera) e le maniglie laterali di una FOTO (regola Photoshop
+    // 2019, `scala-proporzionale.ts`) tengono scaleX e scaleY uguali. Se lo
+    // snap correggesse un solo asse, ogni scatto su una linea spezzava la
+    // proporzione: era la deformazione vista da Marco. Su un gesto
+    // proporzionale lo snap sceglie UN fattore e le due scale lo seguono
+    // insieme; i lati delle forme restano liberi come dichiarato.
+    const diagonale = (movesLeft || movesRight) && (movesTop || movesBottom);
+    const shiftLibera = Boolean(
+      ev && canvas.uniScaleKey && (ev as unknown as Record<string, boolean>)[canvas.uniScaleKey],
+    );
+    const gestoProporzionale =
+      (diagonale && Boolean(canvas.uniformScaling) && !shiftLibera) ||
+      (!diagonale && siScalaInProporzione(t) && !shiftLibera);
+
     // Applica lo scatto su un asse: il bordo mobile si allinea al
     // bersaglio, quello opposto (l'angolo di ancoraggio di Fabric) resta
     // fermo — la dimensione cambia di conseguenza, e con lei scaleX/Y.
@@ -977,10 +995,39 @@ export const initGridGuides = (
       }
     };
 
-    if (movesLeft) applyAxis(bestLeft, true, "width", "scaleX", "left");
-    else if (movesRight) applyAxis(bestRight, false, "width", "scaleX", "left");
-    if (movesTop) applyAxis(bestTop, true, "height", "scaleY", "top");
-    else if (movesBottom) applyAxis(bestBottom, false, "height", "scaleY", "top");
+    if (gestoProporzionale) {
+      // UN fattore, due scale: vince lo scatto piu' vicino, l'altro asse lo
+      // segue (il rapporto resta quello del gesto, l'oggetto non si deforma).
+      const bestX = bestLeft ?? bestRight;
+      const bestY = bestTop ?? bestBottom;
+      const best =
+        !bestX ? bestY : !bestY ? bestX
+        : Math.abs(bestX.d) <= Math.abs(bestY.d) ? bestX : bestY;
+      if (best) {
+        const orizzontale = best === bestX;
+        const curSize = orizzontale ? br.width : br.height;
+        if (curSize > 0) {
+          const edgeIsStart = best === bestLeft || best === bestTop;
+          const delta = edgeIsStart ? -best.d : best.d;
+          const newSize = curSize + delta;
+          if (newSize > 2) {
+            // guardia: mai schiacciare a ~0 o negativo
+            const factor = newSize / curSize;
+            t.set({ scaleX: (t.scaleX ?? 1) * factor, scaleY: (t.scaleY ?? 1) * factor });
+            if (edgeIsStart) {
+              if (orizzontale) t.set({ left: (t.left ?? 0) + best.d });
+              else t.set({ top: (t.top ?? 0) + best.d });
+            }
+            t.setCoords();
+          }
+        }
+      }
+    } else {
+      if (movesLeft) applyAxis(bestLeft, true, "width", "scaleX", "left");
+      else if (movesRight) applyAxis(bestRight, false, "width", "scaleX", "left");
+      if (movesTop) applyAxis(bestTop, true, "height", "scaleY", "top");
+      else if (movesBottom) applyAxis(bestBottom, false, "height", "scaleY", "top");
+    }
 
     if (movesLeft || movesRight || movesTop || movesBottom) t.setCoords();
 
