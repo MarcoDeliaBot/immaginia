@@ -1,7 +1,7 @@
 const FAL_API_BASE = "https://fal.run";
 
 export const FAL_OUTPAINT_MODEL = "fal-ai/flux-pro/v1/fill";
-export const FAL_SEGMENT_MODEL = "fal-ai/sam-3/image";
+export const FAL_SEGMENT_MODEL = "fal-ai/sam2/auto-segment";
 
 export interface FalImage {
   url: string;
@@ -27,27 +27,16 @@ export interface FalOutpaintResult {
 
 export interface FalSegmentInput {
   image_url: string;
-  prompt: string;
-  apply_mask?: boolean;
-  output_format?: "jpeg" | "png" | "webp";
-  return_multiple_masks?: boolean;
-  max_masks?: number;
-  include_scores?: boolean;
-  include_boxes?: boolean;
-}
-
-export interface FalMaskMetadata {
-  index?: number;
-  score?: number;
-  box?: number[];
+  output_format?: "jpeg" | "png";
+  points_per_side?: number;
+  pred_iou_thresh?: number;
+  stability_score_thresh?: number;
+  min_mask_region_area?: number;
 }
 
 export interface FalSegmentResult {
-  image?: FalImage;
-  masks: FalImage[];
-  metadata?: FalMaskMetadata[];
-  scores?: number[];
-  boxes?: number[][];
+  combined_mask: FalImage;
+  individual_masks: FalImage[];
 }
 
 export class FalApiError extends Error {

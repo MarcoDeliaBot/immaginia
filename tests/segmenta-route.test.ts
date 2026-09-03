@@ -29,20 +29,17 @@ describe("route segmenta fal.ai", () => {
     else process.env.FAL_KEY = oldKey;
   });
 
-  test("forma la richiesta SAM 3 e restituisce maschere e metadati", async () => {
+  test("forma la richiesta SAM 2 automatica e restituisce le maschere individuali", async () => {
     let calledUrl = "";
     let calledInit: RequestInit | undefined;
     const fetcher: typeof fetch = async (input, init) => {
       calledUrl = String(input);
       calledInit = init;
       return new Response(JSON.stringify({
-        masks: [
+        combined_mask: { url: "https://fal.media/combined.png" },
+        individual_masks: [
           { url: "https://fal.media/mask-1.png", width: 1024, height: 1024 },
           { url: "https://fal.media/mask-2.png", width: 1024, height: 1024 },
-        ],
-        metadata: [
-          { index: 0, score: 0.98, box: [0.2, 0.3, 0.25, 0.4] },
-          { index: 1, score: 0.91, box: [0.7, 0.4, 0.2, 0.2] },
         ],
       }), { status: 200, headers: { "Content-Type": "application/json" } });
     };
@@ -56,33 +53,37 @@ describe("route segmenta fal.ai", () => {
     assert.equal(response.status, 200);
     assert.deepEqual(await response.json(), {
       masks: [
-        { url: "https://fal.media/mask-1.png", width: 1024, height: 1024, score: 0.98, box: [0.2, 0.3, 0.25, 0.4] },
-        { url: "https://fal.media/mask-2.png", width: 1024, height: 1024, score: 0.91, box: [0.7, 0.4, 0.2, 0.2] },
+        { url: "https://fal.media/mask-1.png", width: 1024, height: 1024 },
+        { url: "https://fal.media/mask-2.png", width: 1024, height: 1024 },
       ],
     });
-    assert.equal(calledUrl, "https://fal.run/fal-ai/sam-3/image");
+    assert.equal(calledUrl, "https://fal.run/fal-ai/sam2/auto-segment");
     assert.equal(new Headers(calledInit?.headers).get("Authorization"), "Key fal-test-key");
     const body = JSON.parse(String(calledInit?.body));
     assert.equal(body.image_url, "data:image/png;base64,SU1BR0U=");
-    assert.equal(body.prompt, "all distinct foreground objects");
-    assert.equal(body.apply_mask, false);
-    assert.equal(body.return_multiple_masks, true);
-    assert.equal(body.max_masks, 16);
-    assert.equal(body.include_scores, true);
-    assert.equal(body.include_boxes, true);
+    assert.equal(body.output_format, "png");
+    assert.equal(body.points_per_side, 16);
+    assert.equal(body.pred_iou_thresh, 0.9);
+    assert.equal(body.stability_score_thresh, 0.95);
+    assert.equal(body.min_mask_region_area, 1024);
   });
 
-  test("parsa anche scores e boxes separati dalla risposta", async () => {
+  test("scarta maschere senza URL e limita il risultato a sedici oggetti", async () => {
     const fetcher: typeof fetch = async () => new Response(JSON.stringify({
-      masks: [{ url: "https://fal.media/mask.png" }],
-      scores: [0.87],
-      boxes: [[0.5, 0.5, 0.3, 0.3]],
+      combined_mask: { url: "https://fal.media/combined.png" },
+      individual_masks: [
+        { url: "" },
+        ...Array.from({ length: 18 }, (_, index) => ({
+          url: `https://fal.media/mask-${index}.png`,
+        })),
+      ],
     }), { status: 200 });
     const app = createSegmentaRoute({ authenticate: authenticated, fetcher, consumeLimit: noRateLimit });
     const response = await app.request(request());
-    assert.deepEqual(await response.json(), {
-      masks: [{ url: "https://fal.media/mask.png", score: 0.87, box: [0.5, 0.5, 0.3, 0.3] }],
-    });
+    const body = await response.json() as { masks: Array<{ url: string }> };
+    assert.equal(body.masks.length, 16);
+    assert.equal(body.masks[0]?.url, "https://fal.media/mask-0.png");
+    assert.equal(body.masks[15]?.url, "https://fal.media/mask-15.png");
   });
 
   test("traduce l'errore fal.ai in una frase leggibile", async () => {

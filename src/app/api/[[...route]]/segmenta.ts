@@ -58,22 +58,19 @@ export const createSegmentaRoute = (dependencies: SegmentaRouteDependencies = {}
         try {
           const result = await segmentaConFal({
             image_url: c.req.valid("json").image,
-            prompt: "all distinct foreground objects",
-            apply_mask: false,
             output_format: "png",
-            return_multiple_masks: true,
-            max_masks: 16,
-            include_scores: true,
-            include_boxes: true,
+            points_per_side: 16,
+            pred_iou_thresh: 0.9,
+            stability_score_thresh: 0.95,
+            min_mask_region_area: 1024,
           }, { fetcher });
-          const masks = (result.masks ?? [])
+          const masks = (result.individual_masks ?? [])
             .filter((mask) => Boolean(mask?.url))
-            .map((mask, index) => ({
+            .slice(0, 16)
+            .map((mask) => ({
               url: mask.url,
               width: mask.width,
               height: mask.height,
-              score: result.metadata?.[index]?.score ?? result.scores?.[index],
-              box: result.metadata?.[index]?.box ?? result.boxes?.[index],
             }));
           if (!masks.length) {
             throw new FalApiError("fal.ai non ha riconosciuto oggetti separabili.");

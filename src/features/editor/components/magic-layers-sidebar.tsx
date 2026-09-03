@@ -295,7 +295,7 @@ export const MagicLayersSidebar = ({
         }
       }
 
-      // 2) OGGETTI distinti con SAM 3 su fal.ai. Il vecchio motore locale
+      // 2) OGGETTI distinti con SAM 2 su fal.ai. Il vecchio motore locale
       // resta il ripiego: una rete assente non deve togliere una funzione che
       // già esisteva, ma quando SAM risponde ogni maschera diventa un livello.
       setStep("objects");
