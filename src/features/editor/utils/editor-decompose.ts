@@ -174,6 +174,29 @@ export const createDecomposeTools = ({
   };
 
   return {
+    /** Espande una foto lasciando i pixel originali esattamente dov'erano. */
+    replaceWithExpandedImage: (
+      value: string,
+      direction: "sinistra" | "destra" | "alto" | "basso",
+      pixels: number,
+      target?: fabric.Image,
+    ): Promise<fabric.Image | null> => {
+      const found = targetOf(target);
+      if (!found) return Promise.resolve(null);
+      return import("./editor-outpaint").then(({ replaceWithExpandedImage }) => (
+        replaceWithExpandedImage({
+          canvas,
+          save,
+          transaction,
+          original: found.original,
+          index: found.index,
+          value,
+          direction,
+          pixels,
+        })
+      ));
+    },
+
     /**
      * Le scritte riconosciute diventano caselle di testo, sull'immagine che
      * resta. Usata quando lo sfondo è già stato ricostruito altrove.

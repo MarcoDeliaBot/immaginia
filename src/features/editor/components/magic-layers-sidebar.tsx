@@ -180,7 +180,7 @@ export const MagicLayersSidebar = ({
 }: MagicLayersSidebarProps) => {
   const { t } = useI18n();
   const [loading, setLoading] = useState(false);
-  const [step, setStep] = useState<"text" | "subject" | "background" | null>(
+  const [step, setStep] = useState<"text" | "objects" | "subject" | "background" | null>(
     null,
   );
 
@@ -295,60 +295,83 @@ export const MagicLayersSidebar = ({
         }
       }
 
-      // 2) SOGGETTO scontornato (BiRefNet). Se il motore inciampa → senza.
-      setStep("subject");
-      let cutoutUrl: string | null = null;
+      // 2) OGGETTI distinti con SAM 2 su fal.ai. Il vecchio motore locale
+      // resta il ripiego: una rete assente non deve togliere una funzione che
+      // già esisteva, ma quando SAM risponde ogni maschera diventa un livello.
+      setStep("objects");
+      let falLayers: {
+        backgroundUrl: string;
+        subjectUrls: string[];
+        naturalWidth: number;
+        naturalHeight: number;
+      } | null = null;
       try {
-        cutoutUrl = await removeBackground(baseSrc, baseEl);
+        const { livelliDaMaschereFal } = await import(
+          "@/features/editor/utils/fal-image-layers"
+        );
+        const response = await fetch("/api/segmenta", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ image: baseSrc }),
+        });
+        const body = await response.json().catch(() => null) as {
+          masks?: { url?: string }[];
+          message?: string;
+        } | null;
+        if (!response.ok) throw new Error(body?.message || t("magicLayers.error"));
+        const masks = body?.masks?.map((mask) => mask.url).filter((url): url is string => Boolean(url)) ?? [];
+        falLayers = await livelliDaMaschereFal(baseSrc, masks);
       } catch (err) {
-        console.error("[livelli-magici] soggetto:", err);
-        cutoutUrl = null;
+        console.error("[livelli-magici] fal.ai:", err);
       }
 
-      // 3) SFONDO ricostruito senza il soggetto (con guardia qualità:
-      // una matte quasi vuota o quasi totale non è un soggetto vero)
-      setStep("background");
-      let backgroundUrl = baseSrc;
-      if (cutoutUrl) {
+      // 3) Ripiego locale: un soggetto scontornato con BiRefNet.
+      let cutoutUrl: string | null = null;
+      let backgroundUrl = falLayers?.backgroundUrl ?? baseSrc;
+      let oggetti = falLayers?.subjectUrls ?? [];
+      if (!falLayers) {
+        setStep("subject");
         try {
-          const w = baseEl.naturalWidth || baseEl.width;
-          const h = baseEl.naturalHeight || baseEl.height;
-          const mask = await subjectMask(cutoutUrl, w, h);
-          const coverage = maskCoverage(mask);
-          if (coverage < 0.005 || coverage > 0.92) {
-            cutoutUrl = null;
-          } else {
-            backgroundUrl = inpaintMasked(baseEl, mask);
-          }
-        } catch {
-          /* sfondo = base senza scritte */
-        }
-      }
-
-      // ── PIÙ OGGETTI DALLA STESSA MATTE (29/7, voce 2i) ──
-      // Si prova SOLO se c'è un ritaglio valido: la separazione non salva un
-      // risultato che non c'è. E se la matte è una macchia sola, `ritagliaOggetti`
-      // torna un elenco vuoto e si resta esattamente sulla strada di prima —
-      // nessun costo, nessun comportamento nuovo per il caso normale.
-      let oggetti: string[] = [];
-      if (cutoutUrl) {
-        try {
-          oggetti = await ritagliaOggetti(
-            cutoutUrl,
-            originalEl.naturalWidth || originalEl.width,
-            originalEl.naturalHeight || originalEl.height,
-          );
+          cutoutUrl = await removeBackground(baseSrc, baseEl);
         } catch (err) {
-          // Un errore qui non deve far perdere il soggetto che ABBIAMO: si
-          // consegna quello unico, come prima. Consegnare meno di ciò che si è
-          // ottenuto sarebbe il difetto peggiore dei due.
-          console.error("[livelli-magici] separazione:", err);
-          oggetti = [];
+          console.error("[livelli-magici] soggetto:", err);
+          cutoutUrl = null;
+        }
+
+        // 4) SFONDO ricostruito senza il soggetto (con guardia qualità).
+        setStep("background");
+        if (cutoutUrl) {
+          try {
+            const w = baseEl.naturalWidth || baseEl.width;
+            const h = baseEl.naturalHeight || baseEl.height;
+            const mask = await subjectMask(cutoutUrl, w, h);
+            const coverage = maskCoverage(mask);
+            if (coverage < 0.005 || coverage > 0.92) {
+              cutoutUrl = null;
+            } else {
+              backgroundUrl = inpaintMasked(baseEl, mask);
+            }
+          } catch {
+            /* sfondo = base senza scritte */
+          }
+        }
+
+        if (cutoutUrl) {
+          try {
+            oggetti = await ritagliaOggetti(
+              cutoutUrl,
+              originalEl.naturalWidth || originalEl.width,
+              originalEl.naturalHeight || originalEl.height,
+            );
+          } catch (err) {
+            console.error("[livelli-magici] separazione:", err);
+            oggetti = [];
+          }
         }
       }
 
       const nTexts = textResult?.blocks.length ?? 0;
-      if (!nTexts && !cutoutUrl) {
+      if (!nTexts && !cutoutUrl && !oggetti.length) {
         // nessuna scritta e nessun soggetto: onestà, niente finto successo
         toast.error(t("magicLayers.error") + " — " + t("magicLayers.nothing"));
         // ⚠️ Uscita anticipata: senza questo l'immagine resterebbe attenuata
@@ -371,13 +394,13 @@ export const MagicLayersSidebar = ({
           subjectUrl: cutoutUrl,
           subjectUrls: oggetti,
           blocks: textResult?.blocks ?? [],
-          naturalWidth: originalEl.naturalWidth || originalEl.width,
-          naturalHeight: originalEl.naturalHeight || originalEl.height,
+          naturalWidth: falLayers?.naturalWidth ?? (originalEl.naturalWidth || originalEl.width),
+          naturalHeight: falLayers?.naturalHeight ?? (originalEl.naturalHeight || originalEl.height),
         },
         target,
       );
 
-      const layerCount = 1 + (cutoutUrl ? 1 : 0) + nTexts;
+      const layerCount = 1 + (oggetti.length || (cutoutUrl ? 1 : 0)) + nTexts;
       toast.success(t("magicLayers.doneN", { n: layerCount }));
       onChangeActiveTool("select");
       fineElaborazione(tela);
@@ -426,6 +449,8 @@ export const MagicLayersSidebar = ({
                     <Loader className="size-4 animate-spin" />
                     {step === "background"
                       ? t("magicLayers.step.background")
+                      : step === "objects"
+                        ? t("magicLayers.step.subject")
                       : step === "subject"
                         ? t("magicLayers.step.subject")
                         : t("magicLayers.step.text")}

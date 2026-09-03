@@ -1,0 +1,102 @@
+import assert from "node:assert/strict";
+import { after, before, describe, test } from "node:test";
+
+import type { MiddlewareHandler } from "hono";
+
+import { createSegmentaRoute } from "../src/app/api/[[...route]]/segmenta";
+
+const authenticated: MiddlewareHandler = async (c, next) => {
+  c.set("authUser", {
+    session: { expires: "2099-01-01T00:00:00.000Z" },
+    token: { id: "user-segmenta", email: "free@example.test" },
+  });
+  await next();
+};
+
+const request = () => new Request("http://segmenta.test/", {
+  method: "POST",
+  headers: { "Content-Type": "application/json" },
+  body: JSON.stringify({ image: "data:image/png;base64,SU1BR0U=" }),
+});
+
+const noRateLimit = () => ({ allowed: true, remaining: 9, retryAfter: 1 });
+
+describe("route segmenta fal.ai", () => {
+  const oldKey = process.env.FAL_KEY;
+  before(() => { process.env.FAL_KEY = "fal-test-key"; });
+  after(() => {
+    if (oldKey === undefined) delete process.env.FAL_KEY;
+    else process.env.FAL_KEY = oldKey;
+  });
+
+  test("forma la richiesta SAM 2 automatica e restituisce le maschere individuali", async () => {
+    let calledUrl = "";
+    let calledInit: RequestInit | undefined;
+    const fetcher: typeof fetch = async (input, init) => {
+      calledUrl = String(input);
+      calledInit = init;
+      return new Response(JSON.stringify({
+        combined_mask: { url: "https://fal.media/combined.png" },
+        individual_masks: [
+          { url: "https://fal.media/mask-1.png", width: 1024, height: 1024 },
+          { url: "https://fal.media/mask-2.png", width: 1024, height: 1024 },
+        ],
+      }), { status: 200, headers: { "Content-Type": "application/json" } });
+    };
+    const app = createSegmentaRoute({
+      authenticate: authenticated,
+      fetcher,
+      consumeLimit: noRateLimit,
+    });
+
+    const response = await app.request(request());
+    assert.equal(response.status, 200);
+    assert.deepEqual(await response.json(), {
+      masks: [
+        { url: "https://fal.media/mask-1.png", width: 1024, height: 1024 },
+        { url: "https://fal.media/mask-2.png", width: 1024, height: 1024 },
+      ],
+    });
+    assert.equal(calledUrl, "https://fal.run/fal-ai/sam2/auto-segment");
+    assert.equal(new Headers(calledInit?.headers).get("Authorization"), "Key fal-test-key");
+    const body = JSON.parse(String(calledInit?.body));
+    assert.equal(body.image_url, "data:image/png;base64,SU1BR0U=");
+    assert.equal(body.output_format, "png");
+    assert.equal(body.points_per_side, 16);
+    assert.equal(body.pred_iou_thresh, 0.9);
+    assert.equal(body.stability_score_thresh, 0.95);
+    assert.equal(body.min_mask_region_area, 1024);
+  });
+
+  test("scarta maschere senza URL e limita il risultato a sedici oggetti", async () => {
+    const fetcher: typeof fetch = async () => new Response(JSON.stringify({
+      combined_mask: { url: "https://fal.media/combined.png" },
+      individual_masks: [
+        { url: "" },
+        ...Array.from({ length: 18 }, (_, index) => ({
+          url: `https://fal.media/mask-${index}.png`,
+        })),
+      ],
+    }), { status: 200 });
+    const app = createSegmentaRoute({ authenticate: authenticated, fetcher, consumeLimit: noRateLimit });
+    const response = await app.request(request());
+    const body = await response.json() as { masks: Array<{ url: string }> };
+    assert.equal(body.masks.length, 16);
+    assert.equal(body.masks[0]?.url, "https://fal.media/mask-0.png");
+    assert.equal(body.masks[15]?.url, "https://fal.media/mask-15.png");
+  });
+
+  test("traduce l'errore fal.ai in una frase leggibile", async () => {
+    const fetcher: typeof fetch = async () => new Response(
+      JSON.stringify({ error: { message: "The segmentation service is busy" } }),
+      { status: 503, headers: { "Content-Type": "application/json" } },
+    );
+    const app = createSegmentaRoute({ authenticate: authenticated, fetcher, consumeLimit: noRateLimit });
+    const response = await app.request(request());
+    assert.equal(response.status, 502);
+    assert.deepEqual(await response.json(), {
+      error: "segmenta-failed",
+      message: "fal.ai: The segmentation service is busy",
+    });
+  });
+});
