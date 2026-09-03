@@ -14,6 +14,7 @@ import type { ResponseType } from "@/features/projects/api/use-get-project";
 import { useI18n } from "@/lib/i18n";
 import { registraDizionarioExtra } from "@/lib/i18n/extra";
 import { enOspite } from "@/lib/i18n/en-ospite";
+import { enReview } from "@/lib/i18n/en-review";
 
 // ─────────────────────────────────────────────────────────────────────────────
 // VOCE 248 — L'OSPITE CHE MODIFICA: la pagina che apre l'editor da un link.
@@ -29,6 +30,7 @@ import { enOspite } from "@/lib/i18n/en-ospite";
 // suo peso (Fabric, i font) non deve entrare nel pacchetto iniziale.
 // ─────────────────────────────────────────────────────────────────────────────
 registraDizionarioExtra(enOspite);
+registraDizionarioExtra(enReview);
 
 const Editor = dynamic(
   () => import("@/features/editor/components/editor").then((m) => m.Editor),

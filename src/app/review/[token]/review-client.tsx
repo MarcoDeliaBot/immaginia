@@ -21,6 +21,11 @@ import { toast } from "sonner";
 import { Logo } from "@/features/editor/components/logo";
 import { cn } from "@/lib/utils";
 import { useI18n } from "@/lib/i18n";
+import { enReview } from "@/lib/i18n/en-review";
+import { registraDizionarioExtra } from "@/lib/i18n/extra";
+
+// Le stringhe della revisione vivono fuori dal pacchetto iniziale (voce 32): si registrano qui.
+registraDizionarioExtra(enReview);
 
 type ReviewComment = {
   id: string;

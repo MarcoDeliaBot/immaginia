@@ -24,6 +24,7 @@ import { toast } from "sonner";
 import { cn } from "@/lib/utils";
 import { useI18n } from "@/lib/i18n";
 import { enCollab } from "@/lib/i18n/en-collab";
+import { enReview } from "@/lib/i18n/en-review";
 import { registraDizionarioExtra } from "@/lib/i18n/extra";
 import { ConfrontoVersioniDialog } from "./confronto-versioni";
 
@@ -31,6 +32,7 @@ import { ConfrontoVersioniDialog } from "./confronto-versioni";
 // (voce 32): chi le mostra le registra all'import. Sincrono di proposito —
 // un caricamento pigro farebbe comparire le chiavi grezze per un istante.
 registraDizionarioExtra(enCollab);
+registraDizionarioExtra(enReview);
 
 type ShareLink = {
   id: string;
