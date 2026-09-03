@@ -21,11 +21,26 @@
 // invece, ovunque — un `fix-*.ts` in `src/` è tanto più un scarto quanto più
 // è sepolto.
 //
+// ── I DUE CASI DELLA SECONDA VOLTA (aggiunta 103, 3/9) ──
+// Il merge della 248 ha portato in main la cartella `tmp/` (45 file, 33 MB di
+// log) — la seconda volta dopo il merge del 72. Il cancello guardava i NOMI
+// (`tmp-*`), non la cartella `tmp/` né i `.log`. Aggiunti, nello stesso stile:
+//  1. un file TRACCIATO sotto `tmp/` (a qualunque profondità);
+//  2. un file TRACCIATO `.log` in qualunque cartella.
+// La lista viene da `git ls-files` (l'albero indice): un file non tracciato
+// non è uno scarto, è lavoro in corso. Fuori da un repo git i due casi non si
+// possono valutare — si dichiarano e si tacciono, invece di inventare.
+//
 // Gira sull'ALBERO DI LAVORO (non su git ls-files): uno scarto va visto
-// PRIMA del commit, non dopo. Salta node_modules, .git, .next.
+// PRIMA del commit, mentre i due casi tracciati guardano l'INDICE. Salta
+// node_modules, .git, .next.
+// ⚠️ NASCE ROSSO su main (a5f226d0: 45 file sotto tmp/): la pulizia
+// (`git rm -r --cached tmp/` + `tmp/` in .gitignore) è di ZCode, non del
+// cancello — il cancello dice la verità, non la amenities.
 // Non è dentro `npm run check` ancora: `package.json` è fuori territorio
 // dall'incarico 103 — la riga da agganciare sta nella ricevuta.
 // ─────────────────────────────────────────────────────────────────────────────
+import { execFileSync } from "node:child_process";
 import { readdirSync, statSync } from "node:fs";
 import { join, relative } from "node:path";
 
@@ -65,10 +80,37 @@ const visita = (dir) => {
 
 visita(root);
 
-if (trovati.length) {
-  console.error(`✗ ${trovati.length} scarti nell'albero (strumenti usa-e-getta non si committano):`);
+// ── i due casi TRACCIATI (indice, non filesystem) ──
+// Fuori da un repo git (le fixture della prova) i due casi non si possono
+// valutare: si dichiara e si tace, invece di inventare un verdetto.
+let tracciati = null;
+try {
+  tracciati = execFileSync("git", ["ls-files", "-z"], { cwd: root })
+    .toString()
+    .split("\0")
+    .filter(Boolean);
+} catch {
+  console.log("· fuori da un repo git: i casi tracciati (tmp/, .log) non sono valutabili qui");
+}
+const sottoTmp = tracciati?.filter((f) => f === "tmp" || f.startsWith("tmp/")) ?? [];
+const diLog = tracciati?.filter((f) => f.endsWith(".log")) ?? [];
+
+const scartiDiIndice = [
+  ...sottoTmp.map((f) => `${f} — un file tracciato sotto tmp/ è un log che viaggia col repo`),
+  ...diLog.map((f) => `${f} — un .log tracciato è uscita di una corsa, non sorgente`),
+];
+
+const tutti = [...trovati, ...scartiDiIndice];
+if (tutti.length) {
+  console.error(`✗ ${tutti.length} scarti nell'albero (strumenti usa-e-getta non si committano):`);
   for (const f of trovati.sort()) console.error(`  - ${f}`);
+  for (const f of scartiDiIndice) console.error(`  - ${f}`);
   console.error("  Rimedio: cancellali, o se uno resta davvero aggiungilo a LEGITTIMI_ALLA_RADICE col perché.");
+  console.error("  Per tmp/ e i .log la pulizia è `git rm -r --cached` + .gitignore — decide chi possiede il ramo.");
   process.exit(1);
 }
-console.log("✓ nessuno scarto nell'albero (radice senza .py/.cjs/.sh fuori lista, nessun fix-*/cure-*/avvia-*/tmp-*)");
+console.log(
+  `✓ nessuno scarto nell'albero (radice senza .py/.cjs/.sh fuori lista, nessun fix-*/cure-*/avvia-*/tmp-*${
+    tracciati ? `, 0 file tracciati sotto tmp/, 0 .log tracciati su ${tracciati.length} tracciati` : ""
+  })`,
+);

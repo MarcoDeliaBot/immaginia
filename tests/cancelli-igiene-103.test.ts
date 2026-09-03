@@ -59,6 +59,44 @@ test("check-scarti: nomina lo scarto alla radice e in profondità, e tace quando
   }
 });
 
+test("check-scarti: un tmp/ o un .log TRACCIATI nell'indice arrossiscono col percorso", () => {
+  const dir = mkdtempSync(join(tmpdir(), "scarti-indice-103-"));
+  const git = (args: string[], cwd = dir) =>
+    spawnSync("git", args, { cwd, encoding: "utf8" });
+  try {
+    // Un repo vero: fuori da git il cancello dichiara di non poter valutare.
+    mkdirSync(join(dir, "tmp"), { recursive: true });
+    writeFileSync(join(dir, "tmp", "corse.log"), "log\n");
+    writeFileSync(join(dir, "app.log"), "log\n");
+    writeFileSync(join(dir, "src.ts"), "export {};\n");
+    git(["init", "-q"]);
+    git(["config", "user.email", "prova@locale"]);
+    git(["config", "user.name", "Prova"]);
+
+    // Non tracciati = lavoro in corso, non scarti: verde.
+    assert.equal(
+      spawnSync(process.execPath, [scarti], { encoding: "utf8", env: { ...process.env, SCARTI_ROOT: dir } }).status,
+      0,
+    );
+
+    // Tracciati = scarti: rosso col PERCORSO di ciascuno.
+    git(["add", "tmp/corse.log", "app.log"]);
+    const rosso = spawnSync(process.execPath, [scarti], { encoding: "utf8", env: { ...process.env, SCARTI_ROOT: dir } });
+    assert.equal(rosso.status, 1, `exit ${rosso.status}\n${rosso.stdout}${rosso.stderr}`);
+    assert.ok(rosso.stderr.includes("tmp/corse.log"), `non nomina tmp/corse.log:\n${rosso.stderr}`);
+    assert.ok(rosso.stderr.includes("app.log"), `non nomina app.log:\n${rosso.stderr}`);
+
+    // Tolti dall'indice: torna verde.
+    git(["rm", "--cached", "-q", "tmp/corse.log", "app.log"]);
+    assert.equal(
+      spawnSync(process.execPath, [scarti], { encoding: "utf8", env: { ...process.env, SCARTI_ROOT: dir } }).status,
+      0,
+    );
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
+});
+
 test("check-conteggi: estrae i tetti dal provvinciale, conta, e arrossisce sopra tetto", () => {
   const dir = fixture();
   try {
