@@ -68,6 +68,26 @@ const CORTESIA = {
   pt: /(?<![\p{L}])(o|a|os|as)\s+(seu|sua|seus|suas)(?![\p{L}])/giu,
   // Solo le maiuscole: «sie» e «ihr» minuscoli sono «essi» e «suo», non cortesia.
   de: /(?<![\p{L}])(Sie|Ihnen|Ihr|Ihre|Ihren|Ihrem|Ihrer|Ihres)(?![\p{L}])/gu,
+  // ── Le otto lingue entrate il 2/9 (incarico 88) ──────────────────────────
+  // Solo PRONOMI e POSSESSIVI non ambigui, con la stessa legge di sopra.
+  // es: «usted/ustedes» è SEMPRE cortesia; «tu/te/tus» è il tu. «su/sus» no:
+  // è anche «suo/loro», quindi resta fuori.
+  es: /(?<![\p{L}])(usted|ustedes)(?![\p{L}])/giu,
+  // ca: «vostè/vostès» sempre cortesia; il «teu» del tu non si tocca.
+  ca: /(?<![\p{L}])(vostè|vostès)(?![\p{L}])/giu,
+  // nl: «u/uw/uwe» sempre cortesia; il tu è «jij/je/jouw».
+  nl: /(?<![\p{L}])(u|uw|uwe)(?![\p{L}])/giu,
+  // pl: solo le maiuscole («Pan» = il signore come nome comune è minuscolo).
+  pl: /(?<![\p{L}])(Pan|Pani|Państwo|Pana|Panią|Panu)(?![\p{L}])/gu,
+  // ro: «dumneavoastră/dumneata» non ha omografi: la parola intera è cortesia.
+  ro: /(?<![\p{L}])(dumneavoastră|dumneata|dumnealui|dumnealei)(?![\p{L}])/giu,
+  // hu: solo «ön/önök»; «maga» è anche riflessivo («önmaga»), resta fuori.
+  hu: /(?<![\p{L}])(ön|önök)(?![\p{L}])/gu,
+  // et: «teie/teid/teil» è il formale; il tu è «sina/sa/su».
+  et: /(?<![\p{L}])(teie|teid|teil)(?![\p{L}])/giu,
+  // fi: come il tedesco, solo le maiuscole («Te» maiuscolo in mezzo alla
+  // frase è cortesia; il plurale «te» minuscolo non lo è).
+  fi: /(?<![\p{L}])(Te|Teid|Teille)(?![\p{L}])/gu,
 };
 
 // Le sette righe tedesche in cui «Sie»/«Ihr» maiuscoli NON sono cortesia:
@@ -90,6 +110,10 @@ const PROVE = {
   cs: "Váš projekt", sk: "Váš projekt", el: "το έργο σας", lt: "Jūsų projektas",
   lv: "Jūsu projekts", sl: "Vaš projekt", hr: "Vaš projekt", pt: "o seu projeto",
   de: "Klicken Sie auf Ihr Projekt",
+  es: "¿Desea usted continuar?", ca: "vostè pot continuar",
+  nl: "uw project met u", pl: "Czy Pan chce zapisać projekt",
+  ro: "proiectul dumneavoastră", hu: "ön folytathatja a munkát",
+  et: "teie projekt", fi: "Te voitte jatkaa",
 };
 
 const leggi = (f) => {
