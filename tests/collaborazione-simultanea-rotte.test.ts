@@ -123,7 +123,21 @@ const banco = () => {
         session: { strategy: "jwt" as const },
       })),
     )
-    .route("/collaboration", creaApp({ db, ensureTables: async () => {} }));
+    .route(
+      "/collaboration",
+      creaApp({
+        db,
+        ensureTables: async () => {},
+        // Corsa 3 (248, 3/9): la rotta `/ops` legge il ruolo e scrive nella
+        // STESSA transazione. Qui la transazione e' lo stesso banco finto:
+        // questo file misura permessi, identita', idempotenza e cursore, non
+        // la corsa — quella sta in e2e/test-tre-corse-pg.ts, su Postgres.
+        getDbTx: async () => ({
+          transaction: async <T,>(corpo: (tx: { execute: typeof db.execute }) => Promise<T>) =>
+            corpo({ execute: (q) => db.execute(q) }),
+        }),
+      }),
+    );
 
   return { app, chiamate, opsRegistrate };
 };

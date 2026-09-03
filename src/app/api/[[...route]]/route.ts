@@ -25,6 +25,7 @@ import quotaAi from "./quota-ai";
 import musica from "./musica";
 import musicaLibera from "./musica-libera";
 import adminConsumi from "./admin-consumi";
+import adminCondivisione from "./admin-condivisione";
 import adminTextStyles from "./admin-text-styles";
 import textStyles from "./text-styles";
 import templates from "./templates";
@@ -127,6 +128,9 @@ const routes = app
   // I consumi dell'AI stanno sotto `/admin` ma in un file loro: `admin.ts`
   // ha un tetto di righe, e questa consegna l'aveva superato (blocco L9, 9/8).
   .route("/admin/consumi-ai", adminConsumi)
+  // L'interruttore della condivisione modificabile (voce 248): nasce spento,
+  // lo gira Marco quando la voce 293 e' verde. File suo, come i consumi.
+  .route("/admin/condivisione", adminCondivisione)
   // Gli stili di testo su database (voce 245): scrittura per l'Admin,
   // lettura autenticata per l'editor. Moduli loro, admin.ts e` al tetto.
   .route("/admin/text-styles", adminTextStyles)

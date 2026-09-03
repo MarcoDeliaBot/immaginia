@@ -2,7 +2,7 @@ import { createHash, randomBytes } from "node:crypto";
 
 import { z } from "zod";
 import { Hono } from "hono";
-import { and, asc, desc, eq, gt, isNull, sql } from "drizzle-orm";
+import { and, asc, desc, eq, gt, isNull, sql, type SQL } from "drizzle-orm";
 import type { PgDatabase, PgQueryResultHKT } from "drizzle-orm/pg-core";
 import { verifyAuth } from "@hono/auth-js";
 
@@ -10,6 +10,16 @@ import { eProgettoDemo } from "@/lib/demo";
 import { zValidator } from "@hono/zod-validator";
 
 import { db as dbProduzione } from "@/db/drizzle";
+import { getDbTx as getDbTxProduzione } from "@/db/drizzle-tx";
+import { chiaveLucchettoProgetto } from "@/lib/server/project-team";
+import { condivisioneModificabileOra } from "@/lib/server/finestra-condivisione";
+import { PianoNonDisponibileError, pianoDiAffidabile } from "@/lib/server/abbonamento";
+import { pianoPagante, type Piano } from "@/features/subscriptions/piani";
+import {
+  ERRORE_LINK_EDITOR_SPENTO,
+  ERRORE_PIANO_NON_LEGGIBILE,
+  ERRORE_PIANO_RICHIESTO,
+} from "@/features/collaborazione/finestra";
 import {
   projectOps,
   projectPresence,
@@ -74,14 +84,46 @@ export type DipendenzeCollaborazione = {
   db: PgDatabase<PgQueryResultHKT, Record<string, never>>;
   /** Il bootstrap delle tabelle, che nel prodotto e' `ensureCollaborationTables`. */
   ensureTables: () => Promise<void>;
+  /**
+   * La connessione che sa fare le transazioni (corsa 3, tranche 0 della 248):
+   * in produzione `getDbTx` di `src/db/drizzle-tx.ts`; nelle prove il banco
+   * Postgres vero, o una finta che registra le istruzioni.
+   */
+  getDbTx?: () => Promise<{
+    transaction: <T>(corpo: (tx: { execute: (q: SQL) => Promise<unknown> }) => Promise<T>) => Promise<T>;
+  }>;
+  /**
+   * L'interruttore della finestra (voce 248, decisione di Marco del 2/9):
+   * in produzione legge `app_setting`; nasce SPENTO. Vedi `finestra.ts`.
+   */
+  condivisioneModificabile?: () => Promise<boolean>;
+  /**
+   * Il piano PAGANTE del proprietario, per il cancello del link `editor`.
+   * In produzione `pianoPagante(await pianoDiAffidabile(...))`; lancia
+   * `PianoNonDisponibileError` quando il database non risponde — che NON
+   * e' «gratis»: la rotta risponde 503, non 403.
+   */
+  pianoDelProprietario?: (userId: string, email?: string | null) => Promise<Piano>;
 };
+
+const pianoDelProprietarioVero = async (userId: string, email?: string | null): Promise<Piano> =>
+  pianoPagante(await pianoDiAffidabile(userId, email));
 
 const DIPENDENZE_VERE: DipendenzeCollaborazione = {
   db: dbProduzione,
   ensureTables: ensureCollaborationTables,
+  getDbTx: getDbTxProduzione,
+  condivisioneModificabile: condivisioneModificabileOra,
+  pianoDelProprietario: pianoDelProprietarioVero,
 };
 
-export const creaApp = ({ db, ensureTables }: DipendenzeCollaborazione = DIPENDENZE_VERE) => {
+export const creaApp = ({
+  db,
+  ensureTables,
+  getDbTx = getDbTxProduzione,
+  condivisioneModificabile = condivisioneModificabileOra,
+  pianoDelProprietario = pianoDelProprietarioVero,
+}: DipendenzeCollaborazione = DIPENDENZE_VERE) => {
 /** Il progetto e' suo? Torna id e nome, niente disegno. */
 const ownsProject = async (projectId: string, userId: string) => {
   await ensureTables();
@@ -144,6 +186,37 @@ const activeLink = async (token: string) => {
  * La tabella dei membri può non esistere su un database giovane: in quel
  * caso il ruolo è semplicemente nullo, come in `project-team.ts`.
  */
+/**
+ * `projectRole`, ma sulla maniglia di una transazione (corsa 3). Stesse due
+ * letture — la riga del progetto, poi la tabella dei membri — DENTRO il
+ * lucchetto del progetto, dove valgono: un ruolo letto con `db` (neon-http) e'
+ * letto su un'altra connessione, e la revoca che arriva un istante dopo non
+ * lo tocca. E' la forma esatta della voce 289 applicata ai permessi.
+ */
+const projectRoleIn = async (
+  tx: { execute: (q: SQL) => Promise<unknown> },
+  projectId: string,
+  userId: string,
+): Promise<ProjectRole | null> => {
+  const own = rowsOf(await tx.execute(sql`
+    SELECT "id" FROM "project" WHERE "id" = ${projectId} AND "userId" = ${userId} LIMIT 1
+  `));
+  if (own[0]) return "owner";
+  try {
+    const rows = rowsOf(await tx.execute(sql`
+      SELECT "role" FROM "project_member"
+      WHERE "projectId" = ${projectId} AND "userId" = ${userId} LIMIT 1
+    `));
+    const role = rows[0]?.role;
+    return isProjectRole(role) ? role : null;
+  } catch {
+    // ⚠️ Dentro una transazione un errore la abortisce: qui la tabella dei
+    // membri che non esiste NON e' «ruolo nullo» come in `projectRole`, e'
+    // un guasto — e la rotta risponde 503, che e' la risposta onesta.
+    throw new Error("project_member non leggibile dentro la transazione");
+  }
+};
+
 const projectRole = async (
   projectId: string,
   userId: string,
@@ -175,7 +248,9 @@ const app = new Hono()
     zValidator(
       "json",
       z.object({
-        role: z.enum(["viewer", "commenter", "approver"]).default("approver"),
+        // `editor` (voce 248): la colonna `project_share_link.role` e' text,
+        // nessun CHECK, nessuna migrazione. Nasce dietro due cancelli, sotto.
+        role: z.enum(["viewer", "commenter", "approver", "editor"]).default("approver"),
         expiresDays: z.coerce.number().int().min(1).max(90).default(14),
       }),
     ),
@@ -194,6 +269,31 @@ const app = new Hono()
         await ensureTables();
         const project = await ownProject(projectId, me);
         if (!project) return c.json({ error: "not-found" }, 404);
+        if (role === "editor") {
+          // ── ⚠️ DUE CANCELLI, LATO SERVER, PRIMA DI QUALSIASI SCRITTURA ──
+          // (1) L'INTERRUTTORE DELLA FINESTRA: la condivisione modificabile
+          // nasce spenta (decisione di Marco del 2/9) e la accende lui dal
+          // pannello quando la voce 293 e' verde. Spento = il server RIFIUTA
+          // di creare il link: un bottone nascosto non e' un interruttore.
+          if (!(await condivisioneModificabile())) {
+            return c.json({ error: ERRORE_LINK_EDITOR_SPENTO }, 403);
+          }
+          // (2) IL CANCELLO DEL PIANO: la modifica condivisa e' una funzione
+          // Pro/Ultra del PROPRIETARIO. `pianoPagante` restituisce un `Piano`
+          // ("gratis" | "pro" | "ultra"), una stringa sempre vera dentro un
+          // `if`: la condizione e' il confronto con "gratis", non la verita'.
+          // Un database che non risponde NON e' gratis: 503, e si riprova.
+          let piano: Piano;
+          try {
+            piano = await pianoDelProprietario(me, c.get("authUser").token?.email ?? null);
+          } catch (errore) {
+            if (errore instanceof PianoNonDisponibileError) {
+              return c.json({ error: ERRORE_PIANO_NON_LEGGIBILE }, 503);
+            }
+            throw errore;
+          }
+          if (piano === "gratis") return c.json({ error: ERRORE_PIANO_RICHIESTO }, 403);
+        }
         const rawToken = randomBytes(32).toString("base64url");
         const expiresAt = new Date(Date.now() + expiresDays * 86_400_000);
         // Ogni invio in revisione congela automaticamente una versione.
@@ -708,9 +808,6 @@ const app = new Hono()
         return c.json({ error: "rate-limit" }, 429);
       }
       try {
-        const ruolo = await projectRole(projectId, me);
-        if (!ruolo || !can(ruolo, "view")) return c.json({ error: "not-found" }, 404);
-        if (!can(ruolo, "edit")) return c.json({ error: "forbidden" }, 403);
         const { ops } = c.req.valid("json");
         const righe = ops.map((op) => ({
           id: op.id,
@@ -726,7 +823,39 @@ const app = new Hono()
         if (righe.some((r) => r.valore.length > 50_000)) {
           return c.json({ error: "too-large" }, 413);
         }
-        await db.insert(projectOps).values(righe).onConflictDoNothing({ target: projectOps.id });
+        // ── ⚠️ IL PERMESSO SI LEGGE E L'OPERAZIONE SI SCRIVE NELLA STESSA
+        // TRANSAZIONE, SOTTO IL LUCCHETTO DEL PROGETTO (corsa 3, tranche 0
+        // della 248, 3/9). Prima qui c'erano diciotto righe fra `projectRole`
+        // — letto con `db`, cioe' su un'altra connessione — e l'INSERT, e in
+        // tutto il file «transaction» compariva zero volte: una revoca arrivata
+        // in mezzo trovava l'operazione gia' scritta, e nel registro delle
+        // operazioni una riga RESTA (lezione della voce 229). Il disegno della
+        // 248 promette «le operazioni in transito sono respinte con il batch»:
+        // adesso e' vero, perche' chi revoca prende lo STESSO lucchetto
+        // (`project-team.ts`) e quindi aspetta, o arriva prima e il ruolo non
+        // c'e' piu'. Stesso idioma di `contatti-store.ts` e delle corse 1 e 2.
+        await ensureTables();
+        const connessione = await getDbTx();
+        const esito = await connessione.transaction(async (tx) => {
+          await tx.execute(sql`
+            SELECT pg_advisory_xact_lock(hashtext(${chiaveLucchettoProgetto(projectId)}))
+          `);
+          const ruolo = await projectRoleIn(tx, projectId, me);
+          if (!ruolo || !can(ruolo, "view")) return "not-found" as const;
+          if (!can(ruolo, "edit")) return "forbidden" as const;
+          // Una riga per operazione, con l'idempotenza sull'id: rimandare dopo
+          // una riconnessione non duplica, come prima. (Su UNA riga: il banco
+          // finto della voce 134 legge l'INSERT con un'espressione che non
+          // attraversa gli a capo.)
+          for (const r of righe) {
+            await tx.execute(
+              sql`INSERT INTO "project_ops" ("id", "projectId", "autore", "clock", "oggetto", "campo", "valore") VALUES (${r.id}, ${r.projectId}, ${r.autore}, ${r.clock}, ${r.oggetto}, ${r.campo}, ${r.valore}) ON CONFLICT ("id") DO NOTHING`,
+            );
+          }
+          return "scritte" as const;
+        });
+        if (esito === "not-found") return c.json({ error: "not-found" }, 404);
+        if (esito === "forbidden") return c.json({ error: "forbidden" }, 403);
         return c.json({ data: { ricevute: righe.length } }, 201);
       } catch {
         return c.json({ error: "unavailable" }, 503);
