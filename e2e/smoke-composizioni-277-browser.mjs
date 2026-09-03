@@ -123,6 +123,16 @@ await pg2.route("**/api/text-styles", async (route) => {
           righe: salvata?.righe ?? [],
         },
         {
+          // INCARICO 86 — peso, ombra e bordo di riga: attraversano il mock
+          // dell'API nella stessa forma del prodotto vero.
+          id: "admin-e2e3",
+          nome: "Con peso ombra bordo",
+          righe: [
+            { testo: "PESO", fontFamily: "Anton", fontSize: 48, fill: "#111111", rotazione: 0, offset: { x: 0, y: 0 }, peso: 700, ombra: { colore: "#333333", blur: 8, offsetY: 4 }, bordo: { colore: "#ffffff", spessore: 2 } },
+            { testo: "piano", fontFamily: "Anton", fontSize: 32, fill: "#222222", rotazione: 0, offset: { x: 0, y: 60 } },
+          ],
+        },
+        {
           id: "admin-e2e2",
           nome: "Con riga marcia",
           righe: [
@@ -158,6 +168,43 @@ const gruppoInfo = await pg2.evaluate(() => {
   const o = window.__ed.canvas.getObjects().slice(-1)[0];
   return { tipo: o.type, figli: o._objects?.length ?? 0, sub: o.subTargetCheck === true };
 });
+
+// ── 3-bis. peso, ombra e bordo di riga (incarico 86) ──
+await pg2.click('[data-testid="text-composizione-admin-e2e3"]');
+await pg2.waitForFunction(
+  (base) => window.__ed.canvas.getObjects().length === base + 2,
+  prima,
+  { timeout: 15_000 },
+);
+const stile = await pg2.evaluate(() => {
+  const g = window.__ed.canvas.getObjects().slice(-1)[0];
+  const con = g._objects[0];
+  const senza = g._objects[1];
+  return {
+    pesoCon: con.get("fontWeight"),
+    ombraCon: con.get("shadow") ? { color: con.get("shadow").color, blur: con.get("shadow").blur } : null,
+    strokeCon: con.get("stroke"),
+    spessoreCon: con.get("strokeWidth"),
+    pesoSenza: senza.get("fontWeight"),
+    ombraSenza: senza.get("shadow"),
+    strokeSenza: senza.get("stroke"),
+  };
+});
+check(stile.pesoCon === "700", `il peso arriva alla riga sul foglio (${stile.pesoCon})`);
+check(
+  stile.ombraCon && stile.ombraCon.color === "#333333" && stile.ombraCon.blur === 8,
+  "l'ombra arriva alla riga sul foglio (colore e blur)",
+);
+check(stile.strokeCon === "#ffffff" && stile.spessoreCon === 2, "il bordo arriva alla riga sul foglio (colore e spessore)");
+check(!stile.ombraSenza && !stile.strokeSenza, "la riga senza le chiavi nuove resta com'era");
+// e si toglie con un annulla, come l'altra
+await pg2.keyboard.press("Control+z");
+await pg2.waitForFunction(
+  (base) => window.__ed.canvas.getObjects().length === base + 1,
+  prima,
+  { timeout: 15_000 },
+);
+check(true, "anche la composizione con stile nuovo si toglie con un solo annulla");
 
 check(
   gruppoInfo.tipo === "group" && gruppoInfo.figli === 2,
