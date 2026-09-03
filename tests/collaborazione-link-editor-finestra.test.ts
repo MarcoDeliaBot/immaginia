@@ -79,13 +79,13 @@ const banco = () => {
     }
     if (/insert into/i.test(sql)) return { rows: [] };
 
-    const revoca = /update "project_share_link" set "revokedAt" = \$1 where/i.exec(sql);
+    // La revoca (tranche 1): dentro la transazione, `SET "revokedAt" = COALESCE("revokedAt", now())`.
+    const revoca = /update "project_share_link" set "revokedAt" = coalesce\("revokedAt", now\(\)\) where "id" = \$1 and "projectId" = \$2 and "userId" = \$3/i.exec(sql);
     if (revoca) {
-      const [quando, id, projectId, userId] = params as [Date, string, string, string];
+      const [id, projectId, userId] = params as [string, string, string];
       const r = link.find((l) => l.id === id && l.projectId === projectId && l.userId === userId);
-      if (r) r.revokedAt = quando;
-      const returning = /returning (.+)$/i.test(sql);
-      return { rows: r && returning ? [posizionale(sql, r, /returning (.+)$/i)] : [] };
+      if (r) r.revokedAt = r.revokedAt ?? new Date().toISOString();
+      return { rows: r ? [{ id: r.id }] : [] };
     }
 
     if (/from "project_share_link"/i.test(sql)) {
@@ -127,7 +127,18 @@ type Deps = NonNullable<Parameters<typeof creaApp>[0]>;
 const apri = (dipendenze: Omit<Deps, "ensureTables">) =>
   new Hono()
     .use("*", initAuthConfig(() => ({ secret: SEGRETO, providers: [], session: { strategy: "jwt" as const } })))
-    .route("/collaboration", creaApp({ ensureTables: async () => {}, ...dipendenze }));
+    .route(
+      "/collaboration",
+      creaApp({
+        ensureTables: async () => {},
+        // La revoca (tranche 1) scrive in transazione: qui la transazione e' lo stesso banco finto.
+        getDbTx: async () => ({
+          transaction: async <T,>(corpo: (tx: { execute: typeof dipendenze.db.execute }) => Promise<T>) =>
+            corpo({ execute: (q) => dipendenze.db.execute(q) }),
+        }),
+        ...dipendenze,
+      }),
+    );
 
 const cookieDi = async (chi: string) =>
   `${COOKIE}=${await encode({ token: { sub: chi, id: chi, name: chi, email: `${chi}@example.test` }, secret: SEGRETO, salt: COOKIE, maxAge: 3600 })}`;

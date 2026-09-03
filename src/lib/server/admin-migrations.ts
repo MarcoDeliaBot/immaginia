@@ -861,6 +861,8 @@ export const runAdminMigrations = async (): Promise<void> => {
   await v66();
   // Il campo note dei progetti (voce 242): dettagli leggibili della generazione.
   await v67();
+  // L'ultimo uso dei link di condivisione (voce 248): il pannello sa cosa spegnere.
+  await v68();
 };
 
 // ─────────────────────────────────────────────────────────────────────────────
@@ -2745,5 +2747,22 @@ const v66 = async () => {
 const v67 = async () => {
   await db.execute(sql`
     ALTER TABLE "project" ADD COLUMN IF NOT EXISTS "note" text
+  `);
+};
+
+// ─────────────────────────────────────────────────────────────────────────────
+// v68 — L'ULTIMO USO DEI LINK DI CONDIVISIONE (voce 248, tranche 1, 3/9)
+//
+// Decisione di Marco: il link editabile NON scade; la sicurezza diventa il
+// pannello del proprietario, con la lista dei link sempre visibile. Senza
+// questa colonna la lista e' un elenco di nomi senza un solo dato per
+// decidere cosa spegnere. Colonna additiva, default nullo, nessun backfill:
+// e' l'UNICA migrazione dell'incarico.
+//   Si torna indietro con: ALTER TABLE "project_share_link" DROP COLUMN "lastUsedAt"
+//   (e con il commit che la legge tolto: il pannello la seleziona).
+// ─────────────────────────────────────────────────────────────────────────────
+const v68 = async () => {
+  await db.execute(sql`
+    ALTER TABLE "project_share_link" ADD COLUMN IF NOT EXISTS "lastUsedAt" timestamp
   `);
 };

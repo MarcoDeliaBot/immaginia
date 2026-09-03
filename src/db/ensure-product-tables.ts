@@ -164,6 +164,8 @@ export const ensureCollaborationTables = async (): Promise<void> => {
       )
     `);
     await db.execute(sql`CREATE INDEX IF NOT EXISTS "project_share_project_idx" ON "project_share_link" ("projectId", "createdAt")`);
+    // Voce 248: la colonna additiva `lastUsedAt` (anche v68 in admin-migrations).
+    await db.execute(sql`ALTER TABLE "project_share_link" ADD COLUMN IF NOT EXISTS "lastUsedAt" timestamp`);
     await db.execute(sql`
       CREATE TABLE IF NOT EXISTS "review_comment" (
         "id" text PRIMARY KEY, "projectId" text NOT NULL, "shareId" text NOT NULL,
