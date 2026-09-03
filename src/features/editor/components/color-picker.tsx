@@ -53,7 +53,7 @@ export const ColorPicker = ({
       // controllo la nativa AL CLIC (client-only, niente stato stantio): se c'è
       // uso quella (preleva da tutto lo schermo), altrimenti il fallback canvas.
       const EyeDropperCtor =
-        typeof window !== "undefined" ? (window as any).EyeDropper : undefined;
+        typeof window !== "undefined" ? window.EyeDropper : undefined;
       if (EyeDropperCtor) {
         const result = await new EyeDropperCtor().open();
         if (result?.sRGBHex) onChange(result.sRGBHex);

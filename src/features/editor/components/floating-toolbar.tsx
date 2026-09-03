@@ -437,7 +437,6 @@ export const FloatingToolbar = ({ editor, onChangeActiveTool }: FloatingToolbarP
   // foto, due comportamenti diversi a seconda del pulsante premuto.
   const onRemoveBg = async () => {
     if (bgLoading) return;
-    // @ts-expect-error — stessa estrazione usata in remove-bg-sidebar.tsx
     const originalEl = selectedObject?._originalElement as
       | HTMLImageElement
       | undefined;

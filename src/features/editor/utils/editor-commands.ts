@@ -86,8 +86,8 @@ const getTargets = (
       (object.name === "clip" ||
         isGuide(object) ||
         isLocked(object) ||
-        ((object as any).isWatermark &&
-          (object as any).watermarkMode === "export"))
+        (object.isWatermark &&
+          object.watermarkMode === "export"))
     ) {
       throw new CommandFailure(
         "OBJECT_PROTECTED",
@@ -252,8 +252,8 @@ export const executeEditorCommands = async (
             left: payload.left,
             top: payload.top,
           });
-          (object as any).objectId = payload.objectId;
-          if (payload.label) (object as any).label = payload.label;
+          object.objectId = payload.objectId;
+          if (payload.label) object.label = payload.label;
           if (payload.left === undefined || payload.top === undefined) {
             centerOnWorkspace(options.canvas, object);
           }
@@ -280,8 +280,8 @@ export const executeEditorCommands = async (
             stroke: payload.stroke ?? "#000000",
             strokeWidth: payload.strokeWidth ?? 0,
           });
-          (object as any).objectId = payload.objectId;
-          if (payload.label) (object as any).label = payload.label;
+          object.objectId = payload.objectId;
+          if (payload.label) object.label = payload.label;
           if (payload.left === undefined || payload.top === undefined) {
             centerOnWorkspace(options.canvas, object);
           }
@@ -298,7 +298,7 @@ export const executeEditorCommands = async (
             if (fill !== undefined) setNestedProperty(object, "fill", fill);
             if (stroke !== undefined) setNestedProperty(object, "stroke", stroke);
             object.set(patch);
-            if (label !== undefined) (object as any).label = label;
+            if (label !== undefined) object.label = label;
             object.setCoords();
           });
           selectObjects(options.canvas, targets);

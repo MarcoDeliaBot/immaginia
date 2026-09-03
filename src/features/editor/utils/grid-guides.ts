@@ -106,7 +106,7 @@ export const makeGuidaBleed = (
   });
   // La scelta negativa è l'unica che vale la pena serializzare (come fa
   // setShowInExport): fuori dall'export è il suo mestiere, voce 267.
-  (rect as unknown as { showInExport: boolean }).showInExport = false;
+  rect.showInExport = false;
   return rect;
 };
 

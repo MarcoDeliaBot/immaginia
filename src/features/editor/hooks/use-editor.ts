@@ -580,7 +580,7 @@ const buildEditor = ({
     applyGradientFill: (colors: string[], angleDeg: number) =>
       applicaGradienteSelezione(canvas, save, colors, angleDeg),
     // VOCE 230 (Polotno): stop espliciti e lettura, in una riga di factory
-    ...creaStrumentiGradiente(canvas, save, () => selectedObjects[0] as any),
+    ...creaStrumentiGradiente(canvas, save, () => selectedObjects[0]),
     importSvgAsLayers,
     importPsdAsLayers,
     copyStyle,
@@ -752,7 +752,7 @@ const buildEditor = ({
     // intensità 1..10. Persistenza via prop custom `fx` (in JSON_KEYS) +
     // rebuildImageFilters — convive con preset e regolazioni. ────────────
     setImageFx: (type: FxType, amount: number) => {
-      const o = canvas.getActiveObject() as any;
+      const o = canvas.getActiveObject();
       if (!o || o.type !== "image" || isLocked(o)) return;
       o.fx = type === "none" ? undefined : { type, amount: Math.max(1, Math.min(10, Math.round(amount || 5))) };
       rebuildImageFilters(o as fabric.Image);
@@ -760,7 +760,7 @@ const buildEditor = ({
       save();
     },
     getImageFx: (): { type: FxType; amount: number } => {
-      const o = canvas.getActiveObject() as any;
+      const o = canvas.getActiveObject();
       const fx = o?.fx;
       if (!fx?.type || fx.type === "none") return { type: "none", amount: 5 };
       return { type: fx.type as FxType, amount: fx.amount ?? 5 };
@@ -779,7 +779,7 @@ const buildEditor = ({
       save();
     },
     getShowInExport: (): boolean => {
-      const objects = canvas.getActiveObjects() as any[];
+      const objects = canvas.getActiveObjects();
       return objects.every((o) => o.showInExport !== false);
     },
     setWatermark: async (config: WatermarkConfig): Promise<boolean> => {
@@ -799,7 +799,7 @@ const buildEditor = ({
       try {
         canvas
           .getObjects()
-          .filter((object) => (object as any).isWatermark)
+          .filter((object) => object.isWatermark)
           .forEach((object) => canvas.remove(object));
         canvas.add(watermark);
         watermark.bringToFront();
@@ -810,13 +810,13 @@ const buildEditor = ({
         skipSave.current = false;
       }
       save();
-      canvas.fire("watermark:changed" as any);
+      canvas.fire("watermark:changed");
       return true;
     },
     removeWatermark: () => {
       const watermarks = canvas
         .getObjects()
-        .filter((object) => (object as any).isWatermark);
+        .filter((object) => object.isWatermark);
       if (!watermarks.length) return;
       skipSave.current = true;
       try {
@@ -827,10 +827,10 @@ const buildEditor = ({
         skipSave.current = false;
       }
       save();
-      canvas.fire("watermark:changed" as any);
+      canvas.fire("watermark:changed");
     },
     hasWatermark: () =>
-      canvas.getObjects().some((object) => (object as any).isWatermark),
+      canvas.getObjects().some((object) => object.isWatermark),
     flipHorizontal: () => {
       canvas.getActiveObjects().forEach((o) => {
         if (!isGuide(o) && !isLocked(o)) o.set("flipX", !o.flipX);
@@ -858,9 +858,9 @@ const buildEditor = ({
         cropRef.current = null;
         canvas.defaultCursor = prima.d;
         canvas.hoverCursor = prima.h;
-        canvas.fire("crop:changed" as any);
+        canvas.fire("crop:changed");
       });
-      canvas.fire("crop:changed" as any);
+      canvas.fire("crop:changed");
     },
     applyCrop: () => cropRef.current?.apply(),
     cancelCrop: () => cropRef.current?.cancel(),
@@ -880,7 +880,7 @@ const buildEditor = ({
     // dell'immagine (la firma del repo di riferimento). NOTA: gli angoli
     // usano lo stesso slot clipPath delle cornici #61: sono alternativi.
     setImageRound: (pct: number) => {
-      const o = canvas.getActiveObject() as any;
+      const o = canvas.getActiveObject();
       if (!o || o.type !== "image" || isLocked(o)) return;
       if (!pct || pct <= 0) {
         o.clipPath = undefined;
@@ -904,10 +904,11 @@ const buildEditor = ({
       save();
     },
     getImageRound: () => {
-      const o = canvas.getActiveObject() as any;
+      const o = canvas.getActiveObject();
       if (!o || o.type !== "image") return 0;
       if (typeof o.__roundPct === "number") return o.__roundPct;
-      const rx = o.clipPath?.rx ?? 0;
+      const clip = o.clipPath;
+      const rx = clip instanceof fabric.Rect ? clip.rx ?? 0 : 0;
       const base = Math.min(o.width ?? 1, o.height ?? 1) || 1;
       return rx ? Math.round((rx / base) * 100) : 0;
     },
@@ -915,19 +916,18 @@ const buildEditor = ({
     // rx/ry nativi; triangoli e poligoni (stella, rombo, penta/esagono…)
     // via clipPath coi vertici smussati (curve quadratiche) ──────────────
     setShapeRound: (pct: number) => {
-      const o = canvas.getActiveObject() as any;
+      const o = canvas.getActiveObject();
       if (!o || isLocked(o)) return;
       const p = Math.max(0, Math.min(100, Math.round(pct)));
       const w = o.width ?? 0;
       const h = o.height ?? 0;
 
-      if (o.type === "rect") {
+      if (o instanceof fabric.Rect) {
         const r = (Math.min(w, h) / 2) * (p / 100);
         o.set({ rx: r, ry: r });
       } else if (
-        o.type === "triangle" ||
-        o.type === "polygon" ||
-        o.type === "polyline"
+        o instanceof fabric.Polygon ||
+        o instanceof fabric.Polyline
       ) {
         if (p <= 0) {
           o.clipPath = undefined;
@@ -954,7 +954,7 @@ const buildEditor = ({
             top: 0,
           });
         }
-      } else if (o.type === "path") {
+      } else if (o instanceof fabric.Path) {
         // Path a SOLI segmenti retti (M/L/H/V/Z — tipico di forme SVG
         // importate): i vertici formano un poligono da smussare come gli
         // altri. Le curve libere (matita: Q/C) non hanno angoli. (A10, 22/7)
@@ -980,30 +980,27 @@ const buildEditor = ({
       save();
     },
     getShapeRound: () => {
-      const o = canvas.getActiveObject() as any;
+      const o = canvas.getActiveObject();
       return typeof o?.shapeRoundPct === "number" ? o.shapeRoundPct : 0;
     },
     setImageShadow: (
       opts: { color: string; blur: number; offsetY: number } | null,
     ) => {
-      const o = canvas.getActiveObject() as any;
+      const o = canvas.getActiveObject();
       if (!o || o.type !== "image" || isLocked(o)) return;
-      o.set(
-        "shadow",
-        opts
-          ? new fabric.Shadow({
-              color: opts.color,
-              blur: opts.blur,
-              offsetX: 0,
-              offsetY: opts.offsetY,
-            })
-          : null,
-      );
+      o.shadow = opts
+        ? new fabric.Shadow({
+            color: opts.color,
+            blur: opts.blur,
+            offsetX: 0,
+            offsetY: opts.offsetY,
+          })
+        : undefined;
       canvas.requestRenderAll();
       save();
     },
     getImageShadow: () => {
-      const o = canvas.getActiveObject() as any;
+      const o = canvas.getActiveObject();
       const s: any = o?.shadow;
       return s
         ? { color: String(s.color ?? ""), blur: s.blur ?? 0, offsetY: s.offsetY ?? 0 }
@@ -1012,7 +1009,7 @@ const buildEditor = ({
     // colore dominante dell'immagine (media dei pixel, alpha esclusa) —
     // per l'ombra "colorata" alla ShadowImageView
     getImageDominantColor: () => {
-      const o = canvas.getActiveObject() as any;
+      const o = canvas.getActiveObject();
       const el = o?._originalElement || o?._element;
       if (!el) return "rgba(0, 0, 0, 0.45)";
       try {
@@ -1606,7 +1603,7 @@ const buildEditor = ({
     pickColorFromCanvas: () => {
       return new Promise<string | null>((resolve) => {
         const el: HTMLCanvasElement =
-          (canvas as any).lowerCanvasEl ?? (canvas.getElement() as HTMLCanvasElement);
+          canvas.lowerCanvasEl ?? (canvas.getElement() as HTMLCanvasElement);
         const prevCursor = canvas.defaultCursor;
         const prevSkip = canvas.skipTargetFind;
         canvas.defaultCursor = "crosshair";
@@ -1817,14 +1814,14 @@ const buildEditor = ({
     // così il pannello rispecchia davvero l'oggetto invece di ripiegare
     // sul colore di default. ────────────────────────────────────────────
     getActiveFillDisplay: () => {
-      const o = selectedObjects[0] as any;
+      const o = selectedObjects[0];
       if (!o) return { kind: "none" as const, css: "transparent", solid: null };
       const f = o.get("fill");
       if (!f) return { kind: "none" as const, css: "transparent", solid: null };
       if (typeof f === "string")
         return { kind: "solid" as const, css: f, solid: f };
       // gradiente fabric → CSS per l'anteprima
-      if (f.colorStops) {
+      if ("colorStops" in f && f.colorStops) {
         const stops = [...f.colorStops]
           .sort((a: any, b: any) => a.offset - b.offset)
           .map((s: any) => `${s.color} ${Math.round(s.offset * 100)}%`)
@@ -1838,7 +1835,7 @@ const buildEditor = ({
         return { kind: "gradient" as const, css: `linear-gradient(${ang}deg, ${stops})`, solid: null };
       }
       // pattern immagine (immagine dentro la forma)
-      if (f.source) return { kind: "pattern" as const, css: "", solid: null };
+      if ("source" in f && f.source) return { kind: "pattern" as const, css: "", solid: null };
       return { kind: "solid" as const, css: fillColor, solid: fillColor };
     },
     getActiveStrokeColor: () => {

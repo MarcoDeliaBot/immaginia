@@ -113,8 +113,8 @@ export const PropertiesPanel = ({
     setOpacity(Math.round((selected.opacity ?? 1) * 100));
     setShowInExport(editor?.getShowInExport() ?? true);
     setAngle(String(Math.round(selected.angle ?? 0)));
-    setLink(String((selected as any).linkData ?? ""));
-    setAlt(String((selected as any).altText ?? ""));
+    setLink(String(selected.linkData ?? ""));
+    setAlt(String(selected.altText ?? ""));
     setFillPickerOpen(false); // cambio oggetto → richiudi il picker
     setUpMsg("");
     // A ogni cambio di selezione l'etichetta dice la verita' del video scelto,
@@ -161,9 +161,9 @@ export const PropertiesPanel = ({
     const canvas = editor?.canvas;
     if (!canvas) return;
     const bump = () => setCropTick((t) => t + 1);
-    (canvas as any).on("crop:changed", bump);
+    canvas.on("crop:changed", bump);
     return () => {
-      (canvas as any).off("crop:changed", bump);
+      canvas.off("crop:changed", bump);
     };
   }, [editor]);
 
@@ -208,12 +208,12 @@ export const PropertiesPanel = ({
   // Link + testo alternativo: dati non visivi, si persistono con object:modified
   const applyLink = () => {
     if (!selected) return;
-    (selected as any).set({ linkData: link.trim() || undefined });
+    selected.set({ linkData: link.trim() || undefined });
     commit();
   };
   const applyAlt = () => {
     if (!selected) return;
-    (selected as any).set({ altText: alt.trim() || undefined });
+    selected.set({ altText: alt.trim() || undefined });
     commit();
   };
 
