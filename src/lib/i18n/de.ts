@@ -2076,6 +2076,7 @@ export const de: Record<TranslationKey, string> = {
   "billing.late.title": "Wir konnten dein Abonnement nicht verlängern",
   "billing.late.body": "Deine Projekte bleiben noch {n} Tage offen und herunterladbar. Pro-Funktionen pausieren bis zur Zahlung — meist ist es nur eine abgelaufene Karte.",
   "billing.late.action": "Zahlungsmethode aktualisieren",
+  "billing.expired.toast": "Dein Plan ist abgelaufen – erneuere ihn, um Export und Pro-Funktionen freizuschalten.",
   "ai.deck.brand": "Präsentation in deiner Marke: {n} Änderungen",
   "video.speed": "Geschwindigkeit",
   "board.stagePubblicato": "Veröffentlicht",

@@ -2076,6 +2076,7 @@ export const eu: Record<TranslationKey, string> = {
   "billing.late.title": "Ezin izan dugu zure harpidetza berritu",
   "billing.late.body": "Zure proiektuak irekita eta deskargagarri geratzen dira beste {n} egunez. Pro funtzioak etenda daude ordainketak aurrera egin arte — normalean iraungitako txartel bat baino ez da.",
   "billing.late.action": "Eguneratu ordainketa-metodoa",
+  "billing.expired.toast": "Zure plana iraungi da — berritu esportazioa eta Pro funtzioak desblokeatzeko.",
   "ai.deck.brand": "Aurkezpena zure markarekin: {n} aldaketa",
   "video.speed": "Abiadura",
   "board.stagePubblicato": "Argitaratua",

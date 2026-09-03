@@ -2076,6 +2076,7 @@ export const hu: Record<TranslationKey, string> = {
   "billing.late.title": "Nem sikerült megújítanunk az előfizetésedet",
   "billing.late.body": "A projektjeid még {n} napig nyitva maradnak és letölthetők. A Pro funkciók szünetelnek, amíg a fizetés át nem megy — általában csak egy lejárt kártyáról van szó.",
   "billing.late.action": "Fizetési mód frissítése",
+  "billing.expired.toast": "A csomagod lejárt — újítsd meg az exportálás és a Pro funkciók feloldásához.",
   "ai.deck.brand": "Bemutató a márkáddal: {n} módosítás",
   "video.speed": "Sebesség",
   "board.stagePubblicato": "Közzétéve",

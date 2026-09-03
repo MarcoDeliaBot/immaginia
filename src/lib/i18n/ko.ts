@@ -321,6 +321,7 @@ export const ko: Record<TranslationKey, string> = {
   "billing.late.title": "구독을 갱신하지 못했어요",
   "billing.late.body": "프로젝트는 {n}일 더 열어 보고 내려받을 수 있어요. 결제가 완료될 때까지 Pro 기능은 일시 중지됩니다 — 대개는 카드 유효기간이 지난 것뿐이에요.",
   "billing.late.action": "결제 수단 업데이트",
+  "billing.expired.toast": "플랜이 만료되었어요 — 갱신하면 내보내기와 Pro 기능을 쓸 수 있어요.",
   "premi.title": "리워드",
   "np.cat.hero": "히어로 및 웹 배너",
   "np.hero.desc": "기사, 블로그, 홈페이지, Shopify 스토어를 위한 전문적인 이미지.",

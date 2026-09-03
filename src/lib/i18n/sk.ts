@@ -2076,6 +2076,7 @@ export const sk: Record<TranslationKey, string> = {
   "billing.late.title": "Nepodarilo sa nám obnoviť tvoje predplatné",
   "billing.late.body": "Tvoje projekty ostávajú otvorené a stiahnuteľné ešte {n} dní. Funkcie Pro sú pozastavené, kým platba neprejde — zvyčajne ide len o kartu, ktorej vypršala platnosť.",
   "billing.late.action": "Aktualizovať spôsob platby",
+  "billing.expired.toast": "Tvoj plán vypršal — obnov ho a odomkni export a funkcie Pro.",
   "ai.deck.brand": "Prezentácia s tvojou značkou: {n} zmien",
   "video.speed": "Rýchlosť",
   "board.stagePubblicato": "Zverejnené",

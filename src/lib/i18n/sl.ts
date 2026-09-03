@@ -2076,6 +2076,7 @@ export const sl: Record<TranslationKey, string> = {
   "billing.late.title": "Naročnine ti nismo uspeli obnoviti",
   "billing.late.body": "Tvoji projekti ostanejo odprti in jih je mogoče prenesti še {n} dni. Funkcije Pro so ustavljene, dokler plačilo ne uspe — običajno gre samo za kartico, ki ji je potekla veljavnost.",
   "billing.late.action": "Posodobi način plačila",
+  "billing.expired.toast": "Tvoj paket je potekel — obnovi ga, da odkleneš izvoz in funkcije Pro.",
   "ai.deck.brand": "Predstavitev s tvojo znamko: {n} sprememb",
   "video.speed": "Hitrost",
   "board.stagePubblicato": "Objavljeno",

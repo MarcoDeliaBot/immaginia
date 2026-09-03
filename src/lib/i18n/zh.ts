@@ -321,6 +321,7 @@ export const zh: Record<TranslationKey, string> = {
   "billing.late.title": "我们无法为你续订",
   "billing.late.body": "你的项目还能再打开和下载 {n} 天。在付款成功之前，Pro 功能会暂停——通常只是银行卡过期了。",
   "billing.late.action": "更新支付方式",
+  "billing.expired.toast": "你的方案已过期 — 续费即可解锁导出和 Pro 功能。",
   "premi.title": "奖励",
   "np.cat.hero": "主视觉图与网页横幅",
   "np.hero.desc": "适合文章、博客、主页和 Shopify 店铺的专业图片。",

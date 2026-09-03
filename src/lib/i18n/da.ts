@@ -2076,6 +2076,7 @@ export const da: Record<TranslationKey, string> = {
   "billing.late.title": "Vi kunne ikke forny dit abonnement",
   "billing.late.body": "Dine projekter er åbne og kan hentes i {n} dage mere. Pro-funktionerne er sat på pause, indtil betalingen går igennem — som regel handler det bare om et udløbet kort.",
   "billing.late.action": "Opdatér betalingsmetoden",
+  "billing.expired.toast": "Dit abonnement er udløbet — forny det for at låse eksport og Pro-funktioner op.",
   "ai.deck.brand": "Præsentation med dit brand: {n} ændringer",
   "video.speed": "Hastighed",
   "board.stagePubblicato": "Udgivet",

@@ -2076,6 +2076,7 @@ export const pl: Record<TranslationKey, string> = {
   "billing.late.title": "Nie udało się odnowić Twojej subskrypcji",
   "billing.late.body": "Twoje projekty pozostają otwarte i można je pobierać jeszcze przez {n} dni. Funkcje Pro są wstrzymane do czasu zaksięgowania płatności — zwykle chodzi po prostu o kartę, której skończyła się ważność.",
   "billing.late.action": "Zaktualizuj metodę płatności",
+  "billing.expired.toast": "Twój plan wygasł — odnow go, aby odblokować eksport i funkcje Pro.",
   "ai.deck.brand": "Prezentacja z Twoją marką: {n} zmian",
   "video.speed": "Prędkość",
   "board.stagePubblicato": "Opublikowane",

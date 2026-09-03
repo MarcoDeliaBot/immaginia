@@ -2076,6 +2076,7 @@ export const et: Record<TranslationKey, string> = {
   "billing.late.title": "Me ei suutnud su tellimust uuendada",
   "billing.late.body": "Sinu projektid jäävad avatuks ja allalaaditavaks veel {n} päevaks. Pro funktsioonid on peatatud, kuni makse läbi läheb — tavaliselt on asi lihtsalt aegunud kaardis.",
   "billing.late.action": "Uuenda makseviisi",
+  "billing.expired.toast": "Sinu plaan on aegunud — uuenda see, et avada eksport ja Pro-funktsioonid.",
   "ai.deck.brand": "Esitlus sinu brändiga: {n} muudatust",
   "video.speed": "Kiirus",
   "board.stagePubblicato": "Avaldatud",
