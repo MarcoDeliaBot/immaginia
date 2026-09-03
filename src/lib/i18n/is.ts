@@ -2076,6 +2076,7 @@ export const is: Record<TranslationKey, string> = {
   "billing.late.title": "Okkur tókst ekki að endurnýja áskriftina þína",
   "billing.late.body": "Verkefnin þín eru áfram opin og hægt að sækja þau í {n} daga til viðbótar. Pro-eiginleikar eru í bið þar til greiðslan gengur í gegn — venjulega er þetta bara útrunnið kort.",
   "billing.late.action": "Uppfærðu greiðslumátann",
+  "billing.expired.toast": "Áskriftin þín er útrunnin — endurnýjaðu hana til að opna útflutning og Pro-eiginleika.",
   "ai.deck.brand": "Kynning með vörumerkinu þínu: {n} breytingar",
   "video.speed": "Hraði",
   "board.stagePubblicato": "Birt",

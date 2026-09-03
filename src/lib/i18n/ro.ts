@@ -2076,6 +2076,7 @@ export const ro: Record<TranslationKey, string> = {
   "billing.late.title": "Nu am reușit să îți reînnoim abonamentul",
   "billing.late.body": "Proiectele tale rămân deschise și descărcabile încă {n} zile. Funcțiile Pro sunt suspendate până când plata reușește — de obicei e doar un card expirat.",
   "billing.late.action": "Actualizează metoda de plată",
+  "billing.expired.toast": "Planul tău a expirat — reînnoiește-l pentru a debloca exportul și funcțiile Pro.",
   "ai.deck.brand": "Prezentare cu brandul tău: {n} modificări",
   "video.speed": "Viteză",
   "board.stagePubblicato": "Publicat",

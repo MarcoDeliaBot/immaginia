@@ -2076,6 +2076,7 @@ export const mt: Record<TranslationKey, string> = {
   "billing.late.title": "Ma rnexxilniex inġeddu l-abbonament tiegħek",
   "billing.late.body": "Il-proġetti tiegħek jibqgħu miftuħa u jistgħu jitniżżlu għal {n} ijiem oħra. Il-funzjonijiet Pro huma sospiżi sakemm il-ħlas jgħaddi — normalment tkun sempliċiment karta skaduta.",
   "billing.late.action": "Aġġorna l-metodu ta' ħlas",
+  "billing.expired.toast": "Il-pjan tiegħek skada — ġedded biex tiftaħ l-esportazzjoni u l-karatteristiċi Pro.",
   "ai.deck.brand": "Preżentazzjoni bil-brand tiegħek: {n} tibdiliet",
   "video.speed": "Veloċità",
   "board.stagePubblicato": "Ippubblikat",

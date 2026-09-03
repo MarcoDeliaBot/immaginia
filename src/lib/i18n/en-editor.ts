@@ -142,6 +142,7 @@ export const enEditor = {
   "navbar.download.psd.error": "Photoshop export failed — the sheet may exceed the format limits",
   "navbar.download.svg": "SVG vector",
   "navbar.download.svg.desc": "Best for further editing in vector tools",
+  "billing.expired.toast": "Your plan has expired — renew to unlock export and Pro features.",
   "navbar.download.pdf": "PDF document",
   "navbar.download.pdf.desc": "Best for documents and print",
   "navbar.download.json": "JSON file",

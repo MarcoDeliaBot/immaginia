@@ -2073,6 +2073,7 @@ export const sq: Record<TranslationKey, string> = {
   "billing.late.title": "Nuk arritëm ta rinovojmë abonimin tënd",
   "billing.late.body": "Projektet e tua mbeten të hapura dhe të shkarkueshme edhe {n} ditë. Funksionet Pro janë pezulluar derisa pagesa të kalojë — zakonisht bëhet fjalë thjesht për një kartë të skaduar.",
   "billing.late.action": "Përditëso mënyrën e pagesës",
+  "billing.expired.toast": "Pakota jote ka skaduar — rinovojeni për të zhbllokuar eksportin dhe funksionet Pro.",
   "ai.deck.brand": "Prezantim me markën tënde: {n} ndryshime",
   "video.speed": "Shpejtësi",
   "board.stagePubblicato": "I publikuar",

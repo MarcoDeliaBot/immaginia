@@ -2076,6 +2076,7 @@ export const sv: Record<TranslationKey, string> = {
   "billing.late.title": "Vi lyckades inte förnya ditt abonnemang",
   "billing.late.body": "Dina projekt är kvar öppna och nedladdningsbara i {n} dagar till. Pro-funktionerna är pausade tills betalningen går igenom — oftast handlar det bara om ett kort som gått ut.",
   "billing.late.action": "Uppdatera betalsättet",
+  "billing.expired.toast": "Din plan har utgått — förnya den för att låsa upp export och Pro-funktioner.",
   "ai.deck.brand": "Presentation med ditt varumärke: {n} ändringar",
   "video.speed": "Hastighet",
   "board.stagePubblicato": "Publicerat",

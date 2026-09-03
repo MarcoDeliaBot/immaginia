@@ -2076,6 +2076,7 @@ export const nl: Record<TranslationKey, string> = {
   "billing.late.title": "We konden je abonnement niet verlengen",
   "billing.late.body": "Je projecten blijven nog {n} dagen open en te downloaden. Pro-functies staan op pauze tot de betaling lukt — meestal is het een verlopen kaart.",
   "billing.late.action": "Betaalmethode bijwerken",
+  "billing.expired.toast": "Je abonnement is verlopen — vernieuw het om export en Pro-functies te ontgrendelen.",
   "ai.deck.brand": "Presentatie met jouw merk: {n} wijzigingen",
   "video.speed": "Snelheid",
   "board.stagePubblicato": "Gepubliceerd",

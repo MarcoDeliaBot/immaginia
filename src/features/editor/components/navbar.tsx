@@ -40,6 +40,7 @@ import type { LucideIcon } from "lucide-react";
 
 import { toast } from "sonner";
 import { usePaywall } from "@/features/subscriptions/hooks/use-paywall";
+import { ToastPagamento } from "@/features/subscriptions/components/toast-pagamento";
 import { annunciaDopoInserimento } from "@/features/editor/utils/editor-annuncio";
 
 import { UserButton } from "@/features/auth/components/user-button";
@@ -1028,6 +1029,9 @@ export const Navbar = ({
         onCreate={createWithSize}
       />
       <FeedbackDialog open={feedbackOpen} onClose={() => setFeedbackOpen(false)} />
+      {/* Il toast dello stato del pagamento (richiesta di Marco): una volta
+          per sessione, colore giusto per stato, mai per chi è in regola. */}
+      <ToastPagamento />
       <Logo onNavigate={onEsci} />
       {/* ── IL COMANDO HOME, VISIBILE (voce 108) ────────────────────────────
           Prima l'unica porta era il logo, e un logo non è un comando: lo si

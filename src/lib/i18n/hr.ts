@@ -2076,6 +2076,7 @@ export const hr: Record<TranslationKey, string> = {
   "billing.late.title": "Nismo uspjeli obnoviti tvoju pretplatu",
   "billing.late.body": "Tvoji projekti ostaju otvoreni i mogu se preuzimati još {n} dana. Pro značajke su na pauzi dok plaćanje ne prođe — obično se radi samo o istekloj kartici.",
   "billing.late.action": "Ažuriraj način plaćanja",
+  "billing.expired.toast": "Tvoj plan je istekao — obnovi ga za otključavanje izvoza i Pro funkcija.",
   "ai.deck.brand": "Prezentacija s tvojim brendom: {n} promjena",
   "video.speed": "Brzina",
   "board.stagePubblicato": "Objavljeno",
