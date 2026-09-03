@@ -528,6 +528,96 @@ const statoPremiIn = async (
   };
 };
 
+// ─────────────────────────────────────────────────
+// LO SCONTO D'INVITO SOTTO LUCCHETTO (corsa 2 della tranche 0, 3/9)
+//
+// ── IL DIFETTO ──
+// Stessa forma della corsa 1. La cassa leggeva `scontiDelMese(codice)` — quanti
+// amici quel codice ha gia' scontato questo mese, tetto 5 — e creava il buono;
+// la riga di `premio_sconto` la scriveva il webhook al pagamento. Fra i due,
+// il viaggio su Stripe. Cinque amici alle casse insieme leggono tutti «4 su 5»
+// e ricevono tutti lo sconto: il tetto mensile del codice non e' un tetto.
+//
+// ── LA CURA: LA STESSA MANO DELLA CORSA 1 ──
+// Lock con la chiave del CODICE (e' il codice che ha il tetto, non la persona),
+// conteggio del mese DENTRO la transazione, decisione, scrittura della riga
+// nella stessa transazione. `premio_sconto.userId` e' UNIQUE — uno sconto per
+// persona, per sempre — quindi la riga prenotata E' gia' la riga definitiva:
+// il webhook (`registraScontoInvito`, che resta al suo posto) trova il
+// conflitto e non fa niente. Alla scadenza della cassa la riga si toglie, e lo
+// slot del mese torna al codice. Nessuna migrazione: la tabella e' la v64.
+// ─────────────────────────────────────────────────
+
+const chiaveLucchettoInvito = (codice: string): string => `premi:invito:${codice}`;
+
+export interface PrenotazioneSconto {
+  concesso: boolean;
+  /** L'id della riga scritta, da mettere nei metadata: la scadenza lo usa per liberare. */
+  id: string | null;
+}
+
+/**
+ * Conta gli sconti del mese e scrive quello di questa persona nello stesso
+ * istante, sotto il lucchetto del codice. `decidi` riceve il conteggio e dice
+ * se lo sconto va concesso (la regola e' `scontoInvitoAnnuale`, pura): come
+ * nella corsa 1, la decisione resta dove ha le prove ma viene presa dentro il
+ * lucchetto. Guasto → niente sconto, niente riga.
+ */
+export const prenotaScontoInvito = async (
+  codice: string,
+  userId: string,
+  decidi: (scontiGiaUsatiQuestoMese: number) => boolean,
+): Promise<PrenotazioneSconto> => {
+  const c = normalizzaCodice(codice);
+  if (!c) return { concesso: false, id: null };
+  try {
+    const connessione = await getDbTx();
+    return await connessione.transaction(async (tx) => {
+      await tx.execute(sql`
+        SELECT pg_advisory_xact_lock(hashtext(${chiaveLucchettoInvito(c)}))
+      `);
+      const usati = Number(
+        rowsOf(await tx.execute(sql`
+          SELECT COUNT(*)::int AS "n" FROM "premio_sconto"
+          WHERE "codice" = ${c}
+            AND "at" >= date_trunc('month', now())
+        `))[0]?.n ?? 0,
+      );
+      if (!decidi(usati)) return { concesso: false, id: null };
+      const id = crypto.randomUUID();
+      const r = await tx.execute(sql`
+        INSERT INTO "premio_sconto" ("id", "codice", "userId")
+        VALUES (${id}, ${c}, ${userId})
+        ON CONFLICT ("userId") DO NOTHING
+        RETURNING "id"
+      `);
+      // Zero righe: questa persona ha gia' avuto il suo sconto (indice unico).
+      return rowsOf(r).length > 0 ? { concesso: true, id } : { concesso: false, id: null };
+    });
+  } catch {
+    return { concesso: false, id: null };
+  }
+};
+
+/**
+ * La cassa e' scaduta o il buono non e' nato: la riga si toglie e lo slot del
+ * mese torna al codice. Per id, cosi' non si puo' toccare la riga di un altro.
+ */
+export const annullaPrenotazioneSconto = async (
+  id: string | null | undefined,
+): Promise<boolean> => {
+  if (!id) return false;
+  try {
+    const connessione = await getDbTx();
+    const r = await connessione.execute(sql`
+      DELETE FROM "premio_sconto" WHERE "id" = ${id} RETURNING "id"
+    `);
+    return rowsOf(r).length > 0;
+  } catch {
+    return false;
+  }
+};
+
 /**
  * Toglie il premio quando il pagamento **torna indietro** — rimborso o
  * contestazione della carta.
