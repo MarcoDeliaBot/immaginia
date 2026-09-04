@@ -20,7 +20,7 @@ const EDITOR = FILE("src/features/editor/components/editor.tsx");
 const FOOTER = FILE("src/features/editor/components/footer.tsx");
 
 // Per ogni chiave d'effetto: la stringa che DEVE stare nella sorgente dichiarata.
-const AGGANCI: Record<string, { fonte: string; prova: string }> = {
+const AGGANCI: Record<string, { tasti: string; fonte: string; prova: string }> = {
   "scorciatoie.apri": { tasti: "?", fonte: "hotkeys", prova: 'event.key === "?"' },
   "scorciatoie.annulla": { tasti: "Ctrl+Z", fonte: "hotkeys", prova: 'event.key.toLowerCase() === "z"' },
   "scorciatoie.ripeti": { tasti: "Ctrl+Shift+Z", fonte: "hotkeys", prova: 'event.key === "y"' },
