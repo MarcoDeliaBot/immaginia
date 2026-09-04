@@ -2888,4 +2888,11 @@ export const ro: Record<TranslationKey, string> = {
   "ospite.spento": "Editarea partajată nu este disponibilă momentan.",
   "ospite.pianoRichiesto": "Planul proprietarului proiectului nu permite editarea partajată momentan.",
   "ospite.registrati": "Creează un cont gratuit pentru a-ți salva propriile proiecte.",
+  "moderazione.appello.titolo": "Crezi că e o greșeală? Depune contestație",
+  "moderazione.appello.action": "Depune contestație",
+  "moderazione.appello.messaggio": "Spune de ce crezi că e o greșeală",
+  "moderazione.appello.invia": "Trimite contestația",
+  "moderazione.appello.ricevuto": "Contestație primită pe {data}. Îți răspundem.",
+  "moderazione.appello.giaAperto": "Ai deja o contestație deschisă",
+  "moderazione.appello.errore": "Contestația nu s-a trimis: încearcă din nou",
 };

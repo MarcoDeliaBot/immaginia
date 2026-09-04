@@ -2888,4 +2888,11 @@ export const mt: Record<TranslationKey, string> = {
   "ospite.spento": "L-editjar kondiviż mhux disponibbli bħalissa.",
   "ospite.pianoRichiesto": "Il-pjan tas-sid tal-proġett ma jippermettix editjar kondiviż bħalissa.",
   "ospite.registrati": "Oħloq kont b'xejn biex issalva l-proġetti tiegħek.",
+  "moderazione.appello.titolo": "Tħoss li dan hu żball? Appella",
+  "moderazione.appello.action": "Appella",
+  "moderazione.appello.messaggio": "Għidilna għaliex tħoss li dan hu żball",
+  "moderazione.appello.invia": "Ibgħat l-appell",
+  "moderazione.appello.ricevuto": "L-appell irċevut fis-{data}. Nerġgħu nieħdu ħsiebek.",
+  "moderazione.appello.giaAperto": "Għandek diġà appell miftuħ",
+  "moderazione.appello.errore": "L-appell ma tbagħtex: erġa' ipprova",
 };

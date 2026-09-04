@@ -2888,4 +2888,11 @@ export const et: Record<TranslationKey, string> = {
   "ospite.spento": "Jagatud muutmine pole praegu saadaval.",
   "ospite.pianoRichiesto": "Projekti omaniku pakett ei luba praegu jagatud muutmist.",
   "ospite.registrati": "Loo tasuta konto, et salvestada oma projekte.",
+  "moderazione.appello.titolo": "Arvad, et see on viga? Esita apell",
+  "moderazione.appello.action": "Esita apell",
+  "moderazione.appello.messaggio": "Kirjuta, miks sa arvad, et see on viga",
+  "moderazione.appello.invia": "Saada apell",
+  "moderazione.appello.ricevuto": "Apell vastu võetud {data}. Vastame.",
+  "moderazione.appello.giaAperto": "Sul on juba avatud apell",
+  "moderazione.appello.errore": "Apelli ei saadetud: proovi uuesti",
 };

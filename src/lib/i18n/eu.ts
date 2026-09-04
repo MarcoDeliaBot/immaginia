@@ -2888,4 +2888,11 @@ export const eu: Record<TranslationKey, string> = {
   "ospite.spento": "Edizio partekatua ez dago erabilgarri une honetan.",
   "ospite.pianoRichiesto": "Proiektuaren jabearen planak ez du edizio partekatua onartzen une honetan.",
   "ospite.registrati": "Sortu doako kontu bat zure proiektuak gordetzeko.",
+  "moderazione.appello.titolo": "Errorea dela uste duzu? Errekurritu",
+  "moderazione.appello.action": "Errekurritu",
+  "moderazione.appello.messaggio": "Azaldu zergatik uste duzun errorea den",
+  "moderazione.appello.invia": "Bidali errekurtsoa",
+  "moderazione.appello.ricevuto": "Errekurtsoa jaso da {data}. Erantzungo dizuegu.",
+  "moderazione.appello.giaAperto": "Irekita duzun errekurtso bat duzu dagoeneko",
+  "moderazione.appello.errore": "Errekurtsoa ez da bidali: saiatu berriro",
 };

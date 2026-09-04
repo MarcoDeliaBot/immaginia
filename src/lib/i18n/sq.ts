@@ -2885,4 +2885,11 @@ export const sq: Record<TranslationKey, string> = {
   "ospite.spento": "Modifikimi i përbashkët nuk është i disponueshëm tani.",
   "ospite.pianoRichiesto": "Plani i pronarit të projektit nuk lejon modifikimin e përbashkët për momentin.",
   "ospite.registrati": "Krijo një llogari falas për të ruajtur projektet e tua.",
+  "moderazione.appello.titolo": "Mendoni se është gabim? Bëni ankesë",
+  "moderazione.appello.action": "Bëni ankesë",
+  "moderazione.appello.messaggio": "Tregoni pse mendoni se është gabim",
+  "moderazione.appello.invia": "Dërgo ankesën",
+  "moderazione.appello.ricevuto": "Ankesa u mor më {data}. Do t'ju përgjigjemi.",
+  "moderazione.appello.giaAperto": "Ke tashmë një ankesë të hapur",
+  "moderazione.appello.errore": "Ankesa nuk u dërgua: provo përsëri",
 };

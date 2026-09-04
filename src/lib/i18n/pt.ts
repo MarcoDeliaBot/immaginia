@@ -2888,4 +2888,11 @@ export const pt: Record<TranslationKey, string> = {
   "ospite.spento": "A edição partilhada não está disponível neste momento.",
   "ospite.pianoRichiesto": "O plano do proprietário do projeto não permite a edição partilhada neste momento.",
   "ospite.registrati": "Cria uma conta gratuita para guardar os teus projetos.",
+  "moderazione.appello.titolo": "Achas que é um erro? Faz apelação",
+  "moderazione.appello.action": "Fazer apelação",
+  "moderazione.appello.messaggio": "Conta-nos porque achas que é um erro",
+  "moderazione.appello.invia": "Enviar apelação",
+  "moderazione.appello.ricevuto": "Apelação recebida a {data}. Vamos responder-te.",
+  "moderazione.appello.giaAperto": "Já tens uma apelação aberta",
+  "moderazione.appello.errore": "A apelação não partiu: tenta outra vez",
 };

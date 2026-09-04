@@ -2895,4 +2895,11 @@ export const ja: Record<TranslationKey, string> = {
   "ospite.spento": "共同編集は現在利用できません。",
   "ospite.pianoRichiesto": "プロジェクト所有者のプランでは現在、共同編集は許可されていません。",
   "ospite.registrati": "無料アカウントを作成して、自分のプロジェクトを保存しましょう。",
+  "moderazione.appello.titolo": "間違いだと思いますか？申し立てましょう",
+  "moderazione.appello.action": "申し立てる",
+  "moderazione.appello.messaggio": "間違いだと思う理由を書いてください",
+  "moderazione.appello.invia": "申し立てを送信",
+  "moderazione.appello.ricevuto": "{data}に申し立てを受け取りました。後ほどお返事します。",
+  "moderazione.appello.giaAperto": "すでに開いている申し立てがあります",
+  "moderazione.appello.errore": "申し立てを送信できませんでした：もう一度お試しください",
 };

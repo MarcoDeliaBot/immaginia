@@ -2888,4 +2888,11 @@ export const el: Record<TranslationKey, string> = {
   "ospite.spento": "Η κοινή επεξεργασία δεν είναι διαθέσιμη αυτήν τη στιγμή.",
   "ospite.pianoRichiesto": "Το πλάνο του ιδιοκτήτη του έργου δεν επιτρέπει κοινή επεξεργασία αυτήν τη στιγμή.",
   "ospite.registrati": "Δημιουργήστε δωρεάν λογαριασμό για να αποθηκεύετε τα δικά σας έργα.",
+  "moderazione.appello.titolo": "Νομίζεις ότι είναι λάθος; Κάνε ένσταση",
+  "moderazione.appello.action": "Κάνε ένσταση",
+  "moderazione.appello.messaggio": "Πες γιατί νομίζεις ότι είναι λάθος",
+  "moderazione.appello.invia": "Στείλε την ένσταση",
+  "moderazione.appello.ricevuto": "Η ένσταση ελήφθη στις {data}. Θα απαντήσουμε.",
+  "moderazione.appello.giaAperto": "Έχεις ήδη ανοιχτή ένσταση",
+  "moderazione.appello.errore": "Η ένσταση δεν στάλθηκε: δοκίμασε ξανά",
 };

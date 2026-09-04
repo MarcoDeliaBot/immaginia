@@ -2888,4 +2888,11 @@ export const hu: Record<TranslationKey, string> = {
   "ospite.spento": "A közös szerkesztés jelenleg nem érhető el.",
   "ospite.pianoRichiesto": "A projekt tulajdonosának csomagja jelenleg nem engedi a közös szerkesztést.",
   "ospite.registrati": "Hozz létre ingyenes fiókot a saját projektjeid mentéséhez.",
+  "moderazione.appello.titolo": "Szerinted hiba? Fellebbezz",
+  "moderazione.appello.action": "Fellebbezés",
+  "moderazione.appello.messaggio": "Írd meg, miért gondolod, hogy hiba",
+  "moderazione.appello.invia": "Fellebbezés elküldése",
+  "moderazione.appello.ricevuto": "Fellebbezés megérkezett: {data}. Válaszolunk.",
+  "moderazione.appello.giaAperto": "Már van nyitott fellebbezésed",
+  "moderazione.appello.errore": "A fellebbezés nem ment el: próbáld újra",
 };
