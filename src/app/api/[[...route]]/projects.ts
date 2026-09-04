@@ -5,7 +5,9 @@ import { getAuthUser, verifyAuth } from "@hono/auth-js";
 import { zValidator } from "@hono/zod-validator";
 
 import { db } from "@/db/drizzle";
-import { projects, projectsInsertSchema } from "@/db/schema";
+import { projectVersions, projects, projectsInsertSchema } from "@/db/schema";
+import { consumeRateLimitCondiviso } from "@/lib/rate-limit-condiviso";
+import { getDbTx } from "@/db/drizzle-tx";
 import { logActivity } from "@/lib/activity";
 import { BUILTIN_TEMPLATES } from "@/features/editor/data/builtin-templates";
 import { puoUsareIlPro } from "@/lib/server/abbonamento";
@@ -733,6 +735,149 @@ const app = new Hono()
         })),
         nextPage: data.length === limit ? page + 1 : null,
       });
+    },
+  )
+  // ── LE VERSIONI (voce nuova, abilita la 141): lista, lettura, istantanea ──
+  // La tavola `project_version` esisteva già ed era scritta solo dal flusso
+  // di collaborazione; qui nascono le tre rotte che la rendono leggibile.
+  // ⚠️ La lista NON porta il `json`: è il campo pesante (la lezione
+  // dell'egress del 26/7 sta scritta sopra `projectOps`), e a un elenco non
+  // serve. ⚠️ Le guardie sono la clausola di proprietà COPIATA TESTUALMENTE
+  // da PATCH/DELETE (non esiste una funzione riusabile in questo file:
+  // doppione dichiarato, come da lettera).
+  .get(
+    "/:id/versioni",
+    verifyAuth(),
+    zValidator("param", z.object({ id: z.string() })),
+    async (c) => {
+      const auth = c.get("authUser");
+      const { id } = c.req.valid("param");
+      if (!auth.token?.id) return c.json({ error: "Unauthorized" }, 401);
+
+      const suo = await db
+        .select({ id: projects.id })
+        .from(projects)
+        .where(and(eq(projects.id, id), eq(projects.userId, auth.token.id)))
+        .limit(1);
+      if (suo.length === 0) return c.json({ error: "Not found" }, 404);
+
+      const data = await db
+        .select({
+          id: projectVersions.id,
+          name: projectVersions.name,
+          createdAt: projectVersions.createdAt,
+          thumbnailUrl: projectVersions.thumbnailUrl,
+          width: projectVersions.width,
+          height: projectVersions.height,
+        })
+        .from(projectVersions)
+        .where(eq(projectVersions.projectId, id))
+        .orderBy(desc(projectVersions.createdAt))
+        .limit(50);
+      return c.json({ data });
+    },
+  )
+  .get(
+    "/:id/versioni/:vid",
+    verifyAuth(),
+    zValidator(
+      "param",
+      z.object({ id: z.string(), vid: z.string() }),
+    ),
+    async (c) => {
+      const auth = c.get("authUser");
+      const { id, vid } = c.req.valid("param");
+      if (!auth.token?.id) return c.json({ error: "Unauthorized" }, 401);
+
+      const suo = await db
+        .select({ id: projects.id })
+        .from(projects)
+        .where(and(eq(projects.id, id), eq(projects.userId, auth.token.id)))
+        .limit(1);
+      if (suo.length === 0) return c.json({ error: "Not found" }, 404);
+
+      // ⚠️ Il where controlla ENTRAMBI gli id: una versione di un altro
+      // progetto non esiste qui, anche se qualcuno ne indovina l'id.
+      const riga = await db
+        .select()
+        .from(projectVersions)
+        .where(
+          and(eq(projectVersions.id, vid), eq(projectVersions.projectId, id)),
+        )
+        .limit(1);
+      if (riga.length === 0) return c.json({ error: "Not found" }, 404);
+      return c.json({ data: riga[0] });
+    },
+  )
+  .post(
+    "/:id/versioni",
+    verifyAuth(),
+    zValidator("param", z.object({ id: z.string() })),
+    zValidator(
+      "json",
+      z.object({ name: z.string().trim().min(1).max(80) }),
+    ),
+    async (c) => {
+      const auth = c.get("authUser");
+      const { id } = c.req.valid("param");
+      const { name } = c.req.valid("json");
+      if (!auth.token?.id) return c.json({ error: "Unauthorized" }, 401);
+
+      // Freno di prodotto: 30 istantanee al minuto per utente (condiviso,
+      // voce 10 tranche 0 — lo stesso getDb di contatti.ts).
+      const freno = await consumeRateLimitCondiviso(
+        `versioni:\${auth.token.id}`,
+        30,
+        60_000,
+        getDbTx,
+      );
+      if (!freno.allowed) {
+        c.header("Retry-After", String(freno.retryAfter));
+        return c.json({ error: "rate-limit", retryAfter: freno.retryAfter }, 429);
+      }
+
+      // ⚠️ Il json, le dimensioni e la miniatura arrivano DAL DATABASE, non
+      // dal corpo: una istantanea fotografa ciò che è salvato, e un client
+      // non può salvare un documento diverso da quello che il server conosce.
+      const [progetto] = await db
+        .select({
+          json: projects.json,
+          width: projects.width,
+          height: projects.height,
+          thumbnailUrl: projects.thumbnailUrl,
+        })
+        .from(projects)
+        .where(and(eq(projects.id, id), eq(projects.userId, auth.token.id)))
+        .limit(1);
+      if (!progetto) return c.json({ error: "Not found" }, 404);
+
+      // Tetto di PRODOTTO (non di cancello): 100 versioni per progetto.
+      const [conto] = await db
+        .select({ n: sql`count(*)::int` })
+        .from(projectVersions)
+        .where(eq(projectVersions.projectId, id));
+      if (Number(conto?.n ?? 0) >= 100) {
+        return c.json({ error: "troppe-versioni" }, 409);
+      }
+
+      const [creata] = await db
+        .insert(projectVersions)
+        .values({
+          projectId: id,
+          userId: auth.token.id,
+          name,
+          json: progetto.json,
+          width: progetto.width,
+          height: progetto.height,
+          thumbnailUrl: progetto.thumbnailUrl,
+          createdAt: new Date(),
+        })
+        .returning({
+          id: projectVersions.id,
+          name: projectVersions.name,
+          createdAt: projectVersions.createdAt,
+        });
+      return c.json({ data: creata }, 201);
     },
   )
   .patch(
