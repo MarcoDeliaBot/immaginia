@@ -189,9 +189,14 @@ describe("rate limit publish (#272 · M1)", () => {
     const fine = sorgente.indexOf(".delete(", inizio);
     assert.ok(inizio > 0 && fine > inizio, "la rotta di pubblicazione esiste");
     const handler = sorgente.slice(inizio, fine);
-    assert.ok(
-      handler.includes('socialMutationLimit("publish"'),
-      "publish ha il freno sullo stampo delle altre mutazioni",
+    // ⚠️ CONTEGGIO, non presenza (incarico 90): un freno chiamato DUE volte
+    // consuma due gettoni a pubblicazione — `includes` passava con una o due.
+    // La rotta deve chiamare il freno ESATTAMENTE una volta.
+    const occorrenze = handler.split('socialMutationLimit("publish"').length - 1;
+    assert.strictEqual(
+      occorrenze,
+      1,
+      `publish chiama il freno esattamente una volta (trovate: ${occorrenze})`,
     );
     assert.ok(handler.includes(", 429)"), "e risponde 429 quando scatta");
     // l'invariante che avrebbe fatto trovare M1 da sola: OGNI mutazione
