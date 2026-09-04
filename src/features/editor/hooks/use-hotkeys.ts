@@ -33,7 +33,7 @@ interface UseHotkeysProps {
   paste: () => void;
 }
 
-const isLocked = (o: fabric.Object) => !o.locked;
+const isLocked = (o: fabric.Object) => !!o.locked;
 
 export const useHotkeys = ({ canvas, undo, redo, save, copy, paste }: UseHotkeysProps) => {
   // VOCE 293 tranche 0: il Canc non cancella gli elementi Pro di chi non paga.

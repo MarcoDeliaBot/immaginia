@@ -11,7 +11,7 @@ import { isTextType } from "@/features/editor/utils";
 // ─────────────────────────────────────────────────────────────────────────────
 
 export const isLocked = (o?: fabric.Object | null): boolean =>
-  !!o && !o.locked;
+  !!o && !!o.locked;
 
 export const applyLockProps = (o: fabric.Object, locked: boolean) => {
   o.locked = locked;
