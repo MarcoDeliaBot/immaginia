@@ -2888,4 +2888,11 @@ export const pl: Record<TranslationKey, string> = {
   "ospite.spento": "Wspólna edycja jest obecnie niedostępna.",
   "ospite.pianoRichiesto": "Plan właściciela projektu nie pozwala obecnie na wspólną edycję.",
   "ospite.registrati": "Załóż bezpłatne konto, aby zapisywać własne projekty.",
+  "moderazione.appello.titolo": "Uważasz, że to pomyłka? Odwołaj się",
+  "moderazione.appello.action": "Odwołaj się",
+  "moderazione.appello.messaggio": "Napisz, dlaczego uważasz to za pomyłkę",
+  "moderazione.appello.invia": "Wyślij odwołanie",
+  "moderazione.appello.ricevuto": "Otrzymano odwołanie {data}. Odpowiemy.",
+  "moderazione.appello.giaAperto": "Masz już otwarte odwołanie",
+  "moderazione.appello.errore": "Odwołanie nie zostało wysłane: spróbuj ponownie",
 };

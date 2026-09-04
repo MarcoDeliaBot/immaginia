@@ -2888,4 +2888,11 @@ export const lv: Record<TranslationKey, string> = {
   "ospite.spento": "Kopīga rediģēšana pašlaik nav pieejama.",
   "ospite.pianoRichiesto": "Projekta īpašnieka plāns pašlaik neatļauj kopīgu rediģēšanu.",
   "ospite.registrati": "Izveidojiet bezmaksas kontu, lai saglabātu savus projektus.",
+  "moderazione.appello.titolo": "Uzskati, ka tas ir kļūda? Iesniedz apelāciju",
+  "moderazione.appello.action": "Iesniedz apelāciju",
+  "moderazione.appello.messaggio": "Pastāsti, kāpēc uzskati, ka tas ir kļūda",
+  "moderazione.appello.invia": "Nosūtīt apelāciju",
+  "moderazione.appello.ricevuto": "Apelācija saņemta {data}. Atbildēsim.",
+  "moderazione.appello.giaAperto": "Tev jau ir atvērta apelācija",
+  "moderazione.appello.errore": "Apelācija netika nosūtīta: mēģini vēlreiz",
 };

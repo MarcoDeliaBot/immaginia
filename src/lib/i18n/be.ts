@@ -2888,4 +2888,11 @@ export const be: Record<TranslationKey, string> = {
   "ospite.spento": "Сумеснае рэдагаванне зараз недаступна.",
   "ospite.pianoRichiesto": "План уладальніка праекта зараз не дазваляе сумеснае рэдагаванне.",
   "ospite.registrati": "Стварыце бясплатны ўліковы запіс, каб захоўваць свае праекты.",
+  "moderazione.appello.titolo": "Думаеш, гэта памылка? Падай апеляцыю",
+  "moderazione.appello.action": "Падаць апеляцыю",
+  "moderazione.appello.messaggio": "Раскажы, чаму лічыш гэта памылкай",
+  "moderazione.appello.invia": "Даслаць апеляцыю",
+  "moderazione.appello.ricevuto": "Апеляцыя атрымана {data}. Мы адкажам.",
+  "moderazione.appello.giaAperto": "У тебя ўжо ёсць адкрытая апеляцыя",
+  "moderazione.appello.errore": "Апеляцыя не дасланая: паспрабуй яшчэ раз",
 };

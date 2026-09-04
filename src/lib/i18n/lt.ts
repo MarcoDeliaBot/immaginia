@@ -2888,4 +2888,11 @@ export const lt: Record<TranslationKey, string> = {
   "ospite.spento": "Bendras redagavimas šiuo metu negalimas.",
   "ospite.pianoRichiesto": "Projekto savininko planas šiuo metu neleidžia bendro redagavimo.",
   "ospite.registrati": "Susikurkite nemokamą paskyrą ir išsaugokite savo projektus.",
+  "moderazione.appello.titolo": "Manai, kad tai klaida? Pateik apeliaciją",
+  "moderazione.appello.action": "Pateik apeliaciją",
+  "moderazione.appello.messaggio": "Pasakyk, kodėl manai, kad tai klaida",
+  "moderazione.appello.invia": "Siųsti apeliaciją",
+  "moderazione.appello.ricevuto": "Apeliacija gauta {data}. Atsakysime.",
+  "moderazione.appello.giaAperto": "Jau turi atvirą apeliaciją",
+  "moderazione.appello.errore": "Apeliacija neišsiųsta: pabandyk dar kartą",
 };

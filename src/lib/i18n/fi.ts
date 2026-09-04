@@ -2888,4 +2888,11 @@ export const fi: Record<TranslationKey, string> = {
   "ospite.spento": "Jaettu muokkaus ei ole juuri nyt käytettävissä.",
   "ospite.pianoRichiesto": "Projektin omistajan tilaus ei salli jaettua muokkausta tällä hetkellä.",
   "ospite.registrati": "Luo ilmainen tili tallentaaksesi omat projektisi.",
+  "moderazione.appello.titolo": "Pidätkö tätä virheenä? Tee valitus",
+  "moderazione.appello.action": "Tee valitus",
+  "moderazione.appello.messaggio": "Kerro, miksi pidät tätä virheenä",
+  "moderazione.appello.invia": "Lähetä valitus",
+  "moderazione.appello.ricevuto": "Valitus vastaanotettu {data}. Vastaamme.",
+  "moderazione.appello.giaAperto": "Sinulla on jo avoin valitus",
+  "moderazione.appello.errore": "Valitusta ei lähetetty: yritä uudelleen",
 };

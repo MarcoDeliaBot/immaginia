@@ -2888,4 +2888,11 @@ export const cs: Record<TranslationKey, string> = {
   "ospite.spento": "Sdílené úpravy nyní nejsou k dispozici.",
   "ospite.pianoRichiesto": "Plán vlastníka projektu momentálně sdílené úpravy neumožňuje.",
   "ospite.registrati": "Vytvořte si bezplatný účet a ukládejte vlastní projekty.",
+  "moderazione.appello.titolo": "Myslíš, že jde o omyl? Odvol se",
+  "moderazione.appello.action": "Odvolat se",
+  "moderazione.appello.messaggio": "Napiš, proč si myslíš, že jde o omyl",
+  "moderazione.appello.invia": "Odeslat odvolání",
+  "moderazione.appello.ricevuto": "Odvolání přijato {data}. Ozveme se.",
+  "moderazione.appello.giaAperto": "Už máš otevřené odvolání",
+  "moderazione.appello.errore": "Odvolání se neposlalo: zkus to znovu",
 };

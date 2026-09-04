@@ -2888,4 +2888,11 @@ export const nl: Record<TranslationKey, string> = {
   "ospite.spento": "Gedeeld bewerken is momenteel niet beschikbaar.",
   "ospite.pianoRichiesto": "Het abonnement van de projecteigenaar staat gedeeld bewerken momenteel niet toe.",
   "ospite.registrati": "Maak een gratis account om je eigen projecten op te slaan.",
+  "moderazione.appello.titolo": "Vind je dit een fout? Dien bezwaar in",
+  "moderazione.appello.action": "Bezwaar maken",
+  "moderazione.appello.messaggio": "Vertel waarom je denkt dat dit een fout is",
+  "moderazione.appello.invia": "Bezwaar versturen",
+  "moderazione.appello.ricevuto": "Bezwaar ontvangen op {data}. We reageren.",
+  "moderazione.appello.giaAperto": "Je hebt al een open bezwaar",
+  "moderazione.appello.errore": "Het bezwaar is niet verzonden: probeer het opnieuw",
 };

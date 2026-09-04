@@ -2888,4 +2888,11 @@ export const hr: Record<TranslationKey, string> = {
   "ospite.spento": "Zajedničko uređivanje trenutno nije dostupno.",
   "ospite.pianoRichiesto": "Plan vlasnika projekta trenutno ne dopušta zajedničko uređivanje.",
   "ospite.registrati": "Otvori besplatan račun i spremaj vlastite projekte.",
+  "moderazione.appello.titolo": "Misliš da je greška? Uloži žalbu",
+  "moderazione.appello.action": "Uloži žalbu",
+  "moderazione.appello.messaggio": "Reci zašto misliš da je greška",
+  "moderazione.appello.invia": "Pošalji žalbu",
+  "moderazione.appello.ricevuto": "Žalba primljena {data}. Odgovorit ćemo.",
+  "moderazione.appello.giaAperto": "Već imaš otvorenu žalbu",
+  "moderazione.appello.errore": "Žalba nije poslana: pokušaj ponovno",
 };

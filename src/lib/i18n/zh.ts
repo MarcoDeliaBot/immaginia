@@ -2895,4 +2895,11 @@ export const zh: Record<TranslationKey, string> = {
   "ospite.spento": "共享编辑目前不可用。",
   "ospite.pianoRichiesto": "项目所有者的套餐目前不允许共享编辑。",
   "ospite.registrati": "创建免费账户以保存你自己的项目。",
+  "moderazione.appello.titolo": "觉得这是个错误？提出申诉",
+  "moderazione.appello.action": "提出申诉",
+  "moderazione.appello.messaggio": "告诉我们为什么你觉得这是个错误",
+  "moderazione.appello.invia": "发送申诉",
+  "moderazione.appello.ricevuto": "已于{data}收到申诉。我们会回复你。",
+  "moderazione.appello.giaAperto": "你已有一个进行中的申诉",
+  "moderazione.appello.errore": "申诉未发送：请重试",
 };

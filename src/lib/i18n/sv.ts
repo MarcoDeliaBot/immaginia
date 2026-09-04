@@ -2888,4 +2888,11 @@ export const sv: Record<TranslationKey, string> = {
   "ospite.spento": "Delad redigering är inte tillgänglig just nu.",
   "ospite.pianoRichiesto": "Projektägarens plan tillåter inte delad redigering just nu.",
   "ospite.registrati": "Skapa ett gratis konto för att spara dina egna projekt.",
+  "moderazione.appello.titolo": "Tycker du att det är fel? Överklaga",
+  "moderazione.appello.action": "Överklaga",
+  "moderazione.appello.messaggio": "Berätta varför du tycker att det är fel",
+  "moderazione.appello.invia": "Skicka överklagandet",
+  "moderazione.appello.ricevuto": "Överklagande mottaget {data}. Vi svarar.",
+  "moderazione.appello.giaAperto": "Du har redan ett öppet överklagande",
+  "moderazione.appello.errore": "Överklagandet skickades inte: försök igen",
 };

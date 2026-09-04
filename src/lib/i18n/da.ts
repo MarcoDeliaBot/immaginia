@@ -2888,4 +2888,11 @@ export const da: Record<TranslationKey, string> = {
   "ospite.spento": "Delt redigering er ikke tilgængelig lige nu.",
   "ospite.pianoRichiesto": "Projektejerens plan tillader ikke delt redigering lige nu.",
   "ospite.registrati": "Opret en gratis konto for at gemme dine egne projekter.",
+  "moderazione.appello.titolo": "Synes du, det er en fejl? Gør indsigelse",
+  "moderazione.appello.action": "Gør indsigelse",
+  "moderazione.appello.messaggio": "Fortæl, hvorfor du synes, det er en fejl",
+  "moderazione.appello.invia": "Send indsigelsen",
+  "moderazione.appello.ricevuto": "Indsigelse modtaget {data}. Vi svarer.",
+  "moderazione.appello.giaAperto": "Du har allerede en åben indsigelse",
+  "moderazione.appello.errore": "Indsigelsen blev ikke sendt: prøv igen",
 };

@@ -2888,4 +2888,11 @@ export const ga: Record<TranslationKey, string> = {
   "ospite.spento": "Níl eagarthóireacht roinnte ar fáil faoi láthair.",
   "ospite.pianoRichiesto": "Ní cheadaíonn plean úinéir an tionscadail eagarthóireacht roinnte faoi láthair.",
   "ospite.registrati": "Cruthaigh cuntas saor in aisce chun do thionscadail féin a shábháil.",
+  "moderazione.appello.titolo": "Measann tú gur earráid é? Déan achomharc",
+  "moderazione.appello.action": "Déan achomharc",
+  "moderazione.appello.messaggio": "Inis dúinn cén fáth a mheasann tú gur earráid é",
+  "moderazione.appello.invia": "Seol an achomharc",
+  "moderazione.appello.ricevuto": "Fuarthas an achomharc {data}. Beidh freagra againn.",
+  "moderazione.appello.giaAperto": "Tá achomharc oscailte agat cheana",
+  "moderazione.appello.errore": "Níor seoladh an t-achomharc: bain triail eile as",
 };

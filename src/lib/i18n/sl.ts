@@ -2888,4 +2888,11 @@ export const sl: Record<TranslationKey, string> = {
   "ospite.spento": "Skupno urejanje trenutno ni na voljo.",
   "ospite.pianoRichiesto": "Paket lastnika projekta trenutno ne omogoča skupnega urejanja.",
   "ospite.registrati": "Ustvari brezplačen račun in shrani svoje projekte.",
+  "moderazione.appello.titolo": "Meniš, da je to napaka? Uveljavi pritožbo",
+  "moderazione.appello.action": "Uveljavi pritožbo",
+  "moderazione.appello.messaggio": "Povej, zakaj meniš, da je to napaka",
+  "moderazione.appello.invia": "Pošlji pritožbo",
+  "moderazione.appello.ricevuto": "Pritožba prejeta {data}. Odgovorili bomo.",
+  "moderazione.appello.giaAperto": "Že imaš odprto pritožbo",
+  "moderazione.appello.errore": "Pritožba ni bila poslana: poskusi znova",
 };

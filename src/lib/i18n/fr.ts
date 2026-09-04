@@ -2885,4 +2885,11 @@ export const fr: Record<TranslationKey, string> = {
   "ospite.spento": "La modification partagée n'est pas disponible pour le moment.",
   "ospite.pianoRichiesto": "L'abonnement du propriétaire du projet ne permet pas la modification partagée pour le moment.",
   "ospite.registrati": "Créez un compte gratuit pour enregistrer vos propres projets.",
+  "moderazione.appello.titolo": "Tu penses que c'est une erreur ? Fais appel",
+  "moderazione.appello.action": "Faire appel",
+  "moderazione.appello.messaggio": "Raconte pourquoi tu penses que c'est une erreur",
+  "moderazione.appello.invia": "Envoyer l'appel",
+  "moderazione.appello.ricevuto": "Appel reçu le {data}. On te répondra.",
+  "moderazione.appello.giaAperto": "Tu as déjà un appel ouvert",
+  "moderazione.appello.errore": "L'appel n'est pas parti : réessaie",
 };

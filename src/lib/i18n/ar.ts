@@ -2895,4 +2895,11 @@ export const ar: Record<TranslationKey, string> = {
   "ospite.spento": "التعديل المشترك غير متاح حاليًا.",
   "ospite.pianoRichiesto": "خطة مالك المشروع لا تسمح بالتعديل المشترك حاليًا.",
   "ospite.registrati": "أنشئ حسابًا مجانيًا لحفظ مشاريعك.",
+  "moderazione.appello.titolo": "تعتقد أن هذا خطأ؟ قدّم اعتراضًا",
+  "moderazione.appello.action": "قدّم اعتراضًا",
+  "moderazione.appello.messaggio": "أخبرنا لماذا تعتقد أن هذا خطأ",
+  "moderazione.appello.invia": "إرسال الاعتراض",
+  "moderazione.appello.ricevuto": "تم استلام الاعتراض في {data}. سنرد عليك.",
+  "moderazione.appello.giaAperto": "لديك اعتراض مفتوح بالفعل",
+  "moderazione.appello.errore": "لم يُرسل الاعتراض: حاول مرة أخرى",
 };

@@ -2885,4 +2885,11 @@ export const ru: Record<TranslationKey, string> = {
   "ospite.spento": "Совместное редактирование сейчас недоступно.",
   "ospite.pianoRichiesto": "Тариф владельца проекта сейчас не позволяет совместное редактирование.",
   "ospite.registrati": "Создайте бесплатный аккаунт, чтобы сохранять свои проекты.",
+  "moderazione.appello.titolo": "Думаешь, это ошибка? Подай апелляцию",
+  "moderazione.appello.action": "Подать апелляцию",
+  "moderazione.appello.messaggio": "Расскажи, почему считаешь это ошибкой",
+  "moderazione.appello.invia": "Отправить апелляцию",
+  "moderazione.appello.ricevuto": "Апелляция получена {data}. Мы ответим.",
+  "moderazione.appello.giaAperto": "У тебя уже есть открытая апелляция",
+  "moderazione.appello.errore": "Апелляция не отправилась: попробуй ещё раз",
 };

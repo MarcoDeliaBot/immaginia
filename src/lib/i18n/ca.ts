@@ -2888,4 +2888,11 @@ export const ca: Record<TranslationKey, string> = {
   "ospite.spento": "L'edició compartida no està disponible ara mateix.",
   "ospite.pianoRichiesto": "El pla del propietari del projecte no permet l'edició compartida ara mateix.",
   "ospite.registrati": "Crea un compte gratuït per desar els teus projectes.",
+  "moderazione.appello.titolo": "Penses que és un error? Fes recurs",
+  "moderazione.appello.action": "Fes recurs",
+  "moderazione.appello.messaggio": "Explica per què penses que és un error",
+  "moderazione.appello.invia": "Envia el recurs",
+  "moderazione.appello.ricevuto": "Recurs rebut el {data}. Et respondrem.",
+  "moderazione.appello.giaAperto": "Ja tens un recurs obert",
+  "moderazione.appello.errore": "El recurs no s'ha enviat: torna-ho a provar",
 };

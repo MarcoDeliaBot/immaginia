@@ -2888,4 +2888,11 @@ export const uk: Record<TranslationKey, string> = {
   "ospite.spento": "Спільне редагування зараз недоступне.",
   "ospite.pianoRichiesto": "План власника проєкту зараз не дозволяє спільне редагування.",
   "ospite.registrati": "Створіть безкоштовний обліковий запис, щоб зберігати власні проєкти.",
+  "moderazione.appello.titolo": "Думаєш, що це помилка? Подай апеляцію",
+  "moderazione.appello.action": "Подати апеляцію",
+  "moderazione.appello.messaggio": "Розкажи, чому вважаєш це помилкою",
+  "moderazione.appello.invia": "Надіслати апеляцію",
+  "moderazione.appello.ricevuto": "Апеляцію отримано {data}. Ми відповімо.",
+  "moderazione.appello.giaAperto": "У тебе вже є відкрита апеляція",
+  "moderazione.appello.errore": "Апеляція не надіслалася: спробуй ще раз",
 };

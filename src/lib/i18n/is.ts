@@ -2888,4 +2888,11 @@ export const is: Record<TranslationKey, string> = {
   "ospite.spento": "Sameiginleg breyting er ekki í boði núna.",
   "ospite.pianoRichiesto": "Áskrift eiganda verkefnisins leyfir ekki sameiginlega breytingu núna.",
   "ospite.registrati": "Búðu til ókeypis reikning til að vista eigin verkefni.",
+  "moderazione.appello.titolo": "Heldur þú að þetta sé mistök? Kærðu",
+  "moderazione.appello.action": "Kærðu",
+  "moderazione.appello.messaggio": "Segðu hvers vegna þú heldur að þetta sé mistök",
+  "moderazione.appello.invia": "Senda kæruna",
+  "moderazione.appello.ricevuto": "Kæra barst {data}. Við svarið.",
+  "moderazione.appello.giaAperto": "Þú hefur þegar opna kæru",
+  "moderazione.appello.errore": "Kæran komst ekki á framfæri: reyndu aftur",
 };
