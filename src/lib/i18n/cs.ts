@@ -2904,5 +2904,7 @@ export const cs: Record<TranslationKey, string> = {
   "scarica.qualita": "Kvalita",
   "scarica.pagine": "Strany",
   "scarica.pagine.aiuto": "např. 1, 3 — prázdné = všechny",
-  "scarica.descrizione": "Vyber formát, rozměr a kvalitu"
+  "scarica.descrizione": "Vyber formát, rozměr a kvalitu",
+  "notFound.titolo": "Tato stránka neexistuje",
+  "notFound.testo": "Odkaz může být starý nebo projekt byl stažen. Vrať se na domovskou stránku a tvoř dál.",
 };

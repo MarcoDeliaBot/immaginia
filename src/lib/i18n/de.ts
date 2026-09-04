@@ -2904,5 +2904,7 @@ export const de: Record<TranslationKey, string> = {
   "scarica.qualita": "Qualität",
   "scarica.pagine": "Seiten",
   "scarica.pagine.aiuto": "z. B. 1, 3 — leer = alle",
-  "scarica.descrizione": "Format, Größe und Qualität wählen"
+  "scarica.descrizione": "Format, Größe und Qualität wählen",
+  "notFound.titolo": "Diese Seite existiert nicht",
+  "notFound.testo": "Der Link ist vielleicht alt oder das Projekt wurde zurückgezogen. Zurück zur Startseite und weiter gestalten.",
 };

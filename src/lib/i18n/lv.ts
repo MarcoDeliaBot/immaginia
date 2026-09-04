@@ -2904,5 +2904,7 @@ export const lv: Record<TranslationKey, string> = {
   "scarica.qualita": "Kvalitāte",
   "scarica.pagine": "Lappuses",
   "scarica.pagine.aiuto": "piem. 1, 3 — tukšs = visas",
-  "scarica.descrizione": "Izvēlies formātu, izmēru un kvalitāti"
+  "scarica.descrizione": "Izvēlies formātu, izmēru un kvalitāti",
+  "notFound.titolo": "Šī lapa neeksistē",
+  "notFound.testo": "Saite var būt veca vai arī projektas tika atsaukts. Atgriezies sākumlapā un turpini radīt.",
 };

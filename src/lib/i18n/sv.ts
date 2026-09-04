@@ -2904,5 +2904,7 @@ export const sv: Record<TranslationKey, string> = {
   "scarica.qualita": "Kvalitet",
   "scarica.pagine": "Sidor",
   "scarica.pagine.aiuto": "t.ex. 1, 3 — tomt = alla",
-  "scarica.descrizione": "Välj format, storlek och kvalitet"
+  "scarica.descrizione": "Välj format, storlek och kvalitet",
+  "notFound.titolo": "Den här sidan finns inte",
+  "notFound.testo": "Länken kan vara gammal, eller så har projektet dragits tillbaka. Gå till startsidan och fortsätt skapa.",
 };

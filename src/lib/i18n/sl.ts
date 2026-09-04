@@ -2904,5 +2904,7 @@ export const sl: Record<TranslationKey, string> = {
   "scarica.qualita": "Kakovost",
   "scarica.pagine": "Strani",
   "scarica.pagine.aiuto": "npr. 1, 3 — prazno = vse",
-  "scarica.descrizione": "Izberi format, velikost in kakovost"
+  "scarica.descrizione": "Izberi format, velikost in kakovost",
+  "notFound.titolo": "Ta stran ne obstaja",
+  "notFound.testo": "Povezava je morda stara, ali je projekt umaknjen — vrni se domov in ustvarjaj naprej.",
 };

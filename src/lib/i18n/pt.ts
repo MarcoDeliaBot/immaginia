@@ -2904,5 +2904,7 @@ export const pt: Record<TranslationKey, string> = {
   "scarica.qualita": "Qualidade",
   "scarica.pagine": "Páginas",
   "scarica.pagine.aiuto": "ex. 1, 3 — vazio = todas",
-  "scarica.descrizione": "Escolha formato, tamanho e qualidade"
+  "scarica.descrizione": "Escolha formato, tamanho e qualidade",
+  "notFound.titolo": "Esta página não existe",
+  "notFound.testo": "O link pode estar antigo, ou o projeto foi retirado. Volte à página inicial e continue criando.",
 };

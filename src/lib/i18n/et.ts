@@ -2904,5 +2904,7 @@ export const et: Record<TranslationKey, string> = {
   "scarica.qualita": "Kvaliteet",
   "scarica.pagine": "Leheküljed",
   "scarica.pagine.aiuto": "nt 1, 3 — tühi = kõik",
-  "scarica.descrizione": "Vali vorming, suurus ja kvaliteet"
+  "scarica.descrizione": "Vali vorming, suurus ja kvaliteet",
+  "notFound.titolo": "Seda lehte pole olemas",
+  "notFound.testo": "Link võib olla vana või projekt on tagasi võetud. Mine avalehele ja jätka loomist.",
 };

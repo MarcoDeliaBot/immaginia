@@ -2904,5 +2904,7 @@ export const lt: Record<TranslationKey, string> = {
   "scarica.qualita": "Kokybė",
   "scarica.pagine": "Puslapiai",
   "scarica.pagine.aiuto": "pvz. 1, 3 — tuščia = visos",
-  "scarica.descrizione": "Pasirink formatą, dydį ir kokybę"
+  "scarica.descrizione": "Pasirink formatą, dydį ir kokybę",
+  "notFound.titolo": "Šis puslapis neegzistuoja",
+  "notFound.testo": "Nuoroda gali būti sena arba projektas buvo atšauktas. Grįžk į pradžią ir kurti toliau.",
 };

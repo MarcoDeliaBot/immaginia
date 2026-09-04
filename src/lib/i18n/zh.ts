@@ -2911,5 +2911,7 @@ export const zh: Record<TranslationKey, string> = {
   "scarica.qualita": "质量",
   "scarica.pagine": "页面",
   "scarica.pagine.aiuto": "例如 1, 3 — 留空 = 全部",
-  "scarica.descrizione": "选择格式、尺寸和质量"
+  "scarica.descrizione": "选择格式、尺寸和质量",
+  "notFound.titolo": "此页面不存在",
+  "notFound.testo": "链接可能已过期，或项目已被撤回。回到首页，继续创作。",
 };

@@ -2904,5 +2904,7 @@ export const fi: Record<TranslationKey, string> = {
   "scarica.qualita": "Laatu",
   "scarica.pagine": "Sivut",
   "scarica.pagine.aiuto": "esim. 1, 3 — tyhjä = kaikki",
-  "scarica.descrizione": "Valitse muoto, koko ja laatu"
+  "scarica.descrizione": "Valitse muoto, koko ja laatu",
+  "notFound.titolo": "Tätä sivua ei ole olemassa",
+  "notFound.testo": "Linkki voi olla vanha tai projekti on vedetty pois. Palaa etusivulle ja jatka luomista.",
 };

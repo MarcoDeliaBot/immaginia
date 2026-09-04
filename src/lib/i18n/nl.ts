@@ -2904,5 +2904,7 @@ export const nl: Record<TranslationKey, string> = {
   "scarica.qualita": "Kwaliteit",
   "scarica.pagine": "Pagina's",
   "scarica.pagine.aiuto": "bv. 1, 3 — leeg = alle",
-  "scarica.descrizione": "Kies formaat, grootte en kwaliteit"
+  "scarica.descrizione": "Kies formaat, grootte en kwaliteit",
+  "notFound.titolo": "Deze pagina bestaat niet",
+  "notFound.testo": "De link kan oud zijn of het project is ingetrokken. Terug naar de startpagina en blijf creëren.",
 };

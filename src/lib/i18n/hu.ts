@@ -2904,5 +2904,7 @@ export const hu: Record<TranslationKey, string> = {
   "scarica.qualita": "Minőség",
   "scarica.pagine": "Oldalak",
   "scarica.pagine.aiuto": "pl. 1, 3 — üres = mind",
-  "scarica.descrizione": "Válaszd meg a formátumot, méretet és minőséget"
+  "scarica.descrizione": "Válaszd meg a formátumot, méretet és minőséget",
+  "notFound.titolo": "Ez az oldal nem létezik",
+  "notFound.testo": "Lehet, hogy a link régi, vagy a projektet visszavonták. Térj vissza a kezdőlapra és alkoss tovább.",
 };

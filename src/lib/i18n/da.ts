@@ -2904,5 +2904,7 @@ export const da: Record<TranslationKey, string> = {
   "scarica.qualita": "Kvalitet",
   "scarica.pagine": "Sider",
   "scarica.pagine.aiuto": "f.eks. 1, 3 — tom = alle",
-  "scarica.descrizione": "Vælg format, størrelse og kvalitet"
+  "scarica.descrizione": "Vælg format, størrelse og kvalitet",
+  "notFound.titolo": "Denne side findes ikke",
+  "notFound.testo": "Linket kan være gammelt, eller projektet kan være trukket tilbage. Gå til forsiden og bliv ved med at skabe.",
 };

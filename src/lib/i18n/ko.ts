@@ -2911,5 +2911,7 @@ export const ko: Record<TranslationKey, string> = {
   "scarica.qualita": "품질",
   "scarica.pagine": "페이지",
   "scarica.pagine.aiuto": "예: 1, 3 — 비우면 전체",
-  "scarica.descrizione": "형식, 크기, 품질을 고르세요"
+  "scarica.descrizione": "형식, 크기, 품질을 고르세요",
+  "notFound.titolo": "이 페이지는 존재하지 않아요",
+  "notFound.testo": "링크가 오래되었거나 프로젝트가 철회되었을 수 있어요. 홈으로 돌아가 계속 만들어 보세요.",
 };

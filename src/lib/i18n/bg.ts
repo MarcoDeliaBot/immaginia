@@ -2904,5 +2904,7 @@ export const bg: Record<TranslationKey, string> = {
   "scarica.qualita": "Качество",
   "scarica.pagine": "Страници",
   "scarica.pagine.aiuto": "напр. 1, 3 — празно = всички",
-  "scarica.descrizione": "Избери формат, размер и качество"
+  "scarica.descrizione": "Избери формат, размер и качество",
+  "notFound.titolo": "Тази страница не съществува",
+  "notFound.testo": "Връзката може да е остаряла или проектът е бил оттеглен. Върни се у началото и продължи да създаваш.",
 };
