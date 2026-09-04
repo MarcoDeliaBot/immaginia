@@ -7,6 +7,12 @@ import { DashboardClient } from "../dashboard-client";
 import { TemplatesSection } from "../templates-section";
 import { DashboardFooterRow } from "../dashboard-footer-row";
 
+
+import type { Metadata } from "next";
+
+export const metadata: Metadata = { title: "Cestino · Immaginia" };
+
+
 // ─────────────────────────────────────────────────────────────────────────────
 // IL CESTINO HA UN PERCORSO SUO (6/8, difetto segnalato da un cliente).
 //

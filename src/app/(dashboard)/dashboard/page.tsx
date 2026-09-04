@@ -7,6 +7,12 @@ import { DashboardClient } from "../dashboard-client";
 import { TemplatesSection } from "../templates-section";
 import { DashboardFooterRow } from "../dashboard-footer-row";
 
+
+import type { Metadata } from "next";
+
+export const metadata: Metadata = { title: "Dashboard · Immaginia" };
+
+
 // ⚠️ `searchParams` SI LEGGE QUI, e non nel client (6/8, difetto di un cliente).
 // La voce «Cestino» della barra porta a `/dashboard?cestino=1`: e' una
 // navigazione morbida, che cambia la query e non rimonta niente. Un effetto nel

@@ -4,6 +4,12 @@ import { protectServer } from "@/features/auth/utils";
 
 import { SupportClient } from "./support-client";
 
+
+import type { Metadata } from "next";
+
+export const metadata: Metadata = { title: "Supporto · Immaginia" };
+
+
 export default async function SupportPage() {
   await protectServer();
   return (

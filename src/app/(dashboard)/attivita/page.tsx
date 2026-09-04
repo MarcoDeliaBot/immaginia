@@ -2,6 +2,12 @@ import { protectServer } from "@/features/auth/utils";
 
 import { AttivitaClient } from "./attivita-client";
 
+
+import type { Metadata } from "next";
+
+export const metadata: Metadata = { title: "Attività · Immaginia" };
+
+
 export default async function AttivitaPage() {
   await protectServer();
 
