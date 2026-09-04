@@ -2,6 +2,7 @@ import { z } from "zod";
 import { Hono } from "hono";
 import { eq, and, desc, asc, isNull, isNotNull, sql } from "drizzle-orm";
 import { getAuthUser, verifyAuth } from "@hono/auth-js";
+import { frenoScrittura } from "@/lib/server/freno-scritture";
 import { zValidator } from "@hono/zod-validator";
 
 import { db } from "@/db/drizzle";
@@ -337,6 +338,9 @@ const app = new Hono()
       const auth = c.get("authUser");
       const userId = auth.token?.id;
       if (!userId) return c.json({ error: "Unauthorized" }, 401);
+      // 153: il muro per utente sulle scritture (voce 10) — un umano non lo tocca.
+      const muro = await frenoScrittura("projects", userId, 300, getDbTx);
+      if (muro) return c.json(muro, 429);
       const { templateId } = c.req.valid("json");
 
       let src: { name: string; json: string; width: number; height: number } | null = null;
@@ -415,6 +419,9 @@ const app = new Hono()
       const auth = c.get("authUser");
       const { id } = c.req.valid("param");
       if (!auth.token?.id) return c.json({ error: "Unauthorized" }, 401);
+      // 153: il muro per utente sulle scritture (voce 10) — un umano non lo tocca.
+      const muro = await frenoScrittura("projects", auth.token.id, 300, getDbTx);
+      if (muro) return c.json(muro, 429);
       const data = await db
         .update(projects)
         .set({ deletedAt: new Date() })
@@ -448,6 +455,9 @@ const app = new Hono()
       const auth = c.get("authUser");
       const { id } = c.req.valid("param");
       if (!auth.token?.id) return c.json({ error: "Unauthorized" }, 401);
+      // 153: il muro per utente sulle scritture (voce 10) — un umano non lo tocca.
+      const muro = await frenoScrittura("projects", auth.token.id, 300, getDbTx);
+      if (muro) return c.json(muro, 429);
       // ⚠️ NON SI RIPRISTINA UN PROGETTO CHE SI STA GIA' DISTRUGGENDO (10/8).
       //
       // Fra il momento in cui la potatura sceglie un progetto scaduto e quello
@@ -533,6 +543,9 @@ const app = new Hono()
       if (!auth.token?.id) {
         return c.json({ error: "Unauthorized" }, 401);
       }
+      // 153: il muro per utente sulle scritture (voce 10) — un umano non lo tocca.
+      const muro = await frenoScrittura("projects", auth.token.id, 300, getDbTx);
+      if (muro) return c.json(muro, 429);
 
       // ⚠️ SI CONTROLLA LA PROPRIETA' PRIMA, POI SI DISTRUGGE (9/8).
       // Fino a oggi qui c'era una sola `DELETE FROM project`: la proprieta'
@@ -593,6 +606,9 @@ const app = new Hono()
       if (!auth.token?.id) {
         return c.json({ error: "Unauthorized" }, 401);
       }
+      // 153: il muro per utente sulle scritture (voce 10) — un umano non lo tocca.
+      const muro = await frenoScrittura("projects", auth.token.id, 300, getDbTx);
+      if (muro) return c.json(muro, 429);
 
       // solo le colonne necessarie a copiare (niente thumbnail base64 né altre
       // colonne inutili trascinate da Neon)
@@ -923,6 +939,9 @@ const app = new Hono()
       if (!auth.token?.id) {
         return c.json({ error: "Unauthorized" }, 401);
       }
+      // 153: il muro per utente sulle scritture (voce 10) — un umano non lo tocca.
+      const muro = await frenoScrittura("projects", auth.token.id, 300, getDbTx);
+      if (muro) return c.json(muro, 429);
 
       // BLINDATURA (18/7): dimensioni assurde (0×0 o negative) hanno già
       // avvelenato un progetto (editor morto al load). Il DB non le accetta
@@ -1144,6 +1163,9 @@ const app = new Hono()
       if (!auth.token?.id) {
         return c.json({ error: "Unauthorized" }, 401);
       }
+      // 153: il muro per utente sulle scritture (voce 10) — un umano non lo tocca.
+      const muro = await frenoScrittura("projects", auth.token.id, 300, getDbTx);
+      if (muro) return c.json(muro, 429);
 
       // Voce 242: testo leggibile della persona, non un log — un tetto di
       // 2000 caratteri basta a una nota e toglie il divertimento degli abusi.

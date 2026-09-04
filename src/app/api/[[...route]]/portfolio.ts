@@ -8,6 +8,8 @@
 import { z } from "zod";
 import { Hono } from "hono";
 import { verifyAuth } from "@hono/auth-js";
+import { frenoScrittura } from "@/lib/server/freno-scritture";
+import { getDbTx } from "@/db/drizzle-tx";
 import { zValidator } from "@hono/zod-validator";
 
 import { notify, publicDesignOwner } from "@/lib/server/social-graph";
@@ -82,6 +84,9 @@ const app = new Hono()
     async (c) => {
       const me = meOf(c);
       if (!me) return c.json({ error: "Unauthorized" }, 401);
+      // 153: il muro per utente sulle scritture (voce 10) — un umano non lo tocca.
+      const muro = await frenoScrittura("portfolio", me, 60, getDbTx);
+      if (muro) return c.json(muro, 429);
       const designId = c.req.param("designId");
       const body = c.req.valid("json");
 
@@ -159,6 +164,9 @@ const app = new Hono()
   .post("/critiques/:critiqueId/helpful", verifyAuth(), async (c) => {
     const me = meOf(c);
     if (!me) return c.json({ error: "Unauthorized" }, 401);
+    // 153: il muro per utente sulle scritture (voce 10) — un umano non lo tocca.
+    const muro = await frenoScrittura("portfolio", me, 60, getDbTx);
+    if (muro) return c.json(muro, 429);
     const done = await markCritiqueHelpful(c.req.param("critiqueId"), me);
     return done
       ? c.json({ ok: true })
@@ -190,6 +198,9 @@ const app = new Hono()
     async (c) => {
       const me = meOf(c);
       if (!me) return c.json({ error: "Unauthorized" }, 401);
+      // 153: il muro per utente sulle scritture (voce 10) — un umano non lo tocca.
+      const muro = await frenoScrittura("portfolio", me, 60, getDbTx);
+      if (muro) return c.json(muro, 429);
       const body = c.req.valid("json");
       if (!isAvailability(body.availability)) {
         return c.json({ ok: false, error: "Disponibilità sconosciuta." }, 400);
@@ -252,6 +263,9 @@ const app = new Hono()
     async (c) => {
       const me = meOf(c);
       if (!me) return c.json({ error: "Unauthorized" }, 401);
+      // 153: il muro per utente sulle scritture (voce 10) — un umano non lo tocca.
+      const muro = await frenoScrittura("portfolio", me, 60, getDbTx);
+      if (muro) return c.json(muro, 429);
       const body = c.req.valid("json");
       const skills = cleanSkills(body.skills);
       if (!skills.length) {
