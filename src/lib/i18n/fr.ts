@@ -2072,6 +2072,7 @@ export const fr: Record<TranslationKey, string> = {
   "billing.late.body": "Vos projets restent ouverts et téléchargeables pendant encore {n} jours. Les fonctions Pro sont suspendues jusqu'au paiement — le plus souvent, c'est une carte expirée.",
   "billing.late.action": "Mettre à jour le paiement",
   "billing.expired.toast": "Ton forfait a expiré — renouvelle-le pour débloquer l'export et les fonctions Pro.",
+  "pro.elementoBloccato": "Élément Pro : modifiable uniquement avec un forfait actif",
   "ai.deck.brand": "Présentation à ta marque : {n} modifications",
   "video.speed": "Vitesse",
   "board.stagePubblicato": "Publié",

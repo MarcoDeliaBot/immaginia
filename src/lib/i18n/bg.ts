@@ -2075,6 +2075,7 @@ export const bg: Record<TranslationKey, string> = {
   "billing.late.body": "Проектите ти остават отворени и могат да се свалят още {n} дни. Функциите Pro са спрени, докато плащането не мине — обикновено става дума просто за изтекла карта.",
   "billing.late.action": "Обнови начина на плащане",
   "billing.expired.toast": "Планът ти изтече — поднови го, за да отключиш експорта и Pro функциите.",
+  "pro.elementoBloccato": "Pro елемент: променя се само с активен план",
   "ai.deck.brand": "Презентация с твоята марка: {n} промени",
   "video.speed": "Скорост",
   "board.stagePubblicato": "Публикувано",

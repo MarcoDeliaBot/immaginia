@@ -2075,6 +2075,7 @@ export const ca: Record<TranslationKey, string> = {
   "billing.late.body": "Els teus projectes continuen oberts i descarregables {n} dies més. Les funcions Pro estan aturades fins que el pagament no passi — normalment només és una targeta caducada.",
   "billing.late.action": "Actualitza el mètode de pagament",
   "billing.expired.toast": "El teu pla ha caducat: renova'l per desbloquejar l'exportació i les funcions Pro.",
+  "pro.elementoBloccato": "Element Pro: només es pot modificar amb un pla actiu",
   "ai.deck.brand": "Presentació amb la teva marca: {n} canvis",
   "video.speed": "Velocitat",
   "board.stagePubblicato": "Publicat",

@@ -2075,6 +2075,7 @@ export const ga: Record<TranslationKey, string> = {
   "billing.late.body": "Fanann do thionscadail oscailte agus iníoslódáilte ar feadh {n} lá eile. Tá gnéithe Pro ar sos go dtí go n-éireoidh leis an íocaíocht — de ghnáth níl ann ach cárta a bhfuil a théarma istigh.",
   "billing.late.action": "Nuashonraigh an modh íocaíochta",
   "billing.expired.toast": "Tá do phlean caite — athnuaigh é chun easpórtáil agus gnéithe Pro a dhíghlasáil.",
+  "pro.elementoBloccato": "Eilimint Pro: is féidir é a chur in eagar ach le plean gníomhach",
   "ai.deck.brand": "Cur i láthair le do bhranda: {n} athrú",
   "video.speed": "Luas",
   "board.stagePubblicato": "Foilsithe",

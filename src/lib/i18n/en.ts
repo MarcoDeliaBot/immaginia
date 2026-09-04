@@ -507,4 +507,5 @@ export const en = {
   "text.composizioni": "Compositions",
   "text.composizioni.desc": "Text sets built in the Admin: one click puts them on the sheet, every line stays editable.",
   "text.composizioni.righe": "lines",
+  "pro.elementoBloccato": "Pro element: you can edit it only with an active plan",
 } as const;

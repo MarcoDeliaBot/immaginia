@@ -2075,6 +2075,7 @@ export const lt: Record<TranslationKey, string> = {
   "billing.late.body": "Tavo projektai lieka atviri ir atsisiunčiami dar {n} dienų. Pro funkcijos pristabdytos, kol mokėjimas nepraeis — dažniausiai tai tiesiog pasibaigusio galiojimo kortelė.",
   "billing.late.action": "Atnaujink mokėjimo būdą",
   "billing.expired.toast": "Tavo planas baigėsi — atnaujink jį, kad atrakintum eksportą ir Pro funkcijas.",
+  "pro.elementoBloccato": "Pro elementas: redaguoti galima tik turint aktyvų planą",
   "ai.deck.brand": "Pristatymas su tavo prekės ženklu: {n} pakeitimų",
   "video.speed": "Greitis",
   "board.stagePubblicato": "Paskelbta",

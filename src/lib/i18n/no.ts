@@ -2075,6 +2075,7 @@ export const no: Record<TranslationKey, string> = {
   "billing.late.body": "Prosjektene dine er åpne og kan lastes ned i {n} dager til. Pro-funksjonene er satt på pause til betalingen går gjennom — som regel handler det bare om et utløpt kort.",
   "billing.late.action": "Oppdater betalingsmåten",
   "billing.expired.toast": "Abonnementet ditt har utløpt — forny det for å låse opp eksport og Pro-funksjoner.",
+  "pro.elementoBloccato": "Pro-elementet kan bare redigeres med et aktivt abonnement",
   "ai.deck.brand": "Presentasjon med merkevaren din: {n} endringer",
   "video.speed": "Hastighet",
   "board.stagePubblicato": "Publisert",

@@ -2075,6 +2075,7 @@ export const fi: Record<TranslationKey, string> = {
   "billing.late.body": "Projektisi pysyvät avoimina ja ladattavina vielä {n} päivää. Pro-toiminnot ovat tauolla, kunnes maksu menee läpi — yleensä kyse on vain vanhentuneesta kortista.",
   "billing.late.action": "Päivitä maksutapa",
   "billing.expired.toast": "Suunnitelmasi on päättynyt — uudista se avataksesi viennin ja Pro-ominaisuudet.",
+  "pro.elementoBloccato": "Pro-elementti: muokattavissa vain aktiivisella tilauksella",
   "ai.deck.brand": "Esitys brändilläsi: {n} muutosta",
   "video.speed": "Nopeus",
   "board.stagePubblicato": "Julkaistu",

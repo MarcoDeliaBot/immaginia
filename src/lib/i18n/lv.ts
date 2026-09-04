@@ -2075,6 +2075,7 @@ export const lv: Record<TranslationKey, string> = {
   "billing.late.body": "Tavi projekti paliek atvērti un lejupielādējami vēl {n} dienas. Pro funkcijas ir apturētas, līdz maksājums izies cauri — parasti runa ir tikai par kartei beigušos termiņu.",
   "billing.late.action": "Atjaunini maksājuma veidu",
   "billing.expired.toast": "Tavs plāns ir beidzies — atjauno to, lai atbloķētu eksportu un Pro funkcijas.",
+  "pro.elementoBloccato": "Pro elementu var rediģēt tikai ar aktīvu plānu",
   "ai.deck.brand": "Prezentācija ar tavu zīmolu: {n} izmaiņu",
   "video.speed": "Ātrums",
   "board.stagePubblicato": "Publicēts",
