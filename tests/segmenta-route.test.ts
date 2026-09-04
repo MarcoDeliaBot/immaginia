@@ -100,3 +100,64 @@ describe("route segmenta fal.ai", () => {
     });
   });
 });
+
+// ── 119: la quota del mese ───────────────────────────────────────────────────
+// Stesso contratto di ai.ts (e della gemella outpaint): esaurita → 429 senza
+// toccare fal; chiamata buona → consumo segnato UNA volta; fallita → no.
+describe("route segmenta: la quota del mese (119)", () => {
+  const oldKey = process.env.FAL_KEY;
+  before(() => { process.env.FAL_KEY = "fal-test-key"; });
+  after(() => {
+    if (oldKey === undefined) delete process.env.FAL_KEY;
+    else process.env.FAL_KEY = oldKey;
+  });
+  const richiesta = request;
+  const esaurita = () => ({ usate: 10, quota: 10, restanti: 0, percentuale: 100, esaurita: true });
+  const disponibile = () => ({ usate: 1, quota: 10, restanti: 9, percentuale: 10, esaurita: false });
+
+  test("quota esaurita → la stessa risposta di ai.ts (429 quota-ai) e ZERO chiamate a fal", async () => {
+    let chiamate = 0;
+    const app = createSegmentaRoute({
+      authenticate: authenticated,
+      fetcher: async () => { chiamate++; return new Response("{}", { status: 200 }); },
+      consumeLimit: noRateLimit,
+      statoQuota: esaurita,
+    });
+    const response = await app.request(richiesta());
+    assert.equal(response.status, 429);
+    assert.deepEqual(await response.json(), {
+      data: null, error: "quota-ai", usate: 10, quota: 10, piano: "gratis",
+    });
+    assert.equal(chiamate, 0, "il fetcher non deve essere toccato con la quota esaurita");
+  });
+
+  test("quota disponibile e chiamata buona → 200 e il consumo segnato UNA volta", async () => {
+    const consumi: Array<[string, string]> = [];
+    const app = createSegmentaRoute({
+      authenticate: authenticated,
+      fetcher: async () => new Response(JSON.stringify({
+        individual_masks: [{ url: "https://fal.media/m.png", width: 1024, height: 1024 }],
+      }), { status: 200, headers: { "Content-Type": "application/json" } }),
+      consumeLimit: noRateLimit,
+      statoQuota: disponibile,
+      segnaConsumo: async (userId, operazione) => { consumi.push([userId, operazione]); },
+    });
+    const response = await app.request(richiesta());
+    assert.equal(response.status, 200);
+    assert.deepEqual(consumi, [["user-segmenta", "segmenta"]]);
+  });
+
+  test("chiamata fal fallita → 502 e il consumo NON segnato", async () => {
+    const consumi: Array<[string, string]> = [];
+    const app = createSegmentaRoute({
+      authenticate: authenticated,
+      fetcher: async () => new Response("{}", { status: 500 }),
+      consumeLimit: noRateLimit,
+      statoQuota: disponibile,
+      segnaConsumo: async (userId, operazione) => { consumi.push([userId, operazione]); },
+    });
+    const response = await app.request(richiesta());
+    assert.equal(response.status, 502);
+    assert.deepEqual(consumi, [], "una chiamata fallita non deve mangiare la quota");
+  });
+});
