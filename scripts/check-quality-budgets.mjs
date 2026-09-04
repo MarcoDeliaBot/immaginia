@@ -975,17 +975,18 @@ const verifiedModels = readFileSync(
   path.join(root, "src/lib/verified-models.ts"),
   "utf8",
 );
-// Il conteggio atteso segue i modelli legittimamente presenti. Quando un
-// modello esce dal prodotto (come whisper-tiny, voce 256 tranche 2), il
-// numero scende e il cancello va aggiornato — NON è allentarlo: il
-// contratto per-modello (revisione immutabile + impronta verificata) resta
-// identico. Con UN SOLO modello (birefnet, 3 file) il conteggio è 3.
-const sha256Attesi = 3;
+// ⚠️ VOCE 284 (incarico 60): il conteggio NON si scrive più a mano (era
+// «sha256Attesi = 3», giusto il giorno in cui lo scrivi e sbagliato quando
+// il registro cambia). Si DERIVA dal registro stesso: ogni asset dichiarato
+// in VERIFIED_MODELS deve portare la sua impronta SHA-256. Aggiungere un
+// asset senza impronta diventa rosso e nomina il conteggio; aggiungerlo CON
+// impronta è verde senza toccare il cancello.
+const assetsDichiarati = (verifiedModels.match(/file:\s*"/gu) ?? []).length;
 const modelBuildOk = packageJson.scripts.build === "next build";
 const modelNoFetch = !existsSync(path.join(root, "scripts/fetch-models.mjs"));
 const modelRevisione = /revision:\s*"[0-9a-f]{40}"/u.test(verifiedModels);
 const sha256Trovati = (verifiedModels.match(/sha256:\s*"[0-9a-f]{64}"/gu) ?? []).length;
-const modelSha256 = sha256Trovati === sha256Attesi;
+const modelSha256 = sha256Trovati === assetsDichiarati && assetsDichiarati > 0;
 const modelDigest = verifiedModels.includes('crypto.subtle.digest("SHA-256"');
 const modelGateOk = modelBuildOk && modelNoFetch && modelRevisione && modelSha256 && modelDigest;
 if (!modelGateOk) {
@@ -994,7 +995,7 @@ if (!modelGateOk) {
     !modelBuildOk && "build non è next build",
     !modelNoFetch && "fetch-models.mjs esiste",
     !modelRevisione && "revisione immutabile mancante",
-    !modelSha256 && `conteggio sha256 ${sha256Trovati} ≠ ${sha256Attesi}`,
+    !modelSha256 && `impronte sha256 ${sha256Trovati} ≠ ${assetsDichiarati} asset dichiarati`,
     !modelDigest && "digest SHA-256 mancante",
   ].filter(Boolean).join("; ");
   report.push(`FAIL · modelli AI: ${cause}`);

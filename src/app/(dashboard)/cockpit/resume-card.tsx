@@ -263,7 +263,7 @@ export const ResumeCard = ({
           type="button"
           data-testid="cockpit-resume-continue"
           onClick={() => router.push(`/editor/${project.id}`)}
-          className="flex h-[46px] w-full items-center justify-center gap-2 rounded-[10px] bg-su-scuro text-[14px] font-semibold text-marchio-testo transition hover:bg-primary/10"
+          className="flex h-[46px] w-full items-center justify-center gap-2 rounded-[10px] bg-su-scuro text-[14px] font-semibold text-su-chiaro-marchio transition hover:bg-su-scuro/90"
         >
           <Pencil className="size-4" />
           {t("cockpit.resume.continue")}

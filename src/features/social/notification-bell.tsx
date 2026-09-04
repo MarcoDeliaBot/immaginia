@@ -29,6 +29,10 @@ import {
 
 import { cn } from "@/lib/utils";
 import { useI18n } from "@/lib/i18n";
+import { registraDizionarioExtra } from "@/lib/i18n/extra";
+import { enNotif } from "@/lib/i18n/en-notif";
+
+registraDizionarioExtra(enNotif);
 import {
   Notification,
   NotifType,

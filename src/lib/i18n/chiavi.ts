@@ -17,6 +17,8 @@
 // compilazione. Questo file non esiste a runtime.
 // ─────────────────────────────────────────────────────────────────────────────
 import type { en } from "./en";
+import type { enBlogAi } from "./en-blogai";
+import type { enNotif } from "./en-notif";
 import type { enVideo } from "./en-video";
 import type { enSupport } from "./en-support";
 import type { enOrdine } from "./en-ordine";
@@ -76,4 +78,6 @@ export type TranslationKey =
   | keyof typeof enPlanner
   | keyof typeof enNp
   | keyof typeof enSettings
-  | keyof typeof enCommunity;
+  | keyof typeof enCommunity
+  | keyof typeof enBlogAi
+  | keyof typeof enNotif;

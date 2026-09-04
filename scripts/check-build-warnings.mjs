@@ -186,7 +186,28 @@ if (esito.codice !== 0 && eCrolloMacchina(esito)) {
   }
 }
 
-const { codice, uscita } = esito;
+const { codice, segnale, uscita } = esito;
+
+// ⚠️ INCARICO 59: la FIRMA decide, non il codice d'uscita. Il master di `next`
+// può uscire **0** quando è il worker a morire (voce 195, 1/9): a quel punto le
+// stringhe qui sotto sarebbero state DUE BUGIE («il warning è sparito, togli la
+// sua riga» + «svuota DICHIARATI») su un build mai finito.
+const firmaMorte =
+  /heap out of memory|Reached heap limit|Ineffective mark-compacts|FatalProcessOutOfMemory/.test(uscita) ||
+  segnale === "SIGSEGV" ||
+  codice === 139;
+const completato = uscita.includes("Compiled successfully") || uscita.includes("Compiled with warnings");
+if (firmaMorte || (codice === 0 && !completato)) {
+  const causa = firmaMorte
+    ? "è morto di memoria (firma: heap limit / FatalProcessOutOfMemory)"
+    : "è uscito 0 SENZA aver stampato il completamento: il worker è morto prima";
+  console.error(
+    `\n⚠️ NON è un verdetto sui warning: il build ${causa}. ` +
+      "DICHIARATI descrive un build VIVO e non si tocca.",
+  );
+  console.error(`  In questo istante: ${fotografiaMemoria()}.`);
+  process.exit(134);
+}
 if (codice !== 0) {
   console.error("\n✗ il build e' fallito: i warning si guardano dopo, non prima.");
   process.exit(codice ?? 1);
