@@ -158,6 +158,7 @@ const TESTID_CONSENSITI = {
     { testid: "shape-scintilla", motivo: "composizione `shape-${s.value}` in property-sections.tsx" },
     { testid: "shape-freccia-curva", motivo: "composizione `shape-${s.value}` in property-sections.tsx" },
     { testid: "basic-triangle-down", motivo: "composizione `basic-${id}` in shape-sidebar.tsx" },
+    { testid: "frames-section", motivo: "assert-assenza: la voce 188 ha tolto la vista cornici duplicata, la prova vigila che non torni" },
   ],
   "e2e/smoke-filtri-premi.mjs": [
     { testid: "carta-c", motivo: "composizione `carta-${carta.id}` in board-view.tsx" },
@@ -170,6 +171,12 @@ const TESTID_CONSENSITI = {
   ],
   "e2e/test-reputation.mjs": [
     { testid: "brief-b", motivo: "selettore starts-with su `brief-${brief.id}` in reputazione-client.tsx" },
+  ],
+  "e2e/e2e-cornici-74.mjs": [
+    { testid: "frames-section", motivo: "assert-assenza: la voce 188 ha tolto la vista cornici duplicata, la prova vigila che non torni" },
+  ],
+  "e2e/test-cornici-74.mjs": [
+    { testid: "frames-section", motivo: "assert-assenza: la voce 188 ha tolto la vista cornici duplicata, la prova vigila che non torni" },
   ],
 };
 

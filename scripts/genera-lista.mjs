@@ -103,7 +103,6 @@ const PARZIALI = new Set([
   // che la misura ha corretto. «Estrai audio» esiste gia' (158), un video si
   // inserisce gia' nello Studio Video (159) e un audio entra gia' come musica
   // di sottofondo (160): quello che manca e' scritto voce per voce.
-  "160",
   // 17/8: la 157 entra qui. Il commento che stava in questa riga diceva che
   // restava fuori «perche' li' non e' consegnato niente, perche' chiede di
   // TOGLIERE un accesso»: era vero il 16/8 e non lo e' piu'. Marco si e'

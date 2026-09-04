@@ -4804,14 +4804,12 @@ const CODA_CANONICA = [
   { voce: 151, nome: "collaborative book", stato: "Collaborative Book", pubblica: null },
   { voce: 152, nome: "riflusso intelligente del formato", stato: "Riflusso intelligente del formato", pubblica: null },
   { voce: 153, nome: "ai canvas", stato: "AI canvas", pubblica: null },
-  { voce: 154, nome: "tabelle professionali", stato: "Tabelle professionali", pubblica: null },
   { voce: 155, nome: "strumenti creativi strutturali", stato: "Strumenti creativi strutturali", pubblica: null },
   { voce: 156, nome: "traduzione completa delle immagini", stato: "Traduzione completa delle immagini", pubblica: null },
   // 16/8: quattro richieste dirette di Marco. `pubblica: null` per tutte e
   // quattro, e non e' una dimenticanza: sono arrivate oggi, nessuna ha ancora
   // un perimetro provato, e la 157 e' una RIDUZIONE di privilegio — annunciare
   // su www.immaginia.com chi entra nel pannello non aiuta nessuno.
-  { voce: 160, nome: "importare un audio", stato: "Importare un audio", pubblica: null },
   // 17/8: quattro DECISIONI di Marco registrate come voci. `pubblica` non e'
   // null per tre di esse, e la scelta e' ragionata voce per voce invece che in
   // blocco: la 162 (quanto si puo' generare), la 163 (che cosa succede se ti
@@ -4830,7 +4828,6 @@ const CODA_CANONICA = [
   // nella prima riga: il titolo si sposta insieme al testo, non dopo.
   { voce: 162, nome: "i numeri dei limiti AI", stato: "Tetto mensile, tetto giornaliero e anti-raffica", pubblica: "Quante immagini puoi generare ogni mese" },
   { voce: 163, nome: "ruoli e moderazione dei contenuti pubblici", stato: "Revisore e moderatore, con appello e registro", pubblica: "Se togliamo un contenuto, ti diciamo perché" },
-  { voce: 164, nome: "dal progetto al template alla comunita'", stato: "Dal progetto al template, dal template alla comunit&agrave;", pubblica: "Trasformare un tuo progetto in un modello per tutti" },
   // 17/8 sera, voce 165 (Marco: «il punto interrogativo si toglie, è deciso»):
   // il sorpasso sull'audio. NON SI APRE prima che la 160 sia chiusa e
   // pubblicata — una funzione da fenomeno sopra un audio che sparisce alla
@@ -5358,6 +5355,12 @@ for (const voce of CODA_CANONICA) {
 // quella coda sta promettendo il passato. La frase e' scelta corta e propria
 // della voce — non una parola comune che apparirebbe per caso.
 const CHIUSE = [
+  // ── 5/9: tre voci vive su main che il registro diceva non iniziate —
+  // censite sul ponte da Claude Code, verificate e chiuse da ZCode.
+  { nome: "tabelle professionali (5/9)", frase: "Tabelle professionali" },
+  { nome: "importare un audio (5/9)", frase: "Importare un audio" },
+  { nome: "dal progetto al template (5/9)", frase: "Trasformare un tuo progetto in un modello per tutti" },
+
   // ── 4/9: il cestino (79) era tutto su main dal 7-8/8, con prova a fuoco
   // del 28/8 sul ramo Neon.ricevuta nella riga d'indice; resta CRON_SECRET a Marco.
   { nome: "cestino 60 giorni (4/9)", frase: "PROVA A FUOCO del 28/8 sul ramo Neon" },

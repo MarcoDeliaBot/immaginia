@@ -3527,5 +3527,13 @@
   ],
   "scarica.pagine": [
     "fr"
+  ],
+  "scarica.digitale": [
+    "ca",
+    "da",
+    "de",
+    "es",
+    "pt",
+    "ro"
   ]
 }

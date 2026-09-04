@@ -719,10 +719,6 @@ const planned = [
     title: "Se togliamo un contenuto, ti diciamo perché",
     text: "Con la galleria e la community serve chi controlla quello che viene pubblicato. Stiamo costruendo il modo giusto di farlo: se un tuo contenuto viene nascosto o rimosso ricevi una motivazione scritta — quale regola, chi ha deciso — e puoi chiedere che la decisione venga riesaminata da una persona diversa. Ogni decisione resta registrata e non si può cancellare. Diciamo anche il limite, invece di lasciartelo scoprire: di notte non c'è nessuno di turno, quindi una segnalazione urgente può aspettare fino al mattino. Più avanti un sistema automatico ci aiuterà a smistare le segnalazioni e a proporre la decisione, ma la decisione, la motivazione e la risposta a un tuo ricorso restano di una persona: non ti risponde mai una macchina da sola.",
   },
-  {
-    title: "Trasformare un tuo progetto in un modello per tutti",
-    text: "Un progetto potrà diventare un modello tuo, e un modello tuo potrai regalarlo alla community — ma solo se lo scegli tu, con un sì esplicito e separato, e potrai ritirarlo quando vuoi. Se lo ritiri, chi lo aveva già usato tiene il proprio lavoro: la copia è indipendente e non tocchiamo i progetti di nessuno a distanza. Ogni modello proposto passa prima da noi, così chi lo apre sa che qualcuno l'ha guardato davvero: una volta approvato entra nel catalogo di chi ha Pro o Ultra, e i migliori possiamo aprirli a tutti — anche a chi usa Immaginia gratis.",
-  },
 ];
 
 // La cronologia dettagliata qui sopra resta disponibile ai controlli interni.

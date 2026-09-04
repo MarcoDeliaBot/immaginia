@@ -1705,7 +1705,13 @@ if (!existsSync(percorsoLoadable) || !existsSync(percorsoApp)) {
   // estrazione, creazione textbox) sono pigri; ciò che resta è il gestore
   // sottile, la UI e il dizionario: +572 B misurati. 509.500 → 510.100.
   // 1/9: stesse fusioni — gzip misurato 517.086 (+1,4%), tetto a 518.000. La discesa sotto 510.100 e' la voce di ottimizzazione prossima.
-  check("Peso totale per aprire l'editor (gzip)", gzipTot, 518_000, " B");
+  // 5/9 (voce 292, formato tetto-da→a). perché: le fusioni verificate dei rami
+  // 105-115 di Gemello 1 portano +572 B veri (firme dei saver, pannello
+  // Scarica, faint di giorno, ombra/bordo nel PSD, cornici, errore-editor,
+  // pannello media, elementi Pro tranche 0) e il 115 ha misurato che dynamic
+  // NON scende: il primo carico paga funzioni vere. 518.000 → 520.000. La
+  // discesa resta promessa nella voce di ottimizzazione (292).
+  check("Peso totale per aprire l'editor (gzip)", gzipTot, 520_000, " B");
 
       // ── ⚠️ I TRE NUMERI CHE NESSUNO GUARDAVA (7/8) ───────────────────────
       //
