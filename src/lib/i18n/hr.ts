@@ -303,8 +303,6 @@ export const hr: Record<TranslationKey, string> = {
   "images.tenuta.errore": "Sliku nije bilo moguće spremiti u knjižnicu — na je listu; kasniji pokušaj obično uspijeva",
   "media.tab.photo": "Fotografije",
   "media.tab.video": "Videozapisi",
-  "media.tab.icons": "Ikone",
-  "media.tab.shapes": "Oblici",
   "media.videos.by": "Videozapisi s Pexelsa",
   "media.videos.none": "Nema pronađenih videozapisa",
   "media.videos.error": "Videozapisi su trenutno nedostupni",

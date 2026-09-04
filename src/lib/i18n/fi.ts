@@ -303,8 +303,6 @@ export const fi: Record<TranslationKey, string> = {
   "images.tenuta.errore": "Kuvaa ei voitu tallentaa kirjastoon — se on arkilla; myöhemmin yrittäminen yleensä auttaa",
   "media.tab.photo": "Kuvat",
   "media.tab.video": "Videot",
-  "media.tab.icons": "Kuvakkeet",
-  "media.tab.shapes": "Muodot",
   "media.videos.by": "Videot: Pexels",
   "media.videos.none": "Videoita ei löytynyt",
   "media.videos.error": "Videot eivät ole käytettävissä",

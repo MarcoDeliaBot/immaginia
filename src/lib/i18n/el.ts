@@ -303,8 +303,6 @@ export const el: Record<TranslationKey, string> = {
   "images.tenuta.errore": "Η εικόνα δεν αποθηκεύτηκε στη βιβλιοθήκη — είναι στο φύλλο; η επανάληψη αργότερα συνήθως λειτουργεί",
   "media.tab.photo": "Φωτογραφίες",
   "media.tab.video": "Βίντεο",
-  "media.tab.icons": "Εικονίδια",
-  "media.tab.shapes": "Σχήματα",
   "media.videos.by": "Βίντεο από Pexels",
   "media.videos.none": "Δεν βρέθηκαν βίντεο",
   "media.videos.error": "Τα βίντεο δεν είναι διαθέσιμα τώρα",

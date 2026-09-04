@@ -303,8 +303,6 @@ export const be: Record<TranslationKey, string> = {
   "images.tenuta.errore": "Выяву не ўдалося захаваць у бібліятэцы — яна на лісце; паўтарэнне пазней звычайна дапамагае",
   "media.tab.photo": "Фота",
   "media.tab.video": "Відэа",
-  "media.tab.icons": "Іконкі",
-  "media.tab.shapes": "Фігуры",
   "media.videos.by": "Відэа ад Pexels",
   "media.videos.none": "Відэа не знойдзены",
   "media.videos.error": "Відэа зараз недаступны",

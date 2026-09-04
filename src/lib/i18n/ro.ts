@@ -303,8 +303,6 @@ export const ro: Record<TranslationKey, string> = {
   "images.tenuta.errore": "Imaginea nu a putut fi salvată în bibliotecă — e pe foaie; reîncercarea mai târziu funcționează de obicei",
   "media.tab.photo": "Fotografii",
   "media.tab.video": "Videoclipuri",
-  "media.tab.icons": "Pictograme",
-  "media.tab.shapes": "Forme",
   "media.videos.by": "Videoclipuri de la Pexels",
   "media.videos.none": "Niciun videoclip găsit",
   "media.videos.error": "Videoclipurile nu sunt disponibile acum",

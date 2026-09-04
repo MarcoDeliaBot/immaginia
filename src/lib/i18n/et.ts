@@ -303,8 +303,6 @@ export const et: Record<TranslationKey, string> = {
   "images.tenuta.errore": "Pilti ei saanud raamatusse salvestada — see on lehel; hiljem uuesti proovimine aitab tavaliselt",
   "media.tab.photo": "Fotod",
   "media.tab.video": "Videod",
-  "media.tab.icons": "Ikoonid",
-  "media.tab.shapes": "Kujundid",
   "media.videos.by": "Videod: Pexels",
   "media.videos.none": "Ei leitud videoid",
   "media.videos.error": "Videod pole praegu saadaval",

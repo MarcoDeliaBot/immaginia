@@ -303,8 +303,6 @@ export const sk: Record<TranslationKey, string> = {
   "images.tenuta.errore": "Obrázok sa nepodarilo uložiť do knižnice — je na hároku; neskorší pokus zvyčajne funguje",
   "media.tab.photo": "Fotografie",
   "media.tab.video": "Videá",
-  "media.tab.icons": "Ikony",
-  "media.tab.shapes": "Tvary",
   "media.videos.by": "Videá od Pexels",
   "media.videos.none": "Nenašli sa žiadne videá",
   "media.videos.error": "Videá sú teraz nedostupné",

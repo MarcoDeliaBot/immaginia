@@ -311,8 +311,6 @@ export const it: Record<TranslationKey, string> = {
   "images.tenuta.errore": "Non sono riuscito a salvare questa immagine nella libreria — è sul foglio: riprovando più tardi di solito funziona",
   "media.tab.photo": "Foto",
   "media.tab.video": "Video",
-  "media.tab.icons": "Icone",
-  "media.tab.shapes": "Forme",
   "media.videos.by": "Video di Pexels",
   "media.videos.none": "Nessun video trovato",
   "media.videos.error": "Video non disponibili in questo momento",

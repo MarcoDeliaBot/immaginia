@@ -303,8 +303,6 @@ export const pl: Record<TranslationKey, string> = {
   "images.tenuta.errore": "Nie udało się zapisać tego obrazu w bibliotece — jest na arkuszu; ponowna próba później zwykle pomaga",
   "media.tab.photo": "Zdjęcia",
   "media.tab.video": "Filmy",
-  "media.tab.icons": "Ikony",
-  "media.tab.shapes": "Kształty",
   "media.videos.by": "Filmy z Pexels",
   "media.videos.none": "Nie znaleziono filmów",
   "media.videos.error": "Filmy są teraz niedostępne",

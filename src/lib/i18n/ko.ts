@@ -35,8 +35,6 @@ export const ko: Record<TranslationKey, string> = {
   "images.tenuta.errore": "이미지를 라이브러리에 저장하지 못했습니다 — 시트에 있습니다. 나중에 다시 시도하면 보통 됩니다",
   "media.tab.photo": "사진",
   "media.tab.video": "동영상",
-  "media.tab.icons": "아이콘",
-  "media.tab.shapes": "도형",
   "media.videos.by": "Pexels 제공 동영상",
   "media.videos.none": "동영상을 찾을 수 없습니다",
   "media.videos.error": "지금은 동영상을 이용할 수 없습니다",

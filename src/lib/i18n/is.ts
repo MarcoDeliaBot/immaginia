@@ -303,8 +303,6 @@ export const is: Record<TranslationKey, string> = {
   "images.tenuta.errore": "Ekki tókst að vista myndina í safnið — hún er á blaðinu; að reyna síðar virkar yfirleitt",
   "media.tab.photo": "Myndir",
   "media.tab.video": "Myndbönd",
-  "media.tab.icons": "Táknmyndir",
-  "media.tab.shapes": "Form",
   "media.videos.by": "Myndbönd frá Pexels",
   "media.videos.none": "Engin myndbönd fundust",
   "media.videos.error": "Myndbönd ekki tiltæk núna",

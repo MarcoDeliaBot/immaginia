@@ -303,8 +303,6 @@ export const da: Record<TranslationKey, string> = {
   "images.tenuta.errore": "Kunne ikke gemme dette billede i biblioteket — det er på arket; at prøve igen senere virker som regel",
   "media.tab.photo": "Billeder",
   "media.tab.video": "Videoer",
-  "media.tab.icons": "Ikoner",
-  "media.tab.shapes": "Former",
   "media.videos.by": "Videoer fra Pexels",
   "media.videos.none": "Ingen videoer fundet",
   "media.videos.error": "Videoer utilgængelige nu",

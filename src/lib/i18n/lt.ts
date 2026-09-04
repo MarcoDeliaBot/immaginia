@@ -303,8 +303,6 @@ export const lt: Record<TranslationKey, string> = {
   "images.tenuta.errore": "Vaizdo nepavyko išsaugoti bibliotekoje — jis yra lape; vėlesnis bandymas paprastai padeda",
   "media.tab.photo": "Nuotraukos",
   "media.tab.video": "Vaizdo įrašai",
-  "media.tab.icons": "Piktogramos",
-  "media.tab.shapes": "Formos",
   "media.videos.by": "Vaizdo įrašai iš Pexels",
   "media.videos.none": "Vaizdo įrašų nerasta",
   "media.videos.error": "Vaizdo įrašai šiuo metu neprieinami",

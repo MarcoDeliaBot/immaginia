@@ -303,8 +303,6 @@ export const cs: Record<TranslationKey, string> = {
   "images.tenuta.errore": "Obrázek se nepodařilo uložit do knihovny — je na listu; pozdější pokus obvykle funguje",
   "media.tab.photo": "Fotografie",
   "media.tab.video": "Videa",
-  "media.tab.icons": "Ikony",
-  "media.tab.shapes": "Tvary",
   "media.videos.by": "Videa od Pexels",
   "media.videos.none": "Žádná videa nenalezena",
   "media.videos.error": "Videa nejsou nyní dostupná",

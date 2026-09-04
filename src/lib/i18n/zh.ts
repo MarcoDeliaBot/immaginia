@@ -35,8 +35,6 @@ export const zh: Record<TranslationKey, string> = {
   "images.tenuta.errore": "未能将图片保存到图库——它在画布上；稍后重试通常可以成功",
   "media.tab.photo": "照片",
   "media.tab.video": "视频",
-  "media.tab.icons": "图标",
-  "media.tab.shapes": "形状",
   "media.videos.by": "视频来自 Pexels",
   "media.videos.none": "未找到视频",
   "media.videos.error": "视频暂时不可用",

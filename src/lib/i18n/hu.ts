@@ -303,8 +303,6 @@ export const hu: Record<TranslationKey, string> = {
   "images.tenuta.errore": "A képet nem sikerült a könyvtárba menteni — a lapon van; később újrapróbálva általában működik",
   "media.tab.photo": "Fotók",
   "media.tab.video": "Videók",
-  "media.tab.icons": "Ikonok",
-  "media.tab.shapes": "Alakzatok",
   "media.videos.by": "Videók a Pexels-től",
   "media.videos.none": "Nem található videó",
   "media.videos.error": "A videók most nem érhetők el",

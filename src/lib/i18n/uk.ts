@@ -303,8 +303,6 @@ export const uk: Record<TranslationKey, string> = {
   "images.tenuta.errore": "Не вдалося зберегти зображення в бібліотеці — воно на аркуші; пізніша спроба зазвичай працює",
   "media.tab.photo": "Фото",
   "media.tab.video": "Відео",
-  "media.tab.icons": "Іконки",
-  "media.tab.shapes": "Фігури",
   "media.videos.by": "Відео від Pexels",
   "media.videos.none": "Відео не знайдено",
   "media.videos.error": "Відео зараз недоступні",
