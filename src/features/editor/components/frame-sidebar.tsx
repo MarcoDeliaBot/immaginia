@@ -197,15 +197,17 @@ export const FrameSidebar = ({
           prima riga dice cosa fare; la seconda insegna la scorciatoia — con
           una cornice selezionata, un clic su una foto della sidebar Immagini
           la riempie senza trascinare niente. */}
-      <div className="px-4 pt-3">
-        <p className="text-min font-medium text-foreground">
-          {t("frame.hintTitle")}
-        </p>
-        <p className="mt-1 text-min leading-snug text-muted-foreground">
-          {t("frame.hintTip")}
-        </p>
-      </div>
       <ScrollArea>
+        {/* INCARICO 74: il suggerimento SCORRE col resto (voce 243 in testa a
+            un pannello stretto mangiava spazio a ogni apertura). */}
+        <div className="px-4 pt-3">
+          <p className="text-min font-medium text-foreground">
+            {t("frame.hintTitle")}
+          </p>
+          <p className="mt-1 text-min leading-snug text-muted-foreground">
+            {t("frame.hintTip")}
+          </p>
+        </div>
         {/* ── COLLAGE FOTOGRAFICO (26/7) ──
             Sta qui e non in un pannello nuovo perché ogni cella È una cornice
             porta-immagine: la si riempie e la si sposta come le altre. Un

@@ -25,7 +25,6 @@ export type VistaElementi =
   | "icons"
   | "decor"
   | "stickers"
-  | "frames"
   | "charts"
   | "tables"
   | "numbers";
@@ -55,7 +54,6 @@ export const SOTTOCATEGORIE: Record<
   ],
   decor: [{ id: "decors", testid: "decor-section" }],
   stickers: [{ id: "adesivi", testid: "stickers-section" }],
-  frames: [{ id: "cornici", testid: "frames-section" }],
   charts: [{ id: "grafici", testid: "charts-section" }],
   tables: [{ id: "tabelle", testid: "tables-section" }],
   numbers: [{ id: "statistiche", testid: "stats-section" }],

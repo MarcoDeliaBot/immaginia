@@ -26,7 +26,6 @@ const VISTE_ATTESSE: VistaElementi[] = [
   "icons",
   "decor",
   "stickers",
-  "frames",
   "charts",
   "tables",
   "numbers",
