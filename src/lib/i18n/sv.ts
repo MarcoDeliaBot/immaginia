@@ -2899,4 +2899,11 @@ export const sv: Record<TranslationKey, string> = {
   "editor.aperturaFallita": "Projektet gick inte att öppna. Försök igen senare.",
   "editor.tornaAllaHome": "Tillbaka till startsidan"
   "media.search.music": "Sök musik eller ljud…"
+  "ospite.registrati": "Skapa ett gratis konto för att spara dina egna projekt.",  "scarica.digitale": "Digitalt",
+  "scarica.stampa": "Utskrift",
+  "scarica.dimensioni": "Storlek",
+  "scarica.qualita": "Kvalitet",
+  "scarica.pagine": "Sidor",
+  "scarica.pagine.aiuto": "t.ex. 1, 3 — tomt = alla",
+  "scarica.descrizione": "Välj format, storlek och kvalitet"
 };

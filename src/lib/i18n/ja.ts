@@ -2906,4 +2906,11 @@ export const ja: Record<TranslationKey, string> = {
   "editor.aperturaFallita": "このプロジェクトを開けませんでした。あとでもう一度お試しください。",
   "editor.tornaAllaHome": "ホームに戻る"
   "media.search.music": "音楽や効果音を検索…"
+  "ospite.registrati": "無料アカウントを作成して、自分のプロジェクトを保存しましょう。",  "scarica.digitale": "デジタル",
+  "scarica.stampa": "印刷",
+  "scarica.dimensioni": "サイズ",
+  "scarica.qualita": "品質",
+  "scarica.pagine": "ページ",
+  "scarica.pagine.aiuto": "例: 1, 3 — 空欄 = すべて",
+  "scarica.descrizione": "形式・サイズ・品質を選択"
 };

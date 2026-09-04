@@ -2899,4 +2899,11 @@ export const ro: Record<TranslationKey, string> = {
   "editor.aperturaFallita": "Nu am putut deschide acest proiect. Încearcă mai târziu.",
   "editor.tornaAllaHome": "Înapoi la pagina principală"
   "media.search.music": "Caută muzică sau sunete…"
+  "ospite.registrati": "Creează un cont gratuit pentru a-ți salva propriile proiecte.",  "scarica.digitale": "Digital",
+  "scarica.stampa": "Tipărire",
+  "scarica.dimensioni": "Dimensiune",
+  "scarica.qualita": "Calitate",
+  "scarica.pagine": "Pagini",
+  "scarica.pagine.aiuto": "ex. 1, 3 — gol = toate",
+  "scarica.descrizione": "Alege formatul, dimensiunea și calitatea"
 };

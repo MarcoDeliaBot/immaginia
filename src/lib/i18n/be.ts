@@ -2899,4 +2899,11 @@ export const be: Record<TranslationKey, string> = {
   "editor.aperturaFallita": "Не атрымалася адкрыць гэты праект. Паспрабуй пазней.",
   "editor.tornaAllaHome": "Вярнуцца на галоўную"
   "media.search.music": "Пошук музыкі або гукаў…"
+  "ospite.registrati": "Стварыце бясплатны ўліковы запіс, каб захоўваць свае праекты.",  "scarica.digitale": "Лічбавы",
+  "scarica.stampa": "Друк",
+  "scarica.dimensioni": "Памер",
+  "scarica.qualita": "Якасць",
+  "scarica.pagine": "Старонкі",
+  "scarica.pagine.aiuto": "напр. 1, 3 — пуста = усе",
+  "scarica.descrizione": "Абяры фармат, памер і якасць"
 };

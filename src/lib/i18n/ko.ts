@@ -2906,4 +2906,11 @@ export const ko: Record<TranslationKey, string> = {
   "editor.aperturaFallita": "이 프로젝트를 열 수 없습니다. 나중에 다시 시도하세요.",
   "editor.tornaAllaHome": "홈으로 돌아가기"
   "media.search.music": "음악 또는 효과음 검색…"
+  "ospite.registrati": "무료 계정을 만들어 내 프로젝트를 저장하세요.",  "scarica.digitale": "디지털",
+  "scarica.stampa": "인쇄",
+  "scarica.dimensioni": "크기",
+  "scarica.qualita": "품질",
+  "scarica.pagine": "페이지",
+  "scarica.pagine.aiuto": "예: 1, 3 — 비우면 전체",
+  "scarica.descrizione": "형식, 크기, 품질을 고르세요"
 };

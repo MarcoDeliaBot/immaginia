@@ -2906,4 +2906,11 @@ export const ar: Record<TranslationKey, string> = {
   "editor.aperturaFallita": "تعذّر فتح هذا المشروع. أعد المحاولة لاحقًا.",
   "editor.tornaAllaHome": "العودة إلى الرئيسية"
   "media.search.music": "ابحث عن موسيقى أو أصوات…"
+  "ospite.registrati": "أنشئ حسابًا مجانيًا لحفظ مشاريعك.",  "scarica.digitale": "رقمي",
+  "scarica.stampa": "طباعة",
+  "scarica.dimensioni": "المقاس",
+  "scarica.qualita": "الجودة",
+  "scarica.pagine": "الصفحات",
+  "scarica.pagine.aiuto": "مثال: 1، 3 — فارغ = الكل",
+  "scarica.descrizione": "اختر الصيغة والمقاس والجودة"
 };

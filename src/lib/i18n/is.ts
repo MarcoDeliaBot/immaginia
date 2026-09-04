@@ -2899,4 +2899,11 @@ export const is: Record<TranslationKey, string> = {
   "editor.aperturaFallita": "Ekki tókst að opna þetta verkefni. Reyndu aftur síðar.",
   "editor.tornaAllaHome": "Aftur á forsíðuna"
   "media.search.music": "Leitaðu að tónlist eða hljóðum…"
+  "ospite.registrati": "Búðu til ókeypis reikning til að vista eigin verkefni.",  "scarica.digitale": "Stafrænt",
+  "scarica.stampa": "Prentun",
+  "scarica.dimensioni": "Stærð",
+  "scarica.qualita": "Gæði",
+  "scarica.pagine": "Síður",
+  "scarica.pagine.aiuto": "t.d. 1, 3 — tómt = allar",
+  "scarica.descrizione": "Veldu snið, stærð og gæði"
 };

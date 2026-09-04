@@ -2896,4 +2896,11 @@ export const sq: Record<TranslationKey, string> = {
   "editor.aperturaFallita": "Projekti nuk u hap. Provojeni më vonë.",
   "editor.tornaAllaHome": "Kthehu në faqen kryesore"
   "media.search.music": "Kërko muzikë ose tinguj…"
+  "ospite.registrati": "Krijo një llogari falas për të ruajtur projektet e tua.",  "scarica.digitale": "Dixhitale",
+  "scarica.stampa": "Shtypje",
+  "scarica.dimensioni": "Madhësia",
+  "scarica.qualita": "Cilësia",
+  "scarica.pagine": "Faqet",
+  "scarica.pagine.aiuto": "p.sh. 1, 3 — bosh = të gjitha",
+  "scarica.descrizione": "Zgjidh formatin, madhësinë dhe cilësinë"
 };

@@ -2899,4 +2899,11 @@ export const sl: Record<TranslationKey, string> = {
   "editor.aperturaFallita": "Tega projekta ni bilo mogoče odpreti. Poskusi pozneje.",
   "editor.tornaAllaHome": "Nazaj na domačo stran"
   "media.search.music": "Iskanje glasbe ali zvokov…"
+  "ospite.registrati": "Ustvari brezplačen račun in shrani svoje projekte.",  "scarica.digitale": "Digitalno",
+  "scarica.stampa": "Tisk",
+  "scarica.dimensioni": "Velikost",
+  "scarica.qualita": "Kakovost",
+  "scarica.pagine": "Strani",
+  "scarica.pagine.aiuto": "npr. 1, 3 — prazno = vse",
+  "scarica.descrizione": "Izberi format, velikost in kakovost"
 };

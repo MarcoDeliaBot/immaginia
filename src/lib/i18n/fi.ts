@@ -2899,4 +2899,11 @@ export const fi: Record<TranslationKey, string> = {
   "editor.aperturaFallita": "Projektia ei voitu avata. Yritä myöhemmin uudelleen.",
   "editor.tornaAllaHome": "Takaisin etusivulle"
   "media.search.music": "Hae musiikkia tai ääniä…"
+  "ospite.registrati": "Luo ilmainen tili tallentaaksesi omat projektisi.",  "scarica.digitale": "Digitaalinen",
+  "scarica.stampa": "Tulostus",
+  "scarica.dimensioni": "Koko",
+  "scarica.qualita": "Laatu",
+  "scarica.pagine": "Sivut",
+  "scarica.pagine.aiuto": "esim. 1, 3 — tyhjä = kaikki",
+  "scarica.descrizione": "Valitse muoto, koko ja laatu"
 };

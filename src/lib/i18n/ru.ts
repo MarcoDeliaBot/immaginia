@@ -2896,4 +2896,11 @@ export const ru: Record<TranslationKey, string> = {
   "editor.aperturaFallita": "Не удалось открыть этот проект. Попробуй позже.",
   "editor.tornaAllaHome": "Вернуться на главную"
   "media.search.music": "Поиск музыки или звуков…"
+  "ospite.registrati": "Создайте бесплатный аккаунт, чтобы сохранять свои проекты.",  "scarica.digitale": "Цифровой",
+  "scarica.stampa": "Печать",
+  "scarica.dimensioni": "Размер",
+  "scarica.qualita": "Качество",
+  "scarica.pagine": "Страницы",
+  "scarica.pagine.aiuto": "напр. 1, 3 — пусто = все",
+  "scarica.descrizione": "Выбери формат, размер и качество"
 };

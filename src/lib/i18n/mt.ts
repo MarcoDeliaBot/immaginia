@@ -2899,4 +2899,11 @@ export const mt: Record<TranslationKey, string> = {
   "editor.aperturaFallita": "Ma kelliex nifttaħ dan il-proġett. Erġa' ipprova iktar tard.",
   "editor.tornaAllaHome": "Lura għall-paġna prinċipali"
   "media.search.music": "Fittex mużika jew ħsejjes…"
+  "ospite.registrati": "Oħloq kont b'xejn biex issalva l-proġetti tiegħek.",  "scarica.digitale": "Diġitali",
+  "scarica.stampa": "Stampa",
+  "scarica.dimensioni": "Daqs",
+  "scarica.qualita": "Kwalità",
+  "scarica.pagine": "Paġni",
+  "scarica.pagine.aiuto": "eż. 1, 3 — vojt = kollha",
+  "scarica.descrizione": "Agħżel il-format, id-daqs u l-kwalità"
 };

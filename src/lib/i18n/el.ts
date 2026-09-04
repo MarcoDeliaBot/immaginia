@@ -2899,4 +2899,11 @@ export const el: Record<TranslationKey, string> = {
   "editor.aperturaFallita": "Δεν μπορέσαμε να ανοίξουμε αυτό το έργο. Δοκίμασέ το ξανά αργότερα.",
   "editor.tornaAllaHome": "Πίσω στην αρχική"
   "media.search.music": "Αναζήτηση μουικής ή ήχων…"
+  "ospite.registrati": "Δημιουργήστε δωρεάν λογαριασμό για να αποθηκεύετε τα δικά σας έργα.",  "scarica.digitale": "Ψηφιακό",
+  "scarica.stampa": "Εκτύπωση",
+  "scarica.dimensioni": "Μέγεθος",
+  "scarica.qualita": "Ποιότητα",
+  "scarica.pagine": "Σελίδες",
+  "scarica.pagine.aiuto": "π.χ. 1, 3 — κενό = όλες",
+  "scarica.descrizione": "Διάλεξε μορφή, μέγεθος και ποιότητα"
 };

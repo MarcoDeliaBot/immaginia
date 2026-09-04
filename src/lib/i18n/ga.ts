@@ -2899,4 +2899,11 @@ export const ga: Record<TranslationKey, string> = {
   "editor.aperturaFallita": "Níorbh fhéidir an tionscadal a oscailt. Bain triail as arís níos déanaí.",
   "editor.tornaAllaHome": "Ar ais go dtí an príomhleathanach"
   "media.search.music": "Cuardaigh ceol nó fuaimannaí…"
+  "ospite.registrati": "Cruthaigh cuntas saor in aisce chun do thionscadail féin a shábháil.",  "scarica.digitale": "Digiteach",
+  "scarica.stampa": "Priontáil",
+  "scarica.dimensioni": "Méid",
+  "scarica.qualita": "Cáilíocht",
+  "scarica.pagine": "Leathanaigh",
+  "scarica.pagine.aiuto": "m.sh. 1, 3 — folamh = uile",
+  "scarica.descrizione": "Roghnaigh formáid, méid agus cáilíocht"
 };

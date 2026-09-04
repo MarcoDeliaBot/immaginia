@@ -2899,4 +2899,11 @@ export const da: Record<TranslationKey, string> = {
   "editor.aperturaFallita": "Projektet kunne ikke åbnes. Prøv igen senere.",
   "editor.tornaAllaHome": "Tilbage til forsiden"
   "media.search.music": "Søg musik eller lyde…"
+  "ospite.registrati": "Opret en gratis konto for at gemme dine egne projekter.",  "scarica.digitale": "Digital",
+  "scarica.stampa": "Udskrift",
+  "scarica.dimensioni": "Størrelse",
+  "scarica.qualita": "Kvalitet",
+  "scarica.pagine": "Sider",
+  "scarica.pagine.aiuto": "f.eks. 1, 3 — tom = alle",
+  "scarica.descrizione": "Vælg format, størrelse og kvalitet"
 };

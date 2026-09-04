@@ -2906,4 +2906,11 @@ export const zh: Record<TranslationKey, string> = {
   "editor.aperturaFallita": "无法打开此项目。请稍后重试。",
   "editor.tornaAllaHome": "返回首页"
   "media.search.music": "搜索音乐或音效…"
+  "ospite.registrati": "创建免费账户以保存你自己的项目。",  "scarica.digitale": "数字",
+  "scarica.stampa": "打印",
+  "scarica.dimensioni": "尺寸",
+  "scarica.qualita": "质量",
+  "scarica.pagine": "页面",
+  "scarica.pagine.aiuto": "例如 1, 3 — 留空 = 全部",
+  "scarica.descrizione": "选择格式、尺寸和质量"
 };

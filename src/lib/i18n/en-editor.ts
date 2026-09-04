@@ -1054,4 +1054,11 @@ export const enEditor = {
   "text.composizioni.righe": "lines",
   "stickers.licenze": "Stickers: {dettagli} — licence verified in public/stickers/LICENSE.md",
 "media.search.music": "Search music or sounds…",
+  "scarica.digitale": "Digital",
+  "scarica.stampa": "Print",
+  "scarica.dimensioni": "Size",
+  "scarica.qualita": "Quality",
+  "scarica.pagine": "Pages",
+  "scarica.pagine.aiuto": "e.g. 1, 3 — empty = all",
+  "scarica.descrizione": "Pick format, size and quality"
 } as const;

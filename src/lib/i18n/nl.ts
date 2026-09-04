@@ -2899,4 +2899,11 @@ export const nl: Record<TranslationKey, string> = {
   "editor.aperturaFallita": "Dit project kon niet worden geopend. Probeer het later opnieuw.",
   "editor.tornaAllaHome": "Terug naar de startpagina"
   "media.search.music": "Muziek of geluiden zoeken…"
+  "ospite.registrati": "Maak een gratis account om je eigen projecten op te slaan.",  "scarica.digitale": "Digitaal",
+  "scarica.stampa": "Drukwerk",
+  "scarica.dimensioni": "Grootte",
+  "scarica.qualita": "Kwaliteit",
+  "scarica.pagine": "Pagina's",
+  "scarica.pagine.aiuto": "bv. 1, 3 — leeg = alle",
+  "scarica.descrizione": "Kies formaat, grootte en kwaliteit"
 };

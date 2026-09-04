@@ -2899,4 +2899,11 @@ export const sk: Record<TranslationKey, string> = {
   "editor.aperturaFallita": "Tento projekt sa nepodarilo otvoriť. Skús to neskôr.",
   "editor.tornaAllaHome": "Späť na domovskú stránku"
   "media.search.music": "Hľadať hudbu alebo zvuky…"
+  "ospite.registrati": "Vytvorte si bezplatný účet a ukladajte vlastné projekty.",  "scarica.digitale": "Digitálne",
+  "scarica.stampa": "Tlač",
+  "scarica.dimensioni": "Rozmer",
+  "scarica.qualita": "Kvalita",
+  "scarica.pagine": "Strany",
+  "scarica.pagine.aiuto": "napr. 1, 3 — prázdne = všetky",
+  "scarica.descrizione": "Vyber formát, rozmer a kvalitu"
 };

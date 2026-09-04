@@ -2899,4 +2899,11 @@ export const lv: Record<TranslationKey, string> = {
   "editor.aperturaFallita": "Šo projektu nevarēja atvērt. Mēģini vēlāk.",
   "editor.tornaAllaHome": "Atpakaļ uz sākumlapu"
   "media.search.music": "Mūzikas vai skaņu meklēšana…"
+  "ospite.registrati": "Izveidojiet bezmaksas kontu, lai saglabātu savus projektus.",  "scarica.digitale": "Digitāls",
+  "scarica.stampa": "Druka",
+  "scarica.dimensioni": "Izmērs",
+  "scarica.qualita": "Kvalitāte",
+  "scarica.pagine": "Lappuses",
+  "scarica.pagine.aiuto": "piem. 1, 3 — tukšs = visas",
+  "scarica.descrizione": "Izvēlies formātu, izmēru un kvalitāti"
 };

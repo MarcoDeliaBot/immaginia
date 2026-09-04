@@ -2899,4 +2899,11 @@ export const ca: Record<TranslationKey, string> = {
   "editor.aperturaFallita": "No hem pogut obrir aquest projecte. Torna-ho a provar més tard.",
   "editor.tornaAllaHome": "Torna a l'inici"
   "media.search.music": "Cercar música o sons…"
+  "ospite.registrati": "Crea un compte gratuït per desar els teus projectes.",  "scarica.digitale": "Digital",
+  "scarica.stampa": "Impressió",
+  "scarica.dimensioni": "Mida",
+  "scarica.qualita": "Qualitat",
+  "scarica.pagine": "Pàgines",
+  "scarica.pagine.aiuto": "p. ex. 1, 3 — buit = totes",
+  "scarica.descrizione": "Tria format, mida i qualitat"
 };

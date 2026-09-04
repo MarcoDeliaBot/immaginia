@@ -2899,4 +2899,11 @@ export const hu: Record<TranslationKey, string> = {
   "editor.aperturaFallita": "A projektet nem sikerült megnyitni. Próbáld újra később.",
   "editor.tornaAllaHome": "Vissza a kezdőlapra"
   "media.search.music": "Zene vagy hangok keresése…"
+  "ospite.registrati": "Hozz létre ingyenes fiókot a saját projektjeid mentéséhez.",  "scarica.digitale": "Digitális",
+  "scarica.stampa": "Nyomtatás",
+  "scarica.dimensioni": "Méret",
+  "scarica.qualita": "Minőség",
+  "scarica.pagine": "Oldalak",
+  "scarica.pagine.aiuto": "pl. 1, 3 — üres = mind",
+  "scarica.descrizione": "Válaszd meg a formátumot, méretet és minőséget"
 };

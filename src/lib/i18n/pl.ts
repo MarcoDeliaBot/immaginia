@@ -2899,4 +2899,11 @@ export const pl: Record<TranslationKey, string> = {
   "editor.aperturaFallita": "Nie udało się otworzyć tego projektu. Spróbuj ponownie później.",
   "editor.tornaAllaHome": "Wróć do strony głównej"
   "media.search.music": "Szukaj muzyki lub dźwięków…"
+  "ospite.registrati": "Załóż bezpłatne konto, aby zapisywać własne projekty.",  "scarica.digitale": "Cyfrowy",
+  "scarica.stampa": "Druk",
+  "scarica.dimensioni": "Rozmiar",
+  "scarica.qualita": "Jakość",
+  "scarica.pagine": "Strony",
+  "scarica.pagine.aiuto": "np. 1, 3 — puste = wszystkie",
+  "scarica.descrizione": "Wybierz format, rozmiar i jakość"
 };

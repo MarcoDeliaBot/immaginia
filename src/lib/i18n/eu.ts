@@ -2899,4 +2899,11 @@ export const eu: Record<TranslationKey, string> = {
   "editor.aperturaFallita": "Ezin izan da proiektu hau ireki. Saiatu geroago.",
   "editor.tornaAllaHome": "Itzuli hasierara"
   "media.search.music": "Musika edo soinuak bilatu…"
+  "ospite.registrati": "Sortu doako kontu bat zure proiektuak gordetzeko.",  "scarica.digitale": "Digitala",
+  "scarica.stampa": "Inprimaketa",
+  "scarica.dimensioni": "Tamaina",
+  "scarica.qualita": "Kalitatea",
+  "scarica.pagine": "Orrialdeak",
+  "scarica.pagine.aiuto": "adib. 1, 3 — hutsik = dena",
+  "scarica.descrizione": "Aukeratu formatua, tamaina eta kalitatea"
 };

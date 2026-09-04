@@ -2899,4 +2899,11 @@ export const uk: Record<TranslationKey, string> = {
   "editor.aperturaFallita": "Не вдалося відкрити цей проєкт. Спробуй пізніше.",
   "editor.tornaAllaHome": "Повернутися на головну"
   "media.search.music": "Пошук музики або звуків…"
+  "ospite.registrati": "Створіть безкоштовний обліковий запис, щоб зберігати власні проєкти.",  "scarica.digitale": "Цифровий",
+  "scarica.stampa": "Друк",
+  "scarica.dimensioni": "Розмір",
+  "scarica.qualita": "Якість",
+  "scarica.pagine": "Сторінки",
+  "scarica.pagine.aiuto": "напр. 1, 3 — порожньо = всі",
+  "scarica.descrizione": "Вибери формат, розмір і якість"
 };
