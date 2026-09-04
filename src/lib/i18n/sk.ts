@@ -2888,7 +2888,6 @@ export const sk: Record<TranslationKey, string> = {
   "ospite.solaLettura": "Oprávnenie na úpravy bolo odobraté: odteraz len zobrazenie. Neodoslané zmeny neboli uložené — požiadajte o nový odkaz.",
   "ospite.spento": "Zdieľané úpravy momentálne nie sú k dispozícii.",
   "ospite.pianoRichiesto": "Plán vlastníka projektu momentálne neumožňuje zdieľané úpravy.",
-  "ospite.registrati": "Vytvorte si bezplatný účet a ukladajte vlastné projekty.",
   "moderazione.appello.titolo": "Myslíš, že ide o chybu? Odvolaj sa",
   "moderazione.appello.action": "Odvolať sa",
   "moderazione.appello.messaggio": "Napíš, prečo si myslíš, že ide o chybu",
@@ -2897,8 +2896,8 @@ export const sk: Record<TranslationKey, string> = {
   "moderazione.appello.giaAperto": "Už máš otvorené odvolanie",
   "moderazione.appello.errore": "Odvolanie sa neposlalo: skús to znova",
   "editor.aperturaFallita": "Tento projekt sa nepodarilo otvoriť. Skús to neskôr.",
-  "editor.tornaAllaHome": "Späť na domovskú stránku"
-  "media.search.music": "Hľadať hudbu alebo zvuky…"
+  "editor.tornaAllaHome": "Späť na domovskú stránku",
+  "media.search.music": "Hľadať hudbu alebo zvuky…",
   "ospite.registrati": "Vytvorte si bezplatný účet a ukladajte vlastné projekty.",  "scarica.digitale": "Digitálne",
   "scarica.stampa": "Tlač",
   "scarica.dimensioni": "Rozmer",

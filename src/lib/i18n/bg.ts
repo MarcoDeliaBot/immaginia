@@ -2888,7 +2888,6 @@ export const bg: Record<TranslationKey, string> = {
   "ospite.solaLettura": "Правото за редактиране беше оттеглено: оттук нататък само преглед. Неизпратените промени не са запазени — поискайте нова връзка.",
   "ospite.spento": "Споделеното редактиране в момента не е налично.",
   "ospite.pianoRichiesto": "Планът на собственика на проекта в момента не позволява споделено редактиране.",
-  "ospite.registrati": "Създайте безплатен акаунт, за да запазвате свои проекти.",
   "moderazione.appello.titolo": "Смяташ, че е грешка? Подай жалба",
   "moderazione.appello.action": "Подай жалба",
   "moderazione.appello.messaggio": "Разкажи защо смяташ, че е грешка",
@@ -2897,8 +2896,8 @@ export const bg: Record<TranslationKey, string> = {
   "moderazione.appello.giaAperto": "Вече имаш отворена жалба",
   "moderazione.appello.errore": "Жалбата не беше изпратена: опитай отново",
   "editor.aperturaFallita": "Не успяхме да отворим този проект. Опитай по-късно.",
-  "editor.tornaAllaHome": "Обратно към началото"
-  "media.search.music": "Търсене на музика или звуци…"
+  "editor.tornaAllaHome": "Обратно към началото",
+  "media.search.music": "Търсене на музика или звуци…",
   "ospite.registrati": "Създайте безплатен акаунт, за да запазвате свои проекти.",  "scarica.digitale": "Дигитално",
   "scarica.stampa": "Печат",
   "scarica.dimensioni": "Размер",

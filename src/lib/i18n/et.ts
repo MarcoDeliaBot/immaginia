@@ -2888,7 +2888,6 @@ export const et: Record<TranslationKey, string> = {
   "ospite.solaLettura": "Muutmisõigus võeti ära: edaspidi ainult vaatamine. Saatmata muudatusi ei salvestatud — küsi uut linki.",
   "ospite.spento": "Jagatud muutmine pole praegu saadaval.",
   "ospite.pianoRichiesto": "Projekti omaniku pakett ei luba praegu jagatud muutmist.",
-  "ospite.registrati": "Loo tasuta konto, et salvestada oma projekte.",
   "moderazione.appello.titolo": "Arvad, et see on viga? Esita apell",
   "moderazione.appello.action": "Esita apell",
   "moderazione.appello.messaggio": "Kirjuta, miks sa arvad, et see on viga",
@@ -2897,8 +2896,8 @@ export const et: Record<TranslationKey, string> = {
   "moderazione.appello.giaAperto": "Sul on juba avatud apell",
   "moderazione.appello.errore": "Apelli ei saadetud: proovi uuesti",
   "editor.aperturaFallita": "Seda projekti ei saanud avada. Proovi hiljem uuesti.",
-  "editor.tornaAllaHome": "Tagasi avalehele"
-  "media.search.music": "Otsi muusikat või helid…"
+  "editor.tornaAllaHome": "Tagasi avalehele",
+  "media.search.music": "Otsi muusikat või helid…",
   "ospite.registrati": "Loo tasuta konto, et salvestada oma projekte.",  "scarica.digitale": "Digitaalne",
   "scarica.stampa": "Trükk",
   "scarica.dimensioni": "Suurus",

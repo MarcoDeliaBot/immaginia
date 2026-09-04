@@ -2895,7 +2895,6 @@ export const ar: Record<TranslationKey, string> = {
   "ospite.solaLettura": "تم سحب إذن التعديل: من الآن للعرض فقط. لم تُحفظ التغييرات التي لم تُرسل بعد — اطلب رابطًا جديدًا.",
   "ospite.spento": "التعديل المشترك غير متاح حاليًا.",
   "ospite.pianoRichiesto": "خطة مالك المشروع لا تسمح بالتعديل المشترك حاليًا.",
-  "ospite.registrati": "أنشئ حسابًا مجانيًا لحفظ مشاريعك.",
   "moderazione.appello.titolo": "تعتقد أن هذا خطأ؟ قدّم اعتراضًا",
   "moderazione.appello.action": "قدّم اعتراضًا",
   "moderazione.appello.messaggio": "أخبرنا لماذا تعتقد أن هذا خطأ",
@@ -2904,8 +2903,8 @@ export const ar: Record<TranslationKey, string> = {
   "moderazione.appello.giaAperto": "لديك اعتراض مفتوح بالفعل",
   "moderazione.appello.errore": "لم يُرسل الاعتراض: حاول مرة أخرى",
   "editor.aperturaFallita": "تعذّر فتح هذا المشروع. أعد المحاولة لاحقًا.",
-  "editor.tornaAllaHome": "العودة إلى الرئيسية"
-  "media.search.music": "ابحث عن موسيقى أو أصوات…"
+  "editor.tornaAllaHome": "العودة إلى الرئيسية",
+  "media.search.music": "ابحث عن موسيقى أو أصوات…",
   "ospite.registrati": "أنشئ حسابًا مجانيًا لحفظ مشاريعك.",  "scarica.digitale": "رقمي",
   "scarica.stampa": "طباعة",
   "scarica.dimensioni": "المقاس",

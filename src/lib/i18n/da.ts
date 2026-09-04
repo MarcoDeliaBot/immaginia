@@ -2888,7 +2888,6 @@ export const da: Record<TranslationKey, string> = {
   "ospite.solaLettura": "Redigeringstilladelsen blev trukket tilbage: fra nu af kun visning. Ikke-sendte ændringer blev ikke gemt — bed om et nyt link.",
   "ospite.spento": "Delt redigering er ikke tilgængelig lige nu.",
   "ospite.pianoRichiesto": "Projektejerens plan tillader ikke delt redigering lige nu.",
-  "ospite.registrati": "Opret en gratis konto for at gemme dine egne projekter.",
   "moderazione.appello.titolo": "Synes du, det er en fejl? Gør indsigelse",
   "moderazione.appello.action": "Gør indsigelse",
   "moderazione.appello.messaggio": "Fortæl, hvorfor du synes, det er en fejl",
@@ -2897,8 +2896,8 @@ export const da: Record<TranslationKey, string> = {
   "moderazione.appello.giaAperto": "Du har allerede en åben indsigelse",
   "moderazione.appello.errore": "Indsigelsen blev ikke sendt: prøv igen",
   "editor.aperturaFallita": "Projektet kunne ikke åbnes. Prøv igen senere.",
-  "editor.tornaAllaHome": "Tilbage til forsiden"
-  "media.search.music": "Søg musik eller lyde…"
+  "editor.tornaAllaHome": "Tilbage til forsiden",
+  "media.search.music": "Søg musik eller lyde…",
   "ospite.registrati": "Opret en gratis konto for at gemme dine egne projekter.",  "scarica.digitale": "Digital",
   "scarica.stampa": "Udskrift",
   "scarica.dimensioni": "Størrelse",

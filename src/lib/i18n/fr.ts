@@ -2885,7 +2885,6 @@ export const fr: Record<TranslationKey, string> = {
   "ospite.solaLettura": "L'autorisation de modification a été retirée : désormais lecture seule. Les modifications non envoyées n'ont pas été enregistrées — demandez un nouveau lien.",
   "ospite.spento": "La modification partagée n'est pas disponible pour le moment.",
   "ospite.pianoRichiesto": "L'abonnement du propriétaire du projet ne permet pas la modification partagée pour le moment.",
-  "ospite.registrati": "Créez un compte gratuit pour enregistrer vos propres projets.",
   "moderazione.appello.titolo": "Tu penses que c'est une erreur ? Fais appel",
   "moderazione.appello.action": "Faire appel",
   "moderazione.appello.messaggio": "Raconte pourquoi tu penses que c'est une erreur",
@@ -2894,8 +2893,8 @@ export const fr: Record<TranslationKey, string> = {
   "moderazione.appello.giaAperto": "Tu as déjà un appel ouvert",
   "moderazione.appello.errore": "L'appel n'est pas parti : réessaie",
   "editor.aperturaFallita": "Nous n'avons pas pu ouvrir ce projet. Réessaie plus tard.",
-  "editor.tornaAllaHome": "Retour à l'accueil"
-  "media.search.music": "Rechercher des musiques ou des sons…"
+  "editor.tornaAllaHome": "Retour à l'accueil",
+  "media.search.music": "Rechercher des musiques ou des sons…",
   "ospite.registrati": "Créez un compte gratuit pour enregistrer vos propres projets.",  "scarica.digitale": "Numérique",
   "scarica.stampa": "Impression",
   "scarica.dimensioni": "Taille",

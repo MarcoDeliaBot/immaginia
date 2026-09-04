@@ -2888,7 +2888,6 @@ export const de: Record<TranslationKey, string> = {
   "ospite.solaLettura": "Die Bearbeitungsberechtigung wurde entzogen: ab jetzt nur Ansicht. Noch nicht gesendete Änderungen wurden nicht gespeichert – bitte um einen neuen Link.",
   "ospite.spento": "Gemeinsames Bearbeiten ist derzeit nicht verfügbar.",
   "ospite.pianoRichiesto": "Der Plan des Projektinhabers erlaubt derzeit kein gemeinsames Bearbeiten.",
-  "ospite.registrati": "Erstelle ein kostenloses Konto, um eigene Projekte zu speichern.",
   "moderazione.appello.titolo": "Du denkst, das ist ein Fehler? Lege Einspruch ein",
   "moderazione.appello.action": "Einspruch einlegen",
   "moderazione.appello.messaggio": "Erzähl uns, warum du das für einen Fehler hältst",
@@ -2897,8 +2896,8 @@ export const de: Record<TranslationKey, string> = {
   "moderazione.appello.giaAperto": "Du hast schon einen offenen Einspruch",
   "moderazione.appello.errore": "Der Einspruch wurde nicht gesendet: versuch es nochmal",
   "editor.aperturaFallita": "Dieses Projekt ließ sich nicht öffnen. Versuch es später noch einmal.",
-  "editor.tornaAllaHome": "Zurück zur Startseite"
-  "media.search.music": "Musik oder Geräusche suchen…"
+  "editor.tornaAllaHome": "Zurück zur Startseite",
+  "media.search.music": "Musik oder Geräusche suchen…",
   "ospite.registrati": "Erstelle ein kostenloses Konto, um eigene Projekte zu speichern.",  "scarica.digitale": "Digital",
   "scarica.stampa": "Druck",
   "scarica.dimensioni": "Größe",

@@ -2888,7 +2888,6 @@ export const mt: Record<TranslationKey, string> = {
   "ospite.solaLettura": "Il-permess ta' editjar ġie rtirat: minn issa 'l quddiem wiri biss. Il-bidliet li għadhom ma ntbagħtux ma ġewx salvati — itlob link ġdid.",
   "ospite.spento": "L-editjar kondiviż mhux disponibbli bħalissa.",
   "ospite.pianoRichiesto": "Il-pjan tas-sid tal-proġett ma jippermettix editjar kondiviż bħalissa.",
-  "ospite.registrati": "Oħloq kont b'xejn biex issalva l-proġetti tiegħek.",
   "moderazione.appello.titolo": "Tħoss li dan hu żball? Appella",
   "moderazione.appello.action": "Appella",
   "moderazione.appello.messaggio": "Għidilna għaliex tħoss li dan hu żball",
@@ -2897,8 +2896,8 @@ export const mt: Record<TranslationKey, string> = {
   "moderazione.appello.giaAperto": "Għandek diġà appell miftuħ",
   "moderazione.appello.errore": "L-appell ma tbagħtex: erġa' ipprova",
   "editor.aperturaFallita": "Ma kelliex nifttaħ dan il-proġett. Erġa' ipprova iktar tard.",
-  "editor.tornaAllaHome": "Lura għall-paġna prinċipali"
-  "media.search.music": "Fittex mużika jew ħsejjes…"
+  "editor.tornaAllaHome": "Lura għall-paġna prinċipali",
+  "media.search.music": "Fittex mużika jew ħsejjes…",
   "ospite.registrati": "Oħloq kont b'xejn biex issalva l-proġetti tiegħek.",  "scarica.digitale": "Diġitali",
   "scarica.stampa": "Stampa",
   "scarica.dimensioni": "Daqs",

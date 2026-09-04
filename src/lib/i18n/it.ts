@@ -2888,7 +2888,6 @@ export const it: Record<TranslationKey, string> = {
   "ospite.solaLettura": "Il permesso di modifica è stato ritirato: da qui in poi solo lettura. Le modifiche non ancora inviate non sono state salvate — chiedi un nuovo link a chi ha condiviso il progetto.",
   "ospite.spento": "La modifica condivisa non è disponibile al momento.",
   "ospite.pianoRichiesto": "Il piano del proprietario del progetto non consente la modifica condivisa al momento.",
-  "ospite.registrati": "Crea un account gratuito per salvare i tuoi progetti.",
   "moderazione.appello.titolo": "Pensi sia un errore? Fai appello",
   "moderazione.appello.action": "Fai appello",
   "moderazione.appello.messaggio": "Racconta perché secondo te è un errore",
@@ -2897,8 +2896,8 @@ export const it: Record<TranslationKey, string> = {
   "moderazione.appello.giaAperto": "Hai già un appello aperto",
   "moderazione.appello.errore": "L'appello non è partito: riprova",
   "editor.aperturaFallita": "Non è stato possibile aprire il progetto. Riprova più tardi.",
-  "editor.tornaAllaHome": "Torna alla home"
-  "media.search.music": "Cerca musica o suoni…"
+  "editor.tornaAllaHome": "Torna alla home",
+  "media.search.music": "Cerca musica o suoni…",
   "ospite.registrati": "Crea un account gratuito per salvare i tuoi progetti.",  "scarica.digitale": "Digitale",
   "scarica.stampa": "Stampa",
   "scarica.dimensioni": "Dimensioni",

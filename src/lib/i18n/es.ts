@@ -2888,7 +2888,6 @@ export const es: Record<TranslationKey, string> = {
   "ospite.solaLettura": "Se retiró el permiso de edición: a partir de ahora solo lectura. Los cambios no enviados no se guardaron; pide un nuevo enlace a quien compartió el proyecto.",
   "ospite.spento": "La edición compartida no está disponible ahora mismo.",
   "ospite.pianoRichiesto": "El plan del propietario del proyecto no permite la edición compartida por ahora.",
-  "ospite.registrati": "Crea una cuenta gratuita para guardar tus propios proyectos.",
   "moderazione.appello.titolo": "¿Crees que es un error? Presenta un recurso",
   "moderazione.appello.action": "Presentar recurso",
   "moderazione.appello.messaggio": "Cuéntanos por qué crees que es un error",
@@ -2897,8 +2896,8 @@ export const es: Record<TranslationKey, string> = {
   "moderazione.appello.giaAperto": "Ya tienes un recurso abierto",
   "moderazione.appello.errore": "El recurso no se ha enviado: inténtalo de nuevo",
   "editor.aperturaFallita": "No hemos podido abrir este proyecto. Inténtalo más tarde.",
-  "editor.tornaAllaHome": "Volver al inicio"
-  "media.search.music": "Buscar música o sonidos…"
+  "editor.tornaAllaHome": "Volver al inicio",
+  "media.search.music": "Buscar música o sonidos…",
   "ospite.registrati": "Crea una cuenta gratuita para guardar tus propios proyectos.",  "scarica.digitale": "Digital",
   "scarica.stampa": "Impresión",
   "scarica.dimensioni": "Tamaño",

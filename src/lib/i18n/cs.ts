@@ -2888,7 +2888,6 @@ export const cs: Record<TranslationKey, string> = {
   "ospite.solaLettura": "Oprávnění k úpravám bylo odebráno: od teď jen zobrazení. Neodeslané změny nebyly uloženy — požádejte o nový odkaz.",
   "ospite.spento": "Sdílené úpravy nyní nejsou k dispozici.",
   "ospite.pianoRichiesto": "Plán vlastníka projektu momentálně sdílené úpravy neumožňuje.",
-  "ospite.registrati": "Vytvořte si bezplatný účet a ukládejte vlastní projekty.",
   "moderazione.appello.titolo": "Myslíš, že jde o omyl? Odvol se",
   "moderazione.appello.action": "Odvolat se",
   "moderazione.appello.messaggio": "Napiš, proč si myslíš, že jde o omyl",
@@ -2897,8 +2896,8 @@ export const cs: Record<TranslationKey, string> = {
   "moderazione.appello.giaAperto": "Už máš otevřené odvolání",
   "moderazione.appello.errore": "Odvolání se neposlalo: zkus to znovu",
   "editor.aperturaFallita": "Tento projekt se nepodařilo otevřít. Zkus to později.",
-  "editor.tornaAllaHome": "Zpět na domovskou stránku"
-  "media.search.music": "Hledat hudbu nebo zvuky…"
+  "editor.tornaAllaHome": "Zpět na domovskou stránku",
+  "media.search.music": "Hledat hudbu nebo zvuky…",
   "ospite.registrati": "Vytvořte si bezplatný účet a ukládejte vlastní projekty.",  "scarica.digitale": "Digitální",
   "scarica.stampa": "Tisk",
   "scarica.dimensioni": "Rozměr",

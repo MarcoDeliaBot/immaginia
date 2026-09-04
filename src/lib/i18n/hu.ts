@@ -2888,7 +2888,6 @@ export const hu: Record<TranslationKey, string> = {
   "ospite.solaLettura": "A szerkesztési jogot visszavonták: mostantól csak megtekintés. A még el nem küldött módosítások nem lettek mentve — kérj új linket.",
   "ospite.spento": "A közös szerkesztés jelenleg nem érhető el.",
   "ospite.pianoRichiesto": "A projekt tulajdonosának csomagja jelenleg nem engedi a közös szerkesztést.",
-  "ospite.registrati": "Hozz létre ingyenes fiókot a saját projektjeid mentéséhez.",
   "moderazione.appello.titolo": "Szerinted hiba? Fellebbezz",
   "moderazione.appello.action": "Fellebbezés",
   "moderazione.appello.messaggio": "Írd meg, miért gondolod, hogy hiba",
@@ -2897,8 +2896,8 @@ export const hu: Record<TranslationKey, string> = {
   "moderazione.appello.giaAperto": "Már van nyitott fellebbezésed",
   "moderazione.appello.errore": "A fellebbezés nem ment el: próbáld újra",
   "editor.aperturaFallita": "A projektet nem sikerült megnyitni. Próbáld újra később.",
-  "editor.tornaAllaHome": "Vissza a kezdőlapra"
-  "media.search.music": "Zene vagy hangok keresése…"
+  "editor.tornaAllaHome": "Vissza a kezdőlapra",
+  "media.search.music": "Zene vagy hangok keresése…",
   "ospite.registrati": "Hozz létre ingyenes fiókot a saját projektjeid mentéséhez.",  "scarica.digitale": "Digitális",
   "scarica.stampa": "Nyomtatás",
   "scarica.dimensioni": "Méret",

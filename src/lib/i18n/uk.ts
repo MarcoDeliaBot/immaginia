@@ -2888,7 +2888,6 @@ export const uk: Record<TranslationKey, string> = {
   "ospite.solaLettura": "Право на редагування відкликано: далі лише перегляд. Невідправлені зміни не збережено — попросіть нове посилання.",
   "ospite.spento": "Спільне редагування зараз недоступне.",
   "ospite.pianoRichiesto": "План власника проєкту зараз не дозволяє спільне редагування.",
-  "ospite.registrati": "Створіть безкоштовний обліковий запис, щоб зберігати власні проєкти.",
   "moderazione.appello.titolo": "Думаєш, що це помилка? Подай апеляцію",
   "moderazione.appello.action": "Подати апеляцію",
   "moderazione.appello.messaggio": "Розкажи, чому вважаєш це помилкою",
@@ -2897,8 +2896,8 @@ export const uk: Record<TranslationKey, string> = {
   "moderazione.appello.giaAperto": "У тебе вже є відкрита апеляція",
   "moderazione.appello.errore": "Апеляція не надіслалася: спробуй ще раз",
   "editor.aperturaFallita": "Не вдалося відкрити цей проєкт. Спробуй пізніше.",
-  "editor.tornaAllaHome": "Повернутися на головну"
-  "media.search.music": "Пошук музики або звуків…"
+  "editor.tornaAllaHome": "Повернутися на головну",
+  "media.search.music": "Пошук музики або звуків…",
   "ospite.registrati": "Створіть безкоштовний обліковий запис, щоб зберігати власні проєкти.",  "scarica.digitale": "Цифровий",
   "scarica.stampa": "Друк",
   "scarica.dimensioni": "Розмір",

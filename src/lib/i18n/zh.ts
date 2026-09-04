@@ -2895,7 +2895,6 @@ export const zh: Record<TranslationKey, string> = {
   "ospite.solaLettura": "编辑权限已被撤回：此后仅可查看。尚未发送的更改未被保存，请向分享者索取新链接。",
   "ospite.spento": "共享编辑目前不可用。",
   "ospite.pianoRichiesto": "项目所有者的套餐目前不允许共享编辑。",
-  "ospite.registrati": "创建免费账户以保存你自己的项目。",
   "moderazione.appello.titolo": "觉得这是个错误？提出申诉",
   "moderazione.appello.action": "提出申诉",
   "moderazione.appello.messaggio": "告诉我们为什么你觉得这是个错误",
@@ -2904,8 +2903,8 @@ export const zh: Record<TranslationKey, string> = {
   "moderazione.appello.giaAperto": "你已有一个进行中的申诉",
   "moderazione.appello.errore": "申诉未发送：请重试",
   "editor.aperturaFallita": "无法打开此项目。请稍后重试。",
-  "editor.tornaAllaHome": "返回首页"
-  "media.search.music": "搜索音乐或音效…"
+  "editor.tornaAllaHome": "返回首页",
+  "media.search.music": "搜索音乐或音效…",
   "ospite.registrati": "创建免费账户以保存你自己的项目。",  "scarica.digitale": "数字",
   "scarica.stampa": "打印",
   "scarica.dimensioni": "尺寸",

@@ -2888,7 +2888,6 @@ export const be: Record<TranslationKey, string> = {
   "ospite.solaLettura": "Права на рэдагаванне адклікана: далей толькі прагляд. Неадпраўленыя змены не захаваны — папрасіце новую спасылку.",
   "ospite.spento": "Сумеснае рэдагаванне зараз недаступна.",
   "ospite.pianoRichiesto": "План уладальніка праекта зараз не дазваляе сумеснае рэдагаванне.",
-  "ospite.registrati": "Стварыце бясплатны ўліковы запіс, каб захоўваць свае праекты.",
   "moderazione.appello.titolo": "Думаеш, гэта памылка? Падай апеляцыю",
   "moderazione.appello.action": "Падаць апеляцыю",
   "moderazione.appello.messaggio": "Раскажы, чаму лічыш гэта памылкай",
@@ -2897,8 +2896,8 @@ export const be: Record<TranslationKey, string> = {
   "moderazione.appello.giaAperto": "У тебя ўжо ёсць адкрытая апеляцыя",
   "moderazione.appello.errore": "Апеляцыя не дасланая: паспрабуй яшчэ раз",
   "editor.aperturaFallita": "Не атрымалася адкрыць гэты праект. Паспрабуй пазней.",
-  "editor.tornaAllaHome": "Вярнуцца на галоўную"
-  "media.search.music": "Пошук музыкі або гукаў…"
+  "editor.tornaAllaHome": "Вярнуцца на галоўную",
+  "media.search.music": "Пошук музыкі або гукаў…",
   "ospite.registrati": "Стварыце бясплатны ўліковы запіс, каб захоўваць свае праекты.",  "scarica.digitale": "Лічбавы",
   "scarica.stampa": "Друк",
   "scarica.dimensioni": "Памер",

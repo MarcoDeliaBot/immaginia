@@ -2888,7 +2888,6 @@ export const ga: Record<TranslationKey, string> = {
   "ospite.solaLettura": "Tarraingíodh siar an cead eagarthóireachta: amharc amháin as seo amach. Níor sábháladh athruithe nár seoladh — iarr nasc nua.",
   "ospite.spento": "Níl eagarthóireacht roinnte ar fáil faoi láthair.",
   "ospite.pianoRichiesto": "Ní cheadaíonn plean úinéir an tionscadail eagarthóireacht roinnte faoi láthair.",
-  "ospite.registrati": "Cruthaigh cuntas saor in aisce chun do thionscadail féin a shábháil.",
   "moderazione.appello.titolo": "Measann tú gur earráid é? Déan achomharc",
   "moderazione.appello.action": "Déan achomharc",
   "moderazione.appello.messaggio": "Inis dúinn cén fáth a mheasann tú gur earráid é",
@@ -2897,8 +2896,8 @@ export const ga: Record<TranslationKey, string> = {
   "moderazione.appello.giaAperto": "Tá achomharc oscailte agat cheana",
   "moderazione.appello.errore": "Níor seoladh an t-achomharc: bain triail eile as",
   "editor.aperturaFallita": "Níorbh fhéidir an tionscadal a oscailt. Bain triail as arís níos déanaí.",
-  "editor.tornaAllaHome": "Ar ais go dtí an príomhleathanach"
-  "media.search.music": "Cuardaigh ceol nó fuaimannaí…"
+  "editor.tornaAllaHome": "Ar ais go dtí an príomhleathanach",
+  "media.search.music": "Cuardaigh ceol nó fuaimannaí…",
   "ospite.registrati": "Cruthaigh cuntas saor in aisce chun do thionscadail féin a shábháil.",  "scarica.digitale": "Digiteach",
   "scarica.stampa": "Priontáil",
   "scarica.dimensioni": "Méid",

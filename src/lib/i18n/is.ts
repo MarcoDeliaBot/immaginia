@@ -2888,7 +2888,6 @@ export const is: Record<TranslationKey, string> = {
   "ospite.solaLettura": "Breytingaheimild var afturkölluð: héðan í frá aðeins skoðun. Ósendar breytingar voru ekki vistaðar — biddu um nýjan tengil.",
   "ospite.spento": "Sameiginleg breyting er ekki í boði núna.",
   "ospite.pianoRichiesto": "Áskrift eiganda verkefnisins leyfir ekki sameiginlega breytingu núna.",
-  "ospite.registrati": "Búðu til ókeypis reikning til að vista eigin verkefni.",
   "moderazione.appello.titolo": "Heldur þú að þetta sé mistök? Kærðu",
   "moderazione.appello.action": "Kærðu",
   "moderazione.appello.messaggio": "Segðu hvers vegna þú heldur að þetta sé mistök",
@@ -2897,8 +2896,8 @@ export const is: Record<TranslationKey, string> = {
   "moderazione.appello.giaAperto": "Þú hefur þegar opna kæru",
   "moderazione.appello.errore": "Kæran komst ekki á framfæri: reyndu aftur",
   "editor.aperturaFallita": "Ekki tókst að opna þetta verkefni. Reyndu aftur síðar.",
-  "editor.tornaAllaHome": "Aftur á forsíðuna"
-  "media.search.music": "Leitaðu að tónlist eða hljóðum…"
+  "editor.tornaAllaHome": "Aftur á forsíðuna",
+  "media.search.music": "Leitaðu að tónlist eða hljóðum…",
   "ospite.registrati": "Búðu til ókeypis reikning til að vista eigin verkefni.",  "scarica.digitale": "Stafrænt",
   "scarica.stampa": "Prentun",
   "scarica.dimensioni": "Stærð",

@@ -2888,7 +2888,6 @@ export const el: Record<TranslationKey, string> = {
   "ospite.solaLettura": "Η άδεια επεξεργασίας ανακλήθηκε: από εδώ και πέρα μόνο προβολή. Οι μη σταλμένες αλλαγές δεν αποθηκεύτηκαν — ζητήστε νέο σύνδεσμο.",
   "ospite.spento": "Η κοινή επεξεργασία δεν είναι διαθέσιμη αυτήν τη στιγμή.",
   "ospite.pianoRichiesto": "Το πλάνο του ιδιοκτήτη του έργου δεν επιτρέπει κοινή επεξεργασία αυτήν τη στιγμή.",
-  "ospite.registrati": "Δημιουργήστε δωρεάν λογαριασμό για να αποθηκεύετε τα δικά σας έργα.",
   "moderazione.appello.titolo": "Νομίζεις ότι είναι λάθος; Κάνε ένσταση",
   "moderazione.appello.action": "Κάνε ένσταση",
   "moderazione.appello.messaggio": "Πες γιατί νομίζεις ότι είναι λάθος",
@@ -2897,8 +2896,8 @@ export const el: Record<TranslationKey, string> = {
   "moderazione.appello.giaAperto": "Έχεις ήδη ανοιχτή ένσταση",
   "moderazione.appello.errore": "Η ένσταση δεν στάλθηκε: δοκίμασε ξανά",
   "editor.aperturaFallita": "Δεν μπορέσαμε να ανοίξουμε αυτό το έργο. Δοκίμασέ το ξανά αργότερα.",
-  "editor.tornaAllaHome": "Πίσω στην αρχική"
-  "media.search.music": "Αναζήτηση μουικής ή ήχων…"
+  "editor.tornaAllaHome": "Πίσω στην αρχική",
+  "media.search.music": "Αναζήτηση μουικής ή ήχων…",
   "ospite.registrati": "Δημιουργήστε δωρεάν λογαριασμό για να αποθηκεύετε τα δικά σας έργα.",  "scarica.digitale": "Ψηφιακό",
   "scarica.stampa": "Εκτύπωση",
   "scarica.dimensioni": "Μέγεθος",

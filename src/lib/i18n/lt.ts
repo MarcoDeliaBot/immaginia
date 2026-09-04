@@ -2888,7 +2888,6 @@ export const lt: Record<TranslationKey, string> = {
   "ospite.solaLettura": "Redagavimo leidimas atšauktas: nuo šiol tik peržiūra. Neišsiųsti pakeitimai neišsaugoti — paprašykite naujos nuorodos.",
   "ospite.spento": "Bendras redagavimas šiuo metu negalimas.",
   "ospite.pianoRichiesto": "Projekto savininko planas šiuo metu neleidžia bendro redagavimo.",
-  "ospite.registrati": "Susikurkite nemokamą paskyrą ir išsaugokite savo projektus.",
   "moderazione.appello.titolo": "Manai, kad tai klaida? Pateik apeliaciją",
   "moderazione.appello.action": "Pateik apeliaciją",
   "moderazione.appello.messaggio": "Pasakyk, kodėl manai, kad tai klaida",
@@ -2897,8 +2896,8 @@ export const lt: Record<TranslationKey, string> = {
   "moderazione.appello.giaAperto": "Jau turi atvirą apeliaciją",
   "moderazione.appello.errore": "Apeliacija neišsiųsta: pabandyk dar kartą",
   "editor.aperturaFallita": "Nepavyko atidaryti šio projekto. Pabandyk vėliau.",
-  "editor.tornaAllaHome": "Grįžti į pradžią"
-  "media.search.music": "Ieškoti muzikos ar garsų…"
+  "editor.tornaAllaHome": "Grįžti į pradžią",
+  "media.search.music": "Ieškoti muzikos ar garsų…",
   "ospite.registrati": "Susikurkite nemokamą paskyrą ir išsaugokite savo projektus.",  "scarica.digitale": "Skaitmeninis",
   "scarica.stampa": "Spausdinimas",
   "scarica.dimensioni": "Dydis",

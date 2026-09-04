@@ -2888,7 +2888,6 @@ export const pl: Record<TranslationKey, string> = {
   "ospite.solaLettura": "Uprawnienie do edycji zostało cofnięte: od teraz tylko podgląd. Niewysłane zmiany nie zostały zapisane — poproś o nowy link.",
   "ospite.spento": "Wspólna edycja jest obecnie niedostępna.",
   "ospite.pianoRichiesto": "Plan właściciela projektu nie pozwala obecnie na wspólną edycję.",
-  "ospite.registrati": "Załóż bezpłatne konto, aby zapisywać własne projekty.",
   "moderazione.appello.titolo": "Uważasz, że to pomyłka? Odwołaj się",
   "moderazione.appello.action": "Odwołaj się",
   "moderazione.appello.messaggio": "Napisz, dlaczego uważasz to za pomyłkę",
@@ -2897,8 +2896,8 @@ export const pl: Record<TranslationKey, string> = {
   "moderazione.appello.giaAperto": "Masz już otwarte odwołanie",
   "moderazione.appello.errore": "Odwołanie nie zostało wysłane: spróbuj ponownie",
   "editor.aperturaFallita": "Nie udało się otworzyć tego projektu. Spróbuj ponownie później.",
-  "editor.tornaAllaHome": "Wróć do strony głównej"
-  "media.search.music": "Szukaj muzyki lub dźwięków…"
+  "editor.tornaAllaHome": "Wróć do strony głównej",
+  "media.search.music": "Szukaj muzyki lub dźwięków…",
   "ospite.registrati": "Załóż bezpłatne konto, aby zapisywać własne projekty.",  "scarica.digitale": "Cyfrowy",
   "scarica.stampa": "Druk",
   "scarica.dimensioni": "Rozmiar",

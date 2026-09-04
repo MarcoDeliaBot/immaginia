@@ -2888,7 +2888,6 @@ export const sl: Record<TranslationKey, string> = {
   "ospite.solaLettura": "Dovoljenje za urejanje je bilo preklicano: od zdaj samo ogled. Neposlane spremembe niso bile shranjene — prosite za novo povezavo.",
   "ospite.spento": "Skupno urejanje trenutno ni na voljo.",
   "ospite.pianoRichiesto": "Paket lastnika projekta trenutno ne omogoča skupnega urejanja.",
-  "ospite.registrati": "Ustvari brezplačen račun in shrani svoje projekte.",
   "moderazione.appello.titolo": "Meniš, da je to napaka? Uveljavi pritožbo",
   "moderazione.appello.action": "Uveljavi pritožbo",
   "moderazione.appello.messaggio": "Povej, zakaj meniš, da je to napaka",
@@ -2897,8 +2896,8 @@ export const sl: Record<TranslationKey, string> = {
   "moderazione.appello.giaAperto": "Že imaš odprto pritožbo",
   "moderazione.appello.errore": "Pritožba ni bila poslana: poskusi znova",
   "editor.aperturaFallita": "Tega projekta ni bilo mogoče odpreti. Poskusi pozneje.",
-  "editor.tornaAllaHome": "Nazaj na domačo stran"
-  "media.search.music": "Iskanje glasbe ali zvokov…"
+  "editor.tornaAllaHome": "Nazaj na domačo stran",
+  "media.search.music": "Iskanje glasbe ali zvokov…",
   "ospite.registrati": "Ustvari brezplačen račun in shrani svoje projekte.",  "scarica.digitale": "Digitalno",
   "scarica.stampa": "Tisk",
   "scarica.dimensioni": "Velikost",

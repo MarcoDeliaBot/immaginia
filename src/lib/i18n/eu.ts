@@ -2888,7 +2888,6 @@ export const eu: Record<TranslationKey, string> = {
   "ospite.solaLettura": "Editatzeko baimena kendu da: hemendik aurrera ikusteko soilik. Bidali gabeko aldaketak ez dira gorde — eskatu esteka berri bat.",
   "ospite.spento": "Edizio partekatua ez dago erabilgarri une honetan.",
   "ospite.pianoRichiesto": "Proiektuaren jabearen planak ez du edizio partekatua onartzen une honetan.",
-  "ospite.registrati": "Sortu doako kontu bat zure proiektuak gordetzeko.",
   "moderazione.appello.titolo": "Errorea dela uste duzu? Errekurritu",
   "moderazione.appello.action": "Errekurritu",
   "moderazione.appello.messaggio": "Azaldu zergatik uste duzun errorea den",
@@ -2897,8 +2896,8 @@ export const eu: Record<TranslationKey, string> = {
   "moderazione.appello.giaAperto": "Irekita duzun errekurtso bat duzu dagoeneko",
   "moderazione.appello.errore": "Errekurtsoa ez da bidali: saiatu berriro",
   "editor.aperturaFallita": "Ezin izan da proiektu hau ireki. Saiatu geroago.",
-  "editor.tornaAllaHome": "Itzuli hasierara"
-  "media.search.music": "Musika edo soinuak bilatu…"
+  "editor.tornaAllaHome": "Itzuli hasierara",
+  "media.search.music": "Musika edo soinuak bilatu…",
   "ospite.registrati": "Sortu doako kontu bat zure proiektuak gordetzeko.",  "scarica.digitale": "Digitala",
   "scarica.stampa": "Inprimaketa",
   "scarica.dimensioni": "Tamaina",

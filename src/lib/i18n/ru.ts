@@ -2885,7 +2885,6 @@ export const ru: Record<TranslationKey, string> = {
   "ospite.solaLettura": "Право на редактирование отозвано: дальше только просмотр. Неотправленные изменения не сохранены — попросите новую ссылку.",
   "ospite.spento": "Совместное редактирование сейчас недоступно.",
   "ospite.pianoRichiesto": "Тариф владельца проекта сейчас не позволяет совместное редактирование.",
-  "ospite.registrati": "Создайте бесплатный аккаунт, чтобы сохранять свои проекты.",
   "moderazione.appello.titolo": "Думаешь, это ошибка? Подай апелляцию",
   "moderazione.appello.action": "Подать апелляцию",
   "moderazione.appello.messaggio": "Расскажи, почему считаешь это ошибкой",
@@ -2894,8 +2893,8 @@ export const ru: Record<TranslationKey, string> = {
   "moderazione.appello.giaAperto": "У тебя уже есть открытая апелляция",
   "moderazione.appello.errore": "Апелляция не отправилась: попробуй ещё раз",
   "editor.aperturaFallita": "Не удалось открыть этот проект. Попробуй позже.",
-  "editor.tornaAllaHome": "Вернуться на главную"
-  "media.search.music": "Поиск музыки или звуков…"
+  "editor.tornaAllaHome": "Вернуться на главную",
+  "media.search.music": "Поиск музыки или звуков…",
   "ospite.registrati": "Создайте бесплатный аккаунт, чтобы сохранять свои проекты.",  "scarica.digitale": "Цифровой",
   "scarica.stampa": "Печать",
   "scarica.dimensioni": "Размер",

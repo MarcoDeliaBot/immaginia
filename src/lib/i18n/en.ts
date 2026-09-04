@@ -410,6 +410,6 @@ export const en = {
   "moderazione.appello.giaAperto": "You already have an open appeal",
   "moderazione.appello.errore": "The appeal didn't go through: try again",
   "editor.aperturaFallita": "We couldn't open this project. Try again later.",
-  "editor.tornaAllaHome": "Back to home"
+  "editor.tornaAllaHome": "Back to home",
   "pro.elementoBloccato": "Pro element: you can edit it only with an active plan"
 } as const;

@@ -2888,7 +2888,6 @@ export const ca: Record<TranslationKey, string> = {
   "ospite.solaLettura": "S'ha retirat el permís d'edició: a partir d'ara només lectura. Els canvis no enviats no s'han desat — demana un nou enllaç.",
   "ospite.spento": "L'edició compartida no està disponible ara mateix.",
   "ospite.pianoRichiesto": "El pla del propietari del projecte no permet l'edició compartida ara mateix.",
-  "ospite.registrati": "Crea un compte gratuït per desar els teus projectes.",
   "moderazione.appello.titolo": "Penses que és un error? Fes recurs",
   "moderazione.appello.action": "Fes recurs",
   "moderazione.appello.messaggio": "Explica per què penses que és un error",
@@ -2897,8 +2896,8 @@ export const ca: Record<TranslationKey, string> = {
   "moderazione.appello.giaAperto": "Ja tens un recurs obert",
   "moderazione.appello.errore": "El recurs no s'ha enviat: torna-ho a provar",
   "editor.aperturaFallita": "No hem pogut obrir aquest projecte. Torna-ho a provar més tard.",
-  "editor.tornaAllaHome": "Torna a l'inici"
-  "media.search.music": "Cercar música o sons…"
+  "editor.tornaAllaHome": "Torna a l'inici",
+  "media.search.music": "Cercar música o sons…",
   "ospite.registrati": "Crea un compte gratuït per desar els teus projectes.",  "scarica.digitale": "Digital",
   "scarica.stampa": "Impressió",
   "scarica.dimensioni": "Mida",

@@ -2888,7 +2888,6 @@ export const ro: Record<TranslationKey, string> = {
   "ospite.solaLettura": "Permisiunea de editare a fost retrasă: de acum doar vizualizare. Modificările netrimise nu au fost salvate — cere un link nou.",
   "ospite.spento": "Editarea partajată nu este disponibilă momentan.",
   "ospite.pianoRichiesto": "Planul proprietarului proiectului nu permite editarea partajată momentan.",
-  "ospite.registrati": "Creează un cont gratuit pentru a-ți salva propriile proiecte.",
   "moderazione.appello.titolo": "Crezi că e o greșeală? Depune contestație",
   "moderazione.appello.action": "Depune contestație",
   "moderazione.appello.messaggio": "Spune de ce crezi că e o greșeală",
@@ -2897,8 +2896,8 @@ export const ro: Record<TranslationKey, string> = {
   "moderazione.appello.giaAperto": "Ai deja o contestație deschisă",
   "moderazione.appello.errore": "Contestația nu s-a trimis: încearcă din nou",
   "editor.aperturaFallita": "Nu am putut deschide acest proiect. Încearcă mai târziu.",
-  "editor.tornaAllaHome": "Înapoi la pagina principală"
-  "media.search.music": "Caută muzică sau sunete…"
+  "editor.tornaAllaHome": "Înapoi la pagina principală",
+  "media.search.music": "Caută muzică sau sunete…",
   "ospite.registrati": "Creează un cont gratuit pentru a-ți salva propriile proiecte.",  "scarica.digitale": "Digital",
   "scarica.stampa": "Tipărire",
   "scarica.dimensioni": "Dimensiune",

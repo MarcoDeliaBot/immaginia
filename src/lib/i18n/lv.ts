@@ -2888,7 +2888,6 @@ export const lv: Record<TranslationKey, string> = {
   "ospite.solaLettura": "Rediģēšanas atļauja tika atsaukta: turpmāk tikai skatīšana. Nenosūtītās izmaiņas netika saglabātas — lūdziet jaunu saiti.",
   "ospite.spento": "Kopīga rediģēšana pašlaik nav pieejama.",
   "ospite.pianoRichiesto": "Projekta īpašnieka plāns pašlaik neatļauj kopīgu rediģēšanu.",
-  "ospite.registrati": "Izveidojiet bezmaksas kontu, lai saglabātu savus projektus.",
   "moderazione.appello.titolo": "Uzskati, ka tas ir kļūda? Iesniedz apelāciju",
   "moderazione.appello.action": "Iesniedz apelāciju",
   "moderazione.appello.messaggio": "Pastāsti, kāpēc uzskati, ka tas ir kļūda",
@@ -2897,8 +2896,8 @@ export const lv: Record<TranslationKey, string> = {
   "moderazione.appello.giaAperto": "Tev jau ir atvērta apelācija",
   "moderazione.appello.errore": "Apelācija netika nosūtīta: mēģini vēlreiz",
   "editor.aperturaFallita": "Šo projektu nevarēja atvērt. Mēģini vēlāk.",
-  "editor.tornaAllaHome": "Atpakaļ uz sākumlapu"
-  "media.search.music": "Mūzikas vai skaņu meklēšana…"
+  "editor.tornaAllaHome": "Atpakaļ uz sākumlapu",
+  "media.search.music": "Mūzikas vai skaņu meklēšana…",
   "ospite.registrati": "Izveidojiet bezmaksas kontu, lai saglabātu savus projektus.",  "scarica.digitale": "Digitāls",
   "scarica.stampa": "Druka",
   "scarica.dimensioni": "Izmērs",

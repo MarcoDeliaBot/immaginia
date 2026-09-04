@@ -2888,7 +2888,6 @@ export const fi: Record<TranslationKey, string> = {
   "ospite.solaLettura": "Muokkausoikeus peruttiin: tästä eteenpäin vain katselu. Lähettämättömiä muutoksia ei tallennettu — pyydä uusi linkki.",
   "ospite.spento": "Jaettu muokkaus ei ole juuri nyt käytettävissä.",
   "ospite.pianoRichiesto": "Projektin omistajan tilaus ei salli jaettua muokkausta tällä hetkellä.",
-  "ospite.registrati": "Luo ilmainen tili tallentaaksesi omat projektisi.",
   "moderazione.appello.titolo": "Pidätkö tätä virheenä? Tee valitus",
   "moderazione.appello.action": "Tee valitus",
   "moderazione.appello.messaggio": "Kerro, miksi pidät tätä virheenä",
@@ -2897,8 +2896,8 @@ export const fi: Record<TranslationKey, string> = {
   "moderazione.appello.giaAperto": "Sinulla on jo avoin valitus",
   "moderazione.appello.errore": "Valitusta ei lähetetty: yritä uudelleen",
   "editor.aperturaFallita": "Projektia ei voitu avata. Yritä myöhemmin uudelleen.",
-  "editor.tornaAllaHome": "Takaisin etusivulle"
-  "media.search.music": "Hae musiikkia tai ääniä…"
+  "editor.tornaAllaHome": "Takaisin etusivulle",
+  "media.search.music": "Hae musiikkia tai ääniä…",
   "ospite.registrati": "Luo ilmainen tili tallentaaksesi omat projektisi.",  "scarica.digitale": "Digitaalinen",
   "scarica.stampa": "Tulostus",
   "scarica.dimensioni": "Koko",

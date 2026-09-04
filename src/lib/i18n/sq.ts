@@ -2885,7 +2885,6 @@ export const sq: Record<TranslationKey, string> = {
   "ospite.solaLettura": "Leja e modifikimit u tërhoq: tani e tutje vetëm shikim. Ndryshimet e padërguara nuk u ruajtën — kërko një lidhje të re.",
   "ospite.spento": "Modifikimi i përbashkët nuk është i disponueshëm tani.",
   "ospite.pianoRichiesto": "Plani i pronarit të projektit nuk lejon modifikimin e përbashkët për momentin.",
-  "ospite.registrati": "Krijo një llogari falas për të ruajtur projektet e tua.",
   "moderazione.appello.titolo": "Mendoni se është gabim? Bëni ankesë",
   "moderazione.appello.action": "Bëni ankesë",
   "moderazione.appello.messaggio": "Tregoni pse mendoni se është gabim",
@@ -2894,8 +2893,8 @@ export const sq: Record<TranslationKey, string> = {
   "moderazione.appello.giaAperto": "Ke tashmë një ankesë të hapur",
   "moderazione.appello.errore": "Ankesa nuk u dërgua: provo përsëri",
   "editor.aperturaFallita": "Projekti nuk u hap. Provojeni më vonë.",
-  "editor.tornaAllaHome": "Kthehu në faqen kryesore"
-  "media.search.music": "Kërko muzikë ose tinguj…"
+  "editor.tornaAllaHome": "Kthehu në faqen kryesore",
+  "media.search.music": "Kërko muzikë ose tinguj…",
   "ospite.registrati": "Krijo një llogari falas për të ruajtur projektet e tua.",  "scarica.digitale": "Dixhitale",
   "scarica.stampa": "Shtypje",
   "scarica.dimensioni": "Madhësia",

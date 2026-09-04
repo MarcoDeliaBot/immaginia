@@ -2895,7 +2895,6 @@ export const ja: Record<TranslationKey, string> = {
   "ospite.solaLettura": "編集権限が取り消されました。以降は閲覧のみです。未送信の変更は保存されていません。新しいリンクを依頼してください。",
   "ospite.spento": "共同編集は現在利用できません。",
   "ospite.pianoRichiesto": "プロジェクト所有者のプランでは現在、共同編集は許可されていません。",
-  "ospite.registrati": "無料アカウントを作成して、自分のプロジェクトを保存しましょう。",
   "moderazione.appello.titolo": "間違いだと思いますか？申し立てましょう",
   "moderazione.appello.action": "申し立てる",
   "moderazione.appello.messaggio": "間違いだと思う理由を書いてください",
@@ -2904,8 +2903,8 @@ export const ja: Record<TranslationKey, string> = {
   "moderazione.appello.giaAperto": "すでに開いている申し立てがあります",
   "moderazione.appello.errore": "申し立てを送信できませんでした：もう一度お試しください",
   "editor.aperturaFallita": "このプロジェクトを開けませんでした。あとでもう一度お試しください。",
-  "editor.tornaAllaHome": "ホームに戻る"
-  "media.search.music": "音楽や効果音を検索…"
+  "editor.tornaAllaHome": "ホームに戻る",
+  "media.search.music": "音楽や効果音を検索…",
   "ospite.registrati": "無料アカウントを作成して、自分のプロジェクトを保存しましょう。",  "scarica.digitale": "デジタル",
   "scarica.stampa": "印刷",
   "scarica.dimensioni": "サイズ",

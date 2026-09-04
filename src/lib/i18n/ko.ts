@@ -2895,7 +2895,6 @@ export const ko: Record<TranslationKey, string> = {
   "ospite.solaLettura": "편집 권한이 철회되었습니다. 이제부터 보기만 가능합니다. 아직 전송되지 않은 변경 사항은 저장되지 않았습니다. 새 링크를 요청하세요.",
   "ospite.spento": "공동 편집을 지금은 사용할 수 없습니다.",
   "ospite.pianoRichiesto": "프로젝트 소유자의 요금제에서 현재 공동 편집을 허용하지 않습니다.",
-  "ospite.registrati": "무료 계정을 만들어 내 프로젝트를 저장하세요.",
   "moderazione.appello.titolo": "실수라고 생각하나요? 이의를 제기하세요",
   "moderazione.appello.action": "이의 제기",
   "moderazione.appello.messaggio": "실수라고 생각하는 이유를 알려주세요",
@@ -2904,8 +2903,8 @@ export const ko: Record<TranslationKey, string> = {
   "moderazione.appello.giaAperto": "이미 진행 중인 이의 제기가 있습니다",
   "moderazione.appello.errore": "이의 제기를 보내지 못했습니다: 다시 시도해 주세요",
   "editor.aperturaFallita": "이 프로젝트를 열 수 없습니다. 나중에 다시 시도하세요.",
-  "editor.tornaAllaHome": "홈으로 돌아가기"
-  "media.search.music": "음악 또는 효과음 검색…"
+  "editor.tornaAllaHome": "홈으로 돌아가기",
+  "media.search.music": "음악 또는 효과음 검색…",
   "ospite.registrati": "무료 계정을 만들어 내 프로젝트를 저장하세요.",  "scarica.digitale": "디지털",
   "scarica.stampa": "인쇄",
   "scarica.dimensioni": "크기",

@@ -2888,7 +2888,6 @@ export const sv: Record<TranslationKey, string> = {
   "ospite.solaLettura": "Redigeringsbehörigheten drogs tillbaka: från och med nu endast visning. Ändringar som inte skickats sparades inte — be om en ny länk.",
   "ospite.spento": "Delad redigering är inte tillgänglig just nu.",
   "ospite.pianoRichiesto": "Projektägarens plan tillåter inte delad redigering just nu.",
-  "ospite.registrati": "Skapa ett gratis konto för att spara dina egna projekt.",
   "moderazione.appello.titolo": "Tycker du att det är fel? Överklaga",
   "moderazione.appello.action": "Överklaga",
   "moderazione.appello.messaggio": "Berätta varför du tycker att det är fel",
@@ -2897,8 +2896,8 @@ export const sv: Record<TranslationKey, string> = {
   "moderazione.appello.giaAperto": "Du har redan ett öppet överklagande",
   "moderazione.appello.errore": "Överklagandet skickades inte: försök igen",
   "editor.aperturaFallita": "Projektet gick inte att öppna. Försök igen senare.",
-  "editor.tornaAllaHome": "Tillbaka till startsidan"
-  "media.search.music": "Sök musik eller ljud…"
+  "editor.tornaAllaHome": "Tillbaka till startsidan",
+  "media.search.music": "Sök musik eller ljud…",
   "ospite.registrati": "Skapa ett gratis konto för att spara dina egna projekt.",  "scarica.digitale": "Digitalt",
   "scarica.stampa": "Utskrift",
   "scarica.dimensioni": "Storlek",
