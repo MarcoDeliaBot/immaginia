@@ -146,7 +146,14 @@ const finestraDelTetto = (sorgente: string, etichetta: string): string => {
   return sorgente.slice(inizio, fine);
 };
 
-const FORMA_MESSAGGIO = /\btetto\b[^\n]*(→|->)/;
+// ⚠️ ANCORATA ALL'INIZIO RIGA (162): la regola dice «la riga `tetto: …»» —
+// una riga che COMINCIA con `tetto:`. La forma larga (\btetto\b ovunque)
+// beccava la riga OGGETTO di un commit che nominava il tetto per strada
+// (ba1cf00e: «…, tetto gzip editor 518.000 → 520.000, igiene …») e la dava
+// per la dichiarazione, facendo rossa una ricevuta che la riga vera ce
+// l'aveva — con entrambe le parole della coppia. Il cannone resta: la riga
+// dichiarata deve avere la freccia e, per le coppie, entrambe le misure.
+const FORMA_MESSAGGIO = /^\s*tetto:[^\n]*(→|->)/m;
 const COPIA: readonly string[] = [
   "Peso totale per aprire l'editor (raw)",
   "Peso totale per aprire l'editor (gzip)",
