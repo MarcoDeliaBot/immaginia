@@ -5,6 +5,7 @@ import { bodyLimit } from "hono/body-limit";
 import { z } from "zod";
 
 import { statoQuota, type OperazioneAi } from "@/features/ai/quota";
+import { tettoGlobaleRaggiunto, type DipendenzeTetto } from "@/lib/server/tetto-ai";
 import { consumeRateLimit, getClientIp, type RateLimitDecision } from "@/lib/rate-limit";
 import { puoUsareIlPro } from "@/lib/server/abbonamento";
 import { FalApiError, outpaintConFal } from "@/lib/server/fal-client";
@@ -46,6 +47,8 @@ interface OutpaintRouteDependencies {
   statoQuota?: typeof statoQuota;
   /** Il segna-consumo, iniettabile per le stesse prove. */
   segnaConsumo?: (userId: string, operazione: OperazioneAi) => Promise<void>;
+  /** Le dipendenze del tetto globale, finte nelle prove. */
+  tetto?: DipendenzeTetto;
 }
 
 const userOf = (c: {
@@ -145,6 +148,12 @@ export const createOutpaintRoute = (dependencies: OutpaintRouteDependencies = {}
 
         const fuoriQuota = await quotaEsaurita(c, "outpaint", conto);
         if (fuoriQuota) return fuoriQuota;
+
+        // 120: il tetto GLOBALE (voce 162) — la somma di tutti, non la quota per utente.
+        const raggiunto = await tettoGlobaleRaggiunto(user.id, dependencies.tetto);
+        if (raggiunto) {
+          return c.json({ data: null, error: "quota-ai", usate: raggiunto.usate, quota: raggiunto.tetto, piano: raggiunto.piano }, 429);
+        }
 
         const input = c.req.valid("json");
         try {

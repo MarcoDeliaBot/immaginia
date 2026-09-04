@@ -28,6 +28,7 @@ import { preparaPrompt } from "@/lib/server/prompt-italiani";
 // Solo il tipo: `import type` sparisce alla compilazione e non trascina qui
 // dentro niente di quel modulo.
 import type { DipendenzeConsegna } from "@/lib/server/consegna-immagine";
+import { tettoGlobaleRaggiunto } from "@/lib/server/tetto-ai";
 import { consumeRateLimit, getClientIp } from "@/lib/rate-limit";
 import { statoQuota, type OperazioneAi } from "@/features/ai/quota";
 // Le regole del formato intermedio dei diagrammi: le stesse che gira il
@@ -300,6 +301,15 @@ const app = new Hono()
       const blocked = enforceAiRateLimit(c, "remove-bg", 10);
       if (blocked) return blocked;
       const fuoriQuota = await quotaEsaurita(c, "remove-bg");
+
+      // 120: il tetto GLOBALE (voce 162) — la somma di tutti, non la quota per
+      // utente. Corpo identico a quotaEsaurita: un campo nuovo manda in crisi
+      // linferenza del client hc (use-remove-bg.ts).
+      const utenteId = c.get("authUser")?.token?.id;
+      const tettoGlobale = typeof utenteId === "string" ? await tettoGlobaleRaggiunto(utenteId) : null;
+      if (tettoGlobale) {
+        return c.json({ data: null, error: "quota-ai", usate: tettoGlobale.usate, quota: tettoGlobale.tetto, piano: tettoGlobale.piano }, 429);
+      }
       if (fuoriQuota) return fuoriQuota;
       const { image } = c.req.valid("json");
 
@@ -390,6 +400,15 @@ const app = new Hono()
       const blocked = enforceAiRateLimit(c, "generate-image", RITMO_GENERAZIONE.quante);
       if (blocked) return blocked;
       const fuoriQuota = await quotaEsaurita(c, "generate-image");
+
+      // 120: il tetto GLOBALE (voce 162) — la somma di tutti, non la quota per
+      // utente. Corpo identico a quotaEsaurita: un campo nuovo manda in crisi
+      // linferenza del client hc (use-remove-bg.ts).
+      const utenteId = c.get("authUser")?.token?.id;
+      const tettoGlobale = typeof utenteId === "string" ? await tettoGlobaleRaggiunto(utenteId) : null;
+      if (tettoGlobale) {
+        return c.json({ data: null, error: "quota-ai", usate: tettoGlobale.usate, quota: tettoGlobale.tetto, piano: tettoGlobale.piano }, 429);
+      }
       if (fuoriQuota) return fuoriQuota;
       const { prompt, ratio } = c.req.valid("json");
       const size = ratioSize(ratio ?? "quadrato");
@@ -571,6 +590,15 @@ const app = new Hono()
       const blocked = enforceAiRateLimit(c, "generate-image", RITMO_GENERAZIONE.quante);
       if (blocked) return blocked;
       const fuoriQuota = await quotaEsaurita(c, "generate-image");
+
+      // 120: il tetto GLOBALE (voce 162) — la somma di tutti, non la quota per
+      // utente. Corpo identico a quotaEsaurita: un campo nuovo manda in crisi
+      // linferenza del client hc (use-remove-bg.ts).
+      const utenteId = c.get("authUser")?.token?.id;
+      const tettoGlobale = typeof utenteId === "string" ? await tettoGlobaleRaggiunto(utenteId) : null;
+      if (tettoGlobale) {
+        return c.json({ data: null, error: "quota-ai", usate: tettoGlobale.usate, quota: tettoGlobale.tetto, piano: tettoGlobale.piano }, 429);
+      }
       if (fuoriQuota) return fuoriQuota;
 
       const userId = c.get("authUser")?.token?.id;
@@ -1020,6 +1048,15 @@ const app = new Hono()
       const blocked = enforceAiRateLimit(c, "magic-eraser", 10);
       if (blocked) return blocked;
       const fuoriQuota = await quotaEsaurita(c, "magic-eraser");
+
+      // 120: il tetto GLOBALE (voce 162) — la somma di tutti, non la quota per
+      // utente. Corpo identico a quotaEsaurita: un campo nuovo manda in crisi
+      // linferenza del client hc (use-remove-bg.ts).
+      const utenteId = c.get("authUser")?.token?.id;
+      const tettoGlobale = typeof utenteId === "string" ? await tettoGlobaleRaggiunto(utenteId) : null;
+      if (tettoGlobale) {
+        return c.json({ data: null, error: "quota-ai", usate: tettoGlobale.usate, quota: tettoGlobale.tetto, piano: tettoGlobale.piano }, 429);
+      }
       if (fuoriQuota) return fuoriQuota;
       const { image, mask } = c.req.valid("json");
 
