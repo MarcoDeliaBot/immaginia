@@ -52,9 +52,12 @@ it("aggiungi 9 colori → ne restano 8, il primo è l'ultimo aggiunto, mai dupli
     assert.equal(lista.length, MASSIMO_RECENTI);
     assert.equal(lista[0], "#999999");
     assert.equal(lista.includes("#111111"), false, "il più vecchio esce dalla lista");
-    aggiungiRecente("#999999");
-    assert.equal(leggiRecenti().filter((c) => c === "#999999").length, 1, "mai duplicati");
-    assert.equal(leggiRecenti()[0], "#999999", "ri-aggiungere porta in testa senza cambiare ordine");
+    // il ritorno è la lista DI SCRITTURA: è lì che il dedup si vede (la
+    // lettura deduplica già da sola e maschererebbe una rottura in scrittura)
+    const dopo = aggiungiRecente("#999999");
+    assert.equal(dopo.filter((c) => c === "#999999").length, 1, "mai duplicati in scrittura");
+    assert.equal(dopo[0], "#999999", "ri-aggiungere porta in testa senza cambiare ordine");
+    assert.deepEqual(leggiRecenti(), dopo.slice(0, leggiRecenti().length));
   });
 });
 
