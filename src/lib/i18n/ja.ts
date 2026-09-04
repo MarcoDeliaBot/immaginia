@@ -2895,4 +2895,6 @@ export const ja: Record<TranslationKey, string> = {
   "ospite.spento": "共同編集は現在利用できません。",
   "ospite.pianoRichiesto": "プロジェクト所有者のプランでは現在、共同編集は許可されていません。",
   "ospite.registrati": "無料アカウントを作成して、自分のプロジェクトを保存しましょう。",
+"editor.aperturaFallita": "このプロジェクトを開けませんでした。あとでもう一度お試しください。",
+"editor.tornaAllaHome": "ホームに戻る",
 };

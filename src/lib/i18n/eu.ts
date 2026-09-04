@@ -2888,4 +2888,6 @@ export const eu: Record<TranslationKey, string> = {
   "ospite.spento": "Edizio partekatua ez dago erabilgarri une honetan.",
   "ospite.pianoRichiesto": "Proiektuaren jabearen planak ez du edizio partekatua onartzen une honetan.",
   "ospite.registrati": "Sortu doako kontu bat zure proiektuak gordetzeko.",
+"editor.aperturaFallita": "Ezin izan da proiektu hau ireki. Saiatu geroago.",
+"editor.tornaAllaHome": "Itzuli hasierara",
 };

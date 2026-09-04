@@ -2888,4 +2888,6 @@ export const be: Record<TranslationKey, string> = {
   "ospite.spento": "Сумеснае рэдагаванне зараз недаступна.",
   "ospite.pianoRichiesto": "План уладальніка праекта зараз не дазваляе сумеснае рэдагаванне.",
   "ospite.registrati": "Стварыце бясплатны ўліковы запіс, каб захоўваць свае праекты.",
+"editor.aperturaFallita": "Не атрымалася адкрыць гэты праект. Паспрабуй пазней.",
+"editor.tornaAllaHome": "Вярнуцца на галоўную",
 };

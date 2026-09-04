@@ -2888,4 +2888,6 @@ export const da: Record<TranslationKey, string> = {
   "ospite.spento": "Delt redigering er ikke tilgængelig lige nu.",
   "ospite.pianoRichiesto": "Projektejerens plan tillader ikke delt redigering lige nu.",
   "ospite.registrati": "Opret en gratis konto for at gemme dine egne projekter.",
+"editor.aperturaFallita": "Projektet kunne ikke åbnes. Prøv igen senere.",
+"editor.tornaAllaHome": "Tilbage til forsiden",
 };

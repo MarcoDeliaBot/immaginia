@@ -2888,4 +2888,6 @@ export const fi: Record<TranslationKey, string> = {
   "ospite.spento": "Jaettu muokkaus ei ole juuri nyt käytettävissä.",
   "ospite.pianoRichiesto": "Projektin omistajan tilaus ei salli jaettua muokkausta tällä hetkellä.",
   "ospite.registrati": "Luo ilmainen tili tallentaaksesi omat projektisi.",
+"editor.aperturaFallita": "Projektia ei voitu avata. Yritä myöhemmin uudelleen.",
+"editor.tornaAllaHome": "Takaisin etusivulle",
 };

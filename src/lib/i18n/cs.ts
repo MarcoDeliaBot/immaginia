@@ -2888,4 +2888,6 @@ export const cs: Record<TranslationKey, string> = {
   "ospite.spento": "Sdílené úpravy nyní nejsou k dispozici.",
   "ospite.pianoRichiesto": "Plán vlastníka projektu momentálně sdílené úpravy neumožňuje.",
   "ospite.registrati": "Vytvořte si bezplatný účet a ukládejte vlastní projekty.",
+"editor.aperturaFallita": "Tento projekt se nepodařilo otevřít. Zkus to později.",
+"editor.tornaAllaHome": "Zpět na domovskou stránku",
 };

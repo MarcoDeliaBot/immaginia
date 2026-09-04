@@ -2895,4 +2895,6 @@ export const zh: Record<TranslationKey, string> = {
   "ospite.spento": "共享编辑目前不可用。",
   "ospite.pianoRichiesto": "项目所有者的套餐目前不允许共享编辑。",
   "ospite.registrati": "创建免费账户以保存你自己的项目。",
+"editor.aperturaFallita": "无法打开此项目。请稍后重试。",
+"editor.tornaAllaHome": "返回首页",
 };

@@ -2888,4 +2888,6 @@ export const lv: Record<TranslationKey, string> = {
   "ospite.spento": "Kopīga rediģēšana pašlaik nav pieejama.",
   "ospite.pianoRichiesto": "Projekta īpašnieka plāns pašlaik neatļauj kopīgu rediģēšanu.",
   "ospite.registrati": "Izveidojiet bezmaksas kontu, lai saglabātu savus projektus.",
+"editor.aperturaFallita": "Šo projektu nevarēja atvērt. Mēģini vēlāk.",
+"editor.tornaAllaHome": "Atpakaļ uz sākumlapu",
 };

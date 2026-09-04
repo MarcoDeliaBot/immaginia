@@ -2895,4 +2895,6 @@ export const ko: Record<TranslationKey, string> = {
   "ospite.spento": "공동 편집을 지금은 사용할 수 없습니다.",
   "ospite.pianoRichiesto": "프로젝트 소유자의 요금제에서 현재 공동 편집을 허용하지 않습니다.",
   "ospite.registrati": "무료 계정을 만들어 내 프로젝트를 저장하세요.",
+"editor.aperturaFallita": "이 프로젝트를 열 수 없습니다. 나중에 다시 시도하세요.",
+"editor.tornaAllaHome": "홈으로 돌아가기",
 };

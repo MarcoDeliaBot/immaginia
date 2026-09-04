@@ -2888,4 +2888,6 @@ export const hr: Record<TranslationKey, string> = {
   "ospite.spento": "Zajedničko uređivanje trenutno nije dostupno.",
   "ospite.pianoRichiesto": "Plan vlasnika projekta trenutno ne dopušta zajedničko uređivanje.",
   "ospite.registrati": "Otvori besplatan račun i spremaj vlastite projekte.",
+"editor.aperturaFallita": "Nije bilo moguće otvoriti ovaj projekt. Pokušaj kasnije.",
+"editor.tornaAllaHome": "Natrag na početnu",
 };

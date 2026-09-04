@@ -2888,4 +2888,6 @@ export const bg: Record<TranslationKey, string> = {
   "ospite.spento": "Споделеното редактиране в момента не е налично.",
   "ospite.pianoRichiesto": "Планът на собственика на проекта в момента не позволява споделено редактиране.",
   "ospite.registrati": "Създайте безплатен акаунт, за да запазвате свои проекти.",
+"editor.aperturaFallita": "Не успяхме да отворим този проект. Опитай по-късно.",
+"editor.tornaAllaHome": "Обратно към началото",
 };

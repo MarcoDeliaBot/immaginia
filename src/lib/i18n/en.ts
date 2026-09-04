@@ -507,4 +507,6 @@ export const en = {
   "text.composizioni": "Compositions",
   "text.composizioni.desc": "Text sets built in the Admin: one click puts them on the sheet, every line stays editable.",
   "text.composizioni.righe": "lines",
+"editor.aperturaFallita": "We couldn't open this project. Try again later.",
+"editor.tornaAllaHome": "Back to home",
 } as const;

@@ -2888,4 +2888,6 @@ export const nl: Record<TranslationKey, string> = {
   "ospite.spento": "Gedeeld bewerken is momenteel niet beschikbaar.",
   "ospite.pianoRichiesto": "Het abonnement van de projecteigenaar staat gedeeld bewerken momenteel niet toe.",
   "ospite.registrati": "Maak een gratis account om je eigen projecten op te slaan.",
+"editor.aperturaFallita": "Dit project kon niet worden geopend. Probeer het later opnieuw.",
+"editor.tornaAllaHome": "Terug naar de startpagina",
 };

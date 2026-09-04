@@ -2885,4 +2885,6 @@ export const fr: Record<TranslationKey, string> = {
   "ospite.spento": "La modification partagée n'est pas disponible pour le moment.",
   "ospite.pianoRichiesto": "L'abonnement du propriétaire du projet ne permet pas la modification partagée pour le moment.",
   "ospite.registrati": "Créez un compte gratuit pour enregistrer vos propres projets.",
+"editor.aperturaFallita": "Nous n'avons pas pu ouvrir ce projet. Réessaie plus tard.",
+"editor.tornaAllaHome": "Retour à l'accueil",
 };

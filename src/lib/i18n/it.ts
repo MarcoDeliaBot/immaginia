@@ -2888,4 +2888,6 @@ export const it: Record<TranslationKey, string> = {
   "ospite.spento": "La modifica condivisa non è disponibile al momento.",
   "ospite.pianoRichiesto": "Il piano del proprietario del progetto non consente la modifica condivisa al momento.",
   "ospite.registrati": "Crea un account gratuito per salvare i tuoi progetti.",
+"editor.aperturaFallita": "Non è stato possibile aprire il progetto. Riprova più tardi.",
+"editor.tornaAllaHome": "Torna alla home",
 };

@@ -2888,4 +2888,6 @@ export const ca: Record<TranslationKey, string> = {
   "ospite.spento": "L'edició compartida no està disponible ara mateix.",
   "ospite.pianoRichiesto": "El pla del propietari del projecte no permet l'edició compartida ara mateix.",
   "ospite.registrati": "Crea un compte gratuït per desar els teus projectes.",
+"editor.aperturaFallita": "No hem pogut obrir aquest projecte. Torna-ho a provar més tard.",
+"editor.tornaAllaHome": "Torna a l'inici",
 };
