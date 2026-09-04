@@ -665,7 +665,7 @@ export const initGridGuides = (
     if (isGuide(t)) {
       const wr = wsRect(ws);
       const c = t.getCenterPoint();
-      const p = (e as any).pointer;
+      const p = e.pointer;
       if (guideOrientation(t) === "v") {
         guideBadge.label = String(Math.round(c.x - wr.left));
         guideBadge.x = c.x;
@@ -877,7 +877,7 @@ export const initGridGuides = (
     const angle = ((t.angle ?? 0) % 360 + 360) % 360;
     if (angle > 0.5 && angle < 359.5) return; // oggetto ruotato: niente snap, vedi nota sopra
 
-    const corner = (e as any).transform?.corner ?? "";
+    const corner = e.transform?.corner ?? "";
     const movesLeft = corner === "tl" || corner === "bl" || corner === "ml";
     const movesRight = corner === "tr" || corner === "br" || corner === "mr";
     const movesTop = corner === "tl" || corner === "tr" || corner === "mt";
@@ -982,16 +982,16 @@ export const initGridGuides = (
       posProp: "left" | "top",
     ) => {
       if (!best) return;
-      const curSize = (br as any)[sizeProp];
+      const curSize = br[sizeProp];
       if (!(curSize > 0)) return;
       const delta = edgeIsStart ? -best.d : best.d;
       const newSize = curSize + delta;
       if (newSize <= 2) return; // guardia: mai schiacciare a ~0 o negativo
       const factor = newSize / curSize;
-      const curScale = (t as any)[scaleProp] || 1;
-      t.set({ [scaleProp]: curScale * factor } as any);
+      const curScale = t[scaleProp] || 1;
+      t.set({ [scaleProp]: curScale * factor });
       if (edgeIsStart) {
-        t.set({ [posProp]: ((t as any)[posProp] ?? 0) + best.d } as any);
+        t.set({ [posProp]: (t[posProp] ?? 0) + best.d });
       }
     };
 
@@ -1065,7 +1065,7 @@ export const initGridGuides = (
 
     rot.active = true;
     rot.angle = Math.round(t.angle ?? 0);
-    const p = (e as any).pointer;
+    const p = e.pointer;
     if (p) {
       rot.x = p.x;
       rot.y = p.y;

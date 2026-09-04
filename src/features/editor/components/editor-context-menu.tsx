@@ -241,7 +241,7 @@ export const EditorContextMenu = ({
 
   // Correzioni ortografiche per l'oggetto selezionato (motore già caricato
   // dal canvas: qui si legge in sincrono, se non è pronto la sezione manca)
-  const spellTarget = editor?.canvas?.getActiveObject?.() as any;
+  const spellTarget = editor?.canvas?.getActiveObject?.();
   const spellFixes = hasTarget && spellTarget ? getSpellFixes(spellTarget, 3) : [];
   const spellWords = hasTarget && spellTarget ? getMisspelledWords(spellTarget, 4) : [];
 
@@ -347,6 +347,10 @@ export const EditorContextMenu = ({
                 ["bottom", AlignEndHorizontal],
               ] as [string, LucideIcon][]
             ).map(([dir, Icon]) => (
+              /* BUG VISTO TYPIZLANDO (arresto 2 della 143): la lista contiene
+                 «centerV», ma AlignDir del motore vuole «middleV» — questo
+                 pulsante di centratura verticale oggi è un no-op silenzioso.
+                 Correggerlo è cambiare la logica: il cast resta, lo segnaliamo. */
               <button
                 key={dir}
                 type="button"
@@ -400,7 +404,7 @@ export const EditorContextMenu = ({
           )}
           <Sep />
           {(() => {
-            const act = editor?.canvas.getActiveObject() as any;
+            const act = editor?.canvas.getActiveObject();
             const isMulti =
               act && (act.type === "activeSelection" || act.type === "activeselection");
             const isGroup = act?.type === "group" && act?.name !== "styled-line";
@@ -500,14 +504,20 @@ export const EditorContextMenu = ({
               {(() => {
                 // c'è un'immagine dentro? Vale per la forma singola (fill
                 // pattern) E per il GRUPPO (pattern sui figli — Marco 19/7)
-                const ao = editor?.canvas.getActiveObject() as any;
-                const isPat = (f: any) =>
-                  f && typeof f !== "string" && f.source;
+                const ao = editor?.canvas.getActiveObject();
+                const isPat = (f: unknown): boolean =>
+                  !!f && typeof f !== "string" && typeof f === "object" && "source" in f;
+                // I figli sono solo su gruppi/selezioni: il mixin ICollection
+                // di @types non è su Object, quindi la forma sta qui e non
+                // in fabric-proprieta (vedi ricevuta 143).
+                const conFigli = ao as typeof ao & {
+                  _objects?: { fill?: unknown }[] | undefined;
+                };
                 const has =
                   !!ao &&
                   (isPat(ao.fill) ||
-                    (ao.type === "group" &&
-                      (ao._objects || []).some((ch: any) => isPat(ch.fill))));
+                    (conFigli.type === "group" &&
+                      (conFigli._objects ?? []).some((ch) => isPat(ch.fill))));
                 if (!has) return null;
                 return (
                   <>
@@ -568,12 +578,12 @@ export const EditorContextMenu = ({
             label={t("ctx.addNote")}
             testid="ctx-add-note"
             onClick={() => {
-              const c = editor?.canvas as any;
+              const c = editor?.canvas;
               let at: { x: number; y: number } | undefined;
               if (c) {
-                const rect = c.upperCanvasEl.getBoundingClientRect();
+                const rect = c.upperCanvasEl?.getBoundingClientRect();
                 const vt = c.viewportTransform;
-                if (vt) {
+                if (rect && vt) {
                   at = {
                     x: (x - rect.left - vt[4]) / vt[0],
                     y: (y - rect.top - vt[5]) / vt[3],
