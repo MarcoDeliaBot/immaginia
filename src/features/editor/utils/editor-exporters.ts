@@ -2,6 +2,10 @@
 // moduli i gruppi coesi come le funzioni di export"). Factory con dipendenze
 // esplicite (canvas, workspace, autoZoom, ref delle pagine): niente closure sul
 // file gigante, tutto testabile. jsPDF e pptxgenjs restano import dinamici.
+// ── LE OPZIONI DEI SAVER (voce 290, incarico 105) ──
+// Pagine, dimensioni e qualità entrano nelle FIRME del motore. Non hanno UI
+// ancora: il pannello è l'incarico 106 — chi non passa opzioni ottiene byte
+// per byte il comportamento di prima (default: moltiplicatore 1, qualità 0,92).
 import { haSegnaposto } from "@/features/editor/utils/frame-placeholder";
 import { fabric } from "fabric";
 import type { MutableRefObject } from "react";
@@ -13,6 +17,12 @@ import { isGuide } from "@/features/editor/utils/grid-guides";
 import type { PageState } from "@/features/editor/utils/pages";
 import { logClientActivity } from "@/lib/activity-client";
 import { trackProductEvent } from "@/lib/product-analytics";
+
+export type OpzioniRaster = {
+  moltiplicatore?: 1 | 2 | 3;
+  /** Solo in [0.5, 1]: fuori intervallo si usa il default (0,92) con un avviso. */
+  qualita?: number;
+};
 
 export interface ExporterCtx {
   canvas: fabric.Canvas;
@@ -34,18 +44,27 @@ export interface ExporterCtx {
 }
 
 export interface Exporters {
-  savePng: (filename?: string) => void;
+  /** Esposta per le prove (voce 290/105): le opzioni effettive di un export
+   * raster si leggono senza disegnare nulla. */
+  generateSaveOptions: (
+    multiplier?: number,
+    kind?: "png" | "jpg" | "webp",
+    qualita?: number | OpzioniRaster,
+  ) => Record<string, unknown>;
+  savePng: (filename?: string, opzioni?: OpzioniRaster) => void;
   saveSvg: (filename?: string) => void;
-  savePngTransparent: (filename?: string) => void;
-  saveJpg: (filename?: string) => void;
+  savePngTransparent: (filename?: string, opzioni?: OpzioniRaster) => void;
+  saveJpg: (filename?: string, opzioni?: OpzioniRaster) => void;
   /** Torna `false` se il browser non sa produrre WebP: vedi la nota su `saveWebp`. */
-  saveWebp: (filename?: string) => boolean;
+  saveWebp: (filename?: string, opzioni?: OpzioniRaster) => boolean;
   savePdf: (
     filename?: string,
     variant?: "standard" | "stampa",
     /** VOCE 19 (pezzo 3): segni di taglio — hanno senso solo in stampa e solo
-     * con bleed attivo; il margine lo misura il rettangolo di bleed in tela. */
-    opzioni?: { segniTaglio?: boolean },
+     * con bleed attivo; il margine lo misura il rettangolo di bleed in tela.
+     * VOCE 290 (incarico 105): `pagine` = indici 1-based; assente o vuoto =
+     * tutte; gli indici fuori intervallo si ignorano. */
+    opzioni?: { segniTaglio?: boolean; pagine?: number[] },
   ) => Promise<void>;
   savePsd: (filename?: string) => Promise<void>;
   saveGif: (filename?: string) => Promise<void>;
@@ -73,6 +92,25 @@ export interface Exporters {
     multiplier?: number,
   ) => string | null;
 }
+
+/**
+ * Il filtro delle pagine del PDF (voce 290, incarico 105).  sono
+ * indici 1-based; assente o vuoto = tutte; gli indici fuori intervallo si
+ * IGNORANO e se non ne sopravvive nessuno si tornano tutte, con avviso.
+ * L'ordine della lista risultante è SEMPRE quello del documento — l'ordine
+ * dell'elenco richiesto non conta (un PDF ha le pagine in ordine di lettura).
+ * Pura: si prova senza tela né jsPDF.
+ */
+export const filtraPagine = <T,>(
+  tutte: readonly T[],
+  pagine?: number[],
+): { pagine: T[]; avviso: boolean } => {
+  if (!pagine?.length) return { pagine: [...tutte], avviso: false };
+  const scelte = tutte.filter((_, i) => pagine.includes(i + 1));
+  return scelte.length
+    ? { pagine: scelte, avviso: false }
+    : { pagine: [...tutte], avviso: true };
+};
 
 export const createExporters = (ctx: ExporterCtx): Exporters => {
   const { canvas, getWorkspace, autoZoom, pagesRef, activePageIdRef } = ctx;
@@ -104,15 +142,31 @@ export const createExporters = (ctx: ExporterCtx): Exporters => {
     webp: { format: "webp", quality: 0.92 },
   } as const;
 
+  let avvisoQualitaDato = false;
+  /** La qualità richiesta, o il default del formato se assente o fuori range
+   * (fuori range: un `console.warn` una volta per sessione di build, non un errore). */
+  const qualitaEffettiva = (q: number | undefined, defaultDelFormato: number): number => {
+    if (q === undefined) return defaultDelFormato;
+    if (q >= 0.5 && q <= 1) return q;
+    if (!avvisoQualitaDato) {
+      console.warn("qualità di export fuori intervallo [0.5, 1]: uso il default");
+      avvisoQualitaDato = true;
+    }
+    return defaultDelFormato;
+  };
+
   const generateSaveOptions = (
     multiplier = 1,
     kind: keyof typeof FORMATS = "png",
+    qualita?: number | OpzioniRaster,
   ) => {
+    const qRichiesta = typeof qualita === "object" ? qualita?.qualita : qualita;
     const { width, height, left, top } = getWorkspace() as fabric.Rect;
 
     return {
       name: "Image",
-      ...FORMATS[kind],
+      quality: qualitaEffettiva(qRichiesta, FORMATS[kind].quality),
+      format: FORMATS[kind].format,
       multiplier,
       width,
       height,
@@ -160,8 +214,8 @@ export const createExporters = (ctx: ExporterCtx): Exporters => {
     }
   };
 
-  const savePng = (filename?: string) => {
-    const options = generateSaveOptions();
+  const savePng = (filename?: string, opzioni?: OpzioniRaster) => {
+    const options = generateSaveOptions(opzioni?.moltiplicatore, undefined, opzioni?.qualita);
 
     canvas.setViewportTransform([1, 0, 0, 1, 0, 0]);
     const dataUrl = withExportObjectsHidden(() => canvas.toDataURL(options));
@@ -197,8 +251,8 @@ export const createExporters = (ctx: ExporterCtx): Exporters => {
   };
 
   // PNG con sfondo TRASPARENTE (#65) — anche questo Pro da Canva, gratis qui
-  const savePngTransparent = (filename?: string) => {
-    const options = generateSaveOptions();
+  const savePngTransparent = (filename?: string, opzioni?: OpzioniRaster) => {
+    const options = generateSaveOptions(opzioni?.moltiplicatore, undefined, opzioni?.qualita);
 
     canvas.setViewportTransform([1, 0, 0, 1, 0, 0]);
     const ws = getWorkspace();
@@ -219,8 +273,8 @@ export const createExporters = (ctx: ExporterCtx): Exporters => {
     autoZoom();
   };
 
-  const saveJpg = (filename?: string) => {
-    const options = generateSaveOptions(1, "jpg");
+  const saveJpg = (filename?: string, opzioni?: OpzioniRaster) => {
+    const options = generateSaveOptions(opzioni?.moltiplicatore, "jpg", opzioni?.qualita);
 
     canvas.setViewportTransform([1, 0, 0, 1, 0, 0]);
     const dataUrl = withExportObjectsHidden(() => canvas.toDataURL(options));
@@ -241,8 +295,8 @@ export const createExporters = (ctx: ExporterCtx): Exporters => {
    * messaggio onesto che un file col nome sbagliato — che è esattamente il
    * difetto trovato oggi sul JPG.
    */
-  const saveWebp = (filename?: string): boolean => {
-    const options = generateSaveOptions(1, "webp");
+  const saveWebp = (filename?: string, opzioni?: OpzioniRaster): boolean => {
+    const options = generateSaveOptions(opzioni?.moltiplicatore, "webp", opzioni?.qualita);
 
     canvas.setViewportTransform([1, 0, 0, 1, 0, 0]);
     const dataUrl = withExportObjectsHidden(() => canvas.toDataURL(options));
@@ -265,7 +319,7 @@ export const createExporters = (ctx: ExporterCtx): Exporters => {
   const savePdf = async (
     filename?: string,
     variant: "standard" | "stampa" = "standard",
-    opzioni?: { segniTaglio?: boolean },
+    opzioni?: { segniTaglio?: boolean; pagine?: number[] },
   ) => {
     const multiplier = variant === "stampa" ? 3 : 1;
     // VOCE 19 (pezzo 3): il margine dei segni È il bleed già in tela (voce
@@ -295,10 +349,13 @@ export const createExporters = (ctx: ExporterCtx): Exporters => {
     const { buildEditorPagesPdf } = await import(
       "@/features/editor/utils/editor-pdf-export"
     );
+    const scelte = filtraPagine(pagesRef.current, opzioni?.pagine);
+    if (scelte.avviso)
+      console.warn("pagine di export fuori intervallo: esporto tutte");
     const pdf = await buildEditorPagesPdf({
       canvas,
       workspace: getWorkspace() as fabric.Object,
-      pages: pagesRef.current,
+      pages: scelte.pagine,
       activePageId: activePageIdRef.current,
       multiplier,
       segniTaglio: conSegni,
@@ -463,6 +520,7 @@ export const createExporters = (ctx: ExporterCtx): Exporters => {
   };
 
   return {
+    generateSaveOptions,
     savePng,
     saveSvg,
     savePngTransparent,
