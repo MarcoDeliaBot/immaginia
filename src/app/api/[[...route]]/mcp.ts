@@ -29,7 +29,8 @@ import {
   parseApiTokenScopes,
 } from "@/lib/api-token";
 import { logActivity } from "@/lib/activity";
-import { consumeRateLimit } from "@/lib/rate-limit";
+import { consumeRateLimitCondiviso } from "@/lib/rate-limit-condiviso";
+import { getDbTx } from "@/db/drizzle-tx";
 import { caricaAssetProgetto, descriviErroreUpload } from "@/lib/server/carica-asset";
 import {
   compilaProgetto,
@@ -360,7 +361,7 @@ const app = new Hono()
     async (c) => {
       const identity = await bearerError(c, "projects:write");
       if (identity instanceof Response) return identity;
-      const limite = consumeRateLimit(`mcp:create:${identity.tokenId}`, 50, 3_600_000);
+      const limite = await consumeRateLimitCondiviso(`mcp:create:${identity.tokenId}`, 50, 3_600_000, getDbTx);
       if (!limite.allowed) {
         // Il `Retry-After` non e' cortesia: senza, un'automazione riprova
         // subito e resta bloccata a girare a vuoto.
@@ -470,7 +471,7 @@ const app = new Hono()
       if (identity instanceof Response) return identity;
       // Stesso tetto della creazione: duplicare e' creare, e un ciclo andato
       // storto riempie la dashboard alla stessa velocita'.
-      const limite = consumeRateLimit(`mcp:duplica:${identity.tokenId}`, 50, 3_600_000);
+      const limite = await consumeRateLimitCondiviso(`mcp:duplica:${identity.tokenId}`, 50, 3_600_000, getDbTx);
       if (!limite.allowed) {
         c.header("Retry-After", String(limite.retryAfter));
         return c.json({ error: "rate-limited", retryAfter: limite.retryAfter }, 429);
@@ -581,7 +582,7 @@ const app = new Hono()
       if (identity instanceof Response) return identity;
       // Piu' basso della creazione semplice: qui ogni chiamata puo' portarsi
       // dietro ventiquattro file. Venti all'ora restano tante grafiche vere.
-      const limite = consumeRateLimit(`mcp:completo:${identity.tokenId}`, 20, 3_600_000);
+      const limite = await consumeRateLimitCondiviso(`mcp:completo:${identity.tokenId}`, 20, 3_600_000, getDbTx);
       if (!limite.allowed) {
         c.header("Retry-After", String(limite.retryAfter));
         return c.json({ error: "rate-limited", retryAfter: limite.retryAfter }, 429);
@@ -783,7 +784,7 @@ const app = new Hono()
         await db.execute(sql`SELECT "id" FROM "ticket" WHERE "id" = ${id} LIMIT 1`),
       );
       if (!esiste.length) return c.json({ error: "not-found" }, 404);
-      const limite = consumeRateLimit(`mcp:bozza:${identity.tokenId}`, 60, 3_600_000);
+      const limite = await consumeRateLimitCondiviso(`mcp:bozza:${identity.tokenId}`, 60, 3_600_000, getDbTx);
       if (!limite.allowed) {
         c.header("Retry-After", String(limite.retryAfter));
         return c.json({ error: "rate-limited", retryAfter: limite.retryAfter }, 429);
@@ -864,7 +865,7 @@ const app = new Hono()
       const identity = await bearerError(c, "moderation:propose");
       if (identity instanceof Response) return identity;
       const { utente, azione, giorni, motivo } = c.req.valid("json");
-      const limite = consumeRateLimit(`mcp:proposta:${identity.tokenId}`, 30, 3_600_000);
+      const limite = await consumeRateLimitCondiviso(`mcp:proposta:${identity.tokenId}`, 30, 3_600_000, getDbTx);
       if (!limite.allowed) {
         c.header("Retry-After", String(limite.retryAfter));
         return c.json({ error: "rate-limited", retryAfter: limite.retryAfter }, 429);
@@ -918,7 +919,7 @@ const app = new Hono()
       const identity = await bearerError(c, "users:propose");
       if (identity instanceof Response) return identity;
       const corpo = c.req.valid("json");
-      const limite = consumeRateLimit(`mcp:proposta:${identity.tokenId}`, 30, 3_600_000);
+      const limite = await consumeRateLimitCondiviso(`mcp:proposta:${identity.tokenId}`, 30, 3_600_000, getDbTx);
       if (!limite.allowed) {
         c.header("Retry-After", String(limite.retryAfter));
         return c.json({ error: "rate-limited", retryAfter: limite.retryAfter }, 429);

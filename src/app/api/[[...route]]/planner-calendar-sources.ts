@@ -6,7 +6,9 @@ import { Hono, type Context } from "hono";
 import { bodyLimit } from "hono/body-limit";
 import { z } from "zod";
 
-import { consumeRateLimit, getClientIp } from "@/lib/rate-limit";
+import { getClientIp } from "@/lib/rate-limit";
+import { consumeRateLimitCondiviso } from "@/lib/rate-limit-condiviso";
+import { getDbTx } from "@/db/drizzle-tx";
 import {
   PlannerCalendarAccessError,
   assertPlannerCalendarPaidAccess,
@@ -302,7 +304,7 @@ app.post(
     if (!access) return c.json({ error: "unauthorized" }, 401);
     try {
       const capability = assertPlannerCalendarPaidAccess(access.entitlements);
-      const limit = consumeRateLimit(`planner-calendar-connect:${access.user.id}:${getClientIp(c.req.raw.headers)}`, 5, 15 * 60_000);
+      const limit = await consumeRateLimitCondiviso(`planner-calendar-connect:${access.user.id}:${getClientIp(c.req.raw.headers)}`, 5, 15 * 60_000, getDbTx);
       if (!limit.allowed) {
         c.header("Retry-After", String(limit.retryAfter));
         return c.json({ error: "calendar-connect-rate-limit" }, 429);
@@ -494,7 +496,7 @@ app.post(
       validatePlannerCalendarRange(range);
       const sourceIds = [...new Set(body.sourceIds)];
       if (sourceIds.length > capability.sourceLimit) return c.json({ error: "calendar-source-limit" }, 409);
-      const limit = consumeRateLimit(`planner-calendar-sync:${access.user.id}:${getClientIp(c.req.raw.headers)}`, 20, 15 * 60_000);
+      const limit = await consumeRateLimitCondiviso(`planner-calendar-sync:${access.user.id}:${getClientIp(c.req.raw.headers)}`, 20, 15 * 60_000, getDbTx);
       if (!limit.allowed) {
         c.header("Retry-After", String(limit.retryAfter));
         return c.json({ error: "calendar-sync-rate-limit" }, 429);

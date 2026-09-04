@@ -41,7 +41,8 @@ import {
   projectVersions,
   reviewComments,
 } from "@/db/schema";
-import { consumeRateLimit, getClientIp } from "@/lib/rate-limit";
+import { getClientIp } from "@/lib/rate-limit";
+import { consumeRateLimitCondiviso } from "@/lib/rate-limit-condiviso";
 import { ensureCollaborationTables } from "@/db/ensure-product-tables";
 import { can, isProjectRole, type ProjectRole } from "@/lib/project-workflow";
 import { rowsOf } from "@/lib/server/sql-rows";
@@ -320,7 +321,7 @@ const ospiteDalLink = async (
   if (!esito.ok) return esito;
   if (!link) return { ok: false, stato: 404, errore: "expired" };
   const ip = getClientIp(c.req.raw.headers);
-  const rate = consumeRateLimit(`${secchiello}:${link.id}:${ip}`, alMinuto, 60_000);
+  const rate = await consumeRateLimitCondiviso(`${secchiello}:${link.id}:${ip}`, alMinuto, 60_000, getDbTxProduzione);
   if (!rate.allowed) {
     c.header("Retry-After", String(rate.retryAfter));
     return { ok: false, stato: 429, errore: "rate-limit" };
@@ -358,7 +359,7 @@ const app = new Hono()
       const me = c.get("authUser").token?.id;
       if (!me) return c.json({ error: "Unauthorized" }, 401);
       const ip = getClientIp(c.req.raw.headers);
-      const rate = consumeRateLimit(`share-link:${me}:${ip}`, 20, 60 * 60_000);
+      const rate = await consumeRateLimitCondiviso(`share-link:${me}:${ip}`, 20, 60 * 60_000, getDbTxProduzione);
       if (!rate.allowed) {
         c.header("Retry-After", String(rate.retryAfter));
         return c.json({ error: "rate-limit" }, 429);
@@ -560,7 +561,7 @@ const app = new Hono()
       const ip = getClientIp(c.req.raw.headers);
       // Ogni snapshot copia il disegno intero: e' la scrittura piu' pesante di
       // questo modulo, quindi ha il tetto piu' basso.
-      const rate = consumeRateLimit(`version-create:${me}:${ip}`, 30, 60 * 60_000);
+      const rate = await consumeRateLimitCondiviso(`version-create:${me}:${ip}`, 30, 60 * 60_000, getDbTxProduzione);
       if (!rate.allowed) {
         c.header("Retry-After", String(rate.retryAfter));
         return c.json({ error: "rate-limit" }, 429);
@@ -647,7 +648,7 @@ const app = new Hono()
       // lette, quindi un confronto normale costa DUE letture: questo tetto non
       // lo sfiora nessuno che stia lavorando, e ferma un ciclo impazzito.
       const ip = getClientIp(c.req.raw.headers);
-      const rate = consumeRateLimit(`version-read:${me}:${ip}`, 120, 60 * 60_000);
+      const rate = await consumeRateLimitCondiviso(`version-read:${me}:${ip}`, 120, 60 * 60_000, getDbTxProduzione);
       if (!rate.allowed) {
         c.header("Retry-After", String(rate.retryAfter));
         return c.json({ error: "rate-limit" }, 429);
@@ -793,7 +794,7 @@ const app = new Hono()
       if (!link) return c.json({ error: "expired" }, 404);
       if (link.role === "viewer") return c.json({ error: "forbidden" }, 403);
       const ip = getClientIp(c.req.raw.headers);
-      const rate = consumeRateLimit(`review-comment:${link.id}:${ip}`, 30, 15 * 60_000);
+      const rate = await consumeRateLimitCondiviso(`review-comment:${link.id}:${ip}`, 30, 15 * 60_000, getDbTxProduzione);
       if (!rate.allowed) return c.json({ error: "rate-limit" }, 429);
       try {
         const input = c.req.valid("json");
@@ -1112,7 +1113,7 @@ const app = new Hono()
       // Un giro di sondaggio ogni 2-3 s consegna al più una volta per giro:
       // ~24 richieste al minuto per scheda. Il tetto lascia spazio a due
       // schede dello stesso utente e ferma un ciclo impazzito.
-      const rate = consumeRateLimit(`collab-ops:${me}:${ip}`, 120, 60_000);
+      const rate = await consumeRateLimitCondiviso(`collab-ops:${me}:${ip}`, 120, 60_000, getDbTxProduzione);
       if (!rate.allowed) {
         c.header("Retry-After", String(rate.retryAfter));
         return c.json({ error: "rate-limit" }, 429);
@@ -1183,7 +1184,7 @@ const app = new Hono()
       const { projectId } = c.req.valid("param");
       if (eProgettoDemo(projectId)) return c.json({ error: "not-found" }, 404);
       const ip = getClientIp(c.req.raw.headers);
-      const rate = consumeRateLimit(`collab-poll:${me}:${ip}`, 120, 60_000);
+      const rate = await consumeRateLimitCondiviso(`collab-poll:${me}:${ip}`, 120, 60_000, getDbTxProduzione);
       if (!rate.allowed) {
         c.header("Retry-After", String(rate.retryAfter));
         return c.json({ error: "rate-limit" }, 429);

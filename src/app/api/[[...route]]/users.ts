@@ -17,19 +17,18 @@ import { createVerifyToken, verifyVerifyToken } from "@/lib/verify-token";
 import { controllaAvatar, valoreAvatar } from "@/lib/avatar-source";
 import { scollegaProvider } from "@/lib/server/scollega-provider";
 import { segnaBetaStorica } from "@/lib/server/abbonamento";
-import {
-  consumeRateLimit,
-  getClientIp,
-} from "@/lib/rate-limit";
+import { getClientIp } from "@/lib/rate-limit";
+import { consumeRateLimitCondiviso } from "@/lib/rate-limit-condiviso";
+import { getDbTx } from "@/db/drizzle-tx";
 
-const rateLimitFor = (
+const rateLimitFor = async (
   headers: Headers,
   scope: string,
   limit: number,
   windowMs: number,
 ) => {
   const ip = getClientIp(headers);
-  const result = consumeRateLimit(`${scope}:${ip}`, limit, windowMs);
+  const result = await consumeRateLimitCondiviso(`${scope}:${ip}`, limit, windowMs, getDbTx);
   return result.allowed ? null : result;
 };
 
@@ -39,7 +38,7 @@ const app = new Hono()
     "/forgot-password",
     zValidator("json", z.object({ email: z.string().email().max(254) })),
     async (c) => {
-      const blocked = rateLimitFor(
+      const blocked = await rateLimitFor(
         c.req.raw.headers,
         "password-forgot",
         5,
@@ -129,7 +128,7 @@ const app = new Hono()
       }),
     ),
     async (c) => {
-      const blocked = rateLimitFor(
+      const blocked = await rateLimitFor(
         c.req.raw.headers,
         "password-reset",
         10,
@@ -183,7 +182,7 @@ const app = new Hono()
     "/verify-email",
     zValidator("json", z.object({ token: z.string().min(10) })),
     async (c) => {
-      const blocked = rateLimitFor(c.req.raw.headers, "verify-email", 20, 15 * 60_000);
+      const blocked = await rateLimitFor(c.req.raw.headers, "verify-email", 20, 15 * 60_000);
       if (blocked) {
         c.header("Retry-After", String(blocked.retryAfter));
         return c.json({ error: "rate-limit", retryAfter: blocked.retryAfter }, 429);
@@ -215,7 +214,7 @@ const app = new Hono()
       })
     ),
     async (c) => {
-      const blocked = rateLimitFor(
+      const blocked = await rateLimitFor(
         c.req.raw.headers,
         "sign-up",
         10,
@@ -380,7 +379,7 @@ const meApp = new Hono()
 
     // Senza un tetto sui tentativi questa diventa la via più comoda per provare
     // a chiudere fuori qualcuno a forza di richieste.
-    const blocked = rateLimitFor(c.req.raw.headers, "scollega-provider", 30, 15 * 60_000);
+    const blocked = await rateLimitFor(c.req.raw.headers, "scollega-provider", 30, 15 * 60_000);
     if (blocked) {
       // ⚠️ L'intestazione NON è cortesia: senza, chi riprova — una persona che
       // ripreme, o un'automazione — riparte subito e resta a girare a vuoto
@@ -421,7 +420,7 @@ const meApp = new Hono()
     const id = auth.token?.id;
     if (!id) return c.json({ error: "Unauthorized" }, 401);
 
-    const blocked = rateLimitFor(c.req.raw.headers, "send-verification", 4, 15 * 60_000);
+    const blocked = await rateLimitFor(c.req.raw.headers, "send-verification", 4, 15 * 60_000);
     if (blocked) {
       c.header("Retry-After", String(blocked.retryAfter));
       return c.json({ error: "rate-limit", retryAfter: blocked.retryAfter }, 429);

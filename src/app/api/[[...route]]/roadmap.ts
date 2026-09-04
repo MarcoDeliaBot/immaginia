@@ -15,7 +15,8 @@ import { z } from "zod";
 import { getAuthUser, verifyAuth } from "@hono/auth-js";
 import { zValidator } from "@hono/zod-validator";
 
-import { consumeRateLimit } from "@/lib/rate-limit";
+import { consumeRateLimitCondiviso } from "@/lib/rate-limit-condiviso";
+import { getDbTx } from "@/db/drizzle-tx";
 import { perchePuoiNonVotare } from "@/lib/roadmap-voti";
 import {
   cambiaVoto,
@@ -52,7 +53,7 @@ const app = new Hono()
       // Un tetto per persona: il vincolo di unicità impedisce il voto doppio
       // sulla STESSA richiesta, non a qualcuno di votarne trecento in un minuto
       // con uno script. Sono due difetti diversi e vogliono due difese diverse.
-      const limite = consumeRateLimit(`roadmap:voto:${me}`, 60, 3_600_000);
+      const limite = await consumeRateLimitCondiviso(`roadmap:voto:${me}`, 60, 3_600_000, getDbTx);
       if (!limite.allowed) {
         c.header("Retry-After", String(limite.retryAfter));
         return c.json({ error: "rate-limited", retryAfter: limite.retryAfter }, 429);

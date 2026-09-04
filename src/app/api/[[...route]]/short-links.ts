@@ -19,7 +19,9 @@ import {
   validaCodicePersonalizzato,
 } from "@/lib/server/short-link";
 import { puoUsareIlPro } from "@/lib/server/abbonamento";
-import { consumeRateLimit, getClientIp } from "@/lib/rate-limit";
+import { getClientIp } from "@/lib/rate-limit";
+import { consumeRateLimitCondiviso } from "@/lib/rate-limit-condiviso";
+import { getDbTx } from "@/db/drizzle-tx";
 import { rowsOf } from "@/lib/server/sql-rows";
 import { invalidaShortLink } from "@/lib/server/short-link";
 
@@ -89,7 +91,7 @@ const app = new Hono()
         return c.json({ error: "percorso-non-consentito" }, 400);
       }
       const ip = getClientIp(c.req.raw.headers);
-      const ritmo = consumeRateLimit(`short-link:${me}:${ip}`, 30, 60 * 60_000);
+      const ritmo = await consumeRateLimitCondiviso(`short-link:${me}:${ip}`, 30, 60 * 60_000, getDbTx);
       if (!ritmo.allowed) {
         c.header("Retry-After", String(ritmo.retryAfter));
         return c.json({ error: "rate-limit" }, 429);

@@ -7,7 +7,9 @@ import { zValidator } from "@hono/zod-validator";
 import { db } from "@/db/drizzle";
 import { ticketMessages, tickets } from "@/db/schema";
 import { statoModerazione } from "@/lib/server/moderazione";
-import { consumeRateLimit, getClientIp } from "@/lib/rate-limit";
+import { getClientIp } from "@/lib/rate-limit";
+import { consumeRateLimitCondiviso } from "@/lib/rate-limit-condiviso";
+import { getDbTx } from "@/db/drizzle-tx";
 import { ensureSupportTables } from "@/db/ensure-product-tables";
 import { rowsOf } from "@/lib/server/sql-rows";
 import { programmaAvviso } from "@/lib/server/ticket-avviso";
@@ -22,17 +24,18 @@ const category = z.enum([
   "altro",
 ]);
 
-const rateBlocked = (
+const rateBlocked = async (
   headers: Headers,
   userId: string,
   action: string,
   limit: number,
 ) => {
   const ip = getClientIp(headers);
-  const result = consumeRateLimit(
+  const result = await consumeRateLimitCondiviso(
     `ticket:${action}:${userId}:${ip}`,
     limit,
     15 * 60_000,
+    getDbTx,
   );
   return result.allowed ? null : result;
 };
@@ -78,7 +81,7 @@ const app = new Hono()
     async (c) => {
       const me = c.get("authUser").token?.id;
       if (!me) return c.json({ error: "Unauthorized" }, 401);
-      const blocked = rateBlocked(c.req.raw.headers, me, "create", 10);
+      const blocked = await rateBlocked(c.req.raw.headers, me, "create", 10);
       if (blocked) {
         c.header("Retry-After", String(blocked.retryAfter));
         return c.json({ error: "rate-limit" }, 429);
@@ -162,7 +165,7 @@ const app = new Hono()
     async (c) => {
       const me = c.get("authUser").token?.id;
       if (!me) return c.json({ error: "Unauthorized" }, 401);
-      const blocked = rateBlocked(c.req.raw.headers, me, "appello", 3);
+      const blocked = await rateBlocked(c.req.raw.headers, me, "appello", 3);
       if (blocked) {
         c.header("Retry-After", String(blocked.retryAfter));
         return c.json({ error: "rate-limit" }, 429);
@@ -269,7 +272,7 @@ const app = new Hono()
     async (c) => {
       const me = c.get("authUser").token?.id;
       if (!me) return c.json({ error: "Unauthorized" }, 401);
-      const blocked = rateBlocked(c.req.raw.headers, me, "reply", 30);
+      const blocked = await rateBlocked(c.req.raw.headers, me, "reply", 30);
       if (blocked) {
         c.header("Retry-After", String(blocked.retryAfter));
         return c.json({ error: "rate-limit" }, 429);
