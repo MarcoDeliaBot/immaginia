@@ -2940,4 +2940,15 @@ export const it: Record<TranslationKey, string> = {
   "scorciatoie.pannelloBarra": "Barra in basso",
 
   "colori.recenti": "Colori recenti",
+  "trova.apri": "Trova e sostituisci",
+  "trova.desc": "Cerca il testo in tutte le pagine",
+  "trova.trova": "Trova",
+  "trova.sostituisciCon": "Sostituisci con",
+  "trova.maiuscole": "Maiuscole/minuscole",
+  "trova.parolaIntera": "Parola intera",
+  "trova.bottoneTrova": "Trova",
+  "trova.bottoneSostituisci": "Sostituisci",
+  "trova.bottoneTutto": "Sostituisci tutto",
+  "trova.nessuna": "Nessuna corrispondenza",
+  "trova.risultato": "{n} sostituzioni in {m} pagine",
 };

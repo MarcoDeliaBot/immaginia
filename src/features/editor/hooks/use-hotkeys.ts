@@ -73,6 +73,15 @@ export const useHotkeys = ({ canvas, undo, redo, save, copy, paste }: UseHotkeys
       return;
     }
 
+    // Trova e sostituisci (140): Ctrl+F apre la finestra, come Canva —
+    // preventDefault per non aprire la ricerca del browser. Il guard isInput
+    // sopra ha già fatto return: in un campo di testo Ctrl+F resta del campo.
+    if (isCtrlKey && event.key === "f") {
+      event.preventDefault();
+      window.dispatchEvent(new Event("immaginia:trova"));
+      return;
+    }
+
     // La scheda delle scorciatoie (138): il «?» (Shift+/ sulle tastiere
     // it/us) apre il riquadro, con lo stesso canale del bottone in footer.
     // Il guard isInput sopra ha già fatto return: dentro un campo di testo
