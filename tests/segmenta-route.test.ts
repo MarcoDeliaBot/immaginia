@@ -21,6 +21,8 @@ const request = () => new Request("http://segmenta.test/", {
 
 const noRateLimit = () => ({ allowed: true, remaining: 9, retryAfter: 1 });
 
+const sìPro = async () => true;
+
 describe("route segmenta fal.ai", () => {
   const oldKey = process.env.FAL_KEY;
   before(() => { process.env.FAL_KEY = "fal-test-key"; });
@@ -45,6 +47,7 @@ describe("route segmenta fal.ai", () => {
     };
     const app = createSegmentaRoute({
       authenticate: authenticated,
+      hasPro: sìPro,
       fetcher,
       consumeLimit: noRateLimit,
     });
@@ -78,7 +81,7 @@ describe("route segmenta fal.ai", () => {
         })),
       ],
     }), { status: 200 });
-    const app = createSegmentaRoute({ authenticate: authenticated, fetcher, consumeLimit: noRateLimit });
+    const app = createSegmentaRoute({ authenticate: authenticated, hasPro: sìPro, fetcher, consumeLimit: noRateLimit });
     const response = await app.request(request());
     const body = await response.json() as { masks: Array<{ url: string }> };
     assert.equal(body.masks.length, 16);
@@ -91,12 +94,30 @@ describe("route segmenta fal.ai", () => {
       JSON.stringify({ error: { message: "The segmentation service is busy" } }),
       { status: 503, headers: { "Content-Type": "application/json" } },
     );
-    const app = createSegmentaRoute({ authenticate: authenticated, fetcher, consumeLimit: noRateLimit });
+    const app = createSegmentaRoute({ authenticate: authenticated, hasPro: sìPro, fetcher, consumeLimit: noRateLimit });
     const response = await app.request(request());
     assert.equal(response.status, 502);
     assert.deepEqual(await response.json(), {
       error: "segmenta-failed",
       message: "fal.ai: The segmentation service is busy",
     });
+  });
+
+  test("chi non ha il piano Pro riceve 403 prima ancora di toccare fal.ai", async () => {
+    let falChiamato = false;
+    const fetcher: typeof fetch = async () => {
+      falChiamato = true;
+      return new Response("{}", { status: 200 });
+    };
+    const app = createSegmentaRoute({
+      authenticate: authenticated,
+      hasPro: async () => false,
+      fetcher,
+      consumeLimit: noRateLimit,
+    });
+    const response = await app.request(request());
+    assert.equal(response.status, 403);
+    assert.deepEqual(await response.json(), { error: "premium-required", requiredPlan: "pro" });
+    assert.equal(falChiamato, false, "fal.ai non deve essere sporcato da chi non paga");
   });
 });

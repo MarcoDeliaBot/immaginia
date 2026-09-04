@@ -5,6 +5,7 @@ import { bodyLimit } from "hono/body-limit";
 import { z } from "zod";
 
 import { consumeRateLimit, getClientIp, type RateLimitDecision } from "@/lib/rate-limit";
+import { puoUsareIlPro } from "@/lib/server/abbonamento";
 import { FalApiError, segmentaConFal } from "@/lib/server/fal-client";
 
 const BODY_LIMIT = 16 * 1024 * 1024;
@@ -14,19 +15,24 @@ const requestSchema = z.object({
 
 interface SegmentaRouteDependencies {
   authenticate?: MiddlewareHandler;
+  hasPro?: (userId: string, email?: string | null) => Promise<boolean>;
   fetcher?: typeof fetch;
   consumeLimit?: (key: string, limit: number, windowMs: number) => RateLimitDecision;
 }
 
-const userIdOf = (c: {
-  get: (key: "authUser") => { token?: { id?: unknown } };
+const userOf = (c: {
+  get: (key: "authUser") => { token?: { id?: unknown; email?: unknown } };
 }) => {
-  const id = c.get("authUser")?.token?.id;
-  return typeof id === "string" ? id : null;
+  const token = c.get("authUser")?.token;
+  return {
+    id: typeof token?.id === "string" ? token.id : null,
+    email: typeof token?.email === "string" ? token.email : null,
+  };
 };
 
 export const createSegmentaRoute = (dependencies: SegmentaRouteDependencies = {}) => {
   const authenticate = dependencies.authenticate ?? verifyAuth();
+  const hasPro = dependencies.hasPro ?? puoUsareIlPro;
   const fetcher = dependencies.fetcher ?? fetch;
   const takeRate = dependencies.consumeLimit ?? consumeRateLimit;
 
@@ -42,8 +48,14 @@ export const createSegmentaRoute = (dependencies: SegmentaRouteDependencies = {}
         result.success ? undefined : c.json({ error: "richiesta-segmentazione-non-valida" }, 400)
       )),
       async (c) => {
-        const userId = userIdOf(c);
-        if (!userId) return c.json({ error: "non-autenticato" }, 401);
+        const user = userOf(c);
+        if (!user.id) return c.json({ error: "non-autenticato" }, 401);
+        // La separazione oggetti è un motorino Pro, come l'outpaint: il gate
+        // sta qui al server, prima anche del conteggio dei colpi.
+        if (!(await hasPro(user.id, user.email))) {
+          return c.json({ error: "premium-required", requiredPlan: "pro" }, 403);
+        }
+        const userId = user.id;
 
         const rate = takeRate(
           `fal-segmenta:${userId}:${getClientIp(c.req.raw.headers)}`,
