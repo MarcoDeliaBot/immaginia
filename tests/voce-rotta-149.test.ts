@@ -1,5 +1,10 @@
 import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
+import { dirname, join } from "node:path";
 import { after, before, describe, test } from "node:test";
+import { fileURLToPath } from "node:url";
+
+const QUI = dirname(fileURLToPath(import.meta.url));
 
 import type { MiddlewareHandler } from "hono";
 
@@ -160,4 +165,16 @@ describe("rotta voce kokoro", () => {
     assert.deepEqual((await response.json()) as { error: string }, { error: "audio-troppo-grande" });
     assert.deepEqual(consumi, [], "un audio rifiutato non consuma quota");
   });
+
+  test("il contratto della quota: voce in OPERAZIONI_CARE, costo 0,04 misurato", () => {
+    const quota = readFileSync(join(QUI, "../src/features/ai/quota.ts"), "utf8");
+    const tetto = readFileSync(join(QUI, "../src/features/ai/tetto.ts"), "utf8");
+    assert.match(quota, /"voce"/, "voce non è in OPERAZIONI_CARE");
+    assert.match(tetto, /voce: 0\.04/, "manca il costo misurato (0,02 $/1000 char × max 2000)");
+  });
 });
+
+/** piccolissimo guscio per restare in ESM senza estensioni strane */
+function awaitImportShim() {
+  return { readFileSync };
+}
