@@ -515,6 +515,19 @@ export const AMBIENTE: VoceAmbiente[] = [
     letta: "src/app/dev/livelli-v2-banco/page.tsx — URL base del server Grounded-SAM2 da interrogare",
     schema: url,
   },
+  {
+    nome: "RATE_LIMIT_STORE",
+    classe: "funzione",
+    // Area SUA, non «database»: un"area risulta accesa" quando TUTTE le sue
+    // variabili ci sono, e un freno in memoria non spegne il database (stessa
+    // scelta di DB_LOCALE_FINTO, che ha la sua area).
+    area: "rate-limit",
+    senza:
+      "il freno a raffica resta in memoria: il tetto vale per istanza e su Vercel moltiplica per il numero di istanze (voce 10, tranche 1 dopo le fusioni)",
+    letta:
+      "src/lib/rate-limit-condiviso.ts — la scelta dello store del freno (memoria | postgres)",
+    schema: testo,
+  },
 ];
 
 export const NOMI_AMBIENTE: string[] = AMBIENTE.map((v) => v.nome);
