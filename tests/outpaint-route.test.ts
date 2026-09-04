@@ -113,3 +113,71 @@ describe("route outpaint fal.ai", () => {
     assert.equal(called, false);
   });
 });
+
+// ── 119: la quota del mese ───────────────────────────────────────────────────
+// Le tre risposte del contratto di ai.ts: esaurita → 429 senza toccare fal;
+// quota disponibile e chiamata buona → il consumo si segna UNA volta;
+// chiamata fallita → il consumo NON si segna.
+describe("route outpaint: la quota del mese (119)", () => {
+  const oldKey = process.env.FAL_KEY;
+  before(() => { process.env.FAL_KEY = "fal-test-key"; });
+  after(() => {
+    if (oldKey === undefined) delete process.env.FAL_KEY;
+    else process.env.FAL_KEY = oldKey;
+  });
+  const richiesta = request;
+  const esaurita = () => ({ usate: 10, quota: 10, restanti: 0, percentuale: 100, esaurita: true });
+  const disponibile = () => ({ usate: 1, quota: 10, restanti: 9, percentuale: 10, esaurita: false });
+
+  test("quota esaurita → la stessa risposta di ai.ts (429 quota-ai) e ZERO chiamate a fal", async () => {
+    let chiamate = 0;
+    const app = createOutpaintRoute({
+      authenticate: authenticated,
+      hasPro: async () => true,
+      prepare: prepared,
+      fetcher: async () => { chiamate++; return new Response("{}", { status: 200 }); },
+      consumeLimit: noRateLimit,
+      statoQuota: esaurita,
+    });
+    const response = await app.request(richiesta());
+    assert.equal(response.status, 429);
+    assert.deepEqual(await response.json(), {
+      data: null, error: "quota-ai", usate: 10, quota: 10, piano: "gratis",
+    });
+    assert.equal(chiamate, 0, "il fetcher non deve essere toccato con la quota esaurita");
+  });
+
+  test("quota disponibile e chiamata buona → 200 e il consumo segnato UNA volta", async () => {
+    const consumi: Array<[string, string]> = [];
+    const app = createOutpaintRoute({
+      authenticate: authenticated,
+      hasPro: async () => true,
+      prepare: prepared,
+      fetcher: async () => new Response(JSON.stringify({
+        images: [{ url: "https://fal.media/out.png", width: 100, height: 100 }],
+      }), { status: 200, headers: { "Content-Type": "application/json" } }),
+      consumeLimit: noRateLimit,
+      statoQuota: disponibile,
+      segnaConsumo: async (userId, operazione) => { consumi.push([userId, operazione]); },
+    });
+    const response = await app.request(richiesta());
+    assert.equal(response.status, 200);
+    assert.deepEqual(consumi, [["user-outpaint", "outpaint"]]);
+  });
+
+  test("chiamata fal fallita → 502 e il consumo NON segnato", async () => {
+    const consumi: Array<[string, string]> = [];
+    const app = createOutpaintRoute({
+      authenticate: authenticated,
+      hasPro: async () => true,
+      prepare: prepared,
+      fetcher: async () => new Response("{}", { status: 500 }),
+      consumeLimit: noRateLimit,
+      statoQuota: disponibile,
+      segnaConsumo: async (userId, operazione) => { consumi.push([userId, operazione]); },
+    });
+    const response = await app.request(richiesta());
+    assert.equal(response.status, 502);
+    assert.deepEqual(consumi, [], "una chiamata fallita non deve mangiare la quota");
+  });
+});

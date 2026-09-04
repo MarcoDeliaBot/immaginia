@@ -1,9 +1,10 @@
 import { verifyAuth } from "@hono/auth-js";
 import { zValidator } from "@hono/zod-validator";
-import { Hono, type MiddlewareHandler } from "hono";
+import { Hono, type Context, type MiddlewareHandler } from "hono";
 import { bodyLimit } from "hono/body-limit";
 import { z } from "zod";
 
+import { statoQuota, type OperazioneAi } from "@/features/ai/quota";
 import { consumeRateLimit, getClientIp, type RateLimitDecision } from "@/lib/rate-limit";
 import { puoUsareIlPro } from "@/lib/server/abbonamento";
 import { FalApiError, outpaintConFal } from "@/lib/server/fal-client";
@@ -12,6 +13,15 @@ import {
   type OutpaintDirection,
   type PreparedOutpaint,
 } from "@/lib/server/outpaint-image";
+
+// ─────────────────────────────────────────────────────────────────────────────
+// QUOTA DEL MESE COLLEGATA DAL 119; I NUMERI SONO NEL PANNELLO ADMIN
+// (limiti-piani). Stessa sequenza di `ai.ts` per le operazioni care:
+// interruttore → (piano Pro) → limite a raffica → quota del mese → chiamata
+// → consumo segnato SOLO se la chiamata è andata bene. L'outpaint costano
+// crediti veri di fal.ai a ogni chiamata: senza quota, un free poteva chiamare
+// FLUX Fill cinque volte al minuto, tutto il giorno, col conto di Marco.
+// ─────────────────────────────────────────────────────────────────────────────
 
 const BODY_LIMIT = 16 * 1024 * 1024;
 const requestSchema = z.object({
@@ -32,6 +42,10 @@ interface OutpaintRouteDependencies {
   prepare?: PrepareOutpaint;
   fetcher?: typeof fetch;
   consumeLimit?: (key: string, limit: number, windowMs: number) => RateLimitDecision;
+  /** Il conto della quota, iniettabile per non toccare il database nelle prove. */
+  statoQuota?: typeof statoQuota;
+  /** Il segna-consumo, iniettabile per le stesse prove. */
+  segnaConsumo?: (userId: string, operazione: OperazioneAi) => Promise<void>;
 }
 
 const userOf = (c: {
@@ -44,12 +58,62 @@ const userOf = (c: {
   };
 };
 
+/** La stessa risposta, lo stesso codice HTTP e lo stesso ordine di `ai.ts`. */
+const quotaEsaurita = async (
+  c: Context,
+  operazione: OperazioneAi,
+  conto: typeof statoQuota,
+) => {
+  // ── PRIMA L'INTERRUTTORE, POI LA QUOTA (stessa legge di `ai.ts`) ──────────
+  try {
+    const { statoAiOra } = await import("@/lib/server/interruttore-ai");
+    const stato = await statoAiOra();
+    if (!stato.acceso) {
+      return c.json({ data: null, error: "ai-spenta", motivo: stato.motivo }, 503);
+    }
+  } catch {
+    /* se non si riesce a leggere l'interruttore, l'AI resta accesa */
+  }
+  const userId = userOf(c).id;
+  if (!userId) return null;
+  try {
+    const { pianoPerLeQuote } = await import("@/lib/server/abbonamento");
+    const { consumoDelMese } = await import("@/lib/server/consumo-ai");
+    const [piano, usate] = await Promise.all([
+      pianoPerLeQuote(userId),
+      consumoDelMese(userId),
+    ]);
+    const { leggiLimiti } = await import("@/lib/server/limiti-piani");
+    const limiti = await leggiLimiti().catch(() => null);
+    const esito = conto(usate, piano, limiti?.effettivi[piano]?.aiMese);
+    c.header("X-Quota-AI-Restanti", String(esito.restanti));
+    if (!esito.esaurita) return null;
+    return c.json(
+      { data: null, error: "quota-ai", usate: esito.usate, quota: esito.quota, piano },
+      429,
+    );
+  } catch {
+    /* se il conto non si può fare, si passa: bloccare per un difetto nostro
+       farebbe pagare l'utente — il verso opposto a quello giusto */
+    return null;
+  }
+};
+
 export const createOutpaintRoute = (dependencies: OutpaintRouteDependencies = {}) => {
   const authenticate = dependencies.authenticate ?? verifyAuth();
   const hasPro = dependencies.hasPro ?? puoUsareIlPro;
   const prepare = dependencies.prepare ?? preparaOutpaint;
   const fetcher = dependencies.fetcher ?? fetch;
   const takeRate = dependencies.consumeLimit ?? consumeRateLimit;
+  const conto = dependencies.statoQuota ?? statoQuota;
+  const segna = dependencies.segnaConsumo ?? (async (userId: string, operazione: OperazioneAi) => {
+    try {
+      const { segnaConsumo } = await import("@/lib/server/consumo-ai");
+      await segnaConsumo(userId, operazione);
+    } catch {
+      /* contare non deve poter rompere una generazione riuscita */
+    }
+  });
 
   return new Hono()
     .use("*", bodyLimit({
@@ -79,6 +143,9 @@ export const createOutpaintRoute = (dependencies: OutpaintRouteDependencies = {}
           return c.json({ error: "outpaint-rate-limit" }, 429);
         }
 
+        const fuoriQuota = await quotaEsaurita(c, "outpaint", conto);
+        if (fuoriQuota) return fuoriQuota;
+
         const input = c.req.valid("json");
         try {
           const prepared = await prepare(input.image, input.direzione, input.pixel);
@@ -94,6 +161,9 @@ export const createOutpaintRoute = (dependencies: OutpaintRouteDependencies = {}
           if (!image?.url) {
             throw new FalApiError("fal.ai non ha restituito l'immagine espansa.");
           }
+          // Il consumo si segna qui e solo qui: una chiamata fallita non
+          // mangia la quota (stessa legge di remove-bg).
+          await segna(user.id, "outpaint");
           c.header("Cache-Control", "private, no-store, max-age=0");
           return c.json({
             url: image.url,

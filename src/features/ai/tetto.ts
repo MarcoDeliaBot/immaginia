@@ -38,6 +38,10 @@ export const COSTI_STIMATI_EURO: Record<OperazioneAi, number> = {
   "remove-bg": 0.02,
   "magic-eraser": 0.015,
   "trascrivi-audio": 0,
+  // 119: prezzi misurati alla connessione fal (dbe195ae): FLUX Fill 0,05 $/MP
+  // (stima per chiamata a estensione tipica), SAM 2 0,0008 $. — 
+  "outpaint": 0.05,
+  "segmenta": 0.0008,
 };
 
 /** Il motore che ha risposto: quello a pagamento o quello gratuito. */
