@@ -411,4 +411,8 @@ export const en = {
   "moderazione.appello.errore": "The appeal didn't go through: try again",
   "editor.aperturaFallita": "We couldn't open this project. Try again later.",
   "editor.tornaAllaHome": "Back to home",
+  "a11y.font-size.aumenta": "Increase font size",
+  "a11y.font-size.diminuisci": "Decrease font size",
+  "a11y.video.pause": "Pause",
+  "a11y.video.play": "Play",
 } as const;

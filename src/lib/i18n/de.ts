@@ -2904,5 +2904,6 @@ export const de: Record<TranslationKey, string> = {
   "scarica.qualita": "Qualität",
   "scarica.pagine": "Seiten",
   "scarica.pagine.aiuto": "z. B. 1, 3 — leer = alle",
-  "scarica.descrizione": "Format, Größe und Qualität wählen"
+  "scarica.descrizione": "Format, Größe und Qualität wählen",
+  "a11y.font-size.aumenta": "Increase font size",  "a11y.font-size.diminuisci": "Decrease font size",  "a11y.video.pause": "Pause",  "a11y.video.play": "Play",
 };

@@ -2904,5 +2904,6 @@ export const lv: Record<TranslationKey, string> = {
   "scarica.qualita": "Kvalitāte",
   "scarica.pagine": "Lappuses",
   "scarica.pagine.aiuto": "piem. 1, 3 — tukšs = visas",
-  "scarica.descrizione": "Izvēlies formātu, izmēru un kvalitāti"
+  "scarica.descrizione": "Izvēlies formātu, izmēru un kvalitāti",
+  "a11y.font-size.aumenta": "Increase font size",  "a11y.font-size.diminuisci": "Decrease font size",  "a11y.video.pause": "Pause",  "a11y.video.play": "Play",
 };

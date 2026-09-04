@@ -2901,5 +2901,6 @@ export const sq: Record<TranslationKey, string> = {
   "scarica.qualita": "Cilësia",
   "scarica.pagine": "Faqet",
   "scarica.pagine.aiuto": "p.sh. 1, 3 — bosh = të gjitha",
-  "scarica.descrizione": "Zgjidh formatin, madhësinë dhe cilësinë"
+  "scarica.descrizione": "Zgjidh formatin, madhësinë dhe cilësinë",
+  "a11y.font-size.aumenta": "Increase font size",  "a11y.font-size.diminuisci": "Decrease font size",  "a11y.video.pause": "Pause",  "a11y.video.play": "Play",
 };

@@ -2904,5 +2904,6 @@ export const nl: Record<TranslationKey, string> = {
   "scarica.qualita": "Kwaliteit",
   "scarica.pagine": "Pagina's",
   "scarica.pagine.aiuto": "bv. 1, 3 — leeg = alle",
-  "scarica.descrizione": "Kies formaat, grootte en kwaliteit"
+  "scarica.descrizione": "Kies formaat, grootte en kwaliteit",
+  "a11y.font-size.aumenta": "Increase font size",  "a11y.font-size.diminuisci": "Decrease font size",  "a11y.video.pause": "Pause",  "a11y.video.play": "Play",
 };

@@ -2904,5 +2904,6 @@ export const sk: Record<TranslationKey, string> = {
   "scarica.qualita": "Kvalita",
   "scarica.pagine": "Strany",
   "scarica.pagine.aiuto": "napr. 1, 3 — prázdne = všetky",
-  "scarica.descrizione": "Vyber formát, rozmer a kvalitu"
+  "scarica.descrizione": "Vyber formát, rozmer a kvalitu",
+  "a11y.font-size.aumenta": "Increase font size",  "a11y.font-size.diminuisci": "Decrease font size",  "a11y.video.pause": "Pause",  "a11y.video.play": "Play",
 };

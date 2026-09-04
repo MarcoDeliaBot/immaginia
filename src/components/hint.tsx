@@ -25,7 +25,7 @@ export const Hint = ({
   return (
     <TooltipProvider>
       <Tooltip delayDuration={100}>
-        <TooltipTrigger asChild>
+        <TooltipTrigger asChild aria-label={label}>
           {children}
         </TooltipTrigger>
         <TooltipContent

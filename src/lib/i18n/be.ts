@@ -2904,5 +2904,6 @@ export const be: Record<TranslationKey, string> = {
   "scarica.qualita": "Якасць",
   "scarica.pagine": "Старонкі",
   "scarica.pagine.aiuto": "напр. 1, 3 — пуста = усе",
-  "scarica.descrizione": "Абяры фармат, памер і якасць"
+  "scarica.descrizione": "Абяры фармат, памер і якасць",
+  "a11y.font-size.aumenta": "Increase font size",  "a11y.font-size.diminuisci": "Decrease font size",  "a11y.video.pause": "Pause",  "a11y.video.play": "Play",
 };

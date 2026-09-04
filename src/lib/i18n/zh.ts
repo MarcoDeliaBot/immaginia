@@ -2911,5 +2911,6 @@ export const zh: Record<TranslationKey, string> = {
   "scarica.qualita": "质量",
   "scarica.pagine": "页面",
   "scarica.pagine.aiuto": "例如 1, 3 — 留空 = 全部",
-  "scarica.descrizione": "选择格式、尺寸和质量"
+  "scarica.descrizione": "选择格式、尺寸和质量",
+  "a11y.font-size.aumenta": "Increase font size",  "a11y.font-size.diminuisci": "Decrease font size",  "a11y.video.pause": "Pause",  "a11y.video.play": "Play",
 };

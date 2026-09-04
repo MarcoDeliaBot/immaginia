@@ -2,6 +2,7 @@ import { useState } from "react";
 import { Minus, Plus } from "lucide-react";
 
 import { Input } from "@/components/ui/input";
+import { useI18n } from "@/lib/i18n";
 import { Button } from "@/components/ui/button";
 
 interface FontSizeInputProps {
@@ -55,7 +56,8 @@ export const FontSizeInput = ({
   value,
   onChange,
 }: FontSizeInputProps) => {
-  const [bozza, setBozza] = useState<string | null>(null);
+
+  const { t } = useI18n();  const [bozza, setBozza] = useState<string | null>(null);
   // Il valore visto all'ultimo giro: quando cambia da fuori, la bozza non vale
   // più niente e sparisce. È l'aggiustamento di stato in fase di render, il
   // modo previsto da React per non tenere allineate due verità a mano.
@@ -93,6 +95,7 @@ export const FontSizeInput = ({
     <div className="flex items-center">
       <Button
         onClick={() => passo(-1)}
+        aria-label={t("a11y.font-size.diminuisci")}
         data-testid="font-size-minus"
         variant="outline"
         className="p-2 rounded-r-none border-r-0"
@@ -119,6 +122,7 @@ export const FontSizeInput = ({
       />
       <Button
         onClick={() => passo(1)}
+        aria-label={t("a11y.font-size.aumenta")}
         data-testid="font-size-plus"
         variant="outline"
         className="p-2 rounded-l-none border-l-0"

@@ -2911,5 +2911,6 @@ export const ja: Record<TranslationKey, string> = {
   "scarica.qualita": "品質",
   "scarica.pagine": "ページ",
   "scarica.pagine.aiuto": "例: 1, 3 — 空欄 = すべて",
-  "scarica.descrizione": "形式・サイズ・品質を選択"
+  "scarica.descrizione": "形式・サイズ・品質を選択",
+  "a11y.font-size.aumenta": "Increase font size",  "a11y.font-size.diminuisci": "Decrease font size",  "a11y.video.pause": "Pause",  "a11y.video.play": "Play",
 };

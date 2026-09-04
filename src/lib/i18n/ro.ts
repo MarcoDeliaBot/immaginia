@@ -2904,5 +2904,6 @@ export const ro: Record<TranslationKey, string> = {
   "scarica.qualita": "Calitate",
   "scarica.pagine": "Pagini",
   "scarica.pagine.aiuto": "ex. 1, 3 — gol = toate",
-  "scarica.descrizione": "Alege formatul, dimensiunea și calitatea"
+  "scarica.descrizione": "Alege formatul, dimensiunea și calitatea",
+  "a11y.font-size.aumenta": "Increase font size",  "a11y.font-size.diminuisci": "Decrease font size",  "a11y.video.pause": "Pause",  "a11y.video.play": "Play",
 };

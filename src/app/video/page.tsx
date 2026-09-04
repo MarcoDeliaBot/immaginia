@@ -2662,6 +2662,7 @@ export default function VideoStudioPage() {
                 size="icon"
                 variant="outline"
                 data-testid="video-play"
+                aria-label={playing ? t("a11y.video.pause") : t("a11y.video.play")}
                 disabled={!clips.length}
                 onClick={() => (playing ? stop() : play())}
               >
@@ -2683,6 +2684,7 @@ export default function VideoStudioPage() {
               <Button
                 size="icon"
                 variant="outline"
+                aria-label={t("video.splitTip")}
                 title={t("video.splitTip")}
                 data-testid="video-split"
                 onClick={splitAtPlayhead}
@@ -2690,7 +2692,7 @@ export default function VideoStudioPage() {
               >
                 <Scissors className="size-4" />
               </Button>
-              <Button size="icon" variant="outline" title={t("video.frame")} onClick={snapFrame} disabled={!clips.length}>
+              <Button size="icon" variant="outline" aria-label={t("video.frame")} title={t("video.frame")} onClick={snapFrame} disabled={!clips.length}>
                 <Camera className="size-4" />
               </Button>
             </div>
