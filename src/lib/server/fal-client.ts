@@ -169,3 +169,26 @@ export const parlaConFal = async (
   input: FalVoceInput,
   options?: FalCallOptions,
 ): Promise<FalVoceResult> => callFal(FAL_TTS_MODEL, input, options);
+
+// ── 150: IL VETTORIALE AI (voce 60) — Recraft V3, text-to-image con stile
+// vettoriale. Prezzo misurato il 4/9 sulla pagina fal
+// (fal.ai/models/fal-ai/recraft/v3/text-to-image): 0,04 $ a immagine,
+// 0,08 $ con uno stile vettoriale.
+export const FAL_VECTOR_MODEL = "fal-ai/recraft/v3/text-to-image";
+
+export interface FalVettorialeInput {
+  prompt: string;
+  style: "vector_illustration";
+  size?: string;
+  colors?: string[];
+}
+
+export interface FalVettorialeResult {
+  images: FalImage[];
+  content_type?: string;
+}
+
+export const vettorializzaConFal = async (
+  input: FalVettorialeInput,
+  options?: FalCallOptions,
+): Promise<FalVettorialeResult> => callFal(FAL_VECTOR_MODEL, input, options);

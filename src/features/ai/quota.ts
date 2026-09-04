@@ -48,6 +48,7 @@ export const OPERAZIONI_CARE = [
   "segmenta", // 119: SAM 2, crediti fal.ai veri — quota collegata
   "ingrandisci", // 147: Real-ESRGAN via fal-ai/esrgan — crediti veri
   "voce", // 149: Kokoro italiano via fal — crediti veri
+  "vettoriale", // 150: Recraft V3 stile vettoriale via fal — crediti veri
 ] as const;
 export type OperazioneAi = (typeof OPERAZIONI_CARE)[number];
 

@@ -64,7 +64,7 @@ interface AiSidebarProps {
 /** Dove si ricorda che le presentazioni vanno fatte col Brand Kit. */
 const CHIAVE_BRAND_DECK = "immaginia.deck.conBrand";
 
-type Mode = "menu" | "genera" | "scrivi" | "magic" | "presentazione" | "switch" | "expand";
+type Mode = "menu" | "genera" | "scrivi" | "magic" | "presentazione" | "switch" | "expand" | "vettoriale";
 
 const Action = ({
   icon: Icon,
@@ -116,7 +116,12 @@ export const AiSidebar = ({
   const [expandDirection, setExpandDirection] = useState<"sinistra" | "destra" | "alto" | "basso">("destra");
   const [expandPixels, setExpandPixels] = useState(256);
   const [expandBusy, setExpandBusy] = useState(false);
-
+  // ── 150: il vettoriale AI ──
+  const [vetPrompt, setVetPrompt] = useState("");
+  const [vetFormato, setVetFormato] = useState<"quadrato" | "orizzontale" | "verticale">("quadrato");
+  const [vetColori, setVetColori] = useState("");
+  const [vetBusy, setVetBusy] = useState(false);
+  // ── 150: il vettoriale AI ──
   // ── LA PRESENTAZIONE COL TUO BRAND (30/7) ──
   // La scelta si ricorda, come per i modelli in Dashboard: chi ha un Brand Kit
   // lo vuole *sempre*, e rimetterlo a ogni presentazione e' un dazio che si
@@ -284,6 +289,65 @@ export const AiSidebar = ({
         onError: () => applyDeck(null),
       },
     );
+  };
+
+  const runVettoriale = async () => {
+    if (!editor || vetBusy || vetPrompt.trim().length < 3) return;
+    void vetColori;
+    setVetBusy(true);
+    try {
+      const colori = vetColori
+        .split(",")
+        .map((c) => c.trim())
+        .filter((c) => /^#[0-9a-fA-F]{6}$/.test(c))
+        .slice(0, 5);
+      const response = await fetch("/api/vettoriale", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          prompt: vetPrompt.trim(),
+          formato: vetFormato,
+          ...(colori.length ? { colori } : {}),
+        }),
+      });
+      const corpo = await response.json().catch(() => null) as {
+        data?: { tipo: "svg" | "immagine"; svg?: string; dataUrl?: string };
+        error?: string;
+        message?: string;
+      } | null;
+      if (response.status === 403) {
+        fineElaborazione(editor.canvas);
+        triggerPaywall();
+        return;
+      }
+      if (!response.ok || !corpo?.data) {
+        throw new Error(corpo?.message || "Non sono riuscito a generare il vettoriale.");
+      }
+      const { inserisciVettoriale } = await import(
+        "@/features/editor/utils/editor-vettoriale"
+      );
+      const esito = await inserisciVettoriale(editor.canvas, corpo.data);
+      if (!esito.aggiunto) throw new Error("Il file generato non si può mettere sul foglio.");
+      if (esito.tipo === "immagine") {
+        // Recraft a volte risponde con una bitmap anche in stile vettoriale:
+        // la metà «da immagine» della voce 60 (use-vectorizza, nel pannello
+        // proprietà) completa il lavoro — lo diciamo, non lo nascondiamo.
+        toast.message(t("vettoriale.immagineRicevuta"));
+      } else {
+        toast.success(t("vettoriale.fatto"));
+      }
+      setMode("menu");
+      fineElaborazione(editor.canvas);
+    } catch (error) {
+      const message = error instanceof Error
+        ? error.message
+        : "Non sono riuscito a generare il vettoriale.";
+      fineElaborazione(editor.canvas);
+      toast.error(message);
+      setVetBusy(false);
+      return;
+    }
+    setVetBusy(false);
   };
 
   const guard = () => {
@@ -522,6 +586,13 @@ export const AiSidebar = ({
             />
             <Action
               icon={ImagePlus}
+              title={t("vettoriale.titolo")}
+              testid="ai-entra-vettoriale"
+              subtitle={t("vettoriale.sottotitolo")}
+              onClick={() => setMode("vettoriale")}
+            />
+            <Action
+              icon={ImagePlus}
               title={t("ai.generate")}
               testid="ai-entra-genera"
               subtitle={t("ai.generate.subtitle")}
@@ -623,6 +694,58 @@ export const AiSidebar = ({
                 <Loader className="size-4 animate-spin" />
               ) : (
                 <><Expand className="mr-2 size-4" /> Espandi immagine</>
+              )}
+            </Button>
+          </div>
+        )}
+
+        {mode === "vettoriale" && (
+          <div className="p-4 space-y-4" data-testid="vettoriale-panel">
+            <button
+              onClick={() => setMode("menu")}
+              className="flex items-center gap-1 text-[13px] text-muted-foreground hover:text-foreground transition"
+            >
+              <ChevronLeft className="size-4" /> {t("common.back")}
+            </button>
+            <p className="text-nota font-semibold text-foreground">
+              {t("vettoriale.titolo")}
+            </p>
+            <textarea
+              data-testid="vettoriale-prompt"
+              rows={3}
+              maxLength={400}
+              value={vetPrompt}
+              onChange={(event) => setVetPrompt(event.target.value)}
+              placeholder={t("vettoriale.prompt")}
+              className="w-full rounded-xl border p-3 text-sm"
+            />
+            <div className="flex gap-2">
+              {(["quadrato", "orizzontale", "verticale"] as const).map((f) => (
+                <button
+                  key={f}
+                  onClick={() => setVetFormato(f)}
+                  className={`${vetFormato === f ? "bg-primary text-primary-foreground" : "border"} rounded-lg px-3 py-1.5 text-[13px]`}
+                >
+                  {t(`vettoriale.formato.${f}`)}
+                </button>
+              ))}
+            </div>
+            <input
+              data-testid="vettoriale-colori"
+              value={vetColori}
+              onChange={(event) => setVetColori(event.target.value)}
+              placeholder={t("vettoriale.colori")}
+              className="w-full rounded-xl border p-2 text-sm"
+            />
+            <Button
+              className="h-11 w-full grad-magia text-[14px] text-primary-foreground hover:brightness-105"
+              disabled={vetBusy || vetPrompt.trim().length < 3}
+              onClick={() => void runVettoriale()}
+            >
+              {vetBusy ? (
+                <Loader className="size-4 animate-spin" />
+              ) : (
+                <><Sparkles className="mr-2 size-4" /> {t("vettoriale.genera")}</>
               )}
             </Button>
           </div>

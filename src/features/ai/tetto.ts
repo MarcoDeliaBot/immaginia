@@ -48,6 +48,9 @@ export const COSTI_STIMATI_EURO: Record<OperazioneAi, number> = {
   // 149: 0,02 $ ogni 1.000 caratteri misurato il 4/9 (fal-ai/kokoro/italian);
   // una chiamata è al massimo 2.000 caratteri.
   voce: 0.04,
+  // 150: 0,08 $ a immagine con stile vettoriale, misurato il 4/9
+  // sulla pagina fal (fal-ai/recraft/v3/text-to-image).
+  vettoriale: 0.08,
 };
 
 /** Il motore che ha risposto: quello a pagamento o quello gratuito. */

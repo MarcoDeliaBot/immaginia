@@ -70,6 +70,7 @@ import authConfig from "@/auth.config";
 import contatti from "./contatti";
 import ingrandisci from "./ingrandisci";
 import voce from "./voce";
+import vettoriale from "./vettoriale";
 import outpaint from "./outpaint";
 import segmenta from "./segmenta";
 // Revert to "edge" if planning on running on the edge
@@ -167,6 +168,7 @@ const routes = app
   .route("/outpaint", outpaint)
   .route("/ingrandisci", ingrandisci)
   .route("/voce", voce)
+  .route("/vettoriale", vettoriale)
   .route("/segmenta", segmenta)
   .route("/admin/smtp", smtp)
   .route("/admin/misura", misura)
