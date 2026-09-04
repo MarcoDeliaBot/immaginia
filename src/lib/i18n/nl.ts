@@ -2888,5 +2888,12 @@ export const nl: Record<TranslationKey, string> = {
   "ospite.solaLettura": "De bewerkrechten zijn ingetrokken: vanaf nu alleen bekijken. Niet-verzonden wijzigingen zijn niet opgeslagen — vraag een nieuwe link.",
   "ospite.spento": "Gedeeld bewerken is momenteel niet beschikbaar.",
   "ospite.pianoRichiesto": "Het abonnement van de projecteigenaar staat gedeeld bewerken momenteel niet toe.",
-  "ospite.registrati": "Maak een gratis account om je eigen projecten op te slaan.",
+  "ospite.registrati": "Maak een gratis account om je eigen projecten op te slaan.",  "scarica.digitale": "Digitaal",
+  "scarica.stampa": "Drukwerk",
+  "scarica.dimensioni": "Grootte",
+  "scarica.qualita": "Kwaliteit",
+  "scarica.pagine": "Pagina's",
+  "scarica.pagine.aiuto": "bv. 1, 3 — leeg = alle",
+  "scarica.descrizione": "Kies formaat, grootte en kwaliteit",
+
 };

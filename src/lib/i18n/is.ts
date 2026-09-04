@@ -2888,5 +2888,12 @@ export const is: Record<TranslationKey, string> = {
   "ospite.solaLettura": "Breytingaheimild var afturkölluð: héðan í frá aðeins skoðun. Ósendar breytingar voru ekki vistaðar — biddu um nýjan tengil.",
   "ospite.spento": "Sameiginleg breyting er ekki í boði núna.",
   "ospite.pianoRichiesto": "Áskrift eiganda verkefnisins leyfir ekki sameiginlega breytingu núna.",
-  "ospite.registrati": "Búðu til ókeypis reikning til að vista eigin verkefni.",
+  "ospite.registrati": "Búðu til ókeypis reikning til að vista eigin verkefni.",  "scarica.digitale": "Stafrænt",
+  "scarica.stampa": "Prentun",
+  "scarica.dimensioni": "Stærð",
+  "scarica.qualita": "Gæði",
+  "scarica.pagine": "Síður",
+  "scarica.pagine.aiuto": "t.d. 1, 3 — tómt = allar",
+  "scarica.descrizione": "Veldu snið, stærð og gæði",
+
 };

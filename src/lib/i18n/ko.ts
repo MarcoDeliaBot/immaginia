@@ -2895,5 +2895,12 @@ export const ko: Record<TranslationKey, string> = {
   "ospite.solaLettura": "편집 권한이 철회되었습니다. 이제부터 보기만 가능합니다. 아직 전송되지 않은 변경 사항은 저장되지 않았습니다. 새 링크를 요청하세요.",
   "ospite.spento": "공동 편집을 지금은 사용할 수 없습니다.",
   "ospite.pianoRichiesto": "프로젝트 소유자의 요금제에서 현재 공동 편집을 허용하지 않습니다.",
-  "ospite.registrati": "무료 계정을 만들어 내 프로젝트를 저장하세요.",
+  "ospite.registrati": "무료 계정을 만들어 내 프로젝트를 저장하세요.",  "scarica.digitale": "디지털",
+  "scarica.stampa": "인쇄",
+  "scarica.dimensioni": "크기",
+  "scarica.qualita": "품질",
+  "scarica.pagine": "페이지",
+  "scarica.pagine.aiuto": "예: 1, 3 — 비우면 전체",
+  "scarica.descrizione": "형식, 크기, 품질을 고르세요",
+
 };

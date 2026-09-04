@@ -2895,5 +2895,12 @@ export const zh: Record<TranslationKey, string> = {
   "ospite.solaLettura": "编辑权限已被撤回：此后仅可查看。尚未发送的更改未被保存，请向分享者索取新链接。",
   "ospite.spento": "共享编辑目前不可用。",
   "ospite.pianoRichiesto": "项目所有者的套餐目前不允许共享编辑。",
-  "ospite.registrati": "创建免费账户以保存你自己的项目。",
+  "ospite.registrati": "创建免费账户以保存你自己的项目。",  "scarica.digitale": "数字",
+  "scarica.stampa": "打印",
+  "scarica.dimensioni": "尺寸",
+  "scarica.qualita": "质量",
+  "scarica.pagine": "页面",
+  "scarica.pagine.aiuto": "例如 1, 3 — 留空 = 全部",
+  "scarica.descrizione": "选择格式、尺寸和质量",
+
 };

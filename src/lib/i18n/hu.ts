@@ -2888,5 +2888,12 @@ export const hu: Record<TranslationKey, string> = {
   "ospite.solaLettura": "A szerkesztési jogot visszavonták: mostantól csak megtekintés. A még el nem küldött módosítások nem lettek mentve — kérj új linket.",
   "ospite.spento": "A közös szerkesztés jelenleg nem érhető el.",
   "ospite.pianoRichiesto": "A projekt tulajdonosának csomagja jelenleg nem engedi a közös szerkesztést.",
-  "ospite.registrati": "Hozz létre ingyenes fiókot a saját projektjeid mentéséhez.",
+  "ospite.registrati": "Hozz létre ingyenes fiókot a saját projektjeid mentéséhez.",  "scarica.digitale": "Digitális",
+  "scarica.stampa": "Nyomtatás",
+  "scarica.dimensioni": "Méret",
+  "scarica.qualita": "Minőség",
+  "scarica.pagine": "Oldalak",
+  "scarica.pagine.aiuto": "pl. 1, 3 — üres = mind",
+  "scarica.descrizione": "Válaszd meg a formátumot, méretet és minőséget",
+
 };

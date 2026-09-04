@@ -2888,5 +2888,12 @@ export const bg: Record<TranslationKey, string> = {
   "ospite.solaLettura": "Правото за редактиране беше оттеглено: оттук нататък само преглед. Неизпратените промени не са запазени — поискайте нова връзка.",
   "ospite.spento": "Споделеното редактиране в момента не е налично.",
   "ospite.pianoRichiesto": "Планът на собственика на проекта в момента не позволява споделено редактиране.",
-  "ospite.registrati": "Създайте безплатен акаунт, за да запазвате свои проекти.",
+  "ospite.registrati": "Създайте безплатен акаунт, за да запазвате свои проекти.",  "scarica.digitale": "Дигитално",
+  "scarica.stampa": "Печат",
+  "scarica.dimensioni": "Размер",
+  "scarica.qualita": "Качество",
+  "scarica.pagine": "Страници",
+  "scarica.pagine.aiuto": "напр. 1, 3 — празно = всички",
+  "scarica.descrizione": "Избери формат, размер и качество",
+
 };

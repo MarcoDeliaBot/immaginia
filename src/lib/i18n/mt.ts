@@ -2888,5 +2888,12 @@ export const mt: Record<TranslationKey, string> = {
   "ospite.solaLettura": "Il-permess ta' editjar ġie rtirat: minn issa 'l quddiem wiri biss. Il-bidliet li għadhom ma ntbagħtux ma ġewx salvati — itlob link ġdid.",
   "ospite.spento": "L-editjar kondiviż mhux disponibbli bħalissa.",
   "ospite.pianoRichiesto": "Il-pjan tas-sid tal-proġett ma jippermettix editjar kondiviż bħalissa.",
-  "ospite.registrati": "Oħloq kont b'xejn biex issalva l-proġetti tiegħek.",
+  "ospite.registrati": "Oħloq kont b'xejn biex issalva l-proġetti tiegħek.",  "scarica.digitale": "Diġitali",
+  "scarica.stampa": "Stampa",
+  "scarica.dimensioni": "Daqs",
+  "scarica.qualita": "Kwalità",
+  "scarica.pagine": "Paġni",
+  "scarica.pagine.aiuto": "eż. 1, 3 — vojt = kollha",
+  "scarica.descrizione": "Agħżel il-format, id-daqs u l-kwalità",
+
 };

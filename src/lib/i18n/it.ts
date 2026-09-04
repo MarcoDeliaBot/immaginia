@@ -2888,5 +2888,12 @@ export const it: Record<TranslationKey, string> = {
   "ospite.solaLettura": "Il permesso di modifica è stato ritirato: da qui in poi solo lettura. Le modifiche non ancora inviate non sono state salvate — chiedi un nuovo link a chi ha condiviso il progetto.",
   "ospite.spento": "La modifica condivisa non è disponibile al momento.",
   "ospite.pianoRichiesto": "Il piano del proprietario del progetto non consente la modifica condivisa al momento.",
-  "ospite.registrati": "Crea un account gratuito per salvare i tuoi progetti.",
+  "ospite.registrati": "Crea un account gratuito per salvare i tuoi progetti.",  "scarica.digitale": "Digitale",
+  "scarica.stampa": "Stampa",
+  "scarica.dimensioni": "Dimensioni",
+  "scarica.qualita": "Qualità",
+  "scarica.pagine": "Pagine",
+  "scarica.pagine.aiuto": "es. 1, 3 — vuoto = tutte",
+  "scarica.descrizione": "Scegli formato, dimensioni e qualità",
+
 };

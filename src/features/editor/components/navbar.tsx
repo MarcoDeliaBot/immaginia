@@ -39,7 +39,13 @@ import {
 import type { LucideIcon } from "lucide-react";
 
 import { toast } from "sonner";
+import type { Exporters } from "@/features/editor/utils/editor-exporters";
 import { usePaywall } from "@/features/subscriptions/hooks/use-paywall";
+
+const PannelloScarica = dynamic(
+  () => import("@/features/editor/components/pannello-scarica").then((m) => m.PannelloScarica),
+  { ssr: false },
+);
 import { annunciaDopoInserimento } from "@/features/editor/utils/editor-annuncio";
 
 import { UserButton } from "@/features/auth/components/user-button";
@@ -486,6 +492,8 @@ export const Navbar = ({
   // Controllato, e solo per questo: in demo l'apertura si rifiuta. Vedi la
   // nota sul menu «Scarica» piu' sotto.
   const [exportAperto, setExportAperto] = useState(false);
+  // VOCE 290 (incarico 106): il pannello Scarica, aperto da una voce unica del menu.
+  const [pannelloScaricaAperto, setPannelloScaricaAperto] = useState(false);
   // VOCE 266: la generazione in serie apre il SUO dialogo dal menu Scarica.
   const [serieAperta, setSerieAperta] = useState(false);
 
@@ -1574,6 +1582,22 @@ export const Navbar = ({
               </Button>
             </DropdownMenuTrigger>
             <DropdownMenuContent align="end" className="min-w-[21rem] p-1.5">
+              {/* VOCE 290 (incarico 106): l'ingresso unico del pannello Scarica.
+                  Le voci sotto restano raggiungibili come oggi finché Marco non
+                  decide di toglierle: niente cancelli qui, solo una porta nuova. */}
+              <MenuRow
+                testId="navbar-scarica-pannello"
+                icon={Download}
+                bg="bg-primary/10"
+                fg="text-marchio-testo"
+                title={t("navbar.export")}
+                description={t("scarica.descrizione")}
+                onClick={() => {
+                  setExportAperto(false);
+                  setPannelloScaricaAperto(true);
+                }}
+              />
+              <DropdownMenuSeparator className="my-1" />
               <MenuRow
                 icon={FileImage}
                 bg="bg-blue-100"
@@ -1751,6 +1775,13 @@ export const Navbar = ({
               />
             </DropdownMenuContent>
           </DropdownMenu>
+          <PannelloScarica
+            aperto={pannelloScaricaAperto}
+            onChiuso={() => setPannelloScaricaAperto(false)}
+            savers={editor as unknown as Exporters}
+            puoAprire={!bloccatoPsd}
+            onUpgrade={triggerPaywall}
+          />
           {/* VOCE 134: chi sta lavorando qui adesso. Solo iniziali e nome al
               passaggio: la presenza è un fatto, non un pannello. */}
           {presenti && presenti.length > 0 && (

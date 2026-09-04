@@ -2888,5 +2888,12 @@ export const uk: Record<TranslationKey, string> = {
   "ospite.solaLettura": "Право на редагування відкликано: далі лише перегляд. Невідправлені зміни не збережено — попросіть нове посилання.",
   "ospite.spento": "Спільне редагування зараз недоступне.",
   "ospite.pianoRichiesto": "План власника проєкту зараз не дозволяє спільне редагування.",
-  "ospite.registrati": "Створіть безкоштовний обліковий запис, щоб зберігати власні проєкти.",
+  "ospite.registrati": "Створіть безкоштовний обліковий запис, щоб зберігати власні проєкти.",  "scarica.digitale": "Цифровий",
+  "scarica.stampa": "Друк",
+  "scarica.dimensioni": "Розмір",
+  "scarica.qualita": "Якість",
+  "scarica.pagine": "Сторінки",
+  "scarica.pagine.aiuto": "напр. 1, 3 — порожньо = всі",
+  "scarica.descrizione": "Вибери формат, розмір і якість",
+
 };

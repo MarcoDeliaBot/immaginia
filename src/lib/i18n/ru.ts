@@ -2885,5 +2885,12 @@ export const ru: Record<TranslationKey, string> = {
   "ospite.solaLettura": "Право на редактирование отозвано: дальше только просмотр. Неотправленные изменения не сохранены — попросите новую ссылку.",
   "ospite.spento": "Совместное редактирование сейчас недоступно.",
   "ospite.pianoRichiesto": "Тариф владельца проекта сейчас не позволяет совместное редактирование.",
-  "ospite.registrati": "Создайте бесплатный аккаунт, чтобы сохранять свои проекты.",
+  "ospite.registrati": "Создайте бесплатный аккаунт, чтобы сохранять свои проекты.",  "scarica.digitale": "Цифровой",
+  "scarica.stampa": "Печать",
+  "scarica.dimensioni": "Размер",
+  "scarica.qualita": "Качество",
+  "scarica.pagine": "Страницы",
+  "scarica.pagine.aiuto": "напр. 1, 3 — пусто = все",
+  "scarica.descrizione": "Выбери формат, размер и качество",
+
 };

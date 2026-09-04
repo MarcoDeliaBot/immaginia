@@ -2888,5 +2888,12 @@ export const da: Record<TranslationKey, string> = {
   "ospite.solaLettura": "Redigeringstilladelsen blev trukket tilbage: fra nu af kun visning. Ikke-sendte ændringer blev ikke gemt — bed om et nyt link.",
   "ospite.spento": "Delt redigering er ikke tilgængelig lige nu.",
   "ospite.pianoRichiesto": "Projektejerens plan tillader ikke delt redigering lige nu.",
-  "ospite.registrati": "Opret en gratis konto for at gemme dine egne projekter.",
+  "ospite.registrati": "Opret en gratis konto for at gemme dine egne projekter.",  "scarica.digitale": "Digital",
+  "scarica.stampa": "Udskrift",
+  "scarica.dimensioni": "Størrelse",
+  "scarica.qualita": "Kvalitet",
+  "scarica.pagine": "Sider",
+  "scarica.pagine.aiuto": "f.eks. 1, 3 — tom = alle",
+  "scarica.descrizione": "Vælg format, størrelse og kvalitet",
+
 };

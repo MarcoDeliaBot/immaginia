@@ -2895,5 +2895,12 @@ export const ar: Record<TranslationKey, string> = {
   "ospite.solaLettura": "تم سحب إذن التعديل: من الآن للعرض فقط. لم تُحفظ التغييرات التي لم تُرسل بعد — اطلب رابطًا جديدًا.",
   "ospite.spento": "التعديل المشترك غير متاح حاليًا.",
   "ospite.pianoRichiesto": "خطة مالك المشروع لا تسمح بالتعديل المشترك حاليًا.",
-  "ospite.registrati": "أنشئ حسابًا مجانيًا لحفظ مشاريعك.",
+  "ospite.registrati": "أنشئ حسابًا مجانيًا لحفظ مشاريعك.",  "scarica.digitale": "رقمي",
+  "scarica.stampa": "طباعة",
+  "scarica.dimensioni": "المقاس",
+  "scarica.qualita": "الجودة",
+  "scarica.pagine": "الصفحات",
+  "scarica.pagine.aiuto": "مثال: 1، 3 — فارغ = الكل",
+  "scarica.descrizione": "اختر الصيغة والمقاس والجودة",
+
 };

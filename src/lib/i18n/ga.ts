@@ -2888,5 +2888,12 @@ export const ga: Record<TranslationKey, string> = {
   "ospite.solaLettura": "Tarraingíodh siar an cead eagarthóireachta: amharc amháin as seo amach. Níor sábháladh athruithe nár seoladh — iarr nasc nua.",
   "ospite.spento": "Níl eagarthóireacht roinnte ar fáil faoi láthair.",
   "ospite.pianoRichiesto": "Ní cheadaíonn plean úinéir an tionscadail eagarthóireacht roinnte faoi láthair.",
-  "ospite.registrati": "Cruthaigh cuntas saor in aisce chun do thionscadail féin a shábháil.",
+  "ospite.registrati": "Cruthaigh cuntas saor in aisce chun do thionscadail féin a shábháil.",  "scarica.digitale": "Digiteach",
+  "scarica.stampa": "Priontáil",
+  "scarica.dimensioni": "Méid",
+  "scarica.qualita": "Cáilíocht",
+  "scarica.pagine": "Leathanaigh",
+  "scarica.pagine.aiuto": "m.sh. 1, 3 — folamh = uile",
+  "scarica.descrizione": "Roghnaigh formáid, méid agus cáilíocht",
+
 };

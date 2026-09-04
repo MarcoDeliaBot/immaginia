@@ -2888,5 +2888,12 @@ export const et: Record<TranslationKey, string> = {
   "ospite.solaLettura": "Muutmisõigus võeti ära: edaspidi ainult vaatamine. Saatmata muudatusi ei salvestatud — küsi uut linki.",
   "ospite.spento": "Jagatud muutmine pole praegu saadaval.",
   "ospite.pianoRichiesto": "Projekti omaniku pakett ei luba praegu jagatud muutmist.",
-  "ospite.registrati": "Loo tasuta konto, et salvestada oma projekte.",
+  "ospite.registrati": "Loo tasuta konto, et salvestada oma projekte.",  "scarica.digitale": "Digitaalne",
+  "scarica.stampa": "Trükk",
+  "scarica.dimensioni": "Suurus",
+  "scarica.qualita": "Kvaliteet",
+  "scarica.pagine": "Leheküljed",
+  "scarica.pagine.aiuto": "nt 1, 3 — tühi = kõik",
+  "scarica.descrizione": "Vali vorming, suurus ja kvaliteet",
+
 };

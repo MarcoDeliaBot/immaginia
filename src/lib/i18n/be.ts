@@ -2888,5 +2888,12 @@ export const be: Record<TranslationKey, string> = {
   "ospite.solaLettura": "Права на рэдагаванне адклікана: далей толькі прагляд. Неадпраўленыя змены не захаваны — папрасіце новую спасылку.",
   "ospite.spento": "Сумеснае рэдагаванне зараз недаступна.",
   "ospite.pianoRichiesto": "План уладальніка праекта зараз не дазваляе сумеснае рэдагаванне.",
-  "ospite.registrati": "Стварыце бясплатны ўліковы запіс, каб захоўваць свае праекты.",
+  "ospite.registrati": "Стварыце бясплатны ўліковы запіс, каб захоўваць свае праекты.",  "scarica.digitale": "Лічбавы",
+  "scarica.stampa": "Друк",
+  "scarica.dimensioni": "Памер",
+  "scarica.qualita": "Якасць",
+  "scarica.pagine": "Старонкі",
+  "scarica.pagine.aiuto": "напр. 1, 3 — пуста = усе",
+  "scarica.descrizione": "Абяры фармат, памер і якасць",
+
 };

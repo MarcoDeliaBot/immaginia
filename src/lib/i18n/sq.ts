@@ -2885,5 +2885,12 @@ export const sq: Record<TranslationKey, string> = {
   "ospite.solaLettura": "Leja e modifikimit u tërhoq: tani e tutje vetëm shikim. Ndryshimet e padërguara nuk u ruajtën — kërko një lidhje të re.",
   "ospite.spento": "Modifikimi i përbashkët nuk është i disponueshëm tani.",
   "ospite.pianoRichiesto": "Plani i pronarit të projektit nuk lejon modifikimin e përbashkët për momentin.",
-  "ospite.registrati": "Krijo një llogari falas për të ruajtur projektet e tua.",
+  "ospite.registrati": "Krijo një llogari falas për të ruajtur projektet e tua.",  "scarica.digitale": "Dixhitale",
+  "scarica.stampa": "Shtypje",
+  "scarica.dimensioni": "Madhësia",
+  "scarica.qualita": "Cilësia",
+  "scarica.pagine": "Faqet",
+  "scarica.pagine.aiuto": "p.sh. 1, 3 — bosh = të gjitha",
+  "scarica.descrizione": "Zgjidh formatin, madhësinë dhe cilësinë",
+
 };

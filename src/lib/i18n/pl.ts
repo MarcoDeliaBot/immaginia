@@ -2888,5 +2888,12 @@ export const pl: Record<TranslationKey, string> = {
   "ospite.solaLettura": "Uprawnienie do edycji zostało cofnięte: od teraz tylko podgląd. Niewysłane zmiany nie zostały zapisane — poproś o nowy link.",
   "ospite.spento": "Wspólna edycja jest obecnie niedostępna.",
   "ospite.pianoRichiesto": "Plan właściciela projektu nie pozwala obecnie na wspólną edycję.",
-  "ospite.registrati": "Załóż bezpłatne konto, aby zapisywać własne projekty.",
+  "ospite.registrati": "Załóż bezpłatne konto, aby zapisywać własne projekty.",  "scarica.digitale": "Cyfrowy",
+  "scarica.stampa": "Druk",
+  "scarica.dimensioni": "Rozmiar",
+  "scarica.qualita": "Jakość",
+  "scarica.pagine": "Strony",
+  "scarica.pagine.aiuto": "np. 1, 3 — puste = wszystkie",
+  "scarica.descrizione": "Wybierz format, rozmiar i jakość",
+
 };

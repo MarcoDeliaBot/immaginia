@@ -2888,5 +2888,12 @@ export const lv: Record<TranslationKey, string> = {
   "ospite.solaLettura": "Rediģēšanas atļauja tika atsaukta: turpmāk tikai skatīšana. Nenosūtītās izmaiņas netika saglabātas — lūdziet jaunu saiti.",
   "ospite.spento": "Kopīga rediģēšana pašlaik nav pieejama.",
   "ospite.pianoRichiesto": "Projekta īpašnieka plāns pašlaik neatļauj kopīgu rediģēšanu.",
-  "ospite.registrati": "Izveidojiet bezmaksas kontu, lai saglabātu savus projektus.",
+  "ospite.registrati": "Izveidojiet bezmaksas kontu, lai saglabātu savus projektus.",  "scarica.digitale": "Digitāls",
+  "scarica.stampa": "Druka",
+  "scarica.dimensioni": "Izmērs",
+  "scarica.qualita": "Kvalitāte",
+  "scarica.pagine": "Lappuses",
+  "scarica.pagine.aiuto": "piem. 1, 3 — tukšs = visas",
+  "scarica.descrizione": "Izvēlies formātu, izmēru un kvalitāti",
+
 };

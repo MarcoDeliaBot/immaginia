@@ -2888,5 +2888,12 @@ export const es: Record<TranslationKey, string> = {
   "ospite.solaLettura": "Se retiró el permiso de edición: a partir de ahora solo lectura. Los cambios no enviados no se guardaron; pide un nuevo enlace a quien compartió el proyecto.",
   "ospite.spento": "La edición compartida no está disponible ahora mismo.",
   "ospite.pianoRichiesto": "El plan del propietario del proyecto no permite la edición compartida por ahora.",
-  "ospite.registrati": "Crea una cuenta gratuita para guardar tus propios proyectos.",
+  "ospite.registrati": "Crea una cuenta gratuita para guardar tus propios proyectos.",  "scarica.digitale": "Digital",
+  "scarica.stampa": "Impresión",
+  "scarica.dimensioni": "Tamaño",
+  "scarica.qualita": "Calidad",
+  "scarica.pagine": "Páginas",
+  "scarica.pagine.aiuto": "p. ej. 1, 3 — vacío = todas",
+  "scarica.descrizione": "Elige formato, tamaño y calidad",
+
 };

@@ -2895,5 +2895,12 @@ export const ja: Record<TranslationKey, string> = {
   "ospite.solaLettura": "編集権限が取り消されました。以降は閲覧のみです。未送信の変更は保存されていません。新しいリンクを依頼してください。",
   "ospite.spento": "共同編集は現在利用できません。",
   "ospite.pianoRichiesto": "プロジェクト所有者のプランでは現在、共同編集は許可されていません。",
-  "ospite.registrati": "無料アカウントを作成して、自分のプロジェクトを保存しましょう。",
+  "ospite.registrati": "無料アカウントを作成して、自分のプロジェクトを保存しましょう。",  "scarica.digitale": "デジタル",
+  "scarica.stampa": "印刷",
+  "scarica.dimensioni": "サイズ",
+  "scarica.qualita": "品質",
+  "scarica.pagine": "ページ",
+  "scarica.pagine.aiuto": "例: 1, 3 — 空欄 = すべて",
+  "scarica.descrizione": "形式・サイズ・品質を選択",
+
 };

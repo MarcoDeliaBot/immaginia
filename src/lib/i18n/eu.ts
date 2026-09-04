@@ -2888,5 +2888,12 @@ export const eu: Record<TranslationKey, string> = {
   "ospite.solaLettura": "Editatzeko baimena kendu da: hemendik aurrera ikusteko soilik. Bidali gabeko aldaketak ez dira gorde — eskatu esteka berri bat.",
   "ospite.spento": "Edizio partekatua ez dago erabilgarri une honetan.",
   "ospite.pianoRichiesto": "Proiektuaren jabearen planak ez du edizio partekatua onartzen une honetan.",
-  "ospite.registrati": "Sortu doako kontu bat zure proiektuak gordetzeko.",
+  "ospite.registrati": "Sortu doako kontu bat zure proiektuak gordetzeko.",  "scarica.digitale": "Digitala",
+  "scarica.stampa": "Inprimaketa",
+  "scarica.dimensioni": "Tamaina",
+  "scarica.qualita": "Kalitatea",
+  "scarica.pagine": "Orrialdeak",
+  "scarica.pagine.aiuto": "adib. 1, 3 — hutsik = dena",
+  "scarica.descrizione": "Aukeratu formatua, tamaina eta kalitatea",
+
 };

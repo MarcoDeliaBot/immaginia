@@ -2888,5 +2888,12 @@ export const sl: Record<TranslationKey, string> = {
   "ospite.solaLettura": "Dovoljenje za urejanje je bilo preklicano: od zdaj samo ogled. Neposlane spremembe niso bile shranjene — prosite za novo povezavo.",
   "ospite.spento": "Skupno urejanje trenutno ni na voljo.",
   "ospite.pianoRichiesto": "Paket lastnika projekta trenutno ne omogoča skupnega urejanja.",
-  "ospite.registrati": "Ustvari brezplačen račun in shrani svoje projekte.",
+  "ospite.registrati": "Ustvari brezplačen račun in shrani svoje projekte.",  "scarica.digitale": "Digitalno",
+  "scarica.stampa": "Tisk",
+  "scarica.dimensioni": "Velikost",
+  "scarica.qualita": "Kakovost",
+  "scarica.pagine": "Strani",
+  "scarica.pagine.aiuto": "npr. 1, 3 — prazno = vse",
+  "scarica.descrizione": "Izberi format, velikost in kakovost",
+
 };

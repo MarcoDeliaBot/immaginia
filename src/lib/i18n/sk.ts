@@ -2888,5 +2888,12 @@ export const sk: Record<TranslationKey, string> = {
   "ospite.solaLettura": "Oprávnenie na úpravy bolo odobraté: odteraz len zobrazenie. Neodoslané zmeny neboli uložené — požiadajte o nový odkaz.",
   "ospite.spento": "Zdieľané úpravy momentálne nie sú k dispozícii.",
   "ospite.pianoRichiesto": "Plán vlastníka projektu momentálne neumožňuje zdieľané úpravy.",
-  "ospite.registrati": "Vytvorte si bezplatný účet a ukladajte vlastné projekty.",
+  "ospite.registrati": "Vytvorte si bezplatný účet a ukladajte vlastné projekty.",  "scarica.digitale": "Digitálne",
+  "scarica.stampa": "Tlač",
+  "scarica.dimensioni": "Rozmer",
+  "scarica.qualita": "Kvalita",
+  "scarica.pagine": "Strany",
+  "scarica.pagine.aiuto": "napr. 1, 3 — prázdne = všetky",
+  "scarica.descrizione": "Vyber formát, rozmer a kvalitu",
+
 };

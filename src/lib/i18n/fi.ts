@@ -2888,5 +2888,12 @@ export const fi: Record<TranslationKey, string> = {
   "ospite.solaLettura": "Muokkausoikeus peruttiin: tästä eteenpäin vain katselu. Lähettämättömiä muutoksia ei tallennettu — pyydä uusi linkki.",
   "ospite.spento": "Jaettu muokkaus ei ole juuri nyt käytettävissä.",
   "ospite.pianoRichiesto": "Projektin omistajan tilaus ei salli jaettua muokkausta tällä hetkellä.",
-  "ospite.registrati": "Luo ilmainen tili tallentaaksesi omat projektisi.",
+  "ospite.registrati": "Luo ilmainen tili tallentaaksesi omat projektisi.",  "scarica.digitale": "Digitaalinen",
+  "scarica.stampa": "Tulostus",
+  "scarica.dimensioni": "Koko",
+  "scarica.qualita": "Laatu",
+  "scarica.pagine": "Sivut",
+  "scarica.pagine.aiuto": "esim. 1, 3 — tyhjä = kaikki",
+  "scarica.descrizione": "Valitse muoto, koko ja laatu",
+
 };

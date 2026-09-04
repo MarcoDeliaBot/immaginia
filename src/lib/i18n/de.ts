@@ -2888,5 +2888,12 @@ export const de: Record<TranslationKey, string> = {
   "ospite.solaLettura": "Die Bearbeitungsberechtigung wurde entzogen: ab jetzt nur Ansicht. Noch nicht gesendete Änderungen wurden nicht gespeichert – bitte um einen neuen Link.",
   "ospite.spento": "Gemeinsames Bearbeiten ist derzeit nicht verfügbar.",
   "ospite.pianoRichiesto": "Der Plan des Projektinhabers erlaubt derzeit kein gemeinsames Bearbeiten.",
-  "ospite.registrati": "Erstelle ein kostenloses Konto, um eigene Projekte zu speichern.",
+  "ospite.registrati": "Erstelle ein kostenloses Konto, um eigene Projekte zu speichern.",  "scarica.digitale": "Digital",
+  "scarica.stampa": "Druck",
+  "scarica.dimensioni": "Größe",
+  "scarica.qualita": "Qualität",
+  "scarica.pagine": "Seiten",
+  "scarica.pagine.aiuto": "z. B. 1, 3 — leer = alle",
+  "scarica.descrizione": "Format, Größe und Qualität wählen",
+
 };

@@ -2888,5 +2888,12 @@ export const ro: Record<TranslationKey, string> = {
   "ospite.solaLettura": "Permisiunea de editare a fost retrasă: de acum doar vizualizare. Modificările netrimise nu au fost salvate — cere un link nou.",
   "ospite.spento": "Editarea partajată nu este disponibilă momentan.",
   "ospite.pianoRichiesto": "Planul proprietarului proiectului nu permite editarea partajată momentan.",
-  "ospite.registrati": "Creează un cont gratuit pentru a-ți salva propriile proiecte.",
+  "ospite.registrati": "Creează un cont gratuit pentru a-ți salva propriile proiecte.",  "scarica.digitale": "Digital",
+  "scarica.stampa": "Tipărire",
+  "scarica.dimensioni": "Dimensiune",
+  "scarica.qualita": "Calitate",
+  "scarica.pagine": "Pagini",
+  "scarica.pagine.aiuto": "ex. 1, 3 — gol = toate",
+  "scarica.descrizione": "Alege formatul, dimensiunea și calitatea",
+
 };

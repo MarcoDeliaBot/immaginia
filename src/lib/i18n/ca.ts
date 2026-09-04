@@ -2888,5 +2888,12 @@ export const ca: Record<TranslationKey, string> = {
   "ospite.solaLettura": "S'ha retirat el permís d'edició: a partir d'ara només lectura. Els canvis no enviats no s'han desat — demana un nou enllaç.",
   "ospite.spento": "L'edició compartida no està disponible ara mateix.",
   "ospite.pianoRichiesto": "El pla del propietari del projecte no permet l'edició compartida ara mateix.",
-  "ospite.registrati": "Crea un compte gratuït per desar els teus projectes.",
+  "ospite.registrati": "Crea un compte gratuït per desar els teus projectes.",  "scarica.digitale": "Digital",
+  "scarica.stampa": "Impressió",
+  "scarica.dimensioni": "Mida",
+  "scarica.qualita": "Qualitat",
+  "scarica.pagine": "Pàgines",
+  "scarica.pagine.aiuto": "p. ex. 1, 3 — buit = totes",
+  "scarica.descrizione": "Tria format, mida i qualitat",
+
 };

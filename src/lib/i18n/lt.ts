@@ -2888,5 +2888,12 @@ export const lt: Record<TranslationKey, string> = {
   "ospite.solaLettura": "Redagavimo leidimas atšauktas: nuo šiol tik peržiūra. Neišsiųsti pakeitimai neišsaugoti — paprašykite naujos nuorodos.",
   "ospite.spento": "Bendras redagavimas šiuo metu negalimas.",
   "ospite.pianoRichiesto": "Projekto savininko planas šiuo metu neleidžia bendro redagavimo.",
-  "ospite.registrati": "Susikurkite nemokamą paskyrą ir išsaugokite savo projektus.",
+  "ospite.registrati": "Susikurkite nemokamą paskyrą ir išsaugokite savo projektus.",  "scarica.digitale": "Skaitmeninis",
+  "scarica.stampa": "Spausdinimas",
+  "scarica.dimensioni": "Dydis",
+  "scarica.qualita": "Kokybė",
+  "scarica.pagine": "Puslapiai",
+  "scarica.pagine.aiuto": "pvz. 1, 3 — tuščia = visos",
+  "scarica.descrizione": "Pasirink formatą, dydį ir kokybę",
+
 };

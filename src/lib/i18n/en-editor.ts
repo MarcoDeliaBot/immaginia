@@ -1052,4 +1052,11 @@ export const enEditor = {
   "text.composizioni.desc": "Text sets built in the Admin: one click puts them on the sheet, every line stays editable.",
   "text.composizioni.righe": "lines",
   "stickers.licenze": "Stickers: {dettagli} — licence verified in public/stickers/LICENSE.md",
+  "scarica.digitale": "Digital",
+  "scarica.stampa": "Print",
+  "scarica.dimensioni": "Size",
+  "scarica.qualita": "Quality",
+  "scarica.pagine": "Pages",
+  "scarica.pagine.aiuto": "e.g. 1, 3 — empty = all",
+  "scarica.descrizione": "Pick format, size and quality",
 } as const;
