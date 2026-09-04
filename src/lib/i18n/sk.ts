@@ -2938,4 +2938,5 @@ export const sk: Record<TranslationKey, string> = {
   "scorciatoie.pannelloPagine": "Panel strán",
   "scorciatoie.pannelloStrumenti": "Bočný panel",
   "scorciatoie.pannelloBarra": "Spodná lišta",
+  "colori.recenti": "Nedávne farby",
 };

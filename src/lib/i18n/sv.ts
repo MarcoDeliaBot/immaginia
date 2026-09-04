@@ -2938,4 +2938,5 @@ export const sv: Record<TranslationKey, string> = {
   "scorciatoie.pannelloPagine": "Sidpanel",
   "scorciatoie.pannelloStrumenti": "Verktygspanel",
   "scorciatoie.pannelloBarra": "Nedre fält",
+  "colori.recenti": "Senaste färgerna",
 };

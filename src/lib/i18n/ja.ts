@@ -2945,4 +2945,5 @@ export const ja: Record<TranslationKey, string> = {
   "scorciatoie.pannelloPagine": "ページパネル",
   "scorciatoie.pannelloStrumenti": "サイドパネル",
   "scorciatoie.pannelloBarra": "下のバー",
+  "colori.recenti": "最近使った色",
 };

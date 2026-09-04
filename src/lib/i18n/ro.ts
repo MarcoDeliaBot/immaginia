@@ -2938,4 +2938,5 @@ export const ro: Record<TranslationKey, string> = {
   "scorciatoie.pannelloPagine": "Panoul paginilor",
   "scorciatoie.pannelloStrumenti": "Panou lateral",
   "scorciatoie.pannelloBarra": "Bara de jos",
+  "colori.recenti": "Culori recente",
 };

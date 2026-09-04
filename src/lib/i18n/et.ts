@@ -2938,4 +2938,5 @@ export const et: Record<TranslationKey, string> = {
   "scorciatoie.pannelloPagine": "Lehed",
   "scorciatoie.pannelloStrumenti": "Külgpaneel",
   "scorciatoie.pannelloBarra": "Alariba",
+  "colori.recenti": "Hiljutised värvid",
 };

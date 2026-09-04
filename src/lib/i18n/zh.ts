@@ -2945,4 +2945,5 @@ export const zh: Record<TranslationKey, string> = {
   "scorciatoie.pannelloPagine": "页面面板",
   "scorciatoie.pannelloStrumenti": "侧边面板",
   "scorciatoie.pannelloBarra": "底部栏",
+  "colori.recenti": "最近使用的颜色",
 };

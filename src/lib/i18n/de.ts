@@ -2938,4 +2938,5 @@ export const de: Record<TranslationKey, string> = {
   "scorciatoie.pannelloPagine": "Seiten-Bedienfeld",
   "scorciatoie.pannelloStrumenti": "Werkzeugpanel",
   "scorciatoie.pannelloBarra": "Untere Leiste",
+  "colori.recenti": "Letzte Farben",
 };

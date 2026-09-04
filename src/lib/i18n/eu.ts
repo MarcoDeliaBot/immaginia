@@ -2938,4 +2938,5 @@ export const eu: Record<TranslationKey, string> = {
   "scorciatoie.pannelloPagine": "Orrialde-panela",
   "scorciatoie.pannelloStrumenti": "Alboko panela",
   "scorciatoie.pannelloBarra": "Beheko barra",
+  "colori.recenti": "Azken koloreak",
 };

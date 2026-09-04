@@ -2935,4 +2935,5 @@ export const sq: Record<TranslationKey, string> = {
   "scorciatoie.pannelloPagine": "Faqet",
   "scorciatoie.pannelloStrumenti": "Paneli anësor",
   "scorciatoie.pannelloBarra": "Shiriti i poshtëm",
+  "colori.recenti": "Ngjyrat e fundit",
 };

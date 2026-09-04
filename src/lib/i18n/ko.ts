@@ -2945,4 +2945,5 @@ export const ko: Record<TranslationKey, string> = {
   "scorciatoie.pannelloPagine": "페이지 패널",
   "scorciatoie.pannelloStrumenti": "사이드 패널",
   "scorciatoie.pannelloBarra": "하단 바",
+  "colori.recenti": "최근 색상",
 };

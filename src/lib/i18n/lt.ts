@@ -2938,4 +2938,5 @@ export const lt: Record<TranslationKey, string> = {
   "scorciatoie.pannelloPagine": "Puslapių skydelis",
   "scorciatoie.pannelloStrumenti": "Šoninis skydelis",
   "scorciatoie.pannelloBarra": "Apatinė juosta",
+  "colori.recenti": "Paskutinės spalvos",
 };

@@ -2938,4 +2938,5 @@ export const da: Record<TranslationKey, string> = {
   "scorciatoie.pannelloPagine": "Sidepanel",
   "scorciatoie.pannelloStrumenti": "Værktøjspanel",
   "scorciatoie.pannelloBarra": "Nederste bjælke",
+  "colori.recenti": "Seneste farver",
 };

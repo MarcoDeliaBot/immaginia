@@ -2938,4 +2938,5 @@ export const uk: Record<TranslationKey, string> = {
   "scorciatoie.pannelloPagine": "Панель сторінок",
   "scorciatoie.pannelloStrumenti": "Бічна панель",
   "scorciatoie.pannelloBarra": "Нижня панель",
+  "colori.recenti": "Недавні кольори",
 };

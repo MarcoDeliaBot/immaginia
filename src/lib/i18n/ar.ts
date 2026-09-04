@@ -2945,4 +2945,5 @@ export const ar: Record<TranslationKey, string> = {
   "scorciatoie.pannelloPagine": "لوحة الصفحات",
   "scorciatoie.pannelloStrumenti": "اللوحة الجانبية",
   "scorciatoie.pannelloBarra": "الشريط السفلي",
+  "colori.recenti": "الألوان الأخيرة",
 };

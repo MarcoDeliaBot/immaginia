@@ -2938,4 +2938,5 @@ export const is: Record<TranslationKey, string> = {
   "scorciatoie.pannelloPagine": "Síðuspjald",
   "scorciatoie.pannelloStrumenti": "Hliðarspjald",
   "scorciatoie.pannelloBarra": "Neðri slá",
+  "colori.recenti": "Nýlegir litir",
 };

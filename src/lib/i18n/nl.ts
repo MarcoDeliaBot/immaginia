@@ -2938,4 +2938,5 @@ export const nl: Record<TranslationKey, string> = {
   "scorciatoie.pannelloPagine": "Paginapaneel",
   "scorciatoie.pannelloStrumenti": "Zijpaneel",
   "scorciatoie.pannelloBarra": "Onderbalk",
+  "colori.recenti": "Recente kleuren",
 };

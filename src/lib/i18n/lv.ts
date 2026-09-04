@@ -2938,4 +2938,5 @@ export const lv: Record<TranslationKey, string> = {
   "scorciatoie.pannelloPagine": "Lapu panelis",
   "scorciatoie.pannelloStrumenti": "Sānu panelis",
   "scorciatoie.pannelloBarra": "Apakšjosla",
+  "colori.recenti": "Jaunākās krāsas",
 };
