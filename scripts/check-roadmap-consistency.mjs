@@ -4585,7 +4585,6 @@ const CODA_CANONICA = [
   // ── HERO E BANNER WEB (31/7) — le sei voci che restano della specifica in
   // venticinque sezioni. La categoria e i cinque preset sono consegnati dalla
   // rel. 76; queste sono il resto, ognuna col suo confine in ROADMAP.md.
-  { voce: 11, nome: "hero: coppia responsive", stato: "coppia desktop+mobile collegata", pubblica: "coppia desktop e telefono collegata" },
   { voce: 12, nome: "hero: AI a livelli", stato: "generazione AI con i livelli separati", pubblica: "hero generata dall'AI con i testi che restano modificabili" },
   { voce: 15, nome: "hero: modelli", stato: "Hero: modelli professionali", pubblica: "odelli pronti per le hero" },
   // Segnalata da Marco il 2/8 con la repo LongCat-Video. Il modello non si
@@ -4747,7 +4746,6 @@ const CODA_CANONICA = [
   // aspettano lui: quelle non passano da qui, ed e' giusto cosi' — questo elenco
   // sorveglia la coda del lavoro MIO. Tenercela avrebbe obbligato la tabella
   // «Miei» a ospitare per sempre una voce su cui non posso muovere un dito.
-  { voce: 82, nome: "la dashboard pesa il doppio dell'editor", stato: "La dashboard pesa il doppio", pubblica: null }, // ⚠️ frase SENZA apostrofo: in STATO.html si scrive `dell&apos;editor`, e un `includes` letterale non lo trova,
   { voce: 79, nome: "il cestino si svuota dopo 60 giorni", stato: "Il cestino si svuota da solo dopo 60 giorni", pubblica: "cestino si svuota da solo dopo 60 giorni" },
   // 11/8: sette richieste di Marco verificate sul checkout Linux. Restano
   // interne finche' non sono consegnate: un audit non diventa una promessa.
@@ -4890,18 +4888,16 @@ const CODA_CANONICA = [
   { voce: 276, nome: "export psd solo pro corona", stato: "Export PSD solo PRO, con la corona", pubblica: null },
   // 30/8: le composizioni di testo a piu' livelli volute da Marco (mini-loghi,
   // titoli composti) — costruite dall'Admin, applicate nel pannello Testo.
-  { voce: 277, nome: "composizioni testo multilivello", stato: "Composizioni di testo a più livelli: mini-loghi e titoli composti", pubblica: null },
   { voce: 278, nome: "musica riga viva barra progresso", stato: "Musica: la riga in ascolto si vede, e la barra di progresso comanda il brano", pubblica: null },
-  // 2/9: i quattro tetti alzati la notte dell'1/9 senza voce — la correzione
+  // 2/9: i quattro tetti alzati la notte dell1/9 senza voce — la correzione
   // ordinata da Marco («PUNTO 4 SÌ»): misura vera, formato giusto, discesa promessa.
   { voce: 292, nome: "tetti alzati senza voce correzione", stato: "I quattro tetti alzati senza voce: la correzione e la discesa", pubblica: null },
   // 2/9: la corona Pro sugli oggetti — la tranche 3 della 248 staccata in voce
-  // propria: macchinario che tocca l'editor di tutti, merita la sua corsa.
+  // propria: macchinario che tocca leditor di tutti, merita la sua corsa.
   { voce: 293, nome: "corona pro sugli oggetti", stato: "La corona Pro sugli oggetti: bandierina Pro per contenuto e migrazione dei dati esistenti", pubblica: null },
   // ── 22/8, notte: sette voci MISURATE e non riparate dai tre cantieri in
   // parallelo. Tutte `pubblica: null`: sono difetti di contrasto e debiti di
   // nome, non promesse a chi usa Immaginia.
-  { voce: 199, nome: "la carta del marketing non si spegne di notte", stato: "La carta delle pagine pubbliche resta chiara anche di notte", pubblica: null },
   { voce: 200, nome: "il testo di Continua sparisce sull hover", stato: "Il pulsante «Continua» si cancella sotto il mouse", pubblica: null },
   { voce: 201, nome: "l intestazione del pannello d aiuto e cieca al tema", stato: "L'intestazione del pannello d'aiuto non segue il tema", pubblica: null },
 ];
@@ -5362,6 +5358,13 @@ for (const voce of CODA_CANONICA) {
 // quella coda sta promettendo il passato. La frase e' scelta corta e propria
 // della voce — non una parola comune che apparirebbe per caso.
 const CHIUSE = [
+  // ── 4/9: quattro consegne degli incarichi del box Linux, verificate e fuse
+  // da ZCode (98, 82, 97, 86) — ricevute complete nelle righe dindice di ROADMAP.
+  { nome: "hero coppia desktop telefono (4/9)", frase: "coppia desktop+mobile collegata" },
+  { nome: "dashboard primo carico scarica al clic (4/9)", frase: "La dashboard pesa il doppio" },
+  { nome: "marketing sempre chiaro strada b (4/9)", frase: "La carta delle pagine pubbliche resta chiara anche di notte" },
+  { nome: "composizioni peso ombra bordo (4/9)", frase: "Composizioni di testo a più livelli: mini-loghi e titoli composti" },
+
   // ── 29/8: 191 (miniature, causa SVG del seed originale) e 219 (PR chiuse,
   // riverificate con gh) — consegna della gemella, verifica ZCode.
   { nome: "miniature dei template rotte (29/8)", frase: "Le miniature dei template non si vedono" },

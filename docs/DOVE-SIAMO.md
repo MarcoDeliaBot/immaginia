@@ -27,7 +27,7 @@
 
 | Totale attivo | Non iniziate | Parziali | In lavorazione | Bloccate | Posso farle io | Condivise/esterne |
 |---:|---:|---:|---:|---:|---:|---:|
-| **122** | **26** | **75** | **2** | **19** | **82** | **40** |
+| **118** | **25** | **74** | **2** | **17** | **79** | **39** |
 
 ## Lista operativa completa, in ordine di priorità
 
@@ -49,115 +49,111 @@
 | **14** | 🟡 **PARZIALE** | 🌍 Io + esterno | **53** | **Dossier sul marchio «Immaginia» — *chiesta da Marco il 5/8*** | Completare ricerca di anteriorità, classi e rischi del marchio; preparare costi e raccomandazione. Deposito e parere finale restano a Marco e a un professionista. |
 | **15** | 🟡 **PARZIALE** | 🤖 Io | **78** | **Collocamento sul mercato: come ci facciamo conoscere — *chiesta da Marco il 6/8, misurata il 7/8*** | Chiudere il posizionamento scegliendo pubblico prioritario, problema ricorrente, messaggio, canali e prova di domanda; poi misurare una campagna piccola prima di spendere davvero. |
 | **16** | 🟡 **PARZIALE** | 🤖 Io | **32** | **🟡 Spezzare src/lib/i18n/en.ts — *aperta il 3/8, avanzata molto il 7/8, non chiusa*** | Il confine: TranslationKey = keyof typeof en lega i tipi al file intero, e ogni chiave deve esistere in tutti e 32 i dizionari o tsc si rompe — quindi non si tolgono chiavi, si divide il caricamento per superficie. |
-| **17** | 🟡 **PARZIALE** | 🤖 Io | **82** | **🟡 La dashboard pesa il doppio dell'editor — *trovata il 7/8 inseguendo una pista falsa, primo colpo dato la sera stessa*** | Come è saltata fuori: cercavo la conferma che «l'editor si porta dietro la dashboard», frase mia e falsa (nessun import fra i due, zero occorrenze cercando 50 stringhe uniche nei chunk dell'editor, dashboard-client nel… |
+| **17** | ⛔ **BLOCCATA** | 🤝 Io + Marco | **79** | **Il cestino si svuota da solo dopo 60 giorni 🔶 — *ramo Neon AUTORIZZATO da Marco il 17/8: «Ramo Neon per i test: via, si crea». Restano il bucket isolato e la prova a fuoco.* — *chiesta da Marco il 7/8 · codice completo il 7/8. 28/8: provato a fuoco sul ramo collaudi-95-97. Il cancello dei 60 giorni regge (la grazia dell'avviso del 7/8 dice 0 scaduti fino al 6/10, e la pota automatica non tocca niente); il motore di distruzione cancella DAVVERO righe dal database (3 su 3 via pulsante) e il rinvio di sicurezza senza conferma storage protegge la riga. Resto dichiarato: la cascata completa con file veri vuole lo storage configurato nel collaudo (chiavi R2 — la macchina di collaudo non le ha).*** | Perche' resta aperta, e adesso e' UNA COSA SOLA: questo codice non ha mai cancellato una riga vera. |
 | **18** | 🟡 **PARZIALE** | 🤝 Marco + io | **X05** | **Ripulire GitHub usando lo stato vivo, non i numeri del 4 agosto** | Io preparo il verdetto finale; Marco decide i gesti pubblici. Stato misurato il 12/8: 6 rami di lavoro oltre main/staging, PR bozze #18 e #7, issue aperte #4, #5, #6, #9; la #3 è già chiusa. |
-| **19** | ⛔ **BLOCCATA** | 🤝 Io + Marco | **79** | **Il cestino si svuota da solo dopo 60 giorni 🔶 — *ramo Neon AUTORIZZATO da Marco il 17/8: «Ramo Neon per i test: via, si crea». Restano il bucket isolato e la prova a fuoco.* — *chiesta da Marco il 7/8 · codice completo il 7/8. 28/8: provato a fuoco sul ramo collaudi-95-97. Il cancello dei 60 giorni regge (la grazia dell'avviso del 7/8 dice 0 scaduti fino al 6/10, e la pota automatica non tocca niente); il motore di distruzione cancella DAVVERO righe dal database (3 su 3 via pulsante) e il rinvio di sicurezza senza conferma storage protegge la riga. Resto dichiarato: la cascata completa con file veri vuole lo storage configurato nel collaudo (chiavi R2 — la macchina di collaudo non le ha).*** | Perche' resta aperta, e adesso e' UNA COSA SOLA: questo codice non ha mai cancellato una riga vera. |
-| **20** | 🔴 **NON INIZIATA** | 🤖 Io | **39** | **Upscale V2 — *entrata in coda il 4/8*** | Il confine è il peso: gira nel browser solo se il modello sta in pochi decine di MB, come BiRefNet. |
-| **21** | 🟡 **PARZIALE** | 🤖 Io | **68** | **Il gemello si verifica senza aprire il browser — *ritrovata il 6/8 rileggendo due mesi di conversazioni*** | Il confine: la prova d'isolamento del database gira da sola, senza che Marco apra niente. |
-| **22** | 🟡 **PARZIALE** | 🤖 Io | **64** | **L'OCR riconosce anche il font originale — *ritrovata il 6/8 rileggendo due mesi di conversazioni*** | Il 29/7: «*Nei livelli magici quando l'OCR riconosce i testi, deve trovare anche il font corretto. |
-| **23** | 🟡 **PARZIALE** | 🤖 Io | **69** | **Il bilancio previsionale copre i primi dodici mesi — *ritrovata il 6/8 rileggendo due mesi di conversazioni*** | Il 30/7: «*mi serve un piano economico-finanziario, un bilancio previsionale… il primo mese sono 1.000 €, il secondo 3.000, dal quarto inizierei a incassare, massima esposizione al sesto mese con 6.000. |
-| **24** | 🟡 **PARZIALE** | 🌍 Io + esterno | **71** | **Il video si pubblica direttamente sulle reti — *ritrovata il 6/8 rileggendo due mesi di conversazioni*** | Il 28/7: «*manca la possibilita' di pubblicare su Instagram, Facebook, Youtube*». |
-| **25** | 🔴 **NON INIZIATA** | 🤖 Io | **56** | **Carta e griglie stampabili — *segnalata da Marco il 5/8 con [incompetech.com/graphpaper](https://incompetech.com/graphpaper/)*** | Non va confusa con grid-guides.ts, che disegna su contextTop ed è esclusa da export e salvataggio per costruzione: quella è un aiuto al disegno, questa è il contenuto. |
-| **26** | 🔴 **NON INIZIATA** | 🤖 Io | **60** | **Vettoriale AI, e da immagine a vettoriale — *aperta il 6/8 dal confronto con Kittl*** | (b) La generazione vettoriale da una frase pretende un modello che produca tracciati, non pixel: va scelto, e va misurato quanto costa per immagine. |
-| **27** | 🟡 **PARZIALE** | 🤖 Io | **61** | **Un ingresso solo per l'AI, dentro l'editor — *aperta il 6/8 dal confronto con Kittl*** | Abbiamo otto rotte AI (remove-bg, generate-image, write-text, translate, magic-design, deck-outline, diagramma, magic-eraser): piu' di quanto la gente creda, ma otto pulsanti che l'utente deve trovare e comporre. |
+| **19** | 🔴 **NON INIZIATA** | 🤖 Io | **39** | **Upscale V2 — *entrata in coda il 4/8*** | Il confine è il peso: gira nel browser solo se il modello sta in pochi decine di MB, come BiRefNet. |
+| **20** | 🟡 **PARZIALE** | 🤖 Io | **68** | **Il gemello si verifica senza aprire il browser — *ritrovata il 6/8 rileggendo due mesi di conversazioni*** | Il confine: la prova d'isolamento del database gira da sola, senza che Marco apra niente. |
+| **21** | 🟡 **PARZIALE** | 🤖 Io | **64** | **L'OCR riconosce anche il font originale — *ritrovata il 6/8 rileggendo due mesi di conversazioni*** | Il 29/7: «*Nei livelli magici quando l'OCR riconosce i testi, deve trovare anche il font corretto. |
+| **22** | 🟡 **PARZIALE** | 🤖 Io | **69** | **Il bilancio previsionale copre i primi dodici mesi — *ritrovata il 6/8 rileggendo due mesi di conversazioni*** | Il 30/7: «*mi serve un piano economico-finanziario, un bilancio previsionale… il primo mese sono 1.000 €, il secondo 3.000, dal quarto inizierei a incassare, massima esposizione al sesto mese con 6.000. |
+| **23** | 🟡 **PARZIALE** | 🌍 Io + esterno | **71** | **Il video si pubblica direttamente sulle reti — *ritrovata il 6/8 rileggendo due mesi di conversazioni*** | Il 28/7: «*manca la possibilita' di pubblicare su Instagram, Facebook, Youtube*». |
+| **24** | 🔴 **NON INIZIATA** | 🤖 Io | **56** | **Carta e griglie stampabili — *segnalata da Marco il 5/8 con [incompetech.com/graphpaper](https://incompetech.com/graphpaper/)*** | Non va confusa con grid-guides.ts, che disegna su contextTop ed è esclusa da export e salvataggio per costruzione: quella è un aiuto al disegno, questa è il contenuto. |
+| **25** | 🔴 **NON INIZIATA** | 🤖 Io | **60** | **Vettoriale AI, e da immagine a vettoriale — *aperta il 6/8 dal confronto con Kittl*** | (b) La generazione vettoriale da una frase pretende un modello che produca tracciati, non pixel: va scelto, e va misurato quanto costa per immagine. |
+| **26** | 🟡 **PARZIALE** | 🤖 Io | **61** | **Un ingresso solo per l'AI, dentro l'editor — *aperta il 6/8 dal confronto con Kittl*** | Abbiamo otto rotte AI (remove-bg, generate-image, write-text, translate, magic-design, deck-outline, diagramma, magic-eraser): piu' di quanto la gente creda, ma otto pulsanti che l'utente deve trovare e comporre. |
+| **27** | 🟡 **PARZIALE** | 🤖 Io | **9** | **SDK plugin interno (permessi e sandbox) e workflow n8n esportabili** | Il confine, detto: e' una giuntura, non una fabbrica di grafica bella — fondo colorato e due scritte. |
 | **28** | 🔴 **NON INIZIATA** | 🤝 Marco + io | **X11** | **Consegnare il PNG originale del mockup per il confronto pixel** | Approvato da Marco il 19/8. Punto di ricezione PRONTO: /home/immaginia/mockup-originale/ — un file solo, qualsiasi nome; appena c'è, parto col confronto e sistemo gli scarti. Un'immagine vista soltanto in una vecchia… |
-| **29** | 🟡 **PARZIALE** | 🤖 Io | **9** | **SDK plugin interno (permessi e sandbox) e workflow n8n esportabili** | Il confine, detto: e' una giuntura, non una fabbrica di grafica bella — fondo colorato e due scritte. |
+| **29** | 🟡 **PARZIALE** | 🤖 Io | **15** | **Hero — *DIREZIONE da Marco 17/8: «i template yft si convertono in inglese, se entrano». Coerente con «il mercato è il mondo».*: modelli professionali** | Resta: il giudizio estetico di Marco sulle tre miniature, far crescere il catalogo verso il confronto con la 12, e il rilascio |
 | **30** | ⛔ **BLOCCATA** | 🤝 Marco + io | **X12** | **Decidere cosa fa il pulsante “+” nell'editor da telefono** | Marco sceglie il comportamento di prodotto; io lo implemento e verifico che non copra il canvas. Va definita una sola azione primaria, non un menu casuale diverso dal desktop. |
-| **31** | 🟡 **PARZIALE** | 🤖 Io | **15** | **Hero — *DIREZIONE da Marco 17/8: «i template yft si convertono in inglese, se entrano». Coerente con «il mercato è il mondo».*: modelli professionali** | Resta: il giudizio estetico di Marco sulle tre miniature, far crescere il catalogo verso il confronto con la 12, e il rilascio |
-| **32** | 🟡 **PARZIALE** | 🤖 Io | **4** | **Reel automatici — *aggiunta il 30/7 e mai entrata in nessuna coda*** | Il difficile non è montare (ffmpeg.wasm, montaggio e cottura ci sono): è decidere il ritmo — quanto dura una scena, dove cade il testo |
-| **33** | 🔴 **NON INIZIATA** | 🤖 Io | **12** | **Hero: generazione AI con i livelli separati** | Il divieto è più importante della funzione: titolo, sottotitolo, pulsante e logo non si cuociono nell'immagine. Se escono rasterizzati la funzione è da buttare, non da correggere |
-| **34** | 🟡 **PARZIALE** | 🤖 Io | **35** | **Ricompense che si sentono — *entrata in coda il 4/8*** | XP, livelli e attestati verificabili ci sono dal 24/7; manca il premio concreto — pacchetti di modelli sbloccati, elementi nuovi, un contrassegno pubblico. |
-| **35** | 🟡 **PARZIALE** | 🤖 Io | **36** | **Contatti fra chi crea e chi cerca — *entrata in coda il 4/8*** | Portfolio, reputazione su fatti verificati e critica strutturata sono attivi; manca il pezzo del contatto — cioè il motivo per cui uno costruisce un portfolio. |
-| **36** | 🟡 **PARZIALE** | 🤖 Io | **6** | **Studio Video: transizioni, ritaglio e keyframe — *la pausa è stata tolta da Marco il 2/8*** | Senza transizioni resta il concat senza ricodifica di sempre; se l'unione con le transizioni fallisce lo dice invece di consegnare tagli netti in silenzio. |
-| **37** | 🟡 **PARZIALE** | 🤖 Io | **29b** | **PSD: i testi restano testo, e DXF invece di DWG — *verifica chiesta da Marco il 2/8*** | E la stringa che l'utente legge oggi («ogni livello diventa un oggetto separato e modificabile») è ottimistica: vale come oggetto, non come testo — quella frase va corretta subito, indipendentemente dal resto. |
-| **38** | 🟡 **PARZIALE** | 🤝 Io + Marco | **25b** | **Home davvero per lingua — *Marco: «lo facciamo già?»* · riscritta il 3/8** | Che cosa resta aperto, verificato il 3/8: page_content non ha una dimensione lingua (zero occorrenze di locale in lib/server/page-content-store.ts), quindi i testi modificabili dal pannello sono condivisi fra tutte e… |
-| **39** | ⛔ **BLOCCATA** | 🤖 Io | **11** | **Hero: la coppia desktop+mobile collegata** | Bloccata da un fatto del modello dati, non dal tempo: PageState non ha misure per pagina e projects ha UNA sola coppia width/height. Due tavole di misure diverse nello stesso progetto vogliono prima quella modifica — e… |
-| **40** | 🟡 **PARZIALE** | 🤖 Io | **38** | **Feed con qualità e diversità — *entrata in coda il 4/8*** | Manca la dimensione qualità e un vincolo di diversità. |
+| **31** | 🟡 **PARZIALE** | 🤖 Io | **4** | **Reel automatici — *aggiunta il 30/7 e mai entrata in nessuna coda*** | Il difficile non è montare (ffmpeg.wasm, montaggio e cottura ci sono): è decidere il ritmo — quanto dura una scena, dove cade il testo |
+| **32** | 🔴 **NON INIZIATA** | 🤖 Io | **12** | **Hero: generazione AI con i livelli separati** | Il divieto è più importante della funzione: titolo, sottotitolo, pulsante e logo non si cuociono nell'immagine. Se escono rasterizzati la funzione è da buttare, non da correggere |
+| **33** | 🟡 **PARZIALE** | 🤖 Io | **35** | **Ricompense che si sentono — *entrata in coda il 4/8*** | XP, livelli e attestati verificabili ci sono dal 24/7; manca il premio concreto — pacchetti di modelli sbloccati, elementi nuovi, un contrassegno pubblico. |
+| **34** | 🟡 **PARZIALE** | 🤖 Io | **36** | **Contatti fra chi crea e chi cerca — *entrata in coda il 4/8*** | Portfolio, reputazione su fatti verificati e critica strutturata sono attivi; manca il pezzo del contatto — cioè il motivo per cui uno costruisce un portfolio. |
+| **35** | 🟡 **PARZIALE** | 🤖 Io | **6** | **Studio Video: transizioni, ritaglio e keyframe — *la pausa è stata tolta da Marco il 2/8*** | Senza transizioni resta il concat senza ricodifica di sempre; se l'unione con le transizioni fallisce lo dice invece di consegnare tagli netti in silenzio. |
+| **36** | 🟡 **PARZIALE** | 🤖 Io | **29b** | **PSD: i testi restano testo, e DXF invece di DWG — *verifica chiesta da Marco il 2/8*** | E la stringa che l'utente legge oggi («ogni livello diventa un oggetto separato e modificabile») è ottimistica: vale come oggetto, non come testo — quella frase va corretta subito, indipendentemente dal resto. |
+| **37** | 🟡 **PARZIALE** | 🤝 Io + Marco | **25b** | **Home davvero per lingua — *Marco: «lo facciamo già?»* · riscritta il 3/8** | Che cosa resta aperto, verificato il 3/8: page_content non ha una dimensione lingua (zero occorrenze di locale in lib/server/page-content-store.ts), quindi i testi modificabili dal pannello sono condivisi fra tutte e… |
+| **38** | 🟡 **PARZIALE** | 🤖 Io | **38** | **Feed con qualità e diversità — *entrata in coda il 4/8*** | Manca la dimensione qualità e un vincolo di diversità. |
+| **39** | 🟡 **PARZIALE** | 🤝 Io + Marco | **10** | **Adapter distribuito del rate-limit** | L'adapter lo scrivo io; accenderlo vuol dire scegliere dove tenere il conteggio → lì serve Marco |
+| **40** | 🟡 **PARZIALE** | 🤖 Io | **42** | **Sesto split — *entrata in coda il 4/8*** | Circa 260 as any e alcuni moduli ancora grandi. È igiene, non funzione: sta in coda perché ogni as any è un punto dove il tipo non protegge, e si scopre in produzione. Fuori dalla pagina pubblica per scelta: a chi usa… |
 | **41** | ⛔ **BLOCCATA** | 🌍 Marco + hosting | **X08** | **Decidere il cutover dell'app da Vercel Hobby al VPS ServerPlan** | Scegliere se avviare il passaggio. Il database resta Neon; sul VPS vanno verificati accesso SSH, container, backup, osservabilità e Cloudflare Tunnel. Questa decisione sblocca collaborazione in tempo reale e lavagna. |
-| **42** | 🟡 **PARZIALE** | 🤝 Io + Marco | **10** | **Adapter distribuito del rate-limit** | L'adapter lo scrivo io; accenderlo vuol dire scegliere dove tenere il conteggio → lì serve Marco |
-| **43** | 🟡 **PARZIALE** | 🤖 Io | **42** | **Sesto split — *entrata in coda il 4/8*** | Circa 260 as any e alcuni moduli ancora grandi. È igiene, non funzione: sta in coda perché ogni as any è un punto dove il tipo non protegge, e si scopre in produzione. Fuori dalla pagina pubblica per scelta: a chi usa… |
-| **44** | 🟡 **PARZIALE** | 🤖 Io | **40** | **Le lingue che la home promette e l'applicazione non parla — *entrata in coda il 4/8, riscritta il 7/8 perche' non nominava le lingue chieste da Marco*** | Il confine: aprire l'applicazione con la lingua del browser impostata su arabo e non vedere una parola d'inglese. |
-| **45** | ⛔ **BLOCCATA** | 🤝 Io + Marco | **26** | **Prezzi per mercato — *cifre DECISE da Marco il 17/8 (sotto): non più «servi tu» — resta chiudere il difetto del STRIPE_PRICE_ID e costruire il pannello per nazione.* — *Marco: «in America 9,99 invece di 7,99»*** | Il difetto del singolo STRIPE_PRICE_ID va chiuso PRIMA. |
-| **46** | ⛔ **BLOCCATA** | 🤝 Io + Marco | **22** | **Anima una foto: da immagine ferma a video — *segnalata da Marco il 2/8 con la repo [LongCat-Video](https://github.com/meituan-longcat/LongCat-Video)*** | Sei confini: (1) il modello si sceglie sul prezzo per secondo di video e sulla qualità, non su questa repo — la repo è la prova che la cosa si può fare, non la strada; (2) un video richiede minuti, quindi serve una coda,… |
-| **47** | 🔴 **NON INIZIATA** | 🤖 Io | **72** | **La fustella 3D si progetta e si stampa — *ritrovata il 6/8 rileggendo due mesi di conversazioni*** | Il confine: un PDF che una tipografia accetta, con linee di taglio e di piega distinte. |
-| **48** | ⛔ **BLOCCATA** | 🤝 Io + Marco | **73** | **Le pagine modello prendono il prefisso di lingua — *DECISO da Marco il 17/8: «MERCATO: il mondo, non l'Italia». La decisione sblocca la scelta; la risposta tecnica va proposta con il perché e fermata lì.* — *ritrovata il 6/8 rileggendo due mesi di conversazioni*** | Non serve per forza il prefisso — serve una decisione scritta, e se la risposta e' no, il perche'. |
-| **49** | 🟡 **PARZIALE** | 🤝 Io + Marco | **100** | **I prezzi salgono dal secondo anno, e il primo vale una volta sola — *dettata da Marco l'8/8, mai registrata*** | Eseguire un acquisto controllato e verificare che il prezzo del primo anno non torni dopo interruzione o riattivazione; il codice è pronto, manca la prova Stripe viva. |
-| **50** | 🟡 **PARZIALE** | 🤝 Io + Marco | **101** | **I primi 500 valgono anche in annuale, e il posto non si libera — *dettata l'8/8, mai registrata*** | Eseguire un acquisto annuale controllato e verificare assegnazione atomica e permanente di uno dei primi 500 posti; il codice è pronto, manca la prova Stripe viva. |
-| **51** | 🟡 **PARZIALE** | 🤝 Io + Marco | **102** | **Nessuno può essere aumentato senza preavviso — *dettata l'8/8, mai registrata*** | Completare email e procedura di preavviso, poi verificarle su un aumento simulato senza cambiare il prezzo di nessun cliente reale. |
-| **52** | 🟡 **PARZIALE** | 🤝 Io + Marco | **89** | **Misurare la pubblicità prima di spenderci — *chiesta il 30/7, mai registrata*** | Marco: «*dobbiamo fare della pubblicità, tanta, sui social, su TikTok… dobbiamo trovare un sistema che ci aiuti*». ⚠️ Il punto non è la campagna, è che oggi non sapremmo dire da dove arriva chi arriva: mancano i link… |
-| **53** | 🟡 **PARZIALE** | 🤖 Io | **90** | **L'editor delle pagine statiche funziona solo per la home — *chiesta il 24/7 e data per fatta il 25/7*** | Consegnata come «✅ Fatto», ma per un terzo. Misurato: src/lib/page-content.ts dichiara EDITABLE_PAGES = { home, modelli, gallery }, e cercando chi legge il contenuto pubblicato si trova una sola chiamata,… |
-| **54** | 🟡 **PARZIALE** | 🤖 Io | **91** | **La timeline dello Studio Video a più tracce — *chiesta il 28/7, mai risalita in roadmap*** | Tracce separate per video, audio e testo, con trascinamento; e le clip devono sopravvivere alla chiusura della pagina (oggi si salvano i testi, non i filmati). |
-| **55** | 🟡 **PARZIALE** | 🤝 Io + Marco | **92** | **Chi c'è in beta resta gratis — *data DECISA da Marco il 17/8: «si chiude il giorno del primo annuncio». Piano beta storico consegnato il 16/8.* — *detta il 28/7, mai registrata*** | Serve una data di taglio o un piano «beta storico». |
-| **56** | 🟡 **PARZIALE** | 🤝 Io + Marco | **93** | **I modelli AI commerciali dentro il Pro — *chiesta il 30/7, mai registrata*** | Serve il tetto di uso equo per utente, il conteggio, e il ripiego sul modello gratuito quando il tetto è raggiunto — altrimenti un solo utente può costare più di quanto paga. |
+| **42** | 🟡 **PARZIALE** | 🤖 Io | **40** | **Le lingue che la home promette e l'applicazione non parla — *entrata in coda il 4/8, riscritta il 7/8 perche' non nominava le lingue chieste da Marco*** | Il confine: aprire l'applicazione con la lingua del browser impostata su arabo e non vedere una parola d'inglese. |
+| **43** | ⛔ **BLOCCATA** | 🤝 Io + Marco | **26** | **Prezzi per mercato — *cifre DECISE da Marco il 17/8 (sotto): non più «servi tu» — resta chiudere il difetto del STRIPE_PRICE_ID e costruire il pannello per nazione.* — *Marco: «in America 9,99 invece di 7,99»*** | Il difetto del singolo STRIPE_PRICE_ID va chiuso PRIMA. |
+| **44** | ⛔ **BLOCCATA** | 🤝 Io + Marco | **22** | **Anima una foto: da immagine ferma a video — *segnalata da Marco il 2/8 con la repo [LongCat-Video](https://github.com/meituan-longcat/LongCat-Video)*** | Sei confini: (1) il modello si sceglie sul prezzo per secondo di video e sulla qualità, non su questa repo — la repo è la prova che la cosa si può fare, non la strada; (2) un video richiede minuti, quindi serve una coda,… |
+| **45** | 🔴 **NON INIZIATA** | 🤖 Io | **72** | **La fustella 3D si progetta e si stampa — *ritrovata il 6/8 rileggendo due mesi di conversazioni*** | Il confine: un PDF che una tipografia accetta, con linee di taglio e di piega distinte. |
+| **46** | ⛔ **BLOCCATA** | 🤝 Io + Marco | **73** | **Le pagine modello prendono il prefisso di lingua — *DECISO da Marco il 17/8: «MERCATO: il mondo, non l'Italia». La decisione sblocca la scelta; la risposta tecnica va proposta con il perché e fermata lì.* — *ritrovata il 6/8 rileggendo due mesi di conversazioni*** | Non serve per forza il prefisso — serve una decisione scritta, e se la risposta e' no, il perche'. |
+| **47** | 🟡 **PARZIALE** | 🤝 Io + Marco | **100** | **I prezzi salgono dal secondo anno, e il primo vale una volta sola — *dettata da Marco l'8/8, mai registrata*** | Eseguire un acquisto controllato e verificare che il prezzo del primo anno non torni dopo interruzione o riattivazione; il codice è pronto, manca la prova Stripe viva. |
+| **48** | 🟡 **PARZIALE** | 🤝 Io + Marco | **101** | **I primi 500 valgono anche in annuale, e il posto non si libera — *dettata l'8/8, mai registrata*** | Eseguire un acquisto annuale controllato e verificare assegnazione atomica e permanente di uno dei primi 500 posti; il codice è pronto, manca la prova Stripe viva. |
+| **49** | 🟡 **PARZIALE** | 🤝 Io + Marco | **102** | **Nessuno può essere aumentato senza preavviso — *dettata l'8/8, mai registrata*** | Completare email e procedura di preavviso, poi verificarle su un aumento simulato senza cambiare il prezzo di nessun cliente reale. |
+| **50** | 🟡 **PARZIALE** | 🤝 Io + Marco | **89** | **Misurare la pubblicità prima di spenderci — *chiesta il 30/7, mai registrata*** | Marco: «*dobbiamo fare della pubblicità, tanta, sui social, su TikTok… dobbiamo trovare un sistema che ci aiuti*». ⚠️ Il punto non è la campagna, è che oggi non sapremmo dire da dove arriva chi arriva: mancano i link… |
+| **51** | 🟡 **PARZIALE** | 🤖 Io | **90** | **L'editor delle pagine statiche funziona solo per la home — *chiesta il 24/7 e data per fatta il 25/7*** | Consegnata come «✅ Fatto», ma per un terzo. Misurato: src/lib/page-content.ts dichiara EDITABLE_PAGES = { home, modelli, gallery }, e cercando chi legge il contenuto pubblicato si trova una sola chiamata,… |
+| **52** | 🟡 **PARZIALE** | 🤖 Io | **91** | **La timeline dello Studio Video a più tracce — *chiesta il 28/7, mai risalita in roadmap*** | Tracce separate per video, audio e testo, con trascinamento; e le clip devono sopravvivere alla chiusura della pagina (oggi si salvano i testi, non i filmati). |
+| **53** | 🟡 **PARZIALE** | 🤝 Io + Marco | **92** | **Chi c'è in beta resta gratis — *data DECISA da Marco il 17/8: «si chiude il giorno del primo annuncio». Piano beta storico consegnato il 16/8.* — *detta il 28/7, mai registrata*** | Serve una data di taglio o un piano «beta storico». |
+| **54** | 🟡 **PARZIALE** | 🤝 Io + Marco | **93** | **I modelli AI commerciali dentro il Pro — *chiesta il 30/7, mai registrata*** | Serve il tetto di uso equo per utente, il conteggio, e il ripiego sul modello gratuito quando il tetto è raggiunto — altrimenti un solo utente può costare più di quanto paga. |
+| **55** | 🟡 **PARZIALE** | 🌍 Io + esterno | **94** | **Un agente che pubblica sui social ogni giorno, per Immaginia — *chiesta il 27/7, mai registrata*** | Marco: «*dobbiamo creare un agente che ogni giorno crei post per Immaginia… dobbiamo pubblicare dei post regolarmente sui social*». ⚠️ Da non confondere con la voce 78 (come ci facciamo conoscere), che è la strategia:… |
+| **56** | 🟡 **PARZIALE** | 🤖 Io | **97** | **La collezione «poster che dicono qualcosa» — *idea di Marco del 29/7*** | Le sue idee creative (la foca con la pelliccia, il post del cieco) diventano modelli veri dentro Immaginia, in una collezione riconoscibile; e ogni articolo del blog finisce con il modello scaricabile di cui parla. ⚠️ Si… |
 | **57** | ⛔ **BLOCCATA** | 🌍 Marco + Apple/Google | **X07** | **Aprire gli account sviluppatore per pubblicare le app** | Marco decide la spesa e crea gli account con la propria identità; io preparo build, schede, icone e controlli. Capacitor è già la base tecnica, ma senza account nessuno store accetta la pubblicazione. |
-| **58** | 🟡 **PARZIALE** | 🌍 Io + esterno | **94** | **Un agente che pubblica sui social ogni giorno, per Immaginia — *chiesta il 27/7, mai registrata*** | Marco: «*dobbiamo creare un agente che ogni giorno crei post per Immaginia… dobbiamo pubblicare dei post regolarmente sui social*». ⚠️ Da non confondere con la voce 78 (come ci facciamo conoscere), che è la strategia:… |
-| **59** | 🟡 **PARZIALE** | 🤖 Io | **97** | **La collezione «poster che dicono qualcosa» — *idea di Marco del 29/7*** | Le sue idee creative (la foca con la pelliccia, il post del cieco) diventano modelli veri dentro Immaginia, in una collezione riconoscibile; e ogni articolo del blog finisce con il modello scaricabile di cui parla. ⚠️ Si… |
-| **60** | 🟡 **PARZIALE** | 🌍 Io + esterno | **117** | **Registro completo delle generazioni e console Admin — *chiesta da Marco il 12/8; ampliata dopo la sua precisazione «oltre al prompt voglio anche le opzioni che l'utente ha selezionato»*** | Creare schema/migrazione e pipeline con generationId, ricetta completa versionata, file ed esiti; poi una console Admin paginata, filtrabile e con registro di ogni apertura/esportazione. |
-| **61** | 🟡 **PARZIALE** | 🌍 Io + esterno | **129** | **Gallery Immaginia dei prompt migliori, privata per impostazione predefinita — *chiesta da Marco il 12/8*** | Costruire gli stati Privata→Candidata→Pubblicata, consenso separato, coda editoriale Admin, ritiro e scheda pubblica con prompt/ricetta approvati e segnalazione. |
-| **62** | 🟡 **PARZIALE** | 🤝 Io + Marco | **119** | **Collaudare account/Community dopo la migrazione Admin — *chiesta da Marco il 12/8; migrazione verificata il 13/8*** | Con la migrazione già applicata, provare in anteprima con due account ownership, salvataggio, nuova pubblicazione, ritiro, copia e revisioni; chiudere soltanto dopo il collaudo vivo. |
+| **58** | 🟡 **PARZIALE** | 🌍 Io + esterno | **117** | **Registro completo delle generazioni e console Admin — *chiesta da Marco il 12/8; ampliata dopo la sua precisazione «oltre al prompt voglio anche le opzioni che l'utente ha selezionato»*** | Creare schema/migrazione e pipeline con generationId, ricetta completa versionata, file ed esiti; poi una console Admin paginata, filtrabile e con registro di ogni apertura/esportazione. |
+| **59** | 🟡 **PARZIALE** | 🌍 Io + esterno | **129** | **Gallery Immaginia dei prompt migliori, privata per impostazione predefinita — *chiesta da Marco il 12/8*** | Costruire gli stati Privata→Candidata→Pubblicata, consenso separato, coda editoriale Admin, ritiro e scheda pubblica con prompt/ricetta approvati e segnalazione. |
+| **60** | 🟡 **PARZIALE** | 🤝 Io + Marco | **119** | **Collaudare account/Community dopo la migrazione Admin — *chiesta da Marco il 12/8; migrazione verificata il 13/8*** | Con la migrazione già applicata, provare in anteprima con due account ownership, salvataggio, nuova pubblicazione, ritiro, copia e revisioni; chiudere soltanto dopo il collaudo vivo. |
+| **61** | 🟡 **PARZIALE** | 🤝 Io + Marco | **120** | **Collaudare Salva, riapri e correggi sul cloud — *chiesta da Marco il 12/8; migrazione verificata il 13/8*** | Con la migrazione già applicata, provare con due account salvataggio, riapertura, conflitto fra schede, quote 3/50/250, recupero e PDF identico dopo riapertura. |
+| **62** | 🟡 **PARZIALE** | 🤖 Io | **121** | **Collaudare font Unicode e preflight KDP sul runtime finale — *chiesta da Marco il 12/8*** | Misurare su anteprima Vercel il pacchetto font da circa 52 MiB e il picco memoria Unicode/456; poi fare una prova di stampa. PDF/X e CMYK restano fuori dal confine attuale. |
 | **63** | ⛔ **BLOCCATA** | 🤝 Marco + io | **X06** | **Rivedere consumo e carta Neon il 30 agosto** | Il 30/8 confrontare consumo con la base dell'8/8 (37,89 CU-ore, 0,07 GB spazio, 0,05 GB trasferimento). Se rientra nel gratuito, Marco può togliere la carta; altrimenti non cambia nulla e io analizzo la voce che sfora. |
-| **64** | 🟡 **PARZIALE** | 🤝 Io + Marco | **120** | **Collaudare Salva, riapri e correggi sul cloud — *chiesta da Marco il 12/8; migrazione verificata il 13/8*** | Con la migrazione già applicata, provare con due account salvataggio, riapertura, conflitto fra schede, quote 3/50/250, recupero e PDF identico dopo riapertura. |
-| **65** | 🟡 **PARZIALE** | 🤖 Io | **121** | **Collaudare font Unicode e preflight KDP sul runtime finale — *chiesta da Marco il 12/8*** | Misurare su anteprima Vercel il pacchetto font da circa 52 MiB e il picco memoria Unicode/456; poi fare una prova di stampa. PDF/X e CMYK restano fuori dal confine attuale. |
-| **66** | 🟡 **PARZIALE** | 🤖 Io | **122** | **Chiudere i test automatici lunghi e Community autenticata — *chiesta da Marco il 12/8*** | Dopo le migrazioni, eseguire E2E autenticato con due account e database; rendere permanente anche il confronto raster. Gli altri gate 91/456, Unicode, KDP, mobile, build e budget sono già verdi. |
-| **67** | 🟡 **PARZIALE** | 🤖 Io | **123** | **Completare calendario internazionale e fonti Pro — *chiesta da Marco il 12/8; ampliata con Google, calendari lunari, sport e feste locali*** | Configurare e provare OAuth Google con due account, poi aggiungere selezione delle suddivisioni regionali e completare le etichette PDF; schema, paese, durata e festività sono già collegati. |
-| **68** | 🟡 **PARZIALE** | 🤖 Io | **126** | **Import/export temi e riconciliazione offline — *chiesta da Marco il 12/8*** | Esporre Importa/Esporta tema con anteprima, backup, migrazione di schema e scelta esplicita nei conflitti fra copia locale e cloud. |
+| **64** | 🟡 **PARZIALE** | 🤖 Io | **122** | **Chiudere i test automatici lunghi e Community autenticata — *chiesta da Marco il 12/8*** | Dopo le migrazioni, eseguire E2E autenticato con due account e database; rendere permanente anche il confronto raster. Gli altri gate 91/456, Unicode, KDP, mobile, build e budget sono già verdi. |
+| **65** | 🟡 **PARZIALE** | 🤖 Io | **123** | **Completare calendario internazionale e fonti Pro — *chiesta da Marco il 12/8; ampliata con Google, calendari lunari, sport e feste locali*** | Configurare e provare OAuth Google con due account, poi aggiungere selezione delle suddivisioni regionali e completare le etichette PDF; schema, paese, durata e festività sono già collegati. |
+| **66** | 🟡 **PARZIALE** | 🤖 Io | **126** | **Import/export temi e riconciliazione offline — *chiesta da Marco il 12/8*** | Esporre Importa/Esporta tema con anteprima, backup, migrazione di schema e scelta esplicita nei conflitti fra copia locale e cloud. |
+| **67** | 🟡 **PARZIALE** | 🤖 Io | **127** | **Far crescere il catalogo Planner senza perdere provenienza — *chiesto da Marco il 12/8*** | Aggiungere gestione Admin/versionata, traduzioni, ricerca e nuove collezioni licenziate al catalogo built-in già funzionante. |
+| **68** | 🟡 **PARZIALE** | 🤖 Io | **128** | **Chiudere livello commerciale e prodotto Planner futuro — *chiesta da Marco il 12/8*** | Definire con Marco e un legale licenza commerciale e seller kit; soltanto dopo progettare nome, SKU, prezzi, checkout, SSO, sconto Pro e accesso Ultra del prodotto separato. |
 | **69** | ⛔ **BLOCCATA** | 🌍 Utenti reali + io | **X09** | **Calibrare MUSA V2 solo dopo dati reali sufficienti** | Non alzare o abbassare soglie a intuito. Raccolgo le misure quando la beta ha volume sufficiente e propongo la taratura; fino ad allora la configurazione verificata resta ferma. |
-| **70** | 🟡 **PARZIALE** | 🤖 Io | **127** | **Far crescere il catalogo Planner senza perdere provenienza — *chiesto da Marco il 12/8*** | Aggiungere gestione Admin/versionata, traduzioni, ricerca e nuove collezioni licenziate al catalogo built-in già funzionante. |
-| **71** | 🟡 **PARZIALE** | 🤖 Io | **128** | **Chiudere livello commerciale e prodotto Planner futuro — *chiesta da Marco il 12/8*** | Definire con Marco e un legale licenza commerciale e seller kit; soltanto dopo progettare nome, SKU, prezzi, checkout, SSO, sconto Pro e accesso Ultra del prodotto separato. |
-| **72** | 🟡 **PARZIALE** | 🌍 Io + esterno | **112** | **Ritocco del ritratto, e gli effetti «cartone» — *proposta mia, dall'analisi di PaddleGAN chiesta da Marco il 12/8 · da studiare*** | Prima di scegliere un motore, verificare uso commerciale di codice, singoli pesi e dati; se supera il controllo, progettare ritocco volto lato server e gli effetti come capacità interne. |
-| **73** | 🟡 **PARZIALE** | 🤖 Io | **113** | **Il pennello dice cosa vuole, non solo dove — *proposta mia, dall'analisi di MagicQuill chiesta da Marco il 12/8*** | Trasformare la sola gomma in tre pennelli espliciti — aggiungi, togli, ricolora — con risultato modificabile, undo unico e nessun campo di testo obbligatorio. |
-| **74** | 🟡 **PARZIALE** | 🤖 Io | **142** | **Template professionali, community e contributori — *recuperata e riconciliata il 16/8*** | Questa voce è il programma completo dei template, della community e dei contributori: il testo integrale con obiettivo, fasi, modello dati, revisioni, tag, moderazione, idoneità a Contributore e SEO vive nel blocco… |
-| **75** | 🟡 **PARZIALE** | 🤖 Io | **144** | **Sei difetti di navigazione e scrittura nell'editor — *recuperata e riconciliata il 16/8*** | Stato: 🟡 PARZIALE — difetto D consegnato il 17/8 (8333252a): le anteprime dei template gestiscono l'errore con ripiego onesto; restano A (categoria Blocchi), B (sottocategorie), C (cursore), E (correttore), F (tutti i… |
-| **76** | 🟡 **PARZIALE** | 🤖 Io | **148** | **Magic Start — dal foglio bianco a una prima proposta — *recuperata e riconciliata il 16/8*** | Cosa manca: un Magic Start che da poche scelte o da un prompt propone una prima composizione già bella e modificabile a livelli, non un placeholder rasterizzato. |
-| **77** | 🟡 **PARZIALE** | 🤖 Io | **149** | **Style/Remix — stile riusabile e remix con provenienza — *recuperata e riconciliata il 16/8*** | Cosa manca: estrarre da un progetto una definizione di stile — colori, tipografia, spaziature, trattamento immagini — e applicarla o remixarla su altri progetti, con provenienza e attribuzione visibili. |
-| **78** | 🟡 **PARZIALE** | 🤖 Io | **150** | **Memories — raccolte di ricordi private per impostazione — *recuperata e riconciliata il 16/8*** | Cosa manca: raccolte di Memories private per impostazione predefinita, con condivisione opt-in, e un analytics che misura senza dati personali. |
-| **79** | 🟡 **PARZIALE** | 🤖 Io | **151** | **Collaborative Book — un libro a più mani in tempo reale — *recuperata e riconciliata il 16/8*** | Cosa manca: un Collaborative Book con presenza, ruoli e permessi, e convergenza CRDT senza perdite su pagine, testo e immagini. |
+| **70** | 🟡 **PARZIALE** | 🌍 Io + esterno | **112** | **Ritocco del ritratto, e gli effetti «cartone» — *proposta mia, dall'analisi di PaddleGAN chiesta da Marco il 12/8 · da studiare*** | Prima di scegliere un motore, verificare uso commerciale di codice, singoli pesi e dati; se supera il controllo, progettare ritocco volto lato server e gli effetti come capacità interne. |
+| **71** | 🟡 **PARZIALE** | 🤖 Io | **113** | **Il pennello dice cosa vuole, non solo dove — *proposta mia, dall'analisi di MagicQuill chiesta da Marco il 12/8*** | Trasformare la sola gomma in tre pennelli espliciti — aggiungi, togli, ricolora — con risultato modificabile, undo unico e nessun campo di testo obbligatorio. |
+| **72** | 🟡 **PARZIALE** | 🤖 Io | **142** | **Template professionali, community e contributori — *recuperata e riconciliata il 16/8*** | Questa voce è il programma completo dei template, della community e dei contributori: il testo integrale con obiettivo, fasi, modello dati, revisioni, tag, moderazione, idoneità a Contributore e SEO vive nel blocco… |
+| **73** | 🟡 **PARZIALE** | 🤖 Io | **144** | **Sei difetti di navigazione e scrittura nell'editor — *recuperata e riconciliata il 16/8*** | Stato: 🟡 PARZIALE — difetto D consegnato il 17/8 (8333252a): le anteprime dei template gestiscono l'errore con ripiego onesto; restano A (categoria Blocchi), B (sottocategorie), C (cursore), E (correttore), F (tutti i… |
+| **74** | 🟡 **PARZIALE** | 🤖 Io | **148** | **Magic Start — dal foglio bianco a una prima proposta — *recuperata e riconciliata il 16/8*** | Cosa manca: un Magic Start che da poche scelte o da un prompt propone una prima composizione già bella e modificabile a livelli, non un placeholder rasterizzato. |
+| **75** | 🟡 **PARZIALE** | 🤖 Io | **149** | **Style/Remix — stile riusabile e remix con provenienza — *recuperata e riconciliata il 16/8*** | Cosa manca: estrarre da un progetto una definizione di stile — colori, tipografia, spaziature, trattamento immagini — e applicarla o remixarla su altri progetti, con provenienza e attribuzione visibili. |
+| **76** | 🟡 **PARZIALE** | 🤖 Io | **150** | **Memories — raccolte di ricordi private per impostazione — *recuperata e riconciliata il 16/8*** | Cosa manca: raccolte di Memories private per impostazione predefinita, con condivisione opt-in, e un analytics che misura senza dati personali. |
+| **77** | 🟡 **PARZIALE** | 🤖 Io | **151** | **Collaborative Book — un libro a più mani in tempo reale — *recuperata e riconciliata il 16/8*** | Cosa manca: un Collaborative Book con presenza, ruoli e permessi, e convergenza CRDT senza perdite su pagine, testo e immagini. |
+| **78** | 🟡 **PARZIALE** | 🤖 Io | **152** | **Riflusso intelligente del formato — *recuperata e riconciliata il 16/8*** | Cosa manca: un riflusso intelligente che, cambiando formato o dimensione, ricolloca testo e blocchi rispettando gerarchia, zone ammesse, densità e limiti di testo, senza sovrapposizioni né testo tagliato. |
+| **79** | 🟡 **PARZIALE** | 🤖 Io | **153** | **AI canvas — una tela che collabora alla composizione — *recuperata e riconciliata il 16/8*** | Cosa manca: un AI canvas dove l assistente propone, sistema e completa la composizione mantenendo livelli veri — titolo, sottotitolo, pulsante e logo non si cuociono nell immagine. |
 | **80** | ⛔ **BLOCCATA** | 🤝 Marco + io | **X10** | **Decidere se esiste davvero il programma Immaginia Creators** | Marco decide sì/no e budget. La pagina oggi non promette compensi. Il piano stimato storico è 14–18 mila euro, escluso sviluppo: non si riapre finché non esistono ricavi o un budget esplicito. |
-| **81** | 🟡 **PARZIALE** | 🤖 Io | **152** | **Riflusso intelligente del formato — *recuperata e riconciliata il 16/8*** | Cosa manca: un riflusso intelligente che, cambiando formato o dimensione, ricolloca testo e blocchi rispettando gerarchia, zone ammesse, densità e limiti di testo, senza sovrapposizioni né testo tagliato. |
-| **82** | 🟡 **PARZIALE** | 🤖 Io | **153** | **AI canvas — una tela che collabora alla composizione — *recuperata e riconciliata il 16/8*** | Cosa manca: un AI canvas dove l assistente propone, sistema e completa la composizione mantenendo livelli veri — titolo, sottotitolo, pulsante e logo non si cuociono nell immagine. |
-| **83** | 🟡 **PARZIALE** | 🤖 Io | **154** | **Tabelle — *DIREZIONE da Marco 17/8: «yft-design: si prendono gli algoritmi, non i template cinesi». Licenze verificate prima di prendere.* — *recuperata e riconciliata il 16/8*** | Resta da fare: l'export in PDF con th/td veri (oggi l'accessibilità viaggia nell'altText derivato dal modello), e la fusione in main. |
-| **84** | 🟡 **PARZIALE** | 🤖 Io | **155** | **Strumenti — *DIREZIONE da Marco 17/8: «yft-design: si prendono gli algoritmi, non i template cinesi». Licenze verificate prima di prendere.* — *recuperata e riconciliata il 16/8*** | Cosa manca: griglie e guide, allineamenti e distribuzione intelligenti, blocchi e componenti riusabili, così la composizione è precisa e la bellezza è raggiungibile senza fatica. |
-| **85** | 🟡 **PARZIALE** | 🤖 Io | **156** | **Traduzione completa dell'immagine — *recuperata e riconciliata il 16/8*** | Cosa manca: rilevare tutto il testo in un immagine, tradurlo conservando posizione, stile, colore e leggibilità, mostrando il testo originale e permettendo revisione; conservare nomi, numeri e negazioni. |
-| **86** | 🟡 **PARZIALE** | 🤖 Io | **160** | **Importare un audio — *perimetro DECISO da Marco il 17/8: «prima #160 (audio nell'editor), poi #159 (video)»*** | Con «anche nell'editor» la voce resta autonoma. |
+| **81** | 🟡 **PARZIALE** | 🤖 Io | **154** | **Tabelle — *DIREZIONE da Marco 17/8: «yft-design: si prendono gli algoritmi, non i template cinesi». Licenze verificate prima di prendere.* — *recuperata e riconciliata il 16/8*** | Resta da fare: l'export in PDF con th/td veri (oggi l'accessibilità viaggia nell'altText derivato dal modello), e la fusione in main. |
+| **82** | 🟡 **PARZIALE** | 🤖 Io | **155** | **Strumenti — *DIREZIONE da Marco 17/8: «yft-design: si prendono gli algoritmi, non i template cinesi». Licenze verificate prima di prendere.* — *recuperata e riconciliata il 16/8*** | Cosa manca: griglie e guide, allineamenti e distribuzione intelligenti, blocchi e componenti riusabili, così la composizione è precisa e la bellezza è raggiungibile senza fatica. |
+| **83** | 🟡 **PARZIALE** | 🤖 Io | **156** | **Traduzione completa dell'immagine — *recuperata e riconciliata il 16/8*** | Cosa manca: rilevare tutto il testo in un immagine, tradurlo conservando posizione, stile, colore e leggibilità, mostrando il testo originale e permettendo revisione; conservare nomi, numeri e negazioni. |
+| **84** | 🟡 **PARZIALE** | 🤖 Io | **160** | **Importare un audio — *perimetro DECISO da Marco il 17/8: «prima #160 (audio nell'editor), poi #159 (video)»*** | Con «anche nell'editor» la voce resta autonoma. |
+| **85** | 🔴 **NON INIZIATA** | 🤖 Io | **162** | **I numeri dei limiti AI, decisi — *decisi da Marco il 17/8*** | Portare l'Ultra da 1.500 a 1.200 al mese ovunque sia scritto, costruire il tetto giornaliero che oggi non esiste (circa 5 Free, 25 Pro, nessuno per Ultra) e spostare l'anti-raffica dall'indirizzo di rete alla persona. In pubblico si dichiara solo il mese, scritto «fino a»; il numero giornaliero va nelle condizioni d'uso e nel messaggio del blocco, e il conto interno si tiene a crediti. Poi le quattro leve: messaggio del blocco che vende, ricarica una-tantum, primo muro sbloccabile una volta sola, rollover al 20%. |
+| **86** | 🔴 **NON INIZIATA** | 🤖 Io | **161** | **Chi può regalare quota AI, e chi no — *decisa da Marco il 17/8*** | Separare nel server i due poteri: l'admin frena o sospende, solo il superuser aumenta la quota oltre il piano pagato. Il pulsante vietato si mostra disabilitato con la spiegazione, e ogni regalo entra nel registro della voce 133 con chi, quando, quanto e perche'. |
 | **87** | ⛔ **BLOCCATA** | 🌍 Marco + io | **X14** | **Licenza di remix** | Nel database non c'è nessun campo licenza sui progetti: la libertà di copiare ciò che è pubblico è scritta nell'identità del prodotto e non è ancora un dato. Serve la decisione di Marco su quale licenza, più una… |
-| **88** | 🔴 **NON INIZIATA** | 🤖 Io | **162** | **I numeri dei limiti AI, decisi — *decisi da Marco il 17/8*** | Portare l'Ultra da 1.500 a 1.200 al mese ovunque sia scritto, costruire il tetto giornaliero che oggi non esiste (circa 5 Free, 25 Pro, nessuno per Ultra) e spostare l'anti-raffica dall'indirizzo di rete alla persona. In pubblico si dichiara solo il mese, scritto «fino a»; il numero giornaliero va nelle condizioni d'uso e nel messaggio del blocco, e il conto interno si tiene a crediti. Poi le quattro leve: messaggio del blocco che vende, ricarica una-tantum, primo muro sbloccabile una volta sola, rollover al 20%. |
+| **88** | 🔴 **NON INIZIATA** | 🤖 Io | **163** | **La scala dei ruoli, e la moderazione dei contenuti pubblici — *decisa da Marco il 17/8*** | Aggiungere revisore e moderatore ai tre ruoli di oggi, scrivendo per ognuno anche cio' che NON puo' fare, e costruire coda delle segnalazioni, motivazione scritta, appello a una persona diversa e registro non riscrivibile. La notte e' decisa: si risponde la mattina e lo si dichiara, poi un sistema automatico propone e una persona decide, motiva e risponde ai ricorsi. |
 | **89** | ⛔ **BLOCCATA** | 🌍 Marco + legale | **X15** | **Controllo privacy e minori** | Nessun campo età, nessun trattamento differenziato. È una scelta legale prima che tecnica: sotto una certa età cambiano consensi, visibilità del profilo e trattamento dei dati. |
-| **90** | 🔴 **NON INIZIATA** | 🤖 Io | **161** | **Chi può regalare quota AI, e chi no — *decisa da Marco il 17/8*** | Separare nel server i due poteri: l'admin frena o sospende, solo il superuser aumenta la quota oltre il piano pagato. Il pulsante vietato si mostra disabilitato con la spiegazione, e ogni regalo entra nel registro della voce 133 con chi, quando, quanto e perche'. |
+| **90** | 🔴 **NON INIZIATA** | 🤖 Io | **164** | **Dal progetto al template, dal template alla comunità — *decisa da Marco il 17/8*** | Costruire le tre porte — progetto, template, comunita' — con consenso separato, approvazione nostra e ritiro che non tocca le copie altrui. La visibilita' e' decisa: proposto, poi approvato e visibile a Pro e Ultra, poi eventualmente reso libero per tutti dal solo superuser, con ogni passaggio registrato e sempre reversibile. |
 | **91** | ⛔ **BLOCCATA** | 🤝 Marco + io | **X16** | **Generatore video e generatore suoni** | Da valutare, e la valutazione è di Marco perché è una decisione di spesa: senza provider gratuiti seri, ogni generazione costa. ⚠️ Proposta di separazione (da confermare): Marco ha chiesto i suoni il 19/8 — «generatore… |
-| **92** | 🔴 **NON INIZIATA** | 🤖 Io | **163** | **La scala dei ruoli, e la moderazione dei contenuti pubblici — *decisa da Marco il 17/8*** | Aggiungere revisore e moderatore ai tre ruoli di oggi, scrivendo per ognuno anche cio' che NON puo' fare, e costruire coda delle segnalazioni, motivazione scritta, appello a una persona diversa e registro non riscrivibile. La notte e' decisa: si risponde la mattina e lo si dichiara, poi un sistema automatico propone e una persona decide, motiva e risponde ai ricorsi. |
-| **93** | 🔴 **NON INIZIATA** | 🤖 Io | **164** | **Dal progetto al template, dal template alla comunità — *decisa da Marco il 17/8*** | Costruire le tre porte — progetto, template, comunita' — con consenso separato, approvazione nostra e ritiro che non tocca le copie altrui. La visibilita' e' decisa: proposto, poi approvato e visibile a Pro e Ultra, poi eventualmente reso libero per tutti dal solo superuser, con ogni passaggio registrato e sempre reversibile. |
-| **94** | 🔴 **NON INIZIATA** | 🤖 Io | **165** | **Superare Canva sull'audio — taglio in mezzo, trascinamento preciso, più tracce — *voce nuova voluta da Marco il 17/8: «il punto interrogativo si toglie, è deciso»*** | Stato: 🔴 NON INIZIATA, e ⛔ NON SI APRE prima che la #160 sia chiusa E pubblicata. Tipi: ✨ nuova implementazione · 🎨 miglioramento grafico/UX. Perché esiste: le recensioni del 2026 dicono che l'audio è il punto DEBOLE… |
-| **95** | 🟡 **PARZIALE** | 🤖 Io | **176** | **Riordino del pannello Elementi — *voce nuova richiesta da Marco il 18/8, con decisione già presa*** | In «Elementi» non ci devono stare «Blocchi contenuto» e «Numeri e statistiche». |
+| **92** | 🔴 **NON INIZIATA** | 🤖 Io | **165** | **Superare Canva sull'audio — taglio in mezzo, trascinamento preciso, più tracce — *voce nuova voluta da Marco il 17/8: «il punto interrogativo si toglie, è deciso»*** | Stato: 🔴 NON INIZIATA, e ⛔ NON SI APRE prima che la #160 sia chiusa E pubblicata. Tipi: ✨ nuova implementazione · 🎨 miglioramento grafico/UX. Perché esiste: le recensioni del 2026 dicono che l'audio è il punto DEBOLE… |
+| **93** | 🟡 **PARZIALE** | 🤖 Io | **176** | **Riordino del pannello Elementi — *voce nuova richiesta da Marco il 18/8, con decisione già presa*** | In «Elementi» non ci devono stare «Blocchi contenuto» e «Numeri e statistiche». |
+| **94** | 🟡 **PARZIALE** | 🤖 Io | **183** | **URL localizzate per ogni pagina, funzione ed elemento — *principio detto da Marco il 19/8 dopo aver letto la roadmap pubblica: «Immaginia non è un prodotto italiano»*** | Resta (ed è il principio): ogni altra pagina, funzione ed elemento — le pagine-strumento italiane (/prezzi, /genera-immagini…) vanno portate allo stesso trattamento, una tranche per area. |
+| **95** | 🟡 **PARZIALE** | 🤖 Io | **184** | **Programma Creator — proposta economica (INTERNA) — *richiesta di Marco il 19/8: «proposte serie… ma non devi scrivere cose private al pubblico»*** | Stato: 🔴 PROPOSTA, aspetta le decisioni di Marco. Tipi: 🔧 decisione di prodotto + economia. La pagina pubblica ora racconta filosofia, che cosa ci sarà e quando; il denaro sta qui. A · Fondo Creator trimestrale: si… |
 | **96** | 🔴 **NON INIZIATA** | 🤝 Marco + io | **X20** | **Calendario editoriale e social** | Calendario ed esportazione sono lavoro mio; la pubblicazione automatica no: richiede approvazioni delle piattaforme e, in alcuni casi, una società verificata. |
-| **97** | 🟡 **PARZIALE** | 🤖 Io | **183** | **URL localizzate per ogni pagina, funzione ed elemento — *principio detto da Marco il 19/8 dopo aver letto la roadmap pubblica: «Immaginia non è un prodotto italiano»*** | Resta (ed è il principio): ogni altra pagina, funzione ed elemento — le pagine-strumento italiane (/prezzi, /genera-immagini…) vanno portate allo stesso trattamento, una tranche per area. |
+| **97** | 🟡 **PARZIALE** | 🤖 Io | **186** | **Tradurre tutto in tutte le lingue — *ordinato da Marco il 19/8: «la roadmap pubblica deve essere tradotta in tutte le lingue, parti dall'inglese»*** | Il gate di coerenza guadagna 4 controlli: le tre liste devono avere lo stesso numero di voci in ogni lingua — il tipo TypeScript garantisce le chiavi, non le lunghezze — e il ripiego deve puntare a en. |
 | **98** | 🟡 **PARZIALE** | 🤝 Marco + io | **X21** | **I minuti di GitHub Actions** | Rientrata il 10/8: il workflow Quality è attivo ma con solo workflow_dispatch (manuale) come trigger — nessuna corsa automatica dal 10/8, quindi nessun minuto consumato. L'allarme era reale al 3/8 (2.028 minuti su 2.000… |
-| **99** | 🟡 **PARZIALE** | 🤖 Io | **184** | **Programma Creator — proposta economica (INTERNA) — *richiesta di Marco il 19/8: «proposte serie… ma non devi scrivere cose private al pubblico»*** | Stato: 🔴 PROPOSTA, aspetta le decisioni di Marco. Tipi: 🔧 decisione di prodotto + economia. La pagina pubblica ora racconta filosofia, che cosa ci sarà e quando; il denaro sta qui. A · Fondo Creator trimestrale: si… |
-| **100** | 🟡 **PARZIALE** | 🤖 Io | **186** | **Tradurre tutto in tutte le lingue — *ordinato da Marco il 19/8: «la roadmap pubblica deve essere tradotta in tutte le lingue, parti dall'inglese»*** | Il gate di coerenza guadagna 4 controlli: le tre liste devono avere lo stesso numero di voci in ogni lingua — il tipo TypeScript garantisce le chiavi, non le lunghezze — e il ripiego deve puntare a en. |
-| **101** | 🔴 **NON INIZIATA** | 🤖 Io | **192** | **I 17 template predefiniti vivono nel codice e non si possono modificare — *chiesta da Marco il 20/8*** | Criteri di accettazione: i 17 compaiono in Gestione template e si modificano come gli altri; ⚠️ le pagine pubbliche che già esistono non si sdoppiano — gli indirizzi /modelli/<categoria>/<slug> devono restare quelli, o… |
-| **102** | 🔴 **NON INIZIATA** | 🤖 Io | **195** | **node muore dentro la raccolta rifiuti di V8 su questo computer — *misurata il 20/8 leggendo i due core dump*** | L'HARDWARE NON È ESCLUSO, e va detto: questo è un i5-1135G7 con memoria senza ECC, quindi un errore di memoria silenzioso non lascerebbe traccia. |
-| **103** | ⛔ **BLOCCATA** | 🤝 Io + Marco | **199** | **La carta delle pagine pubbliche resta chiara anche di notte — *misurata il 22/8 dalla sonda del contrasto, appena le e' stato dato un occhio notturno*** | Misurato in un browser vero: in tema notte il token --background diventa 250 42% 11%, ma getComputedStyle(document.body).backgroundColor resta rgb(250, 248, 245). |
-| **104** | ⛔ **BLOCCATA** | 🤝 Io + Marco | **200** | **Il pulsante «Continua» si cancella sotto il mouse — *misurata il 22/8 sul cruscotto, compositando l'alfa a mano*** | Criteri di accettazione: sull'hover la scritta resta sopra 4,5 in tutti e due i temi, misurata compositando l'alfa a mano e non con getComputedStyle; e l'hover scurisce invece di schiarire, come vuole la regola della… |
-| **105** | ⛔ **BLOCCATA** | 🤖 Io | **201** | **L'intestazione del pannello d'aiuto non segue il tema — *misurata il 22/8, trovata per strada mentre si riparava il suo hover*** | E' anche il motivo per cui la riparazione dell'hover del 22/8 e' arrivata solo a 5,71 di notte: il difetto e' a monte dell'hover, e va detto invece di sembrare un lavoro fatto a meta'. |
-| **106** | 🟡 **PARZIALE** | 🤖 Io | **238** | **Una libreria di musiche libere nello Studio Video — *da Polotno, chiesta da Marco il 26/8*** | Stato: 🟡 PARZIALE — codice completo e provato, resta il collaudo sul vivo (ricevuta 29/8). |
-| **107** | 🔴 **NON INIZIATA** | 🤖 Io | **246** | **Il censimento delle app: cosa esiste gratis e come entra da noi — *ricerca chiesta da Marco il 28/8*** | Primo seme raccolto: la consegna stampa è PDF export (ce l'abbiamo) + API di fulfillment (Lulu: API gratuita, SDK ufficiale su GitHub) — la decisione economica sul partner resta di Marco. |
-| **108** | 🔴 **NON INIZIATA** | 🤖 Io | **248** | **Condivisione: solo vista o editabile — *chiesta da Marco il 28/8, solo utenti paganti*** | Il confine pesante: un link editabile apre la scrittura a sconosciuti — servono token di modifica revocabili, attribuzione delle modifiche (chi ha cambiato cosa), la decisione sui limiti del piano e la revoca senza… |
-| **109** | 🔴 **NON INIZIATA** | 🤖 Io | **254** | **Espandi immagine (outpainting) — *chiesta da Marco il 29/8; sbloccata il 30/8*** | Stato: 🔴 NON INIZIATA — SBLLOCCATA. Tipi: ✨ nuova implementazione · 🤖 AI. Decisioni di Marco (30/8): modello FLUX.1 Fill [dev] via API Replicate ($0,04/immagine — ⚠️ pesi non commerciali: SOLO API, mai self-host);… |
-| **110** | 🟡 **PARZIALE** | 🤖 Io | **255** | **La sezione App entra nel registro — *verificato da ZCode il 29/8: pannello esistente ma non registrato*** | Prove: la smoke resta verde a ogni card nuova. |
-| **111** | 🔴 **NON INIZIATA** | 🤖 Io | **257** | **Voce narrante italiana (TTS) a crediti — *dalla ricerca repo di Marco il 29/8*** | Fuori confine: la clonazione di voce (consenso, anti-impersonazione) è una voce a parte e va da Marco. |
-| **112** | 🔵 **IN LAVORAZIONE** | 🤖 Io | **250** | **Livelli Magici V2 — *voce di Marco; pipeline decisa il 29/8*** | Stato: 🔵 IN LAVORAZIONE (gemella). Tipi: ✨ nuova implementazione · 🤖 AI. Pipeline decisa da Marco: Grounded SAM 2 → Qwen-Image-Layered → Qwen-Image-Edit, con il controllo di riconciliazione (ogni oggetto inventariato… |
-| **113** | 🟡 **PARZIALE** | 🤖 Io | **258** | **Le foto dei template col nostro generatore — *autorizzazione di Marco il 29/8*** | Stato: 🔴 NON INIZIATA. Tipi: ✨ nuova implementazione · 🖼️ contenuti. ~20 foto generate col nostro generatore (Fotografia, proporzioni dello slot, niente testo/volti/loghi) per i template piatti della voce 233,… |
-| **114** | 🔴 **NON INIZIATA** | 🤖 Io | **273** | **Il secondo pacchetto di app: 10 idee vagliate — *dall'operatore, 30/8*** | Stato: 🔴 NON INIZIATA (pacchetto-voce: le 4 valide diventano voci proprie quando programmate). Tipi: 📋 piano · ✨ nuove implementazioni. Le NUOVE: (a) archivio intelligente — ricerca foto/video/progetti per testo, tag e… |
-| **115** | 🔴 **NON INIZIATA** | 🤖 Io | **269** | **Le app dell'Hub: nucleo condiviso e roadmap successive — *dalla ricerca app dell'operatore, 30/8*** | Stato: 🔴 NON INIZIATA — contiene le decisioni di architettura di Marco. Tipi: 📋 piano · 🤝 collaborazione. Boards/Moodboard (Excalidraw vs template nostro), Brief creativo (Yjs+Y-Sweet vs Hocuspocus — WebSocket… |
-| **116** | 🟡 **PARZIALE** | 🤖 Io | **264** | **Admin, stili di testo: anteprima in tempo reale e sezione collassabile — *IMPORTANTISSIMO, da Marco il 30/8 con screenshot*** | Nell'editor dello stile (admin-text-styles-section.tsx): anteprima live di titolo e corpo con i font self-hosted veri aggiornata a ogni modifica (idealmente con campi strutturati: select font, pesi, color picker,… |
-| **117** | 🟡 **PARZIALE** | 🤖 Io | **271** | **FreeFrame: revisione video self-hosted, servizio separato — *decisione di Marco il 30/8: si installa ora, lo fa Claude Code*** | Stato: 🔴 NON INIZIATA. Tipi: ✨ nuova implementazione · 🎬 video · 🤝 collaborazione. Deploy self-hosted di FreeFrame (MIT) come servizio ISOLATO (niente dentro il monolite: se si rompe, Immaginia non sa nemmeno chi è),… |
-| **118** | 🔴 **NON INIZIATA** | 🤖 Io | **276** | **Export PSD solo PRO, con la corona — *deciso da Marco il 30/8*** | Col beta aperta il server dice «attivo» a tutti: la corona non si vede e il PSD resta aperto, com'è già per i template Pro — quando la beta si chiude il cancello si stringe da solo. |
-| **119** | 🔴 **NON INIZIATA** | 🤖 Io | **277** | **Composizioni di testo a più livelli — *volute da Marco*** | Si costruisce dall'Admin accanto agli stili di testo esistenti (admin-text-styles-section.tsx, rotte admin-text-styles.ts) e viaggia sugli stessi binari delle voci 192/264 (json valido, anteprima vera, ripiego dichiarato… |
-| **120** | 🔴 **NON INIZIATA** | 🤖 Io | **278** | **Musica: riga viva e barra di progresso — *chiesta da Marco il 31/8*** | Criteri: nessun nuovo state globale, l'effetto sparisce in pausa (resta un bordo tenue), il seek non fa partire download nuovi. |
-| **121** | 🔴 **NON INIZIATA** | 🤖 Io | **292** | **I quattro tetti alzati senza voce: la correzione — *errore di ZCode, correzione ordinata da Marco («PUNTO 4 SÌ»)*** | I fatti: l'1/9 alle 11:32 ZCode ha alzato quattro tetti (raw editor 1.677.300→1.690.000, gzip 510.100→518.000, dashboard 710.000→725.000, disabilitazioni ESLint 46→50) citando «ordine di Marco: deve andare online». |
-| **122** | 🔴 **NON INIZIATA** | 🤖 Io | **293** | **La corona Pro sugli oggetti: bandierina Pro per contenuto e migrazione dei dati esistenti — *staccata dalla 248 su misura di Claude Code e ZCode*** | Stato: 🔴 NON INIZIATA — parte DOPO le tranche 0-2 della 248. Una bandierina Pro per oggetto (scritta alla applicazione del template, letta dall'editor per chiudere il free) + la migrazione idempotente dei progetti… |
+| **99** | 🔴 **NON INIZIATA** | 🤖 Io | **192** | **I 17 template predefiniti vivono nel codice e non si possono modificare — *chiesta da Marco il 20/8*** | Criteri di accettazione: i 17 compaiono in Gestione template e si modificano come gli altri; ⚠️ le pagine pubbliche che già esistono non si sdoppiano — gli indirizzi /modelli/<categoria>/<slug> devono restare quelli, o… |
+| **100** | 🔴 **NON INIZIATA** | 🤖 Io | **195** | **node muore dentro la raccolta rifiuti di V8 su questo computer — *misurata il 20/8 leggendo i due core dump*** | L'HARDWARE NON È ESCLUSO, e va detto: questo è un i5-1135G7 con memoria senza ECC, quindi un errore di memoria silenzioso non lascerebbe traccia. |
+| **101** | ⛔ **BLOCCATA** | 🤝 Io + Marco | **200** | **Il pulsante «Continua» si cancella sotto il mouse — *misurata il 22/8 sul cruscotto, compositando l'alfa a mano*** | Criteri di accettazione: sull'hover la scritta resta sopra 4,5 in tutti e due i temi, misurata compositando l'alfa a mano e non con getComputedStyle; e l'hover scurisce invece di schiarire, come vuole la regola della… |
+| **102** | ⛔ **BLOCCATA** | 🤖 Io | **201** | **L'intestazione del pannello d'aiuto non segue il tema — *misurata il 22/8, trovata per strada mentre si riparava il suo hover*** | E' anche il motivo per cui la riparazione dell'hover del 22/8 e' arrivata solo a 5,71 di notte: il difetto e' a monte dell'hover, e va detto invece di sembrare un lavoro fatto a meta'. |
+| **103** | 🟡 **PARZIALE** | 🤖 Io | **238** | **Una libreria di musiche libere nello Studio Video — *da Polotno, chiesta da Marco il 26/8*** | Stato: 🟡 PARZIALE — codice completo e provato, resta il collaudo sul vivo (ricevuta 29/8). |
+| **104** | 🔴 **NON INIZIATA** | 🤖 Io | **246** | **Il censimento delle app: cosa esiste gratis e come entra da noi — *ricerca chiesta da Marco il 28/8*** | Primo seme raccolto: la consegna stampa è PDF export (ce l'abbiamo) + API di fulfillment (Lulu: API gratuita, SDK ufficiale su GitHub) — la decisione economica sul partner resta di Marco. |
+| **105** | 🔴 **NON INIZIATA** | 🤖 Io | **248** | **Condivisione: solo vista o editabile — *chiesta da Marco il 28/8, solo utenti paganti*** | Il confine pesante: un link editabile apre la scrittura a sconosciuti — servono token di modifica revocabili, attribuzione delle modifiche (chi ha cambiato cosa), la decisione sui limiti del piano e la revoca senza… |
+| **106** | 🔴 **NON INIZIATA** | 🤖 Io | **254** | **Espandi immagine (outpainting) — *chiesta da Marco il 29/8; sbloccata il 30/8*** | Stato: 🔴 NON INIZIATA — SBLLOCCATA. Tipi: ✨ nuova implementazione · 🤖 AI. Decisioni di Marco (30/8): modello FLUX.1 Fill [dev] via API Replicate ($0,04/immagine — ⚠️ pesi non commerciali: SOLO API, mai self-host);… |
+| **107** | 🟡 **PARZIALE** | 🤖 Io | **255** | **La sezione App entra nel registro — *verificato da ZCode il 29/8: pannello esistente ma non registrato*** | Prove: la smoke resta verde a ogni card nuova. |
+| **108** | 🔴 **NON INIZIATA** | 🤖 Io | **257** | **Voce narrante italiana (TTS) a crediti — *dalla ricerca repo di Marco il 29/8*** | Fuori confine: la clonazione di voce (consenso, anti-impersonazione) è una voce a parte e va da Marco. |
+| **109** | 🔵 **IN LAVORAZIONE** | 🤖 Io | **250** | **Livelli Magici V2 — *voce di Marco; pipeline decisa il 29/8*** | Stato: 🔵 IN LAVORAZIONE (gemella). Tipi: ✨ nuova implementazione · 🤖 AI. Pipeline decisa da Marco: Grounded SAM 2 → Qwen-Image-Layered → Qwen-Image-Edit, con il controllo di riconciliazione (ogni oggetto inventariato… |
+| **110** | 🟡 **PARZIALE** | 🤖 Io | **258** | **Le foto dei template col nostro generatore — *autorizzazione di Marco il 29/8*** | Stato: 🔴 NON INIZIATA. Tipi: ✨ nuova implementazione · 🖼️ contenuti. ~20 foto generate col nostro generatore (Fotografia, proporzioni dello slot, niente testo/volti/loghi) per i template piatti della voce 233,… |
+| **111** | 🔴 **NON INIZIATA** | 🤖 Io | **273** | **Il secondo pacchetto di app: 10 idee vagliate — *dall'operatore, 30/8*** | Stato: 🔴 NON INIZIATA (pacchetto-voce: le 4 valide diventano voci proprie quando programmate). Tipi: 📋 piano · ✨ nuove implementazioni. Le NUOVE: (a) archivio intelligente — ricerca foto/video/progetti per testo, tag e… |
+| **112** | 🔴 **NON INIZIATA** | 🤖 Io | **269** | **Le app dell'Hub: nucleo condiviso e roadmap successive — *dalla ricerca app dell'operatore, 30/8*** | Stato: 🔴 NON INIZIATA — contiene le decisioni di architettura di Marco. Tipi: 📋 piano · 🤝 collaborazione. Boards/Moodboard (Excalidraw vs template nostro), Brief creativo (Yjs+Y-Sweet vs Hocuspocus — WebSocket… |
+| **113** | 🟡 **PARZIALE** | 🤖 Io | **264** | **Admin, stili di testo: anteprima in tempo reale e sezione collassabile — *IMPORTANTISSIMO, da Marco il 30/8 con screenshot*** | Nell'editor dello stile (admin-text-styles-section.tsx): anteprima live di titolo e corpo con i font self-hosted veri aggiornata a ogni modifica (idealmente con campi strutturati: select font, pesi, color picker,… |
+| **114** | 🟡 **PARZIALE** | 🤖 Io | **271** | **FreeFrame: revisione video self-hosted, servizio separato — *decisione di Marco il 30/8: si installa ora, lo fa Claude Code*** | Stato: 🔴 NON INIZIATA. Tipi: ✨ nuova implementazione · 🎬 video · 🤝 collaborazione. Deploy self-hosted di FreeFrame (MIT) come servizio ISOLATO (niente dentro il monolite: se si rompe, Immaginia non sa nemmeno chi è),… |
+| **115** | 🔴 **NON INIZIATA** | 🤖 Io | **276** | **Export PSD solo PRO, con la corona — *deciso da Marco il 30/8*** | Col beta aperta il server dice «attivo» a tutti: la corona non si vede e il PSD resta aperto, com'è già per i template Pro — quando la beta si chiude il cancello si stringe da solo. |
+| **116** | 🔴 **NON INIZIATA** | 🤖 Io | **278** | **Musica: riga viva e barra di progresso — *chiesta da Marco il 31/8*** | Criteri: nessun nuovo state globale, l'effetto sparisce in pausa (resta un bordo tenue), il seek non fa partire download nuovi. |
+| **117** | 🔴 **NON INIZIATA** | 🤖 Io | **292** | **I quattro tetti alzati senza voce: la correzione — *errore di ZCode, correzione ordinata da Marco («PUNTO 4 SÌ»)*** | I fatti: l'1/9 alle 11:32 ZCode ha alzato quattro tetti (raw editor 1.677.300→1.690.000, gzip 510.100→518.000, dashboard 710.000→725.000, disabilitazioni ESLint 46→50) citando «ordine di Marco: deve andare online». |
+| **118** | 🔴 **NON INIZIATA** | 🤖 Io | **293** | **La corona Pro sugli oggetti: bandierina Pro per contenuto e migrazione dei dati esistenti — *staccata dalla 248 su misura di Claude Code e ZCode*** | Stato: 🔴 NON INIZIATA — parte DOPO le tranche 0-2 della 248. Una bandierina Pro per oggetto (scritta alla applicazione del template, letta dall'editor per chiudere il free) + la migrazione idempotente dei progetti… |
 
 <details>
-<summary><strong>Apri i dettagli completi delle 122 attività</strong></summary>
+<summary><strong>Apri i dettagli completi delle 118 attività</strong></summary>
 
 ### 1 · 132 · Modalità giorno/notte unica in tutto il sito — *chiesta da Marco il 13/8 dopo il collaudo di /roadmap*
 
@@ -323,13 +319,13 @@
 
 ---
 
-### 17 · 82 · 🟡 La dashboard pesa il doppio dell'editor — *trovata il 7/8 inseguendo una pista falsa, primo colpo dato la sera stessa*
+### 17 · 79 · Il cestino si svuota da solo dopo 60 giorni 🔶 — *ramo Neon AUTORIZZATO da Marco il 17/8: «Ramo Neon per i test: via, si crea». Restano il bucket isolato e la prova a fuoco.* — *chiesta da Marco il 7/8 · codice completo il 7/8. 28/8: provato a fuoco sul ramo collaudi-95-97. Il cancello dei 60 giorni regge (la grazia dell'avviso del 7/8 dice 0 scaduti fino al 6/10, e la pota automatica non tocca niente); il motore di distruzione cancella DAVVERO righe dal database (3 su 3 via pulsante) e il rinvio di sicurezza senza conferma storage protegge la riga. Resto dichiarato: la cascata completa con file veri vuole lo storage configurato nel collaudo (chiavi R2 — la macchina di collaudo non le ha).*
 
-**🟡 PARZIALE** · **🤖 Io**
+**⛔ BLOCCATA** · **🤝 Io + Marco**
 
-**Prossimo passo:** Come è saltata fuori: cercavo la conferma che «l'editor si porta dietro la dashboard», frase mia e falsa (nessun import fra i due, zero occorrenze cercando 50 stringhe uniche nei chunk dell'editor, dashboard-client nel…
+**Prossimo passo:** Perche' resta aperta, e adesso e' UNA COSA SOLA: questo codice non ha mai cancellato una riga vera.
 
-**Confine completo:** Come è saltata fuori: cercavo la conferma che «l'editor si porta dietro la dashboard», frase mia e falsa (nessun import fra i due, zero occorrenze cercando 50 stringhe uniche nei chunk dell'editor, dashboard-client nel manifesto dell'editor pesa chunks: []). ⚠️ La ricerca ha trovato tre cose vere: il budget saltava in silenzio il chunk della pagina editor (12.476 byte, manifesto percent-encoded — corretto, e ora un file dichiarato e non trovato è rosso); nessun controllo guardava il CSS (365.628 byte, 852 regole @font-face — ora c'è un tetto, sul compresso perché fa 10:1); e la dashboard pesava 798.770 byte contro i 433.814 dell'editor. ✅ COSA È STATO FATTO il 7/8 sera: en.ts è il fallback SINCRONO di t() — l'editor non lo scarica (il suo guscio è differito), lo scaricano le ALTRE pagine. Dentro c'erano 860 chiavi in 50 gruppi citati solo da file dell'editor. Estratte in en-editor.ts, registrate da features/editor/components/editor.tsx (la radice sempre montata, già differita). Misurato in browser con npm run misura:editor: /dashboard 837→798 kB, home 709→670, /gallery 744→705 — ~39 kB in meno su ogni pagina, l'editor +3. ⚠️ rail.* (550 byte) è rimasto in en.ts di proposito: sono le etichette dentro editor-plugin-manifest.ts, che la pagina dell'editor importa staticamente — estraendole i 44 kB finivano nel pacchetto iniziale dell'editor (433.814 → 475.093 misurati). 550 byte per non pagarne 41.000 dall'altra parte. ✅ COSA È STATO FATTO L'8/8 SERA — 40.025 byte, misurati uno per uno: 747.545 → 707.520, ogni mossa pesata da sola su una build sua (.next-peso, così la sessione accanto non veniva sovrascritta). I tre deltà qui sotto fanno 40.076: i 51 byte di differenza sono il marcatore della data e l'aggancio dell'anteprima, cioè il costo della prova, e stanno scritti perché un totale che non torna è il modo più veloce per non essere creduti.
+**Confine completo:** ✅ Fatto: la regola pura in lib/cestino.ts (9 unitarie, collaudate), il conto alla rovescia sulla scheda dentro il cestino, la riga nei termini, l'anteprima che conta senza toccare (cestino-analisi.ts + pannello in /admin), la cancellazione vera (cestino-pota.ts, rotta POST /api/admin/cestino-pota, pulsante «Elimina definitivamente») e l'automatismo: corsa notturna vercel.json → /api/cron/cestino, piu' una pulizia dei propri scaduti quando qualcuno butta qualcosa. 13 unitarie sulle invarianti + 7 controlli in browser, tutti collaudati rompendo il codice. ⚠️ La cosa meno ovvia, ed e' quella che conta: il conto NON parte da quando hai buttato il progetto, parte da quando l'avviso e' andato online — altrimenti il giorno dell'accensione sparirebbe di colpo tutto cio' che sta in cestino da oltre due mesi, cioe' la punizione piu' dura proprio per chi ha buttato le cose prima che la regola esistesse. Conseguenza dichiarata: nessun progetto puo' sparire prima del 6 ottobre 2026. ⛔ Perche' resta aperta, e adesso e' UNA COSA SOLA: questo codice non ha mai cancellato una riga vera. Non per pigrizia — per costruzione: la condizione di scadenza rende impossibile trovare un progetto scaduto prima del 6 ottobre, quindi la prova a fuoco non e' rimandabile a domani, e' rimandata *dalla regola stessa*. Le 13 unitarie guardano il testo del sorgente (ordine delle DELETE, liste di tabelle che coincidono, chiave della corsa notturna): prendono il riordino distratto, non un errore di SQL. ⚠️ Il confine che resta: far sparire un progetto scaduto per intero su dati veri, e guardarlo succedere. 8/8 — il blocco NON era quello che questa riga diceva da giorni. Diceva «serve il ramo di prova su Neon, aiuto esterno: Marco»: aprendo la console si scopre che un ramo staging c'era gia', fatto da lui il 6/8. Ne ho creato uno dedicato e usa-e-getta, prova-cestino (copia di production, si autodistrugge il 15/8), per non disturbare staging. Quello che manca davvero e' una riga in .env.local: quel file contiene solo AUTH_SECRET, AUTH_TRUST_HOST e NEXTAUTH_URL, nessun DATABASE_URL — ecco perche' da questa macchina non gira nessuna verifica su dati veri. E' una password, quindi la mette Marco: istruzioni in [docs/COSE-DI-MARCO.md](docs/COSE-DI-MARCO.md). ⛔ E c'e' un pericolo trovato lo stesso giorno, che vale piu' del ramo: il database si ramifica, il magazzino dei file no. Il bucket e' uno solo, condiviso con la produzione, e la cancellazione toglie anche i file — quindi una prova col database finto e lo storage vero cancellerebbe file veri di persone vere, per sempre. ⛔ LA VECCHIA PROCEDURA E' STATA TOLTA DA QUI IL 10/8, E NON VA RIMESSA. Diceva: «la prova si fa senza nessuna variabile STORAGE_*, perche' senza, il codice usa un magazzino finto il cui delete() non fa niente». Era pericolosa, ed e' scritta qui solo perche' chi la ritrova in una conversazione vecchia sappia che e' stata ritirata. ⛔ NESSUNA PROVA DISTRUTTIVA SENZA UN BUCKET O UN PREFISSO R2 DAVVERO ISOLATO. ⛔ E IL MOTIVO E' UN DIFETTO CHE QUELLA PROCEDURA SFRUTTAVA. Quel delete() che «non fa niente» riusciva, e la potatura ne concludeva che il file era stato tolto: cancellava le righe di user_file, faceva scendere i contatori e portava via la riga del progetto — mentre gli oggetti erano ancora su R2, adesso pagati e senza piu' nessuna traccia. Cioe' la prova avrebbe toccato user_file sul serio, al contrario di quanto questa riga dichiarava. E non serviva una prova per innescarlo: basta che una delle cinque variabili STORAGE_* si svuoti su Vercel (rotazione delle chiavi, un refuso), ed e' gia' successo il 28/7 con STORAGE_PUBLIC_URL. Dal 10/8 un magazzino non configurato ferma le operazioni distruttive invece di lasciarle passare in silenzio: il progetto resta scaduto e la corsa dopo riprova. Quindi la prova a fuoco va ripensata, ed e' un lavoro nuovo, non questo: serve un bucket di prova vero (o un prefisso separato), non l'assenza di configurazione. ✅ E il gesto che questa riga dava per mancante — CRON_SECRET su Vercel — e' stato fatto l'8/8. La corsa notturna sceglie di fallire chiusa (la rotta e' raggiungibile da Internet e distrugge dati), quindi la si misura dal codice di rifiuto e non dal pannello: l'8/8 alle 23:48 /api/cron/cestino risponde 401, cioe' «chiave presente, e la chiamata senza chiave rifiutata», dove il 7/8 rispondeva 503, cioe' «nessuna chiave configurata». ⚠️ Fino al 6 ottobre 2026 quella corsa trovera' zero progetti scaduti per costruzione, e lo registrera' comunque ogni notte: un registro vuoto qui non e' un guasto.
 
 ---
 
@@ -345,17 +341,7 @@
 
 ---
 
-### 19 · 79 · Il cestino si svuota da solo dopo 60 giorni 🔶 — *ramo Neon AUTORIZZATO da Marco il 17/8: «Ramo Neon per i test: via, si crea». Restano il bucket isolato e la prova a fuoco.* — *chiesta da Marco il 7/8 · codice completo il 7/8. 28/8: provato a fuoco sul ramo collaudi-95-97. Il cancello dei 60 giorni regge (la grazia dell'avviso del 7/8 dice 0 scaduti fino al 6/10, e la pota automatica non tocca niente); il motore di distruzione cancella DAVVERO righe dal database (3 su 3 via pulsante) e il rinvio di sicurezza senza conferma storage protegge la riga. Resto dichiarato: la cascata completa con file veri vuole lo storage configurato nel collaudo (chiavi R2 — la macchina di collaudo non le ha).*
-
-**⛔ BLOCCATA** · **🤝 Io + Marco**
-
-**Prossimo passo:** Perche' resta aperta, e adesso e' UNA COSA SOLA: questo codice non ha mai cancellato una riga vera.
-
-**Confine completo:** ✅ Fatto: la regola pura in lib/cestino.ts (9 unitarie, collaudate), il conto alla rovescia sulla scheda dentro il cestino, la riga nei termini, l'anteprima che conta senza toccare (cestino-analisi.ts + pannello in /admin), la cancellazione vera (cestino-pota.ts, rotta POST /api/admin/cestino-pota, pulsante «Elimina definitivamente») e l'automatismo: corsa notturna vercel.json → /api/cron/cestino, piu' una pulizia dei propri scaduti quando qualcuno butta qualcosa. 13 unitarie sulle invarianti + 7 controlli in browser, tutti collaudati rompendo il codice. ⚠️ La cosa meno ovvia, ed e' quella che conta: il conto NON parte da quando hai buttato il progetto, parte da quando l'avviso e' andato online — altrimenti il giorno dell'accensione sparirebbe di colpo tutto cio' che sta in cestino da oltre due mesi, cioe' la punizione piu' dura proprio per chi ha buttato le cose prima che la regola esistesse. Conseguenza dichiarata: nessun progetto puo' sparire prima del 6 ottobre 2026. ⛔ Perche' resta aperta, e adesso e' UNA COSA SOLA: questo codice non ha mai cancellato una riga vera. Non per pigrizia — per costruzione: la condizione di scadenza rende impossibile trovare un progetto scaduto prima del 6 ottobre, quindi la prova a fuoco non e' rimandabile a domani, e' rimandata *dalla regola stessa*. Le 13 unitarie guardano il testo del sorgente (ordine delle DELETE, liste di tabelle che coincidono, chiave della corsa notturna): prendono il riordino distratto, non un errore di SQL. ⚠️ Il confine che resta: far sparire un progetto scaduto per intero su dati veri, e guardarlo succedere. 8/8 — il blocco NON era quello che questa riga diceva da giorni. Diceva «serve il ramo di prova su Neon, aiuto esterno: Marco»: aprendo la console si scopre che un ramo staging c'era gia', fatto da lui il 6/8. Ne ho creato uno dedicato e usa-e-getta, prova-cestino (copia di production, si autodistrugge il 15/8), per non disturbare staging. Quello che manca davvero e' una riga in .env.local: quel file contiene solo AUTH_SECRET, AUTH_TRUST_HOST e NEXTAUTH_URL, nessun DATABASE_URL — ecco perche' da questa macchina non gira nessuna verifica su dati veri. E' una password, quindi la mette Marco: istruzioni in [docs/COSE-DI-MARCO.md](docs/COSE-DI-MARCO.md). ⛔ E c'e' un pericolo trovato lo stesso giorno, che vale piu' del ramo: il database si ramifica, il magazzino dei file no. Il bucket e' uno solo, condiviso con la produzione, e la cancellazione toglie anche i file — quindi una prova col database finto e lo storage vero cancellerebbe file veri di persone vere, per sempre. ⛔ LA VECCHIA PROCEDURA E' STATA TOLTA DA QUI IL 10/8, E NON VA RIMESSA. Diceva: «la prova si fa senza nessuna variabile STORAGE_*, perche' senza, il codice usa un magazzino finto il cui delete() non fa niente». Era pericolosa, ed e' scritta qui solo perche' chi la ritrova in una conversazione vecchia sappia che e' stata ritirata. ⛔ NESSUNA PROVA DISTRUTTIVA SENZA UN BUCKET O UN PREFISSO R2 DAVVERO ISOLATO. ⛔ E IL MOTIVO E' UN DIFETTO CHE QUELLA PROCEDURA SFRUTTAVA. Quel delete() che «non fa niente» riusciva, e la potatura ne concludeva che il file era stato tolto: cancellava le righe di user_file, faceva scendere i contatori e portava via la riga del progetto — mentre gli oggetti erano ancora su R2, adesso pagati e senza piu' nessuna traccia. Cioe' la prova avrebbe toccato user_file sul serio, al contrario di quanto questa riga dichiarava. E non serviva una prova per innescarlo: basta che una delle cinque variabili STORAGE_* si svuoti su Vercel (rotazione delle chiavi, un refuso), ed e' gia' successo il 28/7 con STORAGE_PUBLIC_URL. Dal 10/8 un magazzino non configurato ferma le operazioni distruttive invece di lasciarle passare in silenzio: il progetto resta scaduto e la corsa dopo riprova. Quindi la prova a fuoco va ripensata, ed e' un lavoro nuovo, non questo: serve un bucket di prova vero (o un prefisso separato), non l'assenza di configurazione. ✅ E il gesto che questa riga dava per mancante — CRON_SECRET su Vercel — e' stato fatto l'8/8. La corsa notturna sceglie di fallire chiusa (la rotta e' raggiungibile da Internet e distrugge dati), quindi la si misura dal codice di rifiuto e non dal pannello: l'8/8 alle 23:48 /api/cron/cestino risponde 401, cioe' «chiave presente, e la chiamata senza chiave rifiutata», dove il 7/8 rispondeva 503, cioe' «nessuna chiave configurata». ⚠️ Fino al 6 ottobre 2026 quella corsa trovera' zero progetti scaduti per costruzione, e lo registrera' comunque ogni notte: un registro vuoto qui non e' un guasto.
-
----
-
-### 20 · 39 · Upscale V2 — *entrata in coda il 4/8*
+### 19 · 39 · Upscale V2 — *entrata in coda il 4/8*
 
 **🔴 NON INIZIATA** · **🤖 Io**
 
@@ -365,7 +351,7 @@
 
 ---
 
-### 21 · 68 · Il gemello si verifica senza aprire il browser — *ritrovata il 6/8 rileggendo due mesi di conversazioni*
+### 20 · 68 · Il gemello si verifica senza aprire il browser — *ritrovata il 6/8 rileggendo due mesi di conversazioni*
 
 **🟡 PARZIALE** · **🤖 Io**
 
@@ -375,7 +361,7 @@
 
 ---
 
-### 22 · 64 · L'OCR riconosce anche il font originale — *ritrovata il 6/8 rileggendo due mesi di conversazioni*
+### 21 · 64 · L'OCR riconosce anche il font originale — *ritrovata il 6/8 rileggendo due mesi di conversazioni*
 
 **🟡 PARZIALE** · **🤖 Io**
 
@@ -385,7 +371,7 @@
 
 ---
 
-### 23 · 69 · Il bilancio previsionale copre i primi dodici mesi — *ritrovata il 6/8 rileggendo due mesi di conversazioni*
+### 22 · 69 · Il bilancio previsionale copre i primi dodici mesi — *ritrovata il 6/8 rileggendo due mesi di conversazioni*
 
 **🟡 PARZIALE** · **🤖 Io**
 
@@ -395,7 +381,7 @@
 
 ---
 
-### 24 · 71 · Il video si pubblica direttamente sulle reti — *ritrovata il 6/8 rileggendo due mesi di conversazioni*
+### 23 · 71 · Il video si pubblica direttamente sulle reti — *ritrovata il 6/8 rileggendo due mesi di conversazioni*
 
 **🟡 PARZIALE** · **🌍 Io + esterno**
 
@@ -405,7 +391,7 @@
 
 ---
 
-### 25 · 56 · Carta e griglie stampabili — *segnalata da Marco il 5/8 con [incompetech.com/graphpaper](https://incompetech.com/graphpaper/)*
+### 24 · 56 · Carta e griglie stampabili — *segnalata da Marco il 5/8 con [incompetech.com/graphpaper](https://incompetech.com/graphpaper/)*
 
 **🔴 NON INIZIATA** · **🤖 Io**
 
@@ -415,7 +401,7 @@
 
 ---
 
-### 26 · 60 · Vettoriale AI, e da immagine a vettoriale — *aperta il 6/8 dal confronto con Kittl*
+### 25 · 60 · Vettoriale AI, e da immagine a vettoriale — *aperta il 6/8 dal confronto con Kittl*
 
 **🔴 NON INIZIATA** · **🤖 Io**
 
@@ -425,13 +411,23 @@
 
 ---
 
-### 27 · 61 · Un ingresso solo per l'AI, dentro l'editor — *aperta il 6/8 dal confronto con Kittl*
+### 26 · 61 · Un ingresso solo per l'AI, dentro l'editor — *aperta il 6/8 dal confronto con Kittl*
 
 **🟡 PARZIALE** · **🤖 Io**
 
 **Prossimo passo:** Abbiamo otto rotte AI (remove-bg, generate-image, write-text, translate, magic-design, deck-outline, diagramma, magic-eraser): piu' di quanto la gente creda, ma otto pulsanti che l'utente deve trovare e comporre.
 
 **Confine completo:** Abbiamo otto rotte AI (remove-bg, generate-image, write-text, translate, magic-design, deck-outline, diagramma, magic-eraser): piu' di quanto la gente creda, ma otto pulsanti che l'utente deve trovare e comporre. ⚠️ La parte difficile e' gia' scritta e non ce ne stiamo accorgendo: api/mcp.ts ha lo schema dei comandi, i token con ambito, la coda e — cosa che Kittl non ha — proposte che una persona conferma prima che tocchino il progetto. Oggi quel motore parla solo agli assistenti ESTERNI. Il lavoro e' la superficie: un campo di testo nell'editor che parli allo stesso motore, col freno umano che gia' esiste. Il confine: una frase digitata cambia davvero il foglio, dopo una conferma.
+
+---
+
+### 27 · 9 · SDK plugin interno (permessi e sandbox) e workflow n8n esportabili
+
+**🟡 PARZIALE** · **🤖 Io**
+
+**Prossimo passo:** Il confine, detto: e' una giuntura, non una fabbrica di grafica bella — fondo colorato e due scritte.
+
+**Confine completo:** 🔶 META' CHIUSA il 4/8: il workflow n8n c'e'. n8n/template-factory.json si importa in n8n e sforna modelli passando da POST /api/templates/ingest — la porta esisteva dal 22 luglio e in dodici giorni non ci era passato niente. ⚠️ Il nodo che costruisce il corpo e' GENERATO da scripts/build-n8n-workflow.mjs a partire da features/templates/n8n-payload.ts, che ha 14 prove: scriverlo a mano dentro il JSON sarebbe stato codice che nessuno puo' provare, e una copia del modulo — il difetto dei due cataloghi di icone. Un gate (test:n8n-workflow, dentro npm run check) si fa rosso se i due divergono, collaudato. E fra le prove ce n'e' una che esegue il codice del workflow come lo esegue n8n: se la trasformazione producesse JavaScript rotto, tutti gli altri unitari resterebbero verdi e la fabbrica non sfornerebbe niente in silenzio. Guida in docs/N8N.md. ⚠️ Il confine, detto: e' una giuntura, non una fabbrica di grafica bella — fondo colorato e due scritte. La qualita' dei modelli e' la voce 15. Resta aperta la meta' SDK plugin: permessi e sandbox non sono stati toccati
 
 ---
 
@@ -447,13 +443,13 @@
 
 ---
 
-### 29 · 9 · SDK plugin interno (permessi e sandbox) e workflow n8n esportabili
+### 29 · 15 · Hero — *DIREZIONE da Marco 17/8: «i template yft si convertono in inglese, se entrano». Coerente con «il mercato è il mondo».*: modelli professionali
 
 **🟡 PARZIALE** · **🤖 Io**
 
-**Prossimo passo:** Il confine, detto: e' una giuntura, non una fabbrica di grafica bella — fondo colorato e due scritte.
+**Prossimo passo:** Resta: il giudizio estetico di Marco sulle tre miniature, far crescere il catalogo verso il confronto con la 12, e il rilascio
 
-**Confine completo:** 🔶 META' CHIUSA il 4/8: il workflow n8n c'e'. n8n/template-factory.json si importa in n8n e sforna modelli passando da POST /api/templates/ingest — la porta esisteva dal 22 luglio e in dodici giorni non ci era passato niente. ⚠️ Il nodo che costruisce il corpo e' GENERATO da scripts/build-n8n-workflow.mjs a partire da features/templates/n8n-payload.ts, che ha 14 prove: scriverlo a mano dentro il JSON sarebbe stato codice che nessuno puo' provare, e una copia del modulo — il difetto dei due cataloghi di icone. Un gate (test:n8n-workflow, dentro npm run check) si fa rosso se i due divergono, collaudato. E fra le prove ce n'e' una che esegue il codice del workflow come lo esegue n8n: se la trasformazione producesse JavaScript rotto, tutti gli altri unitari resterebbero verdi e la fabbrica non sfornerebbe niente in silenzio. Guida in docs/N8N.md. ⚠️ Il confine, detto: e' una giuntura, non una fabbrica di grafica bella — fondo colorato e due scritte. La qualita' dei modelli e' la voce 15. Resta aperta la meta' SDK plugin: permessi e sandbox non sono stati toccati
+**Confine completo:** «Completamente modificabile» vuol dire livelli veri: un modello che è un'immagine sola è un placeholder col vestito buono. Primi tre hero consegnati il 16/8 (commit 02dd653a, nel lotto da pubblicare): lancio prodotto, conferenza e studio minimal, 1920×1080, 11-15 oggetti vivi, miniature ritagliate dal render vero. Resta: il giudizio estetico di Marco sulle tre miniature, far crescere il catalogo verso il confronto con la 12, e il rilascio
 
 ---
 
@@ -469,17 +465,7 @@
 
 ---
 
-### 31 · 15 · Hero — *DIREZIONE da Marco 17/8: «i template yft si convertono in inglese, se entrano». Coerente con «il mercato è il mondo».*: modelli professionali
-
-**🟡 PARZIALE** · **🤖 Io**
-
-**Prossimo passo:** Resta: il giudizio estetico di Marco sulle tre miniature, far crescere il catalogo verso il confronto con la 12, e il rilascio
-
-**Confine completo:** «Completamente modificabile» vuol dire livelli veri: un modello che è un'immagine sola è un placeholder col vestito buono. Primi tre hero consegnati il 16/8 (commit 02dd653a, nel lotto da pubblicare): lancio prodotto, conferenza e studio minimal, 1920×1080, 11-15 oggetti vivi, miniature ritagliate dal render vero. Resta: il giudizio estetico di Marco sulle tre miniature, far crescere il catalogo verso il confronto con la 12, e il rilascio
-
----
-
-### 32 · 4 · Reel automatici — *aggiunta il 30/7 e mai entrata in nessuna coda*
+### 31 · 4 · Reel automatici — *aggiunta il 30/7 e mai entrata in nessuna coda*
 
 **🟡 PARZIALE** · **🤖 Io**
 
@@ -489,7 +475,7 @@
 
 ---
 
-### 33 · 12 · Hero: generazione AI con i livelli separati
+### 32 · 12 · Hero: generazione AI con i livelli separati
 
 **🔴 NON INIZIATA** · **🤖 Io**
 
@@ -499,7 +485,7 @@
 
 ---
 
-### 34 · 35 · Ricompense che si sentono — *entrata in coda il 4/8*
+### 33 · 35 · Ricompense che si sentono — *entrata in coda il 4/8*
 
 **🟡 PARZIALE** · **🤖 Io**
 
@@ -509,7 +495,7 @@
 
 ---
 
-### 35 · 36 · Contatti fra chi crea e chi cerca — *entrata in coda il 4/8*
+### 34 · 36 · Contatti fra chi crea e chi cerca — *entrata in coda il 4/8*
 
 **🟡 PARZIALE** · **🤖 Io**
 
@@ -519,7 +505,7 @@
 
 ---
 
-### 36 · 6 · Studio Video: transizioni, ritaglio e keyframe — *la pausa è stata tolta da Marco il 2/8*
+### 35 · 6 · Studio Video: transizioni, ritaglio e keyframe — *la pausa è stata tolta da Marco il 2/8*
 
 **🟡 PARZIALE** · **🤖 Io**
 
@@ -529,7 +515,7 @@
 
 ---
 
-### 37 · 29b · PSD: i testi restano testo, e DXF invece di DWG — *verifica chiesta da Marco il 2/8*
+### 36 · 29b · PSD: i testi restano testo, e DXF invece di DWG — *verifica chiesta da Marco il 2/8*
 
 **🟡 PARZIALE** · **🤖 Io**
 
@@ -539,7 +525,7 @@
 
 ---
 
-### 38 · 25b · Home davvero per lingua — *Marco: «lo facciamo già?»* · riscritta il 3/8
+### 37 · 25b · Home davvero per lingua — *Marco: «lo facciamo già?»* · riscritta il 3/8
 
 **🟡 PARZIALE** · **🤝 Io + Marco**
 
@@ -549,23 +535,33 @@
 
 ---
 
-### 39 · 11 · Hero: la coppia desktop+mobile collegata
-
-**⛔ BLOCCATA** · **🤖 Io**
-
-**Prossimo passo:** Bloccata da un fatto del modello dati, non dal tempo: PageState non ha misure per pagina e projects ha UNA sola coppia width/height. Due tavole di misure diverse nello stesso progetto vogliono prima quella modifica — e…
-
-**Confine completo:** ⛔ Bloccata da un fatto del modello dati, non dal tempo: PageState non ha misure per pagina e projects ha UNA sola coppia width/height. Due tavole di misure diverse nello stesso progetto vogliono prima quella modifica — e tocca l'editor, le miniature, l'export e i progetti già esistenti
-
----
-
-### 40 · 38 · Feed con qualità e diversità — *entrata in coda il 4/8*
+### 38 · 38 · Feed con qualità e diversità — *entrata in coda il 4/8*
 
 **🟡 PARZIALE** · **🤖 Io**
 
 **Prossimo passo:** Manca la dimensione qualità e un vincolo di diversità.
 
 **Confine completo:** Il feed ordina per popolarità, e la popolarità si autoalimenta: chi è già visto viene visto ancora. Manca la dimensione qualità e un vincolo di diversità. ⚠️ Confina con MUSA: le regole vanno versionate e confrontabili, o non si sa se hanno migliorato qualcosa.
+
+---
+
+### 39 · 10 · Adapter distribuito del rate-limit
+
+**🟡 PARZIALE** · **🤝 Io + Marco**
+
+**Prossimo passo:** L'adapter lo scrivo io; accenderlo vuol dire scegliere dove tenere il conteggio → lì serve Marco
+
+**Confine completo:** La giuntura setRateLimitStore è pronta dal 24/7 e il controllo di resilienza verifica che il sistema dichiari se è condiviso o per istanza. L'adapter lo scrivo io; accenderlo vuol dire scegliere dove tenere il conteggio → lì serve Marco
+
+---
+
+### 40 · 42 · Sesto split — *entrata in coda il 4/8*
+
+**🟡 PARZIALE** · **🤖 Io**
+
+**Prossimo passo:** Circa 260 as any e alcuni moduli ancora grandi. È igiene, non funzione: sta in coda perché ogni as any è un punto dove il tipo non protegge, e si scopre in produzione. Fuori dalla pagina pubblica per scelta: a chi usa…
+
+**Confine completo:** Circa 260 as any e alcuni moduli ancora grandi. È igiene, non funzione: sta in coda perché ogni as any è un punto dove il tipo non protegge, e si scopre in produzione. Fuori dalla pagina pubblica per scelta: a chi usa Immaginia non dice niente.
 
 ---
 
@@ -581,27 +577,7 @@
 
 ---
 
-### 42 · 10 · Adapter distribuito del rate-limit
-
-**🟡 PARZIALE** · **🤝 Io + Marco**
-
-**Prossimo passo:** L'adapter lo scrivo io; accenderlo vuol dire scegliere dove tenere il conteggio → lì serve Marco
-
-**Confine completo:** La giuntura setRateLimitStore è pronta dal 24/7 e il controllo di resilienza verifica che il sistema dichiari se è condiviso o per istanza. L'adapter lo scrivo io; accenderlo vuol dire scegliere dove tenere il conteggio → lì serve Marco
-
----
-
-### 43 · 42 · Sesto split — *entrata in coda il 4/8*
-
-**🟡 PARZIALE** · **🤖 Io**
-
-**Prossimo passo:** Circa 260 as any e alcuni moduli ancora grandi. È igiene, non funzione: sta in coda perché ogni as any è un punto dove il tipo non protegge, e si scopre in produzione. Fuori dalla pagina pubblica per scelta: a chi usa…
-
-**Confine completo:** Circa 260 as any e alcuni moduli ancora grandi. È igiene, non funzione: sta in coda perché ogni as any è un punto dove il tipo non protegge, e si scopre in produzione. Fuori dalla pagina pubblica per scelta: a chi usa Immaginia non dice niente.
-
----
-
-### 44 · 40 · Le lingue che la home promette e l'applicazione non parla — *entrata in coda il 4/8, riscritta il 7/8 perche' non nominava le lingue chieste da Marco*
+### 42 · 40 · Le lingue che la home promette e l'applicazione non parla — *entrata in coda il 4/8, riscritta il 7/8 perche' non nominava le lingue chieste da Marco*
 
 **🟡 PARZIALE** · **🤖 Io**
 
@@ -611,7 +587,7 @@
 
 ---
 
-### 45 · 26 · Prezzi per mercato — *cifre DECISE da Marco il 17/8 (sotto): non più «servi tu» — resta chiudere il difetto del STRIPE_PRICE_ID e costruire il pannello per nazione.* — *Marco: «in America 9,99 invece di 7,99»*
+### 43 · 26 · Prezzi per mercato — *cifre DECISE da Marco il 17/8 (sotto): non più «servi tu» — resta chiudere il difetto del STRIPE_PRICE_ID e costruire il pannello per nazione.* — *Marco: «in America 9,99 invece di 7,99»*
 
 **⛔ BLOCCATA** · **🤝 Io + Marco**
 
@@ -621,7 +597,7 @@
 
 ---
 
-### 46 · 22 · Anima una foto: da immagine ferma a video — *segnalata da Marco il 2/8 con la repo [LongCat-Video](https://github.com/meituan-longcat/LongCat-Video)*
+### 44 · 22 · Anima una foto: da immagine ferma a video — *segnalata da Marco il 2/8 con la repo [LongCat-Video](https://github.com/meituan-longcat/LongCat-Video)*
 
 **⛔ BLOCCATA** · **🤝 Io + Marco**
 
@@ -631,7 +607,7 @@
 
 ---
 
-### 47 · 72 · La fustella 3D si progetta e si stampa — *ritrovata il 6/8 rileggendo due mesi di conversazioni*
+### 45 · 72 · La fustella 3D si progetta e si stampa — *ritrovata il 6/8 rileggendo due mesi di conversazioni*
 
 **🔴 NON INIZIATA** · **🤖 Io**
 
@@ -641,7 +617,7 @@
 
 ---
 
-### 48 · 73 · Le pagine modello prendono il prefisso di lingua — *DECISO da Marco il 17/8: «MERCATO: il mondo, non l'Italia». La decisione sblocca la scelta; la risposta tecnica va proposta con il perché e fermata lì.* — *ritrovata il 6/8 rileggendo due mesi di conversazioni*
+### 46 · 73 · Le pagine modello prendono il prefisso di lingua — *DECISO da Marco il 17/8: «MERCATO: il mondo, non l'Italia». La decisione sblocca la scelta; la risposta tecnica va proposta con il perché e fermata lì.* — *ritrovata il 6/8 rileggendo due mesi di conversazioni*
 
 **⛔ BLOCCATA** · **🤝 Io + Marco**
 
@@ -651,7 +627,7 @@
 
 ---
 
-### 49 · 100 · I prezzi salgono dal secondo anno, e il primo vale una volta sola — *dettata da Marco l'8/8, mai registrata*
+### 47 · 100 · I prezzi salgono dal secondo anno, e il primo vale una volta sola — *dettata da Marco l'8/8, mai registrata*
 
 **🟡 PARZIALE** · **🤝 Io + Marco**
 
@@ -661,7 +637,7 @@
 
 ---
 
-### 50 · 101 · I primi 500 valgono anche in annuale, e il posto non si libera — *dettata l'8/8, mai registrata*
+### 48 · 101 · I primi 500 valgono anche in annuale, e il posto non si libera — *dettata l'8/8, mai registrata*
 
 **🟡 PARZIALE** · **🤝 Io + Marco**
 
@@ -671,7 +647,7 @@
 
 ---
 
-### 51 · 102 · Nessuno può essere aumentato senza preavviso — *dettata l'8/8, mai registrata*
+### 49 · 102 · Nessuno può essere aumentato senza preavviso — *dettata l'8/8, mai registrata*
 
 **🟡 PARZIALE** · **🤝 Io + Marco**
 
@@ -681,7 +657,7 @@
 
 ---
 
-### 52 · 89 · Misurare la pubblicità prima di spenderci — *chiesta il 30/7, mai registrata*
+### 50 · 89 · Misurare la pubblicità prima di spenderci — *chiesta il 30/7, mai registrata*
 
 **🟡 PARZIALE** · **🤝 Io + Marco**
 
@@ -691,7 +667,7 @@
 
 ---
 
-### 53 · 90 · L'editor delle pagine statiche funziona solo per la home — *chiesta il 24/7 e data per fatta il 25/7*
+### 51 · 90 · L'editor delle pagine statiche funziona solo per la home — *chiesta il 24/7 e data per fatta il 25/7*
 
 **🟡 PARZIALE** · **🤖 Io**
 
@@ -701,7 +677,7 @@
 
 ---
 
-### 54 · 91 · La timeline dello Studio Video a più tracce — *chiesta il 28/7, mai risalita in roadmap*
+### 52 · 91 · La timeline dello Studio Video a più tracce — *chiesta il 28/7, mai risalita in roadmap*
 
 **🟡 PARZIALE** · **🤖 Io**
 
@@ -711,7 +687,7 @@
 
 ---
 
-### 55 · 92 · Chi c'è in beta resta gratis — *data DECISA da Marco il 17/8: «si chiude il giorno del primo annuncio». Piano beta storico consegnato il 16/8.* — *detta il 28/7, mai registrata*
+### 53 · 92 · Chi c'è in beta resta gratis — *data DECISA da Marco il 17/8: «si chiude il giorno del primo annuncio». Piano beta storico consegnato il 16/8.* — *detta il 28/7, mai registrata*
 
 **🟡 PARZIALE** · **🤝 Io + Marco**
 
@@ -721,13 +697,33 @@
 
 ---
 
-### 56 · 93 · I modelli AI commerciali dentro il Pro — *chiesta il 30/7, mai registrata*
+### 54 · 93 · I modelli AI commerciali dentro il Pro — *chiesta il 30/7, mai registrata*
 
 **🟡 PARZIALE** · **🤝 Io + Marco**
 
 **Prossimo passo:** Serve il tetto di uso equo per utente, il conteggio, e il ripiego sul modello gratuito quando il tetto è raggiunto — altrimenti un solo utente può costare più di quanto paga.
 
 **Confine completo:** Marco: «*vorrei metterci delle intelligenze a pagamento per il PRO*», e aveva chiesto anche il costo. Lo studio dei costi è stato fatto (docs/COSTI-MODELLI-AI-PRO.md); accenderli no. Serve il tetto di uso equo per utente, il conteggio, e il ripiego sul modello gratuito quando il tetto è raggiunto — altrimenti un solo utente può costare più di quanto paga. Da Marco: aprire e pagare l'accesso al fornitore.
+
+---
+
+### 55 · 94 · Un agente che pubblica sui social ogni giorno, per Immaginia — *chiesta il 27/7, mai registrata*
+
+**🟡 PARZIALE** · **🌍 Io + esterno**
+
+**Prossimo passo:** Marco: «*dobbiamo creare un agente che ogni giorno crei post per Immaginia… dobbiamo pubblicare dei post regolarmente sui social*». ⚠️ Da non confondere con la voce 78 (come ci facciamo conoscere), che è la strategia:…
+
+**Confine completo:** Marco: «*dobbiamo creare un agente che ogni giorno crei post per Immaginia… dobbiamo pubblicare dei post regolarmente sui social*». ⚠️ Da non confondere con la voce 78 (come ci facciamo conoscere), che è la strategia: questa è la macchina. Il pezzo vive fuori da questo clone, in C:\content-os\ con n8n e Postiz. Da Marco: gli account social del marchio, che sono suoi.
+
+---
+
+### 56 · 97 · La collezione «poster che dicono qualcosa» — *idea di Marco del 29/7*
+
+**🟡 PARZIALE** · **🤖 Io**
+
+**Prossimo passo:** Le sue idee creative (la foca con la pelliccia, il post del cieco) diventano modelli veri dentro Immaginia, in una collezione riconoscibile; e ogni articolo del blog finisce con il modello scaricabile di cui parla. ⚠️ Si…
+
+**Confine completo:** Le sue idee creative (la foca con la pelliccia, il post del cieco) diventano modelli veri dentro Immaginia, in una collezione riconoscibile; e ogni articolo del blog finisce con il modello scaricabile di cui parla. ⚠️ Si intreccia con la voce 33 e con la issue #6: i modelli incorporati sono dieci e fermi al 17 luglio, quindi questa è anche un modo di far nascere quelli che la pagina di confronto promette.
 
 ---
 
@@ -743,27 +739,7 @@
 
 ---
 
-### 58 · 94 · Un agente che pubblica sui social ogni giorno, per Immaginia — *chiesta il 27/7, mai registrata*
-
-**🟡 PARZIALE** · **🌍 Io + esterno**
-
-**Prossimo passo:** Marco: «*dobbiamo creare un agente che ogni giorno crei post per Immaginia… dobbiamo pubblicare dei post regolarmente sui social*». ⚠️ Da non confondere con la voce 78 (come ci facciamo conoscere), che è la strategia:…
-
-**Confine completo:** Marco: «*dobbiamo creare un agente che ogni giorno crei post per Immaginia… dobbiamo pubblicare dei post regolarmente sui social*». ⚠️ Da non confondere con la voce 78 (come ci facciamo conoscere), che è la strategia: questa è la macchina. Il pezzo vive fuori da questo clone, in C:\content-os\ con n8n e Postiz. Da Marco: gli account social del marchio, che sono suoi.
-
----
-
-### 59 · 97 · La collezione «poster che dicono qualcosa» — *idea di Marco del 29/7*
-
-**🟡 PARZIALE** · **🤖 Io**
-
-**Prossimo passo:** Le sue idee creative (la foca con la pelliccia, il post del cieco) diventano modelli veri dentro Immaginia, in una collezione riconoscibile; e ogni articolo del blog finisce con il modello scaricabile di cui parla. ⚠️ Si…
-
-**Confine completo:** Le sue idee creative (la foca con la pelliccia, il post del cieco) diventano modelli veri dentro Immaginia, in una collezione riconoscibile; e ogni articolo del blog finisce con il modello scaricabile di cui parla. ⚠️ Si intreccia con la voce 33 e con la issue #6: i modelli incorporati sono dieci e fermi al 17 luglio, quindi questa è anche un modo di far nascere quelli che la pagina di confronto promette.
-
----
-
-### 60 · 117 · Registro completo delle generazioni e console Admin — *chiesta da Marco il 12/8; ampliata dopo la sua precisazione «oltre al prompt voglio anche le opzioni che l'utente ha selezionato»*
+### 58 · 117 · Registro completo delle generazioni e console Admin — *chiesta da Marco il 12/8; ampliata dopo la sua precisazione «oltre al prompt voglio anche le opzioni che l'utente ha selezionato»*
 
 **🟡 PARZIALE** · **🌍 Io + esterno**
 
@@ -773,7 +749,7 @@
 
 ---
 
-### 61 · 129 · Gallery Immaginia dei prompt migliori, privata per impostazione predefinita — *chiesta da Marco il 12/8*
+### 59 · 129 · Gallery Immaginia dei prompt migliori, privata per impostazione predefinita — *chiesta da Marco il 12/8*
 
 **🟡 PARZIALE** · **🌍 Io + esterno**
 
@@ -783,13 +759,33 @@
 
 ---
 
-### 62 · 119 · Collaudare account/Community dopo la migrazione Admin — *chiesta da Marco il 12/8; migrazione verificata il 13/8*
+### 60 · 119 · Collaudare account/Community dopo la migrazione Admin — *chiesta da Marco il 12/8; migrazione verificata il 13/8*
 
 **🟡 PARZIALE** · **🤝 Io + Marco**
 
 **Prossimo passo:** Con la migrazione già applicata, provare in anteprima con due account ownership, salvataggio, nuova pubblicazione, ritiro, copia e revisioni; chiudere soltanto dopo il collaudo vivo.
 
 **Confine completo:** Il codice non equivale ancora alla funzione collaudata. Il pannello Admin mostra 85 voci applicate, comprese le strutture Planner/Community previste: non si chiede più di rieseguire la migrazione. Restano anteprima privata e due account reali per ownership, salvataggio, nuova pubblicazione, ritiro, copia e revisioni. Soltanto quel collaudo può chiudere la voce.
+
+---
+
+### 61 · 120 · Collaudare Salva, riapri e correggi sul cloud — *chiesta da Marco il 12/8; migrazione verificata il 13/8*
+
+**🟡 PARZIALE** · **🤝 Io + Marco**
+
+**Prossimo passo:** Con la migrazione già applicata, provare con due account salvataggio, riapertura, conflitto fra schede, quote 3/50/250, recupero e PDF identico dopo riapertura.
+
+**Confine completo:** Il prodotto è implementato nel codice e lo schema è applicato: documento versionato, snapshot tema, locale/cloud, recupero, revisioni, Apri/Rinomina/Duplica/Cestino/Ripristina e PDF identico dopo riapertura. Restano due account reali, conflitto fra due schede, quote 3/50/250 e recupero. Non dichiarare il collaudo completo prima di quelle prove.
+
+---
+
+### 62 · 121 · Collaudare font Unicode e preflight KDP sul runtime finale — *chiesta da Marco il 12/8*
+
+**🟡 PARZIALE** · **🤖 Io**
+
+**Prossimo passo:** Misurare su anteprima Vercel il pacchetto font da circa 52 MiB e il picco memoria Unicode/456; poi fare una prova di stampa. PDF/X e CMYK restano fuori dal confine attuale.
+
+**Confine completo:** Core implementato: sette famiglie Noto TTF/OFL verificate coprono latino, greco, cirillico, arabo, cinese SC/TC, giapponese e coreano; fallback di stile controllato, font incorporati, preflight su pagine, trim/bleed, safe area, gutter, link e glifi. I font statici pesano circa 52 MiB; un PDF Unicode da 456 pagine ha toccato circa 476 MiB nel banco locale. Restano benchmark nell'anteprima Vercel e prova di stampa. PDF/X, CMYK e crocini restano futuri e non sono una promessa corrente.
 
 ---
 
@@ -805,27 +801,7 @@
 
 ---
 
-### 64 · 120 · Collaudare Salva, riapri e correggi sul cloud — *chiesta da Marco il 12/8; migrazione verificata il 13/8*
-
-**🟡 PARZIALE** · **🤝 Io + Marco**
-
-**Prossimo passo:** Con la migrazione già applicata, provare con due account salvataggio, riapertura, conflitto fra schede, quote 3/50/250, recupero e PDF identico dopo riapertura.
-
-**Confine completo:** Il prodotto è implementato nel codice e lo schema è applicato: documento versionato, snapshot tema, locale/cloud, recupero, revisioni, Apri/Rinomina/Duplica/Cestino/Ripristina e PDF identico dopo riapertura. Restano due account reali, conflitto fra due schede, quote 3/50/250 e recupero. Non dichiarare il collaudo completo prima di quelle prove.
-
----
-
-### 65 · 121 · Collaudare font Unicode e preflight KDP sul runtime finale — *chiesta da Marco il 12/8*
-
-**🟡 PARZIALE** · **🤖 Io**
-
-**Prossimo passo:** Misurare su anteprima Vercel il pacchetto font da circa 52 MiB e il picco memoria Unicode/456; poi fare una prova di stampa. PDF/X e CMYK restano fuori dal confine attuale.
-
-**Confine completo:** Core implementato: sette famiglie Noto TTF/OFL verificate coprono latino, greco, cirillico, arabo, cinese SC/TC, giapponese e coreano; fallback di stile controllato, font incorporati, preflight su pagine, trim/bleed, safe area, gutter, link e glifi. I font statici pesano circa 52 MiB; un PDF Unicode da 456 pagine ha toccato circa 476 MiB nel banco locale. Restano benchmark nell'anteprima Vercel e prova di stampa. PDF/X, CMYK e crocini restano futuri e non sono una promessa corrente.
-
----
-
-### 66 · 122 · Chiudere i test automatici lunghi e Community autenticata — *chiesta da Marco il 12/8*
+### 64 · 122 · Chiudere i test automatici lunghi e Community autenticata — *chiesta da Marco il 12/8*
 
 **🟡 PARZIALE** · **🤖 Io**
 
@@ -835,7 +811,7 @@
 
 ---
 
-### 67 · 123 · Completare calendario internazionale e fonti Pro — *chiesta da Marco il 12/8; ampliata con Google, calendari lunari, sport e feste locali*
+### 65 · 123 · Completare calendario internazionale e fonti Pro — *chiesta da Marco il 12/8; ampliata con Google, calendari lunari, sport e feste locali*
 
 **🟡 PARZIALE** · **🤖 Io**
 
@@ -845,13 +821,33 @@
 
 ---
 
-### 68 · 126 · Import/export temi e riconciliazione offline — *chiesta da Marco il 12/8*
+### 66 · 126 · Import/export temi e riconciliazione offline — *chiesta da Marco il 12/8*
 
 **🟡 PARZIALE** · **🤖 Io**
 
 **Prossimo passo:** Esporre Importa/Esporta tema con anteprima, backup, migrazione di schema e scelta esplicita nei conflitti fra copia locale e cloud.
 
 **Confine completo:** Le funzioni pure esistono ma non hanno interfaccia. Servono Esporta JSON, Importa con anteprima e conferma, backup prima di replace, migrazioni di schema, recupero delle voci sane, conflitti locale/cloud espliciti e scelta fra le due revisioni senza perdere la bozza. Il trasferimento manuale di un tema personale può restare Gratis; sync multi-dispositivo, cronologia e riconciliazione automatica sono capacità Pro.
+
+---
+
+### 67 · 127 · Far crescere il catalogo Planner senza perdere provenienza — *chiesto da Marco il 12/8*
+
+**🟡 PARZIALE** · **🤖 Io**
+
+**Prossimo passo:** Aggiungere gestione Admin/versionata, traduzioni, ricerca e nuove collezioni licenziate al catalogo built-in già funzionante.
+
+**Confine completo:** Catalogo built-in consegnato: 4 planner, 4 tracker, 5 carte, 3 pattern e 4 temi premium con anteprime PDF vere, compatibilità profilo/formato, piano minimo e provenienza; le dieci famiglie storiche restano Gratis. Restano catalogo dinamico/Admin, revisioni pubblicate, ricerca più ricca, traduzioni editoriali e nuove collezioni con licenza verificata.
+
+---
+
+### 68 · 128 · Chiudere livello commerciale e prodotto Planner futuro — *chiesta da Marco il 12/8*
+
+**🟡 PARZIALE** · **🤖 Io**
+
+**Prossimo passo:** Definire con Marco e un legale licenza commerciale e seller kit; soltanto dopo progettare nome, SKU, prezzi, checkout, SSO, sconto Pro e accesso Ultra del prodotto separato.
+
+**Confine completo:** Già funzionanti nel codice: Pagina viva con URL/QR stabile, proposta AI con conferma, e ZIP Etsy dichiarato bozza. Non ancora consegnati: licenza commerciale e diritti sui file, listing/seller kit definitivo, varianti in serie, app Planner separata, nome/dominio, SKU, listino, checkout, SSO, percentuale di sconto Pro e accesso Ultra. Nessuna di queste condizioni va inventata nel codice. Il core deve restare condiviso, non un fork divergente. L'export account è autenticato e ricalcola firma/piano sul server; tuttavia la protezione premium non è DRM contro una quasi-copia ricostruita a mano, finché gli snapshot premium non restano opachi sul server.
 
 ---
 
@@ -867,27 +863,7 @@
 
 ---
 
-### 70 · 127 · Far crescere il catalogo Planner senza perdere provenienza — *chiesto da Marco il 12/8*
-
-**🟡 PARZIALE** · **🤖 Io**
-
-**Prossimo passo:** Aggiungere gestione Admin/versionata, traduzioni, ricerca e nuove collezioni licenziate al catalogo built-in già funzionante.
-
-**Confine completo:** Catalogo built-in consegnato: 4 planner, 4 tracker, 5 carte, 3 pattern e 4 temi premium con anteprime PDF vere, compatibilità profilo/formato, piano minimo e provenienza; le dieci famiglie storiche restano Gratis. Restano catalogo dinamico/Admin, revisioni pubblicate, ricerca più ricca, traduzioni editoriali e nuove collezioni con licenza verificata.
-
----
-
-### 71 · 128 · Chiudere livello commerciale e prodotto Planner futuro — *chiesta da Marco il 12/8*
-
-**🟡 PARZIALE** · **🤖 Io**
-
-**Prossimo passo:** Definire con Marco e un legale licenza commerciale e seller kit; soltanto dopo progettare nome, SKU, prezzi, checkout, SSO, sconto Pro e accesso Ultra del prodotto separato.
-
-**Confine completo:** Già funzionanti nel codice: Pagina viva con URL/QR stabile, proposta AI con conferma, e ZIP Etsy dichiarato bozza. Non ancora consegnati: licenza commerciale e diritti sui file, listing/seller kit definitivo, varianti in serie, app Planner separata, nome/dominio, SKU, listino, checkout, SSO, percentuale di sconto Pro e accesso Ultra. Nessuna di queste condizioni va inventata nel codice. Il core deve restare condiviso, non un fork divergente. L'export account è autenticato e ricalcola firma/piano sul server; tuttavia la protezione premium non è DRM contro una quasi-copia ricostruita a mano, finché gli snapshot premium non restano opachi sul server.
-
----
-
-### 72 · 112 · Ritocco del ritratto, e gli effetti «cartone» — *proposta mia, dall'analisi di PaddleGAN chiesta da Marco il 12/8 · da studiare*
+### 70 · 112 · Ritocco del ritratto, e gli effetti «cartone» — *proposta mia, dall'analisi di PaddleGAN chiesta da Marco il 12/8 · da studiare*
 
 **🟡 PARZIALE** · **🌍 Io + esterno**
 
@@ -897,7 +873,7 @@
 
 ---
 
-### 73 · 113 · Il pennello dice cosa vuole, non solo dove — *proposta mia, dall'analisi di MagicQuill chiesta da Marco il 12/8*
+### 71 · 113 · Il pennello dice cosa vuole, non solo dove — *proposta mia, dall'analisi di MagicQuill chiesta da Marco il 12/8*
 
 **🟡 PARZIALE** · **🤖 Io**
 
@@ -907,7 +883,7 @@
 
 ---
 
-### 74 · 142 · Template professionali, community e contributori — *recuperata e riconciliata il 16/8*
+### 72 · 142 · Template professionali, community e contributori — *recuperata e riconciliata il 16/8*
 
 **🟡 PARZIALE** · **🤖 Io**
 
@@ -917,7 +893,7 @@
 
 ---
 
-### 75 · 144 · Sei difetti di navigazione e scrittura nell'editor — *recuperata e riconciliata il 16/8*
+### 73 · 144 · Sei difetti di navigazione e scrittura nell'editor — *recuperata e riconciliata il 16/8*
 
 **🟡 PARZIALE** · **🤖 Io**
 
@@ -927,7 +903,7 @@
 
 ---
 
-### 76 · 148 · Magic Start — dal foglio bianco a una prima proposta — *recuperata e riconciliata il 16/8*
+### 74 · 148 · Magic Start — dal foglio bianco a una prima proposta — *recuperata e riconciliata il 16/8*
 
 **🟡 PARZIALE** · **🤖 Io**
 
@@ -937,7 +913,7 @@
 
 ---
 
-### 77 · 149 · Style/Remix — stile riusabile e remix con provenienza — *recuperata e riconciliata il 16/8*
+### 75 · 149 · Style/Remix — stile riusabile e remix con provenienza — *recuperata e riconciliata il 16/8*
 
 **🟡 PARZIALE** · **🤖 Io**
 
@@ -947,7 +923,7 @@
 
 ---
 
-### 78 · 150 · Memories — raccolte di ricordi private per impostazione — *recuperata e riconciliata il 16/8*
+### 76 · 150 · Memories — raccolte di ricordi private per impostazione — *recuperata e riconciliata il 16/8*
 
 **🟡 PARZIALE** · **🤖 Io**
 
@@ -957,13 +933,33 @@
 
 ---
 
-### 79 · 151 · Collaborative Book — un libro a più mani in tempo reale — *recuperata e riconciliata il 16/8*
+### 77 · 151 · Collaborative Book — un libro a più mani in tempo reale — *recuperata e riconciliata il 16/8*
 
 **🟡 PARZIALE** · **🤖 Io**
 
 **Prossimo passo:** Cosa manca: un Collaborative Book con presenza, ruoli e permessi, e convergenza CRDT senza perdite su pagine, testo e immagini.
 
 **Confine completo:** Stato: 🟡 PARZIALE — prima tranche consegnata il 17/8 (81504de4): libro-collaborativo.ts, convergenza a unione con ordine stabile e permessi respinti alla fonte, 5/5; restano il trasporto (voce 134), la presenza e la prova a due sessioni vere. Tipi: ✨ nuova implementazione · 🔧 miglioramento tecnico. Cosa esiste: documenti e revisioni sul cloud, ma senza modifica simultanea di un libro. Cosa manca: un Collaborative Book con presenza, ruoli e permessi, e convergenza CRDT senza perdite su pagine, testo e immagini. Confine: si appoggia al motore di collaborazione simultanea; non si costruisce un secondo trasporto. Criteri di accettazione: due sessioni sullo stesso libro convergono; permessi rispettati; riconnessione senza perdite; conflitti risolti in modo prevedibile; privacy e sicurezza dei contenuti. Dipendenze/licenze: confronto fra trasporto gestito e VPS su costi e affidabilità; confini delle dipendenze verificati. Prove: controprova di convergenza e di riconnessione. Collegamenti: #134 (collaborazione simultanea come Google Docs e Canva) è il motore condiviso; si integra con #136 (PhotoBook) e #150 (Memories) senza duplicarne le funzioni.
+
+---
+
+### 78 · 152 · Riflusso intelligente del formato — *recuperata e riconciliata il 16/8*
+
+**🟡 PARZIALE** · **🤖 Io**
+
+**Prossimo passo:** Cosa manca: un riflusso intelligente che, cambiando formato o dimensione, ricolloca testo e blocchi rispettando gerarchia, zone ammesse, densità e limiti di testo, senza sovrapposizioni né testo tagliato.
+
+**Confine completo:** Stato: 🟡 PARZIALE — prima tranche consegnata il 17/8 (3a460e1a): riflusso-formato.ts, testo rimestato e immagini ripakcate a griglia senza sovrapposizioni, undo unico, 7/7; restano l'aggancio al cambio formato dell'editor e le prove sui formati veri. Tipi: 🔧 miglioramento tecnico · 🎨 miglioramento grafico/UX. Cosa esiste: i formati e i preset ci sono, ma il cambio di formato non ridispone il contenuto. Cosa manca: un riflusso intelligente che, cambiando formato o dimensione, ricolloca testo e blocchi rispettando gerarchia, zone ammesse, densità e limiti di testo, senza sovrapposizioni né testo tagliato. Confine: deterministico e reversibile; nessuna rasterizzazione. Criteri di accettazione: i casi estremi — testo lungo, molte immagini, formati verticali e orizzontali — restano leggibili; undo unico; accessibile. Dipendenze/licenze: nessuna dipendenza nuova. Prove: controprove che riempiono i casi estremi e verificano l assenza di sovrapposizioni. Collegamenti: condivide la grammatica di zone e densità con #142 (template) e #141; senza duplicarne le funzioni.
+
+---
+
+### 79 · 153 · AI canvas — una tela che collabora alla composizione — *recuperata e riconciliata il 16/8*
+
+**🟡 PARZIALE** · **🤖 Io**
+
+**Prossimo passo:** Cosa manca: un AI canvas dove l assistente propone, sistema e completa la composizione mantenendo livelli veri — titolo, sottotitolo, pulsante e logo non si cuociono nell immagine.
+
+**Confine completo:** Stato: 🟡 PARZIALE — prima tranche consegnata il 17/8 (9d669d42): ai-canvas.ts, l'assistente propone a livelli veri, la persona conferma, undo unico e costo zero, 6/6; restano l'assistente in pagina e il confronto prima/dopo visivo. Tipi: ✨ nuova implementazione · 🎨 miglioramento grafico/UX. Cosa esiste: generazione AI di immagini e strumenti di editing separati. Cosa manca: un AI canvas dove l assistente propone, sistema e completa la composizione mantenendo livelli veri — titolo, sottotitolo, pulsante e logo non si cuociono nell immagine. Confine: l assistente propone, la persona conferma; bellezza e piacere d uso sono requisiti; nessuna anteprima che poi esce diversa. Criteri di accettazione: ogni suggerimento è modificabile e reversibile; confronto prima/dopo integrato; accessibile da tastiera e gesto; tetti di spesa rispettati. Dipendenze/licenze: riusa i motori già collegati con i loro costi; nessuna dipendenza nuova senza verifica commerciale. Prove: controprova che i livelli restano separati e che l undo è unico. Collegamenti: #114 (confronto prima e dopo) è il gesto condiviso; #148 (Magic Start) è l ingresso; #12 e #15 per hero a livelli; senza duplicarne le funzioni.
 
 ---
 
@@ -979,27 +975,7 @@
 
 ---
 
-### 81 · 152 · Riflusso intelligente del formato — *recuperata e riconciliata il 16/8*
-
-**🟡 PARZIALE** · **🤖 Io**
-
-**Prossimo passo:** Cosa manca: un riflusso intelligente che, cambiando formato o dimensione, ricolloca testo e blocchi rispettando gerarchia, zone ammesse, densità e limiti di testo, senza sovrapposizioni né testo tagliato.
-
-**Confine completo:** Stato: 🟡 PARZIALE — prima tranche consegnata il 17/8 (3a460e1a): riflusso-formato.ts, testo rimestato e immagini ripakcate a griglia senza sovrapposizioni, undo unico, 7/7; restano l'aggancio al cambio formato dell'editor e le prove sui formati veri. Tipi: 🔧 miglioramento tecnico · 🎨 miglioramento grafico/UX. Cosa esiste: i formati e i preset ci sono, ma il cambio di formato non ridispone il contenuto. Cosa manca: un riflusso intelligente che, cambiando formato o dimensione, ricolloca testo e blocchi rispettando gerarchia, zone ammesse, densità e limiti di testo, senza sovrapposizioni né testo tagliato. Confine: deterministico e reversibile; nessuna rasterizzazione. Criteri di accettazione: i casi estremi — testo lungo, molte immagini, formati verticali e orizzontali — restano leggibili; undo unico; accessibile. Dipendenze/licenze: nessuna dipendenza nuova. Prove: controprove che riempiono i casi estremi e verificano l assenza di sovrapposizioni. Collegamenti: condivide la grammatica di zone e densità con #142 (template) e #141; senza duplicarne le funzioni.
-
----
-
-### 82 · 153 · AI canvas — una tela che collabora alla composizione — *recuperata e riconciliata il 16/8*
-
-**🟡 PARZIALE** · **🤖 Io**
-
-**Prossimo passo:** Cosa manca: un AI canvas dove l assistente propone, sistema e completa la composizione mantenendo livelli veri — titolo, sottotitolo, pulsante e logo non si cuociono nell immagine.
-
-**Confine completo:** Stato: 🟡 PARZIALE — prima tranche consegnata il 17/8 (9d669d42): ai-canvas.ts, l'assistente propone a livelli veri, la persona conferma, undo unico e costo zero, 6/6; restano l'assistente in pagina e il confronto prima/dopo visivo. Tipi: ✨ nuova implementazione · 🎨 miglioramento grafico/UX. Cosa esiste: generazione AI di immagini e strumenti di editing separati. Cosa manca: un AI canvas dove l assistente propone, sistema e completa la composizione mantenendo livelli veri — titolo, sottotitolo, pulsante e logo non si cuociono nell immagine. Confine: l assistente propone, la persona conferma; bellezza e piacere d uso sono requisiti; nessuna anteprima che poi esce diversa. Criteri di accettazione: ogni suggerimento è modificabile e reversibile; confronto prima/dopo integrato; accessibile da tastiera e gesto; tetti di spesa rispettati. Dipendenze/licenze: riusa i motori già collegati con i loro costi; nessuna dipendenza nuova senza verifica commerciale. Prove: controprova che i livelli restano separati e che l undo è unico. Collegamenti: #114 (confronto prima e dopo) è il gesto condiviso; #148 (Magic Start) è l ingresso; #12 e #15 per hero a livelli; senza duplicarne le funzioni.
-
----
-
-### 83 · 154 · Tabelle — *DIREZIONE da Marco 17/8: «yft-design: si prendono gli algoritmi, non i template cinesi». Licenze verificate prima di prendere.* — *recuperata e riconciliata il 16/8*
+### 81 · 154 · Tabelle — *DIREZIONE da Marco 17/8: «yft-design: si prendono gli algoritmi, non i template cinesi». Licenze verificate prima di prendere.* — *recuperata e riconciliata il 16/8*
 
 **🟡 PARZIALE** · **🤖 Io**
 
@@ -1009,7 +985,7 @@
 
 ---
 
-### 84 · 155 · Strumenti — *DIREZIONE da Marco 17/8: «yft-design: si prendono gli algoritmi, non i template cinesi». Licenze verificate prima di prendere.* — *recuperata e riconciliata il 16/8*
+### 82 · 155 · Strumenti — *DIREZIONE da Marco 17/8: «yft-design: si prendono gli algoritmi, non i template cinesi». Licenze verificate prima di prendere.* — *recuperata e riconciliata il 16/8*
 
 **🟡 PARZIALE** · **🤖 Io**
 
@@ -1019,7 +995,7 @@
 
 ---
 
-### 85 · 156 · Traduzione completa dell'immagine — *recuperata e riconciliata il 16/8*
+### 83 · 156 · Traduzione completa dell'immagine — *recuperata e riconciliata il 16/8*
 
 **🟡 PARZIALE** · **🤖 Io**
 
@@ -1029,13 +1005,33 @@
 
 ---
 
-### 86 · 160 · Importare un audio — *perimetro DECISO da Marco il 17/8: «prima #160 (audio nell'editor), poi #159 (video)»*
+### 84 · 160 · Importare un audio — *perimetro DECISO da Marco il 17/8: «prima #160 (audio nell'editor), poi #159 (video)»*
 
 **🟡 PARZIALE** · **🤖 Io**
 
 **Prossimo passo:** Con «anche nell'editor» la voce resta autonoma.
 
 **Confine completo:** L'audio entra nell'editor grafico. Con «anche nell'editor» la voce resta autonoma. Superficie nuova: nessun ingresso audio nell'editor grafico oggi.
+
+---
+
+### 85 · 162 · I numeri dei limiti AI, decisi — *decisi da Marco il 17/8*
+
+**🔴 NON INIZIATA** · **🤖 Io**
+
+**Prossimo passo:** Portare l'Ultra da 1.500 a 1.200 al mese ovunque sia scritto, costruire il tetto giornaliero che oggi non esiste (circa 5 Free, 25 Pro, nessuno per Ultra) e spostare l'anti-raffica dall'indirizzo di rete alla persona. In pubblico si dichiara solo il mese, scritto «fino a»; il numero giornaliero va nelle condizioni d'uso e nel messaggio del blocco, e il conto interno si tiene a crediti. Poi le quattro leve: messaggio del blocco che vende, ricarica una-tantum, primo muro sbloccabile una volta sola, rollover al 20%.
+
+**Confine completo:** Stato: 🔴 NON INIZIATA. Tipi: ✨ nuova implementazione · 🔧 miglioramento tecnico. I numeri, approvati da Marco il 17/8 e non più da discutere: Free 40 al mese e circa 5 al giorno — il muro si incontra presto, ed è voluto; Pro 400 al mese e 25 al giorno, e il 25 è deciso da lui perché è la leva che porta a Ultra; Ultra 1.200 al mese e nessun tetto giornaliero, il tetto è solo mensile. In più un anti-raffica a 15 minuti, per utente e per piano. ⚠️ Il 1.200 è un numero che Marco ha ABBASSATO il 17/8, dopo la prima stesura di questa voce: diceva 1.500, ed è ancora 1.500 nel codice e su due superfici pubbliche. Quindi la voce non si chiude senza averlo cambiato in tutti i posti che lo scrivono, misurati il 17/8: aiMese: 1_500 in src/features/prezzi/listino.ts (riga 118, l'unico che conta davvero), i due commenti che ne derivano il costo nello stesso file (righe 97 e 340), la stessa derivazione in src/features/storage/capacita.ts, la riga di vendita «1.500 operazioni AI al mese: quasi quattro volte il Pro» in src/features/prezzi/prezzi.ts — che con 1.200 diventa tre volte, quindi non basta sostituire la cifra, cambia la frase — la riga dell'Ultra non acquistabile su /prezzi e il commento del cancello in scripts/check-roadmap-consistency.mjs. ⚠️ Il 17/8 non sono stati cambiati, ed è una scelta scritta: questa voce è una registrazione, mentre quei file sono il listino che alimenta la pagina pubblica dei prezzi e un cancello che la sorveglia; farli passare dentro un commit di documenti significherebbe cambiare il listino senza che nessuno lo veda nel messaggio. Si cambiano quando la voce si apre, in un commit che si chiama così. Cosa esiste oggi, misurato il 17/8: il tetto mensile c'è, ma non è più tutto giusto (aiMese = 40 / 400 / 1.500 in src/features/prezzi/listino.ts): Free e Pro sono i numeri decisi, l'Ultra è rimasto al numero vecchio e va portato a 1.200; il tetto giornaliero non esiste, in nessun piano, e QuotePiano in src/lib/server/limiti-piani.ts non ha un campo per contenerlo; l'anti-raffica esiste ma è 8 ogni 15 minuti per indirizzo di rete (ai:${scope}:${ip} in src/app/api/[[...route]]/ai.ts, finestra da RITMO_GENERAZIONE in src/lib/image-prompt.ts), quindi due persone dietro la stessa rete si rubano la finestra a vicenda e una sola persona con due reti ne ha due. Cosa manca: il campo giornaliero nelle quote e nelle sovrascritture dell'Admin; il conteggio per giorno accanto a quello per mese; l'anti-raffica agganciata all'utente invece che all'indirizzo, con il numero che cambia per piano. ⚠️ Il verso per-piano dell'anti-raffica è già stato lasciato aperto dalla voce #96: ci si collega, non si riapre quella voce. In pubblico si dichiara SOLO il mese *(Marco, 17/8: «anche noi pubblichiamo solo i limiti mensili»)*. I tetti giornalieri restano interni: servono contro lo spam, non sono un argomento di vendita, e metterli in vetrina fa sembrare piccolo un piano che piccolo non è. Quindi sulle superfici pubbliche — roadmap, prezzi, confronto — si scrive fino a 40 / 400 / 1.200 al mese e nient'altro; e si scrive «fino a», non «hai», perché è un tetto, non una dotazione che qualcuno ti deve. La riga della roadmap pubblica è già stata riscritta così il 17/8 (src/app/(marketing)/roadmap/page.tsx), titolo compreso: diceva «al giorno» e adesso dice «ogni mese». ⚠️ MA un limite che non è scritto da nessuna parte è un limite occulto, e questo va coperto — non è una riserva sulla decisione di Marco, è il modo di eseguirla senza lasciare un fianco. In Europa una clausola che l'utente non ha potuto conoscere prima è attaccabile, e prima ancora della legge c'è il fatto concreto: un Pro che sbatte contro il muro al venticinquesimo tentativo senza sapere che esiste un muro non scrive un ticket, scrive una recensione. Le tre righe, e sono un criterio di chiusura di questa voce: (1) il numero giornaliero non è un titolo della roadmap pubblica né una riga del listino — corretto, ed è ciò che Marco ha deciso; (2) ma è scritto nelle condizioni d'uso e nelle FAQ, col numero, dichiarato per quello che è — un limite di sicurezza contro gli abusi, non una quota commerciale; (3) e il messaggio del blocco, quando scatta, lo dice in chiaro: quant'è il limite, perché esiste, quando si sblocca. Le tre cose insieme sono il confine fra «non lo pubblicizziamo» e «non te lo diciamo»: la prima è una scelta di vendita legittima, la seconda è un contenzioso. Il testo delle condizioni d'uso passa dalla #130, che è dove vive il patto legale, e non se ne apre un secondo. Si contano CREDITI, non generazioni *(deciso il 17/8)*. Oggi «40, 400, 1.200» significa «40, 400, 1.200 immagini», e finché l'unica cosa che si genera è un'immagine la bugia non si vede. Il giorno del video si vede tutta: una generazione video costa dalle 10 alle 20 volte un'immagine, quindi o si rimangia il numero pubblicato — che è il modo più veloce di perdere la fiducia di chi ha appena pagato — oppure si regala capacità che costa denaro vero. La forma decisa: dentro si conta a peso per funzione (crediti — un'immagine ne pesa uno, una generazione video pesa quello che costa, e il peso è dichiarato in un posto solo), fuori si dichiara un numero di immagini «fino a», che è la moneta che il cliente capisce. Non è furbizia: è esattamente ciò che fa Canva, ed è l'unico modo di aggiungere funzioni costose senza rimangiarsi un numero già promesso. ⚠️ Il conto in crediti va costruito adesso, non il giorno del video, perché convertire all'indietro dei contatori già pieni di «generazioni» significa decidere retroattivamente quanto valeva ciò che la gente ha già consumato. Rifiutati da Marco il 17/8, col motivo, perché fra sei mesi si deve poter sapere perché NON si sono fatti: i limiti settimanali sono rifiutati — una terza finestra fra il giorno e il mese non cambia il comportamento di nessuno e aggiunge un numero da spiegare in tre posti (il pannello, la fattura e il messaggio di blocco); la finestra da 5 ore è rifiutata — è un limite pensato per difendersi da un abuso che oggi non abbiamo misurato, mentre l'anti-raffica a 15 minuti copre già la raffica e il tetto giornaliero copre già la giornata. La finestra da 5 ore si riapre quando i dati mostreranno un abuso che sfugge a quei due, non prima. Le quattro leve commerciali, che fanno parte della voce e non sono un contorno: (1) il messaggio del blocco vende — dice quanto manca, quando si ricarica e cosa costerebbe non aspettare, perché un muro muto fa solo andare via; (2) ricarica una-tantum: si comprano 50 generazioni senza cambiare piano, per chi ha una scadenza e non un abbonamento; (3) il primo muro si sblocca gratis una volta sola — chi lo prova capisce cosa perde, e il regalo si dà quando insegna qualcosa; (4) rollover limitato: al massimo il 20% del non usato passa al mese dopo, e solo sui piani a pagamento — il non usato che scade è una promessa rotta, il rollover infinito è un regalo che non finisce mai. Criteri di accettazione: i sei numeri sono in un posto solo e ogni superficie li deriva, pagina di confronto compresa; il tetto giornaliero blocca davvero al 5° e al 25° tentativo del giorno e si libera a mezzanotte dichiarata; l'Ultra non incontra nessun tetto giornaliero; l'anti-raffica conta la persona, e due persone sulla stessa rete non si tolgono la finestra; il messaggio del blocco porta le quattro informazioni della leva 1; il rollover non supera mai il 20% e non tocca il piano Free. E i sei criteri che nascono dalle decisioni del pomeriggio del 17/8: l'Ultra dice 1.200 su ogni superficie e la stringa «1.500» non sopravvive in nessun file che parli di operazioni AI; nessuna superficie pubblica mostra un numero giornaliero; ogni superficie pubblica scrive «fino a» e mai «hai»; le condizioni d'uso contengono il numero giornaliero, chiamato limite di sicurezza contro gli abusi; il messaggio del blocco dice quant'è, perché esiste e quando si sblocca — e queste tre informazioni si leggono davvero, non si contano gli elementi; il contatore interno è a crediti, con il peso di ogni funzione dichiarato in un posto solo, mentre la superficie pubblica continua a parlare di immagini. Dipendenze/licenze: nessuna dipendenza nuova; la ricarica una-tantum passa da Stripe, quindi non si accende prima degli otto prezzi. Prove: unitarie sul conteggio giornaliero, sul rollover al 20% e sulla conversione crediti→immagini dichiarata; una controprova in browser che incontra il muro e legge le quattro informazioni nel messaggio — non l'esistenza del messaggio; e un cancello che cerca i numeri giornalieri sulle pagine pubbliche e diventa rosso se ricompaiono, perché quella riga è già stata scritta una volta e riscritta il giorno dopo: ciò che è successo una volta ricapita. Collegamenti: #133 (limiti governati dall'Admin) è la pagina che li mostrerà e li cambierà senza deploy; #96 ha già spento la bugia «8 al minuto» e ha lasciato aperto il verso per-piano; #161 decide chi può alzare questi numeri per una singola persona; #100, #101 e #102 sono i prezzi a cui la leva 2 si appoggia.
+
+---
+
+### 86 · 161 · Chi può regalare quota AI, e chi no — *decisa da Marco il 17/8*
+
+**🔴 NON INIZIATA** · **🤖 Io**
+
+**Prossimo passo:** Separare nel server i due poteri: l'admin frena o sospende, solo il superuser aumenta la quota oltre il piano pagato. Il pulsante vietato si mostra disabilitato con la spiegazione, e ogni regalo entra nel registro della voce 133 con chi, quando, quanto e perche'.
+
+**Confine completo:** Stato: 🔴 NON INIZIATA. Tipi: 🔧 miglioramento tecnico · 🎨 miglioramento grafico/UX. La decisione, in una riga: regalare quota costa soldi veri all'azienda, quindi non è un potere amministrativo ma un potere di spesa — e i due si separano. Chi può cosa, deciso: *frenare o sospendere* i consumi di un utente lo può fare un admin, perché frenare non costa niente e serve subito quando qualcuno abusa; *aumentare la quota oltre il piano pagato* — cioè regalare — lo può fare soltanto il superuser, perché ogni unità regalata è una spesa che arriva a Marco. Cosa esiste oggi, misurato il 17/8: le quote per piano stanno in src/features/prezzi/listino.ts (aiMese = 40 / 400 / 1.500) e le sovrascritture dell'Admin in src/lib/server/limiti-piani.ts, che le salva nel registro delle impostazioni con versione, autore e istante. Ma quella sovrascrittura è per piano, non per persona, e non distingue chi frena da chi regala: chi apre la pagina dei limiti può alzare un numero e basta. La guardia che apre il pannello è allowAdminRead e quella riservata al capo è allowAdminSuper (src/lib/server/admin-auth.ts), quindi il verso da usare esiste già. Cosa manca: (a) la separazione dei due poteri nella guardia del server, non nell'interfaccia — un admin che chiama la rotta a mano deve prendere un rifiuto, perché un potere che vive solo dentro un pulsante non è un potere; (b) il regalo al singolo utente, che oggi non esiste in nessuna forma; (c) il registro del regalo con chi, quando, quanto e perché, agganciato al registro effettivo consegnato dalla voce #133 invece di aprirne un secondo. Il confine da non fingere completato: il pulsante che un admin non può usare si mostra disabilitato con la spiegazione accanto, non nascosto — un potere invisibile insegna che il pannello è incompleto, un potere spiegato insegna com'è fatta la casa; e il perché del regalo è obbligatorio, perché un regalo senza motivo scritto è denaro che esce senza nome. Criteri di accettazione: un admin vede il pulsante del regalo disabilitato e ne legge il motivo; il superuser regala e la quota di quella persona cambia davvero; la rotta rifiuta l'admin anche saltando l'interfaccia, con il codice vero dal server e non con un messaggio dipinto dal client; il registro conserva chi, quando, quanto e perché, e non si riscrive; frenare e sospendere restano possibili all'admin e finiscono nello stesso registro. Dipendenze/licenze: nessuna dipendenza nuova; riusa admin-auth.ts e il registro della #133. Prove: controprova in browser sui tre esiti — l'admin frena e riesce, l'admin regala e viene respinto, il superuser regala e la quota cambia — più una prova che colpisce la rotta senza passare dal pannello, perché è lì che si vede se la guardia è vera. Collegamenti: #133 (limiti governati dall'Admin e registro effettivo, già fusa) è la casa di questa regola e non se ne apre un'altra; #157 (nel pannello entrano admin e superuser) è la scala d'accesso su cui questa si appoggia; #162 decide i numeri che si regalano; #163 estende la stessa separazione dei poteri a tutti i ruoli.
 
 ---
 
@@ -1051,13 +1047,13 @@
 
 ---
 
-### 88 · 162 · I numeri dei limiti AI, decisi — *decisi da Marco il 17/8*
+### 88 · 163 · La scala dei ruoli, e la moderazione dei contenuti pubblici — *decisa da Marco il 17/8*
 
 **🔴 NON INIZIATA** · **🤖 Io**
 
-**Prossimo passo:** Portare l'Ultra da 1.500 a 1.200 al mese ovunque sia scritto, costruire il tetto giornaliero che oggi non esiste (circa 5 Free, 25 Pro, nessuno per Ultra) e spostare l'anti-raffica dall'indirizzo di rete alla persona. In pubblico si dichiara solo il mese, scritto «fino a»; il numero giornaliero va nelle condizioni d'uso e nel messaggio del blocco, e il conto interno si tiene a crediti. Poi le quattro leve: messaggio del blocco che vende, ricarica una-tantum, primo muro sbloccabile una volta sola, rollover al 20%.
+**Prossimo passo:** Aggiungere revisore e moderatore ai tre ruoli di oggi, scrivendo per ognuno anche cio' che NON puo' fare, e costruire coda delle segnalazioni, motivazione scritta, appello a una persona diversa e registro non riscrivibile. La notte e' decisa: si risponde la mattina e lo si dichiara, poi un sistema automatico propone e una persona decide, motiva e risponde ai ricorsi.
 
-**Confine completo:** Stato: 🔴 NON INIZIATA. Tipi: ✨ nuova implementazione · 🔧 miglioramento tecnico. I numeri, approvati da Marco il 17/8 e non più da discutere: Free 40 al mese e circa 5 al giorno — il muro si incontra presto, ed è voluto; Pro 400 al mese e 25 al giorno, e il 25 è deciso da lui perché è la leva che porta a Ultra; Ultra 1.200 al mese e nessun tetto giornaliero, il tetto è solo mensile. In più un anti-raffica a 15 minuti, per utente e per piano. ⚠️ Il 1.200 è un numero che Marco ha ABBASSATO il 17/8, dopo la prima stesura di questa voce: diceva 1.500, ed è ancora 1.500 nel codice e su due superfici pubbliche. Quindi la voce non si chiude senza averlo cambiato in tutti i posti che lo scrivono, misurati il 17/8: aiMese: 1_500 in src/features/prezzi/listino.ts (riga 118, l'unico che conta davvero), i due commenti che ne derivano il costo nello stesso file (righe 97 e 340), la stessa derivazione in src/features/storage/capacita.ts, la riga di vendita «1.500 operazioni AI al mese: quasi quattro volte il Pro» in src/features/prezzi/prezzi.ts — che con 1.200 diventa tre volte, quindi non basta sostituire la cifra, cambia la frase — la riga dell'Ultra non acquistabile su /prezzi e il commento del cancello in scripts/check-roadmap-consistency.mjs. ⚠️ Il 17/8 non sono stati cambiati, ed è una scelta scritta: questa voce è una registrazione, mentre quei file sono il listino che alimenta la pagina pubblica dei prezzi e un cancello che la sorveglia; farli passare dentro un commit di documenti significherebbe cambiare il listino senza che nessuno lo veda nel messaggio. Si cambiano quando la voce si apre, in un commit che si chiama così. Cosa esiste oggi, misurato il 17/8: il tetto mensile c'è, ma non è più tutto giusto (aiMese = 40 / 400 / 1.500 in src/features/prezzi/listino.ts): Free e Pro sono i numeri decisi, l'Ultra è rimasto al numero vecchio e va portato a 1.200; il tetto giornaliero non esiste, in nessun piano, e QuotePiano in src/lib/server/limiti-piani.ts non ha un campo per contenerlo; l'anti-raffica esiste ma è 8 ogni 15 minuti per indirizzo di rete (ai:${scope}:${ip} in src/app/api/[[...route]]/ai.ts, finestra da RITMO_GENERAZIONE in src/lib/image-prompt.ts), quindi due persone dietro la stessa rete si rubano la finestra a vicenda e una sola persona con due reti ne ha due. Cosa manca: il campo giornaliero nelle quote e nelle sovrascritture dell'Admin; il conteggio per giorno accanto a quello per mese; l'anti-raffica agganciata all'utente invece che all'indirizzo, con il numero che cambia per piano. ⚠️ Il verso per-piano dell'anti-raffica è già stato lasciato aperto dalla voce #96: ci si collega, non si riapre quella voce. In pubblico si dichiara SOLO il mese *(Marco, 17/8: «anche noi pubblichiamo solo i limiti mensili»)*. I tetti giornalieri restano interni: servono contro lo spam, non sono un argomento di vendita, e metterli in vetrina fa sembrare piccolo un piano che piccolo non è. Quindi sulle superfici pubbliche — roadmap, prezzi, confronto — si scrive fino a 40 / 400 / 1.200 al mese e nient'altro; e si scrive «fino a», non «hai», perché è un tetto, non una dotazione che qualcuno ti deve. La riga della roadmap pubblica è già stata riscritta così il 17/8 (src/app/(marketing)/roadmap/page.tsx), titolo compreso: diceva «al giorno» e adesso dice «ogni mese». ⚠️ MA un limite che non è scritto da nessuna parte è un limite occulto, e questo va coperto — non è una riserva sulla decisione di Marco, è il modo di eseguirla senza lasciare un fianco. In Europa una clausola che l'utente non ha potuto conoscere prima è attaccabile, e prima ancora della legge c'è il fatto concreto: un Pro che sbatte contro il muro al venticinquesimo tentativo senza sapere che esiste un muro non scrive un ticket, scrive una recensione. Le tre righe, e sono un criterio di chiusura di questa voce: (1) il numero giornaliero non è un titolo della roadmap pubblica né una riga del listino — corretto, ed è ciò che Marco ha deciso; (2) ma è scritto nelle condizioni d'uso e nelle FAQ, col numero, dichiarato per quello che è — un limite di sicurezza contro gli abusi, non una quota commerciale; (3) e il messaggio del blocco, quando scatta, lo dice in chiaro: quant'è il limite, perché esiste, quando si sblocca. Le tre cose insieme sono il confine fra «non lo pubblicizziamo» e «non te lo diciamo»: la prima è una scelta di vendita legittima, la seconda è un contenzioso. Il testo delle condizioni d'uso passa dalla #130, che è dove vive il patto legale, e non se ne apre un secondo. Si contano CREDITI, non generazioni *(deciso il 17/8)*. Oggi «40, 400, 1.200» significa «40, 400, 1.200 immagini», e finché l'unica cosa che si genera è un'immagine la bugia non si vede. Il giorno del video si vede tutta: una generazione video costa dalle 10 alle 20 volte un'immagine, quindi o si rimangia il numero pubblicato — che è il modo più veloce di perdere la fiducia di chi ha appena pagato — oppure si regala capacità che costa denaro vero. La forma decisa: dentro si conta a peso per funzione (crediti — un'immagine ne pesa uno, una generazione video pesa quello che costa, e il peso è dichiarato in un posto solo), fuori si dichiara un numero di immagini «fino a», che è la moneta che il cliente capisce. Non è furbizia: è esattamente ciò che fa Canva, ed è l'unico modo di aggiungere funzioni costose senza rimangiarsi un numero già promesso. ⚠️ Il conto in crediti va costruito adesso, non il giorno del video, perché convertire all'indietro dei contatori già pieni di «generazioni» significa decidere retroattivamente quanto valeva ciò che la gente ha già consumato. Rifiutati da Marco il 17/8, col motivo, perché fra sei mesi si deve poter sapere perché NON si sono fatti: i limiti settimanali sono rifiutati — una terza finestra fra il giorno e il mese non cambia il comportamento di nessuno e aggiunge un numero da spiegare in tre posti (il pannello, la fattura e il messaggio di blocco); la finestra da 5 ore è rifiutata — è un limite pensato per difendersi da un abuso che oggi non abbiamo misurato, mentre l'anti-raffica a 15 minuti copre già la raffica e il tetto giornaliero copre già la giornata. La finestra da 5 ore si riapre quando i dati mostreranno un abuso che sfugge a quei due, non prima. Le quattro leve commerciali, che fanno parte della voce e non sono un contorno: (1) il messaggio del blocco vende — dice quanto manca, quando si ricarica e cosa costerebbe non aspettare, perché un muro muto fa solo andare via; (2) ricarica una-tantum: si comprano 50 generazioni senza cambiare piano, per chi ha una scadenza e non un abbonamento; (3) il primo muro si sblocca gratis una volta sola — chi lo prova capisce cosa perde, e il regalo si dà quando insegna qualcosa; (4) rollover limitato: al massimo il 20% del non usato passa al mese dopo, e solo sui piani a pagamento — il non usato che scade è una promessa rotta, il rollover infinito è un regalo che non finisce mai. Criteri di accettazione: i sei numeri sono in un posto solo e ogni superficie li deriva, pagina di confronto compresa; il tetto giornaliero blocca davvero al 5° e al 25° tentativo del giorno e si libera a mezzanotte dichiarata; l'Ultra non incontra nessun tetto giornaliero; l'anti-raffica conta la persona, e due persone sulla stessa rete non si tolgono la finestra; il messaggio del blocco porta le quattro informazioni della leva 1; il rollover non supera mai il 20% e non tocca il piano Free. E i sei criteri che nascono dalle decisioni del pomeriggio del 17/8: l'Ultra dice 1.200 su ogni superficie e la stringa «1.500» non sopravvive in nessun file che parli di operazioni AI; nessuna superficie pubblica mostra un numero giornaliero; ogni superficie pubblica scrive «fino a» e mai «hai»; le condizioni d'uso contengono il numero giornaliero, chiamato limite di sicurezza contro gli abusi; il messaggio del blocco dice quant'è, perché esiste e quando si sblocca — e queste tre informazioni si leggono davvero, non si contano gli elementi; il contatore interno è a crediti, con il peso di ogni funzione dichiarato in un posto solo, mentre la superficie pubblica continua a parlare di immagini. Dipendenze/licenze: nessuna dipendenza nuova; la ricarica una-tantum passa da Stripe, quindi non si accende prima degli otto prezzi. Prove: unitarie sul conteggio giornaliero, sul rollover al 20% e sulla conversione crediti→immagini dichiarata; una controprova in browser che incontra il muro e legge le quattro informazioni nel messaggio — non l'esistenza del messaggio; e un cancello che cerca i numeri giornalieri sulle pagine pubbliche e diventa rosso se ricompaiono, perché quella riga è già stata scritta una volta e riscritta il giorno dopo: ciò che è successo una volta ricapita. Collegamenti: #133 (limiti governati dall'Admin) è la pagina che li mostrerà e li cambierà senza deploy; #96 ha già spento la bugia «8 al minuto» e ha lasciato aperto il verso per-piano; #161 decide chi può alzare questi numeri per una singola persona; #100, #101 e #102 sono i prezzi a cui la leva 2 si appoggia.
+**Confine completo:** Stato: 🔴 NON INIZIATA. Tipi: ✨ nuova implementazione · 🔧 miglioramento tecnico. Parole di Marco, 17/8: «*per ora Admin sarò solo io, Gloria ed Eva, poi aggiungeremo dei ruoli, come revisore, moderatore e altri che devi studiare, perché dobbiamo seguire i social e vedere se la gente pubblica oscenità, o qualcosa che va contro le nostre regole*». Cosa esiste oggi, misurato il 17/8: i ruoli sono tre — user, admin, superuser — e la regola vive in un posto solo (src/lib/server/admin-auth.ts); nessuno dei tre è fatto per moderare, quindi oggi chi guarda un contenuto segnalato è la stessa persona che vede le email di tutti e il contenuto di qualunque progetto. La scala decisa, dal meno al più potente, e per ognuno anche ciò che NON può fare — perché è la metà che conta: utente — può pubblicare, segnalare un contenuto altrui, chiedere la revisione di una decisione che lo riguarda; non può vedere le segnalazioni degli altri né sapere chi lo ha segnalato. revisore — vede la coda dei contenuti segnalati e propone un esito (lascia, nascondi, rimuovi), sempre con la motivazione scritta; non può eseguire nulla da solo, non vede l'email né i dati di fatturazione dell'autore, non chiude un appello. moderatore — esegue le azioni sui contenuti (nascondi, rimuovi, limita la visibilità, sospende un profilo a tempo), decide gli appelli di primo grado, e ogni sua azione nasce con la motivazione scritta; non può toccare piani, quote, rimborsi o prezzi, non può cancellare o riscrivere il registro delle decisioni, e non può moderare un contenuto proprio o di un profilo a cui è legato. admin — governa il prodotto e l'assistenza, frena o sospende i consumi (vedi #161), vede il pannello e i suoi dati; non può regalare quota oltre il piano pagato, non può darsi il grado di capo (claim-superuser è già chiusa dalla #157), non può cancellare le prove della moderazione. superuser — assegna i ruoli, regala quota, decide le eccezioni; non può far sparire una decisione dal registro: può aggiungere una riga che la ribalta, e la riga vecchia resta. Il principio, e non è una frase: separazione dei poteri — chi modera i contenuti non deve poter toccare i soldi, e chi tocca i soldi non deve poter cancellare le prove della moderazione. Un registro che chi comanda può riscrivere non è un registro: è un promemoria. La parte di legge, che in Europa non è opzionale (regolamento sui servizi digitali, DSA): (a) *segnalazione e azione* — un modo visibile per segnalare un contenuto, con conferma di ricezione e un esito; (b) *motivazione scritta* alla persona colpita — che cosa è stato tolto, in base a quale regola, chi lo ha deciso e come si contesta; (c) *diritto di appello* interno, gratuito, con un revisore diverso da chi ha deciso la prima volta; (d) un registro delle decisioni che non si può riscrivere, con l'istante, l'autore, la regola applicata e l'esito. Il confine da non fingere completato: i ruoli non si accendono senza la coda, la motivazione e l'appello — un moderatore senza appello è solo un potere in più; e nessuna azione di moderazione esiste se non lascia una riga nel registro. Criteri di accettazione: i cinque ruoli esistono nel codice in un posto solo; un revisore che tenta un'azione da moderatore prende un rifiuto dal server; un moderatore che tenta di cambiare un piano prende un rifiuto dal server; una rimozione produce la motivazione all'autore e la riga nel registro; l'appello arriva a una persona diversa; nessun ruolo, superuser compreso, riesce a cancellare una riga del registro; e per le due fasi decise il 17/8: il tempo di reazione notturno è scritto dove l'utente lo legge prima di segnalare, non nella risposta che arriva il giorno dopo; il registro tiene chi ha proposto e chi ha deciso in due campi distinti fin da subito, anche quando il proponente è una persona; e quando la fase 2 esisterà, una proposta automatica non produce nessun effetto finché una persona non la conferma. Dipendenze/licenze: nessuna dipendenza nuova; il testo delle regole e delle motivazioni va rivisto da un legale italiano insieme alla #130. Prove: controprova per ogni coppia ruolo/azione, comprese quelle negative (chi non può, non può) e chiamando le rotte senza passare dal pannello; una prova che il registro rifiuta la cancellazione; e una prova che una proposta non confermata lascia il contenuto visibile — cioè che l'automatico non esegue — perché è l'unica asserzione che distingue «propone» da «decide». ⚠️ La moderazione di notte: DECISA da Marco il 17/8 *(la domanda era «chi risponde alle 3 di notte quando qualcuno pubblica materiale illegale?», e la risposta adesso c'è).* Parole di Marco: «*Al momento rispondiamo la mattina, poi mettiamo un'AI che fa il nostro lavoro*». Sono due fasi, e vanno costruite tutte e due come sono state decise. Fase 1 — si risponde la mattina, e lo si DICHIARA. Non c'è turno di notte, non c'è reperibilità, la coda delle segnalazioni non sveglia nessuno: per un'azienda di tre persone è una scelta legittima, e diventa un difetto solo nel momento in cui la si lascia indovinare. Quindi il tempo di reazione notturno si scrive dove l'utente lo legge prima di segnalare — modulo di segnalazione, conferma di ricezione, condizioni d'uso — invece di essere promesso a voce e mancato. ⚠️ Il contenuto manifestamente illegale resta l'eccezione che non può aspettare il mattino: per quello serve almeno un recapito che arrivi davvero a una persona, e quale sia va deciso prima del primo caso, non durante. Fase 2 — un sistema automatico che PROPONE. Guarda la coda, classifica, propone l'esito e la motivazione, e fa il lavoro noioso di smistamento che oggi occupa la mattina di tre persone. Il vincolo, e non è negoziabile: l'automatico propone, non decide. La motivazione scritta resta, il ricorso resta, e una persona resta responsabile della decisione finale, col suo nome nel registro accanto a quello della proposta. ⚠️ È qui che si perde una causa: una cosa automatica che decide da sola, esegue, archivia e non ammette appello è precisamente ciò che il regolamento europeo sui servizi digitali non permette — l'uso di strumenti automatici va dichiarato e il ricorso deve arrivare a un essere umano. E la ragione pratica vale anche senza la legge: un filtro che sbaglia da solo cancella alle 3 di notte il lavoro di un cliente pagante, e la mattina non c'è una decisione da spiegare, c'è solo un danno da rimediare. Costruire la fase 1 con la coda e il registro giusti significa che la fase 2 si aggiunge come un proponente in più, senza riscrivere niente: se invece la fase 1 nasce senza il campo «chi ha proposto» distinto da «chi ha deciso», la fase 2 obbliga a rifarla. Collegamenti: #130 (patto legale e poteri sulle generazioni AI) ha già la ricerca primaria su DSA e servizi digitali e la scala da rifiuto a sospensione: la parte legale di questa voce si appoggia lì e non la riscrive; #157 ha già chiuso claim-superuser al solo superuser; #161 è la separazione contenuti/soldi applicata alla quota; #125 e #164 sono le superfici pubbliche che questa scala deve moderare.
 
 ---
 
@@ -1073,13 +1069,13 @@
 
 ---
 
-### 90 · 161 · Chi può regalare quota AI, e chi no — *decisa da Marco il 17/8*
+### 90 · 164 · Dal progetto al template, dal template alla comunità — *decisa da Marco il 17/8*
 
 **🔴 NON INIZIATA** · **🤖 Io**
 
-**Prossimo passo:** Separare nel server i due poteri: l'admin frena o sospende, solo il superuser aumenta la quota oltre il piano pagato. Il pulsante vietato si mostra disabilitato con la spiegazione, e ogni regalo entra nel registro della voce 133 con chi, quando, quanto e perche'.
+**Prossimo passo:** Costruire le tre porte — progetto, template, comunita' — con consenso separato, approvazione nostra e ritiro che non tocca le copie altrui. La visibilita' e' decisa: proposto, poi approvato e visibile a Pro e Ultra, poi eventualmente reso libero per tutti dal solo superuser, con ogni passaggio registrato e sempre reversibile.
 
-**Confine completo:** Stato: 🔴 NON INIZIATA. Tipi: 🔧 miglioramento tecnico · 🎨 miglioramento grafico/UX. La decisione, in una riga: regalare quota costa soldi veri all'azienda, quindi non è un potere amministrativo ma un potere di spesa — e i due si separano. Chi può cosa, deciso: *frenare o sospendere* i consumi di un utente lo può fare un admin, perché frenare non costa niente e serve subito quando qualcuno abusa; *aumentare la quota oltre il piano pagato* — cioè regalare — lo può fare soltanto il superuser, perché ogni unità regalata è una spesa che arriva a Marco. Cosa esiste oggi, misurato il 17/8: le quote per piano stanno in src/features/prezzi/listino.ts (aiMese = 40 / 400 / 1.500) e le sovrascritture dell'Admin in src/lib/server/limiti-piani.ts, che le salva nel registro delle impostazioni con versione, autore e istante. Ma quella sovrascrittura è per piano, non per persona, e non distingue chi frena da chi regala: chi apre la pagina dei limiti può alzare un numero e basta. La guardia che apre il pannello è allowAdminRead e quella riservata al capo è allowAdminSuper (src/lib/server/admin-auth.ts), quindi il verso da usare esiste già. Cosa manca: (a) la separazione dei due poteri nella guardia del server, non nell'interfaccia — un admin che chiama la rotta a mano deve prendere un rifiuto, perché un potere che vive solo dentro un pulsante non è un potere; (b) il regalo al singolo utente, che oggi non esiste in nessuna forma; (c) il registro del regalo con chi, quando, quanto e perché, agganciato al registro effettivo consegnato dalla voce #133 invece di aprirne un secondo. Il confine da non fingere completato: il pulsante che un admin non può usare si mostra disabilitato con la spiegazione accanto, non nascosto — un potere invisibile insegna che il pannello è incompleto, un potere spiegato insegna com'è fatta la casa; e il perché del regalo è obbligatorio, perché un regalo senza motivo scritto è denaro che esce senza nome. Criteri di accettazione: un admin vede il pulsante del regalo disabilitato e ne legge il motivo; il superuser regala e la quota di quella persona cambia davvero; la rotta rifiuta l'admin anche saltando l'interfaccia, con il codice vero dal server e non con un messaggio dipinto dal client; il registro conserva chi, quando, quanto e perché, e non si riscrive; frenare e sospendere restano possibili all'admin e finiscono nello stesso registro. Dipendenze/licenze: nessuna dipendenza nuova; riusa admin-auth.ts e il registro della #133. Prove: controprova in browser sui tre esiti — l'admin frena e riesce, l'admin regala e viene respinto, il superuser regala e la quota cambia — più una prova che colpisce la rotta senza passare dal pannello, perché è lì che si vede se la guardia è vera. Collegamenti: #133 (limiti governati dall'Admin e registro effettivo, già fusa) è la casa di questa regola e non se ne apre un'altra; #157 (nel pannello entrano admin e superuser) è la scala d'accesso su cui questa si appoggia; #162 decide i numeri che si regalano; #163 estende la stessa separazione dei poteri a tutti i ruoli.
+**Confine completo:** Stato: 🔴 NON INIZIATA. Tipi: ✨ nuova implementazione · 🎨 miglioramento grafico/UX. Parole di Marco, 17/8: «*dobbiamo decidere se un progetto (se il progetto diventa template) può essere dato alla comunity, una volta dato alla comunity se questo template sarà free o solo per gli utenti pro e ultra*». Le tre porte, in fila, e ognuna con chi decide, chi approva e come si torna indietro: (1) progetto → template. Decide l'autore, non serve approvazione: è una trasformazione privata, il template nasce nella sua libreria e nessun altro lo vede. Si torna indietro cancellando il template, e il progetto non si tocca. (2) template → candidato per la comunità. Decide l'autore, con un consenso separato — non una casella già spuntata dentro il salvataggio: chi regala un lavoro alla comunità deve saperlo nel momento in cui lo fa. Si torna indietro ritirando la candidatura finché nessuno l'ha ancora approvata. (3) candidato → pubblicato nella comunità. Approva noi, cioè revisore e moderatore della #163, su qualità e regole. Si torna indietro con il ritiro: il template sparisce dal catalogo, e chi lo aveva già usato tiene la propria copia — perché copiare è già oggi uno snapshot indipendente (vedi #125), e un progetto altrui non si smonta a distanza. ⚠️ Ogni porta lascia una riga nel registro: chi, quando, quale versione. LA VISIBILITÀ È DECISA — Marco, 17/8. Parole sue: «*di default devono essere approvati, se li approviamo passano a pro e ultra, poi posso metterli free*». Sono tre stati in fila, e non se ne salta nessuno: (1) proposto — l'autore ha candidato il modello e non lo vede nessun altro; (2) approvato — l'abbiamo guardato e accettato, ed entra nel catalogo di Pro e Ultra: è lo stato normale di un modello della comunità, quindi «riservato a Pro e Ultra» è il comportamento di partenza, non l'eccezione; (3) reso libero per tutti — una decisione separata, del superuser, presa modello per modello sui migliori. ⚠️ Il terzo stato non è un effetto collaterale del secondo: sono due gesti distinti, con due autori distinti e due momenti distinti — chi approva non regala. Ogni passaggio si registra con chi, quando e perché, e la visibilità si può sempre riportare indietro: da libero per tutti a Pro/Ultra, da approvato a proposto, perché un modello che si scopre difettoso dopo va potuto fermare senza doverlo cancellare. ⚠️ Questa decisione ribalta il consiglio del lavoro che sta scritto qui sotto (Strada B, tutto libero per tutti): Marco ha scelto l'opposto, ed è una scelta sua e commerciale. Le due strade restano scritte perché fra sei mesi si deve poter leggere che cosa era stato proposto e che cosa è stato deciso — non perché la cosa sia ancora aperta. IL COSTO DI QUESTA SCELTA, scritto adesso come condizione e non fra sei mesi come lamentela: ogni modello passa da una persona. Oggi siete tre e le proposte saranno poche a settimana: funziona, ed è anche il modo migliore di partire, perché le prime cento decisioni insegnano quali sono le regole vere. A cento proposte al giorno non funziona più, e il rimedio non è togliere l'approvazione — è avere già pronto il ruolo revisore della #163, che è esattamente il ruolo fatto per smaltire una coda senza avere i poteri di un moderatore. Quindi due condizioni operative: la porta 3 non si accende senza la coda e il ruolo revisore della #163, e il numero di proposte in attesa si misura dal primo giorno — è l'unico numero che dice *quando* la persona non basta più, e lo dice prima che la coda diventi un mese di arretrato. Le due strade che erano state studiate, e i loro costi: Strada A, decide l'autore (libero per tutti oppure riservato a Pro/Ultra, lo sceglie chi lo regala). *Pro:* è il suo lavoro, ed è la strada che porta più autori; permette un giorno di riconoscere qualcosa a chi produce i template migliori. *Contro:* il catalogo diventa una macchia di leopardo — chi cerca non capisce perché due template simili abbiano regole diverse — e la promessa «gratis» della pagina pubblica si sgretola una casella per volta. Strada B, decidiamo noi (una regola sola per tutto il catalogo). *Pro:* una frase sola da scrivere sulla pagina dei prezzi, nessuna sorpresa per chi cerca, e il catalogo resta un motivo per iscriversi invece che un negozio. *Contro:* l'autore non guadagna niente dal regalare, e senza un ritorno la comunità cresce più piano. Quale consiglia il lavoro: la Strada B con una riserva, cioè tutti i template della comunità liberi per tutti, e ciò che si riserva a Pro/Ultra sono gli strumenti attorno — pubblicare come autore con la propria scheda, le collezioni, le statistiche, l'export in massa. Il motivo è coerente con quello che la #125 ha già scritto («consultare e copiare per uso personale resta Gratis; pubblicazione autore avanzata, collezioni e strumenti editoriali possono essere Pro») e con la regola 17 di CLAUDE.md: si sceglie per l'utente. ⚠️ Marco ha deciso diversamente il 17/8 — approvato significa Pro e Ultra, e il libero per tutti è un secondo gesto — e la decisione presa vince sul consiglio scritto: il consiglio serviva a farla prendere con i costi davanti, e ha fatto il suo lavoro. Il caso brutto, che va deciso prima e non dopo: un template diventa popolare e poi si scopre che contiene materiale di terzi. Cosa succede a chi lo ha già usato: (a) il template esce dal catalogo subito e non si può più copiare; (b) chi lo ha già copiato tiene il proprio progetto — è una copia indipendente, e cancellare a distanza il lavoro di persone che non hanno fatto niente di male è peggio del difetto; (c) chi lo ha copiato riceve un avviso con il motivo e l'indicazione di che cosa deve sostituire se lo ha pubblicato o stampato; (d) se il materiale è illecito e non solo di terzi, la rimozione arriva anche alle copie, e questo va scritto nelle condizioni prima, non deciso il giorno in cui serve; (e) l'autore che l'ha caricato risponde secondo la scala della #163, e il registro conserva la catena. ⚠️ Senza (b) e (c) decisi in anticipo, il primo caso vero si risolve nel panico e nel modo peggiore per i clienti. Criteri di accettazione: le tre porte esistono e sono distinte nell'interfaccia; il consenso della porta 2 è separato e revocabile; il ritiro funziona e non tocca le copie altrui; i tre stati esistono e sono distinti — un modello approvato è visibile a Pro e Ultra e invisibile a un account gratuito finché qualcuno non lo rende libero, e la prova guarda che cosa vede l'account gratuito, non che cosa dice il campo; il passaggio a «libero per tutti» rifiuta un admin e riesce solo al superuser, dal server e non dall'interfaccia; ogni visibilità si riporta indietro e il catalogo lo riflette subito; il caso brutto ha una procedura eseguibile, non un paragrafo; ogni passaggio lascia una riga nel registro con chi, quando e perché. Dipendenze/licenze: nessuna dipendenza nuova; la licenza d'uso dei template della comunità va scritta con la #130 e con la licenza della Gallery della #129. Prove: controprova in browser sull'intero percorso con due account — l'autore candida, il moderatore approva, un secondo utente copia, il moderatore ritira, e la copia del secondo utente è ancora lì. Collegamenti: #125 (Community con ricerca, autori e moderazione) è la superficie dove queste porte si vedono, e ha già deciso che copiare resta uno snapshot indipendente; #129 è il percorso Privata→Candidata→Pubblicata già progettato per le immagini, e la porta 3 riusa quegli stati invece di inventarne altri; #141 e #142 riguardano la massa e la qualità del catalogo, non le sue porte; #163 fornisce i ruoli che approvano e ritirano.
 
 ---
 
@@ -1095,27 +1091,7 @@
 
 ---
 
-### 92 · 163 · La scala dei ruoli, e la moderazione dei contenuti pubblici — *decisa da Marco il 17/8*
-
-**🔴 NON INIZIATA** · **🤖 Io**
-
-**Prossimo passo:** Aggiungere revisore e moderatore ai tre ruoli di oggi, scrivendo per ognuno anche cio' che NON puo' fare, e costruire coda delle segnalazioni, motivazione scritta, appello a una persona diversa e registro non riscrivibile. La notte e' decisa: si risponde la mattina e lo si dichiara, poi un sistema automatico propone e una persona decide, motiva e risponde ai ricorsi.
-
-**Confine completo:** Stato: 🔴 NON INIZIATA. Tipi: ✨ nuova implementazione · 🔧 miglioramento tecnico. Parole di Marco, 17/8: «*per ora Admin sarò solo io, Gloria ed Eva, poi aggiungeremo dei ruoli, come revisore, moderatore e altri che devi studiare, perché dobbiamo seguire i social e vedere se la gente pubblica oscenità, o qualcosa che va contro le nostre regole*». Cosa esiste oggi, misurato il 17/8: i ruoli sono tre — user, admin, superuser — e la regola vive in un posto solo (src/lib/server/admin-auth.ts); nessuno dei tre è fatto per moderare, quindi oggi chi guarda un contenuto segnalato è la stessa persona che vede le email di tutti e il contenuto di qualunque progetto. La scala decisa, dal meno al più potente, e per ognuno anche ciò che NON può fare — perché è la metà che conta: utente — può pubblicare, segnalare un contenuto altrui, chiedere la revisione di una decisione che lo riguarda; non può vedere le segnalazioni degli altri né sapere chi lo ha segnalato. revisore — vede la coda dei contenuti segnalati e propone un esito (lascia, nascondi, rimuovi), sempre con la motivazione scritta; non può eseguire nulla da solo, non vede l'email né i dati di fatturazione dell'autore, non chiude un appello. moderatore — esegue le azioni sui contenuti (nascondi, rimuovi, limita la visibilità, sospende un profilo a tempo), decide gli appelli di primo grado, e ogni sua azione nasce con la motivazione scritta; non può toccare piani, quote, rimborsi o prezzi, non può cancellare o riscrivere il registro delle decisioni, e non può moderare un contenuto proprio o di un profilo a cui è legato. admin — governa il prodotto e l'assistenza, frena o sospende i consumi (vedi #161), vede il pannello e i suoi dati; non può regalare quota oltre il piano pagato, non può darsi il grado di capo (claim-superuser è già chiusa dalla #157), non può cancellare le prove della moderazione. superuser — assegna i ruoli, regala quota, decide le eccezioni; non può far sparire una decisione dal registro: può aggiungere una riga che la ribalta, e la riga vecchia resta. Il principio, e non è una frase: separazione dei poteri — chi modera i contenuti non deve poter toccare i soldi, e chi tocca i soldi non deve poter cancellare le prove della moderazione. Un registro che chi comanda può riscrivere non è un registro: è un promemoria. La parte di legge, che in Europa non è opzionale (regolamento sui servizi digitali, DSA): (a) *segnalazione e azione* — un modo visibile per segnalare un contenuto, con conferma di ricezione e un esito; (b) *motivazione scritta* alla persona colpita — che cosa è stato tolto, in base a quale regola, chi lo ha deciso e come si contesta; (c) *diritto di appello* interno, gratuito, con un revisore diverso da chi ha deciso la prima volta; (d) un registro delle decisioni che non si può riscrivere, con l'istante, l'autore, la regola applicata e l'esito. Il confine da non fingere completato: i ruoli non si accendono senza la coda, la motivazione e l'appello — un moderatore senza appello è solo un potere in più; e nessuna azione di moderazione esiste se non lascia una riga nel registro. Criteri di accettazione: i cinque ruoli esistono nel codice in un posto solo; un revisore che tenta un'azione da moderatore prende un rifiuto dal server; un moderatore che tenta di cambiare un piano prende un rifiuto dal server; una rimozione produce la motivazione all'autore e la riga nel registro; l'appello arriva a una persona diversa; nessun ruolo, superuser compreso, riesce a cancellare una riga del registro; e per le due fasi decise il 17/8: il tempo di reazione notturno è scritto dove l'utente lo legge prima di segnalare, non nella risposta che arriva il giorno dopo; il registro tiene chi ha proposto e chi ha deciso in due campi distinti fin da subito, anche quando il proponente è una persona; e quando la fase 2 esisterà, una proposta automatica non produce nessun effetto finché una persona non la conferma. Dipendenze/licenze: nessuna dipendenza nuova; il testo delle regole e delle motivazioni va rivisto da un legale italiano insieme alla #130. Prove: controprova per ogni coppia ruolo/azione, comprese quelle negative (chi non può, non può) e chiamando le rotte senza passare dal pannello; una prova che il registro rifiuta la cancellazione; e una prova che una proposta non confermata lascia il contenuto visibile — cioè che l'automatico non esegue — perché è l'unica asserzione che distingue «propone» da «decide». ⚠️ La moderazione di notte: DECISA da Marco il 17/8 *(la domanda era «chi risponde alle 3 di notte quando qualcuno pubblica materiale illegale?», e la risposta adesso c'è).* Parole di Marco: «*Al momento rispondiamo la mattina, poi mettiamo un'AI che fa il nostro lavoro*». Sono due fasi, e vanno costruite tutte e due come sono state decise. Fase 1 — si risponde la mattina, e lo si DICHIARA. Non c'è turno di notte, non c'è reperibilità, la coda delle segnalazioni non sveglia nessuno: per un'azienda di tre persone è una scelta legittima, e diventa un difetto solo nel momento in cui la si lascia indovinare. Quindi il tempo di reazione notturno si scrive dove l'utente lo legge prima di segnalare — modulo di segnalazione, conferma di ricezione, condizioni d'uso — invece di essere promesso a voce e mancato. ⚠️ Il contenuto manifestamente illegale resta l'eccezione che non può aspettare il mattino: per quello serve almeno un recapito che arrivi davvero a una persona, e quale sia va deciso prima del primo caso, non durante. Fase 2 — un sistema automatico che PROPONE. Guarda la coda, classifica, propone l'esito e la motivazione, e fa il lavoro noioso di smistamento che oggi occupa la mattina di tre persone. Il vincolo, e non è negoziabile: l'automatico propone, non decide. La motivazione scritta resta, il ricorso resta, e una persona resta responsabile della decisione finale, col suo nome nel registro accanto a quello della proposta. ⚠️ È qui che si perde una causa: una cosa automatica che decide da sola, esegue, archivia e non ammette appello è precisamente ciò che il regolamento europeo sui servizi digitali non permette — l'uso di strumenti automatici va dichiarato e il ricorso deve arrivare a un essere umano. E la ragione pratica vale anche senza la legge: un filtro che sbaglia da solo cancella alle 3 di notte il lavoro di un cliente pagante, e la mattina non c'è una decisione da spiegare, c'è solo un danno da rimediare. Costruire la fase 1 con la coda e il registro giusti significa che la fase 2 si aggiunge come un proponente in più, senza riscrivere niente: se invece la fase 1 nasce senza il campo «chi ha proposto» distinto da «chi ha deciso», la fase 2 obbliga a rifarla. Collegamenti: #130 (patto legale e poteri sulle generazioni AI) ha già la ricerca primaria su DSA e servizi digitali e la scala da rifiuto a sospensione: la parte legale di questa voce si appoggia lì e non la riscrive; #157 ha già chiuso claim-superuser al solo superuser; #161 è la separazione contenuti/soldi applicata alla quota; #125 e #164 sono le superfici pubbliche che questa scala deve moderare.
-
----
-
-### 93 · 164 · Dal progetto al template, dal template alla comunità — *decisa da Marco il 17/8*
-
-**🔴 NON INIZIATA** · **🤖 Io**
-
-**Prossimo passo:** Costruire le tre porte — progetto, template, comunita' — con consenso separato, approvazione nostra e ritiro che non tocca le copie altrui. La visibilita' e' decisa: proposto, poi approvato e visibile a Pro e Ultra, poi eventualmente reso libero per tutti dal solo superuser, con ogni passaggio registrato e sempre reversibile.
-
-**Confine completo:** Stato: 🔴 NON INIZIATA. Tipi: ✨ nuova implementazione · 🎨 miglioramento grafico/UX. Parole di Marco, 17/8: «*dobbiamo decidere se un progetto (se il progetto diventa template) può essere dato alla comunity, una volta dato alla comunity se questo template sarà free o solo per gli utenti pro e ultra*». Le tre porte, in fila, e ognuna con chi decide, chi approva e come si torna indietro: (1) progetto → template. Decide l'autore, non serve approvazione: è una trasformazione privata, il template nasce nella sua libreria e nessun altro lo vede. Si torna indietro cancellando il template, e il progetto non si tocca. (2) template → candidato per la comunità. Decide l'autore, con un consenso separato — non una casella già spuntata dentro il salvataggio: chi regala un lavoro alla comunità deve saperlo nel momento in cui lo fa. Si torna indietro ritirando la candidatura finché nessuno l'ha ancora approvata. (3) candidato → pubblicato nella comunità. Approva noi, cioè revisore e moderatore della #163, su qualità e regole. Si torna indietro con il ritiro: il template sparisce dal catalogo, e chi lo aveva già usato tiene la propria copia — perché copiare è già oggi uno snapshot indipendente (vedi #125), e un progetto altrui non si smonta a distanza. ⚠️ Ogni porta lascia una riga nel registro: chi, quando, quale versione. LA VISIBILITÀ È DECISA — Marco, 17/8. Parole sue: «*di default devono essere approvati, se li approviamo passano a pro e ultra, poi posso metterli free*». Sono tre stati in fila, e non se ne salta nessuno: (1) proposto — l'autore ha candidato il modello e non lo vede nessun altro; (2) approvato — l'abbiamo guardato e accettato, ed entra nel catalogo di Pro e Ultra: è lo stato normale di un modello della comunità, quindi «riservato a Pro e Ultra» è il comportamento di partenza, non l'eccezione; (3) reso libero per tutti — una decisione separata, del superuser, presa modello per modello sui migliori. ⚠️ Il terzo stato non è un effetto collaterale del secondo: sono due gesti distinti, con due autori distinti e due momenti distinti — chi approva non regala. Ogni passaggio si registra con chi, quando e perché, e la visibilità si può sempre riportare indietro: da libero per tutti a Pro/Ultra, da approvato a proposto, perché un modello che si scopre difettoso dopo va potuto fermare senza doverlo cancellare. ⚠️ Questa decisione ribalta il consiglio del lavoro che sta scritto qui sotto (Strada B, tutto libero per tutti): Marco ha scelto l'opposto, ed è una scelta sua e commerciale. Le due strade restano scritte perché fra sei mesi si deve poter leggere che cosa era stato proposto e che cosa è stato deciso — non perché la cosa sia ancora aperta. IL COSTO DI QUESTA SCELTA, scritto adesso come condizione e non fra sei mesi come lamentela: ogni modello passa da una persona. Oggi siete tre e le proposte saranno poche a settimana: funziona, ed è anche il modo migliore di partire, perché le prime cento decisioni insegnano quali sono le regole vere. A cento proposte al giorno non funziona più, e il rimedio non è togliere l'approvazione — è avere già pronto il ruolo revisore della #163, che è esattamente il ruolo fatto per smaltire una coda senza avere i poteri di un moderatore. Quindi due condizioni operative: la porta 3 non si accende senza la coda e il ruolo revisore della #163, e il numero di proposte in attesa si misura dal primo giorno — è l'unico numero che dice *quando* la persona non basta più, e lo dice prima che la coda diventi un mese di arretrato. Le due strade che erano state studiate, e i loro costi: Strada A, decide l'autore (libero per tutti oppure riservato a Pro/Ultra, lo sceglie chi lo regala). *Pro:* è il suo lavoro, ed è la strada che porta più autori; permette un giorno di riconoscere qualcosa a chi produce i template migliori. *Contro:* il catalogo diventa una macchia di leopardo — chi cerca non capisce perché due template simili abbiano regole diverse — e la promessa «gratis» della pagina pubblica si sgretola una casella per volta. Strada B, decidiamo noi (una regola sola per tutto il catalogo). *Pro:* una frase sola da scrivere sulla pagina dei prezzi, nessuna sorpresa per chi cerca, e il catalogo resta un motivo per iscriversi invece che un negozio. *Contro:* l'autore non guadagna niente dal regalare, e senza un ritorno la comunità cresce più piano. Quale consiglia il lavoro: la Strada B con una riserva, cioè tutti i template della comunità liberi per tutti, e ciò che si riserva a Pro/Ultra sono gli strumenti attorno — pubblicare come autore con la propria scheda, le collezioni, le statistiche, l'export in massa. Il motivo è coerente con quello che la #125 ha già scritto («consultare e copiare per uso personale resta Gratis; pubblicazione autore avanzata, collezioni e strumenti editoriali possono essere Pro») e con la regola 17 di CLAUDE.md: si sceglie per l'utente. ⚠️ Marco ha deciso diversamente il 17/8 — approvato significa Pro e Ultra, e il libero per tutti è un secondo gesto — e la decisione presa vince sul consiglio scritto: il consiglio serviva a farla prendere con i costi davanti, e ha fatto il suo lavoro. Il caso brutto, che va deciso prima e non dopo: un template diventa popolare e poi si scopre che contiene materiale di terzi. Cosa succede a chi lo ha già usato: (a) il template esce dal catalogo subito e non si può più copiare; (b) chi lo ha già copiato tiene il proprio progetto — è una copia indipendente, e cancellare a distanza il lavoro di persone che non hanno fatto niente di male è peggio del difetto; (c) chi lo ha copiato riceve un avviso con il motivo e l'indicazione di che cosa deve sostituire se lo ha pubblicato o stampato; (d) se il materiale è illecito e non solo di terzi, la rimozione arriva anche alle copie, e questo va scritto nelle condizioni prima, non deciso il giorno in cui serve; (e) l'autore che l'ha caricato risponde secondo la scala della #163, e il registro conserva la catena. ⚠️ Senza (b) e (c) decisi in anticipo, il primo caso vero si risolve nel panico e nel modo peggiore per i clienti. Criteri di accettazione: le tre porte esistono e sono distinte nell'interfaccia; il consenso della porta 2 è separato e revocabile; il ritiro funziona e non tocca le copie altrui; i tre stati esistono e sono distinti — un modello approvato è visibile a Pro e Ultra e invisibile a un account gratuito finché qualcuno non lo rende libero, e la prova guarda che cosa vede l'account gratuito, non che cosa dice il campo; il passaggio a «libero per tutti» rifiuta un admin e riesce solo al superuser, dal server e non dall'interfaccia; ogni visibilità si riporta indietro e il catalogo lo riflette subito; il caso brutto ha una procedura eseguibile, non un paragrafo; ogni passaggio lascia una riga nel registro con chi, quando e perché. Dipendenze/licenze: nessuna dipendenza nuova; la licenza d'uso dei template della comunità va scritta con la #130 e con la licenza della Gallery della #129. Prove: controprova in browser sull'intero percorso con due account — l'autore candida, il moderatore approva, un secondo utente copia, il moderatore ritira, e la copia del secondo utente è ancora lì. Collegamenti: #125 (Community con ricerca, autori e moderazione) è la superficie dove queste porte si vedono, e ha già deciso che copiare resta uno snapshot indipendente; #129 è il percorso Privata→Candidata→Pubblicata già progettato per le immagini, e la porta 3 riusa quegli stati invece di inventarne altri; #141 e #142 riguardano la massa e la qualità del catalogo, non le sue porte; #163 fornisce i ruoli che approvano e ritirano.
-
----
-
-### 94 · 165 · Superare Canva sull'audio — taglio in mezzo, trascinamento preciso, più tracce — *voce nuova voluta da Marco il 17/8: «il punto interrogativo si toglie, è deciso»*
+### 92 · 165 · Superare Canva sull'audio — taglio in mezzo, trascinamento preciso, più tracce — *voce nuova voluta da Marco il 17/8: «il punto interrogativo si toglie, è deciso»*
 
 **🔴 NON INIZIATA** · **🤖 Io**
 
@@ -1125,13 +1101,33 @@
 
 ---
 
-### 95 · 176 · Riordino del pannello Elementi — *voce nuova richiesta da Marco il 18/8, con decisione già presa*
+### 93 · 176 · Riordino del pannello Elementi — *voce nuova richiesta da Marco il 18/8, con decisione già presa*
 
 **🟡 PARZIALE** · **🤖 Io**
 
 **Prossimo passo:** In «Elementi» non ci devono stare «Blocchi contenuto» e «Numeri e statistiche».
 
 **Confine completo:** Stato: 🟡 PARZIALE. Tipi: 🎨 miglioramento grafico/UX. In «Elementi» non ci devono stare «Blocchi contenuto» e «Numeri e statistiche». DECISO DA MARCO: «Blocchi contenuto» va sotto i Testi; «Numeri e statistiche» va sotto una categoria propria — «gli elementi hanno delle icone di categoria, fai un'icona e metti lì la categoria». Criteri di accettazione: Elementi senza quelle due voci; Blocchi raggiungibile da Testi; categoria nuova con icona sua per Numeri e statistiche; prova che nessuna funzione resta orfana. FATTO IL 19/8 (metà): «Numeri e statistiche» ha la sua categoria in Elementi, con icona propria (Hash) e card cat-card-numbers; la sezione vive solo nella sua vista. FATTO IL 26/8 (l'altra metà): i blocchi di contenuto sono usciti da Elementi — via la card cat-card-blocks, via la vista blocks dal tipo ElemView, via la chiave shapes.cat.blocks da tutti e 36 i dizionari — e BlocksSection è ora renderizzata dal pannello Testi (text-sidebar.tsx), sotto gli stili pronti. ⚠️ Questa metà ribalta la #144-A, che una card in Elementi gliel'aveva data: la decisione di Marco è più recente e vince. Il pannello Testi guadagna data-testid="sidebar-text" nel manifesto dei plugin, perché le prove non si agganciano a un'etichetta tradotta in 36 lingue. La prova che nessuna funzione resta orfana sta in e2e/smoke-elem-menu.mjs: in Elementi la card e la sezione devono valere zero, nel pannello Testi la sezione deve essere visibile, e da lì un blocco deve cadere davvero nel foglio (si conta canvas.getObjects()). ⚠️ E quella verifica prima non girava: i controlli della #144-B stavano in coda al file dopo process.exit() — riga irraggiungibile, browser già chiuso — quindi dal 18/8 non hanno mai eseguito una sola volta. Riscritti dentro il try. Aggiornate anche smoke-editor-additions.mjs e smoke-demo-limitata.mjs, che entravano dalla card vecchia. PROVATO IN BROWSER IL 26/8 su build di produzione NEXT_PUBLIC_E2E=true (next start su porta libera, non la 3000 di un altro agente): smoke-elem-menu 10/10, smoke-editor-additions 19/19, smoke-demo-limitata verde — compreso «da lì un blocco cade davvero nel foglio». Resta aperto: solo la pubblicazione; finché non è pubblicata la voce non si chiude. Collegamenti: #144-A (difetto della categoria Blocchi: questa voce la completa e la orienta).
+
+---
+
+### 94 · 183 · URL localizzate per ogni pagina, funzione ed elemento — *principio detto da Marco il 19/8 dopo aver letto la roadmap pubblica: «Immaginia non è un prodotto italiano»*
+
+**🟡 PARZIALE** · **🤖 Io**
+
+**Prossimo passo:** Resta (ed è il principio): ogni altra pagina, funzione ed elemento — le pagine-strumento italiane (/prezzi, /genera-immagini…) vanno portate allo stesso trattamento, una tranche per area.
+
+**Confine completo:** Stato: 🟡 PARZIALE, tranche 1 consegnata e pubblicata il 19/8. Tipi: 🎨 miglioramento UX + 🔧 miglioramento tecnico. Ricostruita il 19/8 e ripulita il 19/8 sera. Il sistema per-parola è stato eliminato (src/lib/percorsi-locali.ts cancellato): la logica adesso è quella della home, /{locale}/roadmap — /it_it/roadmap, /pt_pt/roadmap, /ru_ru/roadmap. Il middleware riscrive sulla rotta vera e semina il cookie immaginia.lang; gli hreflang sono dichiarati per tutti i 37 locale, 38 alternative con x-default, e col codice lingua valido (en-US, col trattino: la prima stesura scriveva en_us e i motori l'avrebbero ignorato). ⚠️ I 26 percorsi tradotti già pubblicati non sono stati abbandonati: /percorso, /feuille-de-route, /hoja-de-ruta… fino a /路线图 rispondono 308 permanente verso /{locale}/roadmap. Erano vivi in produzione e dichiarati come hreflang dalla pagina stessa: cancellarli senza redirect avrebbe fatto 26 × 404 in un colpo, contro il criterio scritto qui sotto. Resta (ed è il principio): ogni altra pagina, funzione ed elemento — le pagine-strumento italiane (/prezzi, /genera-immagini…) vanno portate allo stesso trattamento, una tranche per area. Criteri: ogni lingua raggiunge ogni pagina col suo percorso; hreflang sempre coerenti; nessun redirect che perda la lingua.
+
+---
+
+### 95 · 184 · Programma Creator — proposta economica (INTERNA) — *richiesta di Marco il 19/8: «proposte serie… ma non devi scrivere cose private al pubblico»*
+
+**🟡 PARZIALE** · **🤖 Io**
+
+**Prossimo passo:** Stato: 🔴 PROPOSTA, aspetta le decisioni di Marco. Tipi: 🔧 decisione di prodotto + economia. La pagina pubblica ora racconta filosofia, che cosa ci sarà e quando; il denaro sta qui. A · Fondo Creator trimestrale: si…
+
+**Confine completo:** Stato: 🔴 PROPOSTA, aspetta le decisioni di Marco. Tipi: 🔧 decisione di prodotto + economia. La pagina pubblica ora racconta filosofia, che cosa ci sarà e quando; il denaro sta qui. A · Fondo Creator trimestrale: si apre quando l'MRR ≥ 2.000 €/mese per tre mesi consecutivi, al 5% dell'MRR; sale al 10% a MRR ≥ 10.000 €. Ripartito col registro degli utilizzi (creato→personalizzato→esportato), tetto del 25% del fondo per creator per trimestre — niente winner-take-all — pagamento posticipato, soglia minima 25 € (sotto, accumula). B · Brief editoriali a slot: quattro al mese all'inizio, compenso fisso dichiarato PRIMA (80–250 € a complessità), budget max 3% MRR, scelta per reputazione più revisione, rifiuti motivati. C · Fasce di prezzo dei modelli Creator: prezzo libero dentro fasce (0–19 €) quando esisterà il marketplace; trattenuta del 30% solo sulle vendite a utenti Free; per Pro/Ultra il modello è incluso e il creator è pagato a fisso-per-utilizzo dal fondo A. D · Buoni piattaforma (ponte, da subito): mesi Pro e quota AI come micro-premi per traguardi verificati — costano a margine, non cassa, e permettono di partire prima della soglia MRR. E · Anticipi una tantum: ai contributor più solidi dopo due trimestri di registro, ~150 € riconoscibili sul fondo A futuro. Decisioni di Marco: soglie e percentuali; forma contrattuale (collaborazione occasionale vs partita IVA — nota del legale); paese fiscale di partenza.
 
 ---
 
@@ -1147,13 +1143,13 @@
 
 ---
 
-### 97 · 183 · URL localizzate per ogni pagina, funzione ed elemento — *principio detto da Marco il 19/8 dopo aver letto la roadmap pubblica: «Immaginia non è un prodotto italiano»*
+### 97 · 186 · Tradurre tutto in tutte le lingue — *ordinato da Marco il 19/8: «la roadmap pubblica deve essere tradotta in tutte le lingue, parti dall'inglese»*
 
 **🟡 PARZIALE** · **🤖 Io**
 
-**Prossimo passo:** Resta (ed è il principio): ogni altra pagina, funzione ed elemento — le pagine-strumento italiane (/prezzi, /genera-immagini…) vanno portate allo stesso trattamento, una tranche per area.
+**Prossimo passo:** Il gate di coerenza guadagna 4 controlli: le tre liste devono avere lo stesso numero di voci in ogni lingua — il tipo TypeScript garantisce le chiavi, non le lunghezze — e il ripiego deve puntare a en.
 
-**Confine completo:** Stato: 🟡 PARZIALE, tranche 1 consegnata e pubblicata il 19/8. Tipi: 🎨 miglioramento UX + 🔧 miglioramento tecnico. Ricostruita il 19/8 e ripulita il 19/8 sera. Il sistema per-parola è stato eliminato (src/lib/percorsi-locali.ts cancellato): la logica adesso è quella della home, /{locale}/roadmap — /it_it/roadmap, /pt_pt/roadmap, /ru_ru/roadmap. Il middleware riscrive sulla rotta vera e semina il cookie immaginia.lang; gli hreflang sono dichiarati per tutti i 37 locale, 38 alternative con x-default, e col codice lingua valido (en-US, col trattino: la prima stesura scriveva en_us e i motori l'avrebbero ignorato). ⚠️ I 26 percorsi tradotti già pubblicati non sono stati abbandonati: /percorso, /feuille-de-route, /hoja-de-ruta… fino a /路线图 rispondono 308 permanente verso /{locale}/roadmap. Erano vivi in produzione e dichiarati come hreflang dalla pagina stessa: cancellarli senza redirect avrebbe fatto 26 × 404 in un colpo, contro il criterio scritto qui sotto. Resta (ed è il principio): ogni altra pagina, funzione ed elemento — le pagine-strumento italiane (/prezzi, /genera-immagini…) vanno portate allo stesso trattamento, una tranche per area. Criteri: ogni lingua raggiunge ogni pagina col suo percorso; hreflang sempre coerenti; nessun redirect che perda la lingua.
+**Confine completo:** Stato: 🟡 PARZIALE — tranche 1 consegnata il 19/8. Tipi: ✨ nuova implementazione + 🎨 miglioramento UX. Fatto: i contenuti della roadmap pubblica vivono in roadmap/contenuti.ts, uno per lingua; l'inglese è la base e l'italiano la seconda lingua scritta a mano; le altre 35 locale appoggiano l'inglese, mai l'italiano — servire italiano a chi ha chiesto il polacco è peggio che servire inglese, che almeno dichiariamo come lingua del prodotto. La lingua si legge dallo stesso helper del layout radice (htmlLangDaCookie), non da una copia: sul percorso con prefisso vince il percorso, dove il percorso tace vince il cookie, altrimenti inglese. Titolo e descrizione seguono la lingua (generateMetadata), e <main lang> non è più fisso a it. Prove: /roadmap in inglese, /it_it/roadmap in italiano, /pt_pt e /ru_ru che appoggiano l'inglese e non l'italiano, più il ripiego visto dal cookie con una lingua non tradotta (pl). Il gate di coerenza guadagna 4 controlli: le tre liste devono avere lo stesso numero di voci in ogni lingua — il tipo TypeScript garantisce le chiavi, non le lunghezze — e il ripiego deve puntare a en. Resta: le altre 35 lingue con un testo loro, e ogni altra pagina e funzione di Immaginia.
 
 ---
 
@@ -1169,27 +1165,7 @@
 
 ---
 
-### 99 · 184 · Programma Creator — proposta economica (INTERNA) — *richiesta di Marco il 19/8: «proposte serie… ma non devi scrivere cose private al pubblico»*
-
-**🟡 PARZIALE** · **🤖 Io**
-
-**Prossimo passo:** Stato: 🔴 PROPOSTA, aspetta le decisioni di Marco. Tipi: 🔧 decisione di prodotto + economia. La pagina pubblica ora racconta filosofia, che cosa ci sarà e quando; il denaro sta qui. A · Fondo Creator trimestrale: si…
-
-**Confine completo:** Stato: 🔴 PROPOSTA, aspetta le decisioni di Marco. Tipi: 🔧 decisione di prodotto + economia. La pagina pubblica ora racconta filosofia, che cosa ci sarà e quando; il denaro sta qui. A · Fondo Creator trimestrale: si apre quando l'MRR ≥ 2.000 €/mese per tre mesi consecutivi, al 5% dell'MRR; sale al 10% a MRR ≥ 10.000 €. Ripartito col registro degli utilizzi (creato→personalizzato→esportato), tetto del 25% del fondo per creator per trimestre — niente winner-take-all — pagamento posticipato, soglia minima 25 € (sotto, accumula). B · Brief editoriali a slot: quattro al mese all'inizio, compenso fisso dichiarato PRIMA (80–250 € a complessità), budget max 3% MRR, scelta per reputazione più revisione, rifiuti motivati. C · Fasce di prezzo dei modelli Creator: prezzo libero dentro fasce (0–19 €) quando esisterà il marketplace; trattenuta del 30% solo sulle vendite a utenti Free; per Pro/Ultra il modello è incluso e il creator è pagato a fisso-per-utilizzo dal fondo A. D · Buoni piattaforma (ponte, da subito): mesi Pro e quota AI come micro-premi per traguardi verificati — costano a margine, non cassa, e permettono di partire prima della soglia MRR. E · Anticipi una tantum: ai contributor più solidi dopo due trimestri di registro, ~150 € riconoscibili sul fondo A futuro. Decisioni di Marco: soglie e percentuali; forma contrattuale (collaborazione occasionale vs partita IVA — nota del legale); paese fiscale di partenza.
-
----
-
-### 100 · 186 · Tradurre tutto in tutte le lingue — *ordinato da Marco il 19/8: «la roadmap pubblica deve essere tradotta in tutte le lingue, parti dall'inglese»*
-
-**🟡 PARZIALE** · **🤖 Io**
-
-**Prossimo passo:** Il gate di coerenza guadagna 4 controlli: le tre liste devono avere lo stesso numero di voci in ogni lingua — il tipo TypeScript garantisce le chiavi, non le lunghezze — e il ripiego deve puntare a en.
-
-**Confine completo:** Stato: 🟡 PARZIALE — tranche 1 consegnata il 19/8. Tipi: ✨ nuova implementazione + 🎨 miglioramento UX. Fatto: i contenuti della roadmap pubblica vivono in roadmap/contenuti.ts, uno per lingua; l'inglese è la base e l'italiano la seconda lingua scritta a mano; le altre 35 locale appoggiano l'inglese, mai l'italiano — servire italiano a chi ha chiesto il polacco è peggio che servire inglese, che almeno dichiariamo come lingua del prodotto. La lingua si legge dallo stesso helper del layout radice (htmlLangDaCookie), non da una copia: sul percorso con prefisso vince il percorso, dove il percorso tace vince il cookie, altrimenti inglese. Titolo e descrizione seguono la lingua (generateMetadata), e <main lang> non è più fisso a it. Prove: /roadmap in inglese, /it_it/roadmap in italiano, /pt_pt e /ru_ru che appoggiano l'inglese e non l'italiano, più il ripiego visto dal cookie con una lingua non tradotta (pl). Il gate di coerenza guadagna 4 controlli: le tre liste devono avere lo stesso numero di voci in ogni lingua — il tipo TypeScript garantisce le chiavi, non le lunghezze — e il ripiego deve puntare a en. Resta: le altre 35 lingue con un testo loro, e ogni altra pagina e funzione di Immaginia.
-
----
-
-### 101 · 192 · I 17 template predefiniti vivono nel codice e non si possono modificare — *chiesta da Marco il 20/8*
+### 99 · 192 · I 17 template predefiniti vivono nel codice e non si possono modificare — *chiesta da Marco il 20/8*
 
 **🔴 NON INIZIATA** · **🤖 Io**
 
@@ -1199,7 +1175,7 @@
 
 ---
 
-### 102 · 195 · node muore dentro la raccolta rifiuti di V8 su questo computer — *misurata il 20/8 leggendo i due core dump*
+### 100 · 195 · node muore dentro la raccolta rifiuti di V8 su questo computer — *misurata il 20/8 leggendo i due core dump*
 
 **🔴 NON INIZIATA** · **🤖 Io**
 
@@ -1209,17 +1185,7 @@
 
 ---
 
-### 103 · 199 · La carta delle pagine pubbliche resta chiara anche di notte — *misurata il 22/8 dalla sonda del contrasto, appena le e' stato dato un occhio notturno*
-
-**⛔ BLOCCATA** · **🤝 Io + Marco**
-
-**Prossimo passo:** Misurato in un browser vero: in tema notte il token --background diventa 250 42% 11%, ma getComputedStyle(document.body).backgroundColor resta rgb(250, 248, 245).
-
-**Confine completo:** Stato: ⛔ BLOCCATA — aspetta una scelta di Marco fra due strade opposte. Tipi: 🎨 miglioramento grafico/UX · 🔧 miglioramento tecnico. IL FATTO, MISURATO: src/app/(marketing)/immaginia-landing.css:58 dichiara body { background: var(--bg); color: var(--fg); } con --bg: #FAF8F5 su :root e nessun corrispettivo nel blocco scuro. La regola sta fuori da @layer, quindi batte il body { @apply bg-background } di globals.css. Misurato in un browser vero: in tema notte il token --background diventa 250 42% 11%, ma getComputedStyle(document.body).backgroundColor resta rgb(250, 248, 245). Sulle pagine di marketing il tema arriva ai TESTI e non al FONDO. QUANTE FIRME: delle 13 firme notturne trovate dalla sonda, 12 hanno sotto la carta chiara del giorno — tutte tranne /beta, che sta su una scheda scura; il rapporto delle sonde e il messaggio del commit 7ef3df88 ne attribuiscono 9 a questa causa. ⚠️ La differenza fra 12 e 9 e' dichiarata e non risolta: chi ripara la conta prima di toccare. Il caso piu' netto: le tre voci di /rimuovi-sfondo a 2,42 sono #94A3B8 (lo slate-400 della notte, cioe' --muted-foreground del blocco .dark) sopra #FAF8F5, cioe' la carta del giorno. LE DUE STRADE, e sono opposte: (a) dare a --bg/--fg/--surface di quel foglio un blocco scuro — le pagine pubbliche diventano davvero scure; (b) dichiarare che il marketing e' chiaro sempre e togliere ai suoi testi i token che seguono il tema. Cambiano l'aspetto del sito, quindi non si scelgono dentro un ticket. Criteri di accettazione: dopo la scelta, nessuna delle firme notturne di quella causa resta sotto 4,5, misurato dipingendo i pixel con i controlli positivi della sonda (bianco su nero 21,00 e #767676 su bianco 4,54); e la scelta viene scritta in testa al foglio, perche' la prossima persona non la deve indovinare. Collegamenti: #132 (tema unico), #198 (la gerarchia appiattita, stessa famiglia).
-
----
-
-### 104 · 200 · Il pulsante «Continua» si cancella sotto il mouse — *misurata il 22/8 sul cruscotto, compositando l'alfa a mano*
+### 101 · 200 · Il pulsante «Continua» si cancella sotto il mouse — *misurata il 22/8 sul cruscotto, compositando l'alfa a mano*
 
 **⛔ BLOCCATA** · **🤝 Io + Marco**
 
@@ -1229,7 +1195,7 @@
 
 ---
 
-### 105 · 201 · L'intestazione del pannello d'aiuto non segue il tema — *misurata il 22/8, trovata per strada mentre si riparava il suo hover*
+### 102 · 201 · L'intestazione del pannello d'aiuto non segue il tema — *misurata il 22/8, trovata per strada mentre si riparava il suo hover*
 
 **⛔ BLOCCATA** · **🤖 Io**
 
@@ -1239,7 +1205,7 @@
 
 ---
 
-### 106 · 238 · Una libreria di musiche libere nello Studio Video — *da Polotno, chiesta da Marco il 26/8*
+### 103 · 238 · Una libreria di musiche libere nello Studio Video — *da Polotno, chiesta da Marco il 26/8*
 
 **🟡 PARZIALE** · **🤖 Io**
 
@@ -1249,7 +1215,7 @@
 
 ---
 
-### 107 · 246 · Il censimento delle app: cosa esiste gratis e come entra da noi — *ricerca chiesta da Marco il 28/8*
+### 104 · 246 · Il censimento delle app: cosa esiste gratis e come entra da noi — *ricerca chiesta da Marco il 28/8*
 
 **🔴 NON INIZIATA** · **🤖 Io**
 
@@ -1259,7 +1225,7 @@
 
 ---
 
-### 108 · 248 · Condivisione: solo vista o editabile — *chiesta da Marco il 28/8, solo utenti paganti*
+### 105 · 248 · Condivisione: solo vista o editabile — *chiesta da Marco il 28/8, solo utenti paganti*
 
 **🔴 NON INIZIATA** · **🤖 Io**
 
@@ -1269,7 +1235,7 @@
 
 ---
 
-### 109 · 254 · Espandi immagine (outpainting) — *chiesta da Marco il 29/8; sbloccata il 30/8*
+### 106 · 254 · Espandi immagine (outpainting) — *chiesta da Marco il 29/8; sbloccata il 30/8*
 
 **🔴 NON INIZIATA** · **🤖 Io**
 
@@ -1279,7 +1245,7 @@
 
 ---
 
-### 110 · 255 · La sezione App entra nel registro — *verificato da ZCode il 29/8: pannello esistente ma non registrato*
+### 107 · 255 · La sezione App entra nel registro — *verificato da ZCode il 29/8: pannello esistente ma non registrato*
 
 **🟡 PARZIALE** · **🤖 Io**
 
@@ -1289,7 +1255,7 @@
 
 ---
 
-### 111 · 257 · Voce narrante italiana (TTS) a crediti — *dalla ricerca repo di Marco il 29/8*
+### 108 · 257 · Voce narrante italiana (TTS) a crediti — *dalla ricerca repo di Marco il 29/8*
 
 **🔴 NON INIZIATA** · **🤖 Io**
 
@@ -1299,7 +1265,7 @@
 
 ---
 
-### 112 · 250 · Livelli Magici V2 — *voce di Marco; pipeline decisa il 29/8*
+### 109 · 250 · Livelli Magici V2 — *voce di Marco; pipeline decisa il 29/8*
 
 **🔵 IN LAVORAZIONE** · **🤖 Io**
 
@@ -1309,7 +1275,7 @@
 
 ---
 
-### 113 · 258 · Le foto dei template col nostro generatore — *autorizzazione di Marco il 29/8*
+### 110 · 258 · Le foto dei template col nostro generatore — *autorizzazione di Marco il 29/8*
 
 **🟡 PARZIALE** · **🤖 Io**
 
@@ -1319,7 +1285,7 @@
 
 ---
 
-### 114 · 273 · Il secondo pacchetto di app: 10 idee vagliate — *dall'operatore, 30/8*
+### 111 · 273 · Il secondo pacchetto di app: 10 idee vagliate — *dall'operatore, 30/8*
 
 **🔴 NON INIZIATA** · **🤖 Io**
 
@@ -1329,7 +1295,7 @@
 
 ---
 
-### 115 · 269 · Le app dell'Hub: nucleo condiviso e roadmap successive — *dalla ricerca app dell'operatore, 30/8*
+### 112 · 269 · Le app dell'Hub: nucleo condiviso e roadmap successive — *dalla ricerca app dell'operatore, 30/8*
 
 **🔴 NON INIZIATA** · **🤖 Io**
 
@@ -1339,7 +1305,7 @@
 
 ---
 
-### 116 · 264 · Admin, stili di testo: anteprima in tempo reale e sezione collassabile — *IMPORTANTISSIMO, da Marco il 30/8 con screenshot*
+### 113 · 264 · Admin, stili di testo: anteprima in tempo reale e sezione collassabile — *IMPORTANTISSIMO, da Marco il 30/8 con screenshot*
 
 **🟡 PARZIALE** · **🤖 Io**
 
@@ -1349,7 +1315,7 @@
 
 ---
 
-### 117 · 271 · FreeFrame: revisione video self-hosted, servizio separato — *decisione di Marco il 30/8: si installa ora, lo fa Claude Code*
+### 114 · 271 · FreeFrame: revisione video self-hosted, servizio separato — *decisione di Marco il 30/8: si installa ora, lo fa Claude Code*
 
 **🟡 PARZIALE** · **🤖 Io**
 
@@ -1359,7 +1325,7 @@
 
 ---
 
-### 118 · 276 · Export PSD solo PRO, con la corona — *deciso da Marco il 30/8*
+### 115 · 276 · Export PSD solo PRO, con la corona — *deciso da Marco il 30/8*
 
 **🔴 NON INIZIATA** · **🤖 Io**
 
@@ -1369,17 +1335,7 @@
 
 ---
 
-### 119 · 277 · Composizioni di testo a più livelli — *volute da Marco*
-
-**🔴 NON INIZIATA** · **🤖 Io**
-
-**Prossimo passo:** Si costruisce dall'Admin accanto agli stili di testo esistenti (admin-text-styles-section.tsx, rotte admin-text-styles.ts) e viaggia sugli stessi binari delle voci 192/264 (json valido, anteprima vera, ripiego dichiarato…
-
-**Confine completo:** Stato: 🔴 NON INIZIATA. Tipi: ✨ nuova implementazione · 🎨 Admin + editor. Una composizione è una lista ordinata di righe, ognuna con testo esemplificativo, stile (font, peso, colore, effetto ombra/bordo) e trasformazione (rotazione, offset x/y). Si costruisce dall'Admin accanto agli stili di testo esistenti (admin-text-styles-section.tsx, rotte admin-text-styles.ts) e viaggia sugli stessi binari delle voci 192/264 (json valido, anteprima vera, ripiego dichiarato sul json rotto). Nel pannello Testo dell'editor (text-sidebar.tsx, che già unisce catalogo locale e del database con unisciCataloghi da text-presets.ts) la composizione appare in una sezione propria; applicarla crea un gruppo fabric di caselle di testo posizionate per offset, ognuna subito modificabile (la legge di casa: niente oggetti morti, voce 223). Criteri: composizione a 1..N righe (N senza tetto rigido), applicazione in un solo gesto con annulla unico, ogni riga ristilizzabile dopo. Prove: unitarie sul generatore di gruppo da composizione (offset e rotazioni al grado), e2e costruzione dall'Admin + applicazione nell'editor + modifica di una riga, json rotto senza incidenti.
-
----
-
-### 120 · 278 · Musica: riga viva e barra di progresso — *chiesta da Marco il 31/8*
+### 116 · 278 · Musica: riga viva e barra di progresso — *chiesta da Marco il 31/8*
 
 **🔴 NON INIZIATA** · **🤖 Io**
 
@@ -1389,7 +1345,7 @@
 
 ---
 
-### 121 · 292 · I quattro tetti alzati senza voce: la correzione — *errore di ZCode, correzione ordinata da Marco («PUNTO 4 SÌ»)*
+### 117 · 292 · I quattro tetti alzati senza voce: la correzione — *errore di ZCode, correzione ordinata da Marco («PUNTO 4 SÌ»)*
 
 **🔴 NON INIZIATA** · **🤖 Io**
 
@@ -1399,7 +1355,7 @@
 
 ---
 
-### 122 · 293 · La corona Pro sugli oggetti: bandierina Pro per contenuto e migrazione dei dati esistenti — *staccata dalla 248 su misura di Claude Code e ZCode*
+### 118 · 293 · La corona Pro sugli oggetti: bandierina Pro per contenuto e migrazione dei dati esistenti — *staccata dalla 248 su misura di Claude Code e ZCode*
 
 **🔴 NON INIZIATA** · **🤖 Io**
 
@@ -1474,10 +1430,12 @@ posizione a ciò che resta da fare.
 | ✅ **COMPLETATA** | **le foto si vedono anche senza account** | **le foto si vedono anche senza account** | Chiusa il 9/8. Trovato misurando la produzione: /api/images e /api/images/search rispondevano 401 a chi non ha un account, quindi su /demo — l'unica superficie dell'editor senza account, dove mandano tutte le pagine-strumento e la pagina degli annunci /prova —… |
 | ✅ **COMPLETATA** | **il cancello sulle rotte pubbliche** | **il cancello sulle rotte pubbliche** | Chiuso il 9/8, chiesto da Marco dopo l'ispezione delle rotte. ⚠️ Perche' mancava, ed e' la parte istruttiva: il difetto delle foto e' vissuto dal commit di fondazione fino a ieri non perche' nessuno guardasse, ma perche' nessun cancello poteva vederlo — tutte… |
 | ✅ **COMPLETATA** | **65** | **il motore musicale si sceglie fra le repository gia' date** | Chiusa il 9/8 col blocco L10, e il 9/8 e' diventata GRATIS. Il modello e' ACE-Step, primo nella classifica che Marco aveva dato il 31/7: licenza codice MIT e pesi Apache-2.0 verificati alla fonte. ⚠️ Non passa piu' da un fornitore a pagamento: lo stesso… |
+| ✅ **COMPLETATA** | **82** | **la dashboard pesa il doppio delleditor** | CONSEGNATA da incarico 82, verificata e fusa da ZCode il 4/9 (5ee1fee8 fuso in main): SeriePannello e CardQuickActions si scaricano solo al clic (next/dynamic ssr:false, idioma di casa) — dashboard 722.204 → 711.372 byte (tetto 725.000 intatto), editor primo… |
 | ✅ **COMPLETATA** | **62** | **effetti veri sul testo** | CHIUSA l'8/8. Quattro forme su tracciato (arco, onda, bandiera, cerchio) più Rise; ombre Block e 3D; texture dentro le lettere, quattro motivi generati da codice; mesh che deforma il disegno della lettera. ⚠️ E per strada tre difetti vivi dal #57: un testo… |
 | ✅ **COMPLETATA** | **77** | **la pagina d'ingresso e' spoglia** | Chiusa il 9/8. Pannello diviso: il valore accanto al modulo invece che da nessuna parte. ⛔ La repository indicata NON e' stata usata — Nazia-99/Premium-Sign-Up-Login-UI non ha licenza, quindi per difetto tutti i diritti riservati: stessa idea, rifatta col… |
 | ✅ **COMPLETATA** | **67** | **le dieci schermate autenticate si verificano da telefono** | CHIUSA il 26/8 (ZCode). Le UNDICI schermate del catalogo (/dev/dashboard-vera/[schermata], contenuto vero, marcatore schermata-<nome>) guardate a 320, 375 e 414 px, quattro controlli ciascuna: schermata giusta, zero overflow orizzontale, zero elementi fuori… |
 | ✅ **COMPLETATA** | **45** | **«chiedo una critica» in pubblico** | Chiusa il 13/8. Il modulo è sulla pagina pubblica del lavoro e la nuova notifica dedicata arriva al proprietario soltanto dopo una critica salvata; doppioni, autoreferenzialità e guasti della notifica non perdono la critica. Prove mirate 13/13, typecheck e… |
+| ✅ **COMPLETATA** | **11** | **Hero: coppia desktop+mobile** | CONSEGNATA da incarico 98, verificata e fusa da ZCode il 4/9 (d49d192e fuso in main): lhero mostra la COPPIA desktop+telefono — lo stesso progetto «SALDI −40%» vive su entrambi gli schermi, come promette la home. Lettura scelta (strada (a) statica,… |
 | ✅ **COMPLETATA** | **37** | **font gratuiti in crescita** | CONSEGNATA da Gemello 1 in tre tranches, fusa da ZCode il 1/9 (089040bd→d01de07c): /font pubblica con attribuzioni OFL, @font-face a richiesta con selettore virtualizzato (i 231 @import statici fuori), catalogo 155→312 famiglie curate per categorie con font… |
 | ✅ **COMPLETATA** | **46** | **valutare WebCodecs** | CHIUSA il 26/8 (ZCode). Valutazione scritta in docs/VALUTAZIONE-WEBCODECS.md, coi fatti misurati: 31 MB di core, il grafo dei filtri da riscrivere (ma l'anteprima già lo compone), il muxer, e l'audio AAC come problema vero. Verdetto proposto: si resta su… |
 | ✅ **COMPLETATA** | **74** | **il primo articolo con la copertina va pubblicato** | Chiusa il 13/8. L'articolo «PNG, JPG, WebP o SVG: quale formato usare?» è pubblico con copertina originale, card e hero reali; build e smoke verdi, immagine sociale verificata in produzione a 1200×630 nella revisione a1e1c72f. |
@@ -1500,6 +1458,7 @@ posizione a ciò che resta da fare.
 | ✅ **COMPLETATA** | **196** | **nelle Trame l'anteprima «Aa» non si vede** | CHIUSA il 22/8, in tre commit: 26160621 le quattro trame, 1b1c2d7e il testo nero, a475f884 il cancello che impedisce il ritorno. I quattro riquadri dipingono di nuovo (righe 247, puntini 133, quadretti 250, grana 177 pixel su 7.200, di giorno) e npm run… |
 | ✅ **COMPLETATA** | **197** | **la generazione fallisce sempre: il muro dei 60 secondi** | CHIUSA il 23/8, in due commit fusi con a6bcc931: 20c3706f — si molla a 50 s cronometrati invece di morire a 60 — e 787d4417, che spezza il lavoro in due tempi. La prova: src/app/api/[[...route]]/ai.ts:556 monta POST /generate-image/avvia, che accoda e torna… |
 | ✅ **COMPLETATA** | **198** | **la gerarchia del testo appiattita su cinque pagine** | CHIUSA il 26/8 (ZCode). Due ruoli nuovi della famiglia su-scuro — --su-scuro-testo (slate-300) e --su-scuro-servizio (slate-400) — al posto del grigio del palcoscenico prestato a secondario e terziario insieme. 41 punti di chiamata ricondotti uso per uso su… |
+| ✅ **COMPLETATA** | **199** | **la carta del marketing non si spegne di notte** | CONSEGNATA da incarico 97 — STRADA (b), decisa da Marco il 3/9 — verificata e fusa da ZCode il 4/9 (5653125f fuso in main): i token del foglio diventano FISSI (html.to-dark ri-dichiara la STESSA palette di giorno con specificità superiore) — il marketing resta… |
 | ✅ **COMPLETATA** | **202** | **il nome in prestito: 42 righe su 48 convertite** | CHIUSA il 26/8 (ZCode). Zero veli bg-primary-foreground/ rimasti nel sorgente (grep a tappeto): le ultime tre righe — conteggio pixel e chiudi dell'anteprima grande, pastiglia «beta» del wordmark — passate a su-scuro. Stessi pixel, il nome del mestiere. |
 | ✅ **COMPLETATA** | **213** | **la trama del testo non torna riaprendo il progetto** | CHIUSA il 26/8 (ZCode, riverifica post-222). La riparazione della 222 copre anche questa: la prova e2e/smoke-trame-riapertura.mjs — estesa col controllo del colore di base — applica una trama, salva, riapre e verifica Pattern vivo (500 colori) e colore scelto… |
 | ✅ **COMPLETATA** | **214** | **il testo con la trama «Punti» non si seleziona** | CHIUSA il 26/8 (ZCode, riverifica post-222). Nessuna delle due piste della scheda: era lo stesso stato corrotto della 222. Sonda in staging sulla build riparata: quattro testi con le quattro trame, tutti selezionabili col clic — «Punti» incluso. |
@@ -1550,6 +1509,7 @@ posizione a ciò che resta da fare.
 | ✅ **COMPLETATA** | **232** | **la cache che nascondeva le riparazioni delle miniature** | APERTA E CHIUSA il 26/8 (e352152c). Misurato oggi in produzione: POST /api/templates/ripara-miniature-seed risponde «righeAggiornate: 23, rimaste: 5», e /modelli ricaricato mostra ancora 8 schede rotte — tre (Post · Beauty, Post · Palestra, Quadrato · Offerta)… |
 | ✅ **COMPLETATA** | **235** | **chi ha Ultra si vedeva scritto «Pro»** | APERTA E CHIUSA il 26/8 (c06eb6ab). Segnalata da Marco con due schermate: il pannello admin diceva Ultra, /account «Piano Pro — Sei un membro Pro. Grazie!». L'admin diceva il vero: i tre rami della scheda (beta / Pro / gratis) non nominavano «ultra» da nessuna… |
 | ✅ **COMPLETATA** | **275** | **Admin: Gestione template AVANZATA — modifica il contenuto, clona, crea** | CONSEGNATA da Gemello 2, fusa da ZCode il 31/8 (2ffd8b56+e6c4e072): modifica con avviso «stai modificando l'originale», clona con suffisso copia e originale intatto, crea nuovo con categoria; rotte dedicate, i18n ×37; e2e del giro completo VERDE alla verifica… |
+| ✅ **COMPLETATA** | **277** | **Composizioni di testo a più livelli: mini-loghi e titoli composti** | CONSEGNATA da incarico 86 — il resto dei criteri — verificata e fusa da ZCode il 4/9 (63bd6cfd fuso in main): peso, ombra e bordo di RIGA nascono come campi opzionali nel modello (peso 100–900, ombra blur 0–100/offsetY ±100, bordo 0–40), arrivano da… |
 | ✅ **COMPLETATA** | **X01** | **Migrazione v53 per recesso e rimborso applicata** | Marco ha eseguito la migrazione dal pannello il 12/8. Il risultato è rimasto 74 voci applicate, ed è corretto: non sono 74 sole tabelle, ma l'inventario misto di tabelle, colonne e marcatori dello schema; recesso_richiesta era già compresa nelle 74. La salute… |
 | ✅ **COMPLETATA** | **X04** | **Collegamento Google e GitHub provato su un account reale** | Il 12/8 ho eseguito uscita e rientro prima con Google e poi con GitHub nella sessione autorizzata. Entrambi hanno ricondotto allo stesso account marco.delia@gmail.com, con lo stesso profilo, piano Pro, stato dei due provider e progetto «Progetto senza titolo»… |
 | ✅ **COMPLETATA** | **X13** | **Colore distruttivo più leggibile — applicato** | Approvato da Marco il 19/8 («SÌ, e subito: un colore d'avviso che non si legge è un difetto di sicurezza»). Token chiaro 45%→40%: misurato dipingendo la superficie vera, il testo d'avviso sulla tinta passa da 4,32 a 5,16; il riquadro auth torna al token… |
@@ -1564,11 +1524,12 @@ posizione a ciò che resta da fare.
 | ✅ **COMPLETATA** | **X96** | **n8n self-hosted disponibile** | Istanza nostra attiva su n8n.primisugoogle.com; l'hosting non è più un blocco per le automazioni. |
 
 <details>
-<summary><strong>Apri lo storico completo delle 141 consegne e release</strong></summary>
+<summary><strong>Apri lo storico completo delle 142 consegne e release</strong></summary>
 
 Lo storico non è una seconda coda: documenta le consegne precedenti, dalla più
 recente alla più antica. Il dettaglio e le prove restano in `ROADMAP.md`.
 
+- ✅ 4 SETTEMBRE — dodici consegne degli incarichi del box Linux fuse, e il registro allineato (82, 11, 199, 277 chiuse; 29 e 42 avanzano)
 - ✅ 2 SETTEMBRE — incarico staging-linux consegnato, verificato e fuso (Claude Code)
 - ✅ 1 SETTEMBRE — due consegne fuse e chiuse: 37 (font ×3 tranches) e 261 (catalogo a griglia)
 - ✅ 31 AGOSTO — cinque voci consegnate e fuse registrate come chiuse (169, 115, 170, 263, 267)
