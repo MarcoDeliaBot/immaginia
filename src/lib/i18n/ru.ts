@@ -2901,5 +2901,6 @@ export const ru: Record<TranslationKey, string> = {
   "scarica.qualita": "Качество",
   "scarica.pagine": "Страницы",
   "scarica.pagine.aiuto": "напр. 1, 3 — пусто = все",
-  "scarica.descrizione": "Выбери формат, размер и качество"
+  "scarica.descrizione": "Выбери формат, размер и качество",
+  "account.pianoAssegnato": "Ваш тариф назначен Immaginia: счёта для просмотра нет. Чтобы изменить его, напишите в поддержку.",
 };

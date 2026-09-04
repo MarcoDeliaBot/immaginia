@@ -2904,5 +2904,6 @@ export const sk: Record<TranslationKey, string> = {
   "scarica.qualita": "Kvalita",
   "scarica.pagine": "Strany",
   "scarica.pagine.aiuto": "napr. 1, 3 — prázdne = všetky",
-  "scarica.descrizione": "Vyber formát, rozmer a kvalitu"
+  "scarica.descrizione": "Vyber formát, rozmer a kvalitu",
+  "account.pianoAssegnato": "Váš tarif pridelila Immaginia: faktúru na zobrazenie nie je. Na zmenu napíšte podpore.",
 };

@@ -2904,5 +2904,6 @@ export const no: Record<TranslationKey, string> = {
   "scarica.qualita": "Kvalitet",
   "scarica.pagine": "Sider",
   "scarica.pagine.aiuto": "f.eks. 1, 3 — tom = alle",
-  "scarica.descrizione": "Velg format, størrelse og kvalitet"
+  "scarica.descrizione": "Velg format, størrelse og kvalitet",
+  "account.pianoAssegnato": "Planen din er tildelt av Immaginia: det er ingen faktura å se. For å endre den, skriv til supporten.",
 };

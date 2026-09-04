@@ -2904,5 +2904,6 @@ export const bg: Record<TranslationKey, string> = {
   "scarica.qualita": "Качество",
   "scarica.pagine": "Страници",
   "scarica.pagine.aiuto": "напр. 1, 3 — празно = всички",
-  "scarica.descrizione": "Избери формат, размер и качество"
+  "scarica.descrizione": "Избери формат, размер и качество",
+  "account.pianoAssegnato": "Вашият план е възложен от Immaginia: няма фактура за преглед. За промяна пишете на поддръжката.",
 };

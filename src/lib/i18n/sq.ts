@@ -2901,5 +2901,6 @@ export const sq: Record<TranslationKey, string> = {
   "scarica.qualita": "Cilësia",
   "scarica.pagine": "Faqet",
   "scarica.pagine.aiuto": "p.sh. 1, 3 — bosh = të gjitha",
-  "scarica.descrizione": "Zgjidh formatin, madhësinë dhe cilësinë"
+  "scarica.descrizione": "Zgjidh formatin, madhësinë dhe cilësinë",
+  "account.pianoAssegnato": "Paketin tënde e ka caktuar Immaginia: nuk ka faturë për të parë. Për ta ndryshuar, shkruaj mbështetjes.",
 };

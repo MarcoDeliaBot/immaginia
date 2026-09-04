@@ -2911,5 +2911,6 @@ export const ko: Record<TranslationKey, string> = {
   "scarica.qualita": "품질",
   "scarica.pagine": "페이지",
   "scarica.pagine.aiuto": "예: 1, 3 — 비우면 전체",
-  "scarica.descrizione": "형식, 크기, 품질을 고르세요"
+  "scarica.descrizione": "형식, 크기, 품질을 고르세요",
+  "account.pianoAssegnato": "당신의 플랜은 Immaginia가 할당했습니다: 볼 수 있는 청구서가 없습니다. 변경하려면 지원팀에 문의하세요.",
 };

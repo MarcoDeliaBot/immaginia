@@ -2904,5 +2904,6 @@ export const lt: Record<TranslationKey, string> = {
   "scarica.qualita": "Kokybė",
   "scarica.pagine": "Puslapiai",
   "scarica.pagine.aiuto": "pvz. 1, 3 — tuščia = visos",
-  "scarica.descrizione": "Pasirink formatą, dydį ir kokybę"
+  "scarica.descrizione": "Pasirink formatą, dydį ir kokybę",
+  "account.pianoAssegnato": "Jūsų planą paskyrė Immaginia: sąskaitosfaktyros peržiūrėti nėra. Keisti rašykite palaikymui.",
 };

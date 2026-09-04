@@ -2904,5 +2904,6 @@ export const pt: Record<TranslationKey, string> = {
   "scarica.qualita": "Qualidade",
   "scarica.pagine": "Páginas",
   "scarica.pagine.aiuto": "ex. 1, 3 — vazio = todas",
-  "scarica.descrizione": "Escolha formato, tamanho e qualidade"
+  "scarica.descrizione": "Escolha formato, tamanho e qualidade",
+  "account.pianoAssegnato": "O teu plano foi atribuído pela Immaginia: não há fatura para ver. Para o mudar, escreve ao suporte.",
 };

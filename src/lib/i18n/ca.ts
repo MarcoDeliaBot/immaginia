@@ -2904,5 +2904,6 @@ export const ca: Record<TranslationKey, string> = {
   "scarica.qualita": "Qualitat",
   "scarica.pagine": "Pàgines",
   "scarica.pagine.aiuto": "p. ex. 1, 3 — buit = totes",
-  "scarica.descrizione": "Tria format, mida i qualitat"
+  "scarica.descrizione": "Tria format, mida i qualitat",
+  "account.pianoAssegnato": "El teu pla ha estat assignat per Immaginia: no hi ha cap factura a veure. Per canviar-lo, escriu al suport.",
 };

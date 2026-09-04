@@ -2904,5 +2904,6 @@ export const hr: Record<TranslationKey, string> = {
   "scarica.qualita": "Kvaliteta",
   "scarica.pagine": "Stranice",
   "scarica.pagine.aiuto": "npr. 1, 3 — prazno = sve",
-  "scarica.descrizione": "Odaberi format, veličinu i kvalitetu"
+  "scarica.descrizione": "Odaberi format, veličinu i kvalitetu",
+  "account.pianoAssegnato": "Tvoj plan dodijelila je Immaginia: nema računa za pregled. Za promjenu piši podršci.",
 };

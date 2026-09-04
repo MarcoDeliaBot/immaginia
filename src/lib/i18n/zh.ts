@@ -2911,5 +2911,6 @@ export const zh: Record<TranslationKey, string> = {
   "scarica.qualita": "质量",
   "scarica.pagine": "页面",
   "scarica.pagine.aiuto": "例如 1, 3 — 留空 = 全部",
-  "scarica.descrizione": "选择格式、尺寸和质量"
+  "scarica.descrizione": "选择格式、尺寸和质量",
+  "account.pianoAssegnato": "你的方案由 Immaginia 分配：没有账单可查看。要更改它，请联系客服。",
 };

@@ -411,4 +411,5 @@ export const en = {
   "moderazione.appello.errore": "The appeal didn't go through: try again",
   "editor.aperturaFallita": "We couldn't open this project. Try again later.",
   "editor.tornaAllaHome": "Back to home",
+  "account.pianoAssegnato": "Your plan was assigned by Immaginia: there's no invoice to see. To change it, write to Support.",
 } as const;

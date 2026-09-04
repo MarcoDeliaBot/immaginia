@@ -2904,5 +2904,6 @@ export const lv: Record<TranslationKey, string> = {
   "scarica.qualita": "Kvalitāte",
   "scarica.pagine": "Lappuses",
   "scarica.pagine.aiuto": "piem. 1, 3 — tukšs = visas",
-  "scarica.descrizione": "Izvēlies formātu, izmēru un kvalitāti"
+  "scarica.descrizione": "Izvēlies formātu, izmēru un kvalitāti",
+  "account.pianoAssegnato": "Tavu plānu piešķīra Immaginia: nav rēķina, ko apskatīt. Lai mainītu, raksti atbalstam.",
 };

@@ -2904,5 +2904,6 @@ export const et: Record<TranslationKey, string> = {
   "scarica.qualita": "Kvaliteet",
   "scarica.pagine": "Leheküljed",
   "scarica.pagine.aiuto": "nt 1, 3 — tühi = kõik",
-  "scarica.descrizione": "Vali vorming, suurus ja kvaliteet"
+  "scarica.descrizione": "Vali vorming, suurus ja kvaliteet",
+  "account.pianoAssegnato": "Sinu plaani määras Immaginia: arvet pole näha. Selle muutmiseks kirjuta toeles.",
 };

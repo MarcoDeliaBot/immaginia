@@ -2904,5 +2904,6 @@ export const ga: Record<TranslationKey, string> = {
   "scarica.qualita": "Cáilíocht",
   "scarica.pagine": "Leathanaigh",
   "scarica.pagine.aiuto": "m.sh. 1, 3 — folamh = uile",
-  "scarica.descrizione": "Roghnaigh formáid, méid agus cáilíocht"
+  "scarica.descrizione": "Roghnaigh formáid, méid agus cáilíocht",
+  "account.pianoAssegnato": "Rinne Immaginia do phlean a shannadh: níl aon sonraisc le feiceáil. Chun é a athrú, scríobh don tacaíocht.",
 };
