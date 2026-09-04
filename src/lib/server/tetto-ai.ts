@@ -124,3 +124,23 @@ export const eseguiConTetto = async <T>({
     costoStimatoEuro: COSTI_STIMATI_EURO[operazione],
   };
 };
+
+/** LA DECISIONE DI RIFIUTO quando il tetto globale è raggiunto — mancava:
+ * eseguiConTetto torna un EsitoTetto e non sa di HTTP, e la forma della
+ * risposta la scrive chi la manda (quotaEsaurita-forte, vedi le rotte).
+ * Torna i numeri del tetto se la chiamata va rifiutata, null se si passa.
+ * Il verso in caso di errore di lettura è quello scritto qui sopra
+ * (fail-open: se il conto non si legge, non si blocca nessuno) e NON cambia. */
+export const tettoGlobaleRaggiunto = async (
+  userId: string,
+  deps: DipendenzeTetto = reali,
+): Promise<{ usate: number; tetto: number; piano: Piano } | null> => {
+  try {
+    const esito = await statoTetto(userId, deps);
+    return esito.decisione === "gratuito"
+      ? { usate: esito.usate, tetto: esito.tetto, piano: esito.piano }
+      : null;
+  } catch {
+    return null;
+  }
+};

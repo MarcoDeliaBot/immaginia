@@ -182,3 +182,57 @@ describe("route segmenta: la quota del mese (119)", () => {
     assert.deepEqual(consumi, [], "una chiamata fallita non deve mangiare la quota");
   });
 });
+
+// ── 120: il tetto globale ────────────────────────────────────────────────────
+// Stesso contratto della gemella outpaint: raggiunto → 429 senza fornitore né
+// consumo; lontano → la risposta di prima della cura.
+describe("route segmenta: il tetto globale (120)", () => {
+  const oldKey = process.env.FAL_KEY;
+  before(() => { process.env.FAL_KEY = "fal-test-key"; });
+  after(() => {
+    if (oldKey === undefined) delete process.env.FAL_KEY;
+    else process.env.FAL_KEY = oldKey;
+  });
+  const tetto = (usate: number, tettoDi: number) => ({
+    pianoDi: async () => "pro" as const,
+    tettoDi: async () => tettoDi,
+    usateDi: async () => usate,
+    segna: async () => {},
+  });
+
+  test("tetto raggiunto → 429 quota-ai e ZERO chiamate a fal, ZERO consumi segnati", async () => {
+    let chiamate = 0;
+    const consumi: string[] = [];
+    const app = createSegmentaRoute({
+      authenticate: authenticated,
+      fetcher: async () => { chiamate++; return new Response("{}", { status: 200 }); },
+      consumeLimit: noRateLimit,
+      tetto: tetto(50, 50),
+      segnaConsumo: async (_u, o) => { consumi.push(o); },
+    });
+    const response = await app.request(request());
+    assert.equal(response.status, 429);
+    assert.deepEqual(await response.json(), {
+      data: null, error: "quota-ai", usate: 50, quota: 50, piano: "pro",
+    });
+    assert.equal(chiamate, 0, "il fornitore non viene toccato col tetto pieno");
+    assert.deepEqual(consumi, [], "il ripiego non segnala consumo");
+  });
+
+  test("tetto lontano → la risposta è quella di prima della cura", async () => {
+    const app = createSegmentaRoute({
+      authenticate: authenticated,
+      fetcher: async () => new Response(JSON.stringify({
+        individual_masks: [{ url: "https://fal.media/mask-1.png", width: 1024, height: 1024 }],
+      }), { status: 200, headers: { "Content-Type": "application/json" } }),
+      consumeLimit: noRateLimit,
+      tetto: tetto(1, 100_000),
+      segnaConsumo: async () => {},
+    });
+    const response = await app.request(request());
+    assert.equal(response.status, 200);
+    assert.deepEqual(await response.json(), {
+      masks: [{ url: "https://fal.media/mask-1.png", width: 1024, height: 1024 }],
+    });
+  });
+});
