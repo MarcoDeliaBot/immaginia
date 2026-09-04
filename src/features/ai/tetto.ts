@@ -45,6 +45,9 @@ export const COSTI_STIMATI_EURO: Record<OperazioneAi, number> = {
   // 147: 0,00111 $/s di calcolo misurato il 4/9 sulla pagina fal
   // (fal-ai/esrgan); ~5-10 s a immagine.
   "ingrandisci": 0.01,
+  // 149: 0,02 $ ogni 1.000 caratteri misurato il 4/9 (fal-ai/kokoro/italian);
+  // una chiamata è al massimo 2.000 caratteri.
+  voce: 0.04,
 };
 
 /** Il motore che ha risposto: quello a pagamento o quello gratuito. */

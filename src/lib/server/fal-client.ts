@@ -150,3 +150,22 @@ export const ingrandisciConFal = async (
   input: FalUpscaleInput,
   options?: FalCallOptions,
 ): Promise<FalUpscaleResult> => callFal(FAL_UPSCALE_MODEL, input, options);
+
+// ── 149: LA VOCE NARRANTE (voce 257) — Kokoro italiano. Prezzo misurato il
+// 4/9 sulla pagina fal (fal.ai/models/fal-ai/kokoro/italian): 0,02 $ ogni
+// 1.000 caratteri. Voci: if_sara (femminile), im_nicola (maschile).
+export const FAL_TTS_MODEL = "fal-ai/kokoro/italian";
+
+export interface FalVoceInput {
+  prompt: string;
+  voice: "if_sara" | "im_nicola";
+}
+
+export interface FalVoceResult {
+  audio: { url: string; content_type?: string };
+}
+
+export const parlaConFal = async (
+  input: FalVoceInput,
+  options?: FalCallOptions,
+): Promise<FalVoceResult> => callFal(FAL_TTS_MODEL, input, options);
