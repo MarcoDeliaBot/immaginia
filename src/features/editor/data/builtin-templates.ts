@@ -77,6 +77,9 @@ import volantinoGrandeApertura from "./templates/volantino-grande-apertura.json"
 import slidePitch169 from "./templates/slide-pitch-16-9.json";
 import copertinaPodcast from "./templates/copertina-podcast.json";
 import menuDelGiornoA4 from "./templates/menu-del-giorno-a4.json";
+import grigliaQuadretti from "./templates/griglia-quadretti.json";
+import grigliaPuntinata from "./templates/griglia-puntinata.json";
+import grigliaIsometrica from "./templates/griglia-isometrica.json";
 
 export type BuiltinTemplate = {
   id: string;
@@ -91,6 +94,37 @@ export type BuiltinTemplate = {
 const asJson = (o: unknown) => JSON.stringify(o);
 
 export const BUILTIN_TEMPLATES: BuiltinTemplate[] = [
+  // ── CARTA E GRIGLIE STAMPABILI (voce 56, incarico 137) ──
+  // Un solo oggetto per modello: rect a piena pagina con fill pattern SVG.
+  // Gratis: è carta. La categoria la deriva categorySlugOf dalle misure
+  // (2480×3508 verticale → poster-e-volantini), nessun campo nuovo.
+  {
+    id: "builtin-griglia-quadretti",
+    name: "Quadretti 5 mm — A4",
+    json: asJson(grigliaQuadretti),
+    width: 2480,
+    height: 3508,
+    isPro: false,
+    thumbnailUrl: "/templates/griglia-quadretti.svg",
+  },
+  {
+    id: "builtin-griglia-puntinata",
+    name: "Puntinata 5 mm — A4",
+    json: asJson(grigliaPuntinata),
+    width: 2480,
+    height: 3508,
+    isPro: false,
+    thumbnailUrl: "/templates/griglia-puntinata.svg",
+  },
+  {
+    id: "builtin-griglia-isometrica",
+    name: "Isometrica 10 mm — A4",
+    json: asJson(grigliaIsometrica),
+    width: 2480,
+    height: 3508,
+    isPro: false,
+    thumbnailUrl: "/templates/griglia-isometrica.svg",
+  },
   {
     id: "builtin-mega-sale",
     name: "Mega Sale — Instagram post",
