@@ -52,11 +52,17 @@ test("il flag del build è il tetto del cancello: lo stesso numero, per import",
   assert.equal(typeof TETTO_HEAP_BUILD_MB, "number");
 });
 
-test("package.json chiama build.mjs, e non esiste un secondo ponto", () => {
+test("Vercel esegue next build NUDO, e il tetto vive solo in build:tetto", () => {
+  // La sutura della fusione (4/9): il cancello del registro pretende
+  // `build === "next build"` — il deploy di produzione non passa da un
+  // involucro nostro. Il tetto della voce 195 resta disponibile in LOCALE
+  // come `build:tetto`: stesso script, stesso UNICO numero (importato dal
+  // cancello, mai copiato).
   const pkg = JSON.parse(readFileSync(join(RADICE, "package.json"), "utf8"));
-  assert.equal(pkg.scripts.build, "node scripts/build.mjs");
-  const tutti = Object.entries<string>(pkg.scripts).filter(
-    ([k, v]) => k !== "build" && /scripts\/build\.mjs/.test(v),
+  assert.equal(pkg.scripts.build, "next build");
+  assert.equal(pkg.scripts["build:tetto"], "node scripts/build.mjs");
+  const altri = Object.entries<string>(pkg.scripts).filter(
+    ([k, v]) => k !== "build:tetto" && /scripts\/build\.mjs/.test(v),
   );
-  assert.deepEqual(tutti, [], `esiste un secondo modo di buildare: ${tutti.map(([k]) => k).join(", ")}`);
+  assert.deepEqual(altri, [], `build.mjs citato da troppi script: ${altri.map(([k]) => k).join(", ")}`);
 });

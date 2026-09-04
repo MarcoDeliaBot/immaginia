@@ -107,8 +107,13 @@ const morte = dichiarate.filter((k) => !letta(k));
 
 describe("il cancello delle chiavi i18n mai lette", () => {
   it("la sonda vede i due mondi: una chiave letta e il dizionario pieno", () => {
-    // controllo positivo: se la sonda non vede nulla, è rossa a torto per sempre
-    assert.ok(dichiarate.length > 500, `en.ts sembra vuoto (${dichiarate.length} chiavi)`);
+    // controllo positivo: se la sonda non vede nulla, è rossa a torto per sempre.
+    // ⚠️ La soglia è un sanity check, non un tetto: en.ts è il FALLBACK SINCRONO
+    // e si assottiglia a ogni estrazione della voce 32 — il gruppo blogAi è
+    // uscito col ribasso del 122 (4/9), en-blogai.ts è registrato in chiavi.ts.
+    // Sotto le ~200 chiavi residue non c'è nulla di rotto: la sonda deve solo
+    // dire «il dizionario c'è», quindi il margine resta largo.
+    assert.ok(dichiarate.length > 150, `en.ts sembra vuoto (${dichiarate.length} chiavi)`);
     assert.ok(
       dichiarate.some((k) => k.startsWith("media.tab.") && letta(k)),
       "la canarina media.tab.photo non risulta letta: il raccoglitore è rotto",

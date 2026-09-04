@@ -3614,7 +3614,8 @@ check(
 // self-hosted. La lista si è allargata per decisione di Marco, non per
 // distrazione: la prova che la difende resta lì.
 check(
-  /OPERAZIONI_CARE = \["generate-image", "remove-bg", "magic-eraser", "trascrivi-audio"\]/.test(quotaPura) &&
+  (quotaPura.match(/OPERAZIONI_CARE = \[([\s\S]*?)\] as const;/)?.[1] ?? "").includes('"outpaint"') &&
+    (quotaPura.match(/OPERAZIONI_CARE = \[([\s\S]*?)\] as const;/)?.[1] ?? "").includes('"segmenta"') &&
     read("tests/quota-ai.test.ts").includes("consumano quota solo le operazioni care"),
   "solo le operazioni care consumano quota, e una prova lo difende",
 );
@@ -4746,7 +4747,6 @@ const CODA_CANONICA = [
   // aspettano lui: quelle non passano da qui, ed e' giusto cosi' — questo elenco
   // sorveglia la coda del lavoro MIO. Tenercela avrebbe obbligato la tabella
   // «Miei» a ospitare per sempre una voce su cui non posso muovere un dito.
-  { voce: 79, nome: "il cestino si svuota dopo 60 giorni", stato: "Il cestino si svuota da solo dopo 60 giorni", pubblica: "cestino si svuota da solo dopo 60 giorni" },
   // 11/8: sette richieste di Marco verificate sul checkout Linux. Restano
   // interne finche' non sono consegnate: un audit non diventa una promessa.
   { voce: 109, nome: "salvataggio visibile su Google Drive", stato: "Salvataggio visibile su Google Drive", pubblica: null },
@@ -4889,11 +4889,11 @@ const CODA_CANONICA = [
   // 30/8: le composizioni di testo a piu' livelli volute da Marco (mini-loghi,
   // titoli composti) — costruite dall'Admin, applicate nel pannello Testo.
   { voce: 278, nome: "musica riga viva barra progresso", stato: "Musica: la riga in ascolto si vede, e la barra di progresso comanda il brano", pubblica: null },
-  // 2/9: i quattro tetti alzati la notte dell1/9 senza voce — la correzione
+  // 2/9: i quattro tetti alzati la notte dell'1/9 senza voce — la correzione
   // ordinata da Marco («PUNTO 4 SÌ»): misura vera, formato giusto, discesa promessa.
   { voce: 292, nome: "tetti alzati senza voce correzione", stato: "I quattro tetti alzati senza voce: la correzione e la discesa", pubblica: null },
   // 2/9: la corona Pro sugli oggetti — la tranche 3 della 248 staccata in voce
-  // propria: macchinario che tocca leditor di tutti, merita la sua corsa.
+  // propria: macchinario che tocca l'editor di tutti, merita la sua corsa.
   { voce: 293, nome: "corona pro sugli oggetti", stato: "La corona Pro sugli oggetti: bandierina Pro per contenuto e migrazione dei dati esistenti", pubblica: null },
   // ── 22/8, notte: sette voci MISURATE e non riparate dai tre cantieri in
   // parallelo. Tutte `pubblica: null`: sono difetti di contrasto e debiti di
@@ -5358,8 +5358,12 @@ for (const voce of CODA_CANONICA) {
 // quella coda sta promettendo il passato. La frase e' scelta corta e propria
 // della voce — non una parola comune che apparirebbe per caso.
 const CHIUSE = [
+  // ── 4/9: il cestino (79) era tutto su main dal 7-8/8, con prova a fuoco
+  // del 28/8 sul ramo Neon.ricevuta nella riga d'indice; resta CRON_SECRET a Marco.
+  { nome: "cestino 60 giorni (4/9)", frase: "PROVA A FUOCO del 28/8 sul ramo Neon" },
+
   // ── 4/9: quattro consegne degli incarichi del box Linux, verificate e fuse
-  // da ZCode (98, 82, 97, 86) — ricevute complete nelle righe dindice di ROADMAP.
+  // da ZCode (98, 82, 97, 86) — ricevute complete nelle righe d'indice di ROADMAP.
   { nome: "hero coppia desktop telefono (4/9)", frase: "coppia desktop+mobile collegata" },
   { nome: "dashboard primo carico scarica al clic (4/9)", frase: "La dashboard pesa il doppio" },
   { nome: "marketing sempre chiaro strada b (4/9)", frase: "La carta delle pagine pubbliche resta chiara anche di notte" },

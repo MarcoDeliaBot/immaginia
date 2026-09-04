@@ -18,7 +18,7 @@
   "scripts": {
     "postinstall": "node scripts/sync-pdfjs-worker.mjs",
     "dev": "next dev",
-    "build": "node scripts/build.mjs",
+    "build": "next build",
     "start": "next start",
     "lint": "eslint . --max-warnings=0",
     "mcp": "node scripts/immaginia-mcp.mjs",
@@ -156,7 +156,9 @@
     "test:anteprime-design": "node --import tsx --experimental-test-module-mocks --test tests/anteprime-design.mock-test.ts",
     "test:ritiro-anteprime": "node e2e/test-ritiro-anteprime.mjs",
     "test:e2e:composizioni-277": "node e2e/run.mjs e2e/smoke-composizioni-277-browser.mjs",
-    "db:nasci": "tsx scripts/nasci-db.mjs"
+    "db:nasci": "tsx scripts/nasci-db.mjs",
+    "build:tetto": "node scripts/build.mjs",
+    "test:nascita-125": "npx tsx --test e2e/test-nascita-pg.ts"
   },
   "dependencies": {
     "@atlaskit/pragmatic-drag-and-drop": "^2.0.1",

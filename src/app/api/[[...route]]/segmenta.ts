@@ -17,8 +17,8 @@ import { FalApiError, segmentaConFal } from "@/lib/server/fal-client";
 // se la chiamata è andata bene. SAM 2 costa crediti fal.ai veri a ogni
 // chiamata: la rotta era l'unica delle due fal senza NESSUN controllo di
 // piano — un free poteva chiamarla dieci volte al minuto, tutto il giorno.
-// Niente `hasPro` aggiunto: con la quota per piano un free ha la quota del
-// suo piano; se Marco vuole «solo Pro» lo dirà lui.
+// «Solo Pro» lo ha detto Marco (4/9): il cancello hasPro sta nel gestore, a
+// valle della sola autenticazione; la quota del piano resta come secondo freno.
 // ─────────────────────────────────────────────────────────────────────────────
 
 const BODY_LIMIT = 16 * 1024 * 1024;
@@ -65,7 +65,7 @@ const quotaEsaurita = async (
   } catch {
     /* se non si riesce a leggere l'interruttore, l'AI resta accesa */
   }
-  const userId = userIdOf(c);
+  const userId = userOf(c).id;
   if (!userId) return null;
   try {
     const { pianoPerLeQuote } = await import("@/lib/server/abbonamento");

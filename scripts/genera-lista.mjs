@@ -81,7 +81,7 @@ const PARZIALI = new Set([
   "38", "40", "42", "53", "61", "64",
   "68", "71", "78", "89", "90", "91", "93", "94", "15", "69", "92",
   "97", "100", "101", "102", "110", "112", "113",
-  "117", "121", "122", "123", "126", "127", "128",
+  "117", "121", "122", "123", "126", "127",
   "119", "120", "132", "134", "136", "139", "140",
   // 14/8: la 105 e' implementata, verificata e integrata localmente su main
   // — build di produzione verde e prova anonima 60/60 — ma NON inviata e non
@@ -117,12 +117,15 @@ const PARZIALI = new Set([
   // in ROADMAP.md non basta, e il 17/8 e' costato un giro per scoprirlo.
   ]);
 const IN_LAVORAZIONE = new Set(["138"]);
-const BLOCCATE = new Set(["22", "26", "73", "79"]);
+// 4/9: la 79 esce (chiusa); 128, 129 e 293 entrano — bloccate dal migratore
+// canonico deciso da ZCode: niente tavole nuove finché db:migrate non sta nel
+// rito di pubblicazione (drizzle canonico, admin-migrations congelato).
+const BLOCCATE = new Set(["22", "26", "73", "128", "129", "293"]);
 
 // «Miei» significa che posso scrivere il codice, non sempre che posso anche
 // accenderlo, spendere, firmare o approvarlo su un servizio di terzi.
 const CONDIVISE_CON_MARCO = new Set([
-  "10", "22", "25", "26", "33", "73", "79", "89", "92", "93",
+  "10", "22", "25", "26", "33", "73", "89", "92", "93",
   "100", "101", "102", "119", "120",
   // 22/8, notte: le tre voci di grafica misurate e non riparate. Non sono
   // «mie» perche' il prossimo gesto e' una SCELTA di Marco, non una riga di
@@ -130,7 +133,7 @@ const CONDIVISE_CON_MARCO = new Set([
   // diventa l'hover del pulsante d'azione del cruscotto (200), e come si tratta
   // di notte un idioma di grafica che vive in otto file (201). Scritte «mie»
   // gli direbbero che non sta aspettando nessuno, e non e' vero.
-  // 4/9: la 199 esce — strada (b) decisa da Marco il 3/9 e consegnata dallincarico 97 (fusa in main).
+  // 4/9: la 199 esce — strada (b) decisa da Marco il 3/9 e consegnata dall'incarico 97 (fusa in main).
   "200",
   // 17/8, POMERIGGIO: la 164 esce da qui. Ci era entrata la mattina perche' la
   // visibilita' dei modelli dati alla comunita' era una decisione commerciale
