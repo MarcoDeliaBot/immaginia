@@ -157,6 +157,8 @@ export interface EditorHookProps {
 };
 
 export type BuildEditorProps = {
+  /** VOCE 293 tranche 0: false = gli oggetti Pro si caricano bloccati. */
+  puoAprire: boolean;
   undo: () => void;
   redo: () => void;
   save: (skip?: boolean) => void;

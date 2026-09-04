@@ -320,6 +320,7 @@ export const ja: Record<TranslationKey, string> = {
   "billing.late.body": "プロジェクトはあと {n} 日間、開いたままダウンロードもできます。支払いが完了するまで Pro の機能は停止します。たいていはカードの有効期限切れが原因です。",
   "billing.late.action": "支払い方法を更新",
   "billing.expired.toast": "プランが期限切れです — 更新すると書き出しとPro機能が使えます。",
+  "pro.elementoBloccato": "Pro要素はアクティブなプランでのみ編集できます",
   "premi.title": "特典",
   "np.cat.hero": "ヒーロー画像と Web バナー",
   "np.hero.desc": "記事、ブログ、ホームページ、Shopify ストア向けのプロフェッショナルな画像。",

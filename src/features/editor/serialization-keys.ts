@@ -12,6 +12,7 @@ export const JSON_KEYS = [
   // Identità stabile per command layer, AI e futuro MCP. Viene assegnata
   // automaticamente anche ai vecchi progetti al primo caricamento.
   "objectId",
+  "immaginiaPro", // voce 293: il contenuto Pro resta Pro (tranche 0)
   "name",
   "gradientAngle",
   "selectable",

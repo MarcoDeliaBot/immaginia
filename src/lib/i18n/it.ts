@@ -2075,6 +2075,7 @@ export const it: Record<TranslationKey, string> = {
   "billing.late.body": "I tuoi progetti restano aperti e scaricabili per altri {n} giorni. Le funzioni Pro sono sospese finché il pagamento non va a buon fine — di solito è solo una carta scaduta.",
   "billing.late.action": "Aggiorna il metodo di pagamento",
   "billing.expired.toast": "Il tuo piano è scaduto — rinnova per sbloccare l'export e le funzioni Pro.",
+  "pro.elementoBloccato": "Elemento Pro: puoi modificarlo solo con un piano attivo",
   "ai.deck.brand": "Presentazione col tuo brand: {n} modifiche",
   "video.speed": "Velocità",
   "board.stagePubblicato": "Pubblicato",
