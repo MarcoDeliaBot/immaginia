@@ -31,7 +31,9 @@ import { zValidator } from "@hono/zod-validator";
 import { db } from "@/db/drizzle";
 import { rowsOf } from "@/lib/server/sql-rows";
 import { logActivity } from "@/lib/activity";
-import { consumeRateLimit, getClientIp } from "@/lib/rate-limit";
+import { getClientIp } from "@/lib/rate-limit";
+import { consumeRateLimitCondiviso } from "@/lib/rate-limit-condiviso";
+import { getDbTx } from "@/db/drizzle-tx";
 import { notify, userIdByHandleStretto } from "@/lib/server/social-graph";
 import {
   ensureSocialSafetyTables,
@@ -107,7 +109,9 @@ const app = new Hono()
       // chi la subisce.
       if (!daNoi(c)) return c.json({ error: "origine" }, 403);
       const ip = getClientIp(c.req.raw.headers);
-      const limite = consumeRateLimit(`contatti-write:${ip}`, 30, 15 * 60_000);
+      // 127: il freno passa dallo store condiviso (voce 10, tranche 0).
+      // Con RATE_LIMIT_STORE assente è la memoria di sempre: comportamento invariato.
+      const limite = await consumeRateLimitCondiviso(`contatti-write:${ip}`, 30, 15 * 60_000, getDbTx);
       c.header("X-RateLimit-Remaining", String(limite.remaining));
       if (!limite.allowed) {
         c.header("Retry-After", String(limite.retryAfter));
