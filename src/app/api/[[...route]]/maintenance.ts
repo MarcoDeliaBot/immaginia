@@ -14,6 +14,7 @@
 // middleware di `admin.ts`, quindi qui funziona identico.
 // ─────────────────────────────────────────────────────────────────────────────
 import { Hono, type Context } from "hono";
+import { z } from "zod";
 
 import { allowAdminSuper, type AdminVariables } from "@/lib/server/admin-auth";
 import { prenotaElenco } from "@/lib/server/storage-guard";
@@ -70,10 +71,16 @@ const esegui = async (c: Ctx, scrivi: boolean) => {
   // Mai in cache: il conteggio deve dire com'e' ADESSO, non com'era.
   c.header("Cache-Control", "no-store");
   try {
-    const limite = c.req.query("limite");
+    const limiteGrezzo = c.req.query("limite");
+    // 157: il limite è un intero positivo — una stringa strasta diventa NaN e
+    // il sweep partirebbe a metà (niente effetti a metà, lettera §2.5).
+    if (limiteGrezzo !== undefined && !/^\d{1,6}$/.test(limiteGrezzo)) {
+      return c.json({ ok: false, error: "limite-non-valido" }, 400);
+    }
+    const limite = limiteGrezzo === undefined ? undefined : Number(limiteGrezzo);
     return c.json({
       ok: true,
-      ...(await runOffloadSweep({ scrivi, limite: limite ? Number(limite) : undefined })),
+      ...(await runOffloadSweep({ scrivi, limite })),
     });
   } catch (e) {
     return c.json({ ok: false, error: String(e).slice(0, 200) }, 500);
@@ -118,12 +125,21 @@ const statoStorage = async (c: Ctx) => {
  */
 const contatoriStorage = async (c: Ctx) => {
   if (!(await allowAdminSuper(c))) return c.json({ error: "Unauthorized" }, 401);
-  const corpo = (await c.req.json().catch(() => null)) as
-    | { azione?: unknown; ore?: unknown; classA?: unknown; classB?: unknown }
-    | null;
+  // 157: stesso schema-zod-safeParse delle sorelle — stesse risposte.
+  const corpoSchema = z.object({
+    azione: z.string().optional(),
+    ore: z.number().optional(),
+    classA: z.number().optional(),
+    classB: z.number().optional(),
+  });
+  const letto = corpoSchema.safeParse(await c.req.json().catch(() => null));
+  if (!letto.success) {
+    return c.json({ ok: false, errore: "Azione non riconosciuta." }, 400);
+  }
+  const corpo = letto.data;
   const modulo = await import("@/lib/server/storage-tetto-comando");
 
-  if (corpo?.azione === "libera") {
+  if (corpo.azione === "libera") {
     if (typeof corpo.ore !== "number") {
       return c.json({ ok: false, errore: "Serve dire da quante ore." }, 400);
     }
@@ -151,12 +167,17 @@ const scansionaStorage = async (c: Ctx) => {
 const comandaStorage = async (c: Ctx) => {
   if (!(await allowAdminSuper(c))) return c.json({ error: "Unauthorized" }, 401);
 
-  const corpo = (await c.req.json().catch(() => null)) as
-    | { apri?: unknown; byteGiaOccupati?: unknown }
-    | null;
-  if (!corpo || typeof corpo.apri !== "boolean") {
+  // 157: lo schema arriva qui (zod, non zValidator) per NON cambiare le
+  // risposte che il pannello già legge: stessi 400, stesse frasi.
+  const corpoSchema = z.object({
+    apri: z.boolean(),
+    byteGiaOccupati: z.number().optional(),
+  });
+  const letto = corpoSchema.safeParse(await c.req.json().catch(() => null));
+  if (!letto.success) {
     return c.json({ ok: false, errore: "Serve dire se aprire o chiudere." }, 400);
   }
+  const corpo = letto.data;
 
   const modulo = await import("@/lib/server/storage-tetto-comando");
   if (!corpo.apri) return c.json(await modulo.chiudiLeScritture());
