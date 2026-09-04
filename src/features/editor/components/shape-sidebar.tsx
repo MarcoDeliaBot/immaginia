@@ -477,7 +477,6 @@ type ElemView =
   | "icons"
   | "decor"
   | "stickers"
-  | "frames"
   | "charts"
   | "tables"
   // Voce 176 (26/8): "blocks" NON e' piu' una vista di questo pannello. I
@@ -967,7 +966,6 @@ export const ShapeSidebar = ({
     { k: "icons", label: "shapes.cat.icons", icon: Star, tile: "bg-amber-100 text-amber-700", count: "12k+" },
     { k: "decor", label: "shapes.cat.decor", icon: Sparkles, tile: "bg-fuchsia-100 text-fuchsia-700" },
     { k: "stickers", label: "elements.cat.stickers", icon: Sticker, tile: "bg-emerald-100 text-emerald-700", count: String(STICKERS.length) },
-    { k: "frames", label: "elements.cat.frames", icon: Frame, tile: "bg-indigo-100 text-indigo-700", count: String(FRAME_CATALOG.length) },
     { k: "charts", label: "shapes.cat.charts", icon: BarChart3, tile: "bg-violet-100 text-violet-700", count: "9" },
     { k: "tables", label: "shapes.cat.tables", icon: Table, tile: "bg-rose-100 text-rose-700" },
     // ⚠️ NIENTE CARD «Blocchi» QUI (voce 176, 26/8). La 144-A gliene aveva
@@ -1200,6 +1198,25 @@ export const ShapeSidebar = ({
                   </span>
                 </button>
               ))}
+              {/* INCARICO 74: le cornici non sono piu' una vista duplicata di
+                  Elementi: la card apre la CORSIA dedicata (le 44 complete,
+                  col riempimento della voce 169). */}
+              <button
+                type="button"
+                data-testid="cat-card-frames"
+                onClick={() => onChangeActiveTool("frames")}
+                className="group flex flex-col items-center gap-1.5"
+              >
+                <span className="relative flex aspect-square w-full max-w-[84px] items-center justify-center rounded-2xl bg-indigo-100 text-indigo-700 shadow-sm transition-transform duration-150 group-hover:scale-105 group-hover:shadow-md">
+                  <Frame className="size-8" />
+                  <span className="absolute right-1.5 top-1.5 rounded-full bg-card/90 px-1.5 py-0.5 text-[10px] font-semibold leading-none text-foreground shadow-sm">
+                    {String(FRAME_CATALOG.length)}
+                  </span>
+                </span>
+                <span className="text-[13px] font-medium text-foreground leading-tight">
+                  {t("elements.cat.frames")}
+                </span>
+              </button>
               {/* Il collage esisteva gia', ma viveva nel pannello Cornici,
                   nascosto per impostazione predefinita. Una persona che cerca
                   un mosaico non deve sapere che tecnicamente e' una griglia
@@ -1656,48 +1673,6 @@ export const ShapeSidebar = ({
                     onFindSimilar={() => setQ(s.keywords[0] ?? s.label)}
                   />
                 </div>
-              ))}
-            </div>
-          </div>
-        )}
-
-        {/* ── CORNICI porta-foto (#76) ── */}
-        {vistaHa(view, "cornici") && !qq && (
-          <div data-testid="frames-section">
-            <div className="px-4 pt-3 pb-1">
-              <SectionTitle>{t("elements.cat.frames")}</SectionTitle>
-              <p className="text-min text-muted-foreground mt-0.5">
-                {t("elements.frames.desc")}
-              </p>
-            </div>
-            <div className="grid grid-cols-3 gap-2 p-4 pt-2">
-              {FRAME_CATALOG.filter(
-                (f) => !f.id.startsWith("letter-") && !f.id.startsWith("digit-"),
-              ).map((f) => (
-                <button
-                  key={f.id}
-                  type="button"
-                  aria-label={f.id}
-                  onClick={() => editor?.addPictureFrame(f.id)}
-                  className="aspect-square rounded-md border bg-card hover:bg-muted hover:border-primary/40 transition p-2"
-                >
-                  <FramePrev id={f.id} />
-                </button>
-              ))}
-            </div>
-            <div className="grid grid-cols-6 gap-1.5 px-4 pb-4">
-              {FRAME_CATALOG.filter(
-                (f) => f.id.startsWith("letter-") || f.id.startsWith("digit-"),
-              ).map((f) => (
-                <button
-                  key={f.id}
-                  type="button"
-                  aria-label={f.id}
-                  onClick={() => editor?.addPictureFrame(f.id)}
-                  className="aspect-square rounded-md border bg-card hover:bg-muted hover:border-primary/40 transition p-1"
-                >
-                  <FramePrev id={f.id} />
-                </button>
               ))}
             </div>
           </div>
