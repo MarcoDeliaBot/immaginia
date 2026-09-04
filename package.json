@@ -18,7 +18,7 @@
   "scripts": {
     "postinstall": "node scripts/sync-pdfjs-worker.mjs",
     "dev": "next dev",
-    "build": "next build",
+    "build": "node scripts/build.mjs",
     "start": "next start",
     "lint": "eslint . --max-warnings=0",
     "mcp": "node scripts/immaginia-mcp.mjs",
