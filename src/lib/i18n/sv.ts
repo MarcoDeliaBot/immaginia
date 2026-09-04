@@ -2897,4 +2897,5 @@ export const sv: Record<TranslationKey, string> = {
   "moderazione.appello.errore": "Överklagandet skickades inte: försök igen",
   "editor.aperturaFallita": "Projektet gick inte att öppna. Försök igen senare.",
   "editor.tornaAllaHome": "Tillbaka till startsidan"
+  "media.search.music": "Sök musik eller ljud…"
 };

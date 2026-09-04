@@ -2894,4 +2894,5 @@ export const ru: Record<TranslationKey, string> = {
   "moderazione.appello.errore": "Апелляция не отправилась: попробуй ещё раз",
   "editor.aperturaFallita": "Не удалось открыть этот проект. Попробуй позже.",
   "editor.tornaAllaHome": "Вернуться на главную"
+  "media.search.music": "Поиск музыки или звуков…"
 };

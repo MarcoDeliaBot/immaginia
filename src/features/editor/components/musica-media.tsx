@@ -1,6 +1,8 @@
 "use client";
 
 import { useRef, useState } from "react";
+
+import { useI18n } from "@/lib/i18n";
 import { Download, Loader2, Pause, Play, Search } from "lucide-react";
 
 // ─────────────────────────────────────────────────────────────────────────────
@@ -25,6 +27,7 @@ interface Risultato {
 const API_OPENVERSE = "https://api.openverse.org/v1/audio/";
 
 export const MusicaMedia = () => {
+  const { t } = useI18n();
   const [testo, setTesto] = useState("");
   const [risultati, setRisultati] = useState<Risultato[] | null>(null);
   const [caricamento, setCaricamento] = useState(false);
@@ -94,7 +97,7 @@ export const MusicaMedia = () => {
           value={testo}
           onChange={(e) => setTesto(e.target.value)}
           onKeyDown={(e) => { if (e.key === "Enter") void cerca(); }}
-          placeholder="cerca: relax, jazz, batteria…"
+          placeholder={t("media.search.music")}
           aria-label="Cerca musica libera"
           data-testid="musica-media-query"
           className="h-9 flex-1 rounded-lg border border-border bg-background px-2.5 text-[13px] outline-none transition focus:border-primary/50"

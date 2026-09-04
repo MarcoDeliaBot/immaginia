@@ -2897,4 +2897,5 @@ export const eu: Record<TranslationKey, string> = {
   "moderazione.appello.errore": "Errekurtsoa ez da bidali: saiatu berriro",
   "editor.aperturaFallita": "Ezin izan da proiektu hau ireki. Saiatu geroago.",
   "editor.tornaAllaHome": "Itzuli hasierara"
+  "media.search.music": "Musika edo soinuak bilatu…"
 };

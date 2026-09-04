@@ -2897,4 +2897,5 @@ export const ca: Record<TranslationKey, string> = {
   "moderazione.appello.errore": "El recurs no s'ha enviat: torna-ho a provar",
   "editor.aperturaFallita": "No hem pogut obrir aquest projecte. Torna-ho a provar més tard.",
   "editor.tornaAllaHome": "Torna a l'inici"
+  "media.search.music": "Cercar música o sons…"
 };

@@ -2904,4 +2904,5 @@ export const ja: Record<TranslationKey, string> = {
   "moderazione.appello.errore": "申し立てを送信できませんでした：もう一度お試しください",
   "editor.aperturaFallita": "このプロジェクトを開けませんでした。あとでもう一度お試しください。",
   "editor.tornaAllaHome": "ホームに戻る"
+  "media.search.music": "音楽や効果音を検索…"
 };

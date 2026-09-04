@@ -2897,4 +2897,5 @@ export const fi: Record<TranslationKey, string> = {
   "moderazione.appello.errore": "Valitusta ei lähetetty: yritä uudelleen",
   "editor.aperturaFallita": "Projektia ei voitu avata. Yritä myöhemmin uudelleen.",
   "editor.tornaAllaHome": "Takaisin etusivulle"
+  "media.search.music": "Hae musiikkia tai ääniä…"
 };

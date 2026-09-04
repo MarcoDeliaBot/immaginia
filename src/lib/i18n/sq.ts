@@ -2894,4 +2894,5 @@ export const sq: Record<TranslationKey, string> = {
   "moderazione.appello.errore": "Ankesa nuk u dërgua: provo përsëri",
   "editor.aperturaFallita": "Projekti nuk u hap. Provojeni më vonë.",
   "editor.tornaAllaHome": "Kthehu në faqen kryesore"
+  "media.search.music": "Kërko muzikë ose tinguj…"
 };

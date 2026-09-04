@@ -2897,4 +2897,5 @@ export const lv: Record<TranslationKey, string> = {
   "moderazione.appello.errore": "Apelācija netika nosūtīta: mēģini vēlreiz",
   "editor.aperturaFallita": "Šo projektu nevarēja atvērt. Mēģini vēlāk.",
   "editor.tornaAllaHome": "Atpakaļ uz sākumlapu"
+  "media.search.music": "Mūzikas vai skaņu meklēšana…"
 };

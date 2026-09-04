@@ -2897,4 +2897,5 @@ export const be: Record<TranslationKey, string> = {
   "moderazione.appello.errore": "Апеляцыя не дасланая: паспрабуй яшчэ раз",
   "editor.aperturaFallita": "Не атрымалася адкрыць гэты праект. Паспрабуй пазней.",
   "editor.tornaAllaHome": "Вярнуцца на галоўную"
+  "media.search.music": "Пошук музыкі або гукаў…"
 };

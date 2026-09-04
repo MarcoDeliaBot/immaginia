@@ -2904,4 +2904,5 @@ export const zh: Record<TranslationKey, string> = {
   "moderazione.appello.errore": "申诉未发送：请重试",
   "editor.aperturaFallita": "无法打开此项目。请稍后重试。",
   "editor.tornaAllaHome": "返回首页"
+  "media.search.music": "搜索音乐或音效…"
 };

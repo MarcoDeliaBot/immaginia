@@ -2894,4 +2894,5 @@ export const fr: Record<TranslationKey, string> = {
   "moderazione.appello.errore": "L'appel n'est pas parti : réessaie",
   "editor.aperturaFallita": "Nous n'avons pas pu ouvrir ce projet. Réessaie plus tard.",
   "editor.tornaAllaHome": "Retour à l'accueil"
+  "media.search.music": "Rechercher des musiques ou des sons…"
 };

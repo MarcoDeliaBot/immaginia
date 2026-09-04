@@ -2904,4 +2904,5 @@ export const ar: Record<TranslationKey, string> = {
   "moderazione.appello.errore": "لم يُرسل الاعتراض: حاول مرة أخرى",
   "editor.aperturaFallita": "تعذّر فتح هذا المشروع. أعد المحاولة لاحقًا.",
   "editor.tornaAllaHome": "العودة إلى الرئيسية"
+  "media.search.music": "ابحث عن موسيقى أو أصوات…"
 };

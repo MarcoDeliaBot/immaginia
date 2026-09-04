@@ -1053,4 +1053,5 @@ export const enEditor = {
   "text.composizioni.desc": "Text sets built in the Admin: one click puts them on the sheet, every line stays editable.",
   "text.composizioni.righe": "lines",
   "stickers.licenze": "Stickers: {dettagli} — licence verified in public/stickers/LICENSE.md",
+"media.search.music": "Search music or sounds…",
 } as const;

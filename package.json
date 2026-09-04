@@ -160,6 +160,7 @@
     "build:tetto": "node scripts/build.mjs",
     "test:nascita-125": "npx tsx --test e2e/test-nascita-pg.ts"
     "test:e2e:composizioni-277": "node e2e/run.mjs e2e/smoke-composizioni-277-browser.mjs e2e/test-errore-editor-75.mjs"
+  "test:e2e:composizioni-277": "node e2e/run.mjs e2e/smoke-composizioni-277-browser.mjs e2e/test-media-tabs-73.mjs"
   },
   "dependencies": {
     "@atlaskit/pragmatic-drag-and-drop": "^2.0.1",

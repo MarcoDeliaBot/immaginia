@@ -2897,4 +2897,5 @@ export const ro: Record<TranslationKey, string> = {
   "moderazione.appello.errore": "Contestația nu s-a trimis: încearcă din nou",
   "editor.aperturaFallita": "Nu am putut deschide acest proiect. Încearcă mai târziu.",
   "editor.tornaAllaHome": "Înapoi la pagina principală"
+  "media.search.music": "Caută muzică sau sunete…"
 };

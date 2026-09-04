@@ -2897,4 +2897,5 @@ export const pl: Record<TranslationKey, string> = {
   "moderazione.appello.errore": "Odwołanie nie zostało wysłane: spróbuj ponownie",
   "editor.aperturaFallita": "Nie udało się otworzyć tego projektu. Spróbuj ponownie później.",
   "editor.tornaAllaHome": "Wróć do strony głównej"
+  "media.search.music": "Szukaj muzyki lub dźwięków…"
 };

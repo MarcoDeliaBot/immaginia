@@ -2897,4 +2897,5 @@ export const it: Record<TranslationKey, string> = {
   "moderazione.appello.errore": "L'appello non è partito: riprova",
   "editor.aperturaFallita": "Non è stato possibile aprire il progetto. Riprova più tardi.",
   "editor.tornaAllaHome": "Torna alla home"
+  "media.search.music": "Cerca musica o suoni…"
 };

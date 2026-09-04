@@ -2897,4 +2897,5 @@ export const cs: Record<TranslationKey, string> = {
   "moderazione.appello.errore": "Odvolání se neposlalo: zkus to znovu",
   "editor.aperturaFallita": "Tento projekt se nepodařilo otevřít. Zkus to později.",
   "editor.tornaAllaHome": "Zpět na domovskou stránku"
+  "media.search.music": "Hledat hudbu nebo zvuky…"
 };

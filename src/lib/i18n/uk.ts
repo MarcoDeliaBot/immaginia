@@ -2897,4 +2897,5 @@ export const uk: Record<TranslationKey, string> = {
   "moderazione.appello.errore": "Апеляція не надіслалася: спробуй ще раз",
   "editor.aperturaFallita": "Не вдалося відкрити цей проєкт. Спробуй пізніше.",
   "editor.tornaAllaHome": "Повернутися на головну"
+  "media.search.music": "Пошук музики або звуків…"
 };

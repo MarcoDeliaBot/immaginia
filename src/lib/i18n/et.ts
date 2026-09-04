@@ -2897,4 +2897,5 @@ export const et: Record<TranslationKey, string> = {
   "moderazione.appello.errore": "Apelli ei saadetud: proovi uuesti",
   "editor.aperturaFallita": "Seda projekti ei saanud avada. Proovi hiljem uuesti.",
   "editor.tornaAllaHome": "Tagasi avalehele"
+  "media.search.music": "Otsi muusikat või helid…"
 };

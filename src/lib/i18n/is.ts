@@ -2897,4 +2897,5 @@ export const is: Record<TranslationKey, string> = {
   "moderazione.appello.errore": "Kæran komst ekki á framfæri: reyndu aftur",
   "editor.aperturaFallita": "Ekki tókst að opna þetta verkefni. Reyndu aftur síðar.",
   "editor.tornaAllaHome": "Aftur á forsíðuna"
+  "media.search.music": "Leitaðu að tónlist eða hljóðum…"
 };

@@ -2897,4 +2897,5 @@ export const sl: Record<TranslationKey, string> = {
   "moderazione.appello.errore": "Pritožba ni bila poslana: poskusi znova",
   "editor.aperturaFallita": "Tega projekta ni bilo mogoče odpreti. Poskusi pozneje.",
   "editor.tornaAllaHome": "Nazaj na domačo stran"
+  "media.search.music": "Iskanje glasbe ali zvokov…"
 };

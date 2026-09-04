@@ -2897,4 +2897,5 @@ export const da: Record<TranslationKey, string> = {
   "moderazione.appello.errore": "Indsigelsen blev ikke sendt: prøv igen",
   "editor.aperturaFallita": "Projektet kunne ikke åbnes. Prøv igen senere.",
   "editor.tornaAllaHome": "Tilbage til forsiden"
+  "media.search.music": "Søg musik eller lyde…"
 };

@@ -2897,4 +2897,5 @@ export const es: Record<TranslationKey, string> = {
   "moderazione.appello.errore": "El recurso no se ha enviado: inténtalo de nuevo",
   "editor.aperturaFallita": "No hemos podido abrir este proyecto. Inténtalo más tarde.",
   "editor.tornaAllaHome": "Volver al inicio"
+  "media.search.music": "Buscar música o sonidos…"
 };

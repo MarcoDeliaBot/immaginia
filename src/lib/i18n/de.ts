@@ -2897,4 +2897,5 @@ export const de: Record<TranslationKey, string> = {
   "moderazione.appello.errore": "Der Einspruch wurde nicht gesendet: versuch es nochmal",
   "editor.aperturaFallita": "Dieses Projekt ließ sich nicht öffnen. Versuch es später noch einmal.",
   "editor.tornaAllaHome": "Zurück zur Startseite"
+  "media.search.music": "Musik oder Geräusche suchen…"
 };

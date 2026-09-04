@@ -2904,4 +2904,5 @@ export const ko: Record<TranslationKey, string> = {
   "moderazione.appello.errore": "이의 제기를 보내지 못했습니다: 다시 시도해 주세요",
   "editor.aperturaFallita": "이 프로젝트를 열 수 없습니다. 나중에 다시 시도하세요.",
   "editor.tornaAllaHome": "홈으로 돌아가기"
+  "media.search.music": "음악 또는 효과음 검색…"
 };

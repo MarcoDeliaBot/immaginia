@@ -2897,4 +2897,5 @@ export const el: Record<TranslationKey, string> = {
   "moderazione.appello.errore": "Η ένσταση δεν στάλθηκε: δοκίμασε ξανά",
   "editor.aperturaFallita": "Δεν μπορέσαμε να ανοίξουμε αυτό το έργο. Δοκίμασέ το ξανά αργότερα.",
   "editor.tornaAllaHome": "Πίσω στην αρχική"
+  "media.search.music": "Αναζήτηση μουικής ή ήχων…"
 };

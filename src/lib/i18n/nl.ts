@@ -2897,4 +2897,5 @@ export const nl: Record<TranslationKey, string> = {
   "moderazione.appello.errore": "Het bezwaar is niet verzonden: probeer het opnieuw",
   "editor.aperturaFallita": "Dit project kon niet worden geopend. Probeer het later opnieuw.",
   "editor.tornaAllaHome": "Terug naar de startpagina"
+  "media.search.music": "Muziek of geluiden zoeken…"
 };

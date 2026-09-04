@@ -2897,4 +2897,5 @@ export const bg: Record<TranslationKey, string> = {
   "moderazione.appello.errore": "Жалбата не беше изпратена: опитай отново",
   "editor.aperturaFallita": "Не успяхме да отворим този проект. Опитай по-късно.",
   "editor.tornaAllaHome": "Обратно към началото"
+  "media.search.music": "Търсене на музика или звуци…"
 };
