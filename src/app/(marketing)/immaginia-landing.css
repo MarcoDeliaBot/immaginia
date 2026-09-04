@@ -12,6 +12,7 @@
  * Il marketing resta SEMPRE CHIARO: i token di questo foglio sono FISSI e
  * non seguono il tema. Il perché: la prima impressione non cambia mai —
  * e sopra un fondo fisso l'inchiostro dev'essere fisso (precedente voce 53).
+ * --faint era 2,70 anche DI GIORNO, curato dal 107 (#6F6B86 = 4,80).
  * Misurato (voce 199): di notte i token che seguono il tema scendevano a
  * 2,42 di contrasto sulla carta chiara, contro il minimo 4,5.
  * La scelta vive nel blocco `html.dark` sotto il `:root`: stessa palette,
@@ -33,7 +34,7 @@
   --surface-2: #F5F2FB;                                  /* pannelli tenui violacei */
   --fg:        var(--ink);
   --muted:     #6E6A85;                                  /* testo secondario violaceo-neutro */
-  --faint:     #9A96AE;
+  --faint:     #6F6B86;   /* era #9A96AE (2,70 su carta): curato dal 107, consigliato dal Cervello */
   --border:    #ECE7F3;                                  /* hairline calda */
   --border-2:  #DED7EC;
 
@@ -80,7 +81,7 @@ html.dark {
   --surface-2:  #F5F2FB;
   --fg:         var(--ink);
   --muted:      #6E6A85;
-  --faint:      #9A96AE;
+  /* --faint non si ripete: eredita dal :root (il grigio leggibile è lo stesso di giorno). */
   --border:     #ECE7F3;
   --border-2:   #DED7EC;
   --page-accent: var(--ink);
