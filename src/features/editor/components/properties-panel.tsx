@@ -15,6 +15,7 @@ import { VideoAnteprima } from "./properties/video-anteprima";
 // di conversione sono peso da primo uso e arrivano pigre nel gestore.
 import type { RigaEditabile } from "@/features/editor/utils/slide-editabile";
 import type { FrameName } from "@/features/editor/utils/frames";
+import { usePaywall } from "@/features/subscriptions/hooks/use-paywall";
 import { useUpscale } from "./properties/use-upscale";
 import { useVectorizza } from "./properties/use-vectorizza";
 import { usePaletteImmagine } from "./properties/use-palette-immagine";
@@ -230,10 +231,12 @@ export const PropertiesPanel = ({
   // ⚠️ L'ingrandimento vive in `properties/use-upscale`: cablare i tre stati
   // dell'attesa portava questo file da 1108 a 1122 righe, e il tetto non si
   // alza (regola 18) — si paga il posto. Quarta estrazione di questo file.
+  const { puoAprire } = usePaywall();
   const { upscaling, upMsg, setUpMsg, onUpscale } = useUpscale({
     canvas: editor?.canvas,
     commit,
     t,
+    pro: puoAprire,
   });
   const onUpscaleFattore = (fattore: 2 | 4 | 8) => void onUpscale(fattore);
   const {

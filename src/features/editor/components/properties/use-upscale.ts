@@ -35,9 +35,11 @@ interface Opzioni {
   /** Si chiama a lavoro finito: registra il passo nella cronologia. */
   commit: () => void;
   t: (k: TranslationKey, p?: Record<string, string | number>) => string;
+  /** 147: chi ha il Pro manda 2x e 4x a Real-ESRGAN via /api/ingrandisci. */
+  pro?: boolean;
 }
 
-export const useUpscale = ({ canvas, commit, t }: Opzioni) => {
+export const useUpscale = ({ canvas, commit, t, pro }: Opzioni) => {
   const [upscaling, setUpscaling] = useState(false);
   const [upMsg, setUpMsg] = useState<string | null>(null);
 
@@ -56,6 +58,45 @@ export const useUpscale = ({ canvas, commit, t }: Opzioni) => {
       scaleY?: number;
     };
     const el = img._originalElement || img._element;
+    // ── 147: per i Pro, 2x e 4x vanno a Real-ESRGAN via /api/ingrandisci
+    // (crediti fal.ai veri, quota collegata). 8x resta locale. Se il servizio
+    // non risponde, il ripiego e' il percorso locale col messaggio giusto:
+    // nessuno resta senza ingrandimento per un 429.
+    if (pro && (fattore === 2 || fattore === 4)) {
+      const nucleoPro = await import(
+        "@/features/editor/utils/editor-elaborazione"
+      ).catch(() => null);
+      if (nucleoPro && nucleoPro.avviaElaborazione(canvas, obj, "elab.ingrandisci")) {
+        setUpscaling(true);
+        try {
+          const res = await fetch("/api/ingrandisci", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ image: img.getSrc(), scale: fattore }),
+          });
+          if (!res.ok) throw new Error("ingrandisci-" + res.status);
+          const corpo = (await res.json()) as { url?: string };
+          if (!corpo.url) throw new Error("ingrandisci-senza-url");
+          await new Promise<void>((resolve) => {
+            img.setSrc(corpo.url!, () => resolve(), { crossOrigin: "anonymous" });
+          });
+          img.set({ scaleX: (img.scaleX ?? 1) / 2, scaleY: (img.scaleY ?? 1) / 2 });
+          img.setCoords();
+          canvas?.requestRenderAll();
+          commit();
+          setUpMsg(t("ingrandisci.pro"));
+          nucleoPro.fineElaborazione(canvas);
+          setUpscaling(false);
+          return;
+        } catch (errPro) {
+          console.error("[upscale pro]", errPro);
+          nucleoPro.fineElaborazione(canvas);
+          setUpscaling(false);
+          setUpMsg(t("ingrandisci.riplego"));
+          // e si cade nel percorso locale qui sotto: nessuno resta senza.
+        }
+      }
+    }
     const side = Math.max(el?.naturalWidth ?? 0, el?.naturalHeight ?? 0);
     const cap = capIngresso(fattore);
     if (side > cap) {
@@ -109,8 +150,13 @@ export const useUpscale = ({ canvas, commit, t }: Opzioni) => {
     }
     setUpscaling(false);
     },
-    [canvas, commit, t, upscaling],
+    [canvas, commit, t, upscaling, pro],
   );
 
   return { upscaling, upMsg, setUpMsg, onUpscale };
 };
+
+/** La decisione pura della via: Pro e fattore 2 o 4 → Real-ESRGAN.
+ *  Il fattore 8 resta locale per tutti (tranche 0), chi non ha il Pro pure. */
+export const proPerFattore = (pro: boolean | undefined, fattore: number): boolean =>
+  pro === true && (fattore === 2 || fattore === 4);

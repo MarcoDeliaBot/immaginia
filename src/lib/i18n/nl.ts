@@ -2904,5 +2904,7 @@ export const nl: Record<TranslationKey, string> = {
   "scarica.qualita": "Kwaliteit",
   "scarica.pagine": "Pagina's",
   "scarica.pagine.aiuto": "bv. 1, 3 — leeg = alle",
-  "scarica.descrizione": "Kies formaat, grootte en kwaliteit"
+  "scarica.descrizione": "Kies formaat, grootte en kwaliteit",
+  "ingrandisci.pro": "Vergroot met Real-ESRGAN (Pro)",
+  "ingrandisci.riplego": "Upscaleservice niet beschikbaar: lokale vergroting",
 };

@@ -2904,5 +2904,7 @@ export const fi: Record<TranslationKey, string> = {
   "scarica.qualita": "Laatu",
   "scarica.pagine": "Sivut",
   "scarica.pagine.aiuto": "esim. 1, 3 — tyhjä = kaikki",
-  "scarica.descrizione": "Valitse muoto, koko ja laatu"
+  "scarica.descrizione": "Valitse muoto, koko ja laatu",
+  "ingrandisci.pro": "Suurennettu Real-ESRGANilla (Pro)",
+  "ingrandisci.riplego": "Suurennuspalvelu ei ole käytettävissä: paikallinen suurennus",
 };

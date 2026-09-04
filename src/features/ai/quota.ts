@@ -46,6 +46,7 @@ export const OPERAZIONI_CARE = [
   "trascrivi-audio",
   "outpaint", // 119: FLUX Fill, crediti fal.ai veri — quota collegata
   "segmenta", // 119: SAM 2, crediti fal.ai veri — quota collegata
+  "ingrandisci", // 147: Real-ESRGAN via fal-ai/esrgan — crediti veri
 ] as const;
 export type OperazioneAi = (typeof OPERAZIONI_CARE)[number];
 

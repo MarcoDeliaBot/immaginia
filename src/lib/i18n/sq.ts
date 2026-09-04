@@ -2901,5 +2901,7 @@ export const sq: Record<TranslationKey, string> = {
   "scarica.qualita": "Cilësia",
   "scarica.pagine": "Faqet",
   "scarica.pagine.aiuto": "p.sh. 1, 3 — bosh = të gjitha",
-  "scarica.descrizione": "Zgjidh formatin, madhësinë dhe cilësinë"
+  "scarica.descrizione": "Zgjidh formatin, madhësinë dhe cilësinë",
+  "ingrandisci.pro": "Zmadhuar me Real-ESRGAN (Pro)",
+  "ingrandisci.riplego": "Shërbimi i zmadhimit nuk është i disponueshëm: zmadhim lokal",
 };

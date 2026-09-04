@@ -2904,5 +2904,7 @@ export const sk: Record<TranslationKey, string> = {
   "scarica.qualita": "Kvalita",
   "scarica.pagine": "Strany",
   "scarica.pagine.aiuto": "napr. 1, 3 — prázdne = všetky",
-  "scarica.descrizione": "Vyber formát, rozmer a kvalitu"
+  "scarica.descrizione": "Vyber formát, rozmer a kvalitu",
+  "ingrandisci.pro": "Zväčšené pomocou Real-ESRGAN (Pro)",
+  "ingrandisci.riplego": "Služba zväčšovania nie je dostupná: miestne zväčšenie",
 };

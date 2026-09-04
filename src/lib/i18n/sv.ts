@@ -2904,5 +2904,7 @@ export const sv: Record<TranslationKey, string> = {
   "scarica.qualita": "Kvalitet",
   "scarica.pagine": "Sidor",
   "scarica.pagine.aiuto": "t.ex. 1, 3 — tomt = alla",
-  "scarica.descrizione": "Välj format, storlek och kvalitet"
+  "scarica.descrizione": "Välj format, storlek och kvalitet",
+  "ingrandisci.pro": "Uppskalat med Real-ESRGAN (Pro)",
+  "ingrandisci.riplego": "Uppskalningstjänsten är otillgänglig: lokal uppskalning",
 };

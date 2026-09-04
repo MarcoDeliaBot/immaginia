@@ -2904,5 +2904,7 @@ export const ro: Record<TranslationKey, string> = {
   "scarica.qualita": "Calitate",
   "scarica.pagine": "Pagini",
   "scarica.pagine.aiuto": "ex. 1, 3 — gol = toate",
-  "scarica.descrizione": "Alege formatul, dimensiunea și calitatea"
+  "scarica.descrizione": "Alege formatul, dimensiunea și calitatea",
+  "ingrandisci.pro": "Mărit cu Real-ESRGAN (Pro)",
+  "ingrandisci.riplego": "Serviciul de mărire nu este disponibil: mărire locală",
 };

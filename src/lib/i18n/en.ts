@@ -411,4 +411,6 @@ export const en = {
   "moderazione.appello.errore": "The appeal didn't go through: try again",
   "editor.aperturaFallita": "We couldn't open this project. Try again later.",
   "editor.tornaAllaHome": "Back to home",
+  "ingrandisci.pro": "Upscaled with Real-ESRGAN (Pro)",
+  "ingrandisci.riplego": "Upscale service unavailable: using the local upscale",
 } as const;

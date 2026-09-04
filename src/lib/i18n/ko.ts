@@ -2911,5 +2911,7 @@ export const ko: Record<TranslationKey, string> = {
   "scarica.qualita": "품질",
   "scarica.pagine": "페이지",
   "scarica.pagine.aiuto": "예: 1, 3 — 비우면 전체",
-  "scarica.descrizione": "형식, 크기, 품질을 고르세요"
+  "scarica.descrizione": "형식, 크기, 품질을 고르세요",
+  "ingrandisci.pro": "Real-ESRGAN으로 확대했습니다(Pro)",
+  "ingrandisci.riplego": "확대 서비스를 사용할 수 없어 로컬 확대를 사용합니다",
 };

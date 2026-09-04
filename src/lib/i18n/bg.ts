@@ -2904,5 +2904,7 @@ export const bg: Record<TranslationKey, string> = {
   "scarica.qualita": "Качество",
   "scarica.pagine": "Страници",
   "scarica.pagine.aiuto": "напр. 1, 3 — празно = всички",
-  "scarica.descrizione": "Избери формат, размер и качество"
+  "scarica.descrizione": "Избери формат, размер и качество",
+  "ingrandisci.pro": "Увеличено с Real-ESRGAN (Pro)",
+  "ingrandisci.riplego": "Услугата за увеличение не е налична: локално увеличение",
 };

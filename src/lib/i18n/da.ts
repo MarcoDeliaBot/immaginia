@@ -2904,5 +2904,7 @@ export const da: Record<TranslationKey, string> = {
   "scarica.qualita": "Kvalitet",
   "scarica.pagine": "Sider",
   "scarica.pagine.aiuto": "f.eks. 1, 3 — tom = alle",
-  "scarica.descrizione": "Vælg format, størrelse og kvalitet"
+  "scarica.descrizione": "Vælg format, størrelse og kvalitet",
+  "ingrandisci.pro": "OpSkaleret med Real-ESRGAN (Pro)",
+  "ingrandisci.riplego": "OpSkalerings-tjeneste utilgængelig: lokal opskalering",
 };

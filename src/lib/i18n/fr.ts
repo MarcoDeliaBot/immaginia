@@ -2901,5 +2901,7 @@ export const fr: Record<TranslationKey, string> = {
   "scarica.qualita": "Qualité",
   "scarica.pagine": "Pages",
   "scarica.pagine.aiuto": "ex. 1, 3 — vide = toutes",
-  "scarica.descrizione": "Choisis format, taille et qualité"
+  "scarica.descrizione": "Choisis format, taille et qualité",
+  "ingrandisci.pro": "Agrandi avec Real-ESRGAN (Pro)",
+  "ingrandisci.riplego": "Service d'agrandissement indisponible : agrandissement local",
 };

@@ -2904,5 +2904,7 @@ export const ga: Record<TranslationKey, string> = {
   "scarica.qualita": "Cáilíocht",
   "scarica.pagine": "Leathanaigh",
   "scarica.pagine.aiuto": "m.sh. 1, 3 — folamh = uile",
-  "scarica.descrizione": "Roghnaigh formáid, méid agus cáilíocht"
+  "scarica.descrizione": "Roghnaigh formáid, méid agus cáilíocht",
+  "ingrandisci.pro": "Méadaithe le Real-ESRGAN (Pro)",
+  "ingrandisci.riplego": "Níl an tseirbhís méadaithe ar fáil: méadú logánta",
 };

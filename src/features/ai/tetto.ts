@@ -42,6 +42,9 @@ export const COSTI_STIMATI_EURO: Record<OperazioneAi, number> = {
   // (stima per chiamata a estensione tipica), SAM 2 0,0008 $. — 
   "outpaint": 0.05,
   "segmenta": 0.0008,
+  // 147: 0,00111 $/s di calcolo misurato il 4/9 sulla pagina fal
+  // (fal-ai/esrgan); ~5-10 s a immagine.
+  "ingrandisci": 0.01,
 };
 
 /** Il motore che ha risposto: quello a pagamento o quello gratuito. */

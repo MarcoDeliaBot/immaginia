@@ -2911,5 +2911,7 @@ export const zh: Record<TranslationKey, string> = {
   "scarica.qualita": "质量",
   "scarica.pagine": "页面",
   "scarica.pagine.aiuto": "例如 1, 3 — 留空 = 全部",
-  "scarica.descrizione": "选择格式、尺寸和质量"
+  "scarica.descrizione": "选择格式、尺寸和质量",
+  "ingrandisci.pro": "已使用 Real-ESRGAN 放大（Pro）",
+  "ingrandisci.riplego": "放大服务不可用：使用本地放大",
 };

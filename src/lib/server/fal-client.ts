@@ -129,3 +129,24 @@ export const segmentaConFal = async (
   input: FalSegmentInput,
   options?: FalCallOptions,
 ): Promise<FalSegmentResult> => callFal(FAL_SEGMENT_MODEL, input, options);
+
+// ── 147: INGRANDISCI (voce 39) — Real-ESRGAN. Prezzo misurato il 4/9 sulla
+// pagina fal (fal.ai/models/fal-ai/esrgan): 0,00111 $ al secondo di calcolo.
+export const FAL_UPSCALE_MODEL = "fal-ai/esrgan";
+
+export interface FalUpscaleInput {
+  image_url: string;
+  scale?: 2 | 4;
+  model?: string;
+  face?: boolean;
+  output_format?: "png" | "jpeg";
+}
+
+export interface FalUpscaleResult {
+  image: FalImage;
+}
+
+export const ingrandisciConFal = async (
+  input: FalUpscaleInput,
+  options?: FalCallOptions,
+): Promise<FalUpscaleResult> => callFal(FAL_UPSCALE_MODEL, input, options);

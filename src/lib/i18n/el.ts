@@ -2904,5 +2904,7 @@ export const el: Record<TranslationKey, string> = {
   "scarica.qualita": "Ποιότητα",
   "scarica.pagine": "Σελίδες",
   "scarica.pagine.aiuto": "π.χ. 1, 3 — κενό = όλες",
-  "scarica.descrizione": "Διάλεξε μορφή, μέγεθος και ποιότητα"
+  "scarica.descrizione": "Διάλεξε μορφή, μέγεθος και ποιότητα",
+  "ingrandisci.pro": "Μεγεθύνθηκε με Real-ESRGAN (Pro)",
+  "ingrandisci.riplego": "Η υπηρεσία μεγέθυνσης δεν είναι διαθέσιμη: τοπική μεγέθυνση",
 };
