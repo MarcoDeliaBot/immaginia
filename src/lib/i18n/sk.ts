@@ -2895,4 +2895,6 @@ export const sk: Record<TranslationKey, string> = {
   "moderazione.appello.ricevuto": "Odvolanie prijaté {data}. Ozveme sa.",
   "moderazione.appello.giaAperto": "Už máš otvorené odvolanie",
   "moderazione.appello.errore": "Odvolanie sa neposlalo: skús to znova",
+  "editor.aperturaFallita": "Tento projekt sa nepodarilo otvoriť. Skús to neskôr.",
+  "editor.tornaAllaHome": "Späť na domovskú stránku"
 };

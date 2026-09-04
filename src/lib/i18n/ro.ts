@@ -2895,4 +2895,6 @@ export const ro: Record<TranslationKey, string> = {
   "moderazione.appello.ricevuto": "Contestație primită pe {data}. Îți răspundem.",
   "moderazione.appello.giaAperto": "Ai deja o contestație deschisă",
   "moderazione.appello.errore": "Contestația nu s-a trimis: încearcă din nou",
+  "editor.aperturaFallita": "Nu am putut deschide acest proiect. Încearcă mai târziu.",
+  "editor.tornaAllaHome": "Înapoi la pagina principală"
 };

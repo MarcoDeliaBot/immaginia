@@ -2902,4 +2902,6 @@ export const zh: Record<TranslationKey, string> = {
   "moderazione.appello.ricevuto": "已于{data}收到申诉。我们会回复你。",
   "moderazione.appello.giaAperto": "你已有一个进行中的申诉",
   "moderazione.appello.errore": "申诉未发送：请重试",
+  "editor.aperturaFallita": "无法打开此项目。请稍后重试。",
+  "editor.tornaAllaHome": "返回首页"
 };

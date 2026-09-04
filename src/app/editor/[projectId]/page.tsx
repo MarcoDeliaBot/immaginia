@@ -1,11 +1,17 @@
 "use client";
 
 import dynamic from "next/dynamic";
-import EditorLoading from "./loading";
 import { useParams, useSearchParams } from "next/navigation";
-import { Loader, TriangleAlert } from "lucide-react";
+import { Loader } from "lucide-react";
 
 import { useGetProject } from "@/features/projects/api/use-get-project";
+import { readToolFromParams } from "@/features/editor/plugins/editor-tool-link";
+
+import EditorLoading from "./loading";
+
+const BloccoErroreApertura = dynamic(() => import("./blocco-errore-apertura"), {
+  ssr: false,
+});
 
 // ── L'INTERFACCIA PRIMA, FABRIC DOPO (29/7 — scelta B di Marco) ──
 // Fabric.js pesa 676 KB: meta' del pacchetto dell'editor. Finche' stava nel
@@ -25,7 +31,6 @@ const Editor = dynamic(
   () => import("@/features/editor/components/editor").then((m) => m.Editor),
   { ssr: false, loading: () => <EditorLoading /> },
 );
-import { readToolFromParams } from "@/features/editor/plugins/editor-tool-link";
 
 // Font di design (caricamento pigro, Marco 23/7): l'editor è una delle due
 // superfici che disegnano il testo dei progetti, quindi qui carichiamo tutte le
@@ -44,22 +49,9 @@ const EditorProjectIdPage = () => {
   } = useGetProject(params.projectId);
 
   if (isError) {
-    return (
-      <div className="h-full flex flex-col gap-y-5 items-center justify-center">
-        <TriangleAlert className="size-6 text-muted-foreground" />
-        <p className="text-muted-foreground text-sm">
-          Failed to fetch project
-        </p>
-        {/* Link nativo intenzionale: evita di ricaricare il componente Button nel primo bundle. */}
-{/* eslint-disable-next-line @next/next/no-html-link-for-pages */}
-        <a
-          href="/dashboard"
-          className="inline-flex h-10 items-center justify-center rounded-md bg-secondary px-4 py-2 text-sm font-medium text-secondary-foreground transition-colors hover:bg-secondary/80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
-        >
-          Back to Home
-        </a>
-      </div>
-    );
+    // Fuori dal primo carico: il motore i18n non lo paga chi apre il progetto.
+    // Dentro, il blocco errore parla la lingua dell'utente (voce 287).
+    return <BloccoErroreApertura />;
   }
 
   if (isLoading || !data) {

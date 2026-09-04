@@ -2895,4 +2895,6 @@ export const el: Record<TranslationKey, string> = {
   "moderazione.appello.ricevuto": "Η ένσταση ελήφθη στις {data}. Θα απαντήσουμε.",
   "moderazione.appello.giaAperto": "Έχεις ήδη ανοιχτή ένσταση",
   "moderazione.appello.errore": "Η ένσταση δεν στάλθηκε: δοκίμασε ξανά",
+  "editor.aperturaFallita": "Δεν μπορέσαμε να ανοίξουμε αυτό το έργο. Δοκίμασέ το ξανά αργότερα.",
+  "editor.tornaAllaHome": "Πίσω στην αρχική"
 };

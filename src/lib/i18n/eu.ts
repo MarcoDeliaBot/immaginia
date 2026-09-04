@@ -2895,4 +2895,6 @@ export const eu: Record<TranslationKey, string> = {
   "moderazione.appello.ricevuto": "Errekurtsoa jaso da {data}. Erantzungo dizuegu.",
   "moderazione.appello.giaAperto": "Irekita duzun errekurtso bat duzu dagoeneko",
   "moderazione.appello.errore": "Errekurtsoa ez da bidali: saiatu berriro",
+  "editor.aperturaFallita": "Ezin izan da proiektu hau ireki. Saiatu geroago.",
+  "editor.tornaAllaHome": "Itzuli hasierara"
 };

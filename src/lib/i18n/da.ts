@@ -2895,4 +2895,6 @@ export const da: Record<TranslationKey, string> = {
   "moderazione.appello.ricevuto": "Indsigelse modtaget {data}. Vi svarer.",
   "moderazione.appello.giaAperto": "Du har allerede en åben indsigelse",
   "moderazione.appello.errore": "Indsigelsen blev ikke sendt: prøv igen",
+  "editor.aperturaFallita": "Projektet kunne ikke åbnes. Prøv igen senere.",
+  "editor.tornaAllaHome": "Tilbage til forsiden"
 };

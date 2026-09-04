@@ -2895,4 +2895,6 @@ export const ga: Record<TranslationKey, string> = {
   "moderazione.appello.ricevuto": "Fuarthas an achomharc {data}. Beidh freagra againn.",
   "moderazione.appello.giaAperto": "Tá achomharc oscailte agat cheana",
   "moderazione.appello.errore": "Níor seoladh an t-achomharc: bain triail eile as",
+  "editor.aperturaFallita": "Níorbh fhéidir an tionscadal a oscailt. Bain triail as arís níos déanaí.",
+  "editor.tornaAllaHome": "Ar ais go dtí an príomhleathanach"
 };

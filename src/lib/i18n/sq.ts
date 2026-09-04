@@ -2892,4 +2892,6 @@ export const sq: Record<TranslationKey, string> = {
   "moderazione.appello.ricevuto": "Ankesa u mor më {data}. Do t'ju përgjigjemi.",
   "moderazione.appello.giaAperto": "Ke tashmë një ankesë të hapur",
   "moderazione.appello.errore": "Ankesa nuk u dërgua: provo përsëri",
+  "editor.aperturaFallita": "Projekti nuk u hap. Provojeni më vonë.",
+  "editor.tornaAllaHome": "Kthehu në faqen kryesore"
 };

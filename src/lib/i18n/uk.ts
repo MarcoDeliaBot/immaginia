@@ -2895,4 +2895,6 @@ export const uk: Record<TranslationKey, string> = {
   "moderazione.appello.ricevuto": "Апеляцію отримано {data}. Ми відповімо.",
   "moderazione.appello.giaAperto": "У тебе вже є відкрита апеляція",
   "moderazione.appello.errore": "Апеляція не надіслалася: спробуй ще раз",
+  "editor.aperturaFallita": "Не вдалося відкрити цей проєкт. Спробуй пізніше.",
+  "editor.tornaAllaHome": "Повернутися на головну"
 };

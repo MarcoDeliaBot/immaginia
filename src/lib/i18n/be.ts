@@ -2895,4 +2895,6 @@ export const be: Record<TranslationKey, string> = {
   "moderazione.appello.ricevuto": "Апеляцыя атрымана {data}. Мы адкажам.",
   "moderazione.appello.giaAperto": "У тебя ўжо ёсць адкрытая апеляцыя",
   "moderazione.appello.errore": "Апеляцыя не дасланая: паспрабуй яшчэ раз",
+  "editor.aperturaFallita": "Не атрымалася адкрыць гэты праект. Паспрабуй пазней.",
+  "editor.tornaAllaHome": "Вярнуцца на галоўную"
 };

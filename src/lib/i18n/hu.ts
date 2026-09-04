@@ -2895,4 +2895,6 @@ export const hu: Record<TranslationKey, string> = {
   "moderazione.appello.ricevuto": "Fellebbezés megérkezett: {data}. Válaszolunk.",
   "moderazione.appello.giaAperto": "Már van nyitott fellebbezésed",
   "moderazione.appello.errore": "A fellebbezés nem ment el: próbáld újra",
+  "editor.aperturaFallita": "A projektet nem sikerült megnyitni. Próbáld újra később.",
+  "editor.tornaAllaHome": "Vissza a kezdőlapra"
 };

@@ -2895,4 +2895,6 @@ export const lt: Record<TranslationKey, string> = {
   "moderazione.appello.ricevuto": "Apeliacija gauta {data}. Atsakysime.",
   "moderazione.appello.giaAperto": "Jau turi atvirą apeliaciją",
   "moderazione.appello.errore": "Apeliacija neišsiųsta: pabandyk dar kartą",
+  "editor.aperturaFallita": "Nepavyko atidaryti šio projekto. Pabandyk vėliau.",
+  "editor.tornaAllaHome": "Grįžti į pradžią"
 };

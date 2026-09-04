@@ -2895,4 +2895,6 @@ export const cs: Record<TranslationKey, string> = {
   "moderazione.appello.ricevuto": "Odvolání přijato {data}. Ozveme se.",
   "moderazione.appello.giaAperto": "Už máš otevřené odvolání",
   "moderazione.appello.errore": "Odvolání se neposlalo: zkus to znovu",
+  "editor.aperturaFallita": "Tento projekt se nepodařilo otevřít. Zkus to později.",
+  "editor.tornaAllaHome": "Zpět na domovskou stránku"
 };

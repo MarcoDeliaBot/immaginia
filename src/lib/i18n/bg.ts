@@ -2895,4 +2895,6 @@ export const bg: Record<TranslationKey, string> = {
   "moderazione.appello.ricevuto": "Жалбата е получена на {data}. Ще отговорим.",
   "moderazione.appello.giaAperto": "Вече имаш отворена жалба",
   "moderazione.appello.errore": "Жалбата не беше изпратена: опитай отново",
+  "editor.aperturaFallita": "Не успяхме да отворим този проект. Опитай по-късно.",
+  "editor.tornaAllaHome": "Обратно към началото"
 };

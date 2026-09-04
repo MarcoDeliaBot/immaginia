@@ -2895,4 +2895,6 @@ export const pl: Record<TranslationKey, string> = {
   "moderazione.appello.ricevuto": "Otrzymano odwołanie {data}. Odpowiemy.",
   "moderazione.appello.giaAperto": "Masz już otwarte odwołanie",
   "moderazione.appello.errore": "Odwołanie nie zostało wysłane: spróbuj ponownie",
+  "editor.aperturaFallita": "Nie udało się otworzyć tego projektu. Spróbuj ponownie później.",
+  "editor.tornaAllaHome": "Wróć do strony głównej"
 };

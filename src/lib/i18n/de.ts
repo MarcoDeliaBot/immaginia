@@ -2895,4 +2895,6 @@ export const de: Record<TranslationKey, string> = {
   "moderazione.appello.ricevuto": "Einspruch erhalten am {data}. Wir melden uns.",
   "moderazione.appello.giaAperto": "Du hast schon einen offenen Einspruch",
   "moderazione.appello.errore": "Der Einspruch wurde nicht gesendet: versuch es nochmal",
+  "editor.aperturaFallita": "Dieses Projekt ließ sich nicht öffnen. Versuch es später noch einmal.",
+  "editor.tornaAllaHome": "Zurück zur Startseite"
 };

@@ -2895,4 +2895,6 @@ export const is: Record<TranslationKey, string> = {
   "moderazione.appello.ricevuto": "Kæra barst {data}. Við svarið.",
   "moderazione.appello.giaAperto": "Þú hefur þegar opna kæru",
   "moderazione.appello.errore": "Kæran komst ekki á framfæri: reyndu aftur",
+  "editor.aperturaFallita": "Ekki tókst að opna þetta verkefni. Reyndu aftur síðar.",
+  "editor.tornaAllaHome": "Aftur á forsíðuna"
 };

@@ -2895,4 +2895,6 @@ export const hr: Record<TranslationKey, string> = {
   "moderazione.appello.ricevuto": "Žalba primljena {data}. Odgovorit ćemo.",
   "moderazione.appello.giaAperto": "Već imaš otvorenu žalbu",
   "moderazione.appello.errore": "Žalba nije poslana: pokušaj ponovno",
+  "editor.aperturaFallita": "Nije bilo moguće otvoriti ovaj projekt. Pokušaj kasnije.",
+  "editor.tornaAllaHome": "Natrag na početnu"
 };

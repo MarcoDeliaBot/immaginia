@@ -2895,4 +2895,6 @@ export const es: Record<TranslationKey, string> = {
   "moderazione.appello.ricevuto": "Recurso recibido el {data}. Te responderemos.",
   "moderazione.appello.giaAperto": "Ya tienes un recurso abierto",
   "moderazione.appello.errore": "El recurso no se ha enviado: inténtalo de nuevo",
+  "editor.aperturaFallita": "No hemos podido abrir este proyecto. Inténtalo más tarde.",
+  "editor.tornaAllaHome": "Volver al inicio"
 };

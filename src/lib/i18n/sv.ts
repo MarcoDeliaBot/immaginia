@@ -2895,4 +2895,6 @@ export const sv: Record<TranslationKey, string> = {
   "moderazione.appello.ricevuto": "Överklagande mottaget {data}. Vi svarar.",
   "moderazione.appello.giaAperto": "Du har redan ett öppet överklagande",
   "moderazione.appello.errore": "Överklagandet skickades inte: försök igen",
+  "editor.aperturaFallita": "Projektet gick inte att öppna. Försök igen senare.",
+  "editor.tornaAllaHome": "Tillbaka till startsidan"
 };

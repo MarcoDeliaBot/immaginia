@@ -409,4 +409,6 @@ export const en = {
   "moderazione.appello.ricevuto": "Appeal received on {data}. We'll get back to you.",
   "moderazione.appello.giaAperto": "You already have an open appeal",
   "moderazione.appello.errore": "The appeal didn't go through: try again",
+  "editor.aperturaFallita": "We couldn't open this project. Try again later.",
+  "editor.tornaAllaHome": "Back to home"
 } as const;

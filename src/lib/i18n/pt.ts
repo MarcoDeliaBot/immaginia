@@ -2895,4 +2895,6 @@ export const pt: Record<TranslationKey, string> = {
   "moderazione.appello.ricevuto": "Apelação recebida a {data}. Vamos responder-te.",
   "moderazione.appello.giaAperto": "Já tens uma apelação aberta",
   "moderazione.appello.errore": "A apelação não partiu: tenta outra vez",
+  "editor.aperturaFallita": "Não foi possível abrir este projeto. Tenta mais tarde.",
+  "editor.tornaAllaHome": "Voltar ao início"
 };

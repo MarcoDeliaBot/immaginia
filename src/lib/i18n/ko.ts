@@ -2902,4 +2902,6 @@ export const ko: Record<TranslationKey, string> = {
   "moderazione.appello.ricevuto": "{data}에 이의 제기를 받았습니다. 답변드리겠습니다.",
   "moderazione.appello.giaAperto": "이미 진행 중인 이의 제기가 있습니다",
   "moderazione.appello.errore": "이의 제기를 보내지 못했습니다: 다시 시도해 주세요",
+  "editor.aperturaFallita": "이 프로젝트를 열 수 없습니다. 나중에 다시 시도하세요.",
+  "editor.tornaAllaHome": "홈으로 돌아가기"
 };

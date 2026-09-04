@@ -2895,4 +2895,6 @@ export const fi: Record<TranslationKey, string> = {
   "moderazione.appello.ricevuto": "Valitus vastaanotettu {data}. Vastaamme.",
   "moderazione.appello.giaAperto": "Sinulla on jo avoin valitus",
   "moderazione.appello.errore": "Valitusta ei lähetetty: yritä uudelleen",
+  "editor.aperturaFallita": "Projektia ei voitu avata. Yritä myöhemmin uudelleen.",
+  "editor.tornaAllaHome": "Takaisin etusivulle"
 };

@@ -2895,4 +2895,6 @@ export const mt: Record<TranslationKey, string> = {
   "moderazione.appello.ricevuto": "L-appell irċevut fis-{data}. Nerġgħu nieħdu ħsiebek.",
   "moderazione.appello.giaAperto": "Għandek diġà appell miftuħ",
   "moderazione.appello.errore": "L-appell ma tbagħtex: erġa' ipprova",
+  "editor.aperturaFallita": "Ma kelliex nifttaħ dan il-proġett. Erġa' ipprova iktar tard.",
+  "editor.tornaAllaHome": "Lura għall-paġna prinċipali"
 };

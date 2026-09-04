@@ -2895,4 +2895,6 @@ export const et: Record<TranslationKey, string> = {
   "moderazione.appello.ricevuto": "Apell vastu võetud {data}. Vastame.",
   "moderazione.appello.giaAperto": "Sul on juba avatud apell",
   "moderazione.appello.errore": "Apelli ei saadetud: proovi uuesti",
+  "editor.aperturaFallita": "Seda projekti ei saanud avada. Proovi hiljem uuesti.",
+  "editor.tornaAllaHome": "Tagasi avalehele"
 };

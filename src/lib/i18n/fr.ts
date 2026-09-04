@@ -2892,4 +2892,6 @@ export const fr: Record<TranslationKey, string> = {
   "moderazione.appello.ricevuto": "Appel reçu le {data}. On te répondra.",
   "moderazione.appello.giaAperto": "Tu as déjà un appel ouvert",
   "moderazione.appello.errore": "L'appel n'est pas parti : réessaie",
+  "editor.aperturaFallita": "Nous n'avons pas pu ouvrir ce projet. Réessaie plus tard.",
+  "editor.tornaAllaHome": "Retour à l'accueil"
 };

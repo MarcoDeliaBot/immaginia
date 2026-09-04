@@ -2895,4 +2895,6 @@ export const no: Record<TranslationKey, string> = {
   "moderazione.appello.ricevuto": "Anke mottatt {data}. Vi svarer.",
   "moderazione.appello.giaAperto": "Du har allerede en åpen anke",
   "moderazione.appello.errore": "Anken ble ikke sendt: prøv igjen",
+  "editor.aperturaFallita": "Prosjektet kunne ikke åpnes. Prøv igjen senere.",
+  "editor.tornaAllaHome": "Tilbage til forsiden"
 };

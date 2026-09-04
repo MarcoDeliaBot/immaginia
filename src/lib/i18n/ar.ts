@@ -2902,4 +2902,6 @@ export const ar: Record<TranslationKey, string> = {
   "moderazione.appello.ricevuto": "تم استلام الاعتراض في {data}. سنرد عليك.",
   "moderazione.appello.giaAperto": "لديك اعتراض مفتوح بالفعل",
   "moderazione.appello.errore": "لم يُرسل الاعتراض: حاول مرة أخرى",
+  "editor.aperturaFallita": "تعذّر فتح هذا المشروع. أعد المحاولة لاحقًا.",
+  "editor.tornaAllaHome": "العودة إلى الرئيسية"
 };

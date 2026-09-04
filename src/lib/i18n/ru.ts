@@ -2892,4 +2892,6 @@ export const ru: Record<TranslationKey, string> = {
   "moderazione.appello.ricevuto": "Апелляция получена {data}. Мы ответим.",
   "moderazione.appello.giaAperto": "У тебя уже есть открытая апелляция",
   "moderazione.appello.errore": "Апелляция не отправилась: попробуй ещё раз",
+  "editor.aperturaFallita": "Не удалось открыть этот проект. Попробуй позже.",
+  "editor.tornaAllaHome": "Вернуться на главную"
 };

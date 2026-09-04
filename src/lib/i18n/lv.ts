@@ -2895,4 +2895,6 @@ export const lv: Record<TranslationKey, string> = {
   "moderazione.appello.ricevuto": "Apelācija saņemta {data}. Atbildēsim.",
   "moderazione.appello.giaAperto": "Tev jau ir atvērta apelācija",
   "moderazione.appello.errore": "Apelācija netika nosūtīta: mēģini vēlreiz",
+  "editor.aperturaFallita": "Šo projektu nevarēja atvērt. Mēģini vēlāk.",
+  "editor.tornaAllaHome": "Atpakaļ uz sākumlapu"
 };

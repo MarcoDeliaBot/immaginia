@@ -2902,4 +2902,6 @@ export const ja: Record<TranslationKey, string> = {
   "moderazione.appello.ricevuto": "{data}に申し立てを受け取りました。後ほどお返事します。",
   "moderazione.appello.giaAperto": "すでに開いている申し立てがあります",
   "moderazione.appello.errore": "申し立てを送信できませんでした：もう一度お試しください",
+  "editor.aperturaFallita": "このプロジェクトを開けませんでした。あとでもう一度お試しください。",
+  "editor.tornaAllaHome": "ホームに戻る"
 };
