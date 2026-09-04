@@ -109,6 +109,10 @@ const PAGINE = {
   // ⚠️ La chiave è «brand», non «brandkit»: il gruppo si deriva dal PREFISSO
   // delle chiavi (`brand.*`), non dal nome del file che le contiene. Scritto
   // col nome del file, questo controllo era rosso.
+  notif: ["/dev/notif-preview"],
+  // ── Il gruppo uscito il 2/9 (voce 32, incarico 58) ────────────────────
+  // ⚠️ `blogAi` si vede solo in /admin, che pretende la chiave d'avvio: senza, la pagina mostra il modulo della chiave e le stringhe del gruppo non si vedono — dichiarato, come per `ordine` e `quest`.
+  blogAi: ["/admin"],
   brand: ["/dev/brand-kit-preview"],
   todo: ["/dev/dashboard-preview"],
   gallery: ["/gallery"],
@@ -205,6 +209,11 @@ const PAGINE = {
   // (fillText del segnaposto). La pagina dove «si vedono» è l'editor della
   // demo: il pittogramma e i testi d'invito sono lì, dipinti.
   frame: ["/demo"],
+  // ⚠️ Due prefissi di en-editor.ts senza pagina: la smoke era rossa su di
+  // loro prima della voce 32 dell'incarico 58 — sono pannelli dell'editor
+  // come i cinquanta sopra, e si vedono su /demo allo stesso modo.
+  spell: ["/demo"],
+  media: ["/demo"],
 };
 
 const dirI18n = path.join(process.cwd(), "src", "lib", "i18n");

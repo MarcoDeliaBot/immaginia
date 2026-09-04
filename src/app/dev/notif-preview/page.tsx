@@ -24,8 +24,14 @@ export default function NotifPreview() {
           <NotificationBell />
         </div>
       </nav>
-      <div className="p-8 text-[15px] text-muted-foreground">
-        Anteprima campanella notifiche (solo sviluppo).
+      <div className="max-w-2xl p-8 text-[15px] leading-6 text-muted-foreground">
+        <p>Anteprima campanella notifiche (solo sviluppo).</p>
+        <p className="mt-3">
+          La campanella qui sopra è quella vera: senza sessione l&apos;elenco è vuoto
+          e la prova della voce 170 simula le notifiche con le sue finte rotte.
+          Il gruppo `notif` delle stringhe è caricato dal modulo en-notif, che la
+          campanella registra all&apos;import.
+        </p>
       </div>
     </div>
   );

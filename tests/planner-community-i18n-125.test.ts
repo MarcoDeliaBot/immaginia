@@ -65,7 +65,9 @@ describe("le chiavi della Community non stanno piu' in en.ts", () => {
     // Se `en` fosse vuoto o il prefisso sbagliato, la prova sopra sarebbe verde
     // per il motivo sbagliato.
     assert.ok(Object.keys(en).length > 200, "en.ts sembra vuoto: la sonda non misura niente");
-    assert.ok(Object.keys(en).some((k) => k.startsWith("settings.")), "nessuna chiave dell'editor: prefisso di controllo assente: la sonda non misura niente");
+    // ⚠️ La sonda usava `settings.*`, estratto in en-settings.ts (voce 32, 2/9):
+    // il gruppo di controllo diventa `toast.*`, che in en.ts resta legittimamente.
+    assert.ok(Object.keys(en).some((k) => k.startsWith("toast.")), "nessuna chiave dell'editor: prefisso di controllo assente: la sonda non misura niente");
   });
 });
 
