@@ -285,7 +285,7 @@ export const FloatingToolbar = ({ editor, onChangeActiveTool }: FloatingToolbarP
 
       const objs = canvas.getActiveObjects();
       const locked =
-        objs.length > 0 && objs.every((o) => !!(o as any).locked);
+        objs.length > 0 && objs.every((o) => !!o.locked);
 
       // Sopra la maniglia di rotazione se c'è spazio, altrimenti sotto l'oggetto
       let top: number;
@@ -437,7 +437,6 @@ export const FloatingToolbar = ({ editor, onChangeActiveTool }: FloatingToolbarP
   // foto, due comportamenti diversi a seconda del pulsante premuto.
   const onRemoveBg = async () => {
     if (bgLoading) return;
-    // @ts-expect-error — stessa estrazione usata in remove-bg-sidebar.tsx
     const originalEl = selectedObject?._originalElement as
       | HTMLImageElement
       | undefined;

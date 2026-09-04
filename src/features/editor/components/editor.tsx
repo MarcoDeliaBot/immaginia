@@ -1621,36 +1621,36 @@ export const Editor = ({ initialData, demo, initialTool, ospite }: EditorProps) 
         process.env.NEXT_PUBLIC_E2E === "true") &&
       editor
     ) {
-      (window as any).__ed = editor;
-      (window as any).__fabric = fabric;
+      window.__ed = editor;
+      window.__fabric = fabric;
       // ⚠️ SOLO E2E/dev: la diagnostica del video sulla tela (voce 159).
       // Serve alle prove in browser, che altrimenti non possono leggere lo
       // stato interno del battito di rendering.
       import("@/features/editor/utils/editor-video")
-        .then((m) => ((window as any).__video159 = m.diagnosticaVideo))
+        .then((m) => (window.__video159 = m.diagnosticaVideo))
         .catch(() => {});
-      (window as any).__shrink = shrinkDataUrl;
+      window.__shrink = shrinkDataUrl;
       // hook di test OCR (motore self-hostato, verificabile offline)
       import("@/lib/ocr-engine")
-        .then((m) => ((window as any).__ocr = m.ocrRecognize))
+        .then((m) => (window.__ocr = m.ocrRecognize))
         .catch(() => {});
       // hook di test inpaint/grab (Gomma Magica e Magic Grab)
       import("@/lib/inpaint")
-        .then((m) => ((window as any).__inpaint = m))
+        .then((m) => (window.__inpaint = m))
         .catch(() => {});
       // hook di test scontorno (guardia di regressione del fix "could not be
       // decoded": il flusso UI ora degrada con grazia e non mostra più
       // l'errore grezzo del motore)
       import("@/lib/remove-bg")
-        .then((m) => ((window as any).__removeBg = m.removeBackground))
+        .then((m) => (window.__removeBg = m.removeBackground))
         .catch(() => {});
       // hook di test cancello qualità OCR (fix "poster spalmato" 21/7)
       import("@/lib/magic-layers")
         .then((m) => {
-          (window as any).__mlGate = m.filterOcrBlocks;
+          window.__mlGate = m.filterOcrBlocks;
           // motore testo completo (OCR+gate+sfondo): per le prove con
           // immagini realistiche — "fai le prove prima" (Marco, 21/7)
-          (window as any).__decompose = m.decomposeFlatImage;
+          window.__decompose = m.decomposeFlatImage;
         })
         .catch(() => {});
     }
@@ -1871,7 +1871,7 @@ export const Editor = ({ initialData, demo, initialTool, ospite }: EditorProps) 
               const c = editor?.canvas;
               if (!c) return;
               const target = c.findTarget(e.nativeEvent as any, false);
-              const real = target && target.name !== "clip" && !(target as any).isGuide
+              const real = target && target.name !== "clip" && !target.isGuide
                 ? target
                 : undefined;
               // NON sciogliere la selezione multipla se il clic destro è su

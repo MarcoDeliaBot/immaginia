@@ -11,10 +11,10 @@ import { isTextType } from "@/features/editor/utils";
 // ─────────────────────────────────────────────────────────────────────────────
 
 export const isLocked = (o?: fabric.Object | null): boolean =>
-  !!o && !!(o as any).locked;
+  !!o && !o.locked;
 
 export const applyLockProps = (o: fabric.Object, locked: boolean) => {
-  (o as any).locked = locked;
+  o.locked = locked;
   o.set({
     lockMovementX: locked,
     lockMovementY: locked,

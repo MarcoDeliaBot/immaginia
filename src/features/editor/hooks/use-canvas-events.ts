@@ -35,7 +35,7 @@ export const useCanvasEvents = ({
         const active = canvas.getActiveObject();
         if (active?.type === "activeSelection") {
           const objs = (active as fabric.ActiveSelection).getObjects();
-          const unlocked = objs.filter((o) => !(o as any).locked);
+          const unlocked = objs.filter((o) => !o.locked);
           if (unlocked.length !== objs.length) {
             canvas.discardActiveObject();
             if (unlocked.length === 1) {
