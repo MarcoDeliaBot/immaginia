@@ -21,34 +21,34 @@ const FOOTER = FILE("src/features/editor/components/footer.tsx");
 
 // Per ogni chiave d'effetto: la stringa che DEVE stare nella sorgente dichiarata.
 const AGGANCI: Record<string, { fonte: string; prova: string }> = {
-  "scorciatoie.apri": { fonte: "hotkeys", prova: 'event.key === "?"' },
-  "scorciatoie.annulla": { fonte: "hotkeys", prova: 'event.key.toLowerCase() === "z"' },
-  "scorciatoie.ripeti": { fonte: "hotkeys", prova: 'event.key === "y"' },
-  "scorciatoie.copia": { fonte: "hotkeys", prova: 'event.key === "c"' },
-  "scorciatoie.incolla": { fonte: "editor", prova: "paste" },
-  "scorciatoie.salva": { fonte: "hotkeys", prova: 'event.key === "s"' },
-  "scorciatoie.duplica": { fonte: "hotkeys", prova: 'event.key.toLowerCase() === "d"' },
-  "scorciatoie.selezionaTutto": { fonte: "hotkeys", prova: 'event.key === "a"' },
-  "scorciatoie.raggruppa": { fonte: "hotkeys", prova: 'event.key.toLowerCase() === "g"' },
-  "scorciatoie.separa": { fonte: "hotkeys", prova: "toActiveSelection" },
-  "scorciatoie.portaAvanti": { fonte: "hotkeys", prova: 'event.code === "BracketRight"' },
-  "scorciatoie.portaDietro": { fonte: "hotkeys", prova: 'event.code === "BracketLeft"' },
-  "scorciatoie.primoPiano": { fonte: "hotkeys", prova: "bringToFront" },
-  "scorciatoie.secondoPiano": { fonte: "hotkeys", prova: "sendToBack" },
-  "scorciatoie.spostaPx": { fonte: "hotkeys", prova: "NUDGE[event.key]" },
-  "scorciatoie.spostaDieciPx": { fonte: "hotkeys", prova: "event.shiftKey ? 10 : 1" },
-  "scorciatoie.elimina": { fonte: "hotkeys", prova: "deleteSelected" },
-  "scorciatoie.deseleziona": { fonte: "hotkeys", prova: 'event.key === "Escape"' },
-  "scorciatoie.rinomina": { fonte: "hotkeys", prova: 'event.key === "F2"' },
-  "scorciatoie.strumentoSelezione": { fonte: "editor", prova: 'onChangeActiveTool("select")' },
-  "scorciatoie.strumentoTesto": { fonte: "editor", prova: 'onChangeActiveTool("text")' },
-  "scorciatoie.strumentoRettangolo": { fonte: "editor", prova: "addRectangle" },
-  "scorciatoie.strumentoCerchio": { fonte: "editor", prova: "addCircle" },
-  "scorciatoie.strumentoLinea": { fonte: "editor", prova: "addLine" },
-  "scorciatoie.livelli": { fonte: "editor", prova: 'e.key === "1"' },
-  "scorciatoie.pannelloPagine": { fonte: "editor", prova: 'toggleEditorPanel("pagine")' },
-  "scorciatoie.pannelloStrumenti": { fonte: "editor", prova: 'toggleEditorPanel("dock")' },
-  "scorciatoie.pannelloBarra": { fonte: "editor", prova: 'toggleEditorPanel("barra")' },
+  "scorciatoie.apri": { tasti: "?", fonte: "hotkeys", prova: 'event.key === "?"' },
+  "scorciatoie.annulla": { tasti: "Ctrl+Z", fonte: "hotkeys", prova: 'event.key.toLowerCase() === "z"' },
+  "scorciatoie.ripeti": { tasti: "Ctrl+Shift+Z", fonte: "hotkeys", prova: 'event.key === "y"' },
+  "scorciatoie.copia": { tasti: "Ctrl+C", fonte: "hotkeys", prova: 'event.key === "c"' },
+  "scorciatoie.incolla": { tasti: "Ctrl+V", fonte: "editor", prova: "paste" },
+  "scorciatoie.salva": { tasti: "Ctrl+S", fonte: "hotkeys", prova: 'event.key === "s"' },
+  "scorciatoie.duplica": { tasti: "Ctrl+D", fonte: "hotkeys", prova: 'event.key.toLowerCase() === "d"' },
+  "scorciatoie.selezionaTutto": { tasti: "Ctrl+A", fonte: "hotkeys", prova: 'event.key === "a"' },
+  "scorciatoie.raggruppa": { tasti: "Ctrl+G", fonte: "hotkeys", prova: 'event.key.toLowerCase() === "g"' },
+  "scorciatoie.separa": { tasti: "Ctrl+Shift+G", fonte: "hotkeys", prova: "toActiveSelection" },
+  "scorciatoie.portaAvanti": { tasti: "Ctrl+]", fonte: "hotkeys", prova: 'event.code === "BracketRight"' },
+  "scorciatoie.portaDietro": { tasti: "Ctrl+[", fonte: "hotkeys", prova: 'event.code === "BracketLeft"' },
+  "scorciatoie.primoPiano": { tasti: "Ctrl+Alt+]", fonte: "hotkeys", prova: "bringToFront" },
+  "scorciatoie.secondoPiano": { tasti: "Ctrl+Alt+[", fonte: "hotkeys", prova: "sendToBack" },
+  "scorciatoie.spostaPx": { tasti: "Frecce", fonte: "hotkeys", prova: "NUDGE[event.key]" },
+  "scorciatoie.spostaDieciPx": { tasti: "Shift+Frecce", fonte: "hotkeys", prova: "event.shiftKey ? 10 : 1" },
+  "scorciatoie.elimina": { tasti: "Canc", fonte: "hotkeys", prova: "deleteSelected" },
+  "scorciatoie.deseleziona": { tasti: "Esc", fonte: "hotkeys", prova: 'event.key === "Escape"' },
+  "scorciatoie.rinomina": { tasti: "F2", fonte: "hotkeys", prova: 'event.key === "F2"' },
+  "scorciatoie.strumentoSelezione": { tasti: "V", fonte: "editor", prova: 'onChangeActiveTool("select")' },
+  "scorciatoie.strumentoTesto": { tasti: "T", fonte: "editor", prova: 'onChangeActiveTool("text")' },
+  "scorciatoie.strumentoRettangolo": { tasti: "R", fonte: "editor", prova: "addRectangle" },
+  "scorciatoie.strumentoCerchio": { tasti: "C", fonte: "editor", prova: "addCircle" },
+  "scorciatoie.strumentoLinea": { tasti: "L", fonte: "editor", prova: "addLine" },
+  "scorciatoie.livelli": { tasti: "Alt+1", fonte: "editor", prova: 'e.key === "1"' },
+  "scorciatoie.pannelloPagine": { tasti: "Alt+P", fonte: "editor", prova: 'toggleEditorPanel("pagine")' },
+  "scorciatoie.pannelloStrumenti": { tasti: "Alt+N", fonte: "editor", prova: 'toggleEditorPanel("dock")' },
+  "scorciatoie.pannelloBarra": { tasti: "Alt+B", fonte: "editor", prova: 'toggleEditorPanel("barra")' },
 };
 
 const RIGHE = SEZIONI.flatMap((s) => s.righe);
@@ -57,6 +57,11 @@ it("ogni riga della scheda ha un riscontro letterale nel codice", () => {
   for (const riga of RIGHE) {
     const aggancio = AGGANCI[riga.chiave];
     assert.ok(aggancio, `la riga «${riga.chiave}» non ha un aggancio dichiarato: o è inventata o manca nella prova`);
+    assert.equal(
+      riga.tasti,
+      aggancio.tasti,
+      `la scheda scrive «${riga.tasti}» per ${riga.chiave}, ma il codice fa «${aggancio.tasti}»: la combinazione non esiste`,
+    );
     const sorgente = aggancio.fonte === "hotkeys" ? HOTKEYS : EDITOR;
     assert.ok(
       sorgente.includes(aggancio.prova),
