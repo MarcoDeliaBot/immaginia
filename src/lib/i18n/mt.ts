@@ -2888,4 +2888,5 @@ export const mt: Record<TranslationKey, string> = {
   "ospite.spento": "L-editjar kondiviż mhux disponibbli bħalissa.",
   "ospite.pianoRichiesto": "Il-pjan tas-sid tal-proġett ma jippermettix editjar kondiviż bħalissa.",
   "ospite.registrati": "Oħloq kont b'xejn biex issalva l-proġetti tiegħek.",
+"media.search.music": "Fittex mużika jew ħsejjes…",
 };

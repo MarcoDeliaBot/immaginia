@@ -2888,4 +2888,5 @@ export const sk: Record<TranslationKey, string> = {
   "ospite.spento": "Zdieľané úpravy momentálne nie sú k dispozícii.",
   "ospite.pianoRichiesto": "Plán vlastníka projektu momentálne neumožňuje zdieľané úpravy.",
   "ospite.registrati": "Vytvorte si bezplatný účet a ukladajte vlastné projekty.",
+"media.search.music": "Hľadať hudbu alebo zvuky…",
 };

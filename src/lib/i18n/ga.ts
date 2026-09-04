@@ -2888,4 +2888,5 @@ export const ga: Record<TranslationKey, string> = {
   "ospite.spento": "Níl eagarthóireacht roinnte ar fáil faoi láthair.",
   "ospite.pianoRichiesto": "Ní cheadaíonn plean úinéir an tionscadail eagarthóireacht roinnte faoi láthair.",
   "ospite.registrati": "Cruthaigh cuntas saor in aisce chun do thionscadail féin a shábháil.",
+"media.search.music": "Cuardaigh ceol nó fuaimannaí…",
 };

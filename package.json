@@ -155,7 +155,7 @@
     "test:e2e:da-riparare": "node e2e/run.mjs e2e/test-font-upload-267.mjs e2e/test-note-notifiche-170.mjs e2e/test-serie-266-pannello.mjs",
     "test:anteprime-design": "node --import tsx --experimental-test-module-mocks --test tests/anteprime-design.mock-test.ts",
     "test:ritiro-anteprime": "node e2e/test-ritiro-anteprime.mjs",
-    "test:e2e:composizioni-277": "node e2e/run.mjs e2e/smoke-composizioni-277-browser.mjs"
+    "test:e2e:composizioni-277": "node e2e/run.mjs e2e/smoke-composizioni-277-browser.mjs e2e/test-media-tabs-73.mjs"
   },
   "dependencies": {
     "@atlaskit/pragmatic-drag-and-drop": "^2.0.1",

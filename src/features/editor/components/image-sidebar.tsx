@@ -204,7 +204,17 @@ export const ImageSidebar = ({ editor, activeTool, onChangeActiveTool }: ImageSi
   const { shouldBlock } = usePaywall();
   // VOCE 237: il pannello diventa MEDIA — foto, video, e le due strade che
   // vivono già in Elementi (icone e forme) a un tocco.
-  const [tab, setTab] = useState<"foto" | "video" | "musica">("foto");
+  // ── LA SCHEDA VIDEO È SPENTA (voce del 2/9, osservazione di Marco in produzione) ──
+// Dietro la scheda Video non c'è nessuna rotta API: la parola «pexels» esiste
+// solo nei dizionari, in ambiente.ts e nel testo pubblico della roadmap, e il
+// pannello mostrava il segnaposto della ricerca FOTO. Su un prodotto a
+// pagamento una scheda che non fa niente è peggio di una scheda che non c'è.
+// RIACCENDE quando esiste una rotta API di ricerca video servita da un
+// fornitore verificato (con licenza d'uso commerciale chiara): allora si
+// elimina questa costante e la scheda torna da sola, senza altri edit.
+const SCHEDA_VIDEO_ATTIVA = false;
+
+const [tab, setTab] = useState<"foto" | "video" | "musica">("foto");
   const [term, setTerm] = useState("");
   const [query, setQuery] = useState("");
 
@@ -302,13 +312,15 @@ export const ImageSidebar = ({ editor, activeTool, onChangeActiveTool }: ImageSi
       {/* VOCE 252: tre sole tab — Foto, Video, Musica. Icone e forme tornano
           in Elementi (un posto solo, voce 237). La Musica usa la strada della
           voce 238: ricerca Openverse senza chiavi, anteprima, download. */}
-      <div className="grid grid-cols-3 gap-1 px-4 pb-3" data-testid="media-tabs">
+      <div className={cn("grid gap-1 px-4 pt-4 pb-3", SCHEDA_VIDEO_ATTIVA ? "grid-cols-3" : "grid-cols-2")} data-testid="media-tabs">
         {(
-          [
-            ["foto", "media.tab.photo"],
-            ["video", "media.tab.video"],
-            ["musica", "media.tab.music"],
-          ] as const
+          (
+            [
+              ["foto", "media.tab.photo"],
+              ...(SCHEDA_VIDEO_ATTIVA ? ([["video", "media.tab.video"]] as const) : []),
+              ["musica", "media.tab.music"],
+            ] as const
+          ).filter(([chiave]) => SCHEDA_VIDEO_ATTIVA || chiave !== "video")
         ).map(([chiave, etichetta]) => (
           <button
             key={chiave}

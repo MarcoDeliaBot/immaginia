@@ -2888,4 +2888,5 @@ export const lt: Record<TranslationKey, string> = {
   "ospite.spento": "Bendras redagavimas šiuo metu negalimas.",
   "ospite.pianoRichiesto": "Projekto savininko planas šiuo metu neleidžia bendro redagavimo.",
   "ospite.registrati": "Susikurkite nemokamą paskyrą ir išsaugokite savo projektus.",
+"media.search.music": "Ieškoti muzikos ar garsų…",
 };

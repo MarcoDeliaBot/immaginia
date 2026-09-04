@@ -2888,4 +2888,5 @@ export const ro: Record<TranslationKey, string> = {
   "ospite.spento": "Editarea partajată nu este disponibilă momentan.",
   "ospite.pianoRichiesto": "Planul proprietarului proiectului nu permite editarea partajată momentan.",
   "ospite.registrati": "Creează un cont gratuit pentru a-ți salva propriile proiecte.",
+"media.search.music": "Caută muzică sau sunete…",
 };

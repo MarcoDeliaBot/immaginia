@@ -2888,4 +2888,5 @@ export const is: Record<TranslationKey, string> = {
   "ospite.spento": "Sameiginleg breyting er ekki í boði núna.",
   "ospite.pianoRichiesto": "Áskrift eiganda verkefnisins leyfir ekki sameiginlega breytingu núna.",
   "ospite.registrati": "Búðu til ókeypis reikning til að vista eigin verkefni.",
+"media.search.music": "Leitaðu að tónlist eða hljóðum…",
 };

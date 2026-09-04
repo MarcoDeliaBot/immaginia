@@ -2888,4 +2888,5 @@ export const pl: Record<TranslationKey, string> = {
   "ospite.spento": "Wspólna edycja jest obecnie niedostępna.",
   "ospite.pianoRichiesto": "Plan właściciela projektu nie pozwala obecnie na wspólną edycję.",
   "ospite.registrati": "Załóż bezpłatne konto, aby zapisywać własne projekty.",
+"media.search.music": "Szukaj muzyki lub dźwięków…",
 };

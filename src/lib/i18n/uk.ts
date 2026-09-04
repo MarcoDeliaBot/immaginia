@@ -2888,4 +2888,5 @@ export const uk: Record<TranslationKey, string> = {
   "ospite.spento": "Спільне редагування зараз недоступне.",
   "ospite.pianoRichiesto": "План власника проєкту зараз не дозволяє спільне редагування.",
   "ospite.registrati": "Створіть безкоштовний обліковий запис, щоб зберігати власні проєкти.",
+"media.search.music": "Пошук музики або звуків…",
 };

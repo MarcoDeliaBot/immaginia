@@ -2885,4 +2885,5 @@ export const sq: Record<TranslationKey, string> = {
   "ospite.spento": "Modifikimi i përbashkët nuk është i disponueshëm tani.",
   "ospite.pianoRichiesto": "Plani i pronarit të projektit nuk lejon modifikimin e përbashkët për momentin.",
   "ospite.registrati": "Krijo një llogari falas për të ruajtur projektet e tua.",
+"media.search.music": "Kërko muzikë ose tinguj…",
 };

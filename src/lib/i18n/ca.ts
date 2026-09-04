@@ -2888,4 +2888,5 @@ export const ca: Record<TranslationKey, string> = {
   "ospite.spento": "L'edició compartida no està disponible ara mateix.",
   "ospite.pianoRichiesto": "El pla del propietari del projecte no permet l'edició compartida ara mateix.",
   "ospite.registrati": "Crea un compte gratuït per desar els teus projectes.",
+"media.search.music": "Cercar música o sons…",
 };

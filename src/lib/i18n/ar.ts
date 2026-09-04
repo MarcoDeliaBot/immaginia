@@ -2895,4 +2895,5 @@ export const ar: Record<TranslationKey, string> = {
   "ospite.spento": "التعديل المشترك غير متاح حاليًا.",
   "ospite.pianoRichiesto": "خطة مالك المشروع لا تسمح بالتعديل المشترك حاليًا.",
   "ospite.registrati": "أنشئ حسابًا مجانيًا لحفظ مشاريعك.",
+"media.search.music": "ابحث عن موسيقى أو أصوات…",
 };

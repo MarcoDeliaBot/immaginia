@@ -2885,4 +2885,5 @@ export const ru: Record<TranslationKey, string> = {
   "ospite.spento": "Совместное редактирование сейчас недоступно.",
   "ospite.pianoRichiesto": "Тариф владельца проекта сейчас не позволяет совместное редактирование.",
   "ospite.registrati": "Создайте бесплатный аккаунт, чтобы сохранять свои проекты.",
+"media.search.music": "Поиск музыки или звуков…",
 };

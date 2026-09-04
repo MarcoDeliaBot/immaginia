@@ -2888,4 +2888,5 @@ export const sv: Record<TranslationKey, string> = {
   "ospite.spento": "Delad redigering är inte tillgänglig just nu.",
   "ospite.pianoRichiesto": "Projektägarens plan tillåter inte delad redigering just nu.",
   "ospite.registrati": "Skapa ett gratis konto för att spara dina egna projekt.",
+"media.search.music": "Sök musik eller ljud…",
 };

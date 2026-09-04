@@ -2888,4 +2888,5 @@ export const hu: Record<TranslationKey, string> = {
   "ospite.spento": "A közös szerkesztés jelenleg nem érhető el.",
   "ospite.pianoRichiesto": "A projekt tulajdonosának csomagja jelenleg nem engedi a közös szerkesztést.",
   "ospite.registrati": "Hozz létre ingyenes fiókot a saját projektjeid mentéséhez.",
+"media.search.music": "Zene vagy hangok keresése…",
 };

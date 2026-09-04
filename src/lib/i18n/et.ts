@@ -2888,4 +2888,5 @@ export const et: Record<TranslationKey, string> = {
   "ospite.spento": "Jagatud muutmine pole praegu saadaval.",
   "ospite.pianoRichiesto": "Projekti omaniku pakett ei luba praegu jagatud muutmist.",
   "ospite.registrati": "Loo tasuta konto, et salvestada oma projekte.",
+"media.search.music": "Otsi muusikat või helid…",
 };
