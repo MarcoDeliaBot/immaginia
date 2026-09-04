@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
-import { Grid3x3, Magnet, Minimize, Ruler, ZoomIn, ZoomOut } from "lucide-react";
+import dynamic from "next/dynamic";
+import { Grid3x3, Keyboard, Magnet, Minimize, Ruler, ZoomIn, ZoomOut } from "lucide-react";
 
 import { Editor } from "@/features/editor/types";
 
@@ -7,6 +8,11 @@ import { cn } from "@/lib/utils";
 import { useI18n } from "@/lib/i18n";
 import { Hint } from "@/components/hint";
 import { Button } from "@/components/ui/button";
+
+const ScorciatoieDialog = dynamic(
+  () => import("./scorciatoie-dialog").then((m) => m.ScorciatoieDialog),
+  { ssr: false },
+);
 
 interface FooterProps {
   editor: Editor | undefined;
@@ -16,6 +22,15 @@ export const Footer = ({ editor }: FooterProps) => {
   const { t } = useI18n();
   // ri-legge lo stato del motore quando cambia (evento gridguides:changed)
   const [, setTick] = useState(0);
+  // La scheda delle scorciatoie (138): si apre col bottone «?» qui sotto o
+  // col tasto «?» (l'evento lo emette use-hotkeys). editor.tsx non si tocca.
+  const [scorciatoieAperte, setScorciatoieAperte] = useState(false);
+
+  useEffect(() => {
+    const apri = () => setScorciatoieAperte(true);
+    window.addEventListener("immaginia:scorciatoie", apri);
+    return () => window.removeEventListener("immaginia:scorciatoie", apri);
+  }, []);
 
   useEffect(() => {
     const canvas = editor?.canvas;
@@ -37,7 +52,21 @@ export const Footer = ({ editor }: FooterProps) => {
   };
 
   return (
-    <footer className="z-[49] flex h-12 w-full shrink-0 flex-row-reverse items-center gap-x-1 overflow-x-auto border-t bg-card px-2 py-1 [scrollbar-width:none] [&_button]:size-11 [&::-webkit-scrollbar]:hidden lg:h-[52px] lg:p-2 lg:px-4 lg:[&_button]:h-full lg:[&_button]:w-10 [@media(max-height:500px)]:hidden">
+    <>
+      <ScorciatoieDialog open={scorciatoieAperte} onOpenChange={setScorciatoieAperte} />
+      <footer className="z-[49] flex h-12 w-full shrink-0 flex-row-reverse items-center gap-x-1 overflow-x-auto border-t bg-card px-2 py-1 [scrollbar-width:none] [&_button]:size-11 [&::-webkit-scrollbar]:hidden lg:h-[52px] lg:p-2 lg:px-4 lg:[&_button]:h-full lg:[&_button]:w-10 [@media(max-height:500px)]:hidden">
+      <Hint label={t("scorciatoie.apri")} side="top" sideOffset={10}>
+        <Button
+          onClick={() => setScorciatoieAperte(true)}
+          aria-label={t("scorciatoie.apri")}
+          data-testid="bottone-scorciatoie"
+          size="icon"
+          variant="ghost"
+          className="h-full"
+        >
+          <Keyboard className="size-4" />
+        </Button>
+      </Hint>
       <Hint label={t("footer.zoomFit")} side="top" sideOffset={10}>
         <Button
           onClick={() => editor?.autoZoom()}
@@ -106,5 +135,6 @@ export const Footer = ({ editor }: FooterProps) => {
         </Button>
       </Hint>
     </footer>
+    </>
   );
 };
