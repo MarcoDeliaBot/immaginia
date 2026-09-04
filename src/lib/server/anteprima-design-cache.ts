@@ -14,7 +14,7 @@
 // `TAG_CONTENUTO_PAGINE` in `page-content-store.ts` e di `invalidaShortLink`
 // in `short-link.ts`.
 // ─────────────────────────────────────────────────────────────────────────────
-import { revalidateTag } from "next/cache";
+import { revalidatePath, revalidateTag } from "next/cache";
 
 /** L'etichetta sotto cui `/d/[id]` registra titolo e autore (metadata OG). */
 export const TAG_META_DESIGN = "design-meta";
@@ -27,7 +27,17 @@ export const TAG_OG_DESIGN = "design-og";
     ⚠️ Fuori da una richiesta Next può lanciare («Invariant: static generation
     store missing», la lezione di `page-content-core.ts`): il chiamante la
     avvolge, perché il suo guasto non deve mai negare una scrittura riuscita. */
-export const invalidaAnteprimeDesign = () => {
+// ── 124: I DUE TAG SVUOTANO LA CACHE DEI DATI, NON LA COPIA DELL’EDGE ──
+// `og-image` dichiara `s-maxage=2592000` + `CDN-Cache-Control`: la copia della
+// CDN di Vercel ha vita propria e un progetto ritirato restava servito fino a
+// TRENTA GIORNI a chi aveva l’URL. Con gli id degli snapshot ritirati il purge
+// del percorso tocca anche quella copia. Parametro opzionale: chi chiama senza
+// id invalida solo la cache dei dati, com’era. */
+export const invalidaAnteprimeDesign = (idsDesign?: readonly string[]) => {
   revalidateTag(TAG_META_DESIGN);
   revalidateTag(TAG_OG_DESIGN);
+  for (const id of idsDesign ?? []) {
+    revalidatePath(`/d/${id}/og-image`);
+    revalidatePath(`/d/${id}`);
+  }
 };
