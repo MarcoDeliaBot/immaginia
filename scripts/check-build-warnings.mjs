@@ -26,6 +26,7 @@
 // ─────────────────────────────────────────────────────────────────────────────
 import { spawn } from "node:child_process";
 import { readFileSync } from "node:fs";
+import { pathToFileURL } from "node:url";
 import os from "node:os";
 
 // ── VOCE 195, LA SECONDA CAUSA: il tetto dell'heap (incarico 34) ──
@@ -40,7 +41,10 @@ import os from "node:os";
 // ⚠️ Non è la cura della PRIMA causa (la swap satura, 11 crolli su 12
 // nell'indagine): quella è di sistema — svuotare/allargare la swap,
 // vm.swappiness — serve root ed è decisione di Marco.
-const TETTO_HEAP_BUILD_MB = 6144;
+// 126: esportato — chi lancia la build (`scripts/build.mjs`) legge il numero
+// da QUI. Due tetti che un giorno divergono sono due numeri che non significano
+// niente.
+export const TETTO_HEAP_BUILD_MB = 6144;
 
 // ── I WARNING CHE SAPPIAMO DI AVERE ──
 // Uno solo, e con scritto perche' non si chiude: `motivo` risponde alla domanda
@@ -115,7 +119,7 @@ const build = () =>
 // (incarico 48: heap 512 e 768 MB → 134/134 a swap ferma al 26%). Stessa
 // famiglia «macchina, non codice»: stesso racconto, stessa una-volta-sola di
 // retry, uscita vera conservata (134) perché i livelli sopra la classifichino.
-const firmaOom = (uscita) =>
+export const firmaOom = (uscita) =>
   /heap out of memory|Ineffective mark-compacts|FatalProcessOutOfMemory/i.test(uscita);
 
 const eCrolloMacchina = ({ codice, segnale, uscita }) =>
@@ -169,6 +173,13 @@ const raccontaCrollo = ({ uscita }) => {
   console.error(`  In questo istante: ${fotografiaMemoria()}.`);
 };
 
+// ── 126: il GUARD ───────────────────────────────────────────────────────────
+// Questo file è script (npm run test:warnings) E modulo (build.mjs importa il
+// tetto e la firma). Importato, tutto il corpo qui sotto NON deve partire:
+// sennò importare il tetto lancerebbe una build — una moneta in aria dentro
+// l'import. Il corpo non cambia una riga: sta in main(), e main() parte solo
+// da esecuzione diretta.
+const main = async () => {
 let esito = await build();
 if (esito.codice !== 0 && eCrolloMacchina(esito)) {
   raccontaCrollo(esito);
@@ -273,7 +284,7 @@ if (inizio === -1) {
     sconosciute.length === 0,
     `nessun warning nuovo (${sconosciute.slice(0, 3).join(" · ") || "nessuno"})`,
   );
-}
+};
 
 if (fallite.length) {
   console.error(`\n✗ warning del build: ${totale - fallite.length}/${totale}`);
@@ -289,4 +300,13 @@ if (fallite.length) {
 console.log(`\n✓ warning del build: ${totale}/${totale} — nessuno nuovo, nessuno sparito`);
 for (const voce of DICHIARATI) {
   console.log(`  · ${voce.nome}: ${voce.motivo.slice(0, 90)}…`);
+}
+
+};
+
+// ── il guard, in fondo: solo l'esecuzione diretta accende lo script ──
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
+  await main();
+} else {
+  console.log("· check-build-warnings importato per il tetto esportato: la build non parte da qui.");
 }
