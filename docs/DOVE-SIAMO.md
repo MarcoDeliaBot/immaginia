@@ -8,7 +8,7 @@
 > nella stessa graduatoria. Il criterio resta il costo di lasciarle aperte un
 > mese. Le completate stanno sotto e non rientrano in coda.
 >
-> Aggiornato: 2026-09-03
+> Aggiornato: 2026-09-04
 
 ## Legenda fissa
 

@@ -15,7 +15,7 @@ const nodoTesto = (
   testo: string,
   font = "Anton",
   dimensione = 48,
-  colore = "#1a2b3c" as const,
+  colore: string = "#1a2b3c",
 ): NodoLivello => {
   const finto = { text: testo, fontFamily: font, fontSize: dimensione, fill: colore };
   return {

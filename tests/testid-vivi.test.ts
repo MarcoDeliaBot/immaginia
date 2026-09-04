@@ -44,7 +44,7 @@ const fileProva = [
   ...walk(path.join(RADICE, "e2e"), [".mjs"]),
   ...walk(path.join(RADICE, "tests"), [".test.ts"]),
 ].filter((f) => path.relative(RADICE, f).replace(/\\/g, "/") !== QUESTO_FILE);
-const fileSrc = walk(path.join(RADICE, "src"), [".ts", ".tsx"]);
+const fileSrc = walk(path.join(RADICE, "src"), [".ts", ".tsx", ".html"]);
 
 // ── i testid CERCATI ──
 const R_CERCA = [

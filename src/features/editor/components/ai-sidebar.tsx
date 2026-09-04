@@ -298,7 +298,7 @@ export const AiSidebar = ({
     const target = editor?.canvas.getActiveObject();
     if (!editor || !target || target.type !== "image" || expandBusy) return;
     const image = target as fabric.Image;
-    // @ts-expect-error — Fabric conserva qui l'elemento immagine decodificato.
+    // Fabric conserva qui l'elemento immagine decodificato (dichiarato in fabric-proprieta.d.ts).
     const original = image._originalElement as HTMLImageElement | undefined;
     const fallback = original?.currentSrc || original?.src;
     if (!fallback || !avviaElaborazione(editor.canvas, image, "elab.generico")) return;
