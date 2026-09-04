@@ -29,6 +29,8 @@ declare module "fabric/fabric-impl" {
     filterName?: string;
     /** L'effetto «wow» a un campo (tipo e intensità), distinto dai filtri Fabric. */
     fx?: { type?: string; amount?: number };
+    /** VOCE 293: l'oggetto nasce da un template Pro — resta Pro per chi non paga. */
+    immaginiaPro?: boolean;
     /** Filigrana: la sostituzione atomica la cerca e la toglie da sola. */
     isWatermark?: boolean;
     /** La filigrana d'esportazione non finisce nei download. */

@@ -118,6 +118,8 @@ import { createStyleCropTools } from "@/features/editor/utils/editor-style-crop"
 import { applicaGradienteSelezione, gradienteLineare, creaStrumentiGradiente } from "@/features/editor/utils/editor-gradient";
 import { createShapeFactories } from "@/features/editor/utils/editor-shape-factories";
 import { indirizzoInterno, jsonConIndirizziInterni } from "@/lib/storage/indirizzo-interno";
+import { usePaywall } from "@/features/subscriptions/hooks/use-paywall";
+import { applicaVincoliPro } from "@/features/editor/utils/elementi-pro";
 
 
 // I control di rotazione, gli helper del colore delle linee stilizzate e la
@@ -141,6 +143,7 @@ const fireCanvasEvent = (canvas: fabric.Canvas, name: string) => {
 };
 
 const buildEditor = ({
+  puoAprire,
   save,
   undo,
   redo,
@@ -292,12 +295,22 @@ const buildEditor = ({
     });
   };
 
-  const loadJson = async (json: string) => {
+  const loadJson = async (
+    json: string,
+    opzioni?: { daTemplatePro?: boolean },
+  ) => {
+    // VOCE 293, tranche 0 (incarico 114): i contenuti del template Pro nascono
+    // Pro, e chi non ha puoAprire li trova bloccati dal JSON stesso.
+    const jsonPreparato = applicaVincoliPro(
+      json,
+      puoAprire,
+      opzioni?.daTemplatePro === true,
+    );
     const { caricaJsonProgetto } = await import(
       "@/features/editor/utils/project-envelope"
     );
     caricaJsonProgetto({
-      json,
+      json: jsonPreparato,
       canvas,
       sostituisciPagine: (pages, activePageId) => {
         pagesRef.current = pages;
@@ -1889,6 +1902,9 @@ export const useEditor = ({
   saveCallback,
   collabCursore,
 }: EditorHookProps) => {
+  // VOCE 293: la verità client sul Pro — gli elementi con la bandierina si
+  // bloccano per chi non ha puoAprire (stessa fonte delle altre superfici).
+  const { puoAprire } = usePaywall();
   // Multi-pagina (#35): normalizza SEMPRE il json del progetto (vecchio
   // formato a canvas singolo o nuovo formato a busta multi-pagina) in un
   // array di pagine + quale sia quella attiva. Nessuna migrazione DB: la
@@ -2014,6 +2030,7 @@ export const useEditor = ({
   const editor = useMemo(() => {
     if (canvas) {
       return buildEditor({
+        puoAprire,
         save,
         undo,
         redo,
@@ -2056,6 +2073,7 @@ export const useEditor = ({
     undo,
     redo,
     save,
+    puoAprire,
     autoZoom,
     copy,
     paste,

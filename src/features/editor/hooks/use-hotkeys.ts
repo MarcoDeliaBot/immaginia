@@ -1,4 +1,5 @@
 import { fabric } from "fabric";
+import { usePaywall } from "@/features/subscriptions/hooks/use-paywall";
 import { useRef } from "react";
 import { useEvent } from "react-use";
 
@@ -7,6 +8,9 @@ import {
   selectedConnectorId,
 } from "@/features/editor/utils/connector-links";
 import { bloccaInDemo } from "@/features/editor/utils/demo-blocco";
+import {
+  cancellazioneConsentita,
+} from "@/features/editor/utils/elementi-pro";
 import {
   apriTestoDellaForma,
   puoAvereTestoDentro,
@@ -32,6 +36,8 @@ interface UseHotkeysProps {
 const isLocked = (o: fabric.Object) => !o.locked;
 
 export const useHotkeys = ({ canvas, undo, redo, save, copy, paste }: UseHotkeysProps) => {
+  // VOCE 293 tranche 0: il Canc non cancella gli elementi Pro di chi non paga.
+  const { puoAprire } = usePaywall();
   // Una raffica di frecce = UN solo passo di undo: salviamo poco dopo l'ultima.
   const nudgeTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
 
@@ -47,7 +53,7 @@ export const useHotkeys = ({ canvas, undo, redo, save, copy, paste }: UseHotkeys
       // gli elementi bloccati non si eliminano
       canvas
         .getActiveObjects()
-        .filter((o) => !isLocked(o))
+        .filter((o) => !isLocked(o) && cancellazioneConsentita(o, puoAprire))
         .forEach((o) => canvas.remove(o));
       canvas.discardActiveObject();
       canvas.renderAll();
