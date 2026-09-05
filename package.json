@@ -73,6 +73,7 @@
     "test:classi-fantasma": "tsx scripts/check-classi-fantasma.mjs",
     "test:i18n": "node scripts/i18n-controlla.mjs",
     "test:i18n-registro": "node scripts/i18n-registro.mjs",
+    "i18n:conteggio": "node scripts/i18n-conteggio.mjs",
     "test:plugin-contract": "tsx e2e/test-editor-plugin-contract.ts",
     "test:images-providers": "tsx e2e/test-images-providers.ts",
     "test:banco-tempi": "tsx e2e/test-banco-tempi.ts",
