@@ -1,0 +1,110 @@
+# SCHEDA CANTIERE
+
+> La memoria viva fra i cervelli. La tiene il **cervello di cantiere**; le
+> chiusure di registro le firma **ZCode**; gli esecutori non la toccano. Ogni
+> riga porta una data e, dove esiste, una ricevuta (sha). Regola: quello che
+> non sta in questa scheda o in un commit spinto non è successo.
+>
+> Aggiornata: **5/9/2026, mattina** (cervello 2, seconda scrittura).
+> Base: `origin/main` a a3efc7af.
+
+## 1. Il ponte
+
+| cosa | stato misurato | quando |
+|---|---|---|
+| `origin/main` | a3efc7af (5/9 10:20): 57 commit dopo 039b2b50 — **24 rami fusi da ZCode** fra le 07:39 e le 10:20 (sezione 5) | 5/9 10:40 |
+| **produzione immaginia.com** | **viva**: sospesa da Vercel alle 22:33 del 4/9 (100 % del budget on-demand, 10,07 $; 503 `DEPLOYMENT_PAUSED` misurato alle 23:24), sbloccata a mano da Marco e rilanciata col trigger 039b2b50 (23:40). Alle 10:30 del 5/9 risponde 308 (reindirizzamento, non errore). L'hotfix del lucchetto (807cdea2) va guardato sul vivo prima di darlo per online | curl, 5/9 10:30 |
+| costo Vercel del ciclo 14/8→14/9 | 30,13 $; **Build CPU 107 h = 22,47 $** (75 % dell'infrastruttura); credito 20 $ esaurito; budget alzato a 50 $ da Marco il 4/9 notte. **Tre gesti di Marco mai fatti** sul pannello: Ignored Build Step («solo produzione», o «salta se tocca solo `docs/` e `*.md`»), macchina di build Standard, limite ai build concorrenti | pannello Usage, 4/9 sera |
+| macchina Linux | riavviata da Marco il 5/9 alle 07:20 (swap era al 99,7 % da due giorni); dopo: swap 0, RAM disponibile 11 GB | scheda del cervello 1, 5/9 |
+| CRON_SECRET / BETA_OPEN_ACCESS | presenti e verificati in produzione (401 senza token; beta chiusa) | decisioni chiuse il 4/9 notte |
+
+## 2. Prese (chi ha cosa)
+
+**Il giro 166-193** (28 lettere: 14 + 14), scritto dal cervello 1 la notte del 4/9 e in mano ai due Gemelli **a lotti di 4** (regola di Marco del 4/9 sera: mai 14 in coda insieme; si aspettano le ricevute del lotto prima del successivo):
+
+| chi | lotto 1 | lotto 2 | lotto 3 | lotto 4 |
+|---|---|---|---|---|
+| Gemello 1 | 167 bug navbar · 169 conteggio i18n · 171 test salva cloud · 172 misura test community | 173 misura routing lingua · 177 Reel t0 · 178 timeline t0 · 179 hero AI t0 | 180 modelli hero t0 · 181 registro generazioni t0 · 182 ingresso AI t0 · 183 residui 144 t0 | 184 cm/DPI t0 · 185 sezione App t0 |
+| Gemello 2 | 166 ai.ts limiter (chiude voce 10+93) · 168 bug cache social · 170 fumo senza browser · 174 test Planner | 175 test font/KDP · 176 misura calendario Pro · 186 modelli/giorno t0 · 187 contatti t0 | 188 feed t0 · 189 Google Drive t0 · 190 verdetto Planner t0 · 191 gallery privata t0 | 192 backoff ZeroGPU t0 · 193 anima foto t0 |
+
+Alle 10:40 del 5/9: **fuse** 169 (voce 40), 171 (voce 120), 172 (voce 122) — a3efc7af; alle 10:58 il **lotto 1 di Gemello 2** — 166, 170, 174 (1f3daf37). **Consegnata su origin, non fusa**: **173** (33a0940d, voci 73/183). Ramo creato senza commit: 177.
+
+**Ricevute di Gemello 1 verificate sul ponte dal cervello 2** (5/9, 12:00 — sha, commit, file, scarti, registri, fusione in memoria contro `main` a 1f3daf37):
+
+| lettera | ramo · sha | file | esito sul ponte | cosa dice |
+|---|---|---|---|---|
+| **180** (voce 15, t0) | `claude/180-hero-prof-misura` · 57e9af63 | 1, +88: `docs/PROPOSTA-180-modelli-hero-prof.md` | sha combacia · base a3efc7af (una fusione indietro) · merge-tree **pulita** · zero scarti | 23 builtin, 4 a 1920×1080, **la categoria «hero» non esiste** (`categorySlugOf` deriva 4 categorie dal solo rapporto d'aspetto): serve un campo `uso` o una rinuncia — **decisione di Marco**; proposta 6 hero (3 + 3 disegnati nell'editor) |
+| **181** (voce 117, t0 + pagina) | `claude/181-registro-misura` · a32c3565 | 4, +385: misura, `src/app/admin/generazioni/page.tsx`, `vista.tsx`, `tests/admin-generazioni-181.test.ts` | sha combacia · base 1f3daf37 · merge-tree **pulita** · zero scarti · confermato sui file: `immagine_generata` nasce in `admin-migrations.ts:1342` e **non** in `schema.ts` | il registro per-evento è una giacenza Pro potata, senza costo né fornitore; `consumo_ai` è un contatore mensile; la riconciliazione spesa finisce in `console.warn`. Il «registro completo» chiede una migrazione → **aspetta il migratore (194)** |
+| **183** (voce 144 residui) | `claude/183-residui-144` · a809db3d | 1, +64: `docs/MISURA-183-residui-144.md` | sha combacia · base 1f3daf37 · merge-tree **pulita** · confermato: i 5 commit (7019477c, 16caaeed, e1dab420, 8333252a, 456f057e) sono **dentro** origin/main, `correttore.ts` + prova esistono, «elettricista» nel dizionario | **la voce 144 è chiusa per intero** — segnale a ZCode (sezione 7, #9) |
+
+Gate dichiarati dall'esecutore (typecheck 0, lint 0, unit 5.789/0 per la 181) **non rilanciati** dal cervello. Gemello 1 tiene la presa sulla **132 tranche 1** «in attesa del via»: il via lo dà chi ha scritto la lettera, e la 132 aspetta l'occhio di Marco sul disegno (sezione 2, code di ZCode).
+
+**Le code di ZCode** (lettere di ripartenza 7eeda6c0), misurate su main di oggi:
+
+| chi | coda | stato misurato |
+|---|---|---|
+| Gemello 1 | 132 (3 tranche) · 201 · 200 · 29-DXF · 42-T3 · 292 | **201 fatta** l'1/9 (a5bbf21d) · **200 fatta** il 23/8 (9e373cb7, `bg-su-scuro hover:bg-su-scuro/90`) · 132: il provider c'è dal 16/8, `/roadmap` e Admin hanno fogli propri **apposta** (`--rm-`, `--adm-`) · 42: `as any` **135** (tetto 238) · 292: `react-color` statico in `color-picker-controls.tsx:3`, `jspdf` in `editor-pdf-export.ts:3` · DXF: **decisione di Marco** (tenere o togliere dalla promessa) |
+| Gemello 2 | migratore canonico T0-T3 · 39 · 257 · 255 · 161 | **migratore: nessuno ci lavora** (nessun ramo, nessuna lettera nel giro 166-193) → lettera al nuovo esecutore, sezione 8 · 39 e 257 **già eseguite** nei rami locali 147 e 149, mai spinti · 161: aspetta il migratore (colonna nuova) |
+| Cervello 2 | scheda, arresti, verifiche sul ponte, lettera 194 | ramo `cervello/scheda-cantiere` |
+
+## 3. Bloccate (nessuna lettera)
+
+| voce | perché | si sblocca quando |
+|---|---|---|
+| 128 | migrazione dei dati: manca il migratore canonico nel rito | ZCode lo dichiara, a migratore T1 fuso |
+| 129 | idem | idem |
+| 293, accensione | la tranche 1 (159, rifiuto server) è **fusa** stamattina; il badge (145-bis) è fuso; resta la migrazione dei contenuti vecchi | idem |
+
+## 4. Arresti
+
+| cosa | ricevuta dell'arresto | stato |
+|---|---|---|
+| Flash 94, 96, 99, 100, 101, 102, 104 | `docs/ARRESTO-FLASH-94-104.md` | **chiusi come persi** (decisione di Marco, 4/9) |
+| 121 | **mancante.** La lettera del cervello la chiama «arresto 121»; nel registro la voce 121 (font Unicode/KDP) è 🟡; il giro 166-193 le dà il **175** (test font/KDP) | aperto → ZCode, o si chiude con la ricevuta del 175 |
+| 129 | **mancante come riga**; il perché è scritto (migratore) | aperto → ZCode |
+
+## 5. Fusi stamattina (5/9, ZCode, «verificati sul ponte dal Cantiere»)
+
+152, 153 (con la 148 dentro), 154, 155, 156, 157, 158, 159, 160, 161, 163 · 133, 134, 135, 137, 138, 139, 143 · 145-bis (e2a33a63), 146-bis (9b486752) · alle 10:03-10:20: 169, 171, 172 e **140** (trova-e-sostituisci: i +242 B raw **accettati da Marco** come eccezione dichiarata, nessun tetto alzato) · alle 10:58 il lotto 1 di Gemello 2: 166, 170, 174 (1f3daf37). Registro: ROADMAP +14 righe, DOVE-SIAMO aggiornato al 5/9, `docs/AMBIENTE.md` nuovo (158).
+
+## 6. Rami con lavoro vero **non spinto** (clone canonico, `refs/heads`; misurato come `immaginia` con controllo positivo su `main`)
+
+| ramo | commit propri | cosa |
+|---|---|---|
+| `claude/147-ingrandisci-fal` | 1 | ingrandisci con fal (voce 39) — la scheda lo dava «mai preso» |
+| `claude/149-voce-narrante` | 3 | voce narrante Kokoro (voce 257) — idem |
+| `claude/150-vettoriale-ai` | 4 | vettoriale Recraft (voce 60) — idem |
+| `claude/151-fatturazione-assegnato-bis` | 1 | il 404 di fatturazione → 409 — idem |
+| `claude/148-rotte-delle-versioni` | 1 | ora dentro main via 153: il ramo può sparire |
+| `claude/131-conservazione`, `claude/132-theme-main-1cd575` | 2, 2 | agosto, superati da main: da archiviare |
+
+## 7. Da segnalare a ZCode
+
+| # | cosa | prova |
+|---|---|---|
+| 1 | Corrispondenza incarico → voce dei sette Flash, se la possiede; nessuna riga di registro chiusa citando quei numeri | `docs/ARRESTO-FLASH-94-104.md` |
+| 2 | Ricevute degli arresti 121 e 129 | sezione 4 |
+| 3 | **201** è fatta (a5bbf21d) e la riga dice ⛔ | `git log --grep="voce 201"` |
+| 4 | **200** è fatta (9e373cb7: `resume-card.tsx:266`, `quest-panel.tsx:238`) e la riga dice ⛔; per chiudere manca la misura del contrasto in hover nei due temi | le due righe su main |
+| 5 | **276** (PSD solo Pro) ha un ramo su origin dal 31/8 (`gemello/276-psd-pro`) e la riga dice 🔴 | `ls-remote` |
+| 6 | **147, 149, 150, 151, 140**: lavoro vero mai spinto (sezione 6) — chi lo spinge, e le voci 39/257/60 nel registro non sono «mai iniziate» | `git log origin/main..<ramo>` |
+| 7 | Il registro dice `as any` «~260»: su main sono **135** | `git grep -c` |
+| 8 | Vercel: i tre gesti sul pannello (sezione 1) sono di Marco; l'`ignoreCommand` in `vercel.json` è di chi pubblica. `docs/` e `ROADMAP.md` non entrano nella build (`/roadmap` legge `src/lib/lavori-pubblici.generato.ts`, committato) | misura 4/9 |
+| 9 | **La voce 144 è chiusa per intero** (ricevuta 183, verificata: i cinque commit A-F sono dentro main); la tavola PRESE del 31/8 la tiene ancora aperta | `docs/MISURA-183-residui-144.md` |
+| 10 | **Voce 15**: la categoria «hero» non esiste nel catalogo (4 categorie derivate dal rapporto d'aspetto); prima di altre hero serve la decisione di Marco: campo `uso` sul template o rinuncia | `docs/PROPOSTA-180-modelli-hero-prof.md` |
+| 11 | **Voce 117**: il registro completo delle generazioni chiede una migrazione — va sequenziato **dopo** la 194 (migratore T1), non prima | `docs/MISURA-181-registro-generazioni.md` |
+
+## 8. Le prossime lettere
+
+| # | lettera | stato |
+|---|---|---|
+| **194** | `docs/PROMPT-ASTRA-194-MIGRATORE-CANONICO.md` — il migratore canonico, tranche 0 (mappa) e 1 (`db:migra` con prova a secco), al nuovo esecutore (ChatGPT Astra) | **scritta il 5/9**, misurata sui file: 7 sql drizzle, `schema.ts` 1.230 righe / 55 tabelle, `admin-migrations.ts` 2.768 righe (82 CREATE, 50 ALTER, 46 ADD COLUMN), 9 `ensure*` in `ensure-product-tables.ts`, rito di 341 righe con zero «migrat» |
+| 195+ | dopo il giro 166-193, su parola di Marco: 42-T3 (135 → ≤ 115) · 292-discesa · 132-prova nei due temi · 56-T2 display-list · 165 audio T1-T3 · 288 (dopo il DPI) · migratore T2-T3 (dopo la 194) | misurate, non scritte |
+| — | DXF (29), 278 musica, 140-dieta | aspettano una decisione di Marco |
+
+## 9. Diario della scheda
+
+| quando | chi | cosa |
+|---|---|---|
+| 4/9 sera | cervello 2 | prima scrittura su 0d29199d; arresto dei sette Flash; produzione sospesa da Vercel e hotfix 162 registrati; debiti 121/129 passati a ZCode |
+| 5/9 mattina | cervello 2 | seconda scrittura su a3efc7af: 24 rami fusi, il giro 166-193 a lotti, le code di ZCode rimisurate (201 e 200 già fatte), i rami non spinti, la lettera 194 al nuovo esecutore. Correzione onesta: la sonda «su origin» del 4/9 girava come `marco` senza chiave e diceva «no» a tutto; rifatta come `immaginia` con controllo positivo |
