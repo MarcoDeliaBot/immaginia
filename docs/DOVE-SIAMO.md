@@ -65,7 +65,7 @@
 | **30** | ⛔ **BLOCCATA** | 🤝 Marco + io | **X12** | **Decidere cosa fa il pulsante “+” nell'editor da telefono** | Marco sceglie il comportamento di prodotto; io lo implemento e verifico che non copra il canvas. Va definita una sola azione primaria, non un menu casuale diverso dal desktop. |
 | **31** | 🔴 **NON INIZIATA** | 🤖 Io | **12** | **Hero: generazione AI con i livelli separati** | Il divieto è più importante della funzione: titolo, sottotitolo, pulsante e logo non si cuociono nell'immagine. Se escono rasterizzati la funzione è da buttare, non da correggere |
 | **32** | 🟡 **PARZIALE** | 🤖 Io | **35** | **Ricompense che si sentono — *entrata in coda il 4/8*** | XP, livelli e attestati verificabili ci sono dal 24/7; manca il premio concreto — pacchetti di modelli sbloccati, elementi nuovi, un contrassegno pubblico. |
-| **33** | 🟡 **PARZIALE** | 🤖 Io | **36** | **Contatti fra chi crea e chi cerca — *entrata in coda il 4/8*** | Portfolio, reputazione su fatti verificati e critica strutturata sono attivi; manca il pezzo del contatto — cioè il motivo per cui uno costruisce un portfolio. |
+| **33** | 🟡 **PARZIALE** | 🤖 Io | **36** | **Contatti fra chi crea e chi cerca — *🟡 VERIFICATO IL 5/9: in produzione dal 13/8*** | IN PRODUZIONE DAL 13/8 (verificato dal Cantiere il 5/9: richiesta_contatto in schema.ts:567 col freno condiviso, 14 prove): la riga «mai iniziata» era falsa. Residuo: segnalazione alla moderazione di richieste e… |
 | **34** | 🟡 **PARZIALE** | 🤖 Io | **6** | **Studio Video: transizioni, ritaglio e keyframe — *la pausa è stata tolta da Marco il 2/8*** | Senza transizioni resta il concat senza ricodifica di sempre; se l'unione con le transizioni fallisce lo dice invece di consegnare tagli netti in silenzio. |
 | **35** | 🟡 **PARZIALE** | 🤖 Io | **29b** | **PSD: i testi restano testo, e DXF invece di DWG — *verifica chiesta da Marco il 2/8*** | E la stringa che l'utente legge oggi («ogni livello diventa un oggetto separato e modificabile») è ottimistica: vale come oggetto, non come testo — quella frase va corretta subito, indipendentemente dal resto. |
 | **36** | 🟡 **PARZIALE** | 🤝 Io + Marco | **25b** | **Home davvero per lingua — *Marco: «lo facciamo già?»* · riscritta il 3/8** | Che cosa resta aperto, verificato il 3/8: page_content non ha una dimensione lingua (zero occorrenze di locale in lib/server/page-content-store.ts), quindi i testi modificabili dal pannello sono condivisi fra tutte e… |
@@ -480,13 +480,13 @@
 
 ---
 
-### 33 · 36 · Contatti fra chi crea e chi cerca — *entrata in coda il 4/8*
+### 33 · 36 · Contatti fra chi crea e chi cerca — *🟡 VERIFICATO IL 5/9: in produzione dal 13/8*
 
 **🟡 PARZIALE** · **🤖 Io**
 
-**Prossimo passo:** Portfolio, reputazione su fatti verificati e critica strutturata sono attivi; manca il pezzo del contatto — cioè il motivo per cui uno costruisce un portfolio.
+**Prossimo passo:** IN PRODUZIONE DAL 13/8 (verificato dal Cantiere il 5/9: richiesta_contatto in schema.ts:567 col freno condiviso, 14 prove): la riga «mai iniziata» era falsa. Residuo: segnalazione alla moderazione di richieste e…
 
-**Confine completo:** Promessa pubblica viva. Portfolio, reputazione su fatti verificati e critica strutturata sono attivi; manca il pezzo del contatto — cioè il motivo per cui uno costruisce un portfolio. Il confine è il rumore: un modo di farsi contattare che non diventi una casella di spam.
+**Confine completo:** IN PRODUZIONE DAL 13/8 (verificato dal Cantiere il 5/9: richiesta_contatto in schema.ts:567 col freno condiviso, 14 prove): la riga «mai iniziata» era falsa. Residuo: segnalazione alla moderazione di richieste e messaggi.
 
 ---
 
