@@ -2956,5 +2956,14 @@ export const bg: Record<TranslationKey, string> = {
   "trova.bottoneSostituisci": "Замени",
   "trova.bottoneTutto": "Замени всички",
   "trova.nessuna": "Няма съвпадения",
-  "trova.risultato": "{n} замени на {m} страници"
+  "trova.risultato": "{n} замени на {m} страници",
+  "ai.traduci.title": "Преведи текста в изображението",
+  "ai.traduci.subtitle": "Намира надписите в картинката и ги подрежда наново на друг език, клетка по клетка",
+  "ai.traduci.desc": "Оригиналът остава до тях за сравнение; имена, числа и отрицания се проверяват, а неточните преводи не влизат.",
+  "ai.traduci.lingua": "Целеви език",
+  "ai.traduci.cta": "Преведи надписите",
+  "elab.traduci": "Превеждам надписите…",
+  "traduci.noTesto": "Няма намерени надписи в изображението",
+  "traduci.servizioAssente": "Услугата за превод е недостъпна: оригиналните надписи остават като редактируеми полета",
+  "traduci.fatto": "Преведени надписи: {n}, за преглед: {m}"
 };

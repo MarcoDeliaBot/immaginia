@@ -2953,5 +2953,14 @@ export const sq: Record<TranslationKey, string> = {
   "trova.bottoneSostituisci": "Zëvendëso",
   "trova.bottoneTutto": "Zëvendëso të gjitha",
   "trova.nessuna": "Nuk ka përputhje",
-  "trova.risultato": "{n} zëvendësime në {m} faqe"
+  "trova.risultato": "{n} zëvendësime në {m} faqe",
+  "ai.traduci.title": "Përkthe tekstin e imazhit",
+  "ai.traduci.subtitle": "Gjen shkrimet në imazh dhe i rishtron në një gjuhë tjetër, kuti nga kutia",
+  "ai.traduci.desc": "Origjinali mbetet pranë për krahasim; emrat, numrat dhe mohimet kontrollohen, dhe përkthimet e pabesë nuk hyjnë.",
+  "ai.traduci.lingua": "Gjuha e synuar",
+  "ai.traduci.cta": "Përkthe shkrimet",
+  "elab.traduci": "Po i përkthej shkrimet…",
+  "traduci.noTesto": "Nuk u gjet asnjë shkrim në imazh",
+  "traduci.servizioAssente": "Shërbimi i përkthimit nuk është i disponueshëm: shkrimet origjinale mbeten si kuti të redaktueshme",
+  "traduci.fatto": "{n} shkrime të përkthyera, {m} për rishikim"
 };

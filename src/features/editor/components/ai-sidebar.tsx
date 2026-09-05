@@ -7,6 +7,7 @@ import {
   ChevronLeft,
   Expand,
   ImagePlus,
+  Languages,
   Layers,
   Loader,
   Presentation,
@@ -48,6 +49,12 @@ import {
   quantoCambia,
   tavolozzaColBrand,
 } from "@/features/brand/brand-deck";
+import {
+  traduciTestoImmagine,
+  type EsitoTraduciImmagine,
+} from "@/features/editor/utils/traduci-immagine";
+// il nucleo della voce 156: il conto delle caselle lo dice il suo esito
+import type { EsitoTraduzione } from "@/features/editor/utils/traduzione-immagine";
 
 import { cn } from "@/lib/utils";
 import { useI18n } from "@/lib/i18n";
@@ -64,7 +71,7 @@ interface AiSidebarProps {
 /** Dove si ricorda che le presentazioni vanno fatte col Brand Kit. */
 const CHIAVE_BRAND_DECK = "immaginia.deck.conBrand";
 
-type Mode = "menu" | "genera" | "scrivi" | "magic" | "presentazione" | "switch" | "expand";
+type Mode = "menu" | "genera" | "scrivi" | "magic" | "presentazione" | "switch" | "expand" | "traduci";
 
 const Action = ({
   icon: Icon,
@@ -116,6 +123,58 @@ export const AiSidebar = ({
   const [expandDirection, setExpandDirection] = useState<"sinistra" | "destra" | "alto" | "basso">("destra");
   const [expandPixels, setExpandPixels] = useState(256);
   const [expandBusy, setExpandBusy] = useState(false);
+
+  // ── VOCE 156: TRADUCI IL TESTO DELL'IMMAGINE ──
+  // Il ponte (OCR → traduzione → ricomposizione verificata) vive in
+  // utils/traduci-immagine.ts: qui solo la lingua, l'attesa e il racconto.
+  const [trLang, setTrLang] = useState("italiano");
+  const [trBusy, setTrBusy] = useState(false);
+  const [trEsito, setTrEsito] = useState<EsitoTraduzione | null>(null);
+
+  const runTraduci = async () => {
+    const target = editor?.selectedObjects[0] as fabric.Image | undefined;
+    // le immagini dell'editor nascono da <img>: l'unione di fabric copre
+    // anche canvas/video, ma qui il bersaglio è un'immagine per costruzione
+    const el = target?._originalElement as HTMLImageElement | undefined;
+    if (!editor || !target || !el || trBusy) return;
+    const tela = editor.canvas;
+    if (!avviaElaborazione(tela, target, "elab.traduci")) return;
+    setTrBusy(true);
+    try {
+      const esito: EsitoTraduciImmagine | null = await traduciTestoImmagine({
+        editor,
+        target,
+        originale: el,
+        src: el.currentSrc || el.src,
+        lingua: trLang,
+      });
+      if (!esito || esito.rilevate === 0) {
+        erroreElaborazione(tela, t("traduci.noTesto"), () => void runTraduci());
+        toast.error(t("traduci.noTesto"));
+        return;
+      }
+      // il conto lo dice il nucleo, non il ponte
+      const dettaglio: EsitoTraduzione = esito.esito;
+      setTrEsito(dettaglio);
+      if (esito.servizioAssente) {
+        toast.warning(t("traduci.servizioAssente"), { duration: 8000 });
+      } else {
+        toast.success(
+          t("traduci.fatto", {
+            n: dettaglio.caselle.filter((c) => c.testo !== c.originale).length,
+            m: dettaglio.caselle.filter((c) => c.daRivedere).length,
+          }),
+        );
+      }
+      fineElaborazione(tela);
+      setMode("menu");
+    } catch {
+      erroreElaborazione(tela, t("toast.genericError"));
+      toast.error(t("toast.genericError"));
+    } finally {
+      setTrBusy(false);
+    }
+  };
 
   // ── LA PRESENTAZIONE COL TUO BRAND (30/7) ──
   // La scelta si ricorda, come per i modelli in Dashboard: chi ha un Brand Kit
@@ -560,6 +619,19 @@ export const AiSidebar = ({
               onClick={() => onChangeActiveTool("magic-eraser")}
             />
             <Action
+              icon={Languages}
+              title={t("ai.traduci.title")}
+              subtitle={t("ai.traduci.subtitle")}
+              testid="ai-entra-traduci"
+              onClick={() => {
+                if (editor?.canvas.getActiveObject()?.type !== "image") {
+                  toast(t("ai.magicLayers.pick"));
+                  return;
+                }
+                setMode("traduci");
+              }}
+            />
+            <Action
               icon={Expand}
               title={t("ai.expand.title")}
               subtitle={t("ai.expand.subtitle")}
@@ -572,6 +644,58 @@ export const AiSidebar = ({
                 setMode("expand");
               }}
             />
+          </div>
+        )}
+
+        {mode === "traduci" && (
+          <div className="p-4 space-y-4" data-testid="traduci-panel">
+            <button
+              onClick={() => setMode("menu")}
+              className="flex items-center gap-1 text-[13px] text-muted-foreground hover:text-foreground transition"
+            >
+              <ChevronLeft className="size-4" /> {t("common.back")}
+            </button>
+            <div>
+              <p className="text-nota font-semibold text-foreground">{t("ai.traduci.title")}</p>
+              <p className="mt-1 text-[13px] leading-snug text-muted-foreground">
+                {t("ai.traduci.desc")}
+              </p>
+            </div>
+            <label className="block space-y-1.5 text-[13px] text-muted-foreground">
+              <span>{t("ai.traduci.lingua")}</span>
+              <select
+                value={trLang}
+                onChange={(event) => setTrLang(event.target.value)}
+                data-testid="traduci-lingua"
+                className="h-10 w-full rounded-xl border bg-card px-3 text-[14px] outline-none focus:border-primary/50"
+              >
+                <option value="italiano">Italiano</option>
+                <option value="inglese">English</option>
+                <option value="spagnolo">Español</option>
+                <option value="francese">Français</option>
+                <option value="tedesco">Deutsch</option>
+              </select>
+            </label>
+            {trEsito && (
+              <p className="text-[12px] leading-snug text-muted-foreground" data-testid="traduci-esito">
+                {t("traduci.fatto", {
+                  n: trEsito.caselle.filter((c) => c.testo !== c.originale).length,
+                  m: trEsito.caselle.filter((c) => c.daRivedere).length,
+                })}
+              </p>
+            )}
+            <Button
+              className="h-11 w-full grad-magia text-[14px] text-primary-foreground hover:brightness-105"
+              disabled={trBusy}
+              data-testid="traduci-avvia"
+              onClick={() => void runTraduci()}
+            >
+              {trBusy ? (
+                <Loader className="size-4 animate-spin" />
+              ) : (
+                <><Languages className="mr-2 size-4" /> {t("ai.traduci.cta")}</>
+              )}
+            </Button>
           </div>
         )}
 

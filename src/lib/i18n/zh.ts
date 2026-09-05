@@ -2963,5 +2963,14 @@ export const zh: Record<TranslationKey, string> = {
   "trova.bottoneSostituisci": "替换",
   "trova.bottoneTutto": "全部替换",
   "trova.nessuna": "没有找到匹配项",
-  "trova.risultato": "在 {m} 个页面中替换了 {n} 处"
+  "trova.risultato": "在 {m} 个页面中替换了 {n} 处",
+  "ai.traduci.title": "翻译图片中的文字",
+  "ai.traduci.subtitle": "找出图片中的文字，并逐框以另一种语言重新排入",
+  "ai.traduci.desc": "原文保留在旁以便对照；名称、数字和否定词都会检查，不忠实的翻译不会进入。",
+  "ai.traduci.lingua": "目标语言",
+  "ai.traduci.cta": "翻译文字",
+  "elab.traduci": "正在翻译文字…",
+  "traduci.noTesto": "图片中没有找到文字",
+  "traduci.servizioAssente": "翻译服务不可用：原文字保留为可编辑文本框",
+  "traduci.fatto": "已翻译 {n} 处文字，{m} 处待检查"
 };

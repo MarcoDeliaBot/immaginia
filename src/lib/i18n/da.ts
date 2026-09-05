@@ -2956,5 +2956,14 @@ export const da: Record<TranslationKey, string> = {
   "trova.bottoneSostituisci": "Erstat",
   "trova.bottoneTutto": "Erstat alle",
   "trova.nessuna": "Ingen matches",
-  "trova.risultato": "{n} erstatninger på {m} sider"
+  "trova.risultato": "{n} erstatninger på {m} sider",
+  "ai.traduci.title": "Oversæt teksten i billedet",
+  "ai.traduci.subtitle": "Finder teksterne i billedet og sætter dem op på et andet sprog, felt for felt",
+  "ai.traduci.desc": "Originalen bliver ved siden af til sammenligning; navne, tal og negationer tjekkes, og utro oversættelser kommer ikke ind.",
+  "ai.traduci.lingua": "Målsprog",
+  "ai.traduci.cta": "Oversæt teksterne",
+  "elab.traduci": "Oversætter teksterne…",
+  "traduci.noTesto": "Ingen tekster fundet i billedet",
+  "traduci.servizioAssente": "Oversættelsestjenesten er utilgængelig: de originale tekster forbliver som redigerbare tekstfelter",
+  "traduci.fatto": "{n} tekster oversat, {m} til gennemgang"
 };

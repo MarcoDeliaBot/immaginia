@@ -2956,5 +2956,14 @@ export const hu: Record<TranslationKey, string> = {
   "trova.bottoneSostituisci": "Csere",
   "trova.bottoneTutto": "Összes cseréje",
   "trova.nessuna": "Nincs találat",
-  "trova.risultato": "{n} csere {m} oldalon"
+  "trova.risultato": "{n} csere {m} oldalon",
+  "ai.traduci.title": "Kép szövegének fordítása",
+  "ai.traduci.subtitle": "Megkeresi a kép feliratait, és másik nyelven, dobozonként újrarendezi őket",
+  "ai.traduci.desc": "Az eredeti összehasonlításul mellett marad; neveket, számokat és tagadásokat ellenőriz, a hűtlen fordítások nem jutnak be.",
+  "ai.traduci.lingua": "Célnyelv",
+  "ai.traduci.cta": "Feliratok fordítása",
+  "elab.traduci": "A feliratok fordítása folyamatban…",
+  "traduci.noTesto": "Nem található felirat a képen",
+  "traduci.servizioAssente": "A fordítási szolgáltatás nem elérhető: az eredeti feliratok szerkeszthető szövegdobozként maradnak",
+  "traduci.fatto": "{n} felirat lefordítva, {m} ellenőrzendő"
 };

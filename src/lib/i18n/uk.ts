@@ -2956,5 +2956,14 @@ export const uk: Record<TranslationKey, string> = {
   "trova.bottoneSostituisci": "Замінити",
   "trova.bottoneTutto": "Замінити все",
   "trova.nessuna": "Збігів немає",
-  "trova.risultato": "{n} замін на {m} сторінках"
+  "trova.risultato": "{n} замін на {m} сторінках",
+  "ai.traduci.title": "Перекласти текст на зображенні",
+  "ai.traduci.subtitle": "Знаходить написи на картинці та заново набирає їх іншою мовою, блок за блоком",
+  "ai.traduci.desc": "Оригінал лишається поруч для порівняння; імена, числа й заперечення перевіряються, неточні переклади не допускаються.",
+  "ai.traduci.lingua": "Цільова мова",
+  "ai.traduci.cta": "Перекласти написи",
+  "elab.traduci": "Перекладаю написи…",
+  "traduci.noTesto": "Написів на зображенні не знайдено",
+  "traduci.servizioAssente": "Сервіс перекладу недоступний: оригінальні написи залишаються як редаговані блоки",
+  "traduci.fatto": "Перекладено написів: {n}, на перевірку: {m}"
 };

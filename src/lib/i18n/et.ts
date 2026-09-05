@@ -2956,5 +2956,14 @@ export const et: Record<TranslationKey, string> = {
   "trova.bottoneSostituisci": "Asenda",
   "trova.bottoneTutto": "Asenda kõik",
   "trova.nessuna": "Vasteid ei leitud",
-  "trova.risultato": "{n} asendust {m} lehel"
+  "trova.risultato": "{n} asendust {m} lehel",
+  "ai.traduci.title": "Tõlgi pildis olev tekst",
+  "ai.traduci.subtitle": "Leiab pildilt kirjad ja seab need teises keeles uuesti üles, kast haaval",
+  "ai.traduci.desc": "Originaal jääb võrdlemiseks kõrvale; nimesid, arve ja eitusi kontrollitakse, ebatäpsed tõlked ei pääse sisse.",
+  "ai.traduci.lingua": "Sihtkeel",
+  "ai.traduci.cta": "Tõlgi kirjad",
+  "elab.traduci": "Tõlgin kirju…",
+  "traduci.noTesto": "Pildilt ei leitud ühtegi kirja",
+  "traduci.servizioAssente": "Tõlketeenus pole saadaval: algupärased kirjad jäävad redigeeritavatele kastidele",
+  "traduci.fatto": "Tõlgitud kirju: {n}, ülevaatamiseks: {m}"
 };

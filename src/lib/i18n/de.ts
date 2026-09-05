@@ -2956,5 +2956,14 @@ export const de: Record<TranslationKey, string> = {
   "trova.bottoneSostituisci": "Ersetzen",
   "trova.bottoneTutto": "Alle ersetzen",
   "trova.nessuna": "Keine Treffer",
-  "trova.risultato": "{n} Ersetzungen auf {m} Seiten"
+  "trova.risultato": "{n} Ersetzungen auf {m} Seiten",
+  "ai.traduci.title": "Text im Bild übersetzen",
+  "ai.traduci.subtitle": "Findet die Beschriftungen im Bild und setzt sie in einer anderen Sprache neu, Kasten für Kasten",
+  "ai.traduci.desc": "Das Original bleibt zum Vergleich daneben; Namen, Zahlen und Verneinungen werden geprüft, untreue Übersetzungen kommen nicht hinein.",
+  "ai.traduci.lingua": "Zielsprache",
+  "ai.traduci.cta": "Beschriftungen übersetzen",
+  "elab.traduci": "Ich übersetze die Beschriftungen…",
+  "traduci.noTesto": "Keine Beschriftungen im Bild gefunden",
+  "traduci.servizioAssente": "Übersetzungsdienst nicht erreichbar: die Originaltexte bleiben als bearbeitbare Textboxen stehen",
+  "traduci.fatto": "{n} Beschriftungen übersetzt, {m} zu prüfen"
 };

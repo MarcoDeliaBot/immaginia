@@ -2956,5 +2956,14 @@ export const be: Record<TranslationKey, string> = {
   "trova.bottoneSostituisci": "Замяніць",
   "trova.bottoneTutto": "Замяніць усё",
   "trova.nessuna": "Супадзенняў няма",
-  "trova.risultato": "{n} замен на {m} старонках"
+  "trova.risultato": "{n} замен на {m} старонках",
+  "ai.traduci.title": "Перакласці тэкст на выяве",
+  "ai.traduci.subtitle": "Знаходзіць надпісы на малюнку і перабудоўвае іх на іншай мове, блок за блокам",
+  "ai.traduci.desc": "Арыгінал застаецца побач для параўнання; імёны, лікі і адмаўленні правяраюцца, недакладныя пераклады не дапускаюцца.",
+  "ai.traduci.lingua": "Мова перакладу",
+  "ai.traduci.cta": "Перакласці надпісы",
+  "elab.traduci": "Перакладаю надпісы…",
+  "traduci.noTesto": "Надпісаў на выяве не знойдзена",
+  "traduci.servizioAssente": "Сэрвіс перакладу недаступны: арыгінальныя надпісы застаюцца рэдагавальнымі блокамі",
+  "traduci.fatto": "Перакладзена надпісаў: {n}, на праверку: {m}"
 };

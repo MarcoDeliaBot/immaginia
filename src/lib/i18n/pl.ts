@@ -2956,5 +2956,14 @@ export const pl: Record<TranslationKey, string> = {
   "trova.bottoneSostituisci": "Zamień",
   "trova.bottoneTutto": "Zamień wszystko",
   "trova.nessuna": "Brak dopasowań",
-  "trova.risultato": "{n} zamian na {m} stronach"
+  "trova.risultato": "{n} zamian na {m} stronach",
+  "ai.traduci.title": "Przetłumacz tekst na obrazie",
+  "ai.traduci.subtitle": "Znajduje napisy na obrazku i układa je na nowo w innym języku, ramka po ramce",
+  "ai.traduci.desc": "Oryginał zostaje obok dla porównania; nazwy, liczby i zaprzeczenia są sprawdzane, a nielojalne tłumaczenia nie wchodzą.",
+  "ai.traduci.lingua": "Język docelowy",
+  "ai.traduci.cta": "Przetłumacz napisy",
+  "elab.traduci": "Tłumaczę napisy…",
+  "traduci.noTesto": "Nie znaleziono napisów na obrazku",
+  "traduci.servizioAssente": "Usługa tłumaczenia niedostępna: oryginalne napisy pozostają jako edytowalne pola tekstowe",
+  "traduci.fatto": "Przetłumaczone napisy: {n}, do sprawdzenia: {m}"
 };

@@ -2956,5 +2956,14 @@ export const lv: Record<TranslationKey, string> = {
   "trova.bottoneSostituisci": "Aizstāt",
   "trova.bottoneTutto": "Aizstāt visu",
   "trova.nessuna": "Nav atbilstību",
-  "trova.risultato": "{n} aizstāšanas {m} lapās"
+  "trova.risultato": "{n} aizstāšanas {m} lapās",
+  "ai.traduci.title": "Tulkot attēla tekstu",
+  "ai.traduci.subtitle": "Atrod attēla uzrakstus un atkal izkārto tos citā valodā, kastīti pēc kastītes",
+  "ai.traduci.desc": "Oriģināls paliek blakus salīdzināšanai; vārdi, skaitļi un noliegumi tiek pārbaudīti, neuzticami tulkojumi netiek ielaisti.",
+  "ai.traduci.lingua": "Mērķa valoda",
+  "ai.traduci.cta": "Tulkot uzrakstus",
+  "elab.traduci": "Tulkoju uzrakstus…",
+  "traduci.noTesto": "Attēlā nav atrasts neviens uzraksts",
+  "traduci.servizioAssente": "Tulkošanas pakalpojums nav pieejams: oriģinālie uzraksti paliek kā rediģējami teksta lauki",
+  "traduci.fatto": "Tulkoti uzraksti: {n}, pārskatīt: {m}"
 };

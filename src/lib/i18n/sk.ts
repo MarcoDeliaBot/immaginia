@@ -2956,5 +2956,14 @@ export const sk: Record<TranslationKey, string> = {
   "trova.bottoneSostituisci": "Nahradiť",
   "trova.bottoneTutto": "Nahradiť všetko",
   "trova.nessuna": "Žiadne zhody",
-  "trova.risultato": "{n} náhrad na {m} stranách"
+  "trova.risultato": "{n} náhrad na {m} stranách",
+  "ai.traduci.title": "Preložiť text na obrázku",
+  "ai.traduci.subtitle": "Nájde popisky na obrázku a znovu ich vysádza v inom jazyku, rámček po rámčeku",
+  "ai.traduci.desc": "Originál zostáva vedľa na porovnanie; mená, čísla a negácie sa kontrolujú, neverné preklady neprejdú.",
+  "ai.traduci.lingua": "Cieľový jazyk",
+  "ai.traduci.cta": "Preložiť popisky",
+  "elab.traduci": "Prekladám popisky…",
+  "traduci.noTesto": "Na obrázku sa nenašli žiadne popisky",
+  "traduci.servizioAssente": "Prekladová služba nie je dostupná: pôvodné popisky zostávajú ako upraviteľné textové polia",
+  "traduci.fatto": "Preložené popisky: {n}, na kontrolu: {m}"
 };

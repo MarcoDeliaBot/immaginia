@@ -2956,5 +2956,14 @@ export const ca: Record<TranslationKey, string> = {
   "trova.bottoneSostituisci": "Substitueix",
   "trova.bottoneTutto": "Substitueix-ho tot",
   "trova.nessuna": "Cap coincidència",
-  "trova.risultato": "{n} substitucions a {m} pàgines"
+  "trova.risultato": "{n} substitucions a {m} pàgines",
+  "ai.traduci.title": "Tradueix el text de la imatge",
+  "ai.traduci.subtitle": "Troba els rètols de la foto i els refés en una altra llengua, casella per casella",
+  "ai.traduci.desc": "L'original queda al costat per comparar; es comproven noms, números i negacions, i les traduccions infidels no entren.",
+  "ai.traduci.lingua": "Llengua de destí",
+  "ai.traduci.cta": "Tradueix els rètols",
+  "elab.traduci": "Tradueixo els rètols…",
+  "traduci.noTesto": "No s'ha trobat cap rètol a la imatge",
+  "traduci.servizioAssente": "Servei de traducció no disponible: els rètols originals queden com a caselles editables",
+  "traduci.fatto": "{n} rètols traduïts, {m} per revisar"
 };

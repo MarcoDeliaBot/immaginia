@@ -2963,5 +2963,14 @@ export const ja: Record<TranslationKey, string> = {
   "trova.bottoneSostituisci": "置換",
   "trova.bottoneTutto": "すべて置換",
   "trova.nessuna": "一致なし",
-  "trova.risultato": "{n} 件を {m} ページで置換しました"
+  "trova.risultato": "{n} 件を {m} ページで置換しました",
+  "ai.traduci.title": "画像のテキストを翻訳",
+  "ai.traduci.subtitle": "画像の中の文字を見つけて、別の言語でボックスごとに組み直します",
+  "ai.traduci.desc": "原文は比較のため残ります。固有名詞・数字・否定は検査され、不正確な翻訳は入りません。",
+  "ai.traduci.lingua": "翻訳先の言語",
+  "ai.traduci.cta": "文字を翻訳",
+  "elab.traduci": "文字を翻訳しています…",
+  "traduci.noTesto": "画像にテキストが見つかりません",
+  "traduci.servizioAssente": "翻訳サービスを利用できません:元の文字が編集可能なボックスとして残ります",
+  "traduci.fatto": "{n} 件を翻訳、{m} 件は要確認"
 };

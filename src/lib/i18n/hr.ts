@@ -2956,5 +2956,14 @@ export const hr: Record<TranslationKey, string> = {
   "trova.bottoneSostituisci": "Zamijeni",
   "trova.bottoneTutto": "Zamijeni sve",
   "trova.nessuna": "Nema podudaranja",
-  "trova.risultato": "{n} zamjena na {m} stranica"
+  "trova.risultato": "{n} zamjena na {m} stranica",
+  "ai.traduci.title": "Prevedi tekst na slici",
+  "ai.traduci.subtitle": "Pronalazi natpise na slici i ponovno ih slaže na drugom jeziku, okvir po okvir",
+  "ai.traduci.desc": "Original ostaje uz sliku za usporedbu; imena, brojevi i negacije se provjeravaju, a nevjerne prijevodi ne ulaze.",
+  "ai.traduci.lingua": "Ciljni jezik",
+  "ai.traduci.cta": "Prevedi natpise",
+  "elab.traduci": "Prevodim natpise…",
+  "traduci.noTesto": "Na slici nisu pronađeni natpisi",
+  "traduci.servizioAssente": "Usluga prevođenja nije dostupna: izvorni natpisi ostaju kao uređivi okviri",
+  "traduci.fatto": "Prevedeno natpisa: {n}, za pregled: {m}"
 };

@@ -2956,5 +2956,14 @@ export const lt: Record<TranslationKey, string> = {
   "trova.bottoneSostituisci": "Pakeisti",
   "trova.bottoneTutto": "Pakeisti viską",
   "trova.nessuna": "Atitikmenų nėra",
-  "trova.risultato": "{n} pakeitimai {m} puslapiuose"
+  "trova.risultato": "{n} pakeitimai {m} puslapiuose",
+  "ai.traduci.title": "Išversti paveikslo tekstą",
+  "ai.traduci.subtitle": "Randa paveikslo užrašus ir perrašo juos kita kalba, langelį po langelio",
+  "ai.traduci.desc": "Originalas lieka šalia palyginimui; tikrinami vardai, skaičiai ir neigimai, netikri vertimai nepripažįstami.",
+  "ai.traduci.lingua": "Vertimo kalba",
+  "ai.traduci.cta": "Išversti užrašus",
+  "elab.traduci": "Verčiu užrašus…",
+  "traduci.noTesto": "Paveiksle nerasta jokių užrašų",
+  "traduci.servizioAssente": "Vertimo paslauga neprieinama: originalūs užrašai lieka redaguojamuose laukuose",
+  "traduci.fatto": "Išversta užrašų: {n}, peržiūrėti: {m}"
 };

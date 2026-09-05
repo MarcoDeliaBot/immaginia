@@ -2956,5 +2956,14 @@ export const sl: Record<TranslationKey, string> = {
   "trova.bottoneSostituisci": "Zamenjaj",
   "trova.bottoneTutto": "Zamenjaj vse",
   "trova.nessuna": "Ni zadetkov",
-  "trova.risultato": "{n} zamenjav na {m} straneh"
+  "trova.risultato": "{n} zamenjav na {m} straneh",
+  "ai.traduci.title": "Prevedi besedilo na sliki",
+  "ai.traduci.subtitle": "Najde napise na sliki in jih znova uredi v drugem jeziku, okvir za okvirom",
+  "ai.traduci.desc": "Izvirnik ostane zraven za primerjavo; imena, številke in nikalnice se preverijo, nezvesti prevodi ne gredo noter.",
+  "ai.traduci.lingua": "Ciljni jezik",
+  "ai.traduci.cta": "Prevedi napise",
+  "elab.traduci": "Prevajam napise…",
+  "traduci.noTesto": "Na sliki ni najdenih napisa",
+  "traduci.servizioAssente": "Storitev prevajanja ni na voljo: izvirni napisi ostanejo kot uredljiva besedilna polja",
+  "traduci.fatto": "Prevedenih napisa: {n}, za pregled: {m}"
 };

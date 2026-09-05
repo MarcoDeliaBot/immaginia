@@ -2956,5 +2956,14 @@ export const sv: Record<TranslationKey, string> = {
   "trova.bottoneSostituisci": "Ersätt",
   "trova.bottoneTutto": "Ersätt alla",
   "trova.nessuna": "Inga träffar",
-  "trova.risultato": "{n} ersättningar på {m} sidor"
+  "trova.risultato": "{n} ersättningar på {m} sidor",
+  "ai.traduci.title": "Översätt texten i bilden",
+  "ai.traduci.subtitle": "Hittar texterna i bilden och ställer upp dem på ett annat språk, ruta för ruta",
+  "ai.traduci.desc": "Originalen blir kvar bredvid för jämförelse; namn, tal och negationer kontrolleras, och otrogna översättningar släpps inte in.",
+  "ai.traduci.lingua": "Målspråk",
+  "ai.traduci.cta": "Översätt texterna",
+  "elab.traduci": "Översätter texterna…",
+  "traduci.noTesto": "Inga texter hittades i bilden",
+  "traduci.servizioAssente": "Översättningstjänsten är inte tillgänglig: originaltexterna blir kvar som redigerbara textrutor",
+  "traduci.fatto": "{n} texter översatta, {m} att granska"
 };

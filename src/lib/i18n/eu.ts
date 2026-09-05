@@ -2956,5 +2956,14 @@ export const eu: Record<TranslationKey, string> = {
   "trova.bottoneSostituisci": "Ordezkatu",
   "trova.bottoneTutto": "Ordezkatu dena",
   "trova.nessuna": "Ez dago bat etortzerik",
-  "trova.risultato": "{n} ordezkapen {m} orrialdetan"
+  "trova.risultato": "{n} ordezkapen {m} orrialdetan",
+  "ai.traduci.title": "Itzuli irudiaren testua",
+  "ai.traduci.subtitle": "Irudiko idazkiak aurkitzen ditu eta beste hizkuntza batean berrantolatzen ditu, kaxa bana",
+  "ai.traduci.desc": "Jatorria ondoan geratzen da alderatzeko; izenak, zenbakiak eta ezeztapenak egiaztatzen dira, eta itzulpen fidagabeak ez dira sartzen.",
+  "ai.traduci.lingua": "Helburu-hizkuntza",
+  "ai.traduci.cta": "Itzuli idazkiak",
+  "elab.traduci": "Idazkiak itzultzen…",
+  "traduci.noTesto": "Ez da idazkirik aurkitu irudian",
+  "traduci.servizioAssente": "Itzulpengintza-zerbitzua ez dago erabilgarri: jatorrizko idazkiak editagarriak diren kaxa gisa geratzen dira",
+  "traduci.fatto": "{n} idazki itzuli dira, {m} berrikusteko"
 };

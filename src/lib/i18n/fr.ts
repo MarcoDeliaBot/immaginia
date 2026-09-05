@@ -2953,5 +2953,14 @@ export const fr: Record<TranslationKey, string> = {
   "trova.bottoneSostituisci": "Remplacer",
   "trova.bottoneTutto": "Tout remplacer",
   "trova.nessuna": "Aucune correspondance",
-  "trova.risultato": "{n} remplacements dans {m} pages"
+  "trova.risultato": "{n} remplacements dans {m} pages",
+  "ai.traduci.title": "Traduire le texte de l'image",
+  "ai.traduci.subtitle": "Repère les textes de l'image et les refait dans une autre langue, case par case",
+  "ai.traduci.desc": "L'original reste à côté pour comparer ; noms, nombres et négations sont vérifiés, et les traductions infidèles n'entrent pas.",
+  "ai.traduci.lingua": "Langue cible",
+  "ai.traduci.cta": "Traduire les textes",
+  "elab.traduci": "Je traduis les textes…",
+  "traduci.noTesto": "Aucun texte trouvé dans l'image",
+  "traduci.servizioAssente": "Service de traduction indisponible : les textes originaux restent des zones modifiables",
+  "traduci.fatto": "{n} textes traduits, {m} à vérifier"
 };
