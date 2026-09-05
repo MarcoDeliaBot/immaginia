@@ -2330,6 +2330,7 @@ export const ca: Record<TranslationKey, string> = {
   "pro.beta.pill": "Aviat — encara no es pot comprar",
   "pro.beta.avviso": "Els plans de pagament encara no estan actius: avui no es pot comprar res. Aquests preus diuen quant costarà el Pro, no quant costa ara.",
   "pro.beta.cta": "Mira tots els plans",
+  "pro.elementoBloccato": "Element Pro: només es pot modificar amb un pla actiu",
   "ordine.titolo": "Confirma la comanda",
   "ordine.sottotitolo": "Comprova què estàs comprant. No et cobrem res fins que no ho confirmis.",
   "ordine.cosa": "Què compres",

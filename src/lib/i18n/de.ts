@@ -2330,6 +2330,7 @@ export const de: Record<TranslationKey, string> = {
   "pro.beta.pill": "Demnächst — noch nicht kaufbar",
   "pro.beta.avviso": "Die kostenpflichtigen Pläne sind noch nicht aktiv: Heute kann nichts gekauft werden. Diese Preise sagen, was Pro kosten wird, nicht was es jetzt kostet.",
   "pro.beta.cta": "Alle Pläne ansehen",
+  "pro.elementoBloccato": "Pro-Element: nur mit aktivem Tarif bearbeitbar",
   "ordine.titolo": "Bestellung bestätigen",
   "ordine.sottotitolo": "Prüfe, was du kaufst. Es wird nichts abgebucht, bevor du bestätigst.",
   "ordine.cosa": "Was du kaufst",

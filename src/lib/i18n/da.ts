@@ -2330,6 +2330,7 @@ export const da: Record<TranslationKey, string> = {
   "pro.beta.pill": "På vej — kan ikke købes endnu",
   "pro.beta.avviso": "De betalte abonnementer er ikke slået til endnu, så i dag kan man ikke købe noget. Priserne her siger, hvad Pro kommer til at koste, ikke hvad det koster nu.",
   "pro.beta.cta": "Se alle abonnementer",
+  "pro.elementoBloccato": "Pro-element: kan kun redigeres med et aktivt abonnement",
   "ordine.titolo": "Bekræft ordren",
   "ordine.sottotitolo": "Se lige efter, hvad du køber. Vi trækker ikke noget, før du bekræfter.",
   "ordine.cosa": "Hvad du køber",

@@ -2327,6 +2327,7 @@ export const fr: Record<TranslationKey, string> = {
   "pro.beta.pill": "Bientôt — pas encore achetable",
   "pro.beta.avviso": "Les offres payantes ne sont pas encore actives : aujourd'hui on ne peut rien acheter. Ces prix disent ce que Pro coûtera, pas ce qu'il coûte maintenant.",
   "pro.beta.cta": "Voir toutes les offres",
+  "pro.elementoBloccato": "Élément Pro : modifiable uniquement avec un forfait actif",
   "ordine.titolo": "Confirme ta commande",
   "ordine.sottotitolo": "Vérifie ce que tu achètes. Rien n'est débité avant ta confirmation.",
   "ordine.cosa": "Ce que tu achètes",

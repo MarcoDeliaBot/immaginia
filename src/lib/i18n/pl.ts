@@ -2330,6 +2330,7 @@ export const pl: Record<TranslationKey, string> = {
   "pro.beta.pill": "Wkrótce — jeszcze nie do kupienia",
   "pro.beta.avviso": "Plany płatne nie są jeszcze włączone, więc dziś nie da się nic kupić. Te ceny mówią, ile będzie kosztować Pro, a nie ile kosztuje teraz.",
   "pro.beta.cta": "Zobacz wszystkie plany",
+  "pro.elementoBloccato": "Element Pro: możesz go edytować tylko z aktywnym planem",
   "ordine.titolo": "Potwierdź zamówienie",
   "ordine.sottotitolo": "Sprawdź, co kupujesz. Nie pobieramy żadnej opłaty, dopóki nie potwierdzisz.",
   "ordine.cosa": "Co kupujesz",

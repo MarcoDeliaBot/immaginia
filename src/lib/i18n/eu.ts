@@ -2330,6 +2330,7 @@ export const eu: Record<TranslationKey, string> = {
   "pro.beta.pill": "Laster — oraindik ezin da erosi",
   "pro.beta.avviso": "Ordainpeko planak ez daude oraindik piztuta, beraz gaur ezin da ezer erosi. Prezio hauek Prok zenbat balioko duen esaten dute, ez orain zenbat balio duen.",
   "pro.beta.cta": "Ikusi plan guztiak",
+  "pro.elementoBloccato": "Pro elementua: plan aktiboarekin bakarrik edita daiteke",
   "ordine.titolo": "Berretsi eskaera",
   "ordine.sottotitolo": "Begiratu zer erosten ari zaren. Ez dizugu ezer kobratuko berretsi arte.",
   "ordine.cosa": "Zer erosten duzun",

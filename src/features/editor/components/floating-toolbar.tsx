@@ -46,6 +46,7 @@ import { corsaConConfronto } from "@/features/editor/utils/editor-confronto";
 import { aiErrorDetail } from "@/lib/transformers-runtime";
 import { cn } from "@/lib/utils";
 import { useI18n } from "@/lib/i18n";
+import { usePaywall } from "@/features/subscriptions/hooks/use-paywall";
 import { Hint } from "@/components/hint";
 import { SliderField } from "@/features/editor/components/slider-field";
 
@@ -70,6 +71,14 @@ interface TestoFabric {
     fine: number,
   ) => void;
 }
+
+/** 145-bis: il badge dell'oggetto Pro bloccato si vede solo se c'è la
+ *  bandierina (114) e chi maneggia NON ha il Pro. Pura: si prova senza
+ *  canvas né render (tests/elementi-pro-145-bis-badge.test.ts). */
+export const proBloccatoSu = (
+  puoAprire: boolean,
+  selezionati: Array<{ immaginiaPro?: unknown }>,
+): boolean => !puoAprire && selezionati.some((o) => o.immaginiaPro === true);
 
 // Pulsante icona tondo: stesso stile per tutte le azioni della barra,
 // vecchie e nuove, così il set arricchito resta visivamente coerente.
@@ -122,6 +131,7 @@ const Btn = ({
 // vicino a dove serve.
 export const FloatingToolbar = ({ editor, onChangeActiveTool }: FloatingToolbarProps) => {
   const { t } = useI18n();
+  const { puoAprire } = usePaywall();
   type Pos = {
     left: number;
     top: number;
@@ -394,6 +404,13 @@ export const FloatingToolbar = ({ editor, onChangeActiveTool }: FloatingToolbarP
   // "Specchia" ha senso per immagini e forme, non per il testo — stessa
   // regola già applicata in properties-panel.tsx.
   const isText = isTextType(selectedType);
+  // 145-bis: il badge dice PERCHÉ l'oggetto Pro non si tocca (voce 293) —
+  // la condizione è la funzione pura `proBloccatoSu`, provata in
+  // tests/elementi-pro-145-bis-badge.test.ts.
+  const proBloccato = proBloccatoSu(
+    puoAprire,
+    (editor?.selectedObjects ?? []) as Array<{ immaginiaPro?: unknown }>,
+  );
 
   // ── QUANTI ELEMENTI CI SONO DAVVERO IN MANO (23/8) ──
   // Le guide non sono roba di chi disegna: sono righelli. Contarle farebbe
@@ -572,6 +589,11 @@ export const FloatingToolbar = ({ editor, onChangeActiveTool }: FloatingToolbarP
       )}
     >
       <div className="flex items-center gap-0.5 overflow-x-auto rounded-lg border bg-card p-1 shadow-[0_4px_14px_rgba(26,21,51,0.12)] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+      {proBloccato && (
+        <Btn label={t("pro.elementoBloccato")} disabled onClick={() => {}}>
+          <Lock className="size-3.5" />
+        </Btn>
+      )}
       {pos.locked ? (
         <Btn label={t("toolbar.unlock")} onClick={() => editor?.toggleLock()} active>
           <Lock className="size-3.5" />

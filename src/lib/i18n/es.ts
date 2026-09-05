@@ -2330,6 +2330,7 @@ export const es: Record<TranslationKey, string> = {
   "pro.beta.pill": "Próximamente — todavía no se puede comprar",
   "pro.beta.avviso": "Los planes de pago aún no están activos: hoy no se puede comprar nada. Estos precios dicen cuánto costará Pro, no cuánto cuesta ahora.",
   "pro.beta.cta": "Ver todos los planes",
+  "pro.elementoBloccato": "Elemento Pro: solo se puede editar con un plan activo",
   "ordine.titolo": "Confirma tu pedido",
   "ordine.sottotitolo": "Revisa qué estás comprando. No cobramos nada hasta que confirmes.",
   "ordine.cosa": "Qué compras",

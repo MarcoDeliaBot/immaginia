@@ -275,6 +275,7 @@ export const en = {
   "pro.beta.pill": "Coming soon — not on sale yet",
   "pro.beta.avviso": "Paid plans are not switched on yet, so nothing can be bought today. These prices say what Pro will cost, not what it costs now.",
   "pro.beta.cta": "See all the plans",
+  "pro.elementoBloccato": "Pro element: you can edit it only with an active plan",
   "chart.edit.title": "Edit chart",
   "chart.edit.desc": "Change the data and the look of the selected chart.",
   "chart.edit.none": "Select a chart on the page to edit it.",

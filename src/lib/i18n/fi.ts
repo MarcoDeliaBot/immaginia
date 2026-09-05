@@ -2330,6 +2330,7 @@ export const fi: Record<TranslationKey, string> = {
   "pro.beta.pill": "Tulossa — ei vielä ostettavissa",
   "pro.beta.avviso": "Maksullisia tilauksia ei ole vielä kytketty päälle, joten tänään ei voi ostaa mitään. Nämä hinnat kertovat, mitä Pro tulee maksamaan, ei mitä se maksaa nyt.",
   "pro.beta.cta": "Katso kaikki tilaukset",
+  "pro.elementoBloccato": "Pro-elementti: muokattavissa vain aktiivisella tilauksella",
   "ordine.titolo": "Vahvista tilaus",
   "ordine.sottotitolo": "Tarkista, mitä olet ostamassa. Emme veloita sinulta mitään ennen kuin vahvistat.",
   "ordine.cosa": "Mitä ostat",

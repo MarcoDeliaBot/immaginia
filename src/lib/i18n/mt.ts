@@ -2330,6 +2330,7 @@ export const mt: Record<TranslationKey, string> = {
   "pro.beta.pill": "Dalwaqt — għadu ma jinxtarax",
   "pro.beta.avviso": "Il-pjanijiet imħallsa għadhom mhux mixgħula, allura llum ma jista' jinxtara xejn. Dawn il-prezzijiet jgħidu kemm se jiswa l-Pro, mhux kemm jiswa issa.",
   "pro.beta.cta": "Ara l-pjanijiet kollha",
+  "pro.elementoBloccato": "L-element Pro tista tieditjah biss b'pjan attiv",
   "ordine.titolo": "Ikkonferma l-ordni",
   "ordine.sottotitolo": "Iċċekkja x'qed tixtri. Ma niddebitawlek xejn qabel ma tikkonferma.",
   "ordine.cosa": "X'qed tixtri",

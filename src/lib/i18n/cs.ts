@@ -2330,6 +2330,7 @@ export const cs: Record<TranslationKey, string> = {
   "pro.beta.pill": "Brzy — zatím se nedá koupit",
   "pro.beta.avviso": "Placené tarify zatím nejsou zapnuté, takže dnes se nedá nic koupit. Tyhle ceny říkají, kolik bude Pro stát, ne kolik stojí teď.",
   "pro.beta.cta": "Zobraz všechny tarify",
+  "pro.elementoBloccato": "Prvek Pro: upravit ho lze jen s aktivním plánem",
   "ordine.titolo": "Potvrďte objednávku",
   "ordine.sottotitolo": "Zkontrolujte, co si kupujete. Dokud nepotvrdíte, nic Vám nestrhneme.",
   "ordine.cosa": "Co si kupujete",

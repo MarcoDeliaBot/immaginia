@@ -2327,6 +2327,7 @@ export const sq: Record<TranslationKey, string> = {
   "pro.beta.pill": "Së shpejti — ende nuk blihet",
   "pro.beta.avviso": "Planet me pagesë ende nuk janë ndezur, pra sot nuk mund të blihet asgjë. Këto çmime thonë sa do të kushtojë Pro, jo sa kushton tani.",
   "pro.beta.cta": "Shih të gjitha planet",
+  "pro.elementoBloccato": "Elementi Pro: mund ta modifikosh vetëm me një plan aktiv",
   "ordine.titolo": "Konfirmo porosinë",
   "ordine.sottotitolo": "Kontrollo çfarë po blen. Nuk të ngarkojmë asgjë derisa të konfirmosh.",
   "ordine.cosa": "Çfarë blen",

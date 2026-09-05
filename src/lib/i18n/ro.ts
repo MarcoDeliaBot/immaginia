@@ -2330,6 +2330,7 @@ export const ro: Record<TranslationKey, string> = {
   "pro.beta.pill": "În curând — încă nu se poate cumpăra",
   "pro.beta.avviso": "Planurile cu plată nu sunt încă active, deci azi nu se poate cumpăra nimic. Prețurile astea spun cât va costa Pro, nu cât costă acum.",
   "pro.beta.cta": "Vezi toate planurile",
+  "pro.elementoBloccato": "Elementul Pro poate fi modificat doar cu un plan activ",
   "ordine.titolo": "Confirmă comanda",
   "ordine.sottotitolo": "Verifică ce cumperi. Nu plătești nimic până nu confirmi.",
   "ordine.cosa": "Ce cumperi",
