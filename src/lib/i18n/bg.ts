@@ -2956,5 +2956,11 @@ export const bg: Record<TranslationKey, string> = {
   "trova.bottoneSostituisci": "Замени",
   "trova.bottoneTutto": "Замени всички",
   "trova.nessuna": "Няма съвпадения",
-  "trova.risultato": "{n} замени на {m} страници"
+  "trova.risultato": "{n} замени на {m} страници",
+  "magicEraser.add": "Възстанови зоната",
+  "magicEraser.addHint": "Оцвети зоната и я възстанови.",
+  "magicEraser.recolor": "Прецвтяване",
+  "magicEraser.recolorPick": "Цвят на ретуша",
+  "elab.aggiungi": "Възстановявам зоната…",
+  "elab.ricolore": "Прецвтявам зоната…"
 };

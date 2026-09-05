@@ -2956,5 +2956,11 @@ export const da: Record<TranslationKey, string> = {
   "trova.bottoneSostituisci": "Erstat",
   "trova.bottoneTutto": "Erstat alle",
   "trova.nessuna": "Ingen matches",
-  "trova.risultato": "{n} erstatninger på {m} sider"
+  "trova.risultato": "{n} erstatninger på {m} sider",
+  "magicEraser.add": "Genopbyg området",
+  "magicEraser.addHint": "Mal området og byg det om.",
+  "magicEraser.recolor": "Skift farve",
+  "magicEraser.recolorPick": "Retoucheringsfarve",
+  "elab.aggiungi": "Genopbygger området…",
+  "elab.ricolore": "Ændrer farve på området…"
 };

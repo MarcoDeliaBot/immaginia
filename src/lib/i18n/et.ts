@@ -2956,5 +2956,11 @@ export const et: Record<TranslationKey, string> = {
   "trova.bottoneSostituisci": "Asenda",
   "trova.bottoneTutto": "Asenda kõik",
   "trova.nessuna": "Vasteid ei leitud",
-  "trova.risultato": "{n} asendust {m} lehel"
+  "trova.risultato": "{n} asendust {m} lehel",
+  "magicEraser.add": "Taasta ala",
+  "magicEraser.addHint": "Värvi taastatav ala ja taasta see.",
+  "magicEraser.recolor": "Värv ümber",
+  "magicEraser.recolorPick": "Retušeerimise värv",
+  "elab.aggiungi": "Taastan ala…",
+  "elab.ricolore": "Värvin ala ümber…"
 };

@@ -2956,5 +2956,11 @@ export const pl: Record<TranslationKey, string> = {
   "trova.bottoneSostituisci": "Zamień",
   "trova.bottoneTutto": "Zamień wszystko",
   "trova.nessuna": "Brak dopasowań",
-  "trova.risultato": "{n} zamian na {m} stronach"
+  "trova.risultato": "{n} zamian na {m} stronach",
+  "magicEraser.add": "Odbuduj obszar",
+  "magicEraser.addHint": "Zamaluj obszar i odbuduj go.",
+  "magicEraser.recolor": "Zmień kolor",
+  "magicEraser.recolorPick": "Kolor retuszu",
+  "elab.aggiungi": "Odbudowuję obszar…",
+  "elab.ricolore": "Zmieniam kolor obszaru…"
 };

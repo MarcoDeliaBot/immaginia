@@ -2956,5 +2956,11 @@ export const ga: Record<TranslationKey, string> = {
   "trova.bottoneSostituisci": "Athraigh",
   "trova.bottoneTutto": "Athraigh gach rud",
   "trova.nessuna": "Gan meaitseáil",
-  "trova.risultato": "{n} athrú i {m} leathanach"
+  "trova.risultato": "{n} athrú i {m} leathanach",
+  "magicEraser.add": "Atóg an cheantar",
+  "magicEraser.addHint": "Buí an ceantar le haghaighn aththógála agus atóg é.",
+  "magicEraser.recolor": "Athdhathigh",
+  "magicEraser.recolorPick": "Dath na hathbhreithnithe",
+  "elab.aggiungi": "Ag atógáil an cheantair…",
+  "elab.ricolore": "Ag athdhathú an cheantair…"
 };

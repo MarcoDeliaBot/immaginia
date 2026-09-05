@@ -2956,5 +2956,11 @@ export const is: Record<TranslationKey, string> = {
   "trova.bottoneSostituisci": "Skipta út",
   "trova.bottoneTutto": "Skipta út öllu",
   "trova.nessuna": "Engar niðurstöður",
-  "trova.risultato": "{n} skiptingar á {m} síðum"
+  "trova.risultato": "{n} skiptingar á {m} síðum",
+  "magicEraser.add": "Endurgera svæðið",
+  "magicEraser.addHint": "Máldu svæðið sem á að endurgera.",
+  "magicEraser.recolor": "Lita aftur",
+  "magicEraser.recolorPick": "Litur viðbótar",
+  "elab.aggiungi": "Endurgeri svæðið…",
+  "elab.ricolore": "Lita svæðið aftur…"
 };

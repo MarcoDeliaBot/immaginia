@@ -2963,5 +2963,11 @@ export const ar: Record<TranslationKey, string> = {
   "trova.bottoneSostituisci": "استبدال",
   "trova.bottoneTutto": "استبدال الكل",
   "trova.nessuna": "لا توجد مطابقات",
-  "trova.risultato": "{n} استبدالات في {m} صفحات"
+  "trova.risultato": "{n} استبدالات في {m} صفحات",
+  "magicEraser.add": "أعد بناء المنطقة",
+  "magicEraser.addHint": "لوّن المنطقة المراد إعادة بنائها ثم أعد بناءها.",
+  "magicEraser.recolor": "تغيير اللون",
+  "magicEraser.recolorPick": "لون التعديل",
+  "elab.aggiungi": "جارٍ إعادة بناء المنطقة…",
+  "elab.ricolore": "جارٍ تغيير لون المنطقة…"
 };

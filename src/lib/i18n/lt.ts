@@ -2956,5 +2956,11 @@ export const lt: Record<TranslationKey, string> = {
   "trova.bottoneSostituisci": "Pakeisti",
   "trova.bottoneTutto": "Pakeisti viską",
   "trova.nessuna": "Atitikmenų nėra",
-  "trova.risultato": "{n} pakeitimai {m} puslapiuose"
+  "trova.risultato": "{n} pakeitimai {m} puslapiuose",
+  "magicEraser.add": "Atkurti sritį",
+  "magicEraser.addHint": "Nudažyk atkurtiną sritį ir atkurk.",
+  "magicEraser.recolor": "Pakeisti spalvą",
+  "magicEraser.recolorPick": "Retušo spalva",
+  "elab.aggiungi": "Atkuriu sritį…",
+  "elab.ricolore": "Keičiu srities spalvą…"
 };

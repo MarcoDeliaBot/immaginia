@@ -2956,5 +2956,11 @@ export const eu: Record<TranslationKey, string> = {
   "trova.bottoneSostituisci": "Ordezkatu",
   "trova.bottoneTutto": "Ordezkatu dena",
   "trova.nessuna": "Ez dago bat etortzerik",
-  "trova.risultato": "{n} ordezkapen {m} orrialdetan"
+  "trova.risultato": "{n} ordezkapen {m} orrialdetan",
+  "magicEraser.add": "Berreraiki area",
+  "magicEraser.addHint": "Margotu berreraikitzeko area eta berreraiki.",
+  "magicEraser.recolor": "Kolorea aldatu",
+  "magicEraser.recolorPick": "Erretusaren kolorea",
+  "elab.aggiungi": "Area berreraikitzen…",
+  "elab.ricolore": "Area kolorez aldatzen…"
 };

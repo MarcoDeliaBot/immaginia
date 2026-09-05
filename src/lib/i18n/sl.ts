@@ -2956,5 +2956,11 @@ export const sl: Record<TranslationKey, string> = {
   "trova.bottoneSostituisci": "Zamenjaj",
   "trova.bottoneTutto": "Zamenjaj vse",
   "trova.nessuna": "Ni zadetkov",
-  "trova.risultato": "{n} zamenjav na {m} straneh"
+  "trova.risultato": "{n} zamenjav na {m} straneh",
+  "magicEraser.add": "Obnovi območje",
+  "magicEraser.addHint": "Pobarvaj območje za obnovo in ga obnovi.",
+  "magicEraser.recolor": "Prebarvaj",
+  "magicEraser.recolorPick": "Barva retuša",
+  "elab.aggiungi": "Obnavljam območje…",
+  "elab.ricolore": "Prebarvam območje…"
 };

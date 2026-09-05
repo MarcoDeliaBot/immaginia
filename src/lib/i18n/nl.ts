@@ -2956,5 +2956,11 @@ export const nl: Record<TranslationKey, string> = {
   "trova.bottoneSostituisci": "Vervangen",
   "trova.bottoneTutto": "Alles vervangen",
   "trova.nessuna": "Geen overeenkomsten",
-  "trova.risultato": "{n} vervangingen op {m} pagina's"
+  "trova.risultato": "{n} vervangingen op {m} pagina's",
+  "magicEraser.add": "Gebied heropbouwen",
+  "magicEraser.addHint": "Verf het gebied en bouw het opnieuw op.",
+  "magicEraser.recolor": "Kleur aanpassen",
+  "magicEraser.recolorPick": "Retoucheerkleur",
+  "elab.aggiungi": "Gebied wordt herbouwd…",
+  "elab.ricolore": "Gebied wordt gekleurd…"
 };

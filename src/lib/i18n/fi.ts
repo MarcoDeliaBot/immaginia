@@ -2956,5 +2956,11 @@ export const fi: Record<TranslationKey, string> = {
   "trova.bottoneSostituisci": "Korvaa",
   "trova.bottoneTutto": "Korvaa kaikki",
   "trova.nessuna": "Ei osumia",
-  "trova.risultato": "{n} korvausta {m} sivulla"
+  "trova.risultato": "{n} korvausta {m} sivulla",
+  "magicEraser.add": "Rakenna alue uudelleen",
+  "magicEraser.addHint": "Maalaa alue ja rakenna se uudelleen.",
+  "magicEraser.recolor": "Väritä uudelleen",
+  "magicEraser.recolorPick": "Retusoinnin väri",
+  "elab.aggiungi": "Rakennan aluetta…",
+  "elab.ricolore": "Väritän aluetta uudelleen…"
 };

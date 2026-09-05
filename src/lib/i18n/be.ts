@@ -2956,5 +2956,11 @@ export const be: Record<TranslationKey, string> = {
   "trova.bottoneSostituisci": "Замяніць",
   "trova.bottoneTutto": "Замяніць усё",
   "trova.nessuna": "Супадзенняў няма",
-  "trova.risultato": "{n} замен на {m} старонках"
+  "trova.risultato": "{n} замен на {m} старонках",
+  "magicEraser.add": "Аднавіць вобласць",
+  "magicEraser.addHint": "Замаляй вобласць і аднаві яе.",
+  "magicEraser.recolor": "Перакарасіць",
+  "magicEraser.recolorPick": "Колер рэтушы",
+  "elab.aggiungi": "Аднаўляю вобласць…",
+  "elab.ricolore": "Перакрашваю вобласць…"
 };

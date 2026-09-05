@@ -2956,5 +2956,11 @@ export const mt: Record<TranslationKey, string> = {
   "trova.bottoneSostituisci": "Biddel",
   "trova.bottoneTutto": "Biddel kollox",
   "trova.nessuna": "L-ebda tqabbil",
-  "trova.risultato": "{n} tbidliet f'{m} paġni"
+  "trova.risultato": "{n} tbidliet f'{m} paġni",
+  "magicEraser.add": "Ibni mill-ġdid",
+  "magicEraser.addHint": "Pinġi l-in-naħa u ibniha mill-ġdid.",
+  "magicEraser.recolor": "Biddel il-kulur",
+  "magicEraser.recolorPick": "Kulur tar-tusha",
+  "elab.aggiungi": "Iniben mill-ġdid…",
+  "elab.ricolore": "Nibdel il-kulur…"
 };

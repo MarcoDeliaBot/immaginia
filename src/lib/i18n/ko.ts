@@ -2963,5 +2963,11 @@ export const ko: Record<TranslationKey, string> = {
   "trova.bottoneSostituisci": "바꾸기",
   "trova.bottoneTutto": "모두 바꾸기",
   "trova.nessuna": "일치 항목 없음",
-  "trova.risultato": "{m}개 페이지에서 {n}개 바꿨습니다"
+  "trova.risultato": "{m}개 페이지에서 {n}개 바꿨습니다",
+  "magicEraser.add": "영역 다시 만들기",
+  "magicEraser.addHint": "다시 그릴 영역을 칠한 뒤 만드세요.",
+  "magicEraser.recolor": "색 바꾸기",
+  "magicEraser.recolorPick": "보정 색",
+  "elab.aggiungi": "영역을 다시 만드는 중…",
+  "elab.ricolore": "영역 색을 바꾸는 중…"
 };

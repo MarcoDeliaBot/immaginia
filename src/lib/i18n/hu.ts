@@ -2956,5 +2956,11 @@ export const hu: Record<TranslationKey, string> = {
   "trova.bottoneSostituisci": "Csere",
   "trova.bottoneTutto": "Összes cseréje",
   "trova.nessuna": "Nincs találat",
-  "trova.risultato": "{n} csere {m} oldalon"
+  "trova.risultato": "{n} csere {m} oldalon",
+  "magicEraser.add": "Terület újraépítése",
+  "magicEraser.addHint": "Fesd be az újraépítendő terület, majd építsd újjá.",
+  "magicEraser.recolor": "Átszínezés",
+  "magicEraser.recolorPick": "Retus szín",
+  "elab.aggiungi": "Terület újjáépítése…",
+  "elab.ricolore": "Terület átszínezése…"
 };
