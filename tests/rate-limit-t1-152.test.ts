@@ -74,19 +74,15 @@ describe("rate limit tranche 1 (152): il cricchetto statico", () => {
     );
   });
 
-  test("l'eccezione dichiarata: ai.ts ha ESATTAMENTE il suo freno sincrono e il perché accanto", () => {
+  test("l'eccezione 152 su ai.ts è risolta dalla 166: il freno è condiviso", () => {
     const testo = readFileSync(join(ROTTE, "ai.ts"), "utf8");
     assert.equal(
       sincroni(testo),
-      1,
-      "ai.ts deve tenere la sua unica chiamata sincrona dichiarata",
+      0,
+      "ai.ts non deve più avere freni sincroni: la 166 l'ha convertita",
     );
     assert.ok(testo.includes("video-trascrivi.ts"), "manca la dichiarazione del perché in ai.ts");
-    // la menzione nella dichiarazione scritta accanto è lecita; chiamata e import no
-    assert.ok(
-      !/consumeRateLimitCondiviso\(/.test(testo) && !testo.includes('from "@/lib/rate-limit-condiviso"'),
-      "ai.ts non deve convertire in silenzio",
-    );
+    assert.match(testo, /consumeRateLimitCondiviso\(/, "manca il freno condiviso");
   });
 
   test("gli import sono quelli del pilota 127 (getDbTx e il freno condiviso)", () => {
