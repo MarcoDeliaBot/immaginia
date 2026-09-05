@@ -10,6 +10,8 @@ import { z } from "zod";
 import type { Hono } from "hono";
 import { sql } from "drizzle-orm";
 import { verifyAuth } from "@hono/auth-js";
+import { frenoScrittura } from "@/lib/server/freno-scritture";
+import { getDbTx } from "@/db/drizzle-tx";
 import { zValidator } from "@hono/zod-validator";
 
 import { db } from "@/db/drizzle";
@@ -79,6 +81,9 @@ export const registerSocialCollections = (app: SocialApp) => {
     async (c) => {
       const me = c.get("authUser").token?.id;
       if (!me) return c.json({ error: "Unauthorized" }, 401);
+      // 153: il muro per utente sulle scritture (voce 10) — un umano non lo tocca.
+      const muro = await frenoScrittura("social-collections", me, 60, getDbTx);
+      if (muro) return c.json(muro, 429);
       const { name } = c.req.valid("json");
       try {
         const id = crypto.randomUUID();
@@ -100,6 +105,9 @@ export const registerSocialCollections = (app: SocialApp) => {
     async (c) => {
       const me = c.get("authUser").token?.id;
       if (!me) return c.json({ error: "Unauthorized" }, 401);
+      // 153: il muro per utente sulle scritture (voce 10) — un umano non lo tocca.
+      const muro = await frenoScrittura("social-collections", me, 60, getDbTx);
+      if (muro) return c.json(muro, 429);
       const { id } = c.req.valid("param");
       if (!(await ownCollection(id, me))) return c.json({ error: "not-found" }, 404);
       try {
@@ -158,6 +166,9 @@ export const registerSocialCollections = (app: SocialApp) => {
     async (c) => {
       const me = c.get("authUser").token?.id;
       if (!me) return c.json({ error: "Unauthorized" }, 401);
+      // 153: il muro per utente sulle scritture (voce 10) — un umano non lo tocca.
+      const muro = await frenoScrittura("social-collections", me, 60, getDbTx);
+      if (muro) return c.json(muro, 429);
       const { id } = c.req.valid("param");
       const { designId } = c.req.valid("json");
       // ⚠️ PRIMA dell'inserimento: dopo, la riga in raccolta esiste già e
@@ -186,6 +197,9 @@ export const registerSocialCollections = (app: SocialApp) => {
     async (c) => {
       const me = c.get("authUser").token?.id;
       if (!me) return c.json({ error: "Unauthorized" }, 401);
+      // 153: il muro per utente sulle scritture (voce 10) — un umano non lo tocca.
+      const muro = await frenoScrittura("social-collections", me, 60, getDbTx);
+      if (muro) return c.json(muro, 429);
       const { id, designId } = c.req.valid("param");
       if (!(await ownCollection(id, me))) return c.json({ error: "not-found" }, 404);
       try {
