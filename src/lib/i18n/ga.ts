@@ -2942,4 +2942,6 @@ export const ga: Record<TranslationKey, string> = {
   "scorciatoie.pannelloPagine": "Painéal na leathanach",
   "scorciatoie.pannelloStrumenti": "Painéal taoibh",
   "scorciatoie.pannelloBarra": "Bunbharra"
+  "scorciatoie.pannelloBarra": "Bunbharra",
+  "colori.recenti": "Dathanna le déanaí"
 };

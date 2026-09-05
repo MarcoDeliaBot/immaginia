@@ -2942,4 +2942,6 @@ export const mt: Record<TranslationKey, string> = {
   "scorciatoie.pannelloPagine": "Panell tal-paġni",
   "scorciatoie.pannelloStrumenti": "Panell laterali",
   "scorciatoie.pannelloBarra": "Il-bar t'isfel"
+  "scorciatoie.pannelloBarra": "Il-bar t'isfel",
+  "colori.recenti": "Kuluri riċenti"
 };

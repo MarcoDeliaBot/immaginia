@@ -2939,4 +2939,6 @@ export const ru: Record<TranslationKey, string> = {
   "scorciatoie.pannelloPagine": "Панель страниц",
   "scorciatoie.pannelloStrumenti": "Боковая панель",
   "scorciatoie.pannelloBarra": "Нижняя панель"
+  "scorciatoie.pannelloBarra": "Нижняя панель",
+  "colori.recenti": "Недавние цвета"
 };

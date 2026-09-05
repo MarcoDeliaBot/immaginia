@@ -2942,4 +2942,6 @@ export const pt: Record<TranslationKey, string> = {
   "scorciatoie.pannelloPagine": "Painel de páginas",
   "scorciatoie.pannelloStrumenti": "Painel lateral",
   "scorciatoie.pannelloBarra": "Barra inferior"
+  "scorciatoie.pannelloBarra": "Barra inferior",
+  "colori.recenti": "Cores recentes"
 };

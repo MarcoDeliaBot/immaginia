@@ -2942,4 +2942,6 @@ export const hr: Record<TranslationKey, string> = {
   "scorciatoie.pannelloPagine": "Ploča stranica",
   "scorciatoie.pannelloStrumenti": "Bočna ploča",
   "scorciatoie.pannelloBarra": "Donja traka"
+  "scorciatoie.pannelloBarra": "Donja traka",
+  "colori.recenti": "Nedavne boje"
 };

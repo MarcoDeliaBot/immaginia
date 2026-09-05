@@ -2942,4 +2942,6 @@ export const hu: Record<TranslationKey, string> = {
   "scorciatoie.pannelloPagine": "Oldalpanel",
   "scorciatoie.pannelloStrumenti": "Eszközpanel",
   "scorciatoie.pannelloBarra": "Alsó sáv"
+  "scorciatoie.pannelloBarra": "Alsó sáv",
+  "colori.recenti": "Legutóbbi színek"
 };

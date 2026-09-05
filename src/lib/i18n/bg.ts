@@ -2942,4 +2942,6 @@ export const bg: Record<TranslationKey, string> = {
   "scorciatoie.pannelloPagine": "Панел страници",
   "scorciatoie.pannelloStrumenti": "Страничен панел",
   "scorciatoie.pannelloBarra": "Долна лента"
+  "scorciatoie.pannelloBarra": "Долна лента",
+  "colori.recenti": "Скорошни цветове"
 };

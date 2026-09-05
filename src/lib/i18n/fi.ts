@@ -2942,4 +2942,6 @@ export const fi: Record<TranslationKey, string> = {
   "scorciatoie.pannelloPagine": "Sivupaneeli",
   "scorciatoie.pannelloStrumenti": "Työkalupaneeli",
   "scorciatoie.pannelloBarra": "Alapalkki"
+  "scorciatoie.pannelloBarra": "Alapalkki",
+  "colori.recenti": "Viimeisimmät värit"
 };

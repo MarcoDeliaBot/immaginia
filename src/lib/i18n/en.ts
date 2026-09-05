@@ -451,4 +451,6 @@ export const en = {
   "scorciatoie.pannelloPagine": "Pages panel",
   "scorciatoie.pannelloStrumenti": "Side panel",
   "scorciatoie.pannelloBarra": "Bottom bar"
+  "scorciatoie.pannelloBarra": "Bottom bar",
+  "colori.recenti": "Recent colors"
 } as const;

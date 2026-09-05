@@ -2942,4 +2942,6 @@ export const be: Record<TranslationKey, string> = {
   "scorciatoie.pannelloPagine": "Панэль старонак",
   "scorciatoie.pannelloStrumenti": "Бакавая панэль",
   "scorciatoie.pannelloBarra": "Ніжняя панэль"
+  "scorciatoie.pannelloBarra": "Ніжняя панэль",
+  "colori.recenti": "Нядаўнія колеры"
 };

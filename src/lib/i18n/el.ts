@@ -2942,4 +2942,6 @@ export const el: Record<TranslationKey, string> = {
   "scorciatoie.pannelloPagine": "Πάνελ σελίδων",
   "scorciatoie.pannelloStrumenti": "Πλευρικό πάνελ",
   "scorciatoie.pannelloBarra": "Κάτω μπάρα"
+  "scorciatoie.pannelloBarra": "Κάτω μπάρα",
+  "colori.recenti": "Πρόσφατα χρώματα"
 };
