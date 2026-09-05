@@ -64,6 +64,25 @@ const securityHeaders = [
   },
 ];
 
+// ── 146-bis: l'embed vive negli iframe altrui ───────────────────────────────
+// `/d/:id/embed` è fatta per essere incorniciata da un sito esterno: per la
+// SOLA rotta la CSP porta `frame-ancestors *` al posto di 'self' e NON c'è
+// X-Frame-Options (SAMEORIGIN rende l'iframe bianco ovunque fuorché su
+// immaginia.com — misurato in produzione il 4/9). Ogni altra direttiva resta
+// identica; tutte le altre rotte tengono la policy piena qui sotto.
+const embedCspDirectives = cspDirectives.map((direttiva) =>
+  direttiva.startsWith("frame-ancestors ")
+    ? "frame-ancestors *"
+    : direttiva,
+);
+const embedSecurityHeaders = securityHeaders
+  .filter((header) => header.key !== "X-Frame-Options")
+  .map((header) =>
+    header.key === "Content-Security-Policy"
+      ? { key: header.key, value: embedCspDirectives.join("; ") }
+      : header,
+  );
+
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   // ── LA RICEVUTA DI DEPLOY COTTA NEL BUNDLE (voce 137, 16/8) ──
@@ -118,7 +137,17 @@ const nextConfig = {
     "/api/[[...route]]": ["./public/planner-fonts/*.ttf"],
   },
   async headers() {
-    return [{ source: "/:path*", headers: securityHeaders }];
+    // 146-bis: la voce dell'embed sta DOPO la regola generale. Misurato sul
+    // box il 5/9: Next applica TUTTE le regole che combaciano e l'ULTIMA
+    // vince per chiave (con l'eccezione prima, la risposta portava comunque
+    // la generale — routes-manifest.json corretto ma risposta sbagliata).
+    // La CSP dell'embed copre quindi quella generale; X-Frame-Options resta
+    // dalla regola generale ma è inerente su questa rotta: dove la CSP porta
+    // frame-ancestors, i browser ignorano X-Frame-Options (spec HTML/MDN).
+    return [
+      { source: "/:path*", headers: securityHeaders },
+      { source: "/d/:id/embed", headers: embedSecurityHeaders },
+    ];
   },
   webpack: (config, { isServer }) => {
     // transformers.js self-hostato (Livelli Magici / Rimuovi sfondo / Upscale):
