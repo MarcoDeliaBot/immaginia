@@ -2943,4 +2943,16 @@ export const ca: Record<TranslationKey, string> = {
   "scorciatoie.pannelloStrumenti": "Panell lateral",
   "scorciatoie.pannelloBarra": "Barra inferior",
   "colori.recenti": "Colors recents"
+  "colori.recenti": "Colors recents",
+  "trova.apri": "Cerca i substitueix",
+  "trova.desc": "Cerca el text a totes les pàgines",
+  "trova.trova": "Cerca",
+  "trova.sostituisciCon": "Substitueix per",
+  "trova.maiuscole": "Majúscules/minúscules",
+  "trova.parolaIntera": "Paraula sencera",
+  "trova.bottoneTrova": "Cerca",
+  "trova.bottoneSostituisci": "Substitueix",
+  "trova.bottoneTutto": "Substitueix-ho tot",
+  "trova.nessuna": "Cap coincidència",
+  "trova.risultato": "{n} substitucions a {m} pàgines"
 };

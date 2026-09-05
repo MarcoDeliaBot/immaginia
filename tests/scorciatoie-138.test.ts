@@ -27,6 +27,7 @@ const AGGANCI: Record<string, { tasti: string; fonte: string; prova: string }> =
   "scorciatoie.copia": { tasti: "Ctrl+C", fonte: "hotkeys", prova: 'event.key === "c"' },
   "scorciatoie.incolla": { tasti: "Ctrl+V", fonte: "editor", prova: "paste" },
   "scorciatoie.salva": { tasti: "Ctrl+S", fonte: "hotkeys", prova: 'event.key === "s"' },
+  "trova.apri": { tasti: "Ctrl+F", fonte: "hotkeys", prova: 'event.key === "f"' },
   "scorciatoie.duplica": { tasti: "Ctrl+D", fonte: "hotkeys", prova: 'event.key.toLowerCase() === "d"' },
   "scorciatoie.selezionaTutto": { tasti: "Ctrl+A", fonte: "hotkeys", prova: 'event.key === "a"' },
   "scorciatoie.raggruppa": { tasti: "Ctrl+G", fonte: "hotkeys", prova: 'event.key.toLowerCase() === "g"' },

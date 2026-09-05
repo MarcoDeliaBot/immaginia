@@ -2943,4 +2943,16 @@ export const sv: Record<TranslationKey, string> = {
   "scorciatoie.pannelloStrumenti": "Verktygspanel",
   "scorciatoie.pannelloBarra": "Nedre fält",
   "colori.recenti": "Senaste färgerna"
+  "colori.recenti": "Senaste färgerna",
+  "trova.apri": "Sök och ersätt",
+  "trova.desc": "Söker text på alla sidor",
+  "trova.trova": "Sök",
+  "trova.sostituisciCon": "Ersätt med",
+  "trova.maiuscole": "Skiftläge",
+  "trova.parolaIntera": "Hela ord",
+  "trova.bottoneTrova": "Sök",
+  "trova.bottoneSostituisci": "Ersätt",
+  "trova.bottoneTutto": "Ersätt alla",
+  "trova.nessuna": "Inga träffar",
+  "trova.risultato": "{n} ersättningar på {m} sidor"
 };

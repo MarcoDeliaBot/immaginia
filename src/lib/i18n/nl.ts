@@ -2943,4 +2943,16 @@ export const nl: Record<TranslationKey, string> = {
   "scorciatoie.pannelloStrumenti": "Zijpaneel",
   "scorciatoie.pannelloBarra": "Onderbalk",
   "colori.recenti": "Recente kleuren"
+  "colori.recenti": "Recente kleuren",
+  "trova.apri": "Zoeken en vervangen",
+  "trova.desc": "Zoekt tekst op alle pagina's",
+  "trova.trova": "Zoeken",
+  "trova.sostituisciCon": "Vervangen door",
+  "trova.maiuscole": "Hoofdlettergevoelig",
+  "trova.parolaIntera": "Heel woord",
+  "trova.bottoneTrova": "Zoeken",
+  "trova.bottoneSostituisci": "Vervangen",
+  "trova.bottoneTutto": "Alles vervangen",
+  "trova.nessuna": "Geen overeenkomsten",
+  "trova.risultato": "{n} vervangingen op {m} pagina's"
 };

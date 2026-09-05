@@ -2943,4 +2943,16 @@ export const fi: Record<TranslationKey, string> = {
   "scorciatoie.pannelloStrumenti": "Työkalupaneeli",
   "scorciatoie.pannelloBarra": "Alapalkki",
   "colori.recenti": "Viimeisimmät värit"
+  "colori.recenti": "Viimeisimmät värit",
+  "trova.apri": "Etsi ja korvaa",
+  "trova.desc": "Etsii tekstiä kaikista sivuista",
+  "trova.trova": "Etsi",
+  "trova.sostituisciCon": "Korvaa tekstillä",
+  "trova.maiuscole": "Kirjainkoko",
+  "trova.parolaIntera": "Koko sana",
+  "trova.bottoneTrova": "Etsi",
+  "trova.bottoneSostituisci": "Korvaa",
+  "trova.bottoneTutto": "Korvaa kaikki",
+  "trova.nessuna": "Ei osumia",
+  "trova.risultato": "{n} korvausta {m} sivulla"
 };

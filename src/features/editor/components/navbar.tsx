@@ -4,8 +4,13 @@ import { useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import { useFilePicker } from "use-file-picker";
 import { useMutationState } from "@tanstack/react-query";
-import {ChevronDown, Cloud, CloudOff, Download, EyeOff, FileImage, FileJson, FilePlus2, Image as ImageIcon, Video, FileText, Globe, Link2, Layers3, Loader, MessageCircle, MessageSquareHeart, MousePointerClick, PenTool, Presentation, QrCode, Printer, Redo2, Play, Share2, Users, Undo2, Upload, FileSpreadsheet} from "lucide-react";
+import {FileSearch, ChevronDown, Cloud, CloudOff, Download, EyeOff, FileImage, FileJson, FilePlus2, Image as ImageIcon, Video, FileText, Globe, Link2, Layers3, Loader, MessageCircle, MessageSquareHeart, MousePointerClick, PenTool, Presentation, QrCode, Printer, Redo2, Play, Share2, Users, Undo2, Upload, FileSpreadsheet} from "lucide-react";
 import { SegnoPro } from "@/components/segno-pro";
+
+const TrovaSostituisciDialog = dynamic(
+  () => import("./trova-sostituisci-dialog").then((m) => m.TrovaSostituisciDialog),
+  { ssr: false },
+);
 import type { LucideIcon } from "lucide-react";
 
 import { toast } from "sonner";
@@ -1036,6 +1041,7 @@ export const Navbar = ({
         className="min-w-0 flex-1 bg-transparent px-2 py-1.5 text-sm font-medium outline-none transition rounded-md border border-transparent hover:border-border focus:border-primary/40 sm:max-w-[190px] lg:w-[190px] lg:flex-none [@media(max-height:500px)]:hidden"
       />
       <div className="order-last flex h-11 w-full min-w-0 items-center gap-x-1 overflow-x-auto overscroll-x-contain [scrollbar-width:none] [&::-webkit-scrollbar]:hidden [&_button]:shrink-0 lg:order-none lg:h-full lg:w-full lg:overflow-visible [@media(max-height:500px)]:order-none [@media(max-height:500px)]:flex-1 [@media(max-height:500px)]:w-auto">
+        <TrovaSostituisciDialog editor={editor} />
         <DropdownMenu modal={false}>
           <DropdownMenuTrigger asChild>
             <Button size="sm" variant="ghost" data-testid="navbar-file">
@@ -1091,6 +1097,15 @@ export const Navbar = ({
                 sempre, e sotto c'e' l'ora vera dell'ultimo salvataggio
                 confermato. In demo la riga non c'e': non salvare e' il
                 contrario di salvare, e un comando finto e' una bugia. */}
+            <MenuRow
+              testId="navbar-menu-trova"
+              icon={FileSearch}
+              bg="bg-sky-100"
+              fg="text-sky-700"
+              title={t("trova.apri")}
+              description={t("trova.desc")}
+              onClick={() => window.dispatchEvent(new Event("immaginia:trova"))}
+            />
             {!eProgettoDemo(id) && (
               <MenuRow
                 testId="navbar-menu-save-now"

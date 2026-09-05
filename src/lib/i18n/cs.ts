@@ -2943,4 +2943,16 @@ export const cs: Record<TranslationKey, string> = {
   "scorciatoie.pannelloStrumenti": "Boční panel",
   "scorciatoie.pannelloBarra": "Spodní lišta",
   "colori.recenti": "Nedávné barvy"
+  "colori.recenti": "Nedávné barvy",
+  "trova.apri": "Najít a nahradit",
+  "trova.desc": "Hledá text na všech stranách",
+  "trova.trova": "Najít",
+  "trova.sostituisciCon": "Nahradit za",
+  "trova.maiuscole": "Rozlišovat velikost písmen",
+  "trova.parolaIntera": "Celé slovo",
+  "trova.bottoneTrova": "Najít",
+  "trova.bottoneSostituisci": "Nahradit",
+  "trova.bottoneTutto": "Nahradit vše",
+  "trova.nessuna": "Žádné shody",
+  "trova.risultato": "{n} nahrazení na {m} stranách"
 };

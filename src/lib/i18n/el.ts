@@ -2943,4 +2943,16 @@ export const el: Record<TranslationKey, string> = {
   "scorciatoie.pannelloStrumenti": "Πλευρικό πάνελ",
   "scorciatoie.pannelloBarra": "Κάτω μπάρα",
   "colori.recenti": "Πρόσφατα χρώματα"
+  "colori.recenti": "Πρόσφατα χρώματα",
+  "trova.apri": "Εύρεση και αντικατάσταση",
+  "trova.desc": "Ψάχνει το κείμενο σε όλες τις σελίδες",
+  "trova.trova": "Εύρεση",
+  "trova.sostituisciCon": "Αντικατάσταση με",
+  "trova.maiuscole": "Διάκριση πεζών/κεφαλαίων",
+  "trova.parolaIntera": "Ολόκληρη λέξη",
+  "trova.bottoneTrova": "Εύρεση",
+  "trova.bottoneSostituisci": "Αντικατάσταση",
+  "trova.bottoneTutto": "Αντικατάσταση όλων",
+  "trova.nessuna": "Καμία αντιστοιχία",
+  "trova.risultato": "{n} αντικαταστάσεις σε {m} σελίδες"
 };

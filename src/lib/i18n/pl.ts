@@ -2943,4 +2943,16 @@ export const pl: Record<TranslationKey, string> = {
   "scorciatoie.pannelloStrumenti": "Panel boczny",
   "scorciatoie.pannelloBarra": "Dolny pasek",
   "colori.recenti": "Ostatnie kolory"
+  "colori.recenti": "Ostatnie kolory",
+  "trova.apri": "Znajdź i zamień",
+  "trova.desc": "Szuka tekstu na wszystkich stronach",
+  "trova.trova": "Znajdź",
+  "trova.sostituisciCon": "Zamień na",
+  "trova.maiuscole": "Wielkość liter",
+  "trova.parolaIntera": "Całe słowo",
+  "trova.bottoneTrova": "Znajdź",
+  "trova.bottoneSostituisci": "Zamień",
+  "trova.bottoneTutto": "Zamień wszystko",
+  "trova.nessuna": "Brak dopasowań",
+  "trova.risultato": "{n} zamian na {m} stronach"
 };

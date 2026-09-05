@@ -2950,4 +2950,16 @@ export const ja: Record<TranslationKey, string> = {
   "scorciatoie.pannelloStrumenti": "サイドパネル",
   "scorciatoie.pannelloBarra": "下のバー",
   "colori.recenti": "最近使った色"
+  "colori.recenti": "最近使った色",
+  "trova.apri": "検索と置換",
+  "trova.desc": "すべてのページのテキストを検索します",
+  "trova.trova": "検索",
+  "trova.sostituisciCon": "置換後のテキスト",
+  "trova.maiuscole": "大文字/小文字を区別",
+  "trova.parolaIntera": "完全一致",
+  "trova.bottoneTrova": "検索",
+  "trova.bottoneSostituisci": "置換",
+  "trova.bottoneTutto": "すべて置換",
+  "trova.nessuna": "一致なし",
+  "trova.risultato": "{n} 件を {m} ページで置換しました"
 };

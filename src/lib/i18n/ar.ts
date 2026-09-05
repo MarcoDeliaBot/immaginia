@@ -2950,4 +2950,16 @@ export const ar: Record<TranslationKey, string> = {
   "scorciatoie.pannelloStrumenti": "اللوحة الجانبية",
   "scorciatoie.pannelloBarra": "الشريط السفلي",
   "colori.recenti": "الألوان الأخيرة"
+  "colori.recenti": "الألوان الأخيرة",
+  "trova.apri": "بحث واستبدال",
+  "trova.desc": "يبحث عن النص في كل الصفحات",
+  "trova.trova": "بحث",
+  "trova.sostituisciCon": "استبدال بـ",
+  "trova.maiuscole": "مطابقة حالة الأحرف",
+  "trova.parolaIntera": "كلمة كاملة",
+  "trova.bottoneTrova": "بحث",
+  "trova.bottoneSostituisci": "استبدال",
+  "trova.bottoneTutto": "استبدال الكل",
+  "trova.nessuna": "لا توجد مطابقات",
+  "trova.risultato": "{n} استبدالات في {m} صفحات"
 };

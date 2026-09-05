@@ -2940,4 +2940,16 @@ export const ru: Record<TranslationKey, string> = {
   "scorciatoie.pannelloStrumenti": "Боковая панель",
   "scorciatoie.pannelloBarra": "Нижняя панель",
   "colori.recenti": "Недавние цвета"
+  "colori.recenti": "Недавние цвета",
+  "trova.apri": "Найти и заменить",
+  "trova.desc": "Ищет текст на всех страницах",
+  "trova.trova": "Найти",
+  "trova.sostituisciCon": "Заменить на",
+  "trova.maiuscole": "Учитывать регистр",
+  "trova.parolaIntera": "Целое слово",
+  "trova.bottoneTrova": "Найти",
+  "trova.bottoneSostituisci": "Заменить",
+  "trova.bottoneTutto": "Заменить всё",
+  "trova.nessuna": "Совпадений нет",
+  "trova.risultato": "{n} замен на {m} страницах"
 };

@@ -2943,4 +2943,16 @@ export const uk: Record<TranslationKey, string> = {
   "scorciatoie.pannelloStrumenti": "Бічна панель",
   "scorciatoie.pannelloBarra": "Нижня панель",
   "colori.recenti": "Недавні кольори"
+  "colori.recenti": "Недавні кольори",
+  "trova.apri": "Знайти й замінити",
+  "trova.desc": "Шукає текст на всіх сторінках",
+  "trova.trova": "Знайти",
+  "trova.sostituisciCon": "Замінити на",
+  "trova.maiuscole": "Враховувати регістр",
+  "trova.parolaIntera": "Ціле слово",
+  "trova.bottoneTrova": "Знайти",
+  "trova.bottoneSostituisci": "Замінити",
+  "trova.bottoneTutto": "Замінити все",
+  "trova.nessuna": "Збігів немає",
+  "trova.risultato": "{n} замін на {m} сторінках"
 };

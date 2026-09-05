@@ -2943,4 +2943,16 @@ export const hr: Record<TranslationKey, string> = {
   "scorciatoie.pannelloStrumenti": "Bočna ploča",
   "scorciatoie.pannelloBarra": "Donja traka",
   "colori.recenti": "Nedavne boje"
+  "colori.recenti": "Nedavne boje",
+  "trova.apri": "Pronađi i zamijeni",
+  "trova.desc": "Traži tekst na svim stranicama",
+  "trova.trova": "Pronađi",
+  "trova.sostituisciCon": "Zamijeni s",
+  "trova.maiuscole": "Razlikuj velika/mala slova",
+  "trova.parolaIntera": "Cijela riječ",
+  "trova.bottoneTrova": "Pronađi",
+  "trova.bottoneSostituisci": "Zamijeni",
+  "trova.bottoneTutto": "Zamijeni sve",
+  "trova.nessuna": "Nema podudaranja",
+  "trova.risultato": "{n} zamjena na {m} stranica"
 };

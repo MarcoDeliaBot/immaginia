@@ -2943,4 +2943,16 @@ export const be: Record<TranslationKey, string> = {
   "scorciatoie.pannelloStrumenti": "Бакавая панэль",
   "scorciatoie.pannelloBarra": "Ніжняя панэль",
   "colori.recenti": "Нядаўнія колеры"
+  "colori.recenti": "Нядаўнія колеры",
+  "trova.apri": "Знайсці і замяніць",
+  "trova.desc": "Шукае тэкст на ўсіх старонках",
+  "trova.trova": "Знайсці",
+  "trova.sostituisciCon": "Замяніць на",
+  "trova.maiuscole": "Улічваць рэгістр",
+  "trova.parolaIntera": "Цэлае слова",
+  "trova.bottoneTrova": "Знайсці",
+  "trova.bottoneSostituisci": "Замяніць",
+  "trova.bottoneTutto": "Замяніць усё",
+  "trova.nessuna": "Супадзенняў няма",
+  "trova.risultato": "{n} замен на {m} старонках"
 };

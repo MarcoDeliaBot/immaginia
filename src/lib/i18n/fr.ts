@@ -2940,4 +2940,16 @@ export const fr: Record<TranslationKey, string> = {
   "scorciatoie.pannelloStrumenti": "Panneau latéral",
   "scorciatoie.pannelloBarra": "Barre inférieure",
   "colori.recenti": "Couleurs récentes"
+  "colori.recenti": "Couleurs récentes",
+  "trova.apri": "Rechercher et remplacer",
+  "trova.desc": "Cherche le texte dans toutes les pages",
+  "trova.trova": "Rechercher",
+  "trova.sostituisciCon": "Remplacer par",
+  "trova.maiuscole": "Respecter la casse",
+  "trova.parolaIntera": "Mot entier",
+  "trova.bottoneTrova": "Rechercher",
+  "trova.bottoneSostituisci": "Remplacer",
+  "trova.bottoneTutto": "Tout remplacer",
+  "trova.nessuna": "Aucune correspondance",
+  "trova.risultato": "{n} remplacements dans {m} pages"
 };

@@ -452,4 +452,16 @@ export const en = {
   "scorciatoie.pannelloStrumenti": "Side panel",
   "scorciatoie.pannelloBarra": "Bottom bar",
   "colori.recenti": "Recent colors"
+  "colori.recenti": "Recent colors",
+  "trova.apri": "Find and replace",
+  "trova.desc": "Search text across all pages",
+  "trova.trova": "Find",
+  "trova.sostituisciCon": "Replace with",
+  "trova.maiuscole": "Match case",
+  "trova.parolaIntera": "Whole word",
+  "trova.bottoneTrova": "Find",
+  "trova.bottoneSostituisci": "Replace",
+  "trova.bottoneTutto": "Replace all",
+  "trova.nessuna": "No matches",
+  "trova.risultato": "{n} replacements in {m} pages"
 } as const;

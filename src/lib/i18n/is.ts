@@ -2943,4 +2943,16 @@ export const is: Record<TranslationKey, string> = {
   "scorciatoie.pannelloStrumenti": "Hliðarspjald",
   "scorciatoie.pannelloBarra": "Neðri slá",
   "colori.recenti": "Nýlegir litir"
+  "colori.recenti": "Nýlegir litir",
+  "trova.apri": "Finna og skipta út",
+  "trova.desc": "Leitar að texta á öllum síðum",
+  "trova.trova": "Finna",
+  "trova.sostituisciCon": "Skipta út fyrir",
+  "trova.maiuscole": "Stórir/stórir stafir",
+  "trova.parolaIntera": "Heilt orð",
+  "trova.bottoneTrova": "Finna",
+  "trova.bottoneSostituisci": "Skipta út",
+  "trova.bottoneTutto": "Skipta út öllu",
+  "trova.nessuna": "Engar niðurstöður",
+  "trova.risultato": "{n} skiptingar á {m} síðum"
 };

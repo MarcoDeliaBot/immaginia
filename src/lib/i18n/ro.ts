@@ -2943,4 +2943,16 @@ export const ro: Record<TranslationKey, string> = {
   "scorciatoie.pannelloStrumenti": "Panou lateral",
   "scorciatoie.pannelloBarra": "Bara de jos",
   "colori.recenti": "Culori recente"
+  "colori.recenti": "Culori recente",
+  "trova.apri": "Caută și înlocuiește",
+  "trova.desc": "Caută textul în toate paginile",
+  "trova.trova": "Caută",
+  "trova.sostituisciCon": "Înlocuiește cu",
+  "trova.maiuscole": "Majuscule/minuscule",
+  "trova.parolaIntera": "Cuvânt întreg",
+  "trova.bottoneTrova": "Caută",
+  "trova.bottoneSostituisci": "Înlocuiește",
+  "trova.bottoneTutto": "Înlocuiește tot",
+  "trova.nessuna": "Nicio potrivire",
+  "trova.risultato": "{n} înlocuiri în {m} pagini"
 };

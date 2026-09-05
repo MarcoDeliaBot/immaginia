@@ -2950,4 +2950,16 @@ export const ko: Record<TranslationKey, string> = {
   "scorciatoie.pannelloStrumenti": "사이드 패널",
   "scorciatoie.pannelloBarra": "하단 바",
   "colori.recenti": "최근 색상"
+  "colori.recenti": "최근 색상",
+  "trova.apri": "찾기 및 바꾸기",
+  "trova.desc": "모든 페이지에서 텍스트를 찾습니다",
+  "trova.trova": "찾기",
+  "trova.sostituisciCon": "바꿀 텍스트",
+  "trova.maiuscole": "대/소문자 구분",
+  "trova.parolaIntera": "단어 단위로",
+  "trova.bottoneTrova": "찾기",
+  "trova.bottoneSostituisci": "바꾸기",
+  "trova.bottoneTutto": "모두 바꾸기",
+  "trova.nessuna": "일치 항목 없음",
+  "trova.risultato": "{m}개 페이지에서 {n}개 바꿨습니다"
 };

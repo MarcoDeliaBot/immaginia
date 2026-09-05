@@ -46,6 +46,7 @@ export const SEZIONI: { titolo: TranslationKey; righe: RigaScorciatoia[] }[] = [
       { tasti: "Ctrl+C", chiave: "scorciatoie.copia", fonte: "hotkeys" },
       { tasti: "Ctrl+V", chiave: "scorciatoie.incolla", fonte: "editor" },
       { tasti: "Ctrl+S", chiave: "scorciatoie.salva", fonte: "hotkeys" },
+      { tasti: "Ctrl+F", chiave: "trova.apri", fonte: "hotkeys" },
       { tasti: "Ctrl+D", chiave: "scorciatoie.duplica", fonte: "hotkeys" },
       { tasti: "Ctrl+A", chiave: "scorciatoie.selezionaTutto", fonte: "hotkeys" },
       { tasti: "Ctrl+G", chiave: "scorciatoie.raggruppa", fonte: "hotkeys" },

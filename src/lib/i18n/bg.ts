@@ -2943,4 +2943,16 @@ export const bg: Record<TranslationKey, string> = {
   "scorciatoie.pannelloStrumenti": "Страничен панел",
   "scorciatoie.pannelloBarra": "Долна лента",
   "colori.recenti": "Скорошни цветове"
+  "colori.recenti": "Скорошни цветове",
+  "trova.apri": "Търсене и замяна",
+  "trova.desc": "Търси текста на всички страници",
+  "trova.trova": "Търсене",
+  "trova.sostituisciCon": "Замени с",
+  "trova.maiuscole": "Съвпадение на регистъра",
+  "trova.parolaIntera": "Цяла дума",
+  "trova.bottoneTrova": "Търсене",
+  "trova.bottoneSostituisci": "Замени",
+  "trova.bottoneTutto": "Замени всички",
+  "trova.nessuna": "Няма съвпадения",
+  "trova.risultato": "{n} замени на {m} страници"
 };

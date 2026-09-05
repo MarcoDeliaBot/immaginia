@@ -2943,4 +2943,16 @@ export const hu: Record<TranslationKey, string> = {
   "scorciatoie.pannelloStrumenti": "Eszközpanel",
   "scorciatoie.pannelloBarra": "Alsó sáv",
   "colori.recenti": "Legutóbbi színek"
+  "colori.recenti": "Legutóbbi színek",
+  "trova.apri": "Keresés és csere",
+  "trova.desc": "Keresi a szöveget minden oldalon",
+  "trova.trova": "Keresés",
+  "trova.sostituisciCon": "Csere erre",
+  "trova.maiuscole": "Kis-/nagybetű",
+  "trova.parolaIntera": "Teljes szó",
+  "trova.bottoneTrova": "Keresés",
+  "trova.bottoneSostituisci": "Csere",
+  "trova.bottoneTutto": "Összes cseréje",
+  "trova.nessuna": "Nincs találat",
+  "trova.risultato": "{n} csere {m} oldalon"
 };

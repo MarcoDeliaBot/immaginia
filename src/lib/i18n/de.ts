@@ -2943,4 +2943,16 @@ export const de: Record<TranslationKey, string> = {
   "scorciatoie.pannelloStrumenti": "Werkzeugpanel",
   "scorciatoie.pannelloBarra": "Untere Leiste",
   "colori.recenti": "Letzte Farben"
+  "colori.recenti": "Letzte Farben",
+  "trova.apri": "Suchen und Ersetzen",
+  "trova.desc": "Sucht den Text auf allen Seiten",
+  "trova.trova": "Suchen",
+  "trova.sostituisciCon": "Ersetzen durch",
+  "trova.maiuscole": "Groß-/Kleinschreibung",
+  "trova.parolaIntera": "Ganzes Wort",
+  "trova.bottoneTrova": "Suchen",
+  "trova.bottoneSostituisci": "Ersetzen",
+  "trova.bottoneTutto": "Alle ersetzen",
+  "trova.nessuna": "Keine Treffer",
+  "trova.risultato": "{n} Ersetzungen auf {m} Seiten"
 };

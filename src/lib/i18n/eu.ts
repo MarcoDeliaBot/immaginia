@@ -2943,4 +2943,16 @@ export const eu: Record<TranslationKey, string> = {
   "scorciatoie.pannelloStrumenti": "Alboko panela",
   "scorciatoie.pannelloBarra": "Beheko barra",
   "colori.recenti": "Azken koloreak"
+  "colori.recenti": "Azken koloreak",
+  "trova.apri": "Bilatu eta ordeztu",
+  "trova.desc": "Testua bilatzen du orrialde guztietan",
+  "trova.trova": "Bilatu",
+  "trova.sostituisciCon": "Ordezkatu honekin",
+  "trova.maiuscole": "Maiuskula/minuskulak",
+  "trova.parolaIntera": "Hitz osoa",
+  "trova.bottoneTrova": "Bilatu",
+  "trova.bottoneSostituisci": "Ordezkatu",
+  "trova.bottoneTutto": "Ordezkatu dena",
+  "trova.nessuna": "Ez dago bat etortzerik",
+  "trova.risultato": "{n} ordezkapen {m} orrialdetan"
 };
