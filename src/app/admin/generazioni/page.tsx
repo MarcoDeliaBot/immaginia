@@ -27,7 +27,7 @@ import { VistaGenerazioni, righeDaEsito } from "./vista";
 
 export const metadata = { title: "Generazioni · Console admin" };
 
-export const RIGHE_MASSIME = 100;
+const RIGHE_MASSIME = 100; // non esportata: Next non ammette export estranei dalle page (difetto mio del 181)
 
 const RUOLI_AMMESSI = new Set(["admin", "superuser"]);
 
