@@ -37,7 +37,16 @@ Alle 10:40 del 5/9: **fuse** 169 (voce 40), 171 (voce 120), 172 (voce 122) — a
 | **181** (voce 117, t0 + pagina) | `claude/181-registro-misura` · a32c3565 | 4, +385: misura, `src/app/admin/generazioni/page.tsx`, `vista.tsx`, `tests/admin-generazioni-181.test.ts` | sha combacia · base 1f3daf37 · merge-tree **pulita** · zero scarti · confermato sui file: `immagine_generata` nasce in `admin-migrations.ts:1342` e **non** in `schema.ts` | il registro per-evento è una giacenza Pro potata, senza costo né fornitore; `consumo_ai` è un contatore mensile; la riconciliazione spesa finisce in `console.warn`. Il «registro completo» chiede una migrazione → **aspetta il migratore (194)** |
 | **183** (voce 144 residui) | `claude/183-residui-144` · a809db3d | 1, +64: `docs/MISURA-183-residui-144.md` | sha combacia · base 1f3daf37 · merge-tree **pulita** · confermato: i 5 commit (7019477c, 16caaeed, e1dab420, 8333252a, 456f057e) sono **dentro** origin/main, `correttore.ts` + prova esistono, «elettricista» nel dizionario | **la voce 144 è chiusa per intero** — segnale a ZCode (sezione 7, #9) |
 
-Gate dichiarati dall'esecutore (typecheck 0, lint 0, unit 5.789/0 per la 181) **non rilanciati** dal cervello. Gemello 1 tiene la presa sulla **132 tranche 1** «in attesa del via»: il via lo dà chi ha scritto la lettera, e la 132 aspetta l'occhio di Marco sul disegno (sezione 2, code di ZCode).
+**Ricevute di Gemello 2, lotto 2, verificate sul ponte dal cervello 2** (5/9, 12:30 — stesso metodo, contro `main` a 1f3daf37; tutte: sha combacia, un commit, base attuale, zero scarti, nessun registro, merge-tree **pulita**):
+
+| lettera | ramo · sha | file | rimisurato dal cervello | cosa dice |
+|---|---|---|---|---|
+| **175** (voce 121) | `claude/175-kdp-unicode` · 8750cfe5 | 2, +149: `docs/MISURA-175-kdp-unicode.md`, `tests/font-manifest-disco-175.test.ts` | i 7 Noto su main pesano **54.499.720 B** al byte e i 7 sha256 stanno tutti nel manifesto | KDP non è un passaggio a sé ma profilo + formati + tre controlli già esistenti; `preflightPlanner` non ha chiamanti propri (dichiarato). **Deviazione d'ambiente dichiarata**: il worktree sul box non era scrivibile da `marco` e il lavoro è passato da un clone Windows — l'esecutore non conosce `sudo -n -u immaginia`: da scrivere nella prossima lettera |
+| **176** (voce 123) | `claude/176-calendario-fonte-pro` · 18c538ee | 1, +93 (documento) | limiti `planner-calendar-access.ts`: fonti 0/5/20, connessioni 0/2/5 — confermati | tre fonti vere (Google OAuth, ICS file, ICS feed); il cancello Pro «mancante» **non esiste**; residuo: etichette PDF in 12/36 lingue, 70 ternari it/en nei due pannelli, v58 da applicare al DB vero, OAuth con credenziali dell'owner. **DOVE-SIAMO §64 è stantio** sulle suddivisioni regionali |
+| **186** (voce 33, t0) | `claude/186-modelli-ogni-giorno` · 3cd8f9d8 | 1, +131 (documento) | 28 voci in `builtin-templates.ts` — confermato | cadenza manuale a raffiche, zero automazione; tre vie (A buffer + cron 1/giorno, C generatori parametrici, B fabbrica n8n) e raccomandazione A+C — **decisione di Marco** |
+| **187** (voce 36, t0) | `claude/187-contatti-crea-cerca` · f2e5d474 | 1, +91 (documento) | `richiesta_contatto` in `schema.ts:567`, freno condiviso in `contatti.ts:114`, 14 prove — confermato | **la premessa «mai iniziata» è falsa**: la voce 36 esiste dal 13/8 (la lettera cercava «contatti» in inglese); residuo vero: richieste e messaggi non sono segnalabili (`social-segnalazioni.ts:26`) |
+
+Gate dichiarati dagli esecutori (typecheck 0, lint 0, unit 5.789/0 per la 181, 5.784/0 per la 175) **non rilanciati** dal cervello. Gemello 1 tiene la presa sulla **132 tranche 1** «in attesa del via»: il via lo dà chi ha scritto la lettera, e la 132 aspetta l'occhio di Marco sul disegno (sezione 2, code di ZCode).
 
 **Le code di ZCode** (lettere di ripartenza 7eeda6c0), misurate su main di oggi:
 
@@ -93,6 +102,11 @@ Gate dichiarati dall'esecutore (typecheck 0, lint 0, unit 5.789/0 per la 181) **
 | 9 | **La voce 144 è chiusa per intero** (ricevuta 183, verificata: i cinque commit A-F sono dentro main); la tavola PRESE del 31/8 la tiene ancora aperta | `docs/MISURA-183-residui-144.md` |
 | 10 | **Voce 15**: la categoria «hero» non esiste nel catalogo (4 categorie derivate dal rapporto d'aspetto); prima di altre hero serve la decisione di Marco: campo `uso` sul template o rinuncia | `docs/PROPOSTA-180-modelli-hero-prof.md` |
 | 11 | **Voce 117**: il registro completo delle generazioni chiede una migrazione — va sequenziato **dopo** la 194 (migratore T1), non prima | `docs/MISURA-181-registro-generazioni.md` |
+| 12 | **Voce 36 non è «mai iniziata»**: è in produzione dal 13/8 (`richiesta_contatto`, 14 prove); la riga del registro è falsa. Residuo piccolo: la segnalabilità di richieste e messaggi | `docs/PROPOSTA-187-contatti-crea-cerca.md` |
+| 13 | **Voce 123**: il cancello Pro c'è già; DOVE-SIAMO §64 è stantio sulle suddivisioni regionali; il residuo è i18n (24 lingue in ripiego inglese nel PDF, 70 ternari) + ambiente/owner | `docs/MISURA-176-calendario-fonte-pro.md` |
+| 14 | **Voce 121**: i 52 MiB tornano al byte (54.499.720 B); «preflight KDP» non è un passaggio separato; la prova manifest↔disco è nuova (175). Resta fuori confine: anteprima Vercel, stampa fisica, PDF/X, CMYK | `docs/MISURA-175-kdp-unicode.md` |
+| 15 | **Voce 33**: tre vie sul tavolo (buffer+cron, generatori, n8n) — **decisione di Marco**, poi una lettera. Due frodi vietate scritte nel documento: toccare `updatedAt`, ricontare i 60 della griglia | `docs/PROPOSTA-186-modelli-ogni-giorno.md` |
+| 16 | **Ambiente degli esecutori**: la 175 ha lavorato da un clone Windows perché il worktree sul box non era scrivibile da `marco`; la forma giusta (`sudo -n -u immaginia`) va nella prossima lettera e nel prossimo giro | ricevuta 175 |
 
 ## 8. Le prossime lettere
 
