@@ -2,6 +2,12 @@ import { protectServer } from "@/features/auth/utils";
 
 import { BoardView } from "./board-view";
 
+
+import type { Metadata } from "next";
+
+export const metadata: Metadata = { title: "Board · Immaginia" };
+
+
 export default async function BachecaPage({
   params,
 }: {

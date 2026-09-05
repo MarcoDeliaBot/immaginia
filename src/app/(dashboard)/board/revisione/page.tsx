@@ -2,6 +2,12 @@ import { protectServer } from "@/features/auth/utils";
 
 import { BoardClient } from "../board-client";
 
+
+import type { Metadata } from "next";
+
+export const metadata: Metadata = { title: "Revisione · Immaginia" };
+
+
 // ─────────────────────────────────────────────────────────────────────────────
 // IL FLUSSO DI REVISIONE (spostato qui il 30/7).
 //
