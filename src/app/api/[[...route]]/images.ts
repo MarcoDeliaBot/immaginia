@@ -278,7 +278,12 @@ const app = new Hono()
       }
     },
   )
-  // ── I VIDEO DI PEXELS (voce 237, 26/8) ─────────────────────────────────────
+  // 163: la scheda Video del pannello è ACCESA DAL SERVER — questo booleano
+  // segue la chiave (niente valori esposti, niente chiamate a Pexels qui).
+  .get("/videos/abilitato", async (c) => {
+    return c.json({ data: { abilitato: pexelsEnabled() } });
+  })
+    // ── I VIDEO DI PEXELS (voce 237, 26/8) ─────────────────────────────────────
   // Stessa chiave, stesso limitatore e stessa forma della ricerca foto. La
   //丝orgente è dichiarata a schermo come vuole Pexels: «Videos by Pexels».
   .get(
