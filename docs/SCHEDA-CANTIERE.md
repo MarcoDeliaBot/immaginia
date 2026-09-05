@@ -46,7 +46,15 @@ Alle 10:40 del 5/9: **fuse** 169 (voce 40), 171 (voce 120), 172 (voce 122) — a
 | **186** (voce 33, t0) | `claude/186-modelli-ogni-giorno` · 3cd8f9d8 | 1, +131 (documento) | 28 voci in `builtin-templates.ts` — confermato | cadenza manuale a raffiche, zero automazione; tre vie (A buffer + cron 1/giorno, C generatori parametrici, B fabbrica n8n) e raccomandazione A+C — **decisione di Marco** |
 | **187** (voce 36, t0) | `claude/187-contatti-crea-cerca` · f2e5d474 | 1, +91 (documento) | `richiesta_contatto` in `schema.ts:567`, freno condiviso in `contatti.ts:114`, 14 prove — confermato | **la premessa «mai iniziata» è falsa**: la voce 36 esiste dal 13/8 (la lettera cercava «contatti» in inglese); residuo vero: richieste e messaggi non sono segnalabili (`social-segnalazioni.ts:26`) |
 
-Gate dichiarati dagli esecutori (typecheck 0, lint 0, unit 5.789/0 per la 181, 5.784/0 per la 175) **non rilanciati** dal cervello. Gemello 1 tiene la presa sulla **132 tranche 1** «in attesa del via»: il via lo dà chi ha scritto la lettera, e la 132 aspetta l'occhio di Marco sul disegno (sezione 2, code di ZCode).
+**Ricevute di Gemello 1, lotto 3 (182, 184, 185), verificate sul ponte dal cervello 2** (5/9, 14:30 — contro `main` a b6e46311; tutte: sha combacia, un commit, base 1f3daf37 con merge-tree **pulita**, un solo documento, zero scarti, nessun registro):
+
+| lettera | ramo · sha | file | rimisurato dal cervello | cosa dice |
+|---|---|---|---|---|
+| **182** (voce 61, t0) | `claude/182-ingresso-ai` · 196e4d67 | 1, +77 (documento) | `genera-client.tsx` e `diagram-sidebar.tsx` chiamano l'AI fuori dal pannello — confermato | l'AI entra da 9 punti oltre `ai-sidebar.tsx`, quasi tutti decisioni deliberate; il difetto vero è il **plumbing** (tre pattern di chiamata: hook `features/ai/api/*`, fetch grezzi, fase tripla). Proposta: un modulo client unico `src/features/ai/ingresso.ts`, porte UI ferme — **decisione di Marco** (lettura larga o severa della 61) |
+| **184** (voce 288, t0) | `claude/184-cm-dpi` · a44475ab | 1, +93 (documento) | preset A4 2480×3508 in `resize-formati.tsx:38` (300 DPI) confermato; il pannello Ridimensiona ha px/cm/in/mm, il dialog Nuovo no — confermato | tre opzioni DPI **senza scegliere**: 96 ovunque (zero codice) · 300 nel solo contesto stampa (chiude anche il dialog Nuovo) · DPI nel documento (migrazione). **Decisione di Marco.** La voce 288 **non si trova nei registri**: vedi sezione 7 |
+| **185** (voce 255, t0) | `claude/185-sezione-app` · 3dac3351 | 1, +88 (documento) | `apps-sidebar.tsx` + `e2e/smoke-apps.mjs` esistono (misura del 4/9) | la «sezione App» è il pannello App dell'editor, governance già operativa: **non serve una lettera di costruzione**; 269 e 273 sono i pacchetti futuri, non iniziati |
+
+Gate dichiarati dagli esecutori (typecheck 0, lint 0, unit 5.789/0 per la 181, 5.784/0 per la 175) **non rilanciati** dal cervello. Gemello 1 ha chiuso i lotti 1-3 e il 184-185 del lotto 4: della sua coda resta la **132 tranche 1** «in attesa del via» — e la **195** (bug, davanti a tutto). Gemello 1 tiene la presa sulla **132 tranche 1** «in attesa del via»: il via lo dà chi ha scritto la lettera, e la 132 aspetta l'occhio di Marco sul disegno (sezione 2, code di ZCode).
 
 **Le code di ZCode** (lettere di ripartenza 7eeda6c0), misurate su main di oggi:
 
@@ -107,6 +115,9 @@ Gate dichiarati dagli esecutori (typecheck 0, lint 0, unit 5.789/0 per la 181, 5
 | 14 | **Voce 121**: i 52 MiB tornano al byte (54.499.720 B); «preflight KDP» non è un passaggio separato; la prova manifest↔disco è nuova (175). Resta fuori confine: anteprima Vercel, stampa fisica, PDF/X, CMYK | `docs/MISURA-175-kdp-unicode.md` |
 | 15 | **Voce 33**: tre vie sul tavolo (buffer+cron, generatori, n8n) — **decisione di Marco**, poi una lettera. Due frodi vietate scritte nel documento: toccare `updatedAt`, ricontare i 60 della griglia | `docs/PROPOSTA-186-modelli-ogni-giorno.md` |
 | 16 | **Ambiente degli esecutori**: la 175 ha lavorato da un clone Windows perché il worktree sul box non era scrivibile da `marco`; la forma giusta (`sudo -n -u immaginia`) va nella prossima lettera e nel prossimo giro | ricevuta 175 |
+| 17 | **La voce 288 non esiste nei registri**: su main di oggi «288» non compare in `ROADMAP.md`, in `docs/DOVE-SIAMO.md` né in `CODA_CANONICA` (`scripts/check-roadmap-consistency.mjs`); vive solo nella scheda del cervello 1 («Formati personalizzati anche in centimetri — ferma sulla decisione DPI»). La lettera 184 l'ha misurata lo stesso, onestamente. ZCode decida: registrarla con quel numero, o darle il numero giusto | `git grep` su main; `docs/PROPOSTA-184-cm-dpi.md` |
+| 18 | **Voce 61**: la proposta 182 (modulo client unico `ingresso.ts`, porte UI ferme) aspetta la lettura di Marco — larga o severa — prima di una lettera | `docs/PROPOSTA-182-ingresso-ai.md` |
+| 19 | **Voce 255**: definita e già operativa, nessuna lettera di costruzione; la riga può restare come governance | `docs/PROPOSTA-185-sezione-app.md` |
 
 ## 8. Le prossime lettere
 
