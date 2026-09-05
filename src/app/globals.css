@@ -20,6 +20,7 @@ body {
     --popover-foreground: 250 42% 14%;
 
     --primary: 262 83% 58%;            /* magia  #7C3AED */
+    --segno-pro: #C9971B;              /* segno Pro: la gemma (161) */
     --primary-foreground: 0 0% 100%;
 
     /* X14, deciso da Marco il 21/8. Il viola come TESTO e come ICONA non
@@ -231,6 +232,7 @@ body {
     --popover-foreground: 260 20% 96%;
 
     --primary: 262 83% 62%;            /* magia (dark) */
+    --segno-pro: #E2BC51;              /* segno Pro (dark): oro più chiaro sul fondo scuro */
     --primary-foreground: 0 0% 100%;
 
     /* X14: il viola che si legge di notte. Misurato: 7,21 sul fondo, 6,82

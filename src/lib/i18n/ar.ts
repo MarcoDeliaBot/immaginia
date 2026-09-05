@@ -2911,5 +2911,6 @@ export const ar: Record<TranslationKey, string> = {
   "scarica.qualita": "الجودة",
   "scarica.pagine": "الصفحات",
   "scarica.pagine.aiuto": "مثال: 1، 3 — فارغ = الكل",
-  "scarica.descrizione": "اختر الصيغة والمقاس والجودة"
+  "scarica.descrizione": "اختر الصيغة والمقاس والجودة",
+  "pro.etichetta": "ميزة Pro",
 };

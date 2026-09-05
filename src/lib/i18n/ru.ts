@@ -2901,5 +2901,6 @@ export const ru: Record<TranslationKey, string> = {
   "scarica.qualita": "Качество",
   "scarica.pagine": "Страницы",
   "scarica.pagine.aiuto": "напр. 1, 3 — пусто = все",
-  "scarica.descrizione": "Выбери формат, размер и качество"
+  "scarica.descrizione": "Выбери формат, размер и качество",
+  "pro.etichetta": "Функция Pro",
 };

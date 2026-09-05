@@ -2,7 +2,8 @@
 
 import Image from "next/image";
 import { useEffect, useState } from "react";
-import { AlertTriangle, Loader, Crown, X } from "lucide-react";
+import {AlertTriangle, Loader, X} from "lucide-react";
+import { SegnoPro } from "@/components/segno-pro";
 
 import { usePaywall } from "@/features/subscriptions/hooks/use-paywall";
 
@@ -274,7 +275,7 @@ export const TemplateSidebar = ({
                   )}
                   {template.isPro && (
                     <div className="absolute top-2 right-2 size-8 items-center flex justify-center bg-palcoscenico/50 rounded-full">
-                      <Crown className="size-4 fill-yellow-500 text-yellow-500" />
+                      <SegnoPro taglia="m" />
                     </div>
                   )}
                   <div

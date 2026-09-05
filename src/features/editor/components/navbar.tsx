@@ -4,38 +4,8 @@ import { useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import { useFilePicker } from "use-file-picker";
 import { useMutationState } from "@tanstack/react-query";
-import {
-  ChevronDown,
-  Cloud,
-  CloudOff,
-  Download,
-  EyeOff,
-  FileImage,
-  FileJson,
-  FilePlus2,
-  Image as ImageIcon,
-  Video,
-  FileText,
-  Globe,
-  Link2,
-  Crown,
-  Layers3,
-  Loader,
-  MessageCircle,
-  MessageSquareHeart,
-  MousePointerClick,
-  PenTool,
-  Presentation,
-  QrCode,
-  Printer,
-  Redo2,
-  Play,
-  Share2,
-  Users,
-  Undo2,
-  Upload,
-  FileSpreadsheet,
-} from "lucide-react";
+import {ChevronDown, Cloud, CloudOff, Download, EyeOff, FileImage, FileJson, FilePlus2, Image as ImageIcon, Video, FileText, Globe, Link2, Layers3, Loader, MessageCircle, MessageSquareHeart, MousePointerClick, PenTool, Presentation, QrCode, Printer, Redo2, Play, Share2, Users, Undo2, Upload, FileSpreadsheet} from "lucide-react";
+import { SegnoPro } from "@/components/segno-pro";
 import type { LucideIcon } from "lucide-react";
 
 import { toast } from "sonner";
@@ -250,12 +220,8 @@ const MenuRow = ({
           // Voce 276: la corona di Canva è un'icona, non la pillola del badge.
           // Stile casa: fill giallo come la corona delle template-card. Il
           // title accessibile sta sul wrapper (l'icona lucide non accetta title).
-          <span title={t("navbar.download.pro")}>
-            <Crown
-              data-testid="psd-pro-crown"
-              aria-label={t("navbar.download.pro")}
-              className="size-4 shrink-0 fill-yellow-500 text-yellow-500"
-            />
+          <span title={t("navbar.download.pro")} data-testid="psd-pro-crown">
+            <SegnoPro taglia="m" />
           </span>
         )}
         {interruttore && (

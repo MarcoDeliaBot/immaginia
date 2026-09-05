@@ -2904,5 +2904,6 @@ export const mt: Record<TranslationKey, string> = {
   "scarica.qualita": "Kwalità",
   "scarica.pagine": "Paġni",
   "scarica.pagine.aiuto": "eż. 1, 3 — vojt = kollha",
-  "scarica.descrizione": "Agħżel il-format, id-daqs u l-kwalità"
+  "scarica.descrizione": "Agħżel il-format, id-daqs u l-kwalità",
+  "pro.etichetta": "Karatteristika Pro",
 };

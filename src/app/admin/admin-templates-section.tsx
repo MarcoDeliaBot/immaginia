@@ -27,18 +27,8 @@
 
 import { useCallback, useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
-import {
-  Copy,
-  Crown,
-  LayoutTemplate,
-  PenLine,
-  Pencil,
-  Plus,
-  RefreshCw,
-  Save,
-  Trash2,
-  X,
-} from "lucide-react";
+import {Copy, LayoutTemplate, PenLine, Pencil, Plus, RefreshCw, Save, Trash2, X} from "lucide-react";
+import { SegnoPro } from "@/components/segno-pro";
 
 import { useI18n } from "@/lib/i18n";
 
@@ -521,7 +511,7 @@ export const AdminTemplatesSection = ({
                         : "inline-flex h-11 items-center gap-1.5 rounded-lg border bg-adm-surface px-3.5 text-[14px] font-medium text-adm-muted transition hover:border-adm-allerta-bordo"
                     }
                   >
-                    <Crown className="size-4" />
+                    <SegnoPro taglia="m" />
                     {t.isPro ? "Solo Pro" : "Tutti"}
                   </button>
                   <button
