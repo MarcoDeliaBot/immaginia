@@ -2330,6 +2330,7 @@ export const lv: Record<TranslationKey, string> = {
   "pro.beta.pill": "Drīzumā — vēl nav nopērkams",
   "pro.beta.avviso": "Maksas plāni vēl nav ieslēgti, tāpēc šodien neko nopirkt nevar. Šīs cenas saka, cik Pro maksās, nevis cik tas maksā tagad.",
   "pro.beta.cta": "Skatīt visus plānus",
+  "pro.elementoBloccato": "Pro elementu var rediģēt tikai ar aktīvu plānu",
   "ordine.titolo": "Apstipriniet pasūtījumu",
   "ordine.sottotitolo": "Pārbaudiet, ko pērkat. Neko no Jums neiekasēsim, kamēr neapstiprināsiet.",
   "ordine.cosa": "Ko Jūs pērkat",

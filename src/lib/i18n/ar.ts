@@ -556,6 +556,7 @@ export const ar: Record<TranslationKey, string> = {
   "pro.beta.pill": "قريبًا — غير متاح للشراء بعد",
   "pro.beta.avviso": "الخطط المدفوعة لم تُفعَّل بعد، لذا لا يمكن شراء أي شيء اليوم. هذه الأسعار تقول كم سيكلّف Pro، لا كم يكلّف الآن.",
   "pro.beta.cta": "اطّلع على جميع الخطط",
+  "pro.elementoBloccato": "عنصر Pro: يمكنك تعديله فقط مع اشتراك نشط",
   "account.profile": "الملف الشخصي",
   "account.subscription": "الاشتراك",
   "account.language": "اللغة",

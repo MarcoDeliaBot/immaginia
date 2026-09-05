@@ -2330,6 +2330,7 @@ export const et: Record<TranslationKey, string> = {
   "pro.beta.pill": "Varsti — veel ei saa osta",
   "pro.beta.avviso": "Tasulised paketid pole veel sisse lülitatud, nii et täna ei saa midagi osta. Need hinnad ütlevad, kui palju Pro maksma hakkab, mitte kui palju see praegu maksab.",
   "pro.beta.cta": "Vaata kõiki pakette",
+  "pro.elementoBloccato": "Pro-element: muuta saab seda ainud aktiivse plaaniga",
   "ordine.titolo": "Kinnita tellimus",
   "ordine.sottotitolo": "Vaata üle, mida ostad. Me ei võta sinult midagi enne, kui kinnitad.",
   "ordine.cosa": "Mida sa ostad",

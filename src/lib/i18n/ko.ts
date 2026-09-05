@@ -556,6 +556,7 @@ export const ko: Record<TranslationKey, string> = {
   "pro.beta.pill": "출시 예정 — 아직 구매할 수 없습니다",
   "pro.beta.avviso": "유료 요금제는 아직 켜지지 않아서 오늘은 아무것도 구매할 수 없습니다. 여기 있는 가격은 Pro가 앞으로 얼마일지를 말할 뿐, 지금의 가격이 아닙니다.",
   "pro.beta.cta": "모든 요금제 보기",
+  "pro.elementoBloccato": "Pro 요소는 활성 플랜에서만 편집할 수 있어요",
   "account.profile": "프로필",
   "account.subscription": "구독",
   "account.language": "언어",

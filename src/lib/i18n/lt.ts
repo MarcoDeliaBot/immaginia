@@ -2330,6 +2330,7 @@ export const lt: Record<TranslationKey, string> = {
   "pro.beta.pill": "Netrukus — dar neperkama",
   "pro.beta.avviso": "Mokami planai dar neįjungti, tad šiandien nieko nupirkti negalima. Šios kainos sako, kiek kainuos Pro, o ne kiek jis kainuoja dabar.",
   "pro.beta.cta": "Žiūrėk visus planus",
+  "pro.elementoBloccato": "Pro elementas: redaguoti galima tik turint aktyvų planą",
   "ordine.titolo": "Patvirtinkite užsakymą",
   "ordine.sottotitolo": "Peržiūrėkite, ką perkate. Kol nepatvirtinsite, nieko nenuskaičiuosime.",
   "ordine.cosa": "Ką perkate",

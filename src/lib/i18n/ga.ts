@@ -2330,6 +2330,7 @@ export const ga: Record<TranslationKey, string> = {
   "pro.beta.pill": "Go luath — ní féidir é a cheannach fós",
   "pro.beta.avviso": "Níl na pleananna íoctha lasta go fóill, mar sin ní féidir aon rud a cheannach inniu. Insíonn na praghsanna seo cé mhéad a chosnóidh Pro, ní cé mhéad a chosnaíonn sé anois.",
   "pro.beta.cta": "Féach ar na pleananna go léir",
+  "pro.elementoBloccato": "Eilimint Pro: is féidir é a chur in eagar ach le plean gníomhach",
   "ordine.titolo": "Deimhnigh an t-ordú",
   "ordine.sottotitolo": "Féach cad atá á cheannach agat. Ní ghearrfaimid aon rud ort go dtí go ndeimhneoidh tú.",
   "ordine.cosa": "Cad atá á cheannach agat",

@@ -2330,6 +2330,7 @@ export const is: Record<TranslationKey, string> = {
   "pro.beta.pill": "Væntanlegt — ekki hægt að kaupa enn",
   "pro.beta.avviso": "Greiddu áskriftirnar eru ekki komnar í gang, svo í dag er ekkert hægt að kaupa. Þetta verð segir hvað Pro mun kosta, ekki hvað það kostar núna.",
   "pro.beta.cta": "Sjáðu allar áskriftirnar",
+  "pro.elementoBloccato": "Pro-hlutur: aðeins hægt að breyta honum með virku áskriftarplan",
   "ordine.titolo": "Staðfestu pöntunina",
   "ordine.sottotitolo": "Farðu yfir hvað þú ert að kaupa. Við skuldfærum ekkert fyrr en þú staðfestir.",
   "ordine.cosa": "Hvað þú kaupir",

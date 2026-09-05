@@ -2330,6 +2330,7 @@ export const nl: Record<TranslationKey, string> = {
   "pro.beta.pill": "Binnenkort — nog niet te koop",
   "pro.beta.avviso": "De betaalde abonnementen staan nog niet aan: vandaag kun je niets kopen. Deze prijzen zeggen wat Pro gaat kosten, niet wat het nu kost.",
   "pro.beta.cta": "Bekijk alle abonnementen",
+  "pro.elementoBloccato": "Pro-element: alleen bewerkbaar met een actief abonnement",
   "ordine.titolo": "Bevestig je bestelling",
   "ordine.sottotitolo": "Controleer wat je koopt. Er wordt niets afgeschreven tot je bevestigt.",
   "ordine.cosa": "Wat je koopt",

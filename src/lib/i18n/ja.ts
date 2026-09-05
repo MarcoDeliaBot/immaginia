@@ -556,6 +556,7 @@ export const ja: Record<TranslationKey, string> = {
   "pro.beta.pill": "近日公開 — まだご購入いただけません",
   "pro.beta.avviso": "有料プランはまだ有効になっていないため、今日は何もご購入いただけません。ここに書かれているのは Pro がいくらになるかであって、今いくらかではありません。",
   "pro.beta.cta": "すべてのプランを見る",
+  "pro.elementoBloccato": "Pro要素はアクティブなプランでのみ編集できます",
   "account.profile": "プロフィール",
   "account.subscription": "サブスクリプション",
   "account.language": "言語",

@@ -2330,6 +2330,7 @@ export const hr: Record<TranslationKey, string> = {
   "pro.beta.pill": "Uskoro — još se ne može kupiti",
   "pro.beta.avviso": "Plaćeni planovi još nisu uključeni, pa se danas ne može ništa kupiti. Ove cijene govore koliko će Pro koštati, ne koliko košta sada.",
   "pro.beta.cta": "Pogledaj sve planove",
+  "pro.elementoBloccato": "Pro element: možete ga urediti samo s aktivnim planom",
   "ordine.titolo": "Potvrdite narudžbu",
   "ordine.sottotitolo": "Provjerite što kupujete. Ništa vam ne naplaćujemo dok ne potvrdite.",
   "ordine.cosa": "Što kupujete",

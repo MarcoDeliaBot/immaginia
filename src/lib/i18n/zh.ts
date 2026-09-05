@@ -556,6 +556,7 @@ export const zh: Record<TranslationKey, string> = {
   "pro.beta.pill": "即将推出——暂未开售",
   "pro.beta.avviso": "付费方案还没有开启，所以今天买不了任何东西。这些价格说的是 Pro 将来要多少钱，不是现在要多少钱。",
   "pro.beta.cta": "查看所有方案",
+  "pro.elementoBloccato": "Pro 元素：只有订阅有效时才能编辑",
   "account.profile": "个人资料",
   "account.subscription": "订阅",
   "account.language": "语言",

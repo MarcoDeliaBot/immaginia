@@ -2330,6 +2330,7 @@ export const hu: Record<TranslationKey, string> = {
   "pro.beta.pill": "Hamarosan — még nem vásárolható",
   "pro.beta.avviso": "A fizetős csomagok még nincsenek bekapcsolva, tehát ma semmit sem lehet megvenni. Ezek az árak azt mondják meg, mennyibe fog kerülni a Pro, nem azt, mennyibe kerül most.",
   "pro.beta.cta": "Nézd meg az összes csomagot",
+  "pro.elementoBloccato": "Pro elem: csak aktív csomaggal szerkeszthető",
   "ordine.titolo": "Erősítse meg a rendelést",
   "ordine.sottotitolo": "Ellenőrizze, mit vásárol. Semmit nem számítunk fel, amíg meg nem erősíti.",
   "ordine.cosa": "Mit vásárol",
