@@ -583,7 +583,9 @@ check("disabilitazioni ESLint", count(/eslint-disable/g), 50);
 check(
   "dimensione use-editor.ts",
   lines("src/features/editor/hooks/use-editor.ts"),
-  2_154,
+  // perché: decimo split — Raggruppa/separa+Blocca (#60) e' sceso in
+  // utils/editor-gruppi-blocco.ts (voce 292/293, incarico 197).
+  2_124,
   " righe",
 );
 check(
