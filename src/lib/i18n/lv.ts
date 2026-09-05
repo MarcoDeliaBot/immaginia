@@ -2908,4 +2908,5 @@ export const lv: Record<TranslationKey, string> = {
   "pro.etichetta": "Pro funkcija",
   "notFound.titolo": "Šī lapa neeksistē",
   "notFound.testo": "Saite var būt veca vai arī projektas tika atsaukts. Atgriezies sākumlapā un turpini radīt."
+  "a11y.font-size.aumenta": "Increase font size",  "a11y.font-size.diminuisci": "Decrease font size",  "a11y.video.pause": "Pause",  "a11y.video.play": "Play"
 };

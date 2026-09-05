@@ -2908,4 +2908,5 @@ export const bg: Record<TranslationKey, string> = {
   "pro.etichetta": "Функция Pro",
   "notFound.titolo": "Тази страница не съществува",
   "notFound.testo": "Връзката може да е остаряла или проектът е бил оттеглен. Върни се у началото и продължи да създаваш."
+  "a11y.font-size.aumenta": "Increase font size",  "a11y.font-size.diminuisci": "Decrease font size",  "a11y.video.pause": "Pause",  "a11y.video.play": "Play"
 };

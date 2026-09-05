@@ -2908,4 +2908,5 @@ export const sk: Record<TranslationKey, string> = {
   "pro.etichetta": "Funkcia Pro",
   "notFound.titolo": "Táto stránka neexistuje",
   "notFound.testo": "Odkaz môže byť starý alebo projekt bol stiahnutý. Vrať sa na domovskú stránku a tvor ďalej."
+  "a11y.font-size.aumenta": "Increase font size",  "a11y.font-size.diminuisci": "Decrease font size",  "a11y.video.pause": "Pause",  "a11y.video.play": "Play"
 };

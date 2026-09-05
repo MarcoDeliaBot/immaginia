@@ -2908,4 +2908,5 @@ export const ca: Record<TranslationKey, string> = {
   "pro.etichetta": "Funció Pro",
   "notFound.titolo": "Aquesta pàgina no existeix",
   "notFound.testo": "Pot ser que l'enllaç sigui vell o que el projecte s'hagi retirat. Torna a l'inici i continua creant."
+  "a11y.font-size.aumenta": "Increase font size",  "a11y.font-size.diminuisci": "Decrease font size",  "a11y.video.pause": "Pause",  "a11y.video.play": "Play"
 };

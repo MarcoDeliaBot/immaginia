@@ -414,4 +414,8 @@ export const en = {
   "pro.etichetta": "Pro feature",
   "notFound.titolo": "This page doesn't exist",
   "notFound.testo": "The link may be old, or the project may have been withdrawn. Head back home and keep creating."
+  "a11y.font-size.aumenta": "Increase font size",
+  "a11y.font-size.diminuisci": "Decrease font size",
+  "a11y.video.pause": "Pause",
+  "a11y.video.play": "Play"
 } as const;

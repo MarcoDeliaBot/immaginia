@@ -2908,4 +2908,5 @@ export const hu: Record<TranslationKey, string> = {
   "pro.etichetta": "Pro funkció",
   "notFound.titolo": "Ez az oldal nem létezik",
   "notFound.testo": "Lehet, hogy a link régi, vagy a projektet visszavonták. Térj vissza a kezdőlapra és alkoss tovább."
+  "a11y.font-size.aumenta": "Increase font size",  "a11y.font-size.diminuisci": "Decrease font size",  "a11y.video.pause": "Pause",  "a11y.video.play": "Play"
 };

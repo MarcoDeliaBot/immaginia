@@ -2908,4 +2908,5 @@ export const sl: Record<TranslationKey, string> = {
   "pro.etichetta": "Funkcija Pro",
   "notFound.titolo": "Ta stran ne obstaja",
   "notFound.testo": "Povezava je morda stara, ali je projekt umaknjen — vrni se domov in ustvarjaj naprej."
+  "a11y.font-size.aumenta": "Increase font size",  "a11y.font-size.diminuisci": "Decrease font size",  "a11y.video.pause": "Pause",  "a11y.video.play": "Play"
 };

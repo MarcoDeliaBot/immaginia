@@ -2908,4 +2908,5 @@ export const ga: Record<TranslationKey, string> = {
   "pro.etichetta": "Gné Pro",
   "notFound.titolo": "Níl an leathanach seo ann",
   "notFound.testo": "B'fhéidir go bhfuil an nasc sean, nó go raibh an tionscadal tarraingthe siar. Filler ar an leathanach baile agus cruthaigh ar aghaidh."
+  "a11y.font-size.aumenta": "Increase font size",  "a11y.font-size.diminuisci": "Decrease font size",  "a11y.video.pause": "Pause",  "a11y.video.play": "Play"
 };

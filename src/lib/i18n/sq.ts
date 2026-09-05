@@ -2905,4 +2905,5 @@ export const sq: Record<TranslationKey, string> = {
   "pro.etichetta": "Funksioni Pro",
   "notFound.titolo": "Kjo faqe nuk ekziston",
   "notFound.testo": "Lidhja mund të jetë e vjetër ose projekti është tërhequr. Kthehu te faqja kryesore dhe vazhdo të krijoresh."
+  "a11y.font-size.aumenta": "Increase font size",  "a11y.font-size.diminuisci": "Decrease font size",  "a11y.video.pause": "Pause",  "a11y.video.play": "Play"
 };

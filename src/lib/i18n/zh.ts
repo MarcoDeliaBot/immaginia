@@ -2915,4 +2915,5 @@ export const zh: Record<TranslationKey, string> = {
   "pro.etichetta": "Pro 功能",
   "notFound.titolo": "此页面不存在",
   "notFound.testo": "链接可能已过期，或项目已被撤回。回到首页，继续创作。"
+  "a11y.font-size.aumenta": "Increase font size",  "a11y.font-size.diminuisci": "Decrease font size",  "a11y.video.pause": "Pause",  "a11y.video.play": "Play"
 };

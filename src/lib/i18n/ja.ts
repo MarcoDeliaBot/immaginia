@@ -2915,4 +2915,5 @@ export const ja: Record<TranslationKey, string> = {
   "pro.etichetta": "Pro機能",
   "notFound.titolo": "このページは存在しません",
   "notFound.testo": "リンクが古いか、プロジェクトが取り下げられた可能性があります。ホームに戻って作成を続けてください。"
+  "a11y.font-size.aumenta": "Increase font size",  "a11y.font-size.diminuisci": "Decrease font size",  "a11y.video.pause": "Pause",  "a11y.video.play": "Play"
 };

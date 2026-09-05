@@ -2908,4 +2908,5 @@ export const el: Record<TranslationKey, string> = {
   "pro.etichetta": "Λειτουργία Pro",
   "notFound.titolo": "Αυτή η σελίδα δεν υπάρχει",
   "notFound.testo": "Μπορεί ο σύνδεσμος να είναι παλιός ή το project να έχει αποσυρθεί. Γύρνα στην αρχική και συνέχισε να δημιουργείς."
+  "a11y.font-size.aumenta": "Increase font size",  "a11y.font-size.diminuisci": "Decrease font size",  "a11y.video.pause": "Pause",  "a11y.video.play": "Play"
 };

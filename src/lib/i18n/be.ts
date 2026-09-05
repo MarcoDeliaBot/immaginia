@@ -2908,4 +2908,5 @@ export const be: Record<TranslationKey, string> = {
   "pro.etichetta": "Функцыя Pro",
   "notFound.titolo": "Гэтай старонкі не існуе",
   "notFound.testo": "Спасылка можа быць старой, або праект адклікалі. Вяртайся на галоўную і стварай далей."
+  "a11y.font-size.aumenta": "Increase font size",  "a11y.font-size.diminuisci": "Decrease font size",  "a11y.video.pause": "Pause",  "a11y.video.play": "Play"
 };

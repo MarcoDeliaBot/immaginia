@@ -2908,4 +2908,5 @@ export const no: Record<TranslationKey, string> = {
   "pro.etichetta": "Pro-funksjon",
   "notFound.titolo": "Denne siden finnes ikke",
   "notFound.testo": "Koblingen kan være gammel, eller prosjektet kan være trukket tilbake. Gå til forsiden og fortsett å skape."
+  "a11y.font-size.aumenta": "Increase font size",  "a11y.font-size.diminuisci": "Decrease font size",  "a11y.video.pause": "Pause",  "a11y.video.play": "Play"
 };

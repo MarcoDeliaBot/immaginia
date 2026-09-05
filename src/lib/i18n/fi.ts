@@ -2908,4 +2908,5 @@ export const fi: Record<TranslationKey, string> = {
   "pro.etichetta": "Pro-ominaisuus",
   "notFound.titolo": "Tätä sivua ei ole olemassa",
   "notFound.testo": "Linkki voi olla vanha tai projekti on vedetty pois. Palaa etusivulle ja jatka luomista."
+  "a11y.font-size.aumenta": "Increase font size",  "a11y.font-size.diminuisci": "Decrease font size",  "a11y.video.pause": "Pause",  "a11y.video.play": "Play"
 };

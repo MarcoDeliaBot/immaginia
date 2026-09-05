@@ -2908,4 +2908,5 @@ export const sv: Record<TranslationKey, string> = {
   "pro.etichetta": "Pro-funktion",
   "notFound.titolo": "Den här sidan finns inte",
   "notFound.testo": "Länken kan vara gammal, eller så har projektet dragits tillbaka. Gå till startsidan och fortsätt skapa."
+  "a11y.font-size.aumenta": "Increase font size",  "a11y.font-size.diminuisci": "Decrease font size",  "a11y.video.pause": "Pause",  "a11y.video.play": "Play"
 };

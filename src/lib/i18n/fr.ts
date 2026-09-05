@@ -2905,4 +2905,5 @@ export const fr: Record<TranslationKey, string> = {
   "pro.etichetta": "Fonction Pro",
   "notFound.titolo": "Cette page n'existe pas",
   "notFound.testo": "Le lien est peut-être ancien, ou le projet a été retiré. Retourne à l'accueil et continue à créer."
+  "a11y.font-size.aumenta": "Increase font size",  "a11y.font-size.diminuisci": "Decrease font size",  "a11y.video.pause": "Pause",  "a11y.video.play": "Play"
 };

@@ -2908,4 +2908,5 @@ export const uk: Record<TranslationKey, string> = {
   "pro.etichetta": "Функція Pro",
   "notFound.titolo": "Цієї сторінки не існує",
   "notFound.testo": "Посилання може бути старим, або проєкт відкликали. Повернися на головну і продовжуй створювати."
+  "a11y.font-size.aumenta": "Increase font size",  "a11y.font-size.diminuisci": "Decrease font size",  "a11y.video.pause": "Pause",  "a11y.video.play": "Play"
 };

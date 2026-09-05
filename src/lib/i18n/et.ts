@@ -2908,4 +2908,5 @@ export const et: Record<TranslationKey, string> = {
   "pro.etichetta": "Pro-funktsioon",
   "notFound.titolo": "Seda lehte pole olemas",
   "notFound.testo": "Link võib olla vana või projekt on tagasi võetud. Mine avalehele ja jätka loomist."
+  "a11y.font-size.aumenta": "Increase font size",  "a11y.font-size.diminuisci": "Decrease font size",  "a11y.video.pause": "Pause",  "a11y.video.play": "Play"
 };

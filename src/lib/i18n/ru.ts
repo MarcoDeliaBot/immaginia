@@ -2905,4 +2905,5 @@ export const ru: Record<TranslationKey, string> = {
   "pro.etichetta": "Функция Pro",
   "notFound.titolo": "Этой страницы не существует",
   "notFound.testo": "Ссылка может быть старой, или проект отозвали. Вернись на главную и продолжай создавать."
+  "a11y.font-size.aumenta": "Increase font size",  "a11y.font-size.diminuisci": "Decrease font size",  "a11y.video.pause": "Pause",  "a11y.video.play": "Play"
 };

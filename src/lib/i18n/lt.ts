@@ -2908,4 +2908,5 @@ export const lt: Record<TranslationKey, string> = {
   "pro.etichetta": "Pro funkcija",
   "notFound.titolo": "Šis puslapis neegzistuoja",
   "notFound.testo": "Nuoroda gali būti sena arba projektas buvo atšauktas. Grįžk į pradžią ir kurti toliau."
+  "a11y.font-size.aumenta": "Increase font size",  "a11y.font-size.diminuisci": "Decrease font size",  "a11y.video.pause": "Pause",  "a11y.video.play": "Play"
 };

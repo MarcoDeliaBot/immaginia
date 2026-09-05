@@ -2908,4 +2908,5 @@ export const mt: Record<TranslationKey, string> = {
   "pro.etichetta": "Karatteristika Pro",
   "notFound.titolo": "Din il-paġna ma teżistix",
   "notFound.testo": "Jista' jkun li l-link qadim, jew il-proġett ġie rtirat. Mur lura għall-ewwel paġna u kompli oħloq."
+  "a11y.font-size.aumenta": "Increase font size",  "a11y.font-size.diminuisci": "Decrease font size",  "a11y.video.pause": "Pause",  "a11y.video.play": "Play"
 };

@@ -2908,4 +2908,5 @@ export const ro: Record<TranslationKey, string> = {
   "pro.etichetta": "Funcție Pro",
   "notFound.titolo": "Această pagină nu există",
   "notFound.testo": "Linkul poate fi vechi sau proiectul a fost retras. Înapoi la pagina principală și continuă să creezi."
+  "a11y.font-size.aumenta": "Increase font size",  "a11y.font-size.diminuisci": "Decrease font size",  "a11y.video.pause": "Pause",  "a11y.video.play": "Play"
 };

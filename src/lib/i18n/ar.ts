@@ -2915,4 +2915,5 @@ export const ar: Record<TranslationKey, string> = {
   "pro.etichetta": "ميزة Pro",
   "notFound.titolo": "هذه الصفحة غير موجودة",
   "notFound.testo": "قد يكون الرابط قديماً أو تم سحب المشروع. عُد إلى الصفحة الرئيسية وتابع الإنشاء."
+  "a11y.font-size.aumenta": "Increase font size",  "a11y.font-size.diminuisci": "Decrease font size",  "a11y.video.pause": "Pause",  "a11y.video.play": "Play"
 };
