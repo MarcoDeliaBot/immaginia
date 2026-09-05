@@ -27,7 +27,7 @@ import { VistaGenerazioni, righeDaEsito } from "./vista";
 
 export const metadata = { title: "Generazioni · Console admin" };
 
-export const RIGHE_MASSIME = 100;
+import { RIGHE_MASSIME } from "./generazioni-limiti";
 
 const RUOLI_AMMESSI = new Set(["admin", "superuser"]);
 

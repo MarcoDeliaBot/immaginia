@@ -29,7 +29,11 @@ test('194: i numeri della ricevuta si ricalcolano dal JSON dei padri', () => {
   const saved = JSON.parse(fs.readFileSync(path.join(ROOT, 'docs/migratore-194/mappa.json'), 'utf8'));
   const multiple = saved.ownership.filter((o: { multiple: boolean }) => o.multiple).length;
   assert.equal(multiple, map.measures.multipleIncludingSchema);
-  assert.deepEqual(saved.measures, map.measures);
+  // ⚠️ I percorsi dei file si normalizzano: su Windows il ricalcolo produce
+  // separatori \ e il confronto sarebbe rosso per piattaforma, non per numeri.
+  const pianifica = (m: { measures: unknown }) =>
+    JSON.parse(JSON.stringify(m.measures).replace(/\\/g, '/'));
+  assert.deepEqual(pianifica(saved), pianifica(map));
   const doc = fs.readFileSync(path.join(ROOT, 'docs/MIGRATORE-CANONICO-MAPPA.md'), 'utf8');
   assert.ok(doc.includes(`<!-- padri-multipli:${multiple} -->`));
 });

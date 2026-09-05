@@ -215,7 +215,14 @@ test('194: ALTER incompatibile provato prima sul banco, zero chiamate batch al b
     fs.mkdirSync(root);
     for (const name of ['drizzle']) fs.cpSync(path.join(ROOT, name), path.join(root, name), { recursive: true });
     for (const name of ['src', 'node_modules', 'scripts']) fs.symlinkSync(path.join(ROOT, name), path.join(root, name), 'junction');
-    for (const name of ['package.json', 'tsconfig.json', '.git']) fs.copyFileSync(path.join(ROOT, name), path.join(root, name));
+    // ⚠️ .git può essere un FILE (worktree, come sul box) o una DIRECTORY
+    // (clone pieno, come su Windows): la copia si adegua, altrimenti il
+    // sandbox è rosso per piattaforma e non per difetto.
+    for (const name of ['package.json', 'tsconfig.json', '.git']) {
+      const sorgente = path.join(ROOT, name);
+      if (fs.statSync(sorgente).isDirectory()) fs.cpSync(sorgente, path.join(root, name), { recursive: true });
+      else fs.copyFileSync(sorgente, path.join(root, name));
+    }
     const migrations = migrazioni(ROOT);
     await f.db.exec(`CREATE SCHEMA drizzle; CREATE TABLE ${JOURNAL} (id serial PRIMARY KEY, hash text NOT NULL, created_at bigint)`);
     for (const m of migrations.slice(0, 6)) {

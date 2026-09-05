@@ -92,7 +92,6 @@ import {
 } from "@/features/editor/utils/watermark";
 // Helper puri estratti (Marco 23/7: "spezzare i moduli giganti").
 import {
-  setupRotationControl,
   isStyledLine,
   recolorStyledLine,
   getStyledLineColor,
@@ -120,27 +119,9 @@ import { createShapeFactories } from "@/features/editor/utils/editor-shape-facto
 import { indirizzoInterno, jsonConIndirizziInterni } from "@/lib/storage/indirizzo-interno";
 import { usePaywall } from "@/features/subscriptions/hooks/use-paywall";
 import { applicaVincoliPro } from "@/features/editor/utils/elementi-pro";
+import { fireCanvasEvent, type FilterMark } from "@/features/editor/utils/editor-object-helpers";
 
 
-// I control di rotazione, gli helper del colore delle linee stilizzate e la
-// ricostruzione della catena filtri immagine vivono ora in
-// utils/editor-object-helpers.ts (Marco 23/7). Il setup del controllo di
-// rotazione va eseguito una volta al caricamento del modulo (è idempotente).
-setupRotationControl();
-
-// ── Marcatori nostri sugli oggetti Fabric (26/7, sesto split) ──
-// Erano letti con `as any` sparsi: tre tipi qui valgono più di venti
-// asserzioni là, perché dicono anche *che cosa* significano quei campi.
-type FilterMark = fabric.Object & { filterName?: string };
-
-/**
- * Eventi nostri sul canvas. Fabric tipizza solo i suoi, e ogni `fire` di un
- * evento personalizzato richiedeva un `as any`: qui l'asserzione è **una**, e
- * ha un nome che spiega perché serve.
- */
-const fireCanvasEvent = (canvas: fabric.Canvas, name: string) => {
-  (canvas.fire as (event: string) => void)(name);
-};
 
 const buildEditor = ({
   puoAprire,

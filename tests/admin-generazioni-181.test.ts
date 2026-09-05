@@ -107,5 +107,11 @@ test("la pagina è guardata: sessione e ruolo admin/superuser prima della query"
 test("la lettura è ordinata e limitata", () => {
   assert.match(pagina, /ORDER BY g\."createdAt" DESC/);
   assert.match(pagina, /LIMIT \$\{RIGHE_MASSIME\}/);
-  assert.match(pagina, /RIGHE_MASSIME = 100/);
+  // ⚠️ Il tetto vive in generazioni-limiti.ts: i file page di Next non
+  // ammettono esportazioni arbitrarie (la cura della fusione, 5/9).
+  const limiti = readFileSync(
+    join(QUI, "../src/app/admin/generazioni/generazioni-limiti.ts"),
+    "utf8",
+  ).replace(/\r\n/g, "\n");
+  assert.match(limiti, /RIGHE_MASSIME = 100/);
 });

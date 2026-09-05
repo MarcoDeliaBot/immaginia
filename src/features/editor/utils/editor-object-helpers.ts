@@ -183,3 +183,21 @@ export const rebuildImageFilters = (image: fabric.Image) => {
   costruisciCatenaFiltri(image);
   image.applyFilters();
 };
+
+// ── Marcatori nostri sugli oggetti Fabric (26/7, sesto split) ──
+// Erano letti con asserzioni alla cieca sparse: tre tipi qui valgono più di venti
+// asserzioni là, perché dicono anche *che cosa* significano quei campi.
+export type FilterMark = fabric.Object & { filterName?: string };
+
+/**
+ * Eventi nostri sul canvas. Fabric tipizza solo i suoi, e ogni `fire` di un
+ * evento personalizzato richiedeva un cast: qui l'asserzione è **una**, e
+ * ha un nome che spiega perché serve.
+ */
+export const fireCanvasEvent = (canvas: fabric.Canvas, name: string) => {
+  (canvas.fire as (event: string) => void)(name);
+};
+
+// Il setup del controllo di rotazione va eseguito una volta al caricamento
+// del modulo (è idempotente): lo fa il modulo stesso, al suo import.
+setupRotationControl();
