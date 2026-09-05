@@ -2956,5 +2956,12 @@ export const eu: Record<TranslationKey, string> = {
   "trova.bottoneSostituisci": "Ordezkatu",
   "trova.bottoneTutto": "Ordezkatu dena",
   "trova.nessuna": "Ez dago bat etortzerik",
-  "trova.risultato": "{n} ordezkapen {m} orrialdetan"
+  "trova.risultato": "{n} ordezkapen {m} orrialdetan",
+  "libro.titolo": "Partekatutako liburua",
+  "libro.ruolo": "Rolua",
+  "libro.titoloPagina": "Orriaren izenburua",
+  "libro.testoPagina": "Orriaren testua",
+  "libro.operazioni": "Eragiketak",
+  "libro.sondaggio": "Inkesta",
+  "libro.nonPuoiScrivere": "Zure rolak ezin du eremu hau idatzi.",
 };

@@ -2956,5 +2956,12 @@ export const el: Record<TranslationKey, string> = {
   "trova.bottoneSostituisci": "Αντικατάσταση",
   "trova.bottoneTutto": "Αντικατάσταση όλων",
   "trova.nessuna": "Καμία αντιστοιχία",
-  "trova.risultato": "{n} αντικαταστάσεις σε {m} σελίδες"
+  "trova.risultato": "{n} αντικαταστάσεις σε {m} σελίδες",
+  "libro.titolo": "Κοινό βιβλίο",
+  "libro.ruolo": "Ρόλος",
+  "libro.titoloPagina": "Τίτλος σελίδας",
+  "libro.testoPagina": "Κείμενο σελίδας",
+  "libro.operazioni": "Λειτουργίες",
+  "libro.sondaggio": "Ερωτηματολόγηση",
+  "libro.nonPuoiScrivere": "Ο ρόλος σου δεν μπορεί να γράψει αυτό το πεδίο.",
 };

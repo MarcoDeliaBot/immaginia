@@ -2956,5 +2956,12 @@ export const ga: Record<TranslationKey, string> = {
   "trova.bottoneSostituisci": "Athraigh",
   "trova.bottoneTutto": "Athraigh gach rud",
   "trova.nessuna": "Gan meaitseáil",
-  "trova.risultato": "{n} athrú i {m} leathanach"
+  "trova.risultato": "{n} athrú i {m} leathanach",
+  "libro.titolo": "Leabhar roinnte",
+  "libro.ruolo": "Ról",
+  "libro.titoloPagina": "Teideal an leathanaigh",
+  "libro.testoPagina": "Téacs an leathanaigh",
+  "libro.operazioni": "Oibríochtaí",
+  "libro.sondaggio": "Ollscrúdú",
+  "libro.nonPuoiScrivere": "Ní féidir le do ról an réimse seo a scríobh.",
 };

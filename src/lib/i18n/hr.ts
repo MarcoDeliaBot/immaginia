@@ -2956,5 +2956,12 @@ export const hr: Record<TranslationKey, string> = {
   "trova.bottoneSostituisci": "Zamijeni",
   "trova.bottoneTutto": "Zamijeni sve",
   "trova.nessuna": "Nema podudaranja",
-  "trova.risultato": "{n} zamjena na {m} stranica"
+  "trova.risultato": "{n} zamjena na {m} stranica",
+  "libro.titolo": "Dijeljena knjiga",
+  "libro.ruolo": "Uloga",
+  "libro.titoloPagina": "Naslov stranice",
+  "libro.testoPagina": "Tekst stranice",
+  "libro.operazioni": "Operacije",
+  "libro.sondaggio": "Ispitivanje",
+  "libro.nonPuoiScrivere": "Tvoja uloga ne može pisati ovo polje.",
 };

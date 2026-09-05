@@ -2956,5 +2956,12 @@ export const lt: Record<TranslationKey, string> = {
   "trova.bottoneSostituisci": "Pakeisti",
   "trova.bottoneTutto": "Pakeisti viską",
   "trova.nessuna": "Atitikmenų nėra",
-  "trova.risultato": "{n} pakeitimai {m} puslapiuose"
+  "trova.risultato": "{n} pakeitimai {m} puslapiuose",
+  "libro.titolo": "Bendrinė knyga",
+  "libro.ruolo": "Vaidmuo",
+  "libro.titoloPagina": "Puslapio antraštė",
+  "libro.testoPagina": "Puslapio tekstas",
+  "libro.operazioni": "Operacijos",
+  "libro.sondaggio": "Apklausa",
+  "libro.nonPuoiScrivere": "Tavo vaidmuo negali rašyti šio lauko.",
 };

@@ -2956,5 +2956,12 @@ export const hu: Record<TranslationKey, string> = {
   "trova.bottoneSostituisci": "Csere",
   "trova.bottoneTutto": "Összes cseréje",
   "trova.nessuna": "Nincs találat",
-  "trova.risultato": "{n} csere {m} oldalon"
+  "trova.risultato": "{n} csere {m} oldalon",
+  "libro.titolo": "Közös könyv",
+  "libro.ruolo": "Szerep",
+  "libro.titoloPagina": "Oldal címe",
+  "libro.testoPagina": "Oldal szövege",
+  "libro.operazioni": "Műveletek",
+  "libro.sondaggio": "Lekérdezés",
+  "libro.nonPuoiScrivere": "A szereped nem írhatja ezt a mezőt.",
 };

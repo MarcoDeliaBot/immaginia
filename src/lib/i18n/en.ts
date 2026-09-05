@@ -462,5 +462,12 @@ export const en = {
   "trova.bottoneSostituisci": "Replace",
   "trova.bottoneTutto": "Replace all",
   "trova.nessuna": "No matches",
-  "trova.risultato": "{n} replacements in {m} pages"
+  "trova.risultato": "{n} replacements in {m} pages",
+  "libro.titolo": "Shared book",
+  "libro.ruolo": "Role",
+  "libro.titoloPagina": "Page title",
+  "libro.testoPagina": "Page text",
+  "libro.operazioni": "Operations",
+  "libro.sondaggio": "Polling",
+  "libro.nonPuoiScrivere": "Your role can't write this field.",
 } as const;

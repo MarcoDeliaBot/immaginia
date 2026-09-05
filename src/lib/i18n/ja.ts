@@ -2963,5 +2963,12 @@ export const ja: Record<TranslationKey, string> = {
   "trova.bottoneSostituisci": "置換",
   "trova.bottoneTutto": "すべて置換",
   "trova.nessuna": "一致なし",
-  "trova.risultato": "{n} 件を {m} ページで置換しました"
+  "trova.risultato": "{n} 件を {m} ページで置換しました",
+  "libro.titolo": "共有ブック",
+  "libro.ruolo": "役割",
+  "libro.titoloPagina": "ページのタイトル",
+  "libro.testoPagina": "ページのテキスト",
+  "libro.operazioni": "操作数",
+  "libro.sondaggio": "ポーリング",
+  "libro.nonPuoiScrivere": "あなたの役割ではこのフィールドを書き込めません。",
 };

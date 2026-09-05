@@ -2956,5 +2956,12 @@ export const pl: Record<TranslationKey, string> = {
   "trova.bottoneSostituisci": "Zamień",
   "trova.bottoneTutto": "Zamień wszystko",
   "trova.nessuna": "Brak dopasowań",
-  "trova.risultato": "{n} zamian na {m} stronach"
+  "trova.risultato": "{n} zamian na {m} stronach",
+  "libro.titolo": "Wspólna książka",
+  "libro.ruolo": "Rola",
+  "libro.titoloPagina": "Tytuł strony",
+  "libro.testoPagina": "Tekst strony",
+  "libro.operazioni": "Operacje",
+  "libro.sondaggio": "Odpytywanie",
+  "libro.nonPuoiScrivere": "Twoja rola nie może zapisać tego pola.",
 };

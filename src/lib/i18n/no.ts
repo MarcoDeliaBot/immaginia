@@ -2956,5 +2956,12 @@ export const no: Record<TranslationKey, string> = {
   "trova.bottoneSostituisci": "Erstatt",
   "trova.bottoneTutto": "Erstatt alle",
   "trova.nessuna": "Ingen treff",
-  "trova.risultato": "{n} erstatninger på {m} sider"
+  "trova.risultato": "{n} erstatninger på {m} sider",
+  "libro.titolo": "Delt bok",
+  "libro.ruolo": "Rolle",
+  "libro.titoloPagina": "Sidetittel",
+  "libro.testoPagina": "Sidetekst",
+  "libro.operazioni": "Operasjoner",
+  "libro.sondaggio": "Periodisk henting",
+  "libro.nonPuoiScrivere": "Rollen din kan ikke skrive dette feltet.",
 };

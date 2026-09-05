@@ -2956,5 +2956,12 @@ export const nl: Record<TranslationKey, string> = {
   "trova.bottoneSostituisci": "Vervangen",
   "trova.bottoneTutto": "Alles vervangen",
   "trova.nessuna": "Geen overeenkomsten",
-  "trova.risultato": "{n} vervangingen op {m} pagina's"
+  "trova.risultato": "{n} vervangingen op {m} pagina's",
+  "libro.titolo": "Gedeeld boek",
+  "libro.ruolo": "Rol",
+  "libro.titoloPagina": "Paginatitel",
+  "libro.testoPagina": "Paginatekst",
+  "libro.operazioni": "Bewerkingen",
+  "libro.sondaggio": "Periodieke opvraag",
+  "libro.nonPuoiScrivere": "Jouw rol mag dit veld niet schrijven.",
 };

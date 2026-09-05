@@ -2963,5 +2963,12 @@ export const zh: Record<TranslationKey, string> = {
   "trova.bottoneSostituisci": "替换",
   "trova.bottoneTutto": "全部替换",
   "trova.nessuna": "没有找到匹配项",
-  "trova.risultato": "在 {m} 个页面中替换了 {n} 处"
+  "trova.risultato": "在 {m} 个页面中替换了 {n} 处",
+  "libro.titolo": "共享图书",
+  "libro.ruolo": "角色",
+  "libro.titoloPagina": "页面标题",
+  "libro.testoPagina": "页面文本",
+  "libro.operazioni": "操作数",
+  "libro.sondaggio": "轮询",
+  "libro.nonPuoiScrivere": "你的角色无法写入此字段。",
 };

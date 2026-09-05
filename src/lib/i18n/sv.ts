@@ -2956,5 +2956,12 @@ export const sv: Record<TranslationKey, string> = {
   "trova.bottoneSostituisci": "Ersätt",
   "trova.bottoneTutto": "Ersätt alla",
   "trova.nessuna": "Inga träffar",
-  "trova.risultato": "{n} ersättningar på {m} sidor"
+  "trova.risultato": "{n} ersättningar på {m} sidor",
+  "libro.titolo": "Delad bok",
+  "libro.ruolo": "Roll",
+  "libro.titoloPagina": "Sidtitel",
+  "libro.testoPagina": "Sidtext",
+  "libro.operazioni": "Operationer",
+  "libro.sondaggio": "Pollning",
+  "libro.nonPuoiScrivere": "Din roll får inte skriva detta fält.",
 };

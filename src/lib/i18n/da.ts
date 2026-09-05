@@ -2956,5 +2956,12 @@ export const da: Record<TranslationKey, string> = {
   "trova.bottoneSostituisci": "Erstat",
   "trova.bottoneTutto": "Erstat alle",
   "trova.nessuna": "Ingen matches",
-  "trova.risultato": "{n} erstatninger på {m} sider"
+  "trova.risultato": "{n} erstatninger på {m} sider",
+  "libro.titolo": "Delt bog",
+  "libro.ruolo": "Rolle",
+  "libro.titoloPagina": "Sidetitel",
+  "libro.testoPagina": "Sidetekst",
+  "libro.operazioni": "Handlinger",
+  "libro.sondaggio": "Regelmæssig opdatering",
+  "libro.nonPuoiScrivere": "Din rolle må ikke skrive dette felt.",
 };

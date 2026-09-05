@@ -2956,5 +2956,12 @@ export const mt: Record<TranslationKey, string> = {
   "trova.bottoneSostituisci": "Biddel",
   "trova.bottoneTutto": "Biddel kollox",
   "trova.nessuna": "L-ebda tqabbil",
-  "trova.risultato": "{n} tbidliet f'{m} paġni"
+  "trova.risultato": "{n} tbidliet f'{m} paġni",
+  "libro.titolo": "Ktieb kondiviż",
+  "libro.ruolo": "Rwol",
+  "libro.titoloPagina": "Titlu tal-paġna",
+  "libro.testoPagina": "Test tal-paġna",
+  "libro.operazioni": "Operazzjonijiet",
+  "libro.sondaggio": "Stħarriġ",
+  "libro.nonPuoiScrivere": "Ir-rwol tiegħek ma jistax jikteb dan il-qasam.",
 };

@@ -2956,5 +2956,12 @@ export const et: Record<TranslationKey, string> = {
   "trova.bottoneSostituisci": "Asenda",
   "trova.bottoneTutto": "Asenda kõik",
   "trova.nessuna": "Vasteid ei leitud",
-  "trova.risultato": "{n} asendust {m} lehel"
+  "trova.risultato": "{n} asendust {m} lehel",
+  "libro.titolo": "Jagatud raamat",
+  "libro.ruolo": "Roll",
+  "libro.titoloPagina": "Lehe pealkiri",
+  "libro.testoPagina": "Lehe tekst",
+  "libro.operazioni": "Toimingud",
+  "libro.sondaggio": "Küsitlus",
+  "libro.nonPuoiScrivere": "Sinu roll ei saa seda välja kirjutada.",
 };

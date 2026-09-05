@@ -2956,5 +2956,12 @@ export const be: Record<TranslationKey, string> = {
   "trova.bottoneSostituisci": "Замяніць",
   "trova.bottoneTutto": "Замяніць усё",
   "trova.nessuna": "Супадзенняў няма",
-  "trova.risultato": "{n} замен на {m} старонках"
+  "trova.risultato": "{n} замен на {m} старонках",
+  "libro.titolo": "Сумесная кніга",
+  "libro.ruolo": "Роля",
+  "libro.titoloPagina": "Загаловак старонкі",
+  "libro.testoPagina": "Тэкст старонкі",
+  "libro.operazioni": "Аперацыі",
+  "libro.sondaggio": "Апытванне",
+  "libro.nonPuoiScrivere": "Ваша роля не можа пісаць гэта поле.",
 };

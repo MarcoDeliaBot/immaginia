@@ -2956,5 +2956,12 @@ export const is: Record<TranslationKey, string> = {
   "trova.bottoneSostituisci": "Skipta út",
   "trova.bottoneTutto": "Skipta út öllu",
   "trova.nessuna": "Engar niðurstöður",
-  "trova.risultato": "{n} skiptingar á {m} síðum"
+  "trova.risultato": "{n} skiptingar á {m} síðum",
+  "libro.titolo": "Sameiginleg bók",
+  "libro.ruolo": "Hlutverk",
+  "libro.titoloPagina": "Fyrirsögn síðu",
+  "libro.testoPagina": "Texti síðu",
+  "libro.operazioni": "Aðgerðir",
+  "libro.sondaggio": "Könnun",
+  "libro.nonPuoiScrivere": "Hlutverk þitt má ekki skrifa þennan reit.",
 };

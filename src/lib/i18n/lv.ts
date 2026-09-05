@@ -2956,5 +2956,12 @@ export const lv: Record<TranslationKey, string> = {
   "trova.bottoneSostituisci": "Aizstāt",
   "trova.bottoneTutto": "Aizstāt visu",
   "trova.nessuna": "Nav atbilstību",
-  "trova.risultato": "{n} aizstāšanas {m} lapās"
+  "trova.risultato": "{n} aizstāšanas {m} lapās",
+  "libro.titolo": "Kopīgota grāmata",
+  "libro.ruolo": "Loma",
+  "libro.titoloPagina": "Lapas virsraksts",
+  "libro.testoPagina": "Lapas teksts",
+  "libro.operazioni": "Darbības",
+  "libro.sondaggio": "Aptauja",
+  "libro.nonPuoiScrivere": "Tava loma nevar rakstīt šo lauku.",
 };

@@ -2956,5 +2956,12 @@ export const de: Record<TranslationKey, string> = {
   "trova.bottoneSostituisci": "Ersetzen",
   "trova.bottoneTutto": "Alle ersetzen",
   "trova.nessuna": "Keine Treffer",
-  "trova.risultato": "{n} Ersetzungen auf {m} Seiten"
+  "trova.risultato": "{n} Ersetzungen auf {m} Seiten",
+  "libro.titolo": "Gemeinsames Buch",
+  "libro.ruolo": "Rolle",
+  "libro.titoloPagina": "Seitentitel",
+  "libro.testoPagina": "Seitentext",
+  "libro.operazioni": "Operationen",
+  "libro.sondaggio": "Abfrage",
+  "libro.nonPuoiScrivere": "Deine Rolle darf dieses Feld nicht schreiben.",
 };

@@ -2956,5 +2956,12 @@ export const ro: Record<TranslationKey, string> = {
   "trova.bottoneSostituisci": "Înlocuiește",
   "trova.bottoneTutto": "Înlocuiește tot",
   "trova.nessuna": "Nicio potrivire",
-  "trova.risultato": "{n} înlocuiri în {m} pagini"
+  "trova.risultato": "{n} înlocuiri în {m} pagini",
+  "libro.titolo": "Carte partajată",
+  "libro.ruolo": "Rol",
+  "libro.titoloPagina": "Titlul paginii",
+  "libro.testoPagina": "Textul paginii",
+  "libro.operazioni": "Operațiuni",
+  "libro.sondaggio": "Sondare",
+  "libro.nonPuoiScrivere": "Rolul tău nu poate scrie acest câmp.",
 };

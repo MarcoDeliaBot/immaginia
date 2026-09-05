@@ -2963,5 +2963,12 @@ export const ar: Record<TranslationKey, string> = {
   "trova.bottoneSostituisci": "استبدال",
   "trova.bottoneTutto": "استبدال الكل",
   "trova.nessuna": "لا توجد مطابقات",
-  "trova.risultato": "{n} استبدالات في {m} صفحات"
+  "trova.risultato": "{n} استبدالات في {m} صفحات",
+  "libro.titolo": "كتاب مشترك",
+  "libro.ruolo": "الدور",
+  "libro.titoloPagina": "عنوان الصفحة",
+  "libro.testoPagina": "نص الصفحة",
+  "libro.operazioni": "العمليات",
+  "libro.sondaggio": "استطلاع",
+  "libro.nonPuoiScrivere": "دورك لا يمكنه الكتابة في هذا الحقل.",
 };

@@ -2956,5 +2956,12 @@ export const it: Record<TranslationKey, string> = {
   "trova.bottoneSostituisci": "Sostituisci",
   "trova.bottoneTutto": "Sostituisci tutto",
   "trova.nessuna": "Nessuna corrispondenza",
-  "trova.risultato": "{n} sostituzioni in {m} pagine"
+  "trova.risultato": "{n} sostituzioni in {m} pagine",
+  "libro.titolo": "Libro condiviso",
+  "libro.ruolo": "Ruolo",
+  "libro.titoloPagina": "Titolo della pagina",
+  "libro.testoPagina": "Testo della pagina",
+  "libro.operazioni": "Operazioni",
+  "libro.sondaggio": "Sondaggio",
+  "libro.nonPuoiScrivere": "Il tuo ruolo non può scrivere questo campo.",
 };

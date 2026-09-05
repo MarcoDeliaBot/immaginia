@@ -2956,5 +2956,12 @@ export const bg: Record<TranslationKey, string> = {
   "trova.bottoneSostituisci": "Замени",
   "trova.bottoneTutto": "Замени всички",
   "trova.nessuna": "Няма съвпадения",
-  "trova.risultato": "{n} замени на {m} страници"
+  "trova.risultato": "{n} замени на {m} страници",
+  "libro.titolo": "Споделена книга",
+  "libro.ruolo": "Роля",
+  "libro.titoloPagina": "Заглавие на страницата",
+  "libro.testoPagina": "Текст на страницата",
+  "libro.operazioni": "Операции",
+  "libro.sondaggio": "Анкетиране",
+  "libro.nonPuoiScrivere": "Вашата роля не може да пише това поле.",
 };

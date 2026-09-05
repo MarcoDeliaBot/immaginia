@@ -2956,5 +2956,12 @@ export const sk: Record<TranslationKey, string> = {
   "trova.bottoneSostituisci": "Nahradiť",
   "trova.bottoneTutto": "Nahradiť všetko",
   "trova.nessuna": "Žiadne zhody",
-  "trova.risultato": "{n} náhrad na {m} stranách"
+  "trova.risultato": "{n} náhrad na {m} stranách",
+  "libro.titolo": "Zdieľaná kniha",
+  "libro.ruolo": "Rola",
+  "libro.titoloPagina": "Nadpis stránky",
+  "libro.testoPagina": "Text stránky",
+  "libro.operazioni": "Operácie",
+  "libro.sondaggio": "Dotazovanie",
+  "libro.nonPuoiScrivere": "Vaša rola nemôže napísať toto pole.",
 };

@@ -2953,5 +2953,12 @@ export const fr: Record<TranslationKey, string> = {
   "trova.bottoneSostituisci": "Remplacer",
   "trova.bottoneTutto": "Tout remplacer",
   "trova.nessuna": "Aucune correspondance",
-  "trova.risultato": "{n} remplacements dans {m} pages"
+  "trova.risultato": "{n} remplacements dans {m} pages",
+  "libro.titolo": "Livre partagé",
+  "libro.ruolo": "Rôle",
+  "libro.titoloPagina": "Titre de la page",
+  "libro.testoPagina": "Texte de la page",
+  "libro.operazioni": "Opérations",
+  "libro.sondaggio": "Sondage",
+  "libro.nonPuoiScrivere": "Votre rôle ne peut pas écrire ce champ.",
 };

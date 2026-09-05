@@ -2956,5 +2956,12 @@ export const uk: Record<TranslationKey, string> = {
   "trova.bottoneSostituisci": "Замінити",
   "trova.bottoneTutto": "Замінити все",
   "trova.nessuna": "Збігів немає",
-  "trova.risultato": "{n} замін на {m} сторінках"
+  "trova.risultato": "{n} замін на {m} сторінках",
+  "libro.titolo": "Спільна книга",
+  "libro.ruolo": "Роль",
+  "libro.titoloPagina": "Заголовок сторінки",
+  "libro.testoPagina": "Текст сторінки",
+  "libro.operazioni": "Операції",
+  "libro.sondaggio": "Опитування",
+  "libro.nonPuoiScrivere": "Ваша роль не може писати це поле.",
 };

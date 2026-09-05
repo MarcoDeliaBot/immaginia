@@ -2956,5 +2956,12 @@ export const ca: Record<TranslationKey, string> = {
   "trova.bottoneSostituisci": "Substitueix",
   "trova.bottoneTutto": "Substitueix-ho tot",
   "trova.nessuna": "Cap coincidència",
-  "trova.risultato": "{n} substitucions a {m} pàgines"
+  "trova.risultato": "{n} substitucions a {m} pàgines",
+  "libro.titolo": "Llibre compartit",
+  "libro.ruolo": "Rol",
+  "libro.titoloPagina": "Títol de la pàgina",
+  "libro.testoPagina": "Text de la pàgina",
+  "libro.operazioni": "Operacions",
+  "libro.sondaggio": "Sondeig",
+  "libro.nonPuoiScrivere": "El teu rol no pot escriure aquest camp.",
 };

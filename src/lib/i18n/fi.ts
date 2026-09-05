@@ -2956,5 +2956,12 @@ export const fi: Record<TranslationKey, string> = {
   "trova.bottoneSostituisci": "Korvaa",
   "trova.bottoneTutto": "Korvaa kaikki",
   "trova.nessuna": "Ei osumia",
-  "trova.risultato": "{n} korvausta {m} sivulla"
+  "trova.risultato": "{n} korvausta {m} sivulla",
+  "libro.titolo": "Jaettu kirja",
+  "libro.ruolo": "Rooli",
+  "libro.titoloPagina": "Sivun otsikko",
+  "libro.testoPagina": "Sivun teksti",
+  "libro.operazioni": "Toiminnot",
+  "libro.sondaggio": "Kysely",
+  "libro.nonPuoiScrivere": "Roolisi ei voi kirjoittaa tätä kenttää.",
 };

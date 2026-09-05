@@ -2963,5 +2963,12 @@ export const ko: Record<TranslationKey, string> = {
   "trova.bottoneSostituisci": "바꾸기",
   "trova.bottoneTutto": "모두 바꾸기",
   "trova.nessuna": "일치 항목 없음",
-  "trova.risultato": "{m}개 페이지에서 {n}개 바꿨습니다"
+  "trova.risultato": "{m}개 페이지에서 {n}개 바꿨습니다",
+  "libro.titolo": "공유 책",
+  "libro.ruolo": "역할",
+  "libro.titoloPagina": "페이지 제목",
+  "libro.testoPagina": "페이지 본문",
+  "libro.operazioni": "연산 수",
+  "libro.sondaggio": "폴링",
+  "libro.nonPuoiScrivere": "당신의 역할로는 이 필드에 쓸 수 없습니다.",
 };

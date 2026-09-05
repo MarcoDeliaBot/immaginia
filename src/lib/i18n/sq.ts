@@ -2953,5 +2953,12 @@ export const sq: Record<TranslationKey, string> = {
   "trova.bottoneSostituisci": "Zëvendëso",
   "trova.bottoneTutto": "Zëvendëso të gjitha",
   "trova.nessuna": "Nuk ka përputhje",
-  "trova.risultato": "{n} zëvendësime në {m} faqe"
+  "trova.risultato": "{n} zëvendësime në {m} faqe",
+  "libro.titolo": "Libër i përbashkët",
+  "libro.ruolo": "Roli",
+  "libro.titoloPagina": "Titulli i faqes",
+  "libro.testoPagina": "Teksti i faqes",
+  "libro.operazioni": "Operacionet",
+  "libro.sondaggio": "Sondazh",
+  "libro.nonPuoiScrivere": "Roli yt nuk mund ta shkruajë këtë fushë.",
 };
