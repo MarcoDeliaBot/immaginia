@@ -1,4 +1,4 @@
-# Lettera 194 — migratore canonico, tranche 0
+# Lettera 194 — migratore canonico, tranche 0 e 1
 
 Misura del 5 settembre 2026 sul commit `1f3daf37`, successivo al riferimento
 `a86506fe` della lettera. Banco: Node 24.12.0, PGlite installato nel progetto.
@@ -137,7 +137,8 @@ node --test tests/schema-mappa-194.test.ts
 ```
 
 La fotografia usa una sola SELECT di catalogo in una transazione HTTP
-**readOnly** con isolamento RepeatableRead. Legge schema public: tabelle,
+**readOnly** con isolamento RepeatableRead. Legge gli schemi applicativi
+(public nel banco; dalla tranche 1 anche eventuali altri schemi non di sistema): tabelle,
 colonne, tipi, default, identity/generated/collation, vincoli e indici
 (questi ultimi da pg_catalog). Nessun dato delle persone. Output ordinato;
 rifiuta di sovrascrivere un file. Il confronto segnala assenze, aggiunte e
@@ -195,3 +196,173 @@ Arresti di ambito: nessuna fotografia reale, nessuna verifica dei dati
 storici o della contesa Neon, nessuna fusione/pubblicazione, nessuna tranche
 2/3. Il comando npm della tranche 1 sarà proposto nel documento;
 package.json resta invariato.
+
+## Tranche 1 — il migratore
+
+`scripts/migra-db.mjs` applica **solo le migrazioni SQL del journal Drizzle**.
+Non esegue Admin o ensure sul database bersaglio: ne stampa le 299 istruzioni
+DDL candidate, con presenza di tabelle/colonne e le colonne legacy assenti.
+Eseguire B comporterebbe anche backfill e semine; attivarli di nascosto
+anticiperebbe la tranche 2. Il banco interno, invece, ne esegue le funzioni
+reali per ricostruire i riferimenti.
+
+### Stati accettati e significato dello zero
+
+Il rilevatore confronta il bersaglio con stati **eseguiti**: prefisso A
+coerente col registro; A+B; A+B+C; A+B+C+altri, quando rigiocabili. Non
+deduce arbitrariamente che tutte le colonne mancanti siano facoltative.
+Il banco vuoto corrisponde al prefisso A di zero migrazioni: le sette
+migrazioni sono pendenti, non sette errori di deriva. Dopo averle applicate,
+lo stato A completo è valido e la seconda corsa non invia scritture.
+**Exit 0 significa che Drizzle è allineato a uno stato noto; non che tutte
+le funzionalità legacy siano inizializzate.** Le 519 colonne B/C assenti da
+un banco solo A restano esplicitamente segnalate nel rapporto.
+
+Una combinazione parziale di bootstrap non riconosciuta, un registro assente
+su un database già popolato, una colonna/indice mancante o extra, un tipo,
+default, NOT NULL o vincolo diverso fanno rifiutare l'applicazione. Non esiste
+`--force` né una funzione che inventi le ricevute storiche. La fotografia
+reale serve a decidere eventuali baseline aggiuntive con ZCode.
+
+La tranche 1 estende il catalogo ai nomi di schema non di sistema e allo
+stato valid/ready degli indici. Esclude soltanto il registro Drizzle, che
+ha un controllo dedicato; il confronto non è un backup di ruoli, dati,
+funzioni, trigger o politiche RLS. PGlite prova il DDL e l'atomicità SQL;
+non simula la contesa reale di Neon né verifica i backfill sui dati storici.
+
+### Registro Drizzle, conferma e atomicità
+
+L'implementazione installata è in
+`node_modules/drizzle-orm/neon-http/migrator.js`: tabella
+`drizzle.__drizzle_migrations`, campi `id serial`, `hash text NOT NULL`,
+`created_at bigint`. Hash SHA-256 dei **byte reali** di ciascun file,
+timestamp `when` dal journal. Il migratore verifica l'intero prefisso,
+compresi hash modificati, buchi, duplicati e righe sconosciute: non guarda
+solo il timestamp massimo. Una conversione CRLF/LF cambia l'hash, come in
+Drizzle; usare lo stesso checkout e gli stessi byte della pubblicazione.
+
+Il dry-run usa solo letture. L'applicazione richiede `--applica` e
+`MIGRA_CONFERMA` oppure `--conferma`, esattamente uguale al nome del database
+nella URL. Un host che contiene `prod` richiede anche `--produzione` (anche
+per la lettura iniziale) e il nome. Il rifiuto avviene prima della
+connessione. Nessun caricamento di `.env.local` e nessuna URL di ripiego.
+
+La premessa «HTTP senza transazioni» richiede precisione: Neon HTTP non
+offre transazioni **interattive**, ma il driver installato espone
+`transaction([...])` per batch non interattivi. Qui tutte le migrazioni
+pendenti e le relative ricevute sono nello **stesso batch atomico**, con
+isolamento Serializable, lock transazionale consultivo `(194,1)`, attesa
+lock massima 5 secondi e timeout istruzione di 60 secondi. Nessuna coppia
+BEGIN/COMMIT distribuita su richieste indipendenti.
+
+Prima del DDL viene ricontrollato, dentro quel batch, il catalogo esatto e
+il registro osservati nella pianificazione. Se sono cambiati, il batch
+si annulla. Un altro migratore che usa lo stesso lock non può sovrapporsi;
+processi legacy che ignorano il lock restano un limite da eliminare nella
+tranche 2. Dopo il commit si verifica nuovamente schema e registro. Una
+risposta di rete incerta viene registrata come esito del commit sconosciuto:
+si rilegge il registro prima di riprovare, senza dichiarare falsamente
+«zero scritture».
+
+Ogni corsa produce una riga iniziale e una finale in
+`$XDG_STATE_HOME/immaginia/migra-db/runs.jsonl`, oppure
+`~/.local/state/immaginia/migra-db/runs.jsonl`; `MIGRA_DB_REGISTRO` può
+indicare un'altra **cartella**. Contengono istante, commit, modo, nomi delle
+pendenti, esito, codice e conteggio delle istruzioni, senza credenziali. Se
+il registro non è scrivibile, non parte nessuna applicazione. Una riga
+iniziale senza finale rende riconoscibile anche un processo interrotto.
+
+| Codice | Significato |
+|---:|---|
+| 0 | Nessuna pendente, oppure applicazione verificata; consultare comunque il rapporto legacy |
+| 1 | Errore operativo, banco o registro non disponibile, esito da verificare |
+| 2 | URL/argomenti/conferma non validi; nessuna connessione |
+| 3 | Pendenti presenti, prova su PGlite riuscita, dry-run senza scritture |
+| 4 | Deriva, registro incoerente, DDL incompatibile sul banco o piano diventato obsoleto |
+
+Riga npm **proposta**, non applicata:
+
+```json
+"db:migra": "node scripts/migra-db.mjs"
+```
+
+### Come entra nel rito
+
+Diff **proposto**, non applicato, immediatamente prima di `segnala_passo push`
+(oggi riga 311), quindi dopo `npm run check` (248), staging, backup e
+conferma PUBBLICA MAIN. Il launcher `$RUN` dovrà ricevere `DATABASE_URL`
+dall'ambiente già configurato da chi pubblica. La patch non recupera né
+stampa segreti. La conferma aggiuntiva nomina esplicitamente la produzione.
+La [patch applicabile](migratore-194/rito-proposto.patch) supera
+`git apply --check`; la copia temporanea risultante supera `bash -n`.
+Nessuna delle due verifiche esegue o modifica il rito installato.
+
+```diff
+--- a/scripts/local-linux/immaginia-publish
++++ b/scripts/local-linux/immaginia-publish
+@@ -311,3 +311,24 @@
++printf '\n[db] Verifica schema prima della pubblicazione\n'
++IFS= read -r -p 'PRODUZIONE: scrivi il nome esatto del database: ' conferma_db194
++[[ -n "$conferma_db194" ]] || exit 2
++stato_db194=0
++"$RUN" node scripts/migra-db.mjs --secco --produzione \
++  --conferma "$conferma_db194" || stato_db194=$?
++case "$stato_db194" in
++  0) ;;
++  3)
++    stato_db194=0
++    "$RUN" node scripts/migra-db.mjs --applica --produzione \
++      --conferma "$conferma_db194" || stato_db194=$?
++    [[ "$stato_db194" -eq 0 ]] || exit "$stato_db194"
++    ;;
++  *) exit "$stato_db194" ;;
++esac
++[[ "$(git rev-parse HEAD)" == "$commit_sigillato" ]] \
++  || die 'il commit è cambiato durante la migrazione: nessun push'
++[[ -z "$(git status --porcelain)" ]] \
++  || die 'il checkout è cambiato durante la migrazione: nessun push'
++
+ segnala_passo push
+ printf 'PROGRESSO inizio push %s\n' "$(adesso)"
+ git push origin "$commit_sigillato:main"
+```
+
+Il diff mantiene il codice di uscita originale: 4 e anche 1/2 fermano il
+rito; 3 autorizza solo il passaggio alla modalità esplicita di applicazione.
+L'applicazione ricalcola il piano e ripete la prova a secco interna, quindi
+non si fida del rapporto precedente. La produzione non è stata raggiunta
+per provare questo diff. Se il push successivo fallisce, il database può
+essere avanti rispetto al codice: approvare soltanto migrazioni compatibili
+con il codice ancora online. Non è un rollback automatico dei dati.
+
+## Ricevuta tranche 1
+
+La tranche 0 è su `astra/194-migratore-t0`, commit `e90d95d7`; la tranche 1
+nasce sopra quel commit su `astra/194-migratore-t1`. Numeri del censimento
+invariati.
+
+| Controllo finale T1 | Esito |
+|---|---|
+| node --test tests/migra-db-194.test.ts tests/schema-mappa-194.test.ts | 25/25, exit 0 (18 migratore + 7 mappa) |
+| npm run typecheck | exit 0 |
+| npm run lint | exit 0, zero warning |
+| npm run test:unit | 5807 conteggiate, 5792 pass, 0 fail, 6 skip, 9 todo; exit 0 |
+| patch proposta, git apply --check e bash -n sulla copia | entrambi exit 0 |
+| cancello budget della T0 | resta exit 1: sorgenti e controllo invariati; non rilanciato su input identici |
+| confronto dei percorsi vietati con origin/main | exit 0, nessuna modifica |
+
+Le prove misurano anche: rifiuto CLI con exit 2 senza connessione, registro
+locale malformato, schema popolato senza ricevute, hash cambiato, colonna
+sconosciuta/mancante/di tipo diverso, tabella vuota e in altro schema,
+indice mancante, errore a fine batch con rollback integrale, piano
+invalidato da una scrittura fra lettura e commit, ALTER incompatibile
+fermato sul banco. Il controllo positivo lancia la stessa asserzione sul
+rilevatore originale (exit 0) e su una copia indebolita (exit 1).
+
+Il banco applica 78 istruzioni delle sette migrazioni, poi misura 0
+istruzioni e 0 nuovi batch nella seconda corsa. Non usa un pg fittizio né
+risposte SQL inventate: cataloghi e transazioni sono eseguiti da PGlite.
+
+Nessun file di prodotto, journal SQL, package.json, rito o registro del
+progetto è stato modificato. Tranche 2 e 3 solo proposte; nessuna fusione e
+nessuna pubblicazione.
