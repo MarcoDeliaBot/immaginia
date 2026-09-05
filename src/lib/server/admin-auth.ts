@@ -208,6 +208,26 @@ export const allowAdminSuper = async (c: AdminContext): Promise<boolean> => {
   return puoCambiareIRuoli(await getAdminRole(c), chiave, await superuserGiaEsistente(chiave));
 };
 
+// ── VOCE 163 — LA SCALA SI ALLUNGA: CHI MODERA NON TOCCA I SOLDI ────────────
+// `moderatore` e `revisore` sono ruoli di CONTENUTO: il primo applica le
+// misure (limita/sospendi) con la motivazione scritta obbligatoria, il
+// secondo decide i RICORSI — idealmente una persona diversa da chi ha
+// moderato. La colonna `role` è una stringa libera: qui bastano due
+// predicati, nessuna migrazione. La separazione dai soldi è PER
+// COSTRUZIONE: nessuno dei due comparisce in `ruoloApreIlPannello`, quindi
+// non entrano nel pannello — e le rotte finanziarie (`/admin/abbonamenti`
+// e compagnia) passano tutte da `allowAdminRead`, che guarda quella tavola.
+// Un moderatore non eredita un euro di permessi dell'admin.
+export const RUOLI_MODERAZIONE = ["moderatore", "revisore"] as const;
+export type RuoloModerazione = (typeof RUOLI_MODERAZIONE)[number];
+
+export const ruoloModeraContenuti = (ruolo: string | null): boolean =>
+  ruolo === "moderatore" || ruolo === "revisore";
+
+/** Solo il revisore decide i ricorsi: il riesame è di un'altra persona. */
+export const ruoloDecideIRicorsi = (ruolo: string | null): boolean =>
+  ruolo === "revisore";
+
 /**
  * Il conteggio dei superuser costa una query, e serve SOLO a decidere se la
  * chiave d'avvio vale ancora. Senza chiave nell'intestazione la domanda non
