@@ -2904,5 +2904,6 @@ export const hu: Record<TranslationKey, string> = {
   "scarica.qualita": "Minőség",
   "scarica.pagine": "Oldalak",
   "scarica.pagine.aiuto": "pl. 1, 3 — üres = mind",
-  "scarica.descrizione": "Válaszd meg a formátumot, méretet és minőséget"
+  "scarica.descrizione": "Válaszd meg a formátumot, méretet és minőséget",
+  "pro.etichetta": "Pro funkció",
 };

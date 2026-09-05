@@ -2904,5 +2904,6 @@ export const is: Record<TranslationKey, string> = {
   "scarica.qualita": "Gæði",
   "scarica.pagine": "Síður",
   "scarica.pagine.aiuto": "t.d. 1, 3 — tómt = allar",
-  "scarica.descrizione": "Veldu snið, stærð og gæði"
+  "scarica.descrizione": "Veldu snið, stærð og gæði",
+  "pro.etichetta": "Pro-eiginleiki",
 };

@@ -1,7 +1,8 @@
 "use client";
 
 import Image from "next/image";
-import { Crown, Loader2, LockKeyhole, Search, Sparkles } from "lucide-react";
+import {Loader2, LockKeyhole, Search, Sparkles} from "lucide-react";
+import { SegnoPro } from "@/components/segno-pro";
 import { useMemo, useState } from "react";
 
 import { Button } from "@/components/ui/button";
@@ -112,7 +113,7 @@ function CatalogCard({ item, spec, policy, entitlements, locale, onApply, onUpgr
       <div className="space-y-3 p-4">
         <div className="flex items-start gap-2">
           <div className="min-w-0 flex-1"><h4 className="font-black">{item.title}</h4><p className="mt-1 text-xs leading-relaxed text-muted-foreground">{item.description}</p></div>
-          {item.minimumPlan !== "gratis" && <span className="flex items-center gap-1 rounded-full bg-amber-100 px-2 py-1 text-[10px] font-black text-amber-900"><Crown className="size-3" /> {item.minimumPlan.toUpperCase()}</span>}
+          {item.minimumPlan !== "gratis" && <span className="flex items-center gap-1 rounded-full bg-amber-100 px-2 py-1 text-[10px] font-black text-amber-900"><SegnoPro taglia="s" /> {item.minimumPlan.toUpperCase()}</span>}
         </div>
         {compatibilityMessage ? (
           <>

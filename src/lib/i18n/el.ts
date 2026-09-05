@@ -2904,5 +2904,6 @@ export const el: Record<TranslationKey, string> = {
   "scarica.qualita": "Ποιότητα",
   "scarica.pagine": "Σελίδες",
   "scarica.pagine.aiuto": "π.χ. 1, 3 — κενό = όλες",
-  "scarica.descrizione": "Διάλεξε μορφή, μέγεθος και ποιότητα"
+  "scarica.descrizione": "Διάλεξε μορφή, μέγεθος και ποιότητα",
+  "pro.etichetta": "Λειτουργία Pro",
 };
