@@ -44,9 +44,14 @@ const fileSrc = scansiona(SRC);
 
 describe("segno-pro (161): il cricchetto statico", () => {
   test("Crown di lucide resta solo nelle due eccezioni dichiarate", () => {
-    const conCrown = fileSrc.filter((f) =>
-      /import \{[^}]*\bCrown\b[^}]*\} from "lucide-react"/.test(readFileSync(f, "utf8")),
-    );
+    // si guarda l'import E l'uso JSX: una corona senza import sarebbe comunque
+    // una corona (e un file che non compila).
+    const conCrown = fileSrc.filter((f) => {
+      const t = readFileSync(f, "utf8");
+      return (
+        /import \{[^}]*\bCrown\b[^}]*\} from "lucide-react"/.test(t) || /<Crown\b/.test(t)
+      );
+    });
     const permessi = [
       join(SRC, "app", "(dashboard)", "account", "page.tsx"),
       join(SRC, "app", "(dashboard)", "sidebar-routes.tsx"),
