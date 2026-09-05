@@ -5,7 +5,8 @@ export const CATALOGO_SQL = `SELECT json_build_object(
   'database', current_database(),
   'tables', coalesce((SELECT json_agg(t ORDER BY t.schema, t.name) FROM (
     SELECT table_schema AS schema, table_name AS name, table_type AS kind
-    FROM information_schema.tables WHERE table_schema = 'public'
+    FROM information_schema.tables WHERE table_schema NOT IN ('pg_catalog', 'information_schema')
+      AND left(table_schema, 3) <> 'pg_' AND NOT (table_schema = 'drizzle' AND table_name = '__drizzle_migrations')
   ) t), '[]'::json),
   'columns', coalesce((SELECT json_agg(c ORDER BY c.schema, c.table, c.name) FROM (
     SELECT table_schema AS schema, table_name AS table, column_name AS name,
@@ -15,18 +16,25 @@ export const CATALOGO_SQL = `SELECT json_build_object(
       datetime_precision AS "datetimePrecision", is_identity AS identity,
       is_generated AS generated, generation_expression AS expression,
       collation_name AS collation
-    FROM information_schema.columns WHERE table_schema = 'public'
+    FROM information_schema.columns WHERE table_schema NOT IN ('pg_catalog', 'information_schema')
+      AND left(table_schema, 3) <> 'pg_' AND NOT (table_schema = 'drizzle' AND table_name = '__drizzle_migrations')
   ) c), '[]'::json),
   'constraints', coalesce((SELECT json_agg(c ORDER BY c.schema, c.table, c.name) FROM (
     SELECT n.nspname AS schema, r.relname AS table, c.conname AS name,
       c.contype AS kind, pg_get_constraintdef(c.oid, true) AS definition,
       c.convalidated AS validated, c.condeferrable AS deferrable, c.condeferred AS deferred
     FROM pg_constraint c JOIN pg_class r ON r.oid = c.conrelid
-    JOIN pg_namespace n ON n.oid = r.relnamespace WHERE n.nspname = 'public'
+    JOIN pg_namespace n ON n.oid = r.relnamespace WHERE n.nspname NOT IN ('pg_catalog', 'information_schema')
+      AND left(n.nspname, 3) <> 'pg_' AND NOT (n.nspname = 'drizzle' AND r.relname = '__drizzle_migrations')
   ) c), '[]'::json),
   'indexes', coalesce((SELECT json_agg(i ORDER BY i.schema, i.table, i.name) FROM (
-    SELECT schemaname AS schema, tablename AS table, indexname AS name, indexdef AS definition
-    FROM pg_indexes WHERE schemaname = 'public'
+    SELECT p.schemaname AS schema, p.tablename AS table, p.indexname AS name, p.indexdef AS definition,
+      x.indisvalid AS valid, x.indisready AS ready
+    FROM pg_indexes p JOIN pg_namespace n ON n.nspname = p.schemaname
+    JOIN pg_class c ON c.relnamespace = n.oid AND c.relname = p.indexname
+    JOIN pg_index x ON x.indexrelid = c.oid
+    WHERE p.schemaname NOT IN ('pg_catalog', 'information_schema') AND left(p.schemaname, 3) <> 'pg_'
+      AND NOT (p.schemaname = 'drizzle' AND p.tablename = '__drizzle_migrations')
   ) i), '[]'::json)
 ) AS snapshot`;
 

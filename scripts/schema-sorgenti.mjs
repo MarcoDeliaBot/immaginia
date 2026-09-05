@@ -15,6 +15,15 @@ export const compatta = (s) => s.replace(/\s+/g, ' ').trim();
 
 export function migrazioni(root) {
   const journal = JSON.parse(leggi(root, 'drizzle/meta/_journal.json'));
+  if (journal.dialect !== 'postgresql' || !Array.isArray(journal.entries)) throw new Error('Journal PostgreSQL non valido');
+  const tags = new Set();
+  let previousWhen = -1;
+  for (const [i, e] of journal.entries.entries()) {
+    if (e.idx !== i || !/^[A-Za-z0-9][A-Za-z0-9_-]*$/.test(e.tag) || tags.has(e.tag)
+      || !Number.isSafeInteger(e.when) || e.when <= previousWhen) throw new Error('Journal non ordinato, duplicato o percorso non valido');
+    tags.add(e.tag);
+    previousWhen = e.when;
+  }
   return journal.entries.map((entry) => {
     const file = `drizzle/${entry.tag}.sql`;
     // Drizzle hashes the physical file bytes, including CRLF. Do not normalize the hash.
