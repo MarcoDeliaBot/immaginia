@@ -132,6 +132,13 @@ const DELEGATI: Record<string, { perche: string; catena: RegExp }> = {
       "rifiuta l'uscita in demo prima di creare il file",
     catena: /downloadFile\(/,
   },
+  "features/editor/components/dialogo-stile-pubblico.tsx": {
+    perche:
+      "voce 149: lo stile estratto (.json) passa da `downloadFile`, l'imbuto " +
+      "condiviso che rifiuta l'uscita in demo prima di creare il file; il " +
+      "caricamento di uno stile è un FileReader locale, non un rientro",
+    catena: /downloadFile\(/,
+  },
   "features/editor/utils/pptx-export.ts": {
     perche:
       "pptxgenjs scrive il file da sé (`writeFile`), ma questo modulo lo " +

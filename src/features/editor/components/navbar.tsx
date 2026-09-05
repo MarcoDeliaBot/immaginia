@@ -4,11 +4,17 @@ import { useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import { useFilePicker } from "use-file-picker";
 import { useMutationState } from "@tanstack/react-query";
-import {FileSearch, ChevronDown, Cloud, CloudOff, Download, EyeOff, FileImage, FileJson, FilePlus2, Image as ImageIcon, Video, FileText, Globe, Link2, Layers3, Loader, MessageCircle, MessageSquareHeart, MousePointerClick, PenTool, Presentation, QrCode, Printer, Redo2, Play, Share2, Users, Undo2, Upload, FileSpreadsheet} from "lucide-react";
+import {FileSearch, ChevronDown, Cloud, CloudOff, Download, EyeOff, FileImage, FileJson, FilePlus2, Image as ImageIcon, Video, FileText, Globe, Link2, Layers3, Loader, MessageCircle, MessageSquareHeart, MousePointerClick, Palette, PenTool, Presentation, QrCode, Printer, Redo2, Play, Share2, Users, Undo2, Upload, FileSpreadsheet} from "lucide-react";
 import { SegnoPro } from "@/components/segno-pro";
 
 const TrovaSostituisciDialog = dynamic(
   () => import("./trova-sostituisci-dialog").then((m) => m.TrovaSostituisciDialog),
+  { ssr: false },
+);
+// VOCE 149: il dialogo di Style/Remix, stesso rito differito (non pesa
+// l'apertura dell'editor).
+const DialogoStileRemix = dynamic(
+  () => import("./dialogo-stile-pubblico").then((m) => m.DialogoStileRemix),
   { ssr: false },
 );
 import type { LucideIcon } from "lucide-react";
@@ -425,6 +431,8 @@ export const Navbar = ({
   // VOCE 247: il codice personalizzato del link condiviso (solo utenti Pro,
   // regole verificate dal server — l'interfaccia non decide, riporta).
   const [codicePersonale, setCodicePersonale] = useState("");
+  // VOCE 149: il dialogo di Style/Remix vive nel menu File
+  const [dialogoRemixAperto, setDialogoRemixAperto] = useState(false);
   // VOCE 19 (pezzo 4): le impostazioni di download SORVIVONO al menu e alla
   // sessione — chi esporta in stampa lo fa venti volte al giorno, e
   // riaccendere a mano ogni volta è un lavoro nostro delegato all'utente.
@@ -1042,6 +1050,14 @@ export const Navbar = ({
       />
       <div className="order-last flex h-11 w-full min-w-0 items-center gap-x-1 overflow-x-auto overscroll-x-contain [scrollbar-width:none] [&::-webkit-scrollbar]:hidden [&_button]:shrink-0 lg:order-none lg:h-full lg:w-full lg:overflow-visible [@media(max-height:500px)]:order-none [@media(max-height:500px)]:flex-1 [@media(max-height:500px)]:w-auto">
         <TrovaSostituisciDialog editor={editor} />
+        {/* VOCE 149 — il ponte di Style/Remix: estrai dalla selezione uno stile
+            riusabile (permessi separati, catena di attribuzione) e portalo via
+            come file. Il nucleo è `utils/stile-remix.ts`, la mano qui. */}
+        <DialogoStileRemix
+          editor={editor}
+          aperto={dialogoRemixAperto}
+          onChiudi={() => setDialogoRemixAperto(false)}
+        />
         <DropdownMenu modal={false}>
           <DropdownMenuTrigger asChild>
             <Button size="sm" variant="ghost" data-testid="navbar-file">
@@ -1090,6 +1106,18 @@ export const Navbar = ({
               title={t("navbar.openPsd")}
               description={t("navbar.openPsd.desc")}
               onClick={() => openPsdPicker()}
+            />
+            {/* VOCE 149 — «Salva come stile»: la selezione diventa uno stile
+                riusabile con permessi separati (condividere ≠ remixare, spenti
+                per default) e catena di attribuzione. Il dialogo fa il resto. */}
+            <MenuRow
+              testId="navbar-menu-stile-remix"
+              icon={Palette}
+              bg="bg-violet-100"
+              fg="text-violet-600"
+              title={t("remix.menu")}
+              description={t("remix.menu.desc")}
+              onClick={() => setDialogoRemixAperto(true)}
             />
             {/* VOCE 146: il salvataggio non vive solo nella barra degli
                 strumenti — su telefono quella riga scorre e «Salva ora» puo'
