@@ -252,7 +252,7 @@ describe("la rotta: pubblica in lettura, protetta in scrittura", () => {
   it("c'e' un tetto orario per persona", () => {
     // L'unicita' impedisce il voto doppio sulla stessa richiesta, non a
     // qualcuno di votarne trecento in un minuto con uno script.
-    assert.match(rotta, /consumeRateLimit\(`roadmap:voto:\$\{me\}`/);
+    assert.match(rotta, /await consumeRateLimitCondiviso\(`roadmap:voto:\$\{me\}`/);
   });
 
   it("e' montata sull'app", () => {

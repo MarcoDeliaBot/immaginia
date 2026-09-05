@@ -43,6 +43,12 @@ import {
 
 const HF_ROUTER = "https://router.huggingface.co/hf-inference/models";
 
+// ⚠️ 152 — QUESTO FRENO RESTA SINCRONO, DI PROPOSITO (lettera §2.2).
+// `enforceAiRateLimit` è esportata e `video-trascrivi.ts` la chiama senza
+// `await` (lì la riga 45, contratto sincrono): renderla asincrona romperebbe
+// un file che non è di questa tranche (è della 157). Quando quel chiamante
+// converte, qui si passa a `consumeRateLimitCondiviso` + `getDbTx` come le
+// altre 13 rotte della tranche 1.
 export const enforceAiRateLimit = (
   c: Context,
   scope: string,

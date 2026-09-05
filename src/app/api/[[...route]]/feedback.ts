@@ -13,7 +13,9 @@ import { zValidator } from "@hono/zod-validator";
 import { db } from "@/db/drizzle";
 import { feedback } from "@/db/schema";
 import { sendEmail } from "@/lib/send-email";
-import { consumeRateLimit, getClientIp } from "@/lib/rate-limit";
+import { getClientIp } from "@/lib/rate-limit";
+import { consumeRateLimitCondiviso } from "@/lib/rate-limit-condiviso";
+import { getDbTx } from "@/db/drizzle-tx";
 import { ensureSupportTables } from "@/db/ensure-product-tables";
 
 const app = new Hono().post(
@@ -28,7 +30,7 @@ const app = new Hono().post(
   ),
   async (c) => {
     const ip = getClientIp(c.req.raw.headers);
-    const rate = consumeRateLimit(`feedback:${ip}`, 5, 10 * 60_000);
+    const rate = await consumeRateLimitCondiviso(`feedback:${ip}`, 5, 10 * 60_000, getDbTx);
     c.header("X-RateLimit-Remaining", String(rate.remaining));
     if (!rate.allowed) {
       c.header("Retry-After", String(rate.retryAfter));
