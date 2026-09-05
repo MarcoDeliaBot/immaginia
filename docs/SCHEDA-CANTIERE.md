@@ -113,7 +113,8 @@ Gate dichiarati dagli esecutori (typecheck 0, lint 0, unit 5.789/0 per la 181, 5
 | # | lettera | stato |
 |---|---|---|
 | **194** | `docs/PROMPT-ASTRA-194-MIGRATORE-CANONICO.md` — il migratore canonico, tranche 0 (mappa) e 1 (`db:migra` con prova a secco), al nuovo esecutore (ChatGPT Astra) | **scritta il 5/9**, misurata sui file: 7 sql drizzle, `schema.ts` 1.230 righe / 55 tabelle, `admin-migrations.ts` 2.768 righe (82 CREATE, 50 ALTER, 46 ADD COLUMN), 9 `ensure*` in `ensure-product-tables.ts`, rito di 341 righe con zero «migrat» |
-| 195+ | dopo il giro 166-193, su parola di Marco: 42-T3 (135 → ≤ 115) · 292-discesa · 132-prova nei due temi · 56-T2 display-list · 165 audio T1-T3 · 288 (dopo il DPI) · migratore T2-T3 (dopo la 194) | misurate, non scritte |
+| **195** | `docs/PROMPT-GEMELLO-195-ANTEPRIME-CORNICI.md` — **bug** segnalato da Marco il 5/9: le anteprime delle cornici a lettera quasi invisibili (tratto 0,3-0,6 px, riferimento della W, velo sul rettangolo con offset doppio). Gemello 1, **davanti al lotto 2** («prima i bug») | **scritta il 5/9**, misurata su `segnaposto-svg.tsx`, `frame-sidebar.tsx`, `frame-letters.json`, `frame-shapes.ts` |
+| 196+ | dopo il giro 166-193, su parola di Marco: 42-T3 (135 → ≤ 115) · 292-discesa · 132-prova nei due temi · 56-T2 display-list · 165 audio T1-T3 · 288 (dopo il DPI) · migratore T2-T3 (dopo la 194) · voce 33 (dopo la decisione fra le tre vie) | misurate, non scritte |
 | — | DXF (29), 278 musica, 140-dieta | aspettano una decisione di Marco |
 
 ## 9. Diario della scheda
