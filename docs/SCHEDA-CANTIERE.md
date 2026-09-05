@@ -147,4 +147,5 @@ Gate dichiarati dagli esecutori (typecheck 0, lint 0, unit 5.789/0 per la 181, 5
 | quando | chi | cosa |
 |---|---|---|
 | 4/9 sera | cervello 2 | prima scrittura su 0d29199d; arresto dei sette Flash; produzione sospesa da Vercel e hotfix 162 registrati; debiti 121/129 passati a ZCode |
+| 5/9 15:25 | cervello 2 | **Errore del cervello, dichiarato**: ripulendo i processi della mia verifica della 194 con un `kill` per pattern (`tsx --test`), ho ucciso **quattro processi di Gemello 1** — la suite unitaria della 195 in corsa nel suo worktree `workspace/195-anteprime-cornici` (pid 233584, 233595, 240171, 240297). L'esecutore l'ha rilanciata (pid 240486). Costo: una corsa persa. Regola da oggi: si uccide solo per PID proprio o per percorso del proprio worktree, mai per nome del programma |
 | 5/9 mattina | cervello 2 | seconda scrittura su a3efc7af: 24 rami fusi, il giro 166-193 a lotti, le code di ZCode rimisurate (201 e 200 già fatte), i rami non spinti, la lettera 194 al nuovo esecutore. Correzione onesta: la sonda «su origin» del 4/9 girava come `marco` senza chiave e diceva «no» a tutto; rifatta come `immaginia` con controllo positivo |
