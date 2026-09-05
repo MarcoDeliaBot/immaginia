@@ -1226,6 +1226,13 @@ release 75**, il 31/7. La sua sezione è più sotto.)*
 Seconda mancia di fusioni: 119 (quota del mese su outpaint e segmenta), 120 (il tetto globale dellAI si APPLICA, non solo si mostra), 122 (le quattro cure del 71 ribasate), 124 (purge delledge), 125 (nascita-da-zero), 126 (build con un tetto solo), 127 (rate-limit su Postgres, contatti.ts pilota), 130 (lappello del conto limitato diventa un ticket, voce 163 tranche 0), 131 (Ctrl+Z e scorciatoie video). Fermi bene da soli: 123, 128, 132; il 116 di Gemello 1 va saltato (ramo senza commit). Il test sorgenti-cercabili rosso su cc519964 era ZCode stesso: quattro byte di controllo (0x19) entrati con gli script di registrazione del registro — diventati apostrofi.
 
 
+## ✅ 5/9 — due consegne degli esecutori fuse: il badge Pro (145-bis) e leccezione CSP per lembed (146-bis)
+
+<!-- changelog: no · il badge si vede col prossimo rilascio; lembed aspetta la pagina della 146 -->
+
+**145-bis** (claude/145-bis-badge-pro, e2a33a63): la chiave pro.elementoBloccato torna COL SUO LETTORE nello stesso commit — 36 dizionari recuperati byte per byte dalla storia, il badge lucchetto+etichetta sulla barra di floating-toolbar spiega finalmente a un free PERCHÉ loggetto Pro non si tocca (legge da usePaywall, la STESSA fonte del vincolo: se il criterio cambia, cambia in un punto). Prova nuova 7/7 con controprova a condizione invertita. **146-bis** (claude/146-bis-csp-embed, 9b486752): leccezione CSP per /d/:id/embed (frame-ancestors *) sta DOPO la regola generale — semantica misurata dal vivo dallesecutore: Next applica TUTTE le regole che combaciano e lultima vince per chiave; XFO resta SAMEORIGIN ma è inerte dove cè frame-ancestors (spec HTML). La rotta risponde 404 finché la pagina della 146 atterra. Prova 5/5 con controprova a tre rosse nominabili. **Voce 293 avanza**: badge (145-bis) e rifiuto server (159) sono entrambi in main; restano la migrazione dei contenuti vecchi (128, bloccata al migratore) e laccensione. Canone aggiornato: il tetto MCP cerca il freno condiviso (consumeRateLimitCondiviso, 50/ora su Postgres — meglio del sincrono di prima, messo dalla 152). Gate: tsc 0, lint 0, i18n 0 difetti, unit 5761 con 0 rosse, coerenza 996/996, scarti/conteggi/orfani EXIT 0.
+
+
 ## ✅ 5/9 MATTINA — diciotto rami fusi in un giro solo (152-163 di Gemello 2 + Cline, e il giro 133-143 di Gemello 1)
 
 <!-- changelog: no · il sito è tornato dopo la pausa Vercel; le fusioni entrano col prossimo rilascio automatico -->

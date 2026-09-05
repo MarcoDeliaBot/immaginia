@@ -8,7 +8,7 @@
 > nella stessa graduatoria. Il criterio resta il costo di lasciarle aperte un
 > mese. Le completate stanno sotto e non rientrano in coda.
 >
-> Aggiornato: 2026-09-04
+> Aggiornato: 2026-09-05
 
 ## Legenda fissa
 
@@ -1484,12 +1484,13 @@ posizione a ciò che resta da fare.
 | ✅ **COMPLETATA** | **X96** | **n8n self-hosted disponibile** | Istanza nostra attiva su n8n.primisugoogle.com; l'hosting non è più un blocco per le automazioni. |
 
 <details>
-<summary><strong>Apri lo storico completo delle 144 consegne e release</strong></summary>
+<summary><strong>Apri lo storico completo delle 145 consegne e release</strong></summary>
 
 Lo storico non è una seconda coda: documenta le consegne precedenti, dalla più
 recente alla più antica. Il dettaglio e le prove restano in `ROADMAP.md`.
 
 - ✅ 4 SETTEMBRE — la voce 79 è CHIUSA, e il migratore canonico diventa DECISO (secondo giro di fusioni del box)
+- ✅ 5/9 MATTINA — diciotto rami fusi in un giro solo (152-163 di Gemello 2 + Cline, e il giro 133-143 di Gemello 1)
 - ✅ 5 SETTEMBRE — terzo giro di fusioni (105-115 di Gemello 1) e tre voci che il registro non sapeva di avere fatte (154, 160, 164)
 - ✅ 4 SETTEMBRE — dodici consegne degli incarichi del box Linux fuse, e il registro allineato (82, 11, 199, 277 chiuse; 29 e 42 avanzano)
 - ✅ 2 SETTEMBRE — incarico staging-linux consegnato, verificato e fuso (Claude Code)

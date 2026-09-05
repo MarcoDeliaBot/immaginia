@@ -6667,7 +6667,7 @@ check(
 // ferma (quella del 31/7 conta i file, non le righe).
 const rottaMcp = read("src/app/api/[[...route]]/mcp.ts");
 check(
-  rottaMcp.includes("consumeRateLimit(`mcp:create:") && rottaMcp.includes('"Retry-After"'),
+  rottaMcp.includes("consumeRateLimitCondiviso(`mcp:create:") && rottaMcp.includes('"Retry-After"'),
   "creare progetti col token ha un tetto orario, e dice quando riprovare",
 );
 // IL PROPRIETARIO NON SI SCEGLIE: niente `ownerEmail` nel corpo. Chi crea per
