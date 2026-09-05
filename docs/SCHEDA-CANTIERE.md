@@ -13,7 +13,8 @@
 | cosa | stato misurato | quando |
 |---|---|---|
 | `origin/main` | a3efc7af (5/9 10:20): 57 commit dopo 039b2b50 — **24 rami fusi da ZCode** fra le 07:39 e le 10:20 (sezione 5) | 5/9 10:40 |
-| **produzione immaginia.com** | **viva**: sospesa da Vercel alle 22:33 del 4/9 (100 % del budget on-demand, 10,07 $; 503 `DEPLOYMENT_PAUSED` misurato alle 23:24), sbloccata a mano da Marco e rilanciata col trigger 039b2b50 (23:40). Alle 10:30 del 5/9 risponde 308 (reindirizzamento, non errore). L'hotfix del lucchetto (807cdea2) va guardato sul vivo prima di darlo per online | curl, 5/9 10:30 |
+| **build di produzione** | ⛔ **ROSSA dalle 14:10 del 5/9** (build `5hakpydSE` su b6e46311): `src/app/admin/generazioni/page.tsx:30` esporta `RIGHE_MASSIME`, che Next non ammette in una pagina — la 181 è passata con tsc 0 e lint 0 perché solo `next build` lo vede. **Tredici commit** spinti dopo, tutti rossi; il sito vivo è fermo all'ultima build buona. Cura: una parola (togliere `export`), lettera **196** + cancello permanente. Chiusa solo a distribuzione **Ready** | mail e log Vercel, 5/9 14:40 |
+| **produzione immaginia.com** | **viva ma ferma** (vedi riga sopra): sospesa da Vercel alle 22:33 del 4/9 (100 % del budget on-demand, 10,07 $; 503 `DEPLOYMENT_PAUSED` misurato alle 23:24), sbloccata a mano da Marco e rilanciata col trigger 039b2b50 (23:40). Alle 10:30 del 5/9 risponde 308 (reindirizzamento, non errore). L'hotfix del lucchetto (807cdea2) va guardato sul vivo prima di darlo per online | curl, 5/9 10:30 |
 | costo Vercel del ciclo 14/8→14/9 | 30,13 $; **Build CPU 107 h = 22,47 $** (75 % dell'infrastruttura); credito 20 $ esaurito; budget alzato a 50 $ da Marco il 4/9 notte. **Tre gesti di Marco mai fatti** sul pannello: Ignored Build Step («solo produzione», o «salta se tocca solo `docs/` e `*.md`»), macchina di build Standard, limite ai build concorrenti | pannello Usage, 4/9 sera |
 | macchina Linux | riavviata da Marco il 5/9 alle 07:20 (swap era al 99,7 % da due giorni); dopo: swap 0, RAM disponibile 11 GB | scheda del cervello 1, 5/9 |
 | CRON_SECRET / BETA_OPEN_ACCESS | presenti e verificati in produzione (401 senza token; beta chiusa) | decisioni chiuse il 4/9 notte |
@@ -118,6 +119,7 @@ Gate dichiarati dagli esecutori (typecheck 0, lint 0, unit 5.789/0 per la 181, 5
 | 17 | **La voce 288 non esiste nei registri**: su main di oggi «288» non compare in `ROADMAP.md`, in `docs/DOVE-SIAMO.md` né in `CODA_CANONICA` (`scripts/check-roadmap-consistency.mjs`); vive solo nella scheda del cervello 1 («Formati personalizzati anche in centimetri — ferma sulla decisione DPI»). La lettera 184 l'ha misurata lo stesso, onestamente. ZCode decida: registrarla con quel numero, o darle il numero giusto | `git grep` su main; `docs/PROPOSTA-184-cm-dpi.md` |
 | 18 | **Voce 61**: la proposta 182 (modulo client unico `ingresso.ts`, porte UI ferme) aspetta la lettura di Marco — larga o severa — prima di una lettera | `docs/PROPOSTA-182-ingresso-ai.md` |
 | 19 | **Voce 255**: definita e già operativa, nessuna lettera di costruzione; la riga può restare come governance | `docs/PROPOSTA-185-sezione-app.md` |
+| 20 | **Build rossa (181)**: l'hotfix è una parola in `page.tsx:30`; se ZCode la applica subito come «rottura-produzione» (precedente 162), la 196 porta solo il cancello. **Errore del cervello, dichiarato**: la verifica sul ponte della 181 non guardava gli export delle pagine di `src/app`; da oggi li guarda | log Vercel; lettera 196 |
 
 ## 8. Le prossime lettere
 
@@ -125,7 +127,8 @@ Gate dichiarati dagli esecutori (typecheck 0, lint 0, unit 5.789/0 per la 181, 5
 |---|---|---|
 | **194** | `docs/PROMPT-ASTRA-194-MIGRATORE-CANONICO.md` — il migratore canonico, tranche 0 (mappa) e 1 (`db:migra` con prova a secco), al nuovo esecutore (ChatGPT Astra) | **scritta il 5/9**, misurata sui file: 7 sql drizzle, `schema.ts` 1.230 righe / 55 tabelle, `admin-migrations.ts` 2.768 righe (82 CREATE, 50 ALTER, 46 ADD COLUMN), 9 `ensure*` in `ensure-product-tables.ts`, rito di 341 righe con zero «migrat» |
 | **195** | `docs/PROMPT-GEMELLO-195-ANTEPRIME-CORNICI.md` — **bug** segnalato da Marco il 5/9: le anteprime delle cornici a lettera quasi invisibili (tratto 0,3-0,6 px, riferimento della W, velo sul rettangolo con offset doppio). Gemello 1, **davanti al lotto 2** («prima i bug») | **scritta il 5/9**, misurata su `segnaposto-svg.tsx`, `frame-sidebar.tsx`, `frame-letters.json`, `frame-shapes.ts` |
-| 196+ | dopo il giro 166-193, su parola di Marco: 42-T3 (135 → ≤ 115) · 292-discesa · 132-prova nei due temi · 56-T2 display-list · 165 audio T1-T3 · 288 (dopo il DPI) · migratore T2-T3 (dopo la 194) · voce 33 (dopo la decisione fra le tre vie) | misurate, non scritte |
+| **196** | `docs/PROMPT-GEMELLO-196-BUILD-ROSSA-PAGINA-ADMIN.md` — **hotfix**: la build di produzione rossa dalle 14:10 (export `RIGHE_MASSIME` in una pagina Next) + il cancello sugli export di `page.tsx`/`layout.tsx`. Gemello 1, **davanti a tutto, anche alla 195** | **scritta il 5/9 14:40**, misurata sul log Vercel e su main |
+| 197+ | dopo il giro 166-193, su parola di Marco: 42-T3 (135 → ≤ 115) · 292-discesa · 132-prova nei due temi · 56-T2 display-list · 165 audio T1-T3 · 288 (dopo il DPI) · migratore T2-T3 (dopo la 194) · voce 33 (dopo la decisione fra le tre vie) | misurate, non scritte |
 | — | DXF (29), 278 musica, 140-dieta | aspettano una decisione di Marco |
 
 ## 9. Diario della scheda
