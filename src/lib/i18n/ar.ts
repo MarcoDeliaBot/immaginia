@@ -2913,4 +2913,6 @@ export const ar: Record<TranslationKey, string> = {
   "scarica.pagine.aiuto": "مثال: 1، 3 — فارغ = الكل",
   "scarica.descrizione": "اختر الصيغة والمقاس والجودة",
   "pro.etichetta": "ميزة Pro",
+  "notFound.titolo": "هذه الصفحة غير موجودة",
+  "notFound.testo": "قد يكون الرابط قديماً أو تم سحب المشروع. عُد إلى الصفحة الرئيسية وتابع الإنشاء."
 };

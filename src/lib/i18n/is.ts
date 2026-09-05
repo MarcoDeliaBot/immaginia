@@ -2906,4 +2906,6 @@ export const is: Record<TranslationKey, string> = {
   "scarica.pagine.aiuto": "t.d. 1, 3 — tómt = allar",
   "scarica.descrizione": "Veldu snið, stærð og gæði",
   "pro.etichetta": "Pro-eiginleiki",
+  "notFound.titolo": "Þessi síða er ekki til",
+  "notFound.testo": "Veftengið kan hafa eldast eða verkefninu hefur verið slekkt. Farðu á forsíðuna og haltu áfram að búa til."
 };

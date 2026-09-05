@@ -2906,4 +2906,6 @@ export const ga: Record<TranslationKey, string> = {
   "scarica.pagine.aiuto": "m.sh. 1, 3 — folamh = uile",
   "scarica.descrizione": "Roghnaigh formáid, méid agus cáilíocht",
   "pro.etichetta": "Gné Pro",
+  "notFound.titolo": "Níl an leathanach seo ann",
+  "notFound.testo": "B'fhéidir go bhfuil an nasc sean, nó go raibh an tionscadal tarraingthe siar. Filler ar an leathanach baile agus cruthaigh ar aghaidh."
 };

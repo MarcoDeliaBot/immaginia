@@ -2906,4 +2906,6 @@ export const sk: Record<TranslationKey, string> = {
   "scarica.pagine.aiuto": "napr. 1, 3 — prázdne = všetky",
   "scarica.descrizione": "Vyber formát, rozmer a kvalitu",
   "pro.etichetta": "Funkcia Pro",
+  "notFound.titolo": "Táto stránka neexistuje",
+  "notFound.testo": "Odkaz môže byť starý alebo projekt bol stiahnutý. Vrať sa na domovskú stránku a tvor ďalej."
 };

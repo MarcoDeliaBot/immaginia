@@ -2903,4 +2903,6 @@ export const fr: Record<TranslationKey, string> = {
   "scarica.pagine.aiuto": "ex. 1, 3 — vide = toutes",
   "scarica.descrizione": "Choisis format, taille et qualité",
   "pro.etichetta": "Fonction Pro",
+  "notFound.titolo": "Cette page n'existe pas",
+  "notFound.testo": "Le lien est peut-être ancien, ou le projet a été retiré. Retourne à l'accueil et continue à créer."
 };

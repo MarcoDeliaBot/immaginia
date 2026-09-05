@@ -412,4 +412,6 @@ export const en = {
   "editor.aperturaFallita": "We couldn't open this project. Try again later.",
   "editor.tornaAllaHome": "Back to home",
   "pro.etichetta": "Pro feature",
+  "notFound.titolo": "This page doesn't exist",
+  "notFound.testo": "The link may be old, or the project may have been withdrawn. Head back home and keep creating."
 } as const;

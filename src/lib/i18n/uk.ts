@@ -2906,4 +2906,6 @@ export const uk: Record<TranslationKey, string> = {
   "scarica.pagine.aiuto": "напр. 1, 3 — порожньо = всі",
   "scarica.descrizione": "Вибери формат, розмір і якість",
   "pro.etichetta": "Функція Pro",
+  "notFound.titolo": "Цієї сторінки не існує",
+  "notFound.testo": "Посилання може бути старим, або проєкт відкликали. Повернися на головну і продовжуй створювати."
 };

@@ -2906,4 +2906,6 @@ export const no: Record<TranslationKey, string> = {
   "scarica.pagine.aiuto": "f.eks. 1, 3 — tom = alle",
   "scarica.descrizione": "Velg format, størrelse og kvalitet",
   "pro.etichetta": "Pro-funksjon",
+  "notFound.titolo": "Denne siden finnes ikke",
+  "notFound.testo": "Koblingen kan være gammel, eller prosjektet kan være trukket tilbake. Gå til forsiden og fortsett å skape."
 };

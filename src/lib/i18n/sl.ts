@@ -2906,4 +2906,6 @@ export const sl: Record<TranslationKey, string> = {
   "scarica.pagine.aiuto": "npr. 1, 3 — prazno = vse",
   "scarica.descrizione": "Izberi format, velikost in kakovost",
   "pro.etichetta": "Funkcija Pro",
+  "notFound.titolo": "Ta stran ne obstaja",
+  "notFound.testo": "Povezava je morda stara, ali je projekt umaknjen — vrni se domov in ustvarjaj naprej."
 };
