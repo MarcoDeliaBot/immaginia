@@ -2956,5 +2956,11 @@ export const hr: Record<TranslationKey, string> = {
   "trova.bottoneSostituisci": "Zamijeni",
   "trova.bottoneTutto": "Zamijeni sve",
   "trova.nessuna": "Nema podudaranja",
-  "trova.risultato": "{n} zamjena na {m} stranica"
+  "trova.risultato": "{n} zamjena na {m} stranica",
+  "navbar.openPptx": "Otvori PowerPoint",
+  "navbar.openPptx.desc": "Svaki slajd postaje stranica: tekst, jednostavni oblici i slike. Ostalo se broji i preskače.",
+  "navbar.openPptx.loading": "Čitanje PowerPoint datoteke…",
+  "navbar.openPptx.done": "Uvezeno {n} slajdova iz PowerPointa",
+  "navbar.openPptx.partial": "Uvezeno {n} slajdova; preskočeno {s} nepodržanih elemenata",
+  "navbar.openPptx.error": "Ova PowerPoint datoteka se ne može pročitati",
 };

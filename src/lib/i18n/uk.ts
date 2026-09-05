@@ -2956,5 +2956,11 @@ export const uk: Record<TranslationKey, string> = {
   "trova.bottoneSostituisci": "Замінити",
   "trova.bottoneTutto": "Замінити все",
   "trova.nessuna": "Збігів немає",
-  "trova.risultato": "{n} замін на {m} сторінках"
+  "trova.risultato": "{n} замін на {m} сторінках",
+  "navbar.openPptx": "Відкрити PowerPoint",
+  "navbar.openPptx.desc": "Кожен слайд стає сторінкою: текст, прості фігури та зображення. Решту рахують і пропускають.",
+  "navbar.openPptx.loading": "Читається файл PowerPoint…",
+  "navbar.openPptx.done": "Імпортовано {n} слайдів із PowerPoint",
+  "navbar.openPptx.partial": "Імпортовано {n} слайдів; пропущено {s} непідтримуваних елементів",
+  "navbar.openPptx.error": "Цей файл PowerPoint неможливо прочитати",
 };

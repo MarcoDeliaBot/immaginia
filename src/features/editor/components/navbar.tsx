@@ -981,6 +981,44 @@ export const Navbar = ({
     input.click();
   };
 
+  // ── IMPORTA POWERPOINT (voce 115): stesso rito del PSD — file picker
+  // nativo, toast di attesa, esiti parziali DETTI (slide tagliate dal tetto
+  // pagine e elementi non convertibili non spariscono in silenzio).
+  const openPptxPicker = () => {
+    const input = document.createElement("input");
+    input.type = "file";
+    input.accept = ".pptx,application/vnd.openxmlformats-officedocument.presentationml.presentation";
+    input.onchange = async () => {
+      const file = input.files?.[0];
+      if (!file || !editor) return;
+      const toastId = toast.loading(t("navbar.openPptx.loading"));
+      try {
+        const esito = await editor.importaPptx(file);
+        if (!esito || esito.aggiunte === 0) {
+          toast.error(t("navbar.openPptx.error"), { id: toastId });
+          return;
+        }
+        if (esito.tagliate > 0 || esito.scartati > 0) {
+          toast.success(
+            t("navbar.openPptx.partial", {
+              n: esito.aggiunte,
+              s: esito.scartati + esito.tagliate,
+            }),
+            { id: toastId },
+          );
+        } else {
+          toast.success(t("navbar.openPptx.done", { n: esito.aggiunte }), {
+            id: toastId,
+          });
+        }
+      } catch (error) {
+        console.error("PPTX import failed", error);
+        toast.error(t("navbar.openPptx.error"), { id: toastId });
+      }
+    };
+    input.click();
+  };
+
   const { openFilePicker } = useFilePicker({
     accept: ".json",
     onFilesSuccessfullySelected: ({ plainFiles }: any) => {
@@ -1090,6 +1128,19 @@ export const Navbar = ({
               title={t("navbar.openPsd")}
               description={t("navbar.openPsd.desc")}
               onClick={() => openPsdPicker()}
+            />
+            {/* VOCE 115 — l'altro verso del PPTX: l'export esiste da Presentazioni
+                V2, qui entra l'import. Ogni slide diventa una pagina NUOVA in coda
+                (il lavoro sul foglio non si tocca); testo, forme semplici e foto
+                arrivano come oggetti, il resto è contato e annunciato. */}
+            <MenuRow
+              testId="navbar-open-pptx"
+              icon={Presentation}
+              bg="bg-orange-100"
+              fg="text-orange-600"
+              title={t("navbar.openPptx")}
+              description={t("navbar.openPptx.desc")}
+              onClick={() => openPptxPicker()}
             />
             {/* VOCE 146: il salvataggio non vive solo nella barra degli
                 strumenti — su telefono quella riga scorre e «Salva ora» puo'

@@ -2956,5 +2956,11 @@ export const fi: Record<TranslationKey, string> = {
   "trova.bottoneSostituisci": "Korvaa",
   "trova.bottoneTutto": "Korvaa kaikki",
   "trova.nessuna": "Ei osumia",
-  "trova.risultato": "{n} korvausta {m} sivulla"
+  "trova.risultato": "{n} korvausta {m} sivulla",
+  "navbar.openPptx": "Avaa PowerPoint",
+  "navbar.openPptx.desc": "Jokainen dia muuttuu sivuksi: teksti, yksinkertaiset muodot ja kuvat. Muu lasketaan ja ohitetaan.",
+  "navbar.openPptx.loading": "Luetaan PowerPoint-tiedostoa…",
+  "navbar.openPptx.done": "Tuotiin {n} diaa PowerPointista",
+  "navbar.openPptx.partial": "Tuotiin {n} diaa; ohitettiin {s} tueamatonta elementtiä",
+  "navbar.openPptx.error": "Tätä PowerPoint-tiedostoa ei voi lukea",
 };

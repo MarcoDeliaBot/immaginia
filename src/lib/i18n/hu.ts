@@ -2956,5 +2956,11 @@ export const hu: Record<TranslationKey, string> = {
   "trova.bottoneSostituisci": "Csere",
   "trova.bottoneTutto": "Összes cseréje",
   "trova.nessuna": "Nincs találat",
-  "trova.risultato": "{n} csere {m} oldalon"
+  "trova.risultato": "{n} csere {m} oldalon",
+  "navbar.openPptx": "PowerPoint megnyitása",
+  "navbar.openPptx.desc": "Minden dia oldal lesz: szöveg, egyszerű alakzatok és képek. A többi számlálva kimarad.",
+  "navbar.openPptx.loading": "A PowerPoint-fájl olvasása…",
+  "navbar.openPptx.done": "{n} dia importálva a PowerPointból",
+  "navbar.openPptx.partial": "{n} dia importálva; {s} nem támogatott elem kihagyva",
+  "navbar.openPptx.error": "Ez a PowerPoint-fájl nem olvasható",
 };

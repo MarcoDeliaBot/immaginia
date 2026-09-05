@@ -2963,5 +2963,11 @@ export const zh: Record<TranslationKey, string> = {
   "trova.bottoneSostituisci": "替换",
   "trova.bottoneTutto": "全部替换",
   "trova.nessuna": "没有找到匹配项",
-  "trova.risultato": "在 {m} 个页面中替换了 {n} 处"
+  "trova.risultato": "在 {m} 个页面中替换了 {n} 处",
+  "navbar.openPptx": "打开 PowerPoint",
+  "navbar.openPptx.desc": "每张幻灯片成为一页：文本、简单形状和图片。其余内容会被计数并跳过。",
+  "navbar.openPptx.loading": "正在读取 PowerPoint 文件…",
+  "navbar.openPptx.done": "已从 PowerPoint 导入 {n} 张幻灯片",
+  "navbar.openPptx.partial": "已导入 {n} 张幻灯片；跳过 {s} 个不受支持的元素",
+  "navbar.openPptx.error": "无法读取此 PowerPoint 文件",
 };

@@ -2963,5 +2963,11 @@ export const ja: Record<TranslationKey, string> = {
   "trova.bottoneSostituisci": "置換",
   "trova.bottoneTutto": "すべて置換",
   "trova.nessuna": "一致なし",
-  "trova.risultato": "{n} 件を {m} ページで置換しました"
+  "trova.risultato": "{n} 件を {m} ページで置換しました",
+  "navbar.openPptx": "PowerPoint を開く",
+  "navbar.openPptx.desc": "各スライドがページになります：テキスト、簡単な図形、画像。それ以外は数えてスキップします。",
+  "navbar.openPptx.loading": "PowerPoint ファイルを読み込んでいます…",
+  "navbar.openPptx.done": "PowerPoint から {n} 枚のスライドを取り込みました",
+  "navbar.openPptx.partial": "{n} 枚のスライドを取り込みました。未対応の要素 {s} 個をスキップしました",
+  "navbar.openPptx.error": "この PowerPoint ファイルを読み取れません",
 };

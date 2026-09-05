@@ -462,5 +462,11 @@ export const en = {
   "trova.bottoneSostituisci": "Replace",
   "trova.bottoneTutto": "Replace all",
   "trova.nessuna": "No matches",
-  "trova.risultato": "{n} replacements in {m} pages"
+  "trova.risultato": "{n} replacements in {m} pages",
+  "navbar.openPptx": "Open PowerPoint",
+  "navbar.openPptx.desc": "Each slide becomes a page: text, simple shapes and images. Anything else is counted and skipped.",
+  "navbar.openPptx.loading": "Reading the PowerPoint file…",
+  "navbar.openPptx.done": "Imported {n} slides from PowerPoint",
+  "navbar.openPptx.partial": "Imported {n} slides; {s} unsupported elements skipped",
+  "navbar.openPptx.error": "This PowerPoint file can't be read",
 } as const;

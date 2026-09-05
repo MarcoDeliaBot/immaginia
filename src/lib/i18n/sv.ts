@@ -2956,5 +2956,11 @@ export const sv: Record<TranslationKey, string> = {
   "trova.bottoneSostituisci": "Ersätt",
   "trova.bottoneTutto": "Ersätt alla",
   "trova.nessuna": "Inga träffar",
-  "trova.risultato": "{n} ersättningar på {m} sidor"
+  "trova.risultato": "{n} ersättningar på {m} sidor",
+  "navbar.openPptx": "Öppna PowerPoint",
+  "navbar.openPptx.desc": "Varje bild blir en sida: text, enkla former och bilder. Resten räknas och hoppas över.",
+  "navbar.openPptx.loading": "Läser PowerPoint-filen…",
+  "navbar.openPptx.done": "Importerade {n} bilder från PowerPoint",
+  "navbar.openPptx.partial": "Importerade {n} bilder; {s} element som inte stöds hoppades över",
+  "navbar.openPptx.error": "Den här PowerPoint-filen kan inte läsas",
 };

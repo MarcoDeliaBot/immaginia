@@ -2956,5 +2956,11 @@ export const lt: Record<TranslationKey, string> = {
   "trova.bottoneSostituisci": "Pakeisti",
   "trova.bottoneTutto": "Pakeisti viską",
   "trova.nessuna": "Atitikmenų nėra",
-  "trova.risultato": "{n} pakeitimai {m} puslapiuose"
+  "trova.risultato": "{n} pakeitimai {m} puslapiuose",
+  "navbar.openPptx": "Atidaryti PowerPoint",
+  "navbar.openPptx.desc": "Kiekvienas skaidrė tampa puslapiu: tekstas, paprastos formos ir vaizdai. Likusi dalis skaičiuojama ir praleidžiama.",
+  "navbar.openPptx.loading": "Skaitomas PowerPoint failas…",
+  "navbar.openPptx.done": "Importuota {n} skaidrių iš „PowerPoint“",
+  "navbar.openPptx.partial": "Importuota {n} skaidrių; praleista {s} nepalaikomų elementų",
+  "navbar.openPptx.error": "Šio „PowerPoint“ failo negalima perskaityti",
 };

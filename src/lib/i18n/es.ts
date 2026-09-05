@@ -2956,5 +2956,11 @@ export const es: Record<TranslationKey, string> = {
   "trova.bottoneSostituisci": "Reemplazar",
   "trova.bottoneTutto": "Reemplazar todo",
   "trova.nessuna": "Sin coincidencias",
-  "trova.risultato": "{n} reemplazos en {m} páginas"
+  "trova.risultato": "{n} reemplazos en {m} páginas",
+  "navbar.openPptx": "Abrir PowerPoint",
+  "navbar.openPptx.desc": "Cada diapositiva se convierte en página: texto, formas simples e imágenes. Lo demás se cuenta y se omite.",
+  "navbar.openPptx.loading": "Leyendo el archivo de PowerPoint…",
+  "navbar.openPptx.done": "Importadas {n} diapositivas de PowerPoint",
+  "navbar.openPptx.partial": "Importadas {n} diapositivas; {s} elementos no admitidos omitidos",
+  "navbar.openPptx.error": "No se puede leer este archivo de PowerPoint",
 };

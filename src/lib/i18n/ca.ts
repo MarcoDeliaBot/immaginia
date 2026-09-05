@@ -2956,5 +2956,11 @@ export const ca: Record<TranslationKey, string> = {
   "trova.bottoneSostituisci": "Substitueix",
   "trova.bottoneTutto": "Substitueix-ho tot",
   "trova.nessuna": "Cap coincidència",
-  "trova.risultato": "{n} substitucions a {m} pàgines"
+  "trova.risultato": "{n} substitucions a {m} pàgines",
+  "navbar.openPptx": "Obre PowerPoint",
+  "navbar.openPptx.desc": "Cada diapositiva es converteix en pàgina: text, formes senzilles i imatges. La resta es compta i s'omet.",
+  "navbar.openPptx.loading": "S'està llegint el fitxer de PowerPoint…",
+  "navbar.openPptx.done": "S'han importat {n} diapositives de PowerPoint",
+  "navbar.openPptx.partial": "S'han importat {n} diapositives; s'han omès {s} elements no admesos",
+  "navbar.openPptx.error": "No es pot llegir aquest fitxer de PowerPoint",
 };

@@ -2956,5 +2956,11 @@ export const de: Record<TranslationKey, string> = {
   "trova.bottoneSostituisci": "Ersetzen",
   "trova.bottoneTutto": "Alle ersetzen",
   "trova.nessuna": "Keine Treffer",
-  "trova.risultato": "{n} Ersetzungen auf {m} Seiten"
+  "trova.risultato": "{n} Ersetzungen auf {m} Seiten",
+  "navbar.openPptx": "PowerPoint öffnen",
+  "navbar.openPptx.desc": "Jede Folie wird eine Seite: Text, einfache Formen und Bilder. Der Rest wird gezählt und übersprungen.",
+  "navbar.openPptx.loading": "PowerPoint-Datei wird gelesen…",
+  "navbar.openPptx.done": "{n} Folien aus PowerPoint importiert",
+  "navbar.openPptx.partial": "{n} Folien importiert; {s} nicht unterstützte Elemente übersprungen",
+  "navbar.openPptx.error": "Diese PowerPoint-Datei kann nicht gelesen werden",
 };

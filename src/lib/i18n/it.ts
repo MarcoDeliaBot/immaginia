@@ -2956,5 +2956,11 @@ export const it: Record<TranslationKey, string> = {
   "trova.bottoneSostituisci": "Sostituisci",
   "trova.bottoneTutto": "Sostituisci tutto",
   "trova.nessuna": "Nessuna corrispondenza",
-  "trova.risultato": "{n} sostituzioni in {m} pagine"
+  "trova.risultato": "{n} sostituzioni in {m} pagine",
+  "navbar.openPptx": "Apri PowerPoint",
+  "navbar.openPptx.desc": "Ogni slide diventa una pagina: testo, forme semplici e immagini. Il resto viene contato e saltato.",
+  "navbar.openPptx.loading": "Leggo il file PowerPoint…",
+  "navbar.openPptx.done": "Importate {n} slide da PowerPoint",
+  "navbar.openPptx.partial": "Importate {n} slide; {s} elementi non supportati saltati",
+  "navbar.openPptx.error": "Questo file PowerPoint non si riesce a leggere",
 };

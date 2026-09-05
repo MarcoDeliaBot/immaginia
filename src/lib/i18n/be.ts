@@ -2956,5 +2956,11 @@ export const be: Record<TranslationKey, string> = {
   "trova.bottoneSostituisci": "Замяніць",
   "trova.bottoneTutto": "Замяніць усё",
   "trova.nessuna": "Супадзенняў няма",
-  "trova.risultato": "{n} замен на {m} старонках"
+  "trova.risultato": "{n} замен на {m} старонках",
+  "navbar.openPptx": "Адкрыць PowerPoint",
+  "navbar.openPptx.desc": "Кожны слайд становіцца старонкай: тэкст, простыя фігуры і выявы. Астатняе лічыцца і прапускаецца.",
+  "navbar.openPptx.loading": "Чытаецца файл PowerPoint…",
+  "navbar.openPptx.done": "Імпартавана {n} слайдаў з PowerPoint",
+  "navbar.openPptx.partial": "Імпартавана {n} слайдаў; прапушчана {s} элементаў без падтрымкі",
+  "navbar.openPptx.error": "Гэты файл PowerPoint немагчыма прачытаць",
 };

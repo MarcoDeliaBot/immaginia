@@ -2956,5 +2956,11 @@ export const pl: Record<TranslationKey, string> = {
   "trova.bottoneSostituisci": "Zamień",
   "trova.bottoneTutto": "Zamień wszystko",
   "trova.nessuna": "Brak dopasowań",
-  "trova.risultato": "{n} zamian na {m} stronach"
+  "trova.risultato": "{n} zamian na {m} stronach",
+  "navbar.openPptx": "Otwórz PowerPoint",
+  "navbar.openPptx.desc": "Każdy slajd staje się stroną: tekst, proste kształty i obrazy. Reszta jest liczona i pomijana.",
+  "navbar.openPptx.loading": "Odczytywanie pliku PowerPoint…",
+  "navbar.openPptx.done": "Zaimportowano {n} slajdów z PowerPointa",
+  "navbar.openPptx.partial": "Zaimportowano {n} slajdów; pominięto {s} nieobsługiwanych elementów",
+  "navbar.openPptx.error": "Nie można odczytać tego pliku PowerPoint",
 };

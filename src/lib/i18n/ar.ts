@@ -2963,5 +2963,11 @@ export const ar: Record<TranslationKey, string> = {
   "trova.bottoneSostituisci": "استبدال",
   "trova.bottoneTutto": "استبدال الكل",
   "trova.nessuna": "لا توجد مطابقات",
-  "trova.risultato": "{n} استبدالات في {m} صفحات"
+  "trova.risultato": "{n} استبدالات في {m} صفحات",
+  "navbar.openPptx": "فتح PowerPoint",
+  "navbar.openPptx.desc": "كل شريحة تصبح صفحة: نص وأشكال بسيطة وصور. ويُحصى الباقي ويُتخطى.",
+  "navbar.openPptx.loading": "جارٍ قراءة ملف PowerPoint…",
+  "navbar.openPptx.done": "تم استيراد {n} شريحة من PowerPoint",
+  "navbar.openPptx.partial": "تم استيراد {n} شريحة؛ وتُركت {s} عنصرًا غير مدعوم",
+  "navbar.openPptx.error": "لا يمكن قراءة ملف PowerPoint هذا",
 };

@@ -2956,5 +2956,11 @@ export const sl: Record<TranslationKey, string> = {
   "trova.bottoneSostituisci": "Zamenjaj",
   "trova.bottoneTutto": "Zamenjaj vse",
   "trova.nessuna": "Ni zadetkov",
-  "trova.risultato": "{n} zamenjav na {m} straneh"
+  "trova.risultato": "{n} zamenjav na {m} straneh",
+  "navbar.openPptx": "Odpri PowerPoint",
+  "navbar.openPptx.desc": "Vsaka prosojnica postane stran: besedilo, preproste oblike in slike. Preostalo se šteje in preskoči.",
+  "navbar.openPptx.loading": "Branje datoteke PowerPoint…",
+  "navbar.openPptx.done": "Uvoženi {n} slajdi iz PowerPointa",
+  "navbar.openPptx.partial": "Uvoženi {n} slajdi; preskočenih {s} nepodprti elementov",
+  "navbar.openPptx.error": "Te datoteke PowerPoint ni mogoče prebrati",
 };

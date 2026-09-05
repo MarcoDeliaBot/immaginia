@@ -2956,5 +2956,11 @@ export const sk: Record<TranslationKey, string> = {
   "trova.bottoneSostituisci": "Nahradiť",
   "trova.bottoneTutto": "Nahradiť všetko",
   "trova.nessuna": "Žiadne zhody",
-  "trova.risultato": "{n} náhrad na {m} stranách"
+  "trova.risultato": "{n} náhrad na {m} stranách",
+  "navbar.openPptx": "Otvoriť PowerPoint",
+  "navbar.openPptx.desc": "Každý snímok sa stane stránkou: text, jednoduché tvary a obrázky. Zvyšok sa spočíta a vynechá.",
+  "navbar.openPptx.loading": "Načíta sa súbor PowerPoint…",
+  "navbar.openPptx.done": "Importovaných {n} snímok z PowerPointu",
+  "navbar.openPptx.partial": "Importovaných {n} snímok; vynechaných {s} nepodporovaných prvkov",
+  "navbar.openPptx.error": "Tento súbor PowerPoint sa nedá prečítať",
 };

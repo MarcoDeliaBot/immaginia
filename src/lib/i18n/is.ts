@@ -2956,5 +2956,11 @@ export const is: Record<TranslationKey, string> = {
   "trova.bottoneSostituisci": "Skipta út",
   "trova.bottoneTutto": "Skipta út öllu",
   "trova.nessuna": "Engar niðurstöður",
-  "trova.risultato": "{n} skiptingar á {m} síðum"
+  "trova.risultato": "{n} skiptingar á {m} síðum",
+  "navbar.openPptx": "Opna PowerPoint",
+  "navbar.openPptx.desc": "Hver skygga verður að síðu: texti, einföld form og myndir. Hið aftaka er talið og sleppt.",
+  "navbar.openPptx.loading": "Les PowerPoint skrána…",
+  "navbar.openPptx.done": "Flutt inn {n} skyggjur úr PowerPoint",
+  "navbar.openPptx.partial": "Flutt inn {n} skyggjur; sleppt {s} óstuðningiþáttum",
+  "navbar.openPptx.error": "Ekki er hægt að lesa þessa PowerPoint skrá",
 };

@@ -2956,5 +2956,11 @@ export const mt: Record<TranslationKey, string> = {
   "trova.bottoneSostituisci": "Biddel",
   "trova.bottoneTutto": "Biddel kollox",
   "trova.nessuna": "L-ebda tqabbil",
-  "trova.risultato": "{n} tbidliet f'{m} paġni"
+  "trova.risultato": "{n} tbidliet f'{m} paġni",
+  "navbar.openPptx": "Iftaħ PowerPoint",
+  "navbar.openPptx.desc": "Kull slide issir paġna: test, forom sempliċi u stampi. Il-bqija jiġu mgħoddha u maqbuża.",
+  "navbar.openPptx.loading": "Qed tiela l-file PowerPoint…",
+  "navbar.openPptx.done": "Importati {n} slides minn PowerPoint",
+  "navbar.openPptx.partial": "Importati {n} slides; {s} elementi mhux appoġġjati maqbuża",
+  "navbar.openPptx.error": "Dan il-file PowerPoint ma jistax jiġi mqara",
 };

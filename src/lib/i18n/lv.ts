@@ -2956,5 +2956,11 @@ export const lv: Record<TranslationKey, string> = {
   "trova.bottoneSostituisci": "Aizstāt",
   "trova.bottoneTutto": "Aizstāt visu",
   "trova.nessuna": "Nav atbilstību",
-  "trova.risultato": "{n} aizstāšanas {m} lapās"
+  "trova.risultato": "{n} aizstāšanas {m} lapās",
+  "navbar.openPptx": "Atvērt PowerPoint",
+  "navbar.openPptx.desc": "Katrs slaids kļūst par lapu: teksts, vienkāršas formas un attēli. Pārējo ieskaita un izlaiž.",
+  "navbar.openPptx.loading": "Tiek lasīts PowerPoint fails…",
+  "navbar.openPptx.done": "No PowerPoint importēti {n} slaidi",
+  "navbar.openPptx.partial": "Importēti {n} slaidi; izlaisti {s} neatbalstīti elementi",
+  "navbar.openPptx.error": "Šo PowerPoint failu nevar nolasīt",
 };

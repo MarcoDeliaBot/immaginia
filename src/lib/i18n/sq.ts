@@ -2953,5 +2953,11 @@ export const sq: Record<TranslationKey, string> = {
   "trova.bottoneSostituisci": "Zëvendëso",
   "trova.bottoneTutto": "Zëvendëso të gjitha",
   "trova.nessuna": "Nuk ka përputhje",
-  "trova.risultato": "{n} zëvendësime në {m} faqe"
+  "trova.risultato": "{n} zëvendësime në {m} faqe",
+  "navbar.openPptx": "Hap PowerPoint",
+  "navbar.openPptx.desc": "Çdo sllajd bëhet faqe: tekst, forma të thjeshta dhe imazhe. Pjesa tjetër numërohet dhe anashkalohet.",
+  "navbar.openPptx.loading": "Po lexohet skedari PowerPoint…",
+  "navbar.openPptx.done": "U importuan {n} sllajde nga PowerPoint",
+  "navbar.openPptx.partial": "U importuan {n} sllajde; u anashkaluan {s} elemente të pambuluara",
+  "navbar.openPptx.error": "Kjo skedar PowerPoint nuk mund të lexohet",
 };
