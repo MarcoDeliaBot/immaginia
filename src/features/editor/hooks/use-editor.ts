@@ -50,6 +50,7 @@ import {
   togliSfondoPagina,
   trovaSfondoPagina,
 } from "@/features/editor/utils/page-background";
+import { creaCambioFormato } from "@/features/editor/utils/cambio-formato-riflusso";
 import {
   PageState,
   MAX_PAGES,
@@ -311,6 +312,16 @@ const buildEditor = ({
   };
 
   const getWorkspace = () => trovaFoglio(canvas);
+
+  // VOCE 152: il cambio formato (scala uniforme della 47 + riflusso intelligente)
+  // vive in utils/cambio-formato-riflusso.ts — l'undicesimo distacco a
+  // dipendenze corte, come insegna il decimo (197): il tetto scende col file.
+  const { scalaTuttoUniforme, cambiaFormatoRiflussando } = creaCambioFormato({
+    canvas,
+    getWorkspace,
+    autoZoom,
+    save,
+  });
 
   const { importSvgAsLayers, importPsdAsLayers } = createImportBridge({
     canvas,
@@ -1107,36 +1118,13 @@ const buildEditor = ({
       canvas.requestRenderAll();
     },
     // ── Ridimensiona magico (#47): adatta anche gli elementi ──
-    changeSizeMagic: (value: { width: number; height: number }) => {
-      const ws = getWorkspace();
-      if (!ws) return;
-      const old = {
-        w: ws.width ?? 1,
-        h: ws.height ?? 1,
-        l: ws.left ?? 0,
-        t: ws.top ?? 0,
-      };
-      const sx = value.width / old.w;
-      const sy = value.height / old.h;
-      const s = Math.min(sx, sy); // gli elementi scalano uniformi, mai deformati
-
-      ws.set({ width: value.width, height: value.height });
-
-      canvas.getObjects().forEach((o) => {
-        if (o === ws || isGuide(o)) return;
-        o.set({
-          left: old.l + ((o.left ?? 0) - old.l) * sx,
-          top: old.t + ((o.top ?? 0) - old.t) * sy,
-          scaleX: (o.scaleX ?? 1) * s,
-          scaleY: (o.scaleY ?? 1) * s,
-        });
-        o.setCoords();
-      });
-
-      autoZoom();
-      canvas.requestRenderAll();
-      save();
-    },
+    // (voce 152: il corpo è `scalaTuttoUniforme`, condiviso col ripiego del
+    // riflusso — stesso comportamento di prima, una sola verità.)
+    changeSizeMagic: (value: { width: number; height: number }) =>
+      scalaTuttoUniforme(value),
+    // VOCE 152: il cambio formato passa dal riflusso intelligente; torna la
+    // lista degli avvisi (le decisioni prese, da mostrare all'utente).
+    changeSizeRiflusso: cambiaFormatoRiflussando,
     // Il canvas mostra una pagina; switchPage e pagesRef persistono l'intero
     // progetto nello stesso campo JSON, senza una seconda architettura.
     // Il tipo prometteva `save`, ma l'oggetto non lo esponeva: «Riprova»
