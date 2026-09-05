@@ -10,6 +10,7 @@
 // ─────────────────────────────────────────────────────────────────────────────
 import type { TextEffect } from "../features/editor/utils/text-effects";
 import type { ImageAdjust } from "../features/editor/types";
+import type { FxType } from "../features/editor/utils/fx-core";
 
 declare module "fabric/fabric-impl" {
   interface Object {
@@ -28,7 +29,7 @@ declare module "fabric/fabric-impl" {
     /** Il nome del filtro applicato, per l'etichetta dei livelli. */
     filterName?: string;
     /** L'effetto «wow» a un campo (tipo e intensità), distinto dai filtri Fabric. */
-    fx?: { type?: string; amount?: number };
+    fx?: { type?: FxType; amount?: number };
     /** VOCE 293: l'oggetto nasce da un template Pro — resta Pro per chi non paga. */
     immaginiaPro?: boolean;
     /** Filigrana: la sostituzione atomica la cerca e la toglie da sola. */
@@ -66,6 +67,8 @@ declare module "fabric/fabric-impl" {
   interface Canvas {
     /** Il canvas inferiore reale: serve a leggere il pixel sotto il cursore. */
     lowerCanvasEl?: HTMLCanvasElement;
+    /** Il canvas superiore (eventi): serve la geometria del punto del click. */
+    upperCanvasEl?: HTMLCanvasElement;
     /** La cache delle misure per le guide (grid-guides.ts). */
     __measures?: unknown;
     /** Il badge «guide attive» disegnato sul foglio (grid-guides.ts). */

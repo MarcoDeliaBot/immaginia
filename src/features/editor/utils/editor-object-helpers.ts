@@ -17,9 +17,9 @@ export function setupRotationControl() {
   __rotationReady = true;
 
   fabric.Object.prototype.snapAngle = 15;
-  (fabric.Object.prototype as any).snapThreshold = 8;
+  fabric.Object.prototype.snapThreshold = 8;
 
-  const mtr = (fabric.Object.prototype.controls as any)?.mtr;
+  const mtr = fabric.Object.prototype.controls?.mtr;
   if (!mtr) return;
 
   // ── ROTELLINA ALL'ANGOLO IN ALTO A DESTRA (29/7, Marco: «non posso ruotare
@@ -156,7 +156,7 @@ export const costruisciCatenaFiltri = (image: fabric.Image) => {
     else if (preset) filters.push(preset);
   }
 
-  const F = fabric.Image.filters as any;
+  const F = fabric.Image.filters;
   if (adj.brightness) filters.push(new F.Brightness({ brightness: adj.brightness }));
   if (adj.contrast) filters.push(new F.Contrast({ contrast: adj.contrast }));
   if (adj.saturation) filters.push(new F.Saturation({ saturation: adj.saturation }));
@@ -167,11 +167,11 @@ export const costruisciCatenaFiltri = (image: fabric.Image) => {
   // catena, così lavorano sul risultato di preset+regolazioni
   const fx = image.fx;
   if (fx?.type && fx.type !== "none") {
-    const fxFilter = makeFxFilter(fx.type as any, fx.amount ?? 5);
+    const fxFilter = makeFxFilter(fx.type, fx.amount ?? 5);
     if (fxFilter) filters.push(fxFilter);
   }
 
-  image.filters = filters as any;
+  image.filters = filters;
   // ⚠️ NIENTE applyFilters qui (voce 95): la matematica dei filtri gira FUORI dal
   // thread. Chi vuole il risultato SINCRONO usa `rebuildImageFilters` qui sotto.
 };
