@@ -584,8 +584,11 @@ check(
   "dimensione use-editor.ts",
   lines("src/features/editor/hooks/use-editor.ts"),
   // perché: decimo split — Raggruppa/separa+Blocca (#60) e' sceso in
-  // utils/editor-gruppi-blocco.ts (voce 292/293, incarico 197).
-  2_124,
+  // utils/editor-gruppi-blocco.ts (voce 292/293, incarico 197). La fusione
+  // con la dieta minima di ZCode (fireCanvasEvent+FilterMark estratti, setup
+  // self-invocato) porta il conteggio reale a 2.104: il tetto segue la misura
+  // con il margine della regola 3.
+  2_110,
   " righe",
 );
 check(
