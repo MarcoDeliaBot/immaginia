@@ -27,7 +27,7 @@
 
 | Totale attivo | Non iniziate | Parziali | In lavorazione | Bloccate | Posso farle io | Condivise/esterne |
 |---:|---:|---:|---:|---:|---:|---:|
-| **113** | **23** | **69** | **2** | **19** | **75** | **38** |
+| **114** | **23** | **69** | **2** | **20** | **76** | **38** |
 
 ## Lista operativa completa, in ordine di priorità
 
@@ -146,9 +146,10 @@
 | **111** | 🔴 **NON INIZIATA** | 🤖 Io | **278** | **Musica: riga viva e barra di progresso — *chiesta da Marco il 31/8*** | Criteri: nessun nuovo state globale, l'effetto sparisce in pausa (resta un bordo tenue), il seek non fa partire download nuovi. |
 | **112** | 🔴 **NON INIZIATA** | 🤖 Io | **292** | **I quattro tetti alzati senza voce: la correzione — *errore di ZCode, correzione ordinata da Marco («PUNTO 4 SÌ»)*** | I fatti: l'1/9 alle 11:32 ZCode ha alzato quattro tetti (raw editor 1.677.300→1.690.000, gzip 510.100→518.000, dashboard 710.000→725.000, disabilitazioni ESLint 46→50) citando «ordine di Marco: deve andare online». |
 | **113** | ⛔ **BLOCCATA** | 🤖 Io | **293** | **La corona Pro sugli oggetti: bandierina Pro per contenuto e migrazione dei dati esistenti — *staccata dalla 248 su misura di Claude Code e ZCode*** | Stato: 🔴 NON INIZIATA — parte DOPO le tranche 0-2 della 248. Una bandierina Pro per oggetto (scritta alla applicazione del template, letta dall'editor per chiudere il free) + la migrazione idempotente dei progetti… |
+| **114** | ⛔ **BLOCCATA** | 🤖 Io | **288** | **Formati personalizzati anche in centimetri — *registrata il 5/9: viveva solo nella scheda del cervello 1; la 184 l'ha misurata lo stesso*** | BLOCCATA sulla decisione DPI (tre vie: 96 ovunque a costo zero · 300 nel solo contesto stampa · DPI nel documento, che è migrazione). Il motore delle unità c'è già dalla voce 267; il preset A4 è 2480×3508 (300 DPI) in… |
 
 <details>
-<summary><strong>Apri i dettagli completi delle 113 attività</strong></summary>
+<summary><strong>Apri i dettagli completi delle 114 attività</strong></summary>
 
 ### 1 · 132 · Modalità giorno/notte unica in tutto il sito — *chiesta da Marco il 13/8 dopo il collaudo di /roadmap*
 
@@ -1307,6 +1308,16 @@
 **Prossimo passo:** Stato: 🔴 NON INIZIATA — parte DOPO le tranche 0-2 della 248. Una bandierina Pro per oggetto (scritta alla applicazione del template, letta dall'editor per chiudere il free) + la migrazione idempotente dei progetti…
 
 **Confine completo:** Stato: 🔴 NON INIZIATA — parte DOPO le tranche 0-2 della 248. Una bandierina Pro per oggetto (scritta alla applicazione del template, letta dall'editor per chiudere il free) + la migrazione idempotente dei progetti esistenti. Fuori dal ramo della 248 perché: tocca l'editor di tutti i clienti paganti (un difetto lì rompe l'editor, non la condivisione) e la sua migrazione brucerebbe l'assicurazione «nessuna migrazione → torni indietro senza cicatrici» del resto della voce. La finestra provvisoria (ospiti modificano tutto, versione automatica a rete) è quella descritta nella 248. Prove: unitarie sulla bandierina e sulla migrazione idempotente, e2e con un free davanti a un oggetto Pro (lo vede, non lo muove, l'export rispetta la scelta di Marco su acquerello/esclusione).
+
+---
+
+### 114 · 288 · Formati personalizzati anche in centimetri — *registrata il 5/9: viveva solo nella scheda del cervello 1; la 184 l'ha misurata lo stesso*
+
+**⛔ BLOCCATA** · **🤖 Io**
+
+**Prossimo passo:** BLOCCATA sulla decisione DPI (tre vie: 96 ovunque a costo zero · 300 nel solo contesto stampa · DPI nel documento, che è migrazione). Il motore delle unità c'è già dalla voce 267; il preset A4 è 2480×3508 (300 DPI) in…
+
+**Confine completo:** ⛔ BLOCCATA sulla decisione DPI (tre vie: 96 ovunque a costo zero · 300 nel solo contesto stampa · DPI nel documento, che è migrazione). Il motore delle unità c'è già dalla voce 267; il preset A4 è 2480×3508 (300 DPI) in resize-formati.tsx:38; le unità cm/in/mm stanno nel pannello Ridimensiona ma non nel dialog Nuovo.
 
 ---
 

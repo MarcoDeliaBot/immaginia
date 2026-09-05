@@ -4864,6 +4864,10 @@ const CODA_CANONICA = [
   { voce: 246, nome: "censimento app e integrazioni", stato: "Il censimento delle app: cosa esiste gratis e come entra da noi", pubblica: null },
   { voce: 248, nome: "condivisione editabile o vista", stato: "Condivisione: solo vista o editabile, lo decide chi condivide", pubblica: null },
   { voce: 254, nome: "espandi immagine", stato: "Espandi immagine: dalla vetrina al vero", pubblica: null },
+  // 5/9: registrata dalla misura del 184 (viveva solo nella scheda del
+  // cervello 1). BLOCCATA sulla decisione DPI: 96 ovunque, 300 nel contesto
+  // stampa, o DPI nel documento (migrazione). Il motore delle unità esiste (267).
+  { voce: 288, nome: "formati personalizzati in centimetri", stato: "Formati personalizzati anche in centimetri", pubblica: null },
   { voce: 255, nome: "sezione app nel registro", stato: "La sezione App entra nel registro", pubblica: null },
 
   { voce: 257, nome: "voce narrante italiana tts", stato: "Voce narrante italiana (TTS) a crediti", pubblica: null },
