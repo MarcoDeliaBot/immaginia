@@ -2956,5 +2956,11 @@ export const el: Record<TranslationKey, string> = {
   "trova.bottoneSostituisci": "Αντικατάσταση",
   "trova.bottoneTutto": "Αντικατάσταση όλων",
   "trova.nessuna": "Καμία αντιστοιχία",
-  "trova.risultato": "{n} αντικαταστάσεις σε {m} σελίδες"
+  "trova.risultato": "{n} αντικαταστάσεις σε {m} σελίδες",
+  "memories.titolo": "Οι συλλογές σου",
+  "memories.nuova": "Νέα συλλογή",
+  "memories.condividi": "Κοινοποίηση",
+  "memories.revoca": "Ανάκληση",
+  "memories.vuoto": "Καμία συλλογή ακόμη: δημιούργησε μία"
+
 };

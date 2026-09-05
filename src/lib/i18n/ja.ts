@@ -2963,5 +2963,11 @@ export const ja: Record<TranslationKey, string> = {
   "trova.bottoneSostituisci": "置換",
   "trova.bottoneTutto": "すべて置換",
   "trova.nessuna": "一致なし",
-  "trova.risultato": "{n} 件を {m} ページで置換しました"
+  "trova.risultato": "{n} 件を {m} ページで置換しました",
+  "memories.titolo": "あなたのコレクション",
+  "memories.nuova": "新しいコレクション",
+  "memories.condividi": "共有",
+  "memories.revoca": "取り消す",
+  "memories.vuoto": "コレクションはまだありません：作りましょう"
+
 };

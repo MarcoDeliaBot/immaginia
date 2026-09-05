@@ -2956,5 +2956,11 @@ export const sk: Record<TranslationKey, string> = {
   "trova.bottoneSostituisci": "Nahradiť",
   "trova.bottoneTutto": "Nahradiť všetko",
   "trova.nessuna": "Žiadne zhody",
-  "trova.risultato": "{n} náhrad na {m} stranách"
+  "trova.risultato": "{n} náhrad na {m} stranách",
+  "memories.titolo": "Vaše kolekcie",
+  "memories.nuova": "Nová kolekcia",
+  "memories.condividi": "Zdieľať",
+  "memories.revoca": "Zrušiť zdieľanie",
+  "memories.vuoto": "Zatiaľ žiadne kolekcie: vytvorte prvú"
+
 };

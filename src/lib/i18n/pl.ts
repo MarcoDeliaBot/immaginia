@@ -2956,5 +2956,11 @@ export const pl: Record<TranslationKey, string> = {
   "trova.bottoneSostituisci": "Zamień",
   "trova.bottoneTutto": "Zamień wszystko",
   "trova.nessuna": "Brak dopasowań",
-  "trova.risultato": "{n} zamian na {m} stronach"
+  "trova.risultato": "{n} zamian na {m} stronach",
+  "memories.titolo": "Twoje kolekcje",
+  "memories.nuova": "Nowa kolekcja",
+  "memories.condividi": "Udostępnij",
+  "memories.revoca": "Cofnij udostępnianie",
+  "memories.vuoto": "Jeszcze żadnych kolekcji: utwórz pierwszą"
+
 };

@@ -2956,5 +2956,11 @@ export const lv: Record<TranslationKey, string> = {
   "trova.bottoneSostituisci": "Aizstāt",
   "trova.bottoneTutto": "Aizstāt visu",
   "trova.nessuna": "Nav atbilstību",
-  "trova.risultato": "{n} aizstāšanas {m} lapās"
+  "trova.risultato": "{n} aizstāšanas {m} lapās",
+  "memories.titolo": "Tavas kolekcijas",
+  "memories.nuova": "Jauna kolekcija",
+  "memories.condividi": "Koplietot",
+  "memories.revoca": "Atsaukt",
+  "memories.vuoto": "Vēl nav kolekciju: izveido pirmo"
+
 };

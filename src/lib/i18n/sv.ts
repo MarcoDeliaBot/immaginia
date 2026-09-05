@@ -2956,5 +2956,11 @@ export const sv: Record<TranslationKey, string> = {
   "trova.bottoneSostituisci": "Ersätt",
   "trova.bottoneTutto": "Ersätt alla",
   "trova.nessuna": "Inga träffar",
-  "trova.risultato": "{n} ersättningar på {m} sidor"
+  "trova.risultato": "{n} ersättningar på {m} sidor",
+  "memories.titolo": "Dina samlingar",
+  "memories.nuova": "Ny samling",
+  "memories.condividi": "Dela",
+  "memories.revoca": "Ångra delning",
+  "memories.vuoto": "Inga samlingar ännu: skapa en"
+
 };

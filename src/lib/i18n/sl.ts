@@ -2956,5 +2956,11 @@ export const sl: Record<TranslationKey, string> = {
   "trova.bottoneSostituisci": "Zamenjaj",
   "trova.bottoneTutto": "Zamenjaj vse",
   "trova.nessuna": "Ni zadetkov",
-  "trova.risultato": "{n} zamenjav na {m} straneh"
+  "trova.risultato": "{n} zamenjav na {m} straneh",
+  "memories.titolo": "Tvoje zbirke",
+  "memories.nuova": "Nova zbirka",
+  "memories.condividi": "Deli",
+  "memories.revoca": "Prekliči",
+  "memories.vuoto": "Še ni zbirk: ustvari prvo"
+
 };

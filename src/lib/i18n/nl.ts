@@ -2956,5 +2956,11 @@ export const nl: Record<TranslationKey, string> = {
   "trova.bottoneSostituisci": "Vervangen",
   "trova.bottoneTutto": "Alles vervangen",
   "trova.nessuna": "Geen overeenkomsten",
-  "trova.risultato": "{n} vervangingen op {m} pagina's"
+  "trova.risultato": "{n} vervangingen op {m} pagina's",
+  "memories.titolo": "Jouw verzamelingen",
+  "memories.nuova": "Nieuwe verzameling",
+  "memories.condividi": "Delen",
+  "memories.revoca": "Intrekken",
+  "memories.vuoto": "Nog geen verzamelingen: maak er een"
+
 };

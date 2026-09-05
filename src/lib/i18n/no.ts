@@ -2956,5 +2956,11 @@ export const no: Record<TranslationKey, string> = {
   "trova.bottoneSostituisci": "Erstatt",
   "trova.bottoneTutto": "Erstatt alle",
   "trova.nessuna": "Ingen treff",
-  "trova.risultato": "{n} erstatninger på {m} sider"
+  "trova.risultato": "{n} erstatninger på {m} sider",
+  "memories.titolo": "Samlingene dine",
+  "memories.nuova": "Ny samling",
+  "memories.condividi": "Del",
+  "memories.revoca": "Tilbakekall",
+  "memories.vuoto": "Ingen samlinger ennå: lag en"
+
 };

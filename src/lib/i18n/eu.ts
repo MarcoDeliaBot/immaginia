@@ -2956,5 +2956,11 @@ export const eu: Record<TranslationKey, string> = {
   "trova.bottoneSostituisci": "Ordezkatu",
   "trova.bottoneTutto": "Ordezkatu dena",
   "trova.nessuna": "Ez dago bat etortzerik",
-  "trova.risultato": "{n} ordezkapen {m} orrialdetan"
+  "trova.risultato": "{n} ordezkapen {m} orrialdetan",
+  "memories.titolo": "Zure bildumak",
+  "memories.nuova": "Bilduma berria",
+  "memories.condividi": "Partekatu",
+  "memories.revoca": "Ezeztatu",
+  "memories.vuoto": "Oraindik bildumarik ez dago: sortu bat"
+
 };

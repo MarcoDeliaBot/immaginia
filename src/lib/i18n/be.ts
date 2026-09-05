@@ -2956,5 +2956,11 @@ export const be: Record<TranslationKey, string> = {
   "trova.bottoneSostituisci": "Замяніць",
   "trova.bottoneTutto": "Замяніць усё",
   "trova.nessuna": "Супадзенняў няма",
-  "trova.risultato": "{n} замен на {m} старонках"
+  "trova.risultato": "{n} замен на {m} старонках",
+  "memories.titolo": "Вашы калекцыі",
+  "memories.nuova": "Новая калекцыя",
+  "memories.condividi": "Падзяліцца",
+  "memories.revoca": "Адмяніць",
+  "memories.vuoto": "Яшчэ няма калекцый: ствары першую"
+
 };

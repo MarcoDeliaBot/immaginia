@@ -2956,5 +2956,11 @@ export const is: Record<TranslationKey, string> = {
   "trova.bottoneSostituisci": "Skipta út",
   "trova.bottoneTutto": "Skipta út öllu",
   "trova.nessuna": "Engar niðurstöður",
-  "trova.risultato": "{n} skiptingar á {m} síðum"
+  "trova.risultato": "{n} skiptingar á {m} síðum",
+  "memories.titolo": "Söfnin þín",
+  "memories.nuova": "Nýtt safn",
+  "memories.condividi": "Deila",
+  "memories.revoca": "Afturkalla",
+  "memories.vuoto": "Enn engar söfn: búðu til eitt"
+
 };

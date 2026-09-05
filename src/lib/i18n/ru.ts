@@ -2953,5 +2953,11 @@ export const ru: Record<TranslationKey, string> = {
   "trova.bottoneSostituisci": "Заменить",
   "trova.bottoneTutto": "Заменить всё",
   "trova.nessuna": "Совпадений нет",
-  "trova.risultato": "{n} замен на {m} страницах"
+  "trova.risultato": "{n} замен на {m} страницах",
+  "memories.titolo": "Ваши подборки",
+  "memories.nuova": "Новая подборка",
+  "memories.condividi": "Поделиться",
+  "memories.revoca": "Отозвать",
+  "memories.vuoto": "Пока нет подборок: создай первую"
+
 };

@@ -2956,5 +2956,11 @@ export const lt: Record<TranslationKey, string> = {
   "trova.bottoneSostituisci": "Pakeisti",
   "trova.bottoneTutto": "Pakeisti viską",
   "trova.nessuna": "Atitikmenų nėra",
-  "trova.risultato": "{n} pakeitimai {m} puslapiuose"
+  "trova.risultato": "{n} pakeitimai {m} puslapiuose",
+  "memories.titolo": "Tavo rinkiniai",
+  "memories.nuova": "Naujas rinkinys",
+  "memories.condividi": "Bendrinti",
+  "memories.revoca": "Atšaukti",
+  "memories.vuoto": "Dar nėra rinkinių: sukurk pirmąjį"
+
 };

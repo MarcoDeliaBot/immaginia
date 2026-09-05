@@ -2956,5 +2956,11 @@ export const ro: Record<TranslationKey, string> = {
   "trova.bottoneSostituisci": "Înlocuiește",
   "trova.bottoneTutto": "Înlocuiește tot",
   "trova.nessuna": "Nicio potrivire",
-  "trova.risultato": "{n} înlocuiri în {m} pagini"
+  "trova.risultato": "{n} înlocuiri în {m} pagini",
+  "memories.titolo": "Colecțiile tale",
+  "memories.nuova": "Colecție nouă",
+  "memories.condividi": "Partajează",
+  "memories.revoca": "Retrage",
+  "memories.vuoto": "Încă nicio colecție: creează una"
+
 };

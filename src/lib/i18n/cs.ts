@@ -2956,5 +2956,11 @@ export const cs: Record<TranslationKey, string> = {
   "trova.bottoneSostituisci": "Nahradit",
   "trova.bottoneTutto": "Nahradit vše",
   "trova.nessuna": "Žádné shody",
-  "trova.risultato": "{n} nahrazení na {m} stranách"
+  "trova.risultato": "{n} nahrazení na {m} stranách",
+  "memories.titolo": "Vaše sbírky",
+  "memories.nuova": "Nová sbírka",
+  "memories.condividi": "Sdílet",
+  "memories.revoca": "Zrušit sdílení",
+  "memories.vuoto": "Zatím žádné sbírky: vytvořte první"
+
 };

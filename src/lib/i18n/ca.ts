@@ -2956,5 +2956,11 @@ export const ca: Record<TranslationKey, string> = {
   "trova.bottoneSostituisci": "Substitueix",
   "trova.bottoneTutto": "Substitueix-ho tot",
   "trova.nessuna": "Cap coincidència",
-  "trova.risultato": "{n} substitucions a {m} pàgines"
+  "trova.risultato": "{n} substitucions a {m} pàgines",
+  "memories.titolo": "Les teves col·leccions",
+  "memories.nuova": "Nova col·lecció",
+  "memories.condividi": "Comparteix",
+  "memories.revoca": "Revoca",
+  "memories.vuoto": "Encara no hi ha col·leccions: crea'n una"
+
 };

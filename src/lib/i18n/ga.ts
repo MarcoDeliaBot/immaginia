@@ -2956,5 +2956,11 @@ export const ga: Record<TranslationKey, string> = {
   "trova.bottoneSostituisci": "Athraigh",
   "trova.bottoneTutto": "Athraigh gach rud",
   "trova.nessuna": "Gan meaitseáil",
-  "trova.risultato": "{n} athrú i {m} leathanach"
+  "trova.risultato": "{n} athrú i {m} leathanach",
+  "memories.titolo": "Do chruinnithe",
+  "memories.nuova": "Cruinneas nua",
+  "memories.condividi": "Comhroinn",
+  "memories.revoca": "Cuir ar ceal",
+  "memories.vuoto": "Faoi láthair níl aon bhailiúchán: cruthaigh ceann"
+
 };

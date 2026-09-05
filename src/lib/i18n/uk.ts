@@ -2956,5 +2956,11 @@ export const uk: Record<TranslationKey, string> = {
   "trova.bottoneSostituisci": "Замінити",
   "trova.bottoneTutto": "Замінити все",
   "trova.nessuna": "Збігів немає",
-  "trova.risultato": "{n} замін на {m} сторінках"
+  "trova.risultato": "{n} замін на {m} сторінках",
+  "memories.titolo": "Ваші добірки",
+  "memories.nuova": "Нова добірка",
+  "memories.condividi": "Поділитися",
+  "memories.revoca": "Відкликати",
+  "memories.vuoto": "Ще немає добірок: створи першу"
+
 };

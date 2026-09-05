@@ -2956,5 +2956,11 @@ export const mt: Record<TranslationKey, string> = {
   "trova.bottoneSostituisci": "Biddel",
   "trova.bottoneTutto": "Biddel kollox",
   "trova.nessuna": "L-ebda tqabbil",
-  "trova.risultato": "{n} tbidliet f'{m} paġni"
+  "trova.risultato": "{n} tbidliet f'{m} paġni",
+  "memories.titolo": "Il-kollezzjonijiet tiegħek",
+  "memories.nuova": "Kollezzjoni ġdida",
+  "memories.condividi": "Aqsam",
+  "memories.revoca": "Irtira",
+  "memories.vuoto": "Għad m'hemm l-ebda kollezzjoni: oħloq waħda"
+
 };

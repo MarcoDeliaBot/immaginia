@@ -2963,5 +2963,11 @@ export const ko: Record<TranslationKey, string> = {
   "trova.bottoneSostituisci": "바꾸기",
   "trova.bottoneTutto": "모두 바꾸기",
   "trova.nessuna": "일치 항목 없음",
-  "trova.risultato": "{m}개 페이지에서 {n}개 바꿨습니다"
+  "trova.risultato": "{m}개 페이지에서 {n}개 바꿨습니다",
+  "memories.titolo": "내 컬렉션",
+  "memories.nuova": "새 컬렉션",
+  "memories.condividi": "공유",
+  "memories.revoca": "공유 취소",
+  "memories.vuoto": "추억 추가"
+
 };

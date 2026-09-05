@@ -2963,5 +2963,11 @@ export const zh: Record<TranslationKey, string> = {
   "trova.bottoneSostituisci": "替换",
   "trova.bottoneTutto": "全部替换",
   "trova.nessuna": "没有找到匹配项",
-  "trova.risultato": "在 {m} 个页面中替换了 {n} 处"
+  "trova.risultato": "在 {m} 个页面中替换了 {n} 处",
+  "memories.titolo": "你的合集",
+  "memories.nuova": "新建合集",
+  "memories.condividi": "分享",
+  "memories.revoca": "撤销分享",
+  "memories.vuoto": "还没有合集：创建一个吧"
+
 };

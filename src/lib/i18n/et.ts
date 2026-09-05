@@ -2956,5 +2956,11 @@ export const et: Record<TranslationKey, string> = {
   "trova.bottoneSostituisci": "Asenda",
   "trova.bottoneTutto": "Asenda kõik",
   "trova.nessuna": "Vasteid ei leitud",
-  "trova.risultato": "{n} asendust {m} lehel"
+  "trova.risultato": "{n} asendust {m} lehel",
+  "memories.titolo": "Sinu kogud",
+  "memories.nuova": "Uus kogu",
+  "memories.condividi": "Jaga",
+  "memories.revoca": "Tühista",
+  "memories.vuoto": "Veel ühtegi kogu pole: loo esimene"
+
 };

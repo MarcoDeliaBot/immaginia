@@ -2956,5 +2956,11 @@ export const hu: Record<TranslationKey, string> = {
   "trova.bottoneSostituisci": "Csere",
   "trova.bottoneTutto": "Összes cseréje",
   "trova.nessuna": "Nincs találat",
-  "trova.risultato": "{n} csere {m} oldalon"
+  "trova.risultato": "{n} csere {m} oldalon",
+  "memories.titolo": "Gyűjteményeid",
+  "memories.nuova": "Új gyűjtemény",
+  "memories.condividi": "Megosztás",
+  "memories.revoca": "Visszavonás",
+  "memories.vuoto": "Még nincs gyűjtemény: hozz létre egyet"
+
 };

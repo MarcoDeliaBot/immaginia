@@ -2956,5 +2956,11 @@ export const fi: Record<TranslationKey, string> = {
   "trova.bottoneSostituisci": "Korvaa",
   "trova.bottoneTutto": "Korvaa kaikki",
   "trova.nessuna": "Ei osumia",
-  "trova.risultato": "{n} korvausta {m} sivulla"
+  "trova.risultato": "{n} korvausta {m} sivulla",
+  "memories.titolo": "Kokoelmasi",
+  "memories.nuova": "Uusi kokoelma",
+  "memories.condividi": "Jaa",
+  "memories.revoca": "Peru jakaminen",
+  "memories.vuoto": "Ei vielä kokoelmia: luo yksi"
+
 };

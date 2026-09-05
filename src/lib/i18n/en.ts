@@ -462,5 +462,11 @@ export const en = {
   "trova.bottoneSostituisci": "Replace",
   "trova.bottoneTutto": "Replace all",
   "trova.nessuna": "No matches",
-  "trova.risultato": "{n} replacements in {m} pages"
+  "trova.risultato": "{n} replacements in {m} pages",
+  "memories.titolo": "Your collections",
+  "memories.nuova": "New collection",
+  "memories.condividi": "Share",
+  "memories.revoca": "Revoke",
+  "memories.vuoto": "No collections yet: create one"
+
 } as const;
