@@ -2963,5 +2963,15 @@ export const ko: Record<TranslationKey, string> = {
   "trova.bottoneSostituisci": "바꾸기",
   "trova.bottoneTutto": "모두 바꾸기",
   "trova.nessuna": "일치 항목 없음",
-  "trova.risultato": "{m}개 페이지에서 {n}개 바꿨습니다"
+  "trova.risultato": "{m}개 페이지에서 {n}개 바꿨습니다",
+  "elements.favorites": "즐겨찾기",
+  "elements.favAdd": "즐겨찾기에 추가",
+  "elements.favRemove": "즐겨찾기에서 제거",
+  "guida.titolo": "간단하게 시작해 봅시다",
+  "guida.desc": "시작하기 위한 세 개의 문: 하나를 고르거나 이 카드를 닫으세요.",
+  "guida.btnTitolo": "제목 추가",
+  "guida.btnElementi": "요소 열기",
+  "guida.btnTemplate": "템플릿 둘러보기",
+  "guida.chiudi": "닫기",
+  "guida.tuoTitolo": "당신의 제목",
 };

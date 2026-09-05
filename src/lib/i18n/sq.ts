@@ -2953,5 +2953,15 @@ export const sq: Record<TranslationKey, string> = {
   "trova.bottoneSostituisci": "Zëvendëso",
   "trova.bottoneTutto": "Zëvendëso të gjitha",
   "trova.nessuna": "Nuk ka përputhje",
-  "trova.risultato": "{n} zëvendësime në {m} faqe"
+  "trova.risultato": "{n} zëvendësime në {m} faqe",
+  "elements.favorites": "Të preferuara",
+  "elements.favAdd": "Shto të preferuara",
+  "elements.favRemove": "Hiq nga të preferuarat",
+  "guida.titolo": "Fillojmë thjesht",
+  "guida.desc": "Tre dyer për të filluar: zgjidh një, ose mbylle kartën.",
+  "guida.btnTitolo": "Shto një titull",
+  "guida.btnElementi": "Hap elementet",
+  "guida.btnTemplate": "Shfleto modelet",
+  "guida.chiudi": "Mbyll",
+  "guida.tuoTitolo": "Titulli yt",
 };

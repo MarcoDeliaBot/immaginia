@@ -2956,5 +2956,15 @@ export const nl: Record<TranslationKey, string> = {
   "trova.bottoneSostituisci": "Vervangen",
   "trova.bottoneTutto": "Alles vervangen",
   "trova.nessuna": "Geen overeenkomsten",
-  "trova.risultato": "{n} vervangingen op {m} pagina's"
+  "trova.risultato": "{n} vervangingen op {m} pagina's",
+  "elements.favorites": "Favorieten",
+  "elements.favAdd": "Aan favorieten toevoegen",
+  "elements.favRemove": "Uit favorieten verwijderen",
+  "guida.titolo": "Beginnen we eenvoudig",
+  "guida.desc": "Drie deuren om te beginnen: kies er een, of sluit deze kaart.",
+  "guida.btnTitolo": "Een titel toevoegen",
+  "guida.btnElementi": "De elementen openen",
+  "guida.btnTemplate": "Templates bekijken",
+  "guida.chiudi": "Sluiten",
+  "guida.tuoTitolo": "Jouw titel",
 };

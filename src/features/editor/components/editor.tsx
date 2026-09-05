@@ -68,6 +68,7 @@ import {
 import { PropertiesPanel } from "@/features/editor/components/properties-panel";
 import { FloatingToolbar } from "@/features/editor/components/floating-toolbar";
 import { Rulers } from "@/features/editor/components/rulers";
+import { FoglioVuotoGuidato } from "@/features/editor/components/foglio-vuoto-guidato";
 import { EditorContextMenu } from "@/features/editor/components/editor-context-menu";
 import {
   attesaIncollaInCorso,
@@ -1914,6 +1915,10 @@ export const Editor = ({ initialData, demo, initialTool, ospite }: EditorProps) 
                 È l'operazione appena finita che lo accende, non un pannello. */}
             <ConfrontoPrimaDopo canvas={editor?.canvas} />
             <Rulers editor={editor} />
+            {/* VOCE 138 — il foglio vuoto guidato: tre porte, solo mentre la
+                pagina non ha oggetti; si chiude e non torna finché il foglio
+                non torna vuoto. */}
+            <FoglioVuotoGuidato editor={editor} onChangeActiveTool={onChangeActiveTool} />
             <FloatingToolbar editor={editor} onChangeActiveTool={onChangeActiveTool} />
             {/* Dock del progetto (Marco 19/7): Note (taccuino cliente) +
                 Cronologia in basso a sx — stato pannelli interno al dock */}

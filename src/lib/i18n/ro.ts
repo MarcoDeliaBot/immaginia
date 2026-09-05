@@ -2956,5 +2956,15 @@ export const ro: Record<TranslationKey, string> = {
   "trova.bottoneSostituisci": "Înlocuiește",
   "trova.bottoneTutto": "Înlocuiește tot",
   "trova.nessuna": "Nicio potrivire",
-  "trova.risultato": "{n} înlocuiri în {m} pagini"
+  "trova.risultato": "{n} înlocuiri în {m} pagini",
+  "elements.favorites": "Favorite",
+  "elements.favAdd": "Adaugă la favorite",
+  "elements.favRemove": "Scoate din favorite",
+  "guida.titolo": "Simplu, la început",
+  "guida.desc": "Trei uși pentru început: alege una, sau închide fișa.",
+  "guida.btnTitolo": "Adaugă un titlu",
+  "guida.btnElementi": "Deschide elementele",
+  "guida.btnTemplate": "Răsfoiește șabloanele",
+  "guida.chiudi": "Închide",
+  "guida.tuoTitolo": "Titlul tău",
 };

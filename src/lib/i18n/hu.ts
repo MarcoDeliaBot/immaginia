@@ -2956,5 +2956,15 @@ export const hu: Record<TranslationKey, string> = {
   "trova.bottoneSostituisci": "Csere",
   "trova.bottoneTutto": "Összes cseréje",
   "trova.nessuna": "Nincs találat",
-  "trova.risultato": "{n} csere {m} oldalon"
+  "trova.risultato": "{n} csere {m} oldalon",
+  "elements.favorites": "Kedvencek",
+  "elements.favAdd": "Hozzáadás a kedvencekhez",
+  "elements.favRemove": "Eltávolítás a kedvencek közül",
+  "guida.titolo": "Kezdjük egyszerűen",
+  "guida.desc": "Három ajtó az indításhoz: válassz egyet, vagy zárd be a kártyát.",
+  "guida.btnTitolo": "Cím hozzáadása",
+  "guida.btnElementi": "Elemek megnyitása",
+  "guida.btnTemplate": "Sablonok böngészése",
+  "guida.chiudi": "Bezárás",
+  "guida.tuoTitolo": "A címed",
 };

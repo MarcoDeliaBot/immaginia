@@ -2956,5 +2956,15 @@ export const bg: Record<TranslationKey, string> = {
   "trova.bottoneSostituisci": "Замени",
   "trova.bottoneTutto": "Замени всички",
   "trova.nessuna": "Няма съвпадения",
-  "trova.risultato": "{n} замени на {m} страници"
+  "trova.risultato": "{n} замени на {m} страници",
+  "elements.favorites": "Любими",
+  "elements.favAdd": "Добави в любими",
+  "elements.favRemove": "Премахни от любими",
+  "guida.titolo": "Започваме просто",
+  "guida.desc": "Три врати за начало: избери една или затвори картата.",
+  "guida.btnTitolo": "Добави заглавие",
+  "guida.btnElementi": "Отвори елементите",
+  "guida.btnTemplate": "Разгледай шаблоните",
+  "guida.chiudi": "Затвори",
+  "guida.tuoTitolo": "Твоето заглавие",
 };

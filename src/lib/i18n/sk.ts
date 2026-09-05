@@ -2956,5 +2956,15 @@ export const sk: Record<TranslationKey, string> = {
   "trova.bottoneSostituisci": "Nahradiť",
   "trova.bottoneTutto": "Nahradiť všetko",
   "trova.nessuna": "Žiadne zhody",
-  "trova.risultato": "{n} náhrad na {m} stranách"
+  "trova.risultato": "{n} náhrad na {m} stranách",
+  "elements.favorites": "Obľúbené",
+  "elements.favAdd": "Pridať k obľúbeným",
+  "elements.favRemove": "Odstrániť z obľúbených",
+  "guida.titolo": "Začnime jednoducho",
+  "guida.desc": "Tri dvere na začiatok: vyber si jedny, alebo kartu zavri.",
+  "guida.btnTitolo": "Pridať nadpis",
+  "guida.btnElementi": "Otvoriť prvky",
+  "guida.btnTemplate": "Prehliadnuť šablóny",
+  "guida.chiudi": "Zavrieť",
+  "guida.tuoTitolo": "Tvoj nadpis",
 };

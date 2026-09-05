@@ -2956,5 +2956,15 @@ export const lv: Record<TranslationKey, string> = {
   "trova.bottoneSostituisci": "Aizstāt",
   "trova.bottoneTutto": "Aizstāt visu",
   "trova.nessuna": "Nav atbilstību",
-  "trova.risultato": "{n} aizstāšanas {m} lapās"
+  "trova.risultato": "{n} aizstāšanas {m} lapās",
+  "elements.favorites": "Mīļākie",
+  "elements.favAdd": "Pievienot mīļākajiem",
+  "elements.favRemove": "Noņemt no mīļākajiem",
+  "guida.titolo": "Sākam vienkārši",
+  "guida.desc": "Trīs durvis sākumam: izvēlies vienu, vai aizver kartīti.",
+  "guida.btnTitolo": "Pievienot virsrakstu",
+  "guida.btnElementi": "Atvērt elementus",
+  "guida.btnTemplate": "Pārlūkot veidnes",
+  "guida.chiudi": "Aizvērt",
+  "guida.tuoTitolo": "Tavs virsraksts",
 };

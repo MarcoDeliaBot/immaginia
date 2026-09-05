@@ -2963,5 +2963,15 @@ export const ar: Record<TranslationKey, string> = {
   "trova.bottoneSostituisci": "استبدال",
   "trova.bottoneTutto": "استبدال الكل",
   "trova.nessuna": "لا توجد مطابقات",
-  "trova.risultato": "{n} استبدالات في {m} صفحات"
+  "trova.risultato": "{n} استبدالات في {m} صفحات",
+  "elements.favorites": "المفضلة",
+  "elements.favAdd": "أضف إلى المفضلة",
+  "elements.favRemove": "أزِل من المفضلة",
+  "guida.titolo": "لنبدأ بالبسيط",
+  "guida.desc": "ثلاثة أبواب للبدء: اختر واحداً، أو أغلق البطاقة.",
+  "guida.btnTitolo": "أضف عنواناً",
+  "guida.btnElementi": "افتح العناصر",
+  "guida.btnTemplate": "تصفح القوالب",
+  "guida.chiudi": "إغلاق",
+  "guida.tuoTitolo": "عنوانك",
 };

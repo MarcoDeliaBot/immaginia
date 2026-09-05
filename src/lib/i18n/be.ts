@@ -2956,5 +2956,15 @@ export const be: Record<TranslationKey, string> = {
   "trova.bottoneSostituisci": "Замяніць",
   "trova.bottoneTutto": "Замяніць усё",
   "trova.nessuna": "Супадзенняў няма",
-  "trova.risultato": "{n} замен на {m} старонках"
+  "trova.risultato": "{n} замен на {m} старонках",
+  "elements.favorites": "Улюбленцы",
+  "elements.favAdd": "Дадаць ва ўлюбёныя",
+  "elements.favRemove": "Прыбраць з улюбёных",
+  "guida.titolo": "Пачнем проста",
+  "guida.desc": "Тры дзверы для пачатку: выберыце адны, або зачыніце картку.",
+  "guida.btnTitolo": "Дадаць загаловак",
+  "guida.btnElementi": "Адкрыць элементы",
+  "guida.btnTemplate": "Праглядзець шаблоны",
+  "guida.chiudi": "Зачыніць",
+  "guida.tuoTitolo": "Твой загаловак",
 };

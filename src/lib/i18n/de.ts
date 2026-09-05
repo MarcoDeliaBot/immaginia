@@ -2956,5 +2956,15 @@ export const de: Record<TranslationKey, string> = {
   "trova.bottoneSostituisci": "Ersetzen",
   "trova.bottoneTutto": "Alle ersetzen",
   "trova.nessuna": "Keine Treffer",
-  "trova.risultato": "{n} Ersetzungen auf {m} Seiten"
+  "trova.risultato": "{n} Ersetzungen auf {m} Seiten",
+  "elements.favorites": "Favoriten",
+  "elements.favAdd": "Zu Favoriten hinzufügen",
+  "elements.favRemove": "Aus Favoriten entfernen",
+  "guida.titolo": "Fangen wir einfach an",
+  "guida.desc": "Drei Türen zum Start: wähle eine oder schließe diese Karte.",
+  "guida.btnTitolo": "Titel hinzufügen",
+  "guida.btnElementi": "Elemente öffnen",
+  "guida.btnTemplate": "Vorlagen durchsehen",
+  "guida.chiudi": "Schließen",
+  "guida.tuoTitolo": "Dein Titel",
 };

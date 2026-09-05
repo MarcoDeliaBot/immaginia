@@ -2953,5 +2953,15 @@ export const ru: Record<TranslationKey, string> = {
   "trova.bottoneSostituisci": "Заменить",
   "trova.bottoneTutto": "Заменить всё",
   "trova.nessuna": "Совпадений нет",
-  "trova.risultato": "{n} замен на {m} страницах"
+  "trova.risultato": "{n} замен на {m} страницах",
+  "elements.favorites": "Избранное",
+  "elements.favAdd": "Добавить в избранное",
+  "elements.favRemove": "Убрать из избранного",
+  "guida.titolo": "Начнём с простого",
+  "guida.desc": "Три двери на старт: выбери одну, или закрой карточку.",
+  "guida.btnTitolo": "Добавить заголовок",
+  "guida.btnElementi": "Открыть элементы",
+  "guida.btnTemplate": "Посмотреть шаблоны",
+  "guida.chiudi": "Закрыть",
+  "guida.tuoTitolo": "Твой заголовок",
 };

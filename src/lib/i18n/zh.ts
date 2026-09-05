@@ -2963,5 +2963,15 @@ export const zh: Record<TranslationKey, string> = {
   "trova.bottoneSostituisci": "替换",
   "trova.bottoneTutto": "全部替换",
   "trova.nessuna": "没有找到匹配项",
-  "trova.risultato": "在 {m} 个页面中替换了 {n} 处"
+  "trova.risultato": "在 {m} 个页面中替换了 {n} 处",
+  "elements.favorites": "收藏",
+  "elements.favAdd": "添加到收藏",
+  "elements.favRemove": "从收藏中移除",
+  "guida.titolo": "从简单的开始",
+  "guida.desc": "三扇起步之门：任选其一，或关闭此卡片。",
+  "guida.btnTitolo": "添加标题",
+  "guida.btnElementi": "打开元素面板",
+  "guida.btnTemplate": "浏览模板",
+  "guida.chiudi": "关闭",
+  "guida.tuoTitolo": "你的标题",
 };

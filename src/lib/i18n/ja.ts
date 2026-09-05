@@ -2963,5 +2963,15 @@ export const ja: Record<TranslationKey, string> = {
   "trova.bottoneSostituisci": "置換",
   "trova.bottoneTutto": "すべて置換",
   "trova.nessuna": "一致なし",
-  "trova.risultato": "{n} 件を {m} ページで置換しました"
+  "trova.risultato": "{n} 件を {m} ページで置換しました",
+  "elements.favorites": "お気に入り",
+  "elements.favAdd": "お気に入りに追加",
+  "elements.favRemove": "お気に入りから削除",
+  "guida.titolo": "シンプルに始めましょう",
+  "guida.desc": "始めるための三つの扉。一つ選ぶか、このカードを閉じてください。",
+  "guida.btnTitolo": "タイトルを追加",
+  "guida.btnElementi": "要素を開く",
+  "guida.btnTemplate": "テンプレートを見る",
+  "guida.chiudi": "閉じる",
+  "guida.tuoTitolo": "あなたのタイトル",
 };

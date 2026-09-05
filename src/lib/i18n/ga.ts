@@ -2956,5 +2956,15 @@ export const ga: Record<TranslationKey, string> = {
   "trova.bottoneSostituisci": "Athraigh",
   "trova.bottoneTutto": "Athraigh gach rud",
   "trova.nessuna": "Gan meaitseáil",
-  "trova.risultato": "{n} athrú i {m} leathanach"
+  "trova.risultato": "{n} athrú i {m} leathanach",
+  "elements.favorites": "Ceanáin",
+  "elements.favAdd": "Cuir le ceanáin",
+  "elements.favRemove": "Bain ó cheanáin",
+  "guida.titolo": "Tosaimhír simplí",
+  "guida.desc": "Trí dhoirse chun tosú: roghnaigh ceann, nó dún an cárta.",
+  "guida.btnTitolo": "Cuir teideal leis",
+  "guida.btnElementi": "Oscail na gnéithe",
+  "guida.btnTemplate": "Brabhsáil na teimpléid",
+  "guida.chiudi": "Dún",
+  "guida.tuoTitolo": "Do theideal",
 };

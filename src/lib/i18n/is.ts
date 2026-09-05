@@ -2956,5 +2956,15 @@ export const is: Record<TranslationKey, string> = {
   "trova.bottoneSostituisci": "Skipta út",
   "trova.bottoneTutto": "Skipta út öllu",
   "trova.nessuna": "Engar niðurstöður",
-  "trova.risultato": "{n} skiptingar á {m} síðum"
+  "trova.risultato": "{n} skiptingar á {m} síðum",
+  "elements.favorites": "Uppáhalds",
+  "elements.favAdd": "Bæta í uppáhalds",
+  "elements.favRemove": "Fjarlægja úr uppáhaldi",
+  "guida.titolo": "Byrjum einfalt",
+  "guida.desc": "Þrír hliðar til að byrja: veldu eina, eða lokaðu spjaldinu.",
+  "guida.btnTitolo": "Bæta við fyrirsögn",
+  "guida.btnElementi": "Opna hlutina",
+  "guida.btnTemplate": "Skoða sniðmát",
+  "guida.chiudi": "Loka",
+  "guida.tuoTitolo": "Þín fyrirsögn",
 };

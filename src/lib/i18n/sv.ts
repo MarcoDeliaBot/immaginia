@@ -2956,5 +2956,15 @@ export const sv: Record<TranslationKey, string> = {
   "trova.bottoneSostituisci": "Ersätt",
   "trova.bottoneTutto": "Ersätt alla",
   "trova.nessuna": "Inga träffar",
-  "trova.risultato": "{n} ersättningar på {m} sidor"
+  "trova.risultato": "{n} ersättningar på {m} sidor",
+  "elements.favorites": "Favoriter",
+  "elements.favAdd": "Lägg till i favoriter",
+  "elements.favRemove": "Ta bort ur favoriter",
+  "guida.titolo": "Vi börjar enkelt",
+  "guida.desc": "Tre dörrar att börja med: välj en, eller stäng kortet.",
+  "guida.btnTitolo": "Lägg till en titel",
+  "guida.btnElementi": "Öppna elementen",
+  "guida.btnTemplate": "Bläddra bland mallarna",
+  "guida.chiudi": "Stäng",
+  "guida.tuoTitolo": "Din titel",
 };

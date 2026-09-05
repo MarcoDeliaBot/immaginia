@@ -2956,5 +2956,15 @@ export const mt: Record<TranslationKey, string> = {
   "trova.bottoneSostituisci": "Biddel",
   "trova.bottoneTutto": "Biddel kollox",
   "trova.nessuna": "L-ebda tqabbil",
-  "trova.risultato": "{n} tbidliet f'{m} paġni"
+  "trova.risultato": "{n} tbidliet f'{m} paġni",
+  "elements.favorites": "Favoriti",
+  "elements.favAdd": "Żid mal-favoriti",
+  "elements.favRemove": "Neħħi mill-favoriti",
+  "guida.titolo": "Nibdew sempliċi",
+  "guida.desc": "Tliet bibien biex tibda: agħżel waħda, jew agħlaq il-karta.",
+  "guida.btnTitolo": "Żid titlu",
+  "guida.btnElementi": "Iftaħ l-elementi",
+  "guida.btnTemplate": "Browse it-template",
+  "guida.chiudi": "Agħlaq",
+  "guida.tuoTitolo": "It-titlu tiegħek",
 };

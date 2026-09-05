@@ -2956,5 +2956,15 @@ export const lt: Record<TranslationKey, string> = {
   "trova.bottoneSostituisci": "Pakeisti",
   "trova.bottoneTutto": "Pakeisti viską",
   "trova.nessuna": "Atitikmenų nėra",
-  "trova.risultato": "{n} pakeitimai {m} puslapiuose"
+  "trova.risultato": "{n} pakeitimai {m} puslapiuose",
+  "elements.favorites": "Mėgstamiausi",
+  "elements.favAdd": "Pridėti prie mėgstamų",
+  "elements.favRemove": "Pašalinti iš mėgstamų",
+  "guida.titolo": "Pradėkime paprastai",
+  "guida.desc": "Trys durys pradžiai: pasirink vienas, arba uždaryk kortelę.",
+  "guida.btnTitolo": "Pridėti antraštę",
+  "guida.btnElementi": "Atidaryti elementus",
+  "guida.btnTemplate": "Naršyti šablonus",
+  "guida.chiudi": "Uždaryti",
+  "guida.tuoTitolo": "Tavo antraštė",
 };

@@ -2956,5 +2956,15 @@ export const ca: Record<TranslationKey, string> = {
   "trova.bottoneSostituisci": "Substitueix",
   "trova.bottoneTutto": "Substitueix-ho tot",
   "trova.nessuna": "Cap coincidència",
-  "trova.risultato": "{n} substitucions a {m} pàgines"
+  "trova.risultato": "{n} substitucions a {m} pàgines",
+  "elements.favorites": "Preferits",
+  "elements.favAdd": "Afegeix a preferits",
+  "elements.favRemove": "Treu dels preferits",
+  "guida.titolo": "Comencem pel bàsic",
+  "guida.desc": "Tres portes per començar: tria'n una, o tanca aquesta targeta.",
+  "guida.btnTitolo": "Afegeix un títol",
+  "guida.btnElementi": "Obre els elements",
+  "guida.btnTemplate": "Explora les plantilles",
+  "guida.chiudi": "Tanca",
+  "guida.tuoTitolo": "El teu títol",
 };

@@ -266,6 +266,20 @@ const loadRecents = (): RecentItem[] => {
   }
 };
 
+// ── "Preferiti" (voce 138): la stessa memoria locale dei recenti ────────────
+// La scelta è dichiarata: i recenti vivono nel browser, non c'è nessuna
+// preferenza-utente sul server da riusare, quindi i preferiti restano nella
+// stessa famiglia (stessa forma, chiave diversa).
+const FAV_KEY = "imm-fav-elements";
+const loadFavs = (): RecentItem[] => {
+  if (typeof window === "undefined") return [];
+  try {
+    return JSON.parse(localStorage.getItem(FAV_KEY) || "[]");
+  } catch {
+    return [];
+  }
+};
+
 // Anteprima decoro (stessa geometria dell'oggetto fabric)
 const DecorPrev = ({ def }: { def: DecorDef }) => (
   <svg
@@ -647,6 +661,20 @@ export const ShapeSidebar = ({
   const [view, setView] = useState<ElemView>(null);
   // Usati di recente
   const [recents, setRecents] = useState<RecentItem[]>(loadRecents);
+  // Preferiti (voce 138): stessa forma dei recenti, vita più lunga
+  const [favs, setFavs] = useState<RecentItem[]>(loadFavs);
+  const toggleFav = (k: RecentKind, id: string) => {
+    setFavs((prev) => {
+      const presente = prev.some((f) => f.k === k && f.id === id);
+      const next = presente
+        ? prev.filter((f) => !(f.k === k && f.id === id))
+        : [{ k, id }, ...prev];
+      try {
+        localStorage.setItem(FAV_KEY, JSON.stringify(next));
+      } catch {}
+      return next;
+    });
+  };
   const rec = (k: RecentKind, id: string) => {
     setRecents((prev) => {
       const next = [{ k, id }, ...prev.filter((r) => !(r.k === k && r.id === id))].slice(0, 10);
@@ -1114,7 +1142,44 @@ export const ShapeSidebar = ({
                   data-testid="elements-recent"
                 >
                   {recents.map((r) => (
-                    <RecentTile key={`${r.k}-${r.id}`} r={r} />
+                    <div key={`${r.k}-${r.id}`} className="relative shrink-0">
+                      <RecentTile r={r} />
+                      <button
+                        type="button"
+                        data-testid={`fav-toggle-${r.k}-${r.id}`}
+                        aria-label={t("elements.favAdd")}
+                        className="absolute -right-1.5 -top-1.5 z-10 flex size-5 items-center justify-center rounded-full border bg-background text-[10px] text-muted-foreground hover:text-primary"
+                        onClick={() => toggleFav(r.k, r.id)}
+                      >
+                        ★
+                      </button>
+                    </div>
+                  ))}
+                </div>
+              </>
+            )}
+            {favs.length > 0 && (
+              <>
+                <div className="px-4 pt-4 pb-2">
+                  <SectionTitle>{t("elements.favorites")}</SectionTitle>
+                </div>
+                <div
+                  className="flex gap-2 px-4 overflow-x-auto pb-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+                  data-testid="elements-favorites"
+                >
+                  {favs.map((r) => (
+                    <div key={`fav-${r.k}-${r.id}`} className="relative shrink-0">
+                      <RecentTile r={r} />
+                      <button
+                        type="button"
+                        data-testid={`fav-remove-${r.k}-${r.id}`}
+                        aria-label={t("elements.favRemove")}
+                        className="absolute -right-1.5 -top-1.5 z-10 flex size-5 items-center justify-center rounded-full border bg-background text-[10px] text-amber-500"
+                        onClick={() => toggleFav(r.k, r.id)}
+                      >
+                        ★
+                      </button>
+                    </div>
                   ))}
                 </div>
               </>

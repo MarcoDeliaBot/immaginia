@@ -2956,5 +2956,15 @@ export const fi: Record<TranslationKey, string> = {
   "trova.bottoneSostituisci": "Korvaa",
   "trova.bottoneTutto": "Korvaa kaikki",
   "trova.nessuna": "Ei osumia",
-  "trova.risultato": "{n} korvausta {m} sivulla"
+  "trova.risultato": "{n} korvausta {m} sivulla",
+  "elements.favorites": "Suosikit",
+  "elements.favAdd": "Lisää suosikkeihin",
+  "elements.favRemove": "Poista suosikeista",
+  "guida.titolo": "Aloitetaan yksinkertaisesti",
+  "guida.desc": "Kolme ovea alkuun: valitse yksi tai sulje kortti.",
+  "guida.btnTitolo": "Lisää otsikko",
+  "guida.btnElementi": "Avaa elementit",
+  "guida.btnTemplate": "Selaa malleja",
+  "guida.chiudi": "Sulje",
+  "guida.tuoTitolo": "Otsikkosi",
 };

@@ -2956,5 +2956,15 @@ export const et: Record<TranslationKey, string> = {
   "trova.bottoneSostituisci": "Asenda",
   "trova.bottoneTutto": "Asenda kõik",
   "trova.nessuna": "Vasteid ei leitud",
-  "trova.risultato": "{n} asendust {m} lehel"
+  "trova.risultato": "{n} asendust {m} lehel",
+  "elements.favorites": "Lemmikud",
+  "elements.favAdd": "Lisa lemmikutesse",
+  "elements.favRemove": "Eemalda lemmikutest",
+  "guida.titolo": "Alustame lihtsalt",
+  "guida.desc": "Kolm uksi alustamiseks: vali üks või sulge kaart.",
+  "guida.btnTitolo": "Lisa pealkiri",
+  "guida.btnElementi": "Ava elemendid",
+  "guida.btnTemplate": "Sirvi malle",
+  "guida.chiudi": "Sulge",
+  "guida.tuoTitolo": "Sinu pealkiri",
 };

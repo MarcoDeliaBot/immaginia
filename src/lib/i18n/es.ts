@@ -2956,5 +2956,15 @@ export const es: Record<TranslationKey, string> = {
   "trova.bottoneSostituisci": "Reemplazar",
   "trova.bottoneTutto": "Reemplazar todo",
   "trova.nessuna": "Sin coincidencias",
-  "trova.risultato": "{n} reemplazos en {m} páginas"
+  "trova.risultato": "{n} reemplazos en {m} páginas",
+  "elements.favorites": "Favoritos",
+  "elements.favAdd": "Añadir a favoritos",
+  "elements.favRemove": "Quitar de favoritos",
+  "guida.titolo": "Empecemos por lo básico",
+  "guida.desc": "Tres puertas para empezar: elige una, o cierra esta tarjeta.",
+  "guida.btnTitolo": "Añadir un título",
+  "guida.btnElementi": "Abrir los elementos",
+  "guida.btnTemplate": "Explorar las plantillas",
+  "guida.chiudi": "Cerrar",
+  "guida.tuoTitolo": "Tu título",
 };

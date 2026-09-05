@@ -2956,5 +2956,15 @@ export const sl: Record<TranslationKey, string> = {
   "trova.bottoneSostituisci": "Zamenjaj",
   "trova.bottoneTutto": "Zamenjaj vse",
   "trova.nessuna": "Ni zadetkov",
-  "trova.risultato": "{n} zamenjav na {m} straneh"
+  "trova.risultato": "{n} zamenjav na {m} straneh",
+  "elements.favorites": "Priljubljeno",
+  "elements.favAdd": "Dodaj med priljubljene",
+  "elements.favRemove": "Odstrani iz priljubljenih",
+  "guida.titolo": "Začnimo preprosto",
+  "guida.desc": "Trije vrata za začetek: izberi ena, ali zapri kartico.",
+  "guida.btnTitolo": "Dodaj naslov",
+  "guida.btnElementi": "Odpri elemente",
+  "guida.btnTemplate": "Brskaj po predlogah",
+  "guida.chiudi": "Zapri",
+  "guida.tuoTitolo": "Tvoj naslov",
 };

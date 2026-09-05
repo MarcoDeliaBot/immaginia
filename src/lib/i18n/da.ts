@@ -2956,5 +2956,15 @@ export const da: Record<TranslationKey, string> = {
   "trova.bottoneSostituisci": "Erstat",
   "trova.bottoneTutto": "Erstat alle",
   "trova.nessuna": "Ingen matches",
-  "trova.risultato": "{n} erstatninger på {m} sider"
+  "trova.risultato": "{n} erstatninger på {m} sider",
+  "elements.favorites": "Favoritter",
+  "elements.favAdd": "Tilføj til favoritter",
+  "elements.favRemove": "Fjern fra favoritter",
+  "guida.titolo": "Vi starter simpelt",
+  "guida.desc": "Tre døre til at starte: vælg én, eller luk kortet.",
+  "guida.btnTitolo": "Tilføj en titel",
+  "guida.btnElementi": "Åbn elementerne",
+  "guida.btnTemplate": "Gennemse skabelonerne",
+  "guida.chiudi": "Luk",
+  "guida.tuoTitolo": "Din titel",
 };

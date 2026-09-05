@@ -462,5 +462,15 @@ export const en = {
   "trova.bottoneSostituisci": "Replace",
   "trova.bottoneTutto": "Replace all",
   "trova.nessuna": "No matches",
-  "trova.risultato": "{n} replacements in {m} pages"
+  "trova.risultato": "{n} replacements in {m} pages",
+  "elements.favorites": "Favorites",
+  "elements.favAdd": "Add to favorites",
+  "elements.favRemove": "Remove from favorites",
+  "guida.titolo": "Let's start simply",
+  "guida.desc": "Three doors to start: pick one, or close this card.",
+  "guida.btnTitolo": "Add a title",
+  "guida.btnElementi": "Open the elements",
+  "guida.btnTemplate": "Browse the templates",
+  "guida.chiudi": "Close",
+  "guida.tuoTitolo": "Your title",
 } as const;

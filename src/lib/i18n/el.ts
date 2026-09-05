@@ -2956,5 +2956,15 @@ export const el: Record<TranslationKey, string> = {
   "trova.bottoneSostituisci": "Αντικατάσταση",
   "trova.bottoneTutto": "Αντικατάσταση όλων",
   "trova.nessuna": "Καμία αντιστοιχία",
-  "trova.risultato": "{n} αντικαταστάσεις σε {m} σελίδες"
+  "trova.risultato": "{n} αντικαταστάσεις σε {m} σελίδες",
+  "elements.favorites": "Αγαπημένα",
+  "elements.favAdd": "Προσθήκη στα αγαπημένα",
+  "elements.favRemove": "Αφαίρεση από αγαπημένα",
+  "guida.titolo": "Ας ξεκινήσουμε απλά",
+  "guida.desc": "Τρεις πόρτες για να ξεκινήσετε: διαλέξτε μία, ή κλείστε την κάρτα.",
+  "guida.btnTitolo": "Προσθέστε έναν τίτλο",
+  "guida.btnElementi": "Άνοιγμα στοιχείων",
+  "guida.btnTemplate": "Περιήγηση προτύπων",
+  "guida.chiudi": "Κλείσιμο",
+  "guida.tuoTitolo": "Ο τίτλος σου",
 };

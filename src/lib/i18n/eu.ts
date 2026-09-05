@@ -2956,5 +2956,15 @@ export const eu: Record<TranslationKey, string> = {
   "trova.bottoneSostituisci": "Ordezkatu",
   "trova.bottoneTutto": "Ordezkatu dena",
   "trova.nessuna": "Ez dago bat etortzerik",
-  "trova.risultato": "{n} ordezkapen {m} orrialdetan"
+  "trova.risultato": "{n} ordezkapen {m} orrialdetan",
+  "elements.favorites": "Gogokoak",
+  "elements.favAdd": "Gehitu gogokoetara",
+  "elements.favRemove": "Kendu gogokoetatik",
+  "guida.titolo": "Hasi erraz",
+  "guida.desc": "Hasi hiru ate: aukeratu bat, edo itxi txartela.",
+  "guida.btnTitolo": "Gehitu izenburu bat",
+  "guida.btnElementi": "Ireki elementuak",
+  "guida.btnTemplate": "Arakatu txantiloiak",
+  "guida.chiudi": "Itxi",
+  "guida.tuoTitolo": "Zure izenburua",
 };
