@@ -39,6 +39,7 @@ import {
   trovaFoglio,
 } from "@/features/editor/utils/grid-guides";
 import { applyLockProps, isLocked } from "@/features/editor/utils/lock";
+import { creaGruppiEBlocco } from "@/features/editor/utils/editor-gruppi-blocco";
 import { attivaScalaProporzionaleSulleFoto } from "@/features/editor/utils/scala-proporzionale";
 import {
   apriModificaSfondo,
@@ -457,54 +458,8 @@ const buildEditor = ({
   // Fabric deve restare una sola, ed e' scritta e spiegata in questo file.
   const gridGuides = creaGridGuides(canvas, grigliaRef.current, save, fireCanvasEvent);
 
-  // ── Raggruppa / separa + Blocca (#60) ────────────────────────────────────
-  const groupSelection = () => {
-    const objs = canvas
-      .getActiveObjects()
-      .filter((o) => !isGuide(o) && o.name !== "clip" && !isLocked(o));
-    if (objs.length < 2) return;
-
-    canvas.discardActiveObject();
-    const sel = new fabric.ActiveSelection(objs, { canvas });
-    canvas.setActiveObject(sel);
-    const group = sel.toGroup();
-    group.set({ name: "group" });
-    // toGroup() imposta _activeObject direttamente senza emettere eventi:
-    // notifichiamo noi la UI (pannelli, toolbar) del nuovo stato
-    canvas.fire("selection:created", { selected: [group] });
-    canvas.requestRenderAll();
-    save();
-  };
-
-  const ungroupSelection = () => {
-    const active = canvas.getActiveObject();
-    if (!active || active.type !== "group" || isLocked(active)) return;
-    const sel = (active as fabric.Group).toActiveSelection();
-    canvas.fire("selection:created", { selected: sel.getObjects() });
-    canvas.requestRenderAll();
-    save();
-  };
-
-  const toggleLock = () => {
-    const objs = canvas
-      .getActiveObjects()
-      .filter((o) => !isGuide(o) && o.name !== "clip");
-    if (!objs.length) return;
-
-    // se non tutti sono bloccati → blocca tutti; altrimenti sblocca
-    const next = !objs.every((o) => isLocked(o));
-    objs.forEach((o) => applyLockProps(o, next));
-
-    // rinfresca la selezione così toolbar e pannelli si aggiornano subito
-    canvas.discardActiveObject();
-    if (objs.length === 1) {
-      canvas.setActiveObject(objs[0]);
-    } else if (!next) {
-      canvas.setActiveObject(new fabric.ActiveSelection(objs, { canvas }));
-    }
-    canvas.requestRenderAll();
-    save();
-  };
+  // ── Raggruppa / separa + Blocca (#60): vive in utils/editor-gruppi-blocco.ts (decimo split).
+  const { groupSelection, ungroupSelection, toggleLock } = creaGruppiEBlocco(canvas, save);
 
   // ── Allinea & distribuisci (#56) + «spazia uniformemente» (23/8) ──────────
   // Gli involucri stanno in utils/align-distribute.ts, accanto al calcolo:
