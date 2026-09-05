@@ -1,0 +1,368 @@
+"use client";
+
+// ─────────────────────────────────────────────────────────────────────────────
+// VOCE 155 — COMPONENTI RIUSABILI E GUIDE D'AGGANCIO: LA SUPERFICIE.
+//
+// Il nucleo è `utils/griglie-guide.ts` — da non confondere col motore
+// quasi omonimo della voce 138 (griglia/snap vecchio), che qui non si tocca.
+// Tre gesti:
+//
+//   1. COMPONENTE dalla selezione: `getSelectionJson` → pezzi relativi
+//      all'ancora (min left/min top) → `creaComponente`. Il registro dei
+//      componenti vive NEL PANNELLO e si porta via come file .json
+//      (scarica/carica): niente backend, niente storage del disegno.
+//   2. ISTANZA: ogni istanza è un'ancora (x,y) + override di testo per pezzo.
+//      `risolvi` restituisce i pezzi della definizione CORRENTE con gli
+//      override di chi ha personalizzato — e sul foglio entrano come oggetti
+//      veri tramite `loadJson` (aggiunti alla pagina attiva).
+//   3. SOPRAVVIVENZA: aggiornare il componente (versione+1) cambia tutte le
+//      istanze, ma l'override di chi ha personalizzato resta SUO. La prova
+//      `tests/componenti-strutturali-318.test.ts` lo dimostra in fila.
+//
+// Le guide di margine (guideMargine) si vedono come valori e servono allo
+// snap della selezione: `agganciaOggetto` porta il bordo più vicino sulla
+// guida, una direzione per verso.
+// ─────────────────────────────────────────────────────────────────────────────
+import { useState } from "react";
+import { Component, Ruler } from "lucide-react";
+
+import type { Editor } from "@/features/editor/types";
+import {
+  aggiornaComponente,
+  agganciaOggetto,
+  creaComponente,
+  grigliaColonne,
+  guideMargine,
+  istanzia,
+  risolvi,
+  type Componente,
+  type IstanzaComponente,
+  type PezzoComponente,
+} from "@/features/editor/utils/griglie-guide";
+import { downloadFile } from "@/features/editor/utils";
+import { useI18n } from "@/lib/i18n";
+
+import { Button } from "@/components/ui/button";
+import {
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogHeader,
+  DialogTitle,
+} from "@/components/ui/dialog";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
+
+interface IstanzaConNome {
+  readonly chiave: string;
+  readonly nome: string;
+  readonly istanza: IstanzaComponente;
+}
+
+const tipoDi = (o: Record<string, unknown>): PezzoComponente["tipo"] => {
+  if (o.type === "textbox") {
+    const fs = Number(o.fontSize) || 0;
+    return fs >= 30 ? "titolo" : fs >= 20 ? "sottotitolo" : "corpo";
+  }
+  if (o.type === "image") return "immagine";
+  return "forma";
+};
+
+/** La selezione (JSON fabric) diventa definizione relativa all'ancora. */
+const selezioneAPezzi = (json: string): readonly PezzoComponente[] => {
+  const parsed = JSON.parse(json || "{}") as { objects?: Record<string, unknown>[] };
+  const oggetti = parsed.objects ?? [];
+  const ax = Math.min(...oggetti.map((o) => Number(o.left) || 0));
+  const ay = Math.min(...oggetti.map((o) => Number(o.top) || 0));
+  return oggetti.map((o, i) => ({
+    id: (typeof o.objectId === "string" && o.objectId) || `pezzo-${i}`,
+    tipo: tipoDi(o),
+    dx: Math.round((Number(o.left) || 0) - ax),
+    dy: Math.round((Number(o.top) || 0) - ay),
+    larghezza: Math.round(Number(o.width) || 0),
+    altezza: Math.round(Number(o.height) || 0),
+    testo: typeof o.text === "string" ? o.text : undefined,
+    dimensioneFont: typeof o.fontSize === "number" ? Math.round(o.fontSize) : undefined,
+  }));
+};
+
+export function PannelloComponentiTela({
+  editor,
+  aperto,
+  onChiudi,
+}: {
+  editor?: Editor | null;
+  aperto: boolean;
+  onChiudi: () => void;
+}) {
+  const { t } = useI18n();
+  const [componenti, setComponenti] = useState<readonly Componente[]>([]);
+  const [istanze, setIstanze] = useState<readonly IstanzaConNome[]>([]);
+  const [nome, setNome] = useState("");
+  const [messaggio, setMessaggio] = useState("");
+
+  const creaDallaSelezione = () => {
+    const json = editor?.getSelectionJson() ?? "";
+    if (!json) {
+      setMessaggio(t("componenti.selezionaPrima"));
+      return;
+    }
+    if (!nome.trim()) {
+      setMessaggio(t("componenti.nomeMancante"));
+      return;
+    }
+    const componente = creaComponente(nome.trim(), selezioneAPezzi(json));
+    setComponenti((vecchi) => [...vecchi.filter((c) => c.id !== componente.id), componente]);
+    setMessaggio(t("componenti.creato", { n: String(componente.definizione.length) }));
+  };
+
+  const istanziaSulFoglio = (componente: Componente, istanza: IstanzaComponente, nomeIstanza: string) => {
+    const risolta = risolvi(istanza, componente);
+    const pagine = editor?.getPages?.() ?? [];
+    const attiva = editor?.getActivePageId?.();
+    const pagina = pagine.find((p) => p.id === attiva);
+    const parsed = JSON.parse(pagina?.json || "{}") as {
+      objects?: Record<string, unknown>[];
+      background?: unknown;
+    };
+    const nuovi = risolta.oggetti.map((p) => ({
+      type: "textbox",
+      left: p.x,
+      top: p.y,
+      width: p.larghezza,
+      height: p.altezza,
+      text: p.testo ?? "",
+      fontSize: p.dimensioneFont ?? 24,
+      fill: "#111827",
+      name: `istanza-${componente.id}-${p.id}`,
+    }));
+    editor?.loadJson(JSON.stringify({ ...parsed, objects: [...(parsed.objects ?? []), ...nuovi] }));
+    setMessaggio(t("componenti.istanzaApplicata", { n: nomeIstanza, v: String(risolta.versione) }));
+  };
+
+  const aggiungiIstanza = (componente: Componente) => {
+    const chiave = `${componente.id}-${istanze.length + 1}`;
+    const nomeIstanza = `${componente.nome} #${istanze.length + 1}`;
+    const istanza = istanzia(componente, 140 + istanze.length * 40, 140 + istanze.length * 30);
+    setIstanze((vecchie) => [...vecchie, { chiave, nome: nomeIstanza, istanza }]);
+    istanziaSulFoglio(componente, istanza, nomeIstanza);
+  };
+
+  const cambiaOverride = (chiave: string, componente: Componente, pezzoId: string, testo: string) => {
+    setIstanze((vecchie) =>
+      vecchie.map((i) => {
+        if (i.chiave !== chiave) return i;
+        const override = { ...(i.istanza.overrideTesto ?? {}), [pezzoId]: testo };
+        return { ...i, istanza: { ...i.istanza, overrideTesto: override } };
+      }),
+    );
+    setMessaggio("");
+  };
+
+  const aggiornaDefinizione = (componente: Componente) => {
+    const json = editor?.getSelectionJson() ?? "";
+    if (!json) {
+      setMessaggio(t("componenti.selezionaPrima"));
+      return;
+    }
+    const aggiornato = aggiornaComponente(componente, selezioneAPezzi(json));
+    setComponenti((vecchi) => vecchi.map((c) => (c.id === aggiornato.id ? aggiornato : c)));
+    setMessaggio(t("componenti.aggiornato", { v: String(aggiornato.versione) }));
+  };
+
+  const scaricaComponenti = () => {
+    downloadFile(JSON.stringify(componenti, null, 2), "componenti.json", "componenti-tela");
+  };
+
+  const caricaComponenti = (file: File) => {
+    const lettore = new FileReader();
+    lettore.onload = () => {
+      try {
+        const lista = JSON.parse(String(lettore.result)) as Componente[];
+        if (!Array.isArray(lista) || lista.some((c) => !c.id || !c.definizione)) throw new Error("ko");
+        setComponenti(lista);
+        setMessaggio(t("componenti.caricati", { n: String(lista.length) }));
+      } catch {
+        setMessaggio(t("componenti.fileNonValido"));
+      }
+    };
+    lettore.readAsText(file, "UTF-8");
+  };
+
+  const guide = guideMargine({ larghezza: 1920, altezza: 1080 });
+  const colonne = grigliaColonne({ larghezza: 1920, altezza: 1080 }, 12);
+  const primaGuida = guide[0];
+  const ultimaColonna = colonne[colonne.length - 1];
+
+  const agganciaSelezione = () => {
+    const json = editor?.getSelectionJson() ?? "";
+    if (!json) {
+      setMessaggio(t("componenti.selezionaPrima"));
+      return;
+    }
+    const parsed = JSON.parse(json) as { objects?: Record<string, unknown>[] };
+    const tutti = guide;
+    const oggetti = (parsed.objects ?? []).map((o) => {
+      const agganciato = agganciaOggetto(
+        {
+          x: Number(o.left) || 0,
+          y: Number(o.top) || 0,
+          larghezza: (Number(o.width) || 0) * (Number(o.scaleX) || 1),
+          altezza: (Number(o.height) || 0) * (Number(o.scaleY) || 1),
+        },
+        tutti,
+        8,
+      );
+      return { ...o, left: agganciato.x, top: agganciato.y };
+    });
+    editor?.loadJson(
+      JSON.stringify({
+        objects: oggetti,
+        ...(typeof (parsed as { background?: unknown }).background === "string"
+          ? { background: (parsed as { background: unknown }).background }
+          : {}),
+      }),
+    );
+    setMessaggio(`${t("componenti.aggancia")} · ${primaGuida?.posizione}/${ultimaColonna?.posizione ?? 0}`);
+  };
+
+  return (
+    <Dialog open={aperto} onOpenChange={(v) => (!v ? onChiudi() : undefined)}>
+    <DialogContent className="max-w-md" data-testid="pannello-componenti-tela">
+    <DialogHeader>
+      <DialogTitle className="flex items-center gap-2">
+        <Component className="size-4" /> {t("componenti.titolo")}
+      </DialogTitle>
+      <DialogDescription>{t("componenti.desc")}</DialogDescription>
+    </DialogHeader>
+
+      <div className="space-y-2">
+        <Label htmlFor="componenti-nome">{t("componenti.nome")}</Label>
+        <div className="flex gap-2">
+          <Input
+            id="componenti-nome"
+            value={nome}
+            onChange={(e) => setNome(e.target.value)}
+            className="rounded-xl"
+            placeholder={t("componenti.nomePlaceholder")}
+          />
+          <Button
+            type="button"
+            size="sm"
+            className="rounded-xl"
+            data-testid="componenti-crea"
+            onClick={creaDallaSelezione}
+          >
+            {t("componenti.crea")}
+          </Button>
+        </div>
+      </div>
+
+      {componenti.map((c) => (
+        <div key={c.id} className="rounded-xl border p-3 text-sm">
+          <p className="flex items-center justify-between font-black">
+            <span>{c.nome}</span>
+            <span className="text-xs text-muted-foreground">v{c.versione}</span>
+          </p>
+          <p className="text-xs text-muted-foreground">
+            {t("componenti.pezzi")}: {c.definizione.length}
+          </p>
+          <div className="mt-2 flex flex-wrap gap-2">
+            <Button
+              type="button"
+              size="sm"
+              variant="outline"
+              className="rounded-xl"
+              data-testid={`componenti-istanzia-${c.id}`}
+              onClick={() => aggiungiIstanza(c)}
+            >
+              {t("componenti.istanzia")}
+            </Button>
+            <Button
+              type="button"
+              size="sm"
+              variant="outline"
+              className="rounded-xl"
+              onClick={() => aggiornaDefinizione(c)}
+            >
+              {t("componenti.aggiorna")}
+            </Button>
+          </div>
+          {istanze
+            .filter((i) => i.istanza.componenteId === c.id)
+            .map((i) => (
+              <div key={i.chiave} className="mt-2 space-y-1 border-t pt-2">
+                <p className="text-xs font-bold">{i.nome}</p>
+                {c.definizione
+                  .filter((p) => p.testo !== undefined)
+                  .map((p) => (
+                    <div key={p.id} className="flex items-center gap-2">
+                      <span className="w-24 shrink-0 truncate text-xs text-muted-foreground">{p.id}</span>
+                      <Input
+                        className="h-8 rounded-lg text-xs"
+                        value={i.istanza.overrideTesto?.[p.id] ?? p.testo ?? ""}
+                        onChange={(e) => cambiaOverride(i.chiave, c, p.id, e.target.value)}
+                      />
+                    </div>
+                  ))}
+                <Button
+                  type="button"
+                  size="sm"
+                  variant="outline"
+                  className="rounded-xl"
+                  onClick={() => istanziaSulFoglio(c, i.istanza, i.nome)}
+                >
+                  {t("componenti.risolve")}
+                </Button>
+              </div>
+            ))}
+        </div>
+      ))}
+
+      {componenti.length > 0 ? (
+        <div className="flex gap-2">
+          <Button type="button" size="sm" variant="outline" className="rounded-xl" onClick={scaricaComponenti}>
+            {t("componenti.scarica")}
+          </Button>
+          <label className="inline-flex cursor-pointer items-center rounded-xl border px-3 py-2 text-sm">
+            <Ruler className="mr-2 size-4" /> {t("componenti.carica")}
+            <input
+              type="file"
+              accept=".json,application/json"
+              className="hidden"
+              onChange={(e) => {
+                const f = e.target.files?.[0];
+                if (f) caricaComponenti(f);
+              }}
+            />
+          </label>
+        </div>
+      ) : null}
+
+      <div className="rounded-xl border p-3 text-xs text-muted-foreground">
+        <p className="font-black text-foreground">{t("componenti.guide")}</p>
+        <p>
+          {t("componenti.guideMargine")}: {primaGuida?.posizione} · {t("componenti.guideColonne")}:{" "}
+          {colonne.length / 2} × 2
+        </p>
+        <Button
+          type="button"
+          size="sm"
+          variant="outline"
+          className="mt-2 rounded-xl"
+          data-testid="componenti-aggancia"
+          onClick={agganciaSelezione}
+        >
+          {t("componenti.aggancia")}
+        </Button>
+      </div>
+
+      {messaggio ? (
+        <p className="text-xs text-muted-foreground" data-testid="componenti-messaggio">
+          {messaggio}
+        </p>
+      ) : null}
+    </DialogContent>
+    </Dialog>
+  );
+}

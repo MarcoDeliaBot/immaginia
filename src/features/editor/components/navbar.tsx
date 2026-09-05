@@ -4,11 +4,17 @@ import { useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import { useFilePicker } from "use-file-picker";
 import { useMutationState } from "@tanstack/react-query";
-import {FileSearch, ChevronDown, Cloud, CloudOff, Download, EyeOff, FileImage, FileJson, FilePlus2, Image as ImageIcon, Video, FileText, Globe, Link2, Layers3, Loader, MessageCircle, MessageSquareHeart, MousePointerClick, PenTool, Presentation, QrCode, Printer, Redo2, Play, Share2, Users, Undo2, Upload, FileSpreadsheet} from "lucide-react";
+import {FileSearch, ChevronDown, Cloud, CloudOff, Download, EyeOff, FileImage, FileJson, FilePlus2, Image as ImageIcon, Video, FileText, Globe, Link2, Layers3, Loader, MessageCircle, MessageSquareHeart, MousePointerClick, Component, PenTool, Presentation, QrCode, Printer, Redo2, Play, Share2, Users, Undo2, Upload, FileSpreadsheet} from "lucide-react";
 import { SegnoPro } from "@/components/segno-pro";
 
 const TrovaSostituisciDialog = dynamic(
   () => import("./trova-sostituisci-dialog").then((m) => m.TrovaSostituisciDialog),
+  { ssr: false },
+);
+// VOCE 155: componenti riusabili e guide d'aggancio (griglie-guide.ts),
+// stesso rito differito: non pesa l'apertura dell'editor.
+const PannelloComponentiTela = dynamic(
+  () => import("./pannello-componenti-tela").then((m) => m.PannelloComponentiTela),
   { ssr: false },
 );
 import type { LucideIcon } from "lucide-react";
@@ -425,6 +431,8 @@ export const Navbar = ({
   // VOCE 247: il codice personalizzato del link condiviso (solo utenti Pro,
   // regole verificate dal server — l'interfaccia non decide, riporta).
   const [codicePersonale, setCodicePersonale] = useState("");
+  // VOCE 155: il pannello dei componenti riusabili vive nel menu File
+  const [pannelloComponentiAperto, setPannelloComponentiAperto] = useState(false);
   // VOCE 19 (pezzo 4): le impostazioni di download SORVIVONO al menu e alla
   // sessione — chi esporta in stampa lo fa venti volte al giorno, e
   // riaccendere a mano ogni volta è un lavoro nostro delegato all'utente.
@@ -1042,6 +1050,12 @@ export const Navbar = ({
       />
       <div className="order-last flex h-11 w-full min-w-0 items-center gap-x-1 overflow-x-auto overscroll-x-contain [scrollbar-width:none] [&::-webkit-scrollbar]:hidden [&_button]:shrink-0 lg:order-none lg:h-full lg:w-full lg:overflow-visible [@media(max-height:500px)]:order-none [@media(max-height:500px)]:flex-1 [@media(max-height:500px)]:w-auto">
         <TrovaSostituisciDialog editor={editor} />
+        {/* VOCE 155 - componenti riusabili e guide d'aggancio */}
+        <PannelloComponentiTela
+          editor={editor}
+          aperto={pannelloComponentiAperto}
+          onChiudi={() => setPannelloComponentiAperto(false)}
+        />
         <DropdownMenu modal={false}>
           <DropdownMenuTrigger asChild>
             <Button size="sm" variant="ghost" data-testid="navbar-file">
@@ -1090,6 +1104,17 @@ export const Navbar = ({
               title={t("navbar.openPsd")}
               description={t("navbar.openPsd.desc")}
               onClick={() => openPsdPicker()}
+            />
+            {/* VOCE 155 - crea/istanzia componenti riusabili con override che
+                sopravvivono agli aggiornamenti, e snap alle guide di margine. */}
+            <MenuRow
+              testId="navbar-menu-componenti"
+              icon={Component}
+              bg="bg-sky-100"
+              fg="text-sky-700"
+              title={t("componenti.titolo")}
+              description={t("componenti.desc")}
+              onClick={() => setPannelloComponentiAperto(true)}
             />
             {/* VOCE 146: il salvataggio non vive solo nella barra degli
                 strumenti — su telefono quella riga scorre e «Salva ora» puo'
@@ -1218,6 +1243,17 @@ export const Navbar = ({
               title={t("navbar.openPsd")}
               description={t("navbar.openPsd.desc")}
               onClick={() => openPsdPicker()}
+            />
+            {/* VOCE 155 - crea/istanzia componenti riusabili con override che
+                sopravvivono agli aggiornamenti, e snap alle guide di margine. */}
+            <MenuRow
+              testId="navbar-menu-componenti"
+              icon={Component}
+              bg="bg-sky-100"
+              fg="text-sky-700"
+              title={t("componenti.titolo")}
+              description={t("componenti.desc")}
+              onClick={() => setPannelloComponentiAperto(true)}
             />
             <MenuRow
               testId="navbar-import-pdf"
