@@ -2904,8 +2904,7 @@ export const ru: Record<TranslationKey, string> = {
   "scarica.descrizione": "Выбери формат, размер и качество",
   "pro.etichetta": "Функция Pro",
   "notFound.titolo": "Этой страницы не существует",
-  "notFound.testo": "Ссылка может быть старой, или проект отозвали. Вернись на главную и продолжай создавать."
-  "a11y.font-size.aumenta": "Increase font size",  "a11y.font-size.diminuisci": "Decrease font size",  "a11y.video.pause": "Pause",  "a11y.video.play": "Play"
+  "notFound.testo": "Ссылка может быть старой, или проект отозвали. Вернись на главную и продолжай создавать.",
   "a11y.font-size.aumenta": "Increase font size",  "a11y.font-size.diminuisci": "Decrease font size",  "a11y.video.pause": "Pause",  "a11y.video.play": "Play",
   "scorciatoie.titolo": "Горячие клавиши",
   "scorciatoie.apri": "Клавиши",
@@ -2938,7 +2937,6 @@ export const ru: Record<TranslationKey, string> = {
   "scorciatoie.livelli": "Панель слоёв",
   "scorciatoie.pannelloPagine": "Панель страниц",
   "scorciatoie.pannelloStrumenti": "Боковая панель",
-  "scorciatoie.pannelloBarra": "Нижняя панель"
   "scorciatoie.pannelloBarra": "Нижняя панель",
   "colori.recenti": "Недавние цвета"
 };

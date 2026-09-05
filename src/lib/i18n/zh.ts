@@ -2914,8 +2914,7 @@ export const zh: Record<TranslationKey, string> = {
   "scarica.descrizione": "选择格式、尺寸和质量",
   "pro.etichetta": "Pro 功能",
   "notFound.titolo": "此页面不存在",
-  "notFound.testo": "链接可能已过期，或项目已被撤回。回到首页，继续创作。"
-  "a11y.font-size.aumenta": "Increase font size",  "a11y.font-size.diminuisci": "Decrease font size",  "a11y.video.pause": "Pause",  "a11y.video.play": "Play"
+  "notFound.testo": "链接可能已过期，或项目已被撤回。回到首页，继续创作。",
   "a11y.font-size.aumenta": "Increase font size",  "a11y.font-size.diminuisci": "Decrease font size",  "a11y.video.pause": "Pause",  "a11y.video.play": "Play",
   "scorciatoie.titolo": "键盘快捷键",
   "scorciatoie.apri": "快捷键",
@@ -2948,7 +2947,6 @@ export const zh: Record<TranslationKey, string> = {
   "scorciatoie.livelli": "图层面板",
   "scorciatoie.pannelloPagine": "页面面板",
   "scorciatoie.pannelloStrumenti": "侧边面板",
-  "scorciatoie.pannelloBarra": "底部栏"
   "scorciatoie.pannelloBarra": "底部栏",
   "colori.recenti": "最近使用的颜色"
 };

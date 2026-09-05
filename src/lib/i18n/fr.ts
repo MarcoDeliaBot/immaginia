@@ -2904,8 +2904,7 @@ export const fr: Record<TranslationKey, string> = {
   "scarica.descrizione": "Choisis format, taille et qualité",
   "pro.etichetta": "Fonction Pro",
   "notFound.titolo": "Cette page n'existe pas",
-  "notFound.testo": "Le lien est peut-être ancien, ou le projet a été retiré. Retourne à l'accueil et continue à créer."
-  "a11y.font-size.aumenta": "Increase font size",  "a11y.font-size.diminuisci": "Decrease font size",  "a11y.video.pause": "Pause",  "a11y.video.play": "Play"
+  "notFound.testo": "Le lien est peut-être ancien, ou le projet a été retiré. Retourne à l'accueil et continue à créer.",
   "a11y.font-size.aumenta": "Increase font size",  "a11y.font-size.diminuisci": "Decrease font size",  "a11y.video.pause": "Pause",  "a11y.video.play": "Play",
   "scorciatoie.titolo": "Raccourcis clavier",
   "scorciatoie.apri": "Raccourcis",
@@ -2938,7 +2937,6 @@ export const fr: Record<TranslationKey, string> = {
   "scorciatoie.livelli": "Panneau Calques",
   "scorciatoie.pannelloPagine": "Panneau Pages",
   "scorciatoie.pannelloStrumenti": "Panneau latéral",
-  "scorciatoie.pannelloBarra": "Barre inférieure"
   "scorciatoie.pannelloBarra": "Barre inférieure",
   "colori.recenti": "Couleurs récentes"
 };

@@ -2907,8 +2907,7 @@ export const is: Record<TranslationKey, string> = {
   "scarica.descrizione": "Veldu snið, stærð og gæði",
   "pro.etichetta": "Pro-eiginleiki",
   "notFound.titolo": "Þessi síða er ekki til",
-  "notFound.testo": "Veftengið kan hafa eldast eða verkefninu hefur verið slekkt. Farðu á forsíðuna og haltu áfram að búa til."
-  "a11y.font-size.aumenta": "Increase font size",  "a11y.font-size.diminuisci": "Decrease font size",  "a11y.video.pause": "Pause",  "a11y.video.play": "Play"
+  "notFound.testo": "Veftengið kan hafa eldast eða verkefninu hefur verið slekkt. Farðu á forsíðuna og haltu áfram að búa til.",
   "a11y.font-size.aumenta": "Increase font size",  "a11y.font-size.diminuisci": "Decrease font size",  "a11y.video.pause": "Pause",  "a11y.video.play": "Play",
   "scorciatoie.titolo": "Flýtilyklar",
   "scorciatoie.apri": "Flýtilyklar",
@@ -2941,7 +2940,6 @@ export const is: Record<TranslationKey, string> = {
   "scorciatoie.livelli": "Lagaspjald",
   "scorciatoie.pannelloPagine": "Síðuspjald",
   "scorciatoie.pannelloStrumenti": "Hliðarspjald",
-  "scorciatoie.pannelloBarra": "Neðri slá"
   "scorciatoie.pannelloBarra": "Neðri slá",
   "colori.recenti": "Nýlegir litir"
 };

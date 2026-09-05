@@ -2907,8 +2907,7 @@ export const cs: Record<TranslationKey, string> = {
   "scarica.descrizione": "Vyber formát, rozměr a kvalitu",
   "pro.etichetta": "Funkce Pro",
   "notFound.titolo": "Tato stránka neexistuje",
-  "notFound.testo": "Odkaz může být starý nebo projekt byl stažen. Vrať se na domovskou stránku a tvoř dál."
-  "a11y.font-size.aumenta": "Increase font size",  "a11y.font-size.diminuisci": "Decrease font size",  "a11y.video.pause": "Pause",  "a11y.video.play": "Play"
+  "notFound.testo": "Odkaz může být starý nebo projekt byl stažen. Vrať se na domovskou stránku a tvoř dál.",
   "a11y.font-size.aumenta": "Increase font size",  "a11y.font-size.diminuisci": "Decrease font size",  "a11y.video.pause": "Pause",  "a11y.video.play": "Play",
   "scorciatoie.titolo": "Klávesové zkratky",
   "scorciatoie.apri": "Zkratky",
@@ -2941,7 +2940,6 @@ export const cs: Record<TranslationKey, string> = {
   "scorciatoie.livelli": "Panel vrstev",
   "scorciatoie.pannelloPagine": "Panel stránek",
   "scorciatoie.pannelloStrumenti": "Boční panel",
-  "scorciatoie.pannelloBarra": "Spodní lišta"
   "scorciatoie.pannelloBarra": "Spodní lišta",
   "colori.recenti": "Nedávné barvy"
 };

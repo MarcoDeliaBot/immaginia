@@ -2907,8 +2907,7 @@ export const da: Record<TranslationKey, string> = {
   "scarica.descrizione": "Vælg format, størrelse og kvalitet",
   "pro.etichetta": "Pro-funktion",
   "notFound.titolo": "Denne side findes ikke",
-  "notFound.testo": "Linket kan være gammelt, eller projektet kan være trukket tilbage. Gå til forsiden og bliv ved med at skabe."
-  "a11y.font-size.aumenta": "Increase font size",  "a11y.font-size.diminuisci": "Decrease font size",  "a11y.video.pause": "Pause",  "a11y.video.play": "Play"
+  "notFound.testo": "Linket kan være gammelt, eller projektet kan være trukket tilbage. Gå til forsiden og bliv ved med at skabe.",
   "a11y.font-size.aumenta": "Increase font size",  "a11y.font-size.diminuisci": "Decrease font size",  "a11y.video.pause": "Pause",  "a11y.video.play": "Play",
   "scorciatoie.titolo": "Tastaturgenveje",
   "scorciatoie.apri": "Genveje",
@@ -2941,7 +2940,6 @@ export const da: Record<TranslationKey, string> = {
   "scorciatoie.livelli": "Lagpanel",
   "scorciatoie.pannelloPagine": "Sidepanel",
   "scorciatoie.pannelloStrumenti": "Værktøjspanel",
-  "scorciatoie.pannelloBarra": "Nederste bjælke"
   "scorciatoie.pannelloBarra": "Nederste bjælke",
   "colori.recenti": "Seneste farver"
 };

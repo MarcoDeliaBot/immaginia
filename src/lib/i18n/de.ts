@@ -2907,8 +2907,7 @@ export const de: Record<TranslationKey, string> = {
   "scarica.descrizione": "Format, Größe und Qualität wählen",
   "pro.etichetta": "Pro-Funktion",
   "notFound.titolo": "Diese Seite existiert nicht",
-  "notFound.testo": "Der Link ist vielleicht alt oder das Projekt wurde zurückgezogen. Zurück zur Startseite und weiter gestalten."
-  "a11y.font-size.aumenta": "Increase font size",  "a11y.font-size.diminuisci": "Decrease font size",  "a11y.video.pause": "Pause",  "a11y.video.play": "Play"
+  "notFound.testo": "Der Link ist vielleicht alt oder das Projekt wurde zurückgezogen. Zurück zur Startseite und weiter gestalten.",
   "a11y.font-size.aumenta": "Increase font size",  "a11y.font-size.diminuisci": "Decrease font size",  "a11y.video.pause": "Pause",  "a11y.video.play": "Play",
   "scorciatoie.titolo": "Tastenkürzel",
   "scorciatoie.apri": "Kürzel",
@@ -2941,7 +2940,6 @@ export const de: Record<TranslationKey, string> = {
   "scorciatoie.livelli": "Ebenen-Bedienfeld",
   "scorciatoie.pannelloPagine": "Seiten-Bedienfeld",
   "scorciatoie.pannelloStrumenti": "Werkzeugpanel",
-  "scorciatoie.pannelloBarra": "Untere Leiste"
   "scorciatoie.pannelloBarra": "Untere Leiste",
   "colori.recenti": "Letzte Farben"
 };

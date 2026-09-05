@@ -2907,8 +2907,7 @@ export const fi: Record<TranslationKey, string> = {
   "scarica.descrizione": "Valitse muoto, koko ja laatu",
   "pro.etichetta": "Pro-ominaisuus",
   "notFound.titolo": "Tätä sivua ei ole olemassa",
-  "notFound.testo": "Linkki voi olla vanha tai projekti on vedetty pois. Palaa etusivulle ja jatka luomista."
-  "a11y.font-size.aumenta": "Increase font size",  "a11y.font-size.diminuisci": "Decrease font size",  "a11y.video.pause": "Pause",  "a11y.video.play": "Play"
+  "notFound.testo": "Linkki voi olla vanha tai projekti on vedetty pois. Palaa etusivulle ja jatka luomista.",
   "a11y.font-size.aumenta": "Increase font size",  "a11y.font-size.diminuisci": "Decrease font size",  "a11y.video.pause": "Pause",  "a11y.video.play": "Play",
   "scorciatoie.titolo": "Pikanäppäimet",
   "scorciatoie.apri": "Pikanäppäimet",
@@ -2941,7 +2940,6 @@ export const fi: Record<TranslationKey, string> = {
   "scorciatoie.livelli": "Tasopaneeli",
   "scorciatoie.pannelloPagine": "Sivupaneeli",
   "scorciatoie.pannelloStrumenti": "Työkalupaneeli",
-  "scorciatoie.pannelloBarra": "Alapalkki"
   "scorciatoie.pannelloBarra": "Alapalkki",
   "colori.recenti": "Viimeisimmät värit"
 };

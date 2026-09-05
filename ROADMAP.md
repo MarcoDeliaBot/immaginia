@@ -1226,6 +1226,13 @@ release 75**, il 31/7. La sua sezione è più sotto.)*
 Seconda mancia di fusioni: 119 (quota del mese su outpaint e segmenta), 120 (il tetto globale dellAI si APPLICA, non solo si mostra), 122 (le quattro cure del 71 ribasate), 124 (purge delledge), 125 (nascita-da-zero), 126 (build con un tetto solo), 127 (rate-limit su Postgres, contatti.ts pilota), 130 (lappello del conto limitato diventa un ticket, voce 163 tranche 0), 131 (Ctrl+Z e scorciatoie video). Fermi bene da soli: 123, 128, 132; il 116 di Gemello 1 va saltato (ramo senza commit). Il test sorgenti-cercabili rosso su cc519964 era ZCode stesso: quattro byte di controllo (0x19) entrati con gli script di registrazione del registro — diventati apostrofi.
 
 
+## ✅ 5/9 MATTINA — diciotto rami fusi in un giro solo (152-163 di Gemello 2 + Cline, e il giro 133-143 di Gemello 1)
+
+<!-- changelog: no · il sito è tornato dopo la pausa Vercel; le fusioni entrano col prossimo rilascio automatico -->
+
+Verificati sul ponte dal Cantiere e fusi da ZCode: **la catena della voce 10** (152 rate-limit condiviso → 153 freno per utente, che porta dentro la 148 → 159 rifiuto server degli oggetti Pro, voce 293 tranche richiesta), le **prove nuove per le rotte utente e admin** (154, 155 — prime prove su 13 rotte che non ne avevano), i **cancelli-figlio** (156), la **validazione dei corpi** (157), il **censimento delle variabili dambiente col cancello anti-divergenza** (158), le **controprove PGlite** del 127 (160), **la gemma** (161: il segno Pro che sostituisce le 10 corone bocciate da Marco, due commit con autocorrezione onesta), la **scheda Video** (163), e dal giro precedente **133 (pagina 404), 134 (titoli scheda), 135 (aria-label), 137 (le griglie stampabili — vedi sotto), 138 (scheda scorciatoie), 139 (colori documento), 143 (as-any seconda passata, 1 arresto su 17)**. Conflitti: solo i dizionari (chiavi in coda, risolti SI TENENDO TUTTO) più ligiene di virgole e 2 doppioni per dizionario. La 140 (trova-sostituisci) resta FUORI in attesa del verdetto di Marco sui +242 B. **La voce 56 (carta e griglie stampabili) è ora consegnata in main**: la chiusura formale nel registro arriva col prossimo giro. Gate: tsc 0, lint 0, i18n 0 difetti, unit 5749 con 0 rosse, coerenza/scarti/conteggi/orfani EXIT 0.
+
+
 ## ✅ 5 SETTEMBRE — terzo giro di fusioni (105-115 di Gemello 1) e tre voci che il registro non sapeva di avere fatte (154, 160, 164)
 
 <!-- changelog: no · il tetto gzip sale con il perché nel formato della 292; nessuna novità visibile oltre le funzioni già fuse -->

@@ -2907,8 +2907,7 @@ export const sl: Record<TranslationKey, string> = {
   "scarica.descrizione": "Izberi format, velikost in kakovost",
   "pro.etichetta": "Funkcija Pro",
   "notFound.titolo": "Ta stran ne obstaja",
-  "notFound.testo": "Povezava je morda stara, ali je projekt umaknjen — vrni se domov in ustvarjaj naprej."
-  "a11y.font-size.aumenta": "Increase font size",  "a11y.font-size.diminuisci": "Decrease font size",  "a11y.video.pause": "Pause",  "a11y.video.play": "Play"
+  "notFound.testo": "Povezava je morda stara, ali je projekt umaknjen — vrni se domov in ustvarjaj naprej.",
   "a11y.font-size.aumenta": "Increase font size",  "a11y.font-size.diminuisci": "Decrease font size",  "a11y.video.pause": "Pause",  "a11y.video.play": "Play",
   "scorciatoie.titolo": "Bližnjice na tipkovnici",
   "scorciatoie.apri": "Bližnjice",
@@ -2941,7 +2940,6 @@ export const sl: Record<TranslationKey, string> = {
   "scorciatoie.livelli": "Plošča plasti",
   "scorciatoie.pannelloPagine": "Plošča strani",
   "scorciatoie.pannelloStrumenti": "Bočna plošča",
-  "scorciatoie.pannelloBarra": "Spodnja vrstica"
   "scorciatoie.pannelloBarra": "Spodnja vrstica",
   "colori.recenti": "Nedavne barve"
 };

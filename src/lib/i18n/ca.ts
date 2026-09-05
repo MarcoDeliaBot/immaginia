@@ -2907,8 +2907,7 @@ export const ca: Record<TranslationKey, string> = {
   "scarica.descrizione": "Tria format, mida i qualitat",
   "pro.etichetta": "Funció Pro",
   "notFound.titolo": "Aquesta pàgina no existeix",
-  "notFound.testo": "Pot ser que l'enllaç sigui vell o que el projecte s'hagi retirat. Torna a l'inici i continua creant."
-  "a11y.font-size.aumenta": "Increase font size",  "a11y.font-size.diminuisci": "Decrease font size",  "a11y.video.pause": "Pause",  "a11y.video.play": "Play"
+  "notFound.testo": "Pot ser que l'enllaç sigui vell o que el projecte s'hagi retirat. Torna a l'inici i continua creant.",
   "a11y.font-size.aumenta": "Increase font size",  "a11y.font-size.diminuisci": "Decrease font size",  "a11y.video.pause": "Pause",  "a11y.video.play": "Play",
   "scorciatoie.titolo": "Dreceres de teclat",
   "scorciatoie.apri": "Dreceres",
@@ -2941,7 +2940,6 @@ export const ca: Record<TranslationKey, string> = {
   "scorciatoie.livelli": "Panell de capes",
   "scorciatoie.pannelloPagine": "Panell de pàgines",
   "scorciatoie.pannelloStrumenti": "Panell lateral",
-  "scorciatoie.pannelloBarra": "Barra inferior"
   "scorciatoie.pannelloBarra": "Barra inferior",
   "colori.recenti": "Colors recents"
 };

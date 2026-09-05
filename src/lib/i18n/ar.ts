@@ -2914,8 +2914,7 @@ export const ar: Record<TranslationKey, string> = {
   "scarica.descrizione": "اختر الصيغة والمقاس والجودة",
   "pro.etichetta": "ميزة Pro",
   "notFound.titolo": "هذه الصفحة غير موجودة",
-  "notFound.testo": "قد يكون الرابط قديماً أو تم سحب المشروع. عُد إلى الصفحة الرئيسية وتابع الإنشاء."
-  "a11y.font-size.aumenta": "Increase font size",  "a11y.font-size.diminuisci": "Decrease font size",  "a11y.video.pause": "Pause",  "a11y.video.play": "Play"
+  "notFound.testo": "قد يكون الرابط قديماً أو تم سحب المشروع. عُد إلى الصفحة الرئيسية وتابع الإنشاء.",
   "a11y.font-size.aumenta": "Increase font size",  "a11y.font-size.diminuisci": "Decrease font size",  "a11y.video.pause": "Pause",  "a11y.video.play": "Play",
   "scorciatoie.titolo": "اختصارات لوحة المفاتيح",
   "scorciatoie.apri": "الاختصارات",
@@ -2948,7 +2947,6 @@ export const ar: Record<TranslationKey, string> = {
   "scorciatoie.livelli": "لوحة الطبقات",
   "scorciatoie.pannelloPagine": "لوحة الصفحات",
   "scorciatoie.pannelloStrumenti": "اللوحة الجانبية",
-  "scorciatoie.pannelloBarra": "الشريط السفلي"
   "scorciatoie.pannelloBarra": "الشريط السفلي",
   "colori.recenti": "الألوان الأخيرة"
 };

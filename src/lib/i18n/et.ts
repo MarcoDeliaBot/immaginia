@@ -2907,8 +2907,7 @@ export const et: Record<TranslationKey, string> = {
   "scarica.descrizione": "Vali vorming, suurus ja kvaliteet",
   "pro.etichetta": "Pro-funktsioon",
   "notFound.titolo": "Seda lehte pole olemas",
-  "notFound.testo": "Link võib olla vana või projekt on tagasi võetud. Mine avalehele ja jätka loomist."
-  "a11y.font-size.aumenta": "Increase font size",  "a11y.font-size.diminuisci": "Decrease font size",  "a11y.video.pause": "Pause",  "a11y.video.play": "Play"
+  "notFound.testo": "Link võib olla vana või projekt on tagasi võetud. Mine avalehele ja jätka loomist.",
   "a11y.font-size.aumenta": "Increase font size",  "a11y.font-size.diminuisci": "Decrease font size",  "a11y.video.pause": "Pause",  "a11y.video.play": "Play",
   "scorciatoie.titolo": "Kiirklahvid",
   "scorciatoie.apri": "Kiirklahvid",
@@ -2941,7 +2940,6 @@ export const et: Record<TranslationKey, string> = {
   "scorciatoie.livelli": "Kihid",
   "scorciatoie.pannelloPagine": "Lehed",
   "scorciatoie.pannelloStrumenti": "Külgpaneel",
-  "scorciatoie.pannelloBarra": "Alariba"
   "scorciatoie.pannelloBarra": "Alariba",
   "colori.recenti": "Hiljutised värvid"
 };

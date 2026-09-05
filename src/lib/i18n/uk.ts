@@ -2907,8 +2907,7 @@ export const uk: Record<TranslationKey, string> = {
   "scarica.descrizione": "Вибери формат, розмір і якість",
   "pro.etichetta": "Функція Pro",
   "notFound.titolo": "Цієї сторінки не існує",
-  "notFound.testo": "Посилання може бути старим, або проєкт відкликали. Повернися на головну і продовжуй створювати."
-  "a11y.font-size.aumenta": "Increase font size",  "a11y.font-size.diminuisci": "Decrease font size",  "a11y.video.pause": "Pause",  "a11y.video.play": "Play"
+  "notFound.testo": "Посилання може бути старим, або проєкт відкликали. Повернися на головну і продовжуй створювати.",
   "a11y.font-size.aumenta": "Increase font size",  "a11y.font-size.diminuisci": "Decrease font size",  "a11y.video.pause": "Pause",  "a11y.video.play": "Play",
   "scorciatoie.titolo": "Гарячі клавіші",
   "scorciatoie.apri": "Клавіші",
@@ -2941,7 +2940,6 @@ export const uk: Record<TranslationKey, string> = {
   "scorciatoie.livelli": "Панель шарів",
   "scorciatoie.pannelloPagine": "Панель сторінок",
   "scorciatoie.pannelloStrumenti": "Бічна панель",
-  "scorciatoie.pannelloBarra": "Нижня панель"
   "scorciatoie.pannelloBarra": "Нижня панель",
   "colori.recenti": "Недавні кольори"
 };

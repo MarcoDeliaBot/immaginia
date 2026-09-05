@@ -2907,8 +2907,7 @@ export const ga: Record<TranslationKey, string> = {
   "scarica.descrizione": "Roghnaigh formáid, méid agus cáilíocht",
   "pro.etichetta": "Gné Pro",
   "notFound.titolo": "Níl an leathanach seo ann",
-  "notFound.testo": "B'fhéidir go bhfuil an nasc sean, nó go raibh an tionscadal tarraingthe siar. Filler ar an leathanach baile agus cruthaigh ar aghaidh."
-  "a11y.font-size.aumenta": "Increase font size",  "a11y.font-size.diminuisci": "Decrease font size",  "a11y.video.pause": "Pause",  "a11y.video.play": "Play"
+  "notFound.testo": "B'fhéidir go bhfuil an nasc sean, nó go raibh an tionscadal tarraingthe siar. Filler ar an leathanach baile agus cruthaigh ar aghaidh.",
   "a11y.font-size.aumenta": "Increase font size",  "a11y.font-size.diminuisci": "Decrease font size",  "a11y.video.pause": "Pause",  "a11y.video.play": "Play",
   "scorciatoie.titolo": "Aicearraí méarchláir",
   "scorciatoie.apri": "Aicearraí",
@@ -2941,7 +2940,6 @@ export const ga: Record<TranslationKey, string> = {
   "scorciatoie.livelli": "Painéal na gciseal",
   "scorciatoie.pannelloPagine": "Painéal na leathanach",
   "scorciatoie.pannelloStrumenti": "Painéal taoibh",
-  "scorciatoie.pannelloBarra": "Bunbharra"
   "scorciatoie.pannelloBarra": "Bunbharra",
   "colori.recenti": "Dathanna le déanaí"
 };

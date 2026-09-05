@@ -2914,8 +2914,7 @@ export const ja: Record<TranslationKey, string> = {
   "scarica.descrizione": "形式・サイズ・品質を選択",
   "pro.etichetta": "Pro機能",
   "notFound.titolo": "このページは存在しません",
-  "notFound.testo": "リンクが古いか、プロジェクトが取り下げられた可能性があります。ホームに戻って作成を続けてください。"
-  "a11y.font-size.aumenta": "Increase font size",  "a11y.font-size.diminuisci": "Decrease font size",  "a11y.video.pause": "Pause",  "a11y.video.play": "Play"
+  "notFound.testo": "リンクが古いか、プロジェクトが取り下げられた可能性があります。ホームに戻って作成を続けてください。",
   "a11y.font-size.aumenta": "Increase font size",  "a11y.font-size.diminuisci": "Decrease font size",  "a11y.video.pause": "Pause",  "a11y.video.play": "Play",
   "scorciatoie.titolo": "ショートカットキー",
   "scorciatoie.apri": "ショートカット",
@@ -2948,7 +2947,6 @@ export const ja: Record<TranslationKey, string> = {
   "scorciatoie.livelli": "レイヤーパネル",
   "scorciatoie.pannelloPagine": "ページパネル",
   "scorciatoie.pannelloStrumenti": "サイドパネル",
-  "scorciatoie.pannelloBarra": "下のバー"
   "scorciatoie.pannelloBarra": "下のバー",
   "colori.recenti": "最近使った色"
 };

@@ -2907,8 +2907,7 @@ export const hr: Record<TranslationKey, string> = {
   "scarica.descrizione": "Odaberi format, veličinu i kvalitetu",
   "pro.etichetta": "Pro značajka",
   "notFound.titolo": "Ova stranica ne postoji",
-  "notFound.testo": "Link je možda star ili je projekt povučen. Vrati se na početnu i nastavi stvarati."
-  "a11y.font-size.aumenta": "Increase font size",  "a11y.font-size.diminuisci": "Decrease font size",  "a11y.video.pause": "Pause",  "a11y.video.play": "Play"
+  "notFound.testo": "Link je možda star ili je projekt povučen. Vrati se na početnu i nastavi stvarati.",
   "a11y.font-size.aumenta": "Increase font size",  "a11y.font-size.diminuisci": "Decrease font size",  "a11y.video.pause": "Pause",  "a11y.video.play": "Play",
   "scorciatoie.titolo": "Tipkovnički prečaci",
   "scorciatoie.apri": "Prečaci",
@@ -2941,7 +2940,6 @@ export const hr: Record<TranslationKey, string> = {
   "scorciatoie.livelli": "Ploča slojeva",
   "scorciatoie.pannelloPagine": "Ploča stranica",
   "scorciatoie.pannelloStrumenti": "Bočna ploča",
-  "scorciatoie.pannelloBarra": "Donja traka"
   "scorciatoie.pannelloBarra": "Donja traka",
   "colori.recenti": "Nedavne boje"
 };

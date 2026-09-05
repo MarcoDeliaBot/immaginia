@@ -2907,8 +2907,7 @@ export const es: Record<TranslationKey, string> = {
   "scarica.descrizione": "Elige formato, tamaño y calidad",
   "pro.etichetta": "Función Pro",
   "notFound.titolo": "Esta página no existe",
-  "notFound.testo": "El enlace puede ser antiguo, o el proyecto fue retirado. Vuelve al inicio y sigue creando."
-  "a11y.font-size.aumenta": "Increase font size",  "a11y.font-size.diminuisci": "Decrease font size",  "a11y.video.pause": "Pause",  "a11y.video.play": "Play"
+  "notFound.testo": "El enlace puede ser antiguo, o el proyecto fue retirado. Vuelve al inicio y sigue creando.",
   "a11y.font-size.aumenta": "Increase font size",  "a11y.font-size.diminuisci": "Decrease font size",  "a11y.video.pause": "Pause",  "a11y.video.play": "Play",
   "scorciatoie.titolo": "Atajos de teclado",
   "scorciatoie.apri": "Atajos",
@@ -2941,7 +2940,6 @@ export const es: Record<TranslationKey, string> = {
   "scorciatoie.livelli": "Panel de capas",
   "scorciatoie.pannelloPagine": "Panel de páginas",
   "scorciatoie.pannelloStrumenti": "Panel lateral",
-  "scorciatoie.pannelloBarra": "Barra inferior"
   "scorciatoie.pannelloBarra": "Barra inferior",
   "colori.recenti": "Colores recientes"
 };

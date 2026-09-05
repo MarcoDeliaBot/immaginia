@@ -2907,8 +2907,7 @@ export const lt: Record<TranslationKey, string> = {
   "scarica.descrizione": "Pasirink formatą, dydį ir kokybę",
   "pro.etichetta": "Pro funkcija",
   "notFound.titolo": "Šis puslapis neegzistuoja",
-  "notFound.testo": "Nuoroda gali būti sena arba projektas buvo atšauktas. Grįžk į pradžią ir kurti toliau."
-  "a11y.font-size.aumenta": "Increase font size",  "a11y.font-size.diminuisci": "Decrease font size",  "a11y.video.pause": "Pause",  "a11y.video.play": "Play"
+  "notFound.testo": "Nuoroda gali būti sena arba projektas buvo atšauktas. Grįžk į pradžią ir kurti toliau.",
   "a11y.font-size.aumenta": "Increase font size",  "a11y.font-size.diminuisci": "Decrease font size",  "a11y.video.pause": "Pause",  "a11y.video.play": "Play",
   "scorciatoie.titolo": "Klaviatūros spartieji klavišai",
   "scorciatoie.apri": "Spartieji klavišai",
@@ -2941,7 +2940,6 @@ export const lt: Record<TranslationKey, string> = {
   "scorciatoie.livelli": "Sluoksnių skydelis",
   "scorciatoie.pannelloPagine": "Puslapių skydelis",
   "scorciatoie.pannelloStrumenti": "Šoninis skydelis",
-  "scorciatoie.pannelloBarra": "Apatinė juosta"
   "scorciatoie.pannelloBarra": "Apatinė juosta",
   "colori.recenti": "Paskutinės spalvos"
 };

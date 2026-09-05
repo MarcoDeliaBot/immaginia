@@ -2907,8 +2907,7 @@ export const be: Record<TranslationKey, string> = {
   "scarica.descrizione": "Абяры фармат, памер і якасць",
   "pro.etichetta": "Функцыя Pro",
   "notFound.titolo": "Гэтай старонкі не існуе",
-  "notFound.testo": "Спасылка можа быць старой, або праект адклікалі. Вяртайся на галоўную і стварай далей."
-  "a11y.font-size.aumenta": "Increase font size",  "a11y.font-size.diminuisci": "Decrease font size",  "a11y.video.pause": "Pause",  "a11y.video.play": "Play"
+  "notFound.testo": "Спасылка можа быць старой, або праект адклікалі. Вяртайся на галоўную і стварай далей.",
   "a11y.font-size.aumenta": "Increase font size",  "a11y.font-size.diminuisci": "Decrease font size",  "a11y.video.pause": "Pause",  "a11y.video.play": "Play",
   "scorciatoie.titolo": "Гарачыя клавішы",
   "scorciatoie.apri": "Клавішы",
@@ -2941,7 +2940,6 @@ export const be: Record<TranslationKey, string> = {
   "scorciatoie.livelli": "Панэль слаёў",
   "scorciatoie.pannelloPagine": "Панэль старонак",
   "scorciatoie.pannelloStrumenti": "Бакавая панэль",
-  "scorciatoie.pannelloBarra": "Ніжняя панэль"
   "scorciatoie.pannelloBarra": "Ніжняя панэль",
   "colori.recenti": "Нядаўнія колеры"
 };

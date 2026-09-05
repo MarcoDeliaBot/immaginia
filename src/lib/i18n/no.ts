@@ -2907,8 +2907,7 @@ export const no: Record<TranslationKey, string> = {
   "scarica.descrizione": "Velg format, størrelse og kvalitet",
   "pro.etichetta": "Pro-funksjon",
   "notFound.titolo": "Denne siden finnes ikke",
-  "notFound.testo": "Koblingen kan være gammel, eller prosjektet kan være trukket tilbake. Gå til forsiden og fortsett å skape."
-  "a11y.font-size.aumenta": "Increase font size",  "a11y.font-size.diminuisci": "Decrease font size",  "a11y.video.pause": "Pause",  "a11y.video.play": "Play"
+  "notFound.testo": "Koblingen kan være gammel, eller prosjektet kan være trukket tilbake. Gå til forsiden og fortsett å skape.",
   "a11y.font-size.aumenta": "Increase font size",  "a11y.font-size.diminuisci": "Decrease font size",  "a11y.video.pause": "Pause",  "a11y.video.play": "Play",
   "scorciatoie.titolo": "Tastatursnarveier",
   "scorciatoie.apri": "Snarveier",
@@ -2941,7 +2940,6 @@ export const no: Record<TranslationKey, string> = {
   "scorciatoie.livelli": "Lagepanel",
   "scorciatoie.pannelloPagine": "Sidepanel",
   "scorciatoie.pannelloStrumenti": "Verktøypanel",
-  "scorciatoie.pannelloBarra": "Nedre felt"
   "scorciatoie.pannelloBarra": "Nedre felt",
   "colori.recenti": "Nylige farger"
 };

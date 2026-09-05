@@ -2907,8 +2907,7 @@ export const bg: Record<TranslationKey, string> = {
   "scarica.descrizione": "Избери формат, размер и качество",
   "pro.etichetta": "Функция Pro",
   "notFound.titolo": "Тази страница не съществува",
-  "notFound.testo": "Връзката може да е остаряла или проектът е бил оттеглен. Върни се у началото и продължи да създаваш."
-  "a11y.font-size.aumenta": "Increase font size",  "a11y.font-size.diminuisci": "Decrease font size",  "a11y.video.pause": "Pause",  "a11y.video.play": "Play"
+  "notFound.testo": "Връзката може да е остаряла или проектът е бил оттеглен. Върни се у началото и продължи да създаваш.",
   "a11y.font-size.aumenta": "Increase font size",  "a11y.font-size.diminuisci": "Decrease font size",  "a11y.video.pause": "Pause",  "a11y.video.play": "Play",
   "scorciatoie.titolo": "Клавишни комбинации",
   "scorciatoie.apri": "Комбинации",
@@ -2941,7 +2940,6 @@ export const bg: Record<TranslationKey, string> = {
   "scorciatoie.livelli": "Панел слоеве",
   "scorciatoie.pannelloPagine": "Панел страници",
   "scorciatoie.pannelloStrumenti": "Страничен панел",
-  "scorciatoie.pannelloBarra": "Долна лента"
   "scorciatoie.pannelloBarra": "Долна лента",
   "colori.recenti": "Скорошни цветове"
 };

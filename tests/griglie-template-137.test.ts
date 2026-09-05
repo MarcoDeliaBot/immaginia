@@ -55,13 +55,19 @@ it("il generatore è deterministico: rilanciato, i sei file non cambiano un byte
     "public/templates/griglia-puntinata.svg",
     "public/templates/griglia-isometrica.svg",
   ];
-  const prima = percorsi.map((p) => readFileSync(join(process.cwd(), p)));
+  // ⚠️ Il confronto normalizza i fine riga: su Windows il checkout riscrive
+  // LF→CRLF e il confronto «un byte» sarebbe rosso per configurazione della
+  // macchina, non per nondeterminismo del generatore. Il contenuto vero
+  // (dopo normalizzazione) non deve cambiare di un carattere.
+  const normalizza = (p: string) =>
+    readFileSync(join(process.cwd(), p), "utf8").replace(/\r\n/g, "\n");
+  const prima = percorsi.map(normalizza);
   execFileSync("node", ["scripts/genera-griglie.mjs"], { cwd: process.cwd() });
   for (let i = 0; i < percorsi.length; i++) {
-    const dopo = readFileSync(join(process.cwd(), percorsi[i]));
-    assert.deepEqual(
-      [...dopo],
-      [...prima[i]],
+    const dopo = normalizza(percorsi[i]);
+    assert.equal(
+      dopo,
+      prima[i],
       `${percorsi[i]} è cambiato al rilancio: il generatore non è deterministico`,
     );
   }

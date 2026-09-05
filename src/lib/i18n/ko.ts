@@ -2914,8 +2914,7 @@ export const ko: Record<TranslationKey, string> = {
   "scarica.descrizione": "형식, 크기, 품질을 고르세요",
   "pro.etichetta": "Pro 기능",
   "notFound.titolo": "이 페이지는 존재하지 않아요",
-  "notFound.testo": "링크가 오래되었거나 프로젝트가 철회되었을 수 있어요. 홈으로 돌아가 계속 만들어 보세요."
-  "a11y.font-size.aumenta": "Increase font size",  "a11y.font-size.diminuisci": "Decrease font size",  "a11y.video.pause": "Pause",  "a11y.video.play": "Play"
+  "notFound.testo": "링크가 오래되었거나 프로젝트가 철회되었을 수 있어요. 홈으로 돌아가 계속 만들어 보세요.",
   "a11y.font-size.aumenta": "Increase font size",  "a11y.font-size.diminuisci": "Decrease font size",  "a11y.video.pause": "Pause",  "a11y.video.play": "Play",
   "scorciatoie.titolo": "키보드 단축키",
   "scorciatoie.apri": "단축키",
@@ -2948,7 +2947,6 @@ export const ko: Record<TranslationKey, string> = {
   "scorciatoie.livelli": "레이어 패널",
   "scorciatoie.pannelloPagine": "페이지 패널",
   "scorciatoie.pannelloStrumenti": "사이드 패널",
-  "scorciatoie.pannelloBarra": "하단 바"
   "scorciatoie.pannelloBarra": "하단 바",
   "colori.recenti": "최근 색상"
 };

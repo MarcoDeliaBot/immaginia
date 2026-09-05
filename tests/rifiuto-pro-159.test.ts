@@ -157,10 +157,13 @@ describe("rifiuto-pro (159): le pagine multiple e il json marcio", () => {
 });
 
 describe("rifiuto-pro (159): il cablaggio in projects.ts", () => {
+  // ⚠️ I fine riga si normalizzano: su Windows il checkout è CRLF e le
+  // occorrenze cercate qui sotto usano \n — senza normalizzare la guardia
+  // sarebbe rossa solo su una macchina, che è la peggior forma di cancello.
   const ROTTE = readFileSync(
     join(QUI, "..", "src", "app", "api", "[[...route]]", "projects.ts"),
     "utf8",
-  );
+  ).replace(/\r\n/g, "\n");
 
   test("la PATCH ha il rifiuto, PRIMA dell'offload e della scrittura", () => {
     assert.ok(ROTTE.includes('"contenuto-pro-bloccato"'), "manca il 403 col codice");

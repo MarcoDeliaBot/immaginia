@@ -2907,8 +2907,7 @@ export const nl: Record<TranslationKey, string> = {
   "scarica.descrizione": "Kies formaat, grootte en kwaliteit",
   "pro.etichetta": "Pro-functie",
   "notFound.titolo": "Deze pagina bestaat niet",
-  "notFound.testo": "De link kan oud zijn of het project is ingetrokken. Terug naar de startpagina en blijf creëren."
-  "a11y.font-size.aumenta": "Increase font size",  "a11y.font-size.diminuisci": "Decrease font size",  "a11y.video.pause": "Pause",  "a11y.video.play": "Play"
+  "notFound.testo": "De link kan oud zijn of het project is ingetrokken. Terug naar de startpagina en blijf creëren.",
   "a11y.font-size.aumenta": "Increase font size",  "a11y.font-size.diminuisci": "Decrease font size",  "a11y.video.pause": "Pause",  "a11y.video.play": "Play",
   "scorciatoie.titolo": "Sneltoetsen",
   "scorciatoie.apri": "Sneltoetsen",
@@ -2941,7 +2940,6 @@ export const nl: Record<TranslationKey, string> = {
   "scorciatoie.livelli": "Lagenpaneel",
   "scorciatoie.pannelloPagine": "Paginapaneel",
   "scorciatoie.pannelloStrumenti": "Zijpaneel",
-  "scorciatoie.pannelloBarra": "Onderbalk"
   "scorciatoie.pannelloBarra": "Onderbalk",
   "colori.recenti": "Recente kleuren"
 };

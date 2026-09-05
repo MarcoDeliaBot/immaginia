@@ -2907,8 +2907,7 @@ export const hu: Record<TranslationKey, string> = {
   "scarica.descrizione": "Válaszd meg a formátumot, méretet és minőséget",
   "pro.etichetta": "Pro funkció",
   "notFound.titolo": "Ez az oldal nem létezik",
-  "notFound.testo": "Lehet, hogy a link régi, vagy a projektet visszavonták. Térj vissza a kezdőlapra és alkoss tovább."
-  "a11y.font-size.aumenta": "Increase font size",  "a11y.font-size.diminuisci": "Decrease font size",  "a11y.video.pause": "Pause",  "a11y.video.play": "Play"
+  "notFound.testo": "Lehet, hogy a link régi, vagy a projektet visszavonták. Térj vissza a kezdőlapra és alkoss tovább.",
   "a11y.font-size.aumenta": "Increase font size",  "a11y.font-size.diminuisci": "Decrease font size",  "a11y.video.pause": "Pause",  "a11y.video.play": "Play",
   "scorciatoie.titolo": "Billentyűparancsok",
   "scorciatoie.apri": "Parancsok",
@@ -2941,7 +2940,6 @@ export const hu: Record<TranslationKey, string> = {
   "scorciatoie.livelli": "Rétegpanel",
   "scorciatoie.pannelloPagine": "Oldalpanel",
   "scorciatoie.pannelloStrumenti": "Eszközpanel",
-  "scorciatoie.pannelloBarra": "Alsó sáv"
   "scorciatoie.pannelloBarra": "Alsó sáv",
   "colori.recenti": "Legutóbbi színek"
 };

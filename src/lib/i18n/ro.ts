@@ -2907,8 +2907,7 @@ export const ro: Record<TranslationKey, string> = {
   "scarica.descrizione": "Alege formatul, dimensiunea și calitatea",
   "pro.etichetta": "Funcție Pro",
   "notFound.titolo": "Această pagină nu există",
-  "notFound.testo": "Linkul poate fi vechi sau proiectul a fost retras. Înapoi la pagina principală și continuă să creezi."
-  "a11y.font-size.aumenta": "Increase font size",  "a11y.font-size.diminuisci": "Decrease font size",  "a11y.video.pause": "Pause",  "a11y.video.play": "Play"
+  "notFound.testo": "Linkul poate fi vechi sau proiectul a fost retras. Înapoi la pagina principală și continuă să creezi.",
   "a11y.font-size.aumenta": "Increase font size",  "a11y.font-size.diminuisci": "Decrease font size",  "a11y.video.pause": "Pause",  "a11y.video.play": "Play",
   "scorciatoie.titolo": "Comenzi rapide",
   "scorciatoie.apri": "Comenzi rapide",
@@ -2941,7 +2940,6 @@ export const ro: Record<TranslationKey, string> = {
   "scorciatoie.livelli": "Panoul straturilor",
   "scorciatoie.pannelloPagine": "Panoul paginilor",
   "scorciatoie.pannelloStrumenti": "Panou lateral",
-  "scorciatoie.pannelloBarra": "Bara de jos"
   "scorciatoie.pannelloBarra": "Bara de jos",
   "colori.recenti": "Culori recente"
 };

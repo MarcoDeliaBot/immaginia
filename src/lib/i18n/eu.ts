@@ -2907,8 +2907,7 @@ export const eu: Record<TranslationKey, string> = {
   "scarica.descrizione": "Aukeratu formatua, tamaina eta kalitatea",
   "pro.etichetta": "Pro eginbidea",
   "notFound.titolo": "Orrialde hau ez da existitzen",
-  "notFound.testo": "Baliteke esteka zaharra izatea edo proiektua erretiratua izatea. Itzuli hasierara eta jarraitu sortzen."
-  "a11y.font-size.aumenta": "Increase font size",  "a11y.font-size.diminuisci": "Decrease font size",  "a11y.video.pause": "Pause",  "a11y.video.play": "Play"
+  "notFound.testo": "Baliteke esteka zaharra izatea edo proiektua erretiratua izatea. Itzuli hasierara eta jarraitu sortzen.",
   "a11y.font-size.aumenta": "Increase font size",  "a11y.font-size.diminuisci": "Decrease font size",  "a11y.video.pause": "Pause",  "a11y.video.play": "Play",
   "scorciatoie.titolo": "Laster-teklak",
   "scorciatoie.apri": "Laster-teklak",
@@ -2941,7 +2940,6 @@ export const eu: Record<TranslationKey, string> = {
   "scorciatoie.livelli": "Geruzen panela",
   "scorciatoie.pannelloPagine": "Orrialde-panela",
   "scorciatoie.pannelloStrumenti": "Alboko panela",
-  "scorciatoie.pannelloBarra": "Beheko barra"
   "scorciatoie.pannelloBarra": "Beheko barra",
   "colori.recenti": "Azken koloreak"
 };
