@@ -4797,7 +4797,6 @@ const CODA_CANONICA = [
   { voce: 113, nome: "il pennello dice cosa vuole, non solo dove", stato: "Il pennello dice cosa vuole, non solo dove", pubblica: null },
 
   { voce: 142, nome: "template community e contributori", stato: "Template professionali, community e contributori", pubblica: null },
-  { voce: 144, nome: "sei difetti navigazione e scrittura editor", stato: "Sei difetti di navigazione e scrittura", pubblica: null },
   { voce: 148, nome: "magic start", stato: "Magic Start", pubblica: null },
   { voce: 149, nome: "style e remix", stato: "Style/Remix", pubblica: null },
   { voce: 150, nome: "memories", stato: "Memories", pubblica: null },
@@ -5355,6 +5354,10 @@ for (const voce of CODA_CANONICA) {
 // quella coda sta promettendo il passato. La frase e' scelta corta e propria
 // della voce — non una parola comune che apparirebbe per caso.
 const CHIUSE = [
+  // ── 5/9: la 144 era fatta per intero, la tavola PRESE la teneva aperta
+  // per inerzia — segnale del 183, chiusa da ZCode con verifica sui file.
+  { nome: "sei difetti editor (5/9)", frase: "Sei difetti di navigazione e scrittura" },
+
   // ── 5/9: tre voci vive su main che il registro diceva non iniziate —
   // censite sul ponte da Claude Code, verificate e chiuse da ZCode.
   { nome: "tabelle professionali (5/9)", frase: "Tabelle professionali" },
