@@ -3,6 +3,7 @@ import { Hono } from "hono";
 import { eq, and, desc, asc, isNull, isNotNull, sql } from "drizzle-orm";
 import { getAuthUser, verifyAuth } from "@hono/auth-js";
 import { frenoScrittura } from "@/lib/server/freno-scritture";
+import { violazioniPro } from "@/lib/server/rifiuto-pro";
 import { zValidator } from "@hono/zod-validator";
 
 import { db } from "@/db/drizzle";
@@ -942,6 +943,39 @@ const app = new Hono()
       // 153: il muro per utente sulle scritture (voce 10) — un umano non lo tocca.
       const muro = await frenoScrittura("projects", auth.token.id, 300, getDbTx);
       if (muro) return c.json(muro, 429);
+
+      // 159: il muro server-side per gli oggetti Pro (voce 293 — 128-bis senza
+      // migrazioni: la bandierina `immaginiaPro` è già nel json salvato, 114).
+      // Chi non può usare il Pro non può sparire, spostare o cambiare un
+      // oggetto Pro già salvato. Il confronto vuole il json salvato: è la
+      // lettura in più dichiarata in ricevuta (§5.3). Chi può usare il Pro:
+      // nessun controllo (zero costo — puoUsareIlPro risponde sì senza query
+      // a beta aperta).
+      if (typeof values.json === "string") {
+        const puoPro = await puoUsareIlPro(
+          auth.token.id,
+          auth.token.email as string | undefined,
+        );
+        if (!puoPro) {
+          const [salvato] = await db
+            .select({ json: projects.json })
+            .from(projects)
+            .where(and(eq(projects.id, id), eq(projects.userId, auth.token.id)))
+            .limit(1);
+          if (salvato?.json) {
+            const violazioni = violazioniPro(salvato.json, values.json);
+            if (violazioni.length) {
+              return c.json(
+                {
+                  error: "contenuto-pro-bloccato",
+                  violazioni: violazioni.map((v) => ({ id: v.id, tipo: v.tipo })),
+                },
+                403,
+              );
+            }
+          }
+        }
+      }
 
       // BLINDATURA (18/7): dimensioni assurde (0×0 o negative) hanno già
       // avvelenato un progetto (editor morto al load). Il DB non le accetta
