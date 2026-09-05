@@ -2956,5 +2956,14 @@ export const cs: Record<TranslationKey, string> = {
   "trova.bottoneSostituisci": "Nahradit",
   "trova.bottoneTutto": "Nahradit vše",
   "trova.nessuna": "Žádné shody",
-  "trova.risultato": "{n} nahrazení na {m} stranách"
+  "trova.risultato": "{n} nahrazení na {m} stranách",
+  "aiCanvas.titolo": "Asistent kompozice",
+  "aiCanvas.desc": "Návrhy zrozené z vašeho plátna. Potvrzují se po jednom, nikdy automaticky.",
+  "aiCanvas.chiedi": "Navrhnout návrhy",
+  "aiCanvas.niente": "Vaše plátno je už v pořádku: nic k navržení.",
+  "aiCanvas.proposto": "Navrženo",
+  "aiCanvas.conferma": "Potvrdit",
+  "aiCanvas.scarta": "Zahodit",
+  "aiCanvas.aggiunto": "Na list přidáno {n} vrstev.",
+  "aiCanvas.spostato": "Přesunuto {n} objektů na listu.",
 };

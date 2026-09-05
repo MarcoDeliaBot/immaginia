@@ -2956,5 +2956,14 @@ export const nl: Record<TranslationKey, string> = {
   "trova.bottoneSostituisci": "Vervangen",
   "trova.bottoneTutto": "Alles vervangen",
   "trova.nessuna": "Geen overeenkomsten",
-  "trova.risultato": "{n} vervangingen op {m} pagina's"
+  "trova.risultato": "{n} vervangingen op {m} pagina's",
+  "aiCanvas.titolo": "Compositieassistent",
+  "aiCanvas.desc": "Suggesties geboren uit je canvas. Ze worden een voor een bevestigd, nooit automatisch.",
+  "aiCanvas.chiedi": "Suggesties doen",
+  "aiCanvas.niente": "Je canvas is al in orde: niets voor te stellen.",
+  "aiCanvas.proposto": "Voorgesteld",
+  "aiCanvas.conferma": "Bevestigen",
+  "aiCanvas.scarta": "Weggooien",
+  "aiCanvas.aggiunto": "{n} lagen aan het vel toegevoegd.",
+  "aiCanvas.spostato": "{n} objecten op het vel verplaatst.",
 };

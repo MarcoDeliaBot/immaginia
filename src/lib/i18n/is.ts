@@ -2956,5 +2956,14 @@ export const is: Record<TranslationKey, string> = {
   "trova.bottoneSostituisci": "Skipta út",
   "trova.bottoneTutto": "Skipta út öllu",
   "trova.nessuna": "Engar niðurstöður",
-  "trova.risultato": "{n} skiptingar á {m} síðum"
+  "trova.risultato": "{n} skiptingar á {m} síðum",
+  "aiCanvas.titolo": "Skipulagningsaðili",
+  "aiCanvas.desc": "Uppástur fæddir af striganum þínum. Þau eru staðfest eitt í einu, aldrei sjálfkrafa.",
+  "aiCanvas.chiedi": "Stinga upp uppástur",
+  "aiCanvas.niente": "Striginn þinn er þegar í lagi: ekkert að stinga upp.",
+  "aiCanvas.proposto": "Uppáðið",
+  "aiCanvas.conferma": "Staðfesta",
+  "aiCanvas.scarta": "Fleygja",
+  "aiCanvas.aggiunto": "Bætti {n} lögum á blaðið.",
+  "aiCanvas.spostato": "Færði {n} hluti á blaðinu.",
 };

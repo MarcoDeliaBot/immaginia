@@ -2956,5 +2956,14 @@ export const es: Record<TranslationKey, string> = {
   "trova.bottoneSostituisci": "Reemplazar",
   "trova.bottoneTutto": "Reemplazar todo",
   "trova.nessuna": "Sin coincidencias",
-  "trova.risultato": "{n} reemplazos en {m} páginas"
+  "trova.risultato": "{n} reemplazos en {m} páginas",
+  "aiCanvas.titolo": "Asistente de composición",
+  "aiCanvas.desc": "Sugerencias nacidas de tu lienzo. Se confirman una a una, nunca automáticas.",
+  "aiCanvas.chiedi": "Proponer sugerencias",
+  "aiCanvas.niente": "Tu lienzo ya está en orden: nada que proponer.",
+  "aiCanvas.proposto": "Propuesto",
+  "aiCanvas.conferma": "Confirmar",
+  "aiCanvas.scarta": "Descartar",
+  "aiCanvas.aggiunto": "Añadidas {n} capas a la hoja.",
+  "aiCanvas.spostato": "Reposicionados {n} objetos en la hoja.",
 };

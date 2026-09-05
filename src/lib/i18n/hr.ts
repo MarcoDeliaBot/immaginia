@@ -2956,5 +2956,14 @@ export const hr: Record<TranslationKey, string> = {
   "trova.bottoneSostituisci": "Zamijeni",
   "trova.bottoneTutto": "Zamijeni sve",
   "trova.nessuna": "Nema podudaranja",
-  "trova.risultato": "{n} zamjena na {m} stranica"
+  "trova.risultato": "{n} zamjena na {m} stranica",
+  "aiCanvas.titolo": "Asistent kompozicije",
+  "aiCanvas.desc": "Prijedlozi rođeni iz vašeg platna. Potvrđuju se jedan po jedan, nikad automatski.",
+  "aiCanvas.chiedi": "Predloži prijedloge",
+  "aiCanvas.niente": "Vaše platno je već u redu: nema prijedloga.",
+  "aiCanvas.proposto": "Predloženo",
+  "aiCanvas.conferma": "Potvrdi",
+  "aiCanvas.scarta": "Odbaci",
+  "aiCanvas.aggiunto": "Dodano {n} slojeva na list.",
+  "aiCanvas.spostato": "Premješteno {n} objekata na listu.",
 };

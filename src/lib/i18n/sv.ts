@@ -2956,5 +2956,14 @@ export const sv: Record<TranslationKey, string> = {
   "trova.bottoneSostituisci": "Ersätt",
   "trova.bottoneTutto": "Ersätt alla",
   "trova.nessuna": "Inga träffar",
-  "trova.risultato": "{n} ersättningar på {m} sidor"
+  "trova.risultato": "{n} ersättningar på {m} sidor",
+  "aiCanvas.titolo": "Kompositionsassistent",
+  "aiCanvas.desc": "Förslag födda ur din duk. De bekräftas en i taget, aldrig automatiskt.",
+  "aiCanvas.chiedi": "Föreslå förslag",
+  "aiCanvas.niente": "Din duk är redan i ordning: inget att föreslå.",
+  "aiCanvas.proposto": "Föreslaget",
+  "aiCanvas.conferma": "Bekräfta",
+  "aiCanvas.scarta": "Kasta",
+  "aiCanvas.aggiunto": "Lade till {n} lager på arket.",
+  "aiCanvas.spostato": "Omplacerade {n} objekt på arket.",
 };

@@ -2956,5 +2956,14 @@ export const lt: Record<TranslationKey, string> = {
   "trova.bottoneSostituisci": "Pakeisti",
   "trova.bottoneTutto": "Pakeisti viską",
   "trova.nessuna": "Atitikmenų nėra",
-  "trova.risultato": "{n} pakeitimai {m} puslapiuose"
+  "trova.risultato": "{n} pakeitimai {m} puslapiuose",
+  "aiCanvas.titolo": "Komponavimo asistentas",
+  "aiCanvas.desc": "Pasiūlymai, gimę iš jūsų drobės. Jie patvirtinami po vieną, niekada automatiškai.",
+  "aiCanvas.chiedi": "Pasiūlyti pasiūlymus",
+  "aiCanvas.niente": "Tavo drobė jau tvarkinga: nėra ko pasiūlyti.",
+  "aiCanvas.proposto": "Pasiūlyta",
+  "aiCanvas.conferma": "Patvirtinti",
+  "aiCanvas.scarta": "Atmesti",
+  "aiCanvas.aggiunto": "Į lapą pridėta {n} sluoksnių.",
+  "aiCanvas.spostato": "Lape perkelta {n} objektų.",
 };

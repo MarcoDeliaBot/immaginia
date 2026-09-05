@@ -2956,5 +2956,14 @@ export const hu: Record<TranslationKey, string> = {
   "trova.bottoneSostituisci": "Csere",
   "trova.bottoneTutto": "Összes cseréje",
   "trova.nessuna": "Nincs találat",
-  "trova.risultato": "{n} csere {m} oldalon"
+  "trova.risultato": "{n} csere {m} oldalon",
+  "aiCanvas.titolo": "Kompozíciós asszisztens",
+  "aiCanvas.desc": "Javaslatok a vásznadból. Egyenként erősítik meg őket, sosem automatikusan.",
+  "aiCanvas.chiedi": "Javaslatok tevése",
+  "aiCanvas.niente": "A vászonod már rendben van: nincs mit javasolni.",
+  "aiCanvas.proposto": "Javasolt",
+  "aiCanvas.conferma": "Megerősít",
+  "aiCanvas.scarta": "Elvetés",
+  "aiCanvas.aggiunto": "{n} réteg hozzáadva a laphoz.",
+  "aiCanvas.spostato": "{n} objektum áthelyezve a lapon.",
 };

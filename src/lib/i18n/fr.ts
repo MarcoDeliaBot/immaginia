@@ -2953,5 +2953,14 @@ export const fr: Record<TranslationKey, string> = {
   "trova.bottoneSostituisci": "Remplacer",
   "trova.bottoneTutto": "Tout remplacer",
   "trova.nessuna": "Aucune correspondance",
-  "trova.risultato": "{n} remplacements dans {m} pages"
+  "trova.risultato": "{n} remplacements dans {m} pages",
+  "aiCanvas.titolo": "Assistant de composition",
+  "aiCanvas.desc": "Suggestions nées de votre toile. Elles se confirment une à une, jamais automatiquement.",
+  "aiCanvas.chiedi": "Proposer des suggestions",
+  "aiCanvas.niente": "Votre toile est déjà en ordre : rien à proposer.",
+  "aiCanvas.proposto": "Proposé",
+  "aiCanvas.conferma": "Confirmer",
+  "aiCanvas.scarta": "Écarter",
+  "aiCanvas.aggiunto": "{n} calques ajoutés à la feuille.",
+  "aiCanvas.spostato": "{n} objets repositionnés sur la feuille.",
 };

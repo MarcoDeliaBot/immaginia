@@ -2953,5 +2953,14 @@ export const sq: Record<TranslationKey, string> = {
   "trova.bottoneSostituisci": "Zëvendëso",
   "trova.bottoneTutto": "Zëvendëso të gjitha",
   "trova.nessuna": "Nuk ka përputhje",
-  "trova.risultato": "{n} zëvendësime në {m} faqe"
+  "trova.risultato": "{n} zëvendësime në {m} faqe",
+  "aiCanvas.titolo": "Asistent i kompozicionit",
+  "aiCanvas.desc": "Sugjerime të lindura nga kanvasi yt. Ato konfirmohen një nga një, kurrë automatikisht.",
+  "aiCanvas.chiedi": "Propozo sugjerime",
+  "aiCanvas.niente": "Kanvasi yt është tashmë në rregull: asgjë për të propozuar.",
+  "aiCanvas.proposto": "Propozuar",
+  "aiCanvas.conferma": "Konfirmo",
+  "aiCanvas.scarta": "Hidh poshtë",
+  "aiCanvas.aggiunto": "U shtuan {n} shtresa në fletë.",
+  "aiCanvas.spostato": "U ripozituan {n} objekte në fletë.",
 };

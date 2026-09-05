@@ -2956,5 +2956,14 @@ export const ca: Record<TranslationKey, string> = {
   "trova.bottoneSostituisci": "Substitueix",
   "trova.bottoneTutto": "Substitueix-ho tot",
   "trova.nessuna": "Cap coincidència",
-  "trova.risultato": "{n} substitucions a {m} pàgines"
+  "trova.risultato": "{n} substitucions a {m} pàgines",
+  "aiCanvas.titolo": "Assistent de composició",
+  "aiCanvas.desc": "Suggeriments nascuts del teu llenç. Es confirmen d'un en un, mai automàticament.",
+  "aiCanvas.chiedi": "Proposa suggeriments",
+  "aiCanvas.niente": "El teu llenç ja està en ordre: res a proposar.",
+  "aiCanvas.proposto": "Proposat",
+  "aiCanvas.conferma": "Confirma",
+  "aiCanvas.scarta": "Descarta",
+  "aiCanvas.aggiunto": "S'han afegit {n} capes al full.",
+  "aiCanvas.spostato": "S'han reposicionat {n} objectes al full.",
 };

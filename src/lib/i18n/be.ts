@@ -2956,5 +2956,14 @@ export const be: Record<TranslationKey, string> = {
   "trova.bottoneSostituisci": "Замяніць",
   "trova.bottoneTutto": "Замяніць усё",
   "trova.nessuna": "Супадзенняў няма",
-  "trova.risultato": "{n} замен на {m} старонках"
+  "trova.risultato": "{n} замен на {m} старонках",
+  "aiCanvas.titolo": "Памочник кампазіцыі",
+  "aiCanvas.desc": "Прапановы, нараджаныя з вашага палатна. Яны пацвярджаюцца па адным, ніколі аўтаматычна.",
+  "aiCanvas.chiedi": "Прапанаваць прапановы",
+  "aiCanvas.niente": "Ваша палатна ўжо ў парадку: няма чаго прапанаваць.",
+  "aiCanvas.proposto": "Прапанавана",
+  "aiCanvas.conferma": "Пацвердзіць",
+  "aiCanvas.scarta": "Адкінуць",
+  "aiCanvas.aggiunto": "Дададзена {n} пластоў на ліст.",
+  "aiCanvas.spostato": "Перамешчана {n} аб'ектаў на лісце.",
 };

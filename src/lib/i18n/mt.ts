@@ -2956,5 +2956,14 @@ export const mt: Record<TranslationKey, string> = {
   "trova.bottoneSostituisci": "Biddel",
   "trova.bottoneTutto": "Biddel kollox",
   "trova.nessuna": "L-ebda tqabbil",
-  "trova.risultato": "{n} tbidliet f'{m} paġni"
+  "trova.risultato": "{n} tbidliet f'{m} paġni",
+  "aiCanvas.titolo": "Assistent tal-kompożizzjoni",
+  "aiCanvas.desc": "Suġġerimenti imwielda mill-kanvas tiegħek. Jinkkonfermaw waħda waħda, qatt awtomatikament.",
+  "aiCanvas.chiedi": "Ipponni suġġerimenti",
+  "aiCanvas.niente": "Il-kanvas tiegħek diġà f'ordni: xejn għall-proposta.",
+  "aiCanvas.proposto": "Propost",
+  "aiCanvas.conferma": "Ikkonferma",
+  "aiCanvas.scarta": "Iżfit",
+  "aiCanvas.aggiunto": "Miżjuda {n} saffi fil-waraqa.",
+  "aiCanvas.spostato": "Tpożizzjoni mill-ġdid {n} oġġetti fuq il-waraqa.",
 };

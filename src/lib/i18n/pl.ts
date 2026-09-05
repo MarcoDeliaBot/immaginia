@@ -2956,5 +2956,14 @@ export const pl: Record<TranslationKey, string> = {
   "trova.bottoneSostituisci": "Zamień",
   "trova.bottoneTutto": "Zamień wszystko",
   "trova.nessuna": "Brak dopasowań",
-  "trova.risultato": "{n} zamian na {m} stronach"
+  "trova.risultato": "{n} zamian na {m} stronach",
+  "aiCanvas.titolo": "Asystent kompozycji",
+  "aiCanvas.desc": "Sugestie zrodzone z twojego płótna. Potwierdza się je pojedynczo, nigdy automatycznie.",
+  "aiCanvas.chiedi": "Zaproponuj sugestie",
+  "aiCanvas.niente": "Twoje płótno jest już w porządku: nie ma nic do zaproponowania.",
+  "aiCanvas.proposto": "Zaproponowane",
+  "aiCanvas.conferma": "Potwierdź",
+  "aiCanvas.scarta": "Odrzuć",
+  "aiCanvas.aggiunto": "Dodano {n} warstw do arkusza.",
+  "aiCanvas.spostato": "Przemieszczono {n} obiektów na arkuszu.",
 };

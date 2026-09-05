@@ -2963,5 +2963,14 @@ export const ja: Record<TranslationKey, string> = {
   "trova.bottoneSostituisci": "置換",
   "trova.bottoneTutto": "すべて置換",
   "trova.nessuna": "一致なし",
-  "trova.risultato": "{n} 件を {m} ページで置換しました"
+  "trova.risultato": "{n} 件を {m} ページで置換しました",
+  "aiCanvas.titolo": "構成アシスタント",
+  "aiCanvas.desc": "キャンバスから生まれた提案。一つずつ確認し、自動では適用しません。",
+  "aiCanvas.chiedi": "提案を表示",
+  "aiCanvas.niente": "キャンバスはすでに整っています。提案はありません。",
+  "aiCanvas.proposto": "提案",
+  "aiCanvas.conferma": "確認",
+  "aiCanvas.scarta": "破棄",
+  "aiCanvas.aggiunto": "シートに {n} 個のレイヤーを追加しました。",
+  "aiCanvas.spostato": "シート上の {n} 個のオブジェクトを再配置しました。",
 };

@@ -2956,5 +2956,14 @@ export const uk: Record<TranslationKey, string> = {
   "trova.bottoneSostituisci": "Замінити",
   "trova.bottoneTutto": "Замінити все",
   "trova.nessuna": "Збігів немає",
-  "trova.risultato": "{n} замін на {m} сторінках"
+  "trova.risultato": "{n} замін на {m} сторінках",
+  "aiCanvas.titolo": "Помічник композиції",
+  "aiCanvas.desc": "Пропозиції, народжені з вашого полотна. Підтверджуються по одному, ніколи автоматично.",
+  "aiCanvas.chiedi": "Запропонувати пропозиції",
+  "aiCanvas.niente": "Ваше полотно вже в порядку: немає чого пропонувати.",
+  "aiCanvas.proposto": "Запропоновано",
+  "aiCanvas.conferma": "Підтвердити",
+  "aiCanvas.scarta": "Відхилити",
+  "aiCanvas.aggiunto": "Додано {n} шарів на аркуш.",
+  "aiCanvas.spostato": "Переміщено {n} об'єктів на аркуші.",
 };

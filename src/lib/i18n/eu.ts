@@ -2956,5 +2956,14 @@ export const eu: Record<TranslationKey, string> = {
   "trova.bottoneSostituisci": "Ordezkatu",
   "trova.bottoneTutto": "Ordezkatu dena",
   "trova.nessuna": "Ez dago bat etortzerik",
-  "trova.risultato": "{n} ordezkapen {m} orrialdetan"
+  "trova.risultato": "{n} ordezkapen {m} orrialdetan",
+  "aiCanvas.titolo": "Konposizio-laguntzailea",
+  "aiCanvas.desc": "Zure mihisean jaiotako iradokizunak. Banaka baieztatzen dira, inoiz automatikoki ez.",
+  "aiCanvas.chiedi": "Eskaini iradokizunak",
+  "aiCanvas.niente": "Zure mihisia dagoeneko ondo dago: ez dago iradokitzekorik.",
+  "aiCanvas.proposto": "Iradokitua",
+  "aiCanvas.conferma": "Berretsi",
+  "aiCanvas.scarta": "Baztertu",
+  "aiCanvas.aggiunto": "{n} geruza gehitu dizkio orrialdeari.",
+  "aiCanvas.spostato": "{n} objektu birkokatu dira orrialdean.",
 };

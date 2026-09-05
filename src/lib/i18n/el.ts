@@ -2956,5 +2956,14 @@ export const el: Record<TranslationKey, string> = {
   "trova.bottoneSostituisci": "Αντικατάσταση",
   "trova.bottoneTutto": "Αντικατάσταση όλων",
   "trova.nessuna": "Καμία αντιστοιχία",
-  "trova.risultato": "{n} αντικαταστάσεις σε {m} σελίδες"
+  "trova.risultato": "{n} αντικαταστάσεις σε {m} σελίδες",
+  "aiCanvas.titolo": "Βοηθός σύνθεσης",
+  "aiCanvas.desc": "Προτάσεις γεννημένες από τον καμβά σου. Επιβεβαιώνονται μία μία, ποτέ αυτόματα.",
+  "aiCanvas.chiedi": "Προτείνετε ιδέες",
+  "aiCanvas.niente": "Ο καμβάς σου είναι ήδη εντάξει: τίποτα να προτείνουμε.",
+  "aiCanvas.proposto": "Προτεινόμενο",
+  "aiCanvas.conferma": "Επιβεβαίωση",
+  "aiCanvas.scarta": "Απόρριψη",
+  "aiCanvas.aggiunto": "Προστέθηκαν {n} επίπεδα στο φύλλο.",
+  "aiCanvas.spostato": "Επανατοποθετήθηκαν {n} αντικείμενα στο φύλλο.",
 };

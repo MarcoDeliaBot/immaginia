@@ -2956,5 +2956,14 @@ export const no: Record<TranslationKey, string> = {
   "trova.bottoneSostituisci": "Erstatt",
   "trova.bottoneTutto": "Erstatt alle",
   "trova.nessuna": "Ingen treff",
-  "trova.risultato": "{n} erstatninger på {m} sider"
+  "trova.risultato": "{n} erstatninger på {m} sider",
+  "aiCanvas.titolo": "Komposisjonshjelper",
+  "aiCanvas.desc": "Forslag født fra lerretet ditt. De bekreftes én om gangen, aldri automatisk.",
+  "aiCanvas.chiedi": "Foreslå forslag",
+  "aiCanvas.niente": "Lerretet ditt er allerede i orden: ingenting å foreslå.",
+  "aiCanvas.proposto": "Foreslått",
+  "aiCanvas.conferma": "Bekreft",
+  "aiCanvas.scarta": "Forkast",
+  "aiCanvas.aggiunto": "La til {n} lag på arket.",
+  "aiCanvas.spostato": "Flyttet {n} objekter på arket.",
 };

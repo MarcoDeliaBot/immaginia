@@ -2963,5 +2963,14 @@ export const ar: Record<TranslationKey, string> = {
   "trova.bottoneSostituisci": "استبدال",
   "trova.bottoneTutto": "استبدال الكل",
   "trova.nessuna": "لا توجد مطابقات",
-  "trova.risultato": "{n} استبدالات في {m} صفحات"
+  "trova.risultato": "{n} استبدالات في {m} صفحات",
+  "aiCanvas.titolo": "مساعد التكوين",
+  "aiCanvas.desc": "اقتراحات وُلدت من لوحتك. تُؤكد واحدة تلو الأخرى، وليست تلقائية أبدًا.",
+  "aiCanvas.chiedi": "اقترح تحسينات",
+  "aiCanvas.niente": "لوحتك منسقة بالفعل: لا شيء لاقتراحه.",
+  "aiCanvas.proposto": "مقترح",
+  "aiCanvas.conferma": "أكِّد",
+  "aiCanvas.scarta": "تجاهل",
+  "aiCanvas.aggiunto": "أُضيفت {n} طبقات إلى الورقة.",
+  "aiCanvas.spostato": "أُعيد تموضع {n} كائنًا في الورقة.",
 };

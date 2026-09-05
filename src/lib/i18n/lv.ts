@@ -2956,5 +2956,14 @@ export const lv: Record<TranslationKey, string> = {
   "trova.bottoneSostituisci": "Aizstāt",
   "trova.bottoneTutto": "Aizstāt visu",
   "trova.nessuna": "Nav atbilstību",
-  "trova.risultato": "{n} aizstāšanas {m} lapās"
+  "trova.risultato": "{n} aizstāšanas {m} lapās",
+  "aiCanvas.titolo": "Kompozīcijas palīgs",
+  "aiCanvas.desc": "Ieteikumi, dzimuši no jūsu audekla. Tie tiek apstiprināti pa vienam, nekad automātiski.",
+  "aiCanvas.chiedi": "Ierosināt ieteikumus",
+  "aiCanvas.niente": "Tavs audekls jau ir kārtībā: nekas nav ko ieteikt.",
+  "aiCanvas.proposto": "Ieteikts",
+  "aiCanvas.conferma": "Apstiprināt",
+  "aiCanvas.scarta": "Atmest",
+  "aiCanvas.aggiunto": "Lapai pievienoti {n} slāņi.",
+  "aiCanvas.spostato": "Uz lapas pārvietoti {n} objekti.",
 };

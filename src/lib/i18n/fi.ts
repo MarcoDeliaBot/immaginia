@@ -2956,5 +2956,14 @@ export const fi: Record<TranslationKey, string> = {
   "trova.bottoneSostituisci": "Korvaa",
   "trova.bottoneTutto": "Korvaa kaikki",
   "trova.nessuna": "Ei osumia",
-  "trova.risultato": "{n} korvausta {m} sivulla"
+  "trova.risultato": "{n} korvausta {m} sivulla",
+  "aiCanvas.titolo": "Sommitteluavustaja",
+  "aiCanvas.desc": "Ehdotuksia kankaastasi. Ne vahvistetaan yksitellen, ei koskaan automaattisesti.",
+  "aiCanvas.chiedi": "Ehdota ehdotuksia",
+  "aiCanvas.niente": "Kankasi on jo kunnossa: ei mitään ehdotettavaa.",
+  "aiCanvas.proposto": "Ehdotettu",
+  "aiCanvas.conferma": "Vahvista",
+  "aiCanvas.scarta": "Hylkää",
+  "aiCanvas.aggiunto": "Lisäsi {n} tasoa arkille.",
+  "aiCanvas.spostato": "Siirrettiin {n} objektia arkilla.",
 };

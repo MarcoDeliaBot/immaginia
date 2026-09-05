@@ -2956,5 +2956,14 @@ export const ga: Record<TranslationKey, string> = {
   "trova.bottoneSostituisci": "Athraigh",
   "trova.bottoneTutto": "Athraigh gach rud",
   "trova.nessuna": "Gan meaitseáil",
-  "trova.risultato": "{n} athrú i {m} leathanach"
+  "trova.risultato": "{n} athrú i {m} leathanach",
+  "aiCanvas.titolo": "Cúntóir cumadóireachta",
+  "aiCanvas.desc": "Moltaí rugtha ó do chanbhás. Deimhnítear iad ceann ar cheann, riamh go huathoibríoch.",
+  "aiCanvas.chiedi": "Mol smaointe",
+  "aiCanvas.niente": "Tá do chanbhás ceart go leor cheana: faic le moladh.",
+  "aiCanvas.proposto": "Molta",
+  "aiCanvas.conferma": "Deimhnigh",
+  "aiCanvas.scarta": "Cuir amú",
+  "aiCanvas.aggiunto": "Cuiradh {n} ciseal leis an mbile.",
+  "aiCanvas.spostato": "Athshuiteáladh {n} réada ar an mbile.",
 };

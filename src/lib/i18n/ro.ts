@@ -2956,5 +2956,14 @@ export const ro: Record<TranslationKey, string> = {
   "trova.bottoneSostituisci": "Înlocuiește",
   "trova.bottoneTutto": "Înlocuiește tot",
   "trova.nessuna": "Nicio potrivire",
-  "trova.risultato": "{n} înlocuiri în {m} pagini"
+  "trova.risultato": "{n} înlocuiri în {m} pagini",
+  "aiCanvas.titolo": "Asistent de compoziție",
+  "aiCanvas.desc": "Sugestii născute din pânza ta. Se confirmă pe rând, niciodată automat.",
+  "aiCanvas.chiedi": "Propune sugestii",
+  "aiCanvas.niente": "Pânza ta este deja în ordine: nimic de propus.",
+  "aiCanvas.proposto": "Propus",
+  "aiCanvas.conferma": "Confirmă",
+  "aiCanvas.scarta": "Aruncă",
+  "aiCanvas.aggiunto": "S-au adăugat {n} straturi pe foaie.",
+  "aiCanvas.spostato": "Au fost repoziționate {n} obiecte pe foaie.",
 };

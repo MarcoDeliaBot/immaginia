@@ -2956,5 +2956,14 @@ export const de: Record<TranslationKey, string> = {
   "trova.bottoneSostituisci": "Ersetzen",
   "trova.bottoneTutto": "Alle ersetzen",
   "trova.nessuna": "Keine Treffer",
-  "trova.risultato": "{n} Ersetzungen auf {m} Seiten"
+  "trova.risultato": "{n} Ersetzungen auf {m} Seiten",
+  "aiCanvas.titolo": "Kompositionsassistent",
+  "aiCanvas.desc": "Vorschläge aus deiner Leinwand. Sie werden einzeln bestätigt — nie automatisch.",
+  "aiCanvas.chiedi": "Vorschläge machen",
+  "aiCanvas.niente": "Deine Leinwand ist schon in Ordnung: nichts vorzuschlagen.",
+  "aiCanvas.proposto": "Vorgeschlagen",
+  "aiCanvas.conferma": "Bestätigen",
+  "aiCanvas.scarta": "Verwerfen",
+  "aiCanvas.aggiunto": "{n} Ebenen zum Blatt hinzugefügt.",
+  "aiCanvas.spostato": "{n} Objekte auf dem Blatt neu positioniert.",
 };

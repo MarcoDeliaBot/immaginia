@@ -2956,5 +2956,14 @@ export const et: Record<TranslationKey, string> = {
   "trova.bottoneSostituisci": "Asenda",
   "trova.bottoneTutto": "Asenda kõik",
   "trova.nessuna": "Vasteid ei leitud",
-  "trova.risultato": "{n} asendust {m} lehel"
+  "trova.risultato": "{n} asendust {m} lehel",
+  "aiCanvas.titolo": "Kompositsiooniabi",
+  "aiCanvas.desc": "Ettepanekud sinu lõuendist. Neid kinnitatakse ükshaaval, mitte kunagi automaatselt.",
+  "aiCanvas.chiedi": "Tee ettepanekuid",
+  "aiCanvas.niente": "Sinu lõuend on juba korras: pole midagi ette panna.",
+  "aiCanvas.proposto": "Ettepanek",
+  "aiCanvas.conferma": "Kinnita",
+  "aiCanvas.scarta": "Loobu",
+  "aiCanvas.aggiunto": "Lehele lisati {n} kihti.",
+  "aiCanvas.spostato": "Lehel teisaldati {n} objekti.",
 };

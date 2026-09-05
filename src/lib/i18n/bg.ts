@@ -2956,5 +2956,14 @@ export const bg: Record<TranslationKey, string> = {
   "trova.bottoneSostituisci": "Замени",
   "trova.bottoneTutto": "Замени всички",
   "trova.nessuna": "Няма съвпадения",
-  "trova.risultato": "{n} замени на {m} страници"
+  "trova.risultato": "{n} замени на {m} страници",
+  "aiCanvas.titolo": "Асистент за композиция",
+  "aiCanvas.desc": "Предложения, родени от твоято платно. Потвърждават се едно по едно, никога автоматично.",
+  "aiCanvas.chiedi": "Предложи идеи",
+  "aiCanvas.niente": "Платното ти е вече в ред: нищо за предлагане.",
+  "aiCanvas.proposto": "Предложено",
+  "aiCanvas.conferma": "Потвърди",
+  "aiCanvas.scarta": "Отхвърли",
+  "aiCanvas.aggiunto": "Добавени {n} слоя към листа.",
+  "aiCanvas.spostato": "Препозиционирани {n} обекта върху листа.",
 };

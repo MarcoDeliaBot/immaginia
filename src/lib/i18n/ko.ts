@@ -2963,5 +2963,14 @@ export const ko: Record<TranslationKey, string> = {
   "trova.bottoneSostituisci": "바꾸기",
   "trova.bottoneTutto": "모두 바꾸기",
   "trova.nessuna": "일치 항목 없음",
-  "trova.risultato": "{m}개 페이지에서 {n}개 바꿨습니다"
+  "trova.risultato": "{m}개 페이지에서 {n}개 바꿨습니다",
+  "aiCanvas.titolo": "구성 어시스턴트",
+  "aiCanvas.desc": "캔버스에서 태어난 제안입니다. 하나씩 확인하며, 절대 자동으로 적용되지 않습니다.",
+  "aiCanvas.chiedi": "제안 보기",
+  "aiCanvas.niente": "캔버스가 이미 정돈되어 있습니다: 제안할 것이 없습니다.",
+  "aiCanvas.proposto": "제안됨",
+  "aiCanvas.conferma": "확인",
+  "aiCanvas.scarta": "버리기",
+  "aiCanvas.aggiunto": "시트에 {n}개의 레이어를 추가했습니다.",
+  "aiCanvas.spostato": "시트에서 {n}개의 객체를 재배치했습니다.",
 };

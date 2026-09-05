@@ -2963,5 +2963,14 @@ export const zh: Record<TranslationKey, string> = {
   "trova.bottoneSostituisci": "替换",
   "trova.bottoneTutto": "全部替换",
   "trova.nessuna": "没有找到匹配项",
-  "trova.risultato": "在 {m} 个页面中替换了 {n} 处"
+  "trova.risultato": "在 {m} 个页面中替换了 {n} 处",
+  "aiCanvas.titolo": "排版助手",
+  "aiCanvas.desc": "源自你画布的建议。需要逐个确认，绝不会自动应用。",
+  "aiCanvas.chiedi": "提出建议",
+  "aiCanvas.niente": "你的画布已井然有序：没有可建议的内容。",
+  "aiCanvas.proposto": "已提出",
+  "aiCanvas.conferma": "确认",
+  "aiCanvas.scarta": "丢弃",
+  "aiCanvas.aggiunto": "已向页面添加 {n} 个图层。",
+  "aiCanvas.spostato": "已重新定位页面上的 {n} 个对象。",
 };

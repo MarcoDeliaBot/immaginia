@@ -2953,5 +2953,14 @@ export const ru: Record<TranslationKey, string> = {
   "trova.bottoneSostituisci": "Заменить",
   "trova.bottoneTutto": "Заменить всё",
   "trova.nessuna": "Совпадений нет",
-  "trova.risultato": "{n} замен на {m} страницах"
+  "trova.risultato": "{n} замен на {m} страницах",
+  "aiCanvas.titolo": "Ассистент композиции",
+  "aiCanvas.desc": "Предложения, рождённые вашим холстом. Подтверждаются по одному, никогда автоматически.",
+  "aiCanvas.chiedi": "Предложить улучшения",
+  "aiCanvas.niente": "Ваш холст уже в порядке: нечего предложить.",
+  "aiCanvas.proposto": "Предложено",
+  "aiCanvas.conferma": "Подтвердить",
+  "aiCanvas.scarta": "Отклонить",
+  "aiCanvas.aggiunto": "Добавлено слоёв на лист: {n}.",
+  "aiCanvas.spostato": "Перемещено объектов на листе: {n}.",
 };
