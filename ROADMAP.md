@@ -1226,6 +1226,13 @@ release 75**, il 31/7. La sua sezione è più sotto.)*
 Seconda mancia di fusioni: 119 (quota del mese su outpaint e segmenta), 120 (il tetto globale dellAI si APPLICA, non solo si mostra), 122 (le quattro cure del 71 ribasate), 124 (purge delledge), 125 (nascita-da-zero), 126 (build con un tetto solo), 127 (rate-limit su Postgres, contatti.ts pilota), 130 (lappello del conto limitato diventa un ticket, voce 163 tranche 0), 131 (Ctrl+Z e scorciatoie video). Fermi bene da soli: 123, 128, 132; il 116 di Gemello 1 va saltato (ramo senza commit). Il test sorgenti-cercabili rosso su cc519964 era ZCode stesso: quattro byte di controllo (0x19) entrati con gli script di registrazione del registro — diventati apostrofi.
 
 
+## ✅ 5/9 (2) — quattro consegne fuse (169, 171, 172 e la 140 col suo verdetto) e il bug a11y chiuso sul fatto
+
+<!-- changelog: no · le traduzioni dei 4 comandi a11y si vedono col prossimo rilascio; il resto è cantieri interni -->
+
+Fuse: **169** (lo strumento che conta le chiavi i18n mancanti per lingua — con lerrore della sua ricevuta corretto dal Cantiere: stickers.licenze CÈ in ar/be/bg/ca/cs, la vera quinta chiave mancante di quelle lingue resta da trovare), **171** (il collaudo salva/riapri/correggi sul cloud che la voce 120 chiedeva), **172** (la misura della voce 122: Community autenticata e test lunghi — il documento conferma che il buco Neon è lunico grande), e **140** (trova-e-sostituisci nelleditor, con i +242 B ACCETTATI da Marco come eccezione dichiarata — nessun tetto alzato in codice). Nel conflitto di navbar sono sopravvissute ENTRAMBE le cose: la gemma (SegnoPro) e il dialogo trova-sostituisci. **Il bug a11y della scheda è CHIUSO da ZCode**: le 4 chiavi di accessibilità erano incollate su una riga fisica e con valore INGLESE in 35 lingue — divise e tradotte (a11y.font-size.aumenta/diminuisci, a11y.video.pause/play; chi usa un lettore di schermo non sente più inglese in italiano, tedesco, francese, spagnolo, ceco e nelle altre 30). Identità legittime nuove: «Pause» in da/de/fr/no, «Find» in da (parole vere di quelle lingue). Gate: tsc 0, lint 0, i18n 0 difetti, unit 5772 con 0 rosse. Lotto 2 di Gemello 1 (173, 177, 178, 179): VAI.
+
+
 ## ✅ 5/9 — due consegne degli esecutori fuse: il badge Pro (145-bis) e leccezione CSP per lembed (146-bis)
 
 <!-- changelog: no · il badge si vede col prossimo rilascio; lembed aspetta la pagina della 146 -->

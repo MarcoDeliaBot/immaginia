@@ -3538,5 +3538,17 @@
   ],
   "scorciatoie.apri": [
     "mt"
+  ],
+  "a11y.video.pause": [
+    "da",
+    "de",
+    "fr",
+    "no"
+  ],
+  "trova.trova": [
+    "da"
+  ],
+  "trova.bottoneTrova": [
+    "da"
   ]
 }
