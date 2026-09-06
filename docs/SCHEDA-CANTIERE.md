@@ -5,8 +5,21 @@
 > riga porta una data e, dove esiste, una ricevuta (sha). Regola: quello che
 > non sta in questa scheda o in un commit spinto non è successo.
 >
-> Aggiornata: **5/9/2026, mattina** (cervello 2, seconda scrittura).
-> Base: `origin/main` a a3efc7af.
+> Aggiornata: **6/9/2026, 16:40** (cervello 2, terza scrittura — le sezioni 1-8 sotto sono la fotografia del 5/9; quello che è cambiato da allora sta qui).
+> Base: `origin/main` a aba4b87d.
+
+## 0. Il 6/9, in breve (49 commit su main dal 718c1788 di ieri)
+
+| cosa | stato misurato | ricevuta |
+|---|---|---|
+| **195, 196, 197 fuse** | 195 il 6/9 alle 13:42 (ad811891); 197 il 5/9 sera (79ca8f82, poi 53fb78aa): `use-editor.ts` a **2.148 righe**, `editor-gruppi-blocco.ts` esiste; 196: il cancello `tests/pagine-export-next-196.test.ts` l'ha scritto **ZCode** (939586dd) | `git log` |
+| ramo del cervello | 4c1d4a54 **fuso** (con i due commit di Codex sulla riga 30; la pagina ora importa `RIGHE_MASSIME` da `./generazioni-limiti`) | `merge-base --is-ancestor` |
+| produzione | risponde 308 alle 16:40; la build è tornata rossa una volta stamattina sulla guardia del text-path e curata (706769f7): lo stato vero lo dice il pannello Vercel | curl |
+| **il giro 300-328** (cervello 1) | scritto la sera del 5/9 e **fuso da ZCode il 6/9** (3b08165f: 11 rami di Gemello 1; 19b15ac1: 314 di Gemello 2); Codex ha aperto e fuso le PR #19 e #20 (sync editor, text-click) | `git log 718c1788..aba4b87d` |
+| **`criteri/`** | cartella nuova: **104 file** `criteri/voce-NN.mjs` + `lib-importatori.mjs` — un criterio misurabile per voce («un modulo puro conta come consegnato solo se una superficie del prodotto lo importa»); il registro scende a 96 (8b90b08e) | `git ls-tree` |
+| **Lettera 328, ricevuta verificata sul ponte** (6/9 16:30, contro `main` a aba4b87d) | **9/9**: rami 307-313 (`claude/`) e 321, 327 (`gemello2/`), base **53fb78aa** per tutti (antenato di main, 5/9 18:55), **un file `docs/` ciascuno** con le righe dichiarate (90/65/73/61/52/35/60/97/97), zero collisioni su main, merge-tree **pulita** per tutti e nove, **PR #21-#29 aperte** su `main` (gh come immaginia). Nessuna fusione fatta dal cervello: la regola del 4/9 la dà a ZCode; la 328 la dà «al Cantiere» — **decide Marco chi preme** | tabella nella ricevuta; `gh pr list` |
+
+Segnali del 6/9 a ZCode / Marco: (a) le nove PR sono pronte, ordine indifferente (basi identiche, file distinti); i titoli delle PR mappano le voci nuove sulle vecchie (307→9, 308→72, 309→134, 310→136, 311→141, 312→246, 313→269) — la corrispondenza va nel registro; (b) la lettera 328 non è un file in `docs/`: vive in ROADMAP/STATO — le lettere del giro 300-328 seguono un'altra convenzione dalla mia (file `PROMPT-*`), e i due cervelli restano due (#24); (c) la sezione 8 qui sotto (198+) è **da rimisurare**: parte di quella coda può essere entrata nel giro 300-327.
 
 ## 1. Il ponte
 
