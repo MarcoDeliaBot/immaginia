@@ -2981,7 +2981,7 @@ export const hu: Record<TranslationKey, string> = {
   "libro.testoPagina": "Oldal szövege",
   "libro.operazioni": "Műveletek",
   "libro.sondaggio": "Lekérdezés",
-  "libro.nonPuoiScrivere": "A szereped nem írhatja ezt a mezőt."
+  "libro.nonPuoiScrivere": "A szereped nem írhatja ezt a mezőt.",
   "remix.menu": "Mentés stílként",
   "remix.menu.desc": "Nyisd ki a kijelölés stílusát: színek, betűk és távolságok, az aláírásoddal és a választott engedélyekkel.",
   "remix.titolo": "Újrafelhasználható stílus",
@@ -3001,7 +3001,7 @@ export const hu: Record<TranslationKey, string> = {
   "remix.fileNonValido": "Ez a fájl nem újrafelhasználható stílus.",
   "remix.anteprima": "Alkalmazás előnézete",
   "remix.autore": "Szerző",
-  "remix.progettoSenzaNome": "Névtelen projekt"
+  "remix.progettoSenzaNome": "Névtelen projekt",
   "magicEraser.add": "Terület újraépítése",
   "magicEraser.addHint": "Fesd be az újraépítendő terület, majd építsd újjá.",
   "magicEraser.recolor": "Átszínezés",

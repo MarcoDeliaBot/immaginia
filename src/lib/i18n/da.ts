@@ -2981,7 +2981,7 @@ export const da: Record<TranslationKey, string> = {
   "libro.testoPagina": "Sidetekst",
   "libro.operazioni": "Handlinger",
   "libro.sondaggio": "Regelmæssig opdatering",
-  "libro.nonPuoiScrivere": "Din rolle må ikke skrive dette felt."
+  "libro.nonPuoiScrivere": "Din rolle må ikke skrive dette felt.",
   "remix.menu": "Gem som stil",
   "remix.menu.desc": "Udtræk dit udvalgs stil: farver, skrifttyper og mellemrum, med din signatur og de rettigheder du vælger.",
   "remix.titolo": "Genbrugelig stil",
@@ -3001,7 +3001,7 @@ export const da: Record<TranslationKey, string> = {
   "remix.fileNonValido": "Denne fil er ikke en genbrugelig stil.",
   "remix.anteprima": "Forhåndsvisning af anvendelse",
   "remix.autore": "Ophavsperson",
-  "remix.progettoSenzaNome": "Projekt uden navn"
+  "remix.progettoSenzaNome": "Projekt uden navn",
   "magicEraser.add": "Genopbyg området",
   "magicEraser.addHint": "Mal området og byg det om.",
   "magicEraser.recolor": "Skift farve",

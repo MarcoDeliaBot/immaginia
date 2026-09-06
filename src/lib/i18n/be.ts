@@ -2981,7 +2981,7 @@ export const be: Record<TranslationKey, string> = {
   "libro.testoPagina": "Тэкст старонкі",
   "libro.operazioni": "Аперацыі",
   "libro.sondaggio": "Апытванне",
-  "libro.nonPuoiScrivere": "Ваша роля не можа пісаць гэта поле."
+  "libro.nonPuoiScrivere": "Ваша роля не можа пісаць гэта поле.",
   "remix.menu": "Захаваць як стыль",
   "remix.menu.desc": "Вымі стыль свайго вылучэння: колеры, шрыфты і прамежкі, з вашым подпісам і абранымі дазволамі.",
   "remix.titolo": "Стыль для шматразовага выкарыстання",
@@ -3001,7 +3001,7 @@ export const be: Record<TranslationKey, string> = {
   "remix.fileNonValido": "Гэты файл не з'яўляецца стылем для шматразовага выкарыстання.",
   "remix.anteprima": "Папярэдні прагляд прымянення",
   "remix.autore": "Аўтар",
-  "remix.progettoSenzaNome": "Праект без назвы"
+  "remix.progettoSenzaNome": "Праект без назвы",
   "magicEraser.add": "Аднавіць вобласць",
   "magicEraser.addHint": "Замаляй вобласць і аднаві яе.",
   "magicEraser.recolor": "Перакарасіць",

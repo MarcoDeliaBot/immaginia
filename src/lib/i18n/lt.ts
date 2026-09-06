@@ -2981,7 +2981,7 @@ export const lt: Record<TranslationKey, string> = {
   "libro.testoPagina": "Puslapio tekstas",
   "libro.operazioni": "Operacijos",
   "libro.sondaggio": "Apklausa",
-  "libro.nonPuoiScrivere": "Tavo vaidmuo negali rašyti šio lauko."
+  "libro.nonPuoiScrivere": "Tavo vaidmuo negali rašyti šio lauko.",
   "remix.menu": "Išsaugoti kaip stilių",
   "remix.menu.desc": "Ištrauk pasirinkimo stilių: spalvas, šriftus ir tarpus, su tavo parašu ir pasirinktais leidimais.",
   "remix.titolo": "Pakartotinai naudojamas stilius",
@@ -3001,7 +3001,7 @@ export const lt: Record<TranslationKey, string> = {
   "remix.fileNonValido": "Šis failas nėra pakartotinai naudojamas stilius.",
   "remix.anteprima": "Taikymo peržiūra",
   "remix.autore": "Autorius",
-  "remix.progettoSenzaNome": "Projektas be pavadinimo"
+  "remix.progettoSenzaNome": "Projektas be pavadinimo",
   "magicEraser.add": "Atkurti sritį",
   "magicEraser.addHint": "Nudažyk atkurtiną sritį ir atkurk.",
   "magicEraser.recolor": "Pakeisti spalvą",

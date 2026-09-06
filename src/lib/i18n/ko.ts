@@ -2988,7 +2988,7 @@ export const ko: Record<TranslationKey, string> = {
   "libro.testoPagina": "페이지 본문",
   "libro.operazioni": "연산 수",
   "libro.sondaggio": "폴링",
-  "libro.nonPuoiScrivere": "당신의 역할로는 이 필드에 쓸 수 없습니다."
+  "libro.nonPuoiScrivere": "당신의 역할로는 이 필드에 쓸 수 없습니다.",
   "remix.menu": "스타일로 저장",
   "remix.menu.desc": "선택 항목의 스타일을 추출합니다: 색상, 글꼴, 간격을 내 서명과 내가 고른 권한과 함께.",
   "remix.titolo": "재사용 가능한 스타일",
@@ -3008,7 +3008,7 @@ export const ko: Record<TranslationKey, string> = {
   "remix.fileNonValido": "이 파일은 재사용 가능한 스타일이 아닙니다.",
   "remix.anteprima": "적용 미리보기",
   "remix.autore": "작성자",
-  "remix.progettoSenzaNome": "이름 없는 프로젝트"
+  "remix.progettoSenzaNome": "이름 없는 프로젝트",
   "magicEraser.add": "영역 다시 만들기",
   "magicEraser.addHint": "다시 그릴 영역을 칠한 뒤 만드세요.",
   "magicEraser.recolor": "색 바꾸기",

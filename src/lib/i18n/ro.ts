@@ -2981,7 +2981,7 @@ export const ro: Record<TranslationKey, string> = {
   "libro.testoPagina": "Textul paginii",
   "libro.operazioni": "Operațiuni",
   "libro.sondaggio": "Sondare",
-  "libro.nonPuoiScrivere": "Rolul tău nu poate scrie acest câmp."
+  "libro.nonPuoiScrivere": "Rolul tău nu poate scrie acest câmp.",
   "remix.menu": "Salvează ca stil",
   "remix.menu.desc": "Extrage stilul selecției: culori, fonturi și spațieri, cu semnătura ta și permisiunile alese.",
   "remix.titolo": "Stil reutilizabil",
@@ -3001,7 +3001,7 @@ export const ro: Record<TranslationKey, string> = {
   "remix.fileNonValido": "Acest fișier nu este un stil reutilizabil.",
   "remix.anteprima": "Previzualizare a aplicării",
   "remix.autore": "Autor",
-  "remix.progettoSenzaNome": "Proiect fără nume"
+  "remix.progettoSenzaNome": "Proiect fără nume",
   "magicEraser.add": "Reconstruiește zona",
   "magicEraser.addHint": "Vopstrește zona și reconstruiește-o.",
   "magicEraser.recolor": "Recolorare",

@@ -2981,7 +2981,7 @@ export const fi: Record<TranslationKey, string> = {
   "libro.testoPagina": "Sivun teksti",
   "libro.operazioni": "Toiminnot",
   "libro.sondaggio": "Kysely",
-  "libro.nonPuoiScrivere": "Roolisi ei voi kirjoittaa tätä kenttää."
+  "libro.nonPuoiScrivere": "Roolisi ei voi kirjoittaa tätä kenttää.",
   "remix.menu": "Tallenna tyyliksi",
   "remix.menu.desc": "Nosta valinnan tyyli: värit, kirjasimet ja välit, nimelläsi ja valitsemillasi oikeuksilla.",
   "remix.titolo": "Uudelleenkäytettävä tyyli",
@@ -3001,7 +3001,7 @@ export const fi: Record<TranslationKey, string> = {
   "remix.fileNonValido": "Tämä tiedosto ei ole uudelleenkäytettävä tyyli.",
   "remix.anteprima": "Sovelluksen esikatselu",
   "remix.autore": "Tekijä",
-  "remix.progettoSenzaNome": "Nimetön projekti"
+  "remix.progettoSenzaNome": "Nimetön projekti",
   "magicEraser.add": "Rakenna alue uudelleen",
   "magicEraser.addHint": "Maalaa alue ja rakenna se uudelleen.",
   "magicEraser.recolor": "Väritä uudelleen",

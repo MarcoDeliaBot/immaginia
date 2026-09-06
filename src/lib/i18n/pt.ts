@@ -2981,7 +2981,7 @@ export const pt: Record<TranslationKey, string> = {
   "libro.testoPagina": "Texto da página",
   "libro.operazioni": "Operações",
   "libro.sondaggio": "Sondagem",
-  "libro.nonPuoiScrivere": "O teu papel não pode escrever este campo."
+  "libro.nonPuoiScrivere": "O teu papel não pode escrever este campo.",
   "remix.menu": "Guardar como estilo",
   "remix.menu.desc": "Extrai o estilo da tua seleção: cores, tipos e espaçamentos, com a tua assinatura e as permissões que escolheres.",
   "remix.titolo": "Estilo reutilizável",
@@ -3001,7 +3001,7 @@ export const pt: Record<TranslationKey, string> = {
   "remix.fileNonValido": "Este ficheiro não é um estilo reutilizável.",
   "remix.anteprima": "Pré-visualização da aplicação",
   "remix.autore": "Autor",
-  "remix.progettoSenzaNome": "Projeto sem nome"
+  "remix.progettoSenzaNome": "Projeto sem nome",
   "magicEraser.add": "Reconstruir área",
   "magicEraser.addHint": "Pinta a área a reconstruir e reconstrói-a.",
   "magicEraser.recolor": "Mudar cor",

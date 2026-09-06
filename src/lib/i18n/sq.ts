@@ -2978,7 +2978,7 @@ export const sq: Record<TranslationKey, string> = {
   "libro.testoPagina": "Teksti i faqes",
   "libro.operazioni": "Operacionet",
   "libro.sondaggio": "Sondazh",
-  "libro.nonPuoiScrivere": "Roli yt nuk mund ta shkruajë këtë fushë."
+  "libro.nonPuoiScrivere": "Roli yt nuk mund ta shkruajë këtë fushë.",
   "remix.menu": "Ruaj si stil",
   "remix.menu.desc": "Nxirr stilin e përzgjedhjes: ngjyra, gërmat dhe hapësirat, me nënshkrimin tënd dhe lejet që zgjedh.",
   "remix.titolo": "Stil i ripërdorshëm",
@@ -2998,7 +2998,7 @@ export const sq: Record<TranslationKey, string> = {
   "remix.fileNonValido": "Ky skedar nuk është stil i ripërdorshëm.",
   "remix.anteprima": "Paraparje e aplikimit",
   "remix.autore": "Autori",
-  "remix.progettoSenzaNome": "Projekt pa emër"
+  "remix.progettoSenzaNome": "Projekt pa emër",
   "magicEraser.add": "Rindërto zonën",
   "magicEraser.addHint": "Vendos zonën për rindërtim dhe rindërtoje.",
   "magicEraser.recolor": "Ringjyros",

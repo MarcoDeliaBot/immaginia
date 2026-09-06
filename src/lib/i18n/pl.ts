@@ -2981,7 +2981,7 @@ export const pl: Record<TranslationKey, string> = {
   "libro.testoPagina": "Tekst strony",
   "libro.operazioni": "Operacje",
   "libro.sondaggio": "Odpytywanie",
-  "libro.nonPuoiScrivere": "Twoja rola nie może zapisać tego pola."
+  "libro.nonPuoiScrivere": "Twoja rola nie może zapisać tego pola.",
   "remix.menu": "Zapisz jako styl",
   "remix.menu.desc": "Wyodrębnij styl zaznaczenia: kolory, czcionki i odstępy, z Twoim podpisem i wybranymi uprawnieniami.",
   "remix.titolo": "Styl wielokrotnego użytku",
@@ -3001,7 +3001,7 @@ export const pl: Record<TranslationKey, string> = {
   "remix.fileNonValido": "Ten plik nie jest stylem wielokrotnego użytku.",
   "remix.anteprima": "Podgląd zastosowania",
   "remix.autore": "Autor",
-  "remix.progettoSenzaNome": "Projekt bez nazwy"
+  "remix.progettoSenzaNome": "Projekt bez nazwy",
   "magicEraser.add": "Odbuduj obszar",
   "magicEraser.addHint": "Zamaluj obszar i odbuduj go.",
   "magicEraser.recolor": "Zmień kolor",

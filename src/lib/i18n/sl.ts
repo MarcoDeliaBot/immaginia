@@ -2981,7 +2981,7 @@ export const sl: Record<TranslationKey, string> = {
   "libro.testoPagina": "Besedilo strani",
   "libro.operazioni": "Operacije",
   "libro.sondaggio": "Praznanje",
-  "libro.nonPuoiScrivere": "Tvoja vloga ne more pisati tega polja."
+  "libro.nonPuoiScrivere": "Tvoja vloga ne more pisati tega polja.",
   "remix.menu": "Shrani kot slog",
   "remix.menu.desc": "Izvleči slog izbire: barve, pisave in razmake, s tvojim podpisom in izbranimi dovoljenji.",
   "remix.titolo": "Večkrat uporaben slog",
@@ -3001,7 +3001,7 @@ export const sl: Record<TranslationKey, string> = {
   "remix.fileNonValido": "Ta datoteka ni večkrat uporaben slog.",
   "remix.anteprima": "Predogled uporabe",
   "remix.autore": "Avtor",
-  "remix.progettoSenzaNome": "Projekt brez imena"
+  "remix.progettoSenzaNome": "Projekt brez imena",
   "magicEraser.add": "Obnovi območje",
   "magicEraser.addHint": "Pobarvaj območje za obnovo in ga obnovi.",
   "magicEraser.recolor": "Prebarvaj",

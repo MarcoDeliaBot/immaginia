@@ -2981,7 +2981,7 @@ export const ga: Record<TranslationKey, string> = {
   "libro.testoPagina": "Téacs an leathanaigh",
   "libro.operazioni": "Oibríochtaí",
   "libro.sondaggio": "Ollscrúdú",
-  "libro.nonPuoiScrivere": "Ní féidir le do ról an réimse seo a scríobh."
+  "libro.nonPuoiScrivere": "Ní féidir le do ról an réimse seo a scríobh.",
   "remix.menu": "Sábháil mar stíl",
   "remix.menu.desc": "Bain an stíl as do roghnú: dathanna, clófhoirne agus spásanna, le do shíniú agus na ceadanna a roghnaíonn tú.",
   "remix.titolo": "Stíl in-athúsáide",
@@ -3001,7 +3001,7 @@ export const ga: Record<TranslationKey, string> = {
   "remix.fileNonValido": "Ní stíl in-athúsáide é an comhad seo.",
   "remix.anteprima": "Réamhamharc cur i bhfeidhm",
   "remix.autore": "Údar",
-  "remix.progettoSenzaNome": "Tionscadal gan ainm"
+  "remix.progettoSenzaNome": "Tionscadal gan ainm",
   "magicEraser.add": "Atóg an cheantar",
   "magicEraser.addHint": "Buí an ceantar le haghaighn aththógála agus atóg é.",
   "magicEraser.recolor": "Athdhathigh",

@@ -2988,7 +2988,7 @@ export const ar: Record<TranslationKey, string> = {
   "libro.testoPagina": "نص الصفحة",
   "libro.operazioni": "العمليات",
   "libro.sondaggio": "استطلاع",
-  "libro.nonPuoiScrivere": "دورك لا يمكنه الكتابة في هذا الحقل."
+  "libro.nonPuoiScrivere": "دورك لا يمكنه الكتابة في هذا الحقل.",
   "remix.menu": "احفظ كأسلوب",
   "remix.menu.desc": "استخرج أسلوب ما حددته: ألوان وخطوط ومسافات، بتوقيعك وبالأذونات التي تختارها.",
   "remix.titolo": "أسلوب قابل لإعادة الاستخدام",
@@ -3008,7 +3008,7 @@ export const ar: Record<TranslationKey, string> = {
   "remix.fileNonValido": "هذا الملف ليس أسلوبًا قابلًا لإعادة الاستخدام.",
   "remix.anteprima": "معاينة التطبيق",
   "remix.autore": "المؤلف",
-  "remix.progettoSenzaNome": "مشروع بدون اسم"
+  "remix.progettoSenzaNome": "مشروع بدون اسم",
   "magicEraser.add": "أعد بناء المنطقة",
   "magicEraser.addHint": "لوّن المنطقة المراد إعادة بنائها ثم أعد بناءها.",
   "magicEraser.recolor": "تغيير اللون",

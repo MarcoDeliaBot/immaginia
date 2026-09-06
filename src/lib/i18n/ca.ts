@@ -2981,7 +2981,7 @@ export const ca: Record<TranslationKey, string> = {
   "libro.testoPagina": "Text de la pàgina",
   "libro.operazioni": "Operacions",
   "libro.sondaggio": "Sondeig",
-  "libro.nonPuoiScrivere": "El teu rol no pot escriure aquest camp."
+  "libro.nonPuoiScrivere": "El teu rol no pot escriure aquest camp.",
   "remix.menu": "Desa com a estil",
   "remix.menu.desc": "Extreu l'estil de la selecció: colors, tipografies i espaiats, amb la teva signatura i els permisos que triïs.",
   "remix.titolo": "Estil reutilitzable",
@@ -3001,7 +3001,7 @@ export const ca: Record<TranslationKey, string> = {
   "remix.fileNonValido": "Aquest fitxer no és un estil reutilitzable.",
   "remix.anteprima": "Vista prèvia de l'aplicació",
   "remix.autore": "Autor",
-  "remix.progettoSenzaNome": "Projecte sense nom"
+  "remix.progettoSenzaNome": "Projecte sense nom",
   "magicEraser.add": "Reconstruir la zona",
   "magicEraser.addHint": "Pinta la zona i reconstrueix-la.",
   "magicEraser.recolor": "Recolorir",

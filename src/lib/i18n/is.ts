@@ -2981,7 +2981,7 @@ export const is: Record<TranslationKey, string> = {
   "libro.testoPagina": "Texti síðu",
   "libro.operazioni": "Aðgerðir",
   "libro.sondaggio": "Könnun",
-  "libro.nonPuoiScrivere": "Hlutverk þitt má ekki skrifa þennan reit."
+  "libro.nonPuoiScrivere": "Hlutverk þitt má ekki skrifa þennan reit.",
   "remix.menu": "Vista sem stíl",
   "remix.menu.desc": "Taktu út stíl valdsins: liti, letur og bil, með undirskrift þinni og þau heimildir sem þú velur.",
   "remix.titolo": "Endurnotanlegur stíll",
@@ -3001,7 +3001,7 @@ export const is: Record<TranslationKey, string> = {
   "remix.fileNonValido": "Þessi skrá er ekki endurnotanlegur stíll.",
   "remix.anteprima": "Forskoðun beitingar",
   "remix.autore": "Höfundur",
-  "remix.progettoSenzaNome": "Nafnlaus verkefni"
+  "remix.progettoSenzaNome": "Nafnlaus verkefni",
   "magicEraser.add": "Endurgera svæðið",
   "magicEraser.addHint": "Máldu svæðið sem á að endurgera.",
   "magicEraser.recolor": "Lita aftur",

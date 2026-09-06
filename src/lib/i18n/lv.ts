@@ -2981,7 +2981,7 @@ export const lv: Record<TranslationKey, string> = {
   "libro.testoPagina": "Lapas teksts",
   "libro.operazioni": "Darbības",
   "libro.sondaggio": "Aptauja",
-  "libro.nonPuoiScrivere": "Tava loma nevar rakstīt šo lauku."
+  "libro.nonPuoiScrivere": "Tava loma nevar rakstīt šo lauku.",
   "remix.menu": "Saglabāt kā stilu",
   "remix.menu.desc": "Izņem izvēles stilu: krāsas, fontus un atstarpes, ar tavu parakstu un izvēlētajām atļaujām.",
   "remix.titolo": "Atkalizmantojams stils",
@@ -3001,7 +3001,7 @@ export const lv: Record<TranslationKey, string> = {
   "remix.fileNonValido": "Šis fails nav atkalizmantojams stils.",
   "remix.anteprima": "Pielietošanas priekšskatījums",
   "remix.autore": "Autors",
-  "remix.progettoSenzaNome": "Projekts bez nosaukuma"
+  "remix.progettoSenzaNome": "Projekts bez nosaukuma",
   "magicEraser.add": "Atjaunot zonu",
   "magicEraser.addHint": "Nekrāso zonu un atjauno to.",
   "magicEraser.recolor": "Pārkrāsot",

@@ -2981,7 +2981,7 @@ export const de: Record<TranslationKey, string> = {
   "libro.testoPagina": "Seitentext",
   "libro.operazioni": "Operationen",
   "libro.sondaggio": "Abfrage",
-  "libro.nonPuoiScrivere": "Deine Rolle darf dieses Feld nicht schreiben."
+  "libro.nonPuoiScrivere": "Deine Rolle darf dieses Feld nicht schreiben.",
   "remix.menu": "Als Stil speichern",
   "remix.menu.desc": "Extrahiere den Stil deiner Auswahl: Farben, Schriften und Abstände, mit deiner Signatur und den gewählten Berechtigungen.",
   "remix.titolo": "Wiederverwendbarer Stil",
@@ -3001,7 +3001,7 @@ export const de: Record<TranslationKey, string> = {
   "remix.fileNonValido": "Diese Datei ist kein wiederverwendbarer Stil.",
   "remix.anteprima": "Anwendungsvorschau",
   "remix.autore": "Autor",
-  "remix.progettoSenzaNome": "Unbenanntes Projekt"
+  "remix.progettoSenzaNome": "Unbenanntes Projekt",
   "magicEraser.add": "Bereich neu aufbauen",
   "magicEraser.addHint": "Male den Bereich ein und baue ihn neu auf.",
   "magicEraser.recolor": "Umfärben",

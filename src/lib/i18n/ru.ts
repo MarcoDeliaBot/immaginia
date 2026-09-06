@@ -2978,7 +2978,7 @@ export const ru: Record<TranslationKey, string> = {
   "libro.testoPagina": "Текст страницы",
   "libro.operazioni": "Операции",
   "libro.sondaggio": "Опрос",
-  "libro.nonPuoiScrivere": "Ваша роль не может писать в это поле."
+  "libro.nonPuoiScrivere": "Ваша роль не может писать в это поле.",
   "remix.menu": "Сохранить как стиль",
   "remix.menu.desc": "Извлеки стиль выделения: цвета, шрифты и отступы, с твоей подписью и выбранными разрешениями.",
   "remix.titolo": "Многоразовый стиль",
@@ -2998,7 +2998,7 @@ export const ru: Record<TranslationKey, string> = {
   "remix.fileNonValido": "Этот файл не является многоразовым стилем.",
   "remix.anteprima": "Предпросмотр применения",
   "remix.autore": "Автор",
-  "remix.progettoSenzaNome": "Проект без названия"
+  "remix.progettoSenzaNome": "Проект без названия",
   "magicEraser.add": "Восстановить область",
   "magicEraser.addHint": "Закрась область и восстанови её.",
   "magicEraser.recolor": "Перекрасить",

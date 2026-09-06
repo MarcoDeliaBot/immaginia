@@ -478,7 +478,7 @@ export const en = {
   "libro.testoPagina": "Page text",
   "libro.operazioni": "Operations",
   "libro.sondaggio": "Polling",
-  "libro.nonPuoiScrivere": "Your role can't write this field."
+  "libro.nonPuoiScrivere": "Your role can't write this field.",
   "remix.menu": "Save as style",
   "remix.menu.desc": "Extract the style of your selection: colors, fonts and spacing, with your signature and the permissions you choose.",
   "remix.titolo": "Reusable style",
@@ -498,7 +498,7 @@ export const en = {
   "remix.fileNonValido": "This file isn't a reusable style.",
   "remix.anteprima": "Application preview",
   "remix.autore": "Author",
-  "remix.progettoSenzaNome": "Untitled project"
+  "remix.progettoSenzaNome": "Untitled project",
   "memories.titolo": "Your collections",
   "memories.nuova": "New collection",
   "memories.condividi": "Share",

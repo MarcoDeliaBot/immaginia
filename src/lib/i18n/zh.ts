@@ -2988,7 +2988,7 @@ export const zh: Record<TranslationKey, string> = {
   "libro.testoPagina": "页面文本",
   "libro.operazioni": "操作数",
   "libro.sondaggio": "轮询",
-  "libro.nonPuoiScrivere": "你的角色无法写入此字段。"
+  "libro.nonPuoiScrivere": "你的角色无法写入此字段。",
   "remix.menu": "另存为样式",
   "remix.menu.desc": "提取所选内容的样式：颜色、字体和间距，附上你的署名和你选择的权限。",
   "remix.titolo": "可复用样式",
@@ -3008,7 +3008,7 @@ export const zh: Record<TranslationKey, string> = {
   "remix.fileNonValido": "此文件不是可复用样式。",
   "remix.anteprima": "应用预览",
   "remix.autore": "作者",
-  "remix.progettoSenzaNome": "未命名项目"
+  "remix.progettoSenzaNome": "未命名项目",
   "magicEraser.add": "重建区域",
   "magicEraser.addHint": "涂抹要重建的区域，然后重建。",
   "magicEraser.recolor": "重新上色",

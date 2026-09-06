@@ -2981,7 +2981,7 @@ export const eu: Record<TranslationKey, string> = {
   "libro.testoPagina": "Orriaren testua",
   "libro.operazioni": "Eragiketak",
   "libro.sondaggio": "Inkesta",
-  "libro.nonPuoiScrivere": "Zure rolak ezin du eremu hau idatzi."
+  "libro.nonPuoiScrivere": "Zure rolak ezin du eremu hau idatzi.",
   "remix.menu": "Gorde estilo gisa",
   "remix.menu.desc": "Atera zure hautapenaren estiloa: koloreak, letra-tipoak eta tarteak, zure sinadurarekin eta aukeratzen dituzun baimenekin.",
   "remix.titolo": "Berrerabilgarri estiloa",
@@ -3001,7 +3001,7 @@ export const eu: Record<TranslationKey, string> = {
   "remix.fileNonValido": "Fitxategi hau ez da berrerabilgarri estiloa.",
   "remix.anteprima": "Aurrebista aplikazioaren",
   "remix.autore": "Egilea",
-  "remix.progettoSenzaNome": "Izenik gabeko proiektua"
+  "remix.progettoSenzaNome": "Izenik gabeko proiektua",
   "magicEraser.add": "Berreraiki area",
   "magicEraser.addHint": "Margotu berreraikitzeko area eta berreraiki.",
   "magicEraser.recolor": "Kolorea aldatu",

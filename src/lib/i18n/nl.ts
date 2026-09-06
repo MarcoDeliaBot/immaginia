@@ -2981,7 +2981,7 @@ export const nl: Record<TranslationKey, string> = {
   "libro.testoPagina": "Paginatekst",
   "libro.operazioni": "Bewerkingen",
   "libro.sondaggio": "Periodieke opvraag",
-  "libro.nonPuoiScrivere": "Jouw rol mag dit veld niet schrijven."
+  "libro.nonPuoiScrivere": "Jouw rol mag dit veld niet schrijven.",
   "remix.menu": "Opslaan als stijl",
   "remix.menu.desc": "Haal de stijl van je selectie op: kleuren, lettertypen en spatiering, met jouw handtekening en de rechten die je kiest.",
   "remix.titolo": "Hergebruikbare stijl",
@@ -3001,7 +3001,7 @@ export const nl: Record<TranslationKey, string> = {
   "remix.fileNonValido": "Dit bestand is geen hergebruikbare stijl.",
   "remix.anteprima": "Voorbeeld van toepassing",
   "remix.autore": "Auteur",
-  "remix.progettoSenzaNome": "Naamloos project"
+  "remix.progettoSenzaNome": "Naamloos project",
   "magicEraser.add": "Gebied heropbouwen",
   "magicEraser.addHint": "Verf het gebied en bouw het opnieuw op.",
   "magicEraser.recolor": "Kleur aanpassen",

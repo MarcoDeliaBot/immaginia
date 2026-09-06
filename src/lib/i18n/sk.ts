@@ -2981,7 +2981,7 @@ export const sk: Record<TranslationKey, string> = {
   "libro.testoPagina": "Text stránky",
   "libro.operazioni": "Operácie",
   "libro.sondaggio": "Dotazovanie",
-  "libro.nonPuoiScrivere": "Vaša rola nemôže napísať toto pole."
+  "libro.nonPuoiScrivere": "Vaša rola nemôže napísať toto pole.",
   "remix.menu": "Uložiť ako štýl",
   "remix.menu.desc": "Vyťaž štýl výberu: farby, písma a medzery, s vaším podpisom a zvolenými oprávnéniami.",
   "remix.titolo": "Znovu použiteľný štýl",
@@ -3001,7 +3001,7 @@ export const sk: Record<TranslationKey, string> = {
   "remix.fileNonValido": "Tento súbor nie je znovu použiteľný štýl.",
   "remix.anteprima": "Náhľad použitia",
   "remix.autore": "Autor",
-  "remix.progettoSenzaNome": "Projekt bez názvu"
+  "remix.progettoSenzaNome": "Projekt bez názvu",
   "magicEraser.add": "Prestaviť plochu",
   "magicEraser.addHint": "Vyfarbi plochu a prestav ju.",
   "magicEraser.recolor": "Prefarbiť",

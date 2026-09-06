@@ -2981,7 +2981,7 @@ export const et: Record<TranslationKey, string> = {
   "libro.testoPagina": "Lehe tekst",
   "libro.operazioni": "Toimingud",
   "libro.sondaggio": "Küsitlus",
-  "libro.nonPuoiScrivere": "Sinu roll ei saa seda välja kirjutada."
+  "libro.nonPuoiScrivere": "Sinu roll ei saa seda välja kirjutada.",
   "remix.menu": "Salvesta stiilina",
   "remix.menu.desc": "Võta valiku stiil: värvid, kirjad ja vahed, oma allkirja ja valitud õigustega.",
   "remix.titolo": "Taaskasutatav stiil",
@@ -3001,7 +3001,7 @@ export const et: Record<TranslationKey, string> = {
   "remix.fileNonValido": "See fail ei ole taaskasutatav stiil.",
   "remix.anteprima": "Rakendamise eelvaade",
   "remix.autore": "Autor",
-  "remix.progettoSenzaNome": "Nimeta projekt"
+  "remix.progettoSenzaNome": "Nimeta projekt",
   "magicEraser.add": "Taasta ala",
   "magicEraser.addHint": "Värvi taastatav ala ja taasta see.",
   "magicEraser.recolor": "Värv ümber",

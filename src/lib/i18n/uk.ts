@@ -2981,7 +2981,7 @@ export const uk: Record<TranslationKey, string> = {
   "libro.testoPagina": "Текст сторінки",
   "libro.operazioni": "Операції",
   "libro.sondaggio": "Опитування",
-  "libro.nonPuoiScrivere": "Ваша роль не може писати це поле."
+  "libro.nonPuoiScrivere": "Ваша роль не може писати це поле.",
   "remix.menu": "Зберегти як стиль",
   "remix.menu.desc": "Витягни стиль свого вибору: кольори, шрифти й проміжки, з вашим підписом і обраними дозволами.",
   "remix.titolo": "Багаторазовий стиль",
@@ -3001,7 +3001,7 @@ export const uk: Record<TranslationKey, string> = {
   "remix.fileNonValido": "Цей файл не є багаторазовим стилем.",
   "remix.anteprima": "Перегляд застосування",
   "remix.autore": "Автор",
-  "remix.progettoSenzaNome": "Проєкт без назви"
+  "remix.progettoSenzaNome": "Проєкт без назви",
   "magicEraser.add": "Відновити область",
   "magicEraser.addHint": "Замалюй область і віднови її.",
   "magicEraser.recolor": "Перефарбувати",

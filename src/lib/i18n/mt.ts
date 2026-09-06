@@ -2981,7 +2981,7 @@ export const mt: Record<TranslationKey, string> = {
   "libro.testoPagina": "Test tal-paġna",
   "libro.operazioni": "Operazzjonijiet",
   "libro.sondaggio": "Stħarriġ",
-  "libro.nonPuoiScrivere": "Ir-rwol tiegħek ma jistax jikteb dan il-qasam."
+  "libro.nonPuoiScrivere": "Ir-rwol tiegħek ma jistax jikteb dan il-qasam.",
   "remix.menu": "Is salva bħala stil",
   "remix.menu.desc": "Ħu l-istil taż-żabin tiegħek: kuluri, fonts u spazji, bis-firma tiegħek u l-permessi li tagħżel.",
   "remix.titolo": "Stil riżużabbli",
@@ -3001,7 +3001,7 @@ export const mt: Record<TranslationKey, string> = {
   "remix.fileNonValido": "Dan il-file mhuwiex stil riżużabbli.",
   "remix.anteprima": "Prevista tal-applikazzjoni",
   "remix.autore": "Awtur",
-  "remix.progettoSenzaNome": "Proġett bla isem"
+  "remix.progettoSenzaNome": "Proġett bla isem",
   "magicEraser.add": "Ibni mill-ġdid",
   "magicEraser.addHint": "Pinġi l-in-naħa u ibniha mill-ġdid.",
   "magicEraser.recolor": "Biddel il-kulur",

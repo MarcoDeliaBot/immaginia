@@ -2981,7 +2981,7 @@ export const no: Record<TranslationKey, string> = {
   "libro.testoPagina": "Sidetekst",
   "libro.operazioni": "Operasjoner",
   "libro.sondaggio": "Periodisk henting",
-  "libro.nonPuoiScrivere": "Rollen din kan ikke skrive dette feltet."
+  "libro.nonPuoiScrivere": "Rollen din kan ikke skrive dette feltet.",
   "remix.menu": "Lagre som stil",
   "remix.menu.desc": "Hent ut stilen fra utvalget: farger, fonter og avstander, med signaturen din og tillatelsene du velger.",
   "remix.titolo": "Gjenbrukbar stil",
@@ -3001,7 +3001,7 @@ export const no: Record<TranslationKey, string> = {
   "remix.fileNonValido": "Denne filen er ikke en gjenbrukbar stil.",
   "remix.anteprima": "Forhåndsvisning av bruk",
   "remix.autore": "Opphavsperson",
-  "remix.progettoSenzaNome": "Prosjekt uten navn"
+  "remix.progettoSenzaNome": "Prosjekt uten navn",
   "magicEraser.add": "Bygg om området",
   "magicEraser.addHint": "Mal området og bygg det om.",
   "magicEraser.recolor": "Endre farge",

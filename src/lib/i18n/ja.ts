@@ -2988,7 +2988,7 @@ export const ja: Record<TranslationKey, string> = {
   "libro.testoPagina": "ページのテキスト",
   "libro.operazioni": "操作数",
   "libro.sondaggio": "ポーリング",
-  "libro.nonPuoiScrivere": "あなたの役割ではこのフィールドを書き込めません。"
+  "libro.nonPuoiScrivere": "あなたの役割ではこのフィールドを書き込めません。",
   "remix.menu": "スタイルとして保存",
   "remix.menu.desc": "選択範囲のスタイルを取り出します：色・フォント・間隔を、あなたの署名と選んだ権限つきで。",
   "remix.titolo": "再利用可能なスタイル",
@@ -3008,7 +3008,7 @@ export const ja: Record<TranslationKey, string> = {
   "remix.fileNonValido": "このファイルは再利用可能なスタイルではありません。",
   "remix.anteprima": "適用のプレビュー",
   "remix.autore": "作者",
-  "remix.progettoSenzaNome": "名前のないプロジェクト"
+  "remix.progettoSenzaNome": "名前のないプロジェクト",
   "magicEraser.add": "領域を再構築",
   "magicEraser.addHint": "描いた領域をなぞって再構築します。",
   "magicEraser.recolor": "色替え",

@@ -2981,7 +2981,7 @@ export const el: Record<TranslationKey, string> = {
   "libro.testoPagina": "Κείμενο σελίδας",
   "libro.operazioni": "Λειτουργίες",
   "libro.sondaggio": "Ερωτηματολόγηση",
-  "libro.nonPuoiScrivere": "Ο ρόλος σου δεν μπορεί να γράψει αυτό το πεδίο."
+  "libro.nonPuoiScrivere": "Ο ρόλος σου δεν μπορεί να γράψει αυτό το πεδίο.",
   "remix.menu": "Αποθήκευση ως στυλ",
   "remix.menu.desc": "Εξάγετε το στυλ της επιλογής σας: χρώματα, γραμματοσειρές και αποστάσεις, με την υπογραφή σας και τα δικαιώματα που επιλέγετε.",
   "remix.titolo": "Επαναχρησιμοποιήσιμο στυλ",
@@ -3001,7 +3001,7 @@ export const el: Record<TranslationKey, string> = {
   "remix.fileNonValido": "Αυτό το αρχείο δεν είναι επαναχρησιμοποιήσιμο στυλ.",
   "remix.anteprima": "Προεπισκόπηση εφαρμογής",
   "remix.autore": "Συγγραφέας",
-  "remix.progettoSenzaNome": "Έργο χωρίς όνομα"
+  "remix.progettoSenzaNome": "Έργο χωρίς όνομα",
   "magicEraser.add": "Αναδόμηση περιοχής",
   "magicEraser.addHint": "Χρωμάτισε την περιοχή και αναδόμησέ την.",
   "magicEraser.recolor": "Επαναχρωματισμός",

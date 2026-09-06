@@ -2981,7 +2981,7 @@ export const sv: Record<TranslationKey, string> = {
   "libro.testoPagina": "Sidtext",
   "libro.operazioni": "Operationer",
   "libro.sondaggio": "Pollning",
-  "libro.nonPuoiScrivere": "Din roll får inte skriva detta fält."
+  "libro.nonPuoiScrivere": "Din roll får inte skriva detta fält.",
   "remix.menu": "Spara som stil",
   "remix.menu.desc": "Extrahera urvalets stil: färger, typsnitt och mellanrum, med din signatur och de behörigheter du väljer.",
   "remix.titolo": "Återanvändbar stil",
@@ -3001,7 +3001,7 @@ export const sv: Record<TranslationKey, string> = {
   "remix.fileNonValido": "Den här filen är inte en återanvändbar stil.",
   "remix.anteprima": "Förhandsvisning av tillämpning",
   "remix.autore": "Upphovsperson",
-  "remix.progettoSenzaNome": "Namnlöst projekt"
+  "remix.progettoSenzaNome": "Namnlöst projekt",
   "magicEraser.add": "Bygg om området",
   "magicEraser.addHint": "Måla området och bygg om det.",
   "magicEraser.recolor": "Ändra färg",

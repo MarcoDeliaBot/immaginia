@@ -2981,7 +2981,7 @@ export const it: Record<TranslationKey, string> = {
   "libro.testoPagina": "Testo della pagina",
   "libro.operazioni": "Operazioni",
   "libro.sondaggio": "Sondaggio",
-  "libro.nonPuoiScrivere": "Il tuo ruolo non può scrivere questo campo."
+  "libro.nonPuoiScrivere": "Il tuo ruolo non può scrivere questo campo.",
   "remix.menu": "Salva come stile",
   "remix.menu.desc": "Estrai lo stile della selezione: colori, font e spazi, con la tua firma e i permessi che scegli.",
   "remix.titolo": "Stile riusabile",
@@ -3001,7 +3001,7 @@ export const it: Record<TranslationKey, string> = {
   "remix.fileNonValido": "Questo file non è uno stile riusabile.",
   "remix.anteprima": "Anteprima dell'applicazione",
   "remix.autore": "Autore",
-  "remix.progettoSenzaNome": "Progetto senza nome"
+  "remix.progettoSenzaNome": "Progetto senza nome",
   "magicEraser.add": "Ricostruisci area",
   "magicEraser.addHint": "Pennella l'area da ricostruire, poi ricostruisci.",
   "magicEraser.recolor": "Ricolora",
