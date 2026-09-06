@@ -2956,5 +2956,22 @@ export const no: Record<TranslationKey, string> = {
   "trova.bottoneSostituisci": "Erstatt",
   "trova.bottoneTutto": "Erstatt alle",
   "trova.nessuna": "Ingen treff",
-  "trova.risultato": "{n} erstatninger på {m} sider"
+  "trova.risultato": "{n} erstatninger på {m} sider",
+  "magicEraser.add": "Bygg om området",
+  "magicEraser.addHint": "Mal området og bygg det om.",
+  "magicEraser.recolor": "Endre farge",
+  "magicEraser.recolorPick": "Retusjfarge",
+  "elab.aggiungi": "Bygger om området…",
+  "elab.ricolore": "Endrer farge på området…",
+  "memories.titolo": "Samlingene dine",
+  "memories.nuova": "Ny samling",
+  "memories.condividi": "Del",
+  "memories.revoca": "Tilbakekall",
+  "memories.vuoto": "Ingen samlinger ennå: lag en",
+  "navbar.openPptx": "Åpne PowerPoint",
+  "navbar.openPptx.desc": "Hvert lysbilde blir en side: tekst, enkle former og bilder. Resten telles og hoppes over.",
+  "navbar.openPptx.loading": "Leser PowerPoint-filen…",
+  "navbar.openPptx.done": "Importerte {n} lysbilder fra PowerPoint",
+  "navbar.openPptx.partial": "Importerte {n} lysbilder; hoppet over {s} elementer som ikke støttes",
+  "navbar.openPptx.error": "Denne PowerPoint-filen kan ikke leses"
 };

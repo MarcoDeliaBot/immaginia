@@ -2956,5 +2956,22 @@ export const sv: Record<TranslationKey, string> = {
   "trova.bottoneSostituisci": "Ersätt",
   "trova.bottoneTutto": "Ersätt alla",
   "trova.nessuna": "Inga träffar",
-  "trova.risultato": "{n} ersättningar på {m} sidor"
+  "trova.risultato": "{n} ersättningar på {m} sidor",
+  "magicEraser.add": "Bygg om området",
+  "magicEraser.addHint": "Måla området och bygg om det.",
+  "magicEraser.recolor": "Ändra färg",
+  "magicEraser.recolorPick": "Retuschfärg",
+  "elab.aggiungi": "Bygger om området…",
+  "elab.ricolore": "Ändrar färg på området…",
+  "memories.titolo": "Dina samlingar",
+  "memories.nuova": "Ny samling",
+  "memories.condividi": "Dela",
+  "memories.revoca": "Ångra delning",
+  "memories.vuoto": "Inga samlingar ännu: skapa en",
+  "navbar.openPptx": "Öppna PowerPoint",
+  "navbar.openPptx.desc": "Varje bild blir en sida: text, enkla former och bilder. Resten räknas och hoppas över.",
+  "navbar.openPptx.loading": "Läser PowerPoint-filen…",
+  "navbar.openPptx.done": "Importerade {n} bilder från PowerPoint",
+  "navbar.openPptx.partial": "Importerade {n} bilder; {s} element som inte stöds hoppades över",
+  "navbar.openPptx.error": "Den här PowerPoint-filen kan inte läsas"
 };

@@ -298,6 +298,13 @@ export interface Editor {
     imported: number;
     skipped: number;
   }>;
+  // Voce 115: l'altro verso del PPTX — ogni slide diventa una pagina nuova
+  // aggiunta in coda (null se il file non si riesce a leggere).
+  importaPptx: (file: File) => Promise<{
+    aggiunte: number;
+    scartati: number;
+    tagliate: number;
+  } | null>;
   copyStyle: () => boolean;
   pasteStyle: () => boolean;
   startShapeCrop: () => boolean;

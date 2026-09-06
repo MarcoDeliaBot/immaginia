@@ -39,6 +39,7 @@ import {
   trovaFoglio,
 } from "@/features/editor/utils/grid-guides";
 import { applyLockProps, isLocked } from "@/features/editor/utils/lock";
+import { installaSerializzazioneTesto } from "@/features/editor/utils/text-interaction";
 import { creaGruppiEBlocco } from "@/features/editor/utils/editor-gruppi-blocco";
 import { attivaScalaProporzionaleSulleFoto } from "@/features/editor/utils/scala-proporzionale";
 import {
@@ -1158,6 +1159,48 @@ const buildEditor = ({
       switchPage(id);
       return true;
     },
+    // ── IMPORTA POWERPOINT (voce 115): l'altro verso dell'export PPTX ──
+    // Ogni slide diventa una pagina NUOVA aggiunta in coda (mai una
+    // sostituzione: il lavoro esistente non si tocca). Il contenuto viene
+    // portato sul foglio del progetto con la scala che preserva le
+    // proporzioni — un deck 16:9 su un foglio A4 vive centrato, non stirato.
+    // Il modulo pesante (JSZip + XML) arriva con import dinamico, come
+    // pptxgenjs per l'export: chi non importa non lo paga.
+    importaPptx: async (file: File) => {
+      const { importaPptx, slideAPaginaJson } = await import(
+        "@/features/editor/utils/pptx-import"
+      );
+      const esito = await importaPptx(file);
+      const spazio = MAX_PAGES - pagesRef.current.length;
+      const utilizzabili = esito.slide.slice(0, Math.max(0, spazio));
+
+      // le dimensioni del foglio le dà il "clip" della pagina attiva
+      const clip = canvas
+        .getObjects()
+        .find((o) => (o as { name?: string }).name === "clip") as
+        | fabric.Rect
+        | undefined;
+      const foglioW = clip?.getScaledWidth() || 900;
+      const foglioH = clip?.getScaledHeight() || 1200;
+
+      const nuove = [];
+      for (const slide of utilizzabili) {
+        const json = await slideAPaginaJson(slide, foglioW, foglioH);
+        nuove.push({ id: newPageId(), name: "", json });
+      }
+      if (nuove.length === 0) {
+        return { aggiunte: 0, scartati: esito.scartati, tagliate: esito.slide.length };
+      }
+      pagesRef.current = [...pagesRef.current, ...nuove];
+      switchPage(nuove[0].id);
+      save(true);
+      firePagesChanged();
+      return {
+        aggiunte: nuove.length,
+        scartati: esito.scartati,
+        tagliate: esito.slide.length - utilizzabili.length,
+      };
+    },
     deletePage: (id: string) => {
       if (pagesRef.current.length <= 1) return; // mai restare senza pagine
       const idx = pagesRef.current.findIndex((p) => p.id === id);
@@ -2022,6 +2065,7 @@ export const useEditor = ({
       initialCanvas: fabric.Canvas;
       initialContainer: HTMLDivElement;
     }) => {
+      installaSerializzazioneTesto();
       fabric.Object.prototype.set({
         cornerColor: "#FFF",
         cornerStyle: "circle",
