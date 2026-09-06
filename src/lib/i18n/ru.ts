@@ -2953,5 +2953,22 @@ export const ru: Record<TranslationKey, string> = {
   "trova.bottoneSostituisci": "Заменить",
   "trova.bottoneTutto": "Заменить всё",
   "trova.nessuna": "Совпадений нет",
-  "trova.risultato": "{n} замен на {m} страницах"
+  "trova.risultato": "{n} замен на {m} страницах",
+  "magicEraser.add": "Восстановить область",
+  "magicEraser.addHint": "Закрась область и восстанови её.",
+  "magicEraser.recolor": "Перекрасить",
+  "magicEraser.recolorPick": "Цвет ретуши",
+  "elab.aggiungi": "Восстанавливаю область…",
+  "elab.ricolore": "Перекрашиваю область…",
+  "memories.titolo": "Ваши подборки",
+  "memories.nuova": "Новая подборка",
+  "memories.condividi": "Поделиться",
+  "memories.revoca": "Отозвать",
+  "memories.vuoto": "Пока нет подборок: создай первую",
+  "navbar.openPptx": "Открыть PowerPoint",
+  "navbar.openPptx.desc": "Каждый слайд становится страницей: текст, простые фигуры и изображения. Остальное подсчитывается и пропускается.",
+  "navbar.openPptx.loading": "Читается файл PowerPoint…",
+  "navbar.openPptx.done": "Импортировано слайдов из PowerPoint: {n}",
+  "navbar.openPptx.partial": "Импортировано слайдов: {n}; пропущено неподдерживаемых элементов: {s}",
+  "navbar.openPptx.error": "Не удаётся прочитать этот файл PowerPoint"
 };

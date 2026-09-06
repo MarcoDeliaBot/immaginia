@@ -4705,7 +4705,6 @@ const CODA_CANONICA = [
   // — alcune vivevano solo in un commento nel codice, che per lui non esiste.
   // ⚠️ Nessuna e' nuova: le aveva gia' chieste, e nessuno le aveva registrate.
   { voce: 68, nome: "il gemello si verifica da solo", stato: "Il gemello si verifica senza aprire il browser", pubblica: null },
-  { voce: 64, nome: "l'OCR riconosce il font", stato: "OCR riconosce anche il font originale", pubblica: null },
   { voce: 69, nome: "il bilancio previsionale", stato: "Il bilancio previsionale copre i primi dodici mesi", pubblica: null },
   { voce: 71, nome: "il video si pubblica sulle reti", stato: "Il video si pubblica direttamente sulle reti", pubblica: null },
   { voce: 72, nome: "la fustella 3D", stato: "La fustella 3D si progetta e si stampa", pubblica: null },
@@ -4794,12 +4793,10 @@ const CODA_CANONICA = [
   // ⚠️ `pubblica: null` NON e' una dimenticanza: sono PROPOSTE mie, non
   // richieste sue. Prometterle su www.immaginia.com e' una sua decisione.
   { voce: 112, nome: "ritocco del ritratto ed effetti cartone", stato: "Ritocco del ritratto ed effetti cartone", pubblica: null },
-  { voce: 113, nome: "il pennello dice cosa vuole, non solo dove", stato: "Il pennello dice cosa vuole, non solo dove", pubblica: null },
 
   { voce: 142, nome: "template community e contributori", stato: "Template professionali, community e contributori", pubblica: null },
   { voce: 148, nome: "magic start", stato: "Magic Start", pubblica: null },
   { voce: 149, nome: "style e remix", stato: "Style/Remix", pubblica: null },
-  { voce: 150, nome: "memories", stato: "Memories", pubblica: null },
   { voce: 151, nome: "collaborative book", stato: "Collaborative Book", pubblica: null },
   { voce: 152, nome: "riflusso intelligente del formato", stato: "Riflusso intelligente del formato", pubblica: null },
   { voce: 153, nome: "ai canvas", stato: "AI canvas", pubblica: null },
@@ -5358,6 +5355,12 @@ for (const voce of CODA_CANONICA) {
 // quella coda sta promettendo il passato. La frase e' scelta corta e propria
 // della voce — non una parola comune che apparirebbe per caso.
 const CHIUSE = [
+  // ── 6/9: tre voci con criterio oggettivo VERDE e codice in main —
+  // chiuse dopo la misura del Cantiere sul giro 300-327.
+  { nome: "ocr riconosce il font (6/9)", frase: "OCR riconosce anche il font originale" },
+  { nome: "pennello con intento (6/9)", frase: "Il pennello dice cosa vuole, non solo dove" },
+  { nome: "memories raccolte private (6/9)", frase: "modello-raccolte.ts è montato in memories/page.tsx" },
+
   // ── 5/9: la 144 era fatta per intero, la tavola PRESE la teneva aperta
   // per inerzia — segnale del 183, chiusa da ZCode con verifica sui file.
   { nome: "sei difetti editor (5/9)", frase: "Sei difetti di navigazione e scrittura" },
