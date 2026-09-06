@@ -2956,5 +2956,22 @@ export const hr: Record<TranslationKey, string> = {
   "trova.bottoneSostituisci": "Zamijeni",
   "trova.bottoneTutto": "Zamijeni sve",
   "trova.nessuna": "Nema podudaranja",
-  "trova.risultato": "{n} zamjena na {m} stranica"
+  "trova.risultato": "{n} zamjena na {m} stranica",
+  "magicEraser.add": "Obnovi područje",
+  "magicEraser.addHint": "Oboji područje za obnovu i obnovi ga.",
+  "magicEraser.recolor": "Promijeni boju",
+  "magicEraser.recolorPick": "Boja retuša",
+  "elab.aggiungi": "Obnavljam područje…",
+  "elab.ricolore": "Mijenjam boju područja…",
+  "memories.titolo": "Tvoje zbirke",
+  "memories.nuova": "Nova zbirka",
+  "memories.condividi": "Podijeli",
+  "memories.revoca": "Opozovi",
+  "memories.vuoto": "Još nema zbirki: stvori prvu",
+  "navbar.openPptx": "Otvori PowerPoint",
+  "navbar.openPptx.desc": "Svaki slajd postaje stranica: tekst, jednostavni oblici i slike. Ostalo se broji i preskače.",
+  "navbar.openPptx.loading": "Čitanje PowerPoint datoteke…",
+  "navbar.openPptx.done": "Uvezeno {n} slajdova iz PowerPointa",
+  "navbar.openPptx.partial": "Uvezeno {n} slajdova; preskočeno {s} nepodržanih elemenata",
+  "navbar.openPptx.error": "Ova PowerPoint datoteka se ne može pročitati"
 };

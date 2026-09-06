@@ -19,18 +19,16 @@ import { fabric } from "fabric";
 const haToObject = (p: unknown): boolean =>
   !!p && typeof (p as { toObject?: unknown }).toObject === "function";
 
-type TextConPath = {
-  path?: unknown;
-  toObject: ((props?: string[]) => unknown) & { __guardiaPath?: boolean };
-};
+type TextConPath = { path?: unknown; toObject: (props?: string[]) => unknown };
 
+let guardiaMontata = false;
 const prototipo = fabric.Text?.prototype as unknown as TextConPath | undefined;
-if (prototipo && typeof prototipo.toObject === "function" && !prototipo.toObject.__guardiaPath) {
+if (prototipo && typeof prototipo.toObject === "function" && !guardiaMontata) {
+  guardiaMontata = true;
   const toObjectOriginale = prototipo.toObject;
   const conGuardia = function (this: TextConPath, props?: string[]) {
     if (this.path && !haToObject(this.path)) delete this.path;
     return toObjectOriginale.call(this, props);
-  } as TextConPath["toObject"] & { __guardiaPath: true };
-  conGuardia.__guardiaPath = true;
-  prototipo.toObject = conGuardia;
+  };
+  prototipo.toObject = conGuardia as unknown as TextConPath["toObject"];
 }
