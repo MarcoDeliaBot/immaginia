@@ -4,6 +4,7 @@ import { describe, it, type TestContext } from "node:test";
 import { fabric } from "fabric";
 import { attaccaSondaggio } from "../src/features/editor/utils/sondaggio-progetto";
 import { daOperazioniProgetto, vistaOggetto } from "../src/features/editor/utils/progetto-collaborativo";
+import { installaSerializzazioneTesto } from "../src/features/editor/utils/text-interaction";
 
 const assesta = async () => { for (let i = 0; i < 5; i++) await setImmediate(); };
 const differita = () => {
@@ -82,6 +83,42 @@ async function banco(t: TestContext) {
     },
   };
 }
+
+describe("i blocchi temporanei del testo non diventano collaborazione", () => {
+  for (const separati of [false, true]) it(`recupera i campi di una vecchia sessione (${separati ? "due lotti" : "un lotto"})`, async (t) => {
+    const b = await banco(t);
+    Object.assign(b.oggetto, { type: "textbox", editable: true });
+    await b.giro();
+    b.remoto("selectable", false);
+    if (separati) await b.giro();
+    b.remoto("hasControls", false);
+    await b.giro();
+    assert.equal(b.oggetto.selectable, true);
+    assert.equal(b.oggetto.hasControls, true);
+    await b.giro();
+    assert.equal(b.oggetto.selectable, true, "il recupero non oscilla al giro successivo");
+  });
+
+  it("fotografa e trasmette il testo in editing senza spedire i blocchi né applicarli al vivo", async (t) => {
+    installaSerializzazioneTesto();
+    const b = await banco(t);
+    Object.assign(b.oggetto, { type: "textbox", editable: true, text: "prima" });
+    await b.giro();
+    Object.assign(b.oggetto, {
+      isEditing: true, selectable: false, hasControls: false, text: "dopo",
+      _savedProps: { selectable: true, hasControls: true },
+    });
+    await b.giro();
+    assert.ok(!b.registro.some((op) => ["selectable", "hasControls"].includes(op.campo) && op.valore === false));
+    b.remoto("selectable", false);
+    b.remoto("hasControls", false);
+    await b.giro();
+    assert.equal(b.oggetto.selectable, false, "durante editing il trascinamento deve restare spento");
+    Object.assign(b.oggetto, { isEditing: false, selectable: true, hasControls: true });
+    await b.giro();
+    assert.equal(b.oggetto.selectable, true);
+  });
+});
 
 describe("i gesti conclusi durante una risposta non tornano indietro", () => {
   for (const fase of ["GET", "POST", "JSON"]) {

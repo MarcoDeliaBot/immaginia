@@ -39,6 +39,7 @@ import {
   trovaFoglio,
 } from "@/features/editor/utils/grid-guides";
 import { applyLockProps, isLocked } from "@/features/editor/utils/lock";
+import { installaSerializzazioneTesto } from "@/features/editor/utils/text-interaction";
 import { creaGruppiEBlocco } from "@/features/editor/utils/editor-gruppi-blocco";
 import { attivaScalaProporzionaleSulleFoto } from "@/features/editor/utils/scala-proporzionale";
 import {
@@ -2076,6 +2077,7 @@ export const useEditor = ({
       initialCanvas: fabric.Canvas;
       initialContainer: HTMLDivElement;
     }) => {
+      installaSerializzazioneTesto();
       fabric.Object.prototype.set({
         cornerColor: "#FFF",
         cornerStyle: "circle",

@@ -22,6 +22,7 @@ import {
   enliveniNeutri,
 } from "@/features/editor/utils/carica-neutri";
 import { enliven } from "@/features/editor/utils/carica-riviva";
+import { recuperaInterazioneTesto } from "@/features/editor/utils/text-interaction";
 
 const normalizza = (json: any): any => (typeof json === "string" ? JSON.parse(json) : json);
 
@@ -35,7 +36,10 @@ export const caricaJsonSenzaCongelare = async (
   json: any,
   opts: OpzioniCaricamento = {},
 ): Promise<void> => {
-  const j = normalizza(json);
+  const originale = normalizza(json);
+  const j = originale && Array.isArray(originale.objects)
+    ? { ...originale, objects: originale.objects.map((o: any) => o && typeof o === "object" ? recuperaInterazioneTesto(o) : o) }
+    : originale;
   const classe = classificaFiltri(j);
 
   if (classe === "nessuno") {
@@ -120,6 +124,7 @@ export const enliveniSenzaCongelare = async (
   payload: any[],
   opts: OpzioniEnliven = {},
 ): Promise<any[]> => {
+  payload = payload.map((o) => o && typeof o === "object" ? recuperaInterazioneTesto(o) : o);
   const classe = classificaFiltri({ objects: payload });
 
   if (classe === "nessuno") {
