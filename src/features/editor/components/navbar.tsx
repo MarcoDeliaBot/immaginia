@@ -1156,6 +1156,7 @@ export const Navbar = ({
               title={t("remix.menu")}
               description={t("remix.menu.desc")}
               onClick={() => setDialogoRemixAperto(true)}
+            />
             {/* VOCE 115 — l'altro verso del PPTX: l'export esiste da Presentazioni
                 V2, qui entra l'import. Ogni slide diventa una pagina NUOVA in coda
                 (il lavoro sul foglio non si tocca); testo, forme semplici e foto
