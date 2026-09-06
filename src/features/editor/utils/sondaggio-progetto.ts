@@ -35,6 +35,7 @@
 import { fabric } from "fabric";
 
 import { JSON_KEYS } from "../serialization-keys";
+import { campiInterazioneRemoti, recuperaInterazioneTesto } from "./text-interaction";
 import { isGuide } from "./grid-guides";
 import { findCanvasObjectById, getEditorObjectId } from "./object-id";
 import {
@@ -457,12 +458,23 @@ export const attaccaSondaggio = (
       // morto: la foto compariva e un giro dopo il riquadro era nero. Un
       // valore gia' identico alla forma serializzata corrente non si tocca.
       const correnti = gia.toObject(JSON_KEYS) as Record<string, unknown>;
+      // Una vecchia sessione può rispedire lo stato temporaneo di digitazione.
+      // La stessa sanatura del caricamento vale anche per i campi in arrivo.
+      const fotografiaRemota = { ...correnti, ...vista.campi };
+      const interazione = recuperaInterazioneTesto(fotografiaRemota);
       const daImpostare: Record<string, unknown> = {};
       for (const campo of campi) {
         if (campo === CAMPO_CREA || campo === CAMPO_ELIMINA || campo === CAMPO_ORDINA) continue;
         if (!(campo in vista.campi)) continue;
-        if (JSON.stringify(vista.campi[campo] ?? null) === JSON.stringify(correnti[campo] ?? null)) continue;
-        daImpostare[campo] = vista.campi[campo];
+        if (JSON.stringify(interazione[campo] ?? null) === JSON.stringify(correnti[campo] ?? null)) continue;
+        daImpostare[campo] = interazione[campo];
+      }
+      // Le due proprietà possono arrivare in lotti distinti: quando la firma
+      // è completa ripristina anche l'altra metà, già presente sulla tela.
+      for (const campo of ["selectable", "hasControls"]) {
+        if (interazione[campo] !== fotografiaRemota[campo]) {
+          daImpostare[campo] = interazione[campo];
+        }
       }
       if (Object.keys(daImpostare).length) {
         // Un fill/stroke DAVVERO nuovo (di un collaboratore) che ha la forma
@@ -474,7 +486,7 @@ export const attaccaSondaggio = (
           return Boolean(v && typeof v === "object" && v.source);
         });
         const applica = () => {
-          gia.set(daImpostare as Partial<fabric.Object>);
+          gia.set(campiInterazioneRemoti(gia, daImpostare) as Partial<fabric.Object>);
           gia.setCoords();
         };
         if (daRivivere.length) {
