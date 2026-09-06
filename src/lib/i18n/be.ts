@@ -2965,7 +2965,7 @@ export const be: Record<TranslationKey, string> = {
   "elab.traduci": "Перакладаю надпісы…",
   "traduci.noTesto": "Надпісаў на выяве не знойдзена",
   "traduci.servizioAssente": "Сэрвіс перакладу недаступны: арыгінальныя надпісы застаюцца рэдагавальнымі блокамі",
-  "traduci.fatto": "Перакладзена надпісаў: {n}, на праверку: {m}"
+  "traduci.fatto": "Перакладзена надпісаў: {n}, на праверку: {m}",
   "magicEraser.add": "Аднавіць вобласць",
   "magicEraser.addHint": "Замаляй вобласць і аднаві яе.",
   "magicEraser.recolor": "Перакарасіць",

@@ -2965,7 +2965,7 @@ export const et: Record<TranslationKey, string> = {
   "elab.traduci": "Tõlgin kirju…",
   "traduci.noTesto": "Pildilt ei leitud ühtegi kirja",
   "traduci.servizioAssente": "Tõlketeenus pole saadaval: algupärased kirjad jäävad redigeeritavatele kastidele",
-  "traduci.fatto": "Tõlgitud kirju: {n}, ülevaatamiseks: {m}"
+  "traduci.fatto": "Tõlgitud kirju: {n}, ülevaatamiseks: {m}",
   "magicEraser.add": "Taasta ala",
   "magicEraser.addHint": "Värvi taastatav ala ja taasta see.",
   "magicEraser.recolor": "Värv ümber",

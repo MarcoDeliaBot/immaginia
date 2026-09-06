@@ -2965,7 +2965,7 @@ export const nl: Record<TranslationKey, string> = {
   "elab.traduci": "Teksten aan het vertalen…",
   "traduci.noTesto": "Geen teksten gevonden in de afbeelding",
   "traduci.servizioAssente": "Vertaaldienst niet beschikbaar: de originele teksten blijven als bewerkbare tekstvakken staan",
-  "traduci.fatto": "{n} teksten vertaald, {m} te controleren"
+  "traduci.fatto": "{n} teksten vertaald, {m} te controleren",
   "magicEraser.add": "Gebied heropbouwen",
   "magicEraser.addHint": "Verf het gebied en bouw het opnieuw op.",
   "magicEraser.recolor": "Kleur aanpassen",

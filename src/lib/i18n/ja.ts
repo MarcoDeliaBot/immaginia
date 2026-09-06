@@ -2972,7 +2972,7 @@ export const ja: Record<TranslationKey, string> = {
   "elab.traduci": "文字を翻訳しています…",
   "traduci.noTesto": "画像にテキストが見つかりません",
   "traduci.servizioAssente": "翻訳サービスを利用できません:元の文字が編集可能なボックスとして残ります",
-  "traduci.fatto": "{n} 件を翻訳、{m} 件は要確認"
+  "traduci.fatto": "{n} 件を翻訳、{m} 件は要確認",
   "magicEraser.add": "領域を再構築",
   "magicEraser.addHint": "描いた領域をなぞって再構築します。",
   "magicEraser.recolor": "色替え",

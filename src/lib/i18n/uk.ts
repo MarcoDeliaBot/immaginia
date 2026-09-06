@@ -2965,7 +2965,7 @@ export const uk: Record<TranslationKey, string> = {
   "elab.traduci": "Перекладаю написи…",
   "traduci.noTesto": "Написів на зображенні не знайдено",
   "traduci.servizioAssente": "Сервіс перекладу недоступний: оригінальні написи залишаються як редаговані блоки",
-  "traduci.fatto": "Перекладено написів: {n}, на перевірку: {m}"
+  "traduci.fatto": "Перекладено написів: {n}, на перевірку: {m}",
   "magicEraser.add": "Відновити область",
   "magicEraser.addHint": "Замалюй область і віднови її.",
   "magicEraser.recolor": "Перефарбувати",

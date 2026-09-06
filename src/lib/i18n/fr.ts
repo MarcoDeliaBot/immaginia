@@ -2962,7 +2962,7 @@ export const fr: Record<TranslationKey, string> = {
   "elab.traduci": "Je traduis les textes…",
   "traduci.noTesto": "Aucun texte trouvé dans l'image",
   "traduci.servizioAssente": "Service de traduction indisponible : les textes originaux restent des zones modifiables",
-  "traduci.fatto": "{n} textes traduits, {m} à vérifier"
+  "traduci.fatto": "{n} textes traduits, {m} à vérifier",
   "magicEraser.add": "Reconstruire la zone",
   "magicEraser.addHint": "Peins la zone à reconstruire, puis reconstruis-la.",
   "magicEraser.recolor": "Recolorier",

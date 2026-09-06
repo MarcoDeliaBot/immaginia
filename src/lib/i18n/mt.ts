@@ -2965,7 +2965,7 @@ export const mt: Record<TranslationKey, string> = {
   "elab.traduci": "Nitittraduċi t-testi…",
   "traduci.noTesto": "Ma nstab l-ebda test fl-istampa",
   "traduci.servizioAssente": "Is-servizz tat-traduzzjoni mhux disponibbli: it-testi oriġinali jibqgħu bħala kaxxi li tista' teditja",
-  "traduci.fatto": "Ittraduċew {n} testi, {m} għal reviżjoni"
+  "traduci.fatto": "Ittraduċew {n} testi, {m} għal reviżjoni",
   "magicEraser.add": "Ibni mill-ġdid",
   "magicEraser.addHint": "Pinġi l-in-naħa u ibniha mill-ġdid.",
   "magicEraser.recolor": "Biddel il-kulur",

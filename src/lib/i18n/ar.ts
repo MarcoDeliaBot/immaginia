@@ -2972,7 +2972,7 @@ export const ar: Record<TranslationKey, string> = {
   "elab.traduci": "أترجم الكتابات…",
   "traduci.noTesto": "لم تُعثر على أي كتابات في الصورة",
   "traduci.servizioAssente": "خدمة الترجمة غير متاحة: تبقى الكتابات الأصلية كمربعات قابلة للتحرير",
-  "traduci.fatto": "تمت ترجمة {n} كتابة، {m} للمراجعة"
+  "traduci.fatto": "تمت ترجمة {n} كتابة، {m} للمراجعة",
   "magicEraser.add": "أعد بناء المنطقة",
   "magicEraser.addHint": "لوّن المنطقة المراد إعادة بنائها ثم أعد بناءها.",
   "magicEraser.recolor": "تغيير اللون",

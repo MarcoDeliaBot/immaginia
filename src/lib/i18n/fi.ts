@@ -2965,7 +2965,7 @@ export const fi: Record<TranslationKey, string> = {
   "elab.traduci": "Käännän tekstejä…",
   "traduci.noTesto": "Kuvasta ei löytynyt tekstejä",
   "traduci.servizioAssente": "Käännöspalvelu ei ole käytettävissä: alkuperäiset tekstit jäävät muokattaviksi tekstilaatikoiksi",
-  "traduci.fatto": "{n} tekstiä käännetty, {m} tarkistettavaa"
+  "traduci.fatto": "{n} tekstiä käännetty, {m} tarkistettavaa",
   "magicEraser.add": "Rakenna alue uudelleen",
   "magicEraser.addHint": "Maalaa alue ja rakenna se uudelleen.",
   "magicEraser.recolor": "Väritä uudelleen",

@@ -2962,7 +2962,7 @@ export const ru: Record<TranslationKey, string> = {
   "elab.traduci": "Перевожу надписи…",
   "traduci.noTesto": "Надписи на изображении не найдены",
   "traduci.servizioAssente": "Сервис перевода недоступен: оригинальные надписи остаются как редактируемые блоки",
-  "traduci.fatto": "Переведено надписей: {n}, на проверку: {m}"
+  "traduci.fatto": "Переведено надписей: {n}, на проверку: {m}",
   "magicEraser.add": "Восстановить область",
   "magicEraser.addHint": "Закрась область и восстанови её.",
   "magicEraser.recolor": "Перекрасить",

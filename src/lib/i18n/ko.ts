@@ -2972,7 +2972,7 @@ export const ko: Record<TranslationKey, string> = {
   "elab.traduci": "글자를 번역하는 중…",
   "traduci.noTesto": "이미지에서 글자를 찾지 못했습니다",
   "traduci.servizioAssente": "번역 서비스를 사용할 수 없습니다: 원문이 편집 가능한 상자로 남습니다",
-  "traduci.fatto": "{n}개 번역, {m}개 확인 필요"
+  "traduci.fatto": "{n}개 번역, {m}개 확인 필요",
   "magicEraser.add": "영역 다시 만들기",
   "magicEraser.addHint": "다시 그릴 영역을 칠한 뒤 만드세요.",
   "magicEraser.recolor": "색 바꾸기",

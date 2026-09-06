@@ -2965,7 +2965,7 @@ export const ca: Record<TranslationKey, string> = {
   "elab.traduci": "Tradueixo els rètols…",
   "traduci.noTesto": "No s'ha trobat cap rètol a la imatge",
   "traduci.servizioAssente": "Servei de traducció no disponible: els rètols originals queden com a caselles editables",
-  "traduci.fatto": "{n} rètols traduïts, {m} per revisar"
+  "traduci.fatto": "{n} rètols traduïts, {m} per revisar",
   "magicEraser.add": "Reconstruir la zona",
   "magicEraser.addHint": "Pinta la zona i reconstrueix-la.",
   "magicEraser.recolor": "Recolorir",

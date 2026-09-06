@@ -2962,7 +2962,7 @@ export const sq: Record<TranslationKey, string> = {
   "elab.traduci": "Po i përkthej shkrimet…",
   "traduci.noTesto": "Nuk u gjet asnjë shkrim në imazh",
   "traduci.servizioAssente": "Shërbimi i përkthimit nuk është i disponueshëm: shkrimet origjinale mbeten si kuti të redaktueshme",
-  "traduci.fatto": "{n} shkrime të përkthyera, {m} për rishikim"
+  "traduci.fatto": "{n} shkrime të përkthyera, {m} për rishikim",
   "magicEraser.add": "Rindërto zonën",
   "magicEraser.addHint": "Vendos zonën për rindërtim dhe rindërtoje.",
   "magicEraser.recolor": "Ringjyros",

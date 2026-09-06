@@ -2965,7 +2965,7 @@ export const hu: Record<TranslationKey, string> = {
   "elab.traduci": "A feliratok fordítása folyamatban…",
   "traduci.noTesto": "Nem található felirat a képen",
   "traduci.servizioAssente": "A fordítási szolgáltatás nem elérhető: az eredeti feliratok szerkeszthető szövegdobozként maradnak",
-  "traduci.fatto": "{n} felirat lefordítva, {m} ellenőrzendő"
+  "traduci.fatto": "{n} felirat lefordítva, {m} ellenőrzendő",
   "magicEraser.add": "Terület újraépítése",
   "magicEraser.addHint": "Fesd be az újraépítendő terület, majd építsd újjá.",
   "magicEraser.recolor": "Átszínezés",

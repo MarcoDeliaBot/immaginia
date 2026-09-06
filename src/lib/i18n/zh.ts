@@ -2972,7 +2972,7 @@ export const zh: Record<TranslationKey, string> = {
   "elab.traduci": "正在翻译文字…",
   "traduci.noTesto": "图片中没有找到文字",
   "traduci.servizioAssente": "翻译服务不可用：原文字保留为可编辑文本框",
-  "traduci.fatto": "已翻译 {n} 处文字，{m} 处待检查"
+  "traduci.fatto": "已翻译 {n} 处文字，{m} 处待检查",
   "magicEraser.add": "重建区域",
   "magicEraser.addHint": "涂抹要重建的区域，然后重建。",
   "magicEraser.recolor": "重新上色",

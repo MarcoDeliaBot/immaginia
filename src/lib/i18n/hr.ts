@@ -2965,7 +2965,7 @@ export const hr: Record<TranslationKey, string> = {
   "elab.traduci": "Prevodim natpise…",
   "traduci.noTesto": "Na slici nisu pronađeni natpisi",
   "traduci.servizioAssente": "Usluga prevođenja nije dostupna: izvorni natpisi ostaju kao uređivi okviri",
-  "traduci.fatto": "Prevedeno natpisa: {n}, za pregled: {m}"
+  "traduci.fatto": "Prevedeno natpisa: {n}, za pregled: {m}",
   "magicEraser.add": "Obnovi područje",
   "magicEraser.addHint": "Oboji područje za obnovu i obnovi ga.",
   "magicEraser.recolor": "Promijeni boju",

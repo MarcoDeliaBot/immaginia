@@ -2965,7 +2965,7 @@ export const is: Record<TranslationKey, string> = {
   "elab.traduci": "Þýði textana…",
   "traduci.noTesto": "Engir textar fundust á myndinni",
   "traduci.servizioAssente": "Þýðingaþjónustan er ekki tiltæk: upprunalegu textarnir standa sem breytilegir textareitir",
-  "traduci.fatto": "{n} textar þýddir, {m} til yfirlesturs"
+  "traduci.fatto": "{n} textar þýddir, {m} til yfirlesturs",
   "magicEraser.add": "Endurgera svæðið",
   "magicEraser.addHint": "Máldu svæðið sem á að endurgera.",
   "magicEraser.recolor": "Lita aftur",

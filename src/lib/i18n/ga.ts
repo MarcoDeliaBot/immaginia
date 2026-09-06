@@ -2965,7 +2965,7 @@ export const ga: Record<TranslationKey, string> = {
   "elab.traduci": "Ag aistriú na n-inscríbhinní…",
   "traduci.noTesto": "Níor aimsíodh aon inscríbhinn san íomhá",
   "traduci.servizioAssente": "Níl an tseirbhís aistriúcháin ar fáil: fanann na buninscríbhinní mar bhoscaí inrite",
-  "traduci.fatto": "{n} inscríbhinn aistrithe, {m} le athbhreithniú"
+  "traduci.fatto": "{n} inscríbhinn aistrithe, {m} le athbhreithniú",
   "magicEraser.add": "Atóg an cheantar",
   "magicEraser.addHint": "Buí an ceantar le haghaighn aththógála agus atóg é.",
   "magicEraser.recolor": "Athdhathigh",

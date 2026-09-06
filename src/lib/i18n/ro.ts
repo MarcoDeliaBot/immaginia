@@ -2965,7 +2965,7 @@ export const ro: Record<TranslationKey, string> = {
   "elab.traduci": "Traduc textele…",
   "traduci.noTesto": "Nu s-au găsit texte în imagine",
   "traduci.servizioAssente": "Serviciul de traducere nu e disponibil: textele originale rămân ca căsuțe editabile",
-  "traduci.fatto": "{n} texte traduse, {m} de verificat"
+  "traduci.fatto": "{n} texte traduse, {m} de verificat",
   "magicEraser.add": "Reconstruiește zona",
   "magicEraser.addHint": "Vopstrește zona și reconstruiește-o.",
   "magicEraser.recolor": "Recolorare",

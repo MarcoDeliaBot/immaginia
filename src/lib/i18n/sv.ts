@@ -2965,7 +2965,7 @@ export const sv: Record<TranslationKey, string> = {
   "elab.traduci": "Översätter texterna…",
   "traduci.noTesto": "Inga texter hittades i bilden",
   "traduci.servizioAssente": "Översättningstjänsten är inte tillgänglig: originaltexterna blir kvar som redigerbara textrutor",
-  "traduci.fatto": "{n} texter översatta, {m} att granska"
+  "traduci.fatto": "{n} texter översatta, {m} att granska",
   "magicEraser.add": "Bygg om området",
   "magicEraser.addHint": "Måla området och bygg om det.",
   "magicEraser.recolor": "Ändra färg",

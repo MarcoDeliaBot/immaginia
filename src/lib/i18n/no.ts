@@ -2965,7 +2965,7 @@ export const no: Record<TranslationKey, string> = {
   "elab.traduci": "Oversetter tekstene…",
   "traduci.noTesto": "Ingen tekster funnet i bildet",
   "traduci.servizioAssente": "Oversettelsestjenesten er utilgjengelig: de opprinnelige tekstene forblir som redigerbare tekstbokser",
-  "traduci.fatto": "{n} tekster oversatt, {m} til gjennomgang"
+  "traduci.fatto": "{n} tekster oversatt, {m} til gjennomgang",
   "magicEraser.add": "Bygg om området",
   "magicEraser.addHint": "Mal området og bygg det om.",
   "magicEraser.recolor": "Endre farge",

@@ -2965,7 +2965,7 @@ export const bg: Record<TranslationKey, string> = {
   "elab.traduci": "Превеждам надписите…",
   "traduci.noTesto": "Няма намерени надписи в изображението",
   "traduci.servizioAssente": "Услугата за превод е недостъпна: оригиналните надписи остават като редактируеми полета",
-  "traduci.fatto": "Преведени надписи: {n}, за преглед: {m}"
+  "traduci.fatto": "Преведени надписи: {n}, за преглед: {m}",
   "magicEraser.add": "Възстанови зоната",
   "magicEraser.addHint": "Оцвети зоната и я възстанови.",
   "magicEraser.recolor": "Прецвтяване",

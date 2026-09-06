@@ -2965,7 +2965,7 @@ export const eu: Record<TranslationKey, string> = {
   "elab.traduci": "Idazkiak itzultzen…",
   "traduci.noTesto": "Ez da idazkirik aurkitu irudian",
   "traduci.servizioAssente": "Itzulpengintza-zerbitzua ez dago erabilgarri: jatorrizko idazkiak editagarriak diren kaxa gisa geratzen dira",
-  "traduci.fatto": "{n} idazki itzuli dira, {m} berrikusteko"
+  "traduci.fatto": "{n} idazki itzuli dira, {m} berrikusteko",
   "magicEraser.add": "Berreraiki area",
   "magicEraser.addHint": "Margotu berreraikitzeko area eta berreraiki.",
   "magicEraser.recolor": "Kolorea aldatu",

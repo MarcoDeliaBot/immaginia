@@ -2965,7 +2965,7 @@ export const sk: Record<TranslationKey, string> = {
   "elab.traduci": "Prekladám popisky…",
   "traduci.noTesto": "Na obrázku sa nenašli žiadne popisky",
   "traduci.servizioAssente": "Prekladová služba nie je dostupná: pôvodné popisky zostávajú ako upraviteľné textové polia",
-  "traduci.fatto": "Preložené popisky: {n}, na kontrolu: {m}"
+  "traduci.fatto": "Preložené popisky: {n}, na kontrolu: {m}",
   "magicEraser.add": "Prestaviť plochu",
   "magicEraser.addHint": "Vyfarbi plochu a prestav ju.",
   "magicEraser.recolor": "Prefarbiť",

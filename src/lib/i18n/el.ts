@@ -2965,7 +2965,7 @@ export const el: Record<TranslationKey, string> = {
   "elab.traduci": "Μεταφράζω τις επιγραφές…",
   "traduci.noTesto": "Δεν βρέθηκαν επιγραφές στην εικόνα",
   "traduci.servizioAssente": "Η υπηρεσία μετάφρασης δεν είναι διαθέσιμη: τα πρωτότυπα παραμένουν ως επεξεργάσιμα πλαίσια",
-  "traduci.fatto": "{n} επιγραφές μεταφρασμένες, {m} προς έλεγχο"
+  "traduci.fatto": "{n} επιγραφές μεταφρασμένες, {m} προς έλεγχο",
   "magicEraser.add": "Αναδόμηση περιοχής",
   "magicEraser.addHint": "Χρωμάτισε την περιοχή και αναδόμησέ την.",
   "magicEraser.recolor": "Επαναχρωματισμός",

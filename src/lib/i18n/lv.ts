@@ -2965,7 +2965,7 @@ export const lv: Record<TranslationKey, string> = {
   "elab.traduci": "Tulkoju uzrakstus…",
   "traduci.noTesto": "Attēlā nav atrasts neviens uzraksts",
   "traduci.servizioAssente": "Tulkošanas pakalpojums nav pieejams: oriģinālie uzraksti paliek kā rediģējami teksta lauki",
-  "traduci.fatto": "Tulkoti uzraksti: {n}, pārskatīt: {m}"
+  "traduci.fatto": "Tulkoti uzraksti: {n}, pārskatīt: {m}",
   "magicEraser.add": "Atjaunot zonu",
   "magicEraser.addHint": "Nekrāso zonu un atjauno to.",
   "magicEraser.recolor": "Pārkrāsot",

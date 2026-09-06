@@ -2965,7 +2965,7 @@ export const sl: Record<TranslationKey, string> = {
   "elab.traduci": "Prevajam napise…",
   "traduci.noTesto": "Na sliki ni najdenih napisa",
   "traduci.servizioAssente": "Storitev prevajanja ni na voljo: izvirni napisi ostanejo kot uredljiva besedilna polja",
-  "traduci.fatto": "Prevedenih napisa: {n}, za pregled: {m}"
+  "traduci.fatto": "Prevedenih napisa: {n}, za pregled: {m}",
   "magicEraser.add": "Obnovi območje",
   "magicEraser.addHint": "Pobarvaj območje za obnovo in ga obnovi.",
   "magicEraser.recolor": "Prebarvaj",

@@ -2965,7 +2965,7 @@ export const pl: Record<TranslationKey, string> = {
   "elab.traduci": "Tłumaczę napisy…",
   "traduci.noTesto": "Nie znaleziono napisów na obrazku",
   "traduci.servizioAssente": "Usługa tłumaczenia niedostępna: oryginalne napisy pozostają jako edytowalne pola tekstowe",
-  "traduci.fatto": "Przetłumaczone napisy: {n}, do sprawdzenia: {m}"
+  "traduci.fatto": "Przetłumaczone napisy: {n}, do sprawdzenia: {m}",
   "magicEraser.add": "Odbuduj obszar",
   "magicEraser.addHint": "Zamaluj obszar i odbuduj go.",
   "magicEraser.recolor": "Zmień kolor",

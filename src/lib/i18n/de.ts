@@ -2965,7 +2965,7 @@ export const de: Record<TranslationKey, string> = {
   "elab.traduci": "Ich übersetze die Beschriftungen…",
   "traduci.noTesto": "Keine Beschriftungen im Bild gefunden",
   "traduci.servizioAssente": "Übersetzungsdienst nicht erreichbar: die Originaltexte bleiben als bearbeitbare Textboxen stehen",
-  "traduci.fatto": "{n} Beschriftungen übersetzt, {m} zu prüfen"
+  "traduci.fatto": "{n} Beschriftungen übersetzt, {m} zu prüfen",
   "magicEraser.add": "Bereich neu aufbauen",
   "magicEraser.addHint": "Male den Bereich ein und baue ihn neu auf.",
   "magicEraser.recolor": "Umfärben",

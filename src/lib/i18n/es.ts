@@ -2965,7 +2965,7 @@ export const es: Record<TranslationKey, string> = {
   "elab.traduci": "Traduzco los rótulos…",
   "traduci.noTesto": "No se han encontrado rótulos en la imagen",
   "traduci.servizioAssente": "Servicio de traducción no disponible: los rótulos originales quedan como cajas editables",
-  "traduci.fatto": "{n} rótulos traducidos, {m} para revisar"
+  "traduci.fatto": "{n} rótulos traducidos, {m} para revisar",
   "magicEraser.add": "Reconstruir zona",
   "magicEraser.addHint": "Pinta la zona a reconstruir y reconstrúyela.",
   "magicEraser.recolor": "Recolorar",

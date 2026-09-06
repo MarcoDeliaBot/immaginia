@@ -2965,7 +2965,7 @@ export const lt: Record<TranslationKey, string> = {
   "elab.traduci": "Verčiu užrašus…",
   "traduci.noTesto": "Paveiksle nerasta jokių užrašų",
   "traduci.servizioAssente": "Vertimo paslauga neprieinama: originalūs užrašai lieka redaguojamuose laukuose",
-  "traduci.fatto": "Išversta užrašų: {n}, peržiūrėti: {m}"
+  "traduci.fatto": "Išversta užrašų: {n}, peržiūrėti: {m}",
   "magicEraser.add": "Atkurti sritį",
   "magicEraser.addHint": "Nudažyk atkurtiną sritį ir atkurk.",
   "magicEraser.recolor": "Pakeisti spalvą",
