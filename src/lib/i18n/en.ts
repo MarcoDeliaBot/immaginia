@@ -483,4 +483,16 @@ export const en = {
   "remix.anteprima": "Application preview",
   "remix.autore": "Author",
   "remix.progettoSenzaNome": "Untitled project",
+  "memories.titolo": "Your collections",
+  "memories.nuova": "New collection",
+  "memories.condividi": "Share",
+  "memories.revoca": "Revoke",
+  "memories.vuoto": "No collections yet: create one",
+
+  "navbar.openPptx": "Open PowerPoint",
+  "navbar.openPptx.desc": "Each slide becomes a page: text, simple shapes and images. Anything else is counted and skipped.",
+  "navbar.openPptx.loading": "Reading the PowerPoint file…",
+  "navbar.openPptx.done": "Imported {n} slides from PowerPoint",
+  "navbar.openPptx.partial": "Imported {n} slides; {s} unsupported elements skipped",
+  "navbar.openPptx.error": "This PowerPoint file can't be read"
 } as const;
