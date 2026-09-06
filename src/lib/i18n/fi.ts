@@ -2975,6 +2975,13 @@ export const fi: Record<TranslationKey, string> = {
   "aiCanvas.scarta": "Hylkää",
   "aiCanvas.aggiunto": "Lisäsi {n} tasoa arkille.",
   "aiCanvas.spostato": "Siirrettiin {n} objektia arkilla.",
+  "libro.titolo": "Jaettu kirja",
+  "libro.ruolo": "Rooli",
+  "libro.titoloPagina": "Sivun otsikko",
+  "libro.testoPagina": "Sivun teksti",
+  "libro.operazioni": "Toiminnot",
+  "libro.sondaggio": "Kysely",
+  "libro.nonPuoiScrivere": "Roolisi ei voi kirjoittaa tätä kenttää."
   "magicEraser.add": "Rakenna alue uudelleen",
   "magicEraser.addHint": "Maalaa alue ja rakenna se uudelleen.",
   "magicEraser.recolor": "Väritä uudelleen",

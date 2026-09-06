@@ -2975,6 +2975,13 @@ export const is: Record<TranslationKey, string> = {
   "aiCanvas.scarta": "Fleygja",
   "aiCanvas.aggiunto": "Bætti {n} lögum á blaðið.",
   "aiCanvas.spostato": "Færði {n} hluti á blaðinu.",
+  "libro.titolo": "Sameiginleg bók",
+  "libro.ruolo": "Hlutverk",
+  "libro.titoloPagina": "Fyrirsögn síðu",
+  "libro.testoPagina": "Texti síðu",
+  "libro.operazioni": "Aðgerðir",
+  "libro.sondaggio": "Könnun",
+  "libro.nonPuoiScrivere": "Hlutverk þitt má ekki skrifa þennan reit."
   "magicEraser.add": "Endurgera svæðið",
   "magicEraser.addHint": "Máldu svæðið sem á að endurgera.",
   "magicEraser.recolor": "Lita aftur",

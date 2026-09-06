@@ -2975,6 +2975,13 @@ export const ga: Record<TranslationKey, string> = {
   "aiCanvas.scarta": "Cuir amú",
   "aiCanvas.aggiunto": "Cuiradh {n} ciseal leis an mbile.",
   "aiCanvas.spostato": "Athshuiteáladh {n} réada ar an mbile.",
+  "libro.titolo": "Leabhar roinnte",
+  "libro.ruolo": "Ról",
+  "libro.titoloPagina": "Teideal an leathanaigh",
+  "libro.testoPagina": "Téacs an leathanaigh",
+  "libro.operazioni": "Oibríochtaí",
+  "libro.sondaggio": "Ollscrúdú",
+  "libro.nonPuoiScrivere": "Ní féidir le do ról an réimse seo a scríobh."
   "magicEraser.add": "Atóg an cheantar",
   "magicEraser.addHint": "Buí an ceantar le haghaighn aththógála agus atóg é.",
   "magicEraser.recolor": "Athdhathigh",

@@ -2975,6 +2975,13 @@ export const sk: Record<TranslationKey, string> = {
   "aiCanvas.scarta": "Zahodiť",
   "aiCanvas.aggiunto": "Na list pridaných {n} vrstiev.",
   "aiCanvas.spostato": "Presunutých {n} objektov na liste.",
+  "libro.titolo": "Zdieľaná kniha",
+  "libro.ruolo": "Rola",
+  "libro.titoloPagina": "Nadpis stránky",
+  "libro.testoPagina": "Text stránky",
+  "libro.operazioni": "Operácie",
+  "libro.sondaggio": "Dotazovanie",
+  "libro.nonPuoiScrivere": "Vaša rola nemôže napísať toto pole."
   "magicEraser.add": "Prestaviť plochu",
   "magicEraser.addHint": "Vyfarbi plochu a prestav ju.",
   "magicEraser.recolor": "Prefarbiť",

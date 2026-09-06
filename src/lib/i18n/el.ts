@@ -2975,6 +2975,13 @@ export const el: Record<TranslationKey, string> = {
   "aiCanvas.scarta": "Απόρριψη",
   "aiCanvas.aggiunto": "Προστέθηκαν {n} επίπεδα στο φύλλο.",
   "aiCanvas.spostato": "Επανατοποθετήθηκαν {n} αντικείμενα στο φύλλο.",
+  "libro.titolo": "Κοινό βιβλίο",
+  "libro.ruolo": "Ρόλος",
+  "libro.titoloPagina": "Τίτλος σελίδας",
+  "libro.testoPagina": "Κείμενο σελίδας",
+  "libro.operazioni": "Λειτουργίες",
+  "libro.sondaggio": "Ερωτηματολόγηση",
+  "libro.nonPuoiScrivere": "Ο ρόλος σου δεν μπορεί να γράψει αυτό το πεδίο."
   "magicEraser.add": "Αναδόμηση περιοχής",
   "magicEraser.addHint": "Χρωμάτισε την περιοχή και αναδόμησέ την.",
   "magicEraser.recolor": "Επαναχρωματισμός",

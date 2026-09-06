@@ -2975,6 +2975,13 @@ export const uk: Record<TranslationKey, string> = {
   "aiCanvas.scarta": "Відхилити",
   "aiCanvas.aggiunto": "Додано {n} шарів на аркуш.",
   "aiCanvas.spostato": "Переміщено {n} об'єктів на аркуші.",
+  "libro.titolo": "Спільна книга",
+  "libro.ruolo": "Роль",
+  "libro.titoloPagina": "Заголовок сторінки",
+  "libro.testoPagina": "Текст сторінки",
+  "libro.operazioni": "Операції",
+  "libro.sondaggio": "Опитування",
+  "libro.nonPuoiScrivere": "Ваша роль не може писати це поле."
   "magicEraser.add": "Відновити область",
   "magicEraser.addHint": "Замалюй область і віднови її.",
   "magicEraser.recolor": "Перефарбувати",

@@ -2975,6 +2975,13 @@ export const hr: Record<TranslationKey, string> = {
   "aiCanvas.scarta": "Odbaci",
   "aiCanvas.aggiunto": "Dodano {n} slojeva na list.",
   "aiCanvas.spostato": "Premješteno {n} objekata na listu.",
+  "libro.titolo": "Dijeljena knjiga",
+  "libro.ruolo": "Uloga",
+  "libro.titoloPagina": "Naslov stranice",
+  "libro.testoPagina": "Tekst stranice",
+  "libro.operazioni": "Operacije",
+  "libro.sondaggio": "Ispitivanje",
+  "libro.nonPuoiScrivere": "Tvoja uloga ne može pisati ovo polje."
   "magicEraser.add": "Obnovi područje",
   "magicEraser.addHint": "Oboji područje za obnovu i obnovi ga.",
   "magicEraser.recolor": "Promijeni boju",

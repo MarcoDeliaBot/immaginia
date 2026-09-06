@@ -2975,6 +2975,13 @@ export const hu: Record<TranslationKey, string> = {
   "aiCanvas.scarta": "Elvetés",
   "aiCanvas.aggiunto": "{n} réteg hozzáadva a laphoz.",
   "aiCanvas.spostato": "{n} objektum áthelyezve a lapon.",
+  "libro.titolo": "Közös könyv",
+  "libro.ruolo": "Szerep",
+  "libro.titoloPagina": "Oldal címe",
+  "libro.testoPagina": "Oldal szövege",
+  "libro.operazioni": "Műveletek",
+  "libro.sondaggio": "Lekérdezés",
+  "libro.nonPuoiScrivere": "A szereped nem írhatja ezt a mezőt."
   "magicEraser.add": "Terület újraépítése",
   "magicEraser.addHint": "Fesd be az újraépítendő terület, majd építsd újjá.",
   "magicEraser.recolor": "Átszínezés",

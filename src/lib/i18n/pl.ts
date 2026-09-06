@@ -2975,6 +2975,13 @@ export const pl: Record<TranslationKey, string> = {
   "aiCanvas.scarta": "Odrzuć",
   "aiCanvas.aggiunto": "Dodano {n} warstw do arkusza.",
   "aiCanvas.spostato": "Przemieszczono {n} obiektów na arkuszu.",
+  "libro.titolo": "Wspólna książka",
+  "libro.ruolo": "Rola",
+  "libro.titoloPagina": "Tytuł strony",
+  "libro.testoPagina": "Tekst strony",
+  "libro.operazioni": "Operacje",
+  "libro.sondaggio": "Odpytywanie",
+  "libro.nonPuoiScrivere": "Twoja rola nie może zapisać tego pola."
   "magicEraser.add": "Odbuduj obszar",
   "magicEraser.addHint": "Zamaluj obszar i odbuduj go.",
   "magicEraser.recolor": "Zmień kolor",

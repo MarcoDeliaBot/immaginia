@@ -2975,6 +2975,13 @@ export const be: Record<TranslationKey, string> = {
   "aiCanvas.scarta": "Адкінуць",
   "aiCanvas.aggiunto": "Дададзена {n} пластоў на ліст.",
   "aiCanvas.spostato": "Перамешчана {n} аб'ектаў на лісце.",
+  "libro.titolo": "Сумесная кніга",
+  "libro.ruolo": "Роля",
+  "libro.titoloPagina": "Загаловак старонкі",
+  "libro.testoPagina": "Тэкст старонкі",
+  "libro.operazioni": "Аперацыі",
+  "libro.sondaggio": "Апытванне",
+  "libro.nonPuoiScrivere": "Ваша роля не можа пісаць гэта поле."
   "magicEraser.add": "Аднавіць вобласць",
   "magicEraser.addHint": "Замаляй вобласць і аднаві яе.",
   "magicEraser.recolor": "Перакарасіць",

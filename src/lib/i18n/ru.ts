@@ -2972,6 +2972,13 @@ export const ru: Record<TranslationKey, string> = {
   "aiCanvas.scarta": "Отклонить",
   "aiCanvas.aggiunto": "Добавлено слоёв на лист: {n}.",
   "aiCanvas.spostato": "Перемещено объектов на листе: {n}.",
+  "libro.titolo": "Общая книга",
+  "libro.ruolo": "Роль",
+  "libro.titoloPagina": "Заголовок страницы",
+  "libro.testoPagina": "Текст страницы",
+  "libro.operazioni": "Операции",
+  "libro.sondaggio": "Опрос",
+  "libro.nonPuoiScrivere": "Ваша роль не может писать в это поле."
   "magicEraser.add": "Восстановить область",
   "magicEraser.addHint": "Закрась область и восстанови её.",
   "magicEraser.recolor": "Перекрасить",

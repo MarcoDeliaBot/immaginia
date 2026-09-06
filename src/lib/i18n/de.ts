@@ -2975,6 +2975,13 @@ export const de: Record<TranslationKey, string> = {
   "aiCanvas.scarta": "Verwerfen",
   "aiCanvas.aggiunto": "{n} Ebenen zum Blatt hinzugefügt.",
   "aiCanvas.spostato": "{n} Objekte auf dem Blatt neu positioniert.",
+  "libro.titolo": "Gemeinsames Buch",
+  "libro.ruolo": "Rolle",
+  "libro.titoloPagina": "Seitentitel",
+  "libro.testoPagina": "Seitentext",
+  "libro.operazioni": "Operationen",
+  "libro.sondaggio": "Abfrage",
+  "libro.nonPuoiScrivere": "Deine Rolle darf dieses Feld nicht schreiben."
   "magicEraser.add": "Bereich neu aufbauen",
   "magicEraser.addHint": "Male den Bereich ein und baue ihn neu auf.",
   "magicEraser.recolor": "Umfärben",

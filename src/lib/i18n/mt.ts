@@ -2975,6 +2975,13 @@ export const mt: Record<TranslationKey, string> = {
   "aiCanvas.scarta": "Iżfit",
   "aiCanvas.aggiunto": "Miżjuda {n} saffi fil-waraqa.",
   "aiCanvas.spostato": "Tpożizzjoni mill-ġdid {n} oġġetti fuq il-waraqa.",
+  "libro.titolo": "Ktieb kondiviż",
+  "libro.ruolo": "Rwol",
+  "libro.titoloPagina": "Titlu tal-paġna",
+  "libro.testoPagina": "Test tal-paġna",
+  "libro.operazioni": "Operazzjonijiet",
+  "libro.sondaggio": "Stħarriġ",
+  "libro.nonPuoiScrivere": "Ir-rwol tiegħek ma jistax jikteb dan il-qasam."
   "magicEraser.add": "Ibni mill-ġdid",
   "magicEraser.addHint": "Pinġi l-in-naħa u ibniha mill-ġdid.",
   "magicEraser.recolor": "Biddel il-kulur",

@@ -2975,6 +2975,13 @@ export const sv: Record<TranslationKey, string> = {
   "aiCanvas.scarta": "Kasta",
   "aiCanvas.aggiunto": "Lade till {n} lager på arket.",
   "aiCanvas.spostato": "Omplacerade {n} objekt på arket.",
+  "libro.titolo": "Delad bok",
+  "libro.ruolo": "Roll",
+  "libro.titoloPagina": "Sidtitel",
+  "libro.testoPagina": "Sidtext",
+  "libro.operazioni": "Operationer",
+  "libro.sondaggio": "Pollning",
+  "libro.nonPuoiScrivere": "Din roll får inte skriva detta fält."
   "magicEraser.add": "Bygg om området",
   "magicEraser.addHint": "Måla området och bygg om det.",
   "magicEraser.recolor": "Ändra färg",

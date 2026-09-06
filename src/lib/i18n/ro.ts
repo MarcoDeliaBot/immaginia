@@ -2975,6 +2975,13 @@ export const ro: Record<TranslationKey, string> = {
   "aiCanvas.scarta": "Aruncă",
   "aiCanvas.aggiunto": "S-au adăugat {n} straturi pe foaie.",
   "aiCanvas.spostato": "Au fost repoziționate {n} obiecte pe foaie.",
+  "libro.titolo": "Carte partajată",
+  "libro.ruolo": "Rol",
+  "libro.titoloPagina": "Titlul paginii",
+  "libro.testoPagina": "Textul paginii",
+  "libro.operazioni": "Operațiuni",
+  "libro.sondaggio": "Sondare",
+  "libro.nonPuoiScrivere": "Rolul tău nu poate scrie acest câmp."
   "magicEraser.add": "Reconstruiește zona",
   "magicEraser.addHint": "Vopstrește zona și reconstruiește-o.",
   "magicEraser.recolor": "Recolorare",

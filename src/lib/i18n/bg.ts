@@ -2975,6 +2975,13 @@ export const bg: Record<TranslationKey, string> = {
   "aiCanvas.scarta": "Отхвърли",
   "aiCanvas.aggiunto": "Добавени {n} слоя към листа.",
   "aiCanvas.spostato": "Препозиционирани {n} обекта върху листа.",
+  "libro.titolo": "Споделена книга",
+  "libro.ruolo": "Роля",
+  "libro.titoloPagina": "Заглавие на страницата",
+  "libro.testoPagina": "Текст на страницата",
+  "libro.operazioni": "Операции",
+  "libro.sondaggio": "Анкетиране",
+  "libro.nonPuoiScrivere": "Вашата роля не може да пише това поле."
   "magicEraser.add": "Възстанови зоната",
   "magicEraser.addHint": "Оцвети зоната и я възстанови.",
   "magicEraser.recolor": "Прецвтяване",

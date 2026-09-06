@@ -2982,6 +2982,13 @@ export const zh: Record<TranslationKey, string> = {
   "aiCanvas.scarta": "丢弃",
   "aiCanvas.aggiunto": "已向页面添加 {n} 个图层。",
   "aiCanvas.spostato": "已重新定位页面上的 {n} 个对象。",
+  "libro.titolo": "共享图书",
+  "libro.ruolo": "角色",
+  "libro.titoloPagina": "页面标题",
+  "libro.testoPagina": "页面文本",
+  "libro.operazioni": "操作数",
+  "libro.sondaggio": "轮询",
+  "libro.nonPuoiScrivere": "你的角色无法写入此字段。"
   "magicEraser.add": "重建区域",
   "magicEraser.addHint": "涂抹要重建的区域，然后重建。",
   "magicEraser.recolor": "重新上色",

@@ -2975,6 +2975,13 @@ export const lt: Record<TranslationKey, string> = {
   "aiCanvas.scarta": "Atmesti",
   "aiCanvas.aggiunto": "Į lapą pridėta {n} sluoksnių.",
   "aiCanvas.spostato": "Lape perkelta {n} objektų.",
+  "libro.titolo": "Bendrinė knyga",
+  "libro.ruolo": "Vaidmuo",
+  "libro.titoloPagina": "Puslapio antraštė",
+  "libro.testoPagina": "Puslapio tekstas",
+  "libro.operazioni": "Operacijos",
+  "libro.sondaggio": "Apklausa",
+  "libro.nonPuoiScrivere": "Tavo vaidmuo negali rašyti šio lauko."
   "magicEraser.add": "Atkurti sritį",
   "magicEraser.addHint": "Nudažyk atkurtiną sritį ir atkurk.",
   "magicEraser.recolor": "Pakeisti spalvą",

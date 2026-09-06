@@ -2975,6 +2975,13 @@ export const lv: Record<TranslationKey, string> = {
   "aiCanvas.scarta": "Atmest",
   "aiCanvas.aggiunto": "Lapai pievienoti {n} slāņi.",
   "aiCanvas.spostato": "Uz lapas pārvietoti {n} objekti.",
+  "libro.titolo": "Kopīgota grāmata",
+  "libro.ruolo": "Loma",
+  "libro.titoloPagina": "Lapas virsraksts",
+  "libro.testoPagina": "Lapas teksts",
+  "libro.operazioni": "Darbības",
+  "libro.sondaggio": "Aptauja",
+  "libro.nonPuoiScrivere": "Tava loma nevar rakstīt šo lauku."
   "magicEraser.add": "Atjaunot zonu",
   "magicEraser.addHint": "Nekrāso zonu un atjauno to.",
   "magicEraser.recolor": "Pārkrāsot",

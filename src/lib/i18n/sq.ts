@@ -2972,6 +2972,13 @@ export const sq: Record<TranslationKey, string> = {
   "aiCanvas.scarta": "Hidh poshtë",
   "aiCanvas.aggiunto": "U shtuan {n} shtresa në fletë.",
   "aiCanvas.spostato": "U ripozituan {n} objekte në fletë.",
+  "libro.titolo": "Libër i përbashkët",
+  "libro.ruolo": "Roli",
+  "libro.titoloPagina": "Titulli i faqes",
+  "libro.testoPagina": "Teksti i faqes",
+  "libro.operazioni": "Operacionet",
+  "libro.sondaggio": "Sondazh",
+  "libro.nonPuoiScrivere": "Roli yt nuk mund ta shkruajë këtë fushë."
   "magicEraser.add": "Rindërto zonën",
   "magicEraser.addHint": "Vendos zonën për rindërtim dhe rindërtoje.",
   "magicEraser.recolor": "Ringjyros",

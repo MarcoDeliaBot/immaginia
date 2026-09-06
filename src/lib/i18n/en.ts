@@ -472,6 +472,13 @@ export const en = {
   "aiCanvas.scarta": "Discard",
   "aiCanvas.aggiunto": "Added {n} layers to the sheet.",
   "aiCanvas.spostato": "Repositioned {n} objects on the sheet.",
+  "libro.titolo": "Shared book",
+  "libro.ruolo": "Role",
+  "libro.titoloPagina": "Page title",
+  "libro.testoPagina": "Page text",
+  "libro.operazioni": "Operations",
+  "libro.sondaggio": "Polling",
+  "libro.nonPuoiScrivere": "Your role can't write this field."
   "memories.titolo": "Your collections",
   "memories.nuova": "New collection",
   "memories.condividi": "Share",

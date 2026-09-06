@@ -2975,6 +2975,13 @@ export const ca: Record<TranslationKey, string> = {
   "aiCanvas.scarta": "Descarta",
   "aiCanvas.aggiunto": "S'han afegit {n} capes al full.",
   "aiCanvas.spostato": "S'han reposicionat {n} objectes al full.",
+  "libro.titolo": "Llibre compartit",
+  "libro.ruolo": "Rol",
+  "libro.titoloPagina": "Títol de la pàgina",
+  "libro.testoPagina": "Text de la pàgina",
+  "libro.operazioni": "Operacions",
+  "libro.sondaggio": "Sondeig",
+  "libro.nonPuoiScrivere": "El teu rol no pot escriure aquest camp."
   "magicEraser.add": "Reconstruir la zona",
   "magicEraser.addHint": "Pinta la zona i reconstrueix-la.",
   "magicEraser.recolor": "Recolorir",

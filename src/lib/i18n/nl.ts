@@ -2975,6 +2975,13 @@ export const nl: Record<TranslationKey, string> = {
   "aiCanvas.scarta": "Weggooien",
   "aiCanvas.aggiunto": "{n} lagen aan het vel toegevoegd.",
   "aiCanvas.spostato": "{n} objecten op het vel verplaatst.",
+  "libro.titolo": "Gedeeld boek",
+  "libro.ruolo": "Rol",
+  "libro.titoloPagina": "Paginatitel",
+  "libro.testoPagina": "Paginatekst",
+  "libro.operazioni": "Bewerkingen",
+  "libro.sondaggio": "Periodieke opvraag",
+  "libro.nonPuoiScrivere": "Jouw rol mag dit veld niet schrijven."
   "magicEraser.add": "Gebied heropbouwen",
   "magicEraser.addHint": "Verf het gebied en bouw het opnieuw op.",
   "magicEraser.recolor": "Kleur aanpassen",

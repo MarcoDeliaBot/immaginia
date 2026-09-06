@@ -2982,6 +2982,13 @@ export const ar: Record<TranslationKey, string> = {
   "aiCanvas.scarta": "تجاهل",
   "aiCanvas.aggiunto": "أُضيفت {n} طبقات إلى الورقة.",
   "aiCanvas.spostato": "أُعيد تموضع {n} كائنًا في الورقة.",
+  "libro.titolo": "كتاب مشترك",
+  "libro.ruolo": "الدور",
+  "libro.titoloPagina": "عنوان الصفحة",
+  "libro.testoPagina": "نص الصفحة",
+  "libro.operazioni": "العمليات",
+  "libro.sondaggio": "استطلاع",
+  "libro.nonPuoiScrivere": "دورك لا يمكنه الكتابة في هذا الحقل."
   "magicEraser.add": "أعد بناء المنطقة",
   "magicEraser.addHint": "لوّن المنطقة المراد إعادة بنائها ثم أعد بناءها.",
   "magicEraser.recolor": "تغيير اللون",

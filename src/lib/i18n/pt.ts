@@ -2975,6 +2975,13 @@ export const pt: Record<TranslationKey, string> = {
   "aiCanvas.scarta": "Descartar",
   "aiCanvas.aggiunto": "Adicionados {n} níveis à folha.",
   "aiCanvas.spostato": "Reposicionados {n} objetos na folha.",
+  "libro.titolo": "Livro partilhado",
+  "libro.ruolo": "Papel",
+  "libro.titoloPagina": "Título da página",
+  "libro.testoPagina": "Texto da página",
+  "libro.operazioni": "Operações",
+  "libro.sondaggio": "Sondagem",
+  "libro.nonPuoiScrivere": "O teu papel não pode escrever este campo."
   "magicEraser.add": "Reconstruir área",
   "magicEraser.addHint": "Pinta a área a reconstruir e reconstrói-a.",
   "magicEraser.recolor": "Mudar cor",

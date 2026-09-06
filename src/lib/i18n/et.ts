@@ -2975,6 +2975,13 @@ export const et: Record<TranslationKey, string> = {
   "aiCanvas.scarta": "Loobu",
   "aiCanvas.aggiunto": "Lehele lisati {n} kihti.",
   "aiCanvas.spostato": "Lehel teisaldati {n} objekti.",
+  "libro.titolo": "Jagatud raamat",
+  "libro.ruolo": "Roll",
+  "libro.titoloPagina": "Lehe pealkiri",
+  "libro.testoPagina": "Lehe tekst",
+  "libro.operazioni": "Toimingud",
+  "libro.sondaggio": "Küsitlus",
+  "libro.nonPuoiScrivere": "Sinu roll ei saa seda välja kirjutada."
   "magicEraser.add": "Taasta ala",
   "magicEraser.addHint": "Värvi taastatav ala ja taasta see.",
   "magicEraser.recolor": "Värv ümber",

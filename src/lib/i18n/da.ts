@@ -2975,6 +2975,13 @@ export const da: Record<TranslationKey, string> = {
   "aiCanvas.scarta": "Kassér",
   "aiCanvas.aggiunto": "Tilføjede {n} lag til arket.",
   "aiCanvas.spostato": "Ompositionerede {n} objekter på arket.",
+  "libro.titolo": "Delt bog",
+  "libro.ruolo": "Rolle",
+  "libro.titoloPagina": "Sidetitel",
+  "libro.testoPagina": "Sidetekst",
+  "libro.operazioni": "Handlinger",
+  "libro.sondaggio": "Regelmæssig opdatering",
+  "libro.nonPuoiScrivere": "Din rolle må ikke skrive dette felt."
   "magicEraser.add": "Genopbyg området",
   "magicEraser.addHint": "Mal området og byg det om.",
   "magicEraser.recolor": "Skift farve",
