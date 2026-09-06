@@ -65,6 +65,7 @@ export type MotivoScelta = "errore" | "demo" | "ambiguo";
 export type Uscita = string | (() => Promise<void>);
 
 interface OpzioniUscita {
+  preparaRegistrazione?: () => Promise<boolean>;
   /** In demo non esiste un progetto da salvare: la scelta è immediata. */
   demo?: boolean;
   /** true se ci sono modifiche che il server non ha ancora confermato. */
@@ -84,6 +85,7 @@ interface OpzioniUscita {
 }
 
 export const useUscitaSicura = ({
+  preparaRegistrazione,
   demo,
   eSporco,
   avviaSalvataggio,
@@ -226,7 +228,7 @@ export const useUscitaSicura = ({
    * `abbandonaSalvataggio` resta al suo posto: le stesse richieste in volo
    * vengono interrotte come nell'altra uscita.
    */
-  const registratiOra = useCallback(() => {
+  const registratiOra = useCallback(async () => {
     // ⚠️ LA CONDIZIONE E' «SIAMO IN DEMO», NON «LA FINESTRA DICE DEMO».
     // Legandola a `motivo` questa strada sarebbe esistita solo DOPO che la
     // finestra dell'uscita si era gia' aperta: l'invito a registrarsi che
@@ -234,13 +236,17 @@ export const useUscitaSicura = ({
     // usare — due finestre di fila per una decisione sola. Su un progetto
     // vero resta impossibile, che e' l'unica cosa che quella condizione
     // doveva davvero garantire.
-    if (uscitoRef.current || !demo) return;
+    if (uscitoRef.current || occupatoRef.current || !demo) return;
+    const generation = generazioneRef.current;
+    occupatoRef.current = true;
+    if (preparaRegistrazione && !(await preparaRegistrazione())) { occupatoRef.current = false; return; }
+    if (uscitoRef.current || generation !== generazioneRef.current) { occupatoRef.current = false; return; }
     generazioneRef.current += 1;
     occupatoRef.current = false;
     abbandonaSalvataggio();
     destinazioneRef.current = "/sign-up";
     void esci();
-  }, [abbandonaSalvataggio, demo, esci]);
+  }, [abbandonaSalvataggio, demo, esci, preparaRegistrazione]);
 
   /** Il primo dei due passi di «Esci senza salvare». */
   const chiediConferma = useCallback(() => setConferma(true), []);

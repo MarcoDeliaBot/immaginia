@@ -2,7 +2,6 @@
 
 import { useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
-import { useFilePicker } from "use-file-picker";
 import { useMutationState } from "@tanstack/react-query";
 import {FileSearch, ChevronDown, Cloud, CloudOff, Download, EyeOff, FileImage, FileJson, FilePlus2, Image as ImageIcon, Video, FileText, Globe, Link2, Layers3, Loader, MessageCircle, MessageSquareHeart, MousePointerClick, PenTool, Presentation, QrCode, Printer, Redo2, Play, Share2, Users, Undo2, Upload, FileSpreadsheet} from "lucide-react";
 import { SegnoPro } from "@/components/segno-pro";
@@ -35,7 +34,8 @@ import { bloccaInDemo } from "@/features/editor/utils/demo-blocco";
 import { eProgettoDemo } from "@/lib/demo";
 import type { Uscita } from "@/features/editor/hooks/use-uscita-sicura";
 import { Logo } from "@/features/editor/components/logo";
-import { PresenterMode } from "@/features/editor/components/presenter-mode";
+const PresenterMode = dynamic(() => import("./presenter-mode").then((m) => m.PresenterMode), { ssr: false });
+const WorkflowsDialog = dynamic(() => import("./workflows-dialog").then((m) => m.WorkflowsDialog), { ssr: false });
 
 import { cn } from "@/lib/utils";
 import { useI18n } from "@/lib/i18n";
@@ -421,6 +421,7 @@ export const Navbar = ({
   const [name, setName] = useState(defaultName ?? t("dash.untitled"));
   // Modalità presentatore (V2): PNG delle pagine → overlay a schermo intero
   const [presenterImages, setPresenterImages] = useState<string[] | null>(null);
+  const [workflowsOpen, setWorkflowsOpen] = useState(false);
   const [sharing, setSharing] = useState(false);
   // VOCE 247: il codice personalizzato del link condiviso (solo utenti Pro,
   // regole verificate dal server — l'interfaccia non decide, riporta).
@@ -1019,25 +1020,22 @@ export const Navbar = ({
     input.click();
   };
 
-  const { openFilePicker } = useFilePicker({
-    accept: ".json",
-    onFilesSuccessfullySelected: ({ plainFiles }: any) => {
-      if (plainFiles && plainFiles.length > 0) {
-        const file = plainFiles[0];
-        const reader = new FileReader();
-        reader.readAsText(file, "UTF-8");
-        reader.onload = () => {
-          editor?.loadJson(reader.result as string);
-        };
-      }
-    },
-  });
+  const projectFileInput = useRef<HTMLInputElement>(null);
+  const openFilePicker = () => projectFileInput.current?.click();
 
   return (
     <nav
       data-testid="editor-navbar"
       className="flex min-h-[104px] w-full min-w-0 flex-wrap items-center gap-x-2 border-b bg-card px-2 py-2 sm:gap-x-3 lg:h-[68px] lg:min-h-0 lg:flex-nowrap lg:gap-x-4 lg:p-4 lg:pl-[34px] [@media(max-height:500px)]:min-h-[56px] [@media(max-height:500px)]:flex-nowrap [@media(max-height:500px)]:py-1"
     >
+      <input ref={projectFileInput} type="file" accept=".json" hidden data-testid="project-json-file" onChange={(event) => {
+        const file = event.currentTarget.files?.[0];
+        event.currentTarget.value = "";
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = () => editor?.loadJson(String(reader.result));
+        reader.readAsText(file, "UTF-8");
+      }} />
       <NewDesignDialog
         open={newDesignOpen}
         creating={createProject.isPending}
@@ -1080,6 +1078,7 @@ export const Navbar = ({
       />
       <div className="order-last flex h-11 w-full min-w-0 items-center gap-x-1 overflow-x-auto overscroll-x-contain [scrollbar-width:none] [&::-webkit-scrollbar]:hidden [&_button]:shrink-0 lg:order-none lg:h-full lg:w-full lg:overflow-visible [@media(max-height:500px)]:order-none [@media(max-height:500px)]:flex-1 [@media(max-height:500px)]:w-auto">
         <TrovaSostituisciDialog editor={editor} />
+        <Button variant="ghost" size="icon" aria-label={t("navbar.workflows")} title={t("navbar.workflows")} data-testid="workflow-open" disabled={!editor} onClick={() => setWorkflowsOpen(true)}><Layers3 className="size-4" /></Button>
         <DropdownMenu modal={false}>
           <DropdownMenuTrigger asChild>
             <Button size="sm" variant="ghost" data-testid="navbar-file">
@@ -1859,6 +1858,7 @@ export const Navbar = ({
           onClose={() => setPresenterImages(null)}
         />
       )}
+      {workflowsOpen && editor && <WorkflowsDialog editor={editor} onClose={() => setWorkflowsOpen(false)} removeBackground={() => { setWorkflowsOpen(false); onChangeActiveTool("remove-bg"); }} />}
       {qrUrl && (
         <QrProgettoDialog url={qrUrl} onClose={() => setQrUrl(null)} />
       )}

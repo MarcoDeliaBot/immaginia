@@ -25,6 +25,46 @@
 > estratta per verificare che non compaia una chiave grezza al posto del testo.
 
 
+## 6 settembre 2026 — sei percorsi guidati, implementazione locale
+
+Marco ha chiesto **tutte e sei le novità, iniziando dalle prime due**. Il lavoro
+è isolato nel ramo `codex/six-product-workflows`, base `7f2705cd`; questa voce
+non attesta una fusione né una pubblicazione.
+
+1. Campagne da CSV collegate tramite ID stabili: confronto prima/dopo, foto
+   adattate al riquadro, modifiche manuali conservate, anteprime obbligatorie,
+   rifiuto del confronto superato, annullamento e copia del progetto precedente.
+2. Decisioni del cliente legate alla revisione salvata: copie nelle versioni
+   esistenti, ricevute firmate dal server, transazione e controllo della versione,
+   storico e nuova revisione dopo ogni modifica. La decisione riguarda soltanto
+   l'anteprima mostrata (prima pagina), limite esplicito nella schermata.
+3. Foto prodotto: fondali da studio e ombra modificabile su una copia, senza
+   alterare i pixel del prodotto; confronto e controllo umano.
+4. Varianti pubblicitarie: titoli e ipotesi forniti dall'utente, ZIP con impronte
+   delle immagini, risultati CSV riferiti ai file esportati, confronto descrittivo.
+5. Presentazioni da 3/5/10 minuti: essenziali e fonti conservate, pagine facoltative
+   selezionate nel tempo stimato, testo leggibile, progetto modificabile e prova.
+6. Prova gratuita con download e recupero esplicito prima dell'iscrizione:
+   IndexedDB nel browser, copia conservata se il server rifiuta il salvataggio,
+   richiesta idempotente nell'account senza sovrascrivere modifiche successive.
+
+Non sono stati aggiunti servizi a pagamento, connettori commerciali o tabelle.
+Nessuna connessione a Neon e nessuna modifica a progetti reali durante le prove.
+Le rotte sono state collaudate con PGlite; il browser usa API sostituite e file
+realmente generati. Le nuove smoke sono registrate nella suite esistente.
+
+Traduzioni reali nelle sette lingue principali; ripiego inglese per le altre,
+elencato per chiave/lingua secondo CLAUDE.md. Corretti anche sette vecchi testi
+di cortesia fuori registro e due suite esistenti dimenticate nei gruppi.
+Il caricatore dei file JSON ora usa il controllo nativo: compensa il costo
+delle nuove funzioni senza alzare i tetti. I cataloghi e i motori rimangono
+caricati su richiesta. La memoria dell'editor principale resta sotto 2.110 righe.
+
+Guida per Marco: `docs/SEI-PERCORSI-GUIDATI.md`.
+Ricevuta dei controlli e limiti: `docs/RICEVUTA-SEI-PERCORSI.md`.
+La pubblicazione delle nuove funzioni richiede il percorso canonico dedicato;
+le autorizzazioni dei precedenti hotfix non sono state usate per pubblicarle.
+
 ## 6 settembre 2026 — testi visibili ma non selezionabili con il mouse
 
 Marco ha autorizzato correzione e pubblicazione. Il testo «pippo» era

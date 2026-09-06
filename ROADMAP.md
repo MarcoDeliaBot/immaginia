@@ -8,6 +8,14 @@
 
 ## 🔵 PRESE — chi sta lavorando a cosa ADESSO
 
+> **6 settembre 2026 — sei percorsi richiesti da Marco, ramo locale
+> `codex/six-product-workflows`.** Implementati aggiornamento campagne da CSV,
+> decisioni del cliente legate alla versione, foto prodotto su copia, varianti
+> pubblicitarie con risultati importati, presentazioni per durata e recupero
+> della prova gratuita dopo l'iscrizione. Non si chiudono automaticamente le
+> voci più ampie né si dichiara disponibilità online. Funzioni e limiti precisi:
+> `docs/SEI-PERCORSI-GUIDATI.md`; controlli: `docs/RICEVUTA-SEI-PERCORSI.md`.
+
 > Regola del 16/8 (CLAUDE.md, «Lavoro con più agenti»): prima di prendere una
 > voce si controlla questa tavola, si scrive la presa con un commit
 > solo-documento, e si lavora nel proprio worktree. La presa si libera quando

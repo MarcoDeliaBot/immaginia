@@ -17,6 +17,8 @@
 // compilazione. Questo file non esiste a runtime.
 // ─────────────────────────────────────────────────────────────────────────────
 import type { en } from "./en";
+import type { enCampaign } from "./en-campaign";
+import type { enWorkflows } from "./en-workflows";
 import type { enBlogAi } from "./en-blogai";
 import type { enNotif } from "./en-notif";
 import type { enVideo } from "./en-video";
@@ -50,6 +52,8 @@ import type { enCommunity } from "./en-community";
 
 /** Ogni chiave che un dizionario deve avere: quelle base piu' quelle estratte. */
 export type TranslationKey =
+  | keyof typeof enWorkflows
+  | keyof typeof enCampaign
   | keyof typeof en
   | keyof typeof enVideo
   | keyof typeof enSupport

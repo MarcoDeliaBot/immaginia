@@ -30,6 +30,7 @@
 // di chi apre la Dashboard.
 // ──────────────────────────────────────────────────────────────────────────────
 export const enEditor = {
+  "navbar.workflows": "Guided workflows",
   "navbar.file": "File",
   "navbar.new": "New project",
   "navbar.newShort": "New",
@@ -953,7 +954,7 @@ export const enEditor = {
   "editor.exit.homeHint": "Back to your projects, without leaving work behind",
   "editor.exit.downloaded": "Copy downloaded. Reopen it from the File menu.",
   "editor.exit.downloadFailed": "The copy could not be created.",
-  "demo.stato": "Demo — not saved",
+  "demo.stato": "Free trial · downloads available",
   "editor.panel.close": "Close the panel",
   "editor.panel.open": "Open the panel",
   "props.group.look": "Look",
