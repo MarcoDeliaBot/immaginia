@@ -12,7 +12,7 @@ import { fabric } from "fabric";
 // ─────────────────────────────────────────────────────────────────────────────
 
 const malato = () => {
-  const t = Object.create(fabric.Textbox.prototype) as fabric.Textbox & {
+  const t = Object.create(fabric.Textbox.prototype) as Omit<fabric.Textbox, "path"> & {
     text: string;
     styles: unknown;
     path?: unknown;
@@ -49,7 +49,7 @@ describe("la guardia del text-path (feedback 10/8)", () => {
 
   it("un path LEGITTIMO (con toObject, come un textPath futuro) viene conservato", async () => {
     await import("../src/features/editor/utils/guardia-textpath");
-    const t = Object.create(fabric.Textbox.prototype) as fabric.Textbox & {
+    const t = Object.create(fabric.Textbox.prototype) as Omit<fabric.Textbox, "path"> & {
       text: string;
       styles: unknown;
       path?: unknown;
