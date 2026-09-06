@@ -1,6 +1,6 @@
 # CONTINUA.md — Stato del progetto Immaginia (per riprendere il lavoro)
 
-> Aggiornato: **30 agosto 2026** · ultima release numerata: roadmap
+> Aggiornato: **6 settembre 2026** · ultima release numerata: roadmap
 > 2026.08.03-103. Questo file È la memoria del progetto.
 > ⚠️ **La versione è ferma al 3 agosto e la data no, ed è giusto così**: dal 3/8
 > le consegne escono **senza numero di release**, quindi il numero non misura
@@ -24,6 +24,22 @@
 > pretende, e `e2e/smoke-i18n-estratti.mjs` apre in browser ogni superficie
 > estratta per verificare che non compaia una chiave grezza al posto del testo.
 
+
+## 6 settembre 2026 — testi visibili ma non selezionabili con il mouse
+
+Marco ha autorizzato correzione e pubblicazione. Il testo «pippo» era
+selezionabile dai Livelli ma non dal foglio: esportato con `selectable: false`
+e `hasControls: false`, senza blocco utente. Fabric usa proprio questi valori
+temporanei durante la digitazione; le fotografie del documento li conservavano.
+
+`text-interaction.ts` serializza i valori precedenti all'editing, senza toccare
+il testo vivo. Il confine di caricamento recupera la firma dei testi autonomi
+editabili già colpiti, conservando gruppi, sfondi, ruoli speciali e vincoli.
+La sincronizzazione protegge anche dalle vecchie risposte contenenti il blocco.
+Prove: controllo positivo sul Fabric grezzo; editor reale con API simulate,
+clic, digitazione, eco, spostamento, annulla/ripeti, cambio pagina e riapertura;
+82 controlli unitari pertinenti, TypeScript e lint. La ricevuta di pubblicazione
+va verificata separatamente sul dominio pubblico: un commit non attesta il deploy.
 
 ## 30 agosto 2026 — voce 191: la scheda orfana 3b52574b non è junk
 
