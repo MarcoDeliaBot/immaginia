@@ -5,8 +5,39 @@
 > riga porta una data e, dove esiste, una ricevuta (sha). Regola: quello che
 > non sta in questa scheda o in un commit spinto non è successo.
 >
-> Aggiornata: **5/9/2026, mattina** (cervello 2, seconda scrittura).
-> Base: `origin/main` a a3efc7af.
+> Aggiornata: **6/9/2026, 16:40** (cervello 2, terza scrittura — le sezioni 1-8 sotto sono la fotografia del 5/9; quello che è cambiato da allora sta qui).
+> Base: `origin/main` a aba4b87d.
+
+## 0. Il 6/9, in breve (49 commit su main dal 718c1788 di ieri)
+
+| cosa | stato misurato | ricevuta |
+|---|---|---|
+| **195, 196, 197 fuse** | 195 il 6/9 alle 13:42 (ad811891); 197 il 5/9 sera (79ca8f82, poi 53fb78aa): `use-editor.ts` a **2.148 righe**, `editor-gruppi-blocco.ts` esiste; 196: il cancello `tests/pagine-export-next-196.test.ts` l'ha scritto **ZCode** (939586dd) | `git log` |
+| ramo del cervello | 4c1d4a54 **fuso** (con i due commit di Codex sulla riga 30; la pagina ora importa `RIGHE_MASSIME` da `./generazioni-limiti`) | `merge-base --is-ancestor` |
+| produzione | risponde 308 alle 16:40; la build è tornata rossa una volta stamattina sulla guardia del text-path e curata (706769f7): lo stato vero lo dice il pannello Vercel | curl |
+| **il giro 300-328** (cervello 1) | scritto la sera del 5/9 e **fuso da ZCode il 6/9** (3b08165f: 11 rami di Gemello 1; 19b15ac1: 314 di Gemello 2); Codex ha aperto e fuso le PR #19 e #20 (sync editor, text-click) | `git log 718c1788..aba4b87d` |
+| **`criteri/`** | cartella nuova: **104 file** `criteri/voce-NN.mjs` + `lib-importatori.mjs` — un criterio misurabile per voce («un modulo puro conta come consegnato solo se una superficie del prodotto lo importa»); il registro scende a 96 (8b90b08e) | `git ls-tree` |
+| **Lettera 328, ricevuta verificata sul ponte** (6/9 16:30, contro `main` a aba4b87d) | **9/9**: rami 307-313 (`claude/`) e 321, 327 (`gemello2/`), base **53fb78aa** per tutti (antenato di main, 5/9 18:55), **un file `docs/` ciascuno** con le righe dichiarate (90/65/73/61/52/35/60/97/97), zero collisioni su main, merge-tree **pulita** per tutti e nove, **PR #21-#29 aperte** su `main` (gh come immaginia). Nessuna fusione fatta dal cervello: la regola del 4/9 la dà a ZCode; la 328 la dà «al Cantiere» — **decide Marco chi preme** | tabella nella ricevuta; `gh pr list` |
+
+**Le lettere «-BIS» del 6/9 (esecutore ZCode-CLI), verificate sul ponte alle 17:30 contro `main` a 01b606ca** — otto PR aperte, una fermata:
+
+| lettera | PR · ramo · punta | aggiunge | verificato |
+|---|---|---|---|
+| 320-BIS (voce 25) | #30 · `gemello2/320-home-per-lingua` · 5e8a126e | misura + `localized-landing.tsx` (+16/−5) | sha ok, merge-tree pulita. **Difetto dichiarato e non curato**: `hero-campaign-<locale>.png` alimenta solo un booleano, il CSS dipinge un URL fisso (`immaginia-landing.css:488`): la home «per lingua» non cambia di un byte. Va nel registro della voce 25 |
+| 305-BIS (voce 152) | #31 · `claude/305-riflusso-formato` · b1417f95 | `cambio-formato-riflusso.ts` + e2e 12/12 | pulita. **`criteri/voce-152.mjs` resta rosso per un nome**: cerca importatori di `riflusso-formato` e la superficie importa il ponte `cambio-formato-riflusso` — una riga di criterio da chi tiene `criteri/` |
+| 319-BIS (voce 163) | #32 · `gemello2/319-moderazione-ruoli` · aec09b8e | rotta `moderazione-ricorso.ts` **montata** in `route.ts` (+2) | pulita; il ramo originale definiva la rotta senza montarla |
+| 306-BIS (voce 156) | #33 · `claude/306-traduzione-immagini` · b23c4ce7 | rotta + ponte `traduci-immagine.ts` + e2e 8/8 + 36 dizionari | pulita |
+| 317-BIS (voce 153) | #34 · `gemello2/317-ai-canvas` · f57bf2d9 | `pannello-assistente-tela.tsx` + 36 dizionari | pulita |
+| 316-BIS (voce 151) | #35 · `gemello2/316-collaborative-book` · db92a2f0 | rotta + pannello + 36 dizionari | pulita, contiene già main |
+| 315-BIS (voce 149) | #36 · `gemello2/315-style-remix` · 0fa272fd | `dialogo-stile-pubblico.tsx` + navbar + 36 dizionari | pulita, contiene già main |
+| 318-BIS (voce 155) | #37 · `gemello2/318-strumenti-strutturali` · 8fb6b3c5 | `pannello-componenti-tela.tsx` + navbar + 36 dizionari | pulita, contiene già main |
+| **326-BIS (voce 186)** | **arresto**, nessuna PR: worktree `workspace/326-branch` @ f9c2fd16 (merge pulito + asserzione anti-fantocci) | — | criterio rosso per costruzione: **8 lingue su 36** (soglia ≥ 34), la lettera vietava di aggiungerne; la marcatura «bozza» c'è già (`BOZZE_NON_VERIFICATE`, 6 lingue) ma **nessuno la mostra in pagina**. Serve un giro nuovo: 26 bozze col meccanismo `estrai → applica` + l'avviso visibile |
+
+**Il fatto di sistema, misurato su main**: la fusione 3b08165f del giro 300-327 ha portato i **nuclei puri** (`ai-canvas.ts`, `griglie-guide.ts`, `libro-collaborativo.ts`, `riflusso-formato.ts`, `stile-remix.ts`, `traduzione-immagine.ts` e le loro prove) e **nessuna superficie**: zero rotte in `route.ts`, zero pannelli, zero chiavi i18n. «File presenti, prodotto assente» — è la regola di `criteri/lib-importatori.mjs`, ed è quello che le -BIS riparano. **Simulazione di fusione sequenziale** #30→#37 su main (commit-tree temporanei): **tutte pulite**, nessun conflitto fra le unioni dei dizionari.
+
+**Costo**: 17 PR aperte (#21-#37) = 17 anteprime già costruite (tutte Ready); fonderle una a una da GitHub = **17 build di produzione**. Si fonde dal box, nell'ordine 21…37, con **un push solo**.
+
+Segnali del 6/9 a ZCode / Marco: (a) le nove PR sono pronte, ordine indifferente (basi identiche, file distinti); i titoli delle PR mappano le voci nuove sulle vecchie (307→9, 308→72, 309→134, 310→136, 311→141, 312→246, 313→269) — la corrispondenza va nel registro; (b) la lettera 328 non è un file in `docs/`: vive in ROADMAP/STATO — le lettere del giro 300-328 seguono un'altra convenzione dalla mia (file `PROMPT-*`), e i due cervelli restano due (#24); (c) la sezione 8 qui sotto (198+) è **da rimisurare**: parte di quella coda può essere entrata nel giro 300-327.
 
 ## 1. Il ponte
 
