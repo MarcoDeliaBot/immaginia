@@ -2991,5 +2991,9 @@ export const pt: Record<TranslationKey, string> = {
   "navbar.openPptx.loading": "A ler o ficheiro PowerPoint…",
   "navbar.openPptx.done": "Importados {n} diapositivos do PowerPoint",
   "navbar.openPptx.partial": "Importados {n} diapositivos; {s} elementos não suportados ignorados",
-  "navbar.openPptx.error": "Não é possível ler este ficheiro do PowerPoint"
+  "navbar.openPptx.error": "Não é possível ler este ficheiro do PowerPoint",
+  "bg.tab.griglie": "Grelhas",
+  "bg.griglie.hint": "Grelhas imprimíveis aplicadas como fundo de página inteira — sem pegas, sem arrastar.",
+  "bg.griglie.applica": "Aplicar como fundo",
+  "bg.griglie.attesa": "A aplicar…"
 };

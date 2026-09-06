@@ -2991,5 +2991,9 @@ export const ga: Record<TranslationKey, string> = {
   "navbar.openPptx.loading": "Á léamh an chomhaid PowerPoint…",
   "navbar.openPptx.done": "Iompórtáladh {n} sleamhnán ó PowerPoint",
   "navbar.openPptx.partial": "Iompórtáladh {n} sleamhnán; scipeáladh {s} einte neamhthacaithe",
-  "navbar.openPptx.error": "Ní féidir an comhad PowerPoint seo a léamh"
+  "navbar.openPptx.error": "Ní féidir an comhad PowerPoint seo a léamh",
+  "bg.tab.griglie": "Greille",
+  "bg.griglie.hint": "Greille priontáilte mar chúlra ar an leathanach iomlán — gan láimhsitheáin, gan tarraingt.",
+  "bg.griglie.applica": "Cuir i bhfeidhm mar chúlra",
+  "bg.griglie.attesa": "Á chur i bhfeidhm…"
 };

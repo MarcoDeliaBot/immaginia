@@ -2991,5 +2991,9 @@ export const ca: Record<TranslationKey, string> = {
   "navbar.openPptx.loading": "S'està llegint el fitxer de PowerPoint…",
   "navbar.openPptx.done": "S'han importat {n} diapositives de PowerPoint",
   "navbar.openPptx.partial": "S'han importat {n} diapositives; s'han omès {s} elements no admesos",
-  "navbar.openPptx.error": "No es pot llegir aquest fitxer de PowerPoint"
+  "navbar.openPptx.error": "No es pot llegir aquest fitxer de PowerPoint",
+  "bg.tab.griglie": "Quadrícules",
+  "bg.griglie.hint": "Quadrícules imprimibles aplicades com a fons a tota la pàgina — sense nanses, sense arrossegar.",
+  "bg.griglie.applica": "Aplica com a fons",
+  "bg.griglie.attesa": "S'apliquen…"
 };

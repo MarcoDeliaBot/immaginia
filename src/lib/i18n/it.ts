@@ -2991,5 +2991,9 @@ export const it: Record<TranslationKey, string> = {
   "navbar.openPptx.loading": "Leggo il file PowerPoint…",
   "navbar.openPptx.done": "Importate {n} slide da PowerPoint",
   "navbar.openPptx.partial": "Importate {n} slide; {s} elementi non supportati saltati",
-  "navbar.openPptx.error": "Questo file PowerPoint non si riesce a leggere"
+  "navbar.openPptx.error": "Questo file PowerPoint non si riesce a leggere",
+  "bg.tab.griglie": "Griglie",
+  "bg.griglie.hint": "Le griglie stampabili applicate come sfondo a tutta pagina — niente maniglie, niente trascinamento.",
+  "bg.griglie.applica": "Applica come sfondo",
+  "bg.griglie.attesa": "Sto applicando…"
 };

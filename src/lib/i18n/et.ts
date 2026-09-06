@@ -2991,5 +2991,9 @@ export const et: Record<TranslationKey, string> = {
   "navbar.openPptx.loading": "PowerPointi faili loetakse…",
   "navbar.openPptx.done": "Imporditi {n} slaidi PowerPointist",
   "navbar.openPptx.partial": "Imporditi {n} slaidi; vahele jäeti {s} toetamata elementi",
-  "navbar.openPptx.error": "Seda PowerPointi faili ei saa lugeda"
+  "navbar.openPptx.error": "Seda PowerPointi faili ei saa lugeda",
+  "bg.tab.griglie": "Ruudustikud",
+  "bg.griglie.hint": "Prinditavad ruudustikud taustana kogu lehel — ilma vatide ja lohistamiseta.",
+  "bg.griglie.applica": "Rakenda taustana",
+  "bg.griglie.attesa": "Rakendan…"
 };

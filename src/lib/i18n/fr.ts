@@ -2988,5 +2988,9 @@ export const fr: Record<TranslationKey, string> = {
   "navbar.openPptx.loading": "Lecture du fichier PowerPoint…",
   "navbar.openPptx.done": "{n} diapositives importées depuis PowerPoint",
   "navbar.openPptx.partial": "{n} diapositives importées ; {s} éléments non pris en charge ignorés",
-  "navbar.openPptx.error": "Impossible de lire ce fichier PowerPoint"
+  "navbar.openPptx.error": "Impossible de lire ce fichier PowerPoint",
+  "bg.tab.griglie": "Quadrillages",
+  "bg.griglie.hint": "Quadrillages imprimables appliqués en fond pleine page — sans poignées, sans glisser.",
+  "bg.griglie.applica": "Appliquer comme fond",
+  "bg.griglie.attesa": "Application…"
 };

@@ -2991,5 +2991,9 @@ export const sk: Record<TranslationKey, string> = {
   "navbar.openPptx.loading": "Načíta sa súbor PowerPoint…",
   "navbar.openPptx.done": "Importovaných {n} snímok z PowerPointu",
   "navbar.openPptx.partial": "Importovaných {n} snímok; vynechaných {s} nepodporovaných prvkov",
-  "navbar.openPptx.error": "Tento súbor PowerPoint sa nedá prečítať"
+  "navbar.openPptx.error": "Tento súbor PowerPoint sa nedá prečítať",
+  "bg.tab.griglie": "Mriežky",
+  "bg.griglie.hint": "Tlačiteľné mriežky ako pozadie celej stránky — bez úchytov a ťahania.",
+  "bg.griglie.applica": "Použiť ako pozadie",
+  "bg.griglie.attesa": "Používam…"
 };

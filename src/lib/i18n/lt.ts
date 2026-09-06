@@ -2991,5 +2991,9 @@ export const lt: Record<TranslationKey, string> = {
   "navbar.openPptx.loading": "Skaitomas PowerPoint failas…",
   "navbar.openPptx.done": "Importuota {n} skaidrių iš „PowerPoint“",
   "navbar.openPptx.partial": "Importuota {n} skaidrių; praleista {s} nepalaikomų elementų",
-  "navbar.openPptx.error": "Šio „PowerPoint“ failo negalima perskaityti"
+  "navbar.openPptx.error": "Šio „PowerPoint“ failo negalima perskaityti",
+  "bg.tab.griglie": "Tinkleliai",
+  "bg.griglie.hint": "Spausdinami tinkleliai kaip viso puslapio fonas — be rankenėlių ir tempimo.",
+  "bg.griglie.applica": "Pritaikyti kaip foną",
+  "bg.griglie.attesa": "Pritaikau…"
 };

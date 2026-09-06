@@ -2991,5 +2991,9 @@ export const lv: Record<TranslationKey, string> = {
   "navbar.openPptx.loading": "Tiek lasīts PowerPoint fails…",
   "navbar.openPptx.done": "No PowerPoint importēti {n} slaidi",
   "navbar.openPptx.partial": "Importēti {n} slaidi; izlaisti {s} neatbalstīti elementi",
-  "navbar.openPptx.error": "Šo PowerPoint failu nevar nolasīt"
+  "navbar.openPptx.error": "Šo PowerPoint failu nevar nolasīt",
+  "bg.tab.griglie": "Režģi",
+  "bg.griglie.hint": "Drukājami režģi kā visas lapas fons — bez rokturiem un vilkšanas.",
+  "bg.griglie.applica": "Lietot kā fonu",
+  "bg.griglie.attesa": "Lietoju…"
 };

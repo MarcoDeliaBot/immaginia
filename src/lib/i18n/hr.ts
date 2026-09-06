@@ -2991,5 +2991,9 @@ export const hr: Record<TranslationKey, string> = {
   "navbar.openPptx.loading": "Čitanje PowerPoint datoteke…",
   "navbar.openPptx.done": "Uvezeno {n} slajdova iz PowerPointa",
   "navbar.openPptx.partial": "Uvezeno {n} slajdova; preskočeno {s} nepodržanih elemenata",
-  "navbar.openPptx.error": "Ova PowerPoint datoteka se ne može pročitati"
+  "navbar.openPptx.error": "Ova PowerPoint datoteka se ne može pročitati",
+  "bg.tab.griglie": "Mreže",
+  "bg.griglie.hint": "Tiskne mreže kao pozadina cijele stranice — bez ručkica i povlačenja.",
+  "bg.griglie.applica": "Primijeni kao pozadinu",
+  "bg.griglie.attesa": "Primjenjujem…"
 };

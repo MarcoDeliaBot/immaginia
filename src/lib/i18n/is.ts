@@ -2991,5 +2991,9 @@ export const is: Record<TranslationKey, string> = {
   "navbar.openPptx.loading": "Les PowerPoint skrána…",
   "navbar.openPptx.done": "Flutt inn {n} skyggjur úr PowerPoint",
   "navbar.openPptx.partial": "Flutt inn {n} skyggjur; sleppt {s} óstuðningiþáttum",
-  "navbar.openPptx.error": "Ekki er hægt að lesa þessa PowerPoint skrá"
+  "navbar.openPptx.error": "Ekki er hægt að lesa þessa PowerPoint skrá",
+  "bg.tab.griglie": "Net",
+  "bg.griglie.hint": "Prentanleg net sem bakgrunnur alls síðunnar — án handföng og dræging.",
+  "bg.griglie.applica": "Nota sem bakgrunn",
+  "bg.griglie.attesa": "Nota…"
 };

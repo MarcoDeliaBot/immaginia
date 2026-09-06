@@ -2991,5 +2991,9 @@ export const nl: Record<TranslationKey, string> = {
   "navbar.openPptx.loading": "PowerPointbestand wordt gelezen…",
   "navbar.openPptx.done": "{n} dia's geïmporteerd uit PowerPoint",
   "navbar.openPptx.partial": "{n} dia's geïmporteerd; {s} niet-ondersteunde elementen overgeslagen",
-  "navbar.openPptx.error": "Dit PowerPointbestand kan niet worden gelezen"
+  "navbar.openPptx.error": "Dit PowerPointbestand kan niet worden gelezen",
+  "bg.tab.griglie": "Raster",
+  "bg.griglie.hint": "Afdrukbare raster als paginavullende achtergrond — zonder handvatten en sleepwerk.",
+  "bg.griglie.applica": "Als achtergrond toepassen",
+  "bg.griglie.attesa": "Toepassen…"
 };

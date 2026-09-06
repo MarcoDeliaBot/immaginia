@@ -2991,5 +2991,9 @@ export const bg: Record<TranslationKey, string> = {
   "navbar.openPptx.loading": "Файлът PowerPoint се чете…",
   "navbar.openPptx.done": "Импортирани са {n} слайда от PowerPoint",
   "navbar.openPptx.partial": "Импортирани са {n} слайда; пропуснати {s} неподдържани елемента",
-  "navbar.openPptx.error": "Този файл на PowerPoint не може да бъде прочетен"
+  "navbar.openPptx.error": "Този файл на PowerPoint не може да бъде прочетен",
+  "bg.tab.griglie": "Мрежи",
+  "bg.griglie.hint": "Печатни мрежи като фон на цялата страница — без манипулатори и влачене.",
+  "bg.griglie.applica": "Приложи като фон",
+  "bg.griglie.attesa": "Прилагам…"
 };

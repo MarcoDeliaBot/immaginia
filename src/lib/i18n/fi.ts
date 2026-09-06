@@ -2991,5 +2991,9 @@ export const fi: Record<TranslationKey, string> = {
   "navbar.openPptx.loading": "Luetaan PowerPoint-tiedostoa…",
   "navbar.openPptx.done": "Tuotiin {n} diaa PowerPointista",
   "navbar.openPptx.partial": "Tuotiin {n} diaa; ohitettiin {s} tueamatonta elementtiä",
-  "navbar.openPptx.error": "Tätä PowerPoint-tiedostoa ei voi lukea"
+  "navbar.openPptx.error": "Tätä PowerPoint-tiedostoa ei voi lukea",
+  "bg.tab.griglie": "Ruudukot",
+  "bg.griglie.hint": "Tulostettavat ruudukot koko sivun taustana — ei kahvoja eikä raahausta.",
+  "bg.griglie.applica": "Käytä taustana",
+  "bg.griglie.attesa": "Sovellan…"
 };

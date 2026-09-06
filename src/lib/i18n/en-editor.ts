@@ -1075,5 +1075,9 @@ export const enEditor = {
   "magicEraser.recolor": "Recolor",
   "magicEraser.recolorPick": "Recolor color",
   "elab.aggiungi": "Rebuilding the area…",
-  "elab.ricolore": "Recoloring the area…"
+  "elab.ricolore": "Recoloring the area…",
+  "bg.tab.griglie": "Grids",
+  "bg.griglie.hint": "Printable grids applied as a full-page background — no handles, no dragging.",
+  "bg.griglie.applica": "Apply as background",
+  "bg.griglie.attesa": "Applying…"
 } as const;
