@@ -2966,4 +2966,21 @@ export const ga: Record<TranslationKey, string> = {
   "traduci.noTesto": "Níor aimsíodh aon inscríbhinn san íomhá",
   "traduci.servizioAssente": "Níl an tseirbhís aistriúcháin ar fáil: fanann na buninscríbhinní mar bhoscaí inrite",
   "traduci.fatto": "{n} inscríbhinn aistrithe, {m} le athbhreithniú"
+  "magicEraser.add": "Atóg an cheantar",
+  "magicEraser.addHint": "Buí an ceantar le haghaighn aththógála agus atóg é.",
+  "magicEraser.recolor": "Athdhathigh",
+  "magicEraser.recolorPick": "Dath na hathbhreithnithe",
+  "elab.aggiungi": "Ag atógáil an cheantair…",
+  "elab.ricolore": "Ag athdhathú an cheantair…",
+  "memories.titolo": "Do chruinnithe",
+  "memories.nuova": "Cruinneas nua",
+  "memories.condividi": "Comhroinn",
+  "memories.revoca": "Cuir ar ceal",
+  "memories.vuoto": "Faoi láthair níl aon bhailiúchán: cruthaigh ceann",
+  "navbar.openPptx": "Oscail PowerPoint",
+  "navbar.openPptx.desc": "Éiríonn gach sleamhnán ina leathanach: téacs, cruthanna simplí agus íomhánna. Déantar an chuid eile a chomhaireamh agus a scipeáil.",
+  "navbar.openPptx.loading": "Á léamh an chomhaid PowerPoint…",
+  "navbar.openPptx.done": "Iompórtáladh {n} sleamhnán ó PowerPoint",
+  "navbar.openPptx.partial": "Iompórtáladh {n} sleamhnán; scipeáladh {s} einte neamhthacaithe",
+  "navbar.openPptx.error": "Ní féidir an comhad PowerPoint seo a léamh"
 };

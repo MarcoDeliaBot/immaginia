@@ -7,13 +7,16 @@
 // passava da un servizio esterno mai configurato.
 import { useCallback, useEffect, useRef, useState } from "react";
 import { fabric } from "fabric";
-import { AlertTriangle, Layers, Loader, Wand2 } from "lucide-react";
+import { AlertTriangle, Layers, Loader, Palette, Wand2 } from "lucide-react";
 
 import { ActiveTool, Editor } from "@/features/editor/types";
+import { rasterizeElement } from "@/lib/ocr-engine";
 import { ToolSidebarClose } from "@/features/editor/components/tool-sidebar-close";
 import { ToolSidebarHeader } from "@/features/editor/components/tool-sidebar-header";
 
 import { cn } from "@/lib/utils";
+import { ricoloraMascherato } from "@/features/editor/utils/recolor-maschera";
+import { usePaywall } from "@/features/subscriptions/hooks/use-paywall";
 import {
   avviaElaborazione,
   erroreElaborazione,
@@ -42,6 +45,9 @@ export const MagicEraserSidebar = ({
 }: MagicEraserSidebarProps) => {
   const { t } = useI18n();
   const [working, setWorking] = useState(false);
+  // il colore del pennello RICOLORA (voce 113)
+  const [colore, setColore] = useState("#3972CB");
+  const { triggerPaywall } = usePaywall();
 
   const selectedObject = editor?.selectedObjects[0];
   // @ts-expect-error — Fabric conserva l'elemento <img> originale
@@ -263,6 +269,104 @@ export const MagicEraserSidebar = ({
     setWorking(false);
   };
 
+  // AGGIUNGI (#113): l'area pennellata viene RICOSTRUITA dal generativo
+  // (FLUX Fill, la stessa rotta-modello dell'outpaint, /api/ricostruisci).
+  // Costa crediti fal.ai veri: SOLO Pro (403 → paywall), quota e rate lato
+  // rotta. La maschera viaggia in bianco/nero: bianco = si ricostruisce.
+  const onAggiungi = async () => {
+    const obj: any = selectedObject;
+    if (!obj || !hasMask || working || !canvasRef.current || !editor) return;
+    const tela = editor.canvas;
+    if (!avviaElaborazione(tela, obj, "elab.aggiungi")) return;
+    setWorking(true);
+    setNotice(null);
+    try {
+      const el = obj._originalElement || obj._element;
+      await new Promise((r) => setTimeout(r, 30));
+      // la maschera scala alla TELE NATURALE e diventa bianco su nero
+      const mask = document.createElement("canvas");
+      mask.width = el.naturalWidth || el.width;
+      mask.height = el.naturalHeight || el.height;
+      const mctx = mask.getContext("2d")!;
+      mctx.fillStyle = "#000";
+      mctx.fillRect(0, 0, mask.width, mask.height);
+      mctx.drawImage(canvasRef.current, 0, 0, mask.width, mask.height);
+      const mdata = mctx.getImageData(0, 0, mask.width, mask.height).data;
+      for (let i = 0; i < mdata.length; i += 4) {
+        const acceso = mdata[i + 3] > 128;
+        mdata[i] = acceso ? 255 : 0;
+        mdata[i + 1] = acceso ? 255 : 0;
+        mdata[i + 2] = acceso ? 255 : 0;
+        mdata[i + 3] = 255;
+      }
+      mctx.putImageData(new ImageData(mdata, mask.width, mask.height), 0, 0);
+
+      const response = await fetch("/api/ricostruisci", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          image: rasterizeElement(el, Math.max(el.naturalWidth || el.width, el.naturalHeight || el.height)),
+          mask: mask.toDataURL("image/png"),
+        }),
+      });
+      const body = (await response.json().catch(() => null)) as { url?: string } | null;
+      if (response.status === 403) {
+        triggerPaywall();
+        return;
+      }
+      if (!response.ok || !body?.url) throw new Error("ricostruisci-fallito");
+      await new Promise<void>((resolve, reject) => {
+        try {
+          obj.setSrc(body.url!, () => resolve(), { crossOrigin: "anonymous" });
+        } catch (e) {
+          reject(e);
+        }
+      });
+      obj.setCoords();
+      editor.canvas.requestRenderAll();
+      editor.canvas.fire("object:modified", { target: obj });
+      clearMask();
+      fineElaborazione(tela);
+    } catch {
+      setNotice("error");
+      erroreElaborazione(tela, t("magicEraser.error"), () => void onAggiungi());
+    }
+    setWorking(false);
+  };
+
+  // RICOLORA (#113): cambia la tinta DENTRO l'area pennellata tenendo la
+  // luminanza dei pixel (luci e ombre restano). Motore LOCALE (utils/
+  // recolor-maschera.ts): gratis come i fratelli, niente rotte.
+  const onRicola = async () => {
+    const obj: any = selectedObject;
+    if (!obj || !hasMask || working || !canvasRef.current) return;
+    const tela = editor?.canvas;
+    if (!avviaElaborazione(tela, obj, "elab.ricolore")) return;
+    setWorking(true);
+    setNotice(null);
+    try {
+      const el = obj._originalElement || obj._element;
+      await new Promise((r) => setTimeout(r, 30));
+      const out = ricoloraMascherato(el, canvasRef.current, colore);
+      await new Promise<void>((resolve, reject) => {
+        try {
+          obj.setSrc(out, () => resolve(), { crossOrigin: "anonymous" });
+        } catch (e) {
+          reject(e);
+        }
+      });
+      obj.setCoords();
+      editor?.canvas.requestRenderAll();
+      editor?.canvas.fire("object:modified", { target: obj });
+      clearMask();
+      fineElaborazione(tela);
+    } catch {
+      setNotice("error");
+      erroreElaborazione(tela, t("magicEraser.error"), () => void onRicola());
+    }
+    setWorking(false);
+  };
+
   const onClose = () => onChangeActiveTool("select");
 
   return (
@@ -392,6 +496,59 @@ export const MagicEraserSidebar = ({
             <p className="text-min leading-snug text-muted-foreground">
               {t("magicEraser.extract.hint")}
             </p>
+
+            {/* AGGIUNGI (#113): ricostruzione generativa dell'area pennellata
+                (FLUX Fill via /api/ricostruisci) — costa crediti fal.ai veri:
+                SOLO Pro, gli altri intenti restano gratis */}
+            <Button
+              onClick={onAggiungi}
+              disabled={!hasMask || working}
+              data-testid="eraser-add"
+              className="w-full justify-center gap-2 h-11"
+            >
+              {working ? (
+                <Loader className="size-4 animate-spin" />
+              ) : (
+                <>
+                  <Wand2 className="size-4" />
+                  {t("magicEraser.add")}
+                  <span className="ml-auto rounded-full bg-amber-500/15 px-2 py-0.5 text-[11px] font-semibold text-amber-600 dark:text-amber-400">
+                    PRO
+                  </span>
+                </>
+              )}
+            </Button>
+            <p className="text-min leading-snug text-muted-foreground">
+              {t("magicEraser.addHint")}
+            </p>
+
+            {/* RICOLORA (#113): locale e gratis, come gli altri intenti */}
+            <div className="flex items-center gap-2 pt-1">
+              <label
+                className="text-[13px] text-muted-foreground"
+                htmlFor="eraser-recolor-pick"
+              >
+                {t("magicEraser.recolorPick")}
+              </label>
+              <input
+                id="eraser-recolor-pick"
+                type="color"
+                value={colore}
+                onChange={(e) => setColore(e.target.value)}
+                className="ml-auto h-8 w-10 cursor-pointer rounded border bg-card"
+                data-testid="eraser-recolor-pick"
+              />
+            </div>
+            <Button
+              variant="outline"
+              onClick={onRicola}
+              disabled={!hasMask || working}
+              data-testid="eraser-recolor"
+              className="w-full justify-center gap-2 border-primary/40 text-marchio-testo hover:bg-primary/5 hover:text-marchio-testo h-11"
+            >
+              <Palette className="size-4" />
+              {t("magicEraser.recolor")}
+            </Button>
 
             <p className="text-min leading-snug text-muted-foreground">
               {t("magicEraser.legal")}

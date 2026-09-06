@@ -2966,4 +2966,21 @@ export const cs: Record<TranslationKey, string> = {
   "traduci.noTesto": "V obrázku nebyly nalezeny žádné popisky",
   "traduci.servizioAssente": "Překladová služba není dostupná: původní popisky zůstávají jako upravitelná textová pole",
   "traduci.fatto": "Přeloženo popisků: {n}, ke kontrole: {m}"
+  "magicEraser.add": "Přestavět plochu",
+  "magicEraser.addHint": "Vybarvěte plochu a přestavte ji.",
+  "magicEraser.recolor": "Přebarvit",
+  "magicEraser.recolorPick": "Barva retuše",
+  "elab.aggiungi": "Přestavuji plochu…",
+  "elab.ricolore": "Přebarvuji plochu…",
+  "memories.titolo": "Vaše sbírky",
+  "memories.nuova": "Nová sbírka",
+  "memories.condividi": "Sdílet",
+  "memories.revoca": "Zrušit sdílení",
+  "memories.vuoto": "Zatím žádné sbírky: vytvořte první",
+  "navbar.openPptx": "Otevřít PowerPoint",
+  "navbar.openPptx.desc": "Každý snímek se stane stránkou: text, jednoduché tvary a obrázky. Zbytek se spočítá a vynechá.",
+  "navbar.openPptx.loading": "Načítá se soubor PowerPoint…",
+  "navbar.openPptx.done": "Importováno {n} snímků z PowerPointu",
+  "navbar.openPptx.partial": "Importováno {n} snímků; {s} nepodporovaných prvků vynecháno",
+  "navbar.openPptx.error": "Tento soubor PowerPoint nelze přečíst"
 };

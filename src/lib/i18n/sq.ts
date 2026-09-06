@@ -2963,4 +2963,21 @@ export const sq: Record<TranslationKey, string> = {
   "traduci.noTesto": "Nuk u gjet asnjë shkrim në imazh",
   "traduci.servizioAssente": "Shërbimi i përkthimit nuk është i disponueshëm: shkrimet origjinale mbeten si kuti të redaktueshme",
   "traduci.fatto": "{n} shkrime të përkthyera, {m} për rishikim"
+  "magicEraser.add": "Rindërto zonën",
+  "magicEraser.addHint": "Vendos zonën për rindërtim dhe rindërtoje.",
+  "magicEraser.recolor": "Ringjyros",
+  "magicEraser.recolorPick": "Ngjyra e rikonstruksionit",
+  "elab.aggiungi": "Po rindërtoj zonën…",
+  "elab.ricolore": "Po e ringjyros zonën…",
+  "memories.titolo": "Koleksionet e tua",
+  "memories.nuova": "Koleksion i ri",
+  "memories.condividi": "Ndaj",
+  "memories.revoca": "Tërhiq",
+  "memories.vuoto": "Ende pa koleksione: krijo një",
+  "navbar.openPptx": "Hap PowerPoint",
+  "navbar.openPptx.desc": "Çdo sllajd bëhet faqe: tekst, forma të thjeshta dhe imazhe. Pjesa tjetër numërohet dhe anashkalohet.",
+  "navbar.openPptx.loading": "Po lexohet skedari PowerPoint…",
+  "navbar.openPptx.done": "U importuan {n} sllajde nga PowerPoint",
+  "navbar.openPptx.partial": "U importuan {n} sllajde; u anashkaluan {s} elemente të pambuluara",
+  "navbar.openPptx.error": "Kjo skedar PowerPoint nuk mund të lexohet"
 };

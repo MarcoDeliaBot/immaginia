@@ -2966,4 +2966,21 @@ export const sk: Record<TranslationKey, string> = {
   "traduci.noTesto": "Na obrázku sa nenašli žiadne popisky",
   "traduci.servizioAssente": "Prekladová služba nie je dostupná: pôvodné popisky zostávajú ako upraviteľné textové polia",
   "traduci.fatto": "Preložené popisky: {n}, na kontrolu: {m}"
+  "magicEraser.add": "Prestaviť plochu",
+  "magicEraser.addHint": "Vyfarbi plochu a prestav ju.",
+  "magicEraser.recolor": "Prefarbiť",
+  "magicEraser.recolorPick": "Farba retuše",
+  "elab.aggiungi": "Prestavujem plochu…",
+  "elab.ricolore": "Prefarbujem plochu…",
+  "memories.titolo": "Vaše kolekcie",
+  "memories.nuova": "Nová kolekcia",
+  "memories.condividi": "Zdieľať",
+  "memories.revoca": "Zrušiť zdieľanie",
+  "memories.vuoto": "Zatiaľ žiadne kolekcie: vytvorte prvú",
+  "navbar.openPptx": "Otvoriť PowerPoint",
+  "navbar.openPptx.desc": "Každý snímok sa stane stránkou: text, jednoduché tvary a obrázky. Zvyšok sa spočíta a vynechá.",
+  "navbar.openPptx.loading": "Načíta sa súbor PowerPoint…",
+  "navbar.openPptx.done": "Importovaných {n} snímok z PowerPointu",
+  "navbar.openPptx.partial": "Importovaných {n} snímok; vynechaných {s} nepodporovaných prvkov",
+  "navbar.openPptx.error": "Tento súbor PowerPoint sa nedá prečítať"
 };

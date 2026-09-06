@@ -1070,4 +1070,10 @@ export const enEditor = {
   "traduci.noTesto": "No captions found in the image",
   "traduci.servizioAssente": "Translation service unavailable: the original captions stay as editable text boxes",
   "traduci.fatto": "{n} captions translated, {m} to review"
+  "magicEraser.add": "Rebuild area",
+  "magicEraser.addHint": "Brush the area to rebuild, then rebuild it.",
+  "magicEraser.recolor": "Recolor",
+  "magicEraser.recolorPick": "Recolor color",
+  "elab.aggiungi": "Rebuilding the area…",
+  "elab.ricolore": "Recoloring the area…"
 } as const;

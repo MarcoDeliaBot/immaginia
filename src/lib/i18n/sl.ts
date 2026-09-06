@@ -2966,4 +2966,21 @@ export const sl: Record<TranslationKey, string> = {
   "traduci.noTesto": "Na sliki ni najdenih napisa",
   "traduci.servizioAssente": "Storitev prevajanja ni na voljo: izvirni napisi ostanejo kot uredljiva besedilna polja",
   "traduci.fatto": "Prevedenih napisa: {n}, za pregled: {m}"
+  "magicEraser.add": "Obnovi območje",
+  "magicEraser.addHint": "Pobarvaj območje za obnovo in ga obnovi.",
+  "magicEraser.recolor": "Prebarvaj",
+  "magicEraser.recolorPick": "Barva retuša",
+  "elab.aggiungi": "Obnavljam območje…",
+  "elab.ricolore": "Prebarvam območje…",
+  "memories.titolo": "Tvoje zbirke",
+  "memories.nuova": "Nova zbirka",
+  "memories.condividi": "Deli",
+  "memories.revoca": "Prekliči",
+  "memories.vuoto": "Še ni zbirk: ustvari prvo",
+  "navbar.openPptx": "Odpri PowerPoint",
+  "navbar.openPptx.desc": "Vsaka prosojnica postane stran: besedilo, preproste oblike in slike. Preostalo se šteje in preskoči.",
+  "navbar.openPptx.loading": "Branje datoteke PowerPoint…",
+  "navbar.openPptx.done": "Uvoženi {n} slajdi iz PowerPointa",
+  "navbar.openPptx.partial": "Uvoženi {n} slajdi; preskočenih {s} nepodprti elementov",
+  "navbar.openPptx.error": "Te datoteke PowerPoint ni mogoče prebrati"
 };

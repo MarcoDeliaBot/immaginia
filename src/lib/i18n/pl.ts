@@ -2966,4 +2966,21 @@ export const pl: Record<TranslationKey, string> = {
   "traduci.noTesto": "Nie znaleziono napisów na obrazku",
   "traduci.servizioAssente": "Usługa tłumaczenia niedostępna: oryginalne napisy pozostają jako edytowalne pola tekstowe",
   "traduci.fatto": "Przetłumaczone napisy: {n}, do sprawdzenia: {m}"
+  "magicEraser.add": "Odbuduj obszar",
+  "magicEraser.addHint": "Zamaluj obszar i odbuduj go.",
+  "magicEraser.recolor": "Zmień kolor",
+  "magicEraser.recolorPick": "Kolor retuszu",
+  "elab.aggiungi": "Odbudowuję obszar…",
+  "elab.ricolore": "Zmieniam kolor obszaru…",
+  "memories.titolo": "Twoje kolekcje",
+  "memories.nuova": "Nowa kolekcja",
+  "memories.condividi": "Udostępnij",
+  "memories.revoca": "Cofnij udostępnianie",
+  "memories.vuoto": "Jeszcze żadnych kolekcji: utwórz pierwszą",
+  "navbar.openPptx": "Otwórz PowerPoint",
+  "navbar.openPptx.desc": "Każdy slajd staje się stroną: tekst, proste kształty i obrazy. Reszta jest liczona i pomijana.",
+  "navbar.openPptx.loading": "Odczytywanie pliku PowerPoint…",
+  "navbar.openPptx.done": "Zaimportowano {n} slajdów z PowerPointa",
+  "navbar.openPptx.partial": "Zaimportowano {n} slajdów; pominięto {s} nieobsługiwanych elementów",
+  "navbar.openPptx.error": "Nie można odczytać tego pliku PowerPoint"
 };

@@ -16,7 +16,10 @@ export const esegui = async () => {
   ]).catch((e) => ({ stdout: e.stdout ?? "" }));
   const file = out.stdout.trim().split("\n").filter(Boolean)
     // le 32 lingue citano parole simili per altri strumenti: si tengono fuori
-    .filter((f) => !f.startsWith("src/lib/i18n/"));
+    .filter((f) => !f.startsWith("src/lib/i18n/"))
+    // le superfici di ANNUNCIO (la roadmap pubblica e i suoi testi) citano
+    // «fustella» come promessa, non come codice: fuori dal conteggio
+    .filter((f) => !f.startsWith("src/app/(marketing)/roadmap/"));
   if (file.length > 0) {
     return { esito: "verde", prova: `codice della fustella in: ${file.slice(0, 5).join(", ")}` };
   }

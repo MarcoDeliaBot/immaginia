@@ -1,5 +1,6 @@
 "use client";
 
+import { ChevronLeft } from "lucide-react";
 import { useMemo, useRef, useState } from "react";
 import {
   ImagePlus,
@@ -39,11 +40,19 @@ interface FrameSidebarProps {
   onChangeActiveTool: (tool: ActiveTool) => void;
 }
 
-// Il glifo piu' largo di ogni sezione: la scala comune delle anteprime.
-const RIFERIMENTO_LETTERE = Math.max(...FRAME_CATALOG
+// La scala comune delle anteprime: la SECONDA larghezza della sezione
+// (incarico 195). Prima era il massimo, e la W (474,4 quando la mediana e'
+// ~280) dimezzava tutte le altre nella loro cella. Con la seconda piu' larga
+// ogni glifo si confronta con una sagoma vera, e la W — che resta la piu'
+// larga — pareggia col preserveAspectRatio senza comandare la scala.
+const riferimentoDa = (larghezze: number[]): number => {
+  const ordinate = [...larghezze].sort((a, b) => b - a);
+  return ordinate[Math.min(1, ordinate.length - 1)] ?? 0;
+};
+const RIFERIMENTO_LETTERE = riferimentoDa(FRAME_CATALOG
   .filter((f) => f.id.startsWith("letter-"))
   .map((f) => f.w));
-const RIFERIMENTO_CIFRE = Math.max(...FRAME_CATALOG
+const RIFERIMENTO_CIFRE = riferimentoDa(FRAME_CATALOG
   .filter((f) => f.id.startsWith("digit-"))
   .map((f) => f.w));
 
@@ -188,6 +197,22 @@ export const FrameSidebar = ({
         activeTool === "frames" ? "visible" : "hidden",
       )}
     >
+      {/* Torna a Elementi: le card Cornici e Collage aprono questo pannello, ma una porta senza indietro
+          sembrava una pagina diversa (segnalato da Marco il 6/9). Stesso
+          gesto della vista interne di Elementi. */}
+      <div className="px-3 pt-3">
+        <button
+          type="button"
+          data-testid="frames-back-elements"
+          onClick={() => onChangeActiveTool("shapes")}
+          className="flex items-center gap-1.5 text-sm text-muted-foreground hover:text-foreground transition-colors"
+          aria-label={t("elements.back")}
+        >
+          <ChevronLeft className="size-4" />
+          {t("elements.back")}
+        </button>
+      </div>
+
       <ToolSidebarHeader
         title={t("frames.title")}
         description={t("frames.desc")}

@@ -2973,4 +2973,21 @@ export const ja: Record<TranslationKey, string> = {
   "traduci.noTesto": "画像にテキストが見つかりません",
   "traduci.servizioAssente": "翻訳サービスを利用できません:元の文字が編集可能なボックスとして残ります",
   "traduci.fatto": "{n} 件を翻訳、{m} 件は要確認"
+  "magicEraser.add": "領域を再構築",
+  "magicEraser.addHint": "描いた領域をなぞって再構築します。",
+  "magicEraser.recolor": "色替え",
+  "magicEraser.recolorPick": "加工の色",
+  "elab.aggiungi": "領域を再構築中…",
+  "elab.ricolore": "領域の色を変えています…",
+  "memories.titolo": "あなたのコレクション",
+  "memories.nuova": "新しいコレクション",
+  "memories.condividi": "共有",
+  "memories.revoca": "取り消す",
+  "memories.vuoto": "コレクションはまだありません：作りましょう",
+  "navbar.openPptx": "PowerPoint を開く",
+  "navbar.openPptx.desc": "各スライドがページになります：テキスト、簡単な図形、画像。それ以外は数えてスキップします。",
+  "navbar.openPptx.loading": "PowerPoint ファイルを読み込んでいます…",
+  "navbar.openPptx.done": "PowerPoint から {n} 枚のスライドを取り込みました",
+  "navbar.openPptx.partial": "{n} 枚のスライドを取り込みました。未対応の要素 {s} 個をスキップしました",
+  "navbar.openPptx.error": "この PowerPoint ファイルを読み取れません"
 };
