@@ -1167,7 +1167,6 @@ export const Navbar = ({
               description={t("navbar.openPptx.desc")}
               onClick={() => openPptxPicker()}
             />
-            />
             {/* VOCE 146: il salvataggio non vive solo nella barra degli
                 strumenti — su telefono quella riga scorre e «Salva ora» puo'
                 restare fuori vista. Nel menu File il comando si trova
