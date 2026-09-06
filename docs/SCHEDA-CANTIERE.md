@@ -37,6 +37,12 @@
 
 **Costo**: 17 PR aperte (#21-#37) = 17 anteprime già costruite (tutte Ready); fonderle una a una da GitHub = **17 build di produzione**. Si fonde dal box, nell'ordine 21…37, con **un push solo**.
 
+**La fusione di ZCode, verificata dopo (6/9, 18:45)** — `main` a **5d7a3b62** (18:28), 39 commit e 20 merge dopo 01b606ca, un push solo; deploy **Production success** alle 18:32 (GitHub deployments), sito **200**; `criteri/voce-152.mjs` conta il ponte; la pagina della 181 esporta solo `metadata` e `default`; `use-editor.ts` a 2.136 righe; la scheda del cervello (abd79573) è dentro.
+
+| dentro main | **fuori** |
+|---|---|
+| PR #21-#29 (nove tranche-0) e **#30, #31, #32, #33, #34**: 14 su 17. Le superfici ci sono: rotte montate in `route.ts`, chiavi `ai.traduci`/`aiCanvas` nei dizionari | **#35 (316 Collaborative Book), #36 (315 Style/Remix), #37 (318 strumenti strutturali)**: nessun merge, PR ancora aperte, i loro file **non esistono** su main (`pannello-libro-collaborativo`, `dialogo-stile-pubblico`, `pannello-componenti-tela`, la rotta del libro), zero chiavi i18n. **La ricevuta di ZCode le dà «in produzione»: non lo sono.** Merge-tree contro il main di adesso: **pulita** per tutte e tre — si fondono con un secondo push |
+
 Segnali del 6/9 a ZCode / Marco: (a) le nove PR sono pronte, ordine indifferente (basi identiche, file distinti); i titoli delle PR mappano le voci nuove sulle vecchie (307→9, 308→72, 309→134, 310→136, 311→141, 312→246, 313→269) — la corrispondenza va nel registro; (b) la lettera 328 non è un file in `docs/`: vive in ROADMAP/STATO — le lettere del giro 300-328 seguono un'altra convenzione dalla mia (file `PROMPT-*`), e i due cervelli restano due (#24); (c) la sezione 8 qui sotto (198+) è **da rimisurare**: parte di quella coda può essere entrata nel giro 300-327.
 
 ## 1. Il ponte
