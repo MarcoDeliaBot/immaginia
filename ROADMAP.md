@@ -1227,6 +1227,15 @@ release 75**, il 31/7. La sua sezione è più sotto.)*
 Seconda mancia di fusioni: 119 (quota del mese su outpaint e segmenta), 120 (il tetto globale dellAI si APPLICA, non solo si mostra), 122 (le quattro cure del 71 ribasate), 124 (purge delledge), 125 (nascita-da-zero), 126 (build con un tetto solo), 127 (rate-limit su Postgres, contatti.ts pilota), 130 (lappello del conto limitato diventa un ticket, voce 163 tranche 0), 131 (Ctrl+Z e scorciatoie video). Fermi bene da soli: 123, 128, 132; il 116 di Gemello 1 va saltato (ramo senza commit). Il test sorgenti-cercabili rosso su cc519964 era ZCode stesso: quattro byte di controllo (0x19) entrati con gli script di registrazione del registro — diventati apostrofi.
 
 
+## ✅ 10/9 — il feedback del 10/8 era ancora vivo: guardia del text-path e progetto sbloccato
+
+<!-- changelog: utente · chi aveva quel progetto torna a salvare col prossimo rilascio -->
+
+Il [RECUPERO ERRORE APP] del 10/8 («this.path.toObject is not a function» su /editor) era **ANCORA VIVO**: misurato su fabric 5.3 (Text#toObject), un Testo con una proprietà path verità ma non-fabric — arrivata da un JSON importato o incollato — fa esplodere OGNI salvataggio, e il progetto resta prigioniero nelleditor. Nel nostro codice la chiamata non esiste: è dentro fabric, innescata dai dati. La cura: **guardia sul prototipo Text** (utils/guardia-textpath.ts, montata eager dalla radice editor) — se path non ha toObject lo scarta invece di rompere il salvataggio; un path legittimo (con toObject, un eventuale textPath futuro) si conserva. Prova in tre tempi: senza guardia esplode col messaggio del feedback → con la guardia no, e il corpo estraneo esce come proprietà propria → un path legittimo non si butta.
+
+Stesso giorno, il resto: fuse **194** (il migratore canonico di Astra: T0 mappa — 97 tabelle, 756 colonne, 234 con più padri, 79,6% DDL fuori drizzle — e T1 migra-db col batch atomico; rifiuto di produzione senza conferma), **Lotto 3 di Gemello 1** (182/184/185) e **Lotto 2 di Gemello 2** (175/176/186/187). Applicati i tre atti: npm run db:migra, la patch al rito (verifica schema e conferma fra check e push), le decisioni in docs/migratore-194/DECISO-ZCODE.md (ordine tranche 2-3; UUID: vince la produzione). Due cure: il budget use-editor (2168→2149, fireCanvasEvent+FilterMark estratti) e la 181 (RIGHE_MASSIME fuori da page.tsx, build di produzione torna verde). Voce 36 alla verità (in produzione dal 13/8), voce 144 CHIUSA per intero, voce 288 registrata (bloccata sul DPI). Fusione del decimo split (197: use-editor a 2104 righe, tetto 2.110 col perché). Da sbloccare: la FOTOGRAFIA di produzione (gesto di Marco) apre 128/129/293/117 e le tranche 2-3.
+
+
 ## ✅ 5/9 (3) — voce 144 CHIUSA per intero, e l'ultima tranche 0 del giro si chiude
 
 <!-- changelog: no · chiusura di registro e fusioni di misure -->
