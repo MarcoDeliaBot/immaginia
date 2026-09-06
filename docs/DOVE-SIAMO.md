@@ -27,7 +27,7 @@
 
 | Totale attivo | Non iniziate | Parziali | In lavorazione | Bloccate | Posso farle io | Condivise/esterne |
 |---:|---:|---:|---:|---:|---:|---:|
-| **111** | **23** | **66** | **2** | **20** | **73** | **38** |
+| **112** | **24** | **66** | **2** | **20** | **74** | **38** |
 
 ## Lista operativa completa, in ordine di priorità
 
@@ -144,9 +144,10 @@
 | **109** | 🔴 **NON INIZIATA** | 🤖 Io | **292** | **I quattro tetti alzati senza voce: la correzione — *errore di ZCode, correzione ordinata da Marco («PUNTO 4 SÌ»)*** | I fatti: l'1/9 alle 11:32 ZCode ha alzato quattro tetti (raw editor 1.677.300→1.690.000, gzip 510.100→518.000, dashboard 710.000→725.000, disabilitazioni ESLint 46→50) citando «ordine di Marco: deve andare online». |
 | **110** | ⛔ **BLOCCATA** | 🤖 Io | **293** | **La corona Pro sugli oggetti: bandierina Pro per contenuto e migrazione dei dati esistenti — *staccata dalla 248 su misura di Claude Code e ZCode*** | Stato: 🔴 NON INIZIATA — parte DOPO le tranche 0-2 della 248. Una bandierina Pro per oggetto (scritta alla applicazione del template, letta dall'editor per chiudere il free) + la migrazione idempotente dei progetti… |
 | **111** | ⛔ **BLOCCATA** | 🤖 Io | **288** | **Formati personalizzati anche in centimetri — *registrata il 5/9: viveva solo nella scheda del cervello 1; la 184 l'ha misurata lo stesso*** | BLOCCATA sulla decisione DPI (tre vie: 96 ovunque a costo zero · 300 nel solo contesto stampa · DPI nel documento, che è migrazione). Il motore delle unità c'è già dalla voce 267; il preset A4 è 2480×3508 (300 DPI) in… |
+| **112** | 🔴 **NON INIZIATA** | 🤖 Io | **294** | **La pagina dell'onestà: cosa non abbiamo costruito (e cosa non faremo mai) — *idea di Marco il 10/9 dal video del progetto Pi («What we didn't build»)*** | DUE SEZIONI PUBBLICHE. «Cosa non faremo MAI»: niente pubblicità; non vendiamo i tuoi dati e non ci addestriamo con i tuoi progetti; nessun ostacolo all'uscita — esporti tutto, sempre; le funzioni essenziali restano… |
 
 <details>
-<summary><strong>Apri i dettagli completi delle 111 attività</strong></summary>
+<summary><strong>Apri i dettagli completi delle 112 attività</strong></summary>
 
 ### 1 · 132 · Modalità giorno/notte unica in tutto il sito — *chiesta da Marco il 13/8 dopo il collaudo di /roadmap*
 
@@ -1288,6 +1289,16 @@
 
 ---
 
+### 112 · 294 · La pagina dell'onestà: cosa non abbiamo costruito (e cosa non faremo mai) — *idea di Marco il 10/9 dal video del progetto Pi («What we didn't build»)*
+
+**🔴 NON INIZIATA** · **🤖 Io**
+
+**Prossimo passo:** DUE SEZIONI PUBBLICHE. «Cosa non faremo MAI»: niente pubblicità; non vendiamo i tuoi dati e non ci addestriamo con i tuoi progetti; nessun ostacolo all'uscita — esporti tutto, sempre; le funzioni essenziali restano…
+
+**Confine completo:** DUE SEZIONI PUBBLICHE. «Cosa non faremo MAI»: niente pubblicità; non vendiamo i tuoi dati e non ci addestriamo con i tuoi progetti; nessun ostacolo all'uscita — esporti tutto, sempre; le funzioni essenziali restano gratis. «Cosa non abbiamo (ancora), e perché»: le lacune dichiarate col motivo — es. l'export PSD lato server (il cancello oggi è nel browser, te lo diciamo), la condivisione modificabile (in attesa dei nostri controlli). Ogni riga è una PROMESSA PUBBLICA: entra nel registro e si tiene — le righe esatte le approva Marco prima della pubblicazione. Stile: minimale come la pagina Pi, una sezione «perché» per riga. Prova: la pagina esiste, è raggiungibile da home/footer, i testi coincidono con le righe approvate.
+
+---
+
 </details>
 
 ## Completate — non tornano nella coda
@@ -1455,13 +1466,14 @@ posizione a ciò che resta da fare.
 | ✅ **COMPLETATA** | **X96** | **n8n self-hosted disponibile** | Istanza nostra attiva su n8n.primisugoogle.com; l'hosting non è più un blocco per le automazioni. |
 
 <details>
-<summary><strong>Apri lo storico completo delle 151 consegne e release</strong></summary>
+<summary><strong>Apri lo storico completo delle 152 consegne e release</strong></summary>
 
 Lo storico non è una seconda coda: documenta le consegne precedenti, dalla più
 recente alla più antica. Il dettaglio e le prove restano in `ROADMAP.md`.
 
 - ✅ 4 SETTEMBRE — la voce 79 è CHIUSA, e il migratore canonico diventa DECISO (secondo giro di fusioni del box)
 - ✅ 6/9 (2) — due correzioni di disegno ordinate da Marco (viste dal vivo nell editor)
+- ✅ 10/9 — VOCE 294 registrata: la pagina dell'onestà («cosa non abbiamo costruito»)
 - ✅ 6/9 SERA — i criteri oggettivi misurano il giro 300-327: tre voci CHIUSE (64, 113, 150), dodici consegnate come NUCLEO in attesa di collegamento
 - ✅ 10/9 — il feedback del 10/8 era ancora vivo: guardia del text-path e progetto sbloccato
 - ✅ 5/9 (3) — voce 144 CHIUSA per intero, e l'ultima tranche 0 del giro si chiude

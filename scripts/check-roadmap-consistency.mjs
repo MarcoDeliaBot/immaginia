@@ -4864,6 +4864,10 @@ const CODA_CANONICA = [
   // 5/9: registrata dalla misura del 184 (viveva solo nella scheda del
   // cervello 1). BLOCCATA sulla decisione DPI: 96 ovunque, 300 nel contesto
   // stampa, o DPI nel documento (migrazione). Il motore delle unità esiste (267).
+  // 10/9: la pagina dell'onestà (idea di Marco dalla pagina del progetto Pi).
+  // Le RIGHE pubbliche le approva Marco prima della pubblicazione: ogni riga
+  // è una promessa che entra nel registro e si tiene.
+  { voce: 294, nome: "la pagina dell'onestà", stato: "La pagina dell'onestà: cosa non abbiamo costruito", pubblica: null },
   { voce: 288, nome: "formati personalizzati in centimetri", stato: "Formati personalizzati anche in centimetri", pubblica: null },
   { voce: 255, nome: "sezione app nel registro", stato: "La sezione App entra nel registro", pubblica: null },
 
