@@ -1322,6 +1322,19 @@ export const Navbar = ({
             <Redo2 className="size-4" />
           </Button>
         </Hint>
+
+        {/* VOCE 140 resa EVIDENTE (richiesta Marco): trova-e-sostituisci aveva
+            solo la voce nel menu File e nessuno la trovava. Bottone in barra. */}
+        <Hint label={t("trova.apri")} side="bottom" sideOffset={10}>
+          <Button
+            variant="ghost"
+            size="icon"
+            data-testid="navbar-trova-bottone"
+            onClick={() => window.dispatchEvent(new Event("immaginia:trova"))}
+          >
+            <FileSearch className="size-4" />
+          </Button>
+        </Hint>
         <Separator orientation="vertical" className="mx-2" />
         {/* ── ⚠️ LO STATO DELLA DEMO E' UN RAMO A PARTE (voce 105) ──────────
             Non basta che «Salvato» non compaia PER CASO. In demo nessuna
