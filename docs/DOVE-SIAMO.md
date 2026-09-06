@@ -1455,12 +1455,13 @@ posizione a ciò che resta da fare.
 | ✅ **COMPLETATA** | **X96** | **n8n self-hosted disponibile** | Istanza nostra attiva su n8n.primisugoogle.com; l'hosting non è più un blocco per le automazioni. |
 
 <details>
-<summary><strong>Apri lo storico completo delle 150 consegne e release</strong></summary>
+<summary><strong>Apri lo storico completo delle 151 consegne e release</strong></summary>
 
 Lo storico non è una seconda coda: documenta le consegne precedenti, dalla più
 recente alla più antica. Il dettaglio e le prove restano in `ROADMAP.md`.
 
 - ✅ 4 SETTEMBRE — la voce 79 è CHIUSA, e il migratore canonico diventa DECISO (secondo giro di fusioni del box)
+- ✅ 6/9 (2) — due correzioni di disegno ordinate da Marco (viste dal vivo nell editor)
 - ✅ 6/9 SERA — i criteri oggettivi misurano il giro 300-327: tre voci CHIUSE (64, 113, 150), dodici consegnate come NUCLEO in attesa di collegamento
 - ✅ 10/9 — il feedback del 10/8 era ancora vivo: guardia del text-path e progetto sbloccato
 - ✅ 5/9 (3) — voce 144 CHIUSA per intero, e l'ultima tranche 0 del giro si chiude

@@ -1230,6 +1230,17 @@ release 75**, il 31/7. La sua sezione è più sotto.)*
 Seconda mancia di fusioni: 119 (quota del mese su outpaint e segmenta), 120 (il tetto globale dellAI si APPLICA, non solo si mostra), 122 (le quattro cure del 71 ribasate), 124 (purge delledge), 125 (nascita-da-zero), 126 (build con un tetto solo), 127 (rate-limit su Postgres, contatti.ts pilota), 130 (lappello del conto limitato diventa un ticket, voce 163 tranche 0), 131 (Ctrl+Z e scorciatoie video). Fermi bene da soli: 123, 128, 132; il 116 di Gemello 1 va saltato (ramo senza commit). Il test sorgenti-cercabili rosso su cc519964 era ZCode stesso: quattro byte di controllo (0x19) entrati con gli script di registrazione del registro — diventati apostrofi.
 
 
+## ✅ 6/9 (2) — due correzioni di disegno ordinate da Marco (viste dal vivo nell editor)
+
+<!-- changelog: no · ordini registrati per il Cantiere: lettere da scrivere, non ancora lavoro fuso -->
+
+**1 — Le griglie stampabili si SPOSTANO in Sfondi, con sezione dedicata «Griglie»** (ordine di Marco dopo aver cercato «griglia» nella ricerca di Elementi senza risultato: le griglie non sono icone, sono sfondi di pagina). Da fare: le tre griglie A4 (quadretti, puntinata, isometrica) escono dal catalogo Modelli ed entrano nel pannello Sfondi con una SEZIONE propria intitolata «Griglie»; clicarle applica lo sfondo alla pagina. Misure: i tre JSON stanno in src/features/editor/data/templates/ (griglia-quadretti/puntinata/isometrica.json, registrati in builtin-templates.ts:102 come builtin-griglia-*); l applicazione dei template esiste (stesso gesto dei Modelli).
+
+**2 — Card Cornici e card Collage aprono la STESSA corsia**: entrambe chiamano onChangeActiveTool(frames) (shape-sidebar.tsx:1207 e 1227) — per questo Marco vedeva «la stessa pagina di collage». Correzione di disegno: card Cornici apre la corsia sulle CORNICI; card Collage la apre sulle sezioni COLLAGE (il pannello frames ha già entrambe le UI: il collo a COLLAGE_LAYOUTS è in frame-sidebar.tsx:315). Meccanismo suggerito: evento immagine-colonnia come il trova (dispatch con dettaglio sezione, il pannello ascolta e pre-seleziona).
+
+Entrambe: lettere da scrivere per il Cantiere, esecuzione a Gemello 1 (territorio editor). Registrato da ZCode su segnalazione dal vivo di Marco del 6/9.
+
+
 ## ✅ 6/9 SERA — i criteri oggettivi misurano il giro 300-327: tre voci CHIUSE (64, 113, 150), dodici consegnate come NUCLEO in attesa di collegamento
 
 <!-- changelog: no · la verità misurata del giro: ciò che è vivo è registrato, ciò che è scritto ma non raggiungibile resta lavoro aperto -->
