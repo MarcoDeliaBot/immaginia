@@ -96,12 +96,25 @@ export const ResizeSidebar = ({
     else setAltezza(valore);
   };
 
+  // VOCE 152: gli avvisi del riflusso si raccontano, non si tacciono. Le
+  // frasi arrivano dal nucleo (riflusso-formato.ts): testo non localizzato,
+  // un limite dichiarato in ricevuta.
+  const mostraAvvisi = (avvisi: readonly string[]) => {
+    if (avvisi.length === 0) return;
+    void import("sonner").then(({ toast }) =>
+      toast.warning(avvisi.join(" · "), { duration: 6000 }),
+    );
+  };
+
   const applica = () => {
     const w = aPx(parseFloat(larghezza) || 0, unità);
     const h = aPx(parseFloat(altezza) || 0, unità);
     if (w < 16 || h < 16 || w > 8000 || h > 8000) return;
-    if (magico) editor?.changeSizeMagic({ width: w, height: h });
-    else editor?.changeSize({ width: w, height: h });
+    // col magico acceso il formato si riflussa (niente testi tagliati né
+    // blocchi sovrapposti); il ripiego resta dentro il motore, non qui.
+    if (magico) {
+      void editor?.changeSizeRiflusso({ width: w, height: h }).then(mostraAvvisi);
+    } else editor?.changeSize({ width: w, height: h });
   };
 
   /** Un preset scrive le sue misure nei campi e le applica subito (voce 236). */
@@ -109,7 +122,7 @@ export const ResizeSidebar = ({
     setLarghezza(`${daPx(w, unità)}`);
     setAltezza(`${daPx(h, unità)}`);
     rapportoRef.current = w > 0 && h > 0 ? w / h : null;
-    editor?.changeSizeMagic({ width: w, height: h });
+    void editor?.changeSizeRiflusso({ width: w, height: h }).then(mostraAvvisi);
   };
 
   const wPxAdesso = aPx(parseFloat(larghezza) || 0, unità);

@@ -422,6 +422,11 @@ export interface Editor {
   addVignette: () => void;
   // Ridimensiona magico (#47)
   changeSizeMagic: (value: { width: number; height: number }) => void;
+  // VOCE 152: cambio formato col riflusso intelligente. Torna gli avvisi del
+  // riflusso (vuoto = nessuna decisione da raccontare): li mostra chi chiama.
+  changeSizeRiflusso: (
+    value: { width: number; height: number },
+  ) => Promise<readonly string[]>;
   // Multi-pagina (#35): niente nuova colonna DB, il campo json esistente
   // ora può contenere una busta {v:2, pages:[...]} — vedi utils/pages.ts
   getPages: () => import("@/features/editor/utils/pages").PageState[];
