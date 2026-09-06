@@ -2956,5 +2956,11 @@ export const el: Record<TranslationKey, string> = {
   "trova.bottoneSostituisci": "Αντικατάσταση",
   "trova.bottoneTutto": "Αντικατάσταση όλων",
   "trova.nessuna": "Καμία αντιστοιχία",
-  "trova.risultato": "{n} αντικαταστάσεις σε {m} σελίδες"
+  "trova.risultato": "{n} αντικαταστάσεις σε {m} σελίδες",
+  "magicEraser.add": "Αναδόμηση περιοχής",
+  "magicEraser.addHint": "Χρωμάτισε την περιοχή και αναδόμησέ την.",
+  "magicEraser.recolor": "Επαναχρωματισμός",
+  "magicEraser.recolorPick": "Χρώμα ρετουσέ",
+  "elab.aggiungi": "Αναδομώ την περιοχή…",
+  "elab.ricolore": "Αλλάζω χρώμα περιοχής…"
 };

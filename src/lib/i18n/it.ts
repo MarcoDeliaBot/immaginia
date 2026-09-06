@@ -2956,5 +2956,11 @@ export const it: Record<TranslationKey, string> = {
   "trova.bottoneSostituisci": "Sostituisci",
   "trova.bottoneTutto": "Sostituisci tutto",
   "trova.nessuna": "Nessuna corrispondenza",
-  "trova.risultato": "{n} sostituzioni in {m} pagine"
+  "trova.risultato": "{n} sostituzioni in {m} pagine",
+  "magicEraser.add": "Ricostruisci area",
+  "magicEraser.addHint": "Pennella l'area da ricostruire, poi ricostruisci.",
+  "magicEraser.recolor": "Ricolora",
+  "magicEraser.recolorPick": "Colore del ritocco",
+  "elab.aggiungi": "Ricostruisco l'area…",
+  "elab.ricolore": "Ricoloro l'area…"
 };

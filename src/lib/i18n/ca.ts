@@ -2956,5 +2956,11 @@ export const ca: Record<TranslationKey, string> = {
   "trova.bottoneSostituisci": "Substitueix",
   "trova.bottoneTutto": "Substitueix-ho tot",
   "trova.nessuna": "Cap coincidència",
-  "trova.risultato": "{n} substitucions a {m} pàgines"
+  "trova.risultato": "{n} substitucions a {m} pàgines",
+  "magicEraser.add": "Reconstruir la zona",
+  "magicEraser.addHint": "Pinta la zona i reconstrueix-la.",
+  "magicEraser.recolor": "Recolorir",
+  "magicEraser.recolorPick": "Color del retoc",
+  "elab.aggiungi": "Reconstruïnt la zona…",
+  "elab.ricolore": "Recolorint la zona…"
 };

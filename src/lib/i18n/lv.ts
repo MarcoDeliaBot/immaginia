@@ -2956,5 +2956,11 @@ export const lv: Record<TranslationKey, string> = {
   "trova.bottoneSostituisci": "Aizstāt",
   "trova.bottoneTutto": "Aizstāt visu",
   "trova.nessuna": "Nav atbilstību",
-  "trova.risultato": "{n} aizstāšanas {m} lapās"
+  "trova.risultato": "{n} aizstāšanas {m} lapās",
+  "magicEraser.add": "Atjaunot zonu",
+  "magicEraser.addHint": "Nekrāso zonu un atjauno to.",
+  "magicEraser.recolor": "Pārkrāsot",
+  "magicEraser.recolorPick": "Retušas krāsa",
+  "elab.aggiungi": "Atjaunoju zonu…",
+  "elab.ricolore": "Pārkrāsoju zonu…"
 };

@@ -2963,5 +2963,11 @@ export const ja: Record<TranslationKey, string> = {
   "trova.bottoneSostituisci": "置換",
   "trova.bottoneTutto": "すべて置換",
   "trova.nessuna": "一致なし",
-  "trova.risultato": "{n} 件を {m} ページで置換しました"
+  "trova.risultato": "{n} 件を {m} ページで置換しました",
+  "magicEraser.add": "領域を再構築",
+  "magicEraser.addHint": "描いた領域をなぞって再構築します。",
+  "magicEraser.recolor": "色替え",
+  "magicEraser.recolorPick": "加工の色",
+  "elab.aggiungi": "領域を再構築中…",
+  "elab.ricolore": "領域の色を変えています…"
 };

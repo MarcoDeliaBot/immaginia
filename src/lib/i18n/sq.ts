@@ -2953,5 +2953,11 @@ export const sq: Record<TranslationKey, string> = {
   "trova.bottoneSostituisci": "Zëvendëso",
   "trova.bottoneTutto": "Zëvendëso të gjitha",
   "trova.nessuna": "Nuk ka përputhje",
-  "trova.risultato": "{n} zëvendësime në {m} faqe"
+  "trova.risultato": "{n} zëvendësime në {m} faqe",
+  "magicEraser.add": "Rindërto zonën",
+  "magicEraser.addHint": "Vendos zonën për rindërtim dhe rindërtoje.",
+  "magicEraser.recolor": "Ringjyros",
+  "magicEraser.recolorPick": "Ngjyra e rikonstruksionit",
+  "elab.aggiungi": "Po rindërtoj zonën…",
+  "elab.ricolore": "Po e ringjyros zonën…"
 };

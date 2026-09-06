@@ -2963,5 +2963,11 @@ export const zh: Record<TranslationKey, string> = {
   "trova.bottoneSostituisci": "替换",
   "trova.bottoneTutto": "全部替换",
   "trova.nessuna": "没有找到匹配项",
-  "trova.risultato": "在 {m} 个页面中替换了 {n} 处"
+  "trova.risultato": "在 {m} 个页面中替换了 {n} 处",
+  "magicEraser.add": "重建区域",
+  "magicEraser.addHint": "涂抹要重建的区域，然后重建。",
+  "magicEraser.recolor": "重新上色",
+  "magicEraser.recolorPick": "修图颜色",
+  "elab.aggiungi": "正在重建区域…",
+  "elab.ricolore": "正在重新上色…"
 };

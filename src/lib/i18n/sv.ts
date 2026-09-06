@@ -2956,5 +2956,11 @@ export const sv: Record<TranslationKey, string> = {
   "trova.bottoneSostituisci": "Ersätt",
   "trova.bottoneTutto": "Ersätt alla",
   "trova.nessuna": "Inga träffar",
-  "trova.risultato": "{n} ersättningar på {m} sidor"
+  "trova.risultato": "{n} ersättningar på {m} sidor",
+  "magicEraser.add": "Bygg om området",
+  "magicEraser.addHint": "Måla området och bygg om det.",
+  "magicEraser.recolor": "Ändra färg",
+  "magicEraser.recolorPick": "Retuschfärg",
+  "elab.aggiungi": "Bygger om området…",
+  "elab.ricolore": "Ändrar färg på området…"
 };

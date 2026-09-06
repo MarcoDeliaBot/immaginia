@@ -2956,5 +2956,11 @@ export const de: Record<TranslationKey, string> = {
   "trova.bottoneSostituisci": "Ersetzen",
   "trova.bottoneTutto": "Alle ersetzen",
   "trova.nessuna": "Keine Treffer",
-  "trova.risultato": "{n} Ersetzungen auf {m} Seiten"
+  "trova.risultato": "{n} Ersetzungen auf {m} Seiten",
+  "magicEraser.add": "Bereich neu aufbauen",
+  "magicEraser.addHint": "Male den Bereich ein und baue ihn neu auf.",
+  "magicEraser.recolor": "Umfärben",
+  "magicEraser.recolorPick": "Retusche-Farbe",
+  "elab.aggiungi": "Bereich wird neu aufgebaut…",
+  "elab.ricolore": "Bereich wird umgefärbt…"
 };

@@ -2956,5 +2956,11 @@ export const ro: Record<TranslationKey, string> = {
   "trova.bottoneSostituisci": "Înlocuiește",
   "trova.bottoneTutto": "Înlocuiește tot",
   "trova.nessuna": "Nicio potrivire",
-  "trova.risultato": "{n} înlocuiri în {m} pagini"
+  "trova.risultato": "{n} înlocuiri în {m} pagini",
+  "magicEraser.add": "Reconstruiește zona",
+  "magicEraser.addHint": "Vopstrește zona și reconstruiește-o.",
+  "magicEraser.recolor": "Recolorare",
+  "magicEraser.recolorPick": "Culoarea retușului",
+  "elab.aggiungi": "Reconstruiesc zona…",
+  "elab.ricolore": "Recolorez zona…"
 };

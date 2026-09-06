@@ -2956,5 +2956,11 @@ export const cs: Record<TranslationKey, string> = {
   "trova.bottoneSostituisci": "Nahradit",
   "trova.bottoneTutto": "Nahradit vše",
   "trova.nessuna": "Žádné shody",
-  "trova.risultato": "{n} nahrazení na {m} stranách"
+  "trova.risultato": "{n} nahrazení na {m} stranách",
+  "magicEraser.add": "Přestavět plochu",
+  "magicEraser.addHint": "Vybarvěte plochu a přestavte ji.",
+  "magicEraser.recolor": "Přebarvit",
+  "magicEraser.recolorPick": "Barva retuše",
+  "elab.aggiungi": "Přestavuji plochu…",
+  "elab.ricolore": "Přebarvuji plochu…"
 };
