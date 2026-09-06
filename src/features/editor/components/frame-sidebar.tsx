@@ -1,7 +1,7 @@
 "use client";
 
 import { ChevronLeft } from "lucide-react";
-import { useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import {
   ImagePlus,
   Eraser,
@@ -79,6 +79,35 @@ export const FrameSidebar = ({
   onChangeActiveTool,
 }: FrameSidebarProps) => {
   const { t } = useI18n();
+
+  // VOCE 25 (correzione disegno, 6/9): la card che apre il pannello
+  // preseleziona la sezione giusta — Cornici sul contenitore vuoto e sul
+  // catalogo, Collage sul mosaico. La scelta viaggia su un evento di
+  // finestra (stesso rito del bleed, voce 267): chi la manda resta
+  // presentation layer e qui non cambia la firma di nessuno.
+  const sezioneCollageRef = useRef<HTMLDivElement>(null);
+  const sezioneCorniciRef = useRef<HTMLDivElement>(null);
+  const vistaRichiestaRef = useRef<"cornici" | "collage">("cornici");
+  useEffect(() => {
+    if (activeTool !== "frames") return;
+    // la richiesta è scritta dalla card PRIMA che il pannello lazy monti o
+    // riappaia: si legge qui, all'ingresso, e vale un ingresso solo
+    const finestra = window as unknown as { __corniciVista?: "cornici" | "collage" };
+    if (finestra.__corniciVista === "collage" || finestra.__corniciVista === "cornici") {
+      vistaRichiestaRef.current = finestra.__corniciVista;
+      finestra.__corniciVista = undefined;
+    }
+    // il pannello riappare da `hidden`: lo scroll richiede il fotogramma in
+    // cui la misura torna a esistere
+    const id = window.setTimeout(() => {
+      const bersaglio =
+        vistaRichiestaRef.current === "collage"
+          ? sezioneCollageRef.current
+          : sezioneCorniciRef.current;
+      bersaglio?.scrollIntoView({ block: "start" });
+    }, 0);
+    return () => window.clearTimeout(id);
+  }, [activeTool]);
   const onClose = () => onChangeActiveTool("select");
   // Formato e spazio del collage: scelte prima di creare, così non serve
   // rifare tutto per cambiare un margine.
@@ -237,7 +266,7 @@ export const FrameSidebar = ({
             Sta qui e non in un pannello nuovo perché ogni cella È una cornice
             porta-immagine: la si riempie e la si sposta come le altre. Un
             oggetto in meno da mantenere, e nulla di nuovo da imparare. */}
-        <div className="border-b px-4 pb-4 pt-3" data-testid="collage-section">
+        <div ref={sezioneCollageRef} className="border-b px-4 pb-4 pt-3" data-testid="collage-section">
           <h3 className="text-[14px] font-semibold text-foreground">
             {t("collage.title")}
           </h3>
@@ -360,7 +389,7 @@ export const FrameSidebar = ({
             prima si disegna il contenitore della misura che serve, poi ci si
             mette dentro la foto. Il catalogo di sagome qui sotto resta: serve
             a chi vuole una forma pronta, non a chi vuole un riquadro suo. */}
-        <div className="border-b px-4 pb-4 pt-3" data-testid="empty-frame-section">
+        <div ref={sezioneCorniciRef} className="border-b px-4 pb-4 pt-3" data-testid="empty-frame-section">
           <h3 className="text-[14px] font-semibold text-foreground">
             {t("frames.empty")}
           </h3>

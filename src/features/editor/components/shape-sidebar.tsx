@@ -1204,7 +1204,10 @@ export const ShapeSidebar = ({
               <button
                 type="button"
                 data-testid="cat-card-frames"
-                onClick={() => onChangeActiveTool("frames")}
+                onClick={() => {
+                  (window as unknown as { __corniciVista?: string }).__corniciVista = "cornici";
+                  onChangeActiveTool("frames");
+                }}
                 className="group flex flex-col items-center gap-1.5"
               >
                 <span className="relative flex aspect-square w-full max-w-[84px] items-center justify-center rounded-2xl bg-indigo-100 text-indigo-700 shadow-sm transition-transform duration-150 group-hover:scale-105 group-hover:shadow-md">
@@ -1224,7 +1227,10 @@ export const ShapeSidebar = ({
               <button
                 type="button"
                 data-testid="cat-card-collage"
-                onClick={() => onChangeActiveTool("frames")}
+                onClick={() => {
+                  (window as unknown as { __corniciVista?: string }).__corniciVista = "collage";
+                  onChangeActiveTool("frames");
+                }}
                 className="group flex flex-col items-center gap-1.5"
               >
                 <span className="relative flex aspect-square w-full max-w-[84px] items-center justify-center rounded-2xl bg-cyan-100 text-cyan-700 shadow-sm transition-transform duration-150 group-hover:scale-105 group-hover:shadow-md">
