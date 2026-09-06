@@ -989,6 +989,44 @@ export const Navbar = ({
     input.click();
   };
 
+  // ── IMPORTA POWERPOINT (voce 115): stesso rito del PSD — file picker
+  // nativo, toast di attesa, esiti parziali DETTI (slide tagliate dal tetto
+  // pagine e elementi non convertibili non spariscono in silenzio).
+  const openPptxPicker = () => {
+    const input = document.createElement("input");
+    input.type = "file";
+    input.accept = ".pptx,application/vnd.openxmlformats-officedocument.presentationml.presentation";
+    input.onchange = async () => {
+      const file = input.files?.[0];
+      if (!file || !editor) return;
+      const toastId = toast.loading(t("navbar.openPptx.loading"));
+      try {
+        const esito = await editor.importaPptx(file);
+        if (!esito || esito.aggiunte === 0) {
+          toast.error(t("navbar.openPptx.error"), { id: toastId });
+          return;
+        }
+        if (esito.tagliate > 0 || esito.scartati > 0) {
+          toast.success(
+            t("navbar.openPptx.partial", {
+              n: esito.aggiunte,
+              s: esito.scartati + esito.tagliate,
+            }),
+            { id: toastId },
+          );
+        } else {
+          toast.success(t("navbar.openPptx.done", { n: esito.aggiunte }), {
+            id: toastId,
+          });
+        }
+      } catch (error) {
+        console.error("PPTX import failed", error);
+        toast.error(t("navbar.openPptx.error"), { id: toastId });
+      }
+    };
+    input.click();
+  };
+
   const { openFilePicker } = useFilePicker({
     accept: ".json",
     onFilesSuccessfullySelected: ({ plainFiles }: any) => {
@@ -1115,6 +1153,20 @@ export const Navbar = ({
               title={t("componenti.titolo")}
               description={t("componenti.desc")}
               onClick={() => setPannelloComponentiAperto(true)}
+            />
+            {/* VOCE 115 — l'altro verso del PPTX: l'export esiste da Presentazioni
+                V2, qui entra l'import. Ogni slide diventa una pagina NUOVA in coda
+                (il lavoro sul foglio non si tocca); testo, forme semplici e foto
+                arrivano come oggetti, il resto è contato e annunciato. */}
+            <MenuRow
+              testId="navbar-open-pptx"
+              icon={Presentation}
+              bg="bg-orange-100"
+              fg="text-orange-600"
+              title={t("navbar.openPptx")}
+              description={t("navbar.openPptx.desc")}
+              onClick={() => openPptxPicker()}
+            />
             />
             {/* VOCE 146: il salvataggio non vive solo nella barra degli
                 strumenti — su telefono quella riga scorre e «Salva ora» puo'
@@ -1305,6 +1357,19 @@ export const Navbar = ({
             onClick={() => editor?.onRedo()}
           >
             <Redo2 className="size-4" />
+          </Button>
+        </Hint>
+
+        {/* VOCE 140 resa EVIDENTE (richiesta Marco): trova-e-sostituisci aveva
+            solo la voce nel menu File e nessuno la trovava. Bottone in barra. */}
+        <Hint label={t("trova.apri")} side="bottom" sideOffset={10}>
+          <Button
+            variant="ghost"
+            size="icon"
+            data-testid="navbar-trova-bottone"
+            onClick={() => window.dispatchEvent(new Event("immaginia:trova"))}
+          >
+            <FileSearch className="size-4" />
           </Button>
         </Hint>
         <Separator orientation="vertical" className="mx-2" />

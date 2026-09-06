@@ -1,6 +1,9 @@
 "use client";
 
 import { fabric } from "fabric";
+// La guardia del text-path (feedback 10/8) va montata PRIMA di qualunque
+// serializzazione: è side-effect al suo import, come il setup dei font.
+import "@/features/editor/utils/guardia-textpath";
 import { caricaFontFamiglie } from "@/features/editor/utils/carica-font";
 import debounce from "lodash.debounce";
 import dynamic from "next/dynamic";
