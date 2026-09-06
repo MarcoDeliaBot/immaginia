@@ -2956,5 +2956,22 @@ export const es: Record<TranslationKey, string> = {
   "trova.bottoneSostituisci": "Reemplazar",
   "trova.bottoneTutto": "Reemplazar todo",
   "trova.nessuna": "Sin coincidencias",
-  "trova.risultato": "{n} reemplazos en {m} páginas"
+  "trova.risultato": "{n} reemplazos en {m} páginas",
+  "magicEraser.add": "Reconstruir zona",
+  "magicEraser.addHint": "Pinta la zona a reconstruir y reconstrúyela.",
+  "magicEraser.recolor": "Recolorar",
+  "magicEraser.recolorPick": "Color del retoque",
+  "elab.aggiungi": "Reconstruyendo la zona…",
+  "elab.ricolore": "Recolorando la zona…",
+  "memories.titolo": "Tus colecciones",
+  "memories.nuova": "Nueva colección",
+  "memories.condividi": "Compartir",
+  "memories.revoca": "Revocar",
+  "memories.vuoto": "Aún no hay colecciones: crea una",
+  "navbar.openPptx": "Abrir PowerPoint",
+  "navbar.openPptx.desc": "Cada diapositiva se convierte en página: texto, formas simples e imágenes. Lo demás se cuenta y se omite.",
+  "navbar.openPptx.loading": "Leyendo el archivo de PowerPoint…",
+  "navbar.openPptx.done": "Importadas {n} diapositivas de PowerPoint",
+  "navbar.openPptx.partial": "Importadas {n} diapositivas; {s} elementos no admitidos omitidos",
+  "navbar.openPptx.error": "No se puede leer este archivo de PowerPoint"
 };

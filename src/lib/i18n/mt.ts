@@ -2956,5 +2956,22 @@ export const mt: Record<TranslationKey, string> = {
   "trova.bottoneSostituisci": "Biddel",
   "trova.bottoneTutto": "Biddel kollox",
   "trova.nessuna": "L-ebda tqabbil",
-  "trova.risultato": "{n} tbidliet f'{m} paġni"
+  "trova.risultato": "{n} tbidliet f'{m} paġni",
+  "magicEraser.add": "Ibni mill-ġdid",
+  "magicEraser.addHint": "Pinġi l-in-naħa u ibniha mill-ġdid.",
+  "magicEraser.recolor": "Biddel il-kulur",
+  "magicEraser.recolorPick": "Kulur tar-tusha",
+  "elab.aggiungi": "Iniben mill-ġdid…",
+  "elab.ricolore": "Nibdel il-kulur…",
+  "memories.titolo": "Il-kollezzjonijiet tiegħek",
+  "memories.nuova": "Kollezzjoni ġdida",
+  "memories.condividi": "Aqsam",
+  "memories.revoca": "Irtira",
+  "memories.vuoto": "Għad m'hemm l-ebda kollezzjoni: oħloq waħda",
+  "navbar.openPptx": "Iftaħ PowerPoint",
+  "navbar.openPptx.desc": "Kull slide issir paġna: test, forom sempliċi u stampi. Il-bqija jiġu mgħoddha u maqbuża.",
+  "navbar.openPptx.loading": "Qed tiela l-file PowerPoint…",
+  "navbar.openPptx.done": "Importati {n} slides minn PowerPoint",
+  "navbar.openPptx.partial": "Importati {n} slides; {s} elementi mhux appoġġjati maqbuża",
+  "navbar.openPptx.error": "Dan il-file PowerPoint ma jistax jiġi mqara"
 };

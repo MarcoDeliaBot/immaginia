@@ -2956,5 +2956,22 @@ export const de: Record<TranslationKey, string> = {
   "trova.bottoneSostituisci": "Ersetzen",
   "trova.bottoneTutto": "Alle ersetzen",
   "trova.nessuna": "Keine Treffer",
-  "trova.risultato": "{n} Ersetzungen auf {m} Seiten"
+  "trova.risultato": "{n} Ersetzungen auf {m} Seiten",
+  "magicEraser.add": "Bereich neu aufbauen",
+  "magicEraser.addHint": "Male den Bereich ein und baue ihn neu auf.",
+  "magicEraser.recolor": "Umfärben",
+  "magicEraser.recolorPick": "Retusche-Farbe",
+  "elab.aggiungi": "Bereich wird neu aufgebaut…",
+  "elab.ricolore": "Bereich wird umgefärbt…",
+  "memories.titolo": "Deine Sammlungen",
+  "memories.nuova": "Neue Sammlung",
+  "memories.condividi": "Teilen",
+  "memories.revoca": "Widerrufen",
+  "memories.vuoto": "Noch keine Sammlungen: leg eine an",
+  "navbar.openPptx": "PowerPoint öffnen",
+  "navbar.openPptx.desc": "Jede Folie wird eine Seite: Text, einfache Formen und Bilder. Der Rest wird gezählt und übersprungen.",
+  "navbar.openPptx.loading": "PowerPoint-Datei wird gelesen…",
+  "navbar.openPptx.done": "{n} Folien aus PowerPoint importiert",
+  "navbar.openPptx.partial": "{n} Folien importiert; {s} nicht unterstützte Elemente übersprungen",
+  "navbar.openPptx.error": "Diese PowerPoint-Datei kann nicht gelesen werden"
 };

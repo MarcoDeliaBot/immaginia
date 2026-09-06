@@ -5,9 +5,22 @@
 // canvas che dipinge `frame-placeholder.ts`: chi apre il pannello Cornici vede
 // esattamente cio' che cadra' sul foglio. Ritagliato dalla sagoma: su una
 // stella il pittogramma non sborda dalle punte.
+//
+// ⚠️ INCARICO 195 (5/9): NELLE CELLE PICCOLE LE LETTERE ERANO QUASI BIANCHE.
+// Tre cause misurate: il tratteggio scalava col glifo (2,61 unità × 0,26 di
+// scala = 0,67 px sulla A, 0,31 sulla I); il velo di fondo portava l'offset
+// di centratura DUE volte (su `x` e su `transform`) scivolando fuori riquadro;
+// il riferimento comune era la W (474,4), che dimezzava tutte le altre.
+// Le cure: tratti a spessore di SCHERMO (`vector-effect="non-scaling-stroke"`
+// con larghezze fisse — anche il tratteggio, che a scala piccola spariva), il
+// velo è la SAGOMA STESSA riempita di sfumatura (un solo offset, e la lettera
+// si legge come forma piena come sulla tela), e il contorno usa
+// `SEGNAPOSTO_TESTO_MUTO` (contrasto ≥ 3 sul velo; l'azzurro BORDO/INCHIOSTRO
+// fermava a 1,8/2,3). La tela (`frame-placeholder.ts`) non cambia.
 // ─────────────────────────────────────────────────────────────────────────────
 "use client";
 
+import * as React from "react";
 import { useId } from "react";
 
 import {
@@ -29,10 +42,9 @@ export const SegnapostoSvg = ({
   path: string;
   w: number;
   h: number;
-  /** BUG 24/8: nei gruppi di lettere e cifre, la larghezza del glifo piu'
-      largo della sezione. Confrontandosi tutti sulla stessa larghezza di
-      riferimento, ogni glifo appare alla STESSA scala nella sua cella —
-      la W non sembra piu' grande delle altre. */
+  /** Nei gruppi di lettere e cifre il riferimento è la SECONDA più larga
+      (incarico 195): la W non comanda più la scala comune. Per la W stessa il
+      viewBox resta il suo, con il `preserveAspectRatio` a pareggiarla. */
   riferimento?: number;
 }) => {
   const larghezza = riferimento && riferimento >= w ? riferimento : w;
@@ -46,7 +58,6 @@ export const SegnapostoSvg = ({
   const cx = larghezza / 2;
   const cy = h / 2;
   const idGrad = `grad-${idClip}`;
-  const spessore = Math.max(1.2, lato / 70);
 
   const card = (
     x: number,
@@ -73,13 +84,13 @@ export const SegnapostoSvg = ({
           <stop offset="100%" stopColor={SEGNAPOSTO_SFONDO_BASSO} />
         </linearGradient>
       </defs>
-      <rect
-        x={(larghezza - w) / 2}
-        y={0}
-        width={w}
-        height={h}
-        fill={`url(#${idGrad})`}
+      {/* il velo è la SAGOMA riempita di sfumatura: la lettera si legge come
+          forma piena (come sulla tela) e un solo offset — prima c'erano sia
+          `x` sia `transform` e scivolava fuori riquadro */}
+      <path
+        d={path}
         transform={`translate(${(larghezza - w) / 2} 0)`}
+        fill={`url(#${idGrad})`}
       />
       <g
         clipPath={`url(#${idClip})`}
@@ -91,7 +102,8 @@ export const SegnapostoSvg = ({
             d={card(gw * 0.2, gh * 0.03, gw * 0.52, gh * 0.62, gw * 0.08)}
             fill="rgba(255,255,255,.55)"
             stroke="#B7D2FA"
-            strokeWidth={spessore}
+            strokeWidth={1.2}
+            vectorEffect="non-scaling-stroke"
           />
         </g>
         {/* la card davanti, col paesaggio */}
@@ -100,7 +112,8 @@ export const SegnapostoSvg = ({
             d={card(gw * 0.15, gh * 0.11, gw * 0.58, gh * 0.7, gw * 0.08)}
             fill="rgba(255,255,255,.92)"
             stroke="#7EA9EF"
-            strokeWidth={spessore}
+            strokeWidth={1.2}
+            vectorEffect="non-scaling-stroke"
           />
           <rect
             x={gw * 0.22}
@@ -123,32 +136,39 @@ export const SegnapostoSvg = ({
           r={lato * 0.16}
           fill="#F7FBFF"
           stroke="#B7D2FA"
-          strokeWidth={spessore}
+          strokeWidth={1.2}
+          vectorEffect="non-scaling-stroke"
         />
         <path
           d={`M ${gw * 0.72 - lato * 0.07} ${gh * 0.72} H ${gw * 0.72 + lato * 0.07} M ${gw * 0.72} ${gh * 0.72 - lato * 0.07} V ${gh * 0.72 + lato * 0.07}`}
           stroke={SEGNAPOSTO_PIU}
-          strokeWidth={Math.max(1.6, lato / 34)}
+          strokeWidth={1.6}
           strokeLinecap="round"
+          vectorEffect="non-scaling-stroke"
         />
         {/* le sparkle: tre, asimmetriche */}
         <path
-          d={`M ${gw * 1.02} ${gh * 0.06} q 0 ${lato * 0.05} ${lato * 0.05} ${lato * 0.05} q ${-lato * 0.05} 0 ${-lato * 0.05} ${lato * 0.05} q 0 ${-lato * 0.05} ${-lato * 0.05} ${-lato * 0.05} q ${lato * 0.05} 0 ${lato * 0.05} ${-lato * 0.05} Z`}
+          d={`M ${gw * 1.02} ${gh * 0.06} q 0 ${lato * 0.05} ${lato * 0.05} ${lato * 0.05} q ${-lato * 0.05} 0 ${-lato * 0.05} ${-lato * 0.05} q 0 ${-lato * 0.05} ${-lato * 0.05} ${-lato * 0.05} q ${lato * 0.05} 0 ${lato * 0.05} ${-lato * 0.05} Z`}
           fill={SEGNAPOSTO_STELLA}
           opacity={0.8}
         />
         <circle cx={gw * 0.02} cy={gh * 0.55} r={lato * 0.025} fill={SEGNAPOSTO_STELLA} opacity={0.65} />
         <circle cx={gw * 0.9} cy={gh * 0.02} r={lato * 0.02} fill={SEGNAPOSTO_STELLA} opacity={0.55} />
       </g>
-      {/* il bordo tratteggiato segue la sagoma, come sul foglio */}
+      {/* il bordo tratteggiato segue la sagoma, come sul foglio. A spessore di
+          SCHERMO (non-scaling): nella cella delle lettere la scala era 0,26 e
+          il tratteggio diventava 0,3-0,7 px — quasi bianco. Il grigio-blu
+          TESTO_MUTO (e non l'azzurro BORDO) porta il contrasto oltre 3:1 sul
+          velo chiaro, giorno e notte. */}
       <path
         d={path}
         transform={`translate(${(larghezza - w) / 2} 0)`}
         fill="none"
-        stroke={SEGNAPOSTO_BORDO}
-        strokeWidth={Math.max(1.2, lato / 45)}
+        stroke={SEGNAPOSTO_TESTO_MUTO}
+        strokeWidth={1.6}
         strokeDasharray="7 6"
         strokeLinecap="round"
+        vectorEffect="non-scaling-stroke"
       />
       {/* il sussurro per chi non riconosce il pittogramma (solo anteprime alte) */}
       {h >= 120 && (

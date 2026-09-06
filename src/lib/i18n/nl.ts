@@ -2956,5 +2956,22 @@ export const nl: Record<TranslationKey, string> = {
   "trova.bottoneSostituisci": "Vervangen",
   "trova.bottoneTutto": "Alles vervangen",
   "trova.nessuna": "Geen overeenkomsten",
-  "trova.risultato": "{n} vervangingen op {m} pagina's"
+  "trova.risultato": "{n} vervangingen op {m} pagina's",
+  "magicEraser.add": "Gebied heropbouwen",
+  "magicEraser.addHint": "Verf het gebied en bouw het opnieuw op.",
+  "magicEraser.recolor": "Kleur aanpassen",
+  "magicEraser.recolorPick": "Retoucheerkleur",
+  "elab.aggiungi": "Gebied wordt herbouwd…",
+  "elab.ricolore": "Gebied wordt gekleurd…",
+  "memories.titolo": "Jouw verzamelingen",
+  "memories.nuova": "Nieuwe verzameling",
+  "memories.condividi": "Delen",
+  "memories.revoca": "Intrekken",
+  "memories.vuoto": "Nog geen verzamelingen: maak er een",
+  "navbar.openPptx": "PowerPoint openen",
+  "navbar.openPptx.desc": "Elke dia wordt een pagina: tekst, eenvoudige vormen en afbeeldingen. De rest wordt geteld en overgeslagen.",
+  "navbar.openPptx.loading": "PowerPointbestand wordt gelezen…",
+  "navbar.openPptx.done": "{n} dia's geïmporteerd uit PowerPoint",
+  "navbar.openPptx.partial": "{n} dia's geïmporteerd; {s} niet-ondersteunde elementen overgeslagen",
+  "navbar.openPptx.error": "Dit PowerPointbestand kan niet worden gelezen"
 };
