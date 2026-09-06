@@ -20,6 +20,11 @@ export interface MagicLayerBlock {
   w: number;
   h: number;
   color: string;
+  /** Voce 64: la famiglia del font STIMATA dalla filiera OCR. Valorizzata
+      sempre: stima tesseract (maggioranza delle parole) o il ripiego
+      dichiarato (la famiglia predefinita di casa) quando il motore non
+      espone nulla. */
+  fontFamily?: string;
 }
 
 export interface MagicLayersResult {
@@ -38,6 +43,9 @@ export interface RawOcrBlock {
   conf: number;
   /** motore/passata di provenienza (paddle = OCR V2, ink = binarizzata) */
   src?: "plain" | "ink" | "paddle";
+  /** Voce 64: la stima del font (tesseract espone font_name per riga e
+      parola; PaddleOCR no). Assente = il motore non l'ha detta. */
+  fontFamily?: string;
 }
 
 // ── CANCELLO DI QUALITÀ OCR (21/7, poster fotografico di Marco) ─────────────
@@ -89,6 +97,36 @@ export function filterOcrBlocks(
   if (totalArea > nw * nh * 0.6) return [];
   return out;
 }
+
+// ── VOCE 64: la stima del font ──────────────────────────────────────────────
+// tesseract espone `font_name` per riga e per parola; PaddleOCR (PP-OCRv4)
+// espone solo testo e confidenza, niente stile. La stima onesta è il voto di
+// maggioranza delle parole della riga; se nessuna parola dichiara un font il
+// chiamante applica il ripiego dichiarato (la famiglia predefinita di casa,
+// "Arial" — la costante canonica sta in features/editor/types, che qui non si
+// importa per non trascinare fabric nel grafo di questo modulo).
+export const stimaFontFamiglia = (
+  nomi: (string | undefined | null)[],
+): string | undefined => {
+  const conteggi = new Map<string, { n: number; esempio: string }>();
+  for (const nome of nomi) {
+    const v = nome?.trim();
+    if (!v) continue;
+    const chiave = v.toLowerCase();
+    const voce = conteggi.get(chiave) ?? { n: 0, esempio: v };
+    voce.n++;
+    conteggi.set(chiave, voce);
+  }
+  let migliore: { n: number; esempio: string } | undefined;
+  for (const voce of conteggi.values())
+    if (!migliore || voce.n > migliore.n) migliore = voce;
+  return migliore?.esempio;
+};
+
+/** Il font di una RIGA tesseract: voto di maggioranza sulle sue parole. */
+export const fontFamigliaDiRiga = (
+  words: { font_name?: string }[] | undefined,
+): string | undefined => stimaFontFamiglia((words ?? []).map((w) => w?.font_name));
 
 // ── Passata "INCHIOSTRO BIANCO" (21/7, provata empiricamente sul poster di
 // Marco): tesseract è quasi cieco davanti al testo BIANCO su fotografia
@@ -518,6 +556,14 @@ export async function decomposeFlatImage(
       w: (b?.bbox?.x1 ?? 0) - (b?.bbox?.x0 ?? 0),
       h: (b?.bbox?.y1 ?? 0) - (b?.bbox?.y0 ?? 0),
       conf: b?.confidence ?? 100,
+      // voce 64: il font della riga (voto sulle parole) o della parola stessa
+      fontFamily:
+        fontFamigliaDiRiga(
+          Array.isArray(b?.words) ? (b.words as { font_name?: string }[]) : [],
+        ) ??
+        (typeof b?.font_name === "string" && b.font_name.trim()
+          ? b.font_name.trim()
+          : undefined),
     }));
   };
 
@@ -597,6 +643,7 @@ export async function decomposeFlatImage(
     y: b.y,
     w: b.w,
     h: b.h,
+    fontFamily: b.fontFamily ?? "Arial",
     color:
       (b as RawOcrBlock & { color?: string }).color ??
       (b.src === "paddle"
