@@ -234,9 +234,42 @@ export const attaccaSondaggio = (
   const chiave = (id: string) => (conPagine ? chiaveDiPagina(pagina, id) : id);
   /** La pagina di una chiave; quelle vecchie, senza prefisso, sono della prima. */
   const paginaDi = (k: string) => spaccaChiave(k).pagina ?? prima;
+  // La pagina può cambiare DURANTE fetch/enliven, prima del prossimo giro.
+  const paginaPronta = () => !conPagine || opzioni.pagina?.()?.attiva === pagina;
+
+  /** Registra anche i gesti compiuti mentre una risposta era in volo. */
+  const raccogliGesti = () => {
+    if (fermo || !me || solaLettura || !foto || !paginaPronta()) return;
+    const adesso = fotografa(canvas, foto);
+    const cambi = diffFoto(foto, adesso);
+    if (!cambi.length) return;
+    // Un oggetto del documento base può non avere ancora una nascita nella
+    // storia. La stessa regola vale prima dell'invio e al ritorno della rete.
+    const nascite = new Set<string>();
+    const completi: Array<{ oggetto: string; campo: string; valore: unknown }> = [];
+    for (const c of cambi) {
+      const k = chiave(c.oggetto);
+      if (c.campo === CAMPO_CREA) nascite.add(k);
+      else if (
+        c.campo !== CAMPO_ELIMINA &&
+        !nascite.has(k) &&
+        !stato.oggetti[k]?.campi[CAMPO_CREA] &&
+        adesso[c.oggetto]
+      ) {
+        completi.push({ oggetto: k, campo: CAMPO_CREA, valore: adesso[c.oggetto].campi });
+        nascite.add(k);
+      }
+      completi.push({ oggetto: k, campo: c.campo, valore: c.valore });
+    }
+    const clock = prossimoClock(stato);
+    const nuove = completi.map((c) => ({ id: nuovoIdOp(), autore: me as string, clock, ...c }));
+    stato = fondiProgetto(stato, { operazioni: nuove, oggetti: {} });
+    coda.push(...nuove);
+    foto = adesso;
+  };
 
   const consolida = () => {
-    if (fermo || !foto || materializzazioniInVolo > 0) return;
+    if (fermo || !foto || !paginaPronta() || materializzazioniInVolo > 0) return;
     // Un cursore in difetto è innocuo; uno oltre le pendenti mentirebbe.
     let tetto = cursore;
     for (const lista of pendenti.values()) {
@@ -257,7 +290,7 @@ export const attaccaSondaggio = (
     const mie: OperazioneProgetto[] = [];
     for (const coppia of coppie) {
       const dove = paginaDi(coppia.op.oggetto);
-      if (dove === pagina) {
+      if (dove === pagina && paginaPronta()) {
         mie.push(coppia.op);
       } else {
         const lista = pendenti.get(dove) ?? [];
@@ -362,13 +395,28 @@ export const attaccaSondaggio = (
           .then((nati) => {
             const nato = nati[0] as fabric.Object | undefined;
             if (!nato || fermo) return;
-            if (conPagine && pagina !== paginaDelVincitore) {
+            if (!paginaPronta() || pagina !== paginaDelVincitore) {
               rimandaAllaPagina(paginaDelVincitore, id, campi);
+              return;
+            }
+            raccogliGesti();
+            // La vita e i campi possono essere cambiati mentre Fabric
+            // caricava l'oggetto: un risultato vecchio non deve resuscitarlo
+            // né duplicare un oggetto già materializzato da un'altra risposta.
+            const attuale = vistaOggetto(stato, id);
+            if (!attuale || findCanvasObjectById(canvas, idTela)) return;
+            const serialeAttuale = {
+              ...(typeof attuale.base === "object" && attuale.base ? attuale.base : {}),
+              ...attuale.campi,
+              objectId: idTela,
+            };
+            if (JSON.stringify(serialeAttuale) !== JSON.stringify(seriale)) {
+              applicaVincitori(ricevute.filter((op) => op.oggetto === id));
               return;
             }
             (nato as unknown as { objectId: string }).objectId = idTela;
             canvas.add(nato);
-            if (vista.ordine !== null) muoviAlPiano(canvas, nato, vista.ordine);
+            if (attuale.ordine !== null) muoviAlPiano(canvas, nato, attuale.ordine);
             // ⚠️ La foto va aggiornata QUI, per questo id solo. Il confine
             // (voce 95) e' asincrono, mentre la primitiva grezza di prima
             // materializzava una forma in modo SINCRONO: il giro faceva
@@ -431,6 +479,7 @@ export const attaccaSondaggio = (
         };
         if (daRivivere.length) {
           const paginaDelCampo = pagina;
+          let sincrono = true;
           materializzazioniInVolo += 1;
           (fabric.util as unknown as {
             enlivenPatterns: (p: unknown[], cb: (vivi: unknown[]) => void) => void;
@@ -441,12 +490,25 @@ export const attaccaSondaggio = (
               if (fermo) return;
               // Il pattern e' atterrato su un'altra pagina: `gia` non e' piu'
               // sulla tela — i campi ripartono dalle pendenti della sua.
-              if (conPagine && pagina !== paginaDelCampo) {
+              if (!paginaPronta() || pagina !== paginaDelCampo) {
                 rimandaAllaPagina(paginaDelCampo, id, campi);
                 consolida();
                 return;
               }
+              // Una callback sincrona è ancora dentro l'applicazione del
+              // lotto remoto. Solo dopo un'attesa possono esserci nuovi gesti.
+              if (!sincrono) raccogliGesti();
+              const attuale = vistaOggetto(stato, id);
+              if (!attuale || findCanvasObjectById(canvas, idTela) !== gia) {
+                consolida();
+                return;
+              }
               daRivivere.forEach((campo, i) => { daImpostare[campo] = vivi[i]; });
+              for (const campo of Object.keys(daImpostare)) {
+                if (JSON.stringify(attuale.campi[campo]) !== JSON.stringify(vista.campi[campo])) {
+                  delete daImpostare[campo];
+                }
+              }
               applica();
               // Il pattern e' atterrato DOPO la fotografia del giro (stessa
               // lezione di 0f8dd158): la foto si aggiorna per QUESTO id solo,
@@ -462,6 +524,7 @@ export const attaccaSondaggio = (
               consolida();
             },
           );
+          sincrono = false;
         } else {
           applica();
         }
@@ -553,41 +616,10 @@ export const attaccaSondaggio = (
         }
       }
       // 1) i gesti locali diventano operazioni (solo a riscaldamento finito)
-      if (me && !solaLettura && foto) {
-        const adesso = fotografa(canvas, foto);
-        const cambi = diffFoto(foto, adesso);
-        if (cambi.length) {
-          // ⚠️ La nascita pigra: un campo che cambia su un oggetto che la
-          // storia non conosce (nato nel riscaldamento, o parte del documento
-          // base) viaggia preceduto dal suo `crea`, altrimenti chi riceve non
-          // ha niente da materializzare. Per chi l'oggetto ce l'ha già il
-          // `crea` è innocuo: si applica solo a chi non lo vede.
-          // Il diff parla in id nudi di tela; la chiave porta la pagina.
-          const nascite = new Set<string>();
-          const completi: Array<{ oggetto: string; campo: string; valore: unknown }> = [];
-          for (const c of cambi) {
-            const k = chiave(c.oggetto);
-            if (c.campo === CAMPO_CREA) nascite.add(k);
-            else if (
-              c.campo !== CAMPO_ELIMINA &&
-              !nascite.has(k) &&
-              !stato.oggetti[k]?.campi[CAMPO_CREA] &&
-              adesso[c.oggetto]
-            ) {
-              completi.push({ oggetto: k, campo: CAMPO_CREA, valore: adesso[c.oggetto].campi });
-              nascite.add(k);
-            }
-            completi.push({ oggetto: k, campo: c.campo, valore: c.valore });
-          }
-          const clock = prossimoClock(stato);
-          const nuove = completi.map((c) => ({ id: nuovoIdOp(), autore: me as string, clock, ...c }));
-          stato = fondiProgetto(stato, { operazioni: nuove, oggetti: {} });
-          coda.push(...nuove);
-          foto = adesso;
-        }
-      }
+      raccogliGesti();
       // 2) la consegna: se fallisce la coda resta, e rimandare non duplica
       if (me && !solaLettura && coda.length) {
+        const inviate = new Set(coda.map((op) => op.id));
         const r = await fetch(via, {
           method: "POST",
           headers: { "Content-Type": "application/json" },
@@ -597,7 +629,10 @@ export const attaccaSondaggio = (
             })),
           }),
         });
-        if (r.ok) coda = [];
+        if (fermo) return;
+        // Una callback asincrona può avere raccolto altri gesti durante POST.
+        // Si tolgono solo le operazioni appartenenti a questa richiesta.
+        if (r.ok) coda = coda.filter((op) => !inviate.has(op.id));
         // Il server ha respinto ALLA FONTE: chi non può scrivere smette di
         // provarci — le sue operazioni non entreranno mai nella storia.
         else if (r.status === 403 || r.status === 404) passaASolaLettura(r.status);
@@ -616,6 +651,12 @@ export const attaccaSondaggio = (
             me: string;
           };
         };
+        if (fermo) return;
+        // Prima di applicare l'eco, registra i gesti più recenti. Una foto
+        // scattata solo DOPO l'applicazione perderebbe sia il gesto sia la
+        // possibilità di rilevarlo al giro seguente. Non si filtrano gli
+        // autori: un'altra sessione dello stesso account deve restare visibile.
+        raccogliGesti();
         me ??= String(data.me ?? "");
         opzioni.onPresenti?.((data.presenti ?? []).filter((p) => p.userId !== data.me));
         const grezze = data.ops ?? [];
@@ -653,7 +694,7 @@ export const attaccaSondaggio = (
       }
       // Il riscaldamento finisce quando il foglio ha caricato (o comunque al
       // quarto giro, per i progetti vuoti): da lì il diff misura solo i gesti.
-      if (!foto && me) {
+      if (!foto && me && paginaPronta()) {
         const caricato = canvas.getObjects().some((o) => !eDiServizio(o));
         if ((giri >= 2 && caricato) || giri >= 4) {
           if (stato.operazioni.length) {
