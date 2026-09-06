@@ -1078,7 +1078,10 @@ export const Navbar = ({
       />
       <div className="order-last flex h-11 w-full min-w-0 items-center gap-x-1 overflow-x-auto overscroll-x-contain [scrollbar-width:none] [&::-webkit-scrollbar]:hidden [&_button]:shrink-0 lg:order-none lg:h-full lg:w-full lg:overflow-visible [@media(max-height:500px)]:order-none [@media(max-height:500px)]:flex-1 [@media(max-height:500px)]:w-auto">
         <TrovaSostituisciDialog editor={editor} />
-        <Button variant="ghost" size="icon" aria-label={t("navbar.workflows")} title={t("navbar.workflows")} data-testid="workflow-open" disabled={!editor} onClick={() => setWorkflowsOpen(true)}><Layers3 className="size-4" /></Button>
+        <Button variant="outline" size="sm" className="gap-2 whitespace-nowrap" data-testid="workflow-open" disabled={!editor} onClick={() => setWorkflowsOpen(true)}>
+          <Layers3 className="size-4" aria-hidden="true" />
+          {t("navbar.workflows")}
+        </Button>
         <DropdownMenu modal={false}>
           <DropdownMenuTrigger asChild>
             <Button size="sm" variant="ghost" data-testid="navbar-file">

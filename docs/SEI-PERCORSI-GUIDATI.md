@@ -4,6 +4,12 @@
 
 Marco ha chiesto tutte e sei le novità, partendo da aggiornamento delle campagne e approvazione del cliente. Questo documento descrive ciò che è stato costruito e i limiti della prima consegna. Non dichiara attivi collegamenti a negozi o piattaforme pubblicitarie che non sono stati realizzati.
 
+**Dove sono i comandi:** nell'editor il pulsante **Percorsi guidati** ha il nome
+scritto per esteso, nella barra in alto subito prima di **File**. Apre foto,
+annunci e presentazioni. Le campagne si aprono invece da **In blocco** nella
+barra laterale. Nella pagina di collaudo, la prova 1 parte da **Carica il foglio
+iniziale** nella colonna delle istruzioni: non richiede Percorsi guidati.
+
 ## 1. Aggiornare una campagna senza ricominciare
 
 Esempio: hai preparato le offerte di un negozio. Cambiano due prezzi. Carichi il nuovo foglio e controlli le differenze prima di aggiornare le pagine collegate.

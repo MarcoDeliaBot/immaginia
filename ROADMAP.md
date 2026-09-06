@@ -8,6 +8,10 @@
 
 ## 🔵 PRESE — chi sta lavorando a cosa ADESSO
 
+> **6 settembre 2026 — riconoscibilità dei percorsi nel ramo locale.**
+> Il pulsante prima composto dalla sola icona mostra ora «Percorsi guidati»
+> per esteso, prima di File. Guida corretta: le campagne partono da In blocco.
+
 > **6 settembre 2026 — sei percorsi richiesti da Marco, ramo locale
 > `codex/six-product-workflows`.** Implementati aggiornamento campagne da CSV,
 > decisioni del cliente legate alla versione, foto prodotto su copia, varianti

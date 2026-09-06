@@ -25,6 +25,15 @@
 > estratta per verificare che non compaia una chiave grezza al posto del testo.
 
 
+## 6 settembre 2026 — rendere riconoscibile il pulsante dei percorsi
+
+Marco non trovava «Percorsi guidati», citato nella consegna: la barra mostrava
+soltanto un'icona con titolo al passaggio del mouse. Il pulsante ora mostra il
+testo tradotto per esteso, prima di File, anche nella barra scorrevole mobile.
+La guida distingue l'accesso a foto/annunci/presentazioni da quello alle
+campagne, che usano In blocco. Nessun cambiamento al comportamento del motore.
+Correzione nella copia locale e nel suo collaudo; non attesta pubblicazione.
+
 ## 6 settembre 2026 — sei percorsi guidati, implementazione locale
 
 Marco ha chiesto **tutte e sei le novità, iniziando dalle prime due**. Il lavoro

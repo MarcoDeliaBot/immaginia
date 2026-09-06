@@ -61,13 +61,20 @@ differito dell'editor:
 
 | Misura | Risultato | Limite esistente |
 |---|---:|---:|
-| JavaScript totale per aprire l'editor | 1.682.835 byte | 1.690.000 byte |
-| Stesso codice compresso | 516.643 byte | 520.000 byte |
+| JavaScript totale per aprire l'editor | 1.682.854 byte | 1.690.000 byte |
+| Stesso codice compresso | 516.660 byte | 520.000 byte |
 | Righe del motore principale dell'editor | 2.097 | 2.110 |
 
 Il selettore JSON usa il controllo nativo del browser e riapre realmente la
 copia scaricata. Le funzioni nuove, il motore delle campagne, la presentazione
 e l'interfaccia di recupero vengono caricati quando servono.
+
+Correzione successiva del 6 settembre: «Percorsi guidati» era soltanto il nome
+accessibile e il titolo di un'icona. Ora è testo visibile nel pulsante, prima
+di File. Verificati testo effettivamente mostrato, apertura della finestra,
+TypeScript, lint del componente e nuova compilazione di produzione. Le misure
+qui sopra includono questa correzione. Le schede di collaudo già aperte prima
+della modifica vanno ricaricate per vedere il nuovo pulsante.
 
 ## Confini della prova
 
