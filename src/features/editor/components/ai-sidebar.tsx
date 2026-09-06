@@ -21,6 +21,7 @@ import {
 import { usePaywall } from "@/features/subscriptions/hooks/use-paywall";
 
 import { ActiveTool, Editor } from "@/features/editor/types";
+import { PannelloAiCanvas } from "@/features/editor/components/pannello-assistente-tela";
 import { ToolSidebarClose } from "@/features/editor/components/tool-sidebar-close";
 import { ToolSidebarHeader } from "@/features/editor/components/tool-sidebar-header";
 
@@ -1046,6 +1047,8 @@ export const AiSidebar = ({
             </form>
           </div>
         )}
+        {/* VOCE 153 — AI canvas: proponi → conferma o scarta (mai automatico) */}
+        <PannelloAiCanvas editor={editor} />
       </ScrollArea>
       <ToolSidebarClose onClick={onClose} />
     </aside>
