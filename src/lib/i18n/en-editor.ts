@@ -1060,5 +1060,11 @@ export const enEditor = {
   "scarica.qualita": "Quality",
   "scarica.pagine": "Pages",
   "scarica.pagine.aiuto": "e.g. 1, 3 — empty = all",
-  "scarica.descrizione": "Pick format, size and quality"
+  "scarica.descrizione": "Pick format, size and quality",
+  "magicEraser.add": "Rebuild area",
+  "magicEraser.addHint": "Brush the area to rebuild, then rebuild it.",
+  "magicEraser.recolor": "Recolor",
+  "magicEraser.recolorPick": "Recolor color",
+  "elab.aggiungi": "Rebuilding the area…",
+  "elab.ricolore": "Recoloring the area…"
 } as const;
