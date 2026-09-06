@@ -2963,4 +2963,9 @@ export const is: Record<TranslationKey, string> = {
   "magicEraser.recolorPick": "Litur viðbótar",
   "elab.aggiungi": "Endurgeri svæðið…",
   "elab.ricolore": "Lita svæðið aftur…"
+  "memories.titolo": "Söfnin þín",
+  "memories.nuova": "Nýtt safn",
+  "memories.condividi": "Deila",
+  "memories.revoca": "Afturkalla",
+  "memories.vuoto": "Enn engar söfn: búðu til eitt"
 };

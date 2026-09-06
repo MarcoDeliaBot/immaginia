@@ -2963,4 +2963,9 @@ export const ro: Record<TranslationKey, string> = {
   "magicEraser.recolorPick": "Culoarea retușului",
   "elab.aggiungi": "Reconstruiesc zona…",
   "elab.ricolore": "Recolorez zona…"
+  "memories.titolo": "Colecțiile tale",
+  "memories.nuova": "Colecție nouă",
+  "memories.condividi": "Partajează",
+  "memories.revoca": "Retrage",
+  "memories.vuoto": "Încă nicio colecție: creează una"
 };

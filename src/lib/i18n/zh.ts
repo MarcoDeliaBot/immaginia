@@ -2970,4 +2970,9 @@ export const zh: Record<TranslationKey, string> = {
   "magicEraser.recolorPick": "修图颜色",
   "elab.aggiungi": "正在重建区域…",
   "elab.ricolore": "正在重新上色…"
+  "memories.titolo": "你的合集",
+  "memories.nuova": "新建合集",
+  "memories.condividi": "分享",
+  "memories.revoca": "撤销分享",
+  "memories.vuoto": "还没有合集：创建一个吧"
 };

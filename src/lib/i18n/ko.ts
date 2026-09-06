@@ -2970,4 +2970,9 @@ export const ko: Record<TranslationKey, string> = {
   "magicEraser.recolorPick": "보정 색",
   "elab.aggiungi": "영역을 다시 만드는 중…",
   "elab.ricolore": "영역 색을 바꾸는 중…"
+  "memories.titolo": "내 컬렉션",
+  "memories.nuova": "새 컬렉션",
+  "memories.condividi": "공유",
+  "memories.revoca": "공유 취소",
+  "memories.vuoto": "추억 추가"
 };

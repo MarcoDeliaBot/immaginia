@@ -2963,4 +2963,9 @@ export const uk: Record<TranslationKey, string> = {
   "magicEraser.recolorPick": "Колір ретуші",
   "elab.aggiungi": "Відновлюю область…",
   "elab.ricolore": "Перефарбовую область…"
+  "memories.titolo": "Ваші добірки",
+  "memories.nuova": "Нова добірка",
+  "memories.condividi": "Поділитися",
+  "memories.revoca": "Відкликати",
+  "memories.vuoto": "Ще немає добірок: створи першу"
 };

@@ -2963,4 +2963,9 @@ export const ga: Record<TranslationKey, string> = {
   "magicEraser.recolorPick": "Dath na hathbhreithnithe",
   "elab.aggiungi": "Ag atógáil an cheantair…",
   "elab.ricolore": "Ag athdhathú an cheantair…"
+  "memories.titolo": "Do chruinnithe",
+  "memories.nuova": "Cruinneas nua",
+  "memories.condividi": "Comhroinn",
+  "memories.revoca": "Cuir ar ceal",
+  "memories.vuoto": "Faoi láthair níl aon bhailiúchán: cruthaigh ceann"
 };

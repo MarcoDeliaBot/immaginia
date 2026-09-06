@@ -2963,4 +2963,9 @@ export const lt: Record<TranslationKey, string> = {
   "magicEraser.recolorPick": "Retušo spalva",
   "elab.aggiungi": "Atkuriu sritį…",
   "elab.ricolore": "Keičiu srities spalvą…"
+  "memories.titolo": "Tavo rinkiniai",
+  "memories.nuova": "Naujas rinkinys",
+  "memories.condividi": "Bendrinti",
+  "memories.revoca": "Atšaukti",
+  "memories.vuoto": "Dar nėra rinkinių: sukurk pirmąjį"
 };

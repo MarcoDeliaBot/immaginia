@@ -2963,4 +2963,9 @@ export const no: Record<TranslationKey, string> = {
   "magicEraser.recolorPick": "Retusjfarge",
   "elab.aggiungi": "Bygger om området…",
   "elab.ricolore": "Endrer farge på området…"
+  "memories.titolo": "Samlingene dine",
+  "memories.nuova": "Ny samling",
+  "memories.condividi": "Del",
+  "memories.revoca": "Tilbakekall",
+  "memories.vuoto": "Ingen samlinger ennå: lag en"
 };

@@ -2960,4 +2960,9 @@ export const ru: Record<TranslationKey, string> = {
   "magicEraser.recolorPick": "Цвет ретуши",
   "elab.aggiungi": "Восстанавливаю область…",
   "elab.ricolore": "Перекрашиваю область…"
+  "memories.titolo": "Ваши подборки",
+  "memories.nuova": "Новая подборка",
+  "memories.condividi": "Поделиться",
+  "memories.revoca": "Отозвать",
+  "memories.vuoto": "Пока нет подборок: создай первую"
 };

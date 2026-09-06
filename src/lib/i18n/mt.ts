@@ -2963,4 +2963,9 @@ export const mt: Record<TranslationKey, string> = {
   "magicEraser.recolorPick": "Kulur tar-tusha",
   "elab.aggiungi": "Iniben mill-ġdid…",
   "elab.ricolore": "Nibdel il-kulur…"
+  "memories.titolo": "Il-kollezzjonijiet tiegħek",
+  "memories.nuova": "Kollezzjoni ġdida",
+  "memories.condividi": "Aqsam",
+  "memories.revoca": "Irtira",
+  "memories.vuoto": "Għad m'hemm l-ebda kollezzjoni: oħloq waħda"
 };

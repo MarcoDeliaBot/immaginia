@@ -2963,4 +2963,9 @@ export const sv: Record<TranslationKey, string> = {
   "magicEraser.recolorPick": "Retuschfärg",
   "elab.aggiungi": "Bygger om området…",
   "elab.ricolore": "Ändrar färg på området…"
+  "memories.titolo": "Dina samlingar",
+  "memories.nuova": "Ny samling",
+  "memories.condividi": "Dela",
+  "memories.revoca": "Ångra delning",
+  "memories.vuoto": "Inga samlingar ännu: skapa en"
 };

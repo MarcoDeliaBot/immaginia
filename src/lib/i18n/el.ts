@@ -2963,4 +2963,9 @@ export const el: Record<TranslationKey, string> = {
   "magicEraser.recolorPick": "Χρώμα ρετουσέ",
   "elab.aggiungi": "Αναδομώ την περιοχή…",
   "elab.ricolore": "Αλλάζω χρώμα περιοχής…"
+  "memories.titolo": "Οι συλλογές σου",
+  "memories.nuova": "Νέα συλλογή",
+  "memories.condividi": "Κοινοποίηση",
+  "memories.revoca": "Ανάκληση",
+  "memories.vuoto": "Καμία συλλογή ακόμη: δημιούργησε μία"
 };

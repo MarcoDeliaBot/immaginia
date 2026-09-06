@@ -2963,4 +2963,9 @@ export const sl: Record<TranslationKey, string> = {
   "magicEraser.recolorPick": "Barva retuša",
   "elab.aggiungi": "Obnavljam območje…",
   "elab.ricolore": "Prebarvam območje…"
+  "memories.titolo": "Tvoje zbirke",
+  "memories.nuova": "Nova zbirka",
+  "memories.condividi": "Deli",
+  "memories.revoca": "Prekliči",
+  "memories.vuoto": "Še ni zbirk: ustvari prvo"
 };

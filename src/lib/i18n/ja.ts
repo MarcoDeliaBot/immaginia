@@ -2970,4 +2970,9 @@ export const ja: Record<TranslationKey, string> = {
   "magicEraser.recolorPick": "加工の色",
   "elab.aggiungi": "領域を再構築中…",
   "elab.ricolore": "領域の色を変えています…"
+  "memories.titolo": "あなたのコレクション",
+  "memories.nuova": "新しいコレクション",
+  "memories.condividi": "共有",
+  "memories.revoca": "取り消す",
+  "memories.vuoto": "コレクションはまだありません：作りましょう"
 };

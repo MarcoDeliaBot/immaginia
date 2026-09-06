@@ -2963,4 +2963,9 @@ export const fi: Record<TranslationKey, string> = {
   "magicEraser.recolorPick": "Retusoinnin väri",
   "elab.aggiungi": "Rakennan aluetta…",
   "elab.ricolore": "Väritän aluetta uudelleen…"
+  "memories.titolo": "Kokoelmasi",
+  "memories.nuova": "Uusi kokoelma",
+  "memories.condividi": "Jaa",
+  "memories.revoca": "Peru jakaminen",
+  "memories.vuoto": "Ei vielä kokoelmia: luo yksi"
 };

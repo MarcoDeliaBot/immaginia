@@ -2963,4 +2963,9 @@ export const eu: Record<TranslationKey, string> = {
   "magicEraser.recolorPick": "Erretusaren kolorea",
   "elab.aggiungi": "Area berreraikitzen…",
   "elab.ricolore": "Area kolorez aldatzen…"
+  "memories.titolo": "Zure bildumak",
+  "memories.nuova": "Bilduma berria",
+  "memories.condividi": "Partekatu",
+  "memories.revoca": "Ezeztatu",
+  "memories.vuoto": "Oraindik bildumarik ez dago: sortu bat"
 };

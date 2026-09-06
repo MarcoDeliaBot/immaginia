@@ -2970,4 +2970,9 @@ export const ar: Record<TranslationKey, string> = {
   "magicEraser.recolorPick": "لون التعديل",
   "elab.aggiungi": "جارٍ إعادة بناء المنطقة…",
   "elab.ricolore": "جارٍ تغيير لون المنطقة…"
+  "memories.titolo": "مجموعاتك",
+  "memories.nuova": "مجموعة جديدة",
+  "memories.condividi": "مشاركة",
+  "memories.revoca": "إلغاء المشاركة",
+  "memories.vuoto": "لا توجد مجموعات بعد: أنشئ واحدة"
 };

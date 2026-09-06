@@ -2963,4 +2963,9 @@ export const hu: Record<TranslationKey, string> = {
   "magicEraser.recolorPick": "Retus szín",
   "elab.aggiungi": "Terület újjáépítése…",
   "elab.ricolore": "Terület átszínezése…"
+  "memories.titolo": "Gyűjteményeid",
+  "memories.nuova": "Új gyűjtemény",
+  "memories.condividi": "Megosztás",
+  "memories.revoca": "Visszavonás",
+  "memories.vuoto": "Még nincs gyűjtemény: hozz létre egyet"
 };

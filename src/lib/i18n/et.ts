@@ -2963,4 +2963,9 @@ export const et: Record<TranslationKey, string> = {
   "magicEraser.recolorPick": "Retušeerimise värv",
   "elab.aggiungi": "Taastan ala…",
   "elab.ricolore": "Värvin ala ümber…"
+  "memories.titolo": "Sinu kogud",
+  "memories.nuova": "Uus kogu",
+  "memories.condividi": "Jaga",
+  "memories.revoca": "Tühista",
+  "memories.vuoto": "Veel ühtegi kogu pole: loo esimene"
 };

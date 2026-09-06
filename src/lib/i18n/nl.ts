@@ -2963,4 +2963,9 @@ export const nl: Record<TranslationKey, string> = {
   "magicEraser.recolorPick": "Retoucheerkleur",
   "elab.aggiungi": "Gebied wordt herbouwd…",
   "elab.ricolore": "Gebied wordt gekleurd…"
+  "memories.titolo": "Jouw verzamelingen",
+  "memories.nuova": "Nieuwe verzameling",
+  "memories.condividi": "Delen",
+  "memories.revoca": "Intrekken",
+  "memories.vuoto": "Nog geen verzamelingen: maak er een"
 };

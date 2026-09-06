@@ -2960,4 +2960,9 @@ export const sq: Record<TranslationKey, string> = {
   "magicEraser.recolorPick": "Ngjyra e rikonstruksionit",
   "elab.aggiungi": "Po rindërtoj zonën…",
   "elab.ricolore": "Po e ringjyros zonën…"
+  "memories.titolo": "Koleksionet e tua",
+  "memories.nuova": "Koleksion i ri",
+  "memories.condividi": "Ndaj",
+  "memories.revoca": "Tërhiq",
+  "memories.vuoto": "Ende pa koleksione: krijo një"
 };
