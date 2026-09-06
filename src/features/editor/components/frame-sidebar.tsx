@@ -1,5 +1,6 @@
 "use client";
 
+import { ChevronLeft } from "lucide-react";
 import { useMemo, useRef, useState } from "react";
 import {
   ImagePlus,
@@ -196,6 +197,22 @@ export const FrameSidebar = ({
         activeTool === "frames" ? "visible" : "hidden",
       )}
     >
+      {/* Torna a Elementi: le card Cornici e Collage aprono questo pannello, ma una porta senza indietro
+          sembrava una pagina diversa (segnalato da Marco il 6/9). Stesso
+          gesto della vista interne di Elementi. */}
+      <div className="px-3 pt-3">
+        <button
+          type="button"
+          data-testid="frames-back-elements"
+          onClick={() => onChangeActiveTool("shapes")}
+          className="flex items-center gap-1.5 text-sm text-muted-foreground hover:text-foreground transition-colors"
+          aria-label={t("elements.back")}
+        >
+          <ChevronLeft className="size-4" />
+          {t("elements.back")}
+        </button>
+      </div>
+
       <ToolSidebarHeader
         title={t("frames.title")}
         description={t("frames.desc")}
