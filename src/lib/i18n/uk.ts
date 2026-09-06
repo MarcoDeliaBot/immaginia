@@ -2991,5 +2991,9 @@ export const uk: Record<TranslationKey, string> = {
   "navbar.openPptx.loading": "Читається файл PowerPoint…",
   "navbar.openPptx.done": "Імпортовано {n} слайдів із PowerPoint",
   "navbar.openPptx.partial": "Імпортовано {n} слайдів; пропущено {s} непідтримуваних елементів",
-  "navbar.openPptx.error": "Цей файл PowerPoint неможливо прочитати"
+  "navbar.openPptx.error": "Цей файл PowerPoint неможливо прочитати",
+  "bg.tab.griglie": "Сітки",
+  "bg.griglie.hint": "Друковані сітки як тло на всю сторінку — без маркерів і перетягування.",
+  "bg.griglie.applica": "Застосувати як тло",
+  "bg.griglie.attesa": "Застосовую…"
 };

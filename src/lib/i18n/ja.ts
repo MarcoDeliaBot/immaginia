@@ -2998,5 +2998,9 @@ export const ja: Record<TranslationKey, string> = {
   "navbar.openPptx.loading": "PowerPoint ファイルを読み込んでいます…",
   "navbar.openPptx.done": "PowerPoint から {n} 枚のスライドを取り込みました",
   "navbar.openPptx.partial": "{n} 枚のスライドを取り込みました。未対応の要素 {s} 個をスキップしました",
-  "navbar.openPptx.error": "この PowerPoint ファイルを読み取れません"
+  "navbar.openPptx.error": "この PowerPoint ファイルを読み取れません",
+  "bg.tab.griglie": "グリッド",
+  "bg.griglie.hint": "印刷用グリッドをページ全体の背景として適用します。ハンドルもドラッグもなし。",
+  "bg.griglie.applica": "背景として適用",
+  "bg.griglie.attesa": "適用中…"
 };

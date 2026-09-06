@@ -2991,5 +2991,9 @@ export const sl: Record<TranslationKey, string> = {
   "navbar.openPptx.loading": "Branje datoteke PowerPoint…",
   "navbar.openPptx.done": "Uvoženi {n} slajdi iz PowerPointa",
   "navbar.openPptx.partial": "Uvoženi {n} slajdi; preskočenih {s} nepodprti elementov",
-  "navbar.openPptx.error": "Te datoteke PowerPoint ni mogoče prebrati"
+  "navbar.openPptx.error": "Te datoteke PowerPoint ni mogoče prebrati",
+  "bg.tab.griglie": "Mreže",
+  "bg.griglie.hint": "Tiskalne mreže kot ozadje cele strani — brez ročic in vlekanja.",
+  "bg.griglie.applica": "Uporabi kot ozadje",
+  "bg.griglie.attesa": "Uprejam…"
 };

@@ -2998,5 +2998,9 @@ export const ko: Record<TranslationKey, string> = {
   "navbar.openPptx.loading": "PowerPoint 파일을 읽고 있습니다…",
   "navbar.openPptx.done": "PowerPoint에서 {n}개의 슬라이드를 가져왔습니다",
   "navbar.openPptx.partial": "슬라이드 {n}개를 가져왔습니다; 지원하지 않는 요소 {s}개를 건너뛰었습니다",
-  "navbar.openPptx.error": "이 PowerPoint 파일을 읽을 수 없습니다"
+  "navbar.openPptx.error": "이 PowerPoint 파일을 읽을 수 없습니다",
+  "bg.tab.griglie": "격자",
+  "bg.griglie.hint": "인쇄용 격자를 페이지 전체 배경으로 적용합니다 — 핸들도 끌기도 없습니다.",
+  "bg.griglie.applica": "배경으로 적용",
+  "bg.griglie.attesa": "적용 중…"
 };

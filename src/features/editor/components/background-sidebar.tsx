@@ -10,7 +10,9 @@
 import Link from "next/link";
 import Image from "next/image";
 import { useEffect, useMemo, useState } from "react";
-import { AlertTriangle, ImageIcon, Loader, Lock, Palette, Pencil, Search, Trash2, X } from "lucide-react";
+import { AlertTriangle, Grid3x3, ImageIcon, Loader, Lock, Palette, Pencil, Search, Trash2, X } from "lucide-react";
+import { toast } from "sonner";
+import { fabric } from "fabric";
 
 import { ActiveTool, Editor } from "@/features/editor/types";
 import { ToolSidebarClose } from "@/features/editor/components/tool-sidebar-close";
@@ -26,6 +28,18 @@ import { client } from "@/lib/hono";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 import { ScrollArea } from "@/components/ui/scroll-area";
+
+// ── VOCE 25 (correzione disegno, 6/9): LE GRIGLIE STAMPABILI SONO SFONDI ──
+// Le tre di voce 56 (scripts/genera-griglie.mjs, A4 300 DPI) vivono anche nel
+// catalogo template; qui entrano come SFONDI DI PAGINA: il JSON viene
+// rasterizzato fuori schermo alla misura del foglio e applicato con
+// `setBackgroundImage` — lo stesso meccanismo delle foto: piena pagina,
+// niente maniglie, modificabile con «Modifica sfondo».
+const GRIGLIE_STAMPABILI = [
+  { id: "builtin-griglia-quadretti", file: "griglia-quadretti", nome: "Quadretti 5 mm — A4", svg: "/templates/griglia-quadretti.svg", larghezza: 2480, altezza: 3508 },
+  { id: "builtin-griglia-puntinata", file: "griglia-puntinata", nome: "Puntinata 5 mm — A4", svg: "/templates/griglia-puntinata.svg", larghezza: 2480, altezza: 3508 },
+  { id: "builtin-griglia-isometrica", file: "griglia-isometrica", nome: "Isometrica 10 mm — A4", svg: "/templates/griglia-isometrica.svg", larghezza: 2480, altezza: 3508 },
+] as const;
 
 // Attribuzione richiesta dalle linee guida Unsplash
 const UTM = "?utm_source=immaginia&utm_medium=referral";
@@ -92,7 +106,7 @@ export const BackgroundSidebar = ({
   onChangeActiveTool,
 }: BackgroundSidebarProps) => {
   const { t, lang } = useI18n();
-  const [tab, setTab] = useState<"colors" | "photos">("colors");
+  const [tab, setTab] = useState<"colors" | "photos" | "griglie">("colors");
   const coloriBrand = useBrandColors();
   const [term, setTerm] = useState("");
   const [query, setQuery] = useState("");
@@ -101,6 +115,49 @@ export const BackgroundSidebar = ({
 
   // Recenti letti dopo il mount (niente mismatch di idratazione)
   useEffect(() => setRecents(readRecents()), []);
+
+  // VOCE 25: la griglia diventa sfondo di pagina. Il JSON del template viene
+  // caricato su un telaio FUORI SCHERMO alla misura del foglio (coprendo,
+  // perché una griglia tagliata è sempre meglio di una griglia col buco),
+  // rasterizzato e consegnato a `setBackgroundImage`: esattamente la strada
+  // delle foto — piena pagina, niente maniglie, un solo undo.
+  const [grigliaInCorso, setGrigliaInCorso] = useState<string | null>(null);
+  const applicaGriglia = async (griglia: (typeof GRIGLIE_STAMPABILI)[number]) => {
+    const foglio = editor?.getWorkspace();
+    if (!editor || !foglio || grigliaInCorso) return;
+    const larghezza = Math.round(foglio.width ?? 1080);
+    const altezza = Math.round(foglio.height ?? 1080);
+    setGrigliaInCorso(griglia.id);
+    try {
+      const modulo = await import(`../data/templates/${griglia.file}.json`);
+      const tela = new fabric.StaticCanvas(null, { width: larghezza, height: altezza });
+      // voce 95: la reidratazione passa SEMPRE dal confine (carica-neutri
+      // strippa i filtri prima di Fabric) — mai dalla primitiva grezza.
+      // Import differito: il cancello carica-boundary-deferred vieta l'import
+      // statico del confine nei file di prodotto.
+      const { caricaNeutri, dipendenzeNeutri } = await import(
+        "@/features/editor/utils/carica-neutri"
+      );
+      await caricaNeutri(tela, (modulo as { default: unknown }).default, dipendenzeNeutri());
+      tela.renderAll();
+      const scala = Math.max(larghezza / griglia.larghezza, altezza / griglia.altezza);
+      tela.getObjects().forEach((o) =>
+        o.set({
+          left: (o.left ?? 0) * scala,
+          top: (o.top ?? 0) * scala,
+          scaleX: (o.scaleX ?? 1) * scala,
+          scaleY: (o.scaleY ?? 1) * scala,
+        }),
+      );
+      const url = tela.toDataURL({ format: "png", multiplier: 2 });
+      tela.dispose();
+      editor.setBackgroundImage(url);
+    } catch {
+      toast.error(t("toast.errorRetry"));
+    } finally {
+      setGrigliaInCorso(null);
+    }
+  };
 
   const pushRecent = (entry: RecentBg) => {
     const id = recentId(entry);
@@ -192,7 +249,7 @@ export const BackgroundSidebar = ({
 
       {/* Schede Colori / Foto */}
       <div className="px-4 pt-3">
-        <div className="grid grid-cols-2 gap-1 rounded-lg bg-muted p-1">
+        <div className="grid grid-cols-3 gap-1 rounded-lg bg-muted p-1">
           <button
             type="button"
             data-testid="bg-tab-colors"
@@ -216,6 +273,18 @@ export const BackgroundSidebar = ({
           >
             <ImageIcon className="size-4" />
             {t("bg.tab.photos")}
+          </button>
+          <button
+            type="button"
+            data-testid="bg-tab-griglie"
+            onClick={() => setTab("griglie")}
+            className={cn(
+              "flex items-center justify-center gap-2 rounded-md py-2 text-[14px] font-medium transition",
+              tab === "griglie" ? "bg-card shadow-sm text-foreground" : "text-muted-foreground",
+            )}
+          >
+            <Grid3x3 className="size-4" />
+            {t("bg.tab.griglie")}
           </button>
         </div>
       </div>
@@ -390,6 +459,48 @@ export const BackgroundSidebar = ({
       </div>
 
       {/* ── Scheda FOTO ── */}
+      <div className={cn("flex-1 min-h-0", tab === "griglie" ? "flex flex-col" : "hidden")} data-testid="bg-griglie-panel">
+        <ScrollArea>
+          <div className="px-4 pt-3">
+            <p className="text-min leading-snug text-muted-foreground">
+              {t("bg.griglie.hint")}
+            </p>
+          </div>
+          <div className="grid grid-cols-1 gap-2 p-4 pt-3">
+            {GRIGLIE_STAMPABILI.map((griglia) => (
+              <button
+                key={griglia.id}
+                type="button"
+                data-testid={`bg-griglia-${griglia.file}`}
+                disabled={grigliaInCorso !== null}
+                onClick={() => void applicaGriglia(griglia)}
+                className="group flex items-center gap-3 rounded-xl border p-2 text-left transition hover:border-primary/60 disabled:opacity-60"
+              >
+                <Image
+                  src={griglia.svg}
+                  alt={griglia.nome}
+                  width={56}
+                  height={79}
+                  unoptimized
+                  className="h-[79px] w-14 shrink-0 rounded-lg border bg-white object-cover"
+                />
+                <span className="min-w-0">
+                  <span className="block text-[13px] font-medium text-foreground">
+                    {griglia.nome}
+                  </span>
+                  <span className="block text-min text-muted-foreground">
+                    {grigliaInCorso === griglia.id ? t("bg.griglie.attesa") : t("bg.griglie.applica")}
+                  </span>
+                </span>
+                {grigliaInCorso === griglia.id && (
+                  <Loader className="ml-auto size-4 animate-spin shrink-0" />
+                )}
+              </button>
+            ))}
+          </div>
+        </ScrollArea>
+      </div>
+
       <div className={cn("flex-1 min-h-0", tab === "photos" ? "flex flex-col" : "hidden")}>
         <div className="p-4 border-b">
           <form onSubmit={onSearch} className="relative">

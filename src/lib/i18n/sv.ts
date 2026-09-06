@@ -2991,5 +2991,9 @@ export const sv: Record<TranslationKey, string> = {
   "navbar.openPptx.loading": "Läser PowerPoint-filen…",
   "navbar.openPptx.done": "Importerade {n} bilder från PowerPoint",
   "navbar.openPptx.partial": "Importerade {n} bilder; {s} element som inte stöds hoppades över",
-  "navbar.openPptx.error": "Den här PowerPoint-filen kan inte läsas"
+  "navbar.openPptx.error": "Den här PowerPoint-filen kan inte läsas",
+  "bg.tab.griglie": "Rutnät",
+  "bg.griglie.hint": "Utskrivbara rutnät som helsidesbakgrund — utan handtag och dragning.",
+  "bg.griglie.applica": "Använd som bakgrund",
+  "bg.griglie.attesa": "Använder…"
 };

@@ -2991,5 +2991,9 @@ export const da: Record<TranslationKey, string> = {
   "navbar.openPptx.loading": "Læser PowerPoint-filen…",
   "navbar.openPptx.done": "Importerede {n} dias fra PowerPoint",
   "navbar.openPptx.partial": "Importerede {n} dias; {s} ikke-understøttede elementer sprunget over",
-  "navbar.openPptx.error": "Denne PowerPoint-fil kan ikke læses"
+  "navbar.openPptx.error": "Denne PowerPoint-fil kan ikke læses",
+  "bg.tab.griglie": "Gitter",
+  "bg.griglie.hint": "Udskrivbare gitterer anvendt som fuldsidestatus baggrund — uden håndtag og træk.",
+  "bg.griglie.applica": "Anvend som baggrund",
+  "bg.griglie.attesa": "Anvender…"
 };

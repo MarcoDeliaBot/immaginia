@@ -2991,5 +2991,9 @@ export const eu: Record<TranslationKey, string> = {
   "navbar.openPptx.loading": "PowerPoint fitxategia irakurtzen…",
   "navbar.openPptx.done": "PowerPoint-etik {n} diapositiba inportatu dira",
   "navbar.openPptx.partial": "{n} diapositiba inportatu dira; {s} elementu onartu gabe saltatu dira",
-  "navbar.openPptx.error": "PowerPoint fitxategi hau ezin da irakurri"
+  "navbar.openPptx.error": "PowerPoint fitxategi hau ezin da irakurri",
+  "bg.tab.griglie": "Sareak",
+  "bg.griglie.hint": "Inprimatzeko sareak orrialde-osoko atzeko plano gisa — helduerik eta arrastatu gabe.",
+  "bg.griglie.applica": "Aplikatu atzeko plano gisa",
+  "bg.griglie.attesa": "Aplikatzen…"
 };

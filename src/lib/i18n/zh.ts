@@ -2998,5 +2998,9 @@ export const zh: Record<TranslationKey, string> = {
   "navbar.openPptx.loading": "正在读取 PowerPoint 文件…",
   "navbar.openPptx.done": "已从 PowerPoint 导入 {n} 张幻灯片",
   "navbar.openPptx.partial": "已导入 {n} 张幻灯片；跳过 {s} 个不受支持的元素",
-  "navbar.openPptx.error": "无法读取此 PowerPoint 文件"
+  "navbar.openPptx.error": "无法读取此 PowerPoint 文件",
+  "bg.tab.griglie": "网格",
+  "bg.griglie.hint": "可打印网格作为整页背景应用——无控制点，无需拖拽。",
+  "bg.griglie.applica": "应用为背景",
+  "bg.griglie.attesa": "正在应用…"
 };

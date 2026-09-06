@@ -2988,5 +2988,9 @@ export const ru: Record<TranslationKey, string> = {
   "navbar.openPptx.loading": "Читается файл PowerPoint…",
   "navbar.openPptx.done": "Импортировано слайдов из PowerPoint: {n}",
   "navbar.openPptx.partial": "Импортировано слайдов: {n}; пропущено неподдерживаемых элементов: {s}",
-  "navbar.openPptx.error": "Не удаётся прочитать этот файл PowerPoint"
+  "navbar.openPptx.error": "Не удаётся прочитать этот файл PowerPoint",
+  "bg.tab.griglie": "Сетки",
+  "bg.griglie.hint": "Печатные сетки как фон на всю страницу — без маркеров и перетаскивания.",
+  "bg.griglie.applica": "Применить как фон",
+  "bg.griglie.attesa": "Применяю…"
 };

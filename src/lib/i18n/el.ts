@@ -2991,5 +2991,9 @@ export const el: Record<TranslationKey, string> = {
   "navbar.openPptx.loading": "Διαβάζεται το αρχείο PowerPoint…",
   "navbar.openPptx.done": "Εισήχθησαν {n} διαφάνειες από το PowerPoint",
   "navbar.openPptx.partial": "Εισήχθησαν {n} διαφάνειες· {s} μη υποστηριζόμενα στοιχεία παραλείφθηκαν",
-  "navbar.openPptx.error": "Δεν είναι δυνατή η ανάγνωση αυτού του αρχείου PowerPoint"
+  "navbar.openPptx.error": "Δεν είναι δυνατή η ανάγνωση αυτού του αρχείου PowerPoint",
+  "bg.tab.griglie": "Πλέγματα",
+  "bg.griglie.hint": "Εκτυπώσιμα πλέγματα ως φόντο ολόκληρης σελίδας — χωρίς λαβές και σύρσιμο.",
+  "bg.griglie.applica": "Εφαρμογή ως φόντο",
+  "bg.griglie.attesa": "Εφαρμόζω…"
 };

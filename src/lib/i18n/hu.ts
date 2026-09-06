@@ -2991,5 +2991,9 @@ export const hu: Record<TranslationKey, string> = {
   "navbar.openPptx.loading": "A PowerPoint-fájl olvasása…",
   "navbar.openPptx.done": "{n} dia importálva a PowerPointból",
   "navbar.openPptx.partial": "{n} dia importálva; {s} nem támogatott elem kihagyva",
-  "navbar.openPptx.error": "Ez a PowerPoint-fájl nem olvasható"
+  "navbar.openPptx.error": "Ez a PowerPoint-fájl nem olvasható",
+  "bg.tab.griglie": "Rácsok",
+  "bg.griglie.hint": "Nyomtatható rácsok teljes oldalas háttérként — fogantyúk és húzás nélkül.",
+  "bg.griglie.applica": "Alkalmazás háttérként",
+  "bg.griglie.attesa": "Alkalmazás folyamatban…"
 };

@@ -2991,5 +2991,9 @@ export const no: Record<TranslationKey, string> = {
   "navbar.openPptx.loading": "Leser PowerPoint-filen…",
   "navbar.openPptx.done": "Importerte {n} lysbilder fra PowerPoint",
   "navbar.openPptx.partial": "Importerte {n} lysbilder; hoppet over {s} elementer som ikke støttes",
-  "navbar.openPptx.error": "Denne PowerPoint-filen kan ikke leses"
+  "navbar.openPptx.error": "Denne PowerPoint-filen kan ikke leses",
+  "bg.tab.griglie": "Rutenett",
+  "bg.griglie.hint": "Utskrivbare rutenett som fullsidebakgrunn — uten håndtak og dra.",
+  "bg.griglie.applica": "Bruk som bakgrunn",
+  "bg.griglie.attesa": "Bruker…"
 };

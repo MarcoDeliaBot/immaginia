@@ -2998,5 +2998,9 @@ export const ar: Record<TranslationKey, string> = {
   "navbar.openPptx.loading": "جارٍ قراءة ملف PowerPoint…",
   "navbar.openPptx.done": "تم استيراد {n} شريحة من PowerPoint",
   "navbar.openPptx.partial": "تم استيراد {n} شريحة؛ وتُركت {s} عنصرًا غير مدعوم",
-  "navbar.openPptx.error": "لا يمكن قراءة ملف PowerPoint هذا"
+  "navbar.openPptx.error": "لا يمكن قراءة ملف PowerPoint هذا",
+  "bg.tab.griglie": "شبكات",
+  "bg.griglie.hint": "شبكات قابلة للطباعة تُطبَّق كخلفية للصفحة كاملة — بدون مقابض أو سحب.",
+  "bg.griglie.applica": "تطبيق كخلفية",
+  "bg.griglie.attesa": "جارٍ التطبيق…"
 };

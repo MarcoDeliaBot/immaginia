@@ -2991,5 +2991,9 @@ export const ro: Record<TranslationKey, string> = {
   "navbar.openPptx.loading": "Se citește fișierul PowerPoint…",
   "navbar.openPptx.done": "S-au importat {n} diapozitive din PowerPoint",
   "navbar.openPptx.partial": "S-au importat {n} diapozitive; {s} elemente neacceptate au fost omise",
-  "navbar.openPptx.error": "Acest fișier PowerPoint nu poate fi citit"
+  "navbar.openPptx.error": "Acest fișier PowerPoint nu poate fi citit",
+  "bg.tab.griglie": "Grile",
+  "bg.griglie.hint": "Grile imprimabile aplicate ca fundal pe toată pagina — fără mânere, fără tragere.",
+  "bg.griglie.applica": "Aplică ca fundal",
+  "bg.griglie.attesa": "Se aplică…"
 };

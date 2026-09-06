@@ -2991,5 +2991,9 @@ export const mt: Record<TranslationKey, string> = {
   "navbar.openPptx.loading": "Qed tiela l-file PowerPoint…",
   "navbar.openPptx.done": "Importati {n} slides minn PowerPoint",
   "navbar.openPptx.partial": "Importati {n} slides; {s} elementi mhux appoġġjati maqbuża",
-  "navbar.openPptx.error": "Dan il-file PowerPoint ma jistax jiġi mqara"
+  "navbar.openPptx.error": "Dan il-file PowerPoint ma jistax jiġi mqara",
+  "bg.tab.griglie": "Grigli",
+  "bg.griglie.hint": "Grigli stampabbli applikati bħala sfond ta' paġna sħiħa — bla mani u bla tiḍrif.",
+  "bg.griglie.applica": "Applika bħala sfond",
+  "bg.griglie.attesa": "Nittapplikaw…"
 };

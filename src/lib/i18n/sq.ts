@@ -2988,5 +2988,9 @@ export const sq: Record<TranslationKey, string> = {
   "navbar.openPptx.loading": "Po lexohet skedari PowerPoint…",
   "navbar.openPptx.done": "U importuan {n} sllajde nga PowerPoint",
   "navbar.openPptx.partial": "U importuan {n} sllajde; u anashkaluan {s} elemente të pambuluara",
-  "navbar.openPptx.error": "Kjo skedar PowerPoint nuk mund të lexohet"
+  "navbar.openPptx.error": "Kjo skedar PowerPoint nuk mund të lexohet",
+  "bg.tab.griglie": "Rrjetat",
+  "bg.griglie.hint": "Rrjetat e printueshme si sfond i faqes së plotë — pa doreza dhe pa tërheqje.",
+  "bg.griglie.applica": "Apliko si sfond",
+  "bg.griglie.attesa": "Po aplikoj…"
 };

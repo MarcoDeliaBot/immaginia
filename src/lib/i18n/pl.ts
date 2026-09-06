@@ -2991,5 +2991,9 @@ export const pl: Record<TranslationKey, string> = {
   "navbar.openPptx.loading": "Odczytywanie pliku PowerPoint…",
   "navbar.openPptx.done": "Zaimportowano {n} slajdów z PowerPointa",
   "navbar.openPptx.partial": "Zaimportowano {n} slajdów; pominięto {s} nieobsługiwanych elementów",
-  "navbar.openPptx.error": "Nie można odczytać tego pliku PowerPoint"
+  "navbar.openPptx.error": "Nie można odczytać tego pliku PowerPoint",
+  "bg.tab.griglie": "Siatki",
+  "bg.griglie.hint": "Drukowalne siatki jako tło całej strony — bez uchwytów i przeciągania.",
+  "bg.griglie.applica": "Zastosuj jako tło",
+  "bg.griglie.attesa": "Stosuję…"
 };

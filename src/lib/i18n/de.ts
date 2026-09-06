@@ -2991,5 +2991,9 @@ export const de: Record<TranslationKey, string> = {
   "navbar.openPptx.loading": "PowerPoint-Datei wird gelesen…",
   "navbar.openPptx.done": "{n} Folien aus PowerPoint importiert",
   "navbar.openPptx.partial": "{n} Folien importiert; {s} nicht unterstützte Elemente übersprungen",
-  "navbar.openPptx.error": "Diese PowerPoint-Datei kann nicht gelesen werden"
+  "navbar.openPptx.error": "Diese PowerPoint-Datei kann nicht gelesen werden",
+  "bg.tab.griglie": "Raster",
+  "bg.griglie.hint": "Druckbare Raster als seitenfüllender Hintergrund — ohne Griffe, ohne Ziehen.",
+  "bg.griglie.applica": "Als Hintergrund anwenden",
+  "bg.griglie.attesa": "Wird angewendet…"
 };
