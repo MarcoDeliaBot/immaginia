@@ -32,6 +32,7 @@ import templates from "./templates";
 import analyticsCreator from "./analytics";
 import brand from "./brand";
 import quality from "./quality";
+import { moderazioneRicorso } from "./moderazione-ricorso";
 import notes from "./notes";
 import preferenze from "./preferenze";
 import social from "./social";
@@ -143,6 +144,7 @@ const routes = app
   .route("/preferenze", preferenze)
   .route("/brand", brand)
   .route("/quality", quality)
+  .route("/moderazione-ricorso", moderazioneRicorso)
   .route("/analytics/mine", analyticsCreator)
   .route("/social", social)
   .route("/short-links", shortLinks)
