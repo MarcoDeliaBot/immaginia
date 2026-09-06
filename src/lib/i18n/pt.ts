@@ -2968,4 +2968,10 @@ export const pt: Record<TranslationKey, string> = {
   "memories.condividi": "Partilhar",
   "memories.revoca": "Revogar",
   "memories.vuoto": "Ainda sem coleções: cria uma"
+  "navbar.openPptx": "Abrir PowerPoint",
+  "navbar.openPptx.desc": "Cada diapositivo torna-se uma página: texto, formas simples e imagens. O resto é contado e ignorado.",
+  "navbar.openPptx.loading": "A ler o ficheiro PowerPoint…",
+  "navbar.openPptx.done": "Importados {n} diapositivos do PowerPoint",
+  "navbar.openPptx.partial": "Importados {n} diapositivos; {s} elementos não suportados ignorados",
+  "navbar.openPptx.error": "Não é possível ler este ficheiro do PowerPoint"
 };

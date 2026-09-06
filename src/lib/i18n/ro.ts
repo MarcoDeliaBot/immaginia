@@ -2968,4 +2968,10 @@ export const ro: Record<TranslationKey, string> = {
   "memories.condividi": "Partajează",
   "memories.revoca": "Retrage",
   "memories.vuoto": "Încă nicio colecție: creează una"
+  "navbar.openPptx": "Deschide PowerPoint",
+  "navbar.openPptx.desc": "Fiecare diapozitiv devine o pagină: text, forme simple și imagini. Restul este numărat și omis.",
+  "navbar.openPptx.loading": "Se citește fișierul PowerPoint…",
+  "navbar.openPptx.done": "S-au importat {n} diapozitive din PowerPoint",
+  "navbar.openPptx.partial": "S-au importat {n} diapozitive; {s} elemente neacceptate au fost omise",
+  "navbar.openPptx.error": "Acest fișier PowerPoint nu poate fi citit"
 };

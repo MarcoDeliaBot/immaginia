@@ -2968,4 +2968,10 @@ export const cs: Record<TranslationKey, string> = {
   "memories.condividi": "Sdílet",
   "memories.revoca": "Zrušit sdílení",
   "memories.vuoto": "Zatím žádné sbírky: vytvořte první"
+  "navbar.openPptx": "Otevřít PowerPoint",
+  "navbar.openPptx.desc": "Každý snímek se stane stránkou: text, jednoduché tvary a obrázky. Zbytek se spočítá a vynechá.",
+  "navbar.openPptx.loading": "Načítá se soubor PowerPoint…",
+  "navbar.openPptx.done": "Importováno {n} snímků z PowerPointu",
+  "navbar.openPptx.partial": "Importováno {n} snímků; {s} nepodporovaných prvků vynecháno",
+  "navbar.openPptx.error": "Tento soubor PowerPoint nelze přečíst"
 };

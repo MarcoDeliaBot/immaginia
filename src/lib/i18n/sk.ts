@@ -2968,4 +2968,10 @@ export const sk: Record<TranslationKey, string> = {
   "memories.condividi": "Zdieľať",
   "memories.revoca": "Zrušiť zdieľanie",
   "memories.vuoto": "Zatiaľ žiadne kolekcie: vytvorte prvú"
+  "navbar.openPptx": "Otvoriť PowerPoint",
+  "navbar.openPptx.desc": "Každý snímok sa stane stránkou: text, jednoduché tvary a obrázky. Zvyšok sa spočíta a vynechá.",
+  "navbar.openPptx.loading": "Načíta sa súbor PowerPoint…",
+  "navbar.openPptx.done": "Importovaných {n} snímok z PowerPointu",
+  "navbar.openPptx.partial": "Importovaných {n} snímok; vynechaných {s} nepodporovaných prvkov",
+  "navbar.openPptx.error": "Tento súbor PowerPoint sa nedá prečítať"
 };

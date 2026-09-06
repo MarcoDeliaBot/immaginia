@@ -2968,4 +2968,10 @@ export const hr: Record<TranslationKey, string> = {
   "memories.condividi": "Podijeli",
   "memories.revoca": "Opozovi",
   "memories.vuoto": "Još nema zbirki: stvori prvu"
+  "navbar.openPptx": "Otvori PowerPoint",
+  "navbar.openPptx.desc": "Svaki slajd postaje stranica: tekst, jednostavni oblici i slike. Ostalo se broji i preskače.",
+  "navbar.openPptx.loading": "Čitanje PowerPoint datoteke…",
+  "navbar.openPptx.done": "Uvezeno {n} slajdova iz PowerPointa",
+  "navbar.openPptx.partial": "Uvezeno {n} slajdova; preskočeno {s} nepodržanih elemenata",
+  "navbar.openPptx.error": "Ova PowerPoint datoteka se ne može pročitati"
 };

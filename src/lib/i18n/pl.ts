@@ -2968,4 +2968,10 @@ export const pl: Record<TranslationKey, string> = {
   "memories.condividi": "Udostępnij",
   "memories.revoca": "Cofnij udostępnianie",
   "memories.vuoto": "Jeszcze żadnych kolekcji: utwórz pierwszą"
+  "navbar.openPptx": "Otwórz PowerPoint",
+  "navbar.openPptx.desc": "Każdy slajd staje się stroną: tekst, proste kształty i obrazy. Reszta jest liczona i pomijana.",
+  "navbar.openPptx.loading": "Odczytywanie pliku PowerPoint…",
+  "navbar.openPptx.done": "Zaimportowano {n} slajdów z PowerPointa",
+  "navbar.openPptx.partial": "Zaimportowano {n} slajdów; pominięto {s} nieobsługiwanych elementów",
+  "navbar.openPptx.error": "Nie można odczytać tego pliku PowerPoint"
 };

@@ -2968,4 +2968,10 @@ export const nl: Record<TranslationKey, string> = {
   "memories.condividi": "Delen",
   "memories.revoca": "Intrekken",
   "memories.vuoto": "Nog geen verzamelingen: maak er een"
+  "navbar.openPptx": "PowerPoint openen",
+  "navbar.openPptx.desc": "Elke dia wordt een pagina: tekst, eenvoudige vormen en afbeeldingen. De rest wordt geteld en overgeslagen.",
+  "navbar.openPptx.loading": "PowerPointbestand wordt gelezen…",
+  "navbar.openPptx.done": "{n} dia's geïmporteerd uit PowerPoint",
+  "navbar.openPptx.partial": "{n} dia's geïmporteerd; {s} niet-ondersteunde elementen overgeslagen",
+  "navbar.openPptx.error": "Dit PowerPointbestand kan niet worden gelezen"
 };

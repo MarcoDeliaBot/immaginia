@@ -2968,4 +2968,10 @@ export const et: Record<TranslationKey, string> = {
   "memories.condividi": "Jaga",
   "memories.revoca": "Tühista",
   "memories.vuoto": "Veel ühtegi kogu pole: loo esimene"
+  "navbar.openPptx": "Ava PowerPoint",
+  "navbar.openPptx.desc": "Iga slaid muutub leheküljeks: tekst, lihtsad kujundid ja pildid. Ülejäänu loendatakse ja jäetakse vahele.",
+  "navbar.openPptx.loading": "PowerPointi faili loetakse…",
+  "navbar.openPptx.done": "Imporditi {n} slaidi PowerPointist",
+  "navbar.openPptx.partial": "Imporditi {n} slaidi; vahele jäeti {s} toetamata elementi",
+  "navbar.openPptx.error": "Seda PowerPointi faili ei saa lugeda"
 };

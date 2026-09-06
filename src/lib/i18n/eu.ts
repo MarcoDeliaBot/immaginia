@@ -2968,4 +2968,10 @@ export const eu: Record<TranslationKey, string> = {
   "memories.condividi": "Partekatu",
   "memories.revoca": "Ezeztatu",
   "memories.vuoto": "Oraindik bildumarik ez dago: sortu bat"
+  "navbar.openPptx": "Ireki PowerPoint",
+  "navbar.openPptx.desc": "Diapositiba bakoitzak orrialde bat bihurtzen du: testua, forma sinpleak eta irudiak. Gainerakoa zenbatu eta saltatzen da.",
+  "navbar.openPptx.loading": "PowerPoint fitxategia irakurtzen…",
+  "navbar.openPptx.done": "PowerPoint-etik {n} diapositiba inportatu dira",
+  "navbar.openPptx.partial": "{n} diapositiba inportatu dira; {s} elementu onartu gabe saltatu dira",
+  "navbar.openPptx.error": "PowerPoint fitxategi hau ezin da irakurri"
 };

@@ -2968,4 +2968,10 @@ export const da: Record<TranslationKey, string> = {
   "memories.condividi": "Del",
   "memories.revoca": "Tilbagekald",
   "memories.vuoto": "Ingen samlinger endnu: opret en"
+  "navbar.openPptx": "Åbn PowerPoint",
+  "navbar.openPptx.desc": "Hvert dias bliver en side: tekst, enkle former og billeder. Resten tælles og springes over.",
+  "navbar.openPptx.loading": "Læser PowerPoint-filen…",
+  "navbar.openPptx.done": "Importerede {n} dias fra PowerPoint",
+  "navbar.openPptx.partial": "Importerede {n} dias; {s} ikke-understøttede elementer sprunget over",
+  "navbar.openPptx.error": "Denne PowerPoint-fil kan ikke læses"
 };

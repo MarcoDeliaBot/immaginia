@@ -2968,4 +2968,10 @@ export const bg: Record<TranslationKey, string> = {
   "memories.condividi": "Споделяне",
   "memories.revoca": "Отмяна",
   "memories.vuoto": "Още няма колекции: създай първата"
+  "navbar.openPptx": "Отваряне на PowerPoint",
+  "navbar.openPptx.desc": "Всеки слайд става страница: текст, прости форми и изображения. Останалото се брои и се пропуска.",
+  "navbar.openPptx.loading": "Файлът PowerPoint се чете…",
+  "navbar.openPptx.done": "Импортирани са {n} слайда от PowerPoint",
+  "navbar.openPptx.partial": "Импортирани са {n} слайда; пропуснати {s} неподдържани елемента",
+  "navbar.openPptx.error": "Този файл на PowerPoint не може да бъде прочетен"
 };

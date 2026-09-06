@@ -2968,4 +2968,10 @@ export const be: Record<TranslationKey, string> = {
   "memories.condividi": "Падзяліцца",
   "memories.revoca": "Адмяніць",
   "memories.vuoto": "Яшчэ няма калекцый: ствары першую"
+  "navbar.openPptx": "Адкрыць PowerPoint",
+  "navbar.openPptx.desc": "Кожны слайд становіцца старонкай: тэкст, простыя фігуры і выявы. Астатняе лічыцца і прапускаецца.",
+  "navbar.openPptx.loading": "Чытаецца файл PowerPoint…",
+  "navbar.openPptx.done": "Імпартавана {n} слайдаў з PowerPoint",
+  "navbar.openPptx.partial": "Імпартавана {n} слайдаў; прапушчана {s} элементаў без падтрымкі",
+  "navbar.openPptx.error": "Гэты файл PowerPoint немагчыма прачытаць"
 };

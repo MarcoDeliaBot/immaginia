@@ -2975,4 +2975,10 @@ export const ar: Record<TranslationKey, string> = {
   "memories.condividi": "مشاركة",
   "memories.revoca": "إلغاء المشاركة",
   "memories.vuoto": "لا توجد مجموعات بعد: أنشئ واحدة"
+  "navbar.openPptx": "فتح PowerPoint",
+  "navbar.openPptx.desc": "كل شريحة تصبح صفحة: نص وأشكال بسيطة وصور. ويُحصى الباقي ويُتخطى.",
+  "navbar.openPptx.loading": "جارٍ قراءة ملف PowerPoint…",
+  "navbar.openPptx.done": "تم استيراد {n} شريحة من PowerPoint",
+  "navbar.openPptx.partial": "تم استيراد {n} شريحة؛ وتُركت {s} عنصرًا غير مدعوم",
+  "navbar.openPptx.error": "لا يمكن قراءة ملف PowerPoint هذا"
 };

@@ -2968,4 +2968,10 @@ export const is: Record<TranslationKey, string> = {
   "memories.condividi": "Deila",
   "memories.revoca": "Afturkalla",
   "memories.vuoto": "Enn engar söfn: búðu til eitt"
+  "navbar.openPptx": "Opna PowerPoint",
+  "navbar.openPptx.desc": "Hver skygga verður að síðu: texti, einföld form og myndir. Hið aftaka er talið og sleppt.",
+  "navbar.openPptx.loading": "Les PowerPoint skrána…",
+  "navbar.openPptx.done": "Flutt inn {n} skyggjur úr PowerPoint",
+  "navbar.openPptx.partial": "Flutt inn {n} skyggjur; sleppt {s} óstuðningiþáttum",
+  "navbar.openPptx.error": "Ekki er hægt að lesa þessa PowerPoint skrá"
 };

@@ -2968,4 +2968,10 @@ export const el: Record<TranslationKey, string> = {
   "memories.condividi": "Κοινοποίηση",
   "memories.revoca": "Ανάκληση",
   "memories.vuoto": "Καμία συλλογή ακόμη: δημιούργησε μία"
+  "navbar.openPptx": "Άνοιγμα PowerPoint",
+  "navbar.openPptx.desc": "Κάθε διαφάνεια γίνεται σελίδα: κείμενο, απλά σχήματα και εικόνες. Τα υπόλοιπα μετρώνται και παραλείπονται.",
+  "navbar.openPptx.loading": "Διαβάζεται το αρχείο PowerPoint…",
+  "navbar.openPptx.done": "Εισήχθησαν {n} διαφάνειες από το PowerPoint",
+  "navbar.openPptx.partial": "Εισήχθησαν {n} διαφάνειες· {s} μη υποστηριζόμενα στοιχεία παραλείφθηκαν",
+  "navbar.openPptx.error": "Δεν είναι δυνατή η ανάγνωση αυτού του αρχείου PowerPoint"
 };

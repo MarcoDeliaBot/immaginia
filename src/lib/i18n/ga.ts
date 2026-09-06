@@ -2968,4 +2968,10 @@ export const ga: Record<TranslationKey, string> = {
   "memories.condividi": "Comhroinn",
   "memories.revoca": "Cuir ar ceal",
   "memories.vuoto": "Faoi láthair níl aon bhailiúchán: cruthaigh ceann"
+  "navbar.openPptx": "Oscail PowerPoint",
+  "navbar.openPptx.desc": "Éiríonn gach sleamhnán ina leathanach: téacs, cruthanna simplí agus íomhánna. Déantar an chuid eile a chomhaireamh agus a scipeáil.",
+  "navbar.openPptx.loading": "Á léamh an chomhaid PowerPoint…",
+  "navbar.openPptx.done": "Iompórtáladh {n} sleamhnán ó PowerPoint",
+  "navbar.openPptx.partial": "Iompórtáladh {n} sleamhnán; scipeáladh {s} einte neamhthacaithe",
+  "navbar.openPptx.error": "Ní féidir an comhad PowerPoint seo a léamh"
 };

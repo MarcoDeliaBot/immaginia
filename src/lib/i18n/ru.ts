@@ -2965,4 +2965,10 @@ export const ru: Record<TranslationKey, string> = {
   "memories.condividi": "Поделиться",
   "memories.revoca": "Отозвать",
   "memories.vuoto": "Пока нет подборок: создай первую"
+  "navbar.openPptx": "Открыть PowerPoint",
+  "navbar.openPptx.desc": "Каждый слайд становится страницей: текст, простые фигуры и изображения. Остальное подсчитывается и пропускается.",
+  "navbar.openPptx.loading": "Читается файл PowerPoint…",
+  "navbar.openPptx.done": "Импортировано слайдов из PowerPoint: {n}",
+  "navbar.openPptx.partial": "Импортировано слайдов: {n}; пропущено неподдерживаемых элементов: {s}",
+  "navbar.openPptx.error": "Не удаётся прочитать этот файл PowerPoint"
 };

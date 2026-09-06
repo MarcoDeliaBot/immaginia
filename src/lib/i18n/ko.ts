@@ -2975,4 +2975,10 @@ export const ko: Record<TranslationKey, string> = {
   "memories.condividi": "공유",
   "memories.revoca": "공유 취소",
   "memories.vuoto": "추억 추가"
+  "navbar.openPptx": "PowerPoint 열기",
+  "navbar.openPptx.desc": "각 슬라이드가 한 페이지가 됩니다: 텍스트, 간단한 도형, 이미지. 나머지는 세어서 건너뜁니다.",
+  "navbar.openPptx.loading": "PowerPoint 파일을 읽고 있습니다…",
+  "navbar.openPptx.done": "PowerPoint에서 {n}개의 슬라이드를 가져왔습니다",
+  "navbar.openPptx.partial": "슬라이드 {n}개를 가져왔습니다; 지원하지 않는 요소 {s}개를 건너뛰었습니다",
+  "navbar.openPptx.error": "이 PowerPoint 파일을 읽을 수 없습니다"
 };

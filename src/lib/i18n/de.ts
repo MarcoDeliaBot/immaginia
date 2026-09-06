@@ -2968,4 +2968,10 @@ export const de: Record<TranslationKey, string> = {
   "memories.condividi": "Teilen",
   "memories.revoca": "Widerrufen",
   "memories.vuoto": "Noch keine Sammlungen: leg eine an"
+  "navbar.openPptx": "PowerPoint öffnen",
+  "navbar.openPptx.desc": "Jede Folie wird eine Seite: Text, einfache Formen und Bilder. Der Rest wird gezählt und übersprungen.",
+  "navbar.openPptx.loading": "PowerPoint-Datei wird gelesen…",
+  "navbar.openPptx.done": "{n} Folien aus PowerPoint importiert",
+  "navbar.openPptx.partial": "{n} Folien importiert; {s} nicht unterstützte Elemente übersprungen",
+  "navbar.openPptx.error": "Diese PowerPoint-Datei kann nicht gelesen werden"
 };

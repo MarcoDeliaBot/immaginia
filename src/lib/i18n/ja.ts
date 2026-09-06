@@ -2975,4 +2975,10 @@ export const ja: Record<TranslationKey, string> = {
   "memories.condividi": "共有",
   "memories.revoca": "取り消す",
   "memories.vuoto": "コレクションはまだありません：作りましょう"
+  "navbar.openPptx": "PowerPoint を開く",
+  "navbar.openPptx.desc": "各スライドがページになります：テキスト、簡単な図形、画像。それ以外は数えてスキップします。",
+  "navbar.openPptx.loading": "PowerPoint ファイルを読み込んでいます…",
+  "navbar.openPptx.done": "PowerPoint から {n} 枚のスライドを取り込みました",
+  "navbar.openPptx.partial": "{n} 枚のスライドを取り込みました。未対応の要素 {s} 個をスキップしました",
+  "navbar.openPptx.error": "この PowerPoint ファイルを読み取れません"
 };
