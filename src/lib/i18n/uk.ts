@@ -2962,12 +2962,12 @@ export const uk: Record<TranslationKey, string> = {
   "magicEraser.recolor": "Перефарбувати",
   "magicEraser.recolorPick": "Колір ретуші",
   "elab.aggiungi": "Відновлюю область…",
-  "elab.ricolore": "Перефарбовую область…"
+  "elab.ricolore": "Перефарбовую область…",
   "memories.titolo": "Ваші добірки",
   "memories.nuova": "Нова добірка",
   "memories.condividi": "Поділитися",
   "memories.revoca": "Відкликати",
-  "memories.vuoto": "Ще немає добірок: створи першу"
+  "memories.vuoto": "Ще немає добірок: створи першу",
   "navbar.openPptx": "Відкрити PowerPoint",
   "navbar.openPptx.desc": "Кожен слайд стає сторінкою: текст, прості фігури та зображення. Решту рахують і пропускають.",
   "navbar.openPptx.loading": "Читається файл PowerPoint…",

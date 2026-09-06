@@ -2962,12 +2962,12 @@ export const et: Record<TranslationKey, string> = {
   "magicEraser.recolor": "Värv ümber",
   "magicEraser.recolorPick": "Retušeerimise värv",
   "elab.aggiungi": "Taastan ala…",
-  "elab.ricolore": "Värvin ala ümber…"
+  "elab.ricolore": "Värvin ala ümber…",
   "memories.titolo": "Sinu kogud",
   "memories.nuova": "Uus kogu",
   "memories.condividi": "Jaga",
   "memories.revoca": "Tühista",
-  "memories.vuoto": "Veel ühtegi kogu pole: loo esimene"
+  "memories.vuoto": "Veel ühtegi kogu pole: loo esimene",
   "navbar.openPptx": "Ava PowerPoint",
   "navbar.openPptx.desc": "Iga slaid muutub leheküljeks: tekst, lihtsad kujundid ja pildid. Ülejäänu loendatakse ja jäetakse vahele.",
   "navbar.openPptx.loading": "PowerPointi faili loetakse…",

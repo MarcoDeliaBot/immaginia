@@ -2962,12 +2962,12 @@ export const el: Record<TranslationKey, string> = {
   "magicEraser.recolor": "Επαναχρωματισμός",
   "magicEraser.recolorPick": "Χρώμα ρετουσέ",
   "elab.aggiungi": "Αναδομώ την περιοχή…",
-  "elab.ricolore": "Αλλάζω χρώμα περιοχής…"
+  "elab.ricolore": "Αλλάζω χρώμα περιοχής…",
   "memories.titolo": "Οι συλλογές σου",
   "memories.nuova": "Νέα συλλογή",
   "memories.condividi": "Κοινοποίηση",
   "memories.revoca": "Ανάκληση",
-  "memories.vuoto": "Καμία συλλογή ακόμη: δημιούργησε μία"
+  "memories.vuoto": "Καμία συλλογή ακόμη: δημιούργησε μία",
   "navbar.openPptx": "Άνοιγμα PowerPoint",
   "navbar.openPptx.desc": "Κάθε διαφάνεια γίνεται σελίδα: κείμενο, απλά σχήματα και εικόνες. Τα υπόλοιπα μετρώνται και παραλείπονται.",
   "navbar.openPptx.loading": "Διαβάζεται το αρχείο PowerPoint…",

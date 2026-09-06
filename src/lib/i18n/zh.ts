@@ -2969,12 +2969,12 @@ export const zh: Record<TranslationKey, string> = {
   "magicEraser.recolor": "重新上色",
   "magicEraser.recolorPick": "修图颜色",
   "elab.aggiungi": "正在重建区域…",
-  "elab.ricolore": "正在重新上色…"
+  "elab.ricolore": "正在重新上色…",
   "memories.titolo": "你的合集",
   "memories.nuova": "新建合集",
   "memories.condividi": "分享",
   "memories.revoca": "撤销分享",
-  "memories.vuoto": "还没有合集：创建一个吧"
+  "memories.vuoto": "还没有合集：创建一个吧",
   "navbar.openPptx": "打开 PowerPoint",
   "navbar.openPptx.desc": "每张幻灯片成为一页：文本、简单形状和图片。其余内容会被计数并跳过。",
   "navbar.openPptx.loading": "正在读取 PowerPoint 文件…",

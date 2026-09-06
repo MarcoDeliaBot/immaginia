@@ -2962,12 +2962,12 @@ export const da: Record<TranslationKey, string> = {
   "magicEraser.recolor": "Skift farve",
   "magicEraser.recolorPick": "Retoucheringsfarve",
   "elab.aggiungi": "Genopbygger området…",
-  "elab.ricolore": "Ændrer farve på området…"
+  "elab.ricolore": "Ændrer farve på området…",
   "memories.titolo": "Dine samlinger",
   "memories.nuova": "Ny samling",
   "memories.condividi": "Del",
   "memories.revoca": "Tilbagekald",
-  "memories.vuoto": "Ingen samlinger endnu: opret en"
+  "memories.vuoto": "Ingen samlinger endnu: opret en",
   "navbar.openPptx": "Åbn PowerPoint",
   "navbar.openPptx.desc": "Hvert dias bliver en side: tekst, enkle former og billeder. Resten tælles og springes over.",
   "navbar.openPptx.loading": "Læser PowerPoint-filen…",

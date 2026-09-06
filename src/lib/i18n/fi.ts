@@ -2962,12 +2962,12 @@ export const fi: Record<TranslationKey, string> = {
   "magicEraser.recolor": "Väritä uudelleen",
   "magicEraser.recolorPick": "Retusoinnin väri",
   "elab.aggiungi": "Rakennan aluetta…",
-  "elab.ricolore": "Väritän aluetta uudelleen…"
+  "elab.ricolore": "Väritän aluetta uudelleen…",
   "memories.titolo": "Kokoelmasi",
   "memories.nuova": "Uusi kokoelma",
   "memories.condividi": "Jaa",
   "memories.revoca": "Peru jakaminen",
-  "memories.vuoto": "Ei vielä kokoelmia: luo yksi"
+  "memories.vuoto": "Ei vielä kokoelmia: luo yksi",
   "navbar.openPptx": "Avaa PowerPoint",
   "navbar.openPptx.desc": "Jokainen dia muuttuu sivuksi: teksti, yksinkertaiset muodot ja kuvat. Muu lasketaan ja ohitetaan.",
   "navbar.openPptx.loading": "Luetaan PowerPoint-tiedostoa…",

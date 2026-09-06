@@ -2962,12 +2962,12 @@ export const eu: Record<TranslationKey, string> = {
   "magicEraser.recolor": "Kolorea aldatu",
   "magicEraser.recolorPick": "Erretusaren kolorea",
   "elab.aggiungi": "Area berreraikitzen…",
-  "elab.ricolore": "Area kolorez aldatzen…"
+  "elab.ricolore": "Area kolorez aldatzen…",
   "memories.titolo": "Zure bildumak",
   "memories.nuova": "Bilduma berria",
   "memories.condividi": "Partekatu",
   "memories.revoca": "Ezeztatu",
-  "memories.vuoto": "Oraindik bildumarik ez dago: sortu bat"
+  "memories.vuoto": "Oraindik bildumarik ez dago: sortu bat",
   "navbar.openPptx": "Ireki PowerPoint",
   "navbar.openPptx.desc": "Diapositiba bakoitzak orrialde bat bihurtzen du: testua, forma sinpleak eta irudiak. Gainerakoa zenbatu eta saltatzen da.",
   "navbar.openPptx.loading": "PowerPoint fitxategia irakurtzen…",

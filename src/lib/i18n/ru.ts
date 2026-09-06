@@ -2959,12 +2959,12 @@ export const ru: Record<TranslationKey, string> = {
   "magicEraser.recolor": "Перекрасить",
   "magicEraser.recolorPick": "Цвет ретуши",
   "elab.aggiungi": "Восстанавливаю область…",
-  "elab.ricolore": "Перекрашиваю область…"
+  "elab.ricolore": "Перекрашиваю область…",
   "memories.titolo": "Ваши подборки",
   "memories.nuova": "Новая подборка",
   "memories.condividi": "Поделиться",
   "memories.revoca": "Отозвать",
-  "memories.vuoto": "Пока нет подборок: создай первую"
+  "memories.vuoto": "Пока нет подборок: создай первую",
   "navbar.openPptx": "Открыть PowerPoint",
   "navbar.openPptx.desc": "Каждый слайд становится страницей: текст, простые фигуры и изображения. Остальное подсчитывается и пропускается.",
   "navbar.openPptx.loading": "Читается файл PowerPoint…",

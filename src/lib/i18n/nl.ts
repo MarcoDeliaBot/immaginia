@@ -2962,12 +2962,12 @@ export const nl: Record<TranslationKey, string> = {
   "magicEraser.recolor": "Kleur aanpassen",
   "magicEraser.recolorPick": "Retoucheerkleur",
   "elab.aggiungi": "Gebied wordt herbouwd…",
-  "elab.ricolore": "Gebied wordt gekleurd…"
+  "elab.ricolore": "Gebied wordt gekleurd…",
   "memories.titolo": "Jouw verzamelingen",
   "memories.nuova": "Nieuwe verzameling",
   "memories.condividi": "Delen",
   "memories.revoca": "Intrekken",
-  "memories.vuoto": "Nog geen verzamelingen: maak er een"
+  "memories.vuoto": "Nog geen verzamelingen: maak er een",
   "navbar.openPptx": "PowerPoint openen",
   "navbar.openPptx.desc": "Elke dia wordt een pagina: tekst, eenvoudige vormen en afbeeldingen. De rest wordt geteld en overgeslagen.",
   "navbar.openPptx.loading": "PowerPointbestand wordt gelezen…",

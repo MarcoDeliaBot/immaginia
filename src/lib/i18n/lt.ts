@@ -2962,12 +2962,12 @@ export const lt: Record<TranslationKey, string> = {
   "magicEraser.recolor": "Pakeisti spalvą",
   "magicEraser.recolorPick": "Retušo spalva",
   "elab.aggiungi": "Atkuriu sritį…",
-  "elab.ricolore": "Keičiu srities spalvą…"
+  "elab.ricolore": "Keičiu srities spalvą…",
   "memories.titolo": "Tavo rinkiniai",
   "memories.nuova": "Naujas rinkinys",
   "memories.condividi": "Bendrinti",
   "memories.revoca": "Atšaukti",
-  "memories.vuoto": "Dar nėra rinkinių: sukurk pirmąjį"
+  "memories.vuoto": "Dar nėra rinkinių: sukurk pirmąjį",
   "navbar.openPptx": "Atidaryti PowerPoint",
   "navbar.openPptx.desc": "Kiekvienas skaidrė tampa puslapiu: tekstas, paprastos formos ir vaizdai. Likusi dalis skaičiuojama ir praleidžiama.",
   "navbar.openPptx.loading": "Skaitomas PowerPoint failas…",

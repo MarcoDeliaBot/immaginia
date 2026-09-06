@@ -2962,12 +2962,12 @@ export const lv: Record<TranslationKey, string> = {
   "magicEraser.recolor": "Pārkrāsot",
   "magicEraser.recolorPick": "Retušas krāsa",
   "elab.aggiungi": "Atjaunoju zonu…",
-  "elab.ricolore": "Pārkrāsoju zonu…"
+  "elab.ricolore": "Pārkrāsoju zonu…",
   "memories.titolo": "Tavas kolekcijas",
   "memories.nuova": "Jauna kolekcija",
   "memories.condividi": "Koplietot",
   "memories.revoca": "Atsaukt",
-  "memories.vuoto": "Vēl nav kolekciju: izveido pirmo"
+  "memories.vuoto": "Vēl nav kolekciju: izveido pirmo",
   "navbar.openPptx": "Atvērt PowerPoint",
   "navbar.openPptx.desc": "Katrs slaids kļūst par lapu: teksts, vienkāršas formas un attēli. Pārējo ieskaita un izlaiž.",
   "navbar.openPptx.loading": "Tiek lasīts PowerPoint fails…",

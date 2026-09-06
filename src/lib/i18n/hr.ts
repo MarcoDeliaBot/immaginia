@@ -2962,12 +2962,12 @@ export const hr: Record<TranslationKey, string> = {
   "magicEraser.recolor": "Promijeni boju",
   "magicEraser.recolorPick": "Boja retuša",
   "elab.aggiungi": "Obnavljam područje…",
-  "elab.ricolore": "Mijenjam boju područja…"
+  "elab.ricolore": "Mijenjam boju područja…",
   "memories.titolo": "Tvoje zbirke",
   "memories.nuova": "Nova zbirka",
   "memories.condividi": "Podijeli",
   "memories.revoca": "Opozovi",
-  "memories.vuoto": "Još nema zbirki: stvori prvu"
+  "memories.vuoto": "Još nema zbirki: stvori prvu",
   "navbar.openPptx": "Otvori PowerPoint",
   "navbar.openPptx.desc": "Svaki slajd postaje stranica: tekst, jednostavni oblici i slike. Ostalo se broji i preskače.",
   "navbar.openPptx.loading": "Čitanje PowerPoint datoteke…",

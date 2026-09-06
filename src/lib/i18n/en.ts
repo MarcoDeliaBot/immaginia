@@ -467,7 +467,7 @@ export const en = {
   "memories.nuova": "New collection",
   "memories.condividi": "Share",
   "memories.revoca": "Revoke",
-  "memories.vuoto": "No collections yet: create one"
+  "memories.vuoto": "No collections yet: create one",
 
   "navbar.openPptx": "Open PowerPoint",
   "navbar.openPptx.desc": "Each slide becomes a page: text, simple shapes and images. Anything else is counted and skipped.",

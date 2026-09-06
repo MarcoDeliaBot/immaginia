@@ -2962,12 +2962,12 @@ export const sk: Record<TranslationKey, string> = {
   "magicEraser.recolor": "Prefarbiť",
   "magicEraser.recolorPick": "Farba retuše",
   "elab.aggiungi": "Prestavujem plochu…",
-  "elab.ricolore": "Prefarbujem plochu…"
+  "elab.ricolore": "Prefarbujem plochu…",
   "memories.titolo": "Vaše kolekcie",
   "memories.nuova": "Nová kolekcia",
   "memories.condividi": "Zdieľať",
   "memories.revoca": "Zrušiť zdieľanie",
-  "memories.vuoto": "Zatiaľ žiadne kolekcie: vytvorte prvú"
+  "memories.vuoto": "Zatiaľ žiadne kolekcie: vytvorte prvú",
   "navbar.openPptx": "Otvoriť PowerPoint",
   "navbar.openPptx.desc": "Každý snímok sa stane stránkou: text, jednoduché tvary a obrázky. Zvyšok sa spočíta a vynechá.",
   "navbar.openPptx.loading": "Načíta sa súbor PowerPoint…",

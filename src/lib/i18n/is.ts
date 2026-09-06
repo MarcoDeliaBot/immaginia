@@ -2962,12 +2962,12 @@ export const is: Record<TranslationKey, string> = {
   "magicEraser.recolor": "Lita aftur",
   "magicEraser.recolorPick": "Litur viðbótar",
   "elab.aggiungi": "Endurgeri svæðið…",
-  "elab.ricolore": "Lita svæðið aftur…"
+  "elab.ricolore": "Lita svæðið aftur…",
   "memories.titolo": "Söfnin þín",
   "memories.nuova": "Nýtt safn",
   "memories.condividi": "Deila",
   "memories.revoca": "Afturkalla",
-  "memories.vuoto": "Enn engar söfn: búðu til eitt"
+  "memories.vuoto": "Enn engar söfn: búðu til eitt",
   "navbar.openPptx": "Opna PowerPoint",
   "navbar.openPptx.desc": "Hver skygga verður að síðu: texti, einföld form og myndir. Hið aftaka er talið og sleppt.",
   "navbar.openPptx.loading": "Les PowerPoint skrána…",

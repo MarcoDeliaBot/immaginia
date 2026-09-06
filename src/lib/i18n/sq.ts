@@ -2959,12 +2959,12 @@ export const sq: Record<TranslationKey, string> = {
   "magicEraser.recolor": "Ringjyros",
   "magicEraser.recolorPick": "Ngjyra e rikonstruksionit",
   "elab.aggiungi": "Po rindërtoj zonën…",
-  "elab.ricolore": "Po e ringjyros zonën…"
+  "elab.ricolore": "Po e ringjyros zonën…",
   "memories.titolo": "Koleksionet e tua",
   "memories.nuova": "Koleksion i ri",
   "memories.condividi": "Ndaj",
   "memories.revoca": "Tërhiq",
-  "memories.vuoto": "Ende pa koleksione: krijo një"
+  "memories.vuoto": "Ende pa koleksione: krijo një",
   "navbar.openPptx": "Hap PowerPoint",
   "navbar.openPptx.desc": "Çdo sllajd bëhet faqe: tekst, forma të thjeshta dhe imazhe. Pjesa tjetër numërohet dhe anashkalohet.",
   "navbar.openPptx.loading": "Po lexohet skedari PowerPoint…",

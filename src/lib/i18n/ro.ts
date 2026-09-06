@@ -2962,12 +2962,12 @@ export const ro: Record<TranslationKey, string> = {
   "magicEraser.recolor": "Recolorare",
   "magicEraser.recolorPick": "Culoarea retușului",
   "elab.aggiungi": "Reconstruiesc zona…",
-  "elab.ricolore": "Recolorez zona…"
+  "elab.ricolore": "Recolorez zona…",
   "memories.titolo": "Colecțiile tale",
   "memories.nuova": "Colecție nouă",
   "memories.condividi": "Partajează",
   "memories.revoca": "Retrage",
-  "memories.vuoto": "Încă nicio colecție: creează una"
+  "memories.vuoto": "Încă nicio colecție: creează una",
   "navbar.openPptx": "Deschide PowerPoint",
   "navbar.openPptx.desc": "Fiecare diapozitiv devine o pagină: text, forme simple și imagini. Restul este numărat și omis.",
   "navbar.openPptx.loading": "Se citește fișierul PowerPoint…",

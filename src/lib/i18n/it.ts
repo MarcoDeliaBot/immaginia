@@ -2962,12 +2962,12 @@ export const it: Record<TranslationKey, string> = {
   "magicEraser.recolor": "Ricolora",
   "magicEraser.recolorPick": "Colore del ritocco",
   "elab.aggiungi": "Ricostruisco l'area…",
-  "elab.ricolore": "Ricoloro l'area…"
+  "elab.ricolore": "Ricoloro l'area…",
   "memories.titolo": "Le tue raccolte",
   "memories.nuova": "Nuova raccolta",
   "memories.condividi": "Condividi",
   "memories.revoca": "Revoca",
-  "memories.vuoto": "Nessuna raccolta: creane una"
+  "memories.vuoto": "Nessuna raccolta: creane una",
   "navbar.openPptx": "Apri PowerPoint",
   "navbar.openPptx.desc": "Ogni slide diventa una pagina: testo, forme semplici e immagini. Il resto viene contato e saltato.",
   "navbar.openPptx.loading": "Leggo il file PowerPoint…",

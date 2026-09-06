@@ -2969,12 +2969,12 @@ export const ja: Record<TranslationKey, string> = {
   "magicEraser.recolor": "色替え",
   "magicEraser.recolorPick": "加工の色",
   "elab.aggiungi": "領域を再構築中…",
-  "elab.ricolore": "領域の色を変えています…"
+  "elab.ricolore": "領域の色を変えています…",
   "memories.titolo": "あなたのコレクション",
   "memories.nuova": "新しいコレクション",
   "memories.condividi": "共有",
   "memories.revoca": "取り消す",
-  "memories.vuoto": "コレクションはまだありません：作りましょう"
+  "memories.vuoto": "コレクションはまだありません：作りましょう",
   "navbar.openPptx": "PowerPoint を開く",
   "navbar.openPptx.desc": "各スライドがページになります：テキスト、簡単な図形、画像。それ以外は数えてスキップします。",
   "navbar.openPptx.loading": "PowerPoint ファイルを読み込んでいます…",

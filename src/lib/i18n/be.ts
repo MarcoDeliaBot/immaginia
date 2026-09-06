@@ -2962,12 +2962,12 @@ export const be: Record<TranslationKey, string> = {
   "magicEraser.recolor": "Перакарасіць",
   "magicEraser.recolorPick": "Колер рэтушы",
   "elab.aggiungi": "Аднаўляю вобласць…",
-  "elab.ricolore": "Перакрашваю вобласць…"
+  "elab.ricolore": "Перакрашваю вобласць…",
   "memories.titolo": "Вашы калекцыі",
   "memories.nuova": "Новая калекцыя",
   "memories.condividi": "Падзяліцца",
   "memories.revoca": "Адмяніць",
-  "memories.vuoto": "Яшчэ няма калекцый: ствары першую"
+  "memories.vuoto": "Яшчэ няма калекцый: ствары першую",
   "navbar.openPptx": "Адкрыць PowerPoint",
   "navbar.openPptx.desc": "Кожны слайд становіцца старонкай: тэкст, простыя фігуры і выявы. Астатняе лічыцца і прапускаецца.",
   "navbar.openPptx.loading": "Чытаецца файл PowerPoint…",

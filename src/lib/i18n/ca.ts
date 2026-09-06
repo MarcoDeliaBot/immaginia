@@ -2962,12 +2962,12 @@ export const ca: Record<TranslationKey, string> = {
   "magicEraser.recolor": "Recolorir",
   "magicEraser.recolorPick": "Color del retoc",
   "elab.aggiungi": "Reconstruïnt la zona…",
-  "elab.ricolore": "Recolorint la zona…"
+  "elab.ricolore": "Recolorint la zona…",
   "memories.titolo": "Les teves col·leccions",
   "memories.nuova": "Nova col·lecció",
   "memories.condividi": "Comparteix",
   "memories.revoca": "Revoca",
-  "memories.vuoto": "Encara no hi ha col·leccions: crea'n una"
+  "memories.vuoto": "Encara no hi ha col·leccions: crea'n una",
   "navbar.openPptx": "Obre PowerPoint",
   "navbar.openPptx.desc": "Cada diapositiva es converteix en pàgina: text, formes senzilles i imatges. La resta es compta i s'omet.",
   "navbar.openPptx.loading": "S'està llegint el fitxer de PowerPoint…",

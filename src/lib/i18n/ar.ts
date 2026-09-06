@@ -2969,12 +2969,12 @@ export const ar: Record<TranslationKey, string> = {
   "magicEraser.recolor": "تغيير اللون",
   "magicEraser.recolorPick": "لون التعديل",
   "elab.aggiungi": "جارٍ إعادة بناء المنطقة…",
-  "elab.ricolore": "جارٍ تغيير لون المنطقة…"
+  "elab.ricolore": "جارٍ تغيير لون المنطقة…",
   "memories.titolo": "مجموعاتك",
   "memories.nuova": "مجموعة جديدة",
   "memories.condividi": "مشاركة",
   "memories.revoca": "إلغاء المشاركة",
-  "memories.vuoto": "لا توجد مجموعات بعد: أنشئ واحدة"
+  "memories.vuoto": "لا توجد مجموعات بعد: أنشئ واحدة",
   "navbar.openPptx": "فتح PowerPoint",
   "navbar.openPptx.desc": "كل شريحة تصبح صفحة: نص وأشكال بسيطة وصور. ويُحصى الباقي ويُتخطى.",
   "navbar.openPptx.loading": "جارٍ قراءة ملف PowerPoint…",

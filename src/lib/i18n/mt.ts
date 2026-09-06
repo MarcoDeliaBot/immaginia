@@ -2962,12 +2962,12 @@ export const mt: Record<TranslationKey, string> = {
   "magicEraser.recolor": "Biddel il-kulur",
   "magicEraser.recolorPick": "Kulur tar-tusha",
   "elab.aggiungi": "Iniben mill-ġdid…",
-  "elab.ricolore": "Nibdel il-kulur…"
+  "elab.ricolore": "Nibdel il-kulur…",
   "memories.titolo": "Il-kollezzjonijiet tiegħek",
   "memories.nuova": "Kollezzjoni ġdida",
   "memories.condividi": "Aqsam",
   "memories.revoca": "Irtira",
-  "memories.vuoto": "Għad m'hemm l-ebda kollezzjoni: oħloq waħda"
+  "memories.vuoto": "Għad m'hemm l-ebda kollezzjoni: oħloq waħda",
   "navbar.openPptx": "Iftaħ PowerPoint",
   "navbar.openPptx.desc": "Kull slide issir paġna: test, forom sempliċi u stampi. Il-bqija jiġu mgħoddha u maqbuża.",
   "navbar.openPptx.loading": "Qed tiela l-file PowerPoint…",
