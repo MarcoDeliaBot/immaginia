@@ -183,12 +183,18 @@ export async function LocalizedLandingPage({
   // sempre, qualunque cosa succeda prima.
   html = html.replaceAll('href="/roadmap"', `href="/${locale}/roadmap"`);
 
-  // Foto campagna: se il file esiste, attiva il layer foto nel mockup editor
-  // (classe `has-campaign`). Senza file, nessuna richiesta 404 e resta il
-  // segnaposto. Basta caricare public/hero-campaign.png perché appaia.
-  const hasCampaign = fs.existsSync(
+  // Foto campagna (VOCE 25 — primo pezzo per mercato): vince la foto DEL
+  // MERCATO (`hero-campaign-<locale>.png`), se non c'è quella comune. La
+  // classe `has-campaign` attiva il layer foto nel mockup editor; senza file
+  // nessuna richiesta 404 e resta il segnaposto. Oggi nessuna foto per mercato
+  // è caricata: il comportamento è identico a ieri, ma caricare
+  // `hero-campaign-it_it.png` ora basta a rendere la hero italiana diversa
+  // dalla giapponese — un'immagine, non una traduzione.
+  const fotoCampagna = [
+    path.join(process.cwd(), `public/hero-campaign-${locale}.png`),
     path.join(process.cwd(), "public/hero-campaign.png"),
-  );
+  ].find((p) => fs.existsSync(p));
+  const hasCampaign = Boolean(fotoCampagna);
 
   // Le variabili del tema come oggetto style: React accetta le custom
   // property, e così non serve iniettare un tag <style> nella pagina.
