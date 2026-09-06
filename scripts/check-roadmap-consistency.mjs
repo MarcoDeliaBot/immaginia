@@ -4798,10 +4798,7 @@ const CODA_CANONICA = [
   { voce: 148, nome: "magic start", stato: "Magic Start", pubblica: null },
   { voce: 149, nome: "style e remix", stato: "Style/Remix", pubblica: null },
   { voce: 151, nome: "collaborative book", stato: "Collaborative Book", pubblica: null },
-  { voce: 152, nome: "riflusso intelligente del formato", stato: "Riflusso intelligente del formato", pubblica: null },
-  { voce: 153, nome: "ai canvas", stato: "AI canvas", pubblica: null },
   { voce: 155, nome: "strumenti creativi strutturali", stato: "Strumenti creativi strutturali", pubblica: null },
-  { voce: 156, nome: "traduzione completa delle immagini", stato: "Traduzione completa delle immagini", pubblica: null },
   // 16/8: quattro richieste dirette di Marco. `pubblica: null` per tutte e
   // quattro, e non e' una dimenticanza: sono arrivate oggi, nessuna ha ancora
   // un perimetro provato, e la 157 e' una RIDUZIONE di privilegio — annunciare
@@ -5359,6 +5356,12 @@ for (const voce of CODA_CANONICA) {
 // quella coda sta promettendo il passato. La frase e' scelta corta e propria
 // della voce — non una parola comune che apparirebbe per caso.
 const CHIUSE = [
+  // ── 6/9 (2): tre voci con criterio oggettivo VERDE su main dopo le
+  // fusioni -BIS (riflusso, traduzione immagini, AI canvas).
+  { nome: "riflusso formato (6/9)", frase: "Riflusso intelligente del formato" },
+  { nome: "traduzione immagini (6/9)", frase: "Traduzione completa delle immagini" },
+  { nome: "ai canvas (6/9)", frase: "AI canvas" },
+
   // ── 6/9: tre voci con criterio oggettivo VERDE e codice in main —
   // chiuse dopo la misura del Cantiere sul giro 300-327.
   { nome: "ocr riconosce il font (6/9)", frase: "OCR riconosce anche il font originale" },
