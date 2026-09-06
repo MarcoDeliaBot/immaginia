@@ -2974,7 +2974,7 @@ export const es: Record<TranslationKey, string> = {
   "aiCanvas.conferma": "Confirmar",
   "aiCanvas.scarta": "Descartar",
   "aiCanvas.aggiunto": "Añadidas {n} capas a la hoja.",
-  "aiCanvas.spostato": "Reposicionados {n} objetos en la hoja."
+  "aiCanvas.spostato": "Reposicionados {n} objetos en la hoja.",
   "magicEraser.add": "Reconstruir zona",
   "magicEraser.addHint": "Pinta la zona a reconstruir y reconstrúyela.",
   "magicEraser.recolor": "Recolorar",

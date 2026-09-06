@@ -2974,7 +2974,7 @@ export const da: Record<TranslationKey, string> = {
   "aiCanvas.conferma": "Bekræft",
   "aiCanvas.scarta": "Kassér",
   "aiCanvas.aggiunto": "Tilføjede {n} lag til arket.",
-  "aiCanvas.spostato": "Ompositionerede {n} objekter på arket."
+  "aiCanvas.spostato": "Ompositionerede {n} objekter på arket.",
   "magicEraser.add": "Genopbyg området",
   "magicEraser.addHint": "Mal området og byg det om.",
   "magicEraser.recolor": "Skift farve",

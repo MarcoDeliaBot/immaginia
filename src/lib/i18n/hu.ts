@@ -2974,7 +2974,7 @@ export const hu: Record<TranslationKey, string> = {
   "aiCanvas.conferma": "Megerősít",
   "aiCanvas.scarta": "Elvetés",
   "aiCanvas.aggiunto": "{n} réteg hozzáadva a laphoz.",
-  "aiCanvas.spostato": "{n} objektum áthelyezve a lapon."
+  "aiCanvas.spostato": "{n} objektum áthelyezve a lapon.",
   "magicEraser.add": "Terület újraépítése",
   "magicEraser.addHint": "Fesd be az újraépítendő terület, majd építsd újjá.",
   "magicEraser.recolor": "Átszínezés",

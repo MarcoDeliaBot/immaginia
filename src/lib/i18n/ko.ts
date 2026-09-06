@@ -2981,7 +2981,7 @@ export const ko: Record<TranslationKey, string> = {
   "aiCanvas.conferma": "확인",
   "aiCanvas.scarta": "버리기",
   "aiCanvas.aggiunto": "시트에 {n}개의 레이어를 추가했습니다.",
-  "aiCanvas.spostato": "시트에서 {n}개의 객체를 재배치했습니다."
+  "aiCanvas.spostato": "시트에서 {n}개의 객체를 재배치했습니다.",
   "magicEraser.add": "영역 다시 만들기",
   "magicEraser.addHint": "다시 그릴 영역을 칠한 뒤 만드세요.",
   "magicEraser.recolor": "색 바꾸기",

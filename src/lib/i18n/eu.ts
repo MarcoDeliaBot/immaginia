@@ -2974,7 +2974,7 @@ export const eu: Record<TranslationKey, string> = {
   "aiCanvas.conferma": "Berretsi",
   "aiCanvas.scarta": "Baztertu",
   "aiCanvas.aggiunto": "{n} geruza gehitu dizkio orrialdeari.",
-  "aiCanvas.spostato": "{n} objektu birkokatu dira orrialdean."
+  "aiCanvas.spostato": "{n} objektu birkokatu dira orrialdean.",
   "magicEraser.add": "Berreraiki area",
   "magicEraser.addHint": "Margotu berreraikitzeko area eta berreraiki.",
   "magicEraser.recolor": "Kolorea aldatu",

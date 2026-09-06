@@ -2974,7 +2974,7 @@ export const el: Record<TranslationKey, string> = {
   "aiCanvas.conferma": "Επιβεβαίωση",
   "aiCanvas.scarta": "Απόρριψη",
   "aiCanvas.aggiunto": "Προστέθηκαν {n} επίπεδα στο φύλλο.",
-  "aiCanvas.spostato": "Επανατοποθετήθηκαν {n} αντικείμενα στο φύλλο."
+  "aiCanvas.spostato": "Επανατοποθετήθηκαν {n} αντικείμενα στο φύλλο.",
   "magicEraser.add": "Αναδόμηση περιοχής",
   "magicEraser.addHint": "Χρωμάτισε την περιοχή και αναδόμησέ την.",
   "magicEraser.recolor": "Επαναχρωματισμός",

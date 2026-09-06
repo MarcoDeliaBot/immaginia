@@ -2974,7 +2974,7 @@ export const ro: Record<TranslationKey, string> = {
   "aiCanvas.conferma": "Confirmă",
   "aiCanvas.scarta": "Aruncă",
   "aiCanvas.aggiunto": "S-au adăugat {n} straturi pe foaie.",
-  "aiCanvas.spostato": "Au fost repoziționate {n} obiecte pe foaie."
+  "aiCanvas.spostato": "Au fost repoziționate {n} obiecte pe foaie.",
   "magicEraser.add": "Reconstruiește zona",
   "magicEraser.addHint": "Vopstrește zona și reconstruiește-o.",
   "magicEraser.recolor": "Recolorare",

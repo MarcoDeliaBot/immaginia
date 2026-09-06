@@ -2981,7 +2981,7 @@ export const zh: Record<TranslationKey, string> = {
   "aiCanvas.conferma": "确认",
   "aiCanvas.scarta": "丢弃",
   "aiCanvas.aggiunto": "已向页面添加 {n} 个图层。",
-  "aiCanvas.spostato": "已重新定位页面上的 {n} 个对象。"
+  "aiCanvas.spostato": "已重新定位页面上的 {n} 个对象。",
   "magicEraser.add": "重建区域",
   "magicEraser.addHint": "涂抹要重建的区域，然后重建。",
   "magicEraser.recolor": "重新上色",

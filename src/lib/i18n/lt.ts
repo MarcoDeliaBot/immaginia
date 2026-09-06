@@ -2974,7 +2974,7 @@ export const lt: Record<TranslationKey, string> = {
   "aiCanvas.conferma": "Patvirtinti",
   "aiCanvas.scarta": "Atmesti",
   "aiCanvas.aggiunto": "Į lapą pridėta {n} sluoksnių.",
-  "aiCanvas.spostato": "Lape perkelta {n} objektų."
+  "aiCanvas.spostato": "Lape perkelta {n} objektų.",
   "magicEraser.add": "Atkurti sritį",
   "magicEraser.addHint": "Nudažyk atkurtiną sritį ir atkurk.",
   "magicEraser.recolor": "Pakeisti spalvą",

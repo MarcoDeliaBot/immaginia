@@ -2974,7 +2974,7 @@ export const is: Record<TranslationKey, string> = {
   "aiCanvas.conferma": "Staðfesta",
   "aiCanvas.scarta": "Fleygja",
   "aiCanvas.aggiunto": "Bætti {n} lögum á blaðið.",
-  "aiCanvas.spostato": "Færði {n} hluti á blaðinu."
+  "aiCanvas.spostato": "Færði {n} hluti á blaðinu.",
   "magicEraser.add": "Endurgera svæðið",
   "magicEraser.addHint": "Máldu svæðið sem á að endurgera.",
   "magicEraser.recolor": "Lita aftur",

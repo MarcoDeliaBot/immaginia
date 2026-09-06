@@ -2974,7 +2974,7 @@ export const ga: Record<TranslationKey, string> = {
   "aiCanvas.conferma": "Deimhnigh",
   "aiCanvas.scarta": "Cuir amú",
   "aiCanvas.aggiunto": "Cuiradh {n} ciseal leis an mbile.",
-  "aiCanvas.spostato": "Athshuiteáladh {n} réada ar an mbile."
+  "aiCanvas.spostato": "Athshuiteáladh {n} réada ar an mbile.",
   "magicEraser.add": "Atóg an cheantar",
   "magicEraser.addHint": "Buí an ceantar le haghaighn aththógála agus atóg é.",
   "magicEraser.recolor": "Athdhathigh",

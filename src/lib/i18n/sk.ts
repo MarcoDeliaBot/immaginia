@@ -2974,7 +2974,7 @@ export const sk: Record<TranslationKey, string> = {
   "aiCanvas.conferma": "Potvrdiť",
   "aiCanvas.scarta": "Zahodiť",
   "aiCanvas.aggiunto": "Na list pridaných {n} vrstiev.",
-  "aiCanvas.spostato": "Presunutých {n} objektov na liste."
+  "aiCanvas.spostato": "Presunutých {n} objektov na liste.",
   "magicEraser.add": "Prestaviť plochu",
   "magicEraser.addHint": "Vyfarbi plochu a prestav ju.",
   "magicEraser.recolor": "Prefarbiť",

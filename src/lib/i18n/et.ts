@@ -2974,7 +2974,7 @@ export const et: Record<TranslationKey, string> = {
   "aiCanvas.conferma": "Kinnita",
   "aiCanvas.scarta": "Loobu",
   "aiCanvas.aggiunto": "Lehele lisati {n} kihti.",
-  "aiCanvas.spostato": "Lehel teisaldati {n} objekti."
+  "aiCanvas.spostato": "Lehel teisaldati {n} objekti.",
   "magicEraser.add": "Taasta ala",
   "magicEraser.addHint": "Värvi taastatav ala ja taasta see.",
   "magicEraser.recolor": "Värv ümber",

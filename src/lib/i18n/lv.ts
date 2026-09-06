@@ -2974,7 +2974,7 @@ export const lv: Record<TranslationKey, string> = {
   "aiCanvas.conferma": "Apstiprināt",
   "aiCanvas.scarta": "Atmest",
   "aiCanvas.aggiunto": "Lapai pievienoti {n} slāņi.",
-  "aiCanvas.spostato": "Uz lapas pārvietoti {n} objekti."
+  "aiCanvas.spostato": "Uz lapas pārvietoti {n} objekti.",
   "magicEraser.add": "Atjaunot zonu",
   "magicEraser.addHint": "Nekrāso zonu un atjauno to.",
   "magicEraser.recolor": "Pārkrāsot",

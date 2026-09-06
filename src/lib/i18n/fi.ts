@@ -2974,7 +2974,7 @@ export const fi: Record<TranslationKey, string> = {
   "aiCanvas.conferma": "Vahvista",
   "aiCanvas.scarta": "Hylkää",
   "aiCanvas.aggiunto": "Lisäsi {n} tasoa arkille.",
-  "aiCanvas.spostato": "Siirrettiin {n} objektia arkilla."
+  "aiCanvas.spostato": "Siirrettiin {n} objektia arkilla.",
   "magicEraser.add": "Rakenna alue uudelleen",
   "magicEraser.addHint": "Maalaa alue ja rakenna se uudelleen.",
   "magicEraser.recolor": "Väritä uudelleen",

@@ -2974,7 +2974,7 @@ export const pl: Record<TranslationKey, string> = {
   "aiCanvas.conferma": "Potwierdź",
   "aiCanvas.scarta": "Odrzuć",
   "aiCanvas.aggiunto": "Dodano {n} warstw do arkusza.",
-  "aiCanvas.spostato": "Przemieszczono {n} obiektów na arkuszu."
+  "aiCanvas.spostato": "Przemieszczono {n} obiektów na arkuszu.",
   "magicEraser.add": "Odbuduj obszar",
   "magicEraser.addHint": "Zamaluj obszar i odbuduj go.",
   "magicEraser.recolor": "Zmień kolor",

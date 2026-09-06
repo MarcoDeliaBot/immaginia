@@ -2971,7 +2971,7 @@ export const sq: Record<TranslationKey, string> = {
   "aiCanvas.conferma": "Konfirmo",
   "aiCanvas.scarta": "Hidh poshtë",
   "aiCanvas.aggiunto": "U shtuan {n} shtresa në fletë.",
-  "aiCanvas.spostato": "U ripozituan {n} objekte në fletë."
+  "aiCanvas.spostato": "U ripozituan {n} objekte në fletë.",
   "magicEraser.add": "Rindërto zonën",
   "magicEraser.addHint": "Vendos zonën për rindërtim dhe rindërtoje.",
   "magicEraser.recolor": "Ringjyros",

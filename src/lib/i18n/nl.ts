@@ -2974,7 +2974,7 @@ export const nl: Record<TranslationKey, string> = {
   "aiCanvas.conferma": "Bevestigen",
   "aiCanvas.scarta": "Weggooien",
   "aiCanvas.aggiunto": "{n} lagen aan het vel toegevoegd.",
-  "aiCanvas.spostato": "{n} objecten op het vel verplaatst."
+  "aiCanvas.spostato": "{n} objecten op het vel verplaatst.",
   "magicEraser.add": "Gebied heropbouwen",
   "magicEraser.addHint": "Verf het gebied en bouw het opnieuw op.",
   "magicEraser.recolor": "Kleur aanpassen",

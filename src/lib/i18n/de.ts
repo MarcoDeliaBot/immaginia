@@ -2974,7 +2974,7 @@ export const de: Record<TranslationKey, string> = {
   "aiCanvas.conferma": "Bestätigen",
   "aiCanvas.scarta": "Verwerfen",
   "aiCanvas.aggiunto": "{n} Ebenen zum Blatt hinzugefügt.",
-  "aiCanvas.spostato": "{n} Objekte auf dem Blatt neu positioniert."
+  "aiCanvas.spostato": "{n} Objekte auf dem Blatt neu positioniert.",
   "magicEraser.add": "Bereich neu aufbauen",
   "magicEraser.addHint": "Male den Bereich ein und baue ihn neu auf.",
   "magicEraser.recolor": "Umfärben",

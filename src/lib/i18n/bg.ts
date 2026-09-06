@@ -2974,7 +2974,7 @@ export const bg: Record<TranslationKey, string> = {
   "aiCanvas.conferma": "Потвърди",
   "aiCanvas.scarta": "Отхвърли",
   "aiCanvas.aggiunto": "Добавени {n} слоя към листа.",
-  "aiCanvas.spostato": "Препозиционирани {n} обекта върху листа."
+  "aiCanvas.spostato": "Препозиционирани {n} обекта върху листа.",
   "magicEraser.add": "Възстанови зоната",
   "magicEraser.addHint": "Оцвети зоната и я възстанови.",
   "magicEraser.recolor": "Прецвтяване",

@@ -2981,7 +2981,7 @@ export const ja: Record<TranslationKey, string> = {
   "aiCanvas.conferma": "確認",
   "aiCanvas.scarta": "破棄",
   "aiCanvas.aggiunto": "シートに {n} 個のレイヤーを追加しました。",
-  "aiCanvas.spostato": "シート上の {n} 個のオブジェクトを再配置しました。"
+  "aiCanvas.spostato": "シート上の {n} 個のオブジェクトを再配置しました。",
   "magicEraser.add": "領域を再構築",
   "magicEraser.addHint": "描いた領域をなぞって再構築します。",
   "magicEraser.recolor": "色替え",

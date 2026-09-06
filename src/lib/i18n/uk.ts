@@ -2974,7 +2974,7 @@ export const uk: Record<TranslationKey, string> = {
   "aiCanvas.conferma": "Підтвердити",
   "aiCanvas.scarta": "Відхилити",
   "aiCanvas.aggiunto": "Додано {n} шарів на аркуш.",
-  "aiCanvas.spostato": "Переміщено {n} об'єктів на аркуші."
+  "aiCanvas.spostato": "Переміщено {n} об'єктів на аркуші.",
   "magicEraser.add": "Відновити область",
   "magicEraser.addHint": "Замалюй область і віднови її.",
   "magicEraser.recolor": "Перефарбувати",

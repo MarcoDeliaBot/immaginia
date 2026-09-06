@@ -2974,7 +2974,7 @@ export const sv: Record<TranslationKey, string> = {
   "aiCanvas.conferma": "Bekräfta",
   "aiCanvas.scarta": "Kasta",
   "aiCanvas.aggiunto": "Lade till {n} lager på arket.",
-  "aiCanvas.spostato": "Omplacerade {n} objekt på arket."
+  "aiCanvas.spostato": "Omplacerade {n} objekt på arket.",
   "magicEraser.add": "Bygg om området",
   "magicEraser.addHint": "Måla området och bygg om det.",
   "magicEraser.recolor": "Ändra färg",
