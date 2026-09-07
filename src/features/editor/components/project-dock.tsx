@@ -185,7 +185,7 @@ export const ProjectDock = ({
       {panel === "notes" && (
         <div
           data-testid="notes-panel"
-          className="fixed bottom-[84px] left-2 z-40 max-h-[52vh] w-[min(340px,calc(100vw-16px))] overflow-y-auto rounded-2xl border bg-card p-3 shadow-2xl"
+          className="fixed bottom-[56px] left-2 z-[46] max-h-[52vh] w-[min(340px,calc(100vw-16px))] overflow-y-auto rounded-2xl border bg-card p-3 shadow-2xl"
         >
           <div className="mb-2 flex items-center justify-between">
             <h4 className="flex items-center gap-2 text-[15px] font-semibold text-foreground">
@@ -342,7 +342,7 @@ export const ProjectDock = ({
       {panel === "log" && (
         <div
           data-testid="project-log"
-          className="fixed bottom-[84px] left-2 z-40 max-h-[46vh] w-[min(320px,calc(100vw-16px))] overflow-y-auto rounded-2xl border bg-card p-3 shadow-2xl"
+          className="fixed bottom-[56px] left-2 z-[46] max-h-[46vh] w-[min(320px,calc(100vw-16px))] overflow-y-auto rounded-2xl border bg-card p-3 shadow-2xl"
         >
           <div className="mb-2 flex items-center justify-between">
             <h4 className="flex items-center gap-2 text-[15px] font-semibold text-foreground">

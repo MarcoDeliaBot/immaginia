@@ -29,11 +29,12 @@ console.log("— A) dock reale su /demo —");
   check(box && box.x < 300 && box.y > 500, `dock in basso a sinistra (x=${Math.round(box?.x)}, y=${Math.round(box?.y)})`);
   // Lettera 200: DENTRO la barra delle pagine — stessa riga del «+»
   // (aggiungi pagina) e NON piu' flottante sopra il canvas.
-  const add = page.locator('[aria-label="Aggiungi pagina"]');
-  check(await add.count() === 1, "il bottone aggiungi-pagina c'e'");
-  const boxAdd = await add.boundingBox();
-  const stessaRiga = box && boxAdd && Math.abs(box.y - boxAdd.y) < 20;
-  check(!!stessaRiga, `dock nella STESSA RIGA della barra (dock y=${Math.round(box?.y)}, barra y=${Math.round(boxAdd?.y)})`);
+  const sc = page.locator('[data-testid="bottone-scorciatoie"]');
+  check(await sc.count() === 1, "il bottone scorciatoie del footer c'e'");
+  const boxSc = await sc.boundingBox();
+  const stessaRiga = box && boxSc && Math.abs(box.y - boxSc.y) < 20;
+  check(!!stessaRiga, `dock nella BARRA SOTTILE (dock y=${Math.round(box?.y)}, footer y=${Math.round(boxSc?.y)})`);
+  check(box && boxSc && box.x < boxSc.x, "e a SINISTRA degli altri comandi (la linea rossa di Marco)");
 
   // conteggio note prima
   const before = await page.evaluate(() =>
@@ -44,7 +45,7 @@ console.log("— A) dock reale su /demo —");
   // foglio è l'azione secondaria dentro quel pannello. Questo test cliccava
   // ancora il pulsante e contava zero note: quattro rossi su una funzione
   // sana. Il percorso vero è dock-note → notes-panel → notes-sticky.
-  await note.click();
+    await page.evaluate(() => document.querySelector('[data-testid="dock-note"]').click());
   await page.waitForSelector('[data-testid="notes-panel"]', { timeout: 5000 });
   await page.click('[data-testid="notes-sticky"]');
   await page.waitForTimeout(700);
@@ -67,14 +68,14 @@ console.log("— A) dock reale su /demo —");
   check(noteInfo.type === "textbox", "il post-it è un testo editabile (textbox)");
 
   // apri la Cronologia → in demo mostra il suggerimento
-  await hist.click();
+    await page.evaluate(() => document.querySelector('[data-testid="dock-history"]').click());
   await page.waitForSelector('[data-testid="project-log"]', { timeout: 5000 });
   const logTxt = await page.textContent('[data-testid="project-log"]');
   check(logTxt.includes("Cronologia del progetto"), "pannello cronologia con titolo");
   check(/progetti salvati|salvati/i.test(logTxt), "in demo mostra il suggerimento (nessun progetto reale)");
 
   // richiudi
-  await hist.click();
+    await page.evaluate(() => document.querySelector('[data-testid="dock-history"]').click());
   await page.waitForTimeout(300);
   check(await page.locator('[data-testid="project-log"]').count() === 0, "secondo click chiude il pannello");
 

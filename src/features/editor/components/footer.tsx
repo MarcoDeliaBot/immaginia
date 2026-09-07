@@ -3,6 +3,7 @@ import dynamic from "next/dynamic";
 import { Grid3x3, Keyboard, Magnet, Minimize, Ruler, ZoomIn, ZoomOut } from "lucide-react";
 
 import { Editor } from "@/features/editor/types";
+import { ProjectDock } from "@/features/editor/components/project-dock";
 
 import { cn } from "@/lib/utils";
 import { useI18n } from "@/lib/i18n";
@@ -16,9 +17,12 @@ const ScorciatoieDialog = dynamic(
 
 interface FooterProps {
   editor: Editor | undefined;
+  projectId?: string;
+  demo?: boolean;
+  dockVisibile?: boolean;
 };
 
-export const Footer = ({ editor }: FooterProps) => {
+export const Footer = ({ editor, projectId, demo, dockVisibile }: FooterProps) => {
   const { t } = useI18n();
   // ri-legge lo stato del motore quando cambia (evento gridguides:changed)
   const [, setTick] = useState(0);
@@ -54,7 +58,7 @@ export const Footer = ({ editor }: FooterProps) => {
   return (
     <>
       <ScorciatoieDialog open={scorciatoieAperte} onOpenChange={setScorciatoieAperte} />
-      <footer className="z-[49] flex h-12 w-full shrink-0 flex-row-reverse items-center gap-x-1 overflow-x-auto border-t bg-card px-2 py-1 [scrollbar-width:none] [&_button]:size-11 [&::-webkit-scrollbar]:hidden lg:h-[52px] lg:p-2 lg:px-4 lg:[&_button]:h-full lg:[&_button]:w-10 [@media(max-height:500px)]:hidden">
+      <footer className="relative z-[49] flex h-12 w-full shrink-0 flex-row-reverse items-center gap-x-1 overflow-x-auto border-t bg-card px-2 py-1 [scrollbar-width:none] [&_button]:size-11 [&::-webkit-scrollbar]:hidden lg:h-[52px] lg:p-2 lg:px-4 lg:[&_button]:h-full lg:[&_button]:w-10 [@media(max-height:500px)]:hidden">
       <Hint label={t("scorciatoie.apri")} side="top" sideOffset={10}>
         <Button
           onClick={() => setScorciatoieAperte(true)}
@@ -134,6 +138,15 @@ export const Footer = ({ editor }: FooterProps) => {
           <Magnet className="size-4" />
         </Button>
       </Hint>
+      {/* Correzione di Marco (7/9, linea rossa): Note e Cronologia come icone
+          ALL'INIZIO della barra sottile, a sinistra. La barra e'
+          flex-row-reverse: ultimo nel DOM = primo a sinistra. */}
+      {dockVisibile && projectId ? (
+        <div className="absolute left-3 top-1/2 flex -translate-y-1/2 items-center">
+          <ProjectDock editor={editor} projectId={projectId} demo={demo} />
+          <div className="ml-2 h-6 w-px bg-border" />
+        </div>
+      ) : null}
     </footer>
     </>
   );
