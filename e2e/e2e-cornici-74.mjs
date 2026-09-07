@@ -10,7 +10,7 @@
 import { chromium } from "playwright";
 import fs from "node:fs";
 
-import { BASE_URL, launchOptions } from "./e2e-base.mjs";
+import { BASE_URL, launchOptions, scattoDiagnostico } from "./e2e-base.mjs";
 
 const fallite = [];
 const check = (c, m) => { console.log(`${c ? "PASS" : "FAIL"} · ${m}`); if (!c) fallite.push(m); };
@@ -19,7 +19,9 @@ const browser = await chromium.launch(launchOptions);
 
 const OUT = "tmp/inc74";
 fs.mkdirSync(OUT, { recursive: true });
-const shoot = (p, n) => p.screenshot({ path: `${OUT}/${n}.png`, fullPage: false });
+// Lo scatto passa dall'aiutante (regola del 26/8): se non riesce a scrivere,
+// avvisa e la prova continua, invece di morire di EACCES.
+const shoot = (p, n) => scattoDiagnostico(p, { path: `${OUT}/${n}.png`, fullPage: false });
 const ctx = await browser.newContext({ viewport: { width: 1500, height: 1000 } });
 const pg = await ctx.newPage();
 const errori = [];

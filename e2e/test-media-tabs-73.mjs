@@ -6,11 +6,12 @@ import { chromium } from "playwright";
 import { readFileSync } from "node:fs";
 import fs from "node:fs";
 
-import { BASE_URL } from "./e2e-base.mjs";
+import { BASE_URL, scattoDiagnostico } from "./e2e-base.mjs";
 
 const OUT = "tmp/inc73";
 fs.mkdirSync(OUT, { recursive: true });
-const shoot = (p, n) => p.screenshot({ path: `${OUT}/${n}.png`, fullPage: false });
+// Scatto passante dall'aiutante (regola del 26/8): avvisa e continua.
+const shoot = (p, n) => scattoDiagnostico(p, { path: `${OUT}/${n}.png`, fullPage: false });
 
 // la costante che spegne la scheda Video, letta DAL SORGENTE (non a fiducia)
 const sorgente = readFileSync(
