@@ -2906,6 +2906,7 @@ export const mt: Record<TranslationKey, string> = {
   "scarica.pagine": "Paġni",
   "scarica.pagine.aiuto": "eż. 1, 3 — vojt = kollha",
   "scarica.descrizione": "Agħżel il-format, id-daqs u l-kwalità",
+  "help.richieste": "Talbiet għal karatteristiċi",
   "pro.etichetta": "Karatteristika Pro",
   "notFound.titolo": "Din il-paġna ma teżistix",
   "notFound.testo": "Jista' jkun li l-link qadim, jew il-proġett ġie rtirat. Mur lura għall-ewwel paġna u kompli oħloq.",

@@ -2906,6 +2906,7 @@ export const eu: Record<TranslationKey, string> = {
   "scarica.pagine": "Orrialdeak",
   "scarica.pagine.aiuto": "adib. 1, 3 — hutsik = dena",
   "scarica.descrizione": "Aukeratu formatua, tamaina eta kalitatea",
+  "help.richieste": "Funtzio-eskaerak",
   "pro.etichetta": "Pro eginbidea",
   "notFound.titolo": "Orrialde hau ez da existitzen",
   "notFound.testo": "Baliteke esteka zaharra izatea edo proiektua erretiratua izatea. Itzuli hasierara eta jarraitu sortzen.",

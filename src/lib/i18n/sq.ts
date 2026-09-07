@@ -2903,6 +2903,7 @@ export const sq: Record<TranslationKey, string> = {
   "scarica.pagine": "Faqet",
   "scarica.pagine.aiuto": "p.sh. 1, 3 — bosh = të gjitha",
   "scarica.descrizione": "Zgjidh formatin, madhësinë dhe cilësinë",
+  "help.richieste": "Kërkesa për funksione",
   "pro.etichetta": "Funksioni Pro",
   "notFound.titolo": "Kjo faqe nuk ekziston",
   "notFound.testo": "Lidhja mund të jetë e vjetër ose projekti është tërhequr. Kthehu te faqja kryesore dhe vazhdo të krijoresh.",

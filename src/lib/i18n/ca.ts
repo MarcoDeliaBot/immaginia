@@ -2906,6 +2906,7 @@ export const ca: Record<TranslationKey, string> = {
   "scarica.pagine": "Pàgines",
   "scarica.pagine.aiuto": "p. ex. 1, 3 — buit = totes",
   "scarica.descrizione": "Tria format, mida i qualitat",
+  "help.richieste": "Sol·licituds de funcions",
   "pro.etichetta": "Funció Pro",
   "notFound.titolo": "Aquesta pàgina no existeix",
   "notFound.testo": "Pot ser que l'enllaç sigui vell o que el projecte s'hagi retirat. Torna a l'inici i continua creant.",

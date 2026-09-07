@@ -2906,6 +2906,7 @@ export const be: Record<TranslationKey, string> = {
   "scarica.pagine": "Старонкі",
   "scarica.pagine.aiuto": "напр. 1, 3 — пуста = усе",
   "scarica.descrizione": "Абяры фармат, памер і якасць",
+  "help.richieste": "Запыты на функцыі",
   "pro.etichetta": "Функцыя Pro",
   "notFound.titolo": "Гэтай старонкі не існуе",
   "notFound.testo": "Спасылка можа быць старой, або праект адклікалі. Вяртайся на галоўную і стварай далей.",

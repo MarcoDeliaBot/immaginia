@@ -2906,6 +2906,7 @@ export const ro: Record<TranslationKey, string> = {
   "scarica.pagine": "Pagini",
   "scarica.pagine.aiuto": "ex. 1, 3 — gol = toate",
   "scarica.descrizione": "Alege formatul, dimensiunea și calitatea",
+  "help.richieste": "Solicitări de funcții",
   "pro.etichetta": "Funcție Pro",
   "notFound.titolo": "Această pagină nu există",
   "notFound.testo": "Linkul poate fi vechi sau proiectul a fost retras. Înapoi la pagina principală și continuă să creezi.",

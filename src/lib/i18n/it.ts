@@ -2906,6 +2906,7 @@ export const it: Record<TranslationKey, string> = {
   "scarica.pagine": "Pagine",
   "scarica.pagine.aiuto": "es. 1, 3 — vuoto = tutte",
   "scarica.descrizione": "Scegli formato, dimensioni e qualità",
+  "help.richieste": "Richieste di funzioni",
   "pro.etichetta": "Funzione Pro",
   "notFound.titolo": "Questa pagina non esiste",
   "notFound.testo": "Il link può essere vecchio, o il progetto ritirato. Torna alla home e continua a creare.",

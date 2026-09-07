@@ -2906,6 +2906,7 @@ export const el: Record<TranslationKey, string> = {
   "scarica.pagine": "Σελίδες",
   "scarica.pagine.aiuto": "π.χ. 1, 3 — κενό = όλες",
   "scarica.descrizione": "Διάλεξε μορφή, μέγεθος και ποιότητα",
+  "help.richieste": "Αιτήματα λειτουργιών",
   "pro.etichetta": "Λειτουργία Pro",
   "notFound.titolo": "Αυτή η σελίδα δεν υπάρχει",
   "notFound.testo": "Μπορεί ο σύνδεσμος να είναι παλιός ή το project να έχει αποσυρθεί. Γύρνα στην αρχική και συνέχισε να δημιουργείς.",

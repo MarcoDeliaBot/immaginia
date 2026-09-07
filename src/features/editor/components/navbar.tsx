@@ -674,6 +674,13 @@ export const Navbar = ({
   // creazione vera passa dalla registrazione.
   const [newDesignOpen, setNewDesignOpen] = useState(false);
   const [feedbackOpen, setFeedbackOpen] = useState(false);
+  // La porta del menu Aiuto (il «?» della colonna): apre lo stesso dialog
+  // della voce «Invia feedback» del menu File.
+  useEffect(() => {
+    const apri = () => setFeedbackOpen(true);
+    window.addEventListener("immaginia:feedback", apri);
+    return () => window.removeEventListener("immaginia:feedback", apri);
+  }, []);
   const onNewProject = () => setNewDesignOpen(true);
   // ── ANCHE «CREA NUOVO» È UN'USCITA (revisione della voce 108) ────────────
   // Porta via da questo progetto tanto quanto il comando Home: da qui in poi
