@@ -119,7 +119,7 @@ const IN_LAVORAZIONE = new Set(["138"]);
 // 4/9: la 79 esce (chiusa); 128, 129 e 293 entrano — bloccate dal migratore
 // canonico deciso da ZCode: niente tavole nuove finché db:migrate non sta nel
 // rito di pubblicazione (drizzle canonico, admin-migrations congelato).
-const BLOCCATE = new Set(["22", "26", "73", "128", "129", "293", "288", "297"]);
+const BLOCCATE = new Set(["22", "26", "73", "128", "129", "293", "288"]);
 
 // «Miei» significa che posso scrivere il codice, non sempre che posso anche
 // accenderlo, spendere, firmare o approvarlo su un servizio di terzi.

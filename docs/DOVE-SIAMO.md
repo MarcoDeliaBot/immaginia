@@ -27,7 +27,7 @@
 
 | Totale attivo | Non iniziate | Parziali | In lavorazione | Bloccate | Posso farle io | Condivise/esterne |
 |---:|---:|---:|---:|---:|---:|---:|
-| **111** | **26** | **63** | **2** | **20** | **73** | **38** |
+| **111** | **27** | **63** | **2** | **19** | **73** | **38** |
 
 ## Lista operativa completa, in ordine di priorità
 
@@ -143,7 +143,7 @@
 | **108** | 🔴 **NON INIZIATA** | 🤖 Io | **294** | **La pagina dell'onestà: cosa non abbiamo costruito (e cosa non faremo mai) — *idea di Marco il 10/9 dal video del progetto Pi («What we didn't build»)*** | DUE SEZIONI PUBBLICHE. «Cosa non faremo MAI»: niente pubblicità; non vendiamo i tuoi dati e non ci addestriamo con i tuoi progetti; nessun ostacolo all'uscita — esporti tutto, sempre; le funzioni essenziali restano… |
 | **109** | 🔴 **NON INIZIATA** | 🤖 Io | **295** | **Genera da schizzo — *Parte A consegnata; modello e stile DECISI da Marco il 7/9: fast-sdxl-controlnet-canny, prompt fisso di casa*** | Disegno uno schizzo a mano libera → l’AI lo trasforma in illustrazione finita. Parte A: rotta con le guardie nell’ordine esatto e chiamata al modello STUBBATA (zero fal). Decisioni di Marco (7/9, registrate lo stesso… |
 | **110** | 🔴 **NON INIZIATA** | 🤖 Io | **296** | **Importare template da Elementor e altre sorgenti — *chiesta da Marco; precisata il 7/9: «coatta = forzata, scarichi tutto e ricarichi»; «altre sorgenti = tutte le repo passate fino ad ora»; licenza: «fai come ti pare, io li voglio»*** | Tre strade APERTE: (A) convertitori di formati aperti — Elementor .json (l’utente carica il SUO export e diventa template Immaginia), .yft (direzione del 17/8), PPTX (l’import esiste già dalla voce 115),… |
-| **111** | ⛔ **BLOCCATA** | 🤖 Io | **297** | **Pannello Scarica V2: le quattro scelte residue — *dalla LETTERA 295 (pannello in stile Canva); l'esecutore ha invocato la condizione d'arresto 4 e ha ragione: il pannello esiste già, più completo della lettera (voce 290, 989fdbdb)*** | BLOCCATA sulle decisioni di prodotto di Marco — il pannello consegnato va bene, qui si decide solo se farlo crescere. |
+| **111** | 🔴 **NON INIZIATA** | 🤖 Io | **297** | **Pannello Scarica V2: le quattro scelte residue — *schema Pro/gratis CONFERMATO da Marco il 7/9 («Si confermo») sugli screenshot di Canva; la LETTERA-295 del cervello lo chiamava «voce 295»: nel registro canonico è la 297 — la 295 è Genera da schizzo*** | Stato: 🔴 PRONTA PER LA LETTERA — il pannello esiste (voce 290, 989fdbdb) e NON si sovrascrive: si estende riga per riga. Lo schema confermato: PRO: Qualità (raster) · Sfondo trasparente (raster e SVG) · il formato SVG… |
 
 <details>
 <summary><strong>Apri i dettagli completi delle 111 attività</strong></summary>
@@ -1278,13 +1278,13 @@
 
 ---
 
-### 111 · 297 · Pannello Scarica V2: le quattro scelte residue — *dalla LETTERA 295 (pannello in stile Canva); l'esecutore ha invocato la condizione d'arresto 4 e ha ragione: il pannello esiste già, più completo della lettera (voce 290, 989fdbdb)*
+### 111 · 297 · Pannello Scarica V2: le quattro scelte residue — *schema Pro/gratis CONFERMATO da Marco il 7/9 («Si confermo») sugli screenshot di Canva; la LETTERA-295 del cervello lo chiamava «voce 295»: nel registro canonico è la 297 — la 295 è Genera da schizzo*
 
-**⛔ BLOCCATA** · **🤖 Io**
+**🔴 NON INIZIATA** · **🤖 Io**
 
-**Prossimo passo:** BLOCCATA sulle decisioni di prodotto di Marco — il pannello consegnato va bene, qui si decide solo se farlo crescere.
+**Prossimo passo:** Stato: 🔴 PRONTA PER LA LETTERA — il pannello esiste (voce 290, 989fdbdb) e NON si sovrascrive: si estende riga per riga. Lo schema confermato: PRO: Qualità (raster) · Sfondo trasparente (raster e SVG) · il formato SVG…
 
-**Confine completo:** ⛔ BLOCCATA sulle decisioni di prodotto di Marco — il pannello consegnato va bene, qui si decide solo se farlo crescere. (1) Cancelli Pro granulari: oggi solo il PSD è Pro; la lettera chiedeva Pro anche per Qualità, sfondo trasparente, SVG e «pagine come file separati» — lo schema corona+paywall (puoAprire/triggerPaywall) c'è già e si riusa. (2) Ricordare le impostazioni di download fra un export e l'altro. (3) Griglia di miniature per scegliere le pagine da esportare (oggi la scelta è testuale, filtraPagine della 105). (4) Toggle avanzati del PDF-stampa oltre ai segni di taglio: appiattisci, note, ordine di lettura. Prove: per ogni punto scelto, e2e sul pannello ESISTENTE — tests/pannello-scarica-106.test.ts è la base, niente sovrascritture.
+**Confine completo:** Stato: 🔴 PRONTA PER LA LETTERA — il pannello esiste (voce 290, 989fdbdb) e NON si sovrascrive: si estende riga per riga. Lo schema confermato: PRO: Qualità (raster) · Sfondo trasparente (raster e SVG) · il formato SVG stesso · Comprimi PDF · Scarica le pagine come file separati (entrambi i preset PDF). GRATIS: Salva impostazioni di download · Seleziona pagine (con griglia di miniature su Personalizza: selezione singola e multipla + «Seleziona tutto»). I 5 toggle di «Impostazioni avanzate» del PDF-Stampa: gratis per default, dichiarato in ricevuta. PSD e PPTX mantengono il loro stato attuale (solo presenza nel nuovo pannello, la loro logica di gate non si tocca). Pattern Pro da riusare: puoAprire/triggerPaywall del pannello stesso (voce 290), non se ne inventa uno nuovo. Prove: e2e per ogni gate (free: corona + zero download + invito; Pro: scarica), sui casi PNG, PDF-Digitale, PDF-Stampa, SVG.
 
 ---
 
@@ -1460,11 +1460,12 @@ posizione a ciò che resta da fare.
 | ✅ **COMPLETATA** | **X96** | **n8n self-hosted disponibile** | Istanza nostra attiva su n8n.primisugoogle.com; l'hosting non è più un blocco per le automazioni. |
 
 <details>
-<summary><strong>Apri lo storico completo delle 159 consegne e release</strong></summary>
+<summary><strong>Apri lo storico completo delle 160 consegne e release</strong></summary>
 
 Lo storico non è una seconda coda: documenta le consegne precedenti, dalla più
 recente alla più antica. Il dettaglio e le prove restano in `ROADMAP.md`.
 
+- ✅ 7/9 (6) — Voce 297 completamente specificata: Marco conferma lo schema Pro/gratis di Canva
 - ✅ 7/9 (5) — Voce 296 sbloccata: Marco precisa «coatta», «altre sorgenti» e licenza
 - ✅ 7/9 (4) — I due rami aperti fuse (#37 voce 155, #42 voce 126), il registro torna a dire la verità (200/201/42/276), rami mai spinti portati in salvo, migratore applicato
 - ✅ 7/9 (3) — Voce 295 sbloccata: Marco ha deciso modello e stile (e la risposta stavolta si scrive)
