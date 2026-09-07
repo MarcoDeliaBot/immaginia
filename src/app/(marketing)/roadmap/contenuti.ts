@@ -75,7 +75,7 @@ const en: ContenutiRoadmap = {
   badgeAnteprima: "Local preview",
   badgeRoadmap: "Roadmap",
   badgeAggiornata: "Updated",
-  dataAggiornamento: "1 September 2026",
+  dataAggiornamento: "7 September 2026",
   titolo: "A creative product that is richer, simpler and more reliable.",
   sottotitolo:
     "This page shows results, priorities and product direction. It does not publish people, internal financial data, credentials, operational incidents or confidential infrastructure details.",
@@ -119,26 +119,33 @@ const en: ContenutiRoadmap = {
   ],
   inCorso: [
     // ⛔ GENERATO da ROADMAP.md — npm run lavori:pubblici (non scrivere a mano)
-    "Video Studio: a multi-track timeline, audio import, automatic reels and direct publishing to social networks",
+    "Video Studio: a multi-track timeline, automatic reels and direct publishing to social networks",
     "One clear entry point for AI in the editor, with explicit retouch brushes — add, remove, recolour",
-    "Magic Start and an AI canvas: from a blank page to a first proposal made of real, editable layers — you always confirm",
-    "Full image translation, and OCR that recognises the original font as well as the words",
+    "Magic Start: from a blank page to a first proposal made of real, editable layers — you always confirm",
     "Verifiable quality for 3D renders, measured on a fixed collection of scenes",
     "A unified creative library: mosaics, charts you can reopen and edit, animated icons with verified provenance",
     "Growing template catalogues: curated collections, a richer Planner catalogue, and community templates with named contributors",
-    "Reusable styles with a chain of attribution, and memory collections that are private by default",
-    "Smarter import and reflow: PSD text that stays text, slides that come back editable, layouts that adapt when the format changes",
-    "Interface care across the board: a lighter dashboard, tidier panels",
+    "Reusable styles with a chain of attribution",
+    "Smarter import: PSD text that stays text, slides that come back editable",
+    "Interface care across the board: tidier panels",
     "Speaking every language the home page promises, with no English leaking through",
-    "A community that gives back: rewards you can feel, protected contacts between creators and clients, a feed that values quality and variety",
+    "A community that gives back: rewards you can feel, a feed that values quality and variety",
     "Commercial AI models inside the Pro plan, with fair-use limits that keep it sustainable",
     "Real photos are landing in the built-in templates: the first one is in, the next ones arrive as the free generation window reopens — the hard cap stays at 50",
   ],
   prossimi: [
     // ⛔ GENERATO da ROADMAP.md — npm run lavori:pubblici (non scrivere a mano)
     {
-      title: "Sharper upscaling and AI vectors",
-      text: "Upscaling that reconstructs detail instead of stretching pixels, and a path from image to editable vector graphics.",
+      title: "The honesty page",
+      text: "What we will never build — no ads, no selling your data, no traps on the way out — and what we have not built yet, told with the reason.",
+    },
+    {
+      title: "Report what feels wrong",
+      text: "A report button on contact requests and messages: moderation steps in, and the person who reported hears back.",
+    },
+    {
+      title: "Sharper upscaling",
+      text: "Upscaling that reconstructs detail instead of stretching pixels.",
     },
     {
       title: "AI hero designs with separate layers",
@@ -151,10 +158,6 @@ const en: ContenutiRoadmap = {
     {
       title: "Editorial and social calendar",
       text: "Planning content over time, next to the tools that create it.",
-    },
-    {
-      title: "From project to template to community",
-      text: "Share a project as a template with explicit consent, reviewed publication and a withdrawal that never touches other people's copies.",
     },
     {
       title: "Deeper audio editing",
@@ -178,7 +181,7 @@ const it: ContenutiRoadmap = {
   badgeAnteprima: "Anteprima locale",
   badgeRoadmap: "Roadmap",
   badgeAggiornata: "Aggiornata",
-  dataAggiornamento: "1 settembre 2026",
+  dataAggiornamento: "7 settembre 2026",
   titolo: "Un prodotto creativo più ricco, semplice e affidabile.",
   sottotitolo:
     "Questa pagina mostra risultati, priorità e direzione del prodotto. Non pubblica persone, dati economici interni, credenziali, incidenti operativi o dettagli riservati dell’infrastruttura.",
@@ -222,26 +225,33 @@ const it: ContenutiRoadmap = {
   ],
   inCorso: [
     // ⛔ GENERATO da ROADMAP.md — npm run lavori:pubblici (non scrivere a mano)
-    "Studio Video: timeline a più tracce, importazione dell'audio, reel automatici e pubblicazione diretta sulle reti sociali",
+    "Studio Video: timeline a più tracce, reel automatici e pubblicazione diretta sulle reti sociali",
     "Un ingresso solo per l'AI dentro l'editor, con pennelli di ritocco espliciti — aggiungi, togli, ricolora",
-    "Magic Start e una tela AI: dal foglio bianco a una prima proposta fatta di livelli veri e modificabili — confermi sempre tu",
-    "La traduzione completa dell'immagine, e un OCR che riconosce anche il font originale, non solo le parole",
+    "Magic Start: dal foglio bianco a una prima proposta fatta di livelli veri e modificabili — confermi sempre tu",
     "Qualità verificabile dei render 3D, misurata su una raccolta fissa di scene",
     "Una libreria creativa unificata: mosaici, grafici che si riaprono e si modificano, icone animate con provenienza verificata",
     "Cataloghi di modelli che crescono: collezioni curate, un catalogo Planner più ricco e template della community con i loro autori",
-    "Stili riusabili con la catena di attribuzione, e raccolte di ricordi private per impostazione",
-    "Import e riflusso più intelligenti: i testi dei PSD restano testo, le diapositive tornano modificabili, il layout si riadatta quando cambia il formato",
-    "Cura dell'interfaccia dappertutto: una dashboard più leggera, schermate verificate da telefono, pannelli in ordine, gerarchia del testo più chiara e contrasti misurati",
+    "Stili riusabili con la catena di attribuzione",
+    "Import più intelligenti: i testi dei PSD restano testo, le diapositive tornano modificabili",
+    "Cura dell'interfaccia dappertutto: schermate verificate da telefono, pannelli in ordine, gerarchia del testo più chiara e contrasti misurati",
     "Parlare davvero tutte le lingue che la home promette, senza inglese che sfugge",
-    "Una community che restituisce: ricompense che si sentono, contatti protetti fra chi crea e chi cerca, un feed che premia qualità e varietà",
+    "Una community che restituisce: ricompense che si sentono, un feed che premia qualità e varietà",
     "I modelli AI commerciali dentro il piano Pro, con limiti d'uso equi che lo rendono sostenibile",
     "Le fotografie vere entrano nei template pronti: la prima è dentro, le prossime arrivano appena la finestra gratuita di generazione si riapre — il tetto resta fermo a 50",
   ],
   prossimi: [
     // ⛔ GENERATO da ROADMAP.md — npm run lavori:pubblici (non scrivere a mano)
     {
-      title: "Ingrandimento più nitido e vettoriale AI",
-      text: "Un ingrandimento che ricostruisce il dettaglio invece di stirare i pixel, e la strada dall'immagine alla grafica vettoriale modificabile.",
+      title: "La pagina dell'onestà",
+      text: "Cosa non faremo mai — niente pubblicità, niente vendita dei tuoi dati, niente trappole all'uscita — e cosa non abbiamo ancora, detto col motivo.",
+    },
+    {
+      title: "Segnala ciò che non va",
+      text: "Un pulsante «segnala» sulle richieste di contatto e sui messaggi: la moderazione interviene e chi ha segnalato riceve risposta.",
+    },
+    {
+      title: "Ingrandimento più nitido",
+      text: "Un ingrandimento che ricostruisce il dettaglio invece di stirare i pixel.",
     },
     {
       title: "Hero generati con i livelli separati",
@@ -254,10 +264,6 @@ const it: ContenutiRoadmap = {
     {
       title: "Calendario editoriale e social",
       text: "Programmare i contenuti nel tempo, accanto agli strumenti che li creano.",
-    },
-    {
-      title: "Dal progetto al template, dal template alla comunità",
-      text: "Trasformare un progetto in template con un consenso esplicito, una pubblicazione rivista e un ritiro che non tocca mai le copie degli altri.",
     },
     {
       title: "Montaggio audio più profondo",

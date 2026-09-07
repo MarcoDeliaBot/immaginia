@@ -1,6 +1,82 @@
 {
  "_nota": "I TESTI PUBBLICI DEI LAVORI, PER VOCE (25/8). L'inglese si scrive PRIMA ed è la versione canonica; l'italiano subito dopo. QUALI voci compaiono e in QUALE sezione lo decide il filtro (scripts/lavori-pubblici-lib.mjs) leggendo ROADMAP.md: questo file dà solo le parole. Il generatore diventa ROSSO se una voce pubblicabile non ha il suo testo qui, o se un testo qui punta a una voce che non è più in quello stato: è il cancello che impedisce alla pagina di mentire. Le chiavi di `consegnate` sono gli ID della coda; `inCorso` e `prossimi` raggruppano più voci in una riga pubblica (capacità, mai promesse datate).",
  "consegnate": {
+  "11": {
+   "en": "The home page hero comes as a matched pair, one layout for desktop and one for phones, so the first screen looks right everywhere.",
+   "it": "L’eroe della home nasce in coppia: una composizione per desktop e una per telefono, così la prima schermata è a posto ovunque."
+  },
+  "36": {
+   "en": "People who create and people who are looking can now get in touch safely: a shared request system watched by moderation, so collaborations start without exposing anyone’s contact details.",
+   "it": "Chi crea e chi cerca ora può mettersi in contatto in sicurezza: un sistema di richieste condiviso sorvegliato dalla moderazione, così le collaborazioni partono senza esporre i contatti di nessuno."
+  },
+  "60": {
+   "en": "Vector AI arrives: any image can be redrawn as clean, scalable vector art, with an objective quality check that runs on every conversion.",
+   "it": "Arriva il vettoriale AI: qualunque immagine può essere ridisegnata come arte vettoriale pulita e scalabile, con un controllo di qualità oggettivo su ogni conversione."
+  },
+  "64": {
+   "en": "Text recognition now suggests the original font it sees in the picture, so a photographed design can be edited with its own lettering.",
+   "it": "Il riconoscimento del testo ora suggerisce anche il font originale che vede nell’immagine: un progetto fotografato si modifica con la sua stessa scrittura."
+  },
+  "79": {
+   "en": "Deleted projects now rest in the trash for 60 days and then clear themselves, so nothing is lost by accident and nothing piles up forever.",
+   "it": "I progetti eliminati riposano nel cestino per 60 giorni e poi si svuotano da soli: niente si perde per sbaglio e niente si accumula per sempre."
+  },
+  "82": {
+   "en": "The dashboard carries half the weight it used to, so opening your projects is faster even on a slow connection.",
+   "it": "La dashboard pesa la metà di prima: aprire i tuoi progetti è più veloce anche con una connessione lenta."
+  },
+  "113": {
+   "en": "The brush explains what it will do before you paint: each tool states its intent in plain words, so effects stop being a surprise.",
+   "it": "Il pennello dice cosa vuol fare prima di disegnare: ogni strumento dichiara le sue intenzioni con parole semplici, così gli effetti non arrivano a sorpresa."
+  },
+  "144": {
+   "en": "Six rough edges in the editor are smoothed: clearer navigation and kinder wording in the panels, from labels to messages.",
+   "it": "Sei spigoli dell’editor sono levigati: navigazione più chiara e parole più gentili nei pannelli, dalle etichette ai messaggi."
+  },
+  "150": {
+   "en": "Memories: private collections that gather your photos and pages by occasion, kept for you and only you.",
+   "it": "Memories: raccolte private che riuniscono foto e pagine per ricorrenza, conservate per te e solo per te."
+  },
+  "152": {
+   "en": "Change a page format and the content reflows smartly instead of breaking: elements keep their meaning while the layout adapts.",
+   "it": "Cambi il formato della pagina e i contenuti si ridistribuiscono con intelligenza invece di rompersi: gli elementi conservano il senso mentre la disposizione si adatta."
+  },
+  "153": {
+   "en": "The AI canvas composes with you: suggestions land on the sheet as real elements you can accept, move or throw away.",
+   "it": "La tela AI compone con te: i suggerimenti arrivano sul foglio come elementi veri, da accettare, spostare o buttare."
+  },
+  "154": {
+   "en": "Tables grow up: proper styling, merged cells and right alignment that make schedules and price lists look professional.",
+   "it": "Le tabelle crescono: stili curati, celle unite e allineamenti giusti perché orari e listini sembrino professionali."
+  },
+  "156": {
+   "en": "Full image translation: text inside a picture is found, translated and rewritten in place, keeping the design intact.",
+   "it": "Traduzione completa dell’immagine: il testo dentro una foto viene trovato, tradotto e riscritto al suo posto, col design che resta intatto."
+  },
+  "160": {
+   "en": "You can import your own audio into a project, so music and voiceovers come from your files, not only from the library.",
+   "it": "Puoi importare il tuo audio in un progetto: musica e voci narranti arrivano dai tuoi file, non solo dalla libreria."
+  },
+  "164": {
+   "en": "A finished project can become a reusable template, and community templates can be saved as projects of your own: the circle between making and sharing closes.",
+   "it": "Un progetto finito può diventare un modello riutilizzabile, e i modelli della community si salvano come progetti tuoi: il cerchio fra creare e condividere si chiude."
+  },
+  "199": {
+   "en": "Marketing pages keep their promises around the clock: colors, words and offers no longer change from one visit to the next.",
+   "it": "Le pagine del marketing tengono le promesse giorno e notte: colori, parole e offerte non cambiano più da una visita all’altra."
+  },
+  "201": {
+   "en": "The help panel header now follows the chosen theme, staying readable in both light and dark mode.",
+   "it": "L’intestazione del pannello d’aiuto ora segue il tema scelto e resta leggibile sia in chiaro sia in scuro."
+  },
+  "277": {
+   "en": "Layered text compositions: mini-logos and stacked titles built from type alone, ready to drop on any page.",
+   "it": "Composizioni di testo a più livelli: mini-loghi e titoli impilati costruiti solo con la scrittura, pronti su qualunque pagina."
+  },
+  "290": {
+   "en": "Download gets a real options panel: digital or print presets, every image format, transparent background, multi-page PDFs and document formats, each choice explained in plain words.",
+   "it": "Il download ha un vero pannello di opzioni: preset digitale o stampa, tutti i formati immagine, sfondo trasparente, PDF multipagina e formati documento, ogni scelta spiegata con parole semplici."
+  },
   "37": {
    "en": "The font catalog grows to 312 curated families in categories (sans, serif, display, handwriting, mono, occasions and world fonts), loads on demand so the editor stays fast, and a public page lists every license.",
    "it": "Il catalogo font cresce a 312 famiglie curate per categorie (sans, serif, display, scrittura a mano, mono, ricorrenze e font del mondo), si carica a richiesta così l’editor resta veloce, e una pagina pubblica elenca tutte le licenze."
@@ -343,35 +419,24 @@
    "voci": [
     "91",
     "71",
-    "4",
-    "160"
+    "4"
    ],
-   "en": "Video Studio: a multi-track timeline, audio import, automatic reels and direct publishing to social networks",
-   "it": "Studio Video: timeline a più tracce, importazione dell'audio, reel automatici e pubblicazione diretta sulle reti sociali"
+   "en": "Video Studio: a multi-track timeline, automatic reels and direct publishing to social networks",
+   "it": "Studio Video: timeline a più tracce, reel automatici e pubblicazione diretta sulle reti sociali"
   },
   {
    "voci": [
-    "61",
-    "113"
+    "61"
    ],
    "en": "One clear entry point for AI in the editor, with explicit retouch brushes — add, remove, recolour",
    "it": "Un ingresso solo per l'AI dentro l'editor, con pennelli di ritocco espliciti — aggiungi, togli, ricolora"
   },
   {
    "voci": [
-    "148",
-    "153"
+    "148"
    ],
-   "en": "Magic Start and an AI canvas: from a blank page to a first proposal made of real, editable layers — you always confirm",
-   "it": "Magic Start e una tela AI: dal foglio bianco a una prima proposta fatta di livelli veri e modificabili — confermi sempre tu"
-  },
-  {
-   "voci": [
-    "156",
-    "64"
-   ],
-   "en": "Full image translation, and OCR that recognises the original font as well as the words",
-   "it": "La traduzione completa dell'immagine, e un OCR che riconosce anche il font originale, non solo le parole"
+   "en": "Magic Start: from a blank page to a first proposal made of real, editable layers — you always confirm",
+   "it": "Magic Start: dal foglio bianco a una prima proposta fatta di livelli veri e modificabili — confermi sempre tu"
   },
   {
    "voci": [
@@ -400,27 +465,24 @@
   },
   {
    "voci": [
-    "149",
-    "150"
+    "149"
    ],
-   "en": "Reusable styles with a chain of attribution, and memory collections that are private by default",
-   "it": "Stili riusabili con la catena di attribuzione, e raccolte di ricordi private per impostazione"
+   "en": "Reusable styles with a chain of attribution",
+   "it": "Stili riusabili con la catena di attribuzione"
   },
   {
    "voci": [
-    "29b",
-    "152"
+    "29b"
    ],
-   "en": "Smarter import and reflow: PSD text that stays text, slides that come back editable, layouts that adapt when the format changes",
-   "it": "Import e riflusso più intelligenti: i testi dei PSD restano testo, le diapositive tornano modificabili, il layout si riadatta quando cambia il formato"
+   "en": "Smarter import: PSD text that stays text, slides that come back editable",
+   "it": "Import più intelligenti: i testi dei PSD restano testo, le diapositive tornano modificabili"
   },
   {
    "voci": [
-    "82",
     "176"
    ],
-   "en": "Interface care across the board: a lighter dashboard, tidier panels",
-   "it": "Cura dell'interfaccia dappertutto: una dashboard più leggera, schermate verificate da telefono, pannelli in ordine, gerarchia del testo più chiara e contrasti misurati"
+   "en": "Interface care across the board: tidier panels",
+   "it": "Cura dell'interfaccia dappertutto: schermate verificate da telefono, pannelli in ordine, gerarchia del testo più chiara e contrasti misurati"
   },
   {
    "voci": [
@@ -432,11 +494,10 @@
   {
    "voci": [
     "35",
-    "36",
     "38"
    ],
-   "en": "A community that gives back: rewards you can feel, protected contacts between creators and clients, a feed that values quality and variety",
-   "it": "Una community che restituisce: ricompense che si sentono, contatti protetti fra chi crea e chi cerca, un feed che premia qualità e varietà"
+   "en": "A community that gives back: rewards you can feel, a feed that values quality and variety",
+   "it": "Una community che restituisce: ricompense che si sentono, un feed che premia qualità e varietà"
   },
   {
    "voci": [
@@ -456,16 +517,41 @@
  "prossimi": [
   {
    "voci": [
-    "39",
-    "60"
+    "294"
    ],
    "en": {
-    "title": "Sharper upscaling and AI vectors",
-    "text": "Upscaling that reconstructs detail instead of stretching pixels, and a path from image to editable vector graphics."
+    "title": "The honesty page",
+    "text": "What we will never build — no ads, no selling your data, no traps on the way out — and what we have not built yet, told with the reason."
    },
    "it": {
-    "title": "Ingrandimento più nitido e vettoriale AI",
-    "text": "Un ingrandimento che ricostruisce il dettaglio invece di stirare i pixel, e la strada dall'immagine alla grafica vettoriale modificabile."
+    "title": "La pagina dell'onestà",
+    "text": "Cosa non faremo mai — niente pubblicità, niente vendita dei tuoi dati, niente trappole all'uscita — e cosa non abbiamo ancora, detto col motivo."
+   }
+  },
+  {
+   "voci": [
+    "298"
+   ],
+   "en": {
+    "title": "Report what feels wrong",
+    "text": "A report button on contact requests and messages: moderation steps in, and the person who reported hears back."
+   },
+   "it": {
+    "title": "Segnala ciò che non va",
+    "text": "Un pulsante «segnala» sulle richieste di contatto e sui messaggi: la moderazione interviene e chi ha segnalato riceve risposta."
+   }
+  },
+  {
+   "voci": [
+    "39"
+   ],
+   "en": {
+    "title": "Sharper upscaling",
+    "text": "Upscaling that reconstructs detail instead of stretching pixels."
+   },
+   "it": {
+    "title": "Ingrandimento più nitido",
+    "text": "Un ingrandimento che ricostruisce il dettaglio invece di stirare i pixel."
    }
   },
   {
@@ -505,19 +591,6 @@
    "it": {
     "title": "Calendario editoriale e social",
     "text": "Programmare i contenuti nel tempo, accanto agli strumenti che li creano."
-   }
-  },
-  {
-   "voci": [
-    "164"
-   ],
-   "en": {
-    "title": "From project to template to community",
-    "text": "Share a project as a template with explicit consent, reviewed publication and a withdrawal that never touches other people's copies."
-   },
-   "it": {
-    "title": "Dal progetto al template, dal template alla comunità",
-    "text": "Trasformare un progetto in template con un consenso esplicito, una pubblicazione rivista e un ritiro che non tocca mai le copie degli altri."
    }
   },
   {
