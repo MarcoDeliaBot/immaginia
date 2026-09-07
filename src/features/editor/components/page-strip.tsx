@@ -20,6 +20,7 @@ import {
 } from "@/features/editor/utils/pages";
 
 import { cn } from "@/lib/utils";
+import { ProjectDock } from "@/features/editor/components/project-dock";
 import { useI18n } from "@/lib/i18n";
 import { Hint } from "@/components/hint";
 import { Button } from "@/components/ui/button";
@@ -32,13 +33,16 @@ import {
 
 interface PageStripProps {
   editor: Editor | undefined;
+  projectId?: string;
+  demo?: boolean;
+  dockVisibile?: boolean;
 }
 
 // Multi-pagina (#35) — striscia di navigazione in stile Canva, sotto il
 // foglio. Nessuno stato React "vero" per l'elenco pagine: come
 // Footer/LayersSidebar, si limita a "ritoccare" un contatore ogni volta che
 // il motore emette "pages:changed" e rilegge tutto fresco da editor.
-export const PageStrip = ({ editor }: PageStripProps) => {
+export const PageStrip = ({ editor, projectId, demo, dockVisibile }: PageStripProps) => {
   const { t } = useI18n();
   const [, setTick] = useState(0);
   const refresh = () => setTick((t) => t + 1);
@@ -203,6 +207,14 @@ export const PageStrip = ({ editor }: PageStripProps) => {
         onStripDrop(computeInsert(e.clientX));
       }}
     >
+      {/* Lettera 200: Note e Cronologia come PRIMO gruppo a sinistra,
+          prima delle miniature; separatore sottile del tema. */}
+      {dockVisibile && projectId ? (
+        <>
+          <ProjectDock editor={editor} projectId={projectId} demo={demo} />
+          <div className="mx-1 h-9 w-px shrink-0 bg-border" />
+        </>
+      ) : null}
       <button
         type="button"
         onClick={() => setCollapsedPersist(true)}
