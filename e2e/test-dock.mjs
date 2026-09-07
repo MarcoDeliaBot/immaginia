@@ -27,6 +27,13 @@ console.log("— A) dock reale su /demo —");
   // in basso a sinistra davvero (x piccola, y grande)
   const box = await note.boundingBox();
   check(box && box.x < 300 && box.y > 500, `dock in basso a sinistra (x=${Math.round(box?.x)}, y=${Math.round(box?.y)})`);
+  // Lettera 200: DENTRO la barra delle pagine — stessa riga del «+»
+  // (aggiungi pagina) e NON piu' flottante sopra il canvas.
+  const add = page.locator('[aria-label="Aggiungi pagina"]');
+  check(await add.count() === 1, "il bottone aggiungi-pagina c'e'");
+  const boxAdd = await add.boundingBox();
+  const stessaRiga = box && boxAdd && Math.abs(box.y - boxAdd.y) < 20;
+  check(!!stessaRiga, `dock nella STESSA RIGA della barra (dock y=${Math.round(box?.y)}, barra y=${Math.round(boxAdd?.y)})`);
 
   // conteggio note prima
   const before = await page.evaluate(() =>
