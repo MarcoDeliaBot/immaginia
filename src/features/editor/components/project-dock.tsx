@@ -30,6 +30,8 @@ import {
 } from "lucide-react";
 
 import { cn } from "@/lib/utils";
+import { Hint } from "@/components/hint";
+import { Button } from "@/components/ui/button";
 import { useI18n, TranslationKey } from "@/lib/i18n";
 import type { Editor } from "@/features/editor/types";
 
@@ -392,46 +394,53 @@ export const ProjectDock = ({
         </>
       , document.body)}
 
-      {/* ── i due pulsanti, stile della barra (Lettera 200) ── */}
-      <div className="flex shrink-0 items-center gap-1">
-        <button
-          type="button"
-          data-testid="dock-note"
-          onClick={() => toggle("notes")}
-          className={cn(
-            "relative flex h-9 shrink-0 items-center gap-1.5 rounded-md px-2.5 text-[13px] font-medium transition",
-            panel === "notes"
-              ? "bg-amber-100 text-amber-800"
-              : "text-foreground hover:bg-amber-50 hover:text-amber-700",
-          )}
-          title={t("dock.notesTitle")}
-        >
-          <NotebookPen className="size-[18px]" />
-          {t("dock.notes")}
-          {!demo && notes.length > 0 && (
-            <span
-              data-testid="notes-badge"
-              className="ml-0.5 rounded-full bg-amber-500 px-1.5 text-[11px] font-bold leading-[18px] text-primary-foreground"
-            >
-              {notes.length}
-            </span>
-          )}
-        </button>
-        <div className="h-6 w-px bg-muted" />
-        <button
-          type="button"
-          data-testid="dock-history"
-          onClick={() => toggle("log")}
-          className={cn(
-            "flex h-9 shrink-0 items-center gap-1.5 rounded-md px-2.5 text-[13px] font-medium transition",
-            panel === "log"
-              ? "bg-primary/10 text-marchio-testo"
-              : "text-foreground hover:bg-muted",
-          )}
-        >
-          <History className="size-[18px]" />
-          {t("dock.history")}
-        </button>
+      {/* ── le due icone, come i pulsanti della barra: SOLO ICONE, la
+          descrizione arriva al passaggio del mouse (Marco 7/9) ── */}
+      <div className="flex shrink-0 items-center gap-0.5">
+        <Hint label={t("dock.notesTitle")} side="top" sideOffset={10}>
+          <Button
+            type="button"
+            variant="ghost"
+            size="icon"
+            data-testid="dock-note"
+            aria-label={t("dock.notesTitle")}
+            onClick={() => toggle("notes")}
+            className={cn(
+              "relative size-9 shrink-0 rounded-md",
+              panel === "notes"
+                ? "bg-amber-100 text-amber-800 hover:bg-amber-100 hover:text-amber-800"
+                : "text-foreground hover:bg-amber-50 hover:text-amber-700",
+            )}
+          >
+            <NotebookPen className="size-4" />
+            {!demo && notes.length > 0 && (
+              <span
+                data-testid="notes-badge"
+                className="absolute -right-0.5 -top-0.5 rounded-full bg-amber-500 px-1 text-[10px] font-bold leading-[14px] text-primary-foreground"
+              >
+                {notes.length}
+              </span>
+            )}
+          </Button>
+        </Hint>
+        <Hint label={t("dock.historyTitle")} side="top" sideOffset={10}>
+          <Button
+            type="button"
+            variant="ghost"
+            size="icon"
+            data-testid="dock-history"
+            aria-label={t("dock.historyTitle")}
+            onClick={() => toggle("log")}
+            className={cn(
+              "size-9 shrink-0 rounded-md",
+              panel === "log"
+                ? "bg-primary/10 text-marchio-testo hover:bg-primary/10"
+                : "text-foreground hover:bg-muted",
+            )}
+          >
+            <History className="size-4" />
+          </Button>
+        </Hint>
       </div>
     </>
   );
