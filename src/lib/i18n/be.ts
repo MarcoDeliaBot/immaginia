@@ -3022,5 +3022,15 @@ export const be: Record<TranslationKey, string> = {
   "bg.tab.griglie": "Сеткі",
   "bg.griglie.hint": "Друкаваныя сеткі як фон на ўсю старонку — без маркераў і перацягвання.",
   "bg.griglie.applica": "Ужыць як фон",
-  "bg.griglie.attesa": "Ужываю…"
+  "bg.griglie.attesa": "Ужываю…",
+  "brand.tema.esporta": "Экспартаваць тэму",
+  "brand.tema.importa": "Імпартаваць тэму",
+  "brand.tema.importataOk": "Тэма імпартавана",
+  "brand.tema.importataCon": "Тэма імпартавана (экспартавана {data})",
+  "brand.tema.formato": "Гэты файл не пазнаны як тэма",
+  "brand.tema.versione": "Невядомая версія файла",
+  "brand.tema.vuoto": "У файле няма прыдатнай тэмы",
+  "brand.tema.offlineCoda": "Вы афлайн: тэма захавана на гэтай прыладзе і сінхранізуецца пры злучэнні",
+  "brand.tema.offlineOk": "Тэма, адрэдагаваная афлайн, зноў анлайн",
+  "brand.tema.regola": "Перамагае апошняе змяненне"
 };

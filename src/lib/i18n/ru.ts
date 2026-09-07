@@ -3019,5 +3019,15 @@ export const ru: Record<TranslationKey, string> = {
   "bg.tab.griglie": "Сетки",
   "bg.griglie.hint": "Печатные сетки как фон на всю страницу — без маркеров и перетаскивания.",
   "bg.griglie.applica": "Применить как фон",
-  "bg.griglie.attesa": "Применяю…"
+  "bg.griglie.attesa": "Применяю…",
+  "brand.tema.esporta": "Экспортировать тему",
+  "brand.tema.importa": "Импортировать тему",
+  "brand.tema.importataOk": "Тема импортирована",
+  "brand.tema.importataCon": "Тема импортирована (экспортирована {data})",
+  "brand.tema.formato": "Этот файл не распознан как тема",
+  "brand.tema.versione": "Неизвестная версия файла",
+  "brand.tema.vuoto": "В файле нет пригодной темы",
+  "brand.tema.offlineCoda": "Вы офлайн: тема сохранена на устройстве и синхронизируется при подключении",
+  "brand.tema.offlineOk": "Тема, изменённая офлайн, снова онлайн",
+  "brand.tema.regola": "Побеждает последнее изменение"
 };

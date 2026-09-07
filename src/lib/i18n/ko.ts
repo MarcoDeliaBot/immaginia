@@ -3029,5 +3029,15 @@ export const ko: Record<TranslationKey, string> = {
   "bg.tab.griglie": "격자",
   "bg.griglie.hint": "인쇄용 격자를 페이지 전체 배경으로 적용합니다 — 핸들도 끌기도 없습니다.",
   "bg.griglie.applica": "배경으로 적용",
-  "bg.griglie.attesa": "적용 중…"
+  "bg.griglie.attesa": "적용 중…",
+  "brand.tema.esporta": "테마 내보내기",
+  "brand.tema.importa": "테마 가져오기",
+  "brand.tema.importataOk": "테마를 가져왔습니다",
+  "brand.tema.importataCon": "테마를 가져왔습니다({data}에 내보냄)",
+  "brand.tema.formato": "이 파일은 인식 가능한 테마가 아닙니다",
+  "brand.tema.versione": "알 수 없는 파일 버전입니다",
+  "brand.tema.vuoto": "파일에 사용할 수 있는 테마가 없습니다",
+  "brand.tema.offlineCoda": "오프라인 상태입니다: 테마가 이 기기에 저장되었으며 연결 시 동기화됩니다",
+  "brand.tema.offlineOk": "오프라인에서 편집한 테마가 온라인으로 돌아왔습니다",
+  "brand.tema.regola": "마지막 변경이 우선합니다"
 };

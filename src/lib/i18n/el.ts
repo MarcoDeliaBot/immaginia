@@ -3022,5 +3022,15 @@ export const el: Record<TranslationKey, string> = {
   "bg.tab.griglie": "Πλέγματα",
   "bg.griglie.hint": "Εκτυπώσιμα πλέγματα ως φόντο ολόκληρης σελίδας — χωρίς λαβές και σύρσιμο.",
   "bg.griglie.applica": "Εφαρμογή ως φόντο",
-  "bg.griglie.attesa": "Εφαρμόζω…"
+  "bg.griglie.attesa": "Εφαρμόζω…",
+  "brand.tema.esporta": "Εξαγωγή θέματος",
+  "brand.tema.importa": "Εισαγωγή θέματος",
+  "brand.tema.importataOk": "Το θέμα εισήχθη",
+  "brand.tema.importataCon": "Το θέμα εισήχθη (εξήχθη στις {data})",
+  "brand.tema.formato": "Το αρχείο δεν αναγνωρίζεται ως θέμα",
+  "brand.tema.versione": "Άγνωστη έκδοση αρχείου",
+  "brand.tema.vuoto": "Το αρχείο δεν περιέχει χρήσιμο θέμα",
+  "brand.tema.offlineCoda": "Είστε εκτός σύνδεσης: το θέμα αποθηκεύτηκε σε αυτή τη συσκευή και θα συγχρονιστεί",
+  "brand.tema.offlineOk": "Το θέμα που επεξεργαστήκατε offline είναι ξανά online",
+  "brand.tema.regola": "Κερδίζει η τελευταία αλλαγή"
 };

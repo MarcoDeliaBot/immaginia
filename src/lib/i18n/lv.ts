@@ -3022,5 +3022,15 @@ export const lv: Record<TranslationKey, string> = {
   "bg.tab.griglie": "Režģi",
   "bg.griglie.hint": "Drukājami režģi kā visas lapas fons — bez rokturiem un vilkšanas.",
   "bg.griglie.applica": "Lietot kā fonu",
-  "bg.griglie.attesa": "Lietoju…"
+  "bg.griglie.attesa": "Lietoju…",
+  "brand.tema.esporta": "Eksportēt tēmu",
+  "brand.tema.importa": "Importēt tēmu",
+  "brand.tema.importataOk": "Tēma importēta",
+  "brand.tema.importataCon": "Tēma importēta (eksportēta {data})",
+  "brand.tema.formato": "Šis fails nav atpazīstama tēma",
+  "brand.tema.versione": "Nezināma faila versija",
+  "brand.tema.vuoto": "Failā nav izmantojamas tēmas",
+  "brand.tema.offlineCoda": "Jūs esat bez sazini: tēma saglabāta šajā ierīcē un tiks sinhronizēta, atjaunojot savienojumu",
+  "brand.tema.offlineOk": "Bezsaistē rediģētā tēma atkal ir tiešsaistē",
+  "brand.tema.regola": "Uzvar pēdējās izmaiņas"
 };

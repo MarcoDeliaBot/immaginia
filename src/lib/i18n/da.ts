@@ -3022,5 +3022,15 @@ export const da: Record<TranslationKey, string> = {
   "bg.tab.griglie": "Gitter",
   "bg.griglie.hint": "Udskrivbare gitterer anvendt som fuldsidestatus baggrund — uden håndtag og træk.",
   "bg.griglie.applica": "Anvend som baggrund",
-  "bg.griglie.attesa": "Anvender…"
+  "bg.griglie.attesa": "Anvender…",
+  "brand.tema.esporta": "Eksportér tema",
+  "brand.tema.importa": "Importér tema",
+  "brand.tema.importataOk": "Tema importeret",
+  "brand.tema.importataCon": "Tema importeret (eksporteret {data})",
+  "brand.tema.formato": "Den fil er ikke et genkendeligt tema",
+  "brand.tema.versione": "Ukendt filversion",
+  "brand.tema.vuoto": "Filen indeholder intet brugbart tema",
+  "brand.tema.offlineCoda": "Du er offline: temaet er gemt på denne enhed og synkroniseres, når du er online igen",
+  "brand.tema.offlineOk": "Temaet redigeret offline er tilbage online",
+  "brand.tema.regola": "Seneste ændring vinder"
 };

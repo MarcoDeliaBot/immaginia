@@ -3022,5 +3022,15 @@ export const mt: Record<TranslationKey, string> = {
   "bg.tab.griglie": "Grigli",
   "bg.griglie.hint": "Grigli stampabbli applikati bħala sfond ta' paġna sħiħa — bla mani u bla tiḍrif.",
   "bg.griglie.applica": "Applika bħala sfond",
-  "bg.griglie.attesa": "Nittapplikaw…"
+  "bg.griglie.attesa": "Nittapplikaw…",
+  "brand.tema.esporta": "Esporta t-tema",
+  "brand.tema.importa": "Importa t-tema",
+  "brand.tema.importataOk": "It-tema ġiet importata",
+  "brand.tema.importataCon": "It-tema ġiet importata (esportata fis-{data})",
+  "brand.tema.formato": "Dan il-fajl mhuwiex tema rikonoxxibbli",
+  "brand.tema.versione": "Verżjoni tal-fajl mhux magħrufa",
+  "brand.tema.vuoto": "Il-fajl ma fihx tema użabbli",
+  "brand.tema.offlineCoda": "Inti offline: it-tema huwa msammed fuq dan l-apparat u jiġi sinkronizzat meta terġa' tqum",
+  "brand.tema.offlineOk": "It-tema mmodifikata offline reġgħet onlajn",
+  "brand.tema.regola": "Tirbaħ l-aħħar bidla"
 };

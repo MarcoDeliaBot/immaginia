@@ -3029,5 +3029,15 @@ export const ar: Record<TranslationKey, string> = {
   "bg.tab.griglie": "شبكات",
   "bg.griglie.hint": "شبكات قابلة للطباعة تُطبَّق كخلفية للصفحة كاملة — بدون مقابض أو سحب.",
   "bg.griglie.applica": "تطبيق كخلفية",
-  "bg.griglie.attesa": "جارٍ التطبيق…"
+  "bg.griglie.attesa": "جارٍ التطبيق…",
+  "brand.tema.esporta": "تصدير السمة",
+  "brand.tema.importa": "استيراد السمة",
+  "brand.tema.importataOk": "تم استيراد السمة",
+  "brand.tema.importataCon": "تم استيراد السمة (صُدِّرت في {data})",
+  "brand.tema.formato": "هذا الملف ليس سمة معروفة",
+  "brand.tema.versione": "إصدار الملف غير معروف",
+  "brand.tema.vuoto": "الملف لا يحتوي على سمة قابلة للاستخدام",
+  "brand.tema.offlineCoda": "أنت غير متصل: حُفظت السمة على هذا الجهاز وستتزامن عند العودة",
+  "brand.tema.offlineOk": "السمة المعدَّلة دون اتصال عادت للإنترنت",
+  "brand.tema.regola": "آخر تعديل هو الأفضل"
 };

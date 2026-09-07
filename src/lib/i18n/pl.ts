@@ -3022,5 +3022,15 @@ export const pl: Record<TranslationKey, string> = {
   "bg.tab.griglie": "Siatki",
   "bg.griglie.hint": "Drukowalne siatki jako tło całej strony — bez uchwytów i przeciągania.",
   "bg.griglie.applica": "Zastosuj jako tło",
-  "bg.griglie.attesa": "Stosuję…"
+  "bg.griglie.attesa": "Stosuję…",
+  "brand.tema.esporta": "Eksportuj motyw",
+  "brand.tema.importa": "Importuj motyw",
+  "brand.tema.importataOk": "Motyw zaimportowany",
+  "brand.tema.importataCon": "Motyw zaimportowany (wyeksportowano {data})",
+  "brand.tema.formato": "Ten plik nie jest rozpoznawalnym motywem",
+  "brand.tema.versione": "Nieznana wersja pliku",
+  "brand.tema.vuoto": "Plik nie zawiera użytecznego motywu",
+  "brand.tema.offlineCoda": "Jesteś offline: motyw jest zapisany na tym urządzeniu i zsynchronizuje się po połączeniu",
+  "brand.tema.offlineOk": "Motyw edytowany offline znów jest online",
+  "brand.tema.regola": "Wygrywa ostatnia zmiana"
 };

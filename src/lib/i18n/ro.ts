@@ -3022,5 +3022,15 @@ export const ro: Record<TranslationKey, string> = {
   "bg.tab.griglie": "Grile",
   "bg.griglie.hint": "Grile imprimabile aplicate ca fundal pe toată pagina — fără mânere, fără tragere.",
   "bg.griglie.applica": "Aplică ca fundal",
-  "bg.griglie.attesa": "Se aplică…"
+  "bg.griglie.attesa": "Se aplică…",
+  "brand.tema.esporta": "Exportă tema",
+  "brand.tema.importa": "Importă tema",
+  "brand.tema.importataOk": "Tema a fost importată",
+  "brand.tema.importataCon": "Tema a fost importată (exportată pe {data})",
+  "brand.tema.formato": "Acel fișier nu este o temă recognoscibilă",
+  "brand.tema.versione": "Versiune necunoscută a fișierului",
+  "brand.tema.vuoto": "Fișierul nu conține o temă utilizabilă",
+  "brand.tema.offlineCoda": "Ești offline: tema este salvată pe acest dispozitiv și se va sincroniza la reconectare",
+  "brand.tema.offlineOk": "Tema editată offline este din nou online",
+  "brand.tema.regola": "Câștigă ultima modificare"
 };

@@ -3022,5 +3022,15 @@ export const is: Record<TranslationKey, string> = {
   "bg.tab.griglie": "Net",
   "bg.griglie.hint": "Prentanleg net sem bakgrunnur alls síðunnar — án handföng og dræging.",
   "bg.griglie.applica": "Nota sem bakgrunn",
-  "bg.griglie.attesa": "Nota…"
+  "bg.griglie.attesa": "Nota…",
+  "brand.tema.esporta": "Flytja út þema",
+  "brand.tema.importa": "Flytja inn þema",
+  "brand.tema.importataOk": "Þema flutt inn",
+  "brand.tema.importataCon": "Þema flutt inn (flutt út {data})",
+  "brand.tema.formato": "Þessi skrá er ekki þekkt þema",
+  "brand.tema.versione": "Óþekkt skráarútgáfa",
+  "brand.tema.vuoto": "Skráin inniheldur ekkert nothæft þema",
+  "brand.tema.offlineCoda": "Þú ert án nettengingar: þemað er vistað á tækið og samstillist þegar tenging kemur",
+  "brand.tema.offlineOk": "Þemað sem var breytt án nettengingar er aftur nettengt",
+  "brand.tema.regola": "Síðasta breyting vinnur"
 };

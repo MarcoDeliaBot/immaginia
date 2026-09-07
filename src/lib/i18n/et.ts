@@ -3022,5 +3022,15 @@ export const et: Record<TranslationKey, string> = {
   "bg.tab.griglie": "Ruudustikud",
   "bg.griglie.hint": "Prinditavad ruudustikud taustana kogu lehel — ilma vatide ja lohistamiseta.",
   "bg.griglie.applica": "Rakenda taustana",
-  "bg.griglie.attesa": "Rakendan…"
+  "bg.griglie.attesa": "Rakendan…",
+  "brand.tema.esporta": "Ekspordi teema",
+  "brand.tema.importa": "Impordi teema",
+  "brand.tema.importataOk": "Teema imporditud",
+  "brand.tema.importataCon": "Teema imporditud (eksporditud {data})",
+  "brand.tema.formato": "See fail pole tuvastatav teema",
+  "brand.tema.versione": "Tundmatu failiversioon",
+  "brand.tema.vuoto": "Failis ei ole kasutatavat teemat",
+  "brand.tema.offlineCoda": "Oled võrgust väljas: teema on salvestatud sellesse seadmesse ja sünkroniseeritakse ühenduse taastumisel",
+  "brand.tema.offlineOk": "Võrgust väljas muudetud teema on jälle võrgus",
+  "brand.tema.regola": "Viimane muudatus võidab"
 };

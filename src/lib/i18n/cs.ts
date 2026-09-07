@@ -3022,5 +3022,15 @@ export const cs: Record<TranslationKey, string> = {
   "bg.tab.griglie": "Mřížky",
   "bg.griglie.hint": "Tisknutelné mřížky jako pozadí celé stránky — bez úchytů a tažení.",
   "bg.griglie.applica": "Použít jako pozadí",
-  "bg.griglie.attesa": "Aplikuji…"
+  "bg.griglie.attesa": "Aplikuji…",
+  "brand.tema.esporta": "Exportovat téma",
+  "brand.tema.importa": "Importovat téma",
+  "brand.tema.importataOk": "Téma importováno",
+  "brand.tema.importataCon": "Téma importováno (exportováno {data})",
+  "brand.tema.formato": "Tento soubor není rozpoznatelné téma",
+  "brand.tema.versione": "Neznámá verze souboru",
+  "brand.tema.vuoto": "Soubor neobsahuje použitelné téma",
+  "brand.tema.offlineCoda": "Jste offline: téma je uloženo v tomto zařízení a po připojení se synchronizuje",
+  "brand.tema.offlineOk": "Téma upravené offline je zpět online",
+  "brand.tema.regola": "Vyhrává poslední změna"
 };

@@ -3022,5 +3022,15 @@ export const hu: Record<TranslationKey, string> = {
   "bg.tab.griglie": "Rácsok",
   "bg.griglie.hint": "Nyomtatható rácsok teljes oldalas háttérként — fogantyúk és húzás nélkül.",
   "bg.griglie.applica": "Alkalmazás háttérként",
-  "bg.griglie.attesa": "Alkalmazás folyamatban…"
+  "bg.griglie.attesa": "Alkalmazás folyamatban…",
+  "brand.tema.esporta": "Téma exportálása",
+  "brand.tema.importa": "Téma importálása",
+  "brand.tema.importataOk": "Téma importálva",
+  "brand.tema.importataCon": "Téma importálva (exportálva: {data})",
+  "brand.tema.formato": "Ez a fájl nem ismerhető fel témaként",
+  "brand.tema.versione": "Ismeretlen fájlváltozat",
+  "brand.tema.vuoto": "A fájl nem tartalmaz használható témát",
+  "brand.tema.offlineCoda": "Offline vagy: a téma ezen az eszközön van mentve, és a kapcsolat visszatérésekor szinkronizálódik",
+  "brand.tema.offlineOk": "Az offline szerkesztett téma újra online",
+  "brand.tema.regola": "Az utolsó módosítás nyer"
 };

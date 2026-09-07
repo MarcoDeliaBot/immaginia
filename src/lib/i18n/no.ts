@@ -3022,5 +3022,15 @@ export const no: Record<TranslationKey, string> = {
   "bg.tab.griglie": "Rutenett",
   "bg.griglie.hint": "Utskrivbare rutenett som fullsidebakgrunn — uten håndtak og dra.",
   "bg.griglie.applica": "Bruk som bakgrunn",
-  "bg.griglie.attesa": "Bruker…"
+  "bg.griglie.attesa": "Bruker…",
+  "brand.tema.esporta": "Eksporter tema",
+  "brand.tema.importa": "Importer tema",
+  "brand.tema.importataOk": "Tema importert",
+  "brand.tema.importataCon": "Tema importert (eksportert {data})",
+  "brand.tema.formato": "Den filen er ikke en gjenkjennelig tema",
+  "brand.tema.versione": "Ukjent filversjon",
+  "brand.tema.vuoto": "Filen inneholder ingen brukbart tema",
+  "brand.tema.offlineCoda": "Du er frakoblet: temaet er lagret på denne enheten og synkroniseres når du er på nett igjen",
+  "brand.tema.offlineOk": "Temaet redigert frakoblet er på nett igjen",
+  "brand.tema.regola": "Siste endring vinner"
 };

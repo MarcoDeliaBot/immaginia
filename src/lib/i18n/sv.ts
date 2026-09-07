@@ -3022,5 +3022,15 @@ export const sv: Record<TranslationKey, string> = {
   "bg.tab.griglie": "Rutnät",
   "bg.griglie.hint": "Utskrivbara rutnät som helsidesbakgrund — utan handtag och dragning.",
   "bg.griglie.applica": "Använd som bakgrund",
-  "bg.griglie.attesa": "Använder…"
+  "bg.griglie.attesa": "Använder…",
+  "brand.tema.esporta": "Exportera tema",
+  "brand.tema.importa": "Importera tema",
+  "brand.tema.importataOk": "Tema importerat",
+  "brand.tema.importataCon": "Tema importerat (exporterat {data})",
+  "brand.tema.formato": "Den filen är inte ett igenkännligt tema",
+  "brand.tema.versione": "Okänd filversion",
+  "brand.tema.vuoto": "Filen innehåller inget användbart tema",
+  "brand.tema.offlineCoda": "Du är offline: temat är sparat på den här enheten och synkas när du är tillbaka",
+  "brand.tema.offlineOk": "Det offline redigerade temat är tillbaka online",
+  "brand.tema.regola": "Sista ändringen vinner"
 };

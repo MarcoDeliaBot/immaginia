@@ -3022,5 +3022,15 @@ export const it: Record<TranslationKey, string> = {
   "bg.tab.griglie": "Griglie",
   "bg.griglie.hint": "Le griglie stampabili applicate come sfondo a tutta pagina — niente maniglie, niente trascinamento.",
   "bg.griglie.applica": "Applica come sfondo",
-  "bg.griglie.attesa": "Sto applicando…"
+  "bg.griglie.attesa": "Sto applicando…",
+  "brand.tema.esporta": "Esporta tema",
+  "brand.tema.importa": "Importa tema",
+  "brand.tema.importataOk": "Tema importato",
+  "brand.tema.importataCon": "Tema importato (esportato il {data})",
+  "brand.tema.formato": "Quel file non è un tema riconoscibile",
+  "brand.tema.versione": "Versione del file non riconosciuta",
+  "brand.tema.vuoto": "Il file non contiene un tema utilizzabile",
+  "brand.tema.offlineCoda": "Sei offline: il tema è salvato su questo dispositivo e tornerà online",
+  "brand.tema.offlineOk": "Il tema modificato offline è tornato online",
+  "brand.tema.regola": "Vince l'ultima modifica"
 };

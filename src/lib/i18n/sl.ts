@@ -3022,5 +3022,15 @@ export const sl: Record<TranslationKey, string> = {
   "bg.tab.griglie": "Mreže",
   "bg.griglie.hint": "Tiskalne mreže kot ozadje cele strani — brez ročic in vlekanja.",
   "bg.griglie.applica": "Uporabi kot ozadje",
-  "bg.griglie.attesa": "Uprejam…"
+  "bg.griglie.attesa": "Uprejam…",
+  "brand.tema.esporta": "Izvozi temo",
+  "brand.tema.importa": "Uvozi temo",
+  "brand.tema.importataOk": "Tema je uvožena",
+  "brand.tema.importataCon": "Tema je uvožena (izvožena {data})",
+  "brand.tema.formato": "Ta datoteka ni prepoznavna tema",
+  "brand.tema.versione": "Neznana različica datoteke",
+  "brand.tema.vuoto": "Datoteka ne vsebuje uporabne teme",
+  "brand.tema.offlineCoda": "Brez povezave: tema je shranjena na tej napravi in se sinhronizira pri povezavi",
+  "brand.tema.offlineOk": "Tema, urejena brez povezave, je spet online",
+  "brand.tema.regola": "Zmaga zadnja sprememba"
 };

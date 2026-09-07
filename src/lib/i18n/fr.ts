@@ -3019,5 +3019,15 @@ export const fr: Record<TranslationKey, string> = {
   "bg.tab.griglie": "Quadrillages",
   "bg.griglie.hint": "Quadrillages imprimables appliqués en fond pleine page — sans poignées, sans glisser.",
   "bg.griglie.applica": "Appliquer comme fond",
-  "bg.griglie.attesa": "Application…"
+  "bg.griglie.attesa": "Application…",
+  "brand.tema.esporta": "Exporter le thème",
+  "brand.tema.importa": "Importer le thème",
+  "brand.tema.importataOk": "Thème importé",
+  "brand.tema.importataCon": "Thème importé (exporté le {data})",
+  "brand.tema.formato": "Ce fichier n'est pas un thème reconnaissable",
+  "brand.tema.versione": "Version du fichier inconnue",
+  "brand.tema.vuoto": "Le fichier ne contient aucun thème utilisable",
+  "brand.tema.offlineCoda": "Vous êtes hors ligne : le thème est gardé sur cet appareil et se synchronisera à votre retour",
+  "brand.tema.offlineOk": "Le thème modifié hors ligne est de retour en ligne",
+  "brand.tema.regola": "La dernière modification gagne"
 };

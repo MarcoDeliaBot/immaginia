@@ -3022,5 +3022,15 @@ export const eu: Record<TranslationKey, string> = {
   "bg.tab.griglie": "Sareak",
   "bg.griglie.hint": "Inprimatzeko sareak orrialde-osoko atzeko plano gisa — helduerik eta arrastatu gabe.",
   "bg.griglie.applica": "Aplikatu atzeko plano gisa",
-  "bg.griglie.attesa": "Aplikatzen…"
+  "bg.griglie.attesa": "Aplikatzen…",
+  "brand.tema.esporta": "Esportatu gaia",
+  "brand.tema.importa": "Inportatu gaia",
+  "brand.tema.importataOk": "Gaia inportatu da",
+  "brand.tema.importataCon": "Gaia inportatu da ({data}n esportatua)",
+  "brand.tema.formato": "Fitxategi hau ez da aitortzeko modukoa",
+  "brand.tema.versione": "Fitxategi-bertsio ezezaguna",
+  "brand.tema.vuoto": "Fitxategiak ez du erabilgarririk",
+  "brand.tema.offlineCoda": "Lineaz kanpo zaude: gaia gailu honetan gorde da eta berriro konektatzean sinkronizatuko da",
+  "brand.tema.offlineOk": "Lineaz kanpo editatutako gaia berriro linean dago",
+  "brand.tema.regola": "Azken aldaketak irabazten du"
 };

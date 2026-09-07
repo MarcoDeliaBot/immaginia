@@ -3022,5 +3022,15 @@ export const bg: Record<TranslationKey, string> = {
   "bg.tab.griglie": "Мрежи",
   "bg.griglie.hint": "Печатни мрежи като фон на цялата страница — без манипулатори и влачене.",
   "bg.griglie.applica": "Приложи като фон",
-  "bg.griglie.attesa": "Прилагам…"
+  "bg.griglie.attesa": "Прилагам…",
+  "brand.tema.esporta": "Експортирай темата",
+  "brand.tema.importa": "Импортирай темата",
+  "brand.tema.importataOk": "Темата е импортирана",
+  "brand.tema.importataCon": "Темата е импортирана (експортирана на {data})",
+  "brand.tema.formato": "Този файл не е разпознаваема тема",
+  "brand.tema.versione": "Непозната версия на файла",
+  "brand.tema.vuoto": "Файлът не съдържа използваема тема",
+  "brand.tema.offlineCoda": "Из сте: темата е запазена на това устройство и ще се синхронизира при свързване",
+  "brand.tema.offlineOk": "Темата, редактирана офлайн, отново е онлайн",
+  "brand.tema.regola": "Печели последната промяна"
 };

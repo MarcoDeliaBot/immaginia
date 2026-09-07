@@ -3022,5 +3022,15 @@ export const es: Record<TranslationKey, string> = {
   "bg.tab.griglie": "Cuadrículas",
   "bg.griglie.hint": "Cuadrículas imprimibles aplicadas como fondo a toda la página — sin tiradores, sin arrastrar.",
   "bg.griglie.applica": "Aplicar como fondo",
-  "bg.griglie.attesa": "Aplicando…"
+  "bg.griglie.attesa": "Aplicando…",
+  "brand.tema.esporta": "Exportar tema",
+  "brand.tema.importa": "Importar tema",
+  "brand.tema.importataOk": "Tema importado",
+  "brand.tema.importataCon": "Tema importado (exportado el {data})",
+  "brand.tema.formato": "Ese archivo no es un tema reconocible",
+  "brand.tema.versione": "Versión del archivo desconocida",
+  "brand.tema.vuoto": "El archivo no contiene un tema utilizable",
+  "brand.tema.offlineCoda": "Estás sin conexión: el tema queda guardado en este dispositivo y se sincronizará al volver",
+  "brand.tema.offlineOk": "El tema editado sin conexión volvió a estar en línea",
+  "brand.tema.regola": "Gana el último cambio"
 };

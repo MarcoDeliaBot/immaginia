@@ -3029,5 +3029,15 @@ export const zh: Record<TranslationKey, string> = {
   "bg.tab.griglie": "网格",
   "bg.griglie.hint": "可打印网格作为整页背景应用——无控制点，无需拖拽。",
   "bg.griglie.applica": "应用为背景",
-  "bg.griglie.attesa": "正在应用…"
+  "bg.griglie.attesa": "正在应用…",
+  "brand.tema.esporta": "导出主题",
+  "brand.tema.importa": "导入主题",
+  "brand.tema.importataOk": "主题已导入",
+  "brand.tema.importataCon": "主题已导入（导出于 {data}）",
+  "brand.tema.formato": "该文件不是可识别的主题",
+  "brand.tema.versione": "文件版本无法识别",
+  "brand.tema.vuoto": "文件中没有可用的主题",
+  "brand.tema.offlineCoda": "您处于离线状态：主题已保存在此设备上，联网后会同步",
+  "brand.tema.offlineOk": "离线修改的主题已恢复在线",
+  "brand.tema.regola": "以最后一次修改为准"
 };

@@ -3029,5 +3029,15 @@ export const ja: Record<TranslationKey, string> = {
   "bg.tab.griglie": "グリッド",
   "bg.griglie.hint": "印刷用グリッドをページ全体の背景として適用します。ハンドルもドラッグもなし。",
   "bg.griglie.applica": "背景として適用",
-  "bg.griglie.attesa": "適用中…"
+  "bg.griglie.attesa": "適用中…",
+  "brand.tema.esporta": "テーマを書き出す",
+  "brand.tema.importa": "テーマを読み込む",
+  "brand.tema.importataOk": "テーマを読み込みました",
+  "brand.tema.importataCon": "テーマを読み込みました（{data} に書き出し）",
+  "brand.tema.formato": "このファイルは認識できるテーマではありません",
+  "brand.tema.versione": "ファイルのバージョンが不明です",
+  "brand.tema.vuoto": "ファイルに使えるテーマが含まれていません",
+  "brand.tema.offlineCoda": "オフラインです：テーマはこの端末に保存され、接続時に同期されます",
+  "brand.tema.offlineOk": "オフラインで編集したテーマがオンラインに戻りました",
+  "brand.tema.regola": "最後の変更が優先されます"
 };

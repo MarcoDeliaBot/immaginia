@@ -3022,5 +3022,15 @@ export const pt: Record<TranslationKey, string> = {
   "bg.tab.griglie": "Grelhas",
   "bg.griglie.hint": "Grelhas imprimíveis aplicadas como fundo de página inteira — sem pegas, sem arrastar.",
   "bg.griglie.applica": "Aplicar como fundo",
-  "bg.griglie.attesa": "A aplicar…"
+  "bg.griglie.attesa": "A aplicar…",
+  "brand.tema.esporta": "Exportar tema",
+  "brand.tema.importa": "Importar tema",
+  "brand.tema.importataOk": "Tema importado",
+  "brand.tema.importataCon": "Tema importado (exportado a {data})",
+  "brand.tema.formato": "Esse ficheiro não é um tema reconhecível",
+  "brand.tema.versione": "Versão do ficheiro desconhecida",
+  "brand.tema.vuoto": "O ficheiro não contém um tema utilizável",
+  "brand.tema.offlineCoda": "Está sem ligação: o tema fica guardado neste dispositivo e sincroniza ao voltar",
+  "brand.tema.offlineOk": "O tema editado offline voltou a estar online",
+  "brand.tema.regola": "Vence a última alteração"
 };

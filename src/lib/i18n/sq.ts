@@ -3019,5 +3019,15 @@ export const sq: Record<TranslationKey, string> = {
   "bg.tab.griglie": "Rrjetat",
   "bg.griglie.hint": "Rrjetat e printueshme si sfond i faqes së plotë — pa doreza dhe pa tërheqje.",
   "bg.griglie.applica": "Apliko si sfond",
-  "bg.griglie.attesa": "Po aplikoj…"
+  "bg.griglie.attesa": "Po aplikoj…",
+  "brand.tema.esporta": "Eksporto temën",
+  "brand.tema.importa": "Importo temën",
+  "brand.tema.importataOk": "Tema u importua",
+  "brand.tema.importataCon": "Tema u importua (u eksportua më {data})",
+  "brand.tema.formato": "Ky skedar nuk është temë e njohshme",
+  "brand.tema.versione": "Version i panjohur i skedarit",
+  "brand.tema.vuoto": "Skedari nuk përmban temë të përdorshme",
+  "brand.tema.offlineCoda": "Jeni jashtë linje: tema është ruajtur në këtë pajisje dhe do sinkronizohet kur të riktheheni",
+  "brand.tema.offlineOk": "Tema e modifikuar jashtë linje është rikthyer online",
+  "brand.tema.regola": "Fiton ndryshimi i fundit"
 };

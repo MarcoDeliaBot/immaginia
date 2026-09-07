@@ -3022,5 +3022,15 @@ export const de: Record<TranslationKey, string> = {
   "bg.tab.griglie": "Raster",
   "bg.griglie.hint": "Druckbare Raster als seitenfüllender Hintergrund — ohne Griffe, ohne Ziehen.",
   "bg.griglie.applica": "Als Hintergrund anwenden",
-  "bg.griglie.attesa": "Wird angewendet…"
+  "bg.griglie.attesa": "Wird angewendet…",
+  "brand.tema.esporta": "Thema exportieren",
+  "brand.tema.importa": "Thema importieren",
+  "brand.tema.importataOk": "Thema importiert",
+  "brand.tema.importataCon": "Thema importiert (exportiert am {data})",
+  "brand.tema.formato": "Diese Datei ist kein erkennbares Thema",
+  "brand.tema.versione": "Unbekannte Dateiversion",
+  "brand.tema.vuoto": "Die Datei enthält kein brauchbares Thema",
+  "brand.tema.offlineCoda": "Du bist offline: Das Thema ist auf diesem Gerät gespeichert und wird später synchronisiert",
+  "brand.tema.offlineOk": "Das offline bearbeitete Thema ist wieder online",
+  "brand.tema.regola": "Die letzte Änderung gewinnt"
 };

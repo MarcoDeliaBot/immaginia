@@ -3022,5 +3022,15 @@ export const fi: Record<TranslationKey, string> = {
   "bg.tab.griglie": "Ruudukot",
   "bg.griglie.hint": "Tulostettavat ruudukot koko sivun taustana — ei kahvoja eikä raahausta.",
   "bg.griglie.applica": "Käytä taustana",
-  "bg.griglie.attesa": "Sovellan…"
+  "bg.griglie.attesa": "Sovellan…",
+  "brand.tema.esporta": "Vie teema",
+  "brand.tema.importa": "Tuo teema",
+  "brand.tema.importataOk": "Teema tuotu",
+  "brand.tema.importataCon": "Teema tuotu (viety {data})",
+  "brand.tema.formato": "Tiedosto ei ole tunnistettava teema",
+  "brand.tema.versione": "Tuntematon tiedostoversio",
+  "brand.tema.vuoto": "Tiedostossa ei ole käytettävää teemaa",
+  "brand.tema.offlineCoda": "Olet offline-tilassa: teema on tallennettu tälle laitteelle ja synkronoidaan yhteyden palautuessa",
+  "brand.tema.offlineOk": "Offline-muokattu teema on taas online-tilassa",
+  "brand.tema.regola": "Viimeisin muutos voittaa"
 };

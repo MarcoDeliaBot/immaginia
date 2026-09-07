@@ -3022,5 +3022,15 @@ export const lt: Record<TranslationKey, string> = {
   "bg.tab.griglie": "Tinkleliai",
   "bg.griglie.hint": "Spausdinami tinkleliai kaip viso puslapio fonas — be rankenėlių ir tempimo.",
   "bg.griglie.applica": "Pritaikyti kaip foną",
-  "bg.griglie.attesa": "Pritaikau…"
+  "bg.griglie.attesa": "Pritaikau…",
+  "brand.tema.esporta": "Eksportuoti temą",
+  "brand.tema.importa": "Importuoti temą",
+  "brand.tema.importataOk": "Tema importuota",
+  "brand.tema.importataCon": "Tema importuota (eksportuota {data})",
+  "brand.tema.formato": "Šis failas neatpažįstamas kaip tema",
+  "brand.tema.versione": "Nežinoma failo versija",
+  "brand.tema.vuoto": "Faile nėra naudingos temos",
+  "brand.tema.offlineCoda": "Esate neprisijungę: tema išsaugota šiame įrenginyje ir sinchronizuojama prisijungus",
+  "brand.tema.offlineOk": "Neprisijungus redaguota tema vėl tinkle",
+  "brand.tema.regola": "Laimi paskutinis pakeitimas"
 };

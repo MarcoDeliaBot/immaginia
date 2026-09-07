@@ -3022,5 +3022,15 @@ export const nl: Record<TranslationKey, string> = {
   "bg.tab.griglie": "Raster",
   "bg.griglie.hint": "Afdrukbare raster als paginavullende achtergrond — zonder handvatten en sleepwerk.",
   "bg.griglie.applica": "Als achtergrond toepassen",
-  "bg.griglie.attesa": "Toepassen…"
+  "bg.griglie.attesa": "Toepassen…",
+  "brand.tema.esporta": "Thema exporteren",
+  "brand.tema.importa": "Thema importeren",
+  "brand.tema.importataOk": "Thema geïmporteerd",
+  "brand.tema.importataCon": "Thema geïmporteerd (geëxporteerd op {data})",
+  "brand.tema.formato": "Dat bestand is geen herkenbaar thema",
+  "brand.tema.versione": "Onbekende bestandsversie",
+  "brand.tema.vuoto": "Het bestand bevat geen bruikbaar thema",
+  "brand.tema.offlineCoda": "U bent offline: het thema is opgeslagen op dit apparaat en synchroniseert wanneer u weer online bent",
+  "brand.tema.offlineOk": "Het offline bewerkte thema is weer online",
+  "brand.tema.regola": "De laatste wijziging wint"
 };

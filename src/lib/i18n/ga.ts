@@ -3022,5 +3022,15 @@ export const ga: Record<TranslationKey, string> = {
   "bg.tab.griglie": "Greille",
   "bg.griglie.hint": "Greille priontáilte mar chúlra ar an leathanach iomlán — gan láimhsitheáin, gan tarraingt.",
   "bg.griglie.applica": "Cuir i bhfeidhm mar chúlra",
-  "bg.griglie.attesa": "Á chur i bhfeidhm…"
+  "bg.griglie.attesa": "Á chur i bhfeidhm…",
+  "brand.tema.esporta": "Easpórtáil an téama",
+  "brand.tema.importa": "Iompórtáil an téama",
+  "brand.tema.importataOk": "Téama iompórtáilte",
+  "brand.tema.importataCon": "Téama iompórtáilte (easpórtáladh é ar {data})",
+  "brand.tema.formato": "Ní téama aithnidiúil é an comhad sin",
+  "brand.tema.versione": "Leagan anaithnid an chomhaid",
+  "brand.tema.vuoto": "Níl téama úsáideach sa chomhad",
+  "brand.tema.offlineCoda": "Tá tú as líne: tá an téama sábháilte ar an ngléas seo agus sioncronófar é nuair a bheidh tú ar líne",
+  "brand.tema.offlineOk": "Tá an téama curtha in eagar as líne ar líne arís",
+  "brand.tema.regola": "Téann an t-athrú is déanaí i gciong"
 };

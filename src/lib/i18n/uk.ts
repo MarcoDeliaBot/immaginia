@@ -3022,5 +3022,15 @@ export const uk: Record<TranslationKey, string> = {
   "bg.tab.griglie": "Сітки",
   "bg.griglie.hint": "Друковані сітки як тло на всю сторінку — без маркерів і перетягування.",
   "bg.griglie.applica": "Застосувати як тло",
-  "bg.griglie.attesa": "Застосовую…"
+  "bg.griglie.attesa": "Застосовую…",
+  "brand.tema.esporta": "Експортувати тему",
+  "brand.tema.importa": "Імпортувати тему",
+  "brand.tema.importataOk": "Тему імпортовано",
+  "brand.tema.importataCon": "Тему імпортовано (експортовано {data})",
+  "brand.tema.formato": "Цей файл не розпізнано як тему",
+  "brand.tema.versione": "Невідома версія файлу",
+  "brand.tema.vuoto": "Файл не містить придатної теми",
+  "brand.tema.offlineCoda": "Ви офлайн: тему збережено на цьому пристрої і буде синхронізовано під час підключення",
+  "brand.tema.offlineOk": "Тему, відредаговану офлайн, знову повернено онлайн",
+  "brand.tema.regola": "Перемагає остання зміна"
 };

@@ -3022,5 +3022,15 @@ export const ca: Record<TranslationKey, string> = {
   "bg.tab.griglie": "Quadrícules",
   "bg.griglie.hint": "Quadrícules imprimibles aplicades com a fons a tota la pàgina — sense nanses, sense arrossegar.",
   "bg.griglie.applica": "Aplica com a fons",
-  "bg.griglie.attesa": "S'apliquen…"
+  "bg.griglie.attesa": "S'apliquen…",
+  "brand.tema.esporta": "Exporta el tema",
+  "brand.tema.importa": "Importa el tema",
+  "brand.tema.importataOk": "Tema importat",
+  "brand.tema.importataCon": "Tema importat (exportat el {data})",
+  "brand.tema.formato": "Aquest fitxer no és un tema reconeixible",
+  "brand.tema.versione": "Versió del fitxer desconeguda",
+  "brand.tema.vuoto": "El fitxer no conté cap tema utilitzable",
+  "brand.tema.offlineCoda": "Estàs sense connexió: el tema queda desat en aquest dispositiu i es sincronitzarà en tornar",
+  "brand.tema.offlineOk": "El tema editat sense connexió ha tornat en línia",
+  "brand.tema.regola": "Guanya l'últim canvi"
 };
