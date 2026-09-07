@@ -2968,7 +2968,7 @@ export const lt: Record<TranslationKey, string> = {
   "traduci.servizioAssente": "Vertimo paslauga neprieinama: originalūs užrašai lieka redaguojamuose laukuose",
   "traduci.fatto": "Išversta užrašų: {n}, peržiūrėti: {m}",
   "aiCanvas.titolo": "Komponavimo asistentas",
-  "aiCanvas.desc": "Pasiūlymai, gimę iš tavo drobės. Jie patvirtinami po vieną, niekada automatiškai."",
+  "aiCanvas.desc": "Pasiūlymai, gimę iš tavo drobės. Jie patvirtinami po vieną, niekada automatiškai.",
   "aiCanvas.chiedi": "Pasiūlyti pasiūlymus",
   "aiCanvas.niente": "Tavo drobė jau tvarkinga: nėra ko pasiūlyti.",
   "aiCanvas.proposto": "Pasiūlyta",
