@@ -122,8 +122,10 @@ const DELEGATI: Record<string, { perche: string; catena: RegExp }> = {
       "solo dal ponte, che rifiuta prima ancora di caricarlo",
     catena: /downloadFile\(/,
   },
-  "features/editor/hooks/use-editor.ts": {
-    perche: "`saveJson` ed `esportaProgetto` passano da `downloadFile`",
+  "features/editor/utils/editor-file-io.ts": {
+    perche:
+      "`saveJson` passa da `downloadFile` (undicesimo split del 7/9: il " +
+      "blocco file-io è uscito da use-editor ed è sceso qui col suo concetto)",
     catena: /downloadFile\(/,
   },
   "features/editor/utils/project-envelope.ts": {
@@ -480,10 +482,13 @@ test("⚠️ un download bloccato non lascia dietro un log di export", () => {
       `il log ${m[0]} non è protetto dall'esito del download`,
     );
   }
-  const ue = sorgenti.get("features/editor/hooks/use-editor.ts")!;
-  const json = ue.indexOf('logClientActivity("export.json")');
+  // Undicesimo split (7/9): `saveJson` è sceso da use-editor in
+  // `editor-file-io.ts` con tutto il blocco file-io — il log dell'export JSON
+  // segue la funzione, e la guardia dell'imbuto resta la sua prima istruzione.
+  const io = sorgenti.get("features/editor/utils/editor-file-io.ts")!;
+  const json = io.indexOf('logClientActivity("export.json")');
   assert.ok(json > -1);
-  assert.match(ue.slice(json - 200, json), /if \(!downloadFile\(/);
+  assert.match(io.slice(json - 200, json), /if \(!downloadFile\(/);
 });
 
 // ── LE DUE COPPIE CHE UN PARSER GENERICO NON PUÒ DISTINGUERE ────────────────

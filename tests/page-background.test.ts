@@ -30,7 +30,11 @@ const senzaCommenti = (s: string) =>
   s.replace(/\/\*[\s\S]*?\*\//g, "").replace(/^\s*\/\/.*$/gm, "");
 
 const util = leggi("src/features/editor/utils/page-background.ts");
-const editor = leggi("src/features/editor/hooks/use-editor.ts");
+// Undicesimo split (7/9): la chiamata a `impostaSfondoPagina` vive nel blocco
+// file-io, sceso in `editor-file-io.ts` — il hook la delega come prima.
+const editor =
+  leggi("src/features/editor/hooks/use-editor.ts") +
+  leggi("src/features/editor/utils/editor-file-io.ts");
 const bustaProgetto = leggi("src/features/editor/utils/project-envelope.ts");
 const cambioPagina = leggi("src/features/editor/utils/carica-pagina.ts");
 const pannello = leggi("src/features/editor/components/background-sidebar.tsx");

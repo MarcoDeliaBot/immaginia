@@ -23,14 +23,21 @@ const rotte = readFileSync(
   "utf8",
 ).replace(/\r\n/g, "\n");
 
-const blocco = (nome: string) => {
+const blocco = (nome: string, fine?: string) => {
   const inizio = rotte.indexOf(nome);
   assert.ok(inizio >= 0, `manca la rotta ${nome}`);
-  return rotte.slice(inizio, rotte.indexOf(".patch(\n    \"/:id\""));
+  // con `fine` il blocco si ferma alla rotta successiva: serve perché
+  // `"/:id/versioni"` è anche il prefisso di `"/:id/versioni/:vid"`, e le due
+  // rotte hanno contratti opposti sul `json` (la lista NON lo porta, la
+  // lettura singola SÌ — è il suo mestiere).
+  return rotte.slice(
+    inizio,
+    fine ? rotte.indexOf(fine, inizio) : rotte.indexOf(".patch(\n    \"/:id\""),
+  );
 };
 
 test("GET /:id/versioni: lista SENZA json, ordinate, massimo 50, guardia di proprietà", () => {
-  const b = blocco('"/:id/versioni"');
+  const b = blocco('"/:id/versioni"', '"/:id/versioni/:vid"');
   assert.match(b, /thumbnailUrl: projectVersions\.thumbnailUrl/);
   assert.match(b, /orderBy\(desc\(projectVersions\.createdAt\)\)/);
   assert.match(b, /\.limit\(50\)/);

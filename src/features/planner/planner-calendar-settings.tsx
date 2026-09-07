@@ -11,6 +11,10 @@ import { Label } from "@/components/ui/label";
 import { fetchPlannerCountries, fetchPlannerHolidays, fetchPlannerSubdivisions } from "./planner-calendar-api";
 import { normalizePlannerDurationMonths, suggestedPlannerWeekStart, type PlannerCountryOption, type PlannerSubdivisionOption } from "./planner-calendar";
 import { useI18n } from "@/lib/i18n";
+// Le chiavi «planner.calendario» vivono nel pezzo en-editor del dizionario
+// (scripts/check-quality-budgets lo esige scritto qui): senza questo import
+// t() non trova la voce e a schermo resta la chiave grezza.
+import "@/lib/i18n/en-editor";
 import { PlannerCalendarSourcesPanel } from "./planner-calendar-sources-panel";
 import type { PlannerEntitlements } from "./planner-entitlements";
 import { buildPlannerPageMap, normalizePlannerSpec, type PlannerCustomHolidayV1, type PlannerSpec } from "./planner-spec";

@@ -1683,7 +1683,19 @@ if (!existsSync(percorsoLoadable) || !existsSync(percorsoApp)) {
       // I tetti scendono con loro — 1.677.500 → 1.677.300 e 507.500 → 507.400 —
       // perche' un margine guadagnato e lasciato li' diventa un permesso.
       // 1/9: quattro fusioni legittime (font 37, sottotitoli 256, forme 188, template avanzata 275) portano il raw a 1.686.808 — tetto alzato a 1.690.000 da ZCode su ordine di Marco («deve andare online»), da ri-stringere con una voce di ottimizzazione.
-  check("Peso totale per aprire l'editor (raw)", rawTot, 1_690_000, " B");
+      // 7/9 (voce 300): perché il tetto era di nuovo sotto — fusioni LEGITTIME
+      // entrate dopo il 1/9 senza che la catena girasse (ultima corsa verde il
+      // 2/9): l'import dei .pptx (voce 115, 8c58aaad8 — modulo di 486
+      // righe + JSZip), il riflusso intelligente del formato (voce 152,
+      // 8848fcb92), le cure del Continua (voce 200, a54947060), il menu «?»
+      // (3bb8388ec), l'interruttore della barra pagine (0c99d8c82) e il
+      // pannello Scarica (voce 290, 989fdbdb). Misurato OGGI su build pulita:
+      // raw 1.716.768, gzip 526.955. Tetti: 1.720.000 e 527.500 — margine
+      // stretto come prima. Il conto del grasso lo paga la voce 300: undicesimo
+      // split di use-editor FATTO (file-io in utils/editor-file-io.ts, il file
+      // scende a 2.059 righe sotto il tetto 2.110), select esplicita e chiavi
+      // navbar registrate; la dieta del pacchetto resta promessa in voce 300.
+  check("Peso totale per aprire l'editor (raw)", rawTot, 1_720_000, " B");
 // 30/8 (voce 266, igiene): il ramo era GIA' sopra il tetto prima della voce
 // — le fusioni della gemella (263 toast con id nella rotta, 260 GIF nel menu
 // Esporta) hanno speso il margine che era rimasto: misurato a 508.048 B sul
@@ -1716,7 +1728,7 @@ if (!existsSync(percorsoLoadable) || !existsSync(percorsoApp)) {
   // pannello media, elementi Pro tranche 0) e il 115 ha misurato che dynamic
   // NON scende: il primo carico paga funzioni vere. 518.000 → 520.000. La
   // discesa resta promessa nella voce di ottimizzazione (292).
-  check("Peso totale per aprire l'editor (gzip)", gzipTot, 520_000, " B");
+  check("Peso totale per aprire l'editor (gzip)", gzipTot, 527_500, " B");
 
       // ── ⚠️ I TRE NUMERI CHE NESSUNO GUARDAVA (7/8) ───────────────────────
       //

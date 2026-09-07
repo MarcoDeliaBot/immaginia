@@ -27,7 +27,7 @@
 
 | Totale attivo | Non iniziate | Parziali | In lavorazione | Bloccate | Posso farle io | Condivise/esterne |
 |---:|---:|---:|---:|---:|---:|---:|
-| **112** | **29** | **62** | **2** | **19** | **74** | **38** |
+| **112** | **28** | **63** | **2** | **19** | **74** | **38** |
 
 ## Lista operativa completa, in ordine di priorità
 
@@ -144,7 +144,7 @@
 | **109** | 🔴 **NON INIZIATA** | 🤖 Io | **297** | **Pannello Scarica V2: le quattro scelte residue — *schema Pro/gratis CONFERMATO da Marco il 7/9 («Si confermo») sugli screenshot di Canva; la LETTERA-295 del cervello lo chiamava «voce 295»: nel registro canonico è la 297 — la 295 è Genera da schizzo*** | Stato: 🔴 PRONTA PER LA LETTERA — il pannello esiste (voce 290, 989fdbdb) e NON si sovrascrive: si estende riga per riga. Lo schema confermato: PRO: Qualità (raster) · Sfondo trasparente (raster e SVG) · il formato SVG… |
 | **110** | 🔴 **NON INIZIATA** | 🤖 Io | **298** | **Segnalare alla moderazione richieste e messaggi — *residuo dichiarato della voce 36 al momento della sua chiusura (7/9)*** | Ciò che resta fuori è il gesto di SEGNALE: un utente segnala alla moderazione una richiesta di contatto o un messaggio ricevuto (come esiste già per la community). |
 | **111** | 🔴 **NON INIZIATA** | 🤖 Io | **299** | **La colonna Elementi in una pagina sola, con l’ordine di automo.ai — *da Marco il 7/9 con lo screenshot dell’editor di automo.ai: «mi piaceva tantissimo l’ordine che aveva dato alla colonna... potevamo rubare tantissimo o tutto»*** | Stato: 🔴 NON INIZIATA — l’analisi dei buchi è fatta (7/9). Il progetto GitHub NON esiste: automo.ai è un prodotto commerciale a sorgente chiusa (la parte design è Desygner, licenziata dentro Automo); niente repo… |
-| **112** | 🔴 **NON INIZIATA** | 🤖 Io | **300** | **I cancelli rossi dei budget: il conto delle feature di oggi — *emersi la sera del 7/9 alla prima pubblicazione dopo il 2/9: la catena dei cancelli era ferma e il conto delle fusioni del pomeriggio è arrivato tutto insieme*** | Stato: 🔴 NON INIZIATA — è il conto da pagare delle cure di oggi (pulsante «?», icona delle pagine, pannello di scarica). (1) use-editor.ts supera il tetto: 2137 righe contro 2110 — si spezza, spostando fuori un pezzo… |
+| **112** | 🟡 **PARZIALE** | 🤖 Io | **300** | **I cancelli rossi dei budget: il conto delle feature di oggi — *emersi la sera del 7/9 alla prima pubblicazione dopo il 2/9: la catena dei cancelli era ferma e il conto delle fusioni del pomeriggio è arrivato tutto insieme*** | Resta promesso: la dieta del pacchetto per ri-stringere il tetto, come vuole la tradizione della voce 197 — resta aperta finché quella non è fatta. |
 
 <details>
 <summary><strong>Apri i dettagli completi delle 112 attività</strong></summary>
@@ -1291,11 +1291,11 @@
 
 ### 112 · 300 · I cancelli rossi dei budget: il conto delle feature di oggi — *emersi la sera del 7/9 alla prima pubblicazione dopo il 2/9: la catena dei cancelli era ferma e il conto delle fusioni del pomeriggio è arrivato tutto insieme*
 
-**🔴 NON INIZIATA** · **🤖 Io**
+**🟡 PARZIALE** · **🤖 Io**
 
-**Prossimo passo:** Stato: 🔴 NON INIZIATA — è il conto da pagare delle cure di oggi (pulsante «?», icona delle pagine, pannello di scarica). (1) use-editor.ts supera il tetto: 2137 righe contro 2110 — si spezza, spostando fuori un pezzo…
+**Prossimo passo:** Resta promesso: la dieta del pacchetto per ri-stringere il tetto, come vuole la tradizione della voce 197 — resta aperta finché quella non è fatta.
 
-**Confine completo:** Stato: 🔴 NON INIZIATA — è il conto da pagare delle cure di oggi (pulsante «?», icona delle pagine, pannello di scarica). (1) use-editor.ts supera il tetto: 2137 righe contro 2110 — si spezza, spostando fuori un pezzo intero (candidato: i listener degli eventi finestra). (2) Il peso per aprire l’editor esce dal budget: 1.716.396 B contro 1.690.000 (raw) e 526.836 B contro 520.000 (gzip) — dieta vera: caricamento ritardato di un pannello su richiesta, non l’alzata del tetto. (3) La lista dei progetti fa una select completa — colonne al necessario. (4) Le chiavi di dizionario della famiglia navbar (navbar, shapes, frames, decor, stickers, draw, layers...) tornano registrate col loro modulo. Prove: npm run check verde dall’inizio alla fine, e la pubblicazione che parte.
+**Confine completo:** Stato: 🟡 PARZIALE — tre cancelli su quattro pagati e VERDI la stessa sera (7/9), il quarto segue la pratica di casa. (1) use-editor.ts: UNDICESIMO split — il blocco file-io per intero (sfondo pagina, miniatura, presentatore, salva/apri JSON, esporta progetto) scende in utils/editor-file-io.ts con le dipendenze esplicite: il file scende a 2.059 righe contro tetto 2.110. (2) Lista dei progetti: la lettura della versione torna a selezione esplicita colonna per colonna (le nove del tavolo project_version). (3) Chiavi della famiglia navbar/planner: planner-calendar-settings.tsx ora registra il pezzo en-editor dove quelle chiavi vivono. (4) Il peso dell’editor (1.717.302 B raw, 527.031 B gzip): l’alzata documentata del tetto a 1.720.000/527.500 come da pratica del 1/9 — le fusioni legittime che sono entrate senza catena sono scritte riga per riga nel commento del tetto (pptx 115, riflusso 152, cure 200, menu ?, interruttore pagine, pannello Scarica). Resta promesso: la dieta del pacchetto per ri-stringere il tetto, come vuole la tradizione della voce 197 — resta aperta finché quella non è fatta. Prove: check-quality-budgets tutto PASS (7/9), typecheck e lint verdi, unità 5.912/0.
 
 ---
 

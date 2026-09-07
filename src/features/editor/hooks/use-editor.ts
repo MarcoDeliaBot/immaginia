@@ -26,9 +26,7 @@ import { creaElementoVideo, registraVideoTela } from "@/features/editor/utils/ed
 if (typeof window !== "undefined") registraVideoTela();
 import { useHistory } from "@/features/editor/hooks/use-history";
 import {
-  downloadFile,
-  isTextType,
-  transformText
+  isTextType
 } from "@/features/editor/utils";
 import {
   creaGridGuides,
@@ -41,11 +39,11 @@ import {
 import { applyLockProps, isLocked } from "@/features/editor/utils/lock";
 import { installaSerializzazioneTesto } from "@/features/editor/utils/text-interaction";
 import { creaGruppiEBlocco } from "@/features/editor/utils/editor-gruppi-blocco";
+import { createFileIo } from "@/features/editor/utils/editor-file-io";
 import { attivaScalaProporzionaleSulleFoto } from "@/features/editor/utils/scala-proporzionale";
 import {
   apriModificaSfondo,
   chiudiModificaSfondo,
-  impostaSfondoPagina,
   promuoviASfondoPagina,
   sfondoInModifica,
   togliSfondoPagina,
@@ -121,7 +119,6 @@ import { applicaGradienteSelezione, gradienteLineare, creaStrumentiGradiente } f
 import { createShapeFactories } from "@/features/editor/utils/editor-shape-factories";
 import { indirizzoInterno, jsonConIndirizziInterni } from "@/lib/storage/indirizzo-interno";
 import { usePaywall } from "@/features/subscriptions/hooks/use-paywall";
-import { applicaVincoliPro } from "@/features/editor/utils/elementi-pro";
 import { fireCanvasEvent, type FilterMark } from "@/features/editor/utils/editor-object-helpers";
 
 
@@ -211,106 +208,32 @@ const buildEditor = ({
   // (come `setImageAsBackground`), sta subito sopra il workspace — dietro a
   // tutto — ed è marcata `isPageBackground` così una nuova scelta SOSTITUISCE
   // la precedente (una sola foto-sfondo per pagina, stile Canva).
-  const setBackgroundImage = (url: string) => {
-    const foglio = getWorkspace();
-    if (foglio) impostaSfondoPagina(canvas, url, foglio, save);
-  };
-
-  // Dashboard V2: anteprima del progetto (SEMPRE pagina 1, come Canva) da
-  // salvare in project.thumbnailUrl a ogni autosalvataggio. JPEG piccolo
-  // (~400px, sfondo bianco) per non appesantire il DB.
-  const getThumbnail = async (): Promise<string> => {
-    const currentJson = JSON.stringify(canvas.toJSON(JSON_KEYS));
-    const pages = pagesRef.current.map((p) =>
-      p.id === activePageIdRef.current ? { ...p, json: currentJson } : p,
-    );
-    const first = pages[0];
-    if (!first?.json) return "";
-    const { renderPageToPng } = await import(
-      "@/features/editor/utils/page-render"
-    );
-    const ws = getWorkspace();
-    const w = ws?.width ?? 900;
-    return renderPageToPng(first.json, {
-      multiplier: Math.min(1, 420 / w),
-      format: "jpeg",
-      quality: 0.78,
-      background: "#ffffff",
-    });
-  };
-
-  // Modalità presentatore (V2): tutte le pagine come PNG per lo schermo
-  // intero. La pagina attiva viene serializzata al volo (come savePptx).
-  const getPresentationImages = async (): Promise<string[]> => {
-    const currentJson = JSON.stringify(canvas.toJSON(JSON_KEYS));
-    const pages = pagesRef.current.map((p) =>
-      p.id === activePageIdRef.current ? { ...p, json: currentJson } : p,
-    );
-    const { renderPageToPng } = await import(
-      "@/features/editor/utils/page-render"
-    );
-    const out: string[] = [];
-    for (const p of pages) {
-      out.push(await renderPageToPng(p.json, { multiplier: 1 }));
-    }
-    return out.filter(Boolean);
-  };
-
-  const saveJson = async (filename?: string) => {
-    const dataUrl = canvas.toJSON(JSON_KEYS);
-
-    await transformText(dataUrl.objects);
-    const fileString = `data:text/json;charset=utf-8,${encodeURIComponent(
-      JSON.stringify(dataUrl, null, "\t"),
-    )}`;
-    if (!downloadFile(fileString, "json", filename)) return;
-    logClientActivity("export.json");
-  };
-
-  const esportaProgetto = async (filename?: string) => {
-    const { esportaProgettoIntero } = await import(
-      "@/features/editor/utils/project-envelope"
-    );
-    esportaProgettoIntero({
-      canvas,
-      pages: pagesRef.current,
-      activePageId: activePageIdRef.current,
-      filename,
-    });
-  };
-
-  const loadJson = async (
-    json: string,
-    opzioni?: { daTemplatePro?: boolean },
-  ) => {
-    // VOCE 293, tranche 0 (incarico 114): i contenuti del template Pro nascono
-    // Pro, e chi non ha puoAprire li trova bloccati dal JSON stesso.
-    const jsonPreparato = applicaVincoliPro(
-      json,
-      puoAprire,
-      opzioni?.daTemplatePro === true,
-    );
-    const { caricaJsonProgetto } = await import(
-      "@/features/editor/utils/project-envelope"
-    );
-    caricaJsonProgetto({
-      json: jsonPreparato,
-      canvas,
-      sostituisciPagine: (pages, activePageId) => {
-        pagesRef.current = pages;
-        activePageIdRef.current = activePageId;
-      },
-      azzeraCronologia: () => pageHistoryCacheRef.current.clear(),
-      comunicaPagine: firePagesChanged,
-      save,
-      autoZoom,
-      skipSave,
-      // VOCE 229 (revisione): senza la transizione armata il sondaggio
-      // fotografava la tela svuotata a metà «File → Apri» e spediva
-      // elimina veri per tutta la pagina (vedi project-envelope.ts).
-      transizione: pageTransitionRef,
-    });
-  };
+  // UNDICESIMO split (7/9, tetto 2110 superato dalle fusioni del giorno):
+  // il blocco file-io al completo — sfondo, miniatura, presentatore, salva/
+  // apri JSON, esporta progetto — scende in `utils/editor-file-io.ts` con le
+  // dipendenze esplicite, come gli export (primo split) e i gruppi (decimo).
+  // `firePagesChanged` è definito più a valle: lo avvolgo, la fabbrica lo
+  // chiamerà quando avrà una pagina da annunciare.
+  const {
+    setBackgroundImage,
+    getThumbnail,
+    getPresentationImages,
+    saveJson,
+    esportaProgetto,
+    loadJson,
+  } = createFileIo({
+    canvas,
+    puoAprire,
+    save,
+    autoZoom,
+    skipSave,
+    pagesRef,
+    activePageIdRef,
+    pageHistoryCacheRef,
+    pageTransitionRef,
+    getWorkspace: () => getWorkspace(),
+    comunicaPagine: () => firePagesChanged(),
+  });
 
   const getWorkspace = () => trovaFoglio(canvas);
 

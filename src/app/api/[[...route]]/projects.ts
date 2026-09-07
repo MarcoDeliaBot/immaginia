@@ -815,8 +815,20 @@ const app = new Hono()
 
       // ⚠️ Il where controlla ENTRAMBI gli id: una versione di un altro
       // progetto non esiste qui, anche se qualcuno ne indovina l'id.
+      // Selezione esplicita colonna per colonna (stesse nove del tavolo): la
+      // lettura è una riga sola, ma il contratto del payload lo vuole scritto.
       const riga = await db
-        .select()
+        .select({
+          id: projectVersions.id,
+          projectId: projectVersions.projectId,
+          userId: projectVersions.userId,
+          name: projectVersions.name,
+          json: projectVersions.json,
+          width: projectVersions.width,
+          height: projectVersions.height,
+          thumbnailUrl: projectVersions.thumbnailUrl,
+          createdAt: projectVersions.createdAt,
+        })
         .from(projectVersions)
         .where(
           and(eq(projectVersions.id, vid), eq(projectVersions.projectId, id)),
