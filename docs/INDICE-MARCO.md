@@ -4,7 +4,7 @@ Questo indice collega i lavori e le idee già scritte, per ritrovarli anche senz
 
 **Prima lettura:** [consegna del 7 settembre: collegamenti, prove e stato del sito](CONSEGNA-7-SETTEMBRE-2026.md).
 
-**Per provare subito:** [apri l'editor sull'anteprima online](https://immaginia-ih9u3jwjd-marcodeliabots-projects.vercel.app/demo)
+**Per provare subito:** [apri l'editor sull'anteprima online](https://immaginia-lx6mk5ld8-marcodeliabots-projects.vercel.app/demo)
 e premi **Percorsi guidati**, nella barra in alto prima di **File**. La
 [guida](SEI-PERCORSI-GUIDATI.md) spiega le sei funzioni con esempi e limiti.
 Questa è l'anteprima verificata, distinta da www.immaginia.com.
@@ -20,6 +20,10 @@ Questa è l'anteprima verificata, distinta da www.immaginia.com.
 | Diario per riprendere il lavoro in un'altra sessione | [Continua](../CONTINUA.md) | Riporta i passaggi verificati e quelli ancora da completare. |
 
 ## Stato del salvataggio del 7 settembre 2026
+
+La copia datata è identificata su GitHub da
+`consegna-marco-2026-09-07-sei-percorsi`. Conserva insieme codice, documenti e
+ricevuta della consegna, anche se in futuro il ramo di integrazione viene chiuso.
 
 La roadmap non è stata cancellata. Il codice delle sei novità era rimasto nei commit locali `25d000bd` ed `ed92fdb7`, sul ramo `codex/six-product-workflows`. Il sito, nel frattempo, è avanzato con il lavoro di altre sessioni.
 

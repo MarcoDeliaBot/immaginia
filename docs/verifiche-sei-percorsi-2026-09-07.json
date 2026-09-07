@@ -1,0 +1,410 @@
+{
+  "date": "2026-09-07",
+  "runtime": "Linux isolato, Node 22.23.2, Chromium di Playwright",
+  "scope": "API simulate e PGlite; non certifica Neon né il rilascio su www.immaginia.com",
+  "logs": [
+    {
+      "file": "release-linux-remaining.log",
+      "scope": "61565fae con mappa rigenerata; controlli iniziali, contiene fallimenti poi corretti",
+      "bytes": 1673956,
+      "sha256": "7324a6594566cccd389013d3ac84a3645712ee1a1c01e00faee0d67ca9fd0bad",
+      "results": [
+        {
+          "name": "test:coverage",
+          "code": 0,
+          "signal": null
+        },
+        {
+          "name": "test:patch-guard",
+          "code": 0,
+          "signal": null
+        },
+        {
+          "name": "test:storage",
+          "code": 0,
+          "signal": null
+        },
+        {
+          "name": "test:rotation",
+          "code": 0,
+          "signal": null
+        },
+        {
+          "name": "test:env",
+          "code": 0,
+          "signal": null
+        },
+        {
+          "name": "test:roadmap-consistency",
+          "code": 0,
+          "signal": null
+        },
+        {
+          "name": "test:lavori-pubblici",
+          "code": 1,
+          "signal": null
+        },
+        {
+          "name": "test:prove-tradotte",
+          "code": 0,
+          "signal": null
+        },
+        {
+          "name": "test:ruoli-colore",
+          "code": 1,
+          "signal": null
+        },
+        {
+          "name": "test:classi-fantasma",
+          "code": 0,
+          "signal": null
+        },
+        {
+          "name": "test:i18n",
+          "code": 0,
+          "signal": null
+        },
+        {
+          "name": "test:i18n-registro",
+          "code": 1,
+          "signal": null
+        },
+        {
+          "name": "test:e2e-orphans",
+          "code": 0,
+          "signal": null
+        },
+        {
+          "name": "test:suite-groups",
+          "code": 0,
+          "signal": null
+        },
+        {
+          "name": "test:resilience",
+          "code": 0,
+          "signal": null
+        },
+        {
+          "name": "test:plugin-contract",
+          "code": 0,
+          "signal": null
+        },
+        {
+          "name": "test:images-providers",
+          "code": 0,
+          "signal": null
+        },
+        {
+          "name": "test:banco-tempi",
+          "code": 0,
+          "signal": null
+        },
+        {
+          "name": "test:verify-token",
+          "code": 0,
+          "signal": null
+        },
+        {
+          "name": "test:mcp-contract",
+          "code": 0,
+          "signal": null
+        },
+        {
+          "name": "test:mcp-remote",
+          "code": 0,
+          "signal": null
+        },
+        {
+          "name": "test:chiavi-ambiti",
+          "code": 0,
+          "signal": null
+        },
+        {
+          "name": "test:health-senza-db",
+          "code": 0,
+          "signal": null
+        },
+        {
+          "name": "test:catalogo-semina",
+          "code": 0,
+          "signal": null
+        },
+        {
+          "name": "test:miniature-cache",
+          "code": 0,
+          "signal": null
+        },
+        {
+          "name": "test:anteprime-design",
+          "code": 1,
+          "signal": null
+        },
+        {
+          "name": "test:e2e:mcp",
+          "code": 0,
+          "signal": null
+        },
+        {
+          "name": "test:n8n-workflow",
+          "code": 0,
+          "signal": null
+        },
+        {
+          "name": "test:warnings",
+          "code": 0,
+          "signal": null
+        },
+        {
+          "name": "test:budgets",
+          "code": 1,
+          "signal": null
+        },
+        {
+          "name": "test:local-publish",
+          "code": 1,
+          "signal": null
+        },
+        {
+          "name": "test:verifica-deploy",
+          "code": 0,
+          "signal": null
+        },
+        {
+          "name": "test:sintassi-prove",
+          "code": 1,
+          "signal": null
+        },
+        {
+          "name": "test:publish-report",
+          "code": 0,
+          "signal": null
+        },
+        {
+          "name": "test:semaforo",
+          "code": 0,
+          "signal": null
+        }
+      ]
+    },
+    {
+      "file": "release-linux-affected.log",
+      "scope": "correzioni confluite in e237a57c; prove mirate",
+      "bytes": 22963,
+      "sha256": "31fc5802df90789b1ec8b87eae794777aa551413917abfe35296943115e1da61",
+      "results": [
+        {
+          "check": "node scripts/schema-mappa.mjs --out docs/migratore-194/mappa.json",
+          "code": 0,
+          "signal": null
+        },
+        {
+          "check": "npm run test:anteprime-design",
+          "code": 0,
+          "signal": null
+        },
+        {
+          "check": "npm run test:local-publish",
+          "code": 0,
+          "signal": null
+        },
+        {
+          "check": "npm run test:i18n",
+          "code": 0,
+          "signal": null
+        },
+        {
+          "check": "npm run test:i18n-registro",
+          "code": 0,
+          "signal": null
+        },
+        {
+          "check": "npm run test:lavori-pubblici",
+          "code": 0,
+          "signal": null
+        },
+        {
+          "check": "npm run test:ruoli-colore",
+          "code": 0,
+          "signal": null
+        },
+        {
+          "check": "npm run test:sintassi-prove",
+          "code": 0,
+          "signal": null
+        },
+        {
+          "check": "npm run lint",
+          "code": 0,
+          "signal": null
+        }
+      ]
+    },
+    {
+      "file": "release-linux-final.log",
+      "scope": "05a068c9; prima build e browser, contiene fallimenti poi corretti",
+      "bytes": 127218,
+      "sha256": "d60ac8cba15d898bb2f852a17ed47a1d8ecc559421d2d12a96758a2bce8e2131",
+      "results": [
+        {
+          "check": "run typecheck",
+          "code": 0,
+          "signal": null
+        },
+        {
+          "check": "run staging -- --build-only",
+          "code": 0,
+          "signal": null
+        },
+        {
+          "check": "run test:budgets",
+          "code": 1,
+          "signal": null
+        },
+        {
+          "check": "run test:roadmap-consistency",
+          "code": 1,
+          "signal": null
+        },
+        {
+          "file": "smoke-demo-limitata.mjs",
+          "code": 0,
+          "signal": null
+        },
+        {
+          "file": "smoke-six-workflows.mjs",
+          "code": 0,
+          "signal": null
+        },
+        {
+          "file": "smoke-campaign-updates.mjs",
+          "code": 0,
+          "signal": null
+        },
+        {
+          "file": "smoke-review-receipts.mjs",
+          "code": 0,
+          "signal": null
+        },
+        {
+          "file": "smoke-command-palette.mjs",
+          "code": 0,
+          "signal": null
+        },
+        {
+          "file": "smoke-text-selection.mjs",
+          "code": 1,
+          "signal": null
+        },
+        {
+          "file": "test-dock.mjs",
+          "code": 0,
+          "signal": null
+        },
+        {
+          "file": "smoke-sync-reverts.mjs",
+          "code": 1,
+          "signal": null
+        },
+        {
+          "file": "smoke-i18n-estratti.mjs",
+          "code": 1,
+          "signal": null
+        },
+        {
+          "file": "smoke-diagramma-testo.mjs",
+          "code": 0,
+          "signal": null
+        },
+        {
+          "file": "smoke-mockup.mjs",
+          "code": 0,
+          "signal": null
+        },
+        {
+          "file": "smoke-animate.mjs",
+          "code": 0,
+          "signal": null
+        },
+        {
+          "file": "smoke-apps.mjs",
+          "code": 0,
+          "signal": null
+        }
+      ]
+    },
+    {
+      "file": "release-linux-repaired-smokes.log",
+      "scope": "collaudi corretti di ce0fbf61, applicazione compilata 05a068c9",
+      "bytes": 11362,
+      "sha256": "4e24aad941d887f03b5cc5f3347bca0bfa3d11e7b72d7a012e0ad02c86e0c883",
+      "results": [
+        {
+          "file": "smoke-text-selection.mjs",
+          "code": 0,
+          "signal": null
+        },
+        {
+          "file": "smoke-sync-reverts.mjs",
+          "code": 0,
+          "signal": null
+        },
+        {
+          "file": "smoke-i18n-estratti.mjs",
+          "code": 0,
+          "signal": null
+        }
+      ]
+    },
+    {
+      "file": "release-linux-last.log",
+      "scope": "402daa51; build, budget e ultime prove mirate",
+      "bytes": 110431,
+      "sha256": "830eea073dedddcad82707a89debae4197681fc19fd82e8bf614d01febd50555",
+      "results": [
+        {
+          "check": "run typecheck",
+          "code": 0,
+          "signal": null
+        },
+        {
+          "check": "run staging -- --build-only",
+          "code": 0,
+          "signal": null
+        },
+        {
+          "check": "run test:budgets",
+          "code": 0,
+          "signal": null
+        },
+        {
+          "check": "run test:roadmap-consistency",
+          "code": 1,
+          "signal": null
+        },
+        {
+          "file": "smoke-six-workflows.mjs",
+          "code": 0,
+          "signal": null
+        },
+        {
+          "file": "smoke-mockup.mjs",
+          "code": 0,
+          "signal": null
+        }
+      ]
+    },
+    {
+      "file": "release-roadmap-final.log",
+      "scope": "402daa51 con date e ricevuta aggiornate; coerenza finale della roadmap",
+      "bytes": 82033,
+      "sha256": "44f9120fdbaa3a2fc9dbe89e16f869c678872e1aee7bef8d404c4358f3cf0cf7",
+      "results": [
+        {
+          "code": 0,
+          "signal": null,
+          "check": "npm run test:roadmap-consistency"
+        }
+      ]
+    }
+  ]
+}

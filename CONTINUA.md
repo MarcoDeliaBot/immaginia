@@ -53,8 +53,13 @@ restano attività distinte da questa conservazione.
 Per il peso dell'editor, 151 testi di pannelli diventano dizionari caricati con
 quei pannelli; i 28 testi del calendario sono nel dizionario del Planner.
 Valori inglesi e chiavi restano gli stessi. Nessun tetto di peso alzato.
-TypeScript, lint e i controlli corretti sono verdi; nuova build e collaudo browser
-sono in corso. La ricevuta delle sei novità distingue le prove per versione.
+TypeScript, lint, build Linux e budget sono verdi; tredici suite browser
+pertinenti sono passate, con lingua italiana esplicita nelle due prove dei vecchi
+bug e pannelli nuovi aperti nella verifica delle traduzioni. Peso finale
+402daa51: 1.688.542 B raw / 518.073 B gzip. La consegna online e il blocco del
+passaggio a www sono in docs/CONSEGNA-7-SETTEMBRE-2026.md; gli esiti per versione
+in docs/verifiche-sei-percorsi-2026-09-07.json. Non è stato eseguito lo staging
+completo di main e non è stata toccata la configurazione del publisher installato.
 
 ## 6 settembre 2026 — rendere riconoscibile il pulsante dei percorsi
 

@@ -15,10 +15,10 @@ da integrare. La PR è una bozza, non un'attestazione di rilascio in produzione.
 
 ## Cosa si può aprire online
 
-L'[anteprima dell'editor](https://immaginia-ih9u3jwjd-marcodeliabots-projects.vercel.app/demo)
-è il deployment del commit `05a068c9`. Vercel lo dichiara **Ready**, ambiente
+L'[anteprima dell'editor](https://immaginia-lx6mk5ld8-marcodeliabots-projects.vercel.app/demo)
+è il deployment del commit `402daa51`. Vercel lo dichiara **Ready**, ambiente
 **Preview**, verificato il 7 settembre; anche lo stato GitHub è `success`.
-Il [riscontro Vercel](https://vercel.com/marcodeliabots-projects/immaginia/FEtmL22TBeVLya8HCHMKwZPy8Pbz)
+Il [riscontro Vercel](https://vercel.com/marcodeliabots-projects/immaginia/Dk46PTbYfUBquJv4eNcFwu4ibz8B)
 lega URL, commit e risultato della compilazione. Può richiedere l'accesso
 all'account Vercel autorizzato.
 
@@ -30,6 +30,12 @@ pagine. Le istruzioni complete e i CSV scaricabili sono nella
 
 Il vecchio indirizzo `127.0.0.1:3317/collaudo` è un banco locale con dati
 simulati. Non è il collegamento della consegna online e non è stato pubblicato.
+
+Controllo del sito principale alle **12:29 UTC del 7 settembre**: `/api/health`
+risponde `status: ok`, ambiente produzione, revisione **`9d222d7adfbf`**.
+La risposta dichiara il database **non verificato**: non è stata chiamata la
+variante che esegue il controllo del database. Conferma che www serve ancora
+una revisione precedente a queste sei novità.
 
 ## Perché il sito principale non è ancora aggiornato da questa consegna
 
@@ -73,11 +79,22 @@ Nessuna credenziale di produzione è stata copiata nel banco.
 - Dopo le correzioni: controlli di anteprime, publisher, traduzioni, registro
   linguistico, lavori pubblici, ruoli dei colori, sintassi delle prove e lint
   tutti passati. Il controllo del publisher include i rifiuti del migratore.
-- Commit `05a068c9`: TypeScript e build Linux passati;
-  JavaScript per aprire l'editor **1.688.542 byte**, **518.074 byte gzip**,
+- Commit `402daa51`: TypeScript, build Linux e controllo completo dei budget passati;
+  JavaScript per aprire l'editor **1.688.542 byte**, **518.073 byte gzip**,
   sotto i tetti esistenti **1.690.000 / 520.000**. Nessun tetto alzato.
-- Il collaudo browser finale e il controllo complessivo dei budget sono in corso;
-  il loro esito verrà riportato qui senza sostituire i limiti delle prove.
+- Tredici suite browser pertinenti passate: demo e PNG, sei percorsi, campagne,
+  ricevute, comandi, selezione del testo, sincronizzazione, dock, traduzioni,
+  diagrammi, mockup, animazioni e App. Le due prove dei vecchi bug impostano ora
+  l'italiano richiesto dai loro selettori; il tour inglese impediva i gesti.
+  La prova delle traduzioni apre davvero i pannelli nuovi e le porte di revisione
+  con dati sintetici. Sul codice finale sono ripetuti sei percorsi e mockup.
+- Il controllo di coerenza della roadmap passa **1.011/1.011** dopo aver riallineato
+  anche la data della scheda HTML. Non è stata eseguita l'intera suite di staging
+  prevista dal rito di pubblicazione su main.
+
+Gli [esiti dei controlli](verifiche-sei-percorsi-2026-09-07.json) conservano anche
+i fallimenti iniziali, le ripetizioni dopo le correzioni e le impronte dei log.
+Non viene trasformata una prima prova fallita in una prova mai fallita.
 
 La roadmap pubblica deriva ora 103 consegne, con i testi mancanti di 19 voci.
 La roadmap completa conserva 110 voci attive e 19 bloccate nella fotografia
