@@ -2,6 +2,12 @@ import { protectServer } from "@/features/auth/utils";
 
 import { ReputazioneClient } from "./reputazione-client";
 
+
+import type { Metadata } from "next";
+
+export const metadata: Metadata = { title: "Reputazione · Immaginia" };
+
+
 export default async function ReputazionePage() {
   await protectServer();
 

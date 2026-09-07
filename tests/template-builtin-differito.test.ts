@@ -57,6 +57,10 @@ const IDS_ATTESI = [
   "18cf1245-12c5-45f1-ba60-898f6691530d",
   "9bb1bc82-cd7d-46c8-a5a2-6dae607fa5b1",
   "505b555e-7481-4618-ad53-1586371aca75",
+  // voce 56 (incarico 137): le tre griglie stampabili — carta, gratis
+  "builtin-griglia-quadretti",
+  "builtin-griglia-puntinata",
+  "builtin-griglia-isometrica",
 ];
 
 // ── 1) [runtime] La prima apertura risolve il catalogo vero, completo, in cache

@@ -3614,7 +3614,8 @@ check(
 // self-hosted. La lista si è allargata per decisione di Marco, non per
 // distrazione: la prova che la difende resta lì.
 check(
-  /OPERAZIONI_CARE = \["generate-image", "remove-bg", "magic-eraser", "trascrivi-audio"\]/.test(quotaPura) &&
+  (quotaPura.match(/OPERAZIONI_CARE = \[([\s\S]*?)\] as const;/)?.[1] ?? "").includes('"outpaint"') &&
+    (quotaPura.match(/OPERAZIONI_CARE = \[([\s\S]*?)\] as const;/)?.[1] ?? "").includes('"segmenta"') &&
     read("tests/quota-ai.test.ts").includes("consumano quota solo le operazioni care"),
   "solo le operazioni care consumano quota, e una prova lo difende",
 );
@@ -4585,7 +4586,6 @@ const CODA_CANONICA = [
   // ── HERO E BANNER WEB (31/7) — le sei voci che restano della specifica in
   // venticinque sezioni. La categoria e i cinque preset sono consegnati dalla
   // rel. 76; queste sono il resto, ognuna col suo confine in ROADMAP.md.
-  { voce: 11, nome: "hero: coppia responsive", stato: "coppia desktop+mobile collegata", pubblica: "coppia desktop e telefono collegata" },
   { voce: 12, nome: "hero: AI a livelli", stato: "generazione AI con i livelli separati", pubblica: "hero generata dall'AI con i testi che restano modificabili" },
   { voce: 15, nome: "hero: modelli", stato: "Hero: modelli professionali", pubblica: "odelli pronti per le hero" },
   // Segnalata da Marco il 2/8 con la repo LongCat-Video. Il modello non si
@@ -4705,7 +4705,6 @@ const CODA_CANONICA = [
   // — alcune vivevano solo in un commento nel codice, che per lui non esiste.
   // ⚠️ Nessuna e' nuova: le aveva gia' chieste, e nessuno le aveva registrate.
   { voce: 68, nome: "il gemello si verifica da solo", stato: "Il gemello si verifica senza aprire il browser", pubblica: null },
-  { voce: 64, nome: "l'OCR riconosce il font", stato: "OCR riconosce anche il font originale", pubblica: null },
   { voce: 69, nome: "il bilancio previsionale", stato: "Il bilancio previsionale copre i primi dodici mesi", pubblica: null },
   { voce: 71, nome: "il video si pubblica sulle reti", stato: "Il video si pubblica direttamente sulle reti", pubblica: null },
   { voce: 72, nome: "la fustella 3D", stato: "La fustella 3D si progetta e si stampa", pubblica: null },
@@ -4747,8 +4746,6 @@ const CODA_CANONICA = [
   // aspettano lui: quelle non passano da qui, ed e' giusto cosi' — questo elenco
   // sorveglia la coda del lavoro MIO. Tenercela avrebbe obbligato la tabella
   // «Miei» a ospitare per sempre una voce su cui non posso muovere un dito.
-  { voce: 82, nome: "la dashboard pesa il doppio dell'editor", stato: "La dashboard pesa il doppio", pubblica: null }, // ⚠️ frase SENZA apostrofo: in STATO.html si scrive `dell&apos;editor`, e un `includes` letterale non lo trova,
-  { voce: 79, nome: "il cestino si svuota dopo 60 giorni", stato: "Il cestino si svuota da solo dopo 60 giorni", pubblica: "cestino si svuota da solo dopo 60 giorni" },
   // 11/8: sette richieste di Marco verificate sul checkout Linux. Restano
   // interne finche' non sono consegnate: un audit non diventa una promessa.
   { voce: 109, nome: "salvataggio visibile su Google Drive", stato: "Salvataggio visibile su Google Drive", pubblica: null },
@@ -4796,24 +4793,16 @@ const CODA_CANONICA = [
   // ⚠️ `pubblica: null` NON e' una dimenticanza: sono PROPOSTE mie, non
   // richieste sue. Prometterle su www.immaginia.com e' una sua decisione.
   { voce: 112, nome: "ritocco del ritratto ed effetti cartone", stato: "Ritocco del ritratto ed effetti cartone", pubblica: null },
-  { voce: 113, nome: "il pennello dice cosa vuole, non solo dove", stato: "Il pennello dice cosa vuole, non solo dove", pubblica: null },
 
   { voce: 142, nome: "template community e contributori", stato: "Template professionali, community e contributori", pubblica: null },
-  { voce: 144, nome: "sei difetti navigazione e scrittura editor", stato: "Sei difetti di navigazione e scrittura", pubblica: null },
   { voce: 148, nome: "magic start", stato: "Magic Start", pubblica: null },
   { voce: 149, nome: "style e remix", stato: "Style/Remix", pubblica: null },
-  { voce: 150, nome: "memories", stato: "Memories", pubblica: null },
   { voce: 151, nome: "collaborative book", stato: "Collaborative Book", pubblica: null },
-  { voce: 152, nome: "riflusso intelligente del formato", stato: "Riflusso intelligente del formato", pubblica: null },
-  { voce: 153, nome: "ai canvas", stato: "AI canvas", pubblica: null },
-  { voce: 154, nome: "tabelle professionali", stato: "Tabelle professionali", pubblica: null },
   { voce: 155, nome: "strumenti creativi strutturali", stato: "Strumenti creativi strutturali", pubblica: null },
-  { voce: 156, nome: "traduzione completa delle immagini", stato: "Traduzione completa delle immagini", pubblica: null },
   // 16/8: quattro richieste dirette di Marco. `pubblica: null` per tutte e
   // quattro, e non e' una dimenticanza: sono arrivate oggi, nessuna ha ancora
   // un perimetro provato, e la 157 e' una RIDUZIONE di privilegio — annunciare
   // su www.immaginia.com chi entra nel pannello non aiuta nessuno.
-  { voce: 160, nome: "importare un audio", stato: "Importare un audio", pubblica: null },
   // 17/8: quattro DECISIONI di Marco registrate come voci. `pubblica` non e'
   // null per tre di esse, e la scelta e' ragionata voce per voce invece che in
   // blocco: la 162 (quanto si puo' generare), la 163 (che cosa succede se ti
@@ -4832,7 +4821,6 @@ const CODA_CANONICA = [
   // nella prima riga: il titolo si sposta insieme al testo, non dopo.
   { voce: 162, nome: "i numeri dei limiti AI", stato: "Tetto mensile, tetto giornaliero e anti-raffica", pubblica: "Quante immagini puoi generare ogni mese" },
   { voce: 163, nome: "ruoli e moderazione dei contenuti pubblici", stato: "Revisore e moderatore, con appello e registro", pubblica: "Se togliamo un contenuto, ti diciamo perché" },
-  { voce: 164, nome: "dal progetto al template alla comunita'", stato: "Dal progetto al template, dal template alla comunit&agrave;", pubblica: "Trasformare un tuo progetto in un modello per tutti" },
   // 17/8 sera, voce 165 (Marco: «il punto interrogativo si toglie, è deciso»):
   // il sorpasso sull'audio. NON SI APRE prima che la 160 sia chiusa e
   // pubblicata — una funzione da fenomeno sopra un audio che sparisce alla
@@ -4870,6 +4858,19 @@ const CODA_CANONICA = [
   { voce: 246, nome: "censimento app e integrazioni", stato: "Il censimento delle app: cosa esiste gratis e come entra da noi", pubblica: null },
   { voce: 248, nome: "condivisione editabile o vista", stato: "Condivisione: solo vista o editabile, lo decide chi condivide", pubblica: null },
   { voce: 254, nome: "espandi immagine", stato: "Espandi immagine: dalla vetrina al vero", pubblica: null },
+  // 5/9: registrata dalla misura del 184 (viveva solo nella scheda del
+  // cervello 1). BLOCCATA sulla decisione DPI: 96 ovunque, 300 nel contesto
+  // stampa, o DPI nel documento (migrazione). Il motore delle unità esiste (267).
+  // 10/9: la pagina dell'onestà (idea di Marco dalla pagina del progetto Pi).
+  // Le RIGHE pubbliche le approva Marco prima della pubblicazione: ogni riga
+  // è una promessa che entra nel registro e si tiene.
+  // 10/9: Genera da schizzo (sketch-to-image). Parte A consegnata (rotta con
+  // guardie nell'ordine esatto + UI nel menù AI), Parte B (collegamento fal
+  // reale) aspetta che Marco scelga il modello e il costo.
+  { voce: 295, nome: "genera da schizzo", stato: "Genera da schizzo", pubblica: null },
+  { voce: 296, nome: "importare template da elementor e altre sorgenti", stato: "Importare template da Elementor e altre sorgenti", pubblica: null },
+  { voce: 294, nome: "la pagina dell'onestà", stato: "La pagina dell'onestà: cosa non abbiamo costruito", pubblica: null },
+  { voce: 288, nome: "formati personalizzati in centimetri", stato: "Formati personalizzati anche in centimetri", pubblica: null },
   { voce: 255, nome: "sezione app nel registro", stato: "La sezione App entra nel registro", pubblica: null },
 
   { voce: 257, nome: "voce narrante italiana tts", stato: "Voce narrante italiana (TTS) a crediti", pubblica: null },
@@ -4890,15 +4891,16 @@ const CODA_CANONICA = [
   { voce: 276, nome: "export psd solo pro corona", stato: "Export PSD solo PRO, con la corona", pubblica: null },
   // 30/8: le composizioni di testo a piu' livelli volute da Marco (mini-loghi,
   // titoli composti) — costruite dall'Admin, applicate nel pannello Testo.
-  { voce: 277, nome: "composizioni testo multilivello", stato: "Composizioni di testo a più livelli: mini-loghi e titoli composti", pubblica: null },
   { voce: 278, nome: "musica riga viva barra progresso", stato: "Musica: la riga in ascolto si vede, e la barra di progresso comanda il brano", pubblica: null },
   // 2/9: i quattro tetti alzati la notte dell'1/9 senza voce — la correzione
   // ordinata da Marco («PUNTO 4 SÌ»): misura vera, formato giusto, discesa promessa.
   { voce: 292, nome: "tetti alzati senza voce correzione", stato: "I quattro tetti alzati senza voce: la correzione e la discesa", pubblica: null },
+  // 2/9: la corona Pro sugli oggetti — la tranche 3 della 248 staccata in voce
+  // propria: macchinario che tocca l'editor di tutti, merita la sua corsa.
+  { voce: 293, nome: "corona pro sugli oggetti", stato: "La corona Pro sugli oggetti: bandierina Pro per contenuto e migrazione dei dati esistenti", pubblica: null },
   // ── 22/8, notte: sette voci MISURATE e non riparate dai tre cantieri in
   // parallelo. Tutte `pubblica: null`: sono difetti di contrasto e debiti di
   // nome, non promesse a chi usa Immaginia.
-  { voce: 199, nome: "la carta del marketing non si spegne di notte", stato: "La carta delle pagine pubbliche resta chiara anche di notte", pubblica: null },
   { voce: 200, nome: "il testo di Continua sparisce sull hover", stato: "Il pulsante «Continua» si cancella sotto il mouse", pubblica: null },
   { voce: 201, nome: "l intestazione del pannello d aiuto e cieca al tema", stato: "L'intestazione del pannello d'aiuto non segue il tema", pubblica: null },
 ];
@@ -5359,6 +5361,39 @@ for (const voce of CODA_CANONICA) {
 // quella coda sta promettendo il passato. La frase e' scelta corta e propria
 // della voce — non una parola comune che apparirebbe per caso.
 const CHIUSE = [
+  // ── 6/9 (2): tre voci con criterio oggettivo VERDE su main dopo le
+  // fusioni -BIS (riflusso, traduzione immagini, AI canvas).
+  { nome: "riflusso formato (6/9)", frase: "Riflusso intelligente del formato" },
+  { nome: "traduzione immagini (6/9)", frase: "Traduzione completa delle immagini" },
+  { nome: "ai canvas (6/9)", frase: "AI canvas" },
+
+  // ── 6/9: tre voci con criterio oggettivo VERDE e codice in main —
+  // chiuse dopo la misura del Cantiere sul giro 300-327.
+  { nome: "ocr riconosce il font (6/9)", frase: "OCR riconosce anche il font originale" },
+  { nome: "pennello con intento (6/9)", frase: "Il pennello dice cosa vuole, non solo dove" },
+  { nome: "memories raccolte private (6/9)", frase: "modello-raccolte.ts è montato in memories/page.tsx" },
+
+  // ── 5/9: la 144 era fatta per intero, la tavola PRESE la teneva aperta
+  // per inerzia — segnale del 183, chiusa da ZCode con verifica sui file.
+  { nome: "sei difetti editor (5/9)", frase: "Sei difetti di navigazione e scrittura" },
+
+  // ── 5/9: tre voci vive su main che il registro diceva non iniziate —
+  // censite sul ponte da Claude Code, verificate e chiuse da ZCode.
+  { nome: "tabelle professionali (5/9)", frase: "Tabelle professionali" },
+  { nome: "importare un audio (5/9)", frase: "Importare un audio" },
+  { nome: "dal progetto al template (5/9)", frase: "Trasformare un tuo progetto in un modello per tutti" },
+
+  // ── 4/9: il cestino (79) era tutto su main dal 7-8/8, con prova a fuoco
+  // del 28/8 sul ramo Neon.ricevuta nella riga d'indice; resta CRON_SECRET a Marco.
+  { nome: "cestino 60 giorni (4/9)", frase: "PROVA A FUOCO del 28/8 sul ramo Neon" },
+
+  // ── 4/9: quattro consegne degli incarichi del box Linux, verificate e fuse
+  // da ZCode (98, 82, 97, 86) — ricevute complete nelle righe d'indice di ROADMAP.
+  { nome: "hero coppia desktop telefono (4/9)", frase: "coppia desktop+mobile collegata" },
+  { nome: "dashboard primo carico scarica al clic (4/9)", frase: "La dashboard pesa il doppio" },
+  { nome: "marketing sempre chiaro strada b (4/9)", frase: "La carta delle pagine pubbliche resta chiara anche di notte" },
+  { nome: "composizioni peso ombra bordo (4/9)", frase: "Composizioni di testo a più livelli: mini-loghi e titoli composti" },
+
   // ── 29/8: 191 (miniature, causa SVG del seed originale) e 219 (PR chiuse,
   // riverificate con gh) — consegna della gemella, verifica ZCode.
   { nome: "miniature dei template rotte (29/8)", frase: "Le miniature dei template non si vedono" },
@@ -6654,7 +6689,7 @@ check(
 // ferma (quella del 31/7 conta i file, non le righe).
 const rottaMcp = read("src/app/api/[[...route]]/mcp.ts");
 check(
-  rottaMcp.includes("consumeRateLimit(`mcp:create:") && rottaMcp.includes('"Retry-After"'),
+  rottaMcp.includes("consumeRateLimitCondiviso(`mcp:create:") && rottaMcp.includes('"Retry-After"'),
   "creare progetti col token ha un tetto orario, e dice quando riprovare",
 );
 // IL PROPRIETARIO NON SI SCEGLIE: niente `ownerEmail` nel corpo. Chi crea per

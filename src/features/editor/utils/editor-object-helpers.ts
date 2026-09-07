@@ -16,10 +16,10 @@ export function setupRotationControl() {
   if (__rotationReady || typeof window === "undefined") return;
   __rotationReady = true;
 
-  (fabric.Object.prototype as any).snapAngle = 15;
-  (fabric.Object.prototype as any).snapThreshold = 8;
+  fabric.Object.prototype.snapAngle = 15;
+  fabric.Object.prototype.snapThreshold = 8;
 
-  const mtr = (fabric.Object.prototype.controls as any)?.mtr;
+  const mtr = fabric.Object.prototype.controls?.mtr;
   if (!mtr) return;
 
   // ── ROTELLINA ALL'ANGOLO IN ALTO A DESTRA (29/7, Marco: «non posso ruotare
@@ -143,10 +143,10 @@ export const getStyledLineColor = (group: fabric.Group): string | null => {
 // Ricostruisce la catena filtri di un'immagine: preset + regolazioni live.
 // Persistenza gratis: Fabric serializza `filters` da solo nel JSON.
 export const costruisciCatenaFiltri = (image: fabric.Image) => {
-  const name = (image as any).filterName as string | undefined;
+  const name = image.filterName;
   const adj: ImageAdjust = {
     ...DEFAULT_ADJUST,
-    ...(((image as any).adjust as ImageAdjust) ?? {}),
+    ...(image.adjust ?? {}),
   };
 
   const filters: fabric.IBaseFilter[] = [];
@@ -156,7 +156,7 @@ export const costruisciCatenaFiltri = (image: fabric.Image) => {
     else if (preset) filters.push(preset);
   }
 
-  const F = fabric.Image.filters as any;
+  const F = fabric.Image.filters;
   if (adj.brightness) filters.push(new F.Brightness({ brightness: adj.brightness }));
   if (adj.contrast) filters.push(new F.Contrast({ contrast: adj.contrast }));
   if (adj.saturation) filters.push(new F.Saturation({ saturation: adj.saturation }));
@@ -165,13 +165,13 @@ export const costruisciCatenaFiltri = (image: fabric.Image) => {
 
   // Effetti V2 (posterize/halftone/dot/glitch, Marco 19/7): in coda alla
   // catena, così lavorano sul risultato di preset+regolazioni
-  const fx = (image as any).fx as { type?: string; amount?: number } | undefined;
+  const fx = image.fx;
   if (fx?.type && fx.type !== "none") {
-    const fxFilter = makeFxFilter(fx.type as any, fx.amount ?? 5);
+    const fxFilter = makeFxFilter(fx.type, fx.amount ?? 5);
     if (fxFilter) filters.push(fxFilter);
   }
 
-  image.filters = filters as any;
+  image.filters = filters;
   // ⚠️ NIENTE applyFilters qui (voce 95): la matematica dei filtri gira FUORI dal
   // thread. Chi vuole il risultato SINCRONO usa `rebuildImageFilters` qui sotto.
 };
@@ -183,3 +183,21 @@ export const rebuildImageFilters = (image: fabric.Image) => {
   costruisciCatenaFiltri(image);
   image.applyFilters();
 };
+
+// ── Marcatori nostri sugli oggetti Fabric (26/7, sesto split) ──
+// Erano letti con asserzioni alla cieca sparse: tre tipi qui valgono più di venti
+// asserzioni là, perché dicono anche *che cosa* significano quei campi.
+export type FilterMark = fabric.Object & { filterName?: string };
+
+/**
+ * Eventi nostri sul canvas. Fabric tipizza solo i suoi, e ogni `fire` di un
+ * evento personalizzato richiedeva un cast: qui l'asserzione è **una**, e
+ * ha un nome che spiega perché serve.
+ */
+export const fireCanvasEvent = (canvas: fabric.Canvas, name: string) => {
+  (canvas.fire as (event: string) => void)(name);
+};
+
+// Il setup del controllo di rotazione va eseguito una volta al caricamento
+// del modulo (è idempotente): lo fa il modulo stesso, al suo import.
+setupRotationControl();

@@ -282,12 +282,6 @@ const app = new Hono()
       if (!id) return c.json({ error: "Unauthorized" }, 401);
       const { projectId } = c.req.valid("param");
 
-      // ── VOCE 272, M1: il freno a raffica ── pubblicare copia il disegno
-      // intero: senza limite, un ciclo impazzito del client (o chi chiama a
-      // mano) moltiplicava le scritture più pesanti del social.
-      const limitePublish = socialMutationLimit("publish", id);
-      if (limitePublish) return c.json(limitePublish, 429);
-
       // MODERAZIONE (31/7, voce 2). Prima di tutto il resto: un account
       // limitato non deve arrivare a scrivere in `public_design`, nemmeno
       // chiamando l'API direttamente.

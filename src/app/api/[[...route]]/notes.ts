@@ -11,6 +11,8 @@ import { z } from "zod";
 import { Hono } from "hono";
 import { and, desc, eq } from "drizzle-orm";
 import { verifyAuth } from "@hono/auth-js";
+import { frenoScrittura } from "@/lib/server/freno-scritture";
+import { getDbTx } from "@/db/drizzle-tx";
 import { zValidator } from "@hono/zod-validator";
 
 import { db } from "@/db/drizzle";
@@ -61,6 +63,9 @@ const app = new Hono()
     async (c) => {
       const auth = c.get("authUser");
       if (!auth.token?.id) return c.json({ error: "Unauthorized" }, 401);
+      // 153: il muro per utente sulle scritture (voce 10) — un umano non lo tocca.
+      const muro = await frenoScrittura("notes", auth.token.id, 60, getDbTx);
+      if (muro) return c.json(muro, 429);
       const { projectId, text } = c.req.valid("json");
       try {
         const data = await db
@@ -108,6 +113,9 @@ const app = new Hono()
     async (c) => {
       const auth = c.get("authUser");
       if (!auth.token?.id) return c.json({ error: "Unauthorized" }, 401);
+      // 153: il muro per utente sulle scritture (voce 10) — un umano non lo tocca.
+      const muro = await frenoScrittura("notes", auth.token.id, 60, getDbTx);
+      if (muro) return c.json(muro, 429);
       const id = c.req.param("id");
       const { text } = c.req.valid("json");
       try {
@@ -128,6 +136,9 @@ const app = new Hono()
   .delete("/:id", verifyAuth(), async (c) => {
     const auth = c.get("authUser");
     if (!auth.token?.id) return c.json({ error: "Unauthorized" }, 401);
+    // 153: il muro per utente sulle scritture (voce 10) — un umano non lo tocca.
+    const muro = await frenoScrittura("notes", auth.token.id, 60, getDbTx);
+    if (muro) return c.json(muro, 429);
     const id = c.req.param("id");
     try {
       const data = await db

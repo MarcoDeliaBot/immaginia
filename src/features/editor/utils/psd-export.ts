@@ -8,6 +8,11 @@
 // ritrova la stessa struttura, non una fotografia piatta.
 //
 // ── IL TESTO È TESTO, DOVE IL FONT LO PERMETTE ──
+// ⚠️ INCARICO 108 — L'OMBRA E IL BORDO DEL TESTO SONO DIVENTATI EFFETTI DI
+// LIVELLO (`layer.effects.dropShadow` / `.stroke`): prima erano «persi e
+// dichiarati», ora viaggiano nel file. La CURVATURA resta perdita dichiarata:
+// Photoshop non ha un effetto equivalente per il testo su tracciato — non si
+// mappa, non si finge.
 // Gli oggetti di testo diventano layer di testo PSD (testo + transform +
 // stile), come vuole la voce — così in Photoshop il testo si ridiscute.
 // ⚠️ Il nome del font viaggia com'è: chi non ha il nostro font installato
@@ -27,7 +32,7 @@
 // maschera coincidono col rettangolo del livello.
 // ─────────────────────────────────────────────────────────────────────────────
 import type { fabric } from "fabric";
-import type { Layer, Psd } from "ag-psd";
+import type { Layer, LayerEffectsInfo, Psd } from "ag-psd";
 
 // Gli stessi tetti dell'import (psd-import.ts): un file che noi stessi non
 // sapremmo aprire non va neanche scritto.
@@ -65,6 +70,16 @@ export interface NodoLivello {
     font: string;
     dimensione: number;
     colore: { r: number; g: number; b: number } | null;
+    /** L'ombra di Fabric (`shadow`), pronta per `effects.dropShadow`. */
+    ombra?: {
+      colore: { r: number; g: number; b: number };
+      opacita: number;
+      distanza: number;
+      angolo: number;
+      size: number;
+    };
+    /** Il bordo di Fabric (`stroke` + `strokeWidth`), per `effects.stroke`. */
+    bordo?: { colore: { r: number; g: number; b: number }; spessore: number };
   };
   /** La maschera del livello (144… la richiede la voce 240): nasce dal
    *  clipPath di Fabric — i pixel che il clip lascia vedere sono bianchi. */
@@ -167,6 +182,40 @@ export const costruisciPsd = (
           ...(n.testo.colore ? { fillColor: n.testo.colore } : {}),
         },
       };
+      // ── EFFETTI DI LIVELLO (voce 29 / incarico 108) ── solo per i testi.
+      // Ombra: distanza = ipotenusa degli scostamenti, angolo = atan2(offsetY,
+      // offsetX) in gradi con la Y del canvas (verso il basso) — la coppia
+      // distanza/angolo è fissata dalla prova e ricomporta gli stessi scostamenti.
+      if (n.testo.ombra || n.testo.bordo) {
+        const effetti: LayerEffectsInfo = {};
+        if (n.testo.ombra) {
+          effetti.dropShadow = [
+            {
+              enabled: true,
+              present: true,
+              color: { ...n.testo.ombra.colore },
+              opacity: n.testo.ombra.opacita,
+              distance: { units: "Pixels", value: n.testo.ombra.distanza },
+              angle: n.testo.ombra.angolo,
+              size: { units: "Pixels", value: n.testo.ombra.size },
+              useGlobalLight: false,
+            },
+          ];
+        }
+        if (n.testo.bordo) {
+          effetti.stroke = [
+            {
+              enabled: true,
+              present: true,
+              position: "outside",
+              fillType: "color",
+              color: { ...n.testo.bordo.colore },
+              size: { units: "Pixels", value: n.testo.bordo.spessore },
+            },
+          ];
+        }
+        layer.effects = effetti;
+      }
     }
     return layer;
   });
@@ -203,6 +252,51 @@ type OggettoTesto = {
   fontFamily?: unknown;
   fontSize?: unknown;
   fill?: unknown;
+  shadow?: unknown;
+  stroke?: unknown;
+  strokeWidth?: unknown;
+};
+
+/** L'ombra di Fabric (colore rgba/hex, blur, offset) in effetti PSD:
+ *  distanza = ipotenusa(offsetX, offsetY), angolo = atan2(offsetY, offsetX)
+ *  in gradi (Y del canvas verso il basso). Assente = nessuna ombra. */
+type OmbraPsd = NonNullable<NonNullable<NodoLivello["testo"]>["ombra"]>;
+type BordoPsd = NonNullable<NonNullable<NodoLivello["testo"]>["bordo"]>;
+
+export const ombraDi = (shadow: unknown): OmbraPsd | undefined => {
+  if (!shadow || typeof shadow !== "object") return undefined;
+  const s = shadow as { color?: unknown; blur?: unknown; offsetX?: unknown; offsetY?: unknown };
+  const ox = typeof s.offsetX === "number" && Number.isFinite(s.offsetX) ? s.offsetX : 0;
+  const oy = typeof s.offsetY === "number" && Number.isFinite(s.offsetY) ? s.offsetY : 0;
+  const coloreByte = coloreBytes(typeof s.color === "string" ? s.color : "");
+  if (!coloreByte) return undefined;
+  let opacita = 1;
+  const rgba = /rgba\(([^)]+)\)/i.exec(typeof s.color === "string" ? s.color : "");
+  if (rgba) {
+    const parti = rgba[1].split(",").map((x) => parseFloat(x));
+    if (parti.length === 4 && Number.isFinite(parti[3])) opacita = Math.max(0, Math.min(1, parti[3]));
+  }
+  const blur = typeof s.blur === "number" && Number.isFinite(s.blur) ? s.blur : 0;
+  return {
+    colore: coloreByte,
+    opacita,
+    distanza: Math.round(Math.hypot(ox, oy) * 100) / 100,
+    angolo: Math.round((Math.atan2(oy, ox) * 180) / Math.PI * 100) / 100,
+    size: blur,
+  };
+};
+
+/** Il bordo di Fabric (stroke + strokeWidth) in effetti PSD. */
+export const bordoDi = (
+  stroke: unknown,
+  strokeWidth: unknown,
+): BordoPsd | undefined => {
+  if (typeof stroke !== "string" || !stroke) return undefined;
+  const spessore = typeof strokeWidth === "number" && Number.isFinite(strokeWidth) ? strokeWidth : 0;
+  if (spessore <= 0) return undefined;
+  const colore = coloreBytes(stroke);
+  if (!colore) return undefined;
+  return { colore, spessore };
 };
 
 /** Il descrittore di testo di un oggetto, se è un testo. */
@@ -216,6 +310,8 @@ export const testoDi = (
     font: typeof t.fontFamily === "string" ? t.fontFamily : "Inter",
     dimensione: typeof t.fontSize === "number" && Number.isFinite(t.fontSize) ? t.fontSize : 48,
     colore: coloreBytes(t.fill),
+    ombra: ombraDi(t.shadow),
+    bordo: bordoDi(t.stroke, t.strokeWidth),
   };
 };
 

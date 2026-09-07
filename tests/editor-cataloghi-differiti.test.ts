@@ -74,10 +74,13 @@ test("[struttura] JSON_KEYS vive in un modulo puro di sole chiavi", async () => 
   // prima che la forma del testo lo allargasse. Senza, togliendo la forma dopo
   // un salvataggio il riquadro resterebbe largo per sempre, e la scritta non
   // tornerebbe mai sulle sue righe.
+  // 61 dal 4/9 (voce 293, incarico 114): `immaginiaPro` — la bandierina dei
+  // contenuti nati da un template Pro (tranche 0): senza, un oggetto Pro
+  // riaperto perde il vincolo e un free lo muove (misura della lettera 114).
   // ⚠️ Questo numero è una TRAPPOLA VOLUTA: aggiungere una chiave deve
   // costringere qualcuno a scrivere perché. Alzarlo senza la riga di sopra
   // sarebbe zittire il controllo invece di rispondergli.
-  assert.equal(mod.JSON_KEYS.length, 60, "conteggio chiavi di serializzazione inatteso");
+  assert.equal(mod.JSON_KEYS.length, 61, "conteggio chiavi di serializzazione inatteso");
   assert.equal(new Set(mod.JSON_KEYS).size, mod.JSON_KEYS.length, "chiavi duplicate");
   for (const k of ["objectId", "adjust", "textShape", "textTexture", "textMesh", "barcodeConfig", "diagramShape", "baseFontSize", "fitFontSize", "isWatermark", "watermarkKind", "chartOptions", "tabella"]) {
     assert.ok(mod.JSON_KEYS.includes(k), `manca la chiave ${k}`);

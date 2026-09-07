@@ -3,6 +3,7 @@ import { useMutation } from "@tanstack/react-query";
 
 import { client } from "@/lib/hono";
 import { t } from "@/lib/i18n";
+import { apriAppello } from "../appello-form";
 
 // SOCIAL S1 — pubblica/ritira lo SNAPSHOT pubblico di un progetto.
 // Pubblicare è idempotente (upsert): ripubblichi per aggiornare la vetrina.
@@ -38,7 +39,12 @@ export const usePublishDesign = () => {
       // era stato limitato leggeva «Pubblicazione non riuscita»: cioè un guasto.
       // Un blocco che non si spiega viene letto come un difetto del sito, e la
       // persona riprova invece di scrivere a Supporto.
-      else if (e.message === "account-limitato") toast.error(t("social.limited"));
+      else if (e.message === "account-limitato")
+        toast.error(t("social.limited"), {
+          // 130: dal 403 nudo al gesto: il toast apre il modulo d"appello
+          description: t("moderazione.appello.titolo"),
+          action: { label: t("moderazione.appello.action"), onClick: apriAppello },
+        });
       else toast.error(t("social.publish.failed"));
     },
   });

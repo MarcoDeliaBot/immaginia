@@ -9,6 +9,7 @@
 import { sql } from "drizzle-orm";
 
 import { db } from "@/db/drizzle";
+import { rowsOf } from "@/lib/server/sql-rows";
 
 import { invalidaAnteprimeDesign } from "./anteprima-design-cache";
 
@@ -24,13 +25,22 @@ export const ritiraPubblicazione = async (
   projectId: string,
   userId: string,
 ): Promise<{ anteprimeInvalidate: boolean }> => {
+  // 124: gli id degli snapshot ritirati servono al purge dell'edge
+  // (d/<id>/og-image): si leggono PRIMA della DELETE, che altrimenti se li
+  // porta via.
+  const pubblicati = rowsOf(
+    await db.execute(sql`
+      SELECT "id" FROM "public_design"
+      WHERE "projectId" = ${projectId} AND "userId" = ${userId}
+    `), 
+  ).map((riga) => String(riga.id));
   await db.execute(sql`
     DELETE FROM "public_design"
     WHERE "projectId" = ${projectId} AND "userId" = ${userId}
   `);
   let anteprimeInvalidate = true;
   try {
-    invalidaAnteprimeDesign();
+    invalidaAnteprimeDesign(pubblicati);
   } catch (errore) {
     anteprimeInvalidate = false;
     console.error(

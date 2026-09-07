@@ -1,4 +1,6 @@
 import { fabric } from "fabric";
+
+import { siScalaInProporzione } from "@/features/editor/utils/scala-regola";
 import type { MutableRefObject } from "react";
 
 import { applyLockProps } from "@/features/editor/utils/lock";
@@ -106,7 +108,7 @@ export const makeGuidaBleed = (
   });
   // La scelta negativa è l'unica che vale la pena serializzare (come fa
   // setShowInExport): fuori dall'export è il suo mestiere, voce 267.
-  (rect as unknown as { showInExport: boolean }).showInExport = false;
+  rect.showInExport = false;
   return rect;
 };
 
@@ -380,11 +382,11 @@ export const initGridGuides = (
   const rot = { active: false, angle: 0, x: 0, y: 0 };
   // misure di distanza correnti (#153) — riferimento vivo esposto per i test
   const meas: Measure[] = [];
-  (canvas as any).__measures = meas;
+  canvas.__measures = meas;
   // badge con la POSIZIONE della guida mentre la trascini (Marco 19/7):
   // coordinate del foglio, come i righelli (0 = bordo alto/sinistro).
   const guideBadge = { active: false, x: 0, y: 0, label: "" };
-  (canvas as any).__guideBadge = guideBadge;
+  canvas.__guideBadge = guideBadge;
 
   /** Vicino più prossimo per ciascun lato del target (fallback: bordi foglio). */
   const findNeighbors = (t: fabric.Object, ws: fabric.Object) => {
@@ -663,7 +665,7 @@ export const initGridGuides = (
     if (isGuide(t)) {
       const wr = wsRect(ws);
       const c = t.getCenterPoint();
-      const p = (e as any).pointer;
+      const p = e.pointer;
       if (guideOrientation(t) === "v") {
         guideBadge.label = String(Math.round(c.x - wr.left));
         guideBadge.x = c.x;
@@ -875,7 +877,7 @@ export const initGridGuides = (
     const angle = ((t.angle ?? 0) % 360 + 360) % 360;
     if (angle > 0.5 && angle < 359.5) return; // oggetto ruotato: niente snap, vedi nota sopra
 
-    const corner = (e as any).transform?.corner ?? "";
+    const corner = e.transform?.corner ?? "";
     const movesLeft = corner === "tl" || corner === "bl" || corner === "ml";
     const movesRight = corner === "tr" || corner === "br" || corner === "mr";
     const movesTop = corner === "tl" || corner === "tr" || corner === "mt";
@@ -953,6 +955,22 @@ export const initGridGuides = (
     const bestTop = movesTop ? closest(hT, br.top) : null;
     const bestBottom = movesBottom ? closest(hT, br.top + br.height) : null;
 
+    // ── LA PROPORZIONE DEL GESTO (Marco: «gli elementi si deformano quando
+    // li ingrandisci») ── Un gesto d'ANGOLO con uniformScaling attivo (lo
+    // Shift la libera) e le maniglie laterali di una FOTO (regola Photoshop
+    // 2019, `scala-proporzionale.ts`) tengono scaleX e scaleY uguali. Se lo
+    // snap correggesse un solo asse, ogni scatto su una linea spezzava la
+    // proporzione: era la deformazione vista da Marco. Su un gesto
+    // proporzionale lo snap sceglie UN fattore e le due scale lo seguono
+    // insieme; i lati delle forme restano liberi come dichiarato.
+    const diagonale = (movesLeft || movesRight) && (movesTop || movesBottom);
+    const shiftLibera = Boolean(
+      ev && canvas.uniScaleKey && (ev as unknown as Record<string, boolean>)[canvas.uniScaleKey],
+    );
+    const gestoProporzionale =
+      (diagonale && Boolean(canvas.uniformScaling) && !shiftLibera) ||
+      (!diagonale && siScalaInProporzione(t) && !shiftLibera);
+
     // Applica lo scatto su un asse: il bordo mobile si allinea al
     // bersaglio, quello opposto (l'angolo di ancoraggio di Fabric) resta
     // fermo — la dimensione cambia di conseguenza, e con lei scaleX/Y.
@@ -964,23 +982,52 @@ export const initGridGuides = (
       posProp: "left" | "top",
     ) => {
       if (!best) return;
-      const curSize = (br as any)[sizeProp];
+      const curSize = br[sizeProp];
       if (!(curSize > 0)) return;
       const delta = edgeIsStart ? -best.d : best.d;
       const newSize = curSize + delta;
       if (newSize <= 2) return; // guardia: mai schiacciare a ~0 o negativo
       const factor = newSize / curSize;
-      const curScale = (t as any)[scaleProp] || 1;
-      t.set({ [scaleProp]: curScale * factor } as any);
+      const curScale = t[scaleProp] || 1;
+      t.set({ [scaleProp]: curScale * factor });
       if (edgeIsStart) {
-        t.set({ [posProp]: ((t as any)[posProp] ?? 0) + best.d } as any);
+        t.set({ [posProp]: (t[posProp] ?? 0) + best.d });
       }
     };
 
-    if (movesLeft) applyAxis(bestLeft, true, "width", "scaleX", "left");
-    else if (movesRight) applyAxis(bestRight, false, "width", "scaleX", "left");
-    if (movesTop) applyAxis(bestTop, true, "height", "scaleY", "top");
-    else if (movesBottom) applyAxis(bestBottom, false, "height", "scaleY", "top");
+    if (gestoProporzionale) {
+      // UN fattore, due scale: vince lo scatto piu' vicino, l'altro asse lo
+      // segue (il rapporto resta quello del gesto, l'oggetto non si deforma).
+      const bestX = bestLeft ?? bestRight;
+      const bestY = bestTop ?? bestBottom;
+      const best =
+        !bestX ? bestY : !bestY ? bestX
+        : Math.abs(bestX.d) <= Math.abs(bestY.d) ? bestX : bestY;
+      if (best) {
+        const orizzontale = best === bestX;
+        const curSize = orizzontale ? br.width : br.height;
+        if (curSize > 0) {
+          const edgeIsStart = best === bestLeft || best === bestTop;
+          const delta = edgeIsStart ? -best.d : best.d;
+          const newSize = curSize + delta;
+          if (newSize > 2) {
+            // guardia: mai schiacciare a ~0 o negativo
+            const factor = newSize / curSize;
+            t.set({ scaleX: (t.scaleX ?? 1) * factor, scaleY: (t.scaleY ?? 1) * factor });
+            if (edgeIsStart) {
+              if (orizzontale) t.set({ left: (t.left ?? 0) + best.d });
+              else t.set({ top: (t.top ?? 0) + best.d });
+            }
+            t.setCoords();
+          }
+        }
+      }
+    } else {
+      if (movesLeft) applyAxis(bestLeft, true, "width", "scaleX", "left");
+      else if (movesRight) applyAxis(bestRight, false, "width", "scaleX", "left");
+      if (movesTop) applyAxis(bestTop, true, "height", "scaleY", "top");
+      else if (movesBottom) applyAxis(bestBottom, false, "height", "scaleY", "top");
+    }
 
     if (movesLeft || movesRight || movesTop || movesBottom) t.setCoords();
 
@@ -1014,11 +1061,11 @@ export const initGridGuides = (
     const t = e.target;
     if (!t) return;
     const me = e.e as MouseEvent | undefined;
-    (t as any).snapAngle = me?.shiftKey ? 0 : 15;
+    t.snapAngle = me?.shiftKey ? 0 : 15;
 
     rot.active = true;
     rot.angle = Math.round(t.angle ?? 0);
-    const p = (e as any).pointer;
+    const p = e.pointer;
     if (p) {
       rot.x = p.x;
       rot.y = p.y;
@@ -1046,13 +1093,13 @@ export const initGridGuides = (
     // trascinabile una guida appena deserializzata.
     if (isGuide(t)) applyGuideProps(t, opts.getGuidesLocked());
     // ri-applica il blocco dopo load JSON / undo / redo / paste
-    if ((t as any).locked) applyLockProps(t, true);
+    if (t.locked) applyLockProps(t, true);
     // ri-applica la curva del testo (il path non sempre sopravvive al JSON)
     if (
-      (t as any).curve &&
+      t.curve &&
       (t.type === "textbox" || t.type === "text" || t.type === "i-text")
     ) {
-      applyCurve(t, Number((t as any).curve) || 0);
+      applyCurve(t, Number(t.curve) || 0);
     }
     if (!raiseQueued) {
       raiseQueued = true;

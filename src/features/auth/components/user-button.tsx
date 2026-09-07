@@ -2,7 +2,8 @@
 
 import { useSession, signOut } from "next-auth/react";
 import { useQuery } from "@tanstack/react-query";
-import { CreditCard, Crown, History, Loader, LogOut, ShieldCheck, UserRound } from "lucide-react";
+import {CreditCard, History, Loader, LogOut, ShieldCheck, UserRound} from "lucide-react";
+import { SegnoPro } from "@/components/segno-pro";
 
 import { 
   Avatar, 
@@ -97,7 +98,7 @@ export const UserButton = ({ extra }: { extra?: React.ReactNode }) => {
         {!shouldBlock && !isLoading && (
           <div className="absolute -top-1 -left-1 z-10 flex items-center justify-center">
             <div className="rounded-full bg-card flex items-center justify-center p-1 drop-shadow-sm">
-              <Crown className="size-3 text-yellow-500 fill-yellow-500" />
+              <SegnoPro taglia="s" />
             </div>
           </div>
         )}

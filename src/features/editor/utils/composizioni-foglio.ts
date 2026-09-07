@@ -33,8 +33,8 @@ export const caselleDi = (
   x0: number,
   y0: number,
 ): fabric.Textbox[] =>
-  geometriaComposizione(righe, x0, y0).map((g) =>
-    new fabric.Textbox(g.testo, {
+  geometriaComposizione(righe, x0, y0).map((g) => {
+    const casella = new fabric.Textbox(g.testo, {
       left: g.left,
       top: g.top,
       angle: g.angle,
@@ -43,8 +43,27 @@ export const caselleDi = (
       fill: g.fill,
       textAlign: "center",
       width: larghezzaDi(g.testo, g.fontSize),
-    }),
-  );
+    });
+    // peso/ombra/bordo (incarico 86): opzionali, assenti = identico a prima
+    if (g.peso !== undefined) casella.set("fontWeight", String(g.peso));
+    if (g.ombra)
+      casella.set(
+        "shadow",
+        new fabric.Shadow({
+          color: g.ombra.colore,
+          blur: g.ombra.blur,
+          offsetX: 0,
+          offsetY: g.ombra.offsetY,
+        }),
+      );
+    if (g.bordo) {
+      casella.set("stroke", g.bordo.colore);
+      casella.set("strokeWidth", g.bordo.spessore);
+      // il bordo sotto il riempimento: com'è per tutte le forme dell'editor
+      casella.paintFirst = "stroke";
+    }
+    return casella;
+  });
 
 /**
  * Applica la composizione in UN SOLO GESTO: le caselle nascono fuori tela,

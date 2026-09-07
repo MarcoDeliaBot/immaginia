@@ -210,15 +210,26 @@ await pg.goto(`${BASE_URL}/admin`, { waitUntil: "domcontentloaded", timeout: 90_
 
 console.log("\n── 1. la sezione Stili di testo si collassa e riapre ──");
 await pg.waitForSelector('[data-testid="admin-text-styles"]', { timeout: 60_000 });
-const toggle = pg.locator('[data-testid="admin-text-styles-toggle"]');
-check((await toggle.count()) === 1, "il pulsante di collasso esiste");
-await toggle.click();
+// INCARICO 47: il pulsante `admin-text-styles-toggle` è stato tolto dal
+// commit 531144ee — il collasso ora è il <summary> nativo del <details>
+// (la prima metà di questa stessa prova lo usa già). La cura punta lì:
+// stesso controllo, elemento vero.
+const sezioneStili = pg.locator('[data-testid="admin-text-styles"]');
+const sommario = sezioneStili.locator("summary");
+check((await sommario.count()) === 1, "il collasso è il <summary> nativo della sezione");
+// col <details> nativo il contenuto chiuso resta nel DOM ma nascosto: la
+// visibilità si misura con isVisible, non col conteggio dei nodi attaccati.
+const contenutoVisibile = () => pg.locator('[data-testid="admin-text-styles-add"]').isVisible();
+await sommario.click(); // la sezione parte chiusa: apertura
 await pg.waitForTimeout(300);
-const dopoCollasso = await pg.locator('[data-testid="admin-text-styles-add"]').count();
-await toggle.click();
+const aperta = await contenutoVisibile();
+await sommario.click(); // collasso
 await pg.waitForTimeout(300);
-const dopoRiapertura = await pg.locator('[data-testid="admin-text-styles-add"]').count();
-check(dopoCollasso === 0 && dopoRiapertura > 0, `collassa e riapre (${dopoCollasso} → ${dopoRiapertura})`);
+const collassata = !(await contenutoVisibile());
+await sommario.click(); // riapertura
+await pg.waitForTimeout(300);
+const riaperta = await contenutoVisibile();
+check(aperta && collassata && riaperta, `collassa e riapre (aperta=${aperta}, collassata=${collassata}, riaperta=${riaperta})`);
 
 console.log("\n── 2. i campi strutturati esistono ──");
 await pg.click('[data-testid="admin-text-styles-add"]');

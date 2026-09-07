@@ -39,7 +39,16 @@ import type { Piano } from "@/features/prezzi/listino";
 // Voce 256 (decisione chiusa): la trascrizione dei sottotitoli CONTA, anche se
 // il motore è self-hosted — il conteggio AI è la strada decisa da Marco, non
 // un'opinione sul costo marginale di una GPU nostra.
-export const OPERAZIONI_CARE = ["generate-image", "remove-bg", "magic-eraser", "trascrivi-audio"] as const;
+export const OPERAZIONI_CARE = [
+  "generate-image",
+  "remove-bg",
+  "magic-eraser",
+  "trascrivi-audio",
+  "outpaint", // 119: FLUX Fill, crediti fal.ai veri — quota collegata
+  "segmenta", // 119: SAM 2, crediti fal.ai veri — quota collegata
+  "vettoriale", // 60: Recraft v3 vector_illustration, 0,08 $/immagine — crediti fal.ai veri
+  "schizzo", // 295: sketch-to-image, modello NON ANCora scelto (Parte A: chiamata stubbata)
+] as const;
 export type OperazioneAi = (typeof OPERAZIONI_CARE)[number];
 
 export const consumaQuota = (op: string): op is OperazioneAi =>

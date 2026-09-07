@@ -34,6 +34,19 @@ export const STICKER_CATEGORIES: { value: StickerCategory | "tutti"; label: stri
 
 export type StickerFormat = "svg" | "lottie";
 
+// ── LA PROVENIENZA DEGLI STICKER, dichiarata nei dati e non nei commenti ──
+// (incarico 63: «licenza e autore dove l'utente li vede»). Una fonte sola per
+// i statici e gli animati: Vijay Verma, MIT, verifica in public/stickers/LICENSE.md.
+export const PROVENIENZA_STICKER: StickerLicense = {
+  spdx: "MIT",
+  source: "Vijay Verma — illlustrations.co (100 days of illustrations)",
+  url: "https://illlustrations.co/",
+  requiresAttribution: false,
+};
+
+/** La riga che il pannello cita: autore e token SPDX, derivati dai dati. */
+export const ELENCO_LICENZE_STICKER = `${PROVENIENZA_STICKER.source} (${PROVENIENZA_STICKER.spdx})`;
+
 export interface StickerLicense {
   /** Token SPDX esatto (es. "CC0-1.0", "CC-BY-4.0", "MIT"). */
   spdx: string;

@@ -58,6 +58,25 @@ const app = new Hono().post("/", verifyAuth(), async (c) => {
 
   const file = form.get("file");
   if (!(file instanceof File)) return c.json({ error: "file-mancante" }, 400);
+
+  // 157: la validazione arriva PRIMA di leggere il contenuto — nome, tipo e
+  // dimensione si giudicano dai metadati del File (lettera §2.1). Il tetto è
+  // quello di casa (TETTO_FONT_BYTES, 5 MB «capitolato», già usato sotto):
+  // un file troppo grande non viene nemmeno letto.
+  if (file.name.length > 120 || file.name.includes("/")) {
+    return c.json({ error: "nome-file-non-valido" }, 400);
+  }
+  const minuscolo = file.name.toLowerCase();
+  if (
+    !minuscolo.endsWith(".ttf") &&
+    !minuscolo.endsWith(".otf") &&
+    !minuscolo.endsWith(".woff2")
+  ) {
+    return c.json({ error: "tipo-non-ammesso" }, 400);
+  }
+  if (file.size > TETTO_FONT_BYTES) {
+    return c.json({ error: "file-troppo-grande" }, 400);
+  }
   const bytes = new Uint8Array(await file.arrayBuffer());
   const esito = validaUploadFont(file.name, bytes);
   if (!esito.ok) {

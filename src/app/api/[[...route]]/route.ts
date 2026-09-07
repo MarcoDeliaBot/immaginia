@@ -7,6 +7,7 @@ import { handle } from "hono/vercel";
 import { AuthConfig, initAuthConfig } from "@hono/auth-js";
 
 import ai from "./ai";
+import traduzioneImmagine from "./traduzione-immagine";
 import users from "./users";
 import images from "./images";
 import projects from "./projects";
@@ -25,12 +26,16 @@ import quotaAi from "./quota-ai";
 import musica from "./musica";
 import musicaLibera from "./musica-libera";
 import adminConsumi from "./admin-consumi";
+import adminCondivisione from "./admin-condivisione";
 import adminTextStyles from "./admin-text-styles";
 import textStyles from "./text-styles";
 import templates from "./templates";
 import analyticsCreator from "./analytics";
 import brand from "./brand";
 import quality from "./quality";
+import vettoriale from "./vettoriale";
+import generaDaSchizzo from "./genera-da-schizzo";
+import { moderazioneRicorso } from "./moderazione-ricorso";
 import notes from "./notes";
 import preferenze from "./preferenze";
 import social from "./social";
@@ -63,10 +68,14 @@ import planners from "./planners";
 import plannerAi from "./planner-ai";
 import plannerLive from "./planner-live";
 import plannerExport from "./planner-export";
+import libroCollaborativo from "./libro-collaborativo";
 
 import authConfig from "@/auth.config";
 
 import contatti from "./contatti";
+import ricostruisci from "./ricostruisci";
+import outpaint from "./outpaint";
+import segmenta from "./segmenta";
 // Revert to "edge" if planning on running on the edge
 export const runtime = "nodejs";
 // Generazione immagini/deck può superare i 10s di default su Vercel
@@ -100,6 +109,7 @@ app.use("*", guardiaProgettoDemo);
 
 const routes = app
   .route("/ai", ai)
+  .route("/traduzione-immagine", traduzioneImmagine)
   .route("/users", users)
   .route("/images", images)
   .route("/projects", projects)
@@ -127,6 +137,9 @@ const routes = app
   // I consumi dell'AI stanno sotto `/admin` ma in un file loro: `admin.ts`
   // ha un tetto di righe, e questa consegna l'aveva superato (blocco L9, 9/8).
   .route("/admin/consumi-ai", adminConsumi)
+  // L'interruttore della condivisione modificabile (voce 248): nasce spento,
+  // lo gira Marco quando la voce 293 e' verde. File suo, come i consumi.
+  .route("/admin/condivisione", adminCondivisione)
   // Gli stili di testo su database (voce 245): scrittura per l'Admin,
   // lettura autenticata per l'editor. Moduli loro, admin.ts e` al tetto.
   .route("/admin/text-styles", adminTextStyles)
@@ -136,6 +149,9 @@ const routes = app
   .route("/preferenze", preferenze)
   .route("/brand", brand)
   .route("/quality", quality)
+  .route("/vettoriale", vettoriale)
+  .route("/genera-da-schizzo", generaDaSchizzo)
+  .route("/moderazione-ricorso", moderazioneRicorso)
   .route("/analytics/mine", analyticsCreator)
   .route("/social", social)
   .route("/short-links", shortLinks)
@@ -156,6 +172,9 @@ const routes = app
   .route("/team", team)
   .route("/portfolio", portfolio)
   .route("/contatti", contatti)
+  .route("/ricostruisci", ricostruisci)
+  .route("/outpaint", outpaint)
+  .route("/segmenta", segmenta)
   .route("/admin/smtp", smtp)
   .route("/admin/misura", misura)
   .route("/admin/publish", adminPublish)
@@ -169,7 +188,9 @@ const routes = app
   .route("/planner-live", plannerLive)
   .route("/planner-export", plannerExport)
   .route("/health", health)
-  .route("/maintenance", maintenance);
+  .route("/maintenance", maintenance)
+  // VOCE 151: il trasporto provvisorio a polling del libro collaborativo
+  .route("/libro-collaborativo", libroCollaborativo);
 
 // ─────────────────────────────────────────────────────────────────────────────
 // QUANDO A CADERE E' IL DATABASE, LE ROTTE DEVONO DIRLO (27/7)

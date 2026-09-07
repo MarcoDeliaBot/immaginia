@@ -278,22 +278,49 @@ del server** (404/403), non il banner — il banner è cortesia.
 
 ---
 
-## Cosa NON ho deciso — serve una parola di Marco
+## Come si comportano gli altri — Canva, Google, Microsoft, Figma (2/9)
 
-1. **Durata di default del link editabile**: propongo 7 giorni (la revisione
-   ne ha 14). Il massimo resta 90.
-2. **Tetto di sessioni ospite per link** (attacco A1): propongo 5 simultanee.
-   Zero tetto = una chat di gruppo può portare una folla.
-3. **Caricamenti dell'ospite**: in v1 vietati (A5). Se un giorno servono
-   («il cliente trascina il suo logo»), la strada è: quota del proprietario
-   con tetto per link — ma è una decisione di costo, non tecnica.
-4. **Il nome dell'ospite nella storia permanente**: propongo di NO (solo
-   presenza effimera; nel registro l'id del gettone). Se Marco vuole vedere
-   «Giulia ha cambiato il titolo» anche a distanza di mesi, il nome va
-   archiviato, e va detto nell'informativa.
-5. **Le colonne di sorveglianza facoltative** (`lastUsedAt`, `usiTotali`):
-   utili, non necessarie. Con o senza, il collaudo passa.
-6. **Versione automatica di sicurezza**: propongo di SÌ, una per sessione
-   ospite alla prima scrittura (A4-bis). Costo: una riga di versione in più
-   per sessione. Se Marco la ritiene troppo, l'alternativa minima è una
-   versione al giorno per progetto con ospiti attivi.
+Marco ha chiesto: «gli altri come si comportano?». Comportamenti noti e stabili
+del mercato (non uno studio commissionato): servono a dire che le scelte qui
+sopra non sono state inventate nel vuoto — e a nominare i tre punti in cui
+**siamo volutamente più severi** del mercato.
+
+| | Modifica senza account? | Il link scade? | Limite di persone? | L'ospite carica file? | Il piano conta? |
+|---|---|---|---|---|---|
+| **Canva** | Sì (ma spinge a registrarsi) | No, finché non lo revoci | No | Sì, nella sessione | Il posto no — MA gli elementi Pro dentro il progetto restano CHIUSI e marchiati per il non pagante: il lucchetto segue il contenuto, non il link |
+| **Google Docs** | **Sì** — «chiunque col link può modificare» | No (la scadenza esiste solo nei panni a pagamento) | No (fino a 100 editor) | **Sì** | Gratis per gli ospiti: è il loro imbuto |
+| **Microsoft 365** | Sì | Sì, ma solo nei piani aziendali | No | Sì | Gratis per gli ospiti |
+| **Figma** | **No** — per modificare serve un posto a pagamento | — | I posti SONO il prezzo (il modello più odiato del settore) | Con account | Sì, a persona |
+| **Immaginia (voce 248)** | **Sì, senza account** | **No — vive finché il proprietario non lo spegne** | **No** | **Sì, nella sessione (nello spazio del proprietario, con limite di peso)** | **Gli ospiti no; link editabile = Pro; tetti sulle risorse sì; e i contenuti Pro restano Pro anche dentro il progetto condiviso** |
+
+Dove siamo allineati al mercato e dove no:
+
+- **Allineati**: modifica senza account, nessun limite di persone, l'ospite
+  carica file nella sessione. Canva, Google e Microsoft fanno esattamente così.
+- **L'unico punto dove vendiamo qualcosa**: creare il link editabile è Pro —
+  e perfino Canva sta restringendo i template-link ai suoi account gratuiti:
+  il mercato si sta muovendo nella nostra direzione.
+- **La sicurezza non si butta**: niente AI per gli ospiti, tetti su peso e
+  numero delle operazioni, versioni automatiche, revoca a caldo, e la lista
+  dei link sempre visibile al proprietario. Il link non scade, ma si spegne
+  in un click — e il server riverifica a ogni richiesta.
+
+---
+
+## DECISO da Marco il 2/9 — le cinque scelte e la regola dei contenuti Pro
+
+1. **Modifica senza account: SÌ** — e l'editor spinge a registrarsi. È il funnel delle iscrizioni.
+2. **Il link NON scade.** Vive finché il proprietario non lo spegne. Condizione di sicurezza accettata da Marco: nel pannello del proprietario la **lista dei link è sempre visibile** — chi, quando, e il bottone «spegni» a fianco. Il server riverifica il gettone a ogni richiesta (già così: `activeLink`).
+3. **Nessun limite di persone.** Una classe intera può entrare. I freni veri restano: rate-limit per link+IP, tetti su numero e peso delle operazioni, versioni di sicurezza, revoca a caldo.
+4. **L'ospite carica file nella sessione: SÌ.** I file finiscono nello spazio del proprietario (è il suo progetto), con un limite di peso per file; se il progetto viene cancellato, i file vanno via con lui. ⚠️ Questa scelta ABROGA il punto A5 («in v1 l'ospite non carica»): la rotta di caricamento dovrà aprire una porta per gli ospiti — è lavoro in più, dichiarato e stimato a parte.
+5. **Il piano: gli ospiti sono gratis; creare un link editabile è Pro; i tetti stanno sulle risorse** (peso e numero delle operazioni, niente AI per gli ospiti, niente caricamenti fuori quota). Non si contano le persone.
+
+## La regola nuova di Marco — i contenuti Pro restano Pro
+
+**«Le voci e gli elementi Pro restano Pro: un utente free non li può modificare.»**
+
+Su Canva il lucchetto segue il **contenuto**: chi non paga apre il progetto condiviso, muove tutto ciò che è gratis, ma gli elementi Pro restano chiusi e all'export escono marchiati.
+
+Cosa significa per noi (che NON abbiamo bandierine Pro per oggetto): quando un template Pro viene applicato, i suoi oggetti prendono una **bandierina Pro** che li rende CHIUSI per chi è free — si vedono, non si muovono, non si modificano. Vale per il proprietario free e per gli ospiti free.
+
+**Resta aperta UNA sola cosa** (deciderà Marco quando si arriva all'export di un free su un progetto con contenuti Pro): l'export esce con l'acquerello sugli oggetti Pro (stile Canva) o gli oggetti Pro non escono? Il resto è deciso.

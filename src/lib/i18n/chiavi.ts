@@ -17,6 +17,8 @@
 // compilazione. Questo file non esiste a runtime.
 // ─────────────────────────────────────────────────────────────────────────────
 import type { en } from "./en";
+import type { enBlogAi } from "./en-blogai";
+import type { enNotif } from "./en-notif";
 import type { enVideo } from "./en-video";
 import type { enSupport } from "./en-support";
 import type { enOrdine } from "./en-ordine";
@@ -29,6 +31,8 @@ import type { enMcp } from "./en-mcp";
 import type { enSocial } from "./en-social";
 import type { enDash } from "./en-dash";
 import type { enCollab } from "./en-collab";
+import type { enOspite } from "./en-ospite";
+import type { enReview } from "./en-review";
 import type { enBoard } from "./en-board";
 import type { enBrandKit } from "./en-brandkit";
 import type { enTodo } from "./en-todo";
@@ -59,6 +63,8 @@ export type TranslationKey =
   | keyof typeof enSocial
   | keyof typeof enDash
   | keyof typeof enCollab
+  | keyof typeof enOspite
+  | keyof typeof enReview
   | keyof typeof enBoard
   | keyof typeof enBrandKit
   | keyof typeof enTodo
@@ -72,4 +78,6 @@ export type TranslationKey =
   | keyof typeof enPlanner
   | keyof typeof enNp
   | keyof typeof enSettings
-  | keyof typeof enCommunity;
+  | keyof typeof enCommunity
+  | keyof typeof enBlogAi
+  | keyof typeof enNotif;

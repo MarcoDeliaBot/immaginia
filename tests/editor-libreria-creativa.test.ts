@@ -23,7 +23,7 @@ describe("libreria creativa: il valore esistente non resta nascosto", () => {
   it("dichiara la dimensione delle famiglie senza duplicare i cataloghi", () => {
     assert.ok(sorgente.includes('count: "12k+"'));
     assert.ok(sorgente.includes("count: String(STICKERS.length)"));
-    assert.ok(sorgente.includes("count: String(FRAME_CATALOG.length)"));
+    assert.ok(sorgente.includes("{String(FRAME_CATALOG.length)}"));
     assert.ok(sorgente.includes('count: "9"'));
 
     // Le tre librerie restano differite: la nuova presentazione non deve

@@ -20,13 +20,15 @@ import { Hono } from "hono";
 import { verifyAuth } from "@hono/auth-js";
 
 import { creaZipSerie, nomeParteValido, type ParteSerie } from "@/features/serie/serie-zip";
-import { consumeRateLimit, getClientIp } from "@/lib/rate-limit";
+import { getClientIp } from "@/lib/rate-limit";
+import { consumeRateLimitCondiviso } from "@/lib/rate-limit-condiviso";
+import { getDbTx } from "@/db/drizzle-tx";
 
 const app = new Hono().post("/", verifyAuth(), async (c) => {
   const me = c.get("authUser").token?.id;
   if (!me) return c.json({ error: "Unauthorized" }, 401);
   const ip = getClientIp(c.req.raw.headers);
-  const rate = consumeRateLimit(`serie:${me}:${ip}`, 5, 15 * 60_000);
+  const rate = await consumeRateLimitCondiviso(`serie:${me}:${ip}`, 5, 15 * 60_000, getDbTx);
   if (!rate.allowed) {
     c.header("Retry-After", String(rate.retryAfter));
     return c.json({ error: "rate-limit" }, 429);

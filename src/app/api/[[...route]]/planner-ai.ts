@@ -9,7 +9,9 @@ import {
   plannerAiSystemPrompt,
 } from "@/features/planner/planner-ai-proposal";
 import { plannerPaidAccessDecision } from "@/features/planner/planner-entitlements";
-import { consumeRateLimit, getClientIp } from "@/lib/rate-limit";
+import { getClientIp } from "@/lib/rate-limit";
+import { consumeRateLimitCondiviso } from "@/lib/rate-limit-condiviso";
+import { getDbTx } from "@/db/drizzle-tx";
 import { chiediAlModello } from "@/lib/server/assistente-llm";
 import { plannerEntitlementsForUser } from "@/lib/server/planner-entitlements";
 
@@ -37,7 +39,7 @@ const plannerAi = new Hono().post(
     const access = plannerPaidAccessDecision(entitlements, "ultra");
     if (!access.allowed) return c.json({ error: "planner-plan-required", requiredPlan: "ultra" }, 403);
 
-    const limit = consumeRateLimit(`planner-ai:${userId}:${getClientIp(c.req.raw.headers)}`, 10, 15 * 60_000);
+    const limit = await consumeRateLimitCondiviso(`planner-ai:${userId}:${getClientIp(c.req.raw.headers)}`, 10, 15 * 60_000, getDbTx);
     c.header("X-RateLimit-Remaining", String(limit.remaining));
     if (!limit.allowed) {
       c.header("Retry-After", String(limit.retryAfter));

@@ -2,7 +2,7 @@
 
 import { FormEvent, MouseEvent, useCallback, useEffect, useRef, useState } from "react";
 import Image from "next/image";
-import { useParams } from "next/navigation";
+import { useParams, useRouter } from "next/navigation";
 import {
   CheckCircle2,
   Clock3,
@@ -21,6 +21,11 @@ import { toast } from "sonner";
 import { Logo } from "@/features/editor/components/logo";
 import { cn } from "@/lib/utils";
 import { useI18n } from "@/lib/i18n";
+import { enReview } from "@/lib/i18n/en-review";
+import { registraDizionarioExtra } from "@/lib/i18n/extra";
+
+// Le stringhe della revisione vivono fuori dal pacchetto iniziale (voce 32): si registrano qui.
+registraDizionarioExtra(enReview);
 
 type ReviewComment = {
   id: string;
@@ -54,7 +59,7 @@ type ReviewData = {
     thumbnailUrl: string | null;
     updatedAt: string;
   };
-  role: "viewer" | "commenter" | "approver";
+  role: "viewer" | "commenter" | "approver" | "editor";
   expiresAt: string;
   comments: ReviewComment[];
   versions: ReviewVersion[];
@@ -67,6 +72,7 @@ type Strumento = "pin" | "area";
 export const ReviewClient = () => {
   const { t, lang } = useI18n();
   const { token } = useParams<{ token: string }>();
+  const router = useRouter();
   const [data, setData] = useState<ReviewData | null>(null);
   const [loading, setLoading] = useState(true);
   const [expired, setExpired] = useState(false);
@@ -96,13 +102,20 @@ export const ReviewClient = () => {
         return;
       }
       if (!response.ok) throw new Error();
-      setData(await response.json());
+      const json = (await response.json()) as ReviewData;
+      // VOCE 248: un link modificabile porta nell'EDITOR, non nella vista di
+      // revisione (collaudo C2). Il server decide di nuovo laggiu'.
+      if (json.role === "editor") {
+        router.replace(`/review/${encodeURIComponent(token)}/modifica`);
+        return;
+      }
+      setData(json);
     } catch {
       toast.error(t("review.unavailable"));
     } finally {
       setLoading(false);
     }
-  }, [token, t]);
+  }, [token, t, router]);
 
   useEffect(() => {
     try { setName(localStorage.getItem("immaginia.reviewerName") ?? ""); } catch {}

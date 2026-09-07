@@ -43,10 +43,10 @@ const toPptxColor = (fill: unknown): string | null => {
 /** Un textbox di primo livello è "estraibile" come testo PowerPoint vero? */
 const isEditableText = (o: fabric.Object): boolean => {
   if (o.type !== "textbox") return false;
-  if ((o as any).showInExport === false) return false;
+  if (o.showInExport === false) return false;
   const angle = ((o.angle ?? 0) % 360 + 360) % 360;
   if (angle > 0.5 && angle < 359.5) return false;
-  if ((o as any).textEffect) return false;
+  if (o.textEffect) return false;
   if ((o.opacity ?? 1) < 0.99) return false;
   if (toPptxColor(o.fill) === null) return false; // gradienti/pattern → raster
   return true;

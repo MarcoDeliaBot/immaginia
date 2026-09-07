@@ -450,6 +450,42 @@ const lines = (relativePath) =>
   }
 }
 
+// ═══════════════════════════════════════════════════════════════════════════
+// LA REGOLA DEI TETTI (incarico 49, 1/9/2026) — UNA SOLA, PER TUTTI I TETTI
+// che stanno qui sotto. La prova che la tiene viva è `tests/tetti-regola.test.ts`:
+// cambia un tetto senza la motivazione nella forma qui scritta e la prova
+// diventa rossa; scrivila e torna verde.
+// ═══════════════════════════════════════════════════════════════════════════
+//
+// 1. SCENDE DA SOLO. Quando una cura toglie righe o byte, il tetto segue la
+//    misura nella STESSA consegna: il margine guadagnato si incassa, non si
+//    lascia lì. Un margine guadagnato e lasciato libero è un permesso che si
+//    concede da solo — ed è così che un budget smette di essere un budget.
+//
+// 2. SALE SOLO MOTIVATO, E LA DECISIONE È DI MARCO. Un rialzo esiste solo se
+//    porta DUE scritture, nello stesso commit:
+//      a) un commento `perché:` accanto al numero, con il riferimento
+//         (voce o commit) e, se il rialzo è un ponte, la scadenza scritta;
+//      b) nel messaggio di commit, una riga nella forma
+//         `tetto: <etichetta> <vecchio> → <nuovo> — <perché> (voce <n>)`.
+//    Un tetto che cambia in silenzio non è un tetto: è una cifra che si è
+//    mossa mentre nessuno guardava.
+//
+// 3. NESSUN TETTO NASCE SENZA MARGINE. Il margine minimo alla nascita non è
+//    un numero fisso: è il DOPPIO dell'oscillazione misurata di quel metro su
+//    due build pulite di fila (per il gzip del pacchetto dell'editor: 1 B,
+//    misurato il 9/8; per il raw: ±130 B, 8/8). Un tetto appiccicato al
+//    valore misurato dà rossi a caso — e un rosso a caso è il modo più
+//    rapido per insegnare a tutti a ignorare il cancello.
+//
+// 4. DUE TETTI SULLA STESSA COSA SI DICHIARANO INSIEME. raw e gzip dello
+//    stesso pacchetto si muovono nello stesso commit, e la riga `tetto:` li
+//    nomina ENTRAMBI anche quando uno dei due resta fermo
+//    («…, raw fermo perché …»). Chi muove uno e tace sull'altro ha già rotto
+//    la catena: è così che due misure della stessa cosa finiscono per
+//    raccontare due storie diverse — che è esattamente quello che è successo
+//    al peso dell'editor fra il 9/8 e il 31/8, e che sta descritto qui sotto.
+
 // 238 dal 26/7 (settimo split): la scomposizione in livelli è uscita
 // **tipizzata** in `editor-decompose.ts`, non solo spostata. Il tetto scende
 // insieme al debito, come per le dimensioni dei file: un numero che si alza e
@@ -547,7 +583,12 @@ check("disabilitazioni ESLint", count(/eslint-disable/g), 50);
 check(
   "dimensione use-editor.ts",
   lines("src/features/editor/hooks/use-editor.ts"),
-  2_154,
+  // perché: decimo split — Raggruppa/separa+Blocca (#60) e' sceso in
+  // utils/editor-gruppi-blocco.ts (voce 292/293, incarico 197). La fusione
+  // con la dieta minima di ZCode (fireCanvasEvent+FilterMark estratti, setup
+  // self-invocato) porta il conteggio reale a 2.104: il tetto segue la misura
+  // con il margine della regola 3.
+  2_110,
   " righe",
 );
 check(
@@ -939,17 +980,18 @@ const verifiedModels = readFileSync(
   path.join(root, "src/lib/verified-models.ts"),
   "utf8",
 );
-// Il conteggio atteso segue i modelli legittimamente presenti. Quando un
-// modello esce dal prodotto (come whisper-tiny, voce 256 tranche 2), il
-// numero scende e il cancello va aggiornato — NON è allentarlo: il
-// contratto per-modello (revisione immutabile + impronta verificata) resta
-// identico. Con UN SOLO modello (birefnet, 3 file) il conteggio è 3.
-const sha256Attesi = 3;
+// ⚠️ VOCE 284 (incarico 60): il conteggio NON si scrive più a mano (era
+// «sha256Attesi = 3», giusto il giorno in cui lo scrivi e sbagliato quando
+// il registro cambia). Si DERIVA dal registro stesso: ogni asset dichiarato
+// in VERIFIED_MODELS deve portare la sua impronta SHA-256. Aggiungere un
+// asset senza impronta diventa rosso e nomina il conteggio; aggiungerlo CON
+// impronta è verde senza toccare il cancello.
+const assetsDichiarati = (verifiedModels.match(/file:\s*"/gu) ?? []).length;
 const modelBuildOk = packageJson.scripts.build === "next build";
 const modelNoFetch = !existsSync(path.join(root, "scripts/fetch-models.mjs"));
 const modelRevisione = /revision:\s*"[0-9a-f]{40}"/u.test(verifiedModels);
 const sha256Trovati = (verifiedModels.match(/sha256:\s*"[0-9a-f]{64}"/gu) ?? []).length;
-const modelSha256 = sha256Trovati === sha256Attesi;
+const modelSha256 = sha256Trovati === assetsDichiarati && assetsDichiarati > 0;
 const modelDigest = verifiedModels.includes('crypto.subtle.digest("SHA-256"');
 const modelGateOk = modelBuildOk && modelNoFetch && modelRevisione && modelSha256 && modelDigest;
 if (!modelGateOk) {
@@ -958,7 +1000,7 @@ if (!modelGateOk) {
     !modelBuildOk && "build non è next build",
     !modelNoFetch && "fetch-models.mjs esiste",
     !modelRevisione && "revisione immutabile mancante",
-    !modelSha256 && `conteggio sha256 ${sha256Trovati} ≠ ${sha256Attesi}`,
+    !modelSha256 && `impronte sha256 ${sha256Trovati} ≠ ${assetsDichiarati} asset dichiarati`,
     !modelDigest && "digest SHA-256 mancante",
   ].filter(Boolean).join("; ");
   report.push(`FAIL · modelli AI: ${cause}`);
@@ -1668,7 +1710,13 @@ if (!existsSync(percorsoLoadable) || !existsSync(percorsoApp)) {
   // estrazione, creazione textbox) sono pigri; ciò che resta è il gestore
   // sottile, la UI e il dizionario: +572 B misurati. 509.500 → 510.100.
   // 1/9: stesse fusioni — gzip misurato 517.086 (+1,4%), tetto a 518.000. La discesa sotto 510.100 e' la voce di ottimizzazione prossima.
-  check("Peso totale per aprire l'editor (gzip)", gzipTot, 518_000, " B");
+  // 5/9 (voce 292, formato tetto-da→a). perché: le fusioni verificate dei rami
+  // 105-115 di Gemello 1 portano +572 B veri (firme dei saver, pannello
+  // Scarica, faint di giorno, ombra/bordo nel PSD, cornici, errore-editor,
+  // pannello media, elementi Pro tranche 0) e il 115 ha misurato che dynamic
+  // NON scende: il primo carico paga funzioni vere. 518.000 → 520.000. La
+  // discesa resta promessa nella voce di ottimizzazione (292).
+  check("Peso totale per aprire l'editor (gzip)", gzipTot, 520_000, " B");
 
       // ── ⚠️ I TRE NUMERI CHE NESSUNO GUARDAVA (7/8) ───────────────────────
       //

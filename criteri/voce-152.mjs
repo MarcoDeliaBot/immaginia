@@ -18,7 +18,13 @@ export const esegui = async () => {
     modulo.includes("nessunaSovrapposizione") &&
     modulo.includes("dentroIlFormato");
 
-  const superfici = await cercaImportatori("riflusso-formato");
+  // La superficie può arrivare anche dal PONTE (cambio-formato-riflusso.ts,
+  // nato per tenere use-editor.ts sotto il tetto della 197): chi importa il
+  // ponte importa il nucleo a tutti gli effetti — segnalato dal Cantiere il 6/9.
+  const superfici = [
+    ...(await cercaImportatori("riflusso-formato")),
+    ...(await cercaImportatori("cambio-formato-riflusso")),
+  ];
   if (nucleo && superfici.length > 0) {
     return {
       esito: "verde",

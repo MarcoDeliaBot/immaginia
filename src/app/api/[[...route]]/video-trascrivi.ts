@@ -17,14 +17,24 @@
 // e qui resta vera.
 // ─────────────────────────────────────────────────────────────────────────────
 import { Hono } from "hono";
+import { z } from "zod";
 import { verifyAuth } from "@hono/auth-js";
 
 import { trascriviConServizio } from "@/lib/server/whisper-client";
+import { consumeRateLimitCondiviso } from "@/lib/rate-limit-condiviso";
+import { getDbTx } from "@/db/drizzle-tx";
+import { getClientIp } from "@/lib/rate-limit";
+import { RITMO_GENERAZIONE } from "@/lib/image-prompt";
 import { quotaEsaurita } from "./ai";
 
 /** Oltre questo il WAV non va: dieci minuti di montaggio mono a 16 kHz stanno
  * in ~19 MB, il tetto dice «montaggi brevi» con la voce chiara. */
 const TETTO_AUDIO_BYTES = 60_000_000;
+
+/** Il codice lingua per il servizio (il contratto dice «lingua (it)»): due-tre
+ * lettere, paese opzionale. Oggi nessun client lo manda — è la porta chiusa
+ * a chi vorrebbe far passare qualunque stringa al servizio. */
+const schemaLingua = z.string().regex(/^[a-zA-Z]{2,3}(-[a-zA-Z]{2,4})?$/);
 
 const app = new Hono()
   .post(
@@ -39,14 +49,9 @@ const app = new Hono()
         return c.json({ error: "servizio-assente" }, 503);
       }
 
-      // Il freno a raffica e la quota si leggono dal modulo AI: le stesse
-      // risposte, le stesse intestazioni, un solo posto per la regola.
-      const { enforceAiRateLimit } = await import("./ai");
-      const blocked = enforceAiRateLimit(c, "trascrivi-audio", 6);
-      if (blocked) return blocked;
-      const fuoriQuota = await quotaEsaurita(c, "trascrivi-audio");
-      if (fuoriQuota) return fuoriQuota;
-
+      // 157: il corpo si valida PRIMA di freno, quota e fornitore — un corpo
+      // storto non consuma il freno condiviso, la quota di nessuno e non
+      // arriva mai al servizio.
       let form: FormData;
       try {
         form = await c.req.formData();
@@ -55,10 +60,38 @@ const app = new Hono()
       }
       const file = form.get("audio");
       if (!(file instanceof File)) return c.json({ error: "audio-mancante" }, 400);
+      const linguaLetta = form.get("lingua");
+      const linguaValida = schemaLingua.safeParse(
+        linguaLetta === null ? undefined : String(linguaLetta),
+      );
+      if (!linguaValida.success) {
+        return c.json({ error: "lingua-non-valida" }, 400);
+      }
       if (file.size > TETTO_AUDIO_BYTES) {
         return c.json({ error: "audio-troppo-grande" }, 413);
       }
-      const lingua = (form.get("lingua") as string | null) ?? "it";
+      const lingua = linguaValida.data ?? "it";
+
+      // 157: il freno passa allo store condiviso (voce 10) — stesse chiavi,
+      // stessi numeri e stesse intestazioni di `enforceAiRateLimit` di ai.ts,
+      // che qui non serve più chiamare (il commento 152 su ai.ts lo documenta).
+      const ip = getClientIp(c.req.raw.headers);
+      const limite = await consumeRateLimitCondiviso(
+        `ai:trascrivi-audio:${ip}`,
+        6,
+        RITMO_GENERAZIONE.ogniMinuti * 60_000,
+        getDbTx,
+      );
+      c.header("X-RateLimit-Remaining", String(limite.remaining));
+      if (!limite.allowed) {
+        c.header("Retry-After", String(limite.retryAfter));
+        return c.json(
+          { data: null, error: "rate-limit", retryAfter: limite.retryAfter },
+          429,
+        );
+      }
+      const fuoriQuota = await quotaEsaurita(c, "trascrivi-audio");
+      if (fuoriQuota) return fuoriQuota;
 
       const bytes = new Uint8Array(await file.arrayBuffer());
       const esito = await trascriviConServizio({

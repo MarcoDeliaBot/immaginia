@@ -1,6 +1,7 @@
 "use client";
 
 import { fabric } from "fabric";
+import { useState } from "react";
 import { Layers, Palette, PenTool, Sparkles, SquareSplitHorizontal } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
@@ -101,6 +102,58 @@ export const GruppoAiutoAi = ({
   const testo = isText(selected.type);
   const immagine = selected.type === "image";
 
+  // ── VOCE 60 — VETTORIALE AI: il testo selezionato diventa il prompt di
+  // un'illustrazione vettoriale generata (Recraft v3, stile
+  // vector_illustration). L'illustrazione entra sul foglio accanto al testo:
+  // il testo resta, l'immagine è un oggetto vero e modificabile.
+  const [vettorialePending, setVettorialePending] = useState(false);
+  const [vettorialeMsg, setVettorialeMsg] = useState<string | null>(null);
+  const onVettorialeAi = async () => {
+    const box = selected as fabric.Textbox;
+    const prompt = (box.text ?? "").trim();
+    const tela = box.canvas;
+    if (!tela) return;
+    if (!prompt) {
+      setVettorialeMsg(t("props.vettorialeAi.noText"));
+      return;
+    }
+    setVettorialePending(true);
+    setVettorialeMsg(t("props.vettorialeAi.generating"));
+    try {
+      const risposta = await fetch("/api/vettoriale", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ prompt: prompt.slice(0, 1_000) }),
+      });
+      const corpo = (await risposta.json().catch(() => null)) as
+        | { url?: string; message?: string }
+        | null;
+      if (!risposta.ok || !corpo?.url) throw new Error(corpo?.message ?? "");
+      const illustrazione = await new Promise<fabric.Image>((risolta, rifiutata) =>
+        fabric.Image.fromURL(
+          corpo.url!,
+          (img) => ((img.width ?? 0) > 0 ? risolta(img) : rifiutata(new Error("immagine vuota"))),
+          { crossOrigin: "anonymous" },
+        ),
+      );
+      const scala = Math.min(1, 480 / Math.max(illustrazione.width ?? 1, 1));
+      illustrazione.set({
+        left: (box.left ?? 0) + (box.width ?? 0) * (box.scaleX ?? 1) + 24,
+        top: box.top ?? 0,
+        scaleX: scala,
+        scaleY: scala,
+      });
+      tela.add(illustrazione);
+      tela.setActiveObject(illustrazione);
+      tela.requestRenderAll();
+      setVettorialeMsg(t("props.vettorialeAi.done"));
+    } catch {
+      setVettorialeMsg(t("props.vettorialeAi.failed"));
+    } finally {
+      setVettorialePending(false);
+    }
+  };
+
   return (
     <Gruppo id="aiutoAi" titolo={t("props.group.aiHelp")} vuoto={!testo && !immagine}>
       {/* ── AI sul testo: riscrivi (#34) + traduci (#29) ── */}
@@ -139,6 +192,23 @@ export const GruppoAiutoAi = ({
           </div>
           {aiMsg && (
             <p className="text-[13px] text-muted-foreground leading-snug">{aiMsg}</p>
+          )}
+          {/* ── VETTORIALE AI (voce 60): il testo è il prompt. L'illustrazione
+              generata entra accanto al testo come oggetto vero. ── */}
+          <Button
+            variant="outline"
+            className="w-full justify-start gap-2"
+            disabled={vettorialePending}
+            onClick={() => void onVettorialeAi()}
+            data-testid="vettoriale-ai-action"
+          >
+            <Sparkles className="size-4 text-marchio-testo" />
+            {vettorialePending ? t("props.vettorialeAi.generating") : t("props.vettorialeAi.action")}
+          </Button>
+          {vettorialeMsg && (
+            <p className="text-[13px] text-muted-foreground leading-snug" data-testid="vettoriale-ai-msg">
+              {vettorialeMsg}
+            </p>
           )}
         </Section>
       )}

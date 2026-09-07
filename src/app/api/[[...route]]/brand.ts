@@ -26,6 +26,8 @@ import { z } from "zod";
 import { Hono } from "hono";
 import { and, eq } from "drizzle-orm";
 import { verifyAuth } from "@hono/auth-js";
+import { frenoScrittura } from "@/lib/server/freno-scritture";
+import { getDbTx } from "@/db/drizzle-tx";
 
 import { pianoDi } from "@/lib/server/abbonamento";
 import { zValidator } from "@hono/zod-validator";
@@ -94,6 +96,9 @@ const app = new Hono()
   .put("/", verifyAuth(), zValidator("json", corpoKit), async (c) => {
     const auth = c.get("authUser");
     if (!auth.token?.id) return c.json({ error: "Unauthorized" }, 401);
+    // 153: il muro per utente sulle scritture (voce 10) — un umano non lo tocca.
+    const muro = await frenoScrittura("brand", auth.token.id, 60, getDbTx);
+    if (muro) return c.json(muro, 429);
     const kit = normalizzaKit(c.req.valid("json"));
     const riga = {
       userId: auth.token.id,
@@ -165,6 +170,9 @@ const app = new Hono()
   .post("/nuovo", verifyAuth(), async (c) => {
     const auth = c.get("authUser");
     if (!auth.token?.id) return c.json({ error: "Unauthorized" }, 401);
+    // 153: il muro per utente sulle scritture (voce 10) — un umano non lo tocca.
+    const muro = await frenoScrittura("brand", auth.token.id, 60, getDbTx);
+    if (muro) return c.json(muro, 429);
     try {
       const righe = await db
         .select({ id: brandKit.id })
@@ -198,6 +206,9 @@ const app = new Hono()
   .post("/attivo/:id", verifyAuth(), async (c) => {
     const auth = c.get("authUser");
     if (!auth.token?.id) return c.json({ error: "Unauthorized" }, 401);
+    // 153: il muro per utente sulle scritture (voce 10) — un umano non lo tocca.
+    const muro = await frenoScrittura("brand", auth.token.id, 60, getDbTx);
+    if (muro) return c.json(muro, 429);
     const id = c.req.param("id");
     try {
       // Due scritture, e l'ordine conta: prima si spengono tutti, poi si accende
@@ -221,6 +232,9 @@ const app = new Hono()
   .delete("/:id", verifyAuth(), async (c) => {
     const auth = c.get("authUser");
     if (!auth.token?.id) return c.json({ error: "Unauthorized" }, 401);
+    // 153: il muro per utente sulle scritture (voce 10) — un umano non lo tocca.
+    const muro = await frenoScrittura("brand", auth.token.id, 60, getDbTx);
+    if (muro) return c.json(muro, 429);
     const id = c.req.param("id");
     try {
       const fatte = await db

@@ -12,7 +12,7 @@ import { ToolSidebarHeader } from "@/features/editor/components/tool-sidebar-hea
 import { useGetImages } from "@/features/images/api/use-get-images";
 
 import { cn } from "@/lib/utils";
-import { useI18n } from "@/lib/i18n";
+import { useI18n, type TranslationKey } from "@/lib/i18n";
 import { client } from "@/lib/hono";
 import { UploadButton } from "@/lib/uploadthing";
 import { Input } from "@/components/ui/input";
@@ -195,6 +195,17 @@ const VideoTab = ({
   );
 };
 
+/** Le schede del pannello media nell'ordine di casa (voce 252): Foto,
+ * Musica e — solo se il server dice che la chiave c'è — Video al centro. */
+export const schedeMedia = (
+  videoAbilitato: boolean,
+): Array<readonly [chiave: "foto" | "video" | "musica", etichetta: TranslationKey]> => [
+  ["foto", "media.tab.photo"],
+  ...(videoAbilitato ? ([["video", "media.tab.video"]] as const) : []),
+  ["musica", "media.tab.music"],
+];
+
+
 export const ImageSidebar = ({ editor, activeTool, onChangeActiveTool }: ImageSidebarProps) => {
   const campoFile = useRef<HTMLInputElement>(null);
   const [caricando, setCaricando] = useState(false);
@@ -204,7 +215,27 @@ export const ImageSidebar = ({ editor, activeTool, onChangeActiveTool }: ImageSi
   const { shouldBlock } = usePaywall();
   // VOCE 237: il pannello diventa MEDIA — foto, video, e le due strade che
   // vivono già in Elementi (icone e forme) a un tocco.
-  const [tab, setTab] = useState<"foto" | "video" | "musica">("foto");
+  // ── LA SCHEDA VIDEO È SPENTA (voce del 2/9, osservazione di Marco in produzione) ──
+// 163: la scheda Video è ACCESA DAL SERVER — /videos/abilitato risponde col
+// booleano di pexelsEnabled(): con la chiave su Vercel la scheda c'è, senza
+// non c'è (una scheda che non fa niente è peggio di una scheda assente).
+
+const [tab, setTab] = useState<"foto" | "video" | "musica">("foto");
+  // 163: la lettura all'apertura — false iniziale: chi non ha la chiave non
+  // vede mai un lampeggio (lettera §2.2).
+  const [videoAbilitato, setVideoAbilitato] = useState(false);
+  useEffect(() => {
+    let vivo = true;
+    fetch("/api/images/videos/abilitato")
+      .then((r) => (r.ok ? r.json() : null))
+      .then((corpo: { data?: { abilitato?: boolean } } | null) => {
+        if (vivo && corpo?.data?.abilitato === true) setVideoAbilitato(true);
+      })
+      .catch(() => {});
+    return () => {
+      vivo = false;
+    };
+  }, []);
   const [term, setTerm] = useState("");
   const [query, setQuery] = useState("");
 
@@ -302,14 +333,8 @@ export const ImageSidebar = ({ editor, activeTool, onChangeActiveTool }: ImageSi
       {/* VOCE 252: tre sole tab — Foto, Video, Musica. Icone e forme tornano
           in Elementi (un posto solo, voce 237). La Musica usa la strada della
           voce 238: ricerca Openverse senza chiavi, anteprima, download. */}
-      <div className="grid grid-cols-3 gap-1 px-4 pb-3" data-testid="media-tabs">
-        {(
-          [
-            ["foto", "media.tab.photo"],
-            ["video", "media.tab.video"],
-            ["musica", "media.tab.music"],
-          ] as const
-        ).map(([chiave, etichetta]) => (
+      <div className={cn("grid gap-1 px-4 pt-4 pb-3", videoAbilitato ? "grid-cols-3" : "grid-cols-2")} data-testid="media-tabs">
+        {schedeMedia(videoAbilitato).map(([chiave, etichetta]) => (
           <button
             key={chiave}
             type="button"

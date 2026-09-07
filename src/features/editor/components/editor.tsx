@@ -1,6 +1,9 @@
 "use client";
 
 import { fabric } from "fabric";
+// La guardia del text-path (feedback 10/8) va montata PRIMA di qualunque
+// serializzazione: è side-effect al suo import, come il setup dei font.
+import "@/features/editor/utils/guardia-textpath";
 import { caricaFontFamiglie } from "@/features/editor/utils/carica-font";
 import debounce from "lodash.debounce";
 import dynamic from "next/dynamic";
@@ -195,9 +198,24 @@ const RegistrazioneDemoDialog = dynamic(
   { ssr: false },
 );
 
+/**
+ * VOCE 248 — l'editor aperto da un OSPITE con un link modificabile: le
+ * operazioni viaggiano sulla rotta del gettone (`via`), l'identita' la
+ * scrive il server, e l'editor NON salva (non ha un account: il PATCH del
+ * progetto risponderebbe 401 — il lavoro arriva al proprietario come
+ * operazioni, e lo salva lui). Al primo rifiuto del server il sondaggio
+ * chiama `onSolaLettura`: e' la cortesia del banner, non la sicurezza.
+ */
+export interface OspiteEditor {
+  via: string;
+  nome: string;
+  onSolaLettura: (motivo: "expired" | "forbidden") => void;
+}
+
 interface EditorProps {
   initialData: ResponseType["data"];
   demo?: boolean;
+  ospite?: OspiteEditor;
   /**
    * Strumento da aprire all'avvio, da `?strumento=` (27/7). Lo valida chi legge
    * la URL — qui arriva già filtrato o `null`. Vedi `editor-tool-link.ts`.
@@ -322,7 +340,12 @@ const BleedOverlay = ({ editor }: { editor: EditorType | undefined }) => {
   );
 };
 
-export const Editor = ({ initialData, demo, initialTool }: EditorProps) => {
+export const Editor = ({ initialData, demo, initialTool, ospite }: EditorProps) => {
+  // Il riferimento evita di rismontare il sondaggio a ogni render della
+  // pagina ospite (l'oggetto cambia identita', il suo contenuto no).
+  const ospiteRef = useRef(ospite);
+  ospiteRef.current = ospite;
+  const eOspite = Boolean(ospite);
   const { t } = useI18n();
   // ── ⚠️ DUE CANALI, NON UNO (revisione severa del 14/8) ──────────────────
   // Il disegno e il nome hanno **due istanze di mutazione separate**, e non e'
@@ -611,7 +634,7 @@ export const Editor = ({ initialData, demo, initialTool }: EditorProps) => {
         // Le sequenze restano indietro apposta, ed è la verità: in demo il
         // lavoro NON è salvato. È da lì che l'uscita capisce di dover
         // chiedere invece di far finta di salvare.
-        if (demo) return;
+        if (demo || eOspite) return;
         // ── UN SALVATAGGIO NON PUÒ CANCELLARE UN'IMMAGINE (28/7) ─────────
         // Se il caricamento di un'immagine fallisce anche una volta sola,
         // Fabric serializza quell'oggetto con `src` vuoto e il riferimento si
@@ -782,7 +805,7 @@ export const Editor = ({ initialData, demo, initialTool }: EditorProps) => {
         // modo in cui il 26/7 la quota del database è finita davvero.
         // È volutamente fuori dalla `mutate`: se il controllo fallisce, il
         // disegno resta salvato lo stesso. Un giudizio non vale un lavoro.
-        if (!demo) {
+        if (!demo && !eOspite) {
           try {
             // CARICATO A RICHIESTA (28/7): il motore pesa ~3KB e serve mezzo
             // secondo DOPO una modifica, non all'apertura dell'editor. Messo
@@ -1024,11 +1047,11 @@ export const Editor = ({ initialData, demo, initialTool }: EditorProps) => {
       if (!nome.trim()) return;
       armaProtezione();
       nomeProgetto.current = nome.trim();
-      if (demo) return;
+      if (demo || eOspite) return;
       nomeSeqRef.current += 1;
       rinominaDebounced(nomeProgetto.current, nomeSeqRef.current);
     },
-    [armaProtezione, demo, rinominaDebounced],
+    [armaProtezione, demo, eOspite, rinominaDebounced],
   );
 
   /**
@@ -1568,6 +1591,10 @@ export const Editor = ({ initialData, demo, initialTool }: EditorProps) => {
             : undefined;
         stacca = m.attaccaSondaggio(canvasPerSondaggio, initialData.id, {
           onPresenti: setPresenti,
+          // VOCE 248: l'ospite parla con la rotta del suo gettone.
+          via: ospiteRef.current?.via,
+          nome: ospiteRef.current?.nome,
+          onSolaLettura: (motivo) => ospiteRef.current?.onSolaLettura(motivo),
           intervalloMs: passoDiProva,
           // VOCE 229: le due memorie si riconciliano all'apertura, e il
           // cursore consolidato torna qui per finire nella busta salvata.
@@ -1586,7 +1613,7 @@ export const Editor = ({ initialData, demo, initialTool }: EditorProps) => {
       vivo = false;
       stacca?.();
     };
-  }, [canvasPerSondaggio, demo, initialData.id]);
+  }, [canvasPerSondaggio, demo, initialData.id, ospite?.via, ospite?.nome]);
 
   // Hook di test: disponibile in sviluppo e nel build isolato di GitHub
   // Actions. Vercel non imposta NEXT_PUBLIC_E2E, quindi nel prodotto il ramo
@@ -1597,36 +1624,36 @@ export const Editor = ({ initialData, demo, initialTool }: EditorProps) => {
         process.env.NEXT_PUBLIC_E2E === "true") &&
       editor
     ) {
-      (window as any).__ed = editor;
-      (window as any).__fabric = fabric;
+      window.__ed = editor;
+      window.__fabric = fabric;
       // ⚠️ SOLO E2E/dev: la diagnostica del video sulla tela (voce 159).
       // Serve alle prove in browser, che altrimenti non possono leggere lo
       // stato interno del battito di rendering.
       import("@/features/editor/utils/editor-video")
-        .then((m) => ((window as any).__video159 = m.diagnosticaVideo))
+        .then((m) => (window.__video159 = m.diagnosticaVideo))
         .catch(() => {});
-      (window as any).__shrink = shrinkDataUrl;
+      window.__shrink = shrinkDataUrl;
       // hook di test OCR (motore self-hostato, verificabile offline)
       import("@/lib/ocr-engine")
-        .then((m) => ((window as any).__ocr = m.ocrRecognize))
+        .then((m) => (window.__ocr = m.ocrRecognize))
         .catch(() => {});
       // hook di test inpaint/grab (Gomma Magica e Magic Grab)
       import("@/lib/inpaint")
-        .then((m) => ((window as any).__inpaint = m))
+        .then((m) => (window.__inpaint = m))
         .catch(() => {});
       // hook di test scontorno (guardia di regressione del fix "could not be
       // decoded": il flusso UI ora degrada con grazia e non mostra più
       // l'errore grezzo del motore)
       import("@/lib/remove-bg")
-        .then((m) => ((window as any).__removeBg = m.removeBackground))
+        .then((m) => (window.__removeBg = m.removeBackground))
         .catch(() => {});
       // hook di test cancello qualità OCR (fix "poster spalmato" 21/7)
       import("@/lib/magic-layers")
         .then((m) => {
-          (window as any).__mlGate = m.filterOcrBlocks;
+          window.__mlGate = m.filterOcrBlocks;
           // motore testo completo (OCR+gate+sfondo): per le prove con
           // immagini realistiche — "fai le prove prima" (Marco, 21/7)
-          (window as any).__decompose = m.decomposeFlatImage;
+          window.__decompose = m.decomposeFlatImage;
         })
         .catch(() => {});
     }
@@ -1847,7 +1874,7 @@ export const Editor = ({ initialData, demo, initialTool }: EditorProps) => {
               const c = editor?.canvas;
               if (!c) return;
               const target = c.findTarget(e.nativeEvent as any, false);
-              const real = target && target.name !== "clip" && !(target as any).isGuide
+              const real = target && target.name !== "clip" && !target.isGuide
                 ? target
                 : undefined;
               // NON sciogliere la selezione multipla se il clic destro è su

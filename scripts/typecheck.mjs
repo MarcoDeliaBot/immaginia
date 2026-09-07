@@ -12,6 +12,7 @@
 // su un repo che cresce. La voce resta aperta — è registro, non si tocca.
 // ─────────────────────────────────────────────────────────────────────────────
 import { spawn } from "node:child_process";
+import { readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 
 /** Megabyte di heap per tsc. Se tsc muore di memoria, alza QUESTO numero. */
@@ -20,6 +21,22 @@ const HEAP_MB = 8192;
 const tsc = fileURLToPath(
   new URL("../node_modules/typescript/bin/tsc", import.meta.url),
 );
+const fotografiaMemoria = () => {
+  try {
+    const meminfo = readFileSync("/proc/meminfo", "utf8");
+    const giga = (nome) => {
+      const m = meminfo.match(new RegExp(`^${nome}:\\s+(\\d+) kB`, "m"));
+      return m ? `${(Number(m[1]) / 1024 / 1024).toFixed(1)} GB` : "?";
+    };
+    return (
+      `RAM disponibile ${giga("MemAvailable")} su ${giga("MemTotal")}, ` +
+      `swap libera ${giga("SwapFree")} su ${giga("SwapTotal")}`
+    );
+  } catch {
+    return "memoria non leggibile (niente /proc/meminfo)";
+  }
+};
+
 const figlio = spawn(
   process.execPath,
   [`--max-old-space-size=${HEAP_MB}`, tsc, "--noEmit"],
@@ -46,6 +63,20 @@ figlio.on("close", (codice, segnale) => {
         "scripts/typecheck.mjs e dichiara il nuovo numero nella ricevuta.\n",
     );
     process.exitCode = 134;
+    return;
+  }
+  // ⚠️ INCARICO 59: la FIRMA decide, non il codice d'uscita. Se tsc muore per
+  // SEGNALE (OOM-killer → SIGKILL, crollo da macchina → SIGSEGV), `codice`
+  // arriva null e il vecchio `if (codice)` usciva **0**: un typecheck mai
+  // eseguito che si dichiarava verde. Stessa firma di scripts/build.mjs.
+  if (segnale || codice === 137 || codice === 139) {
+    const nomeSegnale = segnale ?? (codice === 139 ? "SIGSEGV" : codice === 137 ? "SIGKILL" : "?");
+    console.error(
+      `\n⚠️ tsc è stato UCCISO dal segnale ${nomeSegnale} (codice ${codice ?? "null"}): ` +
+        "NON è un rosso di codice — il processo è morto senza dire niente sui tipi.",
+    );
+    console.error("   " + fotografiaMemoria() + ".");
+    process.exitCode = 139;
     return;
   }
   if (codice) process.exitCode = codice;

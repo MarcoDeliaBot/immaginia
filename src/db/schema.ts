@@ -242,6 +242,10 @@ export const projectShareLinks = pgTable("project_share_link", {
   role: text("role").notNull().default("commenter"),
   expiresAt: timestamp("expiresAt", { mode: "date" }).notNull(),
   revokedAt: timestamp("revokedAt", { mode: "date" }),
+  // Voce 248 (tranche 1): l'ultimo uso del link, per il pannello del
+  // proprietario («non usato da 3 mesi» → spegnilo). Colonna additiva con
+  // default nullo, nessun backfill: si torna indietro con DROP COLUMN.
+  lastUsedAt: timestamp("lastUsedAt", { mode: "date" }),
   createdAt: timestamp("createdAt", { mode: "date" }).notNull().defaultNow(),
 }, (table) => [
   index("project_share_project_idx").on(table.projectId, table.createdAt),

@@ -7,6 +7,8 @@ import {
   ChevronLeft,
   Expand,
   ImagePlus,
+  Languages,
+  PencilLine,
   Layers,
   Loader,
   Presentation,
@@ -20,6 +22,7 @@ import {
 import { usePaywall } from "@/features/subscriptions/hooks/use-paywall";
 
 import { ActiveTool, Editor } from "@/features/editor/types";
+import { PannelloAiCanvas } from "@/features/editor/components/pannello-assistente-tela";
 import { ToolSidebarClose } from "@/features/editor/components/tool-sidebar-close";
 import { ToolSidebarHeader } from "@/features/editor/components/tool-sidebar-header";
 
@@ -35,7 +38,12 @@ import {
   sanitizeSpec,
 } from "@/features/editor/utils/magic-design";
 import { buildDeck, fontForStyle, sanitizeDeck } from "@/features/editor/utils/deck";
-import { corsaConImmagine } from "@/features/editor/utils/editor-elaborazione";
+import {
+  avviaElaborazione,
+  corsaConImmagine,
+  erroreElaborazione,
+  fineElaborazione,
+} from "@/features/editor/utils/editor-elaborazione";
 import { useBrandKit } from "@/features/brand/api/use-brand-kit";
 import {
   brandDeckApplicabile,
@@ -43,6 +51,12 @@ import {
   quantoCambia,
   tavolozzaColBrand,
 } from "@/features/brand/brand-deck";
+import {
+  traduciTestoImmagine,
+  type EsitoTraduciImmagine,
+} from "@/features/editor/utils/traduci-immagine";
+// il nucleo della voce 156: il conto delle caselle lo dice il suo esito
+import type { EsitoTraduzione } from "@/features/editor/utils/traduzione-immagine";
 
 import { cn } from "@/lib/utils";
 import { useI18n } from "@/lib/i18n";
@@ -59,7 +73,7 @@ interface AiSidebarProps {
 /** Dove si ricorda che le presentazioni vanno fatte col Brand Kit. */
 const CHIAVE_BRAND_DECK = "immaginia.deck.conBrand";
 
-type Mode = "menu" | "genera" | "scrivi" | "magic" | "presentazione" | "switch";
+type Mode = "menu" | "genera" | "scrivi" | "magic" | "presentazione" | "switch" | "expand" | "traduci" | "schizzo";
 
 const Action = ({
   icon: Icon,
@@ -108,6 +122,90 @@ export const AiSidebar = ({
   const [txtPrompt, setTxtPrompt] = useState("");
   const [magicPrompt, setMagicPrompt] = useState("");
   const [deckPrompt, setDeckPrompt] = useState("");
+  const [expandDirection, setExpandDirection] = useState<"sinistra" | "destra" | "alto" | "basso">("destra");
+  const [expandPixels, setExpandPixels] = useState(256);
+  const [expandBusy, setExpandBusy] = useState(false);
+
+  // ── VOCE 156: TRADUCI IL TESTO DELL'IMMAGINE ──
+  // Il ponte (OCR → traduzione → ricomposizione verificata) vive in
+  // utils/traduci-immagine.ts: qui solo la lingua, l'attesa e il racconto.
+  // ── VOCE 295 — GENERA DA SCHIZZO (Parte A): lo schizzo si disegna col
+  // penna/forme già sul foglio; qui lo si cattura come PNG e si manda alla
+  // rotta. La chiamata al modello è STUBBATA in attesa della scelta di Marco.
+  const [schizzoBusy, setSchizzoBusy] = useState(false);
+  const [schizzoMsg, setSchizzoMsg] = useState<string | null>(null);
+  const generaSchizzo = async () => {
+    if (!editor || schizzoBusy) return;
+    const tela = editor.canvas;
+    if (!tela) return;
+    setSchizzoBusy(true);
+    setSchizzoMsg(null);
+    try {
+      const schizzo = tela.toDataURL({ format: "png" });
+      const risposta = await fetch("/api/genera-da-schizzo", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ schizzo }),
+      });
+      const corpo = (await risposta.json().catch(() => null)) as
+        | { messaggio?: string }
+        | null;
+      setSchizzoMsg(corpo?.messaggio ?? t("ai.schizzo.stub"));
+    } catch {
+      setSchizzoMsg(t("toast.errorRetry"));
+    } finally {
+      setSchizzoBusy(false);
+    }
+  };
+
+  const [trLang, setTrLang] = useState("italiano");
+  const [trBusy, setTrBusy] = useState(false);
+  const [trEsito, setTrEsito] = useState<EsitoTraduzione | null>(null);
+
+  const runTraduci = async () => {
+    const target = editor?.selectedObjects[0] as fabric.Image | undefined;
+    // le immagini dell'editor nascono da <img>: l'unione di fabric copre
+    // anche canvas/video, ma qui il bersaglio è un'immagine per costruzione
+    const el = target?._originalElement as HTMLImageElement | undefined;
+    if (!editor || !target || !el || trBusy) return;
+    const tela = editor.canvas;
+    if (!avviaElaborazione(tela, target, "elab.traduci")) return;
+    setTrBusy(true);
+    try {
+      const esito: EsitoTraduciImmagine | null = await traduciTestoImmagine({
+        editor,
+        target,
+        originale: el,
+        src: el.currentSrc || el.src,
+        lingua: trLang,
+      });
+      if (!esito || esito.rilevate === 0) {
+        erroreElaborazione(tela, t("traduci.noTesto"), () => void runTraduci());
+        toast.error(t("traduci.noTesto"));
+        return;
+      }
+      // il conto lo dice il nucleo, non il ponte
+      const dettaglio: EsitoTraduzione = esito.esito;
+      setTrEsito(dettaglio);
+      if (esito.servizioAssente) {
+        toast.warning(t("traduci.servizioAssente"), { duration: 8000 });
+      } else {
+        toast.success(
+          t("traduci.fatto", {
+            n: dettaglio.caselle.filter((c) => c.testo !== c.originale).length,
+            m: dettaglio.caselle.filter((c) => c.daRivedere).length,
+          }),
+        );
+      }
+      fineElaborazione(tela);
+      setMode("menu");
+    } catch {
+      erroreElaborazione(tela, t("toast.genericError"));
+      toast.error(t("toast.genericError"));
+    } finally {
+      setTrBusy(false);
+    }
+  };
 
   // ── LA PRESENTAZIONE COL TUO BRAND (30/7) ──
   // La scelta si ricorda, come per i modelli in Dashboard: chi ha un Brand Kit
@@ -284,6 +382,62 @@ export const AiSidebar = ({
       return false;
     }
     return true;
+  };
+
+  const runExpand = async () => {
+    const target = editor?.canvas.getActiveObject();
+    if (!editor || !target || target.type !== "image" || expandBusy) return;
+    const image = target as fabric.Image;
+    // Fabric conserva qui l'elemento immagine decodificato (dichiarato in fabric-proprieta.d.ts).
+    const original = image._originalElement as HTMLImageElement | undefined;
+    const fallback = original?.currentSrc || original?.src;
+    if (!fallback || !avviaElaborazione(editor.canvas, image, "elab.generico")) return;
+
+    setExpandBusy(true);
+    try {
+      const { sorgenteOggettoPerFal } = await import(
+        "@/features/editor/utils/fal-image-layers"
+      );
+      const response = await fetch("/api/outpaint", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          image: sorgenteOggettoPerFal(image, fallback),
+          direzione: expandDirection,
+          pixel: expandPixels,
+        }),
+      });
+      const body = await response.json().catch(() => null) as {
+        url?: string;
+        message?: string;
+      } | null;
+      if (response.status === 403) {
+        fineElaborazione(editor.canvas);
+        triggerPaywall();
+        return;
+      }
+      if (!response.ok || !body?.url) {
+        throw new Error(body?.message || "Non sono riuscito a espandere l'immagine.");
+      }
+      const expanded = await editor.replaceWithExpandedImage(
+        body.url,
+        expandDirection,
+        expandPixels,
+        image,
+      );
+      if (!expanded) throw new Error("L'immagine espansa non si può caricare.");
+      toast.success(t("ai.expand.title"));
+      setMode("menu");
+      fineElaborazione(editor.canvas);
+    } catch (error) {
+      const message = error instanceof Error
+        ? error.message
+        : "Non sono riuscito a espandere l'immagine.";
+      toast.error(message);
+      erroreElaborazione(editor.canvas, message, () => void runExpand());
+    } finally {
+      setExpandBusy(false);
+    }
   };
 
   // ── LA GENERAZIONE DICE ANCHE SUL FOGLIO CHE STA LAVORANDO (voce 95) ──
@@ -496,11 +650,180 @@ export const AiSidebar = ({
               onClick={() => onChangeActiveTool("magic-eraser")}
             />
             <Action
+              icon={Languages}
+              title={t("ai.traduci.title")}
+              subtitle={t("ai.traduci.subtitle")}
+              testid="ai-entra-traduci"
+              onClick={() => {
+                if (editor?.canvas.getActiveObject()?.type !== "image") {
+                  toast(t("ai.magicLayers.pick"));
+                  return;
+                }
+                setMode("traduci");
+              }}
+            />
+            <Action
               icon={Expand}
               title={t("ai.expand.title")}
               subtitle={t("ai.expand.subtitle")}
-              onClick={() => toast(t("ai.expand.comingSoon"))}
+              onClick={() => {
+                if (!guard()) return;
+                if (editor?.canvas.getActiveObject()?.type !== "image") {
+                  toast(t("ai.magicLayers.pick"));
+                  return;
+                }
+                setMode("expand");
+              }}
             />
+            <Action
+              icon={PencilLine}
+              title={t("ai.schizzo.action")}
+              subtitle={t("ai.schizzo.subtitle")}
+              testid="ai-entra-schizzo"
+              onClick={() => {
+                if (!guard()) return;
+                setMode("schizzo");
+              }}
+            />
+          </div>
+        )}
+
+        {mode === "traduci" && (
+          <div className="p-4 space-y-4" data-testid="traduci-panel">
+            <button
+              onClick={() => setMode("menu")}
+              className="flex items-center gap-1 text-[13px] text-muted-foreground hover:text-foreground transition"
+            >
+              <ChevronLeft className="size-4" /> {t("common.back")}
+            </button>
+            <div>
+              <p className="text-nota font-semibold text-foreground">{t("ai.traduci.title")}</p>
+              <p className="mt-1 text-[13px] leading-snug text-muted-foreground">
+                {t("ai.traduci.desc")}
+              </p>
+            </div>
+            <label className="block space-y-1.5 text-[13px] text-muted-foreground">
+              <span>{t("ai.traduci.lingua")}</span>
+              <select
+                value={trLang}
+                onChange={(event) => setTrLang(event.target.value)}
+                data-testid="traduci-lingua"
+                className="h-10 w-full rounded-xl border bg-card px-3 text-[14px] outline-none focus:border-primary/50"
+              >
+                <option value="italiano">Italiano</option>
+                <option value="inglese">English</option>
+                <option value="spagnolo">Español</option>
+                <option value="francese">Français</option>
+                <option value="tedesco">Deutsch</option>
+              </select>
+            </label>
+            {trEsito && (
+              <p className="text-[12px] leading-snug text-muted-foreground" data-testid="traduci-esito">
+                {t("traduci.fatto", {
+                  n: trEsito.caselle.filter((c) => c.testo !== c.originale).length,
+                  m: trEsito.caselle.filter((c) => c.daRivedere).length,
+                })}
+              </p>
+            )}
+            <Button
+              className="h-11 w-full grad-magia text-[14px] text-primary-foreground hover:brightness-105"
+              disabled={trBusy}
+              data-testid="traduci-avvia"
+              onClick={() => void runTraduci()}
+            >
+              {trBusy ? (
+                <Loader className="size-4 animate-spin" />
+              ) : (
+                <><Languages className="mr-2 size-4" /> {t("ai.traduci.cta")}</>
+              )}
+            </Button>
+          </div>
+        )}
+
+        {mode === "schizzo" && (
+          <div className="p-4 space-y-4" data-testid="schizzo-panel">
+            <button
+              onClick={() => setMode("menu")}
+              className="flex items-center gap-1 text-[13px] text-muted-foreground hover:text-foreground transition"
+            >
+              <ChevronLeft className="size-4" /> {t("common.back")}
+            </button>
+            <div>
+              <p className="text-nota font-semibold text-foreground">{t("ai.schizzo.action")}</p>
+              <p className="mt-1 text-[13px] leading-snug text-muted-foreground">
+                {t("ai.schizzo.hint")}
+              </p>
+            </div>
+            {schizzoMsg && (
+              <p className="text-[13px] leading-snug text-muted-foreground" data-testid="schizzo-msg">
+                {schizzoMsg}
+              </p>
+            )}
+            <Button
+              className="h-11 w-full grad-magia text-[14px] text-primary-foreground hover:brightness-105"
+              disabled={schizzoBusy}
+              data-testid="schizzo-genera"
+              onClick={() => void generaSchizzo()}
+            >
+              {schizzoBusy ? (
+                <Loader className="size-4 animate-spin" />
+              ) : (
+                <><PencilLine className="mr-2 size-4" /> {t("ai.schizzo.genera")}</>
+              )}
+            </Button>
+          </div>
+        )}
+
+        {mode === "expand" && (
+          <div className="p-4 space-y-4">
+            <button
+              onClick={() => setMode("menu")}
+              className="flex items-center gap-1 text-[13px] text-muted-foreground hover:text-foreground transition"
+            >
+              <ChevronLeft className="size-4" /> {t("common.back")}
+            </button>
+            <div>
+              <p className="text-nota font-semibold text-foreground">{t("ai.expand.title")}</p>
+              <p className="mt-1 text-[13px] leading-snug text-muted-foreground">
+                {t("ai.expand.subtitle")}
+              </p>
+            </div>
+            <label className="block space-y-1.5 text-[13px] text-muted-foreground">
+              <span>Direzione</span>
+              <select
+                value={expandDirection}
+                onChange={(event) => setExpandDirection(event.target.value as typeof expandDirection)}
+                className="h-10 w-full rounded-xl border bg-card px-3 text-[14px] outline-none focus:border-primary/50"
+              >
+                <option value="sinistra">Sinistra</option>
+                <option value="destra">Destra</option>
+                <option value="alto">Alto</option>
+                <option value="basso">Basso</option>
+              </select>
+            </label>
+            <label className="block space-y-1.5 text-[13px] text-muted-foreground">
+              <span>Espansione: {expandPixels} px</span>
+              <input
+                type="range"
+                min={64}
+                max={1024}
+                step={64}
+                value={expandPixels}
+                onChange={(event) => setExpandPixels(Number(event.target.value))}
+                className="w-full"
+              />
+            </label>
+            <Button
+              className="h-11 w-full grad-magia text-[14px] text-primary-foreground hover:brightness-105"
+              disabled={expandBusy}
+              onClick={() => void runExpand()}
+            >
+              {expandBusy ? (
+                <Loader className="size-4 animate-spin" />
+              ) : (
+                <><Expand className="mr-2 size-4" /> Espandi immagine</>
+              )}
+            </Button>
           </div>
         )}
 
@@ -798,6 +1121,8 @@ export const AiSidebar = ({
             </form>
           </div>
         )}
+        {/* VOCE 153 — AI canvas: proponi → conferma o scarta (mai automatico) */}
+        <PannelloAiCanvas editor={editor} />
       </ScrollArea>
       <ToolSidebarClose onClick={onClose} />
     </aside>

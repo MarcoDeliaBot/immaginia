@@ -19,6 +19,7 @@
 import { comprimiImmagine } from "./comprimi";
 import { pesoLeggibile, risparmio } from "./quota";
 import { sogliaVideoMb } from "@/lib/upload-limits";
+import { urlCaricamento } from "@/features/collaborazione/contesto-ospite";
 
 export const CHIAVE_COMPRESSIONE = "immaginia.comprimi";
 
@@ -48,7 +49,7 @@ const spedisciFile = async (
   const corpo = new FormData();
   corpo.append("file", file);
   try {
-    const risposta = await fetch("/api/upload", { method: "POST", body: corpo });
+    const risposta = await fetch(urlCaricamento(), { method: "POST", body: corpo });
     const dati = await risposta.json().catch(() => null);
     if (risposta.status === 507) {
       // ── ⚠️ LA FRASE SEGUE LA CAUSA, E I NUMERI SONO VERI (10/8) ───────────

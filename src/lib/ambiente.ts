@@ -306,6 +306,7 @@ export const AMBIENTE: VoceAmbiente[] = [
 
   // ── AI e immagini di repertorio ─────────────────────────────────────────
   { nome: "REPLICATE_API_TOKEN", classe: "funzione", area: "AI", senza: "generazione immagini e rimozione sfondo con i modelli a pagamento", schema: testo },
+  { nome: "FAL_KEY", classe: "funzione", area: "AI", senza: "espansione immagini e separazione in livelli con fal.ai", schema: testo },
   { nome: "OPENROUTER_API_KEY", classe: "funzione", area: "AI", senza: "i testi scritti dall'assistente", schema: testo },
   // ── L'assistente che propone le bozze di risposta ai ticket (8/8) ──
   // ⚠️ `ASSISTENTE_MODALITA` decide **a chi si mandano i ticket**, che
@@ -513,6 +514,19 @@ export const AMBIENTE: VoceAmbiente[] = [
     senza: "il braccio server Grounded-SAM2 del banco livelli si dichiara «non-configurato»: le misure vengono solo dal braccio browser",
     letta: "src/app/dev/livelli-v2-banco/page.tsx — URL base del server Grounded-SAM2 da interrogare",
     schema: url,
+  },
+  {
+    nome: "RATE_LIMIT_STORE",
+    classe: "funzione",
+    // Area SUA, non «database»: un"area risulta accesa" quando TUTTE le sue
+    // variabili ci sono, e un freno in memoria non spegne il database (stessa
+    // scelta di DB_LOCALE_FINTO, che ha la sua area).
+    area: "rate-limit",
+    senza:
+      "il freno a raffica resta in memoria: il tetto vale per istanza e su Vercel moltiplica per il numero di istanze (voce 10, tranche 1 dopo le fusioni)",
+    letta:
+      "src/lib/rate-limit-condiviso.ts — la scelta dello store del freno (memoria | postgres)",
+    schema: testo,
   },
 ];
 

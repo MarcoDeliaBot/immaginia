@@ -7,6 +7,19 @@
    ═══════════════════════════════════════════════════════════════════════ */
 
 
+/*
+ * ── STRADA (b), DECISA DA MARCO IL 3/9 ──────────────────────────────────
+ * Il marketing resta SEMPRE CHIARO: i token di questo foglio sono FISSI e
+ * non seguono il tema. Il perché: la prima impressione non cambia mai —
+ * e sopra un fondo fisso l'inchiostro dev'essere fisso (precedente voce 53).
+ * --faint era 2,70 anche DI GIORNO, curato dal 107 (#6F6B86 = 4,80).
+ * Misurato (voce 199): di notte i token che seguono il tema scendevano a
+ * 2,42 di contrasto sulla carta chiara, contro il minimo 4,5.
+ * La scelta vive nel blocco `html.dark` sotto il `:root`: stessa palette,
+ * dichiarata due volte, cosí il blocco scuro dell'applicazione perde per
+ * specificitá (0,1,1 contro 0,1,0) a qualunque ordine di caricamento.
+ * ────────────────────────────────────────────────────────────────────────
+ */
 :root {
   /* ── palette brand (§2) ─────────────────────────────────────────── */
   --ink:        #1A1533;   /* inchiostro — testi e superfici scure */
@@ -21,7 +34,7 @@
   --surface-2: #F5F2FB;                                  /* pannelli tenui violacei */
   --fg:        var(--ink);
   --muted:     #6E6A85;                                  /* testo secondario violaceo-neutro */
-  --faint:     #9A96AE;
+  --faint:     #6F6B86;   /* era #9A96AE (2,70 su carta): curato dal 107, consigliato dal Cervello */
   --border:    #ECE7F3;                                  /* hairline calda */
   --border-2:  #DED7EC;
 
@@ -51,6 +64,27 @@
 
   --container: 1568px;
   --gutter: 40px;
+}
+
+/* ── LA PALETTE È FISSA ANCHE DI NOTTE (strada b, vedi in testa) ────────
+   Stessi valori di giorno, ri-dichiarati con specificitá maggiore: chi ha
+   il tema notte vede le STESSE pagine di chi ha il giorno, per decreto e
+   non per caso. globals.css non batte piu' questi token. */
+html.dark {
+  --ink:        #1A1533;
+  --magia:      #7C3AED;
+  --scintilla:  #FFB13D;
+  --carta:      #FAF8F5;
+  --fucsia:     #C026D3;
+  --bg:         var(--carta);
+  --surface:    #FFFFFF;
+  --surface-2:  #F5F2FB;
+  --fg:         var(--ink);
+  --muted:      #6E6A85;
+  /* --faint non si ripete: eredita dal :root (il grigio leggibile è lo stesso di giorno). */
+  --border:     #ECE7F3;
+  --border-2:   #DED7EC;
+  --page-accent: var(--ink);
 }
 
 * , *::before, *::after { box-sizing: border-box; }

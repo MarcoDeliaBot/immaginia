@@ -1,7 +1,8 @@
 "use client";
 
 import Image from "next/image";
-import { Crown, Sparkles } from "lucide-react";
+import {Sparkles} from "lucide-react";
+import { SegnoPro } from "@/components/segno-pro";
 
 import { useI18n } from "@/lib/i18n";
 import { cn } from "@/lib/utils";
@@ -106,7 +107,7 @@ export const TemplateCard = ({
         )}
         {isPro && (
           <div className="absolute top-2 right-2 h-10 w-10 flex items-center justify-center bg-palcoscenico/50 rounded-full -z[10]">
-            <Crown className="size-5 fill-yellow-500 text-yellow-500" />
+            <SegnoPro taglia="l" />
           </div>
         )}
         <div className="opacity-0 group-hover:opacity-100 transition absolute inset-0 bg-palcoscenico/50 flex items-center justify-center rounded-xl backdrop-filter backdrop-blur-sm">

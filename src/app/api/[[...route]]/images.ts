@@ -4,7 +4,9 @@ import type { Context } from "hono";
 import { zValidator } from "@hono/zod-validator";
 
 import { unsplash } from "@/lib/unsplash";
-import { consumeRateLimit, getClientIp } from "@/lib/rate-limit";
+import { getClientIp } from "@/lib/rate-limit";
+import { consumeRateLimitCondiviso } from "@/lib/rate-limit-condiviso";
+import { getDbTx } from "@/db/drizzle-tx";
 import {
   anyExtraProvider,
   extraCurated,
@@ -97,9 +99,9 @@ const unsplashRandom = async (): Promise<StockImage[]> => {
 // il tipo della rotta diventerebbe un'unione e il client tipizzato non saprebbe
 // piu' che `data` esiste. La risposta la scrive ogni rotta, com'e' scritto in
 // `feedback.ts`.
-const freno = (c: Context, quante: number): number | null => {
+const freno = async (c: Context, quante: number): Promise<number | null> => {
   const ip = getClientIp(c.req.raw.headers);
-  const rate = consumeRateLimit(`images:${ip}`, quante, 5 * 60_000);
+  const rate = await consumeRateLimitCondiviso(`images:${ip}`, quante, 5 * 60_000, getDbTx);
   c.header("X-RateLimit-Remaining", String(rate.remaining));
   if (rate.allowed) return null;
   c.header("Retry-After", String(rate.retryAfter));
@@ -109,7 +111,7 @@ const freno = (c: Context, quante: number): number | null => {
 const app = new Hono()
   // "batch" serve solo al client per chiedere un'altra infornata di foto casuali
   .get("/", zValidator("query", z.object({ batch: z.string().optional() })), async (c) => {
-    const attesa = freno(c, 60);
+    const attesa = await freno(c, 60);
     if (attesa !== null)
       return c.json({ error: "rate-limit", retryAfter: attesa }, 429);
     const batch = Math.max(1, parseInt(c.req.valid("query").batch ?? "1", 10) || 1);
@@ -142,7 +144,7 @@ const app = new Hono()
       }),
     ),
     async (c) => {
-      const attesa = freno(c, 60);
+      const attesa = await freno(c, 60);
       if (attesa !== null)
         return c.json({ error: "rate-limit", retryAfter: attesa }, 429);
       const { q, page: rawPage } = c.req.valid("query");
@@ -205,7 +207,7 @@ const app = new Hono()
       // silenzio — cioe' segnalavamo meno usi di quelli veri proprio sulla
       // superficie che ne fa di piu'. Il freno qui e' piu' largo (120): meglio
       // segnalare troppo che rischiare l'accesso in produzione.
-      const attesa = freno(c, 120);
+      const attesa = await freno(c, 120);
       if (attesa !== null)
         return c.json({ error: "rate-limit", retryAfter: attesa }, 429);
       const { url } = c.req.valid("query");
@@ -276,14 +278,19 @@ const app = new Hono()
       }
     },
   )
-  // ── I VIDEO DI PEXELS (voce 237, 26/8) ─────────────────────────────────────
+  // 163: la scheda Video del pannello è ACCESA DAL SERVER — questo booleano
+  // segue la chiave (niente valori esposti, niente chiamate a Pexels qui).
+  .get("/videos/abilitato", async (c) => {
+    return c.json({ data: { abilitato: pexelsEnabled() } });
+  })
+    // ── I VIDEO DI PEXELS (voce 237, 26/8) ─────────────────────────────────────
   // Stessa chiave, stesso limitatore e stessa forma della ricerca foto. La
   //丝orgente è dichiarata a schermo come vuole Pexels: «Videos by Pexels».
   .get(
     "/videos/search",
     async (c) => {
       const ip = getClientIp(c.req.raw.headers);
-      const rate = consumeRateLimit(`videos:${ip}`, 40, 5 * 60_000);
+      const rate = await consumeRateLimitCondiviso(`videos:${ip}`, 40, 5 * 60_000, getDbTx);
       if (!rate.allowed) {
         c.header("Retry-After", String(rate.retryAfter));
         return c.json({ error: "rate-limit" }, 429);

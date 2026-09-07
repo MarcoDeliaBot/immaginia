@@ -6,7 +6,10 @@ import { zValidator } from "@hono/zod-validator";
 
 import { db } from "@/db/drizzle";
 import { ticketMessages, tickets } from "@/db/schema";
-import { consumeRateLimit, getClientIp } from "@/lib/rate-limit";
+import { statoModerazione } from "@/lib/server/moderazione";
+import { getClientIp } from "@/lib/rate-limit";
+import { consumeRateLimitCondiviso } from "@/lib/rate-limit-condiviso";
+import { getDbTx } from "@/db/drizzle-tx";
 import { ensureSupportTables } from "@/db/ensure-product-tables";
 import { rowsOf } from "@/lib/server/sql-rows";
 import { programmaAvviso } from "@/lib/server/ticket-avviso";
@@ -21,17 +24,18 @@ const category = z.enum([
   "altro",
 ]);
 
-const rateBlocked = (
+const rateBlocked = async (
   headers: Headers,
   userId: string,
   action: string,
   limit: number,
 ) => {
   const ip = getClientIp(headers);
-  const result = consumeRateLimit(
+  const result = await consumeRateLimitCondiviso(
     `ticket:${action}:${userId}:${ip}`,
     limit,
     15 * 60_000,
+    getDbTx,
   );
   return result.allowed ? null : result;
 };
@@ -77,7 +81,7 @@ const app = new Hono()
     async (c) => {
       const me = c.get("authUser").token?.id;
       if (!me) return c.json({ error: "Unauthorized" }, 401);
-      const blocked = rateBlocked(c.req.raw.headers, me, "create", 10);
+      const blocked = await rateBlocked(c.req.raw.headers, me, "create", 10);
       if (blocked) {
         c.header("Retry-After", String(blocked.retryAfter));
         return c.json({ error: "rate-limit" }, 429);
@@ -138,6 +142,83 @@ const app = new Hono()
       }
     },
   )
+  // ── L'APPELLO (voce 163, tranche 0 — incarico 130) ──────────────────────
+  // Chi è limitato per errore non aveva nessun gesto per dirlo: «appello»
+  // compariva in due file e in nessun dizionario. L'appello è un ticket con
+  // l'etichetta giusta: il registro È la riga del ticket (chi, quando, motivo,
+  // testo) e Marco lo vede nel pannello che già esiste, con la categoria
+  // «appello». Nessuna tavola nuova.
+  //
+  // ⚠️ Il motivo della limitazione NON lo scrive l'utente: lo legge il server
+  // da statoModerazione. ⚠️ UN SOLO APPELLO APERTO per utente: controllo
+  // esplicito qui, e la coppia (source, refId) è coperta dall'indice unico
+  // del 24/7 come sicurezza di corsa.
+  .post(
+    "/appello",
+    verifyAuth(),
+    zValidator(
+      "json",
+      z.object({
+        messaggio: z.string().trim().min(3).max(1_000),
+      }),
+    ),
+    async (c) => {
+      const me = c.get("authUser").token?.id;
+      if (!me) return c.json({ error: "Unauthorized" }, 401);
+      const blocked = await rateBlocked(c.req.raw.headers, me, "appello", 3);
+      if (blocked) {
+        c.header("Retry-After", String(blocked.retryAfter));
+        return c.json({ error: "rate-limit" }, 429);
+      }
+      // Il motivo lo dice l'ufficio, non l'appellante: se non sei limitato,
+      // non c'è niente da appellare.
+      const moderazione = await statoModerazione(me);
+      if (!moderazione.bloccato) {
+        return c.json({ error: "non-limitato" }, 400);
+      }
+      try {
+        await ensureSupportTables();
+        const refId = "appello:" + me;
+        const aperti = rowsOf(
+          await db.execute(sql`
+            SELECT "id" FROM "ticket"
+            WHERE "source" = 'appello' AND "refId" = ${refId} AND "status" = 'aperto'
+            LIMIT 1
+          `),
+        );
+        if (aperti.length > 0) {
+          return c.json({ error: "appello-gia-aperto" }, 409);
+        }
+        const ticketId = crypto.randomUUID();
+        const messageId = crypto.randomUUID();
+        const adesso = new Date();
+        const oggetto = moderazione.motivo
+          ? "Appello di moderazione (motivo: " + moderazione.motivo + ")"
+          : "Appello di moderazione";
+        // Stessa istruzione unica del POST principale: ticket e primo
+        // messaggio entrano insieme oppure non entra nulla.
+        await db.execute(sql`
+          WITH new_ticket AS (
+            INSERT INTO "ticket"
+              ("id", "userId", "subject", "category", "status", "priority",
+               "source", "refId", "createdAt", "updatedAt")
+            VALUES (${ticketId}, ${me}, ${oggetto}, 'appello',
+                    'aperto', 'alta', 'appello', ${refId}, ${adesso}, ${adesso})
+            RETURNING "id"
+          )
+          INSERT INTO "ticket_message"
+            ("id", "ticketId", "authorId", "fromAdmin", "text", "createdAt")
+          SELECT ${messageId}, new_ticket."id", ${me}, false,
+                 ${c.req.valid("json").messaggio}, ${adesso}
+          FROM new_ticket
+        `);
+        return c.json({ ok: true, id: ticketId, ricevutoIl: adesso.toISOString() }, 201);
+      } catch (errore) {
+        console.error("[tickets] appello non registrato", errore);
+        return c.json({ error: "unavailable" }, 503);
+      }
+    },
+  )
   .get(
     "/:id",
     verifyAuth(),
@@ -191,7 +272,7 @@ const app = new Hono()
     async (c) => {
       const me = c.get("authUser").token?.id;
       if (!me) return c.json({ error: "Unauthorized" }, 401);
-      const blocked = rateBlocked(c.req.raw.headers, me, "reply", 30);
+      const blocked = await rateBlocked(c.req.raw.headers, me, "reply", 30);
       if (blocked) {
         c.header("Retry-After", String(blocked.retryAfter));
         return c.json({ error: "rate-limit" }, 429);

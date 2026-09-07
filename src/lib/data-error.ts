@@ -1,16 +1,6 @@
 // ─────────────────────────────────────────────────────────────────────────────
 // «NON E' RIUSCITO» CONTRO «NON C'E' IL SERVIZIO» (27/7).
 //
-// ── LO STESSO DIFETTO, DALL'ALTRA PARTE ──
-// Il controllo di salute buttava via l'errore con un `catch {}`. I lettori di
-// dati facevano l'equivalente:
-//
-//   if (!response.ok) throw new Error("Failed to fetch projects");
-//
-// Il server rispondeva 503 spiegando che il database non era raggiungibile, e
-// quella spiegazione veniva scartata sulla soglia. Da fuori: tre scritte
-// identiche e mute che sembravano tre guasti diversi, mentre era uno solo.
-//
 // ── PERCHE' LA DISTINZIONE CAMBIA COSA FA LA PERSONA ──
 // «Non e' riuscito a caricare i progetti» fa pensare che i progetti siano
 // rotti — e chi ci ha dentro un mese di lavoro si spaventa. «Il servizio dati

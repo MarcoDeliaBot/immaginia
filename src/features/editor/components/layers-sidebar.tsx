@@ -43,11 +43,10 @@ const isText = (t?: string) =>
   t === "textbox" || t === "i-text" || t === "text";
 
 const labelFor = (o: fabric.Object): string => {
-  const custom = (o as any).label;
+  const custom = o.label;
   if (typeof custom === "string" && custom.trim()) return custom.slice(0, 40);
 
   if (isText(o.type)) {
-    // @ts-expect-error — i testi hanno .text
     const txt: string = o.text ?? "";
     return txt.trim() ? txt.trim().slice(0, 26) : t("layers.type.text");
   }
@@ -74,8 +73,8 @@ const thumbSig = (o: fabric.Object): string =>
     (o.scaleY ?? 1).toFixed(2),
     Math.round(o.angle ?? 0),
     String(o.fill ?? ""),
-    (o as any).text ?? "",
-    (o as any).src ?? (o as any)._element?.src ?? "",
+    o.text ?? "",
+    o.src ?? (o._element instanceof HTMLImageElement ? o._element.src : undefined) ?? "",
     o.flipX ? "1" : "0",
     o.flipY ? "1" : "0",
   ].join("|");
@@ -165,7 +164,7 @@ export const LayersSidebar = ({
   const commitRename = () => {
     if (!editing) return;
     const v = editValue.trim();
-    (editing as any).label = v || undefined;
+    editing.label = v || undefined;
     setEditing(null);
     canvas?.fire("object:modified", {});
     refresh();
@@ -388,7 +387,7 @@ export const LayersSidebar = ({
     // VOCE 225: una riga e' accesa se sta NELLA scelta, non solo se e' l'unica
     // — cosi' tela e pannello mostrano sempre la stessa selezione.
     const isActive = o === active || attivi.includes(o);
-    const locked = !!(o as any).locked;
+    const locked = !!o.locked;
     const isGroup = o.type === "group";
     const children = isGroup
       ? [...(o as fabric.Group).getObjects()].reverse()
@@ -408,12 +407,12 @@ export const LayersSidebar = ({
     const thumb = modo === "immagine" ? thumbFor(o) : null;
     const draggable = index !== null && tab === "all";
     const customName =
-      typeof (o as any).label === "string" && (o as any).label.trim()
-        ? (o as any).label.slice(0, 40)
+      typeof o.label === "string" && o.label.trim()
+        ? o.label.slice(0, 40)
         : "";
 
     return (
-      <div key={(o as any).__uid ?? `${depth}-${index}-${labelFor(o)}`}>
+      <div key={o.__uid ?? `${depth}-${index}-${labelFor(o)}`}>
         <div
           onClick={(e) => select(o, e, index)}
           // VOCE 225: la scelta anche da tastiera — la riga si raggiunge con

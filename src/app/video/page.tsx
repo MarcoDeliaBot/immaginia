@@ -70,6 +70,7 @@ import { Input } from "@/components/ui/input";
 import { cn } from "@/lib/utils";
 import { cueAt, normalizeCues, type SubtitleCue } from "@/lib/subtitles";
 import { SubtitlesPanel } from "./subtitles-panel";
+import { useScorciatoieVideo } from "@/features/video/use-scorciatoie-video";
 import {
   clamp01,
   newTextOverlay,
@@ -1493,6 +1494,21 @@ export default function VideoStudioPage() {
     drawFrame(curRef.current);
   };
 
+  // ── 131: LE SCORCIATOIE (voce 6) — ogni tasto chiama una funzione che esiste
+  // già qui sopra: niente comportamento nuovo, solo tasti. Il passo dei
+  // fotogrammi usa seek con 1/30 s, la risoluzione con cui lo Studio esporta.
+  useScorciatoieVideo({
+    canUndo: Boolean(history && histCanUndo(history)),
+    doUndo,
+    canRedo: Boolean(history && histCanRedo(history)),
+    doRedo,
+    riproduciOPausa: () => {
+      if (playingRef.current) stop();
+      else play();
+    },
+    passo: (secondi) => seek(curRef.current + secondi),
+  });
+
   // ── I QUATTRO LATI DEL RETTANGOLO ───────────────────────────────────────────
   // Quattro maniglie sui lati, non otto agli angoli: due gesti (sposta un
   // bordo, sposta il rettangolo) coprono tutto, e su un telefono otto bersagli
@@ -2594,7 +2610,7 @@ export default function VideoStudioPage() {
                 variant="outline"
                 data-testid="video-undo"
                 aria-label={t("video.undo")}
-                title={t("video.undo")}
+                title={`${t("video.undo")} (Ctrl+Z)`}
                 disabled={!history || !histCanUndo(history)}
                 onClick={doUndo}
                 className="h-11 w-11"
@@ -2606,7 +2622,7 @@ export default function VideoStudioPage() {
                 variant="outline"
                 data-testid="video-redo"
                 aria-label={t("video.redo")}
-                title={t("video.redo")}
+                title={`${t("video.redo")} (Ctrl+Shift+Z)`}
                 disabled={!history || !histCanRedo(history)}
                 onClick={doRedo}
                 className="h-11 w-11"
@@ -2646,6 +2662,7 @@ export default function VideoStudioPage() {
                 size="icon"
                 variant="outline"
                 data-testid="video-play"
+                aria-label={playing ? t("a11y.video.pause") : t("a11y.video.play")}
                 disabled={!clips.length}
                 onClick={() => (playing ? stop() : play())}
               >
@@ -2667,6 +2684,7 @@ export default function VideoStudioPage() {
               <Button
                 size="icon"
                 variant="outline"
+                aria-label={t("video.splitTip")}
                 title={t("video.splitTip")}
                 data-testid="video-split"
                 onClick={splitAtPlayhead}
@@ -2674,7 +2692,7 @@ export default function VideoStudioPage() {
               >
                 <Scissors className="size-4" />
               </Button>
-              <Button size="icon" variant="outline" title={t("video.frame")} onClick={snapFrame} disabled={!clips.length}>
+              <Button size="icon" variant="outline" aria-label={t("video.frame")} title={t("video.frame")} onClick={snapFrame} disabled={!clips.length}>
                 <Camera className="size-4" />
               </Button>
             </div>

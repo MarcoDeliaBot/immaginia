@@ -109,7 +109,8 @@ test("entrambe le rotte sono riservate al superuser", () => {
 
 test("la rotta che comanda pretende di sapere se aprire o chiudere", () => {
   // Un corpo vuoto non deve valere «chiudi» ne' «apri»: deve valere rifiuto.
-  assert.match(ROTTE, /typeof corpo\.apri !== "boolean"/);
+  // 157: la stessa pretesa, nello schema zod (un corpo senza  booleano è rifiuto).
+  assert.match(ROTTE, /apri: z\.boolean\(\)/);
   assert.match(ROTTE, /400/);
 });
 

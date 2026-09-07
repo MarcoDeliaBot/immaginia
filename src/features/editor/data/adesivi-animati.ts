@@ -19,7 +19,11 @@
 // ─────────────────────────────────────────────────────────────────────────────
 
 import type { LoopKind } from "@/features/editor/utils/animation";
-import type { StickerCategory, StickerLicense } from "@/features/editor/data/stickers";
+import {
+  PROVENIENZA_STICKER,
+  type StickerCategory,
+  type StickerLicense,
+} from "@/features/editor/data/stickers";
 
 /** Preset di animazione del documento applicato all'adesivo. */
 export interface AdesivoAnimatoPreset {
@@ -50,12 +54,7 @@ export interface AdesivoAnimato {
 }
 
 // ── LA LICENZA DEGLI STICKER MIT (Vijay Verma) ──────────────────────────────
-const MIT_VIJAY_VERMA: StickerLicense = {
-  spdx: "MIT",
-  source: "Vijay Verma — illlustrations.co (100 days of illustrations)",
-  url: "https://illlustrations.co/",
-  requiresAttribution: false,
-};
+const MIT_VIJAY_VERMA: StickerLicense = PROVENIENZA_STICKER;
 
 /**
  * La collezione. Ogni voce riusa UN file già in `public/stickers/` (MIT) e gli
@@ -63,6 +62,22 @@ const MIT_VIJAY_VERMA: StickerLicense = {
  * Le etichette rispecchiano quelle di stickers.ts — sono gli stessi file,
  * quindi i nomi mostrati all'utente non devono sorprendere.
  */
+/**
+ * La guardia della provenienza (incarico 63): un adesivo senza licenza
+ * completa (SPDX, sorgente, URL) NON entra nella libreria, anche se qualcuno
+ * lo aggiunge al catalogo per errore. Pura: la prova la esercita con una voce
+ * difettosa finta senza toccare il catalogo vero.
+ */
+export const adesiviConProvenienza = (
+  voci: readonly AdesivoAnimato[] = ADESIVI_ANIMATI,
+): AdesivoAnimato[] =>
+  voci.filter(
+    (a) =>
+      a.license.spdx.trim().length > 0 &&
+      a.license.source.trim().length > 0 &&
+      a.license.url.trim().length > 0,
+  );
+
 export const ADESIVI_ANIMATI: AdesivoAnimato[] = [
   {
     id: "anim-firework",

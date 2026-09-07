@@ -25,7 +25,9 @@ import type { Context } from "hono";
 import { z } from "zod";
 import { zValidator } from "@hono/zod-validator";
 
-import { getClientIp, consumeRateLimit } from "@/lib/rate-limit";
+import { getClientIp } from "@/lib/rate-limit";
+import { consumeRateLimitCondiviso } from "@/lib/rate-limit-condiviso";
+import { getDbTx } from "@/db/drizzle-tx";
 import { signImageUrl, verifyImageSig } from "@/features/images/providers";
 import {
   costruisciUrlRicerca,
@@ -40,9 +42,9 @@ const PESO_BRANO_MAX = 30_000_000;
 
 const cache = new Map<string, { quando: number; corpi: unknown }>();
 
-const freno = (c: Context, nome: string, quante: number): number | null => {
+const freno = async (c: Context, nome: string, quante: number): Promise<number | null> => {
   const ip = getClientIp(c.req.raw.headers);
-  const rate = consumeRateLimit(`musica-libera:${nome}:${ip}`, quante, 5 * 60_000);
+  const rate = await consumeRateLimitCondiviso(`musica-libera:${nome}:${ip}`, quante, 5 * 60_000, getDbTx);
   c.header("X-RateLimit-Remaining", String(rate.remaining));
   if (rate.allowed) return null;
   c.header("Retry-After", String(rate.retryAfter));
@@ -120,7 +122,7 @@ const app = new Hono()
       }),
     ),
     async (c) => {
-      const attesa = freno(c, "ricerca", 20);
+      const attesa = await freno(c, "ricerca", 20);
       if (attesa !== null) return c.json({ error: "rate-limit", retryAfter: attesa }, 429);
       const { q, pagina } = c.req.valid("query");
 
@@ -167,7 +169,7 @@ const app = new Hono()
       z.object({ u: z.string().url(), s: z.string().min(8) }),
     ),
     async (c) => {
-      const attesa = freno(c, "scarica", 12);
+      const attesa = await freno(c, "scarica", 12);
       if (attesa !== null) return c.json({ error: "rate-limit", retryAfter: attesa }, 429);
       const { u, s } = c.req.valid("query");
 

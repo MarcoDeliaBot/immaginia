@@ -3524,5 +3524,31 @@
   ],
   "font.cat.ricorrenze": [
     "fr"
+  ],
+  "scarica.pagine": [
+    "fr"
+  ],
+  "scarica.digitale": [
+    "ca",
+    "da",
+    "de",
+    "es",
+    "pt",
+    "ro"
+  ],
+  "scorciatoie.apri": [
+    "mt"
+  ],
+  "a11y.video.pause": [
+    "da",
+    "de",
+    "fr",
+    "no"
+  ],
+  "trova.trova": [
+    "da"
+  ],
+  "trova.bottoneTrova": [
+    "da"
   ]
 }

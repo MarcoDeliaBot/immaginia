@@ -45,6 +45,16 @@ import { rowsOf } from "@/lib/server/sql-rows";
 export const AZIONI_MODERAZIONE = ["limita", "sospendi", "riabilita"] as const;
 export type AzioneModerazione = (typeof AZIONI_MODERAZIONE)[number];
 
+/**
+ * VOCE 163 — LE RIGHE CHE NON SONO SANCIONI. Il ricorso di chi è moderato e
+ * l'esito del revisore ENTRANO nel registro append-only come righe, ma NON
+ * sono misure: non devono cambiare lo stato (un ricorso che blocca da solo
+ * would be il contrario del diritto di difesa) né nascondere la misura che
+ * c'era prima. Le query di stato le ESCLUDONO; la storia le mostra tutte.
+ */
+export const AZIONI_SOLO_REGISTRO = ["ricorso", "esito-ricorso"] as const;
+const filtroSoloRegistro = sql`AND "azione" NOT IN ('ricorso', 'esito-ricorso')`;
+
 export interface StatoModerazione {
   /** Se `true` non può pubblicare né commentare, adesso. */
   bloccato: boolean;
@@ -112,6 +122,7 @@ export const statoModerazione = async (
         SELECT "azione", "motivo", "fino", "attoreId", "createdAt"
         FROM "moderation_action"
         WHERE "userId" = ${userId}
+        ${filtroSoloRegistro}
         ORDER BY "createdAt" DESC
         LIMIT 1
       `),
@@ -141,6 +152,8 @@ export interface EsitoModerazione {
  */
 export const applicaModerazione = async ({
   userId,
+  // VOCE 163: accetta anche le azioni SOLO-REGISTRO (ricorso, esito-ricorso):
+  // sono righe di storia, non misure — non cambiano la lettura dello stato
   azione,
   motivo,
   giorni,
@@ -148,7 +161,7 @@ export const applicaModerazione = async ({
   adesso = new Date(),
 }: {
   userId: string;
-  azione: AzioneModerazione;
+  azione: AzioneModerazione | (typeof AZIONI_SOLO_REGISTRO)[number];
   motivo?: string | null;
   giorni?: number | null;
   attoreId: string | null;
@@ -232,6 +245,7 @@ export const statiModerazione = async (
                "userId", "azione", "motivo", "fino", "attoreId", "createdAt"
         FROM "moderation_action"
         WHERE "userId" IN (${sql.join(userIds.map((x) => sql`${x}`), sql`, `)})
+        ${filtroSoloRegistro}
         ORDER BY "userId", "createdAt" DESC
       `),
     );

@@ -1,4 +1,5 @@
 import { fabric } from "fabric";
+import { usePaywall } from "@/features/subscriptions/hooks/use-paywall";
 import { useRef } from "react";
 import { useEvent } from "react-use";
 
@@ -7,6 +8,9 @@ import {
   selectedConnectorId,
 } from "@/features/editor/utils/connector-links";
 import { bloccaInDemo } from "@/features/editor/utils/demo-blocco";
+import {
+  cancellazioneConsentita,
+} from "@/features/editor/utils/elementi-pro";
 import {
   apriTestoDellaForma,
   puoAvereTestoDentro,
@@ -29,9 +33,11 @@ interface UseHotkeysProps {
   paste: () => void;
 }
 
-const isLocked = (o: fabric.Object) => !!(o as any).locked;
+const isLocked = (o: fabric.Object) => !!o.locked;
 
 export const useHotkeys = ({ canvas, undo, redo, save, copy, paste }: UseHotkeysProps) => {
+  // VOCE 293 tranche 0: il Canc non cancella gli elementi Pro di chi non paga.
+  const { puoAprire } = usePaywall();
   // Una raffica di frecce = UN solo passo di undo: salviamo poco dopo l'ultima.
   const nudgeTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
 
@@ -47,7 +53,7 @@ export const useHotkeys = ({ canvas, undo, redo, save, copy, paste }: UseHotkeys
       // gli elementi bloccati non si eliminano
       canvas
         .getActiveObjects()
-        .filter((o) => !isLocked(o))
+        .filter((o) => !isLocked(o) && cancellazioneConsentita(o, puoAprire))
         .forEach((o) => canvas.remove(o));
       canvas.discardActiveObject();
       canvas.renderAll();
@@ -64,6 +70,25 @@ export const useHotkeys = ({ canvas, undo, redo, save, copy, paste }: UseHotkeys
         canvas.discardActiveObject();
         canvas.requestRenderAll();
       }
+      return;
+    }
+
+    // Trova e sostituisci (140): Ctrl+F apre la finestra, come Canva —
+    // preventDefault per non aprire la ricerca del browser. Il guard isInput
+    // sopra ha già fatto return: in un campo di testo Ctrl+F resta del campo.
+    if (isCtrlKey && event.key === "f") {
+      event.preventDefault();
+      window.dispatchEvent(new Event("immaginia:trova"));
+      return;
+    }
+
+    // La scheda delle scorciatoie (138): il «?» (Shift+/ sulle tastiere
+    // it/us) apre il riquadro, con lo stesso canale del bottone in footer.
+    // Il guard isInput sopra ha già fatto return: dentro un campo di testo
+    // il punto interrogativo si SCRIVE, come deve.
+    if (event.key === "?") {
+      event.preventDefault();
+      window.dispatchEvent(new Event("immaginia:scorciatoie"));
       return;
     }
 

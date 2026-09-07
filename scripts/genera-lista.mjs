@@ -78,10 +78,10 @@ const pulisci = (t) =>
 // ─────────────────────────────────────────────────────────────────────────────
 const PARZIALI = new Set([
   "4", "6", "9", "10", "25", "29", "32", "33", "35", "36",
-  "38", "40", "42", "53", "61", "64",
-  "68", "71", "78", "82", "89", "90", "91", "93", "94", "15", "69", "92",
-  "97", "100", "101", "102", "110", "112", "113",
-  "117", "121", "122", "123", "126", "127", "128",
+  "38", "40", "42", "53", "61",
+  "68", "71", "78", "89", "90", "91", "93", "94", "15", "69", "92",
+  "97", "100", "101", "102", "110", "112",
+  "117", "121", "122", "123", "126", "127",
   "119", "120", "132", "134", "136", "139", "140",
   // 14/8: la 105 e' implementata, verificata e integrata localmente su main
   // — build di produzione verde e prova anonima 60/60 — ma NON inviata e non
@@ -103,7 +103,6 @@ const PARZIALI = new Set([
   // che la misura ha corretto. «Estrai audio» esiste gia' (158), un video si
   // inserisce gia' nello Studio Video (159) e un audio entra gia' come musica
   // di sottofondo (160): quello che manca e' scritto voce per voce.
-  "160",
   // 17/8: la 157 entra qui. Il commento che stava in questa riga diceva che
   // restava fuori «perche' li' non e' consegnato niente, perche' chiede di
   // TOGLIERE un accesso»: era vero il 16/8 e non lo e' piu'. Marco si e'
@@ -117,12 +116,15 @@ const PARZIALI = new Set([
   // in ROADMAP.md non basta, e il 17/8 e' costato un giro per scoprirlo.
   ]);
 const IN_LAVORAZIONE = new Set(["138"]);
-const BLOCCATE = new Set(["11", "22", "26", "73", "79"]);
+// 4/9: la 79 esce (chiusa); 128, 129 e 293 entrano — bloccate dal migratore
+// canonico deciso da ZCode: niente tavole nuove finché db:migrate non sta nel
+// rito di pubblicazione (drizzle canonico, admin-migrations congelato).
+const BLOCCATE = new Set(["22", "26", "73", "128", "129", "293", "288", "296"]);
 
 // «Miei» significa che posso scrivere il codice, non sempre che posso anche
 // accenderlo, spendere, firmare o approvarlo su un servizio di terzi.
 const CONDIVISE_CON_MARCO = new Set([
-  "10", "22", "25", "26", "33", "73", "79", "89", "92", "93",
+  "10", "22", "25", "26", "33", "73", "89", "92", "93",
   "100", "101", "102", "119", "120",
   // 22/8, notte: le tre voci di grafica misurate e non riparate. Non sono
   // «mie» perche' il prossimo gesto e' una SCELTA di Marco, non una riga di
@@ -130,7 +132,8 @@ const CONDIVISE_CON_MARCO = new Set([
   // diventa l'hover del pulsante d'azione del cruscotto (200), e come si tratta
   // di notte un idioma di grafica che vive in otto file (201). Scritte «mie»
   // gli direbbero che non sta aspettando nessuno, e non e' vero.
-  "199", "200",
+  // 4/9: la 199 esce — strada (b) decisa da Marco il 3/9 e consegnata dall'incarico 97 (fusa in main).
+  "200",
   // 17/8, POMERIGGIO: la 164 esce da qui. Ci era entrata la mattina perche' la
   // visibilita' dei modelli dati alla comunita' era una decisione commerciale
   // di Marco ancora da prendere; nel pomeriggio l'ha presa — approvato vuol
@@ -169,7 +172,6 @@ const PROSSIMI_ESPLICITI = new Map([
   ["109", "Progettare consenso Drive separato, cartella scelta e permesso minimo; salvare progetto modificabile e anteprima aggiornando lo stesso file. Verificare prima limiti e revisione OAuth di Google."],
   ["110", "Costruire una raccolta fissa di scene e un confronto su geometria, materiali, luce, fedeltà e proporzioni, così ogni cambio di modello rende visibile un peggioramento."],
   ["112", "Prima di scegliere un motore, verificare uso commerciale di codice, singoli pesi e dati; se supera il controllo, progettare ritocco volto lato server e gli effetti come capacità interne."],
-  ["113", "Trasformare la sola gomma in tre pennelli espliciti — aggiungi, togli, ricolora — con risultato modificabile, undo unico e nessun campo di testo obbligatorio."],
   ["114", "Aggiungere un confronto prima/dopo trascinabile dentro le operazioni AI, accessibile da tastiera e gesto, senza duplicare il file né alterare l'undo."],
   ["117", "Creare schema/migrazione e pipeline con generationId, ricetta completa versionata, file ed esiti; poi una console Admin paginata, filtrabile e con registro di ogni apertura/esportazione."],
   ["119", "Con la migrazione già applicata, provare in anteprima con due account ownership, salvataggio, nuova pubblicazione, ritiro, copia e revisioni; chiudere soltanto dopo il collaudo vivo."],

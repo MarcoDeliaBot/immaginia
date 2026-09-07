@@ -48,9 +48,15 @@ test("i nomi delle cache combaciano con quelli delle letture pubbliche", () => {
 
 test("M1 — pubblicare ha il freno a raffica come le altre mutazioni", () => {
   const src = readFileSync(ROTTA, "utf8");
-  const dalPublish = src.slice(src.indexOf('"/publish/:projectId"'), src.indexOf("statoModerazione(id)"));
+  // ⚠️ INCARICO 90: si guarda TUTTA la rotta publish, non il tratto prima
+  // della moderazione. Il freno sta DOPO la moderazione (un account limitato
+  // prende 403, non 429 — lo dichiara il commento in social.ts): il vecchio
+  // taglio fino a statoModerazione codificava l'ordine sbagliato e avrebbe
+  // fatto passare una rotta senza freno purché prima della moderazione.
+  const inizio = src.indexOf('"/publish/:projectId"');
+  const rotta = src.slice(inizio, src.indexOf(".delete(", inizio));
   assert.ok(
-    dalPublish.includes('socialMutationLimit("publish", id)'),
+    rotta.includes('socialMutationLimit("publish", id)'),
     "la rotta di pubblicazione non ha il limite a raffica",
   );
   const integrità = readFileSync("src/lib/server/social-integrity.ts", "utf8");

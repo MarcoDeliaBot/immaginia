@@ -7,7 +7,9 @@ import { and, eq, isNull, lt, or, sql } from "drizzle-orm";
 import { db } from "@/db/drizzle";
 import { ensureOauthTables } from "@/db/ensure-product-tables";
 import { oauthClients, oauthCodes, oauthTokens } from "@/db/schema";
-import { consumeRateLimit, getClientIp } from "@/lib/rate-limit";
+import { getClientIp } from "@/lib/rate-limit";
+import { consumeRateLimitCondiviso } from "@/lib/rate-limit-condiviso";
+import { getDbTx } from "@/db/drizzle-tx";
 import { logActivity } from "@/lib/activity";
 import { risorsaMcp } from "@/lib/oauth/indirizzi";
 import {
@@ -143,10 +145,11 @@ const app = new Hono()
       },
     ),
     async (c) => {
-      const limite = consumeRateLimit(
+      const limite = await consumeRateLimitCondiviso(
         `oauth:register:${getClientIp(c.req.raw.headers)}`,
         10,
         3_600_000,
+        getDbTx,
       );
       if (!limite.allowed) {
         c.header("Retry-After", String(limite.retryAfter));
@@ -255,7 +258,7 @@ const app = new Hono()
       const auth = c.get("authUser");
       if (!auth.token?.id) return c.json(erroreOauth("access_denied"), 401);
 
-      const limite = consumeRateLimit(`oauth:consenso:${auth.token.id}`, 30, 60_000);
+      const limite = await consumeRateLimitCondiviso(`oauth:consenso:${auth.token.id}`, 30, 60_000, getDbTx);
       if (!limite.allowed) {
         c.header("Retry-After", String(limite.retryAfter));
         return c.json(erroreOauth("invalid_request", "troppe richieste"), 429);
@@ -343,7 +346,7 @@ const app = new Hono()
   // ───────────────────────────────────────────────────────────────────────────
   .post("/token", async (c) => {
     const ip = getClientIp(c.req.raw.headers);
-    const limite = consumeRateLimit(`oauth:token:${ip}`, 60, 60_000);
+    const limite = await consumeRateLimitCondiviso(`oauth:token:${ip}`, 60, 60_000, getDbTx);
     if (!limite.allowed) {
       c.header("Retry-After", String(limite.retryAfter));
       return c.json(erroreOauth("invalid_request", "troppe richieste"), 429);
@@ -401,10 +404,11 @@ const app = new Hono()
   // revocare un refresh token spegne anche gli access token nati con lui —
   // altrimenti «ho revocato» sarebbe una frase falsa per un'ora.
   .post("/revoke", async (c) => {
-    const limite = consumeRateLimit(
+    const limite = await consumeRateLimitCondiviso(
       `oauth:revoke:${getClientIp(c.req.raw.headers)}`,
       60,
       60_000,
+      getDbTx,
     );
     if (!limite.allowed) {
       c.header("Retry-After", String(limite.retryAfter));

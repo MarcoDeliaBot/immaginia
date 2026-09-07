@@ -39,6 +39,8 @@ import {
   trovaFoglio,
 } from "@/features/editor/utils/grid-guides";
 import { applyLockProps, isLocked } from "@/features/editor/utils/lock";
+import { installaSerializzazioneTesto } from "@/features/editor/utils/text-interaction";
+import { creaGruppiEBlocco } from "@/features/editor/utils/editor-gruppi-blocco";
 import { attivaScalaProporzionaleSulleFoto } from "@/features/editor/utils/scala-proporzionale";
 import {
   apriModificaSfondo,
@@ -49,6 +51,7 @@ import {
   togliSfondoPagina,
   trovaSfondoPagina,
 } from "@/features/editor/utils/page-background";
+import { creaCambioFormato } from "@/features/editor/utils/cambio-formato-riflusso";
 import {
   PageState,
   MAX_PAGES,
@@ -92,7 +95,6 @@ import {
 } from "@/features/editor/utils/watermark";
 // Helper puri estratti (Marco 23/7: "spezzare i moduli giganti").
 import {
-  setupRotationControl,
   isStyledLine,
   recolorStyledLine,
   getStyledLineColor,
@@ -118,29 +120,14 @@ import { createStyleCropTools } from "@/features/editor/utils/editor-style-crop"
 import { applicaGradienteSelezione, gradienteLineare, creaStrumentiGradiente } from "@/features/editor/utils/editor-gradient";
 import { createShapeFactories } from "@/features/editor/utils/editor-shape-factories";
 import { indirizzoInterno, jsonConIndirizziInterni } from "@/lib/storage/indirizzo-interno";
+import { usePaywall } from "@/features/subscriptions/hooks/use-paywall";
+import { applicaVincoliPro } from "@/features/editor/utils/elementi-pro";
+import { fireCanvasEvent, type FilterMark } from "@/features/editor/utils/editor-object-helpers";
 
 
-// I control di rotazione, gli helper del colore delle linee stilizzate e la
-// ricostruzione della catena filtri immagine vivono ora in
-// utils/editor-object-helpers.ts (Marco 23/7). Il setup del controllo di
-// rotazione va eseguito una volta al caricamento del modulo (è idempotente).
-setupRotationControl();
-
-// ── Marcatori nostri sugli oggetti Fabric (26/7, sesto split) ──
-// Erano letti con `as any` sparsi: tre tipi qui valgono più di venti
-// asserzioni là, perché dicono anche *che cosa* significano quei campi.
-type FilterMark = fabric.Object & { filterName?: string };
-
-/**
- * Eventi nostri sul canvas. Fabric tipizza solo i suoi, e ogni `fire` di un
- * evento personalizzato richiedeva un `as any`: qui l'asserzione è **una**, e
- * ha un nome che spiega perché serve.
- */
-const fireCanvasEvent = (canvas: fabric.Canvas, name: string) => {
-  (canvas.fire as (event: string) => void)(name);
-};
 
 const buildEditor = ({
+  puoAprire,
   save,
   undo,
   redo,
@@ -292,12 +279,22 @@ const buildEditor = ({
     });
   };
 
-  const loadJson = async (json: string) => {
+  const loadJson = async (
+    json: string,
+    opzioni?: { daTemplatePro?: boolean },
+  ) => {
+    // VOCE 293, tranche 0 (incarico 114): i contenuti del template Pro nascono
+    // Pro, e chi non ha puoAprire li trova bloccati dal JSON stesso.
+    const jsonPreparato = applicaVincoliPro(
+      json,
+      puoAprire,
+      opzioni?.daTemplatePro === true,
+    );
     const { caricaJsonProgetto } = await import(
       "@/features/editor/utils/project-envelope"
     );
     caricaJsonProgetto({
-      json,
+      json: jsonPreparato,
       canvas,
       sostituisciPagine: (pages, activePageId) => {
         pagesRef.current = pages;
@@ -316,6 +313,16 @@ const buildEditor = ({
   };
 
   const getWorkspace = () => trovaFoglio(canvas);
+
+  // VOCE 152: il cambio formato (scala uniforme della 47 + riflusso intelligente)
+  // vive in utils/cambio-formato-riflusso.ts — l'undicesimo distacco a
+  // dipendenze corte, come insegna il decimo (197): il tetto scende col file.
+  const { scalaTuttoUniforme, cambiaFormatoRiflussando } = creaCambioFormato({
+    canvas,
+    getWorkspace,
+    autoZoom,
+    save,
+  });
 
   const { importSvgAsLayers, importPsdAsLayers } = createImportBridge({
     canvas,
@@ -463,54 +470,8 @@ const buildEditor = ({
   // Fabric deve restare una sola, ed e' scritta e spiegata in questo file.
   const gridGuides = creaGridGuides(canvas, grigliaRef.current, save, fireCanvasEvent);
 
-  // ── Raggruppa / separa + Blocca (#60) ────────────────────────────────────
-  const groupSelection = () => {
-    const objs = canvas
-      .getActiveObjects()
-      .filter((o) => !isGuide(o) && o.name !== "clip" && !isLocked(o));
-    if (objs.length < 2) return;
-
-    canvas.discardActiveObject();
-    const sel = new fabric.ActiveSelection(objs, { canvas });
-    canvas.setActiveObject(sel);
-    const group = sel.toGroup();
-    group.set({ name: "group" });
-    // toGroup() imposta _activeObject direttamente senza emettere eventi:
-    // notifichiamo noi la UI (pannelli, toolbar) del nuovo stato
-    canvas.fire("selection:created", { selected: [group] });
-    canvas.requestRenderAll();
-    save();
-  };
-
-  const ungroupSelection = () => {
-    const active = canvas.getActiveObject();
-    if (!active || active.type !== "group" || isLocked(active)) return;
-    const sel = (active as fabric.Group).toActiveSelection();
-    canvas.fire("selection:created", { selected: sel.getObjects() });
-    canvas.requestRenderAll();
-    save();
-  };
-
-  const toggleLock = () => {
-    const objs = canvas
-      .getActiveObjects()
-      .filter((o) => !isGuide(o) && o.name !== "clip");
-    if (!objs.length) return;
-
-    // se non tutti sono bloccati → blocca tutti; altrimenti sblocca
-    const next = !objs.every((o) => isLocked(o));
-    objs.forEach((o) => applyLockProps(o, next));
-
-    // rinfresca la selezione così toolbar e pannelli si aggiornano subito
-    canvas.discardActiveObject();
-    if (objs.length === 1) {
-      canvas.setActiveObject(objs[0]);
-    } else if (!next) {
-      canvas.setActiveObject(new fabric.ActiveSelection(objs, { canvas }));
-    }
-    canvas.requestRenderAll();
-    save();
-  };
+  // ── Raggruppa / separa + Blocca (#60): vive in utils/editor-gruppi-blocco.ts (decimo split).
+  const { groupSelection, ungroupSelection, toggleLock } = creaGruppiEBlocco(canvas, save);
 
   // ── Allinea & distribuisci (#56) + «spazia uniformemente» (23/8) ──────────
   // Gli involucri stanno in utils/align-distribute.ts, accanto al calcolo:
@@ -580,7 +541,7 @@ const buildEditor = ({
     applyGradientFill: (colors: string[], angleDeg: number) =>
       applicaGradienteSelezione(canvas, save, colors, angleDeg),
     // VOCE 230 (Polotno): stop espliciti e lettura, in una riga di factory
-    ...creaStrumentiGradiente(canvas, save, () => selectedObjects[0] as any),
+    ...creaStrumentiGradiente(canvas, save, () => selectedObjects[0]),
     importSvgAsLayers,
     importPsdAsLayers,
     copyStyle,
@@ -607,8 +568,8 @@ const buildEditor = ({
           if (v && v !== "transparent" && v !== "rgba(0,0,0,0)" && !seen.includes(v)) {
             seen.push(v);
           }
-        } else if (c && typeof c === "object" && Array.isArray((c as any).colorStops)) {
-          (c as any).colorStops.forEach((s: any) => {
+        } else if (c && typeof c === "object" && "colorStops" in c && Array.isArray(c.colorStops)) {
+          c.colorStops.forEach((s) => {
             if (typeof s?.color === "string" && !seen.includes(s.color)) seen.push(s.color);
           });
         }
@@ -736,9 +697,9 @@ const buildEditor = ({
         if (object.type === "image") {
           const current = {
             ...DEFAULT_ADJUST,
-            ...((object as any).adjust ?? {}),
+            ...(object.adjust ?? {}),
           };
-          (object as any).adjust = { ...current, ...patch };
+          object.adjust = { ...current, ...patch };
           rebuildImageFilters(object as fabric.Image);
         }
       });
@@ -746,13 +707,13 @@ const buildEditor = ({
     },
     getImageAdjust: (): ImageAdjust => {
       const o = selectedObjects[0];
-      return { ...DEFAULT_ADJUST, ...(((o as any)?.adjust as ImageAdjust) ?? {}) };
+      return { ...DEFAULT_ADJUST, ...(o?.adjust ?? {}) };
     },
     // ── Effetti V2 (Marco 19/7): un effetto artistico alla volta, con
     // intensità 1..10. Persistenza via prop custom `fx` (in JSON_KEYS) +
     // rebuildImageFilters — convive con preset e regolazioni. ────────────
     setImageFx: (type: FxType, amount: number) => {
-      const o = canvas.getActiveObject() as any;
+      const o = canvas.getActiveObject();
       if (!o || o.type !== "image" || isLocked(o)) return;
       o.fx = type === "none" ? undefined : { type, amount: Math.max(1, Math.min(10, Math.round(amount || 5))) };
       rebuildImageFilters(o as fabric.Image);
@@ -760,7 +721,7 @@ const buildEditor = ({
       save();
     },
     getImageFx: (): { type: FxType; amount: number } => {
-      const o = canvas.getActiveObject() as any;
+      const o = canvas.getActiveObject();
       const fx = o?.fx;
       if (!fx?.type || fx.type === "none") return { type: "none", amount: 5 };
       return { type: fx.type as FxType, amount: fx.amount ?? 5 };
@@ -779,7 +740,7 @@ const buildEditor = ({
       save();
     },
     getShowInExport: (): boolean => {
-      const objects = canvas.getActiveObjects() as any[];
+      const objects = canvas.getActiveObjects();
       return objects.every((o) => o.showInExport !== false);
     },
     setWatermark: async (config: WatermarkConfig): Promise<boolean> => {
@@ -799,7 +760,7 @@ const buildEditor = ({
       try {
         canvas
           .getObjects()
-          .filter((object) => (object as any).isWatermark)
+          .filter((object) => object.isWatermark)
           .forEach((object) => canvas.remove(object));
         canvas.add(watermark);
         watermark.bringToFront();
@@ -810,13 +771,13 @@ const buildEditor = ({
         skipSave.current = false;
       }
       save();
-      canvas.fire("watermark:changed" as any);
+      canvas.fire("watermark:changed");
       return true;
     },
     removeWatermark: () => {
       const watermarks = canvas
         .getObjects()
-        .filter((object) => (object as any).isWatermark);
+        .filter((object) => object.isWatermark);
       if (!watermarks.length) return;
       skipSave.current = true;
       try {
@@ -827,10 +788,10 @@ const buildEditor = ({
         skipSave.current = false;
       }
       save();
-      canvas.fire("watermark:changed" as any);
+      canvas.fire("watermark:changed");
     },
     hasWatermark: () =>
-      canvas.getObjects().some((object) => (object as any).isWatermark),
+      canvas.getObjects().some((object) => object.isWatermark),
     flipHorizontal: () => {
       canvas.getActiveObjects().forEach((o) => {
         if (!isGuide(o) && !isLocked(o)) o.set("flipX", !o.flipX);
@@ -858,9 +819,9 @@ const buildEditor = ({
         cropRef.current = null;
         canvas.defaultCursor = prima.d;
         canvas.hoverCursor = prima.h;
-        canvas.fire("crop:changed" as any);
+        canvas.fire("crop:changed");
       });
-      canvas.fire("crop:changed" as any);
+      canvas.fire("crop:changed");
     },
     applyCrop: () => cropRef.current?.apply(),
     cancelCrop: () => cropRef.current?.cancel(),
@@ -880,7 +841,7 @@ const buildEditor = ({
     // dell'immagine (la firma del repo di riferimento). NOTA: gli angoli
     // usano lo stesso slot clipPath delle cornici #61: sono alternativi.
     setImageRound: (pct: number) => {
-      const o = canvas.getActiveObject() as any;
+      const o = canvas.getActiveObject();
       if (!o || o.type !== "image" || isLocked(o)) return;
       if (!pct || pct <= 0) {
         o.clipPath = undefined;
@@ -904,10 +865,11 @@ const buildEditor = ({
       save();
     },
     getImageRound: () => {
-      const o = canvas.getActiveObject() as any;
+      const o = canvas.getActiveObject();
       if (!o || o.type !== "image") return 0;
       if (typeof o.__roundPct === "number") return o.__roundPct;
-      const rx = o.clipPath?.rx ?? 0;
+      const clip = o.clipPath;
+      const rx = clip instanceof fabric.Rect ? clip.rx ?? 0 : 0;
       const base = Math.min(o.width ?? 1, o.height ?? 1) || 1;
       return rx ? Math.round((rx / base) * 100) : 0;
     },
@@ -915,19 +877,18 @@ const buildEditor = ({
     // rx/ry nativi; triangoli e poligoni (stella, rombo, penta/esagono…)
     // via clipPath coi vertici smussati (curve quadratiche) ──────────────
     setShapeRound: (pct: number) => {
-      const o = canvas.getActiveObject() as any;
+      const o = canvas.getActiveObject();
       if (!o || isLocked(o)) return;
       const p = Math.max(0, Math.min(100, Math.round(pct)));
       const w = o.width ?? 0;
       const h = o.height ?? 0;
 
-      if (o.type === "rect") {
+      if (o instanceof fabric.Rect) {
         const r = (Math.min(w, h) / 2) * (p / 100);
         o.set({ rx: r, ry: r });
       } else if (
-        o.type === "triangle" ||
-        o.type === "polygon" ||
-        o.type === "polyline"
+        o instanceof fabric.Polygon ||
+        o instanceof fabric.Polyline
       ) {
         if (p <= 0) {
           o.clipPath = undefined;
@@ -954,7 +915,7 @@ const buildEditor = ({
             top: 0,
           });
         }
-      } else if (o.type === "path") {
+      } else if (o instanceof fabric.Path) {
         // Path a SOLI segmenti retti (M/L/H/V/Z — tipico di forme SVG
         // importate): i vertici formano un poligono da smussare come gli
         // altri. Le curve libere (matita: Q/C) non hanno angoli. (A10, 22/7)
@@ -980,30 +941,27 @@ const buildEditor = ({
       save();
     },
     getShapeRound: () => {
-      const o = canvas.getActiveObject() as any;
+      const o = canvas.getActiveObject();
       return typeof o?.shapeRoundPct === "number" ? o.shapeRoundPct : 0;
     },
     setImageShadow: (
       opts: { color: string; blur: number; offsetY: number } | null,
     ) => {
-      const o = canvas.getActiveObject() as any;
+      const o = canvas.getActiveObject();
       if (!o || o.type !== "image" || isLocked(o)) return;
-      o.set(
-        "shadow",
-        opts
-          ? new fabric.Shadow({
-              color: opts.color,
-              blur: opts.blur,
-              offsetX: 0,
-              offsetY: opts.offsetY,
-            })
-          : null,
-      );
+      o.shadow = opts
+        ? new fabric.Shadow({
+            color: opts.color,
+            blur: opts.blur,
+            offsetX: 0,
+            offsetY: opts.offsetY,
+          })
+        : undefined;
       canvas.requestRenderAll();
       save();
     },
     getImageShadow: () => {
-      const o = canvas.getActiveObject() as any;
+      const o = canvas.getActiveObject();
       const s: any = o?.shadow;
       return s
         ? { color: String(s.color ?? ""), blur: s.blur ?? 0, offsetY: s.offsetY ?? 0 }
@@ -1012,7 +970,7 @@ const buildEditor = ({
     // colore dominante dell'immagine (media dei pixel, alpha esclusa) —
     // per l'ombra "colorata" alla ShadowImageView
     getImageDominantColor: () => {
-      const o = canvas.getActiveObject() as any;
+      const o = canvas.getActiveObject();
       const el = o?._originalElement || o?._element;
       if (!el) return "rgba(0, 0, 0, 0.45)";
       try {
@@ -1161,36 +1119,13 @@ const buildEditor = ({
       canvas.requestRenderAll();
     },
     // ── Ridimensiona magico (#47): adatta anche gli elementi ──
-    changeSizeMagic: (value: { width: number; height: number }) => {
-      const ws = getWorkspace();
-      if (!ws) return;
-      const old = {
-        w: ws.width ?? 1,
-        h: ws.height ?? 1,
-        l: ws.left ?? 0,
-        t: ws.top ?? 0,
-      };
-      const sx = value.width / old.w;
-      const sy = value.height / old.h;
-      const s = Math.min(sx, sy); // gli elementi scalano uniformi, mai deformati
-
-      ws.set({ width: value.width, height: value.height });
-
-      canvas.getObjects().forEach((o) => {
-        if (o === ws || isGuide(o)) return;
-        o.set({
-          left: old.l + ((o.left ?? 0) - old.l) * sx,
-          top: old.t + ((o.top ?? 0) - old.t) * sy,
-          scaleX: (o.scaleX ?? 1) * s,
-          scaleY: (o.scaleY ?? 1) * s,
-        });
-        o.setCoords();
-      });
-
-      autoZoom();
-      canvas.requestRenderAll();
-      save();
-    },
+    // (voce 152: il corpo è `scalaTuttoUniforme`, condiviso col ripiego del
+    // riflusso — stesso comportamento di prima, una sola verità.)
+    changeSizeMagic: (value: { width: number; height: number }) =>
+      scalaTuttoUniforme(value),
+    // VOCE 152: il cambio formato passa dal riflusso intelligente; torna la
+    // lista degli avvisi (le decisioni prese, da mostrare all'utente).
+    changeSizeRiflusso: cambiaFormatoRiflussando,
     // Il canvas mostra una pagina; switchPage e pagesRef persistono l'intero
     // progetto nello stesso campo JSON, senza una seconda architettura.
     // Il tipo prometteva `save`, ma l'oggetto non lo esponeva: «Riprova»
@@ -1223,6 +1158,48 @@ const buildEditor = ({
       ];
       switchPage(id);
       return true;
+    },
+    // ── IMPORTA POWERPOINT (voce 115): l'altro verso dell'export PPTX ──
+    // Ogni slide diventa una pagina NUOVA aggiunta in coda (mai una
+    // sostituzione: il lavoro esistente non si tocca). Il contenuto viene
+    // portato sul foglio del progetto con la scala che preserva le
+    // proporzioni — un deck 16:9 su un foglio A4 vive centrato, non stirato.
+    // Il modulo pesante (JSZip + XML) arriva con import dinamico, come
+    // pptxgenjs per l'export: chi non importa non lo paga.
+    importaPptx: async (file: File) => {
+      const { importaPptx, slideAPaginaJson } = await import(
+        "@/features/editor/utils/pptx-import"
+      );
+      const esito = await importaPptx(file);
+      const spazio = MAX_PAGES - pagesRef.current.length;
+      const utilizzabili = esito.slide.slice(0, Math.max(0, spazio));
+
+      // le dimensioni del foglio le dà il "clip" della pagina attiva
+      const clip = canvas
+        .getObjects()
+        .find((o) => (o as { name?: string }).name === "clip") as
+        | fabric.Rect
+        | undefined;
+      const foglioW = clip?.getScaledWidth() || 900;
+      const foglioH = clip?.getScaledHeight() || 1200;
+
+      const nuove = [];
+      for (const slide of utilizzabili) {
+        const json = await slideAPaginaJson(slide, foglioW, foglioH);
+        nuove.push({ id: newPageId(), name: "", json });
+      }
+      if (nuove.length === 0) {
+        return { aggiunte: 0, scartati: esito.scartati, tagliate: esito.slide.length };
+      }
+      pagesRef.current = [...pagesRef.current, ...nuove];
+      switchPage(nuove[0].id);
+      save(true);
+      firePagesChanged();
+      return {
+        aggiunte: nuove.length,
+        scartati: esito.scartati,
+        tagliate: esito.slide.length - utilizzabili.length,
+      };
     },
     deletePage: (id: string) => {
       if (pagesRef.current.length <= 1) return; // mai restare senza pagine
@@ -1606,7 +1583,7 @@ const buildEditor = ({
     pickColorFromCanvas: () => {
       return new Promise<string | null>((resolve) => {
         const el: HTMLCanvasElement =
-          (canvas as any).lowerCanvasEl ?? (canvas.getElement() as HTMLCanvasElement);
+          canvas.lowerCanvasEl ?? (canvas.getElement() as HTMLCanvasElement);
         const prevCursor = canvas.defaultCursor;
         const prevSkip = canvas.skipTargetFind;
         canvas.defaultCursor = "crosshair";
@@ -1817,14 +1794,14 @@ const buildEditor = ({
     // così il pannello rispecchia davvero l'oggetto invece di ripiegare
     // sul colore di default. ────────────────────────────────────────────
     getActiveFillDisplay: () => {
-      const o = selectedObjects[0] as any;
+      const o = selectedObjects[0];
       if (!o) return { kind: "none" as const, css: "transparent", solid: null };
       const f = o.get("fill");
       if (!f) return { kind: "none" as const, css: "transparent", solid: null };
       if (typeof f === "string")
         return { kind: "solid" as const, css: f, solid: f };
       // gradiente fabric → CSS per l'anteprima
-      if (f.colorStops) {
+      if ("colorStops" in f && f.colorStops) {
         const stops = [...f.colorStops]
           .sort((a: any, b: any) => a.offset - b.offset)
           .map((s: any) => `${s.color} ${Math.round(s.offset * 100)}%`)
@@ -1838,7 +1815,7 @@ const buildEditor = ({
         return { kind: "gradient" as const, css: `linear-gradient(${ang}deg, ${stops})`, solid: null };
       }
       // pattern immagine (immagine dentro la forma)
-      if (f.source) return { kind: "pattern" as const, css: "", solid: null };
+      if ("source" in f && f.source) return { kind: "pattern" as const, css: "", solid: null };
       return { kind: "solid" as const, css: fillColor, solid: fillColor };
     },
     getActiveStrokeColor: () => {
@@ -1892,6 +1869,9 @@ export const useEditor = ({
   saveCallback,
   collabCursore,
 }: EditorHookProps) => {
+  // VOCE 293: la verità client sul Pro — gli elementi con la bandierina si
+  // bloccano per chi non ha puoAprire (stessa fonte delle altre superfici).
+  const { puoAprire } = usePaywall();
   // Multi-pagina (#35): normalizza SEMPRE il json del progetto (vecchio
   // formato a canvas singolo o nuovo formato a busta multi-pagina) in un
   // array di pagine + quale sia quella attiva. Nessuna migrazione DB: la
@@ -2017,6 +1997,7 @@ export const useEditor = ({
   const editor = useMemo(() => {
     if (canvas) {
       return buildEditor({
+        puoAprire,
         save,
         undo,
         redo,
@@ -2059,6 +2040,7 @@ export const useEditor = ({
     undo,
     redo,
     save,
+    puoAprire,
     autoZoom,
     copy,
     paste,
@@ -2083,6 +2065,7 @@ export const useEditor = ({
       initialCanvas: fabric.Canvas;
       initialContainer: HTMLDivElement;
     }) => {
+      installaSerializzazioneTesto();
       fabric.Object.prototype.set({
         cornerColor: "#FFF",
         cornerStyle: "circle",

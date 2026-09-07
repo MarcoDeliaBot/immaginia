@@ -14,7 +14,8 @@ import { sql } from "drizzle-orm";
 
 import { db } from "@/db/drizzle";
 import { rowsOf } from "@/lib/server/sql-rows";
-import { codiceDaByte, normalizzaCodice } from "@/features/premi/premi";
+import { getDbTx } from "@/db/drizzle-tx";
+import { codiceDaByte, mesiDisponibili, normalizzaCodice } from "@/features/premi/premi";
 import { eTipoEvento, vaScritto, type TipoEvento } from "@/features/premi/registro";
 
 const nuovoId = () => crypto.randomUUID();
@@ -290,6 +291,331 @@ export const segnaSpeso = async (
       ON CONFLICT ("riferimento") DO NOTHING
     `);
   } catch {}
+};
+
+// ─────────────────────────────────────────────────
+// LA CASSA DEI PREMI SOTTO LUCCHETTO (voce 289, tranche 0 della 248, 3/9)
+//
+// ── IL DIFETTO, MISURATO ──
+// La cassa leggeva il saldo (`statoPremi` → `mesiDisponibili`) e creava un
+// buono Stripe da quel numero; la spesa la scriveva il webhook, DOPO il
+// viaggio della persona su Stripe. Fra la lettura e la scrittura passava la
+// vita di una sessione di checkout: 24 ORE. Due casse aperte insieme leggevano
+// lo stesso saldo e ricevevano due buoni pieni — `tests/premi-corsa-289.mock-test.ts`
+// lo stampa: `buoni=[3,3] regalati=6` su un saldo di 3. A listino sono 189,60 €
+// a persona, ripetibili per ogni cassa aperta nella finestra.
+//
+// ── LA CURA: LEGGERE E SCRIVERE NELLO STESSO ISTANTE, SOTTO LUCCHETTO ──
+// E' lo stesso idioma di `contatti-store.ts` (`scriviSottoIlTetto`,
+// `pg_advisory_xact_lock`), e l'ordine non e' negoziabile:
+//   1. il LOCK, con la chiave della PERSONA — prima di leggere, non dopo;
+//   2. la LETTURA del saldo, dentro la stessa transazione (in READ COMMITTED
+//      ogni istruzione prende uno snapshot nuovo: chi arriva secondo vede la
+//      prenotazione di chi e' passato prima);
+//   3. la SCRITTURA della prenotazione, nella stessa transazione: una riga di
+//      `premio_speso` con un riferimento provvisorio.
+// La decisione e la scrittura succedono nello stesso istante: la finestra di
+// 24 ore diventa zero.
+//
+// ── PERCHE' UNA PRENOTAZIONE, E NON LA SPESA DEFINITIVA ──
+// «Un carrello abbandonato non deve bruciare i mesi di nessuno» (9/8) resta
+// vero. La riga scritta qui porta un riferimento `prenotazione:<uuid>`; il
+// webhook, al pagamento, la CONFERMA riscrivendo il riferimento con l'id
+// dell'abbonamento (e la sua `segnaSpeso` diventa un no-op, per l'indice
+// unico); alla scadenza della sessione (`checkout.session.expired`, che Stripe
+// manda dopo 24 h) la riga si LIBERA. Nessuna colonna nuova, nessuna migrazione:
+// lo stato vive nel riferimento, e la tabella e' quella della v50.
+//
+// ── COSA NON STA DENTRO LA TRANSAZIONE ──
+// Il buono di Stripe. Una chiamata HTTP a un fornitore dentro un lock di
+// database e' una fila che aspetta un server altrui: la transazione si chiude
+// PRIMA, e se poi il buono non nasce la prenotazione si libera subito
+// (`annullaPrenotazionePremio`). Meglio un saldo intatto che un buono orfano.
+// ─────────────────────────────────────────────────
+
+const PREFISSO_PRENOTAZIONE = "prenotazione:";
+
+/** La chiave del lucchetto e' della PERSONA: due persone non si aspettano a vicenda. */
+const chiaveLucchettoPremi = (userId: string): string => `premi:${userId}`;
+
+export interface PrenotazionePremio {
+  /** I mesi prenotati: quelli del buono. Zero = nessun buono, nessuna riga. */
+  mesi: number;
+  /** Il riferimento provvisorio della riga, da mettere nei metadata della cassa. */
+  riferimento: string | null;
+}
+
+/**
+ * Legge il saldo e prenota la spesa nello stesso istante, sotto lucchetto.
+ * Torna i mesi prenotati (quelli da mettere nel buono) e il riferimento della
+ * riga. Un guasto qualsiasi → `{ mesi: 0, riferimento: null }`: la cassa parte
+ * senza buono, come gia' faceva con le letture indulgenti — un regalo mancato
+ * non blocca un pagamento, e la transazione ha fatto rollback da sola.
+ *
+ * ⚠️ `decidi` riceve il saldo e dice quanti mesi vanno nel buono (la regola e'
+ * `scontoAllaCassa`, pura, in `features/premi/sconti.ts`): la decisione resta
+ * dove ha le sue prove, ma viene PRESA dentro il lucchetto.
+ */
+export const prenotaPremioAllaCassa = async (
+  userId: string,
+  decidi: (saldo: StatoPremi) => number,
+): Promise<PrenotazionePremio> => {
+  try {
+    const connessione = await getDbTx();
+    return await connessione.transaction(async (tx) => {
+      await tx.execute(sql`
+        SELECT pg_advisory_xact_lock(hashtext(${chiaveLucchettoPremi(userId)}))
+      `);
+      const saldo = await statoPremiIn(tx, userId);
+      const mesi = Math.floor(decidi(saldo));
+      if (!Number.isFinite(mesi) || mesi < 1) return { mesi: 0, riferimento: null };
+      // ⚠️ Mai piu' del saldo, anche se `decidi` lo chiedesse: il lucchetto
+      // protegge la lettura, questo protegge dalla regola.
+      const disponibili = mesiDisponibiliDa(saldo);
+      if (mesi > disponibili) return { mesi: 0, riferimento: null };
+      const riferimento = `${PREFISSO_PRENOTAZIONE}${crypto.randomUUID()}`;
+      const r = await tx.execute(sql`
+        INSERT INTO "premio_speso" ("userId", "mesi", "riferimento")
+        VALUES (${userId}, ${mesi}, ${riferimento})
+        ON CONFLICT ("riferimento") DO NOTHING
+        RETURNING "riferimento"
+      `);
+      return rowsOf(r).length > 0 ? { mesi, riferimento } : { mesi: 0, riferimento: null };
+    });
+  } catch {
+    return { mesi: 0, riferimento: null };
+  }
+};
+
+/**
+ * Il pagamento e' vero: la prenotazione diventa la spesa definitiva, col
+ * riferimento dell'abbonamento. Una istruzione sola, ripetibile: una riconsegna
+ * del webhook trova il riferimento gia' riscritto e non tocca niente.
+ * ⚠️ Se `subscriptionId` e' gia' in tabella (riconsegna dopo la riscrittura),
+ * l'UPDATE alzerebbe per l'indice unico: si prova prima la lettura.
+ */
+export const confermaPrenotazionePremio = async (
+  riferimento: string | null | undefined,
+  subscriptionId: string,
+): Promise<"confermata" | "gia-confermata" | "assente" | "guasto"> => {
+  if (!riferimento || !riferimento.startsWith(PREFISSO_PRENOTAZIONE)) return "assente";
+  try {
+    // ⚠️ Sullo stesso driver della prenotazione (`getDbTx`), non su `db`:
+    // il banco che prova la prenotazione deve poter provare anche questa.
+    const connessione = await getDbTx();
+    const gia = await connessione.execute(sql`
+      SELECT 1 FROM "premio_speso" WHERE "riferimento" = ${subscriptionId} LIMIT 1
+    `);
+    if (rowsOf(gia).length > 0) return "gia-confermata";
+    const r = await connessione.execute(sql`
+      UPDATE "premio_speso" SET "riferimento" = ${subscriptionId}
+      WHERE "riferimento" = ${riferimento}
+      RETURNING "riferimento"
+    `);
+    return rowsOf(r).length > 0 ? "confermata" : "assente";
+  } catch {
+    return "guasto";
+  }
+};
+
+/**
+ * La cassa e' scaduta (Stripe: `checkout.session.expired`, dopo 24 h) o il
+ * buono non e' nato: la prenotazione si libera e i mesi tornano al saldo.
+ * Tocca SOLO le righe provvisorie: una spesa confermata ha un altro riferimento
+ * e non puo' finire qui per sbaglio.
+ */
+export const annullaPrenotazionePremio = async (
+  riferimento: string | null | undefined,
+): Promise<boolean> => {
+  if (!riferimento || !riferimento.startsWith(PREFISSO_PRENOTAZIONE)) return false;
+  try {
+    const connessione = await getDbTx();
+    const r = await connessione.execute(sql`
+      DELETE FROM "premio_speso" WHERE "riferimento" = ${riferimento}
+      RETURNING "riferimento"
+    `);
+    return rowsOf(r).length > 0;
+  } catch {
+    return false;
+  }
+};
+
+/** Il saldo spendibile, dalla stessa regola pura che usa la cassa. */
+const mesiDisponibiliDa = (s: StatoPremi): number =>
+  mesiDisponibili(s.invitatiPaganti, s.segnalazioniAccettate, s.mesiSpesi);
+
+/**
+ * `statoPremi`, ma sulla maniglia di una transazione. E' la stessa lettura di
+ * `statoPremi` — stesse query, stessa forma — con una differenza che e' tutto
+ * il punto: gira DENTRO il lucchetto, quindi vede le prenotazioni di chi e'
+ * passato prima. Un `statoPremi` chiamato fuori dalla transazione leggerebbe
+ * col `db` di neon-http, cioe' su un'altra connessione: il lock non varrebbe.
+ */
+const statoPremiIn = async (
+  tx: { execute: (q: ReturnType<typeof sql>) => Promise<unknown> },
+  userId: string,
+): Promise<StatoPremi> => {
+  const vuoto: StatoPremi = {
+    codice: null,
+    invitati: 0,
+    invitatiPaganti: 0,
+    segnalazioniAccettate: 0,
+    haUsatoUnCodice: false,
+    mesiSpesi: 0,
+  };
+  const codiceRiga = rowsOf(
+    await tx.execute(sql`SELECT "codice" FROM "premio_codice" WHERE "userId" = ${userId} LIMIT 1`),
+  )[0]?.codice;
+  // Senza codice non ci sono inviti, ma le segnalazioni beta valgono lo stesso:
+  // a differenza di `statoPremi`, qui il saldo si legge per intero anche a
+  // codice assente, perche' un tester senza codice ha comunque dei mesi.
+  const codice = codiceRiga ? String(codiceRiga) : null;
+  let paganti = 0;
+  let invitati = 0;
+  if (codice) {
+    invitati = Number(
+      rowsOf(await tx.execute(sql`
+        SELECT COUNT(*)::int AS "tot" FROM "premio_uso" WHERE "codice" = ${codice}
+      `))[0]?.tot ?? 0,
+    );
+    try {
+      paganti = Number(
+        rowsOf(await tx.execute(sql`
+          SELECT COUNT(*)::int AS "n" FROM (
+            SELECT DISTINCT ON (e."usoId") e."tipo"
+            FROM "premio_evento" e
+            JOIN "premio_uso" u ON u."id" = e."usoId"
+            WHERE u."codice" = ${codice}
+            ORDER BY e."usoId", e."seq" DESC
+          ) AS ultimo
+          WHERE ultimo."tipo" = 'pagato'
+        `))[0]?.n ?? 0,
+      );
+    } catch {
+      // ⚠️ Dentro una transazione un errore la abortisce: qui NON si ripiega
+      // sulla vecchia colonna come fa `contaPaganti`. Si lascia salire, e la
+      // cassa parte senza buono — il caso «v43 non eseguita» in produzione non
+      // esiste piu' dal 8/8.
+      throw new Error("premio_evento non leggibile dentro la transazione");
+    }
+  }
+  let accettate = 0;
+  try {
+    accettate = Number(
+      rowsOf(await tx.execute(sql`
+        SELECT COUNT(*)::int AS "tot" FROM "feedback" WHERE "userId" = ${userId} AND "accettato"
+      `))[0]?.tot ?? 0,
+    );
+  } catch {
+    throw new Error("feedback non leggibile dentro la transazione");
+  }
+  const mio = rowsOf(
+    await tx.execute(sql`SELECT 1 FROM "premio_uso" WHERE "userId" = ${userId} LIMIT 1`),
+  );
+  const spesi = Number(
+    rowsOf(await tx.execute(sql`
+      SELECT COALESCE(SUM("mesi"), 0)::int AS "n" FROM "premio_speso" WHERE "userId" = ${userId}
+    `))[0]?.n ?? 0,
+  );
+  return {
+    ...vuoto,
+    codice,
+    invitati,
+    invitatiPaganti: paganti,
+    segnalazioniAccettate: accettate,
+    haUsatoUnCodice: mio.length > 0,
+    mesiSpesi: spesi,
+  };
+};
+
+// ─────────────────────────────────────────────────
+// LO SCONTO D'INVITO SOTTO LUCCHETTO (corsa 2 della tranche 0, 3/9)
+//
+// ── IL DIFETTO ──
+// Stessa forma della corsa 1. La cassa leggeva `scontiDelMese(codice)` — quanti
+// amici quel codice ha gia' scontato questo mese, tetto 5 — e creava il buono;
+// la riga di `premio_sconto` la scriveva il webhook al pagamento. Fra i due,
+// il viaggio su Stripe. Cinque amici alle casse insieme leggono tutti «4 su 5»
+// e ricevono tutti lo sconto: il tetto mensile del codice non e' un tetto.
+//
+// ── LA CURA: LA STESSA MANO DELLA CORSA 1 ──
+// Lock con la chiave del CODICE (e' il codice che ha il tetto, non la persona),
+// conteggio del mese DENTRO la transazione, decisione, scrittura della riga
+// nella stessa transazione. `premio_sconto.userId` e' UNIQUE — uno sconto per
+// persona, per sempre — quindi la riga prenotata E' gia' la riga definitiva:
+// il webhook (`registraScontoInvito`, che resta al suo posto) trova il
+// conflitto e non fa niente. Alla scadenza della cassa la riga si toglie, e lo
+// slot del mese torna al codice. Nessuna migrazione: la tabella e' la v64.
+// ─────────────────────────────────────────────────
+
+const chiaveLucchettoInvito = (codice: string): string => `premi:invito:${codice}`;
+
+export interface PrenotazioneSconto {
+  concesso: boolean;
+  /** L'id della riga scritta, da mettere nei metadata: la scadenza lo usa per liberare. */
+  id: string | null;
+}
+
+/**
+ * Conta gli sconti del mese e scrive quello di questa persona nello stesso
+ * istante, sotto il lucchetto del codice. `decidi` riceve il conteggio e dice
+ * se lo sconto va concesso (la regola e' `scontoInvitoAnnuale`, pura): come
+ * nella corsa 1, la decisione resta dove ha le prove ma viene presa dentro il
+ * lucchetto. Guasto → niente sconto, niente riga.
+ */
+export const prenotaScontoInvito = async (
+  codice: string,
+  userId: string,
+  decidi: (scontiGiaUsatiQuestoMese: number) => boolean,
+): Promise<PrenotazioneSconto> => {
+  const c = normalizzaCodice(codice);
+  if (!c) return { concesso: false, id: null };
+  try {
+    const connessione = await getDbTx();
+    return await connessione.transaction(async (tx) => {
+      await tx.execute(sql`
+        SELECT pg_advisory_xact_lock(hashtext(${chiaveLucchettoInvito(c)}))
+      `);
+      const usati = Number(
+        rowsOf(await tx.execute(sql`
+          SELECT COUNT(*)::int AS "n" FROM "premio_sconto"
+          WHERE "codice" = ${c}
+            AND "at" >= date_trunc('month', now())
+        `))[0]?.n ?? 0,
+      );
+      if (!decidi(usati)) return { concesso: false, id: null };
+      const id = crypto.randomUUID();
+      const r = await tx.execute(sql`
+        INSERT INTO "premio_sconto" ("id", "codice", "userId")
+        VALUES (${id}, ${c}, ${userId})
+        ON CONFLICT ("userId") DO NOTHING
+        RETURNING "id"
+      `);
+      // Zero righe: questa persona ha gia' avuto il suo sconto (indice unico).
+      return rowsOf(r).length > 0 ? { concesso: true, id } : { concesso: false, id: null };
+    });
+  } catch {
+    return { concesso: false, id: null };
+  }
+};
+
+/**
+ * La cassa e' scaduta o il buono non e' nato: la riga si toglie e lo slot del
+ * mese torna al codice. Per id, cosi' non si puo' toccare la riga di un altro.
+ */
+export const annullaPrenotazioneSconto = async (
+  id: string | null | undefined,
+): Promise<boolean> => {
+  if (!id) return false;
+  try {
+    const connessione = await getDbTx();
+    const r = await connessione.execute(sql`
+      DELETE FROM "premio_sconto" WHERE "id" = ${id} RETURNING "id"
+    `);
+    return rowsOf(r).length > 0;
+  } catch {
+    return false;
+  }
 };
 
 /**

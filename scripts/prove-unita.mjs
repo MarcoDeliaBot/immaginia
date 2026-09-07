@@ -150,6 +150,38 @@ const leggiCadute = (testo) => {
   return { uccisi, rosse };
 };
 
+// ⚠️ VOCE 285 (incarico 89): IL RIEPILOGO MENTE. `# fail 0` con prove
+// cancellate (uccise dal ciclo degli eventi a fine corsa) è il falso verde:
+// una prova `cancelled` è una prova MAI ESEGUITA. E il conteggio deve tornare:
+// pass + fail + cancelled + skipped + todo === tests, o mancano prove senza
+// che nessuna riga lo dica.
+const leggiRiassunto = (testo) => {
+  const blocchi = [...testo.matchAll(/^# (tests|pass|fail|cancelled|skipped|todo)\s+(\d+)\s*$/gm)];
+  if (!blocchi.length) return null;
+  const ultimo = new Map();
+  for (const b of blocchi) ultimo.set(b[1], Number(b[2]));
+  if (!ultimo.has("tests")) return null;
+  return {
+    tests: ultimo.get("tests"),
+    pass: ultimo.get("pass") ?? 0,
+    fail: ultimo.get("fail") ?? 0,
+    cancelled: ultimo.get("cancelled") ?? 0,
+    skipped: ultimo.get("skipped") ?? 0,
+    todo: ultimo.get("todo") ?? 0,
+  };
+};
+
+// I risultati di PRIMO LIVELLO (uno per file lanciato): `ok N - <file>` /
+// `not ok N - <file>`. Un file lanciato e assente dal TAP è un processo morto
+// prima di dire niente.
+const leggiFileRisultati = (testo) => {
+  const risultati = new Map();
+  for (const m of testo.matchAll(/^(not )?ok \d+ - (\S+)\s*$/gm)) {
+    if (!risultati.has(m[2])) risultati.set(m[2], !m[1]);
+  }
+  return risultati;
+};
+
 // ── LA FOTOGRAFIA DELLA MEMORIA (voce 195 — 30/8/2026) ──
 // I crolli dal 26/8 in poi sono avvenuti tutti con la swap satura (99,5-100%
 // nei file di sar), ma nessuna riga del registro lo diceva: la correlazione
@@ -193,7 +225,60 @@ if (prove.length === 0) {
 }
 
 const primo = await esegui(prove, CONCORRENZA);
-if (primo.codice === 0) process.exit(0);
+// ── IL VERDETTO DI UNA CORSA (voce 285): la firma e il conteggio decidono ──
+// Restituisce i motivi per cui la corsa NON è verde. Le «uccisi» da sole sono
+// riprova-bili (voce 194); tutto il resto — rosse, cancelled, conteggio che
+// non torna, file senza risultato — è rosso qui e subito.
+const verdettoCorsa = (corsa, elencoAtteso, ultimoGiro) => {
+  const motivi = [];
+  const cadute = leggiCadute(corsa.testo);
+  if (cadute.rosse.length)
+    motivi.push(`prove rosse: ${cadute.rosse.join(", ")}`);
+  if (cadute.uccisi.length)
+    motivi.push(
+      `PROCESSI UCCISI DA UN SEGNALE — non sono prove rosse (voce 194): ` +
+        cadute.uccisi.map((u) => `${u.file}:${u.segnale}`).join(", "),
+    );
+  const riassunto = leggiRiassunto(corsa.testo);
+  if (riassunto) {
+    if (riassunto.cancelled > 0)
+      motivi.push(
+        `${riassunto.cancelled} prove CANCELLED dal ciclo degli eventi: mai eseguite, e il riepilogo diceva # fail ${riassunto.fail} (voce 285)`,
+      );
+    const somma =
+      riassunto.pass + riassunto.fail + riassunto.cancelled + riassunto.skipped + riassunto.todo;
+    if (somma !== riassunto.tests)
+      motivi.push(
+        `il conteggio non torna: tests ${riassunto.tests} ≠ ${somma} contati (pass ${riassunto.pass} + fail ${riassunto.fail} + cancelled ${riassunto.cancelled} + skipped ${riassunto.skipped} + todo ${riassunto.todo}) — mancano ${riassunto.tests - somma} prove`,
+      );
+  } else {
+    motivi.push("il TAP non porta nessun riepilogo dei conteggi: la corsa è morta prima di misurare");
+  }
+  if (ultimoGiro && elencoAtteso) {
+    const risultati = leggiFileRisultati(corsa.testo);
+    const mancanti = elencoAtteso.filter(
+      (f) => !risultati.has(f.replace(/\\/g, "/")) && !risultati.has(f),
+    );
+    if (mancanti.length)
+      motivi.push(`file lanciati senza risultato nel TAP: ${mancanti.join(", ")}`);
+  }
+  return motivi;
+};
+
+// ⚠️ VOCE 285: il codice d'uscita 0 non basta più — si legge il TAP e si
+// contano le prove. Le uccisi da sole restano riprova-bili (voce 194); tutto
+// il resto (rosse, cancelled, conteggio che non torna, file muto) è rosso.
+const motiviPrimo = verdettoCorsa(primo, prove, false);
+const riprovaUccisi = motiviPrimo.filter((m) => m.startsWith("PROCESSI UCCISI"));
+const motiviDurissimi = motiviPrimo.filter((m) => !m.startsWith("PROCESSI UCCISI"));
+if (motiviDurissimi.length) {
+  console.error(
+    `\n✗ il verde non è tale: ${motiviDurissimi.length} motivi — NON è un problema da riprovare:`,
+  );
+  for (const m of motiviDurissimi) console.error(`  ✗ ${m}`);
+  console.error("  (voce 285: il riepilogo «# fail 0» mentiva; si legge il TAP e si contano)");
+  process.exit(1);
+}
 
 const { uccisi, rosse } = leggiCadute(primo.testo);
 const quando = new Date().toISOString();
@@ -216,7 +301,12 @@ if (rosse.length > 0) {
 }
 
 if (uccisi.length === 0) {
-  console.error(`\n✗ la suite è uscita con codice ${primo.codice} senza nessuna voce «not ok» da leggere.`);
+  // Il messaggio si stampa solo se il child è uscito con un codice anomalo:
+  // su una corsa VERDE uscire con 0 è il normale buon fine, non un guasto da
+  // annunciare (il ✗ su ogni corsa verde insegnava a ignorare il cancello).
+  if (primo.codice !== 0) {
+    console.error(`\n✗ la suite è uscita con codice ${primo.codice} senza nessuna voce «not ok» da leggere.`);
+  }
   process.exit(primo.codice ?? 1);
 }
 
@@ -228,6 +318,18 @@ console.error(`${"═".repeat(72)}\n`);
 
 const secondo = await esegui(uccisi.map((u) => u.file), "1");
 
+const motiviSecondo = verdettoCorsa(secondo, null, true);
+if (motiviSecondo.length) {
+  // La memoria dei crolli si scrive anche qui: la ripetizione rossa è la riga
+  // «CROLLO ripetizione ROSSA» che la guardia della voce 194 pretende.
+  const dopo = leggiCadute(secondo.testo);
+  scriviRegistro(
+    `${quando} CROLLO ripetizione ROSSA — uccisi: ${dopo.uccisi.length} rosse: ${dopo.rosse.length} — macchina: ${fotografiaMemoria()}`,
+  );
+  console.error("\n✗ la ripetizione non è verde:");
+  for (const m of motiviSecondo) console.error(`  ✗ ${m}`);
+  process.exit(1);
+}
 if (secondo.codice === 0) {
   const percorso = scriviRegistro(`${quando} CROLLO ripetizione VERDE — ${uccisi.length} file`);
   console.error(`\n${"═".repeat(72)}`);

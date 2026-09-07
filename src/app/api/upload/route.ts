@@ -29,6 +29,8 @@ import { chiaveCaricamento } from "@/features/storage/prenotazione-logica";
 import { pianoPerLeQuote } from "@/lib/server/abbonamento";
 import { getStorage, isStorageConfigured } from "@/lib/storage";
 import { MAX_UPLOAD_MB, MAX_VIDEO_MB } from "@/lib/upload-limits";
+import { tipoImmagineDaiByte } from "@/features/collaborazione/ospite";
+import { ingressoOspite } from "@/lib/server/link-ospite";
 
 export const runtime = "nodejs";
 // Il caricamento non si può mettere in cache: ogni chiamata è un file diverso.
@@ -62,9 +64,23 @@ const TIPI: Record<string, string> = {
 };
 
 export async function POST(request: Request) {
-  const session = await auth();
-  if (!session?.user?.id) {
-    return NextResponse.json({ error: "non-autenticato" }, { status: 401 });
+  // ── L'OSPITE CARICA NELLO SPAZIO DEL PROPRIETARIO (voce 248, tranche 2) ──
+  // Decisione di Marco, che abroga l'A5 del disegno: i file dell'ospite vanno
+  // nello spazio di chi ha condiviso, consumano la SUA quota, hanno il tetto
+  // per file, e muoiono col progetto. Il gettone viaggia in `?token=` e si
+  // rivalida QUI, con la stessa decisione delle altre porte (`ingressoOspite`).
+  const gettone = new URL(request.url).searchParams.get("token");
+  let chi: { id: string; email: string | null; ospite: boolean };
+  if (gettone) {
+    const ingresso = await ingressoOspite(gettone);
+    if (!ingresso.ok) return NextResponse.json({ error: ingresso.errore }, { status: ingresso.stato });
+    chi = { id: ingresso.link.userId, email: null, ospite: true };
+  } else {
+    const session = await auth();
+    if (!session?.user?.id) {
+      return NextResponse.json({ error: "non-autenticato" }, { status: 401 });
+    }
+    chi = { id: session.user.id, email: session.user.email ?? null, ospite: false };
   }
   if (!isStorageConfigured()) {
     // Messaggio esplicito: se manca una variabile d'ambiente lo deve leggere
@@ -78,14 +94,25 @@ export async function POST(request: Request) {
     return NextResponse.json({ error: "file-mancante" }, { status: 400 });
   }
 
-  const estensione = TIPI[file.type];
+  // ── L'OSPITE: SOLO IMMAGINI, E LO DICONO I BYTE ──
+  // Lista bianca (png, jpeg, webp, gif) verificata sul contenuto reale: mai
+  // dall'estensione del nome ne' dal Content-Type, che li sceglie chi carica.
+  let tipo = file.type;
+  let datiOspite: Buffer | null = null;
+  if (chi.ospite) {
+    datiOspite = Buffer.from(await file.arrayBuffer());
+    const vero = tipoImmagineDaiByte(datiOspite);
+    if (!vero) return NextResponse.json({ error: "tipo-non-ammesso", tipo: file.type }, { status: 415 });
+    tipo = vero;
+  }
+  const estensione = TIPI[tipo];
   if (!estensione) {
     return NextResponse.json({ error: "tipo-non-ammesso", tipo: file.type }, { status: 415 });
   }
   // Il tetto segue il tipo: la foto e il video hanno limiti diversi, e
   // dirlo con lo stesso numero avrebbe voluto dire o fermare i filmati
   // normali o alzare il tetto anche alle foto.
-  const tettoMb = file.type.startsWith("video/") ? MAX_VIDEO_MB : MAX_UPLOAD_MB;
+  const tettoMb = tipo.startsWith("video/") ? MAX_VIDEO_MB : MAX_UPLOAD_MB;
   if (file.size > tettoMb * 1024 * 1024) {
     return NextResponse.json(
       { error: "troppo-grande", mb: Math.round(file.size / 1024 / 1024) },
@@ -109,22 +136,22 @@ export async function POST(request: Request) {
   // Class A, marca l'invio, e decide cosa fare se il PUT non risponde.
   // Il controllo qui davanti serviva a una porta sola su sette.
   const quota = spazioDelPiano(
-    await pianoPerLeQuote(session.user.id, session.user.email),
+    await pianoPerLeQuote(chi.id, chi.email),
   );
 
   try {
-    const dati = Buffer.from(await file.arrayBuffer());
+    const dati = datiOspite ?? Buffer.from(await file.arrayBuffer());
     // ⚠️ CHIAVE IMMUTABILE, derivata dal contenuto: due salvataggi dello stesso
     // file non producono due oggetti, e un PUT tardivo non puo' toccare un
     // oggetto gia' confermato. Il `userId` nel prefisso tiene la deduplica
     // dentro un utente: senza, due persone con la stessa foto si
     // contenderebbero la proprieta' della chiave.
-    const chiave = chiaveCaricamento(session.user.id, sha256Di(dati), estensione);
+    const chiave = chiaveCaricamento(chi.id, sha256Di(dati), estensione);
     const esito = await scriviConTetto({
       chiave,
-      userId: session.user.id,
+      userId: chi.id,
       dati,
-      contentType: file.type,
+      contentType: tipo,
       quotaUtente: quota,
     });
     // SI TORNA UN INDIRIZZO NOSTRO, non quello del bucket (29/7): l'editor

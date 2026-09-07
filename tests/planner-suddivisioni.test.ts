@@ -56,7 +56,11 @@ test("123: codici sporiti fuori, elenco senza nomi fuori, cap a 200", () => {
 test("123: il selettore della UI è VIVO e la rotta esiste", () => {
   const ui = leggi("src/features/planner/planner-calendar-settings.tsx");
   assert.match(ui, /fetchPlannerSubdivisions/);
-  assert.match(ui, /Tutto il paese \(solo nazionali\)/);
+  // VOCE 123: l'etichetta vive nel dizionario (non più un ternario it/en);
+  // la guardia controlla la chiave usata e il testo italiano nel dizionario it.
+  assert.match(ui, /planner\.calendario\.tuttoIlPaese/);
+  const dizionarioIt = leggi("src/lib/i18n/it.ts");
+  assert.match(dizionarioIt, /Tutto il paese \(solo nazionali\)/);
   // non c'è più lo stub spento
   assert.doesNotMatch(ui, /Non ancora disponibile nel selettore/);
   assert.match(ui, /subdivisions\.map\(/);

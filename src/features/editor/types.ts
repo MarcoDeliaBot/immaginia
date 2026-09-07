@@ -157,6 +157,8 @@ export interface EditorHookProps {
 };
 
 export type BuildEditorProps = {
+  /** VOCE 293 tranche 0: false = gli oggetti Pro si caricano bloccati. */
+  puoAprire: boolean;
   undo: () => void;
   redo: () => void;
   save: (skip?: boolean) => void;
@@ -296,6 +298,13 @@ export interface Editor {
     imported: number;
     skipped: number;
   }>;
+  // Voce 115: l'altro verso del PPTX — ogni slide diventa una pagina nuova
+  // aggiunta in coda (null se il file non si riesce a leggere).
+  importaPptx: (file: File) => Promise<{
+    aggiunte: number;
+    scartati: number;
+    tagliate: number;
+  } | null>;
   copyStyle: () => boolean;
   pasteStyle: () => boolean;
   startShapeCrop: () => boolean;
@@ -413,6 +422,11 @@ export interface Editor {
   addVignette: () => void;
   // Ridimensiona magico (#47)
   changeSizeMagic: (value: { width: number; height: number }) => void;
+  // VOCE 152: cambio formato col riflusso intelligente. Torna gli avvisi del
+  // riflusso (vuoto = nessuna decisione da raccontare): li mostra chi chiama.
+  changeSizeRiflusso: (
+    value: { width: number; height: number },
+  ) => Promise<readonly string[]>;
   // Multi-pagina (#35): niente nuova colonna DB, il campo json esistente
   // ora può contenere una busta {v:2, pages:[...]} — vedi utils/pages.ts
   getPages: () => import("@/features/editor/utils/pages").PageState[];
@@ -481,6 +495,13 @@ export interface Editor {
   addImage: (value: string) => Promise<fabric.Image | null>;
   /** Il video della tela (voce 159): un filmato muto che si muove sul foglio. */
   addVideo: (value: string) => Promise<fabric.Image | null>;
+  /** Sostituisce una foto con la sua versione espansa, mantenendo allineati i pixel originali. */
+  replaceWithExpandedImage: (
+    value: string,
+    direction: "sinistra" | "destra" | "alto" | "basso",
+    pixels: number,
+    target?: fabric.Image,
+  ) => Promise<fabric.Image | null>;
   /** Livelli Magici: sostituisce l'immagine indicata (o quella attiva) con
    *  Sfondo + Soggetto. `target` va passato dal chiamante e catturato PRIMA
    *  dell'elaborazione asincrona, così la selezione può cambiare senza danni. */

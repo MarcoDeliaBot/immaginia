@@ -28,7 +28,10 @@ import { preparaPrompt } from "@/lib/server/prompt-italiani";
 // Solo il tipo: `import type` sparisce alla compilazione e non trascina qui
 // dentro niente di quel modulo.
 import type { DipendenzeConsegna } from "@/lib/server/consegna-immagine";
-import { consumeRateLimit, getClientIp } from "@/lib/rate-limit";
+import { tettoGlobaleRaggiunto } from "@/lib/server/tetto-ai";
+import { getClientIp } from "@/lib/rate-limit";
+import { consumeRateLimitCondiviso } from "@/lib/rate-limit-condiviso";
+import { getDbTx } from "@/db/drizzle-tx";
 import { statoQuota, type OperazioneAi } from "@/features/ai/quota";
 // Le regole del formato intermedio dei diagrammi: le stesse che gira il
 // browser. Il modulo è puro (nessun fabric, nessun DOM), quindi importarlo
@@ -42,16 +45,21 @@ import {
 
 const HF_ROUTER = "https://router.huggingface.co/hf-inference/models";
 
-export const enforceAiRateLimit = (
+// 166 — IL FRENO È CONDIVISO (voce 10): l'eccezione 152 è caduta — il suo
+// unico chiamante fuori dal file (video-trascrivi.ts) ha convertito con la
+// 157, e le tre rotte interne lo aspettano con `await`. Il freno per-istanza
+// da solo non basta più: stesso store del resto dell'app.
+export const enforceAiRateLimit = async (
   c: Context,
   scope: string,
   limit: number,
 ) => {
   const ip = getClientIp(c.req.raw.headers);
-  const result = consumeRateLimit(
+  const result = await consumeRateLimitCondiviso(
     `ai:${scope}:${ip}`,
     limit,
     RITMO_GENERAZIONE.ogniMinuti * 60_000,
+    getDbTx,
   );
   c.header("X-RateLimit-Remaining", String(result.remaining));
   if (result.allowed) return null;
@@ -297,9 +305,18 @@ const app = new Hono()
       }),
     ),
     async (c) => {
-      const blocked = enforceAiRateLimit(c, "remove-bg", 10);
+      const blocked = await enforceAiRateLimit(c, "remove-bg", 10);
       if (blocked) return blocked;
       const fuoriQuota = await quotaEsaurita(c, "remove-bg");
+
+      // 120: il tetto GLOBALE (voce 162) — la somma di tutti, non la quota per
+      // utente. Corpo identico a quotaEsaurita: un campo nuovo manda in crisi
+      // linferenza del client hc (use-remove-bg.ts).
+      const utenteId = c.get("authUser")?.token?.id;
+      const tettoGlobale = typeof utenteId === "string" ? await tettoGlobaleRaggiunto(utenteId) : null;
+      if (tettoGlobale) {
+        return c.json({ data: null, error: "quota-ai", usate: tettoGlobale.usate, quota: tettoGlobale.tetto, piano: tettoGlobale.piano }, 429);
+      }
       if (fuoriQuota) return fuoriQuota;
       const { image } = c.req.valid("json");
 
@@ -336,7 +353,7 @@ const app = new Hono()
       }),
     ),
     async (c) => {
-      const blocked = enforceAiRateLimit(c, "conserva-immagine", 20);
+      const blocked = await enforceAiRateLimit(c, "conserva-immagine", 20);
       if (blocked) return blocked;
       const userId = c.get("authUser")?.token?.id;
       if (!userId) return c.json({ stato: "errore", motivo: "no-session" }, 401);
@@ -387,9 +404,18 @@ const app = new Hono()
       }),
     ),
     async (c) => {
-      const blocked = enforceAiRateLimit(c, "generate-image", RITMO_GENERAZIONE.quante);
+      const blocked = await enforceAiRateLimit(c, "generate-image", RITMO_GENERAZIONE.quante);
       if (blocked) return blocked;
       const fuoriQuota = await quotaEsaurita(c, "generate-image");
+
+      // 120: il tetto GLOBALE (voce 162) — la somma di tutti, non la quota per
+      // utente. Corpo identico a quotaEsaurita: un campo nuovo manda in crisi
+      // linferenza del client hc (use-remove-bg.ts).
+      const utenteId = c.get("authUser")?.token?.id;
+      const tettoGlobale = typeof utenteId === "string" ? await tettoGlobaleRaggiunto(utenteId) : null;
+      if (tettoGlobale) {
+        return c.json({ data: null, error: "quota-ai", usate: tettoGlobale.usate, quota: tettoGlobale.tetto, piano: tettoGlobale.piano }, 429);
+      }
       if (fuoriQuota) return fuoriQuota;
       const { prompt, ratio } = c.req.valid("json");
       const size = ratioSize(ratio ?? "quadrato");
@@ -568,9 +594,18 @@ const app = new Hono()
       // ciò che costa è mettere in coda un disegno sulla GPU condivisa. Il
       // ritiro non accoda niente: chiederglielo una seconda volta conterebbe
       // due volte lo stesso lavoro.
-      const blocked = enforceAiRateLimit(c, "generate-image", RITMO_GENERAZIONE.quante);
+      const blocked = await enforceAiRateLimit(c, "generate-image", RITMO_GENERAZIONE.quante);
       if (blocked) return blocked;
       const fuoriQuota = await quotaEsaurita(c, "generate-image");
+
+      // 120: il tetto GLOBALE (voce 162) — la somma di tutti, non la quota per
+      // utente. Corpo identico a quotaEsaurita: un campo nuovo manda in crisi
+      // linferenza del client hc (use-remove-bg.ts).
+      const utenteId = c.get("authUser")?.token?.id;
+      const tettoGlobale = typeof utenteId === "string" ? await tettoGlobaleRaggiunto(utenteId) : null;
+      if (tettoGlobale) {
+        return c.json({ data: null, error: "quota-ai", usate: tettoGlobale.usate, quota: tettoGlobale.tetto, piano: tettoGlobale.piano }, 429);
+      }
       if (fuoriQuota) return fuoriQuota;
 
       const userId = c.get("authUser")?.token?.id;
@@ -658,7 +693,7 @@ const app = new Hono()
       // quarantadue secondi: chiamarlo a raffica è un modo di occupare le
       // nostre funzioni, non le GPU di nessuno. Il tetto è largo — un ritiro
       // legittimo per ogni generazione, più margine per chi ricarica la pagina.
-      const blocked = enforceAiRateLimit(c, "ritira-immagine", RITMO_GENERAZIONE.quante * 3);
+      const blocked = await enforceAiRateLimit(c, "ritira-immagine", RITMO_GENERAZIONE.quante * 3);
       if (blocked) return blocked;
 
       const userId = c.get("authUser")?.token?.id;
@@ -796,8 +831,15 @@ const app = new Hono()
       }),
     ),
     async (c) => {
-      const blocked = enforceAiRateLimit(c, "text", 30);
+      const blocked = await enforceAiRateLimit(c, "text", 30);
       if (blocked) return blocked;
+      // 166: il tetto GLOBALE (voce 162) — la somma di tutti, come le
+      // rotte fal e magic-eraser.
+      const utenteId = c.get("authUser")?.token?.id;
+      const tettoGlobale = typeof utenteId === "string" ? await tettoGlobaleRaggiunto(utenteId) : null;
+      if (tettoGlobale) {
+        return c.json({ data: null, error: "quota-ai", usate: tettoGlobale.usate, quota: tettoGlobale.tetto, piano: tettoGlobale.piano }, 429);
+      }
       const { prompt, kind } = c.req.valid("json");
 
       const system =
@@ -826,8 +868,15 @@ const app = new Hono()
       }),
     ),
     async (c) => {
-      const blocked = enforceAiRateLimit(c, "prompt-italiano", 30);
+      const blocked = await enforceAiRateLimit(c, "prompt-italiano", 30);
       if (blocked) return blocked;
+      // 166: il tetto GLOBALE (voce 162) — la somma di tutti, come le
+      // rotte fal e magic-eraser.
+      const utenteId = c.get("authUser")?.token?.id;
+      const tettoGlobale = typeof utenteId === "string" ? await tettoGlobaleRaggiunto(utenteId) : null;
+      if (tettoGlobale) {
+        return c.json({ data: null, error: "quota-ai", usate: tettoGlobale.usate, quota: tettoGlobale.tetto, piano: tettoGlobale.piano }, 429);
+      }
       const { prompt } = c.req.valid("json");
       const preparato = await preparaPrompt(prompt);
       return c.json({
@@ -849,8 +898,15 @@ const app = new Hono()
       }),
     ),
     async (c) => {
-      const blocked = enforceAiRateLimit(c, "text", 30);
+      const blocked = await enforceAiRateLimit(c, "text", 30);
       if (blocked) return blocked;
+      // 166: il tetto GLOBALE (voce 162) — la somma di tutti, come le
+      // rotte fal e magic-eraser.
+      const utenteId = c.get("authUser")?.token?.id;
+      const tettoGlobale = typeof utenteId === "string" ? await tettoGlobaleRaggiunto(utenteId) : null;
+      if (tettoGlobale) {
+        return c.json({ data: null, error: "quota-ai", usate: tettoGlobale.usate, quota: tettoGlobale.tetto, piano: tettoGlobale.piano }, 429);
+      }
       const { text, target } = c.req.valid("json");
 
       const system =
@@ -871,8 +927,15 @@ const app = new Hono()
     verifyAuth(),
     zValidator("json", z.object({ prompt: z.string().trim().min(2).max(2_000) })),
     async (c) => {
-      const blocked = enforceAiRateLimit(c, "text", 30);
+      const blocked = await enforceAiRateLimit(c, "text", 30);
       if (blocked) return blocked;
+      // 166: il tetto GLOBALE (voce 162) — la somma di tutti, come le
+      // rotte fal e magic-eraser.
+      const utenteId = c.get("authUser")?.token?.id;
+      const tettoGlobale = typeof utenteId === "string" ? await tettoGlobaleRaggiunto(utenteId) : null;
+      if (tettoGlobale) {
+        return c.json({ data: null, error: "quota-ai", usate: tettoGlobale.usate, quota: tettoGlobale.tetto, piano: tettoGlobale.piano }, 429);
+      }
       const { prompt } = c.req.valid("json");
 
       const system =
@@ -908,8 +971,15 @@ const app = new Hono()
     verifyAuth(),
     zValidator("json", z.object({ prompt: z.string().trim().min(2).max(2_000) })),
     async (c) => {
-      const blocked = enforceAiRateLimit(c, "text", 30);
+      const blocked = await enforceAiRateLimit(c, "text", 30);
       if (blocked) return blocked;
+      // 166: il tetto GLOBALE (voce 162) — la somma di tutti, come le
+      // rotte fal e magic-eraser.
+      const utenteId = c.get("authUser")?.token?.id;
+      const tettoGlobale = typeof utenteId === "string" ? await tettoGlobaleRaggiunto(utenteId) : null;
+      if (tettoGlobale) {
+        return c.json({ data: null, error: "quota-ai", usate: tettoGlobale.usate, quota: tettoGlobale.tetto, piano: tettoGlobale.piano }, 429);
+      }
       const { prompt } = c.req.valid("json");
 
       const system =
@@ -959,8 +1029,15 @@ const app = new Hono()
     verifyAuth(),
     zValidator("json", z.object({ prompt: z.string().trim().min(2).max(2_000) })),
     async (c) => {
-      const blocked = enforceAiRateLimit(c, "text", 30);
+      const blocked = await enforceAiRateLimit(c, "text", 30);
       if (blocked) return blocked;
+      // 166: il tetto GLOBALE (voce 162) — la somma di tutti, come le
+      // rotte fal e magic-eraser.
+      const utenteId = c.get("authUser")?.token?.id;
+      const tettoGlobale = typeof utenteId === "string" ? await tettoGlobaleRaggiunto(utenteId) : null;
+      if (tettoGlobale) {
+        return c.json({ data: null, error: "quota-ai", usate: tettoGlobale.usate, quota: tettoGlobale.tetto, piano: tettoGlobale.piano }, 429);
+      }
       const { prompt } = c.req.valid("json");
 
       const system =
@@ -1017,9 +1094,18 @@ const app = new Hono()
       }),
     ),
     async (c) => {
-      const blocked = enforceAiRateLimit(c, "magic-eraser", 10);
+      const blocked = await enforceAiRateLimit(c, "magic-eraser", 10);
       if (blocked) return blocked;
       const fuoriQuota = await quotaEsaurita(c, "magic-eraser");
+
+      // 120: il tetto GLOBALE (voce 162) — la somma di tutti, non la quota per
+      // utente. Corpo identico a quotaEsaurita: un campo nuovo manda in crisi
+      // linferenza del client hc (use-remove-bg.ts).
+      const utenteId = c.get("authUser")?.token?.id;
+      const tettoGlobale = typeof utenteId === "string" ? await tettoGlobaleRaggiunto(utenteId) : null;
+      if (tettoGlobale) {
+        return c.json({ data: null, error: "quota-ai", usate: tettoGlobale.usate, quota: tettoGlobale.tetto, piano: tettoGlobale.piano }, 429);
+      }
       if (fuoriQuota) return fuoriQuota;
       const { image, mask } = c.req.valid("json");
 

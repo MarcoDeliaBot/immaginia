@@ -10,7 +10,9 @@ import {
   PRODUCT_EVENT_NAMES,
   type ProductEventProperty,
 } from "@/lib/product-events-shared";
-import { consumeRateLimit, getClientIp } from "@/lib/rate-limit";
+import { getClientIp } from "@/lib/rate-limit";
+import { consumeRateLimitCondiviso } from "@/lib/rate-limit-condiviso";
+import { getDbTx } from "@/db/drizzle-tx";
 
 const propertyValue = z.union([
   z.string().max(120),
@@ -60,7 +62,7 @@ const app = new Hono().post(
   zValidator("json", bodySchema),
   async (c) => {
     const ip = getClientIp(c.req.raw.headers);
-    const rate = consumeRateLimit(`product-events:${ip}`, 300, 15 * 60_000);
+    const rate = await consumeRateLimitCondiviso(`product-events:${ip}`, 300, 15 * 60_000, getDbTx);
     c.header("X-RateLimit-Remaining", String(rate.remaining));
     if (!rate.allowed) {
       c.header("Retry-After", String(rate.retryAfter));

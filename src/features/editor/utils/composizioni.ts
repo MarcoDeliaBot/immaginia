@@ -25,6 +25,13 @@ export interface RigaComposizione {
   rotazione: number;
   /** La posizione relativa alla prima riga (in px). */
   offset: { x: number; y: number };
+  /** Il peso del font (100–900). Opzionale: le composizioni salvate prima
+   * dell'incarico 86 non lo portano, e restano valide identiche. */
+  peso?: number;
+  /** L'ombra della riga. Opzionale, stesso patto di retrocompatibilità. */
+  ombra?: { colore: string; blur: number; offsetY: number };
+  /** Il bordo (stroke) della riga. Opzionale, stesso patto. */
+  bordo?: { colore: string; spessore: number };
 }
 
 /** La composizione completa: id, nome, righe. */
@@ -46,6 +53,14 @@ export const LIMITI = {
   testoMax: 200,
   fontSizeMin: 8,
   fontSizeMax: 400,
+  pesoMin: 100,
+  pesoMax: 900,
+  ombraBlurMin: 0,
+  ombraBlurMax: 100,
+  ombraOffsetMin: -100,
+  ombraOffsetMax: 100,
+  bordoSpessoreMin: 0,
+  bordoSpessoreMax: 40,
 } as const;
 
 /**
@@ -71,6 +86,28 @@ export const validaRiga = (riga: RigaComposizione): string | null => {
     riga.offset.y > LIMITI.offsetMax
   )
     return `offset fuori range (${LIMITI.offsetMin}–${LIMITI.offsetMax})`;
+  if (riga.peso !== undefined && !(riga.peso >= LIMITI.pesoMin && riga.peso <= LIMITI.pesoMax))
+    return `peso fuori range (${LIMITI.pesoMin}–${LIMITI.pesoMax})`;
+  if (riga.ombra) {
+    if (typeof riga.ombra.colore !== "string" || !riga.ombra.colore)
+      return "ombra senza colore";
+    if (!(riga.ombra.blur >= LIMITI.ombraBlurMin && riga.ombra.blur <= LIMITI.ombraBlurMax))
+      return `ombra: blur fuori range (${LIMITI.ombraBlurMin}–${LIMITI.ombraBlurMax})`;
+    if (
+      riga.ombra.offsetY < LIMITI.ombraOffsetMin ||
+      riga.ombra.offsetY > LIMITI.ombraOffsetMax
+    )
+      return `ombra: offsetY fuori range (${LIMITI.ombraOffsetMin}–${LIMITI.ombraOffsetMax})`;
+  }
+  if (riga.bordo) {
+    if (typeof riga.bordo.colore !== "string" || !riga.bordo.colore)
+      return "bordo senza colore";
+    if (
+      !(riga.bordo.spessore >= LIMITI.bordoSpessoreMin &&
+        riga.bordo.spessore <= LIMITI.bordoSpessoreMax)
+    )
+      return `bordo: spessore fuori range (${LIMITI.bordoSpessoreMin}–${LIMITI.bordoSpessoreMax})`;
+  }
   return null;
 };
 
@@ -121,6 +158,24 @@ export const leggiComposizione = (
         fill: r.fill,
         rotazione: r.rotazione,
         offset: { x: r.offset.x, y: r.offset.y },
+        ...(typeof r.peso === "number" ? { peso: r.peso } : {}),
+        ...(r.ombra && typeof r.ombra === "object"
+          ? {
+              ombra: {
+                colore: String(r.ombra.colore ?? ""),
+                blur: Number(r.ombra.blur ?? 0),
+                offsetY: Number(r.ombra.offsetY ?? 0),
+              },
+            }
+          : {}),
+        ...(r.bordo && typeof r.bordo === "object"
+          ? {
+              bordo: {
+                colore: String(r.bordo.colore ?? ""),
+                spessore: Number(r.bordo.spessore ?? 0),
+              },
+            }
+          : {}),
       }));
   } catch {
     return null;
@@ -140,6 +195,9 @@ export interface GeometriaRiga {
   left: number;
   top: number;
   angle: number;
+  peso?: number;
+  ombra?: { colore: string; blur: number; offsetY: number };
+  bordo?: { colore: string; spessore: number };
 }
 
 export const geometriaComposizione = (
@@ -159,6 +217,9 @@ export const geometriaComposizione = (
     left: x0 + (r.offset.x - deltaX),
     top: y0 + (r.offset.y - deltaY),
     angle: r.rotazione,
+      ...(r.peso !== undefined ? { peso: r.peso } : {}),
+    ...(r.ombra ? { ombra: r.ombra } : {}),
+    ...(r.bordo ? { bordo: r.bordo } : {}),
   }));
 };
 

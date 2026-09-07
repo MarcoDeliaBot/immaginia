@@ -2,6 +2,10 @@ import { Suspense, lazy, useEffect, useState } from "react";
 import { Loader, Pipette } from "lucide-react";
 
 import { colors } from "@/features/editor/catalogs/colors";
+import {
+  aggiungiRecente,
+  leggiRecenti,
+} from "@/features/editor/utils/colori-recenti";
 import { useBrandColors } from "@/features/brand/api/use-brand-colors";
 import { useI18n } from "@/lib/i18n";
 
@@ -37,6 +41,20 @@ export const ColorPicker = ({
   // richiesta è condivisa, quindi la lettura del database è **una** per
   // sessione, non una per apertura del pannello.
   const brandColors = useBrandColors();
+  // I COLORI RECENTI (139): le conferme DISCRETE (pipetta, campioni) passano
+  // da «cambia», che li registra. La foglia (Chrome/Circle picker) invece resta
+  // su onChange: il suo onChange scatta a ogni trascinamento, non a conferme —
+  // registrarlo riempirebbe i recenti di scarti di drag. Limite dichiarato:
+  // un hex battuto a mano nel picker non entra nei recenti.
+  // La riga si ricalcola al mount e a ogni cambio di valore.
+  const [recenti, setRecenti] = useState<string[]>([]);
+  useEffect(() => {
+    setRecenti(leggiRecenti());
+  }, [value]);
+  const cambia = (hex: string) => {
+    setRecenti(aggiungiRecente(hex));
+    onChange(hex);
+  };
   // PIPETTA: l'EyeDropper API nativa (Chromium) preleva un colore da QUALSIASI
   // punto dello schermo. Feature-detect dopo il mount (niente mismatch di
   // idratazione). Dove manca (Safari/Firefox) usiamo il FALLBACK "pesca dal
@@ -53,15 +71,15 @@ export const ColorPicker = ({
       // controllo la nativa AL CLIC (client-only, niente stato stantio): se c'è
       // uso quella (preleva da tutto lo schermo), altrimenti il fallback canvas.
       const EyeDropperCtor =
-        typeof window !== "undefined" ? (window as any).EyeDropper : undefined;
+        typeof window !== "undefined" ? window.EyeDropper : undefined;
       if (EyeDropperCtor) {
         const result = await new EyeDropperCtor().open();
-        if (result?.sRGBHex) onChange(result.sRGBHex);
+        if (result?.sRGBHex) cambia(result.sRGBHex);
         return;
       }
       if (onPickFromCanvas) {
         const hex = await onPickFromCanvas();
-        if (hex) onChange(hex);
+        if (hex) cambia(hex);
       }
     } catch {
       /* annullato con Esc: nessun cambiamento, nessun errore */
@@ -100,7 +118,7 @@ export const ColorPicker = ({
               <button
                 key={c}
                 type="button"
-                onClick={() => onChange(c)}
+                onClick={() => cambia(c)}
                 title={c}
                 aria-label={c}
                 data-brand-color={c}
@@ -123,10 +141,33 @@ export const ColorPicker = ({
               <button
                 key={c}
                 type="button"
-                onClick={() => onChange(c)}
+                onClick={() => cambia(c)}
                 title={c}
                 aria-label={c}
                 data-project-color={c}
+                className="size-6 rounded-full border border-black/10 shadow-sm transition hover:scale-110"
+                style={{ background: c }}
+              />
+            ))}
+          </div>
+        </div>
+      )}
+      {/* I COLORI RECENTI (139): gli ultimi 8 confermati, in testa il più
+          recente. La metà «documento» sta sopra: è la riga projectColors. */}
+      {recenti.length > 0 && (
+        <div data-testid="recent-colors">
+          <p className="mb-1.5 text-[13px] font-medium text-muted-foreground">
+            {t("colori.recenti")}
+          </p>
+          <div className="flex flex-wrap gap-1.5">
+            {recenti.map((c) => (
+              <button
+                key={c}
+                type="button"
+                onClick={() => cambia(c)}
+                title={c}
+                aria-label={c}
+                data-recent-color={c}
                 className="size-6 rounded-full border border-black/10 shadow-sm transition hover:scale-110"
                 style={{ background: c }}
               />

@@ -1,6 +1,7 @@
 "use client";
 
-import { useMemo, useRef, useState } from "react";
+import { ChevronLeft } from "lucide-react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import {
   ImagePlus,
   Eraser,
@@ -39,11 +40,19 @@ interface FrameSidebarProps {
   onChangeActiveTool: (tool: ActiveTool) => void;
 }
 
-// Il glifo piu' largo di ogni sezione: la scala comune delle anteprime.
-const RIFERIMENTO_LETTERE = Math.max(...FRAME_CATALOG
+// La scala comune delle anteprime: la SECONDA larghezza della sezione
+// (incarico 195). Prima era il massimo, e la W (474,4 quando la mediana e'
+// ~280) dimezzava tutte le altre nella loro cella. Con la seconda piu' larga
+// ogni glifo si confronta con una sagoma vera, e la W — che resta la piu'
+// larga — pareggia col preserveAspectRatio senza comandare la scala.
+const riferimentoDa = (larghezze: number[]): number => {
+  const ordinate = [...larghezze].sort((a, b) => b - a);
+  return ordinate[Math.min(1, ordinate.length - 1)] ?? 0;
+};
+const RIFERIMENTO_LETTERE = riferimentoDa(FRAME_CATALOG
   .filter((f) => f.id.startsWith("letter-"))
   .map((f) => f.w));
-const RIFERIMENTO_CIFRE = Math.max(...FRAME_CATALOG
+const RIFERIMENTO_CIFRE = riferimentoDa(FRAME_CATALOG
   .filter((f) => f.id.startsWith("digit-"))
   .map((f) => f.w));
 
@@ -70,6 +79,35 @@ export const FrameSidebar = ({
   onChangeActiveTool,
 }: FrameSidebarProps) => {
   const { t } = useI18n();
+
+  // VOCE 25 (correzione disegno, 6/9): la card che apre il pannello
+  // preseleziona la sezione giusta — Cornici sul contenitore vuoto e sul
+  // catalogo, Collage sul mosaico. La scelta viaggia su un evento di
+  // finestra (stesso rito del bleed, voce 267): chi la manda resta
+  // presentation layer e qui non cambia la firma di nessuno.
+  const sezioneCollageRef = useRef<HTMLDivElement>(null);
+  const sezioneCorniciRef = useRef<HTMLDivElement>(null);
+  const vistaRichiestaRef = useRef<"cornici" | "collage">("cornici");
+  useEffect(() => {
+    if (activeTool !== "frames") return;
+    // la richiesta è scritta dalla card PRIMA che il pannello lazy monti o
+    // riappaia: si legge qui, all'ingresso, e vale un ingresso solo
+    const finestra = window as unknown as { __corniciVista?: "cornici" | "collage" };
+    if (finestra.__corniciVista === "collage" || finestra.__corniciVista === "cornici") {
+      vistaRichiestaRef.current = finestra.__corniciVista;
+      finestra.__corniciVista = undefined;
+    }
+    // il pannello riappare da `hidden`: lo scroll richiede il fotogramma in
+    // cui la misura torna a esistere
+    const id = window.setTimeout(() => {
+      const bersaglio =
+        vistaRichiestaRef.current === "collage"
+          ? sezioneCollageRef.current
+          : sezioneCorniciRef.current;
+      bersaglio?.scrollIntoView({ block: "start" });
+    }, 0);
+    return () => window.clearTimeout(id);
+  }, [activeTool]);
   const onClose = () => onChangeActiveTool("select");
   // Formato e spazio del collage: scelte prima di creare, così non serve
   // rifare tutto per cambiare un margine.
@@ -188,6 +226,22 @@ export const FrameSidebar = ({
         activeTool === "frames" ? "visible" : "hidden",
       )}
     >
+      {/* Torna a Elementi: le card Cornici e Collage aprono questo pannello, ma una porta senza indietro
+          sembrava una pagina diversa (segnalato da Marco il 6/9). Stesso
+          gesto della vista interne di Elementi. */}
+      <div className="px-3 pt-3">
+        <button
+          type="button"
+          data-testid="frames-back-elements"
+          onClick={() => onChangeActiveTool("shapes")}
+          className="flex items-center gap-1.5 text-sm text-muted-foreground hover:text-foreground transition-colors"
+          aria-label={t("elements.back")}
+        >
+          <ChevronLeft className="size-4" />
+          {t("elements.back")}
+        </button>
+      </div>
+
       <ToolSidebarHeader
         title={t("frames.title")}
         description={t("frames.desc")}
@@ -197,20 +251,22 @@ export const FrameSidebar = ({
           prima riga dice cosa fare; la seconda insegna la scorciatoia — con
           una cornice selezionata, un clic su una foto della sidebar Immagini
           la riempie senza trascinare niente. */}
-      <div className="px-4 pt-3">
-        <p className="text-min font-medium text-foreground">
-          {t("frame.hintTitle")}
-        </p>
-        <p className="mt-1 text-min leading-snug text-muted-foreground">
-          {t("frame.hintTip")}
-        </p>
-      </div>
       <ScrollArea>
+        {/* INCARICO 74: il suggerimento SCORRE col resto (voce 243 in testa a
+            un pannello stretto mangiava spazio a ogni apertura). */}
+        <div className="px-4 pt-3">
+          <p className="text-min font-medium text-foreground">
+            {t("frame.hintTitle")}
+          </p>
+          <p className="mt-1 text-min leading-snug text-muted-foreground">
+            {t("frame.hintTip")}
+          </p>
+        </div>
         {/* ── COLLAGE FOTOGRAFICO (26/7) ──
             Sta qui e non in un pannello nuovo perché ogni cella È una cornice
             porta-immagine: la si riempie e la si sposta come le altre. Un
             oggetto in meno da mantenere, e nulla di nuovo da imparare. */}
-        <div className="border-b px-4 pb-4 pt-3" data-testid="collage-section">
+        <div ref={sezioneCollageRef} className="border-b px-4 pb-4 pt-3" data-testid="collage-section">
           <h3 className="text-[14px] font-semibold text-foreground">
             {t("collage.title")}
           </h3>
@@ -333,7 +389,7 @@ export const FrameSidebar = ({
             prima si disegna il contenitore della misura che serve, poi ci si
             mette dentro la foto. Il catalogo di sagome qui sotto resta: serve
             a chi vuole una forma pronta, non a chi vuole un riquadro suo. */}
-        <div className="border-b px-4 pb-4 pt-3" data-testid="empty-frame-section">
+        <div ref={sezioneCorniciRef} className="border-b px-4 pb-4 pt-3" data-testid="empty-frame-section">
           <h3 className="text-[14px] font-semibold text-foreground">
             {t("frames.empty")}
           </h3>

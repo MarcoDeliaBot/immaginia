@@ -4,42 +4,29 @@ import { useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import { useFilePicker } from "use-file-picker";
 import { useMutationState } from "@tanstack/react-query";
-import {
-  ChevronDown,
-  Cloud,
-  CloudOff,
-  Download,
-  EyeOff,
-  FileImage,
-  FileJson,
-  FilePlus2,
-  Image as ImageIcon,
-  Video,
-  FileText,
-  Globe,
-  Link2,
-  Crown,
-  Layers3,
-  Loader,
-  MessageCircle,
-  MessageSquareHeart,
-  MousePointerClick,
-  PenTool,
-  Presentation,
-  QrCode,
-  Printer,
-  Redo2,
-  Play,
-  Share2,
-  Users,
-  Undo2,
-  Upload,
-  FileSpreadsheet,
-} from "lucide-react";
+import {FileSearch, ChevronDown, Cloud, CloudOff, Download, EyeOff, FileImage, FileJson, FilePlus2, Image as ImageIcon, Video, FileText, Globe, Link2, Layers3, Loader, MessageCircle, MessageSquareHeart, MousePointerClick, Palette, PenTool, Presentation, QrCode, Printer, Redo2, Play, Share2, Users, Undo2, Upload, FileSpreadsheet} from "lucide-react";
+import { SegnoPro } from "@/components/segno-pro";
+
+const TrovaSostituisciDialog = dynamic(
+  () => import("./trova-sostituisci-dialog").then((m) => m.TrovaSostituisciDialog),
+  { ssr: false },
+);
+// VOCE 149: il dialogo di Style/Remix, stesso rito differito (non pesa
+// l'apertura dell'editor).
+const DialogoStileRemix = dynamic(
+  () => import("./dialogo-stile-pubblico").then((m) => m.DialogoStileRemix),
+  { ssr: false },
+);
 import type { LucideIcon } from "lucide-react";
 
 import { toast } from "sonner";
+import type { Exporters } from "@/features/editor/utils/editor-exporters";
 import { usePaywall } from "@/features/subscriptions/hooks/use-paywall";
+import { ToastPagamento } from "@/features/subscriptions/components/toast-pagamento";
+  const PannelloScarica = dynamic(
+  () => import("@/features/editor/components/pannello-scarica").then((m) => m.PannelloScarica),
+  { ssr: false },
+  );
 import { annunciaDopoInserimento } from "@/features/editor/utils/editor-annuncio";
 
 import { UserButton } from "@/features/auth/components/user-button";
@@ -98,6 +85,7 @@ import {
 import { enEditor } from "@/lib/i18n/en-editor";
 import { GenerazioneSerieDialog } from "./generazione-serie-dialog";
 import { registraDizionarioExtra } from "@/lib/i18n/extra";
+import { urlCaricamento } from "@/features/collaborazione/contesto-ospite";
 
 // Le stringhe dei pannelli dell'editor vivono fuori dal dizionario base
 // (voce 82): chi le mostra le registra all'import, in modo sincrono — un
@@ -243,12 +231,8 @@ const MenuRow = ({
           // Voce 276: la corona di Canva è un'icona, non la pillola del badge.
           // Stile casa: fill giallo come la corona delle template-card. Il
           // title accessibile sta sul wrapper (l'icona lucide non accetta title).
-          <span title={t("navbar.download.pro")}>
-            <Crown
-              data-testid="psd-pro-crown"
-              aria-label={t("navbar.download.pro")}
-              className="size-4 shrink-0 fill-yellow-500 text-yellow-500"
-            />
+          <span title={t("navbar.download.pro")} data-testid="psd-pro-crown">
+            <SegnoPro taglia="m" />
           </span>
         )}
         {interruttore && (
@@ -447,6 +431,8 @@ export const Navbar = ({
   // VOCE 247: il codice personalizzato del link condiviso (solo utenti Pro,
   // regole verificate dal server — l'interfaccia non decide, riporta).
   const [codicePersonale, setCodicePersonale] = useState("");
+  // VOCE 149: il dialogo di Style/Remix vive nel menu File
+  const [dialogoRemixAperto, setDialogoRemixAperto] = useState(false);
   // VOCE 19 (pezzo 4): le impostazioni di download SORVIVONO al menu e alla
   // sessione — chi esporta in stampa lo fa venti volte al giorno, e
   // riaccendere a mano ogni volta è un lavoro nostro delegato all'utente.
@@ -485,6 +471,8 @@ export const Navbar = ({
   // Controllato, e solo per questo: in demo l'apertura si rifiuta. Vedi la
   // nota sul menu «Scarica» piu' sotto.
   const [exportAperto, setExportAperto] = useState(false);
+  // VOCE 290 (incarico 106): il pannello Scarica, aperto da una voce unica del menu.
+  const [pannelloScaricaAperto, setPannelloScaricaAperto] = useState(false);
   // VOCE 266: la generazione in serie apre il SUO dialogo dal menu Scarica.
   const [serieAperta, setSerieAperta] = useState(false);
 
@@ -785,7 +773,7 @@ export const Navbar = ({
         try {
           const corpo = new FormData();
           corpo.append("file", file);
-          const risposta = await fetch("/api/upload", { method: "POST", body: corpo });
+          const risposta = await fetch(urlCaricamento(), { method: "POST", body: corpo });
           const esito = await risposta.json().catch(() => null);
           if (!risposta.ok || !esito?.url) throw new Error(esito?.error ?? "ko");
           return String(esito.url);
@@ -1001,6 +989,44 @@ export const Navbar = ({
     input.click();
   };
 
+  // ── IMPORTA POWERPOINT (voce 115): stesso rito del PSD — file picker
+  // nativo, toast di attesa, esiti parziali DETTI (slide tagliate dal tetto
+  // pagine e elementi non convertibili non spariscono in silenzio).
+  const openPptxPicker = () => {
+    const input = document.createElement("input");
+    input.type = "file";
+    input.accept = ".pptx,application/vnd.openxmlformats-officedocument.presentationml.presentation";
+    input.onchange = async () => {
+      const file = input.files?.[0];
+      if (!file || !editor) return;
+      const toastId = toast.loading(t("navbar.openPptx.loading"));
+      try {
+        const esito = await editor.importaPptx(file);
+        if (!esito || esito.aggiunte === 0) {
+          toast.error(t("navbar.openPptx.error"), { id: toastId });
+          return;
+        }
+        if (esito.tagliate > 0 || esito.scartati > 0) {
+          toast.success(
+            t("navbar.openPptx.partial", {
+              n: esito.aggiunte,
+              s: esito.scartati + esito.tagliate,
+            }),
+            { id: toastId },
+          );
+        } else {
+          toast.success(t("navbar.openPptx.done", { n: esito.aggiunte }), {
+            id: toastId,
+          });
+        }
+      } catch (error) {
+        console.error("PPTX import failed", error);
+        toast.error(t("navbar.openPptx.error"), { id: toastId });
+      }
+    };
+    input.click();
+  };
+
   const { openFilePicker } = useFilePicker({
     accept: ".json",
     onFilesSuccessfullySelected: ({ plainFiles }: any) => {
@@ -1027,6 +1053,9 @@ export const Navbar = ({
         onCreate={createWithSize}
       />
       <FeedbackDialog open={feedbackOpen} onClose={() => setFeedbackOpen(false)} />
+      {/* Il toast dello stato del pagamento (richiesta di Marco): una volta
+          per sessione, colore giusto per stato, mai per chi è in regola. */}
+      <ToastPagamento />
       <Logo onNavigate={onEsci} />
       {/* ── IL COMANDO HOME, VISIBILE (voce 108) ────────────────────────────
           Prima l'unica porta era il logo, e un logo non è un comando: lo si
@@ -1058,6 +1087,15 @@ export const Navbar = ({
         className="min-w-0 flex-1 bg-transparent px-2 py-1.5 text-sm font-medium outline-none transition rounded-md border border-transparent hover:border-border focus:border-primary/40 sm:max-w-[190px] lg:w-[190px] lg:flex-none [@media(max-height:500px)]:hidden"
       />
       <div className="order-last flex h-11 w-full min-w-0 items-center gap-x-1 overflow-x-auto overscroll-x-contain [scrollbar-width:none] [&::-webkit-scrollbar]:hidden [&_button]:shrink-0 lg:order-none lg:h-full lg:w-full lg:overflow-visible [@media(max-height:500px)]:order-none [@media(max-height:500px)]:flex-1 [@media(max-height:500px)]:w-auto">
+        <TrovaSostituisciDialog editor={editor} />
+        {/* VOCE 149 — il ponte di Style/Remix: estrai dalla selezione uno stile
+            riusabile (permessi separati, catena di attribuzione) e portalo via
+            come file. Il nucleo è `utils/stile-remix.ts`, la mano qui. */}
+        <DialogoStileRemix
+          editor={editor}
+          aperto={dialogoRemixAperto}
+          onChiudi={() => setDialogoRemixAperto(false)}
+        />
         <DropdownMenu modal={false}>
           <DropdownMenuTrigger asChild>
             <Button size="sm" variant="ghost" data-testid="navbar-file">
@@ -1107,12 +1145,46 @@ export const Navbar = ({
               description={t("navbar.openPsd.desc")}
               onClick={() => openPsdPicker()}
             />
+            {/* VOCE 149 — «Salva come stile»: la selezione diventa uno stile
+                riusabile con permessi separati (condividere ≠ remixare, spenti
+                per default) e catena di attribuzione. Il dialogo fa il resto. */}
+            <MenuRow
+              testId="navbar-menu-stile-remix"
+              icon={Palette}
+              bg="bg-violet-100"
+              fg="text-violet-600"
+              title={t("remix.menu")}
+              description={t("remix.menu.desc")}
+              onClick={() => setDialogoRemixAperto(true)}
+            />
+            {/* VOCE 115 — l'altro verso del PPTX: l'export esiste da Presentazioni
+                V2, qui entra l'import. Ogni slide diventa una pagina NUOVA in coda
+                (il lavoro sul foglio non si tocca); testo, forme semplici e foto
+                arrivano come oggetti, il resto è contato e annunciato. */}
+            <MenuRow
+              testId="navbar-open-pptx"
+              icon={Presentation}
+              bg="bg-orange-100"
+              fg="text-orange-600"
+              title={t("navbar.openPptx")}
+              description={t("navbar.openPptx.desc")}
+              onClick={() => openPptxPicker()}
+            />
             {/* VOCE 146: il salvataggio non vive solo nella barra degli
                 strumenti — su telefono quella riga scorre e «Salva ora» puo'
                 restare fuori vista. Nel menu File il comando si trova
                 sempre, e sotto c'e' l'ora vera dell'ultimo salvataggio
                 confermato. In demo la riga non c'e': non salvare e' il
                 contrario di salvare, e un comando finto e' una bugia. */}
+            <MenuRow
+              testId="navbar-menu-trova"
+              icon={FileSearch}
+              bg="bg-sky-100"
+              fg="text-sky-700"
+              title={t("trova.apri")}
+              description={t("trova.desc")}
+              onClick={() => window.dispatchEvent(new Event("immaginia:trova"))}
+            />
             {!eProgettoDemo(id) && (
               <MenuRow
                 testId="navbar-menu-save-now"
@@ -1276,6 +1348,19 @@ export const Navbar = ({
             onClick={() => editor?.onRedo()}
           >
             <Redo2 className="size-4" />
+          </Button>
+        </Hint>
+
+        {/* VOCE 140 resa EVIDENTE (richiesta Marco): trova-e-sostituisci aveva
+            solo la voce nel menu File e nessuno la trovava. Bottone in barra. */}
+        <Hint label={t("trova.apri")} side="bottom" sideOffset={10}>
+          <Button
+            variant="ghost"
+            size="icon"
+            data-testid="navbar-trova-bottone"
+            onClick={() => window.dispatchEvent(new Event("immaginia:trova"))}
+          >
+            <FileSearch className="size-4" />
           </Button>
         </Hint>
         <Separator orientation="vertical" className="mx-2" />
@@ -1573,6 +1658,22 @@ export const Navbar = ({
               </Button>
             </DropdownMenuTrigger>
             <DropdownMenuContent align="end" className="min-w-[21rem] p-1.5">
+              {/* VOCE 290 (incarico 106): l'ingresso unico del pannello Scarica.
+                  Le voci sotto restano raggiungibili come oggi finché Marco non
+                  decide di toglierle: niente cancelli qui, solo una porta nuova. */}
+              <MenuRow
+                testId="navbar-scarica-pannello"
+                icon={Download}
+                bg="bg-primary/10"
+                fg="text-marchio-testo"
+                title={t("navbar.export")}
+                description={t("scarica.descrizione")}
+                onClick={() => {
+                  setExportAperto(false);
+                  setPannelloScaricaAperto(true);
+                }}
+              />
+              <DropdownMenuSeparator className="my-1" />
               <MenuRow
                 icon={FileImage}
                 bg="bg-blue-100"
@@ -1750,6 +1851,13 @@ export const Navbar = ({
               />
             </DropdownMenuContent>
           </DropdownMenu>
+          <PannelloScarica
+            aperto={pannelloScaricaAperto}
+            onChiuso={() => setPannelloScaricaAperto(false)}
+            savers={editor as unknown as Exporters}
+            puoAprire={!bloccatoPsd}
+            onUpgrade={triggerPaywall}
+          />
           {/* VOCE 134: chi sta lavorando qui adesso. Solo iniziali e nome al
               passaggio: la presenza è un fatto, non un pannello. */}
           {presenti && presenti.length > 0 && (
