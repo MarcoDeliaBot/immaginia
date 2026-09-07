@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import dynamic from "next/dynamic";
-import { Grid3x3, Keyboard, Magnet, Minimize, Ruler, ZoomIn, ZoomOut } from "lucide-react";
+import { ChevronDown, ChevronUp, Grid3x3, Keyboard, Magnet, Minimize, Ruler, ZoomIn, ZoomOut } from "lucide-react";
 
 import { Editor } from "@/features/editor/types";
 import { ProjectDock } from "@/features/editor/components/project-dock";
@@ -29,6 +29,18 @@ export const Footer = ({ editor, projectId, demo, dockVisibile }: FooterProps) =
   // La scheda delle scorciatoie (138): si apre col bottone «?» qui sotto o
   // col tasto «?» (l'evento lo emette use-hotkeys). editor.tsx non si tocca.
   const [scorciatoieAperte, setScorciatoieAperte] = useState(false);
+  // L'interruttore della barra delle pagine (Marco 7/9): l'icona resta qui
+  // anche quando la barra e' nascosta — e' la via per richiamarla.
+  const [pagineVisibili, setPagineVisibili] = useState(true);
+
+  useEffect(() => {
+    const stato = (e: Event) => {
+      const dettaglio = (e as CustomEvent).detail as { visibili?: boolean } | undefined;
+      setPagineVisibili(Boolean(dettaglio?.visibili));
+    };
+    window.addEventListener("immaginia:pagine-stato", stato);
+    return () => window.removeEventListener("immaginia:pagine-stato", stato);
+  }, []);
 
   useEffect(() => {
     const apri = () => setScorciatoieAperte(true);
@@ -144,7 +156,23 @@ export const Footer = ({ editor, projectId, demo, dockVisibile }: FooterProps) =
       {dockVisibile && projectId ? (
         <div className="absolute left-3 top-1/2 flex -translate-y-1/2 items-center">
           <ProjectDock editor={editor} projectId={projectId} demo={demo} />
-          <div className="ml-2 h-6 w-px bg-border" />
+          <div className="mx-2 h-6 w-px bg-border" />
+          <Hint
+            label={pagineVisibili ? t("pages.hide") : t("pages.show")}
+            side="top"
+            sideOffset={10}
+          >
+            <Button
+              type="button"
+              onClick={() => window.dispatchEvent(new Event("immaginia:pagine-toggle"))}
+              size="icon"
+              variant="ghost"
+              aria-label={pagineVisibili ? t("pages.hide") : t("pages.show")}
+              className={cn("h-full", !pagineVisibili && "bg-primary/10 text-marchio-testo")}
+            >
+              {pagineVisibili ? <ChevronDown className="size-4" /> : <ChevronUp className="size-4" />}
+            </Button>
+          </Hint>
         </div>
       ) : null}
     </footer>

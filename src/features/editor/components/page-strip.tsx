@@ -80,7 +80,23 @@ export const PageStrip = ({ editor }: PageStripProps) => {
     try {
       localStorage.setItem("imm-pagestrip-collapsed", v ? "1" : "0");
     } catch {}
+    window.dispatchEvent(new CustomEvent("immaginia:pagine-stato", { detail: { visibili: !v } }));
   };
+
+  // L'interruttore nel footer (Marco 7/9: «un'icona che richiama le pagine,
+  // devo poter far sparire la linea delle pagine») comanda il collasso da
+  // ogni larghezza di schermo, non piu' solo su telefono.
+  const collapsedRef = useRef(collapsed);
+  collapsedRef.current = collapsed;
+  useEffect(() => {
+    window.dispatchEvent(new CustomEvent("immaginia:pagine-stato", { detail: { visibili: !collapsedRef.current } }));
+    const toggle = () => {
+      const next = !collapsedRef.current;
+      setCollapsedPersist(next);
+    };
+    window.addEventListener("immaginia:pagine-toggle", toggle);
+    return () => window.removeEventListener("immaginia:pagine-toggle", toggle);
+  }, []);
 
   // indice di inserimento dalla posizione X del mouse: conta quante
   // miniature hanno il centro alla sinistra del puntatore
@@ -191,7 +207,7 @@ export const PageStrip = ({ editor }: PageStripProps) => {
     <div
       className={cn(
         "z-[41] flex h-[76px] w-full shrink-0 items-center gap-x-2 overflow-x-auto border-t bg-card px-2 [--page-thumb-max:48px] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden sm:h-auto sm:min-h-20 sm:gap-x-3 sm:px-4 sm:[--page-thumb-max:116px] [@media(max-height:500px)]:h-14 [@media(max-height:500px)]:min-h-0 [@media(max-height:500px)]:[--page-thumb-max:34px]",
-        collapsed && "max-lg:hidden",
+        collapsed && "hidden",
       )}
       onDragOver={(e) => {
         if (!dragId) return;
