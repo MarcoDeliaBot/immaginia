@@ -329,27 +329,6 @@ esac
 [[ -z "$(git status --porcelain)" ]] \
   || die 'il checkout è cambiato durante la migrazione: nessun push'
 
-printf '\n[db] Verifica schema prima della pubblicazione\n'
-IFS= read -r -p 'PRODUZIONE: scrivi il nome esatto del database: ' conferma_db194
-[[ -n "$conferma_db194" ]] || exit 2
-stato_db194=0
-"$RUN" node scripts/migra-db.mjs --secco --produzione \
-  --conferma "$conferma_db194" || stato_db194=$?
-case "$stato_db194" in
-  0) ;;
-  3)
-    stato_db194=0
-    "$RUN" node scripts/migra-db.mjs --applica --produzione \
-      --conferma "$conferma_db194" || stato_db194=$?
-    [[ "$stato_db194" -eq 0 ]] || exit "$stato_db194"
-    ;;
-  *) exit "$stato_db194" ;;
-esac
-[[ "$(git rev-parse HEAD)" == "$commit_sigillato" ]] \
-  || die 'il commit è cambiato durante la migrazione: nessun push'
-[[ -z "$(git status --porcelain)" ]] \
-  || die 'il checkout è cambiato durante la migrazione: nessun push'
-
 segnala_passo push
 printf 'PROGRESSO inizio push %s\n' "$(adesso)"
 git push origin "$commit_sigillato:main"

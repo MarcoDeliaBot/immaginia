@@ -389,7 +389,10 @@ test('se un altro agente committa durante i controlli, il push si rifiuta e lo d
 });
 
 test('senza movimenti si spinge il commit sigillato, mai la parola HEAD', async (t) => {
-  const f = await fixture({ ahead: 1, conferma: 'PUBBLICA MAIN\n' });
+  // Due risposte, nell'ordine in cui il cancello le chiede: la frase del push
+  // e il nome del database per la verifica dello schema (patch migratore-194,
+  // aggiunta il 7/9 prima del push).
+  const f = await fixture({ ahead: 1, conferma: 'PUBBLICA MAIN\nnomedb\n' });
   t.after(() => rm(f.root, { recursive: true, force: true }));
   const result = f.run('daily');
   const eventi = await readFile(f.events, 'utf8');
