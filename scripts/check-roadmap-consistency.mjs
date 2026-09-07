@@ -4635,7 +4635,6 @@ const CODA_CANONICA = [
   // Cosi' sei promesse VIVE su www.immaginia.com non erano in nessuna coda, e
   // altri sei lavori stavano solo dentro sezioni vecchie di ROADMAP.md.
   { voce: 35, nome: "premio concreto per gli XP", stato: "Ricompense che si sentono", pubblica: "Ricompense che si sentono" },
-  { voce: 36, nome: "contatti fra chi crea e chi cerca", stato: "Contatti fra chi crea e chi cerca", pubblica: "Contatti fra chi crea e chi cerca" },
 
   { voce: 38, nome: "feed per qualita e diversita", stato: "Feed con qualit&agrave; e diversit&agrave;", pubblica: "feed che non premi solo la popolarit" },
   { voce: 39, nome: "upscale V2 Real-ESRGAN", stato: "Upscale V2", pubblica: "ngrandire una foto senza sgranarla" },
@@ -4693,7 +4692,6 @@ const CODA_CANONICA = [
   // Una lacuna che vive in una conversazione e non qui **non esiste** — ed e'
   // esattamente il difetto che questo elenco e' nato per chiudere.
   // `pubblica: null` per tutte e tre: sono lavori, non promesse gia' fatte.
-  { voce: 60, nome: "vettoriale AI e vectorizer", stato: "Vettoriale AI, e da immagine a vettoriale", pubblica: null },
   { voce: 61, nome: "un ingresso solo per l'AI", stato: "Un ingresso solo per l&apos;AI", pubblica: null },
   // 6/8: RITROVATA rileggendo due mesi di conversazioni. Chiesta il 25/7
   // insieme all'audit SEO e mai entrata in coda: delle cinque cose chieste
@@ -4870,6 +4868,7 @@ const CODA_CANONICA = [
   { voce: 295, nome: "genera da schizzo", stato: "Genera da schizzo", pubblica: null },
   { voce: 296, nome: "importare template da elementor e altre sorgenti", stato: "Importare template da Elementor e altre sorgenti", pubblica: null },
   { voce: 297, nome: "pannello scarica scelte residue", stato: "Pannello Scarica V2: le quattro scelte residue", pubblica: null },
+  { voce: 298, nome: "segnalare contatti alla moderazione", stato: "Segnalare alla moderazione richieste e messaggi", pubblica: null },
   { voce: 294, nome: "la pagina dell'onestà", stato: "La pagina dell'onestà: cosa non abbiamo costruito", pubblica: null },
   { voce: 288, nome: "formati personalizzati in centimetri", stato: "Formati personalizzati anche in centimetri", pubblica: null },
   { voce: 255, nome: "sezione app nel registro", stato: "La sezione App entra nel registro", pubblica: null },
@@ -5361,6 +5360,8 @@ for (const voce of CODA_CANONICA) {
 // quella coda sta promettendo il passato. La frase e' scelta corta e propria
 // della voce — non una parola comune che apparirebbe per caso.
 const CHIUSE = [
+  { nome: "vettoriale AI (60)", frase: "Vettoriale AI, e da immagine a vettoriale" },
+  { nome: "contatti crea-cerca (36)", frase: "Contatti fra chi crea e chi cerca" },
   { nome: "intestazione aiuto (201)", frase: "L’intestazione del pannello d’aiuto non segue il tema" },
   { nome: "pannello Scarica (290)", frase: "Pannello Scarica con le opzioni vere" },
   // ── 6/9 (2): tre voci con criterio oggettivo VERDE su main dopo le
@@ -5613,6 +5614,7 @@ check(
 // cita la promessa per dire che e' morta la farebbe risorgere agli occhi del
 // controllo. Sbagliato una volta il 27/7 con il `data-testid` del menu schede.
 const CHIUSE_PUBBLICHE = [
+  { nome: "contatti crea-cerca (36)", frase: "Contatti fra chi crea e chi cerca" },
   { nome: "versione online, consegnata (26/8)", frase: "Versione online e ultimo aggiornamento" },
   { nome: "formati nativi, consegnati (26/8)", frase: "Formati nativi verificati" },
   { nome: "critica dalla pagina pubblica (voce 45)", frase: "hiedere una critica dalla pagina pubblica" },
