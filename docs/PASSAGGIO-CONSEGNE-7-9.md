@@ -156,3 +156,30 @@ scoperto il blocco per la rotta lista) → (4) gate completo → (5) pubblicazio
 loro. I loro rossi residui dichiarati (test-shortcuts 6/7, smoke-split2,
 test-card-actions 21/22, smoke-subcategorie-144b, smoke-template-192) sono
 nella LORO coda, non bloccano la mia.
+
+## 8. AGGIUNTA DELLE 2:00 — la chiave c'è, resta lo staging
+
+**VINTO: DATABASE_URL è installata e FUNZIONA.** Marco l'ha presa dalla console
+Neon (progetto Immaginia, ramo production, database neondb) e ora sta in
+.env.local — la riga è tra virgolette singole: senza, il «&» della query string
+rompe l'assegnazione bash e la variabile resta vuota (il trabocchetto che ha
+mangiato mezza serata). La lancetta: «bash /home/immaginia/pubblica-con-db.sh»
+(carica le variabili e risponde «PUBBLICA MAIN» + «neondb»).
+
+**Lo stato della pubblicazione**: la catena arriva ora fino allo STAGING (2/3).
+L'ultimo giro ha dato **6 suite browser rosse**, le stesse che la gemella aveva
+visto: test-navbar-publish, test-analisi-link-270, test-editor-plugins (rail),
+test-caret-grafema (2,25 px), test-shortcuts (doppio dialogo), test-review-268,
+test-foto-template-258 (timeout). Parte sono timeout da macchina carica, parte
+sono regressioni delle fusioni di ieri/oggi — e la **PR #44 della gemella
+contiene già le cure per alcune** («tredici prove riallineate»).
+
+**Le due strade per chi arriva** (scegline UNA):
+  A) Sistemare le 6 suite a mano, una per una, su macchina fredda, e ripubblicare.
+  B) Fusione immediata di pr-44 nel main (occhio allo scontro in
+     tests/versioni-rotte-148.test.ts), gate completo, e le loro cure tolgono
+     parte dei rossi; poi triage del residuo.
+In entrambi i casi: il passo [db] ora funziona (verificato: la secca risponde
+«nessuna migrazione pendente» col database di produzione), quindi il push è
+dietro l'angolo. ⚠️ NON usare heredoc con backtick via ssh per scrivere qui:
+li esegue (successo della sera).
