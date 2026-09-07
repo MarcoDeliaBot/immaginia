@@ -5,8 +5,25 @@
 > riga porta una data e, dove esiste, una ricevuta (sha). Regola: quello che
 > non sta in questa scheda o in un commit spinto non è successo.
 >
-> Aggiornata: **6/9/2026, 16:40** (cervello 2, terza scrittura — le sezioni 1-8 sotto sono la fotografia del 5/9; quello che è cambiato da allora sta qui).
-> Base: `origin/main` a aba4b87d.
+> Aggiornata: **7/9/2026, 11:40** (cervello 2, quarta scrittura — le sezioni 1-8 sotto sono la fotografia del 5/9; la sezione 0 porta il 6/9 e il 7/9).
+> Base: `origin/main` a f37755f8.
+
+## 00. Il 7/9 alle 11:40 — a che punto siamo (29 commit dalla sera del 6/9)
+
+| fatto, misurato su main | ricevuta |
+|---|---|
+| **Le 17 PR del giro sono tutte dentro**, comprese #35-#37 che ieri sera erano fuori; più PR#42 (temi, voce 126) e PR#43 (Genera da schizzo, voce 295). **Zero PR aperte.** Deploy **Production success** alle 09:18 del 7/9, sito 200 | 51aa0f67, 76f59bbf, d7e8a7b6, b1bd7761 |
+| Il censimento delle richieste è su main; la richiesta P2 è la **voce 296** «Importare template da Elementor e altre sorgenti», precisata da Marco il 7/9 lo stesso giorno («coatta» = forzata; «altre sorgenti» = tutte le repo passate; licenza delegata) e **sbloccata**: convertitori di formati aperti + cataloghi a licenza verificata; gli import si automatizzano sulla porta `/api/templates/ingest` che esiste già | 73081848, 866e913f, 73a03d12, 33be0c16 |
+| Le due correzioni di disegno del 6/9 sono **fatte e dentro**: Cornici e Collage hanno due destinazioni (`__corniciVista = "collage"`, 06ef0e81) e le griglie stampabili stanno in Sfondi (8cf23e67, 37 file) | commit |
+| **Migratore 194 applicato da ZCode**: la patch al rito è dentro (`immaginia-publish` cita `migra-db` in 4 righe) e `db:migra` è in `package.json`. Le tranche 2-3 non hanno ancora una lettera | eef076d7 |
+| Registro rimesso a fuoco sui segnali della sezione 7: **201 chiusa** (a5bbf21d), 200/42/276 a fuoco, **290 chiusa** con ricevuta ritrovata (989fdbdb), voce 295 (Genera da schizzo) con le decisioni di Marco (fast-sdxl-canny + prompt fisso), voce 297 (pannello Scarica, schema Pro/gratis confermato da Marco). Voci aperte: **101** | 49b16f82, 3160df38, 8e12ae12, e01cc69a |
+| I quattro rami con lavoro mai spinto (147 ingrandisci, 149 voce narrante, 150 vettoriale, 151 fatturazione) sono **ora su origin** (ea09faad, 50c17479, 09a99937, 9e908781) — non fusi: da verificare sul ponte e fondere | `ls-remote` |
+
+| manca, per chi | stato |
+|---|---|
+| **Marco**: la fotografia di produzione (`scripts/schema-fotografia.mjs`) — senza, le tranche 2-3 del migratore e 128/129/293 non partono; le tre impostazioni Vercel; l'occhio sulla 132; Neon; l'eccezione dei +695 B (292); DPI (288); la via per la 33; la lettura della 61; la categoria hero (15) | nessun movimento misurabile nel repo |
+| **ZCode / cervelli**: le lettere per 186 (26 bozze + avviso visibile), 25 (la home per lingua vera: la foto per locale alimenta solo un booleano), migratore T2-T3 (dopo la fotografia), 296 (la parte legittima, ora sbloccata) | da scrivere |
+| **cervello 2**: rimisurare la coda 198+ (42-T3, 292-discesa, 132-prova, 56-T2, 165) contro questo main | da fare |
 
 ## 0. Il 6/9, in breve (49 commit su main dal 718c1788 di ieri)
 
