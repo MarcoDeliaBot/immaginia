@@ -27,6 +27,13 @@ const speechOK = () =>
 export const HelpAssistant = () => {
   const { t, lang } = useI18n();
   const [open, setOpen] = useState(false);
+  // La porta del menu Aiuto (il «?» della colonna di sinistra): stessa
+  // forma degli altri eventi dell'editor (scorciatoie, trovae-sostituisci).
+  useEffect(() => {
+    const apri = () => setOpen(true);
+    window.addEventListener("immaginia:aiuto", apri);
+    return () => window.removeEventListener("immaginia:aiuto", apri);
+  }, []);
   const [topicId, setTopicId] = useState<string | null>(null);
   const [query, setQuery] = useState("");
   const [speakingId, setSpeakingId] = useState<string | null>(null);

@@ -1061,6 +1061,7 @@ export const enEditor = {
   "scarica.pagine": "Pages",
   "scarica.pagine.aiuto": "e.g. 1, 3 — empty = all",
   "scarica.descrizione": "Pick format, size and quality",
+  "help.richieste": "Feature requests",
   "ai.traduci.title": "Translate the text in the image",
   "ai.traduci.subtitle": "Finds the captions in the picture and remakes them in another language, box by box",
   "ai.traduci.desc": "The original stays next to it for comparison; names, numbers and negations are checked, and unfaithful translations don't get in.",

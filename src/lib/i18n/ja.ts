@@ -2913,6 +2913,7 @@ export const ja: Record<TranslationKey, string> = {
   "scarica.pagine": "ページ",
   "scarica.pagine.aiuto": "例: 1, 3 — 空欄 = すべて",
   "scarica.descrizione": "形式・サイズ・品質を選択",
+  "help.richieste": "機能リクエスト",
   "pro.etichetta": "Pro機能",
   "notFound.titolo": "このページは存在しません",
   "notFound.testo": "リンクが古いか、プロジェクトが取り下げられた可能性があります。ホームに戻って作成を続けてください。",

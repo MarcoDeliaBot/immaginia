@@ -2903,6 +2903,7 @@ export const ru: Record<TranslationKey, string> = {
   "scarica.pagine": "Страницы",
   "scarica.pagine.aiuto": "напр. 1, 3 — пусто = все",
   "scarica.descrizione": "Выбери формат, размер и качество",
+  "help.richieste": "Запросы функций",
   "pro.etichetta": "Функция Pro",
   "notFound.titolo": "Этой страницы не существует",
   "notFound.testo": "Ссылка может быть старой, или проект отозвали. Вернись на главную и продолжай создавать.",
