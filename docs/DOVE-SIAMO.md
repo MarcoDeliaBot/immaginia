@@ -142,7 +142,7 @@
 | **107** | ⛔ **BLOCCATA** | 🤖 Io | **293** | **La corona Pro sugli oggetti: bandierina Pro per contenuto e migrazione dei dati esistenti — *staccata dalla 248 su misura di Claude Code e ZCode*** | Stato: 🔴 NON INIZIATA — parte DOPO le tranche 0-2 della 248. Una bandierina Pro per oggetto (scritta alla applicazione del template, letta dall'editor per chiudere il free) + la migrazione idempotente dei progetti… |
 | **108** | ⛔ **BLOCCATA** | 🤖 Io | **288** | **Formati personalizzati anche in centimetri — *registrata il 5/9: viveva solo nella scheda del cervello 1; la 184 l'ha misurata lo stesso*** | BLOCCATA sulla decisione DPI (tre vie: 96 ovunque a costo zero · 300 nel solo contesto stampa · DPI nel documento, che è migrazione). Il motore delle unità c'è già dalla voce 267; il preset A4 è 2480×3508 (300 DPI) in… |
 | **109** | 🔴 **NON INIZIATA** | 🤖 Io | **294** | **La pagina dell'onestà: cosa non abbiamo costruito (e cosa non faremo mai) — *idea di Marco il 10/9 dal video del progetto Pi («What we didn't build»)*** | DUE SEZIONI PUBBLICHE. «Cosa non faremo MAI»: niente pubblicità; non vendiamo i tuoi dati e non ci addestriamo con i tuoi progetti; nessun ostacolo all'uscita — esporti tutto, sempre; le funzioni essenziali restano… |
-| **110** | 🔴 **NON INIZIATA** | 🤖 Io | **295** | **Genera da schizzo — *Parte A consegnata; il modello e il costo si decidono dopo*** | Disegno uno schizzo a mano libera → lAI lo trasforma in illustrazione finita. Parte A: rotta con le guardie nellordine esatto e chiamata al modello STUBBATA (zero fal). Parte B (collegamento fal reale + inserimento a… |
+| **110** | 🔴 **NON INIZIATA** | 🤖 Io | **295** | **Genera da schizzo — *Parte A consegnata; modello e stile DECISI da Marco il 7/9: fast-sdxl-controlnet-canny, prompt fisso di casa*** | Disegno uno schizzo a mano libera → l’AI lo trasforma in illustrazione finita. Parte A: rotta con le guardie nell’ordine esatto e chiamata al modello STUBBATA (zero fal). Decisioni di Marco (7/9, registrate lo stesso… |
 | **111** | ⛔ **BLOCCATA** | 🤖 Io | **296** | **Importare template da Elementor e altre sorgenti — *richiesta di Marco rimasta SENZA REGISTRAZIONE finché il censimento del 6/9 non l’ha ritrovata (docs/RICHIESTE-DI-MARCO.md, P2: zero occorrenze di «Elementor» nel registro)*** | (3) licenza: la regola di casa resta «si prendono gli algoritmi, non i template» finché la licenza della sorgente non è verificata; il formato JSON di Elementor è aperto e documentato, i template venduti da terzi restano… |
 | **112** | ⛔ **BLOCCATA** | 🤖 Io | **297** | **Pannello Scarica V2: le quattro scelte residue — *dalla LETTERA 295 (pannello in stile Canva); l'esecutore ha invocato la condizione d'arresto 4 e ha ragione: il pannello esiste già, più completo della lettera (voce 290, 989fdbdb)*** | BLOCCATA sulle decisioni di prodotto di Marco — il pannello consegnato va bene, qui si decide solo se farlo crescere. |
 
@@ -1269,13 +1269,13 @@
 
 ---
 
-### 110 · 295 · Genera da schizzo — *Parte A consegnata; il modello e il costo si decidono dopo*
+### 110 · 295 · Genera da schizzo — *Parte A consegnata; modello e stile DECISI da Marco il 7/9: fast-sdxl-controlnet-canny, prompt fisso di casa*
 
 **🔴 NON INIZIATA** · **🤖 Io**
 
-**Prossimo passo:** Disegno uno schizzo a mano libera → lAI lo trasforma in illustrazione finita. Parte A: rotta con le guardie nellordine esatto e chiamata al modello STUBBATA (zero fal). Parte B (collegamento fal reale + inserimento a…
+**Prossimo passo:** Disegno uno schizzo a mano libera → l’AI lo trasforma in illustrazione finita. Parte A: rotta con le guardie nell’ordine esatto e chiamata al modello STUBBATA (zero fal). Decisioni di Marco (7/9, registrate lo stesso…
 
-**Confine completo:** Disegno uno schizzo a mano libera → lAI lo trasforma in illustrazione finita. Parte A: rotta con le guardie nellordine esatto e chiamata al modello STUBBATA (zero fal). Parte B (collegamento fal reale + inserimento a tela) parte dopo la scelta del modello e del costo di Marco.
+**Confine completo:** Disegno uno schizzo a mano libera → l’AI lo trasforma in illustrazione finita. Parte A: rotta con le guardie nell’ordine esatto e chiamata al modello STUBBATA (zero fal). Decisioni di Marco (7/9, registrate lo stesso giorno come da regola del censimento): modello fast-sdxl-controlnet-canny (stima 0,004–0,01 $/immagine, licenza commerciale OK — consigliato dall’esecutore) e prompt di stile fisso di casa (costante, come le altre rotte AI). Parte B (collegamento fal reale + inserimento a tela) può partire: la lettera non ha più domande.
 
 ---
 
@@ -1470,11 +1470,12 @@ posizione a ciò che resta da fare.
 | ✅ **COMPLETATA** | **X96** | **n8n self-hosted disponibile** | Istanza nostra attiva su n8n.primisugoogle.com; l'hosting non è più un blocco per le automazioni. |
 
 <details>
-<summary><strong>Apri lo storico completo delle 156 consegne e release</strong></summary>
+<summary><strong>Apri lo storico completo delle 157 consegne e release</strong></summary>
 
 Lo storico non è una seconda coda: documenta le consegne precedenti, dalla più
 recente alla più antica. Il dettaglio e le prove restano in `ROADMAP.md`.
 
+- ✅ 7/9 (3) — Voce 295 sbloccata: Marco ha deciso modello e stile (e la risposta stavolta si scrive)
 - ✅ 7/9 (2) — LETTERA 295 (pannello export stile Canva): l'esecutore si ferma giusto, la 290 entra nel registro chiusa, le scelte residue diventano la 297
 - ✅ 7/9 — Le richieste perdute di Marco: il censimento entra nel main e la richiesta senza nome diventa la voce 296
 - ✅ 4 SETTEMBRE — la voce 79 è CHIUSA, e il migratore canonico diventa DECISO (secondo giro di fusioni del box)
