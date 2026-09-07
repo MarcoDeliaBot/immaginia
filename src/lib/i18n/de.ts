@@ -2995,5 +2995,10 @@ export const de: Record<TranslationKey, string> = {
   "bg.tab.griglie": "Raster",
   "bg.griglie.hint": "Druckbare Raster als seitenfüllender Hintergrund — ohne Griffe, ohne Ziehen.",
   "bg.griglie.applica": "Als Hintergrund anwenden",
-  "bg.griglie.attesa": "Wird angewendet…"
+  "bg.griglie.attesa": "Wird angewendet…",
+  "props.vettorialeAi.action": "Vektor-KI",
+  "props.vettorialeAi.generating": "Die Illustration wird generiert…",
+  "props.vettorialeAi.done": "Illustration neben dem Text hinzugefügt",
+  "props.vettorialeAi.noText": "Der Text ist leer: schreibe etwas zum Illustrieren",
+  "props.vettorialeAi.failed": "Generierung fehlgeschlagen — nochmal versuchen"
 };

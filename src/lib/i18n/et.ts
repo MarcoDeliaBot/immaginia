@@ -2995,5 +2995,10 @@ export const et: Record<TranslationKey, string> = {
   "bg.tab.griglie": "Ruudustikud",
   "bg.griglie.hint": "Prinditavad ruudustikud taustana kogu lehel — ilma vatide ja lohistamiseta.",
   "bg.griglie.applica": "Rakenda taustana",
-  "bg.griglie.attesa": "Rakendan…"
+  "bg.griglie.attesa": "Rakendan…",
+  "props.vettorialeAi.action": "Vektor-AI",
+  "props.vettorialeAi.generating": "Loon illustratsiooni…",
+  "props.vettorialeAi.done": "Illustratsioon lisati teksti kõrvale",
+  "props.vettorialeAi.noText": "Tekst on tühi: kirjuta midagi, mida illustreerida",
+  "props.vettorialeAi.failed": "Loomine ebaõnnestus — proovi uuesti"
 };

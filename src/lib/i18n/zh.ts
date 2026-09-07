@@ -3002,5 +3002,10 @@ export const zh: Record<TranslationKey, string> = {
   "bg.tab.griglie": "网格",
   "bg.griglie.hint": "可打印网格作为整页背景应用——无控制点，无需拖拽。",
   "bg.griglie.applica": "应用为背景",
-  "bg.griglie.attesa": "正在应用…"
+  "bg.griglie.attesa": "正在应用…",
+  "props.vettorialeAi.action": "矢量 AI",
+  "props.vettorialeAi.generating": "正在生成插图…",
+  "props.vettorialeAi.done": "插图已添加到文字旁",
+  "props.vettorialeAi.noText": "文字为空：写点要画的内容",
+  "props.vettorialeAi.failed": "生成失败——请重试"
 };

@@ -2995,5 +2995,10 @@ export const ro: Record<TranslationKey, string> = {
   "bg.tab.griglie": "Grile",
   "bg.griglie.hint": "Grile imprimabile aplicate ca fundal pe toată pagina — fără mânere, fără tragere.",
   "bg.griglie.applica": "Aplică ca fundal",
-  "bg.griglie.attesa": "Se aplică…"
+  "bg.griglie.attesa": "Se aplică…",
+  "props.vettorialeAi.action": "AI vectorial",
+  "props.vettorialeAi.generating": "Generez ilustrația…",
+  "props.vettorialeAi.done": "Ilustrația a fost adăugată lângă text",
+  "props.vettorialeAi.noText": "Textul e gol: scrie ceva de ilustrat",
+  "props.vettorialeAi.failed": "Generarea a eșuat — încearcă din nou"
 };

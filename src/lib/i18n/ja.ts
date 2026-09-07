@@ -3002,5 +3002,10 @@ export const ja: Record<TranslationKey, string> = {
   "bg.tab.griglie": "グリッド",
   "bg.griglie.hint": "印刷用グリッドをページ全体の背景として適用します。ハンドルもドラッグもなし。",
   "bg.griglie.applica": "背景として適用",
-  "bg.griglie.attesa": "適用中…"
+  "bg.griglie.attesa": "適用中…",
+  "props.vettorialeAi.action": "ベクター AI",
+  "props.vettorialeAi.generating": "イラストを生成中…",
+  "props.vettorialeAi.done": "テキストの横にイラストを追加しました",
+  "props.vettorialeAi.noText": "テキストが空です。描きたい内容を書いてください",
+  "props.vettorialeAi.failed": "生成に失敗しました。もう一度お試しください"
 };

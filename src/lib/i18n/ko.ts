@@ -3002,5 +3002,10 @@ export const ko: Record<TranslationKey, string> = {
   "bg.tab.griglie": "격자",
   "bg.griglie.hint": "인쇄용 격자를 페이지 전체 배경으로 적용합니다 — 핸들도 끌기도 없습니다.",
   "bg.griglie.applica": "배경으로 적용",
-  "bg.griglie.attesa": "적용 중…"
+  "bg.griglie.attesa": "적용 중…",
+  "props.vettorialeAi.action": "벡터 AI",
+  "props.vettorialeAi.generating": "일러스트 생성 중…",
+  "props.vettorialeAi.done": "텍스트 옆에 일러스트를 추가했습니다",
+  "props.vettorialeAi.noText": "텍스트가 비어 있습니다. 그릴 내용을 적어 주세요",
+  "props.vettorialeAi.failed": "생성에 실패했습니다. 다시 시도해 주세요"
 };

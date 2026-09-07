@@ -2995,5 +2995,10 @@ export const nl: Record<TranslationKey, string> = {
   "bg.tab.griglie": "Raster",
   "bg.griglie.hint": "Afdrukbare raster als paginavullende achtergrond — zonder handvatten en sleepwerk.",
   "bg.griglie.applica": "Als achtergrond toepassen",
-  "bg.griglie.attesa": "Toepassen…"
+  "bg.griglie.attesa": "Toepassen…",
+  "props.vettorialeAi.action": "Vector-AI",
+  "props.vettorialeAi.generating": "De illustratie wordt gegenereerd…",
+  "props.vettorialeAi.done": "Illustratie naast de tekst toegevoegd",
+  "props.vettorialeAi.noText": "De tekst is leeg: schrijf iets om te illustreren",
+  "props.vettorialeAi.failed": "Generatie mislukt — probeer opnieuw"
 };

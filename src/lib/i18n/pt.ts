@@ -2995,5 +2995,10 @@ export const pt: Record<TranslationKey, string> = {
   "bg.tab.griglie": "Grelhas",
   "bg.griglie.hint": "Grelhas imprimíveis aplicadas como fundo de página inteira — sem pegas, sem arrastar.",
   "bg.griglie.applica": "Aplicar como fundo",
-  "bg.griglie.attesa": "A aplicar…"
+  "bg.griglie.attesa": "A aplicar…",
+  "props.vettorialeAi.action": "IA vetorial",
+  "props.vettorialeAi.generating": "A gerar a ilustração…",
+  "props.vettorialeAi.done": "Ilustração adicionada junto ao texto",
+  "props.vettorialeAi.noText": "O texto está vazio: escreve algo para ilustrar",
+  "props.vettorialeAi.failed": "Geração falhou — tenta de novo"
 };

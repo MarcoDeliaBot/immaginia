@@ -2995,5 +2995,10 @@ export const be: Record<TranslationKey, string> = {
   "bg.tab.griglie": "Сеткі",
   "bg.griglie.hint": "Друкаваныя сеткі як фон на ўсю старонку — без маркераў і перацягвання.",
   "bg.griglie.applica": "Ужыць як фон",
-  "bg.griglie.attesa": "Ужываю…"
+  "bg.griglie.attesa": "Ужываю…",
+  "props.vettorialeAi.action": "Вектарны ІА",
+  "props.vettorialeAi.generating": "Генерую ілюстрацыю…",
+  "props.vettorialeAi.done": "Ілюстрацыя дададзена побач з тэкстам",
+  "props.vettorialeAi.noText": "Тэкст пусты: напішыце, што ілюстраваць",
+  "props.vettorialeAi.failed": "Не ўдалося згенераваць — паспрабуйце зноў"
 };

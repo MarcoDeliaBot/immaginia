@@ -129,3 +129,23 @@ export const segmentaConFal = async (
   input: FalSegmentInput,
   options?: FalCallOptions,
 ): Promise<FalSegmentResult> => callFal(FAL_SEGMENT_MODEL, input, options);
+
+export const FAL_VETTORIALE_MODEL = "fal-ai/recraft/v3/text-to-image";
+
+export interface FalVettorialeInput {
+  prompt: string;
+  style: "vector_illustration";
+  output_format: "png";
+  num_images?: number;
+}
+
+export interface FalVettorialeResult {
+  images: FalImage[];
+}
+
+// VOCE 60 — testo → illustrazione vettoriale (Recraft v3, stile
+// vector_illustration: 0,08 $/immagine, misurato sul catalogo fal il 6/9).
+export const vettorialeConFal = async (
+  input: FalVettorialeInput,
+  options?: FalCallOptions,
+): Promise<FalVettorialeResult> => callFal(FAL_VETTORIALE_MODEL, input, options);

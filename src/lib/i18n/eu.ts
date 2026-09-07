@@ -2995,5 +2995,10 @@ export const eu: Record<TranslationKey, string> = {
   "bg.tab.griglie": "Sareak",
   "bg.griglie.hint": "Inprimatzeko sareak orrialde-osoko atzeko plano gisa — helduerik eta arrastatu gabe.",
   "bg.griglie.applica": "Aplikatu atzeko plano gisa",
-  "bg.griglie.attesa": "Aplikatzen…"
+  "bg.griglie.attesa": "Aplikatzen…",
+  "props.vettorialeAi.action": "Bektore-AA",
+  "props.vettorialeAi.generating": "Ilustrazioa sortzen…",
+  "props.vettorialeAi.done": "Ilustrazioa testuaren ondoan gehitu da",
+  "props.vettorialeAi.noText": "Testua hutsik dago: idatzi zerbait ilustratzeko",
+  "props.vettorialeAi.failed": "Sortzeak huts egin du — saiatu berriro"
 };

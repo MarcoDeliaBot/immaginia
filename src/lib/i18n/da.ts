@@ -2995,5 +2995,10 @@ export const da: Record<TranslationKey, string> = {
   "bg.tab.griglie": "Gitter",
   "bg.griglie.hint": "Udskrivbare gitterer anvendt som fuldsidestatus baggrund — uden håndtag og træk.",
   "bg.griglie.applica": "Anvend som baggrund",
-  "bg.griglie.attesa": "Anvender…"
+  "bg.griglie.attesa": "Anvender…",
+  "props.vettorialeAi.action": "Vektor-AI",
+  "props.vettorialeAi.generating": "Genererer illustrationen…",
+  "props.vettorialeAi.done": "Illustration tilføjet ved siden af teksten",
+  "props.vettorialeAi.noText": "Teksten er tom: skriv noget, der skal illustreres",
+  "props.vettorialeAi.failed": "Genereringen mislykkedes — prøv igen"
 };

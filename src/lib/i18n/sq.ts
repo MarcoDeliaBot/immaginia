@@ -2992,5 +2992,10 @@ export const sq: Record<TranslationKey, string> = {
   "bg.tab.griglie": "Rrjetat",
   "bg.griglie.hint": "Rrjetat e printueshme si sfond i faqes së plotë — pa doreza dhe pa tërheqje.",
   "bg.griglie.applica": "Apliko si sfond",
-  "bg.griglie.attesa": "Po aplikoj…"
+  "bg.griglie.attesa": "Po aplikoj…",
+  "props.vettorialeAi.action": "AI vektoriale",
+  "props.vettorialeAi.generating": "Po e gjeneroj ilustrimin…",
+  "props.vettorialeAi.done": "Ilustrimi u shtua pranë tekstit",
+  "props.vettorialeAi.noText": "Teksti është bosh: shkruaj diçka për të ilustruar",
+  "props.vettorialeAi.failed": "Gjenerimi dështoi — provo përsëri"
 };

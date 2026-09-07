@@ -2995,5 +2995,10 @@ export const ca: Record<TranslationKey, string> = {
   "bg.tab.griglie": "Quadrícules",
   "bg.griglie.hint": "Quadrícules imprimibles aplicades com a fons a tota la pàgina — sense nanses, sense arrossegar.",
   "bg.griglie.applica": "Aplica com a fons",
-  "bg.griglie.attesa": "S'apliquen…"
+  "bg.griglie.attesa": "S'apliquen…",
+  "props.vettorialeAi.action": "IA vectorial",
+  "props.vettorialeAi.generating": "Generant la il·lustració…",
+  "props.vettorialeAi.done": "Il·lustració afegida al costat del text",
+  "props.vettorialeAi.noText": "El text és buit: escriu alguna cosa a il·lustrar",
+  "props.vettorialeAi.failed": "La generació ha fallat — torna-ho a provar"
 };

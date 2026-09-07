@@ -2995,5 +2995,10 @@ export const lt: Record<TranslationKey, string> = {
   "bg.tab.griglie": "Tinkleliai",
   "bg.griglie.hint": "Spausdinami tinkleliai kaip viso puslapio fonas — be rankenėlių ir tempimo.",
   "bg.griglie.applica": "Pritaikyti kaip foną",
-  "bg.griglie.attesa": "Pritaikau…"
+  "bg.griglie.attesa": "Pritaikau…",
+  "props.vettorialeAi.action": "Vektorinė AI",
+  "props.vettorialeAi.generating": "Kuriu iliustraciją…",
+  "props.vettorialeAi.done": "Iliustracija pridėta šalia teksto",
+  "props.vettorialeAi.noText": "Tekstas tuščias: parašykite, ką iliustruoti",
+  "props.vettorialeAi.failed": "Generuoti nepavyko — pabandykite dar kartą"
 };

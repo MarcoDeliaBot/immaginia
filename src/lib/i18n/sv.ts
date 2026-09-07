@@ -2995,5 +2995,10 @@ export const sv: Record<TranslationKey, string> = {
   "bg.tab.griglie": "Rutnät",
   "bg.griglie.hint": "Utskrivbara rutnät som helsidesbakgrund — utan handtag och dragning.",
   "bg.griglie.applica": "Använd som bakgrund",
-  "bg.griglie.attesa": "Använder…"
+  "bg.griglie.attesa": "Använder…",
+  "props.vettorialeAi.action": "Vektor-AI",
+  "props.vettorialeAi.generating": "Genererar illustrationen…",
+  "props.vettorialeAi.done": "Illustration tillagd bredvid texten",
+  "props.vettorialeAi.noText": "Texten är tom: skriv något som ska illustreras",
+  "props.vettorialeAi.failed": "Genereringen misslyckades — försök igen"
 };

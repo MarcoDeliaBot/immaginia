@@ -1079,5 +1079,10 @@ export const enEditor = {
   "bg.tab.griglie": "Grids",
   "bg.griglie.hint": "Printable grids applied as a full-page background — no handles, no dragging.",
   "bg.griglie.applica": "Apply as background",
-  "bg.griglie.attesa": "Applying…"
+  "bg.griglie.attesa": "Applying…",
+  "props.vettorialeAi.action": "Vector AI",
+  "props.vettorialeAi.generating": "Generating the illustration…",
+  "props.vettorialeAi.done": "Illustration added next to the text",
+  "props.vettorialeAi.noText": "The text is empty: write something to illustrate",
+  "props.vettorialeAi.failed": "Generation failed — try again"
 } as const;

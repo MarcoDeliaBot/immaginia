@@ -2995,5 +2995,10 @@ export const uk: Record<TranslationKey, string> = {
   "bg.tab.griglie": "Сітки",
   "bg.griglie.hint": "Друковані сітки як тло на всю сторінку — без маркерів і перетягування.",
   "bg.griglie.applica": "Застосувати як тло",
-  "bg.griglie.attesa": "Застосовую…"
+  "bg.griglie.attesa": "Застосовую…",
+  "props.vettorialeAi.action": "Векторний ШІ",
+  "props.vettorialeAi.generating": "Генерую ілюстрацію…",
+  "props.vettorialeAi.done": "Ілюстрацію додано поруч із текстом",
+  "props.vettorialeAi.noText": "Текст порожній: напишіть, що проілюструвати",
+  "props.vettorialeAi.failed": "Генерація не вдалася — спробуйте ще раз"
 };

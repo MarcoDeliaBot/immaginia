@@ -2992,5 +2992,10 @@ export const ru: Record<TranslationKey, string> = {
   "bg.tab.griglie": "Сетки",
   "bg.griglie.hint": "Печатные сетки как фон на всю страницу — без маркеров и перетаскивания.",
   "bg.griglie.applica": "Применить как фон",
-  "bg.griglie.attesa": "Применяю…"
+  "bg.griglie.attesa": "Применяю…",
+  "props.vettorialeAi.action": "Векторный ИИ",
+  "props.vettorialeAi.generating": "Генерирую иллюстрацию…",
+  "props.vettorialeAi.done": "Иллюстрация добавлена рядом с текстом",
+  "props.vettorialeAi.noText": "Текст пуст: напишите, что проиллюстрировать",
+  "props.vettorialeAi.failed": "Не удалось сгенерировать — попробуйте снова"
 };

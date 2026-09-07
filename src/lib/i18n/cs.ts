@@ -2995,5 +2995,10 @@ export const cs: Record<TranslationKey, string> = {
   "bg.tab.griglie": "Mřížky",
   "bg.griglie.hint": "Tisknutelné mřížky jako pozadí celé stránky — bez úchytů a tažení.",
   "bg.griglie.applica": "Použít jako pozadí",
-  "bg.griglie.attesa": "Aplikuji…"
+  "bg.griglie.attesa": "Aplikuji…",
+  "props.vettorialeAi.action": "Vektorová AI",
+  "props.vettorialeAi.generating": "Generuji ilustraci…",
+  "props.vettorialeAi.done": "Ilustrace přidána vedle textu",
+  "props.vettorialeAi.noText": "Text je prázdný: napište, co má být ilustrováno",
+  "props.vettorialeAi.failed": "Generování se nezdařilo — zkuste to znovu"
 };
