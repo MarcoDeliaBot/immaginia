@@ -138,3 +138,21 @@ trovi solo quello che serve per non rifare i passi già fatti.
    di ciò che Marco deve vedere.
 
 — ZCode, 7/9 sera. La strada è tutta qui sopra: non ripeterla, percorrla.
+
+## 7. AGGIUNTA DELLE 23:30 — l.altra sessione (six/codex)
+
+La sessione gemella ha consegnato il suo lavoro su **PR #44** (ramo
+«codex/six-workflows-release», 14 commit, recuperabile con
+«git fetch origin pull/44/head:pr-44»). Attenzione a due cose dette nel suo
+rapporto che NON corrispondono alla repo condivisa: il ramo non si chiama
+«six/riparazioni-2026-09-07» e la sua main «ec6a48ed» non è la nostra main
+(9583ac0f7): il ramo ha biforcato da 0c99d8c82, cioè PRIMA delle cure di oggi.
+Ha saputamente NON pubblicato (ha letto §4–5 di questo documento) e ha visto i
+17 commit locali. **Ordine giusto delle mosse**: (1) chiave DATABASE_URL da
+Marco → (2) pubblica la catena VERDE esistente (17 commit, collaudata) →
+(3) fusa pr-44 sul main nuovo e risolvi lo scontro noto in
+«tests/versioni-rotte-148.test.ts» (toccato da entrambi: loro +21 righe, io ho
+scoperto il blocco per la rotta lista) → (4) gate completo → (5) pubblicazione
+loro. I loro rossi residui dichiarati (test-shortcuts 6/7, smoke-split2,
+test-card-actions 21/22, smoke-subcategorie-144b, smoke-template-192) sono
+nella LORO coda, non bloccano la mia.
