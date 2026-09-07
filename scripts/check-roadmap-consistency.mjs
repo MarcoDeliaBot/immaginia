@@ -4869,6 +4869,7 @@ const CODA_CANONICA = [
   // reale) aspetta che Marco scelga il modello e il costo.
   { voce: 295, nome: "genera da schizzo", stato: "Genera da schizzo", pubblica: null },
   { voce: 296, nome: "importare template da elementor e altre sorgenti", stato: "Importare template da Elementor e altre sorgenti", pubblica: null },
+  { voce: 297, nome: "pannello scarica scelte residue", stato: "Pannello Scarica V2: le quattro scelte residue", pubblica: null },
   { voce: 294, nome: "la pagina dell'onestà", stato: "La pagina dell'onestà: cosa non abbiamo costruito", pubblica: null },
   { voce: 288, nome: "formati personalizzati in centimetri", stato: "Formati personalizzati anche in centimetri", pubblica: null },
   { voce: 255, nome: "sezione app nel registro", stato: "La sezione App entra nel registro", pubblica: null },
@@ -5361,6 +5362,7 @@ for (const voce of CODA_CANONICA) {
 // quella coda sta promettendo il passato. La frase e' scelta corta e propria
 // della voce — non una parola comune che apparirebbe per caso.
 const CHIUSE = [
+  { nome: "pannello Scarica (290)", frase: "Pannello Scarica con le opzioni vere" },
   // ── 6/9 (2): tre voci con criterio oggettivo VERDE su main dopo le
   // fusioni -BIS (riflusso, traduzione immagini, AI canvas).
   { nome: "riflusso formato (6/9)", frase: "Riflusso intelligente del formato" },
