@@ -3022,5 +3022,10 @@ export const hr: Record<TranslationKey, string> = {
   "bg.tab.griglie": "Mreže",
   "bg.griglie.hint": "Tiskne mreže kao pozadina cijele stranice — bez ručkica i povlačenja.",
   "bg.griglie.applica": "Primijeni kao pozadinu",
-  "bg.griglie.attesa": "Primjenjujem…"
+  "bg.griglie.attesa": "Primjenjujem…",
+  "props.vettorialeAi.action": "Vektorska AI",
+  "props.vettorialeAi.generating": "Generiram ilustraciju…",
+  "props.vettorialeAi.done": "Ilustracija je dodana uz tekst",
+  "props.vettorialeAi.noText": "Tekst je prazan: napišite što treba ilustrirati",
+  "props.vettorialeAi.failed": "Generiranje nije uspjelo — pokušajte ponovno"
 };

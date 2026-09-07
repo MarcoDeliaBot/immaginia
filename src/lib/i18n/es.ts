@@ -3022,5 +3022,10 @@ export const es: Record<TranslationKey, string> = {
   "bg.tab.griglie": "Cuadrículas",
   "bg.griglie.hint": "Cuadrículas imprimibles aplicadas como fondo a toda la página — sin tiradores, sin arrastrar.",
   "bg.griglie.applica": "Aplicar como fondo",
-  "bg.griglie.attesa": "Aplicando…"
+  "bg.griglie.attesa": "Aplicando…",
+  "props.vettorialeAi.action": "IA vectorial",
+  "props.vettorialeAi.generating": "Generando la ilustración…",
+  "props.vettorialeAi.done": "Ilustración añadida junto al texto",
+  "props.vettorialeAi.noText": "El texto está vacío: escribe algo que ilustrar",
+  "props.vettorialeAi.failed": "Generación fallida — inténtalo de nuevo"
 };

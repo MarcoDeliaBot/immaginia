@@ -3022,5 +3022,10 @@ export const is: Record<TranslationKey, string> = {
   "bg.tab.griglie": "Net",
   "bg.griglie.hint": "Prentanleg net sem bakgrunnur alls síðunnar — án handföng og dræging.",
   "bg.griglie.applica": "Nota sem bakgrunn",
-  "bg.griglie.attesa": "Nota…"
+  "bg.griglie.attesa": "Nota…",
+  "props.vettorialeAi.action": "Vektora-AI",
+  "props.vettorialeAi.generating": "Bý til myndskreytingu…",
+  "props.vettorialeAi.done": "Myndskreyting bætt við við hlið textans",
+  "props.vettorialeAi.noText": "Textinn er tómur: skrifaðu eitthvað til að myndskreyta",
+  "props.vettorialeAi.failed": "Gerin mistókst — reyndu aftur"
 };

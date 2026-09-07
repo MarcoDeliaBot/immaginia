@@ -3022,5 +3022,10 @@ export const el: Record<TranslationKey, string> = {
   "bg.tab.griglie": "Πλέγματα",
   "bg.griglie.hint": "Εκτυπώσιμα πλέγματα ως φόντο ολόκληρης σελίδας — χωρίς λαβές και σύρσιμο.",
   "bg.griglie.applica": "Εφαρμογή ως φόντο",
-  "bg.griglie.attesa": "Εφαρμόζω…"
+  "bg.griglie.attesa": "Εφαρμόζω…",
+  "props.vettorialeAi.action": "Διανυσματική AI",
+  "props.vettorialeAi.generating": "Δημιουργώ την εικονογράφηση…",
+  "props.vettorialeAi.done": "Η εικονογράφηση προστέθηκε δίπλα στο κείμενο",
+  "props.vettorialeAi.noText": "Το κείμενο είναι κενό: γράψτε κάτι να απεικονιστεί",
+  "props.vettorialeAi.failed": "Η δημιουργία απέτυχε — δοκιμάστε ξανά"
 };

@@ -3019,5 +3019,10 @@ export const fr: Record<TranslationKey, string> = {
   "bg.tab.griglie": "Quadrillages",
   "bg.griglie.hint": "Quadrillages imprimables appliqués en fond pleine page — sans poignées, sans glisser.",
   "bg.griglie.applica": "Appliquer comme fond",
-  "bg.griglie.attesa": "Application…"
+  "bg.griglie.attesa": "Application…",
+  "props.vettorialeAi.action": "IA vectorielle",
+  "props.vettorialeAi.generating": "Génération de l'illustration…",
+  "props.vettorialeAi.done": "Illustration ajoutée à côté du texte",
+  "props.vettorialeAi.noText": "Le texte est vide : écrivez quelque chose à illustrer",
+  "props.vettorialeAi.failed": "Échec de la génération — réessayez"
 };

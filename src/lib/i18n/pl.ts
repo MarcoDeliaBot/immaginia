@@ -3022,5 +3022,10 @@ export const pl: Record<TranslationKey, string> = {
   "bg.tab.griglie": "Siatki",
   "bg.griglie.hint": "Drukowalne siatki jako tło całej strony — bez uchwytów i przeciągania.",
   "bg.griglie.applica": "Zastosuj jako tło",
-  "bg.griglie.attesa": "Stosuję…"
+  "bg.griglie.attesa": "Stosuję…",
+  "props.vettorialeAi.action": "Wektorowe AI",
+  "props.vettorialeAi.generating": "Generuję ilustrację…",
+  "props.vettorialeAi.done": "Ilustracja dodana obok tekstu",
+  "props.vettorialeAi.noText": "Tekst jest pusty: napisz, co zilustrować",
+  "props.vettorialeAi.failed": "Generowanie nie udało się — spróbuj ponownie"
 };

@@ -3022,5 +3022,10 @@ export const hu: Record<TranslationKey, string> = {
   "bg.tab.griglie": "Rácsok",
   "bg.griglie.hint": "Nyomtatható rácsok teljes oldalas háttérként — fogantyúk és húzás nélkül.",
   "bg.griglie.applica": "Alkalmazás háttérként",
-  "bg.griglie.attesa": "Alkalmazás folyamatban…"
+  "bg.griglie.attesa": "Alkalmazás folyamatban…",
+  "props.vettorialeAi.action": "Vektor AI",
+  "props.vettorialeAi.generating": "Illusztráció generálása…",
+  "props.vettorialeAi.done": "Az illusztráció a szöveg mellé került",
+  "props.vettorialeAi.noText": "A szöveg üres: írj le valamit, amit illusztrálunk",
+  "props.vettorialeAi.failed": "A generálás sikertelen — próbáld újra"
 };

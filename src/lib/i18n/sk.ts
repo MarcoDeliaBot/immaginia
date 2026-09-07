@@ -3022,5 +3022,10 @@ export const sk: Record<TranslationKey, string> = {
   "bg.tab.griglie": "Mriežky",
   "bg.griglie.hint": "Tlačiteľné mriežky ako pozadie celej stránky — bez úchytov a ťahania.",
   "bg.griglie.applica": "Použiť ako pozadie",
-  "bg.griglie.attesa": "Používam…"
+  "bg.griglie.attesa": "Používam…",
+  "props.vettorialeAi.action": "Vektorová AI",
+  "props.vettorialeAi.generating": "Generujem ilustráciu…",
+  "props.vettorialeAi.done": "Ilustrácia pridaná vedľa textu",
+  "props.vettorialeAi.noText": "Text je prázdny: napíš, čo má byť ilustrované",
+  "props.vettorialeAi.failed": "Generovanie sa nepodarilo — skús to znova"
 };

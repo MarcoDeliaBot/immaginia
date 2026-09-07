@@ -3022,5 +3022,10 @@ export const it: Record<TranslationKey, string> = {
   "bg.tab.griglie": "Griglie",
   "bg.griglie.hint": "Le griglie stampabili applicate come sfondo a tutta pagina — niente maniglie, niente trascinamento.",
   "bg.griglie.applica": "Applica come sfondo",
-  "bg.griglie.attesa": "Sto applicando…"
+  "bg.griglie.attesa": "Sto applicando…",
+  "props.vettorialeAi.action": "Vettoriale AI",
+  "props.vettorialeAi.generating": "Genero l'illustrazione…",
+  "props.vettorialeAi.done": "Illustrazione aggiunta accanto al testo",
+  "props.vettorialeAi.noText": "Il testo è vuoto: scrivi qualcosa da illustrare",
+  "props.vettorialeAi.failed": "Generazione non riuscita — riprova"
 };

@@ -3022,5 +3022,10 @@ export const mt: Record<TranslationKey, string> = {
   "bg.tab.griglie": "Grigli",
   "bg.griglie.hint": "Grigli stampabbli applikati bħala sfond ta' paġna sħiħa — bla mani u bla tiḍrif.",
   "bg.griglie.applica": "Applika bħala sfond",
-  "bg.griglie.attesa": "Nittapplikaw…"
+  "bg.griglie.attesa": "Nittapplikaw…",
+  "props.vettorialeAi.action": "AI vettorjali",
+  "props.vettorialeAi.generating": "Nnġenera l-illustrazzjoni…",
+  "props.vettorialeAi.done": "L-illustrazzjoni żdiedet ħdejn it-test",
+  "props.vettorialeAi.noText": "It-test vojt: kiteb xi ħaġa biex turi",
+  "props.vettorialeAi.failed": "Il-ġenerazzjoni falliet — erġa' pprova"
 };

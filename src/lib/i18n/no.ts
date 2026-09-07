@@ -3022,5 +3022,10 @@ export const no: Record<TranslationKey, string> = {
   "bg.tab.griglie": "Rutenett",
   "bg.griglie.hint": "Utskrivbare rutenett som fullsidebakgrunn — uten håndtak og dra.",
   "bg.griglie.applica": "Bruk som bakgrunn",
-  "bg.griglie.attesa": "Bruker…"
+  "bg.griglie.attesa": "Bruker…",
+  "props.vettorialeAi.action": "Vektor-AI",
+  "props.vettorialeAi.generating": "Genererer illustrasjonen…",
+  "props.vettorialeAi.done": "Illustrasjon lagt til ved siden av teksten",
+  "props.vettorialeAi.noText": "Teksten er tom: skriv noe som skal illustreres",
+  "props.vettorialeAi.failed": "Genereringen mislyktes — prøv igjen"
 };

@@ -3022,5 +3022,10 @@ export const bg: Record<TranslationKey, string> = {
   "bg.tab.griglie": "Мрежи",
   "bg.griglie.hint": "Печатни мрежи като фон на цялата страница — без манипулатори и влачене.",
   "bg.griglie.applica": "Приложи като фон",
-  "bg.griglie.attesa": "Прилагам…"
+  "bg.griglie.attesa": "Прилагам…",
+  "props.vettorialeAi.action": "Векторен ИИ",
+  "props.vettorialeAi.generating": "Генерирам илюстрацията…",
+  "props.vettorialeAi.done": "Илюстрацията е добавена до текста",
+  "props.vettorialeAi.noText": "Текстът е празен: напишете какво да се илюстрира",
+  "props.vettorialeAi.failed": "Генерирането не успя — опитайте отново"
 };

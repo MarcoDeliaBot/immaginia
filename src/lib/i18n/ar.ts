@@ -3029,5 +3029,10 @@ export const ar: Record<TranslationKey, string> = {
   "bg.tab.griglie": "شبكات",
   "bg.griglie.hint": "شبكات قابلة للطباعة تُطبَّق كخلفية للصفحة كاملة — بدون مقابض أو سحب.",
   "bg.griglie.applica": "تطبيق كخلفية",
-  "bg.griglie.attesa": "جارٍ التطبيق…"
+  "bg.griglie.attesa": "جارٍ التطبيق…",
+  "props.vettorialeAi.action": "الذكاء الاصطناعي المتجهي",
+  "props.vettorialeAi.generating": "جارٍ إنشاء الرسم التوضيحي…",
+  "props.vettorialeAi.done": "أُضيف الرسم التوضيحي بجانب النص",
+  "props.vettorialeAi.noText": "النص فارغ: اكتب شيئًا لرسمه",
+  "props.vettorialeAi.failed": "فشل الإنشاء — حاول مجددًا"
 };

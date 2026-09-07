@@ -3022,5 +3022,10 @@ export const ga: Record<TranslationKey, string> = {
   "bg.tab.griglie": "Greille",
   "bg.griglie.hint": "Greille priontáilte mar chúlra ar an leathanach iomlán — gan láimhsitheáin, gan tarraingt.",
   "bg.griglie.applica": "Cuir i bhfeidhm mar chúlra",
-  "bg.griglie.attesa": "Á chur i bhfeidhm…"
+  "bg.griglie.attesa": "Á chur i bhfeidhm…",
+  "props.vettorialeAi.action": "AI veicteoir",
+  "props.vettorialeAi.generating": "Á ghiniúint na léaráide…",
+  "props.vettorialeAi.done": "Léaráladh curtha leis taobh leis an téacs",
+  "props.vettorialeAi.noText": "Tá an téacs folamh: scríobh rud le léiriú",
+  "props.vettorialeAi.failed": "Theip ar an nginiúint — bain triail eile as"
 };

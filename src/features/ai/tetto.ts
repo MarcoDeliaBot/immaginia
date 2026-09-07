@@ -42,6 +42,10 @@ export const COSTI_STIMATI_EURO: Record<OperazioneAi, number> = {
   // (stima per chiamata a estensione tipica), SAM 2 0,0008 $. — 
   "outpaint": 0.05,
   "segmenta": 0.0008,
+  // 60: Recraft v3 con stile vector_illustration — 0,08 $/immagine, misurato
+  // sul catalogo fal il 6/9 (le immagini raster senza stile vettoriale sono a
+  // 0,04 $; qui lo stile è quello, il prezzo è quello).
+  "vettoriale": 0.08,
 };
 
 /** Il motore che ha risposto: quello a pagamento o quello gratuito. */

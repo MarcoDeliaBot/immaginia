@@ -3022,5 +3022,10 @@ export const lv: Record<TranslationKey, string> = {
   "bg.tab.griglie": "Režģi",
   "bg.griglie.hint": "Drukājami režģi kā visas lapas fons — bez rokturiem un vilkšanas.",
   "bg.griglie.applica": "Lietot kā fonu",
-  "bg.griglie.attesa": "Lietoju…"
+  "bg.griglie.attesa": "Lietoju…",
+  "props.vettorialeAi.action": "Vektoru AI",
+  "props.vettorialeAi.generating": "Ģenerēju ilustrāciju…",
+  "props.vettorialeAi.done": "Ilustrācija pievienota blakus tekstam",
+  "props.vettorialeAi.noText": "Teksts ir tukšs: uzraksti, ko ilustrēt",
+  "props.vettorialeAi.failed": "Ģenerēšana neizdevās — mēģini vēlreiz"
 };

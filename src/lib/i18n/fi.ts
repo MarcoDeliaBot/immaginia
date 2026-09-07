@@ -3022,5 +3022,10 @@ export const fi: Record<TranslationKey, string> = {
   "bg.tab.griglie": "Ruudukot",
   "bg.griglie.hint": "Tulostettavat ruudukot koko sivun taustana — ei kahvoja eikä raahausta.",
   "bg.griglie.applica": "Käytä taustana",
-  "bg.griglie.attesa": "Sovellan…"
+  "bg.griglie.attesa": "Sovellan…",
+  "props.vettorialeAi.action": "Vektori-AI",
+  "props.vettorialeAi.generating": "Luon kuvitusta…",
+  "props.vettorialeAi.done": "Kuva lisätty tekstin viereen",
+  "props.vettorialeAi.noText": "Teksti on tyhjä: kirjoita jotain kuvitettavaa",
+  "props.vettorialeAi.failed": "Luonti epäonnistui — yritä uudelleen"
 };
