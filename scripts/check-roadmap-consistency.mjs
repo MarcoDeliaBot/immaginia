@@ -4903,7 +4903,6 @@ const CODA_CANONICA = [
   // parallelo. Tutte `pubblica: null`: sono difetti di contrasto e debiti di
   // nome, non promesse a chi usa Immaginia.
   { voce: 200, nome: "il testo di Continua sparisce sull hover", stato: "Il pulsante «Continua» si cancella sotto il mouse", pubblica: null },
-  { voce: 201, nome: "l intestazione del pannello d aiuto e cieca al tema", stato: "L'intestazione del pannello d'aiuto non segue il tema", pubblica: null },
 ];
 // ═══════════════════════════════════════════════════════════════════════════
 // L'ELENCO SI DERIVA DALLA TABELLA (3/8, voce 0a) — il gesto torna a essere UNO
@@ -5362,6 +5361,7 @@ for (const voce of CODA_CANONICA) {
 // quella coda sta promettendo il passato. La frase e' scelta corta e propria
 // della voce — non una parola comune che apparirebbe per caso.
 const CHIUSE = [
+  { nome: "intestazione aiuto (201)", frase: "L’intestazione del pannello d’aiuto non segue il tema" },
   { nome: "pannello Scarica (290)", frase: "Pannello Scarica con le opzioni vere" },
   // ── 6/9 (2): tre voci con criterio oggettivo VERDE su main dopo le
   // fusioni -BIS (riflusso, traduzione immagini, AI canvas).

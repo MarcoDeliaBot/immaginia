@@ -27,7 +27,7 @@
 
 | Totale attivo | Non iniziate | Parziali | In lavorazione | Bloccate | Posso farle io | Condivise/esterne |
 |---:|---:|---:|---:|---:|---:|---:|
-| **112** | **25** | **63** | **2** | **22** | **74** | **38** |
+| **111** | **25** | **63** | **2** | **21** | **73** | **38** |
 
 ## Lista operativa completa, in ordine di priorità
 
@@ -70,7 +70,7 @@
 | **35** | 🟡 **PARZIALE** | 🤝 Io + Marco | **25b** | **Home davvero per lingua — *Marco: «lo facciamo già?»* · riscritta il 3/8** | Che cosa resta aperto, verificato il 3/8: page_content non ha una dimensione lingua (zero occorrenze di locale in lib/server/page-content-store.ts), quindi i testi modificabili dal pannello sono condivisi fra tutte e… |
 | **36** | 🟡 **PARZIALE** | 🤖 Io | **38** | **Feed con qualità e diversità — *entrata in coda il 4/8*** | Manca la dimensione qualità e un vincolo di diversità. |
 | **37** | 🟡 **PARZIALE** | 🤝 Io + Marco | **10** | **Adapter distribuito del rate-limit** | L'adapter lo scrivo io; accenderlo vuol dire scegliere dove tenere il conteggio → lì serve Marco |
-| **38** | 🟡 **PARZIALE** | 🤖 Io | **42** | **Sesto split — *entrata in coda il 4/8*** | Circa 260 as any e alcuni moduli ancora grandi. È igiene, non funzione: sta in coda perché ogni as any è un punto dove il tipo non protegge, e si scopre in produzione. Fuori dalla pagina pubblica per scelta: a chi usa… |
+| **38** | 🟡 **PARZIALE** | 🤖 Io | **42** | **Sesto split — *entrata in coda il 4/8*** | as any misurati in calo: da ~260 a 123 (git grep ' as any' su src, 7/9; la scheda cantieri ne contava 135 con metodo diverso) e alcuni moduli ancora grandi. È igiene, non funzione: sta in coda perché ogni as any è un… |
 | **39** | 🟡 **PARZIALE** | 🤖 Io | **40** | **Le lingue che la home promette e l'applicazione non parla — *entrata in coda il 4/8, riscritta il 7/8 perche' non nominava le lingue chieste da Marco*** | Il confine: aprire l'applicazione con la lingua del browser impostata su arabo e non vedere una parola d'inglese. |
 | **40** | ⛔ **BLOCCATA** | 🤝 Io + Marco | **26** | **Prezzi per mercato — *cifre DECISE da Marco il 17/8 (sotto): non più «servi tu» — resta chiudere il difetto del STRIPE_PRICE_ID e costruire il pannello per nazione.* — *Marco: «in America 9,99 invece di 7,99»*** | Il difetto del singolo STRIPE_PRICE_ID va chiuso PRIMA. |
 | **41** | ⛔ **BLOCCATA** | 🌍 Marco + hosting | **X08** | **Decidere il cutover dell'app da Vercel Hobby al VPS ServerPlan** | Scegliere se avviare il passaggio. Il database resta Neon; sul VPS vanno verificati accesso SSH, container, backup, osservabilità e Cloudflare Tunnel. Questa decisione sblocca collaborazione in tempo reale e lavagna. |
@@ -117,37 +117,36 @@
 | **82** | 🟡 **PARZIALE** | 🤖 Io | **186** | **Tradurre tutto in tutte le lingue — *ordinato da Marco il 19/8: «la roadmap pubblica deve essere tradotta in tutte le lingue, parti dall'inglese»*** | Il gate di coerenza guadagna 4 controlli: le tre liste devono avere lo stesso numero di voci in ogni lingua — il tipo TypeScript garantisce le chiavi, non le lunghezze — e il ripiego deve puntare a en. |
 | **83** | 🔴 **NON INIZIATA** | 🤖 Io | **192** | **I 17 template predefiniti vivono nel codice e non si possono modificare — *chiesta da Marco il 20/8*** | Criteri di accettazione: i 17 compaiono in Gestione template e si modificano come gli altri; ⚠️ le pagine pubbliche che già esistono non si sdoppiano — gli indirizzi /modelli/<categoria>/<slug> devono restare quelli, o… |
 | **84** | 🔴 **NON INIZIATA** | 🤖 Io | **195** | **node muore dentro la raccolta rifiuti di V8 su questo computer — *misurata il 20/8 leggendo i due core dump*** | L'HARDWARE NON È ESCLUSO, e va detto: questo è un i5-1135G7 con memoria senza ECC, quindi un errore di memoria silenzioso non lascerebbe traccia. |
-| **85** | ⛔ **BLOCCATA** | 🤝 Io + Marco | **200** | **Il pulsante «Continua» si cancella sotto il mouse — *misurata il 22/8 sul cruscotto, compositando l'alfa a mano*** | Criteri di accettazione: sull'hover la scritta resta sopra 4,5 in tutti e due i temi, misurata compositando l'alfa a mano e non con getComputedStyle; e l'hover scurisce invece di schiarire, come vuole la regola della… |
-| **86** | ⛔ **BLOCCATA** | 🤖 Io | **201** | **L'intestazione del pannello d'aiuto non segue il tema — *misurata il 22/8, trovata per strada mentre si riparava il suo hover*** | E' anche il motivo per cui la riparazione dell'hover del 22/8 e' arrivata solo a 5,71 di notte: il difetto e' a monte dell'hover, e va detto invece di sembrare un lavoro fatto a meta'. |
+| **85** | ⛔ **BLOCCATA** | 🤝 Io + Marco | **200** | **Il pulsante «Continua» si cancella sotto il mouse — *misurata il 22/8 sul cruscotto; aggiornata il 7/9 coi numeri veri*** | Stato: ⛔ BLOCCATA — la cura è una scelta di colore di Marco (regola 8). Aggiornamento 7/9 (misure di a5bbf21d, in main): l'HOVER non è più il difetto — col cambio della carta a bg-background e il testo notturno X14… |
+| **86** | 🟡 **PARZIALE** | 🤖 Io | **238** | **Una libreria di musiche libere nello Studio Video — *da Polotno, chiesta da Marco il 26/8*** | Stato: 🟡 PARZIALE — codice completo e provato, resta il collaudo sul vivo (ricevuta 29/8). |
 | **87** | ⛔ **BLOCCATA** | 🌍 Marco + io | **X14** | **Licenza di remix** | Nel database non c'è nessun campo licenza sui progetti: la libertà di copiare ciò che è pubblico è scritta nell'identità del prodotto e non è ancora un dato. Serve la decisione di Marco su quale licenza, più una… |
-| **88** | 🟡 **PARZIALE** | 🤖 Io | **238** | **Una libreria di musiche libere nello Studio Video — *da Polotno, chiesta da Marco il 26/8*** | Stato: 🟡 PARZIALE — codice completo e provato, resta il collaudo sul vivo (ricevuta 29/8). |
+| **88** | 🔴 **NON INIZIATA** | 🤖 Io | **246** | **Il censimento delle app: cosa esiste gratis e come entra da noi — *ricerca chiesta da Marco il 28/8*** | Primo seme raccolto: la consegna stampa è PDF export (ce l'abbiamo) + API di fulfillment (Lulu: API gratuita, SDK ufficiale su GitHub) — la decisione economica sul partner resta di Marco. |
 | **89** | ⛔ **BLOCCATA** | 🌍 Marco + legale | **X15** | **Controllo privacy e minori** | Nessun campo età, nessun trattamento differenziato. È una scelta legale prima che tecnica: sotto una certa età cambiano consensi, visibilità del profilo e trattamento dei dati. |
-| **90** | 🔴 **NON INIZIATA** | 🤖 Io | **246** | **Il censimento delle app: cosa esiste gratis e come entra da noi — *ricerca chiesta da Marco il 28/8*** | Primo seme raccolto: la consegna stampa è PDF export (ce l'abbiamo) + API di fulfillment (Lulu: API gratuita, SDK ufficiale su GitHub) — la decisione economica sul partner resta di Marco. |
+| **90** | 🔴 **NON INIZIATA** | 🤖 Io | **248** | **Condivisione: solo vista o editabile — *chiesta da Marco il 28/8, solo utenti paganti*** | Il confine pesante: un link editabile apre la scrittura a sconosciuti — servono token di modifica revocabili, attribuzione delle modifiche (chi ha cambiato cosa), la decisione sui limiti del piano e la revoca senza… |
 | **91** | ⛔ **BLOCCATA** | 🤝 Marco + io | **X16** | **Generatore video e generatore suoni** | Da valutare, e la valutazione è di Marco perché è una decisione di spesa: senza provider gratuiti seri, ogni generazione costa. ⚠️ Proposta di separazione (da confermare): Marco ha chiesto i suoni il 19/8 — «generatore… |
-| **92** | 🔴 **NON INIZIATA** | 🤖 Io | **248** | **Condivisione: solo vista o editabile — *chiesta da Marco il 28/8, solo utenti paganti*** | Il confine pesante: un link editabile apre la scrittura a sconosciuti — servono token di modifica revocabili, attribuzione delle modifiche (chi ha cambiato cosa), la decisione sui limiti del piano e la revoca senza… |
-| **93** | 🔴 **NON INIZIATA** | 🤖 Io | **254** | **Espandi immagine (outpainting) — *chiesta da Marco il 29/8; sbloccata il 30/8*** | Stato: 🔴 NON INIZIATA — SBLLOCCATA. Tipi: ✨ nuova implementazione · 🤖 AI. Decisioni di Marco (30/8): modello FLUX.1 Fill [dev] via API Replicate ($0,04/immagine — ⚠️ pesi non commerciali: SOLO API, mai self-host);… |
-| **94** | 🟡 **PARZIALE** | 🤖 Io | **255** | **La sezione App entra nel registro — *verificato da ZCode il 29/8: pannello esistente ma non registrato*** | Prove: la smoke resta verde a ogni card nuova. |
-| **95** | 🔴 **NON INIZIATA** | 🤖 Io | **257** | **Voce narrante italiana (TTS) a crediti — *dalla ricerca repo di Marco il 29/8*** | Fuori confine: la clonazione di voce (consenso, anti-impersonazione) è una voce a parte e va da Marco. |
+| **92** | 🔴 **NON INIZIATA** | 🤖 Io | **254** | **Espandi immagine (outpainting) — *chiesta da Marco il 29/8; sbloccata il 30/8*** | Stato: 🔴 NON INIZIATA — SBLLOCCATA. Tipi: ✨ nuova implementazione · 🤖 AI. Decisioni di Marco (30/8): modello FLUX.1 Fill [dev] via API Replicate ($0,04/immagine — ⚠️ pesi non commerciali: SOLO API, mai self-host);… |
+| **93** | 🟡 **PARZIALE** | 🤖 Io | **255** | **La sezione App entra nel registro — *verificato da ZCode il 29/8: pannello esistente ma non registrato*** | Prove: la smoke resta verde a ogni card nuova. |
+| **94** | 🔴 **NON INIZIATA** | 🤖 Io | **257** | **Voce narrante italiana (TTS) a crediti — *dalla ricerca repo di Marco il 29/8*** | Fuori confine: la clonazione di voce (consenso, anti-impersonazione) è una voce a parte e va da Marco. |
+| **95** | 🔵 **IN LAVORAZIONE** | 🤖 Io | **250** | **Livelli Magici V2 — *voce di Marco; pipeline decisa il 29/8*** | Stato: 🔵 IN LAVORAZIONE (gemella). Tipi: ✨ nuova implementazione · 🤖 AI. Pipeline decisa da Marco: Grounded SAM 2 → Qwen-Image-Layered → Qwen-Image-Edit, con il controllo di riconciliazione (ogni oggetto inventariato… |
 | **96** | 🔴 **NON INIZIATA** | 🤝 Marco + io | **X20** | **Calendario editoriale e social** | Calendario ed esportazione sono lavoro mio; la pubblicazione automatica no: richiede approvazioni delle piattaforme e, in alcuni casi, una società verificata. |
-| **97** | 🔵 **IN LAVORAZIONE** | 🤖 Io | **250** | **Livelli Magici V2 — *voce di Marco; pipeline decisa il 29/8*** | Stato: 🔵 IN LAVORAZIONE (gemella). Tipi: ✨ nuova implementazione · 🤖 AI. Pipeline decisa da Marco: Grounded SAM 2 → Qwen-Image-Layered → Qwen-Image-Edit, con il controllo di riconciliazione (ogni oggetto inventariato… |
+| **97** | 🟡 **PARZIALE** | 🤖 Io | **258** | **Le foto dei template col nostro generatore — *autorizzazione di Marco il 29/8*** | Stato: 🔴 NON INIZIATA. Tipi: ✨ nuova implementazione · 🖼️ contenuti. ~20 foto generate col nostro generatore (Fotografia, proporzioni dello slot, niente testo/volti/loghi) per i template piatti della voce 233,… |
 | **98** | 🟡 **PARZIALE** | 🤝 Marco + io | **X21** | **I minuti di GitHub Actions** | Rientrata il 10/8: il workflow Quality è attivo ma con solo workflow_dispatch (manuale) come trigger — nessuna corsa automatica dal 10/8, quindi nessun minuto consumato. L'allarme era reale al 3/8 (2.028 minuti su 2.000… |
-| **99** | 🟡 **PARZIALE** | 🤖 Io | **258** | **Le foto dei template col nostro generatore — *autorizzazione di Marco il 29/8*** | Stato: 🔴 NON INIZIATA. Tipi: ✨ nuova implementazione · 🖼️ contenuti. ~20 foto generate col nostro generatore (Fotografia, proporzioni dello slot, niente testo/volti/loghi) per i template piatti della voce 233,… |
-| **100** | 🔴 **NON INIZIATA** | 🤖 Io | **273** | **Il secondo pacchetto di app: 10 idee vagliate — *dall'operatore, 30/8*** | Stato: 🔴 NON INIZIATA (pacchetto-voce: le 4 valide diventano voci proprie quando programmate). Tipi: 📋 piano · ✨ nuove implementazioni. Le NUOVE: (a) archivio intelligente — ricerca foto/video/progetti per testo, tag e… |
-| **101** | 🔴 **NON INIZIATA** | 🤖 Io | **269** | **Le app dell'Hub: nucleo condiviso e roadmap successive — *dalla ricerca app dell'operatore, 30/8*** | Stato: 🔴 NON INIZIATA — contiene le decisioni di architettura di Marco. Tipi: 📋 piano · 🤝 collaborazione. Boards/Moodboard (Excalidraw vs template nostro), Brief creativo (Yjs+Y-Sweet vs Hocuspocus — WebSocket… |
-| **102** | 🟡 **PARZIALE** | 🤖 Io | **264** | **Admin, stili di testo: anteprima in tempo reale e sezione collassabile — *IMPORTANTISSIMO, da Marco il 30/8 con screenshot*** | Nell'editor dello stile (admin-text-styles-section.tsx): anteprima live di titolo e corpo con i font self-hosted veri aggiornata a ogni modifica (idealmente con campi strutturati: select font, pesi, color picker,… |
-| **103** | 🟡 **PARZIALE** | 🤖 Io | **271** | **FreeFrame: revisione video self-hosted, servizio separato — *decisione di Marco il 30/8: si installa ora, lo fa Claude Code*** | Stato: 🔴 NON INIZIATA. Tipi: ✨ nuova implementazione · 🎬 video · 🤝 collaborazione. Deploy self-hosted di FreeFrame (MIT) come servizio ISOLATO (niente dentro il monolite: se si rompe, Immaginia non sa nemmeno chi è),… |
-| **104** | 🔴 **NON INIZIATA** | 🤖 Io | **276** | **Export PSD solo PRO, con la corona — *deciso da Marco il 30/8*** | Col beta aperta il server dice «attivo» a tutti: la corona non si vede e il PSD resta aperto, com'è già per i template Pro — quando la beta si chiude il cancello si stringe da solo. |
-| **105** | 🔴 **NON INIZIATA** | 🤖 Io | **278** | **Musica: riga viva e barra di progresso — *chiesta da Marco il 31/8*** | Criteri: nessun nuovo state globale, l'effetto sparisce in pausa (resta un bordo tenue), il seek non fa partire download nuovi. |
-| **106** | 🔴 **NON INIZIATA** | 🤖 Io | **292** | **I quattro tetti alzati senza voce: la correzione — *errore di ZCode, correzione ordinata da Marco («PUNTO 4 SÌ»)*** | I fatti: l'1/9 alle 11:32 ZCode ha alzato quattro tetti (raw editor 1.677.300→1.690.000, gzip 510.100→518.000, dashboard 710.000→725.000, disabilitazioni ESLint 46→50) citando «ordine di Marco: deve andare online». |
-| **107** | ⛔ **BLOCCATA** | 🤖 Io | **293** | **La corona Pro sugli oggetti: bandierina Pro per contenuto e migrazione dei dati esistenti — *staccata dalla 248 su misura di Claude Code e ZCode*** | Stato: 🔴 NON INIZIATA — parte DOPO le tranche 0-2 della 248. Una bandierina Pro per oggetto (scritta alla applicazione del template, letta dall'editor per chiudere il free) + la migrazione idempotente dei progetti… |
-| **108** | ⛔ **BLOCCATA** | 🤖 Io | **288** | **Formati personalizzati anche in centimetri — *registrata il 5/9: viveva solo nella scheda del cervello 1; la 184 l'ha misurata lo stesso*** | BLOCCATA sulla decisione DPI (tre vie: 96 ovunque a costo zero · 300 nel solo contesto stampa · DPI nel documento, che è migrazione). Il motore delle unità c'è già dalla voce 267; il preset A4 è 2480×3508 (300 DPI) in… |
-| **109** | 🔴 **NON INIZIATA** | 🤖 Io | **294** | **La pagina dell'onestà: cosa non abbiamo costruito (e cosa non faremo mai) — *idea di Marco il 10/9 dal video del progetto Pi («What we didn't build»)*** | DUE SEZIONI PUBBLICHE. «Cosa non faremo MAI»: niente pubblicità; non vendiamo i tuoi dati e non ci addestriamo con i tuoi progetti; nessun ostacolo all'uscita — esporti tutto, sempre; le funzioni essenziali restano… |
-| **110** | 🔴 **NON INIZIATA** | 🤖 Io | **295** | **Genera da schizzo — *Parte A consegnata; modello e stile DECISI da Marco il 7/9: fast-sdxl-controlnet-canny, prompt fisso di casa*** | Disegno uno schizzo a mano libera → l’AI lo trasforma in illustrazione finita. Parte A: rotta con le guardie nell’ordine esatto e chiamata al modello STUBBATA (zero fal). Decisioni di Marco (7/9, registrate lo stesso… |
-| **111** | ⛔ **BLOCCATA** | 🤖 Io | **296** | **Importare template da Elementor e altre sorgenti — *richiesta di Marco rimasta SENZA REGISTRAZIONE finché il censimento del 6/9 non l’ha ritrovata (docs/RICHIESTE-DI-MARCO.md, P2: zero occorrenze di «Elementor» nel registro)*** | (3) licenza: la regola di casa resta «si prendono gli algoritmi, non i template» finché la licenza della sorgente non è verificata; il formato JSON di Elementor è aperto e documentato, i template venduti da terzi restano… |
-| **112** | ⛔ **BLOCCATA** | 🤖 Io | **297** | **Pannello Scarica V2: le quattro scelte residue — *dalla LETTERA 295 (pannello in stile Canva); l'esecutore ha invocato la condizione d'arresto 4 e ha ragione: il pannello esiste già, più completo della lettera (voce 290, 989fdbdb)*** | BLOCCATA sulle decisioni di prodotto di Marco — il pannello consegnato va bene, qui si decide solo se farlo crescere. |
+| **99** | 🔴 **NON INIZIATA** | 🤖 Io | **273** | **Il secondo pacchetto di app: 10 idee vagliate — *dall'operatore, 30/8*** | Stato: 🔴 NON INIZIATA (pacchetto-voce: le 4 valide diventano voci proprie quando programmate). Tipi: 📋 piano · ✨ nuove implementazioni. Le NUOVE: (a) archivio intelligente — ricerca foto/video/progetti per testo, tag e… |
+| **100** | 🔴 **NON INIZIATA** | 🤖 Io | **269** | **Le app dell'Hub: nucleo condiviso e roadmap successive — *dalla ricerca app dell'operatore, 30/8*** | Stato: 🔴 NON INIZIATA — contiene le decisioni di architettura di Marco. Tipi: 📋 piano · 🤝 collaborazione. Boards/Moodboard (Excalidraw vs template nostro), Brief creativo (Yjs+Y-Sweet vs Hocuspocus — WebSocket… |
+| **101** | 🟡 **PARZIALE** | 🤖 Io | **264** | **Admin, stili di testo: anteprima in tempo reale e sezione collassabile — *IMPORTANTISSIMO, da Marco il 30/8 con screenshot*** | Nell'editor dello stile (admin-text-styles-section.tsx): anteprima live di titolo e corpo con i font self-hosted veri aggiornata a ogni modifica (idealmente con campi strutturati: select font, pesi, color picker,… |
+| **102** | 🟡 **PARZIALE** | 🤖 Io | **271** | **FreeFrame: revisione video self-hosted, servizio separato — *decisione di Marco il 30/8: si installa ora, lo fa Claude Code*** | Stato: 🔴 NON INIZIATA. Tipi: ✨ nuova implementazione · 🎬 video · 🤝 collaborazione. Deploy self-hosted di FreeFrame (MIT) come servizio ISOLATO (niente dentro il monolite: se si rompe, Immaginia non sa nemmeno chi è),… |
+| **103** | 🔴 **NON INIZIATA** | 🤖 Io | **276** | **Export PSD solo PRO, con la corona — *deciso da Marco il 30/8; aggiornata il 7/9*** | Stato: 🟡 PARZIALE — la corona funziona, resta una decisione di collocazione. |
+| **104** | 🔴 **NON INIZIATA** | 🤖 Io | **278** | **Musica: riga viva e barra di progresso — *chiesta da Marco il 31/8*** | Criteri: nessun nuovo state globale, l'effetto sparisce in pausa (resta un bordo tenue), il seek non fa partire download nuovi. |
+| **105** | 🔴 **NON INIZIATA** | 🤖 Io | **292** | **I quattro tetti alzati senza voce: la correzione — *errore di ZCode, correzione ordinata da Marco («PUNTO 4 SÌ»)*** | I fatti: l'1/9 alle 11:32 ZCode ha alzato quattro tetti (raw editor 1.677.300→1.690.000, gzip 510.100→518.000, dashboard 710.000→725.000, disabilitazioni ESLint 46→50) citando «ordine di Marco: deve andare online». |
+| **106** | ⛔ **BLOCCATA** | 🤖 Io | **293** | **La corona Pro sugli oggetti: bandierina Pro per contenuto e migrazione dei dati esistenti — *staccata dalla 248 su misura di Claude Code e ZCode*** | Stato: 🔴 NON INIZIATA — parte DOPO le tranche 0-2 della 248. Una bandierina Pro per oggetto (scritta alla applicazione del template, letta dall'editor per chiudere il free) + la migrazione idempotente dei progetti… |
+| **107** | ⛔ **BLOCCATA** | 🤖 Io | **288** | **Formati personalizzati anche in centimetri — *registrata il 5/9: viveva solo nella scheda del cervello 1; la 184 l'ha misurata lo stesso*** | BLOCCATA sulla decisione DPI (tre vie: 96 ovunque a costo zero · 300 nel solo contesto stampa · DPI nel documento, che è migrazione). Il motore delle unità c'è già dalla voce 267; il preset A4 è 2480×3508 (300 DPI) in… |
+| **108** | 🔴 **NON INIZIATA** | 🤖 Io | **294** | **La pagina dell'onestà: cosa non abbiamo costruito (e cosa non faremo mai) — *idea di Marco il 10/9 dal video del progetto Pi («What we didn't build»)*** | DUE SEZIONI PUBBLICHE. «Cosa non faremo MAI»: niente pubblicità; non vendiamo i tuoi dati e non ci addestriamo con i tuoi progetti; nessun ostacolo all'uscita — esporti tutto, sempre; le funzioni essenziali restano… |
+| **109** | 🔴 **NON INIZIATA** | 🤖 Io | **295** | **Genera da schizzo — *Parte A consegnata; modello e stile DECISI da Marco il 7/9: fast-sdxl-controlnet-canny, prompt fisso di casa*** | Disegno uno schizzo a mano libera → l’AI lo trasforma in illustrazione finita. Parte A: rotta con le guardie nell’ordine esatto e chiamata al modello STUBBATA (zero fal). Decisioni di Marco (7/9, registrate lo stesso… |
+| **110** | ⛔ **BLOCCATA** | 🤖 Io | **296** | **Importare template da Elementor e altre sorgenti — *richiesta di Marco rimasta SENZA REGISTRAZIONE finché il censimento del 6/9 non l’ha ritrovata (docs/RICHIESTE-DI-MARCO.md, P2: zero occorrenze di «Elementor» nel registro)*** | (3) licenza: la regola di casa resta «si prendono gli algoritmi, non i template» finché la licenza della sorgente non è verificata; il formato JSON di Elementor è aperto e documentato, i template venduti da terzi restano… |
+| **111** | ⛔ **BLOCCATA** | 🤖 Io | **297** | **Pannello Scarica V2: le quattro scelte residue — *dalla LETTERA 295 (pannello in stile Canva); l'esecutore ha invocato la condizione d'arresto 4 e ha ragione: il pannello esiste già, più completo della lettera (voce 290, 989fdbdb)*** | BLOCCATA sulle decisioni di prodotto di Marco — il pannello consegnato va bene, qui si decide solo se farlo crescere. |
 
 <details>
-<summary><strong>Apri i dettagli completi delle 112 attività</strong></summary>
+<summary><strong>Apri i dettagli completi delle 111 attività</strong></summary>
 
 ### 1 · 132 · Modalità giorno/notte unica in tutto il sito — *chiesta da Marco il 13/8 dopo il collaudo di /roadmap*
 
@@ -533,9 +532,9 @@
 
 **🟡 PARZIALE** · **🤖 Io**
 
-**Prossimo passo:** Circa 260 as any e alcuni moduli ancora grandi. È igiene, non funzione: sta in coda perché ogni as any è un punto dove il tipo non protegge, e si scopre in produzione. Fuori dalla pagina pubblica per scelta: a chi usa…
+**Prossimo passo:** as any misurati in calo: da ~260 a 123 (git grep ' as any' su src, 7/9; la scheda cantieri ne contava 135 con metodo diverso) e alcuni moduli ancora grandi. È igiene, non funzione: sta in coda perché ogni as any è un…
 
-**Confine completo:** Circa 260 as any e alcuni moduli ancora grandi. È igiene, non funzione: sta in coda perché ogni as any è un punto dove il tipo non protegge, e si scopre in produzione. Fuori dalla pagina pubblica per scelta: a chi usa Immaginia non dice niente.
+**Confine completo:** as any misurati in calo: da ~260 a 123 (git grep ' as any' su src, 7/9; la scheda cantieri ne contava 135 con metodo diverso) e alcuni moduli ancora grandi. È igiene, non funzione: sta in coda perché ogni as any è un punto dove il tipo non protegge, e si scopre in produzione. Fuori dalla pagina pubblica per scelta: a chi usa Immaginia non dice niente.
 
 ---
 
@@ -1009,23 +1008,23 @@
 
 ---
 
-### 85 · 200 · Il pulsante «Continua» si cancella sotto il mouse — *misurata il 22/8 sul cruscotto, compositando l'alfa a mano*
+### 85 · 200 · Il pulsante «Continua» si cancella sotto il mouse — *misurata il 22/8 sul cruscotto; aggiornata il 7/9 coi numeri veri*
 
 **⛔ BLOCCATA** · **🤝 Io + Marco**
 
-**Prossimo passo:** Criteri di accettazione: sull'hover la scritta resta sopra 4,5 in tutti e due i temi, misurata compositando l'alfa a mano e non con getComputedStyle; e l'hover scurisce invece di schiarire, come vuole la regola della…
+**Prossimo passo:** Stato: ⛔ BLOCCATA — la cura è una scelta di colore di Marco (regola 8). Aggiornamento 7/9 (misure di a5bbf21d, in main): l'HOVER non è più il difetto — col cambio della carta a bg-background e il testo notturno X14…
 
-**Confine completo:** Stato: ⛔ BLOCCATA — aspetta una scelta di colore di Marco. Tipi: 🐛 correzione bug · 🎨 miglioramento grafico/UX. IL FATTO, MISURATO: src/app/(dashboard)/cockpit/resume-card.tsx:266 e src/app/(dashboard)/quest-panel.tsx:238 hanno la stessa riga: bg-primary-foreground … text-marchio-testo … hover:bg-primary/10. A riposo e' una pastiglia bianca con la scritta viola sopra la carta viola. Sull'hover il fondo bianco sparisce e diventa un velo viola al 10% sopra la carta viola — cioe' viola su viola. Contrasto della scritta: riposo 6,11 di giorno e 2,56 di notte; hover 1,09 di giorno e 2,15 di notte. 1,09 vuol dire che passando il mouse la scritta del pulsante d'azione principale del cruscotto sparisce. PERCHE' NON E' STATA RIPARATA CON I TRE GEMELLI DEL 22/8: li' il ruolo sbagliato era del token della famiglia; qui e' dell'hover — una superficie semitrasparente dove serviva un bianco piu' caldo — e il colore di un pulsante d'azione lo decide Marco (regola 8). La riparazione naturale, da confermare: hover:bg-primary-foreground/90, oppure una pastiglia leggermente ombreggiata. Criteri di accettazione: sull'hover la scritta resta sopra 4,5 in tutti e due i temi, misurata compositando l'alfa a mano e non con getComputedStyle; e l'hover scurisce invece di schiarire, come vuole la regola della console. Collegamenti: #202 (la stessa carta viola a gradiente), il blocco del 22/8 in CONTINUA.md.
+**Confine completo:** Stato: ⛔ BLOCCATA — la cura è una scelta di colore di Marco (regola 8). Aggiornamento 7/9 (misure di a5bbf21d, in main): l'HOVER non è più il difetto — col cambio della carta a bg-background e il testo notturno X14 l'hover attuale primary/10 passa ≥4,5 in ENTRAMBI i temi (4,99/5,28 giorno, 6,59/6,19 notte) e scurisce sempre; la «riparazione naturale» (su-scuro/90) INTRODURREBBE un difetto nuovo (notte 2,08, e schiarisce — prova in log-contrasti/prova-200-esito.txt). La rottura vera residua è a RIPOSO di notte: 2,56 — pastiglia bianca fissa sotto marchio-testo notturno chiaro (resume-card.tsx:266, quest-panel.tsx:238). Marco sceglie il colore, si implementa e si misura.
 
 ---
 
-### 86 · 201 · L'intestazione del pannello d'aiuto non segue il tema — *misurata il 22/8, trovata per strada mentre si riparava il suo hover*
+### 86 · 238 · Una libreria di musiche libere nello Studio Video — *da Polotno, chiesta da Marco il 26/8*
 
-**⛔ BLOCCATA** · **🤖 Io**
+**🟡 PARZIALE** · **🤖 Io**
 
-**Prossimo passo:** E' anche il motivo per cui la riparazione dell'hover del 22/8 e' arrivata solo a 5,71 di notte: il difetto e' a monte dell'hover, e va detto invece di sembrare un lavoro fatto a meta'.
+**Prossimo passo:** Stato: 🟡 PARZIALE — codice completo e provato, resta il collaudo sul vivo (ricevuta 29/8).
 
-**Confine completo:** Stato: ⛔ BLOCCATA — aspetta una decisione sull'idioma, che vive in otto file. Tipi: 🐛 correzione bug · 🎨 miglioramento grafico/UX. IL FATTO, MISURATO: src/features/editor/help/help-assistant.tsx:121 e' bg-gradient-to-r from-violet-50 to-fuchsia-50 — due colori Tailwind fissi, senza variante scura — dentro un pannello bg-card che di notte e' scuro. Sopra ci stanno un text-foreground e due text-muted-foreground, che il tema lo seguono. A riposo, tema scuro: il titolo esce a 1,01 e il testo secondario a 2,34. 1,01 e' il titolo del pannello d'aiuto, di notte, praticamente invisibile. PERCHE' NON SI TOCCA DI SLANCIO: la coppia from-violet-50 to-fuchsia-50 compare in 8 file (error.tsx, design-detail-client, projects-view, design-grid, template-card, resume-card, planner-calendar-sources-panel e questo). In sette e' il riempimento di un'anteprima mancante — nessuno ci legge sopra niente, ed e' legittimo; qui e' una fascia con del testo sopra. Ripararlo vuol dire decidere il trattamento notturno di un idioma condiviso, non cambiare una riga. ⚠️ E' anche il motivo per cui la riparazione dell'hover del 22/8 e' arrivata solo a 5,71 di notte: il difetto e' a monte dell'hover, e va detto invece di sembrare un lavoro fatto a meta'. Criteri di accettazione: deciso l'idioma, il titolo e il testo secondario di quella fascia restano sopra 4,5 nei due temi; e la decisione vale per tutti e otto i punti o dice esplicitamente perche' no. Collegamenti: #132 (tema unico), #200 (l'altra decisione di colore aperta).
+**Confine completo:** Stato: 🟡 PARZIALE — codice completo e provato, resta il collaudo sul vivo (ricevuta 29/8). La strada senza chiave: Openverse Audio (api.openverse.org, CC — ricerca senza chiave, filtri CC0/BY, anteprima dalle CDN delle fonti). Tab «Musica» nel pannello Media o nello Studio Video: ricerca, ascolto, trascina sulla timeline come traccia audio (la voce 160 apre la strada del file audio; la 91 la multi-traccia). Le licenze CC si mostrano accanto a ogni traccia e viaggiano con l'export — attribuzione dove la licenza la chiede, la stessa onestà di icone-licenze.ts. NON si usa una libreria che mescola licenze senza filtro: solo CC0 e CC-BY filtrate a monte. 29/8 — CONSEGNATA dalla gemella (sessione Windows) sul branch gemella/lavoro: il cancello delle licenze vive in features/musica/musica-libera.ts, puro e provato senza rete — l'URL upstream chiede SOLO license=cc0,by e la risposta pulita butta tutto il resto (by-sa, by-nc, http, doppioni). Due rotte Hono: ricerca con cache di dieci minuti per cortesia verso i limiti dell'anonimo Openverse (20 richieste al minuto, 200 al giorno, misurati; OPENVERSE_API_KEY se un giorno arriva, alza i tetti senza toccare il codice) e scarica con firma HMAC come il proxy immagini — solo gli url che LA RICERCA ha restituito possono essere scaricati; content-type audio, tetto 30 MB, host privati respinti anche dopo redirect. Nel pannello Musica dello Studio Video: ricerca, anteprima DIRETTA dalla CDN della sorgente (media-src https: già in CSP, nessun byte che passa da noi), e il pulsante Usa consegna il File — indistinguibile da un caricamento, quindi traccia della voce 160, timeline e export lo miscelano senza riscritture — insieme a crediti e licenza: entrano nel documento (TracciaAudio.crediti/licenza), restano nel pannello, e con l'export finiscono nei metadati dell'MP4 e sotto il pulsante di download. 13 chiavi i18n ×36. Prove: tests/musica-libera.test.ts 9/9, tsc 0, i18n 0 difetti («Source» francese autorizzata nell'elenco delle identità), lint 0, build verde e budget PASS (editor gzip 502.031/507.400 B). Resta il collaudo sul vivo: ascolto vero, inserimento, export sentito — serve un account, dal browser. Criteri: ricerca che trova, ascolto che parte, traccia sulla timeline che si sente nell'export, licenza mostrata. Collegamenti: #160, #91, #65.
 
 ---
 
@@ -1041,13 +1040,13 @@
 
 ---
 
-### 88 · 238 · Una libreria di musiche libere nello Studio Video — *da Polotno, chiesta da Marco il 26/8*
+### 88 · 246 · Il censimento delle app: cosa esiste gratis e come entra da noi — *ricerca chiesta da Marco il 28/8*
 
-**🟡 PARZIALE** · **🤖 Io**
+**🔴 NON INIZIATA** · **🤖 Io**
 
-**Prossimo passo:** Stato: 🟡 PARZIALE — codice completo e provato, resta il collaudo sul vivo (ricevuta 29/8).
+**Prossimo passo:** Primo seme raccolto: la consegna stampa è PDF export (ce l'abbiamo) + API di fulfillment (Lulu: API gratuita, SDK ufficiale su GitHub) — la decisione economica sul partner resta di Marco.
 
-**Confine completo:** Stato: 🟡 PARZIALE — codice completo e provato, resta il collaudo sul vivo (ricevuta 29/8). La strada senza chiave: Openverse Audio (api.openverse.org, CC — ricerca senza chiave, filtri CC0/BY, anteprima dalle CDN delle fonti). Tab «Musica» nel pannello Media o nello Studio Video: ricerca, ascolto, trascina sulla timeline come traccia audio (la voce 160 apre la strada del file audio; la 91 la multi-traccia). Le licenze CC si mostrano accanto a ogni traccia e viaggiano con l'export — attribuzione dove la licenza la chiede, la stessa onestà di icone-licenze.ts. NON si usa una libreria che mescola licenze senza filtro: solo CC0 e CC-BY filtrate a monte. 29/8 — CONSEGNATA dalla gemella (sessione Windows) sul branch gemella/lavoro: il cancello delle licenze vive in features/musica/musica-libera.ts, puro e provato senza rete — l'URL upstream chiede SOLO license=cc0,by e la risposta pulita butta tutto il resto (by-sa, by-nc, http, doppioni). Due rotte Hono: ricerca con cache di dieci minuti per cortesia verso i limiti dell'anonimo Openverse (20 richieste al minuto, 200 al giorno, misurati; OPENVERSE_API_KEY se un giorno arriva, alza i tetti senza toccare il codice) e scarica con firma HMAC come il proxy immagini — solo gli url che LA RICERCA ha restituito possono essere scaricati; content-type audio, tetto 30 MB, host privati respinti anche dopo redirect. Nel pannello Musica dello Studio Video: ricerca, anteprima DIRETTA dalla CDN della sorgente (media-src https: già in CSP, nessun byte che passa da noi), e il pulsante Usa consegna il File — indistinguibile da un caricamento, quindi traccia della voce 160, timeline e export lo miscelano senza riscritture — insieme a crediti e licenza: entrano nel documento (TracciaAudio.crediti/licenza), restano nel pannello, e con l'export finiscono nei metadati dell'MP4 e sotto il pulsante di download. 13 chiavi i18n ×36. Prove: tests/musica-libera.test.ts 9/9, tsc 0, i18n 0 difetti («Source» francese autorizzata nell'elenco delle identità), lint 0, build verde e budget PASS (editor gzip 502.031/507.400 B). Resta il collaudo sul vivo: ascolto vero, inserimento, export sentito — serve un account, dal browser. Criteri: ricerca che trova, ascolto che parte, traccia sulla timeline che si sente nell'export, licenza mostrata. Collegamenti: #160, #91, #65.
+**Confine completo:** Stato: 🔴 NON INIZIATA. Tipi: 🔧 ricerca · 📋 piano. Confronto con l'ecosistema app di Canva, categoria per categoria: integrazioni file e social (Drive, Dropbox, Instagram, YouTube, Facebook), consegna stampa, studio vocale (TTS), animazione AI, strumenti tipografici. Per ognuna: i candidati gratuiti/open-source su GitHub con licenza, peso e costo, il verdetto di compatibilità coi nostri vincoli (browser-first, gratis, niente chiavi dove possibile) e la voce proposta con il primo passo misurato. ⚠️ Ciò che abbiamo GIÀ non si riscopre: musica AI, studio video completo, QR e link corti, export PDF multipagina, rimuovi-sfondo, programmabilità via MCP. Primo seme raccolto: la consegna stampa è PDF export (ce l'abbiamo) + API di fulfillment (Lulu: API gratuita, SDK ufficiale su GitHub) — la decisione economica sul partner resta di Marco. Consegna: docs/RICERCA-APPS.md + il lotto di voci proposte.
 
 ---
 
@@ -1063,13 +1062,13 @@
 
 ---
 
-### 90 · 246 · Il censimento delle app: cosa esiste gratis e come entra da noi — *ricerca chiesta da Marco il 28/8*
+### 90 · 248 · Condivisione: solo vista o editabile — *chiesta da Marco il 28/8, solo utenti paganti*
 
 **🔴 NON INIZIATA** · **🤖 Io**
 
-**Prossimo passo:** Primo seme raccolto: la consegna stampa è PDF export (ce l'abbiamo) + API di fulfillment (Lulu: API gratuita, SDK ufficiale su GitHub) — la decisione economica sul partner resta di Marco.
+**Prossimo passo:** Il confine pesante: un link editabile apre la scrittura a sconosciuti — servono token di modifica revocabili, attribuzione delle modifiche (chi ha cambiato cosa), la decisione sui limiti del piano e la revoca senza…
 
-**Confine completo:** Stato: 🔴 NON INIZIATA. Tipi: 🔧 ricerca · 📋 piano. Confronto con l'ecosistema app di Canva, categoria per categoria: integrazioni file e social (Drive, Dropbox, Instagram, YouTube, Facebook), consegna stampa, studio vocale (TTS), animazione AI, strumenti tipografici. Per ognuna: i candidati gratuiti/open-source su GitHub con licenza, peso e costo, il verdetto di compatibilità coi nostri vincoli (browser-first, gratis, niente chiavi dove possibile) e la voce proposta con il primo passo misurato. ⚠️ Ciò che abbiamo GIÀ non si riscopre: musica AI, studio video completo, QR e link corti, export PDF multipagina, rimuovi-sfondo, programmabilità via MCP. Primo seme raccolto: la consegna stampa è PDF export (ce l'abbiamo) + API di fulfillment (Lulu: API gratuita, SDK ufficiale su GitHub) — la decisione economica sul partner resta di Marco. Consegna: docs/RICERCA-APPS.md + il lotto di voci proposte.
+**Confine completo:** Stato: 🔴 NON INIZIATA. Tipi: ✨ nuova implementazione · 🔧 tecnico · 🔐 sorveglianza. Il flusso di condivisione (voce 221) offre la scelta del permesso: vista (oggi) o EDITABILE. ⚠️ Il confine pesante: un link editabile apre la scrittura a sconosciuti — servono token di modifica revocabili, attribuzione delle modifiche (chi ha cambiato cosa), la decisione sui limiti del piano e la revoca senza cambiare il link a tutti. La collaborazione in tempo reale c'è già; qui si apre all'ospite col cancelllo Pro sul server. Criteri: scelta e revoca del proprietario funzionano; l'ospite editabile scrive davvero; revocato → sola lettura a caldo. Prove: due sessioni + revoca a caldo.
 
 ---
 
@@ -1085,17 +1084,7 @@
 
 ---
 
-### 92 · 248 · Condivisione: solo vista o editabile — *chiesta da Marco il 28/8, solo utenti paganti*
-
-**🔴 NON INIZIATA** · **🤖 Io**
-
-**Prossimo passo:** Il confine pesante: un link editabile apre la scrittura a sconosciuti — servono token di modifica revocabili, attribuzione delle modifiche (chi ha cambiato cosa), la decisione sui limiti del piano e la revoca senza…
-
-**Confine completo:** Stato: 🔴 NON INIZIATA. Tipi: ✨ nuova implementazione · 🔧 tecnico · 🔐 sorveglianza. Il flusso di condivisione (voce 221) offre la scelta del permesso: vista (oggi) o EDITABILE. ⚠️ Il confine pesante: un link editabile apre la scrittura a sconosciuti — servono token di modifica revocabili, attribuzione delle modifiche (chi ha cambiato cosa), la decisione sui limiti del piano e la revoca senza cambiare il link a tutti. La collaborazione in tempo reale c'è già; qui si apre all'ospite col cancelllo Pro sul server. Criteri: scelta e revoca del proprietario funzionano; l'ospite editabile scrive davvero; revocato → sola lettura a caldo. Prove: due sessioni + revoca a caldo.
-
----
-
-### 93 · 254 · Espandi immagine (outpainting) — *chiesta da Marco il 29/8; sbloccata il 30/8*
+### 92 · 254 · Espandi immagine (outpainting) — *chiesta da Marco il 29/8; sbloccata il 30/8*
 
 **🔴 NON INIZIATA** · **🤖 Io**
 
@@ -1105,7 +1094,7 @@
 
 ---
 
-### 94 · 255 · La sezione App entra nel registro — *verificato da ZCode il 29/8: pannello esistente ma non registrato*
+### 93 · 255 · La sezione App entra nel registro — *verificato da ZCode il 29/8: pannello esistente ma non registrato*
 
 **🟡 PARZIALE** · **🤖 Io**
 
@@ -1115,13 +1104,23 @@
 
 ---
 
-### 95 · 257 · Voce narrante italiana (TTS) a crediti — *dalla ricerca repo di Marco il 29/8*
+### 94 · 257 · Voce narrante italiana (TTS) a crediti — *dalla ricerca repo di Marco il 29/8*
 
 **🔴 NON INIZIATA** · **🤖 Io**
 
 **Prossimo passo:** Fuori confine: la clonazione di voce (consenso, anti-impersonazione) è una voce a parte e va da Marco.
 
 **Confine completo:** Stato: 🔴 NON INIZIATA. Tipi: ✨ nuova implementazione · 🤖 AI · 💰 piano. Qwen3-TTS (Apache-2.0, italiano esplicito): il testo diventa voce off per video e presentazioni, traccia audio della voce 160. A crediti nei piani superiori col cancello sul server. ⛔ Fuori confine: la clonazione di voce (consenso, anti-impersonazione) è una voce a parte e va da Marco. Criteri: testo → audio sulla timeline, crediti scalati e mostrati. Prove: e2e testo → traccia.
+
+---
+
+### 95 · 250 · Livelli Magici V2 — *voce di Marco; pipeline decisa il 29/8*
+
+**🔵 IN LAVORAZIONE** · **🤖 Io**
+
+**Prossimo passo:** Stato: 🔵 IN LAVORAZIONE (gemella). Tipi: ✨ nuova implementazione · 🤖 AI. Pipeline decisa da Marco: Grounded SAM 2 → Qwen-Image-Layered → Qwen-Image-Edit, con il controllo di riconciliazione (ogni oggetto inventariato…
+
+**Confine completo:** Stato: 🔵 IN LAVORAZIONE (gemella). Tipi: ✨ nuova implementazione · 🤖 AI. Pipeline decisa da Marco: Grounded SAM 2 → Qwen-Image-Layered → Qwen-Image-Edit, con il controllo di riconciliazione (ogni oggetto inventariato ha maschera/livello o motivo scritto). F0 consegnato: banco /dev/livelli-v2-banco, IoU medio 0,767 su 6 istanze, l'occluso perso — il numero che giustifica la pipeline. Licenze: repo Apache-2.0, pesi da verificare prima di produzione. ⚠️ La pilot GPU a consumo parte solo col tetto di spesa di Marco. Prove: banco con numeri, poi collaudo dal vivo.  PROSSIMO PASSO (30/8): il pilot GPU è FERMO su due gesti di Marco — (1) REPLICATE_API_TOKEN copiato a mano dal dashboard nel .env.local del worktree (il pull CLI risponde 403 sui valori sensibili, verificato), (2) il limite di spesa mensile 20$ impostato dal dashboard Replicate. Appena arrivano: sessione dedicata, 6 immagini del banco F0, docs/LIVELLI-MAGICI-PILOT.md con costi e raccomandazione.
 
 ---
 
@@ -1137,13 +1136,13 @@
 
 ---
 
-### 97 · 250 · Livelli Magici V2 — *voce di Marco; pipeline decisa il 29/8*
+### 97 · 258 · Le foto dei template col nostro generatore — *autorizzazione di Marco il 29/8*
 
-**🔵 IN LAVORAZIONE** · **🤖 Io**
+**🟡 PARZIALE** · **🤖 Io**
 
-**Prossimo passo:** Stato: 🔵 IN LAVORAZIONE (gemella). Tipi: ✨ nuova implementazione · 🤖 AI. Pipeline decisa da Marco: Grounded SAM 2 → Qwen-Image-Layered → Qwen-Image-Edit, con il controllo di riconciliazione (ogni oggetto inventariato…
+**Prossimo passo:** Stato: 🔴 NON INIZIATA. Tipi: ✨ nuova implementazione · 🖼️ contenuti. ~20 foto generate col nostro generatore (Fotografia, proporzioni dello slot, niente testo/volti/loghi) per i template piatti della voce 233,…
 
-**Confine completo:** Stato: 🔵 IN LAVORAZIONE (gemella). Tipi: ✨ nuova implementazione · 🤖 AI. Pipeline decisa da Marco: Grounded SAM 2 → Qwen-Image-Layered → Qwen-Image-Edit, con il controllo di riconciliazione (ogni oggetto inventariato ha maschera/livello o motivo scritto). F0 consegnato: banco /dev/livelli-v2-banco, IoU medio 0,767 su 6 istanze, l'occluso perso — il numero che giustifica la pipeline. Licenze: repo Apache-2.0, pesi da verificare prima di produzione. ⚠️ La pilot GPU a consumo parte solo col tetto di spesa di Marco. Prove: banco con numeri, poi collaudo dal vivo.  PROSSIMO PASSO (30/8): il pilot GPU è FERMO su due gesti di Marco — (1) REPLICATE_API_TOKEN copiato a mano dal dashboard nel .env.local del worktree (il pull CLI risponde 403 sui valori sensibili, verificato), (2) il limite di spesa mensile 20$ impostato dal dashboard Replicate. Appena arrivano: sessione dedicata, 6 immagini del banco F0, docs/LIVELLI-MAGICI-PILOT.md con costi e raccomandazione.
+**Confine completo:** Stato: 🔴 NON INIZIATA. Tipi: ✨ nuova implementazione · 🖼️ contenuti. ~20 foto generate col nostro generatore (Fotografia, proporzioni dello slot, niente testo/volti/loghi) per i template piatti della voce 233, miniature rigenerate (riparaMiniatureSeed). Tetto autorizzato: 50 generazioni — al limite ci si ferma e si riporta. Criteri: miniature vere, foto nei template, peso editor invariato. Prove: e2e catalogo + apertura template.
 
 ---
 
@@ -1159,17 +1158,7 @@
 
 ---
 
-### 99 · 258 · Le foto dei template col nostro generatore — *autorizzazione di Marco il 29/8*
-
-**🟡 PARZIALE** · **🤖 Io**
-
-**Prossimo passo:** Stato: 🔴 NON INIZIATA. Tipi: ✨ nuova implementazione · 🖼️ contenuti. ~20 foto generate col nostro generatore (Fotografia, proporzioni dello slot, niente testo/volti/loghi) per i template piatti della voce 233,…
-
-**Confine completo:** Stato: 🔴 NON INIZIATA. Tipi: ✨ nuova implementazione · 🖼️ contenuti. ~20 foto generate col nostro generatore (Fotografia, proporzioni dello slot, niente testo/volti/loghi) per i template piatti della voce 233, miniature rigenerate (riparaMiniatureSeed). Tetto autorizzato: 50 generazioni — al limite ci si ferma e si riporta. Criteri: miniature vere, foto nei template, peso editor invariato. Prove: e2e catalogo + apertura template.
-
----
-
-### 100 · 273 · Il secondo pacchetto di app: 10 idee vagliate — *dall'operatore, 30/8*
+### 99 · 273 · Il secondo pacchetto di app: 10 idee vagliate — *dall'operatore, 30/8*
 
 **🔴 NON INIZIATA** · **🤖 Io**
 
@@ -1179,7 +1168,7 @@
 
 ---
 
-### 101 · 269 · Le app dell'Hub: nucleo condiviso e roadmap successive — *dalla ricerca app dell'operatore, 30/8*
+### 100 · 269 · Le app dell'Hub: nucleo condiviso e roadmap successive — *dalla ricerca app dell'operatore, 30/8*
 
 **🔴 NON INIZIATA** · **🤖 Io**
 
@@ -1189,7 +1178,7 @@
 
 ---
 
-### 102 · 264 · Admin, stili di testo: anteprima in tempo reale e sezione collassabile — *IMPORTANTISSIMO, da Marco il 30/8 con screenshot*
+### 101 · 264 · Admin, stili di testo: anteprima in tempo reale e sezione collassabile — *IMPORTANTISSIMO, da Marco il 30/8 con screenshot*
 
 **🟡 PARZIALE** · **🤖 Io**
 
@@ -1199,7 +1188,7 @@
 
 ---
 
-### 103 · 271 · FreeFrame: revisione video self-hosted, servizio separato — *decisione di Marco il 30/8: si installa ora, lo fa Claude Code*
+### 102 · 271 · FreeFrame: revisione video self-hosted, servizio separato — *decisione di Marco il 30/8: si installa ora, lo fa Claude Code*
 
 **🟡 PARZIALE** · **🤖 Io**
 
@@ -1209,17 +1198,17 @@
 
 ---
 
-### 104 · 276 · Export PSD solo PRO, con la corona — *deciso da Marco il 30/8*
+### 103 · 276 · Export PSD solo PRO, con la corona — *deciso da Marco il 30/8; aggiornata il 7/9*
 
 **🔴 NON INIZIATA** · **🤖 Io**
 
-**Prossimo passo:** Col beta aperta il server dice «attivo» a tutti: la corona non si vede e il PSD resta aperto, com'è già per i template Pro — quando la beta si chiude il cancello si stringe da solo.
+**Prossimo passo:** Stato: 🟡 PARZIALE — la corona funziona, resta una decisione di collocazione.
 
-**Confine completo:** Stato: 🔴 NON INIZIATA. Tipi: ✨ nuova implementazione · 🔒 riservata agli abbonati. Una sola riga PSD nel menu Esporta (icona a livelli, toast, caricamento pigro — la voce 240); l'altra (icona documento, senza feedback) esce. Corona stile Canva sulle righe riservate, il permesso deciso da usePaywall: puoAprire (i permessi li dice il server, qui non si ricalcolano — la regola è scritta nell'hook). ⚠️ Col beta aperta il server dice «attivo» a tutti: la corona non si vede e il PSD resta aperto, com'è già per i template Pro — quando la beta si chiude il cancello si stringe da solo. Criteri: una riga PSD sola, corona per chi è bloccato, clic → paywall esistente, nessun ricalcolo locale dei permessi. Prove: e2e a due stati (bloccato: corona + paywall, niente download; dentro: niente corona + download con toast) + prova che nel menu Esporta non ci sono due righe con la stessa etichetta.
+**Confine completo:** Stato: 🟡 PARZIALE — la corona funziona, resta una decisione di collocazione. Consegnato nel pannello Scarica (voce 290, 989fdbdb, in main): il PSD porta la corona vera — senza puoAprire il clic non scarica e apre l'invito all'upgrade (triggerPaywall), prove 7/7 + e2e 5/5. Il ramo gemello/276-psd-pro citato dalla scheda il 5/9 non è più su origin. ⚠️ dichiarato dal 290: il cancello è nel browser, il rifiuto del server non esiste. Resta da decidere la convivenza col menù Esporta storico (la riga PSD del menù e quella del pannello): una sola, o entrambe?
 
 ---
 
-### 105 · 278 · Musica: riga viva e barra di progresso — *chiesta da Marco il 31/8*
+### 104 · 278 · Musica: riga viva e barra di progresso — *chiesta da Marco il 31/8*
 
 **🔴 NON INIZIATA** · **🤖 Io**
 
@@ -1229,7 +1218,7 @@
 
 ---
 
-### 106 · 292 · I quattro tetti alzati senza voce: la correzione — *errore di ZCode, correzione ordinata da Marco («PUNTO 4 SÌ»)*
+### 105 · 292 · I quattro tetti alzati senza voce: la correzione — *errore di ZCode, correzione ordinata da Marco («PUNTO 4 SÌ»)*
 
 **🔴 NON INIZIATA** · **🤖 Io**
 
@@ -1239,7 +1228,7 @@
 
 ---
 
-### 107 · 293 · La corona Pro sugli oggetti: bandierina Pro per contenuto e migrazione dei dati esistenti — *staccata dalla 248 su misura di Claude Code e ZCode*
+### 106 · 293 · La corona Pro sugli oggetti: bandierina Pro per contenuto e migrazione dei dati esistenti — *staccata dalla 248 su misura di Claude Code e ZCode*
 
 **⛔ BLOCCATA** · **🤖 Io**
 
@@ -1249,7 +1238,7 @@
 
 ---
 
-### 108 · 288 · Formati personalizzati anche in centimetri — *registrata il 5/9: viveva solo nella scheda del cervello 1; la 184 l'ha misurata lo stesso*
+### 107 · 288 · Formati personalizzati anche in centimetri — *registrata il 5/9: viveva solo nella scheda del cervello 1; la 184 l'ha misurata lo stesso*
 
 **⛔ BLOCCATA** · **🤖 Io**
 
@@ -1259,7 +1248,7 @@
 
 ---
 
-### 109 · 294 · La pagina dell'onestà: cosa non abbiamo costruito (e cosa non faremo mai) — *idea di Marco il 10/9 dal video del progetto Pi («What we didn't build»)*
+### 108 · 294 · La pagina dell'onestà: cosa non abbiamo costruito (e cosa non faremo mai) — *idea di Marco il 10/9 dal video del progetto Pi («What we didn't build»)*
 
 **🔴 NON INIZIATA** · **🤖 Io**
 
@@ -1269,7 +1258,7 @@
 
 ---
 
-### 110 · 295 · Genera da schizzo — *Parte A consegnata; modello e stile DECISI da Marco il 7/9: fast-sdxl-controlnet-canny, prompt fisso di casa*
+### 109 · 295 · Genera da schizzo — *Parte A consegnata; modello e stile DECISI da Marco il 7/9: fast-sdxl-controlnet-canny, prompt fisso di casa*
 
 **🔴 NON INIZIATA** · **🤖 Io**
 
@@ -1279,7 +1268,7 @@
 
 ---
 
-### 111 · 296 · Importare template da Elementor e altre sorgenti — *richiesta di Marco rimasta SENZA REGISTRAZIONE finché il censimento del 6/9 non l’ha ritrovata (docs/RICHIESTE-DI-MARCO.md, P2: zero occorrenze di «Elementor» nel registro)*
+### 110 · 296 · Importare template da Elementor e altre sorgenti — *richiesta di Marco rimasta SENZA REGISTRAZIONE finché il censimento del 6/9 non l’ha ritrovata (docs/RICHIESTE-DI-MARCO.md, P2: zero occorrenze di «Elementor» nel registro)*
 
 **⛔ BLOCCATA** · **🤖 Io**
 
@@ -1289,7 +1278,7 @@
 
 ---
 
-### 112 · 297 · Pannello Scarica V2: le quattro scelte residue — *dalla LETTERA 295 (pannello in stile Canva); l'esecutore ha invocato la condizione d'arresto 4 e ha ragione: il pannello esiste già, più completo della lettera (voce 290, 989fdbdb)*
+### 111 · 297 · Pannello Scarica V2: le quattro scelte residue — *dalla LETTERA 295 (pannello in stile Canva); l'esecutore ha invocato la condizione d'arresto 4 e ha ragione: il pannello esiste già, più completo della lettera (voce 290, 989fdbdb)*
 
 **⛔ BLOCCATA** · **🤖 Io**
 
@@ -1309,6 +1298,7 @@ posizione a ciò che resta da fare.
 
 | Stato | ID | Cosa | Prova sintetica |
 |---|---:|---|---|
+| ✅ **COMPLETATA** | **201** | **l'intestazione del pannello d'aiuto non segue il tema** | CHIUSA il 7/9: la consegna era in main dal 1/9 (a5bbf21d) e la riga diceva ancora ⛔ — segnalato dalla scheda cantieri sez. 7 e verificato da ZCode. Gradiente fisso from-violet-50 to-fuchsia-50 tolto dalla fascia, messo bg-muted (il ruolo delle superfici… |
 | ✅ **COMPLETATA** | **290** | **il pannello Scarica, con le opzioni vere (e la corona che è una corona)** | Consegnata e fusa (989fdbdb, nel main). Una voce «Esporta» del menu apre pannello-scarica.tsx (next/dynamic, ssr:false — l'editor non lo paga): interruttore Digitale ⇄ Stampa; Digitale = PNG / PNG trasparente / JPG / WebP con dimensioni ×1/×2/×3 e qualità (le… |
 | ✅ **COMPLETATA** | **106** | **proporzioni native dalla generazione all'editor** | CHIUSA il 26/8: la prova dal vivo di Marco, sul sito vero, ha mostrato i preset nativi. La generazione funziona — 6–13 secondi con una punta a ~40 — e le immagini nascono corrette in tutti i formati, senza ritaglio e senza stiramento. Quindi il muro dei 60… |
 | ✅ **COMPLETATA** | **166** | **condividere su WhatsApp** | Chiusa il 24/8, pubblicata (d3f9de96). «Condividi» → WhatsApp col link di revisione già scritto nel messaggio (wa.me); in demo si rifiuta come «Copia link»; tradotta in 36 lingue. |
@@ -1470,11 +1460,12 @@ posizione a ciò che resta da fare.
 | ✅ **COMPLETATA** | **X96** | **n8n self-hosted disponibile** | Istanza nostra attiva su n8n.primisugoogle.com; l'hosting non è più un blocco per le automazioni. |
 
 <details>
-<summary><strong>Apri lo storico completo delle 157 consegne e release</strong></summary>
+<summary><strong>Apri lo storico completo delle 158 consegne e release</strong></summary>
 
 Lo storico non è una seconda coda: documenta le consegne precedenti, dalla più
 recente alla più antica. Il dettaglio e le prove restano in `ROADMAP.md`.
 
+- ✅ 7/9 (4) — I due rami aperti fuse (#37 voce 155, #42 voce 126), il registro torna a dire la verità (200/201/42/276), rami mai spinti portati in salvo, migratore applicato
 - ✅ 7/9 (3) — Voce 295 sbloccata: Marco ha deciso modello e stile (e la risposta stavolta si scrive)
 - ✅ 7/9 (2) — LETTERA 295 (pannello export stile Canva): l'esecutore si ferma giusto, la 290 entra nel registro chiusa, le scelte residue diventano la 297
 - ✅ 7/9 — Le richieste perdute di Marco: il censimento entra nel main e la richiesta senza nome diventa la voce 296
