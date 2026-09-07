@@ -27738,3 +27738,13 @@ locale dal pannello; la prova conserva l'apertura richiesta il 7 settembre e
 verifica il PNG effettivo. La lista rigenerata conserva 110 attività aperte,
 19 bloccate e 162 completate correnti. TypeScript e lint dell'integrazione
 verificati su Windows; verifiche Linux e ricevuta online ancora da completare.
+# 7 settembre 2026 — aggiornamento fast-uri richiesto dal cancello di rilascio
+
+Il controllo Linux supera TypeScript e lint, poi si ferma su quattro advisory
+di `fast-uri` 3.1.5. Il lock viene aggiornato alla patch 3.1.7, compatibile con
+i consumatori attuali (`^3.0.1`): cambiano solo versione, URL e impronta di
+quel pacchetto. La 3.1.6 ha ulteriori difetti, corretti nella 3.1.7 secondo
+gli advisory del manutentore. Nessuna nuova eccezione o soglia modificata.
+Le dipendenze Windows condivise restano intatte; le verifiche Linux usano
+una copia separata delle dipendenze. Fonte:
+https://github.com/fastify/fast-uri/security/advisories/GHSA-58mr-gqgx-xq4g

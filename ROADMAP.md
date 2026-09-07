@@ -3,6 +3,8 @@
 > **Per Marco:** [indice dei lavori, del piano strategico e dei prompt](docs/INDICE-MARCO.md).
 > Conservazione richiesta il 7 settembre 2026: le proposte sono archiviate nel
 > repository e affiancano questo registro, senza sostituirne voci e assegnazioni.
+> L'integrazione delle sei novità include l'aggiornamento correttivo di
+> `fast-uri` a 3.1.7, richiesto dal controllo di sicurezza del rilascio.
 
 > **6 settembre 2026 — correzione selezione del testo, autorizzata da Marco.**
 > Il caso «pippo» ha isolato il salvataggio dei blocchi temporanei di digitazione.
