@@ -6,7 +6,8 @@
 // `"demo"`. Fin qui è un espediente onesto: senza account non c'è nessuna riga
 // nel database da aprire. Il difetto era che il resto del prodotto non lo
 // sapeva — l'editor mandava i salvataggi a `/api/projects/demo`, la barra
-// diceva «Salvato», Condividi copiava un indirizzo, Scarica produceva file.
+// diceva «Salvato», Condividi copiava un indirizzo. Dal 6/9 i download locali
+// sono consentiti: l'account serve per conservare il progetto online.
 //
 // ── PERCHÉ IN `lib/` E NON DENTRO L'EDITOR ──
 // Questa costante la devono leggere DUE lati che non si conoscono: il browser,
@@ -62,10 +63,9 @@ export const AZIONI_VIETATE_IN_DEMO = [
   "salva",
   "condividi",
   "pubblica",
-  "esporta",
 ] as const;
 
-export type AzioneDemo = (typeof AZIONI_VIETATE_IN_DEMO)[number];
+export type AzioneDemo = (typeof AZIONI_VIETATE_IN_DEMO)[number] | "esporta";
 
 // ─────────────────────────────────────────────────────────────────────────────
 // IL LATO SERVER: QUALI RICHIESTE STANNO SCRIVENDO SUL PROGETTO DEMO

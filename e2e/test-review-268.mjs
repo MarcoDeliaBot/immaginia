@@ -62,7 +62,7 @@ const intercetta = (page) => {
             createdAt: new Date(Date.now() - 86_400_000).toISOString(),
           },
         ],
-        review: { status: stato.reviewStatus, actorName: null },
+        review: { status: stato.reviewStatus, actorName: null, revision: "a".repeat(64), receipts: [] },
       });
     }
     if (path.endsWith("/comments") && route.request().method() === "POST") {

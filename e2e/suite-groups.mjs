@@ -89,6 +89,8 @@ export const GRUPPI_SUITE = {
   // browser installati, e Playwright si e' fermato al primo `launch`. Una prova
   // che apre un browser va in un gruppo del browser, sempre.
   editor: [
+    "test:e2e:composizioni-277",
+    "test:e2e:cornici-lettere",
     "test:e2e:editor-color",
     "test:e2e:tool-pages",
     "test:e2e:cockpit",

@@ -27,6 +27,7 @@ import { enCollab } from "@/lib/i18n/en-collab";
 import { enReview } from "@/lib/i18n/en-review";
 import { registraDizionarioExtra } from "@/lib/i18n/extra";
 import { ConfrontoVersioniDialog } from "./confronto-versioni";
+import { ReceiptHistory, type ReviewState } from "@/app/review/[token]/receipt-history";
 
 // Le stringhe di questa superficie vivono fuori dal pacchetto iniziale
 // (voce 32): chi le mostra le registra all'import. Sincrono di proposito —
@@ -63,7 +64,7 @@ type CollaborationData = {
   links: ShareLink[];
   comments: ReviewComment[];
   versions: Version[];
-  review: { status: string; actorName?: string | null; updatedAt?: string };
+  review: ReviewState;
 };
 
 export const CollaborationClient = () => {
@@ -273,6 +274,8 @@ export const CollaborationClient = () => {
         <div className="rounded-2xl border bg-card p-5"><Link2 className="mb-3 size-5 text-marchio-testo" /><p className="text-sm text-muted-foreground">{t("collab.activeLinks")}</p><p className="mt-1 text-2xl font-bold">{activeLinks.length}</p></div>
         <div className="rounded-2xl border bg-card p-5"><MessageSquare className="mb-3 size-5 text-marchio-testo" /><p className="text-sm text-muted-foreground">{t("collab.openComments")}</p><p className="mt-1 text-2xl font-bold">{openComments}</p></div>
       </section>
+
+      <section className="rounded-2xl border bg-card p-5"><ReceiptHistory review={data.review} /></section>
 
       <section className="space-y-4 rounded-2xl border bg-card p-5 md:p-6">
         <div><h2 className="flex items-center gap-2 text-xl font-bold"><Link2 className="size-5 text-marchio-testo" />{t("collab.privateLinks")}</h2><p className="mt-1 text-sm text-muted-foreground">{t("collab.privateLinksDesc")}</p></div>

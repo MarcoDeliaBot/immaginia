@@ -66,7 +66,10 @@ for (const file of files) {
     src.match(/revalidate:\s*(\d+)/)?.[1] ??
     (/TTL_IMMAGINE/.test(src) ? "3600" : /cachedPublicRead/.test(src) ? "300" : undefined);
   const forceDynamic = /dynamic\s*=\s*"force-dynamic"/.test(src);
-  const pubblica = !/\bauth\(\)/.test(src);
+  // protectServer calls auth and redirects guests before returning a session.
+  // The admin generations page uses it; caching that private page as public
+  // would be the wrong response to an unrecognized authentication helper.
+  const pubblica = !/\b(?:auth|protectServer)\(\)/.test(src);
   pagine.push({ nome, cache, revalidate, forceDynamic, pubblica });
 }
 

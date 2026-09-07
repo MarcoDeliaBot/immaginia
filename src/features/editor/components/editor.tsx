@@ -1131,10 +1131,6 @@ export const Editor = ({ initialData, demo, initialTool, ospite }: EditorProps) 
     // `downloadFile` — ma `esporta()` non solleva niente, quindi qui sotto
     // sarebbe comparso «Copia scaricata»: una conferma falsa, che è peggio
     // di un divieto.
-    if (demo) {
-      setAzioneVietata("esporta");
-      return;
-    }
     const { toast } = await import("sonner");
     try {
       const esporta = editorRef.current?.esportaProgetto;
@@ -1144,10 +1140,11 @@ export const Editor = ({ initialData, demo, initialTool, ospite }: EditorProps) 
     } catch {
       toast.error(t("editor.exit.downloadFailed"));
     }
-  }, [demo, t]);
+  }, [t]);
 
   const uscita = useUscitaSicura({
     demo,
+    preparaRegistrazione: () => import("../utils/trial-draft").then((m) => m.prepareTrialRegistration(editorRef.current, nomeProgetto.current)),
     eSporco,
     avviaSalvataggio: () => {
       debouncedSave.flush();

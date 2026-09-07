@@ -2,6 +2,7 @@ import { RicordaInvito } from "@/features/premi/ricorda-invito";
 import { DashboardHeader } from "./dashboard-header";
 import { DashboardSearchProvider } from "./dashboard-search";
 import { Sidebar } from "./sidebar";
+import { TrialDraftGate } from "@/features/editor/components/trial-draft-gate";
 
 // Font di design (caricamento pigro, Marco 23/7): la dashboard disegna le
 // anteprime-pagina dei progetti (project-page-preview → StaticCanvas), quindi
@@ -49,6 +50,7 @@ const DashboardLayout = ({ children }: DashboardLayoutProps) => {
                 della Dashboard — cioe' il modo piu' visibile in cui la scelta
                 dell'utente veniva ignorata. Il token vale in tutti e due i temi. */}
             <main className="min-w-0 flex-1 overflow-x-clip bg-background px-3 pb-[calc(88px+env(safe-area-inset-bottom))] pt-4 sm:px-5 sm:pt-5 lg:rounded-tl-2xl lg:px-7 lg:pb-12 lg:pt-6">
+              <TrialDraftGate />
               {children}
             </main>
           </div>

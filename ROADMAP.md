@@ -1,5 +1,9 @@
 # ROADMAP Immaginia — audit integrale e piano di crescita (v19)
 
+> **Per Marco:** [indice dei lavori, del piano strategico e dei prompt](docs/INDICE-MARCO.md).
+> Conservazione richiesta il 7 settembre 2026: le proposte sono archiviate nel
+> repository e affiancano questo registro, senza sostituirne voci e assegnazioni.
+
 > **6 settembre 2026 — correzione selezione del testo, autorizzata da Marco.**
 > Il caso «pippo» ha isolato il salvataggio dei blocchi temporanei di digitazione.
 > Correzione e recupero conservativo dei testi esistenti verificati nell'editor;
@@ -7,6 +11,18 @@
 > La disponibilità online richiede la ricevuta del deploy sul dominio pubblico.
 
 ## 🔵 PRESE — chi sta lavorando a cosa ADESSO
+
+> **6 settembre 2026 — riconoscibilità dei percorsi nel ramo locale.**
+> Il pulsante prima composto dalla sola icona mostra ora «Percorsi guidati»
+> per esteso, prima di File. Guida corretta: le campagne partono da In blocco.
+
+> **6 settembre 2026 — sei percorsi richiesti da Marco, ramo locale
+> `codex/six-product-workflows`.** Implementati aggiornamento campagne da CSV,
+> decisioni del cliente legate alla versione, foto prodotto su copia, varianti
+> pubblicitarie con risultati importati, presentazioni per durata e recupero
+> della prova gratuita dopo l'iscrizione. Non si chiudono automaticamente le
+> voci più ampie né si dichiara disponibilità online. Funzioni e limiti precisi:
+> `docs/SEI-PERCORSI-GUIDATI.md`; controlli: `docs/RICEVUTA-SEI-PERCORSI.md`.
 
 > Regola del 16/8 (CLAUDE.md, «Lavoro con più agenti»): prima di prendere una
 > voce si controlla questa tavola, si scrive la presa con un commit

@@ -46,6 +46,7 @@ import { consumeRateLimitCondiviso } from "@/lib/rate-limit-condiviso";
 import { ensureCollaborationTables } from "@/db/ensure-product-tables";
 import { can, isProjectRole, type ProjectRole } from "@/lib/project-workflow";
 import { rowsOf } from "@/lib/server/sql-rows";
+import { recordReviewDecision, ReviewDecisionError, reviewRevision, reviewState } from "@/lib/server/review-receipts";
 
 const hashToken = (token: string) =>
   createHash("sha256").update(token).digest("hex");
@@ -477,7 +478,8 @@ const app = new Hono()
           links,
           comments,
           versions,
-          review: states[0] ?? { status: "draft" },
+          review: await reviewState((q) => db.execute(q), projectId,
+            reviewRevision(project, createHash("sha256").update(project.json).digest("hex")), states[0]?.status ?? "draft"),
         });
       } catch {
         return c.json({ error: "unavailable" }, 503);
@@ -729,6 +731,7 @@ const app = new Hono()
     "/review/:token",
     zValidator("param", z.object({ token: z.string().min(20).max(200) })),
     async (c) => {
+      c.header("Cache-Control", "private, no-store");
       try {
         const { token } = c.req.valid("param");
         const link = await activeLink(token);
@@ -740,6 +743,7 @@ const app = new Hono()
           height: projects.height,
           thumbnailUrl: projects.thumbnailUrl,
           updatedAt: projects.updatedAt,
+          contentDigest: sql<string>`encode(sha256(convert_to(${projects.json}, 'UTF8')), 'hex')`,
         }).from(projects).where(eq(projects.id, link.projectId)).limit(1);
         if (!project[0]) return c.json({ error: "expired" }, 404);
         const [comments, states, versions] = await Promise.all([
@@ -758,13 +762,15 @@ const app = new Hono()
             .orderBy(desc(projectVersions.createdAt))
             .limit(12),
         ]);
+        const { contentDigest, ...visualProject } = project[0];
         return c.json({
-          project: project[0],
+          project: visualProject,
           role: link.role,
           expiresAt: link.expiresAt,
           comments,
           versions,
-          review: states[0] ?? { status: "in_review", actorName: null },
+          review: await reviewState((q) => db.execute(q), link.projectId,
+            reviewRevision(visualProject, contentDigest), states[0]?.status),
         });
       } catch {
         return c.json({ error: "unavailable" }, 503);
@@ -844,6 +850,7 @@ const app = new Hono()
     zValidator("json", z.object({
       guestName: z.string().trim().min(2).max(80),
       status: z.enum(["changes_requested", "approved"]),
+      revision: z.string().regex(/^[a-f0-9]{64}$/),
     })),
     async (c) => {
       const { token } = c.req.valid("param");
@@ -851,16 +858,20 @@ const app = new Hono()
       if (!link) return c.json({ error: "expired" }, 404);
       if (link.role !== "approver") return c.json({ error: "forbidden" }, 403);
       try {
-        const { guestName, status } = c.req.valid("json");
-        await db.execute(sql`
-          INSERT INTO "project_review_state" ("projectId", "status", "actorName", "updatedAt")
-          VALUES (${link.projectId}, ${status}, ${guestName}, now())
-          ON CONFLICT ("projectId") DO UPDATE
-          SET "status" = EXCLUDED."status", "actorName" = EXCLUDED."actorName",
-              "updatedAt" = now()
-        `);
-        return c.json({ data: { status, actorName: guestName } });
-      } catch {
+        const { guestName, status, revision } = c.req.valid("json");
+        const rate = await consumeRateLimitCondiviso(`review-decision:${link.id}:${getClientIp(c.req.raw.headers)}`, 20, 60 * 60_000,
+          async () => ({ execute: async (q) => ({ rows: rowsOf<Record<string, unknown>>(await db.execute(q)) }) }));
+        if (!rate.allowed) {
+          c.header("Retry-After", String(rate.retryAfter));
+          return c.json({ error: "rate-limit" }, 429);
+        }
+        const connection = await getDbTx();
+        const receipt = await connection.transaction((tx) => recordReviewDecision((q) => tx.execute(q), {
+          projectId: link.projectId, tokenHash: hashToken(token), guestName, status, revision,
+        }));
+        return c.json({ data: receipt });
+      } catch (error) {
+        if (error instanceof ReviewDecisionError) return c.json({ error: error.code }, error.status);
         return c.json({ error: "unavailable" }, 503);
       }
     },

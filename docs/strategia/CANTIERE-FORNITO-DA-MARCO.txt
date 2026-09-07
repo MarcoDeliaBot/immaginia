@@ -1,0 +1,900 @@
+Immaginia · registro canonico · notte fonda del 4 settembre · main avanzato a 44c49185 → 039b2b50 → d3ee8ba7 → a86506fe → a3efc7af → 1f3daf37 → 262a200c → 718c1788 → 939586dd (migratore canonico 194 fuso per intero con le cure di ZCode, cancello export-pagine 196 chiuso, TABELLONE.md/criteri scoperti: 28 lettere nuove 300-327 scritte e consegnate su quella base — vedi l'avviso in cima; produzione FERMATA e RIACCESA in precedenza: Vercel ha messo l'intero account in pausa per budget on-demand raggiunto, sbloccato solo a mano — vedi l'avviso) · 162 (lucchetto al contrario) risolto e verificato in produzione ai percorsi veri (src/features/editor/utils/lock.ts:13, src/features/editor/hooks/use-hotkeys.ts:36 su origin/main): cura d'emergenza di ZCode fuori dal proprio mandato, il ramo pulito di Cline tenuto per la cronologia ma non fuso (duplicherebbe la prova), Cline procede alla 163 · tetti-regola confermata sistemata da ZCode (0d29199d), suite verde 5.610/0, con una correzione onesta del mio meccanismo di ieri · il worktree della 143 nascondeva 16 file di lavoro altrui in tutto (non 15): il primo già rimosso, i 14 delle rotte API della 152 più un 15° trovato nello stesso controllo (rate-limit-condiviso.ts) ripuliti il 5/9 mattina con git stash reversibile, su tuo sì esplicito · 152 risulta già committata (f6bea193): l'ordine di ieri sera a Gemello 2 arriva a cosa fatta · 14 delle tue decisioni hanno risposta, 10 restano aperte · ⚠️ macchina: RIAVVIATA da Marco stanotte — swap tornato a 0/4096 MB dopo 2+ giorni al 99,7%, vedi l'avviso più recente
+Cantiere Immaginia
+99 voci aperte nel registro dopo le chiusure di ZCode del 4/9 (79, 154, 160, 164), e qui sotto le righe che sono lavoro vero: diciassette sono uscite stanotte perché il loro ramo è dentro main (l'ultima, il lucchetto della 162, misurata ai percorsi veri su origin/main — vedi l'avviso) (misurato con merge-base --is-ancestor, non letto dai nomi). Le righe marcate ⟦LETTERA 1xx⟧ hanno una lettera del giro 133–160 già in mano a un Gemello. Chi ce l'ha in mano, cosa serve da te, quanto costa. I filtri in alto restringono l'elenco.
+
+La coda dei Gemelli (133–160) — il giro di Gemello 1 (133-146) è stato lavorato e verificato sul ponte stanotte; ZCode ha poi SUPERSEDUTO l'intera coda con liste nuove per i due Gemelli (vedi l'avviso sotto). Cosa succede a 142 e a tutta la 147-160 di Gemello 2: decisione tua. Legenda: ○ mai presa · ▶ in mano · ● consegnata, non fusa · ✕ arrestata (a ragione, confermato sul ponte) · ⏸ saltata (bloccata da un'altra) · ✓ fusa in main.
+Gemello 1: ✓133 ✓134 ✓135 ✓137 ✓138 ✓139 ●140 ✓143 ✕136 ✕144 ✕145 ✕146 ⏸141 ○142
+Gemello 2: ○147 ✓148(dentro 153, mai un ramo proprio su origin) ○149 ○150 ○151 ✓152 ✓153 ✓154 ✓155 ✓156 ✓157 ✓158 ✓159 ✓160
+Cline (esecutore nuovo sulla macchina Linux, fuori dalla coda di ZCode: una lettera alla volta): 162 ✓ risolta in produzione, ma non dal suo ramo (ZCode l'ha portata in main con un intervento d'emergenza mentre Cline lavorava in parallelo; il ramo di Cline resta pulito ma non si fonde). 163 e 161 sono ora ✓ dentro main (fuse da ZCode il 5/9 con tutto il resto del giro) — l'attribuzione resta incerta per la cronologia: il registro le teneva rispettivamente in mano a Cline e a Gemello 1, le ricevute di stasera le presentavano nel blocco di Gemello 2; non cambia il risultato (il codice è dentro, verde), solo chi intestare nel registro. 146-bis (l'eccezione CSP per l'embed) resta ferma, legata alla 146 arrestata.
+Regole dalla sera del 4/9: una lettera data non si riscrive mai; le decisioni di disegno si prendono PRIMA di scrivere il giro; i giri futuri si danno a lotti di 4 lettere per Gemello.
+
+99
+lavori aperti in elenco
+3
+in corso adesso
+3
+difetti da correggere
+4
+correzioni grafiche
+22
+aspettano un tuo gesto
+69
+mai iniziate
+4 settembre, sera — main è a ba1cf00e, 41 commit da cc519964. ZCode ha fuso in due giri (177a3e2e e ba1cf00e) i 18 rami dei Gemelli: 105, 106, 107, 108, 111, 112, 113, 114, 115 (Gemello 1) e 119, 120, 122, 124, 125, 126, 127, 130, 131 (Gemello 2) — tutti verificati da me sul ponte prima e dopo la fusione: sha, file, zero scarti, merge-tree pulita, e stasera merge-base --is-ancestor dice DENTRO per tutti e 18. Le decisioni prese nel merge: tetto gzip dell'editor a 520.000 (era sfondato di 572 B prima di qualunque lavoro dei Gemelli), #6F6B86 ratificato, migratore canonico = drizzle (admin-migrations congelato; db:migrate nel rito è un incarico di ZCode: misurato stasera, il rito lo contiene 0 volte, quindi 128 e 129 restano fermi), build di Vercel lasciata nuda e build:tetto per la macchina di casa.
+
+Cinque lettere su 28 avevano una premessa mia sbagliata (109, 116, 117, 118, 123): descrivevano come da costruire funzioni già in main che il registro non dichiarava. Gli esecutori si sono fermati in 10–40 minuti grazie alle condizioni d'arresto. La regola nuova, scritta nell'ordine del giro 133–160: nessuna lettera «costruisci X» senza tre misure sui file veri — git ls-tree, git grep con due sinonimi, e la rotta API se esiste. Le 28 lettere nuove nascono da sette sonde su ba1cf00e, non dal dizionario.
+
+✅ I tre reperti di sicurezza del 2/9, rimisurati stasera.
+· Il progetto ritirato che restava visibile un mese: curato dal 124 (revalidatePath sull'og-image e sulla pagina), dentro main. Resta da confermare sul vivo con due curl -sI dopo la prossima pubblicazione: gesto tuo.
+· Il tetto dell'AI scollegato: il 120 ha collegato tettoGlobaleRaggiunto alle rotte fal e il 119 la quota del mese per utente; segmenta è Pro dal 4/9. Acceso. Il tetto giornaliero vive nel tuo Admin.
+· Il freno di publish consumato due volte: misurato stasera su social.ts, socialMutationLimit("publish") compare una volta (riga 297). Chiuso.
+
+⚠️ La macchina. 111 worktree (erano 87), disco al 58% (187 GB liberi), swap al 77% alle 14:50 con nessuna build in corso: la regola 0.7 (niente build sopra l'80%) sarà la prima cosa che i Gemelli incontrano.
+4 settembre, tarda notte — main è avanzato a 44c49185 (+2 commit docs da ba1cf00e), e ZCode ha scritto una lettera di successione per il cantiere. Pensava che il primo cervello (Claude, io) fosse saturo di contesto — non lo ero, ma la lettera è vera e su main: docs/PROMPT-CERVELLO-CANTIERE-RIPARTENZA.md. Formalizza tre ruoli — Cervello del cantiere (lettere + verifica sul ponte + questa scheda, mai merge/registri/codice), Cervello di fusione = ZCode (fonde, possiede ROADMAP/STATO/DOVE-SIAMO, pubblica), Esecutori = Gemello 1/2 (codice nel worktree, push sul ramo) — che combaciano col mio mandato tranne due punti: dice che i registri sono territorio di ZCode (il mio mandato diceva il contrario) e che le lettere vanno committate come docs/PROMPT-*.md dritte su main (io le consegno a parte, mai committate da me). Decide Marco — vedi le due decisioni in cima alla lista sotto.
+
+Le 13 lettere del giro Gemello 1 (133-146, manca solo 142), verificate sul ponte stanotte — non sul racconto. 8 consegnate e pulite (133, 134, 135, 137, 138, 139, 140, 143): rami reali, nessuno su origin, nessuna fusione senza permesso. 4 arrestate a ragione, tutte confermate sui file veri: 136 (il tour esiste già sotto un'altra struttura), 144 (premessa caduta, serve una lettera riscritta — la scrivo io), 145 (nessun punto d'aggancio per il badge — confermato: pro.elementoBloccato non esiste in nessun file di src/, rimossa apposta da ZCode nel commit ba1cf00e come «igiene», torna con la tranche 1), 146 (leggiDesign locale riga 24, CSP riga 23, X-Frame-Options riga 51 — confermati). La 141 si è correttamente fermata, non è un arresto: la 148 non è ancora fusa (verificato: non è antenato di main). La 142 non è mai stata presa in mano. Nota tecnica minore: la catena 135→138→139→140 regge (verificato per contenuto, non solo per nome), tranne un ultimo commit di 138 che è arrivato dopo che la 139 aveva già preso il largo — da controllare in fusione, non urgente.
+
+Il mistero del worktree invaso della 143, risolto. Il file spuntato senza commit (rate-limit-condiviso.ts) è byte per byte identico (stesso md5) a quello dentro un worktree separato, 152-rate-limit-t1, che sta sulla punta di main con 15 modifiche non committate. 152 è una tua lettera per Gemello 2 che il registro segna ancora «in coda» ma ha già lavoro reale sopra — quasi certamente la vera casa del file. Nessun tocco: aspetto conferma prima di ripulire la copia estranea nella 143.
+
+Tetti-regola, quasi certo (non ho lanciato la prova dal vivo). Il commit ba1cf00e alza il tetto gzip dell'editor a 520.000 con un perché: giusto nel codice, ma la regola — scritta nella prova stessa tre giorni prima, dallo stesso ZCode — impone che per una coppia raw/gzip la riga tetto: del commit nomini ENTRAMBI anche quando uno resta fermo. Quel commit nomina solo il gzip nella riga tetto: e mette «raw fermo» in una frase separata, fuori formato: probabile rosso sulla regola che ZCode stesso ha scritto.
+
+✅ Due decisioni forse già chiuse. ZCode riporta, con prova dal vivo (401 senza token = cancello chiuso con chiave configurata), che CRON_SECRET e BETA_OPEN_ACCESS=false sono impostati e funzionanti in produzione. Non riverificato da me stanotte: un controllo tuo le chiude per sempre.
+
+⚠️ La macchina, rimisurata stanotte: swap 4082/4095 MB (99,7%), RAM disponibile 6.969 MB — pieno com'era, ma senza fame vera: nessuna build va lanciata, i cancelli senza build sì.
+4 settembre, notte fonda — main è avanzato a 039b2b50, e la produzione è stata FERMATA e RIACCESA una volta stanotte. Il commit in cima a main non è codice: è un trigger di rilancio con scritto sopra, testuale, «rilancio la produzione dopo lo sblocco del billing (l'account Vercel era in pausa per budget on-demand raggiunto…)». Vercel aveva messo l'intero account in pausa automatica — non solo un costo che sale, un interruttore che si spegne da solo mentre il sito è vivo — bloccando anche la pubblicazione della cura del lucchetto qui sotto finché qualcuno (di norma solo il titolare dell'account) non ha sbloccato la fattura a mano. Questo è un evento nuovo e più grave della voce «credito Vercel finito» già in cima alle tue decisioni: quella parlava di un conto da tagliare, questa di un sito che può fermarsi da solo.
+
+162, il lucchetto al contrario: risolto e verificato in produzione — misurato ai percorsi veri letti da origin/main, non fidato dai messaggi. src/features/editor/utils/lock.ts:13 e src/features/editor/hooks/use-hotkeys.ts:36 (non utils/use-hotkeys.ts come avevo scritto ieri sera: percorso sbagliato mio, trovato e corretto sul ponte prima di scriverlo qui) portano entrambi isLocked nella forma giusta. La cura è arrivata da ZCode con un intervento d'emergenza dichiaratamente fuori dal proprio mandato («rotta rottura-produzione», autorizzato da sé). In parallelo Cline (l'esecutore nuovo, fuori coda) aveva consegnato la stessa cura in piena autonomia sul ramo claude/162-lucchetto (59ff02fb): lavoro vero, pulito, con le prove — ma misurato stasera fuori da main (merge-base --is-ancestor dice fuori). Le due cure sono arrivate in corsa sullo stesso difetto critico senza vedersi: non è colpa di nessuno. Il ramo di Cline si tiene per la cronologia ma non si fonde (duplicherebbe la prova già in main); Cline procede alla 163 come da istruzione.
+
+Il worktree della 143 nascondeva 15 file di lavoro altrui, non 1 solo — misurato fino in fondo stanotte. Oltre al file già trovato ieri, altre 14 rotte API risultavano modificate senza commit nello stesso worktree, e non sono lavoro della 143 (i suoi stessi commit non le nominano mai). Confronto byte per byte con la 152 (f6bea193, tranche 1 del rate-limit condiviso, voce 10): 7 su 14 identiche al suo commit finale, le altre 7 una bozza intermedia della stessa lettera, superata ma mai persa. Non le ho ancora toccate: un cancello di sistema blocca da solo ogni scarto di modifiche non committate su questa scala finché non arriva un sì esplicito tuo — la stessa cautela che ha protetto la 143 finora, giusto che protegga anche questo passo più grande. Vedi la nuova decisione qui sotto. La 152 stessa risulta già committata (f6bea193, ore 22:37, un commit sopra main): l'avviso di ieri sera di scrivere a Gemello 2 perché non perdesse il lavoro arriva a cosa già fatta.
+
+Tetti-regola, confermata sistemata — con una correzione onesta mia. Avevo scritto ieri che il raw non fosse nominato nella riga tetto: del commit ba1cf00e. ZCode ha misurato meglio (commit 0d29199d): il raw era nominato, solo in una riga del messaggio che la prova non sapeva leggere — il difetto era nella prova, non nella dichiarazione. Il Cantiere aveva visto giusto il sintomo, sbagliato il meccanismo: lo correggo qui, come si deve. Suite rimisurata: 5.610 prove, 0 rosse.
+5 settembre, mattina presto — il server è andato giù per la fame di memoria e Marco l'ha riavviato: SSH torna alle 07:20, 8 minuti di uptime, swap a 0/4096 MB (era bloccato al 99,7% da oltre due giorni). La diagnosi di stanotte si conferma: non era spento, era impallato — la porta 22 rispondeva "connessione rifiutata" (non "timeout") con la scheda di rete ancora visibile sulla rete, il segno tipico di un processo che non risponde più piuttosto che di una macchina spenta. Dopo il riavvio: RAM disponibile 11 GB, carico 0,02. Nessuna build lanciata finché non si vede come si comporta sotto carico vero.
+
+Le 11 ricevute che Marco ha incollato (152, 153, 154, 155, 156, 157, 158, 159, 160, 161, 163) sono state verificate sul ponte appena la macchina è tornata su — rami, commit e catene, non il racconto. Tutte e 11 ESISTONO davvero su origin (git ls-remote --heads, non dedotto da git branch -r locale, che per un difetto di configurazione del fetch restava vuoto pur avendo scaricato gli oggetti giusti), con commit reali e diff plausibili — nessun ramo vuoto, nessun messaggio senza codice dietro. Nessuna delle 11 è fusa: origin/main è rimasto fermo a 039b2b50 per tutta la notte, da prima ancora del crash del server.
+
+La catena della voce 10 (rule 0.10) regge alla misura. 153 (20439576) nasce davvero da 148 (dba23525) — confermato con merge-base --is-ancestor, non dal nome — e 159 (f8065232) nasce davvero da 153. Né 148 né 153 sono dentro main: la catena è intatta e nell'ordine giusto, tre rami in fila che aspettano di fondersi in sequenza, non alla rinfusa. Unica stonatura tecnica, minore: il ramo claude/148-rotte-delle-versioni non esiste più su origin (sparito dall'elenco di 63 rami claude/*) — il suo commit sopravvive solo perché 153 lo tiene in vita come antenato. Se quel ramo va perso per un motivo qualunque prima che 153 si fonda, il lavoro della 148 sparisce con lui: vale la pena chiedere a chi l'ha scritto di ripubblicare il ramo, non solo il commit.
+
+Dettaglio misurato dei singoli rami — file toccati e messaggio, non il contenuto riga per riga: 152 rate-limit condiviso, 16 file +249/-64. 153 freno per utente, 10 file +312. 156 cancelli-figlio (voce 10/residuo 126), 5 file +90. 157 validazione dei corpi, 6 file +398/-22. 160 le due controprove PGlite del 127, 1 file +168. 159 rifiuto server per gli oggetti Pro (voce 293), 3 file +335 — nato sopra 153, quindi non fondibile prima che 153 lo sia. 154 e 155, prime prove sulle rotte utente/admin senza nessuna, 6 file +501 e 7 file +619. 158 censimento variabili d'ambiente e cancello anti-divergenza, 3 file +299. 161 il segno Pro (la gemma, sostituisce le corone) arriva in due commit — il secondo è una correzione onesta del primo, scritta dallo stesso esecutore («il cricchetto becca anche la corona senza import»): 45 file +237/-94 in tutto. 163 la scheda Video del pannello Media, 3 file +113/-20.
+
+Una cosa che non torna e che non decido da solo: chi ha davvero in mano 161 e 163. Il registro qui sotto assegnava 161 a Gemello 1 e 163 a Cline; le ricevute incollate stasera li presentano insieme al blocco di Gemello 2. L'autore dei commit (MarcoDeliaBot) è lo stesso per tutti e non distingue chi ha scritto cosa — non è una prova di chi ha lavorato. Non ho un modo misurabile per risolverlo da qui: lo segnalo invece di indovinare.
+
+Non misurato stasera (lo dico perché il criterio è misurare, non raccontare): il contenuto dei diff riga per riga, l'esito reale dei test che le ricevute dichiarano verdi, e se gli altri 51 rami claude/* più vecchi elencati da ls-remote sono macerie o lavoro vivo. Quello che ho misurato è solo: il ramo esiste, il commit esiste, la dimensione del diff è plausibile, la catena dichiarata è vera.
+5 settembre, poco dopo — ZCode ha fuso tutto: main è avanzato a d3ee8ba7 (156 file, +6.180/-233 righe). Gate: tsc 0, lint 0, unit 5749/0 rosse, i18n 0 difetti. Un solo commit di fusione (d3ee8ba7) più 18 commit singoli: dentro ci sono le 11 lettere appena verificate stanotte (152, 153, 154, 155, 156, 157, 158, 159, 160, 161, 163 — con 148 incluso come antenato di 153) e i 7 rami di Gemello 1 rimasti «consegnati ma non fusi» dal giro precedente (133, 134, 135, 137, 138, 139, 143). Confermato con merge-base --is-ancestor su tutti e 12 gli sha del primo gruppo: dentro, tutti. 140 resta fuori, come deve: aspetta ancora il verdetto sui +242 B dichiarati.
+
+Il messaggio di fusione di ZCode è onesto sui dettagli che contano: conflitti solo sui dizionari, risolti tenendo tutto più igiene di virgole e due doppioni; due prove rese indipendenti dai fine-riga (CRLF su checkout Windows le faceva rosse per configurazione, non per difetto — non toccava il codice). Ho ricontrollato tre cose a campione invece di fidarmi del racconto: grid-guides.ts ha oggi zero «as any» (143 l'ha davvero ripulito); ai.ts resta l'unico file su tutta l'API che chiama ancora il rate-limit vecchio (residuo minimo, coperto dalla lettera 166 qui sotto); il ramo claude/145-bis-badge-pro (la mia stessa lettera di ieri notte) risulta scritto e consegnato — e2a33a63, 5/9 07:55 — ma NON ancora fuso.
+
+Ho tolto dal registro le tre righe che stanotte avevo aggiunto per 154/155, 158 e 163: erano lì perché non ancora fuse, e ora lo sono — la regola resta «le righe si tolgono solo alla fusione». Aggiornate anche le voci 10, 293, 42 e la riga della gemma con quello che risulta davvero fuso oggi.
+28 lettere nuove, misurate stanotte e pronte — non ancora in mano a nessuno. Su tuo ordine: 14 per Gemello 1, 14 per Gemello 2 (glm 5.3), consegnate come file, non committate su main (stesso vincolo prudenziale della 145-bis, in attesa di chiarire il meccanismo dell'auto-deploy Vercel). Undici sono lettere di costruzione vera, misurate sui file reali di stanotte; le altre diciassette sono tranche 0 — misura più proposta scritta, zero codice di funzione — per le voci del registro troppo vaghe per un territorio chiuso onesto: è il modo di far avanzare quelle voci senza indovinare un disegno che non è stato deciso.
+
+Gemello 1 — 167 (bug: guardia del sink in navbar.tsx, voce 792) · 169 (conteggio chiavi i18n mancanti per lingua, voce 40) · 171 (collaudo Salva/riapri cloud, voce 120) · 172 (misura test lunghi + community autenticata, voce 122) · 173 (misura routing per lingua, voci 73+183) · 177 (Reel automatici, t0, voce 4) · 178 (timeline multi-traccia, t0, voce 91) · 179 (hero AI, t0, voce 12) · 180 (modelli hero professionali, t0, voce 15) · 181 (registro generazioni + admin, t0, voce 117) · 182 (ingresso unico AI, t0, voce 61) · 183 (residui voce 144, t0) · 184 (cm/DPI, t0, voce 288) · 185 (sezione App, t0, voce 255).
+
+Gemello 2 — 166 (ai.ts: ultimo limiter vecchio + collega il tetto, voci 10+93) · 168 (bug: costanti cache in social.ts, voce 2106) · 170 (fumo senza browser, voce 68) · 174 (collaudo Planner post-migrazione, voce 119) · 175 (collaudo font Unicode/KDP, voce 121) · 176 (misura calendario + fonti Pro, voce 123) · 186 (modelli ogni giorno, t0, voce 33) · 187 (contatti crea/cerca, t0, voce 36) · 188 (feed non-popolarità, t0, voce 38) · 189 (Google Drive, t0 — solo l'elenco di cosa serve da te, voce 109) · 190 (verdetto sulla provenienza Planner, t0, voce 127) · 191 (gallery prompt privata, t0, voce 129) · 192 (backoff ZeroGPU, t0, voce 258) · 193 (anima una foto, t0, voce 22).
+
+Non misurato: se glm 5.3 (il modello dichiarato per entrambi i Gemelli d'ora in poi) ha le stesse capacità con cui ho tarato il livello di dettaglio delle lettere finora — le ho scritte con lo stesso rigore di sempre, nessuna scorciatoia presa per il cambio di modello.
+5 settembre mattina — verificate 5 consegne: main è avanzato ancora, a a86506fe (145-bis e 146-bis fuse). 146-bis (eccezione CSP per l'embed, la lettera nata dall'arresto di ieri notte sulla 146 mai partita): fusa, e ho riverificato IO STESSO — non solo il racconto della ricevuta — che next.config.mjs su main porta davvero la regola generale PRIMA e l'eccezione embed DOPO (righe 148-149): la semantica «ultima vince per chiave» di Next, misurata dall'esecutore, è quella vera. 145-bis risulta fusa nello stesso giro (non lo sapevo ancora ieri sera): la voce 293 è ora completa.
+
+Lotto 1 di Gemello 1 (167, 169, 171, 172 — esattamente il lotto che ti avevo indicato): tutte e quattro verificate sul ponte, rami reali su origin, diff-stat combacia byte per byte con le ricevute. 167 non ha portato nessun ramo: il difetto che doveva chiudere era già risolto in main da stanotte (commit 7862317a, incarico 33) — confermato, nessuna azione persa. 169, 171, 172 consegnate e ferme in rami non fusi, pronte per ZCode.
+
+Un errore trovato nella ricevuta della 169, per onestà (chi consegna racconta, io misuro): la lettera dichiara «stickers.licenze manca del tutto in ar, be, bg, ca, cs» — ho controllato la chiave esatta nei file veri del ramo: è falso, la chiave c'è ed è tradotta in tutte e 35 le lingue, comprese quelle 5. Lo script che conta le chiavi mancanti (122 righe, l'ho letto) funziona ed è onesto sul totale; l'errore è solo nell'interpretazione a parole di UNA delle scoperte. La vera quinta chiave mancante in quelle 5 lingue resta da identificare — non l'ho indovinata al posto dell'esecutore.
+
+Misurando quella riga ho trovato una cosa che la ricevuta non segnalava: le 4 chiavi di accessibilità incollate su una riga sola (il difetto che le rende invisibili ai cancelli, questo sì confermato in tutti i dizionari controllati) non sono solo "invisibili" — in italiano, tedesco, francese, spagnolo e ceco (i 5 che ho controllato) il loro VALORE è il testo inglese non tradotto ("Increase font size", "Pause"...). Nuova riga qui sotto.
+5 settembre, poco dopo — verificate anche 145-bis e il Lotto 1 di Gemello 2 (166, 168, 170, 174): tutto confermato. 145-bis (il badge Pro, già sapevo fosse fusa in a86506fe): ora verificata per intero — ramo reale, diff-stat esatto (38 file, +187: floating-toolbar.tsx +22, 36 dizionari +1 riga ciascuno, prova nuova +129).
+
+Lotto 1 di Gemello 2 (166, 168, 170, 174 — esattamente il lotto indicato): tutte verificate, rami reali, diff-stat combacia byte per byte. 166 (ai.ts): ricontrollato IO STESSO il codice prima/dopo — su d3ee8ba7 c'erano davvero solo 4 chiamate a tettoGlobaleRaggiunto(, su 9055a85b ce ne sono 10: la premessa "4 già col tetto, 6 nuovi sulle rotte openrouter" è vera, misurata riga per riga. 174: la fixture planner-legacy-v0.json esiste davvero con expectedPages: {compact:91, daily:456}, il test la usa per davvero.
+
+168 (chiusa a zero codice: "la cura c'è già"): confermato — social.ts su main importa già TAG_META_DESIGN/TAG_OG_DESIGN, zero letterali a mano, il vecchio percorso citato dalla lettera non esiste più. Un dettaglio minore corretto: la ricevuta data la cura "inizio agosto", il commit (2217a458) è del 1° settembre — non cambia l'esito, solo la data.
+
+Con questo si chiudono i Lotti 1 di entrambi i Gemelli (167+169+171+172 e 166+168+170+174): quando vuoi, i Lotti 2 sono pronti nell'ordine già dato (173,177,178,179 per G1 · 175,176,186,187 per G2).
+5 settembre, più tardi — main è avanzato DA SOLO oltre le mie verifiche (ora 1f3daf37), e conferma tutto: Lotti 1 di entrambi i Gemelli FUSI per davvero, bug a11y CHIUSO, e Lotto 2 di Gemello 1 (173, 177, 178, 179) verificato pulito. Senza che nessuno scrivesse l'ordine, ZCode si è mosso: a3efc7af ha fuso 169+171+172+140 (il bug a11y della scheda dichiarato CHIUSO nel messaggio di commit), poi 1f3daf37 ha fuso il Lotto 1 di Gemello 2 (166, 170, 174 — la 168 non serviva, cura già in main dal 1/9). Ho verificato IO STESSO, non mi sono fidato del messaggio: le 4 chiavi di accessibilità in it.ts/de.ts/fr.ts/es.ts/cs.ts sono adesso su righe separate e tradotte per davvero (es. it: «Aumenta la dimensione del testo», «Riduci la dimensione del testo», «Pausa», «Riproduci») — tolta dal registro, non è più un cantiere aperto.
+
+Lotto 2 di Gemello 1 (173, 177, 178, 179 — tutte tranche 0, misura/proposta, zero codice): tutte verificate. Diff-stat esatto su ognuna, un file solo, nessun tocco a src/: 173 +132, 177 +112, 178 +120, 179 +99. Poi le pretese misurate una per una: la 173 aveva ragione su tutto — [locale] ha davvero una pagina sola, integrations e integrazioni coesistono, la home usa redirect() — e il conteggio delle 37 lingue in LANDING_LOCALES l'ho ricontato a mano coi codici unici: 37 esatte. La 177 aveva ragione: src/features/video/ sono davvero 19 file, fal-client.ts chiama SOLO due modelli (fill e sam2, nessun video), la 149 (voce narrante) resta fuori da main come dichiarato. La 178 aveva ragione sulla scoperta più interessante: audioTracks è già nel tipo VideoProject (opzionale, con la nota «voce 160» scritta nel codice stesso). La 179 aveva ragione sui prezzi: OUTPAINTING-SCELTA.md dice davvero $0,04/immagine per FLUX Fill via Replicate e ~$0,15 per Ideogram, fonti citate. Nessuna pretesa smentita questo giro.
+
+Quando vuoi, i Lotti 2 dell'altro Gemello sono pronti nello stesso ordine: 175, 176, 186, 187 per Gemello 2.
+5 settembre, sera — avevi ragione: ero rimasto indietro. Riallineato al ponte vero (main ora 262a200c, 25 commit più avanti dell'ultimo che avevo misurato), e ho trovato una cosa che nessuna ricevuta mi aveva detto: da ieri sera lavora un SECONDO cervello. Dettaglio e domanda nella decisione qui sopra. In breve cosa è successo sul ponte, misurato ora: fusi anche i Lotti 2 di entrambi i Gemelli (173+177+178+179 e 175+176+186+187), la voce 144 è chiusa per intero (i cinque commit A-F sono in main, confermato), e la voce 36 era segnata «mai iniziata» per errore — è in produzione dal 13/8 (richiesta_contatto, 14 prove), residuo vero solo la segnalabilità dei messaggi. Due lettere nuove che non ho scritto io: la 194 (il migratore canonico, tranche 0+1, al nuovo esecutore ChatGPT Astra) e la 195 (bug urgente: le anteprime delle cornici a lettera sono quasi invisibili — tratto sotto il pixel e un doppio offset nel velo di sfondo — passata avanti a tutto il resto per Gemello 1).
+
+Chi ha scritto tutto questo: docs/PROMPT-CERVELLO-CANTIERE-RIPARTENZA.md, un secondo cervello che ZCode ha istruito da solo il 4/9 sera perché mi credeva saturo. Da allora tiene docs/SCHEDA-CANTIERE.md nel repository (non in una chat, apposta) e ha già verificato sul ponte, con lo stesso metodo mio, sette delle lettere che stavo verificando anch'io (180, 181, 183, 175, 176, 186, 187) — stessi numeri, nessun conflitto, solo lavoro doppio. Non ho deciso nulla da solo: la domanda su come proseguire è nella tabella delle decisioni, in cima.
+
+Voci 15, 117, 121, 123, 33 hanno anche loro un aggiornamento misurato dal secondo cervello (categoria «hero» inesistente nel catalogo, registro generazioni che aspetta il migratore, KDP torna al byte, cancello Pro del calendario già c'era, tre vie sul tavolo per i modelli del giorno) — dettaglio completo in docs/SCHEDA-CANTIERE.md su main, non ripetuto qui riga per riga per non duplicare un documento che ora vive già nel repository.
+5 settembre, tardo pomeriggio — nuovo giro consegnato: Lotto 3 di Gemello 1 fuso, e nel frattempo la build di produzione è stata ROSSA per un'ora abbondante. Aggiornato, nulla ancora da verificare: 196 e 197 sono appena entrate in lavorazione. Fusi 182 (ingresso AI, t0 — nove porte fuori dal pannello, proposta di modulo unico), 184 (cm/DPI, t0 — scoperta la voce 288: non esisteva in NESSUN registro di main, solo nella scheda del cervello 1: ora ha una riga vera) e 185 (sezione App, t0). Gemello 1 ha finito i lotti 1-3: gli restano la 132 (in attesa del tuo via sul disegno) e la 195.
+
+Incidente vero, già in cura: dalle 14:10 ogni push su main costruiva rosso su Vercel (13 di fila) — RIGHE_MASSIME esportata da src/app/admin/generazioni/page.tsx (lettera 181) non è un export che Next ammette in una pagina, e solo next build lo vede: typecheck e lint erano verdi lo stesso. Lettera 196 scritta per la cura (una parola da togliere) più un cancello nuovo che scandisce tutte le page.tsx/layout.tsx per export non ammessi, cosi' non ricapita. Lezione che adotto anche nelle mie verifiche: da ora, quando un ramo tocca un file di rotta Next (page/layout/route), controllo anche gli export ammessi — non solo sha, diff e cancelli generici.
+
+197 (in lavorazione): use-editor.ts è a 2.168 righe contro un tetto di 2.154 — decimo split di una serie che tiene il file sotto controllo dal 30/8. Tu hai ordinato: prima la 197, poi SOLO il commit 2 della 196 (il cancello nuovo; la cura a una parola è già passata da un'altra strada). Nessuna ricevuta ancora: verifico appena arrivano.
+5 settembre, notte — main a 939586dd (18 commit oltre l'ultimo misurato): il migratore canonico (194) è dentro per intero, il cancello sugli export delle pagine è chiuso, e ho scoperto un intero sistema di misura oggettiva che non conoscevo — criteri/voce-N.mjs e docs/TABELLONE.md. Le 28 lettere che avevi ordinato (300-327, pacchetto unico, non a lotti come da tuo ordine) sono scritte su quella base e consegnate. 194 (Astra): T0+T1 fusi, e ZCode ha applicato i suoi «tre atti» nello stesso giro — npm run db:migra lanciato, il rito di pubblicazione patchato (scripts/migra-db.mjs ora ci vive dentro per davvero, righe 315 e 321 di immaginia-publish), e le decisioni in docs/migratore-194/DECISO-ZCODE.md. Due cure entrate nello stesso giro: l'export RIGHE_MASSIME tolto da page.tsx (l'incidente di produzione, chiuso), e use-editor.ts tornato sotto tetto (2168→2149) con un'estrazione DIVERSA da quella che la lettera 197 propone. 197 resta valida: il cancello è verde ma con soli 5 righe di margine, e il decimo split che 197 chiede (Raggruppa/separa/Blocca) è, testuale dal commit di ZCode, «il durevole».
+
+196: il commit 2 (il cancello sugli export, quello che avevo lasciato a Gemello 1) l'ha scritto ZCode stesso (939586dd) fondendo il ramo del cervello. Se il ramo claude/196-build-rossa-pagina-admin ha lavoro reale di Gemello 1 sopra, verificalo prima di scartarlo: rischio di doppio lavoro sullo stesso cancello.
+
+La scoperta più utile di stanotte: criteri/ e docs/TABELLONE.md. Oltre 100 voci del registro hanno un file criteri/voce-N.mjs che le verifica A MACCHINA (non a racconto): legge i file veri, cerca funzioni/importatori esatti, dice rosso o verde con una prova testuale. scripts/tabellone-criteri.mjs li lancia tutti e scrive docs/TABELLONE.md (ultimo aggiornamento sul repo: 25/8 — undici giorni fa, quindi alcune righe rosse lì dentro sono già state chiuse da allora, verificalo sempre prima di fidartene). Ho usato questo sistema, non solo il mio registro, per scegliere le 28 voci nuove: known-clean, misurate, senza sovrapposizioni con la coda di ZCode, con cervello-2, o con rami già in mano. Quattro di queste (148, 149, 150, 151, più 152/153/155/156 nello stesso stile) hanno un nucleo tecnico GIÀ SCRITTO da tempo (170-305 righe ciascuno) che nessuna interfaccia monta — non è lavoro da inventare, è lavoro da collegare, con una nota di ZCode del 25/8 che lo dice esplicitamente: «il 25/8 quattro nuclei puri esistevano e nessuna interfaccia li montava».
+
+Le 28 lettere (300-327, 14+14): elenco completo e criteri di esclusione in INDICE.md nel pacchetto consegnato. Come ordinato, non le ho divise in lotti né ho scritto un documento di sequenza: sono un pacchetto unico, le passi in coda tu come preferisci. Escluse di proposito: tutta la coda dichiarata di ZCode e di cervello-2, le voci con lavoro reale non fuso sui rami 147/149/150/151, le voci ferme su una tua decisione (26, 33, 15, 288, 92, 100-102, 128, 135, 161, la corona PSD), e le voci già toccate dal giro di lettere 166-197. Due segnalazioni fuori dalle 28 nell'indice: un bug piccolo e preciso sulla voce 185 (video importato, `scaleToWidth`/`scaleToHeight` in conflitto) che non ho vestito da lettera militare per non spendere uno slot su un fix da minuti, e un dubbio sulla voce 10 (il criterio vuole uno store DISTRIBUITO, redis/upstash — il mio registro la considerava quasi chiusa con Postgres, da rimisurare).
+
+Segnale 24 di cervello-2 (letto sulla sua scheda, non deciso da me): ha proposto lui stesso una via sui due cervelli — «ognuno le proprie lettere, scheda nel repo condivisa, i registri li dice Marco». È una proposta, non una decisione: resta nella tabella qui sopra, aggiornata con questo testo.
+
+Corretta anche la voce 36 nella tabella qui sotto: era segnata «mai iniziata», è in produzione dal 13/8 — vedi la riga.
+Le due rosse di main, per nome
+652b524c (2/9) · 5.403 prove · 5.401 verdi · 0 cancelled — non rimisurate stasera: la suite intera vuole una macchina con lo swap sotto l'80%
+Le quattro rosse della voce 256/281 sono sparite davvero: la fusione del ramo gemello/281-prova-trascrizione ha funzionato e il conteggio dice 0 cancelled. Ne restano due, e per ognuna ho misurato la causa fino al file e alla riga — mai leggendo # fail, che su node --test conta come cancelled una prova uccisa dal ciclo (regola 23, voce 285).
+
+792
+⚠️ nei sink diretti la guardia precede il sink, nella stessa funzione
+tests/demo-inventario-sink.test.ts:325 — due sink non classificati in navbar.tsx: localStorage.setItem("immaginia.export.pdf", …) e la lettura gemella. Entrati con 6aec8f65 (voce 19, pezzo 4); NON c'erano a bcc092a5. → incarico 33
+rosso
+1-2 h
+2106
+i nomi delle cache combaciano con quelli delle letture pubbliche
+tests/ritiro-cache-272.test.ts:27 — falso allarme con un'incrinatura vera sotto: la pagina e l'og-image importano TAG_META_DESIGN/TAG_OG_DESIGN (valori giusti), ma social.ts:414-415 scrive ancora le stringhe a mano. La promessa «ritiro → sparisce dalle cache» regge per fortuna, non per costruzione. → incarico 30, poi 34
+rosso
+1 h
+Decisioni che aspettano te
+24 · 14 risolte, 10 aperte
+Ordinate per quanto costa rimandarle. Le risolte restano visibili coi ✓ verdi, per memoria: il registro non deve mai dimenticare di averle chiuse.
+
+CRON_SECRET su Vercel: senza, il cestino non si svuota mai
+⟦DECISO IL 4/9 notte: confermato, c'è già ed è verificato — ZCode riporta prova dal vivo (401 senza token = cancello chiuso). Chiusa.⟧ ZCode ha chiuso la 79 nel registro (4/9) e ti ha scritto i passi. La voce è costruita da un mese: cron notturno alle 4:00 su /api/cron/cestino, fail-closed. Se CRON_SECRET non è nell'ambiente Vercel, ogni notte trova la porta chiusa (503) e i progetti nel cestino restano per sempre.
+✓ C'è già, verificato
+Beta chiusa sul Linux (b9b6121b), ma su Vercel BETA_OPEN_ACCESS=false lo devi mettere tu
+⟦DECISO IL 4/9 notte: fatto — Marco conferma di averla impostata su Vercel stanotte stessa, con un collaudo dal vivo promesso dopo la prossima pubblicazione.⟧ ZCode ha eseguito l'ordine del 2/9 nel repo e in .env.example; la produzione legge le variabili di Vercel, non il file.
+✓ Fatto adesso
+Il budget byte della voce 19 — un ramo è stato fuso contro la condizione del suo autore
+⟦DECISO IL 4/9 notte: accettati i byte, la funzione vale. Regola nuova permanente di Marco: ogni futuro rialzo di tetto aspetta la voce 292 (governance dei tetti) prima di essere concesso.⟧ Il commit 6aec8f65 porta scritto: «+1.987 B raw / +247 B gzip sull'apertura editor, tetti già sfondati — il ramo si FERMA QUI e non si fonde: la decisione sui byte è di Marco/ZCode». È stato fuso lo stesso, e ha portato la rossa 792.
+✓ Accetto i byte — i rialzi futuri aspettano la voce 292
+Chi possiede i registri (ROADMAP/STATO/DOVE-SIAMO): io o ZCode?
+⟦DECISO IL 4/9 notte: registri di ZCode, io li leggo e cito soltanto — coerente con la lettera di successione.⟧ In pratica non li ho mai toccati (solo letti), quindi non cambia nulla nel fatto; decide come lavoro da qui in avanti.
+✓ Registri di ZCode, io li leggo e basta
+Le lettere d'incarico: le committo su main come docs/PROMPT-*.md (come dice ZCode) o restano fuori banda come ora?
+⟦DECISO IL 4/9 notte: passo al metodo di ZCode — le lettere diventano docs/PROMPT-*.md committati su main. Vincolo di Marco: vale SOLO per i documenti, mai per il codice — quello resta proibito a me come sempre.⟧ La stessa lettera dice che anche le lettere sono «file in docs/ spinti su main, con commit proprio».
+✓ Metodo di ZCode, solo documenti — mai codice
+La 142 e quasi tutta la coda di Gemello 2 (147-160) restano fuori dalle liste nuove di ZCode: le riprendo io con lettere apposta?
+⟦DECISO IL 4/9 notte: si riprende quel che conta, con lettere mirate — non l'intera coda. Mappa di Marco: 147 sotto la voce 39 (già lì) · 149 sotto la voce 257 (già lì) · 152-tranche-1 e 153 dopo il migratore canonico · 160 riempie il vuoto delle controprove Postgres · 141 resta bloccata com'è (corretto, non è un arresto) · 142 (la lettera mai presa) si archivia.⟧
+✓ Riprendi quel che conta, archivia la 142
+Il worktree 152-rate-limit-t1 (rate limit condiviso via DB) ha lavoro reale non committato: lo confermi come la vera casa del file trovato nella 143?
+⟦DECISO IL 4/9 notte: confermato, 152 è la vera casa — il primo file è già fuori dalla 143. Misurando meglio, la contaminazione era più grande (14 rotte API in più, stessa causa): nuova decisione qui sotto, perché la scala è cambiata rispetto a quello che avevi confermato qui.⟧ La 152 stessa risulta già committata (f6bea193, un commit sopra main).
+✓ Confermato — vedi la nuova decisione sulle altre 14 rotte
+La contaminazione della 143 è più grande del previsto: 14 rotte API, non 1 file solo — le ripulisco tutte?
+⟦RISOLTO IL 5/9 mattina: ripulita, su tuo ordine esplicito. Confermata la classificazione misurata: 7 file identici byte per byte a f6bea193 (152), 7 bozza intermedia della stessa lettera, superata. Trovato ANCHE un 15° file nello stesso controllo, mai nella misura originale: src/lib/rate-limit-condiviso.ts cancellato senza commit nello stesso worktree — stessa firma di contaminazione (143 non lo tocca in nessun suo commit; il file esiste in HEAD del ramo e su origin/main). Segnalato qui perché non era nel conteggio che avevi approvato. Metodo usato: git stash push -u sui 15 path esatti (reversibile con stash pop — non un checkout distruttivo). Verificato dopo: git status pulito su quei path, rate-limit-condiviso.ts tornato sul disco. I commit reali della 143 (3a73a63f) non toccati.⟧
+✓ Ripulita — 15 file (14 approvati + 1 trovato in corsa), reversibile via stash
+11 lettere in più (152-160, 161, 163) sono verificate, reali e ferme in rami non fusi: chi le fonde, e quando?
+⟦RISOLTO IL 5/9 mattina: ZCode le ha fuse tutte (d3ee8ba7), insieme ai 7 rami rimasti di Gemello 1 (133,134,135,137,138,139,143). Confermato con merge-base su tutti e 12 gli sha (le 11 più la 148): exit=0, dentro main. Gate: tsc 0, lint 0, unit 5749/0 rosse. Nessuno ha dovuto scrivere l'ordine: ZCode si è mosso da sé appena la macchina è tornata su.⟧
+✓ Fuse da ZCode, gate verde
+Il commit ba1cf00e di ZCode è probabilmente in torto sulla propria regola dei tetti (il raw non è nominato nella riga tetto:): chi lo sistema?
+⟦DECISO E CONFERMATO IL 4/9 notte: ZCode l'ha già sistemata da sé, commit 0d29199d — non era il raw non nominato, era la prova che leggeva la riga sbagliata del messaggio. Suite verde: 5.610 prove, 0 rosse. Il Cantiere aveva visto giusto il sintomo, sbagliato il meccanismo.⟧
+✓ Già sistemata da ZCode (0d29199d), suite verde
+Trova-e-sostituisci (lettera 140): consegnata con un rosso dichiarato sul tetto raw (+242 B) — dieta o alzo il tetto?
+⟦DECISO IL 5/9: accettati i 242 B, la funzione vale — nessun tetto alzato in codice, solo un'eccezione accettata su questo ramo. claude/140-trova-sostituisci (8151bb06) è libero di fondere alla prossima passata di ZCode.⟧
+✓ Accettato, pronto a fondere
+Voce 293, il badge «elemento bloccato» (lettera 145): niente punto d'aggancio finché non torna la chiave i18n — che si fa?
+⟦DECISO IL 4/9 notte: una lettera sola che rimette sia la chiave i18n sia il badge visuale, in coda a Gemello 1 dopo la voce 132.⟧ Confermato: pro.elementoBloccato non esiste in nessun file di src/, rimossa apposta da ZCode il 4/9 («torna con la tranche 1 e la sua UI»). Il vincolo (applicaVincoliPro) c'è già; manca solo la chiave e l'etichetta.
+✓ Lettera combinata (chiave + badge), dopo la voce 132
+Voce embed (146-bis): eccezione CSP per l'iframe più l'esportazione di leggiDesign — le due cose insieme o separate?
+Confermato stanotte sui file veri: leggiDesign è locale alla pagina (riga 24, non esportata), frame-ancestors e X-Frame-Options vivono in next.config.mjs (righe 23 e 51). Toccare la sicurezza sito-wide per un solo embed è una scelta di disegno, non solo di codice.
+Le due cose in una lettera sola
+Prima l'export di leggiDesign, la CSP dopo con calma
+Valuto rischio CSP prima di scrivere la lettera
+Voce tour (lettera 136): il tour di benvenuto esiste già sotto un'altra struttura — lo estendo o lascio stare?
+Arresto corretto: la 136 chiedeva di costruire un tour che in realtà c'è già, solo organizzato diversamente da come la lettera lo descriveva. Prima di scrivere una lettera nuova serve sapere se vuoi estenderlo o se il tour attuale ti basta.
+Estendilo: scrivimi la lettera nuova
+Basta così com'è, chiudi la voce
+Fammi vedere il tour attuale prima di decidere
+Voce 6 — il 131 ha portato Control+Z e le scorciatoie (fuso 177a3e2e): resta fuori solo lo zoom animato
+Il commit 10f5895d diceva «la voce 6 si chiude — ritaglio e keyframe provati in browser» lasciando fuori Control+Z e lo zoom animato. Il 131 (Gemello 2) ha collegato Ctrl+Z/Y, Spazio e le frecce a 1/30 s, 5/5 con controprova, ed e' in main dal 4/9. Lo zoom animato resta un limite dichiarato: il registro la tiene aperta finche' non decidi.
+Chiudila coi limiti scritti (lo zoom animato diventa una voce sua)
+Tienila aperta finché non c'è lo zoom animato
+Vercel: il credito da $20 è finito oggi, due settimane prima del previsto
+Fluid Active CPU ha bruciato 39 ore ($5,07) e a fine agosto i picchi erano $3,7–4,3 al giorno. O si misura chi consuma e si taglia, o il mese prossimo si paga di più senza sapere per cosa. ChatGPT ha già la voce in mano dal 31/8.
+Ti scrivo il prompt per ChatGPT
+Alzo il piano e ci penso dopo
+Prima voglio i numeri per rotta
+Il programma sconti si può incassare più volte
+I mesi maturati non vengono mai segnati come spesi: disdici, ti riabboni, riscuoti lo stesso saldo. Oggi non costa niente perché i pagamenti sono spenti — ma è una falla che va chiusa PRIMA di accenderli, non dopo.
+Chiudila prima di riaccendere i pagamenti
+Rimanda, i pagamenti restano spenti
+Voce 254 — Espandi immagine è in main con FLUX Fill: da vedere dal vivo contando i crediti
+La scelta fra le tre candidate l'ha fatta il merge di ChatGPT: FLUX Fill via fal. È Pro, 5 al minuto, nessun tetto giornaliero (7.200 al giorno per un Pro). Nessuno l'ha ancora usata in produzione.
+La provo io su un progetto mio
+Preparami i passi e la sonda che conta i crediti
+Rimando
+Voci 191 / 192 / 228 — il codice c'è, manca il tuo gesto sul vivo
+Miniature e semina: consegnati codice, immagini e banco di prova. La sonda sul vivo dava 28 rotte su 56 tutte a 422. È lavoro finito che non vale niente finché non lo tocchi in produzione.
+Lo facciamo insieme adesso
+Preparami i passi esatti e lo faccio io
+La partita IVA sta solo su /termini e /privacy
+Metterla nel piè di pagina significa toccare il telaio di tutte le pagine pubbliche. È una scelta tua perché il rischio non è tecnico: è che un ritocco al telaio faccia scattare i cancelli di contrasto e di peso su venti pagine insieme.
+Mettila nel footer
+Lascia dov'è
+Voce 26 — prezzi per mercato: chi decide i numeri
+La decisione del 17/8 diceva: pannello Admin con prezzi per nazione, default 9,99 $, poi li tocchi tu a mano. Il pannello non è ancora costruito e la voce è ferma in coda.
+Costruisci il pannello, i numeri li metto io
+Rimanda: prima il mercato, poi i prezzi
+Voce 54 — il nome: immagin.ai non è disponibile
+⟦DECISO IL 5/9: si tiene Immaginia, si registra il marchio. Voce 53 (ricerca legale sul marchio) resta ferma in coda: serve un consulente marchi, un gesto esterno che nessun esecutore può fare da solo.⟧
+✓ Immaginia resta — marchio da avviare (voce 53, serve consulente esterno)
+La corona del PSD: il cancello vive nel browser, come per ogni saver — vuoi anche il rifiuto del server?
+Il 106 (fuso ba1cf00e) ha reso vera la corona: un free che clicca «File di Photoshop» vede l'invito all'upgrade e non scarica, e2e con controprova. Ma il PSD, come l'SVG e tutti gli altri formati, si costruisce NEL browser (ag-psd, canvas.toSVG): non esiste una rotta server da rifiutare, quindi chi apre gli strumenti sviluppatore puo' aggirare il cancello. Il rifiuto vero vorrebbe l'export lato server (giorni di lavoro, e costa CPU Vercel a ogni scarico). E' la 290-c.
+Va bene così: il cancello nel browser basta (consigliata)
+Voglio l'export PSD lato server, con quello che costa
+Rimando
+Swap al 98 % da giorni: la regola 0.7 ferma ogni build (Cline e Gemelli) — lo svuoti?
+⟦RISOLTO IL 5/9 mattina: Marco ha riavviato il server. Swap tornato a 0/4096 MB (misurato dopo il riavvio), carico 0,02 — più pulito di un semplice swapoff/swapon. La regola 0.7 non blocca più nessuno.⟧ Misurato 4/9 18:12: swap 4020/4095 MB, RAM disponibile 7,3 GB. Rimisurato stanotte verso mezzanotte: 4082/4095 MB (99,7%), disponibile 6.969 MB — ancora pieno, ancora senza fame vera. Lo tengono pieno servizi vecchi di 4 giorni (serposcope 275 MB, open-design 280, n8n 87, openclaw 59) e un next dev -p 3179 lasciato acceso 6 ore dal worktree del 114 (già fuso). La regola 0.7 (sopra l'80 % non si builda, sopra il 90 % ci si ferma) bloccava il cancello editor-gzip di tutti.
+✓ Risolto dal riavvio del server
+È spuntato un secondo «cervello»: ZCode ha scritto una lettera di ripartenza il 4/9 dicendo che il primo (io) ero «saturo» — che si fa?
+Trovato misurando il ponte, non dichiarato da nessuno: docs/PROMPT-CERVELLO-CANTIERE-RIPARTENZA.md (commit 44c49185, 4/9, autore ZCode) apre così: «Scritta da ZCode il 5/9, dopo la saturazione del primo cervello Claude». Da allora un secondo cervello scrive lettere (194 al nuovo esecutore ChatGPT Astra, 195 un bug urgente a Gemello 1), verifica ricevute sul ponte con lo stesso metodo mio, e tiene docs/SCHEDA-CANTIERE.md — un registro che vive nel repository invece che in una chat, apposta perché «non muore col cervello». Dove i due lavori si sono sovrapposti (180, 181, 183, 175, 176, 186, 187) i risultati combaciano: nessun conflitto nei fatti, solo lavoro fatto due volte. Un punto però non torna: la lettera di ZCode dice al secondo cervello che ROADMAP.md/STATO.html/DOVE-SIAMO.md «sono di ZCode, non si toccano nemmeno da te» — ma tu il 31/8 avevi detto a me che quei file li scrivo io dopo ogni fusione. O la regola è cambiata senza dirmelo, o ZCode si è preso un ruolo che nessuno gli ha dato: non lo decido da solo. ⟦AGGIORNAMENTO 5/9 notte: cervello-2 ha scritto sulla propria scheda una proposta sua, non mia — «ognuno le proprie lettere, scheda nel repo condivisa, i registri li dice Marco». È un'apertura ragionevole, ma resta una proposta di una delle due parti: la decisione è ancora tua.⟧
+Tieni solo te — chiudo il secondo cervello
+Restano in due, territorio diviso (dimmi tu come)
+Accetto la proposta di cervello-2 (ognuno le lettere, scheda condivisa, registri a tua scelta)
+Passa tutto al secondo: il registro nel repo è più solido
+Prima spiegami meglio cos'ha fatto finora
+Tutti i lavori
+99 righe
+La striscia rossa a sinistra segna i prioritari. I tempi sono stime mie in giornate-agente, non misure: quelli dei lavori in corso valgono di più, perché nascono da lavoro già fatto.
+
+Tipo
+tutti
+difetti
+grafica
+funzioni
+infrastruttura
+commerciale
+Stato
+tutti
+in corso
+parziale
+bloccato
+fuso stasera
+mai iniziato
+Serve
+chiunque
+senza di te
+un tuo gesto
+aiuto esterno
+solo prioritari
+—
+Non si riesce a far nascere un Immaginia funzionante da zero
+⟦125 DENTRO MAIN 177a3e2e (fusione ZCode 4/9): npm run db:nasci esiste. La prova di nascita resta SALTATA finche' non c'e' un DATABASE_URL Neon di prova (il driver e' neon-http): gesto tuo, un database vuoto su Neon⟧ ⟦125 CONSEGNATO PARZIALE — claude/125-nascita-da-zero 0cedf99d, 4 file +247/-1: scripts/nasci-db.mjs + npm run db:nasci (drizzle-kit migrate → runAdminMigrations importata → nove ensure*), rifiuto sulla produzione provato 3/3; la prova di nascita e2e e' scritta ma SALTATA: il banco pg125 non parte (immagini podman assenti) e comunque il driver e' neon-http (parla solo con Neon). Per chiudere serve un DATABASE_URL Neon di prova; verificato dal Cervello su cc519964 il 4/9: sha, file, zero scarti, merge-tree pulita⟧ ⟦LETTERA 125 (Gemello 2): un comando db:nasci che lancia i due migratori in ordine + la prova su Postgres che le colonne ci sono⟧ L incarico 67 (collaudo da utente pagante) su un database FRESCO ha trovato «Modifica gratis» morto — 500 con «column note of relation project does not exist» — e la pubblicazione impossibile perche' manca la colonna handle. MISURATO DA ME, e la diagnosi va corretta: starred, folderId e archived CI SONO in drizzle/0001_security_foundation.sql (13 riscontri); mancano solo da admin-migrations.ts (0 riscontri). Esistono DUE migratori: i file drizzle/ e admin-migrations.ts (2749 righe, raggiunto da admin.ts:51), e il secondo crea apposta certe colonne fuori dallo schema (lo dice admin-auth.ts:134). Quindi NON e' «la produzione e' rotta»: e' che un banco nuovo non nasce migrato se non sai che i migratori sono due. Un esecutore esperto ci ha perso un ora. Serve UN gesto solo che tiri su un ambiente completo, e va scritto
+infrastruttura
+bloccato
+1 DB di prova
+serve un tuo gesto
+—
+Estendere il registro informale al francese e un altra cosa
+La sonda dell incarico 68 sulle 21 lingue non coperte: 240 righe totali, ma il francese da solo ne accende 188. In francese il «vous» E' il registro standard di un interfaccia — non e' una deriva di traduzione come lo era per le slave. Le altre: is 17, da 12, no 10, eu 5, nl 4, sv 2, et 1, ja 1, e undici lingue a zero. Nota onesta dell esecutore: per da/no/sv/is la cortesia si distingue dalla maiuscola, e per fr/nl/et il conteggio include falsi positivi possibili — vanno lette una a una prima di accendere qualunque cancello
+commerciale
+mai iniziato
+1 g
+serve un tuo gesto
+—
+Due disegni bocciati da Marco dal vivo: il francobollo di Elementi (2/9) e la corona Pro (4/9)
+⟦FUSO IL 5/9 mattina (d3ee8ba7): 161 (la gemma al posto delle corone) e' DENTRO main, entrambi i commit (la gemma + l'autocorrezione sul cricchetto JSX). Restano, per come li descriveva questa stessa decisione PRIMA di stanotte: la gemma sul canvas (attribuita qui alla lettera «145» — probabilmente superata dalla 145-bis, che ha preso il numero 145 per il badge Pro: da riverificare, non assunto) e le due corone di Account (attribuite alla 151, mai presa in mano: vedi la coda di Gemello 2). Non correggo da solo queste due attribuzioni piu' vecchie senza rimisurarle.⟧ ⟦5/9 mattina: 161 CONSEGNATA e VERIFICATA sul ponte — ramo claude/161-segno-pro reale su origin, due commit: b3971652 (la gemma al posto delle corone) e 36db5b26, correzione onesta dello stesso esecutore su se stesso («il cricchetto becca anche la corona senza import: si guarda l'uso JSX, non solo l'import»). 45 file +237/-94 in tutto contro main. NON fusa. Chi l'ha davvero scritta e' incerto: il registro la teneva assegnata a Gemello 1, le ricevute di stasera la presentano nel blocco di Gemello 2 — segnalato, non deciso da solo.⟧ ⟦DECISO DA MARCO IL 4/9 SERA: LA GEMMA — icona Gem di lucide, solo contorno, 12/16/20 px, colore oro via token --segno-pro (chiaro e scuro). LETTERA 161 (Gemello 1, A6): un componente solo <SegnoPro> al posto delle 10 corone; la 145 disegna la stessa gemma sul canvas; le due corone di Account le sostituisce la 151⟧ Corona: vista da Marco in produzione il 4/9 (revisione viva ba1cf00e, misurata su /api/health) sulla riga PSD del pannello Scarica: «orribile». Francobollo di Elementi: giudizio del 2/9. Non sono difetti di codice: sono disegno. Valgono come gli altri perche' vengono dall'unica persona che usa Immaginia come la usa un cliente.
+grafica
+mai iniziato
+1 lettera
+senza di te
+—
+I tetti non seguono tutti la stessa regola
+Il tetto RAW dell'apertura editor è congelato dal 9/8, mentre il tetto GZIP dello STESSO pacchetto è stato alzato sei volte seguendo costi accettati. Due tetti che misurano la stessa cosa: uno segue, l'altro no. E il tetto di social.ts è un cricchetto che SCENDE a ogni estrazione — ci sono cascato io, scrivendo 1.094 in un prompt quando il cancello diceva già 1.082. Non è un numero sbagliato: è che non esiste una regola scritta
+infrastruttura
+mai iniziato
+2-4 h
+senza di te
+—
+Il budget byte della voce 19 — decisione mai presa
+Il commit 6aec8f65 porta scritta la condizione d'arresto del suo autore: «+1.987 B raw / +247 B gzip sull'apertura editor, tetti già sfondati — il ramo si FERMA QUI e non si fonde: la decisione sui byte è di Marco/ZCode». Fuso lo stesso. L'incarico 33 prepara i numeri; la scelta è tua
+infrastruttura
+bloccato
+30 min
+serve un tuo gesto
+—
+Le tre impostazioni Vercel mai applicate
+Ignored Build Step su «Only build production» · macchina di build fissata a Standard · limite ai build concorrenti. I minuti di build sono il 68% della bolletta ($14,42 contro 8 centesimi di traffico): sono le anteprime dei rami degli agenti. Sono nel tuo pannello, non sul box. Questa riga assorbe l'indagine «credito da $20 esaurito il 31/8» passata a ChatGPT: la domanda «chi consuma» ha risposta misurata, restano solo i tre gesti
+infrastruttura
+bloccato
+15 min
+serve un tuo gesto
+250
+Livelli Magici V2 — da immagine a livelli modificabili
+⟦4/9 SERA: 119 DENTRO MAIN (177a3e2e) — quota del mese anche su segmenta; segmenta e' Pro dal 4/9 (e3233ce9); il tetto globale del 120 collegato (ba1cf00e). Resta il collaudo dal vivo contando i crediti fal prima e dopo: tuo⟧ ⟦119 CONSEGNATO — claude/119-quota-fal 3833834c, 6 file +285/-3, merge pulita; RICEVUTA NON ANCORA PERVENUTA al Cervello⟧ ⟦4/9: segmenta e' SOLO PRO (e3233ce9, stesso cancello dell'outpaint, misurato: 4 riscontri hasPro) — la cassa ai free e' chiusa; la lettera 119 resta valida per la quota del mese⟧ ⟦LETTERA 119 (Gemello 2, per prima: la quota del mese su segmenta e outpaint, i numeri restano nel tuo Admin) + 120 (tetto globale)⟧ DENTRO MAIN IL 3/9 SENZA PASSARE DAL CANTIERE: ChatGPT (ramo chatgpt/fal-ai-250-254, fuso a a5f226d0) ha collegato fal.ai — 17 file, +1.236 righe: fal-client.ts (131), la rotta segmenta.ts (90) con SAM 2 (fal-ai/sam2/auto-segment), fal-image-layers.ts (110), magic-layers-sidebar.tsx rifatta, tre prove (283 righe), FAL_KEY registrata in ambiente.ts. La pipeline GSAM2→Qwen decisa il 30/8 e' stata scavalcata: la Gemella era ferma sui due gesti, ChatGPT e' passato da fal. ⚠️ IL CANCELLO CHE MANCA, MISURATO: segmenta.ts NON CHIEDE IL PIANO — qualunque utente autenticato, FREE compreso, chiama SAM 2 e paghi tu: l'unico freno e' un rate limit di 10 chiamate al minuto per utente+IP (righe 48-51), cioe' fino a 14.400 al giorno per UN utente. L'outpaint invece E' Pro (hasPro → 403 premium-required, riga 68) e va a 5/min. Il tetto AI di casa (eseguiConTetto) resta scollegato: 2 occorrenze, entrambe la sua definizione — le rotte fal non lo chiamano. DECISIONE TUA, ORA: (a) segmenta solo Pro come l'outpaint (una riga, stessa forma della 68) oppure (b) tetto giornaliero per utente e globale — che e' LA STESSA decisione del tetto AI (voci 93/161) ferma da giorni, e da oggi vale anche per i crediti fal (2,76).
+funzione
+parziale
+collaudo
+serve un tuo gesto
+254
+Espandi immagine: dalla vetrina al vero
+⟦4/9 SERA: 119+120 DENTRO MAIN (177a3e2e, ba1cf00e): quota del mese e tetto globale anche sull'outpaint⟧ ⟦LETTERE 119+120 (Gemello 2): quota del mese e tetto globale anche sull'outpaint⟧ DENTRO MAIN IL 3/9 (stesso merge a5f226d0 di ChatGPT): outpainting con FLUX Fill (fal-ai/flux-pro/v1/fill) — rotta outpaint.ts (113 righe), outpaint-image.ts (124), editor-outpaint.ts (62), ai-sidebar.tsx +130, due prove (181 righe). La scelta fra le tre candidate l'ha fatta il merge: FLUX Fill, via fal, non lo Space gratuito. Cancelli misurati: Pro obbligatorio (hasPro → 403), 5 chiamate/min per utente+IP, body 16 MB. COSA MANCA: nessuno l'ha vista dal vivo — e' una funzione che costa crediti fal a ogni clic, e il tetto GIORNALIERO non c'e' (5/min = 7.200 espansioni al giorno per un Pro). Da collaudare sul vivo con un progetto tuo, contando i crediti prima e dopo.
+funzione
+parziale
+collaudo
+serve un tuo gesto
+248
+Condivisione: solo vista o editabile, lo decide chi condivide
+⟦4/9 SERA: la 293 ha la tranche 0 in main (114); il rifiuto del server e' la LETTERA 159 (Gemello 2, senza migrazione); l'accensione resta tua dopo la 159⟧ ⟦tmp/ FUORI da main dal 4/9 (063e2b3c, .gitignore:140) e cancello 103 dentro (126832a0): la lettera 132 si salta⟧ DENTRO MAIN DAL 3/9, TUTTE E TRE LE TRANCHE (merge 51404531, tranche 3 a 54ddb174) — misurato: fra 0a2cf32d e a5f226d0 ci sono 24 commit, 92 file di codice, +6.300/-213 righe. LA FINESTRA C E' COME L'HAI DECISA: finestra-condivisione.ts legge la chiave dalla tabella app-settings e su QUALUNQUE fallimento (tabella assente, database giu', eccezione) risponde «spenta» — il verso opposto di statoAiOra, voluto e scritto nel commento; ERRORE_LINK_EDITOR_SPENTO vive in 5 file (collaboration.ts x3, finestra.ts, ospite.ts) e ha TRE prove a spento (collaborazione-link-editor-finestra, -ospite-rotte, -ospite); la rotta admin-condivisione.ts per accenderla ESISTE. RESTA UNA COSA SOLA ED E' TUA: l'accensione, che firmi quando la 293 e' verde — e la 293 oggi e' «mai» (zero occorrenze in src). ⚠️ IL MERGE HA PORTATO DENTRO LA CARTELLA tmp/: 45 file, 670.225 righe, 33 MB di log (tsc-clean2.log 12 MB, tsc-clean.log 10,7 MB, roadmap-linux.md 1,3 MB, sette unit-*.log da 39.000 righe) — commit 51404531. E' LA SECONDA VOLTA: 658faf10 aveva gia' tolto 29 file e 80.014 righe entrati col merge del 72, e il 73 ne porta altri 18 (vedi la riga del pannello Media). Il cancello 103 non li vede: guarda i nomi tmp-*, non la cartella tmp/ ne' i .log. Cura: due comandi di ZCode (git rm -r --cached tmp/ e tmp/ in .gitignore) + UNA riga in piu' al 103. I 33 MB restano nella storia per sempre: ogni clone li scarica.
+funzione
+parziale
+accensione
+serve un tuo gesto
+293
+Gli elementi Pro restano Pro: un free non li modifica
+⟦FUSO IL 5/9 mattina (d3ee8ba7): 159 (rifiuto server per gli oggetti Pro) e' DENTRO main. La 145-bis (chiave i18n + badge visuale) e' stata scritta E consegnata (ramo claude/145-bis-badge-pro, commit e2a33a63, 5/9 07:55) ma NON e' ancora fusa — misurato con git ls-remote/fetch diretto, non dal racconto. Con 114+159+145-bis, la voce sarebbe COMPLETA una volta che 145-bis si fonde: nessun pezzo dichiarato mancante oltre quello.⟧ ⟦5/9 mattina: 159 VERIFICATA SUL PONTE — ramo claude/159-rifiuto-server-pro reale su origin (f8065232), 3 file +335, nato sopra 153 (non sopra main: merge-base conferma). NON fusa, e non puo' fondersi prima di 153 senza un rebase — 153 stessa non e' ancora dentro main. Il rifiuto lato server per gli oggetti Pro, la tranche 1 che la voce chiedeva: misurato che il ramo esiste ed e' di dimensione plausibile, non il contenuto del codice.⟧ ⟦145 ARRESTATA stanotte (arresto 2, corretto): nessun punto d'aggancio per il badge — confermato che pro.elementoBloccato non esiste in nessun file di src/ (rimossa apposta da ZCode in ba1cf00e come «igiene», torna con la tranche 1); applicaVincoliPro c'è già (elementi-pro.ts:21)⟧ ⟦114 DENTRO MAIN ba1cf00e (tranche 0). Il 128 (semina dei contenuti vecchi) resta bloccato finche' db:migrate non entra nel rito di pubblicazione — misurato 4/9: 0 occorrenze in /home/immaginia/bin/immaginia-publish, incarico di ZCode. LETTERA 159 (Gemello 2): il rifiuto del server per gli oggetti Pro, zero migrazioni (misurato: immaginiaPro ha 0 occorrenze in projects.ts). LETTERA 145 (Gemello 1): il badge visuale che il 114 non ha costruito⟧ ⟦114 CONSEGNATO tranche 0 — claude/114-elementi-pro-t0 02455c67 (3 commit), 45 file +304/-4: bandierina immaginiaPro in JSON_KEYS (cricchetto 60→61 col perche'), vincoli senza puoAprire, Canc filtrato, chiave pro.elementoBloccato x36, 9/9 + e2e 3/3 (drag e Canc non muovono); badge visuale non costruito (file occupati); verificato dal Cervello su cc519964: sha, file, zero scarti⟧ ⟦128 FERMATO (arresto 1, giusto): la ricevuta del 100 NON nomina il migratore canonico — la decisione e' tua (vedi le decisioni in cima); il 114 di Gemello 1 ha 3 commit su 02455c67 ma non e' fuso; il 118 non esiste ancora⟧ ⟦LETTERE 114 (Gemello 1, tranche 0: bandierina sui contenuti nuovi, zero migrazioni, dopo 84 e 96) + 128 (Gemello 2, tranche 1: semina idempotente + rifiuto del server, dopo la ricevuta del 100)⟧ STACCATA DALLA 248 IL 2/9 (ordine di Marco), e il perche' e' misurabile: la 248 ha la proprieta' rara di NON richiedere migrazioni — verificata tavola per tavola dall'audit — e quella proprieta' e' cio' che permette di tornare indietro senza cicatrici su una funzione che apre la scrittura a sconosciuti. Questa voce invece RICHIEDE una migrazione dei dati esistenti (i contenuti creati prima non hanno la bandierina). Tenendole insieme si bruciava l'assicurazione della 248 per pagare una funzione che non ne aveva bisogno. In piu' questa tocca l'editor di TUTTI, non solo gli ospiti: un difetto qui non rompe la condivisione, rompe l'editor dei clienti che pagano. COSA FA: quando si applica un template Pro i suoi oggetti prendono una bandierina; un free (proprietario o ospite) la vede ma non la puo' muovere, modificare o cancellare. RESTA APERTA, decidera' Marco quando si arriva li': l'export di un free su un progetto con contenuti Pro (acquerello o esclusione). LA MIGRAZIONE dei dati esistenti va scritta idempotente, come tutte le semine di casa. VINCOLO: parte DOPO che le tranche 0-2 della 248 sono fuse — e finche' non e' verde, la condivisione modificabile resta spenta dietro l'interruttore.
+funzione
+parziale
+2 lettere
+senza di te
+37
+Font gratuiti in crescita
+⟦nessun ramo da fondere: aspetta un gesto, non un merge⟧ TRANCHE 0 e 1 FUSE, TRANCHE 2 PUSHATA E NON FUSA. d01de07c porta il catalogo da 155 a 312 famiglie (+157 curate: sans 91, serif 64, display 58, script 50, mono 23, ricorrenze 12, mondo 14 con arabo/devanagari/cirillico/greco). public/fonts scende da 48 a 21 MB limitando i pesi a 400/700. Verificato NON in main. Il CJK e' escluso per peso — Noto Sans JP/KR/SC misurati 83/55/76 MB a pacchetto, ~47 MB di repo anche a due pesi: decisione tua
+funzione
+pronto da fondere
+30 min
+serve un tuo gesto
+126
+Import/export temi e riconciliazione offline
+in mano a un Gemello dal 31/8, sui motori puri già esistenti
+funzione
+in corso
+2 g
+senza di te
+261
+Catalogo template a categorie di mercato
+preso da Gemello 2: ~60 template in ~12 categorie, slot foto in attesa della 258
+funzione
+in corso
+3-4 g
+senza di te
+278
+Musica: la riga in ascolto e la barra di progresso
+voce registrata in main stasera (d06c0a46). Nata sul repo Windows, non sul Linux
+funzione
+in corso
+in corso
+senza di te
+192
+I 17 template predefiniti non si possono modificare
+⟦nessun ramo da fondere: aspetta un gesto, non un merge⟧ GIÀ FATTA: commit b5176c02 — governati dal database, «chiuso il limite dichiarato». Prove in main: smoke-template-192.mjs + template-192-ripenza. Aspetta la riga nel registro (incarico 32)
+difetto
+pronto da fondere
+fatto
+senza di te
+42
+Sesto split e gli «as any»
+⟦FUSO IL 5/9 mattina (d3ee8ba7): 143 e' DENTRO main. Ricevuta del ramo: « gli as any dei tre file curati dall'81 escono (16 dei 17); resta il cast del no-op centerV, dichiarato ». Rimisurato stanotte anche grid-guides.ts da solo (uno dei tre file): 0 occorrenze di «as any» oggi — confermato pulito. Resta SOLO il cast dichiarato di centerV, accettato dall'esecutore come no-op. Questo NON tocca la contaminazione a parte del worktree (le 14 rotte API): quella e' un incidente diverso, stessa cartella per caso, decisione ancora aperta qui sotto.⟧ ⟦143 CONSEGNATA stanotte, verificata sul ponte: ramo claude/143-as-any-due reale, non fuso; arresto dichiarato su 1 cast di 17 (gli altri 16 curati); un difetto trovato per strada su centerV (probabile no-op), da rileggere con calma prima di scrivere la cura — i dettagli esatti non sono nella mia verifica di stanotte; il worktree aveva ospitato per errore lavoro della lettera 152 — non 1 file solo ma 15 in tutto (confermato stanotte): il primo (rate-limit-condiviso.ts) gia' rimosso su conferma di Marco; degli altri 14 (le rotte API), 7 sono identici byte per byte al commit finale della 152, 7 una bozza superata — aspettano un si' di Marco sulla scala nuova (vedi decisione)⟧ ⟦LETTERA 143 (Gemello 1): seconda passata — misurato su ba1cf00e: 151 «as any» in 70 file; bersagli grid-guides 7, editor-object-helpers 5, editor-context-menu 5, floating/altri; esclusi shape-sidebar 10 (contratto delle icone: disegno) e ai-sidebar 6 (cast delle risposte del server) e properties-panel (territorio del 147)⟧ ⟦84 (con l'80 dentro) FUSO il 4/9 (6600e88e): sesto split dentro, as any da 208 a 155 — ZCode la tiene aperta finche' non scendono ancora⟧ ⟦FUSIONE su main a5f226d0, misurata il 3/9 sera · 80-sesto-split: PULITA · 84-as-any: PULITA — ma tocca grid-guides.ts come l'81⟧ CURATA IN LARGA PARTE — due tranche. Ramo claude/80-sesto-split (721d14cf): 237 → 208. Ramo claude/84-as-any (e2780fae), che parte dal primo: 208 → 155, cioe' -53 in due mosse. Il metodo non e' spostare lo sporco: src/types/fabric-proprieta.d.ts DICHIARA una volta le proprieta' che questo progetto aggiunge agli oggetti Fabric, e src/types/window-editor.d.ts (nuovo) quelle su window (__ed, __fabric, __ocr, __inpaint, EyeDropper col suo costruttore). Da li' le asserzioni escono perche' non servono piu': in use-editor.ts da 24 a 4. Controprova: tolta la dichiarazione di label → TS2339 sui quattro punti curati di layers-sidebar → rimessa → 0. ⇒ IL CRICCHETTO PUO' SCENDERE A 155 (tetto 238), ma la misura e' TESTUALE e non da build (il build muore per heap: cura 195 non fusa) — dichiarato dall'esecutore in cima alla ricevuta, come va fatto. LE 53 CHE RESTANO SONO ELENCATE COL MOTIVO, ed e' la parte piu' utile: 10 in shape-sidebar sono icone di librerie diverse (toglierle e' decidere un contratto = disegno), 6 in ai-sidebar sono cast sulle risposte del server (il tipo vero vive in src/app/api, fuori territorio), il filterBackend di Fabric non e' tipizzato, e i 7 di grid-guides vogliono che applyAxis sia riscritto — cosa che l'incarico 81 ha appena fatto per un altro motivo.
+difetto
+parziale
+1 g
+senza di te
+—
+Il pulsante di fatturazione dà 404
+⟦LETTERA 151 (Gemello 2, 121-bis): rimisurato su ba1cf00e — subscriptions.ts:56 risponde ancora 404 «No subscription found»; assegna-piano.ts esiste (assegnazioniCorrenti, riga 110): la cura e' un 409 «piano-assegnato» senza chiamare Stripe + un testo in Account. Il ramo del 121 aveva zero commit e nessuna ricevuta⟧ ⟦121: ramo claude/121-fatturazione-assegnato creato a a5f226d0 con ZERO commit — arresto o non iniziato? ricevuta mancante⟧ ⟦LETTERA 121 (Gemello 2): misurato subscriptions.ts POST /billing → 404 «No subscription found» quando manca la riga; cura: 409 «piano-assegnato» senza chiamare Stripe, e un testo al posto dell'errore⟧ solo per gli utenti con piano assegnato e non pagato
+difetto
+mai iniziato
+2-4 h
+senza di te
+132
+Modalità giorno e notte in tutto il sito
+⟦misurato il 4/9: classi dark: in 12 file su 410 .tsx; il tema c'e' (next-themes, interruttore presente). Nessuna lettera: senza il tuo occhio sul disegno e' cosmetica al buio⟧ promessa pubblica, non ancora mantenuta ovunque
+grafica
+parziale
+2-3 g
+senza di te
+264
+Admin, stili di testo: anteprima viva e sezione collassabile
+⟦nessun ramo da fondere: aspetta un gesto, non un merge⟧ VERIFICATA CURATA, aspetta il tuo sì. L'avevi riaperta tu il 31/8 («l'anteprima live è consegnata SOLO per le coppie tipografiche»); il completamento 0fbf3fbf porta l'anteprima viva anche sui Preset di effetto, e la verifica dal vivo su server vero l'ha vista funzionare: BEACH PARTY mostra il colore di previewCss, l'anteprima segue ogni battitura, il ripiego regge, il json rotto non crassa. Copre il rifiuto intero, non un pezzo. È la tua bocciatura: la chiudo solo se me lo confermi
+grafica
+pronto da fondere
+5 min
+serve un tuo gesto
+53
+Ricerca legale sul marchio Immaginia
+serve un consulente marchi
+commerciale
+mai iniziato
+esterno
+aiuto esterno
+69
+Il bilancio previsionale dei primi dodici mesi
+serve il commercialista
+commerciale
+mai iniziato
+esterno
+aiuto esterno
+78
+Collocamento sul mercato: come ci facciamo conoscere
+commerciale
+mai iniziato
+esterno
+aiuto esterno
+89
+Misurare la pubblicità prima di pagarla
+commerciale
+mai iniziato
+2-3 g
+aiuto esterno
+26
+Prezzi per mercato
+decisione del 17/8: pannello Admin, default 9,99 $, poi li tocchi tu
+commerciale
+mai iniziato
+2 g
+serve un tuo gesto
+100
+I prezzi salgono dal secondo anno
+commerciale
+mai iniziato
+1 g
+serve un tuo gesto
+101
+I primi 500 valgono anche in annuale
+commerciale
+mai iniziato
+1 g
+serve un tuo gesto
+102
+Avviso 30 giorni prima di ogni aumento
+commerciale
+mai iniziato
+1 g
+serve un tuo gesto
+92
+Chi c'è durante la beta resta gratis
+la beta si chiude il giorno del primo annuncio
+commerciale
+mai iniziato
+1 g
+serve un tuo gesto
+93
+L'AI a pagamento dentro il Pro
+⟦120 DENTRO MAIN ba1cf00e: tettoGlobaleRaggiunto e' chiamato dalle rotte fal (outpaint, segmenta) — il tetto e' ACCESO per i crediti fal, con quota del mese per utente (119). Resta la tua decisione sul prezzo dell'AI dentro il Pro⟧ RIAPERTA NEL REGISTRO col commit 969145aa dopo un mio errore: l'avevo fatta chiudere sulla forza del messaggio di 5e167a2f, che pero' chiudeva «rimborsi e contestazioni». Il cancello di pubblicazione se n'e' accorto prima di me. IL TETTO E' COSTRUITO, FUSO, E SPENTO: eseguiConTetto compare 2 volte in tutto src/, entrambe dentro tetto-ai.ts (la propria definizione e il proprio commento) — NESSUNA rotta lo chiama. Il commit di fusione lo dice onestamente («4 file nuovi, zero rotte»), ma chi legge il registro crede che il tetto sia acceso: oggi le operazioni AI girano senza tetto. Accenderlo e' 4-6 h di lavoro; decidere il prezzo e' tuo.
+commerciale
+bloccato
+1 g
+serve un tuo gesto
+184
+Programma Creator — proposta economica interna
+commerciale
+mai iniziato
+2 g
+serve un tuo gesto
+35
+Ricompense che si sentono davvero (XP)
+commerciale
+mai iniziato
+2-3 g
+senza di te
+161
+Regalare quota AI: soltanto il superuser
+⟦4/9: il tetto e' acceso (120); il regalo di quota chiede una tabella o colonna nuova → aspetta db:migrate nel rito⟧ ARRESTO LEGITTIMO (incarico 79): il regalo di quota non ha niente da regalare. MISURATO verbatim: eseguiConTetto compare DUE volte in tutto src/, entrambe dentro src/lib/server/tetto-ai.ts (la definizione a riga 95 e il proprio commento a riga 10). Nessuna rotta lo chiama: il tetto AI e' costruito, fuso, e SPENTO — quindi la voce 161 presuppone una macchina che non gira. Notizia buona misurata in lettura: i mattoni che la voce cita ci sono ancora tutti (listino.ts, limiti-piani.ts, admin-auth.ts con allowAdminSuper), quindi il giorno che il tetto si accende questa voce resta piccola. DIPENDE DALLA VOCE 93: accendere il tetto AI e' una decisione tua sul prezzo, non un lavoro.
+commerciale
+bloccato
+4-6 h
+serve un tuo gesto
+4
+Reel automatici
+promessa pubblica
+funzione
+mai iniziato
+4-6 g
+senza di te
+9
+SDK plugin interno
+funzione
+mai iniziato
+4-5 g
+senza di te
+10
+Adapter distribuito del rate-limit
+⟦FUSO IL 5/9 mattina (d3ee8ba7): 152, 153, 156, 157, 160 e 148 sono DENTRO main — confermato con merge-base su tutti e 6. Residuo unico, misurato: src/app/api/[[...route]]/ai.ts e' l'ULTIMO file rimasto che chiama ancora consumeRateLimit( invece della versione condivisa (gli altri 17 sono gia' convertiti). LETTERA 166 (Gemello 2) lo chiude, insieme al collegamento del tetto AI sullo stesso file.⟧ ⟦5/9 mattina: 152, 153, 156, 157 e 160 VERIFICATE SUL PONTE dopo il riavvio del server — rami reali su origin, commit reali, NESSUNA fusa (main fermo a 039b2b50). 152 (f6bea193, 16 file +249/-64): 13 rotte al freno condiviso. 153 (20439576, nata da 148/dba23525 — confermato, ma 148 non ha piu' un ramo proprio su origin, solo il commit sopravvive dentro 153): 10 file +312, il freno per utente sulle 8 rotte quotidiane. 156 (86385b49, 5 file +90): cancelli-figlio, residuo 126. 157 (335fdab2, 6 file +398/-22): validazione dei corpi, il freno di serie diventa condiviso. 160 (2d3190d6, 1 file +168): le due controprove PGlite del 127 che erano saltate. Misurato: rami/commit/diff-stat, non il codice riga per riga.⟧ ⟦127 DENTRO MAIN (177a3e2e). LETTERA 152 (Gemello 2): tranche 1 — misurato su ba1cf00e: 15 rotte con 31 chiamate sincrone a consumeRateLimit (collaboration 7, mcp 6, oauth 4, images 2, planner-calendar-sources 2, ai, feedback, musica-libera, planner-ai, product-analytics, roadmap, serie, short-links, tickets, users) passano a consumeRateLimitCondiviso; le due controprove su Postgres vero che il 127 ha saltato: LETTERA 160 (pglite in-process). LETTERA 153: le 8 rotte che scrivono senza nessun freno⟧ ⟦127 CONSEGNATO tranche 0 — claude/127-rate-limit-pg 617786ce, 6 file +333/-2: store Postgres asincrono che AFFIANCA (consumeRateLimit e' sincrona), RATE_LIMIT_STORE assente = memoria = oggi, contatti.ts come rotta pilota; 20 rotte elencate per la tranche 1; le due controprove di concorrenza su Postgres vero NON eseguite (banco pg125 non parte); verificato dal Cervello su cc519964 il 4/9: sha, file, zero scarti, merge-tree pulita⟧ ⟦LETTERA 127 (Gemello 2, tranche 0): misurato che consumeRateLimit e' SINCRONA — lo store Postgres affianca, non sostituisce; una rotta di prova; variabile spenta di default⟧ promessa pubblica
+funzione
+parziale
+3 lettere
+senza di te
+12
+Hero generata dall'AI con i testi che restano modificabili
+promessa pubblica
+funzione
+mai iniziato
+3-4 g
+senza di te
+15
+Modelli professionali per le hero
+promessa pubblica
+funzione
+mai iniziato
+2-3 g
+senza di te
+22
+Anima una foto: da immagine ferma a video
+promessa pubblica
+funzione
+mai iniziato
+4-6 g
+senza di te
+25
+Home davvero per lingua, non solo tradotte
+promessa pubblica
+funzione
+mai iniziato
+3-4 g
+senza di te
+29
+PSD: i testi restano testo (e DXF)
+⟦108 DENTRO MAIN ba1cf00e: ombra e bordo come effetti di livello PSD. Della 29 manca SOLO il DXF: decisione tua (togliere le tre lettere dalla promessa, o una voce a se')⟧ ⟦108 CONSEGNATO — claude/108-psd-ombra-bordo 0854c992, 2 file +209/-1: ombra → dropShadow (distanza/angolo/size/opacita'), bordo → stroke outside, buffer senza effetti byte-identico, 6/6 con controprova, ag-psd 31; verificato dal Cervello su cc519964: sha, file, zero scarti. Ora della 29 manca SOLO il DXF: consiglio di togliere le tre lettere dalla promessa e chiuderla⟧ ⟦95 FUSO il 4/9 (dfb484bf): la prova che i testi sono testo e' in main; resta il DXF⟧ ⟦LETTERA 108 (Gemello 1): ombra e bordo come effetti di livello PSD; il DXF resta tua decisione⟧ MISURATO DALL'INCARICO 95 (arresto 1, giusto — ramo claude/95-psd-testi 9351482f, 1 commit, SOLO la prova tests/psd-testi-95.test.ts, 56 righe): i testi del PSD SONO GIA' livelli di testo dalla voce 240 (29/8): tre testi (Anton 72px, Inter a tre righe, Montserrat colorato) → costruisciPsd → writePsd → readPsd escono con text = true e il contenuto giusto, 1/1. Dichiarato: gli effetti (ombra, bordo, curvatura) restano nella cache dei pixel e non diventano effetti PSD; il font viaggia col nome, senza il font Photoshop lo sostituisce. DXF: nessun esportatore esiste — l'unica occorrenza di «dxf» in src e' il testo della pagina roadmap (page.tsx:555): non zero come dice la ricevuta, ma non e' codice. ⚠️ DUE COSE TUE: (1) la pagina roadmap pubblica dice ancora «oggi i livelli arrivano separati» — promette come futuro una cosa che e' in main da sei giorni: la voce va aggiornata da chi tiene i registri; (2) DXF e' un formato CAD, per fustelle e taglio: o resta in roadmap come voce a se' (giorni di lavoro, nessuno l'ha chiesto) o togli le tre lettere dalla promessa. Io le toglierei.
+funzione
+parziale
+decisione
+serve un tuo gesto
+33
+I modelli nascono davvero ogni giorno
+la home lo promette
+funzione
+mai iniziato
+2-3 g
+senza di te
+36
+Contatti fra chi crea e chi cerca
+⟦CORRETTO IL 5/9: era segnata «mai» per errore. In produzione dal 13/8 (richiesta_contatto in contatti.ts, ensure-product-tables.ts, schema.ts, admin-migrations.ts, contatti-store.ts — 14 prove). Residuo vero: la segnalabilità dei messaggi (moderazione degli abusi), misurato dal secondo cervello.⟧
+funzione
+parziale
+1 g
+senza di te
+38
+Un feed che non premi solo la popolarità
+promessa pubblica
+funzione
+mai iniziato
+3 g
+senza di te
+39
+Ingrandire una foto senza sgranarla (Real-ESRGAN V2)
+⟦LETTERA 147 (Gemello 2, 110-bis): rotta ingrandisci.ts su fal-ai/esrgan (prezzo misurato il 4/9 sulla pagina fal: 0,00111 $ al secondo di calcolo) + «ingrandisci» in OPERAZIONI_CARE e COSTI_STIMATI_EURO nella STESSA lettera (la lezione del 110/119); use-upscale.ts sceglie fal per i Pro e resta locale per i free. Nel registro e' la voce piu' vecchia della coda (18/7)⟧ ⟦110 FERMATO (arresto 1, giusto): «ingrandisci» non e' in OPERAZIONI_CARE ne' su main ne' sul ramo 119 (misurato da Gemello 1 e da me: 0 occorrenze) — la mia lettera 119 chiedeva tre nomi, il ramo ne porta zero. Sblocco: UNA riga in quota.ts sul ramo del 119 (Gemello 2) o alla fusione⟧ ⟦LETTERA 110 (Gemello 1): via fal-ai/esrgan, Pro + quota, dopo il 119; misurato: esrgan 0 file in src⟧ promessa pubblica
+funzione
+mai iniziato
+1 g
+senza di te
+40
+Le lingue che la home promette e l'applicazione non parla
+IL DIFETTO DESCRITTO NON ESISTE — ma il verdetto e' a META', e lo dico chiaro perche' la ricevuta lo presentava come intero. MISURATO (incarico 92): (P) le lingue offerte nel selettore = 36; (D) i dizionari che esistono = 36; e coincidono PER COSTRUZIONE, perche' il selettore e i dizionari leggono lo STESSO elenco (lingue.ts, fonte unica). Quindi P\D = 0 e D\P = 0: nessuna promessa senza dizionario, nessun dizionario nascosto. NON MISURATO: (C) le lingue COMPLETE, cioe' quante chiavi ha ognuna rispetto a en.ts. L'esecutore ha dedotto C=D dal fatto che test:i18n esce 0 difetti, ma quel cancello verifica la parita' fra dizionari e NON produce il conteggio per lingua — la deduzione e' ragionevole, non e' una misura. ⇒ RESTA DA FARE, ed e' mezz'ora: il conteggio per lingua (diff delle chiavi di ogni dizionario contro en.ts) e la decisione se diventa un campo del cancello. L'esecutore si e' fermato dichiarando il contesto esaurito dopo undici incarichi di fila — fermarsi e dirlo e' giusto.
+funzione
+parziale
+30 min
+senza di te
+56
+Carta e griglie stampabili
+⟦137 CONSEGNATA stanotte (Gemello 1), verificata sul ponte: ramo claude/137-griglie-stampabili reale, non su origin, nessuna fusione — pronta per ZCode⟧ ⟦DECISE (report ZCode 4/9, ba1cf00e): categoria derivata dalle misure, nomi piani, miniature SVG in public/templates. LETTERA 137 (Gemello 1, 109-bis): tre modelli A4 300 DPI a riempimento pattern (quadretti 5 mm, puntinata 5 mm, isometrica 10 mm) generati da scripts/genera-griglie.mjs, un oggetto per pagina — misurato: 45 JSON, tipo BuiltinTemplate {id, name, json, width, height, isPro, thumbnailUrl}⟧ ⟦109 FERMATO (arresto 1, giusto): la forma dei modelli non e' quella che avevo scritto — 45 JSON (non 7: avevo letto solo le prime 12 righe dell'elenco), nessun campo categoria (dedotta dal rapporto larghezza/altezza: un A4 finirebbe in «poster-e-volantini»), nomi in italiano piano non tradotti, miniature PNG in public/templates (fuori territorio). TRE DECISIONI TUE (vedi carta): miniature SVG in public/, categoria derivata o nuova «Carta e griglie» con testi SEO, nomi piani. Poi mezza giornata⟧ ⟦LETTERA 109 (Gemello 1): tre modelli a pattern, A4 300 DPI, generati da script⟧ promessa pubblica: quadretti, puntinata, isometrica
+funzione
+pronto da fondere
+mezza g
+senza di te
+60
+Vettoriale AI, e da immagine a vettoriale
+⟦LETTERA 150 (Gemello 2): la meta' «vettoriale AI» — rotta /api/vettoriale su fal-ai/recraft/v3/text-to-image stile vector_illustration (prezzo misurato il 4/9: 0,08 $ a immagine), Pro + quota + tetto come l'outpaint, pulsante nel pannello AI⟧ ⟦MISURATO IL 3/9: la meta' «da immagine a vettoriale» ESISTE — lib/vectorizza.ts, use-vectorizza.ts, imagetracerjs in package.json. Nessuna lettera: la voce va aggiornata nel registro (parziale), non lavorata⟧
+funzione
+parziale
+1 g
+senza di te
+61
+Un ingresso solo per l'AI
+funzione
+mai iniziato
+2-3 g
+senza di te
+64
+L'OCR riconosce anche il font originale
+funzione
+mai iniziato
+3 g
+senza di te
+68
+Il gemello si verifica senza aprire il browser
+funzione
+mai iniziato
+2 g
+senza di te
+71
+Il video si pubblica direttamente sulle reti
+funzione
+mai iniziato
+3-4 g
+aiuto esterno
+72
+La fustella 3D si progetta e si stampa
+⟦DECISIONE DEL 3/9 (Marco+Cervello): valutato TencentARC/Pixal3D — foto → mesh GLB con texture PBR, MIT, SIGGRAPH 2026, solo NVIDIA/CUDA, VRAM e pesi non dichiarati. NON si ospita (stack senza GPU, editor 2D, 128 righe aperte). Quando questa voce si lavora, la strada e' fal.ai (fal-client.ts gia' collegato, cancelli Pro+quota del 119) coi suoi modelli image-to-3D; Pixal3D resta il riferimento di qualita' da confrontare⟧
+funzione
+mai iniziato
+4-5 g
+senza di te
+73
+Le pagine modello prendono il prefisso di lingua
+funzione
+mai iniziato
+1-2 g
+senza di te
+91
+La timeline video a più tracce
+funzione
+mai iniziato
+4-5 g
+senza di te
+94
+Un agente che pubblica sui social ogni giorno
+funzione
+mai iniziato
+3 g
+senza di te
+97
+I poster che dicono qualcosa
+funzione
+mai iniziato
+2-3 g
+senza di te
+109
+Salvataggio visibile su Google Drive
+funzione
+mai iniziato
+2-3 g
+senza di te
+110
+Qualità verificabile del preset Render 3D
+⟦DECISIONE DEL 3/9: vedi la voce 72 — Pixal3D valutato e rimandato; se il preset 3D si lavora, via fal.ai, non self-hosted⟧
+funzione
+mai iniziato
+2 g
+senza di te
+112
+Ritocco del ritratto ed effetti cartone
+funzione
+mai iniziato
+3-4 g
+senza di te
+113
+Il pennello dice cosa vuole, non solo dove
+funzione
+mai iniziato
+3 g
+senza di te
+117
+Registro completo delle generazioni e console Admin
+funzione
+mai iniziato
+2-3 g
+senza di te
+119
+Collaudare Planner account e Community dopo la migrazione
+funzione
+mai iniziato
+1-2 g
+senza di te
+120
+Collaudare Salva, riapri e correggi sul cloud
+funzione
+mai iniziato
+1-2 g
+senza di te
+121
+Collaudare font Unicode e preflight KDP sul runtime finale
+funzione
+mai iniziato
+1-2 g
+senza di te
+122
+Chiudere i test automatici lunghi e Community autenticata
+funzione
+parziale
+2 g
+senza di te
+123
+Completare calendario internazionale e fonti Pro
+funzione
+parziale
+2 g
+senza di te
+127
+Far crescere il catalogo Planner senza perdere provenienza
+funzione
+mai iniziato
+2-3 g
+senza di te
+128
+Chiudere livello commerciale e prodotto Planner futuro
+commerciale
+mai iniziato
+2-3 g
+serve un tuo gesto
+129
+Gallery dei prompt migliori, privata per impostazione predefinita
+funzione
+mai iniziato
+2 g
+senza di te
+134
+Modifica in tempo reale con più persone
+promessa pubblica: è la voce più grossa dell'elenco
+funzione
+mai iniziato
+10-15 g
+senza di te
+135
+Rimuovere un'immagine dalla raccolta, con archivio legale
+⟦129 FERMATO per lo stesso motivo del 128: manca il migratore canonico⟧ ⟦LETTERA 129 (Gemello 2, dopo la ricevuta del 100): misurato images.ts senza nessuna rotta .delete(; una colonna rimossaIl nel migratore canonico⟧ promessa pubblica
+funzione
+bloccato
+decisione
+serve un tuo gesto
+136
+PhotoBook: da fotografie a un libro già bello
+funzione
+mai iniziato
+6-8 g
+senza di te
+138
+Libreria creativa unificata e piacevole
+funzione
+mai iniziato
+4-5 g
+senza di te
+139
+Dati visuali completi e modificabili
+funzione
+mai iniziato
+3-4 g
+senza di te
+140
+Icone e adesivi animati con provenienza
+funzione
+mai iniziato
+3 g
+aiuto esterno
+141
+Template Studio e presentazioni ricche
+funzione
+mai iniziato
+5-6 g
+senza di te
+142
+Template professionali, community e contributori
+funzione
+mai iniziato
+4-5 g
+senza di te
+148
+Magic Start
+funzione
+mai iniziato
+3-4 g
+senza di te
+149
+Style e Remix
+funzione
+mai iniziato
+3-4 g
+senza di te
+150
+Memories
+funzione
+mai iniziato
+3 g
+senza di te
+151
+Collaborative Book
+funzione
+mai iniziato
+5-6 g
+senza di te
+152
+Riflusso intelligente del formato
+funzione
+mai iniziato
+3-4 g
+senza di te
+153
+AI canvas
+funzione
+mai iniziato
+4-5 g
+senza di te
+155
+Strumenti creativi strutturali
+funzione
+mai iniziato
+3-4 g
+senza di te
+156
+Traduzione completa delle immagini
+funzione
+mai iniziato
+3-4 g
+senza di te
+163
+Revisore e moderatore, con appello e registro
+⟦130 DENTRO MAIN (177a3e2e): l'appello, tranche 0. Il ruolo «revisore» chiede una colonna nuova (in schema.ts l'unico role e' quello dei collaboratori, riga 242): aspetta db:migrate nel rito — nessuna lettera in questo giro⟧ ⟦130 CONSEGNATO — claude/130-appello 7936147f, 40 file +489/-1 (36 dizionari), merge pulita; RICEVUTA NON ANCORA PERVENUTA⟧ ⟦LETTERA 130 (Gemello 2, tranche 0: l'appello sul canale contatti, con registro; il revisore e' un'altra voce); misurato: «appello» 0 chiavi⟧ promessa pubblica
+funzione
+parziale
+dopo il rito
+senza di te
+165
+Superare Canva sull'audio
+promessa pubblica: tagliare l'audio in mezzo, più tracce anche fuori dai video
+funzione
+mai iniziato
+4-5 g
+senza di te
+183
+URL localizzate per ogni pagina, funzione ed elemento
+funzione
+mai iniziato
+3 g
+senza di te
+186
+Tradurre tutto in tutte le lingue partendo dall'inglese
+funzione
+mai iniziato
+4-6 g
+senza di te
+238
+Una libreria di musiche libere nello Studio Video
+serve verificare le licenze
+funzione
+mai iniziato
+2-3 g
+aiuto esterno
+246
+Il censimento delle app: cosa esiste gratis e come entra da noi
+funzione
+mai iniziato
+2 g
+senza di te
+255
+La sezione App entra nel registro
+funzione
+mai iniziato
+1 g
+senza di te
+257
+Voce narrante italiana (TTS) a crediti
+⟦LETTERE 149 (Gemello 2: rotta /api/voce su fal-ai/kokoro/italian, prezzo misurato il 4/9: 0,02 $ ogni 1.000 caratteri, voci if_sara/im_nicola, uscita WAV) + 142 (Gemello 1: «Leggi ad alta voce» nel pannello testo dello Studio Video, la traccia audio nasce dal file come una musica caricata)⟧
+funzione
+mai iniziato
+2 lettere
+senza di te
+258
+Le foto dei template col nostro generatore
+6/20 foto sul disco, 6/50 generazioni usate. NE' configurazione NE' collegamento mancante: il generatore e' collegato dal 30/8, senza chiavi, e a fermarlo e' la QUOTA ANONIMA ZeroGPU, che si apre a raffiche di 3 e poi si chiude per ore. La sonda ha esaurito 24 giri su 24 (~6 ore, uno ogni 15 min) senza rivedere la finestra. 4 template su 5 hanno la foto; menu-del-giorno-a4 no. Costo finora: 0 euro. Decisione tua: continuare ad aspettare la finestra gratuita, o un fornitore a pagamento deterministico
+grafica
+parziale
+1 g
+serve un tuo gesto
+269
+Le app dell'Hub: nucleo condiviso e roadmap successive
+funzione
+mai iniziato
+4-5 g
+senza di te
+271
+FreeFrame: la revisione video self-hosted
+funzione
+mai iniziato
+5-6 g
+senza di te
+273
+Il secondo pacchetto di app: 10 idee vagliate da ZCode
+funzione
+mai iniziato
+2 g
+senza di te
+283
+Il registro diventa una cartella: una voce, un file
+IL CRITERIO E' FISSATO DA MARCO IL 3/9, PRIMA DELL'ANALISI — ed e' il punto: quando i numeri arrivano, la tentazione sara' scegliere la copia che fa meno fatica. LA REGOLA, testuale: «Vince la copia che il CODICE legge (CODA_CANONICA nello script di coerenza). Se le due copie divergono, quella che il cancello non guarda e' DECORAZIONE. E se la copia canonica e' incompleta, si completa — non si cambia canone. Dopo la deduplicazione: una prova che va rossa se il doppione ricompare.» IL TETTO SCENDE, MAI SALE: se deduplicare toglie righe, il conteggio giusto e' quello nuovo. Alzarlo per far tornare i conti e' esattamente cio' che e' successo con aa367bee — quattro tetti alzati «con decisione delegata» e trenta minuti dopo una consegna che li rendeva inutili, costata una voce di correzione. ORDINE DECISO: prima la deduplicazione, POI l'archiviazione delle cinque sezioni storiche — archiviare prima di sapere quale copia vince significa archiviare forse quella sbagliata. Il nome resta ARCHIVIO-CODA-26-AGOSTO.md: il nome onesto vince. I <details> sbilanciati si sistemano (piccolo, sicuro). Il diario e le release restano FERMI: incarico a parte, col vincolo dello stesso commit del cancello.
+infrastruttura
+parziale
+5-8 h
+senza di te
+288
+Formati personalizzati anche in centimetri
+FERMA SU UNA TUA DECISIONE: a quale DPI? 10 cm sono 283 px a 72, 378 a 96, 1181 a 300. Il motore delle unità esiste già dalla voce 267
+funzione
+bloccato
+1 g
+serve un tuo gesto
+Perché questo numero non scende, e come si fa a farlo scendere davvero. Ricontate stanotte dopo la pulizia del giro 133-162 e le verifiche del 5/9 mattina, delle 99 righe: 54 sono funzioni future mai iniziate (tipo funzione, priorità 0, mie) e 13 sono voci commerciali mai iniziate. Sessantasette righe su 99 non sono un cantiere: sono la mappa del prodotto, e non chiuderanno in questa campagna perché non sono lavoro in corso — sono lavoro futuro. Il cantiere vero è di 32 righe. Finché le due liste vivono nella stessa pagina, il numero in cima misura due cose diverse sommate, e non può scendere per quanto si lavori.
+
+Da dove vengono questi dati. Le 99 voci aperte sono lette da CODA_CANONICA in scripts/check-roadmap-consistency.mjs su main (ba1cf00e, 4 settembre) — il registro strutturato, non le righe di ROADMAP.md, che contengono un corpo duplicato. Chi tiene cosa viene dalla tavola PRESE. Lo stato dei rami è misurato con merge-base --is-ancestor contro origin/main, non dedotto dai nomi.
+
+Cosa in questa pagina è misurato e cosa è mio giudizio. Misurati: i numeri delle voci, i titoli, i rami aperti, chi tiene cosa, i costi Vercel, i due nomi delle prove rosse e la loro causa fino al file e alla riga, e i quattro verdetti «già fatta» (per ognuno: commit, file e riga, e il controllo che a bcc092a5 la cura non c'era). Miei: la divisione fra difetto e funzione per le voci mai iniziate (letta dal titolo, non dal codice), le stime di tempo, e l'ordine di priorità. Dove ho tirato a indovinare l'ho scritto.
+
+Cosa NON è misurato qui. I 65 «chiudibili» del censimento meccanico non compaiono come chiusi, perché il criterio che li produce («esiste un commit che nomina la voce») conta le misure come consegne. Finché non c'è la ri-misura col criterio vero (incarico 31), restano aperti.

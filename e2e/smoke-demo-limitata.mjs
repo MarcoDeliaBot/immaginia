@@ -249,11 +249,13 @@ try {
   await p.evaluate(() => { window.__ed.addText("prova demo"); window.__ed.addRectangle?.(); });
   const dopoAggiunte = await p.evaluate(() => window.__ed.canvas.getObjects().length);
   await p.evaluate(() => window.__ed.onUndo());
+  await p.waitForFunction(async () => { try { await window.__ed.workflowSnapshot(); return true; } catch { return false; } });
   check(await p.evaluate(() => window.__ed.canvas.getObjects().length) < dopoAggiunte, "si disegna e si annulla");
   await p.evaluate(() => window.__ed.onRedo());
+  await p.waitForFunction(async () => { try { await window.__ed.workflowSnapshot(); return true; } catch { return false; } });
   check(await p.evaluate(() => window.__ed.canvas.getObjects().length) === dopoAggiunte, "e si ripristina");
   await p.evaluate(() => window.__ed.addImage("data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"));
-  await p.waitForTimeout(400);
+  await p.waitForFunction((count) => window.__ed.canvas.getObjects().length > count, dopoAggiunte);
   check(await p.evaluate(() => window.__ed.canvas.getObjects().length) > dopoAggiunte, "e si importa un'immagine");
 
   if (await cliccaObbligatorio('[data-testid="navbar-present"]', "presentazione")) {
@@ -283,25 +285,14 @@ try {
   check(stato === STATO_ATTESO, `lo stato dice «${STATO_ATTESO}» (letto: «${stato}»)`);
 
   // ── 3. UNA SUPERFICIE PER OGNI FAMIGLIA ───────────────────────────────────
-  // ── «ESPORTA» IN DEMO APRE IL PANNELLO (7/9, Marco) ──
-  // Il divieto della 105 resta sui download: il cartello arriva quando il
-  // visitatore prova davvero a scaricare, dentro il pannello.
+  // Il pannello richiesto da Marco resta accessibile; il percorso gratuito ora scarica.
   await p.locator('[data-testid="navbar-export"]').click();
   await p.waitForSelector('[data-testid="pannello-scarica"]', { timeout: 15_000 });
   check(true, "«Esporta» in demo apre il pannello con le opzioni");
-  const attesaEsporta = p.waitForSelector(DIALOGO, { timeout: 15_000 });
+  const pngDownload = p.waitForEvent("download");
   await p.locator('[data-testid="scarica-fmt-png"]').click();
-  try {
-    await attesaEsporta;
-  } catch {
-    check(false, "Esporta: il download in demo non mostra l'invito");
-  }
-  check(
-    await p.locator(DIALOGO).getAttribute("data-azione") === "esporta",
-    "e il download in demo dichiara «esporta»",
-  );
-  await cliccaObbligatorio('[data-testid="demo-continua"]', "Esporta → chiudi");
-  await p.waitForSelector(DIALOGO, { state: "detached", timeout: 10_000 });
+  const pngFile = await pngDownload;
+  check(pngFile.suggestedFilename().endsWith(".png"), "la prova gratuita scarica un PNG reale");
 
   await p.keyboard.press("Control+s");
   await p.waitForSelector(DIALOGO, { timeout: 10_000 });
@@ -309,71 +300,7 @@ try {
   await cliccaObbligatorio('[data-testid="demo-continua"]', "Ctrl+S → chiudi");
   await p.waitForSelector(DIALOGO, { state: "detached", timeout: 10_000 });
 
-  // Tavolozza dei comandi → campagna multi-formato. Il DOM vero e':
-  // `[data-testid="command-palette-item"][data-command="campaign"]`.
-  await p.keyboard.press("Control+k");
-  await p.waitForSelector('[data-testid="command-palette"]', { timeout: 10_000 });
-  await gestoVietato(
-    "campagna (Ctrl+K)",
-    '[data-testid="command-palette-item"][data-command="campaign"]',
-    "esporta",
-  );
-
-  if (await apriPannello("hero", '[data-testid="hero-export-webp"]')) {
-    await gestoVietato("Hero WebP", '[data-testid="hero-export-webp"]', "esporta");
-    await gestoVietato("Hero ZIP", '[data-testid="hero-export-zip"]', "esporta");
-  }
-  if (await apriPannello("animate", '[data-testid="animate-export"]')) {
-    await gestoVietato("Anima filmato", '[data-testid="animate-export"]', "esporta");
-    await gestoVietato("Anima GIF", '[data-testid="animate-export-gif"]', "esporta");
-  }
-
-  // Blocco: lo zip compare SOLO dopo un CSV. Si carica una tabella minima,
-  // invece di pretendere un pulsante che senza dati non esiste.
-  if (await apriPannello("bulk", '[data-testid="bulk-pick"]')) {
-    // ⚠️ `bulk-pick` è un `<button>` che apre la finestra di sistema: il file
-    // si consegna all'input nascosto, che adesso ha il suo nome stabile.
-    await p.setInputFiles('[data-testid="bulk-file"]', {
-      name: "prova.csv",
-      mimeType: "text/csv",
-      buffer: Buffer.from(CSV_MINIMO, "utf8"),
-    });
-    await p.waitForSelector('[data-testid="bulk-as-zip"]', { timeout: 15_000 });
-    await gestoVietato("Blocco ZIP", '[data-testid="bulk-as-zip"]', "esporta");
-  }
-
-  // Codice a barre: i due gesti esistono solo in modalita' ARTISTICA, dove
-  // nasce `artSvg`. In standard i pulsanti non ci sono affatto.
-  if (await apriPannello("qr", '[data-testid="code-mode-barcode"]')) {
-    // ⚠️ SI PROSEGUE SOLO SE IL TAB E' STATO CLICCATO DAVVERO. Prima il
-    // risultato del clic veniva ignorato e la riga dopo aspettava comunque
-    // `barcode-mode`: un comando mancante diventava un'eccezione che
-    // fermava tutta la suite, e le famiglie successive non venivano
-    // misurate affatto. Un rosso deve restare un rosso, non una frana.
-    if (await cliccaObbligatorio('[data-testid="code-mode-barcode"]', "modalita' codice a barre")) {
-      // ⚠️ UNA PORTA SOLA, E SI APRE SOLO SE L'ARTISTICA C'E' DAVVERO.
-      // I due gesti esistono unicamente in modalita' artistica, dove nasce
-      // `artSvg`. Provandoli comunque, un intoppo nella modalita' avrebbe
-      // prodotto DUE rossi in piu' che parlano dei pulsanti invece che
-      // della causa — rumore che copre il difetto vero.
-      // ⛔ E `artisticaPronta` non e' un salto verde: se resta `false`, il
-      // rosso della modalita' qui sotto e' gia' stato dichiarato col suo
-      // nome. Si tace sui sintomi, mai sulla causa.
-      let artisticaPronta = false;
-      try {
-        await p.waitForSelector('[data-testid="barcode-mode"]', { state: "visible", timeout: 10_000 });
-        await p.locator('[data-testid="barcode-mode"] button').nth(1).click();
-        await p.waitForSelector('[data-testid="barcode-scarica-svg"]', { state: "visible", timeout: 20_000 });
-        artisticaPronta = true;
-      } catch {
-        check(false, "codice a barre: la modalita' artistica non si e' aperta");
-      }
-      if (artisticaPronta) {
-        await gestoVietato("Barcode scarica", '[data-testid="barcode-scarica-svg"]', "esporta");
-        await gestoVietato("Barcode copia", '[data-testid="barcode-copia-svg"]', "esporta");
-      }
-    }
-  }
+  // ZIP, TXT, JSON and registration recovery are exercised in smoke-six-workflows.mjs.
 
   await cliccaObbligatorio('[data-testid="navbar-share"]', "menu Condividi");
   await p.waitForSelector('[data-testid="share-copy-link"]', { timeout: 10_000 });
@@ -469,8 +396,8 @@ try {
   );
   check(vietate.length === 0, `nessuna scrittura verso progetti/condivisione/pubblicazione/log (${vietate.join(", ") || "zero"})`);
   check(!scritture.some((s) => s.includes("/api/activity")), "in particolare NESSUNA verso /api/activity");
-  check(download.length === 0, `nessun file scaricato (${download.join(", ") || "zero"})`);
-  check(await p.evaluate(() => window.__objectUrl) === 0, "nessun URL oggetto creato per portare fuori qualcosa");
+  check(download.length === 1, `un solo PNG richiesto e scaricato (${download.join(", ")})`);
+  check(await p.evaluate(() => window.__objectUrl) > 0, "il download ha creato un URL locale");
   const scrittureStorage = await p.evaluate(() => window.__scritture ?? []);
   const suContenuto = scrittureStorage.filter((k) => /clipboard|my-blocks/.test(k));
   check(suContenuto.length === 0, `nessuna scrittura di contenuto in localStorage (${suContenuto.join(", ") || "zero"})`);
@@ -553,7 +480,7 @@ try {
     );
   }
 
-  check(download.length === 0, `in tutta la sessione nessun file (${download.length})`);
+  check(download.length === 1, `nessun download aggiuntivo non richiesto (${download.length})`);
   check(!scritture.some((s) => s.includes("/api/projects/demo")), "e nessuna scrittura su /api/projects/demo");
 } catch (e) {
   check(false, "eccezione: " + String(e).slice(0, 220));

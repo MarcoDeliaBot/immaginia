@@ -23,6 +23,7 @@ import { cn } from "@/lib/utils";
 import { useI18n } from "@/lib/i18n";
 import { enReview } from "@/lib/i18n/en-review";
 import { registraDizionarioExtra } from "@/lib/i18n/extra";
+import { ReceiptHistory, type ReviewState } from "./receipt-history";
 
 // Le stringhe della revisione vivono fuori dal pacchetto iniziale (voce 32): si registrano qui.
 registraDizionarioExtra(enReview);
@@ -63,7 +64,7 @@ type ReviewData = {
   expiresAt: string;
   comments: ReviewComment[];
   versions: ReviewVersion[];
-  review: { status: string; actorName?: string | null };
+  review: ReviewState;
 };
 
 type Ancora = { x: number; y: number; w?: number; h?: number };
@@ -80,6 +81,7 @@ export const ReviewClient = () => {
   const [text, setText] = useState("");
   const [pin, setPin] = useState<Ancora | null>(null);
   const [sending, setSending] = useState(false);
+  const [loadedPreview, setLoadedPreview] = useState<string | null>(null);
   // ── VOCE 268 ── lo strumento (punto o area), il rettangolo in corso di
   // disegno, la risposta in corso e il confronto fra versioni.
   const [strumento, setStrumento] = useState<Strumento>("pin");
@@ -96,7 +98,7 @@ export const ReviewClient = () => {
   const load = useCallback(async () => {
     setLoading(true);
     try {
-      const response = await fetch(`/api/collaboration/review/${encodeURIComponent(token)}`);
+      const response = await fetch(`/api/collaboration/review/${encodeURIComponent(token)}`, { cache: "no-store" });
       if (response.status === 404) {
         setExpired(true);
         return;
@@ -227,9 +229,14 @@ export const ReviewClient = () => {
         {
           method: "PATCH",
           headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ guestName: name, status }),
+          body: JSON.stringify({ guestName: name, status, revision: data?.review.revision }),
         },
       );
+      if (response.status === 409) {
+        await load();
+        toast.error(t("workflow.reviewChanged"));
+        return;
+      }
       if (!response.ok) throw new Error();
       try { localStorage.setItem("immaginia.reviewerName", name.trim()); } catch {}
       await load();
@@ -381,7 +388,7 @@ export const ReviewClient = () => {
               style={{ aspectRatio: `${data.project.width}/${data.project.height}` }}
             >
               {data.project.thumbnailUrl ? (
-                <Image src={data.project.thumbnailUrl} alt={data.project.name} fill unoptimized className="object-contain" priority />
+                <Image key={data.review.revision} src={data.project.thumbnailUrl} alt={data.project.name} fill unoptimized className="object-contain" priority onLoad={() => setLoadedPreview(data.review.revision)} onError={() => setLoadedPreview(null)} />
               ) : (
                 <div className="grid h-full place-items-center p-8 text-center text-muted-foreground">{t("review.noPreview")}</div>
               )}
@@ -448,9 +455,10 @@ export const ReviewClient = () => {
             {data.role === "approver" && (
               <div className="grid grid-cols-2 gap-2">
                 <button data-testid="review-request-changes" type="button" disabled={sending} onClick={() => void decide("changes_requested")} className="inline-flex h-10 items-center justify-center gap-1.5 rounded-xl border border-red-200 text-sm font-medium text-red-700"><XCircle className="size-4" />{t("review.requestChanges")}</button>
-                <button data-testid="review-approve" type="button" disabled={sending} onClick={() => void decide("approved")} className="inline-flex h-10 items-center justify-center gap-1.5 rounded-xl bg-emerald-600 text-sm font-semibold text-primary-foreground"><CheckCircle2 className="size-4" />{t("review.approve")}</button>
+                <button data-testid="review-approve" type="button" disabled={sending || !data.review.revision || loadedPreview !== data.review.revision} onClick={() => void decide("approved")} className="inline-flex h-10 items-center justify-center gap-1.5 rounded-xl bg-emerald-600 text-sm font-semibold text-primary-foreground disabled:opacity-50"><CheckCircle2 className="size-4" />{t("review.approve")}</button>
               </div>
             )}
+            <ReceiptHistory review={data.review} compare={(base) => { setConfronto({ base }); setSlider(50); }} />
             {!confronto && ultimaVersione && ultimaVersione.thumbnailUrl && (
               <button
                 type="button"
