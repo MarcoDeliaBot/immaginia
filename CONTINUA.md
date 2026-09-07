@@ -1,6 +1,6 @@
 # CONTINUA.md — Stato del progetto Immaginia (per riprendere il lavoro)
 
-> Aggiornato: **6 settembre 2026** · ultima release numerata: roadmap
+> Aggiornato: **7 settembre 2026** · ultima release numerata: roadmap
 > 2026.08.03-103. Questo file È la memoria del progetto.
 > ⚠️ **La versione è ferma al 3 agosto e la data no, ed è giusto così**: dal 3/8
 > le consegne escono **senza numero di release**, quindi il numero non misura
@@ -24,6 +24,37 @@
 > pretende, e `e2e/smoke-i18n-estratti.mjs` apre in browser ogni superficie
 > estratta per verificare che non compaia una chiave grezza al posto del testo.
 
+
+## 7 settembre 2026 — conservazione online e integrazione delle sei novità
+
+Su richiesta di Marco sono stati salvati su GitHub il codice dei sei percorsi,
+il piano con 40 idee e dieci prompt, le analisi e il cantiere originale ricevuto.
+L'ingresso unico è `docs/INDICE-MARCO.md`. Backup: `codex/six-product-workflows`
+(`2af3b9ed`); integrazione: `codex/six-workflows-release`, PR #44. L'anteprima
+Vercel di `61565fae` è Ready: non è una ricevuta di pubblicazione su www.
+
+La roadmap pubblica mancava dei testi di 19 consegne registrate come concluse:
+aggiunti dai criteri canonici, rimossi i riferimenti superati dalle cose da fare,
+rigenerati elenco e pagina (103 consegne; controllo 7/7). Il registro completo
+rimane intatto. Il banco locale con dati simulati non viene esposto in rete.
+
+L'integrazione ha fatto emergere difetti preesistenti nei controlli: aggiornato
+fast-uri a 3.1.7; 33 testi fuori registro corretti; due conteggi di colori su
+gradienti fissi aggiornati dopo aver verificato i due hover; tre screenshot
+diagnostici affidati al raccoglitore esistente. La finta base dati delle prove
+anteprime ora distingue la SELECT degli ID dalla DELETE (entrambe necessarie).
+
+Il rito conteneva due copie identiche consecutive del controllo schema: ora
+lo esegue una sola volta, con le stesse protezioni. Le prove verificano anche
+il rifiuto del push per errori del migratore o nome assente. Non sono state
+eseguite query né migrazioni su Neon. La fotografia e l'adozione della produzione
+restano attività distinte da questa conservazione.
+
+Per il peso dell'editor, 151 testi di pannelli diventano dizionari caricati con
+quei pannelli; i 28 testi del calendario sono nel dizionario del Planner.
+Valori inglesi e chiavi restano gli stessi. Nessun tetto di peso alzato.
+TypeScript, lint e i controlli corretti sono verdi; nuova build e collaudo browser
+sono in corso. La ricevuta delle sei novità distingue le prove per versione.
 
 ## 6 settembre 2026 — rendere riconoscibile il pulsante dei percorsi
 

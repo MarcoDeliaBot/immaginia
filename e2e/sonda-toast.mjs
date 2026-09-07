@@ -1,6 +1,6 @@
 // INCARICO TOAST PAGAMENTO — il toast giallo sul vivo, con screenshot.
 import { chromium } from "playwright";
-import { BASE_URL, launchOptions } from "./e2e-base.mjs";
+import { scattoDiagnostico, BASE_URL, launchOptions } from "./e2e-base.mjs";
 
 const browser = await chromium.launch(launchOptions);
 const pg = await (await browser.newContext({ viewport: { width: 1500, height: 1000 } })).newPage();
@@ -16,7 +16,7 @@ try {
   const toast = pg.locator("[data-sonner-toast]").first();
   const testo = (await toast.innerText()).replace(/\s+/g, " ").trim();
   console.log("TOAST:", testo.slice(0, 120));
-  await pg.screenshot({ path: "/tmp/toast-ritardo.png" });
+  await scattoDiagnostico(pg, { path: "/tmp/toast-ritardo.png" });
   console.log("SCREENSHOT: /tmp/toast-ritardo.png");
   // una volta per sessione: navigazione interna e il toast non riappare
   const conteggioDopo = await pg.locator("[data-sonner-toast]").count();

@@ -2967,7 +2967,7 @@ export const de: Record<TranslationKey, string> = {
   "traduci.servizioAssente": "Übersetzungsdienst nicht erreichbar: die Originaltexte bleiben als bearbeitbare Textboxen stehen",
   "traduci.fatto": "{n} Beschriftungen übersetzt, {m} zu prüfen",
   "aiCanvas.titolo": "Kompositionsassistent",
-  "aiCanvas.desc": "Vorschläge aus deiner Leinwand. Sie werden einzeln bestätigt — nie automatisch.",
+  "aiCanvas.desc": "Vorschläge aus deiner Leinwand. Bestätige jeden Vorschlag einzeln — nichts wird automatisch angewendet.",
   "aiCanvas.chiedi": "Vorschläge machen",
   "aiCanvas.niente": "Deine Leinwand ist schon in Ordnung: nichts vorzuschlagen.",
   "aiCanvas.proposto": "Vorgeschlagen",

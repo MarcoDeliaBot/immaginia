@@ -24,6 +24,8 @@ async function fixture({
   stagingSegreti = false,
   conferma = '',
   commitDopoStaging = '',
+  migrazioneSecco = 0,
+  migrazioneApplica = 0,
 } = {}) {
   const root = await mkdtemp(path.join(tmpdir(), 'immaginia-publish-test-'));
   const repo = path.join(root, 'repo');
@@ -100,6 +102,14 @@ printf '${name}\\n' >> "$FAKE_EVENTS"
 if [[ -e "$FAKE_SEMAFORO" ]]; then printf '${name}\\n' >> "$FAKE_SEMAFORO_EVENTS"; fi
 ${name === 'backup' ? "printf 'BACKUP_OK=finto\\n'" : ''}
 ${spostaHead}
+if [[ "\${1:-} \${2:-}" == 'node scripts/migra-db.mjs' ]]; then
+  printf 'schema %s\\n' "\${*:3}" >> "$FAKE_EVENTS"
+  case "\${3:-}" in
+    --secco) exit "$FAKE_MIGRAZIONE_SECCO" ;;
+    --applica) exit "$FAKE_MIGRAZIONE_APPLICA" ;;
+    *) exit 90 ;;
+  esac
+fi
 ${name === 'staging' && stagingFallisce ? 'exit 1' : ''}
 ${extraStaging}
 `);
@@ -152,6 +162,8 @@ ${extraStaging}
     FAKE_WORKFLOW: workflowFile,
     FAKE_HEAD_FILE: headFile,
     FAKE_QUALITY_STATE: 'active',
+    FAKE_MIGRAZIONE_SECCO: String(migrazioneSecco),
+    FAKE_MIGRAZIONE_APPLICA: String(migrazioneApplica),
   };
 
   return {
@@ -389,7 +401,7 @@ test('se un altro agente committa durante i controlli, il push si rifiuta e lo d
 });
 
 test('senza movimenti si spinge il commit sigillato, mai la parola HEAD', async (t) => {
-  const f = await fixture({ ahead: 1, conferma: 'PUBBLICA MAIN\n' });
+  const f = await fixture({ ahead: 1, conferma: 'PUBBLICA MAIN\nprova_db\n' });
   t.after(() => rm(f.root, { recursive: true, force: true }));
   const result = f.run('daily');
   const eventi = await readFile(f.events, 'utf8');
@@ -401,7 +413,48 @@ test('senza movimenti si spinge il commit sigillato, mai la parola HEAD', async 
   assert.doesNotMatch(eventi, /push HEAD:main/, 'il push non deve spedire la parola HEAD');
   assert.match(result.stdout, /PUSH_OK=abc1234/);
   assert.match(eventi, /verifica --commit abc1234/, 'il passo [4/4] deve guardare il commit sigillato');
+  assert.equal(eventi.split('\n').filter((riga) => riga.startsWith('schema ')).length, 1,
+    'lo schema corrente si controlla una sola volta, senza applicare migrazioni');
+  assert.match(eventi, /schema --secco --produzione --conferma prova_db/);
   assert.equal(await readFile(f.stateFile, 'utf8'), `${fixedDate}\n`);
+});
+
+test('solo il codice 3 della prova a secco autorizza il passo applicativo', async (t) => {
+  const f = await fixture({ ahead: 1, conferma: 'PUBBLICA MAIN\nprova_db\n', migrazioneSecco: 3 });
+  t.after(() => rm(f.root, { recursive: true, force: true }));
+  const result = f.run('daily');
+  const eventi = await readFile(f.events, 'utf8');
+  assert.equal(result.status, 0, result.stderr);
+  assert.deepEqual(eventi.split('\n').filter((riga) => riga.startsWith('schema ')), [
+    'schema --secco --produzione --conferma prova_db',
+    'schema --applica --produzione --conferma prova_db',
+  ]);
+  assert.ok(eventi.indexOf('schema --applica') < eventi.indexOf('push abc1234:main'));
+});
+
+for (const codice of [1, 2, 4, 5, 6, 7]) {
+  test(`il controllo schema fallito (${codice}) impedisce applicazione e push`, async (t) => {
+    const f = await fixture({ ahead: 1, conferma: 'PUBBLICA MAIN\nprova_db\n', migrazioneSecco: codice });
+    t.after(() => rm(f.root, { recursive: true, force: true }));
+    assert.equal(f.run('daily').status, codice);
+    assert.doesNotMatch(await readFile(f.events, 'utf8'), /--applica|push|verifica/);
+    assert.equal(existsSync(f.stateFile), false);
+  });
+}
+
+test('la migrazione fallita impedisce push e attestazione online', async (t) => {
+  const f = await fixture({ ahead: 1, conferma: 'PUBBLICA MAIN\nprova_db\n', migrazioneSecco: 3, migrazioneApplica: 5 });
+  t.after(() => rm(f.root, { recursive: true, force: true }));
+  assert.equal(f.run('daily').status, 5);
+  assert.doesNotMatch(await readFile(f.events, 'utf8'), /push|verifica/);
+  assert.equal(existsSync(f.stateFile), false);
+});
+
+test('senza nome del database non parte neppure il controllo schema', async (t) => {
+  const f = await fixture({ ahead: 1, conferma: 'PUBBLICA MAIN\n\n' });
+  t.after(() => rm(f.root, { recursive: true, force: true }));
+  assert.notEqual(f.run('daily').status, 0);
+  assert.doesNotMatch(await readFile(f.events, 'utf8'), /schema |push|verifica/);
 });
 
 // ── LA PAROLA D'ORDINE SBAGLIATA DEVE DIRE COSA HA RICEVUTO (26/8) ───────────

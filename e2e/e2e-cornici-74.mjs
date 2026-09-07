@@ -10,7 +10,7 @@
 import { chromium } from "playwright";
 import fs from "node:fs";
 
-import { BASE_URL, launchOptions } from "./e2e-base.mjs";
+import { scattoDiagnostico, BASE_URL, launchOptions } from "./e2e-base.mjs";
 
 const fallite = [];
 const check = (c, m) => { console.log(`${c ? "PASS" : "FAIL"} · ${m}`); if (!c) fallite.push(m); };
@@ -19,7 +19,7 @@ const browser = await chromium.launch(launchOptions);
 
 const OUT = "tmp/inc74";
 fs.mkdirSync(OUT, { recursive: true });
-const shoot = (p, n) => p.screenshot({ path: `${OUT}/${n}.png`, fullPage: false });
+const shoot = (p, n) => scattoDiagnostico(p, { path: `${OUT}/${n}.png`, fullPage: false });
 const ctx = await browser.newContext({ viewport: { width: 1500, height: 1000 } });
 const pg = await ctx.newPage();
 const errori = [];

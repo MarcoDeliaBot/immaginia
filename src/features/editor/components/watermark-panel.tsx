@@ -1,5 +1,9 @@
 "use client";
 
+import { enWatermark } from "@/lib/i18n/en-watermark";
+import { registraDizionarioExtra } from "@/lib/i18n/extra";
+registraDizionarioExtra(enWatermark);
+
 import { useEffect, useRef, useState } from "react";
 import { FileImage, Loader, Repeat2, Trash2, Type } from "lucide-react";
 

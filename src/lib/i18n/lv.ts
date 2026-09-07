@@ -2967,7 +2967,7 @@ export const lv: Record<TranslationKey, string> = {
   "traduci.servizioAssente": "Tulkošanas pakalpojums nav pieejams: oriģinālie uzraksti paliek kā rediģējami teksta lauki",
   "traduci.fatto": "Tulkoti uzraksti: {n}, pārskatīt: {m}",
   "aiCanvas.titolo": "Kompozīcijas palīgs",
-  "aiCanvas.desc": "Ieteikumi, dzimuši no jūsu audekla. Tie tiek apstiprināti pa vienam, nekad automātiski.",
+  "aiCanvas.desc": "Ieteikumi, kas balstīti uz tavu audeklu. Apstiprini tos pa vienam — nekas netiek piemērots automātiski.",
   "aiCanvas.chiedi": "Ierosināt ieteikumus",
   "aiCanvas.niente": "Tavs audekls jau ir kārtībā: nekas nav ko ieteikt.",
   "aiCanvas.proposto": "Ieteikts",
@@ -3090,7 +3090,7 @@ export const lv: Record<TranslationKey, string> = {
   "brand.tema.formato": "Šis fails nav atpazīstama tēma",
   "brand.tema.versione": "Nezināma faila versija",
   "brand.tema.vuoto": "Failā nav izmantojamas tēmas",
-  "brand.tema.offlineCoda": "Jūs esat bez sazini: tēma saglabāta šajā ierīcē un tiks sinhronizēta, atjaunojot savienojumu",
+  "brand.tema.offlineCoda": "Tu esi bezsaistē: tēma saglabāta šajā ierīcē un tiks sinhronizēta, atjaunojot savienojumu",
   "brand.tema.offlineOk": "Bezsaistē rediģētā tēma atkal ir tiešsaistē",
   "brand.tema.regola": "Uzvar pēdējās izmaiņas",
   // BEGIN CAMPAIGN WORKFLOW

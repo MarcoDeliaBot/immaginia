@@ -1,6 +1,14 @@
 {
  "_nota": "I TESTI PUBBLICI DEI LAVORI, PER VOCE (25/8). L'inglese si scrive PRIMA ed è la versione canonica; l'italiano subito dopo. QUALI voci compaiono e in QUALE sezione lo decide il filtro (scripts/lavori-pubblici-lib.mjs) leggendo ROADMAP.md: questo file dà solo le parole. Il generatore diventa ROSSO se una voce pubblicabile non ha il suo testo qui, o se un testo qui punta a una voce che non è più in quello stato: è il cancello che impedisce alla pagina di mentire. Le chiavi di `consegnate` sono gli ID della coda; `inCorso` e `prossimi` raggruppano più voci in una riga pubblica (capacità, mai promesse datate).",
  "consegnate": {
+  "11": {
+   "en": "The home page shows the same example design on desktop and phone.",
+   "it": "La home mostra lo stesso progetto di esempio sul computer e sul telefono."
+  },
+  "36": {
+   "en": "Contact requests connect creators with people looking for their work.",
+   "it": "Le richieste di contatto collegano chi crea con chi cerca un creativo."
+  },
   "37": {
    "en": "The font catalog grows to 312 curated families in categories (sans, serif, display, handwriting, mono, occasions and world fonts), loads on demand so the editor stays fast, and a public page lists every license.",
    "it": "Il catalogo font cresce a 312 famiglie curate per categorie (sans, serif, display, scrittura a mano, mono, ricorrenze e font del mondo), si carica a richiesta così l’editor resta veloce, e una pagina pubblica elenca tutte le licenze."
@@ -21,9 +29,17 @@
    "en": "Rewards moved under the avatar menu too, next to Settings",
    "it": "Anche «Premi» è passato nel menu sotto l'avatar, accanto a «Impostazioni»"
   },
+  "60": {
+   "en": "Tools for AI vector illustrations and converting raster images to SVG.",
+   "it": "Strumenti per illustrazioni vettoriali AI e conversione delle immagini raster in SVG."
+  },
   "62": {
    "en": "Real text effects, applied directly on the canvas",
    "it": "Effetti veri sul testo, direttamente sulla tela"
+  },
+  "64": {
+   "en": "Magic Layers recognises text in an image and suggests its original font.",
+   "it": "Livelli Magici riconosce il testo in un’immagine e ne propone il font originale."
   },
   "65": {
    "en": "The music engine was chosen by comparing established open libraries, on licence and quality",
@@ -44,6 +60,14 @@
   "77": {
    "en": "The sign-up page presents the product properly instead of a bare form",
    "it": "La pagina d'ingresso presenta il prodotto come si deve, non un modulo spoglio"
+  },
+  "79": {
+   "en": "Projects in the trash have a recovery period before the scheduled permanent cleanup after 60 days.",
+   "it": "I progetti nel cestino hanno un periodo di recupero prima della pulizia definitiva prevista dopo 60 giorni."
+  },
+  "82": {
+   "en": "Extra project actions load when opened, making the dashboard lighter.",
+   "it": "Le azioni aggiuntive sui progetti si caricano quando le apri, rendendo la dashboard più leggera."
   },
   "83": {
    "en": "Fixed: after applying an effect, changing the text colour could leave white text on a white page — the colour now follows what you chose",
@@ -89,6 +113,10 @@
    "en": "Generated images open in a viewer with click, zoom and pinch, on desktop and phone",
    "it": "Le immagini generate si aprono in un visore con clic, zoom e pizzico, su computer e telefono"
   },
+  "113": {
+   "en": "Retouch brushes let you state whether you want to remove, add or recolour an object.",
+   "it": "I pennelli di ritocco permettono di indicare se vuoi rimuovere, aggiungere o ricolorare un oggetto."
+  },
   "115": {
    "en": "An imported slide image becomes editable again: real OCR finds the lines and turns them into text boxes you can rewrite, with the image kept as the background.",
    "it": "Un’immagine di una diapositiva torna modificabile: l’OCR vero trova le righe e le trasforma in caselle di testo riscrivibili, con l’immagine come sfondo."
@@ -109,6 +137,10 @@
    "en": "The version you are running and the date of the last update, shown in the admin panel and the footer, straight from the deploy receipt",
    "it": "La versione che stai usando e la data dell'ultimo aggiornamento, nel pannello Admin e nel footer, prese dalla ricevuta reale del deploy"
   },
+  "144": {
+   "en": "Corrections improve the checked navigation and text editing paths in the editor.",
+   "it": "Le correzioni migliorano i percorsi verificati di navigazione e modifica del testo nell’editor."
+  },
   "146": {
    "en": "Saving is honest and reachable: Save now fires immediately, the save time shown is the one confirmed by the server, and when the server is down you get Retry plus a full offline copy of your project",
    "it": "Il salvataggio dice la verità ed è raggiungibile: «Salva ora» spedisce subito, l'ora mostrata è quella confermata dal server, e se il server non risponde trovi «Riprova» e la copia completa del progetto da scaricare"
@@ -116,6 +148,34 @@
   "147": {
    "en": "Fixed: the “2 months free” note now shows only where it is true — on annual billing",
    "it": "Corretto: la nota «2 mesi gratis» compare solo dove è vera, cioè sul pagamento annuale"
+  },
+  "150": {
+   "en": "Memories offers private collections for organising your memories.",
+   "it": "Memories offre raccolte private per organizzare i tuoi ricordi."
+  },
+  "152": {
+   "en": "When changing format, you can preview a layout that redistributes the content.",
+   "it": "Quando cambi formato, puoi vedere in anteprima un’impaginazione che ridistribuisce i contenuti."
+  },
+  "153": {
+   "en": "The AI Canvas panel lets you review composition suggestions and confirm or discard them.",
+   "it": "Il pannello AI Canvas permette di esaminare proposte di composizione e confermarle o scartarle."
+  },
+  "154": {
+   "en": "Tables remain editable in the editor, with controls for their content and structure.",
+   "it": "Le tabelle restano modificabili nell’editor, con controlli per contenuto e struttura."
+  },
+  "156": {
+   "en": "Image translation has a guided path for recognising and replacing the text in another language.",
+   "it": "La traduzione delle immagini ha un percorso guidato per riconoscere e sostituire il testo in un’altra lingua."
+  },
+  "160": {
+   "en": "Audio can be imported and converted for your projects.",
+   "it": "L’audio si può importare e convertire per i tuoi progetti."
+  },
+  "164": {
+   "en": "Project templates have publishing management and a community catalogue.",
+   "it": "I template dei progetti hanno una gestione della pubblicazione e un catalogo della community."
   },
   "166": {
    "en": "Share a project on WhatsApp from the Share menu — the review link is already written in the message",
@@ -176,6 +236,14 @@
   "198": {
    "en": "On the dark marketing pages, secondary and tertiary text are two distinct grays again — what matters reads first",
    "it": "Sulle pagine scure, il testo secondario e quello di servizio tornano due grigi diversi: prima si legge quello che conta"
+  },
+  "199": {
+   "en": "Public marketing pages keep their light paper appearance when the interface uses a dark theme.",
+   "it": "Le pagine pubbliche di presentazione conservano il foglio chiaro anche quando l’interfaccia usa il tema scuro."
+  },
+  "201": {
+   "en": "The help panel header follows the selected interface theme.",
+   "it": "L’intestazione del pannello di aiuto segue il tema dell’interfaccia."
   },
   "202": {
    "en": "The light overlays on dark surfaces now carry their own role, so restyling one area never changes another by accident",
@@ -321,6 +389,14 @@
    "en": "Advanced template management: edit the content of built-in templates (with a clear warning), clone them, and create new ones — all from the admin panel.",
    "it": "Gestione template avanzata: modifica il contenuto dei template predefiniti (con avviso chiaro), clonali e creane di nuovi — tutto dal pannello Admin."
   },
+  "277": {
+   "en": "Layered text compositions offer line weight, shadow and outline controls for titles and small logos.",
+   "it": "Le composizioni di testo a più livelli offrono peso, ombra e bordo per le righe di titoli e piccoli loghi."
+  },
+  "290": {
+   "en": "The Download panel brings digital and print formats together, with image size and quality options.",
+   "it": "Il pannello Scarica riunisce i formati digitali e di stampa, con opzioni per dimensioni e qualità delle immagini."
+  },
   "L10": {
    "en": "A music engine for original soundtracks, built on an open model with a verified licence",
    "it": "Un motore musicale per colonne sonore originali, costruito su un modello aperto con licenza verificata"
@@ -343,35 +419,24 @@
    "voci": [
     "91",
     "71",
-    "4",
-    "160"
+    "4"
    ],
-   "en": "Video Studio: a multi-track timeline, audio import, automatic reels and direct publishing to social networks",
-   "it": "Studio Video: timeline a più tracce, importazione dell'audio, reel automatici e pubblicazione diretta sulle reti sociali"
+   "en": "Video Studio: a multi-track timeline, automatic reels and direct publishing to social networks.",
+   "it": "Studio Video: timeline a più tracce, reel automatici e pubblicazione diretta sulle reti sociali."
   },
   {
    "voci": [
-    "61",
-    "113"
+    "61"
    ],
-   "en": "One clear entry point for AI in the editor, with explicit retouch brushes — add, remove, recolour",
-   "it": "Un ingresso solo per l'AI dentro l'editor, con pennelli di ritocco espliciti — aggiungi, togli, ricolora"
+   "en": "One clear entry point for AI inside the editor.",
+   "it": "Un ingresso chiaro e unico per l’AI dentro l’editor."
   },
   {
    "voci": [
-    "148",
-    "153"
+    "148"
    ],
-   "en": "Magic Start and an AI canvas: from a blank page to a first proposal made of real, editable layers — you always confirm",
-   "it": "Magic Start e una tela AI: dal foglio bianco a una prima proposta fatta di livelli veri e modificabili — confermi sempre tu"
-  },
-  {
-   "voci": [
-    "156",
-    "64"
-   ],
-   "en": "Full image translation, and OCR that recognises the original font as well as the words",
-   "it": "La traduzione completa dell'immagine, e un OCR che riconosce anche il font originale, non solo le parole"
+   "en": "Magic Start: from a blank page to a first proposal made of editable layers, subject to your confirmation.",
+   "it": "Magic Start: dal foglio bianco a una prima proposta di livelli modificabili, da confermare."
   },
   {
    "voci": [
@@ -400,27 +465,24 @@
   },
   {
    "voci": [
-    "149",
-    "150"
+    "149"
    ],
-   "en": "Reusable styles with a chain of attribution, and memory collections that are private by default",
-   "it": "Stili riusabili con la catena di attribuzione, e raccolte di ricordi private per impostazione"
+   "en": "Reusable styles and remix with a chain of attribution.",
+   "it": "Stili riusabili e remix con una catena di attribuzione."
   },
   {
    "voci": [
-    "29b",
-    "152"
+    "29b"
    ],
-   "en": "Smarter import and reflow: PSD text that stays text, slides that come back editable, layouts that adapt when the format changes",
-   "it": "Import e riflusso più intelligenti: i testi dei PSD restano testo, le diapositive tornano modificabili, il layout si riadatta quando cambia il formato"
+   "en": "More faithful import: PSD text that stays editable, and DXF support.",
+   "it": "Importazione più fedele: testi dei PSD che restano modificabili e supporto DXF."
   },
   {
    "voci": [
-    "82",
     "176"
    ],
-   "en": "Interface care across the board: a lighter dashboard, tidier panels",
-   "it": "Cura dell'interfaccia dappertutto: una dashboard più leggera, schermate verificate da telefono, pannelli in ordine, gerarchia del testo più chiara e contrasti misurati"
+   "en": "A clearer Elements panel, with easier navigation between its sections.",
+   "it": "Un pannello Elementi più chiaro, con una navigazione più semplice fra le sezioni."
   },
   {
    "voci": [
@@ -432,11 +494,10 @@
   {
    "voci": [
     "35",
-    "36",
     "38"
    ],
-   "en": "A community that gives back: rewards you can feel, protected contacts between creators and clients, a feed that values quality and variety",
-   "it": "Una community che restituisce: ricompense che si sentono, contatti protetti fra chi crea e chi cerca, un feed che premia qualità e varietà"
+   "en": "Community rewards and a feed that values quality and variety.",
+   "it": "Ricompense della community e un feed che valorizza qualità e varietà."
   },
   {
    "voci": [
@@ -456,16 +517,15 @@
  "prossimi": [
   {
    "voci": [
-    "39",
-    "60"
+    "39"
    ],
    "en": {
-    "title": "Sharper upscaling and AI vectors",
-    "text": "Upscaling that reconstructs detail instead of stretching pixels, and a path from image to editable vector graphics."
+    "title": "Sharper upscaling",
+    "text": "Upscaling that reconstructs detail instead of stretching pixels."
    },
    "it": {
-    "title": "Ingrandimento più nitido e vettoriale AI",
-    "text": "Un ingrandimento che ricostruisce il dettaglio invece di stirare i pixel, e la strada dall'immagine alla grafica vettoriale modificabile."
+    "title": "Ingrandimento più nitido",
+    "text": "Un ingrandimento che ricostruisce il dettaglio invece di stirare i pixel."
    }
   },
   {
@@ -509,19 +569,6 @@
   },
   {
    "voci": [
-    "164"
-   ],
-   "en": {
-    "title": "From project to template to community",
-    "text": "Share a project as a template with explicit consent, reviewed publication and a withdrawal that never touches other people's copies."
-   },
-   "it": {
-    "title": "Dal progetto al template, dal template alla comunità",
-    "text": "Trasformare un progetto in template con un consenso esplicito, una pubblicazione rivista e un ritiro che non tocca mai le copie degli altri."
-   }
-  },
-  {
-   "voci": [
     "165"
    ],
    "en": {
@@ -544,6 +591,32 @@
    "it": {
     "title": "Musica: si vede cosa sta suonando",
     "text": "Una luce rotante segna la traccia in riproduzione, e una barra trascinabile ti fa andare avanti e indietro nel brano."
+   }
+  },
+  {
+   "voci": [
+    "294"
+   ],
+   "en": {
+    "title": "A clear account of the product",
+    "text": "Explain which capabilities are available and which remain outside the product’s scope."
+   },
+   "it": {
+    "title": "Un quadro chiaro del prodotto",
+    "text": "Spiegare quali capacità sono disponibili e quali restano fuori dal perimetro del prodotto."
+   }
+  },
+  {
+   "voci": [
+    "298"
+   ],
+   "en": {
+    "title": "Report unwanted requests and messages",
+    "text": "A path to send contact requests and messages to the moderation team for review."
+   },
+   "it": {
+    "title": "Segnalare richieste e messaggi indesiderati",
+    "text": "Un percorso per sottoporre richieste di contatto e messaggi alla valutazione della moderazione."
    }
   }
  ]

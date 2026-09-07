@@ -1,5 +1,9 @@
 "use client";
 
+import { enBulk } from "@/lib/i18n/en-bulk";
+import { registraDizionarioExtra } from "@/lib/i18n/extra";
+registraDizionarioExtra(enBulk);
+
 // ─────────────────────────────────────────────────────────────────────────────
 // CREAZIONE IN BLOCCO — pannello (26/7, blocco B2 dell'analisi).
 //

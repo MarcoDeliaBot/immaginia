@@ -45,7 +45,7 @@
     },
     {
       "id": "carta-a-gradiente-viola-fisso",
-      "motivo": "la carta ha un gradiente viola scritto in chiaro nel codice (#7738f4 -> #942be7 -> #c520c5), identico di giorno e di notte apposta: sopra ci va il bianco. Dal 23/8 il token e' --su-scuro, che nomina esattamente questo — un velo chiaro su una superficie scura fissa.",
+      "motivo": "la carta ha un gradiente viola scritto in chiaro nel codice (#7738f4 -> #942be7 -> #c520c5), identico di giorno e di notte apposta: sopra ci va il bianco. Dal 23/8 il token e' --su-scuro, che nomina esattamente questo — un velo chiaro su una superficie scura fissa. Verifica 7/9: anche gli hover bg-su-scuro/90 di Riprendi e Vedi missioni stanno dentro lo stesso gradiente fisso; il conteggio comprende entrambi gli stati dei pulsanti.",
       "premessa": "linear-gradient(135deg,#7738f4",
       "classi": [
         "bg-primary-foreground",
@@ -53,8 +53,8 @@
         "bg-su-scuro"
       ],
       "file": {
-        "src/app/(dashboard)/cockpit/resume-card.tsx": 8,
-        "src/app/(dashboard)/quest-panel.tsx": 4
+        "src/app/(dashboard)/cockpit/resume-card.tsx": 9,
+        "src/app/(dashboard)/quest-panel.tsx": 5
       }
     },
     {

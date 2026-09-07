@@ -5,6 +5,10 @@
 > repository e affiancano questo registro, senza sostituirne voci e assegnazioni.
 > L'integrazione delle sei novità include l'aggiornamento correttivo di
 > `fast-uri` a 3.1.7, richiesto dal controllo di sicurezza del rilascio.
+> **7 settembre 2026 — riscontro della roadmap pubblica:** aggiunti i testi
+> mancanti per 19 consegne concluse nel registro, rigenerata la pagina con 103
+> consegne e ripulite le attività future superate. Le sei novità sono salvate
+> nel ramo di integrazione e nella PR #44; non sono dichiarate pubblicate su www.
 
 > **6 settembre 2026 — correzione selezione del testo, autorizzata da Marco.**
 > Il caso «pippo» ha isolato il salvataggio dei blocchi temporanei di digitazione.

@@ -1,5 +1,9 @@
 "use client";
 
+import { enDiagram } from "@/lib/i18n/en-diagram";
+import { registraDizionarioExtra } from "@/lib/i18n/extra";
+registraDizionarioExtra(enDiagram);
+
 // ─────────────────────────────────────────────────────────────────────────────
 // PANNELLO DIAGRAMMA (25/7).
 //

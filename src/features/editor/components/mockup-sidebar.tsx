@@ -1,5 +1,9 @@
 "use client";
 
+import { enMockup } from "@/lib/i18n/en-mockup";
+import { registraDizionarioExtra } from "@/lib/i18n/extra";
+registraDizionarioExtra(enMockup);
+
 // ─────────────────────────────────────────────────────────────────────────────
 // MOCKUP DI PRODOTTO — pannello (27/7, B4).
 //

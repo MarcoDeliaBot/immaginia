@@ -28,6 +28,8 @@ import { readFileSync } from "node:fs";
 import path from "node:path";
 import test, { mock } from "node:test";
 import { fileURLToPath, pathToFileURL } from "node:url";
+import { PgDialect } from "drizzle-orm/pg-core";
+import type { SQL } from "drizzle-orm";
 
 const QUI = path.dirname(fileURLToPath(import.meta.url));
 const RADICE = path.resolve(QUI, "..");
@@ -38,13 +40,18 @@ const M = mock as unknown as {
   module: (s: string, o: Record<string, unknown>) => void;
 };
 
-// ── il finto drizzle: ogni execute finisce nel registro, in ordine ──────────
+// SELECT e DELETE sono effetti distinti: la lettura degli snapshot precede
+// il ritiro, poi le cache devono essere invalidate dopo la sola DELETE.
 const registro: string[] = [];
 let dbGuasto: Error | null = null;
+const dialect = new PgDialect();
 const db = {
-  execute: async (_q: unknown) => {
-    if (dbGuasto) throw dbGuasto;
-    registro.push("sql:delete");
+  execute: async (query: SQL) => {
+    const sql = dialect.sqlToQuery(query).sql.trim();
+    const kind = /^SELECT\b/i.test(sql) ? "select" : /^DELETE\b/i.test(sql) ? "delete" : null;
+    assert.ok(kind, "il ritiro può soltanto leggere gli snapshot e cancellarli");
+    if (kind === "delete" && dbGuasto) throw dbGuasto;
+    registro.push(`sql:${kind}`);
     return { rows: [] };
   },
 };
@@ -82,6 +89,7 @@ test("⚠️ il ritiro, DOPO la DELETE, butta design-meta E design-og — in que
   const esito = await ritiraPubblicazione("p1", "u1");
   assert.equal(esito.anteprimeInvalidate, true);
   assert.deepEqual(registro, [
+    "sql:select",
     "sql:delete",
     "revalidate:design-meta",
     "revalidate:design-og",
@@ -97,7 +105,7 @@ test("⚠️ il guasto dell'invalidazione NON nega un ritiro riuscito", async ()
     const esito = await ritiraPubblicazione("p1", "u1");
     // la riga è sparita e si dice: nessuna eccezione risale al chiamante
     assert.equal(esito.anteprimeInvalidate, false);
-    assert.deepEqual(registro, ["sql:delete"]);
+    assert.deepEqual(registro, ["sql:select", "sql:delete"]);
     // il guasto si dice, una volta: le sue conseguenze durano fino alla scadenza
     assert.equal(zitto.mock.callCount(), 1);
   } finally {
@@ -111,7 +119,7 @@ test("⚠️ ma un guasto della DELETE risale al chiamante: il ritiro NON c'è s
   dbGuasto = new Error("connessione caduta");
   await assert.rejects(() => ritiraPubblicazione("p1", "u1"));
   // e nessun tag si butta: le anteprime dicono ancora la verità
-  assert.deepEqual(registro, []);
+  assert.deepEqual(registro, ["sql:select"]);
 });
 
 test("i tag vivono in UN posto solo e gli altri li importano", () => {

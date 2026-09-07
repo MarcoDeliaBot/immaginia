@@ -2981,7 +2981,7 @@ export const bg: Record<TranslationKey, string> = {
   "libro.testoPagina": "Текст на страницата",
   "libro.operazioni": "Операции",
   "libro.sondaggio": "Анкетиране",
-  "libro.nonPuoiScrivere": "Вашата роля не може да пише това поле.",
+  "libro.nonPuoiScrivere": "Твоята роля не позволява да редактираш това поле.",
   "remix.menu": "Запази като стил",
   "remix.menu.desc": "Извлечи стила на избраното: цветове, шрифтове и разстояния, с твоя подпис и избраните разрешения.",
   "remix.titolo": "Стил за многократна употреба",
