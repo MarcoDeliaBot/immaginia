@@ -24,7 +24,15 @@
 
 import { useEffect, useMemo, useState } from "react";
 import { useQueryClient } from "@tanstack/react-query";
-import { Loader2, Palette, Plus, Trash2, X } from "lucide-react";
+import { Download, Loader2, Palette, Plus, Trash2, Upload, X } from "lucide-react";
+import {
+  leggiCodaOffline,
+  leggiFileTema,
+  mettiInCodaOffline,
+  riconciliaKitOffline,
+  serializzaFileTema,
+  svuotaCodaOffline,
+} from "@/features/brand/tema-file";
 import { toast } from "sonner";
 
 import { UploadButton, indirizzoDelFile } from "@/lib/uploadthing";
@@ -85,6 +93,38 @@ export const BrandKitClient = () => {
     if (data && !bozza) setBozza(data);
   }, [data, bozza]);
 
+  // ── RICONCILIAZIONE OFFLINE (voce 126): al montaggio e al ritorno della
+  // rete, il kit in coda si carica sull'account — vince la modifica locale;
+  // se l'account ha già lo stesso tema, niente scritture a vuoto (regola di
+  // tema-file.ts, stessa forma di tema/conto.ts).
+  useEffect(() => {
+    const riconcilii = async () => {
+      const inCoda = leggiCodaOffline();
+      if (!inCoda) return;
+      const decisione = riconciliaKitOffline(inCoda, data ?? null);
+      if (decisione.tipo !== "carica") {
+        svuotaCodaOffline();
+        return;
+      }
+      try {
+        const risposta = await fetch("/api/brand", {
+          method: "PUT",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(decisione.kit),
+        });
+        if (!risposta.ok) return;
+        svuotaCodaOffline();
+        toast.success(t("brand.tema.offlineOk"), { duration: 8000 });
+        void queryClient.invalidateQueries({ queryKey: CHIAVE_BRAND_KIT });
+      } catch {
+        /* ancora offline: la coda resta, si riproverà al prossimo giro */
+      }
+    };
+    void riconcilii();
+    window.addEventListener("online", riconcilii);
+    return () => window.removeEventListener("online", riconcilii);
+  }, [data, queryClient, t]);
+
   const kit = bozza ?? data ?? null;
   const modificato = useMemo(
     () => !!kit && !!data && JSON.stringify(kit) !== JSON.stringify(data),
@@ -129,11 +169,68 @@ export const BrandKitClient = () => {
     salva.mutate(kit, {
       onSuccess: (salvato) => {
         setBozza(salvato);
+        // una scrittura riuscita svuota la coda offline: è lo stesso kit
+        svuotaCodaOffline();
         toast.success(t("brand.saved"));
       },
-      onError: () => toast.error(t("brand.saveFailed")),
+      // VOCE 126: se la rete non passa, il kit resta sul dispositivo e torna
+      // online da solo. La regola è quella del motore (tema-file.ts):
+      // l'ultima modifica vince, e non crea doppioni — è lo stesso kit.
+      onError: () => {
+        mettiInCodaOffline(kit);
+        toast.warning(t("brand.tema.offlineCoda"), { duration: 8000 });
+      },
     });
   };
+
+  // ── ESPORTA (voce 126): versione in testa, data di export, kit ──
+  const scaricaTema = () => {
+    const blob = new Blob([serializzaFileTema(kit)], { type: "application/json" });
+    const url = URL.createObjectURL(blob);
+    const tavola = document.createElement("a");
+    tavola.href = url;
+    tavola.download = `tema-${(kit.nome || "brand").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") || "brand"}.json`;
+    tavola.click();
+    URL.revokeObjectURL(url);
+  };
+
+  // ── IMPORTA (voce 126): lettura onesta o rifiuta ──
+  const importaTema = async (file: File) => {
+    let grezzo: unknown = null;
+    try {
+      grezzo = JSON.parse(await file.text());
+    } catch {
+      toast.error(t("brand.tema.formato"), { duration: 8000 });
+      return;
+    }
+    const esito = leggiFileTema(grezzo);
+    if (!esito.ok) {
+      const motivi: Record<string, string> = {
+        formato: t("brand.tema.formato"),
+        versione: t("brand.tema.versione"),
+        vuoto: t("brand.tema.vuoto"),
+      };
+      toast.error(motivi[esito.motivo] ?? t("brand.tema.formato"), { duration: 8000 });
+      return;
+    }
+    salva.mutate(esito.kit, {
+      onSuccess: () => {
+        setBozza(esito.kit);
+        toast.success(
+          esito.esportatoIl
+            ? t("brand.tema.importataCon", { data: esito.esportatoIl.slice(0, 10) })
+            : t("brand.tema.importataOk"),
+          { duration: 8000 },
+        );
+      },
+      onError: () => {
+        mettiInCodaOffline(esito.kit);
+        toast.warning(t("brand.tema.offlineCoda"), { duration: 8000 });
+      },
+    });
+  };
+
+
 
   const percentuale = completezza(kit);
 
@@ -212,6 +309,37 @@ export const BrandKitClient = () => {
             <Plus className="size-4" /> {t("brand.addKit")}
           </button>
         )}
+      </div>
+
+      {/* VOCE 126 — il tema viaggia: esporta come file, importa con lettura
+          onesta (formato/versione/vuoto), e se la rete manca il kit resta in
+          coda sul dispositivo. La regola è scritta accanto ai bottoni. */}
+      <div data-testid="brand-tema-azioni" className="flex flex-wrap items-center gap-2">
+        <button
+          type="button"
+          data-testid="brand-esporta-tema"
+          onClick={scaricaTema}
+          className="flex items-center gap-1.5 rounded-full border border-border px-4 py-2 text-[14px] font-medium text-foreground transition hover:bg-muted"
+        >
+          <Download className="size-4" /> {t("brand.tema.esporta")}
+        </button>
+        <label
+          data-testid="brand-importa-tema"
+          className="flex cursor-pointer items-center gap-1.5 rounded-full border border-dashed border-border px-4 py-2 text-[14px] font-medium text-muted-foreground transition hover:bg-muted"
+        >
+          <Upload className="size-4" /> {t("brand.tema.importa")}
+          <input
+            type="file"
+            accept=".json,application/json"
+            className="hidden"
+            onChange={(event) => {
+              const file = event.target.files?.[0];
+              if (file) void importaTema(file);
+              event.target.value = "";
+            }}
+          />
+        </label>
+        <span className="text-[13px] text-muted-foreground">{t("brand.tema.regola")}</span>
       </div>
 
       {/* L'invito iniziale: chi arriva a kit vuoto non deve dedurre da dove si
