@@ -3091,7 +3091,7 @@ export const nl: Record<TranslationKey, string> = {
   "brand.tema.formato": "Dat bestand is geen herkenbaar thema",
   "brand.tema.versione": "Onbekende bestandsversie",
   "brand.tema.vuoto": "Het bestand bevat geen bruikbaar thema",
-  "brand.tema.offlineCoda": "U bent offline: het thema is opgeslagen op dit apparaat en synchroniseert wanneer u weer online bent",
+  "brand.tema.offlineCoda": "Je bent offline: het thema is opgeslagen op dit apparaat en synchroniseert wanneer je weer online bent"",
   "brand.tema.offlineOk": "Het offline bewerkte thema is weer online",
   "brand.tema.regola": "De laatste wijziging wint",
 };
