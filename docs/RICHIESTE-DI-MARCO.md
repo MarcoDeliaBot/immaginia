@@ -1,0 +1,102 @@
+# LE RICHIESTE DI MARCO — censimento e libro delle perdute
+
+> Tenuto dal cervello di cantiere. Nato il 6/9/2026 sera, quando Marco ha detto:
+> «ci sono molte mie richieste andate perse… avevo chiesto di scrivere tutto,
+> usavamo DOVE-SIAMO.md e altre tracce, ma non trovo più nulla».
+>
+> Questo file fa due cose. **Sezione 1**: un elenco, in una pagina sola, di
+> ogni richiesta di Marco che i registri conoscono — estratto da
+> `docs/DOVE-SIAMO.md` sul `main` di oggi cercando il marcatore «da Marco» nel
+> titolo delle voci (51 voci aperte, 9 chiuse). **Sezione 2**: le richieste che
+> Marco ricorda e che **nessun registro contiene**: si scrivono qui il giorno
+> stesso, con le sue parole, e restano rosse finché ZCode non le trasforma in
+> una voce con numero. **Sezione 3**: la regola per non perderne più.
+>
+> Base: `origin/main` a 5d7a3b62 (6/9 18:28).
+
+## 1. Quello che i registri sanno (51 voci aperte con «da Marco», per data)
+
+| stato | voce | titolo | come è entrata |
+|---|---|---|---|
+| 🟡 | 6 | Studio Video: transizioni, ritaglio e keyframe | la pausa è stata tolta da Marco il 2/8 |
+| ⛔ | 22 | Anima una foto: da immagine ferma a video | segnalata da Marco il 2/8 con la repo LongCat-Video |
+| 🟡 | 33 | «E ne nascono ogni giorno»: la frase resta, e diventa vera con n8n | DECISO da Marco il 4/8: «quando attiveremo n8n saranno decine al giorno» |
+| 🟡 | 40 | Le lingue che la home promette e l'applicazione non parla | riscritta il 7/8 perché non nominava le lingue chieste da Marco |
+| 🟡 | 53 | Dossier sul marchio «Immaginia» | chiesta da Marco il 5/8 |
+| 🔴 | 56 | Carta e griglie stampabili | segnalata da Marco il 5/8 con incompetech.com/graphpaper |
+| 🟡 | 78 | Collocamento sul mercato: come ci facciamo conoscere | chiesta da Marco il 6/8, misurata il 7/8 |
+| 🟡 | 100 | I prezzi salgono dal secondo anno, e il primo vale una volta sola | dettata da Marco l'8/8, «mai registrata» fino ad allora |
+| 🔴 | 109 | Salvataggio visibile su Google Drive | chiesto da Marco l'11/8 |
+| 🟡 | 110 | Qualità verificabile del preset Render 3D | verifica chiesta da Marco l'11/8 |
+| 🟡 | 112 | Ritocco del ritratto, e gli effetti «cartone» | dall'analisi di PaddleGAN chiesta da Marco il 12/8 |
+| 🟡 | 117 | Registro completo delle generazioni e console Admin | chiesta da Marco il 12/8; ampliata: «oltre al prompt voglio anche le opzioni» |
+| 🟡 | 119 | Collaudare account/Community dopo la migrazione Admin | chiesta da Marco il 12/8 |
+| 🟡 | 120 | Collaudare Salva, riapri e correggi sul cloud | chiesta da Marco il 12/8 |
+| 🟡 | 121 | Collaudare font Unicode e preflight KDP | chiesta da Marco il 12/8 |
+| 🟡 | 122 | Chiudere i test automatici lunghi e Community autenticata | chiesta da Marco il 12/8 |
+| 🟡 | 123 | Completare calendario internazionale e fonti Pro | chiesta da Marco il 12/8; ampliata con Google, calendari lunari, sport e feste |
+| 🟡 | 126 | Import/export temi e riconciliazione offline | chiesta da Marco il 12/8 |
+| 🟡 | 127 | Far crescere il catalogo Planner senza perdere provenienza | chiesto da Marco il 12/8 |
+| ⛔ | 128 | Chiudere livello commerciale e prodotto Planner futuro | chiesta da Marco il 12/8 |
+| ⛔ | 129 | Gallery dei prompt migliori, privata per impostazione predefinita | chiesta da Marco il 12/8 |
+| 🟡 | 132 | Modalità giorno/notte unica in tutto il sito | chiesta da Marco il 13/8 dopo il collaudo di /roadmap |
+| 🟡 | 135 | Rimuovi dalla mia raccolta, conserva nell'archivio legale | chiesta da Marco il 13/8 |
+| 🟡 | 136 | PhotoBook: da fotografie a un libro già bello | chiesta direttamente da Marco il 13/8 |
+| 🔵 | 138 | Libreria creativa unificata e piacevole | chiesta da Marco il 14/8 dopo il confronto con HyCanvas e Presenton |
+| 🟡 | 139 | Dati visuali completi e modificabili | chiesta da Marco il 14/8 |
+| 🟡 | 140 | Icone e adesivi animati con provenienza | chiesta da Marco il 14/8 |
+| 🟡 | 15 | Hero: modelli professionali | DIREZIONE da Marco 17/8: «i template yft si convertono in inglese, se entrano» |
+| 🟡 | 141 | Template Studio | DIREZIONE da Marco 17/8 (come sopra) |
+| 🟡 | 155 | Strumenti creativi strutturali | DIREZIONE da Marco 17/8: «yft-design: si prendono gli algoritmi, non i template cinesi» |
+| ⛔ | 26 | Prezzi per mercato | cifre DECISE da Marco il 17/8 |
+| ⛔ | 73 | Le pagine modello prendono il prefisso di lingua | DECISO da Marco il 17/8: «MERCATO: il mondo, non l'Italia» |
+| 🟡 | 92 | Chi c'è in beta resta gratis | data DECISA da Marco il 17/8: «si chiude il giorno del primo annuncio» |
+| 🔴 | 161 | Chi può regalare quota AI, e chi no | decisa da Marco il 17/8 |
+| 🔴 | 162 | I numeri dei limiti AI | decisi da Marco il 17/8 |
+| 🔴 | 163 | La scala dei ruoli, e la moderazione dei contenuti pubblici | decisa da Marco il 17/8 |
+| 🔴 | 165 | Superare Canva sull'audio | voluta da Marco il 17/8: «il punto interrogativo si toglie, è deciso» |
+| 🟡 | 176 | Riordino del pannello Elementi | richiesta da Marco il 18/8, con decisione già presa |
+| 🟡 | 183 | URL localizzate per ogni pagina, funzione ed elemento | principio detto da Marco il 19/8: «Immaginia non è un prodotto italiano» |
+| 🟡 | 186 | Tradurre tutto in tutte le lingue | ordinato da Marco il 19/8: «la roadmap pubblica deve essere tradotta in tutte le lingue» |
+| 🔴 | 192 | I 17 template predefiniti nel codice non si possono modificare | chiesta da Marco il 20/8 (fatta, `b5176c02`: la riga aspetta ZCode) |
+| 🟡 | 238 | Una libreria di musiche libere nello Studio Video | da Polotno, chiesta da Marco il 26/8 |
+| 🔴 | 246 | Il censimento delle app | ricerca chiesta da Marco il 28/8 |
+| 🔴 | 248 | Condivisione: solo vista o editabile | chiesta da Marco il 28/8, solo utenti paganti |
+| 🔴 | 254 | Espandi immagine (outpainting) | chiesta da Marco il 29/8; sbloccata il 30/8 |
+| 🟡 | 264 | Admin, stili di testo: anteprima viva | IMPORTANTISSIMO, da Marco il 30/8 con screenshot |
+| 🔴 | 276 | Export PSD solo PRO, con la corona | deciso da Marco il 30/8 |
+| 🔴 | 278 | Musica: riga viva e barra di progresso | chiesta da Marco il 31/8 |
+| 🔴 | 292 | I quattro tetti alzati senza voce: la correzione | correzione ordinata da Marco («PUNTO 4 SÌ») |
+| 🔵 | 250 | Livelli Magici V2 | voce di Marco; pipeline decisa il 29/8 |
+| 🔴 | 257 | Voce narrante italiana (TTS) a crediti | dalla ricerca repo di Marco il 29/8 |
+
+Chiuse con marcatore, nello storico: 87 (Community sotto l'avatar), 160 (importare un audio), 199 (la carta del marketing non si spegne di notte), 235 (chi ha Ultra si vedeva scritto «Pro»), X13, X18, e tre senza numero.
+
+**Registrate oggi da ZCode, lettere ancora da scrivere** (ROADMAP «6/9 (2) — due correzioni di disegno ordinate da Marco»): le griglie stampabili si spostano in Sfondi con sezione «Griglie»; **card Cornici e card Collage aprono la stessa corsia** (`shape-sidebar.tsx:1207` e `:1227` chiamano entrambe `onChangeActiveTool(frames)`) — la card Collage deve aprire sulle sezioni COLLAGE.
+
+## 2. Le perdute — ritrovate il 6/9 dalla memoria di Marco
+
+| # | richiesta (parole di Marco) | cercata in | esito | cosa manca |
+|---|---|---|---|---|
+| P1 | «la divisione netta fra collage fotografico e cornici» | ROADMAP, DOVE-SIAMO, CONTINUA.md (27.669 righe), codice | **ritrovata, in parte**: i difetti del collage 223/224 sono chiusi (26/8); la confusione fra le due card è **registrata oggi** da ZCode come correzione di disegno n. 2; nel codice collage e cornici sono già due moduli (`collage.ts`, `editor-collage.ts`, `frames.ts`) ma **una corsia sola** nel pannello | la lettera (Gemello 1, territorio editor); e la parola di Marco su cosa vuol dire «netta»: due pannelli, o un pannello con due ingressi? |
+| P2 | «importazione coatta dei template da Elementor o altre sorgenti» | ROADMAP, DOVE-SIAMO, CONTINUA.md, docs/ | **mai registrata**: zero occorrenze di «elementor» ovunque; le cose vicine sono i template yft (direzione del 17/8: «si convertono in inglese, se entrano»), l'importazione dei 4 template canva-clone del 17/7 (`72526d7f`) e la PR #8 (chiusa l'1/9, mai fusa) | **tutto**: cosa vuol dire «coatta» (importare a forza un catalogo intero? un convertitore che l'utente usa?), quali «altre sorgenti», e la licenza — la regola di casa è «si prendono gli algoritmi, non i template» finché la licenza non è verificata |
+| P3 | «n8n per la generazione dei template» | idem | **registrata**: voce 9 (il workflow c'è: `n8n/template-factory.json` si importa in n8n e sforna modelli via `POST /api/templates/ingest`, «metà chiusa» il 4/8) e voce 33 (decisa da Marco il 4/8); oggi la proposta 186 con le tre vie | il passo è di Marco: **accendere la Template Factory sul suo n8n** (self-hosted da luglio) e misurare corse reali; senza, la 33 resta una promessa |
+
+Le prossime che Marco ricorda si aggiungono qui, con la data e le sue parole,
+lo stesso giorno. Una riga di questa tabella senza numero di voce dopo due
+giorni è un rosso del cantiere.
+
+## 3. Perché si perdevano, e la regola
+
+Si perdevano per tre motivi misurabili: (1) il marcatore «da Marco» vive
+**dentro il titolo** della voce, in un registro da 15.000 righe — c'è, ma non si
+trova; (2) i luoghi erano più d'uno (DOVE-SIAMO, CONTINUA.md, COSE-DI-MARCO.md
+ferma al 12/8, le chat dei cervelli) e nessuno era «il» posto; (3) una richiesta
+detta a voce in una chat che poi si chiude non lascia commit — è la stessa
+lezione dei sette Flash.
+
+La regola, da oggi: **ogni richiesta di Marco si scrive lo stesso giorno nella
+sezione 2 di questo file**, con la data e le sue parole, da chi la riceve (un
+cervello); ZCode la trasforma in voce con numero entro il giro successivo e la
+riga passa nella sezione 1; il marcatore nel titolo resta il collegamento. Chi
+vuole sapere «cosa ho chiesto» legge **questa pagina**, non il registro.
