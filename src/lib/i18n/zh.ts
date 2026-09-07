@@ -3035,6 +3035,7 @@ export const zh: Record<TranslationKey, string> = {
   "props.vettorialeAi.done": "插图已添加到文字旁",
   "props.vettorialeAi.noText": "文字为空：写点要画的内容",
   "props.vettorialeAi.failed": "生成失败——请重试",
+<<<<<<< HEAD
   "planner.calendario.titolo": "日历与时长",
   "planner.calendario.desc": "语言、国家和每周起始日是分开的选择。节假日会真正出现在页面中。",
   "planner.calendario.paese": "国家",
@@ -3063,4 +3064,11 @@ export const zh: Record<TranslationKey, string> = {
   "planner.calendario.festivitaAggiunte": "已添加 {n} 个节假日",
   "planner.calendario.festivitaNonDisponibili": "此选择没有可用的节假日",
   "planner.calendario.aiutoRegione": "选择地区后，该地区的节日也会加入；未选择则仅包含全国性节日。"
+=======
+  "ai.schizzo.action": "从草图生成",
+  "ai.schizzo.subtitle": "把页面上的手绘草图变成 AI 生成的插画",
+  "ai.schizzo.hint": "先用画笔或形状在页面上画草图，然后回到这里生成：草图就会变成 AI 插画。（A 部分：模型尚未选定——由 Marco 决定。）",
+  "ai.schizzo.genera": "从草图生成",
+  "ai.schizzo.stub": "A 部分：模型尚未选定——由 Marco 决定。"
+>>>>>>> pr-43
 };

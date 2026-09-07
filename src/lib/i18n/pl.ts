@@ -3028,6 +3028,7 @@ export const pl: Record<TranslationKey, string> = {
   "props.vettorialeAi.done": "Ilustracja dodana obok tekstu",
   "props.vettorialeAi.noText": "Tekst jest pusty: napisz, co zilustrować",
   "props.vettorialeAi.failed": "Generowanie nie udało się — spróbuj ponownie",
+<<<<<<< HEAD
   "planner.calendario.titolo": "Kalendarz i czas trwania",
   "planner.calendario.desc": "Język, kraj i początek tygodnia to osobne wybory. Święta naprawdę trafiają na strony.",
   "planner.calendario.paese": "Kraj",
@@ -3056,4 +3057,11 @@ export const pl: Record<TranslationKey, string> = {
   "planner.calendario.festivitaAggiunte": "Dodano świąt: {n}",
   "planner.calendario.festivitaNonDisponibili": "Brak dostępnych świąt dla tego wyboru",
   "planner.calendario.aiutoRegione": "Z wybranym regionem wchodzą też jego święta regionalne; bez nich tylko państwowe."
+=======
+  "ai.schizzo.action": "Generuj ze szkicu",
+  "ai.schizzo.subtitle": "Zamienia odręczny szkic na stronie w ilustrację wygenerowaną przez AI",
+  "ai.schizzo.hint": "Narysuj szkic na stronie ołówkiem lub kształtami, potem wróć tutaj i generuj: rysunek stanie się ilustracją AI. (Część A: model jeszcze nie wybrany — decyzja Marco.)",
+  "ai.schizzo.genera": "Generuj ze szkicu",
+  "ai.schizzo.stub": "Część A: model nie został jeszcze wybrany — decyzja Marco."
+>>>>>>> pr-43
 };

@@ -3028,6 +3028,7 @@ export const fi: Record<TranslationKey, string> = {
   "props.vettorialeAi.done": "Kuva lisätty tekstin viereen",
   "props.vettorialeAi.noText": "Teksti on tyhjä: kirjoita jotain kuvitettavaa",
   "props.vettorialeAi.failed": "Luonti epäonnistui — yritä uudelleen",
+<<<<<<< HEAD
   "planner.calendario.titolo": "Kalenteri ja kesto",
   "planner.calendario.desc": "Kieli, maa ja viikon alkuvuorokausipäivä ovat erilliset valinnat. Pyhät näkyvät oikeasti sivuilla.",
   "planner.calendario.paese": "Maa",
@@ -3056,4 +3057,11 @@ export const fi: Record<TranslationKey, string> = {
   "planner.calendario.festivitaAggiunte": "{n} pyhää lisätty",
   "planner.calendario.festivitaNonDisponibili": "Pyhiä ei ole saatavilla tälle valinnalle",
   "planner.calendario.aiutoRegione": "Valitulla alueella mukaan tulevat myös sen alueelliset pyhät; ilman vain valtakunnalliset."
+=======
+  "ai.schizzo.action": "Luo luonnoksesta",
+  "ai.schizzo.subtitle": "Muuttaa arkin vapaapiirroksen tekoälyn luomaksi kuvitukseksi",
+  "ai.schizzo.hint": "Piirrä luonnos arkulle kynällä tai muodoilla, palaa sitten tänne ja luo: piirroksesta tulee tekoälyn kuvitus. (Osa A: mallia ei ole vielä valittu — Marco päättää.)",
+  "ai.schizzo.genera": "Luo luonnoksesta",
+  "ai.schizzo.stub": "Osa A: mallia ei ole vielä valittu — Marcos päätös."
+>>>>>>> pr-43
 };

@@ -3028,6 +3028,7 @@ export const el: Record<TranslationKey, string> = {
   "props.vettorialeAi.done": "Η εικονογράφηση προστέθηκε δίπλα στο κείμενο",
   "props.vettorialeAi.noText": "Το κείμενο είναι κενό: γράψτε κάτι να απεικονιστεί",
   "props.vettorialeAi.failed": "Η δημιουργία απέτυχε — δοκιμάστε ξανά",
+<<<<<<< HEAD
   "planner.calendario.titolo": "Ημερολόγιο και διάρκεια",
   "planner.calendario.desc": "Γλώσσα, χώρα και αρχή εβδομάδας είναι ξεχωριστές επιλογές. Οι αργίες εμφανίζονται πραγματικά στις σελίδες.",
   "planner.calendario.paese": "Χώρα",
@@ -3056,4 +3057,11 @@ export const el: Record<TranslationKey, string> = {
   "planner.calendario.festivitaAggiunte": "Προστέθηκαν {n} αργίες",
   "planner.calendario.festivitaNonDisponibili": "Μη διαθέσιμες αργίες για αυτή την επιλογή",
   "planner.calendario.aiutoRegione": "Με επιλεγμένη περιοχή έρχονται και οι τοπικές της αργίες· χωρίς, μόνο οι εθνικές."
+=======
+  "ai.schizzo.action": "Δημιουργία από σκίτσο",
+  "ai.schizzo.subtitle": "Μετατρέπει ένα ελεύθερο σκίτσο στο φύλλο σε εικονογράφηση από AI",
+  "ai.schizzo.hint": "Ζωγράφισε το σκίτσο στο φύλλο με το στυλό ή τα σχήματα, μετά επέστρεψε εδώ και δημιούργησε: το σχέδιο γίνεται εικονογράφηση AI. (Μέρος Α: το μοντέλο δεν έχει επιλεγεί ακόμα — απόφα του Marco.)",
+  "ai.schizzo.genera": "Δημιουργία από το σκίτσο",
+  "ai.schizzo.stub": "Μέρος Α: το μοντέλο δεν έχει επιλεγεί ακόμα — απόφα του Marco."
+>>>>>>> pr-43
 };

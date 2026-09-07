@@ -3028,6 +3028,7 @@ export const hu: Record<TranslationKey, string> = {
   "props.vettorialeAi.done": "Az illusztráció a szöveg mellé került",
   "props.vettorialeAi.noText": "A szöveg üres: írj le valamit, amit illusztrálunk",
   "props.vettorialeAi.failed": "A generálás sikertelen — próbáld újra",
+<<<<<<< HEAD
   "planner.calendario.titolo": "Naptár és időtartam",
   "planner.calendario.desc": "A nyelv, az ország és a hét kezdete külön beállítás. Az ünnepek valóban megjelennek az oldalakon.",
   "planner.calendario.paese": "Ország",
@@ -3056,4 +3057,11 @@ export const hu: Record<TranslationKey, string> = {
   "planner.calendario.festivitaAggiunte": "{n} ünnep hozzáadva",
   "planner.calendario.festivitaNonDisponibili": "Ehhez a választáshoz nincsenek ünnepek",
   "planner.calendario.aiutoRegione": "Választott régióval a régió ünnepei is jönnek; nélküle csak az állami ünnepek."
+=======
+  "ai.schizzo.action": "Generálás vázllatból",
+  "ai.schizzo.subtitle": "A lapon lévő szabadkézi vázlatot AI által generált illusztrációvá alakítja",
+  "ai.schizzo.hint": "Rajzold a vázlatot a lapra tollal vagy alakzatokkal, majd gyere vissza ide és generálj: a rajz AI-illusztrációvá válik. (A rész: a modell még nincs kiválasztva — Marco dönt.)",
+  "ai.schizzo.genera": "Generálás a vázlatból",
+  "ai.schizzo.stub": "A rész: a modell még nincs kiválasztva — Marco dönt."
+>>>>>>> pr-43
 };

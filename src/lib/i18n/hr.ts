@@ -3028,6 +3028,7 @@ export const hr: Record<TranslationKey, string> = {
   "props.vettorialeAi.done": "Ilustracija je dodana uz tekst",
   "props.vettorialeAi.noText": "Tekst je prazan: napišite što treba ilustrirati",
   "props.vettorialeAi.failed": "Generiranje nije uspjelo — pokušajte ponovno",
+<<<<<<< HEAD
   "planner.calendario.titolo": "Kalendar i trajanje",
   "planner.calendario.desc": "Jezik, država i početak tjedna su odvojeni izbori. Blagdani stvarno dolaze na stranice.",
   "planner.calendario.paese": "Država",
@@ -3056,4 +3057,11 @@ export const hr: Record<TranslationKey, string> = {
   "planner.calendario.festivitaAggiunte": "Dodano blagdana: {n}",
   "planner.calendario.festivitaNonDisponibili": "Blagdani nisu dostupni za ovaj izbor",
   "planner.calendario.aiutoRegione": "S odabranom regijom dolaze i njeni regionalni blagdani; bez nje samo državni."
+=======
+  "ai.schizzo.action": "Generiraj iz skice",
+  "ai.schizzo.subtitle": "Pretvara slobodnu skicu na listu u ilustraciju koju je stvorila AI",
+  "ai.schizzo.hint": "Nacrtaj skicu na listu olovkom ili oblicima, pa se vrati ovdje i generiraj: crtež postaje AI ilustracija. (Dio A: model još nije odabran — Marco odlučuje.)",
+  "ai.schizzo.genera": "Generiraj iz skice",
+  "ai.schizzo.stub": "Dio A: model još nije odabran — Marco odlučuje."
+>>>>>>> pr-43
 };

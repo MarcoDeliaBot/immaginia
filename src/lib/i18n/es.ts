@@ -3028,6 +3028,7 @@ export const es: Record<TranslationKey, string> = {
   "props.vettorialeAi.done": "Ilustración añadida junto al texto",
   "props.vettorialeAi.noText": "El texto está vacío: escribe algo que ilustrar",
   "props.vettorialeAi.failed": "Generación fallida — inténtalo de nuevo",
+<<<<<<< HEAD
   "planner.calendario.titolo": "Calendario y duración",
   "planner.calendario.desc": "Idioma, país y comienzo de semana son elecciones separadas. Las festividades aparecen de verdad en las páginas.",
   "planner.calendario.paese": "País",
@@ -3056,4 +3057,11 @@ export const es: Record<TranslationKey, string> = {
   "planner.calendario.festivitaAggiunte": "{n} festividades añadidas",
   "planner.calendario.festivitaNonDisponibili": "Festividades no disponibles para esta elección",
   "planner.calendario.aiutoRegione": "Con una región elegida entran también sus festividades regionales; sin ella, solo las nacionales."
+=======
+  "ai.schizzo.action": "Generar a partir del boceto",
+  "ai.schizzo.subtitle": "Convierte un boceto a mano alzada en la hoja en una ilustración generada por IA",
+  "ai.schizzo.hint": "Dibuja el boceto en la hoja con el lápiz o las formas, luego vuelve aquí y genera: el dibujo se convierte en una ilustración IA. (Parte A: el modelo aún no está elegido — decisión de Marco.)",
+  "ai.schizzo.genera": "Generar desde el boceto",
+  "ai.schizzo.stub": "Parte A: el modelo aún no ha sido elegido — decisión de Marco."
+>>>>>>> pr-43
 };

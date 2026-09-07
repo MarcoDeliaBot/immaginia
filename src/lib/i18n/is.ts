@@ -3028,6 +3028,7 @@ export const is: Record<TranslationKey, string> = {
   "props.vettorialeAi.done": "Myndskreyting bætt við við hlið textans",
   "props.vettorialeAi.noText": "Textinn er tómur: skrifaðu eitthvað til að myndskreyta",
   "props.vettorialeAi.failed": "Gerin mistókst — reyndu aftur",
+<<<<<<< HEAD
   "planner.calendario.titolo": "Dagatal og lengd",
   "planner.calendario.desc": "Tungumál, land og byrjun vikunnar eru sérstök val. Frídagurarnir koma í raun á síðurnar.",
   "planner.calendario.paese": "Land",
@@ -3056,4 +3057,11 @@ export const is: Record<TranslationKey, string> = {
   "planner.calendario.festivitaAggiunte": "{n} frídögum bætt við",
   "planner.calendario.festivitaNonDisponibili": "Frídagar ekki tiltækir fyrir þetta val",
   "planner.calendario.aiutoRegione": "Með valnu svæði koma einnig svæðislegir frídagar; án þess aðeins þjóðhátíðardagar."
+=======
+  "ai.schizzo.action": "Búa til úr skissu",
+  "ai.schizzo.subtitle": "Breytir handfrjálsri skissu á blaðinu í AI-mynd",
+  "ai.schizzo.hint": "Teiknaðu skissuna á blaðið með penni eða formum, komdu svo hingað og búðu til: teikningin verður AI-mynd. (Hluti A: líkanið er ekki valið enn — ákvörðun Marco.)",
+  "ai.schizzo.genera": "Búa til úr skissunni",
+  "ai.schizzo.stub": "Hluti A: líkanið hefur ekki verið valið enn — ákvörðun Marco."
+>>>>>>> pr-43
 };

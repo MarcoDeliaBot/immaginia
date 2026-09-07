@@ -46,6 +46,10 @@ export const COSTI_STIMATI_EURO: Record<OperazioneAi, number> = {
   // sul catalogo fal il 6/9 (le immagini raster senza stile vettoriale sono a
   // 0,04 $; qui lo stile è quello, il prezzo è quello).
   "vettoriale": 0.08,
+  // 295: sketch-to-image — STIMA PROVVISORIA 0,03 $ (i candidati misurati
+  // stanno fra 0,004 $ ControlNet SDXL e 0,04 $/MP FLUX Control LoRA); il
+  // numero diventa definitivo quando Marco sceglie il modello.
+  "schizzo": 0.03,
 };
 
 /** Il motore che ha risposto: quello a pagamento o quello gratuito. */

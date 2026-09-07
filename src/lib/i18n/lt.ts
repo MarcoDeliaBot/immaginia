@@ -3028,6 +3028,7 @@ export const lt: Record<TranslationKey, string> = {
   "props.vettorialeAi.done": "Iliustracija pridėta šalia teksto",
   "props.vettorialeAi.noText": "Tekstas tuščias: parašykite, ką iliustruoti",
   "props.vettorialeAi.failed": "Generuoti nepavyko — pabandykite dar kartą",
+<<<<<<< HEAD
   "planner.calendario.titolo": "Kalendorius ir trukmė",
   "planner.calendario.desc": "Kalba, šalis ir savaitės pradžia – atskiri pasirinkimai. Šventės tikrai pateks į puslapius.",
   "planner.calendario.paese": "Šalis",
@@ -3056,4 +3057,11 @@ export const lt: Record<TranslationKey, string> = {
   "planner.calendario.festivitaAggiunte": "Pridėta švenčių: {n}",
   "planner.calendario.festivitaNonDisponibili": "Šiam pasirinkimui švenčių nėra",
   "planner.calendario.aiutoRegione": "Pasirinkus regioną atkeliauja ir jo regioninės šventės; be jo – tik valstybinės."
+=======
+  "ai.schizzo.action": "Generuoti iš eskizo",
+  "ai.schizzo.subtitle": "Laisva ranka padarytą eskizą lape paverčia AI sukurta iliustracija",
+  "ai.schizzo.hint": "Nupiešk eskizą lape pieštuku ar formomis, tada grįžk čia ir sugeneruok: piešinys taps AI iliustracija. (A dalis: modelis dar nepasirinktas — Marco sprendimas.)",
+  "ai.schizzo.genera": "Generuoti iš eskizo",
+  "ai.schizzo.stub": "A dalis: modelis dar nepasirinktas — Marco sprendimas."
+>>>>>>> pr-43
 };

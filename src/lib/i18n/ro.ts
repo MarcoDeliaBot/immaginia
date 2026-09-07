@@ -3028,6 +3028,7 @@ export const ro: Record<TranslationKey, string> = {
   "props.vettorialeAi.done": "Ilustrația a fost adăugată lângă text",
   "props.vettorialeAi.noText": "Textul e gol: scrie ceva de ilustrat",
   "props.vettorialeAi.failed": "Generarea a eșuat — încearcă din nou",
+<<<<<<< HEAD
   "planner.calendario.titolo": "Calendar și durată",
   "planner.calendario.desc": "Limba, țara și începutul săptămânii sunt alegeri separate. Sărbătorile apar cu adevărat pe pagini.",
   "planner.calendario.paese": "Țară",
@@ -3056,4 +3057,11 @@ export const ro: Record<TranslationKey, string> = {
   "planner.calendario.festivitaAggiunte": "{n} sărbători adăugate",
   "planner.calendario.festivitaNonDisponibili": "Sărbători indisponibile pentru această alegere",
   "planner.calendario.aiutoRegione": "Cu o regiune aleasă intră și sărbătorile ei regionale; fără, doar cele naționale."
+=======
+  "ai.schizzo.action": "Generează din schiță",
+  "ai.schizzo.subtitle": "Transformă o schiță desenată liber pe foaie într-o ilustrație generată de AI",
+  "ai.schizzo.hint": "Desenează schița pe foaie cu creionul sau formele, apoi revino aici și generează: desenul devine o ilustrație AI. (Partea A: modelul nu este încă ales — decizia lui Marco.)",
+  "ai.schizzo.genera": "Generează din schiță",
+  "ai.schizzo.stub": "Partea A: modelul nu a fost încă ales — decizia lui Marco."
+>>>>>>> pr-43
 };

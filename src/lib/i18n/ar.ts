@@ -3035,6 +3035,7 @@ export const ar: Record<TranslationKey, string> = {
   "props.vettorialeAi.done": "أُضيف الرسم التوضيحي بجانب النص",
   "props.vettorialeAi.noText": "النص فارغ: اكتب شيئًا لرسمه",
   "props.vettorialeAi.failed": "فشل الإنشاء — حاول مجددًا",
+<<<<<<< HEAD
   "planner.calendario.titolo": "التقويم والمدة",
   "planner.calendario.desc": "اللغة والبلد وبداية الأسبوع خيارات منفصلة. العطلات تظهر فعلًا في الصفحات.",
   "planner.calendario.paese": "البلد",
@@ -3063,4 +3064,11 @@ export const ar: Record<TranslationKey, string> = {
   "planner.calendario.festivitaAggiunte": "أُضيفت {n} عطلة",
   "planner.calendario.festivitaNonDisponibili": "لا توجد عطلات متاحة لهذا الاختيار",
   "planner.calendario.aiutoRegione": "مع اختيار منطقة تُدرج أيضًا أعيادها الإقليمية؛ بدونه العطلات الوطنية فقط."
+=======
+  "ai.schizzo.action": "توليد من رسم تخطيطي",
+  "ai.schizzo.subtitle": "يحوّل رسماً حراً على الورقة إلى رسم توضيحي يولّده الذكاء الاصطناعي",
+  "ai.schizzo.hint": "ارسم المسودة على الورقة بالقلم أو الأشكال، ثم عد إلى هنا وولّد: يصبح الرسم رسمًا توضيحيًا بالذكاء الاصطناعي. (الجزء أ: النموذج لم يُختر بعد — قرار ماركو.)",
+  "ai.schizzo.genera": "توليد من الرسم",
+  "ai.schizzo.stub": "الجزء أ: النموذج لم يتم اختياره بعد — قرار ماركو."
+>>>>>>> pr-43
 };

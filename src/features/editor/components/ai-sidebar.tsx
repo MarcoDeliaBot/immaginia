@@ -8,6 +8,7 @@ import {
   Expand,
   ImagePlus,
   Languages,
+  PencilLine,
   Layers,
   Loader,
   Presentation,
@@ -72,7 +73,7 @@ interface AiSidebarProps {
 /** Dove si ricorda che le presentazioni vanno fatte col Brand Kit. */
 const CHIAVE_BRAND_DECK = "immaginia.deck.conBrand";
 
-type Mode = "menu" | "genera" | "scrivi" | "magic" | "presentazione" | "switch" | "expand" | "traduci";
+type Mode = "menu" | "genera" | "scrivi" | "magic" | "presentazione" | "switch" | "expand" | "traduci" | "schizzo";
 
 const Action = ({
   icon: Icon,
@@ -128,6 +129,35 @@ export const AiSidebar = ({
   // ── VOCE 156: TRADUCI IL TESTO DELL'IMMAGINE ──
   // Il ponte (OCR → traduzione → ricomposizione verificata) vive in
   // utils/traduci-immagine.ts: qui solo la lingua, l'attesa e il racconto.
+  // ── VOCE 295 — GENERA DA SCHIZZO (Parte A): lo schizzo si disegna col
+  // penna/forme già sul foglio; qui lo si cattura come PNG e si manda alla
+  // rotta. La chiamata al modello è STUBBATA in attesa della scelta di Marco.
+  const [schizzoBusy, setSchizzoBusy] = useState(false);
+  const [schizzoMsg, setSchizzoMsg] = useState<string | null>(null);
+  const generaSchizzo = async () => {
+    if (!editor || schizzoBusy) return;
+    const tela = editor.canvas;
+    if (!tela) return;
+    setSchizzoBusy(true);
+    setSchizzoMsg(null);
+    try {
+      const schizzo = tela.toDataURL({ format: "png" });
+      const risposta = await fetch("/api/genera-da-schizzo", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ schizzo }),
+      });
+      const corpo = (await risposta.json().catch(() => null)) as
+        | { messaggio?: string }
+        | null;
+      setSchizzoMsg(corpo?.messaggio ?? t("ai.schizzo.stub"));
+    } catch {
+      setSchizzoMsg(t("toast.errorRetry"));
+    } finally {
+      setSchizzoBusy(false);
+    }
+  };
+
   const [trLang, setTrLang] = useState("italiano");
   const [trBusy, setTrBusy] = useState(false);
   const [trEsito, setTrEsito] = useState<EsitoTraduzione | null>(null);
@@ -645,6 +675,16 @@ export const AiSidebar = ({
                 setMode("expand");
               }}
             />
+            <Action
+              icon={PencilLine}
+              title={t("ai.schizzo.action")}
+              subtitle={t("ai.schizzo.subtitle")}
+              testid="ai-entra-schizzo"
+              onClick={() => {
+                if (!guard()) return;
+                setMode("schizzo");
+              }}
+            />
           </div>
         )}
 
@@ -695,6 +735,40 @@ export const AiSidebar = ({
                 <Loader className="size-4 animate-spin" />
               ) : (
                 <><Languages className="mr-2 size-4" /> {t("ai.traduci.cta")}</>
+              )}
+            </Button>
+          </div>
+        )}
+
+        {mode === "schizzo" && (
+          <div className="p-4 space-y-4" data-testid="schizzo-panel">
+            <button
+              onClick={() => setMode("menu")}
+              className="flex items-center gap-1 text-[13px] text-muted-foreground hover:text-foreground transition"
+            >
+              <ChevronLeft className="size-4" /> {t("common.back")}
+            </button>
+            <div>
+              <p className="text-nota font-semibold text-foreground">{t("ai.schizzo.action")}</p>
+              <p className="mt-1 text-[13px] leading-snug text-muted-foreground">
+                {t("ai.schizzo.hint")}
+              </p>
+            </div>
+            {schizzoMsg && (
+              <p className="text-[13px] leading-snug text-muted-foreground" data-testid="schizzo-msg">
+                {schizzoMsg}
+              </p>
+            )}
+            <Button
+              className="h-11 w-full grad-magia text-[14px] text-primary-foreground hover:brightness-105"
+              disabled={schizzoBusy}
+              data-testid="schizzo-genera"
+              onClick={() => void generaSchizzo()}
+            >
+              {schizzoBusy ? (
+                <Loader className="size-4 animate-spin" />
+              ) : (
+                <><PencilLine className="mr-2 size-4" /> {t("ai.schizzo.genera")}</>
               )}
             </Button>
           </div>

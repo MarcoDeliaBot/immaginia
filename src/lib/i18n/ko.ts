@@ -3035,6 +3035,7 @@ export const ko: Record<TranslationKey, string> = {
   "props.vettorialeAi.done": "텍스트 옆에 일러스트를 추가했습니다",
   "props.vettorialeAi.noText": "텍스트가 비어 있습니다. 그릴 내용을 적어 주세요",
   "props.vettorialeAi.failed": "생성에 실패했습니다. 다시 시도해 주세요",
+<<<<<<< HEAD
   "planner.calendario.titolo": "달력과 기간",
   "planner.calendario.desc": "언어, 국가, 주 시작일은 별개의 선택입니다. 공휴일이 실제로 페이지에 나타납니다.",
   "planner.calendario.paese": "국가",
@@ -3063,4 +3064,11 @@ export const ko: Record<TranslationKey, string> = {
   "planner.calendario.festivitaAggiunte": "공휴일 {n}개 추가됨",
   "planner.calendario.festivitaNonDisponibili": "이 선택에는 공휴일을 사용할 수 없습니다",
   "planner.calendario.aiutoRegione": "지역을 선택하면 해당 지역의 기념일도 포함됩니다. 선택하지 않으면 전국 기념일만 포함됩니다."
+=======
+  "ai.schizzo.action": "스케치에서 생성",
+  "ai.schizzo.subtitle": "시트 위의 자유 손그림을 AI 생성 일러스트로 바꿉니다",
+  "ai.schizzo.hint": "펜이나 도형으로 시트에 스케치를 그린 뒤 여기로 돌아와 생성하세요: 그림이 AI 일러스트가 됩니다. (A 부분: 모델은 아직 미선택 — Marco의 결정.)",
+  "ai.schizzo.genera": "스케치에서 생성",
+  "ai.schizzo.stub": "A 부분: 모델이 아직 선택되지 않았습니다 — Marco의 결정."
+>>>>>>> pr-43
 };

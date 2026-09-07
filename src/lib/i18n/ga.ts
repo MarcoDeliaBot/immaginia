@@ -3028,6 +3028,7 @@ export const ga: Record<TranslationKey, string> = {
   "props.vettorialeAi.done": "Léaráladh curtha leis taobh leis an téacs",
   "props.vettorialeAi.noText": "Tá an téacs folamh: scríobh rud le léiriú",
   "props.vettorialeAi.failed": "Theip ar an nginiúint — bain triail eile as",
+<<<<<<< HEAD
   "planner.calendario.titolo": "Féilire agus fadsaoil",
   "planner.calendario.desc": "Is roghanna ar leith iad teanga, tír agus tús na seachtaine. Tagann laethanta saoire ar na leathanaigh go fírinneach.",
   "planner.calendario.paese": "Tír",
@@ -3056,4 +3057,11 @@ export const ga: Record<TranslationKey, string> = {
   "planner.calendario.festivitaAggiunte": "{n} lá saoire curtha leis",
   "planner.calendario.festivitaNonDisponibili": "Níl laethanta saoire ar fáil don rogha seo",
   "planner.calendario.aiutoRegione": "Le roghnú cúige tagann a laethanta saoire réigiúnacha chomh maith; gan é, náisiúnta amháin."
+=======
+  "ai.schizzo.action": "Gin de na scéal",
+  "ai.schizzo.subtitle": "Tiontaíonn sé scéal láimhe ar an mbileog ina léaráid ghinte ag an AI",
+  "ai.schizzo.hint": "Tarraing an scéal ar an mbileog le peann luaidhe nó cruthanna, ansin filleadh anseo agus gin: Téid an líníocht ina léaráid AI. (Cuid A: níl an múnla roghnaithe fós — cinneadh Marco.)",
+  "ai.schizzo.genera": "Gin ón scéal",
+  "ai.schizzo.stub": "Cuid A: níl an múnla roghnaithe fós — cinneadh Marco."
+>>>>>>> pr-43
 };
