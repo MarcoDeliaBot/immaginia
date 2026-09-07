@@ -39,4 +39,14 @@ export const enBrandKit = {
   "brand.addKit": "Add a brand",
   "brand.untitled": "Brand with no name",
   "brand.saveError": "It could not be saved. Try again in a moment.",
+  "brand.tema.esporta": "Export theme",
+  "brand.tema.importa": "Import theme",
+  "brand.tema.importataOk": "Theme imported",
+  "brand.tema.importataCon": "Theme imported (exported on {data})",
+  "brand.tema.formato": "That file is not a recognizable theme",
+  "brand.tema.versione": "Unknown file version",
+  "brand.tema.vuoto": "The file contains no usable theme",
+  "brand.tema.offlineCoda": "You're offline: the theme is saved on this device and will sync when you're back",
+  "brand.tema.offlineOk": "The theme edited offline is back online",
+  "brand.tema.regola": "Last change wins"
 } as const;

@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import { useFilePicker } from "use-file-picker";
 import { useMutationState } from "@tanstack/react-query";
-import {FileSearch, ChevronDown, Cloud, CloudOff, Download, EyeOff, FileImage, FileJson, FilePlus2, Image as ImageIcon, Video, FileText, Globe, Link2, Layers3, Loader, MessageCircle, MessageSquareHeart, MousePointerClick, Palette, PenTool, Presentation, QrCode, Printer, Redo2, Play, Share2, Users, Undo2, Upload, FileSpreadsheet} from "lucide-react";
+import {FileSearch, ChevronDown, Cloud, CloudOff, Download, EyeOff, FileImage, FileJson, FilePlus2, Image as ImageIcon, Video, FileText, Globe, Link2, Layers3, Loader, MessageCircle, MessageSquareHeart, MousePointerClick, Component, Palette, PenTool, Presentation, QrCode, Printer, Redo2, Play, Share2, Users, Undo2, Upload, FileSpreadsheet} from "lucide-react";
 import { SegnoPro } from "@/components/segno-pro";
 
 const TrovaSostituisciDialog = dynamic(
@@ -15,6 +15,13 @@ const TrovaSostituisciDialog = dynamic(
 // l'apertura dell'editor).
 const DialogoStileRemix = dynamic(
   () => import("./dialogo-stile-pubblico").then((m) => m.DialogoStileRemix),
+  { ssr: false },
+);
+
+// VOCE 155: componenti riusabili e guide d'aggancio (griglie-guide.ts),
+// stesso rito differito: non pesa l'apertura dell'editor.
+const PannelloComponentiTela = dynamic(
+  () => import("./pannello-componenti-tela").then((m) => m.PannelloComponentiTela),
   { ssr: false },
 );
 import type { LucideIcon } from "lucide-react";
@@ -433,6 +440,8 @@ export const Navbar = ({
   const [codicePersonale, setCodicePersonale] = useState("");
   // VOCE 149: il dialogo di Style/Remix vive nel menu File
   const [dialogoRemixAperto, setDialogoRemixAperto] = useState(false);
+// VOCE 155: il pannello dei componenti riusabili vive nel menu File
+  const [pannelloComponentiAperto, setPannelloComponentiAperto] = useState(false);
   // VOCE 19 (pezzo 4): le impostazioni di download SORVIVONO al menu e alla
   // sessione — chi esporta in stampa lo fa venti volte al giorno, e
   // riaccendere a mano ogni volta è un lavoro nostro delegato all'utente.
@@ -1096,6 +1105,13 @@ export const Navbar = ({
           aperto={dialogoRemixAperto}
           onChiudi={() => setDialogoRemixAperto(false)}
         />
+
+        {/* VOCE 155 - componenti riusabili e guide d'aggancio */}
+        <PannelloComponentiTela
+          editor={editor}
+          aperto={pannelloComponentiAperto}
+          onChiudi={() => setPannelloComponentiAperto(false)}
+        />
         <DropdownMenu modal={false}>
           <DropdownMenuTrigger asChild>
             <Button size="sm" variant="ghost" data-testid="navbar-file">
@@ -1297,6 +1313,18 @@ export const Navbar = ({
               title={t("navbar.openPsd")}
               description={t("navbar.openPsd.desc")}
               onClick={() => openPsdPicker()}
+            />
+
+            {/* VOCE 155 - crea/istanzia componenti riusabili con override che
+                sopravvivono agli aggiornamenti, e snap alle guide di margine. */}
+            <MenuRow
+              testId="navbar-menu-componenti"
+              icon={Component}
+              bg="bg-sky-100"
+              fg="text-sky-700"
+              title={t("componenti.titolo")}
+              description={t("componenti.desc")}
+              onClick={() => setPannelloComponentiAperto(true)}
             />
             <MenuRow
               testId="navbar-import-pdf"
