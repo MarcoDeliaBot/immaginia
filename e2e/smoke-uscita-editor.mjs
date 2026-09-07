@@ -709,7 +709,7 @@ try {
   // scriveva un titolo e premeva Home usciva col nome vecchio.
   {
     const { p, contesto, stato } = await apriEditor({ ritardoMs: 2000 });
-    await p.click('[data-testid="editor-navbar"] input');
+    await p.click('[data-testid="editor-navbar"] input:not([type="file"])');
     // ⚠️ SELEZIONA TUTTO PRIMA DI SCRIVERE. `type` accoda al valore che c'e'
     // gia' («Uscita 108»), quindi senza questa riga la prova pretendeva un
     // titolo che nessuno avrebbe mai prodotto: rossa per costruzione, e per un
@@ -759,7 +759,7 @@ try {
   // all'ultimo titolo valido.
   {
     const { p, contesto, stato } = await apriEditor();
-    const campo = '[data-testid="editor-navbar"] input';
+    const campo = '[data-testid="editor-navbar"] input:not([type="file"])';
     // ⚠️ Il conteggio si fotografa PRIMA di Invio: leggerlo dopo puo' gia'
     // includere la PATCH appena partita, e allora l'attesa cercherebbe una
     // seconda richiesta che non arrivera' mai — rossa a caso, un giorno su tre.
@@ -783,7 +783,7 @@ try {
   // serializzata lo impedisce per costruzione.
   {
     const { p, contesto, stato } = await apriEditor({ ritardoUnaVolta: 2500 });
-    const campo = '[data-testid="editor-navbar"] input';
+    const campo = '[data-testid="editor-navbar"] input:not([type="file"])';
     await p.fill(campo, "AAA lenta");
     await p.keyboard.press("Enter");
     await p.waitForTimeout(300); // la prima e' partita ed e' trattenuta
@@ -804,7 +804,7 @@ try {
   // ── ⚠️ RINOMINA FALLITA: HOME RESTA NELL'EDITOR ────────────────────────
   {
     const { p, contesto } = await apriEditor({ esito: 500 });
-    const campo = '[data-testid="editor-navbar"] input';
+    const campo = '[data-testid="editor-navbar"] input:not([type="file"])';
     await p.fill(campo, "Nome che non passa");
     await p.keyboard.press("Enter");
     await p.waitForTimeout(1500);
@@ -967,7 +967,7 @@ try {
     await p.waitForSelector('[data-testid="editor-back-dashboard-wordmark"]', { timeout: 45_000 });
 
     // Solo il titolo, e il fuoco resta nel campo: nessun blur, nessun Invio.
-    await p.click('[data-testid="editor-navbar"] input');
+    await p.click('[data-testid="editor-navbar"] input:not([type="file"])');
     await p.keyboard.press("ControlOrMeta+a");
     await p.keyboard.type("Solo il titolo", { delay: 20 });
     const fuocoDentro = await p.evaluate(() => document.activeElement?.tagName === "INPUT");
@@ -1110,7 +1110,7 @@ try {
     await p.goto(`${BASE_URL}/editor/uscita-108`, { waitUntil: "domcontentloaded", timeout: 60_000 });
     await p.waitForFunction(() => Boolean(window.__ed), undefined, { timeout: 45_000 });
     await p.waitForSelector('[data-testid="editor-back-dashboard-wordmark"]', { timeout: 20_000 });
-    const campo = '[data-testid="editor-navbar"] input';
+    const campo = '[data-testid="editor-navbar"] input:not([type="file"])';
 
     await p.evaluate(() => window.__ed.addText("DISEGNO NUOVO"));
 
@@ -1208,7 +1208,7 @@ try {
     await p.waitForFunction(() => Boolean(window.__ed), undefined, { timeout: 45_000 });
     await p.waitForSelector('[data-testid="editor-back-dashboard-wordmark"]', { timeout: 20_000 });
 
-    await p.fill('[data-testid="editor-navbar"] input', "Rinomina appesa");
+    await p.fill('[data-testid="editor-navbar"] input:not([type="file"])', "Rinomina appesa");
     await p.keyboard.press("Enter");
     check(
       await attendiChe(p, () => rinominaAlRoute, 10_000),
@@ -1251,7 +1251,7 @@ try {
   // il nome compreso. Qui si misura che il flush spedisca davvero il titolo.
   {
     const { p, contesto, stato } = await apriEditor();
-    const campo = '[data-testid="editor-navbar"] input';
+    const campo = '[data-testid="editor-navbar"] input:not([type="file"])';
     const prima = stato.patch.length;
     await p.click(campo);
     await p.keyboard.press("ControlOrMeta+a");

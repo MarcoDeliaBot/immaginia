@@ -95,7 +95,9 @@ try {
   });
   assert.equal(drafts.length, 1); assert.equal(JSON.parse(drafts[0].json).pages.length, 4); assert.match(drafts[0].json, /Original headline/);
   console.log("PASS: guest downloads a real PNG; registration preserves all pages in the browser");
-  const cookie = await encode({ token: { id: "local", sub: "local", name: "Local test" }, secret: "local-six-workflows-test-only", salt: "authjs.session-token", maxAge: 3600 });
+  // Lo staging passa la propria chiave fittizia: il cookie deve usare quella
+  // del server corrente, non soltanto quella del banco isolato dell'autore.
+  const cookie = await encode({ token: { id: "local", sub: "local", name: "Local test" }, secret: process.env.AUTH_SECRET || "local-six-workflows-test-only", salt: "authjs.session-token", maxAge: 3600 });
   await page.context().addCookies([{ name: "authjs.session-token", value: cookie, url: BASE_URL, httpOnly: true }]);
   const saves = [];
   await page.route("**/api/**", (route) => {

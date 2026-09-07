@@ -3,8 +3,10 @@
 > **Per Marco:** [indice dei lavori, del piano strategico e dei prompt](docs/INDICE-MARCO.md).
 > **7 settembre, verifica prima del rilascio richiesto da Marco:** integrato
 > main `0c99d8c8`, corretti due falsi errori nelle prove e le due anteprime dev;
-> controllo completo verde, collaudo browser completo in corso. Il grafo dei
-> dizionari viene riutilizzato senza cambiare il rapporto. Stato del rilascio:
+> controllo completo verde; staging eseguito fino in fondo: 22 gruppi verdi,
+> 9 rossi. Tredici prove obsolete corrette e riprovate; restano difetti del
+> prodotto e controlli da riparare. Nessuna pubblicazione delle sei novità su www.
+> Il grafo dei dizionari viene riutilizzato senza cambiare il rapporto. Stato:
 > [rapporto di verifica](docs/VERIFICA-PUBBLICAZIONE-7-SETTEMBRE-2026.md).
 > Conservazione richiesta il 7 settembre 2026: le proposte sono archiviate nel
 > repository e affiancano questo registro, senza sostituirne voci e assegnazioni.

@@ -1,0 +1,439 @@
+{
+  "generatedAt": "2026-09-07T15:12:41.165Z",
+  "scope": "Controllo prima della pubblicazione delle sei novità, dati locali e risposte simulate salvo superfici pubbliche dichiarate.",
+  "applicationCommit": "ca54410f",
+  "integratedMain": "0c99d8c8",
+  "productionPublishedByThisTask": false,
+  "preview": {
+    "id": "dpl_HS8ANV5rXvYstUnP7sbBV2nfMuj9",
+    "status": "Ready",
+    "url": "https://immaginia-14khmar29-marcodeliabots-projects.vercel.app/demo",
+    "browserVerified": true,
+    "requiresOwnerVercelSession": true
+  },
+  "productionObservation": {
+    "revision": "9583ac0f73d7",
+    "observedAt": "2026-09-07T14:50:51.834Z",
+    "status": "ok",
+    "database": "non-verificato",
+    "source": "https://www.immaginia.com/api/health",
+    "publication": "altra sessione"
+  },
+  "check": {
+    "exitCode": 0,
+    "unit": {
+      "total": 5933,
+      "passed": 5924,
+      "todo": 9,
+      "failed": 0
+    },
+    "coveragePassed": true,
+    "note": "Ottimizzazione cache grafo verificata dopo avvio check: 129 righe identiche prima/dopo; budget riprovato anche sulla build E2E."
+  },
+  "budgets": {
+    "editorRaw": 1689865,
+    "editorRawLimit": 1690000,
+    "editorGzip": 518403,
+    "editorGzipLimit": 520000
+  },
+  "staging": {
+    "exitCode": 1,
+    "suites": [
+      {
+        "name": "test:e2e:social",
+        "passed": false
+      },
+      {
+        "name": "test:e2e:core",
+        "passed": false
+      },
+      {
+        "name": "test:e2e:product",
+        "passed": true
+      },
+      {
+        "name": "test:e2e:a11y",
+        "passed": true
+      },
+      {
+        "name": "test:e2e:contrasto",
+        "passed": true
+      },
+      {
+        "name": "test:e2e:planner-calendar",
+        "passed": true
+      },
+      {
+        "name": "test:e2e:planner-mobile",
+        "passed": true
+      },
+      {
+        "name": "test:e2e:community",
+        "passed": true
+      },
+      {
+        "name": "test:e2e:ricevuta",
+        "passed": true
+      },
+      {
+        "name": "test:e2e:prompt-italiano",
+        "passed": true
+      },
+      {
+        "name": "test:e2e:chiavi-a-schermo",
+        "passed": true
+      },
+      {
+        "name": "test:e2e:contrasto-identificativo",
+        "passed": true
+      },
+      {
+        "name": "test:e2e:composizioni-277",
+        "passed": false
+      },
+      {
+        "name": "test:e2e:cornici-lettere",
+        "passed": false
+      },
+      {
+        "name": "test:e2e:editor-color",
+        "passed": false
+      },
+      {
+        "name": "test:e2e:tool-pages",
+        "passed": true
+      },
+      {
+        "name": "test:e2e:cockpit",
+        "passed": true
+      },
+      {
+        "name": "test:mcp-grafici",
+        "passed": true
+      },
+      {
+        "name": "test:e2e:trame-pixel",
+        "passed": true
+      },
+      {
+        "name": "test:e2e:tela-pixel",
+        "passed": true
+      },
+      {
+        "name": "test:e2e:cataloghi-pixel",
+        "passed": false
+      },
+      {
+        "name": "test:e2e:contrasto-interno",
+        "passed": true
+      },
+      {
+        "name": "test:e2e:file-esportato",
+        "passed": false
+      },
+      {
+        "name": "test:e2e:smoke",
+        "passed": false
+      },
+      {
+        "name": "test:e2e:editoriale",
+        "passed": true
+      },
+      {
+        "name": "test:e2e:card-actions",
+        "passed": false
+      },
+      {
+        "name": "test:e2e:brand-kit",
+        "passed": true
+      },
+      {
+        "name": "test:e2e:analytics-mie",
+        "passed": true
+      },
+      {
+        "name": "test:e2e:pages-44",
+        "passed": true
+      },
+      {
+        "name": "test:seo",
+        "passed": true
+      },
+      {
+        "name": "test:e2e:da-riparare",
+        "passed": true
+      }
+    ],
+    "timings": [
+      {
+        "name": "test:e2e:social",
+        "milliseconds": 122363
+      },
+      {
+        "name": "test:e2e:core",
+        "milliseconds": 135316
+      },
+      {
+        "name": "test:e2e:product",
+        "milliseconds": 2990
+      },
+      {
+        "name": "test:e2e:a11y",
+        "milliseconds": 63414
+      },
+      {
+        "name": "test:e2e:contrasto",
+        "milliseconds": 14322
+      },
+      {
+        "name": "test:e2e:planner-calendar",
+        "milliseconds": 15434
+      },
+      {
+        "name": "test:e2e:planner-mobile",
+        "milliseconds": 8613
+      },
+      {
+        "name": "test:e2e:community",
+        "milliseconds": 9113
+      },
+      {
+        "name": "test:e2e:ricevuta",
+        "milliseconds": 1212
+      },
+      {
+        "name": "test:e2e:prompt-italiano",
+        "milliseconds": 2017
+      },
+      {
+        "name": "test:e2e:chiavi-a-schermo",
+        "milliseconds": 4168
+      },
+      {
+        "name": "test:e2e:contrasto-identificativo",
+        "milliseconds": 6655
+      },
+      {
+        "name": "test:e2e:composizioni-277",
+        "milliseconds": 16519
+      },
+      {
+        "name": "test:e2e:cornici-lettere",
+        "milliseconds": 305
+      },
+      {
+        "name": "test:e2e:editor-color",
+        "milliseconds": 500784
+      },
+      {
+        "name": "test:e2e:tool-pages",
+        "milliseconds": 4242
+      },
+      {
+        "name": "test:e2e:cockpit",
+        "milliseconds": 3677
+      },
+      {
+        "name": "test:mcp-grafici",
+        "milliseconds": 1167
+      },
+      {
+        "name": "test:e2e:trame-pixel",
+        "milliseconds": 5217
+      },
+      {
+        "name": "test:e2e:tela-pixel",
+        "milliseconds": 1697
+      },
+      {
+        "name": "test:e2e:cataloghi-pixel",
+        "milliseconds": 8217
+      },
+      {
+        "name": "test:e2e:contrasto-interno",
+        "milliseconds": 310346
+      },
+      {
+        "name": "test:e2e:file-esportato",
+        "milliseconds": 8808
+      },
+      {
+        "name": "test:e2e:smoke",
+        "milliseconds": 855298
+      },
+      {
+        "name": "test:e2e:editoriale",
+        "milliseconds": 7005
+      },
+      {
+        "name": "test:e2e:card-actions",
+        "milliseconds": 3684
+      },
+      {
+        "name": "test:e2e:brand-kit",
+        "milliseconds": 2406
+      },
+      {
+        "name": "test:e2e:analytics-mie",
+        "milliseconds": 2242
+      },
+      {
+        "name": "test:e2e:pages-44",
+        "milliseconds": 4501
+      },
+      {
+        "name": "test:seo",
+        "milliseconds": 1519
+      },
+      {
+        "name": "test:e2e:da-riparare",
+        "milliseconds": 23657
+      }
+    ],
+    "note": "Alcune prove sono cambiate fra il primo tentativo e il retry. Questo è il log diagnostico completo, non un rilascio finale verde."
+  },
+  "repairedBrowserTests": [
+    {
+      "file": "test-support-collaboration.mjs",
+      "passedTargetedRerun": true
+    },
+    {
+      "file": "test-navbar-publish.mjs",
+      "passedTargetedRerun": true
+    },
+    {
+      "file": "test-analisi-link-270.mjs",
+      "passedTargetedRerun": true
+    },
+    {
+      "file": "test-media-tabs-73.mjs",
+      "passedTargetedRerun": true
+    },
+    {
+      "file": "test-review-268.mjs",
+      "passedTargetedRerun": true
+    },
+    {
+      "file": "smoke-cataloghi-pixel.ts",
+      "passedTargetedRerun": true
+    },
+    {
+      "file": "smoke-export.mjs",
+      "passedTargetedRerun": true
+    },
+    {
+      "file": "smoke-upload-guard.mjs",
+      "passedTargetedRerun": true
+    },
+    {
+      "file": "smoke-modelli-pro.mjs",
+      "passedTargetedRerun": true
+    },
+    {
+      "file": "smoke-salvataggio-146.mjs",
+      "passedTargetedRerun": true
+    },
+    {
+      "file": "smoke-uscita-editor.mjs",
+      "passedTargetedRerun": true
+    },
+    {
+      "file": "smoke-demo-senza-account.mjs",
+      "passedTargetedRerun": true
+    },
+    {
+      "file": "smoke-six-workflows.mjs",
+      "passedTargetedRerun": true
+    }
+  ],
+  "remainingFailedTests": [
+    "smoke-cornici-lettere-195.ts",
+    "test-caret-grafema.mjs",
+    "test-shortcuts.mjs",
+    "test-foto-template-258.mjs",
+    "smoke-file-esportato.ts",
+    "smoke-split2.mjs",
+    "smoke-admin-mobile.mjs",
+    "smoke-subcategorie-144b.mjs",
+    "smoke-template-192.mjs",
+    "test-card-actions.mjs"
+  ],
+  "deploymentBlockers": [
+    "Problemi aperti nel collaudo",
+    "DATABASE_URL assente dal banco del migratore Linux",
+    "Allineare publisher installato e verificare fotografia schema prima di qualsiasi migrazione",
+    "Integrare e collaudare gli aggiornamenti di main successivi alla base"
+  ],
+  "logs": [
+    {
+      "name": "release-review-check.log",
+      "bytes": 1502553,
+      "sha256": "0a22daa857dd17d8795b5d2f35fb2c6a655f4cb8c7ebba3577e96492f5b5b282"
+    },
+    {
+      "name": "release-review-repairs.log",
+      "bytes": 2664,
+      "sha256": "31295ab544b09bfac1f2126437cb4176593ee5492602369e0d7bad9300187100"
+    },
+    {
+      "name": "release-review-check-fixed.log",
+      "bytes": 3164830,
+      "sha256": "402979e31faebd75845f2abcd7d1d6c709773a2c88b0c283a219406c23bbee9d"
+    },
+    {
+      "name": "release-review-budgets-cached.log",
+      "bytes": 9536,
+      "sha256": "00419c6a832ab666ef185612e3b42697b3f428548c9f1346eb2c0e6107c1e84c"
+    },
+    {
+      "name": "release-review-budgets-staging.log",
+      "bytes": 9488,
+      "sha256": "fa62e10235b1bb80a9aa0a936b22eb56c03d39d0e578ec2c15908b366e6bfea4"
+    },
+    {
+      "name": "release-review-dev-guards.log",
+      "bytes": 150,
+      "sha256": "2bfe61bf0b7a6768b5f3128ce9f39542d0cbeb994d796b18783bc621a389dff8"
+    },
+    {
+      "name": "release-review-staging.log",
+      "bytes": 765845,
+      "sha256": "51e165268d1e05fd00ddda67fadabe4351c1ca1e05c9a85c628274c7a2def3a7"
+    },
+    {
+      "name": "release-review-fixtures.log",
+      "bytes": 17568,
+      "sha256": "c2abfdb0c47c90e4e7a0c3ef5e70f86bcdf47c88d47ceb99e570fe0d97fe71ec"
+    },
+    {
+      "name": "release-review-fixtures-extra.log",
+      "bytes": 4803,
+      "sha256": "20bb230d541a81944c0a88945e3643e21c47b358bca1934eaf73980ec8d66ab5"
+    },
+    {
+      "name": "release-review-save-fixtures.log",
+      "bytes": 16605,
+      "sha256": "057d50f82a8b59bf7b4360d67ba7a614d3ab8549dbe0ac368949829feb283be0"
+    },
+    {
+      "name": "release-review-public-fixture.log",
+      "bytes": 1007,
+      "sha256": "9d385e8ba3a9c039674daaa59a55219c1603d0b5278e919b7f50147feb04096e"
+    },
+    {
+      "name": "release-review-trial-auth.log",
+      "bytes": 484,
+      "sha256": "fc9edabc328f7db138f8753eeae1323618ca40c1e2f590b5e17ea86976615fff"
+    },
+    {
+      "name": "release-review-roadmap-final.log",
+      "bytes": 81949,
+      "sha256": "49980001b081b5e8e473c0cf3bb78ee2529d1d4b1069e7ca3f55ff6d542aa7d4"
+    },
+    {
+      "name": "release-review-testid.log",
+      "bytes": 409,
+      "sha256": "296b6889179772f73c3dd204ee1c41e72546092621b08a98406a8e7708bd1957"
+    }
+  ]
+}

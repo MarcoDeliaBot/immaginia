@@ -35,7 +35,26 @@ la fixture PGlite, conservando la verifica dell'upsert vero).
 Le pagine dev di Analisi e Serie eseguivano `notFound()` all'importazione e
 ignoravano il collaudo: guardia spostata nel rendering. Build normale: due
 risposte HTTP 404 e nessuna rejection non gestita all'avvio. `npm run check`
-intero verde (5.933 prove, 9 TODO). Staging completo avviato, ancora in corso.
+intero verde (5.933 prove, 9 TODO). Staging completo terminato: 31 gruppi,
+22 verdi e 9 rossi, codice 1. Corrette e riprovate con successo 13 prove
+obsolete: revisione/miniatura/lingua, link e appunti, CSV, dizionario font
+pubblico, GIF gratuita, upload attuale, segno Pro, selettore del titolo,
+stili statici anonimi e chiave fittizia del recupero dopo iscrizione.
+
+Restano difetti reali: due finestre sovrapposte con `?`, richiesta del peso
+700 inesistente di Luckiest Guy, residuo 144-C (2,25 px), quattro fotografie
+della 258 mancanti e due comandi Admin da 39 px. Restano inoltre alcune prove
+da riallineare o indagare: cornici-lettere non compila, censimento dei formati
+di export, conteggio template, sezione Cornici e Anteprima della scheda pubblica.
+Il rapporto elenca le cause accertate e distingue quelle ancora non isolate.
+La misura del contrasto è affidabile: 321 casi sotto soglia su 200 aperture,
+non 321 difetti distinti. Nessuna soglia del prodotto è stata alzata.
+
+Anteprima `ca54410f` Ready e verificata in Chrome: «Percorsi guidati» apre la
+finestra prima di File. Guida completata con «Impostazioni → Voci della barra
+laterale → In blocco», che può essere nascosto. Le correzioni successive sono
+alle prove e ai documenti, non al codice compilato. Su www è stata osservata
+la pubblicazione di un'altra sessione, `9583ac0f73d7`: non è questa consegna.
 
 Il controllo dei dizionari ricostruiva il medesimo grafo per ogni frammento:
 ora lo conserva per la durata della verifica. Rapporto prima/dopo identico

@@ -98,6 +98,7 @@ const intercetta = (page) => {
 const PNG =
   "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8BQDwAEhQGAhKmMIQAAAABJRU5ErkJggg==";
 const paginaConImmagine = async (page) => {
+  await page.addInitScript(() => localStorage.setItem("immaginia.lang", "it"));
   await page.route("**/copertina-prova-268*.png", (route) =>
     route.fulfill({
       status: 200,

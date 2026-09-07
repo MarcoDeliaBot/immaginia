@@ -21,6 +21,10 @@ const costanteSpenta = /const SCHEDA_VIDEO_ATTIVA = false;/.test(sorgente);
 
 const browser = await chromium.launch({ args: ["--no-sandbox"] });
 const ctx = await browser.newContext({ viewport: { width: 1440, height: 900 } });
+await ctx.addInitScript(() => {
+  localStorage.setItem("immaginia.lang", "it");
+  localStorage.setItem("immaginia.onboarding.v1", "1");
+});
 let pg = await ctx.newPage();
 pg.on("pageerror", (e) => console.log("PAGEERROR:", String(e).slice(0, 120)));
 

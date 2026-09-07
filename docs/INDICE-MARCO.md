@@ -6,10 +6,13 @@ Questo indice collega i lavori e le idee già scritte, per ritrovarli anche senz
 
 **Aggiornamento:** [errori corretti e verifica prima della pubblicazione](VERIFICA-PUBBLICAZIONE-7-SETTEMBRE-2026.md).
 
-**Per provare subito:** [apri l'editor sull'anteprima online](https://immaginia-lx6mk5ld8-marcodeliabots-projects.vercel.app/demo)
+**Per provare subito:** [apri l'editor sull'anteprima online](https://immaginia-14khmar29-marcodeliabots-projects.vercel.app/demo)
 e premi **Percorsi guidati**, nella barra in alto prima di **File**. La
 [guida](SEI-PERCORSI-GUIDATI.md) spiega le sei funzioni con esempi e limiti.
 Questa è l'anteprima verificata, distinta da www.immaginia.com.
+Aprila in Chrome con l'account Vercel del proprietario. Se GitHub mostra
+«Page not found», accedi con l'account autorizzato al repository privato:
+il file è presente, ma GitHub lo nasconde a chi non ha accesso.
 
 | Cosa cerchi | Dove aprirlo | Come leggerlo |
 |---|---|---|
@@ -30,10 +33,12 @@ ricevuta della consegna, anche se in futuro il ramo di integrazione viene chiuso
 La roadmap non è stata cancellata. Il codice delle sei novità era rimasto nei commit locali `25d000bd` ed `ed92fdb7`, sul ramo `codex/six-product-workflows`. Il sito, nel frattempo, è avanzato con il lavoro di altre sessioni.
 
 Questo ramo conserva il codice e i documenti. L'integrazione comprende il `main`
-`9d222d7a`, mantenendo gli altri interventi. La compilazione dell'anteprima è
-riuscita. Il passaggio al sito principale è fermato dalla configurazione del
-controllo database nel rito di pubblicazione: il riscontro e i passi mancanti
-sono nella [consegna](CONSEGNA-7-SETTEMBRE-2026.md).
+`0c99d8c8`, mantenendo gli altri interventi. La compilazione dell'anteprima è
+riuscita. Il passaggio al sito principale attende la correzione dei problemi
+aperti nel collaudo generale e la configurazione del controllo database:
+[riscontri e passi mancanti](VERIFICA-PUBBLICAZIONE-7-SETTEMBRE-2026.md).
+Gli aggiornamenti di main successivi alla base collaudata andranno integrati
+prima della pubblicazione finale.
 
 Per seguire gli aggiornamenti futuri degli altri sviluppatori, apri anche la
 [roadmap sul ramo principale](https://github.com/MarcoDeliaBot/immaginia/blob/main/ROADMAP.md).

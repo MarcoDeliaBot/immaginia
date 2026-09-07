@@ -12,6 +12,11 @@ scritto per esteso, nella barra in alto subito prima di **File**. Apre foto,
 annunci e presentazioni. Le campagne si aprono invece da **In blocco** nella
 barra laterale.
 
+**Se «In blocco» non compare:** apri **Impostazioni**, trova **Voci della barra
+laterale** e attiva **In blocco**. Poi premi il pulsante **In blocco** comparso
+nella barra. Le etichette sono state controllate sull'anteprima online il
+7 settembre: questa voce può essere nascosta dalle preferenze della barra.
+
 ## 1. Aggiornare una campagna senza ricominciare
 
 Esempio: hai preparato le offerte di un negozio. Cambiano due prezzi. Carichi il nuovo foglio e controlli le differenze prima di aggiornare le pagine collegate.

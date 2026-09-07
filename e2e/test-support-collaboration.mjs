@@ -24,6 +24,8 @@ await context.addInitScript(() => {
   const comments = [];
   const commentBodies = [];
   const decisions = [];
+  const revision = "a".repeat(64);
+  const thumbnailUrl = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8BQDwAEhQGAhKmMIQAAAABJRU5ErkJggg==";
   let reviewStatus = "in_review";
   await page.route("**/api/collaboration/review/**", async (route) => {
     const request = route.request();
@@ -48,11 +50,11 @@ await context.addInitScript(() => {
       status: 200,
       contentType: "application/json",
       body: JSON.stringify({
-        project: { id: "p1", name: "Campagna estate", width: 1080, height: 1080, thumbnailUrl: null, updatedAt: "2026-07-21T11:00:00Z" },
+        project: { id: "p1", name: "Campagna estate", width: 1080, height: 1080, thumbnailUrl, updatedAt: "2026-07-21T11:00:00Z" },
         role: "approver",
-        expiresAt: "2026-08-01T00:00:00Z",
+        expiresAt: "2030-08-01T00:00:00Z",
         comments,
-        review: { status: reviewStatus, actorName: reviewStatus === "approved" ? "Cliente Demo" : null },
+        review: { status: reviewStatus, actorName: reviewStatus === "approved" ? "Cliente Demo" : null, revision, receipts: [] },
       }),
     });
   });
@@ -72,6 +74,7 @@ await context.addInitScript(() => {
   await page.click('[data-testid="review-approve"]');
   await page.waitForFunction(() => document.body.innerText.includes("Approvato"), undefined, { timeout: 10_000 });
   check(decisions.some((item) => item.status === "approved"), "l'approvazione viene inviata all'API");
+  check(decisions[0]?.revision === revision, "l'approvazione riguarda la versione mostrata al cliente");
   await page.close();
 }
 

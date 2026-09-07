@@ -41,6 +41,13 @@ const check = (c, m) => {
 // esercita piu' e' una lista di permessi, non una decisione.
 const RIFIUTI_PREVISTI = [
   {
+    rotta: "/api/text-styles",
+    perche:
+      "La voce 245 riserva gli stili salvati dall'Admin agli utenti con " +
+      "account. Il pannello anonimo mantiene il catalogo statico: questa " +
+      "prova ne verifica anche la presenza visibile dopo il rifiuto.",
+  },
+  {
     rotta: "/api/projects/templates",
     perche:
       "«modelli per abbonati», decisione di Marco del 2/8. La demo funziona lo " +
@@ -115,6 +122,11 @@ try {
       for (const v of voci) {
         await pg.click(`[data-testid="${v}"]`).catch(() => {});
         await pg.waitForTimeout(500);
+        if (v === "sidebar-text") {
+          const stili = pg.locator('button[data-testid^="text-preset-"]');
+          check(await stili.count() > 0 && await stili.first().isVisible(),
+            "senza account gli stili statici restano visibili nel pannello Testo");
+        }
       }
     }
     await pg.waitForTimeout(2_500);
