@@ -1,5 +1,9 @@
 # ROADMAP Immaginia — audit integrale e piano di crescita (v19)
 
+> **Per Marco:** [indice dei lavori, del piano strategico e dei prompt](docs/INDICE-MARCO.md).
+> Conservazione richiesta il 7 settembre 2026: le proposte sono archiviate nel
+> repository e affiancano questo registro, senza sostituirne voci e assegnazioni.
+
 > **6 settembre 2026 — correzione selezione del testo, autorizzata da Marco.**
 > Il caso «pippo» ha isolato il salvataggio dei blocchi temporanei di digitazione.
 > Correzione e recupero conservativo dei testi esistenti verificati nell'editor;

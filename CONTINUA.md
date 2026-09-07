@@ -27716,3 +27716,13 @@ sistemato i due commit ma avrebbe cancellato ciò che è successo. Si aggiunge
 invece questo commit, firmato correttamente: Vercel guarda l'autore del commit
 che deploya, quindi la pubblicazione riparte — e la traccia dell'errore resta
 scritta qui, dove serve.
+# 7 settembre 2026 — conservazione online richiesta da Marco
+
+Marco chiede di ritrovare tutta la roadmap e mettere online i lavori. Punto di
+ingresso: `docs/INDICE-MARCO.md`. Le analisi, il piano con 40 idee e dieci prompt,
+il cantiere fornito e la ricevuta della selezione sono copiati in `docs/strategia/`;
+gli originali locali restano intatti. Il ramo conserva le sei novità e la guida.
+Il `main` remoto è avanzato a `443785c4`, verificato anche su `/api/health`:
+prima della pubblicazione va integrato conservando le altre modifiche.
+La richiesta di Marco autorizza la pubblicazione; backup GitHub e disponibilità
+del prodotto restano due esiti da registrare separatamente.
