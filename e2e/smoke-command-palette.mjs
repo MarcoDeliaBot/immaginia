@@ -114,6 +114,18 @@ try {
   const dopoEsc = await pg.locator('[data-testid="command-palette"]').count();
   check(dopoEsc === 0 && (await conta()) === primaDiEsc, "Esc chiude senza fare niente");
 
+  // ── 7. «ESPORTA» IN PALETTE APRE IL PANNELLO DELLE OPZIONI (7/9, Marco) ──
+  await pg.keyboard.press("Control+k");
+  await pg.waitForSelector('[data-testid="command-palette"]', { timeout: 8_000 });
+  const voceEsporta = pg.locator('[data-testid="command-palette-item"][data-command="scarica-pannello"]');
+  await voceEsporta.waitFor({ timeout: 8_000 });
+  await voceEsporta.click();
+  const pannelloAperto = await pg
+    .waitForSelector('[data-testid="pannello-scarica"]', { timeout: 8_000 })
+    .then(() => true)
+    .catch(() => false);
+  check(pannelloAperto, "«Esporta» in palette apre il pannello delle opzioni");
+
   check(errori.length === 0, `nessun errore JS (${errori.length})`);
 } catch (e) {
   check(false, "eccezione: " + String(e).slice(0, 200));

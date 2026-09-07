@@ -482,6 +482,14 @@ export const Navbar = ({
   const [exportAperto, setExportAperto] = useState(false);
   // VOCE 290 (incarico 106): il pannello Scarica, aperto da una voce unica del menu.
   const [pannelloScaricaAperto, setPannelloScaricaAperto] = useState(false);
+  // La palette dei comandi (Ctrl+K) apre il pannello Scarica con questo
+  // evento: dalla palette esistevano solo i download diretti, nessuna via
+  // alle opzioni (visto da Marco il 7/9: «non si apre la finestra»).
+  useEffect(() => {
+    const apri = () => setPannelloScaricaAperto(true);
+    window.addEventListener("immaginia:scarica-pannello", apri);
+    return () => window.removeEventListener("immaginia:scarica-pannello", apri);
+  }, []);
   // VOCE 266: la generazione in serie apre il SUO dialogo dal menu Scarica.
   const [serieAperta, setSerieAperta] = useState(false);
 
