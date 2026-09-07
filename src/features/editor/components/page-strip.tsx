@@ -20,7 +20,6 @@ import {
 } from "@/features/editor/utils/pages";
 
 import { cn } from "@/lib/utils";
-import { ProjectDock } from "@/features/editor/components/project-dock";
 import { useI18n } from "@/lib/i18n";
 import { Hint } from "@/components/hint";
 import { Button } from "@/components/ui/button";
@@ -33,16 +32,13 @@ import {
 
 interface PageStripProps {
   editor: Editor | undefined;
-  projectId?: string;
-  demo?: boolean;
-  dockVisibile?: boolean;
 }
 
 // Multi-pagina (#35) — striscia di navigazione in stile Canva, sotto il
 // foglio. Nessuno stato React "vero" per l'elenco pagine: come
 // Footer/LayersSidebar, si limita a "ritoccare" un contatore ogni volta che
 // il motore emette "pages:changed" e rilegge tutto fresco da editor.
-export const PageStrip = ({ editor, projectId, demo, dockVisibile }: PageStripProps) => {
+export const PageStrip = ({ editor }: PageStripProps) => {
   const { t } = useI18n();
   const [, setTick] = useState(0);
   const refresh = () => setTick((t) => t + 1);
@@ -84,7 +80,23 @@ export const PageStrip = ({ editor, projectId, demo, dockVisibile }: PageStripPr
     try {
       localStorage.setItem("imm-pagestrip-collapsed", v ? "1" : "0");
     } catch {}
+    window.dispatchEvent(new CustomEvent("immaginia:pagine-stato", { detail: { visibili: !v } }));
   };
+
+  // L'interruttore nel footer (Marco 7/9: «un'icona che richiama le pagine,
+  // devo poter far sparire la linea delle pagine») comanda il collasso da
+  // ogni larghezza di schermo, non piu' solo su telefono.
+  const collapsedRef = useRef(collapsed);
+  collapsedRef.current = collapsed;
+  useEffect(() => {
+    window.dispatchEvent(new CustomEvent("immaginia:pagine-stato", { detail: { visibili: !collapsedRef.current } }));
+    const toggle = () => {
+      const next = !collapsedRef.current;
+      setCollapsedPersist(next);
+    };
+    window.addEventListener("immaginia:pagine-toggle", toggle);
+    return () => window.removeEventListener("immaginia:pagine-toggle", toggle);
+  }, []);
 
   // indice di inserimento dalla posizione X del mouse: conta quante
   // miniature hanno il centro alla sinistra del puntatore
@@ -195,7 +207,7 @@ export const PageStrip = ({ editor, projectId, demo, dockVisibile }: PageStripPr
     <div
       className={cn(
         "z-[41] flex h-[76px] w-full shrink-0 items-center gap-x-2 overflow-x-auto border-t bg-card px-2 [--page-thumb-max:48px] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden sm:h-auto sm:min-h-20 sm:gap-x-3 sm:px-4 sm:[--page-thumb-max:116px] [@media(max-height:500px)]:h-14 [@media(max-height:500px)]:min-h-0 [@media(max-height:500px)]:[--page-thumb-max:34px]",
-        collapsed && "max-lg:hidden",
+        collapsed && "hidden",
       )}
       onDragOver={(e) => {
         if (!dragId) return;
@@ -207,14 +219,6 @@ export const PageStrip = ({ editor, projectId, demo, dockVisibile }: PageStripPr
         onStripDrop(computeInsert(e.clientX));
       }}
     >
-      {/* Lettera 200: Note e Cronologia come PRIMO gruppo a sinistra,
-          prima delle miniature; separatore sottile del tema. */}
-      {dockVisibile && projectId ? (
-        <>
-          <ProjectDock editor={editor} projectId={projectId} demo={demo} />
-          <div className="mx-1 h-9 w-px shrink-0 bg-border" />
-        </>
-      ) : null}
       <button
         type="button"
         onClick={() => setCollapsedPersist(true)}
