@@ -67,6 +67,7 @@ import planners from "./planners";
 import plannerAi from "./planner-ai";
 import plannerLive from "./planner-live";
 import plannerExport from "./planner-export";
+import libroCollaborativo from "./libro-collaborativo";
 
 import authConfig from "@/auth.config";
 
@@ -185,7 +186,9 @@ const routes = app
   .route("/planner-live", plannerLive)
   .route("/planner-export", plannerExport)
   .route("/health", health)
-  .route("/maintenance", maintenance);
+  .route("/maintenance", maintenance)
+  // VOCE 151: il trasporto provvisorio a polling del libro collaborativo
+  .route("/libro-collaborativo", libroCollaborativo);
 
 // ─────────────────────────────────────────────────────────────────────────────
 // QUANDO A CADERE E' IL DATABASE, LE ROTTE DEVONO DIRLO (27/7)
