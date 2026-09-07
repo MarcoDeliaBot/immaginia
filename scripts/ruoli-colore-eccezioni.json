@@ -45,7 +45,7 @@
     },
     {
       "id": "carta-a-gradiente-viola-fisso",
-      "motivo": "la carta ha un gradiente viola scritto in chiaro nel codice (#7738f4 -> #942be7 -> #c520c5), identico di giorno e di notte apposta: sopra ci va il bianco. Dal 23/8 il token e' --su-scuro, che nomina esattamente questo — un velo chiaro su una superficie scura fissa.",
+      "motivo": "la carta ha un gradiente viola scritto in chiaro nel codice (#7738f4 -> #942be7 -> #c520c5), identico di giorno e di notte apposta: sopra ci va il bianco. Dal 23/8 il token e' --su-scuro, che nomina esattamente questo — un velo chiaro su una superficie scura fissa. Il 7/9 la cura della voce 200 (il Continua che si cancellava sotto il mouse) porta su entrambe le carte un bottone in piu' con bg-su-scuro: stessa carta, stesso velo voluto — tetti alzati di una riga ciascuno.",
       "premessa": "linear-gradient(135deg,#7738f4",
       "classi": [
         "bg-primary-foreground",
@@ -53,8 +53,8 @@
         "bg-su-scuro"
       ],
       "file": {
-        "src/app/(dashboard)/cockpit/resume-card.tsx": 8,
-        "src/app/(dashboard)/quest-panel.tsx": 4
+        "src/app/(dashboard)/cockpit/resume-card.tsx": 9,
+        "src/app/(dashboard)/quest-panel.tsx": 5
       }
     },
     {
