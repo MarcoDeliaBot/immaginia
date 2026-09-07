@@ -2,8 +2,15 @@
 
 **Il lavoro è conservato online; le sei novità non sono ancora pubblicate su
 www.immaginia.com.** La compilazione riesce, ma il collaudo generale ha trovato
-anche problemi aperti. Manca inoltre il collegamento al database per il
-controllo obbligatorio del rilascio.
+anche problemi aperti. Nel percorso Linux esaminato manca inoltre il
+collegamento per il controllo database previsto dalla sorgente del rilascio.
+
+**Precisazione successiva, 7 settembre:** la variabile esiste su Vercel.
+L'assenza nel percorso Linux esaminato non dimostra che il sito non abbia un
+database o che il sistema che pubblica abitualmente non possa pubblicare.
+Marco non deve cercare chiavi: il [prompt di passaggio](PROMPT-PASSAGGIO-PUBBLICAZIONE-7-SETTEMBRE-2026.md)
+incarica chi pubblica il sito di ricostruire configurazione e procedimento
+effettivamente usati, conservando anche i dieci commit locali successivi.
 
 **Anteprima del codice corretto:** [apri l'editor](https://immaginia-14khmar29-marcodeliabots-projects.vercel.app/demo),
 poi **Percorsi guidati**, prima di **File**. Verificato in Chrome il 7 settembre:
@@ -130,10 +137,13 @@ esiste in Production come **Sensitive**: il valore non è recuperabile tramite
 la normale lettura del pannello o della CLI. Non va cancellata né ricreata per
 estrarla. [Documentazione ufficiale Vercel](https://vercel.com/docs/environment-variables/sensitive-environment-variables).
 
-È stato chiesto a Marco soltanto il percorso di una copia locale già disponibile,
-senza incollare credenziali in chat. Va poi configurato l'accesso del solo
-controllo di migrazione, allineata la copia installata del publisher e verificata
-la fotografia dello schema. Il confronto delle modifiche rispetto a main non
+Era stato chiesto a Marco il percorso di una copia locale già disponibile:
+**richiesta ritirata**, perché ha chiarito di non conoscere quella configurazione.
+Chi pubblica già deve prima ricostruire la configurazione e il percorso effettivi,
+confrontando sorgente e copia installata del publisher. Il controllo dello schema
+resta nel perimetro autorizzato: il codice 3 del secco può avviare automaticamente
+l'applicazione nel publisher e non va trattato come semplice avviso.
+Il confronto delle modifiche rispetto a main non
 mostra nuovi file in `drizzle/`, cambiamenti a `src/db` o al migratore eseguibile.
 
 Questa verifica non ha interrogato né modificato Neon. Eventuali derive o

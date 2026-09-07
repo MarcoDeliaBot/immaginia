@@ -6,6 +6,10 @@ Questo indice collega i lavori e le idee già scritte, per ritrovarli anche senz
 
 **Aggiornamento:** [errori corretti e verifica prima della pubblicazione](VERIFICA-PUBBLICAZIONE-7-SETTEMBRE-2026.md).
 
+**Da passare al sistema che pubblica già il sito:** [prompt completo per integrare, correggere e pubblicare](PROMPT-PASSAGGIO-PUBBLICAZIONE-7-SETTEMBRE-2026.md).
+Marco non deve cercare credenziali. Il collegamento database esiste su Vercel;
+va ricostruito il percorso del controllo Linux, insieme agli errori ancora aperti.
+
 **Per provare subito:** [apri l'editor sull'anteprima online](https://immaginia-14khmar29-marcodeliabots-projects.vercel.app/demo)
 e premi **Percorsi guidati**, nella barra in alto prima di **File**. La
 [guida](SEI-PERCORSI-GUIDATI.md) spiega le sei funzioni con esempi e limiti.
@@ -35,7 +39,7 @@ La roadmap non è stata cancellata. Il codice delle sei novità era rimasto nei 
 Questo ramo conserva il codice e i documenti. L'integrazione comprende il `main`
 `0c99d8c8`, mantenendo gli altri interventi. La compilazione dell'anteprima è
 riuscita. Il passaggio al sito principale attende la correzione dei problemi
-aperti nel collaudo generale e la configurazione del controllo database:
+aperti nel collaudo generale e la verifica della configurazione del controllo database Linux:
 [riscontri e passi mancanti](VERIFICA-PUBBLICAZIONE-7-SETTEMBRE-2026.md).
 Gli aggiornamenti di main successivi alla base collaudata andranno integrati
 prima della pubblicazione finale.

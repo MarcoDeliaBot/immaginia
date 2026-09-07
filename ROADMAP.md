@@ -1,6 +1,13 @@
 # ROADMAP Immaginia — audit integrale e piano di crescita (v19)
 
 > **Per Marco:** [indice dei lavori, del piano strategico e dei prompt](docs/INDICE-MARCO.md).
+> **7 settembre, passaggio al sistema che pubblica già:**
+> [prompt completo](docs/PROMPT-PASSAGGIO-PUBBLICAZIONE-7-SETTEMBRE-2026.md)
+> con integrazione delle sei novità, errori aperti, configurazione del controllo
+> Linux e prova finale sul sito. Ritirata la richiesta di cercare DATABASE_URL
+> a Marco: esiste su Vercel; il percorso locale va ricostruito da chi pubblica.
+> Canonico osservato pulito a `b58cac9d9`, dieci commit locali da conservare.
+> Nessuna nuova pubblicazione su www attestata da questo passaggio documentale.
 > **7 settembre, verifica prima del rilascio richiesto da Marco:** integrato
 > main `0c99d8c8`, corretti due falsi errori nelle prove e le due anteprime dev;
 > controllo completo verde; staging eseguito fino in fondo: 22 gruppi verdi,

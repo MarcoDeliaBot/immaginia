@@ -25,6 +25,27 @@
 > estratta per verificare che non compaia una chiave grezza al posto del testo.
 
 
+## 7 settembre 2026 — passaggio al sistema che pubblica già, senza chiedere chiavi a Marco
+
+Marco non conosce DATABASE_URL e ha chiesto di cercare autonomamente la
+configurazione oppure preparare un prompt dettagliato per il sistema che
+pubblica regolarmente. Preparato il secondo percorso:
+`docs/PROMPT-PASSAGGIO-PUBBLICAZIONE-7-SETTEMBRE-2026.md`, collegato nell'indice.
+La richiesta precedente di indicare una copia locale della chiave è ritirata.
+La variabile esiste su Vercel; l'assenza osservata riguarda il percorso Linux
+esaminato, non prova che il sito non abbia un database o non possa pubblicare.
+
+Ricontrollo alle 16:48 UTC: ramo consegna pulito e remoto ad `ae397cb9`, PR #44
+aperta in bozza; main remoto e www a `9583ac0f73d7`. Canonico Linux pulito ma
+avanti di dieci commit, HEAD `b58cac9d9`: il prompt prescrive di conservarli e
+verificare le correzioni sovrapposte prima di integrare. Contiene le sei funzioni,
+i dieci file di prova rimasti da trattare, i controlli e la ricevuta finale attesa.
+Esplicita anche il passaggio automatico dal secco con codice 3 all'applicazione
+nel publisher: nessuna migrazione pregressa va applicata alla cieca per pubblicare.
+
+Questo blocco aggiorna soltanto documenti e riferimenti. Nessuna connessione o
+migrazione Neon, modifica al canonico Linux o pubblicazione su www eseguita.
+
 ## 7 settembre 2026 — controllo completo prima del rilascio richiesto da Marco
 
 Integrato main `0c99d8c8`, conservando footer, Note/Cronologia e interruttore
