@@ -8,7 +8,7 @@
 > nella stessa graduatoria. Il criterio resta il costo di lasciarle aperte un
 > mese. Le completate stanno sotto e non rientrano in coda.
 >
-> Aggiornato: 2026-09-06
+> Aggiornato: 2026-09-07
 
 ## Legenda fissa
 
@@ -27,7 +27,7 @@
 
 | Totale attivo | Non iniziate | Parziali | In lavorazione | Bloccate | Posso farle io | Condivise/esterne |
 |---:|---:|---:|---:|---:|---:|---:|
-| **109** | **24** | **63** | **2** | **20** | **71** | **38** |
+| **110** | **25** | **63** | **2** | **20** | **72** | **38** |
 
 ## Lista operativa completa, in ordine di priorità
 
@@ -142,9 +142,10 @@
 | **107** | ⛔ **BLOCCATA** | 🤖 Io | **293** | **La corona Pro sugli oggetti: bandierina Pro per contenuto e migrazione dei dati esistenti — *staccata dalla 248 su misura di Claude Code e ZCode*** | Stato: 🔴 NON INIZIATA — parte DOPO le tranche 0-2 della 248. Una bandierina Pro per oggetto (scritta alla applicazione del template, letta dall'editor per chiudere il free) + la migrazione idempotente dei progetti… |
 | **108** | ⛔ **BLOCCATA** | 🤖 Io | **288** | **Formati personalizzati anche in centimetri — *registrata il 5/9: viveva solo nella scheda del cervello 1; la 184 l'ha misurata lo stesso*** | BLOCCATA sulla decisione DPI (tre vie: 96 ovunque a costo zero · 300 nel solo contesto stampa · DPI nel documento, che è migrazione). Il motore delle unità c'è già dalla voce 267; il preset A4 è 2480×3508 (300 DPI) in… |
 | **109** | 🔴 **NON INIZIATA** | 🤖 Io | **294** | **La pagina dell'onestà: cosa non abbiamo costruito (e cosa non faremo mai) — *idea di Marco il 10/9 dal video del progetto Pi («What we didn't build»)*** | DUE SEZIONI PUBBLICHE. «Cosa non faremo MAI»: niente pubblicità; non vendiamo i tuoi dati e non ci addestriamo con i tuoi progetti; nessun ostacolo all'uscita — esporti tutto, sempre; le funzioni essenziali restano… |
+| **110** | 🔴 **NON INIZIATA** | 🤖 Io | **295** | **Genera da schizzo — *Parte A consegnata; il modello e il costo si decidono dopo*** | Disegno uno schizzo a mano libera → lAI lo trasforma in illustrazione finita. Parte A: rotta con le guardie nellordine esatto e chiamata al modello STUBBATA (zero fal). Parte B (collegamento fal reale + inserimento a… |
 
 <details>
-<summary><strong>Apri i dettagli completi delle 109 attività</strong></summary>
+<summary><strong>Apri i dettagli completi delle 110 attività</strong></summary>
 
 ### 1 · 132 · Modalità giorno/notte unica in tutto il sito — *chiesta da Marco il 13/8 dopo il collaudo di /roadmap*
 
@@ -1266,6 +1267,16 @@
 
 ---
 
+### 110 · 295 · Genera da schizzo — *Parte A consegnata; il modello e il costo si decidono dopo*
+
+**🔴 NON INIZIATA** · **🤖 Io**
+
+**Prossimo passo:** Disegno uno schizzo a mano libera → lAI lo trasforma in illustrazione finita. Parte A: rotta con le guardie nellordine esatto e chiamata al modello STUBBATA (zero fal). Parte B (collegamento fal reale + inserimento a…
+
+**Confine completo:** Disegno uno schizzo a mano libera → lAI lo trasforma in illustrazione finita. Parte A: rotta con le guardie nellordine esatto e chiamata al modello STUBBATA (zero fal). Parte B (collegamento fal reale + inserimento a tela) parte dopo la scelta del modello e del costo di Marco.
+
+---
+
 </details>
 
 ## Completate — non tornano nella coda
@@ -1436,13 +1447,14 @@ posizione a ciò che resta da fare.
 | ✅ **COMPLETATA** | **X96** | **n8n self-hosted disponibile** | Istanza nostra attiva su n8n.primisugoogle.com; l'hosting non è più un blocco per le automazioni. |
 
 <details>
-<summary><strong>Apri lo storico completo delle 153 consegne e release</strong></summary>
+<summary><strong>Apri lo storico completo delle 154 consegne e release</strong></summary>
 
 Lo storico non è una seconda coda: documenta le consegne precedenti, dalla più
 recente alla più antica. Il dettaglio e le prove restano in `ROADMAP.md`.
 
 - ✅ 4 SETTEMBRE — la voce 79 è CHIUSA, e il migratore canonico diventa DECISO (secondo giro di fusioni del box)
 - ✅ 6/9 (2) — due correzioni di disegno ordinate da Marco (viste dal vivo nell editor)
+- ✅ 10/9 (2) — Genera da schizzo, Parte A (voce 295): le guardie ci sono, il modello si sceglie dopo
 - ✅ 6/9 (2) — tre voci CHIUSE coi criteri oggettivi: 152 (riflusso), 156 (traduzione immagini), 153 (AI canvas)
 - ✅ 10/9 — VOCE 294 registrata: la pagina dell'onestà («cosa non abbiamo costruito»)
 - ✅ 6/9 SERA — i criteri oggettivi misurano il giro 300-327: tre voci CHIUSE (64, 113, 150), dodici consegnate come NUCLEO in attesa di collegamento

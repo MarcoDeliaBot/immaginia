@@ -498,7 +498,7 @@
 ### 🔢 L'ORDINE DI PRIORITÀ (3/8, chiesto da Marco)
 
 > **Perché un ordine, e perché adesso.** La coda ha sempre detto *che cosa* c'è
-> da fare, mai *in che ordine*. Con **94 voci aperte**, «scegli tu» vuol
+> da fare, mai *in che ordine*. Con **95 voci aperte**, «scegli tu» vuol
 > dire che l'ordine lo decide l'ultima cosa letta. Qui sotto c'è l'ordine, col
 > criterio scritto accanto — **la tabella qui sotto resta il dettaglio**, questo
 > è l'indice.
@@ -934,6 +934,7 @@ blocco»), con la **release 103**.
 | **92** | ⛔ **293** — La corona Pro sugli oggetti: bandierina Pro per contenuto e migrazione dei dati esistenti *(staccata dalla 248 su misura di Claude Code e ZCode)* | La regola di Marco «gli elementi Pro restano Pro, un free non li modifica» richiede una bandierina Pro PER OGGETTO (alla applicazione del template) e la migrazione dei progetti esistenti. È macchinario che tocca l'editor di tutti i clienti paganti e brucia l'assicurazione «nessuna migrazione» della 248: quindi voce sua, ramo suo (claude/248-pro-flag), DOPO le tranche 0-2 fuse. La finestra nel frattempo la decide Marco: ospiti modificano tutto con versioni automatiche a rete, o i progetti con contenuti Pro si condividono in sola vista. |
 | **93** | ⛔ **288** — formati personalizzati anche in centimetri *(registrata il 5/9 dalla misura del 184)* | ⛔ **BLOCCATA sulla decisione DPI** — tre vie sul tavolo di Marco: 96 ovunque (zero codice) · 300 nel solo contesto stampa · DPI nel documento (migrazione, aspetta il migratore). Il motore delle unità c'è (voce 267). |
 | **94** | 🔴 **294** — La pagina dell'onestà: cosa non abbiamo costruito (e cosa non faremo mai) *(idea di Marco il 10/9 dalla pagina del progetto Pi: «What we didn't build»)* | Due sezioni pubbliche — **«Cosa non faremo MAI»**: niente pubblicità; non vendiamo i tuoi dati e non ci adestriamo con i tuoi progetti; nessun ostacolo all'uscita (esporti tutto, sempre); le funzioni essenziali restano gratis — **«Cosa non abbiamo (ancora), e perché»**: le lacune dichiarate col motivo (es. export PSD lato server; condivisione modificabile in attesa dei controlli). Ogni riga pubblicata è una promessa che entra nel registro e si tiene: le righe esatte le approva Marco prima che la pagina vada online. |
+| **95** | 🔴 **295** — Genera da schizzo *(Parte A consegnata; il modello e il costo si decidono dopo)* | Disegno uno schizzo a mano libera → lAI lo trasforma in illustrazione finita. Parte A: rotta con le guardie nellordine esatto (interruttore → quota Pro → quota mese → rate condiviso → tetto globale) e chiamata al modello STUBBATA — Parte B (collegamento fal reale + inserimento a tela) parte solo dopo che Marco sceglie il modello e il costo. |
 
 ### Miei — li posso fare da solo, non aspettano nessuno
 
@@ -1142,6 +1143,7 @@ release 75**, il 31/7. La sua sezione è più sotto.)*
 | 293 | **La corona Pro sugli oggetti: bandierina Pro per contenuto e migrazione dei dati esistenti** — *staccata dalla 248 su misura di Claude Code e ZCode* | **Stato: 🔴 NON INIZIATA — parte DOPO le tranche 0-2 della 248.** Una bandierina Pro per oggetto (scritta alla applicazione del template, letta dall'editor per chiudere il free) + la migrazione idempotente dei progetti esistenti. Fuori dal ramo della 248 perché: tocca l'editor di tutti i clienti paganti (un difetto lì rompe l'editor, non la condivisione) e la sua migrazione brucerebbe l'assicurazione «nessuna migrazione → torni indietro senza cicatrici» del resto della voce. La finestra provvisoria (ospiti modificano tutto, versione automatica a rete) è quella descritta nella 248. Prove: unitarie sulla bandierina e sulla migrazione idempotente, e2e con un free davanti a un oggetto Pro (lo vede, non lo muove, l'export rispetta la scelta di Marco su acquerello/esclusione). |
 | 288 | **Formati personalizzati anche in centimetri** — *registrata il 5/9: viveva solo nella scheda del cervello 1; la 184 l'ha misurata lo stesso* | ⛔ **BLOCCATA sulla decisione DPI (tre vie: 96 ovunque a costo zero · 300 nel solo contesto stampa · DPI nel documento, che è migrazione)**. Il motore delle unità c'è già dalla voce 267; il preset A4 è 2480×3508 (300 DPI) in resize-formati.tsx:38; le unità cm/in/mm stanno nel pannello Ridimensiona ma non nel dialog Nuovo. |
 | 294 | **La pagina dell'onestà: cosa non abbiamo costruito (e cosa non faremo mai)** — *idea di Marco il 10/9 dal video del progetto Pi («What we didn't build»)* | **DUE SEZIONI PUBBLICHE.** «Cosa non faremo MAI»: niente pubblicità; non vendiamo i tuoi dati e non ci addestriamo con i tuoi progetti; nessun ostacolo all'uscita — esporti tutto, sempre; le funzioni essenziali restano gratis. «Cosa non abbiamo (ancora), e perché»: le lacune dichiarate col motivo — es. l'export PSD lato server (il cancello oggi è nel browser, te lo diciamo), la condivisione modificabile (in attesa dei nostri controlli). Ogni riga è una PROMESSA PUBBLICA: entra nel registro e si tiene — le righe esatte le approva Marco prima della pubblicazione. Stile: minimale come la pagina Pi, una sezione «perché» per riga. Prova: la pagina esiste, è raggiungibile da home/footer, i testi coincidono con le righe approvate. |
+| 295 | **Genera da schizzo** — *Parte A consegnata; il modello e il costo si decidono dopo* | Disegno uno schizzo a mano libera → lAI lo trasforma in illustrazione finita. Parte A: rotta con le guardie nellordine esatto e chiamata al modello STUBBATA (zero fal). Parte B (collegamento fal reale + inserimento a tela) parte dopo la scelta del modello e del costo di Marco. |
 ### Non miei — aspettano qualcosa che non ho
 
 > **Questa è l'unica tabella operativa delle azioni di Marco e degli esterni.**
@@ -1238,6 +1240,13 @@ Seconda mancia di fusioni: 119 (quota del mese su outpaint e segmenta), 120 (il 
 **2 — Card Cornici e card Collage aprono la STESSA corsia**: entrambe chiamano onChangeActiveTool(frames) (shape-sidebar.tsx:1207 e 1227) — per questo Marco vedeva «la stessa pagina di collage». Correzione di disegno: card Cornici apre la corsia sulle CORNICI; card Collage la apre sulle sezioni COLLAGE (il pannello frames ha già entrambe le UI: il collo a COLLAGE_LAYOUTS è in frame-sidebar.tsx:315). Meccanismo suggerito: evento come quello del trova (dispatch con il dettaglio della sezione; il pannello ascolta e pre-seleziona).
 
 Entrambe: lettere da scrivere per il Cantiere, esecuzione a Gemello 1 (territorio editor). Registrato da ZCode su segnalazione dal vivo di Marco del 6/9.
+
+
+## ✅ 10/9 (2) — Genera da schizzo, Parte A (voce 295): le guardie ci sono, il modello si sceglie dopo
+
+<!-- changelog: utente · la rotta è stubbata: zero chiamate esterne finché Marco non sceglie il modello e il costo -->
+
+L'idea: disegni uno schizzo a mano libera sull'editor → l'AI lo trasforma in illustrazione finita. **Parte A consegnata** (Gemello 1): rotta con le guardie nell'ordine esatto (interruttore → quota Pro → quota mese → rate condiviso → tetto globale) e UI nel menù AI a foglio pieno. **La chiamata al modello è STUBBATA** — Parte B (collegamento fal reale + inserimento a tela) parte solo dopo che Marco sceglie il modello e il costo. Candidati misurati dal Cantiere: fast-sdxl-controlnet-canny (consigliato — lo schizzo È una mappa di bordi, stima 0,004–0,01 $/immagine, licenza commerciale OK), flux-control-lora-canny (0,04 $/MP, FLUX dev non-commerciale via API), sdxl-controlnet-union (prezzo non esposto). **Domanda aperta a Marco**: prompt di stile costante di casa o scelta dell'utente (acquerello, flat design…)?
 
 
 ## ✅ 6/9 (2) — tre voci CHIUSE coi criteri oggettivi: 152 (riflusso), 156 (traduzione immagini), 153 (AI canvas)
@@ -10922,6 +10931,7 @@ maturati nel tempo né hardware. È il **blocco 1 della coda**.
 | **98** | Template **sopra** Quest, e gamification compressa in una scheda | ✅ **fatto** (release 26) |
 | **99** | Card, filtri, azioni rapide, sidebar espandibile | ✅ **fatto**: filtri, anteprime e barra laterale (release 30); barra rapida, stato «Bozza» e «+ Crea» (release 33); la riga Tutti/Recenti/Preferiti/Condivisi/Pubblicati (release 37) e **le sezioni dell'elenco** (release 50, che ha anche scoperto che le cinque viste non filtravano niente) |
 | **100** | «Da completare», campagne multi-formato, controllo qualità, barra Ctrl+K | 🟡 **quasi**: «Da completare» (release 31), campagne multi-formato e Ctrl+K che esegue (release 46), motore del Controllo qualità (release 42). **Resta il pulsante che CORREGGE**, ed è la metà con più valore |
+| **95** | 🔴 **295** — Genera da schizzo *(Parte A consegnata; il modello e il costo si decidono dopo)* | Disegno uno schizzo a mano libera → l'AI lo trasforma in illustrazione finita. Parte A: rotta con le guardie nell'ordine esatto (interruttore → quota Pro → quota mese → rate condiviso → tetto globale) e chiamata al modello STUBBATA — Parte B (collegamento fal reale + inserimento a tela) parte solo dopo che Marco sceglie il modello e il costo. |
 
 ### 1 · La testata
 

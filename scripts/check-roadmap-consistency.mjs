@@ -4864,6 +4864,10 @@ const CODA_CANONICA = [
   // 10/9: la pagina dell'onestà (idea di Marco dalla pagina del progetto Pi).
   // Le RIGHE pubbliche le approva Marco prima della pubblicazione: ogni riga
   // è una promessa che entra nel registro e si tiene.
+  // 10/9: Genera da schizzo (sketch-to-image). Parte A consegnata (rotta con
+  // guardie nell'ordine esatto + UI nel menù AI), Parte B (collegamento fal
+  // reale) aspetta che Marco scelga il modello e il costo.
+  { voce: 295, nome: "genera da schizzo", stato: "Genera da schizzo", pubblica: null },
   { voce: 294, nome: "la pagina dell'onestà", stato: "La pagina dell'onestà: cosa non abbiamo costruito", pubblica: null },
   { voce: 288, nome: "formati personalizzati in centimetri", stato: "Formati personalizzati anche in centimetri", pubblica: null },
   { voce: 255, nome: "sezione app nel registro", stato: "La sezione App entra nel registro", pubblica: null },
