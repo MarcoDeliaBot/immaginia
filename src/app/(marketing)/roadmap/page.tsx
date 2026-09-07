@@ -689,10 +689,6 @@ const planned = [
     title: "Modifica in tempo reale con più persone",
     text: "Aprendo lo stesso progetto in due, vedrai chi è collegato e cosa sta facendo, con presenza e cursori dal vivo come su Google Docs. La collaborazione asincrona (link, ruoli, commenti, versioni) è già attiva; questo è il passo del co-editing in tempo reale.",
   },
-  {
-    title: "Contatti fra chi crea e chi cerca",
-    text: "Il portfolio, la reputazione costruita su fatti verificati e la critica strutturata (cinque assi, con l'obbligo di spiegare il voto) sono già attivi. Quello che manca è il passo dopo: dichiararsi disponibile al lavoro e ricevere contatti protetti da chi cerca. Non ci sono prezzi né pagamenti finché non sarà una decisione presa, e preferiamo dirlo.",
-  },
   // ── 17/8: tre decisioni prese, dette a chi usa Immaginia ──────────────────
   // Scritte senza numeri interni e senza gergo: chi legge questa pagina vuole
   // sapere quanto può generare, che cosa succede se gli tolgono qualcosa e se
