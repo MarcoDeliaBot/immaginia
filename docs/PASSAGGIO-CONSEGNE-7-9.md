@@ -1,0 +1,140 @@
+# PASSAGGIO DI CONSEGNE — 7/9 sera, da ZCode al cervello che arriva
+
+Sei il nuovo cervello di fusioni (il ruolo che Marco chiama «ZCode»). Questo
+documento ti porta al punto esatto in cui la giornata si è fermata: cosa è
+vero, cosa è bloccato, cosa è promesso. Tutto il resto è nei registri, qui
+trovi solo quello che serve per non rifare i passi già fatti.
+
+---
+
+## 1. LE REGOLE DI MARCO (non sono consigli, sono il mestiere)
+
+- **Tutto in italiano, semplice**: come se ne avesse 10 anni. Niente gergo,
+  niente elenchi di file al posto della spiegazione.
+- **Ricevuta = commit spinto e verificabile online.** «Fatto» senza verifica
+  con i tuoi occhi vale zero. Hai un browser e uno staging: usa quelli prima
+  di dire che qualcosa funziona. Marco ha già preso lo scambio di bundle
+  grosso modo per un giorno intero: non ripetere quello scorno.
+- **Registrazione stessa-giornata**: ogni richiesta di Marco entra in
+  `docs/RICHIESTE-DI-MARCO.md` (censimento, sezione 1 o 2) lo stesso giorno in
+  cui arriva. Una riga senza numero di voce dopo due giorni è un rosso.
+- **Le richieste perdute sono LA piaga di questo progetto**: il censimento
+  nato il 7/9 esiste proprio per quella. Leggi la sezione 2 del censimento
+  prima di dire «non è mai stato chiesto».
+- Marco dà per scontato che tu conosca le sue 10 ripetizioni precedenti: sono
+  nei registri come «regola permanente» (es. titoli ≥14px in `shape-sidebar`,
+  la legenda grafica è **docs/07-brief-design.md**: angoli 10–14px, niente
+  sbrodolature; i token si misurano su `/dev/tema`).
+
+## 2. I POSTI
+
+- Bridge: `ssh immaginia-linux`. Repo di pubblicazione:
+  `/home/immaginia/workspace/immaginia` — TUTTE le operazioni git vanno fatte
+  con `sudo -n -u immaginia ...` (niente publish come altro utente).
+- Worktree di fusioni: `/home/immaginia/worktrees/zcode` (branch
+  `zcode/menu-aiuto`): le fusioni dei rami degli esecutori avvengono lì, poi
+  cherry-pick/merge nel workspace prima di pubblicare.
+- **Il publish gira SEMPRE sul workspace** (sigilla il HEAD lì), mai dal
+  worktree: `scripts/local-linux/immaginia-publish daily|emergency`.
+- Bin vivo: `/home/immaginia/bin/immaginia-publish` — SINCRONIZZATO col repo
+  il 7/9 (deduplicato: il passo `[db]` era applicato DUE volte, vedi §4).
+- Registri: `ROADMAP.md` (coda canonica + dettagli + changelog), `docs/STATO.html`
+  (i numeri derivati si aggiornano con `npm run lista`),
+  `docs/DOVE-SIAMO.md` (derivato), `docs/RICHIESTE-DI-MARCO.md` (censimento),
+  `docs/CONTINUA.md` (storico completo, 27k righe).
+- Il gate dei registri: `node scripts/check-roadmap-consistency.mjs` — deve
+  finire verde prima di ogni commit di registro.
+
+## 3. LO STATO DI STASERA (7/9, ~23:00)
+
+- **GitHub main = 9583ac0f7** («Fusione: il ? ...»). Tutto il lavoro del
+  pomeriggio è **committato in locale e NON ancora spinto**: 16 commit circa,
+  da 70dc575bf (voce 299) a 1643b914e (dedup passo [db]).
+- **L'unica cosa che blocca la pubblicazione è `DATABASE_URL` sul Linux.**
+  Il bin del publish, prima del push, lancia `scripts/migra-db.mjs --secco
+  --produzione --conferma <nome>`: senza la variabile muove «serve URL valido»
+  e muore. Marco DEVE dare la chiave (da Neon o da Vercel→Settings→Env Vars).
+  `.env.local` oggi ha solo `BETA_OPEN_ACCESS` e `VERCEL_OIDC_TOKEN`.
+  **Appena arriva**: scrivila in `.env.local` (`DATABASE_URL=...`, permessi 600,
+  mai in chat mai in log), poi:
+  `printf 'PUBBLICA MAIN\n<nome-database>\n' | sudo -n -u immaginia scripts/local-linux/immaginia-publish emergency`
+  Il nome del database: conferma su Neon/Vercel prima (verosimilmente il nome
+  del progetto Neon). Poi verifica: `curl https://www.immaginia.com/api/health`
+  → il campo `revision` deve essere il commit nuovo.
+- **Cosa entra con quella pubblicazione**: la tastiera tolta dalla barra in
+  basso (la X di Marco, verificata con foto), il controllo del corpo del testo
+  rifatto a pillola unica secondo la legenda, il pulsante «?», l'interruttore
+  della barra pagine, le voci 299/300 nei registri, 13 cancelli riparati.
+- Nota storica: l'ultima corsa verde PRIMA di oggi era il daily delle 9:46 del
+  7/9, morto subito: la catena era ferma dal 2/9 e i cancelli sono emersi
+  tutti in fila, uno per corsa.
+
+## 4. I TRABOCCHETTI DEI CANCELLI (tutti scoperchiati oggi, non farli tornare)
+
+1. **Tetti nel commit message**: un commit che muove un tetto di
+   `check-quality-budgets.mjs` DEVE avere nel messaggio una riga che comincia
+   per `tetto:` con la freccia e ENTRAMBE le misure della coppia raw/gzip
+   (regola 2b, `tests/tetti-regola.test.ts`). Il commento accanto al tetto
+   changed richiede `perché:` + voce o commit (regola 2a).
+2. **Pubblicazione = workspace**: `immaginia-publish` legge il HEAD della
+   directory in cui gira; dal worktree dirà «nessun commit locale».
+3. **Lavori pubblici** (`lavori-testi.json`): ogni voce CHIUSA vuole il suo
+   testo pubblico EN prima e IT dopo; le righe inCorso/prossimi citano solo
+   voci ancora in quello stato; dopo ogni chiusura: `npm run lavori:pubblici`.
+4. **Registro di cortesia** (`scripts/i18n-registro.mjs`): niente «lei/voi»
+   fuori dai blocchi legali, in tutte le 36 lingue (di norma: tu informale).
+5. **Guardia dei testid** (`tests/testid-vivi.test.ts`): un testid citato da
+   una prova ma sparito da src va nell'elenco `TESTID_CONSENSITI` con la sua
+   ragione (assert-assenza / condizionale).
+6. **Ricevuta migratore-194**: se tocchi `scripts/local-linux/immaginia-publish`,
+   rigenera `docs/migratore-194/mappa.json` con
+   `node scripts/schema-mappa.mjs --out docs/migratore-194/mappa.json`.
+7. **fast-uri e amici**: il gate audit esige l'aggiornamento appena esiste il
+   rimedio; l'eccezione scritta decade da sola.
+8. **Build**: SOLO `npm run build:tetto` (naked `next build` esce di memoria);
+   a volte SIGSEGV per stanchezza della macchina: riprova. Unità: `node
+   scripts/prove-unita.mjs` (mai `node --test` diretto: gli alias Moduli
+   mancano). Staging con env giuste: `PORT=3100 npm run staging -- --no-build`
+   (il `npm run start` nudo non idrata l'editor: `window.__ed` non arriva).
+   Prima di `test:local-publish` ammazza i next-server residui: porte 3000/3100
+   occupate = classificazione «macchina» e prova 13 rossa.
+9. **Eredità via ssh**: gli heredoc oltre ~150 righe si troncano; scrivi in
+   locale e passa con scp. Il quoting di apostrofi nei messaggi di commit via
+   ssh rompe bash: togli gli apostrofi.
+10. **Demo (voce 105)**: in demo i pannelli APRONO, il blocco sta all'uscita
+    (`bloccaInDemo` + guardia in `downloadFile`). Non cambiare questo ordine.
+
+## 5. LA CODA (in ordine di promessa)
+
+1. **Pubblicare** appena arriva la chiave (§3) — prima cosa assoluta.
+2. **Voce 297** (Pannello Scarica V2): schema Pro/gratis confermato da Marco.
+   Pronta per la lettera; pattern `puoAprire`/`triggerPaywall` della voce 290.
+3. **Voce 299**: la colonna Elementi in una pagina sola con l'ordine di
+   automo.ai (pagina che scorre + «Vedi tutto», linguette sorgenti, chip).
+   Il progetto GitHub NON esiste (automo = Desygner chiuso): si copia l'ordine.
+4. **Voce 300 residuo**: la dieta del pacchetto editor per ri-stringere i tetti
+   1.720.000/527.500 (l'impegno è scritto nel commento del tetto).
+5. **Voce 295 parte B**: collegare fal vero allo schizzo (modello
+   fast-sdxl-controlnet-canny, prompt fisso di casa — deciso da Marco).
+6. **Fusione rami 147–151** (ordine 147→149→150, 151 separato — Cantiere l'ha
+   verificata).
+7. **Le cose che aspettano Marco** (ricordaglielo tu con garbo): fotografia del
+   database (sblocca 128/129/293/117 — serve la STESSA chiave), accendere n8n
+   (voci 9/33), scelte di design voce 132, i 15 minuti del pannello Vercel, il
+   colore del Continua (voce 200).
+8. **Pre-esistenti da non attribuirsi**: `test:i18n-registro` e il rosso 194
+   sono stati SPEGNI oggi; se tornano, sono regressioni vere, non debito.
+
+## 6. COME SI FA UNA FUSIONE (il mestiere di chi scrive)
+
+1. Cantiere (l'altro cervello) verifica e scrive lettere; gli esecutori
+   committano sui loro branch nel worktree. Tu fusi sul `zcode/*`, gate verde,
+   poi porti nel workspace (cherry-pick o merge) e pubblichi.
+2. Ogni chiusura nuova: CODA_CANONICA→CHIUSE nel gate, righe ROADMAP
+   (ordine consecutivo 1..N controllato dal gate), contatore, changelog,
+   STATO.html + `npm run lista`, censimento. La coppia raw/gzip dei tetti si
+   muove solo con la riga `tetto:` nel messaggio (§4.1).
+3. Ricevuta: push → `curl .../api/health` → revision = commit. Poi screenshot
+   di ciò che Marco deve vedere.
+
+— ZCode, 7/9 sera. La strada è tutta qui sopra: non ripeterla, percorrla.
