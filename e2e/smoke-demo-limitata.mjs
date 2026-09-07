@@ -283,7 +283,25 @@ try {
   check(stato === STATO_ATTESO, `lo stato dice «${STATO_ATTESO}» (letto: «${stato}»)`);
 
   // ── 3. UNA SUPERFICIE PER OGNI FAMIGLIA ───────────────────────────────────
-  await gestoVietatoConInvio("Scarica", '[data-testid="navbar-export"]', "esporta");
+  // ── «ESPORTA» IN DEMO APRE IL PANNELLO (7/9, Marco) ──
+  // Il divieto della 105 resta sui download: il cartello arriva quando il
+  // visitatore prova davvero a scaricare, dentro il pannello.
+  await p.locator('[data-testid="navbar-export"]').click();
+  await p.waitForSelector('[data-testid="pannello-scarica"]', { timeout: 15_000 });
+  check(true, "«Esporta» in demo apre il pannello con le opzioni");
+  const attesaEsporta = p.waitForSelector(DIALOGO, { timeout: 15_000 });
+  await p.locator('[data-testid="scarica-fmt-png"]').click();
+  try {
+    await attesaEsporta;
+  } catch {
+    check(false, "Esporta: il download in demo non mostra l'invito");
+  }
+  check(
+    await p.locator(DIALOGO).getAttribute("data-azione") === "esporta",
+    "e il download in demo dichiara «esporta»",
+  );
+  await cliccaObbligatorio('[data-testid="demo-continua"]', "Esporta → chiudi");
+  await p.waitForSelector(DIALOGO, { state: "detached", timeout: 10_000 });
 
   await p.keyboard.press("Control+s");
   await p.waitForSelector(DIALOGO, { timeout: 10_000 });
