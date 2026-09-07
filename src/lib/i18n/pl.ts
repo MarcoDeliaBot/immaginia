@@ -3027,5 +3027,10 @@ export const pl: Record<TranslationKey, string> = {
   "props.vettorialeAi.generating": "Generuję ilustrację…",
   "props.vettorialeAi.done": "Ilustracja dodana obok tekstu",
   "props.vettorialeAi.noText": "Tekst jest pusty: napisz, co zilustrować",
-  "props.vettorialeAi.failed": "Generowanie nie udało się — spróbuj ponownie"
+  "props.vettorialeAi.failed": "Generowanie nie udało się — spróbuj ponownie",
+  "ai.schizzo.action": "Generuj ze szkicu",
+  "ai.schizzo.subtitle": "Zamienia odręczny szkic na stronie w ilustrację wygenerowaną przez AI",
+  "ai.schizzo.hint": "Narysuj szkic na stronie ołówkiem lub kształtami, potem wróć tutaj i generuj: rysunek stanie się ilustracją AI. (Część A: model jeszcze nie wybrany — decyzja Marco.)",
+  "ai.schizzo.genera": "Generuj ze szkicu",
+  "ai.schizzo.stub": "Część A: model nie został jeszcze wybrany — decyzja Marco."
 };

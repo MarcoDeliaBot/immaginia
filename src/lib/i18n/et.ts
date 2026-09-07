@@ -3027,5 +3027,10 @@ export const et: Record<TranslationKey, string> = {
   "props.vettorialeAi.generating": "Loon illustratsiooni…",
   "props.vettorialeAi.done": "Illustratsioon lisati teksti kõrvale",
   "props.vettorialeAi.noText": "Tekst on tühi: kirjuta midagi, mida illustreerida",
-  "props.vettorialeAi.failed": "Loomine ebaõnnestus — proovi uuesti"
+  "props.vettorialeAi.failed": "Loomine ebaõnnestus — proovi uuesti",
+  "ai.schizzo.action": "Genereeri visandist",
+  "ai.schizzo.subtitle": "Muudab lehele vabakäelise visandi AI-ga loodud illustratsiooniks",
+  "ai.schizzo.hint": "Joonista visand lehele pliiatsi või kujunditega, siis tule siia ja genereeri: joonis saab AI-i illustratsiooniks. (Osa A: mudel pole veel valitud — Marco otsus.)",
+  "ai.schizzo.genera": "Genereeri visandist",
+  "ai.schizzo.stub": "Osa A: mudelit pole veel valitud — Marco otsus."
 };

@@ -3027,5 +3027,10 @@ export const lt: Record<TranslationKey, string> = {
   "props.vettorialeAi.generating": "Kuriu iliustraciją…",
   "props.vettorialeAi.done": "Iliustracija pridėta šalia teksto",
   "props.vettorialeAi.noText": "Tekstas tuščias: parašykite, ką iliustruoti",
-  "props.vettorialeAi.failed": "Generuoti nepavyko — pabandykite dar kartą"
+  "props.vettorialeAi.failed": "Generuoti nepavyko — pabandykite dar kartą",
+  "ai.schizzo.action": "Generuoti iš eskizo",
+  "ai.schizzo.subtitle": "Laisva ranka padarytą eskizą lape paverčia AI sukurta iliustracija",
+  "ai.schizzo.hint": "Nupiešk eskizą lape pieštuku ar formomis, tada grįžk čia ir sugeneruok: piešinys taps AI iliustracija. (A dalis: modelis dar nepasirinktas — Marco sprendimas.)",
+  "ai.schizzo.genera": "Generuoti iš eskizo",
+  "ai.schizzo.stub": "A dalis: modelis dar nepasirinktas — Marco sprendimas."
 };

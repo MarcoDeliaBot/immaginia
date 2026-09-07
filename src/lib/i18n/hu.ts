@@ -3027,5 +3027,10 @@ export const hu: Record<TranslationKey, string> = {
   "props.vettorialeAi.generating": "Illusztráció generálása…",
   "props.vettorialeAi.done": "Az illusztráció a szöveg mellé került",
   "props.vettorialeAi.noText": "A szöveg üres: írj le valamit, amit illusztrálunk",
-  "props.vettorialeAi.failed": "A generálás sikertelen — próbáld újra"
+  "props.vettorialeAi.failed": "A generálás sikertelen — próbáld újra",
+  "ai.schizzo.action": "Generálás vázllatból",
+  "ai.schizzo.subtitle": "A lapon lévő szabadkézi vázlatot AI által generált illusztrációvá alakítja",
+  "ai.schizzo.hint": "Rajzold a vázlatot a lapra tollal vagy alakzatokkal, majd gyere vissza ide és generálj: a rajz AI-illusztrációvá válik. (A rész: a modell még nincs kiválasztva — Marco dönt.)",
+  "ai.schizzo.genera": "Generálás a vázlatból",
+  "ai.schizzo.stub": "A rész: a modell még nincs kiválasztva — Marco dönt."
 };

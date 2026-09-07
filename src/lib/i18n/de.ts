@@ -3027,5 +3027,10 @@ export const de: Record<TranslationKey, string> = {
   "props.vettorialeAi.generating": "Die Illustration wird generiert…",
   "props.vettorialeAi.done": "Illustration neben dem Text hinzugefügt",
   "props.vettorialeAi.noText": "Der Text ist leer: schreibe etwas zum Illustrieren",
-  "props.vettorialeAi.failed": "Generierung fehlgeschlagen — nochmal versuchen"
+  "props.vettorialeAi.failed": "Generierung fehlgeschlagen — nochmal versuchen",
+  "ai.schizzo.action": "Aus Skizze generieren",
+  "ai.schizzo.subtitle": "Verwandelt eine handgezeichnete Skizze auf dem Blatt in eine KI-Illustration",
+  "ai.schizzo.hint": "Zeichne die Skizze auf dem Blatt mit Stift oder Formen, kehre dann hierher zurück und generiere: Die Zeichnung wird zur KI-Illustration. (Teil A: Das Modell ist noch nicht gewählt — Marcos Entscheidung.)",
+  "ai.schizzo.genera": "Aus der Skizze generieren",
+  "ai.schizzo.stub": "Teil A: Das Modell ist noch nicht gewählt — Marcos Entscheidung."
 };

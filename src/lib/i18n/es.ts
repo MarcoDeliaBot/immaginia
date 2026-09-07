@@ -3027,5 +3027,10 @@ export const es: Record<TranslationKey, string> = {
   "props.vettorialeAi.generating": "Generando la ilustración…",
   "props.vettorialeAi.done": "Ilustración añadida junto al texto",
   "props.vettorialeAi.noText": "El texto está vacío: escribe algo que ilustrar",
-  "props.vettorialeAi.failed": "Generación fallida — inténtalo de nuevo"
+  "props.vettorialeAi.failed": "Generación fallida — inténtalo de nuevo",
+  "ai.schizzo.action": "Generar a partir del boceto",
+  "ai.schizzo.subtitle": "Convierte un boceto a mano alzada en la hoja en una ilustración generada por IA",
+  "ai.schizzo.hint": "Dibuja el boceto en la hoja con el lápiz o las formas, luego vuelve aquí y genera: el dibujo se convierte en una ilustración IA. (Parte A: el modelo aún no está elegido — decisión de Marco.)",
+  "ai.schizzo.genera": "Generar desde el boceto",
+  "ai.schizzo.stub": "Parte A: el modelo aún no ha sido elegido — decisión de Marco."
 };

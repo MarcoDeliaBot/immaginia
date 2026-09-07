@@ -3027,5 +3027,10 @@ export const cs: Record<TranslationKey, string> = {
   "props.vettorialeAi.generating": "Generuji ilustraci…",
   "props.vettorialeAi.done": "Ilustrace přidána vedle textu",
   "props.vettorialeAi.noText": "Text je prázdný: napište, co má být ilustrováno",
-  "props.vettorialeAi.failed": "Generování se nezdařilo — zkuste to znovu"
+  "props.vettorialeAi.failed": "Generování se nezdařilo — zkuste to znovu",
+  "ai.schizzo.action": "Generovat z náčrtu",
+  "ai.schizzo.subtitle": "Převede ruční náčrt na listu v ilustraci vytvořenou AI",
+  "ai.schizzo.hint": "Nakresli náčrt na list tužkou nebo tvary, pak se sem vrať a generuj: kresba se stane ilustrací od AI. (Část A: model ještě nebyl vybrán — rozhodnutí Marca.)",
+  "ai.schizzo.genera": "Generovat z náčrtu",
+  "ai.schizzo.stub": "Část A: model ještě nebyl vybrán — rozhodnutí Marca."
 };

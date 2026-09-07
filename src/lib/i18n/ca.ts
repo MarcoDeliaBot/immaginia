@@ -3027,5 +3027,10 @@ export const ca: Record<TranslationKey, string> = {
   "props.vettorialeAi.generating": "Generant la il·lustració…",
   "props.vettorialeAi.done": "Il·lustració afegida al costat del text",
   "props.vettorialeAi.noText": "El text és buit: escriu alguna cosa a il·lustrar",
-  "props.vettorialeAi.failed": "La generació ha fallat — torna-ho a provar"
+  "props.vettorialeAi.failed": "La generació ha fallat — torna-ho a provar",
+  "ai.schizzo.action": "Genera a partir de l'esbós",
+  "ai.schizzo.subtitle": "Converteix un esbós a mà alçada del full en una il·lustració generada per IA",
+  "ai.schizzo.hint": "Dibuixa l'esbós al full amb el llapis o les formes, després torna aquí i genera: el dibuix es converteix en una il·lustració d'IA. (Part A: el model encara no s'ha triat — decisió de Marco.)",
+  "ai.schizzo.genera": "Genera des de l'esbós",
+  "ai.schizzo.stub": "Part A: el model encara no s'ha triat — decisió de Marco."
 };

@@ -3027,5 +3027,10 @@ export const mt: Record<TranslationKey, string> = {
   "props.vettorialeAi.generating": "Nnġenera l-illustrazzjoni…",
   "props.vettorialeAi.done": "L-illustrazzjoni żdiedet ħdejn it-test",
   "props.vettorialeAi.noText": "It-test vojt: kiteb xi ħaġa biex turi",
-  "props.vettorialeAi.failed": "Il-ġenerazzjoni falliet — erġa' pprova"
+  "props.vettorialeAi.failed": "Il-ġenerazzjoni falliet — erġa' pprova",
+  "ai.schizzo.action": "Ġenera mill-iskizz",
+  "ai.schizzo.subtitle": "Ibbiddel skizz bl-idejn fil-wara l-kurituri f'illustrazzjoni magħmula mill-AI",
+  "ai.schizzo.hint": "Iżżejjed l-iskizz fuq il-wara l-kurituri bil-lapes jew il-forom, imbagħad erġa' lura hawn u ġenera: t-tpinġija ssir illustrazzjoni mill-AI. (Parti A: il-mudell għadu mhux magħżul — deċiżjoni ta' Marco.)",
+  "ai.schizzo.genera": "Ġenera mill-iskizz",
+  "ai.schizzo.stub": "Parti A: il-mudell għadu mhux magħżul — deċiżjoni ta' Marco."
 };

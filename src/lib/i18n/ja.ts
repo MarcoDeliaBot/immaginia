@@ -3034,5 +3034,10 @@ export const ja: Record<TranslationKey, string> = {
   "props.vettorialeAi.generating": "イラストを生成中…",
   "props.vettorialeAi.done": "テキストの横にイラストを追加しました",
   "props.vettorialeAi.noText": "テキストが空です。描きたい内容を書いてください",
-  "props.vettorialeAi.failed": "生成に失敗しました。もう一度お試しください"
+  "props.vettorialeAi.failed": "生成に失敗しました。もう一度お試しください",
+  "ai.schizzo.action": "スケッチから生成",
+  "ai.schizzo.subtitle": "用紙上のフリーハンドのスケッチを、AI が生成したイラストに変えます",
+  "ai.schizzo.hint": "ペンや図形で用紙にスケッチを描き、ここに戻って生成すると、描いたものが AI イラストになります。（パート A：モデルはまだ未選択 — Marco の判断。）",
+  "ai.schizzo.genera": "スケッチから生成",
+  "ai.schizzo.stub": "パートA：モデルはまだ選ばれていません — Marcoの判断。"
 };

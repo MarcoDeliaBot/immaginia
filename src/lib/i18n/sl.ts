@@ -3027,5 +3027,10 @@ export const sl: Record<TranslationKey, string> = {
   "props.vettorialeAi.generating": "Ustvarjam ilustracijo…",
   "props.vettorialeAi.done": "Ilustracija dodana poleg besedila",
   "props.vettorialeAi.noText": "Besedilo je prazno: napiši, kaj naj bo ilustrirano",
-  "props.vettorialeAi.failed": "Ustvarjanje ni uspelo — poskusi znova"
+  "props.vettorialeAi.failed": "Ustvarjanje ni uspelo — poskusi znova",
+  "ai.schizzo.action": "Generiraj iz skice",
+  "ai.schizzo.subtitle": "Pretvori ročno skico na listu v ilustracijo, ustvarjeno z UI",
+  "ai.schizzo.hint": "Nariši skico na list s svinčnikom ali liki, nato se vrni sem in ustvari: risba postane ilustracija UI. (Del A: model še ni izbran — odločitev Marca.)",
+  "ai.schizzo.genera": "Generiraj iz skice",
+  "ai.schizzo.stub": "Del A: model še ni izbran — odločitev Marca."
 };

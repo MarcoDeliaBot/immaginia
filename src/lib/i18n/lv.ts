@@ -3027,5 +3027,10 @@ export const lv: Record<TranslationKey, string> = {
   "props.vettorialeAi.generating": "Ģenerēju ilustrāciju…",
   "props.vettorialeAi.done": "Ilustrācija pievienota blakus tekstam",
   "props.vettorialeAi.noText": "Teksts ir tukšs: uzraksti, ko ilustrēt",
-  "props.vettorialeAi.failed": "Ģenerēšana neizdevās — mēģini vēlreiz"
+  "props.vettorialeAi.failed": "Ģenerēšana neizdevās — mēģini vēlreiz",
+  "ai.schizzo.action": "Ģenerēt no skices",
+  "ai.schizzo.subtitle": "Pārvērš brīvroku skici lapā par AI ģenerētu ilustrāciju",
+  "ai.schizzo.hint": "Uzzīmē skici lapā ar pildspalvu vai formām, tad atgriezies šeit un ģenerē: zīmējums kļūst par AI ilustrāciju. (A daļa: modelis vēl nav izvēlēts — Marco lēmums.)",
+  "ai.schizzo.genera": "Ģenerēt no skices",
+  "ai.schizzo.stub": "A daļa: modelis vēl nav izvēlēts — Marco lēmums."
 };

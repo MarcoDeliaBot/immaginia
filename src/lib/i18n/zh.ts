@@ -3034,5 +3034,10 @@ export const zh: Record<TranslationKey, string> = {
   "props.vettorialeAi.generating": "正在生成插图…",
   "props.vettorialeAi.done": "插图已添加到文字旁",
   "props.vettorialeAi.noText": "文字为空：写点要画的内容",
-  "props.vettorialeAi.failed": "生成失败——请重试"
+  "props.vettorialeAi.failed": "生成失败——请重试",
+  "ai.schizzo.action": "从草图生成",
+  "ai.schizzo.subtitle": "把页面上的手绘草图变成 AI 生成的插画",
+  "ai.schizzo.hint": "先用画笔或形状在页面上画草图，然后回到这里生成：草图就会变成 AI 插画。（A 部分：模型尚未选定——由 Marco 决定。）",
+  "ai.schizzo.genera": "从草图生成",
+  "ai.schizzo.stub": "A 部分：模型尚未选定——由 Marco 决定。"
 };

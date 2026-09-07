@@ -3027,5 +3027,10 @@ export const sv: Record<TranslationKey, string> = {
   "props.vettorialeAi.generating": "Genererar illustrationen…",
   "props.vettorialeAi.done": "Illustration tillagd bredvid texten",
   "props.vettorialeAi.noText": "Texten är tom: skriv något som ska illustreras",
-  "props.vettorialeAi.failed": "Genereringen misslyckades — försök igen"
+  "props.vettorialeAi.failed": "Genereringen misslyckades — försök igen",
+  "ai.schizzo.action": "Generera från skissen",
+  "ai.schizzo.subtitle": "Gör en handritad skiss på arket till en AI-genererad illustration",
+  "ai.schizzo.hint": "Rita skissen på arket med pennan eller formerna, kom sedan tillbaka hit och generera: teckningen blir en AI-illustration. (Del A: modellen är inte vald än — Marcos beslut.)",
+  "ai.schizzo.genera": "Generera från skissen",
+  "ai.schizzo.stub": "Del A: modellen har inte valts än — Marcos beslut."
 };

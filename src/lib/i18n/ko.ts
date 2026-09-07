@@ -3034,5 +3034,10 @@ export const ko: Record<TranslationKey, string> = {
   "props.vettorialeAi.generating": "일러스트 생성 중…",
   "props.vettorialeAi.done": "텍스트 옆에 일러스트를 추가했습니다",
   "props.vettorialeAi.noText": "텍스트가 비어 있습니다. 그릴 내용을 적어 주세요",
-  "props.vettorialeAi.failed": "생성에 실패했습니다. 다시 시도해 주세요"
+  "props.vettorialeAi.failed": "생성에 실패했습니다. 다시 시도해 주세요",
+  "ai.schizzo.action": "스케치에서 생성",
+  "ai.schizzo.subtitle": "시트 위의 자유 손그림을 AI 생성 일러스트로 바꿉니다",
+  "ai.schizzo.hint": "펜이나 도형으로 시트에 스케치를 그린 뒤 여기로 돌아와 생성하세요: 그림이 AI 일러스트가 됩니다. (A 부분: 모델은 아직 미선택 — Marco의 결정.)",
+  "ai.schizzo.genera": "스케치에서 생성",
+  "ai.schizzo.stub": "A 부분: 모델이 아직 선택되지 않았습니다 — Marco의 결정."
 };

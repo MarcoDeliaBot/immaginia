@@ -3027,5 +3027,10 @@ export const nl: Record<TranslationKey, string> = {
   "props.vettorialeAi.generating": "De illustratie wordt gegenereerd…",
   "props.vettorialeAi.done": "Illustratie naast de tekst toegevoegd",
   "props.vettorialeAi.noText": "De tekst is leeg: schrijf iets om te illustreren",
-  "props.vettorialeAi.failed": "Generatie mislukt — probeer opnieuw"
+  "props.vettorialeAi.failed": "Generatie mislukt — probeer opnieuw",
+  "ai.schizzo.action": "Genereren vanuit schets",
+  "ai.schizzo.subtitle": "Verandert een vrijhandelijke schets op het blad in een door AI gegenereerde illustratie",
+  "ai.schizzo.hint": "Teken de schets op het blad met de pen of vormen, kom dan hier terug en genereer: de tekening wordt een AI-illustratie. (Deel A: het model is nog niet gekozen — Marcos beslissing.)",
+  "ai.schizzo.genera": "Genereren vanuit de schets",
+  "ai.schizzo.stub": "Deel A: het model is nog niet gekozen — beslissing van Marco."
 };

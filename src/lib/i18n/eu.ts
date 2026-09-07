@@ -3027,5 +3027,10 @@ export const eu: Record<TranslationKey, string> = {
   "props.vettorialeAi.generating": "Ilustrazioa sortzen…",
   "props.vettorialeAi.done": "Ilustrazioa testuaren ondoan gehitu da",
   "props.vettorialeAi.noText": "Testua hutsik dago: idatzi zerbait ilustratzeko",
-  "props.vettorialeAi.failed": "Sortzeak huts egin du — saiatu berriro"
+  "props.vettorialeAi.failed": "Sortzeak huts egin du — saiatu berriro",
+  "ai.schizzo.action": "Zirriborrotik sortu",
+  "ai.schizzo.subtitle": "Orrialdeko eskuzko zirriborroa AIk sortutako ilustrazio bihurtzen du",
+  "ai.schizzo.hint": "Marraztu zirriborroa orrian arkatz edo formekin, gero itzuli hona eta sortu: marrazkia AI ilustrazio bihurtzen da. (A zatia: modeloa oraindik ez da aukeratu — Marco-ren erabakia.)",
+  "ai.schizzo.genera": "Sortu zirriborrotik",
+  "ai.schizzo.stub": "A zatia: modeloa oraindik ez da aukeratu — Marco-ren erabakia."
 };

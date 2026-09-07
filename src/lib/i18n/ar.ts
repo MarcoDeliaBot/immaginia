@@ -3034,5 +3034,10 @@ export const ar: Record<TranslationKey, string> = {
   "props.vettorialeAi.generating": "جارٍ إنشاء الرسم التوضيحي…",
   "props.vettorialeAi.done": "أُضيف الرسم التوضيحي بجانب النص",
   "props.vettorialeAi.noText": "النص فارغ: اكتب شيئًا لرسمه",
-  "props.vettorialeAi.failed": "فشل الإنشاء — حاول مجددًا"
+  "props.vettorialeAi.failed": "فشل الإنشاء — حاول مجددًا",
+  "ai.schizzo.action": "توليد من رسم تخطيطي",
+  "ai.schizzo.subtitle": "يحوّل رسماً حراً على الورقة إلى رسم توضيحي يولّده الذكاء الاصطناعي",
+  "ai.schizzo.hint": "ارسم المسودة على الورقة بالقلم أو الأشكال، ثم عد إلى هنا وولّد: يصبح الرسم رسمًا توضيحيًا بالذكاء الاصطناعي. (الجزء أ: النموذج لم يُختر بعد — قرار ماركو.)",
+  "ai.schizzo.genera": "توليد من الرسم",
+  "ai.schizzo.stub": "الجزء أ: النموذج لم يتم اختياره بعد — قرار ماركو."
 };

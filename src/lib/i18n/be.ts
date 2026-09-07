@@ -3027,5 +3027,10 @@ export const be: Record<TranslationKey, string> = {
   "props.vettorialeAi.generating": "Генерую ілюстрацыю…",
   "props.vettorialeAi.done": "Ілюстрацыя дададзена побач з тэкстам",
   "props.vettorialeAi.noText": "Тэкст пусты: напішыце, што ілюстраваць",
-  "props.vettorialeAi.failed": "Не ўдалося згенераваць — паспрабуйце зноў"
+  "props.vettorialeAi.failed": "Не ўдалося згенераваць — паспрабуйце зноў",
+  "ai.schizzo.action": "Стварыць з накіду",
+  "ai.schizzo.subtitle": "Пераўтварае накід ад рукі на лісце ў ілюстрацыю, створаную ІА",
+  "ai.schizzo.hint": "Намалюй накід на лісце алоўкам або фігурамі, потым вярнись сюды і ствары: малюнак стане ілюстрацыяй ІА. (Частка A: мадэль яшчэ не выбрана — рашэнне Марка.)",
+  "ai.schizzo.genera": "Стварыць з накіду",
+  "ai.schizzo.stub": "Частка A: мадэль яшчэ не выбрана — рашэнне Марка."
 };

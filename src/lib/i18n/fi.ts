@@ -3027,5 +3027,10 @@ export const fi: Record<TranslationKey, string> = {
   "props.vettorialeAi.generating": "Luon kuvitusta…",
   "props.vettorialeAi.done": "Kuva lisätty tekstin viereen",
   "props.vettorialeAi.noText": "Teksti on tyhjä: kirjoita jotain kuvitettavaa",
-  "props.vettorialeAi.failed": "Luonti epäonnistui — yritä uudelleen"
+  "props.vettorialeAi.failed": "Luonti epäonnistui — yritä uudelleen",
+  "ai.schizzo.action": "Luo luonnoksesta",
+  "ai.schizzo.subtitle": "Muuttaa arkin vapaapiirroksen tekoälyn luomaksi kuvitukseksi",
+  "ai.schizzo.hint": "Piirrä luonnos arkulle kynällä tai muodoilla, palaa sitten tänne ja luo: piirroksesta tulee tekoälyn kuvitus. (Osa A: mallia ei ole vielä valittu — Marco päättää.)",
+  "ai.schizzo.genera": "Luo luonnoksesta",
+  "ai.schizzo.stub": "Osa A: mallia ei ole vielä valittu — Marcos päätös."
 };

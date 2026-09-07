@@ -1084,5 +1084,10 @@ export const enEditor = {
   "props.vettorialeAi.generating": "Generating the illustration…",
   "props.vettorialeAi.done": "Illustration added next to the text",
   "props.vettorialeAi.noText": "The text is empty: write something to illustrate",
-  "props.vettorialeAi.failed": "Generation failed — try again"
+  "props.vettorialeAi.failed": "Generation failed — try again",
+  "ai.schizzo.action": "Generate from sketch",
+  "ai.schizzo.subtitle": "Turn a freehand sketch on the sheet into an AI-generated illustration",
+  "ai.schizzo.hint": "Draw your sketch on the sheet with the pen or shapes, then come back here and generate: the drawing becomes an AI illustration. (Part A: the model has not been chosen yet — Marco's decision.)",
+  "ai.schizzo.genera": "Generate from sketch",
+  "ai.schizzo.stub": "Part A: the model has not been chosen yet — Marco's decision."
 } as const;

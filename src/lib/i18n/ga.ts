@@ -3027,5 +3027,10 @@ export const ga: Record<TranslationKey, string> = {
   "props.vettorialeAi.generating": "Á ghiniúint na léaráide…",
   "props.vettorialeAi.done": "Léaráladh curtha leis taobh leis an téacs",
   "props.vettorialeAi.noText": "Tá an téacs folamh: scríobh rud le léiriú",
-  "props.vettorialeAi.failed": "Theip ar an nginiúint — bain triail eile as"
+  "props.vettorialeAi.failed": "Theip ar an nginiúint — bain triail eile as",
+  "ai.schizzo.action": "Gin de na scéal",
+  "ai.schizzo.subtitle": "Tiontaíonn sé scéal láimhe ar an mbileog ina léaráid ghinte ag an AI",
+  "ai.schizzo.hint": "Tarraing an scéal ar an mbileog le peann luaidhe nó cruthanna, ansin filleadh anseo agus gin: Téid an líníocht ina léaráid AI. (Cuid A: níl an múnla roghnaithe fós — cinneadh Marco.)",
+  "ai.schizzo.genera": "Gin ón scéal",
+  "ai.schizzo.stub": "Cuid A: níl an múnla roghnaithe fós — cinneadh Marco."
 };

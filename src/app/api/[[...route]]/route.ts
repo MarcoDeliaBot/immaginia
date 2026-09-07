@@ -34,6 +34,7 @@ import analyticsCreator from "./analytics";
 import brand from "./brand";
 import quality from "./quality";
 import vettoriale from "./vettoriale";
+import generaDaSchizzo from "./genera-da-schizzo";
 import { moderazioneRicorso } from "./moderazione-ricorso";
 import notes from "./notes";
 import preferenze from "./preferenze";
@@ -149,6 +150,7 @@ const routes = app
   .route("/brand", brand)
   .route("/quality", quality)
   .route("/vettoriale", vettoriale)
+  .route("/genera-da-schizzo", generaDaSchizzo)
   .route("/moderazione-ricorso", moderazioneRicorso)
   .route("/analytics/mine", analyticsCreator)
   .route("/social", social)

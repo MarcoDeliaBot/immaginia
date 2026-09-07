@@ -3027,5 +3027,10 @@ export const ro: Record<TranslationKey, string> = {
   "props.vettorialeAi.generating": "Generez ilustrația…",
   "props.vettorialeAi.done": "Ilustrația a fost adăugată lângă text",
   "props.vettorialeAi.noText": "Textul e gol: scrie ceva de ilustrat",
-  "props.vettorialeAi.failed": "Generarea a eșuat — încearcă din nou"
+  "props.vettorialeAi.failed": "Generarea a eșuat — încearcă din nou",
+  "ai.schizzo.action": "Generează din schiță",
+  "ai.schizzo.subtitle": "Transformă o schiță desenată liber pe foaie într-o ilustrație generată de AI",
+  "ai.schizzo.hint": "Desenează schița pe foaie cu creionul sau formele, apoi revino aici și generează: desenul devine o ilustrație AI. (Partea A: modelul nu este încă ales — decizia lui Marco.)",
+  "ai.schizzo.genera": "Generează din schiță",
+  "ai.schizzo.stub": "Partea A: modelul nu a fost încă ales — decizia lui Marco."
 };

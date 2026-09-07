@@ -3027,5 +3027,10 @@ export const is: Record<TranslationKey, string> = {
   "props.vettorialeAi.generating": "Bý til myndskreytingu…",
   "props.vettorialeAi.done": "Myndskreyting bætt við við hlið textans",
   "props.vettorialeAi.noText": "Textinn er tómur: skrifaðu eitthvað til að myndskreyta",
-  "props.vettorialeAi.failed": "Gerin mistókst — reyndu aftur"
+  "props.vettorialeAi.failed": "Gerin mistókst — reyndu aftur",
+  "ai.schizzo.action": "Búa til úr skissu",
+  "ai.schizzo.subtitle": "Breytir handfrjálsri skissu á blaðinu í AI-mynd",
+  "ai.schizzo.hint": "Teiknaðu skissuna á blaðið með penni eða formum, komdu svo hingað og búðu til: teikningin verður AI-mynd. (Hluti A: líkanið er ekki valið enn — ákvörðun Marco.)",
+  "ai.schizzo.genera": "Búa til úr skissunni",
+  "ai.schizzo.stub": "Hluti A: líkanið hefur ekki verið valið enn — ákvörðun Marco."
 };

@@ -3024,5 +3024,10 @@ export const fr: Record<TranslationKey, string> = {
   "props.vettorialeAi.generating": "Génération de l'illustration…",
   "props.vettorialeAi.done": "Illustration ajoutée à côté du texte",
   "props.vettorialeAi.noText": "Le texte est vide : écrivez quelque chose à illustrer",
-  "props.vettorialeAi.failed": "Échec de la génération — réessayez"
+  "props.vettorialeAi.failed": "Échec de la génération — réessayez",
+  "ai.schizzo.action": "Générer à partir du croquis",
+  "ai.schizzo.subtitle": "Transforme un croquis à main levée en illustration générée par l'IA",
+  "ai.schizzo.hint": "Dessine le croquis sur la feuille avec le crayon ou les formes, puis reviens ici et génère : le dessin devient une illustration IA. (Partie A : le modèle n'est pas encore choisi — décision de Marco.)",
+  "ai.schizzo.genera": "Générer depuis le croquis",
+  "ai.schizzo.stub": "Partie A : le modèle n'a pas encore été choisi — décision de Marco."
 };

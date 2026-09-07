@@ -3027,5 +3027,10 @@ export const uk: Record<TranslationKey, string> = {
   "props.vettorialeAi.generating": "Генерую ілюстрацію…",
   "props.vettorialeAi.done": "Ілюстрацію додано поруч із текстом",
   "props.vettorialeAi.noText": "Текст порожній: напишіть, що проілюструвати",
-  "props.vettorialeAi.failed": "Генерація не вдалася — спробуйте ще раз"
+  "props.vettorialeAi.failed": "Генерація не вдалася — спробуйте ще раз",
+  "ai.schizzo.action": "Генерувати з начерку",
+  "ai.schizzo.subtitle": "Перетворює начерк на аркуші на ілюстрацію, створену ШІ",
+  "ai.schizzo.hint": "Намалюй начерк на аркуші олівцем або фігурами, потім повернися сюди і згенеруй: малюнок стане ілюстрацією ШІ. (Частина A: модель ще не вибрана — рішення Марко.)",
+  "ai.schizzo.genera": "Генерувати з начерку",
+  "ai.schizzo.stub": "Частина A: модель ще не вибрана — рішення Марко."
 };
