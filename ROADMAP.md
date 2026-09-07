@@ -498,7 +498,7 @@
 ### 🔢 L'ORDINE DI PRIORITÀ (3/8, chiesto da Marco)
 
 > **Perché un ordine, e perché adesso.** La coda ha sempre detto *che cosa* c'è
-> da fare, mai *in che ordine*. Con **95 voci aperte**, «scegli tu» vuol
+> da fare, mai *in che ordine*. Con **96 voci aperte**, «scegli tu» vuol
 > dire che l'ordine lo decide l'ultima cosa letta. Qui sotto c'è l'ordine, col
 > criterio scritto accanto — **la tabella qui sotto resta il dettaglio**, questo
 > è l'indice.
@@ -935,6 +935,7 @@ blocco»), con la **release 103**.
 | **93** | ⛔ **288** — formati personalizzati anche in centimetri *(registrata il 5/9 dalla misura del 184)* | ⛔ **BLOCCATA sulla decisione DPI** — tre vie sul tavolo di Marco: 96 ovunque (zero codice) · 300 nel solo contesto stampa · DPI nel documento (migrazione, aspetta il migratore). Il motore delle unità c'è (voce 267). |
 | **94** | 🔴 **294** — La pagina dell'onestà: cosa non abbiamo costruito (e cosa non faremo mai) *(idea di Marco il 10/9 dalla pagina del progetto Pi: «What we didn't build»)* | Due sezioni pubbliche — **«Cosa non faremo MAI»**: niente pubblicità; non vendiamo i tuoi dati e non ci adestriamo con i tuoi progetti; nessun ostacolo all'uscita (esporti tutto, sempre); le funzioni essenziali restano gratis — **«Cosa non abbiamo (ancora), e perché»**: le lacune dichiarate col motivo (es. export PSD lato server; condivisione modificabile in attesa dei controlli). Ogni riga pubblicata è una promessa che entra nel registro e si tiene: le righe esatte le approva Marco prima che la pagina vada online. |
 | **95** | 🔴 **295** — Genera da schizzo *(Parte A consegnata; il modello e il costo si decidono dopo)* | Disegno uno schizzo a mano libera → lAI lo trasforma in illustrazione finita. Parte A: rotta con le guardie nellordine esatto (interruttore → quota Pro → quota mese → rate condiviso → tetto globale) e chiamata al modello STUBBATA — Parte B (collegamento fal reale + inserimento a tela) parte solo dopo che Marco sceglie il modello e il costo. |
+| **96** | ⛔ **296** — Importare template da Elementor e altre sorgenti *(richiesta di Marco, perduta e ritrovata col censimento del 7/9)* | ⛔ **BLOCCATA sulla precisazione di Marco**: convertitore che l’utente usa o catalogo intero? Quali sorgenti oltre a Elementor? Licenza verificata prima (la regola di casa: gli algoritmi, non i template). C’è già la base: yft (voci 15/141), i 4 canva-clone del 17/7. |
 
 ### Miei — li posso fare da solo, non aspettano nessuno
 
@@ -1144,6 +1145,7 @@ release 75**, il 31/7. La sua sezione è più sotto.)*
 | 288 | **Formati personalizzati anche in centimetri** — *registrata il 5/9: viveva solo nella scheda del cervello 1; la 184 l'ha misurata lo stesso* | ⛔ **BLOCCATA sulla decisione DPI (tre vie: 96 ovunque a costo zero · 300 nel solo contesto stampa · DPI nel documento, che è migrazione)**. Il motore delle unità c'è già dalla voce 267; il preset A4 è 2480×3508 (300 DPI) in resize-formati.tsx:38; le unità cm/in/mm stanno nel pannello Ridimensiona ma non nel dialog Nuovo. |
 | 294 | **La pagina dell'onestà: cosa non abbiamo costruito (e cosa non faremo mai)** — *idea di Marco il 10/9 dal video del progetto Pi («What we didn't build»)* | **DUE SEZIONI PUBBLICHE.** «Cosa non faremo MAI»: niente pubblicità; non vendiamo i tuoi dati e non ci addestriamo con i tuoi progetti; nessun ostacolo all'uscita — esporti tutto, sempre; le funzioni essenziali restano gratis. «Cosa non abbiamo (ancora), e perché»: le lacune dichiarate col motivo — es. l'export PSD lato server (il cancello oggi è nel browser, te lo diciamo), la condivisione modificabile (in attesa dei nostri controlli). Ogni riga è una PROMESSA PUBBLICA: entra nel registro e si tiene — le righe esatte le approva Marco prima della pubblicazione. Stile: minimale come la pagina Pi, una sezione «perché» per riga. Prova: la pagina esiste, è raggiungibile da home/footer, i testi coincidono con le righe approvate. |
 | 295 | **Genera da schizzo** — *Parte A consegnata; il modello e il costo si decidono dopo* | Disegno uno schizzo a mano libera → lAI lo trasforma in illustrazione finita. Parte A: rotta con le guardie nellordine esatto e chiamata al modello STUBBATA (zero fal). Parte B (collegamento fal reale + inserimento a tela) parte dopo la scelta del modello e del costo di Marco. |
+| 296 | **Importare template da Elementor e altre sorgenti** — *richiesta di Marco rimasta SENZA REGISTRAZIONE finché il censimento del 6/9 non l’ha ritrovata (docs/RICHIESTE-DI-MARCO.md, P2: zero occorrenze di «Elementor» nel registro)* | ⛔ **BLOCCATA sulla precisazione di Marco.** Tre domande, una risposta sblocca tutto: (1) «importazione coatta» = un convertitore che l’utente usa sul SUO file esportato, o importare a forza un catalogo intero? (2) quali «altre sorgenti» oltre a Elementor — Canva, PowerPoint, WordPress/Gutenberg? (3) licenza: la regola di casa resta «si prendono gli algoritmi, non i template» finché la licenza della sorgente non è verificata; il formato JSON di Elementor è aperto e documentato, i template venduti da terzi restano dei loro autori. Base già presente: i template .yft (direzione del 17/8, voci 15/141), i 4 template canva-clone importati il 17/7 (72526d7f). Prove: un file Elementor reale entra e diventa un template Immaginia modificabile (testi, immagini, contenitori) con la provenienza dichiarata. |
 ### Non miei — aspettano qualcosa che non ho
 
 > **Questa è l'unica tabella operativa delle azioni di Marco e degli esterni.**
@@ -1219,6 +1221,11 @@ release 75**, il 31/7. La sua sezione è più sotto.)*
 </details>
 
 ---
+
+## ✅ 7/9 — Le richieste perdute di Marco: il censimento entra nel main e la richiesta senza nome diventa la voce 296
+
+Marco il 6/9 sera: «ci sono molte mie richieste andate perse… non trovo più nulla». Fatto, verificato e fuso da ZCode: (1) il censimento del cervello di cantiere entra nel main — docs/RICHIESTE-DI-MARCO.md, una pagina sola con le 51 voci «da Marco» e il libro delle perdute, con la regola d’oro: ogni richiesta si scrive lo stesso giorno, ZCode la numera entro il giro dopo; (2) **Elementor non era mai stata registrata da nessuno** (zero occorrenze di «Elementor» in tutto il registro): numerata oggi come voce 296, ⛔ sulla precisazione di Marco (convertitore utente o catalogo? quali sorgenti? licenza); (3) n8n NON era perso: voce 9 (il workflow n8n/template-factory.json c’è dal 4/8) + voce 33 (la fabbrica davvero accesa: il passo è di Marco); (4) la divisione fra collage e cornici: la parte di codice è già nel main (le due card aprono due destinazioni diverse, correzione del 6/9, commit 06ef0e81 arrivato con la fusione PR#41); resta la parola di Marco su quanto deve essere «netta» la separazione.
+
 
 ## ✅ 4 SETTEMBRE — la voce 79 è CHIUSA, e il migratore canonico diventa DECISO (secondo giro di fusioni del box)
 
@@ -10932,6 +10939,7 @@ maturati nel tempo né hardware. È il **blocco 1 della coda**.
 | **99** | Card, filtri, azioni rapide, sidebar espandibile | ✅ **fatto**: filtri, anteprime e barra laterale (release 30); barra rapida, stato «Bozza» e «+ Crea» (release 33); la riga Tutti/Recenti/Preferiti/Condivisi/Pubblicati (release 37) e **le sezioni dell'elenco** (release 50, che ha anche scoperto che le cinque viste non filtravano niente) |
 | **100** | «Da completare», campagne multi-formato, controllo qualità, barra Ctrl+K | 🟡 **quasi**: «Da completare» (release 31), campagne multi-formato e Ctrl+K che esegue (release 46), motore del Controllo qualità (release 42). **Resta il pulsante che CORREGGE**, ed è la metà con più valore |
 | **95** | 🔴 **295** — Genera da schizzo *(Parte A consegnata; il modello e il costo si decidono dopo)* | Disegno uno schizzo a mano libera → l'AI lo trasforma in illustrazione finita. Parte A: rotta con le guardie nell'ordine esatto (interruttore → quota Pro → quota mese → rate condiviso → tetto globale) e chiamata al modello STUBBATA — Parte B (collegamento fal reale + inserimento a tela) parte solo dopo che Marco sceglie il modello e il costo. |
+| **96** | ⛔ **296** — Importare template da Elementor e altre sorgenti *(richiesta di Marco, perduta e ritrovata col censimento del 7/9)* | ⛔ **BLOCCATA sulla precisazione di Marco**: convertitore che l’utente usa o catalogo intero? Quali sorgenti oltre a Elementor? Licenza verificata prima (la regola di casa: gli algoritmi, non i template). C’è già la base: yft (voci 15/141), i 4 canva-clone del 17/7. |
 
 ### 1 · La testata
 

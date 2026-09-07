@@ -27,7 +27,7 @@
 
 | Totale attivo | Non iniziate | Parziali | In lavorazione | Bloccate | Posso farle io | Condivise/esterne |
 |---:|---:|---:|---:|---:|---:|---:|
-| **110** | **25** | **63** | **2** | **20** | **72** | **38** |
+| **111** | **25** | **63** | **2** | **21** | **73** | **38** |
 
 ## Lista operativa completa, in ordine di priorità
 
@@ -143,9 +143,10 @@
 | **108** | ⛔ **BLOCCATA** | 🤖 Io | **288** | **Formati personalizzati anche in centimetri — *registrata il 5/9: viveva solo nella scheda del cervello 1; la 184 l'ha misurata lo stesso*** | BLOCCATA sulla decisione DPI (tre vie: 96 ovunque a costo zero · 300 nel solo contesto stampa · DPI nel documento, che è migrazione). Il motore delle unità c'è già dalla voce 267; il preset A4 è 2480×3508 (300 DPI) in… |
 | **109** | 🔴 **NON INIZIATA** | 🤖 Io | **294** | **La pagina dell'onestà: cosa non abbiamo costruito (e cosa non faremo mai) — *idea di Marco il 10/9 dal video del progetto Pi («What we didn't build»)*** | DUE SEZIONI PUBBLICHE. «Cosa non faremo MAI»: niente pubblicità; non vendiamo i tuoi dati e non ci addestriamo con i tuoi progetti; nessun ostacolo all'uscita — esporti tutto, sempre; le funzioni essenziali restano… |
 | **110** | 🔴 **NON INIZIATA** | 🤖 Io | **295** | **Genera da schizzo — *Parte A consegnata; il modello e il costo si decidono dopo*** | Disegno uno schizzo a mano libera → lAI lo trasforma in illustrazione finita. Parte A: rotta con le guardie nellordine esatto e chiamata al modello STUBBATA (zero fal). Parte B (collegamento fal reale + inserimento a… |
+| **111** | ⛔ **BLOCCATA** | 🤖 Io | **296** | **Importare template da Elementor e altre sorgenti — *richiesta di Marco rimasta SENZA REGISTRAZIONE finché il censimento del 6/9 non l’ha ritrovata (docs/RICHIESTE-DI-MARCO.md, P2: zero occorrenze di «Elementor» nel registro)*** | (3) licenza: la regola di casa resta «si prendono gli algoritmi, non i template» finché la licenza della sorgente non è verificata; il formato JSON di Elementor è aperto e documentato, i template venduti da terzi restano… |
 
 <details>
-<summary><strong>Apri i dettagli completi delle 110 attività</strong></summary>
+<summary><strong>Apri i dettagli completi delle 111 attività</strong></summary>
 
 ### 1 · 132 · Modalità giorno/notte unica in tutto il sito — *chiesta da Marco il 13/8 dopo il collaudo di /roadmap*
 
@@ -1277,6 +1278,16 @@
 
 ---
 
+### 111 · 296 · Importare template da Elementor e altre sorgenti — *richiesta di Marco rimasta SENZA REGISTRAZIONE finché il censimento del 6/9 non l’ha ritrovata (docs/RICHIESTE-DI-MARCO.md, P2: zero occorrenze di «Elementor» nel registro)*
+
+**⛔ BLOCCATA** · **🤖 Io**
+
+**Prossimo passo:** (3) licenza: la regola di casa resta «si prendono gli algoritmi, non i template» finché la licenza della sorgente non è verificata; il formato JSON di Elementor è aperto e documentato, i template venduti da terzi restano…
+
+**Confine completo:** ⛔ BLOCCATA sulla precisazione di Marco. Tre domande, una risposta sblocca tutto: (1) «importazione coatta» = un convertitore che l’utente usa sul SUO file esportato, o importare a forza un catalogo intero? (2) quali «altre sorgenti» oltre a Elementor — Canva, PowerPoint, WordPress/Gutenberg? (3) licenza: la regola di casa resta «si prendono gli algoritmi, non i template» finché la licenza della sorgente non è verificata; il formato JSON di Elementor è aperto e documentato, i template venduti da terzi restano dei loro autori. Base già presente: i template .yft (direzione del 17/8, voci 15/141), i 4 template canva-clone importati il 17/7 (72526d7f). Prove: un file Elementor reale entra e diventa un template Immaginia modificabile (testi, immagini, contenitori) con la provenienza dichiarata.
+
+---
+
 </details>
 
 ## Completate — non tornano nella coda
@@ -1447,11 +1458,12 @@ posizione a ciò che resta da fare.
 | ✅ **COMPLETATA** | **X96** | **n8n self-hosted disponibile** | Istanza nostra attiva su n8n.primisugoogle.com; l'hosting non è più un blocco per le automazioni. |
 
 <details>
-<summary><strong>Apri lo storico completo delle 154 consegne e release</strong></summary>
+<summary><strong>Apri lo storico completo delle 155 consegne e release</strong></summary>
 
 Lo storico non è una seconda coda: documenta le consegne precedenti, dalla più
 recente alla più antica. Il dettaglio e le prove restano in `ROADMAP.md`.
 
+- ✅ 7/9 — Le richieste perdute di Marco: il censimento entra nel main e la richiesta senza nome diventa la voce 296
 - ✅ 4 SETTEMBRE — la voce 79 è CHIUSA, e il migratore canonico diventa DECISO (secondo giro di fusioni del box)
 - ✅ 6/9 (2) — due correzioni di disegno ordinate da Marco (viste dal vivo nell editor)
 - ✅ 10/9 (2) — Genera da schizzo, Parte A (voce 295): le guardie ci sono, il modello si sceglie dopo
