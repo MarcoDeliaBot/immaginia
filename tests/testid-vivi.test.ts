@@ -119,6 +119,9 @@ const sidebarVivo = (testid: string) =>
 
 // ── l'elenco consensito ──
 const TESTID_CONSENSITI = {
+  "e2e/test-dock.mjs": [
+    { testid: "bottone-scorciatoie", motivo: "assert-assenza: la tastiera esce dalla barra in basso (7/9, ordine di Marco), la prova la sorveglia perché non torni" },
+  ],
   "e2e/test-shortcuts.mjs": [
     { testid: "shortcuts-open", motivo: "assert-assenza: voce 274 ha tolto il bottone, la prova lo sorveglia" },
   ],

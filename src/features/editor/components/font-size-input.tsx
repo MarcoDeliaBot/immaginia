@@ -1,9 +1,7 @@
 import { useState } from "react";
 import { Minus, Plus } from "lucide-react";
 
-import { Input } from "@/components/ui/input";
 import { useI18n } from "@/lib/i18n";
-import { Button } from "@/components/ui/button";
 
 interface FontSizeInputProps {
   value: number;
@@ -91,20 +89,27 @@ export const FontSizeInput = ({
     if (nuovo !== value) onChange(nuovo);
   };
 
+  // LEGENDA GRAFICA (docs/07-brief-design.md §2, «Forme»: angoli arrotondati
+  // 10–14px, niente doppioni): UNA pillola sola, un bordo solo. I tre pezzi
+  // prima erano tre componenti col bordo loro ciascuno — radii in lotta
+  // (rounded-12 contro rounded-none) e doppio bordo alle cuciture: è quello
+  // che Marco ha visto e rifiutato. Qui il bordo ce l'ha il contenitore; i
+  // pulsanti dentro sono trasparenti e il campo non ha bordo suo. Il colore
+  // è quello dei token (text-marchio-testo, hover primary/5), non inventato.
   return (
-    <div className="flex items-center">
-      <Button
+    <div className="flex h-8 w-[108px] shrink-0 items-center overflow-hidden rounded-12 border-[1.5px] border-border bg-background transition-[border-color] duration-200 ease-out focus-within:border-primary">
+      <button
+        type="button"
         onClick={() => passo(-1)}
         aria-label={t("a11y.font-size.diminuisci")}
         data-testid="font-size-minus"
-        variant="outline"
-        className="p-2 rounded-r-none border-r-0"
-        size="icon"
+        className="flex h-full w-9 shrink-0 items-center justify-center text-marchio-testo transition-colors duration-200 ease-out hover:bg-primary/5 hover:text-primary active:translate-y-px"
       >
         <Minus className="size-4" />
-      </Button>
-      <Input
+      </button>
+      <input
         data-testid="font-size-input"
+        inputMode="numeric"
         onChange={(e) => setBozza(e.target.value)}
         onBlur={conferma}
         onKeyDown={(e) => {
@@ -118,18 +123,17 @@ export const FontSizeInput = ({
           }
         }}
         value={bozza ?? String(value)}
-        className="w-[50px] h-8 focus-visible:ring-offset-0 focus-visible:ring-0 rounded-none"
+        className="h-full min-w-0 flex-1 border-0 bg-transparent p-0 text-center text-forte outline-none [appearance:textfield] [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none"
       />
-      <Button
+      <button
+        type="button"
         onClick={() => passo(1)}
         aria-label={t("a11y.font-size.aumenta")}
         data-testid="font-size-plus"
-        variant="outline"
-        className="p-2 rounded-l-none border-l-0"
-        size="icon"
+        className="flex h-full w-9 shrink-0 items-center justify-center text-marchio-testo transition-colors duration-200 ease-out hover:bg-primary/5 hover:text-primary active:translate-y-px"
       >
         <Plus className="size-4" />
-      </Button>
+      </button>
     </div>
   );
 };
