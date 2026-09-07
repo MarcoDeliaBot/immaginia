@@ -89,7 +89,6 @@ const conSink = [...sorgenti.entries()]
 
 // ═══════════════════════════════════════════════════════════════════════════
 // LA CLASSIFICAZIONE
-// ═══════════════════════════════════════════════════════════════════════════
 
 /** Sink diretti: la guardia deve stare PRIMA del sink, nella stessa funzione. */
 const DIRETTI: Record<string, string> = {
@@ -137,6 +136,11 @@ const DELEGATI: Record<string, { perche: string; catena: RegExp }> = {
       "voce 149: lo stile estratto (.json) passa da `downloadFile`, l'imbuto " +
       "condiviso che rifiuta l'uscita in demo prima di creare il file; il " +
       "caricamento di uno stile è un FileReader locale, non un rientro",
+  "features/editor/components/pannello-componenti-tela.tsx": {
+    perche:
+      "voce 155: la libreria dei componenti (.json) passa da `downloadFile`, " +
+      "l'imbuto condiviso che rifiuta l'uscita in demo prima di creare il " +
+      "file; il caricamento è un FileReader locale, non un rientro",
     catena: /downloadFile\(/,
   },
   "features/editor/utils/pptx-export.ts": {
@@ -245,7 +249,6 @@ const RIGHE_ESENTATE: { file: string; riga: RegExp; perche: string }[] = [
 
 // ═══════════════════════════════════════════════════════════════════════════
 // LE PROVE
-// ═══════════════════════════════════════════════════════════════════════════
 
 test("⚠️ ogni via da cui esce (o rientra) qualcosa è classificata", () => {
   const ignoti = conSink.filter(
@@ -328,8 +331,6 @@ const guardiaPrimaDelSink = (src: string, indiceSink: number): boolean => {
         return /bloccaInDemo\(|inDemo\(\)/.test(src.slice(inizioRiga, indiceSink));
       }
       i = inizioRiga; // non è una funzione (un `if`, un `try`): si esce di un livello
-    }
-  }
   return false;
 };
 
@@ -348,9 +349,6 @@ test("⚠️ nei sink diretti la guardia precede il sink, nella stessa funzione"
         if (!guardiaPrimaDelSink(src!, m.index!)) {
           scoperti.push(`${file} → ${nome}: ${riga.trim()}`);
         }
-      }
-    }
-  }
   assert.deepEqual(scoperti, [], "sink senza guardia davanti");
 });
 
@@ -497,7 +495,6 @@ const corpoDi = (src: string, firma: string): string => {
       profondita--;
       if (profondita === 0) return src.slice(inizio, i + 1);
     }
-  }
   throw new Error(`corpo non chiuso: ${firma}`);
 };
 
