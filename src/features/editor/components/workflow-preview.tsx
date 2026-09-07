@@ -23,7 +23,7 @@ export function WorkflowPreview({ pages, onReady }: { pages: CampaignPage[]; onR
     return () => { cancelled = true; };
   }, [pages, onReady]);
   if (failed) return <p role="alert">{t("campaign.previewFailed")}</p>;
-  if (images.length !== pages.length) return <p role="status">{t("campaign.working")}</p>;
+  if (images.length !== pages.length) return <p role="status">{t("common.loading")}</p>;
   return <div className="grid gap-4 sm:grid-cols-2" data-testid="workflow-preview">{images.map((src, i) => <figure key={pages[i].id} className="min-w-0 rounded-xl border p-3">
     {/* eslint-disable-next-line @next/next/no-img-element */}
     <img src={src} alt={pages[i].name || `${i + 1}`} className="max-h-64 w-full object-contain" />
