@@ -10,6 +10,7 @@ import { Label } from "@/components/ui/label";
 
 import { fetchPlannerCountries, fetchPlannerHolidays, fetchPlannerSubdivisions } from "./planner-calendar-api";
 import { normalizePlannerDurationMonths, suggestedPlannerWeekStart, type PlannerCountryOption, type PlannerSubdivisionOption } from "./planner-calendar";
+import { useI18n } from "@/lib/i18n";
 import { PlannerCalendarSourcesPanel } from "./planner-calendar-sources-panel";
 import type { PlannerEntitlements } from "./planner-entitlements";
 import { buildPlannerPageMap, normalizePlannerSpec, type PlannerCustomHolidayV1, type PlannerSpec } from "./planner-spec";
@@ -30,7 +31,9 @@ const holidayQueryKey = (value: Pick<PlannerSpec, "countryCode" | "subdivisionCo
 ].join(":");
 
 export function PlannerCalendarSettings({ value, onChange, entitlements, onUpgrade }: PlannerCalendarSettingsProps) {
-  const it = value.locale.toLowerCase().startsWith("it");
+  // VOCE 123: le etichette parlano il dizionario delle 36 lingue, non un
+  // binomio it/en. `value.locale` resta un DATO (guida la ricerca festività).
+  const { t } = useI18n();
   const [countries, setCountries] = useState<PlannerCountryOption[]>([]);
   const [loadingCountries, setLoadingCountries] = useState(false);
   // VOCE 123: le suddivisioni del paese scelto, per le feste regionali
@@ -153,9 +156,9 @@ export function PlannerCalendarSettings({ value, onChange, entitlements, onUpgra
       });
       officialSnapshotLoadedRef.current = true;
       update("holidays", result.data);
-      toast.success(it ? `${result.data.length} festivita aggiunte` : `${result.data.length} holidays added`);
+      toast.success(t("planner.calendario.festivitaAggiunte", { n: result.data.length }));
     } catch {
-      toast.error(it ? "Festivita non disponibili per questa scelta" : "Holidays are unavailable for this selection");
+      toast.error(t("planner.calendario.festivitaNonDisponibili"));
     } finally {
       setLoadingHolidays(false);
     }
@@ -174,22 +177,22 @@ export function PlannerCalendarSettings({ value, onChange, entitlements, onUpgra
       <div className="flex items-start gap-3">
         <span className="flex size-10 shrink-0 items-center justify-center rounded-2xl bg-primary/10 text-marchio-testo"><CalendarDays className="size-5" /></span>
         <div className="min-w-0 flex-1">
-          <h3 className="font-black">{it ? "Calendario e durata" : "Calendar and duration"}</h3>
-          <p className="mt-1 text-sm leading-relaxed text-muted-foreground">{it ? "Lingua, paese e settimana sono scelte separate. Le festivita entrano davvero nelle pagine." : "Language, country and week start are separate choices. Holidays really appear on pages."}</p>
+          <h3 className="font-black">{t("planner.calendario.titolo")}</h3>
+          <p className="mt-1 text-sm leading-relaxed text-muted-foreground">{t("planner.calendario.desc")}</p>
         </div>
         <span className="rounded-full bg-background px-2.5 py-1 text-xs font-black text-marchio-testo shadow-sm">{pageCount}</span>
       </div>
 
       <div className="grid gap-4 sm:grid-cols-2">
         <div className="space-y-2">
-          <Label htmlFor="planner-country">{it ? "Paese" : "Country"}</Label>
+          <Label htmlFor="planner-country">{t("planner.calendario.paese")}</Label>
           <select id="planner-country" data-testid="planner-country" value={value.countryCode ?? ""} onChange={(event) => chooseCountry(event.target.value)} className="h-11 w-full rounded-xl border bg-background px-3 text-sm">
-            <option value="">{loadingCountries ? (it ? "Caricamento…" : "Loading…") : (it ? "Nessun paese" : "No country")}</option>
+            <option value="">{loadingCountries ? t("planner.calendario.caricamento") : t("planner.calendario.nessunPaese")}</option>
             {countries.map((country) => <option key={country.code} value={country.code}>{country.name}</option>)}
           </select>
         </div>
         <div className="space-y-2">
-          <Label htmlFor="planner-duration">{it ? "Durata" : "Duration"}</Label>
+          <Label htmlFor="planner-duration">{t("planner.calendario.durata")}</Label>
           <div className="relative">
             <Input
               id="planner-duration"
@@ -213,15 +216,15 @@ export function PlannerCalendarSettings({ value, onChange, entitlements, onUpgra
               className="h-11 rounded-xl pr-16"
             />
             <span aria-hidden="true" className="pointer-events-none absolute right-9 top-1/2 -translate-y-1/2 text-xs font-bold text-muted-foreground">
-              {it ? "mesi" : "months"}
+              {t("planner.calendario.mesi")}
             </span>
           </div>
           <p id="planner-duration-help" className="text-xs leading-relaxed text-muted-foreground">
-            {it ? "Scegli qualsiasi durata da 1 a 24 mesi." : "Choose any duration from 1 to 24 months."}
+            {t("planner.calendario.durataHint")}
           </p>
         </div>
         <div className="space-y-2 sm:col-span-2">
-          <Label htmlFor="planner-subdivision">{it ? "Regione / provincia" : "Region / subdivision"}</Label>
+          <Label htmlFor="planner-subdivision">{t("planner.calendario.regione")}</Label>
           <select
             id="planner-subdivision"
             data-testid="planner-subdivision"
@@ -233,58 +236,56 @@ export function PlannerCalendarSettings({ value, onChange, entitlements, onUpgra
           >
             <option value="">
               {!countryCode
-                ? it ? "Prima scegli il paese" : "Choose a country first"
+                ? t("planner.calendario.primoScegliPaese")
                 : loadingSubdivisions
-                  ? it ? "Caricamento…" : "Loading…"
+                  ? t("planner.calendario.caricamento")
                   : subdivisions.length === 0
-                    ? it ? "Nessuna suddivisione per questo paese" : "No subdivisions for this country"
-                    : it ? "Tutto il paese (solo nazionali)" : "Whole country (national only)"}
+                    ? t("planner.calendario.nessunaSuddivisione")
+                    : t("planner.calendario.tuttoIlPaese")}
             </option>
             {subdivisions.map((subdivision) => (
               <option key={subdivision.code} value={subdivision.code}>{subdivision.name}</option>
             ))}
           </select>
           <p id="planner-subdivision-help" className="text-xs leading-relaxed text-muted-foreground">
-            {it
-              ? "Con una regione scelta entrano anche le sue feste regionali; senza, solo le nazionali."
-              : "With a region chosen its regional holidays come in too; without it, national only."}
+            {t("planner.calendario.aiutoRegione")}
           </p>
         </div>
         <fieldset className="space-y-2">
-          <legend className="text-sm font-medium">{it ? "Primo giorno della settimana" : "First day of week"}</legend>
+          <legend className="text-sm font-medium">{t("planner.calendario.primoGiorno")}</legend>
           <div className="grid grid-cols-2 gap-2">
-            {([1, 0] as const).map((day) => <button key={day} type="button" aria-pressed={value.weekStartsOn === day} onClick={() => update("weekStartsOn", day)} className={`min-h-11 rounded-xl border px-3 text-sm font-bold ${value.weekStartsOn === day ? "border-primary bg-primary/10 text-marchio-testo" : "bg-background"}`}>{day === 1 ? (it ? "Lunedi" : "Monday") : (it ? "Domenica" : "Sunday")}</button>)}
+            {([1, 0] as const).map((day) => <button key={day} type="button" aria-pressed={value.weekStartsOn === day} onClick={() => update("weekStartsOn", day)} className={`min-h-11 rounded-xl border px-3 text-sm font-bold ${value.weekStartsOn === day ? "border-primary bg-primary/10 text-marchio-testo" : "bg-background"}`}>{day === 1 ? t("planner.calendario.lunedi") : t("planner.calendario.domenica")}</button>)}
           </div>
         </fieldset>
         <div className="flex items-end">
           <Button type="button" variant="outline" disabled={!value.countryCode || loadingHolidays} className="min-h-11 w-full rounded-xl" onClick={() => void loadHolidays()}>
             {loadingHolidays ? <Loader2 className="mr-2 size-4 animate-spin" /> : <RefreshCw className="mr-2 size-4" />}
-            {it ? "Carica festivita ufficiali" : "Load official holidays"}
+            {t("planner.calendario.caricaFestivita")}
           </Button>
         </div>
       </div>
 
-      {(value.holidays?.length ?? 0) > 0 && <div className="rounded-xl border bg-background p-3 text-xs leading-relaxed text-muted-foreground"><strong className="text-foreground">{value.holidays?.length}</strong> {it ? "festivita incluse" : "holidays included"} · OpenHolidays API · ODbL-1.0</div>}
+      {(value.holidays?.length ?? 0) > 0 && <div className="rounded-xl border bg-background p-3 text-xs leading-relaxed text-muted-foreground"><strong className="text-foreground">{value.holidays?.length}</strong> {t("planner.calendario.festivitaIncluse")} · OpenHolidays API · ODbL-1.0</div>}
 
       <div className="space-y-2">
-        <p className="text-sm font-medium">{it ? "Aggiungi una data personale" : "Add a personal date"}</p>
+        <p className="text-sm font-medium">{t("planner.calendario.aggiungiData")}</p>
         <div className="grid gap-2 sm:grid-cols-[150px_1fr_auto]">
           <div>
-            <Label className="sr-only" htmlFor="planner-custom-holiday-date">{it ? "Data personale" : "Personal date"}</Label>
+            <Label className="sr-only" htmlFor="planner-custom-holiday-date">{t("planner.calendario.dataPersonale")}</Label>
             <Input id="planner-custom-holiday-date" type="date" value={customDate} onChange={(event) => setCustomDate(event.target.value)} className="h-11 rounded-xl" />
           </div>
           <div>
-            <Label className="sr-only" htmlFor="planner-custom-holiday-name">{it ? "Nome della ricorrenza" : "Occasion name"}</Label>
-            <Input id="planner-custom-holiday-name" value={customName} onChange={(event) => setCustomName(event.target.value)} onKeyDown={(event) => { if (event.key === "Enter") { event.preventDefault(); addCustom(); } }} placeholder={it ? "Compleanno, anniversario…" : "Birthday, anniversary…"} className="h-11 rounded-xl" />
+            <Label className="sr-only" htmlFor="planner-custom-holiday-name">{t("planner.calendario.nomeRicorrenza")}</Label>
+            <Input id="planner-custom-holiday-name" value={customName} onChange={(event) => setCustomName(event.target.value)} onKeyDown={(event) => { if (event.key === "Enter") { event.preventDefault(); addCustom(); } }} placeholder={t("planner.calendario.segnapostoRicorrenza")} className="h-11 rounded-xl" />
           </div>
-          <Button type="button" variant="outline" className="min-h-11 rounded-xl" onClick={addCustom}><Plus className="mr-2 size-4" /> {it ? "Aggiungi" : "Add"}</Button>
+          <Button type="button" variant="outline" className="min-h-11 rounded-xl" onClick={addCustom}><Plus className="mr-2 size-4" /> {t("planner.calendario.aggiungi")}</Button>
         </div>
       </div>
-      {(value.customHolidays?.length ?? 0) > 0 && <ul className="grid gap-2 sm:grid-cols-2">{value.customHolidays?.map((holiday) => <li key={holiday.id} className="flex items-center gap-2 rounded-xl border bg-background px-3 py-2 text-sm"><span className="font-bold">{holiday.date}</span><span className="min-w-0 flex-1 truncate">{holiday.name}</span><button type="button" aria-label={it ? "Elimina data" : "Delete date"} onClick={() => update("customHolidays", value.customHolidays?.filter((item) => item.id !== holiday.id) ?? [])} className="flex size-9 items-center justify-center rounded-lg text-muted-foreground hover:bg-muted"><Trash2 className="size-4" /></button></li>)}</ul>}
+      {(value.customHolidays?.length ?? 0) > 0 && <ul className="grid gap-2 sm:grid-cols-2">{value.customHolidays?.map((holiday) => <li key={holiday.id} className="flex items-center gap-2 rounded-xl border bg-background px-3 py-2 text-sm"><span className="font-bold">{holiday.date}</span><span className="min-w-0 flex-1 truncate">{holiday.name}</span><button type="button" aria-label={t("planner.calendario.eliminaData")} onClick={() => update("customHolidays", value.customHolidays?.filter((item) => item.id !== holiday.id) ?? [])} className="flex size-9 items-center justify-center rounded-lg text-muted-foreground hover:bg-muted"><Trash2 className="size-4" /></button></li>)}</ul>}
 
       <div className="rounded-xl border border-dashed bg-background p-3 text-xs leading-relaxed text-muted-foreground">
-        <strong className="text-foreground">{it ? "Link singolo Aggiungi evento:" : "Single Add event link:"}</strong>{" "}
-        {it ? "e il pulsante opzionale nelle pagine giornaliere. Non importa un calendario." : "it is the optional button on daily pages. It does not import a calendar."}
+        <strong className="text-foreground">{t("planner.calendario.linkEvento")}</strong>{" "}
+        {t("planner.calendario.linkEventoDesc")}
       </div>
 
       <PlannerCalendarSourcesPanel
