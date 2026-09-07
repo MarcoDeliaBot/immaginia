@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import dynamic from "next/dynamic";
-import { ChevronDown, ChevronUp, Grid3x3, Keyboard, Magnet, Minimize, Ruler, ZoomIn, ZoomOut } from "lucide-react";
+import { ChevronDown, ChevronUp, Grid3x3, Magnet, Minimize, Ruler, ZoomIn, ZoomOut } from "lucide-react";
 
 import { Editor } from "@/features/editor/types";
 import { ProjectDock } from "@/features/editor/components/project-dock";
@@ -71,21 +71,14 @@ export const Footer = ({ editor, projectId, demo, dockVisibile }: FooterProps) =
     <>
       <ScorciatoieDialog open={scorciatoieAperte} onOpenChange={setScorciatoieAperte} />
       <footer className="relative z-[49] flex h-12 w-full shrink-0 flex-row-reverse items-center gap-x-1 overflow-x-auto border-t bg-card px-2 py-1 [scrollbar-width:none] [&_button]:size-11 [&::-webkit-scrollbar]:hidden lg:h-[52px] lg:p-2 lg:px-4 lg:[&_button]:h-full lg:[&_button]:w-10 [@media(max-height:500px)]:hidden">
-      <Hint label={t("scorciatoie.apri")} side="top" sideOffset={10}>
-        <Button
-          onClick={() => setScorciatoieAperte(true)}
-          aria-label={t("scorciatoie.apri")}
-          data-testid="bottone-scorciatoie"
-          size="icon"
-          variant="ghost"
-          className="h-full"
-        >
-          <Keyboard className="size-4" />
-        </Button>
-      </Hint>
+      {/* La tastiera delle scorciatoie non sta più qui in barra (7/9, ordine
+          di Marco): si apre dal menu «?» della colonna di sinistra e dalla
+          palette comandi — il dialogo e il suo evento restano qui sotto. */}
       <Hint label={t("footer.zoomFit")} side="top" sideOffset={10}>
         <Button
           onClick={() => editor?.autoZoom()}
+          aria-label={t("footer.zoomFit")}
+          data-testid="bottone-zoom-fit"
           size="icon"
           variant="ghost"
           className="h-full"

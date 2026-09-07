@@ -28,9 +28,13 @@ console.log("— A) dock reale su /demo —");
   const box = await note.boundingBox();
   check(box && box.x < 300 && box.y > 500, `dock in basso a sinistra (x=${Math.round(box?.x)}, y=${Math.round(box?.y)})`);
   // Lettera 200: DENTRO la barra delle pagine — stessa riga del «+»
-  // (aggiungi pagina) e NON piu' flottante sopra il canvas.
-  const sc = page.locator('[data-testid="bottone-scorciatoie"]');
-  check(await sc.count() === 1, "il bottone scorciatoie del footer c'e'");
+  // (aggiungi pagina) e NON piu' flottante sopra il canvas. L'ancora dei
+  // comandi a destra e' lo zoom-fit: la tastiera delle scorciatoie non sta
+  // piu' in barra (7/9, ordine di Marco — si apre dal menu «?»).
+  const sc = page.locator('[data-testid="bottone-zoom-fit"]');
+  check(await sc.count() === 1, "il bottone zoom-fit del footer c'e'");
+  const assente = await page.locator('[data-testid="bottone-scorciatoie"]').count();
+  check(assente === 0, "la tastiera delle scorciatoie NON sta piu' in barra");
   const boxSc = await sc.boundingBox();
   const stessaRiga = box && boxSc && Math.abs(box.y - boxSc.y) < 20;
   check(!!stessaRiga, `dock nella BARRA SOTTILE (dock y=${Math.round(box?.y)}, footer y=${Math.round(boxSc?.y)})`);
