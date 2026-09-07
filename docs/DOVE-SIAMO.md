@@ -27,7 +27,7 @@
 
 | Totale attivo | Non iniziate | Parziali | In lavorazione | Bloccate | Posso farle io | Condivise/esterne |
 |---:|---:|---:|---:|---:|---:|---:|
-| **111** | **25** | **63** | **2** | **21** | **73** | **38** |
+| **112** | **25** | **63** | **2** | **22** | **74** | **38** |
 
 ## Lista operativa completa, in ordine di priorità
 
@@ -144,9 +144,10 @@
 | **109** | 🔴 **NON INIZIATA** | 🤖 Io | **294** | **La pagina dell'onestà: cosa non abbiamo costruito (e cosa non faremo mai) — *idea di Marco il 10/9 dal video del progetto Pi («What we didn't build»)*** | DUE SEZIONI PUBBLICHE. «Cosa non faremo MAI»: niente pubblicità; non vendiamo i tuoi dati e non ci addestriamo con i tuoi progetti; nessun ostacolo all'uscita — esporti tutto, sempre; le funzioni essenziali restano… |
 | **110** | 🔴 **NON INIZIATA** | 🤖 Io | **295** | **Genera da schizzo — *Parte A consegnata; il modello e il costo si decidono dopo*** | Disegno uno schizzo a mano libera → lAI lo trasforma in illustrazione finita. Parte A: rotta con le guardie nellordine esatto e chiamata al modello STUBBATA (zero fal). Parte B (collegamento fal reale + inserimento a… |
 | **111** | ⛔ **BLOCCATA** | 🤖 Io | **296** | **Importare template da Elementor e altre sorgenti — *richiesta di Marco rimasta SENZA REGISTRAZIONE finché il censimento del 6/9 non l’ha ritrovata (docs/RICHIESTE-DI-MARCO.md, P2: zero occorrenze di «Elementor» nel registro)*** | (3) licenza: la regola di casa resta «si prendono gli algoritmi, non i template» finché la licenza della sorgente non è verificata; il formato JSON di Elementor è aperto e documentato, i template venduti da terzi restano… |
+| **112** | ⛔ **BLOCCATA** | 🤖 Io | **297** | **Pannello Scarica V2: le quattro scelte residue — *dalla LETTERA 295 (pannello in stile Canva); l'esecutore ha invocato la condizione d'arresto 4 e ha ragione: il pannello esiste già, più completo della lettera (voce 290, 989fdbdb)*** | BLOCCATA sulle decisioni di prodotto di Marco — il pannello consegnato va bene, qui si decide solo se farlo crescere. |
 
 <details>
-<summary><strong>Apri i dettagli completi delle 111 attività</strong></summary>
+<summary><strong>Apri i dettagli completi delle 112 attività</strong></summary>
 
 ### 1 · 132 · Modalità giorno/notte unica in tutto il sito — *chiesta da Marco il 13/8 dopo il collaudo di /roadmap*
 
@@ -1288,6 +1289,16 @@
 
 ---
 
+### 112 · 297 · Pannello Scarica V2: le quattro scelte residue — *dalla LETTERA 295 (pannello in stile Canva); l'esecutore ha invocato la condizione d'arresto 4 e ha ragione: il pannello esiste già, più completo della lettera (voce 290, 989fdbdb)*
+
+**⛔ BLOCCATA** · **🤖 Io**
+
+**Prossimo passo:** BLOCCATA sulle decisioni di prodotto di Marco — il pannello consegnato va bene, qui si decide solo se farlo crescere.
+
+**Confine completo:** ⛔ BLOCCATA sulle decisioni di prodotto di Marco — il pannello consegnato va bene, qui si decide solo se farlo crescere. (1) Cancelli Pro granulari: oggi solo il PSD è Pro; la lettera chiedeva Pro anche per Qualità, sfondo trasparente, SVG e «pagine come file separati» — lo schema corona+paywall (puoAprire/triggerPaywall) c'è già e si riusa. (2) Ricordare le impostazioni di download fra un export e l'altro. (3) Griglia di miniature per scegliere le pagine da esportare (oggi la scelta è testuale, filtraPagine della 105). (4) Toggle avanzati del PDF-stampa oltre ai segni di taglio: appiattisci, note, ordine di lettura. Prove: per ogni punto scelto, e2e sul pannello ESISTENTE — tests/pannello-scarica-106.test.ts è la base, niente sovrascritture.
+
+---
+
 </details>
 
 ## Completate — non tornano nella coda
@@ -1298,6 +1309,7 @@ posizione a ciò che resta da fare.
 
 | Stato | ID | Cosa | Prova sintetica |
 |---|---:|---|---|
+| ✅ **COMPLETATA** | **290** | **il pannello Scarica, con le opzioni vere (e la corona che è una corona)** | Consegnata e fusa (989fdbdb, nel main). Una voce «Esporta» del menu apre pannello-scarica.tsx (next/dynamic, ssr:false — l'editor non lo paga): interruttore Digitale ⇄ Stampa; Digitale = PNG / PNG trasparente / JPG / WebP con dimensioni ×1/×2/×3 e qualità (le… |
 | ✅ **COMPLETATA** | **106** | **proporzioni native dalla generazione all'editor** | CHIUSA il 26/8: la prova dal vivo di Marco, sul sito vero, ha mostrato i preset nativi. La generazione funziona — 6–13 secondi con una punta a ~40 — e le immagini nascono corrette in tutti i formati, senza ritaglio e senza stiramento. Quindi il muro dei 60… |
 | ✅ **COMPLETATA** | **166** | **condividere su WhatsApp** | Chiusa il 24/8, pubblicata (d3f9de96). «Condividi» → WhatsApp col link di revisione già scritto nel messaggio (wa.me); in demo si rifiuta come «Copia link»; tradotta in 36 lingue. |
 | ✅ **COMPLETATA** | **167** | **un QR del progetto nel Condividi** | Chiusa il 24/8, poi rifatta su richiesta di Marco («non si doveva scaricare il png: a schermo, magari con un popup», b57d0b37): il QR si apre in un popup col link scritto sotto; il PNG resta azione seconda DENTRO il popup, con guardia demo davanti al download. |
@@ -1458,11 +1470,12 @@ posizione a ciò che resta da fare.
 | ✅ **COMPLETATA** | **X96** | **n8n self-hosted disponibile** | Istanza nostra attiva su n8n.primisugoogle.com; l'hosting non è più un blocco per le automazioni. |
 
 <details>
-<summary><strong>Apri lo storico completo delle 155 consegne e release</strong></summary>
+<summary><strong>Apri lo storico completo delle 156 consegne e release</strong></summary>
 
 Lo storico non è una seconda coda: documenta le consegne precedenti, dalla più
 recente alla più antica. Il dettaglio e le prove restano in `ROADMAP.md`.
 
+- ✅ 7/9 (2) — LETTERA 295 (pannello export stile Canva): l'esecutore si ferma giusto, la 290 entra nel registro chiusa, le scelte residue diventano la 297
 - ✅ 7/9 — Le richieste perdute di Marco: il censimento entra nel main e la richiesta senza nome diventa la voce 296
 - ✅ 4 SETTEMBRE — la voce 79 è CHIUSA, e il migratore canonico diventa DECISO (secondo giro di fusioni del box)
 - ✅ 6/9 (2) — due correzioni di disegno ordinate da Marco (viste dal vivo nell editor)
