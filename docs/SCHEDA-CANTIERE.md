@@ -23,7 +23,18 @@
 |---|---|
 | **Marco**: la fotografia di produzione (`scripts/schema-fotografia.mjs`) — senza, le tranche 2-3 del migratore e 128/129/293 non partono; le tre impostazioni Vercel; l'occhio sulla 132; Neon; l'eccezione dei +695 B (292); DPI (288); la via per la 33; la lettura della 61; la categoria hero (15) | nessun movimento misurabile nel repo |
 | **ZCode / cervelli**: le lettere per 186 (26 bozze + avviso visibile), 25 (la home per lingua vera: la foto per locale alimenta solo un booleano), migratore T2-T3 (dopo la fotografia), 296 (la parte legittima, ora sbloccata) | da scrivere |
-| **cervello 2**: rimisurare la coda 198+ (42-T3, 292-discesa, 132-prova, 56-T2, 165) contro questo main | da fare |
+| **cervello 2**: coda rimisurata il 7/9 su main — `as any` **133** (tetto 238), `react-color` e `jspdf` ancora statici, tetti editor fermi (raw 1.690.000, gzip 520.000): 42-T3 e 292-discesa restano valide; 132-prova, 56-T2, 165 da riscrivere dopo le correzioni di disegno | fatto |
+
+**I quattro rami 147-151, verificati sul ponte il 7/9 alle 12:00 contro `main` a 2cc6093b** — base ba1cf00e (4/9) per tutti, **catena** 147 → 149 → 150 (ognuno nasce sopra il precedente), 151 a parte; 36 dizionari ciascuno; nessun registro né `package.json`; nessun export fuori lista nelle pagine; **merge-tree pulita per tutti e quattro** anche contro il main di oggi:
+
+| ramo · punta | commit | file | cosa porta |
+|---|---|---|---|
+| `claude/147-ingrandisci-fal` · ea09faad | 1 | 45 | rotta `ingrandisci.ts` (fal esrgan), `quota.ts`/`tetto.ts` (OPERAZIONI_CARE), `use-upscale` — voce 39 |
+| `claude/149-voce-narrante` · 50c17479 | 3 | 47 | + rotta `voce.ts` (Kokoro italiano a crediti) — voce 257 |
+| `claude/150-vettoriale-ai` · 09a99937 | 4 | 52 | + rotta `vettoriale.ts` (Recraft), pulsante in `ai-sidebar` — voce 60 |
+| `claude/151-fatturazione-assegnato-bis` · 9e908781 | 1 | 40 | `subscriptions.ts` 404 → 409 «piano-assegnato», pagina Account, prova — voce 121-bis |
+
+Ordine di fusione: 147, 149, 150 (in catena), poi 151. Le ricevute stanno nei commit dei rami (mai presentate a un cervello: gate da rilanciare alla fusione, come per ogni ramo del 4/9). Lettere scritte il 7/9: **199** (voce 25 tranche 1, la foto per lingua che non cambia — bug dichiarato dalla 320-BIS) e **198** (voce 186: 26 bozze + avviso visibile) — sezione 8.
 
 ## 0. Il 6/9, in breve (49 commit su main dal 718c1788 di ieri)
 
@@ -201,7 +212,9 @@ Gate dichiarati dagli esecutori (typecheck 0, lint 0, unit 5.789/0 per la 181, 5
 | **195** | `docs/PROMPT-GEMELLO-195-ANTEPRIME-CORNICI.md` — **bug** segnalato da Marco il 5/9: le anteprime delle cornici a lettera quasi invisibili (tratto 0,3-0,6 px, riferimento della W, velo sul rettangolo con offset doppio). Gemello 1, **davanti al lotto 2** («prima i bug») | **scritta il 5/9**, misurata su `segnaposto-svg.tsx`, `frame-sidebar.tsx`, `frame-letters.json`, `frame-shapes.ts` |
 | **196** | `docs/PROMPT-GEMELLO-196-BUILD-ROSSA-PAGINA-ADMIN.md` — **hotfix**: la build di produzione rossa dalle 14:10 (export `RIGHE_MASSIME` in una pagina Next) + il cancello sugli export di `page.tsx`/`layout.tsx`. Gemello 1, **davanti a tutto, anche alla 195** | **scritta il 5/9 14:40**, misurata sul log Vercel e su main |
 | **197** | `docs/PROMPT-GEMELLO-197-DIETA-USE-EDITOR.md` — la dieta di `use-editor.ts` (2.168 → sotto 2.154): il decimo split, blocco #60 (`groupSelection`, `ungroupSelection`, `toggleLock`) in `utils/editor-gruppi-blocco.ts` con due dipendenze, tetto che scende nello stesso commit, prova col segno del lucchetto. Gemello 1, dopo la 196 | **scritta il 5/9 16:00** |
-| 198+ | dopo il giro 166-193, su parola di Marco: 42-T3 (135 → ≤ 115) · 292-discesa · 132-prova nei due temi · 56-T2 display-list · 165 audio T1-T3 · 288 (dopo il DPI) · migratore T2-T3 (dopo la 194) · voce 33 (dopo la decisione fra le tre vie) | misurate, non scritte |
+| **198** | `docs/PROMPT-GEMELLO-198-ROADMAP-26-LINGUE.md` — voce 186: le 26 lingue che mancano alla roadmap pubblica col meccanismo `estrai → applica` della 326 (parte dal worktree della 326-BIS, f9c2fd16), l'avviso di bozza **visibile** in pagina con chiave in 36 dizionari, la prova col controllo positivo, il criterio `voce-186` verde. Gemello 2 | **scritta il 7/9** |
+| **199** | `docs/PROMPT-GEMELLO-199-HOME-PER-LINGUA-FOTO.md` — voce 25 tranche 1: la foto della campagna per lingua alimenta solo un booleano e il CSS dipinge un URL fisso (`localized-landing.tsx:193-197`, `immaginia-landing.css:488`): una variabile CSS dal server, prova rovesciata della 320-BIS. Gemello 1, bug | **scritta il 7/9** |
+| 200+ | dopo il giro 166-193, su parola di Marco: 42-T3 (135 → ≤ 115) · 292-discesa · 132-prova nei due temi · 56-T2 display-list · 165 audio T1-T3 · 288 (dopo il DPI) · migratore T2-T3 (dopo la 194) · voce 33 (dopo la decisione fra le tre vie) | misurate, non scritte |
 | — | DXF (29), 278 musica, 140-dieta | aspettano una decisione di Marco |
 
 ## 9. Diario della scheda
