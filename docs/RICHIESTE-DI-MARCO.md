@@ -13,8 +13,6 @@
 > una voce con numero. **Sezione 3**: la regola per non perderne più.
 >
 > Base: `origin/main` a 5d7a3b62 (6/9 18:28).
->
-> **Aggiornato 7/9 (ZCode):** il censimento è nel main; P2 (Elementor) è diventata la **voce 296**; per P1 (collage/cornici) la parte di codice è nel main (06ef0e81).
 
 ## 1. Quello che i registri sanno (51 voci aperte con «da Marco», per data)
 
@@ -71,7 +69,6 @@
 | 🔴 | 292 | I quattro tetti alzati senza voce: la correzione | correzione ordinata da Marco («PUNTO 4 SÌ») |
 | 🔵 | 250 | Livelli Magici V2 | voce di Marco; pipeline decisa il 29/8 |
 | 🔴 | 257 | Voce narrante italiana (TTS) a crediti | dalla ricerca repo di Marco il 29/8 |
-| 🔴 | 296 | Importare template da Elementor e altre sorgenti | ritrovata PERDUTA il 7/9 (mai registrata prima, zero occorrenze di «Elementor»); precisata da Marco lo stesso giorno: convertitori formati aperti + cataloghi licenza-verificata in blocco + idee ricreate; rifiuto dichiarato di ZCode sul riospito dei cataloghi proprietari |
 
 Chiuse con marcatore, nello storico: 87 (Community sotto l'avatar), 160 (importare un audio), 199 (la carta del marketing non si spegne di notte), 235 (chi ha Ultra si vedeva scritto «Pro»), X13, X18, e tre senza numero.
 
@@ -81,9 +78,11 @@ Chiuse con marcatore, nello storico: 87 (Community sotto l'avatar), 160 (importa
 
 | # | richiesta (parole di Marco) | cercata in | esito | cosa manca |
 |---|---|---|---|---|
-| P1 | «la divisione netta fra collage fotografico e cornici» | ROADMAP, DOVE-SIAMO, CONTINUA.md (27.669 righe), codice | **ritrovata, in parte**: i difetti del collage 223/224 sono chiusi (26/8); la confusione fra le due card è **CORRETTA e nel main** (correzione di disegno n. 2 del 6/9, commit 06ef0e81, arrivato su main 1880c9a3 con la fusione PR#41: la card Collage apre la vista COLLAGE, la card Cornici resta sulle cornici); nel codice collage e cornici sono già due moduli (`collage.ts`, `editor-collage.ts`, `frames.ts`) ma **una corsia sola** nel pannello | la lettera (Gemello 1, territorio editor); e la parola di Marco su cosa vuol dire «netta»: due pannelli, o un pannello con due ingressi? |
-| P2 | «importazione coatta dei template da Elementor o altre sorgenti» | ROADMAP, DOVE-SIAMO, CONTINUA.md, docs/ | **PRECISATA da Marco il 7/9 e SBLOCCATA → voce 296** («coatta» = forzata: scarichi tutto e ricarichi; «altre sorgenti» = tutte le repo passate; licenza delegata a ZCode: si importano i cataloghi licenza-verificata e si ricreano le idee — ZCode NON riospita i cataloghi proprietari scaricati con abbonamento); prima della registrazione: zero occorrenze di «elementor» ovunque; le cose vicine sono i template yft (direzione del 17/8: «si convertono in inglese, se entrano»), l'importazione dei 4 template canva-clone del 17/7 (`72526d7f`) e la PR #8 (chiusa l'1/9, mai fusa) | **partita (voce 296)**: convertitori + sorgenti aperte + ricreazione delle idee; il confine è scritto nella voce (importare a forza un catalogo intero? un convertitore che l'utente usa?), quali «altre sorgenti», e la licenza — la regola di casa è «si prendono gli algoritmi, non i template» finché la licenza non è verificata |
+| P1 | «la divisione netta fra collage fotografico e cornici» | ROADMAP, DOVE-SIAMO, CONTINUA.md (27.669 righe), codice | **ritrovata, in parte**: i difetti del collage 223/224 sono chiusi (26/8); la confusione fra le due card è **registrata oggi** da ZCode come correzione di disegno n. 2; nel codice collage e cornici sono già due moduli (`collage.ts`, `editor-collage.ts`, `frames.ts`) ma **una corsia sola** nel pannello | la lettera (Gemello 1, territorio editor); e la parola di Marco su cosa vuol dire «netta»: due pannelli, o un pannello con due ingressi? |
+| P2 | «importazione coatta dei template da Elementor o altre sorgenti» | ROADMAP, DOVE-SIAMO, CONTINUA.md, docs/ | **mai registrata**: zero occorrenze di «elementor» ovunque; le cose vicine sono i template yft (direzione del 17/8: «si convertono in inglese, se entrano»), l'importazione dei 4 template canva-clone del 17/7 (`72526d7f`) e la PR #8 (chiusa l'1/9, mai fusa) | **tutto**: cosa vuol dire «coatta» (importare a forza un catalogo intero? un convertitore che l'utente usa?), quali «altre sorgenti», e la licenza — la regola di casa è «si prendono gli algoritmi, non i template» finché la licenza non è verificata |
 | P3 | «n8n per la generazione dei template» | idem | **registrata**: voce 9 (il workflow c'è: `n8n/template-factory.json` si importa in n8n e sforna modelli via `POST /api/templates/ingest`, «metà chiusa» il 4/8) e voce 33 (decisa da Marco il 4/8); oggi la proposta 186 con le tre vie | il passo è di Marco: **accendere la Template Factory sul suo n8n** (self-hosted da luglio) e misurare corse reali; senza, la 33 resta una promessa |
+
+| P4 (7/9) | «Note e Cronologia dovevano andare nella barra in basso a sinistra; lo ricordo benissimo che l'avevi registrato» | ROADMAP, DOVE-SIAMO, CONTINUA.md, tutti i commit, il codice | **ritrovata, ed è la storia di due tempi.** 19/7: Marco («aggiungi a singolo progetto il log visibile in basso a sinistra, aggiungi le NOTE esempio») → registrata in `CONTINUA.md:25004` e `ROADMAP.md:14123`, **fatta lo stesso giorno** (49478d45, `project-dock.tsx`) — ma come **pillola galleggiante** sopra l'area canvas (`absolute bottom-4 left-4`), **non dentro la barra**. E la barra in basso c'era già: la barra delle pagine è nata il **16/7** (ba3a9943, `page-strip.tsx`, 76 px sul fondo), tre giorni prima. Quindi la richiesta era registrata e la parola «barra» è andata persa **nell'esecuzione**, non nel registro: chi l'ha fatta ha letto «in basso a sinistra» come «sopra il canvas». Dal 23/7 su telefono la pillola è perfino centrata (d58adb01). Nessun commit e nessuna riga di registro dopo il 19/7 parla di spostarla | la lettera **200**: i due pulsanti entrano nella barra delle pagine, all'estremo sinistro; la pillola sparisce |
 
 Le prossime che Marco ricorda si aggiungono qui, con la data e le sue parole,
 lo stesso giorno. Una riga di questa tabella senza numero di voce dopo due
