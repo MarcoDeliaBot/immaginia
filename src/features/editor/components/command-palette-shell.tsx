@@ -94,6 +94,12 @@ export const CommandPaletteShell = ({ editor, onChangeActiveTool, onClose }: Pro
         },
       },
       {
+        id: "scarica-pannello",
+        etichetta: t("navbar.export"),
+        nota: t("scarica.descrizione"),
+        esegui: () => window.dispatchEvent(new Event("immaginia:scarica-pannello")),
+      },
+      {
         id: "png",
         etichetta: t("navbar.download.png"),
         nota: t("navbar.export"),
