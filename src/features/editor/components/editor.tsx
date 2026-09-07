@@ -1946,15 +1946,15 @@ export const Editor = ({ initialData, demo, initialTool, ospite }: EditorProps) 
           )}
           {/* VOCE 226: i pannelli che si nascondono. La via di rientro e'
               Impostazioni, che non si nasconde mai. */}
-          {panels.pagine && (
-            <PageStrip
+          {panels.pagine && <PageStrip editor={editor} />}
+          {panels.barra && (
+            <Footer
               editor={editor}
               projectId={initialData.id}
               demo={demo}
               dockVisibile={panels.dock}
             />
           )}
-          {panels.barra && <Footer editor={editor} />}
         </main>
         <PropertiesPanel
           editor={editor}
