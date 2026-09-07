@@ -1,7 +1,8 @@
 "use client";
 
 // ─────────────────────────────────────────────────────────────────────────────
-// DOCK DEL PROGETTO (Marco 19/7). Barretta in basso a sinistra con:
+// DOCK DEL PROGETTO (Marco 19/7; Lettera 200 del 7/9: DENTRO la barra delle
+// pagine, primo gruppo a sinistra — la pillola fluttuante e' uscita). Con:
 //  • Note  → TACCUINO del progetto (chiarimento Marco: "le note servono per
 //            scrivere informazioni importanti ESTERNE — es: il cliente ha
 //            detto che vuole vederlo quadrato, vuole un'altra immagine di
@@ -14,6 +15,7 @@
 // ─────────────────────────────────────────────────────────────────────────────
 
 import { useState } from "react";
+import { createPortal } from "react-dom";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import {
   Check,
@@ -170,12 +172,18 @@ export const ProjectDock = ({
   };
 
   return (
-    <div className="absolute bottom-2 left-1/2 z-40 flex max-w-[calc(100%-16px)] -translate-x-1/2 flex-col items-center gap-2 lg:bottom-4 lg:left-4 lg:translate-x-0 lg:items-start">
+    <>
+      {/* I pannelli vivono in un PORTALE: la barra delle pagine ha
+          overflow-x-auto e taglierebbe qualsiasi figlio che esce dal suo
+          box — il pannello spariva dietro il canvas (misurato). Fissi
+          sopra la barra (76 px + bordo), ancorati a sinistra. */}
+      {createPortal(
+        <>
       {/* ── pannello NOTE ── */}
       {panel === "notes" && (
         <div
           data-testid="notes-panel"
-          className="max-h-[52vh] w-[calc(100vw-24px)] max-w-[340px] overflow-y-auto rounded-2xl border bg-card p-3 shadow-2xl"
+          className="fixed bottom-[84px] left-2 z-40 max-h-[52vh] w-[min(340px,calc(100vw-16px))] overflow-y-auto rounded-2xl border bg-card p-3 shadow-2xl"
         >
           <div className="mb-2 flex items-center justify-between">
             <h4 className="flex items-center gap-2 text-[15px] font-semibold text-foreground">
@@ -332,7 +340,7 @@ export const ProjectDock = ({
       {panel === "log" && (
         <div
           data-testid="project-log"
-          className="max-h-[46vh] w-[calc(100vw-24px)] max-w-[320px] overflow-y-auto rounded-2xl border bg-card p-3 shadow-2xl"
+          className="fixed bottom-[84px] left-2 z-40 max-h-[46vh] w-[min(320px,calc(100vw-16px))] overflow-y-auto rounded-2xl border bg-card p-3 shadow-2xl"
         >
           <div className="mb-2 flex items-center justify-between">
             <h4 className="flex items-center gap-2 text-[15px] font-semibold text-foreground">
@@ -381,14 +389,17 @@ export const ProjectDock = ({
         </div>
       )}
 
-      {/* ── barretta strumenti ── */}
-      <div className="flex max-w-full items-center gap-1 overflow-x-auto rounded-full border bg-card p-1 shadow-lg [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+        </>
+      , document.body)}
+
+      {/* ── i due pulsanti, stile della barra (Lettera 200) ── */}
+      <div className="flex shrink-0 items-center gap-1">
         <button
           type="button"
           data-testid="dock-note"
           onClick={() => toggle("notes")}
           className={cn(
-            "relative flex items-center gap-2 rounded-full px-3 py-2 text-[14px] font-medium transition",
+            "relative flex h-9 shrink-0 items-center gap-1.5 rounded-md px-2.5 text-[13px] font-medium transition",
             panel === "notes"
               ? "bg-amber-100 text-amber-800"
               : "text-foreground hover:bg-amber-50 hover:text-amber-700",
@@ -412,7 +423,7 @@ export const ProjectDock = ({
           data-testid="dock-history"
           onClick={() => toggle("log")}
           className={cn(
-            "flex items-center gap-2 rounded-full px-3 py-2 text-[14px] font-medium transition",
+            "flex h-9 shrink-0 items-center gap-1.5 rounded-md px-2.5 text-[13px] font-medium transition",
             panel === "log"
               ? "bg-primary/10 text-marchio-testo"
               : "text-foreground hover:bg-muted",
@@ -422,6 +433,6 @@ export const ProjectDock = ({
           {t("dock.history")}
         </button>
       </div>
-    </div>
+    </>
   );
 };

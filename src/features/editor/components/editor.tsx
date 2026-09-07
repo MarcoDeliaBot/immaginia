@@ -55,7 +55,6 @@ import {
   toggleEditorPanel,
   useEditorPanels,
 } from "@/features/editor/hooks/use-editor-panels";
-import { ProjectDock } from "@/features/editor/components/project-dock";
 import { HelpAssistant } from "@/features/editor/help/help-assistant";
 import { EditorOnboarding } from "@/features/editor/help/editor-onboarding";
 import { setActiveProject } from "@/lib/activity-client";
@@ -1915,15 +1914,8 @@ export const Editor = ({ initialData, demo, initialTool, ospite }: EditorProps) 
             <ConfrontoPrimaDopo canvas={editor?.canvas} />
             <Rulers editor={editor} />
             <FloatingToolbar editor={editor} onChangeActiveTool={onChangeActiveTool} />
-            {/* Dock del progetto (Marco 19/7): Note (taccuino cliente) +
-                Cronologia in basso a sx — stato pannelli interno al dock */}
-            {panels.dock && (
-              <ProjectDock
-                editor={editor}
-                projectId={initialData.id}
-                demo={demo}
-              />
-            )}
+            {/* Lettera 200: il dock e' entrato nella barra delle pagine
+                (PageStrip riceve le sue props, l'interruttore 226 resta). */}
             <button
               type="button"
               data-testid="mobile-properties"
@@ -1951,7 +1943,14 @@ export const Editor = ({ initialData, demo, initialTool, ospite }: EditorProps) 
           )}
           {/* VOCE 226: i pannelli che si nascondono. La via di rientro e'
               Impostazioni, che non si nasconde mai. */}
-          {panels.pagine && <PageStrip editor={editor} />}
+          {panels.pagine && (
+            <PageStrip
+              editor={editor}
+              projectId={initialData.id}
+              demo={demo}
+              dockVisibile={panels.dock}
+            />
+          )}
           {panels.barra && <Footer editor={editor} />}
         </main>
         <PropertiesPanel
