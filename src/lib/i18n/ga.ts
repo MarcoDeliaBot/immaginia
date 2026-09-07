@@ -3027,7 +3027,7 @@ export const ga: Record<TranslationKey, string> = {
   "props.vettorialeAi.generating": "Á ghiniúint na léaráide…",
   "props.vettorialeAi.done": "Léaráladh curtha leis taobh leis an téacs",
   "props.vettorialeAi.noText": "Tá an téacs folamh: scríobh rud le léiriú",
-  "props.vettorialeAi.failed": "Theip ar an nginiúint — bain triail eile as"
+  "props.vettorialeAi.failed": "Theip ar an nginiúint — bain triail eile as",
   "planner.calendario.titolo": "Féilire agus fadsaoil",
   "planner.calendario.desc": "Is roghanna ar leith iad teanga, tír agus tús na seachtaine. Tagann laethanta saoire ar na leathanaigh go fírinneach.",
   "planner.calendario.paese": "Tír",

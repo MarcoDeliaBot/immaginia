@@ -3027,7 +3027,7 @@ export const lt: Record<TranslationKey, string> = {
   "props.vettorialeAi.generating": "Kuriu iliustraciją…",
   "props.vettorialeAi.done": "Iliustracija pridėta šalia teksto",
   "props.vettorialeAi.noText": "Tekstas tuščias: parašykite, ką iliustruoti",
-  "props.vettorialeAi.failed": "Generuoti nepavyko — pabandykite dar kartą"
+  "props.vettorialeAi.failed": "Generuoti nepavyko — pabandykite dar kartą",
   "planner.calendario.titolo": "Kalendorius ir trukmė",
   "planner.calendario.desc": "Kalba, šalis ir savaitės pradžia – atskiri pasirinkimai. Šventės tikrai pateks į puslapius.",
   "planner.calendario.paese": "Šalis",

@@ -3027,7 +3027,7 @@ export const el: Record<TranslationKey, string> = {
   "props.vettorialeAi.generating": "Δημιουργώ την εικονογράφηση…",
   "props.vettorialeAi.done": "Η εικονογράφηση προστέθηκε δίπλα στο κείμενο",
   "props.vettorialeAi.noText": "Το κείμενο είναι κενό: γράψτε κάτι να απεικονιστεί",
-  "props.vettorialeAi.failed": "Η δημιουργία απέτυχε — δοκιμάστε ξανά"
+  "props.vettorialeAi.failed": "Η δημιουργία απέτυχε — δοκιμάστε ξανά",
   "planner.calendario.titolo": "Ημερολόγιο και διάρκεια",
   "planner.calendario.desc": "Γλώσσα, χώρα και αρχή εβδομάδας είναι ξεχωριστές επιλογές. Οι αργίες εμφανίζονται πραγματικά στις σελίδες.",
   "planner.calendario.paese": "Χώρα",

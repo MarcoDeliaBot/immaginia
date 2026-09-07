@@ -3027,7 +3027,7 @@ export const sk: Record<TranslationKey, string> = {
   "props.vettorialeAi.generating": "Generujem ilustráciu…",
   "props.vettorialeAi.done": "Ilustrácia pridaná vedľa textu",
   "props.vettorialeAi.noText": "Text je prázdny: napíš, čo má byť ilustrované",
-  "props.vettorialeAi.failed": "Generovanie sa nepodarilo — skús to znova"
+  "props.vettorialeAi.failed": "Generovanie sa nepodarilo — skús to znova",
   "planner.calendario.titolo": "Kalendár a trvanie",
   "planner.calendario.desc": "Jazyk, krajina a začiatok týždňa sú samostatné voľby. Sviatky sa skutočne objavia na stránkach.",
   "planner.calendario.paese": "Krajina",

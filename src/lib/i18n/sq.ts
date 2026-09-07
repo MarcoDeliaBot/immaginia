@@ -3024,7 +3024,7 @@ export const sq: Record<TranslationKey, string> = {
   "props.vettorialeAi.generating": "Po e gjeneroj ilustrimin…",
   "props.vettorialeAi.done": "Ilustrimi u shtua pranë tekstit",
   "props.vettorialeAi.noText": "Teksti është bosh: shkruaj diçka për të ilustruar",
-  "props.vettorialeAi.failed": "Gjenerimi dështoi — provo përsëri"
+  "props.vettorialeAi.failed": "Gjenerimi dështoi — provo përsëri",
   "planner.calendario.titolo": "Kalendari dhe kohëzgjatja",
   "planner.calendario.desc": "Gjuha, vendi dhe fillimi i javës janë zgjedhje të veçanta. Festat shfaqen vërtet në faqe.",
   "planner.calendario.paese": "Vendi",

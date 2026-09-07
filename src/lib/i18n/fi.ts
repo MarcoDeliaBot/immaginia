@@ -3027,7 +3027,7 @@ export const fi: Record<TranslationKey, string> = {
   "props.vettorialeAi.generating": "Luon kuvitusta…",
   "props.vettorialeAi.done": "Kuva lisätty tekstin viereen",
   "props.vettorialeAi.noText": "Teksti on tyhjä: kirjoita jotain kuvitettavaa",
-  "props.vettorialeAi.failed": "Luonti epäonnistui — yritä uudelleen"
+  "props.vettorialeAi.failed": "Luonti epäonnistui — yritä uudelleen",
   "planner.calendario.titolo": "Kalenteri ja kesto",
   "planner.calendario.desc": "Kieli, maa ja viikon alkuvuorokausipäivä ovat erilliset valinnat. Pyhät näkyvät oikeasti sivuilla.",
   "planner.calendario.paese": "Maa",

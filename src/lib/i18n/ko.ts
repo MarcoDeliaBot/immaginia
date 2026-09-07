@@ -3034,7 +3034,7 @@ export const ko: Record<TranslationKey, string> = {
   "props.vettorialeAi.generating": "일러스트 생성 중…",
   "props.vettorialeAi.done": "텍스트 옆에 일러스트를 추가했습니다",
   "props.vettorialeAi.noText": "텍스트가 비어 있습니다. 그릴 내용을 적어 주세요",
-  "props.vettorialeAi.failed": "생성에 실패했습니다. 다시 시도해 주세요"
+  "props.vettorialeAi.failed": "생성에 실패했습니다. 다시 시도해 주세요",
   "planner.calendario.titolo": "달력과 기간",
   "planner.calendario.desc": "언어, 국가, 주 시작일은 별개의 선택입니다. 공휴일이 실제로 페이지에 나타납니다.",
   "planner.calendario.paese": "국가",

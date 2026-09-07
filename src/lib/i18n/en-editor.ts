@@ -1084,7 +1084,7 @@ export const enEditor = {
   "props.vettorialeAi.generating": "Generating the illustration…",
   "props.vettorialeAi.done": "Illustration added next to the text",
   "props.vettorialeAi.noText": "The text is empty: write something to illustrate",
-  "props.vettorialeAi.failed": "Generation failed — try again"
+  "props.vettorialeAi.failed": "Generation failed — try again",
   "planner.calendario.titolo": "Calendar and duration",
   "planner.calendario.desc": "Language, country and week start are separate choices. Holidays really appear on pages.",
   "planner.calendario.paese": "Country",

@@ -3034,7 +3034,7 @@ export const ja: Record<TranslationKey, string> = {
   "props.vettorialeAi.generating": "イラストを生成中…",
   "props.vettorialeAi.done": "テキストの横にイラストを追加しました",
   "props.vettorialeAi.noText": "テキストが空です。描きたい内容を書いてください",
-  "props.vettorialeAi.failed": "生成に失敗しました。もう一度お試しください"
+  "props.vettorialeAi.failed": "生成に失敗しました。もう一度お試しください",
   "planner.calendario.titolo": "カレンダーと期間",
   "planner.calendario.desc": "言語・国・週の開始日は別々の選択です。祝日はページに実際に反映されます。",
   "planner.calendario.paese": "国",

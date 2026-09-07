@@ -3027,7 +3027,7 @@ export const nl: Record<TranslationKey, string> = {
   "props.vettorialeAi.generating": "De illustratie wordt gegenereerd…",
   "props.vettorialeAi.done": "Illustratie naast de tekst toegevoegd",
   "props.vettorialeAi.noText": "De tekst is leeg: schrijf iets om te illustreren",
-  "props.vettorialeAi.failed": "Generatie mislukt — probeer opnieuw"
+  "props.vettorialeAi.failed": "Generatie mislukt — probeer opnieuw",
   "planner.calendario.titolo": "Kalender en duur",
   "planner.calendario.desc": "Taal, land en weekstart zijn aparte keuzes. Feestdagen komen echt op de pagina's.",
   "planner.calendario.paese": "Land",

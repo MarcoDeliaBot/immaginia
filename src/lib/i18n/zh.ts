@@ -3034,7 +3034,7 @@ export const zh: Record<TranslationKey, string> = {
   "props.vettorialeAi.generating": "正在生成插图…",
   "props.vettorialeAi.done": "插图已添加到文字旁",
   "props.vettorialeAi.noText": "文字为空：写点要画的内容",
-  "props.vettorialeAi.failed": "生成失败——请重试"
+  "props.vettorialeAi.failed": "生成失败——请重试",
   "planner.calendario.titolo": "日历与时长",
   "planner.calendario.desc": "语言、国家和每周起始日是分开的选择。节假日会真正出现在页面中。",
   "planner.calendario.paese": "国家",

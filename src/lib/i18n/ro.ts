@@ -3027,7 +3027,7 @@ export const ro: Record<TranslationKey, string> = {
   "props.vettorialeAi.generating": "Generez ilustrația…",
   "props.vettorialeAi.done": "Ilustrația a fost adăugată lângă text",
   "props.vettorialeAi.noText": "Textul e gol: scrie ceva de ilustrat",
-  "props.vettorialeAi.failed": "Generarea a eșuat — încearcă din nou"
+  "props.vettorialeAi.failed": "Generarea a eșuat — încearcă din nou",
   "planner.calendario.titolo": "Calendar și durată",
   "planner.calendario.desc": "Limba, țara și începutul săptămânii sunt alegeri separate. Sărbătorile apar cu adevărat pe pagini.",
   "planner.calendario.paese": "Țară",

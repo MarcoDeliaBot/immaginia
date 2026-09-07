@@ -3027,7 +3027,7 @@ export const de: Record<TranslationKey, string> = {
   "props.vettorialeAi.generating": "Die Illustration wird generiert…",
   "props.vettorialeAi.done": "Illustration neben dem Text hinzugefügt",
   "props.vettorialeAi.noText": "Der Text ist leer: schreibe etwas zum Illustrieren",
-  "props.vettorialeAi.failed": "Generierung fehlgeschlagen — nochmal versuchen"
+  "props.vettorialeAi.failed": "Generierung fehlgeschlagen — nochmal versuchen",
   "planner.calendario.titolo": "Kalender und Dauer",
   "planner.calendario.desc": "Sprache, Land und Wochenbeginn sind getrennte Entscheidungen. Feiertage erscheinen wirklich auf den Seiten.",
   "planner.calendario.paese": "Land",

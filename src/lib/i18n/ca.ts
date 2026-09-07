@@ -3027,7 +3027,7 @@ export const ca: Record<TranslationKey, string> = {
   "props.vettorialeAi.generating": "Generant la il·lustració…",
   "props.vettorialeAi.done": "Il·lustració afegida al costat del text",
   "props.vettorialeAi.noText": "El text és buit: escriu alguna cosa a il·lustrar",
-  "props.vettorialeAi.failed": "La generació ha fallat — torna-ho a provar"
+  "props.vettorialeAi.failed": "La generació ha fallat — torna-ho a provar",
   "planner.calendario.titolo": "Calendari i durada",
   "planner.calendario.desc": "Llengua, país i inici de setmana són tries separades. Les festivitats apareixen de debò a les pàgines.",
   "planner.calendario.paese": "País",

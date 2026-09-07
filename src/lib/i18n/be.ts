@@ -3027,7 +3027,7 @@ export const be: Record<TranslationKey, string> = {
   "props.vettorialeAi.generating": "Генерую ілюстрацыю…",
   "props.vettorialeAi.done": "Ілюстрацыя дададзена побач з тэкстам",
   "props.vettorialeAi.noText": "Тэкст пусты: напішыце, што ілюстраваць",
-  "props.vettorialeAi.failed": "Не ўдалося згенераваць — паспрабуйце зноў"
+  "props.vettorialeAi.failed": "Не ўдалося згенераваць — паспрабуйце зноў",
   "planner.calendario.titolo": "Каляндар і працягласць",
   "planner.calendario.desc": "Мова, краіна і пачатак тыдня — асобныя выбары. Святы сапраўды трапляюць на старонкі.",
   "planner.calendario.paese": "Краіна",

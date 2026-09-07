@@ -3027,7 +3027,7 @@ export const eu: Record<TranslationKey, string> = {
   "props.vettorialeAi.generating": "Ilustrazioa sortzen…",
   "props.vettorialeAi.done": "Ilustrazioa testuaren ondoan gehitu da",
   "props.vettorialeAi.noText": "Testua hutsik dago: idatzi zerbait ilustratzeko",
-  "props.vettorialeAi.failed": "Sortzeak huts egin du — saiatu berriro"
+  "props.vettorialeAi.failed": "Sortzeak huts egin du — saiatu berriro",
   "planner.calendario.titolo": "Egutegia eta iraupena",
   "planner.calendario.desc": "Hizkuntza, herrialdea eta asteko hasiera aukera bereiziak dira. Jaiegunak benetan agertzen dira orrietan.",
   "planner.calendario.paese": "Herrialdea",

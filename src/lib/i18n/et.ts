@@ -3027,7 +3027,7 @@ export const et: Record<TranslationKey, string> = {
   "props.vettorialeAi.generating": "Loon illustratsiooni…",
   "props.vettorialeAi.done": "Illustratsioon lisati teksti kõrvale",
   "props.vettorialeAi.noText": "Tekst on tühi: kirjuta midagi, mida illustreerida",
-  "props.vettorialeAi.failed": "Loomine ebaõnnestus — proovi uuesti"
+  "props.vettorialeAi.failed": "Loomine ebaõnnestus — proovi uuesti",
   "planner.calendario.titolo": "Kalender ja kestus",
   "planner.calendario.desc": "Keel, riik ja nädala algus on eraldi valikud. Pühad jõuavad tõesti lehtedele.",
   "planner.calendario.paese": "Riik",

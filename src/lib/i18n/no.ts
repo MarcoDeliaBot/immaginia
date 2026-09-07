@@ -3027,7 +3027,7 @@ export const no: Record<TranslationKey, string> = {
   "props.vettorialeAi.generating": "Genererer illustrasjonen…",
   "props.vettorialeAi.done": "Illustrasjon lagt til ved siden av teksten",
   "props.vettorialeAi.noText": "Teksten er tom: skriv noe som skal illustreres",
-  "props.vettorialeAi.failed": "Genereringen mislyktes — prøv igjen"
+  "props.vettorialeAi.failed": "Genereringen mislyktes — prøv igjen",
   "planner.calendario.titolo": "Kalender og varighet",
   "planner.calendario.desc": "Språk, land og ukestart er separate valg. Helligdager kommer virkelig på sidene.",
   "planner.calendario.paese": "Land",

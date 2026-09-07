@@ -3034,7 +3034,7 @@ export const ar: Record<TranslationKey, string> = {
   "props.vettorialeAi.generating": "جارٍ إنشاء الرسم التوضيحي…",
   "props.vettorialeAi.done": "أُضيف الرسم التوضيحي بجانب النص",
   "props.vettorialeAi.noText": "النص فارغ: اكتب شيئًا لرسمه",
-  "props.vettorialeAi.failed": "فشل الإنشاء — حاول مجددًا"
+  "props.vettorialeAi.failed": "فشل الإنشاء — حاول مجددًا",
   "planner.calendario.titolo": "التقويم والمدة",
   "planner.calendario.desc": "اللغة والبلد وبداية الأسبوع خيارات منفصلة. العطلات تظهر فعلًا في الصفحات.",
   "planner.calendario.paese": "البلد",

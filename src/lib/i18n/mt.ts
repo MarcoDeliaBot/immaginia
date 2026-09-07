@@ -3027,7 +3027,7 @@ export const mt: Record<TranslationKey, string> = {
   "props.vettorialeAi.generating": "Nnġenera l-illustrazzjoni…",
   "props.vettorialeAi.done": "L-illustrazzjoni żdiedet ħdejn it-test",
   "props.vettorialeAi.noText": "It-test vojt: kiteb xi ħaġa biex turi",
-  "props.vettorialeAi.failed": "Il-ġenerazzjoni falliet — erġa' pprova"
+  "props.vettorialeAi.failed": "Il-ġenerazzjoni falliet — erġa' pprova",
   "planner.calendario.titolo": "Kalendarju u tul",
   "planner.calendario.desc": "Il-lingwa, il-pajjiż u l-bidu tas-sena huma għażliet separati. Il-festivi jidhru veru fil-paġni.",
   "planner.calendario.paese": "Pajjiż",

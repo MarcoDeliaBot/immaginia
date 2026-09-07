@@ -3027,7 +3027,7 @@ export const lv: Record<TranslationKey, string> = {
   "props.vettorialeAi.generating": "Ģenerēju ilustrāciju…",
   "props.vettorialeAi.done": "Ilustrācija pievienota blakus tekstam",
   "props.vettorialeAi.noText": "Teksts ir tukšs: uzraksti, ko ilustrēt",
-  "props.vettorialeAi.failed": "Ģenerēšana neizdevās — mēģini vēlreiz"
+  "props.vettorialeAi.failed": "Ģenerēšana neizdevās — mēģini vēlreiz",
   "planner.calendario.titolo": "Kalendārs un ilgums",
   "planner.calendario.desc": "Valoda, valsts un nedēļas sākums ir atsevišķas izvēles. Svētki tiešām nonāk lapās.",
   "planner.calendario.paese": "Valsts",

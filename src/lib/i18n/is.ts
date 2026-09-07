@@ -3027,7 +3027,7 @@ export const is: Record<TranslationKey, string> = {
   "props.vettorialeAi.generating": "Bý til myndskreytingu…",
   "props.vettorialeAi.done": "Myndskreyting bætt við við hlið textans",
   "props.vettorialeAi.noText": "Textinn er tómur: skrifaðu eitthvað til að myndskreyta",
-  "props.vettorialeAi.failed": "Gerin mistókst — reyndu aftur"
+  "props.vettorialeAi.failed": "Gerin mistókst — reyndu aftur",
   "planner.calendario.titolo": "Dagatal og lengd",
   "planner.calendario.desc": "Tungumál, land og byrjun vikunnar eru sérstök val. Frídagurarnir koma í raun á síðurnar.",
   "planner.calendario.paese": "Land",

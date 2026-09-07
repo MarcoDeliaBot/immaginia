@@ -3027,7 +3027,7 @@ export const hu: Record<TranslationKey, string> = {
   "props.vettorialeAi.generating": "Illusztráció generálása…",
   "props.vettorialeAi.done": "Az illusztráció a szöveg mellé került",
   "props.vettorialeAi.noText": "A szöveg üres: írj le valamit, amit illusztrálunk",
-  "props.vettorialeAi.failed": "A generálás sikertelen — próbáld újra"
+  "props.vettorialeAi.failed": "A generálás sikertelen — próbáld újra",
   "planner.calendario.titolo": "Naptár és időtartam",
   "planner.calendario.desc": "A nyelv, az ország és a hét kezdete külön beállítás. Az ünnepek valóban megjelennek az oldalakon.",
   "planner.calendario.paese": "Ország",
