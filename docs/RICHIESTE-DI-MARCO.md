@@ -14,7 +14,7 @@
 >
 > Base: `origin/main` a 5d7a3b62 (6/9 18:28).
 
-## 1. Quello che i registri sanno (51 voci aperte con «da Marco», per data)
+## 1. Quello che i registri sanno (52 voci aperte con «da Marco», per data)
 
 | stato | voce | titolo | come è entrata |
 |---|---|---|---|
@@ -69,6 +69,7 @@
 | 🔴 | 292 | I quattro tetti alzati senza voce: la correzione | correzione ordinata da Marco («PUNTO 4 SÌ») |
 | 🔵 | 250 | Livelli Magici V2 | voce di Marco; pipeline decisa il 29/8 |
 | 🔴 | 257 | Voce narrante italiana (TTS) a crediti | dalla ricerca repo di Marco il 29/8 |
+| 🔴 | 299 | La colonna Elementi in una pagina sola, con l'ordine di automo.ai | da Marco il 7/9 con lo screenshot dell'editor di automo.ai |
 
 Chiuse con marcatore, nello storico: 87 (Community sotto l'avatar), 160 (importare un audio), 199 (la carta del marketing non si spegne di notte), 235 (chi ha Ultra si vedeva scritto «Pro»), X13, X18, e tre senza numero.
 
@@ -83,6 +84,8 @@ Chiuse con marcatore, nello storico: 87 (Community sotto l'avatar), 160 (importa
 | P3 | «n8n per la generazione dei template» | idem | **registrata**: voce 9 (il workflow c'è: `n8n/template-factory.json` si importa in n8n e sforna modelli via `POST /api/templates/ingest`, «metà chiusa» il 4/8) e voce 33 (decisa da Marco il 4/8); oggi la proposta 186 con le tre vie | il passo è di Marco: **accendere la Template Factory sul suo n8n** (self-hosted da luglio) e misurare corse reali; senza, la 33 resta una promessa |
 
 | P4 (7/9) | «Note e Cronologia dovevano andare nella barra in basso a sinistra; lo ricordo benissimo che l'avevi registrato» | ROADMAP, DOVE-SIAMO, CONTINUA.md, tutti i commit, il codice | **ritrovata, ed è la storia di due tempi.** 19/7: Marco («aggiungi a singolo progetto il log visibile in basso a sinistra, aggiungi le NOTE esempio») → registrata in `CONTINUA.md:25004` e `ROADMAP.md:14123`, **fatta lo stesso giorno** (49478d45, `project-dock.tsx`) — ma come **pillola galleggiante** sopra l'area canvas (`absolute bottom-4 left-4`), **non dentro la barra**. E la barra in basso c'era già: la barra delle pagine è nata il **16/7** (ba3a9943, `page-strip.tsx`, 76 px sul fondo), tre giorni prima. Quindi la richiesta era registrata e la parola «barra» è andata persa **nell'esecuzione**, non nel registro: chi l'ha fatta ha letto «in basso a sinistra» come «sopra il canvas». Dal 23/7 su telefono la pillola è perfino centrata (d58adb01). Nessun commit e nessuna riga di registro dopo il 19/7 parla di spostarla | la lettera **200**: i due pulsanti entrano nella barra delle pagine, all'estremo sinistro; la pillola sparisce |
+
+| P5 (7/9) | «mi piaceva tantissimo l'ordine che aveva dato alla colonna... hai detto che potevamo rubare tantissimo o tutto. Verifica cosa ci manca, non trovo il progetto github ma te lo avevo dato» (editor di automo.ai) | ROADMAP, DOVE-SIAMO, CONTINUA.md, i due censimenti delle app (28/8), tutta la git history (`git log --all -S automo`), il web | **mai registrata**: zero occorrenze di «automo» ovunque — l'unico hit nel CONTINUA era «AutoModelForMaskGeneration», falso positivo. E il progetto GitHub **non esiste**: automo.ai è un prodotto commerciale a sorgente chiusa (la parte design è Desygner, licenziata dentro Automo), niente repo pubblica da clonare. L'ORDINE della colonna invece è verificato e registrato lo stesso giorno come **voce 299** | la voce **299** è la ricevuta: pagina unica che scorre con righe di anteprime + «Vedi tutto», linguette sorgenti (Stock / Marchio / I miei asset), chip filtro |
 
 Le prossime che Marco ricorda si aggiungono qui, con la data e le sue parole,
 lo stesso giorno. Una riga di questa tabella senza numero di voce dopo due

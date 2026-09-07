@@ -27,7 +27,7 @@
 
 | Totale attivo | Non iniziate | Parziali | In lavorazione | Bloccate | Posso farle io | Condivise/esterne |
 |---:|---:|---:|---:|---:|---:|---:|
-| **110** | **27** | **62** | **2** | **19** | **72** | **38** |
+| **111** | **28** | **62** | **2** | **19** | **73** | **38** |
 
 ## Lista operativa completa, in ordine di priorità
 
@@ -143,9 +143,10 @@
 | **108** | 🔴 **NON INIZIATA** | 🤖 Io | **296** | **Importare template da Elementor e altre sorgenti — AUTOMATIZZATI — *precisata da Marco il 7/9 («coatta» = forzata; «altre sorgenti» = tutte le repo passate; licenza delegata) e la stessa sera: «gli import non si possono automatizzare?» — SÌ*** | Il flusso di Marco per i suoi export: scarica il file da Elementor, lo lascia nella cartella → il resto va da solo. |
 | **109** | 🔴 **NON INIZIATA** | 🤖 Io | **297** | **Pannello Scarica V2: le quattro scelte residue — *schema Pro/gratis CONFERMATO da Marco il 7/9 («Si confermo») sugli screenshot di Canva; la LETTERA-295 del cervello lo chiamava «voce 295»: nel registro canonico è la 297 — la 295 è Genera da schizzo*** | Stato: 🔴 PRONTA PER LA LETTERA — il pannello esiste (voce 290, 989fdbdb) e NON si sovrascrive: si estende riga per riga. Lo schema confermato: PRO: Qualità (raster) · Sfondo trasparente (raster e SVG) · il formato SVG… |
 | **110** | 🔴 **NON INIZIATA** | 🤖 Io | **298** | **Segnalare alla moderazione richieste e messaggi — *residuo dichiarato della voce 36 al momento della sua chiusura (7/9)*** | Ciò che resta fuori è il gesto di SEGNALE: un utente segnala alla moderazione una richiesta di contatto o un messaggio ricevuto (come esiste già per la community). |
+| **111** | 🔴 **NON INIZIATA** | 🤖 Io | **299** | **La colonna Elementi in una pagina sola, con l’ordine di automo.ai — *da Marco il 7/9 con lo screenshot dell’editor di automo.ai: «mi piaceva tantissimo l’ordine che aveva dato alla colonna... potevamo rubare tantissimo o tutto»*** | Stato: 🔴 NON INIZIATA — l’analisi dei buchi è fatta (7/9). Il progetto GitHub NON esiste: automo.ai è un prodotto commerciale a sorgente chiusa (la parte design è Desygner, licenziata dentro Automo); niente repo… |
 
 <details>
-<summary><strong>Apri i dettagli completi delle 110 attività</strong></summary>
+<summary><strong>Apri i dettagli completi delle 111 attività</strong></summary>
 
 ### 1 · 132 · Modalità giorno/notte unica in tutto il sito — *chiesta da Marco il 13/8 dopo il collaudo di /roadmap*
 
@@ -1277,6 +1278,16 @@
 
 ---
 
+### 111 · 299 · La colonna Elementi in una pagina sola, con l’ordine di automo.ai — *da Marco il 7/9 con lo screenshot dell’editor di automo.ai: «mi piaceva tantissimo l’ordine che aveva dato alla colonna... potevamo rubare tantissimo o tutto»*
+
+**🔴 NON INIZIATA** · **🤖 Io**
+
+**Prossimo passo:** Stato: 🔴 NON INIZIATA — l’analisi dei buchi è fatta (7/9). Il progetto GitHub NON esiste: automo.ai è un prodotto commerciale a sorgente chiusa (la parte design è Desygner, licenziata dentro Automo); niente repo…
+
+**Confine completo:** Stato: 🔴 NON INIZIATA — l’analisi dei buchi è fatta (7/9). Il progetto GitHub NON esiste: automo.ai è un prodotto commerciale a sorgente chiusa (la parte design è Desygner, licenziata dentro Automo); niente repo pubblica da clonare, e infatti «automo» ha zero occorrenze in tutto lo storico. Si prende l’ORDINE, che è un’idea di interfaccia ed è legittimo (stessa regola della voce 296: l’idea si copia, il contenuto no). Cosa abbiamo già (shape-sidebar.tsx): la ricerca (anche senza accenti), le categorie complete (Forme, Frecce, Icone, Decori, Adesivi, Cornici, Grafici, Tabelle), Stelle&Poligoni come sottocategoria, Nuvole tra le icone. Le TRE cose che mancano: (1) la pagina unica che scorre — tutte le sezioni visibili in colonna nell’ordine Forme → Cornici → Tabelle → Icone → Stelle e scoppi → Frecce → Nuvole, ognuna con la riga orizzontale di anteprime e «Vedi tutto» (noi oggi usiamo le card grandi con entra/torna-indietro: l’ordine che piaceva a Marco è proprio vedere tutto in fila); (2) le linguette delle sorgenti in cima (Stock / Marchio / I miei asset) — da noi foto stock, caricamenti e marchio stanno in pannelli separati; (3) i chip filtro (Tutto / Forme / Tabelle / Cornici) che filtrano lo scroll senza cambiare pagina. Prove: lo scroll mostra tutte le sezioni nell’ordine; «Vedi tutto» apre la categoria piena; le linguette cambiano sorgente; i chip filtrano; e2e su tutte e quattro.
+
+---
+
 </details>
 
 ## Completate — non tornano nella coda
@@ -1451,11 +1462,12 @@ posizione a ciò che resta da fare.
 | ✅ **COMPLETATA** | **X96** | **n8n self-hosted disponibile** | Istanza nostra attiva su n8n.primisugoogle.com; l'hosting non è più un blocco per le automazioni. |
 
 <details>
-<summary><strong>Apri lo storico completo delle 162 consegne e release</strong></summary>
+<summary><strong>Apri lo storico completo delle 163 consegne e release</strong></summary>
 
 Lo storico non è una seconda coda: documenta le consegne precedenti, dalla più
 recente alla più antica. Il dettaglio e le prove restano in `ROADMAP.md`.
 
+- ✅ 7/9 (9) — La colonna Elementi prende l’ordine di automo.ai (voce 299): verificato cosa manca
 - ✅ 7/9 (8) — Le due chiusure rimandate sono fatte: 60 col criterio VERDE, 36 con la produzione in mano (il residuo diventa la 298)
 - ✅ 7/9 (7) — Voce 296: Marco chiede gli import AUTOMATIZZATI — sì, e la porta esiste già
 - ✅ 7/9 (6) — Voce 297 completamente specificata: Marco conferma lo schema Pro/gratis di Canva

@@ -4869,6 +4869,7 @@ const CODA_CANONICA = [
   { voce: 296, nome: "importare template da elementor e altre sorgenti", stato: "Importare template da Elementor e altre sorgenti", pubblica: null },
   { voce: 297, nome: "pannello scarica scelte residue", stato: "Pannello Scarica V2: le quattro scelte residue", pubblica: null },
   { voce: 298, nome: "segnalare contatti alla moderazione", stato: "Segnalare alla moderazione richieste e messaggi", pubblica: null },
+  { voce: 299, nome: "colonna elementi una pagina sola", stato: "La colonna Elementi in una pagina sola, con l’ordine di automo.ai", pubblica: null },
   { voce: 294, nome: "la pagina dell'onestà", stato: "La pagina dell'onestà: cosa non abbiamo costruito", pubblica: null },
   { voce: 288, nome: "formati personalizzati in centimetri", stato: "Formati personalizzati anche in centimetri", pubblica: null },
   { voce: 255, nome: "sezione app nel registro", stato: "La sezione App entra nel registro", pubblica: null },
