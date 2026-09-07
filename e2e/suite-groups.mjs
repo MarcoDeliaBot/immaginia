@@ -140,6 +140,12 @@ export const GRUPPI_SUITE = {
     // questa macchina **nove secondi**, quindi non sposta il gruppo piu'
     // lento, che e' quello che decide il tempo di tutti i controlli.
     "test:e2e:file-esportato",
+
+    // Le lettere dentro le cornici (voce 195) e le composizioni di testo a piu'
+    // livelli (voce 277, chiusa il 7/9): entrambe guidano l'editor nel browser,
+    // quindi stanno nel gruppo che apre l'editor, non fra le smoke.
+    "test:e2e:cornici-lettere",
+    "test:e2e:composizioni-277",
   ],
 
   // Le smoke — ventotto file, comprese le tre nuove del 30/7 — più le pagine
