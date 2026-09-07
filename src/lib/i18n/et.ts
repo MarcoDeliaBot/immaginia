@@ -3028,7 +3028,6 @@ export const et: Record<TranslationKey, string> = {
   "props.vettorialeAi.done": "Illustratsioon lisati teksti kõrvale",
   "props.vettorialeAi.noText": "Tekst on tühi: kirjuta midagi, mida illustreerida",
   "props.vettorialeAi.failed": "Loomine ebaõnnestus — proovi uuesti",
-<<<<<<< HEAD
   "planner.calendario.titolo": "Kalender ja kestus",
   "planner.calendario.desc": "Keel, riik ja nädala algus on eraldi valikud. Pühad jõuavad tõesti lehtedele.",
   "planner.calendario.paese": "Riik",
@@ -3056,12 +3055,10 @@ export const et: Record<TranslationKey, string> = {
   "planner.calendario.linkEventoDesc": "ja valikuline nupp päevalehtedel. See ei impordi kalendrit.",
   "planner.calendario.festivitaAggiunte": "Lisatud pühi: {n}",
   "planner.calendario.festivitaNonDisponibili": "Selle valiku jaoks pole pühi saadaval",
-  "planner.calendario.aiutoRegione": "Valitud piirkonnaga tulevad ka selle kohalikud pühad; ilma ainult riigipühad."
-=======
+  "planner.calendario.aiutoRegione": "Valitud piirkonnaga tulevad ka selle kohalikud pühad; ilma ainult riigipühad.",
   "ai.schizzo.action": "Genereeri visandist",
   "ai.schizzo.subtitle": "Muudab lehele vabakäelise visandi AI-ga loodud illustratsiooniks",
   "ai.schizzo.hint": "Joonista visand lehele pliiatsi või kujunditega, siis tule siia ja genereeri: joonis saab AI-i illustratsiooniks. (Osa A: mudel pole veel valitud — Marco otsus.)",
   "ai.schizzo.genera": "Genereeri visandist",
   "ai.schizzo.stub": "Osa A: mudelit pole veel valitud — Marco otsus."
->>>>>>> pr-43
 };

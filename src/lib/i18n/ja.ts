@@ -3035,7 +3035,6 @@ export const ja: Record<TranslationKey, string> = {
   "props.vettorialeAi.done": "テキストの横にイラストを追加しました",
   "props.vettorialeAi.noText": "テキストが空です。描きたい内容を書いてください",
   "props.vettorialeAi.failed": "生成に失敗しました。もう一度お試しください",
-<<<<<<< HEAD
   "planner.calendario.titolo": "カレンダーと期間",
   "planner.calendario.desc": "言語・国・週の開始日は別々の選択です。祝日はページに実際に反映されます。",
   "planner.calendario.paese": "国",
@@ -3063,12 +3062,10 @@ export const ja: Record<TranslationKey, string> = {
   "planner.calendario.linkEventoDesc": "および日毎ページの任意ボタン。カレンダーの取り込みはしません。",
   "planner.calendario.festivitaAggiunte": "{n} 件の祝日を追加しました",
   "planner.calendario.festivitaNonDisponibili": "この選択では祝日を利用できません",
-  "planner.calendario.aiutoRegione": "地域を選ぶとその地域の祝日も追加されます。選ばない場合は全国の祝日のみです。"
-=======
+  "planner.calendario.aiutoRegione": "地域を選ぶとその地域の祝日も追加されます。選ばない場合は全国の祝日のみです。",
   "ai.schizzo.action": "スケッチから生成",
   "ai.schizzo.subtitle": "用紙上のフリーハンドのスケッチを、AI が生成したイラストに変えます",
   "ai.schizzo.hint": "ペンや図形で用紙にスケッチを描き、ここに戻って生成すると、描いたものが AI イラストになります。（パート A：モデルはまだ未選択 — Marco の判断。）",
   "ai.schizzo.genera": "スケッチから生成",
   "ai.schizzo.stub": "パートA：モデルはまだ選ばれていません — Marcoの判断。"
->>>>>>> pr-43
 };

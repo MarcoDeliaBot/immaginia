@@ -3028,7 +3028,6 @@ export const ca: Record<TranslationKey, string> = {
   "props.vettorialeAi.done": "Il·lustració afegida al costat del text",
   "props.vettorialeAi.noText": "El text és buit: escriu alguna cosa a il·lustrar",
   "props.vettorialeAi.failed": "La generació ha fallat — torna-ho a provar",
-<<<<<<< HEAD
   "planner.calendario.titolo": "Calendari i durada",
   "planner.calendario.desc": "Llengua, país i inici de setmana són tries separades. Les festivitats apareixen de debò a les pàgines.",
   "planner.calendario.paese": "País",
@@ -3056,12 +3055,10 @@ export const ca: Record<TranslationKey, string> = {
   "planner.calendario.linkEventoDesc": "i el botó opcional a les pàgines diàries. No importa cap calendari.",
   "planner.calendario.festivitaAggiunte": "{n} festivitats afegides",
   "planner.calendario.festivitaNonDisponibili": "Festivitats no disponibles per aquesta tria",
-  "planner.calendario.aiutoRegione": "Amb una regió triada entren també les seves festes regionals; sense, només les nacionals."
-=======
+  "planner.calendario.aiutoRegione": "Amb una regió triada entren també les seves festes regionals; sense, només les nacionals.",
   "ai.schizzo.action": "Genera a partir de l'esbós",
   "ai.schizzo.subtitle": "Converteix un esbós a mà alçada del full en una il·lustració generada per IA",
   "ai.schizzo.hint": "Dibuixa l'esbós al full amb el llapis o les formes, després torna aquí i genera: el dibuix es converteix en una il·lustració d'IA. (Part A: el model encara no s'ha triat — decisió de Marco.)",
   "ai.schizzo.genera": "Genera des de l'esbós",
   "ai.schizzo.stub": "Part A: el model encara no s'ha triat — decisió de Marco."
->>>>>>> pr-43
 };

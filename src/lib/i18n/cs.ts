@@ -3028,7 +3028,6 @@ export const cs: Record<TranslationKey, string> = {
   "props.vettorialeAi.done": "Ilustrace přidána vedle textu",
   "props.vettorialeAi.noText": "Text je prázdný: napište, co má být ilustrováno",
   "props.vettorialeAi.failed": "Generování se nezdařilo — zkuste to znovu",
-<<<<<<< HEAD
   "planner.calendario.titolo": "Kalendář a délka",
   "planner.calendario.desc": "Jazyk, země a začátek týdne jsou samostatné volby. Svátky se skutečně objeví na stránkách.",
   "planner.calendario.paese": "Země",
@@ -3056,12 +3055,10 @@ export const cs: Record<TranslationKey, string> = {
   "planner.calendario.linkEventoDesc": "a nepovinné tlačítko na denních stránkách. Kalendář se neimportuje.",
   "planner.calendario.festivitaAggiunte": "Přidáno svátků: {n}",
   "planner.calendario.festivitaNonDisponibili": "Pro tuto volbu nejsou svátky k dispozici",
-  "planner.calendario.aiutoRegione": "Se zvoleným regionem přijdou i jeho regionální svátky; bez něj jen státní."
-=======
+  "planner.calendario.aiutoRegione": "Se zvoleným regionem přijdou i jeho regionální svátky; bez něj jen státní.",
   "ai.schizzo.action": "Generovat z náčrtu",
   "ai.schizzo.subtitle": "Převede ruční náčrt na listu v ilustraci vytvořenou AI",
   "ai.schizzo.hint": "Nakresli náčrt na list tužkou nebo tvary, pak se sem vrať a generuj: kresba se stane ilustrací od AI. (Část A: model ještě nebyl vybrán — rozhodnutí Marca.)",
   "ai.schizzo.genera": "Generovat z náčrtu",
   "ai.schizzo.stub": "Část A: model ještě nebyl vybrán — rozhodnutí Marca."
->>>>>>> pr-43
 };

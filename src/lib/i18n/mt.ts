@@ -3028,7 +3028,6 @@ export const mt: Record<TranslationKey, string> = {
   "props.vettorialeAi.done": "L-illustrazzjoni żdiedet ħdejn it-test",
   "props.vettorialeAi.noText": "It-test vojt: kiteb xi ħaġa biex turi",
   "props.vettorialeAi.failed": "Il-ġenerazzjoni falliet — erġa' pprova",
-<<<<<<< HEAD
   "planner.calendario.titolo": "Kalendarju u tul",
   "planner.calendario.desc": "Il-lingwa, il-pajjiż u l-bidu tas-sena huma għażliet separati. Il-festivi jidhru veru fil-paġni.",
   "planner.calendario.paese": "Pajjiż",
@@ -3056,12 +3055,10 @@ export const mt: Record<TranslationKey, string> = {
   "planner.calendario.linkEventoDesc": "u l-buttuna fakultattiva fil-paġni ta' kuljum. Ma jimportax kalendarju.",
   "planner.calendario.festivitaAggiunte": "{n} festivi żdiedu",
   "planner.calendario.festivitaNonDisponibili": "Ma hemmx festivi disponibbli għal din l-għażla",
-  "planner.calendario.aiutoRegione": "Bir-reġjun magħżul jiġu wkoll il-festivi reġjonali tiegħu; bla, biss nazzjonali."
-=======
+  "planner.calendario.aiutoRegione": "Bir-reġjun magħżul jiġu wkoll il-festivi reġjonali tiegħu; bla, biss nazzjonali.",
   "ai.schizzo.action": "Ġenera mill-iskizz",
   "ai.schizzo.subtitle": "Ibbiddel skizz bl-idejn fil-wara l-kurituri f'illustrazzjoni magħmula mill-AI",
   "ai.schizzo.hint": "Iżżejjed l-iskizz fuq il-wara l-kurituri bil-lapes jew il-forom, imbagħad erġa' lura hawn u ġenera: t-tpinġija ssir illustrazzjoni mill-AI. (Parti A: il-mudell għadu mhux magħżul — deċiżjoni ta' Marco.)",
   "ai.schizzo.genera": "Ġenera mill-iskizz",
   "ai.schizzo.stub": "Parti A: il-mudell għadu mhux magħżul — deċiżjoni ta' Marco."
->>>>>>> pr-43
 };

@@ -3025,7 +3025,6 @@ export const sq: Record<TranslationKey, string> = {
   "props.vettorialeAi.done": "Ilustrimi u shtua pranë tekstit",
   "props.vettorialeAi.noText": "Teksti është bosh: shkruaj diçka për të ilustruar",
   "props.vettorialeAi.failed": "Gjenerimi dështoi — provo përsëri",
-<<<<<<< HEAD
   "planner.calendario.titolo": "Kalendari dhe kohëzgjatja",
   "planner.calendario.desc": "Gjuha, vendi dhe fillimi i javës janë zgjedhje të veçanta. Festat shfaqen vërtet në faqe.",
   "planner.calendario.paese": "Vendi",
@@ -3053,12 +3052,10 @@ export const sq: Record<TranslationKey, string> = {
   "planner.calendario.linkEventoDesc": "dhe butoni opsional në faqet e përditshme. Nuk importon kalendar.",
   "planner.calendario.festivitaAggiunte": "{n} festa u shtuan",
   "planner.calendario.festivitaNonDisponibili": "Nuk ka festa të disponueshme për këtë zgjedhje",
-  "planner.calendario.aiutoRegione": "Me një rajon të zgjedhur hyjnë edhe festat e tij rajonale; pa të vetëm kombëtaret."
-=======
+  "planner.calendario.aiutoRegione": "Me një rajon të zgjedhur hyjnë edhe festat e tij rajonale; pa të vetëm kombëtaret.",
   "ai.schizzo.action": "Gjenero nga skica",
   "ai.schizzo.subtitle": "Kthen një skicë të lirë në faqe në një ilustrim të krijuar nga AI",
   "ai.schizzo.hint": "Vizatoni skicën në faqe me laps ose forma, pastaj kthehuni këtu dhe gjeneroni: vizatimi bëhet ilustrim AI. (Pjesa A: modeli nuk është zgjedhur ende — vendimi i Marco.)",
   "ai.schizzo.genera": "Gjenero nga skica",
   "ai.schizzo.stub": "Pjesa A: modeli nuk është zgjedhur ende — vendimi i Marco."
->>>>>>> pr-43
 };

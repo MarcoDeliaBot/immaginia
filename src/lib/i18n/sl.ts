@@ -3028,7 +3028,6 @@ export const sl: Record<TranslationKey, string> = {
   "props.vettorialeAi.done": "Ilustracija dodana poleg besedila",
   "props.vettorialeAi.noText": "Besedilo je prazno: napiši, kaj naj bo ilustrirano",
   "props.vettorialeAi.failed": "Ustvarjanje ni uspelo — poskusi znova",
-<<<<<<< HEAD
   "planner.calendario.titolo": "Koledar in trajanje",
   "planner.calendario.desc": "Jezik, država in začetek tedna so ločene izbire. Prazniki res pridejo na strani.",
   "planner.calendario.paese": "Država",
@@ -3056,12 +3055,10 @@ export const sl: Record<TranslationKey, string> = {
   "planner.calendario.linkEventoDesc": "in neobvezni gumb na dnevnih straneh. Ne uvaža koledarja.",
   "planner.calendario.festivitaAggiunte": "Dodanih praznikov: {n}",
   "planner.calendario.festivitaNonDisponibili": "Za to izbiro ni praznikov",
-  "planner.calendario.aiutoRegione": "Z izbrano regijo pridejo tudi njeni regionalni prazniki; brez nje samo državni."
-=======
+  "planner.calendario.aiutoRegione": "Z izbrano regijo pridejo tudi njeni regionalni prazniki; brez nje samo državni.",
   "ai.schizzo.action": "Generiraj iz skice",
   "ai.schizzo.subtitle": "Pretvori ročno skico na listu v ilustracijo, ustvarjeno z UI",
   "ai.schizzo.hint": "Nariši skico na list s svinčnikom ali liki, nato se vrni sem in ustvari: risba postane ilustracija UI. (Del A: model še ni izbran — odločitev Marca.)",
   "ai.schizzo.genera": "Generiraj iz skice",
   "ai.schizzo.stub": "Del A: model še ni izbran — odločitev Marca."
->>>>>>> pr-43
 };

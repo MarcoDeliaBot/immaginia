@@ -3025,7 +3025,6 @@ export const ru: Record<TranslationKey, string> = {
   "props.vettorialeAi.done": "Иллюстрация добавлена рядом с текстом",
   "props.vettorialeAi.noText": "Текст пуст: напишите, что проиллюстрировать",
   "props.vettorialeAi.failed": "Не удалось сгенерировать — попробуйте снова",
-<<<<<<< HEAD
   "planner.calendario.titolo": "Календарь и длительность",
   "planner.calendario.desc": "Язык, страна и начало недели — отдельные настройки. Праздники действительно попадают на страницы.",
   "planner.calendario.paese": "Страна",
@@ -3053,12 +3052,10 @@ export const ru: Record<TranslationKey, string> = {
   "planner.calendario.linkEventoDesc": "и необязательная кнопка на дневных страницах. Календарь не импортируется.",
   "planner.calendario.festivitaAggiunte": "Добавлено праздников: {n}",
   "planner.calendario.festivitaNonDisponibili": "Праздники недоступны для этого выбора",
-  "planner.calendario.aiutoRegione": "С выбранным регионом добавляются и его региональные праздники; без него — только государственные."
-=======
+  "planner.calendario.aiutoRegione": "С выбранным регионом добавляются и его региональные праздники; без него — только государственные.",
   "ai.schizzo.action": "Сгенерировать из наброска",
   "ai.schizzo.subtitle": "Превращает набросок от руки на листе в иллюстрацию, созданную ИИ",
   "ai.schizzo.hint": "Нарисуй набросок на листе карандашом или фигурами, затем вернись сюда и сгенерируй: рисунок станет иллюстрацией ИИ. (Часть A: модель ещё не выбрана — решение за Марко.)",
   "ai.schizzo.genera": "Сгенерировать из наброска",
   "ai.schizzo.stub": "Часть A: модель ещё не выбрана — решение за Марко."
->>>>>>> pr-43
 };

@@ -3028,7 +3028,6 @@ export const nl: Record<TranslationKey, string> = {
   "props.vettorialeAi.done": "Illustratie naast de tekst toegevoegd",
   "props.vettorialeAi.noText": "De tekst is leeg: schrijf iets om te illustreren",
   "props.vettorialeAi.failed": "Generatie mislukt — probeer opnieuw",
-<<<<<<< HEAD
   "planner.calendario.titolo": "Kalender en duur",
   "planner.calendario.desc": "Taal, land en weekstart zijn aparte keuzes. Feestdagen komen echt op de pagina's.",
   "planner.calendario.paese": "Land",
@@ -3056,12 +3055,10 @@ export const nl: Record<TranslationKey, string> = {
   "planner.calendario.linkEventoDesc": "en de optionele knop op dagspagina's. Het importeert geen kalender.",
   "planner.calendario.festivitaAggiunte": "{n} feestdagen toegevoegd",
   "planner.calendario.festivitaNonDisponibili": "Geen feestdagen beschikbaar voor deze keuze",
-  "planner.calendario.aiutoRegione": "Met een gekozen regio komen ook de regionale feestdagen mee; zonder alleen de nationale."
-=======
+  "planner.calendario.aiutoRegione": "Met een gekozen regio komen ook de regionale feestdagen mee; zonder alleen de nationale.",
   "ai.schizzo.action": "Genereren vanuit schets",
   "ai.schizzo.subtitle": "Verandert een vrijhandelijke schets op het blad in een door AI gegenereerde illustratie",
   "ai.schizzo.hint": "Teken de schets op het blad met de pen of vormen, kom dan hier terug en genereer: de tekening wordt een AI-illustratie. (Deel A: het model is nog niet gekozen — Marcos beslissing.)",
   "ai.schizzo.genera": "Genereren vanuit de schets",
   "ai.schizzo.stub": "Deel A: het model is nog niet gekozen — beslissing van Marco."
->>>>>>> pr-43
 };

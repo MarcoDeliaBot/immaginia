@@ -3028,7 +3028,6 @@ export const uk: Record<TranslationKey, string> = {
   "props.vettorialeAi.done": "Ілюстрацію додано поруч із текстом",
   "props.vettorialeAi.noText": "Текст порожній: напишіть, що проілюструвати",
   "props.vettorialeAi.failed": "Генерація не вдалася — спробуйте ще раз",
-<<<<<<< HEAD
   "planner.calendario.titolo": "Календар і тривалість",
   "planner.calendario.desc": "Мова, країна й початок тижня — окремі налаштування. Свята справді потрапляють на сторінки.",
   "planner.calendario.paese": "Країна",
@@ -3056,12 +3055,10 @@ export const uk: Record<TranslationKey, string> = {
   "planner.calendario.linkEventoDesc": "і необов'язкова кнопка на щоденних сторінках. Календар не імпортується.",
   "planner.calendario.festivitaAggiunte": "Додано свят: {n}",
   "planner.calendario.festivitaNonDisponibili": "Для цього вибору немає доступних свят",
-  "planner.calendario.aiutoRegione": "З вибраним регіоном додаються і його регіональні свята; без нього — лише державні."
-=======
+  "planner.calendario.aiutoRegione": "З вибраним регіоном додаються і його регіональні свята; без нього — лише державні.",
   "ai.schizzo.action": "Генерувати з начерку",
   "ai.schizzo.subtitle": "Перетворює начерк на аркуші на ілюстрацію, створену ШІ",
   "ai.schizzo.hint": "Намалюй начерк на аркуші олівцем або фігурами, потім повернися сюди і згенеруй: малюнок стане ілюстрацією ШІ. (Частина A: модель ще не вибрана — рішення Марко.)",
   "ai.schizzo.genera": "Генерувати з начерку",
   "ai.schizzo.stub": "Частина A: модель ще не вибрана — рішення Марко."
->>>>>>> pr-43
 };

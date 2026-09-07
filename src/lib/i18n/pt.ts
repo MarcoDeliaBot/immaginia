@@ -3028,7 +3028,6 @@ export const pt: Record<TranslationKey, string> = {
   "props.vettorialeAi.done": "Ilustração adicionada junto ao texto",
   "props.vettorialeAi.noText": "O texto está vazio: escreve algo para ilustrar",
   "props.vettorialeAi.failed": "Geração falhou — tenta de novo",
-<<<<<<< HEAD
   "planner.calendario.titolo": "Calendário e duração",
   "planner.calendario.desc": "Idioma, país e início da semana são escolhas separadas. Os feriados aparecem de verdade nas páginas.",
   "planner.calendario.paese": "País",
@@ -3056,12 +3055,10 @@ export const pt: Record<TranslationKey, string> = {
   "planner.calendario.linkEventoDesc": "e o botão opcional nas páginas diárias. Não importa um calendário.",
   "planner.calendario.festivitaAggiunte": "{n} feriados adicionados",
   "planner.calendario.festivitaNonDisponibili": "Feriados indisponíveis para esta escolha",
-  "planner.calendario.aiutoRegione": "Com uma região escolhida entram também os feriados regionais; sem ela, apenas os nacionais."
-=======
+  "planner.calendario.aiutoRegione": "Com uma região escolhida entram também os feriados regionais; sem ela, apenas os nacionais.",
   "ai.schizzo.action": "Gerar a partir do esboço",
   "ai.schizzo.subtitle": "Transforma um esboço à mão livre na página numa ilustração gerada por IA",
   "ai.schizzo.hint": "Desenha o esboço na página com a caneta ou as formas, depois volta aqui e gera: o desenho torna-se uma ilustração de IA. (Parte A: o modelo ainda não foi escolhido — decisão de Marco.)",
   "ai.schizzo.genera": "Gerar a partir do esboço",
   "ai.schizzo.stub": "Parte A: o modelo ainda não foi escolhido — decisão de Marco."
->>>>>>> pr-43
 };

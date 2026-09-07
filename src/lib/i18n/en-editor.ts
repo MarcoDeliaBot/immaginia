@@ -1085,7 +1085,6 @@ export const enEditor = {
   "props.vettorialeAi.done": "Illustration added next to the text",
   "props.vettorialeAi.noText": "The text is empty: write something to illustrate",
   "props.vettorialeAi.failed": "Generation failed — try again",
-<<<<<<< HEAD
   "planner.calendario.titolo": "Calendar and duration",
   "planner.calendario.desc": "Language, country and week start are separate choices. Holidays really appear on pages.",
   "planner.calendario.paese": "Country",
@@ -1113,12 +1112,10 @@ export const enEditor = {
   "planner.calendario.linkEventoDesc": "and the optional button on daily pages. It does not import a calendar.",
   "planner.calendario.festivitaAggiunte": "{n} holidays added",
   "planner.calendario.festivitaNonDisponibili": "Holidays are unavailable for this selection",
-  "planner.calendario.aiutoRegione": "With a region chosen its regional holidays come in too; without it, national only."
-=======
+  "planner.calendario.aiutoRegione": "With a region chosen its regional holidays come in too; without it, national only.",
   "ai.schizzo.action": "Generate from sketch",
   "ai.schizzo.subtitle": "Turn a freehand sketch on the sheet into an AI-generated illustration",
   "ai.schizzo.hint": "Draw your sketch on the sheet with the pen or shapes, then come back here and generate: the drawing becomes an AI illustration. (Part A: the model has not been chosen yet — Marco's decision.)",
   "ai.schizzo.genera": "Generate from sketch",
   "ai.schizzo.stub": "Part A: the model has not been chosen yet — Marco's decision."
->>>>>>> pr-43
 } as const;

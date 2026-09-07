@@ -3028,7 +3028,6 @@ export const be: Record<TranslationKey, string> = {
   "props.vettorialeAi.done": "Ілюстрацыя дададзена побач з тэкстам",
   "props.vettorialeAi.noText": "Тэкст пусты: напішыце, што ілюстраваць",
   "props.vettorialeAi.failed": "Не ўдалося згенераваць — паспрабуйце зноў",
-<<<<<<< HEAD
   "planner.calendario.titolo": "Каляндар і працягласць",
   "planner.calendario.desc": "Мова, краіна і пачатак тыдня — асобныя выбары. Святы сапраўды трапляюць на старонкі.",
   "planner.calendario.paese": "Краіна",
@@ -3056,12 +3055,10 @@ export const be: Record<TranslationKey, string> = {
   "planner.calendario.linkEventoDesc": "і необавязковая кнопка на штодзённых старонках. Каляндар не імпартуецца.",
   "planner.calendario.festivitaAggiunte": "Дададзена святаў: {n}",
   "planner.calendario.festivitaNonDisponibili": "Святы недаступныя для гэтага выбару",
-  "planner.calendario.aiutoRegione": "З выбанай вобласцю дадаюцца і яе рэгіянальныя святы; без яе — толькі дзяржаўныя."
-=======
+  "planner.calendario.aiutoRegione": "З выбанай вобласцю дадаюцца і яе рэгіянальныя святы; без яе — толькі дзяржаўныя.",
   "ai.schizzo.action": "Стварыць з накіду",
   "ai.schizzo.subtitle": "Пераўтварае накід ад рукі на лісце ў ілюстрацыю, створаную ІА",
   "ai.schizzo.hint": "Намалюй накід на лісце алоўкам або фігурамі, потым вярнись сюды і ствары: малюнак стане ілюстрацыяй ІА. (Частка A: мадэль яшчэ не выбрана — рашэнне Марка.)",
   "ai.schizzo.genera": "Стварыць з накіду",
   "ai.schizzo.stub": "Частка A: мадэль яшчэ не выбрана — рашэнне Марка."
->>>>>>> pr-43
 };

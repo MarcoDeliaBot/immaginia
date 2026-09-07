@@ -3025,7 +3025,6 @@ export const fr: Record<TranslationKey, string> = {
   "props.vettorialeAi.done": "Illustration ajoutée à côté du texte",
   "props.vettorialeAi.noText": "Le texte est vide : écrivez quelque chose à illustrer",
   "props.vettorialeAi.failed": "Échec de la génération — réessayez",
-<<<<<<< HEAD
   "planner.calendario.titolo": "Calendrier et durée",
   "planner.calendario.desc": "Langue, pays et début de semaine sont des choix séparés. Les jours fériés apparaissent vraiment dans les pages.",
   "planner.calendario.paese": "Pays",
@@ -3053,12 +3052,10 @@ export const fr: Record<TranslationKey, string> = {
   "planner.calendario.linkEventoDesc": "et le bouton optionnel des pages quotidiennes. Cela n'importe pas un calendrier.",
   "planner.calendario.festivitaAggiunte": "{n} jours fériés ajoutés",
   "planner.calendario.festivitaNonDisponibili": "Jours fériés indisponibles pour ce choix",
-  "planner.calendario.aiutoRegione": "Avec une région choisie, ses fêtes régionales arrivent aussi ; sans, uniquement les nationales."
-=======
+  "planner.calendario.aiutoRegione": "Avec une région choisie, ses fêtes régionales arrivent aussi ; sans, uniquement les nationales.",
   "ai.schizzo.action": "Générer à partir du croquis",
   "ai.schizzo.subtitle": "Transforme un croquis à main levée en illustration générée par l'IA",
   "ai.schizzo.hint": "Dessine le croquis sur la feuille avec le crayon ou les formes, puis reviens ici et génère : le dessin devient une illustration IA. (Partie A : le modèle n'est pas encore choisi — décision de Marco.)",
   "ai.schizzo.genera": "Générer depuis le croquis",
   "ai.schizzo.stub": "Partie A : le modèle n'a pas encore été choisi — décision de Marco."
->>>>>>> pr-43
 };

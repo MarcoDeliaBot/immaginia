@@ -3028,7 +3028,6 @@ export const no: Record<TranslationKey, string> = {
   "props.vettorialeAi.done": "Illustrasjon lagt til ved siden av teksten",
   "props.vettorialeAi.noText": "Teksten er tom: skriv noe som skal illustreres",
   "props.vettorialeAi.failed": "Genereringen mislyktes — prøv igjen",
-<<<<<<< HEAD
   "planner.calendario.titolo": "Kalender og varighet",
   "planner.calendario.desc": "Språk, land og ukestart er separate valg. Helligdager kommer virkelig på sidene.",
   "planner.calendario.paese": "Land",
@@ -3056,12 +3055,10 @@ export const no: Record<TranslationKey, string> = {
   "planner.calendario.linkEventoDesc": "og den valgfrie knappen på dagsidene. Den importerer ikke en kalender.",
   "planner.calendario.festivitaAggiunte": "{n} helligdager lagt til",
   "planner.calendario.festivitaNonDisponibili": "Ingen helligdager tilgjengelige for dette valget",
-  "planner.calendario.aiutoRegione": "Med valgt region følger også regionale helligdager; uten bare de nasjonale."
-=======
+  "planner.calendario.aiutoRegione": "Med valgt region følger også regionale helligdager; uten bare de nasjonale.",
   "ai.schizzo.action": "Generer fra skisse",
   "ai.schizzo.subtitle": "Gjør en frihåndsskisse på arket til en AI-generert illustrasjon",
   "ai.schizzo.hint": "Tegn skissen på arket med pennen eller formene, kom så tilbake hit og generer: tegningen blir en AI-illustrasjon. (Del A: modellen er ikke valgt ennå — Marcos valg.)",
   "ai.schizzo.genera": "Generer fra skissen",
   "ai.schizzo.stub": "Del A: modellen er ikke valgt ennå — Marcos beslutning."
->>>>>>> pr-43
 };
