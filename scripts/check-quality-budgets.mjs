@@ -75,6 +75,9 @@ const lines = (relativePath) =>
   const dirI18n = path.join(root, "src", "lib", "i18n");
   const pezzi = readdirSync(dirI18n).filter((f) => /^en-.+\.ts$/.test(f));
   const prodotto = sourceFiles.filter((f) => !f.includes(path.join("src", "lib", "i18n")));
+  // Testi e import del prodotto sono gli stessi per tutti i dizionari.
+  // Il grafo si costruisce una volta; registratori e copertura restano distinti.
+  let grafoComune;
   for (const file of pezzi) {
     const modulo = file.replace(/\.ts$/, "");
     const testo = readFileSync(path.join(dirI18n, file), "utf8");
@@ -168,7 +171,7 @@ const lines = (relativePath) =>
     // tipo si compone in un file che a runtime non esiste **apposta**, per non
     // far tenere insieme i moduli a webpack. Qui la si legge nel verso opposto.
     const senzaTipi = (s) => s.replace(/^\s*import\s+type\s[^;]*;?$/gm, "");
-    const testi = new Map(prodotto.map((f) => [f, senzaTipi(senzaCommenti(readFileSync(f, "utf8")))]));
+    const testi = grafoComune?.testi ?? new Map(prodotto.map((f) => [f, senzaTipi(senzaCommenti(readFileSync(f, "utf8")))]));
     // ── ⚠️ GLI ARCHI SI CONFRONTANO SUI PERCORSI, NON SUI NOMI (7/8, voce 82) ─
     // La prima stesura riconosceva un import dal **nome del file**:
     // `from "…/sidebar"`. Ma di `sidebar.tsx` ce ne sono due — una nell'editor e
@@ -259,7 +262,7 @@ const lines = (relativePath) =>
         ...archiDiEsecuzione(testo),
         ...[...testo.matchAll(/import\(\s*["']([^"']+)["']/g)].map((m) => m[1]),
       ]);
-    const specificatori = new Map(
+    const specificatori = grafoComune?.specificatori ?? new Map(
       prodotto.map((f) => [f, archiDiTrigger(testi.get(f))]),
     );
     // ── ⚠️ E ANCHE IL VERSO OPPOSTO (15/8, voce 125) ────────────────────
@@ -277,11 +280,12 @@ const lines = (relativePath) =>
     // Senza questa meta' il cancello obbligava a scrivere la registrazione
     // DENTRO ogni consumatore — cioe' a duplicarla — oppure a spargere il
     // percorso del frammento in file che non c'entrano.
-    const staticiDi = new Map(
+    const staticiDi = grafoComune?.staticiDi ?? new Map(
       prodotto.map((f) => [f, archiDiEsecuzione(testi.get(f))]),
     );
-    const importatiStatici = new Map(prodotto.map((f) => [f, []]));
-    const importatori = new Map(prodotto.map((f) => [f, []]));
+    const importatiStatici = grafoComune?.importatiStatici ?? new Map(prodotto.map((f) => [f, []]));
+    const importatori = grafoComune?.importatori ?? new Map(prodotto.map((f) => [f, []]));
+    if (!grafoComune) {
     for (const [f, s] of testi) {
       for (const g of prodotto) {
         // ── ⚠️ ANCHE GLI IMPORT DIFFERITI SONO IMPORT (7/8, voce 82) ────────
@@ -305,6 +309,8 @@ const lines = (relativePath) =>
           importatiStatici.get(f).push(g);
         }
       }
+    }
+    grafoComune = { testi, specificatori, staticiDi, importatiStatici, importatori };
     }
     /**
      * Vero se da `partenza` si arriva a un registratore seguendo gli archi

@@ -25,6 +25,27 @@
 > estratta per verificare che non compaia una chiave grezza al posto del testo.
 
 
+## 7 settembre 2026 — controllo completo prima del rilascio richiesto da Marco
+
+Integrato main `0c99d8c8`, conservando footer, Note/Cronologia e interruttore
+della barra pagine. Corrette due prove: App cercava nel dizionario precedente;
+il limite richieste dipendeva da sei operazioni entro 50 ms (ora scade soltanto
+la fixture PGlite, conservando la verifica dell'upsert vero).
+
+Le pagine dev di Analisi e Serie eseguivano `notFound()` all'importazione e
+ignoravano il collaudo: guardia spostata nel rendering. Build normale: due
+risposte HTTP 404 e nessuna rejection non gestita all'avvio. `npm run check`
+intero verde (5.933 prove, 9 TODO). Staging completo avviato, ancora in corso.
+
+Il controllo dei dizionari ricostruiva il medesimo grafo per ogni frammento:
+ora lo conserva per la durata della verifica. Rapporto prima/dopo identico
+(129 righe), nuova esecuzione 24,919 s. Nessun tetto o controllo rimosso.
+
+Il collegamento DB manca anche nel file locale Linux; Vercel lo conserva
+Sensitive. Chiesto a Marco solo il percorso di una copia esistente, nessuna
+credenziale in chat. Nessuna connessione a Neon effettuata. Dettagli e stato:
+`docs/VERIFICA-PUBBLICAZIONE-7-SETTEMBRE-2026.md`.
+
 ## 7 settembre 2026 — conservazione online e integrazione delle sei novità
 
 Su richiesta di Marco sono stati salvati su GitHub il codice dei sei percorsi,

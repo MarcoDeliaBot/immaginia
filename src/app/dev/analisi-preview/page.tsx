@@ -7,8 +7,9 @@ import { notFound } from "next/navigation";
 
 import { AnalisiCondivisioniClient } from "@/app/(dashboard)/analisi-condivisioni/analisi-client";
 
-if (process.env.NODE_ENV === "production") notFound();
-
 export default function AnalisiPreviewPage() {
+  if (process.env.NODE_ENV !== "development" && process.env.NEXT_PUBLIC_E2E !== "true") {
+    notFound();
+  }
   return <AnalisiCondivisioniClient />;
 }

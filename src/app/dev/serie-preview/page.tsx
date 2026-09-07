@@ -12,10 +12,11 @@ import { notFound } from "next/navigation";
 
 import { SeriePannello } from "@/features/serie/serie-pannello";
 
-if (process.env.NODE_ENV === "production") notFound();
-
 export default function SeriePreviewPage() {
   const [aperto, setAperto] = useState(true);
+  if (process.env.NODE_ENV !== "development" && process.env.NEXT_PUBLIC_E2E !== "true") {
+    notFound();
+  }
 
   return (
     <div className="min-h-screen bg-muted p-10">

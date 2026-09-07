@@ -4,6 +4,8 @@ Questo indice collega i lavori e le idee già scritte, per ritrovarli anche senz
 
 **Prima lettura:** [consegna del 7 settembre: collegamenti, prove e stato del sito](CONSEGNA-7-SETTEMBRE-2026.md).
 
+**Aggiornamento:** [errori corretti e verifica prima della pubblicazione](VERIFICA-PUBBLICAZIONE-7-SETTEMBRE-2026.md).
+
 **Per provare subito:** [apri l'editor sull'anteprima online](https://immaginia-lx6mk5ld8-marcodeliabots-projects.vercel.app/demo)
 e premi **Percorsi guidati**, nella barra in alto prima di **File**. La
 [guida](SEI-PERCORSI-GUIDATI.md) spiega le sei funzioni con esempi e limiti.
