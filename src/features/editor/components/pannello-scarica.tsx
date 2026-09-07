@@ -17,6 +17,7 @@
 // ⚠️ Caricato con next/dynamic dalla navbar: la home dell'editor non paga
 // il pannello (arresto 3 della lettera, precedente incarico 75).
 // ─────────────────────────────────────────────────────────────────────────────
+import { inDemo } from "@/features/editor/utils/demo-blocco";
 import { useState } from "react";
 import { toast } from "sonner";
 
@@ -73,7 +74,10 @@ export const PannelloScarica = ({
   const nome = "immaginia";
   const scaricaRaster = (azione: (f?: string, o?: OpzioniRaster) => unknown) => {
     const esito = azione(nome, opzioni);
-    if (esito === false) toast.error(t("navbar.download.webp.unsupported"));
+    // In demo il `false` NON e' «il browser non sa fare WebP»: e' il divieto
+    // della voce 105, che ha gia' mostrato il suo invito a registrarsi
+    // (`downloadFile` → `bloccaInDemo`). Dirlo qui sarebbe una bugia.
+    if (esito === false && !inDemo()) toast.error(t("navbar.download.webp.unsupported"));
     onChiuso();
   };
 

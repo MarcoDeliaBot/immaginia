@@ -44,7 +44,7 @@ import {
 } from "@/features/projects/api/use-publish-design";
 
 import { ActiveTool, Editor } from "@/features/editor/types";
-import { bloccaInDemo } from "@/features/editor/utils/demo-blocco";
+import { bloccaInDemo, inDemo } from "@/features/editor/utils/demo-blocco";
 import { eProgettoDemo } from "@/lib/demo";
 import type { Uscita } from "@/features/editor/hooks/use-uscita-sicura";
 import { Logo } from "@/features/editor/components/logo";
@@ -1668,16 +1668,25 @@ export const Navbar = ({
             modal={false}
             open={exportAperto}
             onOpenChange={(aperto) => {
-              // ── ⚠️ IN DEMO IL MENU NON SI APRE NEMMENO (voce 105) ─────────
-              // Il divieto strutturale sta sotto (`downloadFile` e il ponte
-              // degli export): nessuna di queste nove voci puo' produrre un
-              // file. Ma lasciarle aprire avrebbe prodotto due bugie di
-              // interfaccia che il divieto da solo non toglie: «WebP» legge
-              // il valore di ritorno e avrebbe detto «il tuo browser non sa
-              // fare WebP» — un guasto inventato — e «PowerPoint» chiama
-              // `.then()` su quel valore, che bloccato non e' una promessa.
-              // Un clic, una risposta chiara, zero messaggi falsi.
-              if (aperto && bloccaInDemo("esporta")) return;
+              // ── IN DEMO IL PANNELLO DELLE OPZIONI SI APRE LO STESSO (7/9) ──
+              // Prima (voce 105) il menu non si apriva proprio: il visitatore
+              // vedeva il cartello «qui finisce la demo» e il pannello in
+              // stile Canva restava invisibile — Marco il 7/9 non trovava
+              // piu' la finestra delle opzioni, online. Ora il pannello e'
+              // la vetrina: si apre, si sfogliano le opzioni, e il divieto
+              // scatta a valle — sui download veri (`downloadFile` e il
+              // ponte degli export) — dove l'invito a registrarsi arriva al
+              // momento giusto. Le due bugie temute dal vecchio commento
+              // (WebP «non supportato», PowerPoint che aspetta una promessa)
+              // erano delle RIGHE del menu che chiamano i saver diretti:
+              // qui non si apre il menu, si apre il pannello — e il pannello
+              // sa di essere in demo (`inDemo()`), quindi non dice bugie.
+              if (aperto && inDemo()) {
+                setExportAperto(false);
+                setPannelloScaricaAperto(true);
+                editor?.preparaExport?.();
+                return;
+              }
               setExportAperto(aperto);
               if (aperto) editor?.preparaExport?.();
             }}
