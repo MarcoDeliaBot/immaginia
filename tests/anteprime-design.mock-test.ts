@@ -44,7 +44,10 @@ let dbGuasto: Error | null = null;
 const db = {
   execute: async (_q: unknown) => {
     if (dbGuasto) throw dbGuasto;
-    registro.push("sql:delete");
+    // il verbo vero nel registro: dall'incarico 124 il ritiro LEGGE gli id
+    // prima di cancellarli, e la prova deve vederli entrambi, in ordine.
+    const testo = JSON.stringify(_q) ?? "";
+    registro.push(/delete/i.test(testo) ? "sql:delete" : "sql:select");
     return { rows: [] };
   },
 };
@@ -81,7 +84,10 @@ test("⚠️ il ritiro, DOPO la DELETE, butta design-meta E design-og — in que
   const { ritiraPubblicazione } = (await import(RITIRO)) as Ritiro;
   const esito = await ritiraPubblicazione("p1", "u1");
   assert.equal(esito.anteprimeInvalidate, true);
+  // incarico 124: gli id si leggono PRIMA della DELETE (servono al purge
+  // dell'edge), poi la cancellazione, poi i DUE tag nell'ordine.
   assert.deepEqual(registro, [
+    "sql:select",
     "sql:delete",
     "revalidate:design-meta",
     "revalidate:design-og",
@@ -97,7 +103,7 @@ test("⚠️ il guasto dell'invalidazione NON nega un ritiro riuscito", async ()
     const esito = await ritiraPubblicazione("p1", "u1");
     // la riga è sparita e si dice: nessuna eccezione risale al chiamante
     assert.equal(esito.anteprimeInvalidate, false);
-    assert.deepEqual(registro, ["sql:delete"]);
+    assert.deepEqual(registro, ["sql:select", "sql:delete"]);
     // il guasto si dice, una volta: le sue conseguenze durano fino alla scadenza
     assert.equal(zitto.mock.callCount(), 1);
   } finally {
