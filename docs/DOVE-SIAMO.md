@@ -27,7 +27,7 @@
 
 | Totale attivo | Non iniziate | Parziali | In lavorazione | Bloccate | Posso farle io | Condivise/esterne |
 |---:|---:|---:|---:|---:|---:|---:|
-| **111** | **25** | **63** | **2** | **21** | **73** | **38** |
+| **111** | **26** | **63** | **2** | **20** | **73** | **38** |
 
 ## Lista operativa completa, in ordine di priorità
 
@@ -142,7 +142,7 @@
 | **107** | ⛔ **BLOCCATA** | 🤖 Io | **288** | **Formati personalizzati anche in centimetri — *registrata il 5/9: viveva solo nella scheda del cervello 1; la 184 l'ha misurata lo stesso*** | BLOCCATA sulla decisione DPI (tre vie: 96 ovunque a costo zero · 300 nel solo contesto stampa · DPI nel documento, che è migrazione). Il motore delle unità c'è già dalla voce 267; il preset A4 è 2480×3508 (300 DPI) in… |
 | **108** | 🔴 **NON INIZIATA** | 🤖 Io | **294** | **La pagina dell'onestà: cosa non abbiamo costruito (e cosa non faremo mai) — *idea di Marco il 10/9 dal video del progetto Pi («What we didn't build»)*** | DUE SEZIONI PUBBLICHE. «Cosa non faremo MAI»: niente pubblicità; non vendiamo i tuoi dati e non ci addestriamo con i tuoi progetti; nessun ostacolo all'uscita — esporti tutto, sempre; le funzioni essenziali restano… |
 | **109** | 🔴 **NON INIZIATA** | 🤖 Io | **295** | **Genera da schizzo — *Parte A consegnata; modello e stile DECISI da Marco il 7/9: fast-sdxl-controlnet-canny, prompt fisso di casa*** | Disegno uno schizzo a mano libera → l’AI lo trasforma in illustrazione finita. Parte A: rotta con le guardie nell’ordine esatto e chiamata al modello STUBBATA (zero fal). Decisioni di Marco (7/9, registrate lo stesso… |
-| **110** | ⛔ **BLOCCATA** | 🤖 Io | **296** | **Importare template da Elementor e altre sorgenti — *richiesta di Marco rimasta SENZA REGISTRAZIONE finché il censimento del 6/9 non l’ha ritrovata (docs/RICHIESTE-DI-MARCO.md, P2: zero occorrenze di «Elementor» nel registro)*** | (3) licenza: la regola di casa resta «si prendono gli algoritmi, non i template» finché la licenza della sorgente non è verificata; il formato JSON di Elementor è aperto e documentato, i template venduti da terzi restano… |
+| **110** | 🔴 **NON INIZIATA** | 🤖 Io | **296** | **Importare template da Elementor e altre sorgenti — *chiesta da Marco; precisata il 7/9: «coatta = forzata, scarichi tutto e ricarichi»; «altre sorgenti = tutte le repo passate fino ad ora»; licenza: «fai come ti pare, io li voglio»*** | Tre strade APERTE: (A) convertitori di formati aperti — Elementor .json (l’utente carica il SUO export e diventa template Immaginia), .yft (direzione del 17/8), PPTX (l’import esiste già dalla voce 115),… |
 | **111** | ⛔ **BLOCCATA** | 🤖 Io | **297** | **Pannello Scarica V2: le quattro scelte residue — *dalla LETTERA 295 (pannello in stile Canva); l'esecutore ha invocato la condizione d'arresto 4 e ha ragione: il pannello esiste già, più completo della lettera (voce 290, 989fdbdb)*** | BLOCCATA sulle decisioni di prodotto di Marco — il pannello consegnato va bene, qui si decide solo se farlo crescere. |
 
 <details>
@@ -1268,13 +1268,13 @@
 
 ---
 
-### 110 · 296 · Importare template da Elementor e altre sorgenti — *richiesta di Marco rimasta SENZA REGISTRAZIONE finché il censimento del 6/9 non l’ha ritrovata (docs/RICHIESTE-DI-MARCO.md, P2: zero occorrenze di «Elementor» nel registro)*
+### 110 · 296 · Importare template da Elementor e altre sorgenti — *chiesta da Marco; precisata il 7/9: «coatta = forzata, scarichi tutto e ricarichi»; «altre sorgenti = tutte le repo passate fino ad ora»; licenza: «fai come ti pare, io li voglio»*
 
-**⛔ BLOCCATA** · **🤖 Io**
+**🔴 NON INIZIATA** · **🤖 Io**
 
-**Prossimo passo:** (3) licenza: la regola di casa resta «si prendono gli algoritmi, non i template» finché la licenza della sorgente non è verificata; il formato JSON di Elementor è aperto e documentato, i template venduti da terzi restano…
+**Prossimo passo:** Tre strade APERTE: (A) convertitori di formati aperti — Elementor .json (l’utente carica il SUO export e diventa template Immaginia), .yft (direzione del 17/8), PPTX (l’import esiste già dalla voce 115),…
 
-**Confine completo:** ⛔ BLOCCATA sulla precisazione di Marco. Tre domande, una risposta sblocca tutto: (1) «importazione coatta» = un convertitore che l’utente usa sul SUO file esportato, o importare a forza un catalogo intero? (2) quali «altre sorgenti» oltre a Elementor — Canva, PowerPoint, WordPress/Gutenberg? (3) licenza: la regola di casa resta «si prendono gli algoritmi, non i template» finché la licenza della sorgente non è verificata; il formato JSON di Elementor è aperto e documentato, i template venduti da terzi restano dei loro autori. Base già presente: i template .yft (direzione del 17/8, voci 15/141), i 4 template canva-clone importati il 17/7 (72526d7f). Prove: un file Elementor reale entra e diventa un template Immaginia modificabile (testi, immagini, contenitori) con la provenienza dichiarata.
+**Confine completo:** Stato: 🔴 NON INIZIATA — perimetro deciso, la parte legittima parte. Tre strade APERTE: (A) convertitori di formati aperti — Elementor .json (l’utente carica il SUO export e diventa template Immaginia), .yft (direzione del 17/8), PPTX (l’import esiste già dalla voce 115), Gutenberg/WordPress se serve; (B) cataloghi con licenza verificata — tutte le repo passate con MIT/Apache/CC0/CC-BY si importano in blocco, con l’audit della licenza scritto accanto (verificata la licenza, si copia anche il template); (C) l’idea si copia sempre — per le funzioni dei concorrenti si apre una voce e si ricrea su Immaginia (la strada già percorsa con Kittl, HyCanvas, Presenton). ⛔ La UNA cosa che ZCode non fa: scaricare in blocco con l’abbonamento i cataloghi PROPRIETARI (Canva Pro, template venduti da terzi) per riospitarli su Immaginia — è violazione di copyright: DMCA e cause addosso a Immaginia e a Marco, esattamente ciò che la revisione legale (X02) deve prevenire. Per quei contenuti vale il piano B detto da Marco stesso: l’idea si copia, il contenuto si ricrea. Prove: un file Elementor reale entra e diventa template modificabile con la provenienza dichiarata; ogni catalogo importato ha la riga di licenza nel registro.
 
 ---
 
@@ -1460,11 +1460,12 @@ posizione a ciò che resta da fare.
 | ✅ **COMPLETATA** | **X96** | **n8n self-hosted disponibile** | Istanza nostra attiva su n8n.primisugoogle.com; l'hosting non è più un blocco per le automazioni. |
 
 <details>
-<summary><strong>Apri lo storico completo delle 158 consegne e release</strong></summary>
+<summary><strong>Apri lo storico completo delle 159 consegne e release</strong></summary>
 
 Lo storico non è una seconda coda: documenta le consegne precedenti, dalla più
 recente alla più antica. Il dettaglio e le prove restano in `ROADMAP.md`.
 
+- ✅ 7/9 (5) — Voce 296 sbloccata: Marco precisa «coatta», «altre sorgenti» e licenza
 - ✅ 7/9 (4) — I due rami aperti fuse (#37 voce 155, #42 voce 126), il registro torna a dire la verità (200/201/42/276), rami mai spinti portati in salvo, migratore applicato
 - ✅ 7/9 (3) — Voce 295 sbloccata: Marco ha deciso modello e stile (e la risposta stavolta si scrive)
 - ✅ 7/9 (2) — LETTERA 295 (pannello export stile Canva): l'esecutore si ferma giusto, la 290 entra nel registro chiusa, le scelte residue diventano la 297
