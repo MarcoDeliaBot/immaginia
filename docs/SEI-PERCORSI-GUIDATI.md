@@ -1,14 +1,16 @@
 # Sei percorsi per lavorare con Immaginia
 
-**6 settembre 2026 · implementazione locale, non ancora pubblicata.**
+**Aggiornamento del 7 settembre 2026:** codice e guida sono salvati su GitHub;
+il lavoro è disponibile su Vercel come anteprima. Lo stato aggiornato e i
+collegamenti verificati sono nell'[indice unico](INDICE-MARCO.md).
+La disponibilità sull'anteprima non attesta il rilascio su www.immaginia.com.
 
 Marco ha chiesto tutte e sei le novità, partendo da aggiornamento delle campagne e approvazione del cliente. Questo documento descrive ciò che è stato costruito e i limiti della prima consegna. Non dichiara attivi collegamenti a negozi o piattaforme pubblicitarie che non sono stati realizzati.
 
 **Dove sono i comandi:** nell'editor il pulsante **Percorsi guidati** ha il nome
 scritto per esteso, nella barra in alto subito prima di **File**. Apre foto,
 annunci e presentazioni. Le campagne si aprono invece da **In blocco** nella
-barra laterale. Nella pagina di collaudo, la prova 1 parte da **Carica il foglio
-iniziale** nella colonna delle istruzioni: non richiede Percorsi guidati.
+barra laterale.
 
 ## 1. Aggiornare una campagna senza ricominciare
 
@@ -17,6 +19,9 @@ Esempio: hai preparato le offerte di un negozio. Cambiano due prezzi. Carichi il
 Nel pannello di creazione in serie carica un CSV. Sotto gli strumenti già presenti compare **Campagne che puoi aggiornare**. Nel disegno usa segnaposto come `{{nome}}` e `{{prezzo}}`. Scegli una colonna con un identificativo stabile, per esempio `id`, quindi **Crea pagine collegate**. Il modello originale rimane disponibile.
 
 CSV iniziale:
+
+Puoi anche scaricare il [file iniziale](esempi-sei-percorsi/campagna-iniziale.csv)
+e il [file aggiornato](esempi-sei-percorsi/campagna-aggiornata.csv) dal repository.
 
 ```csv
 id,nome,prezzo
@@ -88,6 +93,8 @@ Dopo l'accesso compare il riquadro con **Salva il progetto di prova nel mio acco
 
 Le prove automatiche usano progetti sintetici. Quelle delle rotte usano PostgreSQL locale tramite PGlite; nel browser le API sono sostituite con risposte di prova. Nessuna query o migrazione è stata eseguita su Neon e nessun progetto reale è stato modificato durante il collaudo.
 
-Il dettaglio dei controlli, del ramo e delle eventuali limitazioni residue è in `RICEVUTA-SEI-PERCORSI.md`. La compilazione locale non equivale alla disponibilità su immaginia.com.
+Il dettaglio dei controlli, del ramo e delle eventuali limitazioni residue è nella
+[ricevuta](RICEVUTA-SEI-PERCORSI.md). La compilazione locale non equivale alla
+disponibilità su immaginia.com.
 
 I testi nuovi sono tradotti in inglese, italiano, spagnolo, francese, tedesco, portoghese e olandese. Gli altri dizionari usano un ripiego inglese esplicito, come consentito da CLAUDE.md. Le eccezioni sono elencate per chiave e lingua, senza disattivare i controlli sulle traduzioni.

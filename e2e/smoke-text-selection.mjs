@@ -36,7 +36,10 @@ const giri = async () => { const fine = letture + 4; await attendi(() => letture
 const remoto = (campo, valore) => registro.push({ id: `remoto_${++seq}`, autore: "u2", clock: 1000 + seq, oggetto: `p::p1::${TESTO}`, campo, valore, seq });
 const salvato = () => JSON.parse(JSON.parse(progetto.json).pages.find((p) => p.id === "p1").json).objects.find((o) => o.objectId === TESTO);
 
-await page.addInitScript(() => { window.__SONDAGGIO_MS__ = 250; });
+await page.addInitScript(() => {
+  localStorage.setItem("immaginia.lang", "it");
+  window.__SONDAGGIO_MS__ = 250;
+});
 await page.route("**/api/**", async (route) => {
   const req = route.request();
   const url = new URL(req.url());

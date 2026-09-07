@@ -42,7 +42,10 @@ const trovaNelSalvato = (input) => {
   return null;
 };
 
-await page.addInitScript((passo) => { window.__SONDAGGIO_MS__ = passo; }, PASSO);
+await page.addInitScript((passo) => {
+  localStorage.setItem("immaginia.lang", "it");
+  window.__SONDAGGIO_MS__ = passo;
+}, PASSO);
 await page.route("**/api/**", async (route) => {
   const request = route.request();
   const url = new URL(request.url());

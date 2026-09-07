@@ -1,6 +1,10 @@
 # Ricevuta — sei percorsi guidati
 
-**6 settembre 2026. Stato: consegna locale per revisione, non pubblicata.**
+**Aggiornamento del 7 settembre:** codice e documenti salvati su GitHub,
+anteprima Vercel Ready. Leggere la [ricevuta aggiornata](CONSEGNA-7-SETTEMBRE-2026.md)
+per i collaudi Linux, il collegamento online e il blocco del rilascio su www.
+
+Le misure seguenti documentano la consegna originaria del **6 settembre 2026**.
 
 Richiesta di Marco: «Tutte e sei, iniziando dalle prime due». Ramo:
 `codex/six-product-workflows`, base `7f2705cd`. Il commit che contiene questa
@@ -124,5 +128,5 @@ Le smoke `smoke-campaign-updates`, `smoke-review-receipts` e
 la smoke usa `AUTH_SECRET=local-six-workflows-test-only`: quel valore appartiene
 soltanto al banco locale. Le prove non vanno indirizzate alla produzione.
 
-**Non eseguito:** fusione su main, invio a Vercel, prova su utenti reali,
+**Non eseguito il 6 settembre:** fusione su main, invio a Vercel, prova su utenti reali,
 attivazione di connettori Shopify/Meta/Google o nuova generazione AI commerciale.

@@ -214,6 +214,14 @@ const PAGINE = {
   // come i cinquanta sopra, e si vedono su /demo allo stesso modo.
   spell: ["/demo"],
   media: ["/demo"],
+  campaign: ["/demo"],
+  workflow: ["/demo", "/review/i18n-local-review"],
+  scarica: ["/demo"],
+  // I messaggi di esito appartengono alla traduzione delle immagini nell'AI.
+  traduci: ["/demo"],
+  billing: ["/dev/dashboard-preview"],
+  review: ["/review/i18n-local-review"],
+  ospite: ["/review/i18n-local-review/modifica"],
 };
 
 const dirI18n = path.join(process.cwd(), "src", "lib", "i18n");
@@ -239,13 +247,35 @@ for (const g of gruppi) {
 const browser = await chromium.launch(launchOptions);
 const ctx = await browser.newContext({ locale: "en-US" });
 
+// Queste porte richiedono dati: il contratto viene simulato solo per il gettone
+// della prova. Nessuna richiesta di revisione raggiunge un database remoto.
+const progettoI18n = {
+  id: "i18n-local", name: "Local translation check", json: "", width: 900,
+  height: 900, thumbnailUrl: null, userId: "local", updatedAt: "2026-09-07T00:00:00Z",
+};
+await ctx.route("**/api/collaboration/review/i18n-local-review**", (route) => {
+  const guest = new URL(route.request().url()).pathname.endsWith("/progetto");
+  return route.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify(
+    guest ? { data: progettoI18n } : {
+      project: progettoI18n, role: "approver", expiresAt: "2030-01-01T00:00:00Z",
+      comments: [], versions: [], review: { status: "in_review", revision: "a".repeat(64), receipts: [] },
+    },
+  ) });
+});
+await ctx.route("**/api/subscriptions/current**", (route) => route.fulfill({
+  status: 200, contentType: "application/json",
+  body: JSON.stringify({ data: { active: true, stato: "in-ritardo", puoAprire: true, puoCreare: true } }),
+}));
+
 // VOCE 243: il gruppo «frame» si vede nell'editor della demo, ma SOLO con il
 // pannello Cornici aperto (nella rail di default è spento). Con il pannello
 // acceso la pagina mostra i suggerimenti del gruppo, e il pittogramma con i
 // suoi testi è disegnato nella cornice vuota.
 await ctx.addInitScript(() => {
   try {
-    localStorage.setItem("imm-rail-prefs", JSON.stringify({ frames: true }));
+    localStorage.setItem("immaginia.lang", "en");
+    localStorage.setItem("immaginia.onboarding.v1", "1");
+    localStorage.setItem("imm-rail-prefs", JSON.stringify({ frames: true, bulk: true }));
   } catch {}
 });
 
@@ -283,6 +313,30 @@ for (const [gruppo, pagine] of Object.entries(PAGINE)) {
         .catch(() => {});
       await page.waitForTimeout(1200);
       testo = await page.evaluate(() => document.body.innerText);
+      if (url === "/demo") {
+        await page.getByRole("button", { name: "Guided workflows", exact: true }).click();
+        const dialog = page.getByRole("dialog", { name: "Guided workflows", exact: true });
+        await dialog.waitFor();
+        testo += "\n" + await dialog.innerText();
+        await dialog.getByRole("button", { name: "Close", exact: true }).click();
+        await page.getByTestId("sidebar-bulk").click();
+        await page.getByTestId("bulk-file").setInputFiles({
+          name: "i18n.csv", mimeType: "text/csv", buffer: Buffer.from("id,name,price\nA,Example,9"),
+        });
+        await page.getByText("Campaigns you can update", { exact: true }).waitFor();
+        testo += "\n" + await page.locator("body").innerText();
+        await page.getByRole("button", { name: "Export", exact: true }).click();
+        await page.getByTestId("pannello-scarica").waitFor();
+        testo += "\n" + await page.getByTestId("pannello-scarica").innerText();
+      }
+      if (url === "/review/i18n-local-review") {
+        await page.getByTestId("review-name").waitFor();
+        testo = await page.locator("body").innerText();
+      }
+      if (url === "/review/i18n-local-review/modifica") {
+        await page.getByTestId("ospite-nome").waitFor();
+        testo = await page.locator("body").innerText();
+      }
     } catch (e) {
       check(false, `${url} si apre (${String(e).split("\n")[0]})`);
       await page.close();
