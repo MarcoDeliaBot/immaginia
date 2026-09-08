@@ -305,3 +305,50 @@ Si registra la cura verificata e si rilancia il pubblicatore completo.
 La ricevuta definitiva richiede ancora DEPLOY_OK, revision online uguale
 al commit spinto e screenshot della demo; nessuna voce prodotto viene
 chiusa per anticipare questa prova.
+
+
+### 8 settembre, sera — P6: staging verde, pubblicazione fermata dal registro DB
+
+La strada resta B: PR 44 gia integrata, nessuna nuova fusione della PR.
+La corsa 20260908T195852+0200-a8487806-emergency si e fermata nel build
+con uscita 139; il log non dimostra un OOM. Dopo il controllo della macchina
+e delle porte libere e stato ripetuto il pubblicatore, come da paragrafo 4.
+
+La corsa 20260908T200906+0200-a8487806-emergency ha superato tutti i
+controlli iniziali, build:tetto, 31/31 gruppi browser e backup. Landing
+15/15 con 11/11 immagini, cursore 24/24 (massimo 0,878px), review e foto
+50/50 al primo tentativo. Un solo retry in test-command-layer: la
+diagnostica separata ha riprodotto la finestra in cui gli oggetti esistono
+ma canUndo e ancora falso. La prova ora attende il segnale reale di Annulla
+e poi Ripeti prima di controllare lo stato. Risultato 22/22; controprova
+con Annulla reso inerte correttamente rossa. Nessuna soglia allargata.
+
+Il passo finale DB e uscito con codice 2, prima del push: nel canonico
+mancava la sola riga DATABASE_URL e Podman non eredita quella esportata
+dalla shell. Recuperata la riga gia autorizzata dal worktree, conservando
+le altre variabili e i permessi 600. Il pubblicatore versionato ora usa
+node --env-file-if-exists=.env.local per entrambi i passi del migratore.
+Regressione senza rete con credenziale inventata: test:local-publish
+18/18, verifica sia secco sia applica e nessun segreto nel log.
+
+Il secco reale raggiunge produzione e si ferma correttamente con codice
+4: database popolato senza registro migrazioni. Sola lettura, ZERO
+scritture e nessuna riga applicativa letta. Catalogo: 96 tabelle, 753
+colonne, 747 vincoli, 217 indici. Endpoint locale e LIVE corrispondono
+togliendo solo -pooler; non e un database diverso. La fotografia non
+dimostra l'ordine storico delle migrazioni. I migliori profili hanno
+quattro differenze limitate ai nomi di un vincolo UNIQUE e del suo indice,
+ma nessun profilo ha zero differenze: il controllo non viene aggirato.
+
+Diagnosi e piano separato: docs/migratore-194/DIAGNOSI-PUBBLICAZIONE-8-9.md.
+La regola esplicita in PROMPT-PASSAGGIO-PUBBLICAZIONE-7-SETTEMBRE-2026.md
+paragrafo 5 esclude l'adozione di un DB popolato senza registro dal solo
+mandato di pubblicazione. Nessun DDL eseguito, nessuna ricevuta storica
+inventata. P6 rimane IN CORSO in attesa della decisione sull'incarico 194;
+nessuna voce prodotto chiusa e nessun testo pubblico di chiusura aggiunto.
+
+Non c'e DEPLOY_OK delle nostre cure. LIVE resta da ricontrollare: l'ultima
+revision osservata e fe5d54704ad8, arrivata da una pubblicazione esterna.
+I log completi delle tre corse rimangono nello stato canonico runs/.
+Prima di una futura nuova corsa completa, risolvere il blocco 194 con un
+percorso approvato e verificato; poi ricevere revision e screenshot ONLINE.

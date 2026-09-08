@@ -442,3 +442,38 @@ test('la conferma storta si mostra troncata a 40 caratteri e senza non stampabil
   );
   assert.doesNotMatch(await readFile(f.events, 'utf8'), /push/, 'nessun push doveva partire');
 });
+
+
+test('database dal file montato: secco e applica funzionano anche senza env ereditata', async (t) => {
+  const f = await fixture({ ahead: 1, conferma: 'PUBBLICA MAIN\nneondb\n' });
+  t.after(() => rm(f.root, { recursive: true, force: true }));
+  const repo = path.join(f.root, 'repo');
+  await mkdir(path.join(repo, 'scripts'));
+  // Solo una credenziale inventata: questa prova non apre connessioni.
+  const fakeUrl = 'postgresql://utente-prova:segreto-finto@db.example.test/neondb';
+  await writeFile(path.join(repo, '.env.local'), `DATABASE_URL="${fakeUrl}"\n`, { mode: 0o600 });
+  await writeFile(path.join(repo, 'scripts', 'migra-db.mjs'), String.raw`
+import { appendFileSync } from 'node:fs';
+const args = process.argv.slice(2);
+const mode = args.includes('--secco') ? 'secco' : 'applica';
+const valid = process.env.DATABASE_URL === ${JSON.stringify(fakeUrl)}
+  && args.includes('--produzione') && args[args.indexOf('--conferma') + 1] === 'neondb';
+appendFileSync(process.env.FAKE_EVENTS, 'db-' + mode + (valid ? '-valido' : '-rifiutato') + '\n');
+process.exitCode = valid ? (mode === 'secco' ? 3 : 0) : 2;
+`);
+  // Come Podman: il processo Node non riceve DATABASE_URL dal chiamante.
+  // Il normale check resta finto; il passo DB esegue davvero Node e i suoi flag.
+  await executable(path.join(f.root, 'run'), `#!/usr/bin/env bash
+set -Eeuo pipefail
+printf 'run\n' >> "$FAKE_EVENTS"
+if [[ "$1" == node ]]; then
+  unset DATABASE_URL
+  exec "$@"
+fi
+`);
+  const result = f.run('emergency');
+  assert.equal(result.status, 0, result.stderr + result.stdout);
+  const events = await readFile(f.events, 'utf8');
+  assert.match(events, /db-secco-valido\nrun\ndb-applica-valido\npush abc1234:main/);
+  assert.doesNotMatch(result.stdout + result.stderr, /segreto-finto|postgresql:\/\//);
+});
