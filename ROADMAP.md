@@ -15,7 +15,7 @@
 
 | Voce | Agente | Presa il | Note |
 |---|---|---|---|
-| **182 — ripresa pubblicazione P6** | Codex, con due assistenti coordinati | 8/9 | **PRESA — CURE VERIFICATE.** PR 44 gia fusa e ora online in fe5d54704 (pubblicazione esterna alla ripresa). Corretti aggancio cursore/font, quattro foto mancanti e configurazione immagini locale; build:tetto e tetti verdi, cursore 5 giri x 24/24, foto 50/50, home 15/15 e pagine 77/77. Integrazione e giro completo pubblica-con-db.sh prima della ricevuta delle cure. |
+| **182 — ripresa pubblicazione P6** | Codex, con due assistenti coordinati | 8/9 | **PRESA — CURE VERIFICATE.** PR 44 gia fusa e ora online in fe5d54704 (pubblicazione esterna alla ripresa). Corretti aggancio cursore/font, quattro foto mancanti e configurazione immagini locale; build:tetto e tetti verdi, cursore 5 giri x 24/24, foto 50/50, home 15/15 e pagine 77/77. Prima corsa completa: 30/31 gruppi verdi; ultimo rosso review268 diagnosticato nel browser (due articoli annidati), selettore corretto senza saltare controlli. Nuovo giro completo pubblica-con-db.sh prima della ricevuta delle cure. |
 | **235** | ZCode | 28/8 | **PRESA.** Analisi delle condivisioni: pagina per progetto con totali/uniche/serie/CSV, cancello Pro lato server, migrazione per le visite uniche. |
 | **234** | — | 28/8 | ⚠️ NON PRESA (è la più delicata: apre la scrittura pubblica — serve un collaudo dedicato a due sessioni). |
 | **233** | ZCode | 28/8 | **PRESA.** Link personalizzato: l'utente Pro sceglie il codice, regole server (alfabeto, riservate, unicità, cancello abbonamento verificato lato server). |

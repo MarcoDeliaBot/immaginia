@@ -277,3 +277,31 @@ riscrittura necessaria. Le cure di questa ripresa attendono il proprio giro
 completo di pubblicazione: la ricevuta precedente non prova queste cure.
 
 Banco con endpoint riparato: landing strict **15/15**, miniature **11/11** davvero decodificate, pages44 **77/77**, nessun evento non spiegato; eliminato il salto per storage non configurato. Prove senza retry. Si integra e si lancia il pubblicatore completo; la 258 resta aperta per le candidate residue, la coda 299/300 non viene chiusa impropriamente.
+
+
+### 8 settembre, ore 19:58 — ultimo rosso della corsa completa
+
+Corsa 20260908T191954+0200-bfe544b7-emergency: controlli iniziali verdi,
+staging 30 gruppi verdi su 31. Unico rosso definitivo: review268. La
+diagnostica su browser, dopo lo spegnimento del semaforo e su porta libera,
+ha confermato una strict-mode violation: il selettore trovava DUE article,
+perche il commento radice contiene anche la risposta. La risposta era
+visibile nello screenshot; il suo paragrafo era uno solo. Il test ora cerca
+quel paragrafo diretto e conserva il vero errore nel log. Restano tutte le
+verifiche a due sessioni, compreso il collegamento parentCommentId.
+
+Nella corsa fallita il cursore ha passato 24/24 al primo tentativo, con
+scarto massimo 0,878px sotto la soglia 1px; pages44 verde. La landing ha
+richiesto il retry previsto: prima sei HTTP 503 dal contatore di lettura
+SQL (5/11 immagini), poi 15/15 controlli e 11/11 immagini. La causa SQL
+precisa non e conservata nel log, quindi non si attribuisce al carico.
+Tre processi di coverage terminati con SIGSEGV sono stati recuperati dalla
+guardia prevista: 39/39 controlli in serie. Le due righe sui 42 secondi
+sono errori INTENZIONALI del banco-tempi, che termina 5/5 verde: il parser
+del report le attribuisce impropriamente alla landing. Log completo e
+report restano in /home/immaginia/.local/state/immaginia/runs/.
+
+Si registra la cura verificata e si rilancia il pubblicatore completo.
+La ricevuta definitiva richiede ancora DEPLOY_OK, revision online uguale
+al commit spinto e screenshot della demo; nessuna voce prodotto viene
+chiusa per anticipare questa prova.
