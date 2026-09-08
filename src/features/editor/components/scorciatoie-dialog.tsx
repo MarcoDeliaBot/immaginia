@@ -25,7 +25,7 @@ import {
 
 export const EVENTO_SCORCIATOIE = "immaginia:scorciatoie";
 
-type Fonte = "hotkeys" | "editor";
+type Fonte = "hotkeys" | "editor" | "help";
 
 export interface RigaScorciatoia {
   /** I tasti, con i nomi parlanti: «Ctrl» diventa «⌘» su Mac al render. */
@@ -40,7 +40,7 @@ export const SEZIONI: { titolo: TranslationKey; righe: RigaScorciatoia[] }[] = [
   {
     titolo: "scorciatoie.sezioneComandi",
     righe: [
-      { tasti: "?", chiave: "scorciatoie.apri", fonte: "hotkeys" },
+      { tasti: "?", chiave: "scorciatoie.apri", fonte: "help" },
       { tasti: "Ctrl+Z", chiave: "scorciatoie.annulla", fonte: "hotkeys" },
       { tasti: "Ctrl+Shift+Z", chiave: "scorciatoie.ripeti", fonte: "hotkeys" },
       { tasti: "Ctrl+C", chiave: "scorciatoie.copia", fonte: "hotkeys" },

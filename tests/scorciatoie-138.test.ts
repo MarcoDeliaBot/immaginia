@@ -18,10 +18,11 @@ const FILE = (rel: string) => readFileSync(join(process.cwd(), rel), "utf8");
 const HOTKEYS = FILE("src/features/editor/hooks/use-hotkeys.ts");
 const EDITOR = FILE("src/features/editor/components/editor.tsx");
 const FOOTER = FILE("src/features/editor/components/footer.tsx");
+const HELP = FILE("src/features/editor/help/shortcuts-help.tsx");
 
 // Per ogni chiave d'effetto: la stringa che DEVE stare nella sorgente dichiarata.
 const AGGANCI: Record<string, { tasti: string; fonte: string; prova: string }> = {
-  "scorciatoie.apri": { tasti: "?", fonte: "hotkeys", prova: 'event.key === "?"' },
+  "scorciatoie.apri": { tasti: "?", fonte: "help", prova: 'e.key === "?"' },
   "scorciatoie.annulla": { tasti: "Ctrl+Z", fonte: "hotkeys", prova: 'event.key.toLowerCase() === "z"' },
   "scorciatoie.ripeti": { tasti: "Ctrl+Shift+Z", fonte: "hotkeys", prova: 'event.key === "y"' },
   "scorciatoie.copia": { tasti: "Ctrl+C", fonte: "hotkeys", prova: 'event.key === "c"' },
@@ -63,7 +64,12 @@ it("ogni riga della scheda ha un riscontro letterale nel codice", () => {
       aggancio.tasti,
       `la scheda scrive «${riga.tasti}» per ${riga.chiave}, ma il codice fa «${aggancio.tasti}»: la combinazione non esiste`,
     );
-    const sorgente = aggancio.fonte === "hotkeys" ? HOTKEYS : EDITOR;
+    const sorgente =
+      aggancio.fonte === "hotkeys"
+        ? HOTKEYS
+        : aggancio.fonte === "help"
+          ? HELP
+          : EDITOR;
     assert.ok(
       sorgente.includes(aggancio.prova),
       `la scorciatoia «${riga.chiave}» (${riga.tasti}) non ha più riscontro in ${aggancio.fonte}: la scheda mente e va tolta`,
@@ -83,12 +89,11 @@ it("ogni scorciatoia del codice coperta dagli agganci è in scheda (nessuna dime
   }
 });
 
-it("il canale del «?» è unico: use-hotkeys emette, footer e dialogo ascoltano lo stesso evento", () => {
-  assert.ok(HOTKEYS.includes(`new Event("${EVENTO_SCORCIATOIE}")`), "use-hotkeys non emette l'evento della scheda");
-  assert.ok(FOOTER.includes(`"${EVENTO_SCORCIATOIE}"`), "il footer non ascolta l'evento");
-  // il guard isInput viene PRIMA del ramo «?»: in un campo di testo il ? si scrive
-  const idxInput = HOTKEYS.indexOf("if (isInput) return;");
-  const idxQ = HOTKEYS.indexOf('event.key === "?"');
-  assert.ok(idxInput > -1 && idxQ > idxInput, "il «?» deve stare dopo il guard dei campi di testo");
+it("il tasto ? ha UN padrone solo: ShortcutsHelp apre il pannello, use-hotkeys non emette più il vecchio canale", () => {
+  // dall'8/9 il doppio canale apriva DUE pannelli sovrapposti e l'X del
+  // primo diventava incliccabile (la prova e2e shortcuts lo ha acchiappato).
+  assert.ok(!HOTKEYS.includes(`new Event("${EVENTO_SCORCIATOIE}")`), "use-hotkeys emette ancora il vecchio canale sul tasto ?: il ? apre due pannelli");
+  assert.ok(HELP.includes('e.key === "?"'), "ShortcutsHelp non ascolta più il tasto ?");
+  assert.ok(FOOTER.includes(`"${EVENTO_SCORCIATOIE}"`), "il footer non ascolta l'evento (menu e palette)");
   assert.ok(FOOTER.includes("ScorciatoieDialog"), "il footer non monta la scheda");
 });
