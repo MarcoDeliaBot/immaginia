@@ -10,6 +10,7 @@ import test from "node:test";
 import { conGuardiaNascita } from "../scripts/nasci-db.mjs";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
+const batchVietato = async () => { throw new Error("La guardia deve usare soltanto letture"); };
 
 test("194: i due nomi npm entrano nello stesso migratore canonico", () => {
   const { scripts } = JSON.parse(readFileSync(join(root, "package.json"), "utf8"));
@@ -32,6 +33,7 @@ test("194: ciascun marker di adozione ferma la nascita prima di ogni scrittura",
         assert.match(sql, /to_regclass\('drizzle\.__immaginia_migrations'\)/);
         return rows;
       },
+      batch: batchVietato,
       close: async () => { chiusure++; },
     });
     await assert.rejects(conGuardiaNascita("fixture", async () => { scritture++; }, connect), /nascita vietata/);
@@ -43,6 +45,7 @@ test("194: senza marker la nascita prosegue; un marker apparso dopo ferma la fas
   let adottato = false, fasi = 0, chiusure = 0;
   const connect = async () => ({
     query: async () => [{ baseline: adottato ? "drizzle.__immaginia_baseline" : null, migrazioni: null }],
+    batch: batchVietato,
     close: async () => { chiusure++; },
   });
   await conGuardiaNascita("fixture", async (ricontrolla: () => Promise<void>) => {
@@ -63,6 +66,7 @@ test("194: un errore della lettura non permette di iniziare il DDL", async () =>
   let fasi = 0, chiusure = 0;
   await assert.rejects(conGuardiaNascita("fixture", async () => { fasi++; }, async () => ({
     query: async () => { throw new Error("lettura non disponibile"); },
+    batch: batchVietato,
     close: async () => { chiusure++; },
   })), /lettura non disponibile/);
   assert.equal(fasi, 0);

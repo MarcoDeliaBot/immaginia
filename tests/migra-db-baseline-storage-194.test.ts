@@ -11,7 +11,7 @@ async function fixture() {
   const db = new PGlite();
   await db.waitReady;
   await db.exec("CREATE TABLE fixture (id integer PRIMARY KEY, value text NOT NULL); INSERT INTO fixture VALUES (1, 'intatto')");
-  const query = async (sql: string, params: unknown[] = []) => (await db.query(sql, params)).rows;
+  const query = async <T = Record<string, unknown>>(sql: string, params: unknown[] = []) => (await db.query<T>(sql, params)).rows;
   const batch = async (commands: Command[]) => db.transaction(async (tx) => {
     for (const command of commands) await tx.query(command.sql, command.params);
   });
@@ -147,7 +147,7 @@ test('194 baseline storage: errore a meta migrazione futura annulla SQL e ricevu
   const f = await fixture(); t.after(() => f.db.close());
   const adopted = await f.adoption();
   const broken = { ...f.future, statements: [...f.future.statements, { sql: 'SELECT 1 / 0' }] };
-  await assert.rejects(() => f.batch(baseline.pacchettoSuccessive({ manifestHash: f.hash, pending: [broken], ...adopted })), { code: '22012' });
+  await assert.rejects(() => f.batch(baseline.pacchettoSuccessive({ manifestHash: f.hash, pending: [broken], ...adopted, expectedSnapshot: undefined })), { code: '22012' });
   assert.deepEqual(await fotografia(f.query), adopted.snapshot);
   assert.equal((await baseline.leggiBaseline(f.query)).migrations.length, 0);
 });

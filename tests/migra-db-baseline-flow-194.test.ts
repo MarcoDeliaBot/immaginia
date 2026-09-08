@@ -106,7 +106,7 @@ async function fixture() {
 }
 
 test('194 baseline: opzioni distinte e CLI rifiutata prima della connessione', () => {
-  const env = { DATABASE_URL: 'postgresql://fixture:mai-stampare@localhost/fixture194' };
+  const env: NodeJS.ProcessEnv = { NODE_ENV: 'test', DATABASE_URL: 'postgresql://fixture:mai-stampare@localhost/fixture194' };
   const hash = 'a'.repeat(64);
   for (const mode of ['--adotta-baseline', '--secco-baseline']) {
     const parsed = opzioni([mode, '--produzione', '--conferma', 'fixture194', '--manifesto', hash], env);

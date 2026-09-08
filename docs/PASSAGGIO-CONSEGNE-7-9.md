@@ -446,3 +446,13 @@ La chiave resta soltanto in `/home/immaginia/.db-segreto` (600). Non
 rimetterla nei file Next, non passarla al contenitore di build/test e non
 stamparla. Lo stato delle vecchie sezioni «chiave mancante» e «attesa
 decisione194» non deve far ripetere lavoro gia risolto.
+
+## 12. Ripresa dopo il controllo TypeScript — 8 settembre, 22:36
+
+La corsa223211 del commit65d6122c e terminata prima dello staging per tipi
+incompleti nei tre nuovi test194. Corretti i mock con batch vietato,
+il risultato PGlite generico, il campo opzionale passato esplicitamente e
+NODE_ENV nel solo ambiente finto. Nessuna asserzione indebolita e nessun
+codice del migratore modificato. Typecheck completo e lint mirato verdi;
+guardie5/5 e caso CLI verde. Si rilancia il rito; la baseline gia adottata
+rimane verificata, non si esegue una nuova adozione.
