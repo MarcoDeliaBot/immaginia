@@ -1,5 +1,14 @@
 # PASSAGGIO DI CONSEGNE — 7/9 sera, da ZCode al cervello che arriva
 
+
+**8 settembre, P8 — CORREZIONE DI MARCO, prevale sulle istruzioni precedenti.**
+DATABASE_URL sta soltanto in /home/immaginia/.db-segreto, permessi 600.
+NON ripristinarla in .env.local o in altri file di Next. Il solo passo [db]
+usa Node sul Linux con --env-file=/home/immaginia/.db-segreto; il contenitore
+di build e test non monta quel file. La prova a secco dal file raggiunge
+produzione ma resta codice 4, zero scritture, per il registro assente.
+Il problema di caricamento della chiave e risolto; P6 non e pubblicata.
+
 Sei il nuovo cervello di fusioni (il ruolo che Marco chiama «ZCode»). Questo
 documento ti porta al punto esatto in cui la giornata si è fermata: cosa è
 vero, cosa è bloccato, cosa è promesso. Tutto il resto è nei registri, qui

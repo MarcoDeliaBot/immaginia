@@ -6,6 +6,7 @@ script_path=$(readlink -f -- "${BASH_SOURCE[0]}")
 if [[ ${IMMAGINIA_PUBLISH_TEST_MODE:-} == 1 && "$script_path" != "$INSTALLED_PATH" ]]; then
   readonly REPO=${IMMAGINIA_PUBLISH_REPO:?}
   readonly RUN=${IMMAGINIA_PUBLISH_RUN:?}
+  readonly DB_SECRET=${IMMAGINIA_PUBLISH_DB_SECRET:?}
   readonly STAGING=${IMMAGINIA_PUBLISH_STAGING:?}
   readonly BACKUP=${IMMAGINIA_PUBLISH_BACKUP:?}
   readonly STATE_DIR=${IMMAGINIA_PUBLISH_STATE_DIR:?}
@@ -17,6 +18,7 @@ if [[ ${IMMAGINIA_PUBLISH_TEST_MODE:-} == 1 && "$script_path" != "$INSTALLED_PAT
 else
   readonly REPO=/home/immaginia/workspace/immaginia
   readonly RUN=/home/immaginia/bin/immaginia-run
+  readonly DB_SECRET=/home/immaginia/.db-segreto
   readonly STAGING=/home/immaginia/bin/immaginia-staging
   readonly BACKUP=/home/immaginia/bin/immaginia-backup
   readonly STATE_DIR=/home/immaginia/.local/state/immaginia
@@ -74,6 +76,21 @@ cd "$REPO"
 [[ $(git branch --show-current) == main ]] || die "il branch corrente non e main"
 [[ -z $(git status --porcelain) ]] || die "working tree non pulito; creare prima i commit locali"
 [[ $(git remote get-url origin) == git@github.com:MarcoDeliaBot/immaginia.git ]] || die "origin inatteso"
+
+# P8, 8 settembre: il DB di produzione vive fuori dal checkout. I figli dei
+# controlli non devono riceverlo ne dalla shell ne dai file caricati da Next.
+unset DATABASE_URL
+for env_file in .env .env.local .env.production .env.production.local \
+  .env.development .env.development.local .env.test .env.test.local; do
+  # Next accetta anche i due punti seguiti da spazio e un BOM iniziale.
+  # Si cerca solo la dichiarazione: nessun valore viene caricato o stampato.
+  if [[ -f "$env_file" ]] && node -e '
+    const text = require("node:fs").readFileSync(process.argv[1], "utf8");
+    process.exit(/(?:^|\n)\s*(?:export\s+)?DATABASE_URL(?:\s*=|:\s+)/m.test(text) ? 0 : 1);
+  ' "$env_file"; then
+    die "DATABASE_URL presente in $env_file: spostarla nel file DB separato prima dei controlli"
+  fi
+done
 
 # Il passo [4/4] vive in un file a parte, e se manca (installazione a meta',
 # copia vecchia in ~/bin) e' meglio scoprirlo ADESSO che dopo il push: un push
@@ -308,20 +325,24 @@ Qualcuno ha committato su main mentre questa pubblicazione girava: parlagli, poi
 la pubblicazione, che ricontrollera tutto sul commit nuovo."
 fi
 
-# Il contenitore non eredita DATABASE_URL dal chiamante. Node legge lo stesso
-# .env.local montato che usa Next; le variabili gia esportate restano prioritarie.
-# La chiave non passa fra gli argomenti e non viene stampata nel log.
+# P8: solo il migratore legge il file esterno al checkout, sul Node del Linux.
+# Il contenitore di build e test non lo monta. La chiave non viene copiata,
+# esportata nel pubblicatore o passata negli argomenti; il file e obbligatorio.
 printf '\n[db] Verifica schema prima della pubblicazione\n'
 IFS= read -r -p 'PRODUZIONE: scrivi il nome esatto del database: ' conferma_db194
 [[ -n "$conferma_db194" ]] || exit 2
+[[ -f "$DB_SECRET" && ! -L "$DB_SECRET" && -r "$DB_SECRET" ]] \
+  || die 'file DB separato assente, non leggibile o non regolare'
+[[ "$(stat -c '%a' -- "$DB_SECRET")" == 600 && "$(stat -c '%u' -- "$DB_SECRET")" == "$(id -u)" ]] \
+  || die 'file DB separato: richiesti permessi 600 e proprietario corrente'
 stato_db194=0
-"$RUN" node --env-file-if-exists=.env.local scripts/migra-db.mjs --secco --produzione \
+env -u DATABASE_URL node --env-file="$DB_SECRET" scripts/migra-db.mjs --secco --produzione \
   --conferma "$conferma_db194" || stato_db194=$?
 case "$stato_db194" in
   0) ;;
   3)
     stato_db194=0
-    "$RUN" node --env-file-if-exists=.env.local scripts/migra-db.mjs --applica --produzione \
+    env -u DATABASE_URL node --env-file="$DB_SECRET" scripts/migra-db.mjs --applica --produzione \
       --conferma "$conferma_db194" || stato_db194=$?
     [[ "$stato_db194" -eq 0 ]] || exit "$stato_db194"
     ;;
