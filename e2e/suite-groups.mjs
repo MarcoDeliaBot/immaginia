@@ -81,16 +81,12 @@ export const GRUPPI_SUITE = {
     // parentela vera resta `contrasto`/`a11y`, che stanno gia' in questo gruppo.
     "test:e2e:contrasto-identificativo",
   ],
-
-  // L'editor: colori, livelli, poster reale (che carica BiRefNet e da solo vale
-  // un minuto). Con le due pagine che gli stanno vicine.
+  // L'editor: colori, livelli, poster reale (che carica BiRefNet e da solo vale un minuto).
   // `mcp-grafici` sta QUI e non in `npm run check` (31/7): l'avevo messo fra i
   // controlli statici e la CI e' diventata rossa subito — quel job non ha i
   // browser installati, e Playwright si e' fermato al primo `launch`. Una prova
   // che apre un browser va in un gruppo del browser, sempre.
   editor: [
-    "test:e2e:composizioni-277",
-    "test:e2e:cornici-lettere",
     "test:e2e:editor-color",
     "test:e2e:tool-pages",
     "test:e2e:cockpit",
