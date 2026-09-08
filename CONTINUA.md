@@ -1,6 +1,6 @@
 # CONTINUA.md — Stato del progetto Immaginia (per riprendere il lavoro)
 
-> Aggiornato: **7 settembre 2026** · ultima release numerata: roadmap
+> Aggiornato: **8 settembre 2026** · ultima release numerata: roadmap
 > 2026.08.03-103. Questo file È la memoria del progetto.
 > ⚠️ **La versione è ferma al 3 agosto e la data no, ed è giusto così**: dal 3/8
 > le consegne escono **senza numero di release**, quindi il numero non misura
@@ -24,6 +24,42 @@
 > pretende, e `e2e/smoke-i18n-estratti.mjs` apre in browser ogni superficie
 > estratta per verificare che non compaia una chiave grezza al posto del testo.
 
+
+## 8 settembre 2026 — la PR 44 della gemella entra nel main: la strada B è scelta
+
+Al mattino dell 8/9 il nuovo cervello rilegge il passaggio di consegnes e
+verifica con i propri occhi: main su GitHub fermo a 9583ac0f7, 22 commit
+locali in coda, chiave DATABASE_URL viva e funzionante. La corsa delle 00:37
+era morta allo staging con 10 suite rosse, ma il suo rapporto la dichiara
+classe «macchina»: la porta 3000 era occupata PRIMA dell inizio (il
+next-server relitto della corsa precedente — trabocchetto 8) — quindi quei
+rossi non sono tutti veri. Anche il next-server sulla porta 3100, relitto
+della corsa morta alle 02:07 per ssh tagliato (EPIPE), è stato ammazzato.
+
+Scelta documentata nella sezione 9 del passaggio di consegnes: STRADA B —
+fusione immediata di pr-44 (ramo codex/six-workflows-release della gemella,
+14 commit: sei percorsi guidati e tredici prove riallineate) prima di
+ripubblicare, poi triage del residuo.
+
+La fusione (commit e9072c4ad) ha dato 25 file in conflitto, risolti così:
+· tests/versioni-rotte-148.test.ts — presa la PARTE LORO: il loro helper
+  blocco(nome, metodo) si ferma alla rotta successiva di qualsiasi verbo e
+  le asserzioni sono identiche alle nostre; 4/4 verdi dopo la fusione.
+· tutto il resto — la PARTE NOSTRA collaudata: i 12 dizionari i18n (il
+  registro di cortesia del 7/9 resta la verità), la coda canonica
+  (lavori-testi.json, contenuti.ts, lavori-pubblici.generato.ts: gli stessi
+  99 numeri di voce con testi diversi — vincono i testi già passati ai
+  cancelli), ROADMAP.md, STATO.html, la mappa del migratore, i due e2e
+  cornici-74 e media-tabs-73 e sonda-toast, il mock delle anteprime (la
+  semantica nostra: guasto del database = niente ritiro, registro vuoto),
+  projects.ts (solo forma), i due script (le due risposte del publish
+  deduplicate restano PUBBLICA MAIN + nome del database).
+
+La fusione porta due gruppi di suite nuovi (31 → 33) e prove e2e nuove
+(290 → 293): STATO.html rigenerato con npm run lista, e le date dei registri
+allineate a oggi (CONTINUA, ROADMAP, pagina pubblica: 8 settembre 2026).
+Poi la pubblicazione è stata rilanciata con pubblica-con-db.sh: l esito sta
+nella sezione 9 del passaggio di consegnes e nei log delle corse.
 
 ## 7 settembre 2026 — passaggio al sistema che pubblica già, senza chiedere chiavi a Marco
 

@@ -183,3 +183,32 @@ In entrambi i casi: il passo [db] ora funziona (verificato: la secca risponde
 «nessuna migrazione pendente» col database di produzione), quindi il push è
 dietro l'angolo. ⚠️ NON usare heredoc con backtick via ssh per scrivere qui:
 li esegue (successo della sera).
+
+---
+
+## 9. AGGIUNTA DELLE 8/9 MATTINA — la strada B è scelta (e perché)
+
+Scelta: **STRADA B** — fondere pr-44 nel main PRIMA di ripubblicare, poi
+triage del residuo. Motivi misurati, non gusti:
+
+1. Il rapporto della corsa 00:37 (json allegato al log) dice:
+   «classifica: macchina — la porta 3000 era occupata PRIMA di iniziare».
+   I 10 rossi di quella corsa non sono affidabili: parte possono essere falsi
+   rossi del next-server relitto. Sistemare a mano suite su una macchina
+   sporca sarebbe lavoro buttato (trabocchetto 8, di nuovo).
+2. La pr-44 porta le «tredici prove riallineate»: le cure entrano subito e
+   accorciano il triage del residuo.
+3. L ordine consigliato in §7 (prima pubblica la catena verde, fusa dopo)
+   presupponeva una catena verde: non lo è più allo staging, quindi fondere
+   prima riduce i giri di pubblicazione da fare.
+
+Esecuzione: fusione e9072c4ad sul workspace, 25 scontri risolti — la parte
+loro SOLO in tests/versioni-rotte-148.test.ts (helper più preciso, asserzioni
+uguali), la parte nostra collaudata in tutto il resto. Dettaglio completo nel
+blocco dell 8 settembre di CONTINUA.md. Prove fatte dopo la fusione:
+versioni-rotte 4/4 verde, gate registri verde, ammazzati i next-server
+relitto (porte 3000 e 3100 libere prima di ripubblicare).
+
+Esito della pubblicazione: [in attesa — la corsa è lanciata; la ricevuta
+finale (health check + screenshot demo) chiude questa sezione.]
+
