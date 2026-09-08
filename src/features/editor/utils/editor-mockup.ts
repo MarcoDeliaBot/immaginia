@@ -18,6 +18,11 @@
 // che si nota senza saperla spiegare.
 // ─────────────────────────────────────────────────────────────────────────────
 import { fabric } from "fabric";
+import { enMockup } from "@/lib/i18n/en-mockup";
+import { registraDizionarioExtra } from "@/lib/i18n/extra";
+
+// Anche l'azione dell'editor può caricare questo motore senza aprire il pannello.
+registraDizionarioExtra(enMockup);
 
 import {
   areaSize,

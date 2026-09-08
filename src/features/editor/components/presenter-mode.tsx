@@ -11,11 +11,19 @@ import { useI18n } from "@/lib/i18n";
 interface PresenterModeProps {
   images: string[];
   onClose: () => void;
+  durationSeconds?: number;
 }
 
-export const PresenterMode = ({ images, onClose }: PresenterModeProps) => {
+export const PresenterMode = ({ images, onClose, durationSeconds }: PresenterModeProps) => {
   const { t } = useI18n();
   const [index, setIndex] = useState(0);
+  const [elapsed, setElapsed] = useState(0);
+  useEffect(() => {
+    if (!durationSeconds) return;
+    const start = Date.now();
+    const timer = setInterval(() => setElapsed(Math.floor((Date.now() - start) / 1000)), 1000);
+    return () => clearInterval(timer);
+  }, [durationSeconds]);
 
   const next = useCallback(
     () => setIndex((i) => Math.min(images.length - 1, i + 1)),
@@ -65,6 +73,7 @@ export const PresenterMode = ({ images, onClose }: PresenterModeProps) => {
         <X className="size-7" />
       </button>
       <div className="absolute bottom-4 right-6 text-su-palcoscenico text-sm tabular-nums">
+        {durationSeconds && <span className="mr-4">{Math.floor(elapsed / 60)}:{String(elapsed % 60).padStart(2, "0")} / {Math.floor(durationSeconds / 60)}:00</span>}
         {index + 1} / {images.length}
       </div>
       <div className="absolute bottom-4 left-6 text-su-palcoscenico text-xs">

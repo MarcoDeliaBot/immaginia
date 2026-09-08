@@ -1,7 +1,6 @@
 import assert from "node:assert/strict";
-import { readFileSync } from "node:fs";
-import { join } from "node:path";
 import { describe, it } from "node:test";
+import { enApps } from "../src/lib/i18n/en-apps";
 
 import {
   EDITOR_PLUGIN_MANIFEST,
@@ -43,14 +42,10 @@ describe("apps-registro — il punto d'ingresso unico", () => {
     }
   });
 
-  it("le chiavi i18n di ogni card esistono nel dizionario dell'editor", () => {
-    const dizionario = readFileSync(
-      join(process.cwd(), "src", "lib", "i18n", "en-editor.ts"),
-      "utf8",
-    );
+  it("le chiavi i18n di ogni card esistono nel dizionario caricato dal pannello App", () => {
     for (const voce of REGISTRO_APPS) {
-      assert.ok(dizionario.includes(`"${voce.titoloKey}"`), `manca ${voce.titoloKey}`);
-      assert.ok(dizionario.includes(`"${voce.descrizioneKey}"`), `manca ${voce.descrizioneKey}`);
+      assert.ok(Object.hasOwn(enApps, voce.titoloKey), `manca ${voce.titoloKey}`);
+      assert.ok(Object.hasOwn(enApps, voce.descrizioneKey), `manca ${voce.descrizioneKey}`);
     }
   });
 

@@ -100,7 +100,9 @@ export const inDemo = (): boolean => attivo;
  * così che una guardia finisce invertita.
  */
 export const bloccaInDemo = (azione: AzioneDemo): boolean => {
-  if (!attivo) return false;
+  // Six workflows, authorized by Marco: local exports are now useful without an account.
+  // Publishing, sharing and cloud writes still require authentication.
+  if (!attivo || azione === "esporta") return false;
   avvisa?.(azione);
   return true;
 };

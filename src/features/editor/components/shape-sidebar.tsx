@@ -1,5 +1,9 @@
 "use client";
 
+import { enAnimate } from "@/lib/i18n/en-animate";
+import { registraDizionarioExtra } from "@/lib/i18n/extra";
+registraDizionarioExtra(enAnimate);
+
 // ─────────────────────────────────────────────────────────────────────────────
 // ELEMENTI V2 (18/7, richiesta Marco con screenshot Canva): il pannello si
 // chiama "Elementi" e raggruppa TUTTO come Canva — in ordine: ricerca,

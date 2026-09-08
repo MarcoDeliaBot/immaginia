@@ -1,5 +1,9 @@
 "use client";
 
+import { enApps } from "@/lib/i18n/en-apps";
+import { registraDizionarioExtra } from "@/lib/i18n/extra";
+registraDizionarioExtra(enApps);
+
 import Link from "next/link";
 import {
   BarChart3,

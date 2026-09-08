@@ -72,7 +72,7 @@
 // parte. Su questa macchina la 3000 e' contesa fra piu' sessioni, e ammazzarsi
 // il server a vicenda produce rossi che non c'entrano col codice.
 // ─────────────────────────────────────────────────────────────────────────────
-import { existsSync, readFileSync } from "node:fs";
+import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 
 import { chromium, type Page } from "playwright";
@@ -376,7 +376,6 @@ const provaFiltri = async (pg: Page) => {
 // nel carattere di ripiego, cioe' promette qualcosa che non ha. E' lo stesso
 // difetto delle trame — una tessera che non mostra il suo effetto — con un
 // travestimento diverso.
-const RADICE_FONTSOURCE = "node_modules/@fontsource";
 const ORIGINE_FINTA = "https://caratteri.prova.immaginia";
 
 /** Le famiglie di SISTEMA: dichiarate senza `@font-face`, e va bene cosi'. */
@@ -392,22 +391,19 @@ const CARATTERE_INESISTENTE = "QuestoCarattereNonEsisteDavvero";
 type Faccia = { famiglia: string; slug: string; peso: string; file: string };
 
 /**
- * Le facce vere, lette dai DUE fogli che il prodotto importa davvero
- * (`fonts.css` globale e `fonts-design.css` pigro). Nessuno slug indovinato:
- * si parte dagli `@import` scritti li' dentro, si apre il CSS di fontsource e
+ * Le facce vere, lette dai CSS pubblici che il caricatore on-demand usa.
+ * Il vecchio fonts-design.css non censisce le famiglie aggiunte dalla voce 37.
+ * Si enumerano le cartelle consegnate, si apre il loro CSS 400 e
  * si prende il nome della famiglia COME LO DICHIARA LUI. Se un giorno il
  * catalogo scrivesse «Exo 2» mentre il carattere si chiama altrimenti, la
  * regola CSS non si applicherebbe mai — e il confronto qui sotto lo vede.
  */
 const facceVere = (): Faccia[] => {
-  const css = ["src/app/fonts.css", "src/app/fonts-design.css"]
-    .map((p) => readFileSync(p, "utf8"))
-    .join("\n");
   const viste = new Map<string, Faccia>();
-  for (const m of css.matchAll(/@import\s+"@fontsource\/([a-z0-9-]+)\/([^"]+)"/g)) {
-    const [, slug, foglio] = m;
-    if (viste.has(slug)) continue;
-    const percorso = join(RADICE_FONTSOURCE, slug, foglio);
+  for (const voce of readdirSync("public/fonts", { withFileTypes: true })) {
+    if (!voce.isDirectory()) continue;
+    const slug = voce.name;
+    const percorso = join("public/fonts", slug, "400.css");
     if (!existsSync(percorso)) continue;
     const testo = readFileSync(percorso, "utf8");
     const famiglia = testo.match(/font-family:\s*'([^']+)'/)?.[1];
@@ -423,11 +419,11 @@ const facceVere = (): Faccia[] => {
     // «mute» per colpa della sonda, non del prodotto. Il controllo positivo
     // qui sotto — una larghezza NOTA su una famiglia nota — esiste per non
     // ripetere quell'ora.
-    const url = [...testo.matchAll(/url\(\.\/(files\/[^)]+\.woff2)\)/g)].map((u) => u[1]);
+    const url = [...testo.matchAll(/url\((\/fonts\/[^)]+\.woff2)\)/g)].map((u) => u[1]);
     const latino =
       url.find((u) => u.includes("-latin-") && !u.includes("-latin-ext-")) ?? url[0];
     if (!famiglia || !latino) continue;
-    const file = join(RADICE_FONTSOURCE, slug, latino);
+    const file = join("public", latino);
     if (!existsSync(file)) continue;
     viste.set(slug, { famiglia, slug, peso, file });
   }
@@ -438,7 +434,7 @@ const FACCE = facceVere();
 
 /**
  * I caratteri arrivano alla pagina SENZA rete e SENZA porta: si intercetta
- * un'origine che non esiste e si risponde col file letto da `node_modules`.
+ * un'origine che non esiste e si risponde col file consegnato in `public/fonts`.
  * Niente si mette in ascolto da nessuna parte.
  */
 const preparaCaratteri = async (pg: Page) => {

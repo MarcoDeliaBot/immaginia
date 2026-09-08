@@ -1,5 +1,9 @@
 "use client";
 
+import { enAnimate } from "@/lib/i18n/en-animate";
+import { registraDizionarioExtra } from "@/lib/i18n/extra";
+registraDizionarioExtra(enAnimate);
+
 import { useEffect, useMemo, useState } from "react";
 import { Search, X, Loader, Star, ZapOff } from "lucide-react";
 

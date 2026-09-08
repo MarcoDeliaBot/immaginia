@@ -225,7 +225,7 @@ for (const guasto of GUASTI) {
     // Il fallimento non perde niente: undo ancora vivo e titolo al suo posto.
     const undoVivo = await p.evaluate(() => window.__ed.canUndo() === true);
     check(undoVivo, `${guasto.nome}: l'undo non si perde`);
-    const titolo = await p.locator('[data-testid="editor-navbar"] input').first().inputValue();
+    const titolo = await p.locator('[data-testid="editor-navbar"] input:not([type="file"])').inputValue();
     check(titolo === PROGETTO.name, `${guasto.nome}: il titolo resta («${titolo}»)`);
 
     // La rete torna, si clicca Riprova: UNA nuova PATCH, e l'errore SPARISCE.

@@ -109,20 +109,26 @@ describe("rate-limit su PGlite (160): le due controprove del 127, senza podman e
     await db.close();
   });
 
-  test("(2) la finestra che scade: 50 ms → esaurita, aspetta, si riapre", async () => {
+  test("(2) la finestra esaurita rifiuta; una finestra scaduta si riapre", async () => {
     const { esegui, db, conta } = banco();
     const store = createPostgresRateLimitStore(esegui);
-    for (let i = 0; i < 5; i++) {
-      const esito = await store.consume("p160:finestra", 5, 50);
-      assert.equal(esito.allowed, true, `il consumo ${i + 1} dentro il tetto non passa`);
+    // Il tempo impiegato da WASM sotto carico non è il comportamento da provare.
+    // Conserviamo l'upsert vero e facciamo scadere soltanto il dato della fixture.
+    const finestra = 60 * 60_000;
+    try {
+      for (let i = 0; i < 5; i++) {
+        const esito = await store.consume("p160:finestra", 5, finestra);
+        assert.equal(esito.allowed, true, `il consumo ${i + 1} dentro il tetto non passa`);
+      }
+      assert.equal((await store.consume("p160:finestra", 5, finestra)).allowed, false);
+      await db.query(`UPDATE "rate_limit_bucket" SET "finestra_inizio" = now() - interval '2 hours' WHERE "chiave" = $1`, ["p160:finestra"]);
+      const dopo = await store.consume("p160:finestra", 5, finestra);
+      assert.equal(dopo.allowed, true, "la finestra scaduta deve riaprire la chiave");
+      assert.equal(dopo.remaining, 4, "la nuova finestra deve ripartire dal primo consumo");
+      assert.equal(await conta("p160:finestra"), 1);
+    } finally {
+      await db.close();
     }
-    assert.equal((await store.consume("p160:finestra", 5, 50)).allowed, false);
-    await new Promise((risolvi) => setTimeout(risolvi, 60));
-    const dopo = await store.consume("p160:finestra", 5, 50);
-    assert.equal(dopo.allowed, true, "la finestra scaduta deve riaprire la chiave");
-    // e le righe non crescono: una chiave, una riga
-    assert.equal(await conta("p160:finestra"), 1);
-    await db.close();
   });
 
   test("(3) la pulizia: tante finestre e chiavi diverse, le righe non superano le chiavi", async () => {

@@ -23,21 +23,18 @@ const rotte = readFileSync(
   "utf8",
 ).replace(/\r\n/g, "\n");
 
-const blocco = (nome: string, fine?: string) => {
-  const inizio = rotte.indexOf(nome);
+const blocco = (nome: string, metodo = "get") => {
+  const inizio = rotte.indexOf(`  .${metodo}(\n    ${nome},`);
   assert.ok(inizio >= 0, `manca la rotta ${nome}`);
-  // con `fine` il blocco si ferma alla rotta successiva: serve perché
-  // `"/:id/versioni"` è anche il prefisso di `"/:id/versioni/:vid"`, e le due
-  // rotte hanno contratti opposti sul `json` (la lista NON lo porta, la
-  // lettura singola SÌ — è il suo mestiere).
-  return rotte.slice(
-    inizio,
-    fine ? rotte.indexOf(fine, inizio) : rotte.indexOf(".patch(\n    \"/:id\""),
-  );
+  // Stop at the next route: the list check must not inspect the detail route,
+  // whose response deliberately includes the full saved drawing.
+  const seguito = rotte.slice(inizio + 3);
+  const fine = seguito.search(/\n  \.(?:get|post|patch|delete)\(/);
+  return fine < 0 ? rotte.slice(inizio) : rotte.slice(inizio, inizio + 3 + fine);
 };
 
 test("GET /:id/versioni: lista SENZA json, ordinate, massimo 50, guardia di proprietà", () => {
-  const b = blocco('"/:id/versioni"', '"/:id/versioni/:vid"');
+  const b = blocco('"/:id/versioni"');
   assert.match(b, /thumbnailUrl: projectVersions\.thumbnailUrl/);
   assert.match(b, /orderBy\(desc\(projectVersions\.createdAt\)\)/);
   assert.match(b, /\.limit\(50\)/);
@@ -58,7 +55,7 @@ test("GET /:id/versioni/:vid: il where controlla ENTRAMBI gli id", () => {
 });
 
 test("POST /:id/versioni: nome 1–80, json DAL DATABASE, tetto 100, freno condiviso", () => {
-  const b = blocco('"/:id/versioni"');
+  const b = blocco('"/:id/versioni"', "post");
   assert.match(b, /name: z\.string\(\)\.trim\(\)\.min\(1\)\.max\(80\)/);
   // il corpo della richiesta NON ha un campo json: l'istantanea fotografa il
   // documento salvato.

@@ -1,5 +1,9 @@
 "use client";
 
+import { enBulk } from "@/lib/i18n/en-bulk";
+import { registraDizionarioExtra } from "@/lib/i18n/extra";
+registraDizionarioExtra(enBulk);
+
 // ─────────────────────────────────────────────────────────────────────────────
 // CREAZIONE IN BLOCCO — pannello (26/7, blocco B2 dell'analisi).
 //
@@ -32,6 +36,9 @@ import {
 } from "@/features/editor/utils/csv-bulk";
 import { cn } from "@/lib/utils";
 import { useI18n } from "@/lib/i18n";
+import dynamic from "next/dynamic";
+
+const CampaignPanel = dynamic(() => import("./campaign-panel").then((m) => m.CampaignPanel));
 
 interface Props {
   editor: Editor | undefined;
@@ -329,6 +336,8 @@ export const BulkSidebar = ({ editor, activeTool, onChangeActiveTool }: Props) =
             </button>
           </section>
         )}
+
+        {attivo && table && editor && <CampaignPanel editor={editor} table={table} />}
 
         {avanzamento && (
           <p

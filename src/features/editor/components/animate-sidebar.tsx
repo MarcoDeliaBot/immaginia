@@ -1,5 +1,9 @@
 "use client";
 
+import { enAnimate } from "@/lib/i18n/en-animate";
+import { registraDizionarioExtra } from "@/lib/i18n/extra";
+registraDizionarioExtra(enAnimate);
+
 // ─────────────────────────────────────────────────────────────────────────────
 // ANIMAZIONI — pannello (27/7, A1).
 //

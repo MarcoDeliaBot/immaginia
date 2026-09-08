@@ -211,7 +211,7 @@ export interface SvgImportResult {
   failed: number;
 }
 
-export interface Editor {
+export interface Editor extends ReturnType<typeof import("./utils/campaign-bridge").createCampaignBridge> {
   /**
    * Rimanda al server il documento di ADESSO, passando dal salvataggio
    * automatico di sempre. `skip: true` non crea un passo di Annulla: serve a

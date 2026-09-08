@@ -1,8 +1,7 @@
-// ⚠️ QUESTA SUITE NON PARLA DELLA DEMO (voce 105). Apriva `/demo` solo
-// perche' era l'unico editor raggiungibile senza accesso. Dalla voce 105 li'
-// gli export non producono niente — e' il comportamento voluto — quindi il
-// suo soggetto si prova dove vive: su un progetto vero, con il server finto.
-// Il divieto della demo ha la sua prova a parte, in `smoke-demo-limitata.mjs`.
+// Le funzioni di export si provano su un progetto vero, con il server finto.
+// Un caso aggiuntivo controlla la GIF nella demo senza account.
+// La prova gratuita ora permette gli export: `smoke-demo-limitata.mjs`
+// verifica che conservi i limiti delle operazioni sul server.
 // Verifica che le funzioni di export estratte funzionino: ogni save* deve
 // avviare un download senza errori JS.
 import { chromium } from "playwright";
@@ -84,23 +83,21 @@ try {
     const testo = (await voce.textContent()) ?? "";
     check(/GIF/i.test(testo), `il menu Esporta offre la GIF («${testo.trim().slice(0, 30)}»)`);
 
-    // ── DEMO (voce 105): nel demo-block il download è BLOCCATO come gli altri.
-    // L'imbuto downloadFile è chiuso: `saveGif` in demo non produce nessun
-    // evento di download — attesa BREVE e negativa, come vuole la voce 105.
+    // La prova gratuita deve consentire anche la GIF: il download è locale.
     const demo = await (await pagina.context().browser().newContext({ acceptDownloads: true })).newPage();
     await demo.goto(pagina.url().replace(/\/editor\/.*$/, "/demo"), { waitUntil: "networkidle", timeout: 60_000 });
     await demo.waitForFunction(() => !!window.__ed, { timeout: 45_000 });
-    let caduto = false;
+    let nomeDemo = "";
     try {
-      await Promise.all([
-        demo.waitForEvent("download", { timeout: 4000 }),
+      const [download] = await Promise.all([
+        demo.waitForEvent("download", { timeout: 12000 }),
         demo.evaluate(() => window.__ed.saveGif("demo")),
       ]);
-      caduto = true;
+      nomeDemo = download.suggestedFilename();
     } catch {
-      caduto = false;
+      nomeDemo = "";
     }
-    check(!caduto, "in demo la GIF NON scende: il blocco vale come per gli altri");
+    check(nomeDemo.endsWith(".gif"), `la prova gratuita scarica una GIF (${nomeDemo || "nessun file"})`);
     await demo.close();
   }
   check(errs.length === 0, `nessun errore JS (${errs.length})`);

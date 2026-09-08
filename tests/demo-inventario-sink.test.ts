@@ -28,7 +28,10 @@ import { fileURLToPath } from "node:url";
 // ragioni accanto è una decisione; senza ragioni è un permesso.
 //
 // ── IL CONFINE, IN UNA RIGA ──
-// Non esce e non persiste **il disegno né i suoi pezzi**. Persistono le
+// Dal 6/9 il disegno esce tramite un download richiesto e si conserva in
+// IndexedDB quando l'utente sceglie la registrazione. Restano isolati appunti
+// e blocchi delle altre sessioni; nessuna scrittura al progetto demo sul server.
+// Persistono anche le
 // preferenze dello strumento — pannelli aperti, font recenti, guide — perché
 // non ricostruiscono niente di quello che è sul foglio, e toglierle renderebbe
 // la demo peggiore senza renderla più onesta.
@@ -49,6 +52,7 @@ const FAMIGLIE: Record<string, RegExp> = {
   appunti: /clipboard\??\.(?:writeText|write)\(/,
   storageScrittura: /localStorage\.setItem\(/,
   storageLettura: /localStorage\.getItem\(/,
+  recuperoBrowser: /indexedDB\.open\(/,
 };
 
 /**
@@ -115,6 +119,14 @@ const DIRETTI: Record<string, string> = {
  * si rompe in silenzio: qui si verifica che regga ancora.
  */
 const DELEGATI: Record<string, { perche: string; catena: RegExp }> = {
+  "features/editor/components/campaign-panel.tsx": {
+    perche: "copia locale della campagna tramite il download condiviso; esportazione senza account autorizzata nei sei percorsi",
+    catena: /downloadFile\(/,
+  },
+  "features/editor/utils/workflow-files.ts": {
+    perche: "file dei percorsi guidati tramite il download condiviso; nessuna scrittura cloud implicita",
+    catena: /downloadFile\(/,
+  },
   "features/editor/utils/editor-exporters.ts": {
     perche:
       "i cinque download passano da `downloadFile`; PDF e PPTX scrivono da sé " +
@@ -256,9 +268,13 @@ const RIGHE_ESENTATE: { file: string; riga: RegExp; perche: string }[] = [
 // LE PROVE
 // ═══════════════════════════════════════════════════════════════════════════
 
+const RECUPERO = {
+  "features/editor/utils/trial-draft.ts": "Copia esplicita prima della registrazione; IndexedDB separato dagli appunti. Resta dopo un errore, si elimina solo dopo il salvataggio nell'account. Collaudato in smoke-six-workflows.",
+};
+
 test("⚠️ ogni via da cui esce (o rientra) qualcosa è classificata", () => {
   const ignoti = conSink.filter(
-    (f) => !(f in DIRETTI) && !(f in DELEGATI) && !(f in PREFERENZE),
+    (f) => !(f in DIRETTI) && !(f in DELEGATI) && !(f in PREFERENZE) && !(f in RECUPERO),
   );
   assert.deepEqual(
     ignoti,
@@ -424,6 +440,7 @@ test("gli elenchi non marciscono: ogni voce ha ancora il suo sink", () => {
     ...Object.keys(DIRETTI),
     ...Object.keys(DELEGATI),
     ...Object.keys(PREFERENZE),
+    ...Object.keys(RECUPERO),
   ]) {
     assert.ok(conSink.includes(f), `${f} è nell'elenco ma non ha più nessun sink: togli la riga`);
   }

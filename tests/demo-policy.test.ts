@@ -195,9 +195,11 @@ test("⚠️ e si SPEGNE: un progetto vero non eredita il blocco della demo", ()
   // e nessuno collegherebbe quel guasto alla demo vista cinque minuti prima.
   azzeraBloccoDemo();
   const spegni = attivaBloccoDemo(() => {});
-      assert.equal(bloccaInDemo("esporta"), true);
+  assert.equal(bloccaInDemo("esporta"), false, "local export is available without an account");
+  assert.equal(bloccaInDemo("condividi"), true);
   spegni();
   assert.equal(inDemo(), false);
+  assert.equal(bloccaInDemo("condividi"), false);
   assert.equal(bloccaInDemo("esporta"), false, "dopo lo spegnimento si esporta");
 });
 test("l'id riservato è uno solo, e lo riconosce chi lo chiede", () => {

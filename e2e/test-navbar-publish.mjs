@@ -20,6 +20,7 @@ const check = (c, m) => { (c ? ok : ko).push(m); console.log(c ? "  ✅" : "  �
 
 const browser = await chromium.launch({ executablePath: process.env.CHROMIUM_PATH || undefined, args: ["--no-sandbox"] });
 const ctx = await browser.newContext({ viewport: { width: 1500, height: 950 } });
+await ctx.grantPermissions(["clipboard-read", "clipboard-write"], { origin: BASE_URL });
 await ctx.addInitScript(() => { try { localStorage.setItem("immaginia.lang", "it"); localStorage.setItem("immaginia.onboarding.v1", "1"); } catch {} });
 
 console.log("— /editor/<id>: Condividi → Copia link e Pubblica —");
@@ -44,7 +45,7 @@ console.log("— /editor/<id>: Condividi → Copia link e Pubblica —");
   // che la voce esistesse: una voce che non chiama niente sarebbe passata.
   await page.route("**/api/collaboration/projects/**/links", (r) => {
     linkCalls.push({ url: r.request().url(), method: r.request().method() });
-    return r.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify({ url: `${BASE_URL}/revisione/abc123` }) });
+    return r.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify({ url: `${BASE_URL}/review/test-private-review-token` }) });
   });
 
   await page.goto(`${BASE_URL}/editor/test123`, { waitUntil: "domcontentloaded", timeout: 60000 });
@@ -63,6 +64,10 @@ console.log("— /editor/<id>: Condividi → Copia link e Pubblica —");
     linkCalls.some((c) => /\/api\/collaboration\/projects\/test123\/links$/.test(c.url) && c.method === "POST"),
     `POST /api/collaboration/projects/test123/links inviata (${linkCalls.length})`,
   );
+  check(await page.evaluate(() => navigator.clipboard.readText()) === `${BASE_URL}/review/test-private-review-token`, "il link privato arriva negli appunti");
+  // La notifica è temporanea e Sonner la sospende mentre il mouse le è sopra.
+  await page.mouse.move(0, 0);
+  await page.locator('[data-sonner-toast]').waitFor({ state: "hidden", timeout: 10_000 });
 
   await page.click('[data-testid="navbar-share"]');
   await page.waitForSelector('[data-testid="navbar-publish"]', { timeout: 5000 });

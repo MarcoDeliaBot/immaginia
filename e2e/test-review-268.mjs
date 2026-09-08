@@ -62,7 +62,7 @@ const intercetta = (page) => {
             createdAt: new Date(Date.now() - 86_400_000).toISOString(),
           },
         ],
-        review: { status: stato.reviewStatus, actorName: null },
+        review: { status: stato.reviewStatus, actorName: null, revision: "a".repeat(64), receipts: [] },
       });
     }
     if (path.endsWith("/comments") && route.request().method() === "POST") {
@@ -98,6 +98,7 @@ const intercetta = (page) => {
 const PNG =
   "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8BQDwAEhQGAhKmMIQAAAABJRU5ErkJggg==";
 const paginaConImmagine = async (page) => {
+  await page.addInitScript(() => localStorage.setItem("immaginia.lang", "it"));
   await page.route("**/copertina-prova-268*.png", (route) =>
     route.fulfill({
       status: 200,

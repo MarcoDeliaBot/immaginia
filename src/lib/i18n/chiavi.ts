@@ -16,7 +16,15 @@
 // Qui dentro non c'e' nessun valore: solo `import type`, che sparisce in
 // compilazione. Questo file non esiste a runtime.
 // ─────────────────────────────────────────────────────────────────────────────
+import type { enDiagram } from "./en-diagram";
+import type { enBulk } from "./en-bulk";
+import type { enWatermark } from "./en-watermark";
+import type { enAnimate } from "./en-animate";
+import type { enApps } from "./en-apps";
+import type { enMockup } from "./en-mockup";
 import type { en } from "./en";
+import type { enCampaign } from "./en-campaign";
+import type { enWorkflows } from "./en-workflows";
 import type { enBlogAi } from "./en-blogai";
 import type { enNotif } from "./en-notif";
 import type { enVideo } from "./en-video";
@@ -50,6 +58,14 @@ import type { enCommunity } from "./en-community";
 
 /** Ogni chiave che un dizionario deve avere: quelle base piu' quelle estratte. */
 export type TranslationKey =
+  | keyof typeof enMockup
+  | keyof typeof enApps
+  | keyof typeof enAnimate
+  | keyof typeof enWatermark
+  | keyof typeof enBulk
+  | keyof typeof enDiagram
+  | keyof typeof enWorkflows
+  | keyof typeof enCampaign
   | keyof typeof en
   | keyof typeof enVideo
   | keyof typeof enSupport

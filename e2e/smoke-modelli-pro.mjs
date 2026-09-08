@@ -135,11 +135,11 @@ try {
     const quante = await schede.count();
     check(quante === 3, `tre modelli in pagina (${quante})`);
 
-    // La corona segue il DATO, non è decorazione: due su tre.
-    const corone = await page
-      .locator('[data-testid="pro-preview-griglia"] svg')
-      .evaluateAll((n) => n.filter((x) => x.classList.toString().includes("crown")).length);
-    check(corone === 2, `la corona sta sui DUE riservati, non su tutti (${corone})`);
+    // Il segno Pro è la gemma accessibile della voce 161, non più una corona.
+    const segni = await schede.locator('svg[role="img"][aria-label]').count();
+    check(segni === 2, `il segno Pro sta sui DUE riservati (${segni})`);
+    check(await schede.nth(1).locator('svg[role="img"][aria-label]').count() === 0,
+      "il modello gratuito non mostra il segno Pro");
 
     // ⚠️ LA CONTROPROVA, PER PRIMA: il modello libero non deve chiedere soldi.
     await schede.nth(1).click();

@@ -112,6 +112,8 @@ import { createBlendTools } from "@/features/editor/utils/editor-blend";
 import { createPixelTools } from "@/features/editor/utils/editor-pixel-tools";
 import { createQrCompositionTools } from "@/features/editor/utils/editor-qr-composition";
 import { createBulkTools } from "@/features/editor/utils/editor-bulk";
+import { createCampaignBridge } from "@/features/editor/utils/campaign-bridge";
+import { createTextFormatting } from "@/features/editor/utils/editor-text-formatting";
 import { createPaletteTools } from "@/features/editor/utils/editor-palette";
 import { createCollageTools } from "@/features/editor/utils/editor-collage";
 import { createStyleCropTools } from "@/features/editor/utils/editor-style-crop";
@@ -1396,62 +1398,7 @@ const buildEditor = ({
 
       return value;
     },
-    changeFontLinethrough: (value: boolean) => {
-      canvas.getActiveObjects().forEach((object) => {
-        if (isTextType(object.type)) {
-          // @ts-expect-error
-          // Faulty TS library, linethrough exists.
-          object.set({ linethrough: value });
-        }
-      });
-      canvas.renderAll();
-    },
-    getActiveFontLinethrough: () => {
-      const selectedObject = selectedObjects[0];
-
-      if (!selectedObject) {
-        return false;
-      }
-
-      // @ts-expect-error
-      // Faulty TS library, linethrough exists.
-      const value = selectedObject.get("linethrough") || false;
-
-      return value;
-    },
-    changeFontStyle: (value: string) => {
-      canvas.getActiveObjects().forEach((object) => {
-        if (isTextType(object.type)) {
-          // @ts-expect-error
-          // Faulty TS library, fontStyle exists.
-          object.set({ fontStyle: value });
-        }
-      });
-      canvas.renderAll();
-    },
-    getActiveFontStyle: () => {
-      const selectedObject = selectedObjects[0];
-
-      if (!selectedObject) {
-        return "normal";
-      }
-
-      // @ts-expect-error
-      // Faulty TS library, fontStyle exists.
-      const value = selectedObject.get("fontStyle") || "normal";
-
-      return value;
-    },
-    changeFontWeight: (value: number) => {
-      canvas.getActiveObjects().forEach((object) => {
-        if (isTextType(object.type)) {
-          // @ts-expect-error
-          // Faulty TS library, fontWeight exists.
-          object.set({ fontWeight: value });
-        }
-      });
-      canvas.renderAll();
-    },
+    ...createTextFormatting(canvas, selectedObjects),
     changeOpacity: (value: number) => {
       canvas.getActiveObjects().forEach((object) => {
         object.set({ opacity: value });
@@ -1462,6 +1409,7 @@ const buildEditor = ({
     ...createPixelTools({ canvas, save }),
     // Creazione in blocco da un foglio di calcolo (26/7, B2).
     ...createBulkTools({ canvas, save, pagesRef, newPageId, firePagesChanged, maxPages: MAX_PAGES }),
+    ...createCampaignBridge({ canvas, save, pagesRef, activePageIdRef, pageTransitionRef, skipSave, newPageId, firePagesChanged, maxPages: MAX_PAGES, invalidateHistory: (ids) => ids.forEach((id) => pageHistoryCacheRef.current.delete(id)), activePageChanged: () => { canvasHistory.current = [JSON.stringify(canvas.toJSON(JSON_KEYS))]; setHistoryIndex(0); autoZoom(); } }),
     // Ricolorare tutto il disegno in un clic (27/7, C5).
     ...createPaletteTools({ canvas, save, loadJson }),
     bringForward: () => {

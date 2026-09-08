@@ -14,7 +14,7 @@
 // ─────────────────────────────────────────────────────────────────────────────
 import { chromium } from "playwright";
 
-import { BASE_URL } from "./e2e-base.mjs";
+import { apriEditorReale } from "./editor-reale.mjs";
 
 const fallite = [];
 const check = (c, m) => {
@@ -48,11 +48,13 @@ const aspettaTesto = async (frammento, ms = 8000) => {
 };
 
 try {
-  await pg.goto(`${BASE_URL}/demo`, { waitUntil: "domcontentloaded", timeout: 60_000 });
+  // Il guasto di un upload si prova sul progetto autenticato con server finto.
+  await apriEditorReale(pg);
   await pg.waitForFunction(() => Boolean(window.__ed), undefined, { timeout: 45_000 });
 
   await pg.locator('[data-testid="sidebar-images"]').click();
-  await pg.waitForSelector('input[type="file"]', { state: "attached", timeout: 10_000 });
+  const campoUpload = pg.getByTestId("image-upload-input");
+  await campoUpload.waitFor({ state: "attached", timeout: 10_000 });
 
   // ── 1. IL LIMITE E' SCRITTO ──
   check(await aspettaTesto("16"), "il limite (16 MB) è scritto sotto il pulsante");
@@ -60,21 +62,21 @@ try {
   // ── 2. UNA FOTO TROPPO PESANTE LO DICE, SENZA CARICARE NIENTE ──
   // 17 MB: appena oltre il tetto. Il controllo deve scattare PRIMA di spedire,
   // altrimenti da telefono si aspetta il caricamento per sentirsi dire di no.
-  // Attenzione a cosa si conta: UploadThing chiama il proprio endpoint anche
-  // solo per configurarsi. Contare «una richiesta qualsiasi» direbbe «l'ha
-  // spedita» anche quando non ha spedito niente — un rosso per il motivo
-  // sbagliato, che e' l'errore che sto cercando di non fare da due giorni.
-  // Quello che conta e' se e' partito un corpo grosso, cioe' il FILE.
+  // Si osserva la porta attuale /api/upload: il vecchio endpoint UploadThing
+  // non è più usato. Prima zero chiamate; poi il PNG valido deve raggiungere
+  // esattamente una volta il server simulato che risponde 500.
   let bytesSpediti = 0;
+  let caricamenti = 0;
   pg.on("request", (req) => {
-    if (!/uploadthing|ingest|utfs\.io/.test(req.url())) return;
+    if (new URL(req.url()).pathname !== "/api/upload") return;
+    caricamenti++;
     const corpo = req.postData();
     if (corpo && corpo.length > 1_000_000) bytesSpediti += corpo.length;
   });
-  await pg.route("**/api/uploadthing**", (r) =>
+  await pg.route("**/api/upload", (r) =>
     r.fulfill({ status: 500, contentType: "application/json", body: "{}" }),
   );
-  await pg.locator('input[type="file"]').setInputFiles({
+  await campoUpload.setInputFiles({
     name: "foto-telefono.jpg",
     mimeType: "image/jpeg",
     buffer: Buffer.alloc(17 * 1024 * 1024, 7),
@@ -82,6 +84,7 @@ try {
   const avvisata = await aspettaTesto("17");
   check(avvisata, "una foto da 17 MB viene rifiutata dicendo quanto pesa");
   check(bytesSpediti === 0, `e il file non parte nemmeno: nessuna attesa inutile (${bytesSpediti} byte)`);
+  check(caricamenti === 0, "la foto oltre il limite non chiama l'upload");
 
   // ── 3. UN CARICAMENTO CHE FALLISCE LO DICE ──
   // Un PNG minuscolo, quindi sotto il limite: qui a fallire è il server (in
@@ -114,7 +117,7 @@ try {
     "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8BQDwAEhQGAhKmMIQAAAABJRU5ErkJggg==",
     "base64",
   );
-  await pg.locator('input[type="file"]').setInputFiles({
+  await campoUpload.setInputFiles({
     name: "piccola.png",
     mimeType: "image/png",
     buffer: png,
@@ -128,6 +131,7 @@ try {
     /* resta vuoto: sotto diventa un FAIL che dice cosa è comparso */
   }
   check(messaggio.length > 0, `un caricamento fallito non resta muto (visto: "${messaggio}")`);
+  check(caricamenti === 1, "il secondo errore proviene dall'upload simulato, non dal limite di peso");
   // E deve dire qualcosa: un codice d'errore o una sigla non aiutano nessuno.
   // La soglia è bassa apposta — serve a escludere «ko» o «500», non a
   // giudicare la prosa. La frase più corta fra le 32 lingue supera i 30

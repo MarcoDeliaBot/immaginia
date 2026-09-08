@@ -1,6 +1,6 @@
 # CONTINUA.md — Stato del progetto Immaginia (per riprendere il lavoro)
 
-> Aggiornato: **6 settembre 2026** · ultima release numerata: roadmap
+> Aggiornato: **7 settembre 2026** · ultima release numerata: roadmap
 > 2026.08.03-103. Questo file È la memoria del progetto.
 > ⚠️ **La versione è ferma al 3 agosto e la data no, ed è giusto così**: dal 3/8
 > le consegne escono **senza numero di release**, quindi il numero non misura
@@ -24,6 +24,152 @@
 > pretende, e `e2e/smoke-i18n-estratti.mjs` apre in browser ogni superficie
 > estratta per verificare che non compaia una chiave grezza al posto del testo.
 
+
+## 7 settembre 2026 — passaggio al sistema che pubblica già, senza chiedere chiavi a Marco
+
+Marco non conosce DATABASE_URL e ha chiesto di cercare autonomamente la
+configurazione oppure preparare un prompt dettagliato per il sistema che
+pubblica regolarmente. Preparato il secondo percorso:
+`docs/PROMPT-PASSAGGIO-PUBBLICAZIONE-7-SETTEMBRE-2026.md`, collegato nell'indice.
+La richiesta precedente di indicare una copia locale della chiave è ritirata.
+La variabile esiste su Vercel; l'assenza osservata riguarda il percorso Linux
+esaminato, non prova che il sito non abbia un database o non possa pubblicare.
+
+Ricontrollo alle 16:48 UTC: ramo consegna pulito e remoto ad `ae397cb9`, PR #44
+aperta in bozza; main remoto e www a `9583ac0f73d7`. Canonico Linux pulito ma
+avanti di dieci commit, HEAD `b58cac9d9`: il prompt prescrive di conservarli e
+verificare le correzioni sovrapposte prima di integrare. Contiene le sei funzioni,
+i dieci file di prova rimasti da trattare, i controlli e la ricevuta finale attesa.
+Esplicita anche il passaggio automatico dal secco con codice 3 all'applicazione
+nel publisher: nessuna migrazione pregressa va applicata alla cieca per pubblicare.
+
+Questo blocco aggiorna soltanto documenti e riferimenti. Nessuna connessione o
+migrazione Neon, modifica al canonico Linux o pubblicazione su www eseguita.
+
+## 7 settembre 2026 — controllo completo prima del rilascio richiesto da Marco
+
+Integrato main `0c99d8c8`, conservando footer, Note/Cronologia e interruttore
+della barra pagine. Corrette due prove: App cercava nel dizionario precedente;
+il limite richieste dipendeva da sei operazioni entro 50 ms (ora scade soltanto
+la fixture PGlite, conservando la verifica dell'upsert vero).
+
+Le pagine dev di Analisi e Serie eseguivano `notFound()` all'importazione e
+ignoravano il collaudo: guardia spostata nel rendering. Build normale: due
+risposte HTTP 404 e nessuna rejection non gestita all'avvio. `npm run check`
+intero verde (5.933 prove, 9 TODO). Staging completo terminato: 31 gruppi,
+22 verdi e 9 rossi, codice 1. Corrette e riprovate con successo 13 prove
+obsolete: revisione/miniatura/lingua, link e appunti, CSV, dizionario font
+pubblico, GIF gratuita, upload attuale, segno Pro, selettore del titolo,
+stili statici anonimi e chiave fittizia del recupero dopo iscrizione.
+
+Restano difetti reali: due finestre sovrapposte con `?`, richiesta del peso
+700 inesistente di Luckiest Guy, residuo 144-C (2,25 px), quattro fotografie
+della 258 mancanti e due comandi Admin da 39 px. Restano inoltre alcune prove
+da riallineare o indagare: cornici-lettere non compila, censimento dei formati
+di export, conteggio template, sezione Cornici e Anteprima della scheda pubblica.
+Il rapporto elenca le cause accertate e distingue quelle ancora non isolate.
+La misura del contrasto è affidabile: 321 casi sotto soglia su 200 aperture,
+non 321 difetti distinti. Nessuna soglia del prodotto è stata alzata.
+
+Anteprima `ca54410f` Ready e verificata in Chrome: «Percorsi guidati» apre la
+finestra prima di File. Guida completata con «Impostazioni → Voci della barra
+laterale → In blocco», che può essere nascosto. Le correzioni successive sono
+alle prove e ai documenti, non al codice compilato. Su www è stata osservata
+la pubblicazione di un'altra sessione, `9583ac0f73d7`: non è questa consegna.
+
+Il controllo dei dizionari ricostruiva il medesimo grafo per ogni frammento:
+ora lo conserva per la durata della verifica. Rapporto prima/dopo identico
+(129 righe), nuova esecuzione 24,919 s. Nessun tetto o controllo rimosso.
+
+Il collegamento DB manca anche nel file locale Linux; Vercel lo conserva
+Sensitive. Chiesto a Marco solo il percorso di una copia esistente, nessuna
+credenziale in chat. Nessuna connessione a Neon effettuata. Dettagli e stato:
+`docs/VERIFICA-PUBBLICAZIONE-7-SETTEMBRE-2026.md`.
+
+## 7 settembre 2026 — conservazione online e integrazione delle sei novità
+
+Su richiesta di Marco sono stati salvati su GitHub il codice dei sei percorsi,
+il piano con 40 idee e dieci prompt, le analisi e il cantiere originale ricevuto.
+L'ingresso unico è `docs/INDICE-MARCO.md`. Backup: `codex/six-product-workflows`
+(`2af3b9ed`); integrazione: `codex/six-workflows-release`, PR #44. L'anteprima
+Vercel di `61565fae` è Ready: non è una ricevuta di pubblicazione su www.
+
+La roadmap pubblica mancava dei testi di 19 consegne registrate come concluse:
+aggiunti dai criteri canonici, rimossi i riferimenti superati dalle cose da fare,
+rigenerati elenco e pagina (103 consegne; controllo 7/7). Il registro completo
+rimane intatto. Il banco locale con dati simulati non viene esposto in rete.
+
+L'integrazione ha fatto emergere difetti preesistenti nei controlli: aggiornato
+fast-uri a 3.1.7; 33 testi fuori registro corretti; due conteggi di colori su
+gradienti fissi aggiornati dopo aver verificato i due hover; tre screenshot
+diagnostici affidati al raccoglitore esistente. La finta base dati delle prove
+anteprime ora distingue la SELECT degli ID dalla DELETE (entrambe necessarie).
+
+Il rito conteneva due copie identiche consecutive del controllo schema: ora
+lo esegue una sola volta, con le stesse protezioni. Le prove verificano anche
+il rifiuto del push per errori del migratore o nome assente. Non sono state
+eseguite query né migrazioni su Neon. La fotografia e l'adozione della produzione
+restano attività distinte da questa conservazione.
+
+Per il peso dell'editor, 151 testi di pannelli diventano dizionari caricati con
+quei pannelli; i 28 testi del calendario sono nel dizionario del Planner.
+Valori inglesi e chiavi restano gli stessi. Nessun tetto di peso alzato.
+TypeScript, lint, build Linux e budget sono verdi; tredici suite browser
+pertinenti sono passate, con lingua italiana esplicita nelle due prove dei vecchi
+bug e pannelli nuovi aperti nella verifica delle traduzioni. Peso finale
+402daa51: 1.688.542 B raw / 518.073 B gzip. La consegna online e il blocco del
+passaggio a www sono in docs/CONSEGNA-7-SETTEMBRE-2026.md; gli esiti per versione
+in docs/verifiche-sei-percorsi-2026-09-07.json. Non è stato eseguito lo staging
+completo di main e non è stata toccata la configurazione del publisher installato.
+
+## 6 settembre 2026 — rendere riconoscibile il pulsante dei percorsi
+
+Marco non trovava «Percorsi guidati», citato nella consegna: la barra mostrava
+soltanto un'icona con titolo al passaggio del mouse. Il pulsante ora mostra il
+testo tradotto per esteso, prima di File, anche nella barra scorrevole mobile.
+La guida distingue l'accesso a foto/annunci/presentazioni da quello alle
+campagne, che usano In blocco. Nessun cambiamento al comportamento del motore.
+Correzione nella copia locale e nel suo collaudo; non attesta pubblicazione.
+
+## 6 settembre 2026 — sei percorsi guidati, implementazione locale
+
+Marco ha chiesto **tutte e sei le novità, iniziando dalle prime due**. Il lavoro
+è isolato nel ramo `codex/six-product-workflows`, base `7f2705cd`; questa voce
+non attesta una fusione né una pubblicazione.
+
+1. Campagne da CSV collegate tramite ID stabili: confronto prima/dopo, foto
+   adattate al riquadro, modifiche manuali conservate, anteprime obbligatorie,
+   rifiuto del confronto superato, annullamento e copia del progetto precedente.
+2. Decisioni del cliente legate alla revisione salvata: copie nelle versioni
+   esistenti, ricevute firmate dal server, transazione e controllo della versione,
+   storico e nuova revisione dopo ogni modifica. La decisione riguarda soltanto
+   l'anteprima mostrata (prima pagina), limite esplicito nella schermata.
+3. Foto prodotto: fondali da studio e ombra modificabile su una copia, senza
+   alterare i pixel del prodotto; confronto e controllo umano.
+4. Varianti pubblicitarie: titoli e ipotesi forniti dall'utente, ZIP con impronte
+   delle immagini, risultati CSV riferiti ai file esportati, confronto descrittivo.
+5. Presentazioni da 3/5/10 minuti: essenziali e fonti conservate, pagine facoltative
+   selezionate nel tempo stimato, testo leggibile, progetto modificabile e prova.
+6. Prova gratuita con download e recupero esplicito prima dell'iscrizione:
+   IndexedDB nel browser, copia conservata se il server rifiuta il salvataggio,
+   richiesta idempotente nell'account senza sovrascrivere modifiche successive.
+
+Non sono stati aggiunti servizi a pagamento, connettori commerciali o tabelle.
+Nessuna connessione a Neon e nessuna modifica a progetti reali durante le prove.
+Le rotte sono state collaudate con PGlite; il browser usa API sostituite e file
+realmente generati. Le nuove smoke sono registrate nella suite esistente.
+
+Traduzioni reali nelle sette lingue principali; ripiego inglese per le altre,
+elencato per chiave/lingua secondo CLAUDE.md. Corretti anche sette vecchi testi
+di cortesia fuori registro e due suite esistenti dimenticate nei gruppi.
+Il caricatore dei file JSON ora usa il controllo nativo: compensa il costo
+delle nuove funzioni senza alzare i tetti. I cataloghi e i motori rimangono
+caricati su richiesta. La memoria dell'editor principale resta sotto 2.110 righe.
+
+Guida per Marco: `docs/SEI-PERCORSI-GUIDATI.md`.
+Ricevuta dei controlli e limiti: `docs/RICEVUTA-SEI-PERCORSI.md`.
+La pubblicazione delle nuove funzioni richiede il percorso canonico dedicato;
+le autorizzazioni dei precedenti hotfix non sono state usate per pubblicarle.
 
 ## 6 settembre 2026 — testi visibili ma non selezionabili con il mouse
 
@@ -27667,3 +27813,35 @@ sistemato i due commit ma avrebbe cancellato ciò che è successo. Si aggiunge
 invece questo commit, firmato correttamente: Vercel guarda l'autore del commit
 che deploya, quindi la pubblicazione riparte — e la traccia dell'errore resta
 scritta qui, dove serve.
+# 7 settembre 2026 — conservazione online richiesta da Marco
+
+Marco chiede di ritrovare tutta la roadmap e mettere online i lavori. Punto di
+ingresso: `docs/INDICE-MARCO.md`. Le analisi, il piano con 40 idee e dieci prompt,
+il cantiere fornito e la ricevuta della selezione sono copiati in `docs/strategia/`;
+gli originali locali restano intatti. Il ramo conserva le sei novità e la guida.
+Il `main` remoto è avanzato a `443785c4`, verificato anche su `/api/health`:
+prima della pubblicazione va integrato conservando le altre modifiche.
+La richiesta di Marco autorizza la pubblicazione; backup GitHub e disponibilità
+del prodotto restano due esiti da registrare separatamente.
+# 7 settembre 2026 — integrazione per la pubblicazione delle sei novità
+
+Il salvataggio online è riuscito: ramo `codex/six-product-workflows`, commit
+`2af3b9ed`, con codice, guida e archivio dei documenti in `docs/strategia/`.
+L'integrazione in `codex/six-workflows-release` conserva tutto il `main`
+`443785c4`: dizionari uniti senza chiavi sovrapposte, superfici Style/Remix e
+componenti conservate, Esporta continua ad aprire il pannello Scarica anche
+in demo. Il percorso gratuito approvato da Marco consente ora il download
+locale dal pannello; la prova conserva l'apertura richiesta il 7 settembre e
+verifica il PNG effettivo. La lista rigenerata conserva 110 attività aperte,
+19 bloccate e 162 completate correnti. TypeScript e lint dell'integrazione
+verificati su Windows; verifiche Linux e ricevuta online ancora da completare.
+# 7 settembre 2026 — aggiornamento fast-uri richiesto dal cancello di rilascio
+
+Il controllo Linux supera TypeScript e lint, poi si ferma su quattro advisory
+di `fast-uri` 3.1.5. Il lock viene aggiornato alla patch 3.1.7, compatibile con
+i consumatori attuali (`^3.0.1`): cambiano solo versione, URL e impronta di
+quel pacchetto. La 3.1.6 ha ulteriori difetti, corretti nella 3.1.7 secondo
+gli advisory del manutentore. Nessuna nuova eccezione o soglia modificata.
+Le dipendenze Windows condivise restano intatte; le verifiche Linux usano
+una copia separata delle dipendenze. Fonte:
+https://github.com/fastify/fast-uri/security/advisories/GHSA-58mr-gqgx-xq4g

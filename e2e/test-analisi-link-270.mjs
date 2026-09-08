@@ -40,11 +40,15 @@ const browser = await chromium.launch({
   executablePath: process.env.CHROMIUM_PATH || undefined,
   args: ["--no-sandbox"],
 });
-const ctx = await browser.newContext({ viewport: { width: 1400, height: 900 } });
+// La prova usa risposte simulate: il service worker non deve aggirarle.
+const ctx = await browser.newContext({ viewport: { width: 1400, height: 900 }, serviceWorkers: "block" });
 const page = await ctx.newPage();
 
 let csvChiesto = 0;
-await page.route("**/api/short-links**", (route) => {
+await ctx.route(`${BASE_URL}/s/${RIGHE[0].code}`, (route) => route.fulfill({
+  status: 200, contentType: "text/html", body: "<main>Progetto condiviso di prova</main>",
+}));
+await ctx.route("**/api/short-links**", (route) => {
   const url = new URL(route.request().url());
   if (url.searchParams.get("formato") === "csv") {
     csvChiesto++;
@@ -118,6 +122,7 @@ try {
   const promessaCsv = page.waitForEvent("download", { timeout: 10_000 }).catch(() => null);
   await page.locator('[data-testid="analisi-csv"]').click();
   const scaricato = await promessaCsv;
+  check(csvChiesto === 1, "l'esportazione richiede il CSV alla rotta prevista");
   if (!scaricato) {
     check(false, "l'export CSV non ha prodotto un file");
   } else {
@@ -129,7 +134,7 @@ try {
       const [, link, destinazione] = r.split(",");
       return link?.startsWith(`${BASE_URL}/s/`) && destinazione?.startsWith(`${BASE_URL}/`);
     });
-    check(tutteAssolute, `il CSV porta URL assoluti (${righe.length} righe)`);
+    check(tutteAssolute && righe.length === RIGHE.length, `il CSV porta tutte le righe con URL assoluti (${righe.length} righe)`);
   }
 } catch (e) {
   check(false, `guasto: ${String(e.message ?? e).slice(0, 200)}`);
