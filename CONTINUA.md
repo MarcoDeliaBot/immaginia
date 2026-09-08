@@ -25,6 +25,14 @@
 > estratta per verificare che non compaia una chiave grezza al posto del testo.
 
 
+## 8 settembre 2026 — P10: controllo DB sbloccato, parte il rilascio
+
+Adozione dichiarata effettuata e riletta alle 20:30 UTC dal commit93cb392e2:
+una ricevuta, registro futuro vuoto e vecchio registro assente. Catalogo
+applicativo identico; secco ordinario e idempotenza verdi con zero scritture.
+Ricevuta completa in docs/migratore-194/ricevuta-p10-adozione-2026-09-08.json.
+Resta da completare e verificare la pubblicazione delle cure su www.
+
 ## 8 settembre 2026 — P10: soluzione del registro DB e pubblicazione autorizzate
 
 Marco ordina di risolvere il blocco tecnico e andare online su www. La P10,

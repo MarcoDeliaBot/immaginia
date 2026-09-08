@@ -1,5 +1,18 @@
 # Baseline dichiarata — 8 settembre 2026, P10 / incarico 194
 
+**ADOZIONE P10 VERIFICATA — 8 settembre, 20:30 UTC.** Dal commit canonico
+`93cb392e2d02d7d13f8d76e20be43d19107439c6` eseguito il comando distinto:
+codice 0, commit confermato, tre DDL dei metadati e una sola ricevuta.
+Rilettura: una baseline, zero migrazioni future, vecchio registro assente;
+catalogo applicativo identico (96 tabelle, 753 colonne, 747 vincoli, 217
+indici). Secco ordinario 0 e ripetizione 0 con zero scritture. Nessun vecchio
+SQL applicato, nessuna tabella o riga applicativa modificata dal comando.
+Il blocco DB e risolto; resta il rito completo e la verifica del nuovo commit
+su www. La ricevuta tecnica e in
+[ricevuta-p10-adozione-2026-09-08.json](ricevuta-p10-adozione-2026-09-08.json).
+
+**Le note successive descrivono anche le fasi precedenti all'atto.**
+
 Questo documento descrive il percorso implementato e provato per
 riconoscere il database esistente senza inventare la sua storia. **Alla
 stesura, l'adozione reale e il rilascio delle nuove cure sono ancora da

@@ -1,5 +1,18 @@
 # Pubblicazione dell'8 settembre 2026 — diagnosi e prossimo intervento
 
+**ADOZIONE P10 VERIFICATA — 8 settembre, 20:30 UTC.** Dal commit canonico
+`93cb392e2d02d7d13f8d76e20be43d19107439c6` eseguito il comando distinto:
+codice 0, commit confermato, tre DDL dei metadati e una sola ricevuta.
+Rilettura: una baseline, zero migrazioni future, vecchio registro assente;
+catalogo applicativo identico (96 tabelle, 753 colonne, 747 vincoli, 217
+indici). Secco ordinario 0 e ripetizione 0 con zero scritture. Nessun vecchio
+SQL applicato, nessuna tabella o riga applicativa modificata dal comando.
+Il blocco DB e risolto; resta il rito completo e la verifica del nuovo commit
+su www. La ricevuta tecnica e in
+[ricevuta-p10-adozione-2026-09-08.json](ricevuta-p10-adozione-2026-09-08.json).
+
+**Le note successive descrivono anche le fasi precedenti all'atto.**
+
 > **Aggiornamento P10, 8 settembre:** Marco ha ordinato di risolvere il blocco tecnico e andare online su www. L'autorizzazione esplicita successiva supera il piano di approvazione separata riportato nello storico qui sotto. Comando, manifesto esatto, ritorno e prove sono ora concreti in [BASELINE-8-SETTEMBRE.md](BASELINE-8-SETTEMBRE.md). Backup completo e ripristino isolato sono verdi. Si procede alla sola adozione dei metadati prevista da quel comando e alla pubblicazione; nessuna tranche T2/T3 o vecchia ricevuta inventata. Al momento di questa nota l'adozione reale deve ancora essere eseguita.
 
 
