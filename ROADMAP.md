@@ -15,6 +15,7 @@
 
 | Voce | Agente | Presa il | Note |
 |---|---|---|---|
+| **182 — ripresa pubblicazione P6** | Codex, con due assistenti coordinati | 8/9 | **PRESA.** PR 44 gia fusa; diagnosi dei tre gruppi rossi dell ultima corsa, pubblicazione autorizzata da Marco con pubblica-con-db.sh e ricevuta health + screenshot. Cure in worktree dedicato, integrazione e pubblicazione dal canonico. |
 | **235** | ZCode | 28/8 | **PRESA.** Analisi delle condivisioni: pagina per progetto con totali/uniche/serie/CSV, cancello Pro lato server, migrazione per le visite uniche. |
 | **234** | — | 28/8 | ⚠️ NON PRESA (è la più delicata: apre la scrittura pubblica — serve un collaudo dedicato a due sessioni). |
 | **233** | ZCode | 28/8 | **PRESA.** Link personalizzato: l'utente Pro sceglie il codice, regole server (alfabeto, riservate, unicità, cancello abbonamento verificato lato server). |

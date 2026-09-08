@@ -249,3 +249,7 @@ La catena completa (fusione PR 44 + triage + cure) e committata in locale
 su main fino a ea95b7bd e registri fino a questo commit: aspetta SOLO un
 publish con staging verde, che e questione dei due punti sopra.
 
+
+## 10. RIPRESA VERIFICATA DEL 8/9 — Codex
+
+Confermata la **strada B**, gia completata in e9072c4ad: nessuna nuova fusione della PR 44. Fetch: main locale fe5d54704, pulito, 46 commit avanti a origin/main. L ultimo rapporto (corsa 14:35, fe5d5470) corregge la sintesi precedente: **tre** gruppi rossi, social, editor-color e pages-44. La demo pubblica mostra ancora la tastiera. P6 e collegata alla voce **182** e resta IN CORSO fino alla ricevuta online. Diagnosi e cure in worktree dedicato; non si attribuiscono i rossi al carico senza misure. DATABASE_URL gia presente: nessuna chiave richiesta.
