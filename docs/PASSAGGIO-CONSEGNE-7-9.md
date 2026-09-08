@@ -10,6 +10,19 @@ verde, aiuto9/9, scorciatoie4/4, contrasto8/8 e tutorial17/17, primo tentativo.
 La rimozione e stata vista sul banco; serve ancora la pubblicazione e uno
 screenshot nuovo dal normale editor www.
 
+**P11, correzione del banco mobile dopo la corsa233906.** La prima corsa
+del commit33c9947e ha superato la fase1, poi mobile-recovery e risultato
+204/205 due volte: pretendeva almeno un comando flottante, che P11 rimuove.
+La corsa e stata fermata al primo rosso noto (fase2 codice143, semaforo
+spento), senza push. Il controllo e stato corretto conservando geometria
+banner/rail e assenza di coperture: lo stesso rilevatore deve ora vedere
+un ostacolo aggiunto su un angolo di Rifiuta e tornare alla misura reale
+dopo averlo tolto. Mobile206/206 al primo tentativo sul build P11 esistente.
+Nessuna modifica aggiuntiva al prodotto e nessun segreto DB nelle prove.
+Log conservati: runs/20260908T233906+0200-33c9947e-emergency.log e
+/tmp/codex-p11-mobile-corretto.log. Riparte il rito completo; nuova ricevuta
+www ancora da produrre.
+
 **Il rilascio precedente P6/P10 E ONLINE:** commit
 `f72e1940a8b6fcd9c526c4ad850760bae6bf0d50`, corsa223605 codice0 e31gruppi
 verdi, health `f72e1940a8b6` alle23:16:50locali e screenshot reale
