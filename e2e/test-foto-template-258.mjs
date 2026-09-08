@@ -50,7 +50,10 @@ for (const slug of CINQUE) {
   });
   try {
     await page.goto(`${BASE_URL}/demo`, { waitUntil: "domcontentloaded", timeout: 90_000 });
-    await page.waitForFunction(() => !!window.__ed, { timeout: 60_000 });
+    // il secondo argomento di waitForFunction e l ARGOMENTO della funzione,
+    // non le opzioni: cosi il timeout effettivo era il default di 30s e sotto
+    // carico l idratazione non bastava. (undefined arg, opzioni al posto giusto)
+    await page.waitForFunction(() => !!window.__ed, undefined, { timeout: 60_000 });
     await page.evaluate(async (j) => {
       await window.__ed.loadJson(j);
     }, json);
@@ -59,7 +62,8 @@ for (const slug of CINQUE) {
         const c = window.__ed?.canvas ?? window.__ed?.getCanvas?.();
         return c && c.getObjects().some((o) => String(o.objectId ?? "").startsWith("obj_foto258-"));
       },
-      { timeout: 20_000 },
+      undefined,
+      { timeout: 30_000 },
     );
     await page.waitForTimeout(800); // l'immagine finisce di decodificare
 
