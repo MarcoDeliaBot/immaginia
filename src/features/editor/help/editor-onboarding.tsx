@@ -128,7 +128,7 @@ export const EditorOnboarding = ({ autoStart = true }: EditorOnboardingProps) =>
     }
     setOpen(false);
     requestAnimationFrame(() => {
-      const fallback = document.querySelector<HTMLElement>('[data-testid="help-fab"]');
+      const fallback = document.querySelector<HTMLElement>('[data-testid="sidebar-aiuto"]');
       const destination = previousFocus.current?.isConnected
         ? previousFocus.current
         : fallback;

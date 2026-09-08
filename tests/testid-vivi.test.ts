@@ -119,6 +119,9 @@ const sidebarVivo = (testid: string) =>
 
 // ── l'elenco consensito ──
 const TESTID_CONSENSITI = {
+  "e2e/test-help.mjs": [
+    { testid: "help-fab", motivo: "assert-assenza: P11 di Marco, 8/9, rimuove il pulsante viola flottante; aiuto dal menu della colonna sinistra" },
+  ],
   "e2e/test-dock.mjs": [
     { testid: "bottone-scorciatoie", motivo: "assert-assenza: la tastiera esce dalla barra in basso (7/9, ordine di Marco), la prova la sorveglia perché non torni" },
   ],

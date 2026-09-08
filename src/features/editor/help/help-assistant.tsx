@@ -1,8 +1,9 @@
 "use client";
 
 // ─────────────────────────────────────────────────────────────────────────────
-// ASSISTENTE "COME FUNZIONA" (Marco 20/7) — pulsante flottante in basso a destra
-// nell'editor. Apre un pannello che: SCRIVE i passi, li mostra con una DEMO
+// ASSISTENTE "COME FUNZIONA" — si apre dal menu Aiuto della colonna sinistra.
+// P11, Marco 8/9: tolto il pulsante viola flottante in basso a destra.
+// Il pannello SCRIVE i passi, li mostra con una DEMO
 // ANIMATA e li LEGGE ad alta voce (Web Speech, voce nella lingua dell'utente).
 // Ricerca per parole chiave. Contenuti in assist-content.ts (it+en).
 // ─────────────────────────────────────────────────────────────────────────────
@@ -108,18 +109,6 @@ export const HelpAssistant = () => {
 
   return (
     <>
-      {/* pulsante flottante: solo icona, si apre al clic (tooltip col nome) */}
-      <button
-        type="button"
-        data-testid="help-fab"
-        onClick={() => setOpen((o) => !o)}
-        title={t("help.button")}
-        aria-label={t("help.button")}
-        className="fixed bottom-[calc(84px+env(safe-area-inset-bottom))] right-3 z-[67] grid size-12 place-items-center rounded-full grad-magia text-primary-foreground shadow-lg transition hover:brightness-105 lg:bottom-4 lg:right-4 lg:z-[45]"
-      >
-        <Sparkles className="size-5" />
-      </button>
-
       {open && (
         <div
           data-testid="help-panel"

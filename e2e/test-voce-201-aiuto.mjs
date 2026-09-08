@@ -57,7 +57,8 @@ for (const tema of ["giorno", "notte"]) {
     await pg.waitForFunction(() => !!window.__ed, { timeout: 60000 });
     await pg.waitForTimeout(800);
 
-    await pg.click('[data-testid="help-fab"]');
+    await pg.click('[data-testid="sidebar-aiuto"]');
+    await pg.click('[data-testid="aiuto-tutorial"]');
     await pg.waitForSelector('[data-testid="help-panel"]', { timeout: 10000 });
 
     const esito = await pg.evaluate(() => {

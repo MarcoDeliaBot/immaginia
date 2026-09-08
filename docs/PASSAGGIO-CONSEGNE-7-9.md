@@ -1,5 +1,25 @@
 # PASSAGGIO DI CONSEGNE — 7/9 sera, da ZCode al cervello che arriva
 
+**P11 — 8 settembre, pulsante viola flottante da togliere.** Marco ha
+indicato con un cerchio rosso il pulsante con le stelline in basso a destra.
+La rimozione riguarda `help-fab`: il pannello di aiuto rimane raggiungibile
+dal menu `?` della colonna sinistra. Anche il focus dopo il tour torna a quel
+comando. Le quattro prove gia presenti usano i clic sul menu. Richiesta
+registrata come P11, voce274 e ricevuta182. Prova locale conclusa: build:tetto
+verde, aiuto9/9, scorciatoie4/4, contrasto8/8 e tutorial17/17, primo tentativo.
+La rimozione e stata vista sul banco; serve ancora la pubblicazione e uno
+screenshot nuovo dal normale editor www.
+
+**Il rilascio precedente P6/P10 E ONLINE:** commit
+`f72e1940a8b6fcd9c526c4ad850760bae6bf0d50`, corsa223605 codice0 e31gruppi
+verdi, health `f72e1940a8b6` alle23:16:50locali e screenshot reale
+`immaginia-online-f72e1940.png`. Il DB e gia adottato: non rifare l'adozione.
+Il pulsante richiesto in P11 e ancora visibile in quello screenshot: non
+usarlo come ricevuta della nuova rimozione. Rapporto del rilascio precedente:
+`/home/immaginia/.local/state/immaginia/ricevuta-live-8-settembre.md`.
+
+**Di seguito lo storico delle fasi precedenti.**
+
 **ADOZIONE P10 VERIFICATA — 8 settembre, 20:30 UTC.** Dal commit canonico
 `93cb392e2d02d7d13f8d76e20be43d19107439c6` eseguito il comando distinto:
 codice 0, commit confermato, tre DDL dei metadati e una sola ricevuta.
