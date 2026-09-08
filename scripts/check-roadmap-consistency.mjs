@@ -4904,6 +4904,13 @@ const CODA_CANONICA = [
   // parallelo. Tutte `pubblica: null`: sono difetti di contrasto e debiti di
   // nome, non promesse a chi usa Immaginia.
   { voce: 200, nome: "il testo di Continua sparisce sull hover", stato: "Il pulsante «Continua» si cancella sotto il mouse", pubblica: null },
+  // ── 9/9: tre voci nuove dal Cantiere di Claude, registrate da ZCode nei
+  // registri e qui (le 296-304 della scheda del Cantiere e della coda sono
+  // due fili diversi: la 298 della scheda, lo zoom a barra, NON e' la 298
+  // di questa coda).
+  { voce: 302, nome: "cornici stile canva", stato: "Cornici stile Canva: qualsiasi forma chiusa diventa cornice riempibile", pubblica: null },
+  { voce: 303, nome: "note e cronologia nella barra delle pagine", stato: "Note e Cronologia entrano nella barra delle pagine", pubblica: null },
+  { voce: 304, nome: "data inglese della roadmap indietro", stato: "La data inglese della roadmap è indietro", pubblica: null },
 ];
 // ═══════════════════════════════════════════════════════════════════════════
 // L'ELENCO SI DERIVA DALLA TABELLA (3/8, voce 0a) — il gesto torna a essere UNO

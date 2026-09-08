@@ -27,7 +27,7 @@
 
 | Totale attivo | Non iniziate | Parziali | In lavorazione | Bloccate | Posso farle io | Condivise/esterne |
 |---:|---:|---:|---:|---:|---:|---:|
-| **112** | **28** | **63** | **2** | **19** | **74** | **38** |
+| **115** | **31** | **63** | **2** | **19** | **77** | **38** |
 
 ## Lista operativa completa, in ordine di priorità
 
@@ -145,9 +145,12 @@
 | **110** | 🔴 **NON INIZIATA** | 🤖 Io | **298** | **Segnalare alla moderazione richieste e messaggi — *residuo dichiarato della voce 36 al momento della sua chiusura (7/9)*** | Ciò che resta fuori è il gesto di SEGNALE: un utente segnala alla moderazione una richiesta di contatto o un messaggio ricevuto (come esiste già per la community). |
 | **111** | 🔴 **NON INIZIATA** | 🤖 Io | **299** | **La colonna Elementi in una pagina sola, con l’ordine di automo.ai — *da Marco il 7/9 con lo screenshot dell’editor di automo.ai: «mi piaceva tantissimo l’ordine che aveva dato alla colonna... potevamo rubare tantissimo o tutto»*** | Stato: 🔴 NON INIZIATA — l’analisi dei buchi è fatta (7/9). Il progetto GitHub NON esiste: automo.ai è un prodotto commerciale a sorgente chiusa (la parte design è Desygner, licenziata dentro Automo); niente repo… |
 | **112** | 🟡 **PARZIALE** | 🤖 Io | **300** | **I cancelli rossi dei budget: il conto delle feature di oggi — *emersi la sera del 7/9 alla prima pubblicazione dopo il 2/9: la catena dei cancelli era ferma e il conto delle fusioni del pomeriggio è arrivato tutto insieme*** | Resta promesso: la dieta del pacchetto per ri-stringere il tetto, come vuole la tradizione della voce 197 — resta aperta finché quella non è fatta. |
+| **113** | 🔴 **NON INIZIATA** | 🤖 Io | **302** | **Cornici stile Canva — *richiesta P10 di Marco l'8/9 sera col confronto del poster di Canva (mani disegnate con il paesaggio dentro le forme)*** | Il modello «poster personalizzato» (cornice + foto dentro + testi sotto + salva come modello) si costruisce già oggi con cornici, rimuovi-sfondo e vectorizza. |
+| **114** | 🔴 **NON INIZIATA** | 🤖 Io | **303** | **Note e Cronologia entrano nella barra delle pagine — *chiude la decisione aperta dal 7/9: richiesti il 19/7 «in basso a sinistra», eseguiti lo stesso giorno come pillola sopra il canvas (project-dock.tsx), mentre la barra esisteva dal 16/7*** | I due pulsanti entrano in page-strip.tsx come primo gruppo a sinistra (stessa altezza 76 px, stile del «+» e dello zoom), i pannelli si aprono verso l'alto con gli stessi testid (sei smoke li cercano: confronto,… |
+| **115** | 🔴 **NON INIZIATA** | 🤖 Io | **304** | **La data inglese della roadmap è indietro — *contenuti.ts:78 dice «7 September 2026» mentre la canonica va avanti*** | La decisione sull'AGGIUNTA al gate (dataAggiornamento == UPDATED_AT) resta aperta per Marco: il gate è il cancello centrale, non si tocca senza il suo sì esplicito. |
 
 <details>
-<summary><strong>Apri i dettagli completi delle 112 attività</strong></summary>
+<summary><strong>Apri i dettagli completi delle 115 attività</strong></summary>
 
 ### 1 · 132 · Modalità giorno/notte unica in tutto il sito — *chiesta da Marco il 13/8 dopo il collaudo di /roadmap*
 
@@ -1299,6 +1302,36 @@
 
 ---
 
+### 113 · 302 · Cornici stile Canva — *richiesta P10 di Marco l'8/9 sera col confronto del poster di Canva (mani disegnate con il paesaggio dentro le forme)*
+
+**🔴 NON INIZIATA** · **🤖 Io**
+
+**Prossimo passo:** Il modello «poster personalizzato» (cornice + foto dentro + testi sotto + salva come modello) si costruisce già oggi con cornici, rimuovi-sfondo e vectorizza.
+
+**Confine completo:** Due pezzi, nell'ordine: (1) qualsiasi forma chiusa — anche SVG portata dall'utente — diventa cornice riempibile; (2) il trascino della foto sulla forma è il clip immediato. Passo 1 obbligatorio della LETTERA-302 (Gemello 2, dopo la 301): misurare sui file se il meccanismo di riempimento della voce 74 è generico o scritto per-forma, prima di fidarsi della stima. Il modello «poster personalizzato» (cornice + foto dentro + testi sotto + salva come modello) si costruisce già oggi con cornici, rimuovi-sfondo e vectorizza.
+
+---
+
+### 114 · 303 · Note e Cronologia entrano nella barra delle pagine — *chiude la decisione aperta dal 7/9: richiesti il 19/7 «in basso a sinistra», eseguiti lo stesso giorno come pillola sopra il canvas (project-dock.tsx), mentre la barra esisteva dal 16/7*
+
+**🔴 NON INIZIATA** · **🤖 Io**
+
+**Prossimo passo:** I due pulsanti entrano in page-strip.tsx come primo gruppo a sinistra (stessa altezza 76 px, stile del «+» e dello zoom), i pannelli si aprono verso l'alto con gli stessi testid (sei smoke li cercano: confronto,…
+
+**Confine completo:** I due pulsanti entrano in page-strip.tsx come primo gruppo a sinistra (stessa altezza 76 px, stile del «+» e dello zoom), i pannelli si aprono verso l'alto con gli stessi testid (sei smoke li cercano: confronto, confronto-versioni, tabelle-vive, traguardi, icone-libreria, barcode), la pillola sparisce, gli interruttori della voce 226 restano due e coerenti. LETTERA-303, Gemello 1 dopo la 297. Passo 0 accertato da ZCode il 9/9: la LETTERA-200 è su main (cbf280409) ma il lavoro non è stato eseguito da nessuno — nessun commit sposta i pulsanti. Prove: le sei smoke + prova sui pixel a due larghezze e nei due temi.
+
+---
+
+### 115 · 304 · La data inglese della roadmap è indietro — *contenuti.ts:78 dice «7 September 2026» mentre la canonica va avanti*
+
+**🔴 NON INIZIATA** · **🤖 Io**
+
+**Prossimo passo:** La decisione sull'AGGIUNTA al gate (dataAggiornamento == UPDATED_AT) resta aperta per Marco: il gate è il cancello centrale, non si tocca senza il suo sì esplicito.
+
+**Confine completo:** Solo fix di stringa: dataAggiornamento segue la data canonica del registro. LETTERA-304, Gemello 1 dopo la 303. ⚠️ La decisione sull'AGGIUNTA al gate (dataAggiornamento == UPDATED_AT) resta aperta per Marco: il gate è il cancello centrale, non si tocca senza il suo sì esplicito.
+
+---
+
 </details>
 
 ## Completate — non tornano nella coda
@@ -1473,12 +1506,13 @@ posizione a ciò che resta da fare.
 | ✅ **COMPLETATA** | **X96** | **n8n self-hosted disponibile** | Istanza nostra attiva su n8n.primisugoogle.com; l'hosting non è più un blocco per le automazioni. |
 
 <details>
-<summary><strong>Apri lo storico completo delle 164 consegne e release</strong></summary>
+<summary><strong>Apri lo storico completo delle 165 consegne e release</strong></summary>
 
 Lo storico non è una seconda coda: documenta le consegne precedenti, dalla più
 recente alla più antica. Il dettaglio e le prove restano in `ROADMAP.md`.
 
 - ✅ 7/9 (10) — La catena dei cancelli era ferma dal 2/9: nove rossi spenti, il conto dei budget diventa la voce 300
+- ✅ 9/9 (1) — Tre voci nuove dal Cantiere (302, 303, 304) e la ricevuta del pulsante tolto
 - ✅ 7/9 (9) — La colonna Elementi prende l’ordine di automo.ai (voce 299): verificato cosa manca
 - ✅ 7/9 (8) — Le due chiusure rimandate sono fatte: 60 col criterio VERDE, 36 con la produzione in mano (il residuo diventa la 298)
 - ✅ 7/9 (7) — Voce 296: Marco chiede gli import AUTOMATIZZATI — sì, e la porta esiste già

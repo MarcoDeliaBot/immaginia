@@ -1,6 +1,6 @@
 # CONTINUA.md — Stato del progetto Immaginia (per riprendere il lavoro)
 
-> Aggiornato: **8 settembre 2026** · ultima release numerata: roadmap
+> Aggiornato: **9 settembre 2026** · ultima release numerata: roadmap
 > 2026.08.03-103. Questo file È la memoria del progetto.
 > ⚠️ **La versione è ferma al 3 agosto e la data no, ed è giusto così**: dal 3/8
 > le consegne escono **senza numero di release**, quindi il numero non misura
@@ -90,6 +90,17 @@ ufficiale, NEXT_PUBLIC_E2E=true e build:tetto, completa build e controlli di
 tipo. Cursore verificato cinque volte 24/24, foto 50/50, home 15/15 con 11 miniature vere e pages44 77/77. Endpoint recuperato dalla diagnostica autenticata, senza nuove chiavi. La catena precedente fe5d54704 e arrivata online da una pubblicazione esterna durante il lavoro: verificati health e barra pulita. La ricevuta delle nuove cure resta da produrre; nessuna chiusura
 annunciata sulla sola base dei commit. Dettagli e seguito in
 docs/PASSAGGIO-CONSEGNE-7-9.md §10.
+
+## 9 settembre 2026 — tre voci nuove dal Cantiere (302, 303, 304) e le due pubblicazioni della notte
+
+**Pubblicazione.** Due revisioni online e verificate con il health check: **f72e1940a8b6** (la catena del 7-8/9: fusione PR #44, dizionari riparati, trialId, cure dello staging) e **ae99e5b98f4f** (la P11: il pulsante viola con le stelline esce dall'editor — l'aiuto resta al «?» della colonna sinistra).
+
+**Cantiere (registro integrato da ZCode dal blocco di Claude, con le correzioni segnate).** Tre voci nuove:
+· **302** — cornici stile Canva (richiesta **P10** di Marco): forma/SVG → cornice riempibile, drag della foto → clip immediato. LETTERA-302, Gemello 2 dopo la 301. Passo 1 obbligatorio: misurare se il meccanismo della voce 74 (44 cornici) è generico o per-forma.
+· **303** — Note e Cronologia dalla pillola alla barra pagine (chiude la decisione aperta dal 7/9). LETTERA-303, Gemello 1 dopo la 297. Passo 0 accertato da ZCode: la LETTERA-200 è su main (cbf280409) ma il lavoro non è stato eseguito.
+· **304** — data inglese della roadmap (dataAggiornamento in contenuti.ts) indietro di un giorno: solo fix di stringa. LETTERA-304, Gemello 1 dopo la 303.
+Nota di ZCode: la richiesta della barra di zoom di Marco (P12 nel censimento) è la **voce 298** della scheda del Cantiere, già in lettera a Gemello 1 — il censimento P12 viene corretto come duplicato. La numerazione delle voci 296-301 della scheda e quella della coda di ROADMAP sono due fili separati: da tenere d'occhio.
+Decisione aperta per Marco: aggiungere al gate check-roadmap-consistency.mjs il controllo dataAggiornamento == UPDATED_AT — fuori mandato senza il suo sì esplicito.
 
 ## 8 settembre 2026 — la PR 44 della gemella entra nel main: la strada B è scelta
 
