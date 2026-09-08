@@ -102,6 +102,7 @@ Chiuse con marcatore, nello storico: 87 (Community sotto l'avatar), 160 (importa
 
 Nota P12: la voce 74 e richiamata per le cornici gia esistenti; resta da assegnare la nuova voce per i due pezzi richiesti, come indicato nel testo originale. Questo recupero non apre altre voci.
 
+| P12 (9/9) | «nella roadmap c'è di togliere la voce con il + e il - e di sostituirli con una barra tipo Canva?» (barra di zoom con maniglia e percentuale, come nello screenshot di Canva) | cercata in ROADMAP.md, censimento e CONTINUA.md: NON esiste — di zoom c'è solo la voce 111 (visore immagini, chiusa), la 224 (collage, chiusa), il pizzico mobile (fatto) e gli slider di opacità/contrasto (pannelli diversi) | **da fare**: nessuna voce la copre — è richiesta nuova. Nel pannello in basso a destra dell'editor ci sono ancora le due icone + e − con la percentuale; la sostituzione è una barra orizzontale con maniglia trascinabile e la percentuale accanto, come lo screenshot di Canva | una voce nuova nella coda: barra di zoom stile Canva al posto dei pulsanti + e − (rotella e pizzico restano; doppio clic = 100%), con le sue prove |
 Le prossime che Marco ricorda si aggiungono qui, con la data e le sue parole,
 lo stesso giorno. Una riga di questa tabella senza numero di voce dopo due
 giorni è un rosso del cantiere.
