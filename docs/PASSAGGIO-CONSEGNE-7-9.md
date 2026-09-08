@@ -1,5 +1,45 @@
 # PASSAGGIO DI CONSEGNE — 7/9 sera, da ZCode al cervello che arriva
 
+**P11 — prosecuzione del 9 settembre, blocco di sicurezza prima del push.**
+La richiesta resta quella registrata l'8/9; non si apre o chiude una nuova
+voce. Il secondo rito, `20260908T235940+0200-08decde3-emergency`, si e
+fermato alle **00:00:19 locali del 9/9**, codice 1, nel controllo
+`npm audit`, dopo typecheck e lint e prima delle prove unitarie e del push.
+Semaforo spento. Log completo:
+`/home/immaginia/.local/state/immaginia/runs/20260908T235940+0200-08decde3-emergency.log`.
+
+Il nuovo rosso e Next `15.5.21`: **CVE-2026-75604 /
+GHSA-p293-qw3h-jr36**, critica 9.0, per server con filesystem Windows;
+intervallo diretto vulnerabile `>=13.4.0 <15.5.24`. Il grande intervallo
+stampato dal cancello aggrega anche PostCSS, non e quello della sola CVE.
+La release di sicurezza corregge inoltre l'ottimizzazione AVIF tramite
+libheif. Cura scelta: **Next ed eslint-config-next `15.5.25`, override
+Sharp `0.35.4`**, che include libheif `1.23.2`, prima versione corretta.
+Next 15.5.25 controlla libheif durante l'esecuzione e riabilita
+l'ottimizzazione AVIF con la libreria corretta; si mantiene il formato
+senza passare a Next 16. Sharp richiede Node >=20.9, compatibile con Node 22.
+Il residuo moderato PostCSS resta separato; nessuna eccezione aggiunta al
+cancello per Next e nessun ampliamento del perimetro di questo rilascio.
+
+Fonti primarie verificate: [CVE Windows](https://github.com/vercel/next.js/security/advisories/GHSA-p293-qw3h-jr36),
+[release di sicurezza](https://nextjs.org/blog/august-2026-security-release),
+[Next 15.5.25 e controllo AVIF](https://github.com/vercel/next.js/pull/97954),
+[Sharp 0.35.4](https://github.com/lovell/sharp/releases/tag/v0.35.4),
+[libheif incluso](https://github.com/lovell/sharp-libvips/releases/tag/v1.3.3)
+e [correzione libheif 1.23.2](https://github.com/strukturag/libheif/security/advisories/GHSA-g89c-p67h-r497).
+
+**Aggiornamento dei pacchetti e prime prove conclusi.** Commit pacchetti
+`030d32af6`, integrato nel canonico `df5432390`: npm ci nel contenitore
+ufficiale concluso con codice 0. Caricamento reale con Node host verificato:
+Next 15.5.25, Sharp 0.35.4, libheif 1.23.2. Prova del formato riuscita:
+codifica AVIF 8x8 e decodifica PNG 8x8, con
+`/tmp/codex-verifica-sharp-p11.mjs`. Audit dopo la cura verde, codice 0,
+log `/tmp/codex-p11-audit-corretto.log`; il cancello non e stato indebolito.
+Restano build e rito completo con le nuove dipendenze, poi il nuovo commit
+servito da health e lo screenshot nel normale editor www. Le precedenti
+prove del pulsante non sostituiscono questi controlli. **P11 non e
+dichiarata online.**
+
 **P11 — 8 settembre, pulsante viola flottante da togliere.** Marco ha
 indicato con un cerchio rosso il pulsante con le stelline in basso a destra.
 La rimozione riguarda `help-fab`: il pannello di aiuto rimane raggiungibile
