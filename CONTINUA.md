@@ -25,6 +25,22 @@
 > estratta per verificare che non compaia una chiave grezza al posto del testo.
 
 
+## 8 settembre 2026 — P10: soluzione del registro DB e pubblicazione autorizzate
+
+Marco ordina di risolvere il blocco tecnico e andare online su www. La P10,
+voce 182/P6 e incarico 194, supera l'esclusione dal mandato ordinario del
+piano precedente. Pronto il comando distinto di adozione: una sola ricevuta
+dello stato osservato, zero vecchi SQL rieseguiti e registro separato per le
+migrazioni future. Conservati rifiuto ordinario e controllo delle differenze.
+
+Prove senza produzione: flusso 36/36, metadati 11/11, migratore precedente
+18/18 e ingressi 5/5. Banco della ricetta reale: zero differenze con le 96
+tabelle e 753 colonne. Backup completo da snapshot consistente e ripristino
+PostgreSQL 18 senza rete: schema e tutti i 96 conteggi coincidono (17.004
+righe). Dettagli in docs/migratore-194/BASELINE-8-SETTEMBRE.md. Restano la
+adozione reale, il rito completo e la ricevuta dell'esatto commit nel normale
+uso di www. DATABASE_URL resta solo nel file esterno 600, usato da [db].
+
 ## 8 settembre 2026 — ripresa P6: le cause vere degli ultimi cancelli
 
 Richiesta di Marco censita come P6, voce 182. Fetch e lettura integrale delle

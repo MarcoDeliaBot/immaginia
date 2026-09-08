@@ -10,6 +10,8 @@ import { confronta } from './schema-catalogo.mjs';
 import { mappaStatica, analizza } from './schema-statica.mjs';
 import { modello, scegliProfilo, differenzeCatalogo } from './migra-db-piano.mjs';
 import { connettiNeon, leggiRegistro, verificaRegistro, pacchetto } from './migra-db-driver.mjs';
+import { leggiBaseline } from './migra-db-baseline.mjs';
+import { gestisciBaseline } from './migra-db-baseline-flow.mjs';
 
 export function autorizzazione(url, mode, confirmation, production) {
   try {
@@ -18,24 +20,26 @@ export function autorizzazione(url, mode, confirmation, production) {
     const name = decodeURIComponent(parsed.pathname.slice(1));
     if (!name || name.includes('/')) return false;
     if (/prod/i.test(parsed.hostname) && (!production || confirmation !== name)) return false;
-    return mode === 'secco' || (mode === 'applica' && confirmation === name);
+    return mode === 'secco' || (['applica', 'adotta-baseline', 'secco-baseline'].includes(mode) && confirmation === name);
   } catch { return false; }
 }
 
 export function opzioni(args, env = process.env) {
-  const options = { mode: 'secco', url: env.DATABASE_URL ?? '', confirmation: env.MIGRA_CONFERMA ?? '', production: false,
+  const options = { mode: 'secco', url: env.DATABASE_URL ?? '', confirmation: env.MIGRA_CONFERMA ?? '', production: false, approvedHash: '',
     root: ROOT, logDir: env.MIGRA_DB_REGISTRO ?? path.join(env.XDG_STATE_HOME ?? path.join(os.homedir(), '.local/state'), 'immaginia/migra-db') };
   const seen = new Set();
   for (let i = 0; i < args.length; i++) {
     const arg = args[i];
     if (seen.has(arg)) throw new Error('Opzione ripetuta');
     seen.add(arg);
-    if (arg === '--applica' || arg === '--secco') options.mode = arg.slice(2);
+    if (['--applica', '--secco', '--adotta-baseline', '--secco-baseline'].includes(arg)) options.mode = arg.slice(2);
     else if (arg === '--produzione') options.production = true;
     else if (arg === '--conferma' && args[i + 1] && !args[i + 1].startsWith('--')) options.confirmation = args[++i];
+    else if (arg === '--manifesto' && /^[a-f0-9]{64}$/.test(args[i + 1] ?? '')) options.approvedHash = args[++i];
     else throw new Error('Opzione non riconosciuta o valore mancante');
   }
-  if (seen.has('--applica') && seen.has('--secco')) throw new Error('Modi incompatibili');
+  if (['--applica', '--secco', '--adotta-baseline', '--secco-baseline'].filter((mode) => seen.has(mode)).length > 1) throw new Error('Modi incompatibili');
+  if (seen.has('--manifesto') && !seen.has('--adotta-baseline') && !seen.has('--secco-baseline')) throw new Error('Impronta ammessa solo per adozione distinta');
   return options;
 }
 
@@ -59,6 +63,10 @@ export async function esegui(options, dependencies = {}) {
     const migrations = migrazioni(root);
     backend = await connect(url);
     const ledger = await leggiRegistro(backend.query);
+    const baselineState = await leggiBaseline(backend.query);
+    if (baselineState.exists || ['adotta-baseline', 'secco-baseline'].includes(mode)) {
+      return await gestisciBaseline({ options: { ...options, root }, backend, report, migrations, ledger, state: baselineState, dependencies });
+    }
     const journalDrift = verificaRegistro(ledger, migrations);
     report.pending = migrations.slice(ledger.length).map((m) => ({ name: m.tag, hash: m.hash, instructions: m.statements.map((s) => s.sql) }));
     if (journalDrift.length) { Object.assign(report, { code: 4, outcome: 'deriva registro', differences: journalDrift }); return report; }

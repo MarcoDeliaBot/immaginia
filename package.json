@@ -110,7 +110,7 @@
     "test:e2e:editor-keys": "node e2e/test-editor-keys.mjs",
     "test:e2e:svg-import": "node e2e/test-svg-import.mjs",
     "db:generate": "npx drizzle-kit generate",
-    "db:migrate": "npx drizzle-kit migrate",
+    "db:migrate": "node scripts/migra-db.mjs",
     "db:studio": "npx drizzle-kit studio",
     "test:e2e:real-poster": "node e2e/test-real-poster.mjs",
     "test:e2e:shapes": "node e2e/test-shapes.mjs",
