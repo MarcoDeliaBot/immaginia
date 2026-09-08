@@ -25,6 +25,15 @@
 > estratta per verificare che non compaia una chiave grezza al posto del testo.
 
 
+## 8 settembre 2026 — P11: via il pulsante viola in basso a destra
+
+P6/P10 pubblicate su www con commitf72e1940a8b6: health e vero editor
+verificati,31gruppi verdi e DBsenza scritture. Marco ora indica il pulsante
+viola con stelline in basso a destra e chiede di toglierlo (P11, voce274,
+ricevuta182). Rimosso help-fab, aiuto aperto dal ? della colonna sinistra;
+focus del tour aggiornato e quattro prove esistenti portate ai clic reali
+sul menu. In corso prova e nuova pubblicazione; serve nuovo screenshot www.
+
 ## 8 settembre 2026 — P10: controllo DB sbloccato, parte il rilascio
 
 Adozione dichiarata effettuata e riletta alle 20:30 UTC dal commit93cb392e2:

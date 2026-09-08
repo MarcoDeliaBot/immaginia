@@ -37,7 +37,8 @@ try {
   check(bottone === 0, `nessun bottone dedicato delle scorciatoie (trovati: ${bottone})`);
 
   // ── 2. il menu ? contiene la voce «Scorciatoie da tastiera» ──
-  await page.locator('[data-testid="help-fab"]').click();
+  await page.locator('[data-testid="sidebar-aiuto"]').click();
+  await page.locator('[data-testid="aiuto-tutorial"]').click();
   await page.locator('[data-testid="help-panel"]').waitFor({ state: "visible", timeout: 10_000 });
   const voce = page.locator('[data-testid="help-shortcuts"]');
   await voce.waitFor({ state: "visible", timeout: 10_000 });

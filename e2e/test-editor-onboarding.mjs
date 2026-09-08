@@ -129,14 +129,15 @@ check(
 );
 
 await page.reload({ waitUntil: "domcontentloaded", timeout: 60_000 });
-await page.waitForSelector('[data-testid="help-fab"]', { timeout: 45_000 });
+await page.waitForSelector('[data-testid="sidebar-aiuto"]', { timeout: 45_000 });
 await page.waitForTimeout(1300);
 check(
   (await page.locator('[data-testid="editor-onboarding"]').count()) === 0,
   "il tour completato non ricompare al rientro",
 );
 
-await page.click('[data-testid="help-fab"]');
+await page.click('[data-testid="sidebar-aiuto"]');
+await page.click('[data-testid="aiuto-tutorial"]');
 await page.click('[data-testid="help-start-tour"]');
 await page.waitForSelector('[data-testid="editor-onboarding"]');
 check(
@@ -154,14 +155,14 @@ check(
 );
 await page
   .waitForFunction(
-    () => document.activeElement?.getAttribute("data-testid") === "help-fab",
+    () => document.activeElement?.getAttribute("data-testid") === "sidebar-aiuto",
     undefined,
     { timeout: 2_000 },
   )
   .catch(() => {});
 check(
-  await page.evaluate(() => document.activeElement?.getAttribute("data-testid") === "help-fab"),
-  "alla chiusura il focus torna al comando Come funziona",
+  await page.evaluate(() => document.activeElement?.getAttribute("data-testid") === "sidebar-aiuto"),
+  "alla chiusura il focus torna al pulsante Aiuto nella colonna sinistra",
 );
 
 // senza spunta il tour RICOMPARE al riavvio…

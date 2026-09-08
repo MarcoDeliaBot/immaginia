@@ -5,10 +5,11 @@ const b = await chromium.launch({ executablePath: process.env.CHROMIUM_PATH || u
 const p = await b.newPage({ viewport: { width: 1400, height: 950 } });
 await p.addInitScript(() => { try { localStorage.setItem("immaginia.lang","it"); } catch {} });
 await p.goto(`${BASE_URL}/demo`, { waitUntil:"domcontentloaded", timeout:60000 });
-await p.waitForSelector('[data-testid="help-fab"]', { timeout:45000 });
-check(((await p.getAttribute('[data-testid="help-fab"]', "aria-label")) || "").includes("Come funziona"), "FAB 'Come funziona' presente (icona con tooltip)");
-await p.click('[data-testid="help-fab"]');
+await p.waitForSelector('[data-testid="sidebar-aiuto"]', { timeout:45000 });
+await p.click('[data-testid="sidebar-aiuto"]');
+await p.click('[data-testid="aiuto-tutorial"]');
 await p.waitForSelector('[data-testid="help-panel"]', { timeout:5000 });
+check(await p.locator('[data-testid="help-fab"]').count() === 0, "nessun pulsante viola flottante: l'aiuto si apre dal menu laterale");
 const nTopics = await p.locator('[data-testid="help-list"] button').count();
 check(nTopics >= 10, `pannello aperto con ${nTopics} argomenti`);
 // ricerca
