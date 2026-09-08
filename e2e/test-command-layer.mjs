@@ -123,10 +123,23 @@ check(
   "forma e testo vengono creati con indirizzi deterministici",
 );
 
+// Il batch aggiorna subito la cronologia, ma il comando esposto da React
+// diventa disponibile al render successivo. Aspettiamo lo stesso segnale
+// che abilita il pulsante Annulla, come fa test-tabelle.mjs.
+await page.waitForFunction(() => window.__ed.canUndo(), undefined, {
+  timeout: 10_000,
+});
+
 await page.evaluate(() => window.__ed.onUndo());
 await page.waitForFunction(() =>
   !window.__ed.canvas.getObjects().some((object) => object.objectId === "obj_command_rect"),
 );
+// Il canvas viene svuotato prima del ripristino asincrono: la sparizione
+// degli oggetti da sola non dice che il ripristino sia completo. Aspettiamo
+// Ripeti prima di verificare lo stato e usarlo.
+await page.waitForFunction(() => window.__ed.canRedo(), undefined, {
+  timeout: 10_000,
+});
 check(
   !await page.evaluate(() =>
     window.__ed.canvas.getObjects().some((object) => object.objectId === "obj_command_text"),
