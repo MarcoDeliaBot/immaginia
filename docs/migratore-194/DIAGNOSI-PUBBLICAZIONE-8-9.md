@@ -1,5 +1,8 @@
 # Pubblicazione dell'8 settembre 2026 — diagnosi e prossimo intervento
 
+> **Aggiornamento P10, 8 settembre:** Marco ha ordinato di risolvere il blocco tecnico e andare online su www. L'autorizzazione esplicita successiva supera il piano di approvazione separata riportato nello storico qui sotto. Comando, manifesto esatto, ritorno e prove sono ora concreti in [BASELINE-8-SETTEMBRE.md](BASELINE-8-SETTEMBRE.md). Backup completo e ripristino isolato sono verdi. Si procede alla sola adozione dei metadati prevista da quel comando e alla pubblicazione; nessuna tranche T2/T3 o vecchia ricevuta inventata. Al momento di questa nota l'adozione reale deve ancora essere eseguita.
+
+
 
 **8 settembre, P8 — CORREZIONE DI MARCO, prevale sulle istruzioni precedenti.**
 DATABASE_URL sta soltanto in /home/immaginia/.db-segreto, permessi 600.

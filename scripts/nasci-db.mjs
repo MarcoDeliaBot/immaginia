@@ -2,7 +2,7 @@
 // NASCI-DB — un Immaginia nasce da zero con un gesto solo (voce 79/162, 125).
 //
 // Un banco nuovo non nasceva perché i MIGRATORI SONO DUE e nessuno sapeva
-// che lo sono: `drizzle/*.sql` (via `drizzle-kit migrate`) e
+// che lo sono: `drizzle/*.sql` (via migratore canonico) e
 // `src/lib/server/admin-migrations.ts` (`runAdminMigrations`, la funzione che
 // `admin.ts` chiama — qui importata, NON copiata). Insieme producono uno
 // schema completo; da soli no: `note` vive solo nel secondo, `starred`
@@ -28,6 +28,7 @@
 import { spawnSync } from "node:child_process";
 import { fileURLToPath } from "node:url";
 import { dirname, join } from "node:path";
+import { connettiNeon } from "./migra-db-driver.mjs";
 
 const QUI = dirname(fileURLToPath(import.meta.url));
 
@@ -61,6 +62,26 @@ export const contaSchema = async (sqlEsegui) => {
   return { tabelle: tabelle[0]?.n ?? 0, colonneProject: colonne[0]?.n ?? 0 };
 };
 
+// Una sola SELECT per entrambi i marker, sempre tramite query readOnly del
+// driver canonico. Il controllo si ripete prima di ogni fase che scrive DDL.
+export const conGuardiaNascita = async (url, procedi, connetti = connettiNeon) => {
+  const db = await connetti(url);
+  const ricontrolla = async () => {
+    const [stato] = await db.query("SELECT to_regclass('drizzle.__immaginia_baseline')::text AS baseline, to_regclass('drizzle.__immaginia_migrations')::text AS migrazioni", []);
+    if (!stato || stato.baseline || stato.migrazioni) {
+      const errore = new Error("194: nascita vietata su database adottato; usa il migratore canonico.");
+      errore.code = "NASCITA_ADOTTATA";
+      throw errore;
+    }
+  };
+  try {
+    await ricontrolla();
+    return await procedi(ricontrolla);
+  } finally {
+    await db.close();
+  }
+};
+
 const principale = async () => {
   const url = process.env.DATABASE_URL?.trim() ?? "";
   const conferma = process.env.NASCITA_CONFERMA?.trim() ?? "";
@@ -74,7 +95,7 @@ const principale = async () => {
     process.exit(3);
   }
 
-  const { neon } = await import("@neondatabase/serverless");
+  await conGuardiaNascita(url, async (ricontrolla) => {
   const sqlEsegui = async (testo) => {
     const ris = await fetch(`https://${new URL(url).host}/sql`, {
       method: "POST",
@@ -92,14 +113,16 @@ const principale = async () => {
   const prima = await contaSchema(sqlEsegui);
   console.log(`· prima: ${prima.tabelle} tabelle, ${prima.colonneProject} colonne su project`);
 
-  // (a) le migrazioni drizzle, con lo strumento di casa
-  const a = spawnSync("npx", ["drizzle-kit", "migrate"], { stdio: "inherit" });
+  // (a) anche la nascita passa dal canone, mai dalla CLI dei vecchi SQL.
+  await ricontrolla();
+  const a = spawnSync(process.execPath, [join(QUI, "migra-db.mjs"), "--applica", "--conferma", conferma], { stdio: "inherit" });
   if (a.status !== 0) {
-    console.error(`✗ drizzle-kit migrate è uscita ${a.status}`);
+    console.error(`✗ il migratore canonico è uscito ${a.status}`);
     process.exit(a.status ?? 1);
   }
 
   // (b) il secondo migratore: la STESSA funzione che chiama admin.ts
+  await ricontrolla();
   const { runAdminMigrations } = await import("../src/lib/server/admin-migrations.ts");
   await runAdminMigrations();
   console.log("· runAdminMigrations: eseguita (idempotente, come la chiama admin.ts:134)");
@@ -117,19 +140,23 @@ const principale = async () => {
     "ensureProductAnalyticsTables",
     "ensureFeedTables",
   ]) {
-    if (typeof semine[nome] === "function") await semine[nome]();
+    if (typeof semine[nome] === "function") {
+      await ricontrolla();
+      await semine[nome]();
+    }
   }
   console.log("· ensure-product-tables: nove famiglie di tabelle verificate (idempotenti)");
 
   const dopo = await contaSchema(sqlEsegui);
   console.log(`· dopo: ${dopo.tabelle} tabelle (+${dopo.tabelle - prima.tabelle}), ${dopo.colonneProject} colonne su project (+${dopo.colonneProject - prima.colonneProject})`);
   console.log("✓ nato. Rilancia il comando: deve uscire 0 e non cambiare niente (idempotenza).");
+  });
 };
 
 // Invocato direttamente: gira. Importato dalla prova: decide la prova.
 if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) {
   principale().catch((e) => {
-    console.error("✗", e);
+    console.error("✗", e?.code === "NASCITA_ADOTTATA" ? e.message : "Nascita non completata: controllare il banco e il registro del migratore.");
     process.exit(1);
   });
 }

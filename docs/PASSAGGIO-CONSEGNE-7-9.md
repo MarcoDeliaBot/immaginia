@@ -1,5 +1,18 @@
 # PASSAGGIO DI CONSEGNE — 7/9 sera, da ZCode al cervello che arriva
 
+**STATO CORRENTE — 8 settembre, P10: risolvere il blocco 194 e andare LIVE.**
+Marco ha autorizzato esplicitamente il lavoro sul registro DB dopo la
+richiesta di incarico distinto. Non si torna a chiedere quella presa in
+carico: le precedenti attese di decisione sono storiche e superate da P10.
+La baseline dichiarata e il seguito delle migrazioni sono implementati e
+collaudati. Backup e ripristino separato sono verdi. **L'adozione reale
+e la pubblicazione delle nuove cure devono ancora avvenire**: nessun
+DEPLOY_OK o esito online viene anticipato. Stato dettagliato al §11.
+
+**P9/P10: la ricevuta finale usa www.immaginia.com nel normale percorso
+dell'utente. /demo NON vale come consegna.** Le vecchie istruzioni sulla
+demo restano solo la storia delle verifiche precedenti.
+
 
 **8 settembre, P8 — CORREZIONE DI MARCO, prevale sulle istruzioni precedenti.**
 DATABASE_URL sta soltanto in /home/immaginia/.db-segreto, permessi 600.
@@ -361,3 +374,62 @@ revision osservata e fe5d54704ad8, arrivata da una pubblicazione esterna.
 I log completi delle tre corse rimangono nello stato canonico runs/.
 Prima di una futura nuova corsa completa, risolvere il blocco 194 con un
 percorso approvato e verificato; poi ricevere revision e screenshot ONLINE.
+
+## 11. 8 SETTEMBRE — P10, BASELINE DICHIARATA PRONTA PER IL COLLAUDO FINALE
+
+Riferimenti: P10 nel censimento, voce 182/P6 e incarico 194. Marco ha
+risposto «RISOLVI PICCOLO PROBLEMA TECNICO E ANDIAMO LIVE». Questa richiesta
+esplicita supera l'esclusione del lavoro 194 dal solo precedente mandato
+di pubblicazione; non autorizza scorciatoie nei controlli o ricevute false.
+
+Il nuovo percorso resta dentro `scripts/migra-db.mjs`. Il normale comando
+su un database popolato senza registro continua a fermarsi. L'adozione
+richiede invece `--adotta-baseline`, `--produzione`, il nome `neondb` e
+`--manifesto` con l'impronta esatta del manifesto versionato. La prova
+`--secco-baseline` prepara il piano senza scrivere. Uso e limiti sono in
+`docs/migratore-194/BASELINE-8-SETTEMBRE.md`.
+
+La fotografia autorizzata congela 96 tabelle, 753 colonne, 747 vincoli e
+217 indici. La ricetta A2+B+C, con il nome reale del vincolo ricostruito
+soltanto sul banco, e una ricetta tecnica: non ricostruisce la storia
+della produzione. I sette vecchi hash restano dichiarati **assorbiti,
+non eseguiti**. Nessun vecchio DDL viene lanciato in produzione e nessuna
+riga viene inserita in `drizzle.__drizzle_migrations`.
+
+L'adozione prevista aggiunge soltanto lo schema metadati inizialmente
+assente, le tabelle `drizzle.__immaginia_baseline` e
+`drizzle.__immaginia_migrations`, e una sola ricevuta della baseline. Il
+secondo registro e vuoto al primo atto: conterra soltanto SQL futuro
+realmente eseguito dopo i sette file congelati. I nomi e i dati applicativi
+restano identici. Nessuna rinomina del vincolo di produzione.
+
+Prove helper persistite: `tests/migra-db-baseline-storage-194.test.ts`,
+**11/11 verdi** in 16 secondi, log `/tmp/codex-baseline-storage-unit.log`.
+Coprono adozione, identita/hash/conferme, dati intatti, registro storico
+assente, piano cambiato, migrazione futura eseguita una volta, rollback
+su errore, deriva dei metadati e ritorno senza CASCADE. Anche il flusso
+completo e i cancelli di integrazione sono verdi: core 36/36, vecchio
+migratore 18/18, ingressi 5/5, mappa 7/7 e coerenza 1015/1015. Non sono
+ancora la ricevuta di pubblicazione. Impronta finale del manifesto:
+`ea93e8f34fb84a12dd4b8ce7ca53d2c58472b7255a8cf3d58ee0f0ffa38521a6`.
+
+Backup reale e prova di ripristino sono verdi, con sola lettura in
+produzione. Il clone Postgres18 senza rete ha lo stesso catalogo e gli
+stessi 96 conteggi di tabella, per 17.004 righe complessive. Ricevuta non
+segreta, conservata con permessi 600:
+`/home/immaginia/.local/state/immaginia/migra-db/backups/pre-adozione-194-2026-09-08T202205-041Z.ripristino.json`.
+Il clone e i volumi temporanei sono stati rimossi dopo la verifica.
+
+**Cosa resta prima della ricevuta:** creare il commit definitivo,
+integrare nel workspace canonico, rileggere il piano con il
+manifesto esatto, eseguire l'adozione controllata e rileggerne catalogo e
+ricevuta. Poi il secco ordinario deve essere verde con zero pendenti; si
+ripete il rito completo e si attende Vercel. Solo l'esatto commit servito
+da `/api/health` e lo screenshot nel normale editor di **www**, con barra
+inferiore pulita, chiudono la consegna. L'adozione non e ancora dichiarata
+eseguita e le nuove cure non sono ancora dichiarate LIVE.
+
+La chiave resta soltanto in `/home/immaginia/.db-segreto` (600). Non
+rimetterla nei file Next, non passarla al contenitore di build/test e non
+stamparla. Lo stato delle vecchie sezioni «chiave mancante» e «attesa
+decisione194» non deve far ripetere lavoro gia risolto.
