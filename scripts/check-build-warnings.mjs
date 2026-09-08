@@ -71,7 +71,7 @@ const npm = process.platform === "win32" ? "npm.cmd" : "npm";
 const build = () =>
   new Promise((risolvi) => {
     let uscita = "";
-    const figlio = spawn(npm, ["run", "build"], {
+    const figlio = spawn(npm, ["run", "build:tetto"], {
       shell: process.platform === "win32",
       env: {
         ...process.env,

@@ -253,3 +253,27 @@ publish con staging verde, che e questione dei due punti sopra.
 ## 10. RIPRESA VERIFICATA DEL 8/9 — Codex
 
 Confermata la **strada B**, gia completata in e9072c4ad: nessuna nuova fusione della PR 44. Fetch: main locale fe5d54704, pulito, 46 commit avanti a origin/main. L ultimo rapporto (corsa 14:35, fe5d5470) corregge la sintesi precedente: **tre** gruppi rossi, social, editor-color e pages-44. La demo pubblica mostra ancora la tastiera. P6 e collegata alla voce **182** e resta IN CORSO fino alla ricevuta online. Diagnosi e cure in worktree dedicato; non si attribuiscono i rossi al carico senza misure. DATABASE_URL gia presente: nessuna chiave richiesta.
+
+Diagnosi della ripresa: i rossi caret e foto258 non erano stanchezza. Il primo perde l aggancio nello split 888ef8e6a; quattro foto non erano mai state prodotte. Tre valori STORAGE sono segnaposti [Sensitive], non assenza di chiavi: bucket e regione ripristinati da CUTOVER-SERVERPLAN, endpoint in verifica. Il browser locale subiva anche upgrade HTTPS su porta HTTP. Cure e prove descritte nel primo blocco 8 settembre di CONTINUA.md.
+
+Verifiche della ripresa: caret cinque giri consecutivi 24/24, senza retry,
+massimo scarto 0,624px su soglia 1px; riapertura da 2,247px a circa zero.
+Foto258: prima verifica 50/50 e render 5/5; completati gli slot mancanti con
+due nuove foto FLUX e due riusi nostri documentati. Budget build nel
+contenitore: apertura editor 1.696.779 B raw e 520.360 B gzip, tetti invariati
+1.720.000/527.500. Le controprove CSP/build mirate sono 15/15.
+
+L endpoint storage e stato recuperato autonomamente dalla diagnostica
+autenticata /api/admin/storage-health sul sito: prova put/get/delete verde,
+bucket e regione confermati. Nei due .env.local sono stati sostituiti SOLO i
+tre segnaposti, conservate le chiavi e i permessi 600. Nessuna chiave chiesta
+di nuovo. La domanda sul solo endpoint e superata: nessun intervento di Marco.
+
+Alle 19:12 una verifica remota ha rilevato che **fe5d54704 e ora su GitHub e
+online**, pubblicato fuori da questa sessione: health=fe5d54704ad8, screenshot
+in browser della demo con tastiera assente e LayoutDashboard presente. Main
+locale resta 99d632ca0 pulito, discendente di quel commit; nessuna fusione o
+riscrittura necessaria. Le cure di questa ripresa attendono il proprio giro
+completo di pubblicazione: la ricevuta precedente non prova queste cure.
+
+Banco con endpoint riparato: landing strict **15/15**, miniature **11/11** davvero decodificate, pages44 **77/77**, nessun evento non spiegato; eliminato il salto per storage non configurato. Prove senza retry. Si integra e si lancia il pubblicatore completo; la 258 resta aperta per le candidate residue, la coda 299/300 non viene chiusa impropriamente.

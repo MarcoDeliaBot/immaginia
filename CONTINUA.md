@@ -25,6 +25,39 @@
 > estratta per verificare che non compaia una chiave grezza al posto del testo.
 
 
+## 8 settembre 2026 — ripresa P6: le cause vere degli ultimi cancelli
+
+Richiesta di Marco censita come P6, voce 182. Fetch e lettura integrale delle
+consegne: PR 44 gia fusa; main fe5d54704 pulito, 46 commit avanti al remoto
+9583ac0f7. La strada resta B, senza ripetere lavoro concluso. In browser la
+demo pubblica mostra ancora la tastiera e health restituisce 9583ac0f73d7.
+
+L ultima corsa delle 14:35 ha TRE gruppi rossi, non due: social, editor-color,
+pages-44. Diagnosi sul codice e sui log: il cursore perdeva l aggancio della
+correzione font nello split 888ef8e6a; il modulo esisteva, ma nessuno lo
+chiamava. Quattro modelli della 258 non avevano mai ricevuto una foto: i
+timeout aspettavano oggetti inesistenti, non una macchina stanca. Tre valori
+STORAGE nel file locale erano letteralmente [Sensitive], provenienti da una
+esportazione che non ne rivela il valore; le chiavi vere erano gia presenti.
+Inoltre upgrade-insecure-requests spostava le miniature dello staging HTTP
+su HTTPS, protocollo che la porta locale non serve.
+
+Cure nel worktree codex-pubblica-8-9: riagganciata la sincronizzazione caret
+e coordinato il caricamento CSS dei font; la prova pretende sia il segnale
+della cura sia le facce vere, con la soglia originale di 1 pixel. La CSP
+mantiene tutte le protezioni pubbliche e Vercel, ammettendo HTTP soltanto sul
+loopback locale. Staging e controllo warning costruiscono con build:tetto.
+Foto: due nuove candidate FLUX approvate (slide e podcast), borse gia della
+258 per volantino, spaghetti gia forniti da Marco e consegnati nella 227 per
+menu. Scartata la candidata con scritta inventata; contatore 6/50. Cinque
+modelli con una foto ciascuno; la 258 resta aperta per le candidate residue.
+
+La prima build host cade di SIGSEGV; il secondo giro nel contenitore
+ufficiale, NEXT_PUBLIC_E2E=true e build:tetto, completa build e controlli di
+tipo. Cursore verificato cinque volte 24/24, foto 50/50, home 15/15 con 11 miniature vere e pages44 77/77. Endpoint recuperato dalla diagnostica autenticata, senza nuove chiavi. La catena precedente fe5d54704 e arrivata online da una pubblicazione esterna durante il lavoro: verificati health e barra pulita. La ricevuta delle nuove cure resta da produrre; nessuna chiusura
+annunciata sulla sola base dei commit. Dettagli e seguito in
+docs/PASSAGGIO-CONSEGNE-7-9.md §10.
+
 ## 8 settembre 2026 — la PR 44 della gemella entra nel main: la strada B è scelta
 
 Al mattino dell 8/9 il nuovo cervello rilegge il passaggio di consegnes e

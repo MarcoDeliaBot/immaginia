@@ -60,13 +60,9 @@ check(
 // Prima si porta la sezione sotto gli occhi, poi si pretende che le immagini
 // siano caricate — altrimenti si misura la soglia di pigrizia di Chromium.
 await section.scrollIntoViewIfNeeded();
-// Le miniature servite da /api/img/thumb/<file> arrivano da R2: sulla
-// macchina di verifica le chiavi STORAGE_* non ci sono (stanno nel pannello
-// Vercel), quindi quella rotta risponde 404 "not-configured" e l'attesa
-// qui sotto non sarebbe mai soddisfatta — un rosso dell'AMBIENTE, non del
-// prodotto (su www le stesse immagini rispondono 200, verificato l'8/9).
-// La prova quindi pretende ogni immagine carica, ma una 404 "not-configured"
-// la conta come salto d'ambiente e lo dice nel messaggio.
+// Ogni immagine deve finire il caricamento e decodificare davvero.
+// Anche una configurazione storage incompleta ferma questa prova: lo staging
+// va riparato prima di pubblicare, e il resoconto deve dire quante si vedono.
 await page.waitForFunction(
   () =>
     Array.from(document.querySelectorAll("#template .thumb.real img")).every(
@@ -75,28 +71,28 @@ await page.waitForFunction(
   undefined,
   { timeout: 30_000 },
 );
-const saltateAmbiente = [];
-for (const image of await section.locator(".thumb.real img").all()) {
+const miniature = await section.locator(".thumb.real img").all();
+let miniatureCariche = 0;
+for (const image of miniature) {
   const naturale = await image.evaluate(
     (i) => ({ w: i.naturalWidth, h: i.naturalHeight, src: i.currentSrc }),
   );
-  if (naturale.w > 0 && naturale.h > 0) continue;
-  const risposta = await fetch(naturale.src).catch(() => null);
-  const corpo = risposta ? await risposta.text().catch(() => "") : "";
-  const senzaStorage =
-    (risposta && risposta.status === 404 && corpo.trim() === "not-configured") ||
-    (risposta && risposta.status === 503 && corpo.includes("storage-non-configurato"));
-  if (senzaStorage) {
-    saltateAmbiente.push(naturale.src.split("/").pop());
+  if (naturale.w > 0 && naturale.h > 0) {
+    miniatureCariche += 1;
     continue;
   }
-  check(false, `miniatura rotta (${naturale.src.slice(-60)})`);
+  const risposta = await fetch(naturale.src, {
+    signal: AbortSignal.timeout(10_000),
+  }).catch(() => null);
+  const corpo = risposta && !risposta.ok
+    ? (await risposta.text().catch(() => "")).trim().slice(0, 120)
+    : "";
+  check(false, `miniatura rotta (${new URL(naturale.src).pathname}; ` +
+    `HTTP ${risposta?.status ?? "non raggiungibile"}${corpo ? `: ${corpo}` : ""})`);
 }
 check(
-  true,
-  saltateAmbiente.length
-    ? `miniature cariche: le altre ${saltateAmbiente.length} saltate (storage non configurato su questa macchina)`
-    : "tutte le undici miniature sono caricate e leggibili",
+  miniature.length === 11 && miniatureCariche === miniature.length,
+  `tutte le undici miniature sono caricate e leggibili (${miniatureCariche}/${miniature.length})`,
 );
 check(
   (await section.locator(".cap small").count()) === 11,

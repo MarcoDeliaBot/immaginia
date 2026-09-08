@@ -1,5 +1,5 @@
 {
-  "usate": 3,
+  "usate": 6,
   "casi": [
     {
       "quando": "2026-08-30T00:01:01.971Z",
@@ -865,6 +865,50 @@
       "quando": "2026-08-30T00:36:26.057Z",
       "file": "menu-del-giorno-a4-d.jpg",
       "errore": "flusso senza file: null"
+    },
+    {
+      "quando": "2026-09-08T16:59:35.316Z",
+      "file": "volantino-grande-apertura-a.jpg",
+      "slot": "volantino-grande-apertura",
+      "scartata": "Controllo visivo 8/9: scritta inventata sulla borsa. Non consegnata."
+    },
+    {
+      "quando": "2026-09-08T16:59:39.479Z",
+      "file": "slide-pitch-16-9-a.jpg",
+      "slot": "slide-pitch-16-9"
+    },
+    {
+      "quando": "2026-09-08T16:59:42.618Z",
+      "file": "copertina-podcast-a.jpg",
+      "slot": "copertina-podcast"
+    },
+    {
+      "quando": "2026-09-08T16:59:42.875Z",
+      "file": "menu-del-giorno-a4-a.jpg",
+      "errore": "flusso senza file: null"
     }
-  ]
+  ],
+  "scelte": {
+    "verificataIl": "2026-09-08",
+    "storia-saldi-40": {
+      "file": "storia-saldi-40-a.jpg",
+      "origine": "FLUX.1-schnell, generazione della voce 258 del 30/8"
+    },
+    "volantino-grande-apertura": {
+      "file": "storia-saldi-40-b.jpg",
+      "origine": "Riuso candidata FLUX.1-schnell della voce 258 del 30/8; borse senza scritte"
+    },
+    "slide-pitch-16-9": {
+      "file": "slide-pitch-16-9-a.jpg",
+      "origine": "FLUX.1-schnell, generata l 8/9"
+    },
+    "copertina-podcast": {
+      "file": "copertina-podcast-a.jpg",
+      "origine": "FLUX.1-schnell, generata l 8/9"
+    },
+    "menu-del-giorno-a4": {
+      "file": "spaghetti-pomodoro.jpg",
+      "origine": "Riuso foto di Marco dalla voce 227, commit a29de7e1; nessuna nuova generazione"
+    }
+  }
 }
