@@ -55,9 +55,11 @@ La fusione (commit e9072c4ad) ha dato 25 file in conflitto, risolti così:
   projects.ts (solo forma), i due script (le due risposte del publish
   deduplicate restano PUBBLICA MAIN + nome del database).
 
-La fusione porta due gruppi di suite nuovi (31 → 33) e prove e2e nuove
-(290 → 293): STATO.html rigenerato con npm run lista, e le date dei registri
-allineate a oggi (CONTINUA, ROADMAP, pagina pubblica: 8 settembre 2026).
+Il conto dei gruppi suite resta 31: la fusione aveva accopiato DUE VOLTE le
+suite di cornici-lettere e composizioni-277 (il 33 era 31 piu i doppioni, tolti
+dal commit 81ebdb0f9) mentre le prove e2e diventano davvero 293: STATO.html
+rigenerato con npm run lista, e le date dei registri allineate a oggi
+(CONTINUA, ROADMAP, pagina pubblica: 8 settembre 2026).
 Poi la pubblicazione è stata rilanciata con pubblica-con-db.sh: l esito sta
 nella sezione 9 del passaggio di consegnes e nei log delle corse.
 
