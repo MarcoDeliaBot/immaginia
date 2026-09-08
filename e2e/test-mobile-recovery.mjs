@@ -435,30 +435,49 @@ console.log("\n— Editor —");
     document.body.appendChild(d);
     const z = Number(getComputedStyle(d).zIndex);
     const rail = document.querySelector('[data-testid="editor-sidebar"]');
-    const fissi = [...document.querySelectorAll("button,a")].filter(
-      (e) => !d.contains(e) && getComputedStyle(e).position === "fixed" && e.getBoundingClientRect().width > 0,
-    );
-    const coperti = [...d.querySelectorAll("button")]
-      .map((el) => {
-        const q = el.getBoundingClientRect();
-        const sopra = fissi.filter((f) => {
-          const r = f.getBoundingClientRect();
-          return (
-            r.left < q.right && r.right > q.left && r.top < q.bottom && r.bottom > q.top &&
-            Number(getComputedStyle(f).zIndex) >= z
-          );
-        });
-        return sopra.length ? `${el.textContent} (coperto da z=${getComputedStyle(sopra[0]).zIndex})` : null;
-      })
-      .filter(Boolean);
+    const rilevaCoperture = () => {
+      const fissi = [...document.querySelectorAll("button,a")].filter(
+        (e) => !d.contains(e) && getComputedStyle(e).position === "fixed" && e.getBoundingClientRect().width > 0,
+      );
+      const coperti = [...d.querySelectorAll("button")]
+        .map((el) => {
+          const q = el.getBoundingClientRect();
+          const sopra = fissi.filter((f) => {
+            const r = f.getBoundingClientRect();
+            return (
+              r.left < q.right && r.right > q.left && r.top < q.bottom && r.bottom > q.top &&
+              Number(getComputedStyle(f).zIndex) >= z
+            );
+          });
+          return sopra.length ? `${el.textContent} (coperto da z=${getComputedStyle(sopra[0]).zIndex})` : null;
+        })
+        .filter(Boolean);
+      return { coperti, quantiFissi: fissi.length };
+    };
+    const reale = rilevaCoperture();
+    // P11: il pulsante viola è stato rimosso, quindi zero flottanti è lecito.
+    // La controprova evita il verde vuoto: LO STESSO rilevatore deve vedere
+    // un ostacolo su un angolo di Rifiuta, anche senza coprirne il centro.
+    const rifiuta = d.querySelector("button").getBoundingClientRect();
+    const ostacolo = document.createElement("button");
+    ostacolo.type = "button";
+    Object.assign(ostacolo.style, {
+      position: "fixed", left: `${rifiuta.left + 2}px`, top: `${rifiuta.top + 2}px`,
+      width: "10px", height: "10px", zIndex: String(z + 1),
+    });
+    document.body.appendChild(ostacolo);
+    const controprova = rilevaCoperture().coperti.some((voce) => voce.startsWith("Rifiuta (coperto"));
+    ostacolo.remove();
+    const ripristinato = JSON.stringify(rilevaCoperture()) === JSON.stringify(reale);
     const stacco = Math.round(rail.getBoundingClientRect().top - d.getBoundingClientRect().bottom);
     d.remove();
-    return { z, coperti, stacco, quantiFissi: fissi.length };
+    return { z, ...reale, stacco, controprova, ripristinato };
   });
   check(
-    consenso.quantiFissi > 0,
-    `Editor 375px: ci sono comandi flottanti con cui il banner può scontrarsi (${consenso.quantiFissi})`,
+    consenso.controprova,
+    "Editor 375px: lo stesso rilevatore vede un ostacolo sull'angolo di Rifiuta",
   );
+  check(consenso.ripristinato, "Editor 375px: tolto l'ostacolo, torna la misura dei comandi reali");
   check(consenso.stacco >= 0, `Editor 375px: il banner del consenso sta sopra il rail (${consenso.stacco} px)`);
   check(
     consenso.coperti.length === 0,
