@@ -1200,11 +1200,11 @@ const app = new Hono()
         height: true,
         // Voce 242: la nota leggibile che nasce con il progetto.
         note: true,
-      }),
+      }).extend({ trialId: z.string().uuid().optional() }),
     ),
     async (c) => {
       const auth = c.get("authUser");
-      const { name, json, height, width, note } = c.req.valid("json");
+      const { name, json, height, width, note, trialId } = c.req.valid("json");
 
       if (!auth.token?.id) {
         return c.json({ error: "Unauthorized" }, 401);
@@ -1220,9 +1220,11 @@ const app = new Hono()
           ? note
           : undefined;
 
+      const trialProjectId = trialId ? `trial_${createHash("sha256").update(`${auth.token.id}\0${trialId}`).digest("hex")}` : undefined;
       const data = await db
         .insert(projects)
         .values({
+          ...(trialProjectId ? { id: trialProjectId } : {}),
           name,
           json,
           ...(notaBuona ? { note: notaBuona } : {}),
@@ -1235,9 +1237,15 @@ const app = new Hono()
         })
         // il client usa solo l'id (naviga a /editor/:id): niente `.returning()`
         // pieno che ci rispedirebbe indietro il json appena inserito.
+        .onConflictDoNothing()
         .returning({ id: projects.id });
 
       if (!data[0]) {
+        if (trialProjectId) {
+          const existing = await db.select({ id: projects.id }).from(projects)
+            .where(and(eq(projects.id, trialProjectId), eq(projects.userId, auth.token.id))).limit(1);
+          if (existing[0]) return c.json({ data: existing[0] });
+        }
         return c.json({ error: "Something went wrong" }, 400);
       }
 

@@ -2,7 +2,6 @@ import { sql } from "drizzle-orm";
 
 import { db } from "@/db/drizzle";
 import { protectServer } from "@/features/auth/utils";
-import { cachedPublicRead, TTL_PUBBLICO } from "@/lib/server/cached-read";
 import { rowsOf } from "@/lib/server/sql-rows";
 
 import { VistaGenerazioni, righeDaEsito } from "./vista";
@@ -32,27 +31,6 @@ import { RIGHE_MASSIME } from "./generazioni-limiti";
 
 const RUOLI_AMMESSI = new Set(["admin", "superuser"]);
 
-// L'ELENCO è uguale per qualsiasi admin: lo porta la cache condivisa
-// (voce 117; il gate dell'egress boccia le letture pubbliche senza cache).
-// Il CONTROLLO DEL RUOLO invece resta fuori dalla cache, fresco a ogni
-// visita: chi non è più admin non legge da qui solo perché la cache dice sì.
-const elencoConservate = cachedPublicRead(
-  "admin-generazioni",
-  async (): Promise<ReturnType<typeof righeDaEsito>> => {
-    const r = await db.execute(sql`
-      SELECT g."chiave" AS chiave, g."prompt" AS prompt, g."width" AS width,
-             g."height" AS height, g."createdAt" AS "createdAt",
-             u."email" AS email, u."name" AS nome
-      FROM "immagine_generata" g
-      LEFT JOIN "user" u ON u."id" = g."userId"
-      ORDER BY g."createdAt" DESC
-      LIMIT ${RIGHE_MASSIME}
-    `);
-    return righeDaEsito(rowsOf(r));
-  },
-  { revalidate: TTL_PUBBLICO },
-);
-
 const leggi = async (
   id: string,
 ): Promise<{ stato: "ok" | "vietato" | "irraggiungibile"; righe: ReturnType<typeof righeDaEsito>; motivo?: string }> => {
@@ -64,7 +42,16 @@ const leggi = async (
     if (!RUOLI_AMMESSI.has(valore)) {
       return { stato: "vietato", righe: [] };
     }
-    return { stato: "ok", righe: await elencoConservate() };
+    const r = await db.execute(sql`
+      SELECT g."chiave" AS chiave, g."prompt" AS prompt, g."width" AS width,
+             g."height" AS height, g."createdAt" AS "createdAt",
+             u."email" AS email, u."name" AS nome
+      FROM "immagine_generata" g
+      LEFT JOIN "user" u ON u."id" = g."userId"
+      ORDER BY g."createdAt" DESC
+      LIMIT ${RIGHE_MASSIME}
+    `);
+    return { stato: "ok", righe: righeDaEsito(rowsOf(r)) };
   } catch (errore) {
     return {
       stato: "irraggiungibile",
