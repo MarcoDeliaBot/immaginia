@@ -16,6 +16,21 @@ const projectDir = path.dirname(fileURLToPath(import.meta.url));
 // 'none', base-uri e form-action bloccati, sorgenti di connect/img/font/worker
 // vincolate. È un baseline solido, migliorabile a nonce in seguito.
 const isDev = process.env.NODE_ENV !== "production";
+// Lo staging serve una build di produzione su HTTP locale (8/9, voce 2h).
+// Upgrade-insecure-requests trasformava i redirect delle miniature in
+// https://localhost:3100: quella porta non parla TLS, quindi immagini sane
+// diventavano ERR_SSL_PROTOCOL_ERROR. Si esclude SOLO HTTP su loopback;
+// su Vercel la protezione resta sempre, anche con AUTH_URL errata o E2E=true.
+const isLocalHttp = (() => {
+  if (process.env.VERCEL || process.env.VERCEL_ENV) return false;
+  try {
+    const url = new URL(process.env.AUTH_URL ?? "");
+    return url.protocol === "http:" &&
+      ["localhost", "127.0.0.1", "[::1]"].includes(url.hostname);
+  } catch {
+    return false;
+  }
+})();
 const cspDirectives = [
   "default-src 'self'",
   "base-uri 'self'",
@@ -41,7 +56,7 @@ const cspDirectives = [
   "media-src 'self' blob: data: https:",
   "manifest-src 'self'",
   "frame-src 'self'",
-  ...(isDev ? [] : ["upgrade-insecure-requests"]),
+  ...(isDev || isLocalHttp ? [] : ["upgrade-insecure-requests"]),
 ];
 const contentSecurityPolicy = cspDirectives.join("; ");
 

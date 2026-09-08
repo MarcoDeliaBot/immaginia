@@ -37,6 +37,7 @@ import {
   trovaFoglio,
 } from "@/features/editor/utils/grid-guides";
 import { applyLockProps, isLocked } from "@/features/editor/utils/lock";
+import { assicuraMisureVere, sincronizzaMisureQuandoArrivanoIFont } from "@/features/editor/utils/caret-font-sync";
 import { installaSerializzazioneTesto } from "@/features/editor/utils/text-interaction";
 import { creaGruppiEBlocco } from "@/features/editor/utils/editor-gruppi-blocco";
 import { createFileIo } from "@/features/editor/utils/editor-file-io";
@@ -1505,18 +1506,8 @@ const buildEditor = ({
         }
       });
       canvas.renderAll();
-      // I font web (fontsource) si scaricano SOLO quando servono: senza questo
-      // la tela mostrerebbe un ripiego finché il font non è pronto. Lo carichiamo
-      // e ri-renderizziamo appena disponibile — così ogni famiglia (Cormorant
-      // Garamond compreso) appare subito corretta.
-      if (typeof document !== "undefined" && document.fonts?.load) {
-        Promise.all([
-          document.fonts.load(`16px "${value}"`),
-          document.fonts.load(`700 16px "${value}"`),
-        ])
-          .then(() => canvas.requestRenderAll())
-          .catch(() => {});
-      }
+      // Voce 144-C: col font vero si rifanno anche le misure Fabric del caret.
+      void assicuraMisureVere(canvas, value);
     },
     changeFillColor: (value: string) => {
       setFillColor(value);
@@ -1977,6 +1968,8 @@ export const useEditor = ({
         opzioniMotore(initialCanvas, grigliaRef.current),
       );
 
+      // Voce 144-C: anche la riapertura deve rimisurare i font arrivati dopo.
+      const staccaFont = sincronizzaMisureQuandoArrivanoIFont(initialCanvas);
       // Testo dentro le forme col doppio click (Marco 19/7). Il motore arriva
       // differito ma il canvas NON diventa interattivo prima che i suoi otto
       // gestori siano installati: `installShapeTextWhenReady` (shape-text.ts)
@@ -1984,7 +1977,7 @@ export const useEditor = ({
       // e SOLO ALLORA — via `onReady` — espone il canvas e semina la cronologia.
       // Nessuna corsa sul primo gesto (doppio clic o F2); il ritorno è il
       // cleanup dello smontaggio, eseguito una volta sola.
-      return installShapeTextWhenReady(initialCanvas, {
+      const staccaForme = installShapeTextWhenReady(initialCanvas, {
         skipSave,
         onReady: () => {
           setCanvas(initialCanvas);
@@ -1995,6 +1988,7 @@ export const useEditor = ({
           setHistoryIndex(0);
         },
       });
+      return () => { staccaFont(); staccaForme(); };
     },
     [
       canvasHistory, // No need, this is from useRef

@@ -1,4 +1,6 @@
 import assert from "node:assert/strict";
+import { spawnSync } from "node:child_process";
+import { fileURLToPath } from "node:url";
 import { test } from "node:test";
 import nextConfig from "../next.config.mjs";
 
@@ -119,4 +121,66 @@ test("l'eccezione sta DOPO la regola generale: rimettendola prima, l'embed arros
   const regole = await config.headers();
   assert.equal(regole[0].source, "/:path*");
   assert.equal(regole[1].source, "/d/:id/embed");
+});
+
+// La CSP viene fissata all'import della configurazione: un processo nuovo
+// per ambiente misura la stessa scelta fatta durante next build. Nessuna
+// modifica globale a process.env e nessun bypass delle richieste nel browser.
+const cspDiAmbiente = (authUrl: string, extra: Record<string, string> = {}): string => {
+  const figlio = spawnSync(process.execPath, ["--input-type=module", "-e", `
+    import { createRequire } from "node:module";
+    const require = createRequire(import.meta.url);
+    // Next inizializza il proprio webpack prima di caricare next.config.
+    // Senza questo passaggio webpack-lib.js esporta undefined nel Node nudo.
+    require("next/dist/compiled/webpack/webpack.js").init();
+    const { default: config } = await import("./next.config.mjs");
+    const regole = await config.headers();
+    process.stdout.write(JSON.stringify(regole));
+  `], {
+    cwd: fileURLToPath(new URL("..", import.meta.url)),
+    encoding: "utf8",
+    env: {
+      ...process.env,
+      NODE_ENV: "production",
+      AUTH_URL: authUrl,
+      VERCEL: "",
+      VERCEL_ENV: "",
+      NEXT_PUBLIC_E2E: "true",
+      ...extra,
+    },
+  });
+  assert.equal(figlio.status, 0, `configurazione non leggibile: ${figlio.stderr}`);
+  const regole = JSON.parse(figlio.stdout) as Regola[];
+  const policy = regole.find((r) => r.source === "/:path*")?.headers
+    .find((h) => h.key === "Content-Security-Policy")?.value;
+  assert.ok(policy, "la CSP deve essere presente in ogni ambiente");
+  return policy;
+};
+
+test("lo staging HTTP su loopback conserva la CSP e non forza TLS su una porta HTTP", () => {
+  const pubblica = cspDiAmbiente("https://www.immaginia.com");
+  const attesa = pubblica.split("; ").filter((d) => d !== "upgrade-insecure-requests");
+  for (const locale of ["http://localhost:3100", "http://127.0.0.1:3100", "http://[::1]:3100"]) {
+    assert.deepEqual(cspDiAmbiente(locale).split("; "), attesa,
+      `${locale}: cambia soltanto la direttiva incompatibile con HTTP locale`);
+  }
+});
+
+test("gli host pubblici e le URL errate restano protetti anche con NEXT_PUBLIC_E2E=true", () => {
+  for (const url of [
+    "https://www.immaginia.com", "http://www.immaginia.com",
+    "https://localhost:3100", "http://localhost.example.com", "non-valida", "",
+  ]) {
+    assert.ok(cspDiAmbiente(url).split("; ").includes("upgrade-insecure-requests"), url);
+  }
+});
+
+test("Vercel resta protetto anche se AUTH_URL punta per errore a HTTP locale", () => {
+  const ambienti: Record<string, string>[] = [
+    { VERCEL: "1" }, { VERCEL_ENV: "production" }, { VERCEL_ENV: "preview" },
+  ];
+  for (const env of ambienti) {
+    assert.ok(cspDiAmbiente("http://localhost:3100", env)
+      .split("; ").includes("upgrade-insecure-requests"));
+  }
 });

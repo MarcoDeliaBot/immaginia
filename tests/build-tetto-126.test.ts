@@ -66,3 +66,13 @@ test("Vercel esegue next build NUDO, e il tetto vive solo in build:tetto", () =>
   );
   assert.deepEqual(altri, [], `build.mjs citato da troppi script: ${altri.map(([k]) => k).join(", ")}`);
 });
+
+test("lo staging locale passa dal build col tetto e conserva l'ambiente E2E", () => {
+  const staging = readFileSync(join(RADICE, "scripts/staging.mjs"), "utf8");
+  assert.ok(staging.includes('await run(["run", "build:tetto"])'));
+  assert.ok(!staging.includes('await run(["run", "build"])'),
+    "lo staging non deve tornare al build senza tetto");
+  assert.match(staging, /NEXT_PUBLIC_E2E:\s*"true"/);
+  assert.match(staging, /spawn\(npm, args, \{\s*env,/,
+    "il costruttore riceve lo stesso ambiente del server e delle prove");
+});

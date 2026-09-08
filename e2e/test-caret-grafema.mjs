@@ -190,16 +190,32 @@ const attendiSegnale = (pg, famiglia, peso) =>
         // stessa promessa che la cura attende prima di rimisurare.
         await sync.assicura?.(o.famiglia, o.peso);
         await sync.pronte();
-        return "cura";
+        const facce = await document.fonts.load(`${o.peso} 48px "${o.famiglia}"`);
+        return { nome: "cura", facce: facce.length };
       }
       try {
         await document.fonts.load(`${o.peso} 48px "${o.famiglia}"`);
         await document.fonts.ready;
       } catch {}
-      return "ripiego";
+      return { nome: "ripiego", facce: 0 };
     },
     { famiglia, peso: peso ?? 400 },
   );
+
+// Voce 37: un font precaricato deve avere anche il CSS, che ora arriva su
+// richiesta. fonts.load da solo restituisce [] se la famiglia non e' nota.
+const precaricaFont = (pg, famiglia) => pg.evaluate(async (nome) => {
+  const link = document.createElement("link");
+  link.rel = "stylesheet";
+  link.href = `/fonts/${nome.toLowerCase().replace(/\s+/g, "-")}/400.css`;
+  await new Promise((resolve, reject) => {
+    link.onload = resolve;
+    link.onerror = () => reject(new Error(`CSS del font ${nome} non caricato`));
+    document.head.appendChild(link);
+  });
+  const facce = await document.fonts.load(`400 48px "${nome}"`);
+  if (!facce.length) throw new Error(`Font ${nome} assente dopo il CSS`);
+}, famiglia);
 
 const riporta = (nome, m) => {
   misure.push({ nome, ...m });
@@ -234,14 +250,7 @@ for (const c of CONDIZIONI) {
   const { ctx, pg } = await newEditorPage();
   try {
     if (c.preload) {
-      await pg.evaluate(
-        async (o) => {
-          try {
-            await document.fonts.load(`${o.peso} 48px "${o.famiglia}"`);
-          } catch {}
-        },
-        { famiglia: c.famiglia, peso: c.peso ?? 400 },
-      );
+      await precaricaFont(pg, c.famiglia);
     }
     await creaTesto(pg, {
       testo: TESTO,
@@ -252,7 +261,9 @@ for (const c of CONDIZIONI) {
     });
     const segnale = await attendiSegnale(pg, c.famiglia, c.peso);
     const m = await misura(pg, INDICE);
-    m.segnale = segnale;
+    m.segnale = segnale.nome;
+    check(segnale.nome === "cura" && segnale.facce > 0,
+      `${c.nome}: cura agganciata e font vero caricato (${segnale.facce} facce)`);
     if (m.errore) {
       check(false, `${c.nome}: ${m.errore}`);
       continue;
@@ -281,12 +292,9 @@ for (const c of CONDIZIONI) {
   const { ctx: c1, pg: p1 } = await newEditorPage();
   let json;
   try {
-    await p1.evaluate(async () => {
-      try {
-        await document.fonts.load('400 48px "Cormorant Garamond"');
-      } catch {}
-    });
+    await precaricaFont(p1, "Cormorant Garamond");
     await creaTesto(p1, { testo: TESTO, famiglia: "Cormorant Garamond" });
+    await attendiSegnale(p1, "Cormorant Garamond", 400);
     json = await p1.evaluate(() =>
       JSON.stringify(window.__ed.canvas.toJSON(["name", "selectable", "hasControls"])),
     );
@@ -311,7 +319,9 @@ for (const c of CONDIZIONI) {
     );
     const segnale = await attendiSegnale(p2, "Cormorant Garamond", 400);
     const m = await misura(p2, INDICE);
-    m.segnale = segnale;
+    m.segnale = segnale.nome;
+    check(segnale.nome === "cura" && segnale.facce > 0,
+      `${nome}: cura agganciata e font vero caricato (${segnale.facce} facce)`);
     if (m.errore) check(false, `${nome}: ${m.errore}`);
     else {
       riporta(nome, m);

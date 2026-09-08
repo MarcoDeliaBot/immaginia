@@ -1,6 +1,7 @@
 import { fabric } from "fabric";
 
 import { isTextType } from "@/features/editor/utils";
+import { caricaFontFamily } from "@/features/editor/utils/carica-font";
 
 // ─────────────────────────────────────────────────────────────────────────────
 // VOCE 144-C — QUANDO IL FONT VERO ARRIVA, LE MISURE VANNO RIFATTE.
@@ -148,9 +149,12 @@ export const assicuraMisureVere = (
   // chiedeva) piu' quello dell'oggetto, se e' un terzo — un 600 misurato sul
   // ripiego sbaglia esattamente come un 400.
   const pesi = new Set(["400", "700", String(peso ?? "400")]);
-  const promessa = Promise.all(
-    [...pesi].map((p) => document.fonts.load(`${p} 16px "${nome}"`)),
-  )
+  // Voce 37: prima delle facce serve il loro CSS su richiesta. Senza questo
+  // fonts.load risolve con [] e la cache del ripiego sarebbe dichiarata vera.
+  const promessa = caricaFontFamily(nome)
+    .then(() => Promise.all(
+      [...pesi].map((p) => document.fonts.load(`${p} 16px "${nome}"`)),
+    ))
     .catch(() => [])
     .then(() => {
       giaVere.add(f);

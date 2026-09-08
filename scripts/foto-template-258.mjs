@@ -13,6 +13,7 @@
 //
 // ── LE TRE AZIONI ──
 //   node scripts/foto-template-258.mjs genera    (~20 foto, 4 candidati per slot)
+//   node scripts/foto-template-258.mjs completa  (solo 1 candidata per slot vuoto)
 //   node scripts/foto-template-258.mjs applica   (1 foto a testa dentro i 5 JSON)
 //   node scripts/foto-template-258.mjs report    (contatore e stato)
 //
@@ -147,12 +148,12 @@ const generaUna = async (voce) => {
   return Buffer.from(await file.arrayBuffer());
 };
 
-const genera = async (fermoAlPrimoGuasto = false) => {
+const genera = async (fermoAlPrimoGuasto = false, manifesto = MANIFESTO) => {
   mkdirSync(CARTELLA_FOTO, { recursive: true });
   const uso = leggiUso();
-  console.log(`tetto ${uso.usate}/${TETTO} già usate; manifesto: ${MANIFESTO.length} foto`);
+  console.log(`tetto ${uso.usate}/${TETTO} già usate; manifesto: ${manifesto.length} foto`);
   let fatte = 0;
-  for (const voce of MANIFESTO) {
+  for (const voce of manifesto) {
     const destinazione = `${CARTELLA_FOTO}/${voce.file}`;
     if (existsSync(destinazione)) continue; // riprendibile: la fatta non si rifà
     if (uso.usate >= TETTO) {
@@ -172,9 +173,9 @@ const genera = async (fermoAlPrimoGuasto = false) => {
     } catch (e) {
       // un guasto NON consuma il tetto di proposito — ma si dice tutto:
       console.log(`FALLITA: ${String(e.message ?? e).slice(0, 140)}`);
-      if (fermoAlPrimoGuasto) return fatte;
       uso.casi.push({ quando: new Date().toISOString(), file: voce.file, errore: String(e.message ?? e).slice(0, 200) });
       writeFileSync(CONTATORE, JSON.stringify(uso, null, 2));
+      if (fermoAlPrimoGuasto) return fatte;
     }
   }
   console.log(`\ngiro finito: ${fatte} foto nuove, contatore a ${leggiUso().usate}/${TETTO}`);
@@ -216,6 +217,15 @@ const ritenta = async () => {
 const SCELTE = {
   // valorizzato dopo il giro di generazione e la visione a schermo
   "storia-saldi-40": "storia-saldi-40-a.jpg",
+  // La candidata nuova a ha una scritta inventata: scartata. Questa foto
+  // e gia nostra (generazione FLUX del 30/8, compresa nelle prime 3/50).
+  "volantino-grande-apertura": "storia-saldi-40-b.jpg",
+  "slide-pitch-16-9": "slide-pitch-16-9-a.jpg",
+  "copertina-podcast": "copertina-podcast-a.jpg",
+  // Quota anonima chiusa dopo 3 successi l 8/9. Riuso della fotografia di
+  // Marco gia consegnata nella voce 227 (a29de7e1), verificata a occhio:
+  // niente testo, volti o loghi. Non e una nuova generazione della voce 258.
+  "menu-del-giorno-a4": "spaghetti-pomodoro.jpg",
 };
 
 const SLOT = {
@@ -260,6 +270,9 @@ const applica = async () => {
       opacity: 1,
       visible: true,
       type: "image",
+      // Il cerchio viola copre la parte sinistra del podcast: il microfono
+      // va a destra, senza spostare i testi o deformare la fotografia.
+      ...(slug === "copertina-podcast" ? { flipX: true } : {}),
       src: `/templates/foto/${file}`,
       crossOrigin: "anonymous",
       filters: [],
@@ -300,6 +313,8 @@ const report = () => {
   const ok = MANIFESTO.filter((v) => existsSync(`${CARTELLA_FOTO}/${v.file}`));
   console.log(`generazioni usate: ${uso.usate}/${TETTO}`);
   console.log(`foto sul disco: ${ok.length}/${MANIFESTO.length}`);
+  console.log(`slot con foto scelta: ${Object.values(SCELTE).filter((f) => existsSync(`${CARTELLA_FOTO}/${f}`)).length}/${Object.keys(SLOT).length}`);
+  for (const [slug, file] of Object.entries(SCELTE)) console.log(`  scelta ${slug}: ${file}`);
   for (const v of MANIFESTO) {
     const p = `${CARTELLA_FOTO}/${v.file}`;
     if (existsSync(p)) {
@@ -314,6 +329,16 @@ const report = () => {
 
 const azione = process.argv[2] ?? "report";
 if (azione === "genera") await genera();
+else if (azione === "completa") {
+  // Prima tutti gli slot: nessuna candidata extra finché manca un modello.
+  // Al primo rifiuto della quota ci si ferma e il rifiuto resta nel registro.
+  const vuoti = MANIFESTO.filter((v) => v.variante === "a" &&
+    !(SCELTE[v.slot] && existsSync(`${CARTELLA_FOTO}/${SCELTE[v.slot]}`)) &&
+    !MANIFESTO.some((c) => c.slot === v.slot && existsSync(`${CARTELLA_FOTO}/${c.file}`)));
+  await genera(true, vuoti);
+  report();
+  if (vuoti.some((v) => !existsSync(`${CARTELLA_FOTO}/${v.file}`))) process.exitCode = 1;
+}
 else if (azione === "ritenta") await ritenta();
 else if (azione === "applica") await applica();
 else report();

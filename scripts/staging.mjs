@@ -150,7 +150,9 @@ await attendiPubblicazione({ etichetta: "npm run staging" });
 
 if (!skipBuild) {
   console.log("· build di produzione con NEXT_PUBLIC_E2E=true");
-  await run(["run", "build"]);
+  // Stessa build Next, con il tetto di memoria richiesto sul Linux (voce 2h).
+  // run conserva env, quindi NEXT_PUBLIC_E2E=true arriva anche al costruttore.
+  await run(["run", "build:tetto"]);
 }
 if (onlyBuild) {
   console.log("\n✓ build pronto (--build-only)");
