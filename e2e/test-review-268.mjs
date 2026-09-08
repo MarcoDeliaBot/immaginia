@@ -174,12 +174,14 @@ try {
   await paginaA.locator('[data-testid^="review-reply-"]').first().click();
   await paginaA.locator('[data-testid^="review-reply-input-"]').fill("Giusto, ci metto il titolo e rimando in revisione.");
   await paginaA.locator('[data-testid^="review-reply-send-"]').click();
+  // L'article radice contiene anche la risposta: cercando il testo negli
+  // article si trovano due elementi. Il paragrafo della risposta e' uno solo.
   await paginaA
-    .locator('[data-testid="review-comment-item"]')
+    .locator('[data-testid="review-comment-item"] > p')
     .filter({ hasText: "Giusto, ci metto il titolo" })
     .waitFor({ timeout: 10_000 })
     .then(() => check(true, "la risposta appare nel filone"))
-    .catch(() => check(false, "la risposta non appare"));
+    .catch((errore) => check(false, `la risposta non appare: ${errore.message}`));
 
   // il confronto prima/dopo: c'è la versione, il pulsante apre, il cursore muove
   await paginaA.locator('[data-testid="review-compare-open"]').click();
