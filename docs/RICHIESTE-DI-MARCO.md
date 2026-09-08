@@ -102,7 +102,6 @@ Chiuse con marcatore, nello storico: 87 (Community sotto l'avatar), 160 (importa
 
 Nota P12: la voce 74 e richiamata per le cornici gia esistenti; resta da assegnare la nuova voce per i due pezzi richiesti, come indicato nel testo originale. Questo recupero non apre altre voci.
 
-| P10 (8/9 sera) | «vedi che fanno con Canva? prendono immagini e le trasformano in cornici, come la faccio?» (poster con mani disegnate e foto/paesaggio dentro le forme, testi personalizzati sotto: da fare nel nostro editor) | la domanda è nata da un modello Canva mostrato in chat; nel nostro codice le cornici con riempimento esistono già (voce 74: una cornice si riempie con un clic su una foto; catalogo delle 44 complete) | **da fare una parte**: il modello per il poster (cornice + foto dentro + testi) si costruisce OGGI con cornici, rimuovi-sfondo, vectorizza e «salva come modello»; manca l'ULTIMO passo Canva: trasformare una forma qualunque (anche SVG portata dall'utente) in cornice riempibile con il trascinamento della foto sopra la forma | una voce nuova con due pezzi: (1) qualsiasi forma chiusa diventa cornice riempibile, (2) trascino della foto sulla forma = clip immediato; poi il modello «poster personalizzato» come esempio |
 Le prossime che Marco ricorda si aggiungono qui, con la data e le sue parole,
 lo stesso giorno. Una riga di questa tabella senza numero di voce dopo due
 giorni è un rosso del cantiere.
