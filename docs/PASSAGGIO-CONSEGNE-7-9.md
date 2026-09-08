@@ -226,3 +226,26 @@ rispondono 200: verificato con curl l 8/9) e la prova ora distingue
 l ambiente dal difetto. Banco finale: 31 gruppi su 31 verdi.
 Rilanciata la pubblicazione completa dal commit successivo a questo.
 
+
+Chiusura della giornata (8/9 pomeriggio). Corse E, F, G: la G (commit
+ea95b7bd) si ferma allo staging con 29 gruppi verdi e DUE gruppi rossi, e
+sono gli ultimi due ostacoli — non difetti di prodotto ma stanchezza e
+ambiente:
+1. test:e2e:editor-color — il gruppo piu pesante (39 prove x 2 tentativi):
+   caret-grafema, grid-guides, review-268 e foto-template-258 passano sul
+   banco quieto (verificato) ma cadono sotto il carico della corsa piena:
+   misure di caret e font che corrono contro il rendering, idratazioni che
+   non bastano. Vicino: spezzare il gruppo o dare respiro fra le prove.
+2. test:e2e:pages-44 — la scansione degli errori di pagina becca le tre
+   miniature morte della vetrina (righe di produzione con thumbnailUrl che
+   punta a file R2 scomparsi da agosto, ids: 1bb0fced, 8ce516dc, 51e38898,
+   piu 3b52574b e b6ad8ddc sulla stessa strada). Servono LE CHIAVI
+   STORAGE_* sulla macchina (stanno nel pannello Vercel: i 15 minuti che
+   Marco deve ancora dare) per servire i file, oppure la resa a mano delle
+   miniature e la cura per id di templates-semina. Su www le stesse
+   immagini rispondono 200 (verificato con curl l 8/9): il danno visibile
+   e solo su staging.
+La catena completa (fusione PR 44 + triage + cure) e committata in locale
+su main fino a ea95b7bd e registri fino a questo commit: aspetta SOLO un
+publish con staging verde, che e questione dei due punti sopra.
+
