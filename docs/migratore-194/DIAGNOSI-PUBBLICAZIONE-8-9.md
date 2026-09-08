@@ -1,5 +1,14 @@
 # Pubblicazione dell'8 settembre 2026 — diagnosi e prossimo intervento
 
+
+**8 settembre, P8 — CORREZIONE DI MARCO, prevale sulle istruzioni precedenti.**
+DATABASE_URL sta soltanto in /home/immaginia/.db-segreto, permessi 600.
+NON ripristinarla in .env.local o in altri file di Next. Il solo passo [db]
+usa Node sul Linux con --env-file=/home/immaginia/.db-segreto; il contenitore
+di build e test non monta quel file. La prova a secco dal file raggiunge
+produzione ma resta codice 4, zero scritture, per il registro assente.
+Il problema di caricamento della chiave e risolto; P6 non e pubblicata.
+
 ## Stato verificato
 
 La corsa `20260908T200906+0200-a8487806-emergency` ha superato **31 gruppi su 31 dello staging e il backup**, poi si è fermata al cancello DB con codice 2 per la configurazione non letta dal contenitore. La configurazione è stata recuperata e il pubblicatore corretto: **18/18 prove** senza rete. Il secco reale eseguito separatamente raggiunge ora la produzione e restituisce codice 4: lo schema esiste, ma manca il registro Drizzle. La diagnosi ha eseguito soltanto letture del catalogo e prove su PGlite: **zero scritture in produzione, nessuna lettura dei dati delle persone**.

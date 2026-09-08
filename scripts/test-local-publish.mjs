@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { existsSync } from 'node:fs';
-import { chmod, mkdtemp, mkdir, readFile, readdir, rm, stat, writeFile } from 'node:fs/promises';
+import { chmod, mkdtemp, mkdir, readFile, readdir, rm, stat, symlink, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
 import { spawnSync } from 'node:child_process';
@@ -8,6 +8,13 @@ import test from 'node:test';
 
 const source = new URL('./local-linux/immaginia-publish', import.meta.url).pathname;
 const fixedDate = '2099-12-31';
+// Credenziali inventate: nessuna prova apre connessioni o legge il segreto vero.
+const fakeDatabaseUrl = 'postgresql://utente-prova:segreto-finto@db.example.test/nomedb';
+const staleDatabaseUrl = 'postgresql://vecchio:segreto-obsoleto@altro.example.test/altrodb';
+const nextEnvFiles = [
+  '.env', '.env.local', '.env.production', '.env.production.local',
+  '.env.development', '.env.development.local', '.env.test', '.env.test.local',
+];
 
 async function executable(file, contents) {
   await writeFile(file, contents, 'utf8');
@@ -24,6 +31,9 @@ async function fixture({
   stagingSegreti = false,
   conferma = '',
   commitDopoStaging = '',
+  dbDaApplicare = false,
+  dbOwnerDiverso = false,
+  databaseShell,
 } = {}) {
   const root = await mkdtemp(path.join(tmpdir(), 'immaginia-publish-test-'));
   const repo = path.join(root, 'repo');
@@ -32,6 +42,7 @@ async function fixture({
   const events = path.join(root, 'events.log');
   const semaforoEvents = path.join(root, 'events-semaforo.log');
   const workflowFile = path.join(root, 'quality.yml');
+  const dbSecret = path.join(root, '.db-segreto');
   // HEAD non e' piu' una costante: sta in un file, e il finto `staging` puo'
   // riscriverlo a meta' corsa. E' l'altro agente che committa mentre i
   // controlli girano.
@@ -41,6 +52,20 @@ async function fixture({
   await writeFile(semaforoEvents, '', 'utf8');
   await writeFile(workflowFile, workflow, 'utf8');
   await writeFile(headFile, 'abc1234\n', 'utf8');
+  // Il segreto della fixture e' FUORI dal checkout, come quello della macchina.
+  await writeFile(dbSecret, `DATABASE_URL="${fakeDatabaseUrl}"\n`, { mode: 0o600 });
+  await mkdir(path.join(repo, 'scripts'));
+  await writeFile(path.join(repo, 'scripts', 'migra-db.mjs'), String.raw`
+import { appendFileSync } from 'node:fs';
+const args = process.argv.slice(2);
+const mode = args.includes('--secco') ? 'secco' : 'applica';
+const expectedArgs = ['--' + mode, '--produzione', '--conferma', 'nomedb'];
+const valid = process.env.DATABASE_URL === ${JSON.stringify(fakeDatabaseUrl)}
+  && JSON.stringify(args) === JSON.stringify(expectedArgs)
+  && process.execArgv.includes('--env-file=' + process.env.FAKE_DB_SECRET);
+appendFileSync(process.env.FAKE_EVENTS, 'db-' + mode + (valid ? '-valido' : '-rifiutato') + '\n');
+process.exitCode = valid ? (mode === 'secco' && process.env.FAKE_DB_APPLICA === '1' ? 3 : 0) : 2;
+`, 'utf8');
 
   await executable(path.join(bin, 'git'), `#!/usr/bin/env bash
 set -Eeuo pipefail
@@ -71,6 +96,17 @@ printf '%s\\n' "$FAKE_DATE"
   // I finti aiutanti registrano anche se il SEMAFORO della pubblicazione era
   // acceso mentre giravano: è l'unico modo di provare che la pausa copre tutta
   // la parte pesante e non solo un istante (16/8).
+  // Il proprietario estraneo e' un metadato simulato: l'utente immaginia
+  // non puo' creare file di un altro UID. File, mode e Node restano reali.
+  await executable(path.join(bin, 'stat'), `#!/usr/bin/env bash
+set -Eeuo pipefail
+if [[ "$FAKE_DB_OWNER_DIVERSO" == 1 && "\${1:-}" == -c && "\${2:-}" == %u && "\${4:-}" == "$FAKE_DB_SECRET" ]]; then
+  printf '0\\n'
+else
+  exec /usr/bin/stat "$@"
+fi
+`);
+
   const helpers = {};
   for (const name of ['run', 'staging', 'backup']) {
     helpers[name] = path.join(root, name);
@@ -96,7 +132,13 @@ printf ' PAT img_pat_${'C'.repeat(43)} Bearer abcdefghijklmnopqrstuvwxyz12\\n'`
         : '';
     await executable(helpers[name], `#!/usr/bin/env bash
 set -Eeuo pipefail
+if [[ \${DATABASE_URL+x} == x ]]; then
+  printf 'database-vietato-${name}\\n' >> "$FAKE_EVENTS"
+  exit 91
+fi
+${name === 'run' ? '[[ "\${1:-}" == npm ]] || { printf "database-passato-da-run\\n" >> "$FAKE_EVENTS"; exit 92; }' : ''}
 printf '${name}\\n' >> "$FAKE_EVENTS"
+
 if [[ -e "$FAKE_SEMAFORO" ]]; then printf '${name}\\n' >> "$FAKE_SEMAFORO_EVENTS"; fi
 ${name === 'backup' ? "printf 'BACKUP_OK=finto\\n'" : ''}
 ${spostaHead}
@@ -112,6 +154,7 @@ ${extraStaging}
   await writeFile(
     verifica,
     "import { appendFileSync } from 'node:fs';\n"
+      + "if (Object.hasOwn(process.env, 'DATABASE_URL')) { appendFileSync(process.env.FAKE_EVENTS, 'database-vietato-verifica\\n'); throw new Error('DATABASE_URL non ammessa nella verifica'); }\n"
       + "appendFileSync(process.env.FAKE_EVENTS, `verifica ${process.argv.slice(2).join(' ')}\\n`);\n",
     'utf8',
   );
@@ -129,6 +172,7 @@ ${extraStaging}
     PATH: `${bin}:${process.execPath.split("/").slice(0, -1).join("/")}:/usr/bin:/bin`,
     IMMAGINIA_PUBLISH_TEST_MODE: '1',
     IMMAGINIA_PUBLISH_REPO: repo,
+    IMMAGINIA_PUBLISH_DB_SECRET: dbSecret,
     IMMAGINIA_PUBLISH_RUN: helpers.run,
     IMMAGINIA_PUBLISH_STAGING: helpers.staging,
     IMMAGINIA_PUBLISH_BACKUP: helpers.backup,
@@ -144,6 +188,9 @@ ${extraStaging}
     // davvero che i loro lavori pesanti finiscano. Qui si vuole provare lo
     // spegnimento del semaforo, non l'attesa (che ha una prova sua).
     IMMAGINIA_ATTESA_LAVORI_MS: '0',
+    FAKE_DB_SECRET: dbSecret,
+    FAKE_DB_APPLICA: dbDaApplicare ? '1' : '0',
+    FAKE_DB_OWNER_DIVERSO: dbOwnerDiverso ? '1' : '0',
     FAKE_AHEAD: String(ahead),
     FAKE_DATE: fixedDate,
     FAKE_EVENTS: events,
@@ -154,7 +201,14 @@ ${extraStaging}
     FAKE_QUALITY_STATE: 'active',
   };
 
+  // Non copiare mai una DATABASE_URL reale dalla macchina nella fixture.
+  // I casi di eredita' ricevono esclusivamente il valore inventato qui sopra.
+  delete env.DATABASE_URL;
+  if (databaseShell !== undefined) env.DATABASE_URL = databaseShell;
+
   return {
+    repo,
+    dbSecret,
     events,
     semaforoEvents,
     headFile,
@@ -443,37 +497,177 @@ test('la conferma storta si mostra troncata a 40 caratteri e senza non stampabil
   assert.doesNotMatch(await readFile(f.events, 'utf8'), /push/, 'nessun push doveva partire');
 });
 
+// ── P8: IL SEGRETO DEL DATABASE ESISTE SOLO NEL PASSO DATABASE ──────────────
+// Node e il suo --env-file sono reali. Git, controlli, backup e migratore
+// sono finti; nessuna di queste prove puo' parlare con un database o un sito.
+const nessunaCredenzialeStampata = (result) => {
+  assert.doesNotMatch(result.stdout + result.stderr, /segreto-finto|segreto-obsoleto|postgresql:\/\//);
+};
 
-test('database dal file montato: secco e applica funzionano anche senza env ereditata', async (t) => {
-  const f = await fixture({ ahead: 1, conferma: 'PUBBLICA MAIN\nneondb\n' });
+const nessunPushODatabase = async (f) => {
+  const events = await readFile(f.events, 'utf8');
+  assert.doesNotMatch(events, /^(?:db-|push |verifica )/m);
+  assert.equal(existsSync(f.stateFile), false);
+  assert.equal(existsSync(f.semaforo), false);
+  return events;
+};
+
+test('solo secco e applica ricevono il segreto esterno; la DATABASE_URL della shell e ignorata', async (t) => {
+  const f = await fixture({
+    ahead: 1, conferma: 'PUBBLICA MAIN\nnomedb\n',
+    dbDaApplicare: true, databaseShell: staleDatabaseUrl,
+  });
   t.after(() => rm(f.root, { recursive: true, force: true }));
-  const repo = path.join(f.root, 'repo');
-  await mkdir(path.join(repo, 'scripts'));
-  // Solo una credenziale inventata: questa prova non apre connessioni.
-  const fakeUrl = 'postgresql://utente-prova:segreto-finto@db.example.test/neondb';
-  await writeFile(path.join(repo, '.env.local'), `DATABASE_URL="${fakeUrl}"\n`, { mode: 0o600 });
-  await writeFile(path.join(repo, 'scripts', 'migra-db.mjs'), String.raw`
-import { appendFileSync } from 'node:fs';
-const args = process.argv.slice(2);
-const mode = args.includes('--secco') ? 'secco' : 'applica';
-const valid = process.env.DATABASE_URL === ${JSON.stringify(fakeUrl)}
-  && args.includes('--produzione') && args[args.indexOf('--conferma') + 1] === 'neondb';
-appendFileSync(process.env.FAKE_EVENTS, 'db-' + mode + (valid ? '-valido' : '-rifiutato') + '\n');
-process.exitCode = valid ? (mode === 'secco' ? 3 : 0) : 2;
-`);
-  // Come Podman: il processo Node non riceve DATABASE_URL dal chiamante.
-  // Il normale check resta finto; il passo DB esegue davvero Node e i suoi flag.
-  await executable(path.join(f.root, 'run'), `#!/usr/bin/env bash
-set -Eeuo pipefail
-printf 'run\n' >> "$FAKE_EVENTS"
-if [[ "$1" == node ]]; then
-  unset DATABASE_URL
-  exec "$@"
-fi
-`);
+  assert.equal(path.dirname(f.dbSecret), f.root);
+  for (const file of nextEnvFiles) assert.equal(existsSync(path.join(f.repo, file)), false);
+
+  const result = f.run('emergency');
+  assert.equal(result.status, 0, result.stderr + result.stdout);
+  assert.match(await readFile(f.events, 'utf8'), /run\nstaging\nbackup\ndb-secco-valido\ndb-applica-valido\npush abc1234:main\nverifica --commit abc1234\n/);
+  nessunaCredenzialeStampata(result);
+  const runsDir = path.join(f.root, 'state', 'runs');
+  for (const file of await readdir(runsDir)) {
+    assert.doesNotMatch(await readFile(path.join(runsDir, file), 'utf8'), /segreto-finto|segreto-obsoleto/);
+  }
+});
+
+test('schema gia aggiornato: il segreto arriva al solo secco, senza applica', async (t) => {
+  const f = await fixture({ ahead: 1, conferma: 'PUBBLICA MAIN\nnomedb\n' });
+  t.after(() => rm(f.root, { recursive: true, force: true }));
   const result = f.run('emergency');
   assert.equal(result.status, 0, result.stderr + result.stdout);
   const events = await readFile(f.events, 'utf8');
-  assert.match(events, /db-secco-valido\nrun\ndb-applica-valido\npush abc1234:main/);
-  assert.doesNotMatch(result.stdout + result.stderr, /segreto-finto|postgresql:\/\//);
+  assert.match(events, /backup\ndb-secco-valido\npush abc1234:main/);
+  assert.doesNotMatch(events, /db-applica|database-vietato|database-passato-da-run/);
+  nessunaCredenzialeStampata(result);
+});
+
+test('verify-only ignora la variabile della shell e non richiede ne legge il file segreto', async (t) => {
+  const f = await fixture({ ahead: 1, databaseShell: staleDatabaseUrl });
+  t.after(() => rm(f.root, { recursive: true, force: true }));
+  await rm(f.dbSecret);
+  const result = f.run('daily', '--verify-only');
+  assert.equal(result.status, 0, result.stderr + result.stdout);
+  assert.match(await nessunPushODatabase(f), /run\nstaging\nbackup\n/);
+  nessunaCredenzialeStampata(result);
+});
+
+test('segreto mancante: dopo la conferma si rifiutano database e push', async (t) => {
+  const f = await fixture({ ahead: 1, conferma: 'PUBBLICA MAIN\nnomedb\n' });
+  t.after(() => rm(f.root, { recursive: true, force: true }));
+  await rm(f.dbSecret);
+  const result = f.run('emergency');
+  assert.notEqual(result.status, 0);
+  assert.match(await nessunPushODatabase(f), /run\nstaging\nbackup\n/);
+  assert.match(result.stderr, /file DB separato.*assente/i);
+  nessunaCredenzialeStampata(result);
+});
+
+for (const mode of [0o644, 0o400, 0o000]) {
+  test(`segreto con modo ${mode.toString(8).padStart(3, '0')}: nessun database o push`, async (t) => {
+    const f = await fixture({ ahead: 1, conferma: 'PUBBLICA MAIN\nnomedb\n' });
+    t.after(() => rm(f.root, { recursive: true, force: true }));
+    await chmod(f.dbSecret, mode);
+    const result = f.run('emergency');
+    assert.notEqual(result.status, 0);
+    await nessunPushODatabase(f);
+    nessunaCredenzialeStampata(result);
+  });
+}
+
+test('un collegamento al segreto con permessi corretti viene rifiutato', async (t) => {
+  const f = await fixture({ ahead: 1, conferma: 'PUBBLICA MAIN\nnomedb\n' });
+  t.after(() => rm(f.root, { recursive: true, force: true }));
+  const target = path.join(f.root, 'segreto-destinazione');
+  await writeFile(target, `DATABASE_URL="${fakeDatabaseUrl}"\n`, { mode: 0o600 });
+  await rm(f.dbSecret);
+  await symlink(target, f.dbSecret);
+  const result = f.run('emergency');
+  assert.notEqual(result.status, 0);
+  await nessunPushODatabase(f);
+  nessunaCredenzialeStampata(result);
+});
+
+test('una directory al posto del segreto viene rifiutata', async (t) => {
+  const f = await fixture({ ahead: 1, conferma: 'PUBBLICA MAIN\nnomedb\n' });
+  t.after(() => rm(f.root, { recursive: true, force: true }));
+  await rm(f.dbSecret);
+  await mkdir(f.dbSecret);
+  const result = f.run('emergency');
+  assert.notEqual(result.status, 0);
+  await nessunPushODatabase(f);
+  nessunaCredenzialeStampata(result);
+});
+
+test('un segreto con proprietario diverso viene rifiutato anche con modo 600', async (t) => {
+  const f = await fixture({ ahead: 1, conferma: 'PUBBLICA MAIN\nnomedb\n', dbOwnerDiverso: true });
+  t.after(() => rm(f.root, { recursive: true, force: true }));
+  const result = f.run('emergency');
+  assert.notEqual(result.status, 0);
+  await nessunPushODatabase(f);
+  assert.match(result.stderr, /proprietario/);
+  nessunaCredenzialeStampata(result);
+});
+
+test('un file senza DATABASE_URL non puo usare il valore obsoleto della shell', async (t) => {
+  const f = await fixture({
+    ahead: 1, conferma: 'PUBBLICA MAIN\nnomedb\n', databaseShell: staleDatabaseUrl,
+  });
+  t.after(() => rm(f.root, { recursive: true, force: true }));
+  await writeFile(f.dbSecret, '# il segreto manca\n', 'utf8');
+  const result = f.run('emergency');
+  assert.notEqual(result.status, 0);
+  const events = await readFile(f.events, 'utf8');
+  assert.match(events, /db-secco-rifiutato/);
+  assert.doesNotMatch(events, /db-applica|push |verifica /);
+  nessunaCredenzialeStampata(result);
+});
+
+const assegnazioniVietate = [
+  (value) => `DATABASE_URL="${value}"\n`,
+  (value) => `  export  DATABASE_URL = "${value}"\n`,
+  (value) => ` \tDATABASE_URL \t= "${value}"\n`,
+  (value) => `export DATABASE_URL="${value}"\n`,
+];
+for (const [index, file] of nextEnvFiles.entries()) {
+  test(`${file}: DATABASE_URL viene rifiutata prima dei controlli anche se iniettata dalla shell`, async (t) => {
+    const f = await fixture({
+      ahead: 1, conferma: 'PUBBLICA MAIN\nnomedb\n', databaseShell: staleDatabaseUrl,
+    });
+    t.after(() => rm(f.root, { recursive: true, force: true }));
+    await writeFile(path.join(f.repo, file), assegnazioniVietate[index % assegnazioniVietate.length](fakeDatabaseUrl), { mode: 0o600 });
+    const result = f.run('emergency');
+    assert.notEqual(result.status, 0);
+    assert.doesNotMatch(await nessunPushODatabase(f), /^(?:run|staging|backup)$/m);
+    assert.match(result.stderr, /DATABASE_URL/);
+    nessunaCredenzialeStampata(result);
+  });
+}
+
+for (const [nome, contenuto] of [
+  ['sintassi con due punti', `DATABASE_URL: "${fakeDatabaseUrl}"\n`],
+  ['prefisso BOM', `\uFEFFDATABASE_URL="${fakeDatabaseUrl}"\n`],
+]) {
+  test(`.env.local con ${nome}: rifiuto prima dei controlli, come richiede il parser di Next`, async (t) => {
+    const f = await fixture({
+      ahead: 1, conferma: 'PUBBLICA MAIN\nnomedb\n', databaseShell: staleDatabaseUrl,
+    });
+    t.after(() => rm(f.root, { recursive: true, force: true }));
+    await writeFile(path.join(f.repo, '.env.local'), contenuto, { mode: 0o600 });
+    const result = f.run('emergency');
+    assert.notEqual(result.status, 0);
+    assert.doesNotMatch(await nessunPushODatabase(f), /^(?:run|staging|backup)$/m);
+    assert.match(result.stderr, /DATABASE_URL/);
+    nessunaCredenzialeStampata(result);
+  });
+}
+
+test('i commenti e le variabili con un altro nome non sono assegnazioni DATABASE_URL', async (t) => {
+  const f = await fixture({ ahead: 1, databaseShell: staleDatabaseUrl });
+  t.after(() => rm(f.root, { recursive: true, force: true }));
+  await writeFile(path.join(f.repo, '.env.local'), '# DATABASE_URL=commento\nOTHER_DATABASE_URL=valore-finto\n', 'utf8');
+  const result = f.run('daily', '--verify-only');
+  assert.equal(result.status, 0, result.stderr + result.stdout);
+  assert.match(await nessunPushODatabase(f), /run\nstaging\nbackup\n/);
+  nessunaCredenzialeStampata(result);
 });

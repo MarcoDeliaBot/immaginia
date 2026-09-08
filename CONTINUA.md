@@ -27991,3 +27991,36 @@ revision osservata e fe5d54704ad8, arrivata da una pubblicazione esterna.
 I log completi delle tre corse rimangono nello stato canonico runs/.
 Prima di una futura nuova corsa completa, risolvere il blocco 194 con un
 percorso approvato e verificato; poi ricevere revision e screenshot ONLINE.
+
+
+### 8 settembre — P8: file DB separato, letto solo dal migratore
+
+Marco precisa che ZCode ha spostato DATABASE_URL in
+/home/immaginia/.db-segreto (600) per isolare le prove. Il controllo ha
+trovato il file valido e anche due copie ancora presenti nei .env.local
+di canonico e worktree: rimossa soltanto la riga corrispondente, tutte le
+altre righe identiche, file segreto invariato. Non va ripristinata nei
+file Next seguendo le vecchie istruzioni di questa ripresa.
+
+Il pubblicatore elimina DATABASE_URL ereditata dalla shell e rifiuta una
+sua dichiarazione negli otto file env di Next prima dei controlli,
+compresi export, spazi, BOM e sintassi con due punti. Il solo passo [db]
+usa env -u DATABASE_URL node --env-file con il file esterno obbligatorio,
+leggibile, regolare, non symlink, proprietario corrente e permessi 600.
+Node host 22.22.3 e PGlite verificati. Runner e contenitore restano
+invariati; nessun mount nuovo, nessuna copia o chiave negli argomenti.
+
+Test del pubblicatore 39/39 verdi, zero saltati: 17 casi precedenti e
+22 nuovi, tutti con credenziali inventate, nessuna connessione DB.
+La guardia iniziale e stata migliorata dopo due controprove colon/BOM:
+la versione finale le rifiuta entrambe. Le copie DB nei file Next sono
+assenti in canonico e worktree. Anche l'avviatore pubblica-con-db.sh
+non deve esportare DATABASE_URL ai controlli.
+
+Il secco reale dal file separato (19:22:20 UTC) raggiunge la produzione
+e termina con codice 4, deriva schema, writes 0, commitState not-started.
+Resta il registro migrazioni mancante gia diagnosticato per la 194:
+nessuna adozione autorizzata o eseguita, nessun --applica reale. La nuova
+posizione della chiave non rimuove quel controllo. Non si ripete la corsa
+completa finche il blocco noto non viene risolto correttamente. L'ultimo
+staging 31/31 resta quello di a8487806; non e una prova delle modifiche P8.
