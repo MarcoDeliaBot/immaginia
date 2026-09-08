@@ -228,7 +228,7 @@ export const AdminTextStylesSection = ({ adminKey }: { adminKey: string }) => {
               setForma({ tipo: "preset", nome: "", json: "" });
               setEditId(null);
             }}
-            className="rounded-lg border px-3 py-2 text-[13px] font-medium transition hover:border-primary/50"
+            className="min-h-[44px] rounded-lg border px-3 py-2 text-[13px] font-medium transition hover:border-primary/50"
           >
             Aggiungi stile
           </button>
@@ -241,7 +241,7 @@ export const AdminTextStylesSection = ({ adminKey }: { adminKey: string }) => {
               setRigheComp([]);
               setEditId(null);
             }}
-            className="ml-2 rounded-lg border px-3 py-2 text-[13px] font-medium transition hover:border-primary/50"
+            className="ml-2 min-h-[44px] rounded-lg border px-3 py-2 text-[13px] font-medium transition hover:border-primary/50"
           >
             Aggiungi composizione
           </button>

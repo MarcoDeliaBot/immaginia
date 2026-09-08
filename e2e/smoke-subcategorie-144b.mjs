@@ -27,7 +27,10 @@ const MAPPA = {
   icons: ["icons-section"],
   decor: ["decor-section"],
   stickers: ["stickers-section"],
-  frames: ["frames-section"],
+  // frames NON sta qui (voce 74): la card Cornici non apre piu una
+  // sottocategoria nel pannello Elementi, apre la corsia dedicata — la sua
+  // presenza/assenza la guarda e2e/e2e-cornici-74.mjs, non questa mappa.
+
   charts: ["charts-section"],
   tables: ["tables-section"],
   numbers: ["stats-section"],
@@ -57,7 +60,7 @@ const presenti = async () =>
     const GANCI = [
       "shapes-section", "buttons-section", "arrows-section", "lines-section",
       "icons-section", "iconify-section", "decor-section", "stickers-section",
-      "frames-section", "charts-section", "tables-section", "stats-section",
+      "charts-section", "tables-section", "stats-section",
     ];
     return GANCI.filter((g) => pannello.querySelector(`[data-testid="${g}"]`));
   });

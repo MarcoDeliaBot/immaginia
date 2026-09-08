@@ -106,7 +106,11 @@ try {
     page.locator(`[data-testid="analisi-link-${RIGHE[0].code}"]`).click(),
   ]).catch(() => [null]);
   if (schedaAperta) {
-    await schedaAperta.waitForLoadState("domcontentloaded").catch(() => {});
+    // il tab di un target=_blank nasce su about:blank, che e GIÀ
+    // "domcontentloaded": leggere l'url subito perdeva la corsa con la
+    // navigazione (esito con parentesi vuote). Si aspetta l'URL del corto
+    // simulato dalla rotta finta qui sopra, e poi si verifica.
+    await schedaAperta.waitForURL(`**/s/${RIGHE[0].code}`, { timeout: 15_000 }).catch(() => {});
     check(
       schedaAperta.url().endsWith(`/s/${RIGHE[0].code}`),
       `un clic sul Link apre la pagina condivisa in un'altra scheda (${schedaAperta.url()})`,

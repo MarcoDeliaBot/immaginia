@@ -150,14 +150,18 @@ for (const tema of ["giorno", "notte"] as const) {
         if (n > meglio.n) meglio = { nome, n, maxCol, maxRiga, somma, minX, maxX };
       }
       // il velo: pixel chiari (luminanza alta) — la sfumatura è costante nei temi
-      const lin = (v: number) => {
+      // niente funzioni nominate dentro evaluate: tsx compila con keep-names
+      // e le avvolge in __name, che nel browser non esiste. Una tabella basta:
+      // i canali arrivano sempre come interi 0..255.
+      const LIN = new Float64Array(256);
+      for (let v = 0; v < 256; v++) {
         const s = v / 255;
-        return s <= 0.04045 ? s / 12.92 : Math.pow((s + 0.055) / 1.055, 2.4);
-      };
+        LIN[v] = s <= 0.04045 ? s / 12.92 : Math.pow((s + 0.055) / 1.055, 2.4);
+      }
       let chiaro = { n: 0, r: 0, g: 0, b: 0 };
       for (let i = 0; i < w * h; i++) {
         const L =
-          0.2126 * lin(d[i * 4]) + 0.7152 * lin(d[i * 4 + 1]) + 0.0722 * lin(d[i * 4 + 2]);
+          0.2126 * LIN[d[i * 4]] + 0.7152 * LIN[d[i * 4 + 1]] + 0.0722 * LIN[d[i * 4 + 2]];
         if (L > 0.85) {
           chiaro.n++;
           chiaro.r += d[i * 4];
@@ -165,10 +169,6 @@ for (const tema of ["giorno", "notte"] as const) {
           chiaro.b += d[i * 4 + 2];
         }
       }
-      const canale = (v: number) => {
-        const s = v / 255;
-        return s <= 0.04045 ? s / 12.92 : Math.pow((s + 0.055) / 1.055, 2.4);
-      };
       const trattoMedio = meglio.n
         ? meglio.somma.map((v) => Math.round(v / meglio.n))
         : null;
@@ -180,10 +180,10 @@ for (const tema of ["giorno", "notte"] as const) {
           ]
         : null;
       const lumT = trattoMedio
-        ? 0.2126 * canale(trattoMedio[0]) + 0.7152 * canale(trattoMedio[1]) + 0.0722 * canale(trattoMedio[2])
+        ? 0.2126 * LIN[trattoMedio[0]] + 0.7152 * LIN[trattoMedio[1]] + 0.0722 * LIN[trattoMedio[2]]
         : 0;
       const lumV = veloMedio
-        ? 0.2126 * canale(veloMedio[0]) + 0.7152 * canale(veloMedio[1]) + 0.0722 * canale(veloMedio[2])
+        ? 0.2126 * LIN[veloMedio[0]] + 0.7152 * LIN[veloMedio[1]] + 0.0722 * LIN[veloMedio[2]]
         : 0;
       const contrasto =
         trattoMedio && veloMedio

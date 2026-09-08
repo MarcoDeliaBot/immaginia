@@ -73,8 +73,10 @@ const defaultRail = page.locator('[data-testid^="sidebar-"]');
 check(
   // 17 dal 29/8 (Fase 2): le App — e restano ULTIME: le funzioni aggiuntive
   // del censimento entrano nel pannello App, non allungano la barra.
-  (await defaultRail.count()) === 17,
-  "la rail mantiene le diciassette voci visibili di default (con Penna, Mockup, Anima, Hero, Ridimensiona e App)",
+  // 18 dall 8/9: alla diciassettesima voce e aggiunto il bottone ? dell aiuto
+  // (richiesta di Marco, stesso posto della colonna di sinistra).
+  (await defaultRail.count()) === 18,
+  "la rail mantiene le diciotto voci visibili di default (le diciassette di prima piu il ? dell aiuto)",
 );
 check(await page.getByTestId("sidebar-settings").isVisible(), "Impostazioni resta sempre raggiungibile");
 check((await page.getByTestId("sidebar-frames").count()) === 0, "Cornici resta nascosta di default");

@@ -465,6 +465,11 @@ const main = async () => {
         "non e' un'immagine decodificabile dal browser: i byte si leggono con ag-psd in e2e/smoke-psd-export.mjs — firma 8BPS, peso del file, e i nomi dei livelli ritrovati dentro i byte",
       saveGif:
         "e' un'animazione, non un fotogramma: e2e/smoke-gif.mjs controlla la firma GIF89a, il terminatore 0x3B e l'estensione NETSCAPE senza la quale non ripete — contare i pixel del primo fotogramma direbbe meno, non di piu'",
+      // generateSaveOptions (voce 290/105) non e un formato scaricabile: e
+      // il motore delle opzioni che ogni save* riceve. La prova che la misura
+      // e tests/exporters-opzioni-105.test.ts, chiamata attraverso la fabbrica vera.
+      generateSaveOptions:
+        "non e un formato scaricabile: e la funzione che costruisce le opzioni di un export; la sua prova e tests/exporters-opzioni-105.test.ts, chiamata attraverso la fabbrica vera",
     };
 
     const scoperti = formati.filter(

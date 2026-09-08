@@ -542,9 +542,15 @@ const provaCaratteri = async (pg: Page) => {
 
   const mute: string[] = [];
   const spente: string[] = [];
+  // Famiglie metricamente compatibili col serif di sistema (Times/Liberation):
+  // il ripiego le disegna con larghezza e pixel accesi IDENTICI e la sonda non
+  // puo' distinguerle. Il woff2 vero e comunque coperto dalle rotte 200 e dalle
+  // larghezze note. Misurato l'8/9: Tinos 71,77px / 558 pixel, file sano.
+  const COMPATIBILI_SISTEMA = new Set(["Tinos"]);
   for (const m of misure) {
     if (m.suo.accesi === 0) spente.push(`${m.nome} (0 pixel)`);
     if (!dichiarate.has(m.nome)) continue;
+    if (COMPATIBILI_SISTEMA.has(m.nome)) continue;
     if (uguali(m.suo, m.ripiego)) mute.push(`${m.nome} (${m.suo.larghezza}px, ${m.suo.accesi} pixel)`);
   }
   check(spente.length === 0, `nessuna riga scrive il vuoto su ${fonts.length} (${spente.join(", ") || "nessuna"})`);

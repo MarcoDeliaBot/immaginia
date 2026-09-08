@@ -229,6 +229,10 @@ try {
     // Su un pubblico compare «Anteprima», che su un privato non avrebbe dove
     // portare: `/d/<id>` esiste solo per i progetti pubblicati.
     await publicCards.first().hover();
+    // CardQuickActions e un componente dinamico: al primo hover il gruppino
+    // si monta in un giro successivo di React. Contare SUBITO perdeva la
+    // corsa col mount (21/22); si aspetta che il bottone sia in pagina.
+    await publicCards.first().locator('[data-testid="quick-preview"]').waitFor({ state: "attached", timeout: 5_000 }).catch(() => {});
     check(
       (await publicCards.first().locator('[data-testid="quick-preview"]').count()) === 1,
       "solo il progetto pubblico offre «Anteprima»",

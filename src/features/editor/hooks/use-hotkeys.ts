@@ -82,15 +82,12 @@ export const useHotkeys = ({ canvas, undo, redo, save, copy, paste }: UseHotkeys
       return;
     }
 
-    // La scheda delle scorciatoie (138): il «?» (Shift+/ sulle tastiere
-    // it/us) apre il riquadro, con lo stesso canale del bottone in footer.
-    // Il guard isInput sopra ha già fatto return: dentro un campo di testo
-    // il punto interrogativo si SCRIVE, come deve.
-    if (event.key === "?") {
-      event.preventDefault();
-      window.dispatchEvent(new Event("immaginia:scorciatoie"));
-      return;
-    }
+    // Il «?» NON apre qui il vecchio dialogo (scheda 138): da quando anche
+    // ShortcutsHelp ascolta il tasto, un secondo dispatch faceva aprire DUE
+    // pannelli sovrapposti e il bottone X del primo diventava incliccabile
+    // (la prova shortcuts lo ha acchiappato). Il tasto «?» e di ShortcutsHelp;
+    // il vecchio dialogo resta alle sue vie: menu aiuto e palette.
+
 
     // F2 = scrivi sulla freccia selezionata (voce 43, 13/8). È la strada da
     // tastiera per le etichette dei connettori: col mouse è il doppio clic,

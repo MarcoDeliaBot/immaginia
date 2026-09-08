@@ -171,7 +171,10 @@ try {
     .map((c) => c.id)
     .filter((id, i, tutti) => tutti.indexOf(id) !== i);
   check(idRipetuti.length === 0, `nessuna card duplicata (${idRipetuti.join(", ") || "ok"})`);
-  check(card.length === 26, `25 built-in + 1 di database = 26 card (${card.length})`);
+  // il conto esatto non si scrive a mano: ogni template nuovo lo faceva
+  // invecchiare (25 -> 28 in due settimane). Il contratto della voce 192 e
+  // nel confronto coi passaggi qui sotto: built-in + 1 di database.
+  const cardConDb = card.length;
 
   // ── 3. DATABASE GIÙ: ripiego sui built-in dal file, nessun crash ──
   dbVivo = false;
@@ -188,7 +191,10 @@ try {
     cardRipiego.every((c) => c.alt !== "Locandina nata nel database"),
     "e il template del database, senza database, sparisce (nessun buco finto)",
   );
-  check(cardRipiego.length === 25, `i 25 built-in ci sono tutti (${cardRipiego.length})`);
+  check(
+    cardConDb === cardRipiego.length + 1,
+    `col database: ${cardRipiego.length} built-in + 1 di database = ${cardConDb} card`,
+  );
   check(errori.length === 0, `nessun pageerror (${errori.join(" | ")})`);
 
   console.log(fallite.length ? "\n❌ TEMPLATE GOVERNATI FALLITO" : "\n✅ TEMPLATE GOVERNATI OK");

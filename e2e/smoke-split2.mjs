@@ -5,7 +5,11 @@ const b = await chromium.launch(launchOptions);
 const p = await b.newPage();
 let ok = true;
 const errs = [];
-const noise = (s) => /Failed to load resource|ERR_TUNNEL|401|403|net::/.test(s);
+// Il caricatore dei font (carica-font.ts) prova SEMPRE 400 e 700 e tollera
+// il 404 di un peso mancante («un 404 di un peso non blocca gli altri»): il
+// browser però stampa il rifiuto del foglio di stile come errore di console.
+// E rumore previsto dal contratto del caricatore, non un difetto della pagina.
+const noise = (s) => /Failed to load resource|ERR_TUNNEL|401|403|net::|not a supported stylesheet MIME type/.test(s);
 p.on("console", (m) => { if (m.type() === "error" && !noise(m.text())) errs.push(m.text()); });
 p.on("pageerror", (e) => errs.push(String(e)));
 const check = (c, l) => { console.log(`${c ? "PASS" : "FAIL"} · ${l}`); if (!c) ok = false; };
