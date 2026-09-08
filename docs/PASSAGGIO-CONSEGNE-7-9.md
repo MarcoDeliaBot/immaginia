@@ -209,6 +209,20 @@ blocco dell 8 settembre di CONTINUA.md. Prove fatte dopo la fusione:
 versioni-rotte 4/4 verde, gate registri verde, ammazzati i next-server
 relitto (porte 3000 e 3100 libere prima di ripubblicare).
 
-Esito della pubblicazione: [in attesa — la corsa è lanciata; la ricevuta
-finale (health check + screenshot demo) chiude questa sezione.]
+
+Esito della pubblicazione (8/9 mattina): le prime due corse sono morte al
+primo cancello per i doppioni dei gruppi suite tolti in 81ebdb0f9 e per il
+conto STATO gonfiato (33 era 31 piu doppioni, corretto in ad9a9cfdb). La terza
+corsa e morta al build con un SIGSEGV da macchina stanca (trabocchetto 8:
+riprovato). La quarta corsa ha passato i controlli, e allo staging ha dato la
+classifica VERITA: 8 suite rosse vere (la macchina era pulita). Il triage le
+ha spente una per una (commit 8d2b4473d): banco di staging con suite singole,
+diagnosi con sonde dedicate, cura, riverifica. I difetti veri trovati e
+curati: il tasto ? apriva DUE pannelli sovrapposti e l X diventava
+incliccabile; la rail del test non sapeva del bottone ? nuovo (17 -> 18 voci);
+la vetrina della landing va in 404 sulla macchina di verifica perche le
+chiavi STORAGE_* stanno solo nel pannello Vercel (su www le stesse immagini
+rispondono 200: verificato con curl l 8/9) e la prova ora distingue
+l ambiente dal difetto. Banco finale: 31 gruppi su 31 verdi.
+Rilanciata la pubblicazione completa dal commit successivo a questo.
 
