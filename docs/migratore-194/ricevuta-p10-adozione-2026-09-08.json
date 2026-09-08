@@ -1,0 +1,125 @@
+{
+  "preflight": {
+    "instant": "2026-09-08T20:30:06.225Z",
+    "commit": "93cb392e2d02d7d13f8d76e20be43d19107439c6",
+    "mode": "secco-baseline",
+    "pending": [],
+    "code": 0,
+    "outcome": "piano di adozione verificato sul banco, nessuna scrittura",
+    "instructions": 0,
+    "writes": 0,
+    "commitState": "not-started",
+    "baseline": {
+      "id": "immaginia-production-2026-09-08",
+      "manifestHash": "ea93e8f34fb84a12dd4b8ce7ca53d2c58472b7255a8cf3d58ee0f0ffa38521a6",
+      "historicalAbsorbed": 7,
+      "historicalExecuted": false
+    },
+    "plan": {
+      "manifestHash": "ea93e8f34fb84a12dd4b8ce7ca53d2c58472b7255a8cf3d58ee0f0ffa38521a6",
+      "snapshotHash": "8eb34ddf4f5829f343632a2df195939d340cc923b692c3bd5d909a2fe4ce01cb",
+      "metadataSql": [
+        "CREATE SCHEMA IF NOT EXISTS drizzle",
+        "CREATE TABLE drizzle.__immaginia_baseline (\n    singleton integer PRIMARY KEY CHECK (singleton = 1),\n    manifest_hash text NOT NULL UNIQUE,\n    manifest jsonb NOT NULL,\n    adopted_commit text NOT NULL,\n    adopted_at timestamp with time zone NOT NULL DEFAULT now()\n  )",
+        "CREATE TABLE drizzle.__immaginia_migrations (\n    position integer PRIMARY KEY CHECK (position > 0),\n    baseline_hash text NOT NULL REFERENCES drizzle.__immaginia_baseline(manifest_hash),\n    name text NOT NULL UNIQUE,\n    hash text NOT NULL,\n    created_at bigint NOT NULL,\n    statements integer NOT NULL CHECK (statements > 0),\n    applied_at timestamp with time zone NOT NULL DEFAULT now()\n  )"
+      ],
+      "receipt": "Una sola INSERT della baseline dichiarata; nessuna ricevuta dei sette SQL storici",
+      "applicationStatements": 0,
+      "transactionStatements": 11
+    }
+  },
+  "adozione": {
+    "instant": "2026-09-08T20:30:09.546Z",
+    "commit": "93cb392e2d02d7d13f8d76e20be43d19107439c6",
+    "mode": "adotta-baseline",
+    "pending": [],
+    "code": 0,
+    "outcome": "baseline dichiarata adottata e verificata; dati applicativi invariati",
+    "instructions": 3,
+    "writes": 4,
+    "commitState": "confirmed",
+    "baseline": {
+      "id": "immaginia-production-2026-09-08",
+      "manifestHash": "ea93e8f34fb84a12dd4b8ce7ca53d2c58472b7255a8cf3d58ee0f0ffa38521a6",
+      "historicalAbsorbed": 7,
+      "historicalExecuted": false
+    },
+    "plan": {
+      "manifestHash": "ea93e8f34fb84a12dd4b8ce7ca53d2c58472b7255a8cf3d58ee0f0ffa38521a6",
+      "snapshotHash": "8eb34ddf4f5829f343632a2df195939d340cc923b692c3bd5d909a2fe4ce01cb",
+      "metadataSql": [
+        "CREATE SCHEMA IF NOT EXISTS drizzle",
+        "CREATE TABLE drizzle.__immaginia_baseline (\n    singleton integer PRIMARY KEY CHECK (singleton = 1),\n    manifest_hash text NOT NULL UNIQUE,\n    manifest jsonb NOT NULL,\n    adopted_commit text NOT NULL,\n    adopted_at timestamp with time zone NOT NULL DEFAULT now()\n  )",
+        "CREATE TABLE drizzle.__immaginia_migrations (\n    position integer PRIMARY KEY CHECK (position > 0),\n    baseline_hash text NOT NULL REFERENCES drizzle.__immaginia_baseline(manifest_hash),\n    name text NOT NULL UNIQUE,\n    hash text NOT NULL,\n    created_at bigint NOT NULL,\n    statements integer NOT NULL CHECK (statements > 0),\n    applied_at timestamp with time zone NOT NULL DEFAULT now()\n  )"
+      ],
+      "receipt": "Una sola INSERT della baseline dichiarata; nessuna ricevuta dei sette SQL storici",
+      "applicationStatements": 0,
+      "transactionStatements": 11
+    }
+  },
+  "secco": {
+    "instant": "2026-09-08T20:30:16.098Z",
+    "commit": "93cb392e2d02d7d13f8d76e20be43d19107439c6",
+    "mode": "secco",
+    "pending": [],
+    "code": 0,
+    "outcome": "baseline verificata, nessuna migrazione futura pendente",
+    "instructions": 0,
+    "writes": 0,
+    "commitState": "not-started",
+    "baseline": {
+      "id": "immaginia-production-2026-09-08",
+      "manifestHash": "ea93e8f34fb84a12dd4b8ce7ca53d2c58472b7255a8cf3d58ee0f0ffa38521a6",
+      "historicalAbsorbed": 7,
+      "historicalExecuted": false
+    }
+  },
+  "idempotenza": {
+    "instant": "2026-09-08T20:30:19.041Z",
+    "commit": "93cb392e2d02d7d13f8d76e20be43d19107439c6",
+    "mode": "adotta-baseline",
+    "pending": [],
+    "code": 0,
+    "outcome": "baseline gia adottata e verificata; zero scritture",
+    "instructions": 0,
+    "writes": 0,
+    "commitState": "not-started",
+    "baseline": {
+      "id": "immaginia-production-2026-09-08",
+      "manifestHash": "ea93e8f34fb84a12dd4b8ce7ca53d2c58472b7255a8cf3d58ee0f0ffa38521a6",
+      "historicalAbsorbed": 7,
+      "historicalExecuted": false
+    }
+  },
+  "rilettura": {
+    "instant": "2026-09-08T20:30:49.885Z",
+    "baselineReceipts": 1,
+    "futureReceipts": 0,
+    "historicalLedgerAbsent": true,
+    "metadataDifferences": [],
+    "applicationCatalogHash": "8eb34ddf4f5829f343632a2df195939d340cc923b692c3bd5d909a2fe4ce01cb",
+    "tables": 96,
+    "columns": 753,
+    "constraints": 747,
+    "indexes": 217,
+    "adoptedCommit": "93cb392e2d02d7d13f8d76e20be43d19107439c6",
+    "manifestHash": "ea93e8f34fb84a12dd4b8ce7ca53d2c58472b7255a8cf3d58ee0f0ffa38521a6"
+  },
+  "backupRipristino": {
+    "esito": "BACKUP_E_RIPRISTINO_OK",
+    "bytes": 4931502,
+    "sha256": "40c931ca8d487ceeca50ac36ead38dba43ca3f60fb118d7c1064fb0e7342206e",
+    "isolamentoSenzaRete": true,
+    "proprietariPermessiNelBackup": true,
+    "confronto": {
+      "tabelle": 96,
+      "colonne": 753,
+      "vincoli": 747,
+      "indici": 217,
+      "conteggiTabella": 96,
+      "righeTotali": "17004",
+      "catalogoIdentico": true,
+      "conteggiIdentici": true
+    }
+  }
+}
