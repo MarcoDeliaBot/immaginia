@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import dynamic from "next/dynamic";
-import { ChevronDown, ChevronUp, Grid3x3, Magnet, Minimize, Ruler, ZoomIn, ZoomOut } from "lucide-react";
+import { Grid3x3, LayoutDashboard, Magnet, Minimize, Ruler, ZoomIn, ZoomOut } from "lucide-react";
 
 import { Editor } from "@/features/editor/types";
 import { ProjectDock } from "@/features/editor/components/project-dock";
@@ -163,7 +163,10 @@ export const Footer = ({ editor, projectId, demo, dockVisibile }: FooterProps) =
               aria-label={pagineVisibili ? t("pages.hide") : t("pages.show")}
               className={cn("h-full", !pagineVisibili && "bg-primary/10 text-marchio-testo")}
             >
-              {pagineVisibili ? <ChevronDown className="size-4" /> : <ChevronUp className="size-4" />}
+              {/* Icona scelta da Marco (8/9): le pagine come composizione di
+                  riquadri — una sola per entrambi gli stati, lo sfondo dice
+                  se la barra è spenta. */}
+              <LayoutDashboard className="size-4" />
             </Button>
           </Hint>
         </div>
