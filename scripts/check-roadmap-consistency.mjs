@@ -4911,6 +4911,7 @@ const CODA_CANONICA = [
   { voce: 302, nome: "cornici stile canva", stato: "Cornici stile Canva: qualsiasi forma chiusa diventa cornice riempibile", pubblica: null },
   { voce: 303, nome: "note e cronologia nella barra delle pagine", stato: "Note e Cronologia entrano nella barra delle pagine", pubblica: null },
   { voce: 304, nome: "data inglese della roadmap indietro", stato: "La data inglese della roadmap è indietro", pubblica: null },
+  { voce: 305, nome: "barra in basso si spacca sugli schermi piccoli", stato: "La barra in basso si spacca e si sovrappone sugli schermi piccoli", pubblica: null },
 ];
 // ═══════════════════════════════════════════════════════════════════════════
 // L'ELENCO SI DERIVA DALLA TABELLA (3/8, voce 0a) — il gesto torna a essere UNO
