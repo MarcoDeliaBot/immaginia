@@ -107,6 +107,21 @@ export const costruisciLavoriPubblici = (roadmap, dizionario) => {
       (b.data ?? "").localeCompare(a.data ?? "") || String(a.id).localeCompare(String(b.id)),
     );
 
+  // La data pubblicata è quella CANONICA del registro (voce 304,
+  // autorizzata da Marco il 9/9): prima si usava l'ultima consegna e la riga
+  // invecchiava da sola nei giorni senza chiusure — il gate ora lega
+  // dataAggiornamento alla data di ROADMAP.md.
+  const dataCanonica = readFileSync("ROADMAP.md", "utf8")
+    .match(/Aggiornata: \*\*([\d]+ \w+ [\d]{4})\*\*/)?.[1];
+  const partiCanonica = dataCanonica ? dataCanonica.split(" ") : null;
+  const isoCanonica = partiCanonica
+    ? (() => {
+        const MESI_NUM = Object.fromEntries(
+          MESI.it.map((m, i) => [m, String(i + 1).padStart(2, "0")]),
+        );
+        return `${partiCanonica[2]}-${MESI_NUM[partiCanonica[1]] ?? "01"}-${partiCanonica[0].padStart(2, "0")}`;
+      })()
+    : null;
   const ultima = consegne.find((c) => c.data)?.data;
   return {
     consegne,
@@ -118,9 +133,11 @@ export const costruisciLavoriPubblici = (roadmap, dizionario) => {
       en: dizionario.prossimi.map((r) => r.en),
       it: dizionario.prossimi.map((r) => r.it),
     },
-    aggiornamento: ultima
-      ? { en: dataLeggibile(ultima, "en"), it: dataLeggibile(ultima, "it") }
-      : null,
+    aggiornamento: isoCanonica
+      ? { en: dataLeggibile(isoCanonica, "en"), it: dataLeggibile(isoCanonica, "it") }
+      : ultima
+        ? { en: dataLeggibile(ultima, "en"), it: dataLeggibile(ultima, "it") }
+        : null,
   };
 };
 
