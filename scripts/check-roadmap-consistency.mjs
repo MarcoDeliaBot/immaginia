@@ -5648,6 +5648,27 @@ check(
   Boolean(dataRoadmap) && stato.includes(`aggiornata ${dataRoadmap}`),
   `docs/STATO.html porta la data di ROADMAP.md (${dataRoadmap})`,
 );
+// LA DATA INGLESE (voce 304, autorizzata da Marco il 9/9). contenuti.ts
+// dichiara dataAggiornamento in inglese: deve essere la TRADUZIONE della
+// data canonica — il mese italiano si converte, il numero resta. Prima di
+// questo controllo la stringa poteva invecchiare da sola, come accaduto
+// l'8/9 (diceva 7 per un giorno intero dopo la fusione).
+const MESI_EN = {
+  gennaio: "January", febbraio: "February", marzo: "March", aprile: "April",
+  maggio: "May", giugno: "June", luglio: "July", agosto: "August",
+  settembre: "September", ottobre: "October", novembre: "November",
+  dicembre: "December",
+};
+const partiData = (dataRoadmap ?? "").split(" ");
+const dataAttesaEn = partiData.length === 3
+  ? `${partiData[0]} ${MESI_EN[partiData[1]] ?? partiData[1]} ${partiData[2]}`
+  : "";
+const contenutiTs = read("src/app/(marketing)/roadmap/contenuti.ts");
+const dataEnContenuti = contenutiTs.match(/dataAggiornamento: "([^"]+)"/)?.[1];
+check(
+  Boolean(dataAttesaEn) && dataEnContenuti === dataAttesaEn,
+  `la data inglese della roadmap segue la canonica (${dataEnContenuti ?? "assente"} — attesa: ${dataAttesaEn || "niente"})`,
+);
 // IL DOCUMENTO PER GLI ASSISTENTI ESTERNI porta la versione corrente. Era una
 // riga libera, proprio nel file che esiste perche' un assistente non riproponga
 // il fatto: se resta indietro fa esattamente il danno che deve impedire.
