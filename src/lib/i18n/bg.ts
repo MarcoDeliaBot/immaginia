@@ -3207,5 +3207,5 @@ export const bg: Record<TranslationKey, string> = {
   "workflow.draftDismiss": "Discard this browser copy",
   "workflow.draftSaveFailed": "The project could not be saved to your account. The browser copy is still available; retry or download it.",
   "workflow.draftSaving": "Saving your project…",
-  "account.pianoAssegnato": "Вашият план е възложен от Immaginia: няма фактура за преглед. За промяна пишете на поддръжката.",
+  "account.pianoAssegnato": "Твоят план е възложен от Immaginia: няма фактура за преглед. За промяна пишеш на поддръжката.",
 };

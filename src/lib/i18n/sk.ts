@@ -3207,5 +3207,5 @@ export const sk: Record<TranslationKey, string> = {
   "workflow.draftDismiss": "Discard this browser copy",
   "workflow.draftSaveFailed": "The project could not be saved to your account. The browser copy is still available; retry or download it.",
   "workflow.draftSaving": "Saving your project…",
-  "account.pianoAssegnato": "Váš tarif pridelila Immaginia: faktúru na zobrazenie nie je. Na zmenu napíšte podpore.",
+  "account.pianoAssegnato": "Tvoj tarif pridelila Immaginia: faktúru na zobrazenie nie je. Na zmenu napíš podpore.",
 };

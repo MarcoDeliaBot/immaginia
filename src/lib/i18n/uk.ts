@@ -3207,5 +3207,5 @@ export const uk: Record<TranslationKey, string> = {
   "workflow.draftDismiss": "Discard this browser copy",
   "workflow.draftSaveFailed": "The project could not be saved to your account. The browser copy is still available; retry or download it.",
   "workflow.draftSaving": "Saving your project…",
-  "account.pianoAssegnato": "Ваш тариф призначено Immaginia: рахунку для перегляду немає. Щоб змінити його, напишіть у підтримку.",
+  "account.pianoAssegnato": "Твій тариф призначено Immaginia: рахунку для перегляду немає. Щоб змінити його, напиши в підтримку.",
 };
