@@ -3094,7 +3094,6 @@ export const hu: Record<TranslationKey, string> = {
   "brand.tema.offlineCoda": "Offline vagy: a téma ezen az eszközön van mentve, és a kapcsolat visszatérésekor szinkronizálódik",
   "brand.tema.offlineOk": "Az offline szerkesztett téma újra online",
   "brand.tema.regola": "Az utolsó módosítás nyer",
-  // BEGIN CAMPAIGN WORKFLOW
   "campaign.title": "Campaigns you can update",
   "campaign.hint": "Create linked pages, then upload an updated table to review changes. Manual edits stay intact.",
   "campaign.key": "Unique product or item column",
@@ -3208,5 +3207,5 @@ export const hu: Record<TranslationKey, string> = {
   "workflow.draftDismiss": "Discard this browser copy",
   "workflow.draftSaveFailed": "The project could not be saved to your account. The browser copy is still available; retry or download it.",
   "workflow.draftSaving": "Saving your project…",
-  // END CAMPAIGN WORKFLOW
+  "account.pianoAssegnato": "A csomagot az Immaginia osztotta ki: nincs látható számla. A módosításhoz írj a támogatásnak.",
 };

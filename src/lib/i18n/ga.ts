@@ -3094,7 +3094,6 @@ export const ga: Record<TranslationKey, string> = {
   "brand.tema.offlineCoda": "Tá tú as líne: tá an téama sábháilte ar an ngléas seo agus sioncronófar é nuair a bheidh tú ar líne",
   "brand.tema.offlineOk": "Tá an téama curtha in eagar as líne ar líne arís",
   "brand.tema.regola": "Téann an t-athrú is déanaí i gciong",
-  // BEGIN CAMPAIGN WORKFLOW
   "campaign.title": "Campaigns you can update",
   "campaign.hint": "Create linked pages, then upload an updated table to review changes. Manual edits stay intact.",
   "campaign.key": "Unique product or item column",
@@ -3208,5 +3207,5 @@ export const ga: Record<TranslationKey, string> = {
   "workflow.draftDismiss": "Discard this browser copy",
   "workflow.draftSaveFailed": "The project could not be saved to your account. The browser copy is still available; retry or download it.",
   "workflow.draftSaving": "Saving your project…",
-  // END CAMPAIGN WORKFLOW
+  "account.pianoAssegnato": "Rinne Immaginia do phlean a shannadh: níl aon sonraisc le feiceáil. Chun é a athrú, scríobh don tacaíocht.",
 };

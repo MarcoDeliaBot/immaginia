@@ -3091,11 +3091,6 @@ export const ru: Record<TranslationKey, string> = {
   "brand.tema.offlineCoda": "Ты офлайн: тема сохранена на устройстве и синхронизируется при подключении",
   "brand.tema.offlineOk": "Тема, изменённая офлайн, снова онлайн",
   "brand.tema.regola": "Побеждает последнее изменение",
-
-  // ── chiavi arrivate con la fusione della PR 44 (sei percorsi guidati):
-  // i testi sono quelli del ramo gemello (tradotti o ripiego inglese
-  // esplicito, come consentito da CLAUDE.md). Le chiavi comuni restano
-  // quelle del registro di cortesia del 7/9.
   "campaign.title": "Campaigns you can update",
   "campaign.hint": "Create linked pages, then upload an updated table to review changes. Manual edits stay intact.",
   "campaign.key": "Unique product or item column",
@@ -3209,4 +3204,5 @@ export const ru: Record<TranslationKey, string> = {
   "workflow.draftDismiss": "Discard this browser copy",
   "workflow.draftSaveFailed": "The project could not be saved to your account. The browser copy is still available; retry or download it.",
   "workflow.draftSaving": "Saving your project…",
+  "account.pianoAssegnato": "Ваш тариф назначен Immaginia: счёта для просмотра нет. Чтобы изменить его, напишите в поддержку.",
 };

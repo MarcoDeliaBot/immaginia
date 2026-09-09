@@ -3091,7 +3091,6 @@ export const sq: Record<TranslationKey, string> = {
   "brand.tema.offlineCoda": "Jeni jashtë linje: tema është ruajtur në këtë pajisje dhe do sinkronizohet kur të riktheheni",
   "brand.tema.offlineOk": "Tema e modifikuar jashtë linje është rikthyer online",
   "brand.tema.regola": "Fiton ndryshimi i fundit",
-  // BEGIN CAMPAIGN WORKFLOW
   "campaign.title": "Campaigns you can update",
   "campaign.hint": "Create linked pages, then upload an updated table to review changes. Manual edits stay intact.",
   "campaign.key": "Unique product or item column",
@@ -3205,5 +3204,5 @@ export const sq: Record<TranslationKey, string> = {
   "workflow.draftDismiss": "Discard this browser copy",
   "workflow.draftSaveFailed": "The project could not be saved to your account. The browser copy is still available; retry or download it.",
   "workflow.draftSaving": "Saving your project…",
-  // END CAMPAIGN WORKFLOW
+  "account.pianoAssegnato": "Paketin tënde e ka caktuar Immaginia: nuk ka faturë për të parë. Për ta ndryshuar, shkruaj mbështetjes.",
 };

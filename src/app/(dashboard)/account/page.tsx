@@ -779,6 +779,15 @@ const AccountPage = () => {
               pagare davvero, che è anche l'unica risposta vera alla frase qui
               sopra «quando la beta chiude». */}
           {scheda.fatturazione ? (
+            <>
+              {billing.pianoAssegnato && (
+                <p
+                  data-testid="piano-assegnato-nota"
+                  className="text-[14px] text-muted-foreground"
+                >
+                  {t("account.pianoAssegnato")}
+                </p>
+              )}
             <button
               type="button"
               data-testid="account-billing"
@@ -789,6 +798,7 @@ const AccountPage = () => {
               {billing.isPending ? <Loader2 className="size-4 animate-spin" /> : <CreditCard className="size-4" />}
               {t("account.manageBilling")}
             </button>
+            </>
           ) : (
             <button
               type="button"

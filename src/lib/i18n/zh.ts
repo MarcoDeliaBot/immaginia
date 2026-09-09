@@ -3101,7 +3101,6 @@ export const zh: Record<TranslationKey, string> = {
   "brand.tema.offlineCoda": "您处于离线状态：主题已保存在此设备上，联网后会同步",
   "brand.tema.offlineOk": "离线修改的主题已恢复在线",
   "brand.tema.regola": "以最后一次修改为准",
-  // BEGIN CAMPAIGN WORKFLOW
   "campaign.title": "Campaigns you can update",
   "campaign.hint": "Create linked pages, then upload an updated table to review changes. Manual edits stay intact.",
   "campaign.key": "Unique product or item column",
@@ -3215,5 +3214,5 @@ export const zh: Record<TranslationKey, string> = {
   "workflow.draftDismiss": "Discard this browser copy",
   "workflow.draftSaveFailed": "The project could not be saved to your account. The browser copy is still available; retry or download it.",
   "workflow.draftSaving": "Saving your project…",
-  // END CAMPAIGN WORKFLOW
+  "account.pianoAssegnato": "你的方案由 Immaginia 分配：没有账单可查看。要更改它，请联系客服。",
 };

@@ -3094,7 +3094,6 @@ export const ro: Record<TranslationKey, string> = {
   "brand.tema.offlineCoda": "Ești offline: tema este salvată pe acest dispozitiv și se va sincroniza la reconectare",
   "brand.tema.offlineOk": "Tema editată offline este din nou online",
   "brand.tema.regola": "Câștigă ultima modificare",
-  // BEGIN CAMPAIGN WORKFLOW
   "campaign.title": "Campaigns you can update",
   "campaign.hint": "Create linked pages, then upload an updated table to review changes. Manual edits stay intact.",
   "campaign.key": "Unique product or item column",
@@ -3208,5 +3207,5 @@ export const ro: Record<TranslationKey, string> = {
   "workflow.draftDismiss": "Discard this browser copy",
   "workflow.draftSaveFailed": "The project could not be saved to your account. The browser copy is still available; retry or download it.",
   "workflow.draftSaving": "Saving your project…",
-  // END CAMPAIGN WORKFLOW
+  "account.pianoAssegnato": "Planul tău a fost atribuit de Immaginia: nu există nicio factură de văzut. Pentru modificare, scrie suportului.",
 };

@@ -3091,7 +3091,6 @@ export const fr: Record<TranslationKey, string> = {
   "brand.tema.offlineCoda": "Vous êtes hors ligne : le thème est gardé sur cet appareil et se synchronisera à votre retour",
   "brand.tema.offlineOk": "Le thème modifié hors ligne est de retour en ligne",
   "brand.tema.regola": "La dernière modification gagne",
-  // BEGIN CAMPAIGN WORKFLOW
   "campaign.title": "Campagnes actualisables",
   "campaign.hint": "Créez des pages liées, puis importez un tableau actualisé pour vérifier les changements. Les retouches manuelles sont conservées.",
   "campaign.key": "Colonne d’identifiant unique du produit ou de l’élément",
@@ -3205,5 +3204,5 @@ export const fr: Record<TranslationKey, string> = {
   "workflow.draftDismiss": "Supprimer cette copie du navigateur",
   "workflow.draftSaveFailed": "L’enregistrement dans votre compte a échoué. La copie dans le navigateur reste disponible ; réessayez ou téléchargez-la.",
   "workflow.draftSaving": "Enregistrement du projet…",
-  // END CAMPAIGN WORKFLOW
+  "account.pianoAssegnato": "Ton plan a été attribué par Immaginia : il n'y a pas de facture à consulter. Pour le changer, écris au support.",
 };

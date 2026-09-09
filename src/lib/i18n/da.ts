@@ -3094,7 +3094,6 @@ export const da: Record<TranslationKey, string> = {
   "brand.tema.offlineCoda": "Du er offline: temaet er gemt på denne enhed og synkroniseres, når du er online igen",
   "brand.tema.offlineOk": "Temaet redigeret offline er tilbage online",
   "brand.tema.regola": "Seneste ændring vinder",
-  // BEGIN CAMPAIGN WORKFLOW
   "campaign.title": "Campaigns you can update",
   "campaign.hint": "Create linked pages, then upload an updated table to review changes. Manual edits stay intact.",
   "campaign.key": "Unique product or item column",
@@ -3208,5 +3207,5 @@ export const da: Record<TranslationKey, string> = {
   "workflow.draftDismiss": "Discard this browser copy",
   "workflow.draftSaveFailed": "The project could not be saved to your account. The browser copy is still available; retry or download it.",
   "workflow.draftSaving": "Saving your project…",
-  // END CAMPAIGN WORKFLOW
+  "account.pianoAssegnato": "Din plan er tildelt af Immaginia: der er ingen faktura at se. For at ændre den, skriv til supporten.",
 };

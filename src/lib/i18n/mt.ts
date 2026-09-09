@@ -3094,7 +3094,6 @@ export const mt: Record<TranslationKey, string> = {
   "brand.tema.offlineCoda": "Inti offline: it-tema huwa msammed fuq dan l-apparat u jiġi sinkronizzat meta terġa' tqum",
   "brand.tema.offlineOk": "It-tema mmodifikata offline reġgħet onlajn",
   "brand.tema.regola": "Tirbaħ l-aħħar bidla",
-  // BEGIN CAMPAIGN WORKFLOW
   "campaign.title": "Campaigns you can update",
   "campaign.hint": "Create linked pages, then upload an updated table to review changes. Manual edits stay intact.",
   "campaign.key": "Unique product or item column",
@@ -3208,5 +3207,5 @@ export const mt: Record<TranslationKey, string> = {
   "workflow.draftDismiss": "Discard this browser copy",
   "workflow.draftSaveFailed": "The project could not be saved to your account. The browser copy is still available; retry or download it.",
   "workflow.draftSaving": "Saving your project…",
-  // END CAMPAIGN WORKFLOW
+  "account.pianoAssegnato": "Il-pjan tiegħek ġie assenjat minn Immaginia: m'hemm l-ebda fattura biex tara. Biex tibdlu, ikteb lis-support.",
 };

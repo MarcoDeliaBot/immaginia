@@ -3094,7 +3094,6 @@ export const es: Record<TranslationKey, string> = {
   "brand.tema.offlineCoda": "Estás sin conexión: el tema queda guardado en este dispositivo y se sincronizará al volver",
   "brand.tema.offlineOk": "El tema editado sin conexión volvió a estar en línea",
   "brand.tema.regola": "Gana el último cambio",
-  // BEGIN CAMPAIGN WORKFLOW
   "campaign.title": "Campañas actualizables",
   "campaign.hint": "Crea páginas vinculadas y sube una tabla actualizada para revisar los cambios. Se conservan los ajustes manuales.",
   "campaign.key": "Columna de identificador único del producto o elemento",
@@ -3208,5 +3207,5 @@ export const es: Record<TranslationKey, string> = {
   "workflow.draftDismiss": "Eliminar esta copia del navegador",
   "workflow.draftSaveFailed": "No se ha podido guardar en tu cuenta. La copia del navegador sigue disponible; vuelve a intentarlo o descárgala.",
   "workflow.draftSaving": "Guardando el proyecto…",
-  // END CAMPAIGN WORKFLOW
+  "account.pianoAssegnato": "Tu plan fue asignado por Immaginia: no hay ninguna factura que ver. Para cambiarlo, escribe a soporte.",
 };

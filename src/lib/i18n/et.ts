@@ -3094,7 +3094,6 @@ export const et: Record<TranslationKey, string> = {
   "brand.tema.offlineCoda": "Oled võrgust väljas: teema on salvestatud sellesse seadmesse ja sünkroniseeritakse ühenduse taastumisel",
   "brand.tema.offlineOk": "Võrgust väljas muudetud teema on jälle võrgus",
   "brand.tema.regola": "Viimane muudatus võidab",
-  // BEGIN CAMPAIGN WORKFLOW
   "campaign.title": "Campaigns you can update",
   "campaign.hint": "Create linked pages, then upload an updated table to review changes. Manual edits stay intact.",
   "campaign.key": "Unique product or item column",
@@ -3208,5 +3207,5 @@ export const et: Record<TranslationKey, string> = {
   "workflow.draftDismiss": "Discard this browser copy",
   "workflow.draftSaveFailed": "The project could not be saved to your account. The browser copy is still available; retry or download it.",
   "workflow.draftSaving": "Saving your project…",
-  // END CAMPAIGN WORKFLOW
+  "account.pianoAssegnato": "Sinu plaani määras Immaginia: arvet pole näha. Selle muutmiseks kirjuta toeles.",
 };

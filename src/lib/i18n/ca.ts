@@ -3094,7 +3094,6 @@ export const ca: Record<TranslationKey, string> = {
   "brand.tema.offlineCoda": "Estàs sense connexió: el tema queda desat en aquest dispositiu i es sincronitzarà en tornar",
   "brand.tema.offlineOk": "El tema editat sense connexió ha tornat en línia",
   "brand.tema.regola": "Guanya l'últim canvi",
-  // BEGIN CAMPAIGN WORKFLOW
   "campaign.title": "Campaigns you can update",
   "campaign.hint": "Create linked pages, then upload an updated table to review changes. Manual edits stay intact.",
   "campaign.key": "Unique product or item column",
@@ -3208,5 +3207,5 @@ export const ca: Record<TranslationKey, string> = {
   "workflow.draftDismiss": "Discard this browser copy",
   "workflow.draftSaveFailed": "The project could not be saved to your account. The browser copy is still available; retry or download it.",
   "workflow.draftSaving": "Saving your project…",
-  // END CAMPAIGN WORKFLOW
+  "account.pianoAssegnato": "El teu pla ha estat assignat per Immaginia: no hi ha cap factura a veure. Per canviar-lo, escriu al suport.",
 };

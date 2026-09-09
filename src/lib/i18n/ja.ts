@@ -3101,7 +3101,6 @@ export const ja: Record<TranslationKey, string> = {
   "brand.tema.offlineCoda": "オフラインです：テーマはこの端末に保存され、接続時に同期されます",
   "brand.tema.offlineOk": "オフラインで編集したテーマがオンラインに戻りました",
   "brand.tema.regola": "最後の変更が優先されます",
-  // BEGIN CAMPAIGN WORKFLOW
   "campaign.title": "Campaigns you can update",
   "campaign.hint": "Create linked pages, then upload an updated table to review changes. Manual edits stay intact.",
   "campaign.key": "Unique product or item column",
@@ -3215,5 +3214,5 @@ export const ja: Record<TranslationKey, string> = {
   "workflow.draftDismiss": "Discard this browser copy",
   "workflow.draftSaveFailed": "The project could not be saved to your account. The browser copy is still available; retry or download it.",
   "workflow.draftSaving": "Saving your project…",
-  // END CAMPAIGN WORKFLOW
+  "account.pianoAssegnato": "あなたのプランはImmaginiaによって割り当てられています：請求書はありません。変更するにはサポートにご連絡ください。",
 };

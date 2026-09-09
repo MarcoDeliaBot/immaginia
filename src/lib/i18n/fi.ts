@@ -3094,7 +3094,6 @@ export const fi: Record<TranslationKey, string> = {
   "brand.tema.offlineCoda": "Olet offline-tilassa: teema on tallennettu tälle laitteelle ja synkronoidaan yhteyden palautuessa",
   "brand.tema.offlineOk": "Offline-muokattu teema on taas online-tilassa",
   "brand.tema.regola": "Viimeisin muutos voittaa",
-  // BEGIN CAMPAIGN WORKFLOW
   "campaign.title": "Campaigns you can update",
   "campaign.hint": "Create linked pages, then upload an updated table to review changes. Manual edits stay intact.",
   "campaign.key": "Unique product or item column",
@@ -3208,5 +3207,5 @@ export const fi: Record<TranslationKey, string> = {
   "workflow.draftDismiss": "Discard this browser copy",
   "workflow.draftSaveFailed": "The project could not be saved to your account. The browser copy is still available; retry or download it.",
   "workflow.draftSaving": "Saving your project…",
-  // END CAMPAIGN WORKFLOW
+  "account.pianoAssegnato": "Immaginia on antanut sinulle tilauksen: laskua ei ole katsottavana. Muuta se kirjoittamalla tukeen.",
 };

@@ -24,6 +24,7 @@ import { sendPaymentFailedEmail } from "@/lib/send-email";
 
 import { stripe } from "@/lib/stripe";
 import { db } from "@/db/drizzle";
+import { assegnazioniCorrenti } from "@/lib/server/assegna-piano";
 import {
   chiaviDi,
   dataFinePeriodo,
@@ -53,6 +54,23 @@ const app = new Hono()
       .where(eq(subscriptions.userId, auth.token.id));
 
     if (!subscription) {
+      // ── 151: il 404 HA DUE CAUSE, e una non è un errore ──────────────────
+      // Chi ha un piano ASSEGNATO A MANO (voce 66, assegna-piano) non ha
+      // nessuna riga di abbonamento: per definizione. Per lui il portale
+      // Stripe non ha senso — e il 404 generico sembrava un difetto del sito.
+      // Se c'è un'assegnazione, lo diciamo con un codice suo (409) e NON
+      // tocciamo Stripe. È una lettura in più solo su questo percorso.
+      const [assegnazione] = await assegnazioniCorrenti([auth.token.id]).catch(() => []);
+      if (assegnazione) {
+        return c.json(
+          {
+            error: "piano-assegnato",
+            piano: assegnazione.piano,
+            ...(assegnazione.scadeIl ? { scadeIl: assegnazione.scadeIl } : {}),
+          },
+          409,
+        );
+      }
       return c.json({ error: "No subscription found" }, 404);
     }
 

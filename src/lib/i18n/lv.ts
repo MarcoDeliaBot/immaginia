@@ -3094,11 +3094,6 @@ export const lv: Record<TranslationKey, string> = {
   "brand.tema.offlineCoda": "Tu esi bez sazini: tēma saglabāta šajā ierīcē un tiks sinhronizēta, atjaunojot savienojumu",
   "brand.tema.offlineOk": "Bezsaistē rediģētā tēma atkal ir tiešsaistē",
   "brand.tema.regola": "Uzvar pēdējās izmaiņas",
-
-  // ── chiavi arrivate con la fusione della PR 44 (sei percorsi guidati):
-  // i testi sono quelli del ramo gemello (tradotti o ripiego inglese
-  // esplicito, come consentito da CLAUDE.md). Le chiavi comuni restano
-  // quelle del registro di cortesia del 7/9.
   "campaign.title": "Campaigns you can update",
   "campaign.hint": "Create linked pages, then upload an updated table to review changes. Manual edits stay intact.",
   "campaign.key": "Unique product or item column",
@@ -3212,4 +3207,5 @@ export const lv: Record<TranslationKey, string> = {
   "workflow.draftDismiss": "Discard this browser copy",
   "workflow.draftSaveFailed": "The project could not be saved to your account. The browser copy is still available; retry or download it.",
   "workflow.draftSaving": "Saving your project…",
+  "account.pianoAssegnato": "Tavu plānu piešķīra Immaginia: nav rēķina, ko apskatīt. Lai mainītu, raksti atbalstam.",
 };

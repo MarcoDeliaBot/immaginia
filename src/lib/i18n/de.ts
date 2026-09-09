@@ -3094,11 +3094,6 @@ export const de: Record<TranslationKey, string> = {
   "brand.tema.offlineCoda": "Du bist offline: Das Thema ist auf diesem Gerät gespeichert und wird später synchronisiert",
   "brand.tema.offlineOk": "Das offline bearbeitete Thema ist wieder online",
   "brand.tema.regola": "Die letzte Änderung gewinnt",
-
-  // ── chiavi arrivate con la fusione della PR 44 (sei percorsi guidati):
-  // i testi sono quelli del ramo gemello (tradotti o ripiego inglese
-  // esplicito, come consentito da CLAUDE.md). Le chiavi comuni restano
-  // quelle del registro di cortesia del 7/9.
   "campaign.title": "Aktualisierbare Kampagnen",
   "campaign.hint": "Erstelle verknüpfte Seiten und lade eine aktualisierte Tabelle hoch, um Änderungen zu prüfen. Manuelle Änderungen bleiben erhalten.",
   "campaign.key": "Spalte mit eindeutiger Produkt- oder Element-ID",
@@ -3212,4 +3207,5 @@ export const de: Record<TranslationKey, string> = {
   "workflow.draftDismiss": "Diese Browserkopie löschen",
   "workflow.draftSaveFailed": "Das Projekt konnte nicht im Konto gespeichert werden. Die Browserkopie bleibt verfügbar. Versuche es erneut oder lade sie herunter.",
   "workflow.draftSaving": "Projekt wird gespeichert…",
+  "account.pianoAssegnato": "Dein Tarif wurde von Immaginia zugewiesen: Es gibt keine Rechnung zu sehen. Zum Ändern schreib dem Support.",
 };

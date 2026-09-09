@@ -3101,7 +3101,6 @@ export const ko: Record<TranslationKey, string> = {
   "brand.tema.offlineCoda": "오프라인 상태입니다: 테마가 이 기기에 저장되었으며 연결 시 동기화됩니다",
   "brand.tema.offlineOk": "오프라인에서 편집한 테마가 온라인으로 돌아왔습니다",
   "brand.tema.regola": "마지막 변경이 우선합니다",
-  // BEGIN CAMPAIGN WORKFLOW
   "campaign.title": "Campaigns you can update",
   "campaign.hint": "Create linked pages, then upload an updated table to review changes. Manual edits stay intact.",
   "campaign.key": "Unique product or item column",
@@ -3215,5 +3214,5 @@ export const ko: Record<TranslationKey, string> = {
   "workflow.draftDismiss": "Discard this browser copy",
   "workflow.draftSaveFailed": "The project could not be saved to your account. The browser copy is still available; retry or download it.",
   "workflow.draftSaving": "Saving your project…",
-  // END CAMPAIGN WORKFLOW
+  "account.pianoAssegnato": "당신의 플랜은 Immaginia가 할당했습니다: 볼 수 있는 청구서가 없습니다. 변경하려면 지원팀에 문의하세요.",
 };

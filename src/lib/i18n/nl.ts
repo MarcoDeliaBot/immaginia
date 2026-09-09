@@ -3094,7 +3094,6 @@ export const nl: Record<TranslationKey, string> = {
   "brand.tema.offlineCoda": "Je bent offline: het thema is opgeslagen op dit apparaat en synchroniseert wanneer je weer online bent",
   "brand.tema.offlineOk": "Het offline bewerkte thema is weer online",
   "brand.tema.regola": "De laatste wijziging wint",
-  // BEGIN CAMPAIGN WORKFLOW
   "campaign.title": "Bijwerkbare campagnes",
   "campaign.hint": "Maak gekoppelde pagina’s en upload een bijgewerkte tabel om wijzigingen te bekijken. Handmatige aanpassingen blijven behouden.",
   "campaign.key": "Kolom met unieke product- of item-ID",
@@ -3208,5 +3207,5 @@ export const nl: Record<TranslationKey, string> = {
   "workflow.draftDismiss": "Deze browserkopie verwijderen",
   "workflow.draftSaveFailed": "Het project kon niet in je account worden opgeslagen. De browserkopie blijft beschikbaar. Probeer opnieuw of download hem.",
   "workflow.draftSaving": "Project opslaan…",
-  // END CAMPAIGN WORKFLOW
+  "account.pianoAssegnato": "Je abonnement is door Immaginia toegewezen: er is geen factuur te zien. Neem contact op met de support om het te wijzigen.",
 };

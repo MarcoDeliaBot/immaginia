@@ -3094,11 +3094,6 @@ export const el: Record<TranslationKey, string> = {
   "brand.tema.offlineCoda": "Είστε εκτός σύνδεσης: το θέμα αποθηκεύτηκε σε αυτή τη συσκευή και θα συγχρονιστεί",
   "brand.tema.offlineOk": "Το θέμα που επεξεργαστήκατε offline είναι ξανά online",
   "brand.tema.regola": "Κερδίζει η τελευταία αλλαγή",
-
-  // ── chiavi arrivate con la fusione della PR 44 (sei percorsi guidati):
-  // i testi sono quelli del ramo gemello (tradotti o ripiego inglese
-  // esplicito, come consentito da CLAUDE.md). Le chiavi comuni restano
-  // quelle del registro di cortesia del 7/9.
   "campaign.title": "Campaigns you can update",
   "campaign.hint": "Create linked pages, then upload an updated table to review changes. Manual edits stay intact.",
   "campaign.key": "Unique product or item column",
@@ -3212,4 +3207,5 @@ export const el: Record<TranslationKey, string> = {
   "workflow.draftDismiss": "Discard this browser copy",
   "workflow.draftSaveFailed": "The project could not be saved to your account. The browser copy is still available; retry or download it.",
   "workflow.draftSaving": "Saving your project…",
+  "account.pianoAssegnato": "Το πλάνο σου ανατέθηκε από την Immaginia: δεν υπάρχει τιμολόγιο προς προβολή. Για αλλαγή, γράψε στην υποστήριξη.",
 };
