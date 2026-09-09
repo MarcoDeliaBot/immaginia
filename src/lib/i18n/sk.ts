@@ -2378,7 +2378,7 @@ export const sk: Record<TranslationKey, string> = {
   "editor.exit.slowTitle": "Nevieme, či uloženie dorazilo",
   "editor.exit.slowBody": "Požiadavka je stále na ceste. Poslať ju teraz znova by mohlo projekt zapísať dvakrát, preto tu «skúsiť znova» nie je.",
   "editor.exit.leaveMaybe": "Nemôžeme sľúbiť, že sú tieto zmeny uložené, ani že sa stratili.",
-  "demo.stato": "Free trial · downloads available",
+  "demo.stato": "Free trial · sign up to download",
   "demo.blocco.titolo": "Keep this project and sign up",
   "demo.blocco.salva": "Create and download for free, without an account. Sign up when you want to keep this project online.",
   "demo.blocco.condividi": "Zatiaľ nie je čo zdieľať: tento odkaz otvorí prázdne demo, nie tvoju kresbu.",

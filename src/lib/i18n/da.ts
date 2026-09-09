@@ -2378,7 +2378,7 @@ export const da: Record<TranslationKey, string> = {
   "editor.exit.slowTitle": "Vi ved ikke, om gemningen nåede frem",
   "editor.exit.slowBody": "Forespørgslen er stadig på vej. At sende den igen nu kan skrive projektet to gange, derfor er der ikke noget «prøv igen» her.",
   "editor.exit.leaveMaybe": "Vi kan hverken love, at disse ændringer er gemt, eller at de er væk.",
-  "demo.stato": "Free trial · downloads available",
+  "demo.stato": "Free trial · sign up to download",
   "demo.blocco.titolo": "Keep this project and sign up",
   "demo.blocco.salva": "Create and download for free, without an account. Sign up when you want to keep this project online.",
   "demo.blocco.condividi": "Der er ikke noget at dele endnu: det her link åbner en tom demo, ikke din tegning.",

@@ -2378,7 +2378,7 @@ export const it: Record<TranslationKey, string> = {
   "editor.exit.slowTitle": "Non sappiamo se il salvataggio è arrivato",
   "editor.exit.slowBody": "La richiesta è ancora per strada. Rimandarla adesso potrebbe scrivere il progetto due volte, perciò qui non c'è «riprova».",
   "editor.exit.leaveMaybe": "Non possiamo promettere che queste modifiche siano salvate, e nemmeno che siano perse.",
-  "demo.stato": "Prova gratuita · puoi scaricare",
+  "demo.stato": "Prova gratuita · registrati per scaricare",
   "demo.blocco.titolo": "Conserva il progetto e registrati",
   "demo.blocco.salva": "Crea e scarica gratis, senza account. Registrati quando vuoi conservare questo progetto online.",
   "demo.blocco.condividi": "Non c'è ancora niente da condividere: questo link apre una demo vuota, non il tuo disegno.",

@@ -2378,7 +2378,7 @@ export const fi: Record<TranslationKey, string> = {
   "editor.exit.slowTitle": "Emme tiedä, ehtikö tallennus perille",
   "editor.exit.slowBody": "Pyyntö on yhä matkalla. Uudelleen lähettäminen nyt voisi kirjoittaa työn kahdesti, siksi tässä ei ole «yritä uudelleen».",
   "editor.exit.leaveMaybe": "Emme voi luvata, että nämä muutokset ovat tallessa, emmekä sitä, että ne katosivat.",
-  "demo.stato": "Free trial · downloads available",
+  "demo.stato": "Free trial · sign up to download",
   "demo.blocco.titolo": "Keep this project and sign up",
   "demo.blocco.salva": "Create and download for free, without an account. Sign up when you want to keep this project online.",
   "demo.blocco.condividi": "Jaettavaa ei vielä ole: tämä linkki avaa tyhjän demon, ei sinun piirrostasi.",

@@ -2385,7 +2385,7 @@ export const ja: Record<TranslationKey, string> = {
   "editor.exit.slowTitle": "保存が届いたかどうか分からない",
   "editor.exit.slowBody": "リクエストはまだ途中。今もう一度送ると作品を二重に書き込むおそれがあるので、ここに「やり直す」はない。",
   "editor.exit.leaveMaybe": "この変更が保存されたとも、失われたとも約束できない。",
-  "demo.stato": "Free trial · downloads available",
+  "demo.stato": "Free trial · sign up to download",
   "demo.blocco.titolo": "Keep this project and sign up",
   "demo.blocco.salva": "Create and download for free, without an account. Sign up when you want to keep this project online.",
   "demo.blocco.condividi": "まだ共有できるものがない。このリンクは空のデモを開くだけで、君の絵は出てこない。",

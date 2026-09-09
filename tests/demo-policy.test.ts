@@ -195,7 +195,7 @@ test("⚠️ e si SPEGNE: un progetto vero non eredita il blocco della demo", ()
   // e nessuno collegherebbe quel guasto alla demo vista cinque minuti prima.
   azzeraBloccoDemo();
   const spegni = attivaBloccoDemo(() => {});
-  assert.equal(bloccaInDemo("esporta"), false, "local export is available without an account");
+  assert.equal(bloccaInDemo("esporta"), true, "in demo non si scarica senza registrarsi (voce 105, Marco 9/9)");
   assert.equal(bloccaInDemo("condividi"), true);
   spegni();
   assert.equal(inDemo(), false);

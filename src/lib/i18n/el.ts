@@ -2378,7 +2378,7 @@ export const el: Record<TranslationKey, string> = {
   "editor.exit.slowTitle": "Δεν ξέρουμε αν η αποθήκευση έφτασε",
   "editor.exit.slowBody": "Το αίτημα είναι ακόμα στον δρόμο. Αν το ξαναστείλουμε τώρα, το έργο μπορεί να γραφτεί δύο φορές — γι' αυτό εδώ δεν υπάρχει «ξανά».",
   "editor.exit.leaveMaybe": "Δεν μπορούμε να υποσχεθούμε ούτε ότι αυτές οι αλλαγές αποθηκεύτηκαν ούτε ότι χάθηκαν.",
-  "demo.stato": "Free trial · downloads available",
+  "demo.stato": "Free trial · sign up to download",
   "demo.blocco.titolo": "Keep this project and sign up",
   "demo.blocco.salva": "Create and download for free, without an account. Sign up when you want to keep this project online.",
   "demo.blocco.condividi": "Δεν υπάρχει ακόμη κάτι να μοιραστείς: αυτός ο σύνδεσμος ανοίγει ένα άδειο demo, όχι το σχέδιό σου.",

@@ -2378,7 +2378,7 @@ export const mt: Record<TranslationKey, string> = {
   "editor.exit.slowTitle": "Ma nafux jekk il-ħażna waslitx",
   "editor.exit.slowBody": "It-talba għadha fit-triq. Li nibagħtuha mill-ġdid issa jista' jikteb il-proġett darbtejn, għalhekk hawn m'hemmx «erġa' pprova».",
   "editor.exit.leaveMaybe": "Ma nistgħux inwiegħdu li dawn it-tibdiliet inħażnu, u lanqas li ntilfu.",
-  "demo.stato": "Free trial · downloads available",
+  "demo.stato": "Free trial · sign up to download",
   "demo.blocco.titolo": "Keep this project and sign up",
   "demo.blocco.salva": "Create and download for free, without an account. Sign up when you want to keep this project online.",
   "demo.blocco.condividi": "Għad m'hemm xejn x'taqsam: din il-link tiftaħ demo vojta, mhux it-tpinġija tiegħek.",

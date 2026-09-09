@@ -2378,7 +2378,7 @@ export const ro: Record<TranslationKey, string> = {
   "editor.exit.slowTitle": "Nu știm dacă salvarea a ajuns",
   "editor.exit.slowBody": "Cererea e încă pe drum. Retrimiterea acum ar putea scrie proiectul de două ori, de aceea aici nu există «reîncearcă».",
   "editor.exit.leaveMaybe": "Nu putem promite că aceste modificări sunt salvate, dar nici că s-au pierdut.",
-  "demo.stato": "Free trial · downloads available",
+  "demo.stato": "Free trial · sign up to download",
   "demo.blocco.titolo": "Keep this project and sign up",
   "demo.blocco.salva": "Create and download for free, without an account. Sign up when you want to keep this project online.",
   "demo.blocco.condividi": "Încă nu ai ce să distribui: linkul acesta deschide o demonstrație goală, nu desenul tău.",

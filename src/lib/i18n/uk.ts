@@ -2378,7 +2378,7 @@ export const uk: Record<TranslationKey, string> = {
   "editor.exit.slowTitle": "Ми не знаємо, чи дійшло збереження",
   "editor.exit.slowBody": "Запит ще в дорозі. Надіслати його знову зараз означає, можливо, записати проєкт двічі, тому тут немає «повторити».",
   "editor.exit.leaveMaybe": "Ми не можемо обіцяти ні що ці зміни збережені, ні що вони зникли.",
-  "demo.stato": "Free trial · downloads available",
+  "demo.stato": "Free trial · sign up to download",
   "demo.blocco.titolo": "Keep this project and sign up",
   "demo.blocco.salva": "Create and download for free, without an account. Sign up when you want to keep this project online.",
   "demo.blocco.condividi": "Ділитися поки нічим: це посилання відкриває порожнє демо, а не твій малюнок.",

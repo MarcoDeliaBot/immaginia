@@ -2375,7 +2375,7 @@ export const fr: Record<TranslationKey, string> = {
   "editor.exit.slowTitle": "On ne sait pas si l'enregistrement est arrivé",
   "editor.exit.slowBody": "La requête est encore en route. La renvoyer maintenant pourrait écrire le projet deux fois, donc pas de « réessayer » ici.",
   "editor.exit.leaveMaybe": "On ne peut promettre ni que ces modifications sont enregistrées, ni qu'elles sont perdues.",
-  "demo.stato": "Essai gratuit · téléchargement possible",
+  "demo.stato": "Essai gratuit · inscrivez-vous pour télécharger",
   "demo.blocco.titolo": "Conserver ce projet et s’inscrire",
   "demo.blocco.salva": "Créez et téléchargez gratuitement, sans compte. Inscrivez-vous pour conserver ce projet en ligne.",
   "demo.blocco.condividi": "Il n'y a encore rien à partager : ce lien ouvre une démo vide, pas ton dessin.",

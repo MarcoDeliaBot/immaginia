@@ -2375,7 +2375,7 @@ export const ru: Record<TranslationKey, string> = {
   "editor.exit.slowTitle": "Мы не знаем, дошло ли сохранение",
   "editor.exit.slowBody": "Запрос ещё в пути. Отправить его снова сейчас — значит, возможно, записать проект дважды, поэтому здесь нет «повторить».",
   "editor.exit.leaveMaybe": "Мы не можем обещать ни что эти изменения сохранены, ни что они пропали.",
-  "demo.stato": "Free trial · downloads available",
+  "demo.stato": "Free trial · sign up to download",
   "demo.blocco.titolo": "Keep this project and sign up",
   "demo.blocco.salva": "Create and download for free, without an account. Sign up when you want to keep this project online.",
   "demo.blocco.condividi": "Делиться пока нечем: эта ссылка открывает пустое демо, а не твой рисунок.",

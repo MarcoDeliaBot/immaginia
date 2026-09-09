@@ -2378,7 +2378,7 @@ export const be: Record<TranslationKey, string> = {
   "editor.exit.slowTitle": "Мы не ведаем, ці дайшло захаванне",
   "editor.exit.slowBody": "Запыт яшчэ ў дарозе. Адправіць яго зноў зараз — значыць, магчыма, запісаць праект двойчы, таму тут няма «паўтарыць».",
   "editor.exit.leaveMaybe": "Мы не можам абяцаць ні што гэтыя змены захаваныя, ні што яны зніклі.",
-  "demo.stato": "Free trial · downloads available",
+  "demo.stato": "Free trial · sign up to download",
   "demo.blocco.titolo": "Keep this project and sign up",
   "demo.blocco.salva": "Create and download for free, without an account. Sign up when you want to keep this project online.",
   "demo.blocco.condividi": "Дзяліцца пакуль няма чым: гэтая спасылка адкрывае пустое дэма, а не твой малюнак.",

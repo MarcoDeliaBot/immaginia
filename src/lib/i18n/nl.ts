@@ -2378,7 +2378,7 @@ export const nl: Record<TranslationKey, string> = {
   "editor.exit.slowTitle": "We weten niet of het opslaan is aangekomen",
   "editor.exit.slowBody": "Het verzoek is nog onderweg. Nu opnieuw sturen kan het project twee keer wegschrijven, daarom staat hier geen «opnieuw».",
   "editor.exit.leaveMaybe": "We kunnen niet beloven dat deze wijzigingen zijn opgeslagen, en ook niet dat ze weg zijn.",
-  "demo.stato": "Gratis proberen · downloaden mogelijk",
+  "demo.stato": "Gratis proberen · schrijf je in om te downloaden",
   "demo.blocco.titolo": "Dit project bewaren en registreren",
   "demo.blocco.salva": "Maak en download gratis, zonder account. Registreer je wanneer je dit project online wilt bewaren.",
   "demo.blocco.condividi": "Er valt nog niets te delen: deze link opent een lege demo, niet jouw tekening.",

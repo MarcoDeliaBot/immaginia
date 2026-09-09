@@ -2378,7 +2378,7 @@ export const sl: Record<TranslationKey, string> = {
   "editor.exit.slowTitle": "Ne vemo, ali je shranjevanje prispelo",
   "editor.exit.slowBody": "Zahteva je še na poti. Če jo zdaj pošljemo znova, se projekt lahko zapiše dvakrat, zato tu ni «poskusi znova».",
   "editor.exit.leaveMaybe": "Ne moremo obljubiti niti, da so te spremembe shranjene, niti da so izgubljene.",
-  "demo.stato": "Free trial · downloads available",
+  "demo.stato": "Free trial · sign up to download",
   "demo.blocco.titolo": "Keep this project and sign up",
   "demo.blocco.salva": "Create and download for free, without an account. Sign up when you want to keep this project online.",
   "demo.blocco.condividi": "Za zdaj ni česa deliti: ta povezava odpre prazen demo, ne tvoje risbe.",

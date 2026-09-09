@@ -2378,7 +2378,7 @@ export const lv: Record<TranslationKey, string> = {
   "editor.exit.slowTitle": "Mēs nezinām, vai saglabāšana nonāca galā",
   "editor.exit.slowBody": "Pieprasījums vēl ir ceļā. Sūtīt to tagad vēlreiz varētu ierakstīt projektu divreiz, tāpēc šeit nav «mēģināt vēlreiz».",
   "editor.exit.leaveMaybe": "Mēs nevaram apsolīt ne to, ka šīs izmaiņas ir saglabātas, ne to, ka tās ir zudušas.",
-  "demo.stato": "Free trial · downloads available",
+  "demo.stato": "Free trial · sign up to download",
   "demo.blocco.titolo": "Keep this project and sign up",
   "demo.blocco.salva": "Create and download for free, without an account. Sign up when you want to keep this project online.",
   "demo.blocco.condividi": "Vēl nav ko kopīgot: šī saite atver tukšu demo, nevis tavu zīmējumu.",

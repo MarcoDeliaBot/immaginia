@@ -2378,7 +2378,7 @@ export const is: Record<TranslationKey, string> = {
   "editor.exit.slowTitle": "Við vitum ekki hvort vistunin komst til skila",
   "editor.exit.slowBody": "Beiðnin er enn á leiðinni. Að senda hana aftur núna gæti skrifað verkefnið tvisvar, því er ekkert «reyna aftur» hér.",
   "editor.exit.leaveMaybe": "Við getum hvorki lofað að þessar breytingar séu vistaðar né að þær tapist.",
-  "demo.stato": "Free trial · downloads available",
+  "demo.stato": "Free trial · sign up to download",
   "demo.blocco.titolo": "Keep this project and sign up",
   "demo.blocco.salva": "Create and download for free, without an account. Sign up when you want to keep this project online.",
   "demo.blocco.condividi": "Það er ekkert til að deila enn: þessi tengill opnar tóma kynningu, ekki teikninguna þína.",

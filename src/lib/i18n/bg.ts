@@ -2378,7 +2378,7 @@ export const bg: Record<TranslationKey, string> = {
   "editor.exit.slowTitle": "Не знаем дали записът стигна",
   "editor.exit.slowBody": "Заявката още пътува. Да я пратим пак сега може да запише проекта два пъти, затова тук няма «опитай пак».",
   "editor.exit.leaveMaybe": "Не можем да обещаем нито че тези промени са записани, нито че са загубени.",
-  "demo.stato": "Free trial · downloads available",
+  "demo.stato": "Free trial · sign up to download",
   "demo.blocco.titolo": "Keep this project and sign up",
   "demo.blocco.salva": "Create and download for free, without an account. Sign up when you want to keep this project online.",
   "demo.blocco.condividi": "Още няма какво да споделиш: тази връзка отваря празно демо, а не рисунката ти.",

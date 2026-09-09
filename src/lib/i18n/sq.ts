@@ -2375,7 +2375,7 @@ export const sq: Record<TranslationKey, string> = {
   "editor.exit.slowTitle": "Nuk e dimë nëse ruajtja mbërriti",
   "editor.exit.slowBody": "Kërkesa është ende rrugës. Ta dërgojmë sërish tani mund ta shkruajë projektin dy herë, prandaj këtu nuk ka «riprovo».",
   "editor.exit.leaveMaybe": "Nuk mund të premtojmë as që këto ndryshime u ruajtën, as që humbën.",
-  "demo.stato": "Free trial · downloads available",
+  "demo.stato": "Free trial · sign up to download",
   "demo.blocco.titolo": "Keep this project and sign up",
   "demo.blocco.salva": "Create and download for free, without an account. Sign up when you want to keep this project online.",
   "demo.blocco.condividi": "Ende s'ka çfarë të ndash: kjo lidhje hap një demo bosh, jo vizatimin tënd.",

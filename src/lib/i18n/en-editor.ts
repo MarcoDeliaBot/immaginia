@@ -819,7 +819,7 @@ export const enEditor = {
   "editor.exit.homeHint": "Back to your projects, without leaving work behind",
   "editor.exit.downloaded": "Copy downloaded. Reopen it from the File menu.",
   "editor.exit.downloadFailed": "The copy could not be created.",
-  "demo.stato": "Free trial · downloads available",
+  "demo.stato": "Free trial · sign up to download",
   "editor.panel.close": "Close the panel",
   "editor.panel.open": "Open the panel",
   "props.group.look": "Look",

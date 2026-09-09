@@ -101,6 +101,7 @@ docs/PASSAGGIO-CONSEGNE-7-9.md §10.
 · **304** — data inglese della roadmap (dataAggiornamento in contenuti.ts) indietro di un giorno: solo fix di stringa. LETTERA-304, Gemello 1 dopo la 303.
 Nota di ZCode: la richiesta della barra di zoom di Marco (P12 nel censimento) è la **voce 298** della scheda del Cantiere, già in lettera a Gemello 1 — il censimento P12 viene corretto come duplicato. La numerazione delle voci 296-301 della scheda e quella della coda di ROADMAP sono due fili separati: da tenere d'occhio.
 Decisione aperta per Marco: aggiungere al gate check-roadmap-consistency.mjs il controllo dataAggiornamento == UPDATED_AT — fuori mandato senza il suo sì esplicito.
+**Bug della demo (P14), risolto lo stesso giorno**: la fusione dei sei percorsi aveva exemptato «esporta» dal blocco demo — in demo si scaricava senza registrarsi. Guardia ripristinata, cartellino «Prova gratuita · registrati per scaricare» in 36 lingue, test dimostrativo allineato.
 
 ## 8 settembre 2026 — la PR 44 della gemella entra nel main: la strada B è scelta
 

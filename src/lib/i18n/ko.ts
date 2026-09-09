@@ -2385,7 +2385,7 @@ export const ko: Record<TranslationKey, string> = {
   "editor.exit.slowTitle": "저장이 도착했는지 알 수 없어",
   "editor.exit.slowBody": "요청이 아직 가는 중이야. 지금 다시 보내면 작업이 두 번 저장될 수 있어서 여기엔 다시 시도가 없어.",
   "editor.exit.leaveMaybe": "이 변경 사항이 저장됐다고도, 사라졌다고도 약속할 수 없어.",
-  "demo.stato": "Free trial · downloads available",
+  "demo.stato": "Free trial · sign up to download",
   "demo.blocco.titolo": "Keep this project and sign up",
   "demo.blocco.salva": "Create and download for free, without an account. Sign up when you want to keep this project online.",
   "demo.blocco.condividi": "아직 공유할 게 없어. 이 링크는 빈 데모를 열 뿐, 네 그림이 아니야.",

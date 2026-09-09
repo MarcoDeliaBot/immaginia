@@ -2378,7 +2378,7 @@ export const pl: Record<TranslationKey, string> = {
   "editor.exit.slowTitle": "Nie wiemy, czy zapis dotarł",
   "editor.exit.slowBody": "Żądanie jest jeszcze w drodze. Wysłanie go teraz jeszcze raz mogłoby zapisać projekt dwa razy, dlatego nie ma tu «ponów».",
   "editor.exit.leaveMaybe": "Nie możemy obiecać, że te zmiany są zapisane, ani że przepadły.",
-  "demo.stato": "Free trial · downloads available",
+  "demo.stato": "Free trial · sign up to download",
   "demo.blocco.titolo": "Keep this project and sign up",
   "demo.blocco.salva": "Create and download for free, without an account. Sign up when you want to keep this project online.",
   "demo.blocco.condividi": "Nie ma jeszcze czym się dzielić: ten link otwiera puste demo, a nie twój rysunek.",

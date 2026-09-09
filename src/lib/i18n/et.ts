@@ -2378,7 +2378,7 @@ export const et: Record<TranslationKey, string> = {
   "editor.exit.slowTitle": "Me ei tea, kas salvestus jõudis kohale",
   "editor.exit.slowBody": "Päring on veel teel. Selle uuesti saatmine võiks projekti kaks korda kirjutada, seepärast pole siin «proovi uuesti».",
   "editor.exit.leaveMaybe": "Me ei saa lubada, et need muudatused on salvestatud, ega ka seda, et need kadusid.",
-  "demo.stato": "Free trial · downloads available",
+  "demo.stato": "Free trial · sign up to download",
   "demo.blocco.titolo": "Keep this project and sign up",
   "demo.blocco.salva": "Create and download for free, without an account. Sign up when you want to keep this project online.",
   "demo.blocco.condividi": "Jagada pole veel midagi: see link avab tühja demo, mitte sinu joonistuse.",

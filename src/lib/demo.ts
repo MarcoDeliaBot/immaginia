@@ -63,9 +63,12 @@ export const AZIONI_VIETATE_IN_DEMO = [
   "salva",
   "condividi",
   "pubblica",
+  // Marco, 9/9: in demo NON si scarica senza registrarsi. L'esenzione nata
+  // coi sei percorsi (8/9) apriva la porta che la voce 105 tiene chiusa.
+  "esporta",
 ] as const;
 
-export type AzioneDemo = (typeof AZIONI_VIETATE_IN_DEMO)[number] | "esporta";
+export type AzioneDemo = (typeof AZIONI_VIETATE_IN_DEMO)[number];
 
 // ─────────────────────────────────────────────────────────────────────────────
 // IL LATO SERVER: QUALI RICHIESTE STANNO SCRIVENDO SUL PROGETTO DEMO

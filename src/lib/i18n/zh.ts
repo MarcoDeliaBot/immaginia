@@ -2385,7 +2385,7 @@ export const zh: Record<TranslationKey, string> = {
   "editor.exit.slowTitle": "我们不知道保存有没有送达",
   "editor.exit.slowBody": "请求还在路上。现在再发一次可能把作品写两遍，所以这里没有重试。",
   "editor.exit.leaveMaybe": "我们没法保证这些改动已经保存，也没法保证它们已经丢了。",
-  "demo.stato": "Free trial · downloads available",
+  "demo.stato": "Free trial · sign up to download",
   "demo.blocco.titolo": "Keep this project and sign up",
   "demo.blocco.salva": "Create and download for free, without an account. Sign up when you want to keep this project online.",
   "demo.blocco.condividi": "现在还没什么可分享的：这个链接打开的是空演示，不是你的设计。",

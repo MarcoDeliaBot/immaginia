@@ -2378,7 +2378,7 @@ export const es: Record<TranslationKey, string> = {
   "editor.exit.slowTitle": "No sabemos si el guardado ha llegado",
   "editor.exit.slowBody": "La petición sigue en camino. Reenviarla ahora podría escribir el proyecto dos veces, así que aquí no hay «reintentar».",
   "editor.exit.leaveMaybe": "No podemos prometer que estos cambios estén guardados, ni tampoco que se hayan perdido.",
-  "demo.stato": "Prueba gratuita · puedes descargar",
+  "demo.stato": "Prueba gratuita · regístrate para descargar",
   "demo.blocco.titolo": "Conservar este proyecto y registrarse",
   "demo.blocco.salva": "Crea y descarga gratis, sin cuenta. Regístrate cuando quieras guardar este proyecto en línea.",
   "demo.blocco.condividi": "Todavía no hay nada que compartir: este enlace abre una demo vacía, no tu diseño.",

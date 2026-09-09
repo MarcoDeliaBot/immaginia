@@ -2378,7 +2378,7 @@ export const ga: Record<TranslationKey, string> = {
   "editor.exit.slowTitle": "Níl a fhios againn ar shroich an sábháil",
   "editor.exit.slowBody": "Tá an t-iarratas fós ar an mbealach. D'fhéadfadh é a sheoladh arís anois an tionscadal a scríobh faoi dhó, mar sin níl «bain triail eile» anseo.",
   "editor.exit.leaveMaybe": "Ní féidir linn a gheallúint go bhfuil na hathruithe seo sábháilte, ná go bhfuil siad caillte.",
-  "demo.stato": "Free trial · downloads available",
+  "demo.stato": "Free trial · sign up to download",
   "demo.blocco.titolo": "Keep this project and sign up",
   "demo.blocco.salva": "Create and download for free, without an account. Sign up when you want to keep this project online.",
   "demo.blocco.condividi": "Níl aon rud le roinnt fós: osclaíonn an nasc seo taispeántas folamh, ní do líníocht.",

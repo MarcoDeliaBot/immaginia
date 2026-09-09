@@ -2378,7 +2378,7 @@ export const de: Record<TranslationKey, string> = {
   "editor.exit.slowTitle": "Wir wissen nicht, ob das Speichern angekommen ist",
   "editor.exit.slowBody": "Die Anfrage ist noch unterwegs. Ein zweiter Versuch könnte das Projekt zweimal schreiben, darum gibt es hier kein «erneut versuchen».",
   "editor.exit.leaveMaybe": "Wir können weder versprechen, dass diese Änderungen gespeichert sind, noch dass sie verloren gehen.",
-  "demo.stato": "Kostenlos testen · Download verfügbar",
+  "demo.stato": "Kostenlos testen · registriere dich zum Download",
   "demo.blocco.titolo": "Projekt behalten und registrieren",
   "demo.blocco.salva": "Erstelle und lade kostenlos ohne Konto herunter. Registriere dich, wenn du dieses Projekt online speichern möchtest.",
   "demo.blocco.condividi": "Es gibt noch nichts zu teilen: dieser Link öffnet eine leere Demo, nicht deine Grafik.",

@@ -2378,7 +2378,7 @@ export const sv: Record<TranslationKey, string> = {
   "editor.exit.slowTitle": "Vi vet inte om sparandet kom fram",
   "editor.exit.slowBody": "Förfrågan är fortfarande på väg. Att skicka igen nu kan skriva projektet två gånger, därför finns inget «försök igen» här.",
   "editor.exit.leaveMaybe": "Vi kan varken lova att de här ändringarna är sparade eller att de är borta.",
-  "demo.stato": "Free trial · downloads available",
+  "demo.stato": "Free trial · sign up to download",
   "demo.blocco.titolo": "Keep this project and sign up",
   "demo.blocco.salva": "Create and download for free, without an account. Sign up when you want to keep this project online.",
   "demo.blocco.condividi": "Det finns inget att dela än: den här länken öppnar en tom demo, inte din teckning.",

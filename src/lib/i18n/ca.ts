@@ -2378,7 +2378,7 @@ export const ca: Record<TranslationKey, string> = {
   "editor.exit.slowTitle": "No sabem si el desament ha arribat",
   "editor.exit.slowBody": "La petició encara va de camí. Reenviar-la ara podria escriure el projecte dues vegades, per això aquí no hi ha «torna-ho a provar».",
   "editor.exit.leaveMaybe": "No podem prometre que aquests canvis estiguin desats, ni tampoc que s'hagin perdut.",
-  "demo.stato": "Free trial · downloads available",
+  "demo.stato": "Free trial · sign up to download",
   "demo.blocco.titolo": "Keep this project and sign up",
   "demo.blocco.salva": "Create and download for free, without an account. Sign up when you want to keep this project online.",
   "demo.blocco.condividi": "Encara no hi ha res per compartir: aquest enllaç obre una demo buida, no el teu dibuix.",

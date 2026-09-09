@@ -2378,7 +2378,7 @@ export const lt: Record<TranslationKey, string> = {
   "editor.exit.slowTitle": "Nežinome, ar išsaugojimas pasiekė",
   "editor.exit.slowBody": "Užklausa vis dar kelyje. Siųsti ją dabar iš naujo galėtų įrašyti projektą dukart, todėl čia nėra «bandyti dar kartą».",
   "editor.exit.leaveMaybe": "Negalime pažadėti nei kad šie pakeitimai išsaugoti, nei kad dingo.",
-  "demo.stato": "Free trial · downloads available",
+  "demo.stato": "Free trial · sign up to download",
   "demo.blocco.titolo": "Keep this project and sign up",
   "demo.blocco.salva": "Create and download for free, without an account. Sign up when you want to keep this project online.",
   "demo.blocco.condividi": "Dar nėra kuo dalytis: ši nuoroda atveria tuščią demo, o ne tavo piešinį.",

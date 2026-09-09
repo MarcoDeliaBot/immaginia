@@ -2385,7 +2385,7 @@ export const ar: Record<TranslationKey, string> = {
   "editor.exit.slowTitle": "لا نعرف إن كان الحفظ قد وصل",
   "editor.exit.slowBody": "الطلب ما زال في الطريق. إعادة إرساله الآن قد تكتب المشروع مرتين، لذلك لا يوجد «إعادة المحاولة» هنا.",
   "editor.exit.leaveMaybe": "لا يمكننا أن نعد بأن هذه التعديلات محفوظة، ولا بأنها ضاعت.",
-  "demo.stato": "Free trial · downloads available",
+  "demo.stato": "Free trial · sign up to download",
   "demo.blocco.titolo": "Keep this project and sign up",
   "demo.blocco.salva": "Create and download for free, without an account. Sign up when you want to keep this project online.",
   "demo.blocco.condividi": "لا يوجد ما تشاركه بعد: هذا الرابط يفتح نسخة تجريبية فارغة، لا تصميمك.",

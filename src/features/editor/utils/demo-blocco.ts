@@ -100,9 +100,12 @@ export const inDemo = (): boolean => attivo;
  * così che una guardia finisce invertita.
  */
 export const bloccaInDemo = (azione: AzioneDemo): boolean => {
-  // Six workflows, authorized by Marco: local exports are now useful without an account.
-  // Publishing, sharing and cloud writes still require authentication.
-  if (!attivo || azione === "esporta") return false;
+  // ⚠️ Marco, 9/9: l'esenzione «esporta» nata coi sei percorsi SI TOGLE —
+  // in demo non si scarica senza registrarsi (voce 105). La versione che
+  // lasciava passare l'export faceva dire al cartellino «puoi scaricare»
+  // mentre il download doveva essere bloccato: bug segnalato da Marco con
+  // screenshot. Publishing, sharing and cloud writes still require auth.
+  if (!attivo) return false;
   avvisa?.(azione);
   return true;
 };

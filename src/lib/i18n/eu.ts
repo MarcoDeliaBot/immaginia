@@ -2378,7 +2378,7 @@ export const eu: Record<TranslationKey, string> = {
   "editor.exit.slowTitle": "Ez dakigu gordetzea iritsi den",
   "editor.exit.slowBody": "Eskaera bidean da oraindik. Orain berriro bidaltzeak proiektua bi aldiz idatz lezake, horregatik ez dago «saiatu berriro» hemen.",
   "editor.exit.leaveMaybe": "Ezin dugu agindu aldaketa hauek gordeta daudenik, ezta galdu direnik ere.",
-  "demo.stato": "Free trial · downloads available",
+  "demo.stato": "Free trial · sign up to download",
   "demo.blocco.titolo": "Keep this project and sign up",
   "demo.blocco.salva": "Create and download for free, without an account. Sign up when you want to keep this project online.",
   "demo.blocco.condividi": "Oraindik ez dago ezer partekatzeko: esteka honek demo huts bat irekitzen du, ez zure marrazkia.",

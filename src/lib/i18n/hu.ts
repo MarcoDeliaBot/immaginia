@@ -2378,7 +2378,7 @@ export const hu: Record<TranslationKey, string> = {
   "editor.exit.slowTitle": "Nem tudjuk, megérkezett-e a mentés",
   "editor.exit.slowBody": "A kérés még úton van. Most újraküldeni azt jelentheti, hogy kétszer íródik a projekt, ezért itt nincs «újra».",
   "editor.exit.leaveMaybe": "Nem ígérhetjük, hogy ezek a módosítások elmentődtek, de azt sem, hogy elvesztek.",
-  "demo.stato": "Free trial · downloads available",
+  "demo.stato": "Free trial · sign up to download",
   "demo.blocco.titolo": "Keep this project and sign up",
   "demo.blocco.salva": "Create and download for free, without an account. Sign up when you want to keep this project online.",
   "demo.blocco.condividi": "Még nincs mit megosztani: ez a link egy üres demót nyit meg, nem a rajzodat.",
