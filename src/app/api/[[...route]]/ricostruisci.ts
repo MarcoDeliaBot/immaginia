@@ -8,6 +8,7 @@ import { statoQuota, type OperazioneAi } from "@/features/ai/quota";
 import { tettoGlobaleRaggiunto, type DipendenzeTetto } from "@/lib/server/tetto-ai";
 import { consumeRateLimit, getClientIp, type RateLimitDecision } from "@/lib/rate-limit";
 import { puoUsareIlPro } from "@/lib/server/abbonamento";
+import { registraGenerazione } from "@/lib/server/registro-generazioni";
 import { FalApiError, outpaintConFal } from "@/lib/server/fal-client";
 
 // ─────────────────────────────────────────────────────────────────────────────
@@ -165,6 +166,13 @@ export const createRicostruisciRoute = (
             throw new FalApiError("fal.ai non ha restituito l'immagine ricostruita.");
           }
           await segna(user.id, "outpaint");
+          await registraGenerazione({
+            userId: user.id,
+            operazione: "outpaint",
+            modello: "fal-ai/flux-pro/v1/fill",
+            esito: "ok",
+            dettaglio: "chiamata fal.ai riuscita",
+          });
           c.header("Cache-Control", "private, no-store, max-age=0");
           return c.json({
             url: image.url,
@@ -175,6 +183,13 @@ export const createRicostruisciRoute = (
           const message = error instanceof Error
             ? error.message
             : "Non sono riuscito a ricostruire l'area.";
+          await registraGenerazione({
+            userId: user.id,
+            operazione: "outpaint",
+            modello: "fal-ai/flux-pro/v1/fill",
+            esito: "errore",
+            dettaglio: (error instanceof Error ? error.message : "fal.ai non ha risposto").slice(0, 500),
+          });
           return c.json({ error: "ricostruisci-failed", message }, 502);
         }
       },
