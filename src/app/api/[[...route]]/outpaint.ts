@@ -8,6 +8,7 @@ import { statoQuota, type OperazioneAi } from "@/features/ai/quota";
 import { tettoGlobaleRaggiunto, type DipendenzeTetto } from "@/lib/server/tetto-ai";
 import { consumeRateLimit, getClientIp, type RateLimitDecision } from "@/lib/rate-limit";
 import { puoUsareIlPro } from "@/lib/server/abbonamento";
+import { registraGenerazione } from "@/lib/server/registro-generazioni";
 import { FalApiError, outpaintConFal } from "@/lib/server/fal-client";
 import {
   preparaOutpaint,
@@ -173,6 +174,14 @@ export const createOutpaintRoute = (dependencies: OutpaintRouteDependencies = {}
           // Il consumo si segna qui e solo qui: una chiamata fallita non
           // mangia la quota (stessa legge di remove-bg).
           await segna(user.id, "outpaint");
+          // VOCE 117/331: la cronologia completa — il successo col modello vero
+          await registraGenerazione({
+            userId: user.id,
+            operazione: "outpaint",
+            modello: "fal-ai/flux-pro/v1/fill",
+            esito: "ok",
+            dettaglio: "chiamata fal.ai riuscita",
+          });
           c.header("Cache-Control", "private, no-store, max-age=0");
           return c.json({
             url: image.url,
@@ -183,6 +192,13 @@ export const createOutpaintRoute = (dependencies: OutpaintRouteDependencies = {}
           const message = error instanceof Error
             ? error.message
             : "Non sono riuscito a espandere l'immagine.";
+          await registraGenerazione({
+            userId: user.id,
+            operazione: "outpaint",
+            modello: "fal-ai/flux-pro/v1/fill",
+            esito: "errore",
+            dettaglio: (error instanceof Error ? error.message : "fal.ai non ha risposto").slice(0, 500),
+          });
           return c.json({ error: "outpaint-failed", message }, 502);
         }
       },

@@ -8,6 +8,7 @@ import { statoQuota, type OperazioneAi } from "@/features/ai/quota";
 import { tettoGlobaleRaggiunto, type DipendenzeTetto } from "@/lib/server/tetto-ai";
 import { consumeRateLimit, getClientIp, type RateLimitDecision } from "@/lib/rate-limit";
 import { puoUsareIlPro } from "@/lib/server/abbonamento";
+import { registraGenerazione } from "@/lib/server/registro-generazioni";
 import { FalApiError, segmentaConFal } from "@/lib/server/fal-client";
 
 // ─────────────────────────────────────────────────────────────────────────────
@@ -154,6 +155,13 @@ export const createSegmentaRoute = (dependencies: SegmentaRouteDependencies = {}
             stability_score_thresh: 0.95,
             min_mask_region_area: 1024,
           }, { fetcher });
+          await registraGenerazione({
+            userId,
+            operazione: "segmenta",
+            modello: "fal-ai/sam2/auto-segment",
+            esito: "ok",
+            dettaglio: "chiamata fal.ai riuscita",
+          });
           const masks = (result.individual_masks ?? [])
             .filter((mask) => Boolean(mask?.url))
             .slice(0, 16)
@@ -174,6 +182,13 @@ export const createSegmentaRoute = (dependencies: SegmentaRouteDependencies = {}
           const message = error instanceof Error
             ? error.message
             : "Non sono riuscito a separare gli oggetti.";
+          await registraGenerazione({
+            userId,
+            operazione: "segmenta",
+            modello: "fal-ai/sam2/auto-segment",
+            esito: "errore",
+            dettaglio: (error instanceof Error ? error.message : "fal.ai non ha risposto").slice(0, 500),
+          });
           return c.json({ error: "segmenta-failed", message }, 502);
         }
       },

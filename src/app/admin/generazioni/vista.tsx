@@ -90,3 +90,76 @@ export const VistaGenerazioni = ({
     ) : null}
   </section>
 );
+
+
+// ─────────────────────────────────────────────────────────────────────────────
+// IL REGISTRO COMPLETO (lettera 331, tabella `generazione_ai` v69): una riga
+// per OGNI generazione cara — Pro o gratis, riuscita o fallita — con
+// operazione, modello, esito e costo stimato. Append-only: nessuna riga si
+// tocca. È la parte aperta della voce 117, chiusa qui.
+// ─────────────────────────────────────────────────────────────────────────────
+
+export interface RigaCompleta {
+  quando: string;
+  chi: string;
+  operazione: string;
+  modello: string;
+  esito: string;
+  costo: string | null;
+  dettaglio: string;
+}
+
+/** Le righe del registro completo diventano righe da disegnare, senza sorprese. */
+export const righeCompleteDa = (righe: Record<string, unknown>[]): RigaCompleta[] =>
+  righe.map((r) => ({
+    quando: String(r.quando ?? ""),
+    chi: String(r.chi ?? ""),
+    operazione: String(r.operazione ?? ""),
+    modello: String(r.modello ?? ""),
+    esito: String(r.esito ?? ""),
+    costo: r.costo === null || r.costo === undefined ? null : String(r.costo),
+    dettaglio: String(r.dettaglio ?? ""),
+  }));
+
+export const VistaRegistroCompleto = ({ righe }: { righe: RigaCompleta[] }) => (
+  <section data-testid="registro-completo">
+    <h2 className="text-lg font-semibold">Registro completo delle generazioni</h2>
+    <p className="mb-2 text-sm text-muted-foreground">
+      Append-only: una riga per ogni generazione cara, anche gratis e fallita.
+      La retention non è stata decisa: nulla viene cancellato.
+    </p>
+    {righe.length === 0 ? (
+      <p className="text-sm text-muted-foreground">
+        Il registro completo è vuoto: le prime generazioni vi entreranno appena
+        la migrazione v69 è applicata.
+      </p>
+    ) : (
+      <table className="w-full border-collapse text-sm">
+        <thead>
+          <tr className="text-left text-muted-foreground">
+            <th className="border-b p-2">quando</th>
+            <th className="border-b p-2">chi</th>
+            <th className="border-b p-2">operazione</th>
+            <th className="border-b p-2">modello</th>
+            <th className="border-b p-2">esito</th>
+            <th className="border-b p-2">costo st.</th>
+            <th className="border-b p-2">dettaglio</th>
+          </tr>
+        </thead>
+        <tbody>
+          {righe.map((r, i) => (
+            <tr key={i}>
+              <td className="border-b p-2 align-top whitespace-nowrap">{r.quando}</td>
+              <td className="border-b p-2 align-top">{r.chi}</td>
+              <td className="border-b p-2 align-top">{r.operazione}</td>
+              <td className="border-b p-2 align-top">{r.modello}</td>
+              <td className="border-b p-2 align-top">{r.esito}</td>
+              <td className="border-b p-2 align-top">{r.costo ?? "—"}</td>
+              <td className="border-b p-2 align-top">{r.dettaglio.slice(0, 120)}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    )}
+  </section>
+);
