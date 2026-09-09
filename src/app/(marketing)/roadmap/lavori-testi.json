@@ -543,6 +543,19 @@
   },
   {
    "voci": [
+    "302"
+   ],
+   "en": {
+    "title": "Frames, the Canva way",
+    "text": "Any closed shape — including an SVG you bring — becomes a frame you can fill, and dragging a photo onto it clips the photo in place."
+   },
+   "it": {
+    "title": "Cornici alla Canva",
+    "text": "Qualsiasi forma chiusa — anche una SVG portata da te — diventa una cornice da riempire, e trascinando la foto sulla forma si incornicia al volo."
+   }
+  },
+  {
+   "voci": [
     "39"
    ],
    "en": {

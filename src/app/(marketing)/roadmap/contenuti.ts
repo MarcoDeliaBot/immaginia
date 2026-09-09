@@ -144,6 +144,10 @@ const en: ContenutiRoadmap = {
       text: "A report button on contact requests and messages: moderation steps in, and the person who reported hears back.",
     },
     {
+      title: "Frames, the Canva way",
+      text: "Any closed shape — including an SVG you bring — becomes a frame you can fill, and dragging a photo onto it clips the photo in place.",
+    },
+    {
       title: "Sharper upscaling",
       text: "Upscaling that reconstructs detail instead of stretching pixels.",
     },
@@ -248,6 +252,10 @@ const it: ContenutiRoadmap = {
     {
       title: "Segnala ciò che non va",
       text: "Un pulsante «segnala» sulle richieste di contatto e sui messaggi: la moderazione interviene e chi ha segnalato riceve risposta.",
+    },
+    {
+      title: "Cornici alla Canva",
+      text: "Qualsiasi forma chiusa — anche una SVG portata da te — diventa una cornice da riempire, e trascinando la foto sulla forma si incornicia al volo.",
     },
     {
       title: "Ingrandimento più nitido",
