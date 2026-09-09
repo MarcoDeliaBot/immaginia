@@ -147,7 +147,11 @@ export const Footer = ({ editor, projectId, demo, dockVisibile }: FooterProps) =
           ALL'INIZIO della barra sottile, a sinistra. La barra e'
           flex-row-reverse: ultimo nel DOM = primo a sinistra. */}
       {dockVisibile && projectId ? (
-        <div className="absolute left-3 top-1/2 flex -translate-y-1/2 items-center">
+        <div className="flex shrink-0 items-center">
+          {/* Voce 305: il gruppo entra nel FLUSSO della barra (prima era
+              assoluto e dipingeva sopra i comandi che lo scorrimento gli
+              portava sotto): ultimo nel DOM = primo a sinistra nella
+              flex-row-reverse, shrink-0 lo tiene intero. */}
           <ProjectDock editor={editor} projectId={projectId} demo={demo} />
           <div className="mx-2 h-6 w-px bg-border" />
           <Hint

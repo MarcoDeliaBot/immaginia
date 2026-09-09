@@ -83,21 +83,22 @@ try {
     const testo = (await voce.textContent()) ?? "";
     check(/GIF/i.test(testo), `il menu Esporta offre la GIF («${testo.trim().slice(0, 30)}»)`);
 
-    // La prova gratuita deve consentire anche la GIF: il download è locale.
+    // Marco, 9/9: in demo NON si scarica senza registrarsi (voce 105). Il
+    // tentativo deve finire nel muro: nessun file, e il blocco dice perché.
     const demo = await (await pagina.context().browser().newContext({ acceptDownloads: true })).newPage();
     await demo.goto(pagina.url().replace(/\/editor\/.*$/, "/demo"), { waitUntil: "networkidle", timeout: 60_000 });
     await demo.waitForFunction(() => !!window.__ed, { timeout: 45_000 });
-    let nomeDemo = "";
+    let scaricato = "";
     try {
       const [download] = await Promise.all([
-        demo.waitForEvent("download", { timeout: 12000 }),
+        demo.waitForEvent("download", { timeout: 6000 }),
         demo.evaluate(() => window.__ed.saveGif("demo")),
       ]);
-      nomeDemo = download.suggestedFilename();
+      scaricato = download.suggestedFilename();
     } catch {
-      nomeDemo = "";
+      scaricato = "";
     }
-    check(nomeDemo.endsWith(".gif"), `la prova gratuita scarica una GIF (${nomeDemo || "nessun file"})`);
+    check(scaricato === "", `in demo la GIF non scende senza registrarsi (${scaricato || "bloccata"})`);
     await demo.close();
   }
   check(errs.length === 0, `nessun errore JS (${errs.length})`);

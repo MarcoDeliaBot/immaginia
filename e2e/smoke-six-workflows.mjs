@@ -2,7 +2,6 @@ import assert from "node:assert/strict";
 import { createHash } from "node:crypto";
 import { readFile } from "node:fs/promises";
 import { chromium } from "playwright";
-import JSZip from "jszip";
 import { encode } from "@auth/core/jwt";
 import { BASE_URL, launchOptions, scattoDiagnostico } from "./smoke-env.mjs";
 
@@ -13,7 +12,6 @@ page.on("pageerror", (error) => errors.push(error.message));
 await page.addInitScript(() => { localStorage.setItem("immaginia.lang", "en"); localStorage.setItem("immaginia.onboarding.v1", "1"); });
 await page.route("**/api/**", (route) => route.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify(new URL(route.request().url()).pathname === "/api/auth/session" ? {} : { data: [] }) }));
 const click = (id) => page.getByTestId(id).click();
-const downloadBy = async (action) => { const event = page.waitForEvent("download"); await action(); return await event; };
 try {
   await page.goto(`${BASE_URL}/demo`, { waitUntil: "domcontentloaded", timeout: 90000 });
   await page.waitForFunction(() => !!window.__ed?.workflowSnapshot, { timeout: 60000 });
@@ -47,41 +45,28 @@ try {
   await click("ads-prepare"); await page.getByTestId("workflow-preview").waitFor();
   await page.getByRole("checkbox").check(); await click("ads-apply");
   await page.waitForFunction(() => window.__ed.getPages().length === 4);
-  const pack = await downloadBy(() => click("ads-export"));
-  const zip = await JSZip.loadAsync(await readFile(await pack.path()));
-  const manifest = JSON.parse(await zip.file("manifest.json").async("string"));
-  assert.equal(manifest.variants.length, 2);
-  for (const variant of manifest.variants) {
-    const bytes = await zip.file(variant.file).async("nodebuffer");
-    assert.equal(createHash("sha256").update(bytes).digest("hex"), variant.sha256);
-    assert.ok(variant.variantId.endsWith(variant.sha256.slice(0, 12)));
-  }
-  const csv = "variant_id,impressions,clicks,conversions,spend,currency,period_start,period_end\n" + manifest.variants.map((v) => `${v.variantId},1000,20,2,10,EUR,2026-09-01,2026-09-05`).join("\n");
-  await page.getByLabel("Import actual results", { exact: false }).setInputFiles({ name: "results.csv", mimeType: "text/csv", buffer: Buffer.from(csv) });
-  await page.getByRole("table").waitFor(); assert.match(await page.getByRole("table").innerText(), /2%/);
-  console.log("PASS: exact exported assets have distinct hashes; actual results are attributed by asset ID");
+  // Marco, 9/9: in demo il file non scende — la consegna porta alla
+  // registrazione (voce 105). Il flusso resta verificato fino alla porta.
+  await click("ads-export");
+  await page.getByTestId("demo-registrazione-dialog").waitFor();
+  await page.keyboard.press("Escape");
+  await page.getByTestId("demo-registrazione-dialog").waitFor({ state: "detached" });
+  console.log("PASS: the ads variants prepare and the delivery asks for registration (voce 105)");
   await click("workflow-study"); await click("study-read"); await click("study-prepare");
   await page.getByTestId("workflow-preview").waitFor();
-  const text = await downloadBy(() => click("study-text"));
-  const transcript = await readFile(await text.path(), "utf8");
-  assert.match(transcript, /Original headline/); assert.match(transcript, /Useful every day/);
-  const editable = await downloadBy(() => click("study-project"));
-  assert.equal(JSON.parse(await readFile(await editable.path(), "utf8")).v, 2);
+  await click("study-text");
+  await page.getByTestId("demo-registrazione-dialog").waitFor();
+  await page.keyboard.press("Escape");
+  await click("study-project");
+  await page.getByTestId("demo-registrazione-dialog").waitFor();
+  await page.keyboard.press("Escape");
   await click("study-present"); await page.getByTestId("presenter-mode").waitFor();
   await page.keyboard.press("Escape");
-  console.log("PASS: timed presentation exports editable pages and readable text; rehearsal opens");
-  if (await page.getByRole("button", { name: "Close", exact: true }).isVisible()) await page.getByRole("button", { name: "Close", exact: true }).click();
-  await page.evaluate(() => { window.__ed.canvas.getObjects().find((o) => o.type === "textbox").set({ text: "Temporary edit" }); window.__ed.save(); });
-  await click("navbar-file");
-  const chooserEvent = page.waitForEvent("filechooser");
-  await page.getByText("JSON", { exact: true }).click();
-  await (await chooserEvent).setFiles({ name: "presentation.json", mimeType: "application/json", buffer: await readFile(await editable.path()) });
-  await page.waitForFunction(() => window.__ed.canvas.getObjects().some((o) => o.text === "Original headline"));
-  assert.equal((await page.evaluate(() => window.__ed.getPages())).length, 4);
-  console.log("PASS: native file chooser reopens the downloaded editable presentation");
-  const png = await downloadBy(() => page.evaluate(() => window.__ed.savePng("guest-result")));
-  assert.match(png.suggestedFilename(), /guest-result\.png$/);
-  assert.ok((await readFile(await png.path())).length > 1000);
+  console.log("PASS: timed presentation runs; text and project deliveries ask for registration (voce 105)");
+  // Marco, 9/9: anche il PNG dell'ospite resta dietro la registrazione.
+  await page.evaluate(() => window.__ed.savePng("guest-result"));
+  await page.getByTestId("demo-registrazione-dialog").waitFor();
+  await page.keyboard.press("Escape");
   await page.evaluate(() => window.__ed.save());
   // The cloud-save action remains gated and offers registration with draft preservation.
   await page.keyboard.press("Control+s");

@@ -285,14 +285,16 @@ try {
   check(stato === STATO_ATTESO, `lo stato dice «${STATO_ATTESO}» (letto: «${stato}»)`);
 
   // ── 3. UNA SUPERFICIE PER OGNI FAMIGLIA ───────────────────────────────────
-  // Il pannello richiesto da Marco resta accessibile; il percorso gratuito ora scarica.
+  // Il pannello richiesto da Marco resta accessibile; il download, no:
+  // Marco 9/9 — in demo non si scarica senza registrarsi (voce 105). Il
+  // clic su «PNG» apre la richiesta di registrazione, nessun file scende.
   await p.locator('[data-testid="navbar-export"]').click();
   await p.waitForSelector('[data-testid="pannello-scarica"]', { timeout: 15_000 });
   check(true, "«Esporta» in demo apre il pannello con le opzioni");
-  const pngDownload = p.waitForEvent("download");
+  const pngDownload = p.waitForEvent("download").catch(() => "nessuno");
   await p.locator('[data-testid="scarica-fmt-png"]').click();
   const pngFile = await pngDownload;
-  check(pngFile.suggestedFilename().endsWith(".png"), "la prova gratuita scarica un PNG reale");
+  check(pngFile === "nessuno", "in demo il PNG non scende senza registrarsi (nessun file)");
 
   await p.keyboard.press("Control+s");
   await p.waitForSelector(DIALOGO, { timeout: 10_000 });
@@ -396,8 +398,10 @@ try {
   );
   check(vietate.length === 0, `nessuna scrittura verso progetti/condivisione/pubblicazione/log (${vietate.join(", ") || "zero"})`);
   check(!scritture.some((s) => s.includes("/api/activity")), "in particolare NESSUNA verso /api/activity");
-  check(download.length === 1, `un solo PNG richiesto e scaricato (${download.join(", ")})`);
-  check(await p.evaluate(() => window.__objectUrl) > 0, "il download ha creato un URL locale");
+  // Marco, 9/9: in demo il download e il muro, non una consegna: nessun
+  // file scende, nessun URL di oggetto nasce.
+  check(download.length === 0, `in demo nessun PNG scaricato (${download.join(", ") || "zero"})`);
+  check(await p.evaluate(() => window.__objectUrl ?? 0) === 0, "nessun URL di oggetto creato");
   const scrittureStorage = await p.evaluate(() => window.__scritture ?? []);
   const suContenuto = scrittureStorage.filter((k) => /clipboard|my-blocks/.test(k));
   check(suContenuto.length === 0, `nessuna scrittura di contenuto in localStorage (${suContenuto.join(", ") || "zero"})`);
@@ -480,7 +484,8 @@ try {
     );
   }
 
-  check(download.length === 1, `nessun download aggiuntivo non richiesto (${download.length})`);
+  // Marco, 9/9: il muro vale per tutto il resto del giro — nessun file scende.
+  check(download.length === 0, `nessun download aggiuntivo non richiesto (${download.length})`);
   check(!scritture.some((s) => s.includes("/api/projects/demo")), "e nessuna scrittura su /api/projects/demo");
 } catch (e) {
   check(false, "eccezione: " + String(e).slice(0, 220));
