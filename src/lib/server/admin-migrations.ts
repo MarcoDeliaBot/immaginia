@@ -863,6 +863,7 @@ export const runAdminMigrations = async (): Promise<void> => {
   await v67();
   // L'ultimo uso dei link di condivisione (voce 248): il pannello sa cosa spegnere.
   await v68();
+  await v69();
 };
 
 // ─────────────────────────────────────────────────────────────────────────────
@@ -2766,3 +2767,33 @@ const v68 = async () => {
     ALTER TABLE "project_share_link" ADD COLUMN IF NOT EXISTS "lastUsedAt" timestamp
   `);
 };
+
+// ─────────────────────────────────────────────────────────────────────────────
+// v69 - IL REGISTRO COMPLETO DELLE GENERAZIONI (voce 117, lettera 331).
+//
+// `immagine_generata` (v39) è la GIACENZA: solo le immagini che il Pro
+// conserva, potate a tetto per persona. Questo registro è la CRONOLOGIA:
+// ogni generazione cara — Pro o gratis, riuscita o fallita — con operazione,
+// modello, esito e costo stimato. APPEND-ONLY: nessuna riga si aggiorna o si
+// cancella mai (la potatura non è qui: è una decisione di retention che non
+// è stata presa, e finché non lo è il registro ricorda tutto).
+// ─────────────────────────────────────────────────────────────────────────────
+const v69 = async () => {
+  await db.execute(sql`
+    CREATE TABLE IF NOT EXISTS "generazione_ai" (
+      "id" text PRIMARY KEY,
+      "createdAt" timestamp NOT NULL DEFAULT now(),
+      "userId" text,
+      "operazione" text NOT NULL,
+      "modello" text NOT NULL,
+      "esito" text NOT NULL,
+      "costoStimatoEuro" double precision,
+      "dettaglio" text NOT NULL DEFAULT ''
+    )
+  `);
+  await db.execute(sql`
+    CREATE INDEX IF NOT EXISTS "generazione_ai_created_idx"
+    ON "generazione_ai" ("createdAt" DESC)
+  `);
+};
+
