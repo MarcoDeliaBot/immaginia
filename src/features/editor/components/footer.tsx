@@ -70,7 +70,37 @@ export const Footer = ({ editor, projectId, demo, dockVisibile }: FooterProps) =
   return (
     <>
       <ScorciatoieDialog open={scorciatoieAperte} onOpenChange={setScorciatoieAperte} />
-      <footer className="relative z-[49] flex h-12 w-full shrink-0 flex-row-reverse items-center gap-x-1 overflow-x-auto border-t bg-card px-2 py-1 [scrollbar-width:none] [&_button]:size-11 [&::-webkit-scrollbar]:hidden lg:h-[52px] lg:p-2 lg:px-4 lg:[&_button]:h-full lg:[&_button]:w-10 [@media(max-height:500px)]:hidden">
+      <footer className="relative z-[49] flex h-12 w-full shrink-0 items-center gap-x-2 overflow-hidden border-t bg-card px-2 py-1 [scrollbar-width:none] [&_button]:size-11 [&::-webkit-scrollbar]:hidden lg:h-[52px] lg:pl-2 lg:pr-3 lg:[&_button]:h-full lg:[&_button]:w-10 [@media(max-height:500px)]:hidden">
+      {dockVisibile && projectId ? (
+        <div className="flex shrink-0 items-center">
+          {/* Voce 305: il gruppo entra nel FLUSSO della barra (prima era
+              assoluto e dipingeva sopra i comandi che lo scorrimento gli
+              portava sotto): ultimo nel DOM = primo a sinistra nella
+              flex-row-reverse, shrink-0 lo tiene intero. */}
+          <ProjectDock editor={editor} projectId={projectId} demo={demo} />
+          <div className="mx-2 h-6 w-px bg-border" />
+          <Hint
+            label={pagineVisibili ? t("pages.hide") : t("pages.show")}
+            side="top"
+            sideOffset={10}
+          >
+            <Button
+              type="button"
+              onClick={() => window.dispatchEvent(new Event("immaginia:pagine-toggle"))}
+              size="icon"
+              variant="ghost"
+              aria-label={pagineVisibili ? t("pages.hide") : t("pages.show")}
+              className={cn("h-full", !pagineVisibili && "bg-primary/10 text-marchio-testo")}
+            >
+              {/* Icona scelta da Marco (8/9): le pagine come composizione di
+                  riquadri — una sola per entrambi gli stati, lo sfondo dice
+                  se la barra è spenta. */}
+              <LayoutDashboard className="size-4" />
+            </Button>
+          </Hint>
+        </div>
+      ) : null}
+  <div className="flex min-w-0 flex-1 flex-row-reverse items-center gap-x-1 overflow-x-auto py-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden [&_button]:size-11 lg:[&_button]:h-full lg:[&_button]:w-10">
       {/* La tastiera delle scorciatoie non sta più qui in barra (7/9, ordine
           di Marco): si apre dal menu «?» della colonna di sinistra e dalla
           palette comandi — il dialogo e il suo evento restano qui sotto. */}
@@ -146,35 +176,7 @@ export const Footer = ({ editor, projectId, demo, dockVisibile }: FooterProps) =
       {/* Correzione di Marco (7/9, linea rossa): Note e Cronologia come icone
           ALL'INIZIO della barra sottile, a sinistra. La barra e'
           flex-row-reverse: ultimo nel DOM = primo a sinistra. */}
-      {dockVisibile && projectId ? (
-        <div className="flex shrink-0 items-center">
-          {/* Voce 305: il gruppo entra nel FLUSSO della barra (prima era
-              assoluto e dipingeva sopra i comandi che lo scorrimento gli
-              portava sotto): ultimo nel DOM = primo a sinistra nella
-              flex-row-reverse, shrink-0 lo tiene intero. */}
-          <ProjectDock editor={editor} projectId={projectId} demo={demo} />
-          <div className="mx-2 h-6 w-px bg-border" />
-          <Hint
-            label={pagineVisibili ? t("pages.hide") : t("pages.show")}
-            side="top"
-            sideOffset={10}
-          >
-            <Button
-              type="button"
-              onClick={() => window.dispatchEvent(new Event("immaginia:pagine-toggle"))}
-              size="icon"
-              variant="ghost"
-              aria-label={pagineVisibili ? t("pages.hide") : t("pages.show")}
-              className={cn("h-full", !pagineVisibili && "bg-primary/10 text-marchio-testo")}
-            >
-              {/* Icona scelta da Marco (8/9): le pagine come composizione di
-                  riquadri — una sola per entrambi gli stati, lo sfondo dice
-                  se la barra è spenta. */}
-              <LayoutDashboard className="size-4" />
-            </Button>
-          </Hint>
-        </div>
-      ) : null}
+  </div>
     </footer>
     </>
   );
