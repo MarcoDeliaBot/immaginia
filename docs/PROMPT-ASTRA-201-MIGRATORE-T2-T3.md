@@ -1,4 +1,4 @@
-# LETTERA D'INCARICO 201 — IL MIGRATORE CANONICO, tranche 2 e 3 (incarico 194; esecutore: ChatGPT Astra)
+# LETTERA D'INCARICO 201 — IL MIGRATORE CANONICO, tranche 2 e 3 (incarico 194; esecutore: Gemello 2 — Astra è impegnato, 10/9)
 
 ## IN BREVE (dieci righe, per Marco)
 
@@ -6,7 +6,7 @@
 - **Obiettivo**: le tabelle nascono **solo** dal migratore. I vecchi creatori si spengono.
 - **Tranche 2** (un ramo, 4 commit): i vecchi creatori smettono di scrivere quando il database è governato; un test vieta di aggiungerci DDL nuovo; un comando aggiorna il manifesto senza mani sul DB.
 - **Tranche 3** (più rami): il registro drizzle viene allineato alla produzione, una famiglia di tabelle per volta, con due guardie: la migrazione non cambia nulla in produzione, e `generate` dice zero. Alla fine i vecchi creatori si cancellano.
-- **Chi fa cosa**: Astra scrive codice e prove su PGlite, mai contro la produzione. ZCode fonde e lancia il rito, che scrive in produzione.
+- **Chi fa cosa**: Gemello 2 scrive codice e prove su PGlite, mai contro la produzione. ZCode fonde e lancia il rito, che scrive in produzione.
 - **Tre decisioni** (D1, D2, D3, sezione 1) che ZCode conferma alla fusione della Tranche 2.
 - **Fine**: nella mappa `outsideStatements`, `futureStatements` e `invisibleColumns` sono tutti **0**.
 
@@ -31,8 +31,9 @@ Il resto della lettera è il dettaglio per l'esecutore.
 
 1. **Ricevuta = commit spinto e leggibile**: cosa hai misurato, cosa hai
    cambiato, le prove con i numeri, i cancelli con l'uscita, ciò che NON hai
-   fatto. Rami: `astra/194-migratore-t2`, poi `astra/194-migratore-t3a`,
-   `astra/194-migratore-t3b-<famiglia>` (uno per famiglia), `astra/194-migratore-t3c`.
+   fatto. Rami: `gemello2/194-migratore-t2`, poi `gemello2/194-migratore-t3a`,
+   `gemello2/194-migratore-t3b-<famiglia>` (uno per famiglia), `gemello2/194-migratore-t3c`.
+   (Se torna Astra, stesso schema con prefisso `astra/`.)
    Ognuno nasce sopra il precedente **fuso** (ZCode fonde fra una tranche e
    l'altra: la T3 non parte finché la T2 non è su main).
 2. **Non tocchi**: `ROADMAP.md`, `docs/STATO.html`, `docs/DOVE-SIAMO.md`,
@@ -119,7 +120,7 @@ ferma la T3 finché non è riscritta):
   rinomina niente.
 
 
-## 2. Tranche 2 — il bootstrap smette di crescere e di scrivere (ramo `astra/194-migratore-t2`, quattro commit)
+## 2. Tranche 2 — il bootstrap smette di crescere e di scrivere (ramo `gemello2/194-migratore-t2`, quattro commit)
 
 **Commit 1 — il cancello del congelamento.** `tests/bootstrap-congelato-194.test.ts`:
 (a) ricalcola la firma dell'inventario B+C+altro **con la stessa funzione**
