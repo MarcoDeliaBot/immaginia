@@ -1366,6 +1366,19 @@ accelerare è già in main (`docs/PROPOSTA-186-modelli-ogni-giorno.md`, vie
 A/C/B): applicarlo o ammorbidire il testo è decisione di Marco — la ricevuta
 non chiede azioni.
 
+(11) Fusa la **340** (PR #49, `claude/340-livelli-magici-pro` a 911dde1a0,
+Gemello 1, b0df82eb3): i livelli magici tornano funzione reale e diventano
+PRO serrata — il free la vede con il SegnoPro e zero chiamate server (provato
+contando le richieste), Pro/Ultra hanno `/api/livelli` (cancelli 8/8) con
+SAM 2 + unione maschere allargata + FLUX Fill: lo sfondo si ricostruisce
+DAVERO, una ricostruzione sola per N oggetti, 0,06 € in tetto. Risolti dal
+passo 0 i due difetti vecchi: la voce menu dal 6/9 era un rimando rotto e la
+toolbar apriva il pannello senza serratura. Il doppio montaggio di
+`/ingrandisci` e `/voce` in route.ts (residuo della fusione della mattina)
+tolto in c0221af0c. **Nota FAL_KEY**: la chiave c'è su Vercel dalle 18 di
+oggi — la scomposizione vera su foto con l'account Pro di prova (scade il
+17/9) è il passo che chiude la voce 306; poi si cancella l'account.
+
 (10) FATTO DI SERVIZIO MISURATO IN PRODUZIONE (Gemello 1, prova della 338 con
 account Pro vero): **`FAL_KEY` non c'è nell'ambiente Vercel** — la rotta
 `/api/voce` supera tutti i cancelli (401 → 403 senza Pro → passa col Pro →
