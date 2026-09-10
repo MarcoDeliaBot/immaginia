@@ -1,6 +1,6 @@
 # CONTINUA.md — Stato del progetto Immaginia (per riprendere il lavoro)
 
-> Aggiornato: **9 settembre 2026** · ultima release numerata: roadmap
+> Aggiornato: **10 settembre 2026** · ultima release numerata: roadmap
 > 2026.08.03-103. Questo file È la memoria del progetto.
 > ⚠️ **La versione è ferma al 3 agosto e la data no, ed è giusto così**: dal 3/8
 > le consegne escono **senza numero di release**, quindi il numero non misura
@@ -24,6 +24,30 @@
 > pretende, e `e2e/smoke-i18n-estratti.mjs` apre in browser ogni superficie
 > estratta per verificare che non compaia una chiave grezza al posto del testo.
 
+
+## 10 settembre 2026 — La migrazione canonica 194 (v68/v69) entra in produzione col registro
+
+Autorizzata da Marco («VAI»). Il blocco: la fusione PR #44 portava v68 (voce 248,
+la colonna `lastUsedAt` su `project_share_link`) e v69 (voce 117/lettera 331, la
+tabella `generazione_ai`) nelle funzioni della catena admin; il bootstrap congelato
+dalla baseline del 8/9 non coincideva piu e il passo [db] del rito rifiutava
+(«bootstrap storico modificato»). Via canonica eseguita e provata: manifest
+aggiornato (b69aa712→b1a896d4, l'unica differenza, verificata prima di toccare) e
+ricevuta baseline nel database allineata alla stessa copia; DDL della gemella in
+migrazione drizzle CUSTOM `0007_registro_generazioni` (SQL verbatim, idempotente,
+snapshot 0007 = copia del 0006 per convenzione custom, journal a 8 voci); secco 3
+con prova PGlite sul banco, poi `--applica --produzione --conferma neondb`: codice 0,
+3 istruzioni, 4 scritture, commit confermato, idempotenza provata (seconda
+applicazione zero scritture). Le chiamate `await v68()/v69()` restano nella catena
+admin come vuole il test strutturale 331: ora sono no-op, gli oggetti esistono e il
+registro li copre. Prove del migratore ai nuovi conti (8 pendenti, 81 istruzioni,
+8 ricevute, 243 colonne), parita statico/eseguito con normalizzazione IF EXISTS,
+mappa rigenerata (98 tabelle, 764 colonne, padri-multipli 415). Registro della
+produzione: una riga, `0007_registro_generazioni`, hash `24601657`. Ricevuta
+completa in docs/migratore-194/RICEVUTA-CANONICA-10-SETTEMBRE.md. In coda per
+Gemello 2: LETTERA 329 (il 404 della fatturazione con piano assegnato) e LETTERA
+330 (catalogo template a categorie di mercato). Rito di pubblicazione lanciato
+subito dopo il commit.
 
 ## 8 settembre 2026 — P11: via il pulsante viola in basso a destra
 

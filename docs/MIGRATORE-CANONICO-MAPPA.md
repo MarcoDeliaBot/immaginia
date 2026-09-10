@@ -19,7 +19,7 @@ Nessuna connessione a Neon; nessuna fotografia di produzione acquisita.
 | DDL fuori dalle migrazioni, per istruzione | 84% | 305 / 383 = 79,63% |
 | Colonne non create dalle migrazioni SQL | — | 522 / 756 = 69,05% |
 
-<!-- padri-multipli:407 -->
+<!-- padri-multipli:415 -->
 
 Il 222 e l'84% non si riproducono con questi denominatori. Non sono stati
 copiati. Le occorrenze testuali includono anche commenti: il censimento AST

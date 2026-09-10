@@ -22541,7 +22541,7 @@
       "when": 1784890996628
     }
   ],
-  "legacyDdlHash": "b69aa712838c4f467046c122ec6e1727d75e18b36efffeba58a1d140a93a60f8",
+  "legacyDdlHash": "b1a896d49d788347e489fa09f810a22b96d82491d47d8dfa54c7af77005469a5",
   "authorization": "Marco, richiesta P10 del 8 settembre 2026: risolvere il blocco del registro e pubblicare su www.immaginia.com. Stato osservato adottato, nessuna attestazione che le sette migrazioni storiche siano state eseguite.",
   "recipe": {
     "kind": "schema-only-pglite",

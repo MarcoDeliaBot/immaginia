@@ -1,18 +1,18 @@
 {
   "version": 1,
-  "commit": "9bec5a121c98f13f58f9705fb2654f0fd5d41123",
+  "commit": "2d523a3c04eeef14e1a0529af7b78254b9303ff4",
   "measures": {
     "tables": 98,
     "columns": 764,
-    "multipleDdl": 234,
-    "multipleIncludingSchema": 407,
+    "multipleDdl": 242,
+    "multipleIncludingSchema": 415,
     "conflictsDdl": 0,
     "conflictsIncludingSchema": 6,
-    "ddlStatements": 385,
+    "ddlStatements": 388,
     "outsideStatements": 307,
-    "outsideStatementsPercent": 79.74025974025975,
-    "outsideColumns": 530,
-    "outsideColumnsPercent": 69.3717277486911,
+    "outsideStatementsPercent": 79.12371134020619,
+    "outsideColumns": 522,
+    "outsideColumnsPercent": 68.32460732984293,
     "futureStatements": 81,
     "files": [
       {
@@ -676,6 +676,37 @@
             "owner": "0006_bumpy_speedball"
           }
         ]
+      },
+      {
+        "idx": 7,
+        "version": "7",
+        "when": 1789023142096,
+        "tag": "0007_registro_generazioni",
+        "breakpoints": true,
+        "hash": "24601657ce72c9bd6a9afaf046878ab2f26f1ca46e97ea5f69290a2c17947961",
+        "statements": [
+          {
+            "parent": "A",
+            "file": "drizzle/0007_registro_generazioni.sql",
+            "line": 1,
+            "sql": "-- 0007 · voce 248 tranche 1 (v68) + voce 117/lettera 331 (v69)\n-- DDL verbatim da src/lib/server/admin-migrations.ts (gemella, PR #44).\n-- Tutte idempotenti: la colonna esiste gia nella baseline del 8/9 (no-op),\n-- la tabella e l'indice sono nuovi. Applicate dal migratore 194 col\n-- registro delle ricevute; il bootstrap admin resta congelato.\nALTER TABLE IF EXISTS \"project_share_link\" ADD COLUMN IF NOT EXISTS \"lastUsedAt\" timestamp",
+            "owner": "0007_registro_generazioni"
+          },
+          {
+            "parent": "A",
+            "file": "drizzle/0007_registro_generazioni.sql",
+            "line": 8,
+            "sql": "CREATE TABLE IF NOT EXISTS \"generazione_ai\" (\n  \"id\" text PRIMARY KEY,\n  \"createdAt\" timestamp NOT NULL DEFAULT now(),\n  \"userId\" text,\n  \"operazione\" text NOT NULL,\n  \"modello\" text NOT NULL,\n  \"esito\" text NOT NULL,\n  \"costoStimatoEuro\" double precision,\n  \"dettaglio\" text NOT NULL DEFAULT ''\n)",
+            "owner": "0007_registro_generazioni"
+          },
+          {
+            "parent": "A",
+            "file": "drizzle/0007_registro_generazioni.sql",
+            "line": 19,
+            "sql": "CREATE INDEX IF NOT EXISTS \"generazione_ai_created_idx\"\nON \"generazione_ai\" (\"createdAt\" DESC)",
+            "owner": "0007_registro_generazioni"
+          }
+        ]
       }
     ],
     "statements": [
@@ -1224,6 +1255,27 @@
         "line": 21,
         "sql": "CREATE INDEX IF NOT EXISTS \"product_event_entity_time_idx\" ON \"product_event\" USING btree (\"entityType\",\"entityId\",\"occurredAt\");",
         "owner": "0006_bumpy_speedball"
+      },
+      {
+        "parent": "A",
+        "file": "drizzle/0007_registro_generazioni.sql",
+        "line": 1,
+        "sql": "-- 0007 · voce 248 tranche 1 (v68) + voce 117/lettera 331 (v69)\n-- DDL verbatim da src/lib/server/admin-migrations.ts (gemella, PR #44).\n-- Tutte idempotenti: la colonna esiste gia nella baseline del 8/9 (no-op),\n-- la tabella e l'indice sono nuovi. Applicate dal migratore 194 col\n-- registro delle ricevute; il bootstrap admin resta congelato.\nALTER TABLE IF EXISTS \"project_share_link\" ADD COLUMN IF NOT EXISTS \"lastUsedAt\" timestamp",
+        "owner": "0007_registro_generazioni"
+      },
+      {
+        "parent": "A",
+        "file": "drizzle/0007_registro_generazioni.sql",
+        "line": 8,
+        "sql": "CREATE TABLE IF NOT EXISTS \"generazione_ai\" (\n  \"id\" text PRIMARY KEY,\n  \"createdAt\" timestamp NOT NULL DEFAULT now(),\n  \"userId\" text,\n  \"operazione\" text NOT NULL,\n  \"modello\" text NOT NULL,\n  \"esito\" text NOT NULL,\n  \"costoStimatoEuro\" double precision,\n  \"dettaglio\" text NOT NULL DEFAULT ''\n)",
+        "owner": "0007_registro_generazioni"
+      },
+      {
+        "parent": "A",
+        "file": "drizzle/0007_registro_generazioni.sql",
+        "line": 19,
+        "sql": "CREATE INDEX IF NOT EXISTS \"generazione_ai_created_idx\"\nON \"generazione_ai\" (\"createdAt\" DESC)",
+        "owner": "0007_registro_generazioni"
       },
       {
         "parent": "B",
@@ -3540,6 +3592,11 @@
       },
       {
         "schema": "public",
+        "name": "generazione_ai",
+        "parent": "A"
+      },
+      {
+        "schema": "public",
         "name": "abuse_review",
         "parent": "B"
       },
@@ -3836,11 +3893,6 @@
       {
         "schema": "public",
         "name": "font_pairing_db",
-        "parent": "B"
-      },
-      {
-        "schema": "public",
-        "name": "generazione_ai",
         "parent": "B"
       },
       {
@@ -7030,10 +7082,10 @@
         "default": null,
         "constraints": "double precision",
         "primary": false,
-        "parent": "B",
-        "file": "src/lib/server/admin-migrations.ts",
-        "line": 2790,
-        "owner": "v69"
+        "parent": "A",
+        "file": "drizzle/0007_registro_generazioni.sql",
+        "line": 15,
+        "owner": "0007_registro_generazioni"
       },
       {
         "schema": "public",
@@ -7045,10 +7097,10 @@
         "default": "now()",
         "constraints": "timestamp NOT NULL DEFAULT now ( )",
         "primary": false,
-        "parent": "B",
-        "file": "src/lib/server/admin-migrations.ts",
-        "line": 2785,
-        "owner": "v69"
+        "parent": "A",
+        "file": "drizzle/0007_registro_generazioni.sql",
+        "line": 10,
+        "owner": "0007_registro_generazioni"
       },
       {
         "schema": "public",
@@ -7060,10 +7112,10 @@
         "default": "''",
         "constraints": "text NOT NULL DEFAULT ''",
         "primary": false,
-        "parent": "B",
-        "file": "src/lib/server/admin-migrations.ts",
-        "line": 2791,
-        "owner": "v69"
+        "parent": "A",
+        "file": "drizzle/0007_registro_generazioni.sql",
+        "line": 16,
+        "owner": "0007_registro_generazioni"
       },
       {
         "schema": "public",
@@ -7075,10 +7127,10 @@
         "default": null,
         "constraints": "text NOT NULL",
         "primary": false,
-        "parent": "B",
-        "file": "src/lib/server/admin-migrations.ts",
-        "line": 2789,
-        "owner": "v69"
+        "parent": "A",
+        "file": "drizzle/0007_registro_generazioni.sql",
+        "line": 14,
+        "owner": "0007_registro_generazioni"
       },
       {
         "schema": "public",
@@ -7090,10 +7142,10 @@
         "default": null,
         "constraints": "text PRIMARY KEY",
         "primary": true,
-        "parent": "B",
-        "file": "src/lib/server/admin-migrations.ts",
-        "line": 2784,
-        "owner": "v69"
+        "parent": "A",
+        "file": "drizzle/0007_registro_generazioni.sql",
+        "line": 9,
+        "owner": "0007_registro_generazioni"
       },
       {
         "schema": "public",
@@ -7105,10 +7157,10 @@
         "default": null,
         "constraints": "text NOT NULL",
         "primary": false,
-        "parent": "B",
-        "file": "src/lib/server/admin-migrations.ts",
-        "line": 2788,
-        "owner": "v69"
+        "parent": "A",
+        "file": "drizzle/0007_registro_generazioni.sql",
+        "line": 13,
+        "owner": "0007_registro_generazioni"
       },
       {
         "schema": "public",
@@ -7120,10 +7172,10 @@
         "default": null,
         "constraints": "text NOT NULL",
         "primary": false,
-        "parent": "B",
-        "file": "src/lib/server/admin-migrations.ts",
-        "line": 2787,
-        "owner": "v69"
+        "parent": "A",
+        "file": "drizzle/0007_registro_generazioni.sql",
+        "line": 12,
+        "owner": "0007_registro_generazioni"
       },
       {
         "schema": "public",
@@ -7135,10 +7187,10 @@
         "default": null,
         "constraints": "text",
         "primary": false,
-        "parent": "B",
-        "file": "src/lib/server/admin-migrations.ts",
-        "line": 2786,
-        "owner": "v69"
+        "parent": "A",
+        "file": "drizzle/0007_registro_generazioni.sql",
+        "line": 11,
+        "owner": "0007_registro_generazioni"
       },
       {
         "schema": "public",
@@ -18841,6 +18893,126 @@
         "file": "drizzle/0006_bumpy_speedball.sql",
         "line": 17,
         "owner": "0006_bumpy_speedball"
+      },
+      {
+        "schema": "public",
+        "table": "generazione_ai",
+        "name": "id",
+        "type": "text",
+        "declaredType": "text",
+        "nullable": false,
+        "default": null,
+        "constraints": "text PRIMARY KEY",
+        "primary": true,
+        "parent": "A",
+        "file": "drizzle/0007_registro_generazioni.sql",
+        "line": 9,
+        "owner": "0007_registro_generazioni"
+      },
+      {
+        "schema": "public",
+        "table": "generazione_ai",
+        "name": "createdAt",
+        "type": "timestamp without time zone",
+        "declaredType": "timestamp",
+        "nullable": false,
+        "default": "now()",
+        "constraints": "timestamp NOT NULL DEFAULT now ( )",
+        "primary": false,
+        "parent": "A",
+        "file": "drizzle/0007_registro_generazioni.sql",
+        "line": 10,
+        "owner": "0007_registro_generazioni"
+      },
+      {
+        "schema": "public",
+        "table": "generazione_ai",
+        "name": "userId",
+        "type": "text",
+        "declaredType": "text",
+        "nullable": true,
+        "default": null,
+        "constraints": "text",
+        "primary": false,
+        "parent": "A",
+        "file": "drizzle/0007_registro_generazioni.sql",
+        "line": 11,
+        "owner": "0007_registro_generazioni"
+      },
+      {
+        "schema": "public",
+        "table": "generazione_ai",
+        "name": "operazione",
+        "type": "text",
+        "declaredType": "text",
+        "nullable": false,
+        "default": null,
+        "constraints": "text NOT NULL",
+        "primary": false,
+        "parent": "A",
+        "file": "drizzle/0007_registro_generazioni.sql",
+        "line": 12,
+        "owner": "0007_registro_generazioni"
+      },
+      {
+        "schema": "public",
+        "table": "generazione_ai",
+        "name": "modello",
+        "type": "text",
+        "declaredType": "text",
+        "nullable": false,
+        "default": null,
+        "constraints": "text NOT NULL",
+        "primary": false,
+        "parent": "A",
+        "file": "drizzle/0007_registro_generazioni.sql",
+        "line": 13,
+        "owner": "0007_registro_generazioni"
+      },
+      {
+        "schema": "public",
+        "table": "generazione_ai",
+        "name": "esito",
+        "type": "text",
+        "declaredType": "text",
+        "nullable": false,
+        "default": null,
+        "constraints": "text NOT NULL",
+        "primary": false,
+        "parent": "A",
+        "file": "drizzle/0007_registro_generazioni.sql",
+        "line": 14,
+        "owner": "0007_registro_generazioni"
+      },
+      {
+        "schema": "public",
+        "table": "generazione_ai",
+        "name": "costoStimatoEuro",
+        "type": "double precision",
+        "declaredType": "double precision",
+        "nullable": true,
+        "default": null,
+        "constraints": "double precision",
+        "primary": false,
+        "parent": "A",
+        "file": "drizzle/0007_registro_generazioni.sql",
+        "line": 15,
+        "owner": "0007_registro_generazioni"
+      },
+      {
+        "schema": "public",
+        "table": "generazione_ai",
+        "name": "dettaglio",
+        "type": "text",
+        "declaredType": "text",
+        "nullable": false,
+        "default": "''",
+        "constraints": "text NOT NULL DEFAULT ''",
+        "primary": false,
+        "parent": "A",
+        "file": "drizzle/0007_registro_generazioni.sql",
+        "line": 16,
+        "owner": "0007_registro_generazioni"
       },
       {
         "schema": "public",
@@ -37007,18 +37179,48 @@
             "default": null,
             "constraints": "double precision",
             "primary": false,
+            "parent": "A",
+            "file": "drizzle/0007_registro_generazioni.sql",
+            "line": 15,
+            "owner": "0007_registro_generazioni"
+          },
+          {
+            "schema": "public",
+            "table": "generazione_ai",
+            "name": "costoStimatoEuro",
+            "type": "double precision",
+            "declaredType": "double precision",
+            "nullable": true,
+            "default": null,
+            "constraints": "double precision",
+            "primary": false,
             "parent": "B",
             "file": "src/lib/server/admin-migrations.ts",
             "line": 2790,
             "owner": "v69"
           }
         ],
-        "multiple": false,
+        "multiple": true,
         "conflict": false
       },
       {
         "column": "public.generazione_ai.createdAt",
         "parents": [
+          {
+            "schema": "public",
+            "table": "generazione_ai",
+            "name": "createdAt",
+            "type": "timestamp without time zone",
+            "declaredType": "timestamp",
+            "nullable": false,
+            "default": "now()",
+            "constraints": "timestamp NOT NULL DEFAULT now ( )",
+            "primary": false,
+            "parent": "A",
+            "file": "drizzle/0007_registro_generazioni.sql",
+            "line": 10,
+            "owner": "0007_registro_generazioni"
+          },
           {
             "schema": "public",
             "table": "generazione_ai",
@@ -37035,12 +37237,27 @@
             "owner": "v69"
           }
         ],
-        "multiple": false,
+        "multiple": true,
         "conflict": false
       },
       {
         "column": "public.generazione_ai.dettaglio",
         "parents": [
+          {
+            "schema": "public",
+            "table": "generazione_ai",
+            "name": "dettaglio",
+            "type": "text",
+            "declaredType": "text",
+            "nullable": false,
+            "default": "''",
+            "constraints": "text NOT NULL DEFAULT ''",
+            "primary": false,
+            "parent": "A",
+            "file": "drizzle/0007_registro_generazioni.sql",
+            "line": 16,
+            "owner": "0007_registro_generazioni"
+          },
           {
             "schema": "public",
             "table": "generazione_ai",
@@ -37057,12 +37274,27 @@
             "owner": "v69"
           }
         ],
-        "multiple": false,
+        "multiple": true,
         "conflict": false
       },
       {
         "column": "public.generazione_ai.esito",
         "parents": [
+          {
+            "schema": "public",
+            "table": "generazione_ai",
+            "name": "esito",
+            "type": "text",
+            "declaredType": "text",
+            "nullable": false,
+            "default": null,
+            "constraints": "text NOT NULL",
+            "primary": false,
+            "parent": "A",
+            "file": "drizzle/0007_registro_generazioni.sql",
+            "line": 14,
+            "owner": "0007_registro_generazioni"
+          },
           {
             "schema": "public",
             "table": "generazione_ai",
@@ -37079,12 +37311,27 @@
             "owner": "v69"
           }
         ],
-        "multiple": false,
+        "multiple": true,
         "conflict": false
       },
       {
         "column": "public.generazione_ai.id",
         "parents": [
+          {
+            "schema": "public",
+            "table": "generazione_ai",
+            "name": "id",
+            "type": "text",
+            "declaredType": "text",
+            "nullable": false,
+            "default": null,
+            "constraints": "text PRIMARY KEY",
+            "primary": true,
+            "parent": "A",
+            "file": "drizzle/0007_registro_generazioni.sql",
+            "line": 9,
+            "owner": "0007_registro_generazioni"
+          },
           {
             "schema": "public",
             "table": "generazione_ai",
@@ -37101,12 +37348,27 @@
             "owner": "v69"
           }
         ],
-        "multiple": false,
+        "multiple": true,
         "conflict": false
       },
       {
         "column": "public.generazione_ai.modello",
         "parents": [
+          {
+            "schema": "public",
+            "table": "generazione_ai",
+            "name": "modello",
+            "type": "text",
+            "declaredType": "text",
+            "nullable": false,
+            "default": null,
+            "constraints": "text NOT NULL",
+            "primary": false,
+            "parent": "A",
+            "file": "drizzle/0007_registro_generazioni.sql",
+            "line": 13,
+            "owner": "0007_registro_generazioni"
+          },
           {
             "schema": "public",
             "table": "generazione_ai",
@@ -37123,12 +37385,27 @@
             "owner": "v69"
           }
         ],
-        "multiple": false,
+        "multiple": true,
         "conflict": false
       },
       {
         "column": "public.generazione_ai.operazione",
         "parents": [
+          {
+            "schema": "public",
+            "table": "generazione_ai",
+            "name": "operazione",
+            "type": "text",
+            "declaredType": "text",
+            "nullable": false,
+            "default": null,
+            "constraints": "text NOT NULL",
+            "primary": false,
+            "parent": "A",
+            "file": "drizzle/0007_registro_generazioni.sql",
+            "line": 12,
+            "owner": "0007_registro_generazioni"
+          },
           {
             "schema": "public",
             "table": "generazione_ai",
@@ -37145,12 +37422,27 @@
             "owner": "v69"
           }
         ],
-        "multiple": false,
+        "multiple": true,
         "conflict": false
       },
       {
         "column": "public.generazione_ai.userId",
         "parents": [
+          {
+            "schema": "public",
+            "table": "generazione_ai",
+            "name": "userId",
+            "type": "text",
+            "declaredType": "text",
+            "nullable": true,
+            "default": null,
+            "constraints": "text",
+            "primary": false,
+            "parent": "A",
+            "file": "drizzle/0007_registro_generazioni.sql",
+            "line": 11,
+            "owner": "0007_registro_generazioni"
+          },
           {
             "schema": "public",
             "table": "generazione_ai",
@@ -37167,7 +37459,7 @@
             "owner": "v69"
           }
         ],
-        "multiple": false,
+        "multiple": true,
         "conflict": false
       },
       {
@@ -60355,18 +60647,48 @@
           "default": null,
           "constraints": "double precision",
           "primary": false,
+          "parent": "A",
+          "file": "drizzle/0007_registro_generazioni.sql",
+          "line": 15,
+          "owner": "0007_registro_generazioni"
+        },
+        {
+          "schema": "public",
+          "table": "generazione_ai",
+          "name": "costoStimatoEuro",
+          "type": "double precision",
+          "declaredType": "double precision",
+          "nullable": true,
+          "default": null,
+          "constraints": "double precision",
+          "primary": false,
           "parent": "B",
           "file": "src/lib/server/admin-migrations.ts",
           "line": 2790,
           "owner": "v69"
         }
       ],
-      "multiple": false,
+      "multiple": true,
       "conflict": false
     },
     {
       "column": "public.generazione_ai.createdAt",
       "declarations": [
+        {
+          "schema": "public",
+          "table": "generazione_ai",
+          "name": "createdAt",
+          "type": "timestamp without time zone",
+          "declaredType": "timestamp",
+          "nullable": false,
+          "default": "now()",
+          "constraints": "timestamp NOT NULL DEFAULT now ( )",
+          "primary": false,
+          "parent": "A",
+          "file": "drizzle/0007_registro_generazioni.sql",
+          "line": 10,
+          "owner": "0007_registro_generazioni"
+        },
         {
           "schema": "public",
           "table": "generazione_ai",
@@ -60383,12 +60705,27 @@
           "owner": "v69"
         }
       ],
-      "multiple": false,
+      "multiple": true,
       "conflict": false
     },
     {
       "column": "public.generazione_ai.dettaglio",
       "declarations": [
+        {
+          "schema": "public",
+          "table": "generazione_ai",
+          "name": "dettaglio",
+          "type": "text",
+          "declaredType": "text",
+          "nullable": false,
+          "default": "''",
+          "constraints": "text NOT NULL DEFAULT ''",
+          "primary": false,
+          "parent": "A",
+          "file": "drizzle/0007_registro_generazioni.sql",
+          "line": 16,
+          "owner": "0007_registro_generazioni"
+        },
         {
           "schema": "public",
           "table": "generazione_ai",
@@ -60405,12 +60742,27 @@
           "owner": "v69"
         }
       ],
-      "multiple": false,
+      "multiple": true,
       "conflict": false
     },
     {
       "column": "public.generazione_ai.esito",
       "declarations": [
+        {
+          "schema": "public",
+          "table": "generazione_ai",
+          "name": "esito",
+          "type": "text",
+          "declaredType": "text",
+          "nullable": false,
+          "default": null,
+          "constraints": "text NOT NULL",
+          "primary": false,
+          "parent": "A",
+          "file": "drizzle/0007_registro_generazioni.sql",
+          "line": 14,
+          "owner": "0007_registro_generazioni"
+        },
         {
           "schema": "public",
           "table": "generazione_ai",
@@ -60427,12 +60779,27 @@
           "owner": "v69"
         }
       ],
-      "multiple": false,
+      "multiple": true,
       "conflict": false
     },
     {
       "column": "public.generazione_ai.id",
       "declarations": [
+        {
+          "schema": "public",
+          "table": "generazione_ai",
+          "name": "id",
+          "type": "text",
+          "declaredType": "text",
+          "nullable": false,
+          "default": null,
+          "constraints": "text PRIMARY KEY",
+          "primary": true,
+          "parent": "A",
+          "file": "drizzle/0007_registro_generazioni.sql",
+          "line": 9,
+          "owner": "0007_registro_generazioni"
+        },
         {
           "schema": "public",
           "table": "generazione_ai",
@@ -60449,12 +60816,27 @@
           "owner": "v69"
         }
       ],
-      "multiple": false,
+      "multiple": true,
       "conflict": false
     },
     {
       "column": "public.generazione_ai.modello",
       "declarations": [
+        {
+          "schema": "public",
+          "table": "generazione_ai",
+          "name": "modello",
+          "type": "text",
+          "declaredType": "text",
+          "nullable": false,
+          "default": null,
+          "constraints": "text NOT NULL",
+          "primary": false,
+          "parent": "A",
+          "file": "drizzle/0007_registro_generazioni.sql",
+          "line": 13,
+          "owner": "0007_registro_generazioni"
+        },
         {
           "schema": "public",
           "table": "generazione_ai",
@@ -60471,12 +60853,27 @@
           "owner": "v69"
         }
       ],
-      "multiple": false,
+      "multiple": true,
       "conflict": false
     },
     {
       "column": "public.generazione_ai.operazione",
       "declarations": [
+        {
+          "schema": "public",
+          "table": "generazione_ai",
+          "name": "operazione",
+          "type": "text",
+          "declaredType": "text",
+          "nullable": false,
+          "default": null,
+          "constraints": "text NOT NULL",
+          "primary": false,
+          "parent": "A",
+          "file": "drizzle/0007_registro_generazioni.sql",
+          "line": 12,
+          "owner": "0007_registro_generazioni"
+        },
         {
           "schema": "public",
           "table": "generazione_ai",
@@ -60493,12 +60890,27 @@
           "owner": "v69"
         }
       ],
-      "multiple": false,
+      "multiple": true,
       "conflict": false
     },
     {
       "column": "public.generazione_ai.userId",
       "declarations": [
+        {
+          "schema": "public",
+          "table": "generazione_ai",
+          "name": "userId",
+          "type": "text",
+          "declaredType": "text",
+          "nullable": true,
+          "default": null,
+          "constraints": "text",
+          "primary": false,
+          "parent": "A",
+          "file": "drizzle/0007_registro_generazioni.sql",
+          "line": 11,
+          "owner": "0007_registro_generazioni"
+        },
         {
           "schema": "public",
           "table": "generazione_ai",
@@ -60515,7 +60927,7 @@
           "owner": "v69"
         }
       ],
-      "multiple": false,
+      "multiple": true,
       "conflict": false
     },
     {
@@ -86858,6 +87270,39 @@
         ]
       },
       {
+        "parent": "A",
+        "sql": "-- 0007 · voce 248 tranche 1 (v68) + voce 117/lettera 331 (v69)\n-- DDL verbatim da src/lib/server/admin-migrations.ts (gemella, PR #44).\n-- Tutte idempotenti: la colonna esiste gia nella baseline del 8/9 (no-op),\n-- la tabella e l'indice sono nuovi. Applicate dal migratore 194 col\n-- registro delle ricevute; il bootstrap admin resta congelato.\nALTER TABLE IF EXISTS \"project_share_link\" ADD COLUMN IF NOT EXISTS \"lastUsedAt\" timestamp",
+        "ddl": true,
+        "source": [
+          {
+            "file": "drizzle/0007_registro_generazioni.sql",
+            "line": 1
+          }
+        ]
+      },
+      {
+        "parent": "A",
+        "sql": "CREATE TABLE IF NOT EXISTS \"generazione_ai\" (\n  \"id\" text PRIMARY KEY,\n  \"createdAt\" timestamp NOT NULL DEFAULT now(),\n  \"userId\" text,\n  \"operazione\" text NOT NULL,\n  \"modello\" text NOT NULL,\n  \"esito\" text NOT NULL,\n  \"costoStimatoEuro\" double precision,\n  \"dettaglio\" text NOT NULL DEFAULT ''\n)",
+        "ddl": true,
+        "source": [
+          {
+            "file": "drizzle/0007_registro_generazioni.sql",
+            "line": 8
+          }
+        ]
+      },
+      {
+        "parent": "A",
+        "sql": "CREATE INDEX IF NOT EXISTS \"generazione_ai_created_idx\"\nON \"generazione_ai\" (\"createdAt\" DESC)",
+        "ddl": true,
+        "source": [
+          {
+            "file": "drizzle/0007_registro_generazioni.sql",
+            "line": 19
+          }
+        ]
+      },
+      {
         "parent": "B",
         "sql": "\n    CREATE TABLE IF NOT EXISTS \"feedback\" (\n      \"id\" text PRIMARY KEY,\n      \"userId\" text,\n      \"email\" text,\n      \"message\" text NOT NULL,\n      \"page\" text,\n      \"createdAt\" timestamp NOT NULL DEFAULT now()\n    )\n  ",
         "ddl": true,
@@ -91247,6 +91692,11 @@
             },
             {
               "schema": "public",
+              "name": "generazione_ai",
+              "kind": "BASE TABLE"
+            },
+            {
+              "schema": "public",
               "name": "message",
               "kind": "BASE TABLE"
             },
@@ -92636,6 +93086,142 @@
             },
             {
               "schema": "public",
+              "table": "generazione_ai",
+              "name": "costoStimatoEuro",
+              "type": "double precision",
+              "udt": "float8",
+              "nullable": true,
+              "default": null,
+              "length": null,
+              "precision": 53,
+              "scale": null,
+              "datetimePrecision": null,
+              "identity": "NO",
+              "generated": "NEVER",
+              "expression": null,
+              "collation": null
+            },
+            {
+              "schema": "public",
+              "table": "generazione_ai",
+              "name": "createdAt",
+              "type": "timestamp without time zone",
+              "udt": "timestamp",
+              "nullable": false,
+              "default": "now()",
+              "length": null,
+              "precision": null,
+              "scale": null,
+              "datetimePrecision": 6,
+              "identity": "NO",
+              "generated": "NEVER",
+              "expression": null,
+              "collation": null
+            },
+            {
+              "schema": "public",
+              "table": "generazione_ai",
+              "name": "dettaglio",
+              "type": "text",
+              "udt": "text",
+              "nullable": false,
+              "default": "''::text",
+              "length": null,
+              "precision": null,
+              "scale": null,
+              "datetimePrecision": null,
+              "identity": "NO",
+              "generated": "NEVER",
+              "expression": null,
+              "collation": null
+            },
+            {
+              "schema": "public",
+              "table": "generazione_ai",
+              "name": "esito",
+              "type": "text",
+              "udt": "text",
+              "nullable": false,
+              "default": null,
+              "length": null,
+              "precision": null,
+              "scale": null,
+              "datetimePrecision": null,
+              "identity": "NO",
+              "generated": "NEVER",
+              "expression": null,
+              "collation": null
+            },
+            {
+              "schema": "public",
+              "table": "generazione_ai",
+              "name": "id",
+              "type": "text",
+              "udt": "text",
+              "nullable": false,
+              "default": null,
+              "length": null,
+              "precision": null,
+              "scale": null,
+              "datetimePrecision": null,
+              "identity": "NO",
+              "generated": "NEVER",
+              "expression": null,
+              "collation": null
+            },
+            {
+              "schema": "public",
+              "table": "generazione_ai",
+              "name": "modello",
+              "type": "text",
+              "udt": "text",
+              "nullable": false,
+              "default": null,
+              "length": null,
+              "precision": null,
+              "scale": null,
+              "datetimePrecision": null,
+              "identity": "NO",
+              "generated": "NEVER",
+              "expression": null,
+              "collation": null
+            },
+            {
+              "schema": "public",
+              "table": "generazione_ai",
+              "name": "operazione",
+              "type": "text",
+              "udt": "text",
+              "nullable": false,
+              "default": null,
+              "length": null,
+              "precision": null,
+              "scale": null,
+              "datetimePrecision": null,
+              "identity": "NO",
+              "generated": "NEVER",
+              "expression": null,
+              "collation": null
+            },
+            {
+              "schema": "public",
+              "table": "generazione_ai",
+              "name": "userId",
+              "type": "text",
+              "udt": "text",
+              "nullable": true,
+              "default": null,
+              "length": null,
+              "precision": null,
+              "scale": null,
+              "datetimePrecision": null,
+              "identity": "NO",
+              "generated": "NEVER",
+              "expression": null,
+              "collation": null
+            },
+            {
+              "schema": "public",
               "table": "message",
               "name": "createdAt",
               "type": "timestamp without time zone",
@@ -93768,6 +94354,23 @@
               "precision": null,
               "scale": null,
               "datetimePrecision": null,
+              "identity": "NO",
+              "generated": "NEVER",
+              "expression": null,
+              "collation": null
+            },
+            {
+              "schema": "public",
+              "table": "project_share_link",
+              "name": "lastUsedAt",
+              "type": "timestamp without time zone",
+              "udt": "timestamp",
+              "nullable": true,
+              "default": null,
+              "length": null,
+              "precision": null,
+              "scale": null,
+              "datetimePrecision": 6,
               "identity": "NO",
               "generated": "NEVER",
               "expression": null,
@@ -96094,6 +96697,76 @@
             },
             {
               "schema": "public",
+              "table": "generazione_ai",
+              "name": "generazione_ai_createdAt_not_null",
+              "kind": "n",
+              "definition": "NOT NULL \"createdAt\"",
+              "validated": true,
+              "deferrable": false,
+              "deferred": false
+            },
+            {
+              "schema": "public",
+              "table": "generazione_ai",
+              "name": "generazione_ai_dettaglio_not_null",
+              "kind": "n",
+              "definition": "NOT NULL dettaglio",
+              "validated": true,
+              "deferrable": false,
+              "deferred": false
+            },
+            {
+              "schema": "public",
+              "table": "generazione_ai",
+              "name": "generazione_ai_esito_not_null",
+              "kind": "n",
+              "definition": "NOT NULL esito",
+              "validated": true,
+              "deferrable": false,
+              "deferred": false
+            },
+            {
+              "schema": "public",
+              "table": "generazione_ai",
+              "name": "generazione_ai_id_not_null",
+              "kind": "n",
+              "definition": "NOT NULL id",
+              "validated": true,
+              "deferrable": false,
+              "deferred": false
+            },
+            {
+              "schema": "public",
+              "table": "generazione_ai",
+              "name": "generazione_ai_modello_not_null",
+              "kind": "n",
+              "definition": "NOT NULL modello",
+              "validated": true,
+              "deferrable": false,
+              "deferred": false
+            },
+            {
+              "schema": "public",
+              "table": "generazione_ai",
+              "name": "generazione_ai_operazione_not_null",
+              "kind": "n",
+              "definition": "NOT NULL operazione",
+              "validated": true,
+              "deferrable": false,
+              "deferred": false
+            },
+            {
+              "schema": "public",
+              "table": "generazione_ai",
+              "name": "generazione_ai_pkey",
+              "kind": "p",
+              "definition": "PRIMARY KEY (id)",
+              "validated": true,
+              "deferrable": false,
+              "deferred": false
+            },
+            {
+              "schema": "public",
               "table": "message",
               "name": "message_createdAt_not_null",
               "kind": "n",
@@ -97697,6 +98370,22 @@
               "table": "friendship",
               "name": "friendship_pkey",
               "definition": "CREATE UNIQUE INDEX friendship_pkey ON public.friendship USING btree (id)",
+              "valid": true,
+              "ready": true
+            },
+            {
+              "schema": "public",
+              "table": "generazione_ai",
+              "name": "generazione_ai_created_idx",
+              "definition": "CREATE INDEX generazione_ai_created_idx ON public.generazione_ai USING btree (\"createdAt\" DESC)",
+              "valid": true,
+              "ready": true
+            },
+            {
+              "schema": "public",
+              "table": "generazione_ai",
+              "name": "generazione_ai_pkey",
+              "definition": "CREATE UNIQUE INDEX generazione_ai_pkey ON public.generazione_ai USING btree (id)",
               "valid": true,
               "ready": true
             },
@@ -170535,12 +171224,12 @@
           "tables": {},
           "columns": {}
         },
-        "id": "5a685ec8-999b-4f8f-8f13-a4b291fb93a4",
+        "id": "6d884402-4c66-4cba-80b4-09553cf4ab1f",
         "prevId": "00000000-0000-0000-0000-000000000000"
       },
       "previous": {
-        "id": "94dcf579-e670-4e37-a940-eabcd5b21931",
-        "prevId": "1b9d4c97-5a8d-4c00-88d9-73f149667f0d",
+        "id": "1e0e99c0-0846-4a98-a14e-4251477282ed",
+        "prevId": "94dcf579-e670-4e37-a940-eabcd5b21931",
         "version": "7",
         "dialect": "postgresql",
         "tables": {

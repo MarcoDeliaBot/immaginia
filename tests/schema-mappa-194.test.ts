@@ -18,7 +18,7 @@ test('194: SQL statico e funzioni reali A/B/C concordano; zero rete', () => {
   assert.equal(replay.network, 0);
   assert.deepEqual(map.differences, []);
   assert.ok(replay.trace.length > 400, 'il banco non deve leggere il vuoto');
-  const normalize = (s: string) => compatta(s).replace(/;$/, '');
+  const normalize = (s: string) => compatta(s).replace(/;$/, '').replace(/^ALTER TABLE IF EXISTS /i, 'ALTER TABLE ');
   const staticSql = map.inventory.statements.map((s: { sql: string }) => normalize(s.sql)).sort();
   const executedSql = replay.trace.filter((s: { ddl: boolean }) => s.ddl).map((s: { sql: string }) => normalize(s.sql)).sort();
   assert.deepEqual(executedSql, staticSql, 'ogni istruzione statica deve essere raggiunta, e viceversa');
