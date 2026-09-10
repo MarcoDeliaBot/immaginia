@@ -199,4 +199,14 @@ export const enVideo = {
   "video.musicaLiberaErrore": "The search didn’t work. Try again.",
   "video.musicaLiberaAscolta": "Preview {title}",
   "video.musicaLiberaFonte": "Source",
+  "video.voce.action": "Read aloud",
+  "video.voce.generating": "Generating the voice…",
+  "video.voce.ok": "Voice added to the audio tracks",
+  "video.voce.troppoLungo": "The text is {n} characters: the maximum is 2,000.",
+  "video.voce.noText": "The text is empty: write something to read",
+  "video.voce.pro": "The voice-over requires the Pro plan.",
+  "video.voce.quota": "You've used up this month's AI quota.",
+  "video.voce.audioGrande": "The generated voice exceeds the maximum size.",
+  "video.voce.fallita": "Voice generation failed — try again.",
+  "video.voce.voice": "Voice"
 };

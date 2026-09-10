@@ -3210,4 +3210,14 @@ export const eu: Record<TranslationKey, string> = {
   "workflow.draftSaveFailed": "The project could not be saved to your account. The browser copy is still available; retry or download it.",
   "workflow.draftSaving": "Saving your project…",
   "account.pianoAssegnato": "Zure plana Immaginiak esleitu du: ez dago fakturarik ikusteko. Aldatzeko, idatzi laguntzari.",
+  "video.voce.action": "Goraientzatu",
+  "video.voce.generating": "Ahotsa sortzen…",
+  "video.voce.ok": "Ahotsa audio-pistetara gehitu da",
+  "video.voce.troppoLungo": "Testuak {n} karaktere ditu: gehienez 2.000.",
+  "video.voce.noText": "Testua hutsik dago: idatzi irakurtzeko zerbait",
+  "video.voce.pro": "Ahotsa Pro plana behar du.",
+  "video.voce.quota": "Hilabete honetako AI kuota agortu duzu.",
+  "video.voce.audioGrande": "Sortutako ahotsak gehienezko tamaina gainditzen du.",
+  "video.voce.fallita": "Ahotsa sortzeak huts egin du — saiatu berriro.",
+  "video.voce.voice": "Ahotsa"
 };

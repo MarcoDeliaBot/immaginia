@@ -3210,4 +3210,14 @@ export const cs: Record<TranslationKey, string> = {
   "workflow.draftSaveFailed": "The project could not be saved to your account. The browser copy is still available; retry or download it.",
   "workflow.draftSaving": "Saving your project…",
   "account.pianoAssegnato": "Tvůj tarif přidělila Immaginia: účt není co zobrazit. Pro změnu napiš podpoře.",
+  "video.voce.action": "Přečíst nahlas",
+  "video.voce.generating": "Generuji hlas…",
+  "video.voce.ok": "Hlas přidán do zvukových stop",
+  "video.voce.troppoLungo": "Text má {n} znaků: maximum je 2 000.",
+  "video.voce.noText": "Text je prázdný: napiš, co má být přečteno",
+  "video.voce.pro": "Komentář vyžaduje plán Pro.",
+  "video.voce.quota": "Vyčerpal jsi měsíční kvótu AI.",
+  "video.voce.audioGrande": "Vygenerovaný hlas překračuje maximální velikost.",
+  "video.voce.fallita": "Generování hlasu se nezdařilo — zkus to znovu.",
+  "video.voce.voice": "Hlas"
 };

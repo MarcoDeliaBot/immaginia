@@ -3217,4 +3217,14 @@ export const ja: Record<TranslationKey, string> = {
   "workflow.draftSaveFailed": "The project could not be saved to your account. The browser copy is still available; retry or download it.",
   "workflow.draftSaving": "Saving your project…",
   "account.pianoAssegnato": "あなたのプランはImmaginiaによって割り当てられています：請求書はありません。変更するにはサポートにご連絡ください。",
+  "video.voce.action": "音声で読み上げ",
+  "video.voce.generating": "シート上のフリーハンドのスケッチを、AI が生成したイラストに変えます",
+  "video.voce.ok": "音声が音声トラックに追加されました",
+  "video.voce.troppoLungo": "テキストは {n} 文字です。上限は 2,000 文字です。",
+  "video.voce.noText": "テキストが空です。読み上げる内容を書いてください",
+  "video.voce.pro": "ナレーションには Pro プランが必要です。",
+  "video.voce.quota": "今月の AI クォータを使い切りました。",
+  "video.voce.audioGrande": "生成された音声が最大サイズを超えています。",
+  "video.voce.fallita": "音声の生成に失敗しました。もう一度お試しください。",
+  "video.voce.voice": "音声"
 };

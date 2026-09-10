@@ -3210,4 +3210,14 @@ export const hr: Record<TranslationKey, string> = {
   "workflow.draftSaveFailed": "The project could not be saved to your account. The browser copy is still available; retry or download it.",
   "workflow.draftSaving": "Saving your project…",
   "account.pianoAssegnato": "Tvoj plan dodijelila je Immaginia: nema računa za pregled. Za promjenu piši podršci.",
+  "video.voce.action": "Čitaj naglas",
+  "video.voce.generating": "Generiram glas…",
+  "video.voce.ok": "Glas je dodan audio trakama",
+  "video.voce.troppoLungo": "Tekst ima {n} znakova: maksimum je 2.000.",
+  "video.voce.noText": "Tekst je prazan: napiši nešto za čitanje",
+  "video.voce.pro": "Naracija zahtijeva plan Pro.",
+  "video.voce.quota": "Iscrpio si mjesečnu kvotu za AI.",
+  "video.voce.audioGrande": "Generirani glas prelazi maksimalnu veličinu.",
+  "video.voce.fallita": "Generiranje glasa nije uspjelo — pokušaj ponovno.",
+  "video.voce.voice": "Glas"
 };

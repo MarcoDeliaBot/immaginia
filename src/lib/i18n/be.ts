@@ -3210,4 +3210,14 @@ export const be: Record<TranslationKey, string> = {
   "workflow.draftSaveFailed": "The project could not be saved to your account. The browser copy is still available; retry or download it.",
   "workflow.draftSaving": "Saving your project…",
   "account.pianoAssegnato": "Твой тарыф прызначаны Immaginia: рахунку для прагляду няма. Каб змяніць, напішы ў падтрымку.",
+  "video.voce.action": "Азвучыць тэкст",
+  "video.voce.generating": "Генерую голас…",
+  "video.voce.ok": "Голас дададзены да аўдыядарожак",
+  "video.voce.troppoLungo": "У тэксце {n} сімвалаў: максімум 2 000.",
+  "video.voce.noText": "Тэкст пусты: напішыце, што прачытаць",
+  "video.voce.pro": "Агучка патрабуе план Pro.",
+  "video.voce.quota": "Квота ІІ на месяц скончылася.",
+  "video.voce.audioGrande": "Створаны голас перавышае максімальны памер.",
+  "video.voce.fallita": "Не ўдалося стварыць голас — паспрабуйце зноў.",
+  "video.voce.voice": "Голас"
 };

@@ -3207,4 +3207,14 @@ export const sq: Record<TranslationKey, string> = {
   "workflow.draftSaveFailed": "The project could not be saved to your account. The browser copy is still available; retry or download it.",
   "workflow.draftSaving": "Saving your project…",
   "account.pianoAssegnato": "Paketin tënde e ka caktuar Immaginia: nuk ka faturë për të parë. Për ta ndryshuar, shkruaj mbështetjes.",
+  "video.voce.action": "Lexo me zë",
+  "video.voce.generating": "Po e krijoj zë…",
+  "video.voce.ok": "Zëri u shtua në pistat audio",
+  "video.voce.troppoLungo": "Teksti ka {n} shkronja: maksimumi është 2.000.",
+  "video.voce.noText": "Teksti është bosh: shkruaj diçka për të lexuar",
+  "video.voce.pro": "Zëri kërkon planin Pro.",
+  "video.voce.quota": "E ke exhaustuar kotën mujore të AI.",
+  "video.voce.audioGrande": "Zëri i krijuar kapërcen madhësinë maksimale.",
+  "video.voce.fallita": "Krijimi i zërit dështoi — provo përsëri.",
+  "video.voce.voice": "Zë"
 };

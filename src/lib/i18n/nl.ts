@@ -3210,4 +3210,14 @@ export const nl: Record<TranslationKey, string> = {
   "workflow.draftSaveFailed": "Het project kon niet in je account worden opgeslagen. De browserkopie blijft beschikbaar. Probeer opnieuw of download hem.",
   "workflow.draftSaving": "Project opslaan…",
   "account.pianoAssegnato": "Je abonnement is door Immaginia toegewezen: er is geen factuur te zien. Neem contact op met de support om het te wijzigen.",
+  "video.voce.action": "Voorlezen",
+  "video.voce.generating": "De stem wordt gegenereerd…",
+  "video.voce.ok": "Stem toegevoegd aan de audiosporen",
+  "video.voce.troppoLungo": "De tekst is {n} tekens: het maximum is 2.000.",
+  "video.voce.noText": "De tekst is leeg: schrijf iets om voor te lezen",
+  "video.voce.pro": "De voice-over vereist het Pro-plan.",
+  "video.voce.quota": "Je maandelijkse AI-quota is opgebruikt.",
+  "video.voce.audioGrande": "De gegenereerde stem overschrijdt de maximale grootte.",
+  "video.voce.fallita": "Stem genereren mislukt — probeer opnieuw.",
+  "video.voce.voice": "Stem"
 };

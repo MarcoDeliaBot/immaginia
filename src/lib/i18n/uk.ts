@@ -3210,4 +3210,14 @@ export const uk: Record<TranslationKey, string> = {
   "workflow.draftSaveFailed": "The project could not be saved to your account. The browser copy is still available; retry or download it.",
   "workflow.draftSaving": "Saving your project…",
   "account.pianoAssegnato": "Твій тариф призначено Immaginia: рахунку для перегляду немає. Щоб змінити його, напиши в підтримку.",
+  "video.voce.action": "Прочитати вголос",
+  "video.voce.generating": "Генерую голос…",
+  "video.voce.ok": "Голос додано до аудіо доріжок",
+  "video.voce.troppoLungo": "У тексті {n} символів: максимум 2 000.",
+  "video.voce.noText": "Текст порожній: напиши, що прочитати",
+  "video.voce.pro": "Озвучка вимагає плану Pro.",
+  "video.voce.quota": "Вичерпано місячну квоту ШІ.",
+  "video.voce.audioGrande": "Створений голос перевищує максимальний розмір.",
+  "video.voce.fallita": "Не вдалося створити голос — спробуйте ще раз.",
+  "video.voce.voice": "Голос"
 };

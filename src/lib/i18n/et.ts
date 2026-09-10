@@ -3210,4 +3210,14 @@ export const et: Record<TranslationKey, string> = {
   "workflow.draftSaveFailed": "The project could not be saved to your account. The browser copy is still available; retry or download it.",
   "workflow.draftSaving": "Saving your project…",
   "account.pianoAssegnato": "Sinu plaani määras Immaginia: arvet pole näha. Selle muutmiseks kirjuta toeles.",
+  "video.voce.action": "Loe ette",
+  "video.voce.generating": "Loon häält…",
+  "video.voce.ok": "Hääl lisati heliribadele",
+  "video.voce.troppoLungo": "Tekstis on {n} tähemärki: maksimum on 2 000.",
+  "video.voce.noText": "Tekst on tühi: kirjuta midagi ettelugemiseks",
+  "video.voce.pro": "Häälitsemine nõuab Pro plaani.",
+  "video.voce.quota": "Selle kuu AI kvoot on otsas.",
+  "video.voce.audioGrande": "Loodud hääl ületab maksimaalse suuruse.",
+  "video.voce.fallita": "Häält ei õnnestunud luua — proovi uuesti.",
+  "video.voce.voice": "Hääl"
 };

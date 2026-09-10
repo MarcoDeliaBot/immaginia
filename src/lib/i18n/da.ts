@@ -3210,4 +3210,14 @@ export const da: Record<TranslationKey, string> = {
   "workflow.draftSaveFailed": "The project could not be saved to your account. The browser copy is still available; retry or download it.",
   "workflow.draftSaving": "Saving your project…",
   "account.pianoAssegnato": "Din plan er tildelt af Immaginia: der er ingen faktura at se. For at ændre den, skriv til supporten.",
+  "video.voce.action": "Læs højt",
+  "video.voce.generating": "Genererer stemmen…",
+  "video.voce.ok": "Stemme tilføjet lydsporene",
+  "video.voce.troppoLungo": "Teksten er {n} tegn: maksimum er 2.000.",
+  "video.voce.noText": "Teksten er tom: skriv noget, der skal læses op",
+  "video.voce.pro": "Indtalingen kræver Pro-planen.",
+  "video.voce.quota": "Du har brugt månedens AI-kvota.",
+  "video.voce.audioGrande": "Den genererede stemme overstiger den maksimale størrelse.",
+  "video.voce.fallita": "Stemmegenerering mislykkedes — prøv igen.",
+  "video.voce.voice": "Stemme"
 };

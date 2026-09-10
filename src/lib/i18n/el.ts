@@ -3210,4 +3210,14 @@ export const el: Record<TranslationKey, string> = {
   "workflow.draftSaveFailed": "The project could not be saved to your account. The browser copy is still available; retry or download it.",
   "workflow.draftSaving": "Saving your project…",
   "account.pianoAssegnato": "Το πλάνο σου ανατέθηκε από την Immaginia: δεν υπάρχει τιμολόγιο προς προβολή. Για αλλαγή, γράψε στην υποστήριξη.",
+  "video.voce.action": "Ανάγνωση δυνατά",
+  "video.voce.generating": "Δημιουργώ τη φωνή…",
+  "video.voce.ok": "Η φωνή προστέθηκε στα ηχητικά κομμάτια",
+  "video.voce.troppoLungo": "Το κείμενο έχει {n} χαρακτήρες: το μέγιστο είναι 2.000.",
+  "video.voce.noText": "Το κείμενο είναι κενό: γράψε κάτι προς ανάγνωση",
+  "video.voce.pro": "Η αφήγηση απαιτεί το πλάνο Pro.",
+  "video.voce.quota": "Έχεις εξαντλήσει την μηνιαία ποσότητα AI.",
+  "video.voce.audioGrande": "Η φωνή υπερβαίνει το μέγιστο μέγεθος.",
+  "video.voce.fallita": "Η δημιουργία φωνής απέτυχε — δοκίμασε ξανά.",
+  "video.voce.voice": "Φωνή"
 };

@@ -3217,4 +3217,14 @@ export const ar: Record<TranslationKey, string> = {
   "workflow.draftSaveFailed": "The project could not be saved to your account. The browser copy is still available; retry or download it.",
   "workflow.draftSaving": "Saving your project…",
   "account.pianoAssegnato": "تم تعيين خطتك من قبل Immaginia: لا توجد فاتورة لعرضها. لتغييرها، راسل الدعم.",
+  "video.voce.action": "قراءة النص بصوت عال",
+  "video.voce.generating": "جارٍ توليد الصوت…",
+  "video.voce.ok": "تمت إضافة الصوت إلى المسارات الصوتية",
+  "video.voce.troppoLungo": "النص يحتوي على {n} حرفًا: الحد الأقصى 2,000.",
+  "video.voce.noText": "النص فارغ: اكتب شيئًا لقراءته",
+  "video.voce.pro": "التعليق الصوتي يتطلب خطة Pro.",
+  "video.voce.quota": "لقد استهلكت حصة الذكاء الاصطناعي لهذا الشهر.",
+  "video.voce.audioGrande": "الصوت المولد يتجاوز الحد الأقصى للحجم.",
+  "video.voce.fallita": "فشل توليد الصوت — حاول مجددًا.",
+  "video.voce.voice": "الصوت"
 };

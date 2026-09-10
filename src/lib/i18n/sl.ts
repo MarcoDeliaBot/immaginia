@@ -3210,4 +3210,14 @@ export const sl: Record<TranslationKey, string> = {
   "workflow.draftSaveFailed": "The project could not be saved to your account. The browser copy is still available; retry or download it.",
   "workflow.draftSaving": "Saving your project…",
   "account.pianoAssegnato": "Tvoj paket je dodelil Immaginia: ni računa za ogled. Za spremembo piši podpori.",
+  "video.voce.action": "Beri na glas",
+  "video.voce.generating": "Ustvarjam glas…",
+  "video.voce.ok": "Glas dodan zvočnim sledem",
+  "video.voce.troppoLungo": "Besedilo ima {n} znakov: največ je 2.000.",
+  "video.voce.noText": "Besedilo je prazno: napiši, kaj naj bo prebrano",
+  "video.voce.pro": "Glasovanje zahteva paket Pro.",
+  "video.voce.quota": "Izčrpal si mesečno kvoto UI.",
+  "video.voce.audioGrande": "Ustvarjeni glas presega največjo velikost.",
+  "video.voce.fallita": "Ustvarjanje glasu ni uspelo — poskusi znova.",
+  "video.voce.voice": "Glas"
 };

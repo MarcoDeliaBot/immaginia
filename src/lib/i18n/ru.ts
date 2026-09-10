@@ -3207,4 +3207,14 @@ export const ru: Record<TranslationKey, string> = {
   "workflow.draftSaveFailed": "The project could not be saved to your account. The browser copy is still available; retry or download it.",
   "workflow.draftSaving": "Saving your project…",
   "account.pianoAssegnato": "Твой тариф назначен Immaginia: счёта для просмотра нет. Чтобы изменить его, напиши в поддержку.",
+  "video.voce.action": "Прочитать вслух",
+  "video.voce.generating": "Генерирую голос…",
+  "video.voce.ok": "Голос добавлен в аудиодорожки",
+  "video.voce.troppoLungo": "В тексте {n} символов: максимум 2 000.",
+  "video.voce.noText": "Текст пуст: напишите, что прочитать",
+  "video.voce.pro": "Озвучка требует план Pro.",
+  "video.voce.quota": "Квота ИИ на месяц исчерпана.",
+  "video.voce.audioGrande": "Сгенерированный голос превышает максимальный размер.",
+  "video.voce.fallita": "Не удалось создать голос — попробуйте снова.",
+  "video.voce.voice": "Голос"
 };

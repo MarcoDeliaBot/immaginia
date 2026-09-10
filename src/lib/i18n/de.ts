@@ -3210,4 +3210,14 @@ export const de: Record<TranslationKey, string> = {
   "workflow.draftSaveFailed": "Das Projekt konnte nicht im Konto gespeichert werden. Die Browserkopie bleibt verfügbar. Versuche es erneut oder lade sie herunter.",
   "workflow.draftSaving": "Projekt wird gespeichert…",
   "account.pianoAssegnato": "Dein Tarif wurde von Immaginia zugewiesen: Es gibt keine Rechnung zu sehen. Zum Ändern schreib dem Support.",
+  "video.voce.action": "Vorlesen",
+  "video.voce.generating": "Die Stimme wird generiert…",
+  "video.voce.ok": "Stimme zu den Audiospuren hinzugefügt",
+  "video.voce.troppoLungo": "Der Text hat {n} Zeichen: maximal sind 2.000.",
+  "video.voce.noText": "Der Text ist leer: schreibe etwas zum Vorlesen",
+  "video.voce.pro": "Die Sprachausgabe erfordert den Pro-Plan.",
+  "video.voce.quota": "Dein KI-Kontingent des Monats ist aufgebraucht.",
+  "video.voce.audioGrande": "Die generierte Stimme übersteigt die maximale Größe.",
+  "video.voce.fallita": "Stimmengenerierung fehlgeschlagen — nochmal versuchen.",
+  "video.voce.voice": "Stimme"
 };

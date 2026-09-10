@@ -3210,4 +3210,14 @@ export const fi: Record<TranslationKey, string> = {
   "workflow.draftSaveFailed": "The project could not be saved to your account. The browser copy is still available; retry or download it.",
   "workflow.draftSaving": "Saving your project…",
   "account.pianoAssegnato": "Immaginia on antanut sinulle tilauksen: laskua ei ole katsottavana. Muuta se kirjoittamalla tukeen.",
+  "video.voce.action": "Lue ääneen",
+  "video.voce.generating": "Luon ääntä…",
+  "video.voce.ok": "Ääni lisätty ääniraitoihin",
+  "video.voce.troppoLungo": "Tekstissä on {n} merkkiä: enimmäismäärä on 2 000.",
+  "video.voce.noText": "Teksti on tyhjä: kirjoita luettavaa",
+  "video.voce.pro": "Puheen kanssa tarvitaan Pro-ohjelma.",
+  "video.voce.quota": "Kuukauden tekoälykiintiö on käytetty.",
+  "video.voce.audioGrande": "Luotu ääni ylittää enimmäiskoon.",
+  "video.voce.fallita": "Äänen luonti epäonnistui — yritä uudelleen.",
+  "video.voce.voice": "Ääni"
 };
