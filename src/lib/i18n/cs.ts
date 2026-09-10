@@ -2311,6 +2311,8 @@ export const cs: Record<TranslationKey, string> = {
   "elab.estrai": "Odděluji výřez do vlastní vrstvy…",
   "elab.livelli": "Odděluji vrstvy…",
   "elab.ingrandisci": "Zvětšuji obrázek…",
+  "ingrandisci.pro": "Zvětšeno pomocí Real-ESRGAN (Pro)",
+  "ingrandisci.riplego": "Služba zvětšování není dostupná: místní zvětšení",
   "elab.anima": "Stavím animaci…",
   "dash.trash.fra": "Smaže se za {n} dní",
   "dash.trash.domani": "Smaže se zítra",

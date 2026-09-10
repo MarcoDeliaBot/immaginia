@@ -2311,6 +2311,8 @@ export const el: Record<TranslationKey, string> = {
   "elab.estrai": "Ξεκολλάω το κομμάτι σε δικό του επίπεδο…",
   "elab.livelli": "Χωρίζω τα επίπεδα…",
   "elab.ingrandisci": "Μεγεθύνω την εικόνα…",
+  "ingrandisci.pro": "Μεγεθύνθηκε με Real-ESRGAN (Pro)",
+  "ingrandisci.riplego": "Η υπηρεσία μεγέθυνσης δεν είναι διαθέσιμη: τοπική μεγέθυνση",
   "elab.anima": "Χτίζω την κίνηση…",
   "dash.trash.fra": "Σβήνεται σε {n} ημέρες",
   "dash.trash.domani": "Σβήνεται αύριο",

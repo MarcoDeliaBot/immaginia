@@ -46,6 +46,8 @@ export const OPERAZIONI_CARE = [
   "trascrivi-audio",
   "outpaint", // 119: FLUX Fill, crediti fal.ai veri — quota collegata
   "segmenta", // 119: SAM 2, crediti fal.ai veri — quota collegata
+  "ingrandisci", // 147: Real-ESRGAN via fal-ai/esrgan — crediti veri
+  "voce", // 149: Kokoro italiano via fal — crediti veri
   "vettoriale", // 60: Recraft v3 vector_illustration, 0,08 $/immagine — crediti fal.ai veri
   "schizzo", // 295: sketch-to-image, modello NON ANCora scelto (Parte A: chiamata stubbata)
 ] as const;

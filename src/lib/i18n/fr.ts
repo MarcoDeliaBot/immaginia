@@ -2308,6 +2308,8 @@ export const fr: Record<TranslationKey, string> = {
   "elab.estrai": "Extraction dans son propre calque…",
   "elab.livelli": "Séparation des calques…",
   "elab.ingrandisci": "Agrandissement de l'image…",
+  "ingrandisci.pro": "Agrandi avec Real-ESRGAN (Pro)",
+  "ingrandisci.riplego": "Service d'agrandissement indisponible : agrandissement local",
   "elab.anima": "Création de l'animation…",
   "dash.trash.fra": "Supprimé dans {n} jours",
   "dash.trash.domani": "Supprimé demain",

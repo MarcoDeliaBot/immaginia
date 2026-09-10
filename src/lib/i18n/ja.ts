@@ -492,6 +492,8 @@ export const ja: Record<TranslationKey, string> = {
   "elab.estrai": "専用のレイヤーに切り出しています…",
   "elab.livelli": "レイヤーを分離しています…",
   "elab.ingrandisci": "画像を拡大しています…",
+  "ingrandisci.pro": "Real-ESRGANで拡大しました（Pro）",
+  "ingrandisci.riplego": "拡大サービスが利用できないため、ローカル拡大を使います",
   "elab.anima": "アニメーションを作成しています…",
   "toast.errorRetry": "問題が発生しました。もう一度お試しください。",
   "dash.home": "ホーム",

@@ -2311,6 +2311,8 @@ export const it: Record<TranslationKey, string> = {
   "elab.estrai": "Sto staccando il ritaglio in un livello suo…",
   "elab.livelli": "Sto separando i livelli…",
   "elab.ingrandisci": "Sto ingrandendo l'immagine…",
+  "ingrandisci.pro": "Ingrandito con Real-ESRGAN (Pro)",
+  "ingrandisci.riplego": "Servizio di ingrandimento non disponibile: ingrandimento locale",
   "elab.anima": "Sto costruendo l'animazione…",
   "dash.trash.fra": "Si cancella fra {n} giorni",
   "dash.trash.domani": "Si cancella domani",

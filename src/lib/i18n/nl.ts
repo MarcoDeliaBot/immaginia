@@ -2311,6 +2311,8 @@ export const nl: Record<TranslationKey, string> = {
   "elab.estrai": "Wordt losgemaakt als eigen laag…",
   "elab.livelli": "Lagen worden gescheiden…",
   "elab.ingrandisci": "Afbeelding wordt vergroot…",
+  "ingrandisci.pro": "Vergroot met Real-ESRGAN (Pro)",
+  "ingrandisci.riplego": "Upscaleservice niet beschikbaar: lokale vergroting",
   "elab.anima": "Animatie wordt gemaakt…",
   "dash.trash.fra": "Wordt over {n} dagen verwijderd",
   "dash.trash.domani": "Wordt morgen verwijderd",

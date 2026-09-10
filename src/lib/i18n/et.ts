@@ -2311,6 +2311,8 @@ export const et: Record<TranslationKey, string> = {
   "elab.estrai": "Eraldan väljalõike omaette kihiks…",
   "elab.livelli": "Eraldan kihte…",
   "elab.ingrandisci": "Suurendan pilti…",
+  "ingrandisci.pro": "Suurendatud Real-ESRGANiga (Pro)",
+  "ingrandisci.riplego": "Suurendusteenus ei ole saadaval: kohalik suurendus",
   "elab.anima": "Ehitan animatsiooni…",
   "dash.trash.fra": "Kustub {n} päeva pärast",
   "dash.trash.domani": "Kustub homme",

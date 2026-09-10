@@ -2311,6 +2311,8 @@ export const de: Record<TranslationKey, string> = {
   "elab.estrai": "Wird in eine eigene Ebene gelöst…",
   "elab.livelli": "Ebenen werden getrennt…",
   "elab.ingrandisci": "Bild wird vergrößert…",
+  "ingrandisci.pro": "Mit Real-ESRGAN vergrößert (Pro)",
+  "ingrandisci.riplego": "Vergrößerungsdienst nicht verfügbar: lokale Vergrößerung",
   "elab.anima": "Animation wird erstellt…",
   "dash.trash.fra": "Wird in {n} Tagen gelöscht",
   "dash.trash.domani": "Wird morgen gelöscht",

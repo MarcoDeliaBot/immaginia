@@ -2311,6 +2311,8 @@ export const fi: Record<TranslationKey, string> = {
   "elab.estrai": "Irrotan leikkeen omaksi tasokseen…",
   "elab.livelli": "Erottelen tasoja…",
   "elab.ingrandisci": "Suurennan kuvaa…",
+  "ingrandisci.pro": "Suurennettu Real-ESRGANilla (Pro)",
+  "ingrandisci.riplego": "Suurennuspalvelu ei ole käytettävissä: paikallinen suurennus",
   "elab.anima": "Rakennan animaatiota…",
   "dash.trash.fra": "Poistuu {n} päivän kuluttua",
   "dash.trash.domani": "Poistuu huomenna",

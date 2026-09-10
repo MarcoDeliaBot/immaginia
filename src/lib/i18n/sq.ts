@@ -2308,6 +2308,8 @@ export const sq: Record<TranslationKey, string> = {
   "elab.estrai": "Po e shkëpus prerjen në një shtresë të vetën…",
   "elab.livelli": "Po i ndaj shtresat…",
   "elab.ingrandisci": "Po e zmadhoj imazhin…",
+  "ingrandisci.pro": "Zmadhuar me Real-ESRGAN (Pro)",
+  "ingrandisci.riplego": "Shërbimi i zmadhimit nuk është i disponueshëm: zmadhim lokal",
   "elab.anima": "Po ndërtoj animacionin…",
   "dash.trash.fra": "Fshihet pas {n} ditësh",
   "dash.trash.domani": "Fshihet nesër",

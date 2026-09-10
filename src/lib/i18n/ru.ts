@@ -2308,6 +2308,8 @@ export const ru: Record<TranslationKey, string> = {
   "elab.estrai": "Отделяю вырезку в отдельный слой…",
   "elab.livelli": "Разделяю слои…",
   "elab.ingrandisci": "Увеличиваю изображение…",
+  "ingrandisci.pro": "Увеличено с Real-ESRGAN (Pro)",
+  "ingrandisci.riplego": "Сервис увеличения недоступен: локальное увеличение",
   "elab.anima": "Собираю анимацию…",
   "dash.trash.fra": "Удалится через {n} дней",
   "dash.trash.domani": "Удалится завтра",

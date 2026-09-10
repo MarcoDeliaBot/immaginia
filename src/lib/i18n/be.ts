@@ -2311,6 +2311,8 @@ export const be: Record<TranslationKey, string> = {
   "elab.estrai": "Аддзяляю выразку ў асобны слой…",
   "elab.livelli": "Раздзяляю слаі…",
   "elab.ingrandisci": "Павялічваю выяву…",
+  "ingrandisci.pro": "Павялічана з Real-ESRGAN (Pro)",
+  "ingrandisci.riplego": "Сэрвіс павелічэння недаступны: лакальнае павелічэнне",
   "elab.anima": "Будую анімацыю…",
   "dash.trash.fra": "Знікне праз {n} дзён",
   "dash.trash.domani": "Знікне заўтра",

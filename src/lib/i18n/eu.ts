@@ -2311,6 +2311,8 @@ export const eu: Record<TranslationKey, string> = {
   "elab.estrai": "Ebakina bere geruzara bereizten…",
   "elab.livelli": "Geruzak bereizten…",
   "elab.ingrandisci": "Irudia handitzen…",
+  "ingrandisci.pro": "Real-ESRGANekin handitua (Pro)",
+  "ingrandisci.riplego": "Handitze zerbitzua ez dago erabilgarri: handitze lokala",
   "elab.anima": "Animazioa eraikitzen…",
   "dash.trash.fra": "{n} egun barru ezabatuko da",
   "dash.trash.domani": "Bihar ezabatuko da",

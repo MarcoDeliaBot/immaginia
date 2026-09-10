@@ -2311,6 +2311,8 @@ export const lv: Record<TranslationKey, string> = {
   "elab.estrai": "Atdalu izgriezumu savā slānī…",
   "elab.livelli": "Atdalu slāņus…",
   "elab.ingrandisci": "Palielinu attēlu…",
+  "ingrandisci.pro": "Palielināts ar Real-ESRGAN (Pro)",
+  "ingrandisci.riplego": "Palielināšanas pakalpojums nav pieejams: lokāla palielināšana",
   "elab.anima": "Būvēju animāciju…",
   "dash.trash.fra": "Dzēšas pēc {n} dienām",
   "dash.trash.domani": "Dzēšas rīt",

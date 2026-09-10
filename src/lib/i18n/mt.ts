@@ -2311,6 +2311,8 @@ export const mt: Record<TranslationKey, string> = {
   "elab.estrai": "Qed nifred il-qtugħ f'saff tiegħu…",
   "elab.livelli": "Qed nifred is-saffi…",
   "elab.ingrandisci": "Qed inkabbar l-istampa…",
+  "ingrandisci.pro": "Tkabbret bi Real-ESRGAN (Pro)",
+  "ingrandisci.riplego": "Is-servizz ta' tkabbir mhux disponibbli: tkabbir lokali",
   "elab.anima": "Qed nibni l-animazzjoni…",
   "dash.trash.fra": "Jitħassar fi {n} ijiem",
   "dash.trash.domani": "Jitħassar għada",

@@ -2311,6 +2311,8 @@ export const no: Record<TranslationKey, string> = {
   "elab.estrai": "Løfter utsnittet over i sitt eget lag…",
   "elab.livelli": "Skiller lagene…",
   "elab.ingrandisci": "Forstørrer bildet…",
+  "ingrandisci.pro": "Oppskalert med Real-ESRGAN (Pro)",
+  "ingrandisci.riplego": "Oppskalertjenesten er utilgjengelig: lokal oppskalering",
   "elab.anima": "Bygger animasjonen…",
   "dash.trash.fra": "Slettes om {n} dager",
   "dash.trash.domani": "Slettes i morgen",

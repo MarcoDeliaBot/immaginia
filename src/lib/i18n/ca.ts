@@ -2311,6 +2311,8 @@ export const ca: Record<TranslationKey, string> = {
   "elab.estrai": "Separant el retall en una capa pròpia…",
   "elab.livelli": "Separant les capes…",
   "elab.ingrandisci": "Ampliant la imatge…",
+  "ingrandisci.pro": "Ampliat amb Real-ESRGAN (Pro)",
+  "ingrandisci.riplego": "Servei d'ampliació no disponible: ampliació local",
   "elab.anima": "Construint l'animació…",
   "dash.trash.fra": "S'esborra d'aquí a {n} dies",
   "dash.trash.domani": "S'esborra demà",

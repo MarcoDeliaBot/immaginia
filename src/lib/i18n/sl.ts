@@ -2311,6 +2311,8 @@ export const sl: Record<TranslationKey, string> = {
   "elab.estrai": "Ločujem izrez v svojo plast…",
   "elab.livelli": "Ločujem plasti…",
   "elab.ingrandisci": "Povečujem sliko…",
+  "ingrandisci.pro": "Povečano z Real-ESRGAN (Pro)",
+  "ingrandisci.riplego": "Storitev povečevanja ni na voljo: lokalno povečanje",
   "elab.anima": "Gradim animacijo…",
   "dash.trash.fra": "Izbriše se čez {n} dni",
   "dash.trash.domani": "Izbriše se jutri",

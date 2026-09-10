@@ -2311,6 +2311,8 @@ export const uk: Record<TranslationKey, string> = {
   "elab.estrai": "Відділяю вирізку в окремий шар…",
   "elab.livelli": "Розділяю шари…",
   "elab.ingrandisci": "Збільшую зображення…",
+  "ingrandisci.pro": "Збільшено з Real-ESRGAN (Pro)",
+  "ingrandisci.riplego": "Сервіс збільшення недоступний: локальне збільшення",
   "elab.anima": "Будую анімацію…",
   "dash.trash.fra": "Зникне через {n} днів",
   "dash.trash.domani": "Зникне завтра",

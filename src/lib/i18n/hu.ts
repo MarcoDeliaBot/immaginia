@@ -2311,6 +2311,8 @@ export const hu: Record<TranslationKey, string> = {
   "elab.estrai": "Külön rétegre emelem a kivágást…",
   "elab.livelli": "Szétválasztom a rétegeket…",
   "elab.ingrandisci": "Nagyítom a képet…",
+  "ingrandisci.pro": "Nagyítva Real-ESRGAN-nal (Pro)",
+  "ingrandisci.riplego": "A nagyító szolgáltatás nem elérhető: helyi nagyítás",
   "elab.anima": "Építem az animációt…",
   "dash.trash.fra": "{n} nap múlva törlődik",
   "dash.trash.domani": "Holnap törlődik",

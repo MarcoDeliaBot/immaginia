@@ -492,6 +492,8 @@ export const ar: Record<TranslationKey, string> = {
   "elab.estrai": "جارٍ نقله إلى طبقة خاصة به…",
   "elab.livelli": "جارٍ فصل الطبقات…",
   "elab.ingrandisci": "جارٍ تكبير الصورة…",
+  "ingrandisci.pro": "تم التكبير باستخدام Real-ESRGAN (Pro)",
+  "ingrandisci.riplego": "خدمة التكبير غير متاحة: تكبير محلي",
   "elab.anima": "جارٍ بناء الرسم المتحرك…",
   "toast.errorRetry": "حدث خطأ ما. أعد المحاولة.",
   "dash.home": "الرئيسية",

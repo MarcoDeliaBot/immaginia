@@ -42,6 +42,11 @@ export const COSTI_STIMATI_EURO: Record<OperazioneAi, number> = {
   // (stima per chiamata a estensione tipica), SAM 2 0,0008 $. — 
   "outpaint": 0.05,
   "segmenta": 0.0008,
+  // 147: Real-ESRGAN, ~0,001\$ al secondo di calcolo — una chiamata tipica ~0,01.
+  "ingrandisci": 0.01,
+  // 149: 0,02 \$ ogni 1.000 caratteri (fal-ai/kokoro/italian); una chiamata
+  // e al massimo 2.000 caratteri.
+  voce: 0.04,
   // 60: Recraft v3 con stile vector_illustration — 0,08 $/immagine, misurato
   // sul catalogo fal il 6/9 (le immagini raster senza stile vettoriale sono a
   // 0,04 $; qui lo stile è quello, il prezzo è quello).

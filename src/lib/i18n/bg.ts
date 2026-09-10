@@ -2311,6 +2311,8 @@ export const bg: Record<TranslationKey, string> = {
   "elab.estrai": "Отделям изрезката в свой слой…",
   "elab.livelli": "Разделям слоевете…",
   "elab.ingrandisci": "Уголемявам изображението…",
+  "ingrandisci.pro": "Увеличено с Real-ESRGAN (Pro)",
+  "ingrandisci.riplego": "Услугата за увеличение не е налична: локално увеличение",
   "elab.anima": "Строя анимацията…",
   "dash.trash.fra": "Изтрива се след {n} дни",
   "dash.trash.domani": "Изтрива се утре",

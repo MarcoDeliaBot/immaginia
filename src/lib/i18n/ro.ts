@@ -2311,6 +2311,8 @@ export const ro: Record<TranslationKey, string> = {
   "elab.estrai": "Desprind decupajul pe un strat al lui…",
   "elab.livelli": "Separ straturile…",
   "elab.ingrandisci": "Măresc imaginea…",
+  "ingrandisci.pro": "Mărit cu Real-ESRGAN (Pro)",
+  "ingrandisci.riplego": "Serviciul de mărire nu este disponibil: mărire locală",
   "elab.anima": "Construiesc animația…",
   "dash.trash.fra": "Se șterge peste {n} zile",
   "dash.trash.domani": "Se șterge mâine",

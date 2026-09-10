@@ -2311,6 +2311,8 @@ export const ga: Record<TranslationKey, string> = {
   "elab.estrai": "Ag scaradh an ghearrtha isteach ina shraith féin…",
   "elab.livelli": "Ag scaradh na sraitheanna…",
   "elab.ingrandisci": "Ag méadú na híomhá…",
+  "ingrandisci.pro": "Méadaithe le Real-ESRGAN (Pro)",
+  "ingrandisci.riplego": "Níl an tseirbhís méadaithe ar fáil: méadú logánta",
   "elab.anima": "Ag tógáil na beochana…",
   "dash.trash.fra": "Scriostar i gceann {n} lá",
   "dash.trash.domani": "Scriostar amárach",

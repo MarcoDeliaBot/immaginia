@@ -492,6 +492,8 @@ export const zh: Record<TranslationKey, string> = {
   "elab.estrai": "正在把它提取到单独的图层…",
   "elab.livelli": "正在分离图层…",
   "elab.ingrandisci": "正在放大图片…",
+  "ingrandisci.pro": "已使用 Real-ESRGAN 放大（Pro）",
+  "ingrandisci.riplego": "放大服务不可用：使用本地放大",
   "elab.anima": "正在构建动画…",
   "toast.errorRetry": "出了点问题。请重试。",
   "dash.home": "首页",

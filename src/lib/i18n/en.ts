@@ -211,6 +211,8 @@ export const en = {
   "elab.estrai": "Lifting it into its own layer…",
   "elab.livelli": "Separating the layers…",
   "elab.ingrandisci": "Enlarging the image…",
+  "ingrandisci.pro": "Upscaled with Real-ESRGAN (Pro)",
+  "ingrandisci.riplego": "Upscale service unavailable: using the local upscale",
   "elab.anima": "Building the animation…",
   "toast.errorRetry": "Something went wrong. Try again.",
   "dash.home": "Home",

@@ -2311,6 +2311,8 @@ export const sv: Record<TranslationKey, string> = {
   "elab.estrai": "Lyfter ut urklippet till ett eget lager…",
   "elab.livelli": "Separerar lagren…",
   "elab.ingrandisci": "Förstorar bilden…",
+  "ingrandisci.pro": "Uppskalat med Real-ESRGAN (Pro)",
+  "ingrandisci.riplego": "Uppskalningstjänsten är otillgänglig: lokal uppskalning",
   "elab.anima": "Bygger animationen…",
   "dash.trash.fra": "Raderas om {n} dagar",
   "dash.trash.domani": "Raderas i morgon",

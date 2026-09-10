@@ -492,6 +492,8 @@ export const ko: Record<TranslationKey, string> = {
   "elab.estrai": "별도 레이어로 떼어내는 중…",
   "elab.livelli": "레이어를 분리하는 중…",
   "elab.ingrandisci": "이미지를 확대하는 중…",
+  "ingrandisci.pro": "Real-ESRGAN으로 확대했습니다(Pro)",
+  "ingrandisci.riplego": "확대 서비스를 사용할 수 없어 로컬 확대를 사용합니다",
   "elab.anima": "애니메이션을 만드는 중…",
   "toast.errorRetry": "문제가 생겼어요. 다시 시도해 주세요.",
   "dash.home": "홈",

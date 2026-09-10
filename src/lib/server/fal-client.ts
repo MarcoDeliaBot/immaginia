@@ -132,11 +132,53 @@ export const segmentaConFal = async (
 
 export const FAL_VETTORIALE_MODEL = "fal-ai/recraft/v3/text-to-image";
 
+// ── 147: INGRANDISCI (voce 39) — Real-ESRGAN. Prezzo misurato il 4/9 sulla
+// pagina fal (fal.ai/models/fal-ai/esrgan): 0,00111 $ al secondo di calcolo.
+export const FAL_UPSCALE_MODEL = "fal-ai/esrgan";
+
+export interface FalUpscaleInput {
+  image_url: string;
+  scale?: 2 | 4;
+  model?: string;
+  face?: boolean;
+  output_format?: "png" | "jpeg";
+}
+
+export interface FalUpscaleResult {
+  image: FalImage;
+}
+
+export const ingrandisciConFal = async (
+  input: FalUpscaleInput,
+  options?: FalCallOptions,
+): Promise<FalUpscaleResult> => callFal(FAL_UPSCALE_MODEL, input, options);
+
+// ── 149: LA VOCE NARRANTE (voce 257) — Kokoro italiano. Prezzo misurato il
+// 4/9 sulla pagina fal (fal.ai/models/fal-ai/kokoro/italian): 0,02 $ ogni
+// 1.000 caratteri. Voci: if_sara (femminile), im_nicola (maschile).
+export const FAL_TTS_MODEL = "fal-ai/kokoro/italian";
+
+export interface FalVoceInput {
+  prompt: string;
+  voice: "if_sara" | "im_nicola";
+}
+
+export interface FalVoceResult {
+  audio: { url: string; content_type?: string };
+}
+
+export const parlaConFal = async (
+  input: FalVoceInput,
+  options?: FalCallOptions,
+): Promise<FalVoceResult> => callFal(FAL_TTS_MODEL, input, options);
+
+
 export interface FalVettorialeInput {
   prompt: string;
   style: "vector_illustration";
   output_format: "png";
   num_images?: number;
+
 }
 
 export interface FalVettorialeResult {
@@ -149,3 +191,4 @@ export const vettorialeConFal = async (
   input: FalVettorialeInput,
   options?: FalCallOptions,
 ): Promise<FalVettorialeResult> => callFal(FAL_VETTORIALE_MODEL, input, options);
+

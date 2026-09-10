@@ -2311,6 +2311,8 @@ export const lt: Record<TranslationKey, string> = {
   "elab.estrai": "Atskiriu iškarpą į atskirą sluoksnį…",
   "elab.livelli": "Atskiriu sluoksnius…",
   "elab.ingrandisci": "Didinu paveikslėlį…",
+  "ingrandisci.pro": "Padidinta su Real-ESRGAN (Pro)",
+  "ingrandisci.riplego": "Padidinimo paslauga neprieinama: vietinis padidinimas",
   "elab.anima": "Statau animaciją…",
   "dash.trash.fra": "Ištrinama po {n} dienų",
   "dash.trash.domani": "Ištrinama rytoj",

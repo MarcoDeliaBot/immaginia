@@ -2311,6 +2311,8 @@ export const is: Record<TranslationKey, string> = {
   "elab.estrai": "Losa útklippuna yfir í eigið lag…",
   "elab.livelli": "Aðskil lögin…",
   "elab.ingrandisci": "Stækka myndina…",
+  "ingrandisci.pro": "Stækkað með Real-ESRGAN (Pro)",
+  "ingrandisci.riplego": "Stækkunarþjónusta ekki tiltæk: staðbundin stækkun",
   "elab.anima": "Bý til hreyfinguna…",
   "dash.trash.fra": "Eyðist eftir {n} daga",
   "dash.trash.domani": "Eyðist á morgun",
