@@ -538,7 +538,7 @@ export default async function PrezziPage({
                 </ul>
                 {/* ── ⚠️ L'ULTRA NON SI COMPRA, E LO DICE (10/8) ──────────────
                     Decisione di Marco: il Pro si accende per primo, l'Ultra
-                    resta fermo finché 100 GB, 1.500 operazioni AI, la musica
+                    resta fermo finché 100 GB, 1.200 operazioni AI, la musica
                     con voce e l'accesso anticipato non sono capacità che
                     riusciamo davvero a erogare. Oggi non lo sono: il tetto
                     globale dello spazio è **8 GiB per tutto il prodotto** e
@@ -854,7 +854,7 @@ const Cella = ({ valore }: { valore: Valore }) => {
  */
 const spazio = (mb: number): string => (mb >= 1_000 ? `${mb / 1_000} GB` : `${mb} MB`);
 
-/** `1500` → `«1.500»`. Il punto delle migliaia è quello italiano. */
+/** `1500` → `«1.200»`. Il punto delle migliaia è quello italiano. */
 const migliaia = (n: number): string => String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ".");
 
 /**

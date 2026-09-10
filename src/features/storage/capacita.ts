@@ -99,7 +99,7 @@ export const costoMensileStimato = (byteOccupati: number): number => {
 // ═══ LO STESSO MODELLO PER LE OPERAZIONI AI ═══════════════════════════════
 //
 // Identico, e per la stessa ragione: 20.000 operazioni al mese erano il tetto di
-// **tutto il prodotto**, mentre il Pro ne vende 400 a testa e l'Ultra 1.500. Al
+// **tutto il prodotto**, mentre il Pro ne vende 400 a testa e l'Ultra 1.200. Al
 // cinquantesimo Pro saturo l'AI si spegneva per tutti, compresi quelli che
 // avevano appena pagato.
 
