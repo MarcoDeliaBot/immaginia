@@ -4913,6 +4913,7 @@ const CODA_CANONICA = [
   { voce: 306, nome: "livelli magici tra le funzioni AI", stato: "Livelli magici deve comparire tra le funzioni AI", pubblica: null },
   { voce: 307, nome: "punto interrogativo diverso nella colonna di sinistra", stato: "Il punto interrogativo della colonna di sinistra è graficamente diverso dalle altre icone", pubblica: null },
   { voce: 308, nome: "impostazioni sotto app penultimo posto", stato: "Impostazioni deve stare sotto App, penultimo posto", pubblica: null },
+  { voce: 309, nome: "zoom a barra di scorrimento stile canva", stato: "Zoom a barra di scorrimento, stile Canva", pubblica: null },
 ];
 // ═══════════════════════════════════════════════════════════════════════════
 // L'ELENCO SI DERIVA DALLA TABELLA (3/8, voce 0a) — il gesto torna a essere UNO

@@ -13,7 +13,7 @@
 > Scritta dal cervello di cantiere il 10/9/2026 su `origin/main` a `05fcc4ce3`. Richiesta di Marco
 > P12 (9/9, `docs/RICHIESTE-DI-MARCO.md:105`): «barra di zoom con maniglia trascinabile e
 > percentuale accanto; rotella, pizzico e doppio clic = 100 % restano». ⚠️ La riga dice che è «la
-> voce 298 della scheda del Cantiere / LETTERA-298»: misurato, **non esiste** — `ROADMAP.md:1158`
+> voce 298 della scheda del Cantiere / LETTERA-298»: misurato, **non esiste** — `ROADMAP.md:1158` — e il 10/9 la barra ha preso il suo numero: **voce 309**
 > `| 298 |` è la moderazione, `docs/` non ha alcuna LETTERA-298, e la scheda (Segnale 27-28,
 > `docs/SCHEDA-CANTIERE.md:34-35`) lo dichiara. **D0: il numero di voce lo assegna ZCode.**
 > Il fondo è stato unificato il 9/9 (voce 305, `5e3efec83`, solo `footer.tsx`, +32/−30).
