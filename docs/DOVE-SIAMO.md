@@ -1523,7 +1523,7 @@ Lo storico non è una seconda coda: documenta le consegne precedenti, dalla più
 recente alla più antica. Il dettaglio e le prove restano in `ROADMAP.md`.
 
 - ✅ 7/9 (10) — La catena dei cancelli era ferma dal 2/9: nove rossi spenti, il conto dei budget diventa la voce 300
-- ✅ 10/9 (1) — La migrazione canonica 194 entra in produzione: v68/v69 registrate col registro delle ricevute
+- ✅ 10/9 (2) — La migrazione canonica 194 entra in produzione; quattro ricevute di Cervello 2 verificate e registrate
 - ✅ 9/9 (1) — Tre voci nuove dal Cantiere (302, 303, 304) e la ricevuta del pulsante tolto
 - ✅ 7/9 (9) — La colonna Elementi prende l’ordine di automo.ai (voce 299): verificato cosa manca
 - ✅ 7/9 (8) — Le due chiusure rimandate sono fatte: 60 col criterio VERDE, 36 con la produzione in mano (il residuo diventa la 298)
