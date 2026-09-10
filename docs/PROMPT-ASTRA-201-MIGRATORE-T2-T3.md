@@ -98,6 +98,27 @@ ferma la T3 finché non è riscritta):
   dove serve, `check("…_positive", …)`), perché lo snapshot deve poter
   diventare uguale alla produzione **senza rinominare niente là**.
 
+### Conferme del Cantiere (ZCode, 10/9) — misurate sulla produzione
+
+- **D1 CONFERMATA.** Il meccanismo è quello descritto: `generate` confronta
+  l'intero `schema.ts` con l'ultimo snapshot (`schema-generazione.mjs` chiama
+  `generateMigration(previous, current)` senza filtri), quindi le 23 già
+  dichiarate escono insieme in una sola `0008` e l'ordine del DECISO (5/9)
+  resta l'ordine di revisione e delle famiglie T3b.
+- **D2 CONFERMATA, con la misura che la delimita**: sui nove id `planner_*`
+  la produzione NON è uniforme. I cinque della lettera — `planner_document`,
+  `planner_live_page`, `planner_live_revision`, `planner_style`,
+  `planner_style_publication` — hanno `(gen_random_uuid())::text`; i quattro
+  `planner_calendar_*` (`connection`, `snapshot`, `source`, `sync`) hanno
+  **default NULL** e in `schema.ts` sono già dichiarati senza default
+  (`id: text("id").primaryKey()`): così restano, nessun default da aggiungere
+  o togliere loro. Nessun DROP DEFAULT, come scritto.
+- **D3 CONFERMATA, con la misura**: produzione ha
+  `public_design_projectId_key` come vincolo UNIQUE e come indice — il nome
+  dell'esempio è quello vero; `schema.ts` si allinea a lui, là non si
+  rinomina niente.
+
+
 ## 2. Tranche 2 — il bootstrap smette di crescere e di scrivere (ramo `astra/194-migratore-t2`, quattro commit)
 
 **Commit 1 — il cancello del congelamento.** `tests/bootstrap-congelato-194.test.ts`:
