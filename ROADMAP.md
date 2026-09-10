@@ -1234,7 +1234,7 @@ release 75**, il 31/7. La sua sezione è più sotto.)*
 ---
 
 ## ✅ 7/9 (10) — La catena dei cancelli era ferma dal 2/9: nove rossi spenti, il conto dei budget diventa la voce 300
-## ✅ 10/9 (7) — La migrazione canonica 194 entra in produzione; le ricevute dei gemelli, la scheda, le fusioni e la 198
+## ✅ 10/9 (8) — La migrazione canonica 194 entra in produzione; le ricevute dei gemelli, la scheda, le fusioni e la 198
 
 (1) Autorizzazione di Marco («VAI»). La fusione PR #44 aveva portato v68 (voce 248,
 `lastUsedAt` su `project_share_link`) e v69 (voce 117/lettera 331, `generazione_ai`)
@@ -1325,6 +1325,15 @@ tutti registrati**: la revisione umana delle 32 bozze (un comando per lingua,
 tolleranza da chiudere per il 36/36 (mt, is), e l'estensione del generatore
 `lavori:pubblici` ai blocchi tradotti — senza di essa le traduzioni
 invecchiano separate dal canone.
+
+(7) Fusa la **199** (`claude/199-home-foto-per-lingua`, 33167556a, voce 25
+tranche 1): la home per lingua vera — la foto della campagna arriva per locale
+(`foto-campagna-per-lingua.ts`) e alimenta solo un booleano del CSS via
+variabile; prova 4/4. Alla fusione, correzione ordinata da Marco: il commento
+in `localized-landing.tsx` alla riga 188 diceva
+`urlFotoCampagnaPer`, il nome vero è `urlFotoCampagna`. E rifusa la scheda
+del cantiere (sesta scrittura, c4fee3205): la LETTERA 201 passa a Gemello 2 e
+la scheda registra le fusioni della mattinata.
 
 ## ✅ 9/9 (1) — Tre voci nuove dal Cantiere (302, 303, 304) e la ricevuta del pulsante tolto
 
