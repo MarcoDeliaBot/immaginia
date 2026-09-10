@@ -58,7 +58,7 @@
 | **23** | 🟡 **PARZIALE** | 🤖 Io | **61** | **Un ingresso solo per l'AI, dentro l'editor — *aperta il 6/8 dal confronto con Kittl*** | Abbiamo otto rotte AI (remove-bg, generate-image, write-text, translate, magic-design, deck-outline, diagramma, magic-eraser): piu' di quanto la gente creda, ma otto pulsanti che l'utente deve trovare e comporre. |
 | **24** | 🟡 **PARZIALE** | 🤖 Io | **9** | **SDK plugin interno (permessi e sandbox) e workflow n8n esportabili** | Il confine, detto: e' una giuntura, non una fabbrica di grafica bella — fondo colorato e due scritte. |
 | **25** | 🟡 **PARZIALE** | 🤖 Io | **15** | **Hero — *DIREZIONE da Marco 17/8: «i template yft si convertono in inglese, se entrano». Coerente con «il mercato è il mondo».*: modelli professionali** | Resta: il giudizio estetico di Marco sulle tre miniature, far crescere il catalogo verso il confronto con la 12, e il rilascio |
-| **26** | 🟡 **PARZIALE** | 🤖 Io | **4** | **Reel automatici — *aggiunta il 30/7 e mai entrata in nessuna coda*** | Il difficile non è montare (ffmpeg.wasm, montaggio e cottura ci sono): è decidere il ritmo — quanto dura una scena, dove cade il testo |
+| **26** | 🟡 **PARZIALE** | 🤖 Io | **4** | **Reel automatici — *aggiunta il 30/7 e mai entrata in nessuna coda*** | Il difficile non è montare (ffmpeg.wasm, montaggio e cottura ci sono): è decidere il ritmo — quanto dura una scena, dove cade il testo. APERTA il 10/9 (sì di Marco): LETTERA 338 a Gemello 2 |
 | **27** | 🔴 **NON INIZIATA** | 🤖 Io | **12** | **Hero: generazione AI con i livelli separati** | Il divieto è più importante della funzione: titolo, sottotitolo, pulsante e logo non si cuociono nell'immagine. Se escono rasterizzati la funzione è da buttare, non da correggere |
 | **28** | 🔴 **NON INIZIATA** | 🤝 Marco + io | **X11** | **Consegnare il PNG originale del mockup per il confronto pixel** | Approvato da Marco il 19/8. Punto di ricezione PRONTO: /home/immaginia/mockup-originale/ — un file solo, qualsiasi nome; appena c'è, parto col confronto e sistemo gli scarti. Un'immagine vista soltanto in una vecchia… |
 | **29** | 🟡 **PARZIALE** | 🤖 Io | **35** | **Ricompense che si sentono — *entrata in coda il 4/8*** | XP, livelli e attestati verificabili ci sono dal 24/7; manca il premio concreto — pacchetti di modelli sbloccati, elementi nuovi, un contrassegno pubblico. |
@@ -413,9 +413,9 @@
 
 **🟡 PARZIALE** · **🤖 Io**
 
-**Prossimo passo:** Il difficile non è montare (ffmpeg.wasm, montaggio e cottura ci sono): è decidere il ritmo — quanto dura una scena, dove cade il testo
+**Prossimo passo:** Il difficile non è montare (ffmpeg.wasm, montaggio e cottura ci sono): è decidere il ritmo — quanto dura una scena, dove cade il testo. APERTA il 10/9 (sì di Marco): LETTERA 338 a Gemello 2
 
-**Confine completo:** Il difficile non è montare (ffmpeg.wasm, montaggio e cottura ci sono): è decidere il ritmo — quanto dura una scena, dove cade il testo
+**Confine completo:** Il difficile non è montare (ffmpeg.wasm, montaggio e cottura ci sono): è decidere il ritmo — quanto dura una scena, dove cade il testo. APERTA il 10/9 (sì di Marco): LETTERA 338 a Gemello 2
 
 ---
 
@@ -1523,7 +1523,7 @@ Lo storico non è una seconda coda: documenta le consegne precedenti, dalla più
 recente alla più antica. Il dettaglio e le prove restano in `ROADMAP.md`.
 
 - ✅ 7/9 (10) — La catena dei cancelli era ferma dal 2/9: nove rossi spenti, il conto dei budget diventa la voce 300
-- ✅ 10/9 (2) — La migrazione canonica 194 entra in produzione; quattro ricevute di Cervello 2 verificate e registrate
+- ✅ 10/9 (3) — La migrazione canonica 194 entra in produzione; ricevute di Cervello 2 e due decisioni di Marco
 - ✅ 9/9 (1) — Tre voci nuove dal Cantiere (302, 303, 304) e la ricevuta del pulsante tolto
 - ✅ 7/9 (9) — La colonna Elementi prende l’ordine di automo.ai (voce 299): verificato cosa manca
 - ✅ 7/9 (8) — Le due chiusure rimandate sono fatte: 60 col criterio VERDE, 36 con la produzione in mano (il residuo diventa la 298)

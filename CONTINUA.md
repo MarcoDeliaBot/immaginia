@@ -49,7 +49,11 @@ completa in docs/migratore-194/RICEVUTA-CANONICA-10-SETTEMBRE.md. Ricevute di Ce
 categorie × 5 template, nessun lavoro da fare), **333** (voce 109, Drive)
 ferma sulla domanda sì/no a Marco (OAuth nuovo + registro token + client su
 Google Cloud; piano pronto in PROPOSTA-189), **337** (voce 4, reel automatici)
-misura consegnata: il generatore non esiste, ~1,5 settimane se Marco apre. Rito di pubblicazione eseguito e VERIFICATO: corsa `20260910T091933+0200-50e8d41b-emergency`, passaggio [db] con secco codice 0 e zero scritture, push `892a73d8d..50e8d41b7`, health su www serve `50e8d41b779f` dal 09:57:48 (127 s di attesa). PUBBLICATO_ONLINE=50e8d41b779f0e6efb8f92e4a9de6d841d6e0e4c.
+misura consegnata: il generatore non esiste. **Marco decide lo stesso
+giorno**: voce 109 Drive NON ORA (PROPOSTA-189 resta pronta), voce 4 reel
+APERTA — emessa la LETTERA 338 a Gemello 2 (generatore di storyboard con
+regole di ritmo dichiarate e provate, verticale col motore esistente,
+nessuna migrazione, i social diretti restano fuori). Rito di pubblicazione eseguito e VERIFICATO: corsa `20260910T091933+0200-50e8d41b-emergency`, passaggio [db] con secco codice 0 e zero scritture, push `892a73d8d..50e8d41b7`, health su www serve `50e8d41b779f` dal 09:57:48 (127 s di attesa). PUBBLICATO_ONLINE=50e8d41b779f0e6efb8f92e4a9de6d841d6e0e4c.
 
 ## 8 settembre 2026 — P11: via il pulsante viola in basso a destra
 

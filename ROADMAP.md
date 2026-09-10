@@ -953,7 +953,7 @@ blocco»), con la **release 103**.
 
 | # | Voce | Il confine da non fingere completato |
 |---|---|---|
-| 4 | **Reel automatici** — *aggiunta il 30/7 e mai entrata in nessuna coda* | Il difficile non è montare (`ffmpeg.wasm`, montaggio e cottura ci sono): è **decidere il ritmo** — quanto dura una scena, dove cade il testo |
+| 4 | **Reel automatici** — *aggiunta il 30/7 e mai entrata in nessuna coda* | Il difficile non è montare (`ffmpeg.wasm`, montaggio e cottura ci sono): è **decidere il ritmo** — quanto dura una scena, dove cade il testo. **APERTA il 10/9** (sì di Marco): LETTERA 338 a Gemello 2 |
 | 6 | **Studio Video: transizioni, ritaglio e keyframe** — *la pausa è stata tolta da Marco il 2/8* | ⚠️ **Erano quattro, adesso sono tre.** Chiusa il 2/8: **l'animazione dei testi esce nel file**. Fino a ieri l'esportazione cuoceva un PNG per testo a metà della sua vita, cioè a regime, e il limite era scritto in `page.tsx` — onesto, ma restava il difetto peggiore possibile: *l'anteprima prometteva una cosa e il file ne consegnava un'altra*. Adesso il tempo si taglia in **segmenti** (`overlay-segments.ts`): dentro le rampe si campiona, fuori si cuoce una volta sola, e ogni fotogramma porta tutti i testi visibili insieme — così il numero di immagini dipende da quanta **animazione** c'è, non da quanti testi ci sono. **Chiusa anche la seconda il 3/8: le transizioni sono COLLEGATE.** Il 2/8 il modello del tempo era fatto e provato ma non agganciato a niente — le unitarie verdi e nessun pulsante. Adesso: quattro tipi (dissolvenza, dal nero, dal bianco, scorrimento), la durata col cursore e **il numero VERO** accanto (fra clip corte si stringe da sola), l'anteprima che compone **due** clip sovrapposte, la timeline che accavalla le barre, il montaggio che si accorcia e l'export con `xfade`/`acrossfade`. **Cinque punti collegati, un solo calcolo**: nessuno rifà il conto, così anteprima, timeline e file non possono divergere. Senza transizioni resta il `concat` **senza ricodifica** di sempre; se l'unione con le transizioni fallisce **lo dice** invece di consegnare tagli netti in silenzio. 47 unitarie, **13 in browser** (a metà dissolvenza il pixel è r=127 b=128, a metà «dal nero» è (0,0,0)), cinque suite video esistenti senza regressioni. ⚠️ Nessuna prova automatica esegue davvero ffmpeg.wasm: è il motivo dell'avviso. **Restano due**, e sono di natura diversa dalle prime: · **ritaglio** dell'inquadratura · **keyframe**. ⚠️ **Non le ha chieste Marco.** Le ha aggiunte una nostra revisione del codice il 31/7 (`ddca996`), che aveva verificato la voce e trovato la lista dei mancanti incompleta rispetto a quello che il codice fa davvero. Sono quindi una **proposta nostra**, non un debito: restano in coda perché ci sembrano giuste, non perché siano state promesse |
 | 9 | **SDK plugin interno** (permessi e sandbox) e **workflow n8n esportabili** | 🔶 **META' CHIUSA il 4/8: il workflow n8n c'e'.** `n8n/template-factory.json` si importa in n8n e sforna modelli passando da `POST /api/templates/ingest` — la porta esisteva **dal 22 luglio** e in dodici giorni non ci era passato niente. ⚠️ **Il nodo che costruisce il corpo e' GENERATO** da `scripts/build-n8n-workflow.mjs` a partire da `features/templates/n8n-payload.ts`, che ha 14 prove: scriverlo a mano dentro il JSON sarebbe stato codice che nessuno puo' provare, e una copia del modulo — il difetto dei due cataloghi di icone. Un gate (`test:n8n-workflow`, dentro `npm run check`) si fa rosso se i due divergono, **collaudato**. E fra le prove ce n'e' una che **esegue il codice del workflow** come lo esegue n8n: se la trasformazione producesse JavaScript rotto, tutti gli altri unitari resterebbero verdi e la fabbrica non sfornerebbe niente in silenzio. Guida in `docs/N8N.md`. ⚠️ **Il confine, detto**: e' una **giuntura**, non una fabbrica di grafica bella — fondo colorato e due scritte. La qualita' dei modelli e' la **voce 15**. **Resta aperta la meta' SDK plugin**: permessi e sandbox non sono stati toccati |
 | 10 | **Adapter distribuito del rate-limit** | La giuntura `setRateLimitStore` è pronta dal 24/7 e il controllo di resilienza verifica che il sistema **dichiari** se è condiviso o per istanza. L'adapter lo scrivo io; **accenderlo** vuol dire scegliere dove tenere il conteggio → lì serve Marco |
@@ -1238,7 +1238,7 @@ release 75**, il 31/7. La sua sezione è più sotto.)*
 ---
 
 ## ✅ 7/9 (10) — La catena dei cancelli era ferma dal 2/9: nove rossi spenti, il conto dei budget diventa la voce 300
-## ✅ 10/9 (2) — La migrazione canonica 194 entra in produzione; quattro ricevute di Cervello 2 verificate e registrate
+## ✅ 10/9 (3) — La migrazione canonica 194 entra in produzione; ricevute di Cervello 2 e due decisioni di Marco
 
 (1) Autorizzazione di Marco («VAI»). La fusione PR #44 aveva portato v68 (voce 248,
 `lastUsedAt` su `project_share_link`) e v69 (voce 117/lettera 331, `generazione_ai`)
@@ -1269,6 +1269,15 @@ gesto del client su Google Cloud: la domanda sì/no è sul tavolo di Marco con l
 PROPOSTA-189 come piano pronto. **337** (voce 4, reel automatici): misura pura —
 il generatore automatico NON esiste (manca lo storyboard: ritmo, durate, testo a
 tempo), stima onesta ~una settimana e mezzo; aprire è decisione di Marco.
+
+(3) Marco decide su entrambe lo stesso giorno: **voce 109 (Google Drive)
+NON ORA** — resta ⛔ con la PROPOSTA-189 pronta per quando riprende; **voce 4
+(reel automatici) APERTA** — sì di Marco al lavoro (~una settimana e mezzo
+dalla misura della 337): emessa la LETTERA 338 per Gemello 2 — il generatore
+che da un testo o da un gruppo di foto costruisce lo storyboard (regole di
+ritmo DICHIARATE e provate, testi a tempo) e cuce il verticale 1080×1920 col
+motore esistente; la «pubblicazione diretta sui social» NON è in questa
+lettera (condivisione file, il resto è un'altra consegna).
 
 ## ✅ 9/9 (1) — Tre voci nuove dal Cantiere (302, 303, 304) e la ricevuta del pulsante tolto
 
