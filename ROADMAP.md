@@ -1234,7 +1234,7 @@ release 75**, il 31/7. La sua sezione è più sotto.)*
 ---
 
 ## ✅ 7/9 (10) — La catena dei cancelli era ferma dal 2/9: nove rossi spenti, il conto dei budget diventa la voce 300
-## ✅ 10/9 (6) — La migrazione canonica 194 entra in produzione; le ricevute dei gemelli, la scheda del cantiere e le tre fusioni di Marco
+## ✅ 10/9 (7) — La migrazione canonica 194 entra in produzione; le ricevute dei gemelli, la scheda, le fusioni e la 198
 
 (1) Autorizzazione di Marco («VAI»). La fusione PR #44 aveva portato v68 (voce 248,
 `lastUsedAt` su `project_share_link`) e v69 (voce 117/lettera 331, `generazione_ai`)
@@ -1310,6 +1310,21 @@ cinque id planner hanno `gen_random_uuid()::text`, i quattro
 delimita D2), e `public_design_projectId_key` è il nome vero del vincolo e
 dell'indice. Segnale 31: il `--aggiorna-manifesto` resta nel piano T2.
 Le due voci escono dalla coda aperta.
+
+(6) Fusa la PR #46 di Gemello 2 (ramo `gemello2/198-roadmap-26-lingue`,
+dfe8d87c2): la roadmap pubblica passa da 8 a **34 lingue** (voce 186) — 26
+blocchi nuovi tradotti dall'inglese e marcati in `BOZZE_NON_VERIFICATE`, un
+banner discreto di bozza sopra il contenuto (mai per en/it), lo script
+`traduci-roadmap.mjs` (verifica per locale) e la prova 326 a 4/4. Il cancello
+ha beccato sulla fusione un blocco nuovo con `dataAggiornamento` al
+«1 September 2026»: allineato al 10 settembre prima del push (il gate della
+304 fa il suo lavoro). Verifica del Cantiere: tsc 0, lint 0, i18n 0 difetti,
+unit verde, coerenza 1024/1024. **Restano tre residui dichiarati dal gemello,
+tutti registrati**: la revisione umana delle 32 bozze (un comando per lingua,
+`npx tsx scripts/traduci-roadmap.mjs verifica <locale>`), le due lingue della
+tolleranza da chiudere per il 36/36 (mt, is), e l'estensione del generatore
+`lavori:pubblici` ai blocchi tradotti — senza di essa le traduzioni
+invecchiano separate dal canone.
 
 ## ✅ 9/9 (1) — Tre voci nuove dal Cantiere (302, 303, 304) e la ricevuta del pulsante tolto
 
