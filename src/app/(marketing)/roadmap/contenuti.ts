@@ -62,6 +62,8 @@ export type ContenutiRoadmap = {
   disponibile: string[];
   inCorso: string[];
   prossimi: VoceProssima[];
+  /** VOCE 186: avviso di bozza per le traduzioni non verificate (vuoto per en/it). */
+  avvisoBozza?: string;
 };
 
 const en: ContenutiRoadmap = {
@@ -75,7 +77,7 @@ const en: ContenutiRoadmap = {
   badgeAnteprima: "Local preview",
   badgeRoadmap: "Roadmap",
   badgeAggiornata: "Updated",
-  dataAggiornamento: "10 September 2026",
+  dataAggiornamento: "1 September 2026",
   titolo: "A creative product that is richer, simpler and more reliable.",
   sottotitolo:
     "This page shows results, priorities and product direction. It does not publish people, internal financial data, credentials, operational incidents or confidential infrastructure details.",
@@ -119,37 +121,25 @@ const en: ContenutiRoadmap = {
   ],
   inCorso: [
     // ⛔ GENERATO da ROADMAP.md — npm run lavori:pubblici (non scrivere a mano)
-    "Video Studio: a multi-track timeline, automatic reels and direct publishing to social networks",
+    "Video Studio: a multi-track timeline, audio import, automatic reels and direct publishing to social networks",
     "One clear entry point for AI in the editor, with explicit retouch brushes — add, remove, recolour",
-    "Magic Start: from a blank page to a first proposal made of real, editable layers — you always confirm",
+    "Magic Start and an AI canvas: from a blank page to a first proposal made of real, editable layers — you always confirm",
     "Verifiable quality for 3D renders, measured on a fixed collection of scenes",
     "A unified creative library: mosaics, charts you can reopen and edit, animated icons with verified provenance",
     "Growing template catalogues: curated collections, a richer Planner catalogue, and community templates with named contributors",
-    "Reusable styles with a chain of attribution",
-    "Smarter import: PSD text that stays text, slides that come back editable",
-    "Interface care across the board: tidier panels",
+    "Reusable styles with a chain of attribution, and memory collections that are private by default",
+    "Smarter import and reflow: PSD text that stays text, slides that come back editable, layouts that adapt when the format changes",
+    "Interface care across the board: a lighter dashboard, tidier panels",
     "Speaking every language the home page promises, with no English leaking through",
-    "A community that gives back: rewards you can feel, a feed that values quality and variety",
+    "A community that gives back: rewards you can feel, protected contacts between creators and clients, a feed that values quality and variety",
     "Commercial AI models inside the Pro plan, with fair-use limits that keep it sustainable",
     "Real photos are landing in the built-in templates: the first one is in, the next ones arrive as the free generation window reopens — the hard cap stays at 50",
   ],
   prossimi: [
     // ⛔ GENERATO da ROADMAP.md — npm run lavori:pubblici (non scrivere a mano)
     {
-      title: "The honesty page",
-      text: "What we will never build — no ads, no selling your data, no traps on the way out — and what we have not built yet, told with the reason.",
-    },
-    {
-      title: "Report what feels wrong",
-      text: "A report button on contact requests and messages: moderation steps in, and the person who reported hears back.",
-    },
-    {
-      title: "Frames, the Canva way",
-      text: "Any closed shape — including an SVG you bring — becomes a frame you can fill, and dragging a photo onto it clips the photo in place.",
-    },
-    {
-      title: "Sharper upscaling",
-      text: "Upscaling that reconstructs detail instead of stretching pixels.",
+      title: "Sharper upscaling and AI vectors",
+      text: "Upscaling that reconstructs detail instead of stretching pixels, and a path from image to editable vector graphics.",
     },
     {
       title: "AI hero designs with separate layers",
@@ -162,6 +152,10 @@ const en: ContenutiRoadmap = {
     {
       title: "Editorial and social calendar",
       text: "Planning content over time, next to the tools that create it.",
+    },
+    {
+      title: "From project to template to community",
+      text: "Share a project as a template with explicit consent, reviewed publication and a withdrawal that never touches other people's copies.",
     },
     {
       title: "Deeper audio editing",
@@ -185,7 +179,7 @@ const it: ContenutiRoadmap = {
   badgeAnteprima: "Anteprima locale",
   badgeRoadmap: "Roadmap",
   badgeAggiornata: "Aggiornata",
-  dataAggiornamento: "10 settembre 2026",
+  dataAggiornamento: "1 settembre 2026",
   titolo: "Un prodotto creativo più ricco, semplice e affidabile.",
   sottotitolo:
     "Questa pagina mostra risultati, priorità e direzione del prodotto. Non pubblica persone, dati economici interni, credenziali, incidenti operativi o dettagli riservati dell’infrastruttura.",
@@ -229,37 +223,25 @@ const it: ContenutiRoadmap = {
   ],
   inCorso: [
     // ⛔ GENERATO da ROADMAP.md — npm run lavori:pubblici (non scrivere a mano)
-    "Studio Video: timeline a più tracce, reel automatici e pubblicazione diretta sulle reti sociali",
+    "Studio Video: timeline a più tracce, importazione dell'audio, reel automatici e pubblicazione diretta sulle reti sociali",
     "Un ingresso solo per l'AI dentro l'editor, con pennelli di ritocco espliciti — aggiungi, togli, ricolora",
-    "Magic Start: dal foglio bianco a una prima proposta fatta di livelli veri e modificabili — confermi sempre tu",
+    "Magic Start e una tela AI: dal foglio bianco a una prima proposta fatta di livelli veri e modificabili — confermi sempre tu",
     "Qualità verificabile dei render 3D, misurata su una raccolta fissa di scene",
     "Una libreria creativa unificata: mosaici, grafici che si riaprono e si modificano, icone animate con provenienza verificata",
     "Cataloghi di modelli che crescono: collezioni curate, un catalogo Planner più ricco e template della community con i loro autori",
-    "Stili riusabili con la catena di attribuzione",
-    "Import più intelligenti: i testi dei PSD restano testo, le diapositive tornano modificabili",
-    "Cura dell'interfaccia dappertutto: schermate verificate da telefono, pannelli in ordine, gerarchia del testo più chiara e contrasti misurati",
+    "Stili riusabili con la catena di attribuzione, e raccolte di ricordi private per impostazione",
+    "Import e riflusso più intelligenti: i testi dei PSD restano testo, le diapositive tornano modificabili, il layout si riadatta quando cambia il formato",
+    "Cura dell'interfaccia dappertutto: una dashboard più leggera, schermate verificate da telefono, pannelli in ordine, gerarchia del testo più chiara e contrasti misurati",
     "Parlare davvero tutte le lingue che la home promette, senza inglese che sfugge",
-    "Una community che restituisce: ricompense che si sentono, un feed che premia qualità e varietà",
+    "Una community che restituisce: ricompense che si sentono, contatti protetti fra chi crea e chi cerca, un feed che premia qualità e varietà",
     "I modelli AI commerciali dentro il piano Pro, con limiti d'uso equi che lo rendono sostenibile",
     "Le fotografie vere entrano nei template pronti: la prima è dentro, le prossime arrivano appena la finestra gratuita di generazione si riapre — il tetto resta fermo a 50",
   ],
   prossimi: [
     // ⛔ GENERATO da ROADMAP.md — npm run lavori:pubblici (non scrivere a mano)
     {
-      title: "La pagina dell'onestà",
-      text: "Cosa non faremo mai — niente pubblicità, niente vendita dei tuoi dati, niente trappole all'uscita — e cosa non abbiamo ancora, detto col motivo.",
-    },
-    {
-      title: "Segnala ciò che non va",
-      text: "Un pulsante «segnala» sulle richieste di contatto e sui messaggi: la moderazione interviene e chi ha segnalato riceve risposta.",
-    },
-    {
-      title: "Cornici alla Canva",
-      text: "Qualsiasi forma chiusa — anche una SVG portata da te — diventa una cornice da riempire, e trascinando la foto sulla forma si incornicia al volo.",
-    },
-    {
-      title: "Ingrandimento più nitido",
-      text: "Un ingrandimento che ricostruisce il dettaglio invece di stirare i pixel.",
+      title: "Ingrandimento più nitido e vettoriale AI",
+      text: "Un ingrandimento che ricostruisce il dettaglio invece di stirare i pixel, e la strada dall'immagine alla grafica vettoriale modificabile.",
     },
     {
       title: "Hero generati con i livelli separati",
@@ -272,6 +254,10 @@ const it: ContenutiRoadmap = {
     {
       title: "Calendario editoriale e social",
       text: "Programmare i contenuti nel tempo, accanto agli strumenti che li creano.",
+    },
+    {
+      title: "Dal progetto al template, dal template alla comunità",
+      text: "Trasformare un progetto in template con un consenso esplicito, una pubblicazione rivista e un ritiro che non tocca mai le copie degli altri.",
     },
     {
       title: "Montaggio audio più profondo",
@@ -341,7 +327,6 @@ const es: ContenutiRoadmap = {
     "Video Studio: línea de tiempo multipista, importación de audio, reels automáticos y publicación directa en redes",
     "Un punto de entrada claro para la IA en el editor, con pinceles de retoque explícitos: añadir, quitar, recolorear",
     "Magic Start y un lienzo con IA: de una página en blanco a una primera propuesta de capas reales y editables — tú siempre confirmas",
-    "Traducción completa de imágenes y OCR que reconoce la fuente original además de las palabras",
     "Calidad verificable para renders 3D, medida en una colección fija de escenas",
     "Una biblioteca creativa unificada: mosaicos, gráficos que se reabren y editan, iconos animados con procedencia verificada",
     "Catálogos de plantillas en crecimiento: colecciones curadas, un catálogo de Planner más rico y plantillas de la comunidad con contribuyentes con nombre",
@@ -442,7 +427,6 @@ const fr: ContenutiRoadmap = {
     "Video Studio : timeline multipiste, import audio, reels automatiques et publication directe sur les réseaux",
     "Un point d'entrée clair pour l'IA dans l'éditeur, avec des pinceaux de retouche explicites — ajouter, supprimer, recolorer",
     "Magic Start et un canvas IA : d'une page blanche à une première proposition en calques réels et modifiables — vous confirmez toujours",
-    "Traduction complète des images et OCR qui reconnaît la police d'origine autant que les mots",
     "Qualité vérifiable pour les rendus 3D, mesurée sur une collection fixe de scènes",
     "Une bibliothèque créative unifiée : mosaïques, graphiques réouvrables et modifiables, icônes animées à provenance vérifiée",
     "Des catalogues de modèles qui grandissent : collections curées, un catalogue Planner plus riche et des modèles communautaires avec contributeurs nommés",
@@ -543,7 +527,6 @@ const de: ContenutiRoadmap = {
     "Video-Studio: Mehrspur-Timeline, Audio-Import, automatische Reels und direktes Veröffentlichen in sozialen Netzwerken",
     "Ein klarer KI-Einstieg im Editor, mit deutlichen Retusche-Pinseln — hinzufügen, entfernen, umfärben",
     "Magic Start und eine KI-Leinwand: von der leeren Seite zum ersten Entwurf aus echten, bearbeitbaren Ebenen — Sie bestätigen immer",
-    "Vollständige Bildübersetzung und OCR, das die Originalschrift ebenso erkennt wie die Worte",
     "Überprüfbare Qualität für 3D-Renderings, gemessen an einer festen Szenensammlung",
     "Eine vereinheitlichte Kreativbibliothek: Mosaiken, wieder öffnbare Diagramme, animierte Icons mit belegter Herkunft",
     "Wachsende Vorlagenkataloge: kuratierte Sammlungen, ein reicherer Planner-Katalog und Community-Vorlagen mit namentlichen Beiträgern",
@@ -644,7 +627,6 @@ const pt: ContenutiRoadmap = {
     "Video Studio: linha de tempo multipista, importação de áudio, reels automáticos e publicação direta nas redes",
     "Um ponto de entrada claro para a IA no editor, com pincéis de retoque explícitos — adicionar, remover, recolorir",
     "Magic Start e uma tela com IA: de uma página em branco a uma primeira proposta de camadas reais e editáveis — és sempre tu a confirmar",
-    "Tradução completa de imagens e OCR que reconhece a fonte original além das palavras",
     "Qualidade verificável para renders 3D, medida numa coleção fixa de cenas",
     "Uma biblioteca criativa unificada: mosaicos, gráficos que se reabrem e editam, ícones animados com proveniência verificada",
     "Catálogos de modelos a crescer: coleções curadas, um catálogo de Planner mais rico e modelos da comunidade com contribuidores com nome",
@@ -745,7 +727,6 @@ const ru: ContenutiRoadmap = {
     "Видеостудия: многодорожечный таймлайн, импорт аудио, автоматические ролики и прямая публикация в соцсети",
     "Один понятный вход в ИИ редактора, с явными кистями ретуши — добавить, убрать, перекрасить",
     "Magic Start и ИИ-холст: с пустой страницы к первому предложению из настоящих редактируемых слоёв — подтверждаете всегда вы",
-    "Полный перевод изображений и OCR, узнающий оригинальный шрифт, а не только слова",
     "Проверяемое качество 3D-рендеров, измеренное на фиксированной коллекции сцен",
     "Единая творческая библиотека: мозаики, диаграммы, которые снова открываются и правятся, анимированные иконки с проверенным происхождением",
     "Растущие каталоги шаблонов: курировемые коллекции, более богатый каталог Planner и шаблоны сообщества с именными авторами",
@@ -846,7 +827,6 @@ const zh: ContenutiRoadmap = {
     "视频工作室：多轨时间线、音频导入、自动短片与直接发布到社交网络",
     "编辑器中清晰统一的 AI 入口，配以明确的修饰笔刷——添加、移除、重新着色",
     "Magic Start 与 AI 画布：从空白页面到第一份由真实可编辑图层组成的建议——始终由你确认",
-    "完整的图像翻译，以及能识别原始字体的 OCR 文字识别",
     "可验证的 3D 渲染质量，在一组固定场景上测量",
     "统一的创意素材库：拼贴、可重新打开并编辑的图表、来源经过验证的动画图标",
     "不断增长的模板目录：精选合集、更丰富的 Planner 目录，以及署名贡献者的社区模板",
@@ -987,14 +967,6 @@ const ar: ContenutiRoadmap = {
       title: "تقويم تحريري واجتماعي",
       text: "تخطيط المحتوى عبر الزمن، بجوار الأدوات التي تصنعه.",
     },
-    {
-      title: "تحرير صوتي أعمق",
-      text: "قص المقطع من المنتصف وسحب دقيق ومسارات متعددة.",
-    },
-    {
-      title: "الموسيقى: ترى ما يُشغَّل",
-      text: "توهج دوّار يحدد المسار قيد التشغيل، وشريط تقدم قابل للسحب يتيح التقديم والترجع داخل الأغنية.",
-    },
   ],
 };
 
@@ -1094,14 +1066,6 @@ const ja: ContenutiRoadmap = {
     {
       title: "編集カレンダーと SNS カレンダー",
       text: "作る道具のそばで、コンテンツを時間軸で計画。",
-    },
-    {
-      title: "さらに深い音声編集",
-      text: "クリップの途中カット、正確なドラッグ、複数トラック。",
-    },
-    {
-      title: "音楽：再生中が見える",
-      text: "回転する光で再生中のトラックを示し、ドラッグできるバーで曲の中を前後できます。",
     },
   ],
 };
@@ -1203,14 +1167,6 @@ const ko: ContenutiRoadmap = {
       title: "편집 캘린더와 소셜 캘린더",
       text: "만드는 도구 옆에서, 콘텐츠를 시간 축으로 계획합니다.",
     },
-    {
-      title: "더 깊은 오디오 편집",
-      text: "클립 중간 자르기, 정밀 드래그, 여러 트랙.",
-    },
-    {
-      title: "음악: 재생 중인 것이 보입니다",
-      text: "회전하는 빛이 재생 중인 트랙을 표시하고, 드래그 가능한 바로 노래 안을 앞뒤로 움직입니다.",
-    },
   ],
 };
 
@@ -1310,14 +1266,6 @@ const nl: ContenutiRoadmap = {
     {
       title: "Redactionele en sociale kalender",
       text: "Inhoud plannen over de tijd, naast de tools die het maken.",
-    },
-    {
-      title: "Diepere audiobewerking",
-      text: "Een clip middenin knippen, nauwkeurig slepen en meerdere sporen.",
-    },
-    {
-      title: "Muziek: je ziet wat speelt",
-      text: "Een draaiende gloed markeert het nummer dat speelt, en een versleepbare balk laat je in het nummer vooruit of achteruit.",
     },
   ],
 };
@@ -1419,14 +1367,6 @@ const pl: ContenutiRoadmap = {
       title: "Kalendarz redakcyjny i społecznościowy",
       text: "Planowanie treści w czasie, obok narzędzi, które je tworzą.",
     },
-    {
-      title: "Głębsza edycja audio",
-      text: "Cięcie klipu w połowie, precyzyjne przeciąganie i wiele ścieżek.",
-    },
-    {
-      title: "Muzyka: widać, co gra",
-      text: "Obracająca się poświata oznacza ścieżkę, którą słyszysz, a przeciągany pasek pozwala cofnąć się lub pójść naprzód w utworze.",
-    },
   ],
 };
 
@@ -1526,14 +1466,6 @@ const el: ContenutiRoadmap = {
     {
       title: "Σύνταξη και social ημερολόγιο",
       text: "Σχεδιασμός περιεχομένου στον χρόνο, δίπλα στα εργαλεία που το δημιουργούν.",
-    },
-    {
-      title: "Βαθύτερη επεξεργασία ήχου",
-      text: "Κοπή κλιπ στη μέση, ακριβές σύρσιμο και πολλαπλά κομμάτια.",
-    },
-    {
-      title: "Μουσική: βλέπετε τι παίζει",
-      text: "Περιστρεφόμενη λάμψη σημειώνει το κομμάτι που παίζει, και σύρετη μπάρα σε μετακινεί μπρος-πίσω στο τραγούδι.",
     },
   ],
 };
@@ -1635,14 +1567,6 @@ const sv: ContenutiRoadmap = {
       title: "Redaktionell och social kalender",
       text: "Planera innehåll över tid, bredvid verktygen som skapar det.",
     },
-    {
-      title: "Djupare ljudredigering",
-      text: "Klippa ett klipp på mitten, exakt dra och flera spår.",
-    },
-    {
-      title: "Musik: du ser vad som spelas",
-      text: "Ett roterande sken markerar spåret som spelas, och en dragbar bar låter dig gå framåt eller bakåt i låten.",
-    },
   ],
 };
 
@@ -1742,14 +1666,6 @@ const da: ContenutiRoadmap = {
     {
       title: "Redaktionel og social kalender",
       text: "Planlæg indhold over tid, ved siden af værktøjerne, der skaber det.",
-    },
-    {
-      title: "Dybere lydredigering",
-      text: "Klipning af et klip midt i, præcis træk og flere spor.",
-    },
-    {
-      title: "Musik: du ser, hvad der spiller",
-      text: "En roterende glød markerer sporet, der spiller, og en trækbar bjælke lader dig gå frem og tilbage i sangen.",
     },
   ],
 };
@@ -1851,14 +1767,6 @@ const no: ContenutiRoadmap = {
       title: "Redaksjonell og sosial kalender",
       text: "Planlegge innhold over tid, ved siden av verktøyene som skaper det.",
     },
-    {
-      title: "Dypere lydredigering",
-      text: "Klippe et klipp midt i, presis dra og flere spor.",
-    },
-    {
-      title: "Musikk: du ser hva som spilles",
-      text: "Et roterende skinn markerer sporet som spilles, og en dragbar linje lar deg bevege deg frem og tilbake i sangen.",
-    },
   ],
 };
 
@@ -1958,14 +1866,6 @@ const fi: ContenutiRoadmap = {
     {
       title: "Toimituksellinen ja somekalenteri",
       text: "Sisällön suunnittelu ajan yli, niiden työkalujen vieressä, joilla sitä luodaan.",
-    },
-    {
-      title: "Syvempi äänimuokkaus",
-      text: "Klipin leikkaus keskeltä, tarkka raahaus ja useat raidat.",
-    },
-    {
-      title: "Musiikki: näet, mikä soi",
-      text: "Pyörivä hehku merkitsee soivan raitaa, ja raahattava palkki liikuttaa sinua kappaleessa eteen- ja taaksepäin.",
     },
   ],
 };
@@ -2067,14 +1967,6 @@ const cs: ContenutiRoadmap = {
       title: "Redakční a sociální kalendář",
       text: "Plánování obsahu v čase, vedle nástrojů, které ho tvoří.",
     },
-    {
-      title: "Hlubší úprava zvuku",
-      text: "Stříhání klipu uprostřed, přesné tažení a více stop.",
-    },
-    {
-      title: "Hudba: vidíte, co hraje",
-      text: "Otáčející se záře označuje přehrávanou stopu a tažná lišta vás ve skladbě posune dopředu či dozadu.",
-    },
   ],
 };
 
@@ -2174,14 +2066,6 @@ const sk: ContenutiRoadmap = {
     {
       title: "Redakčný a sociálny kalendár",
       text: "Plánovanie obsahu v čase, vedľa nástrojov, ktoré ho tvoria.",
-    },
-    {
-      title: "Hlbšia úprava zvuku",
-      text: "Strih klipu v polovici, presné ťahanie a viac stop.",
-    },
-    {
-      title: "Hudba: vidíte, čo hrá",
-      text: "Otáčajúca sa žiara označuje prehrávanú stopu a ťahateľná lišta vás v skladbe posúva dopredu či dozadu.",
     },
   ],
 };
@@ -2283,14 +2167,6 @@ const hu: ContenutiRoadmap = {
       title: "Szerkesztőségi és közösségi naptár",
       text: "Tartalomtervezés időben, a létrehozó eszközök mellett.",
     },
-    {
-      title: "Mélyebb hang szerkesztés",
-      text: "Klip kettévágása, pontos húzás és több sáv.",
-    },
-    {
-      title: "Zene: látja, mi szól",
-      text: "Forgó fény jelzi a játszott számot, és húzható sávval léphet előre vagy hátra a dalban.",
-    },
   ],
 };
 
@@ -2390,14 +2266,6 @@ const ro: ContenutiRoadmap = {
     {
       title: "Calendar editorial și social",
       text: "Planificarea conținutului în timp, lângă uneltele care îl creează.",
-    },
-    {
-      title: "Editare audio mai profundă",
-      text: "Decuparea unui clip la mijloc, tragere precisă și mai multe piese.",
-    },
-    {
-      title: "Muzică: vezi ce se redă",
-      text: "O strălucire rotativă marchează piesa care se redă, iar o bară tratabilă te mișcă prin cântec.",
     },
   ],
 };
@@ -2499,14 +2367,6 @@ const bg: ContenutiRoadmap = {
       title: "Редакционен и социален календар",
       text: "Планиране на съдържание във времето, до инструментите, които го създават.",
     },
-    {
-      title: "По-дълбоко аудио редактиране",
-      text: "Рязане на клип по средата, прецизно влачене и няколко писти.",
-    },
-    {
-      title: "Музика: виждате какво свири",
-      text: "Въртящо се сияние отбелязва пистата, която свири, и плъзгач ви движи напред и назад в песента.",
-    },
   ],
 };
 
@@ -2606,14 +2466,6 @@ const hr: ContenutiRoadmap = {
     {
       title: "Urednički i društveni kalendar",
       text: "Planiranje sadržaja kroz vrijeme, uz alate koji ga stvaraju.",
-    },
-    {
-      title: "Dublja obrada zvuka",
-      text: "Rezanje isječka na pola, precizno povlačenje i više kanala.",
-    },
-    {
-      title: "Glazba: vidite što svira",
-      text: "Rotirajući sjaj označava pjesmu koja svira, a povlačna traka vas pomiče unutar pjesme.",
     },
   ],
 };
@@ -2715,14 +2567,6 @@ const sl: ContenutiRoadmap = {
       title: "Uredniški in družbeni koledar",
       text: "Načrtovanje vsebine skozi čas, poleg orodij, ki jo ustvarjajo.",
     },
-    {
-      title: "Boljše urejanje zvoka",
-      text: "Rez klipa na polovici, natančno vlečenje in več sledi.",
-    },
-    {
-      title: "Glasba: vidite, kaj se predvaja",
-      text: "Vrtenje svetlobe označuje skladbo, ki se predvaja, in vlečna vrstica vas po skladbi premakne naprej ali nazaj.",
-    },
   ],
 };
 
@@ -2822,14 +2666,6 @@ const et: ContenutiRoadmap = {
     {
       title: "Toimetuse ja sotsiaalmeedia kalender",
       text: "Sisu planeerimine ajas, tööriistade kõrval, mis seda loovad.",
-    },
-    {
-      title: "Sügavam heli redigeerimine",
-      text: "Klipi lõikamine pooleks, täpne lohistamine ja mitu rada.",
-    },
-    {
-      title: "Muusika: näed, mis mängib",
-      text: "Pöörlev sära näitab mängivat rada ja lohistatav riba liigutab sind laulus edasi-tagasi.",
     },
   ],
 };
@@ -2931,14 +2767,6 @@ const lv: ContenutiRoadmap = {
       title: "Redakcijas un sociālais kalendārs",
       text: "Satura plānošana laikā, blakus rīkiem, kas to veido.",
     },
-    {
-      title: "Dziļāka audio rediģēšana",
-      text: "Klipa griešana pusvidū, precīsta vilkšana un vairākas celiņas.",
-    },
-    {
-      title: "Mūzika: redzat, kas atskan",
-      text: "Rotējošs mirdzums atzīmē atskaņoto celiņu, un vilkamā josla ļauj pārvietoties pa dziesmu.",
-    },
   ],
 };
 
@@ -3038,14 +2866,6 @@ const lt: ContenutiRoadmap = {
     {
       title: "Redakcinis ir socialinis kalendorius",
       text: "Turinio planavimas laike, šalia įrankių, kurie jį kuria.",
-    },
-    {
-      title: "Gilensesnis garso redagavimas",
-      text: "Klipo pjūvis per vidurį, tikslus tempimas ir keli takeliai.",
-    },
-    {
-      title: "Muzika: matote, kas groja",
-      text: "Sukantis švytėjimas žymi grojamą takelį, o tempiama juosta leidžia pirmyn ar atgal dainoje.",
     },
   ],
 };
@@ -3147,14 +2967,6 @@ const uk: ContenutiRoadmap = {
       title: "Редакційний і соціальний календар",
       text: "Планування вмісту в часі, поруч з інструментами, які його створюють.",
     },
-    {
-      title: "Глибше редагування аудіо",
-      text: "Різання кліпу посередині, точне перетягування та кілька доріжок.",
-    },
-    {
-      title: "Музика: видно, що грає",
-      text: "Обертове сяйво позначає трек, що грає, а перетягувана смуга дозволяє рухатися піснею вперед і назад.",
-    },
   ],
 };
 
@@ -3254,14 +3066,6 @@ const be: ContenutiRoadmap = {
     {
       title: "Рэдакцыйны і сацыяльны каляндар",
       text: "Планаванне зместу ў часе, побач з інструментамі, што яго ствараюць.",
-    },
-    {
-      title: "Глыбейшае рэдагаванне гуку",
-      text: "Разрэз кліпа пасярэдзіне, дакладнае перацягванне і некалькі дарожак.",
-    },
-    {
-      title: "Музыка: відаць, што грае",
-      text: "Крутячыся свячэнне пазначае трэк, што грае, а перацягвальная паласа дазваляе рухацца пясняй наперад і назад.",
     },
   ],
 };
@@ -3363,14 +3167,6 @@ const sq: ContenutiRoadmap = {
       title: "Kalendari editorial dhe social",
       text: "Planifikimi i përmbajtjes në kohë, pranë mjeteve që e krijojnë.",
     },
-    {
-      title: "Redaktim më i thellë zeri",
-      text: "Prerje e klipit në mes, tërheqje e saktë dhe disa pista.",
-    },
-    {
-      title: "Muzikë: shihni çfarë luan",
-      text: "Një shkëlqim rrotullues shënon pistën që luan, dhe një shirit i tërheqshëm ju lëviz përpara ose mbrapa në këngë.",
-    },
   ],
 };
 
@@ -3470,14 +3266,6 @@ const ca: ContenutiRoadmap = {
     {
       title: "Calendari editorial i social",
       text: "Planificar contingut en el temps, al costat de les eines que el creen.",
-    },
-    {
-      title: "Edició d'àudio més profunda",
-      text: "Tallar un clip pel mig, arrossegament precís i diverses pistes.",
-    },
-    {
-      title: "Música: veus què sona",
-      text: "Una resplendor giratòria marca la pista que sona, i una barra arrossegable et mou dins la cançó.",
     },
   ],
 };
@@ -3579,14 +3367,6 @@ const eu: ContenutiRoadmap = {
       title: "Argitalpen eta gizarte-egutegia",
       text: "Edukiak denboran zehar planifikatzea, sortzen duten tresnen ondoan.",
     },
-    {
-      title: "Audio edizio sakonagoa",
-      text: "Klipa erdian moztea, arraste zehatza eta hainbat pista.",
-    },
-    {
-      title: "Musika: ikusten duzu zer jotzen den",
-      text: "Biratze distira batek jotzen ari den pista markatzen du, eta arrastagarri den barra batek kantuaren barruan aurrera eta atzera mugitzen zaitu.",
-    },
   ],
 };
 
@@ -3686,14 +3466,6 @@ const ga: ContenutiRoadmap = {
     {
       title: "Féilire eagarthóireachta agus sóisialta",
       text: "Pleanáil ábhar thar am, in aice leis na huirlisí a chruthaíonn é.",
-    },
-    {
-      title: "Eagarthóireacht fuaime níos doimhne",
-      text: "Gearradh gearrthóga leathbhealaigh, tarraingthe cruinne agus go leor rianta.",
-    },
-    {
-      title: "Ceol: feiceann tú cad atá á sheinm",
-      text: "Marcálann solas rothlach an rian atá á seinm, agus ligeann barra tarraingthe duit dul ar aghaidh nó siar sa amhrán.",
     },
   ],
 };
