@@ -1,5 +1,17 @@
 # LETTERA D'INCARICO 201 — IL MIGRATORE CANONICO, tranche 2 e 3 (incarico 194; esecutore: ChatGPT Astra)
 
+## IN BREVE (dieci righe, per Marco)
+
+- **Problema**: oggi le tabelle del database le creano tre pezzi di codice diversi, da soli, a ogni avvio. Il migratore nuovo (194) governa solo una parte.
+- **Obiettivo**: le tabelle nascono **solo** dal migratore. I vecchi creatori si spengono.
+- **Tranche 2** (un ramo, 4 commit): i vecchi creatori smettono di scrivere quando il database è governato; un test vieta di aggiungerci DDL nuovo; un comando aggiorna il manifesto senza mani sul DB.
+- **Tranche 3** (più rami): il registro drizzle viene allineato alla produzione, una famiglia di tabelle per volta, con due guardie: la migrazione non cambia nulla in produzione, e `generate` dice zero. Alla fine i vecchi creatori si cancellano.
+- **Chi fa cosa**: Astra scrive codice e prove su PGlite, mai contro la produzione. ZCode fonde e lancia il rito, che scrive in produzione.
+- **Tre decisioni** (D1, D2, D3, sezione 1) che ZCode conferma alla fusione della Tranche 2.
+- **Fine**: nella mappa `outsideStatements`, `futureStatements` e `invisibleColumns` sono tutti **0**.
+
+Il resto della lettera è il dettaglio per l'esecutore.
+
 > Scritta dal cervello di cantiere il 10/9/2026 su `origin/main` a 4debf265f
 > (produzione online a 50e8d41b7, ricevuta del rito 633c411f3). Continua la
 > 194 (T0 mappa, T1 `migra-db.mjs`: e90d95d7, d94a7583, fusi il 5/9). Da
