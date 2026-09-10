@@ -1,0 +1,17 @@
+import { chromium } from "playwright";
+import { BASE_URL, launchOptions } from "./smoke-env.mjs";
+const b = await chromium.launch(launchOptions);
+const p = await b.newPage({ viewport: { width: 1440, height: 900 } });
+const errs = [];
+p.on("console", (m) => { if (m.type() === "error") errs.push(m.text().slice(0, 250)); });
+p.on("pageerror", (e) => errs.push("PAGEERROR " + String(e).slice(0, 400)));
+await p.goto(`${BASE_URL}/demo`, { waitUntil: "domcontentloaded", timeout: 90000 });
+await p.waitForFunction(() => !!window.__ed, { timeout: 90000 });
+await p.locator('[data-testid="sidebar-shapes"]').click();
+await p.waitForTimeout(3000);
+console.log("elements-home:", await p.locator('[data-testid="elements-home"]').count());
+console.log("elements-cats:", await p.locator('[data-testid="elements-cats"]').count());
+console.log("righe:", await p.evaluate(() => document.querySelectorAll("[data-testid^='riga-elementi-']").length));
+console.log("errori:", errs.slice(0, 6));
+await p.screenshot({ path: "/home/immaginia/prove/202/sonda.png" });
+await b.close();

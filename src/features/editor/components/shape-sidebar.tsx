@@ -137,6 +137,10 @@ import {
   type VistaElementi,
 } from "@/features/editor/data/sottocategorie-elementi";
 import {
+  ORDINE_ELEMENTI,
+  type VoceOrdineElementi,
+} from "@/features/editor/data/ordine-elementi";
+import {
   ELENCO_LICENZE_ICONE,
   TOTALE_ICONE,
 } from "@/features/editor/utils/icone-licenze";type ModuloIconify = typeof import("@/features/editor/utils/icone-iconify");
@@ -367,6 +371,16 @@ const CatalogShapePreview = ({ id }: { id: string }) => {
     </svg>
   );
 };
+
+// La tessera-immagine degli adesivi (recenti e riga «Adesivi», voce 299):
+// un posto solo con la disabilitazione — l'anteprima è un PNG piccolo del
+// public, next/image non aggiungerebbe niente.
+const ImgSticker = ({ file, alt }: { file: string; alt: string }) => (
+  <>
+    {/* eslint-disable-next-line @next/next/no-img-element */}
+    <img src={`/stickers/${file}`} alt={alt} loading="lazy" className="h-full w-full object-contain" />
+  </>
+);
 
 // Anteprima cornice porta-foto (#76)
 const FramePrev = ({ id }: { id: string }) => {
@@ -982,6 +996,36 @@ export const ShapeSidebar = ({
     { k: "numbers", label: "shapes.cat.numbers", icon: Hash, tile: "bg-lime-100 text-lime-700" },
   ];
 
+  // ── VOCE 299 (incarico 202): «Vedi tutto» delle righe. Lo stesso gesto
+  // delle card di ieri (setView / strumento / ricerca), più lo scorrimento
+  // per le stelle: la vista `shapes` si monta al render successivo, quindi
+  // l'ancora la cerca un effetto e poi si spegne da sola. ──
+  const [scorrimentoA, setScorrimentoA] = useState<string | null>(null);
+  useEffect(() => {
+    if (!scorrimentoA) return;
+    const gruppo = document.querySelector(`[data-testid="${scorrimentoA}"]`);
+    gruppo?.scrollIntoView({ behavior: "smooth", block: "start" });
+    setScorrimentoA(null);
+  }, [scorrimentoA, view]);
+
+  const vediTuttoDi = (voce: VoceOrdineElementi) => {
+    if (voce.ricerca) {
+      setQ(voce.ricerca);
+      return;
+    }
+    if (voce.vediTutto === "frames") {
+      (window as unknown as { __corniciVista?: string }).__corniciVista = voce.id === "collage" ? "collage" : "cornici";
+      onChangeActiveTool("frames");
+      return;
+    }
+    if (voce.vediTutto === "qr") {
+      onChangeActiveTool("qr");
+      return;
+    }
+    setView(voce.vediTutto);
+    if (voce.scorrimentoA) setScorrimentoA(voce.scorrimentoA);
+  };
+
   const home = !qq && view === null;
   // ── VOCE 144-B: L'APPARTENENZA ALLA VISTA È UN DATO ──
   // Chi può stare in che vista lo dice la mappa `SOTTOCATEGORIE`
@@ -1054,8 +1098,7 @@ export const ShapeSidebar = ({
     if (r.k === "sticker")
       return (
         <button className={cls} onClick={() => addSticker(r.id)} aria-label={r.id}>
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src={`/stickers/${r.id}`} alt="" className="h-full w-full object-contain" />
+          <ImgSticker file={r.id} alt="" />
         </button>
       );
     return null;
@@ -1107,7 +1150,12 @@ export const ShapeSidebar = ({
       <ScrollArea>
         {/* ── HOME: recenti → consigliati → categorie (come Canva) ── */}
         {home && (
-          <div data-testid="elements-home">
+          // contain:inline-size: lo scroll-area del pannello è un `display:
+          // table` che si lascia allargare dal contenuto — senza questo il
+          // contenuto delle strisce sporge oltre il bordo (voce 299: la
+          // misura a 1440/390 l'ha portata alla luce, il «recenti» di ieri
+          // sforava già di alcuni pixel, mai misurato prima).
+          <div data-testid="elements-home" className="[contain:inline-size]">
             {recents.length > 0 && (
               <>
                 <div className="px-4 pt-4 pb-2">
@@ -1175,93 +1223,187 @@ export const ShapeSidebar = ({
             <div className="px-4 pt-5 pb-2">
               <SectionTitle>{t("elements.browse")}</SectionTitle>
             </div>
-            <div className="grid grid-cols-3 gap-x-3 gap-y-4 px-4 pb-6" data-testid="elements-cats">
-              {CATS.map((c) => (
-                <button
-                  key={c.k}
-                  type="button"
-                  data-testid={`cat-card-${c.k}`}
-                  onClick={() => setView(c.k)}
-                  className="group flex flex-col items-center gap-1.5"
-                >
-                  <span
-                    className={cn(
-                      "relative w-full aspect-square max-w-[84px] rounded-2xl flex items-center justify-center shadow-sm transition-transform duration-150 group-hover:scale-105 group-hover:shadow-md",
-                      c.tile,
+            {/* ── VOCE 299 (incarico 202): la home a RIGHE, nell'ordine di
+                Marco. L'ordine è un dato (ordine-elementi.ts): le sette voci
+                sue per prime, poi le altre — nessuna categoria orfana. Ogni
+                riga: titolo + «Vedi tutto» (che porta il testid `cat-card-*`
+                di oggi e fa lo stesso gesto della card: le 11 prove che
+                entrano dalle card non cambiano) + striscia orizzontale di
+                anteprime con i gestori che esistono. ── */}
+            <div data-testid="elements-cats" className="pb-6">
+              {ORDINE_ELEMENTI.map((voce) => (
+                <div key={voce.id} data-testid={voce.testid}>
+                  <div className="flex items-center justify-between gap-2 px-4 pt-4 pb-2">
+                    <SectionTitle>{t(voce.etichetta)}</SectionTitle>
+                    <button
+                      type="button"
+                      data-testid={voce.catCard}
+                      onClick={() => vediTuttoDi(voce)}
+                      className="shrink-0 text-[12px] font-medium text-primary hover:underline"
+                    >
+                      {t("elements.seeAll")}
+                    </button>
+                  </div>
+                  <div className="flex gap-2 px-4 overflow-x-auto pb-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+                    {voce.id === "forme" && (
+                      <>
+                        {Object.keys(BASIC).slice(0, 5).map((id) => {
+                          const B = BASIC[id];
+                          const I = B.icon as any;
+                          return (
+                            <button
+                              key={id}
+                              onClick={() => addBasic(id)}
+                              aria-label={id}
+                              className="grid h-[68px] w-[68px] shrink-0 place-items-center border rounded-xl p-3 hover:border-primary/60 hover:bg-primary/5 transition text-[#453F5C]"
+                            >
+                              <I className={cn("h-full w-full", B.cls)} />
+                            </button>
+                          );
+                        })}
+                        {SHAPE_CATALOG.slice(0, 3).map((s) => (
+                          <button
+                            key={s.id}
+                            onClick={() => addShape(s.id)}
+                            aria-label={s.id}
+                            data-testid={testidDi(s.id)}
+                            className="grid h-[68px] w-[68px] shrink-0 place-items-center border rounded-xl p-2.5 hover:border-primary/60 hover:bg-primary/5 transition text-[#453F5C]"
+                          >
+                            <span className="grid h-full w-full place-items-center">
+                              <CatalogShapePreview id={s.id} />
+                            </span>
+                          </button>
+                        ))}
+                      </>
                     )}
-                  >
-                    <c.icon className="size-8" />
-                    {c.count && (
-                      <span className="absolute right-1.5 top-1.5 rounded-full bg-card/90 px-1.5 py-0.5 text-[10px] font-semibold leading-none text-foreground shadow-sm">
-                        {c.count}
-                      </span>
+                    {voce.id === "cornici" && FRAME_CATALOG.slice(0, 6).map((f) => (
+                      <button
+                        key={f.id}
+                        aria-label={f.id}
+                        onClick={() => {
+                          (window as unknown as { __corniciVista?: string }).__corniciVista = "cornici";
+                          onChangeActiveTool("frames");
+                        }}
+                        className="grid h-[68px] w-[68px] shrink-0 place-items-center border rounded-xl p-2 hover:border-primary/60 hover:bg-primary/5 transition [&_svg]:h-auto [&_svg]:max-h-full [&_svg]:max-w-full"
+                      >
+                        <FramePrev id={f.id} />
+                      </button>
+                    ))}
+                    {(voce.id === "tabelle" || voce.id === "grafici" || voce.id === "numeri") && (
+                      <button
+                        aria-label={t(voce.etichetta)}
+                        onClick={() => setView(voce.vediTutto as VistaElementi)}
+                        className="grid h-[68px] w-[68px] shrink-0 place-items-center border rounded-xl hover:border-primary/60 hover:bg-primary/5 transition"
+                      >
+                        {voce.id === "tabelle" && <Table className="size-7" />}
+                        {voce.id === "grafici" && <BarChart3 className="size-7" />}
+                        {voce.id === "numeri" && <Hash className="size-7" />}
+                      </button>
                     )}
-                  </span>
-                  <span className="text-[13px] font-medium text-foreground leading-tight">
-                    {t(c.label)}
-                  </span>
-                </button>
+                    {voce.id === "icone" && ICONS.slice(0, 8).map((Icon, i) => (
+                      <button
+                        key={i}
+                        title={ICON_LABELS[i]}
+                        aria-label={ICON_LABELS[i]}
+                        data-testid={`icon-${i}`}
+                        onClick={() => addIconAt(i)}
+                        className="grid h-[68px] w-[68px] shrink-0 place-items-center border rounded-xl p-2.5 hover:border-primary/60 hover:bg-primary/5 transition text-[#453F5C]"
+                      >
+                        <Icon className="h-full w-full" />
+                      </button>
+                    ))}
+                    {voce.id === "stelle" && SHAPE_CATALOG.filter((f) => f.categoria === "stelle-poligoni").slice(0, 8).map((s) => (
+                      <button
+                        key={s.id}
+                        onClick={() => addShape(s.id)}
+                        aria-label={s.id}
+                        data-testid={testidDi(s.id)}
+                        className="grid h-[68px] w-[68px] shrink-0 place-items-center border rounded-xl p-2.5 hover:border-primary/60 hover:bg-primary/5 transition text-[#453F5C]"
+                      >
+                        <span className="grid h-full w-full place-items-center">
+                          <CatalogShapePreview id={s.id} />
+                        </span>
+                      </button>
+                    ))}
+                    {voce.id === "frecce" && arrowMatches.slice(0, 8).map((def) => (
+                      <button
+                        key={def.id}
+                        type="button"
+                        aria-label={def.id}
+                        data-arrow-id={def.id}
+                        onClick={() => addArrowEl(def.id)}
+                        className="grid h-[68px] w-[96px] shrink-0 place-items-center border rounded-xl p-2.5 text-[#1A1533] hover:border-primary/60 hover:bg-primary/5 transition items-center"
+                      >
+                        <ArrowPrev def={def} />
+                      </button>
+                    ))}
+                    {voce.id === "nuvole" && (
+                      <button
+                        aria-label={t(voce.etichetta)}
+                        onClick={() => setQ(voce.ricerca ?? "nuvola")}
+                        className="grid h-[68px] w-[68px] shrink-0 place-items-center border rounded-xl p-3 hover:border-primary/60 hover:bg-primary/5 transition text-[#453F5C]"
+                      >
+                        <FaCloud className="h-full w-full" />
+                      </button>
+                    )}
+                    {voce.id === "bottoni" && buttonMatches.slice(0, 6).map((def) => (
+                      <button
+                        key={def.id}
+                        type="button"
+                        aria-label={def.id}
+                        onClick={() => addButton(def.id)}
+                        className="grid h-[68px] w-[104px] shrink-0 place-items-center border rounded-xl p-2 bg-card hover:border-primary/40 hover:bg-muted transition"
+                      >
+                        <ButtonPrev def={def} />
+                      </button>
+                    ))}
+                    {voce.id === "decori" && decorMatches.slice(0, 8).map((def) => (
+                      <button
+                        key={def.id}
+                        type="button"
+                        aria-label={def.id}
+                        onClick={() => addDecor(def.id)}
+                        className="grid h-[68px] w-[68px] shrink-0 place-items-center border rounded-xl p-2 bg-card hover:border-primary/40 hover:bg-muted transition"
+                      >
+                        <DecorPrev def={def} />
+                      </button>
+                    ))}
+                    {voce.id === "adesivi" && STICKERS.slice(0, 8).map((s) => (
+                      <button
+                        key={s.file}
+                        type="button"
+                        aria-label={s.label}
+                        title={s.label}
+                        onClick={() => addSticker(s.file)}
+                        className="grid h-[68px] w-[68px] shrink-0 place-items-center border rounded-xl p-1.5 bg-card hover:border-primary/40 hover:bg-muted transition"
+                      >
+                    <ImgSticker file={s.file} alt={s.label} />
+                      </button>
+                    ))}
+                    {voce.id === "collage" && (
+                      <button
+                        aria-label={t(voce.etichetta)}
+                        onClick={() => {
+                          (window as unknown as { __corniciVista?: string }).__corniciVista = "collage";
+                          onChangeActiveTool("frames");
+                        }}
+                        className="grid h-[68px] w-[68px] shrink-0 place-items-center border rounded-xl hover:border-primary/60 hover:bg-primary/5 transition text-cyan-700 bg-cyan-100"
+                      >
+                        <LayoutGrid className="size-7" />
+                      </button>
+                    )}
+                    {voce.id === "qr" && (
+                      <button
+                        aria-label={t(voce.etichetta)}
+                        onClick={() => onChangeActiveTool("qr")}
+                        className="grid h-[68px] w-[68px] shrink-0 place-items-center border rounded-xl hover:border-primary/60 hover:bg-primary/5 transition text-foreground bg-muted"
+                      >
+                        <QrCode className="size-7" />
+                      </button>
+                    )}
+                  </div>
+                </div>
               ))}
-              {/* INCARICO 74: le cornici non sono piu' una vista duplicata di
-                  Elementi: la card apre la CORSIA dedicata (le 44 complete,
-                  col riempimento della voce 169). */}
-              <button
-                type="button"
-                data-testid="cat-card-frames"
-                onClick={() => {
-                  (window as unknown as { __corniciVista?: string }).__corniciVista = "cornici";
-                  onChangeActiveTool("frames");
-                }}
-                className="group flex flex-col items-center gap-1.5"
-              >
-                <span className="relative flex aspect-square w-full max-w-[84px] items-center justify-center rounded-2xl bg-indigo-100 text-indigo-700 shadow-sm transition-transform duration-150 group-hover:scale-105 group-hover:shadow-md">
-                  <Frame className="size-8" />
-                  <span className="absolute right-1.5 top-1.5 rounded-full bg-card/90 px-1.5 py-0.5 text-[10px] font-semibold leading-none text-foreground shadow-sm">
-                    {String(FRAME_CATALOG.length)}
-                  </span>
-                </span>
-                <span className="text-[13px] font-medium text-foreground leading-tight">
-                  {t("elements.cat.frames")}
-                </span>
-              </button>
-              {/* Il collage esisteva gia', ma viveva nel pannello Cornici,
-                  nascosto per impostazione predefinita. Una persona che cerca
-                  un mosaico non deve sapere che tecnicamente e' una griglia
-                  di cornici: questa card apre direttamente il motore vero. */}
-              <button
-                type="button"
-                data-testid="cat-card-collage"
-                onClick={() => {
-                  (window as unknown as { __corniciVista?: string }).__corniciVista = "collage";
-                  onChangeActiveTool("frames");
-                }}
-                className="group flex flex-col items-center gap-1.5"
-              >
-                <span className="relative flex aspect-square w-full max-w-[84px] items-center justify-center rounded-2xl bg-cyan-100 text-cyan-700 shadow-sm transition-transform duration-150 group-hover:scale-105 group-hover:shadow-md">
-                  <LayoutGrid className="size-8" />
-                  <span className="absolute right-1.5 top-1.5 rounded-full bg-card/90 px-1.5 py-0.5 text-[10px] font-semibold leading-none text-foreground shadow-sm">
-                    8
-                  </span>
-                </span>
-                <span className="text-[13px] font-medium leading-tight text-foreground">
-                  {t("collage.title")}
-                </span>
-              </button>
-              {/* QR dentro Elementi (Marco 18/7): apre il pannello QR
-                  completo — la voce in barra è ora opzionale */}
-              <button
-                type="button"
-                data-testid="cat-card-qr"
-                onClick={() => onChangeActiveTool("qr")}
-                className="group flex flex-col items-center gap-1.5"
-              >
-                <span className="w-full aspect-square max-w-[84px] rounded-2xl bg-muted text-foreground flex items-center justify-center shadow-sm transition-transform duration-150 group-hover:scale-105 group-hover:shadow-md">
-                  <QrCode className="size-8" />
-                </span>
-                <span className="text-[13px] font-medium text-foreground leading-tight">
-                  {t("rail.qr")}
-                </span>
-              </button>
             </div>
           </div>
         )}
