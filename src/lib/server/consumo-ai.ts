@@ -31,7 +31,7 @@
 import { sql } from "drizzle-orm";
 
 import { db } from "@/db/drizzle";
-import { meseDi, type OperazioneAi } from "@/features/ai/quota";
+import { giornoDi, meseDi, type OperazioneAi } from "@/features/ai/quota";
 import { rowsOf } from "@/lib/server/sql-rows";
 
 /** Quante operazioni care ha fatto questa persona nel mese corrente. */
@@ -72,8 +72,34 @@ export const segnaConsumo = async (
       ON CONFLICT ("userId", "mese", "operazione")
       DO UPDATE SET "n" = "consumo_ai"."n" + 1, "aggiornatoIl" = now()
     `);
+    // VOCE 162: il doppio upsert. Il mese conta il costo, il giorno ferma
+    // l'abuso: due tabelle, due finestre, un solo gesto.
+    const giorno = giornoDi(adesso);
+    await db.execute(sql`
+      INSERT INTO "consumo_ai_giorno" ("userId", "giorno", "operazione", "n")
+      VALUES (${userId}, ${giorno}, ${operazione}, 1)
+      ON CONFLICT ("userId", "giorno", "operazione")
+      DO UPDATE SET "n" = "consumo_ai_giorno"."n" + 1, "aggiornatoIl" = now()
+    `);
   } catch {
     /* contare non deve poter rompere una generazione riuscita */
+  }
+};
+
+/** Le operazioni AI care di OGGI (UTC). Stessa legge del mese, finestra più corta. */
+export const consumoDelGiorno = async (
+  userId: string,
+  adesso: Date = new Date(),
+): Promise<number> => {
+  try {
+    const giorno = giornoDi(adesso);
+    const r = await db.execute(sql`
+      SELECT COALESCE(SUM("n"), 0)::int AS "tot"
+      FROM "consumo_ai_giorno" WHERE "userId" = ${userId} AND "giorno" = ${giorno}
+    `);
+    return Number(rowsOf(r)[0]?.tot ?? 0);
+  } catch {
+    return 0;
   }
 };
 

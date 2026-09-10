@@ -125,6 +125,31 @@ export const quotaEsaurita = async (c: Context, operazione: OperazioneAi) => {
     const limiti = await leggiLimiti().catch(() => null);
     const stato = conLimiti(usate, piano, limiti?.effettivi[piano]?.aiMese);
     c.header("X-Quota-AI-Restanti", String(stato.restanti));
+    // ── VOCE 162: IL TETTO GIORNALIERO, DOPO QUELLO MENSILE ──────────────────
+    // Se il mese non è esaurito, il giorno può esserlo: 5 gratis, 25 pro.
+    // Il 429 porta `finestra: "giorno"` e `sbloccaAlle` a mezzanotte UTC —
+    // il chiamante sa che basta aspettare, non che il prodotto è rotto.
+    const { consumoDelGiorno } = await import("@/lib/server/consumo-ai");
+    const { statoQuotaGiorno, giornoDi } = await import("@/features/ai/quota");
+    const usateOggi = await consumoDelGiorno(userId);
+    const oggi = statoQuotaGiorno(usateOggi, piano);
+    if (oggi.esaurita) {
+      const mezzanotte = new Date();
+      mezzanotte.setUTCHours(24, 0, 0, 0);
+      c.header("X-Quota-AI-Restanti-Oggi", String(oggi.restanti ?? 0));
+      return c.json(
+        {
+          data: null,
+          error: "quota-ai-giorno",
+          usate: oggi.usate,
+          quota: oggi.quota,
+          piano,
+          finestra: "giorno" as const,
+          sbloccaAlle: giornoDi(mezzanotte),
+        },
+        429,
+      );
+    }
     if (!stato.esaurita) return null;
     // Il motivo arriva dritto all'interfaccia con i due numeri dentro:
     // «hai finito» senza dire quanto e di che periodo fa riprovare all'infinito.

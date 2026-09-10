@@ -3,10 +3,13 @@ import test from "node:test";
 
 import {
   OPERAZIONI_CARE,
+  QUOTA_GIORNALIERA,
   consumaQuota,
+  giornoDi,
   meseDi,
   quotaMensile,
   statoQuota,
+  statoQuotaGiorno,
 } from "../src/features/ai/quota";
 import { QUOTE } from "../src/features/prezzi/listino";
 
@@ -100,4 +103,50 @@ test("il mese si scrive in UTC, non nell'ora di chi guarda", () => {
   // E gennaio ha lo zero davanti, altrimenti «2026-1» e «2026-10» si
   // ordinerebbero al contrario in una query.
   assert.equal(meseDi(new Date("2026-01-05T12:00:00Z")), "2026-01");
+});
+
+// ── VOCE 162 / LETTERA 217: IL TETTO GIORNALIERO, DOPO QUELLO MENSILE ────────
+// Il mese ferma il costo; il giorno ferma l'abuso. Le prove qui sotto
+// congelano i numeri decisi il 17/8: se qualcuno li tocca, queste righe
+// chiedono perché — non è un numero qualunque, è quello che la pagina dei
+// prezzi promette a chi la legge.
+
+test("i tetti giornalieri sono quelli decisi il 17/8, e Ultra non ne ha", () => {
+  assert.equal(QUOTA_GIORNALIERA.gratis, 5);
+  assert.equal(QUOTA_GIORNALIERA.pro, 25);
+  // Ultra paga per non incontrare mai il muro in un giorno di lavoro vero:
+  // il tetto mensile basta.
+  assert.equal(QUOTA_GIORNALIERA.ultra, null);
+});
+
+test("il tetto giornaliero ferma al numero giusto, e non va sotto zero", () => {
+  // A quattro su cinque si può ancora; alla quinta no, e non scende di più.
+  assert.equal(statoQuotaGiorno(4, "gratis").restanti, 1);
+  assert.equal(statoQuotaGiorno(4, "gratis").esaurita, false);
+  const piena = statoQuotaGiorno(5, "gratis");
+  assert.equal(piena.restanti, 0);
+  assert.equal(piena.esaurita, true);
+  // Il nono tentativo su cinque non produce «-4 restanti»: lo stesso verso
+  // giusto di `statoQuota` (voce 88).
+  assert.equal(statoQuotaGiorno(9, "gratis").restanti, 0);
+  // Il Pro ha il suo numero, non quello del gratis.
+  assert.equal(statoQuotaGiorno(5, "pro").esaurita, false);
+  assert.equal(statoQuotaGiorno(25, "pro").esaurita, true);
+});
+
+test("chi non ha tetto giornaliero non incontra mai il blocco del giorno", () => {
+  const s = statoQuotaGiorno(999, "ultra");
+  assert.equal(s.quota, null);
+  assert.equal(s.restanti, null);
+  assert.equal(s.esaurita, false);
+});
+
+test("il giorno si scrive in UTC, stessa legge del mese", () => {
+  // Le 00:30 del 12 settembre a Roma sono ancora l'11 settembre in UTC: se
+  // il contatore e il blocco non usassero la stessa chiave, uno dei due
+  // conterebbe su un giorno che l'altro non vede.
+  assert.equal(giornoDi(new Date("2026-09-11T22:30:00Z")), "2026-09-11");
+  assert.equal(giornoDi(new Date("2026-09-01T00:30:00Z")), "2026-09-01");
+  // E lo zero davanti, perché «2026-9-1» non si ordina come «2026-10-1».
+  assert.equal(giornoDi(new Date("2026-09-05T12:00:00Z")), "2026-09-05");
 });

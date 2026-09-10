@@ -97,12 +97,17 @@ test("le quote sono quelle dell'offerta, e crescono col piano", () => {
   // gia' successo lo stesso giorno, con `prezzi.ts` a 25 GB e il listino
   // canonico fermo a 5.
   assert.deepEqual(QUOTE.pro, { spazioMB: 25_000, brandKit: 5, canzoniMese: 0, canzoniBonus: 0, aiMese: 400 });
+  // ⚠️ 1.200, non piu' 1.500: numero deciso da Marco il 17/8 (voce 162) per
+  // il costo vero di Ultra. Questa riga e' rossa apposta se qualcuno lo tocca
+  // in un posto solo: le vetrine (prezzi.ts, capacita.ts, la pagina prezzi)
+  // derivano tutte da qui, ma un numero nel listino e uno nella stringa e'
+  // gia' successo e non deve risuccedere.
   assert.deepEqual(QUOTE.ultra, {
     spazioMB: 100_000,
     brandKit: 15,
     canzoniMese: 30,
     canzoniBonus: 10,
-    aiMese: 1_500,
+    aiMese: 1_200,
   });
   // E cresce col piano, come tutte le altre: se un giorno il gratis pareggiasse
   // il Pro, la voce 88 sarebbe tornata al punto di partenza in silenzio.

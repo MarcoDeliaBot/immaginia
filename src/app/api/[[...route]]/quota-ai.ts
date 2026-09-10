@@ -16,8 +16,8 @@
 import { Hono } from "hono";
 import { verifyAuth } from "@hono/auth-js";
 
-import { statoQuota } from "@/features/ai/quota";
-import { consumoDelMese } from "@/lib/server/consumo-ai";
+import { statoQuota, statoQuotaGiorno } from "@/features/ai/quota";
+import { consumoDelGiorno, consumoDelMese } from "@/lib/server/consumo-ai";
 import { pianoPerLeQuote } from "@/lib/server/abbonamento";
 
 const app = new Hono().get("/", verifyAuth(), async (c) => {
@@ -28,7 +28,16 @@ const app = new Hono().get("/", verifyAuth(), async (c) => {
   // gratuito per poi fermarlo a 40 sarebbe la peggiore delle due bugie. È la
   // stessa distinzione già scritta in `/api/spazio`.
   const piano = await pianoPerLeQuote(me, c.get("authUser").token?.email);
-  return c.json({ data: { ...statoQuota(await consumoDelMese(me), piano), piano } });
+  // VOCE 162: accanto al mese, la finestra corta. Stessa legge del blocco:
+  // la barra dice «quante te ne restano OGGI» con la stessa funzione che poi
+  // ferma il pulsante — se divergono, qualcuno si vede togliere qualcosa.
+  const [mese, giorno] = await Promise.all([
+    consumoDelMese(me),
+    consumoDelGiorno(me),
+  ]);
+  return c.json({
+    data: { ...statoQuota(mese, piano), piano, giorno: statoQuotaGiorno(giorno, piano) },
+  });
 });
 
 export default app;
