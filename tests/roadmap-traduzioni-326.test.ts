@@ -54,6 +54,10 @@ test("le sei traduzioni nuove sono marcate come BOZZE da rileggere", async () =>
   // en e it restano fuori: sono le due lingue scritte a mano
   assert.ok(!c.BOZZE_NON_VERIFICATE.includes("en"));
   assert.ok(!c.BOZZE_NON_VERIFICATE.includes("it"));
+  // e ogni bozza elencata esiste davvero tra i contenuti: il registro non cita fantocci
+  for (const locale of c.BOZZE_NON_VERIFICATE) {
+    assert.ok(locale in c.CONTENUTI, `${locale}: in BOZZE_NON_VERIFICATE ma senza blocco in CONTENUTI`);
+  }
   // e il meccanismo esiste per i prossimi locale
   assert.ok(LEGGI("scripts/traduci-roadmap.mjs").includes("estrai"), "estrai");
   assert.ok(LEGGI("scripts/traduci-roadmap.mjs").includes("applica"), "applica");
