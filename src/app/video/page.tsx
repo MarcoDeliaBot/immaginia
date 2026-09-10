@@ -3116,6 +3116,7 @@ export default function VideoStudioPage() {
                 duration={totalDur}
                 onChange={(patch, coalesce) => patchText(selText.id, patch, coalesce)}
                 onDelete={() => deleteText(selText.id)}
+                onVoceFile={(f) => addMusic([f])}
               />
             )}
 

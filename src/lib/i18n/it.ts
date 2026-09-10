@@ -3210,4 +3210,14 @@ export const it: Record<TranslationKey, string> = {
   "workflow.draftSaveFailed": "Salvataggio nell'account non riuscito. La copia nel browser è ancora disponibile: riprova oppure scaricala.",
   "workflow.draftSaving": "Salvataggio del progetto…",
   "account.pianoAssegnato": "Il tuo piano è stato assegnato da Immaginia: non c'è una fattura da vedere. Per cambiarlo scrivi all'assistenza.",
+  "video.voce.action": "Leggi ad alta voce",
+  "video.voce.generating": "Genero la voce…",
+  "video.voce.ok": "Voce aggiunta alle tracce audio",
+  "video.voce.troppoLungo": "Il testo è di {n} caratteri: il massimo è 2.000.",
+  "video.voce.noText": "Il testo è vuoto: scrivi qualcosa da leggere",
+  "video.voce.pro": "La voce narrante richiede il piano Pro.",
+  "video.voce.quota": "Hai finito la quota AI del mese.",
+  "video.voce.audioGrande": "La voce generata supera la dimensione massima.",
+  "video.voce.fallita": "Voce non riuscita — riprova.",
+  "video.voce.voice": "Voce"
 };

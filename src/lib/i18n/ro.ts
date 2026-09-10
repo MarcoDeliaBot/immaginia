@@ -3210,4 +3210,14 @@ export const ro: Record<TranslationKey, string> = {
   "workflow.draftSaveFailed": "The project could not be saved to your account. The browser copy is still available; retry or download it.",
   "workflow.draftSaving": "Saving your project…",
   "account.pianoAssegnato": "Planul tău a fost atribuit de Immaginia: nu există nicio factură de văzut. Pentru modificare, scrie suportului.",
+  "video.voce.action": "Citește cu voce tare",
+  "video.voce.generating": "Generez vocea…",
+  "video.voce.ok": "Voce adăugată pistelor audio",
+  "video.voce.troppoLungo": "Textul are {n} de caractere: maximul este 2.000.",
+  "video.voce.noText": "Textul este gol: scrie ceva de citit",
+  "video.voce.pro": "Vocea off necesită planul Pro.",
+  "video.voce.quota": "Ai epuizat cota AI a lunii.",
+  "video.voce.audioGrande": "Vocea generată depășește dimensiunea maximă.",
+  "video.voce.fallita": "Generarea vocii a eșuat — încearcă din nou.",
+  "video.voce.voice": "Voce"
 };

@@ -3210,4 +3210,14 @@ export const lt: Record<TranslationKey, string> = {
   "workflow.draftSaveFailed": "The project could not be saved to your account. The browser copy is still available; retry or download it.",
   "workflow.draftSaving": "Saving your project…",
   "account.pianoAssegnato": "Tavo planą paskyrė Immaginia: sąskaitosfaktyros peržiūrėti nėra. Keisti rašyk palaikymui.",
+  "video.voce.action": "Skaityti garsiai",
+  "video.voce.generating": "Kuriu balsą…",
+  "video.voce.ok": "Balsas pridėtas prie garso takelių",
+  "video.voce.troppoLungo": "Tekste yra {n} simbolių: daugiausia 2 000.",
+  "video.voce.noText": "Tekstas tuščias: parašyk, ką perskaityti",
+  "video.voce.pro": "Balso įrašymas reikalauja Pro plano.",
+  "video.voce.quota": "Išnaudota mėnesio AI kvotą.",
+  "video.voce.audioGrande": "Sukurtas balsas viršija maksimalų dydį.",
+  "video.voce.fallita": "Balso kūrimas nepavyko — bandykite dar kartą.",
+  "video.voce.voice": "Balsas"
 };

@@ -3210,4 +3210,14 @@ export const hu: Record<TranslationKey, string> = {
   "workflow.draftSaveFailed": "The project could not be saved to your account. The browser copy is still available; retry or download it.",
   "workflow.draftSaving": "Saving your project…",
   "account.pianoAssegnato": "A csomagot az Immaginia osztotta ki: nincs látható számla. A módosításhoz írj a támogatásnak.",
+  "video.voce.action": "Felolvasás",
+  "video.voce.generating": "A hang generálása…",
+  "video.voce.ok": "A hang hozzáadva a hangsávokhoz",
+  "video.voce.troppoLungo": "A szöveg {n} karakteres: a maximum 2 000.",
+  "video.voce.noText": "A szöveg üres: írj valamit, amit felolvasunk",
+  "video.voce.pro": "A felolvasás Pro csomagot igényel.",
+  "video.voce.quota": "A havi AI-keret elfogyott.",
+  "video.voce.audioGrande": "A generált hang meghaladja a maximális méretet.",
+  "video.voce.fallita": "A hang generálása sikertelen — próbáld újra.",
+  "video.voce.voice": "Hang"
 };

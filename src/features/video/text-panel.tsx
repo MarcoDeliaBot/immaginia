@@ -13,7 +13,9 @@
 // la regola 4 di CLAUDE.md: «testi UI GRANDI e leggibili».
 // ─────────────────────────────────────────────────────────────────────────────
 
-import { Trash2, Type } from "lucide-react";
+import { useState } from "react";
+import { Loader2, Trash2, Type, Volume2 } from "lucide-react";
+import { toast } from "sonner";
 
 import { Button } from "@/components/ui/button";
 import { useI18n } from "@/lib/i18n";
@@ -30,15 +32,68 @@ interface Props {
   duration: number;
   onChange: (patch: Partial<TextOverlay>, coalesce?: boolean) => void;
   onDelete: () => void;
+  /** VOCE 338 — il WAV della voce entra come traccia audio: il genitore
+      usa il suo carico di musica (deposito + object URL), qui arriva il file. */
+  onVoceFile?: (file: File) => void;
 }
 
-export const VideoTextPanel = ({ overlay, duration, onChange, onDelete }: Props) => {
+export const VideoTextPanel = ({ overlay, duration, onChange, onDelete, onVoceFile }: Props) => {
   const { t } = useI18n();
   const allinea: { id: TextAlign; label: string }[] = [
     { id: "left", label: t("video.textAlignLeft") },
     { id: "center", label: t("video.textAlignCenter") },
     { id: "right", label: t("video.textAlignRight") },
   ];
+  // ── VOCE 338 — LEGGI AD ALTA VOCE: il testo del pannello diventa una
+  // traccia audio via /api/voce (Kokoro italiano). La rotta risponde con i
+  // byte WAV nel corpo: niente URL di terzi. Oltre 2.000 caratteri la rotta
+  // rifiuterebbe: il comando lo dice PRIMA, col numero.
+  const [voceScelta, setVoceScelta] = useState<"if_sara" | "im_nicola">("if_sara");
+  const [voceBusy, setVoceBusy] = useState(false);
+  const [voceMsg, setVoceMsg] = useState<string | null>(null);
+
+  const leggiVoce = async () => {
+    const testo = overlay.text.trim();
+    if (!testo) {
+      setVoceMsg(t("video.voce.noText"));
+      return;
+    }
+    if (testo.length > 2_000) {
+      setVoceMsg(t("video.voce.troppoLungo", { n: testo.length }));
+      return;
+    }
+    setVoceBusy(true);
+    setVoceMsg(null);
+    try {
+      const risposta = await fetch("/api/voce", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ testo, voce: voceScelta }),
+      });
+      if (!risposta.ok) {
+        const corpo = (await risposta.json().catch(() => null)) as
+          | { error?: string; message?: string }
+          | null;
+        const motivo = corpo?.message ?? corpo?.error ?? "";
+        const noto: Record<string, string> = {
+          "premium-required": t("video.voce.pro"),
+          "quota-ai": t("video.voce.quota"),
+          "audio-troppo-grande": t("video.voce.audioGrande"),
+        };
+        setVoceMsg(noto[motivo] ?? t("video.voce.fallita"));
+        return;
+      }
+      const wav = await risposta.blob();
+      const file = new File([wav], `voce-${voceScelta}.wav`, { type: "audio/wav" });
+      onVoceFile?.(file);
+      setVoceMsg(t("video.voce.ok"));
+    } catch {
+      setVoceMsg(t("video.voce.fallita"));
+    } finally {
+      setVoceBusy(false);
+    }
+  };
+
   const animazioni: { id: TextAnimation; label: string }[] = [
     { id: "none", label: t("video.textAnimNone") },
     { id: "fade", label: t("video.textAnimFade") },
@@ -76,6 +131,46 @@ export const VideoTextPanel = ({ overlay, duration, onChange, onDelete }: Props)
           onChange={(e) => onChange({ text: e.target.value })}
           className="h-11 text-[14px]"
         />
+      </div>
+
+      {/* ── VOCE 338 — LEGGI AD ALTA VOCE: il testo diventa traccia audio.
+          La scelta della voce sta in un tirato; l'attesa e gli errori della
+          rotta si raccontano qui, con le parole della rotta. ── */}
+      <div className="space-y-1.5" data-testid="video-voce">
+        <div className="grid grid-cols-[minmax(0,1fr)_auto] items-end gap-1.5">
+          <label className={CAMPI} htmlFor="video-voce-scelta">
+            {t("video.voce.voice")}
+            <select
+              id="video-voce-scelta"
+              data-testid="video-voce-scelta"
+              value={voceScelta}
+              onChange={(e) => setVoceScelta(e.target.value as typeof voceScelta)}
+              className="mt-1 h-11 w-full rounded-lg border bg-transparent px-2 text-[14px]"
+            >
+              <option value="if_sara">Sara</option>
+              <option value="im_nicola">Nicola</option>
+            </select>
+          </label>
+        </div>
+        <Button
+          variant="outline"
+          className="w-full justify-start gap-2"
+          disabled={voceBusy}
+          onClick={() => void leggiVoce()}
+          data-testid="video-voce-leggi"
+        >
+          {voceBusy ? (
+            <Loader2 className="size-4 animate-spin text-marchio-testo" />
+          ) : (
+            <Volume2 className="size-4 text-marchio-testo" />
+          )}
+          {voceBusy ? t("video.voce.generating") : t("video.voce.action")}
+        </Button>
+        {voceMsg && (
+          <p className="text-[13px] leading-snug text-muted-foreground" data-testid="video-voce-msg">
+            {voceMsg}
+          </p>
+        )}
       </div>
 
       {/* La posizione si legge anche in numeri: trascinare è comodo, ma

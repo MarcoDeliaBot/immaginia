@@ -3217,4 +3217,14 @@ export const ko: Record<TranslationKey, string> = {
   "workflow.draftSaveFailed": "The project could not be saved to your account. The browser copy is still available; retry or download it.",
   "workflow.draftSaving": "Saving your project…",
   "account.pianoAssegnato": "당신의 플랜은 Immaginia가 할당했습니다: 볼 수 있는 청구서가 없습니다. 변경하려면 지원팀에 문의하세요.",
+  "video.voce.action": "소리 내어 읽기",
+  "video.voce.generating": "시트 위의 자유 손그림을 AI 생성 일러스트로 바꿉니다",
+  "video.voce.ok": "음성이 오디오 트랙에 추가되었습니다",
+  "video.voce.troppoLungo": "텍스트는 {n}자입니다. 최대는 2,000자입니다.",
+  "video.voce.noText": "텍스트가 비어 있습니다. 읽을 내용을 적어 주세요",
+  "video.voce.pro": "내레이션은 Pro 플랜이 필요합니다.",
+  "video.voce.quota": "이번 달 AI 할당량을 모두 사용했습니다.",
+  "video.voce.audioGrande": "생성된 음성이 최대 크기를 초과합니다.",
+  "video.voce.fallita": "음성 생성에 실패했습니다. 다시 시도해 주세요.",
+  "video.voce.voice": "음성"
 };

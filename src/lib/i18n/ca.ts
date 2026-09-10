@@ -3210,4 +3210,14 @@ export const ca: Record<TranslationKey, string> = {
   "workflow.draftSaveFailed": "The project could not be saved to your account. The browser copy is still available; retry or download it.",
   "workflow.draftSaving": "Saving your project…",
   "account.pianoAssegnato": "El teu pla ha estat assignat per Immaginia: no hi ha cap factura a veure. Per canviar-lo, escriu al suport.",
+  "video.voce.action": "Llegir en veu alta",
+  "video.voce.generating": "Generant la veu…",
+  "video.voce.ok": "Veu afegida a les pistes d'àudio",
+  "video.voce.troppoLungo": "El text té {n} caràcters: el màxim és 2.000.",
+  "video.voce.noText": "El text és buit: escriu alguna cosa per llegir",
+  "video.voce.pro": "La locució requereix el pla Pro.",
+  "video.voce.quota": "Has esgotat la quota d'IA del mes.",
+  "video.voce.audioGrande": "La veu generada supera la mida màxima.",
+  "video.voce.fallita": "No s'ha pogut generar la veu — torna-ho a provar.",
+  "video.voce.voice": "Veu"
 };

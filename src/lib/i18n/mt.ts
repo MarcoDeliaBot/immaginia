@@ -3210,4 +3210,14 @@ export const mt: Record<TranslationKey, string> = {
   "workflow.draftSaveFailed": "The project could not be saved to your account. The browser copy is still available; retry or download it.",
   "workflow.draftSaving": "Saving your project…",
   "account.pianoAssegnato": "Il-pjan tiegħek ġie assenjat minn Immaginia: m'hemm l-ebda fattura biex tara. Biex tibdlu, ikteb lis-support.",
+  "video.voce.action": "Aqra bl-għajn",
+  "video.voce.generating": "Inħejji l-vuċi…",
+  "video.voce.ok": "Il-vuċi żdiedet mal-forom tal-awdjo",
+  "video.voce.troppoLungo": "It-test fih {n} karattri: l-massimu huwa 2,000.",
+  "video.voce.noText": "It-test huwa vojt: ikteb xi ħaġa biex taqra",
+  "video.voce.pro": "Il-leħen jeħtieġ il-pjan Pro.",
+  "video.voce.quota": "Islaħ it-taqsima AI tax-xahar.",
+  "video.voce.audioGrande": "Il-vuċi maġġuri minn daqs Massimu.",
+  "video.voce.fallita": "Ma rnexxiex jiġi ġġenerat — erġa' ipprova.",
+  "video.voce.voice": "Vuċi"
 };

@@ -3207,4 +3207,14 @@ export const fr: Record<TranslationKey, string> = {
   "workflow.draftSaveFailed": "L’enregistrement dans votre compte a échoué. La copie dans le navigateur reste disponible ; réessayez ou téléchargez-la.",
   "workflow.draftSaving": "Enregistrement du projet…",
   "account.pianoAssegnato": "Ton plan a été attribué par Immaginia : il n'y a pas de facture à consulter. Pour le changer, écris au support.",
+  "video.voce.action": "Lire à voix haute",
+  "video.voce.generating": "Génération de la voix…",
+  "video.voce.ok": "Voix ajoutée aux pistes audio",
+  "video.voce.troppoLungo": "Le texte fait {n} caractères : le maximum est 2 000.",
+  "video.voce.noText": "Le texte est vide : écrivez quelque chose à lire",
+  "video.voce.pro": "La voix off nécessite le plan Pro.",
+  "video.voce.quota": "Vous avez épuisé le quota IA du mois.",
+  "video.voce.audioGrande": "La voix générée dépasse la taille maximale.",
+  "video.voce.fallita": "Échec de la génération de la voix — réessayez.",
+  "video.voce.voice": "Voix"
 };

@@ -3217,4 +3217,14 @@ export const zh: Record<TranslationKey, string> = {
   "workflow.draftSaveFailed": "The project could not be saved to your account. The browser copy is still available; retry or download it.",
   "workflow.draftSaving": "Saving your project…",
   "account.pianoAssegnato": "你的方案由 Immaginia 分配：没有账单可查看。要更改它，请联系客服。",
+  "video.voce.action": "朗读文本",
+  "video.voce.generating": "正在生成语音…",
+  "video.voce.ok": "语音已添加到音轨",
+  "video.voce.troppoLungo": "文本共 {n} 个字符：上限为 2,000。",
+  "video.voce.noText": "文本为空：请写点要朗读的内容",
+  "video.voce.pro": "配音需要 Pro 计划。",
+  "video.voce.quota": "本月 AI 配额已用完。",
+  "video.voce.audioGrande": "生成的语音超过大小上限。",
+  "video.voce.fallita": "语音生成失败——请重试。",
+  "video.voce.voice": "语音"
 };

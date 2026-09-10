@@ -3210,4 +3210,14 @@ export const ga: Record<TranslationKey, string> = {
   "workflow.draftSaveFailed": "The project could not be saved to your account. The browser copy is still available; retry or download it.",
   "workflow.draftSaving": "Saving your project…",
   "account.pianoAssegnato": "Rinne Immaginia do phlean a shannadh: níl aon sonraisc le feiceáil. Chun é a athrú, scríobh don tacaíocht.",
+  "video.voce.action": "Léigh os ard",
+  "video.voce.generating": "Ag gin an guth…",
+  "video.voce.ok": "Guth curtha leis na rianta fuaime",
+  "video.voce.troppoLungo": "Tá {n} carachtar sa téacs: is é 2,000 an uasmhéid.",
+  "video.voce.noText": "Tá an téacs folamh: scríobh rud éigin le léamh",
+  "video.voce.pro": "Teastíonn an plean Pro don ghuth.",
+  "video.voce.quota": "Tá an cóta míosúil AI ídithe agat.",
+  "video.voce.audioGrande": "Sáraíonn an guth ghinte an t-uasmhéid.",
+  "video.voce.fallita": "Theip ar ghin an ghuth — bain triail eile as.",
+  "video.voce.voice": "Guth"
 };
