@@ -178,8 +178,6 @@ const routes = app
   .route("/ingrandisci", ingrandisci)
   .route("/voce", voce)
   .route("/outpaint", outpaint)
-  .route("/ingrandisci", ingrandisci)
-  .route("/voce", voce)
   .route("/vettoriale", vettoriale)
   .route("/segmenta", segmenta)
   .route("/admin/smtp", smtp)
