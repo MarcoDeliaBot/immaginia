@@ -5,8 +5,35 @@
 > riga porta una data e, dove esiste, una ricevuta (sha). Regola: quello che
 > non sta in questa scheda o in un commit spinto non è successo.
 >
-> Aggiornata: **7/9/2026, 11:40** (cervello 2, quarta scrittura — le sezioni 1-8 sotto sono la fotografia del 5/9; la sezione 0 porta il 6/9 e il 7/9).
-> Base: `origin/main` a f37755f8.
+> Aggiornata: **10/9/2026, 09:30** (cervello 2, quinta scrittura — la sezione 000 porta il 7-10/9; la 00 il 7/9 mattina; la 0 il 6/9; le sezioni 1-8 sono la fotografia del 5/9).
+> Base: `origin/main` a 892a73d8 (= produzione, `/api/health` revision 892a73d8d46e alle 09:13 del 10/9).
+
+## 000. Il 10/9 alle 09:30 — a che punto siamo (113 commit dal 7/9, main a 892a73d8, online)
+
+| fatto, misurato su main | ricevuta |
+|---|---|
+| Il ramo del cervello 2 è **fuso** (lettere 198, 199, 200, censimento P1-P4, scheda) | 250febe04 (7/9) |
+| **La lettera 200 è stata eseguita da ZCode il 7/9 stesso, d'urgenza** («VOGLIO CHE TUTTO FUNZIONI»), poi **Marco l'ha corretta tre volte lo stesso giorno**: (2) sole icone con la descrizione al passaggio; (3) la «linea rossa»: Note e Cronologia **escono dalla barra delle pagine ed entrano nella barra sottile in basso** (`footer.tsx`, alta 48 px), pannelli in portale sopra le barre; poi l'icona per far sparire la linea delle pagine (icona LayoutDashboard scelta da Marco l'8/9) e la tastiera delle scorciatoie fuori dalla barra. Il 9/9 la **voce 305** (bug di Marco: a 1024×700 la barra cresceva da 76 a 123 px) toglie al gruppo l'ancoraggio assoluto e lo mette nel flusso del footer, primo a sinistra, misurato a quattro larghezze e due temi. **Stato del codice**: `editor.tsx` non monta più `ProjectDock`; lo monta `footer.tsx:80`; i pannelli sono `fixed bottom-[56px] left-2` (`project-dock.tsx:188, 345`). La pillola sopra il canvas non esiste più | 870fe6215 → 9d222d7ad; 0f242c55b; 50084bf03; 15cc16e4d; 6c0f3cc46; 20281074c; edda0d24e, 5e3efec83 |
+| I **sei percorsi guidati** di Codex (PR #44) sono dentro, con 113 chiavi nuove in 12 dizionari | e9072c4ad, 281f88b4b (8/9) |
+| **151-bis fuso** (404 → 409 «piano-assegnato» senza Stripe); sei righe passate al tu | 6b4a7f0ae, 892a73d8d (9/9) |
+| Sicurezza: Next **15.5.25** + sharp 0.35.4 (CVE-2026-75604, filesystem Windows; AVIF via libheif 1.23.2), nodemailer 10.0.1, fast-uri | 030d32af6, 5efe846e5, d9fc2f86b |
+| **P11** pulsante viola flottante tolto; **P14** in demo si scaricava senza registrarsi (una deroga «authorized by Marco» smentita da Marco): guardia della voce 105 ripristinata, quattro prove riallineate al muro, 31 gruppi verdi; **304 chiusa** (data inglese della roadmap legata alla data canonica) | a856828b9; 3f5d981ba, f13b3c3f0; dc96922c2, 85c6e115c |
+| **Migratore 194**: la chiave DB vive in `/home/immaginia/.db-segreto` (600) e la legge **solo il passo [db]** del rito (P8); **la fotografia di produzione è stata fatta l'8/9** attraverso il rito — `docs/migratore-194/baseline-2026-09-08.json` (22.900 righe) e `BASELINE-8-SETTEMBRE.md`, adozione registrata (`ricevuta-p10-adozione-2026-09-08.json`), «applicata e verificata sul database». Il gesto che la scheda aspettava da Marco è avvenuto | a114dacff; 93cb392e2, dd1d7127c |
+| **ZCode ha passato il ruolo il 7/9 sera** a un nuovo cervello di fusioni (`docs/PASSAGGIO-CONSEGNE-7-9.md`, 8309936eb): i ruoli restano («Cantiere — l'altro cervello — verifica e scrive lettere»); il censimento `RICHIESTE-DI-MARCO.md` è ora **suo**, con la regola stessa-giornata: P5-P14 aggiunti da lui l'8-9/9 | 8309936eb, 81d8620fd |
+| Cervello 1: **dieci lettere 329-338** committate nei registri il 9/9 (tre corrette da ZCode prima del dispatch; la 334 ferma: la sezione App è già nella rail) | a2a5b64f8 |
+| Registro: voci nuove **299** (colonna Elementi con l'ordine di automo.ai — sorgente chiusa, niente repo), **300** (i budget rossi del 7/9: undicesimo split di `use-editor.ts`, 2.059 righe; tre cancelli su quattro verdi), **302** (cornici stile Canva, P10), **303**, **304** ✅, **305**; **P1 deciso da Marco il 9/9: Casa A**, due schermate separate per Collage e Cornici, disegno nella LETTERA-296 del cervello 1 | 70dc575bf, b3931f5ef, 81d8620fd, a73febab0 |
+| Il **menu Aiuto** dal «?» in fondo alla colonna sinistra (cinque voci); il **? della scheda 138** ha un padrone solo (ShortcutsHelp) | 3bb8388ec, 9583ac0f7, f2197a651 |
+
+| manca / da segnalare | stato |
+|---|---|
+| **Segnale 26 — la voce 303 contraddice il codice e la decisione di Marco.** La riga (81d8620fd, 9/9) dice «Passo 0 accertato da ZCode: la LETTERA-200 è su main ma il lavoro non è stato eseguito da nessuno — nessun commit sposta i pulsanti» e ordina una LETTERA-303 a Gemello 1 per metterli in `page-strip.tsx`. Misurato: la 200 **fu eseguita il 7/9** (870fe6215, antenato di main) e Marco la corresse **tre volte fino alla barra sottile** (50084bf03). Eseguire la 303 com'è scritta **disfarebbe la terza correzione di Marco**. Da fare (ZCode): chiudere o riscrivere la 303 — «fatta il 7/9 nella barra sottile, per decisione di Marco; il fondo unificato dalla 305» — e **nessuna lettera a Gemello 1** | 🔴 aperto |
+| **Segnale 27 — due P12 nel censimento**: 8/9 sera le cornici di Canva (rinominata da P10) e 9/9 la barra di zoom. Una delle due deve cambiare numero (il censimento è il libro delle perdute: un numero doppio è una perdita in attesa) | 🟡 |
+| **Segnale 28 — ROADMAP cita LETTERA-296, -297, -303, -304 che non esistono come file su main** (`git ls-tree -r origin/main` non ha nessun `LETTERA-29x/30x`; le 329-338 invece ci sono). Regola della casa: una lettera è un file in `docs/`, un commit; quello che sta solo in una conversazione non è successo | 🟡 |
+| **Segnale 29 — 147, 149, 150 ancora non fusi** (ea09faad, 50c17479, 09a99937 non sono antenati di main; 151 sì). Verificati sul ponte il 7/9 (sezione 00): catena 147 → 149 → 150, merge-tree pulita. Tre giorni sul ramo: voci 39, 257, 60 ferme | 🔴 |
+| **198 e 199 non sono partite**: nessun ramo su origin né in locale; il worktree `326-branch` è fermo a f9c2fd167 (mai spinto: origin a 459de83e); `localized-landing.tsx` e `immaginia-landing.css` intatti dal 5/9; le righe 186 e 25 di ROADMAP non citano le lettere. Sono due lettere pronte per Gemello 2 (198) e Gemello 1 (199) | 🔴 ferme |
+| **Coda del cervello 2** rimisurata su 892a73d8: `as any` **133** (tetto 238, `check-quality-budgets.mjs:499`) → 42-T3 valida; `react-color` (`color-picker-controls.tsx:3`) e `jspdf` (`editor-pdf-export.ts:3`, planner) ancora statici → 292-discesa valida; **migratore T2-T3: ora che la baseline esiste la lettera si può scrivere**, dopo aver letto `docs/migratore-194/DECISO-ZCODE.md` e `BASELINE-8-SETTEMBRE.md` | prossime lettere |
+| **Marco, 10/9**: chiede se aggiungere a Immaginia la repo `lnkiai/m3e-canvas` (schizzi di schermate Material 3 → prompt per il vibe-coding; Next 16, DOM, MIT, 8 giorni di vita). Risposta del cervello 2: **no come funzione** — altro cliente (chi fa app), altro oggetto (schermate, non grafica), stack fuori tetto; l'unica cosa da rubare è l'idea del «Riordina» (`lib/tidy.ts`). Non è una richiesta finché Marco non decide: se decide, va nel censimento lo stesso giorno | 🕐 a Marco |
+| Il box alle 09:20 del 10/9 non ha processi node di `immaginia`: **nessun Gemello al lavoro** | misura |
 
 ## 00. Il 7/9 alle 11:40 — a che punto siamo (29 commit dalla sera del 6/9)
 
@@ -222,6 +249,7 @@ Gate dichiarati dagli esecutori (typecheck 0, lint 0, unit 5.789/0 per la 181, 5
 
 | quando | chi | cosa |
 |---|---|---|
+| 10/9 09:30 | cervello 2 | quinta scrittura su 892a73d8 (main = produzione): la storia vera della 200 (eseguita da ZCode il 7/9, corretta tre volte da Marco, il fondo unificato dalla 305) contro la riga 303 che la dice mai eseguita; 198/199 ferme; 147/149/150 non fusi; migratore con la baseline di produzione fatta l'8/9; passaggio di ruolo di ZCode. Il ramo era stato fuso il 7/9 e riportato a main con un fast-forward |
 | 4/9 sera | cervello 2 | prima scrittura su 0d29199d; arresto dei sette Flash; produzione sospesa da Vercel e hotfix 162 registrati; debiti 121/129 passati a ZCode |
 | 5/9 15:25 | cervello 2 | **Errore del cervello, dichiarato**: ripulendo i processi della mia verifica della 194 con un `kill` per pattern (`tsx --test`), ho ucciso **quattro processi di Gemello 1** — la suite unitaria della 195 in corsa nel suo worktree `workspace/195-anteprime-cornici` (pid 233584, 233595, 240171, 240297). L'esecutore l'ha rilanciata (pid 240486). Costo: una corsa persa. Regola da oggi: si uccide solo per PID proprio o per percorso del proprio worktree, mai per nome del programma |
 | 5/9 mattina | cervello 2 | seconda scrittura su a3efc7af: 24 rami fusi, il giro 166-193 a lotti, le code di ZCode rimisurate (201 e 200 già fatte), i rami non spinti, la lettera 194 al nuovo esecutore. Correzione onesta: la sonda «su origin» del 4/9 girava come `marco` senza chiave e diceva «no» a tutto; rifatta come `immaginia` con controllo positivo |
