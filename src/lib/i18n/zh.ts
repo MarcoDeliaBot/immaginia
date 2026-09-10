@@ -1042,6 +1042,8 @@ export const zh: Record<TranslationKey, string> = {
   "tema.automatico": "自动",
   "elements.recent": "最近使用",
   "elements.suggested": "为你推荐",
+  "elements.seeAll": "查看全部",
+  "elements.nuvole": "云朵",
   "elements.browse": "浏览分类",
   "elements.back": "返回",
   "elements.cat.stickers": "贴纸",

@@ -115,6 +115,8 @@ export const eu: Record<TranslationKey, string> = {
   "tema.automatico": "Automatikoa",
   "elements.recent": "Duela gutxi erabiliak",
   "elements.suggested": "Zuretzat iradokiak",
+  "elements.seeAll": "Ikusi dena",
+  "elements.nuvole": "Hodeiak",
   "elements.browse": "Arakatu kategoriak",
   "elements.back": "Atzera",
   "elements.cat.stickers": "Eranskailuak",

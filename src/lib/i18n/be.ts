@@ -115,6 +115,8 @@ export const be: Record<TranslationKey, string> = {
   "tema.automatico": "Аўтаматычна",
   "elements.recent": "Нядаўна выкарыстаныя",
   "elements.suggested": "Прапановы для цябе",
+  "elements.seeAll": "Паглядзець усе",
+  "elements.nuvole": "Воблакі",
   "elements.browse": "Праглядзець катэгорыі",
   "elements.back": "Назад",
   "elements.cat.stickers": "Налепкі",

@@ -115,6 +115,8 @@ export const sk: Record<TranslationKey, string> = {
   "tema.automatico": "Automaticky",
   "elements.recent": "Nedávno použité",
   "elements.suggested": "Odporúčané pre teba",
+  "elements.seeAll": "Zobraziť všetko",
+  "elements.nuvole": "Oblaky",
   "elements.browse": "Prehľadávať kategórie",
   "elements.back": "Späť",
   "elements.cat.stickers": "Nálepky",

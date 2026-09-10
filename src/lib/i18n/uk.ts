@@ -115,6 +115,8 @@ export const uk: Record<TranslationKey, string> = {
   "tema.automatico": "Автоматично",
   "elements.recent": "Нещодавно використані",
   "elements.suggested": "Рекомендовано для тебе",
+  "elements.seeAll": "Переглянути всі",
+  "elements.nuvole": "Хмари",
   "elements.browse": "Огляд категорій",
   "elements.back": "Назад",
   "elements.cat.stickers": "Наліпки",

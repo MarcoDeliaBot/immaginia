@@ -115,6 +115,8 @@ export const hr: Record<TranslationKey, string> = {
   "tema.automatico": "Automatski",
   "elements.recent": "Nedavno korišteno",
   "elements.suggested": "Predloženo za tebe",
+  "elements.seeAll": "Prikaži sve",
+  "elements.nuvole": "Oblaci",
   "elements.browse": "Pregledaj kategorije",
   "elements.back": "Natrag",
   "elements.cat.stickers": "Naljepnice",

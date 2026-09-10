@@ -115,6 +115,8 @@ export const bg: Record<TranslationKey, string> = {
   "tema.automatico": "Автоматично",
   "elements.recent": "Наскоро използвани",
   "elements.suggested": "Предложени за теб",
+  "elements.seeAll": "Виж всички",
+  "elements.nuvole": "Облаци",
   "elements.browse": "Разгледай категориите",
   "elements.back": "Назад",
   "elements.cat.stickers": "Стикери",

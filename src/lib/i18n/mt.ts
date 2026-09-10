@@ -115,6 +115,8 @@ export const mt: Record<TranslationKey, string> = {
   "tema.automatico": "Awtomatiku",
   "elements.recent": "Użati reċentament",
   "elements.suggested": "Issuġġeriti għalik",
+  "elements.seeAll": "Ara kollox",
+  "elements.nuvole": "Sħab",
   "elements.browse": "Esplora l-kategoriji",
   "elements.back": "Lura",
   "elements.cat.stickers": "Stikers",

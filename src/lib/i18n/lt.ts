@@ -115,6 +115,8 @@ export const lt: Record<TranslationKey, string> = {
   "tema.automatico": "Automatinis",
   "elements.recent": "Neseniai naudoti",
   "elements.suggested": "Siūloma tau",
+  "elements.seeAll": "Rodyti viską",
+  "elements.nuvole": "Debesys",
   "elements.browse": "Naršyti kategorijas",
   "elements.back": "Atgal",
   "elements.cat.stickers": "Lipdukai",

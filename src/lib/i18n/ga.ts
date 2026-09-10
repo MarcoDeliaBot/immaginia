@@ -115,6 +115,8 @@ export const ga: Record<TranslationKey, string> = {
   "tema.automatico": "Uathoibríoch",
   "elements.recent": "Úsáidte le déanaí",
   "elements.suggested": "Molta duitse",
+  "elements.seeAll": "Féach ar gach rud",
+  "elements.nuvole": "Scamall",
   "elements.browse": "Brabhsáil na catagóirí",
   "elements.back": "Ar ais",
   "elements.cat.stickers": "Greamáin",
