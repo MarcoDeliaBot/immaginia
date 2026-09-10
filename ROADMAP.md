@@ -1234,7 +1234,7 @@ release 75**, il 31/7. La sua sezione è più sotto.)*
 ---
 
 ## ✅ 7/9 (10) — La catena dei cancelli era ferma dal 2/9: nove rossi spenti, il conto dei budget diventa la voce 300
-## ✅ 10/9 (8) — La migrazione canonica 194 entra in produzione; le ricevute dei gemelli, la scheda, le fusioni e la 198
+## ✅ 10/9 (9) — La migrazione canonica 194 entra in produzione; le ricevute dei gemelli, la scheda e le fusioni del giorno
 
 (1) Autorizzazione di Marco («VAI»). La fusione PR #44 aveva portato v68 (voce 248,
 `lastUsedAt` su `project_share_link`) e v69 (voce 117/lettera 331, `generazione_ai`)
@@ -1334,6 +1334,21 @@ in `localized-landing.tsx` alla riga 188 diceva
 `urlFotoCampagnaPer`, il nome vero è `urlFotoCampagna`. E rifusa la scheda
 del cantiere (sesta scrittura, c4fee3205): la LETTERA 201 passa a Gemello 2 e
 la scheda registra le fusioni della mattinata.
+
+(8) Fusa la **338 ridotta** (PR #48, `claude/338-voce-narrante-ui` a49bc2bdf,
+Gemello 1, f51d1df39): «Leggi ad alta voce» nel pannello testo dello Studio
+Video — selettore Sara/Nicola, oltre 2.000 caratteri il numero lo dice prima
+della chiamata, i rifiuti della rotta con le parole giuste, il WAV entra come
+traccia audio con la stessa via della musica (`addMusic` → `applicaAudio`,
+cablato in `video/page.tsx` con `onVoceFile` — il gemello stesso ha colto e
+chiuso in consegna il cablaggio mancante). 10 chiavi nuove in `en-video` più
+35 dizionari; e2e 10/10 con rotta in mock, zero chiamate FAL. Verifica del
+Cantiere: tsc 0, lint 0, i18n 0 difetti, unit verde, coerenza 1024/1024.
+Prezzo Kokoro riverificato dal gemello: 0,02 $/1.000 caratteri (≈0,04 $ a
+lettura). La voce 257 (voce narrante) ha così rotta E superficie; resta la
+revisione umana delle bozze e le voci in coda. Operativo: ucciso il server di
+prova rimasto sulla porta 3100 (quella dello staging dei riti) — il motivo
+dei sette staging falliti del 9/9 era proprio questo.
 
 ## ✅ 9/9 (1) — Tre voci nuove dal Cantiere (302, 303, 304) e la ricevuta del pulsante tolto
 
