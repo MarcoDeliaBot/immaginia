@@ -13,8 +13,7 @@
 - **Fatto quando**: e2e verde 5×2×2; `test:e2e:contrasto-interno` come prima; nessun token nuovo.
 - **Non si tocca**: `/roadmap` e Admin (fogli propri **apposta**), marketing (sempre chiaro, 199),
   `src/lib/tema/*`, i 30 token di `.dark` in `globals.css`.
-- ⚠️ **Parte solo col tuo via**: ROADMAP:1515 «il disegno è di Marco — appena dà l'occhio (o
-  autorizza il via cieco), parte». D1 qui sotto è la scelta da confermare.
+- ✅ **Via di Marco l'11/9** («ok 209»): la lettera parte subito. D1 confermata.
 
 > Scritta dal cervello di cantiere il 10/9/2026 su `origin/main` a `05fcc4ce3`. La riga 132
 > (ROADMAP:1085, 667 caratteri) è la descrizione del 13/8 senza stato né decisioni; DOVE-SIAMO
@@ -66,7 +65,7 @@
 Fuori territorio: `/roadmap` e Admin (fogli propri apposta), il marketing (199), `/sign-in`
 (non misurata qui), `src/lib/tema/*`, l'account, il motore, la Dashboard.
 
-**D1 — da confermare da ZCode/Marco**: l'interruttore dell'editor sta nel pannello Impostazioni,
+**D1 — CONFERMATA da Marco l'11/9**: l'interruttore dell'editor sta nel pannello Impostazioni,
 non nella navbar: la navbar ha già 1200+ righe e il selettore a parole ha bisogno di posto; se
 Marco lo vuole nella barra, è uno spostamento di un commit. Una scelta sola.
 
@@ -105,4 +104,4 @@ Un commit per passo (sezione + prova; e2e; eventuali fondi fissi) con: righe cam
 «pagina × tema × schermo: HTML / dataset / luminanza», le schermate, i controlli positivi, i
 cancelli con l'uscita, e l'elenco dei fondi fissi trovati e NON corretti (file:riga).
 **Condizioni di arresto**: `settings-sidebar.tsx` ha già una sezione tema su origin; la 126 ha
-toccato gli stessi file; `attributiPerIlServer` non scrive più `data-tema`; Marco non ha dato il via.
+toccato gli stessi file; `attributiPerIlServer` non scrive più `data-tema`.
