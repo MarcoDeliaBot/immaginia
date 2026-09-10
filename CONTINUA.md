@@ -51,7 +51,7 @@ ferma sulla domanda sì/no a Marco (OAuth nuovo + registro token + client su
 Google Cloud; piano pronto in PROPOSTA-189), **337** (voce 4, reel automatici)
 misura consegnata: il generatore non esiste. **Marco decide lo stesso
 giorno**: voce 109 Drive NON ORA (PROPOSTA-189 resta pronta), voce 4 reel
-APERTA — emessa la LETTERA 338 a Gemello 2 (generatore di storyboard con
+APERTA — emessa la LETTERA 339 a Gemello 2 (rinumerata: il 338 era la voce narrante) (generatore di storyboard con
 regole di ritmo dichiarate e provate, verticale col motore esistente,
 nessuna migrazione, i social diretti restano fuori). Rito di pubblicazione eseguito e VERIFICATO: corsa `20260910T091933+0200-50e8d41b-emergency`, passaggio [db] con secco codice 0 e zero scritture, push `892a73d8d..50e8d41b7`, health su www serve `50e8d41b779f` dal 09:57:48 (127 s di attesa). PUBBLICATO_ONLINE=50e8d41b779f0e6efb8f92e4a9de6d841d6e0e4c.
 
