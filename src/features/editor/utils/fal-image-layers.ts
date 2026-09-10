@@ -1,6 +1,6 @@
 import { fabric } from "fabric";
 
-import { inpaintMasked } from "@/lib/inpaint";
+import { dilateMask, inpaintMasked, matteDilationRadius } from "@/lib/inpaint";
 
 const loadImage = (src: string): Promise<HTMLImageElement> => new Promise((resolve, reject) => {
   const image = new Image();
@@ -29,6 +29,11 @@ export interface FalEditableLayers {
   subjectUrls: string[];
   naturalWidth: number;
   naturalHeight: number;
+  /** Voce 340: l'unione dei soggetti ALLARGATA (matteDilationRadius, la
+      lezione di Giove), BIANCO dove c'era un soggetto — la maschera per la
+      ricostruzione generativa via /api/livelli. Assente se la costruzione
+      inciampa: resta quella locale. */
+  mascheraUnioneUrl?: string;
 }
 
 export const livelliDaMaschereFal = async (
@@ -100,11 +105,39 @@ export const livelliDaMaschereFal = async (
   if (!subjects.length) throw new Error("Nessuna maschera utile restituita da fal.ai.");
   unionContext.putImageData(unionPixels, 0, 0);
 
+  // Voce 340: l'unione ALLARGATA parte da pixel puliti intorno alle sagome —
+  // è la maschera che FLUX Fill riempie di solo sfondo (una ricostruzione
+  // sola, per N oggetti).
+  let mascheraUnioneUrl: string | undefined;
+  try {
+    const binaria = new Uint8Array(width * height);
+    for (let index = 0; index < binaria.length; index += 1) {
+      binaria[index] = unionPixels.data[index * 4 + 3] > 0 ? 1 : 0;
+    }
+    const allargata = dilateMask(binaria, width, height, matteDilationRadius(width, height));
+    const tela = document.createElement("canvas");
+    tela.width = width;
+    tela.height = height;
+    const telaContext = tela.getContext("2d")!;
+    const out = telaContext.createImageData(width, height);
+    for (let index = 0; index < allargata.length; index += 1) {
+      out.data[index * 4] = 255;
+      out.data[index * 4 + 1] = 255;
+      out.data[index * 4 + 2] = 255;
+      out.data[index * 4 + 3] = allargata[index] ? 255 : 0;
+    }
+    telaContext.putImageData(out, 0, 0);
+    mascheraUnioneUrl = tela.toDataURL("image/png");
+  } catch {
+    // senza la maschera allargata la ricostruzione generativa si disattiva
+    // e resta quella locale che sta sotto
+  }
+
   let backgroundUrl = source;
   try {
     backgroundUrl = inpaintMasked(original, union);
   } catch {
     // I livelli restano utilizzabili anche se la ricostruzione locale inciampa.
   }
-  return { backgroundUrl, subjectUrls: subjects, naturalWidth: width, naturalHeight: height };
+  return { backgroundUrl, subjectUrls: subjects, naturalWidth: width, naturalHeight: height, mascheraUnioneUrl };
 };

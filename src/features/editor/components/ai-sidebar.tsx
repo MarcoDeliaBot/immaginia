@@ -32,6 +32,7 @@ import {
 } from "@/features/ai/api/use-generate-image";
 import { useWriteText } from "@/features/ai/api/use-write-text";
 import { useMagicDesign } from "@/features/ai/api/use-magic-design";
+import { useQuotaAi } from "@/app/(dashboard)/account/use-quota-ai";
 import { useGenerateDeck } from "@/features/ai/api/use-generate-deck";
 import {
   buildMagicDesign,
@@ -81,12 +82,15 @@ const Action = ({
   subtitle,
   onClick,
   testid,
+  corona,
 }: {
   icon: typeof Wand2;
   title: string;
   subtitle: string;
   onClick: () => void;
   testid?: string;
+  /** Voce 340: la serratura si VEDE — stesso stile della corona PSD del pannello Scarica. */
+  corona?: boolean;
 }) => (
   <button
     onClick={onClick}
@@ -97,7 +101,10 @@ const Action = ({
       <Icon className="size-5" />
     </span>
     <span className="flex-1 min-w-0">
-      <span className="block text-sm font-semibold">{title}</span>
+      <span className="block text-sm font-semibold">
+        {title}
+        {corona && <span className="ml-2 text-[11px] font-normal text-yellow-600">★ Pro</span>}
+      </span>
       <span className="block text-xs text-muted-foreground truncate">
         {subtitle}
       </span>
@@ -115,6 +122,10 @@ export const AiSidebar = ({
   const generate = useGenerateImage();
   const write = useWriteText();
   const magic = useMagicDesign();
+  // Voce 340: il piano arriva dalla STESSA fonte della quota AI — qui non si
+  // ricalcola nessuna logica dei piani, si legge la risposta che c'è già.
+  const quotaAi = useQuotaAi();
+  const livelliPro = quotaAi.data?.piano === "pro" || quotaAi.data?.piano === "ultra";
   const deck = useGenerateDeck();
 
   const [mode, setMode] = useState<Mode>("menu");
@@ -627,15 +638,9 @@ export const AiSidebar = ({
               icon={Layers}
               title={t("ai.magicLayers")}
               subtitle={t("ai.magicLayers.subtitle")}
-              onClick={() => {
-                const o = editor?.canvas.getActiveObject();
-                if (o?.type === "image") {
-                  onChangeActiveTool("select");
-                  toast(t("ai.magicLayers.go"));
-                } else {
-                  toast(t("ai.magicLayers.pick"));
-                }
-              }}
+              corona={!livelliPro}
+              testid="ai-entra-livelli"
+              onClick={() => onChangeActiveTool("magic-layers")}
             />
             <Action
               icon={SquareSplitHorizontal}
