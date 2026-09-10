@@ -76,6 +76,7 @@ import contatti from "./contatti";
 import ricostruisci from "./ricostruisci";
 import ingrandisci from "./ingrandisci";
 import voce from "./voce";
+import livelli from "./livelli";
 import outpaint from "./outpaint";
 import segmenta from "./segmenta";
 // Revert to "edge" if planning on running on the edge
@@ -178,6 +179,7 @@ const routes = app
   .route("/ingrandisci", ingrandisci)
   .route("/voce", voce)
   .route("/outpaint", outpaint)
+  .route("/livelli", livelli)
   .route("/vettoriale", vettoriale)
   .route("/segmenta", segmenta)
   .route("/admin/smtp", smtp)

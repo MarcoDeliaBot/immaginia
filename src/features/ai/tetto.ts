@@ -55,6 +55,9 @@ export const COSTI_STIMATI_EURO: Record<OperazioneAi, number> = {
   // stanno fra 0,004 $ ControlNet SDXL e 0,04 $/MP FLUX Control LoRA); il
   // numero diventa definitivo quando Marco sceglie il modello.
   "schizzo": 0.03,
+  // 340: livelli magici — UNA ricostruzione FLUX Fill Pro (~0,05 $/MP, stima
+  // per chiamata tipica) per N soggetti: il conto non scala con gli oggetti.
+  "livelli": 0.06,
 };
 
 /** Il motore che ha risposto: quello a pagamento o quello gratuito. */

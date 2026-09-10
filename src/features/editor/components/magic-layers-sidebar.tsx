@@ -22,6 +22,10 @@ import { aiErrorDetail } from "@/lib/transformers-runtime";
 import { dilateMask, inpaintMasked, matteDilationRadius } from "@/lib/inpaint";
 import { separaOggetti, valeLaPenaSeparare } from "@/lib/separa-oggetti";
 import { decomposeFlatImage, type MagicLayersResult } from "@/lib/magic-layers";
+import { useQuotaAi } from "@/app/(dashboard)/account/use-quota-ai";
+import { SegnoPro } from "@/components/segno-pro";
+import { usePaywall } from "@/features/subscriptions/hooks/use-paywall";
+
 import { Button } from "@/components/ui/button";
 import { ScrollArea } from "@/components/ui/scroll-area";
 
@@ -178,7 +182,15 @@ export const MagicLayersSidebar = ({
   activeTool,
   onChangeActiveTool,
 }: MagicLayersSidebarProps) => {
-  const { t } = useI18n();
+    const { t } = useI18n();
+  // ── LA SERRATURA (voce 340) ──
+  // Il piano arriva dalla STESSA fonte della quota AI: gratis → il pannello è
+  // un'anteprima statica di cosa fa (nessuna chiamata, nessun assaggio,
+  // nessuna filigrana) col pulsante che apre l'invito all'upgrade; pro/ultra
+  // → la decomposizione generativa vera.
+  const { data: quotaData } = useQuotaAi();
+  const { triggerPaywall } = usePaywall();
+  const isLivelliPro = quotaData?.piano === "pro" || quotaData?.piano === "ultra";
   const [loading, setLoading] = useState(false);
   const [step, setStep] = useState<"text" | "objects" | "subject" | "background" | null>(
     null,
@@ -304,6 +316,7 @@ export const MagicLayersSidebar = ({
         subjectUrls: string[];
         naturalWidth: number;
         naturalHeight: number;
+        mascheraUnioneUrl?: string;
       } | null = null;
       try {
         const { livelliDaMaschereFal } = await import(
@@ -321,6 +334,32 @@ export const MagicLayersSidebar = ({
         if (!response.ok) throw new Error(body?.message || t("magicLayers.error"));
         const masks = body?.masks?.map((mask) => mask.url).filter((url): url is string => Boolean(url)) ?? [];
         falLayers = await livelliDaMaschereFal(baseSrc, masks);
+        // ── VOCE 340 — LO SFONDO DIVENTA GENERATIVO: l'unione di TUTTE le
+        // maschere, allargata (la lezione di Giove), va in FLUX Fill Pro via
+        // /api/livelli. UNA ricostruzione sola, non una per oggetto: il conto
+        // non scala col numero di soggetti. Se la rotta rifiuta, resta lo
+        // sfondo della gomma locale già costruito qui dentro.
+        if (falLayers?.mascheraUnioneUrl) {
+          try {
+            const rispostaLivelli = await fetch("/api/livelli", {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify({ image: baseSrc, mask: falLayers.mascheraUnioneUrl }),
+            });
+            if (!rispostaLivelli.ok) {
+              throw new Error(`/api/livelli → ${rispostaLivelli.status}`);
+            }
+            const png = await rispostaLivelli.blob();
+            falLayers.backgroundUrl = await new Promise<string>((risolvi, rifiuta) => {
+              const lettore = new FileReader();
+              lettore.onload = () => risolvi(String(lettore.result));
+              lettore.onerror = () => rifiuta(new Error("lettura dello sfondo ricostruito"));
+              lettore.readAsDataURL(png);
+            });
+          } catch (err) {
+            console.error("[livelli-magici] sfondo generativo:", err);
+          }
+        }
       } catch (err) {
         console.error("[livelli-magici] fal.ai:", err);
       }
@@ -429,15 +468,39 @@ export const MagicLayersSidebar = ({
         title={t("magicLayers.title")}
         description={t("magicLayers.desc")}
       />
-      {!imageSrc && (
-        <div className="flex flex-col gap-y-4 items-center justify-center flex-1 px-6 text-center">
+      {/* ── IL FREE ROSICA (voce 340): vede che esiste, capisce che è un
+          valore diverso dal taglio oggetto, NON lo usa. Zero chiamate: non
+          c'è un solo `fetch` in questo ramo. ── */}
+      {!isLivelliPro && (
+        <div
+          className="flex flex-1 flex-col gap-y-4 items-center justify-center px-6 text-center"
+          data-testid="magic-layers-locked"
+        >
+          <SegnoPro taglia="l" />
+          <p className="text-[13px] leading-snug text-muted-foreground">
+            {t("magicLayers.locked.desc")}
+          </p>
+          <Button
+            data-testid="magic-layers-upgrade"
+            onClick={triggerPaywall}
+            className="w-full grad-magia text-primary-foreground hover:brightness-105"
+          >
+            <SegnoPro taglia="s" /> {t("magicLayers.locked.action")}
+          </Button>
+          <p className="text-xs leading-snug text-muted-foreground">
+            {t("magicLayers.locked.hint")}
+          </p>
+        </div>
+      )}
+      {isLivelliPro && !imageSrc && (
+        <div data-testid="magic-layers-select" className="flex flex-col gap-y-4 items-center justify-center flex-1 px-6 text-center">
           <AlertTriangle className="size-5 text-muted-foreground" />
           <p className="text-muted-foreground text-xs">
             {t("magicLayers.selectImage")}
           </p>
         </div>
       )}
-      {imageSrc && (
+      {isLivelliPro && imageSrc && (
         <ScrollArea>
           <div className="p-4 space-y-4">
             {/* Stesso ritaglio sbagliato di «Rimozione sfondo», stessa
