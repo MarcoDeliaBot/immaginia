@@ -1360,6 +1360,20 @@ accelerare è già in main (`docs/PROPOSTA-186-modelli-ogni-giorno.md`, vie
 A/C/B): applicarlo o ammorbidire il testo è decisione di Marco — la ricevuta
 non chiede azioni.
 
+(10) FATTO DI SERVIZIO MISURATO IN PRODUZIONE (Gemello 1, prova della 338 con
+account Pro vero): **`FAL_KEY` non c'è nell'ambiente Vercel** — la rotta
+`/api/voce` supera tutti i cancelli (401 → 403 senza Pro → passa col Pro →
+rate → quota) e si ferma con `502 voce-failed: fal.ai non è configurato`
+(deterministico da `fal-client.ts:79-81`). Poiché `FAL_KEY` è l'unica
+chiave del gruppo fal, sono mute in produzione **tutte** le funzioni che
+passano da fal: outpaint e segmenta (voce 119, già pubblicate), ingrandisci
+(147), voce (149), vettoriale (60/150). La UI regge (ripiego onesto, nessun
+pannello rotto). La cura non è codice: è una variabile d'ambiente — Vercel →
+Environment Variables → `FAL_KEY` + redeploy. Solo Marco può farla (le
+impostazioni Vercel sono sue); l'account di prova Pro resta vivo finché il
+WAV con la voce Sara non arriva. In locale `FAL_KEY` non c'è neppure
+(verificato solo la presenza).
+
 ## ✅ 9/9 (1) — Tre voci nuove dal Cantiere (302, 303, 304) e la ricevuta del pulsante tolto
 
 La notte ha pubblicato due revisioni: **f72e1940** (la catena del 7-8/9: fusione PR #44, i dizionari riparati, il trialId, le cure dello staging) e **ae99e5b9** (la P11: il pulsante viola con le stelline esce dall'editor — l'aiuto resta al «?» della colonna sinistra). Le tre voci nuove arrivano dal Cantiere di Claude e sono integrate nei registri da ZCode: **302** le cornici stile Canva (P10 di Marco), **303** Note e Cronologia nella barra delle pagine (chiude la decisione del 7/9), **304** la data inglese della roadmap indietro di un giorno (contenuti.ts). Corretto il censimento: la richiesta della barra di zoom di Marco (P12) era già la voce 298 della scheda del Cantiere. Resta aperta per Marco la decisione sul nuovo controllo del gate (dataAggiornamento == UPDATED_AT). Contatore: 97 → 100 voci aperte. In serata Marco segnala il bug della barra in basso sugli schermi piccoli (voce 305): misurata, registrata con le misure al vivo. In mattinata Marco segnala la regression della demo (P14): l'esenzione «esporta» alla guardia della demo, entrata con la fusione dei sei percorsi, permetteva di scaricare senza registrarsi — guardia ripristinata, cartellino onesto in 36 lingue, test allineato. Fusa anche la cura del 4/9 mai entrata in main: il 404 della fatturazione per chi ha un piano assegnato e non pagato diventa 409 «piano-assegnato» senza chiamare Stripe, con il testo dedicato in Account (ramo claude/151-fatturazione-assegnato-bis, 9e908781 — le 3 prove verdi,Gemello 2 si è fermata al passo 0 come ordinato). Nel pomeriggio è fusa la ramo claude/295-genera-da-schizzo con TRE consegne mai entrate in main: la voce 60 (il vettoriale AI: dal testo all'illustrazione vettoriale), la voce 295 parte A (il pannello export stile Canva) e la LETTERA 331 (voce 117, parte aperta: il registro COMPLETO delle generazioni — tabella append-only v69 con operazione, modello, esito e costo stimato, il writer INSERT-only, la scrittura collegata in outpaint/ricostruisci/segmenta, la console Admin con degrado morbido, la mappa del migratore 194 rigenerata).
