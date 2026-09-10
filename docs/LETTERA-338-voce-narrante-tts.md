@@ -1,53 +1,76 @@
-# LETTERA 338 — Voce narrante italiana (TTS) a crediti
+# LETTERA 338 — «Leggi ad alta voce»: la sola UI nel pannello testo (voce 257)
 
-Destinatario: **Gemello 1**, in coda dopo la 335.
+Destinatario: **Gemello 1**. (Versione RIDOTTA il 10/9: la premessa originale —
+costruire la rotta — è superata, vedi sotto.)
 
-## Stato reale — ben misurata in passato, mai presa da nessuno, poi superseduta
+## Stato reale — la rotta c'è GIÀ, in main da oggi
 
-**LETTERA 149** (Gemello 2, giro precedente): rotta `/api/voce` su `fal-ai/kokoro/italian`, prezzo misurato il 4/9 (0,02 $ ogni 1.000 caratteri), voci `if_sara`/`im_nicola`, uscita WAV. **LETTERA 142** (Gemello 1, stesso giro): «Leggi ad alta voce» nel pannello testo dello Studio Video, la traccia audio nasce dal file come una musica caricata.
+**`/api/voce` è in main dal 10/9** (fusione della catena 147 → 149 → 150,
+commit `7730f5a8a`, verifica del Cantiere): `src/app/api/[[...route]]/voce.ts`
+con la catena completa dei cancelli (interruttore → piano Pro → limite a
+raffica → quota del mese → tetto globale → chiamata → consumo segnato solo se
+la chiamata è andata bene), WAV scaricato dal server e restituito nel corpo
+(niente URL di terzi, oltre 8 MB → 502 `audio-troppo-grande`), massimo 2.000
+caratteri, voci `if_sara`/`im_nicola`, quota `voce` e tetto 0,04 € già in
+`quota.ts`/`tetto.ts`, e la prova `tests/voce-rotta-149.test.ts` (6/6).
+**Quello che manca è SOLO la UI**: nessuna superficie chiama la rotta.
 
-Entrambe risultano **○ (mai prese)** nello stato Gemelli dell'ultimo giro conosciuto — poi l'intera coda 133-160 fu **SUPERSEDUTA** da ZCode con liste nuove per i due Gemelli. Lo stato reale di 142/149 su quelle nuove liste **non è verificato da questo Cervello** (ponte fermo al momento della scrittura).
+## Cosa chiedo — una cosa sola
 
-## Cosa chiedo
+**«Leggi ad alta voce» nel pannello testo dello Studio Video**
+(`src/features/video/text-panel.tsx`, 261 righe):
 
-1. **Passo 0, obbligatorio prima di qualunque riga**: cerca sul ponte qualunque ramo/PR che tocchi `/api/voce`, «kokoro», o «leggi ad alta voce»/TTS nel pannello testo — le lettere 142/149 potrebbero essere state riprese sotto la coda nuova di ZCode con nomi diversi. Se trovi lavoro non fuso: **fermati, dichiara, non duplicare**.
-2. Se nulla esiste ancora: costruisci la rotta `/api/voce` (`fal-ai/kokoro/italian`, voci `if_sara`/`im_nicola`, output WAV) con misurazione crediti. **Verifica tu il prezzo AL MOMENTO in cui lavori** — 0,02$/1.000 caratteri era il prezzo del 4/9, potrebbe essere cambiato.
-3. Aggiungi «Leggi ad alta voce» nel pannello testo dello Studio Video: il testo selezionato genera un file audio che entra in timeline come una musica caricata — riusa lo stesso meccanismo di importazione audio esistente, non duplicarlo.
-4. Verifica come si scala oggi il conteggio crediti per altre funzioni AI a consumo (fal-ai immagini) — riusa lo stesso schema, non inventare un secondo sistema di conteggio.
+1. Un comando nel pannello che prende il testo lì presente e lo manda a
+   `POST /api/voce` col corpo che la rotta già valida (`testo`, `voce`).
+2. La scelta della voce (`if_sara`/`im_nicola`) se ci sta in due clic; se il
+   pannello non ha posto per un selettore, una voce sola di default va bene —
+   dichiaralo in ricevuta.
+3. Il WAV restituito entra nel progetto **riusando il meccanismo esistente**
+   delle tracce audio (`src/features/durata/audio.ts`, `TracciaAudio` — la
+   stessa via di una musica caricata): **zero nuove pipeline audio**.
+4. Attesa onesta e errore onesto: i pattern di attesa/errore già del pannello;
+   il 502 `audio-troppo-grande` e i rifiuti dei cancelli non diventano
+   «errore generico».
 
 ## Nota di territorio
 
-Studio Video (timeline, import audio) — possibile sovrapposizione con la 91 (timeline multi-traccia, non assegnata) — se al passo 0 trovi che la 91 è in lavorazione altrove, dichiaralo anche per questa.
-
-## Territorio — tocca SOLO
-
-- La rotta `/api/voce`
-- Il pulsante «Leggi ad alta voce» nel pannello testo
-- L'aggancio al meccanismo crediti esistente (solo lettura/riuso, non riscriverlo)
+Il pannello testo è tuo; `durata/audio.ts` e l'inserimento traccia sono in
+sola lettura/riuso (se l'inserimento richiede di toccare il motore della
+timeline oltre il punto documentato: **fermati e dichiara**, non aprire il
+motore). La voce 91 (timeline multi-traccia) non è aperta e non deve partire
+per errore.
 
 ## Non toccare
 
-- Il meccanismo di import audio esistente — solo riusarlo
-- La timeline multi-traccia (voce 91, altra lettera)
+- La rotta `/api/voce`, `quota.ts`, `tetto.ts`, `fal-client.ts`: sono
+  verificati e appena fusi — se vedi un bug VERO, fermati e riportalo, non
+  correggere di tua iniziativa.
+- Le aree 147 (ingrandisci) e 150 (vettoriale), fuse nella stessa giornata.
+- Lo schema del database: **zero migrazioni**.
+- I test esistenti della rotta (`voce-rotta-149`).
 
 ## Divieti permanenti
 
-- Mai eseguire tu stesso il merge finale in `main`: apri la Pull Request e fermati, in attesa della verifica del Cantiere.
+- Mai eseguire tu stesso il merge finale in `main`: apri la Pull Request e fermati.
 - Il push del TUO ramo feature è OBBLIGATORIO; è VIETATO push/merge/commit diretto su `main`.
 - Mai `git push --force`.
 - Mai toccare `criteri/`, `scripts/tabellone-criteri.mjs`, `docs/TABELLONE.md`, `ROADMAP.md`, `docs/STATO.html`, `docs/DOVE-SIAMO.md`, `scripts/check-roadmap-consistency.mjs`, `scripts/genera-lista.mjs`, `package.json`.
 
 ## Condizioni di arresto
 
-- Se al passo 0 trovi lavoro non raccontato qui su `/api/voce` o sul pannello testo: fermati, dichiara, non duplicare.
-- Se il meccanismo crediti esistente non si presta a un riuso diretto: fermati, riporta, non inventarne uno nuovo senza dichiararlo.
+- Se il meccanismo `TracciaAudio` non basta per far entrare il WAV come una
+  musica caricata: fermati, dichiara cosa manca, non costruirne uno secondo.
+- Se la rotta risponde in modo diverso dal contratto scritto qui: fermati e
+  riporta l'esito reale (è appena fusa, un difetto suo è un difetto del
+  Cantiere, non tuo).
+- Se il testo del pannello supera i 2.000 caratteri: il comando deve dirlo
+  PRIMA di chiamare, con il numero; non troncare di nascosto.
 
 ## Ricevuta attesa
 
-- Esito del passo 0 (comando usato, risultato).
-- Prezzo fal-ai/kokoro verificato al momento del lavoro (non quello del 4/9 per fede).
 - Diff completo.
-- Audio di prova generato.
-- Screenshot del pannello testo con il pulsante «Leggi ad alta voce».
+- Uno screen recording o screenshot: il comando nel pannello, l'attesa, la
+  traccia audio dentro il progetto.
+- Il WAV generato da un testo vero (50-200 caratteri), con la voce scelta.
 - Gate invariati: tsc 0, lint 0, unit 0 rosse.
-- Link o riferimento alla Pull Request aperta.
+- Link alla Pull Request aperta.
