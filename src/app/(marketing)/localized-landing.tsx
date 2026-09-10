@@ -10,6 +10,7 @@ import {
   injectPageBlocks,
 } from "@/lib/page-content-html";
 import { themeToCssVariables } from "@/lib/page-content";
+import { urlFotoCampagna } from "./foto-campagna-per-lingua";
 import { applicaEditorialeCompleto } from "@/lib/landing-editorial";
 import { db } from "@/db/drizzle";
 import { projects } from "@/db/schema";
@@ -183,18 +184,15 @@ export async function LocalizedLandingPage({
   // sempre, qualunque cosa succeda prima.
   html = html.replaceAll('href="/roadmap"', `href="/${locale}/roadmap"`);
 
-  // Foto campagna (VOCE 25 — primo pezzo per mercato): vince la foto DEL
-  // MERCATO (`hero-campaign-<locale>.png`), se non c'è quella comune. La
-  // classe `has-campaign` attiva il layer foto nel mockup editor; senza file
-  // nessuna richiesta 404 e resta il segnaposto. Oggi nessuna foto per mercato
-  // è caricata: il comportamento è identico a ieri, ma caricare
-  // `hero-campaign-it_it.png` ora basta a rendere la hero italiana diversa
-  // dalla giapponese — un'immagine, non una traduzione.
-  const fotoCampagna = [
-    path.join(process.cwd(), `public/hero-campaign-${locale}.png`),
-    path.join(process.cwd(), "public/hero-campaign.png"),
-  ].find((p) => fs.existsSync(p));
-  const hasCampaign = Boolean(fotoCampagna);
+  // Foto campagna (VOCE 25 — primo pezzo per mercato): la scelta è PURA
+  // (urlFotoCampagnaPer) e il risultato arriva al CSS come variabile
+  // `--foto-campagna` scritta dal server sul contenitore. Vince la foto DEL
+  // MERCATO (`hero-campaign-<locale>.png`), se non c'è quella comune; senza
+  // nessuna, niente layer foto e resta il segnaposto.
+  const urlCampagna = urlFotoCampagna(locale, (url) =>
+    fs.existsSync(path.join(process.cwd(), `public${url}`)),
+  );
+  const hasCampaign = Boolean(urlCampagna);
 
   // Le variabili del tema come oggetto style: React accetta le custom
   // property, e così non serve iniettare un tag <style> nella pagina.
@@ -214,7 +212,14 @@ export async function LocalizedLandingPage({
             : "latin"
       }
       className={hasCampaign ? "has-campaign" : undefined}
-      style={themeVars}
+      style={
+        urlCampagna
+          ? ({
+              ...themeVars,
+              "--foto-campagna": `url('${urlCampagna}')`,
+            } as React.CSSProperties)
+          : themeVars
+      }
       dangerouslySetInnerHTML={{ __html: html }}
     />
   );

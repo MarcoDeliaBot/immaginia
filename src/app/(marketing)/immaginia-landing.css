@@ -485,7 +485,7 @@ h3, .h3 { font-family: var(--font-display); font-weight: 600; font-size: 21px; l
 .ec-photo { position: absolute; inset: 0; z-index: 1; background-size: cover; background-position: 62% center; background-repeat: no-repeat; }
 /* La foto si attiva SOLO se public/hero-campaign.png esiste (classe messa dal
    server): niente richiesta 404 quando manca; appena la carichi, appare. */
-.has-campaign .ec-photo { background-image: url('/hero-campaign.png'); }
+.has-campaign .ec-photo { background-image: var(--foto-campagna, url('/hero-campaign.png')); }
 .ed-handle { position: absolute; width: 9px; height: 9px; border: 1.5px solid var(--magia); background: #fff; border-radius: 2px; z-index: 2; }
 
 /* toast successo */
