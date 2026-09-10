@@ -12,7 +12,7 @@ import Link from "next/link";
 import { Wordmark } from "@/components/brand/wordmark";
 import { cookies, headers } from "next/headers";
 import { PATHNAME_HEADER, htmlLangDaCookie } from "@/lib/request-locale";
-import { contenutiPerLingua } from "./contenuti";
+import { contenutiPerLingua, BOZZE_NON_VERIFICATE } from "./contenuti";
 import { CONSEGNE_PUBBLICHE } from "@/lib/lavori-pubblici.generato";
 
 // ⚠️ GLI HREFLANG VOGLIONO IL CODICE LINGUA, NON LA CHIAVE DEL LOCALE.
@@ -768,6 +768,10 @@ const linguaRichiesta = async () => {
 export default async function PublicRoadmapPage() {
   const lingua = await linguaRichiesta();
   const t = contenutiPerLingua(lingua);
+  // VOCE 186: se la lingua servita è una bozza non verificata, mostriamo
+  // l'avviso prima del contenuto. En e it non lo mostrano mai.
+  const corta = String(lingua ?? "").trim().toLowerCase().slice(0, 2);
+  const èBozza = BOZZE_NON_VERIFICATE.includes(corta);
   const fullRevision = process.env.VERCEL_GIT_COMMIT_SHA;
   const revision = fullRevision?.slice(0, 7) ?? "sviluppo";
 
@@ -778,11 +782,19 @@ export default async function PublicRoadmapPage() {
       data-roadmap-version={ROADMAP_VERSION}
       data-alternate-attesi={Object.keys(ALTERNATE_ROADMAP).length}
       data-revision={revision}
+      data-bozza={èBozza ? "true" : undefined}
       data-internal-history-count={
         delivered.length + active.length + autonomous.length + planned.length
       }
       className="min-h-screen bg-rm-bg text-rm-fg"
     >
+      {èBozza && (
+        <div className="w-full px-6 py-2.5 text-center text-xs text-muted-foreground" data-testid="roadmap-avviso-bozza">
+          {t.avvisoBozza}
+          {" · "}
+          <Link href="/en_us/roadmap" className="underline font-bold">English</Link>
+        </div>
+      )}
       <div className="mx-auto max-w-6xl px-5 py-8 sm:px-8 sm:py-12">
         <header className="flex flex-wrap items-center justify-between gap-5 border-b border-rm-bordo pb-7">
           <Wordmark href="/" className="text-3xl text-rm-fg" />
