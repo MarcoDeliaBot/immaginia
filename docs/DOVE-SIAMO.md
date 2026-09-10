@@ -27,7 +27,7 @@
 
 | Totale attivo | Non iniziate | Parziali | In lavorazione | Bloccate | Posso farle io | Condivise/esterne |
 |---:|---:|---:|---:|---:|---:|---:|
-| **114** | **30** | **63** | **2** | **19** | **76** | **38** |
+| **117** | **33** | **63** | **2** | **19** | **79** | **38** |
 
 ## Lista operativa completa, in ordine di priorità
 
@@ -146,10 +146,13 @@
 | **111** | 🔴 **NON INIZIATA** | 🤖 Io | **299** | **La colonna Elementi in una pagina sola, con l’ordine di automo.ai — *da Marco il 7/9 con lo screenshot dell’editor di automo.ai: «mi piaceva tantissimo l’ordine che aveva dato alla colonna... potevamo rubare tantissimo o tutto»*** | Stato: 🔴 NON INIZIATA — l’analisi dei buchi è fatta (7/9). Il progetto GitHub NON esiste: automo.ai è un prodotto commerciale a sorgente chiusa (la parte design è Desygner, licenziata dentro Automo); niente repo… |
 | **112** | 🟡 **PARZIALE** | 🤖 Io | **300** | **I cancelli rossi dei budget: il conto delle feature di oggi — *emersi la sera del 7/9 alla prima pubblicazione dopo il 2/9: la catena dei cancelli era ferma e il conto delle fusioni del pomeriggio è arrivato tutto insieme*** | Resta promesso: la dieta del pacchetto per ri-stringere il tetto, come vuole la tradizione della voce 197 — resta aperta finché quella non è fatta. |
 | **113** | 🔴 **NON INIZIATA** | 🤖 Io | **302** | **Cornici stile Canva — *richiesta P10 di Marco l'8/9 sera col confronto del poster di Canva (mani disegnate con il paesaggio dentro le forme)*** | Il modello «poster personalizzato» (cornice + foto dentro + testi sotto + salva come modello) si costruisce già oggi con cornici, rimuovi-sfondo e vectorizza. |
-| **114** | 🔴 **NON INIZIATA** | 🤖 Io | **305** | **La barra in basso si spacca e si sovrappone sugli schermi piccoli — *segnalata da Marco il 9/9 con screenshot*** | Misurata da ZCode sul vivo (9/9): a 1024×700 la barra page-strip cresce da 76 a 123 px — il blocco miniatura+etichetta è un colonna da 122 px che va a capo dentro una barra pensata alta fissa 76 px, e i comandi restano a… |
+| **114** | 🔴 **NON INIZIATA** | 🤖 Io | **305** | **La barra in basso si spacca e si sovrappone sugli schermi piccoli — *segnalata da Marco il 9/9con screenshot*** | Misurata da ZCode sul vivo (9/9): a 1024×700 la barra page-strip cresce da 76 a 123 px — il blocco miniatura+etichetta è un colonna da 122 px che va a capo dentro una barra pensata alta fissa 76 px, e i comandi restano a… |
+| **115** | 🔴 **NON INIZIATA** | 🤖 Io | **306** | **Livelli magici tra le funzioni AI — *richiesta di Marco il 10/9: «Tra le funzioni AI dovrebbe esserci Livelli magici»*** | Il passo 0 misurerà se manca la voce di menu, se è sepolta altrove o se il nome non la fa cercare. |
+| **116** | 🔴 **NON INIZIATA** | 🤖 Io | **307** | **Il «?» della colonna di sinistra è graficamente diverso dalle altre icone — *richiesta di Marco il 10/9, effetto collaterale della P11 (l'aiuto spostato dal pulsante flottante al «?» di colonna)*** | L'icona deve uniformarsi alle altre della colonna: stesso tratto, stesso peso, stesso corpo. |
+| **117** | 🔴 **NON INIZIATA** | 🤖 Io | **308** | **Impostazioni sotto App, penultimo posto — *richiesta di Marco il 10/9*** | LETTERA-342 | con screenshot* | Misurata da ZCode sul vivo (9/9): a 1024×700 la barra page-strip cresce da 76 a 123 px — il blocco miniatura+etichetta è un colonna da 122 px che va a capo dentro una barra pensata alta… |
 
 <details>
-<summary><strong>Apri i dettagli completi delle 114 attività</strong></summary>
+<summary><strong>Apri i dettagli completi delle 117 attività</strong></summary>
 
 ### 1 · 132 · Modalità giorno/notte unica in tutto il sito — *chiesta da Marco il 13/8 dopo il collaudo di /roadmap*
 
@@ -1311,13 +1314,43 @@
 
 ---
 
-### 114 · 305 · La barra in basso si spacca e si sovrappone sugli schermi piccoli — *segnalata da Marco il 9/9 con screenshot*
+### 114 · 305 · La barra in basso si spacca e si sovrappone sugli schermi piccoli — *segnalata da Marco il 9/9con screenshot*
 
 **🔴 NON INIZIATA** · **🤖 Io**
 
 **Prossimo passo:** Misurata da ZCode sul vivo (9/9): a 1024×700 la barra page-strip cresce da 76 a 123 px — il blocco miniatura+etichetta è un colonna da 122 px che va a capo dentro una barra pensata alta fissa 76 px, e i comandi restano a…
 
 **Confine completo:** Misurata da ZCode sul vivo (9/9): a 1024×700 la barra page-strip cresce da 76 a 123 px — il blocco miniatura+etichetta è un colonna da 122 px che va a capo dentro una barra pensata alta fissa 76 px, e i comandi restano a 38 px disallineati; a 390 da telefono la barra tiene 76 px ma i comandi (Note/Cronologia/Cornici-riquadri, −, +, schermo intero) stanno in una seconda fila sotto, separata. Causa strutturale: il fondo dell'editor è composto da TRE pezzi ancorati indipendentemente — page-strip.tsx (h-[76px] fisso, overflow-x), la pillola del dock (absolute bottom, centrata su telefono), i comandi zoom — senza un contenitore responsivo comune; a metà larghezze si sovrappongono (screenshot di Marco). ⚠️ Le voci 303 (dock nella barra) e 296/299 (ridisegno Elementi) toccano la stessa zona: la riparazione deve unificare il fondo in un contenitore responsivo unico (altezza stabile, scorrimento orizzontale, priorità dei comandi), non appiccicare un quarto pezzo. Prove: misura dei rettangoli a 1440/1280/1024/390 (nessuna intersezione fra comandi), le sei smoke della barra, prova su telefono.
+
+---
+
+### 115 · 306 · Livelli magici tra le funzioni AI — *richiesta di Marco il 10/9: «Tra le funzioni AI dovrebbe esserci Livelli magici»*
+
+**🔴 NON INIZIATA** · **🤖 Io**
+
+**Prossimo passo:** Il passo 0 misurerà se manca la voce di menu, se è sepolta altrove o se il nome non la fa cercare.
+
+**Confine completo:** La funzione dei livelli magici esiste nel codice (magic-layers-sidebar.tsx, il gesto fal del 3/9) ma non compare tra le funzioni AI dell'editor dove le sorelle hanno l'entrata. Il passo 0 misurerà se manca la voce di menu, se è sepolta altrove o se il nome non la fa cercare. Poi si rimette al suo posto con i testid degli altri. Prove: la voce appare tra le funzioni AI, apre il pannello suo, smoke dedicata. LETTERA-340
+
+---
+
+### 116 · 307 · Il «?» della colonna di sinistra è graficamente diverso dalle altre icone — *richiesta di Marco il 10/9, effetto collaterale della P11 (l'aiuto spostato dal pulsante flottante al «?» di colonna)*
+
+**🔴 NON INIZIATA** · **🤖 Io**
+
+**Prossimo passo:** L'icona deve uniformarsi alle altre della colonna: stesso tratto, stesso peso, stesso corpo.
+
+**Confine completo:** L'icona deve uniformarsi alle altre della colonna: stesso tratto, stesso peso, stesso corpo. Misura al passo 0: screenshot delle icone a confronto, poi la cura. Prove: screenshot a due temi e smoke d'assenza del fuori-coro. LETTERA-341
+
+---
+
+### 117 · 308 · Impostazioni sotto App, penultimo posto — *richiesta di Marco il 10/9*
+
+**🔴 NON INIZIATA** · **🤖 Io**
+
+**Prossimo passo:** LETTERA-342 | con screenshot* | Misurata da ZCode sul vivo (9/9): a 1024×700 la barra page-strip cresce da 76 a 123 px — il blocco miniatura+etichetta è un colonna da 122 px che va a capo dentro una barra pensata alta…
+
+**Confine completo:** Riordino della colonna di sinistra: la voce Impostazioni scende sotto App, penultimo posto. Tocca l'ordine delle voci di menu e le prove che leggono quelle posizioni. Prove: smoke sull'ordine del menu. LETTERA-342 | con screenshot* | Misurata da ZCode sul vivo (9/9): a 1024×700 la barra page-strip cresce da 76 a 123 px — il blocco miniatura+etichetta è un colonna da 122 px che va a capo dentro una barra pensata alta fissa 76 px, e i comandi restano a 38 px disallineati; a 390 da telefono la barra tiene 76 px ma i comandi (Note/Cronologia/Cornici-riquadri, −, +, schermo intero) stanno in una seconda fila sotto, separata. Causa strutturale: il fondo dell'editor è composto da TRE pezzi ancorati indipendentemente — page-strip.tsx (h-[76px] fisso, overflow-x), la pillola del dock (absolute bottom, centrata su telefono), i comandi zoom — senza un contenitore responsivo comune; a metà larghezze si sovrappongono (screenshot di Marco). ⚠️ Le voci 303 (dock nella barra) e 296/299 (ridisegno Elementi) toccano la stessa zona: la riparazione deve unificare il fondo in un contenitore responsivo unico (altezza stabile, scorrimento orizzontale, priorità dei comandi), non appiccicare un quarto pezzo. Prove: misura dei rettangoli a 1440/1280/1024/390 (nessuna intersezione fra comandi), le sei smoke della barra, prova su telefono.
 
 ---
 

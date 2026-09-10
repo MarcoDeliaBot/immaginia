@@ -4910,6 +4910,9 @@ const CODA_CANONICA = [
   // di questa coda).
   { voce: 302, nome: "cornici stile canva", stato: "Cornici stile Canva: qualsiasi forma chiusa diventa cornice riempibile", pubblica: null },
   { voce: 305, nome: "barra in basso si spacca sugli schermi piccoli", stato: "La barra in basso si spacca e si sovrappone sugli schermi piccoli", pubblica: null },
+  { voce: 306, nome: "livelli magici tra le funzioni AI", stato: "Livelli magici deve comparire tra le funzioni AI", pubblica: null },
+  { voce: 307, nome: "punto interrogativo diverso nella colonna di sinistra", stato: "Il punto interrogativo della colonna di sinistra è graficamente diverso dalle altre icone", pubblica: null },
+  { voce: 308, nome: "impostazioni sotto app penultimo posto", stato: "Impostazioni deve stare sotto App, penultimo posto", pubblica: null },
 ];
 // ═══════════════════════════════════════════════════════════════════════════
 // L'ELENCO SI DERIVA DALLA TABELLA (3/8, voce 0a) — il gesto torna a essere UNO
