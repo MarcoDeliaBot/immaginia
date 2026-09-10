@@ -1238,7 +1238,7 @@ release 75**, il 31/7. La sua sezione è più sotto.)*
 ---
 
 ## ✅ 7/9 (10) — La catena dei cancelli era ferma dal 2/9: nove rossi spenti, il conto dei budget diventa la voce 300
-## ✅ 10/9 (1) — La migrazione canonica 194 entra in produzione: v68/v69 registrate col registro delle ricevute
+## ✅ 10/9 (2) — La migrazione canonica 194 entra in produzione; quattro ricevute di Cervello 2 verificate e registrate
 
 (1) Autorizzazione di Marco («VAI»). La fusione PR #44 aveva portato v68 (voce 248,
 `lastUsedAt` su `project_share_link`) e v69 (voce 117/lettera 331, `generazione_ai`)
@@ -1256,6 +1256,19 @@ strutturale 331), ora no-op; (e) prove del migratore ai nuovi conti (8 pendenti,
 mappa rigenerata (98 tabelle, 764 colonne, padri-multipli 415). Registro della
 produzione: una riga `0007_registro_generazioni` hash `24601657`. Ricevuta:
 docs/migratore-194/RICEVUTA-CANONICA-10-SETTEMBRE.md.
+
+(2) Arrivano da Cervello 2 quattro ricevute, verificate dal Cantiere sul ponte
+(ramo già antenato di main; 17/17 prove verdi rieseguite: 3 fatturazione 151 +
+14 griglia mercato; file video citati esistenti). **329**: il 404→409 della
+fatturazione era GIÀ fuso (6b4a7f0a, il 9/9) — nessuna PR, voce chiusa di fatto.
+**330**: la griglia a 12 categorie di mercato ESISTE (voce 261,
+src/lib/griglia-mercato.ts, 60 template, 12×5) — nessun lavoro, resta solo la
+voce 258 bloccata su Marco. **333** (voce 109, Google Drive): ARRESTO previsto —
+serve un consenso OAuth Google NUOVO, un registro per i token (schema) e il
+gesto del client su Google Cloud: la domanda sì/no è sul tavolo di Marco con la
+PROPOSTA-189 come piano pronto. **337** (voce 4, reel automatici): misura pura —
+il generatore automatico NON esiste (manca lo storyboard: ritmo, durate, testo a
+tempo), stima onesta ~una settimana e mezzo; aprire è decisione di Marco.
 
 ## ✅ 9/9 (1) — Tre voci nuove dal Cantiere (302, 303, 304) e la ricevuta del pulsante tolto
 

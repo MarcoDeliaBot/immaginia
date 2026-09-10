@@ -44,9 +44,12 @@ registro li copre. Prove del migratore ai nuovi conti (8 pendenti, 81 istruzioni
 8 ricevute, 243 colonne), parita statico/eseguito con normalizzazione IF EXISTS,
 mappa rigenerata (98 tabelle, 764 colonne, padri-multipli 415). Registro della
 produzione: una riga, `0007_registro_generazioni`, hash `24601657`. Ricevuta
-completa in docs/migratore-194/RICEVUTA-CANONICA-10-SETTEMBRE.md. In coda per
-Gemello 2: LETTERA 329 (il 404 della fatturazione con piano assegnato) e LETTERA
-330 (catalogo template a categorie di mercato). Rito di pubblicazione eseguito e VERIFICATO: corsa `20260910T091933+0200-50e8d41b-emergency`, passaggio [db] con secco codice 0 e zero scritture, push `892a73d8d..50e8d41b7`, health su www serve `50e8d41b779f` dal 09:57:48 (127 s di attesa). PUBBLICATO_ONLINE=50e8d41b779f0e6efb8f92e4a9de6d841d6e0e4c.
+completa in docs/migratore-194/RICEVUTA-CANONICA-10-SETTEMBRE.md. Ricevute di Cervello 2 arrivate e VERIFICATE lo stesso giorno: **329** chiusa
+(era già fusa col 9/9, nessuna PR), **330** chiusa (la voce 261 esiste: 12
+categorie × 5 template, nessun lavoro da fare), **333** (voce 109, Drive)
+ferma sulla domanda sì/no a Marco (OAuth nuovo + registro token + client su
+Google Cloud; piano pronto in PROPOSTA-189), **337** (voce 4, reel automatici)
+misura consegnata: il generatore non esiste, ~1,5 settimane se Marco apre. Rito di pubblicazione eseguito e VERIFICATO: corsa `20260910T091933+0200-50e8d41b-emergency`, passaggio [db] con secco codice 0 e zero scritture, push `892a73d8d..50e8d41b7`, health su www serve `50e8d41b779f` dal 09:57:48 (127 s di attesa). PUBBLICATO_ONLINE=50e8d41b779f0e6efb8f92e4a9de6d841d6e0e4c.
 
 ## 8 settembre 2026 — P11: via il pulsante viola in basso a destra
 
