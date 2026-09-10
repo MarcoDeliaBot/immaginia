@@ -1374,6 +1374,17 @@ impostazioni Vercel sono sue); l'account di prova Pro resta vivo finché il
 WAV con la voce Sara non arriva. In locale `FAL_KEY` non c'è neppure
 (verificato solo la presenza).
 
+**CHIUSA IL 10/9 ALLE 18: marco ha aggiunto `FAL_KEY` su Vercel** (chiave
+nuova «Immaginia Vercel», scope API, tutti e tre gli ambienti) e fatto il
+redeploy: www serve `e5f0388d` — cioè TUTTO il main di oggi è online (catena
+147-149-150, roadmap in 34 lingue, 199, voce narrante UI, chiusure) senza
+attendere il rito. Health ok, `/api/voce` viva (401 senza sessione). Resta
+solo la lettura vera con voce `if_sara` (Pro temporaneo già assegnato
+all'account di prova, scade il 17/9): fatta quella, il Cantiere cancella
+l'account e la riserva della 338 è chiusa. Il piano per il collaudo dal vivo
+«contando i crediti fal prima e dopo» (4/9) trova oggi la sua prima occasione
+reale.
+
 ## ✅ 9/9 (1) — Tre voci nuove dal Cantiere (302, 303, 304) e la ricevuta del pulsante tolto
 
 La notte ha pubblicato due revisioni: **f72e1940** (la catena del 7-8/9: fusione PR #44, i dizionari riparati, il trialId, le cure dello staging) e **ae99e5b9** (la P11: il pulsante viola con le stelline esce dall'editor — l'aiuto resta al «?» della colonna sinistra). Le tre voci nuove arrivano dal Cantiere di Claude e sono integrate nei registri da ZCode: **302** le cornici stile Canva (P10 di Marco), **303** Note e Cronologia nella barra delle pagine (chiude la decisione del 7/9), **304** la data inglese della roadmap indietro di un giorno (contenuti.ts). Corretto il censimento: la richiesta della barra di zoom di Marco (P12) era già la voce 298 della scheda del Cantiere. Resta aperta per Marco la decisione sul nuovo controllo del gate (dataAggiornamento == UPDATED_AT). Contatore: 97 → 100 voci aperte. In serata Marco segnala il bug della barra in basso sugli schermi piccoli (voce 305): misurata, registrata con le misure al vivo. In mattinata Marco segnala la regression della demo (P14): l'esenzione «esporta» alla guardia della demo, entrata con la fusione dei sei percorsi, permetteva di scaricare senza registrarsi — guardia ripristinata, cartellino onesto in 36 lingue, test allineato. Fusa anche la cura del 4/9 mai entrata in main: il 404 della fatturazione per chi ha un piano assegnato e non pagato diventa 409 «piano-assegnato» senza chiamare Stripe, con il testo dedicato in Account (ramo claude/151-fatturazione-assegnato-bis, 9e908781 — le 3 prove verdi,Gemello 2 si è fermata al passo 0 come ordinato). Nel pomeriggio è fusa la ramo claude/295-genera-da-schizzo con TRE consegne mai entrate in main: la voce 60 (il vettoriale AI: dal testo all'illustrazione vettoriale), la voce 295 parte A (il pannello export stile Canva) e la LETTERA 331 (voce 117, parte aperta: il registro COMPLETO delle generazioni — tabella append-only v69 con operazione, modello, esito e costo stimato, il writer INSERT-only, la scrittura collegata in outpaint/ricostruisci/segmenta, la console Admin con degrado morbido, la mappa del migratore 194 rigenerata).
