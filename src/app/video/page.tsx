@@ -476,7 +476,13 @@ export default function VideoStudioPage() {
   // da 1 s vivono quel secondo insieme, quindi il montaggio è più corto della
   // somma. Il calcolo sta in `transizioni.ts`, dove lo leggono anche la
   // timeline e l'esportazione.
-  const totalDur = durataMontaggio(tempiClip(clips));
+  // 338: voce e musica hanno un tempo PROPRIO — senza clip video il montaggio
+  // non è vuoto se c'è una traccia, o un voice-over di soli testi e voce non
+  // si può nemmeno ascoltare.
+  const totalDur = Math.max(
+    durataMontaggio(tempiClip(clips)),
+    audio?.traccia ? fineTraccia(audio.traccia) : 0,
+  );
   // ── FIN DOVE ARRIVA LA TIMELINE (28/7) ──
   // Non piu' solo la somma delle clip: i testi hanno un tempo PROPRIO e possono
   // esistere senza alcun filmato. Con il vecchio limite, un progetto fatto di
@@ -889,7 +895,10 @@ export default function VideoStudioPage() {
     // La riproduzione si ferma alla fine del MONTAGGIO, non della somma: con le
     // transizioni accese continuerebbe a scorrere su un nero dopo l'ultimo
     // fotogramma, per tanti secondi quanti ne hanno risparmiati le dissolvenze.
-    const total = durataMontaggio(tempiClip(clipsRef.current));
+    const total = Math.max(
+      durataMontaggio(tempiClip(clipsRef.current)),
+      audioStatoRef.current ? fineTraccia(audioStatoRef.current.traccia) : 0,
+    );
     if (next >= total) {
       next = total;
       stop(true);
@@ -952,7 +961,7 @@ export default function VideoStudioPage() {
   };
 
   const play = () => {
-    if (!clipsRef.current.length) return;
+    if (!clipsRef.current.length && !audioStatoRef.current) return;
     if (curRef.current >= totalDur - 0.02) curRef.current = 0;
     playingRef.current = true;
     setPlaying(true);
@@ -2663,7 +2672,7 @@ export default function VideoStudioPage() {
                 variant="outline"
                 data-testid="video-play"
                 aria-label={playing ? t("a11y.video.pause") : t("a11y.video.play")}
-                disabled={!clips.length}
+                disabled={!clips.length && !audio}
                 onClick={() => (playing ? stop() : play())}
               >
                 {playing ? <Pause className="size-4" /> : <Play className="size-4" />}
