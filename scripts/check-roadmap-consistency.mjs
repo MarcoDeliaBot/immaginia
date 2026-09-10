@@ -4909,8 +4909,6 @@ const CODA_CANONICA = [
   // due fili diversi: la 298 della scheda, lo zoom a barra, NON e' la 298
   // di questa coda).
   { voce: 302, nome: "cornici stile canva", stato: "Cornici stile Canva: qualsiasi forma chiusa diventa cornice riempibile", pubblica: null },
-  { voce: 303, nome: "note e cronologia nella barra delle pagine", stato: "Note e Cronologia entrano nella barra delle pagine", pubblica: null },
-  { voce: 304, nome: "data inglese della roadmap indietro", stato: "La data inglese della roadmap è indietro", pubblica: null },
   { voce: 305, nome: "barra in basso si spacca sugli schermi piccoli", stato: "La barra in basso si spacca e si sovrappone sugli schermi piccoli", pubblica: null },
 ];
 // ═══════════════════════════════════════════════════════════════════════════
@@ -5370,6 +5368,9 @@ for (const voce of CODA_CANONICA) {
 // quella coda sta promettendo il passato. La frase e' scelta corta e propria
 // della voce — non una parola comune che apparirebbe per caso.
 const CHIUSE = [
+  // chiuse il 10/9 (ordine di Marco): la 200 era stata eseguita il 7/9 (870fe6215) e corretta tre volte; la 304 era chiusa dal 9/9 (gate autorizzato, dc96922c2)
+  { nome: "note e cronologia nella barra delle pagine (303)", frase: "note e cronologia nella barra" },
+  { nome: "data inglese della roadmap indietro (304)", frase: "data inglese della roadmap indietro" },
   { nome: "vettoriale AI (60)", frase: "Vettoriale AI, e da immagine a vettoriale" },
   { nome: "contatti crea-cerca (36)", frase: "Contatti fra chi crea e chi cerca" },
   { nome: "intestazione aiuto (201)", frase: "L’intestazione del pannello d’aiuto non segue il tema" },
