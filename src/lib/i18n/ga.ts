@@ -2717,6 +2717,7 @@ export const ga: Record<TranslationKey, string> = {
   "stickers.addFavorite": "Cuir leis na cinn is fearr leat",
   "stickers.removeFavorite": "Bain de na cinn is fearr leat",
   "stickers.speed": "Luas",
+  "stickers.matriceExport": "Bogann sé nuair a íoslódálann tú i {movimento}; fanann sé stadaithe i {fermo}",
   "stickers.reducedMotion": "Gluaiseacht laghdaithe cumasaithe — beochanta ar stad",
   "video.musicaLiberaTitle": "Nó cuardaigh ceol saor — CC0 agus CC-BY",
   "video.musicaLiberaNota": "Amhráin saora le ceadúnas iontaofa: téann an t-údar leis an amhrán.",

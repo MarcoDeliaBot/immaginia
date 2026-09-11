@@ -2717,6 +2717,7 @@ export const et: Record<TranslationKey, string> = {
   "stickers.addFavorite": "Lisa lemmikutesse",
   "stickers.removeFavorite": "Eemalda lemmikutest",
   "stickers.speed": "Kiirus",
+  "stickers.matriceExport": "Liigub allalaadimisel vormingus {movimento}; jääb paigale vormingus {fermo}",
   "stickers.reducedMotion": "Vähendatud liikmine sisselülitatud — animatsioonid peatatud",
   "video.musicaLiberaTitle": "Või otsi vaba muusikat — CC0 ja CC-BY",
   "video.musicaLiberaNota": "Vabad lood usaldusväärse litsentsiga: autor sõidab looga kaasa.",

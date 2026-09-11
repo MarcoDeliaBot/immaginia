@@ -2717,6 +2717,7 @@ export const sl: Record<TranslationKey, string> = {
   "stickers.addFavorite": "Dodaj med priljubljene",
   "stickers.removeFavorite": "Odstrani iz priljubljenih",
   "stickers.speed": "Hitrost",
+  "stickers.matriceExport": "Premika se pri prenosu v {movimento}; ostane mirna v {fermo}",
   "stickers.reducedMotion": "Zmanjšano gibanje omogočeno — animacije v premoru",
   "video.musicaLiberaTitle": "Ali poiščite prosto glasbo — CC0 in CC-BY",
   "video.musicaLiberaNota": "Proste skladbe z licenco, ki ji je mogoče zaupati: avtor potuje s pesmijo.",

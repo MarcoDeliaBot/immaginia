@@ -2717,6 +2717,7 @@ export const is: Record<TranslationKey, string> = {
   "stickers.addFavorite": "Bæta við uppáhald",
   "stickers.removeFavorite": "Fjarlægja úr uppáhald",
   "stickers.speed": "Hraði",
+  "stickers.matriceExport": "Hreyfist þegar þú hleður niður sem {movimento}; verður kyrr sem {fermo}",
   "stickers.reducedMotion": "Minnkuð hreyfing virkjuð — hreyfimyndir í bið",
   "video.musicaLiberaTitle": "Eða leitaðu að frjálsum lögum — CC0 og CC-BY",
   "video.musicaLiberaNota": "Lög með leyfi sem má treysta: höfundurinn fer með laginu.",

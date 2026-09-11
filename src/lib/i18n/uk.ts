@@ -2717,6 +2717,7 @@ export const uk: Record<TranslationKey, string> = {
   "stickers.addFavorite": "Додати до обраного",
   "stickers.removeFavorite": "Вилучити з обраного",
   "stickers.speed": "Швидкість",
+  "stickers.matriceExport": "Рухається під час завантаження у {movimento}; залишається нерухомою у {fermo}",
   "stickers.reducedMotion": "Зменшений рух увімкнено — анімації призупинено",
   "video.musicaLiberaTitle": "Або шукайте вільну музику — CC0 і CC-BY",
   "video.musicaLiberaNota": "Вільні треки з ліцензією, якій можна довіряти: автор подорожує разом із піснею.",

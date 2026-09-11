@@ -2724,6 +2724,7 @@ export const ja: Record<TranslationKey, string> = {
   "stickers.addFavorite": "お気に入りに追加",
   "stickers.removeFavorite": "お気に入りから削除",
   "stickers.speed": "速度",
+  "stickers.matriceExport": "{movimento} でダウンロードすると動き、{fermo} では静止します",
   "stickers.reducedMotion": "視覚効果を減らすが有効 — アニメーションは一時停止中",
   "video.musicaLiberaTitle": "または自由な音楽を探す — CC0・CC-BY",
   "video.musicaLiberaNota": "信頼できるライセンスの自由な楽曲：作者の名前が曲とともに残ります。",

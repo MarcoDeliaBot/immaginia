@@ -2724,6 +2724,7 @@ export const zh: Record<TranslationKey, string> = {
   "stickers.addFavorite": "添加到收藏",
   "stickers.removeFavorite": "从收藏中移除",
   "stickers.speed": "速度",
+  "stickers.matriceExport": "以 {movimento} 下载时会动；以 {fermo} 下载则保持静止",
   "stickers.reducedMotion": "已开启减弱动态 — 动画已暂停",
   "video.musicaLiberaTitle": "或者搜索自由音乐 — CC0 与 CC-BY",
   "video.musicaLiberaNota": "许可可信的自由曲目：作者随歌曲一同传递。",

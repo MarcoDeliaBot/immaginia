@@ -2717,6 +2717,7 @@ export const hu: Record<TranslationKey, string> = {
   "stickers.addFavorite": "Hozzáadás a kedvencekhez",
   "stickers.removeFavorite": "Eltávolítás a kedvencek közül",
   "stickers.speed": "Sebesség",
+  "stickers.matriceExport": "Mozog, amikor {movimento} formátumban töltöd le; áll marad {fermo} formátumban",
   "stickers.reducedMotion": "Csökkentett mozgás bekapcsolva — animációk szüneteltetve",
   "video.musicaLiberaTitle": "Vagy keress szabad zenét — CC0 és CC-BY",
   "video.musicaLiberaNota": "Szabad számok megbízható licenccel: a szerző együtt utazik a dallal.",

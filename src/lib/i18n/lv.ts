@@ -2717,6 +2717,7 @@ export const lv: Record<TranslationKey, string> = {
   "stickers.addFavorite": "Pievienot izlasei",
   "stickers.removeFavorite": "Noņemt no izlases",
   "stickers.speed": "Ātrums",
+  "stickers.matriceExport": "Kustas, kad lejupielādē formātā {movimento}; paliek nekustīgs formātā {fermo}",
   "stickers.reducedMotion": "Samazināta kustība ieslēgta — animācijas pauzētas",
   "video.musicaLiberaTitle": "Vai meklējiet brīvu mūziku — CC0 un CC-BY",
   "video.musicaLiberaNota": "Brīvi ieraksti ar uzticamu licenci: autors ceļo kopā ar dziesmu.",

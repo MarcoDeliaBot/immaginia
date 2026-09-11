@@ -356,6 +356,7 @@ export const enEditor = {
   "stickers.addFavorite": "Add to favorites",
   "stickers.removeFavorite": "Remove from favorites",
   "stickers.speed": "Speed",
+  "stickers.matriceExport": "It moves when you download in {movimento}; it stays still in {fermo}",
   "stickers.reducedMotion": "Reduced motion enabled — animations paused",
   "shapes.charts.sample": "Jan: 40\nFeb: 65\nMar: 52\nApr: 80",
   "ai.hub.title": "AI magic",

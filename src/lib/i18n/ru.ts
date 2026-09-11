@@ -2714,6 +2714,7 @@ export const ru: Record<TranslationKey, string> = {
   "stickers.addFavorite": "Добавить в избранное",
   "stickers.removeFavorite": "Убрать из избранного",
   "stickers.speed": "Скорость",
+  "stickers.matriceExport": "Двигается при скачивании в {movimento}; остаётся неподвижным в {fermo}",
   "stickers.reducedMotion": "Уменьшенное движение включено — анимации приостановлены",
   "video.musicaLiberaTitle": "Или ищите свободную музыку — CC0 и CC-BY",
   "video.musicaLiberaNota": "Свободные треки с лицензией, которой можно доверять: автор едет вместе с песней.",

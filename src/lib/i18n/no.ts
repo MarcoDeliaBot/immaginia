@@ -2717,6 +2717,7 @@ export const no: Record<TranslationKey, string> = {
   "stickers.addFavorite": "Legg til i favoritter",
   "stickers.removeFavorite": "Fjern fra favoritter",
   "stickers.speed": "Hastighet",
+  "stickers.matriceExport": "Beveger seg når du laster ned i {movimento}; står stille i {fermo}",
   "stickers.reducedMotion": "Redusert bevegelse aktivert — animasjoner pauset",
   "video.musicaLiberaTitle": "Eller søk fri musikk — CC0 og CC-BY",
   "video.musicaLiberaNota": "Frie spor med en lisens du kan stole på: opphavspersonen reiser med sangen.",

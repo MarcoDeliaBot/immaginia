@@ -2717,6 +2717,7 @@ export const mt: Record<TranslationKey, string> = {
   "stickers.addFavorite": "Żid mal-favoriti",
   "stickers.removeFavorite": "Neħħi mill-favoriti",
   "stickers.speed": "Veloċità",
+  "stickers.matriceExport": "Tiċċaqlaq meta tniżżel bħal {movimento}; tibqa' miegħu fis-sod fil-{fermo}",
   "stickers.reducedMotion": "Moviment mitnaqqas attivat — l-animazzjonijiet waqfin",
   "video.musicaLiberaTitle": "Oppur fittex mużika ħielsa — CC0 u CC-BY",
   "video.musicaLiberaNota": "Tratti ħielsa b'liċenzja li tista' tafdu: l-awtur jivvjaġġa mal-kanzunetta.",

@@ -2717,6 +2717,7 @@ export const nl: Record<TranslationKey, string> = {
   "stickers.addFavorite": "Toevoegen aan favorieten",
   "stickers.removeFavorite": "Verwijderen uit favorieten",
   "stickers.speed": "Snelheid",
+  "stickers.matriceExport": "Beweegt bij downloaden in {movimento}; blijft stil in {fermo}",
   "stickers.reducedMotion": "Verminderde beweging aan — animaties gepauzeerd",
   "video.musicaLiberaTitle": "Of zoek vrije muziek — CC0 en CC BY",
   "video.musicaLiberaNota": "Vrije nummers met een licentie om op te vertrouwen: de maker reist mee met het nummer.",
