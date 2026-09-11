@@ -138,6 +138,9 @@ export const AiSidebar = ({
   const [expandDirection, setExpandDirection] = useState<"sinistra" | "destra" | "alto" | "basso">("destra");
   const [expandPixels, setExpandPixels] = useState(256);
   const [expandBusy, setExpandBusy] = useState(false);
+  // Voce 254/207: la riga che parla — la quota che resta, i rifiuti della
+  // rotta con le parole giuste. Null = niente da dire.
+  const [espandiMessaggio, setEspandiMessaggio] = useState<string | null>(null);
 
   // ── VOCE 156: TRADUCI IL TESTO DELL'IMMAGINE ──
   // Il ponte (OCR → traduzione → ricomposizione verificata) vive in
@@ -423,29 +426,59 @@ export const AiSidebar = ({
       const body = await response.json().catch(() => null) as {
         url?: string;
         message?: string;
+        error?: string;
+        usate?: number;
+        quota?: number;
       } | null;
       if (response.status === 403) {
         fineElaborazione(editor.canvas);
         triggerPaywall();
         return;
       }
-      if (!response.ok || !body?.url) {
-        throw new Error(body?.message || "Non sono riuscito a espandere l'immagine.");
+      // Voce 254/207: i rifiuti della rotta arrivano con le parole giuste, nel
+      // pannello (erroreElaborazione), non come toast generico.
+      if (response.status === 429 && body?.error === "quota-ai") {
+        fineElaborazione(editor.canvas);
+        const messaggio = t("ai.expand.quotaEsaurita", {
+          usate: body.usate ?? 0,
+          quota: body.quota ?? 0,
+        });
+        setEspandiMessaggio(messaggio);
+        erroreElaborazione(editor.canvas, messaggio, () => void runExpand());
+        return;
       }
+      if (response.status === 429 && body?.error === "outpaint-rate-limit") {
+        fineElaborazione(editor.canvas);
+        const messaggio = t("ai.expand.aspetta");
+        setEspandiMessaggio(messaggio);
+        erroreElaborazione(editor.canvas, messaggio, () => void runExpand());
+        return;
+      }
+      if (!response.ok || !body?.url) {
+        throw new Error(body?.message || t("ai.expand.errore"));
+      }
+      // Criterio di Marco (30/8): la quota che resta SI VEDE. La rotta la
+      // scrive nell'header anche sul 200 — qui la si legge, non la si inventa.
+      const restanti = response.headers.get("X-Quota-AI-Restanti");
+      setEspandiMessaggio(
+        restanti !== null ? t("ai.expand.restanti", { n: restanti }) : null,
+      );
       const expanded = await editor.replaceWithExpandedImage(
         body.url,
         expandDirection,
         expandPixels,
         image,
       );
-      if (!expanded) throw new Error("L'immagine espansa non si può caricare.");
+      if (!expanded) throw new Error(t("ai.expand.erroreCarica"));
       toast.success(t("ai.expand.title"));
-      setMode("menu");
+      // Voce 254/207: il pannello NON si richiude al successo — la quota che
+      // resta (espandi-messaggio) sarebbe sparita subito dopo il clic, e il
+      // criterio di Marco è che la quota si veda.
       fineElaborazione(editor.canvas);
     } catch (error) {
       const message = error instanceof Error
         ? error.message
-        : "Non sono riuscito a espandere l'immagine.";
+        : t("ai.expand.errore");
       toast.error(message);
       erroreElaborazione(editor.canvas, message, () => void runExpand());
     } finally {
@@ -672,6 +705,7 @@ export const AiSidebar = ({
             />
             <Action
               icon={Expand}
+              testid="ai-entra-espandi"
               title={t("ai.expand.title")}
               subtitle={t("ai.expand.subtitle")}
               onClick={() => {
@@ -797,21 +831,23 @@ export const AiSidebar = ({
               </p>
             </div>
             <label className="block space-y-1.5 text-[13px] text-muted-foreground">
-              <span>Direzione</span>
+              <span>{t("ai.expand.direzione")}</span>
               <select
+                data-testid="espandi-direzione"
                 value={expandDirection}
                 onChange={(event) => setExpandDirection(event.target.value as typeof expandDirection)}
                 className="h-10 w-full rounded-xl border bg-card px-3 text-[14px] outline-none focus:border-primary/50"
               >
-                <option value="sinistra">Sinistra</option>
-                <option value="destra">Destra</option>
-                <option value="alto">Alto</option>
-                <option value="basso">Basso</option>
+                <option value="sinistra">{t("ai.expand.dir.sinistra")}</option>
+                <option value="destra">{t("ai.expand.dir.destra")}</option>
+                <option value="alto">{t("ai.expand.dir.alto")}</option>
+                <option value="basso">{t("ai.expand.dir.basso")}</option>
               </select>
             </label>
             <label className="block space-y-1.5 text-[13px] text-muted-foreground">
-              <span>Espansione: {expandPixels} px</span>
+              <span>{t("ai.expand.pixel", { px: expandPixels })}</span>
               <input
+                data-testid="espandi-pixel"
                 type="range"
                 min={64}
                 max={1024}
@@ -822,6 +858,7 @@ export const AiSidebar = ({
               />
             </label>
             <Button
+              data-testid="espandi-avvia"
               className="h-11 w-full grad-magia text-[14px] text-primary-foreground hover:brightness-105"
               disabled={expandBusy}
               onClick={() => void runExpand()}
@@ -829,9 +866,14 @@ export const AiSidebar = ({
               {expandBusy ? (
                 <Loader className="size-4 animate-spin" />
               ) : (
-                <><Expand className="mr-2 size-4" /> Espandi immagine</>
+                <><Expand className="mr-2 size-4" /> {t("ai.expand.title")}</>
               )}
             </Button>
+            {espandiMessaggio && (
+              <p data-testid="espandi-messaggio" className="text-[13px] leading-snug text-muted-foreground">
+                {espandiMessaggio}
+              </p>
+            )}
           </div>
         )}
 
