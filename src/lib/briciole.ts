@@ -60,6 +60,7 @@ export const NOMI_PRIMO_LIVELLO: Record<string, string> = {
   "/blog": "Blog",
   "/prezzi": "Prezzi",
   "/roadmap": "Roadmap",
+  "/onesta": "Onestà",
   "/changelog": "Novità",
   "/beta": "Beta",
   "/immaginia-vs-canva": "Immaginia o Canva?",
