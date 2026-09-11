@@ -1,23 +1,23 @@
 {
   "version": 1,
-  "commit": "e5af9e8478056ef86a3731ee92020f18c48aefd9",
+  "commit": "5fbdffee2a6c196a4b34ddaea42a0421f4020672",
   "measures": {
-    "tables": 99,
-    "columns": 769,
+    "tables": 100,
+    "columns": 777,
     "multipleDdl": 242,
     "multipleIncludingSchema": 415,
     "conflictsDdl": 0,
     "conflictsIncludingSchema": 6,
-    "ddlStatements": 390,
+    "ddlStatements": 392,
     "outsideStatements": 307,
-    "outsideStatementsPercent": 78.71794871794872,
+    "outsideStatementsPercent": 78.31632653061224,
     "outsideColumns": 522,
-    "outsideColumnsPercent": 67.88036410923277,
-    "futureStatements": 81,
+    "outsideColumnsPercent": 67.18146718146718,
+    "futureStatements": 82,
     "files": [
       {
         "file": "src/db/schema.ts",
-        "lines": 1230,
+        "lines": 1250,
         "createTableText": 0,
         "alterTableText": 0,
         "addColumnText": 0
@@ -714,21 +714,45 @@
         "when": 1789023202096,
         "tag": "0008_consumo_ai_giorno",
         "breakpoints": true,
-        "hash": "f711597211903ab62bf529069664b080a872efacb14adb4bf37d7bcbb5f753a9",
+        "hash": "01b1245b23a5202c8bfd4f65f956946b4df22eb0d9dbea56ed9a9526351996e2",
         "statements": [
           {
             "parent": "A",
             "file": "drizzle/0008_consumo_ai_giorno.sql",
             "line": 1,
-            "sql": "-- 0008 · voce 162 / lettera 217: il contatore dei consumi AI per GIORNO.\n-- La tabella del mese (`consumo_ai`, v45) conta il costo; questa conta la\n-- finestra corta che ferma l'abuso: 5 operazioni care al giorno gratis,\n-- 25 Pro. Stessa forma della gemella, `giorno` al posto di `mese`, stringa\n-- UTC «2026-09-11» — stessa legge di `meseDi` (voce 82: niente fusi locali).\n-- Il DDL non tocca admin-migrations.ts, congelato dall'adozione della\n-- baseline (voce 194): da qui in poi le tabelle nuove nascono qui.\n-- Tutte idempotenti. Applicate dal migratore 194 col registro delle ricevute.\nCREATE TABLE IF NOT EXISTS \"consumo_ai_giorno\" (\n  \"userId\" text NOT NULL,\n  \"giorno\" text NOT NULL,\n  \"operazione\" text NOT NULL,\n  \"n\" integer NOT NULL DEFAULT 0,\n  \"aggiornatoIl\" timestamp NOT NULL DEFAULT now(),\n  PRIMARY KEY (\"userId\", \"giorno\", \"operazione\")\n)",
+            "sql": "-- 0008 · voce 162 / lettera 217: il contatore dei consumi AI per GIORNO.\r\n-- La tabella del mese (`consumo_ai`, v45) conta il costo; questa conta la\r\n-- finestra corta che ferma l'abuso: 5 operazioni care al giorno gratis,\r\n-- 25 Pro. Stessa forma della gemella, `giorno` al posto di `mese`, stringa\r\n-- UTC «2026-09-11» — stessa legge di `meseDi` (voce 82: niente fusi locali).\r\n-- Il DDL non tocca admin-migrations.ts, congelato dall'adozione della\r\n-- baseline (voce 194): da qui in poi le tabelle nuove nascono qui.\r\n-- Tutte idempotenti. Applicate dal migratore 194 col registro delle ricevute.\r\nCREATE TABLE IF NOT EXISTS \"consumo_ai_giorno\" (\r\n  \"userId\" text NOT NULL,\r\n  \"giorno\" text NOT NULL,\r\n  \"operazione\" text NOT NULL,\r\n  \"n\" integer NOT NULL DEFAULT 0,\r\n  \"aggiornatoIl\" timestamp NOT NULL DEFAULT now(),\r\n  PRIMARY KEY (\"userId\", \"giorno\", \"operazione\")\r\n)",
             "owner": "0008_consumo_ai_giorno"
           },
           {
             "parent": "A",
             "file": "drizzle/0008_consumo_ai_giorno.sql",
             "line": 18,
-            "sql": "CREATE INDEX IF NOT EXISTS \"consumo_ai_giorno_giorno_idx\"\nON \"consumo_ai_giorno\" (\"giorno\")",
+            "sql": "CREATE INDEX IF NOT EXISTS \"consumo_ai_giorno_giorno_idx\"\r\nON \"consumo_ai_giorno\" (\"giorno\")",
             "owner": "0008_consumo_ai_giorno"
+          }
+        ]
+      },
+      {
+        "idx": 9,
+        "version": "7",
+        "when": 1789023262096,
+        "tag": "0010_quota_persona",
+        "breakpoints": true,
+        "hash": "e7f347b7c4a9d4613986640fbb048e5b57c76029bbbce71338db8ec0a5731540",
+        "statements": [
+          {
+            "parent": "A",
+            "file": "drizzle/0010_quota_persona.sql",
+            "line": 1,
+            "sql": "-- 0010 · voce 161 / lettera 218: il registro delle quote PER PERSONA.\n-- La riga 161 di Marco (17/8): «regalare quota costa soldi veri all'azienda,\n-- quindi non è un potere amministrativo ma un potere di spesa». Il registro\n-- si aggiunge e non si riscrive (chi, quanto, a chi, quando, perché): stesso\n-- patto append-only di `moderation_action`. `tipo` ∈ regalo | freno |\n-- sospendi | riabilita — un registro solo per la generosità e il freno,\n-- letti insieme dalla stessa lib (quota-persona.ts).\n-- Il CREATE TABLE è nuovo (nessuna gemella nel bootstrap): sul banco vuoto\n-- la tabella nasce qui. admin-migrations.ts resta congelato (voce 194).\n-- Numeri: il primo libero al ribase era 0009, preso dalla lettera 219\n-- (gemello2/219-ruoli-e-moderazione); questa branca parte dal D5 della 217\n-- (che tiene 0008). Qui 0010, per non litigare alla fusione.\n-- Tutte idempotenti. Applicate dal migratore 194 col registro delle ricevute.\nCREATE TABLE IF NOT EXISTS \"quota_persona\" (\n  \"id\" text PRIMARY KEY,\n  \"userId\" text NOT NULL,\n  \"tipo\" text NOT NULL,\n  \"unita\" integer,\n  \"motivo\" text NOT NULL,\n  \"attoreId\" text,\n  \"scadeIl\" timestamp,\n  \"createdAt\" timestamp NOT NULL DEFAULT now()\n)",
+            "owner": "0010_quota_persona"
+          },
+          {
+            "parent": "A",
+            "file": "drizzle/0010_quota_persona.sql",
+            "line": 25,
+            "sql": "CREATE INDEX IF NOT EXISTS \"quota_persona_user_idx\"\nON \"quota_persona\" (\"userId\", \"createdAt\" DESC)",
+            "owner": "0010_quota_persona"
           }
         ]
       }
@@ -1305,15 +1329,29 @@
         "parent": "A",
         "file": "drizzle/0008_consumo_ai_giorno.sql",
         "line": 1,
-        "sql": "-- 0008 · voce 162 / lettera 217: il contatore dei consumi AI per GIORNO.\n-- La tabella del mese (`consumo_ai`, v45) conta il costo; questa conta la\n-- finestra corta che ferma l'abuso: 5 operazioni care al giorno gratis,\n-- 25 Pro. Stessa forma della gemella, `giorno` al posto di `mese`, stringa\n-- UTC «2026-09-11» — stessa legge di `meseDi` (voce 82: niente fusi locali).\n-- Il DDL non tocca admin-migrations.ts, congelato dall'adozione della\n-- baseline (voce 194): da qui in poi le tabelle nuove nascono qui.\n-- Tutte idempotenti. Applicate dal migratore 194 col registro delle ricevute.\nCREATE TABLE IF NOT EXISTS \"consumo_ai_giorno\" (\n  \"userId\" text NOT NULL,\n  \"giorno\" text NOT NULL,\n  \"operazione\" text NOT NULL,\n  \"n\" integer NOT NULL DEFAULT 0,\n  \"aggiornatoIl\" timestamp NOT NULL DEFAULT now(),\n  PRIMARY KEY (\"userId\", \"giorno\", \"operazione\")\n)",
+        "sql": "-- 0008 · voce 162 / lettera 217: il contatore dei consumi AI per GIORNO.\r\n-- La tabella del mese (`consumo_ai`, v45) conta il costo; questa conta la\r\n-- finestra corta che ferma l'abuso: 5 operazioni care al giorno gratis,\r\n-- 25 Pro. Stessa forma della gemella, `giorno` al posto di `mese`, stringa\r\n-- UTC «2026-09-11» — stessa legge di `meseDi` (voce 82: niente fusi locali).\r\n-- Il DDL non tocca admin-migrations.ts, congelato dall'adozione della\r\n-- baseline (voce 194): da qui in poi le tabelle nuove nascono qui.\r\n-- Tutte idempotenti. Applicate dal migratore 194 col registro delle ricevute.\r\nCREATE TABLE IF NOT EXISTS \"consumo_ai_giorno\" (\r\n  \"userId\" text NOT NULL,\r\n  \"giorno\" text NOT NULL,\r\n  \"operazione\" text NOT NULL,\r\n  \"n\" integer NOT NULL DEFAULT 0,\r\n  \"aggiornatoIl\" timestamp NOT NULL DEFAULT now(),\r\n  PRIMARY KEY (\"userId\", \"giorno\", \"operazione\")\r\n)",
         "owner": "0008_consumo_ai_giorno"
       },
       {
         "parent": "A",
         "file": "drizzle/0008_consumo_ai_giorno.sql",
         "line": 18,
-        "sql": "CREATE INDEX IF NOT EXISTS \"consumo_ai_giorno_giorno_idx\"\nON \"consumo_ai_giorno\" (\"giorno\")",
+        "sql": "CREATE INDEX IF NOT EXISTS \"consumo_ai_giorno_giorno_idx\"\r\nON \"consumo_ai_giorno\" (\"giorno\")",
         "owner": "0008_consumo_ai_giorno"
+      },
+      {
+        "parent": "A",
+        "file": "drizzle/0010_quota_persona.sql",
+        "line": 1,
+        "sql": "-- 0010 · voce 161 / lettera 218: il registro delle quote PER PERSONA.\n-- La riga 161 di Marco (17/8): «regalare quota costa soldi veri all'azienda,\n-- quindi non è un potere amministrativo ma un potere di spesa». Il registro\n-- si aggiunge e non si riscrive (chi, quanto, a chi, quando, perché): stesso\n-- patto append-only di `moderation_action`. `tipo` ∈ regalo | freno |\n-- sospendi | riabilita — un registro solo per la generosità e il freno,\n-- letti insieme dalla stessa lib (quota-persona.ts).\n-- Il CREATE TABLE è nuovo (nessuna gemella nel bootstrap): sul banco vuoto\n-- la tabella nasce qui. admin-migrations.ts resta congelato (voce 194).\n-- Numeri: il primo libero al ribase era 0009, preso dalla lettera 219\n-- (gemello2/219-ruoli-e-moderazione); questa branca parte dal D5 della 217\n-- (che tiene 0008). Qui 0010, per non litigare alla fusione.\n-- Tutte idempotenti. Applicate dal migratore 194 col registro delle ricevute.\nCREATE TABLE IF NOT EXISTS \"quota_persona\" (\n  \"id\" text PRIMARY KEY,\n  \"userId\" text NOT NULL,\n  \"tipo\" text NOT NULL,\n  \"unita\" integer,\n  \"motivo\" text NOT NULL,\n  \"attoreId\" text,\n  \"scadeIl\" timestamp,\n  \"createdAt\" timestamp NOT NULL DEFAULT now()\n)",
+        "owner": "0010_quota_persona"
+      },
+      {
+        "parent": "A",
+        "file": "drizzle/0010_quota_persona.sql",
+        "line": 25,
+        "sql": "CREATE INDEX IF NOT EXISTS \"quota_persona_user_idx\"\nON \"quota_persona\" (\"userId\", \"createdAt\" DESC)",
+        "owner": "0010_quota_persona"
       },
       {
         "parent": "B",
@@ -3636,6 +3674,11 @@
       {
         "schema": "public",
         "name": "consumo_ai_giorno",
+        "parent": "A"
+      },
+      {
+        "schema": "public",
+        "name": "quota_persona",
         "parent": "A"
       },
       {
@@ -12772,6 +12815,126 @@
       },
       {
         "schema": "public",
+        "table": "quota_persona",
+        "name": "attoreId",
+        "type": "text",
+        "declaredType": "text",
+        "nullable": true,
+        "default": null,
+        "constraints": "text",
+        "primary": false,
+        "parent": "A",
+        "file": "drizzle/0010_quota_persona.sql",
+        "line": 20,
+        "owner": "0010_quota_persona"
+      },
+      {
+        "schema": "public",
+        "table": "quota_persona",
+        "name": "createdAt",
+        "type": "timestamp without time zone",
+        "declaredType": "timestamp",
+        "nullable": false,
+        "default": "now()",
+        "constraints": "timestamp NOT NULL DEFAULT now ( )",
+        "primary": false,
+        "parent": "A",
+        "file": "drizzle/0010_quota_persona.sql",
+        "line": 22,
+        "owner": "0010_quota_persona"
+      },
+      {
+        "schema": "public",
+        "table": "quota_persona",
+        "name": "id",
+        "type": "text",
+        "declaredType": "text",
+        "nullable": false,
+        "default": null,
+        "constraints": "text PRIMARY KEY",
+        "primary": true,
+        "parent": "A",
+        "file": "drizzle/0010_quota_persona.sql",
+        "line": 15,
+        "owner": "0010_quota_persona"
+      },
+      {
+        "schema": "public",
+        "table": "quota_persona",
+        "name": "motivo",
+        "type": "text",
+        "declaredType": "text",
+        "nullable": false,
+        "default": null,
+        "constraints": "text NOT NULL",
+        "primary": false,
+        "parent": "A",
+        "file": "drizzle/0010_quota_persona.sql",
+        "line": 19,
+        "owner": "0010_quota_persona"
+      },
+      {
+        "schema": "public",
+        "table": "quota_persona",
+        "name": "scadeIl",
+        "type": "timestamp without time zone",
+        "declaredType": "timestamp",
+        "nullable": true,
+        "default": null,
+        "constraints": "timestamp",
+        "primary": false,
+        "parent": "A",
+        "file": "drizzle/0010_quota_persona.sql",
+        "line": 21,
+        "owner": "0010_quota_persona"
+      },
+      {
+        "schema": "public",
+        "table": "quota_persona",
+        "name": "tipo",
+        "type": "text",
+        "declaredType": "text",
+        "nullable": false,
+        "default": null,
+        "constraints": "text NOT NULL",
+        "primary": false,
+        "parent": "A",
+        "file": "drizzle/0010_quota_persona.sql",
+        "line": 17,
+        "owner": "0010_quota_persona"
+      },
+      {
+        "schema": "public",
+        "table": "quota_persona",
+        "name": "unita",
+        "type": "integer",
+        "declaredType": "integer",
+        "nullable": true,
+        "default": null,
+        "constraints": "integer",
+        "primary": false,
+        "parent": "A",
+        "file": "drizzle/0010_quota_persona.sql",
+        "line": 18,
+        "owner": "0010_quota_persona"
+      },
+      {
+        "schema": "public",
+        "table": "quota_persona",
+        "name": "userId",
+        "type": "text",
+        "declaredType": "text",
+        "nullable": false,
+        "default": null,
+        "constraints": "text NOT NULL",
+        "primary": false,
+        "parent": "A",
+        "file": "drizzle/0010_quota_persona.sql",
+        "line": 16,
+        "owner": "0010_quota_persona"
+      },
+      {
+        "schema": "public",
         "table": "rate_limit_bucket",
         "name": "chiave",
         "type": "text",
@@ -19206,6 +19369,126 @@
         "file": "drizzle/0008_consumo_ai_giorno.sql",
         "line": 14,
         "owner": "0008_consumo_ai_giorno"
+      },
+      {
+        "schema": "public",
+        "table": "quota_persona",
+        "name": "id",
+        "type": "text",
+        "declaredType": "text",
+        "nullable": false,
+        "default": null,
+        "constraints": "text PRIMARY KEY",
+        "primary": true,
+        "parent": "A",
+        "file": "drizzle/0010_quota_persona.sql",
+        "line": 15,
+        "owner": "0010_quota_persona"
+      },
+      {
+        "schema": "public",
+        "table": "quota_persona",
+        "name": "userId",
+        "type": "text",
+        "declaredType": "text",
+        "nullable": false,
+        "default": null,
+        "constraints": "text NOT NULL",
+        "primary": false,
+        "parent": "A",
+        "file": "drizzle/0010_quota_persona.sql",
+        "line": 16,
+        "owner": "0010_quota_persona"
+      },
+      {
+        "schema": "public",
+        "table": "quota_persona",
+        "name": "tipo",
+        "type": "text",
+        "declaredType": "text",
+        "nullable": false,
+        "default": null,
+        "constraints": "text NOT NULL",
+        "primary": false,
+        "parent": "A",
+        "file": "drizzle/0010_quota_persona.sql",
+        "line": 17,
+        "owner": "0010_quota_persona"
+      },
+      {
+        "schema": "public",
+        "table": "quota_persona",
+        "name": "unita",
+        "type": "integer",
+        "declaredType": "integer",
+        "nullable": true,
+        "default": null,
+        "constraints": "integer",
+        "primary": false,
+        "parent": "A",
+        "file": "drizzle/0010_quota_persona.sql",
+        "line": 18,
+        "owner": "0010_quota_persona"
+      },
+      {
+        "schema": "public",
+        "table": "quota_persona",
+        "name": "motivo",
+        "type": "text",
+        "declaredType": "text",
+        "nullable": false,
+        "default": null,
+        "constraints": "text NOT NULL",
+        "primary": false,
+        "parent": "A",
+        "file": "drizzle/0010_quota_persona.sql",
+        "line": 19,
+        "owner": "0010_quota_persona"
+      },
+      {
+        "schema": "public",
+        "table": "quota_persona",
+        "name": "attoreId",
+        "type": "text",
+        "declaredType": "text",
+        "nullable": true,
+        "default": null,
+        "constraints": "text",
+        "primary": false,
+        "parent": "A",
+        "file": "drizzle/0010_quota_persona.sql",
+        "line": 20,
+        "owner": "0010_quota_persona"
+      },
+      {
+        "schema": "public",
+        "table": "quota_persona",
+        "name": "scadeIl",
+        "type": "timestamp without time zone",
+        "declaredType": "timestamp",
+        "nullable": true,
+        "default": null,
+        "constraints": "timestamp",
+        "primary": false,
+        "parent": "A",
+        "file": "drizzle/0010_quota_persona.sql",
+        "line": 21,
+        "owner": "0010_quota_persona"
+      },
+      {
+        "schema": "public",
+        "table": "quota_persona",
+        "name": "createdAt",
+        "type": "timestamp without time zone",
+        "declaredType": "timestamp",
+        "nullable": false,
+        "default": "now()",
+        "constraints": "timestamp NOT NULL DEFAULT now ( )",
+        "primary": false,
+        "parent": "A",
+        "file": "drizzle/0010_quota_persona.sql",
+        "line": 22,
+        "owner": "0010_quota_persona"
       },
       {
         "schema": "public",
@@ -47529,6 +47812,182 @@
         "conflict": false
       },
       {
+        "column": "public.quota_persona.attoreId",
+        "parents": [
+          {
+            "schema": "public",
+            "table": "quota_persona",
+            "name": "attoreId",
+            "type": "text",
+            "declaredType": "text",
+            "nullable": true,
+            "default": null,
+            "constraints": "text",
+            "primary": false,
+            "parent": "A",
+            "file": "drizzle/0010_quota_persona.sql",
+            "line": 20,
+            "owner": "0010_quota_persona"
+          }
+        ],
+        "multiple": false,
+        "conflict": false
+      },
+      {
+        "column": "public.quota_persona.createdAt",
+        "parents": [
+          {
+            "schema": "public",
+            "table": "quota_persona",
+            "name": "createdAt",
+            "type": "timestamp without time zone",
+            "declaredType": "timestamp",
+            "nullable": false,
+            "default": "now()",
+            "constraints": "timestamp NOT NULL DEFAULT now ( )",
+            "primary": false,
+            "parent": "A",
+            "file": "drizzle/0010_quota_persona.sql",
+            "line": 22,
+            "owner": "0010_quota_persona"
+          }
+        ],
+        "multiple": false,
+        "conflict": false
+      },
+      {
+        "column": "public.quota_persona.id",
+        "parents": [
+          {
+            "schema": "public",
+            "table": "quota_persona",
+            "name": "id",
+            "type": "text",
+            "declaredType": "text",
+            "nullable": false,
+            "default": null,
+            "constraints": "text PRIMARY KEY",
+            "primary": true,
+            "parent": "A",
+            "file": "drizzle/0010_quota_persona.sql",
+            "line": 15,
+            "owner": "0010_quota_persona"
+          }
+        ],
+        "multiple": false,
+        "conflict": false
+      },
+      {
+        "column": "public.quota_persona.motivo",
+        "parents": [
+          {
+            "schema": "public",
+            "table": "quota_persona",
+            "name": "motivo",
+            "type": "text",
+            "declaredType": "text",
+            "nullable": false,
+            "default": null,
+            "constraints": "text NOT NULL",
+            "primary": false,
+            "parent": "A",
+            "file": "drizzle/0010_quota_persona.sql",
+            "line": 19,
+            "owner": "0010_quota_persona"
+          }
+        ],
+        "multiple": false,
+        "conflict": false
+      },
+      {
+        "column": "public.quota_persona.scadeIl",
+        "parents": [
+          {
+            "schema": "public",
+            "table": "quota_persona",
+            "name": "scadeIl",
+            "type": "timestamp without time zone",
+            "declaredType": "timestamp",
+            "nullable": true,
+            "default": null,
+            "constraints": "timestamp",
+            "primary": false,
+            "parent": "A",
+            "file": "drizzle/0010_quota_persona.sql",
+            "line": 21,
+            "owner": "0010_quota_persona"
+          }
+        ],
+        "multiple": false,
+        "conflict": false
+      },
+      {
+        "column": "public.quota_persona.tipo",
+        "parents": [
+          {
+            "schema": "public",
+            "table": "quota_persona",
+            "name": "tipo",
+            "type": "text",
+            "declaredType": "text",
+            "nullable": false,
+            "default": null,
+            "constraints": "text NOT NULL",
+            "primary": false,
+            "parent": "A",
+            "file": "drizzle/0010_quota_persona.sql",
+            "line": 17,
+            "owner": "0010_quota_persona"
+          }
+        ],
+        "multiple": false,
+        "conflict": false
+      },
+      {
+        "column": "public.quota_persona.unita",
+        "parents": [
+          {
+            "schema": "public",
+            "table": "quota_persona",
+            "name": "unita",
+            "type": "integer",
+            "declaredType": "integer",
+            "nullable": true,
+            "default": null,
+            "constraints": "integer",
+            "primary": false,
+            "parent": "A",
+            "file": "drizzle/0010_quota_persona.sql",
+            "line": 18,
+            "owner": "0010_quota_persona"
+          }
+        ],
+        "multiple": false,
+        "conflict": false
+      },
+      {
+        "column": "public.quota_persona.userId",
+        "parents": [
+          {
+            "schema": "public",
+            "table": "quota_persona",
+            "name": "userId",
+            "type": "text",
+            "declaredType": "text",
+            "nullable": false,
+            "default": null,
+            "constraints": "text NOT NULL",
+            "primary": false,
+            "parent": "A",
+            "file": "drizzle/0010_quota_persona.sql",
+            "line": 16,
+            "owner": "0010_quota_persona"
+          }
+        ],
+        "multiple": false,
+        "conflict": false
+      },
+      {
         "column": "public.rate_limit_bucket.chiave",
         "parents": [
           {
@@ -59201,7 +59660,7 @@
           "primary": false,
           "parent": "A-schema",
           "file": "src/db/schema.ts",
-          "line": 1226,
+          "line": 1246,
           "owner": "schema.ts"
         }
       ],
@@ -59253,7 +59712,7 @@
           "primary": false,
           "parent": "A-schema",
           "file": "src/db/schema.ts",
-          "line": 1220,
+          "line": 1240,
           "owner": "schema.ts"
         }
       ],
@@ -59305,7 +59764,7 @@
           "primary": true,
           "parent": "A-schema",
           "file": "src/db/schema.ts",
-          "line": 1208,
+          "line": 1228,
           "owner": "schema.ts"
         }
       ],
@@ -59357,7 +59816,7 @@
           "primary": false,
           "parent": "A-schema",
           "file": "src/db/schema.ts",
-          "line": 1218,
+          "line": 1238,
           "owner": "schema.ts"
         }
       ],
@@ -59409,7 +59868,7 @@
           "primary": false,
           "parent": "A-schema",
           "file": "src/db/schema.ts",
-          "line": 1223,
+          "line": 1243,
           "owner": "schema.ts"
         }
       ],
@@ -59461,7 +59920,7 @@
           "primary": false,
           "parent": "A-schema",
           "file": "src/db/schema.ts",
-          "line": 1216,
+          "line": 1236,
           "owner": "schema.ts"
         }
       ],
@@ -59513,7 +59972,7 @@
           "primary": false,
           "parent": "A-schema",
           "file": "src/db/schema.ts",
-          "line": 1225,
+          "line": 1245,
           "owner": "schema.ts"
         }
       ],
@@ -59565,7 +60024,7 @@
           "primary": false,
           "parent": "A-schema",
           "file": "src/db/schema.ts",
-          "line": 1227,
+          "line": 1247,
           "owner": "schema.ts"
         }
       ],
@@ -59617,7 +60076,7 @@
           "primary": false,
           "parent": "A-schema",
           "file": "src/db/schema.ts",
-          "line": 1214,
+          "line": 1234,
           "owner": "schema.ts"
         }
       ],
@@ -59669,7 +60128,7 @@
           "primary": false,
           "parent": "A-schema",
           "file": "src/db/schema.ts",
-          "line": 1215,
+          "line": 1235,
           "owner": "schema.ts"
         }
       ],
@@ -59721,7 +60180,7 @@
           "primary": false,
           "parent": "A-schema",
           "file": "src/db/schema.ts",
-          "line": 1221,
+          "line": 1241,
           "owner": "schema.ts"
         }
       ],
@@ -75082,6 +75541,302 @@
       "conflict": false
     },
     {
+      "column": "public.quota_persona.attoreId",
+      "declarations": [
+        {
+          "schema": "public",
+          "table": "quota_persona",
+          "name": "attoreId",
+          "type": "text",
+          "declaredType": "text",
+          "nullable": true,
+          "default": null,
+          "constraints": "text",
+          "primary": false,
+          "parent": "A",
+          "file": "drizzle/0010_quota_persona.sql",
+          "line": 20,
+          "owner": "0010_quota_persona"
+        },
+        {
+          "schema": "public",
+          "table": "quota_persona",
+          "name": "attoreId",
+          "type": "text",
+          "declaredType": "text",
+          "nullable": true,
+          "default": null,
+          "constraints": "text",
+          "primary": false,
+          "parent": "A-schema",
+          "file": "src/db/schema.ts",
+          "line": 1212,
+          "owner": "schema.ts"
+        }
+      ],
+      "multiple": false,
+      "conflict": false
+    },
+    {
+      "column": "public.quota_persona.createdAt",
+      "declarations": [
+        {
+          "schema": "public",
+          "table": "quota_persona",
+          "name": "createdAt",
+          "type": "timestamp without time zone",
+          "declaredType": "timestamp",
+          "nullable": false,
+          "default": "now()",
+          "constraints": "timestamp NOT NULL DEFAULT now ( )",
+          "primary": false,
+          "parent": "A",
+          "file": "drizzle/0010_quota_persona.sql",
+          "line": 22,
+          "owner": "0010_quota_persona"
+        },
+        {
+          "schema": "public",
+          "table": "quota_persona",
+          "name": "createdAt",
+          "type": "timestamp without time zone",
+          "declaredType": "timestamp",
+          "nullable": false,
+          "default": "now()",
+          "constraints": "timestamp DEFAULT now ( ) NOT NULL",
+          "primary": false,
+          "parent": "A-schema",
+          "file": "src/db/schema.ts",
+          "line": 1214,
+          "owner": "schema.ts"
+        }
+      ],
+      "multiple": false,
+      "conflict": false
+    },
+    {
+      "column": "public.quota_persona.id",
+      "declarations": [
+        {
+          "schema": "public",
+          "table": "quota_persona",
+          "name": "id",
+          "type": "text",
+          "declaredType": "text",
+          "nullable": false,
+          "default": null,
+          "constraints": "text PRIMARY KEY",
+          "primary": true,
+          "parent": "A",
+          "file": "drizzle/0010_quota_persona.sql",
+          "line": 15,
+          "owner": "0010_quota_persona"
+        },
+        {
+          "schema": "public",
+          "table": "quota_persona",
+          "name": "id",
+          "type": "text",
+          "declaredType": "text",
+          "nullable": false,
+          "default": null,
+          "constraints": "text PRIMARY KEY NOT NULL",
+          "primary": true,
+          "parent": "A-schema",
+          "file": "src/db/schema.ts",
+          "line": 1203,
+          "owner": "schema.ts"
+        }
+      ],
+      "multiple": false,
+      "conflict": false
+    },
+    {
+      "column": "public.quota_persona.motivo",
+      "declarations": [
+        {
+          "schema": "public",
+          "table": "quota_persona",
+          "name": "motivo",
+          "type": "text",
+          "declaredType": "text",
+          "nullable": false,
+          "default": null,
+          "constraints": "text NOT NULL",
+          "primary": false,
+          "parent": "A",
+          "file": "drizzle/0010_quota_persona.sql",
+          "line": 19,
+          "owner": "0010_quota_persona"
+        },
+        {
+          "schema": "public",
+          "table": "quota_persona",
+          "name": "motivo",
+          "type": "text",
+          "declaredType": "text",
+          "nullable": false,
+          "default": null,
+          "constraints": "text NOT NULL",
+          "primary": false,
+          "parent": "A-schema",
+          "file": "src/db/schema.ts",
+          "line": 1211,
+          "owner": "schema.ts"
+        }
+      ],
+      "multiple": false,
+      "conflict": false
+    },
+    {
+      "column": "public.quota_persona.scadeIl",
+      "declarations": [
+        {
+          "schema": "public",
+          "table": "quota_persona",
+          "name": "scadeIl",
+          "type": "timestamp without time zone",
+          "declaredType": "timestamp",
+          "nullable": true,
+          "default": null,
+          "constraints": "timestamp",
+          "primary": false,
+          "parent": "A",
+          "file": "drizzle/0010_quota_persona.sql",
+          "line": 21,
+          "owner": "0010_quota_persona"
+        },
+        {
+          "schema": "public",
+          "table": "quota_persona",
+          "name": "scadeIl",
+          "type": "timestamp without time zone",
+          "declaredType": "timestamp",
+          "nullable": true,
+          "default": null,
+          "constraints": "timestamp",
+          "primary": false,
+          "parent": "A-schema",
+          "file": "src/db/schema.ts",
+          "line": 1213,
+          "owner": "schema.ts"
+        }
+      ],
+      "multiple": false,
+      "conflict": false
+    },
+    {
+      "column": "public.quota_persona.tipo",
+      "declarations": [
+        {
+          "schema": "public",
+          "table": "quota_persona",
+          "name": "tipo",
+          "type": "text",
+          "declaredType": "text",
+          "nullable": false,
+          "default": null,
+          "constraints": "text NOT NULL",
+          "primary": false,
+          "parent": "A",
+          "file": "drizzle/0010_quota_persona.sql",
+          "line": 17,
+          "owner": "0010_quota_persona"
+        },
+        {
+          "schema": "public",
+          "table": "quota_persona",
+          "name": "tipo",
+          "type": "text",
+          "declaredType": "text",
+          "nullable": false,
+          "default": null,
+          "constraints": "text NOT NULL",
+          "primary": false,
+          "parent": "A-schema",
+          "file": "src/db/schema.ts",
+          "line": 1208,
+          "owner": "schema.ts"
+        }
+      ],
+      "multiple": false,
+      "conflict": false
+    },
+    {
+      "column": "public.quota_persona.unita",
+      "declarations": [
+        {
+          "schema": "public",
+          "table": "quota_persona",
+          "name": "unita",
+          "type": "integer",
+          "declaredType": "integer",
+          "nullable": true,
+          "default": null,
+          "constraints": "integer",
+          "primary": false,
+          "parent": "A",
+          "file": "drizzle/0010_quota_persona.sql",
+          "line": 18,
+          "owner": "0010_quota_persona"
+        },
+        {
+          "schema": "public",
+          "table": "quota_persona",
+          "name": "unita",
+          "type": "integer",
+          "declaredType": "integer",
+          "nullable": true,
+          "default": null,
+          "constraints": "integer",
+          "primary": false,
+          "parent": "A-schema",
+          "file": "src/db/schema.ts",
+          "line": 1210,
+          "owner": "schema.ts"
+        }
+      ],
+      "multiple": false,
+      "conflict": false
+    },
+    {
+      "column": "public.quota_persona.userId",
+      "declarations": [
+        {
+          "schema": "public",
+          "table": "quota_persona",
+          "name": "userId",
+          "type": "text",
+          "declaredType": "text",
+          "nullable": false,
+          "default": null,
+          "constraints": "text NOT NULL",
+          "primary": false,
+          "parent": "A",
+          "file": "drizzle/0010_quota_persona.sql",
+          "line": 16,
+          "owner": "0010_quota_persona"
+        },
+        {
+          "schema": "public",
+          "table": "quota_persona",
+          "name": "userId",
+          "type": "text",
+          "declaredType": "text",
+          "nullable": false,
+          "default": null,
+          "constraints": "text NOT NULL",
+          "primary": false,
+          "parent": "A-schema",
+          "file": "src/db/schema.ts",
+          "line": 1206,
+          "owner": "schema.ts"
+        }
+      ],
+      "multiple": false,
+      "conflict": false
+    },
+    {
       "column": "public.rate_limit_bucket.chiave",
       "declarations": [
         {
@@ -85760,6 +86515,54 @@
       "action": "invisibile: nessuna istruzione"
     },
     {
+      "column": "public.quota_persona.attoreId",
+      "snapshot": false,
+      "schema": true,
+      "action": "CREATE TABLE"
+    },
+    {
+      "column": "public.quota_persona.createdAt",
+      "snapshot": false,
+      "schema": true,
+      "action": "CREATE TABLE"
+    },
+    {
+      "column": "public.quota_persona.id",
+      "snapshot": false,
+      "schema": true,
+      "action": "CREATE TABLE"
+    },
+    {
+      "column": "public.quota_persona.motivo",
+      "snapshot": false,
+      "schema": true,
+      "action": "CREATE TABLE"
+    },
+    {
+      "column": "public.quota_persona.scadeIl",
+      "snapshot": false,
+      "schema": true,
+      "action": "CREATE TABLE"
+    },
+    {
+      "column": "public.quota_persona.tipo",
+      "snapshot": false,
+      "schema": true,
+      "action": "CREATE TABLE"
+    },
+    {
+      "column": "public.quota_persona.unita",
+      "snapshot": false,
+      "schema": true,
+      "action": "CREATE TABLE"
+    },
+    {
+      "column": "public.quota_persona.userId",
+      "snapshot": false,
+      "schema": true,
+      "action": "CREATE TABLE"
+    },
+    {
       "column": "public.rate_limit_bucket.chiave",
       "snapshot": false,
       "schema": false,
@@ -87747,7 +88550,7 @@
       },
       {
         "parent": "A",
-        "sql": "-- 0008 · voce 162 / lettera 217: il contatore dei consumi AI per GIORNO.\n-- La tabella del mese (`consumo_ai`, v45) conta il costo; questa conta la\n-- finestra corta che ferma l'abuso: 5 operazioni care al giorno gratis,\n-- 25 Pro. Stessa forma della gemella, `giorno` al posto di `mese`, stringa\n-- UTC «2026-09-11» — stessa legge di `meseDi` (voce 82: niente fusi locali).\n-- Il DDL non tocca admin-migrations.ts, congelato dall'adozione della\n-- baseline (voce 194): da qui in poi le tabelle nuove nascono qui.\n-- Tutte idempotenti. Applicate dal migratore 194 col registro delle ricevute.\nCREATE TABLE IF NOT EXISTS \"consumo_ai_giorno\" (\n  \"userId\" text NOT NULL,\n  \"giorno\" text NOT NULL,\n  \"operazione\" text NOT NULL,\n  \"n\" integer NOT NULL DEFAULT 0,\n  \"aggiornatoIl\" timestamp NOT NULL DEFAULT now(),\n  PRIMARY KEY (\"userId\", \"giorno\", \"operazione\")\n)",
+        "sql": "-- 0008 · voce 162 / lettera 217: il contatore dei consumi AI per GIORNO.\r\n-- La tabella del mese (`consumo_ai`, v45) conta il costo; questa conta la\r\n-- finestra corta che ferma l'abuso: 5 operazioni care al giorno gratis,\r\n-- 25 Pro. Stessa forma della gemella, `giorno` al posto di `mese`, stringa\r\n-- UTC «2026-09-11» — stessa legge di `meseDi` (voce 82: niente fusi locali).\r\n-- Il DDL non tocca admin-migrations.ts, congelato dall'adozione della\r\n-- baseline (voce 194): da qui in poi le tabelle nuove nascono qui.\r\n-- Tutte idempotenti. Applicate dal migratore 194 col registro delle ricevute.\r\nCREATE TABLE IF NOT EXISTS \"consumo_ai_giorno\" (\r\n  \"userId\" text NOT NULL,\r\n  \"giorno\" text NOT NULL,\r\n  \"operazione\" text NOT NULL,\r\n  \"n\" integer NOT NULL DEFAULT 0,\r\n  \"aggiornatoIl\" timestamp NOT NULL DEFAULT now(),\r\n  PRIMARY KEY (\"userId\", \"giorno\", \"operazione\")\r\n)",
         "ddl": true,
         "source": [
           {
@@ -87758,12 +88561,34 @@
       },
       {
         "parent": "A",
-        "sql": "CREATE INDEX IF NOT EXISTS \"consumo_ai_giorno_giorno_idx\"\nON \"consumo_ai_giorno\" (\"giorno\")",
+        "sql": "CREATE INDEX IF NOT EXISTS \"consumo_ai_giorno_giorno_idx\"\r\nON \"consumo_ai_giorno\" (\"giorno\")",
         "ddl": true,
         "source": [
           {
             "file": "drizzle/0008_consumo_ai_giorno.sql",
             "line": 18
+          }
+        ]
+      },
+      {
+        "parent": "A",
+        "sql": "-- 0010 · voce 161 / lettera 218: il registro delle quote PER PERSONA.\n-- La riga 161 di Marco (17/8): «regalare quota costa soldi veri all'azienda,\n-- quindi non è un potere amministrativo ma un potere di spesa». Il registro\n-- si aggiunge e non si riscrive (chi, quanto, a chi, quando, perché): stesso\n-- patto append-only di `moderation_action`. `tipo` ∈ regalo | freno |\n-- sospendi | riabilita — un registro solo per la generosità e il freno,\n-- letti insieme dalla stessa lib (quota-persona.ts).\n-- Il CREATE TABLE è nuovo (nessuna gemella nel bootstrap): sul banco vuoto\n-- la tabella nasce qui. admin-migrations.ts resta congelato (voce 194).\n-- Numeri: il primo libero al ribase era 0009, preso dalla lettera 219\n-- (gemello2/219-ruoli-e-moderazione); questa branca parte dal D5 della 217\n-- (che tiene 0008). Qui 0010, per non litigare alla fusione.\n-- Tutte idempotenti. Applicate dal migratore 194 col registro delle ricevute.\nCREATE TABLE IF NOT EXISTS \"quota_persona\" (\n  \"id\" text PRIMARY KEY,\n  \"userId\" text NOT NULL,\n  \"tipo\" text NOT NULL,\n  \"unita\" integer,\n  \"motivo\" text NOT NULL,\n  \"attoreId\" text,\n  \"scadeIl\" timestamp,\n  \"createdAt\" timestamp NOT NULL DEFAULT now()\n)",
+        "ddl": true,
+        "source": [
+          {
+            "file": "drizzle/0010_quota_persona.sql",
+            "line": 1
+          }
+        ]
+      },
+      {
+        "parent": "A",
+        "sql": "CREATE INDEX IF NOT EXISTS \"quota_persona_user_idx\"\nON \"quota_persona\" (\"userId\", \"createdAt\" DESC)",
+        "ddl": true,
+        "source": [
+          {
+            "file": "drizzle/0010_quota_persona.sql",
+            "line": 25
           }
         ]
       },
@@ -92217,6 +93042,11 @@
             },
             {
               "schema": "public",
+              "name": "quota_persona",
+              "kind": "BASE TABLE"
+            },
+            {
+              "schema": "public",
               "name": "review_comment",
               "kind": "BASE TABLE"
             },
@@ -95375,6 +96205,142 @@
             },
             {
               "schema": "public",
+              "table": "quota_persona",
+              "name": "attoreId",
+              "type": "text",
+              "udt": "text",
+              "nullable": true,
+              "default": null,
+              "length": null,
+              "precision": null,
+              "scale": null,
+              "datetimePrecision": null,
+              "identity": "NO",
+              "generated": "NEVER",
+              "expression": null,
+              "collation": null
+            },
+            {
+              "schema": "public",
+              "table": "quota_persona",
+              "name": "createdAt",
+              "type": "timestamp without time zone",
+              "udt": "timestamp",
+              "nullable": false,
+              "default": "now()",
+              "length": null,
+              "precision": null,
+              "scale": null,
+              "datetimePrecision": 6,
+              "identity": "NO",
+              "generated": "NEVER",
+              "expression": null,
+              "collation": null
+            },
+            {
+              "schema": "public",
+              "table": "quota_persona",
+              "name": "id",
+              "type": "text",
+              "udt": "text",
+              "nullable": false,
+              "default": null,
+              "length": null,
+              "precision": null,
+              "scale": null,
+              "datetimePrecision": null,
+              "identity": "NO",
+              "generated": "NEVER",
+              "expression": null,
+              "collation": null
+            },
+            {
+              "schema": "public",
+              "table": "quota_persona",
+              "name": "motivo",
+              "type": "text",
+              "udt": "text",
+              "nullable": false,
+              "default": null,
+              "length": null,
+              "precision": null,
+              "scale": null,
+              "datetimePrecision": null,
+              "identity": "NO",
+              "generated": "NEVER",
+              "expression": null,
+              "collation": null
+            },
+            {
+              "schema": "public",
+              "table": "quota_persona",
+              "name": "scadeIl",
+              "type": "timestamp without time zone",
+              "udt": "timestamp",
+              "nullable": true,
+              "default": null,
+              "length": null,
+              "precision": null,
+              "scale": null,
+              "datetimePrecision": 6,
+              "identity": "NO",
+              "generated": "NEVER",
+              "expression": null,
+              "collation": null
+            },
+            {
+              "schema": "public",
+              "table": "quota_persona",
+              "name": "tipo",
+              "type": "text",
+              "udt": "text",
+              "nullable": false,
+              "default": null,
+              "length": null,
+              "precision": null,
+              "scale": null,
+              "datetimePrecision": null,
+              "identity": "NO",
+              "generated": "NEVER",
+              "expression": null,
+              "collation": null
+            },
+            {
+              "schema": "public",
+              "table": "quota_persona",
+              "name": "unita",
+              "type": "integer",
+              "udt": "int4",
+              "nullable": true,
+              "default": null,
+              "length": null,
+              "precision": 32,
+              "scale": 0,
+              "datetimePrecision": null,
+              "identity": "NO",
+              "generated": "NEVER",
+              "expression": null,
+              "collation": null
+            },
+            {
+              "schema": "public",
+              "table": "quota_persona",
+              "name": "userId",
+              "type": "text",
+              "udt": "text",
+              "nullable": false,
+              "default": null,
+              "length": null,
+              "precision": null,
+              "scale": null,
+              "datetimePrecision": null,
+              "identity": "NO",
+              "generated": "NEVER",
+              "expression": null,
+              "collation": null
+            },
+            {
+              "schema": "public",
               "table": "review_comment",
               "name": "authorId",
               "type": "text",
@@ -98182,6 +99148,66 @@
             },
             {
               "schema": "public",
+              "table": "quota_persona",
+              "name": "quota_persona_createdAt_not_null",
+              "kind": "n",
+              "definition": "NOT NULL \"createdAt\"",
+              "validated": true,
+              "deferrable": false,
+              "deferred": false
+            },
+            {
+              "schema": "public",
+              "table": "quota_persona",
+              "name": "quota_persona_id_not_null",
+              "kind": "n",
+              "definition": "NOT NULL id",
+              "validated": true,
+              "deferrable": false,
+              "deferred": false
+            },
+            {
+              "schema": "public",
+              "table": "quota_persona",
+              "name": "quota_persona_motivo_not_null",
+              "kind": "n",
+              "definition": "NOT NULL motivo",
+              "validated": true,
+              "deferrable": false,
+              "deferred": false
+            },
+            {
+              "schema": "public",
+              "table": "quota_persona",
+              "name": "quota_persona_pkey",
+              "kind": "p",
+              "definition": "PRIMARY KEY (id)",
+              "validated": true,
+              "deferrable": false,
+              "deferred": false
+            },
+            {
+              "schema": "public",
+              "table": "quota_persona",
+              "name": "quota_persona_tipo_not_null",
+              "kind": "n",
+              "definition": "NOT NULL tipo",
+              "validated": true,
+              "deferrable": false,
+              "deferred": false
+            },
+            {
+              "schema": "public",
+              "table": "quota_persona",
+              "name": "quota_persona_userId_not_null",
+              "kind": "n",
+              "definition": "NOT NULL \"userId\"",
+              "validated": true,
+              "deferrable": false,
+              "deferred": false
+            },
+            {
+              "schema": "public",
               "table": "review_comment",
               "name": "review_comment_createdAt_not_null",
               "kind": "n",
@@ -99214,6 +100240,22 @@
             },
             {
               "schema": "public",
+              "table": "quota_persona",
+              "name": "quota_persona_pkey",
+              "definition": "CREATE UNIQUE INDEX quota_persona_pkey ON public.quota_persona USING btree (id)",
+              "valid": true,
+              "ready": true
+            },
+            {
+              "schema": "public",
+              "table": "quota_persona",
+              "name": "quota_persona_user_idx",
+              "definition": "CREATE INDEX quota_persona_user_idx ON public.quota_persona USING btree (\"userId\", \"createdAt\" DESC)",
+              "valid": true,
+              "ready": true
+            },
+            {
+              "schema": "public",
               "table": "review_comment",
               "name": "review_comment_pkey",
               "definition": "CREATE UNIQUE INDEX review_comment_pkey ON public.review_comment USING btree (id)",
@@ -99736,6 +100778,11 @@
             {
               "schema": "public",
               "name": "quest_notice",
+              "kind": "BASE TABLE"
+            },
+            {
+              "schema": "public",
+              "name": "quota_persona",
               "kind": "BASE TABLE"
             },
             {
@@ -109265,6 +110312,142 @@
             },
             {
               "schema": "public",
+              "table": "quota_persona",
+              "name": "attoreId",
+              "type": "text",
+              "udt": "text",
+              "nullable": true,
+              "default": null,
+              "length": null,
+              "precision": null,
+              "scale": null,
+              "datetimePrecision": null,
+              "identity": "NO",
+              "generated": "NEVER",
+              "expression": null,
+              "collation": null
+            },
+            {
+              "schema": "public",
+              "table": "quota_persona",
+              "name": "createdAt",
+              "type": "timestamp without time zone",
+              "udt": "timestamp",
+              "nullable": false,
+              "default": "now()",
+              "length": null,
+              "precision": null,
+              "scale": null,
+              "datetimePrecision": 6,
+              "identity": "NO",
+              "generated": "NEVER",
+              "expression": null,
+              "collation": null
+            },
+            {
+              "schema": "public",
+              "table": "quota_persona",
+              "name": "id",
+              "type": "text",
+              "udt": "text",
+              "nullable": false,
+              "default": null,
+              "length": null,
+              "precision": null,
+              "scale": null,
+              "datetimePrecision": null,
+              "identity": "NO",
+              "generated": "NEVER",
+              "expression": null,
+              "collation": null
+            },
+            {
+              "schema": "public",
+              "table": "quota_persona",
+              "name": "motivo",
+              "type": "text",
+              "udt": "text",
+              "nullable": false,
+              "default": null,
+              "length": null,
+              "precision": null,
+              "scale": null,
+              "datetimePrecision": null,
+              "identity": "NO",
+              "generated": "NEVER",
+              "expression": null,
+              "collation": null
+            },
+            {
+              "schema": "public",
+              "table": "quota_persona",
+              "name": "scadeIl",
+              "type": "timestamp without time zone",
+              "udt": "timestamp",
+              "nullable": true,
+              "default": null,
+              "length": null,
+              "precision": null,
+              "scale": null,
+              "datetimePrecision": 6,
+              "identity": "NO",
+              "generated": "NEVER",
+              "expression": null,
+              "collation": null
+            },
+            {
+              "schema": "public",
+              "table": "quota_persona",
+              "name": "tipo",
+              "type": "text",
+              "udt": "text",
+              "nullable": false,
+              "default": null,
+              "length": null,
+              "precision": null,
+              "scale": null,
+              "datetimePrecision": null,
+              "identity": "NO",
+              "generated": "NEVER",
+              "expression": null,
+              "collation": null
+            },
+            {
+              "schema": "public",
+              "table": "quota_persona",
+              "name": "unita",
+              "type": "integer",
+              "udt": "int4",
+              "nullable": true,
+              "default": null,
+              "length": null,
+              "precision": 32,
+              "scale": 0,
+              "datetimePrecision": null,
+              "identity": "NO",
+              "generated": "NEVER",
+              "expression": null,
+              "collation": null
+            },
+            {
+              "schema": "public",
+              "table": "quota_persona",
+              "name": "userId",
+              "type": "text",
+              "udt": "text",
+              "nullable": false,
+              "default": null,
+              "length": null,
+              "precision": null,
+              "scale": null,
+              "datetimePrecision": null,
+              "identity": "NO",
+              "generated": "NEVER",
+              "expression": null,
+              "collation": null
+            },
+            {
+              "schema": "public",
               "table": "recesso_richiesta",
               "name": "chiusaIl",
               "type": "timestamp without time zone",
@@ -117884,6 +119067,66 @@
             },
             {
               "schema": "public",
+              "table": "quota_persona",
+              "name": "quota_persona_createdAt_not_null",
+              "kind": "n",
+              "definition": "NOT NULL \"createdAt\"",
+              "validated": true,
+              "deferrable": false,
+              "deferred": false
+            },
+            {
+              "schema": "public",
+              "table": "quota_persona",
+              "name": "quota_persona_id_not_null",
+              "kind": "n",
+              "definition": "NOT NULL id",
+              "validated": true,
+              "deferrable": false,
+              "deferred": false
+            },
+            {
+              "schema": "public",
+              "table": "quota_persona",
+              "name": "quota_persona_motivo_not_null",
+              "kind": "n",
+              "definition": "NOT NULL motivo",
+              "validated": true,
+              "deferrable": false,
+              "deferred": false
+            },
+            {
+              "schema": "public",
+              "table": "quota_persona",
+              "name": "quota_persona_pkey",
+              "kind": "p",
+              "definition": "PRIMARY KEY (id)",
+              "validated": true,
+              "deferrable": false,
+              "deferred": false
+            },
+            {
+              "schema": "public",
+              "table": "quota_persona",
+              "name": "quota_persona_tipo_not_null",
+              "kind": "n",
+              "definition": "NOT NULL tipo",
+              "validated": true,
+              "deferrable": false,
+              "deferred": false
+            },
+            {
+              "schema": "public",
+              "table": "quota_persona",
+              "name": "quota_persona_userId_not_null",
+              "kind": "n",
+              "definition": "NOT NULL \"userId\"",
+              "validated": true,
+              "deferrable": false,
+              "deferred": false
+            },
+            {
+              "schema": "public",
               "table": "recesso_richiesta",
               "name": "recesso_richiesta_createdAt_not_null",
               "kind": "n",
@@ -120740,6 +121983,22 @@
             },
             {
               "schema": "public",
+              "table": "quota_persona",
+              "name": "quota_persona_pkey",
+              "definition": "CREATE UNIQUE INDEX quota_persona_pkey ON public.quota_persona USING btree (id)",
+              "valid": true,
+              "ready": true
+            },
+            {
+              "schema": "public",
+              "table": "quota_persona",
+              "name": "quota_persona_user_idx",
+              "definition": "CREATE INDEX quota_persona_user_idx ON public.quota_persona USING btree (\"userId\", \"createdAt\" DESC)",
+              "valid": true,
+              "ready": true
+            },
+            {
+              "schema": "public",
               "table": "recesso_richiesta",
               "name": "recesso_aperte",
               "definition": "CREATE INDEX recesso_aperte ON public.recesso_richiesta USING btree (\"chiusaIl\", \"createdAt\")",
@@ -121485,6 +122744,11 @@
             {
               "schema": "public",
               "name": "quest_notice",
+              "kind": "BASE TABLE"
+            },
+            {
+              "schema": "public",
+              "name": "quota_persona",
               "kind": "BASE TABLE"
             },
             {
@@ -131580,6 +132844,142 @@
             },
             {
               "schema": "public",
+              "table": "quota_persona",
+              "name": "attoreId",
+              "type": "text",
+              "udt": "text",
+              "nullable": true,
+              "default": null,
+              "length": null,
+              "precision": null,
+              "scale": null,
+              "datetimePrecision": null,
+              "identity": "NO",
+              "generated": "NEVER",
+              "expression": null,
+              "collation": null
+            },
+            {
+              "schema": "public",
+              "table": "quota_persona",
+              "name": "createdAt",
+              "type": "timestamp without time zone",
+              "udt": "timestamp",
+              "nullable": false,
+              "default": "now()",
+              "length": null,
+              "precision": null,
+              "scale": null,
+              "datetimePrecision": 6,
+              "identity": "NO",
+              "generated": "NEVER",
+              "expression": null,
+              "collation": null
+            },
+            {
+              "schema": "public",
+              "table": "quota_persona",
+              "name": "id",
+              "type": "text",
+              "udt": "text",
+              "nullable": false,
+              "default": null,
+              "length": null,
+              "precision": null,
+              "scale": null,
+              "datetimePrecision": null,
+              "identity": "NO",
+              "generated": "NEVER",
+              "expression": null,
+              "collation": null
+            },
+            {
+              "schema": "public",
+              "table": "quota_persona",
+              "name": "motivo",
+              "type": "text",
+              "udt": "text",
+              "nullable": false,
+              "default": null,
+              "length": null,
+              "precision": null,
+              "scale": null,
+              "datetimePrecision": null,
+              "identity": "NO",
+              "generated": "NEVER",
+              "expression": null,
+              "collation": null
+            },
+            {
+              "schema": "public",
+              "table": "quota_persona",
+              "name": "scadeIl",
+              "type": "timestamp without time zone",
+              "udt": "timestamp",
+              "nullable": true,
+              "default": null,
+              "length": null,
+              "precision": null,
+              "scale": null,
+              "datetimePrecision": 6,
+              "identity": "NO",
+              "generated": "NEVER",
+              "expression": null,
+              "collation": null
+            },
+            {
+              "schema": "public",
+              "table": "quota_persona",
+              "name": "tipo",
+              "type": "text",
+              "udt": "text",
+              "nullable": false,
+              "default": null,
+              "length": null,
+              "precision": null,
+              "scale": null,
+              "datetimePrecision": null,
+              "identity": "NO",
+              "generated": "NEVER",
+              "expression": null,
+              "collation": null
+            },
+            {
+              "schema": "public",
+              "table": "quota_persona",
+              "name": "unita",
+              "type": "integer",
+              "udt": "int4",
+              "nullable": true,
+              "default": null,
+              "length": null,
+              "precision": 32,
+              "scale": 0,
+              "datetimePrecision": null,
+              "identity": "NO",
+              "generated": "NEVER",
+              "expression": null,
+              "collation": null
+            },
+            {
+              "schema": "public",
+              "table": "quota_persona",
+              "name": "userId",
+              "type": "text",
+              "udt": "text",
+              "nullable": false,
+              "default": null,
+              "length": null,
+              "precision": null,
+              "scale": null,
+              "datetimePrecision": null,
+              "identity": "NO",
+              "generated": "NEVER",
+              "expression": null,
+              "collation": null
+            },
+            {
+              "schema": "public",
               "table": "recesso_richiesta",
               "name": "chiusaIl",
               "type": "timestamp without time zone",
@@ -140605,6 +142005,66 @@
             },
             {
               "schema": "public",
+              "table": "quota_persona",
+              "name": "quota_persona_createdAt_not_null",
+              "kind": "n",
+              "definition": "NOT NULL \"createdAt\"",
+              "validated": true,
+              "deferrable": false,
+              "deferred": false
+            },
+            {
+              "schema": "public",
+              "table": "quota_persona",
+              "name": "quota_persona_id_not_null",
+              "kind": "n",
+              "definition": "NOT NULL id",
+              "validated": true,
+              "deferrable": false,
+              "deferred": false
+            },
+            {
+              "schema": "public",
+              "table": "quota_persona",
+              "name": "quota_persona_motivo_not_null",
+              "kind": "n",
+              "definition": "NOT NULL motivo",
+              "validated": true,
+              "deferrable": false,
+              "deferred": false
+            },
+            {
+              "schema": "public",
+              "table": "quota_persona",
+              "name": "quota_persona_pkey",
+              "kind": "p",
+              "definition": "PRIMARY KEY (id)",
+              "validated": true,
+              "deferrable": false,
+              "deferred": false
+            },
+            {
+              "schema": "public",
+              "table": "quota_persona",
+              "name": "quota_persona_tipo_not_null",
+              "kind": "n",
+              "definition": "NOT NULL tipo",
+              "validated": true,
+              "deferrable": false,
+              "deferred": false
+            },
+            {
+              "schema": "public",
+              "table": "quota_persona",
+              "name": "quota_persona_userId_not_null",
+              "kind": "n",
+              "definition": "NOT NULL \"userId\"",
+              "validated": true,
+              "deferrable": false,
+              "deferred": false
+            },
+            {
+              "schema": "public",
               "table": "recesso_richiesta",
               "name": "recesso_richiesta_createdAt_not_null",
               "kind": "n",
@@ -143601,6 +145061,22 @@
             },
             {
               "schema": "public",
+              "table": "quota_persona",
+              "name": "quota_persona_pkey",
+              "definition": "CREATE UNIQUE INDEX quota_persona_pkey ON public.quota_persona USING btree (id)",
+              "valid": true,
+              "ready": true
+            },
+            {
+              "schema": "public",
+              "table": "quota_persona",
+              "name": "quota_persona_user_idx",
+              "definition": "CREATE INDEX quota_persona_user_idx ON public.quota_persona USING btree (\"userId\", \"createdAt\" DESC)",
+              "valid": true,
+              "ready": true
+            },
+            {
+              "schema": "public",
               "table": "recesso_richiesta",
               "name": "recesso_aperte",
               "definition": "CREATE INDEX recesso_aperte ON public.recesso_richiesta USING btree (\"chiusaIl\", \"createdAt\")",
@@ -144362,6 +145838,11 @@
             {
               "schema": "public",
               "name": "quest_notice",
+              "kind": "BASE TABLE"
+            },
+            {
+              "schema": "public",
+              "name": "quota_persona",
               "kind": "BASE TABLE"
             },
             {
@@ -154462,6 +155943,142 @@
             },
             {
               "schema": "public",
+              "table": "quota_persona",
+              "name": "attoreId",
+              "type": "text",
+              "udt": "text",
+              "nullable": true,
+              "default": null,
+              "length": null,
+              "precision": null,
+              "scale": null,
+              "datetimePrecision": null,
+              "identity": "NO",
+              "generated": "NEVER",
+              "expression": null,
+              "collation": null
+            },
+            {
+              "schema": "public",
+              "table": "quota_persona",
+              "name": "createdAt",
+              "type": "timestamp without time zone",
+              "udt": "timestamp",
+              "nullable": false,
+              "default": "now()",
+              "length": null,
+              "precision": null,
+              "scale": null,
+              "datetimePrecision": 6,
+              "identity": "NO",
+              "generated": "NEVER",
+              "expression": null,
+              "collation": null
+            },
+            {
+              "schema": "public",
+              "table": "quota_persona",
+              "name": "id",
+              "type": "text",
+              "udt": "text",
+              "nullable": false,
+              "default": null,
+              "length": null,
+              "precision": null,
+              "scale": null,
+              "datetimePrecision": null,
+              "identity": "NO",
+              "generated": "NEVER",
+              "expression": null,
+              "collation": null
+            },
+            {
+              "schema": "public",
+              "table": "quota_persona",
+              "name": "motivo",
+              "type": "text",
+              "udt": "text",
+              "nullable": false,
+              "default": null,
+              "length": null,
+              "precision": null,
+              "scale": null,
+              "datetimePrecision": null,
+              "identity": "NO",
+              "generated": "NEVER",
+              "expression": null,
+              "collation": null
+            },
+            {
+              "schema": "public",
+              "table": "quota_persona",
+              "name": "scadeIl",
+              "type": "timestamp without time zone",
+              "udt": "timestamp",
+              "nullable": true,
+              "default": null,
+              "length": null,
+              "precision": null,
+              "scale": null,
+              "datetimePrecision": 6,
+              "identity": "NO",
+              "generated": "NEVER",
+              "expression": null,
+              "collation": null
+            },
+            {
+              "schema": "public",
+              "table": "quota_persona",
+              "name": "tipo",
+              "type": "text",
+              "udt": "text",
+              "nullable": false,
+              "default": null,
+              "length": null,
+              "precision": null,
+              "scale": null,
+              "datetimePrecision": null,
+              "identity": "NO",
+              "generated": "NEVER",
+              "expression": null,
+              "collation": null
+            },
+            {
+              "schema": "public",
+              "table": "quota_persona",
+              "name": "unita",
+              "type": "integer",
+              "udt": "int4",
+              "nullable": true,
+              "default": null,
+              "length": null,
+              "precision": 32,
+              "scale": 0,
+              "datetimePrecision": null,
+              "identity": "NO",
+              "generated": "NEVER",
+              "expression": null,
+              "collation": null
+            },
+            {
+              "schema": "public",
+              "table": "quota_persona",
+              "name": "userId",
+              "type": "text",
+              "udt": "text",
+              "nullable": false,
+              "default": null,
+              "length": null,
+              "precision": null,
+              "scale": null,
+              "datetimePrecision": null,
+              "identity": "NO",
+              "generated": "NEVER",
+              "expression": null,
+              "collation": null
+            },
+            {
+              "schema": "public",
               "table": "rate_limit_bucket",
               "name": "chiave",
               "type": "text",
@@ -163538,6 +165155,66 @@
             },
             {
               "schema": "public",
+              "table": "quota_persona",
+              "name": "quota_persona_createdAt_not_null",
+              "kind": "n",
+              "definition": "NOT NULL \"createdAt\"",
+              "validated": true,
+              "deferrable": false,
+              "deferred": false
+            },
+            {
+              "schema": "public",
+              "table": "quota_persona",
+              "name": "quota_persona_id_not_null",
+              "kind": "n",
+              "definition": "NOT NULL id",
+              "validated": true,
+              "deferrable": false,
+              "deferred": false
+            },
+            {
+              "schema": "public",
+              "table": "quota_persona",
+              "name": "quota_persona_motivo_not_null",
+              "kind": "n",
+              "definition": "NOT NULL motivo",
+              "validated": true,
+              "deferrable": false,
+              "deferred": false
+            },
+            {
+              "schema": "public",
+              "table": "quota_persona",
+              "name": "quota_persona_pkey",
+              "kind": "p",
+              "definition": "PRIMARY KEY (id)",
+              "validated": true,
+              "deferrable": false,
+              "deferred": false
+            },
+            {
+              "schema": "public",
+              "table": "quota_persona",
+              "name": "quota_persona_tipo_not_null",
+              "kind": "n",
+              "definition": "NOT NULL tipo",
+              "validated": true,
+              "deferrable": false,
+              "deferred": false
+            },
+            {
+              "schema": "public",
+              "table": "quota_persona",
+              "name": "quota_persona_userId_not_null",
+              "kind": "n",
+              "definition": "NOT NULL \"userId\"",
+              "validated": true,
+              "deferrable": false,
+              "deferred": false
+            },
+            {
+              "schema": "public",
               "table": "rate_limit_bucket",
               "name": "rate_limit_bucket_chiave_not_null",
               "kind": "n",
@@ -166569,6 +168246,22 @@
               "table": "quest_notice",
               "name": "quest_notice_unique",
               "definition": "CREATE UNIQUE INDEX quest_notice_unique ON public.quest_notice USING btree (\"userId\", key)",
+              "valid": true,
+              "ready": true
+            },
+            {
+              "schema": "public",
+              "table": "quota_persona",
+              "name": "quota_persona_pkey",
+              "definition": "CREATE UNIQUE INDEX quota_persona_pkey ON public.quota_persona USING btree (id)",
+              "valid": true,
+              "ready": true
+            },
+            {
+              "schema": "public",
+              "table": "quota_persona",
+              "name": "quota_persona_user_idx",
+              "definition": "CREATE INDEX quota_persona_user_idx ON public.quota_persona USING btree (\"userId\", \"createdAt\" DESC)",
               "valid": true,
               "ready": true
             },
@@ -171211,6 +172904,68 @@
             "checkConstraints": {},
             "isRLSEnabled": false
           },
+          "public.quota_persona": {
+            "name": "quota_persona",
+            "schema": "",
+            "columns": {
+              "id": {
+                "name": "id",
+                "type": "text",
+                "primaryKey": true,
+                "notNull": true
+              },
+              "userId": {
+                "name": "userId",
+                "type": "text",
+                "primaryKey": false,
+                "notNull": true
+              },
+              "tipo": {
+                "name": "tipo",
+                "type": "text",
+                "primaryKey": false,
+                "notNull": true
+              },
+              "unita": {
+                "name": "unita",
+                "type": "integer",
+                "primaryKey": false,
+                "notNull": false
+              },
+              "motivo": {
+                "name": "motivo",
+                "type": "text",
+                "primaryKey": false,
+                "notNull": true
+              },
+              "attoreId": {
+                "name": "attoreId",
+                "type": "text",
+                "primaryKey": false,
+                "notNull": false
+              },
+              "scadeIl": {
+                "name": "scadeIl",
+                "type": "timestamp",
+                "primaryKey": false,
+                "notNull": false
+              },
+              "createdAt": {
+                "name": "createdAt",
+                "type": "timestamp",
+                "primaryKey": false,
+                "notNull": true,
+                "default": "now()"
+              }
+            },
+            "indexes": {},
+            "foreignKeys": {},
+            "compositePrimaryKeys": {},
+            "uniqueConstraints": {},
+            "policies": {},
+            "checkConstraints": {},
+            "isRLSEnabled": false
+          },
           "public.review_comment": {
             "name": "review_comment",
             "schema": "",
@@ -172353,12 +174108,12 @@
           "tables": {},
           "columns": {}
         },
-        "id": "c07c9c94-06cf-42b2-bbe7-a619f7d6b25e",
+        "id": "02f5a1c4-4241-4712-9b95-cb2d3752cf06",
         "prevId": "00000000-0000-0000-0000-000000000000"
       },
       "previous": {
-        "id": "8222e096-0e8a-4675-aecf-1f2ee9faedf6",
-        "prevId": "1e0e99c0-0846-4a98-a14e-4251477282ed",
+        "id": "78877ab9-3b6d-4ebc-8102-b56fee9a508d",
+        "prevId": "8222e096-0e8a-4675-aecf-1f2ee9faedf6",
         "version": "7",
         "dialect": "postgresql",
         "tables": {
@@ -175143,6 +176898,7 @@
         "CREATE TABLE \"planner_style\" (\n\t\"id\" text PRIMARY KEY NOT NULL,\n\t\"userId\" text NOT NULL,\n\t\"name\" text NOT NULL,\n\t\"revision\" integer DEFAULT 1 NOT NULL,\n\t\"style\" text NOT NULL,\n\t\"sourcePublicationId\" text,\n\t\"createdAt\" timestamp DEFAULT now() NOT NULL,\n\t\"updatedAt\" timestamp DEFAULT now() NOT NULL\n);\n",
         "CREATE TABLE \"project_ops\" (\n\t\"seq\" bigserial PRIMARY KEY NOT NULL,\n\t\"id\" text NOT NULL,\n\t\"projectId\" text NOT NULL,\n\t\"autore\" text NOT NULL,\n\t\"clock\" integer NOT NULL,\n\t\"oggetto\" text NOT NULL,\n\t\"campo\" text NOT NULL,\n\t\"valore\" text NOT NULL,\n\t\"createdAt\" timestamp DEFAULT now() NOT NULL,\n\tCONSTRAINT \"project_ops_id_unique\" UNIQUE(\"id\")\n);\n",
         "CREATE TABLE \"project_presence\" (\n\t\"projectId\" text NOT NULL,\n\t\"userId\" text NOT NULL,\n\t\"nome\" text DEFAULT '' NOT NULL,\n\t\"lastSeenAt\" timestamp DEFAULT now() NOT NULL,\n\tCONSTRAINT \"project_presence_projectId_userId_pk\" PRIMARY KEY(\"projectId\",\"userId\")\n);\n",
+        "CREATE TABLE \"quota_persona\" (\n\t\"id\" text PRIMARY KEY NOT NULL,\n\t\"userId\" text NOT NULL,\n\t\"tipo\" text NOT NULL,\n\t\"unita\" integer,\n\t\"motivo\" text NOT NULL,\n\t\"attoreId\" text,\n\t\"scadeIl\" timestamp,\n\t\"createdAt\" timestamp DEFAULT now() NOT NULL\n);\n",
         "CREATE TABLE \"richiesta_contatto\" (\n\t\"id\" text PRIMARY KEY NOT NULL,\n\t\"mittenteId\" text NOT NULL,\n\t\"destinatarioId\" text NOT NULL,\n\t\"motivo\" text NOT NULL,\n\t\"messaggio\" text NOT NULL,\n\t\"stato\" text DEFAULT 'in_attesa' NOT NULL,\n\t\"letta\" boolean DEFAULT false NOT NULL,\n\t\"impronta\" text NOT NULL,\n\t\"createdAt\" timestamp DEFAULT now() NOT NULL,\n\t\"updatedAt\" timestamp DEFAULT now() NOT NULL\n);\n",
         "CREATE TABLE \"ticket_event\" (\n\t\"seq\" bigserial PRIMARY KEY NOT NULL,\n\t\"ticketId\" text NOT NULL,\n\t\"tipo\" text NOT NULL,\n\t\"actorId\" text,\n\t\"motivo\" text,\n\t\"createdAt\" timestamp DEFAULT now() NOT NULL\n);\n",
         "CREATE TABLE \"ticket_feedback\" (\n\t\"ticketId\" text PRIMARY KEY NOT NULL,\n\t\"userId\" text NOT NULL,\n\t\"voto\" text,\n\t\"commento\" text,\n\t\"createdAt\" timestamp DEFAULT now() NOT NULL,\n\t\"updatedAt\" timestamp DEFAULT now() NOT NULL\n);\n",
@@ -176238,7 +177994,7 @@
           "primary": true,
           "parent": "A-schema",
           "file": "src/db/schema.ts",
-          "line": 1208,
+          "line": 1228,
           "owner": "schema.ts"
         },
         {
@@ -176253,7 +178009,7 @@
           "primary": false,
           "parent": "A-schema",
           "file": "src/db/schema.ts",
-          "line": 1214,
+          "line": 1234,
           "owner": "schema.ts"
         },
         {
@@ -176268,7 +178024,7 @@
           "primary": false,
           "parent": "A-schema",
           "file": "src/db/schema.ts",
-          "line": 1215,
+          "line": 1235,
           "owner": "schema.ts"
         },
         {
@@ -176283,7 +178039,7 @@
           "primary": false,
           "parent": "A-schema",
           "file": "src/db/schema.ts",
-          "line": 1216,
+          "line": 1236,
           "owner": "schema.ts"
         },
         {
@@ -176298,7 +178054,7 @@
           "primary": false,
           "parent": "A-schema",
           "file": "src/db/schema.ts",
-          "line": 1218,
+          "line": 1238,
           "owner": "schema.ts"
         },
         {
@@ -176313,7 +178069,7 @@
           "primary": false,
           "parent": "A-schema",
           "file": "src/db/schema.ts",
-          "line": 1220,
+          "line": 1240,
           "owner": "schema.ts"
         },
         {
@@ -176328,7 +178084,7 @@
           "primary": false,
           "parent": "A-schema",
           "file": "src/db/schema.ts",
-          "line": 1221,
+          "line": 1241,
           "owner": "schema.ts"
         },
         {
@@ -176343,7 +178099,7 @@
           "primary": false,
           "parent": "A-schema",
           "file": "src/db/schema.ts",
-          "line": 1223,
+          "line": 1243,
           "owner": "schema.ts"
         },
         {
@@ -176358,7 +178114,7 @@
           "primary": false,
           "parent": "A-schema",
           "file": "src/db/schema.ts",
-          "line": 1225,
+          "line": 1245,
           "owner": "schema.ts"
         },
         {
@@ -176373,7 +178129,7 @@
           "primary": false,
           "parent": "A-schema",
           "file": "src/db/schema.ts",
-          "line": 1226,
+          "line": 1246,
           "owner": "schema.ts"
         },
         {
@@ -176388,7 +178144,7 @@
           "primary": false,
           "parent": "A-schema",
           "file": "src/db/schema.ts",
-          "line": 1227,
+          "line": 1247,
           "owner": "schema.ts"
         },
         {
@@ -180668,6 +182424,126 @@
         },
         {
           "schema": "public",
+          "table": "quota_persona",
+          "name": "id",
+          "type": "text",
+          "declaredType": "text",
+          "nullable": false,
+          "default": null,
+          "constraints": "text PRIMARY KEY NOT NULL",
+          "primary": true,
+          "parent": "A-schema",
+          "file": "src/db/schema.ts",
+          "line": 1203,
+          "owner": "schema.ts"
+        },
+        {
+          "schema": "public",
+          "table": "quota_persona",
+          "name": "userId",
+          "type": "text",
+          "declaredType": "text",
+          "nullable": false,
+          "default": null,
+          "constraints": "text NOT NULL",
+          "primary": false,
+          "parent": "A-schema",
+          "file": "src/db/schema.ts",
+          "line": 1206,
+          "owner": "schema.ts"
+        },
+        {
+          "schema": "public",
+          "table": "quota_persona",
+          "name": "tipo",
+          "type": "text",
+          "declaredType": "text",
+          "nullable": false,
+          "default": null,
+          "constraints": "text NOT NULL",
+          "primary": false,
+          "parent": "A-schema",
+          "file": "src/db/schema.ts",
+          "line": 1208,
+          "owner": "schema.ts"
+        },
+        {
+          "schema": "public",
+          "table": "quota_persona",
+          "name": "unita",
+          "type": "integer",
+          "declaredType": "integer",
+          "nullable": true,
+          "default": null,
+          "constraints": "integer",
+          "primary": false,
+          "parent": "A-schema",
+          "file": "src/db/schema.ts",
+          "line": 1210,
+          "owner": "schema.ts"
+        },
+        {
+          "schema": "public",
+          "table": "quota_persona",
+          "name": "motivo",
+          "type": "text",
+          "declaredType": "text",
+          "nullable": false,
+          "default": null,
+          "constraints": "text NOT NULL",
+          "primary": false,
+          "parent": "A-schema",
+          "file": "src/db/schema.ts",
+          "line": 1211,
+          "owner": "schema.ts"
+        },
+        {
+          "schema": "public",
+          "table": "quota_persona",
+          "name": "attoreId",
+          "type": "text",
+          "declaredType": "text",
+          "nullable": true,
+          "default": null,
+          "constraints": "text",
+          "primary": false,
+          "parent": "A-schema",
+          "file": "src/db/schema.ts",
+          "line": 1212,
+          "owner": "schema.ts"
+        },
+        {
+          "schema": "public",
+          "table": "quota_persona",
+          "name": "scadeIl",
+          "type": "timestamp without time zone",
+          "declaredType": "timestamp",
+          "nullable": true,
+          "default": null,
+          "constraints": "timestamp",
+          "primary": false,
+          "parent": "A-schema",
+          "file": "src/db/schema.ts",
+          "line": 1213,
+          "owner": "schema.ts"
+        },
+        {
+          "schema": "public",
+          "table": "quota_persona",
+          "name": "createdAt",
+          "type": "timestamp without time zone",
+          "declaredType": "timestamp",
+          "nullable": false,
+          "default": "now()",
+          "constraints": "timestamp DEFAULT now ( ) NOT NULL",
+          "primary": false,
+          "parent": "A-schema",
+          "file": "src/db/schema.ts",
+          "line": 1214,
+          "owner": "schema.ts"
+        },
+        {
+          "schema": "public",
           "table": "review_comment",
           "name": "id",
           "type": "text",
@@ -182445,6 +184321,11 @@
         {
           "schema": "public",
           "name": "quest_notice",
+          "kind": "BASE TABLE"
+        },
+        {
+          "schema": "public",
+          "name": "quota_persona",
           "kind": "BASE TABLE"
         },
         {
@@ -192545,6 +194426,142 @@
         },
         {
           "schema": "public",
+          "table": "quota_persona",
+          "name": "attoreId",
+          "type": "text",
+          "udt": "text",
+          "nullable": true,
+          "default": null,
+          "length": null,
+          "precision": null,
+          "scale": null,
+          "datetimePrecision": null,
+          "identity": "NO",
+          "generated": "NEVER",
+          "expression": null,
+          "collation": null
+        },
+        {
+          "schema": "public",
+          "table": "quota_persona",
+          "name": "createdAt",
+          "type": "timestamp without time zone",
+          "udt": "timestamp",
+          "nullable": false,
+          "default": "now()",
+          "length": null,
+          "precision": null,
+          "scale": null,
+          "datetimePrecision": 6,
+          "identity": "NO",
+          "generated": "NEVER",
+          "expression": null,
+          "collation": null
+        },
+        {
+          "schema": "public",
+          "table": "quota_persona",
+          "name": "id",
+          "type": "text",
+          "udt": "text",
+          "nullable": false,
+          "default": null,
+          "length": null,
+          "precision": null,
+          "scale": null,
+          "datetimePrecision": null,
+          "identity": "NO",
+          "generated": "NEVER",
+          "expression": null,
+          "collation": null
+        },
+        {
+          "schema": "public",
+          "table": "quota_persona",
+          "name": "motivo",
+          "type": "text",
+          "udt": "text",
+          "nullable": false,
+          "default": null,
+          "length": null,
+          "precision": null,
+          "scale": null,
+          "datetimePrecision": null,
+          "identity": "NO",
+          "generated": "NEVER",
+          "expression": null,
+          "collation": null
+        },
+        {
+          "schema": "public",
+          "table": "quota_persona",
+          "name": "scadeIl",
+          "type": "timestamp without time zone",
+          "udt": "timestamp",
+          "nullable": true,
+          "default": null,
+          "length": null,
+          "precision": null,
+          "scale": null,
+          "datetimePrecision": 6,
+          "identity": "NO",
+          "generated": "NEVER",
+          "expression": null,
+          "collation": null
+        },
+        {
+          "schema": "public",
+          "table": "quota_persona",
+          "name": "tipo",
+          "type": "text",
+          "udt": "text",
+          "nullable": false,
+          "default": null,
+          "length": null,
+          "precision": null,
+          "scale": null,
+          "datetimePrecision": null,
+          "identity": "NO",
+          "generated": "NEVER",
+          "expression": null,
+          "collation": null
+        },
+        {
+          "schema": "public",
+          "table": "quota_persona",
+          "name": "unita",
+          "type": "integer",
+          "udt": "int4",
+          "nullable": true,
+          "default": null,
+          "length": null,
+          "precision": 32,
+          "scale": 0,
+          "datetimePrecision": null,
+          "identity": "NO",
+          "generated": "NEVER",
+          "expression": null,
+          "collation": null
+        },
+        {
+          "schema": "public",
+          "table": "quota_persona",
+          "name": "userId",
+          "type": "text",
+          "udt": "text",
+          "nullable": false,
+          "default": null,
+          "length": null,
+          "precision": null,
+          "scale": null,
+          "datetimePrecision": null,
+          "identity": "NO",
+          "generated": "NEVER",
+          "expression": null,
+          "collation": null
+        },
+        {
+          "schema": "public",
           "table": "rate_limit_bucket",
           "name": "chiave",
           "type": "text",
@@ -201621,6 +203638,66 @@
         },
         {
           "schema": "public",
+          "table": "quota_persona",
+          "name": "quota_persona_createdAt_not_null",
+          "kind": "n",
+          "definition": "NOT NULL \"createdAt\"",
+          "validated": true,
+          "deferrable": false,
+          "deferred": false
+        },
+        {
+          "schema": "public",
+          "table": "quota_persona",
+          "name": "quota_persona_id_not_null",
+          "kind": "n",
+          "definition": "NOT NULL id",
+          "validated": true,
+          "deferrable": false,
+          "deferred": false
+        },
+        {
+          "schema": "public",
+          "table": "quota_persona",
+          "name": "quota_persona_motivo_not_null",
+          "kind": "n",
+          "definition": "NOT NULL motivo",
+          "validated": true,
+          "deferrable": false,
+          "deferred": false
+        },
+        {
+          "schema": "public",
+          "table": "quota_persona",
+          "name": "quota_persona_pkey",
+          "kind": "p",
+          "definition": "PRIMARY KEY (id)",
+          "validated": true,
+          "deferrable": false,
+          "deferred": false
+        },
+        {
+          "schema": "public",
+          "table": "quota_persona",
+          "name": "quota_persona_tipo_not_null",
+          "kind": "n",
+          "definition": "NOT NULL tipo",
+          "validated": true,
+          "deferrable": false,
+          "deferred": false
+        },
+        {
+          "schema": "public",
+          "table": "quota_persona",
+          "name": "quota_persona_userId_not_null",
+          "kind": "n",
+          "definition": "NOT NULL \"userId\"",
+          "validated": true,
+          "deferrable": false,
+          "deferred": false
+        },
+        {
+          "schema": "public",
           "table": "rate_limit_bucket",
           "name": "rate_limit_bucket_chiave_not_null",
           "kind": "n",
@@ -204652,6 +206729,22 @@
           "table": "quest_notice",
           "name": "quest_notice_unique",
           "definition": "CREATE UNIQUE INDEX quest_notice_unique ON public.quest_notice USING btree (\"userId\", key)",
+          "valid": true,
+          "ready": true
+        },
+        {
+          "schema": "public",
+          "table": "quota_persona",
+          "name": "quota_persona_pkey",
+          "definition": "CREATE UNIQUE INDEX quota_persona_pkey ON public.quota_persona USING btree (id)",
+          "valid": true,
+          "ready": true
+        },
+        {
+          "schema": "public",
+          "table": "quota_persona",
+          "name": "quota_persona_user_idx",
+          "definition": "CREATE INDEX quota_persona_user_idx ON public.quota_persona USING btree (\"userId\", \"createdAt\" DESC)",
           "valid": true,
           "ready": true
         },

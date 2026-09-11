@@ -64,6 +64,13 @@
       "when": 1789023202096,
       "tag": "0008_consumo_ai_giorno",
       "breakpoints": true
+    },
+    {
+      "idx": 9,
+      "version": "7",
+      "when": 1789023262096,
+      "tag": "0010_quota_persona",
+      "breakpoints": true
     }
   ]
 }
