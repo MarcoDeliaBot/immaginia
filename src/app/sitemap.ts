@@ -49,6 +49,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: `${SITE}/immaginia-vs-canva`, lastModified: now, changeFrequency: "monthly", priority: 0.8 },
     { url: `${SITE}/prezzi`, lastModified: now, changeFrequency: "monthly", priority: 0.9 },
     { url: `${SITE}/roadmap`, lastModified: now, changeFrequency: "weekly", priority: 0.5 },
+    { url: `${SITE}/onesta`, lastModified: now, changeFrequency: "monthly", priority: 0.5 },
     { url: `${SITE}/changelog`, lastModified: now, changeFrequency: "weekly", priority: 0.4 },
     // ── IL BLOG (29/7) ──
     // L indice E ogni articolo. L audit SEO LEGGE QUESTA LISTA: una pagina che

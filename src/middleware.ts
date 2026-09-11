@@ -81,10 +81,13 @@ const REDIRECT_PERCORSI = {
   }
 
   const parti = percorso.split("/").filter(Boolean);
-  if (parti.length === 2 && parti[1] === "roadmap" && isLandingLocale(parti[0])) {
+  // VOCE 294 (lettera 229): la pagina dell'onestà segue la roadmap — stesso
+  // rewrite, stesso cookie. Niente slug tradotti in questa tranche.
+  const PAGINE_PER_LINGUA = new Set(["roadmap", "onesta"]);
+  if (parti.length === 2 && PAGINE_PER_LINGUA.has(parti[1]) && isLandingLocale(parti[0])) {
     const locale = parti[0];
     const lingua = locale.split("_")[0];
-    const risposta = NextResponse.rewrite(new URL("/roadmap", request.nextUrl), {
+    const risposta = NextResponse.rewrite(new URL(`/${parti[1]}`, request.nextUrl), {
       request: { headers },
     });
     risposta.cookies.set("immaginia.lang", lingua, {
