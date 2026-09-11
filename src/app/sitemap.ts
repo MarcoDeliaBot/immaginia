@@ -7,9 +7,11 @@ import {
   getAllTemplates,
 } from "@/features/templates/catalog";
 import {
+  LANDING_LOCALES,
   LANDING_LOCALE_CODES,
   landingLanguageAlternates,
 } from "@/lib/landing-locales";
+import { PAGINE_LOCALIZZATE } from "@/lib/percorso-lingua";
 
 // Rigenerata ogni ora (ISR): così i template nuovi entrano nella sitemap.
 export const revalidate = 3600;
@@ -48,7 +50,23 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: `${SITE}/beta`, lastModified: now, changeFrequency: "monthly", priority: 0.6 },
     { url: `${SITE}/immaginia-vs-canva`, lastModified: now, changeFrequency: "monthly", priority: 0.8 },
     { url: `${SITE}/prezzi`, lastModified: now, changeFrequency: "monthly", priority: 0.9 },
-    { url: `${SITE}/roadmap`, lastModified: now, changeFrequency: "weekly", priority: 0.5 },
+    ...PAGINE_LOCALIZZATE.flatMap((slug) =>
+      LANDING_LOCALE_CODES.map((locale) => ({
+        url: `${SITE}/${locale}/${slug}`,
+        lastModified: now,
+        changeFrequency: (slug === "roadmap" ? "weekly" : "monthly") as "weekly" | "monthly",
+        priority: slug === "roadmap" ? 0.5 : 0.6,
+        alternates: {
+          languages: Object.fromEntries([
+            ...LANDING_LOCALE_CODES.map((code) => [
+              LANDING_LOCALES[code].language,
+              `${SITE}/${code}/${slug}`,
+            ]),
+            ["x-default", `${SITE}/en_us/${slug}`],
+          ]),
+        },
+      })),
+    ),
     { url: `${SITE}/changelog`, lastModified: now, changeFrequency: "weekly", priority: 0.4 },
     // ── IL BLOG (29/7) ──
     // L indice E ogni articolo. L audit SEO LEGGE QUESTA LISTA: una pagina che
@@ -70,9 +88,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     // controllata: una superficie intera fuori dai motori e fuori dal gate.
     { url: `${SITE}/rimuovi-sfondo`, lastModified: now, changeFrequency: "monthly", priority: 0.6 },
     { url: `${SITE}/genera-immagini`, lastModified: now, changeFrequency: "monthly", priority: 0.6 },
-    { url: `${SITE}/collage`, lastModified: now, changeFrequency: "monthly", priority: 0.6 },
-    { url: `${SITE}/diagrammi`, lastModified: now, changeFrequency: "monthly", priority: 0.6 },
-    { url: `${SITE}/sottotitoli`, lastModified: now, changeFrequency: "monthly", priority: 0.6 },
+    // collage, diagrammi, sottotitoli: 37 voci ciascuno col gruppo sopra (236)
     { url: `${SITE}/video`, lastModified: now, changeFrequency: "monthly", priority: 0.6 },
     { url: `${SITE}/converti-video-audio`, lastModified: now, changeFrequency: "monthly", priority: 0.6 },
     // La vetrina del collegamento AI (24/8): due lingue VERE (it/en), ognuna

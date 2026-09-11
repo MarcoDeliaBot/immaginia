@@ -17,7 +17,12 @@
 //      trovare la lingua promessa, non quella del browser (voce 40).
 // ─────────────────────────────────────────────────────────────────────────────
 
-import { isLandingLocale } from "@/lib/landing-locales";
+import {
+  DEFAULT_LANDING_LOCALE,
+  isLandingLocale,
+  LANDING_LOCALES,
+  LANDING_LOCALE_CODES,
+} from "@/lib/landing-locales";
 
 /** I vecchi percorsi tradotti della roadmap: 308 verso il locale giusto. */
 export const REDIRECT_PERCORSI: Record<string, string> = {
@@ -49,6 +54,30 @@ export const REDIRECT_PERCORSI: Record<string, string> = {
   "/路线图": "/zh_cn/roadmap",
 };
 
+/**
+ * Le pagine che si raggiungono in 37 lingue col loro percorso. Il middleware
+ * riscrive `/{locale}/{slug}` su `/{slug}` e semina il cookie della lingua.
+ */
+export const PAGINE_LOCALIZZATE = [
+  "roadmap",
+  "collage",
+  "diagrammi",
+  "sottotitoli",
+] as const;
+
+/**
+ * Gli hreflang di una pagina localizzata: 37 codici col trattino + x-default
+ * (stessa forma di `landingLanguageAlternates`, col percorso della pagina).
+ */
+export const alternativePerPagina = (slug: string): Record<string, string> =>
+  Object.fromEntries([
+    ...LANDING_LOCALE_CODES.map((code) => [
+      LANDING_LOCALES[code].language,
+      `/${code}/${slug}`,
+    ]),
+    ["x-default", `/${DEFAULT_LANDING_LOCALE}/${slug}`],
+  ]);
+
 /** Che cosa fare con una richiesta, deciso senza toccare Next. */
 export type DecisionePercorso =
   | { tipo: "redirect"; a: string }
@@ -63,10 +92,11 @@ export const decisionePercorso = (pathname: string): DecisionePercorso => {
   const redirect: string | undefined = REDIRECT_PERCORSI[pathname];
   if (redirect) return { tipo: "redirect", a: redirect };
 
-  // 2. `/{locale}/{pagina}` per le pagine localizzate: rewrite + cookie.
+  // 2. `/{locale}/{pagina}` per le pagine LOCALIZZATE (voce 183 tranche 2):
+  //    rewrite + cookie, stessa regola per ogni slug dell'elenco.
   if (
     parti.length === 2 &&
-    parti[1] === "roadmap" &&
+    PAGINE_LOCALIZZATE.includes(parti[1] as (typeof PAGINE_LOCALIZZATE)[number]) &&
     isLandingLocale(parti[0])
   ) {
     return { tipo: "rewrite", a: `/${parti[1]}`, lingua: parti[0].split("_")[0] };

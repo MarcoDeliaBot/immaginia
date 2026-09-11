@@ -13,6 +13,7 @@ import { Wordmark } from "@/components/brand/wordmark";
 import { cookies, headers } from "next/headers";
 import { PATHNAME_HEADER, htmlLangDaCookie } from "@/lib/request-locale";
 import { contenutiPerLingua, BOZZE_NON_VERIFICATE } from "./contenuti";
+import { alternativePerPagina } from "@/lib/percorso-lingua";
 import { CONSEGNE_PUBBLICHE } from "@/lib/lavori-pubblici.generato";
 
 // ⚠️ GLI HREFLANG VOGLIONO IL CODICE LINGUA, NON LA CHIAVE DEL LOCALE.
@@ -24,13 +25,9 @@ import { CONSEGNE_PUBBLICHE } from "@/lib/lavori-pubblici.generato";
 // il commit le avrebbe PEGGIORATE senza che nessuno se ne accorgesse, perche'
 // la prova contava quante erano e non come erano scritte.
 // Stessa forma della home (`landingLanguageAlternates`), col percorso roadmap.
-const ALTERNATE_ROADMAP = Object.fromEntries([
-  ...LANDING_LOCALE_CODES.map((code) => [
-    LANDING_LOCALES[code].language,
-    `/${code}/roadmap`,
-  ]),
-  ["x-default", `/${DEFAULT_LANDING_LOCALE}/roadmap`],
-]);
+// Dalla 236 la mappa vive in `percorso-lingua.ts` (una sola fonte, vale per
+// le pagine-strumento pure): uscita identica, provata là.
+const ALTERNATE_ROADMAP = alternativePerPagina("roadmap");
 
 const ROADMAP_VERSION = "2026.08.03-103";
 // ⚠️ Questa data era ferma al 27 luglio mentre la roadmap era al 29 (rel. 49).
