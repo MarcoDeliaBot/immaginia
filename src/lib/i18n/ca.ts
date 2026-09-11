@@ -539,6 +539,8 @@ export const ca: Record<TranslationKey, string> = {
   "ai.hub.desc": "Un toc, una espurna. La part avorrida la fem nosaltres.",
   "ai.hub.pick": "Tria una màgia: la part avorrida la fem nosaltres.",
   "ai.magicDesign.subtitle": "Un disseny sencer a partir d'una frase",
+  "ai.magicStart.subtitle": "Del full en blanc a una primera proposta en capes",
+  "ai.magicStart.placeholder": "P. ex. invitació d'aniversari nena de 5 anys",
   "ai.generate.subtitle": "A partir d'un text, en segons",
   "ai.write.title": "Escriu el text",
   "ai.write.subtitle": "Títols i textos per al teu disseny",

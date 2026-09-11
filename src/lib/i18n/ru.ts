@@ -536,6 +536,8 @@ export const ru: Record<TranslationKey, string> = {
   "ai.hub.desc": "Одно касание, одна искра. Скучную часть берём на себя.",
   "ai.hub.pick": "Выбери волшебство: скучную часть берём на себя.",
   "ai.magicDesign.subtitle": "Целый дизайн из одной фразы",
+  "ai.magicStart.subtitle": "От чистого листа к первому предложению из слоёв",
+  "ai.magicStart.placeholder": "Напр. приглашение на день рождения девочке 5 лет",
   "ai.generate.subtitle": "Из текстового запроса, за секунды",
   "ai.write.title": "Напиши текст",
   "ai.write.subtitle": "Заголовки и подписи для твоего дизайна",

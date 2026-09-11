@@ -539,6 +539,8 @@ export const pl: Record<TranslationKey, string> = {
   "ai.hub.desc": "Jedno dotknięcie, jedna iskra. Nudną część bierzemy na siebie.",
   "ai.hub.pick": "Wybierz magię: nudną część bierzemy na siebie.",
   "ai.magicDesign.subtitle": "Cały projekt z jednego zdania",
+  "ai.magicStart.subtitle": "Z pustej strony do pierwszej propozycji w warstwach",
+  "ai.magicStart.placeholder": "Np. zaproszenie urodzinowe dla 5-letniej dziewczynki",
   "ai.generate.subtitle": "Z opisu tekstowego, w kilka sekund",
   "ai.write.title": "Napisz tekst",
   "ai.write.subtitle": "Tytuły i podpisy do Twojego projektu",

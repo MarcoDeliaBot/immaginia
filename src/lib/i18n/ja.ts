@@ -1328,6 +1328,8 @@ export const ja: Record<TranslationKey, string> = {
   "ai.hub.desc": "ワンタップで、ひらめきをひとつ。面倒な部分はこちらで引き受けます。",
   "ai.hub.pick": "魔法を選んでください。退屈な部分はこちらが引き受けます。",
   "ai.magicDesign.subtitle": "一文からデザインをまるごと",
+  "ai.magicStart.subtitle": "白紙から最初のレイヤー案へ",
+  "ai.magicStart.placeholder": "例：5歳の女の子の誕生日招待状",
   "ai.generate.subtitle": "テキストから数秒で",
   "ai.write.title": "テキストを書く",
   "ai.write.subtitle": "デザインのタイトルとキャプション",

@@ -539,6 +539,8 @@ export const sv: Record<TranslationKey, string> = {
   "ai.hub.desc": "Ett tryck, en gnista. Vi tar hand om det tråkiga.",
   "ai.hub.pick": "Välj en magi: vi tar hand om det tråkiga.",
   "ai.magicDesign.subtitle": "En hel design från en enda mening",
+  "ai.magicStart.subtitle": "Från tom sida till ett första förslag i lager",
+  "ai.magicStart.placeholder": "T.ex. födelsedagsinbjudan för en 5-årig flicka",
   "ai.generate.subtitle": "Från en textprompt, på några sekunder",
   "ai.write.title": "Skriv texten",
   "ai.write.subtitle": "Rubriker och bildtexter för din design",

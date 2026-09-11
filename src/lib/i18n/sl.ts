@@ -539,6 +539,8 @@ export const sl: Record<TranslationKey, string> = {
   "ai.hub.desc": "En dotik, ena iskra. Dolgočasni del prevzamemo mi.",
   "ai.hub.pick": "Izberi čarovnijo: dolgočasni del prevzamemo mi.",
   "ai.magicDesign.subtitle": "Celotno oblikovanje iz enega stavka",
+  "ai.magicStart.subtitle": "Iz prazne strani do prvega predloga v plasteh",
+  "ai.magicStart.placeholder": "Npr. vabilo na rojstni dan za 5-letnico",
   "ai.generate.subtitle": "Iz besedilnega opisa, v nekaj sekundah",
   "ai.write.title": "Napiši besedilo",
   "ai.write.subtitle": "Naslovi in napisi za tvoje oblikovanje",

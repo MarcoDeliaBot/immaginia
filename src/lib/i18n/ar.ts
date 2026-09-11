@@ -1328,6 +1328,8 @@ export const ar: Record<TranslationKey, string> = {
   "ai.hub.desc": "لمسة واحدة، شرارة واحدة. الجزء الممل نتولّاه نحن.",
   "ai.hub.pick": "اختر سحرًا: نتولى نحن الجزء الممل.",
   "ai.magicDesign.subtitle": "تصميم كامل من جملة واحدة",
+  "ai.magicStart.subtitle": "من صفحة فارغة إلى أول مقترح بطبقات",
+  "ai.magicStart.placeholder": "مثال: دعوة عيد ميلاد لطفلة عمرها 5 سنوات",
   "ai.generate.subtitle": "من وصف نصي، في ثوانٍ",
   "ai.write.title": "اكتب النص",
   "ai.write.subtitle": "عناوين وتعليقات لتصميمك",

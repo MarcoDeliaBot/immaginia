@@ -539,6 +539,8 @@ export const lv: Record<TranslationKey, string> = {
   "ai.hub.desc": "Viens pieskāriens, viena dzirkstele. Garlaicīgo daļu paveicam mēs.",
   "ai.hub.pick": "Izvēlies maģiju: garlaicīgo daļu paveicam mēs.",
   "ai.magicDesign.subtitle": "Vesels dizains no viena teikuma",
+  "ai.magicStart.subtitle": "No tukšas lapas uz pirmo priekšlikumu slāņos",
+  "ai.magicStart.placeholder": "Piem., 5 gadus vecas meitenes dzimšanas dienas uzaicinājums",
   "ai.generate.subtitle": "No teksta uzvednes, dažu sekunžu laikā",
   "ai.write.title": "Uzrakstīt tekstu",
   "ai.write.subtitle": "Virsraksti un paraksti tavam dizainam",

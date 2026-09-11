@@ -539,6 +539,8 @@ export const eu: Record<TranslationKey, string> = {
   "ai.hub.desc": "Ukitu bat, txinparta bat. Alderdi aspergarria guk egiten dugu.",
   "ai.hub.pick": "Aukeratu magia bat: alderdi aspergarria guk egiten dugu.",
   "ai.magicDesign.subtitle": "Diseinu oso bat esaldi batetik",
+  "ai.magicStart.subtitle": "Orrialde hutsetik lehen maila-proposamenera",
+  "ai.magicStart.placeholder": "Adib. 5 urteko nes baten urtebetetze gonbitea",
   "ai.generate.subtitle": "Testu-eskaera batetik, segundotan",
   "ai.write.title": "Idatzi testua",
   "ai.write.subtitle": "Izenburuak eta epigrafeak zure diseinurako",
