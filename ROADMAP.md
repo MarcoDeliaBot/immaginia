@@ -1425,6 +1425,22 @@ tool-pages) passano dal rito in staging. **In attesa di Marco**: la 229
 (la pagina dell'onestà, PR #60) parte solo col suo sì sulle righe en/it —
 4 MAI e 2 ANCORA — nella tabella in cima alla PR.
 
+(14) Altre sei consegne di Gemello 1 fuse dal main ff3492c34, una alla volta
+coi cancelli: **208** (voce 140: la matrice export degli adesivi animati
+diventa dato di casa, la riga nel pannello Sticker dice dove si muove e dove
+resta fermo, JS editor un byte in meno), **210** (voce 155: le guide
+strutturali scendono sul foglio vero — 28 guide senza doppioni, snap alle
+colonne con Ctrl di esclusione, l'export le nasconde), **212** (voce 238
+CHIUSA: la smoke senza rete in due corse — quella degradata rossa come
+controllo che il controllo crediti morda — e il collaudo sul vivo con 20
+risultati Openverse veri; l'export «sentito» resta a Marco con ffprobe),
+**231** (voce 29b: i testi di un PSD importato tornano Textbox modificabili,
+23/23 con il controllo positivo su main puro), **230** (voce 35: a 250 XP il
+livello Creatore sblocca 3 modelli Pro, pill su due righe e invito senza
+guardia per chi ha sbloccato, e2e 17/0), **213** (voce 42 tranche 3: 29 cast
+as any tolti con tipi veri in 5 file, tetto 238→110, il metro morde —
+verificato con 4 cast fittizi). Unit completa verde su tutte.
+
 (13) Il giro 202-229 di Gemello 2 è rientrato e fuso una alla volta, coi
 cancelli per ciascuna: **220** (voce 298 CHIUSA: il pulsante «Segnala» sui
 messaggi con il freno condiviso e il ticket ad alta priorità, PR #52),
