@@ -29,7 +29,9 @@ export const ReportDialog = ({
 }: {
   open: boolean;
   onClose: () => void;
-  targetType: "profile" | "design";
+  // VOCE 298 (lettera 220): i messaggi ricevuti si segnalano con lo stesso
+  // dialogo, a una rotta loro passata da `invia`.
+  targetType: "profile" | "design" | "message";
   targetId: string;
   /**
    * Come spedire la segnalazione, quando non e' quella standard.

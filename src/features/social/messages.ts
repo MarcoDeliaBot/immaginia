@@ -47,6 +47,27 @@ export async function fetchThread(handle: string): Promise<ThreadView> {
   return res.json();
 }
 
+/**
+ * VOCE 298 (lettera 220): segnalare un messaggio RICEVUTO alla moderazione.
+ * Atterra nella stessa coda delle altre segnalazioni. `false` = non è andata:
+ * il dialogo mostra l'errore suo.
+ */
+export async function segnalaMessaggio(
+  id: string,
+  reason: string,
+  details: string,
+): Promise<boolean> {
+  const res = await fetch(
+    `/api/social/messages/${encodeURIComponent(id)}/segnala`,
+    {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ reason, ...(details ? { details } : {}) }),
+    },
+  );
+  return res.ok;
+}
+
 export async function sendMessageRequest(
   handle: string,
   text: string,

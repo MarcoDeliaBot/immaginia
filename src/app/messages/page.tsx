@@ -13,7 +13,7 @@ import { Suspense, useCallback, useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { toast } from "sonner";
-import { ArrowLeft, Loader2, Lock, Mail, Send, Sparkles } from "lucide-react";
+import { ArrowLeft, Flag, Loader2, Lock, Mail, Send, Sparkles } from "lucide-react";
 
 import { cn } from "@/lib/utils";
 import { useSondaggioVisibile } from "@/hooks/use-sondaggio-visibile";
@@ -26,7 +26,9 @@ import {
   fetchThreads,
   fetchThread,
   sendMessageRequest,
+  segnalaMessaggio,
 } from "@/features/social/messages";
+import { ReportDialog } from "@/features/social/report-dialog";
 import { enSocial } from "@/lib/i18n/en-social";
 import { enGallery } from "@/lib/i18n/en-gallery";
 import { registraDizionarioExtra } from "@/lib/i18n/extra";
@@ -52,6 +54,8 @@ function MessagesInner() {
   const [loadingThread, setLoadingThread] = useState(false);
   const [text, setText] = useState("");
   const [sending, setSending] = useState(false);
+  // VOCE 298 (lettera 220): l'id del messaggio ricevuto da segnalare, se c'è.
+  const [segnalaId, setSegnalaId] = useState<string | null>(null);
   const bottom = useRef<HTMLDivElement>(null);
   const seq = useRef(0);
 
@@ -289,14 +293,31 @@ function MessagesInner() {
                           key={m.id}
                           data-testid="msg-item"
                           data-mine={m.mine ? "1" : "0"}
-                          className={cn(
-                            "max-w-[75%] rounded-2xl px-3.5 py-2 text-nota leading-snug whitespace-pre-wrap break-words",
-                            m.mine
-                              ? "ml-auto grad-magia text-primary-foreground rounded-br-md"
-                              : "bg-muted text-foreground rounded-bl-md",
-                          )}
+                          className={cn("max-w-[75%]", m.mine && "ml-auto")}
                         >
-                          {m.text}
+                          <div
+                            className={cn(
+                              "rounded-2xl px-3.5 py-2 text-nota leading-snug whitespace-pre-wrap break-words",
+                              m.mine
+                                ? "grad-magia text-primary-foreground rounded-br-md"
+                                : "bg-muted text-foreground rounded-bl-md",
+                            )}
+                          >
+                            {m.text}
+                          </div>
+                          {/* VOCE 298 (lettera 220): «segnala» solo sui messaggi
+                              RICEVUTI — i propri non si segnalano da soli. */}
+                          {!m.mine && (
+                            <button
+                              type="button"
+                              data-testid="msg-segnala"
+                              onClick={() => setSegnalaId(m.id)}
+                              className="mt-0.5 inline-flex items-center gap-1 text-[11px] text-muted-foreground hover:text-red-600 transition"
+                            >
+                              <Flag className="size-3" />
+                              {t("social.safety.report")}
+                            </button>
+                          )}
                         </div>
                       ))
                     )}
@@ -337,6 +358,18 @@ function MessagesInner() {
           </div>
         )}
       </main>
+      {/* VOCE 298: il dialogo è uno, per tutto il thread — cambia solo l'id
+          del messaggio. `invia` torna res.ok: l'errore lo mostra il dialogo. */}
+      <ReportDialog
+        open={segnalaId !== null}
+        onClose={() => setSegnalaId(null)}
+        targetType="message"
+        targetId={segnalaId ?? ""}
+        invia={async (reason, details) => {
+          if (!segnalaId) return false;
+          return segnalaMessaggio(segnalaId, reason, details);
+        }}
+      />
     </div>
   );
 }
