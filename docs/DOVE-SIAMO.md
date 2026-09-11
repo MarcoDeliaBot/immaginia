@@ -27,7 +27,7 @@
 
 | Totale attivo | Non iniziate | Parziali | In lavorazione | Bloccate | Posso farle io | Condivise/esterne |
 |---:|---:|---:|---:|---:|---:|---:|
-| **116** | **31** | **64** | **2** | **19** | **78** | **38** |
+| **118** | **33** | **64** | **2** | **19** | **80** | **38** |
 
 ## Lista operativa completa, in ordine di priorità
 
@@ -149,9 +149,11 @@
 | **114** | 🔴 **NON INIZIATA** | 🤖 Io | **307** | **Il «?» della colonna di sinistra è graficamente diverso dalle altre icone — *richiesta di Marco il 10/9, effetto collaterale della P11 (l'aiuto spostato dal pulsante flottante al «?» di colonna)*** | L'icona deve uniformarsi alle altre della colonna: stesso tratto, stesso peso, stesso corpo. |
 | **115** | 🔴 **NON INIZIATA** | 🤖 Io | **308** | **Impostazioni sotto App, penultimo posto — *richiesta di Marco il 10/9*** | Riordino della colonna di sinistra: la voce Impostazioni scende sotto App, penultimo posto. Tocca l'ordine delle voci di menu e le prove che leggono quelle posizioni. Prove: smoke sull'ordine del menu. LETTERA-342… |
 | **116** | 🔴 **NON INIZIATA** | 🤖 Io | **309** | **Zoom a barra di scorrimento, stile Canva — *P12 del 9/9: «togliere la voce con il + e il - e sostituirli con una barra tipo Canva»*** | La barra orizzontale con maniglia trascinabile e percentuale accanto al posto del + e −; rotella, pizzico e doppio clic = 100% restano. Il numero era rimasto per errore alla 298 (moderazione): rettificato il 10/9. La… |
+| **117** | 🔴 **NON INIZIATA** | 🤖 Io | **310** | **Sottolineatura fantasma su «Casa» e etichetta pannello sbagliata — *segnalata da Marco il 7/9 con URL, verificata dal vivo dal Cervello 1 il 7/9*** | Due difetti in uno: col toggle Sottolineato OFF il testo «Casa» resta sottolineato (fantasma), e il pannello mostra «Pippo» invece di «Casa». |
+| **118** | 🔴 **NON INIZIATA** | 🤖 Io | **311** | **Francobollo dentellato deformato su resize non quadrato — *giudizio estetico di Marco del 2/9, alla riga «Due disegni bocciati» — mai avuto voce numerata*** | Il francobollo si deforma se il resize non è quadrato: proporzionalità vincolata al lato corto. Prove: e2e sui resize non quadrati, screenshot prima/dopo. LETTERA da emettere |
 
 <details>
-<summary><strong>Apri i dettagli completi delle 116 attività</strong></summary>
+<summary><strong>Apri i dettagli completi delle 118 attività</strong></summary>
 
 ### 1 · 132 · Modalità giorno/notte unica in tutto il sito — *chiesta da Marco il 13/8 dopo il collaudo di /roadmap*
 
@@ -1340,6 +1342,26 @@
 **Prossimo passo:** La barra orizzontale con maniglia trascinabile e percentuale accanto al posto del + e −; rotella, pizzico e doppio clic = 100% restano. Il numero era rimasto per errore alla 298 (moderazione): rettificato il 10/9. La…
 
 **Confine completo:** La barra orizzontale con maniglia trascinabile e percentuale accanto al posto del + e −; rotella, pizzico e doppio clic = 100% restano. Il numero era rimasto per errore alla 298 (moderazione): rettificato il 10/9. La LETTERA-203 è già scritta (docs/PROMPT-GEMELLO1-203-barra-zoom-canva.md) e aspettava solo il numero. Prove: smoke della barra, percentuale, maniglia, scorciatoie invariate.
+
+---
+
+### 117 · 310 · Sottolineatura fantasma su «Casa» e etichetta pannello sbagliata — *segnalata da Marco il 7/9 con URL, verificata dal vivo dal Cervello 1 il 7/9*
+
+**🔴 NON INIZIATA** · **🤖 Io**
+
+**Prossimo passo:** Due difetti in uno: col toggle Sottolineato OFF il testo «Casa» resta sottolineato (fantasma), e il pannello mostra «Pippo» invece di «Casa».
+
+**Confine completo:** Due difetti in uno: col toggle Sottolineato OFF il testo «Casa» resta sottolineato (fantasma), e il pannello mostra «Pippo» invece di «Casa». Non era mai entrata in nessun registro. Prove: smoke sul toggle e sull'etichetta. LETTERA da emettere
+
+---
+
+### 118 · 311 · Francobollo dentellato deformato su resize non quadrato — *giudizio estetico di Marco del 2/9, alla riga «Due disegni bocciati» — mai avuto voce numerata*
+
+**🔴 NON INIZIATA** · **🤖 Io**
+
+**Prossimo passo:** Il francobollo si deforma se il resize non è quadrato: proporzionalità vincolata al lato corto. Prove: e2e sui resize non quadrati, screenshot prima/dopo. LETTERA da emettere
+
+**Confine completo:** Il francobollo si deforma se il resize non è quadrato: proporzionalità vincolata al lato corto. Prove: e2e sui resize non quadrati, screenshot prima/dopo. LETTERA da emettere
 
 ---
 

@@ -4912,6 +4912,8 @@ const CODA_CANONICA = [
   { voce: 307, nome: "punto interrogativo diverso nella colonna di sinistra", stato: "Il punto interrogativo della colonna di sinistra è graficamente diverso dalle altre icone", pubblica: null },
   { voce: 308, nome: "impostazioni sotto app penultimo posto", stato: "Impostazioni deve stare sotto App, penultimo posto", pubblica: null },
   { voce: 309, nome: "zoom a barra di scorrimento stile canva", stato: "Zoom a barra di scorrimento, stile Canva", pubblica: null },
+  { voce: 310, nome: "sottolineatura fantasma su casa", stato: "Sottolineatura fantasma su «Casa» e etichetta pannello sbagliata", pubblica: null },
+  { voce: 311, nome: "francobollo deformato su resize", stato: "Francobollo dentellato deformato su resize non quadrato", pubblica: null },
 ];
 // ═══════════════════════════════════════════════════════════════════════════
 // L'ELENCO SI DERIVA DALLA TABELLA (3/8, voce 0a) — il gesto torna a essere UNO

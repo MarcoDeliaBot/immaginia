@@ -499,7 +499,7 @@
 ### 🔢 L'ORDINE DI PRIORITÀ (3/8, chiesto da Marco)
 
 > **Perché un ordine, e perché adesso.** La coda ha sempre detto *che cosa* c'è
-> da fare, mai *in che ordine*. Con **101 voci aperte**, «scegli tu» vuol
+> da fare, mai *in che ordine*. Con **103 voci aperte**, «scegli tu» vuol
 > dire che l'ordine lo decide l'ultima cosa letta. Qui sotto c'è l'ordine, col
 > criterio scritto accanto — **la tabella qui sotto resta il dettaglio**, questo
 > è l'indice.
@@ -947,6 +947,8 @@ blocco»), con la **release 103**.
 | **99** | 🔴 **307** — Il punto interrogativo della colonna di sinistra è graficamente diverso dalle altre icone *(richiesta di Marco il 10/9, dopo che la P11 spostò l'aiuto proprio lì)* | L'icona deve uniformarsi allo stile delle altre della colonna (tratto, peso, corpo): difetto di coerenza grafica nato dallo spostamento. LETTERA-341 |
 | **100** | 🔴 **308** — Impostazioni deve stare sotto App, penultimo posto *(richiesta di Marco il 10/9)* | Riordino della colonna di sinistra: la voce Impostazioni scende sotto App. Tocca l'ordine delle voci di menu e le prove che leggono quelle posizioni. Prove: smoke sull'ordine del menu. LETTERA-342 scritta e su main. |
 | **101** | 🔴 **309** — Zoom a barra di scorrimento, stile Canva *(P12 del 9/9; il numero era rimasto alla 298 per un rimando falso — rettifica scheda segnale 35)* | La barra orizzontale con maniglia trascinabile e percentuale al posto del + e −; rotella, pizzico e doppio clic = 100% restano. LETTERA-203 già scritta, aspettava il numero. |
+| **102** | 🔴 **310** — Sottolineatura fantasma su «Casa» e etichetta pannello sbagliata *(segnalata da Marco il 7/9 con URL, verificata dal vivo dal Cervello 1)* | Col toggle Sottolineato OFF il testo «Casa» resta sottolineato (sottolineatura fantasma), e il pannello mostra «Pippo» invece di «Casa». Non era nel registro: due difetti in uno. Prove: smoke sul toggle e sull'etichetta. LETTERA da emettere |
+| **103** | 🔴 **311** — Francobollo dentellato deformato su resize non quadrato *(giudizio estetico di Marco del 2/9, alla riga «Due disegni bocciati» — mai avuto voce numerata)* | Il francobollo si deforma se il resize non è quadrato: la cura è la proporzionalità vincolata. Prove: e2e sui resize non quadrati, screenshot prima/dopo. LETTERA da emettere |
 ### Miei — li posso fare da solo, non aspettano nessuno
 
 *(Il dettaglio di ogni voce. L'ordine in cui affrontarle è l'indice qui sopra.)*
@@ -1161,6 +1163,8 @@ release 75**, il 31/7. La sua sezione è più sotto.)*
 | 307 | **Il «?» della colonna di sinistra è graficamente diverso dalle altre icone** — *richiesta di Marco il 10/9, effetto collaterale della P11 (l'aiuto spostato dal pulsante flottante al «?» di colonna)* | L'icona deve uniformarsi alle altre della colonna: stesso tratto, stesso peso, stesso corpo. Misura al passo 0: screenshot delle icone a confronto, poi la cura. Prove: screenshot a due temi e smoke d'assenza del fuori-coro. LETTERA-341 |
 | 308 | **Impostazioni sotto App, penultimo posto** — *richiesta di Marco il 10/9* | Riordino della colonna di sinistra: la voce Impostazioni scende sotto App, penultimo posto. Tocca l'ordine delle voci di menu e le prove che leggono quelle posizioni. Prove: smoke sull'ordine del menu. LETTERA-342 scritta e su main. |
 | 309 | **Zoom a barra di scorrimento, stile Canva** — *P12 del 9/9: «togliere la voce con il + e il - e sostituirli con una barra tipo Canva»* | La barra orizzontale con maniglia trascinabile e percentuale accanto al posto del + e −; rotella, pizzico e doppio clic = 100% restano. Il numero era rimasto per errore alla 298 (moderazione): rettificato il 10/9. **La LETTERA-203 è già scritta** (docs/PROMPT-GEMELLO1-203-barra-zoom-canva.md) e aspettava solo il numero. Prove: smoke della barra, percentuale, maniglia, scorciatoie invariate. |
+| 310 | **Sottolineatura fantasma su «Casa» e etichetta pannello sbagliata** — *segnalata da Marco il 7/9 con URL, verificata dal vivo dal Cervello 1 il 7/9* | Due difetti in uno: col toggle Sottolineato OFF il testo «Casa» resta sottolineato (fantasma), e il pannello mostra «Pippo» invece di «Casa». Non era mai entrata in nessun registro. Prove: smoke sul toggle e sull'etichetta. LETTERA da emettere |
+| 311 | **Francobollo dentellato deformato su resize non quadrato** — *giudizio estetico di Marco del 2/9, alla riga «Due disegni bocciati» — mai avuto voce numerata* | Il francobollo si deforma se il resize non è quadrato: proporzionalità vincolata al lato corto. Prove: e2e sui resize non quadrati, screenshot prima/dopo. LETTERA da emettere |
 ### Non miei — aspettano qualcosa che non ho
 
 > **Questa è l'unica tabella operativa delle azioni di Marco e degli esterni.**
