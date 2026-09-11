@@ -1,6 +1,7 @@
 import { sql } from "drizzle-orm";
 
 import { db } from "@/db/drizzle";
+import { schemaGovernato } from "@/db/schema-governato";
 
 let supportReady = false;
 let supportPending: Promise<void> | null = null;
@@ -24,6 +25,9 @@ let oauthPending: Promise<void> | null = null;
 // non dipende da un clic manuale su /admin/migrate.
 export const ensureSupportTables = async (): Promise<void> => {
   if (supportReady) return;
+  // VOCE 194 T2: database governato → nessun DDL. Se una tabella manca,
+  // l'errore vero della query arriva al chiamante, non una creazione silenziosa.
+  if (await schemaGovernato()) { supportReady = true; return; }
   if (supportPending) return supportPending;
   supportPending = (async () => {
     await db.execute(sql`
@@ -135,6 +139,8 @@ export const ensureSupportTables = async (): Promise<void> => {
 let shortLinkPronto = false;
 export const ensureShortLinkTables = async (): Promise<void> => {
   if (shortLinkPronto) return;
+  // VOCE 194 T2: database governato → nessun DDL.
+  if (await schemaGovernato()) { shortLinkPronto = true; return; }
   await db.execute(sql`
     CREATE TABLE IF NOT EXISTS "short_link" (
       "code" text PRIMARY KEY,
@@ -153,6 +159,9 @@ export const ensureShortLinkTables = async (): Promise<void> => {
 
 export const ensureCollaborationTables = async (): Promise<void> => {
   if (collaborationReady) return;
+  // VOCE 194 T2: database governato → nessun DDL. Se una tabella manca,
+  // l'errore vero della query arriva al chiamante, non una creazione silenziosa.
+  if (await schemaGovernato()) { collaborationReady = true; return; }
   if (collaborationPending) return collaborationPending;
   collaborationPending = (async () => {
     await db.execute(sql`
@@ -229,6 +238,9 @@ export const ensureCollaborationTables = async (): Promise<void> => {
 
 export const ensureSocialSafetyTables = async (): Promise<void> => {
   if (socialSafetyReady) return;
+  // VOCE 194 T2: database governato → nessun DDL. Se una tabella manca,
+  // l'errore vero della query arriva al chiamante, non una creazione silenziosa.
+  if (await schemaGovernato()) { socialSafetyReady = true; return; }
   if (socialSafetyPending) return socialSafetyPending;
   socialSafetyPending = (async () => {
     await db.execute(sql`
@@ -268,6 +280,9 @@ export const ensureSocialSafetyTables = async (): Promise<void> => {
 // `user_safety` viene creata dal bootstrap del social; qui non si duplica.
 export const ensureContattiTables = async (): Promise<void> => {
   if (contattiReady) return;
+  // VOCE 194 T2: database governato → nessun DDL. Se una tabella manca,
+  // l'errore vero della query arriva al chiamante, non una creazione silenziosa.
+  if (await schemaGovernato()) { contattiReady = true; return; }
   if (contattiPending) return contattiPending;
   contattiPending = (async () => {
     await db.execute(sql`
@@ -329,6 +344,9 @@ export const ensureContattiTables = async (): Promise<void> => {
 
 export const ensureMcpTables = async (): Promise<void> => {
   if (mcpReady) return;
+  // VOCE 194 T2: database governato → nessun DDL. Se una tabella manca,
+  // l'errore vero della query arriva al chiamante, non una creazione silenziosa.
+  if (await schemaGovernato()) { mcpReady = true; return; }
   if (mcpPending) return mcpPending;
   mcpPending = (async () => {
     await db.execute(sql`
@@ -372,6 +390,9 @@ export const ensureMcpTables = async (): Promise<void> => {
  */
 export const ensureOauthTables = async (): Promise<void> => {
   if (oauthReady) return;
+  // VOCE 194 T2: database governato → nessun DDL. Se una tabella manca,
+  // l'errore vero della query arriva al chiamante, non una creazione silenziosa.
+  if (await schemaGovernato()) { oauthReady = true; return; }
   if (oauthPending) return oauthPending;
   oauthPending = (async () => {
     await db.execute(sql`
@@ -422,6 +443,9 @@ export const ensureOauthTables = async (): Promise<void> => {
 
 export const ensureProductAnalyticsTables = async (): Promise<void> => {
   if (productAnalyticsReady) return;
+  // VOCE 194 T2: database governato → nessun DDL. Se una tabella manca,
+  // l'errore vero della query arriva al chiamante, non una creazione silenziosa.
+  if (await schemaGovernato()) { productAnalyticsReady = true; return; }
   if (productAnalyticsPending) return productAnalyticsPending;
   productAnalyticsPending = (async () => {
     await db.execute(sql`
@@ -454,6 +478,9 @@ export const ensureProductAnalyticsTables = async (): Promise<void> => {
  */
 export const ensureFeedTables = async (): Promise<void> => {
   if (feedReady) return;
+  // VOCE 194 T2: database governato → nessun DDL. Se una tabella manca,
+  // l'errore vero della query arriva al chiamante, non una creazione silenziosa.
+  if (await schemaGovernato()) { feedReady = true; return; }
   if (feedPending) return feedPending;
   feedPending = (async () => {
     await db.execute(sql`
