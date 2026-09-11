@@ -3223,4 +3223,6 @@ export const sq: Record<TranslationKey, string> = {
   "musica.indietro10": "Prapa 10 sekonda",
   "musica.avanti10": "Përpara 10 sekonda",
   "musica.progresso": "Pozicioni në këngë",
+  "account.planProBetaStorica": "Pro · premtimi i betës",
+  "account.proBetaStoricaDesc": "Ishit me ne gjatë betës: Pro mbetet i juaji, pa skadencë dhe pa kartë.",
 };

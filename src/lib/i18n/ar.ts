@@ -3233,4 +3233,6 @@ export const ar: Record<TranslationKey, string> = {
   "musica.indietro10": "ارجع 10 ثوانٍ",
   "musica.avanti10": "تقدّم 10 ثوانٍ",
   "musica.progresso": "الموضع في المقطوعة",
+  "account.planProBetaStorica": "Pro · وعد البيتا",
+  "account.proBetaStoricaDesc": "كنت معنا خلال فترة البيتا: يبقى Pro لك، دون انتهاء ودون بطاقة.",
 };

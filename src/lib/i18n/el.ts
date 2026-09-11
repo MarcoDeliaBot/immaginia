@@ -3226,4 +3226,6 @@ export const el: Record<TranslationKey, string> = {
   "musica.indietro10": "Πίσω 10 δευτερόλεπτα",
   "musica.avanti10": "Μπρος 10 δευτερόλεπτα",
   "musica.progresso": "Θέση στο κομμάτι",
+  "account.planProBetaStorica": "Pro · η υπόσχεση της beta",
+  "account.proBetaStoricaDesc": "Ήσασταν μαζί μας κατά τη beta: το Pro παραμένει δικό σας — χωρίς λήξη και χωρίς κάρτα.",
 };

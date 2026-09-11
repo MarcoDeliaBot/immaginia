@@ -3233,4 +3233,6 @@ export const ja: Record<TranslationKey, string> = {
   "musica.indietro10": "10秒戻る",
   "musica.avanti10": "10秒進む",
   "musica.progresso": "曲内の位置",
+  "account.planProBetaStorica": "Pro · ベータの約束",
+  "account.proBetaStoricaDesc": "ベータ期間からご一緒いただいた方へ：Proは期限もカードもなく、あなたのものです。",
 };

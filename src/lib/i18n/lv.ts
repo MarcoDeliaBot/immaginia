@@ -3226,4 +3226,6 @@ export const lv: Record<TranslationKey, string> = {
   "musica.indietro10": "Atpakaļ 10 sekundes",
   "musica.avanti10": "Uz priekšu 10 sekundes",
   "musica.progresso": "Pozīcija dziesmā",
+  "account.planProBetaStorica": "Pro · bētas solījums",
+  "account.proBetaStoricaDesc": "Bētas laikā bijāt mūsu pusē: Pro paliek jūsu — bez termiņa un bez kartes.",
 };

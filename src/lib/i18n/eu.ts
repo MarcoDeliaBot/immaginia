@@ -3226,4 +3226,6 @@ export const eu: Record<TranslationKey, string> = {
   "musica.indietro10": "Atzera 10 segundo",
   "musica.avanti10": "Aurrera 10 segundo",
   "musica.progresso": "Abestiako posizioa",
+  "account.planProBetaStorica": "Pro · betaren promesa",
+  "account.proBetaStoricaDesc": "Beta garaian gurekin izan zinen: Pro zurea izaten jarraitzen du, epaiketarik eta kartarik gabe.",
 };

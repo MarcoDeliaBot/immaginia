@@ -3226,4 +3226,6 @@ export const mt: Record<TranslationKey, string> = {
   "musica.indietro10": "Lura 10 sekondi",
   "musica.avanti10": "Quddiem 10 sekondi",
   "musica.progresso": "Pożizzjon fis-silt",
+  "account.planProBetaStorica": "Pro · il-wegħda tal-beta",
+  "account.proBetaStoricaDesc": "Kunt tarina matul il-beta: il-Pro jibqa' tiegħek, bla skadenza u bla karta.",
 };

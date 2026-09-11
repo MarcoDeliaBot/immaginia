@@ -3226,4 +3226,6 @@ export const sk: Record<TranslationKey, string> = {
   "musica.indietro10": "Späť o 10 sekúnd",
   "musica.avanti10": "Vpred o 10 sekúnd",
   "musica.progresso": "Pozícia v skladbe",
+  "account.planProBetaStorica": "Pro · sľub bety",
+  "account.proBetaStoricaDesc": "Boli ste s nami počas bety: Pro zostáva váš — bez vypršania a bez karty.",
 };

@@ -3226,4 +3226,6 @@ export const hu: Record<TranslationKey, string> = {
   "musica.indietro10": "Vissza 10 másodpercet",
   "musica.avanti10": "Előre 10 másodpercet",
   "musica.progresso": "Pozíció a számban",
+  "account.planProBetaStorica": "Pro · a béta ígérete",
+  "account.proBetaStoricaDesc": "Velünk voltál a béta alatt: a Pro a tiéd marad — lejárat nélkül, kártya nélkül.",
 };

@@ -3233,4 +3233,6 @@ export const zh: Record<TranslationKey, string> = {
   "musica.indietro10": "后退10秒",
   "musica.avanti10": "前进10秒",
   "musica.progresso": "曲目中的位置",
+  "account.planProBetaStorica": "Pro · 测试期承诺",
+  "account.proBetaStoricaDesc": "你在测试期就和我们在一起：Pro 永远是你的，没有期限，也不需要银行卡。",
 };

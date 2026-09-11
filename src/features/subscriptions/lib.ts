@@ -1,3 +1,5 @@
+import type { FontePiano, PianoRisolto } from "@/features/subscriptions/piani";
+
 // ── NIENTE `@/db/schema` QUI DENTRO (30/7) ──
 // Questo file lo legge anche il browser: lo importa `use-paywall` e, da oggi,
 // l'avviso del pagamento in ritardo. Bastava una riga — `import { subscriptions }
@@ -135,3 +137,40 @@ export const permessiAbbonamento = (stato: StatoAbbonamento) => ({
   /** Può creare progetti nuovi e usare l'AI del Pro. */
   puoCreare: stato === "attivo",
 });
+
+/**
+ * I permessi di `/api/subscriptions/current`: prima il PAGAMENTO, poi il
+ * RISOLUTORE (voce 92, tranche 2).
+ *
+ * ── PERCHÉ ESISTE, E PERCHÉ NON BASTAVA `permessiAbbonamento` ──
+ * La rotta leggeva SOLO la riga `subscription`: a beta chiusa rispondeva
+ * «scaduto» a chi era entrato durante la beta, e il client — 17 superfici che
+ * bevono da qui — chiudeva AI, template Pro ed editor, mentre `/account`
+ * scriveva «Piano Gratis». Il server lo sapeva (`risolviPiano` conserva il Pro
+ * alla coorte betaStorico dal 16/8); il client no. La promessa era nel server,
+ * non nel browser.
+ *
+ * ── L'ORDINE DEI RAMI È LA DECISIONE ──
+ *  · `attivo` — ha pagato, e la fonte è Stripe: non serve il risolutore.
+ *  · stato non attivo ma piano non gratis — una ragione DUREVOLE mantiene le
+ *    funzioni aperte: beta storica, ma anche assegnato (D1: UNA regola per
+ *    ogni fonte non gratis — un secondo risolutore per `/current` ricreerebbe
+ *    i due conti divergenti che `abbonamento.ts` esiste per uccidere).
+ *  · altrimenti — nessuna ragione: vale lo stato del pagamento, e la fonte è
+ *    «nessuna».
+ *
+ * La `fonte` esce nell'API perché la scheda del piano su /account ne ha
+ * bisogno per NON mandare un beta storico sul portale Stripe che non ha.
+ */
+export const permessiCorrenti = (
+  stato: StatoAbbonamento,
+  risolto: Pick<PianoRisolto, "piano" | "fonte">,
+): ReturnType<typeof permessiAbbonamento> & { fonte: FontePiano } => {
+  if (stato === "attivo") {
+    return { ...permessiAbbonamento("attivo"), fonte: "stripe" };
+  }
+  if (risolto.piano !== "gratis") {
+    return { ...permessiAbbonamento("attivo"), fonte: risolto.fonte };
+  }
+  return { ...permessiAbbonamento(stato), fonte: "nessuna" };
+};

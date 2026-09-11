@@ -3226,4 +3226,6 @@ export const ga: Record<TranslationKey, string> = {
   "musica.indietro10": "Ar ais 10 soicind",
   "musica.avanti10": "Chun cinn 10 soicind",
   "musica.progresso": "Ionad sa fhuaimrian",
+  "account.planProBetaStorica": "Pro · gealltanas na béite",
+  "account.proBetaStoricaDesc": "Bhí tú linn le linn na béite: fanann an Pro leat, gan éag agus gan chárta.",
 };

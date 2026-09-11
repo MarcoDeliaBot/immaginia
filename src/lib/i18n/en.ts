@@ -538,4 +538,6 @@ export const en = {
   "musica.indietro10": "Back 10 seconds",
   "musica.avanti10": "Forward 10 seconds",
   "musica.progresso": "Position in the track",
+  "account.planProBetaStorica": "Pro · beta promise",
+  "account.proBetaStoricaDesc": "You were with us during the beta: Pro stays yours, with no expiry and no card.",
 } as const;

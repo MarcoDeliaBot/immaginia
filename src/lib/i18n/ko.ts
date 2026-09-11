@@ -3233,4 +3233,6 @@ export const ko: Record<TranslationKey, string> = {
   "musica.indietro10": "10초 뒤로",
   "musica.avanti10": "10초 앞으로",
   "musica.progresso": "곡 내 위치",
+  "account.planProBetaStorica": "Pro · 베타 약속",
+  "account.proBetaStoricaDesc": "베타 기간에 함께해 주셨습니다: Pro는 만료도 카드도 없이 계속 회원님의 것입니다.",
 };

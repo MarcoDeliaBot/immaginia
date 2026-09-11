@@ -3226,4 +3226,6 @@ export const fi: Record<TranslationKey, string> = {
   "musica.indietro10": "Takaisin 10 sekuntia",
   "musica.avanti10": "Eteenpäin 10 sekuntia",
   "musica.progresso": "Sijainti kappaleessa",
+  "account.planProBetaStorica": "Pro · betalupaus",
+  "account.proBetaStoricaDesc": "Olit mukana betan aikana: Pro pysyy sinun — ilman vanhenemista ja ilman korttia.",
 };
