@@ -3222,5 +3222,9 @@ export const de: Record<TranslationKey, string> = {
   "video.voce.quota": "Dein KI-Kontingent des Monats ist aufgebraucht.",
   "video.voce.audioGrande": "Die generierte Stimme übersteigt die maximale Größe.",
   "video.voce.fallita": "Stimmengenerierung fehlgeschlagen — nochmal versuchen.",
-  "video.voce.voice": "Stimme"
+  "video.voce.voice": "Stimme",
+  "templates.premio.bloccato": "Freischaltet sich auf Stufe {livello}",
+  "templates.premio.sbloccato": "Geschenk deiner Stufe: gehört dir",
+  "quest.premio.prossimo": "Auf Stufe {livello} schaltest du {n} Pro-Vorlagen frei",
+  "quest.premio.tuo": "Du hast {n} Pro-Vorlagen freigeschaltet",
 };

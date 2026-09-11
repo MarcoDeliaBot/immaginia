@@ -3222,5 +3222,9 @@ export const es: Record<TranslationKey, string> = {
   "video.voce.quota": "Has agotado la cuota de IA del mes.",
   "video.voce.audioGrande": "La voz generada supera el tamaño máximo.",
   "video.voce.fallita": "No se pudo generar la voz — inténtalo de nuevo.",
-  "video.voce.voice": "Voz"
+  "video.voce.voice": "Voz",
+  "templates.premio.bloccato": "Se desbloquea en el nivel {livello}",
+  "templates.premio.sbloccato": "Premio de tu nivel: es tuyo",
+  "quest.premio.prossimo": "En el nivel {livello} desbloqueas {n} plantillas Pro",
+  "quest.premio.tuo": "Has desbloqueado {n} plantillas Pro",
 };

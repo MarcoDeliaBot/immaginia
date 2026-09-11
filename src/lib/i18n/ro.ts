@@ -3222,5 +3222,9 @@ export const ro: Record<TranslationKey, string> = {
   "video.voce.quota": "Ai epuizat cota AI a lunii.",
   "video.voce.audioGrande": "Vocea generată depășește dimensiunea maximă.",
   "video.voce.fallita": "Generarea vocii a eșuat — încearcă din nou.",
-  "video.voce.voice": "Voce"
+  "video.voce.voice": "Voce",
+  "templates.premio.bloccato": "Se deblochează la nivelul {livello}",
+  "templates.premio.sbloccato": "Premiul nivelului tău: e al tău",
+  "quest.premio.prossimo": "La nivelul {livello} deblochezi {n} șabloane Pro",
+  "quest.premio.tuo": "Ai deblocat {n} șabloane Pro",
 };

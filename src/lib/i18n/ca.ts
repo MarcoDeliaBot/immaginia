@@ -3222,5 +3222,9 @@ export const ca: Record<TranslationKey, string> = {
   "video.voce.quota": "Has esgotat la quota d'IA del mes.",
   "video.voce.audioGrande": "La veu generada supera la mida màxima.",
   "video.voce.fallita": "No s'ha pogut generar la veu — torna-ho a provar.",
-  "video.voce.voice": "Veu"
+  "video.voce.voice": "Veu",
+  "templates.premio.bloccato": "Es desbloqueja al nivell {livello}",
+  "templates.premio.sbloccato": "Premi del teu nivell: és teu",
+  "quest.premio.prossimo": "Al nivell {livello} desbloqueges {n} plantilles Pro",
+  "quest.premio.tuo": "Has desbloquejat {n} plantilles Pro",
 };

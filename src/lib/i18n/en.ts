@@ -535,4 +535,8 @@ export const en = {
   "navbar.openPptx.partial": "Imported {n} slides; {s} unsupported elements skipped",
   "navbar.openPptx.error": "This PowerPoint file can't be read",
   "account.pianoAssegnato": "Your plan was assigned by Immaginia: there's no invoice to see. To change it, write to Support.",
+  "templates.premio.bloccato": "Unlocks at level {livello}",
+  "templates.premio.sbloccato": "Your level reward: it's yours",
+  "quest.premio.prossimo": "At level {livello} you unlock {n} Pro templates",
+  "quest.premio.tuo": "You unlocked {n} Pro templates",
 } as const;

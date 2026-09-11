@@ -3219,5 +3219,9 @@ export const fr: Record<TranslationKey, string> = {
   "video.voce.quota": "Vous avez épuisé le quota IA du mois.",
   "video.voce.audioGrande": "La voix générée dépasse la taille maximale.",
   "video.voce.fallita": "Échec de la génération de la voix — réessayez.",
-  "video.voce.voice": "Voix"
+  "video.voce.voice": "Voix",
+  "templates.premio.bloccato": "Se débloque au niveau {livello}",
+  "templates.premio.sbloccato": "Cadeau de ton niveau : c'est à toi",
+  "quest.premio.prossimo": "Au niveau {livello}, tu débloques {n} modèles Pro",
+  "quest.premio.tuo": "Tu as débloqué {n} modèles Pro",
 };

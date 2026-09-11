@@ -3222,5 +3222,9 @@ export const hu: Record<TranslationKey, string> = {
   "video.voce.quota": "A havi AI-keret elfogyott.",
   "video.voce.audioGrande": "A generált hang meghaladja a maximális méretet.",
   "video.voce.fallita": "A hang generálása sikertelen — próbáld újra.",
-  "video.voce.voice": "Hang"
+  "video.voce.voice": "Hang",
+  "templates.premio.bloccato": "{livello} szinten nyílik meg",
+  "templates.premio.sbloccato": "Szinted ajándéka: a tiéd",
+  "quest.premio.prossimo": "{livello} szinten {n} Pro sablont oldasz fel",
+  "quest.premio.tuo": "{n} Pro sablont feloldottál",
 };

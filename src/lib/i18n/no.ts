@@ -3222,5 +3222,9 @@ export const no: Record<TranslationKey, string> = {
   "video.voce.quota": "Månedens AI-kvote er brukt opp.",
   "video.voce.audioGrande": "Den genererte stemmen overstiger maksimal størrelse.",
   "video.voce.fallita": "Stemmegenerering mislyktes — prøv igjen.",
-  "video.voce.voice": "Stemme"
+  "video.voce.voice": "Stemme",
+  "templates.premio.bloccato": "Låses opp på nivå {livello}",
+  "templates.premio.sbloccato": "Gaven fra nivået ditt: den er din",
+  "quest.premio.prossimo": "På nivå {livello} låser du opp {n} Pro-maler",
+  "quest.premio.tuo": "Du har låst opp {n} Pro-maler",
 };

@@ -3222,5 +3222,9 @@ export const da: Record<TranslationKey, string> = {
   "video.voce.quota": "Du har brugt månedens AI-kvota.",
   "video.voce.audioGrande": "Den genererede stemme overstiger den maksimale størrelse.",
   "video.voce.fallita": "Stemmegenerering mislykkedes — prøv igen.",
-  "video.voce.voice": "Stemme"
+  "video.voce.voice": "Stemme",
+  "templates.premio.bloccato": "Låses op på niveau {livello}",
+  "templates.premio.sbloccato": "Dit niveaus gave: den er din",
+  "quest.premio.prossimo": "På niveau {livello} låser du {n} Pro-skabeloner op",
+  "quest.premio.tuo": "Du har låst {n} Pro-skabeloner op",
 };

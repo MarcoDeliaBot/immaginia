@@ -3229,5 +3229,9 @@ export const ko: Record<TranslationKey, string> = {
   "video.voce.quota": "이번 달 AI 할당량을 모두 사용했습니다.",
   "video.voce.audioGrande": "생성된 음성이 최대 크기를 초과합니다.",
   "video.voce.fallita": "음성 생성에 실패했습니다. 다시 시도해 주세요.",
-  "video.voce.voice": "음성"
+  "video.voce.voice": "음성",
+  "templates.premio.bloccato": "{livello} 레벨에서 잠금 해제",
+  "templates.premio.sbloccato": "당신 레벨의 선물: 이미 당신 것",
+  "quest.premio.prossimo": "{livello} 레벨에서 Pro 템플릿 {n}개를 해제합니다",
+  "quest.premio.tuo": "Pro 템플릿 {n}개를 해제했습니다",
 };

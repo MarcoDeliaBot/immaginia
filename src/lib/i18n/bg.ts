@@ -3222,5 +3222,9 @@ export const bg: Record<TranslationKey, string> = {
   "video.voce.quota": "Изчерпа квотата за ИИ за месеца.",
   "video.voce.audioGrande": "Генерираният глас надхвърля максималния размер.",
   "video.voce.fallita": "Не успя да се генерира глас — опитайте отново.",
-  "video.voce.voice": "Глас"
+  "video.voce.voice": "Глас",
+  "templates.premio.bloccato": "Отключва се на ниво {livello}",
+  "templates.premio.sbloccato": "Подарък от твоето ниво: твое е",
+  "quest.premio.prossimo": "На ниво {livello} отключваш {n} Pro шаблона",
+  "quest.premio.tuo": "Отключи {n} Pro шаблона",
 };

@@ -3222,5 +3222,9 @@ export const nl: Record<TranslationKey, string> = {
   "video.voce.quota": "Je maandelijkse AI-quota is opgebruikt.",
   "video.voce.audioGrande": "De gegenereerde stem overschrijdt de maximale grootte.",
   "video.voce.fallita": "Stem genereren mislukt — probeer opnieuw.",
-  "video.voce.voice": "Stem"
+  "video.voce.voice": "Stem",
+  "templates.premio.bloccato": "Ontgrendelt op niveau {livello}",
+  "templates.premio.sbloccato": "Geschenk van je niveau: het is van jou",
+  "quest.premio.prossimo": "Op niveau {livello} ontgrendel je {n} Pro-sjablonen",
+  "quest.premio.tuo": "Je hebt {n} Pro-sjablonen ontgrendeld",
 };

@@ -3222,5 +3222,9 @@ export const hr: Record<TranslationKey, string> = {
   "video.voce.quota": "Iscrpio si mjesečnu kvotu za AI.",
   "video.voce.audioGrande": "Generirani glas prelazi maksimalnu veličinu.",
   "video.voce.fallita": "Generiranje glasa nije uspjelo — pokušaj ponovno.",
-  "video.voce.voice": "Glas"
+  "video.voce.voice": "Glas",
+  "templates.premio.bloccato": "Otključava se na razini {livello}",
+  "templates.premio.sbloccato": "Dar tvoje razine: tvoje je",
+  "quest.premio.prossimo": "Na razini {livello} otključavaš {n} Pro predložaka",
+  "quest.premio.tuo": "Otključao si {n} Pro predložaka",
 };

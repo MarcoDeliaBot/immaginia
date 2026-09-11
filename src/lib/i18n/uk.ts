@@ -3222,5 +3222,9 @@ export const uk: Record<TranslationKey, string> = {
   "video.voce.quota": "Вичерпано місячну квоту ШІ.",
   "video.voce.audioGrande": "Створений голос перевищує максимальний розмір.",
   "video.voce.fallita": "Не вдалося створити голос — спробуйте ще раз.",
-  "video.voce.voice": "Голос"
+  "video.voce.voice": "Голос",
+  "templates.premio.bloccato": "Відкривається на рівні {livello}",
+  "templates.premio.sbloccato": "Подарунок твого рівня: вже твій",
+  "quest.premio.prossimo": "На рівні {livello} відкриєш {n} Pro-шаблонів",
+  "quest.premio.tuo": "Ти відкрив {n} Pro-шаблонів",
 };

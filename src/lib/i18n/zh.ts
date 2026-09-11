@@ -3229,5 +3229,9 @@ export const zh: Record<TranslationKey, string> = {
   "video.voce.quota": "本月 AI 配额已用完。",
   "video.voce.audioGrande": "生成的语音超过大小上限。",
   "video.voce.fallita": "语音生成失败——请重试。",
-  "video.voce.voice": "语音"
+  "video.voce.voice": "语音",
+  "templates.premio.bloccato": "达到{livello}级即解锁",
+  "templates.premio.sbloccato": "你等级的奖励：已是你的",
+  "quest.premio.prossimo": "达到{livello}级时解锁 {n} 个 Pro 模板",
+  "quest.premio.tuo": "已解锁 {n} 个 Pro 模板",
 };

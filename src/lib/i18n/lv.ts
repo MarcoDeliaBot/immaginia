@@ -3222,5 +3222,9 @@ export const lv: Record<TranslationKey, string> = {
   "video.voce.quota": "Šī mēneša AI kvota ir izlietota.",
   "video.voce.audioGrande": "Ģenerētā balss pārsniedz maksimālo izmēru.",
   "video.voce.fallita": "Balsis izveide neizdevās — mēģini vēlreiz.",
-  "video.voce.voice": "Balss"
+  "video.voce.voice": "Balss",
+  "templates.premio.bloccato": "Atveras līmenī {livello}",
+  "templates.premio.sbloccato": "Tava līmeņa dāvana: tava",
+  "quest.premio.prossimo": "Līmenī {livello} atvērsi {n} Pro veidnes",
+  "quest.premio.tuo": "Atvēri {n} Pro veidnes",
 };

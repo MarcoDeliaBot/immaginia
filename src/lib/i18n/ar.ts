@@ -3229,5 +3229,9 @@ export const ar: Record<TranslationKey, string> = {
   "video.voce.quota": "لقد استهلكت حصة الذكاء الاصطناعي لهذا الشهر.",
   "video.voce.audioGrande": "الصوت المولد يتجاوز الحد الأقصى للحجم.",
   "video.voce.fallita": "فشل توليد الصوت — حاول مجددًا.",
-  "video.voce.voice": "الصوت"
+  "video.voce.voice": "الصوت",
+  "templates.premio.bloccato": "يُفتَح عند مستوى {livello}",
+  "templates.premio.sbloccato": "جائزة مستواك: صارت لك",
+  "quest.premio.prossimo": "عند مستوى {livello} تفتح {n} قوالب Pro",
+  "quest.premio.tuo": "لقد فتحت {n} قوالب Pro",
 };

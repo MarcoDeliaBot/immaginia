@@ -3219,5 +3219,9 @@ export const sq: Record<TranslationKey, string> = {
   "video.voce.quota": "E ke exhaustuar kotën mujore të AI.",
   "video.voce.audioGrande": "Zëri i krijuar kapërcen madhësinë maksimale.",
   "video.voce.fallita": "Krijimi i zërit dështoi — provo përsëri.",
-  "video.voce.voice": "Zë"
+  "video.voce.voice": "Zë",
+  "templates.premio.bloccato": "Zhbllokohet në nivelin {livello}",
+  "templates.premio.sbloccato": "Dhurata e nivelit tënd: është e jota",
+  "quest.premio.prossimo": "Në nivelin {livello} zhbllokon {n} modele Pro",
+  "quest.premio.tuo": "Zhblloke {n} modele Pro",
 };

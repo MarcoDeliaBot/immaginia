@@ -3222,5 +3222,9 @@ export const cs: Record<TranslationKey, string> = {
   "video.voce.quota": "Vyčerpal jsi měsíční kvótu AI.",
   "video.voce.audioGrande": "Vygenerovaný hlas překračuje maximální velikost.",
   "video.voce.fallita": "Generování hlasu se nezdařilo — zkus to znovu.",
-  "video.voce.voice": "Hlas"
+  "video.voce.voice": "Hlas",
+  "templates.premio.bloccato": "Odemkne se na úrovni {livello}",
+  "templates.premio.sbloccato": "Dar tvé úrovně: je tvůj",
+  "quest.premio.prossimo": "Na úrovni {livello} odemkneš {n} Pro šablon",
+  "quest.premio.tuo": "Odemkl jsi {n} Pro šablon",
 };

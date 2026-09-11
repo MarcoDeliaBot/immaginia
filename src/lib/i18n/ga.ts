@@ -3222,5 +3222,9 @@ export const ga: Record<TranslationKey, string> = {
   "video.voce.quota": "Tá an cóta míosúil AI ídithe agat.",
   "video.voce.audioGrande": "Sáraíonn an guth ghinte an t-uasmhéid.",
   "video.voce.fallita": "Theip ar ghin an ghuth — bain triail eile as.",
-  "video.voce.voice": "Guth"
+  "video.voce.voice": "Guth",
+  "templates.premio.bloccato": "Díghlasálaíonn sé ag leibhéal {livello}",
+  "templates.premio.sbloccato": "Bronntanas do leibhéil: is do chuid é",
+  "quest.premio.prossimo": "Ag leibhéal {livello} díghlasálann tú {n} teimpléad Pro",
+  "quest.premio.tuo": "Dhéighlasáil tú {n} teimpléad Pro",
 };

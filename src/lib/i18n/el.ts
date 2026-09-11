@@ -3222,5 +3222,9 @@ export const el: Record<TranslationKey, string> = {
   "video.voce.quota": "Έχεις εξαντλήσει την μηνιαία ποσότητα AI.",
   "video.voce.audioGrande": "Η φωνή υπερβαίνει το μέγιστο μέγεθος.",
   "video.voce.fallita": "Η δημιουργία φωνής απέτυχε — δοκίμασε ξανά.",
-  "video.voce.voice": "Φωνή"
+  "video.voce.voice": "Φωνή",
+  "templates.premio.bloccato": "Ξεκλειδώνει στο επίπεδο {livello}",
+  "templates.premio.sbloccato": "Δώρο του επιπέδου σου: είναι δικό σου",
+  "quest.premio.prossimo": "Στο επίπεδο {livello} ξεκλειδώνεις {n} Pro πρότυπα",
+  "quest.premio.tuo": "Ξεκλείδωσες {n} Pro πρότυπα",
 };

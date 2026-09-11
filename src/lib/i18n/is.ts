@@ -3222,5 +3222,9 @@ export const is: Record<TranslationKey, string> = {
   "video.voce.quota": "Mánaðarlegur AI-kvóti er uppiskuppinn.",
   "video.voce.audioGrande": "Mynduð rödd fer yfir hámarksstærð.",
   "video.voce.fallita": "Gerð röddar mistókst — reyndu aftur.",
-  "video.voce.voice": "Rödd"
+  "video.voce.voice": "Rödd",
+  "templates.premio.bloccato": "Opnast á stigi {livello}",
+  "templates.premio.sbloccato": "Gjöf stigs þíns: þitt er það",
+  "quest.premio.prossimo": "Á stigi {livello} opnar þú {n} Pro sniðmát",
+  "quest.premio.tuo": "Þú opnaðir {n} Pro sniðmát",
 };

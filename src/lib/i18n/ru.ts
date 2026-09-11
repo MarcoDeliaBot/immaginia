@@ -3219,5 +3219,9 @@ export const ru: Record<TranslationKey, string> = {
   "video.voce.quota": "Квота ИИ на месяц исчерпана.",
   "video.voce.audioGrande": "Сгенерированный голос превышает максимальный размер.",
   "video.voce.fallita": "Не удалось создать голос — попробуйте снова.",
-  "video.voce.voice": "Голос"
+  "video.voce.voice": "Голос",
+  "templates.premio.bloccato": "Открывается на уровне {livello}",
+  "templates.premio.sbloccato": "Подарок твоего уровня: уже твой",
+  "quest.premio.prossimo": "На уровне {livello} откроешь {n} Pro-шаблонов",
+  "quest.premio.tuo": "Ты открыл {n} Pro-шаблонов",
 };

@@ -20,6 +20,7 @@ import { useEffect, useState } from "react";
 
 import { useI18n, type TranslationKey } from "@/lib/i18n";
 import type { QuestPath } from "@/lib/quest";
+import { PACCHETTI_PREMIO } from "@/features/editor/utils/premi-livello";
 
 import { registraDizionarioExtra } from "@/lib/i18n/extra";
 import { enQuest } from "@/lib/i18n/en-quest";
@@ -197,6 +198,23 @@ export const QuestPanel = () => {
               style={{ width: `${nextLevelProgress}%` }}
             />
           </div>
+          {/* VOCE 35, tranche 1 (incarico 230): il premio concreto che il
+              livello porta. Sopra la barra si vede il progresso; qui si vede
+              COSA si prende raggiungendolo. */}
+          {PACCHETTI_PREMIO.map((pacchetto) => (
+            <p
+              key={pacchetto.id}
+              data-testid="quest-premio"
+              className="mt-1 text-[13px] font-medium text-violet-100"
+            >
+              {quest.xp >= pacchetto.xpMinimo
+                ? t("quest.premio.tuo", { n: pacchetto.templateIds.length })
+                : t("quest.premio.prossimo", {
+                    livello: t(pacchetto.livello as TranslationKey),
+                    n: pacchetto.templateIds.length,
+                  })}
+            </p>
+          ))}
         </div>
 
         {/* Le tre statistiche del riferimento, affiancate e con l'etichetta

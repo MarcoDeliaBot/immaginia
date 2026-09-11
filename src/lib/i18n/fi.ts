@@ -3222,5 +3222,9 @@ export const fi: Record<TranslationKey, string> = {
   "video.voce.quota": "Kuukauden tekoälykiintiö on käytetty.",
   "video.voce.audioGrande": "Luotu ääni ylittää enimmäiskoon.",
   "video.voce.fallita": "Äänen luonti epäonnistui — yritä uudelleen.",
-  "video.voce.voice": "Ääni"
+  "video.voce.voice": "Ääni",
+  "templates.premio.bloccato": "Avautuu tasolla {livello}",
+  "templates.premio.sbloccato": "Tasosi lahja: se on sinun",
+  "quest.premio.prossimo": "Tasolla {livello} avaat {n} Pro-pohjaa",
+  "quest.premio.tuo": "Avasit {n} Pro-pohjaa",
 };

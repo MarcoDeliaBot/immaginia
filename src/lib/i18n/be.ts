@@ -3222,5 +3222,9 @@ export const be: Record<TranslationKey, string> = {
   "video.voce.quota": "Квота ІІ на месяц скончылася.",
   "video.voce.audioGrande": "Створаны голас перавышае максімальны памер.",
   "video.voce.fallita": "Не ўдалося стварыць голас — паспрабуйце зноў.",
-  "video.voce.voice": "Голас"
+  "video.voce.voice": "Голас",
+  "templates.premio.bloccato": "Адмыкаецца на ўзроўні {livello}",
+  "templates.premio.sbloccato": "Падарунак твайго ўзроўню: ужо твой",
+  "quest.premio.prossimo": "На ўзроўні {livello} адкрыеш {n} Pro-шаблонаў",
+  "quest.premio.tuo": "Ты адкрыў {n} Pro-шаблонаў",
 };

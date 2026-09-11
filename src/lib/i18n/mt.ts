@@ -3222,5 +3222,9 @@ export const mt: Record<TranslationKey, string> = {
   "video.voce.quota": "Islaħ it-taqsima AI tax-xahar.",
   "video.voce.audioGrande": "Il-vuċi maġġuri minn daqs Massimu.",
   "video.voce.fallita": "Ma rnexxiex jiġi ġġenerat — erġa' ipprova.",
-  "video.voce.voice": "Vuċi"
+  "video.voce.voice": "Vuċi",
+  "templates.premio.bloccato": "Jinfetaħ fil-livell {livello}",
+  "templates.premio.sbloccato": "Premju tal-livell tiegħek: tiegħek",
+  "quest.premio.prossimo": "Fil-livell {livello} tiftaħ {n} mudelli Pro",
+  "quest.premio.tuo": "Ftaħt {n} mudelli Pro",
 };

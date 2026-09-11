@@ -3222,5 +3222,9 @@ export const eu: Record<TranslationKey, string> = {
   "video.voce.quota": "Hilabete honetako AI kuota agortu duzu.",
   "video.voce.audioGrande": "Sortutako ahotsak gehienezko tamaina gainditzen du.",
   "video.voce.fallita": "Ahotsa sortzeak huts egin du — saiatu berriro.",
-  "video.voce.voice": "Ahotsa"
+  "video.voce.voice": "Ahotsa",
+  "templates.premio.bloccato": "{livello} mailan desblokeatzen da",
+  "templates.premio.sbloccato": "Zure mailaren oparia: zurea da",
+  "quest.premio.prossimo": "{livello} mailan {n} Pro txantiloi desblokeatzen dituzu",
+  "quest.premio.tuo": "{n} Pro txantiloi desblokeatu dituzu",
 };

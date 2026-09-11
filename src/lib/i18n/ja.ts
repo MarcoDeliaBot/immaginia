@@ -3229,5 +3229,9 @@ export const ja: Record<TranslationKey, string> = {
   "video.voce.quota": "今月の AI クォータを使い切りました。",
   "video.voce.audioGrande": "生成された音声が最大サイズを超えています。",
   "video.voce.fallita": "音声の生成に失敗しました。もう一度お試しください。",
-  "video.voce.voice": "音声"
+  "video.voce.voice": "音声",
+  "templates.premio.bloccato": "レベル{livello}で解放される",
+  "templates.premio.sbloccato": "あなたのレベル特典：もうあなたのもの",
+  "quest.premio.prossimo": "レベル{livello}でProテンプレート{n}個を解放",
+  "quest.premio.tuo": "Proテンプレート{n}個を解放しました",
 };

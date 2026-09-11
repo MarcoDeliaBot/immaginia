@@ -1,0 +1,12 @@
+import { chromium } from 'playwright';
+import { BASE_URL } from './e2e/e2e-base.mjs';
+import { apriEditorReale } from './e2e/editor-reale.mjs';
+const b = await chromium.launch({ args: ['--no-sandbox'] });
+const pg = await b.newContext({ viewport: { width: 1440, height: 900 } }).then((c) => c.newPage());
+await pg.route('**/api/subscriptions/**', (r) => r.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify({ data: { active: false } }) }));
+await pg.route('**/api/quest**', (r) => r.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify({ quest: { xp: 0 } }) }));
+await apriEditorReale(pg);
+await pg.waitForFunction(() => !!window.__ed, undefined, { timeout: 30000 });
+const oggetti = await pg.evaluate(() => window.__ed.canvas.getObjects().map((o) => ({ tipo: o.type, nome: o.name })));
+console.log('oggetti a tela fresca:', JSON.stringify(oggetti));
+await b.close();
