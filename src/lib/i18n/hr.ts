@@ -1231,7 +1231,7 @@ export const hr: Record<TranslationKey, string> = {
   "collab.error": "Podaci o suradnji trenutačno nisu dostupni.",
   "collab.manage": "Upravljaj revizijom i verzijama",
   "navbar.openPsd": "PSD sa slojevima",
-  "navbar.openPsd.desc": "Svaki sloj postaje zaseban objekt. Tekstovi stižu kao slike, ne kao tekst.",
+  "navbar.openPsd.desc": "Svaki sloj postaje poseban objekt. Tekstovi se vraćaju kao uredivi tekst.",
   "navbar.openPsd.loading": "Čitanje PSD slojeva…",
   "navbar.openPsd.done": "Iz PSD-a je uvezeno {n} slojeva",
   "navbar.openPsd.partial": "Uvezeno je {n} slojeva; preskočeno je {skipped} nepodržanih slojeva",

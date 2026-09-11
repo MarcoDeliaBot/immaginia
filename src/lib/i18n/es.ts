@@ -1231,7 +1231,7 @@ export const es: Record<TranslationKey, string> = {
   "collab.error": "Los datos de colaboración no están disponibles en este momento.",
   "collab.manage": "Gestionar revisión y versiones",
   "navbar.openPsd": "PSD con capas",
-  "navbar.openPsd.desc": "Cada capa se convierte en un objeto separado. Los textos son imágenes, no texto.",
+  "navbar.openPsd.desc": "Cada capa se convierte en un objeto aparte. Los textos vuelven a ser texto editable.",
   "navbar.openPsd.loading": "Leyendo las capas del PSD…",
   "navbar.openPsd.done": "{n} capas importadas del PSD",
   "navbar.openPsd.partial": "Se importaron {n} capas; se omitieron {skipped} capas no compatibles",

@@ -1074,7 +1074,7 @@ export const zh: Record<TranslationKey, string> = {
   "navbar.openSvg.done": "已从SVG导入{n}个图层",
   "navbar.openSvg.error": "无法读取该SVG",
   "navbar.openPsd": "带图层的PSD",
-  "navbar.openPsd.desc": "每个图层都会成为独立对象。文字会以图片形式导入，而不是文本。",
+  "navbar.openPsd.desc": "每个图层都会变成独立对象。文字会恢复为可编辑文本。",
   "navbar.openPsd.loading": "正在读取PSD图层…",
   "navbar.openPsd.done": "已从PSD导入{n}个图层",
   "navbar.openPsd.partial": "已导入{n}个图层；{skipped}个不支持的图层被跳过",

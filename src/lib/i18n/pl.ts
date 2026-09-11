@@ -1231,7 +1231,7 @@ export const pl: Record<TranslationKey, string> = {
   "collab.error": "Dane współpracy są chwilowo niedostępne.",
   "collab.manage": "Zarządzaj przeglądem i wersjami",
   "navbar.openPsd": "PSD z warstwami",
-  "navbar.openPsd.desc": "Każda warstwa staje się osobnym obiektem. Napisy trafiają jako obrazy, nie jako tekst.",
+  "navbar.openPsd.desc": "Każda warstwa staje się osobnym obiektem. Teksty wracają jako tekst do edycji.",
   "navbar.openPsd.loading": "Odczytywanie warstw PSD…",
   "navbar.openPsd.done": "Zaimportowano {n} warstw z PSD",
   "navbar.openPsd.partial": "Zaimportowano {n} warstw; pominięto {skipped} nieobsługiwanych warstw",

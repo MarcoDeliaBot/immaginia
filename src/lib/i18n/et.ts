@@ -1231,7 +1231,7 @@ export const et: Record<TranslationKey, string> = {
   "collab.error": "Koostöö andmed pole hetkel saadaval.",
   "collab.manage": "Halda ülevaatust ja versioone",
   "navbar.openPsd": "PSD kihtidega",
-  "navbar.openPsd.desc": "Iga kiht muutub eraldi objektiks. Tekst tuleb piltidena, mitte tekstina.",
+  "navbar.openPsd.desc": "Iga kiht muutub eraldi objektiks. Tekstid tulevad tagasi muudetava tekstina.",
   "navbar.openPsd.loading": "PSD-kihtide lugemine…",
   "navbar.openPsd.done": "PSD-st imporditi {n} kihti",
   "navbar.openPsd.partial": "Imporditi {n} kihti; {skipped} toetamata kihti jäeti vahele",

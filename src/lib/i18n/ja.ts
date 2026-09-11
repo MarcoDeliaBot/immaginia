@@ -1074,7 +1074,7 @@ export const ja: Record<TranslationKey, string> = {
   "navbar.openSvg.done": "SVG から {n} 個のレイヤーを読み込みました",
   "navbar.openSvg.error": "この SVG を読み込めませんでした",
   "navbar.openPsd": "レイヤー付き PSD",
-  "navbar.openPsd.desc": "すべてのレイヤーが個別のオブジェクトになります。文字はテキストではなく画像として読み込まれます。",
+  "navbar.openPsd.desc": "各レイヤーが独立したオブジェクトになります。テキストは編集可能な文字として戻ります。",
   "navbar.openPsd.loading": "PSD のレイヤーを読み込み中…",
   "navbar.openPsd.done": "PSD から {n} 個のレイヤーを読み込みました",
   "navbar.openPsd.partial": "{n} 個のレイヤーを読み込みました。未対応の {skipped} 個のレイヤーはスキップしました",

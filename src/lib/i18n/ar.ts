@@ -1074,7 +1074,7 @@ export const ar: Record<TranslationKey, string> = {
   "navbar.openSvg.done": "تم استيراد {n} طبقة من ملف SVG",
   "navbar.openSvg.error": "تعذّرت قراءة ملف SVG",
   "navbar.openPsd": "PSD بطبقات",
-  "navbar.openPsd.desc": "كل طبقة تصبح كائنًا مستقلًا. النصوص تصل كصور، لا كنص.",
+  "navbar.openPsd.desc": "تتحول كل طبقة إلى عنصر منفصل. تعود الكتابات نصًّا قابلًا للتحرير.",
   "navbar.openPsd.loading": "جارٍ قراءة طبقات PSD…",
   "navbar.openPsd.done": "تم استيراد {n} طبقة من ملف PSD",
   "navbar.openPsd.partial": "تم استيراد {n} طبقة؛ وتم تخطّي {skipped} طبقة غير مدعومة",

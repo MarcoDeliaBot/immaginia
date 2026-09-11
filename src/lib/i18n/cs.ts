@@ -1231,7 +1231,7 @@ export const cs: Record<TranslationKey, string> = {
   "collab.error": "Data o spolupráci jsou dočasně nedostupná.",
   "collab.manage": "Spravovat revizi a verze",
   "navbar.openPsd": "PSD s vrstvami",
-  "navbar.openPsd.desc": "Každá vrstva se stane samostatným objektem. Texty přijdou jako obrázky, ne jako text.",
+  "navbar.openPsd.desc": "Každá vrstva se stane samostatným objektem. Texty se vrátí jako upravitelný text.",
   "navbar.openPsd.loading": "Načítání vrstev PSD…",
   "navbar.openPsd.done": "Z PSD importováno {n} vrstev",
   "navbar.openPsd.partial": "Importováno {n} vrstev; {skipped} nepodporovaných vrstev bylo vynecháno",

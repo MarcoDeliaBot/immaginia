@@ -1231,7 +1231,7 @@ export const mt: Record<TranslationKey, string> = {
   "collab.error": "Id-data tal-kollaborazzjoni mhix disponibbli bħalissa.",
   "collab.manage": "Immaniġġja r-reviżjoni u l-verżjonijiet",
   "navbar.openPsd": "PSD bis-saffi",
-  "navbar.openPsd.desc": "Kull saff isir oġġett separat. It-testi jaslu bħala stampi, mhux bħala test.",
+  "navbar.openPsd.desc": "Kull saff jisħħ objekt separat. It-testi jirritornaw bħala test editabbli.",
   "navbar.openPsd.loading": "Qed jinqraw is-saffi tal-PSD…",
   "navbar.openPsd.done": "{n} saffi importati mill-PSD",
   "navbar.openPsd.partial": "Ġew importati {n} saffi; inqabżu {skipped} saffi mhux appoġġjati",
