@@ -1402,6 +1402,13 @@ l'account e la riserva della 338 è chiusa. Il piano per il collaudo dal vivo
 «contando i crediti fal prima e dopo» (4/9) trova oggi la sua prima occasione
 reale.
 
+**CHIUSO IL 10/9 IN SERATA**: Marco ha provato «Leggi ad alta voce» col SUO
+account Ultra su produzione — la voce di Sara funziona e la traccia entra nel
+montaggio (la riserva della 338 è chiusa). L'account di prova
+`gemello-1.prova-338@immaginia.test` è stato cancellato da produzione
+insieme alla sua assegnazione Pro. La voce 257 (voce narrante) è completa:
+rotta, UI e collaudo reale.
+
 (12) Tre fusioni di Gemello 2 in un pomeriggio, una alla volta coi cancelli:
 **228** (voce 10 tranche 2, PR #59, 77efdf717): gli ultimi due freni sincroni
 passano al freno condiviso (stesse chiavi e limiti della 152), il pannello
