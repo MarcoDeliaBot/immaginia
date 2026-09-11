@@ -18,6 +18,8 @@ import { ensureSocialSafetyTables } from "@/db/ensure-product-tables";
 import { logActivity } from "@/lib/activity";
 import { rowsOf } from "@/lib/server/sql-rows";
 import { areFriends, isBlocked, userIdByHandle } from "@/lib/server/social-graph";
+import { socialMutationLimit } from "@/lib/server/social-api-helpers";
+import { registraSegnalazione } from "@/lib/server/social-segnalazioni";
 import { possonoScriversi } from "@/lib/contatti";
 import { chiudiRichiesteFra, contattoAccettato } from "@/lib/server/contatti-store";
 
@@ -267,6 +269,67 @@ export const registerSocialMessages = (app: SocialApp) => {
       } catch {
         return c.json({ error: "unavailable" }, 503);
       }
+    },
+  );
+
+  // ── VOCE 298 (lettera 220): SEGNALARE UN MESSAGGIO RICEVUTO ──────────────
+  // La richiesta di contatto si segnala dal 16/8 (contatti.ts); qui la metà
+  // mancante: il messaggio. Atterra nella STESSA coda (`registraSegnalazione`
+  // → ticket «segnalazione» ad alta priorità) col freno CONDIVISO di
+  // /social/report: una persona ha UN budget di segnalazioni, non due (D1).
+  // ⚠️ D2: segnalare NON blocca il mittente — a differenza della richiesta,
+  // dove segnalare = rifiutare. Il blocco è un gesto suo, e ha già la rotta
+  // /safety/:handle qui sopra.
+  app.post(
+    "/messages/:id/segnala",
+    verifyAuth(),
+    zValidator("param", z.object({ id: z.string().trim().min(1).max(100) })),
+    zValidator(
+      "json",
+      z.object({
+        reason: z.enum(["spam", "harassment", "inappropriate", "impersonation", "copyright", "other"]),
+        details: z.string().trim().max(1_000).optional(),
+      }),
+    ),
+    async (c) => {
+      const me = c.get("authUser").token?.id;
+      if (!me) return c.json({ error: "Unauthorized" }, 401);
+      // ⚠️ PRIMA di ogni lettura del database: il freno vale anche quando la
+      // richiesta è borbotta — non si spende il database per chi sta già
+      // esaurendo il suo budget (lo stesso ordine di /social/report).
+      const rateLimit = socialMutationLimit("report", me);
+      if (rateLimit) return c.json(rateLimit, 429);
+      const { id } = c.req.valid("param");
+      const input = c.req.valid("json");
+      // Idioma di contatti.ts: solo chi l'ha RICEVUTO può segnalarlo, e chi
+      // non l'ha ricevuto non sa nemmeno che esiste — 404, non 403. Il
+      // database che tace è 503, non un 404 che direbbe «non esiste» a chi
+      // invece l'ha ricevuto: il dubbio non lo costa a lui.
+      let ricevuto = false;
+      try {
+        const riga = rowsOf(
+          await db.execute(sql`
+            SELECT "recipientId" FROM "message" WHERE "id" = ${id} LIMIT 1
+          `),
+        )[0];
+        ricevuto = !!riga && String(riga.recipientId ?? "") === me;
+      } catch {
+        return c.json({ error: "unavailable" }, 503);
+      }
+      if (!ricevuto) {
+        return c.json({ error: "non-trovato" }, 404);
+      }
+      if (
+        !(await registraSegnalazione(me, {
+          targetType: "message",
+          targetId: id,
+          reason: input.reason,
+          details: input.details,
+        }))
+      ) {
+        return c.json({ error: "unavailable" }, 503);
+      }
+      return c.json({ ok: true, segnalata: true });
     },
   );
 };
