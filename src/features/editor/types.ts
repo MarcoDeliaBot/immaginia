@@ -450,6 +450,10 @@ export interface Editor extends ReturnType<typeof import("./utils/campaign-bridg
   autoZoom: () => void;
   zoomIn: () => void;
   zoomOut: () => void;
+  // Voce 298/203: lettura e scrittura del zoom per la barra (la matematica
+  // logaritmica sta in utils/zoom-barra.ts, il centro fermo in use-editor).
+  getZoom: () => number;
+  setZoom: (z: number) => void;
   getWorkspace: () => fabric.Object | undefined;
   getProjectColors: () => string[];
   changeBackground: (value: string) => void;

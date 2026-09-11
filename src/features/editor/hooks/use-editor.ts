@@ -18,6 +18,7 @@ import {
   WatermarkConfig,
 } from "@/features/editor/types";
 import { JSON_KEYS } from "@/features/editor/serialization-keys";
+import { zoomAlCentro } from "@/features/editor/utils/zoom-barra";
 import { creaElementoVideo, registraVideoTela } from "@/features/editor/utils/editor-video";
 
 // La classe del video dev'essere registrata PRIMA del primo loadFromJSON: un
@@ -549,6 +550,12 @@ const buildEditor = ({
         new fabric.Point(center.left, center.top),
         zoomRatio < 0.2 ? 0.2 : zoomRatio,
       );
+    },
+    // Voce 298/203: la barra di zoom legge e scrive da qui; la matematica
+    // logaritmica e il centro fermo stanno in utils/zoom-barra.ts (puri).
+    getZoom: () => canvas.getZoom(),
+    setZoom: (z: number) => {
+      zoomAlCentro(canvas, z);
     },
     changeSize: (value: { width: number; height: number }) => {
       const workspace = getWorkspace();
