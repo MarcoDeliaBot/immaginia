@@ -4,7 +4,7 @@ import type { SvgImportResult } from "@/features/editor/types";
 import { logClientActivity } from "@/lib/activity-client";
 
 type BooleanRef = { current: boolean };
-type LabelledImage = fabric.Image & { label?: string };
+type LabelledObject = (fabric.Image | fabric.Textbox) & { label?: string };
 
 interface LayerImporterDependencies {
   canvas: fabric.Canvas;
@@ -127,8 +127,36 @@ export const createLayerImporters = ({
       (workspace.left ?? 0) + (workspace.width - parsed.width * scale) / 2;
     const baseTop =
       (workspace.top ?? 0) + (workspace.height - parsed.height * scale) / 2;
-    const imported = parsed.layers.map((layer) => {
-      const image = new fabric.Image(layer.canvas, {
+    const imported: LabelledObject[] = [];
+    for (const layer of parsed.layers) {
+      // VOCE 29b (incarico 231): il livello di testo torna TESTO modificabile
+      // (contenuto, font, corpo, colore — i campi che l'export scrive dal 4/9).
+      // La larghezza la dà il raster del livello, che in Photoshop è larga
+      // quanto la scrittura; senza raster, il foglio intero. Il resto della
+      // riga (posizione, opacità, visibilità, blend) non cambia dal ramo
+      // bitmap.
+      if (layer.testo) {
+        const box = new fabric.Textbox(layer.testo.contenuto, {
+          left: baseLeft + layer.left * scale,
+          top: baseTop + layer.top * scale,
+          originX: "left",
+          originY: "top",
+          width: (layer.canvas?.width ?? parsed.width) * scale,
+          fontFamily: layer.testo.font,
+          fontSize: layer.testo.dimensione * scale,
+          ...(layer.testo.colore ? { fill: layer.testo.colore } : {}),
+          opacity: layer.opacity,
+          visible: layer.visible,
+          globalCompositeOperation: layer.composite,
+        }) as LabelledObject;
+        box.label = layer.label;
+        imported.push(box);
+        continue;
+      }
+      // il parser non emette livelli né pixel né testo: qui il canvas c'è.
+      const bitmap = layer.canvas;
+      if (!bitmap) continue;
+      const image = new fabric.Image(bitmap, {
         left: baseLeft + layer.left * scale,
         top: baseTop + layer.top * scale,
         originX: "left",
@@ -138,10 +166,10 @@ export const createLayerImporters = ({
         opacity: layer.opacity,
         visible: layer.visible,
         globalCompositeOperation: layer.composite,
-      }) as LabelledImage;
+      }) as LabelledObject;
       image.label = layer.label;
-      return image;
-    });
+      imported.push(image);
+    }
 
     const previousSkip = skipSave.current;
     const previousTransition = pageTransitionRef.current;

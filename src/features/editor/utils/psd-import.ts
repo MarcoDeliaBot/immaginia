@@ -30,8 +30,53 @@ export class PsdImportError extends Error {
   }
 }
 
+// VOCE 29b (incarico 231): il testo del livello, pronto per un Textbox.
+// I default sono quelli di `testoDi` nell'export (font "Inter", corpo 48):
+// andata e ritorno con lo stesso file non deve inventare valori nuovi.
+export interface TestoPsd {
+  contenuto: string;
+  font: string;
+  dimensione: number;
+  colore?: string;
+}
+
+// ag-psd consegna il colore in byte FRAZIONARI (misurato: r 25.9998 per
+// 26): il byte si arrotonda, non si tronca, e il valore torna #rrggbb.
+const coloreEsadecimale = (colore: unknown): string | undefined => {
+  if (typeof colore !== "object" || colore === null) return undefined;
+  const { r, g, b } = colore as { r?: unknown; g?: unknown; b?: unknown };
+  if (typeof r !== "number" || typeof g !== "number" || typeof b !== "number") {
+    return undefined;
+  }
+  const canale = (valore: number) =>
+    Math.max(0, Math.min(255, Math.round(valore)));
+  return `#${[r, g, b]
+    .map((valore) => canale(valore).toString(16).padStart(2, "0"))
+    .join("")}`;
+};
+
+/** Il testo del livello, o `null` quando NON è un testo: vuoto o di soli
+ *  spazi resta raster (il ripiego non sparisce). Pura: si prova senza
+ *  canvas né server (tests/psd-import-testi-231.test.ts). */
+export const testoDelLivello = (layer: Layer): TestoPsd | null => {
+  const contenuto = layer.text?.text;
+  if (typeof contenuto !== "string" || !contenuto.trim()) return null;
+  const stile = layer.text?.style;
+  return {
+    contenuto,
+    font: stile?.font?.name ?? "Inter",
+    dimensione:
+      typeof stile?.fontSize === "number" && Number.isFinite(stile.fontSize)
+        ? stile.fontSize
+        : 48,
+    colore: coloreEsadecimale(stile?.fillColor),
+  };
+};
+
 export interface PsdLayerForCanvas {
-  canvas: HTMLCanvasElement;
+  canvas: HTMLCanvasElement | null;
+  /** Il testo del livello, quando è un testo: chi importa ne fa un Textbox. */
+  testo?: TestoPsd;
   left: number;
   top: number;
   label: string;
@@ -266,12 +311,18 @@ export const parsePsdForCanvas = async (buffer: ArrayBuffer): Promise<ParsedPsd>
     for (const item of flattened.reverse()) {
       const pixels = item.layer.imageData;
       const canvas = pixels ? pixelDataToCanvas(pixels) : null;
-      if (!canvas) {
+      const testo = testoDelLivello(item.layer);
+      // Senza pixel E senza testo il livello non produce nulla (un livello
+      // di regolamento, un segnaposto vuoto): resta nei saltati. Un livello
+      // di TESTO senza raster invece entra: il Textbox non ha bisogno di
+      // pixel — e un PSD scritto dall'export di Immaginia non li porta.
+      if (!canvas && !testo) {
         skipped += 1;
         continue;
       }
       layers.push({
         canvas,
+        testo: testo ?? undefined,
         left: finiteDimension(item.layer.left),
         top: finiteDimension(item.layer.top),
         label: item.label,
