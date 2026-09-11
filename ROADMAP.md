@@ -1409,6 +1409,11 @@ montaggio (la riserva della 338 è chiusa). L'account di prova
 insieme alla sua assegnazione Pro. La voce 257 (voce narrante) è completa:
 rotta, UI e collaudo reale.
 
+(15) Pubblicazione di validazione del giro: il rito completo gira per sigillare
+e verificare su www l'intera montagna di oggi (le nove funzioni del mattino, il
+giro 202-229 con le sue quattro migrazioni applicate sul vivo, i livelli magici
+Pro, il tema nell'editor, lo sfondo hero generativo, il lettore musica).
+
 (12) Tre fusioni di Gemello 2 in un pomeriggio, una alla volta coi cancelli:
 **228** (voce 10 tranche 2, PR #59, 77efdf717): gli ultimi due freni sincroni
 passano al freno condiviso (stesse chiavi e limiti della 152), il pannello
