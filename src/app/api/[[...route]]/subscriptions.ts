@@ -18,8 +18,10 @@ import {
   GIORNI_TOLLERANZA,
   eNonPagato,
   permessiAbbonamento,
+  permessiCorrenti,
   statoAbbonamento,
 } from "@/features/subscriptions/lib";
+import { pianoDi } from "@/lib/server/abbonamento";
 import { sendPaymentFailedEmail } from "@/lib/send-email";
 
 import { stripe } from "@/lib/stripe";
@@ -96,7 +98,12 @@ const app = new Hono()
     // provare ogni funzione e far emergere bug. Per chiuderla in futuro basta
     // BETA_OPEN_ACCESS=false, senza modificare il codice o perdere Stripe.
     if (process.env.BETA_OPEN_ACCESS !== "false") {
-      return c.json({ data: { ...permessiAbbonamento("attivo"), beta: true } });
+      // La fonte esce col resto (voce 92, tranche 2): la scheda del piano su
+      // /account distingue il regalo della beta da un abbonamento, e farlo
+      // sapere al client è l'intero scopo di questa tranche.
+      return c.json({
+        data: { ...permessiAbbonamento("attivo"), fonte: "beta" as const, beta: true },
+      });
     }
 
     // Eventuale allowlist proprietario / early-adopter, solo da ambiente.
@@ -115,7 +122,9 @@ const app = new Hono()
     }
 
     if (email && ownerEmails.includes(email)) {
-      return c.json({ data: permessiAbbonamento("attivo") });
+      return c.json({
+        data: { ...permessiAbbonamento("attivo"), fonte: "allowlist" as const },
+      });
     }
 
     const [subscription] = await db
@@ -128,10 +137,20 @@ const app = new Hono()
     // lezione di `canMoveTo` sulla Bacheca (25/7), scritta li' e valida qui.
     const stato = statoAbbonamento(subscription);
 
+    // ── VOCE 92, TRANCHE 2: IL CLIENT LO SA ──────────────────────────────────
+    // A beta chiusa la riga `subscription` da sola dice «scaduto» anche a chi
+    // è coperto dalla promessa beta storica (o da un'assegnazione): qui sotto
+    // passa il RISOLUTORE UNICO, così il browser vede `active: true` con la
+    // `fonte` giusta lo stesso giorno in cui si mette `BETA_OPEN_ACCESS=false`,
+    // invece di scoprirlo da 17 superfici chiuse e una scheda «Piano Gratis».
+    // `email` può essere undefined se il token non la portava: a `pianoDi`
+    // basta, la richiede solo per l'allowlist.
+    const risolto = await pianoDi(auth.token.id, email);
+
     return c.json({
       data: {
         ...subscription,
-        ...permessiAbbonamento(stato),
+        ...permessiCorrenti(stato, risolto),
       },
     });
   })
