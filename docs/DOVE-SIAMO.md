@@ -147,7 +147,7 @@
 | **112** | 🔴 **NON INIZIATA** | 🤖 Io | **305** | **La barra in basso si spacca e si sovrappone sugli schermi piccoli — *segnalata da Marco il 9/9con screenshot*** | Misurata da ZCode sul vivo (9/9): a 1024×700 la barra page-strip cresce da 76 a 123 px — il blocco miniatura+etichetta è un colonna da 122 px che va a capo dentro una barra pensata alta fissa 76 px, e i comandi restano a… |
 | **113** | 🔴 **NON INIZIATA** | 🤖 Io | **306** | **Livelli magici tra le funzioni AI — *richiesta di Marco il 10/9: «Tra le funzioni AI dovrebbe esserci Livelli magici»*** | Il passo 0 misurerà se manca la voce di menu, se è sepolta altrove o se il nome non la fa cercare. |
 | **114** | 🔴 **NON INIZIATA** | 🤖 Io | **307** | **Il «?» della colonna di sinistra è graficamente diverso dalle altre icone — *richiesta di Marco il 10/9, effetto collaterale della P11 (l'aiuto spostato dal pulsante flottante al «?» di colonna)*** | L'icona deve uniformarsi alle altre della colonna: stesso tratto, stesso peso, stesso corpo. |
-| **115** | 🔴 **NON INIZIATA** | 🤖 Io | **308** | **Impostazioni sotto App, penultimo posto — *richiesta di Marco il 10/9*** | Riordino della colonna di sinistra: la voce Impostazioni scende sotto App, penultimo posto. Tocca l'ordine delle voci di menu e le prove che leggono quelle posizioni. Prove: smoke sull'ordine del menu. LETTERA-342. |
+| **115** | 🔴 **NON INIZIATA** | 🤖 Io | **308** | **Impostazioni sotto App, penultimo posto — *richiesta di Marco il 10/9*** | Riordino della colonna di sinistra: la voce Impostazioni scende sotto App, penultimo posto. Tocca l'ordine delle voci di menu e le prove che leggono quelle posizioni. Prove: smoke sull'ordine del menu. LETTERA-342… |
 | **116** | 🔴 **NON INIZIATA** | 🤖 Io | **309** | **Zoom a barra di scorrimento, stile Canva — *P12 del 9/9: «togliere la voce con il + e il - e sostituirli con una barra tipo Canva»*** | La barra orizzontale con maniglia trascinabile e percentuale accanto al posto del + e −; rotella, pizzico e doppio clic = 100% restano. Il numero era rimasto per errore alla 298 (moderazione): rettificato il 10/9. La… |
 
 <details>
@@ -1327,9 +1327,9 @@
 
 **🔴 NON INIZIATA** · **🤖 Io**
 
-**Prossimo passo:** Riordino della colonna di sinistra: la voce Impostazioni scende sotto App, penultimo posto. Tocca l'ordine delle voci di menu e le prove che leggono quelle posizioni. Prove: smoke sull'ordine del menu. LETTERA-342.
+**Prossimo passo:** Riordino della colonna di sinistra: la voce Impostazioni scende sotto App, penultimo posto. Tocca l'ordine delle voci di menu e le prove che leggono quelle posizioni. Prove: smoke sull'ordine del menu. LETTERA-342…
 
-**Confine completo:** Riordino della colonna di sinistra: la voce Impostazioni scende sotto App, penultimo posto. Tocca l'ordine delle voci di menu e le prove che leggono quelle posizioni. Prove: smoke sull'ordine del menu. LETTERA-342.
+**Confine completo:** Riordino della colonna di sinistra: la voce Impostazioni scende sotto App, penultimo posto. Tocca l'ordine delle voci di menu e le prove che leggono quelle posizioni. Prove: smoke sull'ordine del menu. LETTERA-342 scritta e su main.
 
 ---
 
