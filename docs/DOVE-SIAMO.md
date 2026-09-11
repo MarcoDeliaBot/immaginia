@@ -8,7 +8,7 @@
 > nella stessa graduatoria. Il criterio resta il costo di lasciarle aperte un
 > mese. Le completate stanno sotto e non rientrano in coda.
 >
-> Aggiornato: 2026-09-10
+> Aggiornato: 2026-09-11
 
 ## Legenda fissa
 
@@ -134,7 +134,7 @@
 | **99** | 🟡 **PARZIALE** | 🤖 Io | **264** | **Admin, stili di testo: anteprima in tempo reale e sezione collassabile — *IMPORTANTISSIMO, da Marco il 30/8 con screenshot*** | Nell'editor dello stile (admin-text-styles-section.tsx): anteprima live di titolo e corpo con i font self-hosted veri aggiornata a ogni modifica (idealmente con campi strutturati: select font, pesi, color picker,… |
 | **100** | 🟡 **PARZIALE** | 🤖 Io | **271** | **FreeFrame: revisione video self-hosted, servizio separato — *decisione di Marco il 30/8: si installa ora, lo fa Claude Code*** | Stato: 🔴 NON INIZIATA. Tipi: ✨ nuova implementazione · 🎬 video · 🤝 collaborazione. Deploy self-hosted di FreeFrame (MIT) come servizio ISOLATO (niente dentro il monolite: se si rompe, Immaginia non sa nemmeno chi è),… |
 | **101** | 🔴 **NON INIZIATA** | 🤖 Io | **276** | **Export PSD solo PRO, con la corona — *deciso da Marco il 30/8; aggiornata il 7/9*** | Stato: 🟡 PARZIALE — la corona funziona, resta una decisione di collocazione. |
-| **102** | 🔴 **NON INIZIATA** | 🤖 Io | **278** | **Musica: riga viva e barra di progresso — *chiesta da Marco il 31/8*** | Criteri: nessun nuovo state globale, l'effetto sparisce in pausa (resta un bordo tenue), il seek non fa partire download nuovi. |
+| **102** | 🔴 **NON INIZIATA** | 🤖 Io | **278** | **Musica: riga viva, onda animata, barra di progresso e salti da 10 secondi — *chiesta da Marco il 31/8; disegno nuovo l'11/9 con la foto di Spotify*** | Criteri: nessun nuovo state globale, l'effetto sparisce in pausa (resta un bordo tenue), il seek non fa partire download nuovi. |
 | **103** | 🔴 **NON INIZIATA** | 🤖 Io | **292** | **I quattro tetti alzati senza voce: la correzione — *errore di ZCode, correzione ordinata da Marco («PUNTO 4 SÌ»)*** | I fatti: l'1/9 alle 11:32 ZCode ha alzato quattro tetti (raw editor 1.677.300→1.690.000, gzip 510.100→518.000, dashboard 710.000→725.000, disabilitazioni ESLint 46→50) citando «ordine di Marco: deve andare online». |
 | **104** | ⛔ **BLOCCATA** | 🤖 Io | **293** | **La corona Pro sugli oggetti: bandierina Pro per contenuto e migrazione dei dati esistenti — *staccata dalla 248 su misura di Claude Code e ZCode*** | Stato: 🔴 NON INIZIATA — parte DOPO le tranche 0-2 della 248. Una bandierina Pro per oggetto (scritta alla applicazione del template, letta dall'editor per chiudere il free) + la migrazione idempotente dei progetti… |
 | **105** | ⛔ **BLOCCATA** | 🤖 Io | **288** | **Formati personalizzati anche in centimetri — *registrata il 5/9: viveva solo nella scheda del cervello 1; la 184 l'ha misurata lo stesso*** | BLOCCATA sulla decisione DPI (tre vie: 96 ovunque a costo zero · 300 nel solo contesto stampa · DPI nel documento, che è migrazione). Il motore delle unità c'è già dalla voce 267; il preset A4 è 2480×3508 (300 DPI) in… |
@@ -1195,13 +1195,13 @@
 
 ---
 
-### 102 · 278 · Musica: riga viva e barra di progresso — *chiesta da Marco il 31/8*
+### 102 · 278 · Musica: riga viva, onda animata, barra di progresso e salti da 10 secondi — *chiesta da Marco il 31/8; disegno nuovo l'11/9 con la foto di Spotify*
 
 **🔴 NON INIZIATA** · **🤖 Io**
 
 **Prossimo passo:** Criteri: nessun nuovo state globale, l'effetto sparisce in pausa (resta un bordo tenue), il seek non fa partire download nuovi.
 
-**Confine completo:** Stato: 🔴 NON INIZIATA. Tipi: 🎨 miglioramento grafico/UX · ✨ piccola implementazione. File: \src/features/editor/components/musica-media.tsx\ (150 righe, un solo \Audio\ condiviso in \audioRef\, stato \inAscolto\ = id della riga in riproduzione, righe con classe \rounded-lg border border-border/70 p-2 text-[13px]\). Tre cure: (1) luce che gira attorno alla riga in ascolto — anello conico CSS in rotazione (\conic-gradient\ + keyframes, GPU, solo sulla riga attiva, \prefers-reduced-motion\ rispettato); (2) barra di progresso con \timeupdate\: avanzamento, trascinamento per il seek, tempo trascorso/totale; (3) igiene: cleanup alla smontatura, una sola fonte sonora, pausa al cambio riga. Criteri: nessun nuovo state globale, l'effetto sparisce in pausa (resta un bordo tenue), il seek non fa partire download nuovi. Prove: e2e con audio di prova servito da rotta locale — play accende l'effetto (testid), la barra avanza, il trascinamento cambia \currentTime\, pausa ferma tutto; unitarie sulla formattazione del tempo.
+**Confine completo:** Stato: 🔴 NON INIZIATA. Tipi: 🎨 miglioramento grafico/UX · ✨ piccola implementazione. Il disegno nuovo (11/9, LETTERA-237 in main): l'onda animata sostituisce la luce che gira, e si aggiungono i due tasti di salto veloce ±10 secondi dentro lo stesso brano (mai oltre i limiti). File: \src/features/editor/components/musica-media.tsx\ (150 righe, un solo \Audio\ condiviso in \audioRef\, stato \inAscolto\ = id della riga in riproduzione, righe con classe \rounded-lg border border-border/70 p-2 text-[13px]\). Tre cure: (1) luce che gira attorno alla riga in ascolto — anello conico CSS in rotazione (\conic-gradient\ + keyframes, GPU, solo sulla riga attiva, \prefers-reduced-motion\ rispettato); (2) barra di progresso con \timeupdate\: avanzamento, trascinamento per il seek, tempo trascorso/totale; (3) igiene: cleanup alla smontatura, una sola fonte sonora, pausa al cambio riga. Criteri: nessun nuovo state globale, l'effetto sparisce in pausa (resta un bordo tenue), il seek non fa partire download nuovi. Prove: e2e con audio di prova servito da rotta locale — play accende l'effetto (testid), la barra avanza, il trascinamento cambia \currentTime\, pausa ferma tutto; unitarie sulla formattazione del tempo e sui limiti dei salti ±10 s. LETTERA-237 (docs/PROMPT-GEMELLO1-237-musica-onda-e-salti.md).
 
 ---
 
