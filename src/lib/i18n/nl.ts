@@ -543,6 +543,8 @@ export const nl: Record<TranslationKey, string> = {
   "ai.hub.desc": "Eén tik, één vonk. Wij doen het saaie werk.",
   "ai.hub.pick": "Kies een toverkunst: wij doen het saaie werk.",
   "ai.magicDesign.subtitle": "Een compleet ontwerp uit één zin",
+  "ai.magicStart.subtitle": "Van een lege pagina naar een eerste voorstel in lagen",
+  "ai.magicStart.placeholder": "Bijv. verjaardagsuitnodiging voor een meisje van 5",
   "ai.generate.subtitle": "Uit een tekstprompt, in enkele seconden",
   "ai.write.title": "Schrijf de tekst",
   "ai.write.subtitle": "Titels en bijschriften voor je ontwerp",

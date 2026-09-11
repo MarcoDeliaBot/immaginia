@@ -543,6 +543,8 @@ export const is: Record<TranslationKey, string> = {
   "ai.hub.desc": "Eitt bank, einn neisti. Við sjáum um leiðinlega hlutann.",
   "ai.hub.pick": "Veldu töfra: við sjáum um leiðinlega hlutann.",
   "ai.magicDesign.subtitle": "Heil hönnun úr einni setningu",
+  "ai.magicStart.subtitle": "Frá auðri síðu í fyrsta tillögulag",
+  "ai.magicStart.placeholder": "T.d. afmæliskveðja fyrir 5 ára stelpu",
   "ai.generate.subtitle": "Út frá textalýsingu, á nokkrum sekúndum",
   "ai.write.title": "Skrifa textann",
   "ai.write.subtitle": "Titlar og myndatextar fyrir hönnunina þína",

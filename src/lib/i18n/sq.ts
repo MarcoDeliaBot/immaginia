@@ -540,6 +540,8 @@ export const sq: Record<TranslationKey, string> = {
   "ai.hub.desc": "Një prekje, një shkëndijë. Pjesën e mërzitshme e bëjmë ne.",
   "ai.hub.pick": "Zgjidh një magji: pjesën e mërzitshme e bëjmë ne.",
   "ai.magicDesign.subtitle": "Një dizajn i tërë nga një fjali",
+  "ai.magicStart.subtitle": "Nga faqja boshe në një propozim të parë me shtresa",
+  "ai.magicStart.placeholder": "P.sh. ftesë ditëlindjeje për vajzë 5-vjeçare",
   "ai.generate.subtitle": "Nga një kërkesë me tekst, në sekonda",
   "ai.write.title": "Shkruaj tekstin",
   "ai.write.subtitle": "Tituj dhe përshkrime për dizajnin tënd",

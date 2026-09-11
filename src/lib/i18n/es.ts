@@ -543,6 +543,8 @@ export const es: Record<TranslationKey, string> = {
   "ai.hub.desc": "Un toque, una chispa. La parte aburrida la hacemos nosotros.",
   "ai.hub.pick": "Elige una magia: la parte aburrida la hacemos nosotros.",
   "ai.magicDesign.subtitle": "Un diseño entero a partir de una frase",
+  "ai.magicStart.subtitle": "Del lienzo en blanco a una primera propuesta en capas",
+  "ai.magicStart.placeholder": "Ej. invitación de cumpleaños niña de 5 años",
   "ai.generate.subtitle": "A partir de un texto, en segundos",
   "ai.write.title": "Escribe el texto",
   "ai.write.subtitle": "Títulos y textos para tu diseño",

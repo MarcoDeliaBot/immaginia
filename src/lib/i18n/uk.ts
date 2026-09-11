@@ -543,6 +543,8 @@ export const uk: Record<TranslationKey, string> = {
   "ai.hub.desc": "Один дотик, одна іскра. Нудну частину беремо на себе.",
   "ai.hub.pick": "Вибери магію: нудну частину беремо на себе.",
   "ai.magicDesign.subtitle": "Цілий дизайн з одного речення",
+  "ai.magicStart.subtitle": "З чистої сторінки до першої пропозиції у шарах",
+  "ai.magicStart.placeholder": "Напр. запрошення на день народження дівчинці 5 років",
   "ai.generate.subtitle": "З текстового запиту, за секунди",
   "ai.write.title": "Напиши текст",
   "ai.write.subtitle": "Заголовки та підписи для твого дизайну",

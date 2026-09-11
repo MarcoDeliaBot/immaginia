@@ -1332,6 +1332,8 @@ export const ko: Record<TranslationKey, string> = {
   "ai.hub.desc": "한 번의 터치, 한 번의 반짝임. 지루한 부분은 저희가 맡습니다.",
   "ai.hub.pick": "마법을 하나 고르세요. 지루한 부분은 저희가 처리합니다.",
   "ai.magicDesign.subtitle": "문장 하나로 만드는 디자인 전체",
+  "ai.magicStart.subtitle": "빈 페이지에서 첫 레이어 제안으로",
+  "ai.magicStart.placeholder": "예: 5살 여자아이 생일 초대장",
   "ai.generate.subtitle": "텍스트 프롬프트로, 몇 초 만에",
   "ai.write.title": "텍스트 작성",
   "ai.write.subtitle": "디자인에 쓸 제목과 캡션",

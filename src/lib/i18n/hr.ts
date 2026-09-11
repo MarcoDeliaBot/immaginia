@@ -543,6 +543,8 @@ export const hr: Record<TranslationKey, string> = {
   "ai.hub.desc": "Jedan dodir, jedna iskra. Dosadni dio odrađujemo mi.",
   "ai.hub.pick": "Odaberi čaroliju: dosadni dio odrađujemo mi.",
   "ai.magicDesign.subtitle": "Cijeli dizajn iz jedne rečenice",
+  "ai.magicStart.subtitle": "Iz prazne stranice u prvi prijedlog u slojevima",
+  "ai.magicStart.placeholder": "Npr. pozivnica za rođendan djevojčice od 5 godina",
   "ai.generate.subtitle": "Iz tekstualnog upita, u nekoliko sekundi",
   "ai.write.title": "Napiši tekst",
   "ai.write.subtitle": "Naslovi i opisi za tvoj dizajn",

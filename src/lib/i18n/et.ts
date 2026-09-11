@@ -543,6 +543,8 @@ export const et: Record<TranslationKey, string> = {
   "ai.hub.desc": "Üks puude, üks säde. Igava osa teeme meie.",
   "ai.hub.pick": "Vali võlu: igava osa teeme meie.",
   "ai.magicDesign.subtitle": "Terve kujundus ühest lausest",
+  "ai.magicStart.subtitle": "Tühjalt lehelt esimese kihipakkumiseni",
+  "ai.magicStart.placeholder": "Nt. 5aastase tüdruku sünnipäevakutse",
   "ai.generate.subtitle": "Tekstiviipast, sekunditega",
   "ai.write.title": "Kirjuta tekst",
   "ai.write.subtitle": "Pealkirjad ja pildiallkirjad sinu kujundusele",

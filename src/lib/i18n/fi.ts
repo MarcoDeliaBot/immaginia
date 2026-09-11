@@ -543,6 +543,8 @@ export const fi: Record<TranslationKey, string> = {
   "ai.hub.desc": "Yksi kosketus, yksi kipinä. Hoidamme tylsän osan.",
   "ai.hub.pick": "Valitse taika: hoidamme tylsän osan.",
   "ai.magicDesign.subtitle": "Kokonainen suunnitelma yhdestä lauseesta",
+  "ai.magicStart.subtitle": "Tyhjästä sivusta ensimmäinen ehdotus tasoina",
+  "ai.magicStart.placeholder": "Esim. 5-vuotiaan tytön syntymäpäiväkutsu",
   "ai.generate.subtitle": "Tekstikehotteesta, sekunneissa",
   "ai.write.title": "Kirjoita teksti",
   "ai.write.subtitle": "Otsikot ja kuvatekstit suunnitelmaasi",

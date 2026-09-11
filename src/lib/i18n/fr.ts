@@ -540,6 +540,8 @@ export const fr: Record<TranslationKey, string> = {
   "ai.hub.desc": "Un geste, une étincelle. On s'occupe de la partie ennuyeuse.",
   "ai.hub.pick": "Choisissez une magie : on s'occupe de la partie ennuyeuse.",
   "ai.magicDesign.subtitle": "Tout un design à partir d'une phrase",
+  "ai.magicStart.subtitle": "De la page blanche à une première proposition en calques",
+  "ai.magicStart.placeholder": "Ex. invitation anniversaire fille 5 ans",
   "ai.generate.subtitle": "À partir d'un texte, en quelques secondes",
   "ai.write.title": "Écrire le texte",
   "ai.write.subtitle": "Titres et légendes pour votre design",

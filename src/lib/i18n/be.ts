@@ -543,6 +543,8 @@ export const be: Record<TranslationKey, string> = {
   "ai.hub.desc": "Адзін дотык, адна іскра. Сумную частку бяром на сябе.",
   "ai.hub.pick": "Выберы магію: сумную частку бяром на сябе.",
   "ai.magicDesign.subtitle": "Цэлы дызайн з аднаго сказа",
+  "ai.magicStart.subtitle": "Ад пустой старонкі да першай прапановы ў пластах",
+  "ai.magicStart.placeholder": "Напр. запрашэнне на дзень нараджэння дзяўчынцы 5 гадоў",
   "ai.generate.subtitle": "З тэкставага запыту, за секунды",
   "ai.write.title": "Напісаць тэкст",
   "ai.write.subtitle": "Загалоўкі і подпісы для твайго дызайну",

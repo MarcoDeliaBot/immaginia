@@ -543,6 +543,8 @@ export const el: Record<TranslationKey, string> = {
   "ai.hub.desc": "Ένα άγγιγμα, μία σπίθα. Εμείς αναλαμβάνουμε το βαρετό κομμάτι.",
   "ai.hub.pick": "Διάλεξε μια μαγεία: εμείς αναλαμβάνουμε το βαρετό κομμάτι.",
   "ai.magicDesign.subtitle": "Ένα ολόκληρο σχέδιο από μία πρόταση",
+  "ai.magicStart.subtitle": "Από τη λευκή σελίδα σε μια πρώτη πρόταση σε επίπεδα",
+  "ai.magicStart.placeholder": "Π.χ. πρόσκληση γενεθλίων για κορίτσι 5 ετών",
   "ai.generate.subtitle": "Από ένα κείμενο, σε δευτερόλεπτα",
   "ai.write.title": "Γράψε το κείμενο",
   "ai.write.subtitle": "Τίτλοι και λεζάντες για το σχέδιό σου",

@@ -543,6 +543,8 @@ export const bg: Record<TranslationKey, string> = {
   "ai.hub.desc": "Едно докосване, една искра. Ние поемаме скучната част.",
   "ai.hub.pick": "Избери магия: ние поемаме скучната част.",
   "ai.magicDesign.subtitle": "Цял дизайн от едно изречение",
+  "ai.magicStart.subtitle": "От празна страница до първо предложение в слоеве",
+  "ai.magicStart.placeholder": "Напр. покана за рожден ден на 5-годишна",
   "ai.generate.subtitle": "От текстова заявка, за секунди",
   "ai.write.title": "Напиши текста",
   "ai.write.subtitle": "Заглавия и надписи за твоя дизайн",

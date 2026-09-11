@@ -365,6 +365,8 @@ export const enEditor = {
   "ai.hub.desc": "One tap, one spark. We handle the boring part.",
   "ai.hub.pick": "Pick a magic: we handle the boring part.",
   "ai.magicDesign.subtitle": "A whole design from one sentence",
+  "ai.magicStart.subtitle": "From a blank page to a first proposal made of layers",
+  "ai.magicStart.placeholder": "E.g. birthday invitation for a 5-year-old girl",
   "ai.generate.subtitle": "From a text prompt, in seconds",
   "ai.write.title": "Write the text",
   "ai.write.subtitle": "Titles and captions for your design",

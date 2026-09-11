@@ -543,6 +543,8 @@ export const mt: Record<TranslationKey, string> = {
   "ai.hub.desc": "Tap wieħed, xrara waħda. Il-parti tad-dwejjaq nieħdu ħsiebha aħna.",
   "ai.hub.pick": "Agħżel maġija: il-parti tad-dwejjaq nieħdu ħsiebha aħna.",
   "ai.magicDesign.subtitle": "Disinn sħiħ minn sentenza waħda",
+  "ai.magicStart.subtitle": "Minn paġna vojta għall-ewwel proposta fi strati",
+  "ai.magicStart.placeholder": "Pereż. stiedna ta' għeluq ta' 5 snin għal tifla",
   "ai.generate.subtitle": "Minn prompt ta' test, fi ftit sekondi",
   "ai.write.title": "Ikteb it-test",
   "ai.write.subtitle": "Titli u captions għad-disinn tiegħek",

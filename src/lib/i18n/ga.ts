@@ -543,6 +543,8 @@ export const ga: Record<TranslationKey, string> = {
   "ai.hub.desc": "Cnag amháin, splanc amháin. Déanaimidne an chuid leadránach.",
   "ai.hub.pick": "Roghnaigh draíocht: déanaimidne an chuid leadránach.",
   "ai.magicDesign.subtitle": "Dearadh iomlán ó abairt amháin",
+  "ai.magicStart.subtitle": "Ón leathanach bán go dtí an chéad mholadh i sraitheanna",
+  "ai.magicStart.placeholder": "M.sh. cuireadh breithlae do chailín 5 mbliana",
   "ai.generate.subtitle": "Ó leid téacs, i soicindí",
   "ai.write.title": "Scríobh an téacs",
   "ai.write.subtitle": "Teidil agus fotheidil do do dhearadh",

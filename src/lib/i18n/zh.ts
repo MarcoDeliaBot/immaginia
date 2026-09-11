@@ -1332,6 +1332,8 @@ export const zh: Record<TranslationKey, string> = {
   "ai.hub.desc": "一次点击，一点灵感。无聊的部分交给我们。",
   "ai.hub.pick": "挑一个魔法：无聊的部分交给我们。",
   "ai.magicDesign.subtitle": "一句话生成整个设计",
+  "ai.magicStart.subtitle": "从空白页面到第一个分层提案",
+  "ai.magicStart.placeholder": "例如：5 岁女孩生日邀请函",
   "ai.generate.subtitle": "输入文字提示，几秒生成",
   "ai.write.title": "写文案",
   "ai.write.subtitle": "为你的设计写标题和文案",

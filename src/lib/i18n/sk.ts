@@ -543,6 +543,8 @@ export const sk: Record<TranslationKey, string> = {
   "ai.hub.desc": "Jedno klepnutie, jedna iskra. O nudnú časť sa postaráme my.",
   "ai.hub.pick": "Vyber kúzlo: o nudnú časť sa postaráme my.",
   "ai.magicDesign.subtitle": "Celý návrh z jednej vety",
+  "ai.magicStart.subtitle": "Z prázdnej stránky k prvému návrhu vo vrstvách",
+  "ai.magicStart.placeholder": "Napr. pozvánka na narodeniny pre 5ročnú dievčinu",
   "ai.generate.subtitle": "Z textového zadania, za pár sekúnd",
   "ai.write.title": "Napísať text",
   "ai.write.subtitle": "Titulky a popisky pre tvoj návrh",

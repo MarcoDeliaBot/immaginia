@@ -543,6 +543,8 @@ export const ro: Record<TranslationKey, string> = {
   "ai.hub.desc": "O atingere, o scânteie. De partea plictisitoare ne ocupăm noi.",
   "ai.hub.pick": "Alege o magie: de partea plictisitoare ne ocupăm noi.",
   "ai.magicDesign.subtitle": "Un design întreg dintr-o singură frază",
+  "ai.magicStart.subtitle": "De la pagină albă la o primă propunere în straturi",
+  "ai.magicStart.placeholder": "Ex. invitație de aniversare pentru o fată de 5 ani",
   "ai.generate.subtitle": "Dintr-un text, în câteva secunde",
   "ai.write.title": "Scrie textul",
   "ai.write.subtitle": "Titluri și legende pentru designul tău",

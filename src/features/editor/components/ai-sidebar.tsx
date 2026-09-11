@@ -14,6 +14,7 @@ import {
   Presentation,
   Sparkles,
   Shuffle,
+  Rocket,
   SquareSplitHorizontal,
   Type,
   Wand2,
@@ -23,6 +24,8 @@ import { usePaywall } from "@/features/subscriptions/hooks/use-paywall";
 
 import { ActiveTool, Editor } from "@/features/editor/types";
 import { PannelloAiCanvas } from "@/features/editor/components/pannello-assistente-tela";
+import { componiProposta } from "@/features/editor/utils/magic-start";
+import { disegnaProposta } from "@/features/editor/utils/magic-start-render";
 import { ToolSidebarClose } from "@/features/editor/components/tool-sidebar-close";
 import { ToolSidebarHeader } from "@/features/editor/components/tool-sidebar-header";
 
@@ -76,7 +79,7 @@ interface AiSidebarProps {
 /** Dove si ricorda che le presentazioni vanno fatte col Brand Kit. */
 const CHIAVE_BRAND_DECK = "immaginia.deck.conBrand";
 
-type Mode = "menu" | "genera" | "scrivi" | "magic" | "presentazione" | "switch" | "expand" | "traduci" | "schizzo";
+type Mode = "menu" | "genera" | "scrivi" | "magic" | "presentazione" | "switch" | "expand" | "traduci" | "schizzo" | "magicstart";
 
 const Action = ({
   icon: Icon,
@@ -141,6 +144,8 @@ export const AiSidebar = ({
   // Voce 254/207: la riga che parla — la quota che resta, i rifiuti della
   // rotta con le parole giuste. Null = niente da dire.
   const [espandiMessaggio, setEspandiMessaggio] = useState<string | null>(null);
+  // VOCE 148 (tranche 2, incarico 205) — MAGIC START: il prompt della persona.
+  const [magicStartPrompt, setMagicStartPrompt] = useState("");
 
   // ── VOCE 156: TRADUCI IL TESTO DELL'IMMAGINE ──
   // Il ponte (OCR → traduzione → ricomposizione verificata) vive in
@@ -486,6 +491,29 @@ export const AiSidebar = ({
     }
   };
 
+  // ── VOCE 148 (tranche 2, incarico 205): MAGIC START, dal prompt alla tela.
+  // La proposta nasce in LOCALE dal modulo puro: nessun fetch, nessuna
+  // mutation, nessun motore a consumo — lo conta la smoke. Il Brand Kit
+  // dell'editor (useBrandKit) ha `colori: string[]` e niente
+  // primario/secondario/testo: senza una mappatura inventata, la palette di
+  // magic-start guida (le scelte grafiche sono la tranche 3). ──
+  const avviaMagicStart = () => {
+    const prompt = magicStartPrompt.trim();
+    if (!prompt || !editor) return;
+    const ws = editor.getWorkspace();
+    if (!ws) return;
+    const proposta = componiProposta({
+      prompt,
+      formato: {
+        larghezza: (ws.width as number) ?? 1080,
+        altezza: (ws.height as number) ?? 1080,
+      },
+    });
+    disegnaProposta(editor, proposta);
+    toast.success(proposta.suggerimento);
+    onChangeActiveTool("select");
+  };
+
   // ── LA GENERAZIONE DICE ANCHE SUL FOGLIO CHE STA LAVORANDO (voce 95) ──
   // Marco l'ha nominata per nome fra le operazioni che devono avere i tre stati.
   // Qui c'è però una differenza vera dalle altre, e va detta: l'immagine **non
@@ -644,6 +672,15 @@ export const AiSidebar = ({
               title="Magic Design (beta)"
               subtitle={t("ai.magicDesign.subtitle")}
               onClick={() => setMode("magic")}
+            />
+            {/* VOCE 148 (tranche 2, incarico 205): l'ingresso di Magic Start.
+                Titolo FISSO come il fratello sopra: è un nome di prodotto. */}
+            <Action
+              icon={Rocket}
+              title="Magic Start"
+              subtitle={t("ai.magicStart.subtitle")}
+              testid="ai-entra-magic-start"
+              onClick={() => setMode("magicstart")}
             />
             <Action
               icon={Shuffle}
@@ -874,6 +911,44 @@ export const AiSidebar = ({
                 {espandiMessaggio}
               </p>
             )}
+          </div>
+        )}
+
+        {mode === "magicstart" && (
+          <div className="p-4 space-y-4">
+            <button
+              onClick={() => setMode("menu")}
+              className="flex items-center gap-1 text-[13px] text-muted-foreground hover:text-foreground transition"
+            >
+              <ChevronLeft className="size-4" /> {t("common.back")}
+            </button>
+            <div>
+              <p className="text-nota font-semibold text-foreground">Magic Start</p>
+              <p className="mt-1 text-[13px] leading-snug text-muted-foreground">
+                {t("ai.magicStart.subtitle")}
+              </p>
+            </div>
+            <Textarea
+              data-testid="magic-start-prompt"
+              value={magicStartPrompt}
+              onChange={(event) => setMagicStartPrompt(event.target.value)}
+              onKeyDown={(event) => {
+                if ((event.ctrlKey || event.metaKey) && event.key === "Enter") {
+                  event.preventDefault();
+                  avviaMagicStart();
+                }
+              }}
+              placeholder={t("ai.magicStart.placeholder")}
+              className="min-h-[140px] w-full rounded-xl border bg-card p-3 text-[16px] leading-snug outline-none focus:border-primary/50"
+            />
+            <Button
+              data-testid="magic-start-vai"
+              disabled={!magicStartPrompt.trim()}
+              onClick={avviaMagicStart}
+              className="h-11 w-full grad-magia text-[14px] text-primary-foreground hover:brightness-105"
+            >
+              <Rocket className="mr-2 size-4" /> Magic Start
+            </Button>
           </div>
         )}
 

@@ -543,6 +543,8 @@ export const hu: Record<TranslationKey, string> = {
   "ai.hub.desc": "Egy koppintás, egy szikra. Az unalmas részt mi intézzük.",
   "ai.hub.pick": "Válassz egy varázslatot: az unalmas részt mi intézzük.",
   "ai.magicDesign.subtitle": "Egy teljes dizájn egyetlen mondatból",
+  "ai.magicStart.subtitle": "Az üres oldalról az első réteges javaslatig",
+  "ai.magicStart.placeholder": "Pl. meghívó egy 5 éves kislány születésnapjára",
   "ai.generate.subtitle": "Egy szöveges utasításból, másodpercek alatt",
   "ai.write.title": "Írd meg a szöveget",
   "ai.write.subtitle": "Címek és feliratok a dizájnodhoz",
