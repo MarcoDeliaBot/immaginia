@@ -66,7 +66,7 @@ const banco = (modifiche: Partial<DipendenzeInvio> = {}) => {
     giaAccettata: async () => false,
     rifiutataDiRecente: async () => false,
     duplicata: async () => false,
-    consumaLimite: () => {
+    consumaLimite: async () => {
       conteggi.limiti += 1;
       return { allowed: true, retryAfter: 0 };
     },
@@ -148,7 +148,7 @@ test("il valore di partenza è «nessuno»: nessuno diventa contattabile per ine
 // ── Il limite non si aggira saltando l'interfaccia ───────────────────────────
 test("limite finito: rifiuto con l'attesa, zero scritture, zero notifiche", async () => {
   const { deps, conteggi } = banco({
-    consumaLimite: () => ({ allowed: false, retryAfter: 3_600 }),
+    consumaLimite: async () => ({ allowed: false, retryAfter: 3_600 }),
   });
   const esito = await invia(deps);
   assert.deepEqual(esito, {
@@ -274,7 +274,7 @@ test("nessun modo di dire no fa partire una notifica", async () => {
     ["già in attesa", { giaInAttesa: async () => true }, {}],
     ["rifiutata di recente", { rifiutataDiRecente: async () => true }, {}],
     ["duplicato", { duplicata: async () => true }, {}],
-    ["limite", { consumaLimite: () => ({ allowed: false, retryAfter: 60 }) }, {}],
+    ["limite", { consumaLimite: async () => ({ allowed: false, retryAfter: 60 }) }, {}],
     [
       "database che rifiuta la riga",
       { scriviSottoIlTetto: async () => ({ esito: "duplicata" as const }) },

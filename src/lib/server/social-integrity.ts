@@ -1,7 +1,9 @@
 import { sql } from "drizzle-orm";
 
 import { db } from "@/db/drizzle";
-import { consumeRateLimit } from "@/lib/rate-limit";
+import type { RateLimitDecision } from "@/lib/rate-limit";
+import { consumeRateLimitCondiviso } from "@/lib/rate-limit-condiviso";
+import { getDbTx } from "@/db/drizzle-tx";
 
 // «publish» (voce 272, M1): pubblicare copia il disegno intero in public_design
 // ed è una scrittura come le altre — prima non aveva nessun freno a raffica.
@@ -34,15 +36,19 @@ const POLICIES: Record<
   contatto: { limit: 5, windowMs: 24 * 60 * 60_000 },
 };
 
-export const consumeSocialMutation = (
+export const consumeSocialMutation = async (
   action: SocialMutation,
   userId: string,
-) => {
+): Promise<RateLimitDecision> => {
   const policy = POLICIES[action];
-  return consumeRateLimit(
+  // VOCE 10, tranche 2 (lettera 228): le stesse chiavi e gli stessi limiti di
+  // sempre, ma sul freno CONDIVISO — con lo store acceso il tetto vale su
+  // tutte le istanze, non una volta per istanza. Assente: memoria, com'era.
+  return consumeRateLimitCondiviso(
     `social:${action}:user:${userId}`,
     policy.limit,
     policy.windowMs,
+    getDbTx,
   );
 };
 

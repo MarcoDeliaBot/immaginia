@@ -91,10 +91,23 @@ export const setRateLimitStore = (store: RateLimitStore) => {
 export const getRateLimitStore = (): RateLimitStore => active;
 
 /** Diagnostica per il pannello Admin: che cosa sta davvero limitando. */
-export const describeRateLimitStore = () => ({
-  store: active.name,
-  distributed: active.distributed,
-  note: active.distributed
-    ? "Il conteggio è condiviso fra tutte le istanze."
-    : "Conteggio per istanza: blocca raffiche e brute force, non una botnet distribuita.",
-});
+export const describeRateLimitStore = () => {
+  // VOCE 10, tranche 2 (lettera 228): la descrizione dice anche la MODALITÀ
+  // scelta (memoria / postgres) e se il conteggio dei freni condivisi è
+  // davvero distribuito. ⚠️ `store`, `distributed` e il testo
+  // «distributed: false» restano: è il cancello di resilienza (5.5) a
+  // pretenderli, e descrivono lo store SINCRONO, che resta per istanza.
+  const modalita = process.env.RATE_LIMIT_STORE?.trim().toLowerCase() || "memoria";
+  const condiviso = modalita === "postgres";
+  return {
+    store: active.name,
+    distributed: active.distributed,
+    modalita,
+    condiviso,
+    note: condiviso
+      ? "Freni condivisi accesi: il conteggio sta nella tabella rate_limit_bucket, vale su tutte le istanze."
+      : active.distributed
+        ? "Il conteggio è condiviso fra tutte le istanze."
+        : "Conteggio per istanza: blocca raffiche e brute force, non una botnet distribuita. Per il conteggio condiviso serve RATE_LIMIT_STORE=postgres (e la tabella, 201 T3 f3).",
+  };
+};

@@ -294,7 +294,7 @@ const app = new Hono()
       // publish era l'unica senza, e ogni chiamata costa una SELECT + un
       // upsert + evento + attività. Sta DOPO la moderazione (un account
       // limitato prende 403, non 429) e PRIMA di ogni lettura dal database.
-      const rateLimit = socialMutationLimit("publish", id);
+      const rateLimit = await socialMutationLimit("publish", id);
       if (rateLimit) return c.json(rateLimit, 429);
 
       // deve possedere il progetto · egress-ok: pubblicare significa copiarne il disegno
@@ -412,7 +412,7 @@ const app = new Hono()
     async (c) => {
       const id = c.get("authUser").token?.id;
       if (!id) return c.json({ error: "Unauthorized" }, 401);
-      const rateLimit = socialMutationLimit("like", id);
+      const rateLimit = await socialMutationLimit("like", id);
       if (rateLimit) return c.json(rateLimit, 429);
       const { projectId } = c.req.valid("param");
       try {
@@ -496,7 +496,7 @@ app.post(
   async (c) => {
     const me = c.get("authUser").token?.id;
     if (!me) return c.json({ error: "Unauthorized" }, 401);
-    const rateLimit = socialMutationLimit("follow", me);
+    const rateLimit = await socialMutationLimit("follow", me);
     if (rateLimit) return c.json(rateLimit, 429);
     const handle = c.req.valid("param").handle.toLowerCase().trim();
     const target = await userIdByHandle(handle);
@@ -713,7 +713,7 @@ app.post(
   async (c) => {
     const me = c.get("authUser").token?.id;
     if (!me) return c.json({ error: "Unauthorized" }, 401);
-    const rateLimit = socialMutationLimit("remix", me);
+    const rateLimit = await socialMutationLimit("remix", me);
     if (rateLimit) return c.json(rateLimit, 429);
     const { id } = c.req.valid("param");
     try {
@@ -810,7 +810,7 @@ app.post(
   async (c) => {
     const me = c.get("authUser").token?.id;
     if (!me) return c.json({ error: "Unauthorized" }, 401);
-    const rateLimit = socialMutationLimit("comment", me);
+    const rateLimit = await socialMutationLimit("comment", me);
     if (rateLimit) return c.json(rateLimit, 429);
     const { designId } = c.req.valid("param");
     const text = c.req.valid("json").text.trim();
@@ -917,7 +917,7 @@ app.post(
   async (c) => {
     const me = c.get("authUser").token?.id;
     if (!me) return c.json({ error: "Unauthorized" }, 401);
-    const rateLimit = socialMutationLimit("report", me);
+    const rateLimit = await socialMutationLimit("report", me);
     if (rateLimit) return c.json(rateLimit, 429);
     const { commentId } = c.req.valid("param");
     if (await commentoSuDesignDemo(commentId)) {
@@ -1054,7 +1054,7 @@ app.post(
   async (c) => {
     const me = c.get("authUser").token?.id;
     if (!me) return c.json({ error: "Unauthorized" }, 401);
-    const rateLimit = socialMutationLimit("report", me);
+    const rateLimit = await socialMutationLimit("report", me);
     if (rateLimit) return c.json(rateLimit, 429);
     const input = c.req.valid("json");
     // ⚠️ PRIMA della segnalazione E del ticket: segnalare uno snapshot

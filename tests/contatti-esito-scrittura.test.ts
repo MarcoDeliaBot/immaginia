@@ -48,7 +48,7 @@ const banco = (scrittura: EsitoScrittura) => {
     giaAccettata: async () => false,
     rifiutataDiRecente: async () => false,
     duplicata: async () => false,
-    consumaLimite: () => ({ allowed: true, retryAfter: 0 }),
+    consumaLimite: async () => ({ allowed: true, retryAfter: 0 }),
     scriviSottoIlTetto: async () => {
       conteggi.inserimenti += 1;
       return scrittura;

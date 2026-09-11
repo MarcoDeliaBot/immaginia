@@ -45,7 +45,7 @@ interface AbuseResponse {
   entries: AbuseEntry[];
   counts: { suspect: number; watch: number; reviewed: number };
   moderazione?: Record<string, StatoModerazione>;
-  rateLimit: { store: string; distributed: boolean; note: string };
+  rateLimit: { store: string; distributed: boolean; note: string; modalita: string; condiviso: boolean };
 }
 
 const LEVEL_STYLE: Record<AbuseLevel, string> = {
@@ -211,6 +211,7 @@ export const AdminAbuseConsole = ({ adminKey }: { adminKey: string }) => {
           <span>
             Limitatore: <b>{data.rateLimit.store}</b>
             {data.rateLimit.distributed ? " (condiviso)" : " (per istanza)"}
+            · Modalità freni condivisi: <b>{data.rateLimit.modalita}</b>{data.rateLimit.condiviso ? "" : " (conteggio per istanza)"}
           </span>
           <span className="text-adm-muted">{data.rateLimit.note}</span>
         </p>

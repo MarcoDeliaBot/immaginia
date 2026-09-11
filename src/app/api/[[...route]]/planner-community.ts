@@ -139,7 +139,7 @@ export const createPlannerCommunityApp = (
     .post("/:publicationId/report", verifyAuth(), zValidator("json", reportBody), async (c) => {
       const userId = me(c);
       if (!userId) return c.json({ error: "Unauthorized" }, 401);
-      const tetto = socialMutationLimit("report", userId);
+      const tetto = await socialMutationLimit("report", userId);
       if (tetto) return c.json(tetto, 429);
 
       const publicationId = c.req.param("publicationId");

@@ -47,6 +47,15 @@ const CONVERTITE = [
 const sincroni = (testo: string): number =>
   (testo.match(/consumeRateLimit(?!Condiviso)\(/g) ?? []).length;
 
+// ── VOCE 10, TRANCHE 2 (lettera 228): anche le LIB del server ──
+// Gli ultimi due freni sincroni: `consumeSocialMutation` (social-integrity)
+// e `guardiaScritturaSocial` (social-write-guard). Stesse tre asserzioni
+// delle rotte: zero sincroni, il getDbTx, l'import ripulito.
+const CONVERTITE_LIB = [
+  "src/lib/server/social-integrity.ts",
+  "src/lib/server/social-write-guard.ts",
+];
+
 describe("rate limit tranche 1 (152): il cricchetto statico", () => {
   test("zero freni sincroni nelle 13 rotte, ogni chiamata col suo getDbTx", () => {
     const perFile: Record<string, number> = {};
@@ -72,6 +81,26 @@ describe("rate limit tranche 1 (152): il cricchetto statico", () => {
       totale >= 29,
       `attese almeno 29 chiamate convertite, trovate ${totale}: ${JSON.stringify(perFile)}`,
     );
+  });
+
+  test("tranche 2: i due freni di lib/server sono convertiti, e il totale sale di 2", () => {
+    let convertite = 0;
+    for (const rel of CONVERTITE_LIB) {
+      const testo = readFileSync(join(QUI, "..", rel), "utf8");
+      assert.equal(sincroni(testo), 0, `${rel} ha ancora un freno sincrono`);
+      assert.ok(
+        /,\s*getDbTx(?:Produzione)?[,)]/.test(testo),
+        `${rel} non chiama il freno condiviso`,
+      );
+      assert.ok(
+        !/import \{[^}]*\bconsumeRateLimit\b(?!Condiviso)[^}]*\} from "@\/lib\/rate-limit"/.test(testo),
+        `${rel}: l'import di consumeRateLimit non è stato ripulito`,
+      );
+      convertite += 1;
+    }
+    assert.equal(convertite, CONVERTITE_LIB.length + 0, "elenco disallineato");
+    // il totale atteso sale di 2: i due freni che prima erano in memoria
+    assert.equal(convertite, 2, "i due file della tranche 2 non sono coperti");
   });
 
   test("l'eccezione 152 su ai.ts è risolta dalla 166: il freno è condiviso", () => {

@@ -125,7 +125,7 @@ const database = () => {
     duplicata: async () => false,
     // ⚠️ Sempre sì: è un'istanza appena avviata, col contatore in memoria a
     // zero. È il caso per cui il tetto nel database è stato introdotto.
-    consumaLimite: () => ({ allowed: true, retryAfter: 0 }),
+    consumaLimite: async () => ({ allowed: true, retryAfter: 0 }),
     scriviSottoIlTetto,
     notifica: async () => {},
     registra: () => {},

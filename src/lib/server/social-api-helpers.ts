@@ -39,11 +39,11 @@ export const socialEventContext = (context: Context) => {
   };
 };
 
-export const socialMutationLimit = (
+export const socialMutationLimit = async (
   action: SocialMutation,
   userId: string,
-): { error: "rate-limit"; retryAfter: number } | null => {
-  const result = consumeSocialMutation(action, userId);
+): Promise<{ error: "rate-limit"; retryAfter: number } | null> => {
+  const result = await consumeSocialMutation(action, userId);
   return result.allowed
     ? null
     : { error: "rate-limit", retryAfter: result.retryAfter };
