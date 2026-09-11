@@ -13,6 +13,10 @@ Destinatario: **Gemello 2**, in coda dopo la 229 (che aspetta il sì di Marco su
 - Il cuore è **dell'utente e della sua immagine**: nessun giudizio AI, nessun
   punteggio, nessuna classifica tra persone diverse. Il gusto di ognuno è
   privato e la gallery lo rispetta.
+- **Il giudizio dell'utente è INSINDACABILE** (parola di Marco): se decide
+  che un'immagine è tra le migliori, è tra le migliori. Nessun sistema la
+  valuta, nessun controllo la contesta, nessun algoritmo la riordina di
+  testa sua. Il cuore è la regola tutta intera.
 
 ## Lo stato reale (dalla misura della 332)
 
