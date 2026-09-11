@@ -1288,6 +1288,7 @@ export const ro: Record<TranslationKey, string> = {
   "video.fx.blur": "Neclar",
   "video.split": "Împarte",
   "video.splitTip": "Împarte clipul la cursor",
+  "video.splitAudioTip": "Împarte pista audio la cursor",
   "video.music": "Muzică",
   "video.musicAdd": "Adaugă muzică de fundal",
   "video.musicVolume": "Volum muzică",

@@ -1288,6 +1288,7 @@ export const lv: Record<TranslationKey, string> = {
   "video.fx.blur": "Izpludināt",
   "video.split": "Sadalīt",
   "video.splitTip": "Sadalīt klipu kursora pozīcijā",
+  "video.splitAudioTip": "Sadaliet skaņas celiņu pie kursora",
   "video.music": "Mūzika",
   "video.musicAdd": "Pievienot fona mūziku",
   "video.musicVolume": "Mūzikas skaļums",

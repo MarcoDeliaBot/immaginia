@@ -1285,6 +1285,7 @@ export const ru: Record<TranslationKey, string> = {
   "video.fx.blur": "Размытие",
   "video.split": "Разделить",
   "video.splitTip": "Разделить клип по курсору",
+  "video.splitAudioTip": "Разделить звуковую дорожку в позиции курсора",
   "video.music": "Музыка",
   "video.musicAdd": "Добавить фоновую музыку",
   "video.musicVolume": "Громкость музыки",

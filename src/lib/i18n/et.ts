@@ -1288,6 +1288,7 @@ export const et: Record<TranslationKey, string> = {
   "video.fx.blur": "Hägu",
   "video.split": "Poolita",
   "video.splitTip": "Jaga klipp esitusjoone kohalt",
+  "video.splitAudioTip": "Jagage helirada esituspeaga",
   "video.music": "Muusika",
   "video.musicAdd": "Lisa taustamuusika",
   "video.musicVolume": "Muusika helitugevus",

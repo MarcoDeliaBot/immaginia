@@ -1288,6 +1288,7 @@ export const ca: Record<TranslationKey, string> = {
   "video.fx.blur": "Difuminat",
   "video.split": "Divideix",
   "video.splitTip": "Divideix el clip al cursor",
+  "video.splitAudioTip": "Divideix la pista d'àudio al cursor",
   "video.music": "Música",
   "video.musicAdd": "Afegeix música de fons",
   "video.musicVolume": "Volum de la música",

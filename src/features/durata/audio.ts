@@ -9,10 +9,11 @@
 // hanno una durata e dentro cui l'audio ha un tempo. Quando le presentazioni
 // arriveranno, l'audio entra senza riscritture.
 //
-// ── I QUATTRO COMANDI (e solo quelli) ──
+// ── I CINQUE COMANDI (e solo quelli) ──
 // Taglio delle estremità trascinando, punto d'inizio sulla timeline, volume,
-// dissolvenza in entrata e in uscita. Nient'altro: il taglio in mezzo, il
-// loop, la velocità e il tono stanno nella voce del sorpasso, non qui.
+// dissolvenza in entrata e in uscita — e, dalla voce 165, il TAGLIO IN MEZZO:
+// la traccia si divide al cursore in due che suonano (`dividiTraccia`). Il
+// loop, la velocità e il tono restano nella voce del sorpasso, non qui.
 //
 // ── UNA TRACCIA DALLA UI, MOLTE DAL MODELLO ──
 // Canva dà una traccia nelle slide e fino a 50 nei video: se inchiodassimo
@@ -200,6 +201,75 @@ export const filtroUscita = (t: TracciaAudio, ingresso: number): string => {
     pezzi.push(`afade=t=out:st=${inizioUscita.toFixed(3)}:d=${t.fadeOut.toFixed(3)}`);
   }
   return `[${ingresso}:a]${pezzi.join(",")}[a${t.id}]`;
+};
+
+/**
+ * VOCE 165 — IL TAGLIO IN MEZZO: la traccia si divide al cursore in due che
+ * suonano. La SINISTRA resta dove era e conserva l'id (è lei che resta
+ * selezionata); la DESTRA nasce con un id nuovo, comincia dove finisce la
+ * sinistra e riparte dal punto giusto della SORGENTE. Le dissolvenze
+ * ripartono per metà (D2): l'entrata resta alla sinistra, l'uscita va alla
+ * destra — una dissolvenza d'ingresso a metà brano non significa niente.
+ * Volume, assetId, name, crediti e licenza viaggiano in entrambe.
+ *
+ * `null` se il taglio non c'entra: fuori da (inizio + MIN, fine − MIN) una
+ * delle due metà non si afferrerebbe più, e un taglio che genera un incidente
+ * non è un taglio. Con `trimOut` a zero (durata non letta) si usa
+ * `durataSorgente`, se il chiamante la sa.
+ */
+export const dividiTraccia = (
+  t: TracciaAudio,
+  istante: number,
+  durataSorgente = 0,
+): [TracciaAudio, TracciaAudio] | null => {
+  const durataNota =
+    t.trimOut > t.trimIn
+      ? durataTraccia(t)
+      : durataSorgente > 0
+        ? Math.max(0, durataSorgente - t.trimIn)
+        : 0;
+  if (durataNota <= 0) return null;
+  const inizio = t.start + MIN_DURATA_AUDIO;
+  const fine = t.start + durataNota - MIN_DURATA_AUDIO;
+  if (istante <= inizio || istante >= fine) return null;
+  const taglioSorgente = t.trimIn + (istante - t.start);
+  const sinistra: TracciaAudio = { ...t, trimOut: taglioSorgente, fadeOut: 0 };
+  const destra: TracciaAudio = {
+    ...t,
+    id: "a" + Math.random().toString(36).slice(2, 9),
+    start: istante,
+    trimIn: taglioSorgente,
+    // una sorgente di cui non si sa ancora la fine (trimOut a zero) che ha
+    // una metà destra non può restare «durata ignota»: la chiusura al file,
+    // se il chiamante la sa, altrimenti resta aperta come prima.
+    trimOut: t.trimOut > 0 ? t.trimOut : durataSorgente > 0 ? durataSorgente : 0,
+    fadeIn: 0,
+  };
+  return [sinistra, destra];
+};
+
+/**
+ * VOCE 165 — GLI ARGOMENTI DELL'EXPORT a N tracce: generalizza la riga
+ * scritta a mano per la traccia unica. Un `-i` per ciascuna traccia (le metà
+ * di un taglio possono puntare allo stesso file: ffmpeg lo legge due volte),
+ * i filtri in catena e l'`amix` che somma voci + N audio. Puro: le prove lo
+ * confrontano con gli argomenti di oggi senza eseguire ffmpeg.
+ */
+export const argomentiMix = (
+  tracce: readonly TracciaAudio[],
+  nomiFile: readonly string[],
+): string[] => {
+  const args: string[] = [];
+  for (const nome of nomiFile) args.push("-i", nome);
+  args.push(
+    "-filter_complex",
+    `${tracce.map((t, i) => filtroUscita(t, i + 1)).join(";")};[0:a]${tracce
+      .map((t) => `[a${t.id}]`)
+      .join("")}amix=inputs=${tracce.length + 1}:duration=first:dropout_transition=0[a]`,
+    "-map", "0:v",
+    "-map", "[a]",
+  );
+  return args;
 };
 
 // ── IL FORMATO DI USCITA: se non suona, si dice PRIMA ────────────────────────

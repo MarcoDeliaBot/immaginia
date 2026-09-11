@@ -1288,6 +1288,7 @@ export const fi: Record<TranslationKey, string> = {
   "video.fx.blur": "Sumennus",
   "video.split": "Jaa",
   "video.splitTip": "Jaa leike toistokohdasta",
+  "video.splitAudioTip": "Jaa ääniraita toistopäässä",
   "video.music": "Musiikki",
   "video.musicAdd": "Lisää taustamusiikki",
   "video.musicVolume": "Musiikin voimakkuus",

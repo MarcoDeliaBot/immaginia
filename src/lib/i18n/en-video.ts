@@ -84,6 +84,7 @@ export const enVideo = {
   "video.fx.blur": "Blur",
   "video.split": "Split",
   "video.splitTip": "Split the clip at the playhead",
+  "video.splitAudioTip": "Split the audio track at the playhead",
   "video.music": "Music",
   "video.musicAdd": "Add background music",
   "video.musicVolume": "Music volume",

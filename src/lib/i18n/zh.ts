@@ -2272,6 +2272,7 @@ export const zh: Record<TranslationKey, string> = {
   "video.fx.blur": "模糊",
   "video.split": "分割",
   "video.splitTip": "在播放头处分割片段",
+  "video.splitAudioTip": "在播放头处分割音轨",
   "video.music": "音乐",
   "video.musicAdd": "添加背景音乐",
   "video.musicVolume": "音乐音量",

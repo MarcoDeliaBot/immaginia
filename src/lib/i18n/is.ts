@@ -1288,6 +1288,7 @@ export const is: Record<TranslationKey, string> = {
   "video.fx.blur": "Móða",
   "video.split": "Skipta",
   "video.splitTip": "Skipta klippunni við bendilinn",
+  "video.splitAudioTip": "Klipptu hljóðsporið við afspilunarhausinn",
   "video.music": "Tónlist",
   "video.musicAdd": "Bæta við bakgrunnstónlist",
   "video.musicVolume": "Hljóðstyrkur tónlistar",

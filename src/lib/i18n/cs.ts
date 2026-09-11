@@ -1288,6 +1288,7 @@ export const cs: Record<TranslationKey, string> = {
   "video.fx.blur": "Rozostření",
   "video.split": "Rozdělit",
   "video.splitTip": "Rozdělit klip v místě přehrávání",
+  "video.splitAudioTip": "Rozdělte zvukovou stopu na pozici kurzoru",
   "video.music": "Hudba",
   "video.musicAdd": "Přidat hudbu na pozadí",
   "video.musicVolume": "Hlasitost hudby",

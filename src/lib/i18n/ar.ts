@@ -2272,6 +2272,7 @@ export const ar: Record<TranslationKey, string> = {
   "video.fx.blur": "ضبابي",
   "video.split": "تقسيم",
   "video.splitTip": "قسّم المقطع عند مؤشر التشغيل",
+  "video.splitAudioTip": "اقسم مسار الصوت عند المؤشر",
   "video.music": "موسيقى",
   "video.musicAdd": "إضافة موسيقى خلفية",
   "video.musicVolume": "مستوى صوت الموسيقى",

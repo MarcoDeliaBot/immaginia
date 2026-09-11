@@ -1288,6 +1288,7 @@ export const uk: Record<TranslationKey, string> = {
   "video.fx.blur": "Розмиття",
   "video.split": "Розділити",
   "video.splitTip": "Розділити кліп на позиції курсора",
+  "video.splitAudioTip": "Розділіть звукову доріжку на курсорі",
   "video.music": "Музика",
   "video.musicAdd": "Додати фонову музику",
   "video.musicVolume": "Гучність музики",

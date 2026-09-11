@@ -1288,6 +1288,7 @@ export const sv: Record<TranslationKey, string> = {
   "video.fx.blur": "Oskärpa",
   "video.split": "Dela",
   "video.splitTip": "Dela klippet vid spelhuvudet",
+  "video.splitAudioTip": "Dela ljudspåret vid spelhuvudet",
   "video.music": "Musik",
   "video.musicAdd": "Lägg till bakgrundsmusik",
   "video.musicVolume": "Musikvolym",
