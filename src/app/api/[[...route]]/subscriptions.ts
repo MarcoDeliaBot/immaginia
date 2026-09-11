@@ -6,6 +6,7 @@ import { verifyAuth } from "@hono/auth-js";
 import { zValidator } from "@hono/zod-validator";
 
 import { fasciaDaPriceIdIn, risolviPrezzoIn } from "@/features/prezzi/listino-prezzi";
+import { preavvisoDellaRiga } from "@/features/prezzi/preavviso";
 import { faseDovuta } from "@/features/prezzi/fase-dovuta";
 import { primaAttivazionePagata } from "@/lib/server/prima-attivazione";
 import { postiPromo } from "@/lib/server/promo";
@@ -130,10 +131,19 @@ const app = new Hono()
     // lezione di `canMoveTo` sulla Bacheca (25/7), scritta li' e valida qui.
     const stato = statoAbbonamento(subscription);
 
+    // ── VOCE 102 (lettera 222): IL PREAVVISO DELL'AUMENTO IN /CURRENT ──
+    // È calcolato dal 17/8 ma nessuna rotta lo restituiva. Il posto naturale
+    // è qui: la stessa risposta che dice «attivo» dice anche «da questa data
+    // costerà quello» — l'account può mostrarlo senza una richiesta sua.
+    const preavviso = subscription
+      ? preavvisoDellaRiga(process.env, subscription)
+      : null;
+
     return c.json({
       data: {
         ...subscription,
         ...permessiAbbonamento(stato),
+        preavviso,
       },
     });
   })
