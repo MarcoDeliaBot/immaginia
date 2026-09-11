@@ -57,6 +57,13 @@
       "when": 1789023142096,
       "tag": "0007_registro_generazioni",
       "breakpoints": true
+    },
+    {
+      "idx": 8,
+      "version": "7",
+      "when": 1789023202096,
+      "tag": "0009_moderazione_propostoda",
+      "breakpoints": true
     }
   ]
 }

@@ -13,6 +13,10 @@
 // e lo stato corrente è **l'ultima riga**. Quindi:
 //   · annullare = scrivere `riabilita`, non cancellare la storia;
 //   · chi ha deciso resta scritto per sempre, perché niente viene sovrascritto;
+//   · `propostoDa` e `attoreId` sono DUE campi anche quando coincidono
+//     (voce 163: «chi ha proposto e chi ha deciso... anche quando il
+//     proponente è una persona») — oggi applicano insieme la misura, la
+//     fase 2 passerà un proponente diverso;
 //   · e fra sei mesi si può ricostruire cos'è successo a un account, riga per
 //     riga, invece di trovare un booleano senza padre.
 //
@@ -63,6 +67,8 @@ export interface StatoModerazione {
   /** Fine della sospensione, se è a tempo. */
   fino: string | null;
   attoreId: string | null;
+  /** VOCE 163 (219): il proponente, distinto da attoreId. */
+  propostoDa?: string | null;
   daQuando: string | null;
 }
 
@@ -80,6 +86,9 @@ export interface RigaAzione {
   motivo: string | null;
   fino: string | Date | null;
   attoreId: string | null;
+  /** VOCE 163 (219): chi ha PROPOSTO — distinto da chi ha deciso. Opzionale
+   * perché finché la 0009 non è passata la colonna non c'è. */
+  propostoDa?: string | null;
   createdAt: string | Date;
 }
 
@@ -107,6 +116,7 @@ export const interpretaAzione = (
     motivo: riga.motivo,
     fino,
     attoreId: riga.attoreId,
+    propostoDa: riga.propostoDa ?? null,
     daQuando: iso(riga.createdAt),
   };
 };
@@ -119,7 +129,7 @@ export const statoModerazione = async (
   try {
     const righe = rowsOf<RigaAzione>(
       await db.execute(sql`
-        SELECT "azione", "motivo", "fino", "attoreId", "createdAt"
+        SELECT "azione", "motivo", "fino", "attoreId", "propostoDa", "createdAt"
         FROM "moderation_action"
         WHERE "userId" = ${userId}
         ${filtroSoloRegistro}
@@ -158,6 +168,9 @@ export const applicaModerazione = async ({
   motivo,
   giorni,
   attoreId,
+  // VOCE 163 (lettera 219, residuo C): chi ha PROPOSTO. Mancando, coincide
+  // con chi decide (D1): due campi anche quando portano lo stesso id.
+  propostoDa,
   adesso = new Date(),
 }: {
   userId: string;
@@ -165,6 +178,7 @@ export const applicaModerazione = async ({
   motivo?: string | null;
   giorni?: number | null;
   attoreId: string | null;
+  propostoDa?: string | null;
   adesso?: Date;
 }): Promise<EsitoModerazione> => {
   const fino =
@@ -174,9 +188,10 @@ export const applicaModerazione = async ({
   try {
     await db.execute(sql`
       INSERT INTO "moderation_action"
-        ("id", "userId", "azione", "motivo", "fino", "attoreId", "createdAt")
+        ("id", "userId", "azione", "motivo", "fino", "attoreId", "propostoDa", "createdAt")
       VALUES (${crypto.randomUUID()}, ${userId}, ${azione},
-              ${motivo?.slice(0, 500) ?? null}, ${fino}, ${attoreId}, ${adesso})
+              ${motivo?.slice(0, 500) ?? null}, ${fino}, ${attoreId},
+              ${propostoDa ?? attoreId}, ${adesso})
     `);
   } catch {
     return { ok: false, stato: LIBERO };
@@ -189,6 +204,8 @@ export interface VoceStorico {
   motivo: string | null;
   fino: string | null;
   attoreId: string | null;
+  /** VOCE 163 (219): il proponente, distinto da attoreId. */
+  propostoDa?: string | null;
   quando: string | null;
 }
 
@@ -203,7 +220,7 @@ export const storicoModerazione = async (
   try {
     const righe = rowsOf<RigaAzione>(
       await db.execute(sql`
-        SELECT "azione", "motivo", "fino", "attoreId", "createdAt"
+        SELECT "azione", "motivo", "fino", "attoreId", "propostoDa", "createdAt"
         FROM "moderation_action"
         WHERE "userId" = ${userId}
         ORDER BY "createdAt" DESC
@@ -215,6 +232,7 @@ export const storicoModerazione = async (
       motivo: r.motivo,
       fino: iso(r.fino),
       attoreId: r.attoreId,
+      propostoDa: r.propostoDa ?? null,
       quando: iso(r.createdAt),
     }));
   } catch {

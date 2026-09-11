@@ -84,6 +84,8 @@ export const creaRottaModerazioneRicorso = (dip: DipendenzeRicorso) => {
           azione: "ricorso",
           motivo: testo,
           attoreId: io.id,
+          // VOCE 163 (residuo C): chi CONTESTA è il proponente della riga.
+          propostoDa: io.id,
         });
         if (!esito.ok) return c.json({ ok: false, error: "registro non disponibile" }, 503);
         return c.json({ ok: true, registro: "append-only" }, 201);
