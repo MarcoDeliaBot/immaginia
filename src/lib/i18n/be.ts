@@ -3222,5 +3222,8 @@ export const be: Record<TranslationKey, string> = {
   "video.voce.quota": "Квота ІІ на месяц скончылася.",
   "video.voce.audioGrande": "Створаны голас перавышае максімальны памер.",
   "video.voce.fallita": "Не ўдалося стварыць голас — паспрабуйце зноў.",
-  "video.voce.voice": "Голас"
+  "video.voce.voice": "Голас",
+  "musica.indietro10": "Назад на 10 секунд",
+  "musica.avanti10": "Уперад на 10 секунд",
+  "musica.progresso": "Пазіцыя ў творы",
 };

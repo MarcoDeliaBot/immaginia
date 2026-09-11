@@ -3222,5 +3222,8 @@ export const sl: Record<TranslationKey, string> = {
   "video.voce.quota": "Izčrpal si mesečno kvoto UI.",
   "video.voce.audioGrande": "Ustvarjeni glas presega največjo velikost.",
   "video.voce.fallita": "Ustvarjanje glasu ni uspelo — poskusi znova.",
-  "video.voce.voice": "Glas"
+  "video.voce.voice": "Glas",
+  "musica.indietro10": "Nazaj 10 sekund",
+  "musica.avanti10": "Naprej 10 sekund",
+  "musica.progresso": "Položaj v skladbi",
 };

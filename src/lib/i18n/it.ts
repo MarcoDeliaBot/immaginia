@@ -3222,5 +3222,8 @@ export const it: Record<TranslationKey, string> = {
   "video.voce.quota": "Hai finito la quota AI del mese.",
   "video.voce.audioGrande": "La voce generata supera la dimensione massima.",
   "video.voce.fallita": "Voce non riuscita — riprova.",
-  "video.voce.voice": "Voce"
+  "video.voce.voice": "Voce",
+  "musica.indietro10": "Indietro di 10 secondi",
+  "musica.avanti10": "Avanti di 10 secondi",
+  "musica.progresso": "Posizione nel brano",
 };

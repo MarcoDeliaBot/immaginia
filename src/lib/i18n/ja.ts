@@ -3229,5 +3229,8 @@ export const ja: Record<TranslationKey, string> = {
   "video.voce.quota": "今月の AI クォータを使い切りました。",
   "video.voce.audioGrande": "生成された音声が最大サイズを超えています。",
   "video.voce.fallita": "音声の生成に失敗しました。もう一度お試しください。",
-  "video.voce.voice": "音声"
+  "video.voce.voice": "音声",
+  "musica.indietro10": "10秒戻る",
+  "musica.avanti10": "10秒進む",
+  "musica.progresso": "曲内の位置",
 };

@@ -3222,5 +3222,8 @@ export const uk: Record<TranslationKey, string> = {
   "video.voce.quota": "Вичерпано місячну квоту ШІ.",
   "video.voce.audioGrande": "Створений голос перевищує максимальний розмір.",
   "video.voce.fallita": "Не вдалося створити голос — спробуйте ще раз.",
-  "video.voce.voice": "Голос"
+  "video.voce.voice": "Голос",
+  "musica.indietro10": "Назад на 10 секунд",
+  "musica.avanti10": "Вперед на 10 секунд",
+  "musica.progresso": "Позиція у творі",
 };

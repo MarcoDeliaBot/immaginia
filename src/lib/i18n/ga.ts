@@ -3222,5 +3222,8 @@ export const ga: Record<TranslationKey, string> = {
   "video.voce.quota": "Tá an cóta míosúil AI ídithe agat.",
   "video.voce.audioGrande": "Sáraíonn an guth ghinte an t-uasmhéid.",
   "video.voce.fallita": "Theip ar ghin an ghuth — bain triail eile as.",
-  "video.voce.voice": "Guth"
+  "video.voce.voice": "Guth",
+  "musica.indietro10": "Ar ais 10 soicind",
+  "musica.avanti10": "Chun cinn 10 soicind",
+  "musica.progresso": "Ionad sa fhuaimrian",
 };

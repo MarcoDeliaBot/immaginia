@@ -3229,5 +3229,8 @@ export const ar: Record<TranslationKey, string> = {
   "video.voce.quota": "لقد استهلكت حصة الذكاء الاصطناعي لهذا الشهر.",
   "video.voce.audioGrande": "الصوت المولد يتجاوز الحد الأقصى للحجم.",
   "video.voce.fallita": "فشل توليد الصوت — حاول مجددًا.",
-  "video.voce.voice": "الصوت"
+  "video.voce.voice": "الصوت",
+  "musica.indietro10": "ارجع 10 ثوانٍ",
+  "musica.avanti10": "تقدّم 10 ثوانٍ",
+  "musica.progresso": "الموضع في المقطوعة",
 };

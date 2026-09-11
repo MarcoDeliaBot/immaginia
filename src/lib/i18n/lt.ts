@@ -3222,5 +3222,8 @@ export const lt: Record<TranslationKey, string> = {
   "video.voce.quota": "Išnaudota mėnesio AI kvotą.",
   "video.voce.audioGrande": "Sukurtas balsas viršija maksimalų dydį.",
   "video.voce.fallita": "Balso kūrimas nepavyko — bandykite dar kartą.",
-  "video.voce.voice": "Balsas"
+  "video.voce.voice": "Balsas",
+  "musica.indietro10": "Atgal 10 sekundžių",
+  "musica.avanti10": "Pirmyn 10 sekundžių",
+  "musica.progresso": "Pozicija kūrinyje",
 };

@@ -3219,5 +3219,8 @@ export const fr: Record<TranslationKey, string> = {
   "video.voce.quota": "Vous avez épuisé le quota IA du mois.",
   "video.voce.audioGrande": "La voix générée dépasse la taille maximale.",
   "video.voce.fallita": "Échec de la génération de la voix — réessayez.",
-  "video.voce.voice": "Voix"
+  "video.voce.voice": "Voix",
+  "musica.indietro10": "Reculer de 10 secondes",
+  "musica.avanti10": "Avancer de 10 secondes",
+  "musica.progresso": "Position dans le morceau",
 };

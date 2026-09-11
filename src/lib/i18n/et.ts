@@ -3222,5 +3222,8 @@ export const et: Record<TranslationKey, string> = {
   "video.voce.quota": "Selle kuu AI kvoot on otsas.",
   "video.voce.audioGrande": "Loodud hääl ületab maksimaalse suuruse.",
   "video.voce.fallita": "Häält ei õnnestunud luua — proovi uuesti.",
-  "video.voce.voice": "Hääl"
+  "video.voce.voice": "Hääl",
+  "musica.indietro10": "Tagasi 10 sekundit",
+  "musica.avanti10": "Edasi 10 sekundit",
+  "musica.progresso": "Asend palgas",
 };

@@ -3222,5 +3222,8 @@ export const sv: Record<TranslationKey, string> = {
   "video.voce.quota": "Månatens AI-kvota är slut.",
   "video.voce.audioGrande": "Den genererade rösten överstiger den högsta storleken.",
   "video.voce.fallita": "Det gick inte att generera rösten — försök igen.",
-  "video.voce.voice": "Röst"
+  "video.voce.voice": "Röst",
+  "musica.indietro10": "Bakåt 10 sekunder",
+  "musica.avanti10": "Framåt 10 sekunder",
+  "musica.progresso": "Position i spåret",
 };

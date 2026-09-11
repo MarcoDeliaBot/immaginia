@@ -3222,5 +3222,8 @@ export const fi: Record<TranslationKey, string> = {
   "video.voce.quota": "Kuukauden tekoälykiintiö on käytetty.",
   "video.voce.audioGrande": "Luotu ääni ylittää enimmäiskoon.",
   "video.voce.fallita": "Äänen luonti epäonnistui — yritä uudelleen.",
-  "video.voce.voice": "Ääni"
+  "video.voce.voice": "Ääni",
+  "musica.indietro10": "Takaisin 10 sekuntia",
+  "musica.avanti10": "Eteenpäin 10 sekuntia",
+  "musica.progresso": "Sijainti kappaleessa",
 };

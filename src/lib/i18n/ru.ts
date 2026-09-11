@@ -3219,5 +3219,8 @@ export const ru: Record<TranslationKey, string> = {
   "video.voce.quota": "Квота ИИ на месяц исчерпана.",
   "video.voce.audioGrande": "Сгенерированный голос превышает максимальный размер.",
   "video.voce.fallita": "Не удалось создать голос — попробуйте снова.",
-  "video.voce.voice": "Голос"
+  "video.voce.voice": "Голос",
+  "musica.indietro10": "Назад на 10 секунд",
+  "musica.avanti10": "Вперёд на 10 секунд",
+  "musica.progresso": "Позиция в треке",
 };

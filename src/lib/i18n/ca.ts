@@ -3222,5 +3222,8 @@ export const ca: Record<TranslationKey, string> = {
   "video.voce.quota": "Has esgotat la quota d'IA del mes.",
   "video.voce.audioGrande": "La veu generada supera la mida màxima.",
   "video.voce.fallita": "No s'ha pogut generar la veu — torna-ho a provar.",
-  "video.voce.voice": "Veu"
+  "video.voce.voice": "Veu",
+  "musica.indietro10": "Enrere 10 segons",
+  "musica.avanti10": "Endavant 10 segons",
+  "musica.progresso": "Posició a la peça",
 };
