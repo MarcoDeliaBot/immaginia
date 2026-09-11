@@ -23,11 +23,24 @@ import {
 import { rowsOf } from "@/lib/server/sql-rows";
 
 export interface Segnalazione {
-  targetType: "profile" | "design";
+  targetType: "profile" | "design" | "message";
   targetId: string;
   reason: string;
   details?: string;
 }
+
+/**
+ * L'oggetto del ticket di moderazione, detto in una riga.
+ *
+ * Pura ed esportata perché il subject dei ticket VIVI non deve spostarsi di
+ * una virgola: chi cerca «Profilo segnalato: x» nella console lo cerca anche
+ * domani (voce 298, lettera 220 — con i messaggi la famiglia si allarga).
+ */
+export const oggettoSegnalazione = (
+  targetType: Segnalazione["targetType"],
+  targetId: string,
+): string =>
+  `${targetType === "profile" ? "Profilo" : targetType === "design" ? "Design" : "Messaggio"} segnalato: ${targetId}`;
 
 /**
  * Registra la segnalazione e le apre un ticket di moderazione ad alta
@@ -53,7 +66,7 @@ export const registraSegnalazione = async (
     );
     if (!inserita.length) return true;
 
-    const oggetto = `${targetType === "profile" ? "Profilo" : "Design"} segnalato: ${targetId}`;
+    const oggetto = oggettoSegnalazione(targetType, targetId);
     const ticketId = crypto.randomUUID();
     const ticket = rowsOf(
       await db.execute(sql`

@@ -31,7 +31,10 @@ const TABELLA = [
   { file: "brand", rotta: "brand", n: 60, mutazioni: 4, frenate: 4, giaFrenate: 0 },
   { file: "team", rotta: "team", n: 60, mutazioni: 4, frenate: 4, giaFrenate: 0 },
   { file: "social-collections", rotta: "social-collections", n: 60, mutazioni: 4, frenate: 4, giaFrenate: 0 },
-  { file: "social-messages", rotta: "social-messages", n: 60, mutazioni: 3, frenate: 3, giaFrenate: 0 },
+  // 220 (voce 298): la quarta mutazione è POST /messages/:id/segnala, frenata
+  // dal contatore CONDIVISO delle segnalazioni social (`socialMutationLimit(
+  // "report")`) — un budget solo per chi segnala, non due.
+  { file: "social-messages", rotta: "social-messages", n: 60, mutazioni: 4, frenate: 3, giaFrenate: 0 },
   { file: "notes", rotta: "notes", n: 60, mutazioni: 3, frenate: 3, giaFrenate: 0 },
   { file: "portfolio", rotta: "portfolio", n: 60, mutazioni: 4, frenate: 4, giaFrenate: 0 },
 ];
@@ -54,7 +57,11 @@ const contaMutazioni = (testo: string): number => {
 
 const contaFreni = (testo: string): number =>
   (testo.match(/frenoScrittura\(/g) ?? []).length +
-  (testo.match(/consumeRateLimitCondiviso\(/g) ?? []).length;
+  (testo.match(/consumeRateLimitCondiviso\(/g) ?? []).length +
+  // 220: anche il freno social è un freno — contatore in memoria, per utente
+  // e per azione, 429 nella stessa forma. Chi lo scrive non sta scrivendo
+  // «senza freno»: conta come le altre.
+  (testo.match(/socialMutationLimit\(/g) ?? []).length;
 
 describe("freno sulle scritture (153): il cricchetto statico", () => {
   test("per ognuna delle 8: mutazioni-rotta = chiamate al freno, elenco per file", () => {
