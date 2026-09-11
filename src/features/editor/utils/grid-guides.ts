@@ -1257,6 +1257,9 @@ export const creaGridGuides = (
       canvas.add(guide);
       if (!stato.guidesLocked) canvas.setActiveObject(guide);
       canvas.requestRenderAll();
+      // Voce 155/210: la linea torna al chiamante (chi ignora il ritorno non
+      // cambia) — serve a togliere SOLO le guide nostre senza clearGuides.
+      return guide;
     },
     clearGuides: () => {
       const gs = canvas.getObjects().filter(isGuide);
