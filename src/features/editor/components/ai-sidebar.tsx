@@ -428,7 +428,7 @@ export const AiSidebar = ({
         return;
       }
       if (!response.ok || !body?.url) {
-        throw new Error(body?.message || "Non sono riuscito a espandere l'immagine.");
+        throw new Error(body?.message || t("ai.expand.errore"));
       }
       const expanded = await editor.replaceWithExpandedImage(
         body.url,
@@ -436,14 +436,14 @@ export const AiSidebar = ({
         expandPixels,
         image,
       );
-      if (!expanded) throw new Error("L'immagine espansa non si può caricare.");
+      if (!expanded) throw new Error(t("ai.expand.erroreCarica"));
       toast.success(t("ai.expand.title"));
       setMode("menu");
       fineElaborazione(editor.canvas);
     } catch (error) {
       const message = error instanceof Error
         ? error.message
-        : "Non sono riuscito a espandere l'immagine.";
+        : t("ai.expand.errore");
       toast.error(message);
       erroreElaborazione(editor.canvas, message, () => void runExpand());
     } finally {
@@ -669,6 +669,7 @@ export const AiSidebar = ({
             />
             <Action
               icon={Expand}
+              data-testid="ai-entra-espandi"
               title={t("ai.expand.title")}
               subtitle={t("ai.expand.subtitle")}
               onClick={() => {
@@ -794,21 +795,23 @@ export const AiSidebar = ({
               </p>
             </div>
             <label className="block space-y-1.5 text-[13px] text-muted-foreground">
-              <span>Direzione</span>
+              <span>{t("ai.expand.direzione")}</span>
               <select
+                data-testid="espandi-direzione"
                 value={expandDirection}
                 onChange={(event) => setExpandDirection(event.target.value as typeof expandDirection)}
                 className="h-10 w-full rounded-xl border bg-card px-3 text-[14px] outline-none focus:border-primary/50"
               >
-                <option value="sinistra">Sinistra</option>
-                <option value="destra">Destra</option>
-                <option value="alto">Alto</option>
-                <option value="basso">Basso</option>
+                <option value="sinistra">{t("ai.expand.dir.sinistra")}</option>
+                <option value="destra">{t("ai.expand.dir.destra")}</option>
+                <option value="alto">{t("ai.expand.dir.alto")}</option>
+                <option value="basso">{t("ai.expand.dir.basso")}</option>
               </select>
             </label>
             <label className="block space-y-1.5 text-[13px] text-muted-foreground">
-              <span>Espansione: {expandPixels} px</span>
+              <span>{t("ai.expand.pixel", { px: expandPixels })}</span>
               <input
+                data-testid="espandi-pixel"
                 type="range"
                 min={64}
                 max={1024}
@@ -819,6 +822,7 @@ export const AiSidebar = ({
               />
             </label>
             <Button
+              data-testid="espandi-avvia"
               className="h-11 w-full grad-magia text-[14px] text-primary-foreground hover:brightness-105"
               disabled={expandBusy}
               onClick={() => void runExpand()}
@@ -826,7 +830,7 @@ export const AiSidebar = ({
               {expandBusy ? (
                 <Loader className="size-4 animate-spin" />
               ) : (
-                <><Expand className="mr-2 size-4" /> Espandi immagine</>
+                <><Expand className="mr-2 size-4" /> {t("ai.expand.title")}</>
               )}
             </Button>
           </div>
