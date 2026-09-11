@@ -3028,6 +3028,8 @@ export const ro: Record<TranslationKey, string> = {
   "componenti.fileNonValido": "Acest fișier nu este o bibliotecă de componente.",
   "componenti.pezzi": "Piese",
   "componenti.guide": "Ghiduri de aliniere",
+  "componenti.guideFoglio": "Afișează ghidajele pe pagină",
+  "componenti.guideFoglioTogli": "Elimină ghidajele de pe pagină",
   "componenti.guideMargine": "Marginal",
   "componenti.guideColonne": "Coloane",
   "componenti.aggancia": "Agreează selecția pe ghiduri",

@@ -3035,6 +3035,8 @@ export const ar: Record<TranslationKey, string> = {
   "componenti.fileNonValido": "هذا الملف ليس مكتبة مكونات.",
   "componenti.pezzi": "الأجزاء",
   "componenti.guide": "خطوط الإرشاد",
+  "componenti.guideFoglio": "إظهار الأدلة على الصفحة",
+  "componenti.guideFoglioTogli": "إزالة الأدلة من الصفحة",
   "componenti.guideMargine": "الهوامش",
   "componenti.guideColonne": "الأعمدة",
   "componenti.aggancia": "اربط التحديد بالخطوط",

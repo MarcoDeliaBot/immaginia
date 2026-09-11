@@ -3035,6 +3035,8 @@ export const zh: Record<TranslationKey, string> = {
   "componenti.fileNonValido": "此文件不是组件库。",
   "componenti.pezzi": "部分",
   "componenti.guide": "对齐参考线",
+  "componenti.guideFoglio": "在页面上显示参考线",
+  "componenti.guideFoglioTogli": "移除页面上的参考线",
   "componenti.guideMargine": "页边距",
   "componenti.guideColonne": "栏",
   "componenti.aggancia": "将选区吸附到参考线",

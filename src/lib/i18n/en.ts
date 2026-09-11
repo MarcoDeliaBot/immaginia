@@ -520,6 +520,8 @@ export const en = {
   "componenti.fileNonValido": "This file isn't a components library.",
   "componenti.pezzi": "Pieces",
   "componenti.guide": "Attachment guides",
+  "componenti.guideFoglio": "Show the guides on the page",
+  "componenti.guideFoglioTogli": "Remove the page guides",
   "componenti.guideMargine": "Margins",
   "componenti.guideColonne": "Columns",
   "componenti.aggancia": "Snap selection to guides",

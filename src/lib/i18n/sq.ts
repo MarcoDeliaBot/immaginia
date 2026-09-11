@@ -3025,6 +3025,8 @@ export const sq: Record<TranslationKey, string> = {
   "componenti.fileNonValido": "Ky skedar nuk është bibliotekë komponençash.",
   "componenti.pezzi": "Pjesë",
   "componenti.guide": "Udhëzuesa lidhjeje",
+  "componenti.guideFoglio": "Shfaq udhëzuesit në faqe",
+  "componenti.guideFoglioTogli": "Hiq udhëzuesit nga faqja",
   "componenti.guideMargine": "Mënjanat",
   "componenti.guideColonne": "Shtylla",
   "componenti.aggancia": "Ndjej përzgjedhjen te udhëzuesit",

@@ -3028,6 +3028,8 @@ export const ga: Record<TranslationKey, string> = {
   "componenti.fileNonValido": "Ní leabharlann comhpháirteanna é an comhad seo.",
   "componenti.pezzi": "Píosaí",
   "componenti.guide": "Treoraithe alínithe",
+  "componenti.guideFoglio": "Taispeáin na treoracha ar an leathanach",
+  "componenti.guideFoglioTogli": "Bain na treoracha den leathanach",
   "componenti.guideMargine": "Imill",
   "componenti.guideColonne": "Colúin",
   "componenti.aggancia": "Greamaigh an roghnú leis na treoraithe",

@@ -64,6 +64,30 @@ export function grigliaColonne(
   return guide;
 }
 
+
+/**
+ * VOCE 155 (tranche 2, incarico 210) — LE GUIDE STRUTTURALI: margini e
+ * colonne INSIEME, senza doppioni per (orientamento, posizione). Il margine
+ * sinistro coincide con `colonna-1-inizio` e il destro con `colonna-12-fine`
+ * (stesso 6% di default): per 1920×1080 a 12 colonne escono 28 guide
+ * (6 margini/centri + 24 bordi colonna − 2 doppioni). Per 1080×1080 le
+ * posizioni cambiano: il formato conta, non la costante.
+ */
+export function guideStrutturali(
+  formato: FormatoReticolo,
+  colonne = 12,
+): Guida[] {
+  const viste = new Set<string>();
+  const out: Guida[] = [];
+  for (const g of [...guideMargine(formato), ...grigliaColonne(formato, colonne)]) {
+    const chiave = `${g.orientamento}:${g.posizione}`;
+    if (viste.has(chiave)) continue;
+    viste.add(chiave);
+    out.push(g);
+  }
+  return out;
+}
+
 /** Le righe orizzontali della griglia regolare, bordo per bordo. */
 export function grigliaRighe(
   formato: FormatoReticolo,

@@ -3028,6 +3028,8 @@ export const pl: Record<TranslationKey, string> = {
   "componenti.fileNonValido": "Ten plik nie jest biblioteką komponentów.",
   "componenti.pezzi": "Części",
   "componenti.guide": "Linie pomocnicze",
+  "componenti.guideFoglio": "Pokaż prowadnice na stronie",
+  "componenti.guideFoglioTogli": "Usuń prowadnice ze strony",
   "componenti.guideMargine": "Marginesy",
   "componenti.guideColonne": "Kolumny",
   "componenti.aggancia": "Przyciągnij zaznaczenie do linii",

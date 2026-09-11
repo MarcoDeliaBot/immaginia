@@ -329,7 +329,8 @@ export interface Editor extends ReturnType<typeof import("./utils/campaign-bridg
   setRulersVisible: (on: boolean) => void;
   getGuidesLocked: () => boolean;
   setGuidesLocked: (locked: boolean) => void;
-  addGuide: (orientation: "h" | "v", pos?: number) => void;
+  // Voce 155/210: restituisce la linea creata (undefined se il foglio manca)
+  addGuide: (orientation: "h" | "v", pos?: number) => fabric.Line | undefined;
   clearGuides: () => void;
   // Allinea & distribuisci (#56)
   alignObjects: (dir: AlignDirection) => void;

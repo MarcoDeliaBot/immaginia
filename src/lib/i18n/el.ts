@@ -3028,6 +3028,8 @@ export const el: Record<TranslationKey, string> = {
   "componenti.fileNonValido": "Αυτό το αρχείο δεν είναι βιβλιοθήκη στοιχείων.",
   "componenti.pezzi": "Μέρη",
   "componenti.guide": "Οδηγοί προσκόλλησης",
+  "componenti.guideFoglio": "Εμφάνιση των οδηγών στη σελίδα",
+  "componenti.guideFoglioTogli": "Αφαίρεση των οδηγών από τη σελίδα",
   "componenti.guideMargine": "Περιθώρια",
   "componenti.guideColonne": "Στήλες",
   "componenti.aggancia": "Προσκόλληση επιλογής στους οδηγούς",

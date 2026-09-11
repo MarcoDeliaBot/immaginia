@@ -3028,6 +3028,8 @@ export const pt: Record<TranslationKey, string> = {
   "componenti.fileNonValido": "Este ficheiro não é uma biblioteca de componentes.",
   "componenti.pezzi": "Peças",
   "componenti.guide": "Guias de ancoragem",
+  "componenti.guideFoglio": "Mostrar as guias na página",
+  "componenti.guideFoglioTogli": "Remover as guias da página",
   "componenti.guideMargine": "Margens",
   "componenti.guideColonne": "Colunas",
   "componenti.aggancia": "Ajustar a seleção às guias",

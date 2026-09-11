@@ -3028,6 +3028,8 @@ export const mt: Record<TranslationKey, string> = {
   "componenti.fileNonValido": "Dan il-file mhuwiex librerija ta' komponenti.",
   "componenti.pezzi": "Biċċiet",
   "componenti.guide": "Gwidi tal-allinjament",
+  "componenti.guideFoglio": "Uri l-linji għida fuq il-paġna",
+  "componenti.guideFoglioTogli": "Neħħi l-linji għida mill-paġna",
   "componenti.guideMargine": "Tax-xifer",
   "componenti.guideColonne": "Kolonni",
   "componenti.aggancia": "Agħqqad iż-żabin mal-gwidi",

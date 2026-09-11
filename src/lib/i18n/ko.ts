@@ -3035,6 +3035,8 @@ export const ko: Record<TranslationKey, string> = {
   "componenti.fileNonValido": "이 파일은 컴포넌트 라이브러리가 아닙니다.",
   "componenti.pezzi": "부분",
   "componenti.guide": "스냅 가이드",
+  "componenti.guideFoglio": "페이지에 가이드 표시",
+  "componenti.guideFoglioTogli": "페이지에서 가이드 제거",
   "componenti.guideMargine": "여백",
   "componenti.guideColonne": "단",
   "componenti.aggancia": "선택 항목을 가이드에 스냅",

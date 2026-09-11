@@ -3028,6 +3028,8 @@ export const sk: Record<TranslationKey, string> = {
   "componenti.fileNonValido": "Tento súbor nie je knižnica komponentov.",
   "componenti.pezzi": "Časti",
   "componenti.guide": "Vodiacie linky",
+  "componenti.guideFoglio": "Zobraziť vodiace čiary na stránke",
+  "componenti.guideFoglioTogli": "Odstrániť vodiace čiary zo stránky",
   "componenti.guideMargine": "Okraje",
   "componenti.guideColonne": "Stĺpce",
   "componenti.aggancia": "Prichytiť výber k linkám",

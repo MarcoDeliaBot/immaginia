@@ -3028,6 +3028,8 @@ export const et: Record<TranslationKey, string> = {
   "componenti.fileNonValido": "See fail ei ole komponentide raamatukogu.",
   "componenti.pezzi": "Osad",
   "componenti.guide": "Joondusjuhendid",
+  "componenti.guideFoglio": "Näita juhiseid lehel",
+  "componenti.guideFoglioTogli": "Eemalda juhised lehelt",
   "componenti.guideMargine": "Veerised",
   "componenti.guideColonne": "Veerud",
   "componenti.aggancia": "Kinnita valik juhatite külge",

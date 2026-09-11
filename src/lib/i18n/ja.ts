@@ -3035,6 +3035,8 @@ export const ja: Record<TranslationKey, string> = {
   "componenti.fileNonValido": "このファイルはコンポーネントライブラリではありません。",
   "componenti.pezzi": "パーツ",
   "componenti.guide": "スナップガイド",
+  "componenti.guideFoglio": "ガイドをページに表示",
+  "componenti.guideFoglioTogli": "ページのガイドを削除",
   "componenti.guideMargine": "マージン",
   "componenti.guideColonne": "段組み",
   "componenti.aggancia": "選択範囲をガイドにスナップ",

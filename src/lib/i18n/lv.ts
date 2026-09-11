@@ -3028,6 +3028,8 @@ export const lv: Record<TranslationKey, string> = {
   "componenti.fileNonValido": "Šis fails nav komponenšu bibliotēka.",
   "componenti.pezzi": "Daļas",
   "componenti.guide": "Pievienošanās ceļveži",
+  "componenti.guideFoglio": "Rādīt ceļvežus lapā",
+  "componenti.guideFoglioTogli": "Noņemt ceļvežus no lapas",
   "componenti.guideMargine": "Robežas",
   "componenti.guideColonne": "Kolonnas",
   "componenti.aggancia": "Pievienot izvēli ceļvežiem",

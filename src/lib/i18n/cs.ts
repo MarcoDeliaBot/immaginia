@@ -3028,6 +3028,8 @@ export const cs: Record<TranslationKey, string> = {
   "componenti.fileNonValido": "Tento soubor není knihovna komponent.",
   "componenti.pezzi": "Části",
   "componenti.guide": "Vodicí linky",
+  "componenti.guideFoglio": "Zobrazit vodítka na stránce",
+  "componenti.guideFoglioTogli": "Odstranit vodítka ze stránky",
   "componenti.guideMargine": "Okraje",
   "componenti.guideColonne": "Sloupce",
   "componenti.aggancia": "Přichytit výběr k linkám",
