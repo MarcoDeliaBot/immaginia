@@ -28,6 +28,8 @@
 import { createHash } from "node:crypto";
 
 import { sql } from "drizzle-orm";
+import type { SQL } from "drizzle-orm";
+import { GIORNI_RIPRISTINO, sogliaRipristino } from "@/lib/rimozione-raccolta";
 
 import { db } from "@/db/drizzle";
 import { TETTO_IMMAGINI_PRO, daPotare } from "@/lib/immagini-tenute";
@@ -240,10 +242,14 @@ export const salvaImmagineGenerata = async (
 export const potaImmagini = async (
   userId: string,
   tetto: number = TETTO_IMMAGINI_PRO,
+  esegui: EseguiRaccolta = eseguiProduzione,
 ): Promise<number> => {
   try {
-    const r = await db.execute(sql`
-      SELECT "chiave", "createdAt" FROM "immagine_generata" WHERE "userId" = ${userId}
+    const r = await esegui(sql`
+      -- VOCE 135 (lettera 227, D2): le rimosse sono l'archivio — non contano
+      -- nel tetto e NON si distruggono qui.
+      SELECT "chiave", "createdAt" FROM "immagine_generata"
+       WHERE "userId" = ${userId} AND "rimossaIl" IS NULL
     `);
     const tutte = rowsOf(r).map((x) => ({
       chiave: String(x.chiave),
@@ -260,12 +266,13 @@ export const potaImmagini = async (
 /** Le immagini di questa persona, dalla piu' recente. Elenco vuoto se non ne ha. */
 export const elencaImmaginiGenerate = async (
   userId: string,
+  esegui: EseguiRaccolta = eseguiProduzione,
 ): Promise<ImmagineGenerata[]> => {
   try {
-    const r = await db.execute(sql`
+    const r = await esegui(sql`
       SELECT "chiave", "prompt", "width", "height", "createdAt"
       FROM "immagine_generata"
-      WHERE "userId" = ${userId}
+      WHERE "userId" = ${userId} AND "rimossaIl" IS NULL
       ORDER BY "createdAt" DESC
       LIMIT ${TETTO_IMMAGINI_PRO}
     `);
@@ -298,6 +305,14 @@ export const elencaImmaginiGenerate = async (
  */
 export type EsitoCancellazione = "fatto" | "non-e-tua" | "spazio-non-ha-cancellato";
 
+// ── VOCE 135 (lettera 227): LA PORTA SQL INIETTABILE ──
+// Idioma `EseguiSql` di rate-limit-store-pg: la stessa SQL della rimozione e
+// del ripristino gira su PGlite in prova, senza finte. Il wrapper di
+// produzione è `db.execute`.
+export type EseguiRaccolta = (istruzione: SQL) => Promise<{ rows: Array<Record<string, unknown>> }>;
+export const eseguiProduzione: EseguiRaccolta = (istruzione) =>
+  db.execute(istruzione) as unknown as Promise<{ rows: Array<Record<string, unknown>> }>;
+
 export const cancellaImmagineGenerata = async (
   userId: string,
   chiave: string,
@@ -315,3 +330,100 @@ export const cancellaImmagineGenerata = async (
   }
   return "fatto";
 };
+
+// ─────────────────────────────────────────────────────────────────────────────
+// VOCE 135 (lettera 227): RIMUOVERE SENZA DISTRUGGERE, E IL RIPRISTINO BREVE.
+//
+// Marco, 13/8: il cliente toglie l'immagine dalla SUA raccolta; Immaginia la
+// conserva in un archivio separato. Qui «rimuovere» significa: la riga resta
+// (con `rimossaIl` e il peso che contava), l'oggetto resta nel bucket, la
+// quota scende. Nessuno `storage.delete` nel percorso del cliente — la
+// distruzione vera resta a `distruggi`, che da qui in poi la usa solo la
+// potatura (e domani lo spurgo dell'archivio).
+//
+// ⚠️ ENTRAMBE prendono la porta `esegui` (idioma `EseguiSql`): la prova
+// PGlite passa il suo banco e la STESSA SQL viene eseguita su Postgres vero
+// in-processo. La quota (user_file) viaggia dalla porta QUOTA iniettata: in
+// produzione sono `dimenticaFile`/`registraFile` (che tengono il tetto dello
+// spazio); in prova delle controparti sulla stessa PGlite.
+// ─────────────────────────────────────────────────────────────────────────────
+
+export type EsitoRimozione = "fatto" | "non-e-tua";
+
+export interface PortaQuotaRaccolta {
+  dimentica?: (chiave: string) => Promise<void>;
+  registra?: (userId: string, chiave: string, peso: number) => Promise<void>;
+}
+
+/** Rimuove l'immagine dalla raccolta di questa persona, senza distruggerla. */
+export const rimuoviDallaRaccolta = async (
+  esegui: EseguiRaccolta,
+  userId: string,
+  chiave: string,
+  quota: PortaQuotaRaccolta,
+): Promise<EsitoRimozione> => {
+  // ⚠️ l'UPDATE con `rimossaIl IS NULL` è il permesso e la guardia insieme:
+  // una seconda rimozione tocca zero righe — e nessuna seconda scrittura di
+  // quota («già rimossa» è «fatto», non un errore).
+  const aggiornata = await esegui(sql`
+    UPDATE "immagine_generata"
+       SET "rimossaIl" = now(), "pesoByte" = (
+         SELECT "peso" FROM "user_file" WHERE "chiave" = ${chiave} LIMIT 1
+       )
+     WHERE "chiave" = ${chiave} AND "userId" = ${userId} AND "rimossaIl" IS NULL
+    RETURNING "chiave"
+  `);
+  if (!aggiornata.rows?.length) {
+    // zero righe: o non è sua, o era già rimossa. Si distinguono, perché la
+    // rotta deve rispondere 200 nel secondo caso.
+    const gia = await esegui(sql`
+      SELECT "chiave" FROM "immagine_generata"
+       WHERE "chiave" = ${chiave} AND "userId" = ${userId} LIMIT 1
+    `);
+    return gia.rows?.length ? "fatto" : "non-e-tua";
+  }
+  // Marco 13/8: la quota sparisce — la riga user_file esce, il tetto dello
+  // spazio scende (dimenticaFile → dimenticaConTetto: riga e byte insieme).
+  await quota.dimentica?.(chiave);
+  return "fatto";
+};
+
+export type EsitoRipristino = "fatto" | "non-e-tua" | "scaduto";
+
+/** Riporta nella raccolta un'immagine rimossa da meno di GIORNI_RIPRISTINO. */
+export const ripristinaNellaRaccolta = async (
+  esegui: EseguiRaccolta,
+  userId: string,
+  chiave: string,
+  quota: PortaQuotaRaccolta,
+  adesso: Date = new Date(),
+): Promise<EsitoRipristino> => {
+  const soglia = sogliaRipristino(adesso);
+  // ⚠️ il peso lo ridà `pesoByte`, scritto alla rimozione: l'immagine era sua
+  // ieri — non serve rileggere user_file (che non ce l'ha più), e il tetto
+  // dello spazio non entra: si restituisce quello che si era tolto.
+  const aggiornata = await esegui(sql`
+    UPDATE "immagine_generata"
+       SET "rimossaIl" = NULL
+     WHERE "chiave" = ${chiave} AND "userId" = ${userId}
+       AND "rimossaIl" IS NOT NULL AND "rimossaIl" > ${soglia}
+    RETURNING "pesoByte"
+  `);
+  const riga = aggiornata.rows?.[0];
+  if (riga) {
+    await quota.registra?.(userId, chiave, Number(riga.pesoByte ?? 0));
+    return "fatto";
+  }
+  // zero righe: non-e-tua, mai rimossa (già in raccolta → fatto), o scaduta.
+  const tutte = await esegui(sql`
+    SELECT "rimossaIl" FROM "immagine_generata"
+     WHERE "chiave" = ${chiave} AND "userId" = ${userId} LIMIT 1
+  `);
+  const rigaViva = tutte.rows?.[0];
+  if (!rigaViva) return "non-e-tua";
+  if (rigaViva.rimossaIl === null) return "fatto";
+  return "scaduto";
+};
+
+/** Il numero di giorni, per la risposta 410 dell'interfaccia. */
+export const GIORNI_DI_RIPRISTINO = GIORNI_RIPRISTINO;

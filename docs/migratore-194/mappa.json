@@ -13,6 +13,7 @@
     "outsideStatementsPercent": 78.11704834605598,
     "outsideColumns": 515,
     "outsideColumnsPercent": 66.88311688311688,
+>>>>>>> origin/gemello2/227-rimuovi-dalla-raccolta-server
     "futureStatements": 81,
     "files": [
       {
@@ -67,90 +68,90 @@
         "when": 1720968254566,
         "tag": "0000_groovy_doctor_faustus",
         "breakpoints": true,
-        "hash": "a2c396169d2dad56e30772fc0106b01466fdb85b22a6bbd86e5a14672c2fa41f",
+        "hash": "79898e67edc6a7e74e4fdf99316aaa161f943016918d6532a6ca8e2af62c49d4",
         "statements": [
           {
             "parent": "A",
             "file": "drizzle/0000_groovy_doctor_faustus.sql",
             "line": 1,
-            "sql": "CREATE TABLE IF NOT EXISTS \"account\" (\n\t\"userId\" text NOT NULL,\n\t\"type\" text NOT NULL,\n\t\"provider\" text NOT NULL,\n\t\"providerAccountId\" text NOT NULL,\n\t\"refresh_token\" text,\n\t\"access_token\" text,\n\t\"expires_at\" integer,\n\t\"token_type\" text,\n\t\"scope\" text,\n\t\"id_token\" text,\n\t\"session_state\" text,\n\tCONSTRAINT \"account_provider_providerAccountId_pk\" PRIMARY KEY(\"provider\",\"providerAccountId\")\n);",
+            "sql": "CREATE TABLE IF NOT EXISTS \"account\" (\r\n\t\"userId\" text NOT NULL,\r\n\t\"type\" text NOT NULL,\r\n\t\"provider\" text NOT NULL,\r\n\t\"providerAccountId\" text NOT NULL,\r\n\t\"refresh_token\" text,\r\n\t\"access_token\" text,\r\n\t\"expires_at\" integer,\r\n\t\"token_type\" text,\r\n\t\"scope\" text,\r\n\t\"id_token\" text,\r\n\t\"session_state\" text,\r\n\tCONSTRAINT \"account_provider_providerAccountId_pk\" PRIMARY KEY(\"provider\",\"providerAccountId\")\r\n);",
             "owner": "0000_groovy_doctor_faustus"
           },
           {
             "parent": "A",
             "file": "drizzle/0000_groovy_doctor_faustus.sql",
             "line": 16,
-            "sql": "CREATE TABLE IF NOT EXISTS \"authenticator\" (\n\t\"credentialID\" text NOT NULL,\n\t\"userId\" text NOT NULL,\n\t\"providerAccountId\" text NOT NULL,\n\t\"credentialPublicKey\" text NOT NULL,\n\t\"counter\" integer NOT NULL,\n\t\"credentialDeviceType\" text NOT NULL,\n\t\"credentialBackedUp\" boolean NOT NULL,\n\t\"transports\" text,\n\tCONSTRAINT \"authenticator_userId_credentialID_pk\" PRIMARY KEY(\"userId\",\"credentialID\"),\n\tCONSTRAINT \"authenticator_credentialID_unique\" UNIQUE(\"credentialID\")\n);",
+            "sql": "CREATE TABLE IF NOT EXISTS \"authenticator\" (\r\n\t\"credentialID\" text NOT NULL,\r\n\t\"userId\" text NOT NULL,\r\n\t\"providerAccountId\" text NOT NULL,\r\n\t\"credentialPublicKey\" text NOT NULL,\r\n\t\"counter\" integer NOT NULL,\r\n\t\"credentialDeviceType\" text NOT NULL,\r\n\t\"credentialBackedUp\" boolean NOT NULL,\r\n\t\"transports\" text,\r\n\tCONSTRAINT \"authenticator_userId_credentialID_pk\" PRIMARY KEY(\"userId\",\"credentialID\"),\r\n\tCONSTRAINT \"authenticator_credentialID_unique\" UNIQUE(\"credentialID\")\r\n);",
             "owner": "0000_groovy_doctor_faustus"
           },
           {
             "parent": "A",
             "file": "drizzle/0000_groovy_doctor_faustus.sql",
             "line": 29,
-            "sql": "CREATE TABLE IF NOT EXISTS \"project\" (\n\t\"id\" text PRIMARY KEY NOT NULL,\n\t\"name\" text NOT NULL,\n\t\"userId\" text NOT NULL,\n\t\"json\" text NOT NULL,\n\t\"height\" integer NOT NULL,\n\t\"width\" integer NOT NULL,\n\t\"thumbnailUrl\" text,\n\t\"isTemplate\" boolean,\n\t\"isPro\" boolean,\n\t\"createdAt\" timestamp NOT NULL,\n\t\"updatedAt\" timestamp NOT NULL\n);",
+            "sql": "CREATE TABLE IF NOT EXISTS \"project\" (\r\n\t\"id\" text PRIMARY KEY NOT NULL,\r\n\t\"name\" text NOT NULL,\r\n\t\"userId\" text NOT NULL,\r\n\t\"json\" text NOT NULL,\r\n\t\"height\" integer NOT NULL,\r\n\t\"width\" integer NOT NULL,\r\n\t\"thumbnailUrl\" text,\r\n\t\"isTemplate\" boolean,\r\n\t\"isPro\" boolean,\r\n\t\"createdAt\" timestamp NOT NULL,\r\n\t\"updatedAt\" timestamp NOT NULL\r\n);",
             "owner": "0000_groovy_doctor_faustus"
           },
           {
             "parent": "A",
             "file": "drizzle/0000_groovy_doctor_faustus.sql",
             "line": 43,
-            "sql": "CREATE TABLE IF NOT EXISTS \"session\" (\n\t\"sessionToken\" text PRIMARY KEY NOT NULL,\n\t\"userId\" text NOT NULL,\n\t\"expires\" timestamp NOT NULL\n);",
+            "sql": "CREATE TABLE IF NOT EXISTS \"session\" (\r\n\t\"sessionToken\" text PRIMARY KEY NOT NULL,\r\n\t\"userId\" text NOT NULL,\r\n\t\"expires\" timestamp NOT NULL\r\n);",
             "owner": "0000_groovy_doctor_faustus"
           },
           {
             "parent": "A",
             "file": "drizzle/0000_groovy_doctor_faustus.sql",
             "line": 49,
-            "sql": "CREATE TABLE IF NOT EXISTS \"subscription\" (\n\t\"id\" text PRIMARY KEY NOT NULL,\n\t\"userId\" text NOT NULL,\n\t\"subscriptionId\" text NOT NULL,\n\t\"customerId\" text NOT NULL,\n\t\"priceId\" text NOT NULL,\n\t\"status\" text NOT NULL,\n\t\"currentPeriodEnd\" timestamp,\n\t\"createdAt\" timestamp NOT NULL,\n\t\"updatedAt\" timestamp NOT NULL\n);",
+            "sql": "CREATE TABLE IF NOT EXISTS \"subscription\" (\r\n\t\"id\" text PRIMARY KEY NOT NULL,\r\n\t\"userId\" text NOT NULL,\r\n\t\"subscriptionId\" text NOT NULL,\r\n\t\"customerId\" text NOT NULL,\r\n\t\"priceId\" text NOT NULL,\r\n\t\"status\" text NOT NULL,\r\n\t\"currentPeriodEnd\" timestamp,\r\n\t\"createdAt\" timestamp NOT NULL,\r\n\t\"updatedAt\" timestamp NOT NULL\r\n);",
             "owner": "0000_groovy_doctor_faustus"
           },
           {
             "parent": "A",
             "file": "drizzle/0000_groovy_doctor_faustus.sql",
             "line": 61,
-            "sql": "CREATE TABLE IF NOT EXISTS \"user\" (\n\t\"id\" text PRIMARY KEY NOT NULL,\n\t\"name\" text,\n\t\"email\" text NOT NULL,\n\t\"emailVerified\" timestamp,\n\t\"image\" text,\n\t\"password\" text\n);",
+            "sql": "CREATE TABLE IF NOT EXISTS \"user\" (\r\n\t\"id\" text PRIMARY KEY NOT NULL,\r\n\t\"name\" text,\r\n\t\"email\" text NOT NULL,\r\n\t\"emailVerified\" timestamp,\r\n\t\"image\" text,\r\n\t\"password\" text\r\n);",
             "owner": "0000_groovy_doctor_faustus"
           },
           {
             "parent": "A",
             "file": "drizzle/0000_groovy_doctor_faustus.sql",
             "line": 70,
-            "sql": "CREATE TABLE IF NOT EXISTS \"verificationToken\" (\n\t\"identifier\" text NOT NULL,\n\t\"token\" text NOT NULL,\n\t\"expires\" timestamp NOT NULL,\n\tCONSTRAINT \"verificationToken_identifier_token_pk\" PRIMARY KEY(\"identifier\",\"token\")\n);",
+            "sql": "CREATE TABLE IF NOT EXISTS \"verificationToken\" (\r\n\t\"identifier\" text NOT NULL,\r\n\t\"token\" text NOT NULL,\r\n\t\"expires\" timestamp NOT NULL,\r\n\tCONSTRAINT \"verificationToken_identifier_token_pk\" PRIMARY KEY(\"identifier\",\"token\")\r\n);",
             "owner": "0000_groovy_doctor_faustus"
           },
           {
             "parent": "A",
             "file": "drizzle/0000_groovy_doctor_faustus.sql",
             "line": 77,
-            "sql": "DO $$ BEGIN\n ALTER TABLE \"account\" ADD CONSTRAINT \"account_userId_user_id_fk\" FOREIGN KEY (\"userId\") REFERENCES \"public\".\"user\"(\"id\") ON DELETE cascade ON UPDATE no action;\nEXCEPTION\n WHEN duplicate_object THEN null;\nEND $$;",
+            "sql": "DO $$ BEGIN\r\n ALTER TABLE \"account\" ADD CONSTRAINT \"account_userId_user_id_fk\" FOREIGN KEY (\"userId\") REFERENCES \"public\".\"user\"(\"id\") ON DELETE cascade ON UPDATE no action;\r\nEXCEPTION\r\n WHEN duplicate_object THEN null;\r\nEND $$;",
             "owner": "0000_groovy_doctor_faustus"
           },
           {
             "parent": "A",
             "file": "drizzle/0000_groovy_doctor_faustus.sql",
             "line": 83,
-            "sql": "DO $$ BEGIN\n ALTER TABLE \"authenticator\" ADD CONSTRAINT \"authenticator_userId_user_id_fk\" FOREIGN KEY (\"userId\") REFERENCES \"public\".\"user\"(\"id\") ON DELETE cascade ON UPDATE no action;\nEXCEPTION\n WHEN duplicate_object THEN null;\nEND $$;",
+            "sql": "DO $$ BEGIN\r\n ALTER TABLE \"authenticator\" ADD CONSTRAINT \"authenticator_userId_user_id_fk\" FOREIGN KEY (\"userId\") REFERENCES \"public\".\"user\"(\"id\") ON DELETE cascade ON UPDATE no action;\r\nEXCEPTION\r\n WHEN duplicate_object THEN null;\r\nEND $$;",
             "owner": "0000_groovy_doctor_faustus"
           },
           {
             "parent": "A",
             "file": "drizzle/0000_groovy_doctor_faustus.sql",
             "line": 89,
-            "sql": "DO $$ BEGIN\n ALTER TABLE \"project\" ADD CONSTRAINT \"project_userId_user_id_fk\" FOREIGN KEY (\"userId\") REFERENCES \"public\".\"user\"(\"id\") ON DELETE cascade ON UPDATE no action;\nEXCEPTION\n WHEN duplicate_object THEN null;\nEND $$;",
+            "sql": "DO $$ BEGIN\r\n ALTER TABLE \"project\" ADD CONSTRAINT \"project_userId_user_id_fk\" FOREIGN KEY (\"userId\") REFERENCES \"public\".\"user\"(\"id\") ON DELETE cascade ON UPDATE no action;\r\nEXCEPTION\r\n WHEN duplicate_object THEN null;\r\nEND $$;",
             "owner": "0000_groovy_doctor_faustus"
           },
           {
             "parent": "A",
             "file": "drizzle/0000_groovy_doctor_faustus.sql",
             "line": 95,
-            "sql": "DO $$ BEGIN\n ALTER TABLE \"session\" ADD CONSTRAINT \"session_userId_user_id_fk\" FOREIGN KEY (\"userId\") REFERENCES \"public\".\"user\"(\"id\") ON DELETE cascade ON UPDATE no action;\nEXCEPTION\n WHEN duplicate_object THEN null;\nEND $$;",
+            "sql": "DO $$ BEGIN\r\n ALTER TABLE \"session\" ADD CONSTRAINT \"session_userId_user_id_fk\" FOREIGN KEY (\"userId\") REFERENCES \"public\".\"user\"(\"id\") ON DELETE cascade ON UPDATE no action;\r\nEXCEPTION\r\n WHEN duplicate_object THEN null;\r\nEND $$;",
             "owner": "0000_groovy_doctor_faustus"
           },
           {
             "parent": "A",
             "file": "drizzle/0000_groovy_doctor_faustus.sql",
             "line": 101,
-            "sql": "DO $$ BEGIN\n ALTER TABLE \"subscription\" ADD CONSTRAINT \"subscription_userId_user_id_fk\" FOREIGN KEY (\"userId\") REFERENCES \"public\".\"user\"(\"id\") ON DELETE cascade ON UPDATE no action;\nEXCEPTION\n WHEN duplicate_object THEN null;\nEND $$;",
+            "sql": "DO $$ BEGIN\r\n ALTER TABLE \"subscription\" ADD CONSTRAINT \"subscription_userId_user_id_fk\" FOREIGN KEY (\"userId\") REFERENCES \"public\".\"user\"(\"id\") ON DELETE cascade ON UPDATE no action;\r\nEXCEPTION\r\n WHEN duplicate_object THEN null;\r\nEND $$;",
             "owner": "0000_groovy_doctor_faustus"
           }
         ]
@@ -161,104 +162,104 @@
         "when": 1784636051501,
         "tag": "0001_security_foundation",
         "breakpoints": true,
-        "hash": "0047f62d26db7a4180f2cdd7c091f678c993015513e4c627ab6354ce8ef5dff2",
+        "hash": "778c5387fd142bd5e08e7394f93246af97c9dd8b384a2f7531da2e3ce9a4ec7a",
         "statements": [
           {
             "parent": "A",
             "file": "drizzle/0001_security_foundation.sql",
             "line": 1,
-            "sql": "CREATE TABLE IF NOT EXISTS \"activity_log\" (\n\t\"id\" text PRIMARY KEY NOT NULL,\n\t\"userId\" text NOT NULL,\n\t\"action\" text NOT NULL,\n\t\"targetId\" text,\n\t\"meta\" text,\n\t\"createdAt\" timestamp DEFAULT now() NOT NULL\n);",
+            "sql": "CREATE TABLE IF NOT EXISTS \"activity_log\" (\r\n\t\"id\" text PRIMARY KEY NOT NULL,\r\n\t\"userId\" text NOT NULL,\r\n\t\"action\" text NOT NULL,\r\n\t\"targetId\" text,\r\n\t\"meta\" text,\r\n\t\"createdAt\" timestamp DEFAULT now() NOT NULL\r\n);",
             "owner": "0001_security_foundation"
           },
           {
             "parent": "A",
             "file": "drizzle/0001_security_foundation.sql",
             "line": 10,
-            "sql": "CREATE TABLE IF NOT EXISTS \"collection_item\" (\n\t\"id\" text PRIMARY KEY NOT NULL,\n\t\"collectionId\" text NOT NULL,\n\t\"designId\" text NOT NULL,\n\t\"createdAt\" timestamp DEFAULT now() NOT NULL\n);",
+            "sql": "CREATE TABLE IF NOT EXISTS \"collection_item\" (\r\n\t\"id\" text PRIMARY KEY NOT NULL,\r\n\t\"collectionId\" text NOT NULL,\r\n\t\"designId\" text NOT NULL,\r\n\t\"createdAt\" timestamp DEFAULT now() NOT NULL\r\n);",
             "owner": "0001_security_foundation"
           },
           {
             "parent": "A",
             "file": "drizzle/0001_security_foundation.sql",
             "line": 17,
-            "sql": "CREATE TABLE IF NOT EXISTS \"collection\" (\n\t\"id\" text PRIMARY KEY NOT NULL,\n\t\"userId\" text NOT NULL,\n\t\"name\" text NOT NULL,\n\t\"createdAt\" timestamp DEFAULT now() NOT NULL\n);",
+            "sql": "CREATE TABLE IF NOT EXISTS \"collection\" (\r\n\t\"id\" text PRIMARY KEY NOT NULL,\r\n\t\"userId\" text NOT NULL,\r\n\t\"name\" text NOT NULL,\r\n\t\"createdAt\" timestamp DEFAULT now() NOT NULL\r\n);",
             "owner": "0001_security_foundation"
           },
           {
             "parent": "A",
             "file": "drizzle/0001_security_foundation.sql",
             "line": 24,
-            "sql": "CREATE TABLE IF NOT EXISTS \"comment_report\" (\n\t\"id\" text PRIMARY KEY NOT NULL,\n\t\"commentId\" text NOT NULL,\n\t\"userId\" text NOT NULL,\n\t\"createdAt\" timestamp DEFAULT now() NOT NULL\n);",
+            "sql": "CREATE TABLE IF NOT EXISTS \"comment_report\" (\r\n\t\"id\" text PRIMARY KEY NOT NULL,\r\n\t\"commentId\" text NOT NULL,\r\n\t\"userId\" text NOT NULL,\r\n\t\"createdAt\" timestamp DEFAULT now() NOT NULL\r\n);",
             "owner": "0001_security_foundation"
           },
           {
             "parent": "A",
             "file": "drizzle/0001_security_foundation.sql",
             "line": 31,
-            "sql": "CREATE TABLE IF NOT EXISTS \"design_comment\" (\n\t\"id\" text PRIMARY KEY NOT NULL,\n\t\"designId\" text NOT NULL,\n\t\"userId\" text NOT NULL,\n\t\"text\" text NOT NULL,\n\t\"createdAt\" timestamp DEFAULT now() NOT NULL\n);",
+            "sql": "CREATE TABLE IF NOT EXISTS \"design_comment\" (\r\n\t\"id\" text PRIMARY KEY NOT NULL,\r\n\t\"designId\" text NOT NULL,\r\n\t\"userId\" text NOT NULL,\r\n\t\"text\" text NOT NULL,\r\n\t\"createdAt\" timestamp DEFAULT now() NOT NULL\r\n);",
             "owner": "0001_security_foundation"
           },
           {
             "parent": "A",
             "file": "drizzle/0001_security_foundation.sql",
             "line": 39,
-            "sql": "CREATE TABLE IF NOT EXISTS \"design_like\" (\n\t\"id\" text PRIMARY KEY NOT NULL,\n\t\"userId\" text NOT NULL,\n\t\"projectId\" text NOT NULL,\n\t\"createdAt\" timestamp DEFAULT now() NOT NULL\n);",
+            "sql": "CREATE TABLE IF NOT EXISTS \"design_like\" (\r\n\t\"id\" text PRIMARY KEY NOT NULL,\r\n\t\"userId\" text NOT NULL,\r\n\t\"projectId\" text NOT NULL,\r\n\t\"createdAt\" timestamp DEFAULT now() NOT NULL\r\n);",
             "owner": "0001_security_foundation"
           },
           {
             "parent": "A",
             "file": "drizzle/0001_security_foundation.sql",
             "line": 46,
-            "sql": "CREATE TABLE IF NOT EXISTS \"feedback\" (\n\t\"id\" text PRIMARY KEY NOT NULL,\n\t\"userId\" text,\n\t\"email\" text,\n\t\"message\" text NOT NULL,\n\t\"page\" text,\n\t\"createdAt\" timestamp DEFAULT now() NOT NULL\n);",
+            "sql": "CREATE TABLE IF NOT EXISTS \"feedback\" (\r\n\t\"id\" text PRIMARY KEY NOT NULL,\r\n\t\"userId\" text,\r\n\t\"email\" text,\r\n\t\"message\" text NOT NULL,\r\n\t\"page\" text,\r\n\t\"createdAt\" timestamp DEFAULT now() NOT NULL\r\n);",
             "owner": "0001_security_foundation"
           },
           {
             "parent": "A",
             "file": "drizzle/0001_security_foundation.sql",
             "line": 55,
-            "sql": "CREATE TABLE IF NOT EXISTS \"folder\" (\n\t\"id\" text PRIMARY KEY NOT NULL,\n\t\"userId\" text NOT NULL,\n\t\"name\" text NOT NULL,\n\t\"createdAt\" timestamp DEFAULT now() NOT NULL\n);",
+            "sql": "CREATE TABLE IF NOT EXISTS \"folder\" (\r\n\t\"id\" text PRIMARY KEY NOT NULL,\r\n\t\"userId\" text NOT NULL,\r\n\t\"name\" text NOT NULL,\r\n\t\"createdAt\" timestamp DEFAULT now() NOT NULL\r\n);",
             "owner": "0001_security_foundation"
           },
           {
             "parent": "A",
             "file": "drizzle/0001_security_foundation.sql",
             "line": 62,
-            "sql": "CREATE TABLE IF NOT EXISTS \"follow\" (\n\t\"id\" text PRIMARY KEY NOT NULL,\n\t\"followerId\" text NOT NULL,\n\t\"followingId\" text NOT NULL,\n\t\"createdAt\" timestamp DEFAULT now() NOT NULL\n);",
+            "sql": "CREATE TABLE IF NOT EXISTS \"follow\" (\r\n\t\"id\" text PRIMARY KEY NOT NULL,\r\n\t\"followerId\" text NOT NULL,\r\n\t\"followingId\" text NOT NULL,\r\n\t\"createdAt\" timestamp DEFAULT now() NOT NULL\r\n);",
             "owner": "0001_security_foundation"
           },
           {
             "parent": "A",
             "file": "drizzle/0001_security_foundation.sql",
             "line": 69,
-            "sql": "CREATE TABLE IF NOT EXISTS \"friendship\" (\n\t\"id\" text PRIMARY KEY NOT NULL,\n\t\"requesterId\" text NOT NULL,\n\t\"addresseeId\" text NOT NULL,\n\t\"status\" text DEFAULT 'pending' NOT NULL,\n\t\"createdAt\" timestamp DEFAULT now() NOT NULL,\n\t\"updatedAt\" timestamp DEFAULT now() NOT NULL\n);",
+            "sql": "CREATE TABLE IF NOT EXISTS \"friendship\" (\r\n\t\"id\" text PRIMARY KEY NOT NULL,\r\n\t\"requesterId\" text NOT NULL,\r\n\t\"addresseeId\" text NOT NULL,\r\n\t\"status\" text DEFAULT 'pending' NOT NULL,\r\n\t\"createdAt\" timestamp DEFAULT now() NOT NULL,\r\n\t\"updatedAt\" timestamp DEFAULT now() NOT NULL\r\n);",
             "owner": "0001_security_foundation"
           },
           {
             "parent": "A",
             "file": "drizzle/0001_security_foundation.sql",
             "line": 78,
-            "sql": "CREATE TABLE IF NOT EXISTS \"message\" (\n\t\"id\" text PRIMARY KEY NOT NULL,\n\t\"senderId\" text NOT NULL,\n\t\"recipientId\" text NOT NULL,\n\t\"text\" text NOT NULL,\n\t\"read\" boolean DEFAULT false NOT NULL,\n\t\"createdAt\" timestamp DEFAULT now() NOT NULL\n);",
+            "sql": "CREATE TABLE IF NOT EXISTS \"message\" (\r\n\t\"id\" text PRIMARY KEY NOT NULL,\r\n\t\"senderId\" text NOT NULL,\r\n\t\"recipientId\" text NOT NULL,\r\n\t\"text\" text NOT NULL,\r\n\t\"read\" boolean DEFAULT false NOT NULL,\r\n\t\"createdAt\" timestamp DEFAULT now() NOT NULL\r\n);",
             "owner": "0001_security_foundation"
           },
           {
             "parent": "A",
             "file": "drizzle/0001_security_foundation.sql",
             "line": 87,
-            "sql": "CREATE TABLE IF NOT EXISTS \"notification\" (\n\t\"id\" text PRIMARY KEY NOT NULL,\n\t\"userId\" text NOT NULL,\n\t\"type\" text NOT NULL,\n\t\"actorId\" text,\n\t\"targetId\" text,\n\t\"meta\" text,\n\t\"read\" boolean DEFAULT false NOT NULL,\n\t\"createdAt\" timestamp DEFAULT now() NOT NULL\n);",
+            "sql": "CREATE TABLE IF NOT EXISTS \"notification\" (\r\n\t\"id\" text PRIMARY KEY NOT NULL,\r\n\t\"userId\" text NOT NULL,\r\n\t\"type\" text NOT NULL,\r\n\t\"actorId\" text,\r\n\t\"targetId\" text,\r\n\t\"meta\" text,\r\n\t\"read\" boolean DEFAULT false NOT NULL,\r\n\t\"createdAt\" timestamp DEFAULT now() NOT NULL\r\n);",
             "owner": "0001_security_foundation"
           },
           {
             "parent": "A",
             "file": "drizzle/0001_security_foundation.sql",
             "line": 98,
-            "sql": "CREATE TABLE IF NOT EXISTS \"project_note\" (\n\t\"id\" text PRIMARY KEY NOT NULL,\n\t\"projectId\" text NOT NULL,\n\t\"userId\" text NOT NULL,\n\t\"text\" text NOT NULL,\n\t\"createdAt\" timestamp DEFAULT now() NOT NULL,\n\t\"updatedAt\" timestamp DEFAULT now() NOT NULL\n);",
+            "sql": "CREATE TABLE IF NOT EXISTS \"project_note\" (\r\n\t\"id\" text PRIMARY KEY NOT NULL,\r\n\t\"projectId\" text NOT NULL,\r\n\t\"userId\" text NOT NULL,\r\n\t\"text\" text NOT NULL,\r\n\t\"createdAt\" timestamp DEFAULT now() NOT NULL,\r\n\t\"updatedAt\" timestamp DEFAULT now() NOT NULL\r\n);",
             "owner": "0001_security_foundation"
           },
           {
             "parent": "A",
             "file": "drizzle/0001_security_foundation.sql",
             "line": 107,
-            "sql": "CREATE TABLE IF NOT EXISTS \"public_design\" (\n\t\"id\" text PRIMARY KEY NOT NULL,\n\t\"projectId\" text NOT NULL,\n\t\"userId\" text NOT NULL,\n\t\"title\" text NOT NULL,\n\t\"thumbnailUrl\" text,\n\t\"json\" text NOT NULL,\n\t\"width\" integer NOT NULL,\n\t\"height\" integer NOT NULL,\n\t\"likeCount\" integer DEFAULT 0 NOT NULL,\n\t\"useCount\" integer DEFAULT 0 NOT NULL,\n\t\"tags\" text,\n\t\"publishedAt\" timestamp DEFAULT now() NOT NULL,\n\tCONSTRAINT \"public_design_projectId_unique\" UNIQUE(\"projectId\")\n);",
+            "sql": "CREATE TABLE IF NOT EXISTS \"public_design\" (\r\n\t\"id\" text PRIMARY KEY NOT NULL,\r\n\t\"projectId\" text NOT NULL,\r\n\t\"userId\" text NOT NULL,\r\n\t\"title\" text NOT NULL,\r\n\t\"thumbnailUrl\" text,\r\n\t\"json\" text NOT NULL,\r\n\t\"width\" integer NOT NULL,\r\n\t\"height\" integer NOT NULL,\r\n\t\"likeCount\" integer DEFAULT 0 NOT NULL,\r\n\t\"useCount\" integer DEFAULT 0 NOT NULL,\r\n\t\"tags\" text,\r\n\t\"publishedAt\" timestamp DEFAULT now() NOT NULL,\r\n\tCONSTRAINT \"public_design_projectId_unique\" UNIQUE(\"projectId\")\r\n);",
             "owner": "0001_security_foundation"
           },
           {
@@ -409,20 +410,20 @@
         "when": 1784637233949,
         "tag": "0002_ambiguous_human_robot",
         "breakpoints": true,
-        "hash": "3c9cac789a58b099efa3a5939da92120a17dc26520aef9e143c62ab9f912bd05",
+        "hash": "41b47b8ff810717c7f4b14ec4dd8ef422554d62b64a4717930621cab86a77292",
         "statements": [
           {
             "parent": "A",
             "file": "drizzle/0002_ambiguous_human_robot.sql",
             "line": 1,
-            "sql": "CREATE TABLE IF NOT EXISTS \"ticket_message\" (\n\t\"id\" text PRIMARY KEY NOT NULL,\n\t\"ticketId\" text NOT NULL,\n\t\"authorId\" text,\n\t\"fromAdmin\" boolean DEFAULT false NOT NULL,\n\t\"text\" text NOT NULL,\n\t\"createdAt\" timestamp DEFAULT now() NOT NULL\n);",
+            "sql": "CREATE TABLE IF NOT EXISTS \"ticket_message\" (\r\n\t\"id\" text PRIMARY KEY NOT NULL,\r\n\t\"ticketId\" text NOT NULL,\r\n\t\"authorId\" text,\r\n\t\"fromAdmin\" boolean DEFAULT false NOT NULL,\r\n\t\"text\" text NOT NULL,\r\n\t\"createdAt\" timestamp DEFAULT now() NOT NULL\r\n);",
             "owner": "0002_ambiguous_human_robot"
           },
           {
             "parent": "A",
             "file": "drizzle/0002_ambiguous_human_robot.sql",
             "line": 10,
-            "sql": "CREATE TABLE IF NOT EXISTS \"ticket\" (\n\t\"id\" text PRIMARY KEY NOT NULL,\n\t\"userId\" text,\n\t\"email\" text,\n\t\"subject\" text NOT NULL,\n\t\"category\" text DEFAULT 'altro' NOT NULL,\n\t\"status\" text DEFAULT 'aperto' NOT NULL,\n\t\"priority\" text DEFAULT 'media' NOT NULL,\n\t\"assigneeId\" text,\n\t\"source\" text DEFAULT 'supporto' NOT NULL,\n\t\"refId\" text,\n\t\"createdAt\" timestamp DEFAULT now() NOT NULL,\n\t\"updatedAt\" timestamp DEFAULT now() NOT NULL\n);",
+            "sql": "CREATE TABLE IF NOT EXISTS \"ticket\" (\r\n\t\"id\" text PRIMARY KEY NOT NULL,\r\n\t\"userId\" text,\r\n\t\"email\" text,\r\n\t\"subject\" text NOT NULL,\r\n\t\"category\" text DEFAULT 'altro' NOT NULL,\r\n\t\"status\" text DEFAULT 'aperto' NOT NULL,\r\n\t\"priority\" text DEFAULT 'media' NOT NULL,\r\n\t\"assigneeId\" text,\r\n\t\"source\" text DEFAULT 'supporto' NOT NULL,\r\n\t\"refId\" text,\r\n\t\"createdAt\" timestamp DEFAULT now() NOT NULL,\r\n\t\"updatedAt\" timestamp DEFAULT now() NOT NULL\r\n);",
             "owner": "0002_ambiguous_human_robot"
           },
           {
@@ -461,34 +462,34 @@
         "when": 1784637773726,
         "tag": "0003_fancy_blue_marvel",
         "breakpoints": true,
-        "hash": "f6530a9229047409b631449f59f22c0ee62e81e4ccd639845d96349722e94f14",
+        "hash": "6e4fc8755184b9ff4db08306a444098bd8e3ba9e1d09943945a0ead718dcdc47",
         "statements": [
           {
             "parent": "A",
             "file": "drizzle/0003_fancy_blue_marvel.sql",
             "line": 1,
-            "sql": "CREATE TABLE IF NOT EXISTS \"project_review_state\" (\n\t\"projectId\" text PRIMARY KEY NOT NULL,\n\t\"status\" text DEFAULT 'draft' NOT NULL,\n\t\"actorName\" text,\n\t\"updatedAt\" timestamp DEFAULT now() NOT NULL\n);",
+            "sql": "CREATE TABLE IF NOT EXISTS \"project_review_state\" (\r\n\t\"projectId\" text PRIMARY KEY NOT NULL,\r\n\t\"status\" text DEFAULT 'draft' NOT NULL,\r\n\t\"actorName\" text,\r\n\t\"updatedAt\" timestamp DEFAULT now() NOT NULL\r\n);",
             "owner": "0003_fancy_blue_marvel"
           },
           {
             "parent": "A",
             "file": "drizzle/0003_fancy_blue_marvel.sql",
             "line": 8,
-            "sql": "CREATE TABLE IF NOT EXISTS \"project_share_link\" (\n\t\"id\" text PRIMARY KEY NOT NULL,\n\t\"projectId\" text NOT NULL,\n\t\"userId\" text NOT NULL,\n\t\"tokenHash\" text NOT NULL,\n\t\"role\" text DEFAULT 'commenter' NOT NULL,\n\t\"expiresAt\" timestamp NOT NULL,\n\t\"revokedAt\" timestamp,\n\t\"createdAt\" timestamp DEFAULT now() NOT NULL,\n\tCONSTRAINT \"project_share_link_tokenHash_unique\" UNIQUE(\"tokenHash\")\n);",
+            "sql": "CREATE TABLE IF NOT EXISTS \"project_share_link\" (\r\n\t\"id\" text PRIMARY KEY NOT NULL,\r\n\t\"projectId\" text NOT NULL,\r\n\t\"userId\" text NOT NULL,\r\n\t\"tokenHash\" text NOT NULL,\r\n\t\"role\" text DEFAULT 'commenter' NOT NULL,\r\n\t\"expiresAt\" timestamp NOT NULL,\r\n\t\"revokedAt\" timestamp,\r\n\t\"createdAt\" timestamp DEFAULT now() NOT NULL,\r\n\tCONSTRAINT \"project_share_link_tokenHash_unique\" UNIQUE(\"tokenHash\")\r\n);",
             "owner": "0003_fancy_blue_marvel"
           },
           {
             "parent": "A",
             "file": "drizzle/0003_fancy_blue_marvel.sql",
             "line": 20,
-            "sql": "CREATE TABLE IF NOT EXISTS \"project_version\" (\n\t\"id\" text PRIMARY KEY NOT NULL,\n\t\"projectId\" text NOT NULL,\n\t\"userId\" text NOT NULL,\n\t\"name\" text NOT NULL,\n\t\"json\" text NOT NULL,\n\t\"width\" integer NOT NULL,\n\t\"height\" integer NOT NULL,\n\t\"thumbnailUrl\" text,\n\t\"createdAt\" timestamp DEFAULT now() NOT NULL\n);",
+            "sql": "CREATE TABLE IF NOT EXISTS \"project_version\" (\r\n\t\"id\" text PRIMARY KEY NOT NULL,\r\n\t\"projectId\" text NOT NULL,\r\n\t\"userId\" text NOT NULL,\r\n\t\"name\" text NOT NULL,\r\n\t\"json\" text NOT NULL,\r\n\t\"width\" integer NOT NULL,\r\n\t\"height\" integer NOT NULL,\r\n\t\"thumbnailUrl\" text,\r\n\t\"createdAt\" timestamp DEFAULT now() NOT NULL\r\n);",
             "owner": "0003_fancy_blue_marvel"
           },
           {
             "parent": "A",
             "file": "drizzle/0003_fancy_blue_marvel.sql",
             "line": 32,
-            "sql": "CREATE TABLE IF NOT EXISTS \"review_comment\" (\n\t\"id\" text PRIMARY KEY NOT NULL,\n\t\"projectId\" text NOT NULL,\n\t\"shareId\" text NOT NULL,\n\t\"authorId\" text,\n\t\"guestName\" text,\n\t\"text\" text NOT NULL,\n\t\"x\" integer,\n\t\"y\" integer,\n\t\"pageId\" text,\n\t\"elementId\" text,\n\t\"status\" text DEFAULT 'open' NOT NULL,\n\t\"createdAt\" timestamp DEFAULT now() NOT NULL,\n\t\"updatedAt\" timestamp DEFAULT now() NOT NULL\n);",
+            "sql": "CREATE TABLE IF NOT EXISTS \"review_comment\" (\r\n\t\"id\" text PRIMARY KEY NOT NULL,\r\n\t\"projectId\" text NOT NULL,\r\n\t\"shareId\" text NOT NULL,\r\n\t\"authorId\" text,\r\n\t\"guestName\" text,\r\n\t\"text\" text NOT NULL,\r\n\t\"x\" integer,\r\n\t\"y\" integer,\r\n\t\"pageId\" text,\r\n\t\"elementId\" text,\r\n\t\"status\" text DEFAULT 'open' NOT NULL,\r\n\t\"createdAt\" timestamp DEFAULT now() NOT NULL,\r\n\t\"updatedAt\" timestamp DEFAULT now() NOT NULL\r\n);",
             "owner": "0003_fancy_blue_marvel"
           },
           {
@@ -520,20 +521,20 @@
         "when": 1784638717008,
         "tag": "0004_premium_midnight",
         "breakpoints": true,
-        "hash": "f4990f003379c72bd3b75940eaf5f3ed224c0009889a8d33f8127980986b6a72",
+        "hash": "809e393b5ea1c2e1eddcd1d9eb61859224ecf9f33a04425bf86b5c7b3dcbd6f6",
         "statements": [
           {
             "parent": "A",
             "file": "drizzle/0004_premium_midnight.sql",
             "line": 1,
-            "sql": "CREATE TABLE IF NOT EXISTS \"social_report\" (\n\t\"id\" text PRIMARY KEY NOT NULL,\n\t\"reporterId\" text NOT NULL,\n\t\"targetType\" text NOT NULL,\n\t\"targetId\" text NOT NULL,\n\t\"reason\" text NOT NULL,\n\t\"createdAt\" timestamp DEFAULT now() NOT NULL\n);",
+            "sql": "CREATE TABLE IF NOT EXISTS \"social_report\" (\r\n\t\"id\" text PRIMARY KEY NOT NULL,\r\n\t\"reporterId\" text NOT NULL,\r\n\t\"targetType\" text NOT NULL,\r\n\t\"targetId\" text NOT NULL,\r\n\t\"reason\" text NOT NULL,\r\n\t\"createdAt\" timestamp DEFAULT now() NOT NULL\r\n);",
             "owner": "0004_premium_midnight"
           },
           {
             "parent": "A",
             "file": "drizzle/0004_premium_midnight.sql",
             "line": 10,
-            "sql": "CREATE TABLE IF NOT EXISTS \"user_safety\" (\n\t\"id\" text PRIMARY KEY NOT NULL,\n\t\"userId\" text NOT NULL,\n\t\"targetUserId\" text NOT NULL,\n\t\"kind\" text NOT NULL,\n\t\"createdAt\" timestamp DEFAULT now() NOT NULL\n);",
+            "sql": "CREATE TABLE IF NOT EXISTS \"user_safety\" (\r\n\t\"id\" text PRIMARY KEY NOT NULL,\r\n\t\"userId\" text NOT NULL,\r\n\t\"targetUserId\" text NOT NULL,\r\n\t\"kind\" text NOT NULL,\r\n\t\"createdAt\" timestamp DEFAULT now() NOT NULL\r\n);",
             "owner": "0004_premium_midnight"
           },
           {
@@ -572,20 +573,20 @@
         "when": 1784656151328,
         "tag": "0005_messy_salo",
         "breakpoints": true,
-        "hash": "ba127e34a1404caf2c7461dfbce49ddf0c3064b8968dd7e7e355f48fdef189e2",
+        "hash": "d87b7309d2c29dcbe0a18b070a021ef50c608c91b1e55a3ab73b3d31ddcbe995",
         "statements": [
           {
             "parent": "A",
             "file": "drizzle/0005_messy_salo.sql",
             "line": 1,
-            "sql": "CREATE TABLE \"api_token\" (\n\t\"id\" text PRIMARY KEY NOT NULL,\n\t\"userId\" text NOT NULL,\n\t\"name\" text NOT NULL,\n\t\"prefix\" text NOT NULL,\n\t\"tokenHash\" text NOT NULL,\n\t\"scopes\" text NOT NULL,\n\t\"expiresAt\" timestamp NOT NULL,\n\t\"lastUsedAt\" timestamp,\n\t\"revokedAt\" timestamp,\n\t\"createdAt\" timestamp DEFAULT now() NOT NULL\n);",
+            "sql": "CREATE TABLE \"api_token\" (\r\n\t\"id\" text PRIMARY KEY NOT NULL,\r\n\t\"userId\" text NOT NULL,\r\n\t\"name\" text NOT NULL,\r\n\t\"prefix\" text NOT NULL,\r\n\t\"tokenHash\" text NOT NULL,\r\n\t\"scopes\" text NOT NULL,\r\n\t\"expiresAt\" timestamp NOT NULL,\r\n\t\"lastUsedAt\" timestamp,\r\n\t\"revokedAt\" timestamp,\r\n\t\"createdAt\" timestamp DEFAULT now() NOT NULL\r\n);",
             "owner": "0005_messy_salo"
           },
           {
             "parent": "A",
             "file": "drizzle/0005_messy_salo.sql",
             "line": 14,
-            "sql": "CREATE TABLE \"project_command_queue\" (\n\t\"id\" text PRIMARY KEY NOT NULL,\n\t\"projectId\" text NOT NULL,\n\t\"userId\" text NOT NULL,\n\t\"tokenId\" text,\n\t\"batch\" text NOT NULL,\n\t\"status\" text DEFAULT 'pending' NOT NULL,\n\t\"result\" text,\n\t\"claimedBy\" text,\n\t\"attempts\" integer DEFAULT 0 NOT NULL,\n\t\"claimedAt\" timestamp,\n\t\"completedAt\" timestamp,\n\t\"expiresAt\" timestamp NOT NULL,\n\t\"createdAt\" timestamp DEFAULT now() NOT NULL\n);",
+            "sql": "CREATE TABLE \"project_command_queue\" (\r\n\t\"id\" text PRIMARY KEY NOT NULL,\r\n\t\"projectId\" text NOT NULL,\r\n\t\"userId\" text NOT NULL,\r\n\t\"tokenId\" text,\r\n\t\"batch\" text NOT NULL,\r\n\t\"status\" text DEFAULT 'pending' NOT NULL,\r\n\t\"result\" text,\r\n\t\"claimedBy\" text,\r\n\t\"attempts\" integer DEFAULT 0 NOT NULL,\r\n\t\"claimedAt\" timestamp,\r\n\t\"completedAt\" timestamp,\r\n\t\"expiresAt\" timestamp NOT NULL,\r\n\t\"createdAt\" timestamp DEFAULT now() NOT NULL\r\n);",
             "owner": "0005_messy_salo"
           },
           {
@@ -624,13 +625,13 @@
         "when": 1784890996628,
         "tag": "0006_bumpy_speedball",
         "breakpoints": true,
-        "hash": "78505e1f5b2d2a63533c83652f8cd7b0d885ceab70f01f89767ad0834aa7af5f",
+        "hash": "eba2a6e85d646f39d88831b552287a85d69eac551b47b72950abc22a70481e30",
         "statements": [
           {
             "parent": "A",
             "file": "drizzle/0006_bumpy_speedball.sql",
             "line": 1,
-            "sql": "CREATE TABLE IF NOT EXISTS \"product_event\" (\n\t\"id\" text PRIMARY KEY NOT NULL,\n\t\"userId\" text,\n\t\"anonymousId\" text,\n\t\"sessionId\" text NOT NULL,\n\t\"name\" text NOT NULL,\n\t\"entityType\" text,\n\t\"entityId\" text,\n\t\"source\" text,\n\t\"rankingVersion\" text,\n\t\"position\" integer,\n\t\"properties\" text,\n\t\"occurredAt\" timestamp DEFAULT now() NOT NULL\n);",
+            "sql": "CREATE TABLE IF NOT EXISTS \"product_event\" (\r\n\t\"id\" text PRIMARY KEY NOT NULL,\r\n\t\"userId\" text,\r\n\t\"anonymousId\" text,\r\n\t\"sessionId\" text NOT NULL,\r\n\t\"name\" text NOT NULL,\r\n\t\"entityType\" text,\r\n\t\"entityId\" text,\r\n\t\"source\" text,\r\n\t\"rankingVersion\" text,\r\n\t\"position\" integer,\r\n\t\"properties\" text,\r\n\t\"occurredAt\" timestamp DEFAULT now() NOT NULL\r\n);",
             "owner": "0006_bumpy_speedball"
           },
           {
@@ -683,27 +684,27 @@
         "when": 1789023142096,
         "tag": "0007_registro_generazioni",
         "breakpoints": true,
-        "hash": "24601657ce72c9bd6a9afaf046878ab2f26f1ca46e97ea5f69290a2c17947961",
+        "hash": "b7e7500c75eb4cfd0a7854fd57b10688612bc0405953b8e61c44426faff3dc1a",
         "statements": [
           {
             "parent": "A",
             "file": "drizzle/0007_registro_generazioni.sql",
             "line": 1,
-            "sql": "-- 0007 · voce 248 tranche 1 (v68) + voce 117/lettera 331 (v69)\n-- DDL verbatim da src/lib/server/admin-migrations.ts (gemella, PR #44).\n-- Tutte idempotenti: la colonna esiste gia nella baseline del 8/9 (no-op),\n-- la tabella e l'indice sono nuovi. Applicate dal migratore 194 col\n-- registro delle ricevute; il bootstrap admin resta congelato.\nALTER TABLE IF EXISTS \"project_share_link\" ADD COLUMN IF NOT EXISTS \"lastUsedAt\" timestamp",
+            "sql": "-- 0007 · voce 248 tranche 1 (v68) + voce 117/lettera 331 (v69)\r\n-- DDL verbatim da src/lib/server/admin-migrations.ts (gemella, PR #44).\r\n-- Tutte idempotenti: la colonna esiste gia nella baseline del 8/9 (no-op),\r\n-- la tabella e l'indice sono nuovi. Applicate dal migratore 194 col\r\n-- registro delle ricevute; il bootstrap admin resta congelato.\r\nALTER TABLE IF EXISTS \"project_share_link\" ADD COLUMN IF NOT EXISTS \"lastUsedAt\" timestamp",
             "owner": "0007_registro_generazioni"
           },
           {
             "parent": "A",
             "file": "drizzle/0007_registro_generazioni.sql",
             "line": 8,
-            "sql": "CREATE TABLE IF NOT EXISTS \"generazione_ai\" (\n  \"id\" text PRIMARY KEY,\n  \"createdAt\" timestamp NOT NULL DEFAULT now(),\n  \"userId\" text,\n  \"operazione\" text NOT NULL,\n  \"modello\" text NOT NULL,\n  \"esito\" text NOT NULL,\n  \"costoStimatoEuro\" double precision,\n  \"dettaglio\" text NOT NULL DEFAULT ''\n)",
+            "sql": "CREATE TABLE IF NOT EXISTS \"generazione_ai\" (\r\n  \"id\" text PRIMARY KEY,\r\n  \"createdAt\" timestamp NOT NULL DEFAULT now(),\r\n  \"userId\" text,\r\n  \"operazione\" text NOT NULL,\r\n  \"modello\" text NOT NULL,\r\n  \"esito\" text NOT NULL,\r\n  \"costoStimatoEuro\" double precision,\r\n  \"dettaglio\" text NOT NULL DEFAULT ''\r\n)",
             "owner": "0007_registro_generazioni"
           },
           {
             "parent": "A",
             "file": "drizzle/0007_registro_generazioni.sql",
             "line": 19,
-            "sql": "CREATE INDEX IF NOT EXISTS \"generazione_ai_created_idx\"\nON \"generazione_ai\" (\"createdAt\" DESC)",
+            "sql": "CREATE INDEX IF NOT EXISTS \"generazione_ai_created_idx\"\r\nON \"generazione_ai\" (\"createdAt\" DESC)",
             "owner": "0007_registro_generazioni"
           }
         ]
@@ -759,6 +760,7 @@
             "line": 29,
             "sql": "ALTER TABLE \"moderation_action\" ADD COLUMN IF NOT EXISTS \"propostoDa\" text",
             "owner": "0009_moderazione_propostoda"
+>>>>>>> origin/gemello2/227-rimuovi-dalla-raccolta-server
           }
         ]
       }
@@ -768,182 +770,182 @@
         "parent": "A",
         "file": "drizzle/0000_groovy_doctor_faustus.sql",
         "line": 1,
-        "sql": "CREATE TABLE IF NOT EXISTS \"account\" (\n\t\"userId\" text NOT NULL,\n\t\"type\" text NOT NULL,\n\t\"provider\" text NOT NULL,\n\t\"providerAccountId\" text NOT NULL,\n\t\"refresh_token\" text,\n\t\"access_token\" text,\n\t\"expires_at\" integer,\n\t\"token_type\" text,\n\t\"scope\" text,\n\t\"id_token\" text,\n\t\"session_state\" text,\n\tCONSTRAINT \"account_provider_providerAccountId_pk\" PRIMARY KEY(\"provider\",\"providerAccountId\")\n);",
+        "sql": "CREATE TABLE IF NOT EXISTS \"account\" (\r\n\t\"userId\" text NOT NULL,\r\n\t\"type\" text NOT NULL,\r\n\t\"provider\" text NOT NULL,\r\n\t\"providerAccountId\" text NOT NULL,\r\n\t\"refresh_token\" text,\r\n\t\"access_token\" text,\r\n\t\"expires_at\" integer,\r\n\t\"token_type\" text,\r\n\t\"scope\" text,\r\n\t\"id_token\" text,\r\n\t\"session_state\" text,\r\n\tCONSTRAINT \"account_provider_providerAccountId_pk\" PRIMARY KEY(\"provider\",\"providerAccountId\")\r\n);",
         "owner": "0000_groovy_doctor_faustus"
       },
       {
         "parent": "A",
         "file": "drizzle/0000_groovy_doctor_faustus.sql",
         "line": 16,
-        "sql": "CREATE TABLE IF NOT EXISTS \"authenticator\" (\n\t\"credentialID\" text NOT NULL,\n\t\"userId\" text NOT NULL,\n\t\"providerAccountId\" text NOT NULL,\n\t\"credentialPublicKey\" text NOT NULL,\n\t\"counter\" integer NOT NULL,\n\t\"credentialDeviceType\" text NOT NULL,\n\t\"credentialBackedUp\" boolean NOT NULL,\n\t\"transports\" text,\n\tCONSTRAINT \"authenticator_userId_credentialID_pk\" PRIMARY KEY(\"userId\",\"credentialID\"),\n\tCONSTRAINT \"authenticator_credentialID_unique\" UNIQUE(\"credentialID\")\n);",
+        "sql": "CREATE TABLE IF NOT EXISTS \"authenticator\" (\r\n\t\"credentialID\" text NOT NULL,\r\n\t\"userId\" text NOT NULL,\r\n\t\"providerAccountId\" text NOT NULL,\r\n\t\"credentialPublicKey\" text NOT NULL,\r\n\t\"counter\" integer NOT NULL,\r\n\t\"credentialDeviceType\" text NOT NULL,\r\n\t\"credentialBackedUp\" boolean NOT NULL,\r\n\t\"transports\" text,\r\n\tCONSTRAINT \"authenticator_userId_credentialID_pk\" PRIMARY KEY(\"userId\",\"credentialID\"),\r\n\tCONSTRAINT \"authenticator_credentialID_unique\" UNIQUE(\"credentialID\")\r\n);",
         "owner": "0000_groovy_doctor_faustus"
       },
       {
         "parent": "A",
         "file": "drizzle/0000_groovy_doctor_faustus.sql",
         "line": 29,
-        "sql": "CREATE TABLE IF NOT EXISTS \"project\" (\n\t\"id\" text PRIMARY KEY NOT NULL,\n\t\"name\" text NOT NULL,\n\t\"userId\" text NOT NULL,\n\t\"json\" text NOT NULL,\n\t\"height\" integer NOT NULL,\n\t\"width\" integer NOT NULL,\n\t\"thumbnailUrl\" text,\n\t\"isTemplate\" boolean,\n\t\"isPro\" boolean,\n\t\"createdAt\" timestamp NOT NULL,\n\t\"updatedAt\" timestamp NOT NULL\n);",
+        "sql": "CREATE TABLE IF NOT EXISTS \"project\" (\r\n\t\"id\" text PRIMARY KEY NOT NULL,\r\n\t\"name\" text NOT NULL,\r\n\t\"userId\" text NOT NULL,\r\n\t\"json\" text NOT NULL,\r\n\t\"height\" integer NOT NULL,\r\n\t\"width\" integer NOT NULL,\r\n\t\"thumbnailUrl\" text,\r\n\t\"isTemplate\" boolean,\r\n\t\"isPro\" boolean,\r\n\t\"createdAt\" timestamp NOT NULL,\r\n\t\"updatedAt\" timestamp NOT NULL\r\n);",
         "owner": "0000_groovy_doctor_faustus"
       },
       {
         "parent": "A",
         "file": "drizzle/0000_groovy_doctor_faustus.sql",
         "line": 43,
-        "sql": "CREATE TABLE IF NOT EXISTS \"session\" (\n\t\"sessionToken\" text PRIMARY KEY NOT NULL,\n\t\"userId\" text NOT NULL,\n\t\"expires\" timestamp NOT NULL\n);",
+        "sql": "CREATE TABLE IF NOT EXISTS \"session\" (\r\n\t\"sessionToken\" text PRIMARY KEY NOT NULL,\r\n\t\"userId\" text NOT NULL,\r\n\t\"expires\" timestamp NOT NULL\r\n);",
         "owner": "0000_groovy_doctor_faustus"
       },
       {
         "parent": "A",
         "file": "drizzle/0000_groovy_doctor_faustus.sql",
         "line": 49,
-        "sql": "CREATE TABLE IF NOT EXISTS \"subscription\" (\n\t\"id\" text PRIMARY KEY NOT NULL,\n\t\"userId\" text NOT NULL,\n\t\"subscriptionId\" text NOT NULL,\n\t\"customerId\" text NOT NULL,\n\t\"priceId\" text NOT NULL,\n\t\"status\" text NOT NULL,\n\t\"currentPeriodEnd\" timestamp,\n\t\"createdAt\" timestamp NOT NULL,\n\t\"updatedAt\" timestamp NOT NULL\n);",
+        "sql": "CREATE TABLE IF NOT EXISTS \"subscription\" (\r\n\t\"id\" text PRIMARY KEY NOT NULL,\r\n\t\"userId\" text NOT NULL,\r\n\t\"subscriptionId\" text NOT NULL,\r\n\t\"customerId\" text NOT NULL,\r\n\t\"priceId\" text NOT NULL,\r\n\t\"status\" text NOT NULL,\r\n\t\"currentPeriodEnd\" timestamp,\r\n\t\"createdAt\" timestamp NOT NULL,\r\n\t\"updatedAt\" timestamp NOT NULL\r\n);",
         "owner": "0000_groovy_doctor_faustus"
       },
       {
         "parent": "A",
         "file": "drizzle/0000_groovy_doctor_faustus.sql",
         "line": 61,
-        "sql": "CREATE TABLE IF NOT EXISTS \"user\" (\n\t\"id\" text PRIMARY KEY NOT NULL,\n\t\"name\" text,\n\t\"email\" text NOT NULL,\n\t\"emailVerified\" timestamp,\n\t\"image\" text,\n\t\"password\" text\n);",
+        "sql": "CREATE TABLE IF NOT EXISTS \"user\" (\r\n\t\"id\" text PRIMARY KEY NOT NULL,\r\n\t\"name\" text,\r\n\t\"email\" text NOT NULL,\r\n\t\"emailVerified\" timestamp,\r\n\t\"image\" text,\r\n\t\"password\" text\r\n);",
         "owner": "0000_groovy_doctor_faustus"
       },
       {
         "parent": "A",
         "file": "drizzle/0000_groovy_doctor_faustus.sql",
         "line": 70,
-        "sql": "CREATE TABLE IF NOT EXISTS \"verificationToken\" (\n\t\"identifier\" text NOT NULL,\n\t\"token\" text NOT NULL,\n\t\"expires\" timestamp NOT NULL,\n\tCONSTRAINT \"verificationToken_identifier_token_pk\" PRIMARY KEY(\"identifier\",\"token\")\n);",
+        "sql": "CREATE TABLE IF NOT EXISTS \"verificationToken\" (\r\n\t\"identifier\" text NOT NULL,\r\n\t\"token\" text NOT NULL,\r\n\t\"expires\" timestamp NOT NULL,\r\n\tCONSTRAINT \"verificationToken_identifier_token_pk\" PRIMARY KEY(\"identifier\",\"token\")\r\n);",
         "owner": "0000_groovy_doctor_faustus"
       },
       {
         "parent": "A",
         "file": "drizzle/0000_groovy_doctor_faustus.sql",
         "line": 77,
-        "sql": "DO $$ BEGIN\n ALTER TABLE \"account\" ADD CONSTRAINT \"account_userId_user_id_fk\" FOREIGN KEY (\"userId\") REFERENCES \"public\".\"user\"(\"id\") ON DELETE cascade ON UPDATE no action;\nEXCEPTION\n WHEN duplicate_object THEN null;\nEND $$;",
+        "sql": "DO $$ BEGIN\r\n ALTER TABLE \"account\" ADD CONSTRAINT \"account_userId_user_id_fk\" FOREIGN KEY (\"userId\") REFERENCES \"public\".\"user\"(\"id\") ON DELETE cascade ON UPDATE no action;\r\nEXCEPTION\r\n WHEN duplicate_object THEN null;\r\nEND $$;",
         "owner": "0000_groovy_doctor_faustus"
       },
       {
         "parent": "A",
         "file": "drizzle/0000_groovy_doctor_faustus.sql",
         "line": 83,
-        "sql": "DO $$ BEGIN\n ALTER TABLE \"authenticator\" ADD CONSTRAINT \"authenticator_userId_user_id_fk\" FOREIGN KEY (\"userId\") REFERENCES \"public\".\"user\"(\"id\") ON DELETE cascade ON UPDATE no action;\nEXCEPTION\n WHEN duplicate_object THEN null;\nEND $$;",
+        "sql": "DO $$ BEGIN\r\n ALTER TABLE \"authenticator\" ADD CONSTRAINT \"authenticator_userId_user_id_fk\" FOREIGN KEY (\"userId\") REFERENCES \"public\".\"user\"(\"id\") ON DELETE cascade ON UPDATE no action;\r\nEXCEPTION\r\n WHEN duplicate_object THEN null;\r\nEND $$;",
         "owner": "0000_groovy_doctor_faustus"
       },
       {
         "parent": "A",
         "file": "drizzle/0000_groovy_doctor_faustus.sql",
         "line": 89,
-        "sql": "DO $$ BEGIN\n ALTER TABLE \"project\" ADD CONSTRAINT \"project_userId_user_id_fk\" FOREIGN KEY (\"userId\") REFERENCES \"public\".\"user\"(\"id\") ON DELETE cascade ON UPDATE no action;\nEXCEPTION\n WHEN duplicate_object THEN null;\nEND $$;",
+        "sql": "DO $$ BEGIN\r\n ALTER TABLE \"project\" ADD CONSTRAINT \"project_userId_user_id_fk\" FOREIGN KEY (\"userId\") REFERENCES \"public\".\"user\"(\"id\") ON DELETE cascade ON UPDATE no action;\r\nEXCEPTION\r\n WHEN duplicate_object THEN null;\r\nEND $$;",
         "owner": "0000_groovy_doctor_faustus"
       },
       {
         "parent": "A",
         "file": "drizzle/0000_groovy_doctor_faustus.sql",
         "line": 95,
-        "sql": "DO $$ BEGIN\n ALTER TABLE \"session\" ADD CONSTRAINT \"session_userId_user_id_fk\" FOREIGN KEY (\"userId\") REFERENCES \"public\".\"user\"(\"id\") ON DELETE cascade ON UPDATE no action;\nEXCEPTION\n WHEN duplicate_object THEN null;\nEND $$;",
+        "sql": "DO $$ BEGIN\r\n ALTER TABLE \"session\" ADD CONSTRAINT \"session_userId_user_id_fk\" FOREIGN KEY (\"userId\") REFERENCES \"public\".\"user\"(\"id\") ON DELETE cascade ON UPDATE no action;\r\nEXCEPTION\r\n WHEN duplicate_object THEN null;\r\nEND $$;",
         "owner": "0000_groovy_doctor_faustus"
       },
       {
         "parent": "A",
         "file": "drizzle/0000_groovy_doctor_faustus.sql",
         "line": 101,
-        "sql": "DO $$ BEGIN\n ALTER TABLE \"subscription\" ADD CONSTRAINT \"subscription_userId_user_id_fk\" FOREIGN KEY (\"userId\") REFERENCES \"public\".\"user\"(\"id\") ON DELETE cascade ON UPDATE no action;\nEXCEPTION\n WHEN duplicate_object THEN null;\nEND $$;",
+        "sql": "DO $$ BEGIN\r\n ALTER TABLE \"subscription\" ADD CONSTRAINT \"subscription_userId_user_id_fk\" FOREIGN KEY (\"userId\") REFERENCES \"public\".\"user\"(\"id\") ON DELETE cascade ON UPDATE no action;\r\nEXCEPTION\r\n WHEN duplicate_object THEN null;\r\nEND $$;",
         "owner": "0000_groovy_doctor_faustus"
       },
       {
         "parent": "A",
         "file": "drizzle/0001_security_foundation.sql",
         "line": 1,
-        "sql": "CREATE TABLE IF NOT EXISTS \"activity_log\" (\n\t\"id\" text PRIMARY KEY NOT NULL,\n\t\"userId\" text NOT NULL,\n\t\"action\" text NOT NULL,\n\t\"targetId\" text,\n\t\"meta\" text,\n\t\"createdAt\" timestamp DEFAULT now() NOT NULL\n);",
+        "sql": "CREATE TABLE IF NOT EXISTS \"activity_log\" (\r\n\t\"id\" text PRIMARY KEY NOT NULL,\r\n\t\"userId\" text NOT NULL,\r\n\t\"action\" text NOT NULL,\r\n\t\"targetId\" text,\r\n\t\"meta\" text,\r\n\t\"createdAt\" timestamp DEFAULT now() NOT NULL\r\n);",
         "owner": "0001_security_foundation"
       },
       {
         "parent": "A",
         "file": "drizzle/0001_security_foundation.sql",
         "line": 10,
-        "sql": "CREATE TABLE IF NOT EXISTS \"collection_item\" (\n\t\"id\" text PRIMARY KEY NOT NULL,\n\t\"collectionId\" text NOT NULL,\n\t\"designId\" text NOT NULL,\n\t\"createdAt\" timestamp DEFAULT now() NOT NULL\n);",
+        "sql": "CREATE TABLE IF NOT EXISTS \"collection_item\" (\r\n\t\"id\" text PRIMARY KEY NOT NULL,\r\n\t\"collectionId\" text NOT NULL,\r\n\t\"designId\" text NOT NULL,\r\n\t\"createdAt\" timestamp DEFAULT now() NOT NULL\r\n);",
         "owner": "0001_security_foundation"
       },
       {
         "parent": "A",
         "file": "drizzle/0001_security_foundation.sql",
         "line": 17,
-        "sql": "CREATE TABLE IF NOT EXISTS \"collection\" (\n\t\"id\" text PRIMARY KEY NOT NULL,\n\t\"userId\" text NOT NULL,\n\t\"name\" text NOT NULL,\n\t\"createdAt\" timestamp DEFAULT now() NOT NULL\n);",
+        "sql": "CREATE TABLE IF NOT EXISTS \"collection\" (\r\n\t\"id\" text PRIMARY KEY NOT NULL,\r\n\t\"userId\" text NOT NULL,\r\n\t\"name\" text NOT NULL,\r\n\t\"createdAt\" timestamp DEFAULT now() NOT NULL\r\n);",
         "owner": "0001_security_foundation"
       },
       {
         "parent": "A",
         "file": "drizzle/0001_security_foundation.sql",
         "line": 24,
-        "sql": "CREATE TABLE IF NOT EXISTS \"comment_report\" (\n\t\"id\" text PRIMARY KEY NOT NULL,\n\t\"commentId\" text NOT NULL,\n\t\"userId\" text NOT NULL,\n\t\"createdAt\" timestamp DEFAULT now() NOT NULL\n);",
+        "sql": "CREATE TABLE IF NOT EXISTS \"comment_report\" (\r\n\t\"id\" text PRIMARY KEY NOT NULL,\r\n\t\"commentId\" text NOT NULL,\r\n\t\"userId\" text NOT NULL,\r\n\t\"createdAt\" timestamp DEFAULT now() NOT NULL\r\n);",
         "owner": "0001_security_foundation"
       },
       {
         "parent": "A",
         "file": "drizzle/0001_security_foundation.sql",
         "line": 31,
-        "sql": "CREATE TABLE IF NOT EXISTS \"design_comment\" (\n\t\"id\" text PRIMARY KEY NOT NULL,\n\t\"designId\" text NOT NULL,\n\t\"userId\" text NOT NULL,\n\t\"text\" text NOT NULL,\n\t\"createdAt\" timestamp DEFAULT now() NOT NULL\n);",
+        "sql": "CREATE TABLE IF NOT EXISTS \"design_comment\" (\r\n\t\"id\" text PRIMARY KEY NOT NULL,\r\n\t\"designId\" text NOT NULL,\r\n\t\"userId\" text NOT NULL,\r\n\t\"text\" text NOT NULL,\r\n\t\"createdAt\" timestamp DEFAULT now() NOT NULL\r\n);",
         "owner": "0001_security_foundation"
       },
       {
         "parent": "A",
         "file": "drizzle/0001_security_foundation.sql",
         "line": 39,
-        "sql": "CREATE TABLE IF NOT EXISTS \"design_like\" (\n\t\"id\" text PRIMARY KEY NOT NULL,\n\t\"userId\" text NOT NULL,\n\t\"projectId\" text NOT NULL,\n\t\"createdAt\" timestamp DEFAULT now() NOT NULL\n);",
+        "sql": "CREATE TABLE IF NOT EXISTS \"design_like\" (\r\n\t\"id\" text PRIMARY KEY NOT NULL,\r\n\t\"userId\" text NOT NULL,\r\n\t\"projectId\" text NOT NULL,\r\n\t\"createdAt\" timestamp DEFAULT now() NOT NULL\r\n);",
         "owner": "0001_security_foundation"
       },
       {
         "parent": "A",
         "file": "drizzle/0001_security_foundation.sql",
         "line": 46,
-        "sql": "CREATE TABLE IF NOT EXISTS \"feedback\" (\n\t\"id\" text PRIMARY KEY NOT NULL,\n\t\"userId\" text,\n\t\"email\" text,\n\t\"message\" text NOT NULL,\n\t\"page\" text,\n\t\"createdAt\" timestamp DEFAULT now() NOT NULL\n);",
+        "sql": "CREATE TABLE IF NOT EXISTS \"feedback\" (\r\n\t\"id\" text PRIMARY KEY NOT NULL,\r\n\t\"userId\" text,\r\n\t\"email\" text,\r\n\t\"message\" text NOT NULL,\r\n\t\"page\" text,\r\n\t\"createdAt\" timestamp DEFAULT now() NOT NULL\r\n);",
         "owner": "0001_security_foundation"
       },
       {
         "parent": "A",
         "file": "drizzle/0001_security_foundation.sql",
         "line": 55,
-        "sql": "CREATE TABLE IF NOT EXISTS \"folder\" (\n\t\"id\" text PRIMARY KEY NOT NULL,\n\t\"userId\" text NOT NULL,\n\t\"name\" text NOT NULL,\n\t\"createdAt\" timestamp DEFAULT now() NOT NULL\n);",
+        "sql": "CREATE TABLE IF NOT EXISTS \"folder\" (\r\n\t\"id\" text PRIMARY KEY NOT NULL,\r\n\t\"userId\" text NOT NULL,\r\n\t\"name\" text NOT NULL,\r\n\t\"createdAt\" timestamp DEFAULT now() NOT NULL\r\n);",
         "owner": "0001_security_foundation"
       },
       {
         "parent": "A",
         "file": "drizzle/0001_security_foundation.sql",
         "line": 62,
-        "sql": "CREATE TABLE IF NOT EXISTS \"follow\" (\n\t\"id\" text PRIMARY KEY NOT NULL,\n\t\"followerId\" text NOT NULL,\n\t\"followingId\" text NOT NULL,\n\t\"createdAt\" timestamp DEFAULT now() NOT NULL\n);",
+        "sql": "CREATE TABLE IF NOT EXISTS \"follow\" (\r\n\t\"id\" text PRIMARY KEY NOT NULL,\r\n\t\"followerId\" text NOT NULL,\r\n\t\"followingId\" text NOT NULL,\r\n\t\"createdAt\" timestamp DEFAULT now() NOT NULL\r\n);",
         "owner": "0001_security_foundation"
       },
       {
         "parent": "A",
         "file": "drizzle/0001_security_foundation.sql",
         "line": 69,
-        "sql": "CREATE TABLE IF NOT EXISTS \"friendship\" (\n\t\"id\" text PRIMARY KEY NOT NULL,\n\t\"requesterId\" text NOT NULL,\n\t\"addresseeId\" text NOT NULL,\n\t\"status\" text DEFAULT 'pending' NOT NULL,\n\t\"createdAt\" timestamp DEFAULT now() NOT NULL,\n\t\"updatedAt\" timestamp DEFAULT now() NOT NULL\n);",
+        "sql": "CREATE TABLE IF NOT EXISTS \"friendship\" (\r\n\t\"id\" text PRIMARY KEY NOT NULL,\r\n\t\"requesterId\" text NOT NULL,\r\n\t\"addresseeId\" text NOT NULL,\r\n\t\"status\" text DEFAULT 'pending' NOT NULL,\r\n\t\"createdAt\" timestamp DEFAULT now() NOT NULL,\r\n\t\"updatedAt\" timestamp DEFAULT now() NOT NULL\r\n);",
         "owner": "0001_security_foundation"
       },
       {
         "parent": "A",
         "file": "drizzle/0001_security_foundation.sql",
         "line": 78,
-        "sql": "CREATE TABLE IF NOT EXISTS \"message\" (\n\t\"id\" text PRIMARY KEY NOT NULL,\n\t\"senderId\" text NOT NULL,\n\t\"recipientId\" text NOT NULL,\n\t\"text\" text NOT NULL,\n\t\"read\" boolean DEFAULT false NOT NULL,\n\t\"createdAt\" timestamp DEFAULT now() NOT NULL\n);",
+        "sql": "CREATE TABLE IF NOT EXISTS \"message\" (\r\n\t\"id\" text PRIMARY KEY NOT NULL,\r\n\t\"senderId\" text NOT NULL,\r\n\t\"recipientId\" text NOT NULL,\r\n\t\"text\" text NOT NULL,\r\n\t\"read\" boolean DEFAULT false NOT NULL,\r\n\t\"createdAt\" timestamp DEFAULT now() NOT NULL\r\n);",
         "owner": "0001_security_foundation"
       },
       {
         "parent": "A",
         "file": "drizzle/0001_security_foundation.sql",
         "line": 87,
-        "sql": "CREATE TABLE IF NOT EXISTS \"notification\" (\n\t\"id\" text PRIMARY KEY NOT NULL,\n\t\"userId\" text NOT NULL,\n\t\"type\" text NOT NULL,\n\t\"actorId\" text,\n\t\"targetId\" text,\n\t\"meta\" text,\n\t\"read\" boolean DEFAULT false NOT NULL,\n\t\"createdAt\" timestamp DEFAULT now() NOT NULL\n);",
+        "sql": "CREATE TABLE IF NOT EXISTS \"notification\" (\r\n\t\"id\" text PRIMARY KEY NOT NULL,\r\n\t\"userId\" text NOT NULL,\r\n\t\"type\" text NOT NULL,\r\n\t\"actorId\" text,\r\n\t\"targetId\" text,\r\n\t\"meta\" text,\r\n\t\"read\" boolean DEFAULT false NOT NULL,\r\n\t\"createdAt\" timestamp DEFAULT now() NOT NULL\r\n);",
         "owner": "0001_security_foundation"
       },
       {
         "parent": "A",
         "file": "drizzle/0001_security_foundation.sql",
         "line": 98,
-        "sql": "CREATE TABLE IF NOT EXISTS \"project_note\" (\n\t\"id\" text PRIMARY KEY NOT NULL,\n\t\"projectId\" text NOT NULL,\n\t\"userId\" text NOT NULL,\n\t\"text\" text NOT NULL,\n\t\"createdAt\" timestamp DEFAULT now() NOT NULL,\n\t\"updatedAt\" timestamp DEFAULT now() NOT NULL\n);",
+        "sql": "CREATE TABLE IF NOT EXISTS \"project_note\" (\r\n\t\"id\" text PRIMARY KEY NOT NULL,\r\n\t\"projectId\" text NOT NULL,\r\n\t\"userId\" text NOT NULL,\r\n\t\"text\" text NOT NULL,\r\n\t\"createdAt\" timestamp DEFAULT now() NOT NULL,\r\n\t\"updatedAt\" timestamp DEFAULT now() NOT NULL\r\n);",
         "owner": "0001_security_foundation"
       },
       {
         "parent": "A",
         "file": "drizzle/0001_security_foundation.sql",
         "line": 107,
-        "sql": "CREATE TABLE IF NOT EXISTS \"public_design\" (\n\t\"id\" text PRIMARY KEY NOT NULL,\n\t\"projectId\" text NOT NULL,\n\t\"userId\" text NOT NULL,\n\t\"title\" text NOT NULL,\n\t\"thumbnailUrl\" text,\n\t\"json\" text NOT NULL,\n\t\"width\" integer NOT NULL,\n\t\"height\" integer NOT NULL,\n\t\"likeCount\" integer DEFAULT 0 NOT NULL,\n\t\"useCount\" integer DEFAULT 0 NOT NULL,\n\t\"tags\" text,\n\t\"publishedAt\" timestamp DEFAULT now() NOT NULL,\n\tCONSTRAINT \"public_design_projectId_unique\" UNIQUE(\"projectId\")\n);",
+        "sql": "CREATE TABLE IF NOT EXISTS \"public_design\" (\r\n\t\"id\" text PRIMARY KEY NOT NULL,\r\n\t\"projectId\" text NOT NULL,\r\n\t\"userId\" text NOT NULL,\r\n\t\"title\" text NOT NULL,\r\n\t\"thumbnailUrl\" text,\r\n\t\"json\" text NOT NULL,\r\n\t\"width\" integer NOT NULL,\r\n\t\"height\" integer NOT NULL,\r\n\t\"likeCount\" integer DEFAULT 0 NOT NULL,\r\n\t\"useCount\" integer DEFAULT 0 NOT NULL,\r\n\t\"tags\" text,\r\n\t\"publishedAt\" timestamp DEFAULT now() NOT NULL,\r\n\tCONSTRAINT \"public_design_projectId_unique\" UNIQUE(\"projectId\")\r\n);",
         "owner": "0001_security_foundation"
       },
       {
@@ -1090,14 +1092,14 @@
         "parent": "A",
         "file": "drizzle/0002_ambiguous_human_robot.sql",
         "line": 1,
-        "sql": "CREATE TABLE IF NOT EXISTS \"ticket_message\" (\n\t\"id\" text PRIMARY KEY NOT NULL,\n\t\"ticketId\" text NOT NULL,\n\t\"authorId\" text,\n\t\"fromAdmin\" boolean DEFAULT false NOT NULL,\n\t\"text\" text NOT NULL,\n\t\"createdAt\" timestamp DEFAULT now() NOT NULL\n);",
+        "sql": "CREATE TABLE IF NOT EXISTS \"ticket_message\" (\r\n\t\"id\" text PRIMARY KEY NOT NULL,\r\n\t\"ticketId\" text NOT NULL,\r\n\t\"authorId\" text,\r\n\t\"fromAdmin\" boolean DEFAULT false NOT NULL,\r\n\t\"text\" text NOT NULL,\r\n\t\"createdAt\" timestamp DEFAULT now() NOT NULL\r\n);",
         "owner": "0002_ambiguous_human_robot"
       },
       {
         "parent": "A",
         "file": "drizzle/0002_ambiguous_human_robot.sql",
         "line": 10,
-        "sql": "CREATE TABLE IF NOT EXISTS \"ticket\" (\n\t\"id\" text PRIMARY KEY NOT NULL,\n\t\"userId\" text,\n\t\"email\" text,\n\t\"subject\" text NOT NULL,\n\t\"category\" text DEFAULT 'altro' NOT NULL,\n\t\"status\" text DEFAULT 'aperto' NOT NULL,\n\t\"priority\" text DEFAULT 'media' NOT NULL,\n\t\"assigneeId\" text,\n\t\"source\" text DEFAULT 'supporto' NOT NULL,\n\t\"refId\" text,\n\t\"createdAt\" timestamp DEFAULT now() NOT NULL,\n\t\"updatedAt\" timestamp DEFAULT now() NOT NULL\n);",
+        "sql": "CREATE TABLE IF NOT EXISTS \"ticket\" (\r\n\t\"id\" text PRIMARY KEY NOT NULL,\r\n\t\"userId\" text,\r\n\t\"email\" text,\r\n\t\"subject\" text NOT NULL,\r\n\t\"category\" text DEFAULT 'altro' NOT NULL,\r\n\t\"status\" text DEFAULT 'aperto' NOT NULL,\r\n\t\"priority\" text DEFAULT 'media' NOT NULL,\r\n\t\"assigneeId\" text,\r\n\t\"source\" text DEFAULT 'supporto' NOT NULL,\r\n\t\"refId\" text,\r\n\t\"createdAt\" timestamp DEFAULT now() NOT NULL,\r\n\t\"updatedAt\" timestamp DEFAULT now() NOT NULL\r\n);",
         "owner": "0002_ambiguous_human_robot"
       },
       {
@@ -1132,28 +1134,28 @@
         "parent": "A",
         "file": "drizzle/0003_fancy_blue_marvel.sql",
         "line": 1,
-        "sql": "CREATE TABLE IF NOT EXISTS \"project_review_state\" (\n\t\"projectId\" text PRIMARY KEY NOT NULL,\n\t\"status\" text DEFAULT 'draft' NOT NULL,\n\t\"actorName\" text,\n\t\"updatedAt\" timestamp DEFAULT now() NOT NULL\n);",
+        "sql": "CREATE TABLE IF NOT EXISTS \"project_review_state\" (\r\n\t\"projectId\" text PRIMARY KEY NOT NULL,\r\n\t\"status\" text DEFAULT 'draft' NOT NULL,\r\n\t\"actorName\" text,\r\n\t\"updatedAt\" timestamp DEFAULT now() NOT NULL\r\n);",
         "owner": "0003_fancy_blue_marvel"
       },
       {
         "parent": "A",
         "file": "drizzle/0003_fancy_blue_marvel.sql",
         "line": 8,
-        "sql": "CREATE TABLE IF NOT EXISTS \"project_share_link\" (\n\t\"id\" text PRIMARY KEY NOT NULL,\n\t\"projectId\" text NOT NULL,\n\t\"userId\" text NOT NULL,\n\t\"tokenHash\" text NOT NULL,\n\t\"role\" text DEFAULT 'commenter' NOT NULL,\n\t\"expiresAt\" timestamp NOT NULL,\n\t\"revokedAt\" timestamp,\n\t\"createdAt\" timestamp DEFAULT now() NOT NULL,\n\tCONSTRAINT \"project_share_link_tokenHash_unique\" UNIQUE(\"tokenHash\")\n);",
+        "sql": "CREATE TABLE IF NOT EXISTS \"project_share_link\" (\r\n\t\"id\" text PRIMARY KEY NOT NULL,\r\n\t\"projectId\" text NOT NULL,\r\n\t\"userId\" text NOT NULL,\r\n\t\"tokenHash\" text NOT NULL,\r\n\t\"role\" text DEFAULT 'commenter' NOT NULL,\r\n\t\"expiresAt\" timestamp NOT NULL,\r\n\t\"revokedAt\" timestamp,\r\n\t\"createdAt\" timestamp DEFAULT now() NOT NULL,\r\n\tCONSTRAINT \"project_share_link_tokenHash_unique\" UNIQUE(\"tokenHash\")\r\n);",
         "owner": "0003_fancy_blue_marvel"
       },
       {
         "parent": "A",
         "file": "drizzle/0003_fancy_blue_marvel.sql",
         "line": 20,
-        "sql": "CREATE TABLE IF NOT EXISTS \"project_version\" (\n\t\"id\" text PRIMARY KEY NOT NULL,\n\t\"projectId\" text NOT NULL,\n\t\"userId\" text NOT NULL,\n\t\"name\" text NOT NULL,\n\t\"json\" text NOT NULL,\n\t\"width\" integer NOT NULL,\n\t\"height\" integer NOT NULL,\n\t\"thumbnailUrl\" text,\n\t\"createdAt\" timestamp DEFAULT now() NOT NULL\n);",
+        "sql": "CREATE TABLE IF NOT EXISTS \"project_version\" (\r\n\t\"id\" text PRIMARY KEY NOT NULL,\r\n\t\"projectId\" text NOT NULL,\r\n\t\"userId\" text NOT NULL,\r\n\t\"name\" text NOT NULL,\r\n\t\"json\" text NOT NULL,\r\n\t\"width\" integer NOT NULL,\r\n\t\"height\" integer NOT NULL,\r\n\t\"thumbnailUrl\" text,\r\n\t\"createdAt\" timestamp DEFAULT now() NOT NULL\r\n);",
         "owner": "0003_fancy_blue_marvel"
       },
       {
         "parent": "A",
         "file": "drizzle/0003_fancy_blue_marvel.sql",
         "line": 32,
-        "sql": "CREATE TABLE IF NOT EXISTS \"review_comment\" (\n\t\"id\" text PRIMARY KEY NOT NULL,\n\t\"projectId\" text NOT NULL,\n\t\"shareId\" text NOT NULL,\n\t\"authorId\" text,\n\t\"guestName\" text,\n\t\"text\" text NOT NULL,\n\t\"x\" integer,\n\t\"y\" integer,\n\t\"pageId\" text,\n\t\"elementId\" text,\n\t\"status\" text DEFAULT 'open' NOT NULL,\n\t\"createdAt\" timestamp DEFAULT now() NOT NULL,\n\t\"updatedAt\" timestamp DEFAULT now() NOT NULL\n);",
+        "sql": "CREATE TABLE IF NOT EXISTS \"review_comment\" (\r\n\t\"id\" text PRIMARY KEY NOT NULL,\r\n\t\"projectId\" text NOT NULL,\r\n\t\"shareId\" text NOT NULL,\r\n\t\"authorId\" text,\r\n\t\"guestName\" text,\r\n\t\"text\" text NOT NULL,\r\n\t\"x\" integer,\r\n\t\"y\" integer,\r\n\t\"pageId\" text,\r\n\t\"elementId\" text,\r\n\t\"status\" text DEFAULT 'open' NOT NULL,\r\n\t\"createdAt\" timestamp DEFAULT now() NOT NULL,\r\n\t\"updatedAt\" timestamp DEFAULT now() NOT NULL\r\n);",
         "owner": "0003_fancy_blue_marvel"
       },
       {
@@ -1181,14 +1183,14 @@
         "parent": "A",
         "file": "drizzle/0004_premium_midnight.sql",
         "line": 1,
-        "sql": "CREATE TABLE IF NOT EXISTS \"social_report\" (\n\t\"id\" text PRIMARY KEY NOT NULL,\n\t\"reporterId\" text NOT NULL,\n\t\"targetType\" text NOT NULL,\n\t\"targetId\" text NOT NULL,\n\t\"reason\" text NOT NULL,\n\t\"createdAt\" timestamp DEFAULT now() NOT NULL\n);",
+        "sql": "CREATE TABLE IF NOT EXISTS \"social_report\" (\r\n\t\"id\" text PRIMARY KEY NOT NULL,\r\n\t\"reporterId\" text NOT NULL,\r\n\t\"targetType\" text NOT NULL,\r\n\t\"targetId\" text NOT NULL,\r\n\t\"reason\" text NOT NULL,\r\n\t\"createdAt\" timestamp DEFAULT now() NOT NULL\r\n);",
         "owner": "0004_premium_midnight"
       },
       {
         "parent": "A",
         "file": "drizzle/0004_premium_midnight.sql",
         "line": 10,
-        "sql": "CREATE TABLE IF NOT EXISTS \"user_safety\" (\n\t\"id\" text PRIMARY KEY NOT NULL,\n\t\"userId\" text NOT NULL,\n\t\"targetUserId\" text NOT NULL,\n\t\"kind\" text NOT NULL,\n\t\"createdAt\" timestamp DEFAULT now() NOT NULL\n);",
+        "sql": "CREATE TABLE IF NOT EXISTS \"user_safety\" (\r\n\t\"id\" text PRIMARY KEY NOT NULL,\r\n\t\"userId\" text NOT NULL,\r\n\t\"targetUserId\" text NOT NULL,\r\n\t\"kind\" text NOT NULL,\r\n\t\"createdAt\" timestamp DEFAULT now() NOT NULL\r\n);",
         "owner": "0004_premium_midnight"
       },
       {
@@ -1223,14 +1225,14 @@
         "parent": "A",
         "file": "drizzle/0005_messy_salo.sql",
         "line": 1,
-        "sql": "CREATE TABLE \"api_token\" (\n\t\"id\" text PRIMARY KEY NOT NULL,\n\t\"userId\" text NOT NULL,\n\t\"name\" text NOT NULL,\n\t\"prefix\" text NOT NULL,\n\t\"tokenHash\" text NOT NULL,\n\t\"scopes\" text NOT NULL,\n\t\"expiresAt\" timestamp NOT NULL,\n\t\"lastUsedAt\" timestamp,\n\t\"revokedAt\" timestamp,\n\t\"createdAt\" timestamp DEFAULT now() NOT NULL\n);",
+        "sql": "CREATE TABLE \"api_token\" (\r\n\t\"id\" text PRIMARY KEY NOT NULL,\r\n\t\"userId\" text NOT NULL,\r\n\t\"name\" text NOT NULL,\r\n\t\"prefix\" text NOT NULL,\r\n\t\"tokenHash\" text NOT NULL,\r\n\t\"scopes\" text NOT NULL,\r\n\t\"expiresAt\" timestamp NOT NULL,\r\n\t\"lastUsedAt\" timestamp,\r\n\t\"revokedAt\" timestamp,\r\n\t\"createdAt\" timestamp DEFAULT now() NOT NULL\r\n);",
         "owner": "0005_messy_salo"
       },
       {
         "parent": "A",
         "file": "drizzle/0005_messy_salo.sql",
         "line": 14,
-        "sql": "CREATE TABLE \"project_command_queue\" (\n\t\"id\" text PRIMARY KEY NOT NULL,\n\t\"projectId\" text NOT NULL,\n\t\"userId\" text NOT NULL,\n\t\"tokenId\" text,\n\t\"batch\" text NOT NULL,\n\t\"status\" text DEFAULT 'pending' NOT NULL,\n\t\"result\" text,\n\t\"claimedBy\" text,\n\t\"attempts\" integer DEFAULT 0 NOT NULL,\n\t\"claimedAt\" timestamp,\n\t\"completedAt\" timestamp,\n\t\"expiresAt\" timestamp NOT NULL,\n\t\"createdAt\" timestamp DEFAULT now() NOT NULL\n);",
+        "sql": "CREATE TABLE \"project_command_queue\" (\r\n\t\"id\" text PRIMARY KEY NOT NULL,\r\n\t\"projectId\" text NOT NULL,\r\n\t\"userId\" text NOT NULL,\r\n\t\"tokenId\" text,\r\n\t\"batch\" text NOT NULL,\r\n\t\"status\" text DEFAULT 'pending' NOT NULL,\r\n\t\"result\" text,\r\n\t\"claimedBy\" text,\r\n\t\"attempts\" integer DEFAULT 0 NOT NULL,\r\n\t\"claimedAt\" timestamp,\r\n\t\"completedAt\" timestamp,\r\n\t\"expiresAt\" timestamp NOT NULL,\r\n\t\"createdAt\" timestamp DEFAULT now() NOT NULL\r\n);",
         "owner": "0005_messy_salo"
       },
       {
@@ -1265,7 +1267,7 @@
         "parent": "A",
         "file": "drizzle/0006_bumpy_speedball.sql",
         "line": 1,
-        "sql": "CREATE TABLE IF NOT EXISTS \"product_event\" (\n\t\"id\" text PRIMARY KEY NOT NULL,\n\t\"userId\" text,\n\t\"anonymousId\" text,\n\t\"sessionId\" text NOT NULL,\n\t\"name\" text NOT NULL,\n\t\"entityType\" text,\n\t\"entityId\" text,\n\t\"source\" text,\n\t\"rankingVersion\" text,\n\t\"position\" integer,\n\t\"properties\" text,\n\t\"occurredAt\" timestamp DEFAULT now() NOT NULL\n);",
+        "sql": "CREATE TABLE IF NOT EXISTS \"product_event\" (\r\n\t\"id\" text PRIMARY KEY NOT NULL,\r\n\t\"userId\" text,\r\n\t\"anonymousId\" text,\r\n\t\"sessionId\" text NOT NULL,\r\n\t\"name\" text NOT NULL,\r\n\t\"entityType\" text,\r\n\t\"entityId\" text,\r\n\t\"source\" text,\r\n\t\"rankingVersion\" text,\r\n\t\"position\" integer,\r\n\t\"properties\" text,\r\n\t\"occurredAt\" timestamp DEFAULT now() NOT NULL\r\n);",
         "owner": "0006_bumpy_speedball"
       },
       {
@@ -1314,21 +1316,21 @@
         "parent": "A",
         "file": "drizzle/0007_registro_generazioni.sql",
         "line": 1,
-        "sql": "-- 0007 · voce 248 tranche 1 (v68) + voce 117/lettera 331 (v69)\n-- DDL verbatim da src/lib/server/admin-migrations.ts (gemella, PR #44).\n-- Tutte idempotenti: la colonna esiste gia nella baseline del 8/9 (no-op),\n-- la tabella e l'indice sono nuovi. Applicate dal migratore 194 col\n-- registro delle ricevute; il bootstrap admin resta congelato.\nALTER TABLE IF EXISTS \"project_share_link\" ADD COLUMN IF NOT EXISTS \"lastUsedAt\" timestamp",
+        "sql": "-- 0007 · voce 248 tranche 1 (v68) + voce 117/lettera 331 (v69)\r\n-- DDL verbatim da src/lib/server/admin-migrations.ts (gemella, PR #44).\r\n-- Tutte idempotenti: la colonna esiste gia nella baseline del 8/9 (no-op),\r\n-- la tabella e l'indice sono nuovi. Applicate dal migratore 194 col\r\n-- registro delle ricevute; il bootstrap admin resta congelato.\r\nALTER TABLE IF EXISTS \"project_share_link\" ADD COLUMN IF NOT EXISTS \"lastUsedAt\" timestamp",
         "owner": "0007_registro_generazioni"
       },
       {
         "parent": "A",
         "file": "drizzle/0007_registro_generazioni.sql",
         "line": 8,
-        "sql": "CREATE TABLE IF NOT EXISTS \"generazione_ai\" (\n  \"id\" text PRIMARY KEY,\n  \"createdAt\" timestamp NOT NULL DEFAULT now(),\n  \"userId\" text,\n  \"operazione\" text NOT NULL,\n  \"modello\" text NOT NULL,\n  \"esito\" text NOT NULL,\n  \"costoStimatoEuro\" double precision,\n  \"dettaglio\" text NOT NULL DEFAULT ''\n)",
+        "sql": "CREATE TABLE IF NOT EXISTS \"generazione_ai\" (\r\n  \"id\" text PRIMARY KEY,\r\n  \"createdAt\" timestamp NOT NULL DEFAULT now(),\r\n  \"userId\" text,\r\n  \"operazione\" text NOT NULL,\r\n  \"modello\" text NOT NULL,\r\n  \"esito\" text NOT NULL,\r\n  \"costoStimatoEuro\" double precision,\r\n  \"dettaglio\" text NOT NULL DEFAULT ''\r\n)",
         "owner": "0007_registro_generazioni"
       },
       {
         "parent": "A",
         "file": "drizzle/0007_registro_generazioni.sql",
         "line": 19,
-        "sql": "CREATE INDEX IF NOT EXISTS \"generazione_ai_created_idx\"\nON \"generazione_ai\" (\"createdAt\" DESC)",
+        "sql": "CREATE INDEX IF NOT EXISTS \"generazione_ai_created_idx\"\r\nON \"generazione_ai\" (\"createdAt\" DESC)",
         "owner": "0007_registro_generazioni"
       },
       {
@@ -1365,6 +1367,7 @@
         "line": 29,
         "sql": "ALTER TABLE \"moderation_action\" ADD COLUMN IF NOT EXISTS \"propostoDa\" text",
         "owner": "0009_moderazione_propostoda"
+>>>>>>> origin/gemello2/227-rimuovi-dalla-raccolta-server
       },
       {
         "parent": "B",
@@ -3692,6 +3695,7 @@
       {
         "schema": "public",
         "name": "moderation_action",
+>>>>>>> origin/gemello2/227-rimuovi-dalla-raccolta-server
         "parent": "A"
       },
       {
@@ -3802,11 +3806,6 @@
       {
         "schema": "public",
         "name": "piano_assegnato",
-        "parent": "B"
-      },
-      {
-        "schema": "public",
-        "name": "immagine_generata",
         "parent": "B"
       },
       {
@@ -7371,10 +7370,10 @@
         "default": null,
         "constraints": "text PRIMARY KEY",
         "primary": true,
-        "parent": "B",
-        "file": "src/lib/server/admin-migrations.ts",
-        "line": 1344,
-        "owner": "v39"
+        "parent": "A",
+        "file": "drizzle/0011_rimozione_raccolta.sql",
+        "line": 16,
+        "owner": "0011_rimozione_raccolta"
       },
       {
         "schema": "public",
@@ -7386,10 +7385,10 @@
         "default": "now()",
         "constraints": "timestamp NOT NULL DEFAULT now ( )",
         "primary": false,
-        "parent": "B",
-        "file": "src/lib/server/admin-migrations.ts",
-        "line": 1349,
-        "owner": "v39"
+        "parent": "A",
+        "file": "drizzle/0011_rimozione_raccolta.sql",
+        "line": 21,
+        "owner": "0011_rimozione_raccolta"
       },
       {
         "schema": "public",
@@ -7401,10 +7400,25 @@
         "default": "0",
         "constraints": "integer NOT NULL DEFAULT 0",
         "primary": false,
-        "parent": "B",
-        "file": "src/lib/server/admin-migrations.ts",
-        "line": 1348,
-        "owner": "v39"
+        "parent": "A",
+        "file": "drizzle/0011_rimozione_raccolta.sql",
+        "line": 20,
+        "owner": "0011_rimozione_raccolta"
+      },
+      {
+        "schema": "public",
+        "table": "immagine_generata",
+        "name": "pesoByte",
+        "type": "integer",
+        "declaredType": "integer",
+        "nullable": true,
+        "default": null,
+        "constraints": "integer",
+        "primary": false,
+        "parent": "A",
+        "file": "drizzle/0011_rimozione_raccolta.sql",
+        "line": 29,
+        "owner": "0011_rimozione_raccolta"
       },
       {
         "schema": "public",
@@ -7416,10 +7430,25 @@
         "default": "''",
         "constraints": "text NOT NULL DEFAULT ''",
         "primary": false,
-        "parent": "B",
-        "file": "src/lib/server/admin-migrations.ts",
-        "line": 1346,
-        "owner": "v39"
+        "parent": "A",
+        "file": "drizzle/0011_rimozione_raccolta.sql",
+        "line": 18,
+        "owner": "0011_rimozione_raccolta"
+      },
+      {
+        "schema": "public",
+        "table": "immagine_generata",
+        "name": "rimossaIl",
+        "type": "timestamp without time zone",
+        "declaredType": "timestamp",
+        "nullable": true,
+        "default": null,
+        "constraints": "timestamp",
+        "primary": false,
+        "parent": "A",
+        "file": "drizzle/0011_rimozione_raccolta.sql",
+        "line": 27,
+        "owner": "0011_rimozione_raccolta"
       },
       {
         "schema": "public",
@@ -7431,10 +7460,10 @@
         "default": null,
         "constraints": "text NOT NULL",
         "primary": false,
-        "parent": "B",
-        "file": "src/lib/server/admin-migrations.ts",
-        "line": 1345,
-        "owner": "v39"
+        "parent": "A",
+        "file": "drizzle/0011_rimozione_raccolta.sql",
+        "line": 17,
+        "owner": "0011_rimozione_raccolta"
       },
       {
         "schema": "public",
@@ -7446,10 +7475,10 @@
         "default": "0",
         "constraints": "integer NOT NULL DEFAULT 0",
         "primary": false,
-        "parent": "B",
-        "file": "src/lib/server/admin-migrations.ts",
-        "line": 1347,
-        "owner": "v39"
+        "parent": "A",
+        "file": "drizzle/0011_rimozione_raccolta.sql",
+        "line": 19,
+        "owner": "0011_rimozione_raccolta"
       },
       {
         "schema": "public",
@@ -19277,6 +19306,7 @@
         "schema": "public",
         "table": "moderation_action",
         "name": "id",
+>>>>>>> origin/gemello2/227-rimuovi-dalla-raccolta-server
         "type": "text",
         "declaredType": "text",
         "nullable": false,
@@ -19291,6 +19321,7 @@
       {
         "schema": "public",
         "table": "moderation_action",
+>>>>>>> origin/gemello2/227-rimuovi-dalla-raccolta-server
         "name": "userId",
         "type": "text",
         "declaredType": "text",
@@ -19366,6 +19397,7 @@
       {
         "schema": "public",
         "table": "moderation_action",
+>>>>>>> origin/gemello2/227-rimuovi-dalla-raccolta-server
         "name": "createdAt",
         "type": "timestamp without time zone",
         "declaredType": "timestamp",
@@ -19392,6 +19424,7 @@
         "file": "drizzle/0009_moderazione_propostoda.sql",
         "line": 29,
         "owner": "0009_moderazione_propostoda"
+>>>>>>> origin/gemello2/227-rimuovi-dalla-raccolta-server
       },
       {
         "schema": "public",
@@ -37964,18 +37997,48 @@
             "default": null,
             "constraints": "text PRIMARY KEY",
             "primary": true,
+            "parent": "A",
+            "file": "drizzle/0011_rimozione_raccolta.sql",
+            "line": 16,
+            "owner": "0011_rimozione_raccolta"
+          },
+          {
+            "schema": "public",
+            "table": "immagine_generata",
+            "name": "chiave",
+            "type": "text",
+            "declaredType": "text",
+            "nullable": false,
+            "default": null,
+            "constraints": "text PRIMARY KEY",
+            "primary": true,
             "parent": "B",
             "file": "src/lib/server/admin-migrations.ts",
             "line": 1344,
             "owner": "v39"
           }
         ],
-        "multiple": false,
+        "multiple": true,
         "conflict": false
       },
       {
         "column": "public.immagine_generata.createdAt",
         "parents": [
+          {
+            "schema": "public",
+            "table": "immagine_generata",
+            "name": "createdAt",
+            "type": "timestamp without time zone",
+            "declaredType": "timestamp",
+            "nullable": false,
+            "default": "now()",
+            "constraints": "timestamp NOT NULL DEFAULT now ( )",
+            "primary": false,
+            "parent": "A",
+            "file": "drizzle/0011_rimozione_raccolta.sql",
+            "line": 21,
+            "owner": "0011_rimozione_raccolta"
+          },
           {
             "schema": "public",
             "table": "immagine_generata",
@@ -37992,7 +38055,7 @@
             "owner": "v39"
           }
         ],
-        "multiple": false,
+        "multiple": true,
         "conflict": false
       },
       {
@@ -38008,10 +38071,47 @@
             "default": "0",
             "constraints": "integer NOT NULL DEFAULT 0",
             "primary": false,
+            "parent": "A",
+            "file": "drizzle/0011_rimozione_raccolta.sql",
+            "line": 20,
+            "owner": "0011_rimozione_raccolta"
+          },
+          {
+            "schema": "public",
+            "table": "immagine_generata",
+            "name": "height",
+            "type": "integer",
+            "declaredType": "integer",
+            "nullable": false,
+            "default": "0",
+            "constraints": "integer NOT NULL DEFAULT 0",
+            "primary": false,
             "parent": "B",
             "file": "src/lib/server/admin-migrations.ts",
             "line": 1348,
             "owner": "v39"
+          }
+        ],
+        "multiple": true,
+        "conflict": false
+      },
+      {
+        "column": "public.immagine_generata.pesoByte",
+        "parents": [
+          {
+            "schema": "public",
+            "table": "immagine_generata",
+            "name": "pesoByte",
+            "type": "integer",
+            "declaredType": "integer",
+            "nullable": true,
+            "default": null,
+            "constraints": "integer",
+            "primary": false,
+            "parent": "A",
+            "file": "drizzle/0011_rimozione_raccolta.sql",
+            "line": 29,
+            "owner": "0011_rimozione_raccolta"
           }
         ],
         "multiple": false,
@@ -38030,10 +38130,47 @@
             "default": "''",
             "constraints": "text NOT NULL DEFAULT ''",
             "primary": false,
+            "parent": "A",
+            "file": "drizzle/0011_rimozione_raccolta.sql",
+            "line": 18,
+            "owner": "0011_rimozione_raccolta"
+          },
+          {
+            "schema": "public",
+            "table": "immagine_generata",
+            "name": "prompt",
+            "type": "text",
+            "declaredType": "text",
+            "nullable": false,
+            "default": "''",
+            "constraints": "text NOT NULL DEFAULT ''",
+            "primary": false,
             "parent": "B",
             "file": "src/lib/server/admin-migrations.ts",
             "line": 1346,
             "owner": "v39"
+          }
+        ],
+        "multiple": true,
+        "conflict": false
+      },
+      {
+        "column": "public.immagine_generata.rimossaIl",
+        "parents": [
+          {
+            "schema": "public",
+            "table": "immagine_generata",
+            "name": "rimossaIl",
+            "type": "timestamp without time zone",
+            "declaredType": "timestamp",
+            "nullable": true,
+            "default": null,
+            "constraints": "timestamp",
+            "primary": false,
+            "parent": "A",
+            "file": "drizzle/0011_rimozione_raccolta.sql",
+            "line": 27,
+            "owner": "0011_rimozione_raccolta"
           }
         ],
         "multiple": false,
@@ -38052,18 +38189,48 @@
             "default": null,
             "constraints": "text NOT NULL",
             "primary": false,
+            "parent": "A",
+            "file": "drizzle/0011_rimozione_raccolta.sql",
+            "line": 17,
+            "owner": "0011_rimozione_raccolta"
+          },
+          {
+            "schema": "public",
+            "table": "immagine_generata",
+            "name": "userId",
+            "type": "text",
+            "declaredType": "text",
+            "nullable": false,
+            "default": null,
+            "constraints": "text NOT NULL",
+            "primary": false,
             "parent": "B",
             "file": "src/lib/server/admin-migrations.ts",
             "line": 1345,
             "owner": "v39"
           }
         ],
-        "multiple": false,
+        "multiple": true,
         "conflict": false
       },
       {
         "column": "public.immagine_generata.width",
         "parents": [
+          {
+            "schema": "public",
+            "table": "immagine_generata",
+            "name": "width",
+            "type": "integer",
+            "declaredType": "integer",
+            "nullable": false,
+            "default": "0",
+            "constraints": "integer NOT NULL DEFAULT 0",
+            "primary": false,
+            "parent": "A",
+            "file": "drizzle/0011_rimozione_raccolta.sql",
+            "line": 19,
+            "owner": "0011_rimozione_raccolta"
+          },
           {
             "schema": "public",
             "table": "immagine_generata",
@@ -38080,7 +38247,7 @@
             "owner": "v39"
           }
         ],
-        "multiple": false,
+        "multiple": true,
         "conflict": false
       },
       {
@@ -53649,6 +53816,7 @@
         "requires": "A",
         "table": "moderation_action",
         "file": "drizzle/0009_moderazione_propostoda.sql",
+>>>>>>> origin/gemello2/227-rimuovi-dalla-raccolta-server
         "line": 29
       },
       {
@@ -61676,18 +61844,48 @@
           "default": null,
           "constraints": "text PRIMARY KEY",
           "primary": true,
+          "parent": "A",
+          "file": "drizzle/0011_rimozione_raccolta.sql",
+          "line": 16,
+          "owner": "0011_rimozione_raccolta"
+        },
+        {
+          "schema": "public",
+          "table": "immagine_generata",
+          "name": "chiave",
+          "type": "text",
+          "declaredType": "text",
+          "nullable": false,
+          "default": null,
+          "constraints": "text PRIMARY KEY",
+          "primary": true,
           "parent": "B",
           "file": "src/lib/server/admin-migrations.ts",
           "line": 1344,
           "owner": "v39"
         }
       ],
-      "multiple": false,
+      "multiple": true,
       "conflict": false
     },
     {
       "column": "public.immagine_generata.createdAt",
       "declarations": [
+        {
+          "schema": "public",
+          "table": "immagine_generata",
+          "name": "createdAt",
+          "type": "timestamp without time zone",
+          "declaredType": "timestamp",
+          "nullable": false,
+          "default": "now()",
+          "constraints": "timestamp NOT NULL DEFAULT now ( )",
+          "primary": false,
+          "parent": "A",
+          "file": "drizzle/0011_rimozione_raccolta.sql",
+          "line": 21,
+          "owner": "0011_rimozione_raccolta"
+        },
         {
           "schema": "public",
           "table": "immagine_generata",
@@ -61704,7 +61902,7 @@
           "owner": "v39"
         }
       ],
-      "multiple": false,
+      "multiple": true,
       "conflict": false
     },
     {
@@ -61720,10 +61918,47 @@
           "default": "0",
           "constraints": "integer NOT NULL DEFAULT 0",
           "primary": false,
+          "parent": "A",
+          "file": "drizzle/0011_rimozione_raccolta.sql",
+          "line": 20,
+          "owner": "0011_rimozione_raccolta"
+        },
+        {
+          "schema": "public",
+          "table": "immagine_generata",
+          "name": "height",
+          "type": "integer",
+          "declaredType": "integer",
+          "nullable": false,
+          "default": "0",
+          "constraints": "integer NOT NULL DEFAULT 0",
+          "primary": false,
           "parent": "B",
           "file": "src/lib/server/admin-migrations.ts",
           "line": 1348,
           "owner": "v39"
+        }
+      ],
+      "multiple": true,
+      "conflict": false
+    },
+    {
+      "column": "public.immagine_generata.pesoByte",
+      "declarations": [
+        {
+          "schema": "public",
+          "table": "immagine_generata",
+          "name": "pesoByte",
+          "type": "integer",
+          "declaredType": "integer",
+          "nullable": true,
+          "default": null,
+          "constraints": "integer",
+          "primary": false,
+          "parent": "A",
+          "file": "drizzle/0011_rimozione_raccolta.sql",
+          "line": 29,
+          "owner": "0011_rimozione_raccolta"
         }
       ],
       "multiple": false,
@@ -61742,10 +61977,47 @@
           "default": "''",
           "constraints": "text NOT NULL DEFAULT ''",
           "primary": false,
+          "parent": "A",
+          "file": "drizzle/0011_rimozione_raccolta.sql",
+          "line": 18,
+          "owner": "0011_rimozione_raccolta"
+        },
+        {
+          "schema": "public",
+          "table": "immagine_generata",
+          "name": "prompt",
+          "type": "text",
+          "declaredType": "text",
+          "nullable": false,
+          "default": "''",
+          "constraints": "text NOT NULL DEFAULT ''",
+          "primary": false,
           "parent": "B",
           "file": "src/lib/server/admin-migrations.ts",
           "line": 1346,
           "owner": "v39"
+        }
+      ],
+      "multiple": true,
+      "conflict": false
+    },
+    {
+      "column": "public.immagine_generata.rimossaIl",
+      "declarations": [
+        {
+          "schema": "public",
+          "table": "immagine_generata",
+          "name": "rimossaIl",
+          "type": "timestamp without time zone",
+          "declaredType": "timestamp",
+          "nullable": true,
+          "default": null,
+          "constraints": "timestamp",
+          "primary": false,
+          "parent": "A",
+          "file": "drizzle/0011_rimozione_raccolta.sql",
+          "line": 27,
+          "owner": "0011_rimozione_raccolta"
         }
       ],
       "multiple": false,
@@ -61764,18 +62036,48 @@
           "default": null,
           "constraints": "text NOT NULL",
           "primary": false,
+          "parent": "A",
+          "file": "drizzle/0011_rimozione_raccolta.sql",
+          "line": 17,
+          "owner": "0011_rimozione_raccolta"
+        },
+        {
+          "schema": "public",
+          "table": "immagine_generata",
+          "name": "userId",
+          "type": "text",
+          "declaredType": "text",
+          "nullable": false,
+          "default": null,
+          "constraints": "text NOT NULL",
+          "primary": false,
           "parent": "B",
           "file": "src/lib/server/admin-migrations.ts",
           "line": 1345,
           "owner": "v39"
         }
       ],
-      "multiple": false,
+      "multiple": true,
       "conflict": false
     },
     {
       "column": "public.immagine_generata.width",
       "declarations": [
+        {
+          "schema": "public",
+          "table": "immagine_generata",
+          "name": "width",
+          "type": "integer",
+          "declaredType": "integer",
+          "nullable": false,
+          "default": "0",
+          "constraints": "integer NOT NULL DEFAULT 0",
+          "primary": false,
+          "parent": "A",
+          "file": "drizzle/0011_rimozione_raccolta.sql",
+          "line": 19,
+          "owner": "0011_rimozione_raccolta"
+        },
         {
           "schema": "public",
           "table": "immagine_generata",
@@ -61792,7 +62094,7 @@
           "owner": "v39"
         }
       ],
-      "multiple": false,
+      "multiple": true,
       "conflict": false
     },
     {
@@ -84041,7 +84343,19 @@
       "action": "invisibile: nessuna istruzione"
     },
     {
+      "column": "public.immagine_generata.pesoByte",
+      "snapshot": false,
+      "schema": false,
+      "action": "invisibile: nessuna istruzione"
+    },
+    {
       "column": "public.immagine_generata.prompt",
+      "snapshot": false,
+      "schema": false,
+      "action": "invisibile: nessuna istruzione"
+    },
+    {
+      "column": "public.immagine_generata.rimossaIl",
       "snapshot": false,
       "schema": false,
       "action": "invisibile: nessuna istruzione"
@@ -87309,7 +87623,7 @@
     "trace": [
       {
         "parent": "A",
-        "sql": "CREATE TABLE IF NOT EXISTS \"account\" (\n\t\"userId\" text NOT NULL,\n\t\"type\" text NOT NULL,\n\t\"provider\" text NOT NULL,\n\t\"providerAccountId\" text NOT NULL,\n\t\"refresh_token\" text,\n\t\"access_token\" text,\n\t\"expires_at\" integer,\n\t\"token_type\" text,\n\t\"scope\" text,\n\t\"id_token\" text,\n\t\"session_state\" text,\n\tCONSTRAINT \"account_provider_providerAccountId_pk\" PRIMARY KEY(\"provider\",\"providerAccountId\")\n);",
+        "sql": "CREATE TABLE IF NOT EXISTS \"account\" (\r\n\t\"userId\" text NOT NULL,\r\n\t\"type\" text NOT NULL,\r\n\t\"provider\" text NOT NULL,\r\n\t\"providerAccountId\" text NOT NULL,\r\n\t\"refresh_token\" text,\r\n\t\"access_token\" text,\r\n\t\"expires_at\" integer,\r\n\t\"token_type\" text,\r\n\t\"scope\" text,\r\n\t\"id_token\" text,\r\n\t\"session_state\" text,\r\n\tCONSTRAINT \"account_provider_providerAccountId_pk\" PRIMARY KEY(\"provider\",\"providerAccountId\")\r\n);",
         "ddl": true,
         "source": [
           {
@@ -87320,7 +87634,7 @@
       },
       {
         "parent": "A",
-        "sql": "CREATE TABLE IF NOT EXISTS \"authenticator\" (\n\t\"credentialID\" text NOT NULL,\n\t\"userId\" text NOT NULL,\n\t\"providerAccountId\" text NOT NULL,\n\t\"credentialPublicKey\" text NOT NULL,\n\t\"counter\" integer NOT NULL,\n\t\"credentialDeviceType\" text NOT NULL,\n\t\"credentialBackedUp\" boolean NOT NULL,\n\t\"transports\" text,\n\tCONSTRAINT \"authenticator_userId_credentialID_pk\" PRIMARY KEY(\"userId\",\"credentialID\"),\n\tCONSTRAINT \"authenticator_credentialID_unique\" UNIQUE(\"credentialID\")\n);",
+        "sql": "CREATE TABLE IF NOT EXISTS \"authenticator\" (\r\n\t\"credentialID\" text NOT NULL,\r\n\t\"userId\" text NOT NULL,\r\n\t\"providerAccountId\" text NOT NULL,\r\n\t\"credentialPublicKey\" text NOT NULL,\r\n\t\"counter\" integer NOT NULL,\r\n\t\"credentialDeviceType\" text NOT NULL,\r\n\t\"credentialBackedUp\" boolean NOT NULL,\r\n\t\"transports\" text,\r\n\tCONSTRAINT \"authenticator_userId_credentialID_pk\" PRIMARY KEY(\"userId\",\"credentialID\"),\r\n\tCONSTRAINT \"authenticator_credentialID_unique\" UNIQUE(\"credentialID\")\r\n);",
         "ddl": true,
         "source": [
           {
@@ -87331,7 +87645,7 @@
       },
       {
         "parent": "A",
-        "sql": "CREATE TABLE IF NOT EXISTS \"project\" (\n\t\"id\" text PRIMARY KEY NOT NULL,\n\t\"name\" text NOT NULL,\n\t\"userId\" text NOT NULL,\n\t\"json\" text NOT NULL,\n\t\"height\" integer NOT NULL,\n\t\"width\" integer NOT NULL,\n\t\"thumbnailUrl\" text,\n\t\"isTemplate\" boolean,\n\t\"isPro\" boolean,\n\t\"createdAt\" timestamp NOT NULL,\n\t\"updatedAt\" timestamp NOT NULL\n);",
+        "sql": "CREATE TABLE IF NOT EXISTS \"project\" (\r\n\t\"id\" text PRIMARY KEY NOT NULL,\r\n\t\"name\" text NOT NULL,\r\n\t\"userId\" text NOT NULL,\r\n\t\"json\" text NOT NULL,\r\n\t\"height\" integer NOT NULL,\r\n\t\"width\" integer NOT NULL,\r\n\t\"thumbnailUrl\" text,\r\n\t\"isTemplate\" boolean,\r\n\t\"isPro\" boolean,\r\n\t\"createdAt\" timestamp NOT NULL,\r\n\t\"updatedAt\" timestamp NOT NULL\r\n);",
         "ddl": true,
         "source": [
           {
@@ -87342,7 +87656,7 @@
       },
       {
         "parent": "A",
-        "sql": "CREATE TABLE IF NOT EXISTS \"session\" (\n\t\"sessionToken\" text PRIMARY KEY NOT NULL,\n\t\"userId\" text NOT NULL,\n\t\"expires\" timestamp NOT NULL\n);",
+        "sql": "CREATE TABLE IF NOT EXISTS \"session\" (\r\n\t\"sessionToken\" text PRIMARY KEY NOT NULL,\r\n\t\"userId\" text NOT NULL,\r\n\t\"expires\" timestamp NOT NULL\r\n);",
         "ddl": true,
         "source": [
           {
@@ -87353,7 +87667,7 @@
       },
       {
         "parent": "A",
-        "sql": "CREATE TABLE IF NOT EXISTS \"subscription\" (\n\t\"id\" text PRIMARY KEY NOT NULL,\n\t\"userId\" text NOT NULL,\n\t\"subscriptionId\" text NOT NULL,\n\t\"customerId\" text NOT NULL,\n\t\"priceId\" text NOT NULL,\n\t\"status\" text NOT NULL,\n\t\"currentPeriodEnd\" timestamp,\n\t\"createdAt\" timestamp NOT NULL,\n\t\"updatedAt\" timestamp NOT NULL\n);",
+        "sql": "CREATE TABLE IF NOT EXISTS \"subscription\" (\r\n\t\"id\" text PRIMARY KEY NOT NULL,\r\n\t\"userId\" text NOT NULL,\r\n\t\"subscriptionId\" text NOT NULL,\r\n\t\"customerId\" text NOT NULL,\r\n\t\"priceId\" text NOT NULL,\r\n\t\"status\" text NOT NULL,\r\n\t\"currentPeriodEnd\" timestamp,\r\n\t\"createdAt\" timestamp NOT NULL,\r\n\t\"updatedAt\" timestamp NOT NULL\r\n);",
         "ddl": true,
         "source": [
           {
@@ -87364,7 +87678,7 @@
       },
       {
         "parent": "A",
-        "sql": "CREATE TABLE IF NOT EXISTS \"user\" (\n\t\"id\" text PRIMARY KEY NOT NULL,\n\t\"name\" text,\n\t\"email\" text NOT NULL,\n\t\"emailVerified\" timestamp,\n\t\"image\" text,\n\t\"password\" text\n);",
+        "sql": "CREATE TABLE IF NOT EXISTS \"user\" (\r\n\t\"id\" text PRIMARY KEY NOT NULL,\r\n\t\"name\" text,\r\n\t\"email\" text NOT NULL,\r\n\t\"emailVerified\" timestamp,\r\n\t\"image\" text,\r\n\t\"password\" text\r\n);",
         "ddl": true,
         "source": [
           {
@@ -87375,7 +87689,7 @@
       },
       {
         "parent": "A",
-        "sql": "CREATE TABLE IF NOT EXISTS \"verificationToken\" (\n\t\"identifier\" text NOT NULL,\n\t\"token\" text NOT NULL,\n\t\"expires\" timestamp NOT NULL,\n\tCONSTRAINT \"verificationToken_identifier_token_pk\" PRIMARY KEY(\"identifier\",\"token\")\n);",
+        "sql": "CREATE TABLE IF NOT EXISTS \"verificationToken\" (\r\n\t\"identifier\" text NOT NULL,\r\n\t\"token\" text NOT NULL,\r\n\t\"expires\" timestamp NOT NULL,\r\n\tCONSTRAINT \"verificationToken_identifier_token_pk\" PRIMARY KEY(\"identifier\",\"token\")\r\n);",
         "ddl": true,
         "source": [
           {
@@ -87386,7 +87700,7 @@
       },
       {
         "parent": "A",
-        "sql": "DO $$ BEGIN\n ALTER TABLE \"account\" ADD CONSTRAINT \"account_userId_user_id_fk\" FOREIGN KEY (\"userId\") REFERENCES \"public\".\"user\"(\"id\") ON DELETE cascade ON UPDATE no action;\nEXCEPTION\n WHEN duplicate_object THEN null;\nEND $$;",
+        "sql": "DO $$ BEGIN\r\n ALTER TABLE \"account\" ADD CONSTRAINT \"account_userId_user_id_fk\" FOREIGN KEY (\"userId\") REFERENCES \"public\".\"user\"(\"id\") ON DELETE cascade ON UPDATE no action;\r\nEXCEPTION\r\n WHEN duplicate_object THEN null;\r\nEND $$;",
         "ddl": true,
         "source": [
           {
@@ -87397,7 +87711,7 @@
       },
       {
         "parent": "A",
-        "sql": "DO $$ BEGIN\n ALTER TABLE \"authenticator\" ADD CONSTRAINT \"authenticator_userId_user_id_fk\" FOREIGN KEY (\"userId\") REFERENCES \"public\".\"user\"(\"id\") ON DELETE cascade ON UPDATE no action;\nEXCEPTION\n WHEN duplicate_object THEN null;\nEND $$;",
+        "sql": "DO $$ BEGIN\r\n ALTER TABLE \"authenticator\" ADD CONSTRAINT \"authenticator_userId_user_id_fk\" FOREIGN KEY (\"userId\") REFERENCES \"public\".\"user\"(\"id\") ON DELETE cascade ON UPDATE no action;\r\nEXCEPTION\r\n WHEN duplicate_object THEN null;\r\nEND $$;",
         "ddl": true,
         "source": [
           {
@@ -87408,7 +87722,7 @@
       },
       {
         "parent": "A",
-        "sql": "DO $$ BEGIN\n ALTER TABLE \"project\" ADD CONSTRAINT \"project_userId_user_id_fk\" FOREIGN KEY (\"userId\") REFERENCES \"public\".\"user\"(\"id\") ON DELETE cascade ON UPDATE no action;\nEXCEPTION\n WHEN duplicate_object THEN null;\nEND $$;",
+        "sql": "DO $$ BEGIN\r\n ALTER TABLE \"project\" ADD CONSTRAINT \"project_userId_user_id_fk\" FOREIGN KEY (\"userId\") REFERENCES \"public\".\"user\"(\"id\") ON DELETE cascade ON UPDATE no action;\r\nEXCEPTION\r\n WHEN duplicate_object THEN null;\r\nEND $$;",
         "ddl": true,
         "source": [
           {
@@ -87419,7 +87733,7 @@
       },
       {
         "parent": "A",
-        "sql": "DO $$ BEGIN\n ALTER TABLE \"session\" ADD CONSTRAINT \"session_userId_user_id_fk\" FOREIGN KEY (\"userId\") REFERENCES \"public\".\"user\"(\"id\") ON DELETE cascade ON UPDATE no action;\nEXCEPTION\n WHEN duplicate_object THEN null;\nEND $$;",
+        "sql": "DO $$ BEGIN\r\n ALTER TABLE \"session\" ADD CONSTRAINT \"session_userId_user_id_fk\" FOREIGN KEY (\"userId\") REFERENCES \"public\".\"user\"(\"id\") ON DELETE cascade ON UPDATE no action;\r\nEXCEPTION\r\n WHEN duplicate_object THEN null;\r\nEND $$;",
         "ddl": true,
         "source": [
           {
@@ -87430,7 +87744,7 @@
       },
       {
         "parent": "A",
-        "sql": "DO $$ BEGIN\n ALTER TABLE \"subscription\" ADD CONSTRAINT \"subscription_userId_user_id_fk\" FOREIGN KEY (\"userId\") REFERENCES \"public\".\"user\"(\"id\") ON DELETE cascade ON UPDATE no action;\nEXCEPTION\n WHEN duplicate_object THEN null;\nEND $$;",
+        "sql": "DO $$ BEGIN\r\n ALTER TABLE \"subscription\" ADD CONSTRAINT \"subscription_userId_user_id_fk\" FOREIGN KEY (\"userId\") REFERENCES \"public\".\"user\"(\"id\") ON DELETE cascade ON UPDATE no action;\r\nEXCEPTION\r\n WHEN duplicate_object THEN null;\r\nEND $$;",
         "ddl": true,
         "source": [
           {
@@ -87441,7 +87755,7 @@
       },
       {
         "parent": "A",
-        "sql": "CREATE TABLE IF NOT EXISTS \"activity_log\" (\n\t\"id\" text PRIMARY KEY NOT NULL,\n\t\"userId\" text NOT NULL,\n\t\"action\" text NOT NULL,\n\t\"targetId\" text,\n\t\"meta\" text,\n\t\"createdAt\" timestamp DEFAULT now() NOT NULL\n);",
+        "sql": "CREATE TABLE IF NOT EXISTS \"activity_log\" (\r\n\t\"id\" text PRIMARY KEY NOT NULL,\r\n\t\"userId\" text NOT NULL,\r\n\t\"action\" text NOT NULL,\r\n\t\"targetId\" text,\r\n\t\"meta\" text,\r\n\t\"createdAt\" timestamp DEFAULT now() NOT NULL\r\n);",
         "ddl": true,
         "source": [
           {
@@ -87452,7 +87766,7 @@
       },
       {
         "parent": "A",
-        "sql": "CREATE TABLE IF NOT EXISTS \"collection_item\" (\n\t\"id\" text PRIMARY KEY NOT NULL,\n\t\"collectionId\" text NOT NULL,\n\t\"designId\" text NOT NULL,\n\t\"createdAt\" timestamp DEFAULT now() NOT NULL\n);",
+        "sql": "CREATE TABLE IF NOT EXISTS \"collection_item\" (\r\n\t\"id\" text PRIMARY KEY NOT NULL,\r\n\t\"collectionId\" text NOT NULL,\r\n\t\"designId\" text NOT NULL,\r\n\t\"createdAt\" timestamp DEFAULT now() NOT NULL\r\n);",
         "ddl": true,
         "source": [
           {
@@ -87463,7 +87777,7 @@
       },
       {
         "parent": "A",
-        "sql": "CREATE TABLE IF NOT EXISTS \"collection\" (\n\t\"id\" text PRIMARY KEY NOT NULL,\n\t\"userId\" text NOT NULL,\n\t\"name\" text NOT NULL,\n\t\"createdAt\" timestamp DEFAULT now() NOT NULL\n);",
+        "sql": "CREATE TABLE IF NOT EXISTS \"collection\" (\r\n\t\"id\" text PRIMARY KEY NOT NULL,\r\n\t\"userId\" text NOT NULL,\r\n\t\"name\" text NOT NULL,\r\n\t\"createdAt\" timestamp DEFAULT now() NOT NULL\r\n);",
         "ddl": true,
         "source": [
           {
@@ -87474,7 +87788,7 @@
       },
       {
         "parent": "A",
-        "sql": "CREATE TABLE IF NOT EXISTS \"comment_report\" (\n\t\"id\" text PRIMARY KEY NOT NULL,\n\t\"commentId\" text NOT NULL,\n\t\"userId\" text NOT NULL,\n\t\"createdAt\" timestamp DEFAULT now() NOT NULL\n);",
+        "sql": "CREATE TABLE IF NOT EXISTS \"comment_report\" (\r\n\t\"id\" text PRIMARY KEY NOT NULL,\r\n\t\"commentId\" text NOT NULL,\r\n\t\"userId\" text NOT NULL,\r\n\t\"createdAt\" timestamp DEFAULT now() NOT NULL\r\n);",
         "ddl": true,
         "source": [
           {
@@ -87485,7 +87799,7 @@
       },
       {
         "parent": "A",
-        "sql": "CREATE TABLE IF NOT EXISTS \"design_comment\" (\n\t\"id\" text PRIMARY KEY NOT NULL,\n\t\"designId\" text NOT NULL,\n\t\"userId\" text NOT NULL,\n\t\"text\" text NOT NULL,\n\t\"createdAt\" timestamp DEFAULT now() NOT NULL\n);",
+        "sql": "CREATE TABLE IF NOT EXISTS \"design_comment\" (\r\n\t\"id\" text PRIMARY KEY NOT NULL,\r\n\t\"designId\" text NOT NULL,\r\n\t\"userId\" text NOT NULL,\r\n\t\"text\" text NOT NULL,\r\n\t\"createdAt\" timestamp DEFAULT now() NOT NULL\r\n);",
         "ddl": true,
         "source": [
           {
@@ -87496,7 +87810,7 @@
       },
       {
         "parent": "A",
-        "sql": "CREATE TABLE IF NOT EXISTS \"design_like\" (\n\t\"id\" text PRIMARY KEY NOT NULL,\n\t\"userId\" text NOT NULL,\n\t\"projectId\" text NOT NULL,\n\t\"createdAt\" timestamp DEFAULT now() NOT NULL\n);",
+        "sql": "CREATE TABLE IF NOT EXISTS \"design_like\" (\r\n\t\"id\" text PRIMARY KEY NOT NULL,\r\n\t\"userId\" text NOT NULL,\r\n\t\"projectId\" text NOT NULL,\r\n\t\"createdAt\" timestamp DEFAULT now() NOT NULL\r\n);",
         "ddl": true,
         "source": [
           {
@@ -87507,7 +87821,7 @@
       },
       {
         "parent": "A",
-        "sql": "CREATE TABLE IF NOT EXISTS \"feedback\" (\n\t\"id\" text PRIMARY KEY NOT NULL,\n\t\"userId\" text,\n\t\"email\" text,\n\t\"message\" text NOT NULL,\n\t\"page\" text,\n\t\"createdAt\" timestamp DEFAULT now() NOT NULL\n);",
+        "sql": "CREATE TABLE IF NOT EXISTS \"feedback\" (\r\n\t\"id\" text PRIMARY KEY NOT NULL,\r\n\t\"userId\" text,\r\n\t\"email\" text,\r\n\t\"message\" text NOT NULL,\r\n\t\"page\" text,\r\n\t\"createdAt\" timestamp DEFAULT now() NOT NULL\r\n);",
         "ddl": true,
         "source": [
           {
@@ -87518,7 +87832,7 @@
       },
       {
         "parent": "A",
-        "sql": "CREATE TABLE IF NOT EXISTS \"folder\" (\n\t\"id\" text PRIMARY KEY NOT NULL,\n\t\"userId\" text NOT NULL,\n\t\"name\" text NOT NULL,\n\t\"createdAt\" timestamp DEFAULT now() NOT NULL\n);",
+        "sql": "CREATE TABLE IF NOT EXISTS \"folder\" (\r\n\t\"id\" text PRIMARY KEY NOT NULL,\r\n\t\"userId\" text NOT NULL,\r\n\t\"name\" text NOT NULL,\r\n\t\"createdAt\" timestamp DEFAULT now() NOT NULL\r\n);",
         "ddl": true,
         "source": [
           {
@@ -87529,7 +87843,7 @@
       },
       {
         "parent": "A",
-        "sql": "CREATE TABLE IF NOT EXISTS \"follow\" (\n\t\"id\" text PRIMARY KEY NOT NULL,\n\t\"followerId\" text NOT NULL,\n\t\"followingId\" text NOT NULL,\n\t\"createdAt\" timestamp DEFAULT now() NOT NULL\n);",
+        "sql": "CREATE TABLE IF NOT EXISTS \"follow\" (\r\n\t\"id\" text PRIMARY KEY NOT NULL,\r\n\t\"followerId\" text NOT NULL,\r\n\t\"followingId\" text NOT NULL,\r\n\t\"createdAt\" timestamp DEFAULT now() NOT NULL\r\n);",
         "ddl": true,
         "source": [
           {
@@ -87540,7 +87854,7 @@
       },
       {
         "parent": "A",
-        "sql": "CREATE TABLE IF NOT EXISTS \"friendship\" (\n\t\"id\" text PRIMARY KEY NOT NULL,\n\t\"requesterId\" text NOT NULL,\n\t\"addresseeId\" text NOT NULL,\n\t\"status\" text DEFAULT 'pending' NOT NULL,\n\t\"createdAt\" timestamp DEFAULT now() NOT NULL,\n\t\"updatedAt\" timestamp DEFAULT now() NOT NULL\n);",
+        "sql": "CREATE TABLE IF NOT EXISTS \"friendship\" (\r\n\t\"id\" text PRIMARY KEY NOT NULL,\r\n\t\"requesterId\" text NOT NULL,\r\n\t\"addresseeId\" text NOT NULL,\r\n\t\"status\" text DEFAULT 'pending' NOT NULL,\r\n\t\"createdAt\" timestamp DEFAULT now() NOT NULL,\r\n\t\"updatedAt\" timestamp DEFAULT now() NOT NULL\r\n);",
         "ddl": true,
         "source": [
           {
@@ -87551,7 +87865,7 @@
       },
       {
         "parent": "A",
-        "sql": "CREATE TABLE IF NOT EXISTS \"message\" (\n\t\"id\" text PRIMARY KEY NOT NULL,\n\t\"senderId\" text NOT NULL,\n\t\"recipientId\" text NOT NULL,\n\t\"text\" text NOT NULL,\n\t\"read\" boolean DEFAULT false NOT NULL,\n\t\"createdAt\" timestamp DEFAULT now() NOT NULL\n);",
+        "sql": "CREATE TABLE IF NOT EXISTS \"message\" (\r\n\t\"id\" text PRIMARY KEY NOT NULL,\r\n\t\"senderId\" text NOT NULL,\r\n\t\"recipientId\" text NOT NULL,\r\n\t\"text\" text NOT NULL,\r\n\t\"read\" boolean DEFAULT false NOT NULL,\r\n\t\"createdAt\" timestamp DEFAULT now() NOT NULL\r\n);",
         "ddl": true,
         "source": [
           {
@@ -87562,7 +87876,7 @@
       },
       {
         "parent": "A",
-        "sql": "CREATE TABLE IF NOT EXISTS \"notification\" (\n\t\"id\" text PRIMARY KEY NOT NULL,\n\t\"userId\" text NOT NULL,\n\t\"type\" text NOT NULL,\n\t\"actorId\" text,\n\t\"targetId\" text,\n\t\"meta\" text,\n\t\"read\" boolean DEFAULT false NOT NULL,\n\t\"createdAt\" timestamp DEFAULT now() NOT NULL\n);",
+        "sql": "CREATE TABLE IF NOT EXISTS \"notification\" (\r\n\t\"id\" text PRIMARY KEY NOT NULL,\r\n\t\"userId\" text NOT NULL,\r\n\t\"type\" text NOT NULL,\r\n\t\"actorId\" text,\r\n\t\"targetId\" text,\r\n\t\"meta\" text,\r\n\t\"read\" boolean DEFAULT false NOT NULL,\r\n\t\"createdAt\" timestamp DEFAULT now() NOT NULL\r\n);",
         "ddl": true,
         "source": [
           {
@@ -87573,7 +87887,7 @@
       },
       {
         "parent": "A",
-        "sql": "CREATE TABLE IF NOT EXISTS \"project_note\" (\n\t\"id\" text PRIMARY KEY NOT NULL,\n\t\"projectId\" text NOT NULL,\n\t\"userId\" text NOT NULL,\n\t\"text\" text NOT NULL,\n\t\"createdAt\" timestamp DEFAULT now() NOT NULL,\n\t\"updatedAt\" timestamp DEFAULT now() NOT NULL\n);",
+        "sql": "CREATE TABLE IF NOT EXISTS \"project_note\" (\r\n\t\"id\" text PRIMARY KEY NOT NULL,\r\n\t\"projectId\" text NOT NULL,\r\n\t\"userId\" text NOT NULL,\r\n\t\"text\" text NOT NULL,\r\n\t\"createdAt\" timestamp DEFAULT now() NOT NULL,\r\n\t\"updatedAt\" timestamp DEFAULT now() NOT NULL\r\n);",
         "ddl": true,
         "source": [
           {
@@ -87584,7 +87898,7 @@
       },
       {
         "parent": "A",
-        "sql": "CREATE TABLE IF NOT EXISTS \"public_design\" (\n\t\"id\" text PRIMARY KEY NOT NULL,\n\t\"projectId\" text NOT NULL,\n\t\"userId\" text NOT NULL,\n\t\"title\" text NOT NULL,\n\t\"thumbnailUrl\" text,\n\t\"json\" text NOT NULL,\n\t\"width\" integer NOT NULL,\n\t\"height\" integer NOT NULL,\n\t\"likeCount\" integer DEFAULT 0 NOT NULL,\n\t\"useCount\" integer DEFAULT 0 NOT NULL,\n\t\"tags\" text,\n\t\"publishedAt\" timestamp DEFAULT now() NOT NULL,\n\tCONSTRAINT \"public_design_projectId_unique\" UNIQUE(\"projectId\")\n);",
+        "sql": "CREATE TABLE IF NOT EXISTS \"public_design\" (\r\n\t\"id\" text PRIMARY KEY NOT NULL,\r\n\t\"projectId\" text NOT NULL,\r\n\t\"userId\" text NOT NULL,\r\n\t\"title\" text NOT NULL,\r\n\t\"thumbnailUrl\" text,\r\n\t\"json\" text NOT NULL,\r\n\t\"width\" integer NOT NULL,\r\n\t\"height\" integer NOT NULL,\r\n\t\"likeCount\" integer DEFAULT 0 NOT NULL,\r\n\t\"useCount\" integer DEFAULT 0 NOT NULL,\r\n\t\"tags\" text,\r\n\t\"publishedAt\" timestamp DEFAULT now() NOT NULL,\r\n\tCONSTRAINT \"public_design_projectId_unique\" UNIQUE(\"projectId\")\r\n);",
         "ddl": true,
         "source": [
           {
@@ -87815,7 +88129,7 @@
       },
       {
         "parent": "A",
-        "sql": "CREATE TABLE IF NOT EXISTS \"ticket_message\" (\n\t\"id\" text PRIMARY KEY NOT NULL,\n\t\"ticketId\" text NOT NULL,\n\t\"authorId\" text,\n\t\"fromAdmin\" boolean DEFAULT false NOT NULL,\n\t\"text\" text NOT NULL,\n\t\"createdAt\" timestamp DEFAULT now() NOT NULL\n);",
+        "sql": "CREATE TABLE IF NOT EXISTS \"ticket_message\" (\r\n\t\"id\" text PRIMARY KEY NOT NULL,\r\n\t\"ticketId\" text NOT NULL,\r\n\t\"authorId\" text,\r\n\t\"fromAdmin\" boolean DEFAULT false NOT NULL,\r\n\t\"text\" text NOT NULL,\r\n\t\"createdAt\" timestamp DEFAULT now() NOT NULL\r\n);",
         "ddl": true,
         "source": [
           {
@@ -87826,7 +88140,7 @@
       },
       {
         "parent": "A",
-        "sql": "CREATE TABLE IF NOT EXISTS \"ticket\" (\n\t\"id\" text PRIMARY KEY NOT NULL,\n\t\"userId\" text,\n\t\"email\" text,\n\t\"subject\" text NOT NULL,\n\t\"category\" text DEFAULT 'altro' NOT NULL,\n\t\"status\" text DEFAULT 'aperto' NOT NULL,\n\t\"priority\" text DEFAULT 'media' NOT NULL,\n\t\"assigneeId\" text,\n\t\"source\" text DEFAULT 'supporto' NOT NULL,\n\t\"refId\" text,\n\t\"createdAt\" timestamp DEFAULT now() NOT NULL,\n\t\"updatedAt\" timestamp DEFAULT now() NOT NULL\n);",
+        "sql": "CREATE TABLE IF NOT EXISTS \"ticket\" (\r\n\t\"id\" text PRIMARY KEY NOT NULL,\r\n\t\"userId\" text,\r\n\t\"email\" text,\r\n\t\"subject\" text NOT NULL,\r\n\t\"category\" text DEFAULT 'altro' NOT NULL,\r\n\t\"status\" text DEFAULT 'aperto' NOT NULL,\r\n\t\"priority\" text DEFAULT 'media' NOT NULL,\r\n\t\"assigneeId\" text,\r\n\t\"source\" text DEFAULT 'supporto' NOT NULL,\r\n\t\"refId\" text,\r\n\t\"createdAt\" timestamp DEFAULT now() NOT NULL,\r\n\t\"updatedAt\" timestamp DEFAULT now() NOT NULL\r\n);",
         "ddl": true,
         "source": [
           {
@@ -87881,7 +88195,7 @@
       },
       {
         "parent": "A",
-        "sql": "CREATE TABLE IF NOT EXISTS \"project_review_state\" (\n\t\"projectId\" text PRIMARY KEY NOT NULL,\n\t\"status\" text DEFAULT 'draft' NOT NULL,\n\t\"actorName\" text,\n\t\"updatedAt\" timestamp DEFAULT now() NOT NULL\n);",
+        "sql": "CREATE TABLE IF NOT EXISTS \"project_review_state\" (\r\n\t\"projectId\" text PRIMARY KEY NOT NULL,\r\n\t\"status\" text DEFAULT 'draft' NOT NULL,\r\n\t\"actorName\" text,\r\n\t\"updatedAt\" timestamp DEFAULT now() NOT NULL\r\n);",
         "ddl": true,
         "source": [
           {
@@ -87892,7 +88206,7 @@
       },
       {
         "parent": "A",
-        "sql": "CREATE TABLE IF NOT EXISTS \"project_share_link\" (\n\t\"id\" text PRIMARY KEY NOT NULL,\n\t\"projectId\" text NOT NULL,\n\t\"userId\" text NOT NULL,\n\t\"tokenHash\" text NOT NULL,\n\t\"role\" text DEFAULT 'commenter' NOT NULL,\n\t\"expiresAt\" timestamp NOT NULL,\n\t\"revokedAt\" timestamp,\n\t\"createdAt\" timestamp DEFAULT now() NOT NULL,\n\tCONSTRAINT \"project_share_link_tokenHash_unique\" UNIQUE(\"tokenHash\")\n);",
+        "sql": "CREATE TABLE IF NOT EXISTS \"project_share_link\" (\r\n\t\"id\" text PRIMARY KEY NOT NULL,\r\n\t\"projectId\" text NOT NULL,\r\n\t\"userId\" text NOT NULL,\r\n\t\"tokenHash\" text NOT NULL,\r\n\t\"role\" text DEFAULT 'commenter' NOT NULL,\r\n\t\"expiresAt\" timestamp NOT NULL,\r\n\t\"revokedAt\" timestamp,\r\n\t\"createdAt\" timestamp DEFAULT now() NOT NULL,\r\n\tCONSTRAINT \"project_share_link_tokenHash_unique\" UNIQUE(\"tokenHash\")\r\n);",
         "ddl": true,
         "source": [
           {
@@ -87903,7 +88217,7 @@
       },
       {
         "parent": "A",
-        "sql": "CREATE TABLE IF NOT EXISTS \"project_version\" (\n\t\"id\" text PRIMARY KEY NOT NULL,\n\t\"projectId\" text NOT NULL,\n\t\"userId\" text NOT NULL,\n\t\"name\" text NOT NULL,\n\t\"json\" text NOT NULL,\n\t\"width\" integer NOT NULL,\n\t\"height\" integer NOT NULL,\n\t\"thumbnailUrl\" text,\n\t\"createdAt\" timestamp DEFAULT now() NOT NULL\n);",
+        "sql": "CREATE TABLE IF NOT EXISTS \"project_version\" (\r\n\t\"id\" text PRIMARY KEY NOT NULL,\r\n\t\"projectId\" text NOT NULL,\r\n\t\"userId\" text NOT NULL,\r\n\t\"name\" text NOT NULL,\r\n\t\"json\" text NOT NULL,\r\n\t\"width\" integer NOT NULL,\r\n\t\"height\" integer NOT NULL,\r\n\t\"thumbnailUrl\" text,\r\n\t\"createdAt\" timestamp DEFAULT now() NOT NULL\r\n);",
         "ddl": true,
         "source": [
           {
@@ -87914,7 +88228,7 @@
       },
       {
         "parent": "A",
-        "sql": "CREATE TABLE IF NOT EXISTS \"review_comment\" (\n\t\"id\" text PRIMARY KEY NOT NULL,\n\t\"projectId\" text NOT NULL,\n\t\"shareId\" text NOT NULL,\n\t\"authorId\" text,\n\t\"guestName\" text,\n\t\"text\" text NOT NULL,\n\t\"x\" integer,\n\t\"y\" integer,\n\t\"pageId\" text,\n\t\"elementId\" text,\n\t\"status\" text DEFAULT 'open' NOT NULL,\n\t\"createdAt\" timestamp DEFAULT now() NOT NULL,\n\t\"updatedAt\" timestamp DEFAULT now() NOT NULL\n);",
+        "sql": "CREATE TABLE IF NOT EXISTS \"review_comment\" (\r\n\t\"id\" text PRIMARY KEY NOT NULL,\r\n\t\"projectId\" text NOT NULL,\r\n\t\"shareId\" text NOT NULL,\r\n\t\"authorId\" text,\r\n\t\"guestName\" text,\r\n\t\"text\" text NOT NULL,\r\n\t\"x\" integer,\r\n\t\"y\" integer,\r\n\t\"pageId\" text,\r\n\t\"elementId\" text,\r\n\t\"status\" text DEFAULT 'open' NOT NULL,\r\n\t\"createdAt\" timestamp DEFAULT now() NOT NULL,\r\n\t\"updatedAt\" timestamp DEFAULT now() NOT NULL\r\n);",
         "ddl": true,
         "source": [
           {
@@ -87958,7 +88272,7 @@
       },
       {
         "parent": "A",
-        "sql": "CREATE TABLE IF NOT EXISTS \"social_report\" (\n\t\"id\" text PRIMARY KEY NOT NULL,\n\t\"reporterId\" text NOT NULL,\n\t\"targetType\" text NOT NULL,\n\t\"targetId\" text NOT NULL,\n\t\"reason\" text NOT NULL,\n\t\"createdAt\" timestamp DEFAULT now() NOT NULL\n);",
+        "sql": "CREATE TABLE IF NOT EXISTS \"social_report\" (\r\n\t\"id\" text PRIMARY KEY NOT NULL,\r\n\t\"reporterId\" text NOT NULL,\r\n\t\"targetType\" text NOT NULL,\r\n\t\"targetId\" text NOT NULL,\r\n\t\"reason\" text NOT NULL,\r\n\t\"createdAt\" timestamp DEFAULT now() NOT NULL\r\n);",
         "ddl": true,
         "source": [
           {
@@ -87969,7 +88283,7 @@
       },
       {
         "parent": "A",
-        "sql": "CREATE TABLE IF NOT EXISTS \"user_safety\" (\n\t\"id\" text PRIMARY KEY NOT NULL,\n\t\"userId\" text NOT NULL,\n\t\"targetUserId\" text NOT NULL,\n\t\"kind\" text NOT NULL,\n\t\"createdAt\" timestamp DEFAULT now() NOT NULL\n);",
+        "sql": "CREATE TABLE IF NOT EXISTS \"user_safety\" (\r\n\t\"id\" text PRIMARY KEY NOT NULL,\r\n\t\"userId\" text NOT NULL,\r\n\t\"targetUserId\" text NOT NULL,\r\n\t\"kind\" text NOT NULL,\r\n\t\"createdAt\" timestamp DEFAULT now() NOT NULL\r\n);",
         "ddl": true,
         "source": [
           {
@@ -88024,7 +88338,7 @@
       },
       {
         "parent": "A",
-        "sql": "CREATE TABLE \"api_token\" (\n\t\"id\" text PRIMARY KEY NOT NULL,\n\t\"userId\" text NOT NULL,\n\t\"name\" text NOT NULL,\n\t\"prefix\" text NOT NULL,\n\t\"tokenHash\" text NOT NULL,\n\t\"scopes\" text NOT NULL,\n\t\"expiresAt\" timestamp NOT NULL,\n\t\"lastUsedAt\" timestamp,\n\t\"revokedAt\" timestamp,\n\t\"createdAt\" timestamp DEFAULT now() NOT NULL\n);",
+        "sql": "CREATE TABLE \"api_token\" (\r\n\t\"id\" text PRIMARY KEY NOT NULL,\r\n\t\"userId\" text NOT NULL,\r\n\t\"name\" text NOT NULL,\r\n\t\"prefix\" text NOT NULL,\r\n\t\"tokenHash\" text NOT NULL,\r\n\t\"scopes\" text NOT NULL,\r\n\t\"expiresAt\" timestamp NOT NULL,\r\n\t\"lastUsedAt\" timestamp,\r\n\t\"revokedAt\" timestamp,\r\n\t\"createdAt\" timestamp DEFAULT now() NOT NULL\r\n);",
         "ddl": true,
         "source": [
           {
@@ -88035,7 +88349,7 @@
       },
       {
         "parent": "A",
-        "sql": "CREATE TABLE \"project_command_queue\" (\n\t\"id\" text PRIMARY KEY NOT NULL,\n\t\"projectId\" text NOT NULL,\n\t\"userId\" text NOT NULL,\n\t\"tokenId\" text,\n\t\"batch\" text NOT NULL,\n\t\"status\" text DEFAULT 'pending' NOT NULL,\n\t\"result\" text,\n\t\"claimedBy\" text,\n\t\"attempts\" integer DEFAULT 0 NOT NULL,\n\t\"claimedAt\" timestamp,\n\t\"completedAt\" timestamp,\n\t\"expiresAt\" timestamp NOT NULL,\n\t\"createdAt\" timestamp DEFAULT now() NOT NULL\n);",
+        "sql": "CREATE TABLE \"project_command_queue\" (\r\n\t\"id\" text PRIMARY KEY NOT NULL,\r\n\t\"projectId\" text NOT NULL,\r\n\t\"userId\" text NOT NULL,\r\n\t\"tokenId\" text,\r\n\t\"batch\" text NOT NULL,\r\n\t\"status\" text DEFAULT 'pending' NOT NULL,\r\n\t\"result\" text,\r\n\t\"claimedBy\" text,\r\n\t\"attempts\" integer DEFAULT 0 NOT NULL,\r\n\t\"claimedAt\" timestamp,\r\n\t\"completedAt\" timestamp,\r\n\t\"expiresAt\" timestamp NOT NULL,\r\n\t\"createdAt\" timestamp DEFAULT now() NOT NULL\r\n);",
         "ddl": true,
         "source": [
           {
@@ -88090,7 +88404,7 @@
       },
       {
         "parent": "A",
-        "sql": "CREATE TABLE IF NOT EXISTS \"product_event\" (\n\t\"id\" text PRIMARY KEY NOT NULL,\n\t\"userId\" text,\n\t\"anonymousId\" text,\n\t\"sessionId\" text NOT NULL,\n\t\"name\" text NOT NULL,\n\t\"entityType\" text,\n\t\"entityId\" text,\n\t\"source\" text,\n\t\"rankingVersion\" text,\n\t\"position\" integer,\n\t\"properties\" text,\n\t\"occurredAt\" timestamp DEFAULT now() NOT NULL\n);",
+        "sql": "CREATE TABLE IF NOT EXISTS \"product_event\" (\r\n\t\"id\" text PRIMARY KEY NOT NULL,\r\n\t\"userId\" text,\r\n\t\"anonymousId\" text,\r\n\t\"sessionId\" text NOT NULL,\r\n\t\"name\" text NOT NULL,\r\n\t\"entityType\" text,\r\n\t\"entityId\" text,\r\n\t\"source\" text,\r\n\t\"rankingVersion\" text,\r\n\t\"position\" integer,\r\n\t\"properties\" text,\r\n\t\"occurredAt\" timestamp DEFAULT now() NOT NULL\r\n);",
         "ddl": true,
         "source": [
           {
@@ -88167,7 +88481,7 @@
       },
       {
         "parent": "A",
-        "sql": "-- 0007 · voce 248 tranche 1 (v68) + voce 117/lettera 331 (v69)\n-- DDL verbatim da src/lib/server/admin-migrations.ts (gemella, PR #44).\n-- Tutte idempotenti: la colonna esiste gia nella baseline del 8/9 (no-op),\n-- la tabella e l'indice sono nuovi. Applicate dal migratore 194 col\n-- registro delle ricevute; il bootstrap admin resta congelato.\nALTER TABLE IF EXISTS \"project_share_link\" ADD COLUMN IF NOT EXISTS \"lastUsedAt\" timestamp",
+        "sql": "-- 0007 · voce 248 tranche 1 (v68) + voce 117/lettera 331 (v69)\r\n-- DDL verbatim da src/lib/server/admin-migrations.ts (gemella, PR #44).\r\n-- Tutte idempotenti: la colonna esiste gia nella baseline del 8/9 (no-op),\r\n-- la tabella e l'indice sono nuovi. Applicate dal migratore 194 col\r\n-- registro delle ricevute; il bootstrap admin resta congelato.\r\nALTER TABLE IF EXISTS \"project_share_link\" ADD COLUMN IF NOT EXISTS \"lastUsedAt\" timestamp",
         "ddl": true,
         "source": [
           {
@@ -88178,7 +88492,7 @@
       },
       {
         "parent": "A",
-        "sql": "CREATE TABLE IF NOT EXISTS \"generazione_ai\" (\n  \"id\" text PRIMARY KEY,\n  \"createdAt\" timestamp NOT NULL DEFAULT now(),\n  \"userId\" text,\n  \"operazione\" text NOT NULL,\n  \"modello\" text NOT NULL,\n  \"esito\" text NOT NULL,\n  \"costoStimatoEuro\" double precision,\n  \"dettaglio\" text NOT NULL DEFAULT ''\n)",
+        "sql": "CREATE TABLE IF NOT EXISTS \"generazione_ai\" (\r\n  \"id\" text PRIMARY KEY,\r\n  \"createdAt\" timestamp NOT NULL DEFAULT now(),\r\n  \"userId\" text,\r\n  \"operazione\" text NOT NULL,\r\n  \"modello\" text NOT NULL,\r\n  \"esito\" text NOT NULL,\r\n  \"costoStimatoEuro\" double precision,\r\n  \"dettaglio\" text NOT NULL DEFAULT ''\r\n)",
         "ddl": true,
         "source": [
           {
@@ -88189,7 +88503,7 @@
       },
       {
         "parent": "A",
-        "sql": "CREATE INDEX IF NOT EXISTS \"generazione_ai_created_idx\"\nON \"generazione_ai\" (\"createdAt\" DESC)",
+        "sql": "CREATE INDEX IF NOT EXISTS \"generazione_ai_created_idx\"\r\nON \"generazione_ai\" (\"createdAt\" DESC)",
         "ddl": true,
         "source": [
           {
@@ -88205,6 +88519,7 @@
         "source": [
           {
             "file": "drizzle/0008_consumo_ai_giorno.sql",
+>>>>>>> origin/gemello2/227-rimuovi-dalla-raccolta-server
             "line": 1
           }
         ]
@@ -88217,6 +88532,7 @@
           {
             "file": "drizzle/0008_consumo_ai_giorno.sql",
             "line": 18
+>>>>>>> origin/gemello2/227-rimuovi-dalla-raccolta-server
           }
         ]
       },
@@ -88228,6 +88544,7 @@
           {
             "file": "drizzle/0009_moderazione_propostoda.sql",
             "line": 1
+>>>>>>> origin/gemello2/227-rimuovi-dalla-raccolta-server
           }
         ]
       },
@@ -88249,6 +88566,7 @@
         "source": [
           {
             "file": "drizzle/0009_moderazione_propostoda.sql",
+>>>>>>> origin/gemello2/227-rimuovi-dalla-raccolta-server
             "line": 29
           }
         ]
@@ -92653,6 +92971,11 @@
             },
             {
               "schema": "public",
+              "name": "immagine_generata",
+              "kind": "BASE TABLE"
+            },
+            {
+              "schema": "public",
               "name": "message",
               "kind": "BASE TABLE"
             },
@@ -94260,6 +94583,142 @@
               "length": null,
               "precision": null,
               "scale": null,
+              "datetimePrecision": null,
+              "identity": "NO",
+              "generated": "NEVER",
+              "expression": null,
+              "collation": null
+            },
+            {
+              "schema": "public",
+              "table": "immagine_generata",
+              "name": "chiave",
+              "type": "text",
+              "udt": "text",
+              "nullable": false,
+              "default": null,
+              "length": null,
+              "precision": null,
+              "scale": null,
+              "datetimePrecision": null,
+              "identity": "NO",
+              "generated": "NEVER",
+              "expression": null,
+              "collation": null
+            },
+            {
+              "schema": "public",
+              "table": "immagine_generata",
+              "name": "createdAt",
+              "type": "timestamp without time zone",
+              "udt": "timestamp",
+              "nullable": false,
+              "default": "now()",
+              "length": null,
+              "precision": null,
+              "scale": null,
+              "datetimePrecision": 6,
+              "identity": "NO",
+              "generated": "NEVER",
+              "expression": null,
+              "collation": null
+            },
+            {
+              "schema": "public",
+              "table": "immagine_generata",
+              "name": "height",
+              "type": "integer",
+              "udt": "int4",
+              "nullable": false,
+              "default": "0",
+              "length": null,
+              "precision": 32,
+              "scale": 0,
+              "datetimePrecision": null,
+              "identity": "NO",
+              "generated": "NEVER",
+              "expression": null,
+              "collation": null
+            },
+            {
+              "schema": "public",
+              "table": "immagine_generata",
+              "name": "pesoByte",
+              "type": "integer",
+              "udt": "int4",
+              "nullable": true,
+              "default": null,
+              "length": null,
+              "precision": 32,
+              "scale": 0,
+              "datetimePrecision": null,
+              "identity": "NO",
+              "generated": "NEVER",
+              "expression": null,
+              "collation": null
+            },
+            {
+              "schema": "public",
+              "table": "immagine_generata",
+              "name": "prompt",
+              "type": "text",
+              "udt": "text",
+              "nullable": false,
+              "default": "''::text",
+              "length": null,
+              "precision": null,
+              "scale": null,
+              "datetimePrecision": null,
+              "identity": "NO",
+              "generated": "NEVER",
+              "expression": null,
+              "collation": null
+            },
+            {
+              "schema": "public",
+              "table": "immagine_generata",
+              "name": "rimossaIl",
+              "type": "timestamp without time zone",
+              "udt": "timestamp",
+              "nullable": true,
+              "default": null,
+              "length": null,
+              "precision": null,
+              "scale": null,
+              "datetimePrecision": 6,
+              "identity": "NO",
+              "generated": "NEVER",
+              "expression": null,
+              "collation": null
+            },
+            {
+              "schema": "public",
+              "table": "immagine_generata",
+              "name": "userId",
+              "type": "text",
+              "udt": "text",
+              "nullable": false,
+              "default": null,
+              "length": null,
+              "precision": null,
+              "scale": null,
+              "datetimePrecision": null,
+              "identity": "NO",
+              "generated": "NEVER",
+              "expression": null,
+              "collation": null
+            },
+            {
+              "schema": "public",
+              "table": "immagine_generata",
+              "name": "width",
+              "type": "integer",
+              "udt": "int4",
+              "nullable": false,
+              "default": "0",
+              "length": null,
+              "precision": 32,
+              "scale": 0,
               "datetimePrecision": null,
               "identity": "NO",
               "generated": "NEVER",
@@ -98009,6 +98468,76 @@
             },
             {
               "schema": "public",
+              "table": "immagine_generata",
+              "name": "immagine_generata_chiave_not_null",
+              "kind": "n",
+              "definition": "NOT NULL chiave",
+              "validated": true,
+              "deferrable": false,
+              "deferred": false
+            },
+            {
+              "schema": "public",
+              "table": "immagine_generata",
+              "name": "immagine_generata_createdAt_not_null",
+              "kind": "n",
+              "definition": "NOT NULL \"createdAt\"",
+              "validated": true,
+              "deferrable": false,
+              "deferred": false
+            },
+            {
+              "schema": "public",
+              "table": "immagine_generata",
+              "name": "immagine_generata_height_not_null",
+              "kind": "n",
+              "definition": "NOT NULL height",
+              "validated": true,
+              "deferrable": false,
+              "deferred": false
+            },
+            {
+              "schema": "public",
+              "table": "immagine_generata",
+              "name": "immagine_generata_pkey",
+              "kind": "p",
+              "definition": "PRIMARY KEY (chiave)",
+              "validated": true,
+              "deferrable": false,
+              "deferred": false
+            },
+            {
+              "schema": "public",
+              "table": "immagine_generata",
+              "name": "immagine_generata_prompt_not_null",
+              "kind": "n",
+              "definition": "NOT NULL prompt",
+              "validated": true,
+              "deferrable": false,
+              "deferred": false
+            },
+            {
+              "schema": "public",
+              "table": "immagine_generata",
+              "name": "immagine_generata_userId_not_null",
+              "kind": "n",
+              "definition": "NOT NULL \"userId\"",
+              "validated": true,
+              "deferrable": false,
+              "deferred": false
+            },
+            {
+              "schema": "public",
+              "table": "immagine_generata",
+              "name": "immagine_generata_width_not_null",
+              "kind": "n",
+              "definition": "NOT NULL width",
+              "validated": true,
+              "deferrable": false,
+              "deferred": false
+            },
+            {
+              "schema": "public",
               "table": "message",
               "name": "message_createdAt_not_null",
               "kind": "n",
@@ -99694,6 +100223,22 @@
               "table": "generazione_ai",
               "name": "generazione_ai_pkey",
               "definition": "CREATE UNIQUE INDEX generazione_ai_pkey ON public.generazione_ai USING btree (id)",
+              "valid": true,
+              "ready": true
+            },
+            {
+              "schema": "public",
+              "table": "immagine_generata",
+              "name": "immagine_generata_pkey",
+              "definition": "CREATE UNIQUE INDEX immagine_generata_pkey ON public.immagine_generata USING btree (chiave)",
+              "valid": true,
+              "ready": true
+            },
+            {
+              "schema": "public",
+              "table": "immagine_generata",
+              "name": "immagine_generata_user_idx",
+              "definition": "CREATE INDEX immagine_generata_user_idx ON public.immagine_generata USING btree (\"userId\", \"createdAt\" DESC)",
               "valid": true,
               "ready": true
             },
@@ -104383,6 +104928,23 @@
             {
               "schema": "public",
               "table": "immagine_generata",
+              "name": "pesoByte",
+              "type": "integer",
+              "udt": "int4",
+              "nullable": true,
+              "default": null,
+              "length": null,
+              "precision": 32,
+              "scale": 0,
+              "datetimePrecision": null,
+              "identity": "NO",
+              "generated": "NEVER",
+              "expression": null,
+              "collation": null
+            },
+            {
+              "schema": "public",
+              "table": "immagine_generata",
               "name": "prompt",
               "type": "text",
               "udt": "text",
@@ -104392,6 +104954,23 @@
               "precision": null,
               "scale": null,
               "datetimePrecision": null,
+              "identity": "NO",
+              "generated": "NEVER",
+              "expression": null,
+              "collation": null
+            },
+            {
+              "schema": "public",
+              "table": "immagine_generata",
+              "name": "rimossaIl",
+              "type": "timestamp without time zone",
+              "udt": "timestamp",
+              "nullable": true,
+              "default": null,
+              "length": null,
+              "precision": null,
+              "scale": null,
+              "datetimePrecision": 6,
               "identity": "NO",
               "generated": "NEVER",
               "expression": null,
@@ -126154,6 +126733,23 @@
             {
               "schema": "public",
               "table": "immagine_generata",
+              "name": "pesoByte",
+              "type": "integer",
+              "udt": "int4",
+              "nullable": true,
+              "default": null,
+              "length": null,
+              "precision": 32,
+              "scale": 0,
+              "datetimePrecision": null,
+              "identity": "NO",
+              "generated": "NEVER",
+              "expression": null,
+              "collation": null
+            },
+            {
+              "schema": "public",
+              "table": "immagine_generata",
               "name": "prompt",
               "type": "text",
               "udt": "text",
@@ -126163,6 +126759,23 @@
               "precision": null,
               "scale": null,
               "datetimePrecision": null,
+              "identity": "NO",
+              "generated": "NEVER",
+              "expression": null,
+              "collation": null
+            },
+            {
+              "schema": "public",
+              "table": "immagine_generata",
+              "name": "rimossaIl",
+              "type": "timestamp without time zone",
+              "udt": "timestamp",
+              "nullable": true,
+              "default": null,
+              "length": null,
+              "precision": null,
+              "scale": null,
+              "datetimePrecision": 6,
               "identity": "NO",
               "generated": "NEVER",
               "expression": null,
@@ -149053,6 +149666,23 @@
             {
               "schema": "public",
               "table": "immagine_generata",
+              "name": "pesoByte",
+              "type": "integer",
+              "udt": "int4",
+              "nullable": true,
+              "default": null,
+              "length": null,
+              "precision": 32,
+              "scale": 0,
+              "datetimePrecision": null,
+              "identity": "NO",
+              "generated": "NEVER",
+              "expression": null,
+              "collation": null
+            },
+            {
+              "schema": "public",
+              "table": "immagine_generata",
               "name": "prompt",
               "type": "text",
               "udt": "text",
@@ -149062,6 +149692,23 @@
               "precision": null,
               "scale": null,
               "datetimePrecision": null,
+              "identity": "NO",
+              "generated": "NEVER",
+              "expression": null,
+              "collation": null
+            },
+            {
+              "schema": "public",
+              "table": "immagine_generata",
+              "name": "rimossaIl",
+              "type": "timestamp without time zone",
+              "udt": "timestamp",
+              "nullable": true,
+              "default": null,
+              "length": null,
+              "precision": null,
+              "scale": null,
+              "datetimePrecision": 6,
               "identity": "NO",
               "generated": "NEVER",
               "expression": null,
@@ -173102,6 +173749,7 @@
       },
       "previous": {
         "id": "a32ad571-6e1d-4480-b53e-5887f08f07d7",
+>>>>>>> origin/gemello2/227-rimuovi-dalla-raccolta-server
         "prevId": "1e0e99c0-0846-4a98-a14e-4251477282ed",
         "version": "7",
         "dialect": "postgresql",
@@ -187153,6 +187801,23 @@
         {
           "schema": "public",
           "table": "immagine_generata",
+          "name": "pesoByte",
+          "type": "integer",
+          "udt": "int4",
+          "nullable": true,
+          "default": null,
+          "length": null,
+          "precision": 32,
+          "scale": 0,
+          "datetimePrecision": null,
+          "identity": "NO",
+          "generated": "NEVER",
+          "expression": null,
+          "collation": null
+        },
+        {
+          "schema": "public",
+          "table": "immagine_generata",
           "name": "prompt",
           "type": "text",
           "udt": "text",
@@ -187162,6 +187827,23 @@
           "precision": null,
           "scale": null,
           "datetimePrecision": null,
+          "identity": "NO",
+          "generated": "NEVER",
+          "expression": null,
+          "collation": null
+        },
+        {
+          "schema": "public",
+          "table": "immagine_generata",
+          "name": "rimossaIl",
+          "type": "timestamp without time zone",
+          "udt": "timestamp",
+          "nullable": true,
+          "default": null,
+          "length": null,
+          "precision": null,
+          "scale": null,
+          "datetimePrecision": 6,
           "identity": "NO",
           "generated": "NEVER",
           "expression": null,

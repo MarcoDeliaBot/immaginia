@@ -62,8 +62,10 @@
       "idx": 8,
       "version": "7",
       "when": 1789023202096,
-      "tag": "0008_consumo_ai_giorno"
-    }, {
+      "tag": "0008_consumo_ai_giorno",
+      "breakpoints": true
+    },
+    {
       "idx": 9,
       "version": "7",
       "when": 1789023262096,
@@ -71,10 +73,17 @@
       "breakpoints": true
     },
     {
-      "idx": 9,
+      "idx": 10,
       "version": "7",
-      "when": 1789023262096,
+      "when": 1789023322096,
       "tag": "0010_quota_persona",
+      "breakpoints": true
+    },
+    {
+      "idx": 11,
+      "version": "7",
+      "when": 1789023382096,
+      "tag": "0011_rimozione_raccolta",
       "breakpoints": true
     }
   ]

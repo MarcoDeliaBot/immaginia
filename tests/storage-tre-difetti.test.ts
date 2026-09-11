@@ -383,15 +383,20 @@ test("cancellare un'immagine generata NON puo' rispondere «fatto» a vuoto", ()
     "e' tornato un catch cieco: inghiotte anche i guasti veri");
   assert.match(corpo, /errore instanceof SpazioNonHaCancellato/);
 
-  // E la rotta deve dare tre risposte diverse, non due.
-  const AI = leggi("../src/app/api/[[...route]]/ai.ts");
-  const r = AI.indexOf("cancellaImmagineGenerata(String(userId)");
-  assert.ok(r > 0, "la rotta non chiama piu' la cancellazione");
-  const pezzo = AI.slice(r, r + 900);
-  assert.match(pezzo, /404/);
-  assert.match(pezzo, /503/, "un fallimento dello spazio non ha piu' un suo stato");
-  assert.doesNotMatch(pezzo, /ok: fatto/,
-    "la rotta e' tornata a rispondere con un booleano che non distingue niente");
+  // ── VOCE 135 (lettera 227): IL PERCORSO DEL CLIENTE NON DISTRUGGE PIÙ ──
+  // La DELETE ora è una RIMOZIONE (rimuoviDallaRaccolta): due esiti, 200 e
+  // 404 — niente 503, perché lo spazio non è più nel percorso del cliente.
+  // `cancellaImmagineGenerata` e `distruggi` restano nel MODULO (potatura,
+  // spurgo dell'archivio in tranche 2), e i loro tre esiti restano provati
+  // qui sopra: è la storia che non deve ripetersi, non il codice da buttare.
+  const AI = senzaCommenti(leggi("../src/app/api/[[...route]]/ai.ts"));
+  const inizioRotta = AI.indexOf('"/immagini/:chiave{.+}"');
+  assert.ok(inizioRotta > 0, "la rotta della raccolta non c'è più");
+  const rotta = AI.slice(inizioRotta, AI.indexOf(".post(", inizioRotta));
+  assert.match(rotta, /rimuoviDallaRaccolta/, "la DELETE non è una rimozione");
+  assert.doesNotMatch(rotta, /cancellaImmagineGenerata/, "il cliente cancella ancora");
+  assert.doesNotMatch(rotta, /distruggi/, "il cliente distrugge ancora");
+  assert.doesNotMatch(rotta, /storage\.delete/, "il percorso del cliente tocca il bucket");
 });
 
 test("il contatore muto NON diventa un bollino verde nella sonda", () => {

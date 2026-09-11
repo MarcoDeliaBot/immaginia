@@ -20,6 +20,7 @@ Nessuna connessione a Neon; nessuna fotografia di produzione acquisita.
 | Colonne non create dalle migrazioni SQL | — | 522 / 756 = 69,05% |
 
 <!-- padri-multipli:422 -->
+>>>>>>> origin/gemello2/227-rimuovi-dalla-raccolta-server
 
 Il 222 e l'84% non si riproducono con questi denominatori. Non sono stati
 copiati. Le occorrenze testuali includono anche commenti: il censimento AST
