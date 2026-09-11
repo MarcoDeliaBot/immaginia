@@ -2714,6 +2714,7 @@ export const sq: Record<TranslationKey, string> = {
   "stickers.addFavorite": "Shto tek të preferuarat",
   "stickers.removeFavorite": "Hiq nga të preferuarat",
   "stickers.speed": "Shpejtësia",
+  "stickers.matriceExport": "Lëviz kur shkarkon në {movimento}; mbetet i ndalur në {fermo}",
   "stickers.reducedMotion": "Lëvizja e reduktuar aktive — animacionet në pushim",
   "video.musicaLiberaTitle": "Ose kërko muzikë të lirë — CC0 dhe CC-BY",
   "video.musicaLiberaNota": "Këngë të lira me licencë të besueshme: autori udhëton me këngën.",

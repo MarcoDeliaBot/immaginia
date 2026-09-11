@@ -2717,6 +2717,7 @@ export const sk: Record<TranslationKey, string> = {
   "stickers.addFavorite": "Pridať do obľúbených",
   "stickers.removeFavorite": "Odstrániť z obľúbených",
   "stickers.speed": "Rýchlosť",
+  "stickers.matriceExport": "Pohybuje sa pri sťahovaní v {movimento}; zostáva nehybný v {fermo}",
   "stickers.reducedMotion": "Obmedzený pohyb zapnutý — animácie pozastavené",
   "video.musicaLiberaTitle": "Alebo hľadajte slobodnú hudbu — CC0 a CC-BY",
   "video.musicaLiberaNota": "Slobodné skladby s licenciou, ktorej možno veriť: autor cestuje so skladbou.",

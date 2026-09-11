@@ -2717,6 +2717,7 @@ export const el: Record<TranslationKey, string> = {
   "stickers.addFavorite": "Προσθήκη στα αγαπημένα",
   "stickers.removeFavorite": "Αφαίρεση από τα αγαπημένα",
   "stickers.speed": "Ταχύτητα",
+  "stickers.matriceExport": "Κινείται όταν κατεβάζετε σε {movimento}; παραμένει ακίνητο σε {fermo}",
   "stickers.reducedMotion": "Μειωμένη κίνηση ενεργή — οι κινούμενες εικόνες σε παύση",
   "video.musicaLiberaTitle": "Ή αναζητήστε ελεύθερη μουσική — CC0 και CC-BY",
   "video.musicaLiberaNota": "Ελεύθερα κομμάτια με άδεια εμπιστοσύνης: ο δημιουργός ταξιδεύει με το τραγούδι.",

@@ -2717,6 +2717,7 @@ export const ro: Record<TranslationKey, string> = {
   "stickers.addFavorite": "Adaugă la favorite",
   "stickers.removeFavorite": "Elimină din favorite",
   "stickers.speed": "Viteză",
+  "stickers.matriceExport": "Se mișcă când descarci în {movimento}; rămâne nemișcat în {fermo}",
   "stickers.reducedMotion": "Mișcare redusă activată — animațiile în pauză",
   "video.musicaLiberaTitle": "Sau caută muzică liberă — CC0 și CC-BY",
   "video.musicaLiberaNota": "Piese libere cu o licență de încredere: autorul călătorește cu cântecul.",

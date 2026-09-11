@@ -2717,6 +2717,7 @@ export const hr: Record<TranslationKey, string> = {
   "stickers.addFavorite": "Dodaj u omiljene",
   "stickers.removeFavorite": "Ukloni iz omiljenih",
   "stickers.speed": "Brzina",
+  "stickers.matriceExport": "Miče se pri preuzimanju u {movimento}; ostaje miran u {fermo}",
   "stickers.reducedMotion": "Smanjeno gibanje uključeno — animacije pauzirane",
   "video.musicaLiberaTitle": "Ili traži slobodnu glazbu — CC0 i CC-BY",
   "video.musicaLiberaNota": "Slobodne skladbe s licencom kojoj se vjeruje: autor putuje s pjesmom.",

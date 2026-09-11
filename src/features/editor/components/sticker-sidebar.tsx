@@ -17,6 +17,8 @@ import {
 import {
   ADESIVI_ANIMATI,
   adesiviConProvenienza,
+  EXPORT_CON_MOVIMENTO,
+  EXPORT_FERMI,
   type AdesivoAnimatoPreset,
 } from "@/features/editor/data/adesivi-animati";
 import {
@@ -286,6 +288,7 @@ export const StickerSidebar = ({
             <button
               key={c.value}
               type="button"
+              data-testid={`sticker-cat-${c.value}`}
               onClick={() => setCategory(c.value)}
               className={cn(
                 "text-[13px] rounded-full border px-2.5 py-1 transition",
@@ -329,6 +332,23 @@ export const StickerSidebar = ({
             </span>
           )}
         </div>
+        {/* ── VOCE 140 (quarta tranche, incarico 208): la matrice export SI
+            VEDE prima di scegliere: le liste sono costruite dalle costanti,
+            non scritte a mano. Solo nella categoria Animati. ── */}
+        {category === "animati" && (
+          <p
+            role="note"
+            data-testid="sticker-matrice-export"
+            className="text-[11px] leading-4 text-muted-foreground"
+          >
+            {t("stickers.matriceExport", {
+              movimento: [...EXPORT_CON_MOVIMENTO]
+                .map((e) => e.toUpperCase())
+                .join(", "),
+              fermo: EXPORT_FERMI.map((e) => e.toUpperCase()).join(", "),
+            })}
+          </p>
+        )}
       </div>
       <ScrollArea>
         {filtered.length === 0 ? (

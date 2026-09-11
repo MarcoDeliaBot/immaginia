@@ -2717,6 +2717,7 @@ export const lt: Record<TranslationKey, string> = {
   "stickers.addFavorite": "Įtraukti į mėgstamiausius",
   "stickers.removeFavorite": "Pašalinti iš mėgstamiausių",
   "stickers.speed": "Greitis",
+  "stickers.matriceExport": "Juda atsisiunčiant formatu {movimento}; lieka nejudantis formate {fermo}",
   "stickers.reducedMotion": "Mažesnis judesys įjungtas — animacijos pristabdytos",
   "video.musicaLiberaTitle": "Arba ieškokite laisvos muzikos — CC0 ir CC-BY",
   "video.musicaLiberaNota": "Laisvi kūriniai su patikima licencija: autorius keliauja kartu su daina.",

@@ -2724,6 +2724,7 @@ export const ko: Record<TranslationKey, string> = {
   "stickers.addFavorite": "즐겨찾기에 추가",
   "stickers.removeFavorite": "즐겨찾기에서 삭제",
   "stickers.speed": "속도",
+  "stickers.matriceExport": "{movimento} 으로 다운로드하면 움직이고, {fermo} 에서는 멈춥니다",
   "stickers.reducedMotion": "움직임 줄이기 켜짐 — 애니메이션 일시 중지됨",
   "video.musicaLiberaTitle": "또는 자유 음악 검색 — CC0 및 CC-BY",
   "video.musicaLiberaNota": "신뢰할 수 있는 라이선스의 자유 곡: 작곡가가 노래와 함께 전달됩니다.",

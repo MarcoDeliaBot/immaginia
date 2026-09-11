@@ -2724,6 +2724,7 @@ export const ar: Record<TranslationKey, string> = {
   "stickers.addFavorite": "إضافة إلى المفضلة",
   "stickers.removeFavorite": "إزالة من المفضلة",
   "stickers.speed": "السرعة",
+  "stickers.matriceExport": "يتحرك عند التنزيل بصيغة {movimento}؛ ويبقى ثابتًا بصيغة {fermo}",
   "stickers.reducedMotion": "تقليل الحركة مفعّل — الرسوم المتحركة متوقفة",
   "video.musicaLiberaTitle": "أو ابحث عن موسيقى حرة — CC0 و CC-BY",
   "video.musicaLiberaNota": "مقاطع حرة برخصة يمكن الوثوق بها: ينتقل اسم المؤلف مع الأغنية.",

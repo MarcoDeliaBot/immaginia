@@ -2717,6 +2717,7 @@ export const ca: Record<TranslationKey, string> = {
   "stickers.addFavorite": "Afegeix als preferits",
   "stickers.removeFavorite": "Treu dels preferits",
   "stickers.speed": "Velocitat",
+  "stickers.matriceExport": "Es mou quan baixes en {movimento}; es queda quiet en {fermo}",
   "stickers.reducedMotion": "Moviment reduït actiu — animacions en pausa",
   "video.musicaLiberaTitle": "O cerca música lliure — CC0 i CC-BY",
   "video.musicaLiberaNota": "Peces lliures amb una llicència de confiança: l'autor viatja amb la cançó.",

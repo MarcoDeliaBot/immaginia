@@ -2717,6 +2717,7 @@ export const eu: Record<TranslationKey, string> = {
   "stickers.addFavorite": "Gehitu gogokoetara",
   "stickers.removeFavorite": "Kendu gogokoetatik",
   "stickers.speed": "Abiadura",
+  "stickers.matriceExport": "Mugitzen da {movimento} formatuan deskargatzean; geldi geratzen da {fermo} formatuan",
   "stickers.reducedMotion": "Mugimendu murriztua aktibatuta — animazioak geldi",
   "video.musicaLiberaTitle": "Edo bilatu musika librea — CC0 eta CC-BY",
   "video.musicaLiberaNota": "Lizentzia fidagarria duten kantu libreak: egilea kantarekin doa.",

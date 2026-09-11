@@ -2717,6 +2717,7 @@ export const fi: Record<TranslationKey, string> = {
   "stickers.addFavorite": "Lisää suosikkeihin",
   "stickers.removeFavorite": "Poista suosikeista",
   "stickers.speed": "Nopeus",
+  "stickers.matriceExport": "Liikkuu, kun lataat muodossa {movimento}; pysyy paikallaan muodossa {fermo}",
   "stickers.reducedMotion": "Vähennetty liike käytössä — animaatiot tauolla",
   "video.musicaLiberaTitle": "Tai hae vapaata musiikkia — CC0 ja CC-BY",
   "video.musicaLiberaNota": "Vapaita kappaleita luotettavalla lisenssillä: tekijä matkustaa kappaleen mukana.",

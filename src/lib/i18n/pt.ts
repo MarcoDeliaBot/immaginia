@@ -2717,6 +2717,7 @@ export const pt: Record<TranslationKey, string> = {
   "stickers.addFavorite": "Adicionar aos favoritos",
   "stickers.removeFavorite": "Remover dos favoritos",
   "stickers.speed": "Velocidade",
+  "stickers.matriceExport": "Move-se quando descarrega em {movimento}; fica parado em {fermo}",
   "stickers.reducedMotion": "Movimento reduzido ativado — animações em pausa",
   "video.musicaLiberaTitle": "Ou procure música livre — CC0 e CC-BY",
   "video.musicaLiberaNota": "Faixas livres com uma licência de confiança: o autor viaja com a música.",
