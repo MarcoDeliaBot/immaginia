@@ -1231,7 +1231,7 @@ export const be: Record<TranslationKey, string> = {
   "collab.error": "Даныя сумеснай працы часова недаступныя.",
   "collab.manage": "Кіраваць праверкай і версіямі",
   "navbar.openPsd": "PSD са слаямі",
-  "navbar.openPsd.desc": "Кожны слой становіцца асобным аб'ектам. Надпісы прыходзяць як выявы, а не як тэкст.",
+  "navbar.openPsd.desc": "Кожны слой робіцца асобным аб'ектам. Напісы вяртаюцца як рэдагавальны тэкст.",
   "navbar.openPsd.loading": "Чытанне слаёў PSD…",
   "navbar.openPsd.done": "З PSD імпартавана слаёў: {n}",
   "navbar.openPsd.partial": "Імпартавана {n} слаёў; прапушчана непадтрымліваемых: {skipped}",

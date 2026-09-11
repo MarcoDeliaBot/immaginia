@@ -1231,7 +1231,7 @@ export const lt: Record<TranslationKey, string> = {
   "collab.error": "Bendradarbiavimo duomenys laikinai nepasiekiami.",
   "collab.manage": "Tvarkyti peržiūrą ir versijas",
   "navbar.openPsd": "PSD su sluoksniais",
-  "navbar.openPsd.desc": "Kiekvienas sluoksnis tampa atskiru objektu. Tekstai atkeliauja kaip vaizdai, ne kaip tekstas.",
+  "navbar.openPsd.desc": "Kiekvienas sluoksnis tampa atskiru objektu. Tekstai grįžta kaip redaguojamas tekstas.",
   "navbar.openPsd.loading": "Skaitomi PSD sluoksniai…",
   "navbar.openPsd.done": "Iš PSD importuota sluoksnių: {n}",
   "navbar.openPsd.partial": "Importuota {n} sluoksnių; praleista nepalaikomų: {skipped}",

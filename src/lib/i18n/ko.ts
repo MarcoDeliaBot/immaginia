@@ -1074,7 +1074,7 @@ export const ko: Record<TranslationKey, string> = {
   "navbar.openSvg.done": "SVG에서 레이어 {n}개를 가져왔습니다",
   "navbar.openSvg.error": "이 SVG를 읽을 수 없습니다",
   "navbar.openPsd": "레이어가 있는 PSD",
-  "navbar.openPsd.desc": "모든 레이어가 각각 별도의 개체가 됩니다. 글자는 텍스트가 아니라 이미지로 들어옵니다.",
+  "navbar.openPsd.desc": "각 레이어가 개별 객체로 변합니다. 텍스트는 편집 가능한 글자로 돌아옵니다.",
   "navbar.openPsd.loading": "PSD 레이어를 읽는 중…",
   "navbar.openPsd.done": "PSD에서 레이어 {n}개를 가져왔습니다",
   "navbar.openPsd.partial": "레이어 {n}개를 가져왔습니다. 지원되지 않는 레이어 {skipped}개는 건너뛰었습니다",

@@ -141,9 +141,13 @@ await chooser.setFiles({
   buffer: psdBuffer,
 });
 
+// VOCE 29b (231): quattro oggetti, non più quattro soli bitmap — il livello
+// di TESTO ora entra come textbox, e conta come tutti gli altri.
 await page.waitForFunction(
   (count) =>
-    window.__ed.canvas.getObjects().filter((object) => object.type === "image").length >=
+    window.__ed.canvas.getObjects().filter((object) =>
+      ["image", "textbox", "i-text", "text"].includes(object.type),
+    ).length >=
     count + 4,
   before,
   { timeout: 45_000 },
@@ -156,11 +160,12 @@ const imported = await page.evaluate((previousCount) => {
   window.__ed.canvas.requestRenderAll();
   const images = window.__ed.canvas
     .getObjects()
-    .filter((object) => object.type === "image")
+    .filter((object) => ["image", "textbox", "i-text", "text"].includes(object.type))
     .slice(previousCount);
-  const sample = (image) => {
-    const element = image.getElement();
-    const context = element.getContext?.("2d");
+  const sample = (object) => {
+    // il textbox non ha pixel: nessun elemento, nessun campione
+    const element = typeof object.getElement === "function" ? object.getElement() : null;
+    const context = element?.getContext?.("2d");
     return context ? [...context.getImageData(0, 0, 1, 1).data] : [];
   };
   const serialized = window.__ed.canvas.toJSON(["label"]);
@@ -192,31 +197,29 @@ check(
 );
 
 // ─────────────────────────────────────────────────────────────────────────────
-// ⚠️ LE SCRITTE ARRIVANO COME IMMAGINI, E LA FRASE NEL MENU LO DEVE DIRE (3/8)
+// LE SCRITTE TORNANO TESTO, E LA FRASE NEL MENU LO DICE (voce 29b — 231)
 //
-// Fino a oggi il menu prometteva «ogni livello diventa un oggetto separato e
-// MODIFICABILE». È vero come oggetto e falso come testo: chi importa un
-// volantino per correggere una parola scopre che non può, e lo scopre dopo
-// aver caricato il file. La frase è stata corretta in tutti e 32 i dizionari.
+// Per un anno questa verifica ha provato il contrario: che il testo arrivasse
+// come immagine, e la frase del menu lo confessava in 36 lingue. Dal 231 non
+// più: il livello di testo del PSD diventa un Textbox modificabile (testo,
+// font, corpo, colore — i campi che l'export scrive dal 4/9), la frase è stata
+// riscritta in tutti i dizionari e QUESTA verifica è la sua controprova.
 //
-// Questa verifica NON guarda la frase — sarebbe una prova agganciata a una
-// parola tradotta, cioè la trappola già scritta in CLAUDE.md. Guarda il FATTO
-// che la frase descrive: dal PSD non nasce nessun oggetto di testo.
-//
-// Quindi il giorno in cui questa riga diventasse rossa NON è un guasto: vuol
-// dire che qualcuno ha reso i testi PSD davvero modificabili — e in quel caso
-// **va riscritta `navbar.openPsd.desc` in tutti e 32 i file**, altrimenti il
-// prodotto migliora e il menu continua a scusarsi.
+// Non guarda la frase — sarebbe una prova agganciata a una parola tradotta,
+// cioè la trappola già scritta in CLAUDE.md. Guarda il FATTO: dal PSD di
+// questa suite nasce ESATTAMENTE UN textbox, e il suo testo è quello scritto
+// nel fixture. Il testo è in cima ai children per non scorrere gli indici
+// delle verifiche qui sotto: ancora non si muovono.
 // ─────────────────────────────────────────────────────────────────────────────
 const testuali = await page.evaluate(() =>
   window.__ed.canvas
     .getObjects()
     .filter((o) => ["textbox", "i-text", "text"].includes(o.type))
-    .map((o) => o.type),
+    .map((o) => o.text),
 );
 check(
-  testuali.length === 0,
-  `un livello di TESTO Photoshop arriva come immagine, non come testo (${testuali.join(", ") || "nessun oggetto di testo"})`,
+  testuali.length === 1 && testuali[0] === "Saldi di primavera",
+  "il livello di TESTO Photoshop arriva come testo modificabile",
 );
 check(imported.visible[2] === false, "un livello PSD nascosto resta nascosto");
 check(
@@ -264,9 +267,121 @@ await page.waitForTimeout(500);
 check(
   (await page.evaluate(
     () => window.__ed.canvas.getObjects().filter((object) => object.type === "image").length,
-  )) === before + 4,
-  "Ripeti ripristina tutti i livelli PSD",
+  )) === before + 3,
+  "Ripeti ripristina tutti i livelli PSD (i bitmap; il testo è alla sua riga)",
 );
+
+// ── IL TESTO SI MODIFICA: doppio clic, battitura, la parola resta ───────────
+await page.evaluate(() => {
+  window.__ed.canvas.discardActiveObject();
+  window.__ed.canvas.requestRenderAll();
+});
+const bersaglio = await page.evaluate(() => {
+  const o = window.__ed.canvas
+    .getObjects()
+    .find((object) => object.type === "textbox");
+  if (!o) return null;
+  const rect = o.getBoundingRect(false, true);
+  const tela = window.__ed.canvas.getElement().getBoundingClientRect();
+  return {
+    x: tela.left + rect.left + rect.width / 2,
+    y: tela.top + rect.top + rect.height / 2,
+  };
+});
+check(Boolean(bersaglio), "il textbox del PSD è sul foglio e ha coordinate");
+await page.mouse.dblclick(bersaglio.x, bersaglio.y);
+await page.waitForTimeout(400);
+await page.keyboard.type("Modificato");
+await page.keyboard.press("Escape");
+await page.waitForTimeout(200);
+const testoDopo = await page.evaluate(() => {
+  const o = window.__ed.canvas
+    .getObjects()
+    .find((object) => object.type === "textbox");
+  return o?.text;
+});
+check(
+  typeof testoDopo === "string" && testoDopo.includes("Modificato"),
+  `il doppio clic e la battitura cambiano il testo («${testoDopo}»)`,
+);
+await page.screenshot({
+  path: "/home/immaginia/prove/231/psd-testo-1440-giorno.png",
+});
+
+// ── LE ALTRE TRE SCHERMATE: 390 e notte (l'import vero in ogni Contesto) ────
+const contestoConTema = async (larghezza, tema) => {
+  const c = await browser.newContext({
+    viewport: { width: larghezza, height: larghezza === 390 ? 844 : 900 },
+    colorScheme: tema === "notte" ? "dark" : "light",
+  });
+  await c.addInitScript(([tema]) => {
+    try {
+      localStorage.setItem("immaginia.tema", tema);
+      localStorage.setItem("immaginia.onboarding.v1", "1");
+    } catch {}
+  }, [tema]);
+  await c.addCookies([{ name: "immaginia.tema", value: tema, url: BASE_URL }]);
+  return c;
+};
+const importaEScatta = async (larghezza, tema) => {
+  const c = await contestoConTema(larghezza, tema);
+  const p = await c.newPage();
+  p.route("**/api/auth/session**", (route) =>
+    route.fulfill({
+      status: 200,
+      contentType: "application/json",
+      body: JSON.stringify({
+        user: { id: "e2e", name: "PSD Test", email: "psd@test.local" },
+        expires: "2027-01-01T00:00:00Z",
+      }),
+    }),
+  );
+  p.route("**/api/subscriptions/**", (route) =>
+    route.fulfill({
+      status: 200,
+      contentType: "application/json",
+      body: JSON.stringify({ data: { active: true, beta: true } }),
+    }),
+  );
+  p.route("**/api/admin/me**", (route) =>
+    route.fulfill({
+      status: 200,
+      contentType: "application/json",
+      body: JSON.stringify({ role: "user" }),
+    }),
+  );
+  await p.goto(`${BASE_URL}/demo`, { waitUntil: "domcontentloaded", timeout: 60_000 });
+  await p.waitForFunction(() => Boolean(window.__ed), undefined, { timeout: 45_000 });
+  await p.locator('[data-testid="navbar-import"]').click();
+  await p
+    .locator('[data-testid="navbar-import-psd"]')
+    .waitFor({ state: "visible", timeout: 10_000 });
+  const [chooser] = await Promise.all([
+    p.waitForEvent("filechooser"),
+    p.locator('[data-testid="navbar-import-psd"]').click(),
+  ]);
+  await chooser.setFiles({
+    name: "immaginia-livelli.psd",
+    mimeType: "image/vnd.adobe.photoshop",
+    buffer: psdBuffer,
+  });
+  await p.waitForFunction(
+    () =>
+      window.__ed.canvas
+        .getObjects()
+        .some((object) => object.type === "textbox"),
+    undefined,
+    { timeout: 45_000 },
+  );
+  await p.screenshot({
+    path: `/home/immaginia/prove/231/psd-testo-${larghezza}-${tema}.png`,
+  });
+  await c.close();
+};
+for (const [larghezza, tema] of [[390, "giorno"], [1440, "notte"], [390, "notte"]]) {
+  await importaEScatta(larghezza, tema);
+}
+console.log("  · quattro schermate in /home/immaginia/prove/231/");
 
 const savedJson = await page.evaluate(() =>
   JSON.stringify(window.__ed.canvas.toJSON(["label"])),
@@ -274,7 +389,9 @@ const savedJson = await page.evaluate(() =>
 await page.evaluate((json) => window.__ed.loadJson(json), savedJson);
 await page.waitForFunction(
   (count) =>
-    window.__ed.canvas.getObjects().filter((object) => object.type === "image").length ===
+    window.__ed.canvas.getObjects().filter((object) =>
+      ["image", "textbox", "i-text", "text"].includes(object.type),
+    ).length ===
     count + 4,
   before,
   { timeout: 20_000 },
@@ -294,13 +411,23 @@ const reloaded = await page.evaluate((previousCount) =>
   before,
 );
 check(
-  reloaded.length === 4 &&
+  reloaded.length === 3 &&
     reloaded[1].label === "Brand group / Middle blue" &&
     reloaded[2].visible === false &&
     Math.abs(reloaded[1].opacity - 0.4) < 0.02 &&
     reloaded[1].composite === "multiply" &&
     reloaded.every((image) => image.src.startsWith("data:image/png;base64,")),
-  "salvataggio e riapertura conservano livelli, pixel e proprieta PSD",
+  "salvataggio e riapertura conservano i BITMAP con le proprieta PSD",
+);
+const testoRiaperto = await page.evaluate(() => {
+  const o = window.__ed.canvas
+    .getObjects()
+    .find((object) => object.type === "textbox");
+  return o?.text;
+});
+check(
+  typeof testoRiaperto === "string" && testoRiaperto.includes("Modificato"),
+  "e il testo riaperto resta testo (con la modifica battuta prima)",
 );
 
 const invalidCode = await page.evaluate(async () => {

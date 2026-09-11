@@ -1231,7 +1231,7 @@ export const fi: Record<TranslationKey, string> = {
   "collab.error": "Yhteistyötiedot eivät ole hetkellisesti käytettävissä.",
   "collab.manage": "Hallitse arviointia ja versioita",
   "navbar.openPsd": "PSD tasoineen",
-  "navbar.openPsd.desc": "Jokaisesta tasosta tulee erillinen objekti. Tekstit tulevat kuvina, eivät tekstinä.",
+  "navbar.openPsd.desc": "Jokainen taso muuttuu erilliseksi objektiksi. Tekstit palaavat muokattavana tekstinä.",
   "navbar.openPsd.loading": "Luetaan PSD-tasoja…",
   "navbar.openPsd.done": "PSD-tiedostosta tuotiin {n} tasoa",
   "navbar.openPsd.partial": "Tuotiin {n} tasoa; {skipped} tasoa, joita ei tueta, ohitettiin",

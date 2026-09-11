@@ -1231,7 +1231,7 @@ export const lv: Record<TranslationKey, string> = {
   "collab.error": "Sadarbības dati īslaicīgi nav pieejami.",
   "collab.manage": "Pārvaldīt pārskatīšanu un versijas",
   "navbar.openPsd": "PSD ar slāņiem",
-  "navbar.openPsd.desc": "Katrs slānis kļūst par atsevišķu objektu. Teksti nonāk kā attēli, nevis kā teksts.",
+  "navbar.openPsd.desc": "Katrs slānis kļūst par atsevišķu objektu. Teksti atgriežas kā rediģējams teksts.",
   "navbar.openPsd.loading": "PSD slāņu lasīšana…",
   "navbar.openPsd.done": "No PSD importēti {n} slāņi",
   "navbar.openPsd.partial": "Importēti {n} slāņi; izlaisti {skipped} neatbalstīti slāņi",

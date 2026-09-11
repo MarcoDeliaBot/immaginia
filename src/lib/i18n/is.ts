@@ -1231,7 +1231,7 @@ export const is: Record<TranslationKey, string> = {
   "collab.error": "Samstarfsgögn eru tímabundið ekki í boði.",
   "collab.manage": "Stjórna yfirferð og útgáfum",
   "navbar.openPsd": "PSD með lögum",
-  "navbar.openPsd.desc": "Hvert lag verður sjálfstæður hlutur. Texti kemur inn sem myndir, ekki sem texti.",
+  "navbar.openPsd.desc": "Hvert lag verður sérstakur hlutur. Textarnir koma aftur sem breytanlegur texti.",
   "navbar.openPsd.loading": "Les PSD-lög…",
   "navbar.openPsd.done": "{n} lög flutt inn úr PSD",
   "navbar.openPsd.partial": "{n} lög flutt inn; {skipped} óstuddum lögum var sleppt",

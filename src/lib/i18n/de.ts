@@ -1231,7 +1231,7 @@ export const de: Record<TranslationKey, string> = {
   "collab.error": "Die Daten zur Zusammenarbeit sind vorübergehend nicht verfügbar.",
   "collab.manage": "Prüfung und Versionen verwalten",
   "navbar.openPsd": "PSD mit Ebenen",
-  "navbar.openPsd.desc": "Jede Ebene wird ein eigenes Objekt. Texte kommen als Bilder an, nicht als Text.",
+  "navbar.openPsd.desc": "Jede Ebene wird ein eigenes Objekt. Texte kommen als bearbeitbarer Text zurück.",
   "navbar.openPsd.loading": "PSD-Ebenen werden gelesen…",
   "navbar.openPsd.done": "{n} Ebenen aus der PSD importiert",
   "navbar.openPsd.partial": "{n} Ebenen importiert; {skipped} nicht unterstützte Ebenen wurden übersprungen",

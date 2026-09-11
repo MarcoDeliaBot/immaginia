@@ -194,7 +194,7 @@ export const it: Record<TranslationKey, string> = {
   "navbar.openSvg.done": "{n} livelli importati dall'SVG",
   "navbar.openSvg.error": "SVG non leggibile",
   "navbar.openPsd": "PSD con livelli",
-  "navbar.openPsd.desc": "Ogni livello diventa un oggetto separato. Le scritte sono immagini, non testo.",
+  "navbar.openPsd.desc": "Ogni livello diventa un oggetto separato. Le scritte tornano testo modificabile.",
   "navbar.openPsd.loading": "Lettura dei livelli PSDâ€¦",
   "navbar.openPsd.done": "{n} livelli importati dal PSD",
   "navbar.openPsd.partial": "Importati {n} livelli; {skipped} livelli non supportati sono stati ignorati",

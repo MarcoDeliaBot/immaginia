@@ -1231,7 +1231,7 @@ export const hu: Record<TranslationKey, string> = {
   "collab.error": "Az együttműködési adatok átmenetileg nem érhetők el.",
   "collab.manage": "Véleményezés és verziók kezelése",
   "navbar.openPsd": "PSD rétegekkel",
-  "navbar.openPsd.desc": "Minden réteg külön objektummá válik. A szövegek képként érkeznek, nem szövegként.",
+  "navbar.openPsd.desc": "Minden réteg külön objektummá válik. A szövegek szerkeszthető szövegként térnek vissza.",
   "navbar.openPsd.loading": "PSD-rétegek olvasása…",
   "navbar.openPsd.done": "{n} réteg importálva a PSD-ből",
   "navbar.openPsd.partial": "{n} réteg importálva; {skipped} nem támogatott réteg kihagyva",

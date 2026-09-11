@@ -1231,7 +1231,7 @@ export const uk: Record<TranslationKey, string> = {
   "collab.error": "Дані співпраці тимчасово недоступні.",
   "collab.manage": "Керувати рецензуванням і версіями",
   "navbar.openPsd": "PSD із шарами",
-  "navbar.openPsd.desc": "Кожен шар стає окремим об'єктом. Написи надходять як зображення, а не як текст.",
+  "navbar.openPsd.desc": "Кожен шар стає окремим об'єктом. Написи повертаються як редагований текст.",
   "navbar.openPsd.loading": "Читання шарів PSD…",
   "navbar.openPsd.done": "Імпортовано шарів із PSD: {n}",
   "navbar.openPsd.partial": "Імпортовано {n} шарів; пропущено непідтримуваних: {skipped}",

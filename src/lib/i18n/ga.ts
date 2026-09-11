@@ -1231,7 +1231,7 @@ export const ga: Record<TranslationKey, string> = {
   "collab.error": "Níl sonraí comhoibrithe ar fáil faoi láthair.",
   "collab.manage": "Bainistigh athbhreithniú agus leaganacha",
   "navbar.openPsd": "PSD le sraitheanna",
-  "navbar.openPsd.desc": "Éiríonn gach sraith ina réad ar leith. Tagann téacs isteach mar íomhánna, ní mar théacs.",
+  "navbar.openPsd.desc": "Éiríonn gach ciseal ina oibiacht ar leith. Filleann na téacsanna mar théacs inphostfhéadaithe.",
   "navbar.openPsd.loading": "Sraitheanna PSD á léamh…",
   "navbar.openPsd.done": "Iompórtáladh {n} sraith ón PSD",
   "navbar.openPsd.partial": "Iompórtáladh {n} sraith; fágadh {skipped} sraith gan tacaíocht ar lár",

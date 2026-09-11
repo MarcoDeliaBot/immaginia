@@ -124,7 +124,7 @@ export const enEditor = {
   "navbar.openSvg.done": "{n} layers imported from the SVG",
   "navbar.openSvg.error": "Could not read that SVG",
   "navbar.openPsd": "PSD with layers",
-  "navbar.openPsd.desc": "Every layer becomes a separate object. Text arrives as images, not as text.",
+  "navbar.openPsd.desc": "Every layer becomes a separate object. Text comes back as editable text.",
   "navbar.openPsd.loading": "Reading PSD layersâ€¦",
   "navbar.openPsd.done": "{n} layers imported from the PSD",
   "navbar.openPsd.partial": "Imported {n} layers; {skipped} unsupported layers were skipped",

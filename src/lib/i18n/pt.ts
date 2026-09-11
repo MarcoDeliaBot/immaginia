@@ -1231,7 +1231,7 @@ export const pt: Record<TranslationKey, string> = {
   "collab.error": "Os dados de colaboração estão temporariamente indisponíveis.",
   "collab.manage": "Gerir revisão e versões",
   "navbar.openPsd": "PSD com camadas",
-  "navbar.openPsd.desc": "Cada camada torna-se um objeto separado. Os textos chegam como imagens, não como texto.",
+  "navbar.openPsd.desc": "Cada camada vira um objeto à parte. Os textos voltam a ser texto editável.",
   "navbar.openPsd.loading": "A ler as camadas do PSD…",
   "navbar.openPsd.done": "{n} camadas importadas do PSD",
   "navbar.openPsd.partial": "{n} camadas importadas; {skipped} camadas não suportadas foram ignoradas",
