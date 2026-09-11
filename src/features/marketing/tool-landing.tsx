@@ -1,5 +1,12 @@
 import Link from "next/link";
+import { cookies, headers } from "next/headers";
 import { Briciole } from "@/components/briciole";
+import { PATHNAME_HEADER, htmlLangDaCookie } from "@/lib/request-locale";
+import {
+  BOZZE_NON_VERIFICATE,
+  contenutiPerLingua,
+  testiStrumento,
+} from "./tool-landing-contenuti";
 import { contenutoPubblicatoDiPagina } from "@/lib/server/contenuto-pagina";
 import { BlocchiPagina, testoSezione } from "@/lib/page-content-react";
 import type { EditablePage } from "@/lib/page-content";
@@ -25,6 +32,18 @@ import { Wordmark } from "@/components/brand/wordmark";
 //   linkava niente: uno strumento nuovo entra una volta e appare in tutte.
 // ─────────────────────────────────────────────────────────────────────────────
 
+// ⚠️ La lingua si legge dallo STESSO helper della roadmap
+// (`htmlLangDaCookie`): percorso, poi cookie, poi inglese. Due letture
+// diverse della stessa domanda finirebbero per divergere (WCAG 3.1.1).
+const linguaRichiesta = async () => {
+  const intestazioni = await headers();
+  const biscotti = await cookies();
+  return htmlLangDaCookie(
+    intestazioni.get(PATHNAME_HEADER),
+    biscotti.get("immaginia.lang")?.value,
+  );
+};
+
 /** Tutte le pagine-strumento. Una voce nuova va aggiunta SOLO qui. */
 export const TOOL_PAGES = [
   { href: "/collage", label: "Collage" },
@@ -39,13 +58,17 @@ export interface ToolLandingProps {
   /** Slug della pagina corrente: si esclude da sé dalla navigazione. */
   current: string;
   testId: string;
-  h1: string;
-  lead: string;
-  cta: { href: string; label: string; note: string };
-  /** Che cosa sa fare, in righe che dicono una cosa ciascuna. */
-  features: readonly { title: string; text: string }[];
-  /** Che cosa NON fa, o a che condizioni. Obbligatorio, per scelta. */
-  limits: readonly string[];
+  /**
+   * VOCE 183 T2 (lettera 236): se lo slug ha testi nei contenuti per lingua
+   * (`collage`, `diagrammi`, `sottotitoli`), le proprietà testuali qui sotto
+   * sono IGNORATE — vincono i contenuti nella lingua del percorso. Per le
+   * pagine non localizzate restano obbligatorie di fatto.
+   */
+  h1?: string;
+  lead?: string;
+  cta?: { href: string; label: string; note: string };
+  features?: readonly { title: string; text: string }[];
+  limits?: readonly string[];
   /**
    * La chiave con cui questa pagina è modificabile dal pannello.
    *
@@ -72,10 +95,30 @@ export const ToolLanding = async ({
   // sono modificabili non pagano nemmeno una query.
   const contenuto = pagina ? await contenutoPubblicatoDiPagina(pagina) : null;
 
+  // ── VOCE 183 T2 (lettera 236): L'INVOLUCRO PARLA LA LINGUA DEL PERCORSO ──
+  const lingua = await linguaRichiesta();
+  const corta = String(lingua ?? "").trim().toLowerCase().slice(0, 2);
+  const èBozza = BOZZE_NON_VERIFICATE.includes(corta);
+  const slug = (pagina ?? current.replace(/^\//, "")) as
+    | "collage"
+    | "diagrammi"
+    | "sottotitoli";
+  const t = contenutiPerLingua(lingua);
+  const testi = testiStrumento(t, slug);
+  const h1Finale = testi.h1 ?? h1 ?? "";
+  const leadFinale = testi.lead ?? lead ?? "";
+  // le pagine NON localizzate (genera-immagini e compagnia) continuano a
+  // passare i testi come props: vale la props, se c'è.
+  const ctaFinale = cta ?? { href: "/demo", label: testi.cta.label, note: testi.cta.note };
+  const featuresFinali = features ?? testi.features;
+  const limitsFinali = limits ?? testi.limits;
+  void h1Finale; void leadFinale;
+
   return (
     <main
-      lang="it"
+      lang={lingua ?? "it"}
       data-testid={testId}
+      data-bozza={èBozza ? "true" : undefined}
       className="min-h-screen bg-[#0f1115] text-[#f3f5f9]"
     >
       <div className="mx-auto max-w-5xl px-5 pb-20 pt-8 sm:px-8 sm:pt-12">
@@ -97,6 +140,16 @@ export const ToolLanding = async ({
           </nav>
         </header>
 
+        {èBozza && (
+          <p
+            data-testid="strumento-avviso-bozza"
+            data-bozza="true"
+            className="mt-6 rounded-xl border border-amber-400/30 bg-amber-400/10 px-4 py-3 text-[14px] text-amber-200"
+          >
+            {t.avvisoBozza}
+          </p>
+        )}
+
         {/* La briciola sta SOTTO l'intestazione e sopra il titolo: e' il posto
             in cui una persona la cerca, ed e' anche l'ordine di lettura di uno
             screen reader. Le pagine-strumento stanno a un livello solo perche'
@@ -105,21 +158,21 @@ export const ToolLanding = async ({
 
         <section className="py-12 sm:py-14">
           <h1 className="text-4xl font-extrabold leading-tight sm:text-5xl">
-            {testoSezione(contenuto, "hero", "heading", h1)}
+            {testoSezione(contenuto, "hero", "heading", h1Finale)}
           </h1>
           <p className="mt-4 max-w-2xl text-[18px] leading-8 text-su-palcoscenico">
-            {testoSezione(contenuto, "hero", "body", lead)}
+            {testoSezione(contenuto, "hero", "body", leadFinale)}
           </p>
 
           <div className="mt-9 flex flex-wrap items-center gap-4">
             <Link
-              href={cta.href}
+              href={ctaFinale.href}
               data-testid="tool-cta"
               className="rounded-full bg-violet-600 px-8 py-4 text-[17px] font-bold text-primary-foreground transition hover:bg-violet-500"
             >
-              {cta.label}
+              {ctaFinale.label}
             </Link>
-            <p className="text-[15px] text-su-palcoscenico">{cta.note}</p>
+            <p className="text-[15px] text-su-palcoscenico">{ctaFinale.note}</p>
           </div>
         </section>
 
@@ -128,7 +181,7 @@ export const ToolLanding = async ({
             Che cosa fa
           </h2>
           <div className="mt-7 grid gap-5 sm:grid-cols-2">
-            {features.map((feature) => (
+            {featuresFinali.map((feature) => (
               <article
                 key={feature.title}
                 className="rounded-2xl border border-white/10 bg-su-scuro/[0.03] p-6"
@@ -148,7 +201,7 @@ export const ToolLanding = async ({
             Dichiarati prima, non scoperti dopo.
           </p>
           <ul data-testid="tool-limits" className="mt-6 grid gap-3">
-            {limits.map((limit) => (
+            {limitsFinali.map((limit) => (
               <li
                 key={limit}
                 className="rounded-xl border border-white/10 bg-su-scuro/[0.02] px-5 py-4 text-[15px] leading-7 text-su-palcoscenico"

@@ -28,8 +28,26 @@ import { fileURLToPath, pathToFileURL } from "node:url";
 
 const QUI = dirname(fileURLToPath(import.meta.url));
 const RADICE = join(QUI, "..");
-const CONTENUTI = join(RADICE, "src", "app", "(marketing)", "roadmap", "contenuti.ts");
+const CONTENUTI_ROADMAP = join(RADICE, "src", "app", "(marketing)", "roadmap", "contenuti.ts");
+// VOCE 183 T2 (lettera 236): `--modulo` punta il generatore a un altro file
+// di contenuti con la stessa forma (default: la roadmap, com'era).
+const idxModulo = process.argv.indexOf("--modulo");
+const MODULO = idxModulo > 0 ? process.argv[idxModulo + 1] : null;
+const CONTENUTI = MODULO
+  ? join(RADICE, MODULO)
+  : CONTENUTI_ROADMAP;
+// il nome del tipo scritto nei blocchi e cercato nell'elenco CONTENUTI:
+// la roadmap usa ContenutiRoadmap; altri moduli possono chiamarlo diversamente.
+const idxTipo = process.argv.indexOf("--tipo");
+const TIPO = idxTipo > 0 ? process.argv[idxTipo + 1] : "ContenutiRoadmap";
 const CARTELLA_BOZZE = join(RADICE, "roadmap-bozze");
+
+const rimuoviModulo = (argv) => {
+  const i = argv.indexOf("--modulo");
+  if (i > 0) argv.splice(i, 2);
+  return argv;
+};
+rimuoviModulo(process.argv);
 
 const COMANDO = process.argv[2];
 const LOCALE = process.argv[3];
@@ -119,19 +137,21 @@ if (COMANDO === "applica") {
   }
 
   const tsStringa = (v) => JSON.stringify(v);
+  // le chiavi con punti o trattini vanno QUOTATE nell'output
+  const chiaveTs = (k) => JSON.stringify(k);
   const blocchiLista = CHIAVI_LISTA.map((k) => {
     const voce = base[k][0];
     if (typeof voce === "object" && voce !== null) {
       const inner = bozza[k]
         .map((v) => `    {\n      title: ${tsStringa(v.title)},\n      text: ${tsStringa(v.text)},\n    },`)
         .join("\n");
-      return `  ${k}: [\n${inner}\n  ],`;
+      return `  ${chiaveTs(k)}: [\n${inner}\n  ],`;
     }
     const inner = bozza[k].map((v) => `    ${tsStringa(v)},`).join("\n");
-    return `  ${k}: [\n${inner}\n  ],`;
+    return `  ${chiaveTs(k)}: [\n${inner}\n  ],`;
   }).join("\n");
 
-  const campiStringa = CHIAVI_STRINGA.map((k) => `  ${k}: ${tsStringa(bozza[k])},`).join("\n");
+  const campiStringa = CHIAVI_STRINGA.map((k) => `  ${chiaveTs(k)}: ${tsStringa(bozza[k])},`).join("\n");
 
   const blocco = `
 // ── ⚠️ BOZZA NON VERIFICATA (voce 186) ───────────────────────────────────────
@@ -139,7 +159,7 @@ if (COMANDO === "applica") {
 // codice "${LOCALE}" sta in BOZZE_NON_VERIFICATE, una persona deve rileggerla
 // prima che si consideri definitiva. Verifica con:
 //   npx tsx scripts/traduci-roadmap.mjs verifica ${LOCALE}
-const ${LOCALE}: ContenutiRoadmap = {
+const ${LOCALE}: ${TIPO} = {
 ${campiStringa}
 ${blocchiLista}
 };
@@ -154,9 +174,10 @@ ${blocchiLista}
   }
   dopo = src.slice(0, puntoInserzione) + blocco + "\n" + src.slice(puntoInserzione);
   // la chiave entra in CONTENUTI
+  // la chiave entra in CONTENUTI (il tipo lo decide --tipo)
   dopo = dopo.replace(
-    /export const CONTENUTI: Record<string, ContenutiRoadmap> = \{ ([^}]*) \};/,
-    (intera, interno) => `export const CONTENUTI: Record<string, ContenutiRoadmap> = { ${interno.trim()}, ${LOCALE} };`
+    new RegExp("export const CONTENUTI: Record<string, " + TIPO + "> = \{ ([^}]*) \};"),
+    (intera, interno) => `export const CONTENUTI: Record<string, ${TIPO}> = { ${interno.trim()}, ${LOCALE} };`
   );
   // e il codice entra nelle bozze non verificate
   const cercata = dopo.match(/export const BOZZE_NON_VERIFICATE: readonly string\[\] = \[[^\]]*\];/);

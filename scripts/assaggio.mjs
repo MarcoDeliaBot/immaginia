@@ -191,7 +191,38 @@ if (BASE) {
         perche: "il 19/8 dalla home italiana il link portava alla roadmap inglese" });
     }
   })();
-}
+
+  // 8 · la home semina la lingua (voce 40, tranche 3 — lettera 233)
+  // La home `/ja_jp` parla giapponese ma non passava la lingua
+  // all'applicazione: chi entrava da lì veniva servito nella lingua del
+  // browser. Il middleware ora semina il cookie, e si misura sulle
+  // intestazioni, non sulla fiducia.
+  await (async () => {
+    const t = Date.now();
+    try {
+      const home = await fetch(BASE + "/ja_jp", { redirect: "manual" });
+      const cookie = home.headers.get("set-cookie") || "";
+      if (!cookie.includes("immaginia.lang=ja")) {
+        throw new Error(`/ja_jp non semina la lingua (set-cookie: "${cookie.slice(0, 60)}")`);
+      }
+      const dentro = await fetch(BASE + "/sign-in", {
+        headers: { cookie: "immaginia.lang=ja" },
+      });
+      const testo = await dentro.text();
+      if (!testo.includes('<html lang="ja"')) {
+        throw new Error('/sign-in col cookie ja non serve <html lang="ja">');
+      }
+      // CONTROLLO POSITIVO: una pagina senza prefisso non semina niente
+      const pulita = await fetch(BASE + "/prezzi", { redirect: "manual" });
+      const cookiePrezzi = (pulita.headers.get("set-cookie") || "").includes("immaginia.lang=");
+      if (cookiePrezzi) throw new Error("/prezzi semina una lingua che non ha chiesto nessuno");
+      esiti.push({ nome: "la home semina la lingua", ok: true, dettaglio: "/ja_jp → cookie ja, /sign-in → lang ja", ms: Date.now() - t,
+        perche: "la lingua promessa dalla home deve entrare nell'applicazione" });
+    } catch (e) {
+      esiti.push({ nome: "la home semina la lingua", ok: false, dettaglio: e.message, ms: Date.now() - t,
+        perche: "la lingua promessa dalla home deve entrare nell'applicazione" });
+    }
+  })();
 
 // ── IL VERDETTO, scritto per essere letto in cinque secondi ──────────────────
 const secondi = ((Date.now() - inizio) / 1000).toFixed(0);

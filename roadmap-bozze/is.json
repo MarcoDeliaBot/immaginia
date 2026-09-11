@@ -1,0 +1,134 @@
+{
+  "_locale": "is",
+  "_verificato": false,
+  "avvisoBozza": "This translation is a draft not yet reviewed by a person: it may contain mistakes.",
+  "nav.collage": "Photo collage",
+  "nav.diagrammi": "Flowcharts",
+  "nav.sottotitoli": "Subtitles",
+  "nav.genera-immagini": "AI images",
+  "nav.rimuovi-sfondo": "Remove background",
+  "nav.converti-video-audio": "Video to audio",
+  "collage.meta.title": "Free online photo collage · Immaginia",
+  "collage.meta.description": "Make a free photo collage online: eight ready layouts, four sizes, adjustable spacing between photos. No watermark, no account.",
+  "collage.meta.ogDescription": "Eight layouts, four sizes, and every cell is a real frame you drop the photo into. Free, without a watermark.",
+  "collage.h1": "Photo collage",
+  "collage.lead": "Pick a layout, drop your photos in, and arrange them. The cells aren't holes in a picture: they are real frames, so a photo moves and zooms inside its box without disturbing the others.",
+  "collage.cta.label": "Make a collage now",
+  "collage.cta.note": "Opens in the browser, no account.",
+  "diagrammi.meta.title": "Free online flowchart maker · Immaginia",
+  "diagrammi.meta.description": "Create flowcharts and org charts online for free: six shapes, three connector types, lines follow boxes when you move them. No account.",
+  "diagrammi.meta.ogDescription": "Move a box and the line follows it. Automatic layer layout, three connector types. Free, no watermark.",
+  "diagrammi.h1": "Flowcharts",
+  "diagrammi.lead": "Boxes and arrows that stay attached. Move a step and the lines follow it; delete it and the arrows that reached it go away with it, instead of hanging in the void.",
+  "diagrammi.cta.label": "Draw a diagram now",
+  "diagrammi.cta.note": "Opens in the browser, no account.",
+  "sottotitoli.meta.title": "Free automatic subtitles · Immaginia",
+  "sottotitoli.meta.description": "Automatic subtitles from audio, free and on your computer: the audio never leaves the browser. Export SRT and VTT, or burn them into the video.",
+  "sottotitoli.meta.ogDescription": "Transcription runs in your browser: the audio is never uploaded anywhere. SRT, VTT, or burned into the video.",
+  "sottotitoli.h1": "Subtitles for your videos",
+  "sottotitoli.lead": "Written by hand, pasted from a script, or transcribed from audio. Transcription runs on your computer: the audio is never uploaded to any server, ours or anyone else's — not because we promise it, but because it never leaves the browser.",
+  "sottotitoli.cta.label": "Open the Video Studio",
+  "sottotitoli.cta.note": "Opens in the browser, no account.",
+  "collage.features": [
+    {
+      "title": "Eight ready layouts",
+      "text": "Two side by side, two stacked, four in a grid, nine in a grid, one big with two small, one over three, a strip of three, and the story format. You click it, you don't draw it."
+    },
+    {
+      "title": "Four sizes",
+      "text": "Square 1:1 for the feed, vertical 4:5, story 9:16 and landscape 3:2. The collage arranges itself on the canvas, centred with its own margin."
+    },
+    {
+      "title": "Every cell is a frame",
+      "text": "Drop a photo in and it fits by itself, cropped and never stretched. Double-click and you move the photo INSIDE the cell, without moving the cell."
+    },
+    {
+      "title": "Or choose them all at once",
+      "text": "«Fill with photos» selects them in bulk and fills the empty cells in reading order, top left first. Nine photos in a 3×3 grid are one operation, not nine."
+    },
+    {
+      "title": "The spacing is yours to set",
+      "text": "From zero — photos touching, like a mosaic — to a wide white frame. It's a slider, you see it while you move it."
+    },
+    {
+      "title": "It stays an editable project",
+      "text": "A collage isn't a finished image: you add text, shapes, a logo on top. And when you reopen it, the photos are where you left them, not re-centred."
+    },
+    {
+      "title": "Export to PNG, JPG, WebP, SVG or PDF",
+      "text": "No watermark. WebP weighs about a third less at the same visual quality, and PDF is there if you take it to print."
+    }
+  ],
+  "collage.limits": [
+    "You upload the photos from your computer: there is no stock library to pick from here.",
+    "A very large project with dozens of very high-resolution photos stays heavy to edit: it's the browser that draws, not a server.",
+    "There are eight layouts, chosen among the ones people actually use. If you need a different grid, frames can also be drawn by hand, one by one.",
+    "In the demo your work isn't saved: to find it again tomorrow you need an account, which is free."
+  ],
+  "diagrammi.features": [
+    {
+      "title": "Shapes that mean something",
+      "text": "Process, decision, start/end, data, document and database: the six of the flowchart language, each labelled with what it's for. «Decision» is a diamond because it has two exits, not for looks."
+    },
+    {
+      "title": "Three connector types",
+      "text": "Straight, elbow and curved. Straight for a dense diagram, elbow for a tidy plan, curved when lines cross a lot."
+    },
+    {
+      "title": "Connectors don't come loose by accident",
+      "text": "A connector is bound to the two shapes, not to two points on the canvas. Drag a box to the other end of the drawing and the arrow follows and recalculates: it isn't left behind pointing where the box used to be."
+    },
+    {
+      "title": "It tidies itself up",
+      "text": "One command lays the boxes into layers following the direction of the arrows, and lines that would cross a box hop over it. You need it after half an hour of edits, when the logic is right and the drawing is a tangle."
+    },
+    {
+      "title": "Labels on arrows, and aligned boxes",
+      "text": "On a connector you write the word it needs — «yes», «no», «if it fails». And align/distribute lines the boxes up with equal spacing: a diagram reads well when it's aligned."
+    },
+    {
+      "title": "A project, not an image",
+      "text": "Around the diagram you add whatever you want — a title, a logo, a colour legend — because it's the same editor. And it exports to PNG, SVG or PDF: SVG stays sharp at any zoom."
+    }
+  ],
+  "diagrammi.limits": [
+    "Text inside a box is a text element laid on top, not embedded in the shape: you write and move it, but it doesn't grow with the words by itself. It's on the list.",
+    "You can't import from Visio or draw.io: a diagram made elsewhere gets redrawn here, or pasted as an image — and then it isn't editable anymore.",
+    "Technical icons are there — servers, databases, clouds, networks, routers, devices — and they recolour like any shape. Common Italian words are translated by the search on their own (cloud, network, devices, printer, phone, folder, lock, shield): for the rest you may need to search in English, because the icon names are English. One real limit remains: «firewall» has no icon of its own.",
+    "The automatic layout reasons on the direction of the arrows. On a diagram with many loops — steps that go back — the result is tidy but not always what you would have picked.",
+    "In the demo your work isn't saved: to find it again tomorrow you need an account, which is free."
+  ],
+  "sottotitoli.features": [
+    {
+      "title": "Transcription from audio, locally",
+      "text": "A speech recognition model downloaded once and kept in cache. The panel tells you how much it downloads and how long it takes before starting, instead of leaving you in front of a spinner."
+    },
+    {
+      "title": "The subtitle follows the voice",
+      "text": "Every line has a from and a to in seconds, editable by hand. «Go» takes the video exactly there, so you check the sync by hearing it instead of calculating it."
+    },
+    {
+      "title": "From a script you already have",
+      "text": "If the text is already written, paste it and «Split onto the video» spreads it over the duration. For prepared speech it's faster and more accurate than any automatic transcription."
+    },
+    {
+      "title": "SRT and VTT, the formats everyone opens",
+      "text": "Import subtitles made elsewhere and export in the two formats YouTube, players and social networks accept. No format of ours you can't get out of."
+    },
+    {
+      "title": "Or burned into the video",
+      "text": "Written into the picture: they show even where no player loads a subtitle file — that is, on almost every social network. And if burning fails, the video still exports without them, and it says so."
+    },
+    {
+      "title": "It warns you when they're unreadable",
+      "text": "Lines too long, overlapping timings, a subtitle that lasts a third of a second. These are the mistakes you don't notice while writing and only notice watching the finished video."
+    }
+  ],
+  "sottotitoli.limits": [
+    "Automatic transcription gets confused by background noise, strong accents and overlapping voices: subtitles need a read-through before publishing. Saying it now is more useful than finding out later.",
+    "The model is the smallest of its family — 42 MB, downloaded once. That choice is what makes transcription possible in everyone's browser; on hard audio a bigger model on somebody else's server would do better — and in exchange it would have your voice.",
+    "It runs on your computer: on a slow machine or a phone from a few years ago, transcribing a long video takes patience. That's the price of not uploading the audio anywhere.",
+    "It doesn't translate: subtitles come out in the language being spoken.",
+    "The Video Studio works in the browser and doesn't save your footage on our servers: closing the page loses the edit. Export before you leave."
+  ]
+}
