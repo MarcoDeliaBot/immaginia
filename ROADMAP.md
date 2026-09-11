@@ -1454,12 +1454,16 @@ mattino, il giro 202-229 con le sue quattro migrazioni applicate sul vivo, i
 livelli magici Pro, il tema nell'editor, lo sfondo hero generativo, il
 lettore musica).
 
-(16) Decisione di Marco sul criterio «migliori» della gallery (lettera 332):
-**il cuoricino stile Instagram** — un tocco sull'immagine conservata e entra
-in «Le migliori»; nessun giudizio AI, nessun punteggio. LETTERA 343 scritta e
-su main (docs/LETTERA-343-cuoricino-migliori.md) per Gemello 2: migrazione
-0013_migliore (la 0012 è riservata alla T3), rotta di toggle con ownership,
-filtro «Le migliori» in /genera-immagini, chiavi ×36.
+(16) Decisione di Marco sul criterio «migliori» della gallery (lettera 332),
+chiarita dallo stesso Marco dopo un primo modello sbagliato di ZCode (il
+cuoricino utente è ABBOLITO): **«Le migliori» è la selezione del CREATORE** —
+Marco D'Elia, amministratore, segna dal pannello Admin le immagini migliori e
+il suo giudizio è insindacabile; gli utenti non votano e non mettono cuori.
+LETTERA 343 riscritta e su main (docs/LETTERA-343-le-migliori-del-creatore.md)
+per Gemello 2: migrazione 0013_migliore (miglioreIl + miglioreDa su
+immagine_generata), il segno superuser nella console delle generazioni
+(voce 117/181), la gallery in /genera-immagini col prompt accanto a ogni
+immagine scelta, chiavi ×36.
 
 (13) Il giro 202-229 di Gemello 2 è rientrato e fuso una alla volta, coi
 cancelli per ciascuna: **220** (voce 298 CHIUSA: il pulsante «Segnala» sui
