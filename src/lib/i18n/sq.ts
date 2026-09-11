@@ -3228,4 +3228,8 @@ export const sq: Record<TranslationKey, string> = {
   "musica.progresso": "Pozicioni në këngë",
   "account.planProBetaStorica": "Pro · premtimi i betës",
   "account.proBetaStoricaDesc": "Ishit me ne gjatë betës: Pro mbetet i juaji, pa skadencë dhe pa kartë.",
+  "templates.premio.bloccato": "Zhbllokohet në nivelin {livello}",
+  "templates.premio.sbloccato": "Dhurata e nivelit tënd: është e jota",
+  "quest.premio.prossimo": "Në nivelin {livello} zhbllokon {n} modele Pro",
+  "quest.premio.tuo": "Zhblloke {n} modele Pro",
 };

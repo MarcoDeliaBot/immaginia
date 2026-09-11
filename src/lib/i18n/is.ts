@@ -3231,4 +3231,8 @@ export const is: Record<TranslationKey, string> = {
   "musica.progresso": "Staða í lagið",
   "account.planProBetaStorica": "Pro · beta-loforðið",
   "account.proBetaStoricaDesc": "Þú varst með okkur í betunni: Pro er áfram þitt — án gildistíma og án korts.",
+  "templates.premio.bloccato": "Opnast á stigi {livello}",
+  "templates.premio.sbloccato": "Gjöf stigs þíns: þitt er það",
+  "quest.premio.prossimo": "Á stigi {livello} opnar þú {n} Pro sniðmát",
+  "quest.premio.tuo": "Þú opnaðir {n} Pro sniðmát",
 };

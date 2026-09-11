@@ -3231,4 +3231,8 @@ export const eu: Record<TranslationKey, string> = {
   "musica.progresso": "Abestiako posizioa",
   "account.planProBetaStorica": "Pro · betaren promesa",
   "account.proBetaStoricaDesc": "Beta garaian gurekin izan zinen: Pro zurea izaten jarraitzen du, epaiketarik eta kartarik gabe.",
+  "templates.premio.bloccato": "{livello} mailan desblokeatzen da",
+  "templates.premio.sbloccato": "Zure mailaren oparia: zurea da",
+  "quest.premio.prossimo": "{livello} mailan {n} Pro txantiloi desblokeatzen dituzu",
+  "quest.premio.tuo": "{n} Pro txantiloi desblokeatu dituzu",
 };

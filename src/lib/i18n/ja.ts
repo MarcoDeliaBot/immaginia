@@ -3238,4 +3238,8 @@ export const ja: Record<TranslationKey, string> = {
   "musica.progresso": "曲内の位置",
   "account.planProBetaStorica": "Pro · ベータの約束",
   "account.proBetaStoricaDesc": "ベータ期間からご一緒いただいた方へ：Proは期限もカードもなく、あなたのものです。",
+  "templates.premio.bloccato": "レベル{livello}で解放される",
+  "templates.premio.sbloccato": "あなたのレベル特典：もうあなたのもの",
+  "quest.premio.prossimo": "レベル{livello}でProテンプレート{n}個を解放",
+  "quest.premio.tuo": "Proテンプレート{n}個を解放しました",
 };

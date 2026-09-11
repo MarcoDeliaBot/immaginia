@@ -3231,4 +3231,8 @@ export const sv: Record<TranslationKey, string> = {
   "musica.progresso": "Position i spåret",
   "account.planProBetaStorica": "Pro · betalöftet",
   "account.proBetaStoricaDesc": "Du var med oss under betan: Pro förblir ditt — utan utgång och utan kort.",
+  "templates.premio.bloccato": "Låses upp på nivå {livello}",
+  "templates.premio.sbloccato": "Din nivås gåva: den är din",
+  "quest.premio.prossimo": "På nivå {livello} låser du upp {n} Pro-mallar",
+  "quest.premio.tuo": "Du har låst upp {n} Pro-mallar",
 };

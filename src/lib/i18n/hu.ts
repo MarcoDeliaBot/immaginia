@@ -3231,4 +3231,8 @@ export const hu: Record<TranslationKey, string> = {
   "musica.progresso": "Pozíció a számban",
   "account.planProBetaStorica": "Pro · a béta ígérete",
   "account.proBetaStoricaDesc": "Velünk voltál a béta alatt: a Pro a tiéd marad — lejárat nélkül, kártya nélkül.",
+  "templates.premio.bloccato": "{livello} szinten nyílik meg",
+  "templates.premio.sbloccato": "Szinted ajándéka: a tiéd",
+  "quest.premio.prossimo": "{livello} szinten {n} Pro sablont oldasz fel",
+  "quest.premio.tuo": "{n} Pro sablont feloldottál",
 };

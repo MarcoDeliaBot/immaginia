@@ -3231,4 +3231,8 @@ export const lv: Record<TranslationKey, string> = {
   "musica.progresso": "Pozīcija dziesmā",
   "account.planProBetaStorica": "Pro · bētas solījums",
   "account.proBetaStoricaDesc": "Bētas laikā bijāt mūsu pusē: Pro paliek jūsu — bez termiņa un bez kartes.",
+  "templates.premio.bloccato": "Atveras līmenī {livello}",
+  "templates.premio.sbloccato": "Tava līmeņa dāvana: tava",
+  "quest.premio.prossimo": "Līmenī {livello} atvērsi {n} Pro veidnes",
+  "quest.premio.tuo": "Atvēri {n} Pro veidnes",
 };

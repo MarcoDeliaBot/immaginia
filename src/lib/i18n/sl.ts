@@ -3231,4 +3231,8 @@ export const sl: Record<TranslationKey, string> = {
   "musica.progresso": "Položaj v skladbi",
   "account.planProBetaStorica": "Pro · obljuba bete",
   "account.proBetaStoricaDesc": "Bili ste z nami med beto: Pro ostaja vaš — brez poteka in brez kartice.",
+  "templates.premio.bloccato": "Odklene se na ravni {livello}",
+  "templates.premio.sbloccato": "Darilo tvoje ravni: tvoje je",
+  "quest.premio.prossimo": "Na ravni {livello} odkleneš {n} Pro predlog",
+  "quest.premio.tuo": "Odklenil si {n} Pro predlog",
 };

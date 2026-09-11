@@ -3231,4 +3231,8 @@ export const uk: Record<TranslationKey, string> = {
   "musica.progresso": "Позиція у творі",
   "account.planProBetaStorica": "Pro · обіцянка бети",
   "account.proBetaStoricaDesc": "Ви були з нами під час бети: Pro залишається вашим — без строку і без картки.",
+  "templates.premio.bloccato": "Відкривається на рівні {livello}",
+  "templates.premio.sbloccato": "Подарунок твого рівня: вже твій",
+  "quest.premio.prossimo": "На рівні {livello} відкриєш {n} Pro-шаблонів",
+  "quest.premio.tuo": "Ти відкрив {n} Pro-шаблонів",
 };

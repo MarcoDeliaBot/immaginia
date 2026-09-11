@@ -319,7 +319,9 @@ export interface Editor extends ReturnType<typeof import("./utils/campaign-bridg
    */
   esportaProgetto: (filename?: string) => void;
   /** Accetta sia un foglio (`canvas.toJSON`) sia una busta di progetto. */
-  loadJson: (json: string) => void;
+  // L'opzione è quella di `applicaVincoliPro` (voce 293): chi chiama la
+  // dichiara (voce 35, incarico 230) — il premio la dichiara falsa.
+  loadJson: (json: string, opzioni?: { daTemplatePro?: boolean }) => void;
   // Griglia, guide, righelli (#55)
   getGrid: () => GridState;
   setGrid: (patch: Partial<GridState>) => void;

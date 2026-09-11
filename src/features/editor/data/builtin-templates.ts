@@ -131,7 +131,7 @@ export const BUILTIN_TEMPLATES: BuiltinTemplate[] = [
     json: asJson(megaSale),
     width: 1080,
     height: 1080,
-    isPro: false,
+    isPro: true,
     thumbnailUrl: "/templates/mega-sale.png",
   },
   {
@@ -140,7 +140,7 @@ export const BUILTIN_TEMPLATES: BuiltinTemplate[] = [
     json: asJson(summerFest),
     width: 794,
     height: 1123,
-    isPro: false,
+    isPro: true,
     thumbnailUrl: "/templates/summer-fest.png",
   },
   {
@@ -149,7 +149,7 @@ export const BUILTIN_TEMPLATES: BuiltinTemplate[] = [
     json: asJson(coffeeMenu),
     width: 1080,
     height: 1350,
-    isPro: false,
+    isPro: true,
     thumbnailUrl: "/templates/coffee-menu.png",
   },
   {

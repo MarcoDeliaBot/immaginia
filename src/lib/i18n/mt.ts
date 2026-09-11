@@ -3231,4 +3231,8 @@ export const mt: Record<TranslationKey, string> = {
   "musica.progresso": "Pożizzjon fis-silt",
   "account.planProBetaStorica": "Pro · il-wegħda tal-beta",
   "account.proBetaStoricaDesc": "Kunt tarina matul il-beta: il-Pro jibqa' tiegħek, bla skadenza u bla karta.",
+  "templates.premio.bloccato": "Jinfetaħ fil-livell {livello}",
+  "templates.premio.sbloccato": "Premju tal-livell tiegħek: tiegħek",
+  "quest.premio.prossimo": "Fil-livell {livello} tiftaħ {n} mudelli Pro",
+  "quest.premio.tuo": "Ftaħt {n} mudelli Pro",
 };

@@ -3238,4 +3238,8 @@ export const ar: Record<TranslationKey, string> = {
   "musica.progresso": "الموضع في المقطوعة",
   "account.planProBetaStorica": "Pro · وعد البيتا",
   "account.proBetaStoricaDesc": "كنت معنا خلال فترة البيتا: يبقى Pro لك، دون انتهاء ودون بطاقة.",
+  "templates.premio.bloccato": "يُفتَح عند مستوى {livello}",
+  "templates.premio.sbloccato": "جائزة مستواك: صارت لك",
+  "quest.premio.prossimo": "عند مستوى {livello} تفتح {n} قوالب Pro",
+  "quest.premio.tuo": "لقد فتحت {n} قوالب Pro",
 };

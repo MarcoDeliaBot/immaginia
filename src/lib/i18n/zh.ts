@@ -3238,4 +3238,8 @@ export const zh: Record<TranslationKey, string> = {
   "musica.progresso": "曲目中的位置",
   "account.planProBetaStorica": "Pro · 测试期承诺",
   "account.proBetaStoricaDesc": "你在测试期就和我们在一起：Pro 永远是你的，没有期限，也不需要银行卡。",
+  "templates.premio.bloccato": "达到{livello}级即解锁",
+  "templates.premio.sbloccato": "你等级的奖励：已是你的",
+  "quest.premio.prossimo": "达到{livello}级时解锁 {n} 个 Pro 模板",
+  "quest.premio.tuo": "已解锁 {n} 个 Pro 模板",
 };

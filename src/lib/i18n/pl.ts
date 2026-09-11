@@ -3231,4 +3231,8 @@ export const pl: Record<TranslationKey, string> = {
   "musica.progresso": "Pozycja w utworze",
   "account.planProBetaStorica": "Pro · obietnica bety",
   "account.proBetaStoricaDesc": "Byłeś z nami podczas bety: Pro pozostaje Twoje — bez wygaśnięcia i bez karty.",
+  "templates.premio.bloccato": "Odblokuje się na poziomie {livello}",
+  "templates.premio.sbloccato": "Nagroda twojego poziomu: jest twoja",
+  "quest.premio.prossimo": "Na poziomie {livello} odblokujesz {n} szablonów Pro",
+  "quest.premio.tuo": "Odblokowałeś {n} szablonów Pro",
 };

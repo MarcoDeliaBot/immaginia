@@ -3231,4 +3231,8 @@ export const fi: Record<TranslationKey, string> = {
   "musica.progresso": "Sijainti kappaleessa",
   "account.planProBetaStorica": "Pro · betalupaus",
   "account.proBetaStoricaDesc": "Olit mukana betan aikana: Pro pysyy sinun — ilman vanhenemista ja ilman korttia.",
+  "templates.premio.bloccato": "Avautuu tasolla {livello}",
+  "templates.premio.sbloccato": "Tasosi lahja: se on sinun",
+  "quest.premio.prossimo": "Tasolla {livello} avaat {n} Pro-pohjaa",
+  "quest.premio.tuo": "Avasit {n} Pro-pohjaa",
 };

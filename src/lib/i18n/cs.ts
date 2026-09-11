@@ -3231,4 +3231,8 @@ export const cs: Record<TranslationKey, string> = {
   "musica.progresso": "Pozice ve skladbě",
   "account.planProBetaStorica": "Pro · slib bety",
   "account.proBetaStoricaDesc": "Byli jste s námi během bety: Pro zůstává váš — bez vypršení a bez karty.",
+  "templates.premio.bloccato": "Odemkne se na úrovni {livello}",
+  "templates.premio.sbloccato": "Dar tvé úrovně: je tvůj",
+  "quest.premio.prossimo": "Na úrovni {livello} odemkneš {n} Pro šablon",
+  "quest.premio.tuo": "Odemkl jsi {n} Pro šablon",
 };

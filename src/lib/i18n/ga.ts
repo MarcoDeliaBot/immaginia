@@ -3231,4 +3231,8 @@ export const ga: Record<TranslationKey, string> = {
   "musica.progresso": "Ionad sa fhuaimrian",
   "account.planProBetaStorica": "Pro · gealltanas na béite",
   "account.proBetaStoricaDesc": "Bhí tú linn le linn na béite: fanann an Pro leat, gan éag agus gan chárta.",
+  "templates.premio.bloccato": "Díghlasálaíonn sé ag leibhéal {livello}",
+  "templates.premio.sbloccato": "Bronntanas do leibhéil: is do chuid é",
+  "quest.premio.prossimo": "Ag leibhéal {livello} díghlasálann tú {n} teimpléad Pro",
+  "quest.premio.tuo": "Dhéighlasáil tú {n} teimpléad Pro",
 };

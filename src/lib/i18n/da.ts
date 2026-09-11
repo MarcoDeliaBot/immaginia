@@ -3231,4 +3231,8 @@ export const da: Record<TranslationKey, string> = {
   "musica.progresso": "Position i nummeret",
   "account.planProBetaStorica": "Pro · beta-løftet",
   "account.proBetaStoricaDesc": "Du var med os under betaen: Pro forbliver dit — uden udløb og uden kort.",
+  "templates.premio.bloccato": "Låses op på niveau {livello}",
+  "templates.premio.sbloccato": "Dit niveaus gave: den er din",
+  "quest.premio.prossimo": "På niveau {livello} låser du {n} Pro-skabeloner op",
+  "quest.premio.tuo": "Du har låst {n} Pro-skabeloner op",
 };

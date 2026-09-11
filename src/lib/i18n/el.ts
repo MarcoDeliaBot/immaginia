@@ -3231,4 +3231,8 @@ export const el: Record<TranslationKey, string> = {
   "musica.progresso": "Θέση στο κομμάτι",
   "account.planProBetaStorica": "Pro · η υπόσχεση της beta",
   "account.proBetaStoricaDesc": "Ήσασταν μαζί μας κατά τη beta: το Pro παραμένει δικό σας — χωρίς λήξη και χωρίς κάρτα.",
+  "templates.premio.bloccato": "Ξεκλειδώνει στο επίπεδο {livello}",
+  "templates.premio.sbloccato": "Δώρο του επιπέδου σου: είναι δικό σου",
+  "quest.premio.prossimo": "Στο επίπεδο {livello} ξεκλειδώνεις {n} Pro πρότυπα",
+  "quest.premio.tuo": "Ξεκλείδωσες {n} Pro πρότυπα",
 };

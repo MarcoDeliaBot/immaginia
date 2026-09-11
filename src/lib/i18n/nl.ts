@@ -3231,4 +3231,8 @@ export const nl: Record<TranslationKey, string> = {
   "musica.progresso": "Positie in het nummer",
   "account.planProBetaStorica": "Pro · de belofte van de bèta",
   "account.proBetaStoricaDesc": "Je was er tijdens de bèta bij: Pro blijft van jou — zonder verloop en zonder kaart.",
+  "templates.premio.bloccato": "Ontgrendelt op niveau {livello}",
+  "templates.premio.sbloccato": "Geschenk van je niveau: het is van jou",
+  "quest.premio.prossimo": "Op niveau {livello} ontgrendel je {n} Pro-sjablonen",
+  "quest.premio.tuo": "Je hebt {n} Pro-sjablonen ontgrendeld",
 };

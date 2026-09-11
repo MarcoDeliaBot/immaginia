@@ -3231,4 +3231,8 @@ export const et: Record<TranslationKey, string> = {
   "musica.progresso": "Asend palgas",
   "account.planProBetaStorica": "Pro · beetatõotus",
   "account.proBetaStoricaDesc": "Sa olid beeta ajal meiega: Pro jääb sinuks — ilma aegumiseta ja ilma kaardita.",
+  "templates.premio.bloccato": "Avaneb tasemel {livello}",
+  "templates.premio.sbloccato": "Sinu taseme kingitus: sinu oma",
+  "quest.premio.prossimo": "Tasemel {livello} avad {n} Pro malli",
+  "quest.premio.tuo": "Avasid {n} Pro malli",
 };

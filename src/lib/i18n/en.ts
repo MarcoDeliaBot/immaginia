@@ -542,4 +542,8 @@ export const en = {
   "musica.progresso": "Position in the track",
   "account.planProBetaStorica": "Pro · beta promise",
   "account.proBetaStoricaDesc": "You were with us during the beta: Pro stays yours, with no expiry and no card.",
+  "templates.premio.bloccato": "Unlocks at level {livello}",
+  "templates.premio.sbloccato": "Your level reward: it's yours",
+  "quest.premio.prossimo": "At level {livello} you unlock {n} Pro templates",
+  "quest.premio.tuo": "You unlocked {n} Pro templates",
 } as const;

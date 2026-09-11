@@ -3238,4 +3238,8 @@ export const ko: Record<TranslationKey, string> = {
   "musica.progresso": "곡 내 위치",
   "account.planProBetaStorica": "Pro · 베타 약속",
   "account.proBetaStoricaDesc": "베타 기간에 함께해 주셨습니다: Pro는 만료도 카드도 없이 계속 회원님의 것입니다.",
+  "templates.premio.bloccato": "{livello} 레벨에서 잠금 해제",
+  "templates.premio.sbloccato": "당신 레벨의 선물: 이미 당신 것",
+  "quest.premio.prossimo": "{livello} 레벨에서 Pro 템플릿 {n}개를 해제합니다",
+  "quest.premio.tuo": "Pro 템플릿 {n}개를 해제했습니다",
 };

@@ -3231,4 +3231,8 @@ export const ro: Record<TranslationKey, string> = {
   "musica.progresso": "Poziția în piesă",
   "account.planProBetaStorica": "Pro · promisiunea beta",
   "account.proBetaStoricaDesc": "Ați fost cu noi în timpul beta: Pro rămâne al dumneavoastră — fără expirare și fără card.",
+  "templates.premio.bloccato": "Se deblochează la nivelul {livello}",
+  "templates.premio.sbloccato": "Premiul nivelului tău: e al tău",
+  "quest.premio.prossimo": "La nivelul {livello} deblochezi {n} șabloane Pro",
+  "quest.premio.tuo": "Ai deblocat {n} șabloane Pro",
 };

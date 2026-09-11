@@ -3231,4 +3231,8 @@ export const bg: Record<TranslationKey, string> = {
   "musica.progresso": "Позиция в парчето",
   "account.planProBetaStorica": "Pro · обещанието на бетата",
   "account.proBetaStoricaDesc": "Бяхте с нас по време на бетата: Pro остава ваш — без срок и без карта.",
+  "templates.premio.bloccato": "Отключва се на ниво {livello}",
+  "templates.premio.sbloccato": "Подарък от твоето ниво: твое е",
+  "quest.premio.prossimo": "На ниво {livello} отключваш {n} Pro шаблона",
+  "quest.premio.tuo": "Отключи {n} Pro шаблона",
 };
