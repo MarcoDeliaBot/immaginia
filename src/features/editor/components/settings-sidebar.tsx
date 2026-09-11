@@ -35,6 +35,14 @@ import { EDITOR_CONFIGURABLE_RAIL_PLUGINS } from "@/features/editor/plugins/edit
 
 import { CollapsibleSection } from "@/features/editor/components/collapsible-section";
 import { isSpellEnabled, setSpellEnabled } from "@/lib/spell-engine";
+import { SelettoreTema } from "@/components/tema/selettore-tema";
+import { useTema } from "@/components/tema/fornitore-tema";
+import { enDash } from "@/lib/i18n/en-dash";
+
+// Le chiavi del tema vivono nel pezzo della Dashboard (voce 32): ora che le
+// mostra anche il pannello Impostazioni, le registra — come fa l'header della
+// Dashboard stessa.
+registraDizionarioExtra(enDash);
 import { cn } from "@/lib/utils";
 import { useI18n, LANGUAGES } from "@/lib/i18n";
 import { Label } from "@/components/ui/label";
@@ -177,6 +185,12 @@ export const SettingsSidebar = ({
     else editor?.changeSize(value);
   }
 
+  // VOCE 132, tranche 1 (incarico 209): l'editor entra nel tema unico.
+  // Stesso provider, stessa memoria (cookie + localStorage + account), lo
+  // STESSO componente della Dashboard — a parole, perché qui c'è posto per
+  // loro; la variante a icone resta alla barra.
+  const { scelta, imposta } = useTema();
+
   const onClose = () => {
     onChangeActiveTool("select");
   };
@@ -253,6 +267,30 @@ export const SettingsSidebar = ({
               </Toggle>
             ))}
           </div>
+        </CollapsibleSection>
+
+        <Separator />
+
+        {/* ── Giorno/Notte (voce 132, tranche 1 — incarico 209): l'editor
+            entra nel tema unico. Lo STESSO componente della Dashboard, a
+            parole (qui c'è posto per loro; la variante a icone resta alla
+            barra). ── */}
+        <CollapsibleSection
+          id="aspetto"
+          title={t("tema.aspetto")}
+          testid="editor-tema"
+          className="p-4"
+        >
+          <SelettoreTema
+            valore={scelta}
+            onCambia={imposta}
+            etichette={{
+              gruppo: t("tema.aspetto"),
+              giorno: t("tema.chiaro"),
+              notte: t("tema.scuro"),
+              sistema: t("tema.automatico"),
+            }}
+          />
         </CollapsibleSection>
 
         <Separator />
