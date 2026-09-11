@@ -31,6 +31,7 @@ type AnalyticsDetail = Partial<Record<Section, unknown>>;
 /** Stato vuoto condiviso: la sezione è aperta ma la risposta non è arrivata. */
 import { AdminPianoCell } from "./admin-piano-cell";
 import { usePiani } from "./use-piani";
+import type { RuoloAssegnabile } from "@/lib/server/admin-auth";
 
 const NoData = () => (
   <p className="text-[15px] text-adm-muted">Nessun dato.</p>
@@ -50,7 +51,7 @@ export const AdminUsersSection = ({
   canEditRoles: boolean;
   expandedUserId: string | null;
   setExpandedUserId: (update: (current: string | null) => string | null) => void;
-  changeRole: (userId: string, role: "user" | "admin") => unknown;
+  changeRole: (userId: string, role: RuoloAssegnabile) => unknown;
   setPreviewProject: (project: AdminProject) => void;
 }) => {
   // ── VOCE 66 (3/8, ritrovata il 6/8) ──
@@ -120,12 +121,17 @@ export const AdminUsersSection = ({
                             data-testid={`role-select-${u.id}`}
                             value={u.role}
                             onChange={(e) =>
-                              void changeRole(u.id, e.target.value as "user" | "admin")
+                              void changeRole(u.id, e.target.value as RuoloAssegnabile)
                             }
                             className="rounded-lg border px-2 py-1 text-[16px] outline-none focus:border-adm-accento-testo"
                           >
                             <option value="user">user</option>
                             <option value="admin">admin</option>
+                            {/* VOCE 163: la scala si allunga, etichette in
+                                italiano come le due che c'erano (il select del
+                                pannello non è i18n). */}
+                            <option value="moderatore">moderatore</option>
+                            <option value="revisore">revisore</option>
                           </select>
                         ) : (
                           <span className="text-[13px] text-adm-muted">{u.role}</span>
@@ -644,7 +650,7 @@ export const AdminAnalyticsSections = ({
   setExpandedProjectOwnerId: (
     update: (current: string | null) => string | null,
   ) => void;
-  changeRole: (userId: string, role: "user" | "admin") => unknown;
+  changeRole: (userId: string, role: RuoloAssegnabile) => unknown;
   setPreviewProject: (project: AdminProject) => void;
 }) => {
   if (section === "users") {

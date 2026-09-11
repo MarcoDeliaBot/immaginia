@@ -18,6 +18,10 @@
 //                               non può chiudere il proprio ricorso.
 //   GET  /:userId             — la storia completa, ricorsi compresi.
 //
+//   ⚠️ VOCE 163 (lettera 219): NESSUNA porta fa eccezione per sé stessi —
+//   il moderatore non si modera, e chi è moderato non chiude il proprio
+//   ricorso nemmeno da revisore (403 «non si modera sé stessi»).
+//
 // ── LE DIPENDENZE ARRIVANO DA FUORI (il rito della 125) ──
 // `creaRottaModerazioneRicorso` prende chi-sono-e-chi-può e il registro: le
 // prove chiamano le rotte VERI con dipendenze finte, senza database e senza
@@ -103,6 +107,12 @@ export const creaRottaModerazioneRicorso = (dip: DipendenzeRicorso) => {
           return c.json({ error: "servono il ruolo di moderatore" }, 403);
         }
         const userId = c.req.param("userId");
+        // VOCE 163 (lettera 219, residuo B): «non può moderare un contenuto
+        // proprio». Un account non applica la sanzione a sé stesso — né per
+        // errore di selezione, né per una firma fatta a mano altrui.
+        if (userId === io.id) {
+          return c.json({ error: "non si modera sé stessi" }, 403);
+        }
         const { azione, motivo, giorni } = c.req.valid("json");
         const esito = await dip.registra({
           userId,
@@ -132,6 +142,13 @@ export const creaRottaModerazioneRicorso = (dip: DipendenzeRicorso) => {
           return c.json({ error: "il ricorso lo chiude il revisore" }, 403);
         }
         const userId = c.req.param("userId");
+        // VOCE 163 (lettera 219, residuo B): chi è moderato non chiude il
+        // PROPrio ricorso, nemmeno da revisore — prima ancora del controllo
+        // sul firmatario, che resta per il caso «sanzionato e revisore
+        // coincidono senza auto-moderazione».
+        if (userId === io.id) {
+          return c.json({ error: "non si modera sé stessi" }, 403);
+        }
         const { esito, motivazione } = c.req.valid("json");
 
         // separazione dei ruoli VIVA: chi ha firmato l'ultima sanzione non
