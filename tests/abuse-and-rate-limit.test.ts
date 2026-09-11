@@ -165,11 +165,11 @@ describe("rate-limit store", () => {
 // ─────────────────────────────────────────────────────────────────────────────
 
 describe("rate limit publish (#272 · M1)", () => {
-  it("la politica «publish» esiste e il freno scatta al tetto", () => {
+  it("la politica «publish» esiste e il freno scatta al tetto", async () => {
     const utente = `utente-272-${process.pid}`;
     let concesse = 0;
     for (let giro = 0; giro < 40; giro += 1) {
-      const esito = consumeSocialMutation("publish", utente);
+      const esito = await consumeSocialMutation("publish", utente);
       if (!esito.allowed) {
         assert.ok(esito.retryAfter > 0, "il rifiuto dice quando riprovare");
         break;

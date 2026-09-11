@@ -747,7 +747,7 @@ describe("segnalazione: persiste, e' idempotente, e non parla con chi non e' ent
   test("il tetto delle segnalazioni e' quello sociale gia' in uso", async () => {
     const utente = "lettore-125-tetto";
     for (let giro = 0; giro < 500; giro += 1) {
-      if (!consumeSocialMutation("report", utente).allowed) break;
+      if (!(await consumeSocialMutation("report", utente)).allowed) break;
     }
     const { gateway } = finta([scheda({ id: "p1" })]);
     const risposta = await chiama(gateway, "/gallery/p1/report", {

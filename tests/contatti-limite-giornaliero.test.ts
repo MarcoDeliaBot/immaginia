@@ -48,7 +48,7 @@ const banco = (modifiche: Partial<DipendenzeInvio> = {}) => {
     giaAccettata: async () => false,
     rifiutataDiRecente: async () => false,
     duplicata: async () => false,
-    consumaLimite: () => {
+    consumaLimite: async () => {
       conteggi.limiteMemoria += 1;
       return { allowed: true, retryAfter: 0 };
     },
@@ -284,7 +284,7 @@ test("e lo stesso se risponde «guasto» invece di sollevare", async () => {
 // ── 4 · I DUE LIMITI SONO DUE, E NESSUNO SOSTITUISCE L'ALTRO ────────────────
 test("il freno alla raffica in memoria vale per sé, e ferma prima di scrivere", async () => {
   const { deps, conteggi } = banco({
-    consumaLimite: () => ({ allowed: false, retryAfter: 42 }),
+    consumaLimite: async () => ({ allowed: false, retryAfter: 42 }),
   });
   const esito = await invia(deps);
   assert.deepEqual(esito, {

@@ -283,7 +283,7 @@ export interface DipendenzeInvio {
     giorni: number,
   ): Promise<boolean>;
   /** Il freno alla raffica, per istanza: vede anche i tentativi rifiutati. */
-  consumaLimite(mittenteId: string): { allowed: boolean; retryAfter: number };
+  consumaLimite(mittenteId: string): Promise<{ allowed: boolean; retryAfter: number }>;
   /**
    * ⚠️ **CONTA E SCRIVE IN UN GESTO SOLO**, e questa è tutta la firma.
    *
@@ -351,7 +351,7 @@ export const creaRichiestaContatto = async (
   const messaggio = String(input.messaggio).trim();
   const motivo = String(input.motivo);
 
-  const limite = deps.consumaLimite(input.mittenteId);
+  const limite = await deps.consumaLimite(input.mittenteId);
   if (!limite.allowed) {
     return { ok: false, motivo: "limite-raggiunto", retryAfter: limite.retryAfter };
   }
@@ -480,8 +480,8 @@ export const dipendenzeReali = (
   giaAccettata: accettatoFra,
   rifiutataDiRecente,
   duplicata,
-  consumaLimite: (mittenteId) => {
-    const esito = consumeSocialMutation("contatto", mittenteId);
+  consumaLimite: async (mittenteId) => {
+    const esito = await consumeSocialMutation("contatto", mittenteId);
     return { allowed: esito.allowed, retryAfter: esito.retryAfter };
   },
   /**

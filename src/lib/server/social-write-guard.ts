@@ -5,7 +5,9 @@
 // ─────────────────────────────────────────────────────────────────────────────
 import type { Context, Next } from "hono";
 
-import { consumeRateLimit, getClientIp } from "@/lib/rate-limit";
+import { getClientIp } from "@/lib/rate-limit";
+import { consumeRateLimitCondiviso } from "@/lib/rate-limit-condiviso";
+import { getDbTx } from "@/db/drizzle-tx";
 
 /** L'id anonimo dal header, ripulito: lo stesso travaso che faceva inline
  *  la rotta /explore prima dell'estrazione. */
@@ -19,7 +21,10 @@ export const anonIdDa = (headers: Headers): string =>
 export const guardiaScritturaSocial = async (c: Context, next: Next) => {
   if (["POST", "PATCH", "DELETE"].includes(c.req.method)) {
     const ip = getClientIp(c.req.raw.headers);
-    const rate = consumeRateLimit(`social-write:${ip}`, 120, 15 * 60_000);
+    // VOCE 10, tranche 2 (lettera 228): il freno diventa CONDIVISO — stessa
+    // chiave, stessa finestra, stesso getDbTx delle 13 rotte della 152. Con
+    // RATE_LIMIT_STORE assente il comportamento è identico (memoria).
+    const rate = await consumeRateLimitCondiviso(`social-write:${ip}`, 120, 15 * 60_000, getDbTx);
     c.header("X-RateLimit-Remaining", String(rate.remaining));
     if (!rate.allowed) {
       c.header("Retry-After", String(rate.retryAfter));
