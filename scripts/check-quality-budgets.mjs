@@ -496,7 +496,11 @@ const lines = (relativePath) =>
 // **tipizzata** in `editor-decompose.ts`, non solo spostata. Il tetto scende
 // insieme al debito, come per le dimensioni dei file: un numero che si alza e
 // non torna mai giù smette di significare qualcosa.
-check("asserzioni TypeScript `as any`", count(/\bas any\b/g), 238);
+// 110 dalla tranche 3 della voce 42 (incarico 213): 29 cast tolti con tipi
+// veri nei sei file piu' carichi dell'editor (shape-sidebar, ai-sidebar,
+// properties-panel, page-strip, pptx-export; text-effects solo in parte).
+// Misurato 107: il tetto segue il numero raggiunto.
+check("asserzioni TypeScript `as any`", count(/\bas any\b/g), 110);
 check("soppressioni TypeScript `@ts-ignore`", count(/@ts-ignore/g), 0);
 // 46 dal 27/7 (−1). Il Cockpit aggiungeva una miniatura, cioè un `<img>` grezzo
 // in più: 48 su 47, e questo budget **ha bloccato la consegna**. Ha fatto bene.

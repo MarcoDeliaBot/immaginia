@@ -106,12 +106,12 @@ test("check-conteggi: estrae i tetti dal provvinciale, conta, e arrossisce sopra
     assert.equal(verde.status, 0, `exit ${verde.status}\n${verde.stdout}${verde.stderr}`);
     assert.ok(verde.stdout.includes("as any`: 1 /"), `il conteggio non si stampa:\n${verde.stdout}`);
 
-    // 239 `as any`: sopra il tetto del provvinciale (238) — arrossisce COL
+    // 239 `as any`: sopra il tetto del provvinciale (110, dalla tranche 3 della voce 42) — arrossisce COL
     // NOME del metro, senza build.
-    writeFileSync(join(dir, "src", "uno.ts"), Array.from({ length: 239 }, () => "const a = b as any;").join("\n"));
+    writeFileSync(join(dir, "src", "uno.ts"), Array.from({ length: 111 }, () => "const a = b as any;").join("\n"));
     const rosso = spawnSync(process.execPath, [conteggi], { encoding: "utf8", env: { ...process.env, CONTEGGI_ROOT: dir } });
     assert.equal(rosso.status, 1, `exit ${rosso.status}\n${rosso.stdout}${rosso.stderr}`);
-    assert.ok(rosso.stdout.includes("as any`: 239 / 238"), `il conteggio sopra tetto non si vede:\n${rosso.stdout}`);
+    assert.ok(rosso.stdout.includes("as any`: 111 / 110"), `il conteggio sopra tetto non si vede:\n${rosso.stdout}`);
     assert.ok(rosso.stderr.includes("asserzioni TypeScript"), `non nomina il metro in rosso:\n${rosso.stderr}`);
   } finally {
     rmSync(dir, { recursive: true, force: true });

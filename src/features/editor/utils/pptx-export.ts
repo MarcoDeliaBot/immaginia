@@ -92,11 +92,10 @@ export async function exportPagesToPptx(opts: {
     // Nel canvas di lavoro queste filigrane sono invisibili per mantenere il
     // master pulito; nel file esportato devono invece essere renderizzate.
     sc.getObjects().forEach((object) => {
-      const custom = object as any;
       if (
-        custom.isWatermark &&
-        custom.watermarkMode === "export" &&
-        custom.showInExport !== false
+        object.isWatermark &&
+        object.watermarkMode === "export" &&
+        object.showInExport !== false
       ) {
         object.set({ visible: true });
       }
@@ -105,9 +104,9 @@ export async function exportPagesToPptx(opts: {
     const texts = sc.getObjects().filter(isEditableText) as fabric.Textbox[];
     const hiddenFromExport = sc.getObjects().filter(
       (o) =>
-        (o as any).showInExport === false ||
-        (o as any).name === "note" ||
-        (o as any).name === "guide",
+        o.showInExport === false ||
+        o.name === "note" ||
+        o.name === "guide",
     );
     [...new Set<fabric.Object>([...texts, ...hiddenFromExport])].forEach((o) =>
       o.set({ visible: false }),
@@ -149,3 +148,4 @@ export async function exportPagesToPptx(opts: {
 
   await pptx.writeFile({ fileName: opts.fileName });
 }
+

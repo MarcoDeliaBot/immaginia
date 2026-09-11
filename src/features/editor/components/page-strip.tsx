@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react";
+import { onCanvasEvent } from "@/features/editor/utils/editor-object-helpers";
 import { toast } from "sonner";
 import {
   Copy,
@@ -130,17 +131,15 @@ export const PageStrip = ({ editor }: PageStripProps) => {
   useEffect(() => {
     if (!canvas) return;
     const bump = () => refresh();
-    (canvas as any).on("pages:changed", bump);
-    return () => {
-      (canvas as any).off("pages:changed", bump);
-    };
+    const togli = onCanvasEvent(canvas, "pages:changed", bump);
+    return () => togli();
   }, [canvas]);
 
   const pages = editor?.getPages() ?? [];
   const activeId = editor?.getActivePageId();
   const ws = editor?.getWorkspace() as fabric.Object | undefined;
-  const wsWidth = (ws as any)?.width || 900;
-  const wsHeight = (ws as any)?.height || 1200;
+  const wsWidth = ws?.width || 900;
+  const wsHeight = ws?.height || 1200;
 
   // Rigenera tutte le miniature quando cambia l'elenco pagine (aggiunta,
   // eliminazione, cambio pagina attiva…) — "eventualmente consistenti": chi
