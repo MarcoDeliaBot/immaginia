@@ -28,8 +28,22 @@ import { fileURLToPath, pathToFileURL } from "node:url";
 
 const QUI = dirname(fileURLToPath(import.meta.url));
 const RADICE = join(QUI, "..");
-const CONTENUTI = join(RADICE, "src", "app", "(marketing)", "roadmap", "contenuti.ts");
+const CONTENUTI_ROADMAP = join(RADICE, "src", "app", "(marketing)", "roadmap", "contenuti.ts");
+// VOCE 183 T2 (lettera 236): `--modulo` punta il generatore a un altro file
+// di contenuti con la stessa forma (default: la roadmap, com'era).
+const idxModulo = process.argv.indexOf("--modulo");
+const MODULO = idxModulo > 0 ? process.argv[idxModulo + 1] : null;
+const CONTENUTI = MODULO
+  ? join(RADICE, MODULO)
+  : CONTENUTI_ROADMAP;
 const CARTELLA_BOZZE = join(RADICE, "roadmap-bozze");
+
+const rimuoviModulo = (argv) => {
+  const i = argv.indexOf("--modulo");
+  if (i > 0) argv.splice(i, 2);
+  return argv;
+};
+rimuoviModulo(process.argv);
 
 const COMANDO = process.argv[2];
 const LOCALE = process.argv[3];
