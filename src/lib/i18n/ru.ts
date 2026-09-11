@@ -3024,6 +3024,8 @@ export const ru: Record<TranslationKey, string> = {
   "componenti.fileNonValido": "Этот файл не является библиотекой компонентов.",
   "componenti.pezzi": "Части",
   "componenti.guide": "Направляющие привязки",
+  "componenti.guideFoglio": "Показать направляющие на странице",
+  "componenti.guideFoglioTogli": "Убрать направляющие со страницы",
   "componenti.guideMargine": "Поля",
   "componenti.guideColonne": "Колонки",
   "componenti.aggancia": "Привязать выделение к направляющим",

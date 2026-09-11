@@ -3027,6 +3027,8 @@ export const fi: Record<TranslationKey, string> = {
   "componenti.fileNonValido": "Tämä tiedosto ei ole komponenttikirjasto.",
   "componenti.pezzi": "Osat",
   "componenti.guide": "Kiinnitysoppaat",
+  "componenti.guideFoglio": "Näytä ohjaimet sivulla",
+  "componenti.guideFoglioTogli": "Poista ohjaimet sivulta",
   "componenti.guideMargine": "Marginaalit",
   "componenti.guideColonne": "Palstat",
   "componenti.aggancia": "Kiinnitä valinta oppaisiin",

@@ -3027,6 +3027,8 @@ export const be: Record<TranslationKey, string> = {
   "componenti.fileNonValido": "Гэты файл не з'яўляецца бібліятэкай кампанентаў.",
   "componenti.pezzi": "Часткі",
   "componenti.guide": "Накіравальныя лініі",
+  "componenti.guideFoglio": "Паказаць накіроўныя на старонке",
+  "componenti.guideFoglioTogli": "Прыбраць накіроўныя са старонкі",
   "componenti.guideMargine": "Палі",
   "componenti.guideColonne": "Калонкі",
   "componenti.aggancia": "Прыцягніце вылучэнне да накіравальных",

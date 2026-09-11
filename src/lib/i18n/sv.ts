@@ -3027,6 +3027,8 @@ export const sv: Record<TranslationKey, string> = {
   "componenti.fileNonValido": "Den här filen är inte ett komponentbibliotek.",
   "componenti.pezzi": "Delar",
   "componenti.guide": "Fästlinjer",
+  "componenti.guideFoglio": "Visa stödlinjerna på sidan",
+  "componenti.guideFoglioTogli": "Ta bort stödlinjerna från sidan",
   "componenti.guideMargine": "Marginaler",
   "componenti.guideColonne": "Kolumner",
   "componenti.aggancia": "Fäst urvalet mot linjerna",

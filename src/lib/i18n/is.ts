@@ -3027,6 +3027,8 @@ export const is: Record<TranslationKey, string> = {
   "componenti.fileNonValido": "Þessi skrá er ekki hlutasafn.",
   "componenti.pezzi": "Hlutar",
   "componenti.guide": "Jöfnunarleiðbeinandi",
+  "componenti.guideFoglio": "Sýna leiðbeiningar á síðunni",
+  "componenti.guideFoglioTogli": "Fjarlægja leiðbeiningar af síðunni",
   "componenti.guideMargine": "Spássíur",
   "componenti.guideColonne": "Dálkar",
   "componenti.aggancia": "Gripa valið við leiðbeinandi",

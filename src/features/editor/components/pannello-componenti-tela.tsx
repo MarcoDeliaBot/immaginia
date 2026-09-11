@@ -27,12 +27,14 @@ import { useState } from "react";
 import { Component, Ruler } from "lucide-react";
 
 import type { Editor } from "@/features/editor/types";
+import { useRef } from "react";
 import {
   aggiornaComponente,
   agganciaOggetto,
   creaComponente,
   grigliaColonne,
   guideMargine,
+  guideStrutturali,
   istanzia,
   risolvi,
   type Componente,
@@ -189,8 +191,16 @@ export function PannelloComponentiTela({
     lettore.readAsText(file, "UTF-8");
   };
 
-  const guide = guideMargine({ larghezza: 1920, altezza: 1080 });
-  const colonne = grigliaColonne({ larghezza: 1920, altezza: 1080 }, 12);
+  // VOCE 155 (tranche 2, incarico 210): il formato è quello del FOGLIO VERO
+  // (getWorkspace), non il 1920×1080 fisso di prima.
+  const ws = editor?.getWorkspace();
+  const larghezzaFoglio = Math.round((ws?.getScaledWidth?.() as number) ?? 1920);
+  const altezzaFoglio = Math.round((ws?.getScaledHeight?.() as number) ?? 1080);
+  const guide = guideMargine({ larghezza: larghezzaFoglio, altezza: altezzaFoglio });
+  const colonne = grigliaColonne({ larghezza: larghezzaFoglio, altezza: altezzaFoglio }, 12);
+  // le guide STRUTTURALI: margini + colonne senza doppioni — sono quelle che
+  // il pulsante posa sul foglio e a cui la selezione si aggancia.
+  const strutturali = guideStrutturali({ larghezza: larghezzaFoglio, altezza: altezzaFoglio }, 12);
   const primaGuida = guide[0];
   const ultimaColonna = colonne[colonne.length - 1];
 
@@ -201,7 +211,7 @@ export function PannelloComponentiTela({
       return;
     }
     const parsed = JSON.parse(json) as { objects?: Record<string, unknown>[] };
-    const tutti = guide;
+    const tutti = strutturali;
     const oggetti = (parsed.objects ?? []).map((o) => {
       const agganciato = agganciaOggetto(
         {
@@ -223,7 +233,38 @@ export function PannelloComponentiTela({
           : {}),
       }),
     );
-    setMessaggio(`${t("componenti.aggancia")} · ${primaGuida?.posizione}/${ultimaColonna?.posizione ?? 0}`);
+    setMessaggio(`${t("componenti.aggancia")} · ${larghezzaFoglio}×${altezzaFoglio} · ${primaGuida?.posizione}/${ultimaColonna?.posizione ?? 0}`);
+  };
+
+  // ── VOCE 155 (tranche 2, incarico 210): le guide della 155 SCENDONO sul
+  // foglio come guide del motore (name "guide"): si vedono, attirano e non
+  // esportano. Le linee restano nel ref: il secondo clic toglie SOLO quelle,
+  // senza clearGuides (che taglierebbe anche le guide manuali). ──
+  const guideLineeRef = useRef<fabric.Line[]>([]);
+  const [guideSulFoglio, setGuideSulFoglio] = useState(false);
+  const guidaSulFoglio = () => {
+    if (!editor) return;
+    if (guideSulFoglio) {
+      if (guideLineeRef.current.length) {
+        editor.canvas.remove(...guideLineeRef.current);
+        editor.canvas.requestRenderAll();
+      }
+      guideLineeRef.current = [];
+      setGuideSulFoglio(false);
+      return;
+    }
+    const ws = editor.getWorkspace();
+    if (!ws) return;
+    const left = ws.left ?? 0;
+    const top = ws.top ?? 0;
+    for (const g of strutturali) {
+      const linea = editor.addGuide(
+        g.orientamento === "verticale" ? "v" : "h",
+        (g.orientamento === "verticale" ? left : top) + g.posizione,
+      );
+      if (linea) guideLineeRef.current.push(linea);
+    }
+    setGuideSulFoglio(true);
   };
 
   return (
@@ -342,9 +383,21 @@ export function PannelloComponentiTela({
       <div className="rounded-xl border p-3 text-xs text-muted-foreground">
         <p className="font-black text-foreground">{t("componenti.guide")}</p>
         <p>
-          {t("componenti.guideMargine")}: {primaGuida?.posizione} · {t("componenti.guideColonne")}:{" "}
-          {colonne.length / 2} × 2
+          {larghezzaFoglio}×{altezzaFoglio} · {t("componenti.guideMargine")}: {primaGuida?.posizione} ·{" "}
+          {t("componenti.guideColonne")}: {colonne.length / 2} × 2
         </p>
+        <Button
+          type="button"
+          size="sm"
+          variant="outline"
+          className="mt-2 rounded-xl"
+          data-testid="componenti-guide-foglio"
+          onClick={guidaSulFoglio}
+        >
+          {guideSulFoglio
+            ? t("componenti.guideFoglioTogli")
+            : t("componenti.guideFoglio")}
+        </Button>
         <Button
           type="button"
           size="sm"

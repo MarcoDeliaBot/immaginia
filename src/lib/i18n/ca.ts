@@ -3027,6 +3027,8 @@ export const ca: Record<TranslationKey, string> = {
   "componenti.fileNonValido": "Aquest fitxer no és una biblioteca de components.",
   "componenti.pezzi": "Peces",
   "componenti.guide": "Guies d'ancoratge",
+  "componenti.guideFoglio": "Mostra les guies a la pàgina",
+  "componenti.guideFoglioTogli": "Elimina les guies de la pàgina",
   "componenti.guideMargine": "Marges",
   "componenti.guideColonne": "Columnes",
   "componenti.aggancia": "Ancora la selecció a les guies",

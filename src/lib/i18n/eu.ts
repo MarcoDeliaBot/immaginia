@@ -3027,6 +3027,8 @@ export const eu: Record<TranslationKey, string> = {
   "componenti.fileNonValido": "Fitxategi hau ez da osagai-liburutegia.",
   "componenti.pezzi": "Piezak",
   "componenti.guide": "Erreferentzia-gidak",
+  "componenti.guideFoglio": "Erakutsi gidak orrialdean",
+  "componenti.guideFoglioTogli": "Kendu gidak orrialetik",
   "componenti.guideMargine": "Marjinak",
   "componenti.guideColonne": "Zutabeak",
   "componenti.aggancia": "Ainguratu hautapena gidetan",

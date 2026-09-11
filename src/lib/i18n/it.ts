@@ -3027,6 +3027,8 @@ export const it: Record<TranslationKey, string> = {
   "componenti.fileNonValido": "Questo file non è una libreria di componenti.",
   "componenti.pezzi": "Pezzi",
   "componenti.guide": "Guide d'aggancio",
+  "componenti.guideFoglio": "Mostra le guide sul foglio",
+  "componenti.guideFoglioTogli": "Togli le guide del foglio",
   "componenti.guideMargine": "Margini",
   "componenti.guideColonne": "Colonne",
   "componenti.aggancia": "Aggancia la selezione alle guide",

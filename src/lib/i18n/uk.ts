@@ -3027,6 +3027,8 @@ export const uk: Record<TranslationKey, string> = {
   "componenti.fileNonValido": "Цей файл не є бібліотекою компонентів.",
   "componenti.pezzi": "Частини",
   "componenti.guide": "Направляючі прив'язки",
+  "componenti.guideFoglio": "Показати напрямні на сторінці",
+  "componenti.guideFoglioTogli": "Прибрати напрямні зі сторінки",
   "componenti.guideMargine": "Поля",
   "componenti.guideColonne": "Колонки",
   "componenti.aggancia": "Прив'яжіть виділення до напрямляючих",

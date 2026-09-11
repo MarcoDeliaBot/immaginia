@@ -3027,6 +3027,8 @@ export const de: Record<TranslationKey, string> = {
   "componenti.fileNonValido": "Diese Datei ist keine Komponentenbibliothek.",
   "componenti.pezzi": "Teile",
   "componenti.guide": "Ausrichtungslinien",
+  "componenti.guideFoglio": "Hilfslinien auf der Seite zeigen",
+  "componenti.guideFoglioTogli": "Hilfslinien von der Seite entfernen",
   "componenti.guideMargine": "Ränder",
   "componenti.guideColonne": "Spalten",
   "componenti.aggancia": "Auswahl an den Linien ausrichten",

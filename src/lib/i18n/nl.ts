@@ -3027,6 +3027,8 @@ export const nl: Record<TranslationKey, string> = {
   "componenti.fileNonValido": "Dit bestand is geen componentenbibliotheek.",
   "componenti.pezzi": "Delen",
   "componenti.guide": "Uitlijnhulpen",
+  "componenti.guideFoglio": "Toon de hulplijnen op de pagina",
+  "componenti.guideFoglioTogli": "Verwijder de hulplijnen van de pagina",
   "componenti.guideMargine": "Marges",
   "componenti.guideColonne": "Kolommen",
   "componenti.aggancia": "Selectie aan de hulplijnen maken",

@@ -3027,6 +3027,8 @@ export const lt: Record<TranslationKey, string> = {
   "componenti.fileNonValido": "Šis failas nėra komponentų biblioteka.",
   "componenti.pezzi": "Dalys",
   "componenti.guide": "Lygiavimo kreiptuvės",
+  "componenti.guideFoglio": "Rodyti gaires puslapyje",
+  "componenti.guideFoglioTogli": "Pašalinti gaires iš puslapio",
   "componenti.guideMargine": "Maržos",
   "componenti.guideColonne": "Stulpeliai",
   "componenti.aggancia": "Pritraukti pasirinkimą prie kreiptuvų",

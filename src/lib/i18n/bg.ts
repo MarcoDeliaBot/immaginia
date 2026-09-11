@@ -3027,6 +3027,8 @@ export const bg: Record<TranslationKey, string> = {
   "componenti.fileNonValido": "Този файл не е библиотека от компоненти.",
   "componenti.pezzi": "Части",
   "componenti.guide": "Водачи за прихващане",
+  "componenti.guideFoglio": "Покажи водачите на страницата",
+  "componenti.guideFoglioTogli": "Премахни водачите от страницата",
   "componenti.guideMargine": "Полета",
   "componenti.guideColonne": "Колони",
   "componenti.aggancia": "Прихване избора към водачите",

@@ -3027,6 +3027,8 @@ export const hr: Record<TranslationKey, string> = {
   "componenti.fileNonValido": "Ova datoteka nije biblioteka komponenti.",
   "componenti.pezzi": "Dijelovi",
   "componenti.guide": "Vodila poravnanja",
+  "componenti.guideFoglio": "Prikaži vodilje na stranici",
+  "componenti.guideFoglioTogli": "Ukloni vodilje sa stranice",
   "componenti.guideMargine": "Margine",
   "componenti.guideColonne": "Stupci",
   "componenti.aggancia": "Zakvačiti odabir na vodila",

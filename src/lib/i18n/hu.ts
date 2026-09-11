@@ -3027,6 +3027,8 @@ export const hu: Record<TranslationKey, string> = {
   "componenti.fileNonValido": "Ez a fájl nem komponenskönyvtár.",
   "componenti.pezzi": "Darabok",
   "componenti.guide": "Illesztési útmutatók",
+  "componenti.guideFoglio": "Vezetővonalak megjelenítése a lapon",
+  "componenti.guideFoglioTogli": "Vezetővonalak eltávolítása a lapról",
   "componenti.guideMargine": "Margók",
   "componenti.guideColonne": "Oszlopok",
   "componenti.aggancia": "Kijelölés igazítása az útmutatókhoz",
