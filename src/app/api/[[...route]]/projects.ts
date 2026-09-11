@@ -11,7 +11,7 @@ import { projectVersions, projects, projectsInsertSchema } from "@/db/schema";
 import { consumeRateLimitCondiviso } from "@/lib/rate-limit-condiviso";
 import { getDbTx } from "@/db/drizzle-tx";
 import { logActivity } from "@/lib/activity";
-import { BUILTIN_TEMPLATES } from "@/features/editor/data/builtin-templates";
+import { sorgenteTemplate } from "@/lib/server/template-sorgente";
 import { puoUsareIlPro } from "@/lib/server/abbonamento";
 import { rowsOf } from "@/lib/server/sql-rows";
 import { createHash } from "node:crypto";
@@ -295,36 +295,25 @@ const app = new Hono()
       }
       if (!userId) return c.json({ error: "Unauthorized" }, 401);
       const { id } = c.req.valid("param");
-      // I predefiniti restano gratis: sono la libreria di partenza, e il
-      // controllo va sul RECORD, non sulla rotta intera.
-      const builtin = BUILTIN_TEMPLATES.find((t) => t.id === id);
-      if (builtin) return c.json({ data: { json: builtin.json } });
-      try {
-        const rows = await db
-          .select({ json: projects.json, isPro: projects.isPro })
-          .from(projects)
-          .where(
-            and(
-              eq(projects.id, id),
-              eq(projects.isTemplate, true),
-              isNull(projects.deletedAt),
-            ),
-          )
-          .limit(1);
-        if (!rows[0]) return c.json({ error: "not-found" }, 404);
-        // 402 e non 403: «ti manca l'abbonamento» è una cosa diversa da «non
-        // sei autorizzato», e il client deve poter aprire il paywall invece
-        // di mostrare un errore. Il corpo lo dice a parole, perché uno stato
-        // numerico da solo non ha mai spiegato niente a nessuno.
-        if (rows[0].isPro === true && !(await puoUsareIlPro(userId))) {
-          return c.json({ error: "pro-required", modello: id }, 402);
-        }
-        return c.json({ data: { json: rows[0].json } });
-      } catch {
-        // Neon irraggiungibile: errore pulito (mai 500 grezzo), il client
-        // mostra il suo stato d'errore e i built-in restano comunque usabili.
-        return c.json({ error: "unavailable" }, 503);
+      // ── VOCE 192, TRANCHE 2 (lettera 221): LA RIGA GOVERNA ANCHE L'APERTURA ──
+      // Gratis finché la riga non dice Pro: la riga governa (voce 192). Il
+      // lettore unico risponde «riga se c'è, file come ripiego»: un
+      // predefinito riservato dal pannello NON resta gratis per chi ne
+      // conosce l'id, uno tolto non si apre più, e uno modificato nell'editor
+      // si apre NELLA SUA versione (D1: il json della riga).
+      const sorgente = await sorgenteTemplate(id);
+      if (!sorgente || sorgente.esito === "tolto") {
+        return c.json({ error: "not-found" }, 404);
       }
+      // 402 e non 403: «ti manca l'abbonamento» è una cosa diversa da «non
+      // sei autorizzato», e il client deve poter aprire il paywall invece
+      // di mostrare un errore. Il corpo lo dice a parole, perché uno stato
+      // numerico da solo non ha mai spiegato niente a nessuno. ⚠️ Vale anche
+      // per i predefiniti: la riserva del pannello si applica a tutti.
+      if (sorgente.isPro === true && !(await puoUsareIlPro(userId))) {
+        return c.json({ error: "pro-required", modello: id }, 402);
+      }
+      return c.json({ data: { json: sorgente.json } });
     },
   )
   // ── APRI EDITOR DA UN TEMPLATE (LEVA 1 SEO, 22/7) ────────────────────
@@ -344,60 +333,46 @@ const app = new Hono()
       if (muro) return c.json(muro, 429);
       const { templateId } = c.req.valid("json");
 
-      let src: { name: string; json: string; width: number; height: number } | null = null;
-      const builtin = BUILTIN_TEMPLATES.find((t) => t.id === templateId);
-      if (builtin) {
-        src = {
-          name: builtin.name,
-          json: builtin.json,
-          width: builtin.width,
-          height: builtin.height,
-        };
-      } else {
-        const rows = await db
-          .select({
-            name: projects.name,
-            json: projects.json,
-            width: projects.width,
-            height: projects.height,
-            isPro: projects.isPro,
-          })
-          .from(projects)
-          .where(
-            and(
-              eq(projects.id, templateId),
-              eq(projects.isTemplate, true),
-              isNull(projects.deletedAt),
-            ),
-          )
-          .limit(1);
-        // ⚠️ LA SECONDA PORTA (2/8). Chiudere solo `GET /templates/:id` non
-        // sarebbe servito a niente: questa rotta non restituisce il disegno,
-        // lo COPIA in un progetto nuovo dell'utente — che poi lo apre come
-        // suo. Senza il controllo qui, un modello «riservato agli abbonati»
-        // si prendeva lo stesso, con un passaggio in più e nessun avviso.
-        // Una porta chiusa e una aperta sulla stessa stanza fanno una stanza
-        // aperta.
-        if (rows[0]?.isPro === true && !(await puoUsareIlPro(userId, auth.token?.email))) {
-          return c.json({ error: "pro-required", modello: templateId }, 402);
-        }
-        if (rows[0]) src = rows[0];
+      // ── VOCE 192, TRANCHE 2 (lettera 221): STESSA FONTE DELLA PRIMA PORTA ──
+      // Nome, json e dimensioni arrivano dal LETTORE UNICO (riga se c'è, file
+      // come ripiego): una modifica fatta nell'editor sulla riga si copia
+      // NELLA SUA versione, e un predefinito riservato non si prende dal file.
+      const sorgente = await sorgenteTemplate(templateId);
+      if (!sorgente || sorgente.esito === "tolto") {
+        return c.json({ error: "template-not-found" }, 404);
       }
-      if (!src) return c.json({ error: "template-not-found" }, 404);
+      // ⚠️ LA SECONDA PORTA (2/8). Chiudere solo `GET /templates/:id` non
+      // sarebbe servito a niente: questa rotta non restituisce il disegno,
+      // lo COPIA in un progetto nuovo dell'utente — che poi lo apre come
+      // suo. Senza il controllo qui, un modello «riservato agli abbonati»
+      // si prendeva lo stesso, con un passaggio in più e nessun avviso.
+      // Una porta chiusa e una aperta sulla stessa stanza fanno una stanza
+      // aperta.
+      if (sorgente.isPro === true && !(await puoUsareIlPro(userId, auth.token?.email))) {
+        return c.json({ error: "pro-required", modello: templateId }, 402);
+      }
+      const src = { name: sorgente.name, json: sorgente.json, width: sorgente.width, height: sorgente.height };
 
-      const inserted = await db
-        .insert(projects)
-        .values({
-          name: src.name,
-          userId,
-          json: src.json,
-          width: src.width,
-          height: src.height,
-          createdAt: new Date(),
-          updatedAt: new Date(),
-        })
-        .returning({ id: projects.id });
-      const id = inserted[0]?.id;
+      let id: string | undefined;
+      try {
+        const inserted = await db
+          .insert(projects)
+          .values({
+            name: src.name,
+            userId,
+            json: src.json,
+            width: src.width,
+            height: src.height,
+            createdAt: new Date(),
+            updatedAt: new Date(),
+          })
+          .returning({ id: projects.id });
+        id = inserted[0]?.id;
+      } catch {
+        // database giù: errore pulito — «si apre dal file, si copia quando il
+        // database torna» è meglio di un 500 grezzo senza nome.
+        return c.json({ error: "unavailable" }, 503);
+      }
       if (!id) return c.json({ error: "unavailable" }, 503);
       logActivity(userId, "template.use", templateId, src.name);
       await recordProductEvent({
