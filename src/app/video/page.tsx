@@ -65,6 +65,16 @@ import {
 
 import { useI18n, type TranslationKey } from "@/lib/i18n";
 import { Wordmark } from "@/components/brand/wordmark";
+
+// ── REEL AUTOMATICO (voce 4, incarico 339) ──
+import { clipReelDa, overlayReelDa, RAPPORTO_REEL } from "@/features/video/generatore-reel";
+import {
+  dipingiFondoReel,
+  miniaturaDa,
+  misureImmagine,
+  ReelDialog,
+} from "@/features/video/reel-dialog";
+import type { StoryboardReel } from "@/features/video/regole-ritmo";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { cn } from "@/lib/utils";
@@ -424,6 +434,8 @@ export default function VideoStudioPage() {
   // coordinata libera, un tempo proprio e uno stile proprio. Vedi
   // `features/video/types.ts` per il perche' del cambio di modello.
   const [overlays, setOverlays] = useState<TextOverlay[]>([]);
+  // VOCE 4 (incarico 339): il dialog del reel automatico
+  const [reelAperto, setReelAperto] = useState(false);
   const [selTextId, setSelTextId] = useState<string | null>(null);
   const [history, setHistory] = useState<HistoryState | null>(null);
   const [saveState, setSaveState] = useState<"idle" | "saved" | "error">("idle");
@@ -1257,6 +1269,87 @@ export default function VideoStudioPage() {
     commit([...overlaysRef.current, o]);
     setSelTextId(o.id);
     selTextRef.current = o.id;
+  };
+
+  // ── REEL AUTOMATICO (voce 4, incarico 339): dallo storyboard al montaggio.
+  // Il formato va sul verticale; i fondi delle scene di testo nascono già
+  // 9:16 e vengono dipinti QUI (chi li crea li possiede in IndexedDB); le foto
+  // passano con le misure vere, che il movimento del generatore legge per
+  // ritagliare col rapporto del fotogramma. Le clip e i testi entrano dai
+  // canali di casa (commitClip / commit): la cronologia li vede come un gesto.
+  const applicaReel = async (sb: StoryboardReel, foto: File[]) => {
+    setReelAperto(false);
+    setResId("vertical");
+    const rapporti: number[] = [];
+    const fotoScelte: { file: File; w: number; h: number }[] = [];
+    for (const scena of sb.scene) {
+      if (scena.fondo === null) {
+        const file = foto[scena.indice] ?? foto[foto.length - 1];
+        if (!file) return;
+        const misure2 = await misureImmagine(file);
+        rapporti.push(misure2.w / misure2.h);
+        fotoScelte.push({ file, w: misure2.w, h: misure2.h });
+      } else {
+        rapporti.push(RAPPORTO_REEL);
+      }
+    }
+    const reel = clipReelDa(sb, rapporti);
+    const nuove: Clip[] = [];
+    let iFoto = 0;
+    for (let i = 0; i < reel.length; i += 1) {
+      const rc = reel[i];
+      let file: File;
+      let sorgW: number;
+      let sorgH: number;
+      let thumb: string | null;
+      if (rc.fondo) {
+        const dipinto = await dipingiFondoReel(rc.fondo, `reel-scena-${i + 1}`);
+        file = dipinto.file;
+        sorgW = 1080;
+        sorgH = 1920;
+        thumb = dipinto.thumb;
+      } else {
+        const usata = fotoScelte[iFoto];
+        iFoto += 1;
+        if (!usata) continue;
+        file = usata.file;
+        sorgW = Math.round(usata.w);
+        sorgH = Math.round(usata.h);
+        thumb = await miniaturaDa(file);
+      }
+      const assetId = uid();
+      const url = URL.createObjectURL(file);
+      mediaVivi.current.set(assetId, { file, url, thumb });
+      nuove.push({
+        id: uid(),
+        kind: "image",
+        file,
+        url,
+        assetId,
+        sorgW,
+        sorgH,
+        mediaDur: 0,
+        start: 0,
+        end: 0,
+        imgDur: rc.durata,
+        thumb,
+        filter: "none",
+        muted: false,
+        fade: false,
+        caption: "",
+        captionPos: "bottom",
+        rotate: 0,
+        speed: 1,
+        transition: rc.transition,
+        keyframes: rc.keyframes,
+      });
+    }
+    if (!nuove.length) return;
+    commitClip([...clipsRef.current, ...nuove]);
+    const testi = overlayReelDa(sb).map((o) =>
+      newTextOverlay({ text: o.testo, start: o.start, end: o.end }),
+    );
+    commit([...overlaysRef.current, ...testi]);
   };
 
   const deleteText = (id: string) => {
@@ -2553,6 +2646,14 @@ export default function VideoStudioPage() {
       data-hydrated={hydrated ? "true" : "false"}
       className="min-h-[100dvh] overflow-x-clip bg-[#F6F4FF] dark:bg-background"
     >
+      {reelAperto && (
+        <ReelDialog
+          aperto={reelAperto}
+          onChiudi={() => setReelAperto(false)}
+          onApplica={(sb, foto) => void applicaReel(sb, foto)}
+        />
+      )}
+
       {/* header */}
       <div className="bg-card border-b">
         <div className="mx-auto flex h-16 max-w-6xl min-w-0 items-center justify-between gap-2 px-3 sm:px-4">
@@ -2562,6 +2663,15 @@ export default function VideoStudioPage() {
               {t("video.title")}
             </span>
           </div>
+          <button
+            type="button"
+            data-testid="reel-apri"
+            onClick={() => setReelAperto(true)}
+            className="flex h-9 shrink-0 items-center gap-1.5 rounded-xl bg-primary px-3 text-[13px] font-medium text-primary-foreground"
+          >
+            <Clapperboard className="size-4" />
+            <span>{t("video.reel.titolo")}</span>
+          </button>
           <Link
             href="/dashboard"
             className="flex h-11 shrink-0 items-center gap-1.5 rounded-xl px-2 text-[13px] text-muted-foreground hover:bg-card hover:text-marchio-testo sm:px-0 sm:text-[14px]"
