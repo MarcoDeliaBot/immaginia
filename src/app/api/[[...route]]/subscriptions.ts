@@ -6,6 +6,9 @@ import { verifyAuth } from "@hono/auth-js";
 import { zValidator } from "@hono/zod-validator";
 
 import { fasciaDaPriceIdIn, risolviPrezzoIn } from "@/features/prezzi/listino-prezzi";
+import { preavvisoDellaRiga } from "@/features/prezzi/preavviso";
+import { faseDovuta } from "@/features/prezzi/fase-dovuta";
+import { primaAttivazionePagata } from "@/lib/server/prima-attivazione";
 import { postiPromo } from "@/lib/server/promo";
 import { indirizzoApp } from "@/lib/indirizzo-app";
 import { messaggioRifiuto, venditaConsentitaA } from "@/lib/server/vendite-guardia";
@@ -128,10 +131,19 @@ const app = new Hono()
     // lezione di `canMoveTo` sulla Bacheca (25/7), scritta li' e valida qui.
     const stato = statoAbbonamento(subscription);
 
+    // ── VOCE 102 (lettera 222): IL PREAVVISO DELL'AUMENTO IN /CURRENT ──
+    // È calcolato dal 17/8 ma nessuna rotta lo restituiva. Il posto naturale
+    // è qui: la stessa risposta che dice «attivo» dice anche «da questa data
+    // costerà quello» — l'account può mostrarlo senza una richiesta sua.
+    const preavviso = subscription
+      ? preavvisoDellaRiga(process.env, subscription)
+      : null;
+
     return c.json({
       data: {
         ...subscription,
         ...permessiAbbonamento(stato),
+        preavviso,
       },
     });
   })
@@ -396,7 +408,43 @@ const app = new Hono()
     // il pagamento è avvenuto davvero — è la stessa scelta già fatta per il
     // premio referral, e c'è un cancello che la difende.
     const promo = piano === "pro" ? await postiPromo() : null;
-    const fase = promo?.attiva ? "primi500" : "primoAnno";
+
+    // ── RIUSARE IL CLIENTE STRIPE CHE ESISTE GIÀ ─────────────────────────────
+    // Passando solo `customer_email`, Stripe crea un cliente NUOVO a ogni
+    // sessione: al secondo acquisto nascono due clienti con la stessa email, e
+    // il portale — che apre quello salvato in tabella — potrebbe finire su
+    // quello sbagliato. Cioè «cambia piano» e «aggiorna la carta» lavorerebbero
+    // su un cliente diverso da quello che paga. (Letto QUI anche per la
+    // memoria della voce 100: il customerId sopravvive a un cambio email.)
+    const [esistente] = await db
+      .select({ customerId: subscriptions.customerId })
+      .from(subscriptions)
+      .where(eq(subscriptions.userId, auth.token.id));
+
+    // ── ⚠️ LA FASCIA LA DECIDE IL SERVER, CONTANDO I POSTI ───────────────────
+    // `postiPromo()` legge quanti dei 500 sono presi. È una **previsione**, non
+    // una prenotazione: fra qui e il pagamento l'utente può abbandonare il
+    // carrello, e assegnare il posto adesso vorrebbe dire bruciarlo per un
+    // carrello mai concluso. Il posto definitivo si assegna nel webhook, quando
+    // il pagamento è avvenuto davvero — è la stessa scelta già fatta per il
+    // premio referral, e c'è un cancello che la difende.
+    //
+    // ── VOCE 100 (lettera 222): IL PREZZO INIZIALE NON RIPARTE ──
+    // La fase esce da `faseDovuta`: con una prima attivazione pagata in
+    // memoria, i dodici mesi NON ricominciano — chi disdice e riattiva non
+    // riparte da 7,90 (né da 5,90). ⚠️ La memoria RILANCIA se il database tace:
+    // ripiegare su «persona nuova» regalerebbe il prezzo di lancio a chi l'ha
+    // già usato — e il checkout risponde 503, come per il consenso.
+    const prima = piano === "pro"
+      ? await primaAttivazionePagata(auth.token.id, esistente?.customerId ?? null)
+      : null;
+    const { fase: faseDecisa, giriRimasti } = faseDovuta({
+      postiRimasti: promo?.rimasti,
+      periodicita,
+      primaAttivazione: prima,
+      adesso: new Date(),
+    });
+    const fase = faseDecisa;
 
     const prezzo = risolviPrezzoIn(process.env, piano, periodicita, fase);
     // ⚠️ SI RIFIUTA, NON SI RIPIEGA. Se il prezzo di quella fascia non è
@@ -409,17 +457,6 @@ const app = new Hono()
         400,
       );
     }
-
-    // ── RIUSARE IL CLIENTE STRIPE CHE ESISTE GIÀ ─────────────────────────────
-    // Passando solo `customer_email`, Stripe crea un cliente NUOVO a ogni
-    // sessione: al secondo acquisto nascono due clienti con la stessa email, e
-    // il portale — che apre quello salvato in tabella — potrebbe finire su
-    // quello sbagliato. Cioè «cambia piano» e «aggiorna la carta» lavorerebbero
-    // su un cliente diverso da quello che paga.
-    const [esistente] = await db
-      .select({ customerId: subscriptions.customerId })
-      .from(subscriptions)
-      .where(eq(subscriptions.userId, auth.token.id));
 
     // Quello che deve sopravvivere al giro su Stripe e tornare indietro nel
     // webhook. ⚠️ La **fascia** è la parte che conta: due clienti possono pagare
@@ -468,6 +505,10 @@ const app = new Hono()
       // farebbe leggere al webhook una spesa che non esiste. E i metadata di
       // Stripe sono stringhe, sempre.
       ...(mesiPremio > 0 ? { mesiPremio: String(mesiPremio) } : {}),
+      // VOCE 100 (lettera 222): i giri che RESTANO del primo anno, per chi
+      // riattiva entro i dodici mesi. Solo se c'è: un «undefined» sui metadata
+      // farebbe leggere al webhook un numero che non esiste.
+      ...(giriRimasti !== undefined ? { giriRimasti: String(giriRimasti) } : {}),
       // La prenotazione della spesa (corsa 1): il webhook la conferma con l'id
       // dell'abbonamento, `checkout.session.expired` la libera.
       ...(premioPrenotazione ? { premioPrenotazione } : {}),
@@ -820,7 +861,14 @@ const app = new Hono()
         try {
           if (fasciaComprata) {
             const { programmaIlRincaro } = await import("@/lib/server/programma-prezzo");
-            const r = await programmaIlRincaro(subscription.id, fasciaComprata);
+            // VOCE 100 (lettera 222): i giri restanti scritti al checkout, se
+            // c'erano — chi riattiva non riparte dai dodici giri pieni.
+            const giri = Number(session.metadata?.giriRimasti ?? "");
+            const r = await programmaIlRincaro(
+              subscription.id,
+              fasciaComprata,
+              Number.isInteger(giri) && giri > 0 ? giri : undefined,
+            );
             if (r.esito === "fallito") {
               console.error("[prezzo] rincaro NON programmato", subscription.id, r.motivo);
             } else if (r.esito === "programmato") {

@@ -49,8 +49,10 @@ export type EsitoProgramma =
 export const programmaIlRincaro = async (
   subscriptionId: string,
   fascia: { piano: Piano; periodicita: Periodicita; fase: FasePro },
+  // VOCE 100 (lettera 222): i giri restanti, se il checkout li ha scritti.
+  giri?: number,
 ): Promise<EsitoProgramma> => {
-  const programma = programmaDopoIlPrimoAnno(process.env, fascia);
+  const programma = programmaDopoIlPrimoAnno(process.env, fascia, giri);
   if (!programma) return { esito: "non-serve" };
 
   try {

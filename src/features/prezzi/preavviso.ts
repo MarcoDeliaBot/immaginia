@@ -1,4 +1,5 @@
 import type { FasePro, Periodicita, Piano } from "./listino";
+import { fasciaDaPriceIdIn, type Ambiente } from "./listino-prezzi";
 
 // ─────────────────────────────────────────────────────────────────────────────
 // IL PREAVVISO DELL'AUMENTO — VOCE 102, 17/8
@@ -72,4 +73,30 @@ export const preavvisoAumento = (
     giorni,
     dovuto: giorni <= 30 && giorni >= 0,
   };
+};
+
+/**
+ * Il preavviso partendo dalla RIGA di abbonamento — cioè la domanda di
+ * `/subscriptions/current` (voce 102, lettera 222).
+ *
+ * ⚠️ Il file nasceva apposta separato da `listino-prezzi` (il commento in
+ * testa): il preavviso dipende dalla FASCIA, non da Stripe. Questo ponte
+ * però parte da una riga che contiene un `priceId`, e la fascia la legge
+ * `fasciaDaPriceIdIn` — lettura pura dall'ambiente, nessun contatto con
+ * Stripe. Due casi tornano `null` senza lanciare:
+ *   · riga assente o senza priceId/periodo: nulla da dire;
+ *   · priceId sconosciuto (le righe vecchie del prezzo unico, prima degli
+ *     otto): non è un aumento in arrivo — e dire «nessun aumento» a chi ha
+ *     una riga che non sappiamo leggere è il verso prudente, perché quei
+ *     prezzi non sono stati toccati.
+ */
+export const preavvisoDellaRiga = (
+  env: Ambiente,
+  riga: { priceId: string | null; currentPeriodEnd: Date | string | null },
+  adesso: Date = new Date(),
+): PreavvisoAumento | null => {
+  if (!riga?.priceId || !riga.currentPeriodEnd) return null;
+  const fascia = fasciaDaPriceIdIn(env, riga.priceId);
+  if (!fascia) return null;
+  return preavvisoAumento(fascia, new Date(riga.currentPeriodEnd), adesso);
 };

@@ -120,3 +120,26 @@ test("⚠️ controllo positivo: con l'ambiente giusto un programma esce davvero
   assert.ok(p, "nessun programma nemmeno nel caso che deve produrlo");
   assert.notEqual(p.fasi[0].priceId, p.fasi[1].priceId);
 });
+
+// ── VOCE 100 (lettera 222): i giri RESTANTI del primo anno ───────────────────
+// Chi disdice e riattiva a orologio partito non riparte dai dodici giri: la
+// fase dovuta conta i mesi già consumati, e il programma eredita il resto.
+
+test("voce 100: giri = 9 → la prima fase dura 9 giri, non dodici", () => {
+  const programma = programmaDopoIlPrimoAnno(
+    AMBIENTE,
+    fascia("pro", "mensile", "primoAnno"),
+    9,
+  );
+  assert.ok(programma);
+  assert.equal(programma.giriPrimaFase, 9);
+  assert.equal(programma.fasi[0]?.giri, 9);
+  assert.equal(programma.fasi[1]?.giri, undefined, "l'ultima fase non finisce");
+});
+
+test("voce 100: senza giri il default resta dodici e uno (mensile/annuale)", () => {
+  const mensile = programmaDopoIlPrimoAnno(AMBIENTE, fascia("pro", "mensile", "primoAnno"));
+  assert.equal(mensile?.giriPrimaFase, giriPerUnAnno("mensile"));
+  const annuale = programmaDopoIlPrimoAnno(AMBIENTE, fascia("pro", "annuale", "primoAnno"));
+  assert.equal(annuale?.giriPrimaFase, giriPerUnAnno("annuale"));
+});

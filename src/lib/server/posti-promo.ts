@@ -1,10 +1,11 @@
 import { sql } from "drizzle-orm";
+import type { SQL } from "drizzle-orm";
 
 import { db } from "@/db/drizzle";
 import { rowsOf } from "@/lib/server/sql-rows";
 
 // ─────────────────────────────────────────────────────────────────────────────
-// L'ASSEGNAZIONE DI UN POSTO FRA I PRIMI 500 (8/8, blocco 4)
+// L'ASSEGNAZIONE DI UN POSTO FRA I PRIMI 500 (8/8, blocco 4; cura della 222)
 //
 // Marco, nella correzione al mandato: «il posto va assegnato **in modo atomico**
 // alla prima attivazione pagata; il contatore non diminuisce mai; un posto per
@@ -32,10 +33,21 @@ import { rowsOf } from "@/lib/server/sql-rows";
 // sempre — e da 501 in poi il contatore dice zero e la vetrina passa al prezzo
 // pieno da sola.
 //
-// L'unico modo di azzerare lo sforamento sarebbe una prenotazione con scadenza
-// al checkout **più** l'assegnazione qui: due meccanismi invece di uno, per un
-// problema che si misura in unità. Se un giorno servirà, il posto dove metterlo
-// è questo file.
+// ── LA CURA DELLA 222: COME SI CONTA, E PERCHÉ ──
+// `ON CONFLICT DO NOTHING` su una colonna `serial` consuma il numero della
+// sequenza ANCHE quando il conflitto scatta: una riconsegna del webhook per lo
+// stesso utente lasciava un buco, e contare con `MAX("numero")` contava il buco
+// come posto preso. Ora:
+//   1. `assegnaPosto` legge il posto PRIMA dell'insert — una riconsegna non
+//      consuma nemmeno il numero di sequenza. Il CONFLITTO resta la serratura
+//      per la corsa vera (due pagamenti nello stesso istante): chi perde la
+//      corsa rilegge il numero del vincitore.
+//   2. `postiOccupati` conta le RIGHE (`COUNT(*)`): dopo il punto 1, righe e
+//      numeri coincidono di nuovo, e il buco non esiste più.
+// ⚠️ Il patto che tiene tutto insieme: le righe di `posto_promo` non si
+// CANCELLANO mai — una disdetta non tocca questa tabella. Con `COUNT(*)`,
+// cancellare l'ultima riga farebbe «rinascere» il posto; il divieto è reso
+// prova statica (nessun `DELETE FROM "posto_promo"` nel codice).
 // ─────────────────────────────────────────────────────────────────────────────
 
 /** L'esito di un tentativo di assegnazione. `null` = non si sa (database giù). */
@@ -44,6 +56,9 @@ export interface PostoAssegnato {
   /** `true` se il posto è stato assegnato adesso, `false` se ce l'aveva già. */
   nuovo: boolean;
 }
+
+/** L'esecuzione è iniettabile (idioma `segnaBetaStorica`): la prova PGlite gira la SQL vera. */
+export type ExecPosto = (q: SQL) => Promise<unknown>;
 
 /**
  * Assegna a questa persona il suo posto, se non ce l'ha già.
@@ -54,31 +69,42 @@ export interface PostoAssegnato {
  * sequenza la serializzazione è del database, che è l'unico posto dove può
  * stare.
  *
- * `ON CONFLICT ("userId") DO NOTHING` la rende **ripetibile**: il webhook può
- * essere consegnato più volte, e chiamarla due volte per la stessa persona non
- * deve consumare due posti. Quando il conflitto scatta la `RETURNING` non torna
- * niente, quindi il numero già assegnato si rilegge subito dopo.
+ * ⚠️ Il posto si LEGGE prima dell'insert: una riconsegna del webhook — che
+ * può arrivare più volte per lo stesso pagamento — non deve consumare nemmeno
+ * il numero di sequenza (con `serial`, un insert in conflitto lo consuma
+ * comunque, e il buco poi si vede nel contatore). L'`ON CONFLICT` resta la
+ * serratura per la corsa vera: se due processi passano entrambi la lettura,
+ * uno vince l'insert e l'altro rilegge il numero del vincitore.
  */
 export const assegnaPosto = async (
   userId: string,
   subscriptionId: string | null,
+  exec: ExecPosto = (q) => db.execute(q),
 ): Promise<PostoAssegnato | null> => {
   try {
-    const r = await db.execute(sql`
+    // 1. Ce l'ha già? Si rilegge il suo numero, senza toccare la sequenza.
+    const giaLetta = await exec(sql`
+      SELECT "numero" FROM "posto_promo" WHERE "userId" = ${userId} LIMIT 1
+    `);
+    const gia = rowsOf<{ numero: number | string }>(giaLetta)[0];
+    if (gia) return { numero: Number(gia.numero), nuovo: false };
+
+    // 2. La corsa vera si decide qui: una istruzione sola, conflitto = perduto.
+    const r = await exec(sql`
       INSERT INTO "posto_promo" ("userId", "subscriptionId")
       VALUES (${userId}, ${subscriptionId})
       ON CONFLICT ("userId") DO NOTHING
       RETURNING "numero"
     `);
-    const riga = rowsOf(r)[0];
+    const riga = rowsOf<{ numero: number | string }>(r)[0];
     if (riga) return { numero: Number(riga.numero), nuovo: true };
 
-    // Ce l'aveva già: si rilegge il suo numero invece di inventarlo.
-    const g = await db.execute(sql`
+    // 3. Un altro processo l'ha inserita nel frattempo: si rilegge il numero.
+    const rilassa = await exec(sql`
       SELECT "numero" FROM "posto_promo" WHERE "userId" = ${userId} LIMIT 1
     `);
-    const gia = rowsOf(g)[0];
-    return gia ? { numero: Number(gia.numero), nuovo: false } : null;
+    const persa = rowsOf<{ numero: number | string }>(rilassa)[0];
+    return persa ? { numero: Number(persa.numero), nuovo: false } : null;
   } catch {
     // ⚠️ Nel dubbio NON si inventa un posto. Chi chiama sta elaborando un
     // pagamento andato a buon fine: l'abbonamento va registrato comunque, e un
@@ -96,15 +122,17 @@ export const assegnaPosto = async (
  * posto della promozione del **Pro**, e così chi entra a prezzo pieno. La
  * promessa è «i primi 500 clienti Pro a 5,90», non «i primi 500 clienti».
  *
- * ⚠️ Si usa il **massimo** del numero, non il conteggio delle righe. Sono
- * uguali finché nessuno cancella niente — e nessuno deve cancellare niente —
- * ma se un giorno succedesse, il conteggio farebbe **risalire** il contatore e
- * permetterebbe a qualcuno di rientrare a 5,90 dopo essere uscito. Il massimo
- * di una sequenza non torna indietro nemmeno allora.
+ * ── PERCHÉ `COUNT(*)` E NON PIÙ `MAX("numero")` (cura della 222) ──
+ * Il vecchio commento diceva «il massimo di una sequenza non torna indietro»:
+ * falso. `MAX("numero")` è una lettura sulle RIGHE, non sulla sequenza — e con
+ * le riconsegne che consumavano il `nextval`, il massimo contava i BUCHI come
+ * posti presi: tre righe? No: due righe, un buco, e il contatore diceva tre.
+ * Dopo la cura di `assegnaPosto` (lettura prima dell'insert) i buchi non
+ * nascono più, e le righe SONO i posti. Il patto che regge il conteggio è
+ * sopra: nessuna riga si cancella mai, e il divieto è reso prova statica
+ * nella 222.
  */
-export const postiOccupati = async (): Promise<number> => {
-  const r = await db.execute(
-    sql`SELECT COALESCE(MAX("numero"), 0)::int AS "tot" FROM "posto_promo"`,
-  );
-  return Number(rowsOf(r)[0]?.tot ?? 0);
+export const postiOccupati = async (exec: ExecPosto = (q) => db.execute(q)): Promise<number> => {
+  const r = await exec(sql`SELECT COUNT(*)::int AS "tot" FROM "posto_promo"`);
+  return Number(rowsOf<{ tot: number | string }>(r)[0]?.tot ?? 0);
 };
