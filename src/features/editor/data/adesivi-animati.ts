@@ -130,3 +130,41 @@ export const ADESIVI_ANIMATI: AdesivoAnimato[] = [
     license: MIT_VIJAY_VERMA,
   },
 ];
+
+
+// ─────────────────────────────────────────────────────────────────────────────
+// MATRICE EXPORT (#140) — dice PRIMA quali uscite conservano il movimento.
+//
+// Video e GIF conservano il loop; SVG/PNG/PDF la congelano. Le pause con
+// «riduci movimento» attivo ricadono sul fallback statico (lo stesso SVG del
+// primo fotogramma), mai su un'animazione forzata.
+// (Voce 140, quarta tranche — incarico 208: la matrice esce dal file di prova
+// e diventa dato di casa, leggibile dal pannello Sticker.)
+// ─────────────────────────────────────────────────────────────────────────────
+
+export interface RigaMatriceExport {
+  video: boolean;
+  gif: boolean;
+  pdf: boolean;
+  staticFallback: boolean;
+}
+
+export const EXPORT_CON_MOVIMENTO = new Set(["video", "gif"]);
+
+/** Le uscite raster/documento dove l'adesivo esce FERMO (senza `gif`, che muove). */
+// il `psd` c'è nel pannello Scarica (scarica-fmt-psd) e viene coperto:
+// l'adesivo animato in PSD esce fermo, come negli altri raster/documenti.
+export const EXPORT_FERMI = ["png", "jpg", "webp", "svg", "pdf", "psd", "pptx"] as const;
+
+export function matriceExport(voci: AdesivoAnimato[]): Record<string, RigaMatriceExport> {
+  const out: Record<string, RigaMatriceExport> = {};
+  for (const a of voci) {
+    out[a.id] = {
+      video: true,
+      gif: true,
+      pdf: false,
+      staticFallback: a.preset.loop !== "nessuno",
+    };
+  }
+  return out;
+}

@@ -6,6 +6,9 @@ import { describe, it } from "node:test";
 import {
   ADESIVI_ANIMATI,
   adesiviConProvenienza,
+  EXPORT_CON_MOVIMENTO,
+  EXPORT_FERMI,
+  matriceExport,
   type AdesivoAnimato,
 } from "../src/features/editor/data/adesivi-animati";
 import {
@@ -196,27 +199,32 @@ describe("adesivi animati, terza tranche: velocità e movimento ridotto (#140)",
 // «riduci movimento» attivo ricadono sul fallback statico (lo stesso SVG del
 // primo fotogramma), mai su un'animazione forzata.
 // ─────────────────────────────────────────────────────────────────────────────
-export interface RigaMatriceExport {
-  video: boolean;
-  gif: boolean;
-  pdf: boolean;
-  staticFallback: boolean;
-}
+// (voce 140, incarico 208: la matrice export vive ora in src/features/editor/data/adesivi-animati.ts)
 
-export const EXPORT_CON_MOVIMENTO = new Set(["video", "gif"]);
+// ── INCARICO 208: LA COPERTURA DELLA MATRICE ── ogni uscita del pannello
+// Scarica (png, pngt, jpg, webp, svg, gif, pdf) è dichiarata o in movimento o
+// ferma: `pngt` conta come `png` (trasparente è comunque raster fermo).
+const scarica = readFileSync(
+  join("src/features/editor/components/pannello-scarica.tsx"),
+  "utf8",
+);
+const idExport = [...scarica.matchAll(/scarica-fmt-([a-z]+)/g)].map((m) => m[1]);
 
-export function matriceExport(voci: AdesivoAnimato[]): Record<string, RigaMatriceExport> {
-  const out: Record<string, RigaMatriceExport> = {};
-  for (const a of voci) {
-    out[a.id] = {
-      video: true,
-      gif: true,
-      pdf: false,
-      staticFallback: a.preset.loop !== "nessuno",
-    };
-  }
-  return out;
-}
+describe("matrice export — copertura del pannello Scarica (incarico 208)", () => {
+  it("movimento e fermi sono disgiunti", () => {
+    for (const v of EXPORT_FERMI) assert.ok(!EXPORT_CON_MOVIMENTO.has(v), v);
+  });
+
+  it("ogni uscita del pannello Scarica è coperta dalla matrice", () => {
+    const unici = new Set(idExport.map((id) => (id === "pngt" ? "png" : id)));
+    for (const id of unici) {
+      assert.ok(
+        EXPORT_CON_MOVIMENTO.has(id) || EXPORT_FERMI.includes(id as never),
+        `uscita non coperta: ${id}`,
+      );
+    }
+  });
+});
 
 // ─────────────────────────────────────────────────────────────────────────────
 // INCARICO 63 — LA PROVENIENZA SI VEDE, E CHI NON CE L'HA NON ENTRA.
