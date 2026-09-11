@@ -124,7 +124,7 @@ export const PropertiesPanel = ({
     if (
       editor &&
       (["rect", "polygon", "triangle", "polyline"].includes(selected.type ?? "") ||
-        (selected.type === "path" && !!straightPathPoints((selected as any).path ?? [])))
+        (selected.type === "path" && !!straightPathPoints((selected as fabric.Path).path ?? [])))
     ) {
       setShapeRound(editor.getShapeRound());
     }
@@ -257,7 +257,7 @@ export const PropertiesPanel = ({
     t,
   });
   const selectedText = () => {
-    const o = editor?.canvas.getActiveObject() as any;
+    const o = editor?.canvas.getActiveObject();
     return o && isText(o.type) ? (o.text as string) ?? "" : "";
   };
 
@@ -296,7 +296,7 @@ export const PropertiesPanel = ({
   };
 
   const onOcr = async () => {
-    const obj = editor?.canvas.getActiveObject() as any;
+    const obj = editor?.canvas.getActiveObject();
     if (!obj || obj.type !== "image" || ocrBusy) return;
     setOcrBusy(true);
     setOcrMsg(t("props.ocr.downloading"));
@@ -308,11 +308,14 @@ export const PropertiesPanel = ({
       setOcrMsg(t("props.ocr.reading"));
       // "Se la vedi, la legge": pixel presi dall'elemento GIÀ decodificato
       // nell'editor (niente rete, niente CORS). Fallback: URL originale.
+      const immagine = obj as fabric.Image;
       let src: string;
       try {
-        src = rasterizeElement(obj._originalElement || obj._element);
+        src = rasterizeElement(
+          (immagine._originalElement || immagine._element) as HTMLImageElement,
+        );
       } catch {
-        src = obj.getSrc();
+        src = immagine.getSrc();
       }
       const { data } = await worker.recognize(src);
       const text = (data?.text ?? "").trim();
@@ -338,7 +341,7 @@ export const PropertiesPanel = ({
   // Il pannello resta sottile: OCR, raster e conversione vivono nel modulo
   // pigro `slide-diapositiva-estrazione.ts`, che arriva al primo gesto.
   const onDiapositiva = async () => {
-    const obj = editor?.canvas.getActiveObject() as any;
+    const obj = editor?.canvas.getActiveObject();
     if (!obj || obj.type !== "image" || diapBusy) return;
     setDiapBusy(true);
     setDiapMsg("");
@@ -391,17 +394,17 @@ export const PropertiesPanel = ({
   };
 
   const onMagicLayers = async () => {
-    const obj = editor?.canvas.getActiveObject() as any;
+    const obj = editor?.canvas.getActiveObject();
     if (!obj || obj.type !== "image" || lmBusy) return;
 
     // funziona solo su immagini intere: se è ritagliata i pixel-sorgente
     // dell'OCR non corrisponderebbero più alle coordinate sul foglio
-    const el = obj._originalElement || obj._element;
+    const el = (obj as fabric.Image)._originalElement as HTMLImageElement | undefined;
     const naturalW = el?.naturalWidth ?? obj.width ?? 0;
     const naturalH = el?.naturalHeight ?? obj.height ?? 0;
     const cropped =
-      (obj.cropX ?? 0) !== 0 ||
-      (obj.cropY ?? 0) !== 0 ||
+      ((obj as fabric.Image).cropX ?? 0) !== 0 ||
+      ((obj as fabric.Image).cropY ?? 0) !== 0 ||
       Math.round(obj.width ?? 0) !== Math.round(naturalW) ||
       Math.round(obj.height ?? 0) !== Math.round(naturalH);
     if (cropped) {
@@ -413,7 +416,7 @@ export const PropertiesPanel = ({
     setLmMsg(t("props.magicLayers.searching"));
     try {
       // passa anche l'elemento GIÀ decodificato: zero rete, zero CORS
-      const result = await decomposeFlatImage(obj.getSrc(), setLmMsg, el);
+      const result = await decomposeFlatImage((obj as fabric.Image).getSrc(), setLmMsg, el);
       if (!result) {
         setLmMsg(t("props.magicLayers.empty"));
       } else {

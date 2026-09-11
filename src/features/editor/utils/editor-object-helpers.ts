@@ -198,6 +198,24 @@ export const fireCanvasEvent = (canvas: fabric.Canvas, name: string) => {
   (canvas.fire as (event: string) => void)(name);
 };
 
+/**
+ * VOCE 213 — l'ascolto degli eventi CUSTOM del canvas, tipizzato una volta
+ * sola: i nomi delle rotte del motore ("pages:changed", "gridguides:changed"…
+ * ) non stanno nei tipi di fabric, e un cast forzato di on per ogni
+ * componente era il punto dove il tipo non protegge.
+ * Ritorna la funzione per staccarsi (l'idioma dei useEffect di casa).
+ */
+export const onCanvasEvent = (
+  canvas: fabric.Canvas,
+  evento: string,
+  gestore: (e: Event) => void,
+): (() => void) => {
+  canvas.on(evento as never, gestore as never);
+  return () => {
+    canvas.off(evento as never, gestore as never);
+  };
+};
+
 // Il setup del controllo di rotazione va eseguito una volta al caricamento
 // del modulo (è idempotente): lo fa il modulo stesso, al suo import.
 setupRotationControl();

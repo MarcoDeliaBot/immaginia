@@ -94,6 +94,7 @@ import {
 } from "lucide-react";
 
 import { useEffect, useRef, useState } from "react";
+import type { ComponentType } from "react";
 import type { IconType } from "react-icons";
 
 import { ActiveTool, Editor } from "@/features/editor/types";
@@ -662,16 +663,16 @@ export const ShapeSidebar = ({
   };
 
   // Azioni base (riusate da home/consigliati/categorie/recenti)
-  const BASIC: Record<string, { icon: IconType; cls?: string; add: () => void }> = {
+  const BASIC: Record<string, { icon: ComponentType<{ className?: string }>; cls?: string; add: () => void }> = {
     circle: { icon: FaCircle, add: () => editor?.addCircle() },
     "soft-rect": { icon: FaSquare, add: () => editor?.addSoftRectangle() },
     rect: { icon: FaSquareFull, add: () => editor?.addRectangle() },
-    triangle: { icon: IoTriangle as any, add: () => editor?.addTriangle() },
-    "triangle-down": { icon: IoTriangle as any, cls: "rotate-180", add: () => editor?.addInverseTriangle() },
-    diamond: { icon: FaDiamond as any, add: () => editor?.addDiamond() },
+    triangle: { icon: IoTriangle, add: () => editor?.addTriangle() },
+    "triangle-down": { icon: IoTriangle, cls: "rotate-180", add: () => editor?.addInverseTriangle() },
+    diamond: { icon: FaDiamond, add: () => editor?.addDiamond() },
     star: { icon: FaStar, add: () => editor?.addStar() },
-    pentagon: { icon: Pentagon as any, add: () => editor?.addPentagon() },
-    hexagon: { icon: Hexagon as any, add: () => editor?.addHexagon() },
+    pentagon: { icon: Pentagon, add: () => editor?.addPentagon() },
+    hexagon: { icon: Hexagon, add: () => editor?.addHexagon() },
     arrow: { icon: FaArrowRight, add: () => editor?.addArrow() },
     line: { icon: FaMinus, add: () => editor?.addLine() },
     heart: { icon: FaHeart, add: () => editor?.addHeart() },
@@ -722,7 +723,7 @@ export const ShapeSidebar = ({
     rec("shape", id);
   };
   const addLine = (id: string) => {
-    editor?.addStyledLine(id as any);
+    editor?.addStyledLine(id);
     rec("line", id);
   };
   const addIconAt = (i: number) => {
@@ -998,7 +999,7 @@ export const ShapeSidebar = ({
       "aspect-square border rounded-xl p-2 hover:border-primary/60 hover:bg-primary/5 transition text-[#453F5C] shrink-0 w-[68px]";
     if (r.k === "basic" && BASIC[r.id]) {
       const B = BASIC[r.id];
-      const I = B.icon as any;
+      const I = B.icon;
       return (
         <button className={cls} onClick={() => addBasic(r.id)} aria-label={r.id}>
           <I className={cn("h-full w-full", B.cls)} />
@@ -1134,7 +1135,7 @@ export const ShapeSidebar = ({
               {(["circle", "soft-rect", "star", "arrow", "heart"] as const).map(
                 (id) => {
                   const B = BASIC[id];
-                  const I = B.icon as any;
+                  const I = B.icon;
                   return (
                     <button
                       key={id}
@@ -1284,7 +1285,7 @@ export const ShapeSidebar = ({
                 {/* forme base: tutte a riposo, solo quelle che combaciano in ricerca */}
                 {basicMatches.map((id) => {
                   const B = BASIC[id];
-                  const I = B.icon as any;
+                  const I = B.icon;
                   return (
                     <ShapeTool
                       key={id}
@@ -1324,7 +1325,7 @@ export const ShapeSidebar = ({
                       {c.id === "base" &&
                         Object.keys(BASIC).map((id) => {
                           const B = BASIC[id];
-                          const I = B.icon as any;
+                          const I = B.icon;
                           return (
                             <ShapeTool
                               key={id}

@@ -33,6 +33,8 @@ import {
 import { useWriteText } from "@/features/ai/api/use-write-text";
 import { useMagicDesign } from "@/features/ai/api/use-magic-design";
 import { useQuotaAi } from "@/app/(dashboard)/account/use-quota-ai";
+import { fireCanvasEvent } from "@/features/editor/utils/editor-object-helpers";
+import type { TranslationKey } from "@/lib/i18n/chiavi";
 import { useGenerateDeck } from "@/features/ai/api/use-generate-deck";
 import {
   buildMagicDesign,
@@ -264,12 +266,12 @@ export const AiSidebar = ({
         const texts = editor.canvas
           .getObjects()
           .filter(
-            (o: any) =>
+            (o): o is fabric.Textbox =>
               (o.type === "textbox" || o.type === "i-text" || o.type === "text") &&
               typeof o.text === "string" &&
               o.name !== "clip" &&
               !o.excludeFromExport,
-          ) as any[];
+          );
         let okCount = 0;
         let failed = false;
         for (const o of texts) {
@@ -289,7 +291,7 @@ export const AiSidebar = ({
           }
         }
         editor.canvas.requestRenderAll();
-        if (okCount) editor.canvas.fire("object:modified", {} as any);
+        if (okCount) fireCanvasEvent(editor.canvas, "object:modified");
         if (!texts.length) toast(t("ai.switch.noTexts"));
         else if (failed && !okCount) toast.error(t("ai.switch.translateFailed"));
         else if (failed) toast(t("ai.switch.partial", { n: okCount }));
@@ -316,7 +318,7 @@ export const AiSidebar = ({
     magic.mutate(
       { prompt: magicPrompt },
       {
-        onSuccess: (res) => applyMagic((res as any)?.data ?? null),
+        onSuccess: (res) => applyMagic("data" in res ? res.data : null),
         onError: () => applyMagic(null),
       },
     );
@@ -381,7 +383,7 @@ export const AiSidebar = ({
     deck.mutate(
       { prompt: deckPrompt },
       {
-        onSuccess: (res) => applyDeck((res as any)?.data ?? null),
+        onSuccess: (res) => applyDeck("data" in res ? res.data : null),
         onError: () => applyDeck(null),
       },
     );
@@ -483,14 +485,15 @@ export const AiSidebar = ({
         // che vede lo stato HTTP e il corpo grezzo. Se arriviamo qui, i dati
         // ci sono. Il controllo di prima costruiva un `new Error("")` senza
         // frase proprio quando il server aveva spiegato tutto.
-        const res = (await generate.mutateAsync({ prompt: imgPrompt })) as any;
+        const res = await generate.mutateAsync({ prompt: imgPrompt });
         // VOCE 216b: il server dice anche COME E' FINITA LA CONSERVAZIONE.
         // L'immagine c'e' e si vede, ma se il Pro non sta mantenendo «le
         // ritrovi qui anche domani» lo si dice QUI, nell'editor — non solo
         // su /genera-immagini.
-        tenutaUltima = (res?.tenutaErrore ?? null) as
-          | { stato: "spazio" | "errore"; motivo?: string }
-          | null;
+        // il campo arriva dal server ma non è nel tipo della mutation:
+        // cast strutturato dichiarato (la forma è quella di tenutaUltima)
+        tenutaUltima = (res as { tenutaErrore?: { stato: "spazio" | "errore"; motivo?: string } | null })
+          .tenutaErrore ?? null;
         return res.data as string;
       },
       inserisci: (src) => editor?.addImage(src) ?? Promise.resolve(false),
@@ -861,7 +864,7 @@ export const AiSidebar = ({
                   )}
                 >
                   <span className="block text-min font-medium">
-                    {t(("dash.preset." + p.k) as any)}
+                    {t(("dash.preset." + p.k) as TranslationKey)}
                   </span>
                   <span className="block text-[13px] text-muted-foreground">
                     {p.w}×{p.h}
