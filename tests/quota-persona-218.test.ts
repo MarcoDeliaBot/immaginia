@@ -134,3 +134,69 @@ test("il patto append-only: nessun UPDATE né DELETE su quota_persona nel sorgen
   assert.ok(!sorgente.includes("UPDATE"), "UPDATE nel sorgente del registro");
   assert.ok(!sorgente.includes("DELETE FROM"), "DELETE nel sorgente del registro");
 });
+
+// ── COMMIT 3: 0 È UN TETTO, GLI 11 LETTORI, LA STRUTTURA ─────────────────────
+
+test("statoQuota con override 0: esaurita a quota zero — il freno si vede", () => {
+  const s = statoQuota(5, "gratis", 0);
+  assert.equal(s.quota, 0);
+  assert.equal(s.esaurita, true);
+});
+
+test("statoQuota senza override: identico a oggi", () => {
+  const s = statoQuota(5, "gratis");
+  assert.equal(s.quota, 40);
+  assert.equal(s.esaurita, false);
+});
+
+const LEGGI_ROTTE = (rel: string): string =>
+  readFileSync(new URL(`../${rel}`, import.meta.url), "utf8");
+
+test("strutturale: nessuna rotta legge più effettivi[piano]?.aiMese direttamente", () => {
+  // grep -F, un termine per volta: la vecchia lettura deve essere sparita da
+  // src/app/api — se rimane in un posto solo, quella persona segue una legge
+  // diversa dalle altre.
+  const vecchio = "effettivi[piano]?.aiMese";
+  const vecchio2 = "effettivi[piano as Piano]?.aiMese";
+  const moduli = ["ai.ts", "genera-da-schizzo.ts", "ingrandisci.ts", "outpaint.ts", "ricostruisci.ts", "segmenta.ts", "vettoriale.ts", "livelli.ts", "voce.ts", "quota-ai.ts"];
+  for (const nome of moduli) {
+    const testo = LEGGI_ROTTE(`src/app/api/[[...route]]/${nome}`);
+    assert.ok(!testo.includes(vecchio), `${nome} legge ancora il piano da solo`);
+    assert.ok(!testo.includes(vecchio2), `${nome} legge ancora il piano da solo (cast)`);
+  }
+});
+
+test("strutturale: tettoAiDi sta negli 11 punti che contano il tetto", () => {
+  const moduli = [
+    "src/app/api/[[...route]]/ai.ts",
+    "src/app/api/[[...route]]/genera-da-schizzo.ts",
+    "src/app/api/[[...route]]/ingrandisci.ts",
+    "src/app/api/[[...route]]/outpaint.ts",
+    "src/app/api/[[...route]]/ricostruisci.ts",
+    "src/app/api/[[...route]]/segmenta.ts",
+    "src/app/api/[[...route]]/vettoriale.ts",
+    "src/app/api/[[...route]]/livelli.ts",
+    "src/app/api/[[...route]]/voce.ts",
+    "src/app/api/[[...route]]/quota-ai.ts",
+    "src/lib/server/tetto-ai.ts",
+  ];
+  let trovati = 0;
+  for (const nome of moduli) {
+    const ha = LEGGI_ROTTE(nome).includes("tettoAiDi");
+    assert.ok(ha, `${nome} non legge il tetto per persona`);
+    if (ha) trovati += 1;
+  }
+  assert.equal(trovati, 11);
+});
+
+test("CONTROLLO POSITIVO: la riga vecchia in segmenta.ts arrossisce la prova strutturale", () => {
+  // Rimetto la lettura vecchia (la mutazione della lettera) e giro su di lei
+  // lo STESSO rilevatore: se non la vedesse, la prova sopra varrebbe zero.
+  const vecchio = "effettivi[piano]?.aiMese";
+  const mutato = LEGGI_ROTTE("src/app/api/[[...route]]/segmenta.ts").replace(
+    "await tettoAiDi(userId, piano)",
+    `limiti?.${vecchio}`,
+  );
+  assert.notEqual(mutato, LEGGI_ROTTE("src/app/api/[[...route]]/segmenta.ts"), "la mutazione non ha toccato niente");
+  assert.ok(mutato.includes(vecchio), "il rilevatore non vedrebbe la riga vecchia");
+});

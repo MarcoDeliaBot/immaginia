@@ -116,9 +116,9 @@ export const createLivelliRoute = (dependencies: LivelliRouteDependencies = {}) 
       pianoPerLeQuote(userId),
       consumoDelMese(userId),
     ]);
-    const { leggiLimiti } = await import("@/lib/server/limiti-piani");
-    const limiti = await leggiLimiti().catch(() => null);
-    return { piano: piano as Piano, usate, override: limiti?.effettivi[piano as Piano]?.aiMese };
+    // VOCE 161 (lettera 218): il lettore unico, base #133 più le righe persona.
+    const { tettoAiDi } = await import("@/lib/server/quota-persona");
+    return { piano: piano as Piano, usate, override: await tettoAiDi(userId, piano as Piano) };
   });
   const segna = dependencies.segnaConsumo ?? (async (userId: string, operazione: OperazioneAi) => {
     try {

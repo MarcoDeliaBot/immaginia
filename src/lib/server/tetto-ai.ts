@@ -30,7 +30,6 @@ import {
 } from "@/features/ai/tetto";
 import { pianoPerLeQuote } from "@/lib/server/abbonamento";
 import { consumoDelMese, segnaConsumo } from "@/lib/server/consumo-ai";
-import { leggiLimiti } from "@/lib/server/limiti-piani";
 
 /**
  * Le dipendenze del cancello, iniettate. Le REALI leggono il database; le
@@ -40,14 +39,19 @@ import { leggiLimiti } from "@/lib/server/limiti-piani";
  */
 export interface DipendenzeTetto {
   pianoDi: (userId: string) => Promise<Piano>;
-  tettoDi: (piano: Piano) => Promise<number>;
+  /** VOCE 161 (lettera 218): il tetto è di UNA PERSONA — base #133 più le
+   * righe del registro quota_persona (regali del superuser, freno). */
+  tettoDi: (piano: Piano, userId: string) => Promise<number>;
   usateDi: (userId: string) => Promise<number>;
   segna: (userId: string, operazione: OperazioneAi) => Promise<void>;
 }
 
 const reali: DipendenzeTetto = {
   pianoDi: (userId) => pianoPerLeQuote(userId),
-  tettoDi: async (piano) => (await leggiLimiti()).effettivi[piano].aiMese,
+  tettoDi: async (piano, userId) => {
+    const { tettoAiDi } = await import("@/lib/server/quota-persona");
+    return tettoAiDi(userId, piano);
+  },
   usateDi: (userId) => consumoDelMese(userId),
   segna: (userId, operazione) => segnaConsumo(userId, operazione),
 };
@@ -66,7 +70,7 @@ export const statoTetto = async (
   decisione: MotoreAi;
 }> => {
   const piano = await deps.pianoDi(userId);
-  const [tetto, usate] = await Promise.all([deps.tettoDi(piano), deps.usateDi(userId)]);
+  const [tetto, usate] = await Promise.all([deps.tettoDi(piano, userId), deps.usateDi(userId)]);
   return { piano, usate, tetto, decisione: decidiTetto(usate, tetto) };
 };
 

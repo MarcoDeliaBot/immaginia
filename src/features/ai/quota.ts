@@ -89,8 +89,11 @@ export const statoQuota = (
 ): StatoQuota => {
   // 133: il limite effettivo può arrivare dal pannello (limiti-piani). Se
   // arriva ed è un intero positivo vale lui; altrimenti il listino, come ieri.
+  // VOCE 161 (lettera 218): 0 È un tetto — è la persona frenata
+  // dall'amministrazione (quota_persona). Prima uno 0 ricadeva sul listino e
+  // il freno sarebbe stato ignorato in silenzio.
   const quota =
-    typeof quotaOverride === "number" && Number.isInteger(quotaOverride) && quotaOverride > 0
+    typeof quotaOverride === "number" && Number.isInteger(quotaOverride) && quotaOverride >= 0
       ? quotaOverride
       : quotaMensile(piano);
   // Un contatore storto (negativo, con la virgola, assente) non deve produrre
