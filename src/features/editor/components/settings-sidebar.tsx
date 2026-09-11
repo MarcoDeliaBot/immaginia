@@ -37,6 +37,12 @@ import { CollapsibleSection } from "@/features/editor/components/collapsible-sec
 import { isSpellEnabled, setSpellEnabled } from "@/lib/spell-engine";
 import { SelettoreTema } from "@/components/tema/selettore-tema";
 import { useTema } from "@/components/tema/fornitore-tema";
+import { enDash } from "@/lib/i18n/en-dash";
+
+// Le chiavi del tema vivono nel pezzo della Dashboard (voce 32): ora che le
+// mostra anche il pannello Impostazioni, le registra — come fa l'header della
+// Dashboard stessa.
+registraDizionarioExtra(enDash);
 import { cn } from "@/lib/utils";
 import { useI18n, LANGUAGES } from "@/lib/i18n";
 import { Label } from "@/components/ui/label";
