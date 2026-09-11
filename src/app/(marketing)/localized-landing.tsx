@@ -183,6 +183,8 @@ export async function LocalizedLandingPage({
   // riscrittura proprio dove serviva. Messa dopo l'ultima trasformazione vale
   // sempre, qualunque cosa succeda prima.
   html = html.replaceAll('href="/roadmap"', `href="/${locale}/roadmap"`);
+  // VOCE 294 (lettera 229): la pagina dell'onestà segue il piede, stessa sorte
+  html = html.replaceAll('href="/onesta"', `href="/${locale}/onesta"`);
 
   // Foto campagna (VOCE 25 — primo pezzo per mercato): la scelta è PURA
   // (urlFotoCampagna) e il risultato arriva al CSS come variabile

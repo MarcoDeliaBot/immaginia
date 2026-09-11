@@ -71,6 +71,8 @@ const routes = [
   // (la prova e' italiana -> /percorso). Si dichiara il rimando e si audita
   // dove si ATERRA: stessa pagina, indirizzo della lingua.
   { path: "/roadmap", redirect: true },
+  // Voce 294 (lettera 229): l'onestà si audita come si annuncia — per lingua.
+  { path: "/onesta", redirect: true },
   "/modelli",
   // ⚠️ AGGIUNTA L'8/8, ED È UN BUCO CHE C'ERA DA SEMPRE. `/prezzi` è la pagina
   // su cui si decide di pagare — la più importante del sito dopo la home — e

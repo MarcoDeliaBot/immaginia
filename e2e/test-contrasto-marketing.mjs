@@ -91,6 +91,8 @@ const PAGINE = [
   // Voce 183 (19/8): /roadmap -> /percorso quando la lingua e' italiana.
   // Si dichiara il rimando e si misura dove si atterra.
   { percorso: "/roadmap", rimando: true },
+  // Voce 294 (lettera 229): la pagina dell'onestà, per lingua come la roadmap.
+  { percorso: "/onesta", rimando: true },
   "/beta",
   "/prova",
   "/collage",
