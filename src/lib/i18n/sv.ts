@@ -115,6 +115,8 @@ export const sv: Record<TranslationKey, string> = {
   "tema.automatico": "Automatiskt",
   "elements.recent": "Nyligen använda",
   "elements.suggested": "Föreslagna för dig",
+  "elements.seeAll": "Visa alla",
+  "elements.nuvole": "Moln",
   "elements.browse": "Bläddra bland kategorier",
   "elements.back": "Tillbaka",
   "elements.cat.stickers": "Klistermärken",

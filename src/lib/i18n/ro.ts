@@ -115,6 +115,8 @@ export const ro: Record<TranslationKey, string> = {
   "tema.automatico": "Automat",
   "elements.recent": "Utilizate recent",
   "elements.suggested": "Sugerate pentru tine",
+  "elements.seeAll": "Vezi tot",
+  "elements.nuvole": "Nori",
   "elements.browse": "Răsfoiește categoriile",
   "elements.back": "Înapoi",
   "elements.cat.stickers": "Autocolante",

@@ -1044,6 +1044,8 @@ export const ja: Record<TranslationKey, string> = {
   "tema.automatico": "自動",
   "elements.recent": "最近使ったもの",
   "elements.suggested": "あなたへのおすすめ",
+  "elements.seeAll": "すべて表示",
+  "elements.nuvole": "雲",
   "elements.browse": "カテゴリーを見る",
   "elements.back": "戻る",
   "elements.cat.stickers": "ステッカー",

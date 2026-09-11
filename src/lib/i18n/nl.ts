@@ -115,6 +115,8 @@ export const nl: Record<TranslationKey, string> = {
   "tema.automatico": "Automatisch",
   "elements.recent": "Recent gebruikt",
   "elements.suggested": "Voorgesteld voor jou",
+  "elements.seeAll": "Alles bekijken",
+  "elements.nuvole": "Wolken",
   "elements.browse": "Categorieën verkennen",
   "elements.back": "Terug",
   "elements.cat.stickers": "Stickers",

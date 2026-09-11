@@ -115,6 +115,8 @@ export const cs: Record<TranslationKey, string> = {
   "tema.automatico": "Automaticky",
   "elements.recent": "Naposledy použité",
   "elements.suggested": "Doporučené pro tebe",
+  "elements.seeAll": "Zobrazit vše",
+  "elements.nuvole": "Mraky",
   "elements.browse": "Procházet kategorie",
   "elements.back": "Zpět",
   "elements.cat.stickers": "Samolepky",

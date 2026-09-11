@@ -115,6 +115,8 @@ export const fi: Record<TranslationKey, string> = {
   "tema.automatico": "Automaattinen",
   "elements.recent": "Äskettäin käytetyt",
   "elements.suggested": "Ehdotukset sinulle",
+  "elements.seeAll": "Näytä kaikki",
+  "elements.nuvole": "Pilvet",
   "elements.browse": "Selaa kategorioita",
   "elements.back": "Takaisin",
   "elements.cat.stickers": "Tarrat",

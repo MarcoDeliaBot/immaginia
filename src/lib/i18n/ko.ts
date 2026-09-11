@@ -1044,6 +1044,8 @@ export const ko: Record<TranslationKey, string> = {
   "tema.automatico": "자동",
   "elements.recent": "최근 사용",
   "elements.suggested": "추천 항목",
+  "elements.seeAll": "모두 보기",
+  "elements.nuvole": "구름",
   "elements.browse": "카테고리 둘러보기",
   "elements.back": "뒤로",
   "elements.cat.stickers": "스티커",

@@ -115,6 +115,8 @@ export const no: Record<TranslationKey, string> = {
   "tema.automatico": "Automatisk",
   "elements.recent": "Nylig brukt",
   "elements.suggested": "Foreslått for deg",
+  "elements.seeAll": "Se alle",
+  "elements.nuvole": "Skyer",
   "elements.browse": "Bla gjennom kategorier",
   "elements.back": "Tilbake",
   "elements.cat.stickers": "Klistremerker",

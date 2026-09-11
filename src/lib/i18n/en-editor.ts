@@ -92,6 +92,8 @@ export const enEditor = {
   "shapes.cat.numbers": "Numbers",
   "elements.recent": "Recently used",
   "elements.suggested": "Suggested for you",
+  "elements.seeAll": "See all",
+  "elements.nuvole": "Clouds",
   "elements.browse": "Browse categories",
   "elements.back": "Back",
   "elements.cat.stickers": "Stickers",

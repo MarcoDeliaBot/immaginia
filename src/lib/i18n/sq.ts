@@ -112,6 +112,8 @@ export const sq: Record<TranslationKey, string> = {
   "tema.automatico": "Automatik",
   "elements.recent": "Të përdorura së fundmi",
   "elements.suggested": "Sugjeruar për ty",
+  "elements.seeAll": "Shiko të gjitha",
+  "elements.nuvole": "Retë",
   "elements.browse": "Shfleto kategoritë",
   "elements.back": "Prapa",
   "elements.cat.stickers": "Ngjitëse",

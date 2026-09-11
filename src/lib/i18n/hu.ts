@@ -115,6 +115,8 @@ export const hu: Record<TranslationKey, string> = {
   "tema.automatico": "Automatikus",
   "elements.recent": "Nemrég használt",
   "elements.suggested": "Neked ajánlott",
+  "elements.seeAll": "Összes megtekintése",
+  "elements.nuvole": "Felhők",
   "elements.browse": "Kategóriák böngészése",
   "elements.back": "Vissza",
   "elements.cat.stickers": "Matricák",

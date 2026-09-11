@@ -115,6 +115,8 @@ export const is: Record<TranslationKey, string> = {
   "tema.automatico": "Sjálfvirkt",
   "elements.recent": "Nýlega notað",
   "elements.suggested": "Lagt til fyrir þig",
+  "elements.seeAll": "Sjá allt",
+  "elements.nuvole": "Ský",
   "elements.browse": "Skoða flokka",
   "elements.back": "Til baka",
   "elements.cat.stickers": "Límmiðar",

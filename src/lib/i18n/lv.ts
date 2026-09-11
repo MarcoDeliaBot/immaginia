@@ -115,6 +115,8 @@ export const lv: Record<TranslationKey, string> = {
   "tema.automatico": "Automātiski",
   "elements.recent": "Nesen izmantotie",
   "elements.suggested": "Ieteikts tev",
+  "elements.seeAll": "Skatīt visu",
+  "elements.nuvole": "Mākoņi",
   "elements.browse": "Pārlūkot kategorijas",
   "elements.back": "Atpakaļ",
   "elements.cat.stickers": "Uzlīmes",

@@ -6,24 +6,37 @@ const sorgente = readFileSync(
   "src/features/editor/components/shape-sidebar.tsx",
   "utf8",
 );
+const dato = readFileSync(
+  "src/features/editor/data/ordine-elementi.ts",
+  "utf8",
+);
 
 describe("libreria creativa: il valore esistente non resta nascosto", () => {
   it("offre il collage dalla home Elementi e apre il pannello completo", () => {
-    const inizio = sorgente.indexOf('data-testid="cat-card-collage"');
-    const fine = sorgente.indexOf('data-testid="cat-card-qr"', inizio);
+    // Voce 299 (incarico 202): la home è a righe — la voce «collage» sta nel
+    // DATO (ordine-elementi.ts) e il gesto sta nella riga del pannello.
+    const inizio = dato.indexOf('id: "collage"');
+    const fine = dato.indexOf('id: "qr"', inizio);
     assert.ok(inizio > 0);
     assert.ok(fine > inizio);
 
-    const card = sorgente.slice(inizio, fine);
-    assert.ok(card.includes('onChangeActiveTool("frames")'));
-    assert.ok(card.includes('t("collage.title")'));
-    assert.ok(card.includes("LayoutGrid"));
+    const voce = dato.slice(inizio, fine);
+    assert.ok(voce.includes("cat-card-collage"));
+    assert.ok(voce.includes("collage.title"));
+    assert.ok(voce.includes('vediTutto: "frames"'));
+
+    // la riga del pannello apre lo strumento vero, con la vista giusta
+    assert.ok(sorgente.includes('voce.id === "collage"'));
+    assert.ok(sorgente.includes('__corniciVista = "collage"'));
+    assert.ok(sorgente.includes("LayoutGrid"));
   });
 
   it("dichiara la dimensione delle famiglie senza duplicare i cataloghi", () => {
+    // Voce 299: le righe non ripetono i numeri a mano — le anteprime della
+    // striscia cornici dichiarano la dimensione col catalogo, senza duplicarlo.
     assert.ok(sorgente.includes('count: "12k+"'));
     assert.ok(sorgente.includes("count: String(STICKERS.length)"));
-    assert.ok(sorgente.includes("{String(FRAME_CATALOG.length)}"));
+    assert.ok(sorgente.includes("FRAME_CATALOG.slice(0, 6)"));
     assert.ok(sorgente.includes('count: "9"'));
 
     // Le tre librerie restano differite: la nuova presentazione non deve

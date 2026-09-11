@@ -1044,6 +1044,8 @@ export const ar: Record<TranslationKey, string> = {
   "tema.automatico": "تلقائي",
   "elements.recent": "المستخدمة مؤخرًا",
   "elements.suggested": "مقترحة لك",
+  "elements.seeAll": "عرض الكل",
+  "elements.nuvole": "سحُب",
   "elements.browse": "تصفّح الفئات",
   "elements.back": "رجوع",
   "elements.cat.stickers": "الملصقات",

@@ -112,6 +112,8 @@ export const ru: Record<TranslationKey, string> = {
   "tema.automatico": "Автоматически",
   "elements.recent": "Недавно использованные",
   "elements.suggested": "Рекомендации для тебя",
+  "elements.seeAll": "Показать все",
+  "elements.nuvole": "Облака",
   "elements.browse": "Просмотр категорий",
   "elements.back": "Назад",
   "elements.cat.stickers": "Стикеры",

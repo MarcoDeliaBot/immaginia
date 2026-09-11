@@ -115,6 +115,8 @@ export const el: Record<TranslationKey, string> = {
   "tema.automatico": "Αυτόματο",
   "elements.recent": "Πρόσφατα χρησιμοποιημένα",
   "elements.suggested": "Προτεινόμενα για εσένα",
+  "elements.seeAll": "Προβολή όλων",
+  "elements.nuvole": "Σύννεφα",
   "elements.browse": "Περιήγηση κατηγοριών",
   "elements.back": "Πίσω",
   "elements.cat.stickers": "Αυτοκόλλητα",

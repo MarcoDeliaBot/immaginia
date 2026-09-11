@@ -115,6 +115,8 @@ export const es: Record<TranslationKey, string> = {
   "tema.automatico": "Automático",
   "elements.recent": "Usados recientemente",
   "elements.suggested": "Sugeridos para ti",
+  "elements.seeAll": "Ver todo",
+  "elements.nuvole": "Nubes",
   "elements.browse": "Explorar categorías",
   "elements.back": "Atrás",
   "elements.cat.stickers": "Pegatinas",

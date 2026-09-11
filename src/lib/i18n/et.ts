@@ -115,6 +115,8 @@ export const et: Record<TranslationKey, string> = {
   "tema.automatico": "Automaatne",
   "elements.recent": "Hiljuti kasutatud",
   "elements.suggested": "Sulle soovitatud",
+  "elements.seeAll": "Vaata kõiki",
+  "elements.nuvole": "Pilved",
   "elements.browse": "Sirvi kategooriaid",
   "elements.back": "Tagasi",
   "elements.cat.stickers": "Kleepsud",
