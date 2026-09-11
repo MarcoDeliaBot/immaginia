@@ -221,6 +221,15 @@ export const allowAdminSuper = async (c: AdminContext): Promise<boolean> => {
 export const RUOLI_MODERAZIONE = ["moderatore", "revisore"] as const;
 export type RuoloModerazione = (typeof RUOLI_MODERAZIONE)[number];
 
+// VOCE 163 (lettera 219): i ruoli che il SUPERUSER può mettere via API e
+// pannello. Fonte unica anche qui: il validatore di /admin/set-role e il
+// <select> del pannello leggono QUESTO, non due elenchi scritti a mano —
+// l'alternativa è la scala che si allunga in un posto e nell'altro no.
+// «superuser» NON c'è e non ci sarà: entra solo dal seed della migrate
+// (vedi il patto in testa a admin.ts), e nessuna tendina lo assegna.
+export const RUOLI_ASSEGNABILI = ["user", "admin", ...RUOLI_MODERAZIONE] as const;
+export type RuoloAssegnabile = (typeof RUOLI_ASSEGNABILI)[number];
+
 export const ruoloModeraContenuti = (ruolo: string | null): boolean =>
   ruolo === "moderatore" || ruolo === "revisore";
 

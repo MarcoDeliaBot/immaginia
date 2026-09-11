@@ -5,10 +5,11 @@
 //      richiesta Marco: "sono super user, fammi entrare da user").
 // Ruoli (colonna "role" su user, creata dalla migrate v3, FUORI dallo
 // schema drizzle — il login non deve mai dipendere da una colonna nuova):
-//   user (default) · admin (vede il pannello) · superuser (vede il
-//   pannello E cambia i ruoli). Il superuser si assegna SOLO dalla
-//   migrate (seed: SUPERUSER_EMAIL dall'ambiente) — mai via API: nessuno può
-//   degradare o impersonare il capo, nemmeno un altro admin.
+//   user (default) · admin (vede il pannello) · moderatore · revisore ·
+//   superuser (vede il pannello E cambia i ruoli). I quattro assegnabili
+//   vivono in RUOLI_ASSEGNABILI (admin-auth.ts); il superuser si assegna
+//   SOLO dalla migrate (seed: SUPERUSER_EMAIL dall'ambiente) — mai via API:
+//   nessuno può degradare o impersonare il capo, nemmeno un altro admin.
 // - GET  /migrate  → tabelle + colonne + seed superuser (idempotente)
 // - GET  /me       → ruolo dell'utente loggato (per il menu utente)
 // - GET  /stats | /feedback | /activity | /analytics → letture (allow)
@@ -97,6 +98,7 @@ import {
   getAdminAuth as authOf,
   getAdminRole as roleOf,
   hasAdminSetupKey as hasSetupKey,
+  RUOLI_ASSEGNABILI,
   type AdminVariables,
 } from "@/lib/server/admin-auth";
 import { miniaturaAccettabile, spiegaMiniatura } from "@/lib/miniatura";
@@ -521,7 +523,8 @@ const app = new Hono<{ Variables: AdminVariables }>()
       return c.json({ ok: true, action });
     },
   )
-  // ── CAMBIO RUOLO (19/7): user ↔ admin. Il superuser è INTOCCABILE via
+  // ── CAMBIO RUOLO (19/7): i quattro di RUOLI_ASSEGNABILI (voce 163: da
+  // «user ↔ admin» alla scala). Il superuser è INTOCCABILE via
   // API (né degradabile né assegnabile): vive solo nel seed della migrate.
   // Ticketing: coda, dettaglio, presa in carico e risposta.
   // ── NOTIFICA TICKET (richiesta Marco 24/7): quanti ticket aspettano una
@@ -721,7 +724,10 @@ const app = new Hono<{ Variables: AdminVariables }>()
       "json",
       z.object({
         userId: z.string().min(1).max(100),
-        role: z.enum(["user", "admin"]),
+        // VOCE 163 (lettera 219): i quattro ruoli assegnabili, dalla fonte
+        // unica in admin-auth.ts. «superuser» resta fuori: entra solo dal
+        // seed (sotto, il guard che lo rende intoccabile).
+        role: z.enum(RUOLI_ASSEGNABILI),
       }),
     ),
     async (c) => {
@@ -760,7 +766,7 @@ const app = new Hono<{ Variables: AdminVariables }>()
         name: z.string().trim().min(1).max(120),
         email: z.string().email().max(254),
         password: z.string().min(8).max(72),
-        role: z.enum(["user", "admin"]).optional(),
+        role: z.enum(RUOLI_ASSEGNABILI).optional(),
       }),
     ),
     async (c) => {

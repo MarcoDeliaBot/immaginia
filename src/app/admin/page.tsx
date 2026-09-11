@@ -88,7 +88,7 @@ const AdminPage = () => {
   const [previewProject, setPreviewProject] = useState<AdminProject | null>(null);
   const closeProjectPreview = useCallback(() => setPreviewProject(null), []);
   // ── CREA UTENTE (Marco 22/7) ──
-  const [nu, setNu] = useState<{ name: string; email: string; password: string; role: "user" | "admin" }>({
+  const [nu, setNu] = useState<{ name: string; email: string; password: string; role: RuoloAssegnabile }>({
     name: "",
     email: "",
     password: "",
@@ -218,7 +218,7 @@ const AdminPage = () => {
   const canEditRoles = Boolean(key) || myRole === "superuser";
 
   const changeRole = useCallback(
-    async (userId: string, role: "user" | "admin") => {
+    async (userId: string, role: RuoloAssegnabile) => {
       try {
         const r = await fetch("/api/admin/set-role", {
           method: "POST",
@@ -572,12 +572,15 @@ const AdminPage = () => {
                 />
                 <select
                   value={nu.role}
-                  onChange={(e) => setNu({ ...nu, role: e.target.value as "user" | "admin" })}
+                  onChange={(e) => setNu({ ...nu, role: e.target.value as RuoloAssegnabile })}
                   data-testid="nu-role"
                   className="rounded-xl border px-4 h-12 text-[16px] outline-none focus:border-adm-accento-testo"
                 >
                   <option value="user">Ruolo: utente</option>
                   <option value="admin">Ruolo: admin</option>
+                  {/* VOCE 163 (lettera 219): la scala nel pannello */}
+                  <option value="moderatore">Ruolo: moderatore</option>
+                  <option value="revisore">Ruolo: revisore</option>
                 </select>
               </div>
               <div className="mt-4 flex flex-wrap items-center gap-3">
@@ -652,5 +655,6 @@ const AdminPage = () => {
 };
 
 import { ModuloChiaveAdmin } from "./admin-modulo-chiave";
+import type { RuoloAssegnabile } from "@/lib/server/admin-auth";
 
 export default AdminPage;

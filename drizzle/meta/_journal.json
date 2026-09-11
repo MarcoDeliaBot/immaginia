@@ -62,7 +62,12 @@
       "idx": 8,
       "version": "7",
       "when": 1789023202096,
-      "tag": "0008_consumo_ai_giorno",
+      "tag": "0008_consumo_ai_giorno"
+    }, {
+      "idx": 9,
+      "version": "7",
+      "when": 1789023262096,
+      "tag": "0009_moderazione_propostoda",
       "breakpoints": true
     }
   ]
