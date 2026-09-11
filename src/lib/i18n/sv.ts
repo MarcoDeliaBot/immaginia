@@ -3222,5 +3222,9 @@ export const sv: Record<TranslationKey, string> = {
   "video.voce.quota": "Månatens AI-kvota är slut.",
   "video.voce.audioGrande": "Den genererade rösten överstiger den högsta storleken.",
   "video.voce.fallita": "Det gick inte att generera rösten — försök igen.",
-  "video.voce.voice": "Röst"
+  "video.voce.voice": "Röst",
+  "hero.sfondoTitolo": "Bakgrund med AI",
+  "hero.sfondoPrompt": "Beskriv scenen: bara bakgrunden, texterna är fortfarande dina",
+  "hero.sfondoGenera": "Skapa bakgrunden",
+  "hero.sfondoNiente": "Detta blad har ingen bakgrund att ersätta",
 };

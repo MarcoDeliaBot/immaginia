@@ -3229,5 +3229,9 @@ export const zh: Record<TranslationKey, string> = {
   "video.voce.quota": "本月 AI 配额已用完。",
   "video.voce.audioGrande": "生成的语音超过大小上限。",
   "video.voce.fallita": "语音生成失败——请重试。",
-  "video.voce.voice": "语音"
+  "video.voce.voice": "语音",
+  "hero.sfondoTitolo": "AI 生成背景",
+  "hero.sfondoPrompt": "描述场景：只要背景，文字仍归你",
+  "hero.sfondoGenera": "生成背景",
+  "hero.sfondoNiente": "此画布没有可替换的背景",
 };

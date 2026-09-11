@@ -3222,5 +3222,9 @@ export const ca: Record<TranslationKey, string> = {
   "video.voce.quota": "Has esgotat la quota d'IA del mes.",
   "video.voce.audioGrande": "La veu generada supera la mida màxima.",
   "video.voce.fallita": "No s'ha pogut generar la veu — torna-ho a provar.",
-  "video.voce.voice": "Veu"
+  "video.voce.voice": "Veu",
+  "hero.sfondoTitolo": "Fons amb IA",
+  "hero.sfondoPrompt": "Descriu l'escena: només el fons, els textos segueixen sent teus",
+  "hero.sfondoGenera": "Genera el fons",
+  "hero.sfondoNiente": "Aquest full no té fons per substituir",
 };

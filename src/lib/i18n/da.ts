@@ -3222,5 +3222,9 @@ export const da: Record<TranslationKey, string> = {
   "video.voce.quota": "Du har brugt månedens AI-kvota.",
   "video.voce.audioGrande": "Den genererede stemme overstiger den maksimale størrelse.",
   "video.voce.fallita": "Stemmegenerering mislykkedes — prøv igen.",
-  "video.voce.voice": "Stemme"
+  "video.voce.voice": "Stemme",
+  "hero.sfondoTitolo": "Baggrund med AI",
+  "hero.sfondoPrompt": "Beskriv scenen: kun baggrunden, teksterne forbliver dine",
+  "hero.sfondoGenera": "Generér baggrunden",
+  "hero.sfondoNiente": "Dette ark har ingen baggrund at erstatte",
 };

@@ -3222,5 +3222,9 @@ export const lt: Record<TranslationKey, string> = {
   "video.voce.quota": "Išnaudota mėnesio AI kvotą.",
   "video.voce.audioGrande": "Sukurtas balsas viršija maksimalų dydį.",
   "video.voce.fallita": "Balso kūrimas nepavyko — bandykite dar kartą.",
-  "video.voce.voice": "Balsas"
+  "video.voce.voice": "Balsas",
+  "hero.sfondoTitolo": "Fonas su dirbtiniu intelektu",
+  "hero.sfondoPrompt": "Aprašyk sceną: tik fonas, tekstai lieka tavo",
+  "hero.sfondoGenera": "Sukurti foną",
+  "hero.sfondoNiente": "Šis lapas neturi fono, kurį būtų galima pakeisti",
 };

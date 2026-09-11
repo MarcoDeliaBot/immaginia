@@ -3222,5 +3222,9 @@ export const it: Record<TranslationKey, string> = {
   "video.voce.quota": "Hai finito la quota AI del mese.",
   "video.voce.audioGrande": "La voce generata supera la dimensione massima.",
   "video.voce.fallita": "Voce non riuscita — riprova.",
-  "video.voce.voice": "Voce"
+  "video.voce.voice": "Voce",
+  "hero.sfondoTitolo": "Sfondo con l'AI",
+  "hero.sfondoPrompt": "Descrivi la scena: solo lo sfondo, le scritte restano tue",
+  "hero.sfondoGenera": "Genera lo sfondo",
+  "hero.sfondoNiente": "Questo foglio non ha un fondo da sostituire",
 };

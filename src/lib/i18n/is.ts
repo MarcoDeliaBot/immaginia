@@ -3222,5 +3222,9 @@ export const is: Record<TranslationKey, string> = {
   "video.voce.quota": "Mánaðarlegur AI-kvóti er uppiskuppinn.",
   "video.voce.audioGrande": "Mynduð rödd fer yfir hámarksstærð.",
   "video.voce.fallita": "Gerð röddar mistókst — reyndu aftur.",
-  "video.voce.voice": "Rödd"
+  "video.voce.voice": "Rödd",
+  "hero.sfondoTitolo": "Bakgrunnur með gervigreind",
+  "hero.sfondoPrompt": "Lýstu sviðinu: aðeins bakgrunnurinn, textarnir eru þínir",
+  "hero.sfondoGenera": "Búðu til bakgrunninn",
+  "hero.sfondoNiente": "Þetta blað hefur engan bakgrunn til að skipta út",
 };

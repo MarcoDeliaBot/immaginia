@@ -3222,5 +3222,9 @@ export const uk: Record<TranslationKey, string> = {
   "video.voce.quota": "Вичерпано місячну квоту ШІ.",
   "video.voce.audioGrande": "Створений голос перевищує максимальний розмір.",
   "video.voce.fallita": "Не вдалося створити голос — спробуйте ще раз.",
-  "video.voce.voice": "Голос"
+  "video.voce.voice": "Голос",
+  "hero.sfondoTitolo": "Фон зі штучним інтелектом",
+  "hero.sfondoPrompt": "Опиши сцену: лише фон, написи залишаться твоїми",
+  "hero.sfondoGenera": "Створити фон",
+  "hero.sfondoNiente": "Цей аркуш не має фону для заміни",
 };

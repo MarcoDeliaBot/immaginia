@@ -3219,5 +3219,9 @@ export const fr: Record<TranslationKey, string> = {
   "video.voce.quota": "Vous avez épuisé le quota IA du mois.",
   "video.voce.audioGrande": "La voix générée dépasse la taille maximale.",
   "video.voce.fallita": "Échec de la génération de la voix — réessayez.",
-  "video.voce.voice": "Voix"
+  "video.voce.voice": "Voix",
+  "hero.sfondoTitolo": "Arrière-plan par IA",
+  "hero.sfondoPrompt": "Décris la scène : seulement l'arrière-plan, les textes restent tiens",
+  "hero.sfondoGenera": "Génère l'arrière-plan",
+  "hero.sfondoNiente": "Cette page n'a pas d'arrière-plan à remplacer",
 };

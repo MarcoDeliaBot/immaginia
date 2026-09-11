@@ -3222,5 +3222,9 @@ export const pl: Record<TranslationKey, string> = {
   "video.voce.quota": "Wyczerpałeś miesięczny limit AI.",
   "video.voce.audioGrande": "Wygenerowany głos przekracza maksymalny rozmiar.",
   "video.voce.fallita": "Nie udało się wygenerować głosu — spróbuj ponownie.",
-  "video.voce.voice": "Głos"
+  "video.voce.voice": "Głos",
+  "hero.sfondoTitolo": "Tło ze sztuczną inteligencją",
+  "hero.sfondoPrompt": "Opisz scenę: tylko tło, teksty pozostają twoje",
+  "hero.sfondoGenera": "Wygeneruj tło",
+  "hero.sfondoNiente": "Ta kartka nie ma tła do zastąpienia",
 };

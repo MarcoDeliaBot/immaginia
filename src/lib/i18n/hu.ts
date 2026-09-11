@@ -3222,5 +3222,9 @@ export const hu: Record<TranslationKey, string> = {
   "video.voce.quota": "A havi AI-keret elfogyott.",
   "video.voce.audioGrande": "A generált hang meghaladja a maximális méretet.",
   "video.voce.fallita": "A hang generálása sikertelen — próbáld újra.",
-  "video.voce.voice": "Hang"
+  "video.voce.voice": "Hang",
+  "hero.sfondoTitolo": "Háttér mesterséges intelligenciával",
+  "hero.sfondoPrompt": "Írd le a jelenetet: csak a háttér, a szövegek a tiek maradnak",
+  "hero.sfondoGenera": "Háttér generálása",
+  "hero.sfondoNiente": "Ennek a lapnak nincs cserélhető háttere",
 };

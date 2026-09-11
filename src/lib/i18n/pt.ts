@@ -3222,5 +3222,9 @@ export const pt: Record<TranslationKey, string> = {
   "video.voce.quota": "Esgotaste a quota de IA do mês.",
   "video.voce.audioGrande": "A voz gerada excede o tamanho máximo.",
   "video.voce.fallita": "Falha ao gerar a voz — tenta de novo.",
-  "video.voce.voice": "Voz"
+  "video.voce.voice": "Voz",
+  "hero.sfondoTitolo": "Fundo com IA",
+  "hero.sfondoPrompt": "Descreve a cena: só o fundo, os textos continuam teus",
+  "hero.sfondoGenera": "Gera o fundo",
+  "hero.sfondoNiente": "Esta folha não tem fundo para substituir",
 };

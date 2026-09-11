@@ -3229,5 +3229,9 @@ export const ko: Record<TranslationKey, string> = {
   "video.voce.quota": "이번 달 AI 할당량을 모두 사용했습니다.",
   "video.voce.audioGrande": "생성된 음성이 최대 크기를 초과합니다.",
   "video.voce.fallita": "음성 생성에 실패했습니다. 다시 시도해 주세요.",
-  "video.voce.voice": "음성"
+  "video.voce.voice": "음성",
+  "hero.sfondoTitolo": "AI로 배경 만들기",
+  "hero.sfondoPrompt": "장면을 설명하세요. 배경만, 글자는 그대로 당신의 것입니다",
+  "hero.sfondoGenera": "배경 생성",
+  "hero.sfondoNiente": "이 시트에는 교체할 배경이 없습니다",
 };

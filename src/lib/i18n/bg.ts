@@ -3222,5 +3222,9 @@ export const bg: Record<TranslationKey, string> = {
   "video.voce.quota": "Изчерпа квотата за ИИ за месеца.",
   "video.voce.audioGrande": "Генерираният глас надхвърля максималния размер.",
   "video.voce.fallita": "Не успя да се генерира глас — опитайте отново.",
-  "video.voce.voice": "Глас"
+  "video.voce.voice": "Глас",
+  "hero.sfondoTitolo": "Фон с изкуствен интелект",
+  "hero.sfondoPrompt": "Опиши сцената: само фонът, текстовете остават твои",
+  "hero.sfondoGenera": "Генерирай фона",
+  "hero.sfondoNiente": "Този лист няма фон за замяна",
 };

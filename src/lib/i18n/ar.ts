@@ -3229,5 +3229,9 @@ export const ar: Record<TranslationKey, string> = {
   "video.voce.quota": "لقد استهلكت حصة الذكاء الاصطناعي لهذا الشهر.",
   "video.voce.audioGrande": "الصوت المولد يتجاوز الحد الأقصى للحجم.",
   "video.voce.fallita": "فشل توليد الصوت — حاول مجددًا.",
-  "video.voce.voice": "الصوت"
+  "video.voce.voice": "الصوت",
+  "hero.sfondoTitolo": "الخلفية بالذكاء الاصطناعي",
+  "hero.sfondoPrompt": "اوصف المشهد: الخلفية فقط، والكتابات تبقى لك",
+  "hero.sfondoGenera": "أنشئ الخلفية",
+  "hero.sfondoNiente": "هذه الورقة لا تحتوي خلفية لاستبدالها",
 };

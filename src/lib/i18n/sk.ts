@@ -3222,5 +3222,9 @@ export const sk: Record<TranslationKey, string> = {
   "video.voce.quota": "Vyčerpal si mesačnú kvótu AI.",
   "video.voce.audioGrande": "Vygenerovaný hlas prekračuje maximálnu veľkosť.",
   "video.voce.fallita": "Generovanie hlasu sa nepodarilo — skús to znova.",
-  "video.voce.voice": "Hlas"
+  "video.voce.voice": "Hlas",
+  "hero.sfondoTitolo": "Pozadie s umelou inteligenciou",
+  "hero.sfondoPrompt": "Opíš scénu: len pozadie, texty zostávajú tvoje",
+  "hero.sfondoGenera": "Vytvoriť pozadie",
+  "hero.sfondoNiente": "Tento list nemá pozadie na nahradenie",
 };

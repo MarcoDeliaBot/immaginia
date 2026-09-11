@@ -3222,5 +3222,9 @@ export const de: Record<TranslationKey, string> = {
   "video.voce.quota": "Dein KI-Kontingent des Monats ist aufgebraucht.",
   "video.voce.audioGrande": "Die generierte Stimme übersteigt die maximale Größe.",
   "video.voce.fallita": "Stimmengenerierung fehlgeschlagen — nochmal versuchen.",
-  "video.voce.voice": "Stimme"
+  "video.voce.voice": "Stimme",
+  "hero.sfondoTitolo": "Hintergrund mit KI",
+  "hero.sfondoPrompt": "Beschreibe die Szene: nur der Hintergrund, die Texte bleiben deine",
+  "hero.sfondoGenera": "Hintergrund erzeugen",
+  "hero.sfondoNiente": "Dieses Blatt hat keinen Hintergrund zum Ersetzen",
 };

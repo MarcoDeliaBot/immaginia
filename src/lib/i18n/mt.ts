@@ -3222,5 +3222,9 @@ export const mt: Record<TranslationKey, string> = {
   "video.voce.quota": "Islaħ it-taqsima AI tax-xahar.",
   "video.voce.audioGrande": "Il-vuċi maġġuri minn daqs Massimu.",
   "video.voce.fallita": "Ma rnexxiex jiġi ġġenerat — erġa' ipprova.",
-  "video.voce.voice": "Vuċi"
+  "video.voce.voice": "Vuċi",
+  "hero.sfondoTitolo": "Is-sfond bl-intelliġenza artifiċjali",
+  "hero.sfondoPrompt": "Iddeskrvi x-xena: biss is-sfond, it-testi jibqgħu tiegħek",
+  "hero.sfondoGenera": "Iġġenera s-sfond",
+  "hero.sfondoNiente": "Dan il-weraq m'għandux sfond biex jibdel",
 };

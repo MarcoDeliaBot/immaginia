@@ -18,7 +18,7 @@
 // ─────────────────────────────────────────────────────────────────────────────
 
 import { useMemo, useState } from "react";
-import { Crop, Download, Eye, ScanEye } from "lucide-react";
+import { Crop, Download, Eye, ScanEye, Sparkles } from "lucide-react";
 
 import { ActiveTool, Editor } from "@/features/editor/types";
 import { bloccaInDemo } from "@/features/editor/utils/demo-blocco";
@@ -50,6 +50,16 @@ import {
   proponiTestoAlternativo,
   type MotivoSeo,
 } from "@/features/hero/seo-hero";
+
+import {
+  promptSfondo,
+  trovaSfondo,
+} from "@/features/hero/sfondo-hero";
+import { useGenerateImage } from "@/features/ai/api/use-generate-image";
+import {
+  corsaConImmagine,
+} from "@/features/editor/utils/editor-elaborazione";
+import { dettaglioDelGuasto } from "@/features/ai/api/use-generate-image";
 
 import type { PiattaformaHero } from "@/features/hero/formati-hero";
 import type { TranslationKey } from "@/lib/i18n";
@@ -107,6 +117,11 @@ export const HeroSidebar = ({
   const [alt, setAlt] = useState("");
   const [esitoExport, setEsitoExport] = useState<string | null>(null);
   const [seoToccato, setSeoToccato] = useState(false);
+  // VOCE 12, tranche 1 (incarico 232): lo sfondo lo genera l'AI, i testi
+  // restano Textbox. Stessa rotta, stessa quota del generatore dell'editor
+  // (D1): nessun modello nuovo, nessun costo nuovo.
+  const [temaSfondo, setTemaSfondo] = useState("");
+  const generate = useGenerateImage();
 
   const canvas = editor?.canvas;
 
@@ -150,6 +165,49 @@ export const HeroSidebar = ({
     const prossimo = guideHero(canvas).length === 0;
     ridisegnaGuide(prossimo);
     setGuideAccese(prossimo);
+  };
+
+  // Il fondo da sostituire, rileto quando l'editor si ricostruisce (a ogni
+  // save): dopo la generazione il rect non c'è più e il bottone si spegne.
+  const indiceSfondo = useMemo(
+    () => {
+      const ws = editor?.getWorkspace?.();
+      if (!ws?.width || !ws?.height) return null;
+      return trovaSfondo(canvas?.getObjects() ?? [], {
+        width: ws.width,
+        height: ws.height,
+      });
+    },
+    // ⚠️ `[editor]` come il useMemo della misura: l'oggetto editor cambia
+    // identità a ogni save(), e qui è ciò che vogliamo — la lettura si rinnova
+    // proprio quando il foglio è cambiato. `canvas` segue `editor`.
+    [editor, canvas],
+  );
+
+  const generaSfondo = () => {
+    if (!canvas || !editor) return;
+    const oggetti = canvas.getObjects();
+    const indice = trovaSfondo(oggetti, {
+      width: editor.getWorkspace()?.width ?? 0,
+      height: editor.getWorkspace()?.height ?? 0,
+    });
+    if (indice === null) return; // senza fondo non si spedisce niente (D2)
+    const fondo = oggetti[indice];
+    void corsaConImmagine({
+      canvas,
+      ancora: editor.getWorkspace(),
+      messaggio: "elab.generico",
+      lavora: async () => {
+        const res = await generate.mutateAsync({ prompt: promptSfondo(temaSfondo) });
+        const dati = (res as { data?: string }).data;
+        if (!dati) throw new Error("risposta senza immagine");
+        return dati;
+      },
+      inserisci: async (src) =>
+        Boolean(await editor.sostituisciSfondo(src, fondo)),
+      testoErrore: (err) => t("ai.error") + dettaglioDelGuasto(err),
+      riprova: () => generaSfondo(),
+    });
   };
 
   /** I testi del foglio: servono al controllo e alla proposta di alt. */
@@ -316,6 +374,43 @@ export const HeroSidebar = ({
                 </button>
               ))}
             </div>
+          </section>
+
+          {/* ── Sfondo con l'AI (voce 12, tranche 1) ── */}
+          <section className="rounded-xl border p-3">
+            <h3 className="flex items-center gap-2 text-[14px] font-semibold text-foreground">
+              <Sparkles className="size-4 text-marchio-testo" aria-hidden />
+              {t("hero.sfondoTitolo")}
+            </h3>
+            <p className="mt-1 text-[13px] leading-5 text-muted-foreground">
+              {t("hero.sfondoPrompt")}
+            </p>
+            <textarea
+              data-testid="hero-sfondo-prompt"
+              value={temaSfondo}
+              onChange={(e) => setTemaSfondo(e.target.value)}
+              rows={3}
+              className="mt-2 w-full rounded-lg border bg-background p-2 text-[13px] leading-5 text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-1 focus:ring-primary"
+              placeholder={t("hero.sfondoPrompt")}
+            />
+            <button
+              type="button"
+              data-testid="hero-sfondo-genera"
+              onClick={() => {
+                if (bloccaInDemo("salva")) return;
+                generaSfondo();
+              }}
+              disabled={indiceSfondo === null}
+              className="mt-2 inline-flex w-full items-center justify-center gap-2 rounded-lg bg-primary px-3 py-2.5 text-[14px] font-medium text-primary-foreground disabled:pointer-events-none disabled:opacity-50"
+            >
+              <Sparkles className="size-4" aria-hidden />
+              {t("hero.sfondoGenera")}
+            </button>
+            {indiceSfondo === null && (
+              <p className="mt-2 text-[13px] leading-5 text-muted-foreground">
+                {t("hero.sfondoNiente")}
+              </p>
+            )}
           </section>
 
           {/* ── Zona sicura e punto focale (voce 13) ── */}

@@ -3222,5 +3222,9 @@ export const hr: Record<TranslationKey, string> = {
   "video.voce.quota": "Iscrpio si mjesečnu kvotu za AI.",
   "video.voce.audioGrande": "Generirani glas prelazi maksimalnu veličinu.",
   "video.voce.fallita": "Generiranje glasa nije uspjelo — pokušaj ponovno.",
-  "video.voce.voice": "Glas"
+  "video.voce.voice": "Glas",
+  "hero.sfondoTitolo": "Pozadina s umjetnom inteligencijom",
+  "hero.sfondoPrompt": "Opiši scenu: samo pozadina, tekstovi ostaju tvoji",
+  "hero.sfondoGenera": "Generiraj pozadinu",
+  "hero.sfondoNiente": "Ovaj list nema pozadinu za zamjenu",
 };

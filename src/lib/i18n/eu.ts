@@ -3222,5 +3222,9 @@ export const eu: Record<TranslationKey, string> = {
   "video.voce.quota": "Hilabete honetako AI kuota agortu duzu.",
   "video.voce.audioGrande": "Sortutako ahotsak gehienezko tamaina gainditzen du.",
   "video.voce.fallita": "Ahotsa sortzeak huts egin du — saiatu berriro.",
-  "video.voce.voice": "Ahotsa"
+  "video.voce.voice": "Ahotsa",
+  "hero.sfondoTitolo": "Atzealdea adimen artifizialarekin",
+  "hero.sfondoPrompt": "Deskribatu eszena: atzealdea bakarrik, testuak zureak diraute",
+  "hero.sfondoGenera": "Sortu atzealdea",
+  "hero.sfondoNiente": "Orrialde honek ez du ordezteko atzealderik",
 };

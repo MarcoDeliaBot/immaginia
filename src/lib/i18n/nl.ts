@@ -3222,5 +3222,9 @@ export const nl: Record<TranslationKey, string> = {
   "video.voce.quota": "Je maandelijkse AI-quota is opgebruikt.",
   "video.voce.audioGrande": "De gegenereerde stem overschrijdt de maximale grootte.",
   "video.voce.fallita": "Stem genereren mislukt — probeer opnieuw.",
-  "video.voce.voice": "Stem"
+  "video.voce.voice": "Stem",
+  "hero.sfondoTitolo": "Achtergrond met AI",
+  "hero.sfondoPrompt": "Beschrijf de scène: alleen de achtergrond, de teksten blijven van jou",
+  "hero.sfondoGenera": "Achtergrond genereren",
+  "hero.sfondoNiente": "Dit blad heeft geen achtergrond om te vervangen",
 };

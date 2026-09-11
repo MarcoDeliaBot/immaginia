@@ -3229,5 +3229,9 @@ export const ja: Record<TranslationKey, string> = {
   "video.voce.quota": "今月の AI クォータを使い切りました。",
   "video.voce.audioGrande": "生成された音声が最大サイズを超えています。",
   "video.voce.fallita": "音声の生成に失敗しました。もう一度お試しください。",
-  "video.voce.voice": "音声"
+  "video.voce.voice": "音声",
+  "hero.sfondoTitolo": "AIで背景を作る",
+  "hero.sfondoPrompt": "シーンを説明してください。背景だけ、文字はあなたのまま",
+  "hero.sfondoGenera": "背景を生成",
+  "hero.sfondoNiente": "このシートには置き換える背景がありません",
 };

@@ -3222,5 +3222,9 @@ export const ga: Record<TranslationKey, string> = {
   "video.voce.quota": "Tá an cóta míosúil AI ídithe agat.",
   "video.voce.audioGrande": "Sáraíonn an guth ghinte an t-uasmhéid.",
   "video.voce.fallita": "Theip ar ghin an ghuth — bain triail eile as.",
-  "video.voce.voice": "Guth"
+  "video.voce.voice": "Guth",
+  "hero.sfondoTitolo": "Cúlra le hintleacht saiféin",
+  "hero.sfondoPrompt": "Cuir an radharc i gceann: an cúlra amháin, fanann na téacsanna leat",
+  "hero.sfondoGenera": "Gin an cúlra",
+  "hero.sfondoNiente": "Níl cúlra le hathshuí leis an bpáipéar seo",
 };

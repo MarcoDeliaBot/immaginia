@@ -3222,5 +3222,9 @@ export const fi: Record<TranslationKey, string> = {
   "video.voce.quota": "Kuukauden tekoälykiintiö on käytetty.",
   "video.voce.audioGrande": "Luotu ääni ylittää enimmäiskoon.",
   "video.voce.fallita": "Äänen luonti epäonnistui — yritä uudelleen.",
-  "video.voce.voice": "Ääni"
+  "video.voce.voice": "Ääni",
+  "hero.sfondoTitolo": "Tausta tekoälyllä",
+  "hero.sfondoPrompt": "Kuvaile kohtaus: vain tausta, tekstit pysyvät sinun",
+  "hero.sfondoGenera": "Luo tausta",
+  "hero.sfondoNiente": "Tällä lehdellä ei ole korvattavaa taustaa",
 };

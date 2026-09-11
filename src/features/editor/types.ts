@@ -495,6 +495,11 @@ export interface Editor extends ReturnType<typeof import("./utils/campaign-bridg
   addImage: (value: string) => Promise<fabric.Image | null>;
   /** Il video della tela (voce 159): un filmato muto che si muove sul foglio. */
   addVideo: (value: string) => Promise<fabric.Image | null>;
+  /** Lo sfondo dell'hero generato dall'AI (voce 12, incarico 232): l'immagine
+   *  prende la geometria del fondo, va un passo sopra il clip e il fondo esce.
+   *  Sostituzione atomica: un solo passo di Undo. Falso se l'immagine non
+   *  arriva. */
+  sostituisciSfondo: (value: string, fondo: fabric.Object) => Promise<boolean>;
   /** Sostituisce una foto con la sua versione espansa, mantenendo allineati i pixel originali. */
   replaceWithExpandedImage: (
     value: string,

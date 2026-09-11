@@ -3219,5 +3219,9 @@ export const sq: Record<TranslationKey, string> = {
   "video.voce.quota": "E ke exhaustuar kotën mujore të AI.",
   "video.voce.audioGrande": "Zëri i krijuar kapërcen madhësinë maksimale.",
   "video.voce.fallita": "Krijimi i zërit dështoi — provo përsëri.",
-  "video.voce.voice": "Zë"
+  "video.voce.voice": "Zë",
+  "hero.sfondoTitolo": "Sfondi me inteligjencë artificiale",
+  "hero.sfondoPrompt": "Përshkruaj skenën: vetëm sfondi, tekstet mbeten të tuat",
+  "hero.sfondoGenera": "Gjenero sfondin",
+  "hero.sfondoNiente": "Kjo fletë nuk ka sfond për t'u zëvendësuar",
 };

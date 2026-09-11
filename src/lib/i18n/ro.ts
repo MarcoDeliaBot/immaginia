@@ -3222,5 +3222,9 @@ export const ro: Record<TranslationKey, string> = {
   "video.voce.quota": "Ai epuizat cota AI a lunii.",
   "video.voce.audioGrande": "Vocea generată depășește dimensiunea maximă.",
   "video.voce.fallita": "Generarea vocii a eșuat — încearcă din nou.",
-  "video.voce.voice": "Voce"
+  "video.voce.voice": "Voce",
+  "hero.sfondoTitolo": "Fundal cu inteligență artificială",
+  "hero.sfondoPrompt": "Descrie scena: doar fundalul, textele rămân ale tale",
+  "hero.sfondoGenera": "Generează fundalul",
+  "hero.sfondoNiente": "Această foaie nu are un fundal de înlocuit",
 };

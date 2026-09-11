@@ -3222,5 +3222,9 @@ export const el: Record<TranslationKey, string> = {
   "video.voce.quota": "Έχεις εξαντλήσει την μηνιαία ποσότητα AI.",
   "video.voce.audioGrande": "Η φωνή υπερβαίνει το μέγιστο μέγεθος.",
   "video.voce.fallita": "Η δημιουργία φωνής απέτυχε — δοκίμασε ξανά.",
-  "video.voce.voice": "Φωνή"
+  "video.voce.voice": "Φωνή",
+  "hero.sfondoTitolo": "Φόντο με τεχνητή νοημοσύνη",
+  "hero.sfondoPrompt": "Περίγραψε τη σκηνή: μόνο το φόντο, τα κείμενα μένουν δικά σου",
+  "hero.sfondoGenera": "Δημιούργησε το φόντο",
+  "hero.sfondoNiente": "Αυτό το φύλλο δεν έχει φόντο προς αντικατάσταση",
 };
