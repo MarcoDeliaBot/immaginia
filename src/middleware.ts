@@ -4,6 +4,7 @@ import { NextResponse } from "next/server";
 import authConfig from "@/auth.config";
 import { PATHNAME_HEADER } from "@/lib/request-locale";
 import { isLandingLocale } from "@/lib/landing-locales";
+import { decisionePercorso } from "@/lib/percorso-lingua";
 
 // Il middleware usa soltanto la configurazione edge-safe. Il setup completo
 // (adapter DB, bcrypt, Credentials) resta in auth.ts nel runtime Node.
@@ -21,79 +22,49 @@ export const middleware = auth((request) => {
   const headers = new Headers(request.headers);
   headers.set(PATHNAME_HEADER, request.nextUrl.pathname);
   const percorso = request.nextUrl.pathname;
-  // ── /{locale}/roadmap → /roadmap con cookie della lingua (19/8) ──────
-  // La logica è quella della home: /it_it/roadmap, /pt_pt/roadmap.
-  // Il percorso è sempre "roadmap" — cambia il prefisso della lingua,
-  // che è lo stesso che usa la home page. Il middleware riscrive sulla
-  // rotta vera e semina il cookie, così il client serve la lingua giusta.
-  // ── I 26 VECCHI PERCORSI TRADOTTI non muoiono: redirect 308 (19/8) ─────
-  // Erano dichiarati come hreflang in produzione e Google li ha indicizzati.
-  // Cancellarli senza redirect avrebbe fatto 26 × 404 in un colpo.
-const REDIRECT_PERCORSI = {
-  "/percorso": "/it_it/roadmap",
-  "/feuille-de-route": "/fr_fr/roadmap",
-  "/hoja-de-ruta": "/es_es/roadmap",
-  "/roteiro": "/pt_pt/roadmap",
-  "/full-de-ruta": "/ca_es/roadmap",
-  "/fahrplan": "/de_de/roadmap",
-  "/färdplan": "/sv_se/roadmap",
-  "/veikart": "/no_no/roadmap",
-  "/tiekartta": "/fi_fi/roadmap",
-  "/teekaart": "/et_ee/roadmap",
-  "/ceļa-karte": "/lv_lv/roadmap",
-  "/mapa-drogowa": "/pl_pl/roadmap",
-  "/harta-e-rrugës": "/sq_al/roadmap",
-  "/foaia-de-parcurs": "/ro_ro/roadmap",
-  "/пътна-карта": "/bg_bg/roadmap",
-  "/χάρτης-πορείας": "/el_gr/roadmap",
-  "/mappa-tal-triq": "/mt_mt/roadmap",
-  "/ütemterv": "/hu_hu/roadmap",
-  "/карта-шляху": "/uk_ua/roadmap",
-  "/дарожная-карта": "/be_by/roadmap",
-  "/дорожная-карта": "/ru_ru/roadmap",
-  "/bide-mapa": "/eu_es/roadmap",
-  "/خريطة-الطريق": "/ar_sa/roadmap",
-  "/ロードマップ": "/ja_jp/roadmap",
-  "/로드맵": "/ko_kr/roadmap",
-  "/路线图": "/zh_cn/roadmap",
-};
-
-  // ⚠️ `nextUrl.pathname` conserva la forma PERCENT-ENCODED per i caratteri non
-  // ASCII, mentre le chiavi della tabella qui sopra sono scritte in chiaro.
-  // Senza decodificare, tredici percorsi su ventisei — cirillico, greco, arabo,
-  // CJK e i latini accentati (`/färdplan`, `/ütemterv`, `/ceļa-karte`) — non
-  // combaciavano con niente e rispondevano 404: esattamente il danno che questi
-  // redirect esistono per evitare. Misurato in produzione il 19/8: 13 su 26.
-  // Il difetto era invisibile perche' la meta' ASCII funzionava, e provando
-  // qualche percorso a campione si finisce sempre per provare quelli.
+  // ── LE DECISIONI DI LINGUA stanno in `lib/percorso-lingua.ts` (233/236) ──
+  // Il middleware le esegue: 308 per i vecchi percorsi tradotti, rewrite più
+  // cookie per le pagine localizzate, e — nuovo — la semina del cookie anche
+  // sulla HOME `/{locale}` (voce 40): chi apre `/ja_jp` deve entrare
+  // nell'applicazione trovando la lingua promessa, non quella del browser.
+  // ⚠️ `nextUrl.pathname` conserva la forma PERCENT-ENCODED: la decisione si
+  // prende in chiaro, con ripiego sulla forma grezza se la sequenza è malformata.
   let percorsoInChiaro = percorso;
   try {
     percorsoInChiaro = decodeURIComponent(percorso);
   } catch {
-    // Una sequenza percent malformata non deve abbattere il middleware: si
-    // prosegue con la forma grezza, che semplicemente non combacera' con nulla.
+    // Una sequenza percent malformata non deve abbattere il middleware.
   }
-  const redirect: string | undefined =
-    (REDIRECT_PERCORSI as Record<string, string>)[percorso] ??
-    (REDIRECT_PERCORSI as Record<string, string>)[percorsoInChiaro];
-  if (redirect) {
-    return NextResponse.redirect(new URL(redirect, request.nextUrl), 308);
+  const decisione =
+    decisionePercorso(percorsoInChiaro) ??
+    decisionePercorso(percorso);
+
+  if (decisione?.tipo === "redirect") {
+    return NextResponse.redirect(new URL(decisione.a, request.nextUrl), 308);
   }
 
-  const parti = percorso.split("/").filter(Boolean);
-  if (parti.length === 2 && parti[1] === "roadmap" && isLandingLocale(parti[0])) {
-    const locale = parti[0];
-    const lingua = locale.split("_")[0];
-    const risposta = NextResponse.rewrite(new URL("/roadmap", request.nextUrl), {
+  if (decisione?.tipo === "rewrite") {
+    const risposta = NextResponse.rewrite(new URL(decisione.a, request.nextUrl), {
       request: { headers },
     });
-    risposta.cookies.set("immaginia.lang", lingua, {
+    risposta.cookies.set("immaginia.lang", decisione.lingua, {
       path: "/",
       maxAge: 60 * 60 * 24 * 365,
       sameSite: "lax",
     });
     return risposta;
   }
+
+  if (decisione?.tipo === "cookie") {
+    const risposta = NextResponse.next({ request: { headers } });
+    risposta.cookies.set("immaginia.lang", decisione.lingua, {
+      path: "/",
+      maxAge: 60 * 60 * 24 * 365,
+      sameSite: "lax",
+    });
+    return risposta;
+  }
+
   return NextResponse.next({ request: { headers } });
 });
 
