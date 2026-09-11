@@ -3222,5 +3222,7 @@ export const hr: Record<TranslationKey, string> = {
   "video.voce.quota": "Iscrpio si mjesečnu kvotu za AI.",
   "video.voce.audioGrande": "Generirani glas prelazi maksimalnu veličinu.",
   "video.voce.fallita": "Generiranje glasa nije uspjelo — pokušaj ponovno.",
-  "video.voce.voice": "Glas"
+  "video.voce.voice": "Glas",
+  "account.planProBetaStorica": "Pro · obećanje bete",
+  "account.proBetaStoricaDesc": "Bili ste s nama tijekom bete: Pro ostaje vaš — bez isteka i bez kartice.",
 };

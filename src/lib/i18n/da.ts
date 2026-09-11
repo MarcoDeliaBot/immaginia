@@ -3222,5 +3222,7 @@ export const da: Record<TranslationKey, string> = {
   "video.voce.quota": "Du har brugt månedens AI-kvota.",
   "video.voce.audioGrande": "Den genererede stemme overstiger den maksimale størrelse.",
   "video.voce.fallita": "Stemmegenerering mislykkedes — prøv igen.",
-  "video.voce.voice": "Stemme"
+  "video.voce.voice": "Stemme",
+  "account.planProBetaStorica": "Pro · beta-løftet",
+  "account.proBetaStoricaDesc": "Du var med os under betaen: Pro forbliver dit — uden udløb og uden kort.",
 };

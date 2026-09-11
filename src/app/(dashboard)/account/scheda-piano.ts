@@ -16,6 +16,7 @@
 // Se la quota non arriva (`piano` assente), resta il testo di sempre: la
 // pagina non deve mentire nel guasto, e nemmeno contraddirsi.
 // ─────────────────────────────────────────────────────────────────────────────
+import type { FontePiano } from "@/features/subscriptions/piani";
 import type { TranslationKey } from "@/lib/i18n/chiavi";
 
 import type { QuotaAi } from "./use-quota-ai";
@@ -35,6 +36,7 @@ export const schedaPiano = (
   isPro: boolean,
   beta: boolean,
   piano?: QuotaAi["piano"],
+  fonte?: FontePiano,
 ): SchedaPiano => {
   // Con la beta aperta /api/subscriptions/current dice «attivo» a CHIUNQUE:
   // a separare il regalo dal pagamento è il piano PAGANTE delle quote, dove
@@ -45,6 +47,19 @@ export const schedaPiano = (
     return {
       titolo: "account.planProBeta",
       descrizione: "account.proBetaDesc",
+      fatturazione: false,
+    };
+  }
+  // ── VOCE 92, TRANCHE 2: LA PROMESSA BETA HA IL SUO TITOLO ──
+  // A beta chiusa un betaStorico arriva qui con `isPro` (il server lo dice ora,
+  // via /current) e piano pagante «pro», ma SENZA cliente Stripe: il ramo Pro
+  // qui sotto gli aprirebbe il portale di fatturazione che per lui non esiste
+  // — lo stesso guasto scritto sopra `fatturazione`. Il ramo sta prima di
+  // quello Ultra perché la fonte decide CHI è, prima di QUANTO ha.
+  if (isPro && fonte === "beta-storica") {
+    return {
+      titolo: "account.planProBetaStorica",
+      descrizione: "account.proBetaStoricaDesc",
       fatturazione: false,
     };
   }

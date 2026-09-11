@@ -37,6 +37,7 @@ import { useI18n, LANGUAGES, TranslationKey } from "@/lib/i18n";
 import { usePaywall } from "@/features/subscriptions/hooks/use-paywall";
 import { useBilling } from "@/features/subscriptions/api/use-billing";
 import { useCheckout } from "@/features/subscriptions/api/use-checkout";
+import { useGetSubscription } from "@/features/subscriptions/api/use-get-subscription";
 import { EmailVerifyPrompt } from "@/features/auth/components/email-verify-prompt";
 import { enAccount } from "@/lib/i18n/en-account";
 import { enAuth } from "@/lib/i18n/en-auth";
@@ -164,7 +165,11 @@ const AccountPage = () => {
   // Dal 26/8 la decisione vive in `scheda-piano.ts`, funzione pura e provata:
   // stessa fonte, un ramo in piu' — il piano «ultra», che questi ternari non
   // nominavano, per cui chi ha Ultra leggeva «Piano Pro» (schermate di Marco).
-  const scheda = schedaPiano(isPro, beta, quotaAi.data?.piano);
+  // VOCE 92, tranche 2: la `fonte` arriva dalla stessa risposta di /current
+  // (stesso queryKey, nessuna richiesta in più): è ciò che distingue il Pro
+  // della promessa beta da quello che ha una carta dietro.
+  const { data: subscription } = useGetSubscription();
+  const scheda = schedaPiano(isPro, beta, quotaAi.data?.piano, subscription?.fonte);
 
   // ── stato del form profilo ──
   const [firstName, setFirstName] = useState("");

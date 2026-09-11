@@ -3222,5 +3222,7 @@ export const eu: Record<TranslationKey, string> = {
   "video.voce.quota": "Hilabete honetako AI kuota agortu duzu.",
   "video.voce.audioGrande": "Sortutako ahotsak gehienezko tamaina gainditzen du.",
   "video.voce.fallita": "Ahotsa sortzeak huts egin du — saiatu berriro.",
-  "video.voce.voice": "Ahotsa"
+  "video.voce.voice": "Ahotsa",
+  "account.planProBetaStorica": "Pro · betaren promesa",
+  "account.proBetaStoricaDesc": "Beta garaian gurekin izan zinen: Pro zurea izaten jarraitzen du, epaiketarik eta kartarik gabe.",
 };

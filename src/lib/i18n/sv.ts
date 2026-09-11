@@ -3222,5 +3222,7 @@ export const sv: Record<TranslationKey, string> = {
   "video.voce.quota": "Månatens AI-kvota är slut.",
   "video.voce.audioGrande": "Den genererade rösten överstiger den högsta storleken.",
   "video.voce.fallita": "Det gick inte att generera rösten — försök igen.",
-  "video.voce.voice": "Röst"
+  "video.voce.voice": "Röst",
+  "account.planProBetaStorica": "Pro · betalöftet",
+  "account.proBetaStoricaDesc": "Du var med oss under betan: Pro förblir ditt — utan utgång och utan kort.",
 };

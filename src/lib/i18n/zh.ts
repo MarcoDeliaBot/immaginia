@@ -3229,5 +3229,7 @@ export const zh: Record<TranslationKey, string> = {
   "video.voce.quota": "本月 AI 配额已用完。",
   "video.voce.audioGrande": "生成的语音超过大小上限。",
   "video.voce.fallita": "语音生成失败——请重试。",
-  "video.voce.voice": "语音"
+  "video.voce.voice": "语音",
+  "account.planProBetaStorica": "Pro · 测试期承诺",
+  "account.proBetaStoricaDesc": "你在测试期就和我们在一起：Pro 永远是你的，没有期限，也不需要银行卡。",
 };

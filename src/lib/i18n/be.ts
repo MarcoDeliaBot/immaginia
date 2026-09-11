@@ -3222,5 +3222,7 @@ export const be: Record<TranslationKey, string> = {
   "video.voce.quota": "Квота ІІ на месяц скончылася.",
   "video.voce.audioGrande": "Створаны голас перавышае максімальны памер.",
   "video.voce.fallita": "Не ўдалося стварыць голас — паспрабуйце зноў.",
-  "video.voce.voice": "Голас"
+  "video.voce.voice": "Голас",
+  "account.planProBetaStorica": "Pro · абяцанне бэты",
+  "account.proBetaStoricaDesc": "Вы былі з намі падчас бэты: Pro застаецца вашым — без тэрміну і без карткі.",
 };

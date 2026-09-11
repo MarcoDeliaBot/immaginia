@@ -3229,5 +3229,7 @@ export const ar: Record<TranslationKey, string> = {
   "video.voce.quota": "لقد استهلكت حصة الذكاء الاصطناعي لهذا الشهر.",
   "video.voce.audioGrande": "الصوت المولد يتجاوز الحد الأقصى للحجم.",
   "video.voce.fallita": "فشل توليد الصوت — حاول مجددًا.",
-  "video.voce.voice": "الصوت"
+  "video.voce.voice": "الصوت",
+  "account.planProBetaStorica": "Pro · وعد البيتا",
+  "account.proBetaStoricaDesc": "كنت معنا خلال فترة البيتا: يبقى Pro لك، دون انتهاء ودون بطاقة.",
 };

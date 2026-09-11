@@ -3219,5 +3219,7 @@ export const sq: Record<TranslationKey, string> = {
   "video.voce.quota": "E ke exhaustuar kotën mujore të AI.",
   "video.voce.audioGrande": "Zëri i krijuar kapërcen madhësinë maksimale.",
   "video.voce.fallita": "Krijimi i zërit dështoi — provo përsëri.",
-  "video.voce.voice": "Zë"
+  "video.voce.voice": "Zë",
+  "account.planProBetaStorica": "Pro · premtimi i betës",
+  "account.proBetaStoricaDesc": "Ishit me ne gjatë betës: Pro mbetet i juaji, pa skadencë dhe pa kartë.",
 };

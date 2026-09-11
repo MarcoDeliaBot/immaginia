@@ -3222,5 +3222,7 @@ export const pl: Record<TranslationKey, string> = {
   "video.voce.quota": "Wyczerpałeś miesięczny limit AI.",
   "video.voce.audioGrande": "Wygenerowany głos przekracza maksymalny rozmiar.",
   "video.voce.fallita": "Nie udało się wygenerować głosu — spróbuj ponownie.",
-  "video.voce.voice": "Głos"
+  "video.voce.voice": "Głos",
+  "account.planProBetaStorica": "Pro · obietnica bety",
+  "account.proBetaStoricaDesc": "Byłeś z nami podczas bety: Pro pozostaje Twoje — bez wygaśnięcia i bez karty.",
 };

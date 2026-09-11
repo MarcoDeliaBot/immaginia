@@ -241,7 +241,15 @@ export const NOME_PIANO: Record<Piano, string> = {
   ultra: "Ultra",
 };
 
-/** Perché ha quel piano, detto in una riga. Il pannello lo mostra così com'è. */
+/**
+ * Perché ha quel piano, detto in una riga.
+ *
+ * ⚠️ NESSUNO LA CHIAMA IN PRODUZIONE (verificato con grep il 10/9, voce 92
+ * tranche 2): le superfici utente leggono la `fonte` strutturata — oggi anche
+ * /current e la scheda del piano su /account — e la traducono coi dizionari
+ * i18n. Restano le stringhe italiane fisse perché è la voce con cui il
+ * pannello admin ha DETTO le fonti fin dal 3/8: toglierla è fuori mandato.
+ */
 export const spiegaFonte = (r: PianoRisolto): string => {
   switch (r.fonte) {
     case "beta":

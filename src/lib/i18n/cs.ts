@@ -3222,5 +3222,7 @@ export const cs: Record<TranslationKey, string> = {
   "video.voce.quota": "Vyčerpal jsi měsíční kvótu AI.",
   "video.voce.audioGrande": "Vygenerovaný hlas překračuje maximální velikost.",
   "video.voce.fallita": "Generování hlasu se nezdařilo — zkus to znovu.",
-  "video.voce.voice": "Hlas"
+  "video.voce.voice": "Hlas",
+  "account.planProBetaStorica": "Pro · slib bety",
+  "account.proBetaStoricaDesc": "Byli jste s námi během bety: Pro zůstává váš — bez vypršení a bez karty.",
 };

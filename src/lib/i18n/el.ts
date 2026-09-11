@@ -3222,5 +3222,7 @@ export const el: Record<TranslationKey, string> = {
   "video.voce.quota": "Έχεις εξαντλήσει την μηνιαία ποσότητα AI.",
   "video.voce.audioGrande": "Η φωνή υπερβαίνει το μέγιστο μέγεθος.",
   "video.voce.fallita": "Η δημιουργία φωνής απέτυχε — δοκίμασε ξανά.",
-  "video.voce.voice": "Φωνή"
+  "video.voce.voice": "Φωνή",
+  "account.planProBetaStorica": "Pro · η υπόσχεση της beta",
+  "account.proBetaStoricaDesc": "Ήσασταν μαζί μας κατά τη beta: το Pro παραμένει δικό σας — χωρίς λήξη και χωρίς κάρτα.",
 };

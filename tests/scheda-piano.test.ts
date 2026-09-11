@@ -64,3 +64,29 @@ test("quota non arrivata: il testo di sempre, nessuna contraddizione nel guasto"
   assert.equal(s.titolo, "account.planPro");
   assert.equal(s.descrizione, "account.proDesc");
 });
+
+// ── VOCE 92, TRANCHE 2 (lettera 223) ─────────────────────────────────────────
+// A beta chiusa chi era in beta ha il Pro SENZA cliente Stripe: il ramo Pro
+// generico gli aprirebbe il portale di fatturazione che per lui non esiste.
+// La `fonte` è il quarto parametro, e il suo ramo sta prima di quello Ultra.
+
+test("beta storica: la promessa ha il suo titolo, e niente portale Stripe", () => {
+  // isPro arriva da /current (che dal 223 legge il risolutore), «pro» dal
+  // piano pagante delle quote: la coppia è esattamente quella di un
+  // betaStorico a beta chiusa.
+  const s = schedaPiano(true, false, "pro", "beta-storica");
+  assert.equal(s.titolo, "account.planProBetaStorica");
+  assert.equal(s.descrizione, "account.proBetaStoricaDesc");
+  assert.equal(s.fatturazione, false);
+});
+
+test("il Pro di Stripe resta invariato, quarto parametro o no", () => {
+  // Chi paga ha il testo e il portale di sempre: la fonte nuova non tocca
+  // nessun ramo che c'era già.
+  for (const fonte of [undefined, "stripe"] as const) {
+    const s = schedaPiano(true, false, "pro", fonte);
+    assert.equal(s.titolo, "account.planPro");
+    assert.equal(s.descrizione, "account.proDesc");
+    assert.equal(s.fatturazione, true);
+  }
+});

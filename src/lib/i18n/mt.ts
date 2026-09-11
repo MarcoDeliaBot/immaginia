@@ -3222,5 +3222,7 @@ export const mt: Record<TranslationKey, string> = {
   "video.voce.quota": "Islaħ it-taqsima AI tax-xahar.",
   "video.voce.audioGrande": "Il-vuċi maġġuri minn daqs Massimu.",
   "video.voce.fallita": "Ma rnexxiex jiġi ġġenerat — erġa' ipprova.",
-  "video.voce.voice": "Vuċi"
+  "video.voce.voice": "Vuċi",
+  "account.planProBetaStorica": "Pro · il-wegħda tal-beta",
+  "account.proBetaStoricaDesc": "Kunt tarina matul il-beta: il-Pro jibqa' tiegħek, bla skadenza u bla karta.",
 };

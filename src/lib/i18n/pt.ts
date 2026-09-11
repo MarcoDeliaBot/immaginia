@@ -3222,5 +3222,7 @@ export const pt: Record<TranslationKey, string> = {
   "video.voce.quota": "Esgotaste a quota de IA do mês.",
   "video.voce.audioGrande": "A voz gerada excede o tamanho máximo.",
   "video.voce.fallita": "Falha ao gerar a voz — tenta de novo.",
-  "video.voce.voice": "Voz"
+  "video.voce.voice": "Voz",
+  "account.planProBetaStorica": "Pro · a promessa da beta",
+  "account.proBetaStoricaDesc": "Esteve connosco durante a beta: o Pro continua a ser seu, sem expiração e sem cartão.",
 };

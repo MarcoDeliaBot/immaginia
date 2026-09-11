@@ -3222,5 +3222,7 @@ export const sk: Record<TranslationKey, string> = {
   "video.voce.quota": "Vyčerpal si mesačnú kvótu AI.",
   "video.voce.audioGrande": "Vygenerovaný hlas prekračuje maximálnu veľkosť.",
   "video.voce.fallita": "Generovanie hlasu sa nepodarilo — skús to znova.",
-  "video.voce.voice": "Hlas"
+  "video.voce.voice": "Hlas",
+  "account.planProBetaStorica": "Pro · sľub bety",
+  "account.proBetaStoricaDesc": "Boli ste s nami počas bety: Pro zostáva váš — bez vypršania a bez karty.",
 };
