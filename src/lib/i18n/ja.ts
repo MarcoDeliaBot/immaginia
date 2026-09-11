@@ -2270,6 +2270,7 @@ export const ja: Record<TranslationKey, string> = {
   "video.fx.blur": "ぼかし",
   "video.split": "分割",
   "video.splitTip": "再生位置でクリップを分割します",
+  "video.splitAudioTip": "再生ヘッドで音声トラックを分割",
   "video.music": "音楽",
   "video.musicAdd": "BGM を追加",
   "video.musicVolume": "音楽の音量",

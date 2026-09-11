@@ -1283,6 +1283,7 @@ export const fr: Record<TranslationKey, string> = {
   "video.fx.blur": "Flou",
   "video.split": "Diviser",
   "video.splitTip": "Diviser le clip au curseur",
+  "video.splitAudioTip": "Coupez la piste audio au curseur",
   "video.music": "Musique",
   "video.musicAdd": "Ajouter une musique de fond",
   "video.musicVolume": "Volume de la musique",

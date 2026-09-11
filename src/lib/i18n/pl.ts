@@ -1286,6 +1286,7 @@ export const pl: Record<TranslationKey, string> = {
   "video.fx.blur": "Rozmycie",
   "video.split": "Podziel",
   "video.splitTip": "Podziel klip w miejscu kursora",
+  "video.splitAudioTip": "Podziel ścieżkę dźwiękową na kursorze",
   "video.music": "Muzyka",
   "video.musicAdd": "Dodaj muzykę w tle",
   "video.musicVolume": "Głośność muzyki",

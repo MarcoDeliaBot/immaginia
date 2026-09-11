@@ -1286,6 +1286,7 @@ export const sl: Record<TranslationKey, string> = {
   "video.fx.blur": "Zameglitev",
   "video.split": "Razdeli",
   "video.splitTip": "Razdeli posnetek pri kazalcu",
+  "video.splitAudioTip": "Razdeli zvočni trak na kazalcu",
   "video.music": "Glasba",
   "video.musicAdd": "Dodaj glasbo v ozadju",
   "video.musicVolume": "Glasnost glasbe",

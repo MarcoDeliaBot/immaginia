@@ -1286,6 +1286,7 @@ export const lt: Record<TranslationKey, string> = {
   "video.fx.blur": "Suliejimas",
   "video.split": "Padalinti",
   "video.splitTip": "Padalyti klipą ties atkūrimo žymekliu",
+  "video.splitAudioTip": "Padalinkite garso takelį ties žymekliu",
   "video.music": "Muzika",
   "video.musicAdd": "Pridėti foninę muziką",
   "video.musicVolume": "Muzikos garsumas",

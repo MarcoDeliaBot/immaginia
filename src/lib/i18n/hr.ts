@@ -1286,6 +1286,7 @@ export const hr: Record<TranslationKey, string> = {
   "video.fx.blur": "Zamućenje",
   "video.split": "Podijeli",
   "video.splitTip": "Podijeli klip na mjestu pokazivača",
+  "video.splitAudioTip": "Podijeli zvučnu traku na pokazivaču",
   "video.music": "Glazba",
   "video.musicAdd": "Dodaj pozadinsku glazbu",
   "video.musicVolume": "Glasnoća glazbe",

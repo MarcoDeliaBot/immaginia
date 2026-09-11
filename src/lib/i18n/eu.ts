@@ -1286,6 +1286,7 @@ export const eu: Record<TranslationKey, string> = {
   "video.fx.blur": "Lausotu",
   "video.split": "Zatitu",
   "video.splitTip": "Zatitu klipa kurtsorean",
+  "video.splitAudioTip": "Zatitu audio-pista kurtsorean",
   "video.music": "Musika",
   "video.musicAdd": "Gehitu atzeko musika",
   "video.musicVolume": "Musikaren bolumena",

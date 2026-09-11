@@ -1283,6 +1283,7 @@ export const sq: Record<TranslationKey, string> = {
   "video.fx.blur": "Turbullim",
   "video.split": "Ndaj",
   "video.splitTip": "Ndaj klipin te kursori",
+  "video.splitAudioTip": "Ndaj gjurmën e zërit në kursor",
   "video.music": "Muzikë",
   "video.musicAdd": "Shto muzikë sfondi",
   "video.musicVolume": "Volumi i muzikës",

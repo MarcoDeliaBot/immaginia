@@ -1286,6 +1286,7 @@ export const bg: Record<TranslationKey, string> = {
   "video.fx.blur": "Замъгляване",
   "video.split": "Раздели",
   "video.splitTip": "Раздели клипа при курсора",
+  "video.splitAudioTip": "Разделете звуковата писта на курсора",
   "video.music": "Музика",
   "video.musicAdd": "Добави фонова музика",
   "video.musicVolume": "Сила на музиката",

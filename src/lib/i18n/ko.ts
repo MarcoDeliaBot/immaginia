@@ -2270,6 +2270,7 @@ export const ko: Record<TranslationKey, string> = {
   "video.fx.blur": "흐리게",
   "video.split": "나누기",
   "video.splitTip": "재생 위치에서 클립을 나눕니다",
+  "video.splitAudioTip": "재생 헤드에서 오디오 트랙 분할",
   "video.music": "음악",
   "video.musicAdd": "배경 음악 추가",
   "video.musicVolume": "음악 볼륨",

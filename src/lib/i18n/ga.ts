@@ -1286,6 +1286,7 @@ export const ga: Record<TranslationKey, string> = {
   "video.fx.blur": "Doiléiriú",
   "video.split": "Roinn",
   "video.splitTip": "Roinn an ghearrthóg ag an gceann seinnte",
+  "video.splitAudioTip": "Roinn an fhuaimrian ag an gcurseoir",
   "video.music": "Ceol",
   "video.musicAdd": "Cuir ceol cúlra leis",
   "video.musicVolume": "Airde an cheoil",

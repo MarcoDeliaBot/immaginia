@@ -1286,6 +1286,7 @@ export const hu: Record<TranslationKey, string> = {
   "video.fx.blur": "Elmosás",
   "video.split": "Vágás",
   "video.splitTip": "Klip felosztása a lejátszófejnél",
+  "video.splitAudioTip": "Ossza ketté a hangsávot a lejátszófejnél",
   "video.music": "Zene",
   "video.musicAdd": "Háttérzene hozzáadása",
   "video.musicVolume": "Zene hangereje",

@@ -148,6 +148,7 @@ import {
 import { documentoDa, type ClipSalvabile } from "@/features/video/documento";
 import {
   argomentiMix,
+  dividiTraccia,
   fineTraccia,
   filtroUscita,
   nuovaTraccia,
@@ -1792,6 +1793,31 @@ export default function VideoStudioPage() {
     return { clip: at.clip, local: at.local, idx };
   };
   const splitAtPlayhead = () => {
+    if (audioBersaglio && audioTagliabile) {
+      // VOCE 165 — le forbici sull'audio: due tracce che suonano, che
+      // condividono i byte (file, url, assetId: come duplicateClip per le
+      // clip). La selezione passa alla metà sinistra, che conserva l'id.
+      const metà = dividiTraccia(
+        audioBersaglio.traccia,
+        curTime,
+        audioBersaglio.durataSorgente,
+      )!;
+      const [sx, dx] = metà;
+      setAudio((prev) => {
+        const at = prev.findIndex((a) => a.traccia.id === audioBersaglio.traccia.id);
+        if (at === -1) return prev;
+        const next = [...prev];
+        next.splice(
+          at,
+          1,
+          { ...audioBersaglio, traccia: sx },
+          { ...audioBersaglio, traccia: dx },
+        );
+        return next;
+      });
+      setSelAudioId(sx.id);
+      return;
+    }
     const info = splitInfo();
     if (!info) return;
     const { clip: c, local, idx } = info;
@@ -1818,8 +1844,16 @@ export default function VideoStudioPage() {
     });
     setSelId(left.id);
   };
-  // ricalcolato ad ogni render (curTime cambia lo stato → re-render)
-  const canSplit = clips.length > 0 && splitInfo() !== null;
+  // ricalcolato ad ogni render (curTime cambia lo stato → re-render).
+  // VOCE 165: con una traccia audio selezionata le forbici dividono L'AUDIO
+  // al cursore (se il taglio c'entra); altrimenti vale la clip.
+  const audioBersaglio =
+    audio.find((a) => a.traccia.id === selAudioId) ?? null;
+  const audioTagliabile =
+    !!audioBersaglio &&
+    dividiTraccia(audioBersaglio.traccia, curTime, audioBersaglio.durataSorgente) !== null;
+  const canSplit =
+    audioTagliabile || (clips.length > 0 && splitInfo() !== null);
 
   // ── ffmpeg ──
   const getFF = async (): Promise<FF> => {
@@ -2748,8 +2782,8 @@ export default function VideoStudioPage() {
               <Button
                 size="icon"
                 variant="outline"
-                aria-label={t("video.splitTip")}
-                title={t("video.splitTip")}
+                aria-label={t(audioBersaglio ? "video.splitAudioTip" : "video.splitTip")}
+                title={t(audioBersaglio ? "video.splitAudioTip" : "video.splitTip")}
                 data-testid="video-split"
                 onClick={splitAtPlayhead}
                 disabled={!canSplit}
@@ -2817,6 +2851,7 @@ export default function VideoStudioPage() {
                 setSelId(id);
                 setSelTextId(null);
                 selTextRef.current = null;
+                setSelAudioId(null);
               }}
               onSelectText={(id) => {
                 setSelTextId(id);

@@ -1286,6 +1286,7 @@ export const mt: Record<TranslationKey, string> = {
   "video.fx.blur": "Sfukatura",
   "video.split": "Aqsam",
   "video.splitTip": "Aqsam il-clip fejn qiegħed il-cursor",
+  "video.splitAudioTip": "Aqsam it-track awdjo fil-kursur",
   "video.music": "Mużika",
   "video.musicAdd": "Żid mużika ta' sfond",
   "video.musicVolume": "Volum tal-mużika",

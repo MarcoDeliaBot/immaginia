@@ -1286,6 +1286,7 @@ export const el: Record<TranslationKey, string> = {
   "video.fx.blur": "Θόλωμα",
   "video.split": "Διαίρεση",
   "video.splitTip": "Διαίρεση του κλιπ στον δείκτη αναπαραγωγής",
+  "video.splitAudioTip": "Διαχωρίστε το ηχητικό κομμάτι στη θέση αναπαραγωγής",
   "video.music": "Μουσική",
   "video.musicAdd": "Προσθήκη μουσικής υπόκρουσης",
   "video.musicVolume": "Ένταση μουσικής",

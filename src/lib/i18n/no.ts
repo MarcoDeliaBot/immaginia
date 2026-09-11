@@ -1286,6 +1286,7 @@ export const no: Record<TranslationKey, string> = {
   "video.fx.blur": "Uskarphet",
   "video.split": "Del",
   "video.splitTip": "Del klippet ved avspillingshodet",
+  "video.splitAudioTip": "Del lydsporet ved avspillingshodet",
   "video.music": "Musikk",
   "video.musicAdd": "Legg til bakgrunnsmusikk",
   "video.musicVolume": "Musikkvolum",
