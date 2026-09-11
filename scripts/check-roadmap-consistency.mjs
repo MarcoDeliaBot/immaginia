@@ -4868,7 +4868,6 @@ const CODA_CANONICA = [
   { voce: 295, nome: "genera da schizzo", stato: "Genera da schizzo", pubblica: null },
   { voce: 296, nome: "importare template da elementor e altre sorgenti", stato: "Importare template da Elementor e altre sorgenti", pubblica: null },
   { voce: 297, nome: "pannello scarica scelte residue", stato: "Pannello Scarica V2: le quattro scelte residue", pubblica: null },
-  { voce: 298, nome: "segnalare contatti alla moderazione", stato: "Segnalare alla moderazione richieste e messaggi", pubblica: null },
   { voce: 299, nome: "colonna elementi una pagina sola", stato: "La colonna Elementi in una pagina sola, con l’ordine di automo.ai", pubblica: null },
   { voce: 300, nome: "cancelli rossi dei budget", stato: "I cancelli rossi dei budget: il conto delle feature di oggi", pubblica: null },
   { voce: 294, nome: "la pagina dell'onestà", stato: "La pagina dell'onestà: cosa non abbiamo costruito", pubblica: null },
@@ -4893,7 +4892,6 @@ const CODA_CANONICA = [
   { voce: 276, nome: "export psd solo pro corona", stato: "Export PSD solo PRO, con la corona", pubblica: null },
   // 30/8: le composizioni di testo a piu' livelli volute da Marco (mini-loghi,
   // titoli composti) — costruite dall'Admin, applicate nel pannello Testo.
-  { voce: 278, nome: "musica riga viva barra progresso", stato: "Musica: la riga in ascolto si vede, e la barra di progresso comanda il brano", pubblica: null },
   // 2/9: i quattro tetti alzati la notte dell'1/9 senza voce — la correzione
   // ordinata da Marco («PUNTO 4 SÌ»): misura vera, formato giusto, discesa promessa.
   { voce: 292, nome: "tetti alzati senza voce correzione", stato: "I quattro tetti alzati senza voce: la correzione e la discesa", pubblica: null },
@@ -5372,6 +5370,10 @@ for (const voce of CODA_CANONICA) {
 // quella coda sta promettendo il passato. La frase e' scelta corta e propria
 // della voce — non una parola comune che apparirebbe per caso.
 const CHIUSE = [
+  // chiuse l'11/9: la 298 col pulsante Segnala sui messaggi (220 fusa davvero dopo l'errore del changelog 13), la 278 col lettore musica (237 fusa, PR #62)
+  { nome: "segnalare alla moderazione i messaggi (298)", frase: "Segnalare alla moderazione i messaggi" },
+  { nome: "musica riga viva e barra di progresso (278)", frase: "onda animata" },
+
   // chiuse il 10/9 (ordine di Marco): la 200 era stata eseguita il 7/9 (870fe6215) e corretta tre volte; la 304 era chiusa dal 9/9 (gate autorizzato, dc96922c2)
   { nome: "note e cronologia nella barra delle pagine (303)", frase: "note e cronologia nella barra" },
   { nome: "data inglese della roadmap indietro (304)", frase: "data inglese della roadmap indietro" },

@@ -27,7 +27,7 @@
 
 | Totale attivo | Non iniziate | Parziali | In lavorazione | Bloccate | Posso farle io | Condivise/esterne |
 |---:|---:|---:|---:|---:|---:|---:|
-| **118** | **33** | **64** | **2** | **19** | **80** | **38** |
+| **116** | **31** | **64** | **2** | **19** | **78** | **38** |
 
 ## Lista operativa completa, in ordine di priorità
 
@@ -107,7 +107,7 @@
 | **72** | 🔴 **NON INIZIATA** | 🤖 Io | **162** | **I numeri dei limiti AI, decisi — *decisi da Marco il 17/8*** | Portare l'Ultra da 1.500 a 1.200 al mese ovunque sia scritto, costruire il tetto giornaliero che oggi non esiste (circa 5 Free, 25 Pro, nessuno per Ultra) e spostare l'anti-raffica dall'indirizzo di rete alla persona. In pubblico si dichiara solo il mese, scritto «fino a»; il numero giornaliero va nelle condizioni d'uso e nel messaggio del blocco, e il conto interno si tiene a crediti. Poi le quattro leve: messaggio del blocco che vende, ricarica una-tantum, primo muro sbloccabile una volta sola, rollover al 20%. |
 | **73** | 🔴 **NON INIZIATA** | 🤖 Io | **161** | **Chi può regalare quota AI, e chi no — *decisa da Marco il 17/8*** | Separare nel server i due poteri: l'admin frena o sospende, solo il superuser aumenta la quota oltre il piano pagato. Il pulsante vietato si mostra disabilitato con la spiegazione, e ogni regalo entra nel registro della voce 133 con chi, quando, quanto e perche'. |
 | **74** | 🔴 **NON INIZIATA** | 🤖 Io | **163** | **La scala dei ruoli, e la moderazione dei contenuti pubblici — *decisa da Marco il 17/8*** | Aggiungere revisore e moderatore ai tre ruoli di oggi, scrivendo per ognuno anche cio' che NON puo' fare, e costruire coda delle segnalazioni, motivazione scritta, appello a una persona diversa e registro non riscrivibile. La notte e' decisa: si risponde la mattina e lo si dichiara, poi un sistema automatico propone e una persona decide, motiva e risponde ai ricorsi. |
-| **75** | 🔴 **NON INIZIATA** | 🤖 Io | **165** | **Superare Canva sull'audio — taglio in mezzo, trascinamento preciso, più tracce — *voce nuova voluta da Marco il 17/8: «il punto interrogativo si toglie, è deciso»*** | Stato: 🔴 NON INIZIATA, e ⛔ NON SI APRE prima che la #160 sia chiusa E pubblicata. Tipi: ✨ nuova implementazione · 🎨 miglioramento grafico/UX. Perché esiste: le recensioni del 2026 dicono che l'audio è il punto DEBOLE… |
+| **75** | 🔴 **NON INIZIATA** | 🤖 Io | **165** | **Superare Canva sull'audio — taglio in mezzo, trascinamento preciso, più tracce — *voce nuova voluta da Marco il 17/8: «il punto interrogativo si toglie, è deciso»*** | Stato: 🔴 NON INIZIATA ma SBLOCCATA (10/9): la #160 è fusa e pubblicata dal 17/8 (29126f7b, deploy 6b381b93) — il blocco di questa riga è caduto. La #160 è fusa e pubblicata dal 17/8 (29126f7b, deploy 6b381b93): il ⛔ di… |
 | **76** | 🟡 **PARZIALE** | 🤖 Io | **176** | **Riordino del pannello Elementi — *voce nuova richiesta da Marco il 18/8, con decisione già presa*** | In «Elementi» non ci devono stare «Blocchi contenuto» e «Numeri e statistiche». |
 | **77** | 🟡 **PARZIALE** | 🤖 Io | **183** | **URL localizzate per ogni pagina, funzione ed elemento — *principio detto da Marco il 19/8 dopo aver letto la roadmap pubblica: «Immaginia non è un prodotto italiano»*** | Resta (ed è il principio): ogni altra pagina, funzione ed elemento — le pagine-strumento italiane (/prezzi, /genera-immagini…) vanno portate allo stesso trattamento, una tranche per area. |
 | **78** | 🟡 **PARZIALE** | 🤖 Io | **184** | **Programma Creator — proposta economica (INTERNA) — *richiesta di Marco il 19/8: «proposte serie… ma non devi scrivere cose private al pubblico»*** | Stato: 🔴 PROPOSTA, aspetta le decisioni di Marco. Tipi: 🔧 decisione di prodotto + economia. La pagina pubblica ora racconta filosofia, che cosa ci sarà e quando; il denaro sta qui. A · Fondo Creator trimestrale: si… |
@@ -116,11 +116,11 @@
 | **81** | 🔴 **NON INIZIATA** | 🤖 Io | **192** | **I 17 template predefiniti vivono nel codice e non si possono modificare — *chiesta da Marco il 20/8*** | Criteri di accettazione: i 17 compaiono in Gestione template e si modificano come gli altri; ⚠️ le pagine pubbliche che già esistono non si sdoppiano — gli indirizzi /modelli/<categoria>/<slug> devono restare quelli, o… |
 | **82** | 🔴 **NON INIZIATA** | 🤖 Io | **195** | **node muore dentro la raccolta rifiuti di V8 su questo computer — *misurata il 20/8 leggendo i due core dump*** | L'HARDWARE NON È ESCLUSO, e va detto: questo è un i5-1135G7 con memoria senza ECC, quindi un errore di memoria silenzioso non lascerebbe traccia. |
 | **83** | ⛔ **BLOCCATA** | 🤝 Io + Marco | **200** | **Il pulsante «Continua» si cancella sotto il mouse — *misurata il 22/8 sul cruscotto; aggiornata il 7/9 coi numeri veri*** | Stato: ⛔ BLOCCATA — la cura è una scelta di colore di Marco (regola 8). Aggiornamento 7/9 (misure di a5bbf21d, in main): l'HOVER non è più il difetto — col cambio della carta a bg-background e il testo notturno X14… |
-| **84** | 🟡 **PARZIALE** | 🤖 Io | **238** | **Una libreria di musiche libere nello Studio Video — *da Polotno, chiesta da Marco il 26/8*** | Stato: 🟡 PARZIALE — codice completo e provato, resta il collaudo sul vivo (ricevuta 29/8). |
+| **84** | 🟡 **PARZIALE** | 🤖 Io | **238** | **Una libreria di musiche libere nello Studio Video — *da Polotno, chiesta da Marco il 26/8*** | Il codice completo è in main e il collaudo sul vivo è stato eseguito il 29/8 (46dbedc50); resta solo l'orecchio di Marco sull'export. |
 | **85** | 🔴 **NON INIZIATA** | 🤖 Io | **246** | **Il censimento delle app: cosa esiste gratis e come entra da noi — *ricerca chiesta da Marco il 28/8*** | Primo seme raccolto: la consegna stampa è PDF export (ce l'abbiamo) + API di fulfillment (Lulu: API gratuita, SDK ufficiale su GitHub) — la decisione economica sul partner resta di Marco. |
 | **86** | 🔴 **NON INIZIATA** | 🤖 Io | **248** | **Condivisione: solo vista o editabile — *chiesta da Marco il 28/8, solo utenti paganti*** | Il confine pesante: un link editabile apre la scrittura a sconosciuti — servono token di modifica revocabili, attribuzione delle modifiche (chi ha cambiato cosa), la decisione sui limiti del piano e la revoca senza… |
 | **87** | ⛔ **BLOCCATA** | 🌍 Marco + io | **X14** | **Licenza di remix** | Nel database non c'è nessun campo licenza sui progetti: la libertà di copiare ciò che è pubblico è scritta nell'identità del prodotto e non è ancora un dato. Serve la decisione di Marco su quale licenza, più una… |
-| **88** | 🟡 **PARZIALE** | 🤖 Io | **254** | **Espandi immagine (outpainting) — *chiesta da Marco il 29/8; sbloccata il 30/8*** | Stato: 🔴 NON INIZIATA — SBLLOCCATA. Tipi: ✨ nuova implementazione · 🤖 AI. Decisioni di Marco (30/8): modello FLUX.1 Fill [dev] via API Replicate ($0,04/immagine — ⚠️ pesi non commerciali: SOLO API, mai self-host);… |
+| **88** | 🟡 **PARZIALE** | 🤖 Io | **254** | **Espandi immagine (outpainting) — *chiesta da Marco il 29/8; sbloccata il 30/8*** | La cura è in main dal 3/9; resta la scelta di Marco sul fornitore e sulla variante Free. |
 | **89** | ⛔ **BLOCCATA** | 🌍 Marco + legale | **X15** | **Controllo privacy e minori** | Nessun campo età, nessun trattamento differenziato. È una scelta legale prima che tecnica: sotto una certa età cambiano consensi, visibilità del profilo e trattamento dei dati. |
 | **90** | 🟡 **PARZIALE** | 🤖 Io | **255** | **La sezione App entra nel registro — *verificato da ZCode il 29/8: pannello esistente ma non registrato*** | Prove: la smoke resta verde a ogni card nuova. |
 | **91** | ⛔ **BLOCCATA** | 🤝 Marco + io | **X16** | **Generatore video e generatore suoni** | Da valutare, e la valutazione è di Marco perché è una decisione di spesa: senza provider gratuiti seri, ogni generazione costa. ⚠️ Proposta di separazione (da confermare): Marco ha chiesto i suoni il 19/8 — «generatore… |
@@ -134,26 +134,24 @@
 | **99** | 🟡 **PARZIALE** | 🤖 Io | **264** | **Admin, stili di testo: anteprima in tempo reale e sezione collassabile — *IMPORTANTISSIMO, da Marco il 30/8 con screenshot*** | Nell'editor dello stile (admin-text-styles-section.tsx): anteprima live di titolo e corpo con i font self-hosted veri aggiornata a ogni modifica (idealmente con campi strutturati: select font, pesi, color picker,… |
 | **100** | 🟡 **PARZIALE** | 🤖 Io | **271** | **FreeFrame: revisione video self-hosted, servizio separato — *decisione di Marco il 30/8: si installa ora, lo fa Claude Code*** | Stato: 🔴 NON INIZIATA. Tipi: ✨ nuova implementazione · 🎬 video · 🤝 collaborazione. Deploy self-hosted di FreeFrame (MIT) come servizio ISOLATO (niente dentro il monolite: se si rompe, Immaginia non sa nemmeno chi è),… |
 | **101** | 🔴 **NON INIZIATA** | 🤖 Io | **276** | **Export PSD solo PRO, con la corona — *deciso da Marco il 30/8; aggiornata il 7/9*** | Stato: 🟡 PARZIALE — la corona funziona, resta una decisione di collocazione. |
-| **102** | 🔴 **NON INIZIATA** | 🤖 Io | **278** | **Musica: riga viva, onda animata, barra di progresso e salti da 10 secondi — *chiesta da Marco il 31/8; disegno nuovo l'11/9 con la foto di Spotify*** | Criteri: nessun nuovo state globale, l'effetto sparisce in pausa (resta un bordo tenue), il seek non fa partire download nuovi. |
-| **103** | 🔴 **NON INIZIATA** | 🤖 Io | **292** | **I quattro tetti alzati senza voce: la correzione — *errore di ZCode, correzione ordinata da Marco («PUNTO 4 SÌ»)*** | I fatti: l'1/9 alle 11:32 ZCode ha alzato quattro tetti (raw editor 1.677.300→1.690.000, gzip 510.100→518.000, dashboard 710.000→725.000, disabilitazioni ESLint 46→50) citando «ordine di Marco: deve andare online». |
-| **104** | ⛔ **BLOCCATA** | 🤖 Io | **293** | **La corona Pro sugli oggetti: bandierina Pro per contenuto e migrazione dei dati esistenti — *staccata dalla 248 su misura di Claude Code e ZCode*** | Stato: 🔴 NON INIZIATA — parte DOPO le tranche 0-2 della 248. Una bandierina Pro per oggetto (scritta alla applicazione del template, letta dall'editor per chiudere il free) + la migrazione idempotente dei progetti… |
-| **105** | ⛔ **BLOCCATA** | 🤖 Io | **288** | **Formati personalizzati anche in centimetri — *registrata il 5/9: viveva solo nella scheda del cervello 1; la 184 l'ha misurata lo stesso*** | BLOCCATA sulla decisione DPI (tre vie: 96 ovunque a costo zero · 300 nel solo contesto stampa · DPI nel documento, che è migrazione). Il motore delle unità c'è già dalla voce 267; il preset A4 è 2480×3508 (300 DPI) in… |
-| **106** | 🔴 **NON INIZIATA** | 🤖 Io | **294** | **La pagina dell'onestà: cosa non abbiamo costruito (e cosa non faremo mai) — *idea di Marco il 10/9 dal video del progetto Pi («What we didn't build»)*** | DUE SEZIONI PUBBLICHE. «Cosa non faremo MAI»: niente pubblicità; non vendiamo i tuoi dati e non ci addestriamo con i tuoi progetti; nessun ostacolo all'uscita — esporti tutto, sempre; le funzioni essenziali restano… |
-| **107** | 🔴 **NON INIZIATA** | 🤖 Io | **295** | **Genera da schizzo — *Parte A consegnata; modello e stile DECISI da Marco il 7/9: fast-sdxl-controlnet-canny, prompt fisso di casa*** | Disegno uno schizzo a mano libera → l’AI lo trasforma in illustrazione finita. Parte A: rotta con le guardie nell’ordine esatto e chiamata al modello STUBBATA (zero fal). Decisioni di Marco (7/9, registrate lo stesso… |
-| **108** | 🔴 **NON INIZIATA** | 🤖 Io | **296** | **Importare template da Elementor e altre sorgenti — AUTOMATIZZATI — *precisata da Marco il 7/9 («coatta» = forzata; «altre sorgenti» = tutte le repo passate; licenza delegata) e la stessa sera: «gli import non si possono automatizzare?» — SÌ*** | Il flusso di Marco per i suoi export: scarica il file da Elementor, lo lascia nella cartella → il resto va da solo. |
-| **109** | 🔴 **NON INIZIATA** | 🤖 Io | **297** | **Pannello Scarica V2: le quattro scelte residue — *schema Pro/gratis CONFERMATO da Marco il 7/9 («Si confermo») sugli screenshot di Canva; la LETTERA-295 del cervello lo chiamava «voce 295»: nel registro canonico è la 297 — la 295 è Genera da schizzo*** | Stato: 🔴 PRONTA PER LA LETTERA — il pannello esiste (voce 290, 989fdbdb) e NON si sovrascrive: si estende riga per riga. Lo schema confermato: PRO: Qualità (raster) · Sfondo trasparente (raster e SVG) · il formato SVG… |
-| **110** | 🔴 **NON INIZIATA** | 🤖 Io | **298** | **Segnalare alla moderazione richieste e messaggi — *residuo dichiarato della voce 36 al momento della sua chiusura (7/9)*** | Ciò che resta fuori è il gesto di SEGNALE: un utente segnala alla moderazione una richiesta di contatto o un messaggio ricevuto (come esiste già per la community). |
-| **111** | 🔴 **NON INIZIATA** | 🤖 Io | **299** | **La colonna Elementi in una pagina sola, con l’ordine di automo.ai — *da Marco il 7/9 con lo screenshot dell’editor di automo.ai: «mi piaceva tantissimo l’ordine che aveva dato alla colonna... potevamo rubare tantissimo o tutto»*** | Stato: 🔴 NON INIZIATA — l’analisi dei buchi è fatta (7/9). Il progetto GitHub NON esiste: automo.ai è un prodotto commerciale a sorgente chiusa (la parte design è Desygner, licenziata dentro Automo); niente repo… |
-| **112** | 🟡 **PARZIALE** | 🤖 Io | **300** | **I cancelli rossi dei budget: il conto delle feature di oggi — *emersi la sera del 7/9 alla prima pubblicazione dopo il 2/9: la catena dei cancelli era ferma e il conto delle fusioni del pomeriggio è arrivato tutto insieme*** | Resta promesso: la dieta del pacchetto per ri-stringere il tetto, come vuole la tradizione della voce 197 — resta aperta finché quella non è fatta. |
-| **113** | 🔴 **NON INIZIATA** | 🤖 Io | **302** | **Cornici stile Canva — *richiesta P10 di Marco l'8/9 sera col confronto del poster di Canva (mani disegnate con il paesaggio dentro le forme)*** | Il modello «poster personalizzato» (cornice + foto dentro + testi sotto + salva come modello) si costruisce già oggi con cornici, rimuovi-sfondo e vectorizza. |
-| **114** | 🔴 **NON INIZIATA** | 🤖 Io | **305** | **La barra in basso si spacca e si sovrappone sugli schermi piccoli — *segnalata da Marco il 9/9con screenshot*** | Misurata da ZCode sul vivo (9/9): a 1024×700 la barra page-strip cresce da 76 a 123 px — il blocco miniatura+etichetta è un colonna da 122 px che va a capo dentro una barra pensata alta fissa 76 px, e i comandi restano a… |
-| **115** | 🔴 **NON INIZIATA** | 🤖 Io | **306** | **Livelli magici tra le funzioni AI — *richiesta di Marco il 10/9: «Tra le funzioni AI dovrebbe esserci Livelli magici»*** | Il passo 0 misurerà se manca la voce di menu, se è sepolta altrove o se il nome non la fa cercare. |
-| **116** | 🔴 **NON INIZIATA** | 🤖 Io | **307** | **Il «?» della colonna di sinistra è graficamente diverso dalle altre icone — *richiesta di Marco il 10/9, effetto collaterale della P11 (l'aiuto spostato dal pulsante flottante al «?» di colonna)*** | L'icona deve uniformarsi alle altre della colonna: stesso tratto, stesso peso, stesso corpo. |
-| **117** | 🔴 **NON INIZIATA** | 🤖 Io | **308** | **Impostazioni sotto App, penultimo posto — *richiesta di Marco il 10/9*** | Riordino della colonna di sinistra: la voce Impostazioni scende sotto App, penultimo posto. Tocca l'ordine delle voci di menu e le prove che leggono quelle posizioni. Prove: smoke sull'ordine del menu. LETTERA-342. |
-| **118** | 🔴 **NON INIZIATA** | 🤖 Io | **309** | **Zoom a barra di scorrimento, stile Canva — *P12 del 9/9: «togliere la voce con il + e il - e sostituirli con una barra tipo Canva»*** | La barra orizzontale con maniglia trascinabile e percentuale accanto al posto del + e −; rotella, pizzico e doppio clic = 100% restano. Il numero era rimasto per errore alla 298 (moderazione): rettificato il 10/9. La… |
+| **102** | 🔴 **NON INIZIATA** | 🤖 Io | **292** | **I quattro tetti alzati senza voce: la correzione — *errore di ZCode, correzione ordinata da Marco («PUNTO 4 SÌ»)*** | I fatti: l'1/9 alle 11:32 ZCode ha alzato quattro tetti (raw editor 1.677.300→1.690.000, gzip 510.100→518.000, dashboard 710.000→725.000, disabilitazioni ESLint 46→50) citando «ordine di Marco: deve andare online». |
+| **103** | ⛔ **BLOCCATA** | 🤖 Io | **293** | **La corona Pro sugli oggetti: bandierina Pro per contenuto e migrazione dei dati esistenti — *staccata dalla 248 su misura di Claude Code e ZCode*** | Stato: 🔴 NON INIZIATA — parte DOPO le tranche 0-2 della 248. Una bandierina Pro per oggetto (scritta alla applicazione del template, letta dall'editor per chiudere il free) + la migrazione idempotente dei progetti… |
+| **104** | ⛔ **BLOCCATA** | 🤖 Io | **288** | **Formati personalizzati anche in centimetri — *registrata il 5/9: viveva solo nella scheda del cervello 1; la 184 l'ha misurata lo stesso*** | BLOCCATA sulla decisione DPI (tre vie: 96 ovunque a costo zero · 300 nel solo contesto stampa · DPI nel documento, che è migrazione). Il motore delle unità c'è già dalla voce 267; il preset A4 è 2480×3508 (300 DPI) in… |
+| **105** | 🔴 **NON INIZIATA** | 🤖 Io | **294** | **La pagina dell'onestà: cosa non abbiamo costruito (e cosa non faremo mai) — *idea di Marco il 10/9 dal video del progetto Pi («What we didn't build»)*** | DUE SEZIONI PUBBLICHE. «Cosa non faremo MAI»: niente pubblicità; non vendiamo i tuoi dati e non ci addestriamo con i tuoi progetti; nessun ostacolo all'uscita — esporti tutto, sempre; le funzioni essenziali restano… |
+| **106** | 🔴 **NON INIZIATA** | 🤖 Io | **295** | **Genera da schizzo — *Parte A consegnata; modello e stile DECISI da Marco il 7/9: fast-sdxl-controlnet-canny, prompt fisso di casa*** | Disegno uno schizzo a mano libera → l’AI lo trasforma in illustrazione finita. Parte A: rotta con le guardie nell’ordine esatto e chiamata al modello STUBBATA (zero fal). Decisioni di Marco (7/9, registrate lo stesso… |
+| **107** | 🔴 **NON INIZIATA** | 🤖 Io | **296** | **Importare template da Elementor e altre sorgenti — AUTOMATIZZATI — *precisata da Marco il 7/9 («coatta» = forzata; «altre sorgenti» = tutte le repo passate; licenza delegata) e la stessa sera: «gli import non si possono automatizzare?» — SÌ*** | Il flusso di Marco per i suoi export: scarica il file da Elementor, lo lascia nella cartella → il resto va da solo. |
+| **108** | 🔴 **NON INIZIATA** | 🤖 Io | **297** | **Pannello Scarica V2: le quattro scelte residue — *schema Pro/gratis CONFERMATO da Marco il 7/9 («Si confermo») sugli screenshot di Canva; la LETTERA-295 del cervello lo chiamava «voce 295»: nel registro canonico è la 297 — la 295 è Genera da schizzo*** | Stato: 🔴 PRONTA PER LA LETTERA — il pannello esiste (voce 290, 989fdbdb) e NON si sovrascrive: si estende riga per riga. Lo schema confermato: PRO: Qualità (raster) · Sfondo trasparente (raster e SVG) · il formato SVG… |
+| **109** | 🔴 **NON INIZIATA** | 🤖 Io | **299** | **La colonna Elementi in una pagina sola, con l’ordine di automo.ai — *da Marco il 7/9 con lo screenshot dell’editor di automo.ai: «mi piaceva tantissimo l’ordine che aveva dato alla colonna... potevamo rubare tantissimo o tutto»*** | Stato: 🔴 NON INIZIATA — l’analisi dei buchi è fatta (7/9). Il progetto GitHub NON esiste: automo.ai è un prodotto commerciale a sorgente chiusa (la parte design è Desygner, licenziata dentro Automo); niente repo… |
+| **110** | 🟡 **PARZIALE** | 🤖 Io | **300** | **I cancelli rossi dei budget: il conto delle feature di oggi — *emersi la sera del 7/9 alla prima pubblicazione dopo il 2/9: la catena dei cancelli era ferma e il conto delle fusioni del pomeriggio è arrivato tutto insieme*** | Resta promesso: la dieta del pacchetto per ri-stringere il tetto, come vuole la tradizione della voce 197 — resta aperta finché quella non è fatta. |
+| **111** | 🔴 **NON INIZIATA** | 🤖 Io | **302** | **Cornici stile Canva — *richiesta P10 di Marco l'8/9 sera col confronto del poster di Canva (mani disegnate con il paesaggio dentro le forme)*** | Il modello «poster personalizzato» (cornice + foto dentro + testi sotto + salva come modello) si costruisce già oggi con cornici, rimuovi-sfondo e vectorizza. |
+| **112** | 🔴 **NON INIZIATA** | 🤖 Io | **305** | **La barra in basso si spacca e si sovrappone sugli schermi piccoli — *segnalata da Marco il 9/9con screenshot*** | Misurata da ZCode sul vivo (9/9): a 1024×700 la barra page-strip cresce da 76 a 123 px — il blocco miniatura+etichetta è un colonna da 122 px che va a capo dentro una barra pensata alta fissa 76 px, e i comandi restano a… |
+| **113** | 🔴 **NON INIZIATA** | 🤖 Io | **306** | **Livelli magici tra le funzioni AI — *richiesta di Marco il 10/9: «Tra le funzioni AI dovrebbe esserci Livelli magici»*** | Il passo 0 misurerà se manca la voce di menu, se è sepolta altrove o se il nome non la fa cercare. |
+| **114** | 🔴 **NON INIZIATA** | 🤖 Io | **307** | **Il «?» della colonna di sinistra è graficamente diverso dalle altre icone — *richiesta di Marco il 10/9, effetto collaterale della P11 (l'aiuto spostato dal pulsante flottante al «?» di colonna)*** | L'icona deve uniformarsi alle altre della colonna: stesso tratto, stesso peso, stesso corpo. |
+| **115** | 🔴 **NON INIZIATA** | 🤖 Io | **308** | **Impostazioni sotto App, penultimo posto — *richiesta di Marco il 10/9*** | Riordino della colonna di sinistra: la voce Impostazioni scende sotto App, penultimo posto. Tocca l'ordine delle voci di menu e le prove che leggono quelle posizioni. Prove: smoke sull'ordine del menu. LETTERA-342. |
+| **116** | 🔴 **NON INIZIATA** | 🤖 Io | **309** | **Zoom a barra di scorrimento, stile Canva — *P12 del 9/9: «togliere la voce con il + e il - e sostituirli con una barra tipo Canva»*** | La barra orizzontale con maniglia trascinabile e percentuale accanto al posto del + e −; rotella, pizzico e doppio clic = 100% restano. Il numero era rimasto per errore alla 298 (moderazione): rettificato il 10/9. La… |
 
 <details>
-<summary><strong>Apri i dettagli completi delle 118 attività</strong></summary>
+<summary><strong>Apri i dettagli completi delle 116 attività</strong></summary>
 
 ### 1 · 132 · Modalità giorno/notte unica in tutto il sito — *chiesta da Marco il 13/8 dopo il collaudo di /roadmap*
 
@@ -847,7 +845,7 @@
 
 **Prossimo passo:** Cosa manca: estrarre da un progetto una definizione di stile — colori, tipografia, spaziature, trattamento immagini — e applicarla o remixarla su altri progetti, con provenienza e attribuzione visibili.
 
-**Confine completo:** Stato: 🟡 PARZIALE — prima tranche consegnata il 17/8 (cb00db57): stile-remix.ts, stile estratto e riapplicato in modo deterministico, catena di attribuzione e permessi separati, 7/7; restano l'interfaccia, le famiglie e la prova in browser. Tipi: ✨ nuova implementazione · 🎨 miglioramento grafico/UX. Cosa esiste: progetti e template, ma nessun modo di catturare uno stile e riusarlo. Cosa manca: estrarre da un progetto una definizione di stile — colori, tipografia, spaziature, trattamento immagini — e applicarla o remixarla su altri progetti, con provenienza e attribuzione visibili. Confine: condivisione e remix sono permessi separati e opt-in, non una sola spunta; nessun addestramento implicito. Criteri di accettazione: stile estratto e riapplicato in modo deterministico; catena di attribuzione conservata; licenza d uso comprensibile; privacy dei progetti privati intatta. Dipendenze/licenze: licenze a strati per privato, remix e marketing; confini delle dipendenze verificati. Prove: controprova che il remix conserva provenienza e non tocca i progetti privati. Collegamenti: #125 (Community) fornisce autori, moderazione e attribuzione; #142 (template) ne riceve le famiglie; ecosistema creator condiviso, senza duplicare le funzioni di #129 (Gallery). | RETTIFICA (10/9, scheda segnale 34b): «restano l'interfaccia» era falso — dialogo-stile-pubblico.tsx è in main dal 5/9 (9d064ddfa, lettera 315). Il residuo va rimisurato sul codice attuale.
+**Confine completo:** Stato: 🟡 PARZIALE — prima tranche consegnata il 17/8 (cb00db57): stile-remix.ts, stile estratto e riapplicato in modo deterministico, catena di attribuzione e permessi separati, 7/7; l'interfaccia è in main dal 5/9 (9d064ddfa, lettera 315); restano famiglie e prova in browser, da rimisurare sul codice attuale. Tipi: ✨ nuova implementazione · 🎨 miglioramento grafico/UX. Cosa esiste: progetti e template, ma nessun modo di catturare uno stile e riusarlo. Cosa manca: estrarre da un progetto una definizione di stile — colori, tipografia, spaziature, trattamento immagini — e applicarla o remixarla su altri progetti, con provenienza e attribuzione visibili. Confine: condivisione e remix sono permessi separati e opt-in, non una sola spunta; nessun addestramento implicito. Criteri di accettazione: stile estratto e riapplicato in modo deterministico; catena di attribuzione conservata; licenza d uso comprensibile; privacy dei progetti privati intatta. Dipendenze/licenze: licenze a strati per privato, remix e marketing; confini delle dipendenze verificati. Prove: controprova che il remix conserva provenienza e non tocca i progetti privati. Collegamenti: #125 (Community) fornisce autori, moderazione e attribuzione; #142 (template) ne riceve le famiglie; ecosistema creator condiviso, senza duplicare le funzioni di #129 (Gallery). | RETTIFICA (10/9, scheda segnale 34b): «restano l'interfaccia» era falso — dialogo-stile-pubblico.tsx è in main dal 5/9 (9d064ddfa, lettera 315). Il residuo va rimisurato sul codice attuale.
 
 ---
 
@@ -917,9 +915,9 @@
 
 **🔴 NON INIZIATA** · **🤖 Io**
 
-**Prossimo passo:** Stato: 🔴 NON INIZIATA, e ⛔ NON SI APRE prima che la #160 sia chiusa E pubblicata. Tipi: ✨ nuova implementazione · 🎨 miglioramento grafico/UX. Perché esiste: le recensioni del 2026 dicono che l'audio è il punto DEBOLE…
+**Prossimo passo:** Stato: 🔴 NON INIZIATA ma SBLOCCATA (10/9): la #160 è fusa e pubblicata dal 17/8 (29126f7b, deploy 6b381b93) — il blocco di questa riga è caduto. La #160 è fusa e pubblicata dal 17/8 (29126f7b, deploy 6b381b93): il ⛔ di…
 
-**Confine completo:** Stato: 🔴 NON INIZIATA, e ⛔ NON SI APRE prima che la #160 sia chiusa E pubblicata. Tipi: ✨ nuova implementazione · 🎨 miglioramento grafico/UX. Perché esiste: le recensioni del 2026 dicono che l'audio è il punto DEBOLE di Canva — «per un vero controllo della timeline usa CapCut o DaVinci» — e le tre cose che gli mancano sono esattamente le tre che renderebbero Immaginia migliore: (1) tagliare l'audio IN MEZZO (split), che Canva non fa; (2) trascinare l'audio sulla corsia con precisione — nelle presentazioni Canva non ha nemmeno la corsia; (3) più di una traccia fuori dai video — voce sopra musica in una presentazione: Canva ne dà una sola. Il vincolo scritto nella voce: una funzione da fenomeno sopra un audio che sparisce quando chiudi la pagina non è un sorpasso, è una casa senza fondamenta — prima la #160 chiusa e pubblicata, poi questa. Criteri di accettazione: da decidersi all'apertura, con il modello a più tracce della #160 già in produzione come base. Dipendenze/licenze: nessuna nuova; il modello features/durata/audio.ts nasce lista apposta per questo. Prove: alla porta. Collegamenti: #160 è il prerequisito; #91 (timeline a più tracce) è la strada che questa completa; #141 (presentazioni) e #4 (reel) sono le superfici dove il sorpasso si vede. | RETTIFICA (10/9, scheda segnale 34e): il blocco è CADUTO — la 160 è fusa e pubblicata dal 17/8 (29126f7b, deploy 6b381b93). La 165 è APERTA e sbloccata: il ⛔ di questa riga non vale più.
+**Confine completo:** Stato: 🔴 NON INIZIATA ma SBLOCCATA (10/9): la #160 è fusa e pubblicata dal 17/8 (29126f7b, deploy 6b381b93) — il blocco di questa riga è caduto. La #160 è fusa e pubblicata dal 17/8 (29126f7b, deploy 6b381b93): il ⛔ di questa riga è caduto. Tipi: ✨ nuova implementazione · 🎨 miglioramento grafico/UX. Perché esiste: le recensioni del 2026 dicono che l'audio è il punto DEBOLE di Canva — «per un vero controllo della timeline usa CapCut o DaVinci» — e le tre cose che gli mancano sono esattamente le tre che renderebbero Immaginia migliore: (1) tagliare l'audio IN MEZZO (split), che Canva non fa; (2) trascinare l'audio sulla corsia con precisione — nelle presentazioni Canva non ha nemmeno la corsia; (3) più di una traccia fuori dai video — voce sopra musica in una presentazione: Canva ne dà una sola. Il vincolo scritto nella voce: una funzione da fenomeno sopra un audio che sparisce quando chiudi la pagina non è un sorpasso, è una casa senza fondamenta — prima la #160 chiusa e pubblicata, poi questa. Criteri di accettazione: da decidersi all'apertura, con il modello a più tracce della #160 già in produzione come base. Dipendenze/licenze: nessuna nuova; il modello features/durata/audio.ts nasce lista apposta per questo. Prove: alla porta. Collegamenti: #160 è il prerequisito; #91 (timeline a più tracce) è la strada che questa completa; #141 (presentazioni) e #4 (reel) sono le superfici dove il sorpasso si vede. | RETTIFICA (10/9, scheda segnale 34e): il blocco è CADUTO — la 160 è fusa e pubblicata dal 17/8 (29126f7b, deploy 6b381b93). La 165 è APERTA e sbloccata: il ⛔ di questa riga non vale più.
 
 ---
 
@@ -1009,9 +1007,9 @@
 
 **🟡 PARZIALE** · **🤖 Io**
 
-**Prossimo passo:** Stato: 🟡 PARZIALE — codice completo e provato, resta il collaudo sul vivo (ricevuta 29/8).
+**Prossimo passo:** Il codice completo è in main e il collaudo sul vivo è stato eseguito il 29/8 (46dbedc50); resta solo l'orecchio di Marco sull'export.
 
-**Confine completo:** Stato: 🟡 PARZIALE — codice completo e provato, resta il collaudo sul vivo (ricevuta 29/8). La strada senza chiave: Openverse Audio (api.openverse.org, CC — ricerca senza chiave, filtri CC0/BY, anteprima dalle CDN delle fonti). Tab «Musica» nel pannello Media o nello Studio Video: ricerca, ascolto, trascina sulla timeline come traccia audio (la voce 160 apre la strada del file audio; la 91 la multi-traccia). Le licenze CC si mostrano accanto a ogni traccia e viaggiano con l'export — attribuzione dove la licenza la chiede, la stessa onestà di icone-licenze.ts. NON si usa una libreria che mescola licenze senza filtro: solo CC0 e CC-BY filtrate a monte. 29/8 — CONSEGNATA dalla gemella (sessione Windows) sul branch gemella/lavoro: il cancello delle licenze vive in features/musica/musica-libera.ts, puro e provato senza rete — l'URL upstream chiede SOLO license=cc0,by e la risposta pulita butta tutto il resto (by-sa, by-nc, http, doppioni). Due rotte Hono: ricerca con cache di dieci minuti per cortesia verso i limiti dell'anonimo Openverse (20 richieste al minuto, 200 al giorno, misurati; OPENVERSE_API_KEY se un giorno arriva, alza i tetti senza toccare il codice) e scarica con firma HMAC come il proxy immagini — solo gli url che LA RICERCA ha restituito possono essere scaricati; content-type audio, tetto 30 MB, host privati respinti anche dopo redirect. Nel pannello Musica dello Studio Video: ricerca, anteprima DIRETTA dalla CDN della sorgente (media-src https: già in CSP, nessun byte che passa da noi), e il pulsante Usa consegna il File — indistinguibile da un caricamento, quindi traccia della voce 160, timeline e export lo miscelano senza riscritture — insieme a crediti e licenza: entrano nel documento (TracciaAudio.crediti/licenza), restano nel pannello, e con l'export finiscono nei metadati dell'MP4 e sotto il pulsante di download. 13 chiavi i18n ×36. Prove: tests/musica-libera.test.ts 9/9, tsc 0, i18n 0 difetti («Source» francese autorizzata nell'elenco delle identità), lint 0, build verde e budget PASS (editor gzip 502.031/507.400 B). Resta il collaudo sul vivo: ascolto vero, inserimento, export sentito — serve un account, dal browser. Criteri: ricerca che trova, ascolto che parte, traccia sulla timeline che si sente nell'export, licenza mostrata. Collegamenti: #160, #91, #65. | RETTIFICA (10/9, scheda segnale 34d): il collaudo sul vivo è stato eseguito il 29/8 (46dbedc50). Resta solo l'orecchio di Marco sull'export.
+**Confine completo:** Stato: 🟡 COMPLETATA IN ATTESA DEL TUO ORECCHIO SULL'EXPORT. Il collaudo sul vivo è stato eseguito il 29/8 (46dbedc50). Il codice completo è in main e il collaudo sul vivo è stato eseguito il 29/8 (46dbedc50); resta solo l'orecchio di Marco sull'export. La strada senza chiave: Openverse Audio (api.openverse.org, CC — ricerca senza chiave, filtri CC0/BY, anteprima dalle CDN delle fonti). Tab «Musica» nel pannello Media o nello Studio Video: ricerca, ascolto, trascina sulla timeline come traccia audio (la voce 160 apre la strada del file audio; la 91 la multi-traccia). Le licenze CC si mostrano accanto a ogni traccia e viaggiano con l'export — attribuzione dove la licenza la chiede, la stessa onestà di icone-licenze.ts. NON si usa una libreria che mescola licenze senza filtro: solo CC0 e CC-BY filtrate a monte. 29/8 — CONSEGNATA dalla gemella (sessione Windows) sul branch gemella/lavoro: il cancello delle licenze vive in features/musica/musica-libera.ts, puro e provato senza rete — l'URL upstream chiede SOLO license=cc0,by e la risposta pulita butta tutto il resto (by-sa, by-nc, http, doppioni). Due rotte Hono: ricerca con cache di dieci minuti per cortesia verso i limiti dell'anonimo Openverse (20 richieste al minuto, 200 al giorno, misurati; OPENVERSE_API_KEY se un giorno arriva, alza i tetti senza toccare il codice) e scarica con firma HMAC come il proxy immagini — solo gli url che LA RICERCA ha restituito possono essere scaricati; content-type audio, tetto 30 MB, host privati respinti anche dopo redirect. Nel pannello Musica dello Studio Video: ricerca, anteprima DIRETTA dalla CDN della sorgente (media-src https: già in CSP, nessun byte che passa da noi), e il pulsante Usa consegna il File — indistinguibile da un caricamento, quindi traccia della voce 160, timeline e export lo miscelano senza riscritture — insieme a crediti e licenza: entrano nel documento (TracciaAudio.crediti/licenza), restano nel pannello, e con l'export finiscono nei metadati dell'MP4 e sotto il pulsante di download. 13 chiavi i18n ×36. Prove: tests/musica-libera.test.ts 9/9, tsc 0, i18n 0 difetti («Source» francese autorizzata nell'elenco delle identità), lint 0, build verde e budget PASS (editor gzip 502.031/507.400 B). Resta il collaudo sul vivo: ascolto vero, inserimento, export sentito — serve un account, dal browser. Criteri: ricerca che trova, ascolto che parte, traccia sulla timeline che si sente nell'export, licenza mostrata. Collegamenti: #160, #91, #65. | RETTIFICA (10/9, scheda segnale 34d): il collaudo sul vivo è stato eseguito il 29/8 (46dbedc50). Resta solo l'orecchio di Marco sull'export.
 
 ---
 
@@ -1051,9 +1049,9 @@
 
 **🟡 PARZIALE** · **🤖 Io**
 
-**Prossimo passo:** Stato: 🔴 NON INIZIATA — SBLLOCCATA. Tipi: ✨ nuova implementazione · 🤖 AI. Decisioni di Marco (30/8): modello FLUX.1 Fill [dev] via API Replicate ($0,04/immagine — ⚠️ pesi non commerciali: SOLO API, mai self-host);…
+**Prossimo passo:** La cura è in main dal 3/9; resta la scelta di Marco sul fornitore e sulla variante Free.
 
-**Confine completo:** Stato: 🔴 NON INIZIATA — SBLLOCCATA. Tipi: ✨ nuova implementazione · 🤖 AI. Decisioni di Marco (30/8): modello FLUX.1 Fill [dev] via API Replicate ($0,04/immagine — ⚠️ pesi non commerciali: SOLO API, mai self-host); outpainting della FOTO selezionata; quota = quella del generatore immagini (gratis ridotta, Pro/Ultra ampia), costo scalato sui crediti. Documento: docs/OUTPAINTING-SCELTA.md. Criteri: immagine espansa a formato scelto, entra come oggetto modificabile, quota mostrata. Prove: e2e su immagine vera, dimensioni misurate. | RETTIFICA (10/9, scheda segnale 34a): NON è non-iniziata — /api/outpaint e il pannello sono in main dal 3/9 (c4748b274: fal flux-pro/v1/fill a 0,05 $, cancello 403 Pro-only), CONTRO la decisione del 30/8 (Replicate FLUX.1 Fill a 0,04 $, variante Free ridotta). A Marco la scelta: fal/Replicate e il Free ridotto.
+**Confine completo:** Stato: 🟡 IN PRODUZIONE CONTRO LA DECISIONE. Tipi: ✨ nuova implementazione · 🤖 AI. La cura è in main dal 3/9; resta la scelta di Marco sul fornitore e sulla variante Free. Decisioni di Marco (30/8): modello FLUX.1 Fill [dev] via API Replicate ($0,04/immagine — ⚠️ pesi non commerciali: SOLO API, mai self-host); outpainting della FOTO selezionata; quota = quella del generatore immagini (gratis ridotta, Pro/Ultra ampia), costo scalato sui crediti. Documento: docs/OUTPAINTING-SCELTA.md. Criteri: immagine espansa a formato scelto, entra come oggetto modificabile, quota mostrata. Prove: e2e su immagine vera, dimensioni misurate. | RETTIFICA (10/9, scheda segnale 34a): NON è non-iniziata — /api/outpaint e il pannello sono in main dal 3/9 (c4748b274: fal flux-pro/v1/fill a 0,05 $, cancello 403 Pro-only), CONTRO la decisione del 30/8 (Replicate FLUX.1 Fill a 0,04 $, variante Free ridotta). A Marco la scelta: fal/Replicate e il Free ridotto.
 
 ---
 
@@ -1195,17 +1193,7 @@
 
 ---
 
-### 102 · 278 · Musica: riga viva, onda animata, barra di progresso e salti da 10 secondi — *chiesta da Marco il 31/8; disegno nuovo l'11/9 con la foto di Spotify*
-
-**🔴 NON INIZIATA** · **🤖 Io**
-
-**Prossimo passo:** Criteri: nessun nuovo state globale, l'effetto sparisce in pausa (resta un bordo tenue), il seek non fa partire download nuovi.
-
-**Confine completo:** Stato: 🔴 NON INIZIATA. Tipi: 🎨 miglioramento grafico/UX · ✨ piccola implementazione. Il disegno nuovo (11/9, LETTERA-237 in main): l'onda animata sostituisce la luce che gira, e si aggiungono i due tasti di salto veloce ±10 secondi dentro lo stesso brano (mai oltre i limiti). File: \src/features/editor/components/musica-media.tsx\ (150 righe, un solo \Audio\ condiviso in \audioRef\, stato \inAscolto\ = id della riga in riproduzione, righe con classe \rounded-lg border border-border/70 p-2 text-[13px]\). Tre cure: (1) luce che gira attorno alla riga in ascolto — anello conico CSS in rotazione (\conic-gradient\ + keyframes, GPU, solo sulla riga attiva, \prefers-reduced-motion\ rispettato); (2) barra di progresso con \timeupdate\: avanzamento, trascinamento per il seek, tempo trascorso/totale; (3) igiene: cleanup alla smontatura, una sola fonte sonora, pausa al cambio riga. Criteri: nessun nuovo state globale, l'effetto sparisce in pausa (resta un bordo tenue), il seek non fa partire download nuovi. Prove: e2e con audio di prova servito da rotta locale — play accende l'effetto (testid), la barra avanza, il trascinamento cambia \currentTime\, pausa ferma tutto; unitarie sulla formattazione del tempo e sui limiti dei salti ±10 s. LETTERA-237 (docs/PROMPT-GEMELLO1-237-musica-onda-e-salti.md).
-
----
-
-### 103 · 292 · I quattro tetti alzati senza voce: la correzione — *errore di ZCode, correzione ordinata da Marco («PUNTO 4 SÌ»)*
+### 102 · 292 · I quattro tetti alzati senza voce: la correzione — *errore di ZCode, correzione ordinata da Marco («PUNTO 4 SÌ»)*
 
 **🔴 NON INIZIATA** · **🤖 Io**
 
@@ -1215,7 +1203,7 @@
 
 ---
 
-### 104 · 293 · La corona Pro sugli oggetti: bandierina Pro per contenuto e migrazione dei dati esistenti — *staccata dalla 248 su misura di Claude Code e ZCode*
+### 103 · 293 · La corona Pro sugli oggetti: bandierina Pro per contenuto e migrazione dei dati esistenti — *staccata dalla 248 su misura di Claude Code e ZCode*
 
 **⛔ BLOCCATA** · **🤖 Io**
 
@@ -1225,7 +1213,7 @@
 
 ---
 
-### 105 · 288 · Formati personalizzati anche in centimetri — *registrata il 5/9: viveva solo nella scheda del cervello 1; la 184 l'ha misurata lo stesso*
+### 104 · 288 · Formati personalizzati anche in centimetri — *registrata il 5/9: viveva solo nella scheda del cervello 1; la 184 l'ha misurata lo stesso*
 
 **⛔ BLOCCATA** · **🤖 Io**
 
@@ -1235,7 +1223,7 @@
 
 ---
 
-### 106 · 294 · La pagina dell'onestà: cosa non abbiamo costruito (e cosa non faremo mai) — *idea di Marco il 10/9 dal video del progetto Pi («What we didn't build»)*
+### 105 · 294 · La pagina dell'onestà: cosa non abbiamo costruito (e cosa non faremo mai) — *idea di Marco il 10/9 dal video del progetto Pi («What we didn't build»)*
 
 **🔴 NON INIZIATA** · **🤖 Io**
 
@@ -1245,7 +1233,7 @@
 
 ---
 
-### 107 · 295 · Genera da schizzo — *Parte A consegnata; modello e stile DECISI da Marco il 7/9: fast-sdxl-controlnet-canny, prompt fisso di casa*
+### 106 · 295 · Genera da schizzo — *Parte A consegnata; modello e stile DECISI da Marco il 7/9: fast-sdxl-controlnet-canny, prompt fisso di casa*
 
 **🔴 NON INIZIATA** · **🤖 Io**
 
@@ -1255,7 +1243,7 @@
 
 ---
 
-### 108 · 296 · Importare template da Elementor e altre sorgenti — AUTOMATIZZATI — *precisata da Marco il 7/9 («coatta» = forzata; «altre sorgenti» = tutte le repo passate; licenza delegata) e la stessa sera: «gli import non si possono automatizzare?» — SÌ*
+### 107 · 296 · Importare template da Elementor e altre sorgenti — AUTOMATIZZATI — *precisata da Marco il 7/9 («coatta» = forzata; «altre sorgenti» = tutte le repo passate; licenza delegata) e la stessa sera: «gli import non si possono automatizzare?» — SÌ*
 
 **🔴 NON INIZIATA** · **🤖 Io**
 
@@ -1265,7 +1253,7 @@
 
 ---
 
-### 109 · 297 · Pannello Scarica V2: le quattro scelte residue — *schema Pro/gratis CONFERMATO da Marco il 7/9 («Si confermo») sugli screenshot di Canva; la LETTERA-295 del cervello lo chiamava «voce 295»: nel registro canonico è la 297 — la 295 è Genera da schizzo*
+### 108 · 297 · Pannello Scarica V2: le quattro scelte residue — *schema Pro/gratis CONFERMATO da Marco il 7/9 («Si confermo») sugli screenshot di Canva; la LETTERA-295 del cervello lo chiamava «voce 295»: nel registro canonico è la 297 — la 295 è Genera da schizzo*
 
 **🔴 NON INIZIATA** · **🤖 Io**
 
@@ -1275,17 +1263,7 @@
 
 ---
 
-### 110 · 298 · Segnalare alla moderazione richieste e messaggi — *residuo dichiarato della voce 36 al momento della sua chiusura (7/9)*
-
-**🔴 NON INIZIATA** · **🤖 Io**
-
-**Prossimo passo:** Ciò che resta fuori è il gesto di SEGNALE: un utente segnala alla moderazione una richiesta di contatto o un messaggio ricevuto (come esiste già per la community).
-
-**Confine completo:** Stato: 🔴 NON INIZIATA — piccola e confinata. I contatti fra chi crea e chi cerca sono in produzione (voce 36, CHIUSA: richiesta_contatto dal 13/8 col freno condiviso, 14 prove). Ciò che resta fuori è il gesto di SEGNALE: un utente segnala alla moderazione una richiesta di contatto o un messaggio ricevuto (come esiste già per la community). Criteri: il pulsante «segnala» su richiesta e su messaggio; la segnalazione atterra nella console di moderazione esistente; chi segnala riceve riscontro. Prove: e2e segnala→console; unit sul freno condiviso. | RETTIFICA (10/9, scheda segnale 34f): la metà «richieste» è in produzione dal 16/8 (contatti.ts:237-323). Il residuo è la sola metà «messaggi».
-
----
-
-### 111 · 299 · La colonna Elementi in una pagina sola, con l’ordine di automo.ai — *da Marco il 7/9 con lo screenshot dell’editor di automo.ai: «mi piaceva tantissimo l’ordine che aveva dato alla colonna... potevamo rubare tantissimo o tutto»*
+### 109 · 299 · La colonna Elementi in una pagina sola, con l’ordine di automo.ai — *da Marco il 7/9 con lo screenshot dell’editor di automo.ai: «mi piaceva tantissimo l’ordine che aveva dato alla colonna... potevamo rubare tantissimo o tutto»*
 
 **🔴 NON INIZIATA** · **🤖 Io**
 
@@ -1295,7 +1273,7 @@
 
 ---
 
-### 112 · 300 · I cancelli rossi dei budget: il conto delle feature di oggi — *emersi la sera del 7/9 alla prima pubblicazione dopo il 2/9: la catena dei cancelli era ferma e il conto delle fusioni del pomeriggio è arrivato tutto insieme*
+### 110 · 300 · I cancelli rossi dei budget: il conto delle feature di oggi — *emersi la sera del 7/9 alla prima pubblicazione dopo il 2/9: la catena dei cancelli era ferma e il conto delle fusioni del pomeriggio è arrivato tutto insieme*
 
 **🟡 PARZIALE** · **🤖 Io**
 
@@ -1305,7 +1283,7 @@
 
 ---
 
-### 113 · 302 · Cornici stile Canva — *richiesta P10 di Marco l'8/9 sera col confronto del poster di Canva (mani disegnate con il paesaggio dentro le forme)*
+### 111 · 302 · Cornici stile Canva — *richiesta P10 di Marco l'8/9 sera col confronto del poster di Canva (mani disegnate con il paesaggio dentro le forme)*
 
 **🔴 NON INIZIATA** · **🤖 Io**
 
@@ -1315,7 +1293,7 @@
 
 ---
 
-### 114 · 305 · La barra in basso si spacca e si sovrappone sugli schermi piccoli — *segnalata da Marco il 9/9con screenshot*
+### 112 · 305 · La barra in basso si spacca e si sovrappone sugli schermi piccoli — *segnalata da Marco il 9/9con screenshot*
 
 **🔴 NON INIZIATA** · **🤖 Io**
 
@@ -1325,7 +1303,7 @@
 
 ---
 
-### 115 · 306 · Livelli magici tra le funzioni AI — *richiesta di Marco il 10/9: «Tra le funzioni AI dovrebbe esserci Livelli magici»*
+### 113 · 306 · Livelli magici tra le funzioni AI — *richiesta di Marco il 10/9: «Tra le funzioni AI dovrebbe esserci Livelli magici»*
 
 **🔴 NON INIZIATA** · **🤖 Io**
 
@@ -1335,7 +1313,7 @@
 
 ---
 
-### 116 · 307 · Il «?» della colonna di sinistra è graficamente diverso dalle altre icone — *richiesta di Marco il 10/9, effetto collaterale della P11 (l'aiuto spostato dal pulsante flottante al «?» di colonna)*
+### 114 · 307 · Il «?» della colonna di sinistra è graficamente diverso dalle altre icone — *richiesta di Marco il 10/9, effetto collaterale della P11 (l'aiuto spostato dal pulsante flottante al «?» di colonna)*
 
 **🔴 NON INIZIATA** · **🤖 Io**
 
@@ -1345,7 +1323,7 @@
 
 ---
 
-### 117 · 308 · Impostazioni sotto App, penultimo posto — *richiesta di Marco il 10/9*
+### 115 · 308 · Impostazioni sotto App, penultimo posto — *richiesta di Marco il 10/9*
 
 **🔴 NON INIZIATA** · **🤖 Io**
 
@@ -1355,7 +1333,7 @@
 
 ---
 
-### 118 · 309 · Zoom a barra di scorrimento, stile Canva — *P12 del 9/9: «togliere la voce con il + e il - e sostituirli con una barra tipo Canva»*
+### 116 · 309 · Zoom a barra di scorrimento, stile Canva — *P12 del 9/9: «togliere la voce con il + e il - e sostituirli con una barra tipo Canva»*
 
 **🔴 NON INIZIATA** · **🤖 Io**
 

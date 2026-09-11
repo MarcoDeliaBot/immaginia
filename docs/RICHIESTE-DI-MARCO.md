@@ -116,6 +116,10 @@ Nota P12: la voce 74 e richiamata per le cornici gia esistenti; resta da assegna
 
 | P18 (10/9) | «Impostazioni deve stare sotto App (penultimo posto)» | riordino della colonna di sinistra | **voce 308**, LETTERA-342 da emettere | da fare |
 
+| P19 (11/9) | «nel pannello Musica dell'editor, onda animata, barra di progresso e tasti avanti/indietro veloce di 10 secondi dentro lo stesso brano» (con foto di Spotify) | è la voce 278 col disegno nuovo: onda animata stile Spotify sulla riga in ascolto, barra di progresso, salti ±10 s | **voce 278 aggiornata l'11/9** col disegno nuovo; LETTERA-237 pronta sul ramo scheda e fusa in main (f132767aa) | da fare |
+
+*(Nota del 12/9: la riga P19 era stata registrata l'11/9 ma è risultata persa in una sovrascrittura del file — ripristinata alla riscrittura delle sette righe del segnale 38.)*
+
 | P15b (10/9) | «Fondi claude/199… Poi rifondi cervello/scheda-cantiere» | fusione 199 con correzione urlFotoCampagna + sesta scrittura della scheda | **ESEGUITO lo stesso giorno** (0b2af17ab, a135a5520) | ✓ chiusa |
 
 | P15c (10/9) | «La lettera 338 ha una premessa vecchia… riduci alla sola UI» | la rotta /api/voce è in main dalla catena 147-149-150 | **ESEGUITO**: lettera ridotta e committata (d18f05431), poi data a Gemello 1 | ✓ consegnata e fusa (PR #48) |
