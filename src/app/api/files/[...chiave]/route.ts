@@ -59,6 +59,29 @@ export async function GET(
     return NextResponse.json({ error: "chiave-non-valida" }, { status: 400 });
   }
 
+  // ── VOCE 135 (lettera 227): L'ARCHIVIO NON RISPONDE ──
+  // Un'immagine rimossa dalla raccolta resta nel bucket, ma il suo
+  // COLLEGAMENTO deve sparire per il cliente: «non trovato» con lo STESSO
+  // corpo dell'oggetto assente — il collegamento sparisce senza confessare
+  // l'archivio (D4). Solo per le chiavi `generate/`: le altre non pagano una
+  // lettura in più. Tabella o colonna assente (migrazione non ancora passata)
+  // → si passa come oggi: il dubbio non costa a chi guarda.
+  if (chiave.startsWith("generate/")) {
+    try {
+      const { db } = await import("@/db/drizzle");
+      const { sql } = await import("drizzle-orm");
+      const r = await db.execute(
+        sql`SELECT "rimossaIl" FROM "immagine_generata" WHERE "chiave" = ${chiave} LIMIT 1`,
+      );
+      const riga = (r as { rows?: Array<Record<string, unknown>> }).rows?.[0];
+      if (riga && (riga["rimossaIl"] ?? null) !== null) {
+        return NextResponse.json({ error: "non-trovato" }, { status: 404 });
+      }
+    } catch {
+      // migrazione non passata o database giù: si comporta come ieri
+    }
+  }
+
   // ⚠️ IL TETTO SULLE LETTURE (Class B), 8/8. Ogni `GetObject` verso R2 e'
   // un'operazione fatturata: senza un tetto, «zero addebiti» non e'
   // dimostrabile nel caso peggiore. La riserva operativa resta al raccoglitore.
