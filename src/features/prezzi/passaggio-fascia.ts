@@ -72,6 +72,9 @@ export const giriPerUnAnno = (periodicita: Periodicita): number =>
 export const programmaDopoIlPrimoAnno = (
   env: Ambiente,
   fascia: { piano: Piano; periodicita: Periodicita; fase: FasePro },
+  // VOCE 100 (lettera 222): i giri RESTANTI del primo anno, per chi riattiva
+  // a orologio già partito. Assente → i dodici di sempre.
+  giri?: number,
 ): ProgrammaPrezzo | null => {
   if (fascia.piano !== "pro") return null;
   if (fascia.fase !== "primoAnno") return null;
@@ -86,10 +89,10 @@ export const programmaDopoIlPrimoAnno = (
   // evita di costruirci sopra.
   if (primoAnno.priceId === rinnovo.priceId) return null;
 
-  const giri = giriPerUnAnno(fascia.periodicita);
+  const durata = giri ?? giriPerUnAnno(fascia.periodicita);
   return {
-    fasi: [{ priceId: primoAnno.priceId, giri }, { priceId: rinnovo.priceId }],
-    giriPrimaFase: giri,
+    fasi: [{ priceId: primoAnno.priceId, giri: durata }, { priceId: rinnovo.priceId }],
+    giriPrimaFase: durata,
   };
 };
 
