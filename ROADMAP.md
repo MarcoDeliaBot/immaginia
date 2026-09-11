@@ -1425,6 +1425,27 @@ tool-pages) passano dal rito in staging. **In attesa di Marco**: la 229
 (la pagina dell'onestà, PR #60) parte solo col suo sì sulle righe en/it —
 4 MAI e 2 ANCORA — nella tabella in cima alla PR.
 
+(13) Il giro 202-229 di Gemello 2 è rientrato e fuso una alla volta, coi
+cancelli per ciascuna: **220** (voce 298 CHIUSA: il pulsante «Segnala» sui
+messaggi con il freno condiviso e il ticket ad alta priorità, PR #52),
+**219** (voce 163: ruoli nominati, self-moderazione 403, migrazione
+0009_moderazione_propostoda), **218** (voce 161 tranche 1: regalare/frenare
+quota AI per persona, migrazione 0010_quota_persona, gli 11 lettori su
+tettoAiDi), **222** (voci 100-102: faseDovuta con memoria, il posto atomico
+delle promo, il preavviso del prezzo futuro), **221** (voce 192 tranche 2: la
+riga governa l'apertura, 402 pro-required anche sui predefiniti), **227**
+(voce 135: rimuovi dalla raccolta con ripristino 7 giorni, migrazione
+0011_rimozione_raccolta), **226** (voce 122: ARRESTO ALLA MISURA — le
+scritture Community passano da getDbTx WebSocket e il finto locale parla solo
+Neon-HTTP; consegna la misura e le tre strade di sblocco, PR #57). **Le
+quattro migrazioni (0008_consumo_ai_giorno, 0009_moderazione_propostoda,
+0010_quota_persona, 0011_rimozione_raccolta) sono state applicate sul vivo col
+migratore 194 PRIMA del deploy** (secco 3 → applica 0 → secco 0), come vuole
+la disciplina col deploy automatico attivo. www serve c39a9d0fe (health ok).
+Restano aperti del giro: i quattro criteri di tranche 2 al cancello (fascia
+contata dal server, contatore posti, rincaro programmato, pagine-strumento
+registrate) e la 229 che aspetta il sì di Marco sulle righe dell'onestà.
+
 ## ✅ 9/9 (1) — Tre voci nuove dal Cantiere (302, 303, 304) e la ricevuta del pulsante tolto
 
 La notte ha pubblicato due revisioni: **f72e1940** (la catena del 7-8/9: fusione PR #44, i dizionari riparati, il trialId, le cure dello staging) e **ae99e5b9** (la P11: il pulsante viola con le stelline esce dall'editor — l'aiuto resta al «?» della colonna sinistra). Le tre voci nuove arrivano dal Cantiere di Claude e sono integrate nei registri da ZCode: **302** le cornici stile Canva (P10 di Marco), **303** Note e Cronologia nella barra delle pagine (chiude la decisione del 7/9), **304** la data inglese della roadmap indietro di un giorno (contenuti.ts). Corretto il censimento: la richiesta della barra di zoom di Marco (P12) era già la voce 298 della scheda del Cantiere. Resta aperta per Marco la decisione sul nuovo controllo del gate (dataAggiornamento == UPDATED_AT). Contatore: 97 → 100 voci aperte. In serata Marco segnala il bug della barra in basso sugli schermi piccoli (voce 305): misurata, registrata con le misure al vivo. In mattinata Marco segnala la regression della demo (P14): l'esenzione «esporta» alla guardia della demo, entrata con la fusione dei sei percorsi, permetteva di scaricare senza registrarsi — guardia ripristinata, cartellino onesto in 36 lingue, test allineato. Fusa anche la cura del 4/9 mai entrata in main: il 404 della fatturazione per chi ha un piano assegnato e non pagato diventa 409 «piano-assegnato» senza chiamare Stripe, con il testo dedicato in Account (ramo claude/151-fatturazione-assegnato-bis, 9e908781 — le 3 prove verdi,Gemello 2 si è fermata al passo 0 come ordinato). Nel pomeriggio è fusa la ramo claude/295-genera-da-schizzo con TRE consegne mai entrate in main: la voce 60 (il vettoriale AI: dal testo all'illustrazione vettoriale), la voce 295 parte A (il pannello export stile Canva) e la LETTERA 331 (voce 117, parte aperta: il registro COMPLETO delle generazioni — tabella append-only v69 con operazione, modello, esito e costo stimato, il writer INSERT-only, la scrittura collegata in outpaint/ricostruisci/segmenta, la console Admin con degrado morbido, la mappa del migratore 194 rigenerata).
