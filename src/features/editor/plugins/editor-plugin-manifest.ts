@@ -206,18 +206,6 @@ export const EDITOR_PLUGIN_MANIFEST = [
     },
   },
   {
-    id: "settings",
-    panel: true,
-    rail: {
-      key: "settings",
-      labelKey: "rail.settings",
-      icon: Settings,
-      defaultVisible: true,
-      configurable: false,
-      testId: "sidebar-settings",
-    },
-  },
-  {
     id: "diagram",
     panel: true,
     rail: {
@@ -385,6 +373,21 @@ export const EDITOR_PLUGIN_MANIFEST = [
       defaultVisible: true,
       configurable: true,
       testId: "sidebar-apps",
+    },
+  },
+  // ── VOCE 308 (incarico 342): Impostazioni scende sotto App, penultimo
+  // posto della colonna (l'ultimo è il «?» dell'aiuto, voce fissa). Ordine
+  // di Marco 10/9 (P18): una voce sola si muove, le altre non cambiano posto.
+    {
+    id: "settings",
+    panel: true,
+    rail: {
+      key: "settings",
+      labelKey: "rail.settings",
+      icon: Settings,
+      defaultVisible: true,
+      configurable: false,
+      testId: "sidebar-settings",
     },
   },
 ] as const satisfies readonly EditorPluginDefinition[];
