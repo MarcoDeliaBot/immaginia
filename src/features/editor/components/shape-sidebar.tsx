@@ -1250,7 +1250,7 @@ export const ShapeSidebar = ({
                       <>
                         {Object.keys(BASIC).slice(0, 5).map((id) => {
                           const B = BASIC[id];
-                          const I = B.icon as any;
+                          const I = B.icon as ComponentType<{ className?: string }>;
                           return (
                             <button
                               key={id}
