@@ -115,7 +115,8 @@ export const QUOTE = {
     brandKit: 15,
     canzoniMese: 30,
     canzoniBonus: 10,
-    aiMese: 1_500,
+    aiMese: 1_200,
+
   },
 } as const;
 

@@ -174,7 +174,7 @@ export const COSA_C_E_NEL_PRO = [
 export const COSA_C_E_NELL_ULTRA = [
   "Tutto quello che c'è nel Pro, senza eccezioni",
   "Fino a 15 Brand Kit: il massimo che il sistema consente, a chiunque",
-  "1.500 operazioni AI al mese: quasi quattro volte il Pro",
+  "1.200 operazioni AI al mese: tre volte il Pro",
   "Canzoni con voce: 30 al mese, più 10 di bonus se finisci le prime — in arrivo",
   "100 GB di spazio: circa centomila foto compresse",
   "Le novità in prova per primo, prima che escano per tutti",

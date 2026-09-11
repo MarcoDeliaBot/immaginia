@@ -118,3 +118,34 @@ export const statoQuota = (
  */
 export const meseDi = (quando: Date): string =>
   `${quando.getUTCFullYear()}-${String(quando.getUTCMonth() + 1).padStart(2, "0")}`;
+
+
+/** La chiave giorno in UTC, stessa legge del mese (voce 162). */
+export const giornoDi = (quando: Date): string =>
+  quando.toISOString().slice(0, 10);
+
+/** I tetti giornalieri per piano. `null` = nessun tetto. */
+export const QUOTA_GIORNALIERA: Record<string, number | null> = {
+  gratis: 5,
+  pro: 25,
+  ultra: null,
+};
+
+export interface StatoGiorno {
+  usate: number;
+  quota: number | null;
+  restanti: number | null;
+  esaurita: boolean;
+  sbloccaAlle: string | null;
+}
+
+/** Lo stato giornaliero: quante operazioni AI care ha fatto oggi, e se può farne altre. */
+export const statoQuotaGiorno = (
+  usateOggi: number,
+  piano: string,
+): StatoGiorno => {
+  const quota = QUOTA_GIORNALIERA[piano] ?? null;
+  if (quota === null) return { usate: usateOggi, quota: null, restanti: null, esaurita: false, sbloccaAlle: null };
+  const restanti = Math.max(0, quota - usateOggi);
+  return { usate: usateOggi, quota, restanti, esaurita: restanti <= 0, sbloccaAlle: null };
+};
