@@ -540,7 +540,7 @@ export const fr: Record<TranslationKey, string> = {
   "ai.write.title": "Écrire le texte",
   "ai.write.subtitle": "Titres et légendes pour votre design",
   "ai.expand.title": "Étendre l'image",
-  "ai.expand.direzione": "Direction",
+  "ai.expand.direzione": "Sens",
   "ai.expand.dir.sinistra": "Gauche",
   "ai.expand.dir.destra": "Droite",
   "ai.expand.dir.alto": "Haut",

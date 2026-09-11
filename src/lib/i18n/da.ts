@@ -546,7 +546,7 @@ export const da: Record<TranslationKey, string> = {
   "ai.expand.direzione": "Retning",
   "ai.expand.dir.sinistra": "Venstre",
   "ai.expand.dir.destra": "Højre",
-  "ai.expand.dir.alto": "Top",
+  "ai.expand.dir.alto": "Opefter",
   "ai.expand.dir.basso": "Bund",
   "ai.expand.pixel": "Udvidelse: {px} px",
   "ai.expand.errore": "Jeg kunne ikke udvide billedet.",

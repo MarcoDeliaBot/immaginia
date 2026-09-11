@@ -469,7 +469,9 @@ export const AiSidebar = ({
       );
       if (!expanded) throw new Error(t("ai.expand.erroreCarica"));
       toast.success(t("ai.expand.title"));
-      setMode("menu");
+      // Voce 254/207: il pannello NON si richiude al successo — la quota che
+      // resta (espandi-messaggio) sarebbe sparita subito dopo il clic, e il
+      // criterio di Marco è che la quota si veda.
       fineElaborazione(editor.canvas);
     } catch (error) {
       const message = error instanceof Error
@@ -700,7 +702,7 @@ export const AiSidebar = ({
             />
             <Action
               icon={Expand}
-              data-testid="ai-entra-espandi"
+              testid="ai-entra-espandi"
               title={t("ai.expand.title")}
               subtitle={t("ai.expand.subtitle")}
               onClick={() => {
