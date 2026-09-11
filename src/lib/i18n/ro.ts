@@ -469,6 +469,8 @@ export const ro: Record<TranslationKey, string> = {
   "footer.zoomIn": "Mărește",
   "footer.zoomOut": "Micșorează",
   "footer.zoomFit": "Potrivește la ecran",
+  "footer.zoomLevel": "Nivel de zoom",
+  "footer.zoom100": "Zoom la 100 %",
   "footer.grid": "Grilă",
   "footer.guides": "Ghidaje",
   "footer.rulers": "Rigle",

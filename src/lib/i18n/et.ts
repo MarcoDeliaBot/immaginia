@@ -469,6 +469,8 @@ export const et: Record<TranslationKey, string> = {
   "footer.zoomIn": "Suurenda",
   "footer.zoomOut": "Vähenda",
   "footer.zoomFit": "Sobita ekraanile",
+  "footer.zoomLevel": "Suurenduse tase",
+  "footer.zoom100": "Suurenda 100%-ni",
   "footer.grid": "Ruudustik",
   "footer.guides": "Abijooned",
   "footer.rulers": "Joonlauad",

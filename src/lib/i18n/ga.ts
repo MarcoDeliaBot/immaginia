@@ -469,6 +469,8 @@ export const ga: Record<TranslationKey, string> = {
   "footer.zoomIn": "Zúmáil isteach",
   "footer.zoomOut": "Zúmáil amach",
   "footer.zoomFit": "Oiriúnaigh don scáileán",
+  "footer.zoomLevel": "Leibhéal súmála",
+  "footer.zoom100": "Súmáil go 100 %",
   "footer.grid": "Greille",
   "footer.guides": "Treoirlínte",
   "footer.rulers": "Rialóirí",

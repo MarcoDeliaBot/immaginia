@@ -78,6 +78,8 @@ export const ja: Record<TranslationKey, string> = {
   "footer.zoomIn": "拡大",
   "footer.zoomOut": "縮小",
   "footer.zoomFit": "画面に合わせる",
+  "footer.zoomLevel": "ズームレベル",
+  "footer.zoom100": "100%にズーム",
   "footer.grid": "グリッド",
   "footer.guides": "ガイド",
   "footer.rulers": "ルーラー",

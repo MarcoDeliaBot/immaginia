@@ -469,6 +469,8 @@ export const da: Record<TranslationKey, string> = {
   "footer.zoomIn": "Zoom ind",
   "footer.zoomOut": "Zoom ud",
   "footer.zoomFit": "Tilpas til skærmen",
+  "footer.zoomLevel": "Zoomniveau",
+  "footer.zoom100": "Zoom til 100 %",
   "footer.grid": "Gitter",
   "footer.guides": "Hjælpelinjer",
   "footer.rulers": "Linealer",

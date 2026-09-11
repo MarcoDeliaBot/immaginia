@@ -469,6 +469,8 @@ export const be: Record<TranslationKey, string> = {
   "footer.zoomIn": "Наблізіць",
   "footer.zoomOut": "Аддаліць",
   "footer.zoomFit": "Падагнаць пад экран",
+  "footer.zoomLevel": "Узровень маштабу",
+  "footer.zoom100": "Маштаб 100 %",
   "footer.grid": "Сетка",
   "footer.guides": "Накіроўныя",
   "footer.rulers": "Лінейкі",

@@ -78,6 +78,8 @@ export const zh: Record<TranslationKey, string> = {
   "footer.zoomIn": "放大",
   "footer.zoomOut": "缩小",
   "footer.zoomFit": "适应屏幕",
+  "footer.zoomLevel": "缩放级别",
+  "footer.zoom100": "缩放至 100%",
   "footer.grid": "网格",
   "footer.guides": "参考线",
   "footer.rulers": "标尺",

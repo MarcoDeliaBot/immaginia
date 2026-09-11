@@ -469,6 +469,8 @@ export const lt: Record<TranslationKey, string> = {
   "footer.zoomIn": "Priartinti",
   "footer.zoomOut": "Nutolinti",
   "footer.zoomFit": "Pritaikyti prie ekrano",
+  "footer.zoomLevel": "Mastelio lygis",
+  "footer.zoom100": "Mastelis 100 %",
   "footer.grid": "Tinklelis",
   "footer.guides": "Kreipiamosios",
   "footer.rulers": "Liniuotės",

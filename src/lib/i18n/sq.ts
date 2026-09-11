@@ -466,6 +466,8 @@ export const sq: Record<TranslationKey, string> = {
   "footer.zoomIn": "Zmadho",
   "footer.zoomOut": "Zvogëlo",
   "footer.zoomFit": "Përshtat me ekranin",
+  "footer.zoomLevel": "Niveli i zmadhimit",
+  "footer.zoom100": "Zmadho në 100 %",
   "footer.grid": "Rrjetë",
   "footer.guides": "Udhëzuese",
   "footer.rulers": "Vizore",

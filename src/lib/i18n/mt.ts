@@ -469,6 +469,8 @@ export const mt: Record<TranslationKey, string> = {
   "footer.zoomIn": "Kabbar",
   "footer.zoomOut": "Ċekken",
   "footer.zoomFit": "Aġġusta mal-iskrin",
+  "footer.zoomLevel": "Livell ta' żoom",
+  "footer.zoom100": "Żoom għal 100 %",
   "footer.grid": "Grilja",
   "footer.guides": "Gwidi",
   "footer.rulers": "Rigi",

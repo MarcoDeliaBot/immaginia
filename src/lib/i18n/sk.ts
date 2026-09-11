@@ -469,6 +469,8 @@ export const sk: Record<TranslationKey, string> = {
   "footer.zoomIn": "Priblížiť",
   "footer.zoomOut": "Oddialiť",
   "footer.zoomFit": "Prispôsobiť obrazovke",
+  "footer.zoomLevel": "Úroveň priblíženia",
+  "footer.zoom100": "Priblížiť na 100 %",
   "footer.grid": "Mriežka",
   "footer.guides": "Vodidlá",
   "footer.rulers": "Pravítka",

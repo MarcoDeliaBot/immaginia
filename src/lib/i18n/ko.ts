@@ -78,6 +78,8 @@ export const ko: Record<TranslationKey, string> = {
   "footer.zoomIn": "확대",
   "footer.zoomOut": "축소",
   "footer.zoomFit": "화면에 맞추기",
+  "footer.zoomLevel": "확대/축소 수준",
+  "footer.zoom100": "100%로 확대/축소",
   "footer.grid": "격자",
   "footer.guides": "안내선",
   "footer.rulers": "눈금자",

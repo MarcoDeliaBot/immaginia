@@ -469,6 +469,8 @@ export const nl: Record<TranslationKey, string> = {
   "footer.zoomIn": "Inzoomen",
   "footer.zoomOut": "Uitzoomen",
   "footer.zoomFit": "Passend maken",
+  "footer.zoomLevel": "Zoomniveau",
+  "footer.zoom100": "Zoom naar 100 %",
   "footer.grid": "Raster",
   "footer.guides": "Hulplijnen",
   "footer.rulers": "Linialen",

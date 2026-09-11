@@ -469,6 +469,8 @@ export const el: Record<TranslationKey, string> = {
   "footer.zoomIn": "Μεγέθυνση",
   "footer.zoomOut": "Σμίκρυνση",
   "footer.zoomFit": "Προσαρμογή στην οθόνη",
+  "footer.zoomLevel": "Επίπεδο μεγέθυνσης",
+  "footer.zoom100": "Μεγέθυνση στο 100 %",
   "footer.grid": "Πλέγμα",
   "footer.guides": "Οδηγοί",
   "footer.rulers": "Χάρακες",

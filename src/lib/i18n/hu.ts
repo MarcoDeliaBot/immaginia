@@ -469,6 +469,8 @@ export const hu: Record<TranslationKey, string> = {
   "footer.zoomIn": "Nagyítás",
   "footer.zoomOut": "Kicsinyítés",
   "footer.zoomFit": "Képernyőhöz igazítás",
+  "footer.zoomLevel": "Nagyítási szint",
+  "footer.zoom100": "Nagyítás 100 %-ra",
   "footer.grid": "Rács",
   "footer.guides": "Segédvonalak",
   "footer.rulers": "Vonalzók",

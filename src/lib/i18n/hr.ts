@@ -469,6 +469,8 @@ export const hr: Record<TranslationKey, string> = {
   "footer.zoomIn": "Približi",
   "footer.zoomOut": "Udalji",
   "footer.zoomFit": "Prilagodi zaslonu",
+  "footer.zoomLevel": "Razina zumiranja",
+  "footer.zoom100": "Zumiraj na 100 %",
   "footer.grid": "Mreža",
   "footer.guides": "Vodilice",
   "footer.rulers": "Ravnala",

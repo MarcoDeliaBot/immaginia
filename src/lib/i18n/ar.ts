@@ -78,6 +78,8 @@ export const ar: Record<TranslationKey, string> = {
   "footer.zoomIn": "تكبير",
   "footer.zoomOut": "تصغير",
   "footer.zoomFit": "ملاءمة الشاشة",
+  "footer.zoomLevel": "مستوى التكبير",
+  "footer.zoom100": "تكبير إلى ١٠٠٪",
   "footer.grid": "الشبكة",
   "footer.guides": "الأدلة",
   "footer.rulers": "المساطر",
