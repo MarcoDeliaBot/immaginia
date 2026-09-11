@@ -469,6 +469,8 @@ export const eu: Record<TranslationKey, string> = {
   "footer.zoomIn": "Handiagotu",
   "footer.zoomOut": "Txikiagotu",
   "footer.zoomFit": "Doitu pantailara",
+  "footer.zoomLevel": "Zoom-maila",
+  "footer.zoom100": "Zooma %100era",
   "footer.grid": "Sareta",
   "footer.guides": "Gidak",
   "footer.rulers": "Erregelak",

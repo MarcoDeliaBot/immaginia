@@ -469,6 +469,8 @@ export const bg: Record<TranslationKey, string> = {
   "footer.zoomIn": "Приближи",
   "footer.zoomOut": "Отдалечи",
   "footer.zoomFit": "Побери в екрана",
+  "footer.zoomLevel": "Ниво на мащаба",
+  "footer.zoom100": "Мащаб 100 %",
   "footer.grid": "Мрежа",
   "footer.guides": "Водачи",
   "footer.rulers": "Линийки",

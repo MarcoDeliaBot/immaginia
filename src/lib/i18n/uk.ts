@@ -469,6 +469,8 @@ export const uk: Record<TranslationKey, string> = {
   "footer.zoomIn": "Збільшити",
   "footer.zoomOut": "Зменшити",
   "footer.zoomFit": "Підігнати під екран",
+  "footer.zoomLevel": "Рівень масштабу",
+  "footer.zoom100": "Масштаб 100 %",
   "footer.grid": "Сітка",
   "footer.guides": "Напрямні",
   "footer.rulers": "Лінійки",

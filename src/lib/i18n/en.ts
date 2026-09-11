@@ -50,6 +50,8 @@ export const en = {
   "footer.zoomIn": "Zoom in",
   "footer.zoomOut": "Zoom out",
   "footer.zoomFit": "Fit to screen",
+  "footer.zoomLevel": "Zoom level",
+  "footer.zoom100": "Zoom to 100%",
   "footer.grid": "Grid",
   "footer.guides": "Guides",
   "footer.rulers": "Rulers",

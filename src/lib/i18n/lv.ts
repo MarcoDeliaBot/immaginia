@@ -469,6 +469,8 @@ export const lv: Record<TranslationKey, string> = {
   "footer.zoomIn": "Tuvināt",
   "footer.zoomOut": "Tālināt",
   "footer.zoomFit": "Pielāgot ekrānam",
+  "footer.zoomLevel": "Mēroga līmenis",
+  "footer.zoom100": "Mērogs 100 %",
   "footer.grid": "Režģis",
   "footer.guides": "Palīglīnijas",
   "footer.rulers": "Lineāli",

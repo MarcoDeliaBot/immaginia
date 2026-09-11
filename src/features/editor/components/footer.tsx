@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import dynamic from "next/dynamic";
-import { Grid3x3, LayoutDashboard, Magnet, Minimize, Ruler, ZoomIn, ZoomOut } from "lucide-react";
+import { Grid3x3, LayoutDashboard, Magnet, Minimize, Ruler } from "lucide-react";
 
 import { Editor } from "@/features/editor/types";
 import { ProjectDock } from "@/features/editor/components/project-dock";
@@ -9,6 +9,7 @@ import { cn } from "@/lib/utils";
 import { useI18n } from "@/lib/i18n";
 import { Hint } from "@/components/hint";
 import { Button } from "@/components/ui/button";
+import { percentuale, zoomDaPosizione, posizioneDaZoom } from "@/features/editor/utils/zoom-barra";
 
 const ScorciatoieDialog = dynamic(
   () => import("./scorciatoie-dialog").then((m) => m.ScorciatoieDialog),
@@ -55,6 +56,24 @@ export const Footer = ({ editor, projectId, demo, dockVisibile }: FooterProps) =
     (canvas as any).on("gridguides:changed", bump);
     return () => {
       (canvas as any).off("gridguides:changed", bump);
+    };
+  }, [editor]);
+
+  // ── VOCE 298/203: la percentuale della barra segue lo zoom VERO. Si rilegge
+  // su `after:render` (pizzico, Adatta e barra scrivono tutti passando dal
+  // render) e lo stato si muove solo se la percentuale arrotondata cambia.
+  const [zoom, setZoom] = useState(1);
+  useEffect(() => {
+    const canvas = editor?.canvas;
+    if (!canvas) return;
+    const leggi = () => {
+      const z = editor?.getZoom() ?? 1;
+      setZoom((attuale) => (Math.round(attuale * 100) === Math.round(z * 100) ? attuale : z));
+    };
+    leggi();
+    (canvas as any).on("after:render", leggi);
+    return () => {
+      (canvas as any).off("after:render", leggi);
     };
   }, [editor]);
 
@@ -116,26 +135,29 @@ export const Footer = ({ editor, projectId, demo, dockVisibile }: FooterProps) =
           <Minimize className="size-4" />
         </Button>
       </Hint>
-      <Hint label={t("footer.zoomIn")} side="top" sideOffset={10}>
-        <Button
-          onClick={() => editor?.zoomIn()}
-          size="icon"
-          variant="ghost"
-          className="h-full"
-        >
-          <ZoomIn className="size-4" />
-        </Button>
-      </Hint>
-      <Hint label={t("footer.zoomOut")} side="top" sideOffset={10}>
-        <Button
-          onClick={() => editor?.zoomOut()}
-          size="icon"
-          variant="ghost"
-          className="h-full"
-        >
-          <ZoomOut className="size-4" />
-        </Button>
-      </Hint>
+      {/* ── VOCE 298/203: la barra stile Canva. Maniglia = input range sulla
+          scala logaritmica (0,2–5, i limiti del pizzico); clic sulla
+          percentuale = 100 %. La barra è 96 px da md in su e nascosta sotto
+          768 px: su telefono lo zoom lo fa il pizzico, la percentuale resta. ── */}
+      <input
+        type="range"
+        min={0}
+        max={1000}
+        value={Math.round(posizioneDaZoom(zoom) * 1000)}
+        aria-label={t("footer.zoomLevel")}
+        data-testid="barra-zoom"
+        onChange={(e) => editor?.setZoom(zoomDaPosizione(Number(e.target.value) / 1000))}
+        className="hidden h-1.5 w-24 shrink-0 cursor-pointer accent-primary md:block"
+      />
+      <button
+        type="button"
+        data-testid="zoom-percentuale"
+        aria-label={t("footer.zoom100")}
+        onClick={() => editor?.setZoom(1)}
+        className="shrink-0 px-1 text-[12px] font-medium tabular-nums text-muted-foreground hover:text-foreground"
+      >
+        {percentuale(zoom)}
+      </button>
 
       <div className="w-px h-6 bg-border mx-1" />
 

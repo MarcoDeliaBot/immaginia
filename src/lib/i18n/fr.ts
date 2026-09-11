@@ -466,6 +466,8 @@ export const fr: Record<TranslationKey, string> = {
   "footer.zoomIn": "Zoom avant",
   "footer.zoomOut": "Zoom arrière",
   "footer.zoomFit": "Adapter à l'écran",
+  "footer.zoomLevel": "Niveau de zoom",
+  "footer.zoom100": "Zoom à 100 %",
   "footer.grid": "Grille",
   "footer.guides": "Repères",
   "footer.rulers": "Règles",

@@ -466,6 +466,8 @@ export const ru: Record<TranslationKey, string> = {
   "footer.zoomIn": "Приблизить",
   "footer.zoomOut": "Отдалить",
   "footer.zoomFit": "По размеру экрана",
+  "footer.zoomLevel": "Уровень масштаба",
+  "footer.zoom100": "Масштаб 100 %",
   "footer.grid": "Сетка",
   "footer.guides": "Направляющие",
   "footer.rulers": "Линейки",

@@ -469,6 +469,8 @@ export const is: Record<TranslationKey, string> = {
   "footer.zoomIn": "Þysja inn",
   "footer.zoomOut": "Þysja út",
   "footer.zoomFit": "Laga að skjá",
+  "footer.zoomLevel": "Aðdráttarstig",
+  "footer.zoom100": "Þysja í 100 %",
   "footer.grid": "Rúðunet",
   "footer.guides": "Stoðlínur",
   "footer.rulers": "Reglustikur",

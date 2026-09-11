@@ -469,6 +469,8 @@ export const no: Record<TranslationKey, string> = {
   "footer.zoomIn": "Zoom inn",
   "footer.zoomOut": "Zoom ut",
   "footer.zoomFit": "Tilpass til skjermen",
+  "footer.zoomLevel": "Zoomnivå",
+  "footer.zoom100": "Zoom til 100 %",
   "footer.grid": "Rutenett",
   "footer.guides": "Hjelpelinjer",
   "footer.rulers": "Linjaler",

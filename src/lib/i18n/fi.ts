@@ -469,6 +469,8 @@ export const fi: Record<TranslationKey, string> = {
   "footer.zoomIn": "Lähennä",
   "footer.zoomOut": "Loitonna",
   "footer.zoomFit": "Sovita näyttöön",
+  "footer.zoomLevel": "Zoomaus taso",
+  "footer.zoom100": "Zoomaa 100 %",
   "footer.grid": "Ruudukko",
   "footer.guides": "Apuviivat",
   "footer.rulers": "Viivaimet",
