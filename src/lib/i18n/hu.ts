@@ -3222,5 +3222,8 @@ export const hu: Record<TranslationKey, string> = {
   "video.voce.quota": "A havi AI-keret elfogyott.",
   "video.voce.audioGrande": "A generált hang meghaladja a maximális méretet.",
   "video.voce.fallita": "A hang generálása sikertelen — próbáld újra.",
-  "video.voce.voice": "Hang"
+  "video.voce.voice": "Hang",
+  "musica.indietro10": "Vissza 10 másodpercet",
+  "musica.avanti10": "Előre 10 másodpercet",
+  "musica.progresso": "Pozíció a számban",
 };

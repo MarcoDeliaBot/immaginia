@@ -3229,5 +3229,8 @@ export const ko: Record<TranslationKey, string> = {
   "video.voce.quota": "이번 달 AI 할당량을 모두 사용했습니다.",
   "video.voce.audioGrande": "생성된 음성이 최대 크기를 초과합니다.",
   "video.voce.fallita": "음성 생성에 실패했습니다. 다시 시도해 주세요.",
-  "video.voce.voice": "음성"
+  "video.voce.voice": "음성",
+  "musica.indietro10": "10초 뒤로",
+  "musica.avanti10": "10초 앞으로",
+  "musica.progresso": "곡 내 위치",
 };

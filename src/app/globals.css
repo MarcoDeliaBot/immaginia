@@ -680,6 +680,25 @@ html {
   .elab-scansione { animation: none; opacity: 0.35; transform: none; width: 100%; }
 }
 
+/* ── L'ONDA DEL LETTORE MUSICA (voce 278, lettera 237) ─────────────────────
+   Sette barre che salgono e scendono mentre il brano suona. La classe di
+   animazione viene tolta in pausa (il componente la mette solo quando
+   l'audio sta davvero suonando), e chi ha chiesto meno animazioni vede le
+   barre ferme a metà altezza — che comunicano «c'è un brano», non «sta
+   suonando». */
+@keyframes musica-onda {
+  0%, 100% { transform: scaleY(0.3); }
+  50% { transform: scaleY(1); }
+}
+.musica-onda-barra {
+  transform-origin: center;
+  animation: musica-onda 0.9s ease-in-out infinite;
+}
+.musica-onda-ferma { transform: scaleY(0.5); }
+@media (prefers-reduced-motion: reduce) {
+  .musica-onda-barra { animation: none; transform: scaleY(0.5); }
+}
+
 /* ── IL CONFRONTO PRIMA/DOPO (voce 114) ────────────────────────────────────
    La tenda e la sua maniglia. Il livello intero è `pointer-events: none` dal
    componente: qui si riaccendono soltanto la maniglia e i pulsanti, che sono

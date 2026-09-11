@@ -3222,5 +3222,8 @@ export const nl: Record<TranslationKey, string> = {
   "video.voce.quota": "Je maandelijkse AI-quota is opgebruikt.",
   "video.voce.audioGrande": "De gegenereerde stem overschrijdt de maximale grootte.",
   "video.voce.fallita": "Stem genereren mislukt — probeer opnieuw.",
-  "video.voce.voice": "Stem"
+  "video.voce.voice": "Stem",
+  "musica.indietro10": "10 seconden terug",
+  "musica.avanti10": "10 seconden vooruit",
+  "musica.progresso": "Positie in het nummer",
 };

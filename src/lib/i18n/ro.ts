@@ -3222,5 +3222,8 @@ export const ro: Record<TranslationKey, string> = {
   "video.voce.quota": "Ai epuizat cota AI a lunii.",
   "video.voce.audioGrande": "Vocea generată depășește dimensiunea maximă.",
   "video.voce.fallita": "Generarea vocii a eșuat — încearcă din nou.",
-  "video.voce.voice": "Voce"
+  "video.voce.voice": "Voce",
+  "musica.indietro10": "Înapoi 10 secunde",
+  "musica.avanti10": "Înainte 10 secunde",
+  "musica.progresso": "Poziția în piesă",
 };

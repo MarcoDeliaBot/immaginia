@@ -3222,5 +3222,8 @@ export const mt: Record<TranslationKey, string> = {
   "video.voce.quota": "Islaħ it-taqsima AI tax-xahar.",
   "video.voce.audioGrande": "Il-vuċi maġġuri minn daqs Massimu.",
   "video.voce.fallita": "Ma rnexxiex jiġi ġġenerat — erġa' ipprova.",
-  "video.voce.voice": "Vuċi"
+  "video.voce.voice": "Vuċi",
+  "musica.indietro10": "Lura 10 sekondi",
+  "musica.avanti10": "Quddiem 10 sekondi",
+  "musica.progresso": "Pożizzjon fis-silt",
 };

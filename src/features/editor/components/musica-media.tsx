@@ -1,9 +1,10 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
 import { useI18n } from "@/lib/i18n";
-import { Download, Loader2, Pause, Play, Search } from "lucide-react";
+import { formattaTempo, salta } from "@/lib/utils/musica-tempo";
+import { Download, Loader2, Pause, Play, Rewind, Search, SkipForward } from "lucide-react";
 
 // ─────────────────────────────────────────────────────────────────────────────
 // MUSICA LIBERA NEL PANNELLO MEDIA (voce 252) — ricerca Openverse senza chiavi,
@@ -33,7 +34,33 @@ export const MusicaMedia = () => {
   const [caricamento, setCaricamento] = useState(false);
   const [errore, setErrore] = useState<string | null>(null);
   const [inAscolto, setInAscolto] = useState<string | null>(null);
+  // VOCE 278 (lettera 237): il tempo e la durata del brano in ascolto.
+  const [posizione, setPosizione] = useState(0);
+  const [durata, setDurata] = useState(0);
   const audioRef = useRef<HTMLAudioElement | null>(null);
+
+  // L'`Audio` condiviso nasce col pannello (non più «al primo play»): i
+  // listener del tempo vanno attaccati una volta sola, e alla smontatura si
+  // tolgono — pausa, listener tolti, sorgente svuotata.
+  useEffect(() => {
+    const audio = new Audio();
+    audioRef.current = audio;
+    const alTempo = () => setPosizione(audio.currentTime);
+    const allaDurata = () => setDurata(Number.isFinite(audio.duration) ? audio.duration : 0);
+    const allaFine = () => { setInAscolto(null); setPosizione(0); };
+    audio.addEventListener("timeupdate", alTempo);
+    audio.addEventListener("loadedmetadata", allaDurata);
+    audio.addEventListener("durationchange", allaDurata);
+    audio.addEventListener("ended", allaFine);
+    return () => {
+      audio.pause();
+      audio.removeEventListener("timeupdate", alTempo);
+      audio.removeEventListener("loadedmetadata", allaDurata);
+      audio.removeEventListener("durationchange", allaDurata);
+      audio.removeEventListener("ended", allaFine);
+      audio.src = "";
+    };
+  }, []);
 
   const cerca = async () => {
     const q = testo.trim();
@@ -80,14 +107,31 @@ export const MusicaMedia = () => {
   };
 
   const ascolta = (riga: Risultato) => {
-    if (!audioRef.current) audioRef.current = new Audio();
     const audio = audioRef.current;
-    if (inAscolto === riga.id) { audio.pause(); setInAscolto(null); return; }
+    if (!audio) return;
+    // Stessa riga: pausa e ripresa. Il lettore resta sotto la riga: l'onda si
+    // ferma, la barra resta dov'è, il tasto centrale fa da play.
+    if (inAscolto === riga.id) {
+      audio.pause();
+      setInAscolto(null);
+      return;
+    }
     audio.src = riga.url;
+    setPosizione(0);
+    setDurata(0);
     audio.play().then(() => setInAscolto(riga.id)).catch(() => {
       setErrore(`L'anteprima di «${riga.titolo}» non parte.`);
       setInAscolto(null);
     });
+  };
+
+  /** Il salto di ±10 s, restando dentro lo stesso brano (voce 278). */
+  const saltaDi = (delta: number) => {
+    const audio = audioRef.current;
+    if (!audio) return;
+    const nuovo = salta(audio.currentTime, audio.duration, delta);
+    audio.currentTime = nuovo;
+    setPosizione(nuovo);
   };
 
   return (
@@ -144,6 +188,99 @@ export const MusicaMedia = () => {
                   <Download className="size-3.5" />
                 </a>
               </div>
+              {inAscolto === riga.id && (
+                <div
+                  data-testid="musica-player"
+                  className="mt-2 rounded-lg border border-border/70 bg-background p-2.5"
+                >
+                  {/* (a) L'ONDA: 7 barre che salgono e scendono solo mentre
+                      suona; in pausa restano ferme, e con
+                      prefers-reduced-motion non partono mai. */}
+                  <div className="flex items-center gap-3">
+                    <div
+                      data-testid="musica-onda"
+                      aria-hidden="true"
+                      className="flex h-7 w-10 shrink-0 items-center justify-center gap-[3px]"
+                    >
+                      {[0, 1, 2, 3, 4, 5, 6].map((i) => (
+                        <span
+                          key={i}
+                          className={
+                            "w-[3px] rounded-full bg-primary " +
+                            (inAscolto !== null ? "musica-onda-barra" : "musica-onda-ferma")
+                          }
+                          style={{
+                            height: `${12 + ((i * 7) % 16)}px`,
+                            animationDelay: `${i * 0.12}s`,
+                          }}
+                        />
+                      ))}
+                    </div>
+                    <div className="min-w-0 flex-1">
+                      <p className="truncate text-[13px] font-medium leading-tight">{riga.titolo}</p>
+                      <p className="truncate text-min text-muted-foreground">
+                        {riga.autore}{riga.licenza ? ` · ${riga.licenza}` : ""}
+                      </p>
+                    </div>
+                  </div>
+                  {/* (c) LA BARRA DI PROGRESSO + il tempo m:ss */}
+                  <div className="mt-2 flex items-center gap-2">
+                    <input
+                      type="range"
+                      min={0}
+                      max={durata || 0}
+                      step={0.1}
+                      value={Math.min(posizione, durata || 0)}
+                      onInput={(e) => {
+                        const audio = audioRef.current;
+                        if (!audio) return;
+                        const v = Number(e.currentTarget.value);
+                        audio.currentTime = v;
+                        setPosizione(v);
+                      }}
+                      aria-label={t("musica.progresso")}
+                      data-testid="musica-progresso"
+                      className="h-1 w-full cursor-pointer accent-primary"
+                    />
+                    <span
+                      data-testid="musica-tempo"
+                      className="shrink-0 text-min tabular-nums text-muted-foreground"
+                    >
+                      {formattaTempo(posizione)} / {formattaTempo(durata)}
+                    </span>
+                  </div>
+                  {/* (d) INDIETRO VELOCe · play/pausa · AVANTI VELOCe */}
+                  <div className="mt-1.5 flex items-center justify-center gap-4">
+                    <button
+                      type="button"
+                      aria-label={t("musica.indietro10")}
+                      data-testid="musica-indietro"
+                      onClick={() => saltaDi(-10)}
+                      className="grid size-8 place-items-center rounded-full border border-border transition hover:border-primary/50"
+                    >
+                      <Rewind className="size-4" />
+                    </button>
+                    <button
+                      type="button"
+                      aria-label={inAscolto !== null ? `Pausa ${riga.titolo}` : `Riprendi ${riga.titolo}`}
+                      onClick={() => ascolta(riga)}
+                      data-testid="musica-play"
+                      className="grid size-10 place-items-center rounded-full bg-primary text-primary-foreground transition hover:opacity-90"
+                    >
+                      {inAscolto !== null ? <Pause className="size-4" /> : <Play className="size-4" />}
+                    </button>
+                    <button
+                      type="button"
+                      aria-label={t("musica.avanti10")}
+                      data-testid="musica-avanti"
+                      onClick={() => saltaDi(10)}
+                      className="grid size-8 place-items-center rounded-full border border-border transition hover:border-primary/50"
+                    >
+                      <SkipForward className="size-4" />
+                    </button>
+                  </div>
+                </div>
+              )}
             </li>
           ))}
         </ul>

@@ -3222,5 +3222,8 @@ export const is: Record<TranslationKey, string> = {
   "video.voce.quota": "Mánaðarlegur AI-kvóti er uppiskuppinn.",
   "video.voce.audioGrande": "Mynduð rödd fer yfir hámarksstærð.",
   "video.voce.fallita": "Gerð röddar mistókst — reyndu aftur.",
-  "video.voce.voice": "Rödd"
+  "video.voce.voice": "Rödd",
+  "musica.indietro10": "Til baka 10 sekúndur",
+  "musica.avanti10": "Áfram 10 sekúndur",
+  "musica.progresso": "Staða í lagið",
 };

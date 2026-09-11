@@ -3222,5 +3222,8 @@ export const el: Record<TranslationKey, string> = {
   "video.voce.quota": "Έχεις εξαντλήσει την μηνιαία ποσότητα AI.",
   "video.voce.audioGrande": "Η φωνή υπερβαίνει το μέγιστο μέγεθος.",
   "video.voce.fallita": "Η δημιουργία φωνής απέτυχε — δοκίμασε ξανά.",
-  "video.voce.voice": "Φωνή"
+  "video.voce.voice": "Φωνή",
+  "musica.indietro10": "Πίσω 10 δευτερόλεπτα",
+  "musica.avanti10": "Μπρος 10 δευτερόλεπτα",
+  "musica.progresso": "Θέση στο κομμάτι",
 };

@@ -535,4 +535,7 @@ export const en = {
   "navbar.openPptx.partial": "Imported {n} slides; {s} unsupported elements skipped",
   "navbar.openPptx.error": "This PowerPoint file can't be read",
   "account.pianoAssegnato": "Your plan was assigned by Immaginia: there's no invoice to see. To change it, write to Support.",
+  "musica.indietro10": "Back 10 seconds",
+  "musica.avanti10": "Forward 10 seconds",
+  "musica.progresso": "Position in the track",
 } as const;

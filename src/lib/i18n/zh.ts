@@ -3229,5 +3229,8 @@ export const zh: Record<TranslationKey, string> = {
   "video.voce.quota": "本月 AI 配额已用完。",
   "video.voce.audioGrande": "生成的语音超过大小上限。",
   "video.voce.fallita": "语音生成失败——请重试。",
-  "video.voce.voice": "语音"
+  "video.voce.voice": "语音",
+  "musica.indietro10": "后退10秒",
+  "musica.avanti10": "前进10秒",
+  "musica.progresso": "曲目中的位置",
 };

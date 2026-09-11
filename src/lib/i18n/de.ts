@@ -3222,5 +3222,8 @@ export const de: Record<TranslationKey, string> = {
   "video.voce.quota": "Dein KI-Kontingent des Monats ist aufgebraucht.",
   "video.voce.audioGrande": "Die generierte Stimme übersteigt die maximale Größe.",
   "video.voce.fallita": "Stimmengenerierung fehlgeschlagen — nochmal versuchen.",
-  "video.voce.voice": "Stimme"
+  "video.voce.voice": "Stimme",
+  "musica.indietro10": "10 Sekunden zurück",
+  "musica.avanti10": "10 Sekunden vor",
+  "musica.progresso": "Position im Stück",
 };

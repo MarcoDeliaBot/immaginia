@@ -3222,5 +3222,8 @@ export const bg: Record<TranslationKey, string> = {
   "video.voce.quota": "Изчерпа квотата за ИИ за месеца.",
   "video.voce.audioGrande": "Генерираният глас надхвърля максималния размер.",
   "video.voce.fallita": "Не успя да се генерира глас — опитайте отново.",
-  "video.voce.voice": "Глас"
+  "video.voce.voice": "Глас",
+  "musica.indietro10": "Назад с 10 секунди",
+  "musica.avanti10": "Напред с 10 секунди",
+  "musica.progresso": "Позиция в парчето",
 };

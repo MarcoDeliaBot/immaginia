@@ -3222,5 +3222,8 @@ export const lv: Record<TranslationKey, string> = {
   "video.voce.quota": "Šī mēneša AI kvota ir izlietota.",
   "video.voce.audioGrande": "Ģenerētā balss pārsniedz maksimālo izmēru.",
   "video.voce.fallita": "Balsis izveide neizdevās — mēģini vēlreiz.",
-  "video.voce.voice": "Balss"
+  "video.voce.voice": "Balss",
+  "musica.indietro10": "Atpakaļ 10 sekundes",
+  "musica.avanti10": "Uz priekšu 10 sekundes",
+  "musica.progresso": "Pozīcija dziesmā",
 };
