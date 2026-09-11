@@ -147,6 +147,7 @@ import {
 } from "@/features/video/catena-filtri";
 import { documentoDa, type ClipSalvabile } from "@/features/video/documento";
 import {
+  argomentiMix,
   fineTraccia,
   filtroUscita,
   nuovaTraccia,
@@ -392,8 +393,8 @@ export default function VideoStudioPage() {
   // porta la LISTA (il modello accetta più corsie senza riscritture);
   // l'interfaccia di oggi ne carica una e qui la tiene con i suoi byte vivi
   // per l'anteprima e l'esportazione.
-  const [audio, setAudio] = useState<AudioVivo | null>(null);
-  const audioStatoRef = useRef<AudioVivo | null>(null);
+  const [audio, setAudio] = useState<AudioVivo[]>([]);
+  const audioStatoRef = useRef<AudioVivo[]>([]);
   audioStatoRef.current = audio;
   const [selAudioId, setSelAudioId] = useState<string | null>(null);
   // Difetto a: il file che aspetta il SÌ della persona prima di sostituire
@@ -404,6 +405,9 @@ export default function VideoStudioPage() {
     file: File;
     meta?: MetaMusica;
   } | null>(null);
+  // VOCE 165 — il pannello mostra UNA traccia: la selezionata, oppure la
+  // prima. La verità resta la lista; questa è solo la finestra.
+  const audioSel = audio.find((a) => a.traccia.id === selAudioId) ?? audio[0] ?? null;
   // SOTTOTITOLI TEMPORIZZATI (25/7): vivono sul montaggio intero, non sulla
   // singola clip. `burnSubs` decide se finiscono impressi nel file esportato.
   const [subs, setSubs] = useState<SubtitleCue[]>([]);
@@ -460,7 +464,7 @@ export default function VideoStudioPage() {
   );
 
   const canvasRef = useRef<HTMLCanvasElement>(null);
-  const musicRef = useRef<HTMLAudioElement | null>(null);
+  const musicRefs = useRef<Map<string, HTMLAudioElement>>(new Map());
   const ffRef = useRef<FF | null>(null);
   const rafRef = useRef<number>(0);
   const lastTsRef = useRef<number>(0);
@@ -481,7 +485,8 @@ export default function VideoStudioPage() {
   // si può nemmeno ascoltare.
   const totalDur = Math.max(
     durataMontaggio(tempiClip(clips)),
-    audio?.traccia ? fineTraccia(audio.traccia) : 0,
+    0,
+    ...audio.map((a) => fineTraccia(a.traccia)),
   );
   // ── FIN DOVE ARRIVA LA TIMELINE (28/7) ──
   // Non piu' solo la somma delle clip: i testi hanno un tempo PROPRIO e possono
@@ -897,7 +902,8 @@ export default function VideoStudioPage() {
     // fotogramma, per tanti secondi quanti ne hanno risparmiati le dissolvenze.
     const total = Math.max(
       durataMontaggio(tempiClip(clipsRef.current)),
-      audioStatoRef.current ? fineTraccia(audioStatoRef.current.traccia) : 0,
+      0,
+      ...audioStatoRef.current.map((a) => fineTraccia(a.traccia)),
     );
     if (next >= total) {
       next = total;
@@ -940,28 +946,30 @@ export default function VideoStudioPage() {
   // un'altra. Il drift si corregge solo oltre i 300ms, così il gesto di chi
   // sposta la testina non fa scattare la sorgente a ogni fotogramma.
   const sincronizzaAudio = (istante: number, riproduci: boolean) => {
-    const el = musicRef.current;
-    const a = audioStatoRef.current;
-    if (!el) return;
-    if (!a) {
-      el.pause();
+    const lista = audioStatoRef.current;
+    if (!lista.length) {
+      for (const el of musicRefs.current.values()) el.pause();
       return;
     }
-    el.volume = volumeA(a.traccia, istante);
-    const inTraccia = istante >= a.traccia.start && istante <= fineTraccia(a.traccia);
-    if (!inTraccia || !riproduci) {
-      el.pause();
-      return;
+    for (const a of lista) {
+      const el = musicRefs.current.get(a.traccia.id);
+      if (!el) continue;
+      el.volume = volumeA(a.traccia, istante);
+      const inTraccia = istante >= a.traccia.start && istante <= fineTraccia(a.traccia);
+      if (!inTraccia || !riproduci) {
+        el.pause();
+        continue;
+      }
+      const locale = a.traccia.trimIn + (istante - a.traccia.start);
+      try {
+        if (Math.abs(el.currentTime - locale) > 0.3) el.currentTime = locale;
+      } catch {}
+      if (el.paused) el.play().catch(() => {});
     }
-    const locale = a.traccia.trimIn + (istante - a.traccia.start);
-    try {
-      if (Math.abs(el.currentTime - locale) > 0.3) el.currentTime = locale;
-    } catch {}
-    if (el.paused) el.play().catch(() => {});
   };
 
   const play = () => {
-    if (!clipsRef.current.length && !audioStatoRef.current) return;
+    if (!clipsRef.current.length && !audioStatoRef.current.length) return;
     if (curRef.current >= totalDur - 0.02) curRef.current = 0;
     playingRef.current = true;
     setPlaying(true);
@@ -985,7 +993,7 @@ export default function VideoStudioPage() {
     mediaRef.current.forEach((el) => {
       if (el instanceof HTMLVideoElement) el.pause();
     });
-    musicRef.current?.pause();
+    for (const el of musicRefs.current.values()) el.pause();
     if (ended) setCurTime(curRef.current);
   };
 
@@ -1148,7 +1156,7 @@ export default function VideoStudioPage() {
   // guardasse: adesso c'e', in `tests/video-documento.test.ts`.
   const docOf = (ov: TextOverlay[], cl: Clip[] = clipsRef.current) =>
     documentoDa("video", "16:9", cl.map(salvabile), ov, null, "corrente",
-      audioStatoRef.current ? [audioStatoRef.current.traccia] : []);
+      audioStatoRef.current.map((a) => a.traccia));
 
   /**
    * Registra una modifica alle CLIP.
@@ -1377,25 +1385,47 @@ export default function VideoStudioPage() {
       // e la musica spariva: era il difetto più grave dei tre, e chiudeva la
       // voce. La durata vera si sa solo adesso che il file è in mano: i
       // documenti di ieri, che non avevano il taglio, vengono guariti.
-      let tracciaRiaperta: TracciaAudio | null = null;
-      const salvata = doc.audioTracks?.[0] ?? null;
-      if (salvata) {
-        const blob = await getAsset(salvata.assetId).catch(() => null);
-        if (blob && blob.size) {
-          try {
-            const file = new File([blob], salvata.name || "audio", {
-              type: blob.type || "audio/mpeg",
+      const riaperteAudio: AudioVivo[] = [];
+      const assetLetti = new Set<string>();
+      for (const salvata of doc.audioTracks ?? []) {
+        if (assetLetti.has(salvata.assetId)) {
+          // Le metà di un taglio condividono i byte (voce 165): una sola
+          // lettura dal deposito, e le due barre puntano allo stesso file.
+          const gia = riaperteAudio.find((a) => a.traccia.assetId === salvata.assetId);
+          if (gia) {
+            riaperteAudio.push({
+              traccia:
+                salvata.trimOut > salvata.trimIn
+                  ? salvata
+                  : { ...salvata, trimOut: gia.durataSorgente },
+              file: gia.file,
+              url: gia.url,
+              durataSorgente: gia.durataSorgente,
             });
-            const url = URL.createObjectURL(file);
-            const durataSorgente = await leggiDurataAudio(url);
-            tracciaRiaperta =
+          }
+          continue;
+        }
+        assetLetti.add(salvata.assetId);
+        const blob = await getAsset(salvata.assetId).catch(() => null);
+        if (!blob || !blob.size) continue;
+        try {
+          const file = new File([blob], salvata.name || "audio", {
+            type: blob.type || "audio/mpeg",
+          });
+          const url = URL.createObjectURL(file);
+          const durataSorgente = await leggiDurataAudio(url);
+          riaperteAudio.push({
+            traccia:
               salvata.trimOut > salvata.trimIn
                 ? salvata
-                : { ...salvata, trimOut: durataSorgente };
-            setAudio({ traccia: tracciaRiaperta, file, url, durataSorgente });
-          } catch {}
-        }
+                : { ...salvata, trimOut: durataSorgente },
+            file,
+            url,
+            durataSorgente,
+          });
+        } catch {}
       }
+      setAudio(riaperteAudio);
       setHistory(initHistory(docOf(ov, riaperte)));
       // La pulizia degli asset orfani si fa SOLO qui, all'apertura: farla a
       // ogni salvataggio cancellerebbe i byte di una clip appena tolta, e
@@ -1404,7 +1434,7 @@ export default function VideoStudioPage() {
       // riferimento, quindi qui si dice esplicitamente chi si tiene.
       void pruneAssets({
         ...docOf(ov, riaperte),
-        audioTracks: tracciaRiaperta ? [tracciaRiaperta] : [],
+        audioTracks: riaperteAudio.map((a) => a.traccia),
       });
     })();
     return () => {
@@ -1626,8 +1656,20 @@ export default function VideoStudioPage() {
   };
 
   // ── LA TRACCIA AUDIO (voce 160) ──
-  const patchTraccia = (patch: Partial<TracciaAudio>) => {
-    setAudio((prev) => (prev ? { ...prev, traccia: { ...prev.traccia, ...patch } } : prev));
+  const patchTraccia = (id: string, patch: Partial<TracciaAudio>) => {
+    setAudio((prev) =>
+      prev.map((a) => (a.traccia.id === id ? { ...a, traccia: { ...a.traccia, ...patch } } : a)),
+    );
+  };
+  /** La traccia che i cursori del pannello stanno mostrando (voce 165: la
+      selezionata, oppure la prima). */
+  const bersaglioAudio = () =>
+    audioStatoRef.current.find((a) => a.traccia.id === selAudioId) ??
+    audioStatoRef.current[0] ??
+    null;
+  const patchSelAudio = (patch: Partial<TracciaAudio>) => {
+    const b = bersaglioAudio();
+    if (b) patchTraccia(b.traccia.id, patch);
   };
 
   const addMusic = (files: FileList | File[] | null) => {
@@ -1635,7 +1677,7 @@ export default function VideoStudioPage() {
     if (!f || !f.type.startsWith("audio/")) return;
     // Difetto a: se c'è già una traccia, la sostituzione SI CONFERMA. Il file
     // nuovo aspetta: chi rifiuta non perde quello che aveva.
-    if (audioStatoRef.current) {
+    if (audioStatoRef.current.length) {
       setAudioInAttesa({ file: f });
       return;
     }
@@ -1645,7 +1687,7 @@ export default function VideoStudioPage() {
   /** Voce 238 — come `addMusic`, ma il brano porta la ricevuta della licenza:
    *  crediti e licenza entrano nel documento insieme ai byte. */
   const addMusicaLibera = (file: File, meta: MetaMusica) => {
-    if (audioStatoRef.current) {
+    if (audioStatoRef.current.length) {
       setAudioInAttesa({ file, meta });
       return;
     }
@@ -1664,52 +1706,57 @@ export default function VideoStudioPage() {
     const url = URL.createObjectURL(f);
     const durataSorgente = await leggiDurataAudio(url);
     setAudio((prev) => {
-      if (prev) URL.revokeObjectURL(prev.url);
-      return {
-        traccia: {
-          ...nuovaTraccia(assetId, f.name),
-          trimOut: durataSorgente,
-          ...(meta ?? {}),
+      for (const a of prev) URL.revokeObjectURL(a.url);
+      return [
+        {
+          traccia: {
+            ...nuovaTraccia(assetId, f.name),
+            trimOut: durataSorgente,
+            ...(meta ?? {}),
+          },
+          file: f,
+          url,
+          durataSorgente,
         },
-        file: f,
-        url,
-        durataSorgente,
-      };
+      ];
     });
+    setSelAudioId(null);
   };
 
   const removeMusic = () => {
     setAudioInAttesa(null);
-    setSelAudioId(null);
-    setAudio((prev) => {
-      if (prev) {
-        URL.revokeObjectURL(prev.url);
-        void deleteAsset(prev.traccia.assetId);
-      }
-      return null;
-    });
-    musicRef.current?.pause();
+    const bersaglio =
+      audioStatoRef.current.find((a) => a.traccia.id === selAudioId) ??
+      audioStatoRef.current[audioStatoRef.current.length - 1] ??
+      null;
+    if (!bersaglio) return;
+    setAudio((prev) => prev.filter((a) => a.traccia.id !== bersaglio.traccia.id));
+    URL.revokeObjectURL(bersaglio.url);
+    void deleteAsset(bersaglio.traccia.assetId);
+    if (selAudioId === bersaglio.traccia.id) setSelAudioId(null);
+    musicRefs.current.get(bersaglio.traccia.id)?.pause();
   };
 
   const setMusicVolume = (v: number) => {
-    patchTraccia({ volume: v });
-    if (musicRef.current && audioStatoRef.current) {
-      musicRef.current.volume = volumeA({ ...audioStatoRef.current.traccia, volume: v }, curRef.current);
-    }
+    const a = bersaglioAudio();
+    if (!a) return;
+    patchTraccia(a.traccia.id, { volume: v });
+    const el = musicRefs.current.get(a.traccia.id);
+    if (el) el.volume = volumeA({ ...a.traccia, volume: v }, curRef.current);
   };
 
   /** Punto d'inizio sulla timeline: il gesto della barra, dalla voce 160. */
-  const spostaAudio = (_id: string, deltaSec: number) => {
-    const a = audioStatoRef.current;
+  const spostaAudio = (id: string, deltaSec: number) => {
+    const a = audioStatoRef.current.find((x) => x.traccia.id === id);
     if (!a) return;
-    patchTraccia(spostaTraccia(a.traccia, deltaSec, totalDur));
+    patchTraccia(id, spostaTraccia(a.traccia, deltaSec, totalDur));
   };
 
   /** Taglio delle estremità, trascinando i bordi della barra. */
-  const tagliaAudio = (_id: string, bordo: "inizio" | "fine", deltaSec: number) => {
-    const a = audioStatoRef.current;
+  const tagliaAudio = (id: string, bordo: "inizio" | "fine", deltaSec: number) => {
+    const a = audioStatoRef.current.find((x) => x.traccia.id === id);
     if (!a) return;
-    patchTraccia(tagliaBordo(a.traccia, bordo, deltaSec, a.durataSorgente));
+    patchTraccia(id, tagliaBordo(a.traccia, bordo, deltaSec, a.durataSorgente));
   };
   const duplicateClip = (id: string) => {
     const prev = clipsRef.current;
@@ -1806,7 +1853,7 @@ export default function VideoStudioPage() {
     // nel progetto, si dice PRIMA di esportare — non dopo, guardando un file
     // muto. Oggi l'uscita è una sola e suona; il controllo sta qui perché il
     // giorno in cui se ne aggiunge una muta, l'avviso c'è già.
-    if (serveAvvisoFormato(FORMATO_USCITA, audioStatoRef.current ? 1 : 0)) {
+    if (serveAvvisoFormato(FORMATO_USCITA, audioStatoRef.current.length)) {
       setError(t("video.exportMuteFormat"));
       return;
     }
@@ -2189,28 +2236,36 @@ export default function VideoStudioPage() {
       // volume solo: l'anteprima prometteva una cosa, il file ne consegnava
       // un'altra. Fallback: senza traccia, il montaggio esce com'è.
       let finalName = baseName;
-      let musicName = "";
-      const traccia = audioStatoRef.current;
-      if (traccia) {
+      const nomiMusica: string[] = [];
+      const lista = audioStatoRef.current;
+      if (lista.length) {
         try {
           setBusy(t("video.addingMusic"));
           setProgress(0);
-          musicName = "music" + (traccia.file.name.match(/\.\w+$/)?.[0] ?? ".mp3");
-          await ff.writeFile(musicName, await fetchFile(traccia.file));
-          const etichetta = "a" + traccia.traccia.id;
-          // Voce 238 — la CC-BY si usa citando: se la traccia porta i crediti
-          // (musica libera Openverse), l'attribuzione entra nei METADATI del
-          // file esportato, non resta nel pannello. Fallisce silenzioso: il
-          // credito resta comunque nel pannello e nel documento.
-          const metaArg = traccia.traccia.crediti
-            ? ["-metadata", `comment=${traccia.traccia.crediti}`]
+          // Voce 165 — le metà di un taglio CONDIVIDONO i byte: un writeFile
+          // per assetId distinto, e ogni traccia punta al nome del suo file.
+          const nomeDiAsset = new Map<string, string>();
+          const nomiFile: string[] = [];
+          for (const a of lista) {
+            let nome = nomeDiAsset.get(a.traccia.assetId);
+            if (!nome) {
+              nome = `music${nomeDiAsset.size}` + (a.file.name.match(/\.\w+$/)?.[0] ?? ".mp3");
+              nomeDiAsset.set(a.traccia.assetId, nome);
+              nomiMusica.push(nome);
+              await ff.writeFile(nome, await fetchFile(a.file));
+            }
+            nomiFile.push(nome);
+          }
+          // Voce 238 — la CC-BY si usa citando: i crediti del file esportato
+          // sono quelli della prima traccia che ne ha.
+          const creditata = lista.find((a) => a.traccia.crediti)?.traccia;
+          const metaArg = creditata?.crediti
+            ? ["-metadata", `comment=${creditata.crediti}`]
             : [];
           await ff
             .exec([
-              "-i", baseName, "-i", musicName,
-              "-filter_complex",
-              `${filtroUscita(traccia.traccia, 1)};[0:a][${etichetta}]amix=inputs=2:duration=first:dropout_transition=0[a]`,
-              "-map", "0:v", "-map", "[a]",
+              "-i", baseName,
+              ...argomentiMix(lista.map((a) => a.traccia), nomiFile),
               "-c:v", "copy", "-c:a", "aac", "-shortest",
               ...metaArg,
               "movie_m.mp4",
@@ -2233,7 +2288,7 @@ export default function VideoStudioPage() {
       await ff.deleteFile("movie_s.mp4").catch(() => {});
       await ff.deleteFile("movie_m.mp4").catch(() => {});
       for (const n of subPngs) await ff.deleteFile(n).catch(() => {});
-      if (musicName) await ff.deleteFile(musicName).catch(() => {});
+      for (const n of nomiMusica) await ff.deleteFile(n).catch(() => {});
     } catch (e: any) {
       setError(String(e?.message || e));
     } finally {
@@ -2738,19 +2793,15 @@ export default function VideoStudioPage() {
                 cssFilter: cssFilter(c.filter),
               }))}
               overlays={overlays}
-              audioTracks={
-                audio
-                  ? [{
-                      id: audio.traccia.id,
-                      name: audio.traccia.name,
-                      start: audio.traccia.start,
-                      durata:
-                        audio.traccia.trimOut > audio.traccia.trimIn
-                          ? audio.traccia.trimOut - audio.traccia.trimIn
-                          : 0,
-                    }]
-                  : []
-              }
+              audioTracks={audio.map((a) => ({
+                id: a.traccia.id,
+                name: a.traccia.name,
+                start: a.traccia.start,
+                durata:
+                  a.traccia.trimOut > a.traccia.trimIn
+                    ? a.traccia.trimOut - a.traccia.trimIn
+                    : 0,
+              }))}
               selectedAudioId={selAudioId}
               onSelectAudio={setSelAudioId}
               onMoveAudio={spostaAudio}
@@ -2929,14 +2980,14 @@ export default function VideoStudioPage() {
                   {out.name} · {(out.size / 1024 / 1024).toFixed(2)} MB
                 </a>
               )}
-              {out && audioStatoRef.current?.traccia.crediti && (
+              {out && audio.find((a) => a.traccia.crediti)?.traccia.crediti && (
                 // Voce 238 — il credito esce TOSTO con il file: chi scarica
                 // vede da chi è la musica, senza aprire i metadati.
                 <p
                   data-testid="video-out-crediti"
                   className="mt-1.5 text-min leading-4 text-muted-foreground"
                 >
-                  🎵 {audioStatoRef.current.traccia.crediti}
+                  🎵 {audio.find((a) => a.traccia.crediti)!.traccia.crediti}
                 </p>
               )}
               {out && condivisibile && (
@@ -2978,7 +3029,7 @@ export default function VideoStudioPage() {
                   <p className="text-[13px] leading-snug text-amber-900">
                     {t("video.musicReplaceAsk", {
                       nuova: audioInAttesa.file.name.slice(0, 24),
-                      vecchia: audio?.traccia.name.slice(0, 24) ?? "",
+                      vecchia: audioSel?.traccia.name.slice(0, 24) ?? "",
                     })}
                   </p>
                   <div className="flex gap-2">
@@ -3001,11 +3052,11 @@ export default function VideoStudioPage() {
                     </Button>
                   </div>
                 </div>
-              ) : audio ? (
+              ) : audioSel ? (
                 <div className="mt-2 space-y-2">
                   <div className="flex items-center justify-between gap-2">
                     <span className="truncate text-min text-muted-foreground" data-testid="music-name">
-                      🎵 {audio.traccia.name.slice(0, 24)}
+                      🎵 {audioSel.traccia.name.slice(0, 24)}
                     </span>
                     <button
                       type="button"
@@ -3017,16 +3068,16 @@ export default function VideoStudioPage() {
                       <Trash2 className="size-3.5" />
                     </button>
                   </div>
-                  {audio.traccia.licenza && (
+                  {audioSel.traccia.licenza && (
                     // Voce 238 — la licenza si VEDE, non sta in un file a parte:
                     // CC-BY si usa liberamente citando, e qui la citazione resta
                     // davanti agli occhi di chi la sta usando.
                     <div className="space-y-0.5 rounded-lg border bg-muted/40 p-2" data-testid="music-crediti">
                       <span className="inline-block rounded bg-primary px-1 text-min font-semibold leading-4 text-primary-foreground">
-                        {audio.traccia.licenza}
+                        {audioSel.traccia.licenza}
                       </span>
                       <p className="text-min leading-4 text-muted-foreground">
-                        {audio.traccia.crediti}
+                        {audioSel.traccia.crediti}
                       </p>
                     </div>
                   )}
@@ -3054,7 +3105,7 @@ export default function VideoStudioPage() {
                       min={0}
                       max={1}
                       step={0.05}
-                      value={audio.traccia.volume}
+                      value={audioSel.traccia.volume}
                       data-testid="music-volume"
                       onChange={(e) => setMusicVolume(parseFloat(e.target.value))}
                       className="mt-1 w-full accent-[#7C3AED]"
@@ -3067,9 +3118,9 @@ export default function VideoStudioPage() {
                       min={0}
                       max={5}
                       step={0.5}
-                      value={audio.traccia.fadeIn}
+                      value={audioSel.traccia.fadeIn}
                       data-testid="music-fadein"
-                      onChange={(e) => patchTraccia({ fadeIn: parseFloat(e.target.value) })}
+                      onChange={(e) => patchSelAudio({ fadeIn: parseFloat(e.target.value) })}
                       className="mt-1 w-full accent-[#7C3AED]"
                     />
                   </label>
@@ -3080,9 +3131,9 @@ export default function VideoStudioPage() {
                       min={0}
                       max={5}
                       step={0.5}
-                      value={audio.traccia.fadeOut}
+                      value={audioSel.traccia.fadeOut}
                       data-testid="music-fadeout"
-                      onChange={(e) => patchTraccia({ fadeOut: parseFloat(e.target.value) })}
+                      onChange={(e) => patchSelAudio({ fadeOut: parseFloat(e.target.value) })}
                       className="mt-1 w-full accent-[#7C3AED]"
                     />
                   </label>
@@ -3655,7 +3706,18 @@ export default function VideoStudioPage() {
             cosi' le prove che le usavano continuano a valere. */}
 
         {/* elemento audio nascosto per la musica di sottofondo (anteprima) */}
-        <audio ref={musicRef} src={audio?.url} preload="auto" className="hidden" />
+        {audio.map((a) => (
+          <audio
+            key={a.traccia.id}
+            ref={(el) => {
+              if (el) musicRefs.current.set(a.traccia.id, el);
+              else musicRefs.current.delete(a.traccia.id);
+            }}
+            src={a.url}
+            preload="auto"
+            className="hidden"
+          />
+        ))}
       </main>
     </div>
   );
