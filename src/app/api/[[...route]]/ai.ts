@@ -798,27 +798,47 @@ const app = new Hono()
   .delete("/immagini/:chiave{.+}", verifyAuth(), async (c) => {
     const userId = c.get("authUser")?.token?.id;
     if (!userId) return c.json({ ok: false }, 401);
-    const { cancellaImmagineGenerata } = await import("@/lib/server/immagini-generate");
     // La chiave arriva dall'indirizzo e contiene barre: il `{.+}` le prende
     // tutte. La proprieta' NON si deduce dalla chiave — che pure comincia con
     // l'id — ma si verifica sulla riga: una chiave e' un dato che arriva da
     // fuori, e dedurre un permesso da una stringa dell'utente e' il modo
     // classico di regalare la cancellazione delle cose altrui.
-    const esito = await cancellaImmagineGenerata(String(userId), c.req.param("chiave"));
+    // ── VOCE 135 (lettera 227): RIMUOVERE NON È CANCELLARE ──
+    // Marco 13/8: il cliente toglie l'immagine dalla SUA raccolta; Immaginia
+    // la conserva in un archivio separato. La rotta non nomina più
+    // `cancellaImmagineGenerata` né `distruggi`: nessuno `storage.delete` nel
+    // percorso del cliente. La sua chiave di collaudo è il certificato del
+    // perché: `cancellaImmagineGenerata` e `distruggi` restano nel modulo per
+    // la potatura (e per lo spurgo dell'archivio, tranche 2).
+    const { dimenticaFile } = await import("@/lib/server/spazio");
+    const { rimuoviDallaRaccolta, eseguiProduzione: eseguiRaccolta } = await import("@/lib/server/immagini-generate");
+    const esito = await rimuoviDallaRaccolta(eseguiRaccolta, String(userId), c.req.param("chiave"), {
+      dimentica: dimenticaFile,
+    });
     // ⚠️ TRE ESITI, TRE RISPOSTE. Accorpare «non ce l'ho fatta» a «fatto»
     // lascerebbe l'oggetto nel bucket — pagato e senza piu' nessuno che sappia
     // di doverlo togliere — mentre l'interfaccia lo toglie dall'elenco.
     if (esito === "fatto") return c.json({ ok: true }, 200);
     if (esito === "non-e-tua") return c.json({ ok: false, error: "non-trovata" }, 404);
-    return c.json(
-      {
-        ok: false,
-        error: "spazio-non-ha-cancellato",
-        messaggio:
-          "L'immagine non e' stata cancellata: lo spazio non ha confermato. Riprova fra poco.",
-      },
-      503,
+  })
+  .post("/immagini/:chiave{.+}/ripristina", verifyAuth(), async (c) => {
+    const userId = c.get("authUser")?.token?.id;
+    if (!userId) return c.json({ ok: false }, 401);
+    const { ripristinaNellaRaccolta, eseguiProduzione, GIORNI_DI_RIPRISTINO } = await import(
+      "@/lib/server/immagini-generate"
     );
+    const { registraFile } = await import("@/lib/server/spazio");
+    // Ripristino breve (voce 135): l'immagine era SUA ieri — si restituisce
+    // il peso scritto alla rimozione, senza il tetto dello spazio.
+    const esito = await ripristinaNellaRaccolta(
+      eseguiProduzione,
+      String(userId),
+      c.req.param("chiave"),
+      { registra: registraFile },
+    );
+    if (esito === "fatto") return c.json({ ok: true }, 200);
+    if (esito === "non-e-tua") return c.json({ ok: false, error: "non-trovata" }, 404);
+    return c.json({ error: "scaduto", giorni: GIORNI_DI_RIPRISTINO }, 410);
   })
   .post(
     "/write-text",
