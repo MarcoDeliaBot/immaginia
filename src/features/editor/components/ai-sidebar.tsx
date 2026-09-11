@@ -38,6 +38,7 @@ import { useMagicDesign } from "@/features/ai/api/use-magic-design";
 import { useQuotaAi } from "@/app/(dashboard)/account/use-quota-ai";
 import { fireCanvasEvent } from "@/features/editor/utils/editor-object-helpers";
 import type { TranslationKey } from "@/lib/i18n/chiavi";
+import { SegnoPro } from "@/components/segno-pro";
 import { useGenerateDeck } from "@/features/ai/api/use-generate-deck";
 import {
   buildMagicDesign,
@@ -108,7 +109,11 @@ const Action = ({
     <span className="flex-1 min-w-0">
       <span className="block text-sm font-semibold">
         {title}
-        {corona && <span className="ml-2 text-[11px] font-normal text-yellow-600">★ Pro</span>}
+        {corona && (
+          <span className="ml-2 inline-flex items-center">
+            <SegnoPro taglia="s" />
+          </span>
+        )}
       </span>
       <span className="block text-xs text-muted-foreground truncate">
         {subtitle}
@@ -707,10 +712,16 @@ export const AiSidebar = ({
               subtitle={t("ai.write.subtitle")}
               onClick={() => setMode("scrivi")}
             />
+            {/* Marco 10/9 (P16): «Tra le funzioni AI dovrebbe esserci Livelli
+                magici» — la voce prende il nome e la descrizione del pannello
+                che apre (stesse chiavi, entrambe le metà raccontano la stessa
+                funzione). Le chiavi ai.magicLayers* restano nei dizionari:
+                .pick è ancora in uso, .go e il vecchio titolo sono orfane
+                tollerate. */}
             <Action
               icon={Layers}
-              title={t("ai.magicLayers")}
-              subtitle={t("ai.magicLayers.subtitle")}
+              title={t("magicLayers.title")}
+              subtitle={t("magicLayers.desc")}
               corona={!livelliPro}
               testid="ai-entra-livelli"
               onClick={() => onChangeActiveTool("magic-layers")}

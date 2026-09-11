@@ -49,6 +49,12 @@ const newEditorPage = async (seenCoachKeys = []) => {
   await pg.route("**/api/admin/me**", (r) =>
     r.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify({ role: "user" }) }),
   );
+  // Voce 306/204: la 340 fusa serra il pannello ai non-Pro. Questa prova
+  // esercita il flusso PRO (toolbar → pannello → «Scomponi»), quindi l'utente
+  // del banco è Pro: la fonte del piano è la rotta della quota.
+  await pg.route("**/api/quota-ai**", (r) =>
+    r.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify({ data: { usate: 1, quota: 40, restanti: 39, percentuale: 3, esaurita: false, piano: "pro" } }) }),
+  );
   await pg.goto(`${BASE_URL}/demo`, { waitUntil: "domcontentloaded", timeout: 60_000 });
   await pg.waitForFunction(() => Boolean(window.__ed), undefined, { timeout: 45_000 });
   return { ctx, pg };
@@ -77,6 +83,13 @@ await page.route("**/api/admin/me**", (route) =>
     status: 200,
     contentType: "application/json",
     body: JSON.stringify({ role: "user" }),
+  }),
+);
+await page.route("**/api/quota-ai**", (route) =>
+  route.fulfill({
+    status: 200,
+    contentType: "application/json",
+    body: JSON.stringify({ data: { usate: 1, quota: 40, restanti: 39, percentuale: 3, esaurita: false, piano: "pro" } }),
   }),
 );
 
