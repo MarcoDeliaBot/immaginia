@@ -1194,6 +1194,26 @@ export const pianiAssegnati = pgTable("piano_assegnato", {
   createdAt: timestamp("createdAt", { mode: "date" }).notNull().defaultNow(),
 });
 
+// ── VOCE 161 (lettera 218): LE QUOTE PER PERSONA ──
+// Il registro che si aggiunge e non si riscrive: chi ha regalato o frenato
+// quota AI a UNA persona, quanto, quando e perché. Append-only per patto
+// (nessun UPDATE/DELETE nel codice che la scrive), come `moderation_action`.
+// La regola sta in `lib/server/quota-persona.ts`; qui solo la forma.
+export const quotePersona = pgTable("quota_persona", {
+  id: text("id")
+    .primaryKey()
+    .$defaultFn(() => crypto.randomUUID()),
+  userId: text("userId").notNull(),
+  /** "regalo" | "freno" | "sospendi" | "riabilita" — validato dalla lib. */
+  tipo: text("tipo").notNull(),
+  /** Solo per "regalo": quante operazioni care si regalano, quel mese. */
+  unita: integer("unita"),
+  motivo: text("motivo").notNull(),
+  attoreId: text("attoreId"),
+  scadeIl: timestamp("scadeIl", { mode: "date" }),
+  createdAt: timestamp("createdAt", { mode: "date" }).notNull().defaultNow(),
+});
+
 // ── VOCE 38 (14/8): LA SCORSA DEL FEED «SCOPRI».
 // L'ordine dei primi 240 posti si calcola UNA VOLTA e si salva qui; le pagine
 // successive sono una fetta di questo elenco. Senza, la fila si ricalcola a

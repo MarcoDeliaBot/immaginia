@@ -36,6 +36,7 @@ import quality from "./quality";
 import vettoriale from "./vettoriale";
 import generaDaSchizzo from "./genera-da-schizzo";
 import { moderazioneRicorso } from "./moderazione-ricorso";
+import { adminQuotaPersona } from "./admin-quota-persona";
 import notes from "./notes";
 import preferenze from "./preferenze";
 import social from "./social";
@@ -155,6 +156,7 @@ const routes = app
   .route("/vettoriale", vettoriale)
   .route("/genera-da-schizzo", generaDaSchizzo)
   .route("/moderazione-ricorso", moderazioneRicorso)
+  .route("/admin/quota-persona", adminQuotaPersona)
   .route("/analytics/mine", analyticsCreator)
   .route("/social", social)
   .route("/short-links", shortLinks)

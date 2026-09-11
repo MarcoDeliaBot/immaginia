@@ -82,9 +82,10 @@ const quotaEsaurita = async (
       pianoPerLeQuote(userId),
       consumoDelMese(userId),
     ]);
-    const { leggiLimiti } = await import("@/lib/server/limiti-piani");
-    const limiti = await leggiLimiti().catch(() => null);
-    const esito = conto(usate, piano, limiti?.effettivi[piano]?.aiMese);
+    // VOCE 161 (lettera 218): il tetto lo legge il LETTORE UNICO — base #133
+    // più le righe per persona (regali del superuser, freno dell'admin).
+    const { tettoAiDi } = await import("@/lib/server/quota-persona");
+    const esito = conto(usate, piano, await tettoAiDi(userId, piano));
     c.header("X-Quota-AI-Restanti", String(esito.restanti));
     if (!esito.esaurita) return null;
     return c.json(

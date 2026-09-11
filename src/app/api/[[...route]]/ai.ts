@@ -120,10 +120,11 @@ export const quotaEsaurita = async (c: Context, operazione: OperazioneAi) => {
       pianoPerLeQuote(userId),
       consumoDelMese(userId),
     ]);
-    const { leggiLimiti } = await import("@/lib/server/limiti-piani");
+    // VOCE 161 (lettera 218): il tetto lo legge il LETTORE UNICO — base #133
+    // più le righe per persona (regali del superuser, freno dell'admin).
+    const { tettoAiDi } = await import("@/lib/server/quota-persona");
     const { statoQuota: conLimiti } = await import("@/features/ai/quota");
-    const limiti = await leggiLimiti().catch(() => null);
-    const stato = conLimiti(usate, piano, limiti?.effettivi[piano]?.aiMese);
+    const stato = conLimiti(usate, piano, await tettoAiDi(userId, piano));
     c.header("X-Quota-AI-Restanti", String(stato.restanti));
     // ── VOCE 162: IL TETTO GIORNALIERO, DOPO QUELLO MENSILE ──────────────────
     // Se il mese non è esaurito, il giorno può esserlo: 5 gratis, 25 pro.
