@@ -136,6 +136,9 @@ export const AiSidebar = ({
   const [expandDirection, setExpandDirection] = useState<"sinistra" | "destra" | "alto" | "basso">("destra");
   const [expandPixels, setExpandPixels] = useState(256);
   const [expandBusy, setExpandBusy] = useState(false);
+  // Voce 254/207: la riga che parla — la quota che resta, i rifiuti della
+  // rotta con le parole giuste. Null = niente da dire.
+  const [espandiMessaggio, setEspandiMessaggio] = useState<string | null>(null);
 
   // ── VOCE 156: TRADUCI IL TESTO DELL'IMMAGINE ──
   // Il ponte (OCR → traduzione → ricomposizione verificata) vive in
@@ -421,15 +424,43 @@ export const AiSidebar = ({
       const body = await response.json().catch(() => null) as {
         url?: string;
         message?: string;
+        error?: string;
+        usate?: number;
+        quota?: number;
       } | null;
       if (response.status === 403) {
         fineElaborazione(editor.canvas);
         triggerPaywall();
         return;
       }
+      // Voce 254/207: i rifiuti della rotta arrivano con le parole giuste, nel
+      // pannello (erroreElaborazione), non come toast generico.
+      if (response.status === 429 && body?.error === "quota-ai") {
+        fineElaborazione(editor.canvas);
+        const messaggio = t("ai.expand.quotaEsaurita", {
+          usate: body.usate ?? 0,
+          quota: body.quota ?? 0,
+        });
+        setEspandiMessaggio(messaggio);
+        erroreElaborazione(editor.canvas, messaggio, () => void runExpand());
+        return;
+      }
+      if (response.status === 429 && body?.error === "outpaint-rate-limit") {
+        fineElaborazione(editor.canvas);
+        const messaggio = t("ai.expand.aspetta");
+        setEspandiMessaggio(messaggio);
+        erroreElaborazione(editor.canvas, messaggio, () => void runExpand());
+        return;
+      }
       if (!response.ok || !body?.url) {
         throw new Error(body?.message || t("ai.expand.errore"));
       }
+      // Criterio di Marco (30/8): la quota che resta SI VEDE. La rotta la
+      // scrive nell'header anche sul 200 — qui la si legge, non la si inventa.
+      const restanti = response.headers.get("X-Quota-AI-Restanti");
+      setEspandiMessaggio(
+        restanti !== null ? t("ai.expand.restanti", { n: restanti }) : null,
+      );
       const expanded = await editor.replaceWithExpandedImage(
         body.url,
         expandDirection,
@@ -833,6 +864,11 @@ export const AiSidebar = ({
                 <><Expand className="mr-2 size-4" /> {t("ai.expand.title")}</>
               )}
             </Button>
+            {espandiMessaggio && (
+              <p data-testid="espandi-messaggio" className="text-[13px] leading-snug text-muted-foreground">
+                {espandiMessaggio}
+              </p>
+            )}
           </div>
         )}
 
