@@ -3253,4 +3253,8 @@ export const eu: Record<TranslationKey, string> = {
   "templates.premio.sbloccato": "Zure mailaren oparia: zurea da",
   "quest.premio.prossimo": "{livello} mailan {n} Pro txantiloi desblokeatzen dituzu",
   "quest.premio.tuo": "{n} Pro txantiloi desblokeatu dituzu",
+  "hero.sfondoTitolo": "Atzealdea adimen artifizialarekin",
+  "hero.sfondoPrompt": "Deskribatu eszena: atzealdea bakarrik, testuak zureak diraute",
+  "hero.sfondoGenera": "Sortu atzealdea",
+  "hero.sfondoNiente": "Orrialde honek ez du ordezteko atzealderik",
 };

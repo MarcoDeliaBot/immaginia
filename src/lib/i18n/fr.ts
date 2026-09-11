@@ -3250,4 +3250,8 @@ export const fr: Record<TranslationKey, string> = {
   "templates.premio.sbloccato": "Cadeau de ton niveau : c'est à toi",
   "quest.premio.prossimo": "Au niveau {livello}, tu débloques {n} modèles Pro",
   "quest.premio.tuo": "Tu as débloqué {n} modèles Pro",
+  "hero.sfondoTitolo": "Arrière-plan par IA",
+  "hero.sfondoPrompt": "Décris la scène : seulement l'arrière-plan, les textes restent tiens",
+  "hero.sfondoGenera": "Génère l'arrière-plan",
+  "hero.sfondoNiente": "Cette page n'a pas d'arrière-plan à remplacer",
 };

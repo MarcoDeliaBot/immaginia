@@ -49,4 +49,8 @@ export const enHero = {
   "hero.seoAltCorto": "The alt text is {valore} characters: too short to describe anything.",
   "hero.seoAltLungo": "The alt text is {valore} characters: screen readers cut it past 125.",
   "hero.seoAltRipetitivo": "«{parola}» appears {valore} times in the alt text: it is read aloud, so the repetition is heard.",
+  "hero.sfondoTitolo": "Background with AI",
+  "hero.sfondoPrompt": "Describe the scene: background only, the words stay yours",
+  "hero.sfondoGenera": "Generate the background",
+  "hero.sfondoNiente": "This canvas has no background to replace",
 } as const;

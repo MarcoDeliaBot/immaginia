@@ -1294,6 +1294,45 @@ const buildEditor = ({
       canvas.discardActiveObject();
       canvas.renderAll();
     },
+    // ── LO SFONDO DELL'HERO CON L'AI (voce 12, incarico 232) ──────────────
+    // L'immagine generata PRENDE IL POSTO del rettangolo di fondo: stessa
+    // geometria (scala, non ritaglio), mandata sotto tutto ma UN PASSO sopra
+    // il clip. ⚠️ Sostituzione ATOMICA (idioma del watermark): skipSave per
+    // tutta la sequenza e UN solo save() — un solo Ctrl+Z rimette il
+    // rettangolo e toglie l'immagine. Chi lo chiama ha già trovato il fondo
+    // con `trovaSfondo` (features/hero/sfondo-hero.ts).
+    sostituisciSfondo: (value: string, fondo: fabric.Object) =>
+      new Promise<boolean>((resolve) => {
+        fabric.Image.fromURL(
+          indirizzoInterno(value),
+          (image) => {
+            if (!image?.width || !image.height || !fondo.width || !fondo.height) {
+              return resolve(false);
+            }
+            skipSave.current = true;
+            try {
+              image.set({
+                left: fondo.left,
+                top: fondo.top,
+                scaleX: fondo.width / image.width,
+                scaleY: fondo.height / image.height,
+              });
+              canvas.add(image);
+              image.sendToBack();
+              // il clip del foglio è l'oggetto 0: l'immagine va UN PASSO sopra
+              canvas.moveTo(image, 1);
+              canvas.remove(fondo);
+              canvas.discardActiveObject();
+              canvas.requestRenderAll();
+            } finally {
+              skipSave.current = false;
+            }
+            save();
+            resolve(true);
+          },
+          { crossOrigin: "anonymous" },
+        );
+      }),
     addText: (value, options) => {
       const object = new fabric.Textbox(value, {
         ...TEXT_OPTIONS,

@@ -3253,4 +3253,8 @@ export const pl: Record<TranslationKey, string> = {
   "templates.premio.sbloccato": "Nagroda twojego poziomu: jest twoja",
   "quest.premio.prossimo": "Na poziomie {livello} odblokujesz {n} szablonów Pro",
   "quest.premio.tuo": "Odblokowałeś {n} szablonów Pro",
+  "hero.sfondoTitolo": "Tło ze sztuczną inteligencją",
+  "hero.sfondoPrompt": "Opisz scenę: tylko tło, teksty pozostają twoje",
+  "hero.sfondoGenera": "Wygeneruj tło",
+  "hero.sfondoNiente": "Ta kartka nie ma tła do zastąpienia",
 };

@@ -3253,4 +3253,8 @@ export const de: Record<TranslationKey, string> = {
   "templates.premio.sbloccato": "Geschenk deiner Stufe: gehört dir",
   "quest.premio.prossimo": "Auf Stufe {livello} schaltest du {n} Pro-Vorlagen frei",
   "quest.premio.tuo": "Du hast {n} Pro-Vorlagen freigeschaltet",
+  "hero.sfondoTitolo": "Hintergrund mit KI",
+  "hero.sfondoPrompt": "Beschreibe die Szene: nur der Hintergrund, die Texte bleiben deine",
+  "hero.sfondoGenera": "Hintergrund erzeugen",
+  "hero.sfondoNiente": "Dieses Blatt hat keinen Hintergrund zum Ersetzen",
 };

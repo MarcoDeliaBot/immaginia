@@ -3253,4 +3253,8 @@ export const nl: Record<TranslationKey, string> = {
   "templates.premio.sbloccato": "Geschenk van je niveau: het is van jou",
   "quest.premio.prossimo": "Op niveau {livello} ontgrendel je {n} Pro-sjablonen",
   "quest.premio.tuo": "Je hebt {n} Pro-sjablonen ontgrendeld",
+  "hero.sfondoTitolo": "Achtergrond met AI",
+  "hero.sfondoPrompt": "Beschrijf de scène: alleen de achtergrond, de teksten blijven van jou",
+  "hero.sfondoGenera": "Achtergrond genereren",
+  "hero.sfondoNiente": "Dit blad heeft geen achtergrond om te vervangen",
 };

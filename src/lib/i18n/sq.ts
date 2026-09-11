@@ -3250,4 +3250,8 @@ export const sq: Record<TranslationKey, string> = {
   "templates.premio.sbloccato": "Dhurata e nivelit tënd: është e jota",
   "quest.premio.prossimo": "Në nivelin {livello} zhbllokon {n} modele Pro",
   "quest.premio.tuo": "Zhblloke {n} modele Pro",
+  "hero.sfondoTitolo": "Sfondi me inteligjencë artificiale",
+  "hero.sfondoPrompt": "Përshkruaj skenën: vetëm sfondi, tekstet mbeten të tuat",
+  "hero.sfondoGenera": "Gjenero sfondin",
+  "hero.sfondoNiente": "Kjo fletë nuk ka sfond për t'u zëvendësuar",
 };

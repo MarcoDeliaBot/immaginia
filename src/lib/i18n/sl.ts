@@ -3253,4 +3253,8 @@ export const sl: Record<TranslationKey, string> = {
   "templates.premio.sbloccato": "Darilo tvoje ravni: tvoje je",
   "quest.premio.prossimo": "Na ravni {livello} odkleneš {n} Pro predlog",
   "quest.premio.tuo": "Odklenil si {n} Pro predlog",
+  "hero.sfondoTitolo": "Ozadje z umetno inteligenco",
+  "hero.sfondoPrompt": "Opiši sceno: samo ozadje, besedila ostanejo tvoja",
+  "hero.sfondoGenera": "Ustvari ozadje",
+  "hero.sfondoNiente": "Ta list nima ozadja za zamenjavo",
 };

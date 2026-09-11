@@ -3253,4 +3253,8 @@ export const cs: Record<TranslationKey, string> = {
   "templates.premio.sbloccato": "Dar tvé úrovně: je tvůj",
   "quest.premio.prossimo": "Na úrovni {livello} odemkneš {n} Pro šablon",
   "quest.premio.tuo": "Odemkl jsi {n} Pro šablon",
+  "hero.sfondoTitolo": "Pozadí s umělou inteligencí",
+  "hero.sfondoPrompt": "Popiš scénu: jen pozadí, texty zůstávají tvé",
+  "hero.sfondoGenera": "Vytvořit pozadí",
+  "hero.sfondoNiente": "Tento list nemá pozadí k nahrazení",
 };

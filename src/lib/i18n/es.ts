@@ -3253,4 +3253,8 @@ export const es: Record<TranslationKey, string> = {
   "templates.premio.sbloccato": "Premio de tu nivel: es tuyo",
   "quest.premio.prossimo": "En el nivel {livello} desbloqueas {n} plantillas Pro",
   "quest.premio.tuo": "Has desbloqueado {n} plantillas Pro",
+  "hero.sfondoTitolo": "Fondo con IA",
+  "hero.sfondoPrompt": "Describe la escena: solo el fondo, los textos siguen siendo tuyos",
+  "hero.sfondoGenera": "Genera el fondo",
+  "hero.sfondoNiente": "Esta hoja no tiene un fondo que sustituir",
 };

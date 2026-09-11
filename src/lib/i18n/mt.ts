@@ -3253,4 +3253,8 @@ export const mt: Record<TranslationKey, string> = {
   "templates.premio.sbloccato": "Premju tal-livell tiegħek: tiegħek",
   "quest.premio.prossimo": "Fil-livell {livello} tiftaħ {n} mudelli Pro",
   "quest.premio.tuo": "Ftaħt {n} mudelli Pro",
+  "hero.sfondoTitolo": "Is-sfond bl-intelliġenza artifiċjali",
+  "hero.sfondoPrompt": "Iddeskrvi x-xena: biss is-sfond, it-testi jibqgħu tiegħek",
+  "hero.sfondoGenera": "Iġġenera s-sfond",
+  "hero.sfondoNiente": "Dan il-weraq m'għandux sfond biex jibdel",
 };

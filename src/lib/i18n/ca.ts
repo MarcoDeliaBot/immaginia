@@ -3253,4 +3253,8 @@ export const ca: Record<TranslationKey, string> = {
   "templates.premio.sbloccato": "Premi del teu nivell: és teu",
   "quest.premio.prossimo": "Al nivell {livello} desbloqueges {n} plantilles Pro",
   "quest.premio.tuo": "Has desbloquejat {n} plantilles Pro",
+  "hero.sfondoTitolo": "Fons amb IA",
+  "hero.sfondoPrompt": "Descriu l'escena: només el fons, els textos segueixen sent teus",
+  "hero.sfondoGenera": "Genera el fons",
+  "hero.sfondoNiente": "Aquest full no té fons per substituir",
 };

@@ -3260,4 +3260,8 @@ export const ar: Record<TranslationKey, string> = {
   "templates.premio.sbloccato": "جائزة مستواك: صارت لك",
   "quest.premio.prossimo": "عند مستوى {livello} تفتح {n} قوالب Pro",
   "quest.premio.tuo": "لقد فتحت {n} قوالب Pro",
+  "hero.sfondoTitolo": "الخلفية بالذكاء الاصطناعي",
+  "hero.sfondoPrompt": "اوصف المشهد: الخلفية فقط، والكتابات تبقى لك",
+  "hero.sfondoGenera": "أنشئ الخلفية",
+  "hero.sfondoNiente": "هذه الورقة لا تحتوي خلفية لاستبدالها",
 };

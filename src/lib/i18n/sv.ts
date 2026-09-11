@@ -3253,4 +3253,8 @@ export const sv: Record<TranslationKey, string> = {
   "templates.premio.sbloccato": "Din nivås gåva: den är din",
   "quest.premio.prossimo": "På nivå {livello} låser du upp {n} Pro-mallar",
   "quest.premio.tuo": "Du har låst upp {n} Pro-mallar",
+  "hero.sfondoTitolo": "Bakgrund med AI",
+  "hero.sfondoPrompt": "Beskriv scenen: bara bakgrunden, texterna är fortfarande dina",
+  "hero.sfondoGenera": "Skapa bakgrunden",
+  "hero.sfondoNiente": "Detta blad har ingen bakgrund att ersätta",
 };

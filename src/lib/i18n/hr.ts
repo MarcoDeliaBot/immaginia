@@ -3253,4 +3253,8 @@ export const hr: Record<TranslationKey, string> = {
   "templates.premio.sbloccato": "Dar tvoje razine: tvoje je",
   "quest.premio.prossimo": "Na razini {livello} otključavaš {n} Pro predložaka",
   "quest.premio.tuo": "Otključao si {n} Pro predložaka",
+  "hero.sfondoTitolo": "Pozadina s umjetnom inteligencijom",
+  "hero.sfondoPrompt": "Opiši scenu: samo pozadina, tekstovi ostaju tvoji",
+  "hero.sfondoGenera": "Generiraj pozadinu",
+  "hero.sfondoNiente": "Ovaj list nema pozadinu za zamjenu",
 };

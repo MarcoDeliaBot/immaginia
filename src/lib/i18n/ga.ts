@@ -3253,4 +3253,8 @@ export const ga: Record<TranslationKey, string> = {
   "templates.premio.sbloccato": "Bronntanas do leibhéil: is do chuid é",
   "quest.premio.prossimo": "Ag leibhéal {livello} díghlasálann tú {n} teimpléad Pro",
   "quest.premio.tuo": "Dhéighlasáil tú {n} teimpléad Pro",
+  "hero.sfondoTitolo": "Cúlra le hintleacht saiféin",
+  "hero.sfondoPrompt": "Cuir an radharc i gceann: an cúlra amháin, fanann na téacsanna leat",
+  "hero.sfondoGenera": "Gin an cúlra",
+  "hero.sfondoNiente": "Níl cúlra le hathshuí leis an bpáipéar seo",
 };

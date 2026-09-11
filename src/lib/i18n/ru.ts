@@ -3250,4 +3250,8 @@ export const ru: Record<TranslationKey, string> = {
   "templates.premio.sbloccato": "Подарок твоего уровня: уже твой",
   "quest.premio.prossimo": "На уровне {livello} откроешь {n} Pro-шаблонов",
   "quest.premio.tuo": "Ты открыл {n} Pro-шаблонов",
+  "hero.sfondoTitolo": "Фон с ИИ",
+  "hero.sfondoPrompt": "Опиши сцену: только фон, надписи останутся твоими",
+  "hero.sfondoGenera": "Создать фон",
+  "hero.sfondoNiente": "У этого листа нет фона для замены",
 };

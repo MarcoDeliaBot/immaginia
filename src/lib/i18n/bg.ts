@@ -3253,4 +3253,8 @@ export const bg: Record<TranslationKey, string> = {
   "templates.premio.sbloccato": "Подарък от твоето ниво: твое е",
   "quest.premio.prossimo": "На ниво {livello} отключваш {n} Pro шаблона",
   "quest.premio.tuo": "Отключи {n} Pro шаблона",
+  "hero.sfondoTitolo": "Фон с изкуствен интелект",
+  "hero.sfondoPrompt": "Опиши сцената: само фонът, текстовете остават твои",
+  "hero.sfondoGenera": "Генерирай фона",
+  "hero.sfondoNiente": "Този лист няма фон за замяна",
 };

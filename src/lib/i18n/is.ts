@@ -3253,4 +3253,8 @@ export const is: Record<TranslationKey, string> = {
   "templates.premio.sbloccato": "Gjöf stigs þíns: þitt er það",
   "quest.premio.prossimo": "Á stigi {livello} opnar þú {n} Pro sniðmát",
   "quest.premio.tuo": "Þú opnaðir {n} Pro sniðmát",
+  "hero.sfondoTitolo": "Bakgrunnur með gervigreind",
+  "hero.sfondoPrompt": "Lýstu sviðinu: aðeins bakgrunnurinn, textarnir eru þínir",
+  "hero.sfondoGenera": "Búðu til bakgrunninn",
+  "hero.sfondoNiente": "Þetta blað hefur engan bakgrunn til að skipta út",
 };

@@ -3253,4 +3253,8 @@ export const lv: Record<TranslationKey, string> = {
   "templates.premio.sbloccato": "Tava līmeņa dāvana: tava",
   "quest.premio.prossimo": "Līmenī {livello} atvērsi {n} Pro veidnes",
   "quest.premio.tuo": "Atvēri {n} Pro veidnes",
+  "hero.sfondoTitolo": "Fons ar mākslīgo intelektu",
+  "hero.sfondoPrompt": "Apraksti ainu: tikai fons, teksti paliek tavi",
+  "hero.sfondoGenera": "Ģenerē fonu",
+  "hero.sfondoNiente": "Šai lapai nav fona, ko aizstāt",
 };

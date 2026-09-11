@@ -3260,4 +3260,8 @@ export const ko: Record<TranslationKey, string> = {
   "templates.premio.sbloccato": "당신 레벨의 선물: 이미 당신 것",
   "quest.premio.prossimo": "{livello} 레벨에서 Pro 템플릿 {n}개를 해제합니다",
   "quest.premio.tuo": "Pro 템플릿 {n}개를 해제했습니다",
+  "hero.sfondoTitolo": "AI로 배경 만들기",
+  "hero.sfondoPrompt": "장면을 설명하세요. 배경만, 글자는 그대로 당신의 것입니다",
+  "hero.sfondoGenera": "배경 생성",
+  "hero.sfondoNiente": "이 시트에는 교체할 배경이 없습니다",
 };

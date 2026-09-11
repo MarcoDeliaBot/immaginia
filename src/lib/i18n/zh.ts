@@ -3260,4 +3260,8 @@ export const zh: Record<TranslationKey, string> = {
   "templates.premio.sbloccato": "你等级的奖励：已是你的",
   "quest.premio.prossimo": "达到{livello}级时解锁 {n} 个 Pro 模板",
   "quest.premio.tuo": "已解锁 {n} 个 Pro 模板",
+  "hero.sfondoTitolo": "AI 生成背景",
+  "hero.sfondoPrompt": "描述场景：只要背景，文字仍归你",
+  "hero.sfondoGenera": "生成背景",
+  "hero.sfondoNiente": "此画布没有可替换的背景",
 };

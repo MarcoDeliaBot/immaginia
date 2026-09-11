@@ -3253,4 +3253,8 @@ export const fi: Record<TranslationKey, string> = {
   "templates.premio.sbloccato": "Tasosi lahja: se on sinun",
   "quest.premio.prossimo": "Tasolla {livello} avaat {n} Pro-pohjaa",
   "quest.premio.tuo": "Avasit {n} Pro-pohjaa",
+  "hero.sfondoTitolo": "Tausta tekoälyllä",
+  "hero.sfondoPrompt": "Kuvaile kohtaus: vain tausta, tekstit pysyvät sinun",
+  "hero.sfondoGenera": "Luo tausta",
+  "hero.sfondoNiente": "Tällä lehdellä ei ole korvattavaa taustaa",
 };

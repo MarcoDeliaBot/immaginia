@@ -3253,4 +3253,8 @@ export const el: Record<TranslationKey, string> = {
   "templates.premio.sbloccato": "Δώρο του επιπέδου σου: είναι δικό σου",
   "quest.premio.prossimo": "Στο επίπεδο {livello} ξεκλειδώνεις {n} Pro πρότυπα",
   "quest.premio.tuo": "Ξεκλείδωσες {n} Pro πρότυπα",
+  "hero.sfondoTitolo": "Φόντο με τεχνητή νοημοσύνη",
+  "hero.sfondoPrompt": "Περίγραψε τη σκηνή: μόνο το φόντο, τα κείμενα μένουν δικά σου",
+  "hero.sfondoGenera": "Δημιούργησε το φόντο",
+  "hero.sfondoNiente": "Αυτό το φύλλο δεν έχει φόντο προς αντικατάσταση",
 };

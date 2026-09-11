@@ -3253,4 +3253,8 @@ export const da: Record<TranslationKey, string> = {
   "templates.premio.sbloccato": "Dit niveaus gave: den er din",
   "quest.premio.prossimo": "På niveau {livello} låser du {n} Pro-skabeloner op",
   "quest.premio.tuo": "Du har låst {n} Pro-skabeloner op",
+  "hero.sfondoTitolo": "Baggrund med AI",
+  "hero.sfondoPrompt": "Beskriv scenen: kun baggrunden, teksterne forbliver dine",
+  "hero.sfondoGenera": "Generér baggrunden",
+  "hero.sfondoNiente": "Dette ark har ingen baggrund at erstatte",
 };

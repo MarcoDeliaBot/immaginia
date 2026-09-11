@@ -3253,4 +3253,8 @@ export const lt: Record<TranslationKey, string> = {
   "templates.premio.sbloccato": "Tavo lygio dovana: tavo",
   "quest.premio.prossimo": "Lygyje {livello} atnaušinsi {n} Pro šablonų",
   "quest.premio.tuo": "Atnaušinai {n} Pro šablonų",
+  "hero.sfondoTitolo": "Fonas su dirbtiniu intelektu",
+  "hero.sfondoPrompt": "Aprašyk sceną: tik fonas, tekstai lieka tavo",
+  "hero.sfondoGenera": "Sukurti foną",
+  "hero.sfondoNiente": "Šis lapas neturi fono, kurį būtų galima pakeisti",
 };

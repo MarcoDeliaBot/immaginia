@@ -3253,4 +3253,8 @@ export const ro: Record<TranslationKey, string> = {
   "templates.premio.sbloccato": "Premiul nivelului tău: e al tău",
   "quest.premio.prossimo": "La nivelul {livello} deblochezi {n} șabloane Pro",
   "quest.premio.tuo": "Ai deblocat {n} șabloane Pro",
+  "hero.sfondoTitolo": "Fundal cu inteligență artificială",
+  "hero.sfondoPrompt": "Descrie scena: doar fundalul, textele rămân ale tale",
+  "hero.sfondoGenera": "Generează fundalul",
+  "hero.sfondoNiente": "Această foaie nu are un fundal de înlocuit",
 };

@@ -3253,4 +3253,8 @@ export const et: Record<TranslationKey, string> = {
   "templates.premio.sbloccato": "Sinu taseme kingitus: sinu oma",
   "quest.premio.prossimo": "Tasemel {livello} avad {n} Pro malli",
   "quest.premio.tuo": "Avasid {n} Pro malli",
+  "hero.sfondoTitolo": "Taust tehisintellektiga",
+  "hero.sfondoPrompt": "Kirjelda stseeni: ainult taust, tekstid jäävad sinuks",
+  "hero.sfondoGenera": "Loo taust",
+  "hero.sfondoNiente": "Sellel lehel pole asendatavat tausta",
 };

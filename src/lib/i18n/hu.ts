@@ -3253,4 +3253,8 @@ export const hu: Record<TranslationKey, string> = {
   "templates.premio.sbloccato": "Szinted ajándéka: a tiéd",
   "quest.premio.prossimo": "{livello} szinten {n} Pro sablont oldasz fel",
   "quest.premio.tuo": "{n} Pro sablont feloldottál",
+  "hero.sfondoTitolo": "Háttér mesterséges intelligenciával",
+  "hero.sfondoPrompt": "Írd le a jelenetet: csak a háttér, a szövegek a tiek maradnak",
+  "hero.sfondoGenera": "Háttér generálása",
+  "hero.sfondoNiente": "Ennek a lapnak nincs cserélhető háttere",
 };

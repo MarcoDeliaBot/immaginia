@@ -3260,4 +3260,8 @@ export const ja: Record<TranslationKey, string> = {
   "templates.premio.sbloccato": "あなたのレベル特典：もうあなたのもの",
   "quest.premio.prossimo": "レベル{livello}でProテンプレート{n}個を解放",
   "quest.premio.tuo": "Proテンプレート{n}個を解放しました",
+  "hero.sfondoTitolo": "AIで背景を作る",
+  "hero.sfondoPrompt": "シーンを説明してください。背景だけ、文字はあなたのまま",
+  "hero.sfondoGenera": "背景を生成",
+  "hero.sfondoNiente": "このシートには置き換える背景がありません",
 };

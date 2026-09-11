@@ -3253,4 +3253,8 @@ export const uk: Record<TranslationKey, string> = {
   "templates.premio.sbloccato": "Подарунок твого рівня: вже твій",
   "quest.premio.prossimo": "На рівні {livello} відкриєш {n} Pro-шаблонів",
   "quest.premio.tuo": "Ти відкрив {n} Pro-шаблонів",
+  "hero.sfondoTitolo": "Фон зі штучним інтелектом",
+  "hero.sfondoPrompt": "Опиши сцену: лише фон, написи залишаться твоїми",
+  "hero.sfondoGenera": "Створити фон",
+  "hero.sfondoNiente": "Цей аркуш не має фону для заміни",
 };
