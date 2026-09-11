@@ -28,4 +28,10 @@ export const salta = (
   currentTime: number,
   duration: number,
   delta: number,
-): number => Math.min(duration, Math.max(0, currentTime + delta));
+): number => {
+  // Un brano senza metadati (duration NaN: stream senza Content-Length) non
+  // ha un tetto noto: resta il pavimento, e l'audio deciderà da solo ciò che
+  // gli spetta — un NaN su currentTime sarebbe un no-op silenzioso.
+  if (!Number.isFinite(duration)) return Math.max(0, currentTime + delta);
+  return Math.min(duration, Math.max(0, currentTime + delta));
+};
