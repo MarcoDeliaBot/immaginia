@@ -3257,4 +3257,11 @@ export const lt: Record<TranslationKey, string> = {
   "hero.sfondoPrompt": "Aprašyk sceną: tik fonas, tekstai lieka tavo",
   "hero.sfondoGenera": "Sukurti foną",
   "hero.sfondoNiente": "Šis lapas neturi fono, kurį būtų galima pakeisti",
+  "templates.search": "Ieškoti šablono…",
+  "templates.count": "{n} šablonai",
+  "templates.cat.tutti": "Visi",
+  "templates.cat.postInstagram": "„Instagram“ įrašai",
+  "templates.cat.storieReel": "„Stories“ ir „reels“",
+  "templates.cat.posterVolantini": "Plakatai ir lankstinukai",
+  "templates.cat.presentazioniBanner": "Pateiktys ir baneriai",
 };

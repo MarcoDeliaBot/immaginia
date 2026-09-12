@@ -3257,4 +3257,11 @@ export const ga: Record<TranslationKey, string> = {
   "hero.sfondoPrompt": "Cuir an radharc i gceann: an cúlra amháin, fanann na téacsanna leat",
   "hero.sfondoGenera": "Gin an cúlra",
   "hero.sfondoNiente": "Níl cúlra le hathshuí leis an bpáipéar seo",
+  "templates.search": "Cuardaigh teimpléad…",
+  "templates.count": "{n} teimpléad",
+  "templates.cat.tutti": "Gach ceann",
+  "templates.cat.postInstagram": "Postálacha Instagram",
+  "templates.cat.storieReel": "Stories agus reels",
+  "templates.cat.posterVolantini": "Póstaer agus bileoga",
+  "templates.cat.presentazioniBanner": "Láithreoireachtaí agus bannaí",
 };

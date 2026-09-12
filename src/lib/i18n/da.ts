@@ -3257,4 +3257,11 @@ export const da: Record<TranslationKey, string> = {
   "hero.sfondoPrompt": "Beskriv scenen: kun baggrunden, teksterne forbliver dine",
   "hero.sfondoGenera": "Generér baggrunden",
   "hero.sfondoNiente": "Dette ark har ingen baggrund at erstatte",
+  "templates.search": "Søg efter en skabelon…",
+  "templates.count": "{n} skabeloner",
+  "templates.cat.tutti": "Alle",
+  "templates.cat.postInstagram": "Instagram-opslag",
+  "templates.cat.storieReel": "Stories og reels",
+  "templates.cat.posterVolantini": "Plakater og flyers",
+  "templates.cat.presentazioniBanner": "Præsentationer og bannere",
 };

@@ -3254,4 +3254,11 @@ export const ru: Record<TranslationKey, string> = {
   "hero.sfondoPrompt": "Опиши сцену: только фон, надписи останутся твоими",
   "hero.sfondoGenera": "Создать фон",
   "hero.sfondoNiente": "У этого листа нет фона для замены",
+  "templates.search": "Поиск шаблона…",
+  "templates.count": "{n} шаблонов",
+  "templates.cat.tutti": "Все",
+  "templates.cat.postInstagram": "Публикации в Instagram",
+  "templates.cat.storieReel": "Сторис и рилсы",
+  "templates.cat.posterVolantini": "Плакаты и листовки",
+  "templates.cat.presentazioniBanner": "Презентации и баннеры",
 };

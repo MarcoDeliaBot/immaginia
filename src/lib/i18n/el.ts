@@ -3257,4 +3257,11 @@ export const el: Record<TranslationKey, string> = {
   "hero.sfondoPrompt": "Περίγραψε τη σκηνή: μόνο το φόντο, τα κείμενα μένουν δικά σου",
   "hero.sfondoGenera": "Δημιούργησε το φόντο",
   "hero.sfondoNiente": "Αυτό το φύλλο δεν έχει φόντο προς αντικατάσταση",
+  "templates.search": "Αναζήτηση προτύπου…",
+  "templates.count": "{n} πρότυπα",
+  "templates.cat.tutti": "Όλα",
+  "templates.cat.postInstagram": "Δημοσιεύσεις Instagram",
+  "templates.cat.storieReel": "Stories και reels",
+  "templates.cat.posterVolantini": "Αφίσες και φυλλάδια",
+  "templates.cat.presentazioniBanner": "Παρουσιάσεις και banners",
 };

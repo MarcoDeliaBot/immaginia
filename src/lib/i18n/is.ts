@@ -3257,4 +3257,11 @@ export const is: Record<TranslationKey, string> = {
   "hero.sfondoPrompt": "Lýstu sviðinu: aðeins bakgrunnurinn, textarnir eru þínir",
   "hero.sfondoGenera": "Búðu til bakgrunninn",
   "hero.sfondoNiente": "Þetta blað hefur engan bakgrunn til að skipta út",
+  "templates.search": "Leita að sniðmáti…",
+  "templates.count": "{n} sniðmát",
+  "templates.cat.tutti": "Öll",
+  "templates.cat.postInstagram": "Instagram-færslur",
+  "templates.cat.storieReel": "Stories og reels",
+  "templates.cat.posterVolantini": "Veggspjöld og flattenir",
+  "templates.cat.presentazioniBanner": "Kynningar og borðar",
 };

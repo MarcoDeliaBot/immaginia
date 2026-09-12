@@ -3257,4 +3257,11 @@ export const eu: Record<TranslationKey, string> = {
   "hero.sfondoPrompt": "Deskribatu eszena: atzealdea bakarrik, testuak zureak diraute",
   "hero.sfondoGenera": "Sortu atzealdea",
   "hero.sfondoNiente": "Orrialde honek ez du ordezteko atzealderik",
+  "templates.search": "Bilatu txantiloi bat…",
+  "templates.count": "{n} txantiloi",
+  "templates.cat.tutti": "Denak",
+  "templates.cat.postInstagram": "Instagram argitalpenak",
+  "templates.cat.storieReel": "Story-ak eta reel-ak",
+  "templates.cat.posterVolantini": "Posterrak eta eskuorikoak",
+  "templates.cat.presentazioniBanner": "Aurkezpenak eta bannerak",
 };

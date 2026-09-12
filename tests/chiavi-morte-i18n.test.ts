@@ -86,7 +86,6 @@ const ECCEZIONI: readonly string[] = [
   "common.upload",
   "common.language",
   "common.areYouSure",
-  "templates.empty",
   "templates.replaceWarning",
   "pro.manage",
   "toast.projectDeleted",

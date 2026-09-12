@@ -3257,4 +3257,11 @@ export const hr: Record<TranslationKey, string> = {
   "hero.sfondoPrompt": "Opiši scenu: samo pozadina, tekstovi ostaju tvoji",
   "hero.sfondoGenera": "Generiraj pozadinu",
   "hero.sfondoNiente": "Ovaj list nema pozadinu za zamjenu",
+  "templates.search": "Traži predložak…",
+  "templates.count": "{n} predložaka",
+  "templates.cat.tutti": "Sve",
+  "templates.cat.postInstagram": "Instagram objave",
+  "templates.cat.storieReel": "Stories i reels",
+  "templates.cat.posterVolantini": "Plakati i letci",
+  "templates.cat.presentazioniBanner": "Prezentacije i baneri",
 };

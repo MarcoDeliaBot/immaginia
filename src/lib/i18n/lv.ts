@@ -3257,4 +3257,11 @@ export const lv: Record<TranslationKey, string> = {
   "hero.sfondoPrompt": "Apraksti ainu: tikai fons, teksti paliek tavi",
   "hero.sfondoGenera": "Ģenerē fonu",
   "hero.sfondoNiente": "Šai lapai nav fona, ko aizstāt",
+  "templates.search": "Meklēt veidni…",
+  "templates.count": "{n} veidnes",
+  "templates.cat.tutti": "Visas",
+  "templates.cat.postInstagram": "Instagram ieraksti",
+  "templates.cat.storieReel": "Stories un reels",
+  "templates.cat.posterVolantini": "Plakāti un lapiņas",
+  "templates.cat.presentazioniBanner": "Prezentācijas un baneri",
 };

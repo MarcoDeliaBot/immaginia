@@ -3257,4 +3257,11 @@ export const pl: Record<TranslationKey, string> = {
   "hero.sfondoPrompt": "Opisz scenę: tylko tło, teksty pozostają twoje",
   "hero.sfondoGenera": "Wygeneruj tło",
   "hero.sfondoNiente": "Ta kartka nie ma tła do zastąpienia",
+  "templates.search": "Szukaj szablonu…",
+  "templates.count": "{n} szablonów",
+  "templates.cat.tutti": "Wszystko",
+  "templates.cat.postInstagram": "Posty na Instagramie",
+  "templates.cat.storieReel": "Relacje i rolki",
+  "templates.cat.posterVolantini": "Plakaty i ulotki",
+  "templates.cat.presentazioniBanner": "Prezentacje i banery",
 };

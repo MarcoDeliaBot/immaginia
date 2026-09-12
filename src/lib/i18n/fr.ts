@@ -3254,4 +3254,11 @@ export const fr: Record<TranslationKey, string> = {
   "hero.sfondoPrompt": "Décris la scène : seulement l'arrière-plan, les textes restent tiens",
   "hero.sfondoGenera": "Génère l'arrière-plan",
   "hero.sfondoNiente": "Cette page n'a pas d'arrière-plan à remplacer",
+  "templates.search": "Rechercher un modèle…",
+  "templates.count": "{n} modèles",
+  "templates.cat.tutti": "Tout",
+  "templates.cat.postInstagram": "Publications Instagram",
+  "templates.cat.storieReel": "Stories et reels",
+  "templates.cat.posterVolantini": "Affiches et flyers",
+  "templates.cat.presentazioniBanner": "Présentations et bannières",
 };

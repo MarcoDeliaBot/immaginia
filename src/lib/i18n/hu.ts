@@ -3257,4 +3257,11 @@ export const hu: Record<TranslationKey, string> = {
   "hero.sfondoPrompt": "Írd le a jelenetet: csak a háttér, a szövegek a tiek maradnak",
   "hero.sfondoGenera": "Háttér generálása",
   "hero.sfondoNiente": "Ennek a lapnak nincs cserélhető háttere",
+  "templates.search": "Sablon keresése…",
+  "templates.count": "{n} sablon",
+  "templates.cat.tutti": "Mind",
+  "templates.cat.postInstagram": "Instagram-bejegyzések",
+  "templates.cat.storieReel": "Storyok és reelek",
+  "templates.cat.posterVolantini": "Plakátok és szórólapok",
+  "templates.cat.presentazioniBanner": "Prezentációk és bannerek",
 };

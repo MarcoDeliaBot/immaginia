@@ -3257,4 +3257,11 @@ export const ro: Record<TranslationKey, string> = {
   "hero.sfondoPrompt": "Descrie scena: doar fundalul, textele rămân ale tale",
   "hero.sfondoGenera": "Generează fundalul",
   "hero.sfondoNiente": "Această foaie nu are un fundal de înlocuit",
+  "templates.search": "Caută un șablon…",
+  "templates.count": "{n} șabloane",
+  "templates.cat.tutti": "Toate",
+  "templates.cat.postInstagram": "Postări Instagram",
+  "templates.cat.storieReel": "Story-uri și reels",
+  "templates.cat.posterVolantini": "Postere și fluturași",
+  "templates.cat.presentazioniBanner": "Prezentări și bannere",
 };

@@ -3257,4 +3257,11 @@ export const sk: Record<TranslationKey, string> = {
   "hero.sfondoPrompt": "Opíš scénu: len pozadie, texty zostávajú tvoje",
   "hero.sfondoGenera": "Vytvoriť pozadie",
   "hero.sfondoNiente": "Tento list nemá pozadie na nahradenie",
+  "templates.search": "Hľadať šablónu…",
+  "templates.count": "{n} šablón",
+  "templates.cat.tutti": "Všetko",
+  "templates.cat.postInstagram": "Príspevky na Instagram",
+  "templates.cat.storieReel": "Stories a Reels",
+  "templates.cat.posterVolantini": "Plagáty a letáky",
+  "templates.cat.presentazioniBanner": "Prezentácie a bannery",
 };

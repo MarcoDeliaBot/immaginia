@@ -3264,4 +3264,11 @@ export const ar: Record<TranslationKey, string> = {
   "hero.sfondoPrompt": "اوصف المشهد: الخلفية فقط، والكتابات تبقى لك",
   "hero.sfondoGenera": "أنشئ الخلفية",
   "hero.sfondoNiente": "هذه الورقة لا تحتوي خلفية لاستبدالها",
+  "templates.search": "ابحث عن قالب…",
+  "templates.count": "{n} قوالب",
+  "templates.cat.tutti": "الكل",
+  "templates.cat.postInstagram": "منشورات إنستغرام",
+  "templates.cat.storieReel": "الستوريات والريلز",
+  "templates.cat.posterVolantini": "بوسترات ومنشورات ورقية",
+  "templates.cat.presentazioniBanner": "العروض التقديمية واللافتات",
 };

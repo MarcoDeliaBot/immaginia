@@ -197,6 +197,139 @@ try {
   );
   check(errori.length === 0, `nessun pageerror (${errori.join(" | ")})`);
 
+  // ── VOCE 141, tranche 1 (246): RICERCA, CATEGORIE, NOME SEMPRE VISIBILE ──
+  // Il database torna SU: la ricerca lavora sul catalogo pieno (28 built-in
+  // + 1 di database = 29 card).
+  dbVivo = true;
+  await pg.reload({ waitUntil: "domcontentloaded", timeout: 90_000 });
+  await pg.waitForFunction(() => !!window.__ed, { timeout: 60_000 });
+  await pg.click('[data-testid="sidebar-templates"]');
+  await pg.waitForTimeout(2000);
+  const conteggioIniziale = (await leggiCard()).length;
+  check(conteggioIniziale === cardConDb, `il catalogo è di nuovo intero (${conteggioIniziale})`);
+
+  // (a) «menu» nella casella: restano solo i modelli col menu nel nome
+  await pg.fill('[data-testid="template-search"]', "menu");
+  await pg.waitForTimeout(300);
+  // la ricerca normalizza accenti e maiuscole: il confronto qui fa lo stesso
+  const nomiMenu = await pg.evaluate(() =>
+    [...document.querySelectorAll('[data-testid="template-name"]')]
+      .map((e) =>
+        (e.textContent ?? "")
+          .normalize("NFD")
+          .replace(/[̀-ͯ]/g, "")
+          .toLowerCase(),
+      ),
+  );
+  check(
+    nomiMenu.length > 0 && nomiMenu.every((n) => n.includes("menu")),
+    `«menu» lascia solo i modelli col menu nel nome (${nomiMenu.length} card)`,
+  );
+  check(
+    nomiMenu.length < conteggioIniziale,
+    `e il conteggio scende (${conteggioIniziale} → ${nomiMenu.length})`,
+  );
+
+  // (b) il chip «Storie e reel» (senza ricerca): solo i 1080×1920
+  await pg.fill('[data-testid="template-search"]', "");
+  await pg.click('[data-testid="template-cat-storie-e-reel"]');
+  await pg.waitForTimeout(300);
+  // ⚠️ il browser serializza aspect-ratio CON gli spazi («1080 / 1920»)
+  const rapporti = await pg.evaluate(() =>
+    [...document.querySelectorAll('[data-testid="template-card"]')].map(
+      (c) => c.style.aspectRatio.replace(/\s/g, ""),
+    ),
+  );
+  check(
+    rapporti.length > 0 && rapporti.every((r) => r === "1080/1920"),
+    `il chip «Storie e reel» lascia solo i 1080×1920 (${rapporti.join(", ")})`,
+  );
+
+  // (c) «Tutti»: il conteggio torna quello iniziale
+  await pg.click('[data-testid="template-cat-tutti"]');
+  await pg.waitForTimeout(300);
+  const conteggioTornato = await pg.evaluate(
+    () => document.querySelectorAll('[data-testid="template-card"]').length,
+  );
+  check(
+    conteggioTornato === conteggioIniziale,
+    `«Tutti» riporta il conteggio iniziale (${conteggioTornato} = ${conteggioIniziale})`,
+  );
+
+  // controllo positivo in pagina: «zzzz» → stato vuoto, zero card
+  await pg.fill('[data-testid="template-search"]', "zzzz");
+  await pg.waitForTimeout(300);
+  check(
+    await pg.locator('[data-testid="template-empty"]').isVisible(),
+    "«zzzz»: lo stato vuoto compare",
+  );
+  check(
+    (await pg.evaluate(() => document.querySelectorAll('[data-testid="template-card"]').length)) === 0,
+    "«zzzz»: nessuna card in griglia",
+  );
+
+  // il nome della card si legge SENZA hover (a 390 px il hover non esiste):
+  // prima si svuota la casella — con «zzzz» le card sono zero e il nome non c'è
+  await pg.fill('[data-testid="template-search"]', "");
+  await pg.waitForTimeout(300);
+  const opacita = await pg.evaluate(() => {
+    const nome = document.querySelector('[data-testid="template-name"]');
+    return nome ? getComputedStyle(nome).opacity : null;
+  });
+  check(opacita === "1", `il nome della card è sempre visibile (opacity ${opacita})`);
+
+  // le quattro schermate della ricevuta: «menu» scritto e un chip acceso,
+  // 1440 e 390 nei DUE temi; con le misure del tocco per schermo
+  await pg.fill('[data-testid="template-search"]', "menu");
+  // il chip acceso è quello della categoria DOVE stanno i modelli menu
+  // (dedotta dal formato della prima card, la stessa regola del filtro):
+  // hardcoded su post-instagram la griglia svaniva — i menu non sono quadrati
+  const slugMenu = await pg.evaluate(() => {
+    const card = document.querySelector('[data-testid="template-card"]');
+    if (!card) return null;
+    const [w, h] = card.style.aspectRatio.split("/").map((x) => parseFloat(x));
+    const r = w / (h || 1);
+    if (r >= 1.5) return "presentazioni-e-banner";
+    if (r >= 0.9) return "post-instagram";
+    if (r <= 0.62) return "storie-e-reel";
+    return "poster-e-volantini";
+  });
+  if (slugMenu) await pg.click(`[data-testid="template-cat-${slugMenu}"]`);
+  await pg.waitForTimeout(300);
+  for (const [larghezza, altezza] of [[1440, 1000], [390, 844]]) {
+    await pg.setViewportSize({ width: larghezza, height: altezza });
+    await pg.waitForTimeout(300);
+    for (const tema of ["chiaro", "scuro"]) {
+      await pg.evaluate((t) => document.documentElement.classList.toggle("dark", t === "scuro"), tema);
+      await pg.waitForTimeout(200);
+      const misure = await pg.evaluate(() => {
+        const casella = document.querySelector('[data-testid="template-search"]');
+        const chip = document.querySelector('[data-testid="template-cat-tutti"]');
+        const nome = document.querySelector('[data-testid="template-name"]');
+        return {
+          font: casella ? parseFloat(getComputedStyle(casella).fontSize) : 0,
+          chipH: chip ? chip.getBoundingClientRect().height : 0,
+          nomeOpaco: nome ? getComputedStyle(nome).opacity : null,
+        };
+      });
+      check(
+        misure.font >= 16,
+        `[${larghezza}/${tema}] la casella ha font-size ≥ 16 px (${misure.font})`,
+      );
+      check(
+        misure.chipH >= 44,
+        `[${larghezza}/${tema}] i chip hanno almeno 44 px di altezza (${misure.chipH})`,
+      );
+      check(
+        misure.nomeOpaco === "1",
+        `[${larghezza}/${tema}] il nome si legge senza hover (opacity ${misure.nomeOpaco})`,
+      );
+      await pg.screenshot({
+        path: `/home/immaginia/prove/246/pannello-${larghezza}-${tema}.png`,
+      });
+    }
+  }
+
   console.log(fallite.length ? "\n❌ TEMPLATE GOVERNATI FALLITO" : "\n✅ TEMPLATE GOVERNATI OK");
 } catch (e) {
   console.log("ERRORE:", String(e).slice(0, 300));

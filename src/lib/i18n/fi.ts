@@ -3257,4 +3257,11 @@ export const fi: Record<TranslationKey, string> = {
   "hero.sfondoPrompt": "Kuvaile kohtaus: vain tausta, tekstit pysyvät sinun",
   "hero.sfondoGenera": "Luo tausta",
   "hero.sfondoNiente": "Tällä lehdellä ei ole korvattavaa taustaa",
+  "templates.search": "Hae mallipohjaa…",
+  "templates.count": "{n} mallipohjaa",
+  "templates.cat.tutti": "Kaikki",
+  "templates.cat.postInstagram": "Instagram-julkaisut",
+  "templates.cat.storieReel": "Storiet ja reelit",
+  "templates.cat.posterVolantini": "Julisteet ja lentolehtiset",
+  "templates.cat.presentazioniBanner": "Esitykset ja bannerit",
 };

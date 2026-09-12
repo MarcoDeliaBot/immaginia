@@ -3257,4 +3257,11 @@ export const be: Record<TranslationKey, string> = {
   "hero.sfondoPrompt": "Апішы сцену: толькі фон, надпісы застануцца тваімі",
   "hero.sfondoGenera": "Стварыць фон",
   "hero.sfondoNiente": "Гэты аркуш не мае фону для замены",
+  "templates.search": "Пошук шаблона…",
+  "templates.count": "{n} шаблонаў",
+  "templates.cat.tutti": "Усе",
+  "templates.cat.postInstagram": "Посты Instagram",
+  "templates.cat.storieReel": "Сторы і рылсы",
+  "templates.cat.posterVolantini": "Постэры і ўлістоўкі",
+  "templates.cat.presentazioniBanner": "Прэзентацыі і банэры",
 };

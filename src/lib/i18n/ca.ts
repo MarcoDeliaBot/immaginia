@@ -3257,4 +3257,11 @@ export const ca: Record<TranslationKey, string> = {
   "hero.sfondoPrompt": "Descriu l'escena: només el fons, els textos segueixen sent teus",
   "hero.sfondoGenera": "Genera el fons",
   "hero.sfondoNiente": "Aquest full no té fons per substituir",
+  "templates.search": "Cerca una plantilla…",
+  "templates.count": "{n} plantilles",
+  "templates.cat.tutti": "Totes",
+  "templates.cat.postInstagram": "Publicacions d'Instagram",
+  "templates.cat.storieReel": "Històries i reels",
+  "templates.cat.posterVolantini": "Pòsters i fulls",
+  "templates.cat.presentazioniBanner": "Presentacions i bàners",
 };

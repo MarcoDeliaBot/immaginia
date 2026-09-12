@@ -3264,4 +3264,11 @@ export const zh: Record<TranslationKey, string> = {
   "hero.sfondoPrompt": "描述场景：只要背景，文字仍归你",
   "hero.sfondoGenera": "生成背景",
   "hero.sfondoNiente": "此画布没有可替换的背景",
+  "templates.search": "搜索模板…",
+  "templates.count": "{n} 个模板",
+  "templates.cat.tutti": "全部",
+  "templates.cat.postInstagram": "Instagram 帖子",
+  "templates.cat.storieReel": "快拍和 Reels",
+  "templates.cat.posterVolantini": "海报和传单",
+  "templates.cat.presentazioniBanner": "演示文稿和横幅",
 };

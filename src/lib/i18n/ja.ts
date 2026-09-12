@@ -3264,4 +3264,11 @@ export const ja: Record<TranslationKey, string> = {
   "hero.sfondoPrompt": "シーンを説明してください。背景だけ、文字はあなたのまま",
   "hero.sfondoGenera": "背景を生成",
   "hero.sfondoNiente": "このシートには置き換える背景がありません",
+  "templates.search": "テンプレートを検索…",
+  "templates.count": "{n} 個のテンプレート",
+  "templates.cat.tutti": "すべて",
+  "templates.cat.postInstagram": "Instagram投稿",
+  "templates.cat.storieReel": "ストーリーとリール",
+  "templates.cat.posterVolantini": "ポスターとチラシ",
+  "templates.cat.presentazioniBanner": "プレゼンテーションとバナー",
 };

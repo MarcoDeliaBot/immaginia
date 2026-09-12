@@ -3257,4 +3257,11 @@ export const mt: Record<TranslationKey, string> = {
   "hero.sfondoPrompt": "Iddeskrvi x-xena: biss is-sfond, it-testi jibqgħu tiegħek",
   "hero.sfondoGenera": "Iġġenera s-sfond",
   "hero.sfondoNiente": "Dan il-weraq m'għandux sfond biex jibdel",
+  "templates.search": "Fittex mudell…",
+  "templates.count": "{n} mudelli",
+  "templates.cat.tutti": "Kollox",
+  "templates.cat.postInstagram": "Postijiet ta' Instagram",
+  "templates.cat.storieReel": "Stories u reels",
+  "templates.cat.posterVolantini": "Posters u flyers",
+  "templates.cat.presentazioniBanner": "Preżentazzjonijiet u banners",
 };

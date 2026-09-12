@@ -548,4 +548,11 @@ export const en = {
   "templates.premio.sbloccato": "Your level reward: it's yours",
   "quest.premio.prossimo": "At level {livello} you unlock {n} Pro templates",
   "quest.premio.tuo": "You unlocked {n} Pro templates",
+  "templates.search": "Search a template…",
+  "templates.count": "{n} templates",
+  "templates.cat.tutti": "All",
+  "templates.cat.postInstagram": "Instagram posts",
+  "templates.cat.storieReel": "Stories and reels",
+  "templates.cat.posterVolantini": "Posters and flyers",
+  "templates.cat.presentazioniBanner": "Presentations and banners",
 } as const;

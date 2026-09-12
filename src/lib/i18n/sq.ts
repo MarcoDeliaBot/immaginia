@@ -3254,4 +3254,11 @@ export const sq: Record<TranslationKey, string> = {
   "hero.sfondoPrompt": "Përshkruaj skenën: vetëm sfondi, tekstet mbeten të tuat",
   "hero.sfondoGenera": "Gjenero sfondin",
   "hero.sfondoNiente": "Kjo fletë nuk ka sfond për t'u zëvendësuar",
+  "templates.search": "Kërko një shabllon…",
+  "templates.count": "{n} shabllone",
+  "templates.cat.tutti": "Të gjitha",
+  "templates.cat.postInstagram": "Postime Instagram",
+  "templates.cat.storieReel": "Stories dhe reels",
+  "templates.cat.posterVolantini": "Postera dhe fletushka",
+  "templates.cat.presentazioniBanner": "Prezantime dhe banera",
 };

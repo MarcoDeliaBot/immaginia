@@ -3257,4 +3257,11 @@ export const pt: Record<TranslationKey, string> = {
   "hero.sfondoPrompt": "Descreve a cena: só o fundo, os textos continuam teus",
   "hero.sfondoGenera": "Gera o fundo",
   "hero.sfondoNiente": "Esta folha não tem fundo para substituir",
+  "templates.search": "Pesquisar um modelo…",
+  "templates.count": "{n} modelos",
+  "templates.cat.tutti": "Todos",
+  "templates.cat.postInstagram": "Publicações do Instagram",
+  "templates.cat.storieReel": "Stories e reels",
+  "templates.cat.posterVolantini": "Cartazes e panfletos",
+  "templates.cat.presentazioniBanner": "Apresentações e banners",
 };

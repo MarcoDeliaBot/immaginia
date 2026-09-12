@@ -3264,4 +3264,11 @@ export const ko: Record<TranslationKey, string> = {
   "hero.sfondoPrompt": "장면을 설명하세요. 배경만, 글자는 그대로 당신의 것입니다",
   "hero.sfondoGenera": "배경 생성",
   "hero.sfondoNiente": "이 시트에는 교체할 배경이 없습니다",
+  "templates.search": "템플릿 검색…",
+  "templates.count": "{n}개의 템플릿",
+  "templates.cat.tutti": "전체",
+  "templates.cat.postInstagram": "Instagram 게시물",
+  "templates.cat.storieReel": "스토리와 릴스",
+  "templates.cat.posterVolantini": "포스터와 전단지",
+  "templates.cat.presentazioniBanner": "프레젠테이션과 배너",
 };

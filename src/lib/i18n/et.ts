@@ -3257,4 +3257,11 @@ export const et: Record<TranslationKey, string> = {
   "hero.sfondoPrompt": "Kirjelda stseeni: ainult taust, tekstid jäävad sinuks",
   "hero.sfondoGenera": "Loo taust",
   "hero.sfondoNiente": "Sellel lehel pole asendatavat tausta",
+  "templates.search": "Otsi malli…",
+  "templates.count": "{n} malli",
+  "templates.cat.tutti": "Kõik",
+  "templates.cat.postInstagram": "Instagrami postitused",
+  "templates.cat.storieReel": "Lood ja reelid",
+  "templates.cat.posterVolantini": "Plakatid ja lehtsed",
+  "templates.cat.presentazioniBanner": "Esitlused ja bännerid",
 };

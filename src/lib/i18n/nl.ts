@@ -3257,4 +3257,11 @@ export const nl: Record<TranslationKey, string> = {
   "hero.sfondoPrompt": "Beschrijf de scène: alleen de achtergrond, de teksten blijven van jou",
   "hero.sfondoGenera": "Achtergrond genereren",
   "hero.sfondoNiente": "Dit blad heeft geen achtergrond om te vervangen",
+  "templates.search": "Zoek een sjabloon…",
+  "templates.count": "{n} sjablonen",
+  "templates.cat.tutti": "Alles",
+  "templates.cat.postInstagram": "Instagram-berichten",
+  "templates.cat.storieReel": "Stories en reels",
+  "templates.cat.posterVolantini": "Posters en flyers",
+  "templates.cat.presentazioniBanner": "Presentaties en banners",
 };
