@@ -40,6 +40,29 @@ quota-persona. Prove: limiti-piani-269 6/6 + strutturale, smoke-limiti-269
 7/7 (misurata dal ramo), quota 70/0 insieme, suite completa **6332/0**,
 typecheck 0, coerenza 1035/1036.
 
+## 12 settembre 2026 — ZERO ROSSI. La 359 spegne l'ultimo criterio del rito
+
+Fusa la **lettera 359** (voce 183 tranche 2, `gemello2/359-pagine-strumento-sitemap`,
+fusa senza sha nuovo — vedi sotto; coerenza **1036/1036**: per la prima volta
+dall'8/9 il progetto NON ha un solo controllo rosso). La storia merita di
+essere letta: **la mia LETTERA-359 aveva la premessa falsa** — volevo aggiungere
+le tre voci singole in sitemap, ma le pagine SONO già registrate dall'11/9
+(37 voci per pagina via PAGINE_LOCALIZZATE) e la voce singola è VIETATA dalla
+236. L'esecutore ha fermato la cura al Passo 0 (come la lettera ordinava),
+misurato, e curato il difetto vero: **il CONTROLLO era rimasto alla forma del
+27/7** (cercava le stringhe nel file di sitemap) — riscritto sulla CATENA vera
+(slug nell'elenco + sitemap che la consuma), provato più forte con tre
+controlli negativi che ora mordono (togli una slug → 1035; il trucco del
+commento non passa più). **E ha trovato una regressione di prodotto vera**:
+dal 7ebdfa41b (11/9) il pulsante di /collage portava a /demo SENZA aprire il
+pannello Cornici (l'href era fuggito con i testi localizzati) — curata con la
+prop `ctaHref` (l'indirizzo lo dichiara la pagina, i testi restano
+localizzati); e2e tool-pages 71/71 (era 10/12 con timeout). Verifica in
+fusione: coerenza 1036/1036, controllo negativo a campione (slug tolta → 1035,
+ripristinata → 1036), 236+pagine-collegate+tool-link 78/0, suite completa
+**6332/0**, typecheck 0, lint 0. Nota: il fail 32/33 di blocco-quota-259 visto
+sul box Linux è ambientale lì (qui la prova è verde). **Il rito può timbrare.**
+
 ## 12 settembre 2026 — Sera: la corsa dei premi (289) entra in registro, il segnale 42 corretto, la 273 rinumerata 359
 
 - **Voce 289 aperta** (ROADMAP, posizione 97): la corsa dei premi — due casse
