@@ -25,6 +25,21 @@
 > estratta per verificare che non compaia una chiave grezza al posto del testo.
 
 
+## 12 settembre 2026 — La 269: il tetto del giorno AI si governa dal pannello
+
+Fusa la **lettera 269** (voce 161 tranche 2, `6b9b4287`): `aiGiorno` entra nel
+contratto dei limiti (null = nessun tetto, come Ultra), nel pannello admin
+(sesto campo) e nel muro della quota — **l'override dell'admin vale per tutte
+e nove le rotte AI**. La ricevuta era onesta ma il ramo era stato completato
+contro il main anteriore alla 259: **cura alla fusione** — tenuta la delega
+della 259 in ai.ts e portato l'override DOVE vive il muro oggi
+(blocco-quota.ts: il lettore default legge tettoAiGiornoDi e il conto del
+giorno riceve il tetto come terzo argomento); la prova strutturale segue il
+muro nella nuova casa e il figlio mock della 259 completa il finto
+quota-persona. Prove: limiti-piani-269 6/6 + strutturale, smoke-limiti-269
+7/7 (misurata dal ramo), quota 70/0 insieme, suite completa **6332/0**,
+typecheck 0, coerenza 1035/1036.
+
 ## 12 settembre 2026 — La 249: Magic Start propone tre vesti (Brand Kit + coppie di caratteri)
 
 Fusa la **lettera 249** (voce 148 tranche 3, `2b4288b2` + cura `4cfea648`):
