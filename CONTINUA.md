@@ -25,6 +25,26 @@
 > estratta per verificare che non compaia una chiave grezza al posto del testo.
 
 
+## 12 settembre 2026 — La 0013 (rate_limit_bucket) in produzione: il freno condiviso passa al migratore
+
+Fusa e applicata la **lettera 258** (voce 10 tranche 3, PR #67, fusione
+`46c44850`; l'arresto al Passo 0 di cervello 2 aveva ragione: il lavoro era
+già sul ramo dalle 08:55). Cura alla fusione: **rinumera 0012 → 0013** (la T3a
+ha preso la 0012) e — il pezzo importante — **snapshot vero al posto della
+copia**: il ramo portava una copia del 0011 che, fusa, avrebbe fatto rigenerare
+le 91 istruzioni assorbite dalla T3a; il nuovo snapshot è costruito con
+l'idioma `generateMigration` dal 0012_assorbimento (diff verificato:
+esattamente 1 istruzione; prevId incatenato al 0012 della T3a — il ramo
+puntava per errore il proprio prevId al 0010). Conti: **14 pendenti /
+184 istruzioni / 14 ricevute / 497 colonne**. Prove: rate-limit-store-governato-258
+**5/5** (0 DDL su banco governato), suite completa **6226/0**, typecheck 0,
+lint 0, coerenza 1032/1036. **Rito**: secco → 0013 pendente con 1 istruzione;
+applica → `code 0` (1 istruzione, 2 scritture); controllo → nessuna pendente.
+**La tabella `rate_limit_bucket` ora esiste in produzione. Resta a Marco:
+`RATE_LIMIT_STORE=postgres` su Vercel** — prima dello scatto lo store ricade
+in memoria a ogni chiamata con una riga di log: niente si rompe, ma il
+conteggio non è condiviso.
+
 ## 12 settembre 2026 — La 0012 in produzione: la T3a chiude il futuro del migratore
 
 Fusa e **applicata in produzione** la **lettera 257** (194 Tranche 3a, ramo
