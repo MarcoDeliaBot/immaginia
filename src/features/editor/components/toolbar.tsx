@@ -399,6 +399,7 @@ export const Toolbar = ({
               onClick={toggleUnderline}
               size="icon"
               variant="ghost"
+              data-testid="toolbar-underline"
               className={cn(
                 properties.fontUnderline && "bg-muted"
               )}

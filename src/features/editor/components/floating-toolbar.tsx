@@ -205,11 +205,17 @@ export const FloatingToolbar = ({ editor, onChangeActiveTool }: FloatingToolbarP
       }
     }
     const errori = paroleSconosciute(testo, diz.diz, diz.personali);
+    // VOCE 310 (incarico 238): la fotografia si scatta PRIMA del segno e UNA
+    // sola volta — è il testo pulito di chi ha montato. Prima la riga stava
+    // DOPO il ciclo: chiudendo il pannello si «ripristinavano» le
+    // sottolineature già segnate, e il fantasma restava sul testo.
+    if (stiliPrimaRef.current === null) {
+      stiliPrimaRef.current = JSON.stringify(obj.styles ?? {});
+    }
     for (const token of errori) {
       obj.setSelectionStyles({ underline: true }, token.inizio, token.fine);
     }
     obj.dirty = true;
-    stiliPrimaRef.current = JSON.stringify(obj.styles ?? {});
     canvas?.requestRenderAll();
     const suggeriti: Record<string, string[]> = {};
     for (const token of errori) {
@@ -221,6 +227,7 @@ export const FloatingToolbar = ({ editor, onChangeActiveTool }: FloatingToolbarP
   useEffect(() => {
     if (openPopover !== "spell") return;
     let vivo = true;
+    let alCambioTesto: (() => void) | undefined;
     setSpellStato({ fase: "caricamento" });
     caricaDizionario()
       .then((diz) => {
@@ -231,16 +238,27 @@ export const FloatingToolbar = ({ editor, onChangeActiveTool }: FloatingToolbarP
           indice: costruisciIndice(diz),
         };
         analizza();
+        // VOCE 310 (incarico 238): il pannello riascolta il testo che cambia.
+        // Prima elencava le parole calcolate all'apertura: si cambiava «Pippo»
+        // in «Casa» e lui continuava a dire «Pippo».
+        alCambioTesto = () => {
+          ripristinaStili();
+          analizza();
+        };
+        canvas?.on("text:changed", alCambioTesto);
       })
       .catch(() => {
         if (vivo) setSpellStato({ fase: "errore" });
       });
     return () => {
       vivo = false;
+      if (alCambioTesto && canvas) canvas.off("text:changed", alCambioTesto);
       // chiudi la linterna: gli stili originali tornano sul testo
       ripristinaStili();
     };
-  }, [openPopover, analizza, ripristinaStili]);
+    // `canvas` segue l'editor: se l'istanza cambia mentre il correttore è
+    // aperto, il listener si rimonta sulla tela viva.
+  }, [openPopover, analizza, ripristinaStili, canvas]);
 
   const sostituisciParola = (token: TokenParola, nuova: string) => {
     const obj = testoAttivo();
