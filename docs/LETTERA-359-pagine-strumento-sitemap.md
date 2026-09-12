@@ -1,7 +1,13 @@
-# LETTERA 273 — voce 183 tranche 2: le pagine-strumento entrano nella sitemap (l'ultimo criterio rosso del rito)
+# LETTERA 359 — voce 183 tranche 2: le pagine-strumento entrano nella sitemap (l'ultimo criterio rosso del rito)
 
 **A:** l'esecutore in sessione fresca · **Da:** ZCode (Cantiere), 12/9/2026, misurata
 su origin/main `8be48852` · **Base:** origin/main corrente.
+**Rinumerata da 273 a 359 il 12/9 sera**: il numero 273 era stato assegnato
+dalla scheda alle 17:27 (PROMPT-GEMELLO2-273-segmenta-col-punto.md, commit
+6b1020520), un'ora prima della mia spedizione — e 359 è il numero che la
+CODA-344-371 aveva riservato proprio a questo lavoro (voce 183, quarto
+criterio), ritirato poi come «coperto dalla 266» che però ha consegnato la
+tranche 3, non questa. Il numero torna al suo lavoro.
 
 ## Il perché, misurato
 
