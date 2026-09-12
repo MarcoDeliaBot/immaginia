@@ -73,7 +73,7 @@ export const clipSpans = <T extends VideoClip>(clips: T[]): ClipSpan<T>[] =>
  * stesso punto, e un doppione non dice nulla di nuovo.
  */
 export const puntiAudio = (
-  tracce: { id: string; start: number; durata: number }[],
+  tracce: readonly { id: string; start: number; durata: number }[],
   escludiId: string,
 ): number[] => {
   const punti: number[] = [];

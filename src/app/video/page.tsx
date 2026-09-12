@@ -106,7 +106,7 @@ import { VideoTextPanel } from "@/features/video/text-panel";
 import { VideoTimeline } from "@/features/video/timeline";
 import { condividiVideo, puoCondividere } from "@/features/video/share";
 import { ridimensionaClip, spostaNellaSequenza } from "@/features/video/clip-edit";
-import { PX_PER_SEC_DEFAULT } from "@/features/video/timeline-model";
+import { formattaIstante, PX_PER_SEC_DEFAULT } from "@/features/video/timeline-model";
 import {
   VELOCITA,
   durataConVelocita,
@@ -152,6 +152,7 @@ import {
   fineTraccia,
   filtroUscita,
   nuovaTraccia,
+  riattaccaAudio,
   serveAvvisoFormato,
   spostaTraccia,
   tagliaBordo,
@@ -1184,6 +1185,29 @@ export default function VideoStudioPage() {
   };
 
   /**
+   * Registra una modifica alle TRACCE AUDIO (voce 165, tranche 2 — 244).
+   *
+   * Stessa disciplina delle clip: `coalesceKey` identifica il GESTO — il
+   * trascinamento spara stati a raffica, e senza chiave «Annulla» tornerebbe
+   * indietro di un pixel alla volta. E il documento PRECEDENTE si costruisce
+   * PRIMA di toccare il riferimento: `docOf` legge `audioStatoRef`, e letto
+   * dopo la cronologia nasceva già uguale al nuovo stato — la lezione pagata
+   * sui testi (`commit`, qui sopra).
+   */
+  const commitAudio = (next: AudioVivo[], coalesceKey?: string) => {
+    const prima = docOf(overlaysRef.current, clipsRef.current);
+    audioStatoRef.current = next;
+    setAudio(next);
+    setHistory((h) =>
+      pushHistory(
+        h ?? initHistory(prima),
+        docOf(overlaysRef.current, clipsRef.current),
+        coalesceKey,
+      ),
+    );
+  };
+
+  /**
    * Le clip che tornano dalla cronologia, riattaccate ai loro byte.
    *
    * Il documento non porta i `File`: li ritrova per `assetId` fra i media
@@ -1502,6 +1526,22 @@ export default function VideoStudioPage() {
     });
   };
 
+  /**
+   * Le tracce audio che tornano dalla cronologia (voce 165, tranche 2 — 244).
+   *
+   * Il documento porta le tracce senza i byte: `riattaccaAudio` li ritrova
+   * per `assetId` fra i vivi di questa sessione (le metà di un taglio
+   * condividono i byte, la destra ha un id nuovo — per id la perderebbe).
+   * Una traccia senza vivi cade: silenzio, non un `<audio>` morto. E se la
+   * selezione del pannello non è più fra le tracce, torna a null.
+   */
+  const audioDalDocumento = (progetto: { audioTracks?: readonly TracciaAudio[] }) => {
+    const au = riattaccaAudio(progetto.audioTracks ?? [], audioStatoRef.current);
+    audioStatoRef.current = au;
+    setAudio(au);
+    if (!au.some((a) => a.traccia.id === selAudioId)) setSelAudioId(null);
+  };
+
   const doUndo = () => {
     if (!history) return;
     const r = histUndo(history);
@@ -1513,6 +1553,7 @@ export default function VideoStudioPage() {
     const cl = clipDaDocumento((r.project.clips ?? []) as unknown as ClipSalvabile[]);
     setClips(cl);
     clipsRef.current = cl;
+    audioDalDocumento(r.project);
     if (!ov.some((o) => o.id === selTextRef.current)) {
       setSelTextId(null);
       selTextRef.current = null;
@@ -1531,6 +1572,7 @@ export default function VideoStudioPage() {
     const cl = clipDaDocumento((r.project.clips ?? []) as unknown as ClipSalvabile[]);
     setClips(cl);
     clipsRef.current = cl;
+    audioDalDocumento(r.project);
     drawFrame(curRef.current);
   };
 
@@ -1657,9 +1699,14 @@ export default function VideoStudioPage() {
   };
 
   // ── LA TRACCIA AUDIO (voce 160) ──
-  const patchTraccia = (id: string, patch: Partial<TracciaAudio>) => {
-    setAudio((prev) =>
-      prev.map((a) => (a.traccia.id === id ? { ...a, traccia: { ...a.traccia, ...patch } } : a)),
+  // VOCE 165, tranche 2 (244): ogni patch è un passo (o parte di un gesto
+  // coalescato): tutta l'audio passa da commitAudio, niente setAudio grezzi.
+  const patchTraccia = (id: string, patch: Partial<TracciaAudio>, coalesceKey?: string) => {
+    commitAudio(
+      audioStatoRef.current.map((a) =>
+        a.traccia.id === id ? { ...a, traccia: { ...a.traccia, ...patch } } : a,
+      ),
+      coalesceKey,
     );
   };
   /** La traccia che i cursori del pannello stanno mostrando (voce 165: la
@@ -1670,7 +1717,13 @@ export default function VideoStudioPage() {
     null;
   const patchSelAudio = (patch: Partial<TracciaAudio>) => {
     const b = bersaglioAudio();
-    if (b) patchTraccia(b.traccia.id, patch);
+    if (b)
+      patchTraccia(
+        b.traccia.id,
+        patch,
+        // volume e dissolvenze: un passo per GESTO sul cursore (voce 165 t2)
+        `audio:${b.traccia.id}:${Object.keys(patch).join("+")}`,
+      );
   };
 
   const addMusic = (files: FileList | File[] | null) => {
@@ -1706,21 +1759,23 @@ export default function VideoStudioPage() {
     } catch {}
     const url = URL.createObjectURL(f);
     const durataSorgente = await leggiDurataAudio(url);
-    setAudio((prev) => {
-      for (const a of prev) URL.revokeObjectURL(a.url);
-      return [
-        {
-          traccia: {
-            ...nuovaTraccia(assetId, f.name),
-            trimOut: durataSorgente,
-            ...(meta ?? {}),
-          },
-          file: f,
-          url,
-          durataSorgente,
+    // VOCE 165, tranche 2 (244): anche l'ingresso di una traccia è un passo.
+    // I byte delle tracce sostituite muoiono qui (URL revocati): la traccia
+    // che «Annulla» riporterebbe dal documento non trova più i vivi e cade —
+    // la stessa natura di removeMusic (D3, in ricevuta).
+    for (const a of audioStatoRef.current) URL.revokeObjectURL(a.url);
+    commitAudio([
+      {
+        traccia: {
+          ...nuovaTraccia(assetId, f.name),
+          trimOut: durataSorgente,
+          ...(meta ?? {}),
         },
-      ];
-    });
+        file: f,
+        url,
+        durataSorgente,
+      },
+    ]);
     setSelAudioId(null);
   };
 
@@ -1747,17 +1802,28 @@ export default function VideoStudioPage() {
   };
 
   /** Punto d'inizio sulla timeline: il gesto della barra, dalla voce 160. */
-  const spostaAudio = (id: string, deltaSec: number) => {
+  const spostaAudio = (id: string, deltaSec: number, coalesce = false) => {
     const a = audioStatoRef.current.find((x) => x.traccia.id === id);
     if (!a) return;
-    patchTraccia(id, spostaTraccia(a.traccia, deltaSec, totalDur));
+    // VOCE 165, tranche 2 (244): il trascinamento coalesce su una chiave sola
+    // (un gesto = un passo); le frecce da tastiera arrivano senza `coalesce`
+    // e restano un passo a pressione.
+    patchTraccia(
+      id,
+      spostaTraccia(a.traccia, deltaSec, totalDur),
+      coalesce ? `audio:${id}:start` : undefined,
+    );
   };
 
   /** Taglio delle estremità, trascinando i bordi della barra. */
   const tagliaAudio = (id: string, bordo: "inizio" | "fine", deltaSec: number) => {
     const a = audioStatoRef.current.find((x) => x.traccia.id === id);
     if (!a) return;
-    patchTraccia(id, tagliaBordo(a.traccia, bordo, deltaSec, a.durataSorgente));
+    patchTraccia(
+      id,
+      tagliaBordo(a.traccia, bordo, deltaSec, a.durataSorgente),
+      `audio:${id}:${bordo}`,
+    );
   };
   const duplicateClip = (id: string) => {
     const prev = clipsRef.current;
@@ -1803,9 +1869,11 @@ export default function VideoStudioPage() {
         audioBersaglio.durataSorgente,
       )!;
       const [sx, dx] = metà;
-      setAudio((prev) => {
-        const at = prev.findIndex((a) => a.traccia.id === audioBersaglio.traccia.id);
-        if (at === -1) return prev;
+      // VOCE 165, tranche 2 (244): anche il taglio è un passo, senza chiave —
+      // un taglio è un taglio, non c'è niente da coalescare.
+      const prev = audioStatoRef.current;
+      const at = prev.findIndex((a) => a.traccia.id === audioBersaglio.traccia.id);
+      if (at !== -1) {
         const next = [...prev];
         next.splice(
           at,
@@ -1813,8 +1881,8 @@ export default function VideoStudioPage() {
           { ...audioBersaglio, traccia: sx },
           { ...audioBersaglio, traccia: dx },
         );
-        return next;
-      });
+        commitAudio(next);
+      }
       setSelAudioId(sx.id);
       return;
     }
@@ -2531,11 +2599,9 @@ export default function VideoStudioPage() {
     a.click();
   };
 
-  const fmtT = (s: number) => {
-    const m = Math.floor(s / 60);
-    const ss = (s - m * 60).toFixed(1);
-    return `${m}:${ss.padStart(4, "0")}`;
-  };
+  // VOCE 165, tranche 2 (244): la stessa stampa della timeline — una sola
+  // logica, in timeline-model, provata lì (`formattaIstante`).
+  const fmtT = formattaIstante;
 
   const canvasAspect = `${res.w} / ${res.h}`;
 
