@@ -25,6 +25,33 @@
 > estratta per verificare che non compaia una chiave grezza al posto del testo.
 
 
+## 12 settembre 2026 — Il giro del pomeriggio: 260, 263, 266, 267 fuse, 0014 in produzione, tre criteri rossi spenti
+
+Quattro fusioni in sequenza (tutte da rami del mattino, basi e5ef9bad, zero
+sovrapposizioni fra loro):
+- **260** (`f5674a1a` antenato) — voci 100-102 t2: la data vera del rincaro
+  (faseDovuta + primaAttivazionePagata), i criteri 100/101 riscritti sui
+  meccanismi veri. **Spegne tre dei quattro criteri rossi del rito.**
+- **263** — en.ts: 88 chiavi in 5 pezzi nuovi; **tetti scesi sul misurato**
+  (JS iniziale editor 436.000 → 408.000 raw). I18n 0 difetti.
+- **266** — rimuovi-sfondo e beta localizzate (34 bozze); /prezzi differito
+  per clausola d'arresto (~192 stringhe). D2 aperta per Marco: senza cookie
+  le pagine parlano inglese.
+- **267** — page_content su tre pagine + la tabella al migratore. **Rinumera
+  0013 → 0014** (la 0013 è della 258) e snapshot VERO come alla 258 (il ramo
+  puntava il prevId al 0010). **Rito**: secco → 0014 con 2 istruzioni;
+  applica → `code 0` (3 scritture); controllo pulito. Conti: **15 pendenti /
+  186 istruzioni / 15 ricevute / 502 colonne**, futureStatements 0.
+- **262 NON fusa**: il suo ramo porta `tests/community-due-account-262.test.ts`
+  rosso 8/8 (require.cache non intercetta gli alias @/db in ESM) — fondendolo
+  il cancello unitario diventerebbe rosso permanente. Da risolvere alla radice
+  sul box Linux; il test è pronto.
+
+Coerenza **1035/1036**: resta solo il quarto criterio (pagine-strumento,
+183-t2). La sorveglianza dei tre criteri spenti è stata riscritta sulle forme
+vere (faseDovuta, COUNT via soloCodice, programmaIlRincaro, testi di beta in
+landing-contenuti). Suite completa **6279/0**, typecheck 0, lint 0.
+
 ## 12 settembre 2026 — La 259: un solo muro per le nove rotte AI, in 36 lingue
 
 Fusa la **lettera 259** (voce 162 tranche 2, `e5c19f7d`; l'esecutore ha
