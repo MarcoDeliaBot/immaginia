@@ -40,6 +40,22 @@ quota-persona. Prove: limiti-piani-269 6/6 + strutturale, smoke-limiti-269
 7/7 (misurata dal ramo), quota 70/0 insieme, suite completa **6332/0**,
 typecheck 0, coerenza 1035/1036.
 
+## 12 settembre 2026 — I cancelli mock-test entrano in check, e i quattro banchi diventano portabili
+
+Fusa la consegna del coordinatore (`cervello/cancelli-mock-test`, `05fa421b`):
+i quattro script orfani (contatti-politica, contatti-quota, premi-lucchetto,
+contatti-cancellazione) sono nella catena `check`, e i due mock test rimasti
+fuori (template-ripenza-192, template-sorgente-221) hanno il loro script col
+flag — **e sono entrati anch'essi in check** (risposta al quesito del
+coordinatore: sì, verificati verdi su entrambi i box). 48 prove fra i sei.
+**Cura alla fusione (ZCode)**: i quattro banchi erano verdi SOLO su Linux —
+le chiavi dei mock costruite con `path.join` producono barre inverse su
+Windows e `mock.module` non intercettava (il drizzle vero usciva verso il
+database finto). Cure: chiavi come **file URL** (`pathToFileURL(...).href`),
+ora verdi su entrambi i box. **Segnale 44 aperto**: `test:e2e-orphans` è rosso
+su main da prima di stasera — 14 file in `e2e/` senza suite (fra cui le smoke
+220/237/243). Da schedulare: assegnarli o cancellarli.
+
 ## 12 settembre 2026 — ZERO ROSSI. La 359 spegne l'ultimo criterio del rito
 
 Fusa la **lettera 359** (voce 183 tranche 2, `gemello2/359-pagine-strumento-sitemap`,
