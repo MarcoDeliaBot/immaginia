@@ -146,9 +146,15 @@ describe("route segmenta: la quota del mese (119)", () => {
     });
     const response = await app.request(richiesta());
     assert.equal(response.status, 429);
-    assert.deepEqual(await response.json(), {
+    const corpoQuota = await response.json() as Record<string, unknown>;
+    // Dal 12/9 (lettera 259, D1) il 429 del mese porta anche finestra e
+    // sbloccaAlle: campi aggiunti, mai tolti. Il timestamp dipende dall'ora
+    // e si valida a parte.
+    assert.deepEqual(corpoQuota, {
       data: null, error: "quota-ai", usate: 10, quota: 10, piano: "gratis",
+      finestra: "mese", sbloccaAlle: corpoQuota.sbloccaAlle,
     });
+    assert.ok(typeof corpoQuota.sbloccaAlle === "string" && !Number.isNaN(Date.parse(corpoQuota.sbloccaAlle)), "sbloccaAlle ISO");
     assert.equal(chiamate, 0, "il fetcher non deve essere toccato con la quota esaurita");
   });
 

@@ -8,21 +8,37 @@
 // ─────────────────────────────────────────────────────────────────────────────
 import type { Context } from "hono";
 import type { Piano } from "@/features/prezzi/listino";
-import { prossimoSbloccoGiorno, prossimoSbloccoMese } from "@/features/ai/quota";
+import {
+  prossimoSbloccoGiorno,
+  prossimoSbloccoMese,
+  statoQuota,
+  statoQuotaGiorno,
+} from "@/features/ai/quota";
 import type { OperazioneAi } from "@/features/ai/quota";
 
-/** Il risultato del blocco: `null` = passa, altrimenti la risposta 429/503. */
-export type EsitoBloccoQuota = Response | null;
+// ⚠️ Il tipo del risultato NON si annota: `Response | null` cancellerebbe i
+// tipi letterali del corpo 429 (error, finestra, sbloccaAlle) e, attraverso
+// l'inferenza di Hono sulle rotte, il clientRPC del browser leggerebbe
+// `response.json()` come unknown. Lasciare inferire la risposta è quello che
+// faceva `ai.ts` prima della fusione del blocco.
+
+/** Quello che serve al blocco per decidere: piano, mese, oggi, override. */
+export interface LetturaQuota {
+  piano: Piano;
+  usate: number;
+  usateOggi: number;
+  override?: number;
+}
+
+/** Una lettura che può non avere il giorno (le rotte fal prima della tranche 2). */
+export type LetturaQuotaParziale = (
+  userId: string,
+) => Promise<{ piano: Piano; usate: number; override?: number; usateOggi?: number }>;
 
 /** Le dipendenze, tutte iniettabili per le prove (rito della 125). */
 export interface DipendenzeBloccoQuota {
   /** Legge piano, usate, usate oggi e l'override per una persona. */
-  lettura: (userId: string) => Promise<{
-    piano: Piano;
-    usate: number;
-    usateOggi: number;
-    override?: number;
-  }>;
+  lettura: (userId: string) => Promise<LetturaQuota>;
   /** Il conto puro (mese): stesso `statoQuota` di sempre. */
   conto: (usate: number, piano: Piano, override?: number) => { esaurita: boolean; usate: number; quota: number; restanti: number };
   /** Il conto puro (giorno): `statoQuotaGiorno`. */
@@ -33,15 +49,71 @@ export interface DipendenzeBloccoQuota {
   userOf: (c: Context) => string | null;
 }
 
+// ── LE DIPENDENZE REALI ── le stesse letture di `ai.ts`, importi dinamici per
+// non tirare il database dove non serve (le rotte fal girano anche in build).
+const interruttoreDiDefault = async (): Promise<{ acceso: boolean; motivo?: string }> => {
+  const { statoAiOra } = await import("@/lib/server/interruttore-ai");
+  return statoAiOra();
+};
+
+const userOfDiDefault = (c: Context): string | null => {
+  const id = c.get("authUser")?.token?.id;
+  return typeof id === "string" ? id : null;
+};
+
+export const letturaQuota = async (userId: string): Promise<LetturaQuota> => {
+  const { pianoPerLeQuote } = await import("@/lib/server/abbonamento");
+  const { consumoDelMese, consumoDelGiorno } = await import("@/lib/server/consumo-ai");
+  const [piano, usate] = await Promise.all([
+    pianoPerLeQuote(userId),
+    consumoDelMese(userId),
+  ]);
+  // VOCE 161 (lettera 218): il tetto lo legge il LETTORE UNICO — base #133
+  // più le righe per persona (regali del superuser, freno dell'admin).
+  const { tettoAiDi } = await import("@/lib/server/quota-persona");
+  const override = await tettoAiDi(userId, piano);
+  const usateOggi = await consumoDelGiorno(userId);
+  return { piano, usate, usateOggi, override };
+};
+
+/**
+ * Una lettura «parziale» — la forma iniettata nelle rotte fal prima di oggi,
+ * senza `usateOggi` — diventa completa. Il giorno si legge qui, con il verso
+ * scritto in `ai.ts`: se il conto del giorno non si può fare vale zero, non
+ * un blocco.
+ */
+export const conUsateOggi = (
+  lettura: LetturaQuotaParziale,
+): ((userId: string) => Promise<LetturaQuota>) => {
+  return async (userId: string) => {
+    const letta = await lettura(userId);
+    if (typeof letta.usateOggi === "number") return letta as LetturaQuota;
+    try {
+      const { consumoDelGiorno } = await import("@/lib/server/consumo-ai");
+      return { ...letta, usateOggi: await consumoDelGiorno(userId) };
+    } catch {
+      return { ...letta, usateOggi: 0 };
+    }
+  };
+};
+
 /** Il blocco: interruttore → mese → giorno. `null` = passa. */
 export const bloccoQuota = async (
   c: Context,
   operazione: OperazioneAi,
-  deps: DipendenzeBloccoQuota,
-): Promise<EsitoBloccoQuota> => {
+  deps: Partial<DipendenzeBloccoQuota> = {},
+) => {
+  const d = {
+    interruttore: deps.interruttore ?? interruttoreDiDefault,
+    userOf: deps.userOf ?? userOfDiDefault,
+    lettura: deps.lettura ?? letturaQuota,
+    conto: deps.conto ?? statoQuota,
+    contoGiorno: deps.contoGiorno ?? statoQuotaGiorno,
+  };
+  void operazione; // per ora il blocco non distingue tra operazioni care
   // ── PRIMA L'INTERRUTTORE ──
   try {
-    const stato = await deps.interruttore();
+    const stato = await d.interruttore();
     if (!stato.acceso) {
       return c.json({ data: null, error: "ai-spenta", motivo: stato.motivo }, 503);
     }
@@ -49,14 +121,14 @@ export const bloccoQuota = async (
     /* se non si riesce a leggere l'interruttore, l'AI resta accesa */
   }
 
-  const userId = deps.userOf(c);
+  const userId = d.userOf(c);
   if (!userId) return null;
 
   try {
-    const { piano, usate, usateOggi, override } = await deps.lettura(userId);
+    const { piano, usate, usateOggi, override } = await d.lettura(userId);
 
     // ── IL TETTO DEL MESE ──
-    const esitoMese = deps.conto(usate, piano, override);
+    const esitoMese = d.conto(usate, piano, override);
     c.header("X-Quota-AI-Restanti", String(esitoMese.restanti));
     if (esitoMese.esaurita) {
       return c.json(
@@ -74,7 +146,7 @@ export const bloccoQuota = async (
     }
 
     // ── IL TETTO DEL GIORNO (voce 162: 5 gratis, 25 Pro, Ultra senza tetto) ──
-    const esitoGiorno = deps.contoGiorno(usateOggi, piano);
+    const esitoGiorno = d.contoGiorno(usateOggi, piano);
     if (esitoGiorno.esaurita) {
       c.header("X-Quota-AI-Restanti-Oggi", String(esitoGiorno.restanti ?? 0));
       return c.json(

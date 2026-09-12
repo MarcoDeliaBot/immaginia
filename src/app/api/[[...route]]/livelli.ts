@@ -5,6 +5,7 @@ import { bodyLimit } from "hono/body-limit";
 import { z } from "zod";
 
 import { statoQuota, type OperazioneAi } from "@/features/ai/quota";
+import { bloccoQuota, conUsateOggi } from "@/lib/server/blocco-quota";
 import type { Piano } from "@/features/prezzi/listino";
 import { tettoGlobaleRaggiunto, type DipendenzeTetto } from "@/lib/server/tetto-ai";
 import { consumeRateLimit, getClientIp, type RateLimitDecision } from "@/lib/rate-limit";
@@ -72,36 +73,6 @@ const userOf = (c: {
   };
 };
 
-/** La stessa risposta, lo stesso codice HTTP e lo stesso ordine di `ai.ts`. */
-const quotaEsaurita = async (
-  c: Context,
-  operazione: OperazioneAi,
-  conto: typeof statoQuota,
-  lettura: (userId: string) => Promise<{ piano: Piano; usate: number; override?: number }>,
-) => {
-  try {
-    const { statoAiOra } = await import("@/lib/server/interruttore-ai");
-    const stato = await statoAiOra();
-    if (!stato.acceso) {
-      return c.json({ data: null, error: "ai-spenta", motivo: stato.motivo }, 503);
-    }
-  } catch {
-    /* se non si riesce a leggere l'interruttore, l'AI resta accesa */
-  }
-  const userId = userOf(c).id;
-  if (!userId) return null;
-  try {
-    const letta = await lettura(userId);
-    const esito = conto(letta.usate, letta.piano, (letta as { override?: number }).override);
-    if (!esito.esaurita) return null;
-    return c.json(
-      { data: null, error: "quota-ai", usate: esito.usate, quota: esito.quota, piano: letta.piano },
-      429,
-    );
-  } catch {
-    return null;
-  }
-};
 
 export const createLivelliRoute = (dependencies: LivelliRouteDependencies = {}) => {
   const authenticate = dependencies.authenticate ?? verifyAuth();
@@ -159,7 +130,7 @@ export const createLivelliRoute = (dependencies: LivelliRouteDependencies = {}) 
           return c.json({ error: "livelli-rate-limit" }, 429);
         }
 
-        const fuoriQuota = await quotaEsaurita(c, "livelli", conto, lettura);
+        const fuoriQuota = await bloccoQuota(c, "livelli", { conto, lettura: conUsateOggi(lettura) });
         if (fuoriQuota) return fuoriQuota;
 
         // 120: il tetto GLOBALE (voce 162) — la somma di tutti, non la quota per utente.
