@@ -38,8 +38,8 @@ import { fileURLToPath, pathToFileURL } from "node:url";
 
 const QUI = path.dirname(fileURLToPath(import.meta.url));
 const RADICE = path.resolve(QUI, "..");
-const DRIZZLE = path.join(RADICE, "src/db/drizzle.ts");
-const DRIZZLE_TX = path.join(RADICE, "src/db/drizzle-tx.ts");
+const DRIZZLE = pathToFileURL(path.join(RADICE, "src/db/drizzle.ts")).href; // cura 359-cancelli: file URL, non path (Windows)
+const DRIZZLE_TX = pathToFileURL(path.join(RADICE, "src/db/drizzle-tx.ts")).href; // cura 359-cancelli: file URL, non path (Windows)
 const STORE = pathToFileURL(path.join(RADICE, "src/lib/server/contatti-store.ts")).href;
 
 const M = mock as unknown as {
@@ -412,7 +412,7 @@ const preparaRotta = async () => {
     },
   });
 
-  const STORE_PATH = path.join(RADICE, "src/lib/server/contatti-store.ts");
+  const STORE_PATH = pathToFileURL(path.join(RADICE, "src/lib/server/contatti-store.ts")).href; // cura 359-cancelli: file URL, non path (Windows)
   M.module(STORE_PATH, {
     namedExports: {
       creaRichiestaContatto: async () => rifiutoCorrente,

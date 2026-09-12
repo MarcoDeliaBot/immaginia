@@ -43,7 +43,7 @@ import { fileURLToPath, pathToFileURL } from "node:url";
 
 const QUI = path.dirname(fileURLToPath(import.meta.url));
 const RADICE = path.resolve(QUI, "..");
-const DRIZZLE = path.join(RADICE, "src/db/drizzle.ts");
+const DRIZZLE = pathToFileURL(path.join(RADICE, "src/db/drizzle.ts")).href; // cura 359-cancelli: file URL, non path (Windows)
 const STORE = pathToFileURL(
   path.join(RADICE, "src/lib/server/contatti-store.ts"),
 ).href;

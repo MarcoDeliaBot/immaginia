@@ -30,8 +30,8 @@ import { fileURLToPath, pathToFileURL } from "node:url";
 
 const QUI = path.dirname(fileURLToPath(import.meta.url));
 const RADICE = path.resolve(QUI, "..");
-const DRIZZLE = path.join(RADICE, "src/db/drizzle.ts");
-const DRIZZLE_TX = path.join(RADICE, "src/db/drizzle-tx.ts");
+const DRIZZLE = pathToFileURL(path.join(RADICE, "src/db/drizzle.ts")).href; // cura 359-cancelli: file URL, non path (Windows)
+const DRIZZLE_TX = pathToFileURL(path.join(RADICE, "src/db/drizzle-tx.ts")).href; // cura 359-cancelli: file URL, non path (Windows)
 const PREMI = pathToFileURL(path.join(RADICE, "src/lib/server/premi.ts")).href;
 
 const M = mock as unknown as {
