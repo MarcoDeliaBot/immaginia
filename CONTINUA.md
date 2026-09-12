@@ -1,6 +1,6 @@
 # CONTINUA.md — Stato del progetto Immaginia (per riprendere il lavoro)
 
-> Aggiornato: **10 settembre 2026** · ultima release numerata: roadmap
+> Aggiornato: **12 settembre 2026** · ultima release numerata: roadmap
 > 2026.08.03-103. Questo file È la memoria del progetto.
 > ⚠️ **La versione è ferma al 3 agosto e la data no, ed è giusto così**: dal 3/8
 > le consegne escono **senza numero di release**, quindi il numero non misura
@@ -24,6 +24,30 @@
 > pretende, e `e2e/smoke-i18n-estratti.mjs` apre in browser ogni superficie
 > estratta per verificare che non compaia una chiave grezza al posto del testo.
 
+
+## 12 settembre 2026 — Fusione 255 (Elementor in ingest) e il `mock.module` morto in fusione
+
+Fusa la **lettera 255** (voce 296 tranche 1, PR #66, `7bafcfee`): la rotta
+`/api/templates/ingest` parla anche Elementor — `traduciElementor` puro,
+licenza SPDX vincolata a `LICENZE_AMMESSE`, 422 senza licenza prima del parse,
+default `sorgente: "fabric"` (il contratto n8n non cambia). Prove: 9/9 pure +
+5/5 rotta; suite canonica **6217/0**; typecheck 0; lint 0; coerenza 1031/1036
+(gli stessi 5 rossi noti).
+
+**Il segnale 42 scoperto in fusione**: la prova rotta della ricevuta usava
+`mock.module` di `node:test`, che su questo box (Node 24.12, tsx compila CJS)
+**non esiste** senza `--experimental-test-module-mocks` — flag che nessun
+runner passa. La prova crashava a livello modulo prima di qualunque
+asserzione, e le «5/5» della ricevuta non erano riproducibili in nessuna
+invocazione (col flag, invece, non si risolvono gli alias `@/`). Cura alla
+fusione: gancio unico `require.cache` (lezione schema-rigioca), che intercetta
+anche il `await import("@/lib/activity")` dinamico. **Tutti gli altri 12
+`tests/*.mock-test.ts` usano `mock.module` e oggi non sono eseguibili**; la
+suite canonica li salta per disegno (filtro `.endsWith(".test.ts")`), quindi
+nessun rosso lo dice. Chi scrive nuove prove finte usi il gancio
+`require.cache` (esempio: `tests/rotte-ingest-elementor-255.mock-test.ts`).
+Altra ricevuta non conforme: dichiarava due commit ma `c15b7f2` non esiste nel
+repository (contenuto tutto in `4c7a0210`).
 
 ## 10 settembre 2026 — La migrazione canonica 194 (v68/v69) entra in produzione col registro
 
