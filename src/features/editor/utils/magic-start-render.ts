@@ -46,6 +46,11 @@ export const disegnaProposta = (editor: Editor, proposta: PropostaMagicStart): v
           fontSize: o.dimensioneFont ?? 24,
           fill: o.coloreTesto ?? "#111827",
           textAlign: allineamentoFabric(o.allineamento),
+          // VOCE 148, tranche 3 (249): se la proposta nasce con una veste, il
+          // carattere viaggia sull'oggetto. Senza veste non c'è niente di nuovo.
+          ...(o.fontFamily
+            ? { fontFamily: o.fontFamily, fontWeight: o.fontWeight ?? 400 }
+            : {}),
         }),
       );
       continue;
@@ -68,6 +73,23 @@ export const disegnaProposta = (editor: Editor, proposta: PropostaMagicStart): v
   }
 
   for (const o of creati) canvas.add(o);
+
+  // I caratteri della veste si CARICANO e la tela si ridisegna quando
+  // risolvono (idioma di creative-library-tools.ts): senza, la prima stesura
+  // esce col font di ripiego e a metà gesto cambia faccia. La guardia tiene
+  // JSDOM e Node, dove document.fonts non c'è.
+  const richieste = [
+    ...new Set(
+      (proposta.oggetti as readonly OggettoProposto[])
+        .filter((o) => o.fontFamily)
+        .map((o) => `${o.fontWeight ?? 400} 16px "${o.fontFamily}"`),
+    ),
+  ];
+  if (richieste.length && typeof document !== "undefined" && document.fonts?.load) {
+    void Promise.all(richieste.map((f) => document.fonts.load(f)))
+      .then(() => canvas.requestRenderAll())
+      .catch(() => {});
+  }
 
   const titolo = creati.find((o) => o.name === "magic-start:titolo");
   if (titolo) canvas.setActiveObject(titolo);
