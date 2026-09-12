@@ -2,6 +2,8 @@ import { relations, sql } from "drizzle-orm";
 import { createInsertSchema } from "drizzle-zod";
 import {
   boolean,
+  check,
+  foreignKey,
   timestamp,
   pgTable,
   text,
@@ -328,7 +330,9 @@ export const projectVersions = pgTable("project_version", {
 // disegno intero: è la lezione della quota egress del 26/7.
 export const projectOps = pgTable("project_ops", {
   seq: bigserial("seq", { mode: "number" }).primaryKey(),
-  id: text("id").notNull().unique(),
+  // D3 (194 T3a): il nome è quello di produzione (`project_ops_id_key`,
+  // fotografia dell'8/9); senza nome drizzle lo chiamerebbe `_unique`.
+  id: text("id").notNull().unique("project_ops_id_key"),
   projectId: text("projectId").notNull(),
   autore: text("autore").notNull(),
   clock: integer("clock").notNull(),
@@ -348,7 +352,7 @@ export const projectPresence = pgTable("project_presence", {
   nome: text("nome").notNull().default(""),
   lastSeenAt: timestamp("lastSeenAt", { mode: "date" }).notNull().defaultNow(),
 }, (table) => [
-  primaryKey({ columns: [table.projectId, table.userId] }),
+  primaryKey({ name: "project_presence_pkey", columns: [table.projectId, table.userId] }),
 ]);
 
 // Guardrail social: blocco/silenzia e segnalazioni su profili/design.
@@ -373,6 +377,25 @@ export const socialReports = pgTable("social_report", {
 }, (table) => [
   uniqueIndex("social_report_unique").on(table.reporterId, table.targetType, table.targetId),
   index("social_report_target_idx").on(table.targetType, table.targetId),
+]);
+
+// ── IL REGISTRO DELLA MODERAZIONE (v35, migrazione 0009) ──
+// Append-only per patto, come `piano_assegnato`: reversibile, e resta scritto
+// chi ha deciso. `propostoDa` (voce 163, lettera 219) distingue chi ha
+// PROPOTTO da chi ha deciso: quando sono la stessa persona portano lo stesso
+// id. D4 della T3a: la tabella è nel registro drizzle (0009) ma fuori dallo
+// snapshot — se restasse fuori da qui, la T3b la troverebbe a metà.
+export const moderationAction = pgTable("moderation_action", {
+  id: text("id").primaryKey(),
+  userId: text("userId").notNull(),
+  azione: text("azione").notNull(),
+  motivo: text("motivo"),
+  fino: timestamp("fino", { mode: "date" }),
+  attoreId: text("attoreId"),
+  propostoDa: text("propostoDa"),
+  createdAt: timestamp("createdAt", { mode: "date" }).notNull().defaultNow(),
+}, (table) => [
+  index("moderation_action_user_idx").on(table.userId, table.createdAt.desc().nullsFirst()),
 ]);
 
 // ── Log attività: chi fa cosa, con orario (Marco 18-19/7) ──
@@ -848,7 +871,11 @@ export const brandKit = pgTable("brand_kit", {
   contactPhone: text("contactPhone"),
   contactSite: text("contactSite"),
   updatedAt: timestamp("updatedAt", { mode: "date" }).notNull().defaultNow(),
-});
+}, (table) => [
+  // D3 (194 T3a): l'indice esiste in produzione (bootstrap, v26) e non era
+  // dichiarato: senza, una migrazione generata da qui non l'avrebbe creato.
+  index("brand_kit_user_idx").on(table.userId),
+]);
 
 // Stili personali del Planner sincronizzati con l'account. Lo snapshot resta
 // testo JSON perché viene sempre letto e scritto per intero, dopo la
@@ -857,12 +884,14 @@ export const brandKit = pgTable("brand_kit", {
 export const plannerStyles = pgTable(
   "planner_style",
   {
+    // D2 (194 T3a): il default SQL è quello di produzione (D2-CONFERMATA);
+    // il `$defaultFn` applicativo resta e non lo sostituisce: non è un
+    // default del database.
     id: text("id")
       .primaryKey()
+      .default(sql`gen_random_uuid()::text`)
       .$defaultFn(() => crypto.randomUUID()),
-    userId: text("userId")
-      .notNull()
-      .references(() => users.id, { onDelete: "cascade" }),
+    userId: text("userId").notNull(),
     name: text("name").notNull(),
     revision: integer("revision").notNull().default(1),
     style: text("style").notNull(),
@@ -875,6 +904,15 @@ export const plannerStyles = pgTable(
       table.userId,
       table.updatedAt,
     ),
+    // D3 (194 T3a): vincoli e indici portano il nome che hanno in produzione
+    // (fotografia dell'8/9), perché lo snapshot diventi uguale a essa senza
+    // rinominare niente là.
+    userIdFkey: foreignKey({
+      name: "planner_style_userId_fkey",
+      columns: [table.userId],
+      foreignColumns: [users.id],
+    }).onDelete("cascade"),
+    revisionPositive: check("planner_style_revision_positive", sql`"revision" > 0`),
   }),
 );
 
@@ -886,13 +924,10 @@ export const plannerStylePublications = pgTable(
   {
     id: text("id")
       .primaryKey()
+      .default(sql`gen_random_uuid()::text`)
       .$defaultFn(() => crypto.randomUUID()),
-    sourceStyleId: text("sourceStyleId")
-      .notNull()
-      .references(() => plannerStyles.id, { onDelete: "cascade" }),
-    authorId: text("authorId")
-      .notNull()
-      .references(() => users.id, { onDelete: "cascade" }),
+    sourceStyleId: text("sourceStyleId").notNull(),
+    authorId: text("authorId").notNull(),
     title: text("title").notNull(),
     description: text("description"),
     // La licenza DICHIARATA dall'autore: una preferenza d'uso, non un contratto.
@@ -916,6 +951,32 @@ export const plannerStylePublications = pgTable(
       table.withdrawnAt,
       table.publishedAt,
     ),
+    sourceStyleIdFkey: foreignKey({
+      name: "planner_style_publication_sourceStyleId_fkey",
+      columns: [table.sourceStyleId],
+      foreignColumns: [plannerStyles.id],
+    }).onDelete("cascade"),
+    authorIdFkey: foreignKey({
+      name: "planner_style_publication_authorId_fkey",
+      columns: [table.authorId],
+      foreignColumns: [users.id],
+    }).onDelete("cascade"),
+    revisionPositive: check(
+      "planner_style_publication_revision_positive",
+      sql`"revision" > 0`,
+    ),
+    snapshotRevisionPositive: check(
+      "planner_style_publication_snapshot_revision_positive",
+      sql`"snapshotRevision" > 0`,
+    ),
+    copyCountNonnegative: check(
+      "planner_style_publication_copy_count_nonnegative",
+      sql`"copyCount" >= 0`,
+    ),
+    favoriteCountNonnegative: check(
+      "planner_style_publication_favorite_count_nonnegative",
+      sql`"favoriteCount" >= 0`,
+    ),
   }),
 );
 
@@ -925,20 +986,27 @@ export const plannerStylePublications = pgTable(
 export const plannerStylePublicationCopies = pgTable(
   "planner_style_publication_copy",
   {
-    publicationId: text("publicationId")
-      .notNull()
-      .references(() => plannerStylePublications.id, { onDelete: "cascade" }),
-    userId: text("userId")
-      .notNull()
-      .references(() => users.id, { onDelete: "cascade" }),
+    publicationId: text("publicationId").notNull(),
+    userId: text("userId").notNull(),
     firstCopiedAt: timestamp("firstCopiedAt", { mode: "date" })
       .notNull()
       .defaultNow(),
   },
   (table) => ({
     publicationUserPk: primaryKey({
+      name: "planner_style_publication_copy_pkey",
       columns: [table.publicationId, table.userId],
     }),
+    publicationIdFkey: foreignKey({
+      name: "planner_style_publication_copy_publicationId_fkey",
+      columns: [table.publicationId],
+      foreignColumns: [plannerStylePublications.id],
+    }).onDelete("cascade"),
+    userIdFkey: foreignKey({
+      name: "planner_style_publication_copy_userId_fkey",
+      columns: [table.userId],
+      foreignColumns: [users.id],
+    }).onDelete("cascade"),
   }),
 );
 
@@ -948,19 +1016,26 @@ export const plannerStylePublicationCopies = pgTable(
 export const plannerStylePublicationFavorites = pgTable(
   "planner_style_publication_favorite",
   {
-    publicationId: text("publicationId")
-      .notNull()
-      .references(() => plannerStylePublications.id, { onDelete: "cascade" }),
-    userId: text("userId")
-      .notNull()
-      .references(() => users.id, { onDelete: "cascade" }),
+    publicationId: text("publicationId").notNull(),
+    userId: text("userId").notNull(),
     createdAt: timestamp("createdAt", { mode: "date" }).notNull().defaultNow(),
   },
   (table) => ({
     publicationUserPk: primaryKey({
+      name: "planner_style_publication_favorite_pkey",
       columns: [table.publicationId, table.userId],
     }),
     userIdx: index("planner_style_publication_favorite_user_idx").on(table.userId),
+    publicationIdFkey: foreignKey({
+      name: "planner_style_publication_favorite_publicationId_fkey",
+      columns: [table.publicationId],
+      foreignColumns: [plannerStylePublications.id],
+    }).onDelete("cascade"),
+    userIdFkey: foreignKey({
+      name: "planner_style_publication_favorite_userId_fkey",
+      columns: [table.userId],
+      foreignColumns: [users.id],
+    }).onDelete("cascade"),
   }),
 );
 
@@ -972,10 +1047,9 @@ export const plannerDocuments = pgTable(
   {
     id: text("id")
       .primaryKey()
+      .default(sql`gen_random_uuid()::text`)
       .$defaultFn(() => crypto.randomUUID()),
-    userId: text("userId")
-      .notNull()
-      .references(() => users.id, { onDelete: "cascade" }),
+    userId: text("userId").notNull(),
     name: text("name").notNull(),
     revision: integer("revision").notNull().default(1),
     schemaVersion: integer("schemaVersion").notNull().default(1),
@@ -998,6 +1072,27 @@ export const plannerDocuments = pgTable(
       table.deletedAt,
       table.updatedAt,
     ),
+    userIdFkey: foreignKey({
+      name: "planner_document_userId_fkey",
+      columns: [table.userId],
+      foreignColumns: [users.id],
+    }).onDelete("cascade"),
+    revisionPositive: check(
+      "planner_document_revision_positive",
+      sql`"revision" > 0`,
+    ),
+    schemaVersionPositive: check(
+      "planner_document_schema_version_positive",
+      sql`"schemaVersion" > 0`,
+    ),
+    pageCount: check(
+      "planner_document_page_count",
+      sql`"pageCount" >= 1 AND "pageCount" <= 500`,
+    ),
+    catalogVersionPositive: check(
+      "planner_document_catalog_version_positive",
+      sql`"sourceCatalogVersion" IS NULL OR "sourceCatalogVersion" > 0`,
+    ),
   }),
 );
 
@@ -1009,13 +1104,10 @@ export const plannerLivePages = pgTable(
   {
     id: text("id")
       .primaryKey()
+      .default(sql`gen_random_uuid()::text`)
       .$defaultFn(() => crypto.randomUUID()),
-    ownerId: text("ownerId")
-      .notNull()
-      .references(() => users.id, { onDelete: "cascade" }),
-    plannerDocumentId: text("plannerDocumentId")
-      .notNull()
-      .references(() => plannerDocuments.id, { onDelete: "cascade" }),
+    ownerId: text("ownerId").notNull(),
+    plannerDocumentId: text("plannerDocumentId").notNull(),
     slug: text("slug").notNull(),
     status: text("status").notNull().default("active"),
     currentRevision: integer("currentRevision").notNull().default(1),
@@ -1027,6 +1119,24 @@ export const plannerLivePages = pgTable(
     slugUnique: uniqueIndex("planner_live_page_slug_idx").on(table.slug),
     documentUnique: uniqueIndex("planner_live_page_document_idx").on(table.plannerDocumentId),
     ownerUpdatedIdx: index("planner_live_page_owner_updated_idx").on(table.ownerId, table.updatedAt),
+    ownerIdFkey: foreignKey({
+      name: "planner_live_page_ownerId_fkey",
+      columns: [table.ownerId],
+      foreignColumns: [users.id],
+    }).onDelete("cascade"),
+    plannerDocumentIdFkey: foreignKey({
+      name: "planner_live_page_plannerDocumentId_fkey",
+      columns: [table.plannerDocumentId],
+      foreignColumns: [plannerDocuments.id],
+    }).onDelete("cascade"),
+    revisionPositive: check(
+      "planner_live_page_revision_positive",
+      sql`"currentRevision" > 0`,
+    ),
+    statusValid: check(
+      "planner_live_page_status_valid",
+      sql`"status" = ANY (ARRAY['active', 'retired'])`,
+    ),
   }),
 );
 
@@ -1035,10 +1145,9 @@ export const plannerLiveRevisions = pgTable(
   {
     id: text("id")
       .primaryKey()
+      .default(sql`gen_random_uuid()::text`)
       .$defaultFn(() => crypto.randomUUID()),
-    livePageId: text("livePageId")
-      .notNull()
-      .references(() => plannerLivePages.id, { onDelete: "cascade" }),
+    livePageId: text("livePageId").notNull(),
     revision: integer("revision").notNull(),
     snapshot: text("snapshot").notNull(),
     createdAt: timestamp("createdAt", { mode: "date" }).notNull().defaultNow(),
@@ -1047,6 +1156,15 @@ export const plannerLiveRevisions = pgTable(
     pageRevisionUnique: uniqueIndex("planner_live_revision_page_idx").on(
       table.livePageId,
       table.revision,
+    ),
+    livePageIdFkey: foreignKey({
+      name: "planner_live_revision_livePageId_fkey",
+      columns: [table.livePageId],
+      foreignColumns: [plannerLivePages.id],
+    }).onDelete("cascade"),
+    revisionPositive: check(
+      "planner_live_revision_positive",
+      sql`"revision" > 0`,
     ),
   }),
 );
@@ -1058,7 +1176,7 @@ export const plannerCalendarConnections = pgTable(
   "planner_calendar_connection",
   {
     id: text("id").primaryKey(),
-    userId: text("userId").notNull().references(() => users.id, { onDelete: "cascade" }),
+    userId: text("userId").notNull(),
     provider: text("provider").notNull(),
     providerAccountHash: text("providerAccountHash").notNull(),
     label: text("label").notNull(),
@@ -1076,6 +1194,19 @@ export const plannerCalendarConnections = pgTable(
       table.userId, table.provider, table.providerAccountHash,
     ),
     userStatusIdx: index("planner_calendar_connection_user_idx").on(table.userId, table.status, table.updatedAt),
+    userIdFkey: foreignKey({
+      name: "planner_calendar_connection_userId_fkey",
+      columns: [table.userId],
+      foreignColumns: [users.id],
+    }).onDelete("cascade"),
+    providerGoogle: check(
+      "planner_calendar_connection_provider",
+      sql`"provider" = 'google'`,
+    ),
+    statusKnown: check(
+      "planner_calendar_connection_status",
+      sql`"status" = ANY (ARRAY['active', 'revoked', 'error'])`,
+    ),
   }),
 );
 
@@ -1083,7 +1214,7 @@ export const plannerCalendarOAuthStates = pgTable(
   "planner_calendar_oauth_state",
   {
     stateHash: text("stateHash").primaryKey(),
-    userId: text("userId").notNull().references(() => users.id, { onDelete: "cascade" }),
+    userId: text("userId").notNull(),
     connectionId: text("connectionId").notNull(),
     verifierEncrypted: text("verifierEncrypted").notNull(),
     returnTo: text("returnTo").notNull().default("/dashboard"),
@@ -1093,6 +1224,11 @@ export const plannerCalendarOAuthStates = pgTable(
   },
   (table) => ({
     expiryIdx: index("planner_calendar_oauth_expiry_idx").on(table.expiresAt),
+    userIdFkey: foreignKey({
+      name: "planner_calendar_oauth_state_userId_fkey",
+      columns: [table.userId],
+      foreignColumns: [users.id],
+    }).onDelete("cascade"),
   }),
 );
 
@@ -1100,8 +1236,8 @@ export const plannerCalendarSources = pgTable(
   "planner_calendar_source",
   {
     id: text("id").primaryKey(),
-    userId: text("userId").notNull().references(() => users.id, { onDelete: "cascade" }),
-    connectionId: text("connectionId").references(() => plannerCalendarConnections.id, { onDelete: "cascade" }),
+    userId: text("userId").notNull(),
+    connectionId: text("connectionId"),
     kind: text("kind").notNull(),
     name: text("name").notNull(),
     color: text("color"),
@@ -1122,6 +1258,28 @@ export const plannerCalendarSources = pgTable(
       table.userId, table.kind, table.remoteRefHash,
     ),
     userUpdatedIdx: index("planner_calendar_source_user_idx").on(table.userId, table.updatedAt),
+    userIdFkey: foreignKey({
+      name: "planner_calendar_source_userId_fkey",
+      columns: [table.userId],
+      foreignColumns: [users.id],
+    }).onDelete("cascade"),
+    connectionIdFkey: foreignKey({
+      name: "planner_calendar_source_connectionId_fkey",
+      columns: [table.connectionId],
+      foreignColumns: [plannerCalendarConnections.id],
+    }).onDelete("cascade"),
+    kindKnown: check(
+      "planner_calendar_source_kind",
+      sql`"kind" = ANY (ARRAY['google', 'ics-upload', 'ics-feed'])`,
+    ),
+    privacyKnown: check(
+      "planner_calendar_source_privacy",
+      sql`"privacy" = ANY (ARRAY['details', 'busy'])`,
+    ),
+    syncStatusKnown: check(
+      "planner_calendar_source_status",
+      sql`"syncStatus" = ANY (ARRAY['ready', 'syncing', 'error'])`,
+    ),
   }),
 );
 
@@ -1129,8 +1287,8 @@ export const plannerCalendarSnapshots = pgTable(
   "planner_calendar_snapshot",
   {
     id: text("id").primaryKey(),
-    sourceId: text("sourceId").notNull().references(() => plannerCalendarSources.id, { onDelete: "cascade" }),
-    userId: text("userId").notNull().references(() => users.id, { onDelete: "cascade" }),
+    sourceId: text("sourceId").notNull(),
+    userId: text("userId").notNull(),
     rangeFrom: text("rangeFrom").notNull(),
     rangeTo: text("rangeTo").notNull(),
     // Il payload è cifrato AES-GCM: contiene appuntamenti personali e non deve
@@ -1145,6 +1303,20 @@ export const plannerCalendarSnapshots = pgTable(
     sourceRangeIdx: index("planner_calendar_snapshot_source_idx").on(
       table.sourceId, table.rangeFrom, table.rangeTo, table.createdAt,
     ),
+    sourceIdFkey: foreignKey({
+      name: "planner_calendar_snapshot_sourceId_fkey",
+      columns: [table.sourceId],
+      foreignColumns: [plannerCalendarSources.id],
+    }).onDelete("cascade"),
+    userIdFkey: foreignKey({
+      name: "planner_calendar_snapshot_userId_fkey",
+      columns: [table.userId],
+      foreignColumns: [users.id],
+    }).onDelete("cascade"),
+    countBounded: check(
+      "planner_calendar_snapshot_count",
+      sql`"eventCount" >= 0 AND "eventCount" <= 1500`,
+    ),
   }),
 );
 
@@ -1152,8 +1324,8 @@ export const plannerCalendarSyncs = pgTable(
   "planner_calendar_sync",
   {
     id: text("id").primaryKey(),
-    userId: text("userId").notNull().references(() => users.id, { onDelete: "cascade" }),
-    sourceId: text("sourceId").notNull().references(() => plannerCalendarSources.id, { onDelete: "cascade" }),
+    userId: text("userId").notNull(),
+    sourceId: text("sourceId").notNull(),
     status: text("status").notNull().default("running"),
     rangeFrom: text("rangeFrom").notNull(),
     rangeTo: text("rangeTo").notNull(),
@@ -1164,6 +1336,24 @@ export const plannerCalendarSyncs = pgTable(
   },
   (table) => ({
     sourceCreatedIdx: index("planner_calendar_sync_source_idx").on(table.sourceId, table.createdAt),
+    userIdFkey: foreignKey({
+      name: "planner_calendar_sync_userId_fkey",
+      columns: [table.userId],
+      foreignColumns: [users.id],
+    }).onDelete("cascade"),
+    sourceIdFkey: foreignKey({
+      name: "planner_calendar_sync_sourceId_fkey",
+      columns: [table.sourceId],
+      foreignColumns: [plannerCalendarSources.id],
+    }).onDelete("cascade"),
+    countBounded: check(
+      "planner_calendar_sync_count",
+      sql`"eventCount" >= 0 AND "eventCount" <= 1500`,
+    ),
+    statusKnown: check(
+      "planner_calendar_sync_status",
+      sql`"status" = ANY (ARRAY['running', 'success', 'error'])`,
+    ),
   }),
 );
 
@@ -1192,7 +1382,10 @@ export const pianiAssegnati = pgTable("piano_assegnato", {
   assegnatoDa: text("assegnatoDa"),
   scadeIl: timestamp("scadeIl", { mode: "date" }),
   createdAt: timestamp("createdAt", { mode: "date" }).notNull().defaultNow(),
-});
+}, (table) => [
+  // D3 (194 T3a): l'indice esiste in produzione (v38) e non era dichiarato.
+  index("piano_assegnato_user_idx").on(table.userId, table.createdAt.desc().nullsFirst()),
+]);
 
 // ── VOCE 161 (lettera 218): LE QUOTE PER PERSONA ──
 // Il registro che si aggiunge e non si riscrive: chi ha regalato o frenato
@@ -1212,7 +1405,26 @@ export const quotePersona = pgTable("quota_persona", {
   attoreId: text("attoreId"),
   scadeIl: timestamp("scadeIl", { mode: "date" }),
   createdAt: timestamp("createdAt", { mode: "date" }).notNull().defaultNow(),
-});
+}, (table) => [
+  // D3 (194 T3a): l'indice esiste in produzione (0010) e non era dichiarato.
+  index("quota_persona_user_idx").on(table.userId, table.createdAt.desc().nullsFirst()),
+]);
+
+// ── VOCE 162 (lettera 217, migrazione 0008): IL CONTATORE DEI CONSUMI PER GIORNO.
+// La finestra corta che ferma l'abuso: `giorno` è stringa UTC «2026-09-12»,
+// stessa legge di `meseDi` (voce 82: niente fusi locali). D4 della T3a:
+// la tabella è nel registro drizzle (0008) ma fuori dallo snapshot — se
+// restasse fuori da qui, la T3b la troverebbe a metà.
+export const consumoAiGiorno = pgTable("consumo_ai_giorno", {
+  userId: text("userId").notNull(),
+  giorno: text("giorno").notNull(),
+  operazione: text("operazione").notNull(),
+  n: integer("n").notNull().default(0),
+  aggiornatoIl: timestamp("aggiornatoIl", { mode: "date" }).notNull().defaultNow(),
+}, (table) => [
+  primaryKey({ name: "consumo_ai_giorno_pkey", columns: [table.userId, table.giorno, table.operazione] }),
+  index("consumo_ai_giorno_giorno_idx").on(table.giorno),
+]);
 
 // ── VOCE 38 (14/8): LA SCORSA DEL FEED «SCOPRI».
 // L'ordine dei primi 240 posti si calcola UNA VOLTA e si salva qui; le pagine
@@ -1247,4 +1459,23 @@ export const feedScorse = pgTable("feed_scorsa", {
   scadeIl: timestamp("scadeIl", { mode: "date" }).notNull(),
 }, (table) => [
   index("feed_scorsa_scadenza_idx").on(table.scadeIl),
+]);
+
+// ── VOCE 117 (v39) E VOCE 135 (lettera 227, migrazione 0011): LE IMMAGINI GENERATE.
+// Il registro delle generazioni AI e, dal 13/8, l'archivio legale della
+// «rimozione dalla raccolta»: `rimossaIl` NULL = in raccolta, `pesoByte` è il
+// peso conteggiato fino alla rimozione, per restituirlo al ripristino senza
+// rileggere `user_file`. D4 della T3a: la tabella è nel registro drizzle
+// (0011) ma fuori dallo snapshot — la chiave è `chiave`, non `id`.
+export const immagineGenerata = pgTable("immagine_generata", {
+  chiave: text("chiave").primaryKey(),
+  userId: text("userId").notNull(),
+  prompt: text("prompt").notNull().default(""),
+  width: integer("width").notNull().default(0),
+  height: integer("height").notNull().default(0),
+  createdAt: timestamp("createdAt", { mode: "date" }).notNull().defaultNow(),
+  rimossaIl: timestamp("rimossaIl", { mode: "date" }),
+  pesoByte: integer("pesoByte"),
+}, (table) => [
+  index("immagine_generata_user_idx").on(table.userId, table.createdAt.desc().nullsFirst()),
 ]);

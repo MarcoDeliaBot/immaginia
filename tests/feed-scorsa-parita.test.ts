@@ -43,7 +43,14 @@ const colonneCreate = (testo: string, tabella: string): Set<string> => {
 const colonneDrizzle = (tabella: string): Set<string> => {
   const inizio = schema.indexOf(`pgTable("${tabella}"`);
   assert.ok(inizio > 0, `«${tabella}» non e' dichiarata in schema.ts`);
-  const corpo = schema.slice(inizio, schema.indexOf("\n});", inizio));
+  // ⚠️ La chiamata pgTable si chiude con `});` (extra a oggetto o nessun
+  // extra) oppure con `]);` (extra a array, come feed_scorsa). Finché
+  // feed_scorsa era l'ULTIMA tabella del file il primo bastava; dal 12/9
+  // (194 T3a) dopo di lei nascono altre tabelle e il taglio onesto cerca
+  // entrambe le chiusure a inizio riga.
+  const taglio = schema.slice(inizio).search(/\n\}\);|\n\]\);/);
+  assert.ok(taglio > 0, `chiusura di «${tabella}» non trovata`);
+  const corpo = schema.slice(inizio, inizio + taglio);
   return new Set([...corpo.matchAll(/^\s*\w+\s*:\s*\w+\(\s*"([^"]+)"/gm)].map((m) => m[1]));
 };
 
