@@ -41,6 +41,11 @@ export function compila(root, replay) {
   const total = inventory.statements.length;
   const outside = inventory.statements.filter((s) => s.parent !== 'A').length;
   const outsideColumns = statica.ownership.filter((o) => !o.parents.some((p) => p.parent === 'A')).length;
+  // G2 (201 §3.2): colonne del catalogo di produzione senza dichiarazione in
+  // schema.ts. La T3 finisce quando la misura è 0: finché è > 0, `generate`
+  // non vedrebbe (e quindi non proteggerebbe) quelle colonne.
+  const dichiarate = new Set(replay.future.declarations.map((c) => chiave(c)));
+  const invisibleColumns = replay.snapshot.columns.filter((c) => !dichiarate.has(chiave(c))).length;
   const measures = {
     tables: replay.snapshot.tables.length, columns: replay.snapshot.columns.length,
     multipleDdl: statica.ownership.filter((o) => o.multiple).length,
@@ -49,7 +54,7 @@ export function compila(root, replay) {
     conflictsIncludingSchema: ownership.filter((o) => o.conflict).length,
     ddlStatements: total, outsideStatements: outside, outsideStatementsPercent: 100 * outside / total,
     outsideColumns, outsideColumnsPercent: 100 * outsideColumns / statica.columns.length,
-    futureStatements: replay.future.sql.length,
+    futureStatements: replay.future.sql.length, invisibleColumns,
     files: ['src/db/schema.ts', ...sorgenti.map(([, file]) => file), 'scripts/local-linux/immaginia-publish'].map((file) => {
       const text = leggi(root, file);
       return { file, lines: text.trimEnd().split('\n').length, createTableText: (text.match(/CREATE TABLE/g) ?? []).length, alterTableText: (text.match(/ALTER TABLE/g) ?? []).length, addColumnText: (text.match(/ADD COLUMN/g) ?? []).length };
