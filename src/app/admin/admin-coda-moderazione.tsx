@@ -53,6 +53,7 @@ export const AdminCodaModerazione = ({ adminKey }: { adminKey: string }) => {
   return (
     <AdminBlocco
       testId="admin-coda-moderazione"
+      apertoDiDefault={true}
       titolo="Coda di moderazione"
       sottotitolo="Le segnalazioni aperte e i commenti segnalati, dal più vecchio. Senza email: chi legge decide, non indaga sulle persone."
       conteggio={righe ? righe.length : null}
