@@ -1392,6 +1392,13 @@ export const pianiAssegnati = pgTable("piano_assegnato", {
 // quota AI a UNA persona, quanto, quando e perché. Append-only per patto
 // (nessun UPDATE/DELETE nel codice che la scrive), come `moderation_action`.
 // La regola sta in `lib/server/quota-persona.ts`; qui solo la forma.
+export const rateLimitBucket = pgTable("rate_limit_bucket", {
+  chiave: text("chiave").primaryKey(),
+  conteggio: integer("conteggio").notNull(),
+  finestraInizio: timestamp("finestra_inizio", { mode: "date", withTimezone: true }).notNull(),
+});
+
+/** Le lingue che hanno un testo scritto a mano. Le altre appoggiano `en`. */
 export const quotePersona = pgTable("quota_persona", {
   id: text("id")
     .primaryKey()
