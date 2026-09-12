@@ -34,6 +34,7 @@ import { AdminProjectPreview } from "./admin-project-preview";
 // Terzo refactoring (24/7): tipi/formattatori, grafici e lista progetti vivono
 // in moduli dedicati; qui resta l'orchestrazione del pannello.
 import { AdminAbuseConsole } from "./admin-abuse-console";
+import { AdminCodaModerazione } from "./admin-coda-moderazione";
 import { AdminProposte } from "./admin-proposte";
 import { useReportActions } from "./use-report-actions";
 import { AdminTicketBadge } from "./admin-ticket-badge";
@@ -623,6 +624,10 @@ const AdminPage = () => {
             antifrode perché aspettano una persona, mentre la coda è una
             lettura. Una cosa in attesa che sta sotto a una cosa che si guarda
             e basta finisce per non essere guardata. */}
+        {/* voce 163 t2 (lettera 271): la coda senza email sta SOPRA le
+            proposte — una cosa in attesa sta sopra una cosa che si guarda. */}
+        {mostra("moderazione") && <AdminCodaModerazione adminKey={key} />}
+
         {mostra("moderazione") && <AdminProposte adminKey={key} />}
 
         {/* console antifrode (blocco 3, 24/7): segnali, soglie e falsi positivi */}
