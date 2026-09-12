@@ -9,6 +9,10 @@ import { auth } from "@/auth";
 import { Wordmark } from "@/components/brand/wordmark";
 
 import { GeneraClient } from "./genera-client";
+import { contenutoPubblicatoDiPagina } from "@/lib/server/contenuto-pagina";
+import { BlocchiPagina, riscrittura } from "@/lib/page-content-react";
+
+import "../immaginia-landing.css"; // i blocchi del pannello usano .page-block*
 
 // ─────────────────────────────────────────────────────────────────────────────
 // Pagina pubblica del generatore di immagini (26/7, punto 8 della coda).
@@ -45,6 +49,8 @@ export const metadata: Metadata = {
 
 export default async function GeneraImmaginiPage() {
   const session = await auth();
+  // Voce 90 t2 (lettera 267): la pagina legge i blocchi pubblicati dal pannello.
+  const contenuto = await contenutoPubblicatoDiPagina("genera-immagini");
 
   return (
     <main
@@ -74,14 +80,20 @@ export default async function GeneraImmaginiPage() {
 
         <section className="py-12 sm:py-14">
           <h1 className="text-4xl font-extrabold leading-tight sm:text-5xl">
-            Generatore di immagini
+            {riscrittura(contenuto, "hero", "heading") ?? "Generatore di immagini"}
           </h1>
           <p className="mt-4 max-w-2xl text-[18px] leading-8 text-su-scuro-testo">
-            Descrivi quello che hai in mente e ottieni un&apos;immagine. Gratis,
-            senza filigrana, e con i limiti scritti in chiaro qui sotto invece
-            che scoperti al terzo tentativo.
+            {riscrittura(contenuto, "hero", "body") ?? (
+              <>
+                Descrivi quello che hai in mente e ottieni un&apos;immagine.
+                Gratis, senza filigrana, e con i limiti scritti in chiaro qui
+                sotto invece che scoperti al terzo tentativo.
+              </>
+            )}
           </p>
         </section>
+
+        <BlocchiPagina contenuto={contenuto} />
       </div>
 
       <GeneraClient isLoggedIn={Boolean(session?.user)} email={session?.user?.email ?? ""} />

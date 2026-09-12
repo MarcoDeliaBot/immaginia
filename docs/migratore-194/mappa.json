@@ -1,24 +1,24 @@
 {
   "version": 1,
-  "commit": "a2986f04d6e118e98d103050997257578707f2b4",
+  "commit": "9d1bc2c0149ea3a2d81077dd5ca41707c777788c",
   "measures": {
     "tables": 100,
     "columns": 780,
-    "multipleDdl": 431,
-    "multipleIncludingSchema": 431,
+    "multipleDdl": 436,
+    "multipleIncludingSchema": 436,
     "conflictsDdl": 1,
     "conflictsIncludingSchema": 1,
-    "ddlStatements": 491,
+    "ddlStatements": 493,
     "outsideStatements": 307,
-    "outsideStatementsPercent": 62.5254582484725,
-    "outsideColumns": 283,
-    "outsideColumnsPercent": 36.282051282051285,
+    "outsideStatementsPercent": 62.27180527383367,
+    "outsideColumns": 278,
+    "outsideColumnsPercent": 35.64102564102564,
     "futureStatements": 0,
-    "invisibleColumns": 291,
+    "invisibleColumns": 286,
     "files": [
       {
         "file": "src/db/schema.ts",
-        "lines": 1488,
+        "lines": 1503,
         "createTableText": 0,
         "alterTableText": 0,
         "addColumnText": 0
@@ -1489,6 +1489,30 @@
             "owner": "0013_rate_limit_bucket"
           }
         ]
+      },
+      {
+        "idx": 14,
+        "version": "7",
+        "when": 1789211300000,
+        "tag": "0014_page_content",
+        "breakpoints": true,
+        "hash": "e51dba368be3a5e0a30eeadb8fa67d965821ba38825f486751e8d7ca80ef4817",
+        "statements": [
+          {
+            "parent": "A",
+            "file": "drizzle/0014_page_content.sql",
+            "line": 1,
+            "sql": "-- 0014 · voce 90 tranche 2 / lettera 267: `page_content` entra in `schema.ts`\n-- e nel registro del migratore. Il DDL è verbatim dal bootstrap\n-- (admin-migrations.ts:593-604): in produzione la tabella esiste dal bootstrap\n-- stesso, quindi qui è un no-op; sul banco vuoto la crea. Append-only: ogni\n-- salvataggio dal pannello inserisce una riga nuova, così esiste sempre una\n-- versione precedente a cui tornare. `page_content_latest_idx` copre la lettura\n-- dell'ultima riga per pagina. admin-migrations.ts resta congelato (voce 194).\n-- Tutte idempotenti. Applicate dal migratore 194 col registro delle ricevute.\nCREATE TABLE IF NOT EXISTS \"page_content\" (\n  \"id\" text PRIMARY KEY,\n  \"page\" text NOT NULL,\n  \"content\" text NOT NULL,\n  \"authorId\" text,\n  \"createdAt\" timestamp NOT NULL DEFAULT now()\n)",
+            "owner": "0014_page_content"
+          },
+          {
+            "parent": "A",
+            "file": "drizzle/0014_page_content.sql",
+            "line": 17,
+            "sql": "CREATE INDEX IF NOT EXISTS \"page_content_latest_idx\"\nON \"page_content\" (\"page\", \"createdAt\")",
+            "owner": "0014_page_content"
+          }
+        ]
       }
     ],
     "statements": [
@@ -2779,6 +2803,20 @@
         "line": 1,
         "sql": "-- 0013 · voce 10 tranche 3 / lettera 258: la tabella del freno condiviso nasce\n-- dal migratore, non da un CREATE a runtime. `rate_limit_bucket` ha tre colonne\n-- (chiave, conteggio, finestra_inizio timestamptz) e la chiave primaria sulla\n-- chiave. Il DDL è verbatim da `rate-limit-store-pg.ts:56-60`: quel file lo\n-- emetteva a runtime alla prima chiamata quando il database non era governato;\n-- da questa migrazione in poi la tabella esiste per chi arriva su un banco\n-- fresco, e lo store smette di emettere DDL quando il database è governato\n-- (idempotente, effetto zero in produzione: la tabella c'è già o nasce qui).\n-- Tutte idempotenti. Applicate dal migratore 194 col registro delle ricevute.\nCREATE TABLE IF NOT EXISTS \"rate_limit_bucket\" (\n  \"chiave\" text PRIMARY KEY,\n  \"conteggio\" int NOT NULL,\n  \"finestra_inizio\" timestamptz NOT NULL\n)",
         "owner": "0013_rate_limit_bucket"
+      },
+      {
+        "parent": "A",
+        "file": "drizzle/0014_page_content.sql",
+        "line": 1,
+        "sql": "-- 0014 · voce 90 tranche 2 / lettera 267: `page_content` entra in `schema.ts`\n-- e nel registro del migratore. Il DDL è verbatim dal bootstrap\n-- (admin-migrations.ts:593-604): in produzione la tabella esiste dal bootstrap\n-- stesso, quindi qui è un no-op; sul banco vuoto la crea. Append-only: ogni\n-- salvataggio dal pannello inserisce una riga nuova, così esiste sempre una\n-- versione precedente a cui tornare. `page_content_latest_idx` copre la lettura\n-- dell'ultima riga per pagina. admin-migrations.ts resta congelato (voce 194).\n-- Tutte idempotenti. Applicate dal migratore 194 col registro delle ricevute.\nCREATE TABLE IF NOT EXISTS \"page_content\" (\n  \"id\" text PRIMARY KEY,\n  \"page\" text NOT NULL,\n  \"content\" text NOT NULL,\n  \"authorId\" text,\n  \"createdAt\" timestamp NOT NULL DEFAULT now()\n)",
+        "owner": "0014_page_content"
+      },
+      {
+        "parent": "A",
+        "file": "drizzle/0014_page_content.sql",
+        "line": 17,
+        "sql": "CREATE INDEX IF NOT EXISTS \"page_content_latest_idx\"\nON \"page_content\" (\"page\", \"createdAt\")",
+        "owner": "0014_page_content"
       },
       {
         "parent": "B",
@@ -5240,17 +5278,17 @@
       },
       {
         "schema": "public",
+        "name": "page_content",
+        "parent": "A"
+      },
+      {
+        "schema": "public",
         "name": "abuse_review",
         "parent": "B"
       },
       {
         "schema": "public",
         "name": "quest_notice",
-        "parent": "B"
-      },
-      {
-        "schema": "public",
-        "name": "page_content",
         "parent": "B"
       },
       {
@@ -9885,10 +9923,10 @@
         "default": null,
         "constraints": "text",
         "primary": false,
-        "parent": "B",
-        "file": "src/lib/server/admin-migrations.ts",
-        "line": 598,
-        "owner": "runAdminMigrations"
+        "parent": "A",
+        "file": "drizzle/0014_page_content.sql",
+        "line": 13,
+        "owner": "0014_page_content"
       },
       {
         "schema": "public",
@@ -9900,10 +9938,10 @@
         "default": null,
         "constraints": "text NOT NULL",
         "primary": false,
-        "parent": "B",
-        "file": "src/lib/server/admin-migrations.ts",
-        "line": 597,
-        "owner": "runAdminMigrations"
+        "parent": "A",
+        "file": "drizzle/0014_page_content.sql",
+        "line": 12,
+        "owner": "0014_page_content"
       },
       {
         "schema": "public",
@@ -9915,10 +9953,10 @@
         "default": "now()",
         "constraints": "timestamp NOT NULL DEFAULT now ( )",
         "primary": false,
-        "parent": "B",
-        "file": "src/lib/server/admin-migrations.ts",
-        "line": 599,
-        "owner": "runAdminMigrations"
+        "parent": "A",
+        "file": "drizzle/0014_page_content.sql",
+        "line": 14,
+        "owner": "0014_page_content"
       },
       {
         "schema": "public",
@@ -9930,10 +9968,10 @@
         "default": null,
         "constraints": "text PRIMARY KEY",
         "primary": true,
-        "parent": "B",
-        "file": "src/lib/server/admin-migrations.ts",
-        "line": 595,
-        "owner": "runAdminMigrations"
+        "parent": "A",
+        "file": "drizzle/0014_page_content.sql",
+        "line": 10,
+        "owner": "0014_page_content"
       },
       {
         "schema": "public",
@@ -9945,10 +9983,10 @@
         "default": null,
         "constraints": "text NOT NULL",
         "primary": false,
-        "parent": "B",
-        "file": "src/lib/server/admin-migrations.ts",
-        "line": 596,
-        "owner": "runAdminMigrations"
+        "parent": "A",
+        "file": "drizzle/0014_page_content.sql",
+        "line": 11,
+        "owner": "0014_page_content"
       },
       {
         "schema": "public",
@@ -25026,6 +25064,81 @@
         "file": "drizzle/0013_rate_limit_bucket.sql",
         "line": 13,
         "owner": "0013_rate_limit_bucket"
+      },
+      {
+        "schema": "public",
+        "table": "page_content",
+        "name": "id",
+        "type": "text",
+        "declaredType": "text",
+        "nullable": false,
+        "default": null,
+        "constraints": "text PRIMARY KEY",
+        "primary": true,
+        "parent": "A",
+        "file": "drizzle/0014_page_content.sql",
+        "line": 10,
+        "owner": "0014_page_content"
+      },
+      {
+        "schema": "public",
+        "table": "page_content",
+        "name": "page",
+        "type": "text",
+        "declaredType": "text",
+        "nullable": false,
+        "default": null,
+        "constraints": "text NOT NULL",
+        "primary": false,
+        "parent": "A",
+        "file": "drizzle/0014_page_content.sql",
+        "line": 11,
+        "owner": "0014_page_content"
+      },
+      {
+        "schema": "public",
+        "table": "page_content",
+        "name": "content",
+        "type": "text",
+        "declaredType": "text",
+        "nullable": false,
+        "default": null,
+        "constraints": "text NOT NULL",
+        "primary": false,
+        "parent": "A",
+        "file": "drizzle/0014_page_content.sql",
+        "line": 12,
+        "owner": "0014_page_content"
+      },
+      {
+        "schema": "public",
+        "table": "page_content",
+        "name": "authorId",
+        "type": "text",
+        "declaredType": "text",
+        "nullable": true,
+        "default": null,
+        "constraints": "text",
+        "primary": false,
+        "parent": "A",
+        "file": "drizzle/0014_page_content.sql",
+        "line": 13,
+        "owner": "0014_page_content"
+      },
+      {
+        "schema": "public",
+        "table": "page_content",
+        "name": "createdAt",
+        "type": "timestamp without time zone",
+        "declaredType": "timestamp",
+        "nullable": false,
+        "default": "now()",
+        "constraints": "timestamp NOT NULL DEFAULT now ( )",
+        "primary": false,
+        "parent": "A",
+        "file": "drizzle/0014_page_content.sql",
+        "line": 14,
+        "owner": "0014_page_content"
       },
       {
         "schema": "public",
@@ -46764,18 +46877,48 @@
             "default": null,
             "constraints": "text",
             "primary": false,
+            "parent": "A",
+            "file": "drizzle/0014_page_content.sql",
+            "line": 13,
+            "owner": "0014_page_content"
+          },
+          {
+            "schema": "public",
+            "table": "page_content",
+            "name": "authorId",
+            "type": "text",
+            "declaredType": "text",
+            "nullable": true,
+            "default": null,
+            "constraints": "text",
+            "primary": false,
             "parent": "B",
             "file": "src/lib/server/admin-migrations.ts",
             "line": 598,
             "owner": "runAdminMigrations"
           }
         ],
-        "multiple": false,
+        "multiple": true,
         "conflict": false
       },
       {
         "column": "public.page_content.content",
         "parents": [
+          {
+            "schema": "public",
+            "table": "page_content",
+            "name": "content",
+            "type": "text",
+            "declaredType": "text",
+            "nullable": false,
+            "default": null,
+            "constraints": "text NOT NULL",
+            "primary": false,
+            "parent": "A",
+            "file": "drizzle/0014_page_content.sql",
+            "line": 12,
+            "owner": "0014_page_content"
+          },
           {
             "schema": "public",
             "table": "page_content",
@@ -46792,12 +46935,27 @@
             "owner": "runAdminMigrations"
           }
         ],
-        "multiple": false,
+        "multiple": true,
         "conflict": false
       },
       {
         "column": "public.page_content.createdAt",
         "parents": [
+          {
+            "schema": "public",
+            "table": "page_content",
+            "name": "createdAt",
+            "type": "timestamp without time zone",
+            "declaredType": "timestamp",
+            "nullable": false,
+            "default": "now()",
+            "constraints": "timestamp NOT NULL DEFAULT now ( )",
+            "primary": false,
+            "parent": "A",
+            "file": "drizzle/0014_page_content.sql",
+            "line": 14,
+            "owner": "0014_page_content"
+          },
           {
             "schema": "public",
             "table": "page_content",
@@ -46814,12 +46972,27 @@
             "owner": "runAdminMigrations"
           }
         ],
-        "multiple": false,
+        "multiple": true,
         "conflict": false
       },
       {
         "column": "public.page_content.id",
         "parents": [
+          {
+            "schema": "public",
+            "table": "page_content",
+            "name": "id",
+            "type": "text",
+            "declaredType": "text",
+            "nullable": false,
+            "default": null,
+            "constraints": "text PRIMARY KEY",
+            "primary": true,
+            "parent": "A",
+            "file": "drizzle/0014_page_content.sql",
+            "line": 10,
+            "owner": "0014_page_content"
+          },
           {
             "schema": "public",
             "table": "page_content",
@@ -46836,12 +47009,27 @@
             "owner": "runAdminMigrations"
           }
         ],
-        "multiple": false,
+        "multiple": true,
         "conflict": false
       },
       {
         "column": "public.page_content.page",
         "parents": [
+          {
+            "schema": "public",
+            "table": "page_content",
+            "name": "page",
+            "type": "text",
+            "declaredType": "text",
+            "nullable": false,
+            "default": null,
+            "constraints": "text NOT NULL",
+            "primary": false,
+            "parent": "A",
+            "file": "drizzle/0014_page_content.sql",
+            "line": 11,
+            "owner": "0014_page_content"
+          },
           {
             "schema": "public",
             "table": "page_content",
@@ -46858,7 +47046,7 @@
             "owner": "runAdminMigrations"
           }
         ],
-        "multiple": false,
+        "multiple": true,
         "conflict": false
       },
       {
@@ -68522,7 +68710,7 @@
           "primary": false,
           "parent": "A-schema",
           "file": "src/db/schema.ts",
-          "line": 1430,
+          "line": 1445,
           "owner": "schema.ts"
         }
       ],
@@ -68574,7 +68762,7 @@
           "primary": true,
           "parent": "A-schema",
           "file": "src/db/schema.ts",
-          "line": 1427,
+          "line": 1442,
           "owner": "schema.ts"
         }
       ],
@@ -68626,7 +68814,7 @@
           "primary": false,
           "parent": "A-schema",
           "file": "src/db/schema.ts",
-          "line": 1429,
+          "line": 1444,
           "owner": "schema.ts"
         }
       ],
@@ -68678,7 +68866,7 @@
           "primary": true,
           "parent": "A-schema",
           "file": "src/db/schema.ts",
-          "line": 1428,
+          "line": 1443,
           "owner": "schema.ts"
         }
       ],
@@ -68730,7 +68918,7 @@
           "primary": true,
           "parent": "A-schema",
           "file": "src/db/schema.ts",
-          "line": 1426,
+          "line": 1441,
           "owner": "schema.ts"
         }
       ],
@@ -69705,7 +69893,7 @@
           "primary": false,
           "parent": "A-schema",
           "file": "src/db/schema.ts",
-          "line": 1465,
+          "line": 1480,
           "owner": "schema.ts"
         }
       ],
@@ -69772,7 +69960,7 @@
           "primary": false,
           "parent": "A-schema",
           "file": "src/db/schema.ts",
-          "line": 1459,
+          "line": 1474,
           "owner": "schema.ts"
         }
       ],
@@ -69839,7 +70027,7 @@
           "primary": true,
           "parent": "A-schema",
           "file": "src/db/schema.ts",
-          "line": 1447,
+          "line": 1462,
           "owner": "schema.ts"
         }
       ],
@@ -69906,7 +70094,7 @@
           "primary": false,
           "parent": "A-schema",
           "file": "src/db/schema.ts",
-          "line": 1457,
+          "line": 1472,
           "owner": "schema.ts"
         }
       ],
@@ -69973,7 +70161,7 @@
           "primary": false,
           "parent": "A-schema",
           "file": "src/db/schema.ts",
-          "line": 1462,
+          "line": 1477,
           "owner": "schema.ts"
         }
       ],
@@ -70040,7 +70228,7 @@
           "primary": false,
           "parent": "A-schema",
           "file": "src/db/schema.ts",
-          "line": 1455,
+          "line": 1470,
           "owner": "schema.ts"
         }
       ],
@@ -70107,7 +70295,7 @@
           "primary": false,
           "parent": "A-schema",
           "file": "src/db/schema.ts",
-          "line": 1464,
+          "line": 1479,
           "owner": "schema.ts"
         }
       ],
@@ -70174,7 +70362,7 @@
           "primary": false,
           "parent": "A-schema",
           "file": "src/db/schema.ts",
-          "line": 1466,
+          "line": 1481,
           "owner": "schema.ts"
         }
       ],
@@ -70241,7 +70429,7 @@
           "primary": false,
           "parent": "A-schema",
           "file": "src/db/schema.ts",
-          "line": 1453,
+          "line": 1468,
           "owner": "schema.ts"
         }
       ],
@@ -70308,7 +70496,7 @@
           "primary": false,
           "parent": "A-schema",
           "file": "src/db/schema.ts",
-          "line": 1454,
+          "line": 1469,
           "owner": "schema.ts"
         }
       ],
@@ -70375,7 +70563,7 @@
           "primary": false,
           "parent": "A-schema",
           "file": "src/db/schema.ts",
-          "line": 1460,
+          "line": 1475,
           "owner": "schema.ts"
         }
       ],
@@ -72057,7 +72245,7 @@
           "primary": true,
           "parent": "A-schema",
           "file": "src/db/schema.ts",
-          "line": 1478,
+          "line": 1493,
           "owner": "schema.ts"
         }
       ],
@@ -72124,7 +72312,7 @@
           "primary": false,
           "parent": "A-schema",
           "file": "src/db/schema.ts",
-          "line": 1483,
+          "line": 1498,
           "owner": "schema.ts"
         }
       ],
@@ -72191,7 +72379,7 @@
           "primary": false,
           "parent": "A-schema",
           "file": "src/db/schema.ts",
-          "line": 1482,
+          "line": 1497,
           "owner": "schema.ts"
         }
       ],
@@ -72243,7 +72431,7 @@
           "primary": false,
           "parent": "A-schema",
           "file": "src/db/schema.ts",
-          "line": 1485,
+          "line": 1500,
           "owner": "schema.ts"
         }
       ],
@@ -72310,7 +72498,7 @@
           "primary": false,
           "parent": "A-schema",
           "file": "src/db/schema.ts",
-          "line": 1480,
+          "line": 1495,
           "owner": "schema.ts"
         }
       ],
@@ -72362,7 +72550,7 @@
           "primary": false,
           "parent": "A-schema",
           "file": "src/db/schema.ts",
-          "line": 1484,
+          "line": 1499,
           "owner": "schema.ts"
         }
       ],
@@ -72429,7 +72617,7 @@
           "primary": false,
           "parent": "A-schema",
           "file": "src/db/schema.ts",
-          "line": 1479,
+          "line": 1494,
           "owner": "schema.ts"
         }
       ],
@@ -72496,7 +72684,7 @@
           "primary": false,
           "parent": "A-schema",
           "file": "src/db/schema.ts",
-          "line": 1481,
+          "line": 1496,
           "owner": "schema.ts"
         }
       ],
@@ -75701,13 +75889,43 @@
           "default": null,
           "constraints": "text",
           "primary": false,
+          "parent": "A",
+          "file": "drizzle/0014_page_content.sql",
+          "line": 13,
+          "owner": "0014_page_content"
+        },
+        {
+          "schema": "public",
+          "table": "page_content",
+          "name": "authorId",
+          "type": "text",
+          "declaredType": "text",
+          "nullable": true,
+          "default": null,
+          "constraints": "text",
+          "primary": false,
           "parent": "B",
           "file": "src/lib/server/admin-migrations.ts",
           "line": 598,
           "owner": "runAdminMigrations"
+        },
+        {
+          "schema": "public",
+          "table": "page_content",
+          "name": "authorId",
+          "type": "text",
+          "declaredType": "text",
+          "nullable": true,
+          "default": null,
+          "constraints": "text",
+          "primary": false,
+          "parent": "A-schema",
+          "file": "src/db/schema.ts",
+          "line": 1411,
+          "owner": "schema.ts"
         }
       ],
-      "multiple": false,
+      "multiple": true,
       "conflict": false
     },
     {
@@ -75723,13 +75941,43 @@
           "default": null,
           "constraints": "text NOT NULL",
           "primary": false,
+          "parent": "A",
+          "file": "drizzle/0014_page_content.sql",
+          "line": 12,
+          "owner": "0014_page_content"
+        },
+        {
+          "schema": "public",
+          "table": "page_content",
+          "name": "content",
+          "type": "text",
+          "declaredType": "text",
+          "nullable": false,
+          "default": null,
+          "constraints": "text NOT NULL",
+          "primary": false,
           "parent": "B",
           "file": "src/lib/server/admin-migrations.ts",
           "line": 597,
           "owner": "runAdminMigrations"
+        },
+        {
+          "schema": "public",
+          "table": "page_content",
+          "name": "content",
+          "type": "text",
+          "declaredType": "text",
+          "nullable": false,
+          "default": null,
+          "constraints": "text NOT NULL",
+          "primary": false,
+          "parent": "A-schema",
+          "file": "src/db/schema.ts",
+          "line": 1410,
+          "owner": "schema.ts"
         }
       ],
-      "multiple": false,
+      "multiple": true,
       "conflict": false
     },
     {
@@ -75745,13 +75993,43 @@
           "default": "now()",
           "constraints": "timestamp NOT NULL DEFAULT now ( )",
           "primary": false,
+          "parent": "A",
+          "file": "drizzle/0014_page_content.sql",
+          "line": 14,
+          "owner": "0014_page_content"
+        },
+        {
+          "schema": "public",
+          "table": "page_content",
+          "name": "createdAt",
+          "type": "timestamp without time zone",
+          "declaredType": "timestamp",
+          "nullable": false,
+          "default": "now()",
+          "constraints": "timestamp NOT NULL DEFAULT now ( )",
+          "primary": false,
           "parent": "B",
           "file": "src/lib/server/admin-migrations.ts",
           "line": 599,
           "owner": "runAdminMigrations"
+        },
+        {
+          "schema": "public",
+          "table": "page_content",
+          "name": "createdAt",
+          "type": "timestamp without time zone",
+          "declaredType": "timestamp",
+          "nullable": false,
+          "default": "now()",
+          "constraints": "timestamp DEFAULT now ( ) NOT NULL",
+          "primary": false,
+          "parent": "A-schema",
+          "file": "src/db/schema.ts",
+          "line": 1412,
+          "owner": "schema.ts"
         }
       ],
-      "multiple": false,
+      "multiple": true,
       "conflict": false
     },
     {
@@ -75767,13 +76045,43 @@
           "default": null,
           "constraints": "text PRIMARY KEY",
           "primary": true,
+          "parent": "A",
+          "file": "drizzle/0014_page_content.sql",
+          "line": 10,
+          "owner": "0014_page_content"
+        },
+        {
+          "schema": "public",
+          "table": "page_content",
+          "name": "id",
+          "type": "text",
+          "declaredType": "text",
+          "nullable": false,
+          "default": null,
+          "constraints": "text PRIMARY KEY",
+          "primary": true,
           "parent": "B",
           "file": "src/lib/server/admin-migrations.ts",
           "line": 595,
           "owner": "runAdminMigrations"
+        },
+        {
+          "schema": "public",
+          "table": "page_content",
+          "name": "id",
+          "type": "text",
+          "declaredType": "text",
+          "nullable": false,
+          "default": null,
+          "constraints": "text PRIMARY KEY NOT NULL",
+          "primary": true,
+          "parent": "A-schema",
+          "file": "src/db/schema.ts",
+          "line": 1408,
+          "owner": "schema.ts"
         }
       ],
-      "multiple": false,
+      "multiple": true,
       "conflict": false
     },
     {
@@ -75789,13 +76097,43 @@
           "default": null,
           "constraints": "text NOT NULL",
           "primary": false,
+          "parent": "A",
+          "file": "drizzle/0014_page_content.sql",
+          "line": 11,
+          "owner": "0014_page_content"
+        },
+        {
+          "schema": "public",
+          "table": "page_content",
+          "name": "page",
+          "type": "text",
+          "declaredType": "text",
+          "nullable": false,
+          "default": null,
+          "constraints": "text NOT NULL",
+          "primary": false,
           "parent": "B",
           "file": "src/lib/server/admin-migrations.ts",
           "line": 596,
           "owner": "runAdminMigrations"
+        },
+        {
+          "schema": "public",
+          "table": "page_content",
+          "name": "page",
+          "type": "text",
+          "declaredType": "text",
+          "nullable": false,
+          "default": null,
+          "constraints": "text NOT NULL",
+          "primary": false,
+          "parent": "A-schema",
+          "file": "src/db/schema.ts",
+          "line": 1409,
+          "owner": "schema.ts"
         }
       ],
-      "multiple": false,
+      "multiple": true,
       "conflict": false
     },
     {
@@ -89101,7 +89439,7 @@
           "primary": false,
           "parent": "A-schema",
           "file": "src/db/schema.ts",
-          "line": 1412,
+          "line": 1427,
           "owner": "schema.ts"
         }
       ],
@@ -89153,7 +89491,7 @@
           "primary": false,
           "parent": "A-schema",
           "file": "src/db/schema.ts",
-          "line": 1414,
+          "line": 1429,
           "owner": "schema.ts"
         }
       ],
@@ -89205,7 +89543,7 @@
           "primary": true,
           "parent": "A-schema",
           "file": "src/db/schema.ts",
-          "line": 1403,
+          "line": 1418,
           "owner": "schema.ts"
         }
       ],
@@ -89257,7 +89595,7 @@
           "primary": false,
           "parent": "A-schema",
           "file": "src/db/schema.ts",
-          "line": 1411,
+          "line": 1426,
           "owner": "schema.ts"
         }
       ],
@@ -89309,7 +89647,7 @@
           "primary": false,
           "parent": "A-schema",
           "file": "src/db/schema.ts",
-          "line": 1413,
+          "line": 1428,
           "owner": "schema.ts"
         }
       ],
@@ -89361,7 +89699,7 @@
           "primary": false,
           "parent": "A-schema",
           "file": "src/db/schema.ts",
-          "line": 1408,
+          "line": 1423,
           "owner": "schema.ts"
         }
       ],
@@ -89413,7 +89751,7 @@
           "primary": false,
           "parent": "A-schema",
           "file": "src/db/schema.ts",
-          "line": 1410,
+          "line": 1425,
           "owner": "schema.ts"
         }
       ],
@@ -89465,7 +89803,7 @@
           "primary": false,
           "parent": "A-schema",
           "file": "src/db/schema.ts",
-          "line": 1406,
+          "line": 1421,
           "owner": "schema.ts"
         }
       ],
@@ -98916,33 +99254,33 @@
     },
     {
       "column": "public.page_content.authorId",
-      "snapshot": false,
-      "schema": false,
-      "action": "invisibile: nessuna istruzione"
+      "snapshot": true,
+      "schema": true,
+      "action": "gia nello snapshot: vedi SQL generato"
     },
     {
       "column": "public.page_content.content",
-      "snapshot": false,
-      "schema": false,
-      "action": "invisibile: nessuna istruzione"
+      "snapshot": true,
+      "schema": true,
+      "action": "gia nello snapshot: vedi SQL generato"
     },
     {
       "column": "public.page_content.createdAt",
-      "snapshot": false,
-      "schema": false,
-      "action": "invisibile: nessuna istruzione"
+      "snapshot": true,
+      "schema": true,
+      "action": "gia nello snapshot: vedi SQL generato"
     },
     {
       "column": "public.page_content.id",
-      "snapshot": false,
-      "schema": false,
-      "action": "invisibile: nessuna istruzione"
+      "snapshot": true,
+      "schema": true,
+      "action": "gia nello snapshot: vedi SQL generato"
     },
     {
       "column": "public.page_content.page",
-      "snapshot": false,
-      "schema": false,
-      "action": "invisibile: nessuna istruzione"
+      "snapshot": true,
+      "schema": true,
+      "action": "gia nello snapshot: vedi SQL generato"
     },
     {
       "column": "public.piano_assegnato.assegnatoDa",
@@ -103846,6 +104184,28 @@
         ]
       },
       {
+        "parent": "A",
+        "sql": "-- 0014 · voce 90 tranche 2 / lettera 267: `page_content` entra in `schema.ts`\n-- e nel registro del migratore. Il DDL è verbatim dal bootstrap\n-- (admin-migrations.ts:593-604): in produzione la tabella esiste dal bootstrap\n-- stesso, quindi qui è un no-op; sul banco vuoto la crea. Append-only: ogni\n-- salvataggio dal pannello inserisce una riga nuova, così esiste sempre una\n-- versione precedente a cui tornare. `page_content_latest_idx` copre la lettura\n-- dell'ultima riga per pagina. admin-migrations.ts resta congelato (voce 194).\n-- Tutte idempotenti. Applicate dal migratore 194 col registro delle ricevute.\nCREATE TABLE IF NOT EXISTS \"page_content\" (\n  \"id\" text PRIMARY KEY,\n  \"page\" text NOT NULL,\n  \"content\" text NOT NULL,\n  \"authorId\" text,\n  \"createdAt\" timestamp NOT NULL DEFAULT now()\n)",
+        "ddl": true,
+        "source": [
+          {
+            "file": "drizzle/0014_page_content.sql",
+            "line": 1
+          }
+        ]
+      },
+      {
+        "parent": "A",
+        "sql": "CREATE INDEX IF NOT EXISTS \"page_content_latest_idx\"\nON \"page_content\" (\"page\", \"createdAt\")",
+        "ddl": true,
+        "source": [
+          {
+            "file": "drizzle/0014_page_content.sql",
+            "line": 17
+          }
+        ]
+      },
+      {
         "parent": "B",
         "sql": "\n    CREATE TABLE IF NOT EXISTS \"feedback\" (\n      \"id\" text PRIMARY KEY,\n      \"userId\" text,\n      \"email\" text,\n      \"message\" text NOT NULL,\n      \"page\" text,\n      \"createdAt\" timestamp NOT NULL DEFAULT now()\n    )\n  ",
         "ddl": true,
@@ -108297,6 +108657,11 @@
             },
             {
               "schema": "public",
+              "name": "page_content",
+              "kind": "BASE TABLE"
+            },
+            {
+              "schema": "public",
               "name": "piano_assegnato",
               "kind": "BASE TABLE"
             },
@@ -111444,6 +111809,91 @@
               "schema": "public",
               "table": "oauth_token",
               "name": "userId",
+              "type": "text",
+              "udt": "text",
+              "nullable": false,
+              "default": null,
+              "length": null,
+              "precision": null,
+              "scale": null,
+              "datetimePrecision": null,
+              "identity": "NO",
+              "generated": "NEVER",
+              "expression": null,
+              "collation": null
+            },
+            {
+              "schema": "public",
+              "table": "page_content",
+              "name": "authorId",
+              "type": "text",
+              "udt": "text",
+              "nullable": true,
+              "default": null,
+              "length": null,
+              "precision": null,
+              "scale": null,
+              "datetimePrecision": null,
+              "identity": "NO",
+              "generated": "NEVER",
+              "expression": null,
+              "collation": null
+            },
+            {
+              "schema": "public",
+              "table": "page_content",
+              "name": "content",
+              "type": "text",
+              "udt": "text",
+              "nullable": false,
+              "default": null,
+              "length": null,
+              "precision": null,
+              "scale": null,
+              "datetimePrecision": null,
+              "identity": "NO",
+              "generated": "NEVER",
+              "expression": null,
+              "collation": null
+            },
+            {
+              "schema": "public",
+              "table": "page_content",
+              "name": "createdAt",
+              "type": "timestamp without time zone",
+              "udt": "timestamp",
+              "nullable": false,
+              "default": "now()",
+              "length": null,
+              "precision": null,
+              "scale": null,
+              "datetimePrecision": 6,
+              "identity": "NO",
+              "generated": "NEVER",
+              "expression": null,
+              "collation": null
+            },
+            {
+              "schema": "public",
+              "table": "page_content",
+              "name": "id",
+              "type": "text",
+              "udt": "text",
+              "nullable": false,
+              "default": null,
+              "length": null,
+              "precision": null,
+              "scale": null,
+              "datetimePrecision": null,
+              "identity": "NO",
+              "generated": "NEVER",
+              "expression": null,
+              "collation": null
+            },
+            {
+              "schema": "public",
+              "table": "page_content",
+              "name": "page",
               "type": "text",
               "udt": "text",
               "nullable": false,
@@ -118545,6 +118995,56 @@
             },
             {
               "schema": "public",
+              "table": "page_content",
+              "name": "page_content_content_not_null",
+              "kind": "n",
+              "definition": "NOT NULL content",
+              "validated": true,
+              "deferrable": false,
+              "deferred": false
+            },
+            {
+              "schema": "public",
+              "table": "page_content",
+              "name": "page_content_createdAt_not_null",
+              "kind": "n",
+              "definition": "NOT NULL \"createdAt\"",
+              "validated": true,
+              "deferrable": false,
+              "deferred": false
+            },
+            {
+              "schema": "public",
+              "table": "page_content",
+              "name": "page_content_id_not_null",
+              "kind": "n",
+              "definition": "NOT NULL id",
+              "validated": true,
+              "deferrable": false,
+              "deferred": false
+            },
+            {
+              "schema": "public",
+              "table": "page_content",
+              "name": "page_content_page_not_null",
+              "kind": "n",
+              "definition": "NOT NULL page",
+              "validated": true,
+              "deferrable": false,
+              "deferred": false
+            },
+            {
+              "schema": "public",
+              "table": "page_content",
+              "name": "page_content_pkey",
+              "kind": "p",
+              "definition": "PRIMARY KEY (id)",
+              "validated": true,
+              "deferrable": false,
+              "deferred": false
+            },
+            {
+              "schema": "public",
               "table": "piano_assegnato",
               "name": "piano_assegnato_createdAt_not_null",
               "kind": "n",
@@ -122274,6 +122774,22 @@
               "table": "oauth_token",
               "name": "oauth_token_pkey",
               "definition": "CREATE UNIQUE INDEX oauth_token_pkey ON public.oauth_token USING btree (id)",
+              "valid": true,
+              "ready": true
+            },
+            {
+              "schema": "public",
+              "table": "page_content",
+              "name": "page_content_latest_idx",
+              "definition": "CREATE INDEX page_content_latest_idx ON public.page_content USING btree (page, \"createdAt\")",
+              "valid": true,
+              "ready": true
+            },
+            {
+              "schema": "public",
+              "table": "page_content",
+              "name": "page_content_pkey",
+              "definition": "CREATE UNIQUE INDEX page_content_pkey ON public.page_content USING btree (id)",
               "valid": true,
               "ready": true
             },
@@ -194464,6 +194980,72 @@
             "checkConstraints": {},
             "isRLSEnabled": false
           },
+          "public.page_content": {
+            "name": "page_content",
+            "schema": "",
+            "columns": {
+              "id": {
+                "name": "id",
+                "type": "text",
+                "primaryKey": true,
+                "notNull": true
+              },
+              "page": {
+                "name": "page",
+                "type": "text",
+                "primaryKey": false,
+                "notNull": true
+              },
+              "content": {
+                "name": "content",
+                "type": "text",
+                "primaryKey": false,
+                "notNull": true
+              },
+              "authorId": {
+                "name": "authorId",
+                "type": "text",
+                "primaryKey": false,
+                "notNull": false
+              },
+              "createdAt": {
+                "name": "createdAt",
+                "type": "timestamp",
+                "primaryKey": false,
+                "notNull": true,
+                "default": "now()"
+              }
+            },
+            "indexes": {
+              "page_content_latest_idx": {
+                "name": "page_content_latest_idx",
+                "columns": [
+                  {
+                    "expression": "page",
+                    "isExpression": false,
+                    "asc": true,
+                    "nulls": "last"
+                  },
+                  {
+                    "expression": "createdAt",
+                    "isExpression": false,
+                    "asc": true,
+                    "nulls": "last"
+                  }
+                ],
+                "isUnique": false,
+                "concurrently": false,
+                "method": "btree",
+                "with": {}
+              }
+            },
+            "foreignKeys": {},
+            "compositePrimaryKeys": {},
+            "uniqueConstraints": {},
+            "policies": {},
+            "checkConstraints": {},
+            "isRLSEnabled": false
+          },
           "public.piano_assegnato": {
             "name": "piano_assegnato",
             "schema": "",
@@ -198415,7 +198997,7 @@
           "tables": {},
           "columns": {}
         },
-        "id": "9ed34c3a-353f-41f0-9b41-502a0c5d7d4b",
+        "id": "e17112a8-54fe-43ad-9272-46123dfad815",
         "prevId": "00000000-0000-0000-0000-000000000000"
       },
       "previous": {
@@ -200345,6 +200927,72 @@
             "checkConstraints": {},
             "isRLSEnabled": false
           },
+          "public.page_content": {
+            "name": "page_content",
+            "schema": "",
+            "columns": {
+              "id": {
+                "name": "id",
+                "type": "text",
+                "primaryKey": true,
+                "notNull": true
+              },
+              "page": {
+                "name": "page",
+                "type": "text",
+                "primaryKey": false,
+                "notNull": true
+              },
+              "content": {
+                "name": "content",
+                "type": "text",
+                "primaryKey": false,
+                "notNull": true
+              },
+              "authorId": {
+                "name": "authorId",
+                "type": "text",
+                "primaryKey": false,
+                "notNull": false
+              },
+              "createdAt": {
+                "name": "createdAt",
+                "type": "timestamp",
+                "primaryKey": false,
+                "notNull": true,
+                "default": "now()"
+              }
+            },
+            "indexes": {
+              "page_content_latest_idx": {
+                "name": "page_content_latest_idx",
+                "columns": [
+                  {
+                    "expression": "page",
+                    "isExpression": false,
+                    "asc": true,
+                    "nulls": "last"
+                  },
+                  {
+                    "expression": "createdAt",
+                    "isExpression": false,
+                    "asc": true,
+                    "nulls": "last"
+                  }
+                ],
+                "isUnique": false,
+                "concurrently": false,
+                "method": "btree",
+                "with": {}
+              }
+            },
+            "foreignKeys": {},
+            "compositePrimaryKeys": {},
+            "uniqueConstraints": {},
+            "policies": {},
+            "checkConstraints": {},
+            "isRLSEnabled": false
+          },
           "public.piano_assegnato": {
             "name": "piano_assegnato",
             "schema": "",
@@ -204296,8 +204944,8 @@
           "tables": {},
           "columns": {}
         },
-        "id": "3989c9b3-dd3a-4547-b715-11f6f04885f3",
-        "prevId": "2e793dce-ee39-47d7-a10c-aafc6ed88eb0"
+        "id": "6c862364-789f-4ecb-8862-6d0d3b1f81fa",
+        "prevId": "3989c9b3-dd3a-4547-b715-11f6f04885f3"
       },
       "sql": [],
       "declarations": [
@@ -205198,7 +205846,7 @@
           "primary": true,
           "parent": "A-schema",
           "file": "src/db/schema.ts",
-          "line": 1426,
+          "line": 1441,
           "owner": "schema.ts"
         },
         {
@@ -205213,7 +205861,7 @@
           "primary": true,
           "parent": "A-schema",
           "file": "src/db/schema.ts",
-          "line": 1427,
+          "line": 1442,
           "owner": "schema.ts"
         },
         {
@@ -205228,7 +205876,7 @@
           "primary": true,
           "parent": "A-schema",
           "file": "src/db/schema.ts",
-          "line": 1428,
+          "line": 1443,
           "owner": "schema.ts"
         },
         {
@@ -205243,7 +205891,7 @@
           "primary": false,
           "parent": "A-schema",
           "file": "src/db/schema.ts",
-          "line": 1429,
+          "line": 1444,
           "owner": "schema.ts"
         },
         {
@@ -205258,7 +205906,7 @@
           "primary": false,
           "parent": "A-schema",
           "file": "src/db/schema.ts",
-          "line": 1430,
+          "line": 1445,
           "owner": "schema.ts"
         },
         {
@@ -205408,7 +206056,7 @@
           "primary": true,
           "parent": "A-schema",
           "file": "src/db/schema.ts",
-          "line": 1447,
+          "line": 1462,
           "owner": "schema.ts"
         },
         {
@@ -205423,7 +206071,7 @@
           "primary": false,
           "parent": "A-schema",
           "file": "src/db/schema.ts",
-          "line": 1453,
+          "line": 1468,
           "owner": "schema.ts"
         },
         {
@@ -205438,7 +206086,7 @@
           "primary": false,
           "parent": "A-schema",
           "file": "src/db/schema.ts",
-          "line": 1454,
+          "line": 1469,
           "owner": "schema.ts"
         },
         {
@@ -205453,7 +206101,7 @@
           "primary": false,
           "parent": "A-schema",
           "file": "src/db/schema.ts",
-          "line": 1455,
+          "line": 1470,
           "owner": "schema.ts"
         },
         {
@@ -205468,7 +206116,7 @@
           "primary": false,
           "parent": "A-schema",
           "file": "src/db/schema.ts",
-          "line": 1457,
+          "line": 1472,
           "owner": "schema.ts"
         },
         {
@@ -205483,7 +206131,7 @@
           "primary": false,
           "parent": "A-schema",
           "file": "src/db/schema.ts",
-          "line": 1459,
+          "line": 1474,
           "owner": "schema.ts"
         },
         {
@@ -205498,7 +206146,7 @@
           "primary": false,
           "parent": "A-schema",
           "file": "src/db/schema.ts",
-          "line": 1460,
+          "line": 1475,
           "owner": "schema.ts"
         },
         {
@@ -205513,7 +206161,7 @@
           "primary": false,
           "parent": "A-schema",
           "file": "src/db/schema.ts",
-          "line": 1462,
+          "line": 1477,
           "owner": "schema.ts"
         },
         {
@@ -205528,7 +206176,7 @@
           "primary": false,
           "parent": "A-schema",
           "file": "src/db/schema.ts",
-          "line": 1464,
+          "line": 1479,
           "owner": "schema.ts"
         },
         {
@@ -205543,7 +206191,7 @@
           "primary": false,
           "parent": "A-schema",
           "file": "src/db/schema.ts",
-          "line": 1465,
+          "line": 1480,
           "owner": "schema.ts"
         },
         {
@@ -205558,7 +206206,7 @@
           "primary": false,
           "parent": "A-schema",
           "file": "src/db/schema.ts",
-          "line": 1466,
+          "line": 1481,
           "owner": "schema.ts"
         },
         {
@@ -205873,7 +206521,7 @@
           "primary": true,
           "parent": "A-schema",
           "file": "src/db/schema.ts",
-          "line": 1478,
+          "line": 1493,
           "owner": "schema.ts"
         },
         {
@@ -205888,7 +206536,7 @@
           "primary": false,
           "parent": "A-schema",
           "file": "src/db/schema.ts",
-          "line": 1479,
+          "line": 1494,
           "owner": "schema.ts"
         },
         {
@@ -205903,7 +206551,7 @@
           "primary": false,
           "parent": "A-schema",
           "file": "src/db/schema.ts",
-          "line": 1480,
+          "line": 1495,
           "owner": "schema.ts"
         },
         {
@@ -205918,7 +206566,7 @@
           "primary": false,
           "parent": "A-schema",
           "file": "src/db/schema.ts",
-          "line": 1481,
+          "line": 1496,
           "owner": "schema.ts"
         },
         {
@@ -205933,7 +206581,7 @@
           "primary": false,
           "parent": "A-schema",
           "file": "src/db/schema.ts",
-          "line": 1482,
+          "line": 1497,
           "owner": "schema.ts"
         },
         {
@@ -205948,7 +206596,7 @@
           "primary": false,
           "parent": "A-schema",
           "file": "src/db/schema.ts",
-          "line": 1483,
+          "line": 1498,
           "owner": "schema.ts"
         },
         {
@@ -205963,7 +206611,7 @@
           "primary": false,
           "parent": "A-schema",
           "file": "src/db/schema.ts",
-          "line": 1484,
+          "line": 1499,
           "owner": "schema.ts"
         },
         {
@@ -205978,7 +206626,7 @@
           "primary": false,
           "parent": "A-schema",
           "file": "src/db/schema.ts",
-          "line": 1485,
+          "line": 1500,
           "owner": "schema.ts"
         },
         {
@@ -206804,6 +207452,81 @@
           "parent": "A-schema",
           "file": "src/db/schema.ts",
           "line": 809,
+          "owner": "schema.ts"
+        },
+        {
+          "schema": "public",
+          "table": "page_content",
+          "name": "id",
+          "type": "text",
+          "declaredType": "text",
+          "nullable": false,
+          "default": null,
+          "constraints": "text PRIMARY KEY NOT NULL",
+          "primary": true,
+          "parent": "A-schema",
+          "file": "src/db/schema.ts",
+          "line": 1408,
+          "owner": "schema.ts"
+        },
+        {
+          "schema": "public",
+          "table": "page_content",
+          "name": "page",
+          "type": "text",
+          "declaredType": "text",
+          "nullable": false,
+          "default": null,
+          "constraints": "text NOT NULL",
+          "primary": false,
+          "parent": "A-schema",
+          "file": "src/db/schema.ts",
+          "line": 1409,
+          "owner": "schema.ts"
+        },
+        {
+          "schema": "public",
+          "table": "page_content",
+          "name": "content",
+          "type": "text",
+          "declaredType": "text",
+          "nullable": false,
+          "default": null,
+          "constraints": "text NOT NULL",
+          "primary": false,
+          "parent": "A-schema",
+          "file": "src/db/schema.ts",
+          "line": 1410,
+          "owner": "schema.ts"
+        },
+        {
+          "schema": "public",
+          "table": "page_content",
+          "name": "authorId",
+          "type": "text",
+          "declaredType": "text",
+          "nullable": true,
+          "default": null,
+          "constraints": "text",
+          "primary": false,
+          "parent": "A-schema",
+          "file": "src/db/schema.ts",
+          "line": 1411,
+          "owner": "schema.ts"
+        },
+        {
+          "schema": "public",
+          "table": "page_content",
+          "name": "createdAt",
+          "type": "timestamp without time zone",
+          "declaredType": "timestamp",
+          "nullable": false,
+          "default": "now()",
+          "constraints": "timestamp DEFAULT now ( ) NOT NULL",
+          "primary": false,
+          "parent": "A-schema",
+          "file": "src/db/schema.ts",
+          "line": 1412,
           "owner": "schema.ts"
         },
         {
@@ -210088,7 +210811,7 @@
           "primary": true,
           "parent": "A-schema",
           "file": "src/db/schema.ts",
-          "line": 1403,
+          "line": 1418,
           "owner": "schema.ts"
         },
         {
@@ -210103,7 +210826,7 @@
           "primary": false,
           "parent": "A-schema",
           "file": "src/db/schema.ts",
-          "line": 1406,
+          "line": 1421,
           "owner": "schema.ts"
         },
         {
@@ -210118,7 +210841,7 @@
           "primary": false,
           "parent": "A-schema",
           "file": "src/db/schema.ts",
-          "line": 1408,
+          "line": 1423,
           "owner": "schema.ts"
         },
         {
@@ -210133,7 +210856,7 @@
           "primary": false,
           "parent": "A-schema",
           "file": "src/db/schema.ts",
-          "line": 1410,
+          "line": 1425,
           "owner": "schema.ts"
         },
         {
@@ -210148,7 +210871,7 @@
           "primary": false,
           "parent": "A-schema",
           "file": "src/db/schema.ts",
-          "line": 1411,
+          "line": 1426,
           "owner": "schema.ts"
         },
         {
@@ -210163,7 +210886,7 @@
           "primary": false,
           "parent": "A-schema",
           "file": "src/db/schema.ts",
-          "line": 1412,
+          "line": 1427,
           "owner": "schema.ts"
         },
         {
@@ -210178,7 +210901,7 @@
           "primary": false,
           "parent": "A-schema",
           "file": "src/db/schema.ts",
-          "line": 1413,
+          "line": 1428,
           "owner": "schema.ts"
         },
         {
@@ -210193,7 +210916,7 @@
           "primary": false,
           "parent": "A-schema",
           "file": "src/db/schema.ts",
-          "line": 1414,
+          "line": 1429,
           "owner": "schema.ts"
         },
         {

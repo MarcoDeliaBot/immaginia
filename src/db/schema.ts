@@ -1398,6 +1398,21 @@ export const rateLimitBucket = pgTable("rate_limit_bucket", {
   finestraInizio: timestamp("finestra_inizio", { mode: "date", withTimezone: true }).notNull(),
 });
 
+// ── I BLOCCHI DELLE PAGINE EDITABILI (voce 90; il CREATE è verbatim dal
+// bootstrap, admin-migrations.ts:593-604) ──
+// Dal 12/9 (lettera 267) la tabella è dichiarata anche qui: ogni salvataggio
+// inserisce una riga nuova (append-only), così esiste sempre una versione
+// precedente a cui tornare. page-content-core.ts resta SQL grezzo: non cambia
+// nessun consumatore.
+export const pageContent = pgTable("page_content", {
+  id: text("id").primaryKey(),
+  page: text("page").notNull(),
+  content: text("content").notNull(),
+  authorId: text("authorId"),
+  createdAt: timestamp("createdAt", { mode: "date" }).notNull().defaultNow(),
+}, (table) => [
+  index("page_content_latest_idx").on(table.page, table.createdAt),
+]);
 /** Le lingue che hanno un testo scritto a mano. Le altre appoggiano `en`. */
 export const quotePersona = pgTable("quota_persona", {
   id: text("id")

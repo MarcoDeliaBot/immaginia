@@ -7,6 +7,8 @@ import {
 
 import "../immaginia-landing.css"; // sistema visivo condiviso
 import "./page.css"; // stili della pagina, condivisi con /integrations
+import { contenutoPubblicatoDiPagina } from "@/lib/server/contenuto-pagina";
+import { BlocchiPagina } from "@/lib/page-content-react";
 
 export const metadata: Metadata = {
   // 60 caratteri e' il tetto: oltre, Google tronca (audit 25/7)
@@ -140,6 +142,12 @@ const TESTI: TestiIntegrazioni = {
   footMeta: "immaginia.com/integrazioni · gratis, sempre",
 };
 
-export default function IntegrazioniPage() {
-  return <IntegrazioniLanding t={TESTI} />;
+export default async function IntegrazioniPage() {
+  // Voce 90 t2 (lettera 267): la pagina legge i blocchi pubblicati dal pannello.
+  const contenuto = await contenutoPubblicatoDiPagina("integrazioni");
+  return (
+    <IntegrazioniLanding t={TESTI}>
+      <BlocchiPagina contenuto={contenuto} />
+    </IntegrazioniLanding>
+  );
 }

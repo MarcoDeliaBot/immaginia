@@ -269,9 +269,10 @@ const slugDichiarati = Object.keys(EDITABLE_PAGES) as EditablePage[];
 const SLUG_ATTESI = [
   "home", "modelli", "prezzi", "collage", "diagrammi", "immaginia-vs-canva",
   "sottotitoli", "rimuovi-sfondo", "prova", "beta", "changelog",
+  "genera-immagini", "converti-video-audio", "integrazioni",
 ] as const;
 
-test("gli slug dichiarati sono esattamente gli undici previsti", () => {
+test("gli slug dichiarati sono esattamente i quattordici previsti (voce 90 t2, lettera 267)", () => {
   assert.deepEqual([...slugDichiarati].sort(), [...SLUG_ATTESI].sort());
 });
 
@@ -304,6 +305,9 @@ const CONSUMER: Record<EditablePage, { file: string; forma: Forma }> = {
   prova: { file: "src/app/(marketing)/prova/page.tsx", forma: "diretta" },
   beta: { file: "src/app/(marketing)/beta/page.tsx", forma: "diretta" },
   changelog: { file: "src/app/(marketing)/changelog/page.tsx", forma: "diretta" },
+  "genera-immagini": { file: "src/app/(marketing)/genera-immagini/page.tsx", forma: "diretta" },
+  "converti-video-audio": { file: "src/app/(marketing)/converti-video-audio/page.tsx", forma: "diretta" },
+  integrazioni: { file: "src/app/(marketing)/integrazioni/page.tsx", forma: "diretta" },
 };
 
 test("la mappa dei consumer copre tutti e soli gli slug dichiarati", () => {

@@ -64,6 +64,12 @@ export const EDITABLE_PAGES = {
   prova: { label: "Prova", path: "/prova" },
   beta: { label: "Beta", path: "/beta" },
   changelog: { label: "Novità", path: "/changelog" },
+  "genera-immagini": { label: "Genera immagini", path: "/genera-immagini" },
+  "converti-video-audio": {
+    label: "Converti video in audio",
+    path: "/converti-video-audio",
+  },
+  integrazioni: { label: "Integrazioni", path: "/integrazioni" },
 } as const;
 
 export type EditablePage = keyof typeof EDITABLE_PAGES;
@@ -181,6 +187,9 @@ export const SEZIONI_PER_PAGINA: Record<
   prova: SEZIONI_APERTURA,
   beta: SEZIONI_APERTURA,
   changelog: SEZIONI_APERTURA,
+  "genera-immagini": SEZIONI_APERTURA,
+  "converti-video-audio": SEZIONI_APERTURA,
+  integrazioni: SEZIONI_APERTURA,
 };
 
 export const DEFAULT_THEME: PageTheme = {

@@ -19,8 +19,7 @@ Nessuna connessione a Neon; nessuna fotografia di produzione acquisita.
 | DDL fuori dalle migrazioni, per istruzione | 84% | 305 / 383 = 79,63% |
 | Colonne non create dalle migrazioni SQL | — | 522 / 756 = 69,05% |
 
-<!-- padri-multipli:431 -->
->>>>>>> origin/gemello2/227-rimuovi-dalla-raccolta-server
+<!-- padri-multipli:436 --> <!-- 12/9 fusione 267: +5 colonne page_content; ripulito il marker orfano della 227 -->
 
 Il 222 e l'84% non si riproducono con questi denominatori. Non sono stati
 copiati. Le occorrenze testuali includono anche commenti: il censimento AST
