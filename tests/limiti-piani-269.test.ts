@@ -1,8 +1,15 @@
 import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
+import { dirname, join } from "node:path";
+import { fileURLToPath } from "node:url";
 import test from "node:test";
 
 import { baseDelListino, limitiEffettivi } from "../src/lib/server/limiti-piani";
 import { statoQuotaGiorno, QUOTA_GIORNALIERA } from "../src/features/ai/quota";
+
+const QUI = dirname(fileURLToPath(import.meta.url));
+const RADICE = join(QUI, "..");
+const leggi = (p: string) => readFileSync(join(RADICE, p), "utf8");
 
 // ─────────────────────────────────────────────────────────────────────────────
 // VOCE 161, LETTERA 269: aiGiorno entra nel pannello dei limiti come override.
@@ -49,4 +56,27 @@ test("limitiEffettivi: senza override, aiGiorno resta la base", () => {
   const effettivi = limitiEffettivi({});
   assert.equal(effettivi.gratis.aiGiorno, QUOTA_GIORNALIERA.gratis);
   assert.equal(effettivi.pro.aiGiorno, QUOTA_GIORNALIERA.pro);
+});
+
+test("strutturale: i lettori del giorno passano dall'override dell'admin", () => {
+  // ai.ts e quota-ai.ts leggono il tetto del giorno dal LETTORE UNICO
+  // (`tettoAiGiornoDi`) — senza, l'override del pannello è decorativo.
+  const ai = leggi("src/app/api/[[...route]]/ai.ts");
+  const quotaAi = leggi("src/app/api/[[...route]]/quota-ai.ts");
+  assert.match(ai, /const tettoGiorno = await tettoAiGiornoDi\(userId, piano\);/);
+  assert.match(ai, /statoQuotaGiorno\(usateOggi, piano, tettoGiorno\)/);
+  assert.match(quotaAi, /tettoAiGiornoDi\(me, piano\)/);
+  // La rotta del pannello accetta il campo, e la sezione lo mostra.
+  const rotta = leggi("src/app/api/[[...route]]/admin-limiti-piani.ts");
+  assert.match(rotta, /aiGiorno: z\.number\(\)/);
+  const sezione = leggi("src/app/admin/admin-limiti-section.tsx");
+  assert.match(sezione, /id: "aiGiorno"/);
+  // Controllo positivo: la forma a DUE argomenti (quella vecchia) non c'è più.
+  const sbagliate: string[] = [];
+  let indice = ai.indexOf("statoQuotaGiorno(usateOggi, piano)");
+  while (indice >= 0) {
+    sbagliate.push(ai.slice(indice, indice + 40));
+    indice = ai.indexOf("statoQuotaGiorno(usateOggi, piano)", indice + 1);
+  }
+  assert.deepEqual(sbagliate, [], "chiamate a due argomenti in ai.ts");
 });
