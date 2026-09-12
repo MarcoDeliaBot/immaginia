@@ -57,6 +57,7 @@ export default function SottotitoliPage() {
       current="/sottotitoli"
       pagina="sottotitoli"
       testId="tool-sottotitoli"
+      ctaHref="/video"
     />
   );
 }

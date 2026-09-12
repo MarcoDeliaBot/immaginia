@@ -68,6 +68,20 @@ export interface ToolLandingProps {
   h1?: string;
   lead?: string;
   cta?: { href: string; label: string; note: string };
+  /**
+   * L'INDIRIZZO del pulsante, separato dai suoi TESTI (lettera 359, 12/9).
+   *
+   * Perché non basta `cta`: quella prop porta href + label + note insieme, e
+   * una pagina localizzata che la passasse per avere l'href si riporterebbe
+   * dentro due testi italiani fissi, disfacendo la 236. Fino al 10/9 le tre
+   * pagine passavano `cta` intera; il commit 7ebdfa41b (11/9) ha spostato i
+   * testi nei contenuti per lingua e ha portato via l'href con loro, così il
+   * pulsante è silenziosamente tornato a `/demo` — l'editor vuoto, che è
+   * esattamente ciò che queste pagine esistono per evitare. Misurato in
+   * browser il 12/9: `/collage` dava href="/demo" e il pannello Cornici non
+   * si apriva.
+   */
+  ctaHref?: string;
   features?: readonly { title: string; text: string }[];
   limits?: readonly string[];
   /**
@@ -87,6 +101,7 @@ export const ToolLanding = async ({
   h1,
   lead,
   cta,
+  ctaHref,
   features,
   limits,
   pagina,
@@ -110,7 +125,14 @@ export const ToolLanding = async ({
   const leadFinale = testi.lead ?? lead ?? "";
   // le pagine NON localizzate (genera-immagini e compagnia) continuano a
   // passare i testi come props: vale la props, se c'è.
-  const ctaFinale = cta ?? { href: "/demo", label: testi.cta.label, note: testi.cta.note };
+  // L'href viene dalla PAGINA (è suo: dice quale strumento aprire), i testi
+  // dalla lingua del percorso. `/demo` resta il ripiego per chi non dichiara
+  // niente, ma per le tre pagine-strumento non è più il valore effettivo.
+  const ctaFinale = cta ?? {
+    href: ctaHref ?? "/demo",
+    label: testi.cta.label,
+    note: testi.cta.note,
+  };
   const featuresFinali = features ?? testi.features;
   const limitsFinali = limits ?? testi.limits;
   void h1Finale; void leadFinale;

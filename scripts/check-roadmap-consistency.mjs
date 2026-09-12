@@ -423,9 +423,27 @@ check(
   existsSync(resolve(root, "e2e/test-tool-pages.mjs")) &&
     read("package.json").includes("e2e/test-tool-pages.mjs") &&
     gruppiSuite.includes("test:e2e:tool-pages") &&
-    ["/collage", "/diagrammi", "/sottotitoli"].every((path) =>
-      read("src/app/sitemap.ts").includes(path),
+    // ⚠️ LA FORMA VERA, misurata il 12/9 (lettera 359). Fino a oggi qui si
+    // cercavano le stringhe "/collage" "/diagrammi" "/sottotitoli" DENTRO
+    // `src/app/sitemap.ts`: era la forma del 27/7 (f47d3dd249), quando le tre
+    // pagine stavano in sitemap a voce singola. L'11/9 la voce 183 tranche 2
+    // (cd37d9f4e, lettera 236) le ha spostate nel gruppo PAGINE_LOCALIZZATE —
+    // 37 voci per pagina invece di una, con gli hreflang — e la prova
+    // `tests/pagine-localizzate-236.test.ts` VIETA il ritorno della voce
+    // singola. Da quel giorno il controllo vecchio era inesigibile: l'unico
+    // modo di soddisfarlo era NOMINARE le pagine in un commento. E' cosi' che
+    // "/beta" passa oggi (riga ~4372): un controllo cieco, che resterebbe
+    // verde anche se la pagina uscisse davvero dalla sitemap. Quindi qui non
+    // si cerca piu' una stringa in un file: si verifica la CATENA. Le tre slug
+    // stanno nell'ELENCO, e la sitemap CONSUMA l'elenco generando una voce per
+    // locale. Un commento non basta piu', e togliere una slug fa rosso.
+    ["collage", "diagrammi", "sottotitoli"].every((slug) =>
+      read("src/lib/percorso-lingua.ts")
+        .match(/export const PAGINE_LOCALIZZATE = \[([\s\S]*?)\] as const;/)?.[1]
+        ?.includes(`"${slug}"`),
     ) &&
+    read("src/app/sitemap.ts").includes("PAGINE_LOCALIZZATE") &&
+    read("src/app/sitemap.ts").includes("${SITE}/${locale}/${slug}") &&
     roadmap.includes("RELEASE 2026.07.27-25") &&
     continua.includes("gli strumenti hanno una porta d'ingresso") &&
     stato.includes("Tre pagine, un pulsante che entra") &&

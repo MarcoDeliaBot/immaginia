@@ -52,6 +52,7 @@ export default function DiagrammiPage() {
       current="/diagrammi"
       pagina="diagrammi"
       testId="tool-diagrammi"
+      ctaHref="/demo?strumento=diagram"
     />
   );
 }
