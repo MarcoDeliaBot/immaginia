@@ -16,6 +16,11 @@ export const JSON_KEYS = [
   "workflowData",
   "immaginiaPro", // voce 293: il contenuto Pro resta Pro (tranche 0)
   "name",
+  // VOCE 311 (incarico 239): da quale forma del catalogo nasce l'oggetto.
+  // Il francobollo dentellato se lo rilegge a fine gesto per ricomporsi
+  // (denti legati al lato corto): senza questa chiave, riaperto il progetto
+  // l'allungato tornerebbe stirato.
+  "catalogId",
   "gradientAngle",
   "selectable",
   "hasControls",

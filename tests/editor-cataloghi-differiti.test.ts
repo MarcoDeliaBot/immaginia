@@ -80,9 +80,12 @@ test("[struttura] JSON_KEYS vive in un modulo puro di sole chiavi", async () => 
   // ⚠️ Questo numero è una TRAPPOLA VOLUTA: aggiungere una chiave deve
   // costringere qualcuno a scrivere perché. Alzarlo senza la riga di sopra
   // sarebbe zittire il controllo invece di rispondergli.
-  // 63 dal 6/9: `campaignBinding` conserva il legame con le righe del CSV;
+  // 64 dal 12/9 (incarico 239): `catalogId` porta il marchio del catalogo
+  // sulle forme — il francobollo dentellato se lo rilegge a fine gesto per
+  // ricomporsi. 63 dal 6/9: `campaignBinding` conserva il legame con le righe
+  // del CSV;
   // `workflowData` conserva ipotesi/ID delle varianti e provenienza delle foto.
-  assert.equal(mod.JSON_KEYS.length, 63, "conteggio chiavi di serializzazione inatteso");
+  assert.equal(mod.JSON_KEYS.length, 64, "conteggio chiavi di serializzazione inatteso");
   assert.ok(mod.JSON_KEYS.includes("campaignBinding"));
   assert.ok(mod.JSON_KEYS.includes("workflowData"));
   assert.equal(new Set(mod.JSON_KEYS).size, mod.JSON_KEYS.length, "chiavi duplicate");

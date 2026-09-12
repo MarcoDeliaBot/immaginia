@@ -3,6 +3,7 @@ import { useEffect } from "react";
 
 import { ensureAddedObjectId } from "@/features/editor/utils/object-id";
 import { attachConnectorSync } from "@/features/editor/utils/connector-links";
+import { ricomponiFrancobollo } from "@/features/editor/utils/editor-francobollo";
 import { compensaAngoli } from "@/features/editor/utils/angoli-scaling";
 import {
   assorbiFotoNellaCella,
@@ -99,6 +100,14 @@ export const useCanvasEvents = ({
         // Salva da sé dopo il ridisegno, esattamente come `bakeFrameResize`:
         // per questo si esce invece di salvare due volte.
         if (assorbiFotoNellaCella(canvas, event.target, save)) return;
+        // FRANCOBOLLO (voce 311, incarico 239): il dentellato si ricompone a
+        // fine gesto con le proporzioni legate al lato corto — durante il
+        // gesto i denti si stirano e al rilascio tornano giusti (l'idioma
+        // degli angoli). Salva da sé, per questo si esce.
+        if (ricomponiFrancobollo(canvas, event.target)) {
+          save();
+          return;
+        }
         // ANGOLI (incarico 11): a fine gesto Fabric ha la misura intatta e la
         // deformazione in scaleX/scaleY, quindi l’angolo tondo finisce «a
         // goccia». Qui si riscrivono rx/ry perché i raggi visivi tornino
