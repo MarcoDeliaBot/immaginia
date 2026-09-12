@@ -3257,4 +3257,11 @@ export const hu: Record<TranslationKey, string> = {
   "hero.sfondoPrompt": "Írd le a jelenetet: csak a háttér, a szövegek a tiek maradnak",
   "hero.sfondoGenera": "Háttér generálása",
   "hero.sfondoNiente": "Ennek a lapnak nincs cserélhető háttere",
+  "ai.magicStart.scegliVeste": "Válaszd ki a megjelenést",
+  "ai.magicStart.vesteBrand": "A márkakészletből",
+  "ai.magicStart.sugg.invito": "Minden szöveg szerkeszthető: kattints, és írd a sajátodat",
+  "ai.magicStart.sugg.promozione": "Változtasd meg a színeket a jobb oldali panelen",
+  "ai.magicStart.sugg.citazione": "Az idézet a nagy cím: cseréld a sajátodra",
+  "ai.magicStart.sugg.annuncio": "Add meg az esemény dátumát a alcímben",
+  "ai.magicStart.sugg.generale": "Ez egy kiindulópont: mozgass, változtass, törölj",
 };

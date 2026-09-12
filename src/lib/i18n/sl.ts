@@ -3257,4 +3257,11 @@ export const sl: Record<TranslationKey, string> = {
   "hero.sfondoPrompt": "Opiši sceno: samo ozadje, besedila ostanejo tvoja",
   "hero.sfondoGenera": "Ustvari ozadje",
   "hero.sfondoNiente": "Ta list nima ozadja za zamenjavo",
+  "ai.magicStart.scegliVeste": "Izberite videz",
+  "ai.magicStart.vesteBrand": "Iz vašega kompletu blagovne znamke",
+  "ai.magicStart.sugg.invito": "Vsako besedilo je uredljivo: kliknite in napišite svoje",
+  "ai.magicStart.sugg.promozione": "Spremenite barve v desnem panelu",
+  "ai.magicStart.sugg.citazione": "Citat je velik naslov: zamenjajte ga s svojim",
+  "ai.magicStart.sugg.annuncio": "Dodajte datum dogodka v podnaslov",
+  "ai.magicStart.sugg.generale": "To je izhodišče: premikajte, spreminjajte, brisite",
 };

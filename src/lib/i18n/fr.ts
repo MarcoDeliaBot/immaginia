@@ -3254,4 +3254,11 @@ export const fr: Record<TranslationKey, string> = {
   "hero.sfondoPrompt": "Décris la scène : seulement l'arrière-plan, les textes restent tiens",
   "hero.sfondoGenera": "Génère l'arrière-plan",
   "hero.sfondoNiente": "Cette page n'a pas d'arrière-plan à remplacer",
+  "ai.magicStart.scegliVeste": "Choisissez le style",
+  "ai.magicStart.vesteBrand": "Depuis votre Brand Kit",
+  "ai.magicStart.sugg.invito": "Chaque texte est modifiable : cliquez et écrivez le vôtre",
+  "ai.magicStart.sugg.promozione": "Changez les couleurs depuis le panneau de droite",
+  "ai.magicStart.sugg.citazione": "La citation est le grand titre : remplacez-la par la vôtre",
+  "ai.magicStart.sugg.annuncio": "Ajoutez la date de l'événement dans le sous-titre",
+  "ai.magicStart.sugg.generale": "Ceci est un point de départ : déplacez, modifiez, supprimez",
 };

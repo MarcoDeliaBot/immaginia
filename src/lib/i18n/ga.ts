@@ -3257,4 +3257,11 @@ export const ga: Record<TranslationKey, string> = {
   "hero.sfondoPrompt": "Cuir an radharc i gceann: an cúlra amháin, fanann na téacsanna leat",
   "hero.sfondoGenera": "Gin an cúlra",
   "hero.sfondoNiente": "Níl cúlra le hathshuí leis an bpáipéar seo",
+  "ai.magicStart.scegliVeste": "Roghnaigh an chuma",
+  "ai.magicStart.vesteBrand": "Ó do Bhacphac marchaidh",
+  "ai.magicStart.sugg.invito": "Tá gach téacs inphleanáilte: cliceáil agus scríobh do chuid féin",
+  "ai.magicStart.sugg.promozione": "Athraigh na dathanna ón bpainéal ar dheis",
+  "ai.magicStart.sugg.citazione": "Is é an sliocht an teideal mór: cuir do cheann féin ina ionad",
+  "ai.magicStart.sugg.annuncio": "Cuir dáta an imeachta san fhotheideal",
+  "ai.magicStart.sugg.generale": "Seo pointe tosaigh: bog, athraigh, scrios",
 };

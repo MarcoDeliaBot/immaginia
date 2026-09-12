@@ -3257,4 +3257,11 @@ export const fi: Record<TranslationKey, string> = {
   "hero.sfondoPrompt": "Kuvaile kohtaus: vain tausta, tekstit pysyvät sinun",
   "hero.sfondoGenera": "Luo tausta",
   "hero.sfondoNiente": "Tällä lehdellä ei ole korvattavaa taustaa",
+  "ai.magicStart.scegliVeste": "Valitse ilme",
+  "ai.magicStart.vesteBrand": "Brand Kitistasi",
+  "ai.magicStart.sugg.invito": "Jokainen teksti on muokattavissa: napsauta ja kirjoita omasi",
+  "ai.magicStart.sugg.promozione": "Vaihda värejä oikeasta paneelista",
+  "ai.magicStart.sugg.citazione": "Sitaatti on suuri otsikko: korvaa se omallasi",
+  "ai.magicStart.sugg.annuncio": "Lisää tapahtuman päivä alleikkatekstiin",
+  "ai.magicStart.sugg.generale": "Tämä on lähtökohta: siirrä, muuta, poista",
 };

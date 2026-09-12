@@ -3257,4 +3257,11 @@ export const no: Record<TranslationKey, string> = {
   "hero.sfondoPrompt": "Beskriv scenen: bare bakgrunnen, tekstene forblir dine",
   "hero.sfondoGenera": "Lag bakgrunnen",
   "hero.sfondoNiente": "Dette arket har ingen bakgrunn å erstatte",
+  "ai.magicStart.scegliVeste": "Velg utseendet",
+  "ai.magicStart.vesteBrand": "Fra Brand Kit-et ditt",
+  "ai.magicStart.sugg.invito": "Hver tekst kan redigeres: klikk og skriv din",
+  "ai.magicStart.sugg.promozione": "Endre fargene fra panelet til høyre",
+  "ai.magicStart.sugg.citazione": "Sitateret er den store overskriften: erstatt det med din egen",
+  "ai.magicStart.sugg.annuncio": "Legg til arrangementsdatoen i undertittelen",
+  "ai.magicStart.sugg.generale": "Dette er et utgangspunkt: flytt, endre, slett",
 };

@@ -1,6 +1,12 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import {
+  useEffect,
+  useMemo,
+  useRef,
+  useState,
+  type KeyboardEvent as ReactKeyboardEvent,
+} from "react";
 import { fabric } from "fabric";
 import { toast } from "sonner";
 import {
@@ -24,7 +30,11 @@ import { usePaywall } from "@/features/subscriptions/hooks/use-paywall";
 
 import { ActiveTool, Editor } from "@/features/editor/types";
 import { PannelloAiCanvas } from "@/features/editor/components/pannello-assistente-tela";
-import { componiProposta } from "@/features/editor/utils/magic-start";
+import {
+  componiProposta,
+  componiVesti,
+  type Veste,
+} from "@/features/editor/utils/magic-start";
 import { disegnaProposta } from "@/features/editor/utils/magic-start-render";
 import { ToolSidebarClose } from "@/features/editor/components/tool-sidebar-close";
 import { ToolSidebarHeader } from "@/features/editor/components/tool-sidebar-header";
@@ -52,6 +62,8 @@ import {
   fineElaborazione,
 } from "@/features/editor/utils/editor-elaborazione";
 import { useBrandKit } from "@/features/brand/api/use-brand-kit";
+import { FONT_PAIRINGS, type FontPairing } from "@/features/editor/utils/font-pairings";
+import { unisciCataloghi } from "@/features/editor/utils/stili-editor";
 import {
   brandDeckApplicabile,
   caratteriColBrand,
@@ -240,6 +252,36 @@ export const AiSidebar = ({
   // durante il render: `localStorage` non esiste sul server, e leggerlo mentre
   // si disegna e' il difetto #418 — gia' pagato tre volte in un giorno.
   const { data: kit } = useBrandKit();
+  // ── VOCE 148, tranche 3 (249): LE TRE VESTI ──
+  // Ricalcolate a OGNI tasto (D2): componiVesti è puro, costa nulla, e una
+  // anteprima che mente per 200 ms mente. Le coppie del database entrano al
+  // montaggio della vista (stesso fetch di text-sidebar): prima del gesto,
+  // così il contatore delle chiamate della smoke resta fermo.
+  const [coppieDb, setCoppieDb] = useState<FontPairing[] | null>(null);
+  const [vesteScelta, setVesteScelta] = useState(0);
+  useEffect(() => {
+    let vivo = true;
+    fetch("/api/text-styles")
+      .then((r) => (r.ok ? r.json() : Promise.reject(new Error(String(r.status)))))
+      .then((d: { coppie?: unknown }) => {
+        if (!vivo) return;
+        const pulisci = (lista: unknown): FontPairing[] =>
+          Array.isArray(lista)
+            ? (lista.filter(
+                (x): x is FontPairing =>
+                  Boolean(x && typeof x === "object" && typeof (x as { id?: unknown }).id === "string"),
+              ) as FontPairing[])
+            : [];
+        setCoppieDb(pulisci(d.coppie));
+      })
+      .catch(() => {
+        // Al buio restano le statiche: la risposta giusta al buio è l'elenco
+        // che funziona sempre, non un cartello d'errore.
+      });
+    return () => {
+      vivo = false;
+    };
+  }, [mode]);
   const [deckBrand, setDeckBrand] = useState(false);
   useEffect(() => {
     try {
@@ -502,21 +544,68 @@ export const AiSidebar = ({
   // dell'editor (useBrandKit) ha `colori: string[]` e niente
   // primario/secondario/testo: senza una mappatura inventata, la palette di
   // magic-start guida (le scelte grafiche sono la tranche 3). ──
+  const coppieVesti = useMemo(
+    () => unisciCataloghi(FONT_PAIRINGS, coppieDb),
+    [coppieDb],
+  );
+  const vesti = useMemo(() => {
+    const ws = editor?.getWorkspace();
+    return componiVesti(
+      {
+        prompt: magicStartPrompt || "progetto",
+        formato: {
+          larghezza: (ws?.width as number) ?? 1080,
+          altezza: (ws?.height as number) ?? 1080,
+        },
+      },
+      coppieVesti,
+      kit
+        ? { colori: kit.colori ?? [], fontTitoli: kit.fontTitoli, fontTesto: kit.fontTesto }
+        : undefined,
+    );
+  }, [magicStartPrompt, coppieVesti, kit, editor]);
+  const vestiRef = useRef<Veste[]>(vesti);
+  vestiRef.current = vesti;
+
   const avviaMagicStart = () => {
     const prompt = magicStartPrompt.trim();
     if (!prompt || !editor) return;
     const ws = editor.getWorkspace();
     if (!ws) return;
-    const proposta = componiProposta({
-      prompt,
-      formato: {
-        larghezza: (ws.width as number) ?? 1080,
-        altezza: (ws.height as number) ?? 1080,
+    // VOCE 148, tranche 3: la proposta nasce con la veste scelta (la 0 è
+    // preselezionata): colori e caratteri vengono da lei.
+    const veste = vestiRef.current[vesteScelta];
+    const proposta = componiProposta(
+      {
+        prompt,
+        formato: {
+          larghezza: (ws.width as number) ?? 1080,
+          altezza: (ws.height as number) ?? 1080,
+        },
       },
-    });
+      veste,
+    );
     disegnaProposta(editor, proposta);
-    toast.success(proposta.suggerimento);
+    // il suggerimento è per scopo, nelle 36 lingue — non più italiano fisso
+    toast.success(
+      t(`ai.magicStart.sugg.${proposta.scopo}` as TranslationKey),
+    );
     onChangeActiveTool("select");
+  };
+
+  // frecce ←/→ nel radiogroup: il focus segue la scelta (idioma dei radio)
+  const frecceVesti = (event: ReactKeyboardEvent) => {
+    if (event.key !== "ArrowRight" && event.key !== "ArrowLeft") return;
+    event.preventDefault();
+    const passo = event.key === "ArrowRight" ? 1 : 2;
+    const prossimo = (vesteScelta + passo) % 3;
+    setVesteScelta(prossimo);
+    document
+      .querySelector(`[data-testid="magic-start-veste-${prossimo}"]`)
+      ?.scrollIntoView({ block: "nearest" });
+    (document.querySelector(
+      `[data-testid="magic-start-veste-${prossimo}"]`,
+    ) as HTMLElement | null)?.focus();
   };
 
   // ── LA GENERAZIONE DICE ANCHE SUL FOGLIO CHE STA LAVORANDO (voce 95) ──
@@ -952,6 +1041,75 @@ export const AiSidebar = ({
               placeholder={t("ai.magicStart.placeholder")}
               className="min-h-[140px] w-full rounded-xl border bg-card p-3 text-[16px] leading-snug outline-none focus:border-primary/50"
             />
+            {/* ── VOCE 148, tranche 3 (249): le tre vesti ──
+                Anteprima in HTML, non in canvas: colori e caratteri VERI
+                dello stile proposto, prima di metterlo sul foglio. */}
+            <div
+              role="radiogroup"
+              aria-label={t("ai.magicStart.scegliVeste")}
+              data-testid="magic-start-vesti"
+              className="grid grid-cols-3 gap-2"
+              onKeyDown={frecceVesti}
+            >
+              {vesti.map((v: Veste, i: number) => (
+                <button
+                  key={v.id}
+                  type="button"
+                  role="radio"
+                  aria-checked={vesteScelta === i}
+                  tabIndex={vesteScelta === i ? 0 : -1}
+                  data-testid={`magic-start-veste-${i}`}
+                  data-title-font={v.titleFont}
+                  onClick={() => setVesteScelta(i)}
+                  className={cn(
+                    "flex min-h-[44px] flex-col rounded-xl border p-1.5 text-left transition-colors",
+                    vesteScelta === i
+                      ? "border-primary ring-2 ring-primary/30"
+                      : "border-border hover:border-primary/50",
+                  )}
+                >
+                  <div
+                    className="flex h-[52px] flex-col justify-between overflow-hidden rounded-lg p-2"
+                    style={{ background: v.sfondo }}
+                  >
+                    <span
+                      className="text-[15px] leading-none"
+                      style={{
+                        fontFamily: `"${v.titleFont}", sans-serif`,
+                        fontWeight: v.titleWeight,
+                        color: v.titolo,
+                      }}
+                    >
+                      Aa
+                    </span>
+                    <div
+                      className="truncate text-[13px] leading-none"
+                      style={{
+                        fontFamily: `"${v.bodyFont}", sans-serif`,
+                        color: v.corpo,
+                      }}
+                    >
+                      Aa Bb Cc
+                    </div>
+                    <div
+                      className="h-1 w-8 rounded-full"
+                      style={{ background: v.accento }}
+                    />
+                  </div>
+                  <p className="mt-1 truncate text-center text-[13px] text-muted-foreground">
+                    {v.origine === "brand"
+                      ? t("ai.magicStart.vesteBrand")
+                      : `${v.titleFont} + ${v.bodyFont}`}
+                  </p>
+                </button>
+              ))}
+            </div>
+            <p
+              data-testid="magic-start-vesti-count"
+              className="text-[13px] text-muted-foreground"
+            >
+              {t("ai.magicStart.scegliVeste")} · {vesti.length}
+            </p>
             <Button
               data-testid="magic-start-vai"
               disabled={!magicStartPrompt.trim()}

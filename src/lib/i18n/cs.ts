@@ -3257,4 +3257,11 @@ export const cs: Record<TranslationKey, string> = {
   "hero.sfondoPrompt": "Popiš scénu: jen pozadí, texty zůstávají tvé",
   "hero.sfondoGenera": "Vytvořit pozadí",
   "hero.sfondoNiente": "Tento list nemá pozadí k nahrazení",
+  "ai.magicStart.scegliVeste": "Vyberte vzhled",
+  "ai.magicStart.vesteBrand": "Z vaší sady značky",
+  "ai.magicStart.sugg.invito": "Každý text lze upravit: klikněte a pište",
+  "ai.magicStart.sugg.promozione": "Změňte barvy v pravém panelu",
+  "ai.magicStart.sugg.citazione": "Citace je velký titulek: nahraďte ji svou",
+  "ai.magicStart.sugg.annuncio": "Přidejte datum akce do podtitulu",
+  "ai.magicStart.sugg.generale": "Tohle je výchozí bod: posouvejte, změňte, smažte",
 };

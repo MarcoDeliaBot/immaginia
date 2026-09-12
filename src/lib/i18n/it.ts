@@ -3257,4 +3257,11 @@ export const it: Record<TranslationKey, string> = {
   "hero.sfondoPrompt": "Descrivi la scena: solo lo sfondo, le scritte restano tue",
   "hero.sfondoGenera": "Genera lo sfondo",
   "hero.sfondoNiente": "Questo foglio non ha un fondo da sostituire",
+  "ai.magicStart.scegliVeste": "Scegli la veste",
+  "ai.magicStart.vesteBrand": "Dal tuo Brand Kit",
+  "ai.magicStart.sugg.invito": "Ogni testo è modificabile: clicca e scrivi il tuo",
+  "ai.magicStart.sugg.promozione": "Cambia i colori dal pannello a destra",
+  "ai.magicStart.sugg.citazione": "La citazione è il titolo grande: sostituiscila con la tua",
+  "ai.magicStart.sugg.annuncio": "Aggiungi la data dell'evento nel sottotitolo",
+  "ai.magicStart.sugg.generale": "Questo è un punto di partenza: sposta, cambia, cancella",
 };

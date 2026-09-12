@@ -548,4 +548,11 @@ export const en = {
   "templates.premio.sbloccato": "Your level reward: it's yours",
   "quest.premio.prossimo": "At level {livello} you unlock {n} Pro templates",
   "quest.premio.tuo": "You unlocked {n} Pro templates",
+  "ai.magicStart.scegliVeste": "Choose the look",
+  "ai.magicStart.vesteBrand": "From your Brand Kit",
+  "ai.magicStart.sugg.invito": "Every text is editable: click and write yours",
+  "ai.magicStart.sugg.promozione": "Change the colors from the right panel",
+  "ai.magicStart.sugg.citazione": "The quote is the big title: replace it with yours",
+  "ai.magicStart.sugg.annuncio": "Add the event date in the subtitle",
+  "ai.magicStart.sugg.generale": "This is a starting point: move, change, delete",
 } as const;

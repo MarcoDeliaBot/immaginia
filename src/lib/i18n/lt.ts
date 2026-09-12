@@ -3257,4 +3257,11 @@ export const lt: Record<TranslationKey, string> = {
   "hero.sfondoPrompt": "Aprašyk sceną: tik fonas, tekstai lieka tavo",
   "hero.sfondoGenera": "Sukurti foną",
   "hero.sfondoNiente": "Šis lapas neturi fono, kurį būtų galima pakeisti",
+  "ai.magicStart.scegliVeste": "Pasirinkite išvaizdą",
+  "ai.magicStart.vesteBrand": "Iš jūsų prekės ženklo rinkinio",
+  "ai.magicStart.sugg.invito": "Kiekvienas tekstas redaguojamas: spustelėkite ir rašykite savo",
+  "ai.magicStart.sugg.promozione": "Keiskite spalvas dešiniajame skyde",
+  "ai.magicStart.sugg.citazione": "Citata yra didysis antraštė: pakeiskite ja savo",
+  "ai.magicStart.sugg.annuncio": "Pridėkite renginio datą į paantraštę",
+  "ai.magicStart.sugg.generale": "Tai pradinis taškas: perkelti, keisti, ištrinti",
 };

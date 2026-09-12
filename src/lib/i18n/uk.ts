@@ -3257,4 +3257,11 @@ export const uk: Record<TranslationKey, string> = {
   "hero.sfondoPrompt": "Опиши сцену: лише фон, написи залишаться твоїми",
   "hero.sfondoGenera": "Створити фон",
   "hero.sfondoNiente": "Цей аркуш не має фону для заміни",
+  "ai.magicStart.scegliVeste": "Виберіть оформлення",
+  "ai.magicStart.vesteBrand": "З вашого Brand Kit",
+  "ai.magicStart.sugg.invito": "Кожен текст редагується: натисніть і напишіть свій",
+  "ai.magicStart.sugg.promozione": "Змініть кольори на панелі праворуч",
+  "ai.magicStart.sugg.citazione": "Цитата — це великий заголовок: замініть її своєю",
+  "ai.magicStart.sugg.annuncio": "Додайте дату події в підзаголовок",
+  "ai.magicStart.sugg.generale": "Це початкова точка: переміщуйте, змінюйте, видаляйте",
 };

@@ -3257,4 +3257,11 @@ export const mt: Record<TranslationKey, string> = {
   "hero.sfondoPrompt": "Iddeskrvi x-xena: biss is-sfond, it-testi jibqgħu tiegħek",
   "hero.sfondoGenera": "Iġġenera s-sfond",
   "hero.sfondoNiente": "Dan il-weraq m'għandux sfond biex jibdel",
+  "ai.magicStart.scegliVeste": "Agħżel l-apparenza",
+  "ai.magicStart.vesteBrand": "Mill-Brand Kit tiegħek",
+  "ai.magicStart.sugg.invito": "Kull test huwa editabbli: ikklikkja u ktieb tiegħek",
+  "ai.magicStart.sugg.promozione": "Biddel il-kuluri mill-pannellox ta' fuq il-lemin",
+  "ai.magicStart.sugg.citazione": "Iċ-ċitazzjoni hija t-titlu kbir: ibdlilha bi tiegħek",
+  "ai.magicStart.sugg.annuncio": "Żid il-data tal-avveniment fis-sottotitolu",
+  "ai.magicStart.sugg.generale": "Dan huwa punt ta' bidu: mexxi, biddel, ħassar",
 };

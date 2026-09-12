@@ -70,8 +70,12 @@ test("kit senza contrasto: il titolo va in ripiego sul più contrastato", () => 
   const migliore = candidati.reduce((a, b) => (b[1] > a[1] ? b : a));
   assert.equal(vesti[0].titolo, migliore[0]);
   const rapporto = contrastRatio(
-    [parseInt(vesti[0].titolo.slice(1, 3), 16), parseInt(vesti[0].titolo.slice(3, 5), 16), parseInt(vesti[0].titolo.slice(5, 7), 16)],
-    [119, 119, 119],
+    [
+      parseInt(vesti[0].titolo.slice(1, 3), 16),
+      parseInt(vesti[0].titolo.slice(3, 5), 16),
+      parseInt(vesti[0].titolo.slice(5, 7), 16),
+    ] as [number, number, number],
+    [119, 119, 119] as [number, number, number],
   );
   console.log(`    └ kit grigio medio: titolo ${vesti[0].titolo}, contrasto ${rapporto.toFixed(2)}`);
   assert.equal(rapporto, migliore[1]);
@@ -80,7 +84,7 @@ test("kit senza contrasto: il titolo va in ripiego sul più contrastato", () => 
 test("ogni veste delle palette di casa tiene il contrasto AA titolo/sfondo", () => {
   const vesti = componiVesti(scelte, FONT_PAIRINGS);
   for (const v of vesti) {
-    const hex = (c: string) => [
+    const hex = (c: string): [number, number, number] => [
       parseInt(c.slice(1, 3), 16),
       parseInt(c.slice(3, 5), 16),
       parseInt(c.slice(5, 7), 16),

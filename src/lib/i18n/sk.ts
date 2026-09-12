@@ -3257,4 +3257,11 @@ export const sk: Record<TranslationKey, string> = {
   "hero.sfondoPrompt": "Opíš scénu: len pozadie, texty zostávajú tvoje",
   "hero.sfondoGenera": "Vytvoriť pozadie",
   "hero.sfondoNiente": "Tento list nemá pozadie na nahradenie",
+  "ai.magicStart.scegliVeste": "Vyberte vzhľad",
+  "ai.magicStart.vesteBrand": "Z vašej sady značky",
+  "ai.magicStart.sugg.invito": "Každý text sa dá upraviť: kliknite a píšte",
+  "ai.magicStart.sugg.promozione": "Zmeňte farby v pravom paneli",
+  "ai.magicStart.sugg.citazione": "Citát je veľký titulok: nahraďte ho svojím",
+  "ai.magicStart.sugg.annuncio": "Pridajte dátum podujatia do podtitulu",
+  "ai.magicStart.sugg.generale": "Toto je východisko: posúvajte, meníte, mažte",
 };

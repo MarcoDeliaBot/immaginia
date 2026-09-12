@@ -3257,4 +3257,11 @@ export const pl: Record<TranslationKey, string> = {
   "hero.sfondoPrompt": "Opisz scenę: tylko tło, teksty pozostają twoje",
   "hero.sfondoGenera": "Wygeneruj tło",
   "hero.sfondoNiente": "Ta kartka nie ma tła do zastąpienia",
+  "ai.magicStart.scegliVeste": "Wybierz wygląd",
+  "ai.magicStart.vesteBrand": "Z Twojego zestawu marki",
+  "ai.magicStart.sugg.invito": "Każdy tekst można edytować: kliknij i wpisz swój",
+  "ai.magicStart.sugg.promozione": "Zmień kolory w panelu po prawej",
+  "ai.magicStart.sugg.citazione": "Cytat to duży tytuł: zamień go na swój",
+  "ai.magicStart.sugg.annuncio": "Dodaj datę wydarzenia w podtytule",
+  "ai.magicStart.sugg.generale": "To punkt wyjścia: przenoś, zmieniaj, usuwaj",
 };

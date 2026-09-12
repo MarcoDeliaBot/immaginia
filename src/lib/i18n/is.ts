@@ -3257,4 +3257,11 @@ export const is: Record<TranslationKey, string> = {
   "hero.sfondoPrompt": "Lýstu sviðinu: aðeins bakgrunnurinn, textarnir eru þínir",
   "hero.sfondoGenera": "Búðu til bakgrunninn",
   "hero.sfondoNiente": "Þetta blað hefur engan bakgrunn til að skipta út",
+  "ai.magicStart.scegliVeste": "Veldu útlit",
+  "ai.magicStart.vesteBrand": "Úr vörumerkjakittinum",
+  "ai.magicStart.sugg.invito": "Hver texti er breytanlegur: smelltu og skrifaðu þinn",
+  "ai.magicStart.sugg.promozione": "Breyttu litunum í hægra spjaldinu",
+  "ai.magicStart.sugg.citazione": "Tilvitnunin er stóra fyrirsögnin: skiptu henni út fyrir þína",
+  "ai.magicStart.sugg.annuncio": "Bættu dagsetningu viðburðarins í undirtitilinn",
+  "ai.magicStart.sugg.generale": "Þetta er upphafspunktur: færðu, breyttu, eyddu",
 };

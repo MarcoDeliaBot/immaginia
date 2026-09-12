@@ -3264,4 +3264,11 @@ export const ja: Record<TranslationKey, string> = {
   "hero.sfondoPrompt": "シーンを説明してください。背景だけ、文字はあなたのまま",
   "hero.sfondoGenera": "背景を生成",
   "hero.sfondoNiente": "このシートには置き換える背景がありません",
+  "ai.magicStart.scegliVeste": "見た目を選ぶ",
+  "ai.magicStart.vesteBrand": "ブランドキットから",
+  "ai.magicStart.sugg.invito": "すべてのテキストは編集できます。クリックして入力してください",
+  "ai.magicStart.sugg.promozione": "右のパネルから色を変更しましょう",
+  "ai.magicStart.sugg.citazione": "引用が大きなタイトルです。あなたの言葉に置き換えましょう",
+  "ai.magicStart.sugg.annuncio": "イベントの日付をサブタイトルに追加しましょう",
+  "ai.magicStart.sugg.generale": "これは出発点です。移動、変更、削除してみてください",
 };

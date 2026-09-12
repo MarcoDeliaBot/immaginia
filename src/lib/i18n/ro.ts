@@ -3257,4 +3257,11 @@ export const ro: Record<TranslationKey, string> = {
   "hero.sfondoPrompt": "Descrie scena: doar fundalul, textele rămân ale tale",
   "hero.sfondoGenera": "Generează fundalul",
   "hero.sfondoNiente": "Această foaie nu are un fundal de înlocuit",
+  "ai.magicStart.scegliVeste": "Alege aspectul",
+  "ai.magicStart.vesteBrand": "Din Kitul tău de brand",
+  "ai.magicStart.sugg.invito": "Fiecare text este editabil: apasă și scrie al tău",
+  "ai.magicStart.sugg.promozione": "Schimbă culorile din panoul din dreapta",
+  "ai.magicStart.sugg.citazione": "Citatul este titlul mare: înlocuiește-l cu al tău",
+  "ai.magicStart.sugg.annuncio": "Adaugă data evenimentului în subtitlu",
+  "ai.magicStart.sugg.generale": "Acesta este un punct de plecare: mută, schimbă, șterge",
 };

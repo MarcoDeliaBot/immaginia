@@ -3254,4 +3254,11 @@ export const ru: Record<TranslationKey, string> = {
   "hero.sfondoPrompt": "Опиши сцену: только фон, надписи останутся твоими",
   "hero.sfondoGenera": "Создать фон",
   "hero.sfondoNiente": "У этого листа нет фона для замены",
+  "ai.magicStart.scegliVeste": "Выберите оформление",
+  "ai.magicStart.vesteBrand": "Из вашего Brand Kit",
+  "ai.magicStart.sugg.invito": "Каждый текст редактируется: нажмите и напишите свой",
+  "ai.magicStart.sugg.promozione": "Измените цвета на панели справа",
+  "ai.magicStart.sugg.citazione": "Цитата — это большой заголовок: замените её своей",
+  "ai.magicStart.sugg.annuncio": "Добавьте дату события в подзаголовок",
+  "ai.magicStart.sugg.generale": "Это отправная точка: перемещайте, меняйте, удаляйте",
 };

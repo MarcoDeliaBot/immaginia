@@ -3257,4 +3257,11 @@ export const ca: Record<TranslationKey, string> = {
   "hero.sfondoPrompt": "Descriu l'escena: només el fons, els textos segueixen sent teus",
   "hero.sfondoGenera": "Genera el fons",
   "hero.sfondoNiente": "Aquest full no té fons per substituir",
+  "ai.magicStart.scegliVeste": "Tria l'aparença",
+  "ai.magicStart.vesteBrand": "Del teu Brand Kit",
+  "ai.magicStart.sugg.invito": "Cada text és editable: clica i escriu el teu",
+  "ai.magicStart.sugg.promozione": "Canvia els colors del panell de la dreta",
+  "ai.magicStart.sugg.citazione": "La cita és el títol gran: substitueix-la per la teva",
+  "ai.magicStart.sugg.annuncio": "Afegeix la data de l'esdeveniment al subtítol",
+  "ai.magicStart.sugg.generale": "Això és un punt de partida: mou, canvia, esborra",
 };

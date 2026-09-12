@@ -3264,4 +3264,11 @@ export const ar: Record<TranslationKey, string> = {
   "hero.sfondoPrompt": "اوصف المشهد: الخلفية فقط، والكتابات تبقى لك",
   "hero.sfondoGenera": "أنشئ الخلفية",
   "hero.sfondoNiente": "هذه الورقة لا تحتوي خلفية لاستبدالها",
+  "ai.magicStart.scegliVeste": "اختر المظهر",
+  "ai.magicStart.vesteBrand": "من مجموعة علامتك",
+  "ai.magicStart.sugg.invito": "كل نص قابل للتعديل: انقر واكتب نصك",
+  "ai.magicStart.sugg.promozione": "غيّر الألوان من اللوحة على اليمين",
+  "ai.magicStart.sugg.citazione": "الاقتباس هو العنوان الكبير: استبدله باقتباسك",
+  "ai.magicStart.sugg.annuncio": "أضف تاريخ الحدث في العنوان الفرعي",
+  "ai.magicStart.sugg.generale": "هذه نقطة بداية: حرّك، غيّر، احذف",
 };

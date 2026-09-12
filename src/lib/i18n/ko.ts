@@ -3264,4 +3264,11 @@ export const ko: Record<TranslationKey, string> = {
   "hero.sfondoPrompt": "장면을 설명하세요. 배경만, 글자는 그대로 당신의 것입니다",
   "hero.sfondoGenera": "배경 생성",
   "hero.sfondoNiente": "이 시트에는 교체할 배경이 없습니다",
+  "ai.magicStart.scegliVeste": "스타일 선택",
+  "ai.magicStart.vesteBrand": "브랜드 키트에서",
+  "ai.magicStart.sugg.invito": "모든 텍스트는 수정할 수 있어요. 클릭하고 입력하세요",
+  "ai.magicStart.sugg.promozione": "오른쪽 패널에서 색상을 바꿔 보세요",
+  "ai.magicStart.sugg.citazione": "인용문이 큰 제목이에요. 여러분의 문구로 바꿔 보세요",
+  "ai.magicStart.sugg.annuncio": "부제목에 행사 날짜를 추가하세요",
+  "ai.magicStart.sugg.generale": "이것은 시작점이에요. 옮기고, 바꾸고, 지워 보세요",
 };

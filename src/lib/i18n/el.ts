@@ -3257,4 +3257,11 @@ export const el: Record<TranslationKey, string> = {
   "hero.sfondoPrompt": "Περίγραψε τη σκηνή: μόνο το φόντο, τα κείμενα μένουν δικά σου",
   "hero.sfondoGenera": "Δημιούργησε το φόντο",
   "hero.sfondoNiente": "Αυτό το φύλλο δεν έχει φόντο προς αντικατάσταση",
+  "ai.magicStart.scegliVeste": "Επιλέξτε εμφάνιση",
+  "ai.magicStart.vesteBrand": "Από το Brand Kit σου",
+  "ai.magicStart.sugg.invito": "Κάθε κείμενο είναι επεξεργάσιμο: κάντε κλικ και γράψτε",
+  "ai.magicStart.sugg.promozione": "Αλλάξτε τα χρώματα από το δεξί πάνελ",
+  "ai.magicStart.sugg.citazione": "Η φράση είναι ο μεγάλος τίτλος: αντικαταστήστε τη με δική σας",
+  "ai.magicStart.sugg.annuncio": "Προσθέστε την ημερομηνία της εκδήλωσης στον υπότιτλο",
+  "ai.magicStart.sugg.generale": "Αυτό είναι ένα σημείο εκκίνησης: μετακινήστε, αλλάξτε, διαγράψτε",
 };

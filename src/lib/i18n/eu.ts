@@ -3257,4 +3257,11 @@ export const eu: Record<TranslationKey, string> = {
   "hero.sfondoPrompt": "Deskribatu eszena: atzealdea bakarrik, testuak zureak diraute",
   "hero.sfondoGenera": "Sortu atzealdea",
   "hero.sfondoNiente": "Orrialde honek ez du ordezteko atzealderik",
+  "ai.magicStart.scegliVeste": "Aukeratu itxura",
+  "ai.magicStart.vesteBrand": "Zure Brand Kit-etik",
+  "ai.magicStart.sugg.invito": "Testu bakoitza editagarria da: egin klik eta idatzi zurea",
+  "ai.magicStart.sugg.promozione": "Aldatu koloreak eskuineko paneletik",
+  "ai.magicStart.sugg.citazione": "Aipua izenburu handia da: aldatu zurearekin",
+  "ai.magicStart.sugg.annuncio": "Gehitu ekitaldiaren data azpitituluan",
+  "ai.magicStart.sugg.generale": "Hau abiapuntua da: mugitu, aldatu, ezabatu",
 };

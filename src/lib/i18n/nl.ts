@@ -3257,4 +3257,11 @@ export const nl: Record<TranslationKey, string> = {
   "hero.sfondoPrompt": "Beschrijf de scène: alleen de achtergrond, de teksten blijven van jou",
   "hero.sfondoGenera": "Achtergrond genereren",
   "hero.sfondoNiente": "Dit blad heeft geen achtergrond om te vervangen",
+  "ai.magicStart.scegliVeste": "Kies de stijl",
+  "ai.magicStart.vesteBrand": "Uit je Brand Kit",
+  "ai.magicStart.sugg.invito": "Elke tekst is bewerkbaar: klik en schrijf de jouwe",
+  "ai.magicStart.sugg.promozione": "Wijzig de kleuren in het rechterpaneel",
+  "ai.magicStart.sugg.citazione": "Het citaat is de grote titel: vervang het door jouw eigen",
+  "ai.magicStart.sugg.annuncio": "Voeg de datum van het evenement toe in de subtitel",
+  "ai.magicStart.sugg.generale": "Dit is een startpunt: verplaats, wijzig, verwijder",
 };
