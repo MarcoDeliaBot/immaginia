@@ -16,6 +16,11 @@
 export const ZOOM_MIN = 0.2;
 export const ZOOM_MAX = 5;
 
+// VOCE 309, tranche 2 (incarico 243): una tacca di Ctrl+rotella = ×1,1 come
+// Canva (D1). Il trackpad manda delta piccoli con il controllo premuto e la
+// curva esponenziale li rende continui.
+export const PASSO_ROTELLA = 1.1;
+
 /** t ∈ [0, 1] → zoom. Fuori scala si aggancia ai limiti. */
 export const zoomDaPosizione = (t: number): number => {
   const c = Math.min(1, Math.max(0, t));
@@ -42,9 +47,30 @@ export const zoomAlCentro = (
     zoomToPoint: (punto: { x: number; y: number }, zoom: number) => void;
   },
   z: number,
+): number => zoomAlPunto(canvas, { x: canvas.getCenter().left, y: canvas.getCenter().top }, z);
+
+/**
+ * Imposta lo zoom tenendo FERMO il punto dato (voce 309, tranche 2 —
+ * incarico 243: la rotella con il controllo zomma attorno al puntatore).
+ * Restituisce il valore effettivo, dopo il clamp.
+ */
+export const zoomAlPunto = (
+  canvas: {
+    zoomToPoint: (punto: { x: number; y: number }, zoom: number) => void;
+  },
+  punto: { x: number; y: number },
+  z: number,
 ): number => {
   const valore = Math.min(ZOOM_MAX, Math.max(ZOOM_MIN, z));
-  const centro = canvas.getCenter();
-  canvas.zoomToPoint({ x: centro.left, y: centro.top }, valore);
+  canvas.zoomToPoint(punto, valore);
   return valore;
+};
+
+/**
+ * Lo zoom DOPO una tacca di rotella: moltiplica per `PASSO_ROTELLA` una volta
+ * per cada centesimo di deltaY (una tacca = 100) e aggancia ai limiti.
+ */
+export const zoomDopoRotella = (z: number, deltaY: number): number => {
+  const grezzo = z * Math.pow(PASSO_ROTELLA, -deltaY / 100);
+  return Math.min(ZOOM_MAX, Math.max(ZOOM_MIN, grezzo));
 };
