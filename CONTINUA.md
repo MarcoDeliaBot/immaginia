@@ -25,6 +25,29 @@
 > estratta per verificare che non compaia una chiave grezza al posto del testo.
 
 
+## 12 settembre 2026 — La 249: Magic Start propone tre vesti (Brand Kit + coppie di caratteri)
+
+Fusa la **lettera 249** (voce 148 tranche 3, `2b4288b2` + cura `4cfea648`):
+Magic Start ora propone **tre vesti** fra cui scegliere — con il Brand Kit
+applicabile la prima è «Dal tuo Brand Kit» (sfondo colori[0], titolo scelto
+per contrasto reale), le altre dalle coppie tipografiche h/h+1/h+2; il
+radiogroup in ai-sidebar ha le card con anteprima, frecce e aria-checked, e
+senza veste l'uscita di Magic Start è identica al byte (le 7 prove della
+tranche 1 girano intatte). 7 chiavi × 36 dizionari, i18n 0 difetti; smoke 205
+11 → 28 (misurata dal ramo). Suite completa **6325/0** dopo cura, typecheck 0,
+lint 0, coerenza 1035/1036.
+
+⚠️ Due note registrate: **(1)** la promessa «≥4,5» della lettera (D1 = AA
+WCAG, confermata) è **aritmeticamente irraggiungibile** sul kit grigio
+d'esempio (#777777/#7a7a7a: bianco fa 4,47) coi soli due ripieghi fissi — la
+cura garantisce il meglio dei due; il terzo candidato #000000 (4,69) è cura
+pronta, decida Marco se aggiungerlo. **(2)** La smoke 205 resta NON cablata
+in package.json (si lancia a mano): la riga npm proposta dal ramo non è stata
+aggiunta — decide Marco se entrarla nei cancelli. **(3) Cura alla fusione**:
+l'union alle code dei dizionari aveva rimesso in en.ts le quest.premio.* che
+la 263 aveva spostato (il ramo parte da una base anteriore) — rimosse;
+en-ts-pezzi-263 5/5.
+
 ## 12 settembre 2026 — La 247: i grafici si ridisegnano davvero (la prova sui pixel)
 
 Fusa la **lettera 247** (voce 139 chiusura, `248e036f`): un solo file,
