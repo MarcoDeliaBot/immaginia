@@ -3259,4 +3259,6 @@ export const ga: Record<TranslationKey, string> = {
   "hero.sfondoNiente": "Níl cúlra le hathshuí leis an bpáipéar seo",
   "ai.muro.mese": "Tá do chuóta AI na míosa caite: {usate} as {quota}. Athnuachfar é {quando}.",
   "ai.muro.giorno": "Bhí tú ag úsáid do {quota} oibríocht AI inniu. Athnuachfar é {quando}.",
+  "ctx.makeFrame": "Iompó ina fhráma",
+  "ctx.makeFrame.failed": "Níl an cruth seo dúnta",
 };

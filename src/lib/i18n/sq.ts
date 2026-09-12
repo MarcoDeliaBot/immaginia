@@ -3256,4 +3256,6 @@ export const sq: Record<TranslationKey, string> = {
   "hero.sfondoNiente": "Kjo fletë nuk ka sfond për t'u zëvendësuar",
   "ai.muro.mese": "Ke shterur kuotën e AI për këtë muaj: {usate} nga {quota}. Rinovohet më {quando}.",
   "ai.muro.giorno": "Sot ke përdorur {quota} operacione AI. Rinovohet më {quando}.",
+  "ctx.makeFrame": "Shndërro në kornizë",
+  "ctx.makeFrame.failed": "Kjo formë nuk është e mbyllur",
 };

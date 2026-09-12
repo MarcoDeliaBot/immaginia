@@ -3266,4 +3266,6 @@ export const zh: Record<TranslationKey, string> = {
   "hero.sfondoNiente": "此画布没有可替换的背景",
   "ai.muro.mese": "您已用完本月的AI配额：{usate}/{quota}。将于{quando}重置。",
   "ai.muro.giorno": "您今天已使用了{quota}次AI操作。将于{quando}重置。",
+  "ctx.makeFrame": "转换为边框",
+  "ctx.makeFrame.failed": "这个形状没有闭合",
 };

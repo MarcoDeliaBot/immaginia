@@ -3259,4 +3259,6 @@ export const ro: Record<TranslationKey, string> = {
   "hero.sfondoNiente": "Această foaie nu are un fundal de înlocuit",
   "ai.muro.mese": "Ai epuizat cota AI pentru această lună: {usate} din {quota}. Se reînnoiește pe {quando}.",
   "ai.muro.giorno": "Astăzi ai folosit {quota} operații AI. Se reînnoiește pe {quando}.",
+  "ctx.makeFrame": "Transformă în ramă",
+  "ctx.makeFrame.failed": "Această formă nu este închisă",
 };

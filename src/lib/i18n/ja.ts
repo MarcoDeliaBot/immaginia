@@ -3266,4 +3266,6 @@ export const ja: Record<TranslationKey, string> = {
   "hero.sfondoNiente": "このシートには置き換える背景がありません",
   "ai.muro.mese": "今月のAIクォータを使い切りました：{usate}/{quota}。{quando}にリセットされます。",
   "ai.muro.giorno": "本日の{quota}回のAI操作を使い切りました。{quando}にリセットされます。",
+  "ctx.makeFrame": "フレームに変換",
+  "ctx.makeFrame.failed": "この図形は閉じていません",
 };

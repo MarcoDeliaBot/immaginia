@@ -3266,4 +3266,6 @@ export const ar: Record<TranslationKey, string> = {
   "hero.sfondoNiente": "هذه الورقة لا تحتوي خلفية لاستبدالها",
   "ai.muro.mese": "لقد استهلكت حصتك الذكية للشهر: {usate} من {quota}. تُجدَّد في {quando}.",
   "ai.muro.giorno": "لقد استخدمت {quota} من عمليات الذكاء الاصطناعي اليوم. تُجدَّد في {quando}.",
+  "ctx.makeFrame": "تحويل إلى إطار",
+  "ctx.makeFrame.failed": "هذا الشكل غير مغلق",
 };

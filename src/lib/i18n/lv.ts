@@ -3259,4 +3259,6 @@ export const lv: Record<TranslationKey, string> = {
   "hero.sfondoNiente": "Šai lapai nav fona, ko aizstāt",
   "ai.muro.mese": "Esat iztērējis šī mēneša MI kvotu: {usate} no {quota}. Atjaunosies {quando}.",
   "ai.muro.giorno": "Šodien izmantojāt {quota} MI darbību. Atjaunosies {quando}.",
+  "ctx.makeFrame": "Pārvērst par rāmi",
+  "ctx.makeFrame.failed": "Šī forma nav aizvērta",
 };

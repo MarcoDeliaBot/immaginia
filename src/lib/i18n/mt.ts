@@ -3259,4 +3259,6 @@ export const mt: Record<TranslationKey, string> = {
   "hero.sfondoNiente": "Dan il-weraq m'għandux sfond biex jibdel",
   "ai.muro.mese": "Eżawrijt il-kwota tal-AI ta' dan ix-xahar: {usate} minn {quota}. Tiġi rrestawrata fis-{quando}.",
   "ai.muro.giorno": "Illum użajt {quota} operazzjonijiet ta' AI. Tiġi rrestawrata fis-{quando}.",
+  "ctx.makeFrame": "Ibdel f'qafas",
+  "ctx.makeFrame.failed": "Din il-forma mhix magħluqa",
 };

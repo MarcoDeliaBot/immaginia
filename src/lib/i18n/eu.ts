@@ -3259,4 +3259,6 @@ export const eu: Record<TranslationKey, string> = {
   "hero.sfondoNiente": "Orrialde honek ez du ordezteko atzealderik",
   "ai.muro.mese": "Hil honetako AI kuota agortu duzu: {usate} / {quota}. {quando}an berritzen da.",
   "ai.muro.giorno": "Gaur {quota} AI eragiketa erabili dituzu. {quando}an berritzen da.",
+  "ctx.makeFrame": "Marko bihurtu",
+  "ctx.makeFrame.failed": "Forma hau itxita ez dago",
 };

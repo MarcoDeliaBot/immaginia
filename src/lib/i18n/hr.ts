@@ -3259,4 +3259,6 @@ export const hr: Record<TranslationKey, string> = {
   "hero.sfondoNiente": "Ovaj list nema pozadinu za zamjenu",
   "ai.muro.mese": "Iskoristili ste kvotu AI za ovaj mjesec: {usate} od {quota}. Obnavja se {quando}.",
   "ai.muro.giorno": "Danas ste koristili {quota} AI operacija. Obnavja se {quando}.",
+  "ctx.makeFrame": "Pretvori u okvir",
+  "ctx.makeFrame.failed": "Ovaj oblik nije zatvoren",
 };

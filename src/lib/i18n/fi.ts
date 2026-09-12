@@ -3259,4 +3259,6 @@ export const fi: Record<TranslationKey, string> = {
   "hero.sfondoNiente": "Tällä lehdellä ei ole korvattavaa taustaa",
   "ai.muro.mese": "Olet käyttänyt tämän kuukauden tekoälykiintiösi: {usate} / {quota}. Se uudistuu {quando}.",
   "ai.muro.giorno": "Käytit tänään {quota} tekoälytoimintoa. Se uudistuu {quando}.",
+  "ctx.makeFrame": "Muuta kehykseksi",
+  "ctx.makeFrame.failed": "Tämä muoto ei ole suljettu",
 };

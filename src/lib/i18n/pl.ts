@@ -3259,4 +3259,6 @@ export const pl: Record<TranslationKey, string> = {
   "hero.sfondoNiente": "Ta kartka nie ma tła do zastąpienia",
   "ai.muro.mese": "Wyczerpałeś limit AI na ten miesiąc: {usate} z {quota}. Odnowi się {quando}.",
   "ai.muro.giorno": "Dziś wykorzystałeś {quota} operacji AI. Odnowi się {quando}.",
+  "ctx.makeFrame": "Zamień w ramkę",
+  "ctx.makeFrame.failed": "Ten kształt nie jest zamknięty",
 };

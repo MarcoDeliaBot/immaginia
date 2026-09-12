@@ -3259,4 +3259,6 @@ export const be: Record<TranslationKey, string> = {
   "hero.sfondoNiente": "Гэты аркуш не мае фону для замены",
   "ai.muro.mese": "Вы выкарысталі квоту ШІ на месяц: {usate} з {quota}. Аднаўляецца {quando}.",
   "ai.muro.giorno": "Сёння вы выкарысталі {quota} аперацый ШІ. Аднаўляецца {quando}.",
+  "ctx.makeFrame": "Пераўтварыць у рамку",
+  "ctx.makeFrame.failed": "Гэтая фігура не замкнёная",
 };

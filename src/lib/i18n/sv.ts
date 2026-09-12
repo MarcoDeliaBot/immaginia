@@ -3259,4 +3259,6 @@ export const sv: Record<TranslationKey, string> = {
   "hero.sfondoNiente": "Detta blad har ingen bakgrund att ersätta",
   "ai.muro.mese": "Du har använt din AI-kvot för månaden: {usate} av {quota}. Den förnyas {quando}.",
   "ai.muro.giorno": "Du har använt dina {quota} AI-operationer idag. Den förnyas {quando}.",
+  "ctx.makeFrame": "Gör om till ram",
+  "ctx.makeFrame.failed": "Den här formen är inte stängd",
 };

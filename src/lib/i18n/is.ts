@@ -3259,4 +3259,6 @@ export const is: Record<TranslationKey, string> = {
   "hero.sfondoNiente": "Þetta blað hefur engan bakgrunn til að skipta út",
   "ai.muro.mese": "Þú hefur eytt þínni AI-kvóta mánaðarins: {usate} af {quota}. Hún endurnýjast {quando}.",
   "ai.muro.giorno": "Þú notaðir {quota} AI-aðgerðir í dag. Hún endurnýjast {quando}.",
+  "ctx.makeFrame": "Breyta í rammann",
+  "ctx.makeFrame.failed": "Þetta form er ekki lokað",
 };

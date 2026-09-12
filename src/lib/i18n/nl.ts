@@ -3259,4 +3259,6 @@ export const nl: Record<TranslationKey, string> = {
   "hero.sfondoNiente": "Dit blad heeft geen achtergrond om te vervangen",
   "ai.muro.mese": "Je hebt je AI-quotum voor deze maand opgebruikt: {usate} van {quota}. Het wordt vernieuwd op {quando}.",
   "ai.muro.giorno": "Je hebt vandaag je {quota} AI-bewerkingen gebruikt. Het wordt vernieuwd op {quando}.",
+  "ctx.makeFrame": "Omzetten in kader",
+  "ctx.makeFrame.failed": "Deze vorm is niet gesloten",
 };

@@ -3256,4 +3256,6 @@ export const fr: Record<TranslationKey, string> = {
   "hero.sfondoNiente": "Cette page n'a pas d'arrière-plan à remplacer",
   "ai.muro.mese": "Vous avez épuisé votre quota IA du mois : {usate} sur {quota}. Il se renouvelle le {quando}.",
   "ai.muro.giorno": "Vous avez utilisé vos {quota} opérations IA aujourd'hui. Il se renouvelle le {quando}.",
+  "ctx.makeFrame": "Transformer en cadre",
+  "ctx.makeFrame.failed": "Cette forme n'est pas fermée",
 };

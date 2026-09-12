@@ -3259,4 +3259,6 @@ export const no: Record<TranslationKey, string> = {
   "hero.sfondoNiente": "Dette arket har ingen bakgrunn å erstatte",
   "ai.muro.mese": "Du har brukt opp AI-kvoten din for denne måneden: {usate} av {quota}. Den nullstilles {quando}.",
   "ai.muro.giorno": "Du har brukt {quota} AI-operasjoner i dag. Den nullstilles {quando}.",
+  "ctx.makeFrame": "Gjør om til ramme",
+  "ctx.makeFrame.failed": "Denne formen er ikke lukket",
 };

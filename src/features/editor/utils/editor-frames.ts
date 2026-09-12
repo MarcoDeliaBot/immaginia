@@ -26,6 +26,7 @@ import { fabric } from "fabric";
 
 import { t } from "@/lib/i18n";
 
+import { promuovibile, tracciatoDaPunti } from "./forma-in-cornice";
 import { createFrameFillTools } from "@/features/editor/utils/editor-frame-fill";
 import {
   SEGNAPOSTO_SFONDO,
@@ -456,9 +457,11 @@ export const attachFramePan = (
 export const createFrameTools = ({
   canvas,
   save,
+  isLocked,
 }: {
   canvas: fabric.Canvas;
   save: (skip?: boolean) => void;
+  isLocked: (object: fabric.Object) => boolean;
 }) => {
   const activeFrame = (): FrameObject | null => {
     const object = canvas.getActiveObject();
@@ -603,6 +606,97 @@ export const createFrameTools = ({
           paint,
         }),
       );
+    },
+
+    /**
+     * VOCE 302, tranche 1 (incarico 240): una forma chiusa diventa cornice
+     * porta-foto a tutti gli effetti. Rifiuta immagini, testi, il clip del
+     * foglio, gli oggetti bloccati e chi è già cornice. Un `polygon` si
+     * converte in `fabric.Path` (stesso posto, stessa veste, stesso indice
+     * sulla tela); gli altri tipi promuovibili entrano com'è. Se il
+     * riempimento porta già una foto — il meccanismo «Riempi con immagine» —
+     * quella foto diventa la foto della cornice; altrimenti nasce il
+     * segnaposto. `bakeFrameResize` incorpora la scala e ridipinge; `save`
+     * una volta sola.
+     */
+    trasformaInCornice: (
+      target?: fabric.Object,
+      opzioni?: { salva?: boolean },
+    ): fabric.Object | null => {
+      const salvaQui = opzioni?.salva ?? true;
+      const obj = (target ?? canvas.getActiveObject()) as FrameObject | undefined;
+      if (!obj) return null;
+      const tipo = String(
+        (obj as unknown as { type?: string }).type ?? obj.get("type") ?? "",
+      );
+      if (!promuovibile(tipo)) return null;
+      if (obj.name === "clip") return null;
+      if (isPictureFrame(obj)) return null;
+      if (isLocked(obj)) return null;
+
+      let cornice: FrameObject = obj;
+      if (tipo === "polygon") {
+        // Fabric conserva i punti come {x, y}: si normalizzano a coppie
+        const punti = (
+          (obj as unknown as { points?: readonly ({ x: number; y: number } | [number, number])[] })
+            .points ?? []
+        ).map((p): [number, number] => (Array.isArray(p) ? [p[0], p[1]] : [p.x, p.y]));
+        if (punti.length < 3) return null;
+        const sostituto = new fabric.Path(tracciatoDaPunti(punti), {
+          fill: obj.fill,
+          stroke: obj.stroke,
+          strokeWidth: obj.strokeWidth,
+          strokeDashArray: obj.strokeDashArray,
+          opacity: obj.opacity,
+          angle: obj.angle,
+          originX: obj.originX,
+          originY: obj.originY,
+          left: obj.left,
+          top: obj.top,
+          selectable: obj.selectable,
+        });
+        // stesso indice sulla tela: il z-order della scena non cambia
+        const indice = canvas.getObjects().indexOf(obj);
+        canvas.remove(obj);
+        canvas.insertAt(sostituto, indice, false);
+        canvas.setActiveObject(sostituto);
+        cornice = sostituto as FrameObject;
+      }
+
+      Object.assign(cornice, {
+        isFrame: true,
+        frameId: `forma-${
+          (cornice as unknown as { catalogId?: string }).catalogId ?? tipo
+        }`,
+        framePlacement: { ...DEFAULT_PLACEMENT },
+        name: "picture-frame",
+      });
+
+      // La foto del «Riempi con immagine» (meccanismo C) diventa la foto
+      // della cornice: il pattern esposta la sua sorgente, e da lì in poi
+      // la foto viene TAGLIATA, non tirata (il difetto di C, che resta C
+      // per chi non promuove).
+      const riempimento = cornice.fill as unknown;
+      if (
+        typeof riempimento === "object" &&
+        riempimento !== null &&
+        "source" in (riempimento as Record<string, unknown>)
+      ) {
+        const src = (riempimento as { source?: { src?: string } }).source?.src;
+        if (typeof src === "string" && src) cornice.frameImageSrc = src;
+      }
+
+      bakeFrameResize(canvas, cornice);
+      if (!cornice.frameImageSrc) {
+        mettiSegnapostoFoto(cornice, () => canvas.requestRenderAll(), {
+          titolo: t("frame.dropTitle"),
+          sotto: t("frame.dropSub"),
+          clicca: t("frame.dropClick"),
+        });
+      }
+      canvas.setActiveObject(cornice);
+      if (salvaQui) save();
+      return cornice;
     },
 
     /** Sposta la foto DENTRO la cornice: il contenitore non si muove. */

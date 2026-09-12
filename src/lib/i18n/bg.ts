@@ -3259,4 +3259,6 @@ export const bg: Record<TranslationKey, string> = {
   "hero.sfondoNiente": "Този лист няма фон за замяна",
   "ai.muro.mese": "Изчерпахте квотата за AI този месец: {usate} от {quota}. Подновява се на {quando}.",
   "ai.muro.giorno": "Днес използвахте {quota} AI операции. Подновява се на {quando}.",
+  "ctx.makeFrame": "Превърни в рамка",
+  "ctx.makeFrame.failed": "Тази форма не е затворена",
 };

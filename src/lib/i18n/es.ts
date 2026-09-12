@@ -3259,4 +3259,6 @@ export const es: Record<TranslationKey, string> = {
   "hero.sfondoNiente": "Esta hoja no tiene un fondo que sustituir",
   "ai.muro.mese": "Has agotado tu cuota de IA del mes: {usate} de {quota}. Se renueva el {quando}.",
   "ai.muro.giorno": "Hoy has usado tus {quota} operaciones de IA. Se renueva el {quando}.",
+  "ctx.makeFrame": "Convertir en marco",
+  "ctx.makeFrame.failed": "Esta forma no está cerrada",
 };

@@ -3259,4 +3259,6 @@ export const ca: Record<TranslationKey, string> = {
   "hero.sfondoNiente": "Aquest full no té fons per substituir",
   "ai.muro.mese": "Has esgotat la quota d'IA del mes: {usate} de {quota}. Es reinicia el {quando}.",
   "ai.muro.giorno": "Avui has utilitzat les {quota} operacions d'IA. Es reinicia el {quando}.",
+  "ctx.makeFrame": "Converteix en marc",
+  "ctx.makeFrame.failed": "Aquesta forma no està tancada",
 };

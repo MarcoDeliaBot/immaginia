@@ -3259,4 +3259,6 @@ export const lt: Record<TranslationKey, string> = {
   "hero.sfondoNiente": "Šis lapas neturi fono, kurį būtų galima pakeisti",
   "ai.muro.mese": "Išnaudojote šio mėnesio AI kvotą: {usate} iš {quota}. Atnaujins {quando}.",
   "ai.muro.giorno": "Šiandien panaudojote {quota} AI operacijų. Atnaujins {quando}.",
+  "ctx.makeFrame": "Paversti rėmeliu",
+  "ctx.makeFrame.failed": "Ši forma neuždaryta",
 };

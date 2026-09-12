@@ -3259,4 +3259,6 @@ export const cs: Record<TranslationKey, string> = {
   "hero.sfondoNiente": "Tento list nemá pozadí k nahrazení",
   "ai.muro.mese": "Vyčerpal jste kvótu AI na tento měsíc: {usate} z {quota}. Obnoví se {quando}.",
   "ai.muro.giorno": "Dnes jste využili {quota} operací AI. Obnoví se {quando}.",
+  "ctx.makeFrame": "Převést na rám",
+  "ctx.makeFrame.failed": "Tento tvar není uzavřený",
 };

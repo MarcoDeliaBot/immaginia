@@ -3259,4 +3259,6 @@ export const de: Record<TranslationKey, string> = {
   "hero.sfondoNiente": "Dieses Blatt hat keinen Hintergrund zum Ersetzen",
   "ai.muro.mese": "Dein KI-Kontingent für diesen Monat ist aufgebraucht: {usate} von {quota}. Es erneuert sich am {quando}.",
   "ai.muro.giorno": "Du hast heute deine {quota} KI-Operationen verbraucht. Es erneuert sich am {quando}.",
+  "ctx.makeFrame": "In Rahmen umwandeln",
+  "ctx.makeFrame.failed": "Diese Form ist nicht geschlossen",
 };

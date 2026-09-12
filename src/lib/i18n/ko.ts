@@ -3266,4 +3266,6 @@ export const ko: Record<TranslationKey, string> = {
   "hero.sfondoNiente": "이 시트에는 교체할 배경이 없습니다",
   "ai.muro.mese": "이번 달 AI 할당량을 모두 사용했습니다: {usate}/{quota}. {quando}에 재설정됩니다.",
   "ai.muro.giorno": "오늘 {quota}회의 AI 작업을 사용했습니다. {quando}에 재설정됩니다.",
+  "ctx.makeFrame": "프레임으로 변환",
+  "ctx.makeFrame.failed": "이 도형은 닫혀 있지 않습니다",
 };

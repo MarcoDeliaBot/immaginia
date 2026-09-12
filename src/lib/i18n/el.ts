@@ -3259,4 +3259,6 @@ export const el: Record<TranslationKey, string> = {
   "hero.sfondoNiente": "Αυτό το φύλλο δεν έχει φόντο προς αντικατάσταση",
   "ai.muro.mese": "Εξαντλήσατε την quota AI του μήνα: {usate} από {quota}. Ανανεώνεται στις {quando}.",
   "ai.muro.giorno": "Σήμερα χρησιμοποιήσατε {quota} λειτουργίες AI. Ανανεώνεται στις {quando}.",
+  "ctx.makeFrame": "Μετατροπή σε κορνίζα",
+  "ctx.makeFrame.failed": "Αυτό το σχήμα δεν είναι κλειστό",
 };

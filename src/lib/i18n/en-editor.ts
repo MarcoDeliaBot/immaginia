@@ -959,5 +959,7 @@ export const enEditor = {
   "ai.schizzo.subtitle": "Turn a freehand sketch on the sheet into an AI-generated illustration",
   "ai.schizzo.hint": "Draw your sketch on the sheet with the pen or shapes, then come back here and generate: the drawing becomes an AI illustration. (Part A: the model has not been chosen yet — Marco's decision.)",
   "ai.schizzo.genera": "Generate from sketch",
-  "ai.schizzo.stub": "Part A: the model has not been chosen yet — Marco's decision."
+  "ai.schizzo.stub": "Part A: the model has not been chosen yet — Marco's decision.",
+  "ctx.makeFrame": "Turn into frame",
+  "ctx.makeFrame.failed": "This shape isn't closed",
 } as const;

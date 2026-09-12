@@ -3259,4 +3259,6 @@ export const hu: Record<TranslationKey, string> = {
   "hero.sfondoNiente": "Ennek a lapnak nincs cserélhető háttere",
   "ai.muro.mese": "Kimerítette a havi AI-kvótát: {usate} / {quota}. {quando} újrakezdődik.",
   "ai.muro.giorno": "Ma {quota} AI-műveletet használt. {quando} újrakezdődik.",
+  "ctx.makeFrame": "Keretté alakítás",
+  "ctx.makeFrame.failed": "Ez az alakzat nem zárt",
 };
