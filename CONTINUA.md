@@ -25,6 +25,29 @@
 > estratta per verificare che non compaia una chiave grezza al posto del testo.
 
 
+## 12 settembre 2026 — La 0012 in produzione: la T3a chiude il futuro del migratore
+
+Fusa e **applicata in produzione** la **lettera 257** (194 Tranche 3a, ramo
+`gemello2/194-migratore-t3a`, fusione `24b6a4e1`): `schema.ts` prende la forma
+della produzione (0 divergenze su 228 colonne / 251 vincoli / 61 indici), la
+**0012_assorbimento_dichiarate** assorbe le 91 istruzioni future (tutte
+idempotenti, snapshot vero con `prevId` = id del 0011), `futureStatements`
+82 → 0 e `generate-futuro.sql` è vuoto. Guardie G1 (effetto zero, 4/4) e G2
+(`invisibleColumns` 294) dentro. Verifica di fusione: suite 194 38/38, suite
+completa 0 fallite, i 3 FAIL di budgets confermati pre-esistenti (file
+identici a main). **Rito in produzione**: secco → `code 3` con la sola 0012
+(91 istruzioni provate sulla baseline isolata); `--applica --produzione
+--conferma neondb` → `code 0`, 91 istruzioni / 92 scritture / commitState
+confirmed; seconda lettura → «baseline verificata, nessuna migrazione futura
+pendente». Conti migratore ora: **13 pendenti / 183 istruzioni / 13 ricevute /
+494 colonne**. ⚠️ Due insidie del rito, registrate nel segnale 41 della
+scheda: la chiave di produzione sta sul ponte Linux
+(`/home/immaginia/.db-segreto`, si pesca via `ssh immaginia-linux`; la
+`.env.local` locale ha una password vecchia) e il rito vuole un checkout **LF**
+(`git -c core.autocrlf=false worktree add`), altrimenti la guardia «storia
+congelata diversa» respinge tutto. **Alla fusione della 258: la sua
+`0012_rate_limit_bucket` diventa 0013.**
+
 ## 12 settembre 2026 — Fusione 255 (Elementor in ingest) e il `mock.module` morto in fusione
 
 Fusa la **lettera 255** (voce 296 tranche 1, PR #66, `7bafcfee`): la rotta
