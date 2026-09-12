@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "commit": "e5ef9bad65d469ef24139ff58b5905123dfde12c",
+  "commit": "acd436bdbf053b31cd6e3c81f73840f54d92b1c7",
   "measures": {
     "tables": 100,
     "columns": 780,
@@ -38,8 +38,8 @@
       },
       {
         "file": "src/lib/rate-limit-store-pg.ts",
-        "lines": 114,
-        "createTableText": 2,
+        "lines": 149,
+        "createTableText": 1,
         "alterTableText": 0,
         "addColumnText": 0
       },
@@ -3605,7 +3605,7 @@
       {
         "parent": "altro",
         "file": "src/lib/rate-limit-store-pg.ts",
-        "line": 55,
+        "line": 90,
         "sql": "\n      CREATE TABLE IF NOT EXISTS \"rate_limit_bucket\" (\n        \"chiave\" text PRIMARY KEY,\n        \"conteggio\" int NOT NULL,\n        \"finestra_inizio\" timestamptz NOT NULL\n      )\n    ",
         "owner": "preparaTabella"
       },
@@ -32349,7 +32349,7 @@
         "primary": true,
         "parent": "altro",
         "file": "src/lib/rate-limit-store-pg.ts",
-        "line": 57,
+        "line": 92,
         "owner": "preparaTabella"
       },
       {
@@ -32364,7 +32364,7 @@
         "primary": false,
         "parent": "altro",
         "file": "src/lib/rate-limit-store-pg.ts",
-        "line": 58,
+        "line": 93,
         "owner": "preparaTabella"
       },
       {
@@ -32379,7 +32379,7 @@
         "primary": false,
         "parent": "altro",
         "file": "src/lib/rate-limit-store-pg.ts",
-        "line": 59,
+        "line": 94,
         "owner": "preparaTabella"
       },
       {
@@ -48750,7 +48750,7 @@
             "primary": true,
             "parent": "altro",
             "file": "src/lib/rate-limit-store-pg.ts",
-            "line": 57,
+            "line": 92,
             "owner": "preparaTabella"
           }
         ],
@@ -48787,7 +48787,7 @@
             "primary": false,
             "parent": "altro",
             "file": "src/lib/rate-limit-store-pg.ts",
-            "line": 58,
+            "line": 93,
             "owner": "preparaTabella"
           }
         ],
@@ -48824,7 +48824,7 @@
             "primary": false,
             "parent": "altro",
             "file": "src/lib/rate-limit-store-pg.ts",
-            "line": 59,
+            "line": 94,
             "owner": "preparaTabella"
           }
         ],
@@ -76926,7 +76926,7 @@
           "primary": true,
           "parent": "altro",
           "file": "src/lib/rate-limit-store-pg.ts",
-          "line": 57,
+          "line": 92,
           "owner": "preparaTabella"
         },
         {
@@ -76978,7 +76978,7 @@
           "primary": false,
           "parent": "altro",
           "file": "src/lib/rate-limit-store-pg.ts",
-          "line": 58,
+          "line": 93,
           "owner": "preparaTabella"
         },
         {
@@ -77030,7 +77030,7 @@
           "primary": false,
           "parent": "altro",
           "file": "src/lib/rate-limit-store-pg.ts",
-          "line": 59,
+          "line": 94,
           "owner": "preparaTabella"
         },
         {
@@ -94111,7 +94111,7 @@
         "source": [
           {
             "file": "src/lib/rate-limit-store-pg.ts",
-            "line": 55
+            "line": 90
           }
         ]
       },
@@ -176301,7 +176301,7 @@
           "tables": {},
           "columns": {}
         },
-        "id": "b8acf384-af2e-462d-b94f-dd99f6da8c11",
+        "id": "77bad0e3-5b0b-4d4c-a5ca-df3bccfcbd09",
         "prevId": "00000000-0000-0000-0000-000000000000"
       },
       "previous": {
