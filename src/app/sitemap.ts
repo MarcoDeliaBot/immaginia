@@ -18,6 +18,16 @@ export const revalidate = 3600;
 
 const SITE = process.env.NEXT_PUBLIC_APP_URL || "https://www.immaginia.com";
 
+// La priorità di ogni pagina localizzata (voce 183 t3, lettera 266): prezzi
+// eredita lo 0,9 che la voce singola gli dava da sempre; roadmap resta 0,5;
+// le altre 0,6.
+const PRIORITA: Record<string, number> = {
+  prezzi: 0.9,
+  "rimuovi-sfondo": 0.6,
+  beta: 0.6,
+  roadmap: 0.5,
+};
+
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const now = new Date();
   // Gli articoli comprendono quelli scritti dal pannello (30/7): senza questa
@@ -47,7 +57,11 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     // Nella sitemap NELLO STESSO COMMIT della pagina: il 27/7 lo Studio Video
     // e' rimasto fuori dai motori per giorni perche' l'audit SEO legge questo
     // elenco, e cio' che non c'e' qui non viene mai controllato.
-    { url: `${SITE}/beta`, lastModified: now, changeFrequency: "monthly", priority: 0.6 },
+    // `/beta` è entrata in PAGINE_LOCALIZZATE (voce 183 t3, lettera 266): le
+    // sue 37 voci vengono dal flatMap qui sotto. `/prezzi` resta SINGOLA a 0,9:
+    // i suoi testi sono ancora italiani — un hreflang che punta a una pagina
+    // in italiano mente (lettera 266: la misura consegna, l'estrazione è la
+    // prossima tranche).
     { url: `${SITE}/immaginia-vs-canva`, lastModified: now, changeFrequency: "monthly", priority: 0.8 },
     { url: `${SITE}/prezzi`, lastModified: now, changeFrequency: "monthly", priority: 0.9 },
     ...PAGINE_LOCALIZZATE.flatMap((slug) =>
@@ -55,7 +69,9 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
         url: `${SITE}/${locale}/${slug}`,
         lastModified: now,
         changeFrequency: (slug === "roadmap" ? "weekly" : "monthly") as "weekly" | "monthly",
-        priority: slug === "roadmap" ? 0.5 : 0.6,
+        // La priorità è della PAGINA, non del gruppo: prezzi 0,9 era il valore
+        // che la sitemap singola gli dava; roadmap resta 0,5 (voce 183).
+        priority: PRIORITA[slug] ?? 0.6,
         alternates: {
           languages: Object.fromEntries([
             ...LANDING_LOCALE_CODES.map((code) => [

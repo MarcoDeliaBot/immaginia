@@ -63,6 +63,8 @@ export const PAGINE_LOCALIZZATE = [
   "collage",
   "diagrammi",
   "sottotitoli",
+  "rimuovi-sfondo",
+  "beta",
 ] as const;
 
 /**

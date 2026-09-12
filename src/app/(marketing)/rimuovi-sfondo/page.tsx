@@ -11,6 +11,11 @@ import {
   BlocchiPagina,
   riscrittura,
 } from "@/lib/page-content-react";
+import { alternativePerPagina } from "@/lib/percorso-lingua";
+import { contenutiPerLingua, BOZZE_NON_VERIFICATE } from "@/features/marketing/landing-contenuti";
+import { AvvisoBozza } from "@/features/marketing/avviso-bozza";
+import { cookies, headers } from "next/headers";
+import { PATHNAME_HEADER, htmlLangDaCookie } from "@/lib/request-locale";
 
 import "../immaginia-landing.css"; // sistema visivo condiviso
 import "./page.css"; // stili specifici della quick action
@@ -25,19 +30,39 @@ import "./page.css"; // stili specifici della quick action
 // motore vero. Il file HTML e' stato tolto: due sorgenti per la stessa pagina
 // sono il difetto che questo progetto ha gia' pagato altrove.
 //
-// Il disegno non cambia: `page.css` e `immaginia-landing.css` sono gli stessi,
-// e le classi qui sotto sono quelle del prototipo approvato.
+// ── VOCE 183 T3 (lettera 266): la pagina parla la lingua del percorso, come
+// le pagine-strumento della 236. `/{locale}/rimuovi-sfondo` riscrive qui e i
+// testi vengono da `landing-contenuti.ts`; i valori calcolati (il peso del
+// modello) restano calcolati qui e riempiono i segnaposto `{modelloMb}`.
+// Le riscritture del pannello (`riscrittura`) restano in italiano: è il
+// residuo dichiarato dall'arresto 235 §4.
 // ─────────────────────────────────────────────────────────────────────────────
 
-export const metadata: Metadata = {
-  // 60 caratteri: oltre, Google tronca (audit 25/7)
-  title: "Rimuovi lo sfondo da un'immagine, gratis · Immaginia",
-  description:
-    "Rimozione sfondo online gratis: carica una foto e ottieni un PNG trasparente in pochi secondi. Senza filigrana, senza account, e senza caricare niente.",
-  // Senza canonical proprio, la pagina dichiarava la home come originale:
-  // equivaleva a chiedere a Google di non indicizzarla (audit 25/7).
-  alternates: { canonical: "/rimuovi-sfondo" },
+// La stessa lettura della roadmap: percorso, poi cookie, poi inglese.
+const linguaRichiesta = async () => {
+  const intestazioni = await headers();
+  const biscotti = await cookies();
+  return htmlLangDaCookie(
+    intestazioni.get(PATHNAME_HEADER),
+    biscotti.get("immaginia.lang")?.value,
+  );
 };
+
+export async function generateMetadata(): Promise<Metadata> {
+  const lingua = await linguaRichiesta();
+  const t = contenutiPerLingua(lingua);
+  return {
+    // 60 caratteri: oltre, Google tronca (audit 25/7)
+    title: t["rimuovi-sfondo.meta.title"],
+    description: t["rimuovi-sfondo.meta.description"],
+    // Senza canonical proprio, la pagina dichiarava la home come originale:
+    // equivaleva a chiedere a Google di non indicizzarla (audit 25/7).
+    alternates: {
+      canonical: "/rimuovi-sfondo",
+      languages: alternativePerPagina("rimuovi-sfondo"),
+    },
+  };
+}
 
 // Il peso del modello NON si scrive a mano: e' la somma dei file dichiarati
 // nella tabella che ne verifica anche l'impronta. Se un giorno il modello
@@ -49,34 +74,26 @@ const MODELLO_MB = Math.round(
   ) / 1_000_000,
 );
 
-// Un array solo per i `<details>` e per il JSON-LD: due elenchi diversi
-// diventerebbero due risposte diverse alla stessa domanda, una per le persone e
-// una per Google.
-const DOMANDE = [
-  {
-    d: "Rimuovere lo sfondo è davvero gratis?",
-    r: "Sì. Carichi, scontorni e scarichi il PNG trasparente senza pagare e senza registrarti. Nessuna filigrana sul risultato.",
-  },
-  {
-    d: "Le mie immagini vengono caricate da qualche parte?",
-    r: `No, e non è una promessa: è come funziona. Lo scontorno gira dentro il tuo browser, quindi la foto non parte mai verso un server — nostro o di altri. L'unica cosa che il browser scarica è il modello (~${MODELLO_MB} MB, la prima volta), che poi resta in memoria per le volte successive.`,
-  },
-  {
-    d: "Che qualità hanno i bordi?",
-    r: "Il modello gestisce dettagli difficili come capelli, pelo e trasparenze. Nell'editor puoi poi rifinire il bordo a mano con il pennello di ripristino.",
-  },
-  {
-    d: "Quanto pesa la prima volta?",
-    r: `Il modello è di circa ${MODELLO_MB} MB e si scarica una sola volta: dalla seconda immagine in poi parte subito. Su rete mobile conviene saperlo prima, ed è il motivo per cui c'è scritto qui invece che dopo.`,
-  },
-  {
-    d: "Posso cambiare lo sfondo dopo averlo tolto?",
-    r: "Sì, nell'editor: metti il soggetto su un colore, una foto o una scena generata con l'AI. Il PNG scaricato lo puoi anche riaprire dove preferisci.",
-  },
-];
+// I segnaposto della lingua: stessa sostituzione di `i18n/index.ts`.
+const riempi = (s: string, valori: Record<string, string | number>): string =>
+  Object.entries(valori).reduce(
+    (testo, [k, v]) => testo.replaceAll(`{${k}}`, String(v)),
+    s,
+  );
 
 export default async function RimuoviSfondoPage() {
   const contenuto = await contenutoPubblicatoDiPagina("rimuovi-sfondo");
+  const lingua = await linguaRichiesta();
+  const t = contenutiPerLingua(lingua);
+  const corta = String(lingua ?? "").trim().toLowerCase().slice(0, 2);
+  const èBozza = BOZZE_NON_VERIFICATE.includes(corta);
+  // Un array solo per i `<details>` e per il JSON-LD: due elenchi diversi
+  // diventerebbero due risposte diverse alla stessa domanda, una per le persone e
+  // una per Google.
+  const DOMANDE = t["rimuovi-sfondo.faq.domande"].map((d, i) => ({
+    d,
+    r: riempi(t["rimuovi-sfondo.faq.risposte"][i] ?? "", { modelloMb: MODELLO_MB }),
+  }));
   return (
     <>
       <header className="qa-nav" data-od-id="qa-nav">
@@ -107,7 +124,8 @@ export default async function RimuoviSfondoPage() {
         />
       </div>
 
-      <main id="content">
+      <main id="content" lang={lingua ?? "it"} data-bozza={èBozza ? "true" : undefined}>
+        {èBozza && <AvvisoBozza testo={t.avvisoBozza} />}
         <section className="qa-hero container" data-od-id="qa-hero">
           <span className="pill pill-magia" style={{ marginInline: "auto" }}>
             <span className="spark" style={{ width: 13, height: 13 }}>
@@ -115,29 +133,23 @@ export default async function RimuoviSfondoPage() {
                 <path d="M12 0c.55 6.1 5.85 11.4 12 12-6.15.6-11.45 5.9-12 12-.55-6.1-5.85-11.4-12-12C6.15 11.4 11.45 6.1 12 0Z" />
               </svg>
             </span>{" "}
-            Rimozione sfondo AI
+            {t["rimuovi-sfondo.pill"]}
           </span>
           <h1>
             {riscrittura(contenuto, "hero", "heading") ?? (
               <>
-                Rimuovi lo sfondo da un&apos;immagine.{" "}
-                <span className="em">Gratis.</span>
+                {t["rimuovi-sfondo.h1"]}{" "}
+                <span className="em">{t["rimuovi-sfondo.h1.em"]}</span>
               </>
             )}
           </h1>
           <p className="lead">
-            {riscrittura(contenuto, "hero", "body") ?? (
-              <>
-                Carica una foto, l&apos;AI scontorna il soggetto e scarichi il
-                PNG trasparente. Nessuna registrazione, nessuna filigrana — e la
-                foto non lascia il tuo browser.
-              </>
-            )}
+            {riscrittura(contenuto, "hero", "body") ?? t["rimuovi-sfondo.lead"]}
           </p>
           <div className="qa-badges">
-            <span className="pill">100% gratis</span>
-            <span className="pill">Senza filigrana</span>
-            <span className="pill">Gira nel tuo browser</span>
+            {t["rimuovi-sfondo.badges"].map((badge) => (
+              <span key={badge} className="pill">{badge}</span>
+            ))}
           </div>
         </section>
 
@@ -145,21 +157,13 @@ export default async function RimuoviSfondoPage() {
 
         <section className="qa-sec container" data-od-id="qa-steps">
           <div className="steps">
-            <div className="step">
-              <span className="n num">1</span>
-              <h3>Carica</h3>
-              <p>Trascini, incolli o scegli una foto. Persone, prodotti, animali, loghi.</p>
-            </div>
-            <div className="step">
-              <span className="n num">2</span>
-              <h3>La magia scontorna</h3>
-              <p>Il modello riconosce il soggetto e taglia lo sfondo, capelli inclusi.</p>
-            </div>
-            <div className="step">
-              <span className="n num">3</span>
-              <h3>Scarica o continua</h3>
-              <p>PNG trasparente gratis, oppure apri l&apos;editor per cambiare sfondo e formato.</p>
-            </div>
+            {t["rimuovi-sfondo.steps"].map((step, i) => (
+              <div className="step" key={step.title}>
+                <span className="n num">{i + 1}</span>
+                <h3>{step.title}</h3>
+                <p>{step.text}</p>
+              </div>
+            ))}
           </div>
         </section>
 
@@ -170,9 +174,9 @@ export default async function RimuoviSfondoPage() {
         >
           <div style={{ textAlign: "center", maxWidth: "40ch", margin: "0 auto 40px" }}>
             <span className="eyebrow" style={{ justifyContent: "center" }}>
-              Domande frequenti
+              {t["rimuovi-sfondo.faq.titolo"]}
             </span>
-            <h2 style={{ marginTop: 12 }}>Tutto quello che chiedono su Google.</h2>
+            <h2 style={{ marginTop: 12 }}>{t["rimuovi-sfondo.faq.sottotitolo"]}</h2>
           </div>
           <div className="faq">
             {DOMANDE.map((q, i) => (
@@ -229,15 +233,15 @@ export default async function RimuoviSfondoPage() {
             />
             <div style={{ position: "relative" }}>
               <h2 style={{ color: "#fff" }}>
-                Serviva solo togliere lo sfondo?
+                {t["rimuovi-sfondo.cta.titolo.a"]}
                 <br />
-                Puoi fare molto di più.
+                {t["rimuovi-sfondo.cta.titolo.b"]}
               </h2>
               <p className="lead" style={{ color: "#C9C0E4", margin: "14px auto 28px" }}>
-                Cambia formato, aggiungi testo, genera una scena. Sempre gratis.
+                {t["rimuovi-sfondo.cta.testo"]}
               </p>
               <Link href="/dashboard" className="btn btn-magia btn-lg">
-                Continua a modificare in Immaginia
+                {t["rimuovi-sfondo.cta.bottone"]}
               </Link>
             </div>
           </div>

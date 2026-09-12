@@ -7,6 +7,7 @@ import {
   contenutiPerLingua,
   testiStrumento,
 } from "./tool-landing-contenuti";
+import { AvvisoBozza } from "./avviso-bozza";
 import { contenutoPubblicatoDiPagina } from "@/lib/server/contenuto-pagina";
 import { BlocchiPagina, testoSezione } from "@/lib/page-content-react";
 import type { EditablePage } from "@/lib/page-content";
@@ -140,15 +141,7 @@ export const ToolLanding = async ({
           </nav>
         </header>
 
-        {èBozza && (
-          <p
-            data-testid="strumento-avviso-bozza"
-            data-bozza="true"
-            className="mt-6 rounded-xl border border-amber-400/30 bg-amber-400/10 px-4 py-3 text-[14px] text-amber-200"
-          >
-            {t.avvisoBozza}
-          </p>
-        )}
+        {èBozza && <AvvisoBozza testo={t.avvisoBozza} />}
 
         {/* La briciola sta SOTTO l'intestazione e sopra il titolo: e' il posto
             in cui una persona la cerca, ed e' anche l'ordine di lettura di uno

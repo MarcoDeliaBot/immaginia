@@ -44,8 +44,19 @@ test("le decisioni del percorso coprono i tre nuovi slug", () => {
   assert.equal(decisionePercorso("/prezzi"), null);
 });
 
-test("PAGINE_LOCALIZZATE: quattro slug, la roadmap è una di loro", () => {
-  assert.deepEqual([...PAGINE_LOCALIZZATE], ["roadmap", "collage", "diagrammi", "sottotitoli"]);
+test("PAGINE_LOCALIZZATE: i quattro slug della 236 sono tutti, e cresce solo con i testi pronti", () => {
+  // Dal 12/9 (lettera 266) l'elenco ha le due superfici nuove: cresce quando
+  // i testi della pagina esistono per lingua, mai prima — un hreflang che
+  // punta a una pagina italiana mente.
+  assert.deepEqual([...PAGINE_LOCALIZZATE], [
+    "roadmap",
+    "collage",
+    "diagrammi",
+    "sottotitoli",
+    "rimuovi-sfondo",
+    "beta",
+  ]);
+  assert.ok(!(PAGINE_LOCALIZZATE as readonly string[]).includes("prezzi"), "prezzi ha testi italiani: senza estrazione l'hreflang mente");
 });
 
 test("contenutiPerLingua: lingua ignota e lunga → inglese, corta giusta", () => {
