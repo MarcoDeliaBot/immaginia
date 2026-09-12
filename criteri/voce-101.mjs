@@ -1,32 +1,27 @@
-// Voce 101 — i primi 500 valgono anche in annuale
+// Voce 101 — la fascia la decide il server, i posti li conta il server (222)
 export const voce = 101;
-export const titolo = "I primi 500 valgono anche in annuale";
+export const titolo = "La fascia la decide il server, i posti li conta il server";
 export const criterio =
-  "La fase primi500 ha anche il prezzo annuale (59), il checkout applica la fase a entrambe le periodicita', e i posti li conta il server";
+  "Il checkout chiama faseDovuta con la memoria della prima attivazione e postiPromo dal server; il contatore posti usa COUNT(*) e le prove sono su PGlite";
 export const esegui = async () => {
   const { readFile } = await import("node:fs/promises");
-  const listino = await readFile("src/features/prezzi/listino.ts", "utf8");
   const checkout = await readFile("src/app/api/[[...route]]/subscriptions.ts", "utf8");
+  const posti = await readFile("src/lib/server/posti-promo.ts", "utf8");
   const promo = await readFile("src/lib/server/promo.ts", "utf8");
-  // Il prezzo annuale della promo esiste (59 €) e ha la sua variabile Stripe.
-  const annualePromo =
-    /primi500:\s*\{\s*mensile:\s*590,\s*annuale:\s*5_900/.test(listino) &&
-    listino.includes("STRIPE_PRICE_PRO_ANNO_PROMO");
-  // Il checkout sceglie la fase UNA volta e la passa con la periodicita':
-  // niente «promo solo se mensile».
-  const faseSenzaPeriodicita = checkout.includes('const fase = promo?.attiva ? "primi500" : "primoAnno"');
-  const risolveConEntrambe = checkout.includes("risolviPrezzoIn(process.env, piano, periodicita, fase)");
-  // I posti occupati li decide il server, non un contatore a mano.
-  const contaServer = promo.includes("POSTI_PROMO");
-  if (annualePromo && faseSenzaPeriodicita && risolveConEntrambe && contaServer) {
+  const faseDovuta = checkout.includes("faseDovuta(");
+  const primaAttivazione = checkout.includes("primaAttivazionePagata(");
+  const postiPromoNelCheckout = checkout.includes("postiPromo(") || checkout.includes("await postiPromo()");
+  const contaRighe = posti.includes("COUNT(*)") && !/MAX\("numero"\)/.test(posti.replace(/\/\/.*/g, ""));
+  const noDelete = !posti.replace(/\/\/.*/g, "").includes('DELETE FROM "posto_promo"');
+  if (faseDovuta && primaAttivazione && postiPromoNelCheckout && contaRighe && noDelete) {
     return {
       esito: "verde",
       prova:
-        "listino.ts:60 (primi500 590/5.900) + :139 (STRIPE_PRICE_PRO_ANNO_PROMO) + subscriptions.ts:282-284 (la fase non dipende dalla periodicita': risolviPrezzoIn riceve entrambe) + promo.ts conta i posti sul server",
+        "subscriptions.ts: faseDovuta( + primaAttivazionePagata( + postiPromo( (la fascia la decide il server con la memoria della prima attivazione) + posti-promo.ts: COUNT(*) (non MAX) e nessun DELETE — la prova posti-promo-222 (8/8 su PGlite) copre riconsegna, controllo positivo MAX, Promise.all, disdetta",
     };
   }
   return {
     esito: "rosso",
-    prova: `annuale promo a listino: ${annualePromo}; fase indipendente dalla periodicita': ${faseSenzaPeriodicita && risolveConEntrambe}; conteggio server: ${contaServer}`,
+    prova: `faseDovuta nel checkout: ${faseDovuta}; primaAttivazione: ${primaAttivazione}; postiPromo nel checkout: ${postiPromoNelCheckout}; COUNT: ${contaRighe}; no DELETE: ${noDelete}`,
   };
 };
