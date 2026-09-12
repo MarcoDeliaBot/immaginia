@@ -314,3 +314,30 @@ export const daMusicaLegacy = (
     volume: blocca(musica.volume, 0, 1),
   };
 };
+
+// ─────────────────────────────────────────────────────────────────────────────
+// VOCE 165, tranche 2 (244) — L'AUDIO ENTRA NELLA CRONOLOGIA.
+//
+// Il documento porta le tracce SENZA i byte (il gancio è `assetId`): quando
+// «Annulla» o «Ripristina» rimette un documento, le tracce salvate devono
+// ritrovare i byte vivi della sessione, o l'anteprima resta muta.
+//
+// La ricerca è per `assetId`, NON per id: le metà di un taglio condividono i
+// byte ma la destra nasce con un id nuovo — dopo «Annulla» delle forbici i
+// vivi sono tornati a una traccia sola, e «Ripristina» deve rimettere DUE
+// barre che puntano allo stesso file. Cercando per id, la destra cadrebbe.
+// Una traccia senza vivi cade: silenzio, non un <audio> morto.
+// ─────────────────────────────────────────────────────────────────────────────
+export const riattaccaAudio = <
+  V extends { traccia: TracciaAudio; file: File; url: string; durataSorgente: number },
+>(
+  salvate: readonly TracciaAudio[],
+  vivi: readonly V[],
+): V[] =>
+  salvate.flatMap((s) => {
+    const vivo = vivi.find((v) => v.traccia.assetId === s.assetId);
+    if (!vivo) return [];
+    // i tempi tornano dal DOCUMENTO (la cronologia dice dove stava la traccia),
+    // i byte dal vivo: meglio dei due mondi, e nessuna copia di File.
+    return [{ ...vivo, traccia: s }];
+  });

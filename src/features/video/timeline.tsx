@@ -51,8 +51,10 @@ import {
   assignLanes,
   clipSpans,
   formatRuler,
+  formattaIstante,
   laneCount,
   moveOverlay,
+  puntiAudio,
   pxToTime,
   resizeOverlay,
   rulerStep,
@@ -229,7 +231,14 @@ export const VideoTimeline = ({
 
   const larghezza = timelineWidth(total, pxPerSec);
   const spans = clipSpans(clips);
-  const punti = snapPoints(clips, playhead, total);
+  // VOCE 165, tranche 2 (244): i bordi delle ALTRE tracce audio entrano nei
+  // punti notevoli SOLO mentre si trascina una barra (l'esclusione toglie
+  // quella che si muove): clip e testi continuano ad agganciarsi come prima,
+  // ai punti di sempre.
+  const punti =
+    drag?.tipo === "audio"
+      ? snapPoints(clips, playhead, total, puntiAudio(audioRef.current, drag.id))
+      : snapPoints(clips, playhead, total);
   // Corsie: due testi che si sovrappongono nel tempo non stanno sulla stessa
   // riga, o si coprono a vicenda e non si capisce quale si sta afferrando.
   const corsie = assignLanes(overlays);
@@ -304,6 +313,15 @@ export const VideoTimeline = ({
           0,
           drag.startIniziale + (istanteDa(e.clientX) - istanteDa(drag.inizioX)),
         );
+        // VOCE 165, tranche 2 (244) — D1: CONTROL (o ⌘) SPEGNE la calamita per
+        // il gesto, lo stesso tasto che la 210 usa sul foglio per ignorare le
+        // guide. La posizione resta quella grezza del mouse e la guida, se
+        // era accesa, si spegne finché il controllo è giù.
+        if (e.ctrlKey || e.metaKey) {
+          setAggancio(null);
+          onMoveAudioRef.current(drag.id, bersaglio - a.start, true);
+          return;
+        }
         const s = snapTime(bersaglio, punti, pxPerSec);
         setAggancio(s.snapped);
         onMoveAudioRef.current(drag.id, s.time - a.start, true);
@@ -858,6 +876,18 @@ export const VideoTimeline = ({
                       className="absolute left-0 top-0 h-full w-2 cursor-ew-resize bg-foreground/10"
                     />
                     <span className="truncate px-2.5">🎵 {a.name}</span>
+                    {drag?.tipo === "audio" && drag.id === a.id && (
+                      // VOCE 165, tranche 2 (244) — D2: mentre trascini, la
+                      // barra dice DOVE sta posando: l'INIZIO della traccia,
+                      // in m:ss.d come il righello (formattaIstante). Al
+                      // rilascio sparisce: `drag` torna null.
+                      <span
+                        data-testid="tl-audio-tempo"
+                        className="ml-auto shrink-0 rounded bg-foreground/80 px-1 py-0.5 text-[10px] tabular-nums text-background"
+                      >
+                        {formattaIstante(a.start)}
+                      </span>
+                    )}
                     <span
                       data-edge="fine"
                       data-testid={`tl-audio-${a.id}-end`}

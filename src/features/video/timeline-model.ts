@@ -64,8 +64,35 @@ export const clipSpans = <T extends VideoClip>(clips: T[]): ClipSpan<T>[] =>
   );
 
 /**
+ * VOCE 165, tranche 2 (244): i bordi delle ALTRE tracce audio — inizio e fine
+ * di ognuna, tranne quella che si sta trascinando (`escludiId`): una barra che
+ * si agganciasse a sé stessa si inchioderebbe al primo movimento.
+ *
+ * Una traccia di durata zero (il valore che nasce prima che la pagina legga la
+ * durata del file) porta solo il proprio inizio: una fine a `start + 0` è lo
+ * stesso punto, e un doppione non dice nulla di nuovo.
+ */
+export const puntiAudio = (
+  tracce: readonly { id: string; start: number; durata: number }[],
+  escludiId: string,
+): number[] => {
+  const punti: number[] = [];
+  for (const t of tracce) {
+    if (t.id === escludiId) continue;
+    punti.push(t.start);
+    if (t.durata > 0) punti.push(t.start + t.durata);
+  }
+  return punti;
+};
+
+/**
  * I punti a cui vale la pena agganciarsi: inizio e fine di ogni clip, la testina
  * di riproduzione, lo zero e la fine del montaggio.
+ *
+ * `extra` (voce 165 tranche 2) sono i bordi delle altre tracce audio, che il
+ * chiamante passa solo mentre trascina una barra: le clip e i testi NON
+ * cambiano punti — non si aggancia agli altri testi di proposito, e l'audio
+ * non deve rubare l'aggancio a chi non lo chiede.
  *
  * Non si aggancia agli altri testi di proposito: due titoli che si toccano non
  * sono un allineamento che qualcuno cerca, mentre un titolo che parte esatto
@@ -75,11 +102,13 @@ export const snapPoints = (
   clips: VideoClip[],
   playhead: number,
   total: number,
+  extra: number[] = [],
 ): number[] => {
   const punti = [0, total, playhead];
   for (const s of clipSpans(clips)) {
     punti.push(s.start, s.end);
   }
+  punti.push(...extra);
   return [...new Set(punti.filter((p) => Number.isFinite(p) && p >= 0))].sort(
     (a, b) => a - b,
   );
@@ -110,6 +139,19 @@ export const snapTime = (
     return { time: migliore, snapped: migliore };
   }
   return { time, snapped: null };
+};
+
+/**
+ * VOCE 165, tranche 2 (244): `m:ss.d` — il tempo che la barra audio mostra
+ * mentre la si trascina. È la logica di `fmtT` della pagina dello Studio
+ * Video, spostata qui identica (stesso `toFixed`, stessa sporcatura): due
+ * formattazioni dello stesso istante che divergono sono due lingue, e la
+ * timeline e il pannello devono parlare quella giusta.
+ */
+export const formattaIstante = (sec: number): string => {
+  const m = Math.floor(sec / 60);
+  const ss = (sec - m * 60).toFixed(1);
+  return `${m}:${ss.padStart(4, "0")}`;
 };
 
 /**
