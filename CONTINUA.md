@@ -25,6 +25,21 @@
 > estratta per verificare che non compaia una chiave grezza al posto del testo.
 
 
+## 12 settembre 2026 — La 247: i grafici si ridisegnano davvero (la prova sui pixel)
+
+Fusa la **lettera 247** (voce 139 chiusura, `248e036f`): un solo file,
+`e2e/smoke-modifica-grafici.mjs` (+184), zero prodotto. La sezione 4b «I
+PIXEL» fotografa la tela (impronta FNV-1a, pixel non vuoti, colore del centro
+barra) e pretende che il disegno cambi: i check della smoke salgono **73 → 84**
+e il controllo positivo sul prodotto è stato misurato dal ramo (applicaDati
+ridotto a cambiare solo chartData → impronta ferma a modello cambiato:
+esattamente il difetto catturato). Deviazioni oneste: la legenda non esiste
+per il grafico a barre semplice (haLegenda = pie/donut/per-serie) — la misura
+gira sugli assi; il rettangolo si prende in coordinate viewport con la matrice
+del gruppo (il (true,true) della lettera misurava un rettangolo finto).
+Verifica di fusione: grafici-* 78/0, suite 6316/0, typecheck 0, coerenza
+1035/1036. **Resta dichiarato: verifica sul vivo della smoke su build vero.**
+
 ## 12 settembre 2026 — Il giro di Gemello 1: 238, 239, 240, 243, 244, 245 fuse (241 inesistente, 242 in corso)
 
 Sei fusioni da rami claude (238 base 3a43ca49, le altre su e5ef9bad; zero
