@@ -25,6 +25,31 @@
 > estratta per verificare che non compaia una chiave grezza al posto del testo.
 
 
+## 12 settembre 2026 — Il giro di Gemello 1: 238, 239, 240, 243, 244, 245 fuse (241 inesistente, 242 in corso)
+
+Sei fusioni da rami claude (238 base 3a43ca49, le altre su e5ef9bad; zero
+sovrapposizioni fra loro): **238** sottolineatura fantasma/etichetta Pippo
+(OFF è OFF anche sui progetti salvati: stiliSenza per carattere); **239**
+francobollo dentellato ridisegnato al resize col vincolo di faccia (a 400×400
+i 40 punti coincidono con le starPts storiche); **240** «Trasforma in
+cornice» dal menu contestuale (la foto del meccanismo C viene recuperata e il
+bake la ridipinge; smoke 28/0); **243** Ctrl+rotella al puntatore e doppio
+clic al 100%; **244** calamita + Annulla per trascinamento e forbici audio
+(riattaccaAudio ritrova i byte per assetId; D3 aperta: removeMusic non è
+annullabile — tranche 3 con cestino); **245** «Rimuovi dalla mia raccolta»
+con Annulla di 10 secondi (sonner differito: 135 kB). Prove per lettera
+verde + suite completa **6316/0**, typecheck 0, lint 0, i18n 0 difetti,
+coerenza 1035/1036 (resta il quarto criterio).
+
+⚠️ **Ricevuta 241 non conforme**: dichiarava il ramo
+`claude/241-foto-sulla-cornice` spinto con i commit `66dcc27fc` e
+`161b83494` — il ramo NON esiste su origin e i due sha NON esistono nel
+repository. Niente da fondere; la foto-trascinata-sulla-forma resta da
+rifare da zero. Stessa famiglia delle falsità di stamattina (c15b7f2,
+«origin ha fino a 0007»). **242 (pannello Scarica V2)**: ricevuta di stato
+onesta — progettata, cura scritta in locale ma non installata né spinta:
+rimane in carico all'esecutore.
+
 ## 12 settembre 2026 — Il giro del pomeriggio: 260, 263, 266, 267 fuse, 0014 in produzione, tre criteri rossi spenti
 
 Quattro fusioni in sequenza (tutte da rami del mattino, basi e5ef9bad, zero
