@@ -38,6 +38,7 @@ import {
   useState,
 } from "react";
 import { SlidersHorizontal } from "lucide-react";
+import { zoomAlPunto, zoomDopoRotella } from "@/features/editor/utils/zoom-barra";
 
 import { ResponseType } from "@/features/projects/api/use-get-project";
 import { useUpdateProject } from "@/features/projects/api/use-update-project";
@@ -1726,6 +1727,43 @@ export const Editor = ({ initialData, demo, initialTool, ospite }: EditorProps) 
       }
     };
 
+    // ── VOCE 309, tranche 2 (incarico 243): CTRL/⌘+ROTELLA zooma attorno al
+    // puntatore, come Canva e come il pizzico. ⚠️ D2: la rotella NUDA resta
+    // com'è oggi (niente): il pan a rotella è fuori territorio. ⚠️ La guardia
+    // __patShift: la foto dentro la forma possiede la rotella
+    // (editor-shape-image) e il suo stopPropagation non fa arrivare l'evento
+    // fin qui: la guardia è la cintura. ⚠️ preventDefault: senza, Ctrl+rotella
+    // ingrandisce la PAGINA.
+    const onWheelZoom = (evento: WheelEvent) => {
+      if (!(evento.ctrlKey || evento.metaKey)) return;
+      if ((canvas as unknown as { __patShift?: boolean }).__patShift) return;
+      evento.preventDefault();
+      const rect = el.getBoundingClientRect();
+      zoomAlPunto(
+        canvas,
+        new fabric.Point(
+          evento.clientX - rect.left,
+          evento.clientY - rect.top,
+        ),
+        zoomDopoRotella(canvas.getZoom(), evento.deltaY),
+      );
+      canvas.requestRenderAll();
+    };
+    el.addEventListener("wheel", onWheelZoom, { passive: false });
+
+    // ── VOCE 309, tranche 2 (incarico 243): il DOPPIO CLIC sul foglio vuoto
+    // torna al 100 % attorno al punto cliccato. I quattro ascoltatori
+    // esistenti tengono i loro bersagli; il clic singolo sulla percentuale
+    // fa già 100 % (D3: un doppio lì sarebbe due clic uguali).
+    const onDoppioClicZoom = (evento: fabric.IEvent) => {
+      const bersaglio = evento.target;
+      if (bersaglio && bersaglio.name !== "clip") return;
+      const puntatore = canvas.getPointer(evento.e);
+      zoomAlPunto(canvas, { x: puntatore.x, y: puntatore.y }, 1);
+      canvas.requestRenderAll();
+    };
+    canvas.on("mouse:dblclick", onDoppioClicZoom);
+
     el.addEventListener("touchstart", onTouchStart, { passive: false });
     el.addEventListener("touchmove", onTouchMove, { passive: false });
     el.addEventListener("touchend", onTouchEnd);
@@ -1735,6 +1773,8 @@ export const Editor = ({ initialData, demo, initialTool, ospite }: EditorProps) 
       el.removeEventListener("touchmove", onTouchMove);
       el.removeEventListener("touchend", onTouchEnd);
       el.removeEventListener("touchcancel", onTouchEnd);
+      el.removeEventListener("wheel", onWheelZoom);
+      canvas.off("mouse:dblclick", onDoppioClicZoom);
     };
   }, [editor]);
 
