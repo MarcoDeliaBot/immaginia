@@ -55,6 +55,11 @@ import type { enPlanner } from "./en-planner";
 import type { enNp } from "./en-np";
 import type { enSettings } from "./en-settings";
 import type { enCommunity } from "./en-community";
+import type { enAdmin } from "./en-admin";
+import type { enDashboard } from "./en-dashboard";
+import type { enMessaggi } from "./en-messaggi";
+import type { enStudio } from "./en-studio";
+import type { enMemories } from "./en-memories";
 
 /** Ogni chiave che un dizionario deve avere: quelle base piu' quelle estratte. */
 export type TranslationKey =
@@ -95,5 +100,10 @@ export type TranslationKey =
   | keyof typeof enNp
   | keyof typeof enSettings
   | keyof typeof enCommunity
+  | keyof typeof enAdmin
+  | keyof typeof enDashboard
+  | keyof typeof enMessaggi
+  | keyof typeof enStudio
+  | keyof typeof enMemories
   | keyof typeof enBlogAi
   | keyof typeof enNotif;

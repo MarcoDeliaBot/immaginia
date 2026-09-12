@@ -32,6 +32,11 @@ import {
 import { cn } from "@/lib/utils";
 import { useI18n } from "@/lib/i18n";
 import type { TranslationKey } from "@/lib/i18n";
+import { enDashboard } from "@/lib/i18n/en-dashboard";
+import { registraDizionarioExtra } from "@/lib/i18n/extra";
+
+// Voce 32 (lettera 263): chi le mostra le registra — fuori dal pacchetto iniziale.
+registraDizionarioExtra(enDashboard);
 
 export const QualityPanel = ({ progetti }: { progetti: ProjectLike[] }) => {
   const { t } = useI18n();

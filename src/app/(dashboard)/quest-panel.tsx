@@ -24,6 +24,10 @@ import { PACCHETTI_PREMIO } from "@/features/editor/utils/premi-livello";
 
 import { registraDizionarioExtra } from "@/lib/i18n/extra";
 import { enQuest } from "@/lib/i18n/en-quest";
+import { enDashboard } from "@/lib/i18n/en-dashboard";
+
+// Voce 32 (lettera 263): chi le mostra le registra — fuori dal pacchetto iniziale.
+registraDizionarioExtra(enDashboard);
 
 // Le stringhe di Quest stanno fuori dal pacchetto iniziale (voce 32): chi le
 // usa se le porta dietro, cosi' l'editor non le scarica mai.

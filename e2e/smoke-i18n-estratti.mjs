@@ -110,6 +110,23 @@ const PAGINE = {
   // delle chiavi (`brand.*`), non dal nome del file che le contiene. Scritto
   // col nome del file, questo controllo era rosso.
   notif: ["/dev/notif-preview"],
+  // ── La coda lunga della voce 32, uscita il 12/9 (lettera 263) ──────────
+  // Ogni prefisso nuovo ha la superficie che lo mostra davvero: /admin
+  // senza chiave d'avvio mostra il modulo (dichiarato, come per blogAi);
+  // la dashboard e le sue anteprime /dev/* coprono il resto.
+  admin: ["/admin"],
+  quality: ["/dev/dashboard-preview"],
+  attivita: ["/dev/dashboard-preview"],
+  data: ["/dev/dashboard-preview"],
+  premi: ["/dev/dashboard-preview"],
+  messages: ["/messages", "/contatti"],
+  nav: ["/contatti", "/gallery"],
+  collections: ["/gallery"],
+  tags: ["/d"],
+  a11y: ["/video"],
+  memories: ["/memories"],
+  footer: ["/sign-in", "/sign-up"],
+
   // ── Il gruppo uscito il 2/9 (voce 32, incarico 58) ────────────────────
   // ⚠️ `blogAi` si vede solo in /admin, che pretende la chiave d'avvio: senza, la pagina mostra il modulo della chiave e le stringhe del gruppo non si vedono — dichiarato, come per `ordine` e `quest`.
   blogAi: ["/admin"],

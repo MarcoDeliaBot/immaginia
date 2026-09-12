@@ -31,6 +31,10 @@ import { cleanTag, saveTags } from "@/features/social/tags";
 import { ReportDialog } from "@/features/social/report-dialog";
 import { enSocial } from "@/lib/i18n/en-social";
 import { registraDizionarioExtra } from "@/lib/i18n/extra";
+import { enMessaggi } from "@/lib/i18n/en-messaggi";
+
+// Voce 32 (lettera 263): chi le mostra le registra — fuori dal pacchetto iniziale.
+registraDizionarioExtra(enMessaggi);
 
 // Le stringhe di questa superficie vivono fuori dal pacchetto iniziale
 // (voce 32): chi le mostra le registra all'import. Sincrono di proposito —

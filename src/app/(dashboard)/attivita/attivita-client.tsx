@@ -18,11 +18,17 @@ import { History, Lock } from "lucide-react";
 
 import { useI18n, type TranslationKey } from "@/lib/i18n";
 import {
+
   busiestDay,
   countByAction,
   groupActivityByDay,
   type ActivityRow,
 } from "@/lib/activity-view";
+import { registraDizionarioExtra } from "@/lib/i18n/extra";
+import { enDashboard } from "@/lib/i18n/en-dashboard";
+
+// Voce 32 (lettera 263): chi le mostra le registra — fuori dal pacchetto iniziale.
+registraDizionarioExtra(enDashboard);
 
 const ACTION_KEYS: Record<string, TranslationKey> = {
   "project.create": "activity.create",

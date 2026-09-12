@@ -1,5 +1,10 @@
 "use client";
 
+import { registraDizionarioExtra } from "@/lib/i18n/extra";
+import { enMemories } from "@/lib/i18n/en-memories";
+
+registraDizionarioExtra(enMemories);
+
 // ─────────────────────────────────────────────────────────────────────────────
 // MEMORIES (voce 150, incarico 304) — la superficie delle raccolte.
 //

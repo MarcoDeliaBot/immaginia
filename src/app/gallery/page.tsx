@@ -26,8 +26,8 @@ import { toggleLikeRequest } from "@/features/social/like";
 import { SavedView } from "@/features/social/saved-view";
 import { enSocial } from "@/lib/i18n/en-social";
 import { enGallery } from "@/lib/i18n/en-gallery";
-import { registraDizionarioExtra } from "@/lib/i18n/extra";
 import {
+
   accodaRisposta,
   apriRichiesta,
   azzeraSeCambiata,
@@ -36,6 +36,11 @@ import {
   urlScorsa,
   type StatoScorsa,
 } from "@/features/social/scorsa-galleria";
+import { registraDizionarioExtra } from "@/lib/i18n/extra";
+import { enDashboard } from "@/lib/i18n/en-dashboard";
+
+// Voce 32 (lettera 263): chi le mostra le registra — fuori dal pacchetto iniziale.
+registraDizionarioExtra(enDashboard);
 
 // Le stringhe di questa superficie vivono fuori dal pacchetto iniziale
 // (voce 32): chi le mostra le registra all'import. Sincrono di proposito —
