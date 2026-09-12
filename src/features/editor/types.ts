@@ -785,6 +785,14 @@ export interface Editor extends ReturnType<typeof import("./utils/campaign-bridg
    * cornici o la foto non è entrata.
    */
   riempiGruppoCornici: (url: string, gruppo: fabric.Group) => Promise<number>;
+  /** VOCE 302, tranche 1 (incarico 240): una forma chiusa diventa cornice
+   *  porta-foto a tutti gli effetti. Torna la cornice promossa, o `null` se
+   *  la promozione è rifiutata (immagini, testi, già cornice, bloccati,
+   *  clip del foglio). */
+  trasformaInCornice: (
+    target?: fabric.Object,
+    opzioni?: { salva?: boolean },
+  ) => fabric.Object | null;
   /**
    * Riempie le celle vuote del collage in ordine di lettura.
    *

@@ -3254,4 +3254,6 @@ export const sq: Record<TranslationKey, string> = {
   "hero.sfondoPrompt": "Përshkruaj skenën: vetëm sfondi, tekstet mbeten të tuat",
   "hero.sfondoGenera": "Gjenero sfondin",
   "hero.sfondoNiente": "Kjo fletë nuk ka sfond për t'u zëvendësuar",
+  "ctx.makeFrame": "Shndërro në kornizë",
+  "ctx.makeFrame.failed": "Kjo formë nuk është e mbyllur",
 };

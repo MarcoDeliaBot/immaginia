@@ -3257,4 +3257,6 @@ export const fi: Record<TranslationKey, string> = {
   "hero.sfondoPrompt": "Kuvaile kohtaus: vain tausta, tekstit pysyvät sinun",
   "hero.sfondoGenera": "Luo tausta",
   "hero.sfondoNiente": "Tällä lehdellä ei ole korvattavaa taustaa",
+  "ctx.makeFrame": "Muuta kehykseksi",
+  "ctx.makeFrame.failed": "Tämä muoto ei ole suljettu",
 };

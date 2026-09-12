@@ -3257,4 +3257,6 @@ export const lt: Record<TranslationKey, string> = {
   "hero.sfondoPrompt": "Aprašyk sceną: tik fonas, tekstai lieka tavo",
   "hero.sfondoGenera": "Sukurti foną",
   "hero.sfondoNiente": "Šis lapas neturi fono, kurį būtų galima pakeisti",
+  "ctx.makeFrame": "Paversti rėmeliu",
+  "ctx.makeFrame.failed": "Ši forma neuždaryta",
 };

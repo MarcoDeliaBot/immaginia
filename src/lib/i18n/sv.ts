@@ -3257,4 +3257,6 @@ export const sv: Record<TranslationKey, string> = {
   "hero.sfondoPrompt": "Beskriv scenen: bara bakgrunden, texterna är fortfarande dina",
   "hero.sfondoGenera": "Skapa bakgrunden",
   "hero.sfondoNiente": "Detta blad har ingen bakgrund att ersätta",
+  "ctx.makeFrame": "Gör om till ram",
+  "ctx.makeFrame.failed": "Den här formen är inte stängd",
 };

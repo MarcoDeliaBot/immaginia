@@ -3257,4 +3257,6 @@ export const de: Record<TranslationKey, string> = {
   "hero.sfondoPrompt": "Beschreibe die Szene: nur der Hintergrund, die Texte bleiben deine",
   "hero.sfondoGenera": "Hintergrund erzeugen",
   "hero.sfondoNiente": "Dieses Blatt hat keinen Hintergrund zum Ersetzen",
+  "ctx.makeFrame": "In Rahmen umwandeln",
+  "ctx.makeFrame.failed": "Diese Form ist nicht geschlossen",
 };

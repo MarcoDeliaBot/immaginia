@@ -3257,4 +3257,6 @@ export const es: Record<TranslationKey, string> = {
   "hero.sfondoPrompt": "Describe la escena: solo el fondo, los textos siguen siendo tuyos",
   "hero.sfondoGenera": "Genera el fondo",
   "hero.sfondoNiente": "Esta hoja no tiene un fondo que sustituir",
+  "ctx.makeFrame": "Convertir en marco",
+  "ctx.makeFrame.failed": "Esta forma no está cerrada",
 };

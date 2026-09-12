@@ -3257,4 +3257,6 @@ export const el: Record<TranslationKey, string> = {
   "hero.sfondoPrompt": "Περίγραψε τη σκηνή: μόνο το φόντο, τα κείμενα μένουν δικά σου",
   "hero.sfondoGenera": "Δημιούργησε το φόντο",
   "hero.sfondoNiente": "Αυτό το φύλλο δεν έχει φόντο προς αντικατάσταση",
+  "ctx.makeFrame": "Μετατροπή σε κορνίζα",
+  "ctx.makeFrame.failed": "Αυτό το σχήμα δεν είναι κλειστό",
 };

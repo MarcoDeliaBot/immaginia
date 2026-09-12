@@ -3257,4 +3257,6 @@ export const no: Record<TranslationKey, string> = {
   "hero.sfondoPrompt": "Beskriv scenen: bare bakgrunnen, tekstene forblir dine",
   "hero.sfondoGenera": "Lag bakgrunnen",
   "hero.sfondoNiente": "Dette arket har ingen bakgrunn å erstatte",
+  "ctx.makeFrame": "Gjør om til ramme",
+  "ctx.makeFrame.failed": "Denne formen er ikke lukket",
 };

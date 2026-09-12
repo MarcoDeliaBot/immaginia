@@ -36,6 +36,9 @@ import {
   X,
 } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
+import { Frame as FrameIcon } from "lucide-react";
+import { isPictureFrame } from "@/features/editor/utils/editor-frames";
+import { promuovibile } from "@/features/editor/utils/forma-in-cornice";
 import type { fabric } from "fabric";
 
 import { Editor } from "@/features/editor/types";
@@ -135,6 +138,15 @@ export const EditorContextMenu = ({
   // `matchMedia` per niente.
   const [appuntiInMenu] = useState(() => sorgenteAppuntiDisponibile());
   const fotoRiusabili = hasTarget && !targetIsImage ? fotoDelProgetto(editor?.canvas) : [];
+  // VOCE 302 (incarico 240): la riga «Trasforma in cornice» compare sulle
+  // forme chiuse non ancora cornici — mai su immagini, testi e bloccati.
+  const tipoTarget = String(
+    (editor?.canvas.getActiveObject() as unknown as { type?: string } | undefined)
+      ?.type ?? "",
+  );
+  const giaCornice = isPictureFrame(editor?.canvas.getActiveObject());
+  const promuovibileLa =
+    hasTarget && !targetIsImage && promuovibile(tipoTarget) && !giaCornice;
 
   /**
    * L'unica porta verso il riempimento: tutte e tre le sorgenti passano di qui,
@@ -431,6 +443,17 @@ export const EditorContextMenu = ({
             );
           })()}
           <Row icon={Lock} label={t("ctx.lock")} onClick={() => editor?.toggleLock()} />
+          {promuovibileLa && (
+            <Row
+              icon={FrameIcon}
+              label={t("ctx.makeFrame")}
+              testid="ctx-make-frame"
+              onClick={() => {
+                const cornice = editor?.trasformaInCornice();
+                if (!cornice) toast.error(t("ctx.makeFrame.failed"));
+              }}
+            />
+          )}
           {!targetIsImage && (
             <>
               <button

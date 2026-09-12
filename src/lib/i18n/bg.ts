@@ -3257,4 +3257,6 @@ export const bg: Record<TranslationKey, string> = {
   "hero.sfondoPrompt": "Опиши сцената: само фонът, текстовете остават твои",
   "hero.sfondoGenera": "Генерирай фона",
   "hero.sfondoNiente": "Този лист няма фон за замяна",
+  "ctx.makeFrame": "Превърни в рамка",
+  "ctx.makeFrame.failed": "Тази форма не е затворена",
 };

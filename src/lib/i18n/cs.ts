@@ -3257,4 +3257,6 @@ export const cs: Record<TranslationKey, string> = {
   "hero.sfondoPrompt": "Popiš scénu: jen pozadí, texty zůstávají tvé",
   "hero.sfondoGenera": "Vytvořit pozadí",
   "hero.sfondoNiente": "Tento list nemá pozadí k nahrazení",
+  "ctx.makeFrame": "Převést na rám",
+  "ctx.makeFrame.failed": "Tento tvar není uzavřený",
 };

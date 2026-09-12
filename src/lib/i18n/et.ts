@@ -3257,4 +3257,6 @@ export const et: Record<TranslationKey, string> = {
   "hero.sfondoPrompt": "Kirjelda stseeni: ainult taust, tekstid jäävad sinuks",
   "hero.sfondoGenera": "Loo taust",
   "hero.sfondoNiente": "Sellel lehel pole asendatavat tausta",
+  "ctx.makeFrame": "Teisenda raamiks",
+  "ctx.makeFrame.failed": "See kuju ei ole suletud",
 };

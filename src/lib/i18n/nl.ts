@@ -3257,4 +3257,6 @@ export const nl: Record<TranslationKey, string> = {
   "hero.sfondoPrompt": "Beschrijf de scène: alleen de achtergrond, de teksten blijven van jou",
   "hero.sfondoGenera": "Achtergrond genereren",
   "hero.sfondoNiente": "Dit blad heeft geen achtergrond om te vervangen",
+  "ctx.makeFrame": "Omzetten in kader",
+  "ctx.makeFrame.failed": "Deze vorm is niet gesloten",
 };

@@ -3257,4 +3257,6 @@ export const ga: Record<TranslationKey, string> = {
   "hero.sfondoPrompt": "Cuir an radharc i gceann: an cúlra amháin, fanann na téacsanna leat",
   "hero.sfondoGenera": "Gin an cúlra",
   "hero.sfondoNiente": "Níl cúlra le hathshuí leis an bpáipéar seo",
+  "ctx.makeFrame": "Iompó ina fhráma",
+  "ctx.makeFrame.failed": "Níl an cruth seo dúnta",
 };

@@ -3264,4 +3264,6 @@ export const ko: Record<TranslationKey, string> = {
   "hero.sfondoPrompt": "장면을 설명하세요. 배경만, 글자는 그대로 당신의 것입니다",
   "hero.sfondoGenera": "배경 생성",
   "hero.sfondoNiente": "이 시트에는 교체할 배경이 없습니다",
+  "ctx.makeFrame": "프레임으로 변환",
+  "ctx.makeFrame.failed": "이 도형은 닫혀 있지 않습니다",
 };

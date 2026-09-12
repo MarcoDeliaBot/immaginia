@@ -3257,4 +3257,6 @@ export const pl: Record<TranslationKey, string> = {
   "hero.sfondoPrompt": "Opisz scenę: tylko tło, teksty pozostają twoje",
   "hero.sfondoGenera": "Wygeneruj tło",
   "hero.sfondoNiente": "Ta kartka nie ma tła do zastąpienia",
+  "ctx.makeFrame": "Zamień w ramkę",
+  "ctx.makeFrame.failed": "Ten kształt nie jest zamknięty",
 };

@@ -3257,4 +3257,6 @@ export const uk: Record<TranslationKey, string> = {
   "hero.sfondoPrompt": "Опиши сцену: лише фон, написи залишаться твоїми",
   "hero.sfondoGenera": "Створити фон",
   "hero.sfondoNiente": "Цей аркуш не має фону для заміни",
+  "ctx.makeFrame": "Перетворити на рамку",
+  "ctx.makeFrame.failed": "Ця фігура не замкнена",
 };

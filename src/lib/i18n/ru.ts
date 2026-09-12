@@ -3254,4 +3254,6 @@ export const ru: Record<TranslationKey, string> = {
   "hero.sfondoPrompt": "Опиши сцену: только фон, надписи останутся твоими",
   "hero.sfondoGenera": "Создать фон",
   "hero.sfondoNiente": "У этого листа нет фона для замены",
+  "ctx.makeFrame": "Превратить в рамку",
+  "ctx.makeFrame.failed": "Эта фигура не замкнута",
 };

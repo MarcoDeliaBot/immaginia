@@ -3264,4 +3264,6 @@ export const ar: Record<TranslationKey, string> = {
   "hero.sfondoPrompt": "اوصف المشهد: الخلفية فقط، والكتابات تبقى لك",
   "hero.sfondoGenera": "أنشئ الخلفية",
   "hero.sfondoNiente": "هذه الورقة لا تحتوي خلفية لاستبدالها",
+  "ctx.makeFrame": "تحويل إلى إطار",
+  "ctx.makeFrame.failed": "هذا الشكل غير مغلق",
 };

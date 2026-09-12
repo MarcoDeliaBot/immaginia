@@ -3257,4 +3257,6 @@ export const lv: Record<TranslationKey, string> = {
   "hero.sfondoPrompt": "Apraksti ainu: tikai fons, teksti paliek tavi",
   "hero.sfondoGenera": "Ģenerē fonu",
   "hero.sfondoNiente": "Šai lapai nav fona, ko aizstāt",
+  "ctx.makeFrame": "Pārvērst par rāmi",
+  "ctx.makeFrame.failed": "Šī forma nav aizvērta",
 };

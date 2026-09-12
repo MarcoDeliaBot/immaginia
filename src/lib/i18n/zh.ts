@@ -3264,4 +3264,6 @@ export const zh: Record<TranslationKey, string> = {
   "hero.sfondoPrompt": "描述场景：只要背景，文字仍归你",
   "hero.sfondoGenera": "生成背景",
   "hero.sfondoNiente": "此画布没有可替换的背景",
+  "ctx.makeFrame": "转换为边框",
+  "ctx.makeFrame.failed": "这个形状没有闭合",
 };

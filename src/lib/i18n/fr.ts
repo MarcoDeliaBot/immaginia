@@ -3254,4 +3254,6 @@ export const fr: Record<TranslationKey, string> = {
   "hero.sfondoPrompt": "Décris la scène : seulement l'arrière-plan, les textes restent tiens",
   "hero.sfondoGenera": "Génère l'arrière-plan",
   "hero.sfondoNiente": "Cette page n'a pas d'arrière-plan à remplacer",
+  "ctx.makeFrame": "Transformer en cadre",
+  "ctx.makeFrame.failed": "Cette forme n'est pas fermée",
 };

@@ -3257,4 +3257,6 @@ export const mt: Record<TranslationKey, string> = {
   "hero.sfondoPrompt": "Iddeskrvi x-xena: biss is-sfond, it-testi jibqgħu tiegħek",
   "hero.sfondoGenera": "Iġġenera s-sfond",
   "hero.sfondoNiente": "Dan il-weraq m'għandux sfond biex jibdel",
+  "ctx.makeFrame": "Ibdel f'qafas",
+  "ctx.makeFrame.failed": "Din il-forma mhix magħluqa",
 };

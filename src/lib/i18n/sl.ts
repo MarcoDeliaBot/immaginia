@@ -3257,4 +3257,6 @@ export const sl: Record<TranslationKey, string> = {
   "hero.sfondoPrompt": "Opiši sceno: samo ozadje, besedila ostanejo tvoja",
   "hero.sfondoGenera": "Ustvari ozadje",
   "hero.sfondoNiente": "Ta list nima ozadja za zamenjavo",
+  "ctx.makeFrame": "Pretvori v okvir",
+  "ctx.makeFrame.failed": "Ta oblika ni zaprta",
 };

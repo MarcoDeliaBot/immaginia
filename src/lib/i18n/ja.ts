@@ -3264,4 +3264,6 @@ export const ja: Record<TranslationKey, string> = {
   "hero.sfondoPrompt": "シーンを説明してください。背景だけ、文字はあなたのまま",
   "hero.sfondoGenera": "背景を生成",
   "hero.sfondoNiente": "このシートには置き換える背景がありません",
+  "ctx.makeFrame": "フレームに変換",
+  "ctx.makeFrame.failed": "この図形は閉じていません",
 };

@@ -3257,4 +3257,6 @@ export const eu: Record<TranslationKey, string> = {
   "hero.sfondoPrompt": "Deskribatu eszena: atzealdea bakarrik, testuak zureak diraute",
   "hero.sfondoGenera": "Sortu atzealdea",
   "hero.sfondoNiente": "Orrialde honek ez du ordezteko atzealderik",
+  "ctx.makeFrame": "Marko bihurtu",
+  "ctx.makeFrame.failed": "Forma hau itxita ez dago",
 };
