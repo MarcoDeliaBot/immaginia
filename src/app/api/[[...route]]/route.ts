@@ -36,6 +36,7 @@ import quality from "./quality";
 import vettoriale from "./vettoriale";
 import generaDaSchizzo from "./genera-da-schizzo";
 import { moderazioneRicorso } from "./moderazione-ricorso";
+import { moderazioneCoda } from "./moderazione-coda";
 import { adminQuotaPersona } from "./admin-quota-persona";
 import notes from "./notes";
 import preferenze from "./preferenze";
@@ -156,6 +157,8 @@ const routes = app
   .route("/vettoriale", vettoriale)
   .route("/genera-da-schizzo", generaDaSchizzo)
   .route("/moderazione-ricorso", moderazioneRicorso)
+  // voce 163 t2 (lettera 271): la coda senza email per moderatore/revisore.
+  .route("/moderazione-coda", moderazioneCoda)
   .route("/admin/quota-persona", adminQuotaPersona)
   .route("/analytics/mine", analyticsCreator)
   .route("/social", social)
