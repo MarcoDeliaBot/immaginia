@@ -64,6 +64,7 @@ import {
 } from "lucide-react";
 
 import { useI18n, type TranslationKey } from "@/lib/i18n";
+import { messaggioMuro } from "@/features/ai/quota";
 import { Wordmark } from "@/components/brand/wordmark";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -2416,6 +2417,17 @@ export default function VideoStudioPage() {
         | { ok?: boolean; segmenti?: Array<{ inizio: number; fine: number | null; testo: string }>; error?: string }
         | null;
       if (!risposta.ok || !corpo?.ok || !Array.isArray(corpo.segmenti)) {
+        // Il muro quota parla la lingua di chi guarda (voce 162 tranche 2):
+        // sia il tetto del mese sia quello del giorno dicono quando si sblocca.
+        const muro = messaggioMuro((corpo ?? {}) as Record<string, unknown>);
+        if (muro) {
+          const istante = Date.parse(String(muro.params.quando ?? ""));
+          const quando = Number.isNaN(istante)
+            ? String(muro.params.quando ?? "")
+            : new Intl.DateTimeFormat(lang, { dateStyle: "medium", timeStyle: "short" }).format(new Date(istante));
+          setAsrStatus(t(muro.chiave as TranslationKey, { usate: Number(muro.params.usate), quota: Number(muro.params.quota), quando }));
+          return;
+        }
         setAsrStatus(
           corpo?.error === "servizio-assente"
             ? t("video.subsAutoAssente")
