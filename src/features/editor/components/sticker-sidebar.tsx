@@ -152,7 +152,10 @@ export const StickerSidebar = ({
       // Gli adesivi animati nascono con il preset del documento (#140), già
       // diviso per la velocità scelta e muto se «riduci movimento» è attivo.
       const anim = presetEffettivo(PRESET_PER_FILE.get(file), speed, reducedMotion);
-      editor?.addSvg(svg, anim ? { animation: anim } : undefined);
+      // VOCE 140, tranche 5 (253): se l'adesivo ha un sotto-gruppo curato,
+      // l'animazione va a LUI, non a tutto l'adesivo.
+      const gruppo = ADESIVI_ANIMATI.find((a) => a.file === file)?.gruppoAnimato;
+      editor?.addSvg(svg, anim ? { animation: { ...anim, gruppo } } : undefined);
     } catch {
       // rete/file non disponibile: nessun crash, l'utente può riprovare
     } finally {
