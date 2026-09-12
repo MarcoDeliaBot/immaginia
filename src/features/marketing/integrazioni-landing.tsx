@@ -1,3 +1,4 @@
+import type { ReactNode } from "react";
 import Link from "next/link";
 
 import { Briciole } from "@/components/briciole";
@@ -92,7 +93,13 @@ const Wordmark = ({ chiaro = false }: { chiaro?: boolean }) => (
   </>
 );
 
-export const IntegrazioniLanding = ({ t }: { t: TestiIntegrazioni }) => (
+export const IntegrazioniLanding = ({
+  t,
+  children,
+}: {
+  t: TestiIntegrazioni;
+  children?: ReactNode;
+}) => (
   <div lang={t.lang} data-testid="pagina-integrazioni">
     <header className="ai-nav" data-od-id="ai-nav">
       <div className="container inner">
@@ -254,6 +261,7 @@ export const IntegrazioniLanding = ({ t }: { t: TestiIntegrazioni }) => (
           </Link>
         </div>
       </section>
+      {children}
     </main>
 
     <footer className="pagefoot ai-piede" data-od-id="footer">

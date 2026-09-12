@@ -5,6 +5,10 @@ import Link from "next/link";
 import { Briciole } from "@/components/briciole";
 
 import { ConvertitoreAudio } from "./convertitore";
+import { contenutoPubblicatoDiPagina } from "@/lib/server/contenuto-pagina";
+import { BlocchiPagina, riscrittura } from "@/lib/page-content-react";
+
+import "../immaginia-landing.css"; // i blocchi del pannello usano .page-block*
 
 // ─────────────────────────────────────────────────────────────────────────────
 // VOCE 158 — la porta d'ingresso pubblica: «convertire video in audio».
@@ -33,7 +37,9 @@ export const metadata: Metadata = {
   },
 };
 
-export default function ConvertiVideoAudioPage() {
+export default async function ConvertiVideoAudioPage() {
+  // Voce 90 t2 (lettera 267): la pagina legge i blocchi pubblicati dal pannello.
+  const contenuto = await contenutoPubblicatoDiPagina("converti-video-audio");
   return (
     <main className="min-h-[70vh] bg-background">
       <div className="mx-auto max-w-3xl px-6 py-12">
@@ -43,13 +49,17 @@ export default function ConvertiVideoAudioPage() {
           className="text-[14px] text-muted-foreground"
         />
         <h1 className="mt-4 text-[34px] font-bold leading-tight text-foreground">
-          Convertire un video in audio
+          {riscrittura(contenuto, "hero", "heading") ?? "Convertire un video in audio"}
         </h1>
         <p data-testid="vva-lead" className="mt-3 text-[17px] leading-relaxed text-muted-foreground">
-          MP3 a 192 kbps o WAV senza compressioni: la conversione avviene nel
-          tuo browser e il video non viene caricato da nessuna parte, nostra o
-          di altri — non perché lo promettiamo, ma perché non esce dal
-          computer.
+          {riscrittura(contenuto, "hero", "body") ?? (
+            <>
+              MP3 a 192 kbps o WAV senza compressioni: la conversione avviene nel
+              tuo browser e il video non viene caricato da nessuna parte, nostra o
+              di altri — non perché lo promettiamo, ma perché non esce dal
+              computer.
+            </>
+          )}
         </p>
 
         <div className="mt-8 flex justify-center">
@@ -68,6 +78,8 @@ export default function ConvertiVideoAudioPage() {
             lo fa dal filmato finito.
           </li>
         </ul>
+
+        <BlocchiPagina contenuto={contenuto} />
       </div>
     </main>
   );
