@@ -1,0 +1,45 @@
+{
+  "version": "0.4",
+  "title": "Sezione titolo e testo",
+  "type": "page",
+  "content": [
+    {
+      "id": "s1",
+      "elType": "section",
+      "settings": {},
+      "elements": [
+        {
+          "id": "c1",
+          "elType": "column",
+          "settings": {
+            "_column_size": 100
+          },
+          "elements": [
+            {
+              "id": "w1",
+              "elType": "widget",
+              "widgetType": "heading",
+              "settings": {
+                "title": "Il gelato artigianale di paese",
+                "typography_font_size": {
+                  "size": 42
+                },
+                "typography_font_weight": "bold",
+                "title_color": "#1b1b1b",
+                "align": "center"
+              }
+            },
+            {
+              "id": "w2",
+              "elType": "widget",
+              "widgetType": "text-editor",
+              "settings": {
+                "editor": "<p>Aperto dal marzo al settembre.</p><p>Gusti &amp; crema, &lt;sempre&gt; freschi.</p>"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

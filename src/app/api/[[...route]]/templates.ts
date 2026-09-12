@@ -19,6 +19,7 @@ import { zValidator } from "@hono/zod-validator";
 import { db } from "@/db/drizzle";
 import { projects, users } from "@/db/schema";
 import { miniaturaAccettabile, spiegaMiniatura } from "@/lib/miniatura";
+import { LICENZE_AMMESSE, traduciElementor } from "@/lib/server/importa-elementor";
 
 const hasSetupKey = (c: any): boolean => {
   const expected = process.env.ADMIN_SETUP_KEY?.trim();
@@ -50,6 +51,14 @@ const IngestSchema = z.object({
   isPro: z.boolean().optional(),
   ownerEmail: z.string().email().max(254).optional(),
   upsertByName: z.boolean().optional(),
+  // VOCE 296 (lettera 255): la sorgente del template. Assente = Fabric
+  // (il contratto n8n non cambia di un byte).
+  sorgente: z.enum(["fabric", "elementor"]).optional(),
+  licenza: z.object({
+    spdx: z.enum(LICENZE_AMMESSE),
+    fonte: z.string().max(200).optional(),
+    url: z.string().max(500).optional(),
+  }).optional(),
 });
 
 const app = new Hono()
@@ -91,11 +100,37 @@ const app = new Hono()
       }
     }
 
-    // il JSON del progetto deve almeno essere JSON valido
-    try {
-      JSON.parse(body.json);
-    } catch {
-      return c.json({ error: "invalid-json" }, 422);
+    // ── VOCE 296 (lettera 255): IL TRADUTTORE ELEMENTOR ──
+    // Se sorgente è "elementor", il json non è Fabric: è l'export dell'albero
+    // sezioni → colonne → widget. Il traduttore lo converte in Fabric prima
+    // del percorso di oggi. Senza licenza → 422: un template importato senza
+    // dichiararne i diritti è un problema legale, non un dettaglio tecnico.
+    // ⚠️ Con sorgente assente (o "fabric") nessuna riga cambia per n8n.
+    let jsonFinale = body.json;
+    let altezzaFinale = body.height;
+    if (body.sorgente === "elementor") {
+      if (!body.licenza) {
+        return c.json({ error: "licenza-richiesta" }, 422);
+      }
+      try {
+        const parsed = JSON.parse(body.json);
+        const tradotto = traduciElementor(parsed, { larghezza: body.width });
+        jsonFinale = tradotto.json;
+        // l'altezza la calcola il traduttore: quella del corpo viene ignorata
+        altezzaFinale = tradotto.height;
+      } catch (errore) {
+        return c.json({
+          error: "elementor-non-valido",
+          motivo: errore instanceof Error ? errore.message : String(errore).slice(0, 200),
+        }, 422);
+      }
+    } else {
+      // il JSON del progetto deve almeno essere JSON valido
+      try {
+        JSON.parse(body.json);
+      } catch {
+        return c.json({ error: "invalid-json" }, 422);
+      }
     }
 
     try {
@@ -134,9 +169,9 @@ const app = new Hono()
           await db
             .update(projects)
             .set({
-              json: body.json,
+              json: jsonFinale,
               width: body.width,
-              height: body.height,
+              height: altezzaFinale,
               ...(body.thumbnailUrl ? { thumbnailUrl: body.thumbnailUrl } : {}),
               isPro: body.isPro ?? false,
               updatedAt: new Date(),
@@ -151,9 +186,9 @@ const app = new Hono()
         .values({
           name: body.name,
           userId: ownerId,
-          json: body.json,
+          json: jsonFinale,
           width: body.width,
-          height: body.height,
+          height: altezzaFinale,
           thumbnailUrl: body.thumbnailUrl ?? null,
           isTemplate: true,
           isPro: body.isPro ?? false,
@@ -163,12 +198,26 @@ const app = new Hono()
         .returning({ id: projects.id });
       const id = inserted[0]?.id;
       if (!id) return c.json({ error: "unavailable" }, 503);
+      // VOCE 296 (lettera 255): il registro attività dice chi ha portato cosa,
+      // con quale licenza — un template importato senza provenienza è un
+      // doppione illegale in galleria. ⚠️ Solo per elementor: il percorso n8n
+      // non registra l'azione (già ha il suo canale).
+      if (body.sorgente === "elementor") {
+        const { logActivity } = await import("@/lib/activity");
+        await logActivity(
+          ownerId,
+          "template-ingest-elementor",
+          id,
+          `${body.licenza?.spdx ?? ""} ${body.licenza?.fonte ?? ""} ${body.licenza?.url ?? ""}`.trim(),
+        );
+      }
       return c.json(
         {
           ok: true,
           id,
           name: body.name,
           updated: false,
+          ...(body.sorgente === "elementor" ? { altezzaCalcolata: altezzaFinale } : {}),
           ...(body.thumbnailUrl ? {} : { warning: "no-thumbnail" }),
         },
         201,
