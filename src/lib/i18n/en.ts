@@ -459,8 +459,6 @@ export const en = {
   "templates.premio.sbloccato": "Your level reward: it's yours",
   "ai.muro.mese": "You've used up your AI quota for the month: {usate} of {quota}. It resets on {quando}.",
   "ai.muro.giorno": "You've used your {quota} AI operations for today. It resets on {quando}.",
-  "quest.premio.prossimo": "At level {livello} you unlock {n} Pro templates",
-  "quest.premio.tuo": "You unlocked {n} Pro templates",
   "ai.magicStart.scegliVeste": "Choose the look",
   "ai.magicStart.vesteBrand": "From your Brand Kit",
   "ai.magicStart.sugg.invito": "Every text is editable: click and write yours",
