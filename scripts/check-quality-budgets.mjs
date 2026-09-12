@@ -1442,8 +1442,10 @@ if (!existsSync(manifestPath)) {
     // nuovo è entrato nel prodotto — il metro ha smesso di essere cieco. Chi
     // legge lo può verificare: 408.163 (cieco) + 12.476 (il chunk della pagina
     // editor) = 420.639 (misurato), più i 2.361 di margine di sempre.
-    check("moduli client dichiarati dalla rotta editor (raw)", rawBytes, 423_000, " B");
-    check("moduli client dichiarati dalla rotta editor (gzip)", gzipBytes, 148_500, " B");
+    // tetto: moduli client editor raw 423.000 → 409.000 — perché: en.ts esce dal pacchetto iniziale (voce 32/292)
+    check("moduli client dichiarati dalla rotta editor (raw)", rawBytes, 409_000, " B");
+    // tetto: moduli client editor gzip 148.500 → 147.000 — perché: stesso scatto (voce 32/292)
+    check("moduli client dichiarati dalla rotta editor (gzip)", gzipBytes, 147_000, " B");
   }
 }
 
@@ -1705,7 +1707,8 @@ if (!existsSync(percorsoLoadable) || !existsSync(percorsoApp)) {
       // split di use-editor FATTO (file-io in utils/editor-file-io.ts, il file
       // scende a 2.059 righe sotto il tetto 2.110), select esplicita e chiavi
       // navbar registrate; la dieta del pacchetto resta promessa in voce 300.
-  check("Peso totale per aprire l'editor (raw)", rawTot, 1_720_000, " B");
+  // tetto: peso totale editor raw 1.720.000 → 1.701.500 — perché: la coda lunga della 32 è uscita (voce 32/292)
+  check("Peso totale per aprire l'editor (raw)", rawTot, 1_701_500, " B");
 // 30/8 (voce 266, igiene): il ramo era GIA' sopra il tetto prima della voce
 // — le fusioni della gemella (263 toast con id nella rotta, 260 GIF nel menu
 // Esporta) hanno speso il margine che era rimasto: misurato a 508.048 B sul
@@ -1738,7 +1741,8 @@ if (!existsSync(percorsoLoadable) || !existsSync(percorsoApp)) {
   // pannello media, elementi Pro tranche 0) e il 115 ha misurato che dynamic
   // NON scende: il primo carico paga funzioni vere. 518.000 → 520.000. La
   // discesa resta promessa nella voce di ottimizzazione (292).
-  check("Peso totale per aprire l'editor (gzip)", gzipTot, 527_500, " B");
+  // tetto: peso totale editor gzip 527.500 → 524.500 — perché: stesso scatto (voce 32/292)
+  check("Peso totale per aprire l'editor (gzip)", gzipTot, 524_500, " B");
 
       // ── ⚠️ I TRE NUMERI CHE NESSUNO GUARDAVA (7/8) ───────────────────────
       //
@@ -1783,7 +1787,8 @@ if (!existsSync(percorsoLoadable) || !existsSync(percorsoApp)) {
       const jsEditor = pesoDi("/editor/[projectId]/page", ".js");
       const cssEditor = pesoDi("/editor/[projectId]/page", ".css");
       const jsDashboard = pesoDi("/(dashboard)/dashboard/page", ".js");
-      check("JavaScript iniziale VERO della rotta editor (raw)", jsEditor.raw, 436_000, " B");
+      // tetto: JS iniziale VERO editor raw 436.000 → 408.000 — perché: il chunk del dizionario non è più nell'iniziale (voce 32/292)
+      check("JavaScript iniziale VERO della rotta editor (raw)", jsEditor.raw, 408_000, " B");
       check("CSS iniziale della rotta editor (gzip)", cssEditor.gz, 30_000, " B");
       check("CSS iniziale della rotta editor (raw)", cssEditor.raw, 368_000, " B");
       // ⚠️ 7/8 sera: il tetto SCENDE da 801.000 a 752.500, ed è il lavoro della
@@ -1822,7 +1827,8 @@ if (!existsSync(percorsoLoadable) || !existsSync(percorsoApp)) {
       // che tocca `en.ts` lo sappia prima e non dopo. Il posto dove pagarlo
       // esiste già ed è la voce 32 — restano gruppi da estrarre.
       // 1/9: misurato 722.237 dopo le fusioni del weekend — tetto a 725.000 (voci di ottimizzazione 82/144 in coda).
-  check("JavaScript iniziale della rotta dashboard (raw)", jsDashboard.raw, 725_000, " B");
+  // tetto: JS iniziale dashboard raw 725.000 → 715.500 — sceso anch'esso: le chiavi le pagava già via en.ts, ora en.ts è più leggero (voce 32/292)
+  check("JavaScript iniziale della rotta dashboard (raw)", jsDashboard.raw, 715_500, " B");
     }
   }
 }

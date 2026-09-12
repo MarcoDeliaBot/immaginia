@@ -48,8 +48,13 @@ test("il client: il 409 diventa un testo, non un toast d'errore", () => {
 });
 
 test("la chiave esiste in tutte le 36 lingue", () => {
-  const dizionari = readdirSync(join(QUI, "../src/lib/i18n")).filter((f) => /^[a-z]{2}\.ts$/.test(f));
-  assert.ok(dizionari.length >= 36, `dizionari attesi ≥36, trovati ${dizionari.length}`);
+  // ⚠️ `en.ts` NON è una lingua: è la fonte inglese. Dal 12/9 (lettera 263)
+  // `account.pianoAssegnato` vive nel pezzo `en-dashboard.ts` e le 36
+  // traduzioni continuano a portarla tutte: il filtro esclude la fonte.
+  const dizionari = readdirSync(join(QUI, "../src/lib/i18n")).filter((f) => /^[a-z]{2}\.ts$/.test(f) && f !== "en.ts");
+  assert.ok(dizionari.length >= 35, `dizionari attesi ≥35 (36 meno la fonte en.ts), trovati ${dizionari.length}`);
   const senza = dizionari.filter((f) => !leggi(`src/lib/i18n/${f}`).includes("account.pianoAssegnato"));
   assert.deepEqual(senza, [], `chiave mancante in: ${senza.join(", ")}`);
+  // La copia inglese esiste ancora, nel suo pezzo.
+  assert.ok(leggi("src/lib/i18n/en-dashboard.ts").includes("account.pianoAssegnato"), "manca la chiave inglese nel pezzo");
 });
