@@ -162,7 +162,7 @@ const scena = { piano: "gratis", mese: 5, oggi: 5 };
 const M = mock;
 M.module(p("src/lib/server/abbonamento.ts"), { namedExports: { pianoPerLeQuote: async () => scena.piano, puoUsareIlPro: async () => true } });
 M.module(p("src/lib/server/consumo-ai.ts"), { namedExports: { consumoDelMese: async () => scena.mese, consumoDelGiorno: async () => scena.oggi, segnaConsumo: async () => {} } });
-M.module(p("src/lib/server/quota-persona.ts"), { namedExports: { tettoAiDi: async () => undefined } });
+M.module(p("src/lib/server/quota-persona.ts"), { namedExports: { tettoAiDi: async () => undefined, tettoAiGiornoDi: async () => undefined } }); // 269: anche il tetto del giorno
 M.module(p("src/lib/server/interruttore-ai.ts"), { namedExports: { statoAiOra: async () => ({ acceso: true }) } });
 const { quotaEsaurita } = await import(p("src/app/api/[[...route]]/ai.ts"));
 const contesto = () => {

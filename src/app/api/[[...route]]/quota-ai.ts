@@ -18,7 +18,7 @@ import { verifyAuth } from "@hono/auth-js";
 
 import { statoQuota, statoQuotaGiorno } from "@/features/ai/quota";
 import { consumoDelGiorno, consumoDelMese } from "@/lib/server/consumo-ai";
-import { tettoAiDi } from "@/lib/server/quota-persona";
+import { tettoAiDi, tettoAiGiornoDi } from "@/lib/server/quota-persona";
 import { pianoPerLeQuote } from "@/lib/server/abbonamento";
 
 const app = new Hono().get("/", verifyAuth(), async (c) => {
@@ -32,15 +32,17 @@ const app = new Hono().get("/", verifyAuth(), async (c) => {
   // VOCE 162: accanto al mese, la finestra corta. Stessa legge del blocco:
   // la barra dice «quante te ne restano OGGI» con la stessa funzione che poi
   // ferma il pulsante — se divergono, qualcuno si vede togliere qualcosa.
-  const [mese, giorno, tetto] = await Promise.all([
+  const [mese, giorno, tetto, tettoGiorno] = await Promise.all([
     consumoDelMese(me),
     consumoDelGiorno(me),
     // VOCE 161 (lettera 218): la barra passa dal LETTORE UNICO — mostra anche
     // i regali del superuser e il freno dell'admin, non solo il piano.
     tettoAiDi(me, piano),
+    // VOCE 161 T2 (lettera 269): anche il tetto giornaliero dal lettore unico.
+    tettoAiGiornoDi(me, piano),
   ]);
   return c.json({
-    data: { ...statoQuota(mese, piano, tetto), piano, giorno: statoQuotaGiorno(giorno, piano) },
+    data: { ...statoQuota(mese, piano, tetto), piano, giorno: statoQuotaGiorno(giorno, piano, tettoGiorno) },
   });
 });
 

@@ -28,6 +28,8 @@ export interface LetturaQuota {
   usate: number;
   usateOggi: number;
   override?: number;
+  /** Il tetto del giorno dell'admin (269): assente = costante del piano. */
+  tettoGiorno?: number | null;
 }
 
 /** Una lettura che può non avere il giorno (le rotte fal prima della tranche 2). */
@@ -41,8 +43,10 @@ export interface DipendenzeBloccoQuota {
   lettura: (userId: string) => Promise<LetturaQuota>;
   /** Il conto puro (mese): stesso `statoQuota` di sempre. */
   conto: (usate: number, piano: Piano, override?: number) => { esaurita: boolean; usate: number; quota: number; restanti: number };
-  /** Il conto puro (giorno): `statoQuotaGiorno`. */
-  contoGiorno: (usate: number, piano: Piano) => { esaurita: boolean; usate: number; quota: number; restanti: number };
+  /** Il conto puro (giorno): `statoQuotaGiorno`. Il terzo argomento è il
+   * tetto del giorno dell'admin (voce 161 t2, lettera 269): undefined =
+   * costante del piano, null = nessun tetto, numero = quello. */
+  contoGiorno: (usate: number, piano: Piano, tettoOverride?: number | null) => { esaurita: boolean; usate: number; quota: number; restanti: number };
   /** L'interruttore AI: acceso/spento. */
   interruttore: () => Promise<{ acceso: boolean; motivo?: string }>;
   /** Chi chiama (per estrarre l'userId dal context). */
@@ -70,10 +74,14 @@ export const letturaQuota = async (userId: string): Promise<LetturaQuota> => {
   ]);
   // VOCE 161 (lettera 218): il tetto lo legge il LETTORE UNICO — base #133
   // più le righe per persona (regali del superuser, freno dell'admin).
-  const { tettoAiDi } = await import("@/lib/server/quota-persona");
+  const { tettoAiDi, tettoAiGiornoDi } = await import("@/lib/server/quota-persona");
   const override = await tettoAiDi(userId, piano);
   const usateOggi = await consumoDelGiorno(userId);
-  return { piano, usate, usateOggi, override };
+  // Voce 161 t2 (lettera 269): anche il tetto del GIORNO lo decide l'admin
+  // (null = nessun tetto, come Ultra). Mai un tetto inventato: il lettore
+  // ricade da solo alla costante se il database tace.
+  const tettoGiorno = await tettoAiGiornoDi(userId, piano);
+  return { piano, usate, usateOggi, override, tettoGiorno };
 };
 
 /**
@@ -125,7 +133,7 @@ export const bloccoQuota = async (
   if (!userId) return null;
 
   try {
-    const { piano, usate, usateOggi, override } = await d.lettura(userId);
+    const { piano, usate, usateOggi, override, tettoGiorno } = await d.lettura(userId);
 
     // ── IL TETTO DEL MESE ──
     const esitoMese = d.conto(usate, piano, override);
@@ -146,7 +154,7 @@ export const bloccoQuota = async (
     }
 
     // ── IL TETTO DEL GIORNO (voce 162: 5 gratis, 25 Pro, Ultra senza tetto) ──
-    const esitoGiorno = d.contoGiorno(usateOggi, piano);
+    const esitoGiorno = d.contoGiorno(usateOggi, piano, tettoGiorno);
     if (esitoGiorno.esaurita) {
       c.header("X-Quota-AI-Restanti-Oggi", String(esitoGiorno.restanti ?? 0));
       return c.json(
