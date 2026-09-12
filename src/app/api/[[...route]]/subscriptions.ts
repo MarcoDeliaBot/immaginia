@@ -144,9 +144,22 @@ const app = new Hono()
     // È calcolato dal 17/8 ma nessuna rotta lo restituiva. Il posto naturale
     // è qui: la stessa risposta che dice «attivo» dice anche «da questa data
     // costerà quello» — l'account può mostrarlo senza una richiesta sua.
-    const preavviso = subscription
-      ? preavvisoDellaRiga(process.env, subscription)
-      : null;
+    // VOCE 100 (lettera 260): la data dell'aumento deriva dalla PRIMA
+    // attivazione (12 mesi), non dalla fine del periodo corrente. Senza
+    // memoria il verso è prudente: null («non so quando», non «domani»).
+    let preavviso: ReturnType<typeof preavvisoDellaRiga> = null;
+    if (subscription) {
+      try {
+        const { primaAttivazionePagata } = await import("@/lib/server/prima-attivazione");
+        const prima = await primaAttivazionePagata(
+          auth.token.id,
+          subscription.customerId,
+        );
+        preavviso = preavvisoDellaRiga(process.env, subscription, new Date(), prima);
+      } catch {
+        // il verso prudente: senza memoria il preavviso non si mostra
+      }
+    }
     // ── VOCE 92, TRANCHE 2: IL CLIENT LO SA ──────────────────────────────────
     // A beta chiusa la riga `subscription` da sola dice «scaduto» anche a chi
     // è coperto dalla promessa beta storica (o da un'assegnazione): qui sotto

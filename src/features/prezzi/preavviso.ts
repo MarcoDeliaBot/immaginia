@@ -1,5 +1,6 @@
 import type { FasePro, Periodicita, Piano } from "./listino";
 import { fasciaDaPriceIdIn, type Ambiente } from "./listino-prezzi";
+import { mesiTrascorsi } from "./fase-dovuta";
 
 // ─────────────────────────────────────────────────────────────────────────────
 // IL PREAVVISO DELL'AUMENTO — VOCE 102, 17/8
@@ -38,6 +39,33 @@ const CENTESIMI: Record<Periodicita, Partial<Record<FasePro, number>>> = {
  * Se c'è un aumento in arrivo per questa fascia. È la domanda del preavviso,
 // non quella di Stripe.
  */
+/**
+ * VOCE 100 (lettera 260): la DATA VERA dell'aumento per una persona.
+ *
+ * Il vecchio codice usava `currentPeriodEnd` — la fine del periodo corrente —
+ * che per un mensile primoAnno è il rinnovo del mese: direbbe «dal mese
+ * prossimo paghi 8,90» già al primo mese. La data vera è `primaAttivazione`
+ * + 12 mesi (la stessa legge del checkout, `mesiTrascorsi` in UTC).
+ * Per l'annuale: un giro = dodici mesi, quindi la data è la fine del periodo.
+ */
+export const dataDelRincaro = (
+  fascia: { piano: Piano; periodicita: Periodicita; fase: FasePro },
+  primaAttivazione: Date | null,
+  currentPeriodEnd: Date,
+): Date | null => {
+  if (fascia.piano !== "pro" || fascia.fase !== "primoAnno") return null;
+  if (fascia.periodicita === "annuale") return currentPeriodEnd;
+  if (!primaAttivazione) return currentPeriodEnd;
+  // mensile: prima attivazione + 12 mesi (UTC)
+  return new Date(
+    Date.UTC(
+      primaAttivazione.getUTCFullYear() + 1,
+      primaAttivazione.getUTCMonth(),
+      primaAttivazione.getUTCDate(),
+    ),
+  );
+};
+
 export const aumentoInArrivo = (fascia: {
   piano: Piano;
   fase: FasePro;
@@ -52,7 +80,7 @@ export const aumentoInArrivo = (fascia: {
  */
 export const preavvisoAumento = (
   fascia: { piano: Piano; periodicita: Periodicita; fase: FasePro },
-  scadenzaCorrente: Date,
+  quando: Date,
   adesso: Date = new Date(),
 ): PreavvisoAumento | null => {
   if (!aumentoInArrivo(fascia)) return null;
@@ -63,13 +91,13 @@ export const preavvisoAumento = (
 
   const msGiorno = 86_400_000;
   const giorni = Math.ceil(
-    (scadenzaCorrente.getTime() - adesso.getTime()) / msGiorno,
+    (quando.getTime() - adesso.getTime()) / msGiorno,
   );
 
   return {
     attuale,
     prossimo,
-    quando: scadenzaCorrente,
+    quando,
     giorni,
     dovuto: giorni <= 30 && giorni >= 0,
   };
@@ -94,9 +122,16 @@ export const preavvisoDellaRiga = (
   env: Ambiente,
   riga: { priceId: string | null; currentPeriodEnd: Date | string | null },
   adesso: Date = new Date(),
+  primaAttivazione: Date | null = null,
 ): PreavvisoAumento | null => {
   if (!riga?.priceId || !riga.currentPeriodEnd) return null;
   const fascia = fasciaDaPriceIdIn(env, riga.priceId);
   if (!fascia) return null;
-  return preavvisoAumento(fascia, new Date(riga.currentPeriodEnd), adesso);
+  const quando = dataDelRincaro(
+    fascia,
+    primaAttivazione,
+    new Date(riga.currentPeriodEnd),
+  );
+  if (!quando) return null;
+  return preavvisoAumento(fascia, quando, adesso);
 };
