@@ -223,6 +223,54 @@ try {
   for (const path of ["/collage", "/diagrammi", "/sottotitoli", "/video"]) {
     check(sitemap.includes(`${path}<`), `la sitemap dichiara ${path}`);
   }
+
+  // ── Le pagine localizzate parlano la lingua del percorso (voce 183 t3,
+  //    lettera 266). Gli slug sono quelli di PAGINE_LOCALIZZATE in
+  //    percorso-lingua.ts — qui la lista è copiata perché l'e2e gira con
+  //    node puro, senza tsx. `/prezzi` NON c'è: i suoi testi sono ancora
+  //    italiani (misura nella ricevuta della 266).
+  console.log("\n── pagine localizzate (/{locale}/{slug})");
+  const LOCALIZZATE = ["roadmap", "collage", "diagrammi", "sottotitoli", "rimuovi-sfondo", "beta"];
+  const pagineScure = new Set(["roadmap", "collage", "diagrammi", "sottotitoli"]);
+  for (const slug of LOCALIZZATE) {
+    console.log(`\n  ── /de_de/${slug}`);
+    const res = await pg.goto(`${BASE}/de_de/${slug}`, {
+      waitUntil: "domcontentloaded",
+      timeout: 60_000,
+    });
+    check(res?.status() === 200, `/de_de/${slug} risponde 200 (${res?.status()})`);
+    const info = await pg.evaluate(() => ({
+      lang: document.documentElement.getAttribute("lang") ?? "",
+      hreflang: document.querySelectorAll('link[rel="alternate"][hreflang]').length,
+      bozza: document.querySelector("main[data-bozza]")?.getAttribute("data-bozza") ?? null,
+      avviso: document.querySelector('[data-testid="strumento-avviso-bozza"]') !== null,
+    }));
+    check(
+      info.lang.toLowerCase().startsWith("de"),
+      `lang parte con de (${info.lang})`,
+    );
+    check(
+      info.hreflang === 38,
+      `38 hreflang (37 lingue + x-default): ${info.hreflang}`,
+    );
+    if (!pagineScure.has(slug)) {
+      check(info.bozza === "true", `data-bozza="true" in de (${info.bozza})`);
+      check(info.avviso, "l'avviso di bozza è montato");
+    }
+  }
+  for (const [locale, slug] of [["it_it", "beta"], ["en_us", "beta"]]) {
+    const res = await pg.goto(`${BASE}/${locale}/${slug}`, {
+      waitUntil: "domcontentloaded",
+      timeout: 60_000,
+    });
+    const bozza = await pg.evaluate(
+      () => document.querySelector("main[data-bozza]")?.getAttribute("data-bozza") ?? null,
+    );
+    check(
+      res?.status() === 200 && bozza === null,
+      `/${locale}/beta senza avviso di bozza (status ${res?.status()}, bozza ${bozza})`,
+    );
+  }
 } catch (error) {
   check(false, `eccezione: ${error?.message || error}`);
 }
