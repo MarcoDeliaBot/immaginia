@@ -9,7 +9,7 @@
 // ── LA SCELTA DELLO STORE ──
 // `RATE_LIMIT_STORE` assente (o `memoria`) = il comportamento di oggi: il
 // freno in memoria, sincrono, zero rete. `postgres` = il conteggio condiviso
-// (`rate-limit-store-pg.ts`, tabella creata all'uso, NON una migrazione).
+// (`rate-limit-store-pg.ts`, tabella nata dalla migrazione 0012).
 // Spento di default: la tranche 1 (dopo le fusioni in attesa) sposta le rotte.
 //
 // ── SE IL DATABASE NON RISPONDE ──

@@ -105,7 +105,7 @@ export const describeRateLimitStore = () => {
     modalita,
     condiviso,
     note: condiviso
-      ? "Freni condivisi accesi: il conteggio sta nella tabella rate_limit_bucket, vale su tutte le istanze."
+      ? "Freni condivisi accesi: il conteggio sta nella tabella rate_limit_bucket (migrazione 0012), vale su tutte le istanze."
       : active.distributed
         ? "Il conteggio è condiviso fra tutte le istanze."
         : "Conteggio per istanza: blocca raffiche e brute force, non una botnet distribuita. Per il conteggio condiviso serve RATE_LIMIT_STORE=postgres (e la tabella, 201 T3 f3).",

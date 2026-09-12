@@ -523,7 +523,7 @@ export const AMBIENTE: VoceAmbiente[] = [
     // scelta di DB_LOCALE_FINTO, che ha la sua area).
     area: "rate-limit",
     senza:
-      "il freno a raffica resta in memoria: il tetto vale per istanza e su Vercel moltiplica per il numero di istanze (voce 10, tranche 1 dopo le fusioni)",
+      "il freno a raffica resta in memoria: il tetto vale per istanza e su Vercel moltiplica per il numero di istanze (voce 10, tranche 3 (258): la tabella nasce dal migratore)",
     letta:
       "src/lib/rate-limit-condiviso.ts — la scelta dello store del freno (memoria | postgres)",
     schema: testo,
