@@ -3257,4 +3257,6 @@ export const bg: Record<TranslationKey, string> = {
   "hero.sfondoPrompt": "Опиши сцената: само фонът, текстовете остават твои",
   "hero.sfondoGenera": "Генерирай фона",
   "hero.sfondoNiente": "Този лист няма фон за замяна",
+  "ai.muro.mese": "Изчерпахте квотата за AI този месец: {usate} от {quota}. Подновява се на {quando}.",
+  "ai.muro.giorno": "Днес използвахте {quota} AI операции. Подновява се на {quando}.",
 };

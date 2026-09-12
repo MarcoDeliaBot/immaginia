@@ -3257,4 +3257,6 @@ export const et: Record<TranslationKey, string> = {
   "hero.sfondoPrompt": "Kirjelda stseeni: ainult taust, tekstid jäävad sinuks",
   "hero.sfondoGenera": "Loo taust",
   "hero.sfondoNiente": "Sellel lehel pole asendatavat tausta",
+  "ai.muro.mese": "Oled kasutanud selle kuu AI-kvooti: {usate} / {quota}. Uueneb {quando}.",
+  "ai.muro.giorno": "Täna kasutasid {quota} AI-toimingut. Uueneb {quando}.",
 };

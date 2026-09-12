@@ -3254,4 +3254,6 @@ export const sq: Record<TranslationKey, string> = {
   "hero.sfondoPrompt": "Përshkruaj skenën: vetëm sfondi, tekstet mbeten të tuat",
   "hero.sfondoGenera": "Gjenero sfondin",
   "hero.sfondoNiente": "Kjo fletë nuk ka sfond për t'u zëvendësuar",
+  "ai.muro.mese": "Ke shterur kuotën e AI për këtë muaj: {usate} nga {quota}. Rinovohet më {quando}.",
+  "ai.muro.giorno": "Sot ke përdorur {quota} operacione AI. Rinovohet më {quando}.",
 };

@@ -3257,4 +3257,6 @@ export const da: Record<TranslationKey, string> = {
   "hero.sfondoPrompt": "Beskriv scenen: kun baggrunden, teksterne forbliver dine",
   "hero.sfondoGenera": "Generér baggrunden",
   "hero.sfondoNiente": "Dette ark har ingen baggrund at erstatte",
+  "ai.muro.mese": "Du har brugt din AI-kvote for måneden: {usate} af {quota}. Den nulstilles {quando}.",
+  "ai.muro.giorno": "Du har brugt dine {quota} AI-operationer i dag. Den nulstilles {quando}.",
 };

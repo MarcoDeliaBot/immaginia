@@ -18,7 +18,8 @@ import { Loader2, Trash2, Type, Volume2 } from "lucide-react";
 import { toast } from "sonner";
 
 import { Button } from "@/components/ui/button";
-import { useI18n } from "@/lib/i18n";
+import { useI18n, type TranslationKey } from "@/lib/i18n";
+import { messaggioMuro } from "@/features/ai/quota";
 import { Input } from "@/components/ui/input";
 import { cn } from "@/lib/utils";
 import type { TextAlign, TextAnimation, TextOverlay } from "./types";
@@ -38,7 +39,7 @@ interface Props {
 }
 
 export const VideoTextPanel = ({ overlay, duration, onChange, onDelete, onVoceFile }: Props) => {
-  const { t } = useI18n();
+  const { t, lang } = useI18n();
   const allinea: { id: TextAlign; label: string }[] = [
     { id: "left", label: t("video.textAlignLeft") },
     { id: "center", label: t("video.textAlignCenter") },
@@ -74,10 +75,20 @@ export const VideoTextPanel = ({ overlay, duration, onChange, onDelete, onVoceFi
         const corpo = (await risposta.json().catch(() => null)) as
           | { error?: string; message?: string }
           | null;
+        // Il muro quota parla la lingua di chi guarda (voce 162 tranche 2):
+        // il 429 porta finestra e sbloccaAlle, qui diventano frase tradotta.
+        const muro = messaggioMuro((corpo ?? {}) as Record<string, unknown>);
+        if (muro) {
+          const istante = Date.parse(String(muro.params.quando ?? ""));
+          const quando = Number.isNaN(istante)
+            ? String(muro.params.quando ?? "")
+            : new Intl.DateTimeFormat(lang, { dateStyle: "medium", timeStyle: "short" }).format(new Date(istante));
+          setVoceMsg(t(muro.chiave as TranslationKey, { usate: Number(muro.params.usate), quota: Number(muro.params.quota), quando }));
+          return;
+        }
         const motivo = corpo?.message ?? corpo?.error ?? "";
         const noto: Record<string, string> = {
           "premium-required": t("video.voce.pro"),
-          "quota-ai": t("video.voce.quota"),
           "audio-troppo-grande": t("video.voce.audioGrande"),
         };
         setVoceMsg(noto[motivo] ?? t("video.voce.fallita"));

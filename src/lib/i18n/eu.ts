@@ -3257,4 +3257,6 @@ export const eu: Record<TranslationKey, string> = {
   "hero.sfondoPrompt": "Deskribatu eszena: atzealdea bakarrik, testuak zureak diraute",
   "hero.sfondoGenera": "Sortu atzealdea",
   "hero.sfondoNiente": "Orrialde honek ez du ordezteko atzealderik",
+  "ai.muro.mese": "Hil honetako AI kuota agortu duzu: {usate} / {quota}. {quando}an berritzen da.",
+  "ai.muro.giorno": "Gaur {quota} AI eragiketa erabili dituzu. {quando}an berritzen da.",
 };

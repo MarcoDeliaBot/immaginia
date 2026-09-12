@@ -166,17 +166,13 @@ test("strutturale: nessuna rotta legge più effettivi[piano]?.aiMese direttament
   }
 });
 
-test("strutturale: tettoAiDi sta negli 11 punti che contano il tetto", () => {
+test("strutturale: tettoAiDi sta nei punti che contano il tetto (dal 12/9: il blocco unico)", () => {
+  // Dalla tranche 2 della voce 162 (lettera 259) le nove rotte AI non leggono
+  // più il tetto una per una: lo legge `letturaQuota` in `blocco-quota.ts`,
+  // l'unico lettore chiamato da tutte. Restano la rotta di lettura quota-ai
+  // (il pannello) e il tetto globale (120).
   const moduli = [
-    "src/app/api/[[...route]]/ai.ts",
-    "src/app/api/[[...route]]/genera-da-schizzo.ts",
-    "src/app/api/[[...route]]/ingrandisci.ts",
-    "src/app/api/[[...route]]/outpaint.ts",
-    "src/app/api/[[...route]]/ricostruisci.ts",
-    "src/app/api/[[...route]]/segmenta.ts",
-    "src/app/api/[[...route]]/vettoriale.ts",
-    "src/app/api/[[...route]]/livelli.ts",
-    "src/app/api/[[...route]]/voce.ts",
+    "src/lib/server/blocco-quota.ts",
     "src/app/api/[[...route]]/quota-ai.ts",
     "src/lib/server/tetto-ai.ts",
   ];
@@ -186,17 +182,22 @@ test("strutturale: tettoAiDi sta negli 11 punti che contano il tetto", () => {
     assert.ok(ha, `${nome} non legge il tetto per persona`);
     if (ha) trovati += 1;
   }
-  assert.equal(trovati, 11);
+  assert.equal(trovati, moduli.length);
+  // E le nove rotte AI NON lo leggono più da sole (il lettore è uno).
+  for (const nome of ["ai.ts", "genera-da-schizzo.ts", "ingrandisci.ts", "outpaint.ts", "ricostruisci.ts", "segmenta.ts", "vettoriale.ts", "livelli.ts", "voce.ts"]) {
+    assert.ok(!LEGGI_ROTTE(`src/app/api/[[...route]]/${nome}`).includes("tettoAiDi"), `${nome} legge ancora il tetto da solo`);
+  }
 });
 
-test("CONTROLLO POSITIVO: la riga vecchia in segmenta.ts arrossisce la prova strutturale", () => {
+test("CONTROLLO POSITIVO: la riga vecchia in blocco-quota.ts arrossisce la prova strutturale", () => {
   // Rimetto la lettura vecchia (la mutazione della lettera) e giro su di lei
   // lo STESSO rilevatore: se non la vedesse, la prova sopra varrebbe zero.
   const vecchio = "effettivi[piano]?.aiMese";
-  const mutato = LEGGI_ROTTE("src/app/api/[[...route]]/segmenta.ts").replace(
+  const bersaglio = "src/lib/server/blocco-quota.ts";
+  const mutato = LEGGI_ROTTE(bersaglio).replace(
     "await tettoAiDi(userId, piano)",
     `limiti?.${vecchio}`,
   );
-  assert.notEqual(mutato, LEGGI_ROTTE("src/app/api/[[...route]]/segmenta.ts"), "la mutazione non ha toccato niente");
+  assert.notEqual(mutato, LEGGI_ROTTE(bersaglio), "la mutazione non ha toccato niente");
   assert.ok(mutato.includes(vecchio), "il rilevatore non vedrebbe la riga vecchia");
 });

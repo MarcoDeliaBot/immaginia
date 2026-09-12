@@ -3264,4 +3264,6 @@ export const ko: Record<TranslationKey, string> = {
   "hero.sfondoPrompt": "장면을 설명하세요. 배경만, 글자는 그대로 당신의 것입니다",
   "hero.sfondoGenera": "배경 생성",
   "hero.sfondoNiente": "이 시트에는 교체할 배경이 없습니다",
+  "ai.muro.mese": "이번 달 AI 할당량을 모두 사용했습니다: {usate}/{quota}. {quando}에 재설정됩니다.",
+  "ai.muro.giorno": "오늘 {quota}회의 AI 작업을 사용했습니다. {quando}에 재설정됩니다.",
 };

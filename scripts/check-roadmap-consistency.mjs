@@ -3387,7 +3387,11 @@ check(
 );
 
 // ══ VOCE 88 (8/8) — la quota AI cambia col piano, e si vede ════════════════
+// ⚠️ DALLA 259 (fusione 12/9) il muro unico vive in `blocco-quota.ts`: ai.ts e
+// le otto rotte fal delegano, così la risposta «ai-spenta» vale per tutte le
+// rotte AI e non solo per /generate-image. La sorveglienza segue il codice.
 const rotteAi = read("src/app/api/[[...route]]/ai.ts");
+const muroQuota = read("src/lib/server/blocco-quota.ts");
 const rotteAdmin = read("src/app/api/[[...route]]/admin.ts");
 const quotaPura = read("src/features/ai/quota.ts");
 // ⚠️ IL BLOCCO E LA BARRA LEGGONO LA STESSA FUNZIONE.
@@ -3670,8 +3674,8 @@ check(
 // LE TRE ROTTE CARE CHIEDONO L'INTERRUTTORE, e rispondono con un MOTIVO: un
 // errore generico manda la gente a riprovare e a pensare che sia guasto.
 check(
-  /error: "ai-spenta", motivo: stato\.motivo/.test(rotteAi) &&
-    /statoAiOra/.test(rotteAi),
+  /error: "ai-spenta", motivo: stato\.motivo/.test(muroQuota) &&
+    /statoAiOra/.test(muroQuota),
   "quando l'AI e' spenta le rotte lo dicono, invece di sembrare rotte",
 );
 // IL PANNELLO NON SCRIVE COLORI A MANO: sul tema scuro un `bg-red-500`
