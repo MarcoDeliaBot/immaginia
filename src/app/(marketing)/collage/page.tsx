@@ -54,6 +54,7 @@ export default function CollagePage() {
       current="/collage"
       pagina="collage"
       testId="tool-collage"
+      ctaHref="/demo?strumento=frames"
     />
   );
 }
