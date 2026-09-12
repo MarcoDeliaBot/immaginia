@@ -1,0 +1,51 @@
+{
+  "version": "0.4",
+  "title": "Due colonne immagine e bottone",
+  "type": "section",
+  "content": [
+    {
+      "id": "s1",
+      "elType": "section",
+      "settings": {},
+      "elements": [
+        {
+          "id": "c1",
+          "elType": "column",
+          "settings": {
+            "_column_size": 50
+          },
+          "elements": [
+            {
+              "id": "w1",
+              "elType": "widget",
+              "widgetType": "image",
+              "settings": {
+                "image": {
+                  "url": "https://esempio.invalid/foto.jpg"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "id": "c2",
+          "elType": "column",
+          "settings": {
+            "_column_size": 50
+          },
+          "elements": [
+            {
+              "id": "w2",
+              "elType": "widget",
+              "widgetType": "button",
+              "settings": {
+                "text": "Prenota un tavolo",
+                "background_color": "#7c3aed"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

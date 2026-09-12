@@ -29,6 +29,9 @@ test('194: i numeri della ricevuta si ricalcolano dal JSON dei padri', () => {
   const saved = JSON.parse(fs.readFileSync(path.join(ROOT, 'docs/migratore-194/mappa.json'), 'utf8'));
   const multiple = saved.ownership.filter((o: { multiple: boolean }) => o.multiple).length;
   assert.equal(multiple, map.measures.multipleIncludingSchema);
+  // G2: la misura va dichiarata finché è > 0; la T3 finisce quando è 0 (201 §3.2).
+  assert.equal(typeof saved.measures.invisibleColumns, 'number');
+  assert.ok(saved.measures.invisibleColumns > 0, 'invisibleColumns non misurato');
   // ⚠️ I percorsi dei file si normalizzano: su Windows il ricalcolo produce
   // separatori \ e il confronto sarebbe rosso per piattaforma, non per numeri.
   const pianifica = (m: { measures: unknown }) =>
@@ -82,10 +85,13 @@ test('194: fotografia su PGlite in sola lettura e confronto rileva aggiunte e de
   } finally { await db.close(); fs.rmSync(dir, { recursive: true, force: true }); }
 });
 
-test('194: generate e un diff tra snapshot; le colonne mai registrate restano invisibili', () => {
+test('194: generate è un diff tra snapshot; dopo la 0012 tace, le invisibili restano misurate', () => {
+  // G2 (201 §3.2): dal momento della 0012 lo snapshot conosce le tabelle
+  // dichiarate e `generate` non deve più proporre nulla per loro.
+  assert.deepEqual(replay.future.sql, [], 'generate deve tacere dopo la 0012');
+  assert.equal(map.measures.futureStatements, 0);
+  // Le colonne mai registrate restano invisibili a generate: è la coda della T3b.
   const unseen = map.futureColumns.filter((c: { action: string }) => c.action.startsWith('invisibile'));
   assert.ok(unseen.some((c: { column: string }) => c.column === 'public.user.betaStorico'));
-  assert.ok(replay.future.sql.some((s: string) => s.startsWith('CREATE TABLE "brand_kit"')));
-  assert.equal(replay.future.sql.filter((s: string) => /^DROP\b/.test(s)).length, 0);
   assert.equal(map.measures.conflictsIncludingSchema, map.ownership.filter((o: { conflict: boolean }) => o.conflict).length);
 });

@@ -5,12 +5,13 @@
 // limite scritto. Questo store conta su una tabella condivisa, così il tetto
 // vale su tutte le istanze.
 //
-// ── ⚠️ NON È UNA MIGRAZIONE DEI DUE MIGRATORI ──
-// La tabella nasce con `CREATE TABLE IF NOT EXISTS` alla prima chiamata, una
-// volta per processo: lo stesso stampo di `ensure-product-tables.ts` (le tabelle
-// che il prodotto crea da solo all'uso). Niente righe in `drizzle/`, niente
-// `admin-migrations.ts`: è una cache di contatori, non un dato — se sparisce,
-// i contatori ripartono e nessuno perde niente.
+// ── LA TABELLA È GOVERNATA (voce 10 tranche 3, lettera 258) ──
+// `rate_limit_bucket` nasce dalla migrazione drizzle 0012 (stesso DDL, idem
+// colonne). Lo store, quando il database è GOVERNATO (ha la tabella baseline
+// `drizzle.__immaginia_baseline`), NON emette DDL: salta il CREATE e usa la
+// tabella già migrata. Su un banco non governato (locale, PGlite di prova)
+// il CREATE IF NOT EXISTS resta: è il comportamento di sempre, con lo stesso
+// stampo di `ensure-product-tables.ts`. È una cache di contatori, non un dato.
 //
 // ── CONSUMARE È UN'ISTRUZIONE SOLA ──
 // `INSERT … ON CONFLICT DO UPDATE … RETURNING`: il contatore si azzera se la
@@ -44,14 +45,48 @@ export interface RateLimitStoreAsync {
 
 export type EseguiSql = (istruzione: SQL) => Promise<Righe>;
 
+export interface OpzioniStorePg {
+  /** Vero se il database è governato (ha la baseline): lo store NON emette DDL. */
+  governato?: () => Promise<boolean>;
+}
+
 export const createPostgresRateLimitStore = (
   esegui: EseguiSql,
+  opzioni: OpzioniStorePg = {},
 ): RateLimitStoreAsync => {
   let tabellaPronta = false;
   let chiamate = 0;
+  const governatoMemo = (() => {
+    let esito: boolean | null = null;
+    return async (): Promise<boolean> => {
+      if (esito !== null) return esito;
+      if (opzioni.governato) return opzioni.governato();
+      // Il default: chiede al database attraverso lo stesso esegui (D1). La
+      // regola è quella di `schema-governato.ts`: riga → governato; tabella
+      // assente (42P01) o schema mancante (3F000) → non governato; altro
+      // errore → governato (fail-closed: su un errore strano non si emette DDL).
+      try {
+        const righe = await esegui(
+          sql`SELECT 1 FROM "drizzle"."__immaginia_baseline" LIMIT 1`,
+        );
+        esito = (righe.rows?.length ?? 0) > 0;
+      } catch (e: unknown) {
+        const code = (e as { code?: string }).code;
+        if (code === "42P01" || code === "3F000") esito = false;
+        else esito = true;
+      }
+      return esito;
+    };
+  })();
 
   const preparaTabella = async () => {
     if (tabellaPronta) return;
+    if (await governatoMemo()) {
+      // Database governato: la migrazione 0012 ha già creato la tabella.
+      tabellaPronta = true;
+      return;
+    }
+    // Banco non governato (locale, PGlite di prova): il CREATE resta.
     await esegui(sql`
       CREATE TABLE IF NOT EXISTS "rate_limit_bucket" (
         "chiave" text PRIMARY KEY,
