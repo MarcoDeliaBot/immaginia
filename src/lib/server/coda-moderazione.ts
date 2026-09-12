@@ -1,4 +1,4 @@
-import { sql } from "drizzle-orm";
+import { sql, type SQL } from "drizzle-orm";
 
 import { db } from "@/db/drizzle";
 import { attesaDi, ordinaPerEta } from "@/features/moderazione/tempo-promesso";
@@ -42,8 +42,8 @@ const reali: DipendenzeCoda = {
 
 export const codaModerazione = async (
   dip: DipendenzeCoda = reali,
+  adesso: Date = new Date(),
 ): Promise<RigaCoda[]> => {
-  const adesso = new Date();
   // ── I TICKET DI SEGNALAZIONE aperti (la coda della 219) ──
   const ticket = await dip
     .query(sql`
@@ -72,9 +72,14 @@ export const codaModerazione = async (
     `)
     .catch(() => []);
 
-  const righeTicket = (Array.isArray(ticket) ? ticket : []).map((r) => {
+  // drizzle/neon torna {rows}, PGlite nudo torna l'array: entrambi ok.
+  const estraiRighe = (r: unknown): Record<string, unknown>[] => {
+    const rows = (r as { rows?: unknown })?.rows;
+    return Array.isArray(rows) ? (rows as Record<string, unknown>[]) : [];
+  };
+  const righeTicket = estraiRighe(ticket).map((r) => {
     const riga = r as Record<string, unknown>;
-    const attesa = attesaDi(String(riga.createdAt ?? ""));
+    const attesa = attesaDi(String(riga.createdAt ?? ""), adesso);
     return {
       id: String(riga.id),
       tipo: "segnalazione" as const,
@@ -86,9 +91,9 @@ export const codaModerazione = async (
     };
   });
 
-  const righeCommenti = (Array.isArray(commenti) ? commenti : []).map((r) => {
+  const righeCommenti = estraiRighe(commenti).map((r) => {
     const riga = r as Record<string, unknown>;
-    const attesa = attesaDi(String(riga.createdAt ?? ""));
+    const attesa = attesaDi(String(riga.createdAt ?? ""), adesso);
     return {
       id: String(riga.id),
       tipo: "commento" as const,

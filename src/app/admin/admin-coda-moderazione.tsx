@@ -55,7 +55,6 @@ export const AdminCodaModerazione = ({ adminKey }: { adminKey: string }) => {
       testId="admin-coda-moderazione"
       titolo="Coda di moderazione"
       sottotitolo="Le segnalazioni aperte e i commenti segnalati, dal più vecchio. Senza email: chi legge decide, non indaga sulle persone."
-      ricarica={carica}
       conteggio={righe ? righe.length : null}
       tono="attesa"
     >
