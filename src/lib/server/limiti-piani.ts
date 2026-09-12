@@ -19,6 +19,7 @@
 
 import { QUOTE, type Piano } from "@/features/prezzi/listino";
 import { readSettings, writeSettings } from "@/lib/server/app-settings";
+import { QUOTA_GIORNALIERA } from "@/features/ai/quota";
 
 export const CHIAVE_LIMITI = "limiti.piani.v1";
 
@@ -28,6 +29,7 @@ export interface QuotePiano {
   canzoniMese: number;
   canzoniBonus: number;
   aiMese: number;
+  aiGiorno: number | null;
 }
 
 export type SovrascritturaPiano = Partial<QuotePiano>;
@@ -54,6 +56,7 @@ const CAMPI: (keyof QuotePiano)[] = [
   "canzoniMese",
   "canzoniBonus",
   "aiMese",
+  "aiGiorno",
 ];
 const PIANI: Piano[] = ["gratis", "pro", "ultra"];
 
@@ -111,9 +114,9 @@ export const validaSovrascritture = (
 
 /** La base del listino, copiata: non si restituisce mai l'originale per riferimento. */
 export const baseDelListino = (): Record<Piano, QuotePiano> => ({
-  gratis: { ...QUOTE.gratis },
-  pro: { ...QUOTE.pro },
-  ultra: { ...QUOTE.ultra },
+  gratis: { ...QUOTE.gratis, aiGiorno: QUOTA_GIORNALIERA.gratis ?? null },
+  pro: { ...QUOTE.pro, aiGiorno: QUOTA_GIORNALIERA.pro ?? null },
+  ultra: { ...QUOTE.ultra, aiGiorno: QUOTA_GIORNALIERA.ultra ?? null },
 });
 
 /** I limiti che contano adesso: il listino sotto, le sovrascritture sopra. */
@@ -187,16 +190,16 @@ export const leggiLimiti = async (): Promise<LimitiEffettivi> => {
 };
 
 /** Il limite di UN campo per UN piano, come lo applica il server. */
-export const limiteDi = async (
+export const limiteDi = async <K extends keyof QuotePiano>(
   piano: Piano,
-  campo: keyof QuotePiano,
-): Promise<number> => {
+  campo: K,
+): Promise<QuotePiano[K]> => {
   try {
     const stato = await leggiLimiti();
     return stato.effettivi[piano][campo];
   } catch {
     // Il registro illeggibile non inventa limiti: vale il listino.
-    return QUOTE[piano][campo];
+    return baseDelListino()[piano][campo];
   }
 };
 

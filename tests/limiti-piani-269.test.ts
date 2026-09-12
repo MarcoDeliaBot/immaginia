@@ -1,0 +1,52 @@
+import assert from "node:assert/strict";
+import test from "node:test";
+
+import { baseDelListino, limitiEffettivi } from "../src/lib/server/limiti-piani";
+import { statoQuotaGiorno, QUOTA_GIORNALIERA } from "../src/features/ai/quota";
+
+// ─────────────────────────────────────────────────────────────────────────────
+// VOCE 161, LETTERA 269: aiGiorno entra nel pannello dei limiti come override.
+// La base deriva da QUOTA_GIORNALIERA (le stesse costanti del 17/8), l'override
+// è per piano, e `null` = campo tolto (stesso idioma degli altri).
+// ─────────────────────────────────────────────────────────────────────────────
+
+test("baseDelListino: aiGiorno dalla stessa fonte di QUOTA_GIORNALIERA", () => {
+  const base = baseDelListino();
+  assert.equal(base.gratis.aiGiorno, QUOTA_GIORNALIERA.gratis);
+  assert.equal(base.pro.aiGiorno, QUOTA_GIORNALIERA.pro);
+  assert.equal(base.ultra.aiGiorno, QUOTA_GIORNALIERA.ultra);
+});
+
+test("statoQuotaGiorno con override: il numero vince sulla costante", () => {
+  // override 10 su gratis (costante 5): a 4 usate restano 6
+  const s = statoQuotaGiorno(4, "gratis", 10);
+  assert.equal(s.restanti, 6);
+  assert.equal(s.quota, 10);
+  assert.equal(s.esaurita, false);
+});
+
+test("statoQuotaGiorno con override null: nessun tetto (Ultra)", () => {
+  const s = statoQuotaGiorno(4, "ultra", null);
+  assert.equal(s.esaurita, false);
+  assert.equal(s.quota, null);
+});
+
+test("statoQuotaGiorno senza override: com'era (5 gratis)", () => {
+  const s = statoQuotaGiorno(4, "gratis");
+  assert.equal(s.restanti, 1);
+  assert.equal(s.esaurita, false);
+});
+
+test("limitiEffettivi: un override aiGiorno su ultra cambia solo quello", () => {
+  const effettivi = limitiEffettivi({ ultra: { aiGiorno: 100 } });
+  assert.equal(effettivi.ultra.aiGiorno, 100);
+  assert.equal(effettivi.gratis.aiGiorno, QUOTA_GIORNALIERA.gratis);
+  // gli altri campi di ultra non cambiano
+  assert.equal(effettivi.ultra.aiMese, 1200);
+});
+
+test("limitiEffettivi: senza override, aiGiorno resta la base", () => {
+  const effettivi = limitiEffettivi({});
+  assert.equal(effettivi.gratis.aiGiorno, QUOTA_GIORNALIERA.gratis);
+  assert.equal(effettivi.pro.aiGiorno, QUOTA_GIORNALIERA.pro);
+});

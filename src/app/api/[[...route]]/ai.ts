@@ -133,7 +133,10 @@ export const quotaEsaurita = async (c: Context, operazione: OperazioneAi) => {
     const { consumoDelGiorno } = await import("@/lib/server/consumo-ai");
     const { statoQuotaGiorno, giornoDi } = await import("@/features/ai/quota");
     const usateOggi = await consumoDelGiorno(userId);
-    const oggi = statoQuotaGiorno(usateOggi, piano);
+    // VOCE 161 T2 (lettera 269): il tetto del giorno passa dal lettore unico.
+    const { tettoAiGiornoDi } = await import("@/lib/server/quota-persona");
+    const tettoGiorno = await tettoAiGiornoDi(userId, piano);
+    const oggi = statoQuotaGiorno(usateOggi, piano, tettoGiorno);
     if (oggi.esaurita) {
       const mezzanotte = new Date();
       mezzanotte.setUTCHours(24, 0, 0, 0);

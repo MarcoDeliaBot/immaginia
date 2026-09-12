@@ -24,6 +24,7 @@ const corpo = z.object({
       canzoniMese: z.number().int().positive().optional(),
       canzoniBonus: z.number().int().positive().optional(),
       aiMese: z.number().int().positive().optional(),
+      aiGiorno: z.number().int().positive().optional(),
     }),
   ),
 });

@@ -16,7 +16,7 @@ import { AdminBlocco } from "./admin-blocco";
 import { adminHeaders } from "./admin-types";
 
 type Piano = "gratis" | "pro" | "ultra";
-type Campo = "spazioMB" | "brandKit" | "canzoniMese" | "canzoniBonus" | "aiMese";
+type Campo = "spazioMB" | "brandKit" | "canzoniMese" | "canzoniBonus" | "aiMese" | "aiGiorno";
 
 const PIANI: Piano[] = ["gratis", "pro", "ultra"];
 const CAMPI: { id: Campo; etichetta: string; aiuto: string }[] = [
@@ -25,9 +25,10 @@ const CAMPI: { id: Campo; etichetta: string; aiuto: string }[] = [
   { id: "canzoniMese", etichetta: "Canzoni al mese", aiuto: "La base mensile" },
   { id: "canzoniBonus", etichetta: "Bonus canzoni", aiuto: "Quelle che arrivano dopo la base" },
   { id: "aiMese", etichetta: "Immagini AI al mese", aiuto: "La quota che la pagina promette" },
+  { id: "aiGiorno", etichetta: "Immagini AI al giorno", aiuto: "5 gratis, 25 pro; Ultra vuoto = nessun tetto" },
 ];
 
-type Righe = Record<Piano, Record<Campo, number>>;
+type Righe = Record<Piano, Record<Campo, number | null>>;
 
 export const AdminLimitiSection = ({ adminKey }: { adminKey: string }) => {
   const [base, setBase] = useState<Righe | null>(null);
@@ -73,7 +74,8 @@ export const AdminLimitiSection = ({ adminKey }: { adminKey: string }) => {
       for (const p of PIANI) {
         const delta: Partial<Record<Campo, number>> = {};
         for (const { id } of CAMPI) {
-          if (bozza[p][id] !== base[p][id]) delta[id] = bozza[p][id];
+          const valore = bozza[p][id];
+          if (valore !== null && valore !== base[p][id]) delta[id] = valore;
         }
         if (Object.keys(delta).length) sovrascritture[p] = delta;
       }
@@ -169,7 +171,7 @@ export const AdminLimitiSection = ({ adminKey }: { adminKey: string }) => {
                           min={1}
                           step={1}
                           data-testid={`admin-limiti-${p}-${id}`}
-                          value={bozza[p][id]}
+                          value={bozza[p][id] ?? ""}
                           onChange={(e) => cambia(p, id, e.target.value)}
                           className="mt-1 w-full rounded-xl border border-adm-bordo bg-adm-surface px-3 h-10 text-[15px] text-adm-fg outline-none focus:border-adm-accento-testo"
                         />

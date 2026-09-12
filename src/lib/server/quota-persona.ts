@@ -24,6 +24,7 @@ import { meseDi } from "@/features/ai/quota";
 import type { Piano } from "@/features/prezzi/listino";
 import { db } from "@/db/drizzle";
 import { leggiLimiti } from "@/lib/server/limiti-piani";
+import { QUOTA_GIORNALIERA } from "@/features/ai/quota";
 import { rowsOf } from "@/lib/server/sql-rows";
 
 /** Le righe che la lib legge dal registro, per struttura. */
@@ -130,6 +131,23 @@ export const tettoAiDi = async (
 };
 
 /** Scrive una riga nel registro. Solo INSERT: il registro non si riscrive. */
+/**
+ * Il tetto GIORNALIERO per persona (voce 161 T2): base = `QUOTA_GIORNALIERA`
+ * (le costanti del 17/8), override = `leggiLimiti().effettivi[piano].aiGiorno`.
+ * `null` = nessun tetto (Ultra), come per il mensile.
+ */
+export const tettoAiGiornoDi = async (
+  userId: string,
+  piano: Piano,
+  dip: DipendenzeQuotaPersona = reali,
+): Promise<number | null> => {
+  try {
+    return (await leggiLimiti()).effettivi[piano].aiGiorno ?? QUOTA_GIORNALIERA[piano] ?? null;
+  } catch {
+    return QUOTA_GIORNALIERA[piano] ?? null;
+  }
+};
+
 export const registraQuotaPersona = async (
   riga: {
     userId: string;

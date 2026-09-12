@@ -146,8 +146,14 @@ export interface StatoGiorno {
 export const statoQuotaGiorno = (
   usateOggi: number,
   piano: string,
+  quotaOverride?: number | null,
 ): StatoGiorno => {
-  const quota = QUOTA_GIORNALIERA[piano] ?? null;
+  // VOCE 161 T2 (lettera 269): undefined = la costante (com'era); null = nessun
+  // tetto; numero = l'override del pannello.
+  const quota =
+    quotaOverride === undefined
+      ? QUOTA_GIORNALIERA[piano] ?? null
+      : quotaOverride;
   if (quota === null) return { usate: usateOggi, quota: null, restanti: null, esaurita: false, sbloccaAlle: null };
   const restanti = Math.max(0, quota - usateOggi);
   return { usate: usateOggi, quota, restanti, esaurita: restanti <= 0, sbloccaAlle: null };
