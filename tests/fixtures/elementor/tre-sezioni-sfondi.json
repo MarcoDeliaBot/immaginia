@@ -1,0 +1,82 @@
+{
+  "version": "0.4",
+  "title": "Tre sezioni con sfondi",
+  "type": "page",
+  "content": [
+    {
+      "id": "s1",
+      "elType": "section",
+      "settings": {
+        "background_color": "#0f1115"
+      },
+      "elements": [
+        {
+          "id": "c1",
+          "elType": "column",
+          "settings": {},
+          "elements": [
+            {
+              "id": "w1",
+              "elType": "widget",
+              "widgetType": "heading",
+              "settings": {
+                "title": "Estate",
+                "typography_font_size": {
+                  "size": 64
+                }
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s2",
+      "elType": "section",
+      "settings": {
+        "background_color": "#f5f0e8"
+      },
+      "elements": [
+        {
+          "id": "c1",
+          "elType": "column",
+          "settings": {},
+          "elements": [
+            {
+              "id": "w2",
+              "elType": "widget",
+              "widgetType": "image",
+              "settings": {
+                "image": {
+                  "url": "http://insicuro.invalid/foto.png"
+                }
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s3",
+      "elType": "section",
+      "settings": {},
+      "elements": [
+        {
+          "id": "c1",
+          "elType": "column",
+          "settings": {},
+          "elements": [
+            {
+              "id": "w3",
+              "elType": "widget",
+              "widgetType": "toggle-atomico-296",
+              "settings": {
+                "testo": "chi sono io?"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
