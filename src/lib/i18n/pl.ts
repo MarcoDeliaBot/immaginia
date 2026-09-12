@@ -3257,4 +3257,6 @@ export const pl: Record<TranslationKey, string> = {
   "hero.sfondoPrompt": "Opisz scenę: tylko tło, teksty pozostają twoje",
   "hero.sfondoGenera": "Wygeneruj tło",
   "hero.sfondoNiente": "Ta kartka nie ma tła do zastąpienia",
+  "ai.muro.mese": "Wyczerpałeś limit AI na ten miesiąc: {usate} z {quota}. Odnowi się {quando}.",
+  "ai.muro.giorno": "Dziś wykorzystałeś {quota} operacji AI. Odnowi się {quando}.",
 };

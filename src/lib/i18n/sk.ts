@@ -3257,4 +3257,6 @@ export const sk: Record<TranslationKey, string> = {
   "hero.sfondoPrompt": "Opíš scénu: len pozadie, texty zostávajú tvoje",
   "hero.sfondoGenera": "Vytvoriť pozadie",
   "hero.sfondoNiente": "Tento list nemá pozadie na nahradenie",
+  "ai.muro.mese": "Vyčerpal si kvótu AI na tento mesiac: {usate} z {quota}. Obnoví sa {quando}.",
+  "ai.muro.giorno": "Dnes si využil {quota} AI operácií. Obnoví sa {quando}.",
 };

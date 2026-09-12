@@ -3257,4 +3257,6 @@ export const de: Record<TranslationKey, string> = {
   "hero.sfondoPrompt": "Beschreibe die Szene: nur der Hintergrund, die Texte bleiben deine",
   "hero.sfondoGenera": "Hintergrund erzeugen",
   "hero.sfondoNiente": "Dieses Blatt hat keinen Hintergrund zum Ersetzen",
+  "ai.muro.mese": "Dein KI-Kontingent für diesen Monat ist aufgebraucht: {usate} von {quota}. Es erneuert sich am {quando}.",
+  "ai.muro.giorno": "Du hast heute deine {quota} KI-Operationen verbraucht. Es erneuert sich am {quando}.",
 };

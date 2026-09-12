@@ -3257,4 +3257,6 @@ export const el: Record<TranslationKey, string> = {
   "hero.sfondoPrompt": "Περίγραψε τη σκηνή: μόνο το φόντο, τα κείμενα μένουν δικά σου",
   "hero.sfondoGenera": "Δημιούργησε το φόντο",
   "hero.sfondoNiente": "Αυτό το φύλλο δεν έχει φόντο προς αντικατάσταση",
+  "ai.muro.mese": "Εξαντλήσατε την quota AI του μήνα: {usate} από {quota}. Ανανεώνεται στις {quando}.",
+  "ai.muro.giorno": "Σήμερα χρησιμοποιήσατε {quota} λειτουργίες AI. Ανανεώνεται στις {quando}.",
 };

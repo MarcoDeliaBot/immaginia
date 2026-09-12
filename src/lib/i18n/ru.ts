@@ -3254,4 +3254,6 @@ export const ru: Record<TranslationKey, string> = {
   "hero.sfondoPrompt": "Опиши сцену: только фон, надписи останутся твоими",
   "hero.sfondoGenera": "Создать фон",
   "hero.sfondoNiente": "У этого листа нет фона для замены",
+  "ai.muro.mese": "Вы исчерпали квоту ИИ на этот месяц: {usate} из {quota}. Обновится {quando}.",
+  "ai.muro.giorno": "Сегодня вы использовали {quota} операций ИИ. Обновится {quando}.",
 };

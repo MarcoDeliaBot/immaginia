@@ -3254,4 +3254,6 @@ export const fr: Record<TranslationKey, string> = {
   "hero.sfondoPrompt": "Décris la scène : seulement l'arrière-plan, les textes restent tiens",
   "hero.sfondoGenera": "Génère l'arrière-plan",
   "hero.sfondoNiente": "Cette page n'a pas d'arrière-plan à remplacer",
+  "ai.muro.mese": "Vous avez épuisé votre quota IA du mois : {usate} sur {quota}. Il se renouvelle le {quando}.",
+  "ai.muro.giorno": "Vous avez utilisé vos {quota} opérations IA aujourd'hui. Il se renouvelle le {quando}.",
 };

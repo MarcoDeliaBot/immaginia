@@ -3257,4 +3257,6 @@ export const sl: Record<TranslationKey, string> = {
   "hero.sfondoPrompt": "Opiši sceno: samo ozadje, besedila ostanejo tvoja",
   "hero.sfondoGenera": "Ustvari ozadje",
   "hero.sfondoNiente": "Ta list nima ozadja za zamenjavo",
+  "ai.muro.mese": "Porabil si kvoto AI za ta mesec: {usate} od {quota}. Obnovila se bo {quando}.",
+  "ai.muro.giorno": "Danes si porabil {quota} AI operacij. Obnovila se bo {quando}.",
 };

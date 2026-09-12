@@ -3257,4 +3257,6 @@ export const nl: Record<TranslationKey, string> = {
   "hero.sfondoPrompt": "Beschrijf de scène: alleen de achtergrond, de teksten blijven van jou",
   "hero.sfondoGenera": "Achtergrond genereren",
   "hero.sfondoNiente": "Dit blad heeft geen achtergrond om te vervangen",
+  "ai.muro.mese": "Je hebt je AI-quotum voor deze maand opgebruikt: {usate} van {quota}. Het wordt vernieuwd op {quando}.",
+  "ai.muro.giorno": "Je hebt vandaag je {quota} AI-bewerkingen gebruikt. Het wordt vernieuwd op {quando}.",
 };

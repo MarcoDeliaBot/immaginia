@@ -3257,4 +3257,6 @@ export const sv: Record<TranslationKey, string> = {
   "hero.sfondoPrompt": "Beskriv scenen: bara bakgrunden, texterna är fortfarande dina",
   "hero.sfondoGenera": "Skapa bakgrunden",
   "hero.sfondoNiente": "Detta blad har ingen bakgrund att ersätta",
+  "ai.muro.mese": "Du har använt din AI-kvot för månaden: {usate} av {quota}. Den förnyas {quando}.",
+  "ai.muro.giorno": "Du har använt dina {quota} AI-operationer idag. Den förnyas {quando}.",
 };
