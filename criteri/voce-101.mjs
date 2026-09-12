@@ -11,8 +11,9 @@ export const esegui = async () => {
   const faseDovuta = checkout.includes("faseDovuta(");
   const primaAttivazione = checkout.includes("primaAttivazionePagata(");
   const postiPromoNelCheckout = checkout.includes("postiPromo(") || checkout.includes("await postiPromo()");
-  const contaRighe = posti.includes("COUNT(*)") && !/MAX\("numero"\)/.test(posti.replace(/\/\/.*/g, ""));
-  const noDelete = !posti.replace(/\/\/.*/g, "").includes('DELETE FROM "posto_promo"');
+  const senzaCommenti = posti.split("\n").filter(l => !l.trim().startsWith("//") && !l.trim().startsWith("*")).join("\n");
+  const contaRighe = senzaCommenti.includes("COUNT(*)") && !senzaCommenti.includes('MAX("numero")');
+  const noDelete = !senzaCommenti.includes('DELETE FROM "posto_promo"');
   if (faseDovuta && primaAttivazione && postiPromoNelCheckout && contaRighe && noDelete) {
     return {
       esito: "verde",
