@@ -26,6 +26,7 @@ import { creaElementoVideo, registraVideoTela } from "@/features/editor/utils/ed
 // ne aggiunge nessuno, e senza registrazione l'oggetto resterebbe fuori.
 if (typeof window !== "undefined") registraVideoTela();
 import { useHistory } from "@/features/editor/hooks/use-history";
+import { stiliSenza } from "@/features/editor/utils/testo-stili";
 import {
   isTextType
 } from "@/features/editor/utils";
@@ -1425,6 +1426,17 @@ const buildEditor = ({
     changeFontUnderline: (value: boolean) => {
       canvas.getActiveObjects().forEach((object) => {
         if (isTextType(object.type)) {
+          // VOCE 310 (incarico 238): Fabric 5.3 dà precedenza allo stile del
+          // carattere, quindi prima di decidere la proprietà dell'oggetto si
+          // toglie `underline` da OGNI carattere (i segni del correttore, e
+          // quelli salvati nei progetti): OFF è OFF davvero, ON è dell'oggetto
+          // intero.
+          const portastile = object as unknown as {
+            styles?: unknown;
+            dirty?: boolean;
+          };
+          portastile.styles = stiliSenza(portastile.styles, "underline");
+          portastile.dirty = true;
           // @ts-expect-error
           // Faulty TS library, underline exists.
           object.set({ underline: value });
