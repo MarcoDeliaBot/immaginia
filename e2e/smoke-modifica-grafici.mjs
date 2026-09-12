@@ -167,6 +167,82 @@ const scriviDati = async (pg, testo) => {
   await pg.fill('[data-testid="chart-edit-data"]', testo);
 };
 
+/**
+ * LA FOTOGRAFIA DEI PIXEL DEL GRAFICO (voce 139, chiusura — 247).
+ *
+ * Le sezioni fin qui leggono il MODELLO del gruppo: dati, fill dei figli,
+ * opzioni. Un grafico che cambiasse i dati SENZA ridisegnare passerebbe
+ * tutte. Qui invece si guarda la TELA: si fotografano i pixel del rettangolo
+ * del grafico e se ne prende l'impronta (FNV-1a a 32 bit), il conteggio dei
+ * pixel non vuoti (alpha > 0 e diversi dal fondo, campionato all'angolo) e
+ * il colore al centro della prima barra. Zero prodotto: si legge
+ * `lowerCanvasEl`, che è già lì.
+ */
+const fotografaGrafico = (pg) =>
+  pg.evaluate(() => {
+    try {
+      const canvas = window.__ed.canvas;
+      const g = canvas.getObjects().find((o) => o.chartType);
+      if (!g) return null;
+      // ⚠️ le coordinate per getImageData sono PIXEL DELLA TELA (viewport
+      // applicata): con la tela «adatta» la viewportTransform NON è identità,
+      // quindi il rettangolo del gruppo si prende con absolute=false. Per i
+      // FIGLI del gruppo, il centro locale si compone con la matrice del
+      // gruppo prima di passare alla viewport (le coordinate del figlio sono
+      // relative al gruppo: prese suchi, atterravano su una zona d'asse nera).
+      const r = g.getBoundingRect(false, true);
+      const s = canvas.getRetinaScaling();
+      const vpt = canvas.viewportTransform;
+      const ctx = canvas.lowerCanvasEl.getContext("2d");
+      const x = Math.floor(r.left * s);
+      const y = Math.floor(r.top * s);
+      const w = Math.floor(r.width * s);
+      const h = Math.floor(r.height * s);
+      const d = ctx.getImageData(x, y, w, h).data;
+      let impronta = 0x811c9dc5;
+      let nonVuoti = 0;
+      const fondo = [d[0], d[1], d[2]];
+      for (let i = 0; i < d.length; i += 4) {
+        impronta ^= d[i];
+        impronta = Math.imul(impronta, 0x01000193) >>> 0;
+        impronta ^= d[i + 1];
+        impronta = Math.imul(impronta, 0x01000193) >>> 0;
+        impronta ^= d[i + 2];
+        impronta = Math.imul(impronta, 0x01000193) >>> 0;
+        impronta ^= d[i + 3];
+        impronta = Math.imul(impronta, 0x01000193) >>> 0;
+        if (
+          d[i + 3] > 0 &&
+          (d[i] !== fondo[0] || d[i + 1] !== fondo[1] || d[i + 2] !== fondo[2])
+        )
+          nonVuoti++;
+      }
+      const barra = (typeof g.getObjects === "function" ? g.getObjects() : []).find(
+        (f) => f.chartRole === "bar",
+      );
+      let barra0 = null;
+      if (barra) {
+        const assoluto = window.__fabric.util.transformPoint(
+          barra.getCenterPoint(),
+          g.calcTransformMatrix(),
+        );
+        const px = ctx.getImageData(
+          Math.floor((vpt[0] * assoluto.x + vpt[4]) * s),
+          Math.floor((vpt[3] * assoluto.y + vpt[5]) * s),
+          1,
+          1,
+        ).data;
+        barra0 = [px[0], px[1], px[2]];
+      }
+      return { impronta: impronta >>> 0, nonVuoti, barra0, larghezza: w, altezza: h };
+    } catch {
+      // rettangolo illeggibile (0×0, grafico assente): la foto è null, e le
+      // misure qui sotto devono ARROSSIRE, non mentire
+      return null;
+    }
+  });
+
+
 // `persisti: true`: la finta del progetto CONSERVA ciò che riceve, altrimenti
 // la sezione 7 ricaricherebbe il documento di partenza e la riapertura non
 // proverebbe niente.
@@ -525,6 +601,114 @@ try {
     completo?.tipoFabric === "group" && !completo.tipiFigli.includes("image"),
     `dopo SEI modifiche è ancora un gruppo di forme (${completo?.tipiFigli.join("+")})`,
   );
+
+  // ── 4b. I PIXEL ──────────────────────────────────────────────────────────
+  // La chiusura della voce: le misure guardano il DISEGNO, non il modello.
+  // L'identità è il controllo positivo della misura: stessi dati riapplicati
+  // → stessi pixel; se l'impronta trema senza gesto, tutto il resto è rumore.
+  console.log("\n── 4b. i pixel cambiano davvero (e solo quando devono) ──");
+  const primaFoto = await fotografaGrafico(pg);
+  check(
+    primaFoto && primaFoto.larghezza > 50 && primaFoto.altezza > 50,
+    `il rettangolo del grafico ha dimensioni vere (${primaFoto?.larghezza}×${primaFoto?.altezza})`,
+  );
+  const secondaFoto = await fotografaGrafico(pg);
+  check(
+    secondaFoto && primaFoto && secondaFoto.impronta === primaFoto.impronta,
+    "due letture senza gesto: l'impronta non trema",
+  );
+
+  // IDENTITÀ: gli stessi dati, riapplicati → stessi pixel
+  const datiCorrenti = await pg.inputValue('[data-testid="chart-edit-data"]');
+  await scriviDati(pg, datiCorrenti);
+  await pg.locator('[data-testid="chart-edit-apply"]').click();
+  await pg.waitForTimeout(600);
+  const fotoIdentita = await fotografaGrafico(pg);
+  check(
+    fotoIdentita && primaFoto && fotoIdentita.impronta === primaFoto.impronta,
+    `stessi dati riapplicati → stessi pixel (${fotoIdentita?.impronta} = ${primaFoto?.impronta})`,
+  );
+
+  // DATI: un valore raddoppiato → i pixel cambiano
+  const datiDoppi = datiCorrenti.replace(/(\d+)/, (m) => String(Number(m) * 2));
+  check(datiDoppi !== datiCorrenti, "il dato raddoppiato è davvero diverso");
+  await scriviDati(pg, datiDoppi);
+  await pg.locator('[data-testid="chart-edit-apply"]').click();
+  await pg.waitForTimeout(600);
+  const fotoDati = await fotografaGrafico(pg);
+  check(
+    fotoDati && primaFoto && fotoDati.impronta !== primaFoto.impronta,
+    `cambiando i dati i pixel cambiano (${primaFoto?.impronta} → ${fotoDati?.impronta})`,
+  );
+  check(
+    fotoDati && primaFoto && fotoDati.nonVuoti !== primaFoto.nonVuoti,
+    `e i pixel non vuoti cambiano (${primaFoto?.nonVuoti} → ${fotoDati?.nonVuoti})`,
+  );
+
+  // ASPETTO: un interruttore d'aspetto accende e spegne pixel. ⚠️ La lettera
+  // chiedeva la LEGENDA, ma il pannello non la offre per il grafico a barre
+  // semplice — `haLegenda` è pie/donut/per-serie (charts.ts:98) e le sezioni
+  // 4 non l'hanno mai toccata. La misura gira sull'ALTRO interruttore
+  // d'aspetto, gli assi: accesi → i pixel cambiano; rispegnati → tornano.
+  const interruttoreAssi = pg.locator('[data-testid="chart-edit-axes"]');
+  if (!(await interruttoreAssi.isVisible().catch(() => false))) {
+    await pg.locator('[data-testid="sec-chart-edit-assi"]').click();
+    await interruttoreAssi.waitFor({ state: "visible", timeout: 10_000 });
+  }
+  await interruttoreAssi.click();
+  await pg.waitForTimeout(600);
+  const fotoAssiSu = await fotografaGrafico(pg);
+  check(
+    fotoAssiSu && fotoDati && fotoAssiSu.impronta !== fotoDati.impronta,
+    "accesi gli assi, i pixel cambiano",
+  );
+  await interruttoreAssi.click();
+  await pg.waitForTimeout(600);
+  const fotoAssiGiu = await fotografaGrafico(pg);
+  check(
+    fotoAssiGiu && fotoDati && fotoAssiGiu.impronta === fotoDati.impronta,
+    "rispegnati gli assi, i pixel tornano quelli di prima",
+  );
+
+  // COLORE: il centro della prima barra È il colore scelto, letto dai pixel
+  // (±2 a canale per l'antialiasing, come rosso()/blu() della smoke video).
+  // Prima il colore già scelto nella sezione 4, poi uno nuovo.
+  check(
+    primaFoto?.barra0 &&
+      Math.abs(primaFoto.barra0[0] - 255) <= 2 &&
+      Math.abs(primaFoto.barra0[1] - 0) <= 2 &&
+      Math.abs(primaFoto.barra0[2] - 0) <= 2,
+    `il centro della prima barra è il rosso scelto in sezione 4 (${primaFoto?.barra0?.join(", ")})`,
+  );
+  const campoColore = pg.locator('[data-testid="chart-edit-color-0"]');
+  if (!(await campoColore.isVisible().catch(() => false))) {
+    await pg.locator('[data-testid="sec-chart-edit-colori"]').click();
+    await campoColore.waitFor({ state: "visible", timeout: 10_000 });
+  }
+  await campoColore.fill("#0000ff");
+  await pg.waitForTimeout(600);
+  const fotoBlu = await fotografaGrafico(pg);
+  check(
+    fotoBlu?.barra0 &&
+      Math.abs(fotoBlu.barra0[0] - 0) <= 2 &&
+      Math.abs(fotoBlu.barra0[1] - 0) <= 2 &&
+      Math.abs(fotoBlu.barra0[2] - 255) <= 2,
+    `colore nuovo → il centro della barra è blu nei pixel (${fotoBlu?.barra0?.join(", ")})`,
+  );
+  // il mondo torna come la sezione 4 lo aveva lasciato: colore rosso (la
+  // sezione 7 guarda a palette[0] === "#ff0000" alla riapertura) E i dati
+  // originali — la misura dei dati li aveva raddoppiati, e i pixel lo sanno
+  await pg.fill('[data-testid="chart-edit-color-0"]', "#ff0000");
+  await pg.waitForTimeout(600);
+  await scriviDati(pg, datiCorrenti);
+  await pg.locator('[data-testid="chart-edit-apply"]').click();
+  await pg.waitForTimeout(600);
+  const fotoRipristino = await fotografaGrafico(pg);
+  check(
+    fotoRipristino && primaFoto && fotoRipristino.impronta === primaFoto.impronta,
+    `ripristinati dati e rosso: i pixel tornano identici (${fotoRipristino?.impronta} = ${primaFoto?.impronta})`,
+  );
+
 
   // ── 5. ANNULLA E RIPETI ───────────────────────────────────────────────────
   // ⚠️ SI GUARDANO I DATI, NON I RUOLI DEI FIGLI. `chartRole` è un attrezzo del
