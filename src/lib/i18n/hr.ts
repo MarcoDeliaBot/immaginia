@@ -3261,4 +3261,11 @@ export const hr: Record<TranslationKey, string> = {
   "ai.muro.giorno": "Danas ste koristili {quota} AI operacija. Obnavja se {quando}.",
   "ctx.makeFrame": "Pretvori u okvir",
   "ctx.makeFrame.failed": "Ovaj oblik nije zatvoren",
+  "ai.magicStart.scegliVeste": "Odaberite izgled",
+  "ai.magicStart.vesteBrand": "Iz vašeg Brand Kit-a",
+  "ai.magicStart.sugg.invito": "Svaki tekst je uređiv: kliknite i napišite svoj",
+  "ai.magicStart.sugg.promozione": "Promijenite boje s desnog panela",
+  "ai.magicStart.sugg.citazione": "Citat je veliki naslov: zamijenite ga svojim",
+  "ai.magicStart.sugg.annuncio": "Dodajte datum događaja u podnaslov",
+  "ai.magicStart.sugg.generale": "Ovo je početna točka: premještajte, mijenjajte, brišite",
 };

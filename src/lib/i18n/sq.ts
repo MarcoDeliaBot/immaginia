@@ -3258,4 +3258,11 @@ export const sq: Record<TranslationKey, string> = {
   "ai.muro.giorno": "Sot ke përdorur {quota} operacione AI. Rinovohet më {quando}.",
   "ctx.makeFrame": "Shndërro në kornizë",
   "ctx.makeFrame.failed": "Kjo formë nuk është e mbyllur",
+  "ai.magicStart.scegliVeste": "Zgjidh pamjen",
+  "ai.magicStart.vesteBrand": "Nga Brand Kit-i juaj",
+  "ai.magicStart.sugg.invito": "Çdo tekst mund të modifikohet: kliko dhe shkruaj tëndin",
+  "ai.magicStart.sugg.promozione": "Ndrysho ngjyrat nga paneli i djathtë",
+  "ai.magicStart.sugg.citazione": "Citimi është titulli i madh: zëvendësoje me tëndin",
+  "ai.magicStart.sugg.annuncio": "Shto datën e eventit në nëntitull",
+  "ai.magicStart.sugg.generale": "Kjo është pikë nisjeje: zhvendos, ndrysho, fshi",
 };

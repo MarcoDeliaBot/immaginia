@@ -3261,4 +3261,11 @@ export const hu: Record<TranslationKey, string> = {
   "ai.muro.giorno": "Ma {quota} AI-műveletet használt. {quando} újrakezdődik.",
   "ctx.makeFrame": "Keretté alakítás",
   "ctx.makeFrame.failed": "Ez az alakzat nem zárt",
+  "ai.magicStart.scegliVeste": "Válaszd ki a megjelenést",
+  "ai.magicStart.vesteBrand": "A márkakészletből",
+  "ai.magicStart.sugg.invito": "Minden szöveg szerkeszthető: kattints, és írd a sajátodat",
+  "ai.magicStart.sugg.promozione": "Változtasd meg a színeket a jobb oldali panelen",
+  "ai.magicStart.sugg.citazione": "Az idézet a nagy cím: cseréld a sajátodra",
+  "ai.magicStart.sugg.annuncio": "Add meg az esemény dátumát a alcímben",
+  "ai.magicStart.sugg.generale": "Ez egy kiindulópont: mozgass, változtass, törölj",
 };

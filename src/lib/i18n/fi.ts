@@ -3261,4 +3261,11 @@ export const fi: Record<TranslationKey, string> = {
   "ai.muro.giorno": "Käytit tänään {quota} tekoälytoimintoa. Se uudistuu {quando}.",
   "ctx.makeFrame": "Muuta kehykseksi",
   "ctx.makeFrame.failed": "Tämä muoto ei ole suljettu",
+  "ai.magicStart.scegliVeste": "Valitse ilme",
+  "ai.magicStart.vesteBrand": "Brand Kitistasi",
+  "ai.magicStart.sugg.invito": "Jokainen teksti on muokattavissa: napsauta ja kirjoita omasi",
+  "ai.magicStart.sugg.promozione": "Vaihda värejä oikeasta paneelista",
+  "ai.magicStart.sugg.citazione": "Sitaatti on suuri otsikko: korvaa se omallasi",
+  "ai.magicStart.sugg.annuncio": "Lisää tapahtuman päivä alleikkatekstiin",
+  "ai.magicStart.sugg.generale": "Tämä on lähtökohta: siirrä, muuta, poista",
 };

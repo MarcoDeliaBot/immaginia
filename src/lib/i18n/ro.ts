@@ -3261,4 +3261,11 @@ export const ro: Record<TranslationKey, string> = {
   "ai.muro.giorno": "Astăzi ai folosit {quota} operații AI. Se reînnoiește pe {quando}.",
   "ctx.makeFrame": "Transformă în ramă",
   "ctx.makeFrame.failed": "Această formă nu este închisă",
+  "ai.magicStart.scegliVeste": "Alege aspectul",
+  "ai.magicStart.vesteBrand": "Din Kitul tău de brand",
+  "ai.magicStart.sugg.invito": "Fiecare text este editabil: apasă și scrie al tău",
+  "ai.magicStart.sugg.promozione": "Schimbă culorile din panoul din dreapta",
+  "ai.magicStart.sugg.citazione": "Citatul este titlul mare: înlocuiește-l cu al tău",
+  "ai.magicStart.sugg.annuncio": "Adaugă data evenimentului în subtitlu",
+  "ai.magicStart.sugg.generale": "Acesta este un punct de plecare: mută, schimbă, șterge",
 };

@@ -3261,4 +3261,11 @@ export const lt: Record<TranslationKey, string> = {
   "ai.muro.giorno": "Šiandien panaudojote {quota} AI operacijų. Atnaujins {quando}.",
   "ctx.makeFrame": "Paversti rėmeliu",
   "ctx.makeFrame.failed": "Ši forma neuždaryta",
+  "ai.magicStart.scegliVeste": "Pasirinkite išvaizdą",
+  "ai.magicStart.vesteBrand": "Iš jūsų prekės ženklo rinkinio",
+  "ai.magicStart.sugg.invito": "Kiekvienas tekstas redaguojamas: spustelėkite ir rašykite savo",
+  "ai.magicStart.sugg.promozione": "Keiskite spalvas dešiniajame skyde",
+  "ai.magicStart.sugg.citazione": "Citata yra didysis antraštė: pakeiskite ja savo",
+  "ai.magicStart.sugg.annuncio": "Pridėkite renginio datą į paantraštę",
+  "ai.magicStart.sugg.generale": "Tai pradinis taškas: perkelti, keisti, ištrinti",
 };

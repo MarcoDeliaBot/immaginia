@@ -3261,4 +3261,11 @@ export const be: Record<TranslationKey, string> = {
   "ai.muro.giorno": "Сёння вы выкарысталі {quota} аперацый ШІ. Аднаўляецца {quando}.",
   "ctx.makeFrame": "Пераўтварыць у рамку",
   "ctx.makeFrame.failed": "Гэтая фігура не замкнёная",
+  "ai.magicStart.scegliVeste": "Выберыце выгляд",
+  "ai.magicStart.vesteBrand": "З вашага Brand Kit",
+  "ai.magicStart.sugg.invito": "Кожны тэкст можна змяніць: націсніце і пішыце",
+  "ai.magicStart.sugg.promozione": "Змяніце колеры з правай панэлі",
+  "ai.magicStart.sugg.citazione": "Цытата — гэта вялікі загаловак: заменіце яе сваёй",
+  "ai.magicStart.sugg.annuncio": "Дадайце дату падзеі ў падзагаловак",
+  "ai.magicStart.sugg.generale": "Гэта пачатковы пункт: перамяшчайце, змяняйце, выдаляйце",
 };

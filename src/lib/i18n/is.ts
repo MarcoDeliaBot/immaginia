@@ -3261,4 +3261,11 @@ export const is: Record<TranslationKey, string> = {
   "ai.muro.giorno": "Þú notaðir {quota} AI-aðgerðir í dag. Hún endurnýjast {quando}.",
   "ctx.makeFrame": "Breyta í rammann",
   "ctx.makeFrame.failed": "Þetta form er ekki lokað",
+  "ai.magicStart.scegliVeste": "Veldu útlit",
+  "ai.magicStart.vesteBrand": "Úr vörumerkjakittinum",
+  "ai.magicStart.sugg.invito": "Hver texti er breytanlegur: smelltu og skrifaðu þinn",
+  "ai.magicStart.sugg.promozione": "Breyttu litunum í hægra spjaldinu",
+  "ai.magicStart.sugg.citazione": "Tilvitnunin er stóra fyrirsögnin: skiptu henni út fyrir þína",
+  "ai.magicStart.sugg.annuncio": "Bættu dagsetningu viðburðarins í undirtitilinn",
+  "ai.magicStart.sugg.generale": "Þetta er upphafspunktur: færðu, breyttu, eyddu",
 };

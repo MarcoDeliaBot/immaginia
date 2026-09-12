@@ -3261,4 +3261,11 @@ export const eu: Record<TranslationKey, string> = {
   "ai.muro.giorno": "Gaur {quota} AI eragiketa erabili dituzu. {quando}an berritzen da.",
   "ctx.makeFrame": "Marko bihurtu",
   "ctx.makeFrame.failed": "Forma hau itxita ez dago",
+  "ai.magicStart.scegliVeste": "Aukeratu itxura",
+  "ai.magicStart.vesteBrand": "Zure Brand Kit-etik",
+  "ai.magicStart.sugg.invito": "Testu bakoitza editagarria da: egin klik eta idatzi zurea",
+  "ai.magicStart.sugg.promozione": "Aldatu koloreak eskuineko paneletik",
+  "ai.magicStart.sugg.citazione": "Aipua izenburu handia da: aldatu zurearekin",
+  "ai.magicStart.sugg.annuncio": "Gehitu ekitaldiaren data azpitituluan",
+  "ai.magicStart.sugg.generale": "Hau abiapuntua da: mugitu, aldatu, ezabatu",
 };

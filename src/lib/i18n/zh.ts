@@ -3268,4 +3268,11 @@ export const zh: Record<TranslationKey, string> = {
   "ai.muro.giorno": "您今天已使用了{quota}次AI操作。将于{quando}重置。",
   "ctx.makeFrame": "转换为边框",
   "ctx.makeFrame.failed": "这个形状没有闭合",
+  "ai.magicStart.scegliVeste": "选择外观",
+  "ai.magicStart.vesteBrand": "来自你的品牌套装",
+  "ai.magicStart.sugg.invito": "每个文字都可编辑：点击并输入你的内容",
+  "ai.magicStart.sugg.promozione": "在右侧面板中更改颜色",
+  "ai.magicStart.sugg.citazione": "引言就是大标题：替换成你自己的话",
+  "ai.magicStart.sugg.annuncio": "在副标题中添加活动日期",
+  "ai.magicStart.sugg.generale": "这只是起点：移动、修改、删除",
 };

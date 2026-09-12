@@ -3268,4 +3268,11 @@ export const ko: Record<TranslationKey, string> = {
   "ai.muro.giorno": "오늘 {quota}회의 AI 작업을 사용했습니다. {quando}에 재설정됩니다.",
   "ctx.makeFrame": "프레임으로 변환",
   "ctx.makeFrame.failed": "이 도형은 닫혀 있지 않습니다",
+  "ai.magicStart.scegliVeste": "스타일 선택",
+  "ai.magicStart.vesteBrand": "브랜드 키트에서",
+  "ai.magicStart.sugg.invito": "모든 텍스트는 수정할 수 있어요. 클릭하고 입력하세요",
+  "ai.magicStart.sugg.promozione": "오른쪽 패널에서 색상을 바꿔 보세요",
+  "ai.magicStart.sugg.citazione": "인용문이 큰 제목이에요. 여러분의 문구로 바꿔 보세요",
+  "ai.magicStart.sugg.annuncio": "부제목에 행사 날짜를 추가하세요",
+  "ai.magicStart.sugg.generale": "이것은 시작점이에요. 옮기고, 바꾸고, 지워 보세요",
 };

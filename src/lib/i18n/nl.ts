@@ -3261,4 +3261,11 @@ export const nl: Record<TranslationKey, string> = {
   "ai.muro.giorno": "Je hebt vandaag je {quota} AI-bewerkingen gebruikt. Het wordt vernieuwd op {quando}.",
   "ctx.makeFrame": "Omzetten in kader",
   "ctx.makeFrame.failed": "Deze vorm is niet gesloten",
+  "ai.magicStart.scegliVeste": "Kies de stijl",
+  "ai.magicStart.vesteBrand": "Uit je Brand Kit",
+  "ai.magicStart.sugg.invito": "Elke tekst is bewerkbaar: klik en schrijf de jouwe",
+  "ai.magicStart.sugg.promozione": "Wijzig de kleuren in het rechterpaneel",
+  "ai.magicStart.sugg.citazione": "Het citaat is de grote titel: vervang het door jouw eigen",
+  "ai.magicStart.sugg.annuncio": "Voeg de datum van het evenement toe in de subtitel",
+  "ai.magicStart.sugg.generale": "Dit is een startpunt: verplaats, wijzig, verwijder",
 };

@@ -3261,4 +3261,11 @@ export const ca: Record<TranslationKey, string> = {
   "ai.muro.giorno": "Avui has utilitzat les {quota} operacions d'IA. Es reinicia el {quando}.",
   "ctx.makeFrame": "Converteix en marc",
   "ctx.makeFrame.failed": "Aquesta forma no està tancada",
+  "ai.magicStart.scegliVeste": "Tria l'aparença",
+  "ai.magicStart.vesteBrand": "Del teu Brand Kit",
+  "ai.magicStart.sugg.invito": "Cada text és editable: clica i escriu el teu",
+  "ai.magicStart.sugg.promozione": "Canvia els colors del panell de la dreta",
+  "ai.magicStart.sugg.citazione": "La cita és el títol gran: substitueix-la per la teva",
+  "ai.magicStart.sugg.annuncio": "Afegeix la data de l'esdeveniment al subtítol",
+  "ai.magicStart.sugg.generale": "Això és un punt de partida: mou, canvia, esborra",
 };

@@ -3261,4 +3261,11 @@ export const et: Record<TranslationKey, string> = {
   "ai.muro.giorno": "Täna kasutasid {quota} AI-toimingut. Uueneb {quando}.",
   "ctx.makeFrame": "Teisenda raamiks",
   "ctx.makeFrame.failed": "See kuju ei ole suletud",
+  "ai.magicStart.scegliVeste": "Valige välimus",
+  "ai.magicStart.vesteBrand": "Sinu Brand Kitist",
+  "ai.magicStart.sugg.invito": "Iga teksti saab muuta: klõpsa ja kirjuta oma",
+  "ai.magicStart.sugg.promozione": "Muuda värve paremal asuvalt paneelilt",
+  "ai.magicStart.sugg.citazione": "Tsitaat on suur pealkiri: asenda see omaga",
+  "ai.magicStart.sugg.annuncio": "Lisa ürituse kuupäev alapealkirja",
+  "ai.magicStart.sugg.generale": "See on lähtepunkt: liiguta, muuda, kustuta",
 };

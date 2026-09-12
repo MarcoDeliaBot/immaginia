@@ -3261,4 +3261,11 @@ export const it: Record<TranslationKey, string> = {
   "ai.muro.giorno": "Per oggi hai usato le {quota} operazioni AI. Si sblocca il {quando}.",
   "ctx.makeFrame": "Trasforma in cornice",
   "ctx.makeFrame.failed": "Questa forma non è chiusa",
+  "ai.magicStart.scegliVeste": "Scegli la veste",
+  "ai.magicStart.vesteBrand": "Dal tuo Brand Kit",
+  "ai.magicStart.sugg.invito": "Ogni testo è modificabile: clicca e scrivi il tuo",
+  "ai.magicStart.sugg.promozione": "Cambia i colori dal pannello a destra",
+  "ai.magicStart.sugg.citazione": "La citazione è il titolo grande: sostituiscila con la tua",
+  "ai.magicStart.sugg.annuncio": "Aggiungi la data dell'evento nel sottotitolo",
+  "ai.magicStart.sugg.generale": "Questo è un punto di partenza: sposta, cambia, cancella",
 };

@@ -3261,4 +3261,11 @@ export const ga: Record<TranslationKey, string> = {
   "ai.muro.giorno": "Bhí tú ag úsáid do {quota} oibríocht AI inniu. Athnuachfar é {quando}.",
   "ctx.makeFrame": "Iompó ina fhráma",
   "ctx.makeFrame.failed": "Níl an cruth seo dúnta",
+  "ai.magicStart.scegliVeste": "Roghnaigh an chuma",
+  "ai.magicStart.vesteBrand": "Ó do Bhacphac marchaidh",
+  "ai.magicStart.sugg.invito": "Tá gach téacs inphleanáilte: cliceáil agus scríobh do chuid féin",
+  "ai.magicStart.sugg.promozione": "Athraigh na dathanna ón bpainéal ar dheis",
+  "ai.magicStart.sugg.citazione": "Is é an sliocht an teideal mór: cuir do cheann féin ina ionad",
+  "ai.magicStart.sugg.annuncio": "Cuir dáta an imeachta san fhotheideal",
+  "ai.magicStart.sugg.generale": "Seo pointe tosaigh: bog, athraigh, scrios",
 };

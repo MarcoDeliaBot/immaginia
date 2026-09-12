@@ -3261,4 +3261,11 @@ export const no: Record<TranslationKey, string> = {
   "ai.muro.giorno": "Du har brukt {quota} AI-operasjoner i dag. Den nullstilles {quando}.",
   "ctx.makeFrame": "Gjør om til ramme",
   "ctx.makeFrame.failed": "Denne formen er ikke lukket",
+  "ai.magicStart.scegliVeste": "Velg utseendet",
+  "ai.magicStart.vesteBrand": "Fra Brand Kit-et ditt",
+  "ai.magicStart.sugg.invito": "Hver tekst kan redigeres: klikk og skriv din",
+  "ai.magicStart.sugg.promozione": "Endre fargene fra panelet til høyre",
+  "ai.magicStart.sugg.citazione": "Sitateret er den store overskriften: erstatt det med din egen",
+  "ai.magicStart.sugg.annuncio": "Legg til arrangementsdatoen i undertittelen",
+  "ai.magicStart.sugg.generale": "Dette er et utgangspunkt: flytt, endre, slett",
 };

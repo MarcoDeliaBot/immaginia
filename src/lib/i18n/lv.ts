@@ -3261,4 +3261,11 @@ export const lv: Record<TranslationKey, string> = {
   "ai.muro.giorno": "Šodien izmantojāt {quota} MI darbību. Atjaunosies {quando}.",
   "ctx.makeFrame": "Pārvērst par rāmi",
   "ctx.makeFrame.failed": "Šī forma nav aizvērta",
+  "ai.magicStart.scegliVeste": "Izvēlies izskatu",
+  "ai.magicStart.vesteBrand": "No jūsu zīmola komplekta",
+  "ai.magicStart.sugg.invito": "Katrs teksts ir rediģējams: klikšķini un raksti savu",
+  "ai.magicStart.sugg.promozione": "Mainiet krāsas labajā panelī",
+  "ai.magicStart.sugg.citazione": "Citāts ir lielais virsraksts: nomainiet to uz savu",
+  "ai.magicStart.sugg.annuncio": "Pievienojiet pasākuma datumu apakšvirsrakstā",
+  "ai.magicStart.sugg.generale": "Šis ir sākumpunkts: pārvieto, maini, dzēs",
 };

@@ -3261,4 +3261,11 @@ export const bg: Record<TranslationKey, string> = {
   "ai.muro.giorno": "Днес използвахте {quota} AI операции. Подновява се на {quando}.",
   "ctx.makeFrame": "Превърни в рамка",
   "ctx.makeFrame.failed": "Тази форма не е затворена",
+  "ai.magicStart.scegliVeste": "Изберете външния вид",
+  "ai.magicStart.vesteBrand": "От вашия Brand Kit",
+  "ai.magicStart.sugg.invito": "Всеки текст е редактируем: кликнете и напишете своя",
+  "ai.magicStart.sugg.promozione": "Променете цветовете от десния панел",
+  "ai.magicStart.sugg.citazione": "Цитатът е големият заглавие: заменете го със своя",
+  "ai.magicStart.sugg.annuncio": "Добавете датата на събитието в подзаглавието",
+  "ai.magicStart.sugg.generale": "Това е отправна точка: местете, променяйте, изтривайте",
 };

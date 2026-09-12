@@ -3261,4 +3261,11 @@ export const cs: Record<TranslationKey, string> = {
   "ai.muro.giorno": "Dnes jste využili {quota} operací AI. Obnoví se {quando}.",
   "ctx.makeFrame": "Převést na rám",
   "ctx.makeFrame.failed": "Tento tvar není uzavřený",
+  "ai.magicStart.scegliVeste": "Vyberte vzhled",
+  "ai.magicStart.vesteBrand": "Z vaší sady značky",
+  "ai.magicStart.sugg.invito": "Každý text lze upravit: klikněte a pište",
+  "ai.magicStart.sugg.promozione": "Změňte barvy v pravém panelu",
+  "ai.magicStart.sugg.citazione": "Citace je velký titulek: nahraďte ji svou",
+  "ai.magicStart.sugg.annuncio": "Přidejte datum akce do podtitulu",
+  "ai.magicStart.sugg.generale": "Tohle je výchozí bod: posouvejte, změňte, smažte",
 };

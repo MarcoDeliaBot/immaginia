@@ -3268,4 +3268,11 @@ export const ar: Record<TranslationKey, string> = {
   "ai.muro.giorno": "لقد استخدمت {quota} من عمليات الذكاء الاصطناعي اليوم. تُجدَّد في {quando}.",
   "ctx.makeFrame": "تحويل إلى إطار",
   "ctx.makeFrame.failed": "هذا الشكل غير مغلق",
+  "ai.magicStart.scegliVeste": "اختر المظهر",
+  "ai.magicStart.vesteBrand": "من مجموعة علامتك",
+  "ai.magicStart.sugg.invito": "كل نص قابل للتعديل: انقر واكتب نصك",
+  "ai.magicStart.sugg.promozione": "غيّر الألوان من اللوحة على اليمين",
+  "ai.magicStart.sugg.citazione": "الاقتباس هو العنوان الكبير: استبدله باقتباسك",
+  "ai.magicStart.sugg.annuncio": "أضف تاريخ الحدث في العنوان الفرعي",
+  "ai.magicStart.sugg.generale": "هذه نقطة بداية: حرّك، غيّر، احذف",
 };
