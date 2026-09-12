@@ -2624,8 +2624,10 @@ check(
     "le due caselle dell'ordine non sono prespuntate",
   );
 }
+// Dalla 260 (12/9): la fascia esce da faseDovuta() sul server, con la prima
+// attivazione pagata letta dal database (idioma del checkout), non dal browser.
 check(
-  /const fase = promo\?\.attiva \? "primi500" : "primoAnno"/.test(abbonamenti),
+  /faseDovuta\(/.test(abbonamenti) && /primaAttivazionePagata\(/.test(abbonamenti),
   "la fascia la conta il server dai posti rimasti",
 );
 // ⚠️ NESSUN COMPONENTE DEL BROWSER IMPORTA LA MAPPA DEI PREZZI.
@@ -2702,8 +2704,10 @@ check(
 // una farebbe risalire il numero e permetterebbe di rientrare a 5,90 dopo
 // essere usciti. Il massimo di una sequenza non torna indietro nemmeno allora.
 check(
-  /MAX\("numero"\)/.test(postiSrv) && !/COUNT\(\*\)/.test(soloCodice(postiSrv)),
-  "il contatore dei posti usa il massimo, non il conteggio: non risale mai",
+  // Dalla 260 (12/9): conta le RIGHE veramente (COUNT), e il MAX sopravvive
+  // solo nei commenti — per questo entrambe le letture passano da soloCodice.
+  /COUNT\(\*\)/.test(soloCodice(postiSrv)) && !/MAX\("numero"\)/.test(soloCodice(postiSrv)),
+  "il contatore dei posti conta le righe veramente (COUNT), non il massimo",
 );
 // ⚠️ IL POSTO SI ASSEGNA AL PAGAMENTO, NON AL CHECKOUT: al checkout si sa solo
 // che qualcuno ha aperto una pagina di Stripe, e i carrelli abbandonati
@@ -2720,7 +2724,7 @@ check(
 // e il rincaro scritto sulla pagina dei prezzi non avverrebbe.
 const programmaSrv = read("src/lib/server/programma-prezzo.ts");
 check(
-  /programmaIlRincaro\(subscription\.id/.test(abbonamenti),
+  /programmaIlRincaro\(\s*subscription\.id/.test(abbonamenti),
   "il rincaro dopo dodici mesi si programma quando il pagamento arriva",
 );
 // ⚠️ `end_behavior: "release"` NON e' un dettaglio: il valore predefinito di
@@ -4362,8 +4366,9 @@ check(
 // promessa che qualcuno si sentira' tradire.
 const beta = read("src/app/(marketing)/beta/page.tsx");
 check(
-  beta.includes("Cosa vuol dire «accettata»") &&
-    beta.includes("Non conta") &&
+  // Dalla 266 (12/9) i testi di /beta vivono in landing-contenuti.ts (localizzati).
+  read("src/features/marketing/landing-contenuti.ts").includes("Cosa vuol dire «accettata»") &&
+    read("src/features/marketing/landing-contenuti.ts").includes("Non conta") &&
     read("src/app/sitemap.ts").includes("/beta"),
   "la pagina beta dice cosa vale e cosa no, ed e' nella sitemap",
 );
