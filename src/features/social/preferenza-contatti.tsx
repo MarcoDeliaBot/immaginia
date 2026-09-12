@@ -29,6 +29,10 @@ import {
 } from "@/lib/contatti";
 import { enAccount } from "@/lib/i18n/en-account";
 import { registraDizionarioExtra } from "@/lib/i18n/extra";
+import { enDashboard } from "@/lib/i18n/en-dashboard";
+
+// Voce 32 (lettera 263): chi le mostra le registra — fuori dal pacchetto iniziale.
+registraDizionarioExtra(enDashboard);
 
 registraDizionarioExtra(enAccount);
 

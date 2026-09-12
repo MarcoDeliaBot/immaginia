@@ -32,8 +32,10 @@ import {
   nomeUscitaAudio,
 } from "@/lib/video/audio-export";
 import { registraDizionarioExtra } from "@/lib/i18n/extra";
+import { enStudio } from "@/lib/i18n/en-studio";
 
 registraDizionarioExtra(enVideo);
+registraDizionarioExtra(enStudio);
 import Link from "next/link";
 import {
   ArrowLeft,

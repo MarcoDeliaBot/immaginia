@@ -6,6 +6,11 @@ import { AlertTriangle, CheckCircle2, Home, Loader2, MessageSquareHeart, RotateC
 
 import { useI18n } from "@/lib/i18n";
 import { Button } from "@/components/ui/button";
+import { enDashboard } from "@/lib/i18n/en-dashboard";
+import { registraDizionarioExtra } from "@/lib/i18n/extra";
+
+// Voce 32 (lettera 263): chi le mostra le registra — fuori dal pacchetto iniziale.
+registraDizionarioExtra(enDashboard);
 
 const redactMessage = (message: string) =>
   message

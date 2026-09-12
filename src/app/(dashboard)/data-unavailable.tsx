@@ -24,6 +24,11 @@ import { CloudOff, RefreshCw, TriangleAlert } from "lucide-react";
 
 import { useI18n } from "@/lib/i18n";
 import { isServiceDown } from "@/lib/data-error";
+import { enDashboard } from "@/lib/i18n/en-dashboard";
+import { registraDizionarioExtra } from "@/lib/i18n/extra";
+
+// Voce 32 (lettera 263): chi le mostra le registra — fuori dal pacchetto iniziale.
+registraDizionarioExtra(enDashboard);
 
 interface Props {
   /** L'errore vero, quello che React Query ha messo da parte. */

@@ -44,6 +44,10 @@ import { useI18n } from "@/lib/i18n";
 import type { TranslationKey } from "@/lib/i18n";
 import { enDash } from "@/lib/i18n/en-dash";
 import { registraDizionarioExtra } from "@/lib/i18n/extra";
+import { enDashboard } from "@/lib/i18n/en-dashboard";
+
+// Voce 32 (lettera 263): chi le mostra le registra — fuori dal pacchetto iniziale.
+registraDizionarioExtra(enDashboard);
 
 // Le stringhe di questa superficie vivono fuori dal pacchetto iniziale
 // (voce 32): chi le mostra le registra all'import. Sincrono di proposito —

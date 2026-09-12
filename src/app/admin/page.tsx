@@ -656,5 +656,10 @@ const AdminPage = () => {
 
 import { ModuloChiaveAdmin } from "./admin-modulo-chiave";
 import type { RuoloAssegnabile } from "@/lib/server/admin-auth";
+import { enAdmin } from "@/lib/i18n/en-admin";
+import { registraDizionarioExtra } from "@/lib/i18n/extra";
+
+// Voce 32 (lettera 263): chi le mostra le registra — fuori dal pacchetto iniziale.
+registraDizionarioExtra(enAdmin);
 
 export default AdminPage;

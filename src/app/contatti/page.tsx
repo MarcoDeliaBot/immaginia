@@ -57,6 +57,10 @@ import { enGallery } from "@/lib/i18n/en-gallery";
 import { enSocial } from "@/lib/i18n/en-social";
 import { enSupport } from "@/lib/i18n/en-support";
 import { registraDizionarioExtra } from "@/lib/i18n/extra";
+import { enMessaggi } from "@/lib/i18n/en-messaggi";
+
+// Voce 32 (lettera 263): chi le mostra le registra — fuori dal pacchetto iniziale.
+registraDizionarioExtra(enMessaggi);
 
 // Le stringhe di questa superficie vivono fuori dal pacchetto iniziale
 // (voce 32): chi le mostra le registra all'import.

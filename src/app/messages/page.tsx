@@ -32,11 +32,13 @@ import { ReportDialog } from "@/features/social/report-dialog";
 import { enSocial } from "@/lib/i18n/en-social";
 import { enGallery } from "@/lib/i18n/en-gallery";
 import { registraDizionarioExtra } from "@/lib/i18n/extra";
+import { enMessaggi } from "@/lib/i18n/en-messaggi";
 
 // Le stringhe di questa superficie vivono fuori dal pacchetto iniziale
 // (voce 32): chi le mostra le registra all'import. Sincrono di proposito —
 // un caricamento pigro farebbe comparire le chiavi grezze per un istante.
 registraDizionarioExtra(enSocial);
+registraDizionarioExtra(enMessaggi);
 // Anche i messaggi usano una stringa della galleria, uscita da `en.ts` l'8/8.
 registraDizionarioExtra(enGallery);
 

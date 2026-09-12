@@ -38,6 +38,10 @@ import type { PlannerEntitlements } from "@/features/planner/planner-entitlement
 import { useI18n, type TranslationKey } from "@/lib/i18n";
 import { enCockpit } from "@/lib/i18n/en-cockpit";
 import { registraDizionarioExtra } from "@/lib/i18n/extra";
+import { enDashboard } from "@/lib/i18n/en-dashboard";
+
+// Voce 32 (lettera 263): chi le mostra le registra — fuori dal pacchetto iniziale.
+registraDizionarioExtra(enDashboard);
 
 // Le stringhe di questa superficie vivono fuori dal pacchetto iniziale
 // (voce 32): chi le mostra le registra all'import. Sincrono di proposito —

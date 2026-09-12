@@ -101,4 +101,6 @@ export const enAuth = {
   "oauth.stopTitle": "This request cannot be completed",
   "oauth.stopClient": "The app that sent you here is not registered with Immaginia. Nothing was shared.",
   "oauth.stopRedirect": "The return address does not match the one the app registered. This is the check that stops a stolen authorisation, so we stop here. Nothing was shared.",
+  "footer.terms": "Terms",
+  "footer.privacy": "Privacy",
 } as const;

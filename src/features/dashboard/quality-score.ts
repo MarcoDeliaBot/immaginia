@@ -30,6 +30,11 @@
 
 import type { ProjectLike } from "@/features/dashboard/project-health";
 import { leggiAudit, type IdControllo } from "@/features/quality/design-audit";
+import { enDashboard } from "@/lib/i18n/en-dashboard";
+import { registraDizionarioExtra } from "@/lib/i18n/extra";
+
+// Voce 32 (lettera 263): chi le mostra le registra — fuori dal pacchetto iniziale.
+registraDizionarioExtra(enDashboard);
 
 export type CheckState = "ok" | "warn" | "nd";
 

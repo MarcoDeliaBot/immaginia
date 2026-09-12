@@ -10,6 +10,11 @@ import { Mail } from "lucide-react";
 import { useI18n } from "@/lib/i18n";
 import { fetchUnreadMessages } from "@/features/social/messages";
 import { useSondaggioVisibile } from "@/hooks/use-sondaggio-visibile";
+import { enMessaggi } from "@/lib/i18n/en-messaggi";
+import { registraDizionarioExtra } from "@/lib/i18n/extra";
+
+// Voce 32 (lettera 263): chi le mostra le registra — fuori dal pacchetto iniziale.
+registraDizionarioExtra(enMessaggi);
 
 export const MessagesIcon = () => {
   const { t } = useI18n();

@@ -20,6 +20,11 @@ import type { FontePiano } from "@/features/subscriptions/piani";
 import type { TranslationKey } from "@/lib/i18n/chiavi";
 
 import type { QuotaAi } from "./use-quota-ai";
+import { enDashboard } from "@/lib/i18n/en-dashboard";
+import { registraDizionarioExtra } from "@/lib/i18n/extra";
+
+// Voce 32 (lettera 263): chi le mostra le registra — fuori dal pacchetto iniziale.
+registraDizionarioExtra(enDashboard);
 
 export interface SchedaPiano {
   titolo: TranslationKey;

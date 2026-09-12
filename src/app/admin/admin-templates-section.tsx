@@ -35,9 +35,15 @@ import { useI18n } from "@/lib/i18n";
 import { AdminBlocco } from "./admin-blocco";
 import { adminHeaders, type TemplateRow, type UserLite } from "./admin-types";
 import {
+
   freschezzaModelli,
   spiegaFreschezza,
 } from "@/features/templates/freschezza";
+import { registraDizionarioExtra } from "@/lib/i18n/extra";
+import { enAdmin } from "@/lib/i18n/en-admin";
+
+// Voce 32 (lettera 263): chi le mostra le registra — fuori dal pacchetto iniziale.
+registraDizionarioExtra(enAdmin);
 
 // Le categorie di «Crea nuovo» (voce 275): gli STESSI slug del catalogo
 // (`features/templates/categorie.ts` — l'uguaglianza è provata nelle unit),

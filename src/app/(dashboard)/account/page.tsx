@@ -45,6 +45,10 @@ import { registraDizionarioExtra } from "@/lib/i18n/extra";
 import { enDash } from "@/lib/i18n/en-dash";
 
 import { PreferenzaContatti } from "@/features/social/preferenza-contatti";
+import { enDashboard } from "@/lib/i18n/en-dashboard";
+
+// Voce 32 (lettera 263): chi le mostra le registra — fuori dal pacchetto iniziale.
+registraDizionarioExtra(enDashboard);
 registraDizionarioExtra(enDash);
 
 // Le stringhe di questa superficie vivono fuori dal pacchetto iniziale
