@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import path from "node:path";
-import test, { mock } from "node:test";
+import test from "node:test";
 import { JSDOM } from "jsdom";
 import { createRequire, Module } from "node:module";
 import { fileURLToPath, pathToFileURL } from "node:url";
@@ -71,25 +71,27 @@ const drizzleFinto = {
   },
 };
 
-const M = mock as unknown as {
-  module: (s: string, o: Record<string, unknown>) => void;
-};
-M.module(path.join(RADICE, "src", "db", "drizzle.ts"), { namedExports: { db: drizzleFinto } });
+// ⚠️ UN SOLO gancio, CommonJS (cura alla fusione del 12/9): su questo box tsx
+// compila CJS e `mock.module` di node:test non esiste senza il flag
+// sperimentale che nessun runner passa — la chiamata crashava a livello
+// modulo prima di qualunque prova (stesso malessere del 221). require.cache
+// basta: la chiave è il percorso fisico che tsx risolve anche per gli alias.
 const richiedi = createRequire(import.meta.url);
-const percorsoDb = richiedi.resolve(path.join(RADICE, "src", "db", "drizzle.ts"));
-const rimpiazzo = new Module(percorsoDb);
-rimpiazzo.filename = percorsoDb;
-rimpiazzo.loaded = true;
-rimpiazzo.exports = { db: drizzleFinto };
-richiedi.cache[percorsoDb] = rimpiazzo;
+const inCache = (relativo: string, esporti: Record<string, unknown>) => {
+  const percorso = richiedi.resolve(path.join(RADICE, relativo));
+  const sostituto = new Module(percorso);
+  sostituto.filename = percorso;
+  sostituto.loaded = true;
+  sostituto.exports = esporti;
+  richiedi.cache[percorso] = sostituto;
+};
 
 // il logActivity reale scriverebbe nel banco: lo intercettiamo al confine
 let attività: Array<{ azione: string; targetId: string; meta: string }> = [];
-M.module(path.join(RADICE, "src", "lib", "activity.ts"), {
-  namedExports: {
-    logActivity: async (userId: string, azione: string, targetId?: string, meta?: string) => {
-      attività.push({ azione, targetId: targetId ?? "", meta: meta ?? "" });
-    },
+inCache("src/db/drizzle.ts", { db: drizzleFinto });
+inCache("src/lib/activity.ts", {
+  logActivity: async (userId: string, azione: string, targetId?: string, meta?: string) => {
+    attività.push({ azione, targetId: targetId ?? "", meta: meta ?? "" });
   },
 });
 
