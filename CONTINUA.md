@@ -25,6 +25,24 @@
 > estratta per verificare che non compaia una chiave grezza al posto del testo.
 
 
+## 12 settembre 2026 — La 259: un solo muro per le nove rotte AI, in 36 lingue
+
+Fusa la **lettera 259** (voce 162 tranche 2, `e5c19f7d`; l'esecutore ha
+completato il ramo esistente del 1/3 invece di duplicarlo — metodo giusto).
+`blocco-quota.ts` è l'unico lettore di quota per **nove rotte AI** (ai.ts +
+le 8 fal): il 429 del mese dice `finestra:"mese"` con `sbloccaAlle` ISO, e il
+muro del giorno non cade più nel messaggio generico — `text-panel` e
+`video/page` lo leggono con `messaggioMuro` in **36 dizionari**. Prove
+verificate: blocco-quota-259 **33/33** (per rotta: Free → 429 con zero chiamate
+fal, Ultra passa), suite completa **6259/0**, typecheck 0, lint 0, coerenza
+1032/1036. Il caso guidato di ai.ts usa `mock.module` **dentro un processo
+figlio lanciato col flag sperimentale per nome**: è la via legittima del
+segnale 42, da imitare. Due cure alla fusione: l'interfaccia del test nuovo
+non reggeva i tipi di Hono (ritorno allargato all'unione `Response |
+Promise<Response>` — il «typecheck 0» della ricevuta non era riproducibile) e
+la sorveglianza «quando l'AI è spenta le rotte lo dicono» segue il muro nel
+suo nuovo indirizzo `blocco-quota.ts`. Nessuna migrazione: niente rito.
+
 ## 12 settembre 2026 — La 0013 (rate_limit_bucket) in produzione: il freno condiviso passa al migratore
 
 Fusa e applicata la **lettera 258** (voce 10 tranche 3, PR #67, fusione
