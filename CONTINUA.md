@@ -40,6 +40,26 @@ quota-persona. Prove: limiti-piani-269 6/6 + strutturale, smoke-limiti-269
 7/7 (misurata dal ramo), quota 70/0 insieme, suite completa **6332/0**,
 typecheck 0, coerenza 1035/1036.
 
+## 12 settembre 2026 — Sera: la corsa dei premi (289) entra in registro, il segnale 42 corretto, la 273 rinumerata 359
+
+- **Voce 289 aperta** (ROADMAP, posizione 97): la corsa dei premi — due casse
+  aperte prima del primo webhook leggono lo stesso saldo e ricevono due buoni
+  al 100% (189,60 € a persona, ripetibile). È la forma IN PARALLELO del difetto
+  già scritto nei Termini (forma sequenziale). Cura proposta in attesa del sì
+  di Marco: prenotazione all'apertura della cassa CON scadenza allineata alla
+  sessione + consumo idempotente al webhook (i carrelli abbandonati non devono
+  bruciare il saldo — precedente 500-posti).
+- **Segnale 42 corretto in scheda** (su misura del coordinatore): il mio
+  «mock.module è morto» era troppo largo. La regola vera: il divieto vale solo
+  per `tests/*.test.ts` (la suite canonica corre senza flag); i
+  `.mock-test.ts` corrono coi loro script — **9 già passano il flag e passano**
+  — e `mock.module` funziona su Linux/flag. Rosso vero uno solo: premi-corsa-289,
+  rosso perché ha ragione.
+- **LETTERA 273 rinumerata 359**: collisione reale con la scheda (17:27 vs
+  18:27); il 359 era il numero riservato dalla coda a questo stesso lavoro.
+  Verificato su main fresco: il gate dice 1035/1036 (smentita alla versione
+  «già 1036»); sitemap senza le tre voci.
+
 ## 12 settembre 2026 — La 249: Magic Start propone tre vesti (Brand Kit + coppie di caratteri)
 
 Fusa la **lettera 249** (voce 148 tranche 3, `2b4288b2` + cura `4cfea648`):
