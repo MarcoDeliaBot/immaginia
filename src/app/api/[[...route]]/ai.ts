@@ -33,6 +33,7 @@ import { getClientIp } from "@/lib/rate-limit";
 import { consumeRateLimitCondiviso } from "@/lib/rate-limit-condiviso";
 import { getDbTx } from "@/db/drizzle-tx";
 import { statoQuota, type OperazioneAi } from "@/features/ai/quota";
+import { bloccoQuota } from "@/lib/server/blocco-quota";
 // Le regole del formato intermedio dei diagrammi: le stesse che gira il
 // browser. Il modulo è puro (nessun fabric, nessun DOM), quindi importarlo
 // lato server non trascina dentro l'editor.
@@ -91,83 +92,16 @@ export const enforceAiRateLimit = async (
 // vorrebbe dire far pagare all'utente un problema nostro. È il verso opposto a
 // quello del pagamento, dove il dubbio si risolve rifiutando — lì il dubbio
 // costa a noi, qui costerebbe a lui.
-export const quotaEsaurita = async (c: Context, operazione: OperazioneAi) => {
-  // ── PRIMA L'INTERRUTTORE, POI LA QUOTA ───────────────────────────────────
-  // La quota per piano protegge da UNA persona che consuma troppo. Non
-  // protegge da noi: un difetto che rilancia in ciclo, una campagna che porta
-  // mille iscritti in un'ora, un modello che cambia prezzo. In quei casi ogni
-  // singola quota è rispettata e il conto totale è comunque fuori controllo.
-  //
-  // ⚠️ **Spento non vuol dire rotto**: si risponde con un motivo, non con un
-  // errore generico. Un errore manda la gente a riprovare, a scrivere
-  // all'assistenza e a pensare che il prodotto sia guasto; una frase chiara la
-  // manda a fare altro. Stessa scelta del paywall a piani spenti.
-  try {
-    const { statoAiOra } = await import("@/lib/server/interruttore-ai");
-    const stato = await statoAiOra();
-    if (!stato.acceso) {
-      return c.json({ data: null, error: "ai-spenta", motivo: stato.motivo }, 503);
-    }
-  } catch {
-    /* se non si riesce a leggere l'interruttore, l'AI resta accesa */
-  }
-  const userId = c.get("authUser")?.token?.id;
-  if (!userId) return null;
-  try {
-    const { pianoPerLeQuote } = await import("@/lib/server/abbonamento");
-    const { consumoDelMese } = await import("@/lib/server/consumo-ai");
-    const [piano, usate] = await Promise.all([
-      pianoPerLeQuote(userId),
-      consumoDelMese(userId),
-    ]);
-    // VOCE 161 (lettera 218): il tetto lo legge il LETTORE UNICO — base #133
-    // più le righe per persona (regali del superuser, freno dell'admin).
-    const { tettoAiDi } = await import("@/lib/server/quota-persona");
-    const { statoQuota: conLimiti } = await import("@/features/ai/quota");
-    const stato = conLimiti(usate, piano, await tettoAiDi(userId, piano));
-    c.header("X-Quota-AI-Restanti", String(stato.restanti));
-    // ── VOCE 162: IL TETTO GIORNALIERO, DOPO QUELLO MENSILE ──────────────────
-    // Se il mese non è esaurito, il giorno può esserlo: 5 gratis, 25 pro.
-    // Il 429 porta `finestra: "giorno"` e `sbloccaAlle` a mezzanotte UTC —
-    // il chiamante sa che basta aspettare, non che il prodotto è rotto.
-    const { consumoDelGiorno } = await import("@/lib/server/consumo-ai");
-    const { statoQuotaGiorno, giornoDi } = await import("@/features/ai/quota");
-    const usateOggi = await consumoDelGiorno(userId);
-    const oggi = statoQuotaGiorno(usateOggi, piano);
-    if (oggi.esaurita) {
-      const mezzanotte = new Date();
-      mezzanotte.setUTCHours(24, 0, 0, 0);
-      c.header("X-Quota-AI-Restanti-Oggi", String(oggi.restanti ?? 0));
-      return c.json(
-        {
-          data: null,
-          error: "quota-ai-giorno",
-          usate: oggi.usate,
-          quota: oggi.quota,
-          piano,
-          finestra: "giorno" as const,
-          sbloccaAlle: giornoDi(mezzanotte),
-        },
-        429,
-      );
-    }
-    if (!stato.esaurita) return null;
-    // Il motivo arriva dritto all'interfaccia con i due numeri dentro:
-    // «hai finito» senza dire quanto e di che periodo fa riprovare all'infinito.
-    return c.json(
-      {
-        data: null,
-        error: "quota-ai",
-        usate: stato.usate,
-        quota: stato.quota,
-        piano,
-      },
-      429,
-    );
-  } catch {
-    return null;
-  }
-};
+//
+// Dal 12/9/2026 (voce 162 tranche 2, lettera 259) il blocco è UNO SOLO per le
+// nove rotte AI — interruttore → mese → giorno, stessi header, stesso 429 — e
+// sta in `src/lib/server/blocco-quota.ts`. Prima stava qui copiato, e le otto
+// rotte fal ne avevano una copia propria che non conosceva il tetto del giorno
+// e non diceva quando si sblocca il mese. Qui resta solo la delega: i quattro
+// chiamanti non cambiano.
+export function quotaEsaurita(c: Context, operazione: OperazioneAi) {
+  return bloccoQuota(c, operazione);
+}
 
 /** Segna il consumo **dopo** che l'operazione è riuscita. Mai prima. */
 export const segnaOperazione = async (c: Context, operazione: OperazioneAi) => {

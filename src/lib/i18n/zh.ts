@@ -3264,4 +3264,6 @@ export const zh: Record<TranslationKey, string> = {
   "hero.sfondoPrompt": "描述场景：只要背景，文字仍归你",
   "hero.sfondoGenera": "生成背景",
   "hero.sfondoNiente": "此画布没有可替换的背景",
+  "ai.muro.mese": "您已用完本月的AI配额：{usate}/{quota}。将于{quando}重置。",
+  "ai.muro.giorno": "您今天已使用了{quota}次AI操作。将于{quando}重置。",
 };

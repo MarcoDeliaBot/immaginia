@@ -3257,4 +3257,6 @@ export const ro: Record<TranslationKey, string> = {
   "hero.sfondoPrompt": "Descrie scena: doar fundalul, textele rămân ale tale",
   "hero.sfondoGenera": "Generează fundalul",
   "hero.sfondoNiente": "Această foaie nu are un fundal de înlocuit",
+  "ai.muro.mese": "Ai epuizat cota AI pentru această lună: {usate} din {quota}. Se reînnoiește pe {quando}.",
+  "ai.muro.giorno": "Astăzi ai folosit {quota} operații AI. Se reînnoiește pe {quando}.",
 };

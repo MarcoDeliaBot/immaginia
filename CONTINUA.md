@@ -1,6 +1,6 @@
 # CONTINUA.md — Stato del progetto Immaginia (per riprendere il lavoro)
 
-> Aggiornato: **10 settembre 2026** · ultima release numerata: roadmap
+> Aggiornato: **12 settembre 2026** · ultima release numerata: roadmap
 > 2026.08.03-103. Questo file È la memoria del progetto.
 > ⚠️ **La versione è ferma al 3 agosto e la data no, ed è giusto così**: dal 3/8
 > le consegne escono **senza numero di release**, quindi il numero non misura
@@ -24,6 +24,91 @@
 > pretende, e `e2e/smoke-i18n-estratti.mjs` apre in browser ogni superficie
 > estratta per verificare che non compaia una chiave grezza al posto del testo.
 
+
+## 12 settembre 2026 — La 259: un solo muro per le nove rotte AI, in 36 lingue
+
+Fusa la **lettera 259** (voce 162 tranche 2, `e5c19f7d`; l'esecutore ha
+completato il ramo esistente del 1/3 invece di duplicarlo — metodo giusto).
+`blocco-quota.ts` è l'unico lettore di quota per **nove rotte AI** (ai.ts +
+le 8 fal): il 429 del mese dice `finestra:"mese"` con `sbloccaAlle` ISO, e il
+muro del giorno non cade più nel messaggio generico — `text-panel` e
+`video/page` lo leggono con `messaggioMuro` in **36 dizionari**. Prove
+verificate: blocco-quota-259 **33/33** (per rotta: Free → 429 con zero chiamate
+fal, Ultra passa), suite completa **6259/0**, typecheck 0, lint 0, coerenza
+1032/1036. Il caso guidato di ai.ts usa `mock.module` **dentro un processo
+figlio lanciato col flag sperimentale per nome**: è la via legittima del
+segnale 42, da imitare. Due cure alla fusione: l'interfaccia del test nuovo
+non reggeva i tipi di Hono (ritorno allargato all'unione `Response |
+Promise<Response>` — il «typecheck 0» della ricevuta non era riproducibile) e
+la sorveglianza «quando l'AI è spenta le rotte lo dicono» segue il muro nel
+suo nuovo indirizzo `blocco-quota.ts`. Nessuna migrazione: niente rito.
+
+## 12 settembre 2026 — La 0013 (rate_limit_bucket) in produzione: il freno condiviso passa al migratore
+
+Fusa e applicata la **lettera 258** (voce 10 tranche 3, PR #67, fusione
+`46c44850`; l'arresto al Passo 0 di cervello 2 aveva ragione: il lavoro era
+già sul ramo dalle 08:55). Cura alla fusione: **rinumera 0012 → 0013** (la T3a
+ha preso la 0012) e — il pezzo importante — **snapshot vero al posto della
+copia**: il ramo portava una copia del 0011 che, fusa, avrebbe fatto rigenerare
+le 91 istruzioni assorbite dalla T3a; il nuovo snapshot è costruito con
+l'idioma `generateMigration` dal 0012_assorbimento (diff verificato:
+esattamente 1 istruzione; prevId incatenato al 0012 della T3a — il ramo
+puntava per errore il proprio prevId al 0010). Conti: **14 pendenti /
+184 istruzioni / 14 ricevute / 497 colonne**. Prove: rate-limit-store-governato-258
+**5/5** (0 DDL su banco governato), suite completa **6226/0**, typecheck 0,
+lint 0, coerenza 1032/1036. **Rito**: secco → 0013 pendente con 1 istruzione;
+applica → `code 0` (1 istruzione, 2 scritture); controllo → nessuna pendente.
+**La tabella `rate_limit_bucket` ora esiste in produzione. Resta a Marco:
+`RATE_LIMIT_STORE=postgres` su Vercel** — prima dello scatto lo store ricade
+in memoria a ogni chiamata con una riga di log: niente si rompe, ma il
+conteggio non è condiviso.
+
+## 12 settembre 2026 — La 0012 in produzione: la T3a chiude il futuro del migratore
+
+Fusa e **applicata in produzione** la **lettera 257** (194 Tranche 3a, ramo
+`gemello2/194-migratore-t3a`, fusione `24b6a4e1`): `schema.ts` prende la forma
+della produzione (0 divergenze su 228 colonne / 251 vincoli / 61 indici), la
+**0012_assorbimento_dichiarate** assorbe le 91 istruzioni future (tutte
+idempotenti, snapshot vero con `prevId` = id del 0011), `futureStatements`
+82 → 0 e `generate-futuro.sql` è vuoto. Guardie G1 (effetto zero, 4/4) e G2
+(`invisibleColumns` 294) dentro. Verifica di fusione: suite 194 38/38, suite
+completa 0 fallite, i 3 FAIL di budgets confermati pre-esistenti (file
+identici a main). **Rito in produzione**: secco → `code 3` con la sola 0012
+(91 istruzioni provate sulla baseline isolata); `--applica --produzione
+--conferma neondb` → `code 0`, 91 istruzioni / 92 scritture / commitState
+confirmed; seconda lettura → «baseline verificata, nessuna migrazione futura
+pendente». Conti migratore ora: **13 pendenti / 183 istruzioni / 13 ricevute /
+494 colonne**. ⚠️ Due insidie del rito, registrate nel segnale 41 della
+scheda: la chiave di produzione sta sul ponte Linux
+(`/home/immaginia/.db-segreto`, si pesca via `ssh immaginia-linux`; la
+`.env.local` locale ha una password vecchia) e il rito vuole un checkout **LF**
+(`git -c core.autocrlf=false worktree add`), altrimenti la guardia «storia
+congelata diversa» respinge tutto. **Alla fusione della 258: la sua
+`0012_rate_limit_bucket` diventa 0013.**
+
+## 12 settembre 2026 — Fusione 255 (Elementor in ingest) e il `mock.module` morto in fusione
+
+Fusa la **lettera 255** (voce 296 tranche 1, PR #66, `7bafcfee`): la rotta
+`/api/templates/ingest` parla anche Elementor — `traduciElementor` puro,
+licenza SPDX vincolata a `LICENZE_AMMESSE`, 422 senza licenza prima del parse,
+default `sorgente: "fabric"` (il contratto n8n non cambia). Prove: 9/9 pure +
+5/5 rotta; suite canonica **6217/0**; typecheck 0; lint 0; coerenza 1031/1036
+(gli stessi 5 rossi noti).
+
+**Il segnale 42 scoperto in fusione**: la prova rotta della ricevuta usava
+`mock.module` di `node:test`, che su questo box (Node 24.12, tsx compila CJS)
+**non esiste** senza `--experimental-test-module-mocks` — flag che nessun
+runner passa. La prova crashava a livello modulo prima di qualunque
+asserzione, e le «5/5» della ricevuta non erano riproducibili in nessuna
+invocazione (col flag, invece, non si risolvono gli alias `@/`). Cura alla
+fusione: gancio unico `require.cache` (lezione schema-rigioca), che intercetta
+anche il `await import("@/lib/activity")` dinamico. **Tutti gli altri 12
+`tests/*.mock-test.ts` usano `mock.module` e oggi non sono eseguibili**; la
+suite canonica li salta per disegno (filtro `.endsWith(".test.ts")`), quindi
+nessun rosso lo dice. Chi scrive nuove prove finte usi il gancio
+`require.cache` (esempio: `tests/rotte-ingest-elementor-255.mock-test.ts`).
+Altra ricevuta non conforme: dichiarava due commit ma `c15b7f2` non esiste nel
+repository (contenuto tutto in `4c7a0210`).
 
 ## 10 settembre 2026 — La migrazione canonica 194 (v68/v69) entra in produzione col registro
 

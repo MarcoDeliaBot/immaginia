@@ -3257,4 +3257,6 @@ export const hu: Record<TranslationKey, string> = {
   "hero.sfondoPrompt": "Írd le a jelenetet: csak a háttér, a szövegek a tiek maradnak",
   "hero.sfondoGenera": "Háttér generálása",
   "hero.sfondoNiente": "Ennek a lapnak nincs cserélhető háttere",
+  "ai.muro.mese": "Kimerítette a havi AI-kvótát: {usate} / {quota}. {quando} újrakezdődik.",
+  "ai.muro.giorno": "Ma {quota} AI-műveletet használt. {quando} újrakezdődik.",
 };

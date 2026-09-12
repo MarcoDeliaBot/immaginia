@@ -52,7 +52,7 @@ const eseguiFinto = (conteggioDaTornare: number, storico: string[]): EseguiSql =
 describe("lo store Postgres (tranche 0)", () => {
   test("consume è UNA istruzione: INSERT con ON CONFLICT e RETURNING, niente select-then-update", async () => {
     const storico: string[] = [];
-    const store = createPostgresRateLimitStore(eseguiFinto(1, storico));
+    const store = createPostgresRateLimitStore(eseguiFinto(1, storico), { governato: async () => false });
     await store.consume("chiave", 5, 60_000);
     const istruzioni = storico.filter((t) => !t.includes("CREATE TABLE"));
     assert.equal(istruzioni.length, 1, `consume non è una sola istruzione: ${istruzioni.length}`);
@@ -62,9 +62,9 @@ describe("lo store Postgres (tranche 0)", () => {
   });
 
   test("la decisione arriva dalle righe: permesso sotto tetto, negato sopra", async () => {
-    const permesso = await createPostgresRateLimitStore(eseguiFinto(3, [])).consume("k", 5, 60_000);
+    const permesso = await createPostgresRateLimitStore(eseguiFinto(3, []), { governato: async () => false }).consume("k", 5, 60_000);
     assert.deepEqual(permesso, { allowed: true, remaining: 2, retryAfter: permesso.retryAfter });
-    const negato = await createPostgresRateLimitStore(eseguiFinto(6, [])).consume("k", 5, 60_000);
+    const negato = await createPostgresRateLimitStore(eseguiFinto(6, []), { governato: async () => false }).consume("k", 5, 60_000);
     assert.equal(negato.allowed, false);
     assert.equal(negato.remaining, 0);
     assert.ok(negato.retryAfter >= 1);
@@ -72,7 +72,7 @@ describe("lo store Postgres (tranche 0)", () => {
 
   test("la tabella si dichiara una volta sola per processo, alla prima chiamata", async () => {
     const storico: string[] = [];
-    const store = createPostgresRateLimitStore(eseguiFinto(1, storico));
+    const store = createPostgresRateLimitStore(eseguiFinto(1, storico), { governato: async () => false });
     await store.consume("a", 5, 60_000);
     await store.consume("b", 5, 60_000);
     assert.equal(storico.filter((t) => t.includes("CREATE TABLE")).length, 1);

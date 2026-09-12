@@ -3257,4 +3257,6 @@ export const es: Record<TranslationKey, string> = {
   "hero.sfondoPrompt": "Describe la escena: solo el fondo, los textos siguen siendo tuyos",
   "hero.sfondoGenera": "Genera el fondo",
   "hero.sfondoNiente": "Esta hoja no tiene un fondo que sustituir",
+  "ai.muro.mese": "Has agotado tu cuota de IA del mes: {usate} de {quota}. Se renueva el {quando}.",
+  "ai.muro.giorno": "Hoy has usado tus {quota} operaciones de IA. Se renueva el {quando}.",
 };

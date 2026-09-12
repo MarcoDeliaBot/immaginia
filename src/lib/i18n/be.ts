@@ -3257,4 +3257,6 @@ export const be: Record<TranslationKey, string> = {
   "hero.sfondoPrompt": "Апішы сцену: толькі фон, надпісы застануцца тваімі",
   "hero.sfondoGenera": "Стварыць фон",
   "hero.sfondoNiente": "Гэты аркуш не мае фону для замены",
+  "ai.muro.mese": "Вы выкарысталі квоту ШІ на месяц: {usate} з {quota}. Аднаўляецца {quando}.",
+  "ai.muro.giorno": "Сёння вы выкарысталі {quota} аперацый ШІ. Аднаўляецца {quando}.",
 };

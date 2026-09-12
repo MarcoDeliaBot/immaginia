@@ -19,7 +19,7 @@ Nessuna connessione a Neon; nessuna fotografia di produzione acquisita.
 | DDL fuori dalle migrazioni, per istruzione | 84% | 305 / 383 = 79,63% |
 | Colonne non create dalle migrazioni SQL | — | 522 / 756 = 69,05% |
 
-<!-- padri-multipli:428 -->
+<!-- padri-multipli:431 -->
 >>>>>>> origin/gemello2/227-rimuovi-dalla-raccolta-server
 
 Il 222 e l'84% non si riproducono con questi denominatori. Non sono stati
@@ -126,6 +126,35 @@ Il [SQL futuro integrale](migratore-194/generate-futuro.sql) è una misura,
 invisibili e non generano istruzioni. Il dettaglio colonna per colonna è
 nell'appendice. Non è stato caricato drizzle.config.ts, che legge .env.local;
 non è stato eseguito push né interrogato un database remoto.
+
+## Tranche 3a — lo snapshot assorbe le dichiarate (12/9/2026, lettera 257)
+
+La sezione «Cosa farebbe generate» sopra descrive lo stato **prima** della
+T3a e resta qui per storia. Dal 12/9/2026:
+
+- `schema.ts` ha preso la forma della produzione (fotografia 8/9): i cinque
+  default `gen_random_uuid()::text` sui planner (D2), i nomi `*_fkey` delle
+  19 FK, `project_ops_id_key`, le 4 chiavi composte `*_pkey`, i 20 CHECK e
+  gli indici `brand_kit_user_idx`, `piano_assegnato_user_idx`,
+  `quota_persona_user_idx` che B creava e `schema.ts` non dichiarava (D3).
+  Entrano anche le tre D4 (`consumo_ai_giorno` 0008, `moderation_action`
+  0009, `immagine_generata` 0011): erano nel registro drizzle, fuori dallo
+  snapshot — la T3b le avrebbe trovate a metà.
+- La migrazione **0012_assorbimento_dichiarate** (91 istruzioni, tutto
+  `IF NOT EXISTS` o guardato per nome in `pg_constraint`) assorbe il debito:
+  a effetto zero in produzione (G1: `differenzeCatalogo` vuoto sul banco della
+  baseline), completa lo schema sul banco drizzle puro.
+- `generate` ora **tace** (G2): `futureStatements` 82 → **0**;
+  `generate-futuro.sql` è vuoto. Nuova misura `invisibleColumns`: **294** —
+  è la fine della T3, non di questa tranche.
+- Il conflitto residuo `brand_kit.id` nella mappa è l'artefatto atteso: B
+  contiene la forma storica pre-v26 e B è congelato (`legacyDdlHash`);
+  fotografia, snapshot e `schema.ts` concordano sulla PK.
+- `drizzle-kit generate` (CLI) rifiuta la catena: gli snapshot 0008-0011 sono
+  copie con lo stesso `prevId`. Lo stesso diff, senza cammino sulla catena,
+  si ottiene con l'API (`generateMigration`, come fa
+  `scripts/schema-generazione.mjs`): è la via finché la T3b non decide dei
+  snapshot storici.
 
 ## Fotografia e uso
 

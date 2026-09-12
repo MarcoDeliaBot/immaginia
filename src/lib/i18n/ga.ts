@@ -3257,4 +3257,6 @@ export const ga: Record<TranslationKey, string> = {
   "hero.sfondoPrompt": "Cuir an radharc i gceann: an cúlra amháin, fanann na téacsanna leat",
   "hero.sfondoGenera": "Gin an cúlra",
   "hero.sfondoNiente": "Níl cúlra le hathshuí leis an bpáipéar seo",
+  "ai.muro.mese": "Tá do chuóta AI na míosa caite: {usate} as {quota}. Athnuachfar é {quando}.",
+  "ai.muro.giorno": "Bhí tú ag úsáid do {quota} oibríocht AI inniu. Athnuachfar é {quando}.",
 };

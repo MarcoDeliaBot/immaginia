@@ -548,4 +548,6 @@ export const en = {
   "templates.premio.sbloccato": "Your level reward: it's yours",
   "quest.premio.prossimo": "At level {livello} you unlock {n} Pro templates",
   "quest.premio.tuo": "You unlocked {n} Pro templates",
+  "ai.muro.mese": "You've used up your AI quota for the month: {usate} of {quota}. It resets on {quando}.",
+  "ai.muro.giorno": "You've used your {quota} AI operations for today. It resets on {quando}.",
 } as const;

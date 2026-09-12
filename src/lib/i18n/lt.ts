@@ -3257,4 +3257,6 @@ export const lt: Record<TranslationKey, string> = {
   "hero.sfondoPrompt": "Aprašyk sceną: tik fonas, tekstai lieka tavo",
   "hero.sfondoGenera": "Sukurti foną",
   "hero.sfondoNiente": "Šis lapas neturi fono, kurį būtų galima pakeisti",
+  "ai.muro.mese": "Išnaudojote šio mėnesio AI kvotą: {usate} iš {quota}. Atnaujins {quando}.",
+  "ai.muro.giorno": "Šiandien panaudojote {quota} AI operacijų. Atnaujins {quando}.",
 };

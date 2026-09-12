@@ -3257,4 +3257,6 @@ export const is: Record<TranslationKey, string> = {
   "hero.sfondoPrompt": "Lýstu sviðinu: aðeins bakgrunnurinn, textarnir eru þínir",
   "hero.sfondoGenera": "Búðu til bakgrunninn",
   "hero.sfondoNiente": "Þetta blað hefur engan bakgrunn til að skipta út",
+  "ai.muro.mese": "Þú hefur eytt þínni AI-kvóta mánaðarins: {usate} af {quota}. Hún endurnýjast {quando}.",
+  "ai.muro.giorno": "Þú notaðir {quota} AI-aðgerðir í dag. Hún endurnýjast {quando}.",
 };

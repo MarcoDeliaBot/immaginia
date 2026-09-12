@@ -152,3 +152,33 @@ export const statoQuotaGiorno = (
   const restanti = Math.max(0, quota - usateOggi);
   return { usate: usateOggi, quota, restanti, esaurita: restanti <= 0, sbloccaAlle: null };
 };
+
+/**
+ * Quando si sblocca il tetto del mese: il primo istante del mese seguente (UTC).
+ * Precedentemente il 429 del mese non diceva quando: `sbloccaAlle` era assente.
+ */
+export const prossimoSbloccoMese = (adesso: Date): Date =>
+  new Date(Date.UTC(adesso.getUTCFullYear(), adesso.getUTCMonth() + 1, 1));
+
+/** Quando si sblocca il tetto del giorno: mezzanotte UTC del giorno dopo. */
+export const prossimoSbloccoGiorno = (adesso: Date): Date =>
+  new Date(Date.UTC(adesso.getUTCFullYear(), adesso.getUTCMonth(), adesso.getUTCDate() + 1));
+
+/**
+ * Il messaggio per il client: legge il corpo 429 e torna chiave i18n + parametri.
+ * `null` se il corpo non è un blocco quota (rate-limit, tetto globale, ecc.).
+ */
+export const messaggioMuro = (
+  corpo: Record<string, unknown>,
+): { chiave: string; params: Record<string, unknown> } | null => {
+  if (corpo.error !== "quota-ai" && corpo.error !== "quota-ai-giorno") return null;
+  const giorno = corpo.finestra === "giorno";
+  return {
+    chiave: giorno ? "ai.muro.giorno" : "ai.muro.mese",
+    params: {
+      usate: corpo.usate ?? 0,
+      quota: corpo.quota ?? 0,
+      quando: corpo.sbloccaAlle ?? "",
+    },
+  };
+};

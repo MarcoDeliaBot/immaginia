@@ -5,6 +5,8 @@ import { bodyLimit } from "hono/body-limit";
 import { z } from "zod";
 
 import { statoQuota, type OperazioneAi } from "@/features/ai/quota";
+import type { Piano } from "@/features/prezzi/listino";
+import { bloccoQuota, conUsateOggi } from "@/lib/server/blocco-quota";
 import { tettoGlobaleRaggiunto, type DipendenzeTetto } from "@/lib/server/tetto-ai";
 import { consumeRateLimit, getClientIp, type RateLimitDecision } from "@/lib/rate-limit";
 import { puoUsareIlPro } from "@/lib/server/abbonamento";
@@ -34,6 +36,8 @@ interface SegmentaRouteDependencies {
   consumeLimit?: (key: string, limit: number, windowMs: number) => RateLimitDecision;
   /** Il conto della quota, iniettabile per non toccare il database nelle prove. */
   statoQuota?: typeof statoQuota;
+  /** La lettura piano+usate+usateOggi, iniettabile: nelle prove il database non c'è. */
+  letturaQuota?: (userId: string) => Promise<{ piano: Piano; usate: number; usateOggi: number; override?: number }>;
   /** Il segna-consumo, iniettabile per le stesse prove. */
   segnaConsumo?: (userId: string, operazione: OperazioneAi) => Promise<void>;
   /** Le dipendenze del tetto globale, finte nelle prove. */
@@ -50,47 +54,6 @@ const userOf = (c: {
   };
 };
 
-/** La stessa risposta, lo stesso codice HTTP e lo stesso ordine di `ai.ts`. */
-const quotaEsaurita = async (
-  c: Context,
-  operazione: OperazioneAi,
-  conto: typeof statoQuota,
-) => {
-  // ── PRIMA L'INTERRUTTORE, POI LA QUOTA (stessa legge di `ai.ts`) ──────────
-  try {
-    const { statoAiOra } = await import("@/lib/server/interruttore-ai");
-    const stato = await statoAiOra();
-    if (!stato.acceso) {
-      return c.json({ data: null, error: "ai-spenta", motivo: stato.motivo }, 503);
-    }
-  } catch {
-    /* se non si riesce a leggere l'interruttore, l'AI resta accesa */
-  }
-  const userId = userOf(c).id;
-  if (!userId) return null;
-  try {
-    const { pianoPerLeQuote } = await import("@/lib/server/abbonamento");
-    const { consumoDelMese } = await import("@/lib/server/consumo-ai");
-    const [piano, usate] = await Promise.all([
-      pianoPerLeQuote(userId),
-      consumoDelMese(userId),
-    ]);
-    // VOCE 161 (lettera 218): il tetto lo legge il LETTORE UNICO — base #133
-    // più le righe per persona (regali del superuser, freno dell'admin).
-    const { tettoAiDi } = await import("@/lib/server/quota-persona");
-    const esito = conto(usate, piano, await tettoAiDi(userId, piano));
-    c.header("X-Quota-AI-Restanti", String(esito.restanti));
-    if (!esito.esaurita) return null;
-    return c.json(
-      { data: null, error: "quota-ai", usate: esito.usate, quota: esito.quota, piano },
-      429,
-    );
-  } catch {
-    /* se il conto non si può fare, si passa: bloccare per un difetto nostro
-       farebbe pagare l'utente — il verso opposto a quello giusto */
-    return null;
-  }
-};
 
 export const createSegmentaRoute = (dependencies: SegmentaRouteDependencies = {}) => {
   const authenticate = dependencies.authenticate ?? verifyAuth();
@@ -138,7 +101,9 @@ export const createSegmentaRoute = (dependencies: SegmentaRouteDependencies = {}
           return c.json({ error: "segmenta-rate-limit" }, 429);
         }
 
-        const fuoriQuota = await quotaEsaurita(c, "segmenta", conto);
+        const fuoriQuota = await bloccoQuota(c, "segmenta", dependencies.letturaQuota
+          ? { conto, lettura: conUsateOggi(dependencies.letturaQuota) }
+          : { conto });
         if (fuoriQuota) return fuoriQuota;
 
         // 120: il tetto GLOBALE (voce 162) — la somma di tutti, non la quota per utente.

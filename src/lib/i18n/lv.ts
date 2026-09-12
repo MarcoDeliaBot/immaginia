@@ -3257,4 +3257,6 @@ export const lv: Record<TranslationKey, string> = {
   "hero.sfondoPrompt": "Apraksti ainu: tikai fons, teksti paliek tavi",
   "hero.sfondoGenera": "Ģenerē fonu",
   "hero.sfondoNiente": "Šai lapai nav fona, ko aizstāt",
+  "ai.muro.mese": "Esat iztērējis šī mēneša MI kvotu: {usate} no {quota}. Atjaunosies {quando}.",
+  "ai.muro.giorno": "Šodien izmantojāt {quota} MI darbību. Atjaunosies {quando}.",
 };

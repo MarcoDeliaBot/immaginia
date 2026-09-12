@@ -3264,4 +3264,6 @@ export const ja: Record<TranslationKey, string> = {
   "hero.sfondoPrompt": "シーンを説明してください。背景だけ、文字はあなたのまま",
   "hero.sfondoGenera": "背景を生成",
   "hero.sfondoNiente": "このシートには置き換える背景がありません",
+  "ai.muro.mese": "今月のAIクォータを使い切りました：{usate}/{quota}。{quando}にリセットされます。",
+  "ai.muro.giorno": "本日の{quota}回のAI操作を使い切りました。{quando}にリセットされます。",
 };
