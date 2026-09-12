@@ -1,0 +1,86 @@
+{
+  "_locale": "fr",
+  "_verificato": false,
+  "avvisoBozza": "This translation is a draft not yet reviewed by a person: it may contain mistakes.",
+  "rimuovi-sfondo.meta.title": "Remove the background from an image, free · Immaginia",
+  "rimuovi-sfondo.meta.description": "Free online background removal: upload a photo and get a transparent PNG in seconds. No watermark, no account, and nothing gets uploaded.",
+  "rimuovi-sfondo.pill": "AI background removal",
+  "rimuovi-sfondo.h1": "Remove the background from an image.",
+  "rimuovi-sfondo.h1.em": "Free.",
+  "rimuovi-sfondo.lead": "Upload a photo, the AI cuts the subject out and you download a transparent PNG. No sign-up, no watermark — and the photo never leaves your browser.",
+  "rimuovi-sfondo.badges": [
+    "100% free",
+    "No watermark",
+    "Runs in your browser"
+  ],
+  "rimuovi-sfondo.steps": [
+    {
+      "title": "Upload",
+      "text": "Drag, paste or pick a photo. People, products, animals, logos."
+    },
+    {
+      "title": "The magic cuts it out",
+      "text": "The model recognises the subject and cuts the background away, hair included."
+    },
+    {
+      "title": "Download or keep going",
+      "text": "A free transparent PNG, or open the editor to change background and format."
+    }
+  ],
+  "rimuovi-sfondo.faq.titolo": "Frequently asked questions",
+  "rimuovi-sfondo.faq.sottotitolo": "Everything people ask Google.",
+  "rimuovi-sfondo.faq.domande": [
+    "Is removing the background really free?",
+    "Are my images uploaded somewhere?",
+    "How good are the edges?",
+    "How heavy is the first time?",
+    "Can I change the background after removing it?"
+  ],
+  "rimuovi-sfondo.faq.risposte": [
+    "Yes. Upload, cut out and download the transparent PNG without paying or signing up. No watermark on the result.",
+    "No, and it isn't a promise: it's how it works. The cut-out runs inside your browser, so the photo never leaves for a server — ours or anyone else's. The only thing your browser downloads is the model (~{modelloMb} MB, the first time), which then stays in memory for the next times.",
+    "The model handles hard details like hair, fur and transparency. In the editor you can then refine the edge by hand with the restore brush.",
+    "The model is about {modelloMb} MB and downloads once: from the second image on it starts right away. On mobile data it's better to know in advance — that's why it's written here instead of after.",
+    "Yes, in the editor: put the subject over a colour, a photo or an AI-generated scene. The downloaded PNG can also be reopened wherever you like."
+  ],
+  "rimuovi-sfondo.cta.titolo.a": "Was removing the background all you needed?",
+  "rimuovi-sfondo.cta.titolo.b": "You can do much more.",
+  "rimuovi-sfondo.cta.testo": "Change the format, add text, generate a scene. Always free.",
+  "rimuovi-sfondo.cta.bottone": "Keep editing in Immaginia",
+  "beta.meta.title": "Become a beta tester — Immaginia",
+  "beta.meta.description": "Tell us what doesn't work and earn months of Pro: {s1} accepted reports are worth {m1} months, {s2} are worth {m2}.",
+  "beta.h1": "Become a beta tester",
+  "beta.lead": "Immaginia is new, and the person who finds what doesn't work is the one who uses it — not the one who wrote it. Tell us, and we pay you in months of Pro.",
+  "beta.mesiPro": "months of Pro free",
+  "beta.conSegnalazioni": "with {n} accepted reports",
+  "beta.dodiciMesi": "Twelve months of Pro are worth {prezzoAnno} €. It isn't a discount voucher: it's the whole subscription.",
+  "beta.criterio.titolo": "What «accepted» means",
+  "beta.criterio.intro": "A report is accepted when it meets all three of these conditions. They are checkable: it isn't our judgement, and if we don't accept it we tell you which of the three is missing.",
+  "beta.conta.titolo": "Counts",
+  "beta.conta": [
+    "«The X button does nothing when I do Y first»",
+    "«On the phone this text goes off the screen»",
+    "«I expected it to save, and instead I lost my work»",
+    "«This number is wrong: it should say X, it says Y»"
+  ],
+  "beta.nonConta.titolo": "Doesn't count",
+  "beta.nonConta": [
+    "«Nice», «Great job», «Keep it up»",
+    "«I don't like the purple»",
+    "The same thing reported twice",
+    "Things that depend on your computer or your network",
+    "«A feature I'd like is missing»"
+  ],
+  "beta.idee.a": "And ideas? We want them, and we read them all — but they don't count for the months: the third condition asks for a feature that already exists. For those there is the",
+  "beta.idee.b": ", where you vote on what we build first.",
+  "beta.onesta": "We say it first because it's fair: without a written criterion, «real feedback» becomes a promise somebody feels betrayed by — and they would be right.",
+  "beta.come.titolo": "How to do it",
+  "beta.come": [
+    "Create an account (it's free) and use Immaginia for what you actually need — real defects come out of real use, not from test plans.",
+    "When something goes wrong, send it via Send feedback, in the side bar. Write what you were doing and what you expected.",
+    "Accepted reports are counted for you on the Rewards page, together with the months you have earned."
+  ],
+  "beta.cta.account": "Create a free account",
+  "beta.cta.roadmap": "See what we are building",
+  "beta.notaFinale": "Earned months apply by themselves when you subscribe: they are already discounted at checkout. If you earn {m2}, you use Immaginia Pro for a year without paying anything."
+}
