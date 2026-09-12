@@ -92,6 +92,18 @@ interface AiSidebarProps {
 /** Dove si ricorda che le presentazioni vanno fatte col Brand Kit. */
 const CHIAVE_BRAND_DECK = "immaginia.deck.conBrand";
 
+// ── Regola di Marco, 12/9 (incarico 272): il diamante dice che è a pagamento,
+// sta SEMPRE — free, Pro, Ultra. Le voci del menu Magia AI che aprono rotte
+// con `premium-required` (403, misurato al Passo 0): Livelli Magici → /api/livelli,
+// Espandi immagine → /api/outpaint, Schizzo → /api/genera-da-schizzo.
+// Il blocco per chi non paga resta dove sta: dentro il pannello, al clic
+// (guard()/shouldBlock e la serratura del pannello Livelli non cambiano).
+const FUNZIONI_A_PAGAMENTO: ReadonlySet<string> = new Set([
+  "livelli",
+  "espandi",
+  "schizzo",
+]);
+
 type Mode = "menu" | "genera" | "scrivi" | "magic" | "presentazione" | "switch" | "expand" | "traduci" | "schizzo" | "magicstart";
 
 const Action = ({
@@ -811,7 +823,7 @@ export const AiSidebar = ({
               icon={Layers}
               title={t("magicLayers.title")}
               subtitle={t("magicLayers.desc")}
-              corona={!livelliPro}
+              corona={FUNZIONI_A_PAGAMENTO.has("livelli")}
               testid="ai-entra-livelli"
               onClick={() => onChangeActiveTool("magic-layers")}
             />
@@ -843,6 +855,7 @@ export const AiSidebar = ({
             <Action
               icon={Expand}
               testid="ai-entra-espandi"
+              corona={FUNZIONI_A_PAGAMENTO.has("espandi")}
               title={t("ai.expand.title")}
               subtitle={t("ai.expand.subtitle")}
               onClick={() => {
@@ -858,6 +871,7 @@ export const AiSidebar = ({
               icon={PencilLine}
               title={t("ai.schizzo.action")}
               subtitle={t("ai.schizzo.subtitle")}
+              corona={FUNZIONI_A_PAGAMENTO.has("schizzo")}
               testid="ai-entra-schizzo"
               onClick={() => {
                 if (!guard()) return;

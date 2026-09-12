@@ -145,7 +145,7 @@ const provaStato = async (nome, attivo, puoAprire) => {
   const { ctx, pg } = await provaStato("attivo", true, true);
   await pg.waitForTimeout(600);
   const corone = await pg.locator('[data-testid="psd-pro-crown"]').count();
-  check(corone === 0, "niente corona per chi è dentro");
+  check(corone === 1, "il diamante sta sempre (incarico 272): dice che la FUNZIONE è Pro, non il piano — lettura della 276 rovesciata");
   // un contenuto sul foglio: il PSD di un foglio vuoto non è la prova del menu
   await pg.evaluate(() => window.__ed.addText("prova export 276"));
   await pg.waitForTimeout(300);
