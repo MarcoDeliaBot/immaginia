@@ -38,6 +38,8 @@ const regularPolygon = (
 // scalabile all'infinito, ricolorabile, zero rischi di licenza. ─────────────
 
 /** stella a n punte: alterna raggio esterno e interno */
+import { dentiFrancobollo } from "./francobollo-dentato";
+
 const starPts = (
   n: number,
   rOut: number,
@@ -625,9 +627,9 @@ export const SHAPE_CATALOG: CatalogShape[] = [
     w: 400,
     h: 400,
     keywords: ["sigillo", "timbro", "bollo", "seal", "stamp", "zigzag", "certificato"],
-    points: starPts(20, 196, 0.84).map(
-      ([x, y]): [number, number] => [x + 4, y + 4],
-    ),
+    // VOCE 311 (incarico 239): i punti li genera `dentiFrancobollo`, la
+    // stessa funzione che a fine gesto ridisegna il dentellato allungato.
+    points: dentiFrancobollo(400, 400),
   },
   {
     id: "burst",

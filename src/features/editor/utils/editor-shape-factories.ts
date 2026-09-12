@@ -318,6 +318,9 @@ export const createShapeFactories = ({
           common,
         )
       : new fabric.Path(def.path!, common);
+    // VOCE 311 (incarico 239): il marchio del catalogo resta sull'oggetto —
+    // a fine gesto il francobollo dentellato si riconosce e si ricompone.
+    (object as unknown as { catalogId?: string }).catalogId = def.id;
     addToCanvas(object);
   },
   // ── Elements decorativi (blob, onde, coriandoli, badge, splash, angoli):
