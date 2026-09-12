@@ -85,6 +85,13 @@
       "when": 1789023382096,
       "tag": "0011_rimozione_raccolta",
       "breakpoints": true
+    },
+    {
+      "idx": 12,
+      "version": "7",
+      "when": 1789204096969,
+      "tag": "0012_assorbimento_dichiarate",
+      "breakpoints": true
     }
   ]
 }
