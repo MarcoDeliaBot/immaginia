@@ -34,6 +34,7 @@ import {
   PencilRuler,
   RotateCcw,
   Sparkles,
+  Trash2,
   ZoomIn,
 } from "lucide-react";
 
@@ -71,6 +72,14 @@ import {
   timeAgo,
   type GenerationEntry,
 } from "@/lib/generation-history";
+import { GIORNI_RIPRISTINO } from "@/lib/rimozione-raccolta";
+import {
+  esitoRimozione,
+  esitoRipristino,
+  indirizzoImmagine,
+  reinserisci,
+  senzaChiave,
+} from "@/lib/raccolta-elenco";
 import {
   buildImageProject,
   costruNotaGenerazione,
@@ -280,6 +289,9 @@ export const GeneraClient = ({
   // `images`, che vive nella pagina e muore con lei. Queste esistono ancora
   // domani, ed e' tutto il punto.
   const [tenute, setTenute] = useState<Tenuta[]>([]);
+  // VOCE 135, tranche 1 (245): la rimozione in corso spegne il pulsante della
+  // SUA barra soltanto — niente doppio DELETE, il resto della pagina respira.
+  const [rimozioneInCorso, setRimozioneInCorso] = useState<string | null>(null);
   // L'immagine aperta a tutto schermo (voce 111). `null` = visore chiuso.
   const [ingrandita, setIngrandita] = useState<Ingrandita | null>(null);
 
@@ -379,6 +391,88 @@ const size = ratioSize(ratio);
       /* offline o rotta assente: la pagina resta usabile senza */
     }
   }, [isLoggedIn]);
+
+  /**
+   * VOCE 135, tranche 1 (245): il ripristino dell'«Annulla».
+   *
+   * La voce torna al posto di prima (reinserisci), non in coda. Il 410 del
+   * server porta i giorni di finestra nel corpo: se mancano, vale la
+   * costante pubblica della 227. Per non-trovata ed errore l'elenco NON si
+   * tocca: resta quello che il server dice di avere.
+   */
+  const ripristinaTenuta = async (voce: Tenuta, indiceDiPrima: number) => {
+    // ⚠️ sonner arriva QUI, non negli import in cima (voce 111, la lezione del
+    // visore): il pacchetto iniziale di questa pagina pubblica è sorvegliato,
+    // e il toast serve solo DOPO un clic — i suoi ~9 kB non devono pagarlo
+    // chi arriva dalla ricerca.
+    const { toast } = await import("sonner");
+    try {
+      const r = await fetch(`${indirizzoImmagine(voce.chiave)}/ripristina`, {
+        method: "POST",
+      });
+      const esito = esitoRipristino(r.status);
+      if (esito === "fatto") {
+        setTenute((precedenti) => reinserisci(precedenti, voce, indiceDiPrima));
+        toast("Immagine ripristinata");
+      } else if (esito === "scaduto") {
+        const corpo = (await r.json().catch(() => ({}))) as { giorni?: number };
+        toast.error(
+          `Il tempo per ripristinare è finito: erano ${corpo.giorni ?? GIORNI_RIPRISTINO} giorni`,
+        );
+      } else {
+        toast.error("Questa immagine non è più nella tua raccolta");
+      }
+    } catch {
+      toast.error("Non sono riuscito a ripristinarla: riprova");
+    }
+  };
+
+  /**
+   * VOCE 135, tranche 1 (245): «Rimuovi dalla mia raccolta».
+   *
+   * La conferma è l'idioma delle pagine che chiedono prima
+   * (`window.confirm`): `useConfirm` porterebbe `useI18n` in una pagina che
+   * non lo ha. I testi sono italiani letterali come tutto il file (D4).
+   * Il toast offre dieci secondi di pentimento (D3): il server tiene la
+   * finestra di ripristino per 7 giorni — l'elenco «Rimosse di recente»
+   * che la sfrutta è tranche 2.
+   */
+  const rimuoviTenuta = async (voce: Tenuta) => {
+    if (
+      !window.confirm(
+        "Togliere questa immagine dalla tua raccolta? Potrai annullare per qualche secondo.",
+      )
+    )
+      return;
+    // sonner differito come sopra: il primo uso è qui, mai al caricamento.
+    const { toast } = await import("sonner");
+    setRimozioneInCorso(voce.chiave);
+    const indiceDiPrima = tenute.findIndex((t) => t.chiave === voce.chiave);
+    try {
+      const r = await fetch(indirizzoImmagine(voce.chiave), { method: "DELETE" });
+      const esito = esitoRimozione(r.status);
+      if (esito === "fatto") {
+        setTenute((precedenti) => senzaChiave(precedenti, voce.chiave));
+        toast("Immagine tolta dalla raccolta", {
+          action: {
+            label: "Annulla",
+            onClick: () => void ripristinaTenuta(voce, indiceDiPrima),
+          },
+          duration: 10_000,
+        });
+      } else if (esito === "non-trovata") {
+        toast.error("Questa immagine non è più nella tua raccolta");
+        // l'elenco si riallinea a quello che il server dichiara
+        void caricaTenute();
+      } else {
+        toast.error("Non sono riuscito a toglierla: riprova");
+      }
+    } catch {
+      toast.error("Non sono riuscito a toglierla: riprova");
+    } finally {
+      setRimozioneInCorso(null);
+    }
+  };
 
   useEffect(() => {
     void caricaTenute();
@@ -1127,6 +1221,19 @@ const size = ratioSize(ratio);
                 >
                   {img.prompt.slice(0, 60) || "senza descrizione"}
                 </p>
+                <div className="flex justify-end px-2 pb-2">
+                  <button
+                    type="button"
+                    data-testid="genera-tenuta-rimuovi"
+                    aria-label="Rimuovi dalla mia raccolta"
+                    disabled={rimozioneInCorso === img.chiave}
+                    onClick={() => void rimuoviTenuta(img)}
+                    className="inline-flex items-center gap-1.5 rounded-lg px-2 py-1 text-min text-su-scuro-servizio transition-colors hover:bg-white/10 hover:text-su-scuro-testo disabled:opacity-50"
+                  >
+                    <Trash2 className="size-3.5" aria-hidden="true" />
+                    Rimuovi
+                  </button>
+                </div>
               </li>
             ))}
           </ul>
