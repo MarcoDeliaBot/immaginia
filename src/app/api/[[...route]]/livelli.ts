@@ -80,17 +80,7 @@ export const createLivelliRoute = (dependencies: LivelliRouteDependencies = {}) 
   const fetcher = dependencies.fetcher ?? fetch;
   const takeRate = dependencies.consumeLimit ?? consumeRateLimit;
   const conto = dependencies.statoQuota ?? statoQuota;
-  const lettura = dependencies.letturaQuota ?? (async (userId: string): Promise<{ piano: Piano; usate: number; override?: number }> => {
-    const { pianoPerLeQuote } = await import("@/lib/server/abbonamento");
-    const { consumoDelMese } = await import("@/lib/server/consumo-ai");
-    const [piano, usate] = await Promise.all([
-      pianoPerLeQuote(userId),
-      consumoDelMese(userId),
-    ]);
-    // VOCE 161 (lettera 218): il lettore unico, base #133 più le righe persona.
-    const { tettoAiDi } = await import("@/lib/server/quota-persona");
-    return { piano: piano as Piano, usate, override: await tettoAiDi(userId, piano as Piano) };
-  });
+  const lettura = dependencies.letturaQuota;
   const segna = dependencies.segnaConsumo ?? (async (userId: string, operazione: OperazioneAi) => {
     try {
       const { segnaConsumo } = await import("@/lib/server/consumo-ai");
@@ -130,7 +120,7 @@ export const createLivelliRoute = (dependencies: LivelliRouteDependencies = {}) 
           return c.json({ error: "livelli-rate-limit" }, 429);
         }
 
-        const fuoriQuota = await bloccoQuota(c, "livelli", { conto, lettura: conUsateOggi(lettura) });
+        const fuoriQuota = await bloccoQuota(c, "livelli", lettura ? { conto, lettura: conUsateOggi(lettura) } : { conto });
         if (fuoriQuota) return fuoriQuota;
 
         // 120: il tetto GLOBALE (voce 162) — la somma di tutti, non la quota per utente.
