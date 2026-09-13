@@ -1,6 +1,6 @@
 import { randomUUID } from "node:crypto";
 
-import { sql } from "drizzle-orm";
+import { sql, type SQL } from "drizzle-orm";
 
 import { db } from "@/db/drizzle";
 
@@ -41,7 +41,7 @@ export interface RigaGenerazione {
 
 /** L'esecuzione iniettabile (idioma quota-persona.ts): le prove passano PGlite. */
 export interface DipendenzeRegistro {
-  execute: (query: never) => Promise<unknown>;
+  execute: (query: SQL) => Promise<unknown>;
 }
 
 const reali: DipendenzeRegistro = {

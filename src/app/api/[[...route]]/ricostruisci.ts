@@ -136,6 +136,7 @@ export const createRicostruisciRoute = (
             userId: user.id,
             operazione: "outpaint",
             modello: "fal-ai/flux-pro/v1/fill",
+            opzioni: { conMaschera: true },
             esito: "ok",
             dettaglio: "chiamata fal.ai riuscita",
           });
@@ -153,6 +154,7 @@ export const createRicostruisciRoute = (
             userId: user.id,
             operazione: "outpaint",
             modello: "fal-ai/flux-pro/v1/fill",
+            opzioni: { conMaschera: true },
             esito: "errore",
             dettaglio: (error instanceof Error ? error.message : "fal.ai non ha risposto").slice(0, 500),
           });
