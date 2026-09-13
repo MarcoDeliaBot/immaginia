@@ -11220,6 +11220,27 @@ accesso SSH al VPS e autorizzazione Cloudflare per il cutover (guida in
 decisione sulla licenza dei contenuti pubblici · decisione su pagamenti e
 contratti prima di qualunque marketplace o ricompensa a pagamento.
 
+## 📌 LA FILOSOFIA D'USO DI IMAGINIA (13/9, Marco) — potentissimo dentro, giocattolo fuori
+
+Marco l'ha detta così: «Canva ci batterà sempre perché punta alla semplicità
+d'uso. Noi non proponiamo il nostro prodotto agli ingegneri. Ma questo NON
+vuol dire che il prodotto debba essere tecnologicamente scarso — mai e poi
+mai: deve avere tutto, e la potenza deve essere una SCOPERTA che l'utente fa,
+non un modulo che gli si mette davanti. L'utente medio vuole la pappa in
+bocca.» Si traduce in tre principi che vincolano ogni lettera del giro:
+
+1. **Minimalismo funzionale** — ogni schermo mostra solo ciò che serve per
+   compiere l'azione principale. Il resto esiste, ma non si mostra.
+2. **Divulgazione progressiva** — le opzioni dettagliate appaiono SOLO quando
+   vengono cercate (un menu, un «avanzato», una sezione richiudibile). Mai un
+   muro di opzioni all'apertura.
+3. **Riduzione del carico cognitivo** — meno informazioni e meno decisioni
+   possibili contemporaneamente. Una domanda alla volta.
+
+Esempio già in opera (lettere 372-373): l'utente vede «A4 · 21 × 29,7 cm»;
+la parola DPI esiste solo nell'angolo per tecnici. Chi vuole la pappa in
+bocca la trova; chi vuole il mostro potente lo scava e lo trova tutto.
+
 ## 📌 RICHIESTA NUOVA DI MARCO (27/7) — «CREATIVE COCKPIT»: la Dashboard riprogettata
 
 Marco ha mandato un'analisi completa della schermata iniziale, con mockup, e una

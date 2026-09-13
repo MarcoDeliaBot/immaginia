@@ -11,6 +11,14 @@
 > dal 9/8 un secondo controllo pretende che la data qui sopra sia quella del
 > blocco più recente qui sotto — così non può più restare indietro in silenzio.)
 > Chi riprende (umano o AI) legga questo prima di toccare qualsiasi cosa.
+>
+> 📐 **LA FILOSOFIA D'USO (Marco, 13/9) vale per OGNI lettera**: minimalismo
+> funzionale (mostra solo ciò che serve per l'azione principale), divulgazione
+> progressiva (le opzioni dettagliate si vedono solo quando vengono cercate),
+> riduzione del carico cognitivo (meno decisioni insieme). Il prodotto è per
+> tutti, non per gli ingegneri — ma dentro è un mostro potente: TUTTO c'è, e
+> la potenza si scopre, non si impone. Testo completo in ROADMAP.md («La
+> filosofia d'uso di Immaginia»).
 > NOVITÀ 17/7: l'app è in INGLESE nativo con switch lingua in
 > Impostazioni (motore src/lib/i18n) — le stringhe UI nuove vanno
 > aggiunte in en.ts e in tutti gli altri 31 dizionari, MAI hardcoded.
