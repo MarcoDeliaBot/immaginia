@@ -1,6 +1,6 @@
 # CONTINUA.md — Stato del progetto Immaginia (per riprendere il lavoro)
 
-> Aggiornato: **12 settembre 2026** · ultima release numerata: roadmap
+> Aggiornato: **13 settembre 2026** · ultima release numerata: roadmap
 > 2026.08.03-103. Questo file È la memoria del progetto.
 > ⚠️ **La versione è ferma al 3 agosto e la data no, ed è giusto così**: dal 3/8
 > le consegne escono **senza numero di release**, quindi il numero non misura
@@ -55,8 +55,6 @@ database finto). Cure: chiavi come **file URL** (`pathToFileURL(...).href`),
 ora verdi su entrambi i box. **Segnale 44 aperto**: `test:e2e-orphans` è rosso
 su main da prima di stasera — 14 file in `e2e/` senza suite (fra cui le smoke
 220/237/243). Da schedulare: assegnarli o cancellarli.
-
-## 13 settembre 2029 — (riga finta: il blocco vero è sotto, data 13 settembre 2026)
 
 ## 13 settembre 2026 — Il giro G2 al completo: 14 fusioni, due migrazioni in produzione, il registro dei criteri nasce
 
