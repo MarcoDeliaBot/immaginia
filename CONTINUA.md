@@ -33,20 +33,31 @@
 > estratta per verificare che non compaia una chiave grezza al posto del testo.
 
 
-## 14 settembre 2026 — La decisione di Marco sul pannello Elementi: il DEFAULT torna la vista Canva
+## 14 settembre 2026 — REVERT integrale della 375: il pannello Elementi torna COME ERA, su ordine di Marco
 
-Visto il pannello **pubblicato**, Marco decide il 14/9: «non è lontanamente
-vicino a come si presentava una settimana fa» — e il default torna **alla vista
-con le categorie (Canva)**, com'era prima della 375. La **lista semplice non si
-toca**: resta come scelta da **Impostazioni → «Elementi»** (Lista semplice |
-Vista Canva), con persistenza e copia sull'account come erano. Non è una
-smentita della filosofia d'uso: è Marco che la applica — la scelta del volto
-del pannello più usato è sua, e si vede dal vivo, non dalla lettera. Cambia UNA
-costante (`VISTA_ELEMENTI_DEFAULT` in `use-elementi-vista.ts`, `9e1cfa19`) e i
-test si allineano (elementi-vista-375: prima apertura → **canva**, ripiego da
-valore invalido → **canva**, la scelta «lista» resta provata). Spinto con
-`push-main-sicuro` (spot verdi prima del push); suite/typecheck completi non
-rigirati: il diff è una costante e il banco della vista è verde.
+Marco ha visto il pannello pubblicato e la sua parola è: «non è lontanamente
+vicino a come si presentava una settimana fa. Lo voglio come prima o più
+bello. Non questa merda». Il flip del default (`9e1cfa19`, mattina) **non
+bastava** e per due motivi: (1) la scelta della vista si **salva nel browser**
+(`imm-elementi-vista`) e ciò che è salvato vince sempre sul default — chi ha
+aperto il pannello nei giorni della lista si porta la lista dietro anche dopo
+il flip; (2) il pannello non era più nemmeno la Canva di una settimana fa da
+accendere: l'esperimento aveva lasciato in mezzo un secondo volto, un
+interruttore nelle Impostazioni e una preferenza che seguiva la persona.
+**Decisione: la 375 esce per intero** — non si predica con l'opzione, si
+ritorna al pannello unico. Ripristinati alla forma pre-375 (`cac52374`):
+`shape-sidebar.tsx` (la home Canva torna a essere l'UNICA vista, senza
+condizioni), `settings-sidebar.tsx` (via la sezione «Elementi»),
+`preferenze-utente.ts` (via la chiave), testi e dizionari (le 4 chiavi
+`settings.elementi.*` uscite ×32 lingue, via anche l'identità legittima del
+catalano); cancellati hook `use-elementi-vista.ts`, unitaria
+`elementi-vista-375`, e2e `test-elementi-vista-375` (tolta anche dalla catena
+`test:e2e:smoke`) e i 10 init-script «opt-in Canva» seminati nelle prove
+browser. Nessuna chiave localStorage viene più letta: chi si era portato dietro
+la lista la rivede **Canva al prossimo caricamento**, senza fare niente. La
+filosofia d'uso resta: qui la lezione è che il volto del pannello più usato lo
+decide Marco guardando il prodotto, e una volta deciso non resta «opzione» a
+fianco. Prove: typecheck, lint, suite, i18n, orfani e coerenza al commit.
 
 ## 12 settembre 2026 — La 269: il tetto del giorno AI si governa dal pannello
 
