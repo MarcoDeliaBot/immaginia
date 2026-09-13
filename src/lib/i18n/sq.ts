@@ -3279,4 +3279,9 @@ export const sq: Record<TranslationKey, string> = {
   "video.reel.vuoto": "Duhet një tekst ose të paktën një foto",
   "video.reel.scena": "Skena",
   "video.reel.chiudi": "Mbyll",
+  "np.unita.px": "piksel",
+  "np.unita.mm": "milimetra",
+  "np.unita.cm": "centimetra",
+  "np.unita.in": "inç",
+  "np.unita.label": "Njësitë",
 };

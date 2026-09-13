@@ -3282,4 +3282,9 @@ export const mt: Record<TranslationKey, string> = {
   "video.reel.vuoto": "Serveż test jew għall-inqas ritratt wieħed",
   "video.reel.scena": "Sena",
   "video.reel.chiudi": "Agħlaq",
+  "np.unita.px": "pixiels",
+  "np.unita.mm": "millimetri",
+  "np.unita.cm": "ċentimetri",
+  "np.unita.in": "pulzieri",
+  "np.unita.label": "Unitajiet",
 };

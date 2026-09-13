@@ -3279,4 +3279,9 @@ export const ru: Record<TranslationKey, string> = {
   "video.reel.vuoto": "Нужен текст или хотя бы одно фото",
   "video.reel.scena": "Сцена",
   "video.reel.chiudi": "Закрыть",
+  "np.unita.px": "пиксели",
+  "np.unita.mm": "миллиметры",
+  "np.unita.cm": "сантиметры",
+  "np.unita.in": "дюймы",
+  "np.unita.label": "Единицы",
 };

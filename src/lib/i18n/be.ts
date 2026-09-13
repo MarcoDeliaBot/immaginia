@@ -3282,4 +3282,9 @@ export const be: Record<TranslationKey, string> = {
   "video.reel.vuoto": "Патрэбен тэкст або прынамсі адно фота",
   "video.reel.scena": "Сцена",
   "video.reel.chiudi": "Закрыць",
+  "np.unita.px": "пікселі",
+  "np.unita.mm": "міліметры",
+  "np.unita.cm": "сантыметры",
+  "np.unita.in": "цалі",
+  "np.unita.label": "Адзінкі",
 };

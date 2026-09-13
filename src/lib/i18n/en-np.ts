@@ -54,4 +54,9 @@ export const enNp = {
   "np.f.heroShopifyDesktop": "Shopify hero, desktop",
   "np.f.heroShopifyMobile": "Shopify hero, phone",
   "np.hero.shopifyNote": "What you see can change with your Shopify theme: themes crop full-width banners differently on each screen. Keep the important part in the middle.",
+  "np.unita.px": "pixels",
+  "np.unita.mm": "millimeters",
+  "np.unita.cm": "centimeters",
+  "np.unita.in": "inches",
+  "np.unita.label": "Units",
 } as const;

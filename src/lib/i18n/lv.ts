@@ -3282,4 +3282,9 @@ export const lv: Record<TranslationKey, string> = {
   "video.reel.vuoto": "Vajag tekstu vai vismaz vienu foto",
   "video.reel.scena": "Aina",
   "video.reel.chiudi": "Aizvērt",
+  "np.unita.px": "pikseļi",
+  "np.unita.mm": "milimetri",
+  "np.unita.cm": "centimetri",
+  "np.unita.in": "collas",
+  "np.unita.label": "Vienības",
 };

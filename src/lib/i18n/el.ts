@@ -3282,4 +3282,9 @@ export const el: Record<TranslationKey, string> = {
   "video.reel.vuoto": "Χρειάζεται κείμενο ή τουλάχιστον μία φωτογραφία",
   "video.reel.scena": "Σκηνή",
   "video.reel.chiudi": "Κλείσιμο",
+  "np.unita.px": "εικονοστοιχεία",
+  "np.unita.mm": "χιλιοστά",
+  "np.unita.cm": "εκατοστά",
+  "np.unita.in": "ίντσες",
+  "np.unita.label": "Μονάδες",
 };

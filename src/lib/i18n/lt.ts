@@ -3282,4 +3282,9 @@ export const lt: Record<TranslationKey, string> = {
   "video.reel.vuoto": "Reikia teksto arba bent vienos nuotraukos",
   "video.reel.scena": "Scena",
   "video.reel.chiudi": "Uždaryti",
+  "np.unita.px": "pikselių",
+  "np.unita.mm": "milimetrų",
+  "np.unita.cm": "centimetrų",
+  "np.unita.in": "coliai",
+  "np.unita.label": "Vienetai",
 };

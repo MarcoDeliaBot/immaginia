@@ -3282,4 +3282,9 @@ export const ga: Record<TranslationKey, string> = {
   "video.reel.vuoto": "Tá téacs nó grianghraf amháin ar a laghad de dhíth",
   "video.reel.scena": "Radharc",
   "video.reel.chiudi": "Dún",
+  "np.unita.px": "picteilíní",
+  "np.unita.mm": "milliméadair",
+  "np.unita.cm": "ceintiméadair",
+  "np.unita.in": "orlach",
+  "np.unita.label": "Aonaid",
 };

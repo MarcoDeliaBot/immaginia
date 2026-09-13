@@ -3282,4 +3282,9 @@ export const is: Record<TranslationKey, string> = {
   "video.reel.vuoto": "Þarf texta eða að minnsta kosti eina mynd",
   "video.reel.scena": "Atburðarás",
   "video.reel.chiudi": "Loka",
+  "np.unita.px": "mynddílar",
+  "np.unita.mm": "millimetra",
+  "np.unita.cm": "sentimetra",
+  "np.unita.in": "tommu",
+  "np.unita.label": "Einingar",
 };

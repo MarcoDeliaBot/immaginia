@@ -3282,4 +3282,9 @@ export const nl: Record<TranslationKey, string> = {
   "video.reel.vuoto": "Er is een tekst of minstens één foto nodig",
   "video.reel.scena": "Scène",
   "video.reel.chiudi": "Sluiten",
+  "np.unita.px": "pixel",
+  "np.unita.mm": "millimeter",
+  "np.unita.cm": "centimeter",
+  "np.unita.in": "inch",
+  "np.unita.label": "Eenheden",
 };

@@ -3282,4 +3282,9 @@ export const hu: Record<TranslationKey, string> = {
   "video.reel.vuoto": "Kell egy szöveg vagy legalább egy fotó",
   "video.reel.scena": "Jelenet",
   "video.reel.chiudi": "Bezárás",
+  "np.unita.px": "képpont",
+  "np.unita.mm": "milliméter",
+  "np.unita.cm": "centiméter",
+  "np.unita.in": "hüvelyk",
+  "np.unita.label": "Egységek",
 };

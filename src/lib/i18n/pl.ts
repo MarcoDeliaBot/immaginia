@@ -3282,4 +3282,9 @@ export const pl: Record<TranslationKey, string> = {
   "video.reel.vuoto": "Potrzebny tekst lub co najmniej jedno zdjęcie",
   "video.reel.scena": "Scena",
   "video.reel.chiudi": "Zamknij",
+  "np.unita.px": "piksele",
+  "np.unita.mm": "milimetry",
+  "np.unita.cm": "centymetry",
+  "np.unita.in": "cale",
+  "np.unita.label": "Jednostki",
 };

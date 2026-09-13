@@ -3282,4 +3282,9 @@ export const sv: Record<TranslationKey, string> = {
   "video.reel.vuoto": "Det behövs en text eller åtminstone ett foto",
   "video.reel.scena": "Scen",
   "video.reel.chiudi": "Stäng",
+  "np.unita.px": "pixlar",
+  "np.unita.mm": "millimeter",
+  "np.unita.cm": "centimeter",
+  "np.unita.in": "tum",
+  "np.unita.label": "Enheter",
 };

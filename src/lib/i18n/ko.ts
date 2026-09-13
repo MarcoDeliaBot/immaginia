@@ -3289,4 +3289,9 @@ export const ko: Record<TranslationKey, string> = {
   "video.reel.vuoto": "텍스트 또는 사진 한 장 이상이 필요합니다",
   "video.reel.scena": "장면",
   "video.reel.chiudi": "닫기",
+  "np.unita.px": "픽셀",
+  "np.unita.mm": "밀리미터",
+  "np.unita.cm": "센티미터",
+  "np.unita.in": "인치",
+  "np.unita.label": "단위",
 };

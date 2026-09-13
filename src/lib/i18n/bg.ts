@@ -3282,4 +3282,9 @@ export const bg: Record<TranslationKey, string> = {
   "video.reel.vuoto": "Нужен е текст или поне една снимка",
   "video.reel.scena": "Сцена",
   "video.reel.chiudi": "Затвори",
+  "np.unita.px": "пиксели",
+  "np.unita.mm": "милиметри",
+  "np.unita.cm": "сантиметри",
+  "np.unita.in": "инчове",
+  "np.unita.label": "Единици",
 };

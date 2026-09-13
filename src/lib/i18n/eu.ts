@@ -3282,4 +3282,9 @@ export const eu: Record<TranslationKey, string> = {
   "video.reel.vuoto": "Testu bat edo gutxienez argazki bat behar da",
   "video.reel.scena": "Eszena",
   "video.reel.chiudi": "Itxi",
+  "np.unita.px": "pixel",
+  "np.unita.mm": "milimetro",
+  "np.unita.cm": "zentimetro",
+  "np.unita.in": "hazbete",
+  "np.unita.label": "Unitateak",
 };

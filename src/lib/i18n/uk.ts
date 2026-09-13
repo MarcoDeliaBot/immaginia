@@ -3282,4 +3282,9 @@ export const uk: Record<TranslationKey, string> = {
   "video.reel.vuoto": "Потрібен текст або принаймні одне фото",
   "video.reel.scena": "Сцена",
   "video.reel.chiudi": "Закрити",
+  "np.unita.px": "пікселі",
+  "np.unita.mm": "міліметри",
+  "np.unita.cm": "сантиметри",
+  "np.unita.in": "дюйми",
+  "np.unita.label": "Одиниці",
 };

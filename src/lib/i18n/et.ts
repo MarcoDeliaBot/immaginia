@@ -3282,4 +3282,9 @@ export const et: Record<TranslationKey, string> = {
   "video.reel.vuoto": "Vaja on teksti või vähemalt ühte fotot",
   "video.reel.scena": "Stseen",
   "video.reel.chiudi": "Sulge",
+  "np.unita.px": "pikslit",
+  "np.unita.mm": "millimeetrit",
+  "np.unita.cm": "sentimeetrit",
+  "np.unita.in": "tolli",
+  "np.unita.label": "Ühikud",
 };

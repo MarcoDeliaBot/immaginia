@@ -3282,4 +3282,9 @@ export const fi: Record<TranslationKey, string> = {
   "video.reel.vuoto": "Tarvitaan teksti tai vähintään yksi kuva",
   "video.reel.scena": "Kohtaus",
   "video.reel.chiudi": "Sulje",
+  "np.unita.px": "pikseliä",
+  "np.unita.mm": "millimetriä",
+  "np.unita.cm": "senttimetriä",
+  "np.unita.in": "tuumaa",
+  "np.unita.label": "Yksiköt",
 };

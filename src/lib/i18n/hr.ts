@@ -3282,4 +3282,9 @@ export const hr: Record<TranslationKey, string> = {
   "video.reel.vuoto": "Potreban je tekst ili barem jedna fotografija",
   "video.reel.scena": "Scena",
   "video.reel.chiudi": "Zatvori",
+  "np.unita.px": "pikseli",
+  "np.unita.mm": "milimetara",
+  "np.unita.cm": "centimetara",
+  "np.unita.in": "inča",
+  "np.unita.label": "Jedinice",
 };

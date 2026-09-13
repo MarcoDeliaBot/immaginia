@@ -3282,4 +3282,9 @@ export const sk: Record<TranslationKey, string> = {
   "video.reel.vuoto": "Je potrebný text alebo aspoň jedna fotka",
   "video.reel.scena": "Scéna",
   "video.reel.chiudi": "Zavrieť",
+  "np.unita.px": "pixely",
+  "np.unita.mm": "milimetre",
+  "np.unita.cm": "centimetre",
+  "np.unita.in": "palce",
+  "np.unita.label": "Jednotky",
 };

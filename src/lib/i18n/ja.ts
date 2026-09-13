@@ -3289,4 +3289,9 @@ export const ja: Record<TranslationKey, string> = {
   "video.reel.vuoto": "テキストか写真が1枚以上必要です",
   "video.reel.scena": "シーン",
   "video.reel.chiudi": "閉じる",
+  "np.unita.px": "ピクセル",
+  "np.unita.mm": "ミリメートル",
+  "np.unita.cm": "センチメートル",
+  "np.unita.in": "インチ",
+  "np.unita.label": "単位",
 };

@@ -3289,4 +3289,9 @@ export const zh: Record<TranslationKey, string> = {
   "video.reel.vuoto": "需要一段文字或至少一张照片",
   "video.reel.scena": "场景",
   "video.reel.chiudi": "关闭",
+  "np.unita.px": "像素",
+  "np.unita.mm": "毫米",
+  "np.unita.cm": "厘米",
+  "np.unita.in": "英寸",
+  "np.unita.label": "单位",
 };

@@ -22,7 +22,7 @@ test("real project creation retries are idempotent, scoped to the account and ne
   const fetchBefore = globalThis.fetch;
   globalThis.fetch = async () => { throw new Error("Network forbidden"); };
   try {
-    await pg.exec(`CREATE TABLE project (id text PRIMARY KEY, name text NOT NULL, "userId" text NOT NULL, json text NOT NULL, height int NOT NULL, width int NOT NULL, "thumbnailUrl" text, "isTemplate" boolean, "isPro" boolean, archived boolean DEFAULT false, "folderId" text, note text, starred boolean DEFAULT false, "deletedAt" timestamp, "createdAt" timestamp NOT NULL, "updatedAt" timestamp NOT NULL, licenza jsonb);`);
+    await pg.exec(`CREATE TABLE project (id text PRIMARY KEY, name text NOT NULL, "userId" text NOT NULL, json text NOT NULL, height int NOT NULL, width int NOT NULL, "thumbnailUrl" text, "isTemplate" boolean, "isPro" boolean, archived boolean DEFAULT false, "folderId" text, note text, starred boolean DEFAULT false, "deletedAt" timestamp, "createdAt" timestamp NOT NULL, "updatedAt" timestamp NOT NULL, licenza jsonb, "unitaMisura" text DEFAULT 'px', "dpi" integer DEFAULT 96);`);
     moduleMock.module(f("src/db/drizzle.ts"), { namedExports: { db } });
     moduleMock.module(f("src/db/drizzle-tx.ts"), { namedExports: { getDbTx: async () => db } });
     moduleMock.module(f("src/lib/server/freno-scritture.ts"), { namedExports: { frenoScrittura: async () => null } });

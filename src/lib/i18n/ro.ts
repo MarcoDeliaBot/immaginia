@@ -3282,4 +3282,9 @@ export const ro: Record<TranslationKey, string> = {
   "video.reel.vuoto": "E nevoie de un text sau cel puțin o poză",
   "video.reel.scena": "Scenă",
   "video.reel.chiudi": "Închide",
+  "np.unita.px": "pixeli",
+  "np.unita.mm": "milimetri",
+  "np.unita.cm": "centimetri",
+  "np.unita.in": "țoli",
+  "np.unita.label": "Unități",
 };

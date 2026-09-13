@@ -105,24 +105,24 @@ test('194: database vuoto, applicazione atomica, idempotenza e deriva reale', as
   const f = fixture();
   try {
 
-    await t.test('secco vuoto: sedici pendenti, exit 3, nessuna scrittura di metadati', async () => {
+    await t.test('secco vuoto: diciotto pendenti, exit 3, nessuna scrittura di metadati', async () => {
       const before = await fotografia(f.query);
       const r = await f.run();
       assert.equal(r.code, 3, JSON.stringify(r));
-      assert.equal(r.pending.length, 17);
+      assert.equal(r.pending.length, 18);
       assert.equal(r.instructions, 0);
       assert.deepEqual(await fotografia(f.query), before);
       assert.deepEqual(await leggiRegistro(f.query), []);
       assert.equal(f.stats().batches, 0);
     });
 
-    await t.test('applica confermato: 187 istruzioni, sedici ricevute nel registro Drizzle', async () => {
+    await t.test('applica confermato: 190 istruzioni, diciotto ricevute nel registro Drizzle', async () => {
       const r = await f.run({ mode: 'applica', confirmation: 'prova194' });
       assert.equal(r.code, 0, JSON.stringify(r));
       assert.equal(r.pending.length, 0);
-      assert.equal(r.instructions, 188);
-      assert.equal((await leggiRegistro(f.query)).length, 17);
-      assert.equal((await fotografia(f.query)).columns.length, 504);
+      assert.equal(r.instructions, 190);
+      assert.equal((await leggiRegistro(f.query)).length, 18);
+      assert.equal((await fotografia(f.query)).columns.length, 506);
     });
     await t.test('seconda applicazione: zero istruzioni e zero nuovi batch', async () => {
       const before = await fotografia(f.query), batches = f.stats().batches;

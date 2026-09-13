@@ -3289,4 +3289,9 @@ export const ar: Record<TranslationKey, string> = {
   "video.reel.vuoto": "يلزم نص أو صورة واحدة على الأقل",
   "video.reel.scena": "مشهد",
   "video.reel.chiudi": "إغلاق",
+  "np.unita.px": "بكسل",
+  "np.unita.mm": "مليمترات",
+  "np.unita.cm": "سنتيمترات",
+  "np.unita.in": "بوصات",
+  "np.unita.label": "الوحدات",
 };

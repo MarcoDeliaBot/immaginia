@@ -3282,4 +3282,9 @@ export const es: Record<TranslationKey, string> = {
   "video.reel.vuoto": "Hace falta un texto o al menos una foto",
   "video.reel.scena": "Escena",
   "video.reel.chiudi": "Cerrar",
+  "np.unita.px": "píxeles",
+  "np.unita.mm": "milímetros",
+  "np.unita.cm": "centímetros",
+  "np.unita.in": "pulgadas",
+  "np.unita.label": "Unidades",
 };
