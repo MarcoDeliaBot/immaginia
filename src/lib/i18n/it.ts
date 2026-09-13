@@ -3291,4 +3291,9 @@ export const it: Record<TranslationKey, string> = {
   "scarica.pagine.modo.corrente": "Pagina corrente",
   "scarica.pagine.modo.personalizza": "Personalizza",
   "scarica.pagine.tutto": "Seleziona tutto",
+  "np.unita.px": "pixel",
+  "np.unita.mm": "millimetri",
+  "np.unita.cm": "centimetri",
+  "np.unita.in": "pollici",
+  "np.unita.label": "Unità di misura",
 };

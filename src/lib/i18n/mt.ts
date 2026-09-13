@@ -3291,4 +3291,9 @@ export const mt: Record<TranslationKey, string> = {
   "scarica.pagine.modo.corrente": "Il-paġna attwali",
   "scarica.pagine.modo.personalizza": "Ippersonalizza",
   "scarica.pagine.tutto": "Agħżel kollox",
+  "np.unita.px": "pixiels",
+  "np.unita.mm": "millimetri",
+  "np.unita.cm": "ċentimetri",
+  "np.unita.in": "pulzieri",
+  "np.unita.label": "Unitajiet",
 };

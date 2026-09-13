@@ -3291,4 +3291,9 @@ export const bg: Record<TranslationKey, string> = {
   "scarica.pagine.modo.corrente": "Текуща страница",
   "scarica.pagine.modo.personalizza": "Персонализирай",
   "scarica.pagine.tutto": "Избери всички",
+  "np.unita.px": "пиксели",
+  "np.unita.mm": "милиметри",
+  "np.unita.cm": "сантиметри",
+  "np.unita.in": "инчове",
+  "np.unita.label": "Единици",
 };

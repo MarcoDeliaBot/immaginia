@@ -3291,4 +3291,9 @@ export const fi: Record<TranslationKey, string> = {
   "scarica.pagine.modo.corrente": "Nykyinen sivu",
   "scarica.pagine.modo.personalizza": "Mukauta",
   "scarica.pagine.tutto": "Valitse kaikki",
+  "np.unita.px": "pikseliä",
+  "np.unita.mm": "millimetriä",
+  "np.unita.cm": "senttimetriä",
+  "np.unita.in": "tuumaa",
+  "np.unita.label": "Yksiköt",
 };

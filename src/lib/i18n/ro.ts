@@ -3291,4 +3291,9 @@ export const ro: Record<TranslationKey, string> = {
   "scarica.pagine.modo.corrente": "Pagina curentă",
   "scarica.pagine.modo.personalizza": "Personalizat",
   "scarica.pagine.tutto": "Selectează tot",
+  "np.unita.px": "pixeli",
+  "np.unita.mm": "milimetri",
+  "np.unita.cm": "centimetri",
+  "np.unita.in": "țoli",
+  "np.unita.label": "Unități",
 };

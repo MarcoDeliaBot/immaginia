@@ -3291,4 +3291,9 @@ export const ga: Record<TranslationKey, string> = {
   "scarica.pagine.modo.corrente": "An leathanach reatha",
   "scarica.pagine.modo.personalizza": "Saincheap",
   "scarica.pagine.tutto": "Roghnaigh gach rud",
+  "np.unita.px": "picteilíní",
+  "np.unita.mm": "milliméadair",
+  "np.unita.cm": "ceintiméadair",
+  "np.unita.in": "orlach",
+  "np.unita.label": "Aonaid",
 };

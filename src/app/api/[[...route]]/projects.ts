@@ -1175,11 +1175,14 @@ const app = new Hono()
         height: true,
         // Voce 242: la nota leggibile che nasce con il progetto.
         note: true,
+        // Voce 288/184 Fase 1 (lettera 372): il documento sa chi è.
+        unitaMisura: true,
+        dpi: true,
       }).extend({ trialId: z.string().uuid().optional() }),
     ),
     async (c) => {
       const auth = c.get("authUser");
-      const { name, json, height, width, note, trialId } = c.req.valid("json");
+      const { name, json, height, width, note, trialId, unitaMisura, dpi } = c.req.valid("json");
 
       if (!auth.token?.id) {
         return c.json({ error: "Unauthorized" }, 401);
@@ -1206,6 +1209,10 @@ const app = new Hono()
           // stessa blindatura del PATCH: mai dimensioni < 10px nel DB
           width: width >= 10 ? width : 900,
           height: height >= 10 ? height : 1200,
+          // Voce 288/184 Fase 1 (lettera 372): px|mm|cm|in e densità; i valori
+          // fuori elenco non esistono per lo schema, i dpi assurdi ricadono.
+          unitaMisura: unitaMisura ?? "px",
+          dpi: (dpi ?? 96) >= 36 && (dpi ?? 96) <= 1200 ? dpi : 96,
           userId: auth.token.id,
           createdAt: new Date(),
           updatedAt: new Date(),

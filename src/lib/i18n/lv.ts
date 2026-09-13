@@ -3291,4 +3291,9 @@ export const lv: Record<TranslationKey, string> = {
   "scarica.pagine.modo.corrente": "Pašreizējā lapa",
   "scarica.pagine.modo.personalizza": "Pielāgot",
   "scarica.pagine.tutto": "Atlasīt visu",
+  "np.unita.px": "pikseļi",
+  "np.unita.mm": "milimetri",
+  "np.unita.cm": "centimetri",
+  "np.unita.in": "collas",
+  "np.unita.label": "Vienības",
 };

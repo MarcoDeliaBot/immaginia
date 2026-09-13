@@ -3298,4 +3298,9 @@ export const ar: Record<TranslationKey, string> = {
   "scarica.pagine.modo.corrente": "الصفحة الحالية",
   "scarica.pagine.modo.personalizza": "تخصيص",
   "scarica.pagine.tutto": "تحديد الكل",
+  "np.unita.px": "بكسل",
+  "np.unita.mm": "مليمترات",
+  "np.unita.cm": "سنتيمترات",
+  "np.unita.in": "بوصات",
+  "np.unita.label": "الوحدات",
 };

@@ -3298,4 +3298,9 @@ export const ko: Record<TranslationKey, string> = {
   "scarica.pagine.modo.corrente": "현재 페이지",
   "scarica.pagine.modo.personalizza": "직접 선택",
   "scarica.pagine.tutto": "모두 선택",
+  "np.unita.px": "픽셀",
+  "np.unita.mm": "밀리미터",
+  "np.unita.cm": "센티미터",
+  "np.unita.in": "인치",
+  "np.unita.label": "단위",
 };

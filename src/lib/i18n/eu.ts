@@ -3291,4 +3291,9 @@ export const eu: Record<TranslationKey, string> = {
   "scarica.pagine.modo.corrente": "Uneko orrialdea",
   "scarica.pagine.modo.personalizza": "Pertsonalizatu",
   "scarica.pagine.tutto": "Hautatu dena",
+  "np.unita.px": "pixel",
+  "np.unita.mm": "milimetro",
+  "np.unita.cm": "zentimetro",
+  "np.unita.in": "hazbete",
+  "np.unita.label": "Unitateak",
 };

@@ -3288,4 +3288,9 @@ export const sq: Record<TranslationKey, string> = {
   "scarica.pagine.modo.corrente": "Faqja aktuale",
   "scarica.pagine.modo.personalizza": "Përzgjidh",
   "scarica.pagine.tutto": "Zgjidh të gjitha",
+  "np.unita.px": "piksel",
+  "np.unita.mm": "milimetra",
+  "np.unita.cm": "centimetra",
+  "np.unita.in": "inç",
+  "np.unita.label": "Njësitë",
 };

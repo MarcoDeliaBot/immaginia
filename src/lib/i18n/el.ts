@@ -3291,4 +3291,9 @@ export const el: Record<TranslationKey, string> = {
   "scarica.pagine.modo.corrente": "Τρέχουσα σελίδα",
   "scarica.pagine.modo.personalizza": "Προσαρμογή",
   "scarica.pagine.tutto": "Επιλογή όλων",
+  "np.unita.px": "εικονοστοιχεία",
+  "np.unita.mm": "χιλιοστά",
+  "np.unita.cm": "εκατοστά",
+  "np.unita.in": "ίντσες",
+  "np.unita.label": "Μονάδες",
 };

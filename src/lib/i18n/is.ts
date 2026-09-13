@@ -3291,4 +3291,9 @@ export const is: Record<TranslationKey, string> = {
   "scarica.pagine.modo.corrente": "Núverandi síða",
   "scarica.pagine.modo.personalizza": "Sérsníða",
   "scarica.pagine.tutto": "Velja allt",
+  "np.unita.px": "mynddílar",
+  "np.unita.mm": "millimetra",
+  "np.unita.cm": "sentimetra",
+  "np.unita.in": "tommu",
+  "np.unita.label": "Einingar",
 };

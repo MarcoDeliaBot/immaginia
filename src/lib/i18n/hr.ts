@@ -3291,4 +3291,9 @@ export const hr: Record<TranslationKey, string> = {
   "scarica.pagine.modo.corrente": "Trenutna stranica",
   "scarica.pagine.modo.personalizza": "Prilagodi",
   "scarica.pagine.tutto": "Odaberi sve",
+  "np.unita.px": "pikseli",
+  "np.unita.mm": "milimetara",
+  "np.unita.cm": "centimetara",
+  "np.unita.in": "inča",
+  "np.unita.label": "Jedinice",
 };

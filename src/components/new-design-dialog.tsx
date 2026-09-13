@@ -21,6 +21,13 @@ import { enSocial } from "@/lib/i18n/en-social";
 import { registraDizionarioExtra } from "@/lib/i18n/extra";
 // voce 32: i formati e le impostazioni stanno in scaffali loro
 import { enNp } from "@/lib/i18n/en-np";
+// Voce 288/184 Fase 1 (lettera 372): le conversioni fisiche della CARTA.
+import {
+  fisicoDaPixel,
+  pixelDaFisico,
+  UNITA_FISICHE,
+  type UnitaFisica,
+} from "@/lib/server/misura-fisica";
 import { enSettings } from "@/lib/i18n/en-settings";
 
 // Le stringhe di questa superficie vivono fuori dal pacchetto iniziale
@@ -40,6 +47,10 @@ interface Fmt {
   w: number;
   h: number;
   cat: Cat;
+  // Voce 288/184 Fase 1 (lettera 372): i preset di STAMPA dichiarano la loro
+  // densità e la loro unità — l'etichetta mostra la misura fisica vera.
+  dpi?: number;
+  unita?: "px" | "cm";
 }
 
 // ── I FORMATI RAGGRUPPATI PER SOCIAL (29/7, voce 2k — Marco: «deve presentare
@@ -81,14 +92,14 @@ const FormatoBottone = ({
 }: {
   f: Fmt;
   creating?: boolean;
-  onCreate: (w: number, h: number) => void;
+  onCreate: (w: number, h: number, unitaMisura?: UnitaFisica, dpi?: number) => void;
   t: (k: Fmt["key"]) => string;
 }) => (
   <button
     type="button"
     data-format={f.key}
     disabled={creating}
-    onClick={() => onCreate(f.w, f.h)}
+    onClick={() => onCreate(f.w, f.h, f.unita, f.dpi)}
     className="group flex flex-col items-center gap-2 rounded-xl border p-3 transition hover:border-primary/60 hover:bg-primary/5 disabled:opacity-60"
   >
     <div className="flex h-16 items-center justify-center">
@@ -101,11 +112,27 @@ const FormatoBottone = ({
       />
     </div>
     <span className="text-[13px] font-medium leading-tight text-foreground">{t(f.key)}</span>
-    <span className="text-min tabular-nums text-muted-foreground">
-      {f.w} × {f.h} px
-    </span>
+    {f.unita === "cm" && f.dpi ? (
+      // Voce 288/184 Fase 1: la misura FISICA vera, calcolata dal modulo nuovo.
+      <span className="text-min tabular-nums text-muted-foreground">
+        {etichettaFisica(f)} · {f.dpi} DPI
+      </span>
+    ) : (
+      <span className="text-min tabular-nums text-muted-foreground">
+        {f.w} × {f.h} px
+      </span>
+    )}
   </button>
 );
+
+// Voce 288/184 Fase 1: l'etichetta fisica del preset di stampa, calcolata
+// dal modulo nuovo («A4 · 21 × 29,7 cm»): i px restano la verità del file,
+// la misura in cm è quello che la persona ha scelto.
+const etichettaFisica = (f: Fmt): string => {
+  const cm = fisicoDaPixel({ larghezza: f.w, altezza: f.h }, f.dpi ?? 300, "cm");
+  const numero = (n: number) => n.toFixed(1).replace(".", ",").replace(",0", "");
+  return `${numero(cm.larghezza)} × ${numero(cm.altezza)} cm`;
+};
 
 const FORMATS: Fmt[] = [
   // ── Hero e banner web (31/7, Marco: «manca il formato HERO») ──
@@ -121,12 +148,12 @@ const FORMATS: Fmt[] = [
   // errore: si scopre a pubblicazione fatta.
   ...FORMATI_SOCIAL.map((f) => ({ ...f, cat: "social" as Cat })),
   // ── Stampa ──
-  { key: "np.f.bizcard", w: 1050, h: 600, cat: "print" },
-  { key: "np.f.flyer", w: 1748, h: 2480, cat: "print" },
-  { key: "np.f.a4", w: 2480, h: 3508, cat: "print" },
-  { key: "np.f.poster", w: 2000, h: 2828, cat: "print" },
-  { key: "np.f.invite", w: 1200, h: 1800, cat: "print" },
-  { key: "np.f.cert", w: 2000, h: 1414, cat: "print" },
+  { key: "np.f.bizcard", w: 1050, h: 600, cat: "print", dpi: 300, unita: "cm" },
+  { key: "np.f.flyer", w: 1748, h: 2480, cat: "print", dpi: 300, unita: "cm" },
+  { key: "np.f.a4", w: 2480, h: 3508, cat: "print", dpi: 300, unita: "cm" },
+  { key: "np.f.poster", w: 2000, h: 2828, cat: "print", dpi: 300, unita: "cm" },
+  { key: "np.f.invite", w: 1200, h: 1800, cat: "print", dpi: 300, unita: "cm" },
+  { key: "np.f.cert", w: 2000, h: 1414, cat: "print", dpi: 300, unita: "cm" },
   // ── Web & presentazioni ──
   { key: "np.f.pres169", w: 1920, h: 1080, cat: "web" },
   { key: "np.f.pres43", w: 1600, h: 1200, cat: "web" },
@@ -136,7 +163,7 @@ const FORMATS: Fmt[] = [
   { key: "np.f.podcast", w: 3000, h: 3000, cat: "web" },
   // ── Business ──
   { key: "np.f.logo", w: 500, h: 500, cat: "business" },
-  { key: "np.f.cv", w: 2480, h: 3508, cat: "business" },
+  { key: "np.f.cv", w: 2480, h: 3508, cat: "business", dpi: 300, unita: "cm" },
   { key: "np.f.moodboard", w: 1920, h: 1080, cat: "business" },
   { key: "np.f.mindmap", w: 2000, h: 1500, cat: "business" },
 ];
@@ -158,7 +185,12 @@ interface NewDesignDialogProps {
   open: boolean;
   creating: boolean;
   onClose: () => void;
-  onCreate: (width: number, height: number) => void;
+  onCreate: (
+    width: number,
+    height: number,
+    unitaMisura?: UnitaFisica,
+    dpi?: number,
+  ) => void;
 }
 
 export const NewDesignDialog = ({
@@ -175,6 +207,15 @@ export const NewDesignDialog = ({
   const [cw, setCw] = useState("1080");
   const [ch, setCh] = useState("1080");
   const [locked, setLocked] = useState(true);
+  // Voce 288/184 Fase 1 (lettera 372): l'unità del personalizzato. px è
+  // schermo (96); mm/cm/in sono carta (300) — l'eco in px la calcola il
+  // modulo delle conversioni fisiche.
+  const [unita, setUnita] = useState<UnitaFisica>("px");
+  const dpiCustom = unita === "px" ? 96 : 300;
+  const pxCustom = useMemo(
+    () => pixelDaFisico({ larghezza: Number(cw) || 0, altezza: Number(ch) || 0, unita }, dpiCustom),
+    [cw, ch, unita, dpiCustom],
+  );
   const ratio = useMemo(() => {
     const w = parseInt(cw, 10);
     const h = parseInt(ch, 10);
@@ -206,12 +247,13 @@ export const NewDesignDialog = ({
   };
 
   const clamp = (n: number) => Math.max(MIN_SIDE, Math.min(MAX_SIDE, n));
-  const customOk =
-    parseInt(cw, 10) >= MIN_SIDE && parseInt(ch, 10) >= MIN_SIDE;
+  const customOk = pxCustom.width >= MIN_SIDE && pxCustom.height >= MIN_SIDE;
   const createCustom = () => {
-    const w = clamp(parseInt(cw, 10) || 0);
-    const h = clamp(parseInt(ch, 10) || 0);
-    if (w >= MIN_SIDE && h >= MIN_SIDE) onCreate(w, h);
+    const w = clamp(pxCustom.width);
+    const h = clamp(pxCustom.height);
+    if (w >= MIN_SIDE && h >= MIN_SIDE) {
+      onCreate(w, h, unita, dpiCustom);
+    }
   };
 
   return (
@@ -341,7 +383,7 @@ export const NewDesignDialog = ({
                 type="button"
                 data-format={f.key}
                 disabled={creating}
-                onClick={() => onCreate(f.w, f.h)}
+                onClick={() => onCreate(f.w, f.h, f.unita, f.dpi)}
                 className="group flex flex-col items-center gap-2 rounded-xl border p-3 transition hover:border-primary/60 hover:bg-primary/5 disabled:opacity-60"
               >
                 <div className="flex h-16 items-center justify-center">
@@ -358,9 +400,15 @@ export const NewDesignDialog = ({
                 <span className="text-[13px] font-medium leading-tight text-foreground">
                   {t(f.key)}
                 </span>
-                <span className="text-min tabular-nums text-muted-foreground">
-                  {f.w} × {f.h} px
-                </span>
+                {f.unita === "cm" && f.dpi ? (
+                  <span className="text-min tabular-nums text-muted-foreground">
+                    {etichettaFisica(f)} · {f.dpi} DPI
+                  </span>
+                ) : (
+                  <span className="text-min tabular-nums text-muted-foreground">
+                    {f.w} × {f.h} px
+                  </span>
+                )}
               </button>
             ))}
           </div>
@@ -371,6 +419,19 @@ export const NewDesignDialog = ({
               {t("np.custom")}
             </p>
             <div className="mt-3 flex flex-wrap items-center gap-2">
+              <select
+                data-testid="np-custom-unita"
+                aria-label={t("np.unita.label")}
+                value={unita}
+                onChange={(e) => setUnita(e.target.value as UnitaFisica)}
+                className="h-10 rounded-xl border bg-card px-2 text-[14px]"
+              >
+                {UNITA_FISICHE.map((u) => (
+                  <option key={u} value={u}>
+                    {t(`np.unita.${u}` as TranslationKey)}
+                  </option>
+                ))}
+              </select>
               <Input
                 type="number"
                 data-testid="np-custom-w"
@@ -406,7 +467,14 @@ export const NewDesignDialog = ({
                 placeholder={t("settings.height")}
                 className="w-28 text-[14px]"
               />
-              <span className="text-[13px] text-muted-foreground">px</span>
+              <span
+                data-testid="np-custom-eco"
+                className="text-[13px] tabular-nums text-muted-foreground"
+              >
+                {unita === "px"
+                  ? "px"
+                  : `≈ ${pxCustom.width} × ${pxCustom.height} px`}
+              </span>
               <Button
                 type="button"
                 data-testid="np-custom-create"

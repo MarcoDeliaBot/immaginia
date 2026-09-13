@@ -692,7 +692,12 @@ export const Navbar = ({
   // salvataggio fallito lascerebbe l'utente qui — giustamente — e sul server
   // un progetto vuoto nato per un'uscita mai avvenuta. Il cancello riceve
   // l'azione intera e la esegue solo quando il lavoro è al sicuro.
-  const createWithSize = (width: number, height: number) => {
+  const createWithSize = (
+    width: number,
+    height: number,
+    unitaMisura?: "px" | "mm" | "cm" | "in",
+    dpi?: number,
+  ) => {
     if (eProgettoDemo(id)) {
       onEsci("/sign-up");
       return;
@@ -710,6 +715,10 @@ export const Navbar = ({
         json: "",
         width,
         height,
+        // Voce 288/184 Fase 1 (lettera 372): px|mm|cm|in e densità partono
+        // col dialog; i default (px/96) sono quelli di sempre.
+        ...(unitaMisura ? { unitaMisura } : {}),
+        ...(dpi ? { dpi } : {}),
       });
       setNewDesignOpen(false);
       router.push(`/editor/${data.id}`);

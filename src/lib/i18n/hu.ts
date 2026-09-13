@@ -3291,4 +3291,9 @@ export const hu: Record<TranslationKey, string> = {
   "scarica.pagine.modo.corrente": "Aktuális oldal",
   "scarica.pagine.modo.personalizza": "Testreszabás",
   "scarica.pagine.tutto": "Mindet kijelöli",
+  "np.unita.px": "képpont",
+  "np.unita.mm": "milliméter",
+  "np.unita.cm": "centiméter",
+  "np.unita.in": "hüvelyk",
+  "np.unita.label": "Egységek",
 };

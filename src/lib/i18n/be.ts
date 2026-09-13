@@ -3291,4 +3291,9 @@ export const be: Record<TranslationKey, string> = {
   "scarica.pagine.modo.corrente": "Бягучая старонка",
   "scarica.pagine.modo.personalizza": "Уласны выбар",
   "scarica.pagine.tutto": "Выбраць усё",
+  "np.unita.px": "пікселі",
+  "np.unita.mm": "міліметры",
+  "np.unita.cm": "сантыметры",
+  "np.unita.in": "цалі",
+  "np.unita.label": "Адзінкі",
 };

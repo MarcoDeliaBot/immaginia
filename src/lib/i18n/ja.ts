@@ -3298,4 +3298,9 @@ export const ja: Record<TranslationKey, string> = {
   "scarica.pagine.modo.corrente": "現在のページ",
   "scarica.pagine.modo.personalizza": "カスタマイズ",
   "scarica.pagine.tutto": "すべて選択",
+  "np.unita.px": "ピクセル",
+  "np.unita.mm": "ミリメートル",
+  "np.unita.cm": "センチメートル",
+  "np.unita.in": "インチ",
+  "np.unita.label": "単位",
 };

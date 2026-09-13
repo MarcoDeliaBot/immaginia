@@ -137,6 +137,11 @@ export const projects = pgTable("project", {
   // contratto di n8n non cambia di un byte. La forma la scrive il
   // sorvegliante (`licenza-ingest.ts`).
   licenza: jsonb("licenza"),
+  // Voce 288/184 Fase 1 (lettera 372): il documento sa chi è — px = schermo,
+  // mm/cm/in = carta; dpi la densità di partenza (96 schermo, 300 stampa).
+  // Le conversioni fisiche vivono in src/lib/server/misura-fisica.ts.
+  unitaMisura: text("unitaMisura").notNull().default("px"),
+  dpi: integer("dpi").notNull().default(96),
 });
 
 // Cartelle progetti (Fase 2; la tabella nasce già con la migrazione Fase 1)

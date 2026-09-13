@@ -3291,4 +3291,9 @@ export const sl: Record<TranslationKey, string> = {
   "scarica.pagine.modo.corrente": "Trenutna stran",
   "scarica.pagine.modo.personalizza": "Prilagodi",
   "scarica.pagine.tutto": "Izberi vse",
+  "np.unita.px": "piksle",
+  "np.unita.mm": "milimetrov",
+  "np.unita.cm": "centimetrov",
+  "np.unita.in": "palcev",
+  "np.unita.label": "Enotice",
 };

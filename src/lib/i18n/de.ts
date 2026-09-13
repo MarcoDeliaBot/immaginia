@@ -3291,4 +3291,9 @@ export const de: Record<TranslationKey, string> = {
   "scarica.pagine.modo.corrente": "Aktuelle Seite",
   "scarica.pagine.modo.personalizza": "Auswählen",
   "scarica.pagine.tutto": "Alle auswählen",
+  "np.unita.px": "Pixel",
+  "np.unita.mm": "Millimeter",
+  "np.unita.cm": "Zentimeter",
+  "np.unita.in": "Zoll",
+  "np.unita.label": "Einheiten",
 };

@@ -3291,4 +3291,9 @@ export const sv: Record<TranslationKey, string> = {
   "scarica.pagine.modo.corrente": "Aktuell sida",
   "scarica.pagine.modo.personalizza": "Anpassa",
   "scarica.pagine.tutto": "Markera alla",
+  "np.unita.px": "pixlar",
+  "np.unita.mm": "millimeter",
+  "np.unita.cm": "centimeter",
+  "np.unita.in": "tum",
+  "np.unita.label": "Enheter",
 };

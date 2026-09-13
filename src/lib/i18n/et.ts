@@ -3291,4 +3291,9 @@ export const et: Record<TranslationKey, string> = {
   "scarica.pagine.modo.corrente": "Praegune lehekülg",
   "scarica.pagine.modo.personalizza": "Kohanda",
   "scarica.pagine.tutto": "Vali kõik",
+  "np.unita.px": "pikslit",
+  "np.unita.mm": "millimeetrit",
+  "np.unita.cm": "sentimeetrit",
+  "np.unita.in": "tolli",
+  "np.unita.label": "Ühikud",
 };

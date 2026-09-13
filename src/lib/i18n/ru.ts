@@ -3288,4 +3288,9 @@ export const ru: Record<TranslationKey, string> = {
   "scarica.pagine.modo.corrente": "Текущая страница",
   "scarica.pagine.modo.personalizza": "Выборочно",
   "scarica.pagine.tutto": "Выбрать все",
+  "np.unita.px": "пиксели",
+  "np.unita.mm": "миллиметры",
+  "np.unita.cm": "сантиметры",
+  "np.unita.in": "дюймы",
+  "np.unita.label": "Единицы",
 };

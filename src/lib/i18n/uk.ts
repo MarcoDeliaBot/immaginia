@@ -3291,4 +3291,9 @@ export const uk: Record<TranslationKey, string> = {
   "scarica.pagine.modo.corrente": "Поточна сторінка",
   "scarica.pagine.modo.personalizza": "Вибрати сторінки",
   "scarica.pagine.tutto": "Вибрати все",
+  "np.unita.px": "пікселі",
+  "np.unita.mm": "міліметри",
+  "np.unita.cm": "сантиметри",
+  "np.unita.in": "дюйми",
+  "np.unita.label": "Одиниці",
 };

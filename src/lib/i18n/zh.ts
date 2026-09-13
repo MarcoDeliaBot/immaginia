@@ -3298,4 +3298,9 @@ export const zh: Record<TranslationKey, string> = {
   "scarica.pagine.modo.corrente": "当前页面",
   "scarica.pagine.modo.personalizza": "自定义",
   "scarica.pagine.tutto": "全选",
+  "np.unita.px": "像素",
+  "np.unita.mm": "毫米",
+  "np.unita.cm": "厘米",
+  "np.unita.in": "英寸",
+  "np.unita.label": "单位",
 };

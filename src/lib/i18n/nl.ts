@@ -3291,4 +3291,9 @@ export const nl: Record<TranslationKey, string> = {
   "scarica.pagine.modo.corrente": "Huidige pagina",
   "scarica.pagine.modo.personalizza": "Aangepast",
   "scarica.pagine.tutto": "Alles selecteren",
+  "np.unita.px": "pixel",
+  "np.unita.mm": "millimeter",
+  "np.unita.cm": "centimeter",
+  "np.unita.in": "inch",
+  "np.unita.label": "Eenheden",
 };

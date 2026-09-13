@@ -3291,4 +3291,9 @@ export const cs: Record<TranslationKey, string> = {
   "scarica.pagine.modo.corrente": "Aktuální strana",
   "scarica.pagine.modo.personalizza": "Přizpůsobit",
   "scarica.pagine.tutto": "Vybrat vše",
+  "np.unita.px": "pixely",
+  "np.unita.mm": "milimetry",
+  "np.unita.cm": "centimetry",
+  "np.unita.in": "palce",
+  "np.unita.label": "Jednotky",
 };

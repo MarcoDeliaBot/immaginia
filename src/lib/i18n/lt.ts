@@ -3291,4 +3291,9 @@ export const lt: Record<TranslationKey, string> = {
   "scarica.pagine.modo.corrente": "Esamas puslapis",
   "scarica.pagine.modo.personalizza": "Pasirinkti savo",
   "scarica.pagine.tutto": "Pasirinkti viską",
+  "np.unita.px": "pikselių",
+  "np.unita.mm": "milimetrų",
+  "np.unita.cm": "centimetrų",
+  "np.unita.in": "coliai",
+  "np.unita.label": "Vienetai",
 };
