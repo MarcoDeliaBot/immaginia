@@ -3306,6 +3306,6 @@ export const sk: Record<TranslationKey, string> = {
   "settings.elementi.canva": "Zobrazenie Canva",
   "drop.notEntered": "Obrázek sa nenačítal: tvar zostáva ako prázdny rámec.",
   "navbar.menuLibro": "Spoločná kniha",
-  "libro.effimera": "Dočasné: zmeny žijú v pamäti tejto relácie a neukladajú sa (skutočné ulozenie príde neskôr).",
   "libro.annulla": "Späť poslednú zmenu",
+  "libro.persistente": "Uložené: zmeny žijú s knihou a prežijú reláciu.",
 };

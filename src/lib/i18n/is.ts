@@ -3306,6 +3306,6 @@ export const is: Record<TranslationKey, string> = {
   "settings.elementi.canva": "Canva-sýn",
   "drop.notEntered": "Myndin hlefóst ekki: formið verður autt rammi.",
   "navbar.menuLibro": "Sameiginlega bókin",
-  "libro.effimera": "Bráðabirgða: breytingar búa í minni þessarar setu og vistast ekki (raunveruleg vistun kemur síðar).",
   "libro.annulla": "Afturkallu síðustu breytingu",
+  "libro.persistente": "Vistað: breytingar búa með bókinni og lifa setuna af.",
 };

@@ -3306,6 +3306,6 @@ export const ro: Record<TranslationKey, string> = {
   "settings.elementi.canva": "Vizualizare Canva",
   "drop.notEntered": "Imaginea nu s-a încărcat: forma rămâne ca un cadru gol.",
   "navbar.menuLibro": "Cartea colaborativă",
-  "libro.effimera": "Provizoriu: modificările trăiesc în memoria acestei sesiuni și nu se salvează (salvarea reală vine mai târziu).",
   "libro.annulla": "Anulează ultima modificare",
+  "libro.persistente": "Salvat: modificările trăiesc cu cartea și supraviețuiesc sesiunii.",
 };

@@ -163,6 +163,19 @@ export const projectsRelations = relations(projects, ({ one }) => ({
 
 export const projectsInsertSchema = createInsertSchema(projects);
 
+// ── VOCE 151/316 tB (lettera 391): IL LIBRO COLLABORATIVO DIVENTA RIGA ──
+// La tappa A (285) era in memoria, dichiarata effimera: un riavvio del
+// processo cancellava i libri. La tappa B li rende persistenti: UNA riga
+// per libro (il projectId È il libro) con lo stato fuso {operazioni,
+// pagine} in jsonb — la fusione resta nel nucleo puro
+// (`libro-collaborativo.ts`), la riga la scrive la rotta dopo aver fuso.
+export const libriCollaborativi = pgTable("libro_collaborativo", {
+  id: text("id").primaryKey(),
+  stato: jsonb("stato").notNull(),
+  createdAt: timestamp("createdAt", { mode: "date" }).notNull().defaultNow(),
+  updatedAt: timestamp("updatedAt", { mode: "date" }).notNull().defaultNow(),
+});
+
 export const subscriptions = pgTable("subscription", {
   id: text("id")
     .primaryKey()

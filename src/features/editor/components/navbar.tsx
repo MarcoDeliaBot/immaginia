@@ -2025,7 +2025,7 @@ export const Navbar = ({
           <DialogContent className="max-w-md" data-testid="libro-dialog">
             <DialogHeader>
               <DialogTitle>{t("navbar.menuLibro")}</DialogTitle>
-              <DialogDescription>{t("libro.effimera")}</DialogDescription>
+              <DialogDescription>{t("libro.persistente")}</DialogDescription>
             </DialogHeader>
             <PannelloLibroCollaborativo
               libroId={id}

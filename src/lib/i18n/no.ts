@@ -3306,6 +3306,6 @@ export const no: Record<TranslationKey, string> = {
   "settings.elementi.canva": "Canva-visning",
   "drop.notEntered": "Bildet ble ikke lastet: formen forblir som en tom ramme.",
   "navbar.menuLibro": "Den felles boken",
-  "libro.effimera": "Midlertidig: endringer lever i minnet for denne økten og lagres ikke (ekte lagring kommer senere).",
   "libro.annulla": "Angre den siste endringen",
+  "libro.persistente": "Lagret: endringer lever med boken og overlever økten.",
 };

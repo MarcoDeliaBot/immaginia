@@ -5,7 +5,7 @@ import { beforeEach, describe, test } from "node:test";
 import {
   riceviOperazioni,
   leggiLibro,
-  libriInMemoria,
+  type DipendenzeLibro,
 } from "../src/app/api/[[...route]]/libro-collaborativo";
 
 // ─────────────────────────────────────────────────────────────────────────────
@@ -67,10 +67,13 @@ describe("367/285: l'aggancio nella navbar (sorgente)", () => {
 });
 
 describe("367/285: la tappa A dichiarata nel pannello (sorgente)", () => {
-  test("la nota effimera è SEMPRE visibile, con il suo testid", () => {
-    assert.ok(PANNELLO.includes('data-testid="libro-effimera"'));
-    // non sta dietro a un condizionale: la riga prima è <p ... data-testid
-    assert.match(PANNELLO, /<p className="text-xs italic text-muted-foreground" data-testid="libro-effimera">/);
+  test("la nota EFFIMERA è andata: la tappa B persiste, e la nota lo dice", () => {
+    // 391: la tappa A dichiarava l'effimero; la tappa B lo ritira — la riga
+    // vecchia non deve restare né nel pannello né nei dizionari
+    assert.ok(!PANNELLO.includes("libro-effimera"), "la nota effimera è tolta dal pannello");
+    assert.ok(!PANNELLO.includes("libro.effimera"), "nessun residuo della chiave");
+    assert.match(PANNELLO, /<p className="text-xs italic text-muted-foreground" data-testid="libro-nota">/);
+    assert.ok(PANNELLO.includes('t("libro.persistente")'), "la nota dice che si salva");
   });
 
   test("Annulla è UN passo per operazione confermata, e non si ri-arma da solo", () => {
@@ -93,9 +96,17 @@ describe("367/285: la tappa A dichiarata nel pannello (sorgente)", () => {
   });
 });
 
-describe("367/285: due sessioni sulla mano vera della rotta", () => {
+describe("367/285: due sessioni sulla mano vera della rotta (tappa B: su riga)", () => {
+  // 391: la mappa di processo non c'è più — il banco usa una riga finta che
+  // si comporta come il database: da qui la stessa asserzione è anche la
+  // prova che la memoria del processo non serve più a niente.
+  const riga = new Map<string, unknown>();
+  const dipendenze: DipendenzeLibro = {
+    lettura: async (id) => (riga.get(id) as never) ?? null,
+    scrittura: async (id, libro) => void riga.set(id, libro),
+  };
   beforeEach(() => {
-    libriInMemoria.clear();
+    riga.clear();
   });
 
   const op = (
@@ -113,29 +124,30 @@ describe("367/285: due sessioni sulla mano vera della rotta", () => {
   });
   const ruoliAutore = { anna: "autore", bruno: "autore" } as const;
 
-  test("anna scrive il titolo e bruno il testo: entrambi leggono lo stesso stato", () => {
-    riceviOperazioni("progetto-1", [op("anna", 1, "titolo", "Capitolo primo")], ruoliAutore);
-    const dopoBruno = riceviOperazioni("progetto-1", [op("bruno", 1, "testo", "C'era una volta")], ruoliAutore);
-    const riletto = leggiLibro("progetto-1");
+  test("anna scrive il titolo e bruno il testo: entrambi leggono lo stesso stato", async () => {
+    await riceviOperazioni("progetto-1", [op("anna", 1, "titolo", "Capitolo primo")], ruoliAutore, dipendenze);
+    const dopoBruno = await riceviOperazioni("progetto-1", [op("bruno", 1, "testo", "C'era una volta")], ruoliAutore, dipendenze);
+    const riletto = await leggiLibro("progetto-1", dipendenze);
     assert.deepEqual(riletto, dopoBruno, "GET e POST rispondono lo stesso libro fuso");
     assert.equal(dopoBruno.pagine["pagina-1"]?.titolo?.valore, "Capitolo primo");
     assert.equal(dopoBruno.pagine["pagina-1"]?.testo?.valore, "C'era una volta");
     assert.equal(dopoBruno.operazioni.length, 2);
   });
 
-  test("l'Annulla di anna riscrive il valore di prima: una operazione in più, il valore torna", () => {
-    riceviOperazioni("progetto-2", [op("anna", 1, "titolo", "Prima")], ruoliAutore);
-    riceviOperazioni("progetto-2", [op("anna", 2, "titolo", "Dopo")], ruoliAutore);
-    const stato = riceviOperazioni("progetto-2", [op("anna", 3, "titolo", "Prima")], ruoliAutore);
+  test("l'Annulla di anna riscrive il valore di prima: una operazione in più, il valore torna", async () => {
+    await riceviOperazioni("progetto-2", [op("anna", 1, "titolo", "Prima")], ruoliAutore, dipendenze);
+    await riceviOperazioni("progetto-2", [op("anna", 2, "titolo", "Dopo")], ruoliAutore, dipendenze);
+    const stato = await riceviOperazioni("progetto-2", [op("anna", 3, "titolo", "Prima")], ruoliAutore, dipendenze);
     assert.equal(stato.pagine["pagina-1"]?.titolo?.valore, "Prima", "il valore è tornato");
     assert.equal(stato.operazioni.length, 3, "l'Annulla è lui stesso una operazione nella storia");
   });
 
-  test("a un lettore la rotta non scrive niente", () => {
-    const stato = riceviOperazioni(
+  test("a un lettore la rotta non scrive niente", async () => {
+    const stato = await riceviOperazioni(
       "progetto-3",
       [op("carla", 1, "testo", "non passo")],
       { carla: "lettore" },
+      dipendenze,
     );
     assert.equal(stato.operazioni.length, 0);
     assert.equal(stato.pagine["pagina-1"]?.testo?.valore, undefined);

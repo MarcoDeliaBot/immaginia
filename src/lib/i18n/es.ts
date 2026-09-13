@@ -3306,6 +3306,6 @@ export const es: Record<TranslationKey, string> = {
   "settings.elementi.canva": "Vista Canva",
   "drop.notEntered": "La imagen no se cargó: la forma queda como un marco vacío.",
   "navbar.menuLibro": "El libro colaborativo",
-  "libro.effimera": "Provisional: los cambios viven en memoria durante esta sesión y no se guardan (la persistencia real llegará más adelante).",
   "libro.annulla": "Deshacer el último cambio",
+  "libro.persistente": "Guardado: los cambios viven con el libro y sobreviven a la sesión.",
 };

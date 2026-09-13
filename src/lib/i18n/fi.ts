@@ -3306,6 +3306,6 @@ export const fi: Record<TranslationKey, string> = {
   "settings.elementi.canva": "Canva-näkymä",
   "drop.notEntered": "Kuvaa ei ladattu: muovi jää tyhjäksi kehykseksi.",
   "navbar.menuLibro": "Yhteinen kirja",
-  "libro.effimera": "Väliaikainen: muutokset elävät tämän istunnon muistissa eivätkä tallennu (oikea tallennus tulee myöhemmin).",
   "libro.annulla": "Kumoa viimeisin muutos",
+  "libro.persistente": "Tallennettu: muutokset elävät kirjan kanssa ja selviävät istunnosta.",
 };

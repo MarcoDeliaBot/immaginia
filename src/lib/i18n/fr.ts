@@ -3303,6 +3303,6 @@ export const fr: Record<TranslationKey, string> = {
   "settings.elementi.canva": "Vue Canva",
   "drop.notEntered": "L'image ne s'est pas chargée : la forme reste un cadre vide.",
   "navbar.menuLibro": "Le livre collaboratif",
-  "libro.effimera": "Provisoire : les modifications vivent en mémoire pour cette session et ne sont pas enregistrées (le vrai stockage viendra plus tard).",
   "libro.annulla": "Annuler la dernière modification",
+  "libro.persistente": "Enregistré : les modifications vivent avec le livre et survivent à la session.",
 };
