@@ -79,6 +79,21 @@ parole vere di quelle lingue** (Text/Scene/Photos): iscritte in
 **1047/1047**, suite verde, typecheck 0, i18n 0 difetti. I quattro rami ora
 sono cancellabili da origin (lavoro fuso).
 
+## 13 settembre 2026 — La 275: il pannello Scarica V2 è fuso (le quattro scelte Canva)
+
+Fusa la **275** (voce 297, ripresa dell'arresto: il lavoro preparato in
+tmp/242 è stato completato e provato dall'esecutore). Il pannello Scarica ora
+ha: **Sfondo trasparente** (PNG e SVG), **Comprimi PDF** (JPEG 0,85),
+**pagine separate in ZIP** (`immaginia-pagine.zip` via jszip dinamico),
+**Salva impostazioni** (chiave nuova `immaginia.export.pannello`, validata),
+**Personalizza pagine** con griglia di miniature — tutto con `eseguiProtetto`
+e SegnoPro di casa. Prove verificate: browser **12/12** (free: 6 gemme, gated
+→ zero download + invito; Pro: ZIP unico), controllo positivo su main puro (0
+gemme), la 106 aggiornata e verde, inventario sink 13/0. Suite **6405/0**,
+typecheck 0, i18n 0 difetti, coerenza 1047/1047. D1-D5 confermate da ZCode.
+Resta fuori (come da lettera): i 5 toggle avanzati non esistono nel motore; la
+Fase 3 cm/DPI (l'export fisico) si scrive ora che il 275 è fuso.
+
 ## 13 settembre 2026 — Recupero: i quattro rami vecchi tornano su main + la patch push-main-sicuro
 
 Recuperati i quattro rami mai fusi (**339 reel, 341 punto interrogativo, 342
