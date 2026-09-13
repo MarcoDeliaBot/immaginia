@@ -71,6 +71,18 @@ parole vere di quelle lingue** (Text/Scene/Photos): iscritte in
 **1047/1047**, suite verde, typecheck 0, i18n 0 difetti. I quattro rami ora
 sono cancellabili da origin (lavoro fuso).
 
+## 13 settembre 2026 — Recupero: i quattro rami vecchi tornano su main + la patch push-main-sicuro
+
+Recuperati i quattro rami mai fusi (**339 reel, 341 punto interrogativo, 342
+Impostazioni sotto App, 229 pagina dell'onestà** — 25/0 sulle loro prove) e il
+**PIANO canvas AI** cancellato dall'incidente. Coerenza **1047/1047**, suite
+**6398/0**, typecheck 0, i18n 0 difetti. **Segnale 45**: l'«attacco» era una
+falsa allarme di ZCode — il force-push delle 10:53 era il MIO push da un base
+vecchio (HEAD:main non aggiorna il riferimento locale). **Patch**: `scripts/
+push-main-sicuro.mjs` è l'unico modo approvato per spingere main (fetch →
+verifica antenato → push → ri-fetch). Il ramo `recupero-13-9` su origin resta
+come copia di sicurezza.
+
 ## 13 settembre 2026 — Il giro G2 al completo: 14 fusioni, due migrazioni in produzione, il registro dei criteri nasce
 
 Fuse le **quattordici consegne di Gemello 2** (273, 287, 288, 289, 290, 291,
