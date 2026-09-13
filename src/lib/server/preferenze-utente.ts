@@ -43,7 +43,15 @@ import { eChiPuoContattare } from "@/lib/contatti";
 // seguire chi la sceglie, non il browser da cui l'ha scelta. I valori ammessi
 // (`tutti` · `seguo` · `nessuno`) li conosce `lib/contatti.ts`, e chi legge
 // ripiega sul valore di partenza quando trova qualcosa che non riconosce.
-export const CHIAVI_PREFERENZA = ["barra-editor", "contatti", "tema"] as const;
+export const CHIAVI_PREFERENZA = [
+  "barra-editor",
+  "contatti",
+  "tema",
+  // Lettera 375 (13/9): la vista del pannello Elementi (lista semplice |
+  // vista Canva) è una decisione della persona — segue l'account, non il
+  // browser, come la barra. Il valore ammesso lo valida `valorePreferenzaValido`.
+  "elementi-vista",
+] as const;
 
 export type ChiavePreferenza = (typeof CHIAVI_PREFERENZA)[number];
 
@@ -82,6 +90,10 @@ export const valorePreferenzaValido = (
 ): boolean => {
   if (valore.length > MAX_VALORE) return false;
   if (chiave === "contatti") return eChiPuoContattare(valore);
+  // 375: la vista degli Elementi non è testo libero — o è una delle due viste
+  // che il pannello conosce, o non entra nel database (il client la rifiuta
+  // allo stesso modo con `ripulisciScelta`, che ripiega sul default).
+  if (chiave === "elementi-vista") return valore === "lista" || valore === "canva";
   return true;
 };
 
