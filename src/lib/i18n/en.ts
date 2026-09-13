@@ -470,4 +470,13 @@ export const en = {
   "magicLayers.puntoOn": "Now click the object in the picture",
   "magicLayers.puntoPreso": "Point saved: segmentation will look there",
   "magicLayers.puntoImmagine": "Click on an image to set the point",
+  "scarica.trasparente": "Transparent background",
+  "scarica.comprimi": "Compress PDF (lighter file)",
+  "scarica.separati": "Separate pages (ZIP of PDFs)",
+  "scarica.salvaImpostazioni": "Save these settings",
+  "scarica.salvate": "Settings saved: they come back next time",
+  "scarica.pagine.modo.tutte": "All",
+  "scarica.pagine.modo.corrente": "Current page",
+  "scarica.pagine.modo.personalizza": "Custom",
+  "scarica.pagine.tutto": "Select all",
 } as const;

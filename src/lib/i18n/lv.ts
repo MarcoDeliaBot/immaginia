@@ -3282,4 +3282,13 @@ export const lv: Record<TranslationKey, string> = {
   "video.reel.vuoto": "Vajag tekstu vai vismaz vienu foto",
   "video.reel.scena": "Aina",
   "video.reel.chiudi": "Aizvērt",
+  "scarica.trasparente": "Caurspīdīgs fons",
+  "scarica.comprimi": "Saspiest PDF (vieglāks fails)",
+  "scarica.separati": "Atsevišķas lapas (ZIP ar PDF)",
+  "scarica.salvaImpostazioni": "Saglabāt šos iestatījumus",
+  "scarica.salvate": "Iestatījumi saglabāti: nākamreiz tos atgriezīsi",
+  "scarica.pagine.modo.tutte": "Visas",
+  "scarica.pagine.modo.corrente": "Pašreizējā lapa",
+  "scarica.pagine.modo.personalizza": "Pielāgot",
+  "scarica.pagine.tutto": "Atlasīt visu",
 };

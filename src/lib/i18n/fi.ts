@@ -3282,4 +3282,13 @@ export const fi: Record<TranslationKey, string> = {
   "video.reel.vuoto": "Tarvitaan teksti tai vähintään yksi kuva",
   "video.reel.scena": "Kohtaus",
   "video.reel.chiudi": "Sulje",
+  "scarica.trasparente": "Läpinäkyvä tausta",
+  "scarica.comprimi": "Pakkaa PDF (kevyempi tiedosto)",
+  "scarica.separati": "Erilliset sivut (ZIP PDFeistä)",
+  "scarica.salvaImpostazioni": "Tallenna nämä asetukset",
+  "scarica.salvate": "Asetukset tallennettu: löydät ne seuraavalla kerralla",
+  "scarica.pagine.modo.tutte": "Kaikki",
+  "scarica.pagine.modo.corrente": "Nykyinen sivu",
+  "scarica.pagine.modo.personalizza": "Mukauta",
+  "scarica.pagine.tutto": "Valitse kaikki",
 };

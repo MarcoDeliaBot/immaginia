@@ -3282,4 +3282,13 @@ export const no: Record<TranslationKey, string> = {
   "video.reel.vuoto": "Det trengs en tekst eller minst ett bilde",
   "video.reel.scena": "Scene",
   "video.reel.chiudi": "Lukk",
+  "scarica.trasparente": "Gjennomsiktig bakgrunn",
+  "scarica.comprimi": "Komprimer PDF (lettere fil)",
+  "scarica.separati": "Separate sider (ZIP med PDFer)",
+  "scarica.salvaImpostazioni": "Lagre disse innstillingene",
+  "scarica.salvate": "Innstillinger lagret: du finner dem neste gang",
+  "scarica.pagine.modo.tutte": "Alle",
+  "scarica.pagine.modo.corrente": "Nåværende side",
+  "scarica.pagine.modo.personalizza": "Tilpass",
+  "scarica.pagine.tutto": "Velg alle",
 };

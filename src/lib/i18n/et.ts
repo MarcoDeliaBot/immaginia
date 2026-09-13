@@ -3282,4 +3282,13 @@ export const et: Record<TranslationKey, string> = {
   "video.reel.vuoto": "Vaja on teksti või vähemalt ühte fotot",
   "video.reel.scena": "Stseen",
   "video.reel.chiudi": "Sulge",
+  "scarica.trasparente": "Läbipaistev taust",
+  "scarica.comprimi": "Tihenda PDF (kerkem fail)",
+  "scarica.separati": "Eraldi leheküljed (ZIP PDFidest)",
+  "scarica.salvaImpostazioni": "Salvesta need seaded",
+  "scarica.salvate": "Seaded salvestatud: leiad need järgmisel korral",
+  "scarica.pagine.modo.tutte": "Kõik",
+  "scarica.pagine.modo.corrente": "Praegune lehekülg",
+  "scarica.pagine.modo.personalizza": "Kohanda",
+  "scarica.pagine.tutto": "Vali kõik",
 };

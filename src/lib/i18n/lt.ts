@@ -3282,4 +3282,13 @@ export const lt: Record<TranslationKey, string> = {
   "video.reel.vuoto": "Reikia teksto arba bent vienos nuotraukos",
   "video.reel.scena": "Scena",
   "video.reel.chiudi": "Uždaryti",
+  "scarica.trasparente": "Skaidrus fonas",
+  "scarica.comprimi": "Suspausti PDF (lengvesnis failas)",
+  "scarica.separati": "Atskiri puslapiai (ZIP su PDF)",
+  "scarica.salvaImpostazioni": "Įrašyti šiuos nustatymus",
+  "scarica.salvate": "Nustatymai išsaugoti: rasite juos kitą kartą",
+  "scarica.pagine.modo.tutte": "Visi",
+  "scarica.pagine.modo.corrente": "Esamas puslapis",
+  "scarica.pagine.modo.personalizza": "Pasirinkti savo",
+  "scarica.pagine.tutto": "Pasirinkti viską",
 };

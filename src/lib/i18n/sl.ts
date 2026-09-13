@@ -3282,4 +3282,13 @@ export const sl: Record<TranslationKey, string> = {
   "video.reel.vuoto": "Potrebno je besedilo ali vsaj ena fotografija",
   "video.reel.scena": "Prizor",
   "video.reel.chiudi": "Zapri",
+  "scarica.trasparente": "Prozorno ozadje",
+  "scarica.comprimi": "Stisni PDF (lažja datoteka)",
+  "scarica.separati": "Ločene strani (ZIP s PDF-ji)",
+  "scarica.salvaImpostazioni": "Shrani te nastavitve",
+  "scarica.salvate": "Nastavitve shranjene: naslednjič jih najdeš spet",
+  "scarica.pagine.modo.tutte": "Vse",
+  "scarica.pagine.modo.corrente": "Trenutna stran",
+  "scarica.pagine.modo.personalizza": "Prilagodi",
+  "scarica.pagine.tutto": "Izberi vse",
 };

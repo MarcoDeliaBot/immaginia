@@ -3279,4 +3279,13 @@ export const ru: Record<TranslationKey, string> = {
   "video.reel.vuoto": "Нужен текст или хотя бы одно фото",
   "video.reel.scena": "Сцена",
   "video.reel.chiudi": "Закрыть",
+  "scarica.trasparente": "Прозрачный фон",
+  "scarica.comprimi": "Сжать PDF (файл легче)",
+  "scarica.separati": "Отдельные страницы (ZIP из PDF)",
+  "scarica.salvaImpostazioni": "Сохранить эти настройки",
+  "scarica.salvate": "Настройки сохранены: вернутся в следующий раз",
+  "scarica.pagine.modo.tutte": "Все",
+  "scarica.pagine.modo.corrente": "Текущая страница",
+  "scarica.pagine.modo.personalizza": "Выборочно",
+  "scarica.pagine.tutto": "Выбрать все",
 };

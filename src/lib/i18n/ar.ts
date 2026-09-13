@@ -3289,4 +3289,13 @@ export const ar: Record<TranslationKey, string> = {
   "video.reel.vuoto": "يلزم نص أو صورة واحدة على الأقل",
   "video.reel.scena": "مشهد",
   "video.reel.chiudi": "إغلاق",
+  "scarica.trasparente": "خلفية شفافة",
+  "scarica.comprimi": "ضغط PDF (ملف أخف)",
+  "scarica.separati": "صفحات منفصلة (ZIP من PDF)",
+  "scarica.salvaImpostazioni": "حفظ هذه الإعدادات",
+  "scarica.salvate": "تم حفظ الإعدادات: ستجدها في المرة القادمة",
+  "scarica.pagine.modo.tutte": "الكل",
+  "scarica.pagine.modo.corrente": "الصفحة الحالية",
+  "scarica.pagine.modo.personalizza": "تخصيص",
+  "scarica.pagine.tutto": "تحديد الكل",
 };

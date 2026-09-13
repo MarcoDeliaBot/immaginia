@@ -87,15 +87,22 @@ const collectLinks = (canvas: fabric.StaticCanvas, workspace: fabric.Object): Pd
   });
 };
 
-const rasterizeCanvas = (canvas: fabric.StaticCanvas, workspace: fabric.Object, multiplier: number): RasterPage => {
+const rasterizeCanvas = (
+  canvas: fabric.StaticCanvas,
+  workspace: fabric.Object,
+  multiplier: number,
+  comprimi = false,
+): RasterPage => {
   const width = Number(workspace.width) || 900;
   const height = Number(workspace.height) || 1200;
   const restore = exportVisibility(canvas);
   try {
     return {
+      // VOCE 297 (242): con «Comprimi» le pagine escono in JPEG 0,85 invece
+      // di PNG senza perdita — il compress di jsPDF è già acceso da sempre.
       dataUrl: canvas.toDataURL({
-        format: "png",
-        quality: 1,
+        format: comprimi ? "jpeg" : "png",
+        quality: comprimi ? 0.85 : 1,
         multiplier,
         width,
         height,
@@ -141,7 +148,7 @@ const rasterizeStoredPage = (page: PageState, multiplier: number, fallbackWidth:
     }
   });
 
-export async function buildEditorPagesPdf({ canvas, workspace, pages, activePageId, multiplier, segniTaglio = false, bleedPx = 0 }: ExportEditorPdfOptions): Promise<jsPDF> {
+export async function buildEditorPagesPdf({ canvas, workspace, pages, activePageId, multiplier, segniTaglio = false, bleedPx = 0, comprimi = false }: ExportEditorPdfOptions & { comprimi?: boolean }): Promise<jsPDF> {
   const currentJson = JSON.stringify(canvas.toJSON(JSON_KEYS));
   const completePages = pages.map((page) => page.id === activePageId ? { ...page, json: currentJson } : page);
   const fallbackWidth = Number(workspace.width) || 900;
@@ -149,7 +156,7 @@ export async function buildEditorPagesPdf({ canvas, workspace, pages, activePage
   const rasters: RasterPage[] = [];
   for (const page of completePages) {
     rasters.push(page.id === activePageId
-      ? rasterizeCanvas(canvas, workspace, multiplier)
+      ? rasterizeCanvas(canvas, workspace, multiplier, comprimi)
       : await rasterizeStoredPage(page, multiplier, fallbackWidth, fallbackHeight));
   }
 
@@ -173,7 +180,7 @@ export async function buildEditorPagesPdf({ canvas, workspace, pages, activePage
         [page.width + aggiunta * 2, page.height + aggiunta * 2],
         page.width >= page.height ? "landscape" : "portrait",
       );
-    pdf.addImage(page.dataUrl, "PNG", aggiunta, aggiunta, page.width, page.height, undefined, "FAST");
+    pdf.addImage(page.dataUrl, comprimi ? "JPEG" : "PNG", aggiunta, aggiunta, page.width, page.height, undefined, "FAST");
     page.links.forEach((link) => {
       if (link.url) pdf.link(link.x + aggiunta, link.y + aggiunta, link.width, link.height, { url: link.url });
       const destination = link.pageId ? pageNumberById.get(link.pageId) : undefined;

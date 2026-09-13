@@ -3282,4 +3282,13 @@ export const es: Record<TranslationKey, string> = {
   "video.reel.vuoto": "Hace falta un texto o al menos una foto",
   "video.reel.scena": "Escena",
   "video.reel.chiudi": "Cerrar",
+  "scarica.trasparente": "Fondo transparente",
+  "scarica.comprimi": "Comprimir PDF (archivo más ligero)",
+  "scarica.separati": "Páginas separadas (ZIP de PDF)",
+  "scarica.salvaImpostazioni": "Guardar estos ajustes",
+  "scarica.salvate": "Ajustes guardados: los recuperarás la próxima vez",
+  "scarica.pagine.modo.tutte": "Todas",
+  "scarica.pagine.modo.corrente": "Página actual",
+  "scarica.pagine.modo.personalizza": "Personalizar",
+  "scarica.pagine.tutto": "Seleccionar todo",
 };

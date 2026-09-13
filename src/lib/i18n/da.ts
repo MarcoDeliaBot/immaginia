@@ -3282,4 +3282,13 @@ export const da: Record<TranslationKey, string> = {
   "video.reel.vuoto": "Der skal en tekst eller mindst ét foto",
   "video.reel.scena": "Scene",
   "video.reel.chiudi": "Luk",
+  "scarica.trasparente": "Gennemsigtig baggrund",
+  "scarica.comprimi": "Komprimér PDF (mindre fil)",
+  "scarica.separati": "Separate sider (ZIP af PDFer)",
+  "scarica.salvaImpostazioni": "Gem disse indstillinger",
+  "scarica.salvate": "Indstillinger gemt: du finder dem næste gang",
+  "scarica.pagine.modo.tutte": "Alle",
+  "scarica.pagine.modo.corrente": "Nuværende side",
+  "scarica.pagine.modo.personalizza": "Tilpas",
+  "scarica.pagine.tutto": "Vælg alle",
 };

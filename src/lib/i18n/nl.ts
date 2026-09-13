@@ -3282,4 +3282,13 @@ export const nl: Record<TranslationKey, string> = {
   "video.reel.vuoto": "Er is een tekst of minstens één foto nodig",
   "video.reel.scena": "Scène",
   "video.reel.chiudi": "Sluiten",
+  "scarica.trasparente": "Transparante achtergrond",
+  "scarica.comprimi": "PDF comprimeren (lichter bestand)",
+  "scarica.separati": "Losse pagina's (ZIP met PDFs)",
+  "scarica.salvaImpostazioni": "Deze instellingen opslaan",
+  "scarica.salvate": "Instellingen opgeslagen: je vindt ze volgende keer terug",
+  "scarica.pagine.modo.tutte": "Alle",
+  "scarica.pagine.modo.corrente": "Huidige pagina",
+  "scarica.pagine.modo.personalizza": "Aangepast",
+  "scarica.pagine.tutto": "Alles selecteren",
 };

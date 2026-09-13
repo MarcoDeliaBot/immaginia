@@ -3282,4 +3282,13 @@ export const is: Record<TranslationKey, string> = {
   "video.reel.vuoto": "Þarf texta eða að minnsta kosti eina mynd",
   "video.reel.scena": "Atburðarás",
   "video.reel.chiudi": "Loka",
+  "scarica.trasparente": "Gegnsæur bakgrunnur",
+  "scarica.comprimi": "Þjappa PDF (léttari skrá)",
+  "scarica.separati": "Aðskildar síður (ZIP með PDF)",
+  "scarica.salvaImpostazioni": "Vista þessar stillingar",
+  "scarica.salvate": "Stillingar vistaðar: þú finnur þær næst",
+  "scarica.pagine.modo.tutte": "Allar",
+  "scarica.pagine.modo.corrente": "Núverandi síða",
+  "scarica.pagine.modo.personalizza": "Sérsníða",
+  "scarica.pagine.tutto": "Velja allt",
 };

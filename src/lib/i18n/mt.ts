@@ -3282,4 +3282,13 @@ export const mt: Record<TranslationKey, string> = {
   "video.reel.vuoto": "Serveż test jew għall-inqas ritratt wieħed",
   "video.reel.scena": "Sena",
   "video.reel.chiudi": "Agħlaq",
+  "scarica.trasparente": "Sfond trasparenti",
+  "scarica.comprimi": "Ikkomprimi PDF (fajl iħaffef)",
+  "scarica.separati": "Paġni separati (ZIP ta' PDFs)",
+  "scarica.salvaImpostazioni": "Salva dawn is-settings",
+  "scarica.salvate": "Settings ssejvjati: issibhom l-ħin li ġej",
+  "scarica.pagine.modo.tutte": "Il-koll",
+  "scarica.pagine.modo.corrente": "Il-paġna attwali",
+  "scarica.pagine.modo.personalizza": "Ippersonalizza",
+  "scarica.pagine.tutto": "Agħżel kollox",
 };

@@ -3289,4 +3289,13 @@ export const ko: Record<TranslationKey, string> = {
   "video.reel.vuoto": "텍스트 또는 사진 한 장 이상이 필요합니다",
   "video.reel.scena": "장면",
   "video.reel.chiudi": "닫기",
+  "scarica.trasparente": "투명 배경",
+  "scarica.comprimi": "PDF 압축(더 가벼운 파일)",
+  "scarica.separati": "페이지 분리(PDF ZIP)",
+  "scarica.salvaImpostazioni": "설정 저장",
+  "scarica.salvate": "설정이 저장되었어요. 다음에도 유지돼요",
+  "scarica.pagine.modo.tutte": "전체",
+  "scarica.pagine.modo.corrente": "현재 페이지",
+  "scarica.pagine.modo.personalizza": "직접 선택",
+  "scarica.pagine.tutto": "모두 선택",
 };

@@ -3289,4 +3289,13 @@ export const ja: Record<TranslationKey, string> = {
   "video.reel.vuoto": "テキストか写真が1枚以上必要です",
   "video.reel.scena": "シーン",
   "video.reel.chiudi": "閉じる",
+  "scarica.trasparente": "背景を透過",
+  "scarica.comprimi": "PDFを圧縮（軽いファイル）",
+  "scarica.separati": "ページ分割（PDFのZIP）",
+  "scarica.salvaImpostazioni": "設定を保存",
+  "scarica.salvate": "設定を保存しました。次回も同じ設定になります",
+  "scarica.pagine.modo.tutte": "すべて",
+  "scarica.pagine.modo.corrente": "現在のページ",
+  "scarica.pagine.modo.personalizza": "カスタマイズ",
+  "scarica.pagine.tutto": "すべて選択",
 };

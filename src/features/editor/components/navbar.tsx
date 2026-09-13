@@ -27,6 +27,7 @@ import type { LucideIcon } from "lucide-react";
 
 import { toast } from "sonner";
 import type { Exporters } from "@/features/editor/utils/editor-exporters";
+import { renderPageThumbnail } from "@/features/editor/utils/pages";
 import { usePaywall } from "@/features/subscriptions/hooks/use-paywall";
 import { ToastPagamento } from "@/features/subscriptions/components/toast-pagamento";
   const PannelloScarica = dynamic(
@@ -1912,6 +1913,17 @@ export const Navbar = ({
             aperto={pannelloScaricaAperto}
             onChiuso={() => setPannelloScaricaAperto(false)}
             savers={editor as unknown as Exporters}
+            pagine={editor?.getPages?.() ?? []}
+            pagineAttivaId={editor?.getActivePageId?.() ?? ""}
+            miniatureDi={(json) => {
+              const ws = editor?.getWorkspace?.();
+              return renderPageThumbnail(
+                json,
+                Number(ws?.width) || 1080,
+                Number(ws?.height) || 1080,
+                180,
+              );
+            }}
             puoAprire={!bloccatoPsd}
             onUpgrade={triggerPaywall}
           />

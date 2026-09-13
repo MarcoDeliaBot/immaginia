@@ -199,6 +199,8 @@ const PREFERENZE: Record<string, string> = {
   "features/editor/components/page-strip.tsx": "dimensione e ingombro della striscia pagine",
   "features/editor/hooks/use-editor-panels.ts": "VOCE 226: quali pannelli (pagine, dock, barra) sono nascosti - la scelta ricordata",
   "features/editor/components/shape-sidebar.tsx": "le forme usate di recente",
+  "features/editor/utils/scarica-impostazioni.ts":
+    "voce 297 (242): le impostazioni del pannello Scarica ricordate (scheda,\n     dimensione, qualità, stampa, trasparente, comprimi, separati) — la\n     preferenza dell'utente, non dati del documento. Chiave nuova\n     `immaginia.export.pannello`, separata da `immaginia.export.pdf`.",
   "features/editor/components/template-sidebar.tsx":
     "come applicare un modello la prossima volta: sostituire il foglio o\n     aggiungere una pagina (`replace`/`page`). Non è «griglia o elenco»:\n     quella descrizione era inventata, e una riga di inventario che\n     descrive male ciò che copre manda a cercare nel posto sbagliato",
   "features/editor/components/toolbar.tsx": "«questo suggerimento l'ho già visto»",

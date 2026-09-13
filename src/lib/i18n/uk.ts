@@ -3282,4 +3282,13 @@ export const uk: Record<TranslationKey, string> = {
   "video.reel.vuoto": "Потрібен текст або принаймні одне фото",
   "video.reel.scena": "Сцена",
   "video.reel.chiudi": "Закрити",
+  "scarica.trasparente": "Прозорий фон",
+  "scarica.comprimi": "Стиснути PDF (легший файл)",
+  "scarica.separati": "Окремі сторінки (ZIP із PDF)",
+  "scarica.salvaImpostazioni": "Зберегти ці налаштування",
+  "scarica.salvate": "Налаштування збережено: повернуться наступного разу",
+  "scarica.pagine.modo.tutte": "Усі",
+  "scarica.pagine.modo.corrente": "Поточна сторінка",
+  "scarica.pagine.modo.personalizza": "Вибрати сторінки",
+  "scarica.pagine.tutto": "Вибрати все",
 };

@@ -32,7 +32,7 @@ const check = (c, m) => { console.log(`${c ? "PASS" : "FAIL"} · ${m}`); if (!c)
   check(true, "il pannello si apre dalla voce unica del menu");
   await pg.click('[data-testid="scarica-scheda-stampa"]');
   await pg.waitForSelector('[data-testid="scarica-fmt-psd"]');
-  const segnoPro = await pg.locator('[data-testid="scarica-fmt-psd"] .text-yellow-600').count();
+  const segnoPro = await pg.locator('[data-testid="scarica-fmt-psd"] [role=img]').count();
   check(segnoPro === 1, "il PSD mostra il segno Pro nel pannello");
   await pg.click('[data-testid="scarica-fmt-psd"]');
   await pg.waitForTimeout(1500);

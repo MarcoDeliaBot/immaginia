@@ -252,12 +252,12 @@ export interface Editor extends ReturnType<typeof import("./utils/campaign-bridg
     kind?: "png" | "jpg" | "webp",
     multiplier?: number,
   ) => (string | null) | Promise<string | null>;
-  saveSvg: (filename?: string) => void;
+  saveSvg: (filename?: string, opzioni?: { trasparente?: boolean }) => void;
   // variant "stampa" = stessa PDF ma a risoluzione tripla, per la stampa
   savePdf: (
     filename?: string,
     variant?: "standard" | "stampa",
-    opzioni?: { segniTaglio?: boolean },
+    opzioni?: { segniTaglio?: boolean; pagine?: number[]; comprimi?: boolean; separati?: boolean },
   ) => Promise<void>;
   savePsd: (filename?: string) => Promise<void>;
   // La GIF (PROMPT 4): pagina corrente per i documenti piatti, GIF animata

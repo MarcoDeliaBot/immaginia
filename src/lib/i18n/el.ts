@@ -3282,4 +3282,13 @@ export const el: Record<TranslationKey, string> = {
   "video.reel.vuoto": "Χρειάζεται κείμενο ή τουλάχιστον μία φωτογραφία",
   "video.reel.scena": "Σκηνή",
   "video.reel.chiudi": "Κλείσιμο",
+  "scarica.trasparente": "Διαφανές φόντο",
+  "scarica.comprimi": "Συμπίεση PDF (ελαφρύτερο αρχείο)",
+  "scarica.separati": "Ξεχωριστές σελίδες (ZIP με PDF)",
+  "scarica.salvaImpostazioni": "Αποθήκευση των ρυθμίσεων",
+  "scarica.salvate": "Οι ρυθμίσεις αποθηκεύτηκαν: θα τις βρεις την επόμενη φορά",
+  "scarica.pagine.modo.tutte": "Όλες",
+  "scarica.pagine.modo.corrente": "Τρέχουσα σελίδα",
+  "scarica.pagine.modo.personalizza": "Προσαρμογή",
+  "scarica.pagine.tutto": "Επιλογή όλων",
 };

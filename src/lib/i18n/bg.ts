@@ -3282,4 +3282,13 @@ export const bg: Record<TranslationKey, string> = {
   "video.reel.vuoto": "Нужен е текст или поне една снимка",
   "video.reel.scena": "Сцена",
   "video.reel.chiudi": "Затвори",
+  "scarica.trasparente": "Прозрачен фон",
+  "scarica.comprimi": "Компресирай PDF (по-лек файл)",
+  "scarica.separati": "Отделни страници (ZIP с PDF)",
+  "scarica.salvaImpostazioni": "Запази тези настройки",
+  "scarica.salvate": "Настройките са запазени: ще ги видите следващия път",
+  "scarica.pagine.modo.tutte": "Всички",
+  "scarica.pagine.modo.corrente": "Текуща страница",
+  "scarica.pagine.modo.personalizza": "Персонализирай",
+  "scarica.pagine.tutto": "Избери всички",
 };

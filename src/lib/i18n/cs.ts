@@ -3282,4 +3282,13 @@ export const cs: Record<TranslationKey, string> = {
   "video.reel.vuoto": "Je potřeba text nebo alespoň jedna fotka",
   "video.reel.scena": "Scéna",
   "video.reel.chiudi": "Zavřít",
+  "scarica.trasparente": "Průhledné pozadí",
+  "scarica.comprimi": "Komprimovat PDF (menší soubor)",
+  "scarica.separati": "Samostatné strany (ZIP s PDF)",
+  "scarica.salvaImpostazioni": "Uložit tato nastavení",
+  "scarica.salvate": "Nastavení uloženo: najdete je příště",
+  "scarica.pagine.modo.tutte": "Vše",
+  "scarica.pagine.modo.corrente": "Aktuální strana",
+  "scarica.pagine.modo.personalizza": "Přizpůsobit",
+  "scarica.pagine.tutto": "Vybrat vše",
 };

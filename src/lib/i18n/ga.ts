@@ -3282,4 +3282,13 @@ export const ga: Record<TranslationKey, string> = {
   "video.reel.vuoto": "Tá téacs nó grianghraf amháin ar a laghad de dhíth",
   "video.reel.scena": "Radharc",
   "video.reel.chiudi": "Dún",
+  "scarica.trasparente": "Cúl trédhearcach",
+  "scarica.comprimi": "Comhbhrúigh PDF (comhad níos éadroime)",
+  "scarica.separati": "Leathanaigh scartha (ZIP dPDFanna)",
+  "scarica.salvaImpostazioni": "Sábháil na socruithe seo",
+  "scarica.salvate": "Socruithe sábháilte: gheobhaidh tú an chéad uair eile iad",
+  "scarica.pagine.modo.tutte": "Gach leathanach",
+  "scarica.pagine.modo.corrente": "An leathanach reatha",
+  "scarica.pagine.modo.personalizza": "Saincheap",
+  "scarica.pagine.tutto": "Roghnaigh gach rud",
 };

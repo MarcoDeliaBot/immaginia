@@ -3282,4 +3282,13 @@ export const hu: Record<TranslationKey, string> = {
   "video.reel.vuoto": "Kell egy szöveg vagy legalább egy fotó",
   "video.reel.scena": "Jelenet",
   "video.reel.chiudi": "Bezárás",
+  "scarica.trasparente": "Átlátszó háttér",
+  "scarica.comprimi": "PDF tömörítése (könnyebb fájl)",
+  "scarica.separati": "Külön oldalak (PDF-ek ZIP-ben)",
+  "scarica.salvaImpostazioni": "Beállítások mentése",
+  "scarica.salvate": "Beállítások mentve: legközelebb is meglesznak",
+  "scarica.pagine.modo.tutte": "Mind",
+  "scarica.pagine.modo.corrente": "Aktuális oldal",
+  "scarica.pagine.modo.personalizza": "Testreszabás",
+  "scarica.pagine.tutto": "Mindet kijelöli",
 };

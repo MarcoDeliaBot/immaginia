@@ -3289,4 +3289,13 @@ export const zh: Record<TranslationKey, string> = {
   "video.reel.vuoto": "需要一段文字或至少一张照片",
   "video.reel.scena": "场景",
   "video.reel.chiudi": "关闭",
+  "scarica.trasparente": "透明背景",
+  "scarica.comprimi": "压缩 PDF（文件更小）",
+  "scarica.separati": "分开的页面（PDF 的 ZIP）",
+  "scarica.salvaImpostazioni": "保存这些设置",
+  "scarica.salvate": "设置已保存：下次自动恢复",
+  "scarica.pagine.modo.tutte": "全部",
+  "scarica.pagine.modo.corrente": "当前页面",
+  "scarica.pagine.modo.personalizza": "自定义",
+  "scarica.pagine.tutto": "全选",
 };
