@@ -8,16 +8,20 @@
 
 
 /*
- * ── STRADA (b), DECISA DA MARCO IL 3/9 ──────────────────────────────────
- * Il marketing resta SEMPRE CHIARO: i token di questo foglio sono FISSI e
- * non seguono il tema. Il perché: la prima impressione non cambia mai —
- * e sopra un fondo fisso l'inchiostro dev'essere fisso (precedente voce 53).
- * --faint era 2,70 anche DI GIORNO, curato dal 107 (#6F6B86 = 4,80).
- * Misurato (voce 199): di notte i token che seguono il tema scendevano a
- * 2,42 di contrasto sulla carta chiara, contro il minimo 4,5.
- * La scelta vive nel blocco `html.dark` sotto il `:root`: stessa palette,
- * dichiarata due volte, cosí il blocco scuro dell'applicazione perde per
- * specificitá (0,1,1 contro 0,1,0) a qualunque ordine di caricamento.
+ * ── LA NOTTE DEL MARKETING (voce 132-A, lettera 377 del giro 377-404) ───
+ * STORIA: fino al 13/9 il marketing era «SEMPRE CHIARO» per decreto di Marco
+ * del 3/9 (strada b) — il blocco `html.dark` qui sotto ri-dichiara la
+ * palette chiara, perché di notte i token che seguono il tema scendevano a
+ * 2,42 di contrasto sulla carta chiara contro il minimo 4,5 (voce 199), e
+ * --faint era 2,70 anche di giorno, curato dal 107 (#6F6B86 = 4,80).
+ * OGGI: il decreto è superato dalla voce 132-A — il blocco `html.dark` è la
+ * palette notturna VERA, ogni coppia testo/superficie di ogni sezione
+ * misurata ≥ 4,5 (la misura coppia per coppia: scripts/misura-notte-377.mjs,
+ * 54/54; l'audit di cancello resta e2e/test-contrasto-marketing.mjs).
+ * Nessuna sezione nuova, nessun contenuto toccato: cambia solo il colore.
+ * I mockup-prodotto (.mock, .ed, .float-badge e compagnia) sono illustrazioni
+ * a fondo fisso: restano chiari in entrambi i temi, con le loro parole
+ * pinnate ai valori chiari (vedi il blocco di pin in fondo al foglio scuro).
  * ────────────────────────────────────────────────────────────────────────
  */
 :root {
@@ -37,6 +41,11 @@
   --faint:     #6F6B86;   /* era #9A96AE (2,70 su carta): curato dal 107, consigliato dal Cervello */
   --border:    #ECE7F3;                                  /* hairline calda */
   --border-2:  #DED7EC;
+  /* il viola che si LEGGE, su carta chiara: è il --magia stesso (5,38 su
+     carta). Di notte il gemello si schiarisce — vedi il blocco html.dark. */
+  --magia-testo:    var(--magia);
+  --scintilla-testo: #A25E00;                            /* l'ambra leggibile su chiaro (pill-scintilla) */
+  --verde-testo:     #067647;                            /* il verde degli esiti «sì» su chiaro */
 
   /* ── gradiente firma — SOLO momenti magici (AI, CTA primarie) ───── */
   --grad-magia: linear-gradient(120deg, var(--magia) 0%, var(--fucsia) 100%);
@@ -66,26 +75,83 @@
   --gutter: 40px;
 }
 
-/* ── LA PALETTE È FISSA ANCHE DI NOTTE (strada b, vedi in testa) ────────
-   Stessi valori di giorno, ri-dichiarati con specificitá maggiore: chi ha
-   il tema notte vede le STESSE pagine di chi ha il giorno, per decreto e
-   non per caso. globals.css non batte piu' questi token. */
+/* ── LA PALETTE NOTTURNA VERA (voce 132-A, lettera 377) ─────────────────
+   La notte del marketing, misura per misura (scripts/misura-notte-377.mjs:
+   54/54 coppie ≥ 4,5). Allineata alla notte dell'applicazione (globals.css):
+   stesso fondo (250 42% 11%), stessa logica «di notte la superficie sale di
+   luminosità», e lo stesso viola che si legge (262 83% 76%, il
+   --marchio-testo dell'app, 7,22 sul fondo qui). L'inchiostro brand non
+   cambia: di notte DIVENTA la superficie — #1A1533 ≈ --surface. Il bianco
+   resta il colore dei momenti magici (gradiente, CTA): lì il bianco fa
+   5,70/4,71 sui due estremi del gradiente e passa. */
 html.dark {
-  --ink:        #1A1533;
-  --magia:      #7C3AED;
+  /* ── palette brand (§2): i fondi restano brand ─────────────────── */
+  --ink:        #1A1533;   /* di notte È la superficie scura (plan.pro, footer, close-cta) */
+  --magia:      #7C3AED;   /* resta il fondo dei bottoni: il bianco sopra passa (5,70) */
   --scintilla:  #FFB13D;
-  --carta:      #FAF8F5;
+  --carta:      #141028;   /* la notte — era #FAF8F5 */
   --fucsia:     #C026D3;
-  --bg:         var(--carta);
-  --surface:    #FFFFFF;
-  --surface-2:  #F5F2FB;
-  --fg:         var(--ink);
-  --muted:      #6E6A85;
-  /* --faint non si ripete: eredita dal :root (il grigio leggibile è lo stesso di giorno). */
-  --border:     #ECE7F3;
-  --border-2:   #DED7EC;
-  --page-accent: var(--ink);
+
+  /* ── superfici & testo derivati ─────────────────────────────────── */
+  --bg:        var(--carta);
+  --surface:   #1A1532;                                  /* la scheda sale di luminosità, come nell'app */
+  --surface-2: #25203C;                                  /* il pannello sale ancora */
+  --fg:        #F4F3F7;                                  /* 16,76 sul fondo — era var(--ink) */
+  --muted:     #BDB8CC;                                  /* 9,10 sul fondo, 9,10 sulla superficie */
+  --faint:     #A59FB7;                                  /* 7,27 sul fondo, 6,88 sulla superficie */
+  --border:    #362E4D;
+  --border-2:  #443C5D;
+  /* il viola che si LEGGE di notte (testi, icone, occhielli): il --magia
+     originale resta un fondo (bianco 5,70 sopra) ma come testo sul buio
+     farebbe 3,0 — il gemello schiarito fa 7,22. Giorno: --magia, identico. */
+  --magia-testo:    #B48FF5;
+  --scintilla-testo: #FFBE5C;                            /* 7,39 sulla velatura scintilla */
+  --verde-testo:     #34D399;                            /* l'emerald-400 già usato dalla cura /beta: 8,8 sulla superficie */
+  --page-accent: var(--fg);
 }
+
+/* I MOCKUP SONO UNA FOTOGRAFIA: l'editor in vetrina (hero) e i badge
+   galleggianti sono illustrazioni a fondo fisso bianco — restano identici in
+   entrambi i temi, e le loro parole restano pinnate ai valori chiari
+   (1A1533/6E6A85/6F6B86 su bianco: 17,51 / 5,17 / 5,09). Fuori da questi
+   confini la notte è vera. */
+html.dark .mock,
+html.dark .ed,
+html.dark .ed-toast,
+html.dark .ed-panel,
+html.dark .ed-resize,
+html.dark .float-badge {
+  --surface: #FFFFFF;
+  --surface-2: #F5F2FB;
+  --fg: #1A1533;
+  --muted: #6E6A85;
+  --faint: #6F6B86;
+  --border: #ECE7F3;
+  --border-2: #DED7EC;
+  --magia-testo: var(--magia);
+}
+
+/* ── LE SEZIONI CHE AVEVANO COLORI SCRITTI A MANO ───────────────────────
+   L'hero v3 e la striscia vantaggi portavano l'inchiostro diurno scritto in
+   fibre (senza token): di notte queste righe lo riportano ai token, così la
+   palette notturna vale una sola legge. Nessun valore diurno cambia. */
+html.dark .hero h1 { color: var(--fg); }
+/* il gradiente firma si schiarisce solo quanto basta per leggere (5,17 e
+   5,73 sugli estremi): resta viola→magenta, stessa direzione, stesso angolo */
+html.dark .hero h1 .em {
+  background: linear-gradient(96deg, #976BFF, #D65BE6);
+  -webkit-background-clip: text; background-clip: text;
+}
+html.dark .hero .lead { color: var(--muted); }
+html.dark .hero-note { color: var(--muted); }
+html.dark .btn-play { border-color: var(--border-2); color: var(--fg); }
+/* il bottone solido si INVERTE di notte: fondo chiaro, inchiostro sopra
+   (17,51) — un bottone scuro su fondo scuro non si vede */
+html.dark .btn-solid { background: var(--fg); color: var(--ink); }
+html.dark .btn-solid:hover { background: color-mix(in oklab, var(--fg) 88%, var(--magia)); }
+html.dark .benefits-strip { background: var(--surface); border-color: var(--border); }
+html.dark .tpl .cap span { color: var(--fg); }
+html.dark .wordmark { color: var(--fg); }
 
 * , *::before, *::after { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
@@ -148,7 +214,7 @@ h3, .h3 { font-family: var(--font-display); font-weight: 600; font-size: 21px; l
 .eyebrow {
   display: inline-flex; align-items: center; gap: 8px;
   font-family: var(--font-mono); font-size: 12px; font-weight: 500;
-  letter-spacing: .1em; text-transform: uppercase; color: var(--magia);
+  letter-spacing: .1em; text-transform: uppercase; color: var(--magia-testo);
 }
 .meta { font-family: var(--font-mono); font-size: 12.5px; color: var(--muted); letter-spacing: .02em; }
 .num  { font-variant-numeric: tabular-nums; font-feature-settings: 'tnum'; }
@@ -159,14 +225,14 @@ h3, .h3 { font-family: var(--font-display); font-weight: 600; font-size: 21px; l
   font-size: 25px; letter-spacing: -.01em; color: var(--ink);
   display: inline-flex; align-items: center; gap: 7px; line-height: 1;
 }
-.wordmark .spark { color: var(--magia); }
+.wordmark .spark { color: var(--magia-testo); }
 .wordmark--light { color: #fff; }
 .wordmark--sm { font-size: 20px; }
 
 /* ── sparkle: firma visiva coerente delle azioni AI (§2 micro-magia) ─ */
 .spark {
   display: inline-block; width: 1em; height: 1em; flex: none;
-  color: var(--magia);
+  color: var(--magia-testo);
 }
 .spark svg { width: 100%; height: 100%; }
 .spark-anim { animation: sparklePulse 2.6s ease-in-out infinite; }
@@ -189,7 +255,7 @@ h3, .h3 { font-family: var(--font-display); font-weight: 600; font-size: 21px; l
 .btn-solid { background: var(--ink); color: #fff; }
 .btn-solid:hover { background: color-mix(in oklab, var(--ink) 88%, var(--magia)); }
 .btn-ghost { background: var(--surface); color: var(--fg); border-color: var(--border-2); box-shadow: var(--shadow-1); }
-.btn-ghost:hover { border-color: var(--magia); color: var(--magia); }
+.btn-ghost:hover { border-color: var(--magia); color: var(--magia-testo); }
 .btn-quiet { color: var(--muted); padding-inline: 10px; }
 .btn-quiet:hover { color: var(--fg); }
 .btn-lg { padding: 15px 26px; font-size: 16.5px; border-radius: 14px; }
@@ -205,8 +271,8 @@ h3, .h3 { font-family: var(--font-display); font-weight: 600; font-size: 21px; l
   font-family: var(--font-mono); font-size: 12px; letter-spacing: .03em;
   background: var(--surface); border: 1px solid var(--border-2); color: var(--muted);
 }
-.pill-magia { background: var(--magia-soft); border-color: transparent; color: var(--magia); }
-.pill-scintilla { background: var(--scintilla-soft); border-color: transparent; color: #A25E00; }
+.pill-magia { background: var(--magia-soft); border-color: transparent; color: var(--magia-testo); }
+.pill-scintilla { background: var(--scintilla-soft); border-color: transparent; color: var(--scintilla-testo); }
 
 /* ── card ─────────────────────────────────────────────────────────── */
 .card {
@@ -233,7 +299,7 @@ h3, .h3 { font-family: var(--font-display); font-weight: 600; font-size: 21px; l
 
 /* ── utility ──────────────────────────────────────────────────────── */
 .hide-mobile { }
-.text-magia { color: var(--magia); }
+.text-magia { color: var(--magia-testo); }
 .text-scintilla { color: var(--scintilla); }
 @media (max-width: 900px) {
   .grid-2, .grid-3, .grid-4 { grid-template-columns: 1fr; }
@@ -253,7 +319,7 @@ h3, .h3 { font-family: var(--font-display); font-weight: 600; font-size: 21px; l
   /* Split come nel riferimento di Marco: testo ~37%, editor ~63% (non 50/50). */
   .hero-grid { position: relative; z-index: 1; display: grid; grid-template-columns: 37fr 63fr; gap: 36px; align-items: center; min-height: 660px; }
   .hero h1 { margin: 18px 0 22px; }
-  .hero h1 .em { font-family: var(--font-serif); font-style: italic; font-weight: 500; color: var(--magia); letter-spacing: -.01em; }
+  .hero h1 .em { font-family: var(--font-serif); font-style: italic; font-weight: 500; color: var(--magia-testo); letter-spacing: -.01em; }
   .hero .lead { margin-bottom: 30px; }
   .hero-cta { display: flex; gap: 12px; flex-wrap: wrap; align-items: center; }
   .hero-note { margin-top: 16px; display: flex; align-items: center; gap: 8px; color: var(--faint); font-size: 13.5px; }
@@ -273,8 +339,8 @@ h3, .h3 { font-family: var(--font-display); font-weight: 600; font-size: 21px; l
   .mock-rail { border-right: 1px solid var(--border); background: var(--surface-2); display: flex; flex-direction: column; align-items: center; gap: 14px; padding: 14px 0; }
   .mock-ic { width: 22px; height: 22px; border-radius: 6px; color: var(--faint); display: grid; place-items: center; }
   .mock-ic svg { width: 18px; height: 18px; }
-  .mock-ic.on { color: var(--magia); background: var(--magia-soft); }
-  .mock-ic.ai { color: var(--magia); }
+  .mock-ic.on { color: var(--magia-testo); background: var(--magia-soft); }
+  .mock-ic.ai { color: var(--magia-testo); }
   .mock-stage { background: repeating-conic-gradient(var(--surface-2) 0% 25%, var(--surface) 0% 50%) 50%/22px 22px; display: grid; place-items: center; padding: 22px; position: relative; }
   .mock-canvas {
     width: 210px; aspect-ratio: 4/5; border-radius: 10px; overflow: hidden;
@@ -298,7 +364,7 @@ h3, .h3 { font-family: var(--font-display); font-weight: 600; font-size: 21px; l
     border: 1px solid var(--border); border-radius: 12px; padding: 10px 13px;
     display: flex; align-items: center; gap: 9px; font-size: 12.5px; font-weight: 500; font-family: var(--font-display);
   }
-  .float-badge .em { color: var(--magia); }
+  .float-badge .em { color: var(--magia-testo); }
   .float-badge.b1 { top: -14px; right: 8%; }
   .float-badge.b2 { bottom: 26px; left: -22px; }
   .float-badge .dot { width: 8px; height: 8px; border-radius: 50%; background: #23A55A; }
@@ -323,11 +389,11 @@ h3, .h3 { font-family: var(--font-display); font-weight: 600; font-size: 21px; l
   .demo-cut { position: absolute; inset: 14px; border-radius: 8px; background: linear-gradient(150deg, #2A1A66, #7C3AED); clip-path: polygon(0 0, 62% 0, 62% 100%, 0 100%); }
   .demo-formats { position: absolute; inset: 0; display: grid; place-items: center; gap: 8px; grid-auto-flow: column; }
   .fmt { border: 1.5px solid var(--magia); border-radius: 6px; background: var(--surface); box-shadow: var(--shadow-1); display: grid; place-items: end; padding: 5px; }
-  .fmt span { font-family: var(--font-mono); font-size: 8px; color: var(--magia); }
+  .fmt span { font-family: var(--font-mono); font-size: 8px; color: var(--magia-testo); }
   .fmt.a { width: 46px; height: 58px; } .fmt.b { width: 66px; height: 44px; } .fmt.c { width: 40px; height: 40px; }
   .free-card h3 { display: flex; align-items: center; gap: 9px; }
   .free-card p { margin: 0; color: var(--muted); font-size: 15px; }
-  .free-card .lnk { margin-top: auto; font-family: var(--font-display); font-weight: 500; font-size: 14px; color: var(--magia); display: inline-flex; align-items: center; gap: 6px; }
+  .free-card .lnk { margin-top: auto; font-family: var(--font-display); font-weight: 500; font-size: 14px; color: var(--magia-testo); display: inline-flex; align-items: center; gap: 6px; }
   .price-strike { color: var(--muted); text-decoration: line-through; font-size: 13px; }
 
   /* ── template gallery ─────────────────────────────────────────── */
@@ -361,7 +427,7 @@ h3, .h3 { font-family: var(--font-display); font-weight: 600; font-size: 21px; l
   .plan.pro .yr { color: #B7ACD9; }
   .plan ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 11px; position: relative; z-index: 1; }
   .plan li { display: flex; align-items: flex-start; gap: 10px; font-size: 14.5px; }
-  .plan li svg { width: 17px; height: 17px; flex: none; margin-top: 3px; color: var(--magia); }
+  .plan li svg { width: 17px; height: 17px; flex: none; margin-top: 3px; color: var(--magia-testo); }
   .plan.pro li svg { color: var(--scintilla); }
   .plan .pro-badge { position: absolute; top: 22px; right: 22px; z-index: 2; }
 
@@ -390,7 +456,7 @@ h3, .h3 { font-family: var(--font-display); font-weight: 600; font-size: 21px; l
   }
 
 /* ── innesti Claude (fusione) ── */
-.wordmark .i-viola { color: var(--magia); }
+.wordmark .i-viola { color: var(--magia-testo); }
 .tag-vs { display:inline-flex; gap:8px; flex-wrap:wrap; margin-top:auto; }
 .tag-vs span { font-family: var(--font-mono); font-size:11px; font-weight:600; padding:4px 10px; border-radius:999px; letter-spacing:.02em; }
 .tag-vs .no { color:#C81E5B; background:#FDE8F0; text-decoration:line-through; }
@@ -430,9 +496,9 @@ h3, .h3 { font-family: var(--font-display); font-weight: 600; font-size: 21px; l
 
 /* CTA "Guarda la demo" con pallino play */
 .btn-play { gap: 11px; border-color: #D9D5E4; color: #10183F; }
-.btn-play .play-ic { display: inline-grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; background: var(--surface-2); color: var(--magia); }
+.btn-play .play-ic { display: inline-grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; background: var(--surface-2); color: var(--magia-testo); }
 .btn-play .play-ic svg { width: 12px; height: 12px; margin-left: 1px; }
-.btn-play:hover { border-color: var(--magia); color: var(--magia); }
+.btn-play:hover { border-color: var(--magia); color: var(--magia-testo); }
 
 /* micro-rassicurazioni */
 .hero-note { color: #4F556C; font-size: 14.5px; }
@@ -463,7 +529,7 @@ h3, .h3 { font-family: var(--font-display); font-weight: 600; font-size: 21px; l
 .ed-rail { border-right: 1px solid var(--border); background: #fff; display: flex; flex-direction: column; gap: 1px; padding: 8px 5px; justify-content: space-between; }
 .ed-item { display: flex; flex-direction: column; align-items: center; gap: 3px; padding: 5px 2px; border-radius: 9px; color: #6B6580; font-family: var(--font-display); font-weight: 500; font-size: 9.5px; text-align: center; }
 .ed-item svg { width: 18px; height: 18px; }
-.ed-item.on { color: var(--magia); background: var(--magia-soft); }
+.ed-item.on { color: var(--magia-testo); background: var(--magia-soft); }
 
 .ed-stage { background: repeating-conic-gradient(#F4F1FA 0% 25%, #FBFAFE 0% 50%) 50%/20px 20px; display: grid; place-items: center; padding: 20px; }
 .ed-canvas {
@@ -525,7 +591,7 @@ h3, .h3 { font-family: var(--font-display); font-weight: 600; font-size: 21px; l
 .er-lbl { font-family: var(--font-display); font-weight: 600; font-size: 12px; color: var(--fg); margin-right: 2px; }
 .er-fmt { display: inline-grid; place-items: center; width: 34px; height: 34px; border-radius: 8px; color: var(--faint); border: 1px solid transparent; }
 .er-fmt svg { width: 20px; height: 20px; }
-.er-fmt.on { color: var(--magia); background: var(--magia-soft); border-color: color-mix(in oklab, var(--magia) 30%, transparent); }
+.er-fmt.on { color: var(--magia-testo); background: var(--magia-soft); border-color: color-mix(in oklab, var(--magia) 30%, transparent); }
 
 /* ── striscia vantaggi ───────────────────────────────────────────── */
 .benefits { padding-block: 6px 8px; }
@@ -536,7 +602,7 @@ h3, .h3 { font-family: var(--font-display); font-weight: 600; font-size: 21px; l
 }
 .benefit { display: flex; align-items: center; gap: 13px; padding: 4px 22px; }
 .benefit + .benefit { border-left: 1px solid var(--border); }
-.benefit-ic { display: inline-grid; place-items: center; width: 40px; height: 40px; flex: none; border-radius: 11px; background: var(--magia-soft); color: var(--magia); }
+.benefit-ic { display: inline-grid; place-items: center; width: 40px; height: 40px; flex: none; border-radius: 11px; background: var(--magia-soft); color: var(--magia-testo); }
 .benefit-ic svg { width: 22px; height: 22px; }
 .benefit h4 { font-family: var(--font-display); font-weight: 600; font-size: 15.5px; color: var(--fg); margin: 0 0 2px; }
 .benefit p { margin: 0; font-size: 13px; line-height: 1.35; color: var(--muted); }

@@ -1,5 +1,10 @@
 // ─────────────────────────────────────────────────────────────────────────────
-// INCARICO 97 — IL MARKETING RESTA CHIARO ANCHE DI NOTTE (voce 199, strada b).
+// INCARICO 97 — IL CONTRASTO NOTTURNO DEL MARKETING (voce 199).
+//
+// STORIA: nato come gate della «strada b» (il marketing resta chiaro di
+// notte) e riscritto il 13/9 dalla LETTERA 377 (voce 132-A): la notte del
+// marketing è VERA, il blocco `html.dark` del foglio è la palette notturna,
+// e questa prova ne verifica le coppie.
 //
 // La prova legge i DUE fogli (il marketing e globals) e risolve i valori
 // EFFETTIVI di notte: un token del marketing vale quello dichiarato nel
@@ -87,15 +92,20 @@ it("controlli positivi: bianco su nero 21,00 e #767676 su bianco 4,54", () => {
 });
 
 it("di notte ogni testo del marketing resta sopra 4,5 sulla sua superficie", () => {
+  // ⚠️ ROLI NOTTURNI (lettera 377): di notte --ink È una superficie (il
+  // footer, il plan.pro, il close-cta lo usano da fondo) e non c'è più testo
+  // che lo usi come colore — le coppie qui sotto sono i ruoli di lettura veri.
   const coppie: [string, string, string][] = [
     ["--fg", "--bg", "il testo del corpo"],
     ["--muted", "--bg", "il testo secondario"],
-    // ⚠️ --faint (#9A96AE su --bg) vale 2,7 ma È LO STESSO di giorno: è un
-    // difetto DI GIORNO pre-esistente (arresto 1 della lettera: nominato in
-    // ricevuta, non curato qui), non una regressione notturna.
-    ["--ink", "--carta", "l'inchiostro sulla carta"],
+    ["--faint", "--bg", "il grigio debole sul fondo"],
     ["--muted", "--surface", "il secondario sulla superficie"],
     ["--muted", "--surface-2", "il secondario sui pannelli tenui"],
+    ["--faint", "--surface", "il grigio debole sulla superficie"],
+    ["--magia-testo", "--bg", "il viola che si legge sul fondo"],
+    ["--magia-testo", "--surface", "il viola che si legge sulla superficie"],
+    ["--scintilla-testo", "--surface", "l'ambra leggibile sulla superficie"],
+    ["--verde-testo", "--surface", "il verde degli esiti sulla superficie"],
   ];
   for (const [inchiostro, fondo, chi] of coppie) {
     const c = contrasto(notte(inchiostro), notte(fondo));
@@ -106,20 +116,25 @@ it("di notte ogni testo del marketing resta sopra 4,5 sulla sua superficie", () 
   }
 });
 
-it("i token che il tema potrebbe sovrascrivere sono FISSI nel foglio (strada b)", () => {
+it("i token del marketing non cadono nel .dark di globals: la notte è dichiarata nel foglio", () => {
   const segreti = ["--muted", "--border", "--border-2", "--scintilla", "--fucsia", "--fg", "--bg", "--surface"];
   const mancano = segreti.filter((t) => notteFoglio[t] === undefined);
   assert.deepEqual(
     mancano,
     [],
-    `token senza valore fisso di notte nel foglio (cadono nel .dark di globals): ${mancano.join(", ")}`,
+    `token senza valore notturno nel foglio (cadono nel .dark di globals): ${mancano.join(", ")}`,
   );
-  // e i valori fissi SONO quelli di giorno: la prima impressione non cambia
-  for (const t of segreti) {
-    assert.equal(
+});
+
+it("la notte è VERA: i token di lettura cambiano valore dal giorno (lettera 377)", () => {
+  // Controprova della strada b rovesciata: se qualcuno ri-porta la palette
+  // notturna a quella diurna, qui arrossisce nominando il token.
+  const cheCambiano = ["--carta", "--surface", "--fg", "--muted", "--faint", "--border"];
+  for (const t of cheCambiano) {
+    assert.notEqual(
       risolvi(notteFoglio[t]),
       risolvi(radice[t]),
-      `${t} di notte vale un valore diverso da giorno`,
+      `${t} di notte vale ancora il valore del giorno: la notte non è vera`,
     );
   }
 });

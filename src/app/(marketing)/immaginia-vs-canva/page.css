@@ -95,7 +95,7 @@
 .vs-prova strong {
   font-family: var(--font-display);
   font-size: 15px;
-  color: var(--ink);
+  color: var(--fg);
 }
 .vs-prova p {
   margin: 0;
@@ -196,10 +196,10 @@
   white-space: nowrap;
 }
 .vs-tabella thead .vs-col-noi {
-  color: var(--magia);
+  color: var(--magia-testo);
 }
 .vs-tabella thead .vs-col-esito {
-  color: #067647;
+  color: var(--verde-testo);
 }
 .vs-gruppo th {
   padding: 15px 18px 8px;
@@ -209,7 +209,7 @@
   font-weight: 600;
   letter-spacing: 0.12em;
   text-transform: uppercase;
-  color: var(--magia);
+  color: var(--magia-testo);
 }
 .vs-tabella tbody tr + tr th[scope="row"],
 .vs-tabella tbody tr + tr td {
@@ -220,7 +220,7 @@
   font-family: var(--font-display);
   font-size: 15px;
   font-weight: 500;
-  color: var(--ink);
+  color: var(--fg);
   vertical-align: top;
 }
 .vs-tabella td {
@@ -232,11 +232,11 @@
 /* La colonna nostra è la protagonista: fondo tenue per tutta l'altezza. */
 .vs-noi {
   background: var(--magia-softer);
-  color: var(--ink);
+  color: var(--fg);
   font-weight: 500;
 }
 .vs-noi--noi {
-  color: #067647;
+  color: var(--verde-testo);
   font-weight: 600;
 }
 .vs-loro {
@@ -249,14 +249,14 @@
   white-space: nowrap;
 }
 .vs-esito--noi {
-  color: #067647;
+  color: var(--verde-testo);
   font-weight: 600;
 }
 .vs-esito--pari {
   color: var(--faint);
 }
 .vs-esito--loro {
-  color: #a25e00;
+  color: var(--scintilla-testo);
 }
 /* Il segno dice l'esito anche a chi non distingue i colori (WCAG 1.4.1). */
 .vs-segno {
@@ -324,7 +324,7 @@
   display: block;
   font-family: var(--font-display);
   font-size: 16.5px;
-  color: var(--ink);
+  color: var(--fg);
   margin-bottom: 5px;
 }
 .vs-onesta-riga p {
@@ -337,7 +337,7 @@
   margin-top: 22px;
   font-size: 16px;
   line-height: 1.7;
-  color: var(--ink);
+  color: var(--fg);
   max-width: 68ch;
 }
 
@@ -377,7 +377,7 @@
   font-size: 38px;
   line-height: 1;
   letter-spacing: -0.03em;
-  color: var(--ink);
+  color: var(--fg);
 }
 .vs-piano-prezzo span {
   font-size: 15px;
@@ -437,7 +437,7 @@
   font-family: var(--font-display);
   font-size: 16.5px;
   font-weight: 500;
-  color: var(--ink);
+  color: var(--fg);
 }
 .vs-faq-voce summary::-webkit-details-marker {
   display: none;
