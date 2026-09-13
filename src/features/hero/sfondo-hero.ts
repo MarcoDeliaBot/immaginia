@@ -58,3 +58,15 @@ export const trovaSfondo = (
   }
   return null;
 };
+
+// ── VOCE 12, incarico 280 — L'IMMAGINE DELL'HERO, PRONTA PER I LIVELLI. ──
+// `sostituisciSfondo` posa l'immagine dell'hero UN PASSO sopra il clip
+// (indice 1): è la prima `image` dal fondo dello stack. Il pannello Livelli
+// Magici la sa scomporre (SAM 2 + FLUX Fill con un solo Annulla): manca solo
+// trovarla e selezionarla — questo è il raccordo.
+export const immagineHero = (
+  oggetti: readonly { type?: string }[],
+): { indice: number } | null => {
+  const indice = oggetti.findIndex((o) => o.type === "image");
+  return indice === -1 ? null : { indice };
+};
