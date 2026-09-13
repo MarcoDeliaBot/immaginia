@@ -1,6 +1,6 @@
 # CONTINUA.md — Stato del progetto Immaginia (per riprendere il lavoro)
 
-> Aggiornato: **13 settembre 2026** · ultima release numerata: roadmap
+> Aggiornato: **14 settembre 2026** · ultima release numerata: roadmap
 > 2026.08.03-103. Questo file È la memoria del progetto.
 > ⚠️ **La versione è ferma al 3 agosto e la data no, ed è giusto così**: dal 3/8
 > le consegne escono **senza numero di release**, quindi il numero non misura
@@ -32,6 +32,21 @@
 > pretende, e `e2e/smoke-i18n-estratti.mjs` apre in browser ogni superficie
 > estratta per verificare che non compaia una chiave grezza al posto del testo.
 
+
+## 14 settembre 2026 — La decisione di Marco sul pannello Elementi: il DEFAULT torna la vista Canva
+
+Visto il pannello **pubblicato**, Marco decide il 14/9: «non è lontanamente
+vicino a come si presentava una settimana fa» — e il default torna **alla vista
+con le categorie (Canva)**, com'era prima della 375. La **lista semplice non si
+toca**: resta come scelta da **Impostazioni → «Elementi»** (Lista semplice |
+Vista Canva), con persistenza e copia sull'account come erano. Non è una
+smentita della filosofia d'uso: è Marco che la applica — la scelta del volto
+del pannello più usato è sua, e si vede dal vivo, non dalla lettera. Cambia UNA
+costante (`VISTA_ELEMENTI_DEFAULT` in `use-elementi-vista.ts`, `9e1cfa19`) e i
+test si allineano (elementi-vista-375: prima apertura → **canva**, ripiego da
+valore invalido → **canva**, la scelta «lista» resta provata). Spinto con
+`push-main-sicuro` (spot verdi prima del push); suite/typecheck completi non
+rigirati: il diff è una costante e il banco della vista è verde.
 
 ## 12 settembre 2026 — La 269: il tetto del giorno AI si governa dal pannello
 
