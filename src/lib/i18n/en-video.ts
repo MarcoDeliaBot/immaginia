@@ -209,5 +209,15 @@ export const enVideo = {
   "video.voce.quota": "You've used up this month's AI quota.",
   "video.voce.audioGrande": "The generated voice exceeds the maximum size.",
   "video.voce.fallita": "Voice generation failed — try again.",
-  "video.voce.voice": "Voice"
+  "video.voce.voice": "Voice",
+  "video.reel.titolo": "Automatic reel",
+  "video.reel.descr": "From text or a few photos: the generator sets the rhythm, then you change everything.",
+  "video.reel.testo": "Text",
+  "video.reel.foto": "Photos",
+  "video.reel.genera": "Generate the storyboard",
+  "video.reel.crea": "Build the timeline",
+  "video.reel.durata": "Length",
+  "video.reel.vuoto": "You need text or at least one photo",
+  "video.reel.scena": "Scene",
+  "video.reel.chiudi": "Close",
 };

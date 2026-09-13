@@ -56,6 +56,21 @@ ora verdi su entrambi i box. **Segnale 44 aperto**: `test:e2e-orphans` è rosso
 su main da prima di stasera — 14 file in `e2e/` senza suite (fra cui le smoke
 220/237/243). Da schedulare: assegnarli o cancellarli.
 
+## 13 settembre 2026 — I quattro rami vecchi recuperati: 339, 341, 342, 229
+
+Con il «prosegui tu» di Marco, ZCode ha verificato e fuso i quattro rami
+spinti giorni fa e rimasti in coda: **339** (voce 4, il reel automatico: le
+regole del ritmo + il percorso e2e), **341** (voce 307, il «?» visibile),
+**342** (voce 308, Impostazioni sotto App nel rail) e **229** (voce 294, la
+pagina dell'onestà, approvata da Marco). Cure alla fusione: l'unione dei
+dizionari per la 339 (le chiavi del reel), il middleware per la 229 (l'onestà
+segue la roadmap: rewrite + cookie, fuori dalle localizzate — voce singola in
+sitemap a 0,5). **Le nove chiavi del reel identiche all'inglese sono le
+parole vere di quelle lingue** (Text/Scene/Photos): iscritte in
+`i18n-identita-legittime.json` come prevede il cancello. Coerenza
+**1047/1047**, suite verde, typecheck 0, i18n 0 difetti. I quattro rami ora
+sono cancellabili da origin (lavoro fuso).
+
 ## 13 settembre 2026 — Il giro G2 al completo: 14 fusioni, due migrazioni in produzione, il registro dei criteri nasce
 
 Fuse le **quattordici consegne di Gemello 2** (273, 287, 288, 289, 290, 291,

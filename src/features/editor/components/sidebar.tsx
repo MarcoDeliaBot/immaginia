@@ -20,7 +20,6 @@ import {
 } from "@/features/editor/plugins/editor-plugin-manifest";
 
 import { useI18n } from "@/lib/i18n";
-import { Hint } from "@/components/hint";
 
 interface SidebarProps {
   activeTool: ActiveTool;
@@ -62,18 +61,18 @@ export const Sidebar = ({
             />
           );
         })}
-      </ul>
-      <Hint label={t("help.title")} side="right" sideOffset={10}>
-        <button
-          type="button"
-          data-testid="sidebar-aiuto"
-          aria-label={t("help.title")}
+        {/* ── VOCE 307 (incarico 341): il «?» si veste come le sorelle.
+            Era un bottone a sé (bordo, rounded-xl, niente etichetta): ora è
+            UN SidebarItem — stessa icona lucide, stesso corpo, stessa voce.
+            Il clic apre e chiude il menu Aiuto esattamente come prima. ── */}
+        <SidebarItem
+          testId="sidebar-aiuto"
+          icon={CircleHelp}
+          label={t("help.title")}
+          isActive={menuAiutoAperto}
           onClick={() => setMenuAiutoAperto((v) => !v)}
-          className="mx-auto grid size-10 shrink-0 place-items-center rounded-xl border bg-card text-foreground hover:bg-muted"
-        >
-          <CircleHelp className="size-5" />
-        </button>
-      </Hint>
+        />
+      </ul>
       {menuAiutoAperto &&
         createPortal(
           <>
