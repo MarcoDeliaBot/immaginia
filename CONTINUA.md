@@ -111,6 +111,24 @@ l'intenzione ma non cresce; i 5 ex-orfani cablati in smoke — la loro prima
 corsa in staging potrebbe aprire cure. Suite **6424/0**, typecheck 0, lint 0,
 i18n 0 difetti, coerenza **1047/1047**.
 
+## 13 settembre 2026 — La 375: Elementi torna semplice di default, la Canva si sceglie
+
+Fusa la **375** (filosofia d'uso applicata al prodotto, `4f59739c`): il
+pannello **Elementi** apre in **vista LISTA semplice** (ricerca + lista unica
+scorribile nelle 14 sezioni dell'ordine del dato — niente card/recenti/
+consigliati/«Vedi tutto») e la **vista Canva resta intera** come opzione,
+scelta da **Impostazioni → «Elementi»** (Lista semplice | Vista Canva) —
+cambio al volo senza ricarica, scelta salvata in `imm-elementi-vista` e
+copiata sull'account (chiave nuova `elementi-vista`, elenco chiuso validato
+lista|canva). Prove verificate: elementi-vista-375 **5/5**, browser **15/15**
+(prima apertura → lista; cambio al volo; ricarica → resta; ricerca in
+entrambe le viste), suite **6429/0**, typecheck 0, i18n 0 difetti (1 identità
+legittima iscritta: catalano «Elements»), coerenza **1047/1047**. Cura alla
+fusione: la nuova e2e cablata in `test:e2e:smoke`. Dichiarato: le 12k icone
+della libreria si raggiungono dalla ricerca (in lista c'è la serie curata
+~130); le 10 smoke nate col default Canva dichiarano ora l'opt-in esplicito
+(init-script) e girano allo staging col banco.
+
 ## 13 settembre 2026 — La 374: il PDF di stampa esce come promesso (Fase 3, cm/DPI COMPLETO)
 
 Fusa la **374** (voce 288/184, `aaeb6a6f`): **il PDF di stampa esce alla
