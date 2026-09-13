@@ -56,6 +56,42 @@ ora verdi su entrambi i box. **Segnale 44 aperto**: `test:e2e-orphans` è rosso
 su main da prima di stasera — 14 file in `e2e/` senza suite (fra cui le smoke
 220/237/243). Da schedulare: assegnarli o cancellarli.
 
+## 13 settembre 2029 — (riga finta: il blocco vero è sotto, data 13 settembre 2026)
+
+## 13 settembre 2026 — Il giro G2 al completo: 14 fusioni, due migrazioni in produzione, il registro dei criteri nasce
+
+Fuse le **quattordici consegne di Gemello 2** (273, 287, 288, 289, 290, 291,
+292, 293, 294, 295, 296, 297, 298, 299): il SAM 2 col punto (273) col
+contratto per la vista; **la corsa dei premi 289 si è chiusa da sola** — il
+Passo 0 ha scoperto che il motore della cura (prenotazione all'apertura della
+cassa, idempotenza, scadenza) esiste già su main dal 3/9: il difetto era il
+BANCO, che provava la forma vecchia (due casse → [3,3] a 25 ms di latenza); ora
+il banco prova la cura vera (due casse → [3,0]) e il controllo positivo resta
+rosso di proposito; la 289/262 risolta alla radice con l'idioma file URL (e
+smascherato un bug di produzione vero: la galleria planner rispondeva 404 per
+un mount Hono in ordine sbagliato — corretto); /prezzi localizzato (128
+stringhe vere contro le 192 stimate); il sorvegliante + la colonna licenza
+(0016); il Segnala provato sul vivo (13/13 con il freno dimostrato); i 22
+orfani e2e eseguiti uno per uno e assegnati (16 verdi in suite, 6 rossi in
+`test:e2e:da-riparare` — nessuno cancellato); i criteri 312/313/321/327/190;
+il rehost delle immagini importate (con il cancello storage che ha corretto la
+mano: niente put() diretta); gli snapshot 0008-0011 guariti (`db:generate`
+funziona di nuovo a CLI nuda); il difetto NUOVO aperto dal collaudo
+(`docs/DIFETTO-295-next-start-editor.md`: su Windows in runtime production
+l'init client dell'editor non arriva a fondo — su Linux mai visto).
+
+**Coerenza a 1047/1047**: il registro cresce — i criteri delle voci 365 e 190
+entrano nel contatore (il TABELLONE canonico a 108 criteri, rigenerato con lo
+script riparato per Windows). Suite completa **6373 prove / 0 fallite**,
+typecheck 0. **Rito**: 0015 (opzioni jsonb) e 0016 (licenza) applicate in
+produzione — secco → entrambe pendenti; applica → 2 istruzioni, 4 scritture,
+confirmed; controllo pulito. Conti migratore: **17 pendenti / 188 istruzioni /
+17 ricevute / 504 colonne**, snapshot storici guariti, catena sana da 0007 a
+0016. Cure alla fusione: la 291 rinumerata (idx 16, snapshot VERO incatenato
+alla 0015 — terzo caso dopo 258 e 267), segmenta.ts unito (273+288),
+templates.ts unito (291+298), il checker unito dai tre rami (294+296+297) con
+la coda duplicata rimossa.
+
 ## 12 settembre 2026 — ZERO ROSSI. La 359 spegne l'ultimo criterio del rito
 
 Fusa la **lettera 359** (voce 183 tranche 2, `gemello2/359-pagine-strumento-sitemap`,
