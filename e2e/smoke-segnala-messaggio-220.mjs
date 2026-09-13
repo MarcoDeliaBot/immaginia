@@ -61,9 +61,9 @@ console.log("— 220 (1440, giorno): il clic su «Segnala» manda l'id del messa
   await page.screenshot({ path: "e2e/schermate-220/1440-giorno-dialogo.png" });
 
   await page.selectOption("select", "harassment");
-  await page.click('button[type="submit"]');
-  await page.waitForSelector(".sonner-toast", { timeout: 10000 });
-  const toast = (await page.textContent(".sonner-toast"))?.trim() ?? "";
+  await page.click('form[role="dialog"] button:not([type="button"])');
+  await page.waitForSelector("[data-sonner-toast]", { timeout: 10000 });
+  const toast = (await page.textContent("[data-sonner-toast]"))?.trim() ?? "";
   check(segnalazioni.length === 1, "una sola POST di segnalazione");
   check(/\/messages\/m1\/segnala$/.test(segnalazioni[0]?.url ?? ""), "POST su /messages/m1/segnala (l'id del messaggio)");
   check(segnalazioni[0]?.body?.reason === "harassment", "il motivo arriva nel corpo");
