@@ -61,11 +61,12 @@ test("kit senza contrasto: il titolo va in ripiego sul più contrastato", () => 
   );
   assert.equal(vesti[0].origine, "brand");
   assert.equal(vesti[0].sfondo, "#777777");
-  // né #7a7a7a né i due ripieghi fissi arrivano a 4,5 su un grigio medio
-  // (bianco fa 4,47: misurato); la cura garantisce il MEGLIO dei due
+  // VOCE 148, tranche 3 (279): il NERO è il terzo ripiego — su un grigio
+  // medio supera AA (4,69 ≥ 4,5), dove il bianco fermava a 4,47
   const candidati: Array<[string, number]> = [
     ["#111827", contrastRatio([17, 24, 39], [119, 119, 119])],
     ["#ffffff", contrastRatio([255, 255, 255], [119, 119, 119])],
+    ["#000000", contrastRatio([0, 0, 0], [119, 119, 119])],
   ];
   const migliore = candidati.reduce((a, b) => (b[1] > a[1] ? b : a));
   assert.equal(vesti[0].titolo, migliore[0]);
@@ -79,6 +80,8 @@ test("kit senza contrasto: il titolo va in ripiego sul più contrastato", () => 
   );
   console.log(`    └ kit grigio medio: titolo ${vesti[0].titolo}, contrasto ${rapporto.toFixed(2)}`);
   assert.equal(rapporto, migliore[1]);
+  // la promessa AA ora tiene davvero anche sui grigi medi (279)
+  assert.ok(rapporto >= 4.5, `contratto AA: ${rapporto} sotto 4,5`);
 });
 
 test("ogni veste delle palette di casa tiene il contrasto AA titolo/sfondo", () => {
