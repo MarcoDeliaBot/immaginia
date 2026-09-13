@@ -437,6 +437,9 @@ check(
     // si cerca piu' una stringa in un file: si verifica la CATENA. Le tre slug
     // stanno nell'ELENCO, e la sitemap CONSUMA l'elenco generando una voce per
     // locale. Un commento non basta piu', e togliere una slug fa rosso.
+    // (Aggiornato con la lettera 296: lo stesso gesto e' stato applicato al
+    // controllo cieco di "/beta" in fondo al file — il commento bugiardo di
+    // sitemap.ts non basta piu' neanche lì.)
     ["collage", "diagrammi", "sottotitoli"].every((slug) =>
       read("src/lib/percorso-lingua.ts")
         .match(/export const PAGINE_LOCALIZZATE = \[([\s\S]*?)\] as const;/)?.[1]
@@ -4382,13 +4385,28 @@ check(
 );
 // IL CRITERIO DEI BETA TESTER E' SCRITTO: senza, «feedback vero» e' una
 // promessa che qualcuno si sentira' tradire.
+// ⚠️ RISCRITTO SULLA CATENA (lettera 296, residuo 359 — lo stesso malessere
+// curato per le tre pagine-strumento sopra). Fino a oggi il terzoConditions
+// cercava la stringa "/beta" DENTRO `src/app/sitemap.ts`: dal 12/9 (266) la
+// voce sta nel gruppo PAGINE_LOCALIZZATE e in sitemap di "/beta" resta solo
+// il COMMENTO che lo racconta — il controllo era verde grazie a un commento,
+// e sarebbe restato verde anche togliendo /beta dalla sitemap. Ora si verifica
+// la CATENA, con lo stesso gesto delle pagine-strumento: la slug sta
+// nell'ELENCO di percorso-lingua.ts e la sitemap CONSUMA l'elenco. Un
+// commento non basta piu': togliere /beta dall'elenco fa rosso anche con
+// dieci commenti che la nominano.
 const beta = read("src/app/(marketing)/beta/page.tsx");
+const elencoPagine = read("src/lib/percorso-lingua.ts").match(
+  /export const PAGINE_LOCALIZZATE = \[([\s\S]*?)\] as const;/,
+)?.[1];
 check(
   // Dalla 266 (12/9) i testi di /beta vivono in landing-contenuti.ts (localizzati).
   read("src/features/marketing/landing-contenuti.ts").includes("Cosa vuol dire «accettata»") &&
     read("src/features/marketing/landing-contenuti.ts").includes("Non conta") &&
-    read("src/app/sitemap.ts").includes("/beta"),
-  "la pagina beta dice cosa vale e cosa no, ed e' nella sitemap",
+    !!elencoPagine?.includes('"beta"') &&
+    read("src/app/sitemap.ts").includes("PAGINE_LOCALIZZATE") &&
+    read("src/app/sitemap.ts").includes("${SITE}/${locale}/${slug}"),
+  "la pagina beta dice cosa vale e cosa no, e la sitemap la serving via gruppo localizzato",
 );
 // E `/prova` NON sta in sitemap: chiedere di indicizzare cio' che si e'
 // marcato `noindex` sono due istruzioni contrarie sulla stessa pagina.
