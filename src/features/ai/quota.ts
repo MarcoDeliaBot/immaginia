@@ -51,6 +51,7 @@ export const OPERAZIONI_CARE = [
   "vettoriale", // 60: Recraft v3 vector_illustration, 0,08 $/immagine — crediti fal.ai veri
   "schizzo", // 295: sketch-to-image, modello NON ANCora scelto (Parte A: chiamata stubbata)
   "livelli", // 340: livelli magici generativi — SAM 2 + FLUX Fill Pro, crediti fal.ai veri
+  "traduzione-immagine", // 286: il ponte delle traduzioni via OpenRouter — stesso freno delle rotte AI
 ] as const;
 export type OperazioneAi = (typeof OPERAZIONI_CARE)[number];
 

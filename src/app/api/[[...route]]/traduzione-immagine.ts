@@ -1,12 +1,15 @@
 import { z } from "zod";
 import { HTTPException } from "hono/http-exception";
-import { Hono } from "hono";
+import { Hono, type MiddlewareHandler } from "hono";
 import { verifyAuth } from "@hono/auth-js";
 import { zValidator } from "@hono/zod-validator";
 
 import { enforceAiRateLimit } from "./ai";
 import { openrouterChat } from "@/lib/server/openrouter";
 import { tettoGlobaleRaggiunto } from "@/lib/server/tetto-ai";
+import { bloccoQuota } from "@/lib/server/blocco-quota";
+import type { LetturaQuota } from "@/lib/server/blocco-quota";
+import type { OperazioneAi } from "@/features/ai/quota";
 
 // ─────────────────────────────────────────────────────────────────────────────
 // VOCE 156 — LA ROTTA DEL PONTE: molte scritte → una sola chiamata di traduzione.
@@ -48,14 +51,42 @@ const estraiJson = (testo: string): unknown | null => {
   }
 };
 
+export interface TraduzioneImmagineRouteDependencies {
+  /** VOCE 156, 286: il freno condiviso delle rotte AI (259), iniettabile per
+   *  le prove: Free esaurita → 429 senza chiamare il modello, Ultra passa. */
+  blocco?: typeof bloccoQuota;
+  /** Il lettore della quota, iniettabile con la stessa forma del blocco. */
+  lettura?: (userId: string) => Promise<LetturaQuota>;
+  /** Il gateway di traduzione, iniettabile: le prove contano le chiamate. */
+  gateway?: (testo: string, sistema: string) => Promise<string | null>;
+  /** Il freno di raffica, iniettabile (il vero legge IP e finestre reali). */
+  raffica?: typeof enforceAiRateLimit;
+  /** L'autenticazione, iniettabile: le prove impostano l'utente a mano. */
+  autenticazione?: MiddlewareHandler;
+}
+
+export const createTraduzioneImmagineRoute = (
+  dipendenze: TraduzioneImmagineRouteDependencies = {},
+) => {
+const blocco = dipendenze.blocco ?? bloccoQuota;
+const gatewayEsterno = dipendenze.gateway ?? null;
+const raffica = dipendenze.raffica ?? enforceAiRateLimit;
+const autenticazione = dipendenze.autenticazione ?? verifyAuth();
 const app = new Hono()
-  .use("*", verifyAuth())
+  .use("*", autenticazione)
   .post(
     "/",
     zValidator("json", corpoSchema),
     async (c) => {
-      const blocked = await enforceAiRateLimit(c, "traduzione-immagine", 20);
+      const blocked = await raffica(c, "traduzione-immagine", 20);
       if (blocked) return blocked;
+      // VOCE 156 (286): il FRENO CONDIVISO delle rotte AI (bloccoQuota, 259):
+      // interruttore → mese → giorno. Con la lettura iniettata, le prove
+      // vedono Free esaurita → 429 senza chiamare il modello, Ultra passa.
+      const fuoriQuota = await blocco(c, "traduzione-immagine" as OperazioneAi, {
+        ...(dipendenze.lettura ? { lettura: dipendenze.lettura } : {}),
+      });
+      if (fuoriQuota) return fuoriQuota;
       // 166/162: le stesse regole della /translate — il tetto globale conta qui pure.
       const utenteId = c.get("authUser")?.token?.id;
       const tettoGlobale =
@@ -83,7 +114,9 @@ const app = new Hono()
         'Rispondi SOLO con JSON, nessun testo fuori dal JSON: {"traduzioni":[{"n":1,"testo":"…"},{"n":2,"testo":"…"}]} dove n è il numero della riga.',
       ].join(" ");
 
-      const risposta = await openrouterChat(quaderno, sistema);
+      const risposta = gatewayEsterno
+        ? await gatewayEsterno(quaderno, sistema)
+        : await openrouterChat(quaderno, sistema);
       if (!risposta) return c.json({ traduzioni: {}, servizioAssente: true });
 
       const parsed = estraiJson(risposta) as
@@ -102,4 +135,8 @@ const app = new Hono()
     },
   );
 
-export default app;
+  return app;
+};
+
+const routeTraduzione = createTraduzioneImmagineRoute();
+export default routeTraduzione;
