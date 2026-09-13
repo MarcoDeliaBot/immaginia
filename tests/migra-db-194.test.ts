@@ -109,7 +109,7 @@ test('194: database vuoto, applicazione atomica, idempotenza e deriva reale', as
       const before = await fotografia(f.query);
       const r = await f.run();
       assert.equal(r.code, 3, JSON.stringify(r));
-      assert.equal(r.pending.length, 16);
+      assert.equal(r.pending.length, 17);
       assert.equal(r.instructions, 0);
       assert.deepEqual(await fotografia(f.query), before);
       assert.deepEqual(await leggiRegistro(f.query), []);
@@ -120,9 +120,9 @@ test('194: database vuoto, applicazione atomica, idempotenza e deriva reale', as
       const r = await f.run({ mode: 'applica', confirmation: 'prova194' });
       assert.equal(r.code, 0, JSON.stringify(r));
       assert.equal(r.pending.length, 0);
-      assert.equal(r.instructions, 187);
-      assert.equal((await leggiRegistro(f.query)).length, 16);
-      assert.equal((await fotografia(f.query)).columns.length, 503);
+      assert.equal(r.instructions, 188);
+      assert.equal((await leggiRegistro(f.query)).length, 17);
+      assert.equal((await fotografia(f.query)).columns.length, 504);
     });
     await t.test('seconda applicazione: zero istruzioni e zero nuovi batch', async () => {
       const before = await fotografia(f.query), batches = f.stats().batches;
