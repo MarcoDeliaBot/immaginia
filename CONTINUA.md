@@ -94,6 +94,22 @@ typecheck 0, i18n 0 difetti, coerenza 1047/1047. D1-D5 confermate da ZCode.
 Resta fuori (come da lettera): i 5 toggle avanzati non esistono nel motore; la
 Fase 3 cm/DPI (l'export fisico) si scrive ora che il 275 è fuso.
 
+## 13 settembre 2026 — La 374: il PDF di stampa esce come promesso (Fase 3, cm/DPI COMPLETO)
+
+Fusa la **374** (voce 288/184, `aaeb6a6f`): **il PDF di stampa esce alla
+qualità del documento** — `resaPdfDi` pura in `misura-fisica.ts`: un A4 a
+300 DPI esce **2480×3508 dentro un PDF 210×297 mm** (misurato con
+pdfinfo/pdfimages su PDF vero: 10/10); i documenti px restano al percorso di
+sempre (×3, non-regressione misurata); il `comprimi` JPEG 0,85 della 275 vale
+per la resa nuova; il pannello dice «Foglio: 21,0 × 29,7 cm a 300 DPI» (solo
+per i documenti carta: i px non hanno misura fisica). **Il cm/DPI è COMPLETO
+in tre fasi**: 372 (il documento sa chi è, in produzione con la 0017) + 373
+(Ridimensiona — da fondere) + 374 (l'uscita vera, fusa). Suite **6417/0**,
+typecheck 0, lint 0, i18n 0 difetti, coerenza 1047/1047. Dichiarato
+dall'esecutore: per i documenti carta il moltiplicatore del pannello non ha
+più effetto sulla densità (la tela nasce già piena) — resta qualità di
+compressione, come da lettera.
+
 ## 13 settembre 2026 — La 372 in produzione: i centimetri veri entrano nell'editor
 
 Fusa la **372** (cm/DPI Fase 1, «come Canva»): migrazione **0017**
