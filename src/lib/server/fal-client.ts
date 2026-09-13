@@ -2,6 +2,12 @@ const FAL_API_BASE = "https://fal.run";
 
 export const FAL_OUTPAINT_MODEL = "fal-ai/flux-pro/v1/fill";
 export const FAL_SEGMENT_MODEL = "fal-ai/sam2/auto-segment";
+// ── 273: SAM 2 COL PUNTO — il modello taglia l'oggetto CLICCATO, non tutto. ──
+// Prezzo misurato il 13/9/2026 sulla pagina fal
+// (fal.ai/models/fal-ai/sam2/image): «Your request will cost $0 per compute
+// second» — zero per compute second; se un giorno la pagina smette di dirlo,
+// il numero va rimisurato prima di fare conti.
+export const FAL_SEGMENT_POINT_MODEL = "fal-ai/sam2/image";
 
 export interface FalImage {
   url: string;
@@ -37,6 +43,33 @@ export interface FalSegmentInput {
 export interface FalSegmentResult {
   combined_mask: FalImage;
   individual_masks: FalImage[];
+}
+
+// ── 273: l'ingresso del modello COL PUNTO (schema fal-ai/sam2/image, letto
+// da /llms.txt il 13/9/2026): `prompts` con coordinate e label (1 = oggetto,
+// 0 = sfondo), `box_prompts` rettangolari. L'uscita è UNA maschera.
+export interface FalPuntoPrompt {
+  x: number;
+  y: number;
+  label: 0 | 1;
+}
+
+export interface FalBoxPrompt {
+  x_min: number;
+  y_min: number;
+  x_max: number;
+  y_max: number;
+}
+
+export interface FalSegmentPointInput {
+  image_url: string;
+  prompts?: FalPuntoPrompt[];
+  box_prompts?: FalBoxPrompt[];
+  output_format?: "png";
+}
+
+export interface FalSegmentPointResult {
+  image: FalImage;
 }
 
 export class FalApiError extends Error {
@@ -129,6 +162,13 @@ export const segmentaConFal = async (
   input: FalSegmentInput,
   options?: FalCallOptions,
 ): Promise<FalSegmentResult> => callFal(FAL_SEGMENT_MODEL, input, options);
+
+// ── 273: la chiamata COL PUNTO. Prezzo: 0 $ per compute second (misurato
+// il 13/9/2026 su fal.ai/models/fal-ai/sam2/image — scritto in testa al file).
+export const segmentaConPunto = async (
+  input: FalSegmentPointInput,
+  options?: FalCallOptions,
+): Promise<FalSegmentPointResult> => callFal(FAL_SEGMENT_POINT_MODEL, input, options);
 
 export const FAL_VETTORIALE_MODEL = "fal-ai/recraft/v3/text-to-image";
 
