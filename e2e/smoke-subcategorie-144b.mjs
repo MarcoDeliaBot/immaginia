@@ -40,6 +40,14 @@ const TUTTI_I_GANCI = Object.values(MAPPA).flat();
 const browser = await chromium.launch(launchOptions);
 const ctx = await browser.newContext({ viewport: { width: 1500, height: 1000 } });
 const pg = await ctx.newPage();
+
+// 375: questa prova nasce quando la vista Canva era il DEFAULT. Ora il
+// default è la lista semplice (decisione di Marco 13/9) e la Canva si
+// sceglie: qui la prova DICHIARA di essere chi l'ha scelta, e continua a
+// provare esattamente ciò che provava.
+pg.addInitScript(() => {
+  try { window.localStorage.setItem("imm-elementi-vista", "canva"); } catch {}
+});
 const errori = [];
 pg.on("pageerror", (e) => errori.push(String(e).slice(0, 140)));
 await pg.addInitScript(() => {

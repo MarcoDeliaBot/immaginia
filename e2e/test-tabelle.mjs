@@ -29,6 +29,14 @@ const browser = await chromium.launch({
 });
 const context = await browser.newContext({ viewport: { width: 1400, height: 900 } });
 const page = await context.newPage();
+
+// 375: questa prova nasce quando la vista Canva era il DEFAULT. Ora il
+// default è la lista semplice (decisione di Marco 13/9) e la Canva si
+// sceglie: qui la prova DICHIARA di essere chi l'ha scelta, e continua a
+// provare esattamente ciò che provava.
+page.addInitScript(() => {
+  try { window.localStorage.setItem("imm-elementi-vista", "canva"); } catch {}
+});
 page.on("pageerror", (error) => console.error("  browser error:", error.message));
 await page.route("**/api/auth/session**", (route) =>
   route.fulfill({
