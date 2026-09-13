@@ -64,7 +64,7 @@ export interface Exporters {
      * con bleed attivo; il margine lo misura il rettangolo di bleed in tela.
      * VOCE 290 (incarico 105): `pagine` = indici 1-based; assente o vuoto =
      * tutte; gli indici fuori intervallo si ignorano. */
-    opzioni?: { segniTaglio?: boolean; pagine?: number[]; comprimi?: boolean; separati?: boolean },
+    opzioni?: { segniTaglio?: boolean; pagine?: number[]; comprimi?: boolean; separati?: boolean; documento?: { unita: string; dpi: number } },
   ) => Promise<void>;
   savePsd: (filename?: string) => Promise<void>;
   saveGif: (filename?: string) => Promise<void>;
@@ -336,6 +336,9 @@ export const createExporters = (ctx: ExporterCtx): Exporters => {
       comprimi?: boolean;
       /** VOCE 297 (242): un PDF per pagina, in uno ZIP unico. */
       separati?: boolean;
+      /** 288/184 FASE 3 (374): chi è il documento — ai PDF carta dà unità e
+       *  densità perché la resa esca alla qualità del documento. */
+      documento?: { unita: string; dpi: number };
     },
   ) => {
     const multiplier = variant === "stampa" ? 3 : 1;
@@ -385,6 +388,7 @@ export const createExporters = (ctx: ExporterCtx): Exporters => {
           segniTaglio: conSegni,
           bleedPx: conSegni ? bleedPx : 0,
           comprimi: opzioni?.comprimi === true,
+          documento: opzioni?.documento,
         });
         zip.file(`${base}-${i + 1}.pdf`, pdfUno.output("arraybuffer"));
       }
@@ -409,6 +413,7 @@ export const createExporters = (ctx: ExporterCtx): Exporters => {
       segniTaglio: conSegni,
       bleedPx: conSegni ? bleedPx : 0,
       comprimi: opzioni?.comprimi === true,
+      documento: opzioni?.documento,
     });
 
     const base = sanitizeFilename(filename);
