@@ -3296,4 +3296,5 @@ export const uk: Record<TranslationKey, string> = {
   "np.unita.cm": "сантиметри",
   "np.unita.in": "дюйми",
   "np.unita.label": "Одиниці",
+  "scarica.fisico": "Аркуш: {{larghezza}} × {{altezza}} {{unita}} за {{dpi}} DPI",
 };

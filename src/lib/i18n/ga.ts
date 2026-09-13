@@ -3296,4 +3296,5 @@ export const ga: Record<TranslationKey, string> = {
   "np.unita.cm": "ceintiméadair",
   "np.unita.in": "orlach",
   "np.unita.label": "Aonaid",
+  "scarica.fisico": "Bileog: {{larghezza}} × {{altezza}} {{unita}} ag {{dpi}} DPI",
 };

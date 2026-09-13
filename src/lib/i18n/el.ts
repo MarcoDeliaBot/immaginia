@@ -3296,4 +3296,5 @@ export const el: Record<TranslationKey, string> = {
   "np.unita.cm": "εκατοστά",
   "np.unita.in": "ίντσες",
   "np.unita.label": "Μονάδες",
+  "scarica.fisico": "Φύλλο: {{larghezza}} × {{altezza}} {{unita}} στις {{dpi}} DPI",
 };

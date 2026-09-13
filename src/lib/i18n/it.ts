@@ -3296,4 +3296,5 @@ export const it: Record<TranslationKey, string> = {
   "np.unita.cm": "centimetri",
   "np.unita.in": "pollici",
   "np.unita.label": "Unità di misura",
+  "scarica.fisico": "Foglio: {{larghezza}} × {{altezza}} {{unita}} a {{dpi}} DPI",
 };

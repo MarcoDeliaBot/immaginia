@@ -3293,4 +3293,5 @@ export const sq: Record<TranslationKey, string> = {
   "np.unita.cm": "centimetra",
   "np.unita.in": "inç",
   "np.unita.label": "Njësitë",
+  "scarica.fisico": "Fletë: {{larghezza}} × {{altezza}} {{unita}} me {{dpi}} DPI",
 };

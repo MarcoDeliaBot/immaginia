@@ -1782,6 +1782,10 @@ export const Editor = ({ initialData, demo, initialTool, ospite }: EditorProps) 
     // `data-tocco-comodo`: su telefono i comandi non scendono sotto i 44px.
     // La regola e le sue eccezioni stanno in `globals.css`.
     <div data-tocco-comodo className="flex h-[100dvh] min-w-0 flex-col overflow-hidden">
+      {/* 374: `documento` dice all'export chi è il documento (unità,
+          densità, misura in px) perché il PDF carta esca alla qualità
+          giusta; per i px il valore non cambia nulla. */}
+
       <Navbar
 
           onSaveNow={() => {
@@ -1801,6 +1805,16 @@ export const Editor = ({ initialData, demo, initialTool, ospite }: EditorProps) 
         activeTool={activeTool}
         onChangeActiveTool={onChangeActiveTool}
         defaultName={initialData.name}
+        documento={
+          initialData.unitaMisura
+            ? {
+                unita: initialData.unitaMisura,
+                dpi: initialData.dpi,
+                larghezzaPx: initialData.width,
+                altezzaPx: initialData.height,
+              }
+            : undefined
+        }
         onEsci={uscita.chiediUscita}
         onRenameDraft={(name) => {
           if (name.trim()) bozzaNome(name.trim());

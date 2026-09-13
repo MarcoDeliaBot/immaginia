@@ -3296,4 +3296,5 @@ export const et: Record<TranslationKey, string> = {
   "np.unita.cm": "sentimeetrit",
   "np.unita.in": "tolli",
   "np.unita.label": "Ühikud",
+  "scarica.fisico": "Leht: {{larghezza}} × {{altezza}} {{unita}} {{dpi}} DPI juures",
 };

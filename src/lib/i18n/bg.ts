@@ -3296,4 +3296,5 @@ export const bg: Record<TranslationKey, string> = {
   "np.unita.cm": "сантиметри",
   "np.unita.in": "инчове",
   "np.unita.label": "Единици",
+  "scarica.fisico": "Лист: {{larghezza}} × {{altezza}} {{unita}} при {{dpi}} DPI",
 };

@@ -3303,4 +3303,5 @@ export const ko: Record<TranslationKey, string> = {
   "np.unita.cm": "센티미터",
   "np.unita.in": "인치",
   "np.unita.label": "단위",
+  "scarica.fisico": "용지: {{larghezza}} × {{altezza}} {{unita}}, {{dpi}} DPI",
 };

@@ -3296,4 +3296,5 @@ export const nl: Record<TranslationKey, string> = {
   "np.unita.cm": "centimeter",
   "np.unita.in": "inch",
   "np.unita.label": "Eenheden",
+  "scarica.fisico": "Vel: {{larghezza}} × {{altezza}} {{unita}} bij {{dpi}} DPI",
 };

@@ -3296,4 +3296,5 @@ export const da: Record<TranslationKey, string> = {
   "np.unita.cm": "centimeter",
   "np.unita.in": "tommer",
   "np.unita.label": "Enheder",
+  "scarica.fisico": "Ark: {{larghezza}} × {{altezza}} {{unita}} ved {{dpi}} DPI",
 };

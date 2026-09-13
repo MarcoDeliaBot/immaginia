@@ -48,7 +48,7 @@ export const PROGETTO_E2E = {
  * Sostituisce, riga per riga, un `p.goto(BASE_URL + "/demo")`.
  *
  * @param {import("playwright").Page} p
- * @param {{ id?: string, onPatch?: (corpo: any) => void, persisti?: boolean }} [opzioni]
+ * @param {{ id?: string, onPatch?: (corpo: any) => void, persisti?: boolean, progetto?: Record<string, unknown> }} [opzioni]
  *   `persisti` fa si' che la finta CONSERVI cio' che riceve, cosi' una
  *   ricarica ritrova il documento salvato invece di quello di partenza.
  * @returns {Promise<{ patch: any[], inattese: string[] }>} il registro delle
@@ -56,7 +56,10 @@ export const PROGETTO_E2E = {
  */
 export const apriEditorReale = async (p, opzioni = {}) => {
   const id = opzioni.id ?? PROGETTO_E2E.id;
-  const progetto = { ...PROGETTO_E2E, id };
+  // 374: una prova può DECLARARE il documento (es. carta A4 a 300 DPI:
+  // width 2480, height 3508, unitaMisura «cm», dpi 300) senza toccare le
+  // altre suite — chi non passa `progetto` riceve il progetto di sempre.
+  const progetto = { ...PROGETTO_E2E, ...(opzioni.progetto ?? {}), id };
   const percorsoEsatto = `/api/projects/${id}`;
   const registro = { patch: [], inattese: [] };
 
