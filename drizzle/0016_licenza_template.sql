@@ -1,0 +1,13 @@
+-- 0016 · voce 296 t2 (lettere 255+291): la LICENZA vive sul template.
+-- La 255 dichiarava il residuo (D1): la licenza di un import viveva solo nel
+-- registro attività — una colonna la rende leggibile accanto al template,
+-- senza cercarla nei log. Il valore è il jsonb {spdx, fonte?, url?} che la
+-- rotta ingest valida da subito (LICENZE_AMMESSE in importa-elementor.ts);
+-- i template Fabric/n8n restano NULL: la casa è la licenza, il contratto di
+-- n8n non cambia di un byte. In produzione l'ALTER è un no-op finché il
+-- primo import elementor non scrive la colonna.
+-- Idempotente. Applicata dal migratore 194 col registro delle ricevute.
+-- ⚠️ `ALTER TABLE "project"` SENZA `IF EXISTS` sulla tabella (idioma 0009):
+-- la mappa statica non digerisce quella forma, e la tabella è garantita dal
+-- CREATE di 0000 nella stessa catena.
+ALTER TABLE "project" ADD COLUMN IF NOT EXISTS "licenza" jsonb

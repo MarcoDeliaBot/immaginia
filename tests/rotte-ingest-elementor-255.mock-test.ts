@@ -201,3 +201,61 @@ test("il corpo di oggi (sorgente assente) resta identico: nessuna riga cambia pe
   assert.equal(attività.filter((a) => a.azione === "template-ingest-elementor").length, 0,
     "senza sorgente elementor non si registra l'azione nuova");
 });
+
+// ── VOCE 296 T2 (lettera 291): la licenza nella COLONNA ─────────────────────
+test("elementor con MIT → l'INSERT porta la licenza in colonna", async () => {
+  scritture = []; attività = [];
+  const r = await chiamaIngest({
+    name: "Elementor con licenza in colonna",
+    width: 1080,
+    height: 800,
+    sorgente: "elementor",
+    licenza: { spdx: "MIT", fonte: "export di prova", url: "https://esempio.invalid/export" },
+    json: FIXTURE_1,
+  });
+  assert.equal(r.status, 201);
+  const insert = scritture.find((s) => s.tabella === "insert");
+  assert.ok(insert?.valori, "nessun INSERT registrato");
+  const valori = insert.valori as { licenza?: unknown };
+  assert.deepEqual(valori.licenza, {
+    spdx: "MIT",
+    fonte: "export di prova",
+    url: "https://esempio.invalid/export",
+  });
+});
+
+test("upsertByName su elementor → anche l'UPDATE porta la licenza", async () => {
+  scritture = []; attività = [];
+  const r = await chiamaIngest({
+    name: "Elementor con licenza in colonna",
+    width: 1080,
+    height: 800,
+    sorgente: "elementor",
+    licenza: { spdx: "Apache-2.0" },
+    json: FIXTURE_1,
+    upsertByName: true,
+  });
+  assert.equal(r.status, 200);
+  assert.equal(r.status, 200, "l'upsert risponde 200 (aggiornato), non 201");
+  const corpo = (await r.json()) as { updated?: boolean };
+  assert.equal(corpo.updated, true, "il percorso upsert ha colpito");
+  const update = scritture.find((s) => s.tabella === "update");
+  assert.ok(update?.valori, "nessun UPDATE registrato");
+  const valori = update.valori as { licenza?: unknown };
+  assert.deepEqual(valori.licenza, { spdx: "Apache-2.0" });
+});
+
+test("fabric (n8n) → l'INSERT NON porta la colonna: il contratto resta com'era", async () => {
+  scritture = []; attività = [];
+  const r = await chiamaIngest({
+    name: "Fabric puro dalla fabbrica",
+    width: 1080,
+    height: 800,
+    json: JSON.stringify({ version: "5.3.0", background: "#ffffff", objects: [] }),
+  });
+  assert.equal(r.status, 201);
+  const insert = scritture.find((s) => s.tabella === "insert");
+  const valori = insert?.valori as { licenza?: unknown } | undefined;
+  assert.ok(valori, "nessun INSERT registrato");
+  assert.equal("licenza" in valori, false, "il fabric non deve scrivere licenza");
+});
