@@ -83,6 +83,9 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
         },
       })),
     ),
+    // La pagina dell'onestà (voce 294, lettera 229): è IT+EN, non localizzata —
+    // voce singola a 0,5/mensile come la roadmap prima della 236.
+    { url: `${SITE}/onesta`, lastModified: now, changeFrequency: "monthly", priority: 0.5 },
     { url: `${SITE}/changelog`, lastModified: now, changeFrequency: "weekly", priority: 0.4 },
     // ── IL BLOG (29/7) ──
     // L indice E ogni articolo. L audit SEO LEGGE QUESTA LISTA: una pagina che

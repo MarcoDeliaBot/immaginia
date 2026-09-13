@@ -55,6 +55,24 @@ export const middleware = auth((request) => {
     return risposta;
   }
 
+  // VOCE 294 (lettera 229): la pagina dell'onestà segue la roadmap — stesso
+  // rewrite, stesso cookie. Niente slug tradotti in questa tranche (il suo
+  // contenuto è en+it; le altre lingue ricadono sull'inglese della pagina).
+  const parti = percorso.split("/").filter(Boolean);
+  if (parti.length === 2 && parti[1] === "onesta" && isLandingLocale(parti[0])) {
+    const locale = parti[0];
+    const lingua = locale.split("_")[0];
+    const risposta = NextResponse.rewrite(new URL(`/${parti[1]}`, request.nextUrl), {
+      request: { headers },
+    });
+    risposta.cookies.set("immaginia.lang", lingua, {
+      path: "/",
+      maxAge: 60 * 60 * 24 * 365,
+      sameSite: "lax",
+    });
+    return risposta;
+  }
+
   if (decisione?.tipo === "cookie") {
     const risposta = NextResponse.next({ request: { headers } });
     risposta.cookies.set("immaginia.lang", decisione.lingua, {

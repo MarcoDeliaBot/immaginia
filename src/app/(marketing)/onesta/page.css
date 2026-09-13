@@ -1,0 +1,51 @@
+/* ═══════════════════════════════════════════════════════════════════════
+   LA PAGINA DELL'ONESTÀ — stili propri della pagina (voce 294).
+
+   Il vocabolario (colori, card, `.sec`, `.container`) arriva da
+   `immaginia-landing.css`: qui c'è SOLO l'elenco delle promesse. Se una
+   regola qui dentro ridefinisce un colore invece di usare un token, è un
+   errore. Minimale come la pagina Pi: una riga, un perché.
+   ═══════════════════════════════════════════════════════════════════════ */
+
+.onesta-elenco {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 14px;
+}
+
+.onesta-elenco > li {
+  background: var(--card, rgba(255, 255, 255, 0.04));
+  border: 1px solid var(--bordo, rgba(255, 255, 255, 0.12));
+  border-radius: 14px;
+  padding: 16px 18px;
+}
+
+.onesta-elenco h3 {
+  margin: 0 0 6px;
+  font-size: 17px;
+  line-height: 1.35;
+}
+
+.onesta-elenco .perche {
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.55;
+  opacity: 0.82;
+}
+
+.onesta-elenco .perche a {
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.onesta-nota {
+  margin: 28px auto 0;
+  max-width: 780px;
+  font-size: 14px;
+  line-height: 1.55;
+  opacity: 0.75;
+  text-align: center;
+}

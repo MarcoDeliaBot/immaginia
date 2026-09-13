@@ -67,6 +67,7 @@ export const SiteFooter = () => {
             <Link href="/prezzi">Prezzi</Link>
             <Link href="/gallery">Community</Link>
             <Link href="/demo">Editor</Link>
+            <Link href="/onesta">Cosa non faremo mai</Link>
             <Link href="/privacy">Privacy</Link>
             <Link href="/termini">Termini</Link>
           </nav>
