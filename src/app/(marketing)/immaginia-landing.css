@@ -105,7 +105,12 @@ html.dark {
      originale resta un fondo (bianco 5,70 sopra) ma come testo sul buio
      farebbe 3,0 — il gemello schiarito fa 7,22. Giorno: --magia, identico. */
   --magia-testo:    #B48FF5;
-  --scintilla-testo: #FFBE5C;                            /* 7,39 sulla velatura scintilla */
+  --scintilla-testo: #FFBE5C;
+  /* LE OMBRE ESISTONO DI NOTTE (lettera 378): di giorno sono un'eco
+     dell'inchiostro (4-7% su carta) e sul fondo scuro sparivano — di notte
+     un'ombra è buio più profondo del fondo, così la scheda «sale» davvero. */
+  --shadow-1: 0 1px 2px rgba(0, 0, 0, 0.55), 0 2px 8px rgba(0, 0, 0, 0.4);
+  --shadow-2: 0 4px 14px rgba(0, 0, 0, 0.5), 0 12px 34px rgba(0, 0, 0, 0.55);                            /* 7,39 sulla velatura scintilla */
   --verde-testo:     #34D399;                            /* l'emerald-400 già usato dalla cura /beta: 8,8 sulla superficie */
   --page-accent: var(--fg);
 }
@@ -654,3 +659,7 @@ h3, .h3 { font-family: var(--font-display); font-weight: 600; font-size: 21px; l
 @media (min-width: 900px) {
   .page-blocks { grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); }
 }
+
+/* ── 378: le immagini dei page-block hanno una hairline che le tiene nel
+   buio, senza spostare un pixel di layout (outline, non border). ── */
+html.dark .page-block__img { outline: 1px solid var(--border); outline-offset: -1px; }

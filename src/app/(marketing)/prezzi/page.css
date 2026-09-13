@@ -920,3 +920,17 @@ html.dark .pz-periodo a:hover { color: var(--fg); }
    il tema (17,5 su bianco) — questa riga lo ri-asserisce contro l'override
    qui sopra, che altrimenti le schiarirebbe il testo sopra il bianco */
 html.dark .pz-periodo a[aria-current="true"] { color: var(--ink); }
+
+/* ── LA NOTTE, LE OMBRE (voce 132-B, lettera 378) ──────────────────────
+   Le ombre a inchiostro su fondo scuro spariscono: di notte diventano
+   buio più profondo del fondo, così le schede «salgono» davvero.
+   Giorno: identico. */
+html.dark .pz-beta { box-shadow: 0 8px 30px rgba(0, 0, 0, 0.4); }
+html.dark .pz-piano { box-shadow: 0 10px 32px rgba(0, 0, 0, 0.45); }
+html.dark .pz-piano:hover { box-shadow: 0 16px 42px rgba(0, 0, 0, 0.55); }
+html.dark .pz-piano.plan.pro { box-shadow: 0 18px 46px rgba(0, 0, 0, 0.65); }
+html.dark .pz-tabella-wrap { box-shadow: 0 12px 34px rgba(0, 0, 0, 0.45); }
+html.dark .pz-finale { box-shadow: 0 20px 54px rgba(0, 0, 0, 0.65); }
+@media (max-width: 780px) {
+  html.dark .pz-tabella tr { box-shadow: 0 6px 18px rgba(0, 0, 0, 0.45); }
+}
