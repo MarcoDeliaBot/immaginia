@@ -1858,6 +1858,9 @@ export const Navbar = ({
                     .catch(() => toast.error(t("navbar.download.pptx.error"), { id: toastId }));
                 }}
               />
+              {/* Incarico 272: il diamante dice che l'EXPORT è Pro, non che
+                  l'utente non lo è — sta sempre, per free, Pro e Ultra.
+                  `bloccatoPsd` resta per il blocco al clic (paywall). */}
               <MenuRow
                 testId="export-psd-riga"
                 icon={Layers3}
@@ -1865,7 +1868,7 @@ export const Navbar = ({
                 fg="text-violet-600"
                 title={t("navbar.download.psd")}
                 description={t("navbar.download.psd.desc")}
-                corona={bloccatoPsd}
+                corona
                 onClick={() => {
                   // Voce 276 — l'export è PRO: chi è bloccato vede la finestra
                   // dell'abbonamento, non un download. Mentre l'abbonamento
