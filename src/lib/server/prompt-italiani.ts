@@ -28,6 +28,8 @@
 // è un controllo che mente il giorno sbagliato.
 // ─────────────────────────────────────────────────────────────────────────────
 
+import { z } from "zod";
+
 import { openrouterChat } from "@/lib/server/openrouter";
 
 export interface PromptPreparato {
@@ -125,4 +127,67 @@ export const sembraItaliano = (testo: string): boolean => {
   ];
   const italiani = parole.filter((p) => comuni.includes(p)).length;
   return italiani >= 1 || /[àèéìòù]/.test(testo);
+};
+
+// ─────────────────────────────────────────────────────────────────────────────
+// IL CANVAS AI GENERATIVO (voce 153→148, lettera 387 — piano §3.2 e §3.4).
+//
+// Il prompt di sistema e lo schema della risposta stanno QUI con gli altri
+// prompt italiani: un solo posto in cui si dice ai modelli come parlare.
+// Lo schema è STRICT per disegno: QUALSIASI difetto (campo in più, tipo
+// fuori elenco, testo troppo lungo, tredicesimo oggetto) non si ripara —
+// la risposta intera si scarta e la rotta consegna la proposta locale
+// deterministica: o il JSON è conforme, o si scarta tutto.
+// ─────────────────────────────────────────────────────────────────────────────
+
+/** Il formato del foglio che il modello riceve nel prompt utente. */
+export const PROMPT_SISTEMA_CANVAS =
+  "Sei un assistente di layout per un editor grafico. Ricevi il formato del " +
+  "foglio e la descrizione di ciò che l'utente vuole. Rispondi SOLO con un " +
+  "JSON valido, nessun testo fuori dal JSON, conforme a: " +
+  '{"oggetti":[{"tipo":"titolo"|"sottotitolo"|"corpo"|"forma"|"immagine",' +
+  '"testo":string,"x":number,"y":number,"larghezza":number,"altezza":number}]}. ' +
+  "Regole: massimo 12 oggetti; il titolo in alto, grande; i testi brevi e " +
+  "veri (mai Lorem); tutto dentro i bordi; usa solo i tipi ammessi.";
+
+/** Temperatura 0,4: serve varietà tra le proposte (le bozze ripetibili dell'assistenza stanno a 0,2, non qui). */
+export const TEMPERATURA_CANVAS = 0.4;
+/** Piano §3.4: la proposta composta sta in ~1k token di uscita. */
+export const TOKEN_MASSIMI_CANVAS = 1500;
+
+/** Un oggetto come lo disegna il modello: senza id (lo assegna la rotta), coordinate positive. */
+export const oggettoCanvasSchema = z
+  .object({
+    tipo: z.enum(["titolo", "sottotitolo", "corpo", "forma", "immagine"]),
+    testo: z.string().max(200).optional(),
+    x: z.number().min(0),
+    y: z.number().min(0),
+    larghezza: z.number().positive(),
+    altezza: z.number().positive(),
+  })
+  .strict();
+
+/**
+ * La risposta del modello, STRICT: un oggetto in più, un campo di troppo, un
+ * tipo inventato — la parse fallisce e la rotta va al fallback deterministico.
+ */
+export const rispostaCanvasSchema = z
+  .object({
+    oggetti: z.array(oggettoCanvasSchema).min(1).max(12),
+  })
+  .strict();
+
+export type RispostaCanvas = z.infer<typeof rispostaCanvasSchema>;
+
+/**
+ * Il primo blocco JSON della risposta: i modelli parlano prima del JSON
+ * («Certo! Ecco la proposta:») e la parse grezza non basta. Si prende dalla
+ * prima graffa aperta all'ultima chiusa: se dentro c'è altro testo, lo
+ * schema strict lo respinge comunque.
+ */
+export const estraiPrimoJson = (grezzo: string): unknown => {
+  const inizio = grezzo.indexOf("{");
+  const fine = grezzo.lastIndexOf("}");
+  if (inizio === -1 || fine <= inizio) throw new Error("nessun JSON nella risposta");
+  return JSON.parse(grezzo.slice(inizio, fine + 1));
 };
