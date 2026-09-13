@@ -3300,4 +3300,8 @@ export const is: Record<TranslationKey, string> = {
   "resize.tecnico": "Einingar og gæði",
   "resize.dpi": "punktar á tommu (prentgæði)",
   "resize.dpiNota": "Breyttu DPI: mynddílar endurskalaðast, raunveruleg stærð skjalsins helst.",
+  "settings.elementi": "Element",
+  "settings.elementi.desc": "Hvernig elementaspjaldið opnast",
+  "settings.elementi.lista": "Einfaldur listi",
+  "settings.elementi.canva": "Canva-sýn",
 };

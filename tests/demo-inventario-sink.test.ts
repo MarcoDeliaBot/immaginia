@@ -207,6 +207,8 @@ const PREFERENZE: Record<string, string> = {
   "features/editor/help/editor-onboarding.tsx": "«non mostrarmelo più»",
   "features/editor/help/toolbar-feature-coach.tsx": "«questo suggerimento l'ho già visto»",
   "features/editor/hooks/use-rail-prefs.ts": "l'ordine della barra degli strumenti",
+  "features/editor/hooks/use-elementi-vista.ts":
+    "lettera 375: la vista del pannello Elementi («imm-elementi-vista», lista\n     semplice o vista Canva) — una scelta della persona ricordata, non un\n     pezzo del foglio; copia sull'account con la chiave `elementi-vista`",
   // ── Debito 31/8: tre file fusi senza classificazione, tutti PREFERENZE ──
   "features/editor/components/resize-sidebar.tsx":
     "voce 267: il bleed in mm ricordato fra le sessioni («immaginia.bleedMm») —\n     una preferenza dello strumento di stampa, non pezzo del disegno",

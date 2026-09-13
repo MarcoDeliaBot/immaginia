@@ -3300,4 +3300,8 @@ export const fi: Record<TranslationKey, string> = {
   "resize.tecnico": "Yksiköt ja laatu",
   "resize.dpi": "pistettä tuumaa kohti (tulostuksen laatu)",
   "resize.dpiNota": "Vaihda DPI:ta: pikselit skaalautuvat uudelleen, asiakirjan fyysinen koko pysyy.",
+  "settings.elementi": "Elementit",
+  "settings.elementi.desc": "Miten elementtipaneeli avautuu",
+  "settings.elementi.lista": "Yksinkertainen luettelo",
+  "settings.elementi.canva": "Canva-näkymä",
 };

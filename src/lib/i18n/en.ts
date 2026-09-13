@@ -483,4 +483,8 @@ export const en = {
   "resize.tecnico": "Units & quality",
   "resize.dpi": "DPI (print quality)",
   "resize.dpiNota": "Change the DPI: pixels rescale, the physical size of your document stays.",
+  "settings.elementi": "Elements",
+  "settings.elementi.desc": "How the Elements panel opens",
+  "settings.elementi.lista": "Simple list",
+  "settings.elementi.canva": "Canva view",
 } as const;

@@ -3300,4 +3300,8 @@ export const lt: Record<TranslationKey, string> = {
   "resize.tecnico": "Vienetai ir kokybė",
   "resize.dpi": "taškų colyje (spausdinimo kokybė)",
   "resize.dpiNota": "Keiskite DPI: pikseliai perskaičiuojami, dokumento fizinis dydis lieka.",
+  "settings.elementi": "Elementai",
+  "settings.elementi.desc": "Kaip atsidaro elementų skydas",
+  "settings.elementi.lista": "Paprastas sąrašas",
+  "settings.elementi.canva": "Canva rodinys",
 };

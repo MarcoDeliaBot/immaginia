@@ -3307,4 +3307,8 @@ export const ko: Record<TranslationKey, string> = {
   "resize.tecnico": "단위 및 품질",
   "resize.dpi": "DPI(인쇄 품질)",
   "resize.dpiNota": "DPI를 변경하면: 픽셀이 다시 조정되고 문서의 실제 크기는 그대로 유지됩니다.",
+  "settings.elementi": "요소",
+  "settings.elementi.desc": "요소 패널이 열리는 방식",
+  "settings.elementi.lista": "간단한 목록",
+  "settings.elementi.canva": "Canva 보기",
 };

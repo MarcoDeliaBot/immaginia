@@ -3300,4 +3300,8 @@ export const mt: Record<TranslationKey, string> = {
   "resize.tecnico": "Unitajiet u kwalità",
   "resize.dpi": "punti għal kull pulzier (kwalità tal-ipprintjar)",
   "resize.dpiNota": "Biddel id-DPI: il-pixeli jerġgħu jiġu skalati, id-daqs fiżiku tad-dokument jibqa'.",
+  "settings.elementi": "Elementi",
+  "settings.elementi.desc": "Kif jinfetaħ il-pannell tal-elementi",
+  "settings.elementi.lista": "Lista sempliċi",
+  "settings.elementi.canva": "Viżta Canva",
 };

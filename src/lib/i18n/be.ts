@@ -3300,4 +3300,8 @@ export const be: Record<TranslationKey, string> = {
   "resize.tecnico": "Адзінкі і якасць",
   "resize.dpi": "кропак на цалю (якасць друку)",
   "resize.dpiNota": "Змяніў DPI: пікселы перерахуюцца, фізічны памер дакумента застаецца.",
+  "settings.elementi": "Элементы",
+  "settings.elementi.desc": "Як адкрываецца панэль элементаў",
+  "settings.elementi.lista": "Просты спіс",
+  "settings.elementi.canva": "Выгляд Canva",
 };

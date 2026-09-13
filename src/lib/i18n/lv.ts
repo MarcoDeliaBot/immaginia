@@ -3300,4 +3300,8 @@ export const lv: Record<TranslationKey, string> = {
   "resize.tecnico": "Vienības un kvalitāte",
   "resize.dpi": "punkti collā (drukas kvalitāte)",
   "resize.dpiNota": "Mainot DPI: pikseļi tiek pārrēķināti, dokumenta fiziskais izmērs paliek.",
+  "settings.elementi": "Elementi",
+  "settings.elementi.desc": "Kā atveras elementu panelis",
+  "settings.elementi.lista": "Vienkāršs saraksts",
+  "settings.elementi.canva": "Canva skats",
 };

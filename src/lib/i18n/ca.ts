@@ -3300,4 +3300,8 @@ export const ca: Record<TranslationKey, string> = {
   "resize.tecnico": "Unitats i qualitat",
   "resize.dpi": "punts per polzada (qualitat d'impressió)",
   "resize.dpiNota": "Canvia els DPI: els píxels es reescalen, la mida física del document es manté.",
+  "settings.elementi": "Elements",
+  "settings.elementi.desc": "Com s'obre el panell d'elements",
+  "settings.elementi.lista": "Llista senzilla",
+  "settings.elementi.canva": "Vista Canva",
 };

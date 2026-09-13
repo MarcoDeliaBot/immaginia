@@ -3297,4 +3297,8 @@ export const ru: Record<TranslationKey, string> = {
   "resize.tecnico": "Единицы и качество",
   "resize.dpi": "точек на дюйм (качество печати)",
   "resize.dpiNota": "Смените DPI: пиксели пересчитаются, физический размер документа останется.",
+  "settings.elementi": "Элементы",
+  "settings.elementi.desc": "Как открывается панель элементов",
+  "settings.elementi.lista": "Простой список",
+  "settings.elementi.canva": "Вид Canva",
 };

@@ -3300,4 +3300,8 @@ export const et: Record<TranslationKey, string> = {
   "resize.tecnico": "Ühikud ja kvaliteet",
   "resize.dpi": "punkti tolli kohta (trükikvaliteet)",
   "resize.dpiNota": "Muuda DPI-d: pikslid mõõdetakse ümber, dokumendi füüsiline suurus jääb.",
+  "settings.elementi": "Elemendid",
+  "settings.elementi.desc": "Kuidas elementide paneel avaneb",
+  "settings.elementi.lista": "Lihtne loend",
+  "settings.elementi.canva": "Canva vaade",
 };

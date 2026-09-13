@@ -3300,4 +3300,8 @@ export const sl: Record<TranslationKey, string> = {
   "resize.tecnico": "Enote in kakovost",
   "resize.dpi": "točk na palec (kakovost tiska)",
   "resize.dpiNota": "Spremenite DPI: piksle se prerazredejo, fizična velikost dokumenta ostane.",
+  "settings.elementi": "Elementi",
+  "settings.elementi.desc": "Kako se odpre plošča elementov",
+  "settings.elementi.lista": "Preprost seznam",
+  "settings.elementi.canva": "Pogled Canva",
 };

@@ -3307,4 +3307,8 @@ export const ja: Record<TranslationKey, string> = {
   "resize.tecnico": "単位と品質",
   "resize.dpi": "DPI（印刷品質）",
   "resize.dpiNota": "DPIを変更すると：ピクセルは再計算され、ドキュメントの物理サイズは変わりません。",
+  "settings.elementi": "要素",
+  "settings.elementi.desc": "要素パネルの開き方",
+  "settings.elementi.lista": "シンプルなリスト",
+  "settings.elementi.canva": "Canva表示",
 };

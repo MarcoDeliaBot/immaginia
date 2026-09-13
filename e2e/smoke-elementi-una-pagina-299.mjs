@@ -33,6 +33,14 @@ const b = await chromium.launch(launchOptions);
 for (const [larghezza, nome] of [[1440, "1440"], [390, "390"]]) {
   for (const tema of ["chiaro", "scuro"]) {
     const p = await b.newPage({ viewport: { width: larghezza, height: 900 } });
+
+    // 375: questa prova nasce quando la vista Canva era il DEFAULT. Ora il
+    // default è la lista semplice (decisione di Marco 13/9) e la Canva si
+    // sceglie: qui la prova DICHIARA di essere chi l'ha scelta, e continua a
+    // provare esattamente ciò che provava.
+    p.addInitScript(() => {
+      try { window.localStorage.setItem("imm-elementi-vista", "canva"); } catch {}
+    });
     // La demo parla con le API autenticate: senza sessione non monta __ed.
     // Login come utente del banco (db finto locale), poi la pagina demo.
     await p.goto(`${BASE_URL}/sign-in`, { waitUntil: "load", timeout: 90000 });

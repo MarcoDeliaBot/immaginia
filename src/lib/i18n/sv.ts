@@ -3300,4 +3300,8 @@ export const sv: Record<TranslationKey, string> = {
   "resize.tecnico": "Enheter och kvalitet",
   "resize.dpi": "punkter per tum (utskriftskvalitet)",
   "resize.dpiNota": "Ändra DPI: pixlar skalas om, dokumentets fysiska storlek förblir.",
+  "settings.elementi": "Element",
+  "settings.elementi.desc": "Hur elementpanelen öppnas",
+  "settings.elementi.lista": "Enkel lista",
+  "settings.elementi.canva": "Canva-vy",
 };
