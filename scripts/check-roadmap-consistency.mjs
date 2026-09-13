@@ -7032,6 +7032,32 @@ check(
   "le lingue non tradotte appoggiano l'inglese, non l'italiano (voce 186)",
 );
 
+// ── LETTERA 294 (voce 365): LE QUATTRO VOCI SENZA CRITERIO ORA LO HANNO ──────
+// La coda CODA-344-371.md le dichiarava «non verificabili a macchina oggi»:
+// i quattro criteri esistono come file che esportano `esegui`, e le loro
+// misure sono nel TABELLONE (rigenerato da scripts/tabellone-criteri.mjs).
+// I numeri sono quelli della coda: 312→voce 246, 313→voce 269, 321→voce 94,
+// 327→voce 271 (mappatura del giro 300-327, SCHEDA-CANTIERE.md).
+const CRITERI_ENTRATI = [
+  { voce: "312", firma: "Il censimento delle app" },
+  { voce: "313", firma: "Le app dell'Hub: nucleo condiviso" },
+  { voce: "321", firma: "Un agente che pubblica sui social ogni giorno" },
+  { voce: "327", firma: "FreeFrame: revisione video self-hosted" },
+];
+const tabellone = read("docs/TABELLONE.md");
+for (const { voce, firma } of CRITERI_ENTRATI) {
+  const src = read(`criteri/voce-${voce}.mjs`);
+  check(
+    src.includes("export const esegui") && src.includes(`export const voce = ${voce}`),
+    `criteri/voce-${voce}.mjs esiste ed è eseguibile (${firma})`,
+  );
+  const rigaTabellone = tabellone.split(/\r?\n/).find((r) => r.includes(`| ${voce} —`));
+  check(
+    !!rigaTabellone && rigaTabellone.includes("🟢") && rigaTabellone.includes(firma),
+    `la voce ${voce} (${firma}) è nel TABELLONE con il criterio verde`,
+  );
+}
+
 console.log(
   `\n${failures.length ? "✗" : "✓"} roadmap consistency: ${
     total - failures.length

@@ -9,9 +9,12 @@
 import { readdir } from "node:fs/promises";
 import { writeFile } from "node:fs/promises";
 import path from "node:path";
-import { pathToFileURL } from "node:url";
+import { fileURLToPath, pathToFileURL } from "node:url";
 
-const dir = path.dirname(new URL(import.meta.url).pathname);
+// ⚠️ `new URL(...).pathname` su Windows produce `/C:/…` e `path.dirname`
+// lo raddoppia (`C:\C:\…`, misurato il 13/9): l'idioma del repo è
+// `fileURLToPath` (vedi tests/smoke banchi e e2e-base.mjs).
+const dir = path.dirname(fileURLToPath(import.meta.url));
 const criteriDir = path.join(dir, "..", "criteri");
 
 const files = (await readdir(criteriDir)).filter((f) => /^voce-\d+.*\.mjs$/.test(f)).sort((a, b) => {
