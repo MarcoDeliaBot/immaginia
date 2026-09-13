@@ -3265,4 +3265,8 @@ export const ru: Record<TranslationKey, string> = {
   "ai.magicStart.sugg.citazione": "Цитата — это большой заголовок: замените её своей",
   "ai.magicStart.sugg.annuncio": "Добавьте дату события в подзаголовок",
   "ai.magicStart.sugg.generale": "Это отправная точка: перемещайте, меняйте, удаляйте",
+  "magicLayers.puntoArmato": "Укажите объект точкой",
+  "magicLayers.puntoOn": "Теперь кликните объект на фотографии",
+  "magicLayers.puntoPreso": "Точка сохранена: сегментация посмотрит туда",
+  "magicLayers.puntoImmagine": "Кликните по изображению, чтобы задать точку",
 };

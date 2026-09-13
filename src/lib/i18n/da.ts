@@ -3268,4 +3268,8 @@ export const da: Record<TranslationKey, string> = {
   "ai.magicStart.sugg.citazione": "Citaten er den store overskrift: erstat den med din egen",
   "ai.magicStart.sugg.annuncio": "Tilføj arrangementets dato i underteksten",
   "ai.magicStart.sugg.generale": "Dette er et udgangspunkt: flyt, rediger, slet",
+  "magicLayers.puntoArmato": "Peg på objektet med et punkt",
+  "magicLayers.puntoOn": "Klik nu på objektet i billedet",
+  "magicLayers.puntoPreso": "Punkt gemt: segmenteringen kigger dér",
+  "magicLayers.puntoImmagine": "Klik på et billede for at sætte punktet",
 };

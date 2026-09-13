@@ -3268,4 +3268,8 @@ export const ro: Record<TranslationKey, string> = {
   "ai.magicStart.sugg.citazione": "Citatul este titlul mare: înlocuiește-l cu al tău",
   "ai.magicStart.sugg.annuncio": "Adaugă data evenimentului în subtitlu",
   "ai.magicStart.sugg.generale": "Acesta este un punct de plecare: mută, schimbă, șterge",
+  "magicLayers.puntoArmato": "Arată obiectul cu un punct",
+  "magicLayers.puntoOn": "Acum dă clic pe obiectul din poză",
+  "magicLayers.puntoPreso": "Punct salvat: segmentarea se va uita acolo",
+  "magicLayers.puntoImmagine": "Dă clic pe o imagine pentru a fixa punctul",
 };

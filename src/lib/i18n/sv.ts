@@ -3268,4 +3268,8 @@ export const sv: Record<TranslationKey, string> = {
   "ai.magicStart.sugg.citazione": "Citatet är den stora rubriken: ersätt det med ditt eget",
   "ai.magicStart.sugg.annuncio": "Lägg till evenemangets datum i underrubriken",
   "ai.magicStart.sugg.generale": "Det här är en utgångspunkt: flytta, ändra, ta bort",
+  "magicLayers.puntoArmato": "Peka ut objektet med en punkt",
+  "magicLayers.puntoOn": "Klicka nu på objektet i bilden",
+  "magicLayers.puntoPreso": "Punkten sparad: segmenteringen tittar där",
+  "magicLayers.puntoImmagine": "Klicka på en bild för att sätta punkten",
 };

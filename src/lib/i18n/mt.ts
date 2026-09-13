@@ -3268,4 +3268,8 @@ export const mt: Record<TranslationKey, string> = {
   "ai.magicStart.sugg.citazione": "Iċ-ċitazzjoni hija t-titlu kbir: ibdlilha bi tiegħek",
   "ai.magicStart.sugg.annuncio": "Żid il-data tal-avveniment fis-sottotitolu",
   "ai.magicStart.sugg.generale": "Dan huwa punt ta' bidu: mexxi, biddel, ħassar",
+  "magicLayers.puntoArmato": "Indika l-oġġett b'punt",
+  "magicLayers.puntoOn": "Agaħżex okkri l-oġġett fir-ritratt",
+  "magicLayers.puntoPreso": "Punt mgħodd: is-segmentazzjoni se tkun hemm",
+  "magicLayers.puntoImmagine": "Ikklikkja fuq stampa biex tissettja l-punt",
 };

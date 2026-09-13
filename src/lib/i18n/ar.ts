@@ -3275,4 +3275,8 @@ export const ar: Record<TranslationKey, string> = {
   "ai.magicStart.sugg.citazione": "الاقتباس هو العنوان الكبير: استبدله باقتباسك",
   "ai.magicStart.sugg.annuncio": "أضف تاريخ الحدث في العنوان الفرعي",
   "ai.magicStart.sugg.generale": "هذه نقطة بداية: حرّك، غيّر، احذف",
+  "magicLayers.puntoArmato": "أشر إلى الكائن بالنقطة",
+  "magicLayers.puntoOn": "الآن انقر على الكائن في الصورة",
+  "magicLayers.puntoPreso": "تم حفظ النقطة: ستنظر التجزئة هناك",
+  "magicLayers.puntoImmagine": "انقر على صورة لتحديد النقطة",
 };

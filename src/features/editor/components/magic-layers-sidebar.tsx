@@ -17,6 +17,7 @@ import { ToolSidebarHeader } from "@/features/editor/components/tool-sidebar-hea
 
 import { cn } from "@/lib/utils";
 import { useI18n } from "@/lib/i18n";
+import { puntoImmagine } from "@/features/editor/utils/magic-punto";
 import { removeBackground } from "@/lib/remove-bg";
 import { aiErrorDetail } from "@/lib/transformers-runtime";
 import { dilateMask, inpaintMasked, matteDilationRadius } from "@/lib/inpaint";
@@ -213,6 +214,20 @@ export const MagicLayersSidebar = ({
   const [tolleranza, setTolleranza] = useState(20);
   const attivo = activeTool === "magic-layers";
 
+  // ── SAM 2 COL PUNTO (voce 250/306, incarico 274) ──
+  // La persona clicca l'oggetto: quello diventa il bersaglio della
+  // segmentazione MIRATA e il punto (nelle coordinate della SORGENTE) parte
+  // con la richiesta. Il contratto con la rotta sta in magic-punto.ts
+  // (RichiestaSegmentaPunto): finché la 273 non fonde il `punto`, la rotta
+  // .strict() rifiuta la chiave extra e la chiamata cade nel ripiego locale
+  // già esistente — la vista gira sulle finte, dichiarato nel giro.
+  const [puntoArmato, setPuntoArmato] = useState(false);
+  const [puntoSam, setPuntoSam] = useState<{
+    bersaglio: fabric.Image;
+    id: string;
+    punto: { x: number; y: number };
+  } | null>(null);
+
   const suClic = useCallback(
     async (event: fabric.IEvent) => {
       if (!editor) return;
@@ -247,6 +262,50 @@ export const MagicLayersSidebar = ({
   editorRef.current = editor;
   const canvas = editor?.canvas;
 
+  const suClicPunto = useCallback(
+    async (event: fabric.IEvent) => {
+      if (!editor) return;
+      const bersaglio = event.target as fabric.Image | undefined;
+      if (!bersaglio || bersaglio.type !== "image") {
+        toast.error(t("magicLayers.puntoImmagine"));
+        return;
+      }
+      const el = (bersaglio as unknown as { _originalElement?: HTMLImageElement })._originalElement;
+      // ⚠️ GLI SPAZI CONTANO (misurato con sonda, 274): `getPointer` torna
+      // già in coordinate SCENA (la viewport è applicata), e le immagini del
+      // foglio nascono con l'ORIGINE AL CENTRO — la matrice punta al centro,
+      // non all'angolo: l'offset va rimesso prima di frazionare.
+      const puntoCanvas = editor.canvas.getPointer(event.e as MouseEvent);
+      const mezzoX = (bersaglio.width ?? 0) / 2;
+      const mezzoY = (bersaglio.height ?? 0) / 2;
+      const punto = puntoImmagine(
+        puntoCanvas,
+        bersaglio.calcTransformMatrix(),
+        { larghezza: bersaglio.width ?? 0, altezza: bersaglio.height ?? 0 },
+        {
+          larghezza: el?.naturalWidth || el?.width || 0,
+          altezza: el?.naturalHeight || el?.height || 0,
+        },
+        { x: mezzoX, y: mezzoY },
+      );
+      if (!punto) {
+        toast.error(t("magicLayers.puntoImmagine"));
+        return;
+      }
+      setPuntoSam({
+        bersaglio,
+        id: String(bersaglio.objectId ?? bersaglio.name ?? "immagine"),
+        punto,
+      });
+      // la selezione segue il clic: l'oggetto indicato resta attivo
+      editor.canvas.setActiveObject(bersaglio);
+      editor.canvas.requestRenderAll();
+      toast.success(t("magicLayers.puntoPreso"));
+      setPuntoArmato(false);
+    },
+    [editor, t],
+  );
+
   useEffect(() => {
     if (!canvas || !attivo || !tocco) return;
     const clic = (event: fabric.IEvent) => void azione.current(event);
@@ -261,17 +320,37 @@ export const MagicLayersSidebar = ({
   // Chiudendo il pannello il modo si spegne: un ascoltatore rimasto acceso
   // renderebbe ogni clic successivo un'estrazione che nessuno ha chiesto.
   useEffect(() => {
-    if (!attivo) setTocco(false);
+    if (!attivo) {
+      setTocco(false);
+      setPuntoArmato(false);
+    }
   }, [attivo]);
+
+  // ── IL CLIC ARMATO DEL PUNTO ── l'oggetto sotto il clic (event.target è di
+  // Fabric) diventa il bersaglio; il punto va in coordinate sorgente con
+  // puntoImmagine (puro). La selezione segue: l'oggetto cliccato resta
+  // attivo, com'è nel resto dell'editor.
+  const azionePunto = useRef(suClicPunto);
+  azionePunto.current = suClicPunto;
+  useEffect(() => {
+    if (!canvas || !attivo || !puntoArmato) return;
+    const clic = (event: fabric.IEvent) => void azionePunto.current(event);
+    canvas.on("mouse:down", clic);
+    return () => {
+      canvas.off("mouse:down", clic);
+    };
+  }, [canvas, attivo, puntoArmato]);
 
   // SCOMPOSIZIONE COMPLETA (alla Canva, 21/7): le SCRITTE diventano testo
   // modificabile (OCR self-hostato), il SOGGETTO viene scontornato (BiRefNet)
   // e lo SFONDO viene ricostruito senza scritte né soggetto. Ogni motore può
   // fallire senza bloccare gli altri: si consegna tutto ciò che riesce.
   const onSplit = async () => {
-    // Catturiamo QUI il bersaglio (l'immagine selezionata ora): l'elaborazione
-    // dura secondi e nel frattempo l'utente potrebbe selezionare altro.
-    const target = editor?.selectedObjects[0] as fabric.Image | undefined;
+    // Catturiamo QUI il bersaglio: col punto è quello CLICCATO (274); senza,
+    // è l'immagine selezionata ora. L'elaborazione dura secondi e nel
+    // frattempo l'utente potrebbe selezionare altro.
+    const target = puntoSam ? puntoSam.bersaglio : (editor?.selectedObjects[0] as fabric.Image | undefined);
+    const puntoMirato = puntoSam?.punto ?? null;
     if (!imageSrc || !originalEl || !editor || !target) return;
     // ── I TRE STATI SULL'IMMAGINE (7/8, voce 55) ──
     // ⚠️ Il bersaglio e' quello catturato SOPRA, non `selectedObject`: qui si
@@ -325,7 +404,12 @@ export const MagicLayersSidebar = ({
         const response = await fetch("/api/segmenta", {
           method: "POST",
           headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ image: baseSrc }),
+          // richiesta MIRATA (274): col punto indicato, nelle coordinate della
+          // sorgente. Contratto in magic-punto.ts (RichiestaSegmentaPunto).
+          body: JSON.stringify({
+            image: baseSrc,
+            ...(puntoMirato ? { punto: puntoMirato } : {}),
+          }),
         });
         const body = await response.json().catch(() => null) as {
           masks?: { url?: string }[];
@@ -500,6 +584,36 @@ export const MagicLayersSidebar = ({
           </p>
         </div>
       )}
+      {isLivelliPro && (
+        // ── SAM 2 COL PUNTO (voce 250/306, incarico 274) ──
+        // FUORI dal ramo «immagine selezionata»: il clic È la selezione —
+        // chi indica il punto magari non ha selezionato niente prima.
+        <div className="px-4 pb-2">
+          <Button
+            data-testid="magic-layers-punto"
+            variant={puntoArmato ? "default" : "outline"}
+            disabled={loading}
+            onClick={() => {
+              const acceso = !puntoArmato;
+              setPuntoArmato(acceso);
+              if (acceso) setTocco(false);
+            }}
+            className="w-full"
+          >
+            <Crosshair className="mr-2 size-4" />
+            {puntoArmato ? t("magicLayers.puntoOn") : t("magicLayers.puntoArmato")}
+          </Button>
+          {puntoSam && (
+            <p
+              data-testid="magic-layers-punto-info"
+              className="mt-2 text-[13px] leading-snug text-muted-foreground"
+            >
+              {t("magicLayers.puntoPreso")} · {Math.round(puntoSam.punto.x)}×
+              {Math.round(puntoSam.punto.y)} px
+            </p>
+          )}
+        </div>
+      )}
       {isLivelliPro && imageSrc && (
         <ScrollArea>
           <div className="p-4 space-y-4">
@@ -545,7 +659,11 @@ export const MagicLayersSidebar = ({
                 data-testid="magic-layers-touch"
                 variant={tocco ? "default" : "outline"}
                 disabled={loading}
-                onClick={() => setTocco((v) => !v)}
+                onClick={() => {
+                  const acceso = !tocco;
+                  setTocco(acceso);
+                  if (acceso) setPuntoArmato(false);
+                }}
                 className="w-full"
               >
                 <Crosshair className="mr-2 size-4" />

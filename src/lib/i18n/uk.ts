@@ -3268,4 +3268,8 @@ export const uk: Record<TranslationKey, string> = {
   "ai.magicStart.sugg.citazione": "Цитата — це великий заголовок: замініть її своєю",
   "ai.magicStart.sugg.annuncio": "Додайте дату події в підзаголовок",
   "ai.magicStart.sugg.generale": "Це початкова точка: переміщуйте, змінюйте, видаляйте",
+  "magicLayers.puntoArmato": "Вкажіть об'єкт точкою",
+  "magicLayers.puntoOn": "Тепер клацніть об'єкт на фото",
+  "magicLayers.puntoPreso": "Точку збережено: сегментація дивитиметься туди",
+  "magicLayers.puntoImmagine": "Клацніть на зображення, щоб поставити точку",
 };

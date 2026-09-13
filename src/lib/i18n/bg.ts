@@ -3268,4 +3268,8 @@ export const bg: Record<TranslationKey, string> = {
   "ai.magicStart.sugg.citazione": "Цитатът е големият заглавие: заменете го със своя",
   "ai.magicStart.sugg.annuncio": "Добавете датата на събитието в подзаглавието",
   "ai.magicStart.sugg.generale": "Това е отправна точка: местете, променяйте, изтривайте",
+  "magicLayers.puntoArmato": "Посочете обекта с точка",
+  "magicLayers.puntoOn": "Сега кликнете върху обекта в снимката",
+  "magicLayers.puntoPreso": "Точката е запазена: сегментацията ще гледа там",
+  "magicLayers.puntoImmagine": "Кликнете върху изображение, за да зададете точката",
 };

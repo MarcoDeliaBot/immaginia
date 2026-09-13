@@ -3268,4 +3268,8 @@ export const nl: Record<TranslationKey, string> = {
   "ai.magicStart.sugg.citazione": "Het citaat is de grote titel: vervang het door jouw eigen",
   "ai.magicStart.sugg.annuncio": "Voeg de datum van het evenement toe in de subtitel",
   "ai.magicStart.sugg.generale": "Dit is een startpunt: verplaats, wijzig, verwijder",
+  "magicLayers.puntoArmato": "Wijs het object aan met een punt",
+  "magicLayers.puntoOn": "Klik nu op het object in de foto",
+  "magicLayers.puntoPreso": "Punt opgeslagen: de segmentatie kijkt daar",
+  "magicLayers.puntoImmagine": "Klik op een afbeelding om het punt te zetten",
 };

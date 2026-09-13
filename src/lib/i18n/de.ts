@@ -3268,4 +3268,8 @@ export const de: Record<TranslationKey, string> = {
   "ai.magicStart.sugg.citazione": "Das Zitat ist der große Titel: ersetze es mit deinem",
   "ai.magicStart.sugg.annuncio": "Füge das Datum des Ereignisses im Untertitel hinzu",
   "ai.magicStart.sugg.generale": "Das ist ein Ausgangspunkt: verschieben, ändern, löschen",
+  "magicLayers.puntoArmato": "Objekt mit einem Punkt markieren",
+  "magicLayers.puntoOn": "Klicke jetzt auf das Objekt im Bild",
+  "magicLayers.puntoPreso": "Punkt gespeichert: Die Segmentierung schaut dort hin",
+  "magicLayers.puntoImmagine": "Klicke auf ein Bild, um den Punkt zu setzen",
 };

@@ -3275,4 +3275,8 @@ export const ko: Record<TranslationKey, string> = {
   "ai.magicStart.sugg.citazione": "인용문이 큰 제목이에요. 여러분의 문구로 바꿔 보세요",
   "ai.magicStart.sugg.annuncio": "부제목에 행사 날짜를 추가하세요",
   "ai.magicStart.sugg.generale": "이것은 시작점이에요. 옮기고, 바꾸고, 지워 보세요",
+  "magicLayers.puntoArmato": "점으로 개체 지정하기",
+  "magicLayers.puntoOn": "이제 사진 속 개체를 클릭하세요",
+  "magicLayers.puntoPreso": "점이 저장되었어요. 거기를 분석할 거예요",
+  "magicLayers.puntoImmagine": "점을 지정하려면 이미지를 클릭하세요",
 };

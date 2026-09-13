@@ -3268,4 +3268,8 @@ export const fi: Record<TranslationKey, string> = {
   "ai.magicStart.sugg.citazione": "Sitaatti on suuri otsikko: korvaa se omallasi",
   "ai.magicStart.sugg.annuncio": "Lisää tapahtuman päivä alleikkatekstiin",
   "ai.magicStart.sugg.generale": "Tämä on lähtökohta: siirrä, muuta, poista",
+  "magicLayers.puntoArmato": "Osoita kohde pisteellä",
+  "magicLayers.puntoOn": "Napsuta nyt kohdetta kuvassa",
+  "magicLayers.puntoPreso": "Piste tallennettu: segmentointi katsoo sinne",
+  "magicLayers.puntoImmagine": "Aseta piste napsauttamalla kuvaa",
 };

@@ -3268,4 +3268,8 @@ export const sl: Record<TranslationKey, string> = {
   "ai.magicStart.sugg.citazione": "Citat je velik naslov: zamenjajte ga s svojim",
   "ai.magicStart.sugg.annuncio": "Dodajte datum dogodka v podnaslov",
   "ai.magicStart.sugg.generale": "To je izhodišče: premikajte, spreminjajte, brisite",
+  "magicLayers.puntoArmato": "Označite predmet s točko",
+  "magicLayers.puntoOn": "Zdaj kliknite predmet na fotografiji",
+  "magicLayers.puntoPreso": "Točka shranjena: segmentacija bo gledala tja",
+  "magicLayers.puntoImmagine": "Kliknite na sliko, da nastavite točko",
 };

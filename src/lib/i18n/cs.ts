@@ -3268,4 +3268,8 @@ export const cs: Record<TranslationKey, string> = {
   "ai.magicStart.sugg.citazione": "Citace je velký titulek: nahraďte ji svou",
   "ai.magicStart.sugg.annuncio": "Přidejte datum akce do podtitulu",
   "ai.magicStart.sugg.generale": "Tohle je výchozí bod: posouvejte, změňte, smažte",
+  "magicLayers.puntoArmato": "Označte objekt bodem",
+  "magicLayers.puntoOn": "Teď klikněte na objekt ve fotografii",
+  "magicLayers.puntoPreso": "Bod uložen: segmentace se tam podívá",
+  "magicLayers.puntoImmagine": "Klikněte na obrázek a zvolte bod",
 };
