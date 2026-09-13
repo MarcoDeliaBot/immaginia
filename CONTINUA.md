@@ -194,6 +194,27 @@ fine-righe). Secco → applica → controllo: tutti puliti. **Fase 2**
 (Ridimensiona col DPI del documento) pronta in LETTERA-373; **Fase 3**
 (l'esportatore) si scrive ora che il 275 è fuso.
 
+## 13 settembre 2026 — La 285: il libro collaborativo è agganciato alla navbar
+
+Fusa la **285** (voce 151/316, `bfc2f881`): il pannello orfano di 161 righe è
+vivo — voce **«Il libro collaborativo»** nel menu Condividi accanto al QR,
+identità di sessione («autore» con sessione, «lettore» senza), libroId =
+projectId, pagina = la pagina attiva letta all'apertura, **un solo Annulla
+per operazione confermata** (la conferma del server arma «Annulla», il valore
+già fuso non si riscrive — difetto colto dal browser e curato), polling 2500
+ms col gancio E2E del repo, e la **nota effimera sempre visibile** (la
+persistenza è in memoria del processo: tappa A dichiarata, la tranche B con
+persistenza vera e trasporto della 134 resta in coda). Prove verificate:
+libro-agganciato-285 **10/10** (due sessioni convergono, l'Annulla riscrive
+il valore di prima, a un lettore la rotta non scrive) + browser **11/11**
+(Anna → Bruno, Bruno → Anna, stesso libro fuso; l'identità nelle due sessioni
+di prova passa dal gancio dichiarato __LIBRO_AUTORE__, perché un mock su
+/api/auth/session non verrebbe mai chiamato — misurato con sonda).
+Non-regressione: navbar-share 7/0, grid-guides 12/12. Suite **6443/0**,
+typecheck 0, i18n 0 difetti, coerenza **1047/1047**. In demo senza account il
+pannello si apre in sola lettura (rotta 401 + ruolo lettore): voluto, per la
+filosofia «nascondere non è vietare».
+
 ## 13 settembre 2026 — Recupero: i quattro rami vecchi tornano su main + la patch push-main-sicuro
 
 Recuperati i quattro rami mai fusi (**339 reel, 341 punto interrogativo, 342
