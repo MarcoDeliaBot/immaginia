@@ -203,6 +203,16 @@ const app = new Hono()
       onError: (c) => c.json({ error: "too-large" }, 413),
     }),
   )
+  // ── LA COMMUNITY (voce 125) ────────────────────────────────────────────
+  // Montata PER PRIMA, e non e un dettaglio (misurato su Hono 4.12.31, lettera
+  // 289): montata in coda, la rotta `/:id` di questo file — registrata prima —
+  // catturava `GET /gallery` e la lista della galleria rispondeva 404; montata
+  // in testa, il suo `/gallery` statico vince su `/:id`. Le collisioni vere non
+  // ci sono: la copia resta qui perche tocca quote, transazioni e il contatore
+  // idempotente (`/gallery/:publicationId/copy`, letterale statico: nessuna
+  // gara con i `/:publicationId/*` della community); lettura, ricerca,
+  // segnalazione e moderazione vivono nel modulo dedicato.
+  .route("/gallery", createPlannerCommunityApp())
   .post(
     "/gallery/:publicationId/copy",
     verifyAuth(),
@@ -655,13 +665,6 @@ const app = new Hono()
         return unavailable(c);
       }
     },
-  )
-  // ── LA COMMUNITY (voce 125) ────────────────────────────────────────────
-  // Montata PER ULTIMA, e non e un dettaglio: `/gallery/:publicationId`
-  // intercetterebbe `/gallery/:id/copy` se passasse per prima, e la copia
-  // risponderebbe 404. La copia resta qui perche tocca quote, transazioni e
-  // il contatore idempotente; lettura, ricerca, segnalazione e moderazione
-  // vivono nel modulo dedicato, con il loro accesso ai dati iniettabile.
-  .route("/gallery", createPlannerCommunityApp());
+  );
 
 export default app;
