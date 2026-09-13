@@ -3269,4 +3269,13 @@ export const sq: Record<TranslationKey, string> = {
   "magicLayers.puntoOn": "Tani kliko objektin në foto",
   "magicLayers.puntoPreso": "Pika u regjistrua: segmentimi do të shikojë atje",
   "magicLayers.puntoImmagine": "Kliko mbi një imazh për të caktuar pikën",
+  "scarica.trasparente": "Sfond transparent",
+  "scarica.comprimi": "Kompreso PDF-në (skedar më i lehtë)",
+  "scarica.separati": "Faqe të veçanta (ZIP me PDF)",
+  "scarica.salvaImpostazioni": "Ruaji këto rregullime",
+  "scarica.salvate": "Rregullimet u ruajtën: i gjen herën tjetër",
+  "scarica.pagine.modo.tutte": "Të gjitha",
+  "scarica.pagine.modo.corrente": "Faqja aktuale",
+  "scarica.pagine.modo.personalizza": "Përzgjidh",
+  "scarica.pagine.tutto": "Zgjidh të gjitha",
 };

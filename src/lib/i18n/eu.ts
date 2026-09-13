@@ -3272,4 +3272,13 @@ export const eu: Record<TranslationKey, string> = {
   "magicLayers.puntoOn": "Orain egin klik argazkiko objektuan",
   "magicLayers.puntoPreso": "Puntua gordeta: segmentazioa han begiratuko du",
   "magicLayers.puntoImmagine": "Egin klik irudi batean puntua ezartzeko",
+  "scarica.trasparente": "Atzeko plano gardena",
+  "scarica.comprimi": "Konprimatu PDF (fitxategi arinagoa)",
+  "scarica.separati": "Orrialde bereizirik (ZIP bat PDFekin)",
+  "scarica.salvaImpostazioni": "Gorde ezarpen hauek",
+  "scarica.salvate": "Ezarpenak gordeta: hurrengo batean berriro izango dituzu",
+  "scarica.pagine.modo.tutte": "Denak",
+  "scarica.pagine.modo.corrente": "Uneko orrialdea",
+  "scarica.pagine.modo.personalizza": "Pertsonalizatu",
+  "scarica.pagine.tutto": "Hautatu dena",
 };

@@ -3279,4 +3279,13 @@ export const ar: Record<TranslationKey, string> = {
   "magicLayers.puntoOn": "الآن انقر على الكائن في الصورة",
   "magicLayers.puntoPreso": "تم حفظ النقطة: ستنظر التجزئة هناك",
   "magicLayers.puntoImmagine": "انقر على صورة لتحديد النقطة",
+  "scarica.trasparente": "خلفية شفافة",
+  "scarica.comprimi": "ضغط PDF (ملف أخف)",
+  "scarica.separati": "صفحات منفصلة (ZIP من PDF)",
+  "scarica.salvaImpostazioni": "حفظ هذه الإعدادات",
+  "scarica.salvate": "تم حفظ الإعدادات: ستجدها في المرة القادمة",
+  "scarica.pagine.modo.tutte": "الكل",
+  "scarica.pagine.modo.corrente": "الصفحة الحالية",
+  "scarica.pagine.modo.personalizza": "تخصيص",
+  "scarica.pagine.tutto": "تحديد الكل",
 };

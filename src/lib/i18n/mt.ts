@@ -3272,4 +3272,13 @@ export const mt: Record<TranslationKey, string> = {
   "magicLayers.puntoOn": "Agaħżex okkri l-oġġett fir-ritratt",
   "magicLayers.puntoPreso": "Punt mgħodd: is-segmentazzjoni se tkun hemm",
   "magicLayers.puntoImmagine": "Ikklikkja fuq stampa biex tissettja l-punt",
+  "scarica.trasparente": "Sfond trasparenti",
+  "scarica.comprimi": "Ikkomprimi PDF (fajl iħaffef)",
+  "scarica.separati": "Paġni separati (ZIP ta' PDFs)",
+  "scarica.salvaImpostazioni": "Salva dawn is-settings",
+  "scarica.salvate": "Settings ssejvjati: issibhom l-ħin li ġej",
+  "scarica.pagine.modo.tutte": "Il-koll",
+  "scarica.pagine.modo.corrente": "Il-paġna attwali",
+  "scarica.pagine.modo.personalizza": "Ippersonalizza",
+  "scarica.pagine.tutto": "Agħżel kollox",
 };

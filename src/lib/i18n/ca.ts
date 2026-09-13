@@ -3272,4 +3272,13 @@ export const ca: Record<TranslationKey, string> = {
   "magicLayers.puntoOn": "Ara clica l'objecte de la imatge",
   "magicLayers.puntoPreso": "Punt desat: la segmentació mirarà allà",
   "magicLayers.puntoImmagine": "Clica sobre una imatge per marcar el punt",
+  "scarica.trasparente": "Fons transparent",
+  "scarica.comprimi": "Comprimeix el PDF (fitxer més lleuger)",
+  "scarica.separati": "Pàgines separades (ZIP de PDF)",
+  "scarica.salvaImpostazioni": "Desa aquests ajustos",
+  "scarica.salvate": "Ajustos desats: els tornaràs a trobar la propera vegada",
+  "scarica.pagine.modo.tutte": "Totes",
+  "scarica.pagine.modo.corrente": "Pàgina actual",
+  "scarica.pagine.modo.personalizza": "Personalitza",
+  "scarica.pagine.tutto": "Selecciona-ho tot",
 };

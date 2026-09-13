@@ -3272,4 +3272,13 @@ export const el: Record<TranslationKey, string> = {
   "magicLayers.puntoOn": "Τώρα κάντε κλικ στο αντικείμενο στη φωτογραφία",
   "magicLayers.puntoPreso": "Το σημείο αποθηκεύτηκε: ο τεμαχισμός θα κοιτάξει εκεί",
   "magicLayers.puntoImmagine": "Κάντε κλικ σε μια εικόνα για να ορίσετε το σημείο",
+  "scarica.trasparente": "Διαφανές φόντο",
+  "scarica.comprimi": "Συμπίεση PDF (ελαφρύτερο αρχείο)",
+  "scarica.separati": "Ξεχωριστές σελίδες (ZIP με PDF)",
+  "scarica.salvaImpostazioni": "Αποθήκευση των ρυθμίσεων",
+  "scarica.salvate": "Οι ρυθμίσεις αποθηκεύτηκαν: θα τις βρεις την επόμενη φορά",
+  "scarica.pagine.modo.tutte": "Όλες",
+  "scarica.pagine.modo.corrente": "Τρέχουσα σελίδα",
+  "scarica.pagine.modo.personalizza": "Προσαρμογή",
+  "scarica.pagine.tutto": "Επιλογή όλων",
 };

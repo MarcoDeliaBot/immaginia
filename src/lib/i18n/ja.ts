@@ -3279,4 +3279,13 @@ export const ja: Record<TranslationKey, string> = {
   "magicLayers.puntoOn": "写真の中のオブジェクトをクリックしてください",
   "magicLayers.puntoPreso": "点を記録しました。その場所をセグメント化します",
   "magicLayers.puntoImmagine": "点を指定するには画像をクリックしてください",
+  "scarica.trasparente": "背景を透過",
+  "scarica.comprimi": "PDFを圧縮（軽いファイル）",
+  "scarica.separati": "ページ分割（PDFのZIP）",
+  "scarica.salvaImpostazioni": "設定を保存",
+  "scarica.salvate": "設定を保存しました。次回も同じ設定になります",
+  "scarica.pagine.modo.tutte": "すべて",
+  "scarica.pagine.modo.corrente": "現在のページ",
+  "scarica.pagine.modo.personalizza": "カスタマイズ",
+  "scarica.pagine.tutto": "すべて選択",
 };

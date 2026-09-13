@@ -3272,4 +3272,13 @@ export const uk: Record<TranslationKey, string> = {
   "magicLayers.puntoOn": "Тепер клацніть об'єкт на фото",
   "magicLayers.puntoPreso": "Точку збережено: сегментація дивитиметься туди",
   "magicLayers.puntoImmagine": "Клацніть на зображення, щоб поставити точку",
+  "scarica.trasparente": "Прозорий фон",
+  "scarica.comprimi": "Стиснути PDF (легший файл)",
+  "scarica.separati": "Окремі сторінки (ZIP із PDF)",
+  "scarica.salvaImpostazioni": "Зберегти ці налаштування",
+  "scarica.salvate": "Налаштування збережено: повернуться наступного разу",
+  "scarica.pagine.modo.tutte": "Усі",
+  "scarica.pagine.modo.corrente": "Поточна сторінка",
+  "scarica.pagine.modo.personalizza": "Вибрати сторінки",
+  "scarica.pagine.tutto": "Вибрати все",
 };

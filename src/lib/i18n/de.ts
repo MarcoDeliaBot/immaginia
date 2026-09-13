@@ -3272,4 +3272,13 @@ export const de: Record<TranslationKey, string> = {
   "magicLayers.puntoOn": "Klicke jetzt auf das Objekt im Bild",
   "magicLayers.puntoPreso": "Punkt gespeichert: Die Segmentierung schaut dort hin",
   "magicLayers.puntoImmagine": "Klicke auf ein Bild, um den Punkt zu setzen",
+  "scarica.trasparente": "Transparenter Hintergrund",
+  "scarica.comprimi": "PDF komprimieren (leichtere Datei)",
+  "scarica.separati": "Getrennte Seiten (ZIP aus PDFs)",
+  "scarica.salvaImpostazioni": "Diese Einstellungen speichern",
+  "scarica.salvate": "Einstellungen gespeichert: beim nächsten Mal sind sie da",
+  "scarica.pagine.modo.tutte": "Alle",
+  "scarica.pagine.modo.corrente": "Aktuelle Seite",
+  "scarica.pagine.modo.personalizza": "Auswählen",
+  "scarica.pagine.tutto": "Alle auswählen",
 };

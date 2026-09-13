@@ -3272,4 +3272,13 @@ export const fi: Record<TranslationKey, string> = {
   "magicLayers.puntoOn": "Napsuta nyt kohdetta kuvassa",
   "magicLayers.puntoPreso": "Piste tallennettu: segmentointi katsoo sinne",
   "magicLayers.puntoImmagine": "Aseta piste napsauttamalla kuvaa",
+  "scarica.trasparente": "Läpinäkyvä tausta",
+  "scarica.comprimi": "Pakkaa PDF (kevyempi tiedosto)",
+  "scarica.separati": "Erilliset sivut (ZIP PDFeistä)",
+  "scarica.salvaImpostazioni": "Tallenna nämä asetukset",
+  "scarica.salvate": "Asetukset tallennettu: löydät ne seuraavalla kerralla",
+  "scarica.pagine.modo.tutte": "Kaikki",
+  "scarica.pagine.modo.corrente": "Nykyinen sivu",
+  "scarica.pagine.modo.personalizza": "Mukauta",
+  "scarica.pagine.tutto": "Valitse kaikki",
 };

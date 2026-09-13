@@ -3272,4 +3272,13 @@ export const lt: Record<TranslationKey, string> = {
   "magicLayers.puntoOn": "Dabar spustelėkite objektą nuotraukoje",
   "magicLayers.puntoPreso": "Taškas išsaugotas: segmentavimas žiūrės ten",
   "magicLayers.puntoImmagine": "Spustelėkite ant vaizdo, kad nustatytumėte tašką",
+  "scarica.trasparente": "Skaidrus fonas",
+  "scarica.comprimi": "Suspausti PDF (lengvesnis failas)",
+  "scarica.separati": "Atskiri puslapiai (ZIP su PDF)",
+  "scarica.salvaImpostazioni": "Įrašyti šiuos nustatymus",
+  "scarica.salvate": "Nustatymai išsaugoti: rasite juos kitą kartą",
+  "scarica.pagine.modo.tutte": "Visi",
+  "scarica.pagine.modo.corrente": "Esamas puslapis",
+  "scarica.pagine.modo.personalizza": "Pasirinkti savo",
+  "scarica.pagine.tutto": "Pasirinkti viską",
 };

@@ -52,7 +52,7 @@ export interface Exporters {
     qualita?: number | OpzioniRaster,
   ) => Record<string, unknown>;
   savePng: (filename?: string, opzioni?: OpzioniRaster) => void;
-  saveSvg: (filename?: string) => void;
+  saveSvg: (filename?: string, opzioni?: { trasparente?: boolean }) => void;
   savePngTransparent: (filename?: string, opzioni?: OpzioniRaster) => void;
   saveJpg: (filename?: string, opzioni?: OpzioniRaster) => void;
   /** Torna `false` se il browser non sa produrre WebP: vedi la nota su `saveWebp`. */
@@ -64,7 +64,7 @@ export interface Exporters {
      * con bleed attivo; il margine lo misura il rettangolo di bleed in tela.
      * VOCE 290 (incarico 105): `pagine` = indici 1-based; assente o vuoto =
      * tutte; gli indici fuori intervallo si ignorano. */
-    opzioni?: { segniTaglio?: boolean; pagine?: number[] },
+    opzioni?: { segniTaglio?: boolean; pagine?: number[]; comprimi?: boolean; separati?: boolean },
   ) => Promise<void>;
   savePsd: (filename?: string) => Promise<void>;
   saveGif: (filename?: string) => Promise<void>;
@@ -228,8 +228,17 @@ export const createExporters = (ctx: ExporterCtx): Exporters => {
 
   // SVG VETTORIALE VERO (#65) — prima scaricava un PNG rinominato .svg.
   // Gratis da noi, Canva lo tiene nel piano Pro.
-  const saveSvg = (filename?: string) => {
+  const saveSvg = (
+    filename?: string,
+    opzioni?: { trasparente?: boolean },
+  ) => {
     const ws = getWorkspace() as fabric.Rect;
+
+    // VOCE 297 (242): con `trasparente` il fondo del foglio si toglie per la
+    // foto e si rimette dopo (l'idioma di savePngTransparent, qui sotto).
+    const fondoPrima = ws.fill;
+    const senzaFondo = opzioni?.trasparente === true;
+    if (senzaFondo) ws.set({ fill: "" });
 
     const svg = withExportObjectsHidden(() =>
       (canvas as any).toSVG({
@@ -243,6 +252,7 @@ export const createExporters = (ctx: ExporterCtx): Exporters => {
         },
       }),
     );
+    if (senzaFondo) ws.set({ fill: fondoPrima });
 
     const dataUrl = `data:image/svg+xml;charset=utf-8,${encodeURIComponent(svg)}`;
     if (!downloadFile(dataUrl, "svg", filename)) return;
@@ -319,7 +329,14 @@ export const createExporters = (ctx: ExporterCtx): Exporters => {
   const savePdf = async (
     filename?: string,
     variant: "standard" | "stampa" = "standard",
-    opzioni?: { segniTaglio?: boolean; pagine?: number[] },
+    opzioni?: {
+      segniTaglio?: boolean;
+      pagine?: number[];
+      /** VOCE 297 (242): pagine in JPEG 0,85 invece di PNG. */
+      comprimi?: boolean;
+      /** VOCE 297 (242): un PDF per pagina, in uno ZIP unico. */
+      separati?: boolean;
+    },
   ) => {
     const multiplier = variant === "stampa" ? 3 : 1;
     // VOCE 19 (pezzo 3): il margine dei segni È il bleed già in tela (voce
@@ -352,6 +369,37 @@ export const createExporters = (ctx: ExporterCtx): Exporters => {
     const scelte = filtraPagine(pagesRef.current, opzioni?.pagine);
     if (scelte.avviso)
       console.warn("pagine di export fuori intervallo: esporto tutte");
+    // VOCE 297 (242): «Separati» = un PDF per pagina dentro uno ZIP unico
+    // (N download a raffica farebbero scattare il blocco del browser).
+    if (opzioni?.separati === true) {
+      const { default: JSZip } = await import("jszip");
+      const zip = new JSZip();
+      const base = sanitizeFilename(filename);
+      for (let i = 0; i < scelte.pagine.length; i++) {
+        const pdfUno = await buildEditorPagesPdf({
+          canvas,
+          workspace: getWorkspace() as fabric.Object,
+          pages: [scelte.pagine[i]],
+          activePageId: activePageIdRef.current,
+          multiplier,
+          segniTaglio: conSegni,
+          bleedPx: conSegni ? bleedPx : 0,
+          comprimi: opzioni?.comprimi === true,
+        });
+        zip.file(`${base}-${i + 1}.pdf`, pdfUno.output("arraybuffer"));
+      }
+      const zipBlob = await zip.generateAsync({ type: "blob" });
+      const zipUrl = URL.createObjectURL(zipBlob);
+      // lo scaricamento passa dall'IMBUTO classificato (downloadFile): la
+      // via manuale con <a> a mano era la via non classificata che il
+      // test dell'inventario ha beccato
+      downloadFile(zipUrl, "zip", `${base}-pagine`);
+      logClientActivity("export.pdf", undefined, "separati");
+      trackExport("pdf-separati");
+      autoZoom();
+      return;
+    }
+
     const pdf = await buildEditorPagesPdf({
       canvas,
       workspace: getWorkspace() as fabric.Object,
@@ -360,6 +408,7 @@ export const createExporters = (ctx: ExporterCtx): Exporters => {
       multiplier,
       segniTaglio: conSegni,
       bleedPx: conSegni ? bleedPx : 0,
+      comprimi: opzioni?.comprimi === true,
     });
 
     const base = sanitizeFilename(filename);

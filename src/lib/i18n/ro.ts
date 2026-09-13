@@ -3272,4 +3272,13 @@ export const ro: Record<TranslationKey, string> = {
   "magicLayers.puntoOn": "Acum dă clic pe obiectul din poză",
   "magicLayers.puntoPreso": "Punct salvat: segmentarea se va uita acolo",
   "magicLayers.puntoImmagine": "Dă clic pe o imagine pentru a fixa punctul",
+  "scarica.trasparente": "Fundal transparent",
+  "scarica.comprimi": "Comprimă PDF (fișier mai ușor)",
+  "scarica.separati": "Pagini separate (ZIP cu PDF-uri)",
+  "scarica.salvaImpostazioni": "Salvează aceste setări",
+  "scarica.salvate": "Setări salvate: le găsești și data viitoare",
+  "scarica.pagine.modo.tutte": "Toate",
+  "scarica.pagine.modo.corrente": "Pagina curentă",
+  "scarica.pagine.modo.personalizza": "Personalizat",
+  "scarica.pagine.tutto": "Selectează tot",
 };

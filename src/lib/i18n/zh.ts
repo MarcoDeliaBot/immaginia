@@ -3279,4 +3279,13 @@ export const zh: Record<TranslationKey, string> = {
   "magicLayers.puntoOn": "现在点击照片中的对象",
   "magicLayers.puntoPreso": "已记录点位：分割将看这里",
   "magicLayers.puntoImmagine": "点击一张图片以设置点位",
+  "scarica.trasparente": "透明背景",
+  "scarica.comprimi": "压缩 PDF（文件更小）",
+  "scarica.separati": "分开的页面（PDF 的 ZIP）",
+  "scarica.salvaImpostazioni": "保存这些设置",
+  "scarica.salvate": "设置已保存：下次自动恢复",
+  "scarica.pagine.modo.tutte": "全部",
+  "scarica.pagine.modo.corrente": "当前页面",
+  "scarica.pagine.modo.personalizza": "自定义",
+  "scarica.pagine.tutto": "全选",
 };

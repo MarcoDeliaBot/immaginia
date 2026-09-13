@@ -3272,4 +3272,13 @@ export const et: Record<TranslationKey, string> = {
   "magicLayers.puntoOn": "Klõpsa nüüd pildil olevale objektile",
   "magicLayers.puntoPreso": "Punkt salvestatud: segmentaerimine vaatab sinna",
   "magicLayers.puntoImmagine": "Punkti määramiseks klõpsa pildil",
+  "scarica.trasparente": "Läbipaistev taust",
+  "scarica.comprimi": "Tihenda PDF (kerkem fail)",
+  "scarica.separati": "Eraldi leheküljed (ZIP PDFidest)",
+  "scarica.salvaImpostazioni": "Salvesta need seaded",
+  "scarica.salvate": "Seaded salvestatud: leiad need järgmisel korral",
+  "scarica.pagine.modo.tutte": "Kõik",
+  "scarica.pagine.modo.corrente": "Praegune lehekülg",
+  "scarica.pagine.modo.personalizza": "Kohanda",
+  "scarica.pagine.tutto": "Vali kõik",
 };

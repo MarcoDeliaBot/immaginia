@@ -3272,4 +3272,13 @@ export const hr: Record<TranslationKey, string> = {
   "magicLayers.puntoOn": "Sada kliknite na objekt na fotografiji",
   "magicLayers.puntoPreso": "Točka spremljena: segmentacija će gledati tamo",
   "magicLayers.puntoImmagine": "Kliknite na sliku da postavite točku",
+  "scarica.trasparente": "Prozirna pozadina",
+  "scarica.comprimi": "Komprimiraj PDF (lakša datoteka)",
+  "scarica.separati": "Odvojene stranice (ZIP s PDF-ovima)",
+  "scarica.salvaImpostazioni": "Spremi ove postavke",
+  "scarica.salvate": "Postavke spremljene: vidjet ćeš ih sljedeći put",
+  "scarica.pagine.modo.tutte": "Sve",
+  "scarica.pagine.modo.corrente": "Trenutna stranica",
+  "scarica.pagine.modo.personalizza": "Prilagodi",
+  "scarica.pagine.tutto": "Odaberi sve",
 };

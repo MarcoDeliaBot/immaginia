@@ -3272,4 +3272,13 @@ export const hu: Record<TranslationKey, string> = {
   "magicLayers.puntoOn": "Most kattints a kép objektumára",
   "magicLayers.puntoPreso": "Pont mentve: a szegmentáció ide fog nézni",
   "magicLayers.puntoImmagine": "Kattints egy képre a pont kijelöléséhez",
+  "scarica.trasparente": "Átlátszó háttér",
+  "scarica.comprimi": "PDF tömörítése (könnyebb fájl)",
+  "scarica.separati": "Külön oldalak (PDF-ek ZIP-ben)",
+  "scarica.salvaImpostazioni": "Beállítások mentése",
+  "scarica.salvate": "Beállítások mentve: legközelebb is meglesznak",
+  "scarica.pagine.modo.tutte": "Mind",
+  "scarica.pagine.modo.corrente": "Aktuális oldal",
+  "scarica.pagine.modo.personalizza": "Testreszabás",
+  "scarica.pagine.tutto": "Mindet kijelöli",
 };

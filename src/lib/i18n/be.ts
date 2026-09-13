@@ -3272,4 +3272,13 @@ export const be: Record<TranslationKey, string> = {
   "magicLayers.puntoOn": "Цяпер націсніце на аб'ект на фота",
   "magicLayers.puntoPreso": "Кропка захавана: сегментацыя глядзіць туды",
   "magicLayers.puntoImmagine": "Націсніце на выяву, каб паставіць кропку",
+  "scarica.trasparente": "Празны фон",
+  "scarica.comprimi": "Сціснуць PDF (лягчэйшы файл)",
+  "scarica.separati": "Асобныя старонкі (ZIP з PDF)",
+  "scarica.salvaImpostazioni": "Захаваць гэтыя налады",
+  "scarica.salvate": "Налады захаваны: вернуцца наступным разам",
+  "scarica.pagine.modo.tutte": "Усе",
+  "scarica.pagine.modo.corrente": "Бягучая старонка",
+  "scarica.pagine.modo.personalizza": "Уласны выбар",
+  "scarica.pagine.tutto": "Выбраць усё",
 };

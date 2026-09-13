@@ -3272,4 +3272,13 @@ export const bg: Record<TranslationKey, string> = {
   "magicLayers.puntoOn": "Сега кликнете върху обекта в снимката",
   "magicLayers.puntoPreso": "Точката е запазена: сегментацията ще гледа там",
   "magicLayers.puntoImmagine": "Кликнете върху изображение, за да зададете точката",
+  "scarica.trasparente": "Прозрачен фон",
+  "scarica.comprimi": "Компресирай PDF (по-лек файл)",
+  "scarica.separati": "Отделни страници (ZIP с PDF)",
+  "scarica.salvaImpostazioni": "Запази тези настройки",
+  "scarica.salvate": "Настройките са запазени: ще ги видите следващия път",
+  "scarica.pagine.modo.tutte": "Всички",
+  "scarica.pagine.modo.corrente": "Текуща страница",
+  "scarica.pagine.modo.personalizza": "Персонализирай",
+  "scarica.pagine.tutto": "Избери всички",
 };

@@ -3272,4 +3272,13 @@ export const cs: Record<TranslationKey, string> = {
   "magicLayers.puntoOn": "Teď klikněte na objekt ve fotografii",
   "magicLayers.puntoPreso": "Bod uložen: segmentace se tam podívá",
   "magicLayers.puntoImmagine": "Klikněte na obrázek a zvolte bod",
+  "scarica.trasparente": "Průhledné pozadí",
+  "scarica.comprimi": "Komprimovat PDF (menší soubor)",
+  "scarica.separati": "Samostatné strany (ZIP s PDF)",
+  "scarica.salvaImpostazioni": "Uložit tato nastavení",
+  "scarica.salvate": "Nastavení uloženo: najdete je příště",
+  "scarica.pagine.modo.tutte": "Vše",
+  "scarica.pagine.modo.corrente": "Aktuální strana",
+  "scarica.pagine.modo.personalizza": "Přizpůsobit",
+  "scarica.pagine.tutto": "Vybrat vše",
 };

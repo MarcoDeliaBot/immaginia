@@ -3272,4 +3272,13 @@ export const is: Record<TranslationKey, string> = {
   "magicLayers.puntoOn": "Smelltu nú á hlutinn í myndinni",
   "magicLayers.puntoPreso": "Punktur vistaður: segmentun mun skoða þar",
   "magicLayers.puntoImmagine": "Smelltu á mynd til að setja punkturinn",
+  "scarica.trasparente": "Gegnsæur bakgrunnur",
+  "scarica.comprimi": "Þjappa PDF (léttari skrá)",
+  "scarica.separati": "Aðskildar síður (ZIP með PDF)",
+  "scarica.salvaImpostazioni": "Vista þessar stillingar",
+  "scarica.salvate": "Stillingar vistaðar: þú finnur þær næst",
+  "scarica.pagine.modo.tutte": "Allar",
+  "scarica.pagine.modo.corrente": "Núverandi síða",
+  "scarica.pagine.modo.personalizza": "Sérsníða",
+  "scarica.pagine.tutto": "Velja allt",
 };

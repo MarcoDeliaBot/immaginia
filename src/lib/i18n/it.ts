@@ -3272,4 +3272,13 @@ export const it: Record<TranslationKey, string> = {
   "magicLayers.puntoOn": "Adesso clicca l'oggetto nella foto",
   "magicLayers.puntoPreso": "Punto registrato: la segmentazione guarderà lì",
   "magicLayers.puntoImmagine": "Clicca sopra un'immagine per indicare il punto",
+  "scarica.trasparente": "Sfondo trasparente",
+  "scarica.comprimi": "Comprimi PDF (file più leggero)",
+  "scarica.separati": "Pagine separate (ZIP di PDF)",
+  "scarica.salvaImpostazioni": "Salva impostazioni",
+  "scarica.salvate": "Impostazioni salvate: le ritrovi alla prossima volta",
+  "scarica.pagine.modo.tutte": "Tutte",
+  "scarica.pagine.modo.corrente": "Pagina corrente",
+  "scarica.pagine.modo.personalizza": "Personalizza",
+  "scarica.pagine.tutto": "Seleziona tutto",
 };

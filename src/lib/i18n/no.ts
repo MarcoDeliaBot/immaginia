@@ -3272,4 +3272,13 @@ export const no: Record<TranslationKey, string> = {
   "magicLayers.puntoOn": "Klikk nå på objektet i bildet",
   "magicLayers.puntoPreso": "Punkt lagret: segmenteringen ser der",
   "magicLayers.puntoImmagine": "Klikk på et bilde for å sette punktet",
+  "scarica.trasparente": "Gjennomsiktig bakgrunn",
+  "scarica.comprimi": "Komprimer PDF (lettere fil)",
+  "scarica.separati": "Separate sider (ZIP med PDFer)",
+  "scarica.salvaImpostazioni": "Lagre disse innstillingene",
+  "scarica.salvate": "Innstillinger lagret: du finner dem neste gang",
+  "scarica.pagine.modo.tutte": "Alle",
+  "scarica.pagine.modo.corrente": "Nåværende side",
+  "scarica.pagine.modo.personalizza": "Tilpass",
+  "scarica.pagine.tutto": "Velg alle",
 };
