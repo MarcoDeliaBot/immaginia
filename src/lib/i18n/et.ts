@@ -3297,4 +3297,7 @@ export const et: Record<TranslationKey, string> = {
   "np.unita.in": "tolli",
   "np.unita.label": "Ühikud",
   "scarica.fisico": "Leht: {{larghezza}} × {{altezza}} {{unita}} {{dpi}} DPI juures",
+  "resize.tecnico": "Ühikud ja kvaliteet",
+  "resize.dpi": "punkti tolli kohta (trükikvaliteet)",
+  "resize.dpiNota": "Muuda DPI-d: pikslid mõõdetakse ümber, dokumendi füüsiline suurus jääb.",
 };

@@ -3294,4 +3294,7 @@ export const sq: Record<TranslationKey, string> = {
   "np.unita.in": "inç",
   "np.unita.label": "Njësitë",
   "scarica.fisico": "Fletë: {{larghezza}} × {{altezza}} {{unita}} me {{dpi}} DPI",
+  "resize.tecnico": "Njësitë dhe cilësia",
+  "resize.dpi": "pikë për inç (cilësia e printimit)",
+  "resize.dpiNota": "Ndryshoni DPI: pikselat ri shkallëzohen, madhësia fizike e dokumentit mbetet.",
 };

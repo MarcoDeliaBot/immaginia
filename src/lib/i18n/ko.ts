@@ -3304,4 +3304,7 @@ export const ko: Record<TranslationKey, string> = {
   "np.unita.in": "인치",
   "np.unita.label": "단위",
   "scarica.fisico": "용지: {{larghezza}} × {{altezza}} {{unita}}, {{dpi}} DPI",
+  "resize.tecnico": "단위 및 품질",
+  "resize.dpi": "DPI(인쇄 품질)",
+  "resize.dpiNota": "DPI를 변경하면: 픽셀이 다시 조정되고 문서의 실제 크기는 그대로 유지됩니다.",
 };

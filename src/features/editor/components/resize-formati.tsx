@@ -18,7 +18,10 @@ import type { LucideIcon } from "lucide-react";
 
 import { RETI_SOCIAL } from "@/lib/social-formats";
 import { LOGHI_SOCIAL } from "@/features/editor/catalogs/resize-loghi-social";
-import { etichettaMisura, type UnitàMisura } from "@/lib/unita-misura";
+import type { UnitàMisura } from "@/lib/unita-misura";
+// Voce 288/184 Fase 2 (lettera 373): l'etichetta del preset legge il DPI del
+// documento (a 96 = la tavola di sempre).
+import { daPxConDpi } from "@/lib/server/misura-fisica";
 import { useI18n, type TranslationKey } from "@/lib/i18n";
 import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
@@ -61,6 +64,8 @@ const GRUPPI_FISSI: {
 interface RidimensionaFormatiProps {
   unità: UnitàMisura;
   decimale: string;
+  // Voce 288/184 Fase 2 (lettera 373): il DPI del documento per le etichette.
+  dpi: number;
   eScelto: (w: number, h: number) => boolean;
   suScelta: (w: number, h: number) => void;
 }
@@ -68,6 +73,7 @@ interface RidimensionaFormatiProps {
 export const RidimensionaFormati = ({
   unità,
   decimale,
+  dpi,
   eScelto,
   suScelta,
 }: RidimensionaFormatiProps) => {
@@ -232,7 +238,7 @@ export const RidimensionaFormati = ({
                       >
                         <span className="min-w-0 truncate">{t(f.key)}</span>
                         <span className="flex shrink-0 items-center gap-1.5 text-min font-normal tabular-nums text-muted-foreground">
-                          {etichettaMisura(f.w, f.h, unità, decimale)}
+                          {daPxConDpi(f.w, unità, dpi)} × {daPxConDpi(f.h, unità, dpi)} {unità}
                           {scelto && (
                             <span className="flex size-[18px] items-center justify-center rounded-full bg-marchio-testo text-primary-foreground">
                               <Check className="size-3" aria-hidden="true" />

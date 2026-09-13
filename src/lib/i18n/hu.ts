@@ -3297,4 +3297,7 @@ export const hu: Record<TranslationKey, string> = {
   "np.unita.in": "hüvelyk",
   "np.unita.label": "Egységek",
   "scarica.fisico": "Lap: {{larghezza}} × {{altezza}} {{unita}}, {{dpi}} DPI",
+  "resize.tecnico": "Egységek és minőség",
+  "resize.dpi": "pont hüvelykenként (nyomtatási minőség)",
+  "resize.dpiNota": "DPI módosítása: a pixelek átarányzódnak, a dokumentum fizikai mérete marad.",
 };

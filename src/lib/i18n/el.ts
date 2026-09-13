@@ -3297,4 +3297,7 @@ export const el: Record<TranslationKey, string> = {
   "np.unita.in": "ίντσες",
   "np.unita.label": "Μονάδες",
   "scarica.fisico": "Φύλλο: {{larghezza}} × {{altezza}} {{unita}} στις {{dpi}} DPI",
+  "resize.tecnico": "Μονάδες & ποιότητα",
+  "resize.dpi": "κουκκίδες ανά ίντσα (ποιότητα εκτύπωσης)",
+  "resize.dpiNota": "Αλλάξτε DPI: τα pixels επανυπολογίζονται, το φυσικό μέγεθος του εγγράφου παραμένει.",
 };

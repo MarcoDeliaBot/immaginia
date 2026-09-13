@@ -3297,4 +3297,7 @@ export const is: Record<TranslationKey, string> = {
   "np.unita.in": "tommu",
   "np.unita.label": "Einingar",
   "scarica.fisico": "Blað: {{larghezza}} × {{altezza}} {{unita}} við {{dpi}} DPI",
+  "resize.tecnico": "Einingar og gæði",
+  "resize.dpi": "punktar á tommu (prentgæði)",
+  "resize.dpiNota": "Breyttu DPI: mynddílar endurskalaðast, raunveruleg stærð skjalsins helst.",
 };

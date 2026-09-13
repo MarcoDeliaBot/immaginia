@@ -3297,4 +3297,7 @@ export const pl: Record<TranslationKey, string> = {
   "np.unita.in": "cale",
   "np.unita.label": "Jednostki",
   "scarica.fisico": "Arkusz: {{larghezza}} × {{altezza}} {{unita}} przy {{dpi}} DPI",
+  "resize.tecnico": "Jednostki i jakość",
+  "resize.dpi": "punktów na cal (jakość druku)",
+  "resize.dpiNota": "Zmień DPI: piksele zostaną przeliczone, fizyczny rozmiar dokumentu pozostanie.",
 };

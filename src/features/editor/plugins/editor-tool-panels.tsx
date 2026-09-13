@@ -31,6 +31,12 @@ export interface EditorToolPanelProps {
   editor: Editor | undefined;
   activeTool: ActiveTool;
   onChangeActiveTool: (tool: ActiveTool) => void;
+  // Voce 288/184 Fase 2 (lettera 373): l'intenzione del documento, per i
+  // pannelli che la rispettano (Ridimensiona). Opzionale: le altre superfici
+  // non la conoscono e non la chiedono.
+  unitaProgetto?: "px" | "mm" | "cm" | "in";
+  dpiProgetto?: number;
+  projectId?: string;
 }
 
 // Skeleton mostrato per la frazione di secondo in cui il chunk del pannello si

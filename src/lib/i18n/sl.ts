@@ -3297,4 +3297,7 @@ export const sl: Record<TranslationKey, string> = {
   "np.unita.in": "palcev",
   "np.unita.label": "Enotice",
   "scarica.fisico": "List: {{larghezza}} × {{altezza}} {{unita}} pri {{dpi}} DPI",
+  "resize.tecnico": "Enote in kakovost",
+  "resize.dpi": "točk na palec (kakovost tiska)",
+  "resize.dpiNota": "Spremenite DPI: piksle se prerazredejo, fizična velikost dokumenta ostane.",
 };

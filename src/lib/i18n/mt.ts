@@ -3297,4 +3297,7 @@ export const mt: Record<TranslationKey, string> = {
   "np.unita.in": "pulzieri",
   "np.unita.label": "Unitajiet",
   "scarica.fisico": "Waraq: {{larghezza}} × {{altezza}} {{unita}} f'{{dpi}} DPI",
+  "resize.tecnico": "Unitajiet u kwalità",
+  "resize.dpi": "punti għal kull pulzier (kwalità tal-ipprintjar)",
+  "resize.dpiNota": "Biddel id-DPI: il-pixeli jerġgħu jiġu skalati, id-daqs fiżiku tad-dokument jibqa'.",
 };

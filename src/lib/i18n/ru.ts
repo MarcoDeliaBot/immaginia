@@ -3294,4 +3294,7 @@ export const ru: Record<TranslationKey, string> = {
   "np.unita.in": "дюймы",
   "np.unita.label": "Единицы",
   "scarica.fisico": "Лист: {{larghezza}} × {{altezza}} {{unita}} при {{dpi}} DPI",
+  "resize.tecnico": "Единицы и качество",
+  "resize.dpi": "точек на дюйм (качество печати)",
+  "resize.dpiNota": "Смените DPI: пиксели пересчитаются, физический размер документа останется.",
 };

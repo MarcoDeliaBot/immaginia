@@ -3297,4 +3297,7 @@ export const sk: Record<TranslationKey, string> = {
   "np.unita.in": "palce",
   "np.unita.label": "Jednotky",
   "scarica.fisico": "List: {{larghezza}} × {{altezza}} {{unita}} pri {{dpi}} DPI",
+  "resize.tecnico": "Jednotky a kvalita",
+  "resize.dpi": "bodov na palec (kvalita tlače)",
+  "resize.dpiNota": "Zmena DPI: pixely sa prepočítajú, fyzická veľkosť dokumentu zostane.",
 };

@@ -480,4 +480,7 @@ export const en = {
   "scarica.pagine.modo.personalizza": "Custom",
   "scarica.pagine.tutto": "Select all",
   "scarica.fisico": "Sheet: {{larghezza}} × {{altezza}} {{unita}} at {{dpi}} DPI",
+  "resize.tecnico": "Units & quality",
+  "resize.dpi": "DPI (print quality)",
+  "resize.dpiNota": "Change the DPI: pixels rescale, the physical size of your document stays.",
 } as const;

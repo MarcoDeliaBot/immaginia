@@ -3297,4 +3297,7 @@ export const bg: Record<TranslationKey, string> = {
   "np.unita.in": "инчове",
   "np.unita.label": "Единици",
   "scarica.fisico": "Лист: {{larghezza}} × {{altezza}} {{unita}} при {{dpi}} DPI",
+  "resize.tecnico": "Единици и качество",
+  "resize.dpi": "точки на инч (качество на печат)",
+  "resize.dpiNota": "Променете DPI: пикселите се преизчисляват, физическият размер на документа остава.",
 };

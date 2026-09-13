@@ -3297,4 +3297,7 @@ export const lv: Record<TranslationKey, string> = {
   "np.unita.in": "collas",
   "np.unita.label": "Vienības",
   "scarica.fisico": "Lapa: {{larghezza}} × {{altezza}} {{unita}} ar {{dpi}} DPI",
+  "resize.tecnico": "Vienības un kvalitāte",
+  "resize.dpi": "punkti collā (drukas kvalitāte)",
+  "resize.dpiNota": "Mainot DPI: pikseļi tiek pārrēķināti, dokumenta fiziskais izmērs paliek.",
 };

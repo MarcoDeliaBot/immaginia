@@ -3297,4 +3297,7 @@ export const hr: Record<TranslationKey, string> = {
   "np.unita.in": "inča",
   "np.unita.label": "Jedinice",
   "scarica.fisico": "List: {{larghezza}} × {{altezza}} {{unita}} pri {{dpi}} DPI",
+  "resize.tecnico": "Jedinice i kvaliteta",
+  "resize.dpi": "točaka po palcu (kvalitet ispisa)",
+  "resize.dpiNota": "Promijenite DPI: pikseli se preračunavaju, fizička veličina dokumenta ostaje.",
 };

@@ -3297,4 +3297,7 @@ export const be: Record<TranslationKey, string> = {
   "np.unita.in": "цалі",
   "np.unita.label": "Адзінкі",
   "scarica.fisico": "Аркуш: {{larghezza}} × {{altezza}} {{unita}} пры {{dpi}} DPI",
+  "resize.tecnico": "Адзінкі і якасць",
+  "resize.dpi": "кропак на цалю (якасць друку)",
+  "resize.dpiNota": "Змяніў DPI: пікселы перерахуюцца, фізічны памер дакумента застаецца.",
 };

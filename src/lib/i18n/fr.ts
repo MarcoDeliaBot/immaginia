@@ -3294,4 +3294,7 @@ export const fr: Record<TranslationKey, string> = {
   "np.unita.in": "pouces",
   "np.unita.label": "Unités",
   "scarica.fisico": "Feuille : {{larghezza}} × {{altezza}} {{unita}} à {{dpi}} DPI",
+  "resize.tecnico": "Unités et qualité",
+  "resize.dpi": "points par pouce (qualité d'impression)",
+  "resize.dpiNota": "Changez les DPI : les pixels se recalculent, la taille physique du document reste.",
 };

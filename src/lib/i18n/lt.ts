@@ -3297,4 +3297,7 @@ export const lt: Record<TranslationKey, string> = {
   "np.unita.in": "coliai",
   "np.unita.label": "Vienetai",
   "scarica.fisico": "Lapas: {{larghezza}} × {{altezza}} {{unita}} esant {{dpi}} DPI",
+  "resize.tecnico": "Vienetai ir kokybė",
+  "resize.dpi": "taškų colyje (spausdinimo kokybė)",
+  "resize.dpiNota": "Keiskite DPI: pikseliai perskaičiuojami, dokumento fizinis dydis lieka.",
 };

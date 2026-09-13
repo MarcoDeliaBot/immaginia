@@ -3297,4 +3297,7 @@ export const nl: Record<TranslationKey, string> = {
   "np.unita.in": "inch",
   "np.unita.label": "Eenheden",
   "scarica.fisico": "Vel: {{larghezza}} × {{altezza}} {{unita}} bij {{dpi}} DPI",
+  "resize.tecnico": "Eenheden & kwaliteit",
+  "resize.dpi": "punten per inch (afdrukkwaliteit)",
+  "resize.dpiNota": "Wijzig de DPI: pixels worden herschaald, de fysieke grootte van het document blijft.",
 };

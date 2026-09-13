@@ -1861,6 +1861,10 @@ export const Editor = ({ initialData, demo, initialTool, ospite }: EditorProps) 
           editor={editor}
           activeTool={activeTool}
           onChangeActiveTool={onChangeActiveTool}
+          // Voce 288/184 Fase 2 (lettera 373): l'intenzione del documento.
+          unitaProgetto={initialData.unitaMisura as "px" | "mm" | "cm" | "in" | undefined}
+          dpiProgetto={initialData.dpi}
+          projectId={initialData.id}
         />
         <main className="relative flex min-w-0 flex-1 flex-col overflow-hidden bg-muted pb-[calc(72px+env(safe-area-inset-bottom))] lg:pb-0">
           <Toolbar
