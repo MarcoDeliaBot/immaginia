@@ -7076,6 +7076,32 @@ for (const { voce, firma } of CRITERI_ENTRATI) {
   );
 }
 
+// ── LETTERA 369 (voce 190): IL VERDETTO SULLA PROVENIENZA PLANNER ───────────
+// La tranche 0 (docs/MISURA-190-planner-provenienza.md) dà il verdetto (b):
+// la provenienza è DETTA nel tipo e registrata su due strati (catalogo con
+// cancello permanente + campi Community), col residuo dichiarato. Il criterio
+// la misura, e il TABELLONE la conta come riga verde.
+{
+  const criterio190 = read("criteri/voce-190.mjs");
+  check(
+    criterio190.includes("export const esegui") &&
+      criterio190.includes("export const voce = 190"),
+    "criteri/voce-190.mjs esiste ed è eseguibile (il verdetto sulla provenienza Planner)",
+  );
+  const rigaTabellone190 = read("docs/TABELLONE.md")
+    .split(/\r?\n/)
+    .find((r) => r.includes("| 190 —"));
+  check(
+    !!rigaTabellone190 && rigaTabellone190.includes("🟢"),
+    "la voce 190 è nel TABELLONE con il criterio verde",
+  );
+  check(
+    roadmap.includes("MISURA-190-planner-provenienza") &&
+      roadmap.includes("la provenienza è DETTA e registrata su due strati"),
+    "il verdetto della 190 è registrato nella riga della voce 127",
+  );
+}
+
 console.log(
   `\n${failures.length ? "✗" : "✓"} roadmap consistency: ${
     total - failures.length

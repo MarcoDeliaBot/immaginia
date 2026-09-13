@@ -785,7 +785,7 @@
 
 **Prossimo passo:** Aggiungere gestione Admin/versionata, traduzioni, ricerca e nuove collezioni licenziate al catalogo built-in già funzionante.
 
-**Confine completo:** Catalogo built-in consegnato: 4 planner, 4 tracker, 5 carte, 3 pattern e 4 temi premium con anteprime PDF vere, compatibilità profilo/formato, piano minimo e provenienza; le dieci famiglie storiche restano Gratis. Restano catalogo dinamico/Admin, revisioni pubblicate, ricerca più ricca, traduzioni editoriali e nuove collezioni con licenza verificata.
+**Confine completo:** Catalogo built-in consegnato: 4 planner, 4 tracker, 5 carte, 3 pattern e 4 temi premium con anteprime PDF vere, compatibilità profilo/formato, piano minimo e provenienza; le dieci famiglie storiche restano Gratis. Restano catalogo dinamico/Admin, revisioni pubblicate, ricerca più ricca, traduzioni editoriali e nuove collezioni con licenza verificata. Verdetto della voce 190 (docs/MISURA-190-planner-provenienza.md): la provenienza è DETTA e registrata su due strati — licenza originale nel tipo del catalogo con cancello permanente di test, e Community con sourceStyleId unico, sourcePublicationId e licenza «non-dichiarata»; il residuo è la crescita dinamica (misura 186), le revisioni pubblicate e le licenze verificate.
 
 ---
 
