@@ -94,6 +94,24 @@ typecheck 0, i18n 0 difetti, coerenza 1047/1047. D1-D5 confermate da ZCode.
 Resta fuori (come da lettera): i 5 toggle avanzati non esistono nel motore; la
 Fase 3 cm/DPI (l'export fisico) si scrive ora che il 275 è fuso.
 
+## 13 settembre 2026 — La 372 in produzione: i centimetri veri entrano nell'editor
+
+Fusa la **372** (cm/DPI Fase 1, «come Canva»): migrazione **0017**
+(`unitaMisura` + `dpi` su project, entrambe assorbite nello snapshot),
+`misura-fisica.ts` puro, i preset di stampa etichettati in centimetri veri
+(«A4 · 21 × 29,7 cm · 300 DPI»), il dialog «Nuovo» che accetta px|mm|cm|in
+con l'eco in px, la rotta projects che registra i due campi. i18n × 36 con
+traduzioni vere. Conti migratore: **18 pendenti / 190 istruzioni / 18
+ricevute / 506 colonne**. **Rito**: un blocco nuovo diagnosticato e curato —
+le ricevute di 0015/0016 registrate ieri portavano l'hash dei file **CRLF**
+(il worktree di ieri), oggi il worktree è **LF** e il migratore rifiutava
+giustamente. Cura definitiva: l'hash delle ricevute si calcola sul contenuto
+**normalizzato a LF** (in `schema-sorgenti.mjs`) — uguale su ogni box — e le
+due righe del registro sono state allineate una tantum (SQL identico, solo
+fine-righe). Secco → applica → controllo: tutti puliti. **Fase 2**
+(Ridimensiona col DPI del documento) pronta in LETTERA-373; **Fase 3**
+(l'esportatore) si scrive ora che il 275 è fuso.
+
 ## 13 settembre 2026 — Recupero: i quattro rami vecchi tornano su main + la patch push-main-sicuro
 
 Recuperati i quattro rami mai fusi (**339 reel, 341 punto interrogativo, 342
