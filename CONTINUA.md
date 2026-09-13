@@ -94,6 +94,23 @@ typecheck 0, i18n 0 difetti, coerenza 1047/1047. D1-D5 confermate da ZCode.
 Resta fuori (come da lettera): i 5 toggle avanzati non esistono nel motore; la
 Fase 3 cm/DPI (l'export fisico) si scrive ora che il 275 è fuso.
 
+## 13 settembre 2026 — La 373: il Ridimensiona parla la lingua del documento (cm/DPI al completo)
+
+Fusa la **373** (voce 288/184 Fase 2, `92f9aa02`): il pannello Ridimensiona
+converte con il **DPI del documento** (i 9 punti che usavano la tavola fissa
+96 ora ereditano dalle props del progetto) e nasce l'**angolo per tecnici**
+«Unità e qualità»: unità del progetto (px|mm|cm|in) e DPI libero 72-1200 con
+scorciatoie — il cambio applica la semantica Canva (la misura fisica resta, i
+pixel si riscalano) e si **persiste via PATCH** (l'undo rimette). Prove
+verificate: misura-fisica-dpi-373 7/7 (96 DPI = identico alla tavola, A4
+2480 → 21,0 cm, 300→150 → 1240 con cm fermi), browser 6/6, px/96 nel vivo
+com'era ieri. **Il cm/DPI è completo in tre fasi** (372 + 373 + 374, tutte
+fuse): l'utente vede i centimetri veri, il tecnico governa tutto, il PDF di
+stampa esce come promesso. Dichiarato: `project_version` eredita
+l'intenzione ma non cresce; i 5 ex-orfani cablati in smoke — la loro prima
+corsa in staging potrebbe aprire cure. Suite **6424/0**, typecheck 0, lint 0,
+i18n 0 difetti, coerenza **1047/1047**.
+
 ## 13 settembre 2026 — La 374: il PDF di stampa esce come promesso (Fase 3, cm/DPI COMPLETO)
 
 Fusa la **374** (voce 288/184, `aaeb6a6f`): **il PDF di stampa esce alla
