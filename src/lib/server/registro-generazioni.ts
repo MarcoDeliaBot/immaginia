@@ -15,6 +15,13 @@ import { db } from "@/db/drizzle";
 // ⚠️ APPEND-ONLY: il writer fa solo INSERT e non lancia mai. Nessuna riga si
 // aggiorna o si cancella; la retention non è stata decisa e finché non lo è
 // il registro ricorda tutto.
+//
+// ── LE OPZIONI (voce 117 tranche opzioni, lettera 268) ──
+// La riga 117 di Marco: «oltre al prompt voglio anche le opzioni che l'utente
+// ha selezionato». `opzioni` è jsonb versioneato: `{ v: 1, …scelte }` — la
+// versione serve a chi leggerà domani, quando le opzioni cambiano nome. Le
+// chiavi sono ID (ratio, stile, …); l'etichetta leggibile la danno i cataloghi
+// alla lettura (IMAGE_STYLES e compagnia).
 // ─────────────────────────────────────────────────────────────────────────────
 
 export interface RigaGenerazione {
@@ -28,13 +35,28 @@ export interface RigaGenerazione {
   costoStimatoEuro?: number;
   /** Frase di contesto: il motivo di un fallimento, la scelta di un ripiego. */
   dettaglio?: string;
+  /** Le opzioni scelte dall'utente, se la rotta le conosce. Versionate ({v: 1}). */
+  opzioni?: Record<string, unknown>;
 }
 
-export const registraGenerazione = async (riga: RigaGenerazione): Promise<void> => {
+/** L'esecuzione iniettabile (idioma quota-persona.ts): le prove passano PGlite. */
+export interface DipendenzeRegistro {
+  execute: (query: never) => Promise<unknown>;
+}
+
+const reali: DipendenzeRegistro = {
+  execute: (query) => db.execute(query),
+};
+
+export const registraGenerazione = async (
+  riga: RigaGenerazione,
+  dip: DipendenzeRegistro = reali,
+): Promise<void> => {
   try {
-    await db.execute(sql`
+    const opzioni = JSON.stringify({ v: 1, ...(riga.opzioni ?? {}) });
+    await dip.execute(sql`
       INSERT INTO "generazione_ai"
-        ("id", "createdAt", "userId", "operazione", "modello", "esito", "costoStimatoEuro", "dettaglio")
+        ("id", "createdAt", "userId", "operazione", "modello", "esito", "costoStimatoEuro", "dettaglio", "opzioni")
       VALUES (
         ${randomUUID()},
         now(),
@@ -43,7 +65,8 @@ export const registraGenerazione = async (riga: RigaGenerazione): Promise<void> 
         ${riga.modello},
         ${riga.esito},
         ${riga.costoStimatoEuro ?? null},
-        ${(riga.dettaglio ?? "").slice(0, 500)}
+        ${(riga.dettaglio ?? "").slice(0, 500)},
+        ${opzioni}::jsonb
       )
     `);
   } catch {

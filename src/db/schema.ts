@@ -12,6 +12,8 @@ import {
   index,
   uniqueIndex,
   bigserial,
+  doublePrecision,
+  jsonb,
 } from "drizzle-orm/pg-core"
 import type { AdapterAccountType } from "next-auth/adapters"
  
@@ -1414,6 +1416,23 @@ export const pageContent = pgTable("page_content", {
   index("page_content_latest_idx").on(table.page, table.createdAt),
 ]);
 /** Le lingue che hanno un testo scritto a mano. Le altre appoggiano `en`. */
+// ── IL REGISTRO DELLE GENERAZIONI (voce 117/331, v69 + 0015) ──
+// La CRONOLOGIA: una riga per ogni generazione cara, append-only. Il writer
+// è registro-generazioni.ts. Con le opzioni scelte (0015, lettere 268+288):
+// jsonb versioneato { v: 1, … }. Lo specchio del DDL di 0007 + 0015.
+export const generazioneAi = pgTable("generazione_ai", {
+  id: text("id").primaryKey(),
+  createdAt: timestamp("createdAt", { mode: "date" }).notNull().defaultNow(),
+  userId: text("userId"),
+  operazione: text("operazione").notNull(),
+  modello: text("modello").notNull(),
+  esito: text("esito").notNull(),
+  costoStimatoEuro: doublePrecision("costoStimatoEuro"),
+  dettaglio: text("dettaglio").notNull().default(""),
+  opzioni: jsonb("opzioni").notNull().default({}),
+}, (table) => [
+  index("generazione_ai_created_idx").on(table.createdAt.desc().nullsFirst()),
+]);
 export const quotePersona = pgTable("quota_persona", {
   id: text("id")
     .primaryKey()
