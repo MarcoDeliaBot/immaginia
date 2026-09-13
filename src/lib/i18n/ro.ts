@@ -3300,4 +3300,8 @@ export const ro: Record<TranslationKey, string> = {
   "resize.tecnico": "Unități și calitate",
   "resize.dpi": "puncte pe țol (calitatea tiparului)",
   "resize.dpiNota": "Schimbați DPI: pixelii se rescalează, dimensiunea fizică a documentului rămâne.",
+  "settings.elementi": "Elemente",
+  "settings.elementi.desc": "Cum se deschide panoul de elemente",
+  "settings.elementi.lista": "Listă simplă",
+  "settings.elementi.canva": "Vizualizare Canva",
 };

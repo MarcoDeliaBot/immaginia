@@ -3300,4 +3300,8 @@ export const el: Record<TranslationKey, string> = {
   "resize.tecnico": "Μονάδες & ποιότητα",
   "resize.dpi": "κουκκίδες ανά ίντσα (ποιότητα εκτύπωσης)",
   "resize.dpiNota": "Αλλάξτε DPI: τα pixels επανυπολογίζονται, το φυσικό μέγεθος του εγγράφου παραμένει.",
+  "settings.elementi": "Στοιχεία",
+  "settings.elementi.desc": "Πώς ανοίγει ο πίνακας στοιχείων",
+  "settings.elementi.lista": "Απλή λίστα",
+  "settings.elementi.canva": "Προβολή Canva",
 };

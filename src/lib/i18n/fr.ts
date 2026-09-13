@@ -3297,4 +3297,8 @@ export const fr: Record<TranslationKey, string> = {
   "resize.tecnico": "Unités et qualité",
   "resize.dpi": "points par pouce (qualité d'impression)",
   "resize.dpiNota": "Changez les DPI : les pixels se recalculent, la taille physique du document reste.",
+  "settings.elementi": "Éléments",
+  "settings.elementi.desc": "Comment s'ouvre le panneau Éléments",
+  "settings.elementi.lista": "Liste simple",
+  "settings.elementi.canva": "Vue Canva",
 };

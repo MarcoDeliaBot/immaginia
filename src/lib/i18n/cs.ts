@@ -3300,4 +3300,8 @@ export const cs: Record<TranslationKey, string> = {
   "resize.tecnico": "Jednotky a kvalita",
   "resize.dpi": "bodů na palec (kvalita tisku)",
   "resize.dpiNota": "Změnou DPI se pixely přepočítají, fyzická velikost dokumentu zůstane.",
+  "settings.elementi": "Prvky",
+  "settings.elementi.desc": "Jak se otevírá panel prvků",
+  "settings.elementi.lista": "Jednoduchý seznam",
+  "settings.elementi.canva": "Zobrazení Canva",
 };

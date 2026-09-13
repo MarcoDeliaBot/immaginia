@@ -3300,4 +3300,8 @@ export const uk: Record<TranslationKey, string> = {
   "resize.tecnico": "Одиниці та якість",
   "resize.dpi": "точок на дюйм (якість друку)",
   "resize.dpiNota": "Змініть DPI: пікселі перераховуються, фізичний розмір документа залишається.",
+  "settings.elementi": "Елементи",
+  "settings.elementi.desc": "Як відкривається панель елементів",
+  "settings.elementi.lista": "Простий список",
+  "settings.elementi.canva": "Вигляд Canva",
 };

@@ -9,7 +9,9 @@ registraDizionarioExtra(enSettings);
 import {
   Check,
   ChevronDown,
+  LayoutGrid,
   LayoutTemplate,
+  List,
   Lock,
   LockOpen,
   Magnet,
@@ -31,6 +33,7 @@ import {
   useEditorPanels,
   type EditorPanelKey,
 } from "@/features/editor/hooks/use-editor-panels";
+import { useElementiVista } from "@/features/editor/hooks/use-elementi-vista";
 import { EDITOR_CONFIGURABLE_RAIL_PLUGINS } from "@/features/editor/plugins/editor-plugin-manifest";
 
 import { CollapsibleSection } from "@/features/editor/components/collapsible-section";
@@ -110,6 +113,8 @@ export const SettingsSidebar = ({
   const { prefs: railPrefs, setPref: setRailPref } = useRailPrefs();
   // VOCE 226: i pannelli che si nascondono — la via di rientro è qui
   const { panels: panelPrefs, setPanel: setPanelPref } = useEditorPanels();
+  // 375: la vista del pannello Elementi — lista semplice (default) o Canva.
+  const { vista: vistaElementi, imposta: impostaVistaElementi } = useElementiVista();
   const workspace = editor?.getWorkspace();
 
   const initialWidth = useMemo(() => `${workspace?.width ?? 0}`, [workspace]);
@@ -327,6 +332,44 @@ export const SettingsSidebar = ({
                 {t(`settings.pannello.${chiave}`)}
               </Toggle>
             ))}
+          </div>
+        </CollapsibleSection>
+
+        <Separator />
+
+        {/* ── ELEMENTI (lettera 375, decisione di Marco 13/9): la vista del
+            pannello Elementi si sceglie qui. «Lista semplice» è il DEFAULT
+            per tutti; la vista Canva (usati di recente, consigliati,
+            categorie a card) resta per chi la vuole. Il cambio è immediato:
+            l'evento della preferenza raggiunge il pannello senza ricaricare.
+            ⚠️ La scelta NON è un terzo stato: le due voci sono l'intera
+            scelta, una delle due è sempre accesa. ── */}
+        <CollapsibleSection
+          id="elementi"
+          title={t("settings.elementi")}
+          testid="settings-elementi"
+          className="p-4"
+        >
+          <p className="text-min text-muted-foreground leading-snug">
+            {t("settings.elementi.desc")}
+          </p>
+          <div className="grid grid-cols-1 gap-2">
+            <Toggle
+              on={vistaElementi === "lista"}
+              onClick={() => impostaVistaElementi("lista")}
+              icon={List}
+              testId="settings-elementi-lista"
+            >
+              {t("settings.elementi.lista")}
+            </Toggle>
+            <Toggle
+              on={vistaElementi === "canva"}
+              onClick={() => impostaVistaElementi("canva")}
+              icon={LayoutGrid}
+              testId="settings-elementi-canva"
+            >
+              {t("settings.elementi.canva")}
+            </Toggle>
           </div>
         </CollapsibleSection>
 

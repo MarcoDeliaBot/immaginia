@@ -3300,4 +3300,8 @@ export const bg: Record<TranslationKey, string> = {
   "resize.tecnico": "Единици и качество",
   "resize.dpi": "точки на инч (качество на печат)",
   "resize.dpiNota": "Променете DPI: пикселите се преизчисляват, физическият размер на документа остава.",
+  "settings.elementi": "Елементи",
+  "settings.elementi.desc": "Как се отваря панелът с елементи",
+  "settings.elementi.lista": "Обикновен списък",
+  "settings.elementi.canva": "Изглед Canva",
 };

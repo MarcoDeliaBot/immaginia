@@ -3300,4 +3300,8 @@ export const hu: Record<TranslationKey, string> = {
   "resize.tecnico": "Egységek és minőség",
   "resize.dpi": "pont hüvelykenként (nyomtatási minőség)",
   "resize.dpiNota": "DPI módosítása: a pixelek átarányzódnak, a dokumentum fizikai mérete marad.",
+  "settings.elementi": "Elemek",
+  "settings.elementi.desc": "Hogyan nyílik meg az Elemek panel",
+  "settings.elementi.lista": "Egyszerű lista",
+  "settings.elementi.canva": "Canva-nézet",
 };

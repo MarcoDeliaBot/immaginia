@@ -3300,4 +3300,8 @@ export const nl: Record<TranslationKey, string> = {
   "resize.tecnico": "Eenheden & kwaliteit",
   "resize.dpi": "punten per inch (afdrukkwaliteit)",
   "resize.dpiNota": "Wijzig de DPI: pixels worden herschaald, de fysieke grootte van het document blijft.",
+  "settings.elementi": "Elementen",
+  "settings.elementi.desc": "Hoe het paneel Elementen opent",
+  "settings.elementi.lista": "Eenvoudige lijst",
+  "settings.elementi.canva": "Canva-weergave",
 };
