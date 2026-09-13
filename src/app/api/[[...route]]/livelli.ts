@@ -153,7 +153,8 @@ export const createLivelliRoute = (dependencies: LivelliRouteDependencies = {}) 
               userId: user.id,
               operazione: "livelli",
               modello: FAL_OUTPAINT_MODEL,
-              esito: "errore",
+              opzioni: { prompt: input.prompt ?? null },
+            esito: "errore",
               dettaglio: `sfondo ricostruito oltre il tetto (${byte.byteLength} byte)`,
             });
             return c.json({ error: "livelli-troppo-grande" }, 502);
@@ -165,6 +166,7 @@ export const createLivelliRoute = (dependencies: LivelliRouteDependencies = {}) 
             userId: user.id,
             operazione: "livelli",
             modello: FAL_OUTPAINT_MODEL,
+            opzioni: { prompt: input.prompt ?? null },
             esito: "ok",
             costoStimatoEuro: 0.06,
             dettaglio: "sfondo ricostruito con FLUX Fill Pro (una ricostruzione per N soggetti)",
@@ -181,6 +183,7 @@ export const createLivelliRoute = (dependencies: LivelliRouteDependencies = {}) 
             userId: user.id,
             operazione: "livelli",
             modello: FAL_OUTPAINT_MODEL,
+            opzioni: { prompt: input.prompt ?? null },
             esito: "errore",
             dettaglio: (error instanceof Error ? error.message : "fal.ai non ha risposto").slice(0, 500),
           });

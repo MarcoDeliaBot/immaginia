@@ -4,7 +4,8 @@ import { verifyAuth } from "@hono/auth-js";
 import { zValidator } from "@hono/zod-validator";
 
 import { replicate } from "@/lib/replicate";
-import { RITMO_GENERAZIONE, ratioSize } from "@/lib/image-prompt";
+import { isImageStyle, RITMO_GENERAZIONE, ratioSize } from "@/lib/image-prompt";
+import { registraGenerazione } from "@/lib/server/registro-generazioni";
 import { SPACE, rigaDiEventoAmbiguo, rigaDiRegistro } from "@/lib/fornitori-immagine";
 import {
   classificaFallimento,
@@ -361,6 +362,9 @@ const app = new Hono()
         prompt: z.string().trim().min(2).max(2_000),
         // Opzionale: chi chiama senza proporzione riceve il quadrato.
         ratio: z.string().max(40).optional(),
+        // Voce 117 (lettera 268): lo stile scelto entra nel registro. Uno stile
+        // ignoto è un 400, non un silenzio (D1).
+        stile: z.string().max(40).refine(isImageStyle).optional(),
       }),
     ),
     async (c) => {
@@ -377,7 +381,7 @@ const app = new Hono()
         return c.json({ data: null, error: "quota-ai", usate: tettoGlobale.usate, quota: tettoGlobale.tetto, piano: tettoGlobale.piano }, 429);
       }
       if (fuoriQuota) return fuoriQuota;
-      const { prompt, ratio } = c.req.valid("json");
+      const { prompt, ratio, stile } = c.req.valid("json");
       const size = ratioSize(ratio ?? "quadrato");
 
       const token = process.env.HF_TOKEN ?? process.env.HUGGINGFACE_API_KEY;
@@ -480,6 +484,26 @@ const app = new Hono()
       const ricevuta = misureDelloEsito(esito);
       console.info(rigaDiRegistro(SPACE, size, ricevuta));
 
+      // ── VOCE 117 (lettera 268): LA GENERAZIONE PRINCIPALE ENTRA NEL REGISTRO.
+      // Riuscita o no: la cronologia conta anche i fallimenti. Le opzioni sono
+      // quelle scelte dalla persona; il prompt arriva fino a 2.000 caratteri.
+      // `modello` è il fornitore che l'esito riporta (una strada sola oggi,
+      // ma il ripiego si distingue).
+      await registraGenerazione({
+        userId: typeof utenteId === "string" ? utenteId : null,
+        operazione: "generate-image",
+        modello: `${SPACE.modello}${esito.stato === "consegnata" && esito.da === "ripiego" ? " (ripiego)" : ""}`,
+        esito: esito.codice === 200 ? "ok" : "errore",
+        dettaglio: `consegna: ${esito.stato}`,
+        opzioni: {
+          ratio: ratio ?? "quadrato",
+          stile: stile ?? null,
+          larghezza: size.width,
+          altezza: size.height,
+          prompt: prompt.slice(0, 2000),
+        },
+      });
+
       // ⚠️ DOVE SONO FINITI I SECONDI (22/8/2026). Si scrive SEMPRE, riuscita o
       // no, e le riuscite contano quanto i fallimenti: senza un tempo di
       // riferimento, «48 secondi» non dice se sia tanto o normale.
@@ -546,6 +570,9 @@ const app = new Hono()
       z.object({
         prompt: z.string().trim().min(2).max(2_000),
         ratio: z.string().max(40).optional(),
+        // Voce 117 (lettera 268): lo stile scelto entra nel registro. Uno stile
+        // ignoto è un 400, non un silenzio (D1).
+        stile: z.string().max(40).refine(isImageStyle).optional(),
       }),
     ),
     async (c) => {
@@ -571,7 +598,7 @@ const app = new Hono()
       const userId = c.get("authUser")?.token?.id;
       if (!userId) return c.json({ data: "", error: "no-session" }, 401);
 
-      const { prompt, ratio } = c.req.valid("json");
+      const { prompt, ratio, stile } = c.req.valid("json");
       const size = ratioSize(ratio ?? "quadrato");
 
       const token = process.env.HF_TOKEN ?? process.env.HUGGINGFACE_API_KEY;
@@ -627,6 +654,9 @@ const app = new Hono()
           label: size.label,
           prompt,
           codice: accodato.codice,
+          // Voce 117 (lettera 268): le opzioni viaggiano nel biglietto firmato,
+          // così il ritiro le conosce senza una seconda richiesta.
+          opzioni: { ratio: ratio ?? "quadrato", stile: stile ?? null },
         }),
         // ⚠️ Il numero lo DERIVA il servitore dalle sue scadenze e lo dice alla
         // pagina, invece di lasciarglielo scrivere a mano. Una promessa
@@ -729,6 +759,24 @@ const app = new Hono()
         "@/lib/server/genera-immagine"
       );
       console.info(rigaDiRegistro(SPACE, chiesta, misure(esito)));
+
+      // ── VOCE 117 (lettera 268): ANCHE IL RITIRO ENTRA NEL REGISTRO, con le
+      // opzioni che viaggiano nel biglietto firmato (un campo `opzioni` in
+      // `lavoro-immagine.ts`). Riuscita o errore, come nella rotta vecchia.
+      await registraGenerazione({
+        userId: typeof userId === "string" ? userId : null,
+        operazione: "generate-image",
+        modello: SPACE.modello,
+        esito: esito.codice === 200 ? "ok" : "errore",
+        dettaglio: `ritiro: consegna ${esito.stato}`,
+        opzioni: {
+          ratio: lavoro.opzioni?.ratio ?? `${lavoro.width}x${lavoro.height}`,
+          stile: lavoro.opzioni?.stile ?? null,
+          larghezza: lavoro.width,
+          altezza: lavoro.height,
+          prompt: lavoro.prompt.slice(0, 2000),
+        },
+      });
       if (ultimoDelloSpace) console.info(rigaDeiTempi(ultimoDelloSpace, "ritiro"));
 
       // ⚠️ QUI L'ESITO AMBIGUO È LA REGOLA, NON L'ECCEZIONE, e la riga vale

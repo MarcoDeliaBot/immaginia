@@ -125,6 +125,7 @@ export const createSegmentaRoute = (dependencies: SegmentaRouteDependencies = {}
             userId,
             operazione: "segmenta",
             modello: "fal-ai/sam2/auto-segment",
+            opzioni: {},
             esito: "ok",
             dettaglio: "chiamata fal.ai riuscita",
           });
@@ -152,6 +153,7 @@ export const createSegmentaRoute = (dependencies: SegmentaRouteDependencies = {}
             userId,
             operazione: "segmenta",
             modello: "fal-ai/sam2/auto-segment",
+            opzioni: {},
             esito: "errore",
             dettaglio: (error instanceof Error ? error.message : "fal.ai non ha risposto").slice(0, 500),
           });

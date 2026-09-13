@@ -1,0 +1,12 @@
+-- 0015 · voce 117 tranche opzioni (lettere 268+288): il registro porta le OPZIONI.
+-- La 331 ha aperto la cronologia (una riga per ogni generazione cara); questa
+-- colonna aggiunge ciò che Marco ha chiesto alla riga 117: le OPZIONI scelte
+-- dall'utente (rapporto, stile, misure), in JSON versionato ({ v: 1, ... }).
+-- In produzione la tabella esiste dal bootstrap v69: qui l'ALTER è un no-op;
+-- sul banco vuoto l'ALTER arriva dopo il CREATE di 0007 e la colonna nasce.
+-- admin-migrations.ts resta congelato (voce 194).
+-- Idempotente. Applicata dal migratore 194 col registro delle ricevute.
+-- ⚠️ `ALTER TABLE "generazione_ai"` SENZA `IF EXISTS` sulla tabella (idioma
+-- 0009): la mappa statica non digerisce quella forma, e la tabella è garantita
+-- dal CREATE di 0007 nella stessa catena.
+ALTER TABLE "generazione_ai" ADD COLUMN IF NOT EXISTS "opzioni" jsonb NOT NULL DEFAULT '{}'::jsonb

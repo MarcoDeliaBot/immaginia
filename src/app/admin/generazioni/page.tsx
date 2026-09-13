@@ -33,15 +33,28 @@ import {
 export const metadata = { title: "Generazioni · Console admin" };
 
 import { RIGHE_MASSIME } from "./generazioni-limiti";
+import { leggiRegistroGenerazioni } from "@/lib/server/registro-generazioni";
 
 const RUOLI_AMMESSI = new Set(["admin", "superuser"]);
 
 const leggi = async (
   id: string,
+  filtri: {
+    operazione?: string;
+    esito?: string;
+    chi?: string;
+    stile?: string;
+    da?: string;
+    a?: string;
+    pagina?: number;
+  } = {},
 ): Promise<{
   stato: "ok" | "vietato" | "irraggiungibile";
   righe: ReturnType<typeof righeDaEsito>;
   complete: ReturnType<typeof righeCompleteDa>;
+  registroTotale: number;
+  registroPagina: number;
+  registroPagine: number;
   motivo?: string;
 }> => {
   try {
@@ -50,9 +63,9 @@ const leggi = async (
     );
     const valore = String(rowsOf(ruolo)[0]?.role ?? "").toLowerCase();
     if (!RUOLI_AMMESSI.has(valore)) {
-      return { stato: "vietato", righe: [], complete: [] };
+      return { stato: "vietato", righe: [], complete: [], registroTotale: 0, registroPagina: 1, registroPagine: 1 };
     }
-    const [r, rc] = await Promise.all([
+    const [r, registro] = await Promise.all([
       db.execute(sql`
         SELECT g."chiave" AS chiave, g."prompt" AS prompt, g."width" AS width,
                g."height" AS height, g."createdAt" AS "createdAt",
@@ -62,36 +75,72 @@ const leggi = async (
         ORDER BY g."createdAt" DESC
         LIMIT ${RIGHE_MASSIME}
       `),
-      // VOCE 117/331: il registro completo — anche gratis e fallite, con
-      // modello e costo (tabella append-only della migrazione v69). Se la
-      // migrazione non è ancora applicata, l'elenco completo torna vuoto
+      // VOCE 117/331 + 268: il registro completo passa dal LETTORE del
+      // migratore: filtri della query string e paginazione. Se la lettura
+      // fallisce (migrazione non ancora applicata), l'elenco torna vuoto
       // invece di rompere la pagina.
-      db.execute(sql`
-        SELECT rc."createdAt" AS "quando",
-               COALESCE(u."email", rc."userId") AS chi,
-               rc."operazione" AS operazione, rc."modello" AS modello,
-               rc."esito" AS esito, rc."costoStimatoEuro" AS costo,
-               rc."dettaglio" AS dettaglio
-        FROM "generazione_ai" rc
-        LEFT JOIN "user" u ON u."id" = rc."userId"
-        ORDER BY rc."createdAt" DESC
-        LIMIT ${RIGHE_MASSIME}
-      `).catch(() => []),
+      leggiRegistroGenerazioni(
+        {
+          operazione: filtri.operazione || undefined,
+          esito: filtri.esito || undefined,
+          chi: filtri.chi || undefined,
+          stile: filtri.stile || undefined,
+          da: filtri.da || undefined,
+          a: filtri.a || undefined,
+          pagina: filtri.pagina,
+          righeMassime: RIGHE_MASSIME,
+        },
+        { execute: (q) => db.execute(q) },
+      ).catch(() => ({ totale: 0, pagina: 1, pagine: 1, righe: [] })),
     ]);
-    return { stato: "ok", righe: righeDaEsito(rowsOf(r)), complete: righeCompleteDa(rowsOf(rc)) };
+    const completo = registro.righe.map((r) => ({
+      quando: String(r.quando ?? ""),
+      chi: String(r.chi ?? r.userId ?? ""),
+      operazione: String(r.operazione ?? ""),
+      modello: String(r.modello ?? ""),
+      esito: String(r.esito ?? ""),
+      costo: r.costoStimatoEuro === null || r.costoStimatoEuro === undefined ? null : String(r.costoStimatoEuro),
+      dettaglio: String(r.dettaglio ?? ""),
+      stile: typeof r.stile === "string" ? r.stile : "",
+    }));
+    return {
+      stato: "ok",
+      righe: righeDaEsito(rowsOf(r)),
+      complete: completo,
+      registroTotale: registro.totale,
+      registroPagina: registro.pagina,
+      registroPagine: registro.pagine,
+    };
   } catch (errore) {
     return {
       stato: "irraggiungibile",
       righe: [],
       complete: [],
+      registroTotale: 0,
+      registroPagina: 1,
+      registroPagine: 1,
       motivo: String(errore).slice(0, 200),
     };
   }
 };
 
-export default async function PaginaGenerazioni() {
+export default async function PaginaGenerazioni({
+  searchParams,
+}: {
+  searchParams: Promise<Record<string, string | string[] | undefined>>
+}) {
+  const q = await searchParams;
+  const valore = (k: string): string => (typeof q[k] === "string" ? (q[k] as string) : "");
+  const filtriConsole = {
+    operazione: valore("operazione"),
+    esito: valore("esito"),
+    stile: valore("stile"),
+    chi: valore("chi"),
+    da: valore("da"),
+    a: valore("a"),
+  };
   const session = await protectServer();
-  const { stato, righe, complete, motivo } = await leggi(session.user.id);
+  const { stato, righe, complete, motivo, registroTotale, registroPagina, registroPagine } = await leggi(session.user.id, filtriConsole);
 
   return (
     <main className="mx-auto max-w-4xl space-y-4 p-6">
@@ -101,6 +150,37 @@ export default async function PaginaGenerazioni() {
         COMPLETO delle generazioni (voce 117/331): anche gratis e fallite, con
         modello, esito e costo.
       </p>
+      {/* ── I FILTRI (lettera 268): un form GET, zero JavaScript. ── */}
+      <form method="get" className="flex flex-wrap items-end gap-3" data-testid="generazioni-filtri">
+        <label className="text-sm">operazione
+          <input name="operazione" defaultValue={filtriConsole.operazione} className="block border rounded p-1" />
+        </label>
+        <label className="text-sm">esito
+          <input name="esito" defaultValue={filtriConsole.esito} className="block border rounded p-1" />
+        </label>
+        <label className="text-sm">stile
+          <input name="stile" defaultValue={filtriConsole.stile} className="block border rounded p-1" />
+        </label>
+        <label className="text-sm">chi (userId)
+          <input name="chi" defaultValue={filtriConsole.chi} className="block border rounded p-1" />
+        </label>
+        <label className="text-sm">da
+          <input name="da" type="date" defaultValue={filtriConsole.da} className="block border rounded p-1" />
+        </label>
+        <label className="text-sm">a
+          <input name="a" type="date" defaultValue={filtriConsole.a} className="block border rounded p-1" />
+        </label>
+        <button type="submit" className="rounded border px-3 py-1 text-sm">Filtra</button>
+        <a
+          href={`/api/admin/generazioni/csv?${new URLSearchParams(
+            Object.fromEntries(Object.entries(filtriConsole).filter(([, v]) => v)),
+          ).toString()}`}
+          data-testid="generazioni-csv"
+          className="rounded border px-3 py-1 text-sm"
+        >
+          Esporta CSV
+        </a>
+      </form>
       {stato === "vietato" ? (
         <p role="alert">Questa pagina è riservata ad admin e superuser.</p>
       ) : (
@@ -110,6 +190,17 @@ export default async function PaginaGenerazioni() {
             degradato={stato === "irraggiungibile" ? motivo : undefined}
           />
           <VistaRegistroCompleto righe={complete} />
+          {registroPagine > 1 && (
+            <div className="flex gap-3 text-sm" data-testid="generazioni-pagine">
+              {registroPagina > 1 && (
+                <a className="underline" href={`?pagina=${registroPagina - 1}`}>Precedente</a>
+              )}
+              <span>Pagina {registroPagina} di {registroPagine}</span>
+              {registroPagina < registroPagine && (
+                <a className="underline" href={`?pagina=${registroPagina + 1}`}>Successiva</a>
+              )}
+            </div>
+          )}
         </>
       )}
     </main>

@@ -1,6 +1,6 @@
 import { randomUUID } from "node:crypto";
 
-import { sql } from "drizzle-orm";
+import { sql, type SQL } from "drizzle-orm";
 
 import { db } from "@/db/drizzle";
 
@@ -15,6 +15,13 @@ import { db } from "@/db/drizzle";
 // ⚠️ APPEND-ONLY: il writer fa solo INSERT e non lancia mai. Nessuna riga si
 // aggiorna o si cancella; la retention non è stata decisa e finché non lo è
 // il registro ricorda tutto.
+//
+// ── LE OPZIONI (voce 117 tranche opzioni, lettera 268) ──
+// La riga 117 di Marco: «oltre al prompt voglio anche le opzioni che l'utente
+// ha selezionato». `opzioni` è jsonb versioneato: `{ v: 1, …scelte }` — la
+// versione serve a chi leggerà domani, quando le opzioni cambiano nome. Le
+// chiavi sono ID (ratio, stile, …); l'etichetta leggibile la danno i cataloghi
+// alla lettura (IMAGE_STYLES e compagnia).
 // ─────────────────────────────────────────────────────────────────────────────
 
 export interface RigaGenerazione {
@@ -28,13 +35,28 @@ export interface RigaGenerazione {
   costoStimatoEuro?: number;
   /** Frase di contesto: il motivo di un fallimento, la scelta di un ripiego. */
   dettaglio?: string;
+  /** Le opzioni scelte dall'utente, se la rotta le conosce. Versionate ({v: 1}). */
+  opzioni?: Record<string, unknown>;
 }
 
-export const registraGenerazione = async (riga: RigaGenerazione): Promise<void> => {
+/** L'esecuzione iniettabile (idioma quota-persona.ts): le prove passano PGlite. */
+export interface DipendenzeRegistro {
+  execute: (query: SQL) => Promise<unknown>;
+}
+
+const reali: DipendenzeRegistro = {
+  execute: (query) => db.execute(query),
+};
+
+export const registraGenerazione = async (
+  riga: RigaGenerazione,
+  dip: DipendenzeRegistro = reali,
+): Promise<void> => {
   try {
-    await db.execute(sql`
+    const opzioni = JSON.stringify({ v: 1, ...(riga.opzioni ?? {}) });
+    await dip.execute(sql`
       INSERT INTO "generazione_ai"
-        ("id", "createdAt", "userId", "operazione", "modello", "esito", "costoStimatoEuro", "dettaglio")
+        ("id", "createdAt", "userId", "operazione", "modello", "esito", "costoStimatoEuro", "dettaglio", "opzioni")
       VALUES (
         ${randomUUID()},
         now(),
@@ -43,10 +65,57 @@ export const registraGenerazione = async (riga: RigaGenerazione): Promise<void> 
         ${riga.modello},
         ${riga.esito},
         ${riga.costoStimatoEuro ?? null},
-        ${(riga.dettaglio ?? "").slice(0, 500)}
+        ${(riga.dettaglio ?? "").slice(0, 500)},
+        ${opzioni}::jsonb
       )
     `);
   } catch {
     /* il registro non deve poter rompere la generazione che sta raccontando */
   }
+};
+
+// ── IL LETTORE (voce 117 tranche opzioni, lettera 268) ──
+// Solo SELECT: la console filtra e pagina; il CSV esporta con gli stessi
+// filtri. Lo stile si legge dal jsonb con la sua chiave (ID, non etichetta).
+export const RIGHE_PER_PAGINA = 50;
+
+export interface FiltriRegistro {
+  operazione?: string;
+  esito?: string;
+  chi?: string;
+  stile?: string;
+  da?: string;
+  a?: string;
+  pagina?: number;
+  /** Per le prove: quante righe per pagina (default 50). */
+  righeMassime?: number;
+}
+
+const estraiRighe = (risultato: unknown): Record<string, unknown>[] => {
+  const righe = (risultato as { rows?: unknown })?.rows;
+  if (Array.isArray(righe)) return righe as Record<string, unknown>[];
+  return Array.isArray(risultato) ? (risultato as Record<string, unknown>[]) : [];
+};
+
+export const leggiRegistroGenerazioni = async (
+  filtri: FiltriRegistro = {},
+  dip: DipendenzeRegistro = reali,
+): Promise<{ totale: number; pagina: number; pagine: number; righe: Record<string, unknown>[] }> => {
+  const condizioni: SQL[] = [];
+  if (filtri.operazione) condizioni.push(sql`"operazione" = ${filtri.operazione}`);
+  if (filtri.esito) condizioni.push(sql`"esito" = ${filtri.esito}`);
+  if (filtri.chi) condizioni.push(sql`"userId" = ${filtri.chi}`);
+  if (filtri.stile) condizioni.push(sql`"opzioni"->>'stile' = ${filtri.stile}`);
+  if (filtri.da) condizioni.push(sql`"createdAt" >= ${filtri.da}::timestamptz`);
+  if (filtri.a) condizioni.push(sql`"createdAt" < ${filtri.a}::timestamptz`);
+  const dove = condizioni.length ? sql` WHERE ${sql.join(condizioni, sql` AND `)}` : sql``;
+  const righeMassime = Math.max(1, filtri.righeMassime ?? RIGHE_PER_PAGINA);
+  const pagina = Math.max(1, filtri.pagina ?? 1);
+  const offset = (pagina - 1) * righeMassime;
+  const conteggio = await dip.execute(sql`SELECT count(*)::int AS n FROM "generazione_ai"${dove}`);
+  const totale = Number(estraiRighe(conteggio)[0]?.n ?? 0);
+  const righe = await dip.execute(
+    sql`SELECT "id", "createdAt", "userId", "operazione", "modello", "esito", "costoStimatoEuro", "dettaglio", "opzioni"->>'stile' AS stile FROM "generazione_ai"${dove} ORDER BY "createdAt" DESC LIMIT ${righeMassime} OFFSET ${offset}`,
+  );
+  return { totale, pagina, pagine: Math.max(1, Math.ceil(totale / righeMassime)), righe: estraiRighe(righe) };
 };

@@ -642,7 +642,7 @@ const size = ratioSize(ratio);
       const avvio = await fetch("/api/ai/generate-image/avvia", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ prompt: buildImagePrompt(prompt, style), ratio }),
+        body: JSON.stringify({ prompt: buildImagePrompt(prompt, style), ratio, stile: style }),
       });
       const corpoAvvio = await leggiCorpo(avvio);
       const lavoro =

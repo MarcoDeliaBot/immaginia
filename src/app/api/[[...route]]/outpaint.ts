@@ -146,6 +146,7 @@ export const createOutpaintRoute = (dependencies: OutpaintRouteDependencies = {}
             operazione: "outpaint",
             modello: "fal-ai/flux-pro/v1/fill",
             esito: "ok",
+            opzioni: { direzione: input.direzione, pixel: input.pixel },
             dettaglio: "chiamata fal.ai riuscita",
           });
           c.header("Cache-Control", "private, no-store, max-age=0");
@@ -163,6 +164,7 @@ export const createOutpaintRoute = (dependencies: OutpaintRouteDependencies = {}
             operazione: "outpaint",
             modello: "fal-ai/flux-pro/v1/fill",
             esito: "errore",
+            opzioni: { direzione: input.direzione, pixel: input.pixel },
             dettaglio: (error instanceof Error ? error.message : "fal.ai non ha risposto").slice(0, 500),
           });
           return c.json({ error: "outpaint-failed", message }, 502);

@@ -65,6 +65,12 @@ export interface LavoroImmagine {
    * la firma come tutto il resto, quindi non è riscrivibile dal browser.
    */
   readonly codice: number;
+  /**
+   * Le opzioni scelte dall'utente (voce 117, lettera 268): viaggiano nel
+   * biglietto firmato perché il RITIRO le conosca senza una seconda richiesta.
+   * UN CAMPO solo: il contratto della lettera lo consente, due no.
+   */
+  readonly opzioni?: { ratio?: string; stile?: string | null };
 }
 
 const secret = (): string => {
@@ -136,6 +142,17 @@ export const leggiBigliettoLavoro = (
       return null;
     }
     if (typeof letto.codice !== "number") return null;
+    // Le opzioni sono facoltative e opache: se arrivano, sono un oggetto piatto
+    // (stringhe o null — l'assenza di una scelta è informazione) — qualunque
+    // altra forma è un biglietto manomesso.
+    const opzioni = letto.opzioni;
+    if (
+      opzioni !== undefined &&
+      (typeof opzioni !== "object" || Array.isArray(opzioni) ||
+        Object.values(opzioni).some((v) => v !== null && typeof v !== "string"))
+    ) {
+      return null;
+    }
     return {
       utente: letto.utente,
       evento: letto.evento,
@@ -144,6 +161,7 @@ export const leggiBigliettoLavoro = (
       label: letto.label,
       prompt: letto.prompt,
       codice: letto.codice,
+      ...(opzioni !== undefined ? { opzioni } : {}),
     };
   } catch {
     return null;
