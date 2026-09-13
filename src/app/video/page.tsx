@@ -110,6 +110,7 @@ import { VideoTimeline } from "@/features/video/timeline";
 import { condividiVideo, puoCondividere } from "@/features/video/share";
 import { ridimensionaClip, spostaNellaSequenza } from "@/features/video/clip-edit";
 import { formattaIstante, PX_PER_SEC_DEFAULT } from "@/features/video/timeline-model";
+import { creaCestinoAudio } from "@/features/video/cestino-audio";
 import {
   VELOCITA,
   durataConVelocita,
@@ -120,7 +121,6 @@ import {
   velocitaAlterata,
 } from "@/features/video/clip-speed";
 import {
-  deleteAsset,
   getAsset,
   loadProjectDoc,
   pruneAssets,
@@ -400,6 +400,11 @@ export default function VideoStudioPage() {
   // per l'anteprima e l'esportazione.
   const [audio, setAudio] = useState<AudioVivo[]>([]);
   const audioStatoRef = useRef<AudioVivo[]>([]);
+  // ── VOCE 165, tranche 3 (277): IL CESTINO DELL'AUDIO ──
+  // I vivi rimossi ci sopravvivono IN SESSIONE (traccia + file + url): è il
+  // pool dei candidati da cui «Annulla» riattacca le tracce. Muore con la
+  // pagina — la scadenza a fine sessione decisa nella D1.
+  const cestinoAudio = useRef(creaCestinoAudio()).current;
   audioStatoRef.current = audio;
   const [selAudioId, setSelAudioId] = useState<string | null>(null);
   // Difetto a: il file che aspetta il SÌ della persona prima di sostituire
@@ -1539,7 +1544,14 @@ export default function VideoStudioPage() {
    * selezione del pannello non è più fra le tracce, torna a null.
    */
   const audioDalDocumento = (progetto: { audioTracks?: readonly TracciaAudio[] }) => {
-    const au = riattaccaAudio(progetto.audioTracks ?? [], audioStatoRef.current);
+    // VOCE 165, tranche 3 (277): i candidati sono i vivi attuali PIÙ le
+    // cestinate — una traccia rimossa può tornare con «Annulla», e i suoi
+    // byte stanno nel cestino (il documento comanda: senza di lui non torna
+    // da solo).
+    const au = riattaccaAudio(progetto.audioTracks ?? [], [
+      ...audioStatoRef.current,
+      ...cestinoAudio.lista<AudioVivo>(),
+    ]);
     audioStatoRef.current = au;
     setAudio(au);
     if (!au.some((a) => a.traccia.id === selAudioId)) setSelAudioId(null);
@@ -1789,9 +1801,17 @@ export default function VideoStudioPage() {
       audioStatoRef.current[audioStatoRef.current.length - 1] ??
       null;
     if (!bersaglio) return;
-    setAudio((prev) => prev.filter((a) => a.traccia.id !== bersaglio.traccia.id));
-    URL.revokeObjectURL(bersaglio.url);
-    void deleteAsset(bersaglio.traccia.assetId);
+    // ── VOCE 165, tranche 3 (277): LA D3 DIVENTA CURA ──
+    // I byte NON muoiono più: niente revokeObjectURL né deleteAsset — il vivo
+    // intero va nel cestino di sessione e la rimozione è un PASSO di
+    // cronologia (commitAudio, senza chiave: una rimozione è una rimozione).
+    // «Annulla» riporta il documento con la traccia e audioDalDocumento la
+    // riattacca dal cestino. La pulizia vera del deposito (i byte cestinati
+    // sopravvivono alla sessione in IndexedDB) resta tranche futura.
+    cestinoAudio.metti(bersaglio);
+    commitAudio(
+      audioStatoRef.current.filter((a) => a.traccia.id !== bersaglio.traccia.id),
+    );
     if (selAudioId === bersaglio.traccia.id) setSelAudioId(null);
     musicRefs.current.get(bersaglio.traccia.id)?.pause();
   };
