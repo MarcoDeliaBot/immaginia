@@ -3303,4 +3303,5 @@ export const ja: Record<TranslationKey, string> = {
   "np.unita.cm": "センチメートル",
   "np.unita.in": "インチ",
   "np.unita.label": "単位",
+  "scarica.fisico": "用紙：{{larghezza}} × {{altezza}} {{unita}}（{{dpi}} DPI）",
 };

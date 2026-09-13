@@ -3296,4 +3296,5 @@ export const be: Record<TranslationKey, string> = {
   "np.unita.cm": "сантыметры",
   "np.unita.in": "цалі",
   "np.unita.label": "Адзінкі",
+  "scarica.fisico": "Аркуш: {{larghezza}} × {{altezza}} {{unita}} пры {{dpi}} DPI",
 };

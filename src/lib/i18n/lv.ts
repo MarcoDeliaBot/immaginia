@@ -3296,4 +3296,5 @@ export const lv: Record<TranslationKey, string> = {
   "np.unita.cm": "centimetri",
   "np.unita.in": "collas",
   "np.unita.label": "Vienības",
+  "scarica.fisico": "Lapa: {{larghezza}} × {{altezza}} {{unita}} ar {{dpi}} DPI",
 };

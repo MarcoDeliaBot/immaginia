@@ -30,6 +30,7 @@ import { toast } from "sonner";
 
 import type { Exporters, OpzioniRaster } from "@/features/editor/utils/editor-exporters";
 import { useI18n } from "@/lib/i18n";
+import { fisicoDaPixel } from "@/lib/server/misura-fisica";
 import {
   eseguiProtetto,
   leggiImpostazioniLocali,
@@ -67,6 +68,7 @@ export const PannelloScarica = ({
   pagine,
   pagineAttivaId,
   miniatureDi,
+  documento,
 }: {
   aperto: boolean;
   onChiuso: () => void;
@@ -82,6 +84,9 @@ export const PannelloScarica = ({
   pagineAttivaId: string;
   /** La miniatura di una pagina, dal chiamante (renderPageThumbnail). */
   miniatureDi: (json: string) => Promise<string>;
+  /** VOCE 288/184, FASE 3 (374): chi è il documento — per i PDF carta la
+   *  riga di stampa dice la misura fisica e la resa è alla densità giusta. */
+  documento?: { unita: string; dpi: number; larghezzaPx: number; altezzaPx: number };
 }) => {
   const { t } = useI18n();
   // VOCE 297: le impostazioni salvate si RILEGGONO alla riapertura (gratis).
@@ -419,6 +424,9 @@ export const PannelloScarica = ({
                   pagine: pagineEffettive(),
                   comprimi,
                   separati,
+                  documento: documento
+                    ? { unita: documento.unita, dpi: documento.dpi }
+                    : undefined,
                 });
                 onChiuso();
               })}
@@ -428,6 +436,31 @@ export const PannelloScarica = ({
               {comprimi && <SegnoPro taglia="s" />}
               {separati && <SegnoPro taglia="s" />}
             </button>
+                {documento && documento.dpi && documento.unita !== "px" && (
+                  <p
+                    className="text-[12px] leading-snug text-muted-foreground"
+                    data-testid="scarica-fisico"
+                  >
+                    {t("scarica.fisico", {
+                      larghezza: fisicoDaPixel(
+                        { larghezza: documento.larghezzaPx, altezza: documento.altezzaPx },
+                        documento.dpi,
+                        "cm",
+                      ).larghezza
+                        .toFixed(1)
+                        .replace(".", ","),
+                      altezza: fisicoDaPixel(
+                        { larghezza: documento.larghezzaPx, altezza: documento.altezzaPx },
+                        documento.dpi,
+                        "cm",
+                      ).altezza
+                        .toFixed(1)
+                        .replace(".", ","),
+                      unita: "cm",
+                      dpi: documento.dpi,
+                    })}
+                  </p>
+                )}
             <button
               type="button"
               data-testid="scarica-fmt-psd"

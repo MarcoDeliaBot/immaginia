@@ -3293,4 +3293,5 @@ export const ru: Record<TranslationKey, string> = {
   "np.unita.cm": "сантиметры",
   "np.unita.in": "дюймы",
   "np.unita.label": "Единицы",
+  "scarica.fisico": "Лист: {{larghezza}} × {{altezza}} {{unita}} при {{dpi}} DPI",
 };

@@ -3296,4 +3296,5 @@ export const mt: Record<TranslationKey, string> = {
   "np.unita.cm": "ċentimetri",
   "np.unita.in": "pulzieri",
   "np.unita.label": "Unitajiet",
+  "scarica.fisico": "Waraq: {{larghezza}} × {{altezza}} {{unita}} f'{{dpi}} DPI",
 };

@@ -3296,4 +3296,5 @@ export const pl: Record<TranslationKey, string> = {
   "np.unita.cm": "centymetry",
   "np.unita.in": "cale",
   "np.unita.label": "Jednostki",
+  "scarica.fisico": "Arkusz: {{larghezza}} × {{altezza}} {{unita}} przy {{dpi}} DPI",
 };

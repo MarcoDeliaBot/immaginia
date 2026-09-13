@@ -3296,4 +3296,5 @@ export const eu: Record<TranslationKey, string> = {
   "np.unita.cm": "zentimetro",
   "np.unita.in": "hazbete",
   "np.unita.label": "Unitateak",
+  "scarica.fisico": "Orria: {{larghezza}} × {{altezza}} {{unita}} {{dpi}} DPI-tan",
 };

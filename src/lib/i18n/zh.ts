@@ -3303,4 +3303,5 @@ export const zh: Record<TranslationKey, string> = {
   "np.unita.cm": "厘米",
   "np.unita.in": "英寸",
   "np.unita.label": "单位",
+  "scarica.fisico": "纸张：{{larghezza}} × {{altezza}} {{unita}}（{{dpi}} DPI）",
 };

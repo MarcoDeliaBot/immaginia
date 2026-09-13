@@ -61,3 +61,40 @@ export const fisicoDaPixel = (
     unita,
   };
 };
+
+// ── VOCE 288/184, FASE 3 (374) — LA RESA DEL PDF ALLA QUALITÀ DEL DOCUMENTO ──
+//
+// Per un documento CARTA la tela è già nata alla densità del documento
+// (il dialog della 372 la converte con `pixelDaFisico`): la resa vera è
+// quindi SCALA 1 e la pagina jsPDF va dichiarata in MILLIMETRI fisici —
+// non col `multiplier` del pannello (che è qualità dei raster) né contando
+// la pagina in px. Per un documento PX nulla cambia: moltiplicatore e
+// pagina px di oggi.
+export interface ResaPaginaPdf {
+  /** Il moltiplicatore di rasterizzazione: 1 per i documenti carta (la tela
+   *  è già alla densità del documento), il moltiplicatore del pannello per
+   *  gli schermo. */
+  moltiplicatore: number;
+  /** La pagina jsPDF: mm fisici per i documenti carta, px per gli schermo. */
+  pagina: { larghezza: number; altezza: number; unita: "mm" | "px" };
+}
+
+export const resaPdfDi = (
+  pixel: { larghezza: number; altezza: number },
+  documento: { unita: string; dpi: number },
+  moltiplicatore: number,
+): ResaPaginaPdf => {
+  if (documento.unita === "px" || !documento.dpi) {
+    return {
+      moltiplicatore,
+      pagina: { larghezza: pixel.larghezza, altezza: pixel.altezza, unita: "px" },
+    };
+  }
+  const paginaMm = fisicoDaPixel(pixel, documento.dpi, "mm");
+  return {
+    // la densità è quella del documento: il moltiplicatore del pannello è
+    // rimasto qualità dei raster (PNG/JPG/WebP), non della pagina di stampa
+    moltiplicatore: 1,
+    pagina: { larghezza: paginaMm.larghezza, altezza: paginaMm.altezza, unita: "mm" },
+  };
+};

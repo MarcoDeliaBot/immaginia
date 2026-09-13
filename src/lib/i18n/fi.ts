@@ -3296,4 +3296,5 @@ export const fi: Record<TranslationKey, string> = {
   "np.unita.cm": "senttimetriä",
   "np.unita.in": "tuumaa",
   "np.unita.label": "Yksiköt",
+  "scarica.fisico": "Arkki: {{larghezza}} × {{altezza}} {{unita}} {{dpi}} DPI",
 };

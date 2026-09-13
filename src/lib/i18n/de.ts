@@ -3296,4 +3296,5 @@ export const de: Record<TranslationKey, string> = {
   "np.unita.cm": "Zentimeter",
   "np.unita.in": "Zoll",
   "np.unita.label": "Einheiten",
+  "scarica.fisico": "Blatt: {{larghezza}} × {{altezza}} {{unita}} bei {{dpi}} DPI",
 };

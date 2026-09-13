@@ -3303,4 +3303,5 @@ export const ar: Record<TranslationKey, string> = {
   "np.unita.cm": "سنتيمترات",
   "np.unita.in": "بوصات",
   "np.unita.label": "الوحدات",
+  "scarica.fisico": "الورقة: {{larghezza}} × {{altezza}} {{unita}} بدقة {{dpi}} نقطة/بوصة",
 };

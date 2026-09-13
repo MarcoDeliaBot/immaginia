@@ -3296,4 +3296,5 @@ export const sk: Record<TranslationKey, string> = {
   "np.unita.cm": "centimetre",
   "np.unita.in": "palce",
   "np.unita.label": "Jednotky",
+  "scarica.fisico": "List: {{larghezza}} × {{altezza}} {{unita}} pri {{dpi}} DPI",
 };

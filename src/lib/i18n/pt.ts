@@ -3296,4 +3296,5 @@ export const pt: Record<TranslationKey, string> = {
   "np.unita.cm": "centímetros",
   "np.unita.in": "polegadas",
   "np.unita.label": "Unidades",
+  "scarica.fisico": "Folha: {{larghezza}} × {{altezza}} {{unita}} a {{dpi}} DPI",
 };

@@ -3296,4 +3296,5 @@ export const hu: Record<TranslationKey, string> = {
   "np.unita.cm": "centiméter",
   "np.unita.in": "hüvelyk",
   "np.unita.label": "Egységek",
+  "scarica.fisico": "Lap: {{larghezza}} × {{altezza}} {{unita}}, {{dpi}} DPI",
 };

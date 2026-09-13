@@ -138,6 +138,9 @@ interface NavbarProps {
    * barra non mostra niente.
    */
   presenti?: Array<{ userId: string; nome: string }>;
+  /** VOCE 288/184, FASE 3 (374): chi è il documento, per l'export alla
+   *  densità giusta. Assente = documento px (il percorso di sempre). */
+  documento?: { unita: string; dpi: number; larghezzaPx: number; altezzaPx: number };
 };
 
 // ─────────────────────────────────────────────────────────────────────────────
@@ -415,6 +418,7 @@ export const Navbar = ({
   onRenameDraft,
   onEsci,
   presenti,
+  documento,
 }: NavbarProps) => {
   const { t } = useI18n();
   // ── VOCE 276: l'export PSD è PRO ──
@@ -1922,6 +1926,7 @@ export const Navbar = ({
             aperto={pannelloScaricaAperto}
             onChiuso={() => setPannelloScaricaAperto(false)}
             savers={editor as unknown as Exporters}
+            documento={documento}
             pagine={editor?.getPages?.() ?? []}
             pagineAttivaId={editor?.getActivePageId?.() ?? ""}
             miniatureDi={(json) => {

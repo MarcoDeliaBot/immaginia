@@ -479,4 +479,5 @@ export const en = {
   "scarica.pagine.modo.corrente": "Current page",
   "scarica.pagine.modo.personalizza": "Custom",
   "scarica.pagine.tutto": "Select all",
+  "scarica.fisico": "Sheet: {{larghezza}} × {{altezza}} {{unita}} at {{dpi}} DPI",
 } as const;
