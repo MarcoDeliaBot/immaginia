@@ -3300,4 +3300,5 @@ export const es: Record<TranslationKey, string> = {
   "resize.tecnico": "Unidades y calidad",
   "resize.dpi": "puntos por pulgada (calidad de impresión)",
   "resize.dpiNota": "Cambia los DPI: los píxeles se reescalan, el tamaño físico del documento se mantiene.",
+  "drop.notEntered": "La imagen no se cargó: la forma queda como un marco vacío.",
 };

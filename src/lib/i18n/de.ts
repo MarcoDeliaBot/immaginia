@@ -3300,4 +3300,5 @@ export const de: Record<TranslationKey, string> = {
   "resize.tecnico": "Einheiten & Qualität",
   "resize.dpi": "Punkte pro Zoll (Druckqualität)",
   "resize.dpiNota": "DPI ändern: Die Pixel werden neu skaliert, die physische Größe des Dokuments bleibt.",
+  "drop.notEntered": "Das Bild wurde nicht geladen: Die Form bleibt als leerer Rahmen.",
 };

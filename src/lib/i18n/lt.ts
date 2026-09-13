@@ -3300,4 +3300,5 @@ export const lt: Record<TranslationKey, string> = {
   "resize.tecnico": "Vienetai ir kokybė",
   "resize.dpi": "taškų colyje (spausdinimo kokybė)",
   "resize.dpiNota": "Keiskite DPI: pikseliai perskaičiuojami, dokumento fizinis dydis lieka.",
+  "drop.notEntered": "Paveikslėlis neįkeltas: figūra lieka tuščiu rėmu.",
 };

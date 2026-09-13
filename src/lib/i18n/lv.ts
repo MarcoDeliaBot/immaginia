@@ -3300,4 +3300,5 @@ export const lv: Record<TranslationKey, string> = {
   "resize.tecnico": "Vienības un kvalitāte",
   "resize.dpi": "punkti collā (drukas kvalitāte)",
   "resize.dpiNota": "Mainot DPI: pikseļi tiek pārrēķināti, dokumenta fiziskais izmērs paliek.",
+  "drop.notEntered": "Attēls netika ielādēts: forma paliek kā tukšs rāmis.",
 };

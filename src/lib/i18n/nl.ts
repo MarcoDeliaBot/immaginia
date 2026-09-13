@@ -3300,4 +3300,5 @@ export const nl: Record<TranslationKey, string> = {
   "resize.tecnico": "Eenheden & kwaliteit",
   "resize.dpi": "punten per inch (afdrukkwaliteit)",
   "resize.dpiNota": "Wijzig de DPI: pixels worden herschaald, de fysieke grootte van het document blijft.",
+  "drop.notEntered": "De afbeelding is niet geladen: de vorm blijft als leeg kader.",
 };

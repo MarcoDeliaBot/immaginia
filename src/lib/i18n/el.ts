@@ -3300,4 +3300,5 @@ export const el: Record<TranslationKey, string> = {
   "resize.tecnico": "Μονάδες & ποιότητα",
   "resize.dpi": "κουκκίδες ανά ίντσα (ποιότητα εκτύπωσης)",
   "resize.dpiNota": "Αλλάξτε DPI: τα pixels επανυπολογίζονται, το φυσικό μέγεθος του εγγράφου παραμένει.",
+  "drop.notEntered": "Η εικόνα δεν φορτώθηκε: το σχήμα παραμένει ως κενό πλαίσιο.",
 };

@@ -3300,4 +3300,5 @@ export const sv: Record<TranslationKey, string> = {
   "resize.tecnico": "Enheter och kvalitet",
   "resize.dpi": "punkter per tum (utskriftskvalitet)",
   "resize.dpiNota": "Ändra DPI: pixlar skalas om, dokumentets fysiska storlek förblir.",
+  "drop.notEntered": "Bilden lästes inte in: formen förblir som en tom ram.",
 };

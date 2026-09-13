@@ -33,6 +33,8 @@ import { fabric } from "fabric";
 
 import type { Editor } from "@/features/editor/types";
 import { isPictureFrame } from "@/features/editor/utils/editor-frames";
+// Voce 302, tranche 2 (lettera 276): i tipi di forma che possono diventare cornice.
+import { promuovibile } from "@/features/editor/utils/forma-in-cornice";
 import { contaCornici } from "@/features/editor/utils/gruppo-cornici-geometria";
 
 /** Che cosa è stato lasciato cadere: un file dal computer, o un indirizzo. */
@@ -146,13 +148,34 @@ export const gruppoCorniciSotto = (
   return contaCornici(figli) > 0 ? bersaglio : null;
 };
 
+/**
+ * La FORMA chiusa sotto il punto del rilascio, se ce n'è una (voce 302,
+ * tranche 2 — lettera 276): chi la lascia lì sopra vuole una cornice.
+ * Stessi rifiuti di `trasformaInCornice`: immagini, testi, il clip del
+ * foglio, chi è già cornice, le forme aperte.
+ */
+export const formaSotto = (
+  canvas: fabric.Canvas,
+  evento: Event,
+): fabric.Object | null => {
+  const bersaglio = canvas.findTarget(evento as unknown as Event, false);
+  if (!bersaglio) return null;
+  const tipo = String((bersaglio as unknown as { type?: string }).type ?? "");
+  if (!promuovibile(tipo)) return null;
+  if (isPictureFrame(bersaglio)) return null;
+  const nome = String((bersaglio as unknown as { name?: string }).name ?? "");
+  if (nome === "clip") return null;
+  return bersaglio;
+};
+
 /** Com'è finita: dove si è provato a mettere la foto, e se è entrata. */
 export interface EsitoDeposito {
   // Dal 18/8 l'inserimento puo' tornare l'oggetto creato (voce 114): la
   // veridicita' resta quella di prima — l'oggetto e' dentro, null non e'.
   entrata: boolean | object | null;
   // "gruppo" dal 31/8 (voce 169): il rilascio su un gruppo di cornici.
-  dove: "cella" | "gruppo" | "foglio";
+  // "forma" dal 13/9 (voce 302, lettera 276): la forma promossa a cornice.
+  dove: "cella" | "gruppo" | "forma" | "foglio";
 }
 
 /**
@@ -181,7 +204,12 @@ export const depositaTrascinata = async (
   // Il gruppo cornici si cerca SOLO se sotto non c'è una cella singola:
   // il rilascio su una cornice libera resta il percorso della voce 61.
   const gruppo = cella ? null : gruppoCorniciSotto(editor.canvas, evento);
-  const dove = cella ? "cella" : gruppo ? "gruppo" : "foglio";
+  // VOCE 302, tranche 2 (lettera 276): la FORMA si cerca PRIMA di ogni
+  // attesa, come le altre — dopo un await l'evento è morto e le coordinate
+  // con lui.
+  const forma = cella || gruppo ? null : formaSotto(editor.canvas, evento);
+  const dove = cella ? "cella" : gruppo ? "gruppo" : forma ? "forma" : "foglio";
+  console.log("[276-debug] smistamento:", JSON.stringify({ cella: Boolean(cella), gruppo: Boolean(gruppo), forma: Boolean(forma), dove }));
 
   let url: string | null = null;
   if (sorgente.tipo === "url") {
@@ -209,6 +237,21 @@ export const depositaTrascinata = async (
     // stessa sorgente, referenziata non duplicata.
     const riempite = await editor.riempiGruppoCornici(url, gruppo);
     return { entrata: riempite > 0, dove };
+  }
+  if (forma) {
+    // VOCE 302, tranche 2 (lettera 276): la forma si promuove a cornice e la
+    // foto ci entra SUBITO. ⚠️ La promozione entra con `salva: false` e il
+    // salvataggio lo fa il riempimento: UN GESTO = UN PASSO DI ANNULLA (D1).
+    // Se la promozione è rifiutata (non dovrebbe: formaSotto ha già filtrato),
+    // la foto va sul foglio come sempre.
+    const cornice = editor.trasformaInCornice(forma, { salva: false });
+    console.log("[276-debug] cornice:", cornice ? "ok" : "null");
+    if (!cornice) {
+      const entrata = await editor.addImage(url);
+      return { entrata, dove: "foglio" };
+    }
+    const entrata = await editor.fillFrameWithImage(url, cornice);
+    return { entrata, dove };
   }
   const entrata = await editor.addImage(url);
   return { entrata, dove };

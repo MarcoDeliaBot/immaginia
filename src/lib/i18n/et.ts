@@ -3300,4 +3300,5 @@ export const et: Record<TranslationKey, string> = {
   "resize.tecnico": "Ühikud ja kvaliteet",
   "resize.dpi": "punkti tolli kohta (trükikvaliteet)",
   "resize.dpiNota": "Muuda DPI-d: pikslid mõõdetakse ümber, dokumendi füüsiline suurus jääb.",
+  "drop.notEntered": "Pilti ei laaditud: kuju jääb tühjaks raamiks.",
 };

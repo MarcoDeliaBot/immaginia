@@ -3300,4 +3300,5 @@ export const hu: Record<TranslationKey, string> = {
   "resize.tecnico": "Egységek és minőség",
   "resize.dpi": "pont hüvelykenként (nyomtatási minőség)",
   "resize.dpiNota": "DPI módosítása: a pixelek átarányzódnak, a dokumentum fizikai mérete marad.",
+  "drop.notEntered": "A kép nem töltött be: az alakzat üres keretként marad.",
 };

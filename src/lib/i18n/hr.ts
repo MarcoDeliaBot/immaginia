@@ -3300,4 +3300,5 @@ export const hr: Record<TranslationKey, string> = {
   "resize.tecnico": "Jedinice i kvaliteta",
   "resize.dpi": "točaka po palcu (kvalitet ispisa)",
   "resize.dpiNota": "Promijenite DPI: pikseli se preračunavaju, fizička veličina dokumenta ostaje.",
+  "drop.notEntered": "Slika se nije učitala: oblik ostaje kao prazan okvir.",
 };

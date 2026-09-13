@@ -3300,4 +3300,5 @@ export const sl: Record<TranslationKey, string> = {
   "resize.tecnico": "Enote in kakovost",
   "resize.dpi": "točk na palec (kakovost tiska)",
   "resize.dpiNota": "Spremenite DPI: piksle se prerazredejo, fizična velikost dokumenta ostane.",
+  "drop.notEntered": "Slika se ni naložila: oblika ostane kot prazen okvir.",
 };

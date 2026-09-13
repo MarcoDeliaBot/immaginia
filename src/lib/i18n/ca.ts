@@ -3300,4 +3300,5 @@ export const ca: Record<TranslationKey, string> = {
   "resize.tecnico": "Unitats i qualitat",
   "resize.dpi": "punts per polzada (qualitat d'impressió)",
   "resize.dpiNota": "Canvia els DPI: els píxels es reescalen, la mida física del document es manté.",
+  "drop.notEntered": "La imatge no s'ha carregat: la forma queda com un marc buit.",
 };

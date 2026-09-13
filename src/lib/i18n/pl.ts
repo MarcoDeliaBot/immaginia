@@ -3300,4 +3300,5 @@ export const pl: Record<TranslationKey, string> = {
   "resize.tecnico": "Jednostki i jakość",
   "resize.dpi": "punktów na cal (jakość druku)",
   "resize.dpiNota": "Zmień DPI: piksele zostaną przeliczone, fizyczny rozmiar dokumentu pozostanie.",
+  "drop.notEntered": "Obraz się nie wczytał: kształt pozostaje jako pusta ramka.",
 };

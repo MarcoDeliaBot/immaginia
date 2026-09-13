@@ -3300,4 +3300,5 @@ export const no: Record<TranslationKey, string> = {
   "resize.tecnico": "Enheter og kvalitet",
   "resize.dpi": "punkter per tomme (utskriftskvalitet)",
   "resize.dpiNota": "Endre DPI: pikslene skaleres på nytt, dokumentets fysiske størrelse forblir.",
+  "drop.notEntered": "Bildet ble ikke lastet: formen forblir som en tom ramme.",
 };

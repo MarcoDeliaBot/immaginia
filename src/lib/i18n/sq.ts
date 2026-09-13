@@ -3297,4 +3297,5 @@ export const sq: Record<TranslationKey, string> = {
   "resize.tecnico": "Njësitë dhe cilësia",
   "resize.dpi": "pikë për inç (cilësia e printimit)",
   "resize.dpiNota": "Ndryshoni DPI: pikselat ri shkallëzohen, madhësia fizike e dokumentit mbetet.",
+  "drop.notEntered": "Imazhi nuk u ngarkua: forma mbetet si kornizë e zbrazët.",
 };

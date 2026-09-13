@@ -3300,4 +3300,5 @@ export const fi: Record<TranslationKey, string> = {
   "resize.tecnico": "Yksiköt ja laatu",
   "resize.dpi": "pistettä tuumaa kohti (tulostuksen laatu)",
   "resize.dpiNota": "Vaihda DPI:ta: pikselit skaalautuvat uudelleen, asiakirjan fyysinen koko pysyy.",
+  "drop.notEntered": "Kuvaa ei ladattu: muovi jää tyhjäksi kehykseksi.",
 };

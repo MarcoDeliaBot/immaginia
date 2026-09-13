@@ -3300,4 +3300,5 @@ export const is: Record<TranslationKey, string> = {
   "resize.tecnico": "Einingar og gæði",
   "resize.dpi": "punktar á tommu (prentgæði)",
   "resize.dpiNota": "Breyttu DPI: mynddílar endurskalaðast, raunveruleg stærð skjalsins helst.",
+  "drop.notEntered": "Myndin hlefóst ekki: formið verður autt rammi.",
 };

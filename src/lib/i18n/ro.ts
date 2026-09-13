@@ -3300,4 +3300,5 @@ export const ro: Record<TranslationKey, string> = {
   "resize.tecnico": "Unități și calitate",
   "resize.dpi": "puncte pe țol (calitatea tiparului)",
   "resize.dpiNota": "Schimbați DPI: pixelii se rescalează, dimensiunea fizică a documentului rămâne.",
+  "drop.notEntered": "Imaginea nu s-a încărcat: forma rămâne ca un cadru gol.",
 };

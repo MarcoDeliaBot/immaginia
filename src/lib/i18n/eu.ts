@@ -3300,4 +3300,5 @@ export const eu: Record<TranslationKey, string> = {
   "resize.tecnico": "Unitateak eta kalitatea",
   "resize.dpi": "puntu hazbateko (inprimatzeko kalitatea)",
   "resize.dpiNota": "Aldatu DPI: pixelak bereskalatzen dira, dokumentuaren tamaina fisikoa mantendu egiten da.",
+  "drop.notEntered": "Ez da irudia kargatu: forma marko huts gisa geratzen da.",
 };

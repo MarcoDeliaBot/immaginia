@@ -3307,4 +3307,5 @@ export const ja: Record<TranslationKey, string> = {
   "resize.tecnico": "単位と品質",
   "resize.dpi": "DPI（印刷品質）",
   "resize.dpiNota": "DPIを変更すると：ピクセルは再計算され、ドキュメントの物理サイズは変わりません。",
+  "drop.notEntered": "画像が読み込めませんでした:図形は空のフレームのままです。",
 };

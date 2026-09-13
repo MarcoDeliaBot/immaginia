@@ -3300,4 +3300,5 @@ export const be: Record<TranslationKey, string> = {
   "resize.tecnico": "Адзінкі і якасць",
   "resize.dpi": "кропак на цалю (якасць друку)",
   "resize.dpiNota": "Змяніў DPI: пікселы перерахуюцца, фізічны памер дакумента застаецца.",
+  "drop.notEntered": "Выяву не загрузжана: фігура застаецца пустой рамкай.",
 };

@@ -483,4 +483,5 @@ export const en = {
   "resize.tecnico": "Units & quality",
   "resize.dpi": "DPI (print quality)",
   "resize.dpiNota": "Change the DPI: pixels rescale, the physical size of your document stays.",
+  "drop.notEntered": "The image didn't load: the shape stays as an empty frame.",
 } as const;

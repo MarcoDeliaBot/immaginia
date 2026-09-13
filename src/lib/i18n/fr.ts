@@ -3297,4 +3297,5 @@ export const fr: Record<TranslationKey, string> = {
   "resize.tecnico": "Unités et qualité",
   "resize.dpi": "points par pouce (qualité d'impression)",
   "resize.dpiNota": "Changez les DPI : les pixels se recalculent, la taille physique du document reste.",
+  "drop.notEntered": "L'image ne s'est pas chargée : la forme reste un cadre vide.",
 };

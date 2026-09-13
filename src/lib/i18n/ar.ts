@@ -3307,4 +3307,5 @@ export const ar: Record<TranslationKey, string> = {
   "resize.tecnico": "الوحدات والجودة",
   "resize.dpi": "نقطة لكل بوصة (جودة الطباعة)",
   "resize.dpiNota": "غيّر الـ DPI: تُعاد معايرة البكسل، ويبقى القياس الفعلي للمستند كما هو.",
+  "drop.notEntered": "لم تُحمَّل الصورة: يبقى الشكل كإطار فارغ.",
 };

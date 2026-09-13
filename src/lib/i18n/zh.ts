@@ -3307,4 +3307,5 @@ export const zh: Record<TranslationKey, string> = {
   "resize.tecnico": "单位与质量",
   "resize.dpi": "DPI（打印质量）",
   "resize.dpiNota": "更改 DPI：像素会重新缩放，文档的物理尺寸保持不变。",
+  "drop.notEntered": "图片没有加载：形状仍保持为空框架。",
 };

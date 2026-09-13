@@ -3300,4 +3300,5 @@ export const sk: Record<TranslationKey, string> = {
   "resize.tecnico": "Jednotky a kvalita",
   "resize.dpi": "bodov na palec (kvalita tlače)",
   "resize.dpiNota": "Zmena DPI: pixely sa prepočítajú, fyzická veľkosť dokumentu zostane.",
+  "drop.notEntered": "Obrázek sa nenačítal: tvar zostáva ako prázdny rámec.",
 };
