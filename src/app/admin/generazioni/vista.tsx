@@ -106,6 +106,8 @@ export interface RigaCompleta {
   modello: string;
   esito: string;
   costo: string | null;
+  /** L'ID dello stile scelto, dal jsonb opzioni (lettera 268). */
+  stile: string;
   dettaglio: string;
 }
 
@@ -118,6 +120,7 @@ export const righeCompleteDa = (righe: Record<string, unknown>[]): RigaCompleta[
     modello: String(r.modello ?? ""),
     esito: String(r.esito ?? ""),
     costo: r.costo === null || r.costo === undefined ? null : String(r.costo),
+    stile: typeof r.stile === "string" ? r.stile : "",
     dettaglio: String(r.dettaglio ?? ""),
   }));
 
@@ -143,6 +146,7 @@ export const VistaRegistroCompleto = ({ righe }: { righe: RigaCompleta[] }) => (
             <th className="border-b p-2">modello</th>
             <th className="border-b p-2">esito</th>
             <th className="border-b p-2">costo st.</th>
+            <th className="border-b p-2">stile</th>
             <th className="border-b p-2">dettaglio</th>
           </tr>
         </thead>
@@ -155,6 +159,7 @@ export const VistaRegistroCompleto = ({ righe }: { righe: RigaCompleta[] }) => (
               <td className="border-b p-2 align-top">{r.modello}</td>
               <td className="border-b p-2 align-top">{r.esito}</td>
               <td className="border-b p-2 align-top">{r.costo ?? "—"}</td>
+              <td className="border-b p-2 align-top">{r.stile}</td>
               <td className="border-b p-2 align-top">{r.dettaglio.slice(0, 120)}</td>
             </tr>
           ))}

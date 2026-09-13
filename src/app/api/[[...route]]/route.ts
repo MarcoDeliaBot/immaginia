@@ -19,6 +19,7 @@ import activity from "./activity";
 import admin from "./admin";
 import blogAdmin from "./blog-admin";
 import adminPiani from "./admin-piani";
+import { adminGenerazioni } from "./admin-generazioni";
 import boards from "./boards";
 import premi from "./premi";
 import spazio from "./spazio";
@@ -130,6 +131,8 @@ const routes = app
   // voce 66: assegnare Pro o Ultra a mano. Modulo a parte perche' `admin.ts`
   // e' esattamente al suo tetto di righe, e il tetto non si alza (regola 18).
   .route("/admin/piani", adminPiani)
+  // voce 117 (lettera 268): l'export CSV del registro delle generazioni.
+  .route("/admin/generazioni", adminGenerazioni)
   // Le bacheche personali (30/7). Modulo a parte da `team.ts`: quello parla del
   // flusso di revisione, questo di bacheche che crei tu.
   .route("/boards", boards)
