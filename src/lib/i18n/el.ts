@@ -3305,4 +3305,7 @@ export const el: Record<TranslationKey, string> = {
   "settings.elementi.lista": "Απλή λίστα",
   "settings.elementi.canva": "Προβολή Canva",
   "drop.notEntered": "Η εικόνα δεν φορτώθηκε: το σχήμα παραμένει ως κενό πλαίσιο.",
+  "navbar.menuLibro": "Το συνεργατικό βιβλίο",
+  "libro.effimera": "Προσωρινό: οι αλλαγές ζουν στη μνήμη αυτής της συνεδρίας και δεν αποθηκεύονται (η πραγματική αποθήκευση έρχεται αργότερα).",
+  "libro.annulla": "Αναίρεσε την τελευταία αλλαγή",
 };

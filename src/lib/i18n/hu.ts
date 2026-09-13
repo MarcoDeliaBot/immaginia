@@ -3305,4 +3305,7 @@ export const hu: Record<TranslationKey, string> = {
   "settings.elementi.lista": "Egyszerű lista",
   "settings.elementi.canva": "Canva-nézet",
   "drop.notEntered": "A kép nem töltött be: az alakzat üres keretként marad.",
+  "navbar.menuLibro": "A közös könyv",
+  "libro.effimera": "Ideiglenes: a módosítások a munkamenet memóriájában élnek és nem mentődnek el (a valódi mentés később érkezik).",
+  "libro.annulla": "Vond vissza az utolsó módosítást",
 };

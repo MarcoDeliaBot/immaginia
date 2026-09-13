@@ -488,4 +488,7 @@ export const en = {
   "settings.elementi.lista": "Simple list",
   "settings.elementi.canva": "Canva view",
   "drop.notEntered": "The image didn't load: the shape stays as an empty frame.",
+  "navbar.menuLibro": "The collaborative book",
+  "libro.effimera": "Temporary: changes live in memory for this session and are not saved (real persistence comes later).",
+  "libro.annulla": "Undo the last change",
 } as const;

@@ -3305,4 +3305,7 @@ export const bg: Record<TranslationKey, string> = {
   "settings.elementi.lista": "Обикновен списък",
   "settings.elementi.canva": "Изглед Canva",
   "drop.notEntered": "Изображението не се зареди: фигурата остава като празна рамка.",
+  "navbar.menuLibro": "Съвместната книга",
+  "libro.effimera": "Временно: промените живеят в паметта за тази сесия и не се запазват (истинското запазване идва по-късно).",
+  "libro.annulla": "Отмени последната промяна",
 };

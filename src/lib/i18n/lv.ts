@@ -3305,4 +3305,7 @@ export const lv: Record<TranslationKey, string> = {
   "settings.elementi.lista": "Vienkāršs saraksts",
   "settings.elementi.canva": "Canva skats",
   "drop.notEntered": "Attēls netika ielādēts: forma paliek kā tukšs rāmis.",
+  "navbar.menuLibro": "Kopīgā grāmata",
+  "libro.effimera": "Pagaidu: izmaiņas dzīvo šīs sesijas atmiņā un netiek saglabātas (īstā saglabāšana būs vēlāk).",
+  "libro.annulla": "Atsaukt pēdējo izmaiņu",
 };

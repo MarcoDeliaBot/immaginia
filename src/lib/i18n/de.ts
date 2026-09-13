@@ -3305,4 +3305,7 @@ export const de: Record<TranslationKey, string> = {
   "settings.elementi.lista": "Einfache Liste",
   "settings.elementi.canva": "Canva-Ansicht",
   "drop.notEntered": "Das Bild wurde nicht geladen: Die Form bleibt als leerer Rahmen.",
+  "navbar.menuLibro": "Das gemeinsame Buch",
+  "libro.effimera": "Vorläufig: Änderungen leben im Speicher dieser Sitzung und werden nicht gesichert (die echte Sicherung kommt später).",
+  "libro.annulla": "Die letzte Änderung zurücknehmen",
 };

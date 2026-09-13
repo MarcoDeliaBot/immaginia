@@ -3302,4 +3302,7 @@ export const ru: Record<TranslationKey, string> = {
   "settings.elementi.lista": "Простой список",
   "settings.elementi.canva": "Вид Canva",
   "drop.notEntered": "Изображение не загрузилось: фигура остаётся пустой рамкой.",
+  "navbar.menuLibro": "Совместная книга",
+  "libro.effimera": "Временно: изменения живут в памяти этой сессии и не сохраняются (настоящее сохранение появится позже).",
+  "libro.annulla": "Отменить последнее изменение",
 };

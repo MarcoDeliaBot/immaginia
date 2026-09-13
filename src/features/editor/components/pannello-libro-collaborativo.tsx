@@ -56,6 +56,12 @@ export function PannelloLibroCollaborativo({
   const clockRef = useRef(0);
   const inVoloRef = useRef(false);
   const [messaggio, setMessaggio] = useState("");
+  // 367/285 — UN SOLO passo di Annulla per operazione CONFERMATA: non è uno
+  // stack, è la memoria del valore che c'era PRIMA dell'ultima scrittura che
+  // il server ha accettato. Usato una volta, sparisce; alla scrittura dopo,
+  // ri-arma.
+  const primaRef = useRef<{ campo: "titolo" | "testo"; valore: string } | null>(null);
+  const [annullabile, setAnnullabile] = useState(false);
 
   const sondaggio = useCallback(async () => {
     if (inVoloRef.current) return;
@@ -81,17 +87,27 @@ export function PannelloLibroCollaborativo({
 
   useEffect(() => {
     void sondaggio();
-    const timer = setInterval(() => void sondaggio(), INTERVALLO_SONDAGGIO_MS);
+    // Il passo si accorcia SOLO in sviluppo/E2E — stesso cancello e stesso
+    // gancio (`__SONDAGGIO_MS__`) del motore di presenza in editor.tsx: le
+    // prove non aspettano 2,5 s a giro, la produzione non cambia.
+    const gancio = (window as unknown as { __SONDAGGIO_MS__?: unknown }).__SONDAGGIO_MS__;
+    const passo =
+      (process.env.NODE_ENV === "development" || process.env.NEXT_PUBLIC_E2E === "true") &&
+      typeof gancio === "number"
+        ? gancio
+        : INTERVALLO_SONDAGGIO_MS;
+    const timer = setInterval(() => void sondaggio(), passo);
     return () => clearInterval(timer);
   }, [sondaggio]);
 
-  const scrivi = async (campo: "titolo" | "testo", valore: string) => {
+  /** La scrittura nuda: spedisci, rileggi, di' se il server l'ha accettata. */
+  const spedisci = async (campo: "titolo" | "testo", valore: string) => {
     if (!puoScrivere(ruolo, campo)) {
       setMessaggio(t("libro.nonPuoiScrivere"));
-      return;
+      return false;
     }
     clockRef.current += 1;
-    await fetch(`/api/libro-collaborativo/${encodeURIComponent(libroId)}/operazioni`, {
+    const risposta = await fetch(`/api/libro-collaborativo/${encodeURIComponent(libroId)}/operazioni`, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({
@@ -111,6 +127,33 @@ export function PannelloLibroCollaborativo({
       }),
     });
     await sondaggio();
+    return risposta.ok;
+  };
+
+  const scrivi = async (campo: "titolo" | "testo", valore: string) => {
+    // il valore da riportare indietro con Annulla è quello che il server
+    // aveva all'ultimo sondaggio, non quello che lo stato locale ricorda
+    const prima = String(fusa?.pagine[pagina]?.[campo]?.valore ?? "");
+    // il valore già fuso non si riscrive: l'uscita dal campo (anche il clic
+    // sul bottone Annulla stesso) non diventa un'operazione e non ri-arma
+    // il passo — un solo Annulla per operazione confermata
+    if (prima === valore) return;
+    const confermata = await spedisci(campo, valore);
+    if (confermata) {
+      primaRef.current = { campo, valore: prima };
+      setAnnullabile(true);
+    }
+  };
+
+  const annulla = async () => {
+    const passo = primaRef.current;
+    if (!passo) return;
+    primaRef.current = null;
+    setAnnullabile(false);
+    if (passo.campo === "titolo") setTitolo(passo.valore);
+    else setTesto(passo.valore);
+    // il rimpiazzo NON ri-arma Annulla: un passo per operazione confermata
+    await spedisci(passo.campo, passo.valore);
   };
 
   const puoTesti = puoScrivere(ruolo, "titolo");
@@ -151,6 +194,21 @@ export function PannelloLibroCollaborativo({
       <p className="text-xs text-muted-foreground">
         {t("libro.operazioni")}: {fusa?.operazioni.length ?? 0} · {t("libro.sondaggio")}: 2,5s
       </p>
+      {/* 367/285: la nota EFFIMERA della tappa A, sempre visibile — chi scrive
+          deve sapere che lo stato vive in memoria, non nel database. */}
+      <p className="text-xs italic text-muted-foreground" data-testid="libro-effimera">
+        {t("libro.effimera")}
+      </p>
+      {annullabile ? (
+        <button
+          type="button"
+          className="text-left text-xs font-bold text-primary underline underline-offset-2"
+          data-testid="libro-annulla"
+          onClick={() => void annulla()}
+        >
+          {t("libro.annulla")}
+        </button>
+      ) : null}
       {messaggio ? (
         <p className="text-xs text-destructive" data-testid="libro-messaggio">
           {messaggio}

@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import { useMutationState } from "@tanstack/react-query";
-import {FileSearch, ChevronDown, Cloud, CloudOff, Download, EyeOff, FileImage, FileJson, FilePlus2, Image as ImageIcon, Video, FileText, Globe, Link2, Layers3, Loader, MessageCircle, MessageSquareHeart, MousePointerClick, Component, Palette, PenTool, Presentation, QrCode, Printer, Redo2, Play, Share2, Users, Undo2, Upload, FileSpreadsheet} from "lucide-react";
+import { FileSearch, BookOpen, ChevronDown, Cloud, CloudOff, Download, EyeOff, FileImage, FileJson, FilePlus2, Image as ImageIcon, Video, FileText, Globe, Link2, Layers3, Loader, MessageCircle, MessageSquareHeart, MousePointerClick, Component, Palette, PenTool, Presentation, QrCode, Printer, Redo2, Play, Share2, Users, Undo2, Upload, FileSpreadsheet} from "lucide-react";
 import { SegnoPro } from "@/components/segno-pro";
 
 const TrovaSostituisciDialog = dynamic(
@@ -23,6 +23,14 @@ const PannelloComponentiTela = dynamic(
   () => import("./pannello-componenti-tela").then((m) => m.PannelloComponentiTela),
   { ssr: false },
 );
+
+// 367/285: il libro collaborativo (voce 151), stesso rito differito — il
+// peso lo paga solo chi lo apre dalla zona condivisione, non chi apre
+// l'editor.
+const PannelloLibroCollaborativo = dynamic(
+  () => import("./pannello-libro-collaborativo").then((m) => m.PannelloLibroCollaborativo),
+  { ssr: false },
+);
 import type { LucideIcon } from "lucide-react";
 
 import { toast } from "sonner";
@@ -37,6 +45,7 @@ import { ToastPagamento } from "@/features/subscriptions/components/toast-pagame
 import { annunciaDopoInserimento } from "@/features/editor/utils/editor-annuncio";
 
 import { UserButton } from "@/features/auth/components/user-button";
+import { useSession } from "next-auth/react";
 import { useCreateProject } from "@/features/projects/api/use-create-project";
 import {
   usePublishDesign,
@@ -483,6 +492,30 @@ export const Navbar = ({
   const [salvandoPersonale, setSalvandoPersonale] = useState(false);
   // VOCE 167: il link del QR da MOSTRARE (il popup resta aperto finché c'e').
   const [qrUrl, setQrUrl] = useState<string | null>(null);
+  // ── 367/285: IL LIBRO COLLABORATIVO AGGANCIATO (voce 151) ──────────────
+  // libroId = projectId (il progetto È il libro); l'identità è quella di
+  // sessione, nello stesso idioma di UserButton (id, poi nome, poi email);
+  // «autore» per chi ha una sessione (il proprietario del progetto), lettore
+  // per chi non ce l'ha — il fermo vero lo applica comunque la rotta.
+  const [libroAperto, setLibroAperto] = useState(false);
+  const session = useSession();
+  const autoreSessione =
+    session.data?.user?.id ||
+    session.data?.user?.name ||
+    session.data?.user?.email ||
+    "ospite";
+  const ruoloSessione = session.data?.user?.id ? ("autore" as const) : ("lettore" as const);
+  // Il gancio delle prove, stesso cancello di `__SONDAGGIO_MS__` e `__ed`:
+  // solo in sviluppo/E2E le due sessioni della prova possono firmarsi con
+  // nomi diversi — la produzione legge SOLO la sessione vera (che arriva
+  // dal server come prop del provider, non da un fetch del client).
+  const firmaProva =
+    typeof window !== "undefined" &&
+    (process.env.NODE_ENV === "development" || process.env.NEXT_PUBLIC_E2E === "true")
+      ? (window as unknown as { __LIBRO_AUTORE__?: { id: string; ruolo?: "autore" | "editore" | "lettore" } }).__LIBRO_AUTORE__
+      : undefined;
+  const autoreLibro = firmaProva?.id ?? autoreSessione;
+  const ruoloLibro = firmaProva ? (firmaProva.ruolo ?? "autore") : ruoloSessione;
   // Controllato, e solo per questo: in demo l'apertura si rifiuta. Vedi la
   // nota sul menu «Scarica» piu' sotto.
   const [exportAperto, setExportAperto] = useState(false);
@@ -1628,6 +1661,16 @@ export const Navbar = ({
               >
                 <QrCode className="size-4 mr-2" /> {t("navbar.shareQR")}
               </DropdownMenuItem>
+              {/* ── 367/285: IL LIBRO COLLABORATIVO, accanto a condividi/QR ──
+                  Visibile anche in demo (nascondere non è vietare): chi non
+                  ha sessione apre il pannello e vede la nota effimera e i
+                  campi di un lettore — il fermo vero è nella rotta. */}
+              <DropdownMenuItem
+                data-testid="navbar-libro-collaborativo"
+                onClick={() => setLibroAperto(true)}
+              >
+                <BookOpen className="size-4 mr-2" /> {t("navbar.menuLibro")}
+              </DropdownMenuItem>
               <DropdownMenuSeparator />
               {/* ⚠️ VISIBILE ANCHE IN DEMO, come «Pubblica»: nascondere non è
                   vietare, e chi prova il prodotto deve vedere che la
@@ -1973,6 +2016,25 @@ export const Navbar = ({
       {workflowsOpen && editor && <WorkflowsDialog editor={editor} onClose={() => setWorkflowsOpen(false)} removeBackground={() => { setWorkflowsOpen(false); onChangeActiveTool("remove-bg"); }} />}
       {qrUrl && (
         <QrProgettoDialog url={qrUrl} onClose={() => setQrUrl(null)} />
+      )}
+      {/* 367/285: libroId = projectId (il progetto È il libro); pagina =
+          l'id della pagina attiva, letto all'apertura del pannello; autore
+          e ruolo vengono dalla sessione (idioma useQuotaAi/UserButton). */}
+      {libroAperto && (
+        <Dialog open onOpenChange={(aperto) => { if (!aperto) setLibroAperto(false); }}>
+          <DialogContent className="max-w-md" data-testid="libro-dialog">
+            <DialogHeader>
+              <DialogTitle>{t("navbar.menuLibro")}</DialogTitle>
+              <DialogDescription>{t("libro.effimera")}</DialogDescription>
+            </DialogHeader>
+            <PannelloLibroCollaborativo
+              libroId={id}
+              pagina={editor ? editor.getActivePageId() : "pagina-1"}
+              autore={autoreLibro}
+              ruolo={ruoloLibro}
+            />
+          </DialogContent>
+        </Dialog>
       )}
       {serieAperta && editor && (
         <GenerazioneSerieDialog
