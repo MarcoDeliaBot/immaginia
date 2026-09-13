@@ -3268,4 +3268,8 @@ export const lv: Record<TranslationKey, string> = {
   "ai.magicStart.sugg.citazione": "Citāts ir lielais virsraksts: nomainiet to uz savu",
   "ai.magicStart.sugg.annuncio": "Pievienojiet pasākuma datumu apakšvirsrakstā",
   "ai.magicStart.sugg.generale": "Šis ir sākumpunkts: pārvieto, maini, dzēs",
+  "magicLayers.puntoArmato": "Norādiet objektu ar punktu",
+  "magicLayers.puntoOn": "Tagad noklikšķiniet uz objekta attēlā",
+  "magicLayers.puntoPreso": "Punkts saglabāts: segmentācija skatīsies tur",
+  "magicLayers.puntoImmagine": "Noklikšķiniet uz attēla, lai iestatītu punktu",
 };

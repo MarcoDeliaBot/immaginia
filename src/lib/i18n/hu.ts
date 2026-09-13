@@ -3268,4 +3268,8 @@ export const hu: Record<TranslationKey, string> = {
   "ai.magicStart.sugg.citazione": "Az idézet a nagy cím: cseréld a sajátodra",
   "ai.magicStart.sugg.annuncio": "Add meg az esemény dátumát a alcímben",
   "ai.magicStart.sugg.generale": "Ez egy kiindulópont: mozgass, változtass, törölj",
+  "magicLayers.puntoArmato": "Jelöld az objektumot ponttal",
+  "magicLayers.puntoOn": "Most kattints a kép objektumára",
+  "magicLayers.puntoPreso": "Pont mentve: a szegmentáció ide fog nézni",
+  "magicLayers.puntoImmagine": "Kattints egy képre a pont kijelöléséhez",
 };

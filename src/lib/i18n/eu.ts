@@ -3268,4 +3268,8 @@ export const eu: Record<TranslationKey, string> = {
   "ai.magicStart.sugg.citazione": "Aipua izenburu handia da: aldatu zurearekin",
   "ai.magicStart.sugg.annuncio": "Gehitu ekitaldiaren data azpitituluan",
   "ai.magicStart.sugg.generale": "Hau abiapuntua da: mugitu, aldatu, ezabatu",
+  "magicLayers.puntoArmato": "Markatu objektua puntuarekin",
+  "magicLayers.puntoOn": "Orain egin klik argazkiko objektuan",
+  "magicLayers.puntoPreso": "Puntua gordeta: segmentazioa han begiratuko du",
+  "magicLayers.puntoImmagine": "Egin klik irudi batean puntua ezartzeko",
 };

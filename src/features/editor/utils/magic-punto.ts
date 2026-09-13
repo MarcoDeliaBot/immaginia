@@ -55,12 +55,17 @@ export const puntoImmagine = (
   matrice: readonly number[],
   misura: { larghezza: number; altezza: number },
   sorgente: { larghezza: number; altezza: number },
+  /** ⚠️ L'offset del CENTRO: la calcTransformMatrix di Fabric è SEMPRE
+   *  centrata sull'oggetto (il vettore di traslazione punta al centro, non
+   *  all'angolo — misurato: left/top «left» e matrice a e=524 con rect a
+   *  -376 = 524 − 900). Il chiamante passa {larghezza/2, altezza/2}. */
+  origine?: PuntoCanvas,
 ): PuntoCanvas | null => {
   const inversa = inversaDi(matrice);
   if (inversa.length < 6 || inversa.some((n) => !Number.isFinite(n))) return null;
   const locale = {
-    x: inversa[0] * punto.x + inversa[2] * punto.y + inversa[4],
-    y: inversa[1] * punto.x + inversa[3] * punto.y + inversa[5],
+    x: inversa[0] * punto.x + inversa[2] * punto.y + inversa[4] + (origine?.x ?? 0),
+    y: inversa[1] * punto.x + inversa[3] * punto.y + inversa[5] + (origine?.y ?? 0),
   };
   if (!(misura.larghezza > 0 && misura.altezza > 0)) return null;
   if (!(sorgente.larghezza > 0 && sorgente.altezza > 0)) return null;

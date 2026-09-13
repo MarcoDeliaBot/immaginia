@@ -3268,4 +3268,8 @@ export const et: Record<TranslationKey, string> = {
   "ai.magicStart.sugg.citazione": "Tsitaat on suur pealkiri: asenda see omaga",
   "ai.magicStart.sugg.annuncio": "Lisa ürituse kuupäev alapealkirja",
   "ai.magicStart.sugg.generale": "See on lähtepunkt: liiguta, muuda, kustuta",
+  "magicLayers.puntoArmato": "Märgi objekt punktiga",
+  "magicLayers.puntoOn": "Klõpsa nüüd pildil olevale objektile",
+  "magicLayers.puntoPreso": "Punkt salvestatud: segmentaerimine vaatab sinna",
+  "magicLayers.puntoImmagine": "Punkti määramiseks klõpsa pildil",
 };

@@ -3275,4 +3275,8 @@ export const zh: Record<TranslationKey, string> = {
   "ai.magicStart.sugg.citazione": "引言就是大标题：替换成你自己的话",
   "ai.magicStart.sugg.annuncio": "在副标题中添加活动日期",
   "ai.magicStart.sugg.generale": "这只是起点：移动、修改、删除",
+  "magicLayers.puntoArmato": "用点标记对象",
+  "magicLayers.puntoOn": "现在点击照片中的对象",
+  "magicLayers.puntoPreso": "已记录点位：分割将看这里",
+  "magicLayers.puntoImmagine": "点击一张图片以设置点位",
 };

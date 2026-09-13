@@ -3268,4 +3268,8 @@ export const is: Record<TranslationKey, string> = {
   "ai.magicStart.sugg.citazione": "Tilvitnunin er stóra fyrirsögnin: skiptu henni út fyrir þína",
   "ai.magicStart.sugg.annuncio": "Bættu dagsetningu viðburðarins í undirtitilinn",
   "ai.magicStart.sugg.generale": "Þetta er upphafspunktur: færðu, breyttu, eyddu",
+  "magicLayers.puntoArmato": "Merktu hlutinn með punkti",
+  "magicLayers.puntoOn": "Smelltu nú á hlutinn í myndinni",
+  "magicLayers.puntoPreso": "Punktur vistaður: segmentun mun skoða þar",
+  "magicLayers.puntoImmagine": "Smelltu á mynd til að setja punkturinn",
 };

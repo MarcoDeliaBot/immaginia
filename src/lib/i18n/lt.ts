@@ -3268,4 +3268,8 @@ export const lt: Record<TranslationKey, string> = {
   "ai.magicStart.sugg.citazione": "Citata yra didysis antraštė: pakeiskite ja savo",
   "ai.magicStart.sugg.annuncio": "Pridėkite renginio datą į paantraštę",
   "ai.magicStart.sugg.generale": "Tai pradinis taškas: perkelti, keisti, ištrinti",
+  "magicLayers.puntoArmato": "Nurodykite objektą tašku",
+  "magicLayers.puntoOn": "Dabar spustelėkite objektą nuotraukoje",
+  "magicLayers.puntoPreso": "Taškas išsaugotas: segmentavimas žiūrės ten",
+  "magicLayers.puntoImmagine": "Spustelėkite ant vaizdo, kad nustatytumėte tašką",
 };

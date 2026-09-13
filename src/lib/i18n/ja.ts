@@ -3275,4 +3275,8 @@ export const ja: Record<TranslationKey, string> = {
   "ai.magicStart.sugg.citazione": "引用が大きなタイトルです。あなたの言葉に置き換えましょう",
   "ai.magicStart.sugg.annuncio": "イベントの日付をサブタイトルに追加しましょう",
   "ai.magicStart.sugg.generale": "これは出発点です。移動、変更、削除してみてください",
+  "magicLayers.puntoArmato": "クリックでオブジェクトを指定",
+  "magicLayers.puntoOn": "写真の中のオブジェクトをクリックしてください",
+  "magicLayers.puntoPreso": "点を記録しました。その場所をセグメント化します",
+  "magicLayers.puntoImmagine": "点を指定するには画像をクリックしてください",
 };

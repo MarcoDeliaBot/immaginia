@@ -3268,4 +3268,8 @@ export const el: Record<TranslationKey, string> = {
   "ai.magicStart.sugg.citazione": "Η φράση είναι ο μεγάλος τίτλος: αντικαταστήστε τη με δική σας",
   "ai.magicStart.sugg.annuncio": "Προσθέστε την ημερομηνία της εκδήλωσης στον υπότιτλο",
   "ai.magicStart.sugg.generale": "Αυτό είναι ένα σημείο εκκίνησης: μετακινήστε, αλλάξτε, διαγράψτε",
+  "magicLayers.puntoArmato": "Δείξτε το αντικείμενο με σημείο",
+  "magicLayers.puntoOn": "Τώρα κάντε κλικ στο αντικείμενο στη φωτογραφία",
+  "magicLayers.puntoPreso": "Το σημείο αποθηκεύτηκε: ο τεμαχισμός θα κοιτάξει εκεί",
+  "magicLayers.puntoImmagine": "Κάντε κλικ σε μια εικόνα για να ορίσετε το σημείο",
 };

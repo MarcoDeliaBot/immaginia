@@ -3268,4 +3268,8 @@ export const ga: Record<TranslationKey, string> = {
   "ai.magicStart.sugg.citazione": "Is é an sliocht an teideal mór: cuir do cheann féin ina ionad",
   "ai.magicStart.sugg.annuncio": "Cuir dáta an imeachta san fhotheideal",
   "ai.magicStart.sugg.generale": "Seo pointe tosaigh: bog, athraigh, scrios",
+  "magicLayers.puntoArmato": "Tabhair leid don réad le pointe",
+  "magicLayers.puntoOn": "Cliceáil anois ar an réad sa phictiúr",
+  "magicLayers.puntoPreso": "Pointe sábháilte: féachfaidh an segmntáil ansin",
+  "magicLayers.puntoImmagine": "Cliceáil ar íomhá chun an pointe a shocrú",
 };

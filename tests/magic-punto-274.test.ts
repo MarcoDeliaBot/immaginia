@@ -83,6 +83,34 @@ test("un clic fuori dall'immagine non è un bersaglio → null", () => {
   );
 });
 
+test("con la matrice centrata di Fabric (il default reale), le metà riportano a casa", () => {
+  // la scena reale misurata con la sonda: matrice [4.5,0,0,4.5,524,362],
+  // clic di scena (162,226), foto 400×300 → il punto cade a ~30% × ~40%
+  const p = puntoImmagine(
+    { x: 162, y: 226 },
+    [4.5, 0, 0, 4.5, 524, 362],
+    { larghezza: 400, altezza: 300 },
+    { larghezza: 400, altezza: 300 },
+    { x: 200, y: 150 },
+  );
+  assert.ok(p);
+  assert.ok(p.x > 0.25 * 400 && p.x < 0.35 * 400, `x al ~30% (${Math.round(p.x)})`);
+  assert.ok(p.y > 0.35 * 300 && p.y < 0.45 * 300, `y al ~40% (${Math.round(p.y)})`);
+});
+
+test("l'origine al centro: l'offset rimette il punto nel quadro", () => {
+  // immagine centrata (matrice sull'angolo = centro − metà misura): il punto
+  // di scena (-50,-20) rispetto al centro è la frazione (0,25 · 0,3) della foto
+  const p = puntoImmagine(
+    { x: -50, y: -20 },
+    IDENTITA,
+    { larghezza: 200, altezza: 100 },
+    { larghezza: 400, altezza: 200 },
+    { x: 100, y: 50 },
+  );
+  assert.deepEqual(p, { x: 100, y: 60 });
+});
+
 test("misura assente o nulla → null (niente divisioni per zero)", () => {
   assert.equal(
     puntoImmagine({ x: 10, y: 10 }, IDENTITA, { larghezza: 0, altezza: 100 }, { larghezza: 800, altezza: 400 }),

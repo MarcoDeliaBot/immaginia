@@ -466,4 +466,8 @@ export const en = {
   "ai.magicStart.sugg.citazione": "The quote is the big title: replace it with yours",
   "ai.magicStart.sugg.annuncio": "Add the event date in the subtitle",
   "ai.magicStart.sugg.generale": "This is a starting point: move, change, delete",
+  "magicLayers.puntoArmato": "Point at the object",
+  "magicLayers.puntoOn": "Now click the object in the picture",
+  "magicLayers.puntoPreso": "Point saved: segmentation will look there",
+  "magicLayers.puntoImmagine": "Click on an image to set the point",
 } as const;

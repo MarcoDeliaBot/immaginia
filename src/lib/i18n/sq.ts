@@ -3265,4 +3265,8 @@ export const sq: Record<TranslationKey, string> = {
   "ai.magicStart.sugg.citazione": "Citimi është titulli i madh: zëvendësoje me tëndin",
   "ai.magicStart.sugg.annuncio": "Shto datën e eventit në nëntitull",
   "ai.magicStart.sugg.generale": "Kjo është pikë nisjeje: zhvendos, ndrysho, fshi",
+  "magicLayers.puntoArmato": "Vëre re objektin me një pikë",
+  "magicLayers.puntoOn": "Tani kliko objektin në foto",
+  "magicLayers.puntoPreso": "Pika u regjistrua: segmentimi do të shikojë atje",
+  "magicLayers.puntoImmagine": "Kliko mbi një imazh për të caktuar pikën",
 };
