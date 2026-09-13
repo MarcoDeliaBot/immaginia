@@ -65,6 +65,7 @@ export const PAGINE_LOCALIZZATE = [
   "sottotitoli",
   "rimuovi-sfondo",
   "beta",
+  "prezzi",
 ] as const;
 
 /**

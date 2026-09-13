@@ -46,7 +46,10 @@ test("la roadmap resta rewrite + lingua", () => {
 test("tutto il resto: null — il middleware passa e basta", () => {
   assert.equal(decisionePercorso("/prezzi"), null);
   assert.equal(decisionePercorso("/xx_yy"), null);
-  assert.equal(decisionePercorso("/it_it/prezzi"), null);
+  // `/it_it/prezzi` NON è più un null: dalla lettera 290 prezzi è in
+  // PAGINE_LOCALIZZATE, quindi il caso «slug non localizzato» si guarda su
+  // una pagina che lo resta davvero.
+  assert.equal(decisionePercorso("/it_it/immaginia-vs-canva"), null);
   assert.equal(decisionePercorso("/"), null);
   assert.equal(decisionePercorso("/it_it/roadmap/extra"), null);
 });

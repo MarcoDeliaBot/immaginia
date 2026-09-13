@@ -14,16 +14,17 @@ const leggi = (p: string) => readFileSync(join(RADICE, p), "utf8");
 // ─────────────────────────────────────────────────────────────────────────────
 // LE DUE PAGINE NUOVE DELLA VOCE 183 T3 (lettera 266): `/rimuovi-sfondo` e
 // `/beta` prendono `/{locale}/…` come le pagine-strumento della 236.
-// ⚠️ `/prezzi` NON è in questo elenco: i suoi testi sono ancora italiani e un
-// hreflang che punta a una pagina italiana mente (la misura è nella ricevuta
-// dell'arresto parziale della 266).
+// `/prezzi` non era in questo elenco finché i suoi testi erano solo italiani
+// (lettera 266); dall'estrazione della lettera 290 entra anche lei, e le
+// asserzioni qui sotto si girano con lo stesso gesto.
 // ─────────────────────────────────────────────────────────────────────────────
 
 describe("percorso-lingua: le due pagine nuove della t3", () => {
-  test("l'elenco contiene i due nuovi slug (e non prezzi)", () => {
+  test("l'elenco contiene i due nuovi slug (e prezzi dalla 290)", () => {
     assert.ok((PAGINE_LOCALIZZATE as readonly string[]).includes("rimuovi-sfondo"));
     assert.ok((PAGINE_LOCALIZZATE as readonly string[]).includes("beta"));
-    assert.ok(!(PAGINE_LOCALIZZATE as readonly string[]).includes("prezzi"), "prezzi ha i testi in italiano: il suo hreflang mentirebbe");
+    // lettera 290: l'estrazione è fatta, l'hreflang su /prezzi non mente più
+    assert.ok((PAGINE_LOCALIZZATE as readonly string[]).includes("prezzi"));
   });
 
   test("decisionePercorso: rewrite + lingua per i due nuovi slug", () => {
@@ -33,8 +34,7 @@ describe("percorso-lingua: le due pagine nuove della t3", () => {
     assert.deepEqual(beta, { tipo: "rewrite", a: "/beta", lingua: "it" });
   });
 
-  test("una pagina non localizzata resta null (prezzi, imag-versus-canva)", () => {
-    assert.equal(decisionePercorso("/de_de/prezzi"), null);
+  test("una pagina non localizzata resta null (immaginia-vs-canva)", () => {
     assert.equal(decisionePercorso("/de_de/immaginia-vs-canva"), null);
   });
 

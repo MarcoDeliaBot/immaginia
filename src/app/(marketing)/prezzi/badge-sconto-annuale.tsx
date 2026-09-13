@@ -17,16 +17,23 @@ import type { ReactElement } from "react";
 // «2 mesi gratis» da solo non direbbe più a quale periodo si riferisce. Perciò
 // vive e sparisce INSIEME al badge — sul mensile non deve annunciare nulla.
 // ─────────────────────────────────────────────────────────────────────────────
+// Dalla t4 (lettera 290) i testi arrivano dalla pagina, già nella lingua del
+// percorso (`landing-contenuti.ts`); i valori predefiniti sono l'italiano che
+// il componente diceva da sempre.
 export const BadgeScontoAnnuale = ({
   annuale,
   mesiGratis,
+  testo,
+  coda,
 }: {
   annuale: boolean;
   mesiGratis: number;
+  testo?: string;
+  coda?: string;
 }): ReactElement | null =>
   annuale ? (
     <p className="pz-sconto" data-testid="prezzi-sconto-annuale">
-      {mesiGratis} mesi gratis
-      <span className="sr-only"> scegliendo il pagamento annuale</span>
+      {testo ?? `${mesiGratis} mesi gratis`}
+      <span className="sr-only">{coda ?? " scegliendo il pagamento annuale"}</span>
     </p>
   ) : null;

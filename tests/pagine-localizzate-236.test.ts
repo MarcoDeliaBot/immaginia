@@ -38,16 +38,18 @@ test("le decisioni del percorso coprono i tre nuovi slug", () => {
     const d = decisionePercorso(`/de_de/${slug}`);
     assert.deepEqual(d, { tipo: "rewrite", a: `/${slug}`, lingua: "de" }, slug);
   }
-  // ciò che non è localizzato non viene toccato
-  assert.equal(decisionePercorso("/de_de/prezzi"), null);
+  // ciò che non è localizzato non viene toccato (prezzi è entrato nel gruppo
+  // con la lettera 290: ora il rewrite lo prende, come le altre)
+  assert.equal(decisionePercorso("/de_de/prezzi")?.tipo, "rewrite");
   assert.equal(decisionePercorso("/collage"), null);
   assert.equal(decisionePercorso("/prezzi"), null);
 });
 
 test("PAGINE_LOCALIZZATE: i quattro slug della 236 sono tutti, e cresce solo con i testi pronti", () => {
-  // Dal 12/9 (lettera 266) l'elenco ha le due superfici nuove: cresce quando
-  // i testi della pagina esistono per lingua, mai prima — un hreflang che
-  // punta a una pagina italiana mente.
+  // Dal 12/9 (lettera 266) l'elenco ha le due superfici nuove; dal 13/9
+  // (lettera 290) entra `/prezzi`, l'ultima della misura 266: i suoi testi
+  // ora esistono per lingua in `landing-contenuti.ts` (it verbatim + en a
+  // mano + 34 bozze segnaletiche in BOZZE_NON_VERIFICATE).
   assert.deepEqual([...PAGINE_LOCALIZZATE], [
     "roadmap",
     "collage",
@@ -55,8 +57,8 @@ test("PAGINE_LOCALIZZATE: i quattro slug della 236 sono tutti, e cresce solo con
     "sottotitoli",
     "rimuovi-sfondo",
     "beta",
+    "prezzi",
   ]);
-  assert.ok(!(PAGINE_LOCALIZZATE as readonly string[]).includes("prezzi"), "prezzi ha testi italiani: senza estrazione l'hreflang mente");
 });
 
 test("contenutiPerLingua: lingua ignota e lunga → inglese, corta giusta", () => {
@@ -118,4 +120,7 @@ test("strutturale: la sitemap elenca i quattro slug × 37, in un gruppo solo", (
   assert.ok(!s.includes("/collage`,"), "collage è ancora a voce singola");
   assert.ok(!s.includes("/diagrammi`,"), "diagrammi è ancora a voce singola");
   assert.ok(!s.includes("/sottotitoli`,"), "sottotitoli è ancora a voce singola");
+  // la lettera 290 chiude la misura: prezzi esce dalla voce singola a 0,9
+  // (la priorità resta nel map PRIORITA della sitemap)
+  assert.ok(!s.includes("/prezzi`,"), "prezzi è ancora a voce singola");
 });
