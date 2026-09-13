@@ -152,3 +152,43 @@ test("strutturale Fabric: gruppi affiancati, coordinate relative al centro", () 
     }
   }
 });
+
+// ─────────────────────────────────────────────────────────────────────────────
+// IL SORVEGLIANTE (voce 296 t2, lettera 291): la porta e la forma della
+// colonna. Puro, senza database: la rotta lo chiama prima di qualunque
+// scrittura (le prove rotte misurano l'effetto).
+import { laPorta, licenzaColonna, metaLicenza } from "../src/lib/server/licenza-ingest";
+
+test("sorvegliante: elementor senza licenza non passa (422 licenza-richiesta)", () => {
+  const esito = laPorta({ sorgente: "elementor" });
+  assert.deepEqual(esito, { passa: false, status: 422, error: "licenza-richiesta" });
+});
+
+test("sorvegliante: elementor con licenza passa, e la porta la consegna", () => {
+  const licenza = { spdx: "MIT" as const, fonte: "export", url: "https://esempio.invalid" };
+  const esito = laPorta({ sorgente: "elementor", licenza });
+  assert.deepEqual(esito, { passa: true, licenza });
+});
+
+test("sorvegliante: fabric e sorgente assente passano SENZA licenza (n8n non cambia)", () => {
+  assert.deepEqual(laPorta({}), { passa: true, licenza: null });
+  assert.deepEqual(laPorta({ sorgente: "fabric" }), { passa: true, licenza: null });
+});
+
+test("sorvegliante: la colonna porta solo i campi dichiarati, null per la casa", () => {
+  assert.equal(licenzaColonna(null), null);
+  assert.deepEqual(licenzaColonna({ spdx: "MIT" }), { spdx: "MIT" });
+  assert.deepEqual(
+    licenzaColonna({ spdx: "CC-BY-4.0", fonte: "repo", url: "https://esempio.invalid/x" }),
+    { spdx: "CC-BY-4.0", fonte: "repo", url: "https://esempio.invalid/x" },
+  );
+});
+
+test("sorvegliante: il meta del registro è la riga «spdx fonte url» senza spazi di troppo", () => {
+  assert.equal(metaLicenza({ spdx: "MIT" }), "MIT");
+  assert.equal(
+    metaLicenza({ spdx: "MIT", fonte: "export di prova", url: "https://esempio.invalid" }),
+    "MIT export di prova https://esempio.invalid",
+  );
+  assert.equal(metaLicenza(), "", "assente = riga vuota, non undefined");
+});

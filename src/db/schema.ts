@@ -12,6 +12,7 @@ import {
   index,
   uniqueIndex,
   bigserial,
+  jsonb,
 } from "drizzle-orm/pg-core"
 import type { AdapterAccountType } from "next-auth/adapters"
  
@@ -129,6 +130,12 @@ export const projects = pgTable("project", {
   deletedAt: timestamp("deletedAt", { mode: "date" }),
   createdAt: timestamp("createdAt", { mode: "date" }).notNull(),
   updatedAt: timestamp("updatedAt", { mode: "date" }).notNull(),
+  // Voce 296 t2 (lettere 255+291): la LICENZA dell'import, per i template
+  // portati da fuori (per ora Elementor): jsonb {spdx, fonte?, url?} valido
+  // secondo LICENZE_AMMESSE. NULL = template della casa (Fabric/n8n): il
+  // contratto di n8n non cambia di un byte. La forma la scrive il
+  // sorvegliante (`licenza-ingest.ts`).
+  licenza: jsonb("licenza"),
 });
 
 // Cartelle progetti (Fase 2; la tabella nasce già con la migrazione Fase 1)

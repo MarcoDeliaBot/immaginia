@@ -20,6 +20,9 @@ import { db } from "@/db/drizzle";
 import { projects, users } from "@/db/schema";
 import { miniaturaAccettabile, spiegaMiniatura } from "@/lib/miniatura";
 import { LICENZE_AMMESSE, traduciElementor } from "@/lib/server/importa-elementor";
+// ── IL SORVEGLIANTE (voce 296 t2, lettera 291): la porta e la licenza da
+// scrivere nella colonna. Il registro attività resta qui sotto.
+import { laPorta, licenzaColonna, metaLicenza } from "@/lib/server/licenza-ingest";
 
 const hasSetupKey = (c: any): boolean => {
   const expected = process.env.ADMIN_SETUP_KEY?.trim();
@@ -108,10 +111,13 @@ const app = new Hono()
     // ⚠️ Con sorgente assente (o "fabric") nessuna riga cambia per n8n.
     let jsonFinale = body.json;
     let altezzaFinale = body.height;
+    // ── IL SORVEGLIANTE: LA PORTA (voce 296 t2). Chi entra da fuori senza
+    // dichiararne i diritti non passa — prima di qualunque scrittura.
+    const porta = laPorta(body);
+    if (!porta.passa) {
+      return c.json({ error: porta.error }, porta.status);
+    }
     if (body.sorgente === "elementor") {
-      if (!body.licenza) {
-        return c.json({ error: "licenza-richiesta" }, 422);
-      }
       try {
         const parsed = JSON.parse(body.json);
         const tradotto = traduciElementor(parsed, { larghezza: body.width });
@@ -173,6 +179,7 @@ const app = new Hono()
               width: body.width,
               height: altezzaFinale,
               ...(body.thumbnailUrl ? { thumbnailUrl: body.thumbnailUrl } : {}),
+              ...(porta.licenza ? { licenza: licenzaColonna(porta.licenza) } : {}),
               isPro: body.isPro ?? false,
               updatedAt: new Date(),
             })
@@ -190,6 +197,7 @@ const app = new Hono()
           width: body.width,
           height: altezzaFinale,
           thumbnailUrl: body.thumbnailUrl ?? null,
+          ...(porta.licenza ? { licenza: licenzaColonna(porta.licenza) } : {}),
           isTemplate: true,
           isPro: body.isPro ?? false,
           createdAt: new Date(),
@@ -208,7 +216,7 @@ const app = new Hono()
           ownerId,
           "template-ingest-elementor",
           id,
-          `${body.licenza?.spdx ?? ""} ${body.licenza?.fonte ?? ""} ${body.licenza?.url ?? ""}`.trim(),
+          metaLicenza(body.licenza),
         );
       }
       return c.json(
