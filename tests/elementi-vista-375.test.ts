@@ -47,9 +47,9 @@ const browserNuovo = () =>
 
 describe("la vista degli elementi (lettera 375)", () => {
   it("il default è «lista» per chi non ha mai scelto", () => {
-    assert.equal(VISTA_ELEMENTI_DEFAULT, "lista");
+    assert.equal(VISTA_ELEMENTI_DEFAULT, "canva"); // 14/9: il default torna la vista con le categorie (decisione di Marco)
     conIlBrowser(browserNuovo(), () => {
-      assert.equal(leggeElementiVista(), "lista");
+      assert.equal(leggeElementiVista(), "canva");
     });
   });
 
@@ -71,7 +71,7 @@ describe("la vista degli elementi (lettera 375)", () => {
     conIlBrowser(dom, () => {
       for (const spazzatura of ["pippo", "CANA", "canva ", "", "2", '{"v":"canva"}']) {
         dom.window.localStorage.setItem("imm-elementi-vista", spazzatura);
-        assert.equal(leggeElementiVista(), "lista", `«${spazzatura}» doveva ripiegare`);
+        assert.equal(leggeElementiVista(), "canva", `«${spazzatura}» doveva ripiegare`);
       }
       // e un localStorage che lancia (navigazione privata) non rompe l'editor
       const get = dom.window.localStorage.getItem.bind(dom.window.localStorage);
@@ -79,7 +79,7 @@ describe("la vista degli elementi (lettera 375)", () => {
         throw new Error("navigazione privata");
       };
       try {
-        assert.equal(leggeElementiVista(), "lista");
+        assert.equal(leggeElementiVista(), "canva");
       } finally {
         dom.window.localStorage.getItem = get;
       }
@@ -103,7 +103,7 @@ describe("la vista degli elementi (lettera 375)", () => {
     assert.equal(ripulisciScelta("canva"), "canva");
     assert.equal(ripulisciScelta("lista"), "lista");
     for (const spazzatura of [undefined, null, "", "canva2", 42, { v: "canva" }]) {
-      assert.equal(ripulisciScelta(spazzatura), "lista");
+      assert.equal(ripulisciScelta(spazzatura), "canva");
     }
   });
 });

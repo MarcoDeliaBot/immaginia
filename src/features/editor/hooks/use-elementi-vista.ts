@@ -25,7 +25,10 @@ import { useEffect, useState } from "react";
 /** Le due viste del pannello Elementi. */
 export type VistaElementiScelta = "lista" | "canva";
 
-export const VISTA_ELEMENTI_DEFAULT: VistaElementiScelta = "lista";
+// 14/9, decisione di Marco vedendo il pannello pubblicato: il DEFAULT torna
+// la vista con le categorie (com'era una settimana fa). La lista semplice
+// resta come scelta dalle Impostazioni.
+export const VISTA_ELEMENTI_DEFAULT: VistaElementiScelta = "canva";
 
 const STORAGE_KEY = "imm-elementi-vista";
 const EVENT = "imm-elementi-vista-changed";
