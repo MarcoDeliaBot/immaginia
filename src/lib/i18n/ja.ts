@@ -3303,4 +3303,7 @@ export const ja: Record<TranslationKey, string> = {
   "np.unita.cm": "センチメートル",
   "np.unita.in": "インチ",
   "np.unita.label": "単位",
+  "resize.tecnico": "単位と品質",
+  "resize.dpi": "DPI（印刷品質）",
+  "resize.dpiNota": "DPIを変更すると：ピクセルは再計算され、ドキュメントの物理サイズは変わりません。",
 };

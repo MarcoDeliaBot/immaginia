@@ -24,11 +24,15 @@ import { Lightbulb, Lock, LockOpen, Scaling, Sparkles, X } from "lucide-react";
 
 import { ActiveTool, Editor } from "@/features/editor/types";
 import { ToolSidebarClose } from "@/features/editor/components/tool-sidebar-close";
+import type { UnitàMisura } from "@/lib/unita-misura";
+// Voce 288/184 Fase 2 (lettera 373): le conversioni IN VIVO leggono il DPI del
+// documento (a 96 coincidono con la tavola CSS: non-regressione per costruzione).
 import {
-  aPx,
-  daPx,
-  type UnitàMisura,
-} from "@/lib/unita-misura";
+  aPxConDpi,
+  daPxConDpi,
+  riscalaPerDpi,
+  type UnitaFisica,
+} from "@/lib/server/misura-fisica";
 import { useI18n } from "@/lib/i18n";
 import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
@@ -38,19 +42,35 @@ interface ResizeSidebarProps {
   editor: Editor | undefined;
   activeTool: ActiveTool;
   onChangeActiveTool: (tool: ActiveTool) => void;
+  // Voce 288/184 Fase 2 (lettera 373): l'intenzione del documento, dall'apertura.
+  unitaProgetto?: UnitàMisura;
+  dpiProgetto?: number;
+  projectId?: string;
 }
 
 export const ResizeSidebar = ({
   editor,
   activeTool,
   onChangeActiveTool,
+  unitaProgetto,
+  dpiProgetto,
+  projectId,
 }: ResizeSidebarProps) => {
   const { t, lang } = useI18n();
   const workspace = editor?.getWorkspace();
-  const [unità, setUnità] = useState<UnitàMisura>("px");
+  const [unità, setUnità] = useState<UnitàMisura>(unitaProgetto ?? "px");
+  // ⚠️ IL DPI DEL DOCUMENTO: la verità della Fase 2. Le conversioni in vivo
+  // e il riscalco dello cambio DPI la usano; il cambio si PERSISTE col PATCH.
+  const [dpi, setDpi] = useState(dpiProgetto ?? 96);
+  const [angoloTecnico, setAngoloTecnico] = useState(false);
+  // I NOMI VECCHI, LA MATEMATICA NUOVA: aPx/daPx ora convertono col DPI del
+  // documento. A 96 (schermo) coincidono con la tavola CSS di sempre — la
+  // non-regressione è nella matematica (misura-fisica-dpi-373, primo test).
+  const aPx = (valore: number, unita: UnitàMisura): number => aPxConDpi(valore, unita, dpi);
+  const daPx = (px: number, unita: UnitàMisura): number => daPxConDpi(px, unita, dpi);
   const [magico, setMagico] = useState(true);
-  const [larghezza, setLarghezza] = useState(() => `${daPx(workspace?.width ?? 1080, "px")}`);
-  const [altezza, setAltezza] = useState(() => `${daPx(workspace?.height ?? 1080, "px")}`);
+  const [larghezza, setLarghezza] = useState(() => `${daPx(workspace?.width ?? 1080, unitaProgetto ?? "px")}`);
+  const [altezza, setAltezza] = useState(() => `${daPx(workspace?.height ?? 1080, unitaProgetto ?? "px")}`);
   // VOCE 241: il lucchetto delle proporzioni. Il rapporto si fotografa quando
   // lo si chiude: da lì, scrivere una misura riscrive l'altra.
   const [blocco, setBlocco] = useState(false);
@@ -58,6 +78,38 @@ export const ResizeSidebar = ({
   const [suggerimento, setSuggerimento] = useState(true);
 
   const decimale = lang === "it" ? "," : ".";
+
+  // ── LA PERSISTENZA DELL'INTENZIONE (lettera 373): unità e DPI vivono nel
+  // progetto (colonne della 372) e sopravvivono alla sessione. In demo non c'è
+  // niente da persistere: il pannello resta locale.
+  const salvaIntenzione = (unita: UnitàMisura, dpiNuovo: number) => {
+    if (!projectId) return;
+    void fetch(`/api/projects/${projectId}`, {
+      method: "PATCH",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ unitaMisura: unita, dpi: dpiNuovo }),
+    }).catch(() => {});
+  };
+
+  // ── IL CAMBIO DPI: LA SEMANTICA DI CANVA ── la misura fisica è la verità:
+  // i pixel si riscalano (2480 a 300 → 1240 a 150), la carta resta quella.
+  // Il riscalco va sulla TELA con changeSize (undo lo rimette), e i campi in
+  // unità fisica non si muovono di una virgola.
+  const cambiaDpi = (richiesto: number) => {
+    const nuovo = Math.max(72, Math.min(1200, Math.round(richiesto)));
+    if (!Number.isFinite(nuovo) || nuovo === dpi) return;
+    const wPx = aPx(parseFloat(larghezza) || 0, unità);
+    const hPx = aPx(parseFloat(altezza) || 0, unità);
+    const wNuovo = riscalaPerDpi(wPx, dpi, nuovo);
+    const hNuovo = riscalaPerDpi(hPx, dpi, nuovo);
+    setDpi(nuovo);
+    // ⚠️ i campi si riscrivono col DPI NUOVO: in unità fisica il numero non
+    // si muove (la carta è quella), in px mostra il riscalco.
+    setLarghezza(`${daPxConDpi(wNuovo, unità, nuovo)}`);
+    setAltezza(`${daPxConDpi(hNuovo, unità, nuovo)}`);
+    salvaIntenzione(unità, nuovo);
+    editor?.changeSize({ width: wNuovo, height: hNuovo });
+  };
 
   // cambio unità: i due numeri si riconvertono, così «8.5 in» diventa «21.59 cm»
   // senza che nessuno rifaccia la divisione a mente.
@@ -67,6 +119,7 @@ export const ResizeSidebar = ({
     setUnità(nuova);
     setLarghezza(`${daPx(wPx, nuova)}`);
     setAltezza(`${daPx(hPx, nuova)}`);
+    salvaIntenzione(nuova, dpi);
   };
 
   const alternaBlocco = () => {
@@ -156,6 +209,77 @@ export const ResizeSidebar = ({
       data-testid="resize-sidebar"
     >
       {/* ── MODALITÀ STAMPA (voce 267): bleed in millimetri ── */}
+      {/* ── L'ANGOLO PER TECNICI (voce 288/184 Fase 2, lettera 373) ──
+          La parola DPI vive SOLO qui. La semantica è quella di Canva: la
+          misura fisica è la verità — cambi DPI i pixel si riscalano perché
+          la carta resta quella, e i campi in unità fisica non si muovono. */}
+      <div className="rounded-2xl border border-border bg-card p-4 shadow-riposo" data-testid="resize-tecnico">
+        <button
+          type="button"
+          data-testid="resize-tecnico-toggle"
+          aria-expanded={angoloTecnico}
+          onClick={() => setAngoloTecnico((v) => !v)}
+          className="flex w-full items-center justify-between text-[13.5px] font-semibold text-foreground"
+        >
+          {t("resize.tecnico")}
+          <span className="text-min tabular-nums text-muted-foreground">{dpi} DPI</span>
+        </button>
+        {angoloTecnico && (
+          <div className="mt-3 space-y-3">
+            <label className="block">
+              <span className="mb-1 block text-min text-muted-foreground">{t("resize.unit")}</span>
+              <select
+                data-testid="resize-tecnico-unita"
+                value={unità}
+                onChange={(e) => {
+                  const nuova = e.target.value as UnitàMisura;
+                  cambiaUnità(nuova);
+                }}
+                className="h-10 w-full rounded-lg border border-border bg-background px-2.5 text-min font-medium outline-none transition focus:border-primary/50"
+              >
+                <option value="px">px</option>
+                <option value="mm">mm</option>
+                <option value="cm">cm</option>
+                <option value="in">in</option>
+              </select>
+            </label>
+            <label className="block">
+              <span className="mb-1 block text-min text-muted-foreground">{t("resize.dpi")}</span>
+              <input
+                type="number"
+                min={72}
+                max={1200}
+                step={1}
+                data-testid="resize-tecnico-dpi"
+                value={dpi}
+                onChange={(e) => cambiaDpi(Number(e.target.value) || 96)}
+                className="w-full rounded-xl border px-3 py-2 text-[15px] outline-none focus:border-adm-accento-testo"
+              />
+              <span className="mt-1 flex gap-1.5">
+                {[96, 150, 300].map((v) => (
+                  <button
+                    key={v}
+                    type="button"
+                    data-testid={`resize-dpi-${v}`}
+                    onClick={() => cambiaDpi(v)}
+                    className={cn(
+                      "rounded-lg border px-2.5 py-1 text-min tabular-nums transition",
+                      dpi === v
+                        ? "border-primary bg-primary/5 text-marchio-testo"
+                        : "text-muted-foreground hover:border-primary/50",
+                    )}
+                  >
+                    {v}
+                  </button>
+                ))}
+              </span>
+            </label>
+            <p data-testid="resize-dpi-avviso" className="text-min leading-snug text-muted-foreground">
+              {t("resize.dpiNota")}
+            </p>
+          </div>
+        )}
+      </div>
       <div className="rounded-2xl border border-border bg-card p-4 shadow-riposo" data-testid="stampa-bleed-card">
         <label className="block">
           <span className="text-[13.5px] font-semibold text-foreground">{t("resize.bleed")}</span>
@@ -317,6 +441,7 @@ export const ResizeSidebar = ({
           </p>
           <RidimensionaFormati
             unità={unità}
+            dpi={dpi}
             decimale={decimale}
             eScelto={eScelto}
             suScelta={applicaPreset}

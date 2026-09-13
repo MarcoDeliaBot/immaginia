@@ -3296,4 +3296,7 @@ export const uk: Record<TranslationKey, string> = {
   "np.unita.cm": "сантиметри",
   "np.unita.in": "дюйми",
   "np.unita.label": "Одиниці",
+  "resize.tecnico": "Одиниці та якість",
+  "resize.dpi": "точок на дюйм (якість друку)",
+  "resize.dpiNota": "Змініть DPI: пікселі перераховуються, фізичний розмір документа залишається.",
 };

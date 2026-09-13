@@ -3296,4 +3296,7 @@ export const ca: Record<TranslationKey, string> = {
   "np.unita.cm": "centímetres",
   "np.unita.in": "polzades",
   "np.unita.label": "Unitats",
+  "resize.tecnico": "Unitats i qualitat",
+  "resize.dpi": "punts per polzada (qualitat d'impressió)",
+  "resize.dpiNota": "Canvia els DPI: els píxels es reescalen, la mida física del document es manté.",
 };

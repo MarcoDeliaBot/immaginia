@@ -3296,4 +3296,7 @@ export const eu: Record<TranslationKey, string> = {
   "np.unita.cm": "zentimetro",
   "np.unita.in": "hazbete",
   "np.unita.label": "Unitateak",
+  "resize.tecnico": "Unitateak eta kalitatea",
+  "resize.dpi": "puntu hazbateko (inprimatzeko kalitatea)",
+  "resize.dpiNota": "Aldatu DPI: pixelak bereskalatzen dira, dokumentuaren tamaina fisikoa mantendu egiten da.",
 };

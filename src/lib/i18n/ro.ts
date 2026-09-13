@@ -3296,4 +3296,7 @@ export const ro: Record<TranslationKey, string> = {
   "np.unita.cm": "centimetri",
   "np.unita.in": "țoli",
   "np.unita.label": "Unități",
+  "resize.tecnico": "Unități și calitate",
+  "resize.dpi": "puncte pe țol (calitatea tiparului)",
+  "resize.dpiNota": "Schimbați DPI: pixelii se rescalează, dimensiunea fizică a documentului rămâne.",
 };

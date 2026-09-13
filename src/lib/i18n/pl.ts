@@ -3296,4 +3296,7 @@ export const pl: Record<TranslationKey, string> = {
   "np.unita.cm": "centymetry",
   "np.unita.in": "cale",
   "np.unita.label": "Jednostki",
+  "resize.tecnico": "Jednostki i jakość",
+  "resize.dpi": "punktów na cal (jakość druku)",
+  "resize.dpiNota": "Zmień DPI: piksele zostaną przeliczone, fizyczny rozmiar dokumentu pozostanie.",
 };

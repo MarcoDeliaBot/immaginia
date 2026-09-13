@@ -3296,4 +3296,7 @@ export const lt: Record<TranslationKey, string> = {
   "np.unita.cm": "centimetrų",
   "np.unita.in": "coliai",
   "np.unita.label": "Vienetai",
+  "resize.tecnico": "Vienetai ir kokybė",
+  "resize.dpi": "taškų colyje (spausdinimo kokybė)",
+  "resize.dpiNota": "Keiskite DPI: pikseliai perskaičiuojami, dokumento fizinis dydis lieka.",
 };

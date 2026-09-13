@@ -3296,4 +3296,7 @@ export const ga: Record<TranslationKey, string> = {
   "np.unita.cm": "ceintiméadair",
   "np.unita.in": "orlach",
   "np.unita.label": "Aonaid",
+  "resize.tecnico": "Aonaid agus cáilíocht",
+  "resize.dpi": "pointe san orlach (cáilíocht priontála)",
+  "resize.dpiNota": "Athraigh an DPI: déantar na picteilíní a athscálú, fanann méid fisiciúil an doiciméid mar atá.",
 };

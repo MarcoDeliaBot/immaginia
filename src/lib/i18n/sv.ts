@@ -3296,4 +3296,7 @@ export const sv: Record<TranslationKey, string> = {
   "np.unita.cm": "centimeter",
   "np.unita.in": "tum",
   "np.unita.label": "Enheter",
+  "resize.tecnico": "Enheter och kvalitet",
+  "resize.dpi": "punkter per tum (utskriftskvalitet)",
+  "resize.dpiNota": "Ändra DPI: pixlar skalas om, dokumentets fysiska storlek förblir.",
 };

@@ -61,3 +61,37 @@ export const fisicoDaPixel = (
     unita,
   };
 };
+
+// ── LETTERA 373 (Fase 2): IL DPI DEL DOCUMENTO NELLE CONVERSIONI IN VIVO ──
+// Le stesse tre regole di arrotondamento di sopra, ma con il DPI del progetto
+// invece della tavola fissa 96. A 96 DPI i numeri coincidono ESATTAMENTE con
+// la tavola CSS di `unita-misura.ts` (96/2,54 = PX_PER_CM): i progetti
+// schermo non vedono differenza — la non-regressione è nella matematica.
+
+/** Da px all'unità del documento (2 decimali, come `daPx` della tavola 96). */
+export const daPxConDpi = (
+  px: number,
+  unità: Exclude<UnitaFisica, "px"> | "px",
+  dpi: number,
+): number => {
+  if (unità === "px") return Math.round(px);
+  // px per unità: 1 in = dpi px → 1 cm = dpi/2,54 px → 1 mm = dpi/25,4 px
+  const pxPerUnita = dpi / (unità === "in" ? 1 : unità === "cm" ? 2.54 : 25.4);
+  return Math.round((px / pxPerUnita) * 100) / 100;
+};
+
+/** Dall'unità del documento a px, arrotondato all'intero (come `aPx`). */
+export const aPxConDpi = (
+  valore: number,
+  unità: Exclude<UnitaFisica, "px"> | "px",
+  dpi: number,
+): number => {
+  if (unità === "px") return Math.round(valore);
+  const pxPerUnita = dpi / (unità === "in" ? 1 : unità === "cm" ? 2.54 : 25.4);
+  return Math.round(valore * pxPerUnita);
+};
+
+/** LA SEMANTICA DI CANVA: la misura fisica è la verità, i pixel seguono il
+ * DPI nuovo. 2480 px a 300 → 1240 a 150: la carta A4 non sa niente. */
+export const riscalaPerDpi = (px: number, dpiVecchio: number, dpiNuovo: number): number =>
+  Math.round((px * dpiNuovo) / dpiVecchio);

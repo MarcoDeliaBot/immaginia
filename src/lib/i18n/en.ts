@@ -479,4 +479,7 @@ export const en = {
   "scarica.pagine.modo.corrente": "Current page",
   "scarica.pagine.modo.personalizza": "Custom",
   "scarica.pagine.tutto": "Select all",
+  "resize.tecnico": "Units & quality",
+  "resize.dpi": "DPI (print quality)",
+  "resize.dpiNota": "Change the DPI: pixels rescale, the physical size of your document stays.",
 } as const;

@@ -3296,4 +3296,7 @@ export const de: Record<TranslationKey, string> = {
   "np.unita.cm": "Zentimeter",
   "np.unita.in": "Zoll",
   "np.unita.label": "Einheiten",
+  "resize.tecnico": "Einheiten & Qualität",
+  "resize.dpi": "Punkte pro Zoll (Druckqualität)",
+  "resize.dpiNota": "DPI ändern: Die Pixel werden neu skaliert, die physische Größe des Dokuments bleibt.",
 };

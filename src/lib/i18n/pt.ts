@@ -3296,4 +3296,7 @@ export const pt: Record<TranslationKey, string> = {
   "np.unita.cm": "centímetros",
   "np.unita.in": "polegadas",
   "np.unita.label": "Unidades",
+  "resize.tecnico": "Unidades e qualidade",
+  "resize.dpi": "pontos por polegada (qualidade de impressão)",
+  "resize.dpiNota": "Altere os DPI: os píxeis são reescalados, o tamanho físico do documento permanece.",
 };
