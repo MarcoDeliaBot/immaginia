@@ -131,13 +131,20 @@ const hexRgb = (hex: string): [number, number, number] => [
 
 /**
  * Il titolo deve leggersi: sotto 4,5 (AA di WCAG, D1) si va in ripiego sui
- * due neutri, e si prende quello che contrasta di più contro QUESTO sfondo.
+ * TRE neutri, e si prende quello che contrasta di più contro QUESTO sfondo.
+ * ⚠️ VOCE 148, tranche 3 (279): il nero entra come terzo candidato — su un
+ * kit grigio medio (#777777) il bianco fermava a 4,47 (sotto AA) mentre il
+ * nero sale a 4,69: la promessa «≥ 4,5» ora tiene anche sui grigi medi, con
+ * la scelta ancora fatta dal contrastRatio VERO, non da un ordine fisso.
  */
 const garantisciContrasto = (sfondo: string, titolo: string): string => {
   if (contrastRatio(hexRgb(titolo), hexRgb(sfondo)) >= 4.5) return titolo;
-  const scuro = contrastRatio(hexRgb("#111827"), hexRgb(sfondo));
-  const chiaro = contrastRatio(hexRgb("#ffffff"), hexRgb(sfondo));
-  return chiaro >= scuro ? "#ffffff" : "#111827";
+  const candidati: Array<[string, number]> = [
+    ["#111827", contrastRatio(hexRgb("#111827"), hexRgb(sfondo))],
+    ["#ffffff", contrastRatio(hexRgb("#ffffff"), hexRgb(sfondo))],
+    ["#000000", contrastRatio(hexRgb("#000000"), hexRgb(sfondo))],
+  ];
+  return candidati.reduce((migliore, c) => (c[1] > migliore[1] ? c : migliore))[0];
 };
 
 const kitApplicabile = (
