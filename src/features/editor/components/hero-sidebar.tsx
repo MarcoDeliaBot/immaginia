@@ -20,6 +20,8 @@
 import { useMemo, useState } from "react";
 import { Crop, Download, Eye, ScanEye, Sparkles } from "lucide-react";
 
+import { Button } from "@/components/ui/button";
+
 import { ActiveTool, Editor } from "@/features/editor/types";
 import { bloccaInDemo } from "@/features/editor/utils/demo-blocco";
 import { ToolSidebarClose } from "@/features/editor/components/tool-sidebar-close";
@@ -54,6 +56,7 @@ import {
 import {
   promptSfondo,
   trovaSfondo,
+  immagineHero,
 } from "@/features/hero/sfondo-hero";
 import { useGenerateImage } from "@/features/ai/api/use-generate-image";
 import {
@@ -169,6 +172,24 @@ export const HeroSidebar = ({
 
   // Il fondo da sostituire, rileto quando l'editor si ricostruisce (a ogni
   // save): dopo la generazione il rect non c'è più e il bottone si spegne.
+  // ── VOCE 12, incarico 280: il ponte verso «Livelli Magici» ──
+  // L'immagine dell'hero (se c'è) si può scomporre in soggetto + sfondo con
+  // SAM 2 + FLUX Fill: la vista è quella della voce 306, con le sue garanzie
+  // (un solo Annulla, il clip del foglio non si tocca). Qui si trova
+  // l'immagine e si SELEZIONA: il pannello Livelli lavora sul selezionato.
+  const immagineHeroCorrente = useMemo(
+    () => immagineHero(canvas?.getObjects() ?? []),
+    [canvas],
+  );
+  const separaInLivelli = () => {
+    const oggetti = canvas?.getObjects() ?? [];
+    const trovata = immagineHero(oggetti);
+    if (!trovata || !editor) return;
+    editor.canvas.setActiveObject(oggetti[trovata.indice]);
+    editor.canvas.requestRenderAll();
+    onChangeActiveTool("magic-layers");
+  };
+
   const indiceSfondo = useMemo(
     () => {
       const ws = editor?.getWorkspace?.();
@@ -636,6 +657,21 @@ export const HeroSidebar = ({
           </section>
         </div>
       </ScrollArea>
+      {immagineHeroCorrente && (
+        <div className="px-4 pb-3">
+          <Button
+            data-testid="hero-separa-livelli"
+            variant="outline"
+            className="w-full"
+            onClick={separaInLivelli}
+          >
+            {t("magicLayers.action")}
+          </Button>
+          <p className="mt-1 text-[12px] leading-snug text-muted-foreground">
+            {t("magicLayers.desc")}
+          </p>
+        </div>
+      )}
       <ToolSidebarClose onClick={() => onChangeActiveTool("select")} />
     </aside>
   );
