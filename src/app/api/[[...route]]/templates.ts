@@ -19,10 +19,14 @@ import { zValidator } from "@hono/zod-validator";
 import { db } from "@/db/drizzle";
 import { projects, users } from "@/db/schema";
 import { miniaturaAccettabile, spiegaMiniatura } from "@/lib/miniatura";
+import { pianoPerLeQuote } from "@/lib/server/abbonamento";
+import { spazioDelPiano } from "@/features/storage/quota";
 import { LICENZE_AMMESSE, traduciElementor } from "@/lib/server/importa-elementor";
 // ── IL SORVEGLIANTE (voce 296 t2, lettera 291): la porta e la licenza da
 // scrivere nella colonna. Il registro attività resta qui sotto.
 import { laPorta, licenzaColonna, metaLicenza } from "@/lib/server/licenza-ingest";
+// ── VOCE 296 t3 (lettera 298): il rehost delle immagini importate.
+import { riospitaImmagini } from "@/lib/server/riospita-immagini";
 
 const hasSetupKey = (c: any): boolean => {
   const expected = process.env.ADMIN_SETUP_KEY?.trim();
@@ -117,6 +121,7 @@ const app = new Hono()
     if (!porta.passa) {
       return c.json({ error: porta.error }, porta.status);
     }
+    let riospitazione = { riospite: 0, segnaposto: 0, saltate: 0, json: jsonFinale };
     if (body.sorgente === "elementor") {
       try {
         const parsed = JSON.parse(body.json);
@@ -156,6 +161,25 @@ const app = new Hono()
         );
         ownerId = ((r?.rows ?? r ?? []) as any[])[0]?.id;
         if (!ownerId) return c.json({ error: "no-superuser-owner" }, 422);
+      }
+
+      // ── IL REHOST (voce 296 t3, lettera 298): gli src https del foglio
+      // traduto cambiano casa e vanno sul nostro storage. Serve il
+      // PROPRIETARIO — le immagini riospite sono file SUOI, scritti dalla
+      // guardia dello storage (prenotazione + tetto), non da una put() libera.
+      // Il fallimento non blocca mai l'import: lo src originale resta e il
+      // conto nella risposta lo dice. ⚠️ Solo per ELEMENTOR: il percorso n8n
+      // (Fabric) non cambia di un byte, com'era dalla 255.
+      if (body.sorgente === "elementor") {
+        try {
+          riospitazione = await riospitaImmagini(jsonFinale, {
+            userId: ownerId,
+            quotaUtente: spazioDelPiano(await pianoPerLeQuote(ownerId)),
+          });
+          jsonFinale = riospitazione.json;
+        } catch {
+          riospitazione.saltate += 1;
+        }
       }
 
       // idempotenza per i retry di n8n: stesso nome → aggiorna, non duplicare
@@ -225,7 +249,16 @@ const app = new Hono()
           id,
           name: body.name,
           updated: false,
-          ...(body.sorgente === "elementor" ? { altezzaCalcolata: altezzaFinale } : {}),
+          ...(body.sorgente === "elementor"
+            ? {
+                altezzaCalcolata: altezzaFinale,
+                immagini: {
+                  riospite: riospitazione.riospite,
+                  segnaposto: riospitazione.segnaposto,
+                  saltate: riospitazione.saltate,
+                },
+              }
+            : {}),
           ...(body.thumbnailUrl ? {} : { warning: "no-thumbnail" }),
         },
         201,
