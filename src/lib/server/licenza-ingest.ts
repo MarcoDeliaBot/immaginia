@@ -10,6 +10,9 @@
 // ── FASE 1: LA PORTA ── chi entra da FUORI senza dichiararne i diritti non
 // passa (422 `licenza-richiesta`, com'era dalla 255: la prova la vuole verde
 // lì). Fabric non cambia: il template della casa è la licenza della casa.
+// ⚠️ La lista è fatta PER CRESCERE (390: entra Gutenberg; il .yft è della
+// 389): una nuova sorgente si scrive qui, non un nuovo if nella rotta.
+const SORGENTI_CON_LICENZA: ReadonlySet<string> = new Set(["elementor", "gutenberg"]);
 //
 // ── FASE 2: IL REGISTRO ── la licenza dichiarata viene scritta DUE volte:
 // nella colonna `project.licenza` (jsonb, migrazione 0016 — leggibile accanto
@@ -37,7 +40,7 @@ export const laPorta = (corpo: {
   sorgente?: string;
   licenza?: LicenzaIngest;
 }): EsitoPorta =>
-  corpo.sorgente === "elementor"
+  corpo.sorgente && SORGENTI_CON_LICENZA.has(corpo.sorgente)
     ? corpo.licenza
       ? { passa: true, licenza: corpo.licenza }
       : { passa: false, status: 422, error: "licenza-richiesta" }

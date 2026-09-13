@@ -1,0 +1,66 @@
+[
+  {
+    "blockName": "core/heading",
+    "attrs": { "level": 1, "content": "Il mercato del sabato" },
+    "innerBlocks": [],
+    "innerHTML": "<h1>Il mercato del sabato</h1>",
+    "innerContent": []
+  },
+  {
+    "blockName": "core/paragraph",
+    "attrs": { "content": "Ogni sabato, dalle 8 alle 13, il &quot;piazzale&quot; diventa un mercato." },
+    "innerBlocks": [],
+    "innerHTML": "<p>Ogni sabato, dalle 8 alle 13, il &quot;piazzale&quot; diventa un mercato.</p>",
+    "innerContent": []
+  },
+  {
+    "blockName": "core/columns",
+    "attrs": {},
+    "innerBlocks": [
+      {
+        "blockName": "core/paragraph",
+        "attrs": { "content": "Frutta e verdura" },
+        "innerBlocks": [],
+        "innerHTML": "<p>Frutta e verdura</p>",
+        "innerContent": []
+      },
+      {
+        "blockName": "core/paragraph",
+        "attrs": { "content": "Formaggi e miele" },
+        "innerBlocks": [],
+        "innerHTML": "<p>Formaggi e miele</p>",
+        "innerContent": []
+      }
+    ],
+    "innerHTML": "",
+    "innerContent": []
+  },
+  {
+    "blockName": "core/button",
+    "attrs": { "style": { "color": { "background": "#2563eb" } } },
+    "innerBlocks": [],
+    "innerHTML": "<div class=\"wp-block-button\"><a class=\"wp-block-button__link\">Vieni a trovarci</a></div>",
+    "innerContent": []
+  },
+  {
+    "blockName": "core/image",
+    "attrs": {},
+    "innerBlocks": [],
+    "innerHTML": "<figure class=\"wp-block-image\"><img src=\"https://esempio.invalid/mercato.jpg\" alt=\"\"/></figure>",
+    "innerContent": []
+  },
+  {
+    "blockName": "core/quote",
+    "attrs": {},
+    "innerBlocks": [],
+    "innerHTML": "<blockquote>Il mercato è la città che si incontra.</blockquote>",
+    "innerContent": []
+  },
+  {
+    "blockName": "acf/sondaggio-mercato",
+    "attrs": {},
+    "innerBlocks": [],
+    "innerHTML": "",
+    "innerContent": []
+  }
+]

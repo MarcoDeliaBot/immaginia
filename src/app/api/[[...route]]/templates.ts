@@ -22,6 +22,7 @@ import { miniaturaAccettabile, spiegaMiniatura } from "@/lib/miniatura";
 import { pianoPerLeQuote } from "@/lib/server/abbonamento";
 import { spazioDelPiano } from "@/features/storage/quota";
 import { LICENZE_AMMESSE, traduciElementor } from "@/lib/server/importa-elementor";
+import { traduciGutenberg } from "@/lib/server/importa-gutenberg";
 // ── IL SORVEGLIANTE (voce 296 t2, lettera 291): la porta e la licenza da
 // scrivere nella colonna. Il registro attività resta qui sotto.
 import { laPorta, licenzaColonna, metaLicenza } from "@/lib/server/licenza-ingest";
@@ -60,7 +61,7 @@ const IngestSchema = z.object({
   upsertByName: z.boolean().optional(),
   // VOCE 296 (lettera 255): la sorgente del template. Assente = Fabric
   // (il contratto n8n non cambia di un byte).
-  sorgente: z.enum(["fabric", "elementor"]).optional(),
+  sorgente: z.enum(["fabric", "elementor", "gutenberg"]).optional(),
   licenza: z.object({
     spdx: z.enum(LICENZE_AMMESSE),
     fonte: z.string().max(200).optional(),
@@ -135,6 +136,23 @@ const app = new Hono()
           motivo: errore instanceof Error ? errore.message : String(errore).slice(0, 200),
         }, 422);
       }
+    }
+    // ── 390: LA STESSA PORTA PER GUTENBERG ── i blocchi di WordPress
+    // (parse_blocks in JSON) diventano oggetti del foglio col traduttore
+    // puro dedicato. La licenza l'ha già chiesta il sorvegliante; l'altezza
+    // si calcola dall'impilamento dei blocchi, come per Elementor.
+    else if (body.sorgente === "gutenberg") {
+      try {
+        const parsed = JSON.parse(body.json);
+        const tradotto = traduciGutenberg(parsed, { larghezza: body.width });
+        jsonFinale = tradotto.json;
+        altezzaFinale = tradotto.height;
+      } catch (errore) {
+        return c.json({
+          error: "gutenberg-non-valido",
+          motivo: errore instanceof Error ? errore.message : String(errore).slice(0, 200),
+        }, 422);
+      }
     } else {
       // il JSON del progetto deve almeno essere JSON valido
       try {
@@ -170,7 +188,7 @@ const app = new Hono()
       // Il fallimento non blocca mai l'import: lo src originale resta e il
       // conto nella risposta lo dice. ⚠️ Solo per ELEMENTOR: il percorso n8n
       // (Fabric) non cambia di un byte, com'era dalla 255.
-      if (body.sorgente === "elementor") {
+      if (body.sorgente === "elementor" || body.sorgente === "gutenberg") {
         try {
           riospitazione = await riospitaImmagini(jsonFinale, {
             userId: ownerId,
@@ -234,11 +252,11 @@ const app = new Hono()
       // con quale licenza — un template importato senza provenienza è un
       // doppione illegale in galleria. ⚠️ Solo per elementor: il percorso n8n
       // non registra l'azione (già ha il suo canale).
-      if (body.sorgente === "elementor") {
+      if (body.sorgente === "elementor" || body.sorgente === "gutenberg") {
         const { logActivity } = await import("@/lib/activity");
         await logActivity(
           ownerId,
-          "template-ingest-elementor",
+          body.sorgente === "gutenberg" ? "template-ingest-gutenberg" : "template-ingest-elementor",
           id,
           metaLicenza(body.licenza),
         );
@@ -249,7 +267,7 @@ const app = new Hono()
           id,
           name: body.name,
           updated: false,
-          ...(body.sorgente === "elementor"
+          ...(body.sorgente === "elementor" || body.sorgente === "gutenberg"
             ? {
                 altezzaCalcolata: altezzaFinale,
                 immagini: {
