@@ -3305,4 +3305,7 @@ export const et: Record<TranslationKey, string> = {
   "settings.elementi.lista": "Lihtne loend",
   "settings.elementi.canva": "Canva vaade",
   "drop.notEntered": "Pilti ei laaditud: kuju jääb tühjaks raamiks.",
+  "componenti.presetColonne12": "12 veergu",
+  "componenti.presetRighe": "Read",
+  "componenti.presetNumGuide": "juhtjooned lehel",
 };

@@ -3305,4 +3305,7 @@ export const bg: Record<TranslationKey, string> = {
   "settings.elementi.lista": "Обикновен списък",
   "settings.elementi.canva": "Изглед Canva",
   "drop.notEntered": "Изображението не се зареди: фигурата остава като празна рамка.",
+  "componenti.presetColonne12": "12 колони",
+  "componenti.presetRighe": "Редове",
+  "componenti.presetNumGuide": "водачи върху листа",
 };

@@ -3305,4 +3305,7 @@ export const it: Record<TranslationKey, string> = {
   "settings.elementi.lista": "Lista semplice",
   "settings.elementi.canva": "Vista Canva",
   "drop.notEntered": "La foto non si è caricata: la forma resta cornice vuota.",
+  "componenti.presetColonne12": "12 colonne",
+  "componenti.presetRighe": "Righe",
+  "componenti.presetNumGuide": "guide sul foglio",
 };

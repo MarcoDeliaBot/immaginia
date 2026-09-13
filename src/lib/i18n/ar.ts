@@ -3312,4 +3312,7 @@ export const ar: Record<TranslationKey, string> = {
   "settings.elementi.lista": "قائمة بسيطة",
   "settings.elementi.canva": "عرض Canva",
   "drop.notEntered": "لم تُحمَّل الصورة: يبقى الشكل كإطار فارغ.",
+  "componenti.presetColonne12": "12 أعمدة",
+  "componenti.presetRighe": "صفوف",
+  "componenti.presetNumGuide": "أدلة على الصفحة",
 };

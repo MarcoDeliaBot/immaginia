@@ -3305,4 +3305,7 @@ export const sk: Record<TranslationKey, string> = {
   "settings.elementi.lista": "Jednoduchý zoznam",
   "settings.elementi.canva": "Zobrazenie Canva",
   "drop.notEntered": "Obrázek sa nenačítal: tvar zostáva ako prázdny rámec.",
+  "componenti.presetColonne12": "12 stĺpcov",
+  "componenti.presetRighe": "Riadky",
+  "componenti.presetNumGuide": "vodítok na plátne",
 };

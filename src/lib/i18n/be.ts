@@ -3305,4 +3305,7 @@ export const be: Record<TranslationKey, string> = {
   "settings.elementi.lista": "Просты спіс",
   "settings.elementi.canva": "Выгляд Canva",
   "drop.notEntered": "Выяву не загрузжана: фігура застаецца пустой рамкай.",
+  "componenti.presetColonne12": "12 слупкоў",
+  "componenti.presetRighe": "Радкі",
+  "componenti.presetNumGuide": "паказальнікі на аркушы",
 };

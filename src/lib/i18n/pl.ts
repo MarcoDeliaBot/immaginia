@@ -3305,4 +3305,7 @@ export const pl: Record<TranslationKey, string> = {
   "settings.elementi.lista": "Prosta lista",
   "settings.elementi.canva": "Widok Canva",
   "drop.notEntered": "Obraz się nie wczytał: kształt pozostaje jako pusta ramka.",
+  "componenti.presetColonne12": "12 kolumn",
+  "componenti.presetRighe": "Wiersze",
+  "componenti.presetNumGuide": "prowadnice na stronie",
 };

@@ -3305,4 +3305,7 @@ export const da: Record<TranslationKey, string> = {
   "settings.elementi.lista": "Enkel liste",
   "settings.elementi.canva": "Canva-visning",
   "drop.notEntered": "Billedet blev ikke indlæst: formen forbliver som en tom ramme.",
+  "componenti.presetColonne12": "12 kolonner",
+  "componenti.presetRighe": "Rækker",
+  "componenti.presetNumGuide": "hjælpelinjer på siden",
 };

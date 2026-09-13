@@ -3305,4 +3305,7 @@ export const fi: Record<TranslationKey, string> = {
   "settings.elementi.lista": "Yksinkertainen luettelo",
   "settings.elementi.canva": "Canva-näkymä",
   "drop.notEntered": "Kuvaa ei ladattu: muovi jää tyhjäksi kehykseksi.",
+  "componenti.presetColonne12": "12 saraketta",
+  "componenti.presetRighe": "Rivit",
+  "componenti.presetNumGuide": "apuviivat sivulla",
 };

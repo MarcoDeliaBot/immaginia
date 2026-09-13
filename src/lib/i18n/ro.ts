@@ -3305,4 +3305,7 @@ export const ro: Record<TranslationKey, string> = {
   "settings.elementi.lista": "Listă simplă",
   "settings.elementi.canva": "Vizualizare Canva",
   "drop.notEntered": "Imaginea nu s-a încărcat: forma rămâne ca un cadru gol.",
+  "componenti.presetColonne12": "12 coloane",
+  "componenti.presetRighe": "Rânduri",
+  "componenti.presetNumGuide": "ghidaje pe pagină",
 };

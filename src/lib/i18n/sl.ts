@@ -3305,4 +3305,7 @@ export const sl: Record<TranslationKey, string> = {
   "settings.elementi.lista": "Preprost seznam",
   "settings.elementi.canva": "Pogled Canva",
   "drop.notEntered": "Slika se ni naložila: oblika ostane kot prazen okvir.",
+  "componenti.presetColonne12": "12 stolpcev",
+  "componenti.presetRighe": "Vrstice",
+  "componenti.presetNumGuide": "vodilke na strani",
 };

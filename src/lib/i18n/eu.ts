@@ -3305,4 +3305,7 @@ export const eu: Record<TranslationKey, string> = {
   "settings.elementi.lista": "Zerrenda bakuna",
   "settings.elementi.canva": "Canva ikuspegia",
   "drop.notEntered": "Ez da irudia kargatu: forma marko huts gisa geratzen da.",
+  "componenti.presetColonne12": "12 zutabe",
+  "componenti.presetRighe": "Ilareak",
+  "componenti.presetNumGuide": "gidak orrialdean",
 };

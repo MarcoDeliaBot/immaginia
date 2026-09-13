@@ -3305,4 +3305,7 @@ export const lt: Record<TranslationKey, string> = {
   "settings.elementi.lista": "Paprastas sąrašas",
   "settings.elementi.canva": "Canva rodinys",
   "drop.notEntered": "Paveikslėlis neįkeltas: figūra lieka tuščiu rėmu.",
+  "componenti.presetColonne12": "12 stulpelių",
+  "componenti.presetRighe": "Eilutės",
+  "componenti.presetNumGuide": "vedamosios linijos lape",
 };

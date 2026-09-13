@@ -3305,4 +3305,7 @@ export const el: Record<TranslationKey, string> = {
   "settings.elementi.lista": "Απλή λίστα",
   "settings.elementi.canva": "Προβολή Canva",
   "drop.notEntered": "Η εικόνα δεν φορτώθηκε: το σχήμα παραμένει ως κενό πλαίσιο.",
+  "componenti.presetColonne12": "12 στήλες",
+  "componenti.presetRighe": "Γραμμές",
+  "componenti.presetNumGuide": "οδηγοί στη σελίδα",
 };

@@ -488,4 +488,7 @@ export const en = {
   "settings.elementi.lista": "Simple list",
   "settings.elementi.canva": "Canva view",
   "drop.notEntered": "The image didn't load: the shape stays as an empty frame.",
+  "componenti.presetColonne12": "12 columns",
+  "componenti.presetRighe": "Rows",
+  "componenti.presetNumGuide": "guides on the page",
 } as const;

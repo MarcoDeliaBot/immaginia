@@ -3305,4 +3305,7 @@ export const mt: Record<TranslationKey, string> = {
   "settings.elementi.lista": "Lista sempliċi",
   "settings.elementi.canva": "Viżta Canva",
   "drop.notEntered": "Il-Stampa ma tagħlbietx: il-forma tibqa' bħala qafas vojt.",
+  "componenti.presetColonne12": "12 kolonni",
+  "componenti.presetRighe": "Ringieli",
+  "componenti.presetNumGuide": "gwidi fuq il-paġna",
 };

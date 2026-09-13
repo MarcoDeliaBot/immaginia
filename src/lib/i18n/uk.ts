@@ -3305,4 +3305,7 @@ export const uk: Record<TranslationKey, string> = {
   "settings.elementi.lista": "Простий список",
   "settings.elementi.canva": "Вигляд Canva",
   "drop.notEntered": "Зображення не завантажилося: фігура залишається порожньою рамкою.",
+  "componenti.presetColonne12": "12 колонок",
+  "componenti.presetRighe": "Ряди",
+  "componenti.presetNumGuide": "напрямні на сторінці",
 };

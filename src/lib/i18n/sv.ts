@@ -3305,4 +3305,7 @@ export const sv: Record<TranslationKey, string> = {
   "settings.elementi.lista": "Enkel lista",
   "settings.elementi.canva": "Canva-vy",
   "drop.notEntered": "Bilden lästes inte in: formen förblir som en tom ram.",
+  "componenti.presetColonne12": "12 kolumner",
+  "componenti.presetRighe": "Rader",
+  "componenti.presetNumGuide": "hjälplinjer på sidan",
 };

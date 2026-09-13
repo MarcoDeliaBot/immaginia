@@ -3302,4 +3302,7 @@ export const ru: Record<TranslationKey, string> = {
   "settings.elementi.lista": "Простой список",
   "settings.elementi.canva": "Вид Canva",
   "drop.notEntered": "Изображение не загрузилось: фигура остаётся пустой рамкой.",
+  "componenti.presetColonne12": "12 колонок",
+  "componenti.presetRighe": "Ряды",
+  "componenti.presetNumGuide": "направляющие на странице",
 };

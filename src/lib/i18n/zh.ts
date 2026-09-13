@@ -3312,4 +3312,7 @@ export const zh: Record<TranslationKey, string> = {
   "settings.elementi.lista": "简单列表",
   "settings.elementi.canva": "Canva 视图",
   "drop.notEntered": "图片没有加载：形状仍保持为空框架。",
+  "componenti.presetColonne12": "12栏",
+  "componenti.presetRighe": "行",
+  "componenti.presetNumGuide": "页面上的参考线",
 };

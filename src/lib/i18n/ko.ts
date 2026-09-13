@@ -3312,4 +3312,7 @@ export const ko: Record<TranslationKey, string> = {
   "settings.elementi.lista": "간단한 목록",
   "settings.elementi.canva": "Canva 보기",
   "drop.notEntered": "이미지를 불러오지 못했습니다: 도형은 빈 프레임으로 남습니다.",
+  "componenti.presetColonne12": "12열",
+  "componenti.presetRighe": "행",
+  "componenti.presetNumGuide": "페이지 위의 안내선",
 };
