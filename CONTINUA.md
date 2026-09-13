@@ -144,6 +144,22 @@ della libreria si raggiungono dalla ricerca (in lista c'è la serie curata
 ~130); le 10 smoke nate col default Canva dichiarano ora l'opt-in esplicito
 (init-script) e girano allo staging col banco.
 
+## 13 settembre 2026 — La 376 in arresto onesto: la home è chiara PER TUA DECISIONE del 3/9
+
+La **lettera 376** (l'interruttore del tema sulla home, pillola unica a tre
+stati) si è arrestata al Passo 1 con la misura che serviva: **la home non è
+rotta al buio — è FISSA CHIARA per decreto di Marco del 3/9**
+(`immaginia-landing.css:1-18`, «Il marketing resta SEMPRE CHIARO — STRADA
+(b)»: di notte i token scendevano a 2,42 di contrasto contro il minimo 4,5,
+voce 199). Consegnare la pillola sarebbe stato un controllo che mente (clic
+su Scuro → nessun cambio). Il documento di misura (`docs/MISURA-376-home-al-buio.md`,
+130 righe) e le quattro schermate nei due temi a 1440/390 sono su main: sono
+la base pronta per la **voce 132** quando Marco ne decidesse la direzione.
+La **decisione torna a Marco**: (a) la pillola aspetta la voce 132, oppure
+(b) revoca la strada (b) e la landing scura diventa lei stessa una lettera.
+Il motore tema (giorno/notte/sistema, cookie SSR, senza lampo) è già pronto
+e non toccherà nulla di ciò che esiste.
+
 ## 13 settembre 2026 — La 374: il PDF di stampa esce come promesso (Fase 3, cm/DPI COMPLETO)
 
 Fusa la **374** (voce 288/184, `aaeb6a6f`): **il PDF di stampa esce alla
