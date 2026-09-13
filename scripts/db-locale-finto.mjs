@@ -30,6 +30,14 @@
 // La app si avvia con:
 //   DATABASE_URL=postgresql://finto:finto@127.0.0.1:5432/finto \
 //   DB_LOCALE_FINTO=http://127.0.0.1:4499/sql npx next dev -p 3220
+//
+// ── IMPORTABILE COME MODULO (lettera 287) ── i banchi che servono anche le
+// TRANSAZIONI (il lucchetto di `prenotaPremioAllaCassa` passa da `getDbTx`,
+// cioè dal driver neon-serverless via WebSocket: contro il finto endpoint
+// HTTP la transazione muore) importano questo file NEL PROPRIO PROCESSO e
+// trovano `dbDelBanco`, lo stesso PGlite dietro l'endpoint HTTP — un solo
+// database, due modi di parlargli. `spegniBanco` chiude server e PGlite cosi'
+// il processo di prova sa uscire. Come script CLI non cambia nulla.
 // ─────────────────────────────────────────────────────────────────────────────
 import { createServer } from "node:http";
 import { readFileSync, readdirSync } from "node:fs";
@@ -39,7 +47,7 @@ import { PGlite } from "@electric-sql/pglite";
 const arg = (nome, difetto) =>
   process.argv.find((a) => a.startsWith(`--${nome}=`))?.split("=")[1] ?? difetto;
 
-const PORTA = Number(arg("porta", "4499"));
+const PORTA = Number(arg("porta", process.env.PORTA_BANCO_FINTO ?? "4499"));
 const DATI = arg("dati", undefined); // senza --dati: tutto in memoria
 
 const db = DATI ? new PGlite(DATI) : new PGlite();
@@ -125,3 +133,12 @@ const server = createServer(async (req, res) => {
 server.listen(PORTA, "127.0.0.1", () => {
   console.log(`database finto pronto su http://127.0.0.1:${PORTA}/sql${DATI ? ` (dati in ${DATI})` : " (in memoria)"}`);
 });
+
+// ── LA MANIGLIA PER CHI IMPORTA ── lo stesso PGlite dietro l'endpoint HTTP.
+export const dbDelBanco = db;
+
+export const spegniBanco = async () => {
+  await new Promise((ok) => server.close(ok));
+  await db.close?.();
+};
+
