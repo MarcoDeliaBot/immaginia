@@ -111,6 +111,21 @@ l'intenzione ma non cresce; i 5 ex-orfani cablati in smoke — la loro prima
 corsa in staging potrebbe aprire cure. Suite **6424/0**, typecheck 0, lint 0,
 i18n 0 difetti, coerenza **1047/1047**.
 
+## 13 settembre 2026 — La 276: la foto trascinata sulla forma ci entra davvero
+
+Fusa la **276** (voce 302 t2 — il REFAIRE dopo la ricevuta falsa del 12/9,
+`4f59739c`-linea): trascini una foto su una forma chiusa e **ci entra
+dentro**, con luce che accende la forma durante il sorvolo, promozione a
+cornice con pattern fill della foto, un gesto = un passo di Annulla (D1), e
+la D2 onesta (foto che non entra → toast, la forma resta cornice col
+segnaposto). Prove: unitarie 4/0 (un solo salvataggio; controllo positivo
+sull'ordine sbagliato) + smoke browser **6/6** con il trascinamento simulato
+che arriva davvero a onDrop (DataTransfer vero con File PNG, coordinate di
+schermo via viewportTransform, luce verificata DURANTE il sorvolo). Cura alla
+fusione: il conflitto del pacchetto aveva perso l'e2e della 375 — smoke chain
+ricomposta con 375 + 276 + 374. Suite **6433/0**, typecheck 0, coerenza
+**1047/1047**.
+
 ## 13 settembre 2026 — La 375: Elementi torna semplice di default, la Canva si sceglie
 
 Fusa la **375** (filosofia d'uso applicata al prodotto, `4f59739c`): il
