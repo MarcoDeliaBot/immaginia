@@ -3305,4 +3305,7 @@ export const da: Record<TranslationKey, string> = {
   "settings.elementi.lista": "Enkel liste",
   "settings.elementi.canva": "Canva-visning",
   "drop.notEntered": "Billedet blev ikke indlæst: formen forbliver som en tom ramme.",
+  "navbar.menuLibro": "Den fælles bog",
+  "libro.effimera": "Midlertidigt: ændringer lever i hukommelsen for denne session og gemmes ikke (den rigtige lagring kommer senere).",
+  "libro.annulla": "Fortryd den sidste ændring",
 };

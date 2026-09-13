@@ -3312,4 +3312,7 @@ export const ko: Record<TranslationKey, string> = {
   "settings.elementi.lista": "간단한 목록",
   "settings.elementi.canva": "Canva 보기",
   "drop.notEntered": "이미지를 불러오지 못했습니다: 도형은 빈 프레임으로 남습니다.",
+  "navbar.menuLibro": "공동 책",
+  "libro.effimera": "임시: 변경 사항은 이 세션의 메모리에만 있으며 저장되지 않습니다(실제 저장은 나중에).",
+  "libro.annulla": "마지막 변경 취소",
 };

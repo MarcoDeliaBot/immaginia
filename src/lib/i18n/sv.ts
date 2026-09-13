@@ -3305,4 +3305,7 @@ export const sv: Record<TranslationKey, string> = {
   "settings.elementi.lista": "Enkel lista",
   "settings.elementi.canva": "Canva-vy",
   "drop.notEntered": "Bilden lästes inte in: formen förblir som en tom ram.",
+  "navbar.menuLibro": "Den gemensamma boken",
+  "libro.effimera": "Tillfälligt: ändringar lever i minnet för den här sessionen och sparas inte (den riktiga lagringen kommer senare).",
+  "libro.annulla": "Ångra den senaste ändringen",
 };

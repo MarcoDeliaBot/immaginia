@@ -3305,4 +3305,7 @@ export const nl: Record<TranslationKey, string> = {
   "settings.elementi.lista": "Eenvoudige lijst",
   "settings.elementi.canva": "Canva-weergave",
   "drop.notEntered": "De afbeelding is niet geladen: de vorm blijft als leeg kader.",
+  "navbar.menuLibro": "Het samenwerkingsboek",
+  "libro.effimera": "Voorlopig: wijzigingen leven in het geheugen van deze sessie en worden niet opgeslagen (echte opslag komt later).",
+  "libro.annulla": "De laatste wijziging ongedaan maken",
 };

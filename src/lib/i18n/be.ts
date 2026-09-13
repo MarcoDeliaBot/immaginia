@@ -3305,4 +3305,7 @@ export const be: Record<TranslationKey, string> = {
   "settings.elementi.lista": "Просты спіс",
   "settings.elementi.canva": "Выгляд Canva",
   "drop.notEntered": "Выяву не загрузжана: фігура застаецца пустой рамкай.",
+  "navbar.menuLibro": "Супольная кніга",
+  "libro.effimera": "Часова: змены жывуць у памяці гэтай сэсіі і не захоўваюцца (сапраўднае захаванне будзе пазней).",
+  "libro.annulla": "Скасаваць апошнюю змену",
 };

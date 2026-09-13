@@ -3312,4 +3312,7 @@ export const ar: Record<TranslationKey, string> = {
   "settings.elementi.lista": "قائمة بسيطة",
   "settings.elementi.canva": "عرض Canva",
   "drop.notEntered": "لم تُحمَّل الصورة: يبقى الشكل كإطار فارغ.",
+  "navbar.menuLibro": "الكتاب التعاوني",
+  "libro.effimera": "مؤقت: تبقى التعديلات في الذاكرة لهذه الجلسة ولا تُحفظ (الحفظ الحقيقي يأتي لاحقًا).",
+  "libro.annulla": "تراجع عن التغيير الأخير",
 };

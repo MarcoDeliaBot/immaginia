@@ -3305,4 +3305,7 @@ export const pt: Record<TranslationKey, string> = {
   "settings.elementi.lista": "Lista simples",
   "settings.elementi.canva": "Vista Canva",
   "drop.notEntered": "A imagem não foi carregada: a forma fica como uma moldura vazia.",
+  "navbar.menuLibro": "O livro colaborativo",
+  "libro.effimera": "Provisório: as alterações vivem na memória desta sessão e não são guardadas (a persistência real vem mais tarde).",
+  "libro.annulla": "Desfazer a última alteração",
 };

@@ -3312,4 +3312,7 @@ export const ja: Record<TranslationKey, string> = {
   "settings.elementi.lista": "シンプルなリスト",
   "settings.elementi.canva": "Canva表示",
   "drop.notEntered": "画像が読み込めませんでした:図形は空のフレームのままです。",
+  "navbar.menuLibro": "共同作業ブック",
+  "libro.effimera": "仮版：変更はこのセッションのメモリ上にあり保存されません（本格的な保存は後日）。",
+  "libro.annulla": "最後の変更を元に戻す",
 };

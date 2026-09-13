@@ -3305,4 +3305,7 @@ export const uk: Record<TranslationKey, string> = {
   "settings.elementi.lista": "Простий список",
   "settings.elementi.canva": "Вигляд Canva",
   "drop.notEntered": "Зображення не завантажилося: фігура залишається порожньою рамкою.",
+  "navbar.menuLibro": "Спільна книга",
+  "libro.effimera": "Тимчасово: зміни живуть у пам'яті цієї сесії й не зберігаються (справжнє збереження з'явиться пізніше).",
+  "libro.annulla": "Скасувати останню зміну",
 };

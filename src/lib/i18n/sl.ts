@@ -3305,4 +3305,7 @@ export const sl: Record<TranslationKey, string> = {
   "settings.elementi.lista": "Preprost seznam",
   "settings.elementi.canva": "Pogled Canva",
   "drop.notEntered": "Slika se ni naložila: oblika ostane kot prazen okvir.",
+  "navbar.menuLibro": "Skupna knjiga",
+  "libro.effimera": "Začasno: spremembe živijo v pomnilniku te seje in se ne shranijo (pravo shranjevanje pride kasneje).",
+  "libro.annulla": "Razveljavi zadnjo spremembo",
 };

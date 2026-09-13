@@ -3312,4 +3312,7 @@ export const zh: Record<TranslationKey, string> = {
   "settings.elementi.lista": "简单列表",
   "settings.elementi.canva": "Canva 视图",
   "drop.notEntered": "图片没有加载：形状仍保持为空框架。",
+  "navbar.menuLibro": "协作图书",
+  "libro.effimera": "临时阶段：修改仅存在于本次会话的内存中，不会被保存（真正的持久化稍后到来）。",
+  "libro.annulla": "撤销最后一次修改",
 };

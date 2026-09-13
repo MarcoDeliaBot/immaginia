@@ -3305,4 +3305,7 @@ export const cs: Record<TranslationKey, string> = {
   "settings.elementi.lista": "Jednoduchý seznam",
   "settings.elementi.canva": "Zobrazení Canva",
   "drop.notEntered": "Obrázek se nenačetl: tvar zůstává jako prázdný rámec.",
+  "navbar.menuLibro": "Společná kniha",
+  "libro.effimera": "Dočasné: změny žijí v paměti této relace a neukládají se (skutečné uložení přijde později).",
+  "libro.annulla": "Zpět poslední změnu",
 };

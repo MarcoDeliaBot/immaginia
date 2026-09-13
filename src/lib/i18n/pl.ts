@@ -3305,4 +3305,7 @@ export const pl: Record<TranslationKey, string> = {
   "settings.elementi.lista": "Prosta lista",
   "settings.elementi.canva": "Widok Canva",
   "drop.notEntered": "Obraz się nie wczytał: kształt pozostaje jako pusta ramka.",
+  "navbar.menuLibro": "Wspólna książka",
+  "libro.effimera": "Tymczasowe: zmiany żyją w pamięci tej sesji i nie są zapisywane (prawdziwy zapis nadejdzie później).",
+  "libro.annulla": "Cofnij ostatnią zmianę",
 };

@@ -3305,4 +3305,7 @@ export const ga: Record<TranslationKey, string> = {
   "settings.elementi.lista": "Liosta simplí",
   "settings.elementi.canva": "Amharc Canva",
   "drop.notEntered": "Níor lódáileadh an íomhá: fanann an cruth mar fhráma folamh.",
+  "navbar.menuLibro": "An leabhar comhoibríoch",
+  "libro.effimera": "Shealadach: mairann na hathruithe i gcuimhne don seisiún seo agus ní sábháiltear iad (tiocfaidh an sábháil fhíor níos déanaí).",
+  "libro.annulla": "Cealaigh an t-athrú is déanaí",
 };

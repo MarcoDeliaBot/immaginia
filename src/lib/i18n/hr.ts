@@ -3305,4 +3305,7 @@ export const hr: Record<TranslationKey, string> = {
   "settings.elementi.lista": "Jednostavan popis",
   "settings.elementi.canva": "Prikaz Canva",
   "drop.notEntered": "Slika se nije učitala: oblik ostaje kao prazan okvir.",
+  "navbar.menuLibro": "Zajednička knjiga",
+  "libro.effimera": "Privremeno: promjene žive u memoriji ove sesije i ne spremaju se (pravo spremanje dolazi kasnije).",
+  "libro.annulla": "Poništi zadnju promjenu",
 };
