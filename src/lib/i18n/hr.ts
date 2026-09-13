@@ -3304,4 +3304,5 @@ export const hr: Record<TranslationKey, string> = {
   "settings.elementi.desc": "Kako se otvara ploča elemenata",
   "settings.elementi.lista": "Jednostavan popis",
   "settings.elementi.canva": "Prikaz Canva",
+  "drop.notEntered": "Slika se nije učitala: oblik ostaje kao prazan okvir.",
 };

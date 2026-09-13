@@ -3304,4 +3304,5 @@ export const it: Record<TranslationKey, string> = {
   "settings.elementi.desc": "Come si apre il pannello Elementi",
   "settings.elementi.lista": "Lista semplice",
   "settings.elementi.canva": "Vista Canva",
+  "drop.notEntered": "La foto non si è caricata: la forma resta cornice vuota.",
 };

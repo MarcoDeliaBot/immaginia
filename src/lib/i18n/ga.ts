@@ -3304,4 +3304,5 @@ export const ga: Record<TranslationKey, string> = {
   "settings.elementi.desc": "Conas a osclaíonn an painéal eilimintí",
   "settings.elementi.lista": "Liosta simplí",
   "settings.elementi.canva": "Amharc Canva",
+  "drop.notEntered": "Níor lódáileadh an íomhá: fanann an cruth mar fhráma folamh.",
 };

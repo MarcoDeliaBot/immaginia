@@ -3304,4 +3304,5 @@ export const bg: Record<TranslationKey, string> = {
   "settings.elementi.desc": "Как се отваря панелът с елементи",
   "settings.elementi.lista": "Обикновен списък",
   "settings.elementi.canva": "Изглед Canva",
+  "drop.notEntered": "Изображението не се зареди: фигурата остава като празна рамка.",
 };

@@ -3304,4 +3304,5 @@ export const de: Record<TranslationKey, string> = {
   "settings.elementi.desc": "Wie sich das Elemente-Panel öffnet",
   "settings.elementi.lista": "Einfache Liste",
   "settings.elementi.canva": "Canva-Ansicht",
+  "drop.notEntered": "Das Bild wurde nicht geladen: Die Form bleibt als leerer Rahmen.",
 };

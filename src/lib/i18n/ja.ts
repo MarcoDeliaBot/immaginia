@@ -3311,4 +3311,5 @@ export const ja: Record<TranslationKey, string> = {
   "settings.elementi.desc": "要素パネルの開き方",
   "settings.elementi.lista": "シンプルなリスト",
   "settings.elementi.canva": "Canva表示",
+  "drop.notEntered": "画像が読み込めませんでした:図形は空のフレームのままです。",
 };

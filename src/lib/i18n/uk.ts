@@ -3304,4 +3304,5 @@ export const uk: Record<TranslationKey, string> = {
   "settings.elementi.desc": "Як відкривається панель елементів",
   "settings.elementi.lista": "Простий список",
   "settings.elementi.canva": "Вигляд Canva",
+  "drop.notEntered": "Зображення не завантажилося: фігура залишається порожньою рамкою.",
 };

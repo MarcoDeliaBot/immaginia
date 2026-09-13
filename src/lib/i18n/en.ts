@@ -487,4 +487,5 @@ export const en = {
   "settings.elementi.desc": "How the Elements panel opens",
   "settings.elementi.lista": "Simple list",
   "settings.elementi.canva": "Canva view",
+  "drop.notEntered": "The image didn't load: the shape stays as an empty frame.",
 } as const;

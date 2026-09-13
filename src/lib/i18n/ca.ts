@@ -3304,4 +3304,5 @@ export const ca: Record<TranslationKey, string> = {
   "settings.elementi.desc": "Com s'obre el panell d'elements",
   "settings.elementi.lista": "Llista senzilla",
   "settings.elementi.canva": "Vista Canva",
+  "drop.notEntered": "La imatge no s'ha carregat: la forma queda com un marc buit.",
 };

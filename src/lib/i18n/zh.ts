@@ -3311,4 +3311,5 @@ export const zh: Record<TranslationKey, string> = {
   "settings.elementi.desc": "元素面板的打开方式",
   "settings.elementi.lista": "简单列表",
   "settings.elementi.canva": "Canva 视图",
+  "drop.notEntered": "图片没有加载：形状仍保持为空框架。",
 };

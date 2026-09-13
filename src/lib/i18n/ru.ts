@@ -3301,4 +3301,5 @@ export const ru: Record<TranslationKey, string> = {
   "settings.elementi.desc": "Как открывается панель элементов",
   "settings.elementi.lista": "Простой список",
   "settings.elementi.canva": "Вид Canva",
+  "drop.notEntered": "Изображение не загрузилось: фигура остаётся пустой рамкой.",
 };

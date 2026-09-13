@@ -3304,4 +3304,5 @@ export const is: Record<TranslationKey, string> = {
   "settings.elementi.desc": "Hvernig elementaspjaldið opnast",
   "settings.elementi.lista": "Einfaldur listi",
   "settings.elementi.canva": "Canva-sýn",
+  "drop.notEntered": "Myndin hlefóst ekki: formið verður autt rammi.",
 };

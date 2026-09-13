@@ -3304,4 +3304,5 @@ export const hu: Record<TranslationKey, string> = {
   "settings.elementi.desc": "Hogyan nyílik meg az Elemek panel",
   "settings.elementi.lista": "Egyszerű lista",
   "settings.elementi.canva": "Canva-nézet",
+  "drop.notEntered": "A kép nem töltött be: az alakzat üres keretként marad.",
 };

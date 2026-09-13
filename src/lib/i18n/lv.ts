@@ -3304,4 +3304,5 @@ export const lv: Record<TranslationKey, string> = {
   "settings.elementi.desc": "Kā atveras elementu panelis",
   "settings.elementi.lista": "Vienkāršs saraksts",
   "settings.elementi.canva": "Canva skats",
+  "drop.notEntered": "Attēls netika ielādēts: forma paliek kā tukšs rāmis.",
 };

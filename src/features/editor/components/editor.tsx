@@ -83,6 +83,7 @@ import { annunciaDopoInserimento } from "@/features/editor/utils/editor-annuncio
 import {
   cellaSotto,
   depositaTrascinata,
+  formaSotto,
   sorgenteTrascinata,
   trascinaUnImmagine,
 } from "@/features/editor/utils/editor-drop";
@@ -1891,7 +1892,12 @@ export const Editor = ({ initialData, demo, initialTool, ospite }: EditorProps) 
               e.dataTransfer.dropEffect = "copy";
               // VOCE 224: il riquadro di destinazione si accende MENTRE si
               // trascina, non al rilascio — e' li' che serve saperlo.
-              setCellaTrascinata(cellaSotto(editor.canvas, e.nativeEvent));
+              // VOCE 302, tranche 2 (lettera 276): la luce accende anche le
+              // FORME chiuse — il sorvolo promette dove la foto finirà.
+              setCellaTrascinata(
+                cellaSotto(editor.canvas, e.nativeEvent) ??
+                  formaSotto(editor.canvas, e.nativeEvent),
+              );
             }}
             onDragLeave={(e) => {
               // Spegnersi solo uscendo DAVVERO dall'area: il sorvolo dei figli
@@ -1911,7 +1917,16 @@ export const Editor = ({ initialData, demo, initialTool, ospite }: EditorProps) 
               void annunciaDopoInserimento({
                 inserisci: () =>
                   depositaTrascinata(editor, nativo, sorgente, shrinkDataUrl).then(
-                    (esito) => esito.entrata,
+                    (esito) => {
+                      // D2 (lettera 276): la foto che non si carica lascia la
+                      // cornice col segnaposto — e lo dice, non tace.
+                      if (!esito.entrata) {
+                        void import("sonner").then(({ toast }) =>
+                          toast.warning(t("drop.notEntered")),
+                        );
+                      }
+                      return esito.entrata;
+                    },
                   ),
                 riuscito: () => {},
                 fallito: async (errore) => {

@@ -3304,4 +3304,5 @@ export const lt: Record<TranslationKey, string> = {
   "settings.elementi.desc": "Kaip atsidaro elementų skydas",
   "settings.elementi.lista": "Paprastas sąrašas",
   "settings.elementi.canva": "Canva rodinys",
+  "drop.notEntered": "Paveikslėlis neįkeltas: figūra lieka tuščiu rėmu.",
 };

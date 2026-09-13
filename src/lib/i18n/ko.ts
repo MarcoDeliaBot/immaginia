@@ -3311,4 +3311,5 @@ export const ko: Record<TranslationKey, string> = {
   "settings.elementi.desc": "요소 패널이 열리는 방식",
   "settings.elementi.lista": "간단한 목록",
   "settings.elementi.canva": "Canva 보기",
+  "drop.notEntered": "이미지를 불러오지 못했습니다: 도형은 빈 프레임으로 남습니다.",
 };

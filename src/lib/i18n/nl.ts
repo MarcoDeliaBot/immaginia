@@ -3304,4 +3304,5 @@ export const nl: Record<TranslationKey, string> = {
   "settings.elementi.desc": "Hoe het paneel Elementen opent",
   "settings.elementi.lista": "Eenvoudige lijst",
   "settings.elementi.canva": "Canva-weergave",
+  "drop.notEntered": "De afbeelding is niet geladen: de vorm blijft als leeg kader.",
 };

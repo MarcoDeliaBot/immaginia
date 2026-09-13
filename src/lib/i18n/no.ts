@@ -3304,4 +3304,5 @@ export const no: Record<TranslationKey, string> = {
   "settings.elementi.desc": "Hvordan elementpanelet åpnes",
   "settings.elementi.lista": "Enkel liste",
   "settings.elementi.canva": "Canva-visning",
+  "drop.notEntered": "Bildet ble ikke lastet: formen forblir som en tom ramme.",
 };

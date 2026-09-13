@@ -3301,4 +3301,5 @@ export const fr: Record<TranslationKey, string> = {
   "settings.elementi.desc": "Comment s'ouvre le panneau Éléments",
   "settings.elementi.lista": "Liste simple",
   "settings.elementi.canva": "Vue Canva",
+  "drop.notEntered": "L'image ne s'est pas chargée : la forme reste un cadre vide.",
 };

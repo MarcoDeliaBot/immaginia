@@ -3304,4 +3304,5 @@ export const fi: Record<TranslationKey, string> = {
   "settings.elementi.desc": "Miten elementtipaneeli avautuu",
   "settings.elementi.lista": "Yksinkertainen luettelo",
   "settings.elementi.canva": "Canva-näkymä",
+  "drop.notEntered": "Kuvaa ei ladattu: muovi jää tyhjäksi kehykseksi.",
 };

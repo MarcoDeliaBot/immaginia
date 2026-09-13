@@ -3311,4 +3311,5 @@ export const ar: Record<TranslationKey, string> = {
   "settings.elementi.desc": "كيف يُفتح لوحة العناصر",
   "settings.elementi.lista": "قائمة بسيطة",
   "settings.elementi.canva": "عرض Canva",
+  "drop.notEntered": "لم تُحمَّل الصورة: يبقى الشكل كإطار فارغ.",
 };

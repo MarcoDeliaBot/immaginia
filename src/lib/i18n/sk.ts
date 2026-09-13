@@ -3304,4 +3304,5 @@ export const sk: Record<TranslationKey, string> = {
   "settings.elementi.desc": "Ako sa otvára panel prvkov",
   "settings.elementi.lista": "Jednoduchý zoznam",
   "settings.elementi.canva": "Zobrazenie Canva",
+  "drop.notEntered": "Obrázek sa nenačítal: tvar zostáva ako prázdny rámec.",
 };

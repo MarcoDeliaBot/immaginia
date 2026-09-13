@@ -3301,4 +3301,5 @@ export const sq: Record<TranslationKey, string> = {
   "settings.elementi.desc": "Si hap paneli i elementeve",
   "settings.elementi.lista": "Listë e thjeshtë",
   "settings.elementi.canva": "Pamjen Canva",
+  "drop.notEntered": "Imazhi nuk u ngarkua: forma mbetet si kornizë e zbrazët.",
 };
