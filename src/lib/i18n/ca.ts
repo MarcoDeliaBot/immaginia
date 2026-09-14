@@ -3304,4 +3304,13 @@ export const ca: Record<TranslationKey, string> = {
   "navbar.menuLibro": "El llibre col·laboratiu",
   "libro.annulla": "Desfés l'últim canvi",
   "libro.persistente": "Desat: els canvis viuen amb el llibre i sobreviuen a la sessió.",
+  "aiCanvas.sugTitolo": "Afegeix el títol «{titolo}» com a capa editable",
+  "aiCanvas.sugSottotitolo": "Afegeix un subtítol sota el títol, com a capa a part",
+  "aiCanvas.sugDentroUno": "Torna dins del format l'objecte que en surt",
+  "aiCanvas.sugDentroMolti": "Torna dins del format els {n} objectes que en surten",
+  "aiCanvas.tipoTitolo": "Títol",
+  "aiCanvas.tipoSottotitolo": "Subtítol",
+  "aiCanvas.tipoCorpo": "Cos",
+  "aiCanvas.tipoForma": "Forma",
+  "aiCanvas.tipoImmagine": "Imatge",
 };

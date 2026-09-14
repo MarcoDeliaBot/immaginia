@@ -3304,4 +3304,13 @@ export const is: Record<TranslationKey, string> = {
   "navbar.menuLibro": "Sameiginlega bókin",
   "libro.annulla": "Afturkallu síðustu breytingu",
   "libro.persistente": "Vistað: breytingar búa með bókinni og lifa setuna af.",
+  "aiCanvas.sugTitolo": "Bættu við fyrirsögnina „{titolo}“ sem breytilegt lag",
+  "aiCanvas.sugSottotitolo": "Bættu undirtitli undir fyrirsögnina sem sérstakt lag",
+  "aiCanvas.sugDentroUno": "Færðu hlutinn sem stendur utan um aftur inn í sniðið",
+  "aiCanvas.sugDentroMolti": "Færðu {n} hluti sem standa utan um aftur inn í sniðið",
+  "aiCanvas.tipoTitolo": "Fyrirsögn",
+  "aiCanvas.tipoSottotitolo": "Undirtitill",
+  "aiCanvas.tipoCorpo": "Meginmál",
+  "aiCanvas.tipoForma": "Lögun",
+  "aiCanvas.tipoImmagine": "Mynd",
 };

@@ -3311,4 +3311,13 @@ export const zh: Record<TranslationKey, string> = {
   "navbar.menuLibro": "协作图书",
   "libro.annulla": "撤销最后一次修改",
   "libro.persistente": "已保存：修改随图书保存，会话结束后依然保留。",
+  "aiCanvas.sugTitolo": "将标题“{titolo}”添加为可编辑图层",
+  "aiCanvas.sugSottotitolo": "在标题下方添加副标题，作为独立图层",
+  "aiCanvas.sugDentroUno": "把超出格式的对象移回格式内",
+  "aiCanvas.sugDentroMolti": "把超出格式的 {n} 个对象移回格式内",
+  "aiCanvas.tipoTitolo": "标题",
+  "aiCanvas.tipoSottotitolo": "副标题",
+  "aiCanvas.tipoCorpo": "正文",
+  "aiCanvas.tipoForma": "形状",
+  "aiCanvas.tipoImmagine": "图片",
 };

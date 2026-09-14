@@ -3304,4 +3304,13 @@ export const hu: Record<TranslationKey, string> = {
   "navbar.menuLibro": "A közös könyv",
   "libro.annulla": "Vond vissza az utolsó módosítást",
   "libro.persistente": "Mentve: a módosítások a könyvvel élnek és túlélik a munkamenetet.",
+  "aiCanvas.sugTitolo": "Add hozzá a „{titolo}” címet szerkeszthető rétegként",
+  "aiCanvas.sugSottotitolo": "Adj alcímet a cím alá, külön rétegként",
+  "aiCanvas.sugDentroUno": "Hozd vissza a formátumba a kilógló objektumot",
+  "aiCanvas.sugDentroMolti": "Hozd vissza a formátumba azt a {n} objektumot, amely kilóog",
+  "aiCanvas.tipoTitolo": "Cím",
+  "aiCanvas.tipoSottotitolo": "Alcím",
+  "aiCanvas.tipoCorpo": "Szövegtörzs",
+  "aiCanvas.tipoForma": "Alakzat",
+  "aiCanvas.tipoImmagine": "Kép",
 };

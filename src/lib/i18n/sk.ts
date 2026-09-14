@@ -3304,4 +3304,13 @@ export const sk: Record<TranslationKey, string> = {
   "navbar.menuLibro": "Spoločná kniha",
   "libro.annulla": "Späť poslednú zmenu",
   "libro.persistente": "Uložené: zmeny žijú s knihou a prežijú reláciu.",
+  "aiCanvas.sugTitolo": "Pridaj nadpis „{titolo}“ ako upraviteľnú vrstvu",
+  "aiCanvas.sugSottotitolo": "Pridaj podtitul pod nadpis, ako samostatnú vrstvu",
+  "aiCanvas.sugDentroUno": "Vráť do formátu objekt, ktorý z neho vyčnieva",
+  "aiCanvas.sugDentroMolti": "Vráť do formátu {n} objektov, ktoré z neho vyčnievajú",
+  "aiCanvas.tipoTitolo": "Nadpis",
+  "aiCanvas.tipoSottotitolo": "Podtitul",
+  "aiCanvas.tipoCorpo": "Hlavný text",
+  "aiCanvas.tipoForma": "Tvar",
+  "aiCanvas.tipoImmagine": "Obrázok",
 };

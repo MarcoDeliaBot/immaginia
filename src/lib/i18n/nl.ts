@@ -3304,4 +3304,13 @@ export const nl: Record<TranslationKey, string> = {
   "navbar.menuLibro": "Het samenwerkingsboek",
   "libro.annulla": "De laatste wijziging ongedaan maken",
   "libro.persistente": "Opgeslagen: wijzigingen leven met het boek en overleven de sessie.",
+  "aiCanvas.sugTitolo": "Voeg de titel “{titolo}” toe als bewerkbare laag",
+  "aiCanvas.sugSottotitolo": "Voeg een ondertitel onder de titel toe, als aparte laag",
+  "aiCanvas.sugDentroUno": "Zet het object dat eruit steekt weer binnen het formaat terug",
+  "aiCanvas.sugDentroMolti": "Zet de {n} objecten die eruit steken weer binnen het formaat terug",
+  "aiCanvas.tipoTitolo": "Titel",
+  "aiCanvas.tipoSottotitolo": "Ondertitel",
+  "aiCanvas.tipoCorpo": "Bodytekst",
+  "aiCanvas.tipoForma": "Vorm",
+  "aiCanvas.tipoImmagine": "Afbeelding",
 };

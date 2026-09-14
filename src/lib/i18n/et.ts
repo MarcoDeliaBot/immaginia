@@ -3304,4 +3304,13 @@ export const et: Record<TranslationKey, string> = {
   "navbar.menuLibro": "Ühine raamat",
   "libro.annulla": "Tühista viimane muudatus",
   "libro.persistente": "Salvestatud: muudatused elavad raamatuga ja jäävad sessioonist üle.",
+  "aiCanvas.sugTitolo": "Lisa pealkiri „{titolo}” redigeeritava kihina",
+  "aiCanvas.sugSottotitolo": "Lisa pealkirja alla alapealkiri eraldi kihina",
+  "aiCanvas.sugDentroUno": "Too vormi sisse objekt, mis sealt välja ulatub",
+  "aiCanvas.sugDentroMolti": "Too vormi sisse {n} objekti, mis sealt välja ulatuvad",
+  "aiCanvas.tipoTitolo": "Pealkiri",
+  "aiCanvas.tipoSottotitolo": "Alapealkiri",
+  "aiCanvas.tipoCorpo": "Põhitekst",
+  "aiCanvas.tipoForma": "Kujund",
+  "aiCanvas.tipoImmagine": "Pilt",
 };

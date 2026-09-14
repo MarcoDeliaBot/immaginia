@@ -3301,4 +3301,13 @@ export const sq: Record<TranslationKey, string> = {
   "navbar.menuLibro": "Libri bashkëpunues",
   "libro.annulla": "Zhbëj ndryshimin e fundit",
   "libro.persistente": "I ruajtur: ndryshimet jetojnë me librin dhe i mbijetojnë sesionit.",
+  "aiCanvas.sugTitolo": "Shto titullin «{titolo}» si shtresë të ndryshueshme",
+  "aiCanvas.sugSottotitolo": "Shto një nëntitull nën titull, si shtresë e veçantë",
+  "aiCanvas.sugDentroUno": "Kthe brenda formatit objektin që del nga ai",
+  "aiCanvas.sugDentroMolti": "Kthe brenda formatit {n} objektet që dalin nga ai",
+  "aiCanvas.tipoTitolo": "Titull",
+  "aiCanvas.tipoSottotitolo": "Nëntitull",
+  "aiCanvas.tipoCorpo": "Teksti kryesor",
+  "aiCanvas.tipoForma": "Formë",
+  "aiCanvas.tipoImmagine": "Imazh",
 };

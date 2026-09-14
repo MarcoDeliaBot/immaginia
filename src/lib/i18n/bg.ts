@@ -3304,4 +3304,13 @@ export const bg: Record<TranslationKey, string> = {
   "navbar.menuLibro": "Съвместната книга",
   "libro.annulla": "Отмени последната промяна",
   "libro.persistente": "Запазено: промените живеят с книгата и оцеляват след сесията.",
+  "aiCanvas.sugTitolo": "Добави заглавието „{titolo}“ като редактируем слой",
+  "aiCanvas.sugSottotitolo": "Добави подзаглавие под заглавието, като отделен слой",
+  "aiCanvas.sugDentroUno": "Върни обекта, който излиза извън формата, обратно вътре",
+  "aiCanvas.sugDentroMolti": "Върни вътре в формата {n} обекта, които излизат извън него",
+  "aiCanvas.tipoTitolo": "Заглавие",
+  "aiCanvas.tipoSottotitolo": "Подзаглавие",
+  "aiCanvas.tipoCorpo": "Основен текст",
+  "aiCanvas.tipoForma": "Фигура",
+  "aiCanvas.tipoImmagine": "Изображение",
 };

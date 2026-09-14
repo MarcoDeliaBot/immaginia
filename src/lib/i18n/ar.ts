@@ -3311,4 +3311,13 @@ export const ar: Record<TranslationKey, string> = {
   "navbar.menuLibro": "الكتاب التعاوني",
   "libro.annulla": "تراجع عن التغيير الأخير",
   "libro.persistente": "محفوظ: تبقى التعديلات مع الكتاب وتنجو من الجلسة.",
+  "aiCanvas.sugTitolo": "أضف العنوان «{titolo}» كطبقة قابلة للتعديل",
+  "aiCanvas.sugSottotitolo": "أضف عنواناً فرعياً تحت العنوان، كطبقة منفصلة",
+  "aiCanvas.sugDentroUno": "أعد الكائن الذي يخرج من الإطار إلى الداخل",
+  "aiCanvas.sugDentroMolti": "أعد إلى الداخل الكائنات الـ{n} التي تخرج من الإطار",
+  "aiCanvas.tipoTitolo": "عنوان",
+  "aiCanvas.tipoSottotitolo": "عنوان فرعي",
+  "aiCanvas.tipoCorpo": "نص أساسي",
+  "aiCanvas.tipoForma": "شكل",
+  "aiCanvas.tipoImmagine": "صورة",
 };

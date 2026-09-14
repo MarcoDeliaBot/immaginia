@@ -167,7 +167,10 @@ export const createCanvasAiRoute = (dipendenze: CanvasAiRouteDependencies = {}) 
 
         const proposta: SuggerimentoAI = {
           id: `canvas-ai-${Date.now()}`,
-          descrizione: `Proposta AI per: ${prompt.slice(0, 80)}`,
+          // 398: la descrizione è una CHIAVE con parametri — la proposta porta
+          // N livelli dentro il formato, il prompt vive nel registro (idioma 288).
+          descrizione: "aiCanvas.sugDentroMolti",
+          parametri: { n: String(livelli.length) },
           gesto: "aggiungi",
           livelli,
           costo: 0,

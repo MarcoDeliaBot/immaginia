@@ -3304,4 +3304,13 @@ export const el: Record<TranslationKey, string> = {
   "navbar.menuLibro": "Το συνεργατικό βιβλίο",
   "libro.annulla": "Αναίρεσε την τελευταία αλλαγή",
   "libro.persistente": "Αποθηκευμένο: οι αλλαγές ζουν με το βιβλίο και επιβιώνουν της συνεδρίας.",
+  "aiCanvas.sugTitolo": "Πρόσθεσε τον τίτλο «{titolo}» ως επεξεργάσιμο επίπεδο",
+  "aiCanvas.sugSottotitolo": "Πρόσθεσε έναν υπότιτλο κάτω από τον τίτλο, ως ξεχωριστό επίπεδο",
+  "aiCanvas.sugDentroUno": "Επαναφέρε μέσα στο πλαίσιο το αντικείμενο που βγαίνει έξω",
+  "aiCanvas.sugDentroMolti": "Επαναφέρε μέσα στο πλαίσιο τα {n} αντικείμενα που βγαίνουν έξω",
+  "aiCanvas.tipoTitolo": "Τίτλος",
+  "aiCanvas.tipoSottotitolo": "Υπότιτλος",
+  "aiCanvas.tipoCorpo": "Κείμενο",
+  "aiCanvas.tipoForma": "Σχήμα",
+  "aiCanvas.tipoImmagine": "Εικόνα",
 };

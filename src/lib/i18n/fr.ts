@@ -3301,4 +3301,13 @@ export const fr: Record<TranslationKey, string> = {
   "navbar.menuLibro": "Le livre collaboratif",
   "libro.annulla": "Annuler la dernière modification",
   "libro.persistente": "Enregistré : les modifications vivent avec le livre et survivent à la session.",
+  "aiCanvas.sugTitolo": "Ajoute le titre « {titolo} » comme calque modifiable",
+  "aiCanvas.sugSottotitolo": "Ajoute un sous-titre sous le titre, comme un calque séparé",
+  "aiCanvas.sugDentroUno": "Remets dans le format l'objet qui en sort",
+  "aiCanvas.sugDentroMolti": "Remets dans le format les {n} objets qui en sortent",
+  "aiCanvas.tipoTitolo": "Titre",
+  "aiCanvas.tipoSottotitolo": "Sous-titre",
+  "aiCanvas.tipoCorpo": "Corps de texte",
+  "aiCanvas.tipoForma": "Forme",
+  "aiCanvas.tipoImmagine": "Image",
 };

@@ -63,6 +63,17 @@ const foglioATela = (json: string): TelaAI => {
   };
 };
 
+// 398: i TIPI dei livelli sono parole utente ("titolo", "forma"…): non
+// escono mai in italiano di default — la chiave le traduce nel dizionario
+// dell'utente, qualunque esso sia.
+const CHIAVE_TIPO: Record<string, import("@/lib/i18n").TranslationKey> = {
+  titolo: "aiCanvas.tipoTitolo",
+  sottotitolo: "aiCanvas.tipoSottotitolo",
+  corpo: "aiCanvas.tipoCorpo",
+  forma: "aiCanvas.tipoForma",
+  immagine: "aiCanvas.tipoImmagine",
+};
+
 export function PannelloAiCanvas({ editor }: { editor?: Editor | null }) {
   const { t } = useI18n();
   const [proposte, setProposte] = useState<readonly SuggerimentoAI[]>([]);
@@ -145,10 +156,10 @@ export function PannelloAiCanvas({ editor }: { editor?: Editor | null }) {
             </span>
             {t("aiCanvas.proposto")}
           </p>
-          <p className="mt-1 text-sm">{s.descrizione}</p>
+          <p className="mt-1 text-sm">{t(s.descrizione, s.parametri)}</p>
           {s.livelli.map((l) => (
             <p key={l.id} className="mt-1 text-xs text-muted-foreground">
-              · {l.tipo} {l.testo ? `«${l.testo}»` : ""} ({l.x},{l.y})
+              · {t(CHIAVE_TIPO[l.tipo])} {l.testo ? `«${l.testo}»` : ""} ({l.x},{l.y})
             </p>
           ))}
           <div className="mt-2 flex gap-2">

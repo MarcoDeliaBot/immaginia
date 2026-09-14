@@ -3304,4 +3304,13 @@ export const no: Record<TranslationKey, string> = {
   "navbar.menuLibro": "Den felles boken",
   "libro.annulla": "Angre den siste endringen",
   "libro.persistente": "Lagret: endringer lever med boken og overlever økten.",
+  "aiCanvas.sugTitolo": "Legg til tittelen «{titolo}» som et redigerbart lag",
+  "aiCanvas.sugSottotitolo": "Legg til en undertittel under tittelen, som et eget lag",
+  "aiCanvas.sugDentroUno": "Flytt objektet som stikker ut, tilbake innenfor formatet",
+  "aiCanvas.sugDentroMolti": "Flytt de {n} objektene som stikker ut, tilbake innenfor formatet",
+  "aiCanvas.tipoTitolo": "Tittel",
+  "aiCanvas.tipoSottotitolo": "Undertittel",
+  "aiCanvas.tipoCorpo": "Brødtekst",
+  "aiCanvas.tipoForma": "Form",
+  "aiCanvas.tipoImmagine": "Bilde",
 };

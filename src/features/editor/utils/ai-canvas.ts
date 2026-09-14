@@ -42,10 +42,22 @@ export interface LivelloProposto {
 
 export type GestoSuggerimento = "aggiungi" | "riposiziona";
 
+/** Le chiavi del dizionario che nominano i suggerimenti (voce 148-r, 398).
+ * Il nucleo è puro e NOMINA; la traduzione è del pannello che li mostra —
+ * un utente arabo non deve leggere italiano dal motore dei suggerimenti. */
+export type ChiaveDescrizione =
+  | "aiCanvas.sugTitolo"
+  | "aiCanvas.sugSottotitolo"
+  | "aiCanvas.sugDentroUno"
+  | "aiCanvas.sugDentroMolti";
+
 export interface SuggerimentoAI {
   readonly id: string;
-  /** Ciò che il lettore di schermo e la persona leggono: che cosa FA il suggerimento. */
-  readonly descrizione: string;
+  /** La CHIAVE del dizionario: ciò che il lettore di schermo e la persona
+   * leggono, tradotta dal pannello con `parametri`. */
+  readonly descrizione: ChiaveDescrizione;
+  /** I dati vivi della descrizione (il titolo estratto, il conteggio). */
+  readonly parametri: Readonly<Record<string, string>>;
   readonly gesto: GestoSuggerimento;
   readonly livelli: readonly LivelloProposto[];
   /** Zero per costruzione: la composizione è locale, nessun motore a consumo. */
@@ -90,7 +102,8 @@ export function suggerisciPer(tela: TelaAI): readonly SuggerimentoAI[] {
     const titolo = estraiTitolo(contesto || "il tuo progetto");
     proposte.push({
       id: "sug-titolo",
-      descrizione: `Aggiungi il titolo «${titolo}» come livello modificabile`,
+      descrizione: "aiCanvas.sugTitolo",
+      parametri: { titolo },
       gesto: "aggiungi",
       livelli: [{
         id: "ai-titolo",
@@ -110,7 +123,8 @@ export function suggerisciPer(tela: TelaAI): readonly SuggerimentoAI[] {
     const base = puntoLibero(tela);
     proposte.push({
       id: "sug-sottotitolo",
-      descrizione: "Aggiungi un sottotitolo sotto il titolo, come livello a parte",
+      descrizione: "aiCanvas.sugSottotitolo",
+      parametri: {},
       gesto: "aggiungi",
       livelli: [{
         id: "ai-sottotitolo",
@@ -132,7 +146,8 @@ export function suggerisciPer(tela: TelaAI): readonly SuggerimentoAI[] {
   if (fuori.length > 0) {
     proposte.push({
       id: "sug-dentro",
-      descrizione: `Riporta dentro il formato ${fuori.length === 1 ? "l'oggetto che ne esce" : `i ${fuori.length} oggetti che ne escono`}`,
+      descrizione: fuori.length === 1 ? "aiCanvas.sugDentroUno" : "aiCanvas.sugDentroMolti",
+      parametri: { n: String(fuori.length) },
       gesto: "riposiziona",
       livelli: fuori.map((o) => ({
         id: o.id,

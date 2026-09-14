@@ -3304,4 +3304,13 @@ export const ga: Record<TranslationKey, string> = {
   "navbar.menuLibro": "An leabhar comhoibríoch",
   "libro.annulla": "Cealaigh an t-athrú is déanaí",
   "libro.persistente": "Sábháilte: mairann na hathruithe leis an leabhar agus maireann siad thar an seisiún.",
+  "aiCanvas.sugTitolo": "Cuir an teideal «{titolo}» leis mar shraith in-athraithe",
+  "aiCanvas.sugSottotitolo": "Cuir fotheideal faoin teideal, mar shraith ar leith",
+  "aiCanvas.sugDentroUno": "Cuir an réad a thagann amach as an bhformáid ar ais isteach",
+  "aiCanvas.sugDentroMolti": "Cuir na {n} réad a thagann amach as an bhformáid ar ais isteach",
+  "aiCanvas.tipoTitolo": "Teideal",
+  "aiCanvas.tipoSottotitolo": "Fotheideal",
+  "aiCanvas.tipoCorpo": "Príomhthéacs",
+  "aiCanvas.tipoForma": "Cruth",
+  "aiCanvas.tipoImmagine": "Íomhá",
 };

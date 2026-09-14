@@ -3304,4 +3304,13 @@ export const sl: Record<TranslationKey, string> = {
   "navbar.menuLibro": "Skupna knjiga",
   "libro.annulla": "Razveljavi zadnjo spremembo",
   "libro.persistente": "Shranjeno: spremembe živijo s knjigo in preživijo sejo.",
+  "aiCanvas.sugTitolo": "Dodaj naslov „{titolo}“ kot uredljivo plast",
+  "aiCanvas.sugSottotitolo": "Dodaj podnaslov pod naslov, kot ločeno plast",
+  "aiCanvas.sugDentroUno": "Vrni nazaj v format predmet, ki iz njega štrči",
+  "aiCanvas.sugDentroMolti": "Vrni nazaj v format {n} predmetov, ki iz njega štrčijo",
+  "aiCanvas.tipoTitolo": "Naslov",
+  "aiCanvas.tipoSottotitolo": "Podnaslov",
+  "aiCanvas.tipoCorpo": "Glavno besedilo",
+  "aiCanvas.tipoForma": "Oblika",
+  "aiCanvas.tipoImmagine": "Slika",
 };

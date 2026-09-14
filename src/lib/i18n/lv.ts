@@ -3304,4 +3304,13 @@ export const lv: Record<TranslationKey, string> = {
   "navbar.menuLibro": "Kopīgā grāmata",
   "libro.annulla": "Atsaukt pēdējo izmaiņu",
   "libro.persistente": "Saglabāts: izmaiņas dzīvo ar grāmatu un pārdzīvo sesiju.",
+  "aiCanvas.sugTitolo": "Pievieno virsrakstu „{titolo}“ kā rediģējamu slāni",
+  "aiCanvas.sugSottotitolo": "Pievieno apakšvirsrakstu zem virsraksta kā atsevišķu slāni",
+  "aiCanvas.sugDentroUno": "Atgriez formātā objektu, kas no tā iziet",
+  "aiCanvas.sugDentroMolti": "Atgriez formātā {n} objektus, kas no tā iziet",
+  "aiCanvas.tipoTitolo": "Virsraksts",
+  "aiCanvas.tipoSottotitolo": "Apakšvirsraksts",
+  "aiCanvas.tipoCorpo": "Pamatteksts",
+  "aiCanvas.tipoForma": "Forma",
+  "aiCanvas.tipoImmagine": "Attēls",
 };
