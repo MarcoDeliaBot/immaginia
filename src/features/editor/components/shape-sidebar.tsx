@@ -138,10 +138,6 @@ import {
   type VistaElementi,
 } from "@/features/editor/data/sottocategorie-elementi";
 import {
-  ORDINE_ELEMENTI,
-  type VoceOrdineElementi,
-} from "@/features/editor/data/ordine-elementi";
-import {
   ELENCO_LICENZE_ICONE,
   TOTALE_ICONE,
 } from "@/features/editor/utils/icone-licenze";type ModuloIconify = typeof import("@/features/editor/utils/icone-iconify");
@@ -997,35 +993,36 @@ export const ShapeSidebar = ({
     { k: "numbers", label: "shapes.cat.numbers", icon: Hash, tile: "bg-lime-100 text-lime-700" },
   ];
 
-  // ── VOCE 299 (incarico 202): «Vedi tutto» delle righe. Lo stesso gesto
-  // delle card di ieri (setView / strumento / ricerca), più lo scorrimento
-  // per le stelle: la vista `shapes` si monta al render successivo, quindi
-  // l'ancora la cerca un effetto e poi si spegne da sola. ──
-  const [scorrimentoA, setScorrimentoA] = useState<string | null>(null);
-  useEffect(() => {
-    if (!scorrimentoA) return;
-    const gruppo = document.querySelector(`[data-testid="${scorrimentoA}"]`);
-    gruppo?.scrollIntoView({ behavior: "smooth", block: "start" });
-    setScorrimentoA(null);
-  }, [scorrimentoA, view]);
-
-  const vediTuttoDi = (voce: VoceOrdineElementi) => {
-    if (voce.ricerca) {
-      setQ(voce.ricerca);
-      return;
-    }
-    if (voce.vediTutto === "frames") {
-      (window as unknown as { __corniciVista?: string }).__corniciVista = voce.id === "collage" ? "collage" : "cornici";
-      onChangeActiveTool("frames");
-      return;
-    }
-    if (voce.vediTutto === "qr") {
-      onChangeActiveTool("qr");
-      return;
-    }
-    setView(voce.vediTutto);
-    if (voce.scorrimentoA) setScorrimentoA(voce.scorrimentoA);
-  };
+  // ── LE MACRO CATEGORIE DELLA HOME (Marco, 14/9: «Elementi lo voglio
+  // così», come Canva): la griglia di card nata prima della 202, tolta
+  // da quella lettera, torna per ordine suo. Dodici tessere nell'ordine
+  // del 7/9; i sottogruppi stanno DENTRO la tessera che li rappresenta:
+  // stelle e poligoni nei gruppi di Forme (voce 188), frecce in «Linee e
+  // frecce» (una card sola, Marco 19/7), nuvole in Icone (ricerca
+  // «nuvola»: la libreria 12k + Iconify). I testid cat-card-* sono
+  // quelli che le prove dell'editor conoscono dal principio. ──
+  const TILES_ELEMENTI: {
+    testid: string;
+    etichetta: TranslationKey;
+    icona: ComponentType<{ className?: string }>;
+    fondo: string;
+    contatore?: string;
+    vista?: ElemView;
+    strumento?: "cornici" | "collage" | "qr";
+  }[] = [
+    { testid: "cat-card-shapes", etichetta: "shapes.cat.shapes", icona: Shapes, fondo: "bg-teal-100 text-teal-700", vista: "shapes" },
+    { testid: "cat-card-frames", etichetta: "elements.cat.frames", icona: Frame, fondo: "bg-indigo-100 text-indigo-700", contatore: String(FRAME_CATALOG.length), strumento: "cornici" },
+    { testid: "cat-card-tables", etichetta: "shapes.cat.tables", icona: Table, fondo: "bg-rose-100 text-rose-700", vista: "tables" },
+    { testid: "cat-card-icons", etichetta: "shapes.cat.icons", icona: Star, fondo: "bg-amber-100 text-amber-700", contatore: "12k+", vista: "icons" },
+    { testid: "cat-card-lines", etichetta: "shapes.cat.lines", icona: ArrowBigRight, fondo: "bg-sky-100 text-sky-700", vista: "lines" },
+    { testid: "cat-card-buttons", etichetta: "shapes.cat.buttons", icona: MousePointerClick, fondo: "bg-orange-100 text-orange-700", vista: "buttons" },
+    { testid: "cat-card-decor", etichetta: "shapes.cat.decor", icona: Sparkles, fondo: "bg-fuchsia-100 text-fuchsia-700", vista: "decor" },
+    { testid: "cat-card-stickers", etichetta: "elements.cat.stickers", icona: Sticker, fondo: "bg-emerald-100 text-emerald-700", contatore: String(STICKERS.length), vista: "stickers" },
+    { testid: "cat-card-charts", etichetta: "shapes.cat.charts", icona: BarChart3, fondo: "bg-violet-100 text-violet-700", contatore: "9", vista: "charts" },
+    { testid: "cat-card-numbers", etichetta: "shapes.cat.numbers", icona: Hash, fondo: "bg-lime-100 text-lime-700", vista: "numbers" },
+    { testid: "cat-card-collage", etichetta: "collage.title", icona: LayoutGrid, fondo: "bg-cyan-100 text-cyan-700", strumento: "collage" },
+    { testid: "cat-card-qr", etichetta: "rail.qr", icona: QrCode, fondo: "bg-muted text-foreground", strumento: "qr" },
+  ];
 
   const home = !qq && view === null;
   // ── VOCE 144-B: L'APPARTENENZA ALLA VISTA È UN DATO ──
@@ -1224,186 +1221,47 @@ export const ShapeSidebar = ({
             <div className="px-4 pt-5 pb-2">
               <SectionTitle>{t("elements.browse")}</SectionTitle>
             </div>
-            {/* ── VOCE 299 (incarico 202): la home a RIGHE, nell'ordine di
-                Marco. L'ordine è un dato (ordine-elementi.ts): le sette voci
-                sue per prime, poi le altre — nessuna categoria orfana. Ogni
-                riga: titolo + «Vedi tutto» (che porta il testid `cat-card-*`
-                di oggi e fa lo stesso gesto della card: le 11 prove che
-                entrano dalle card non cambiano) + striscia orizzontale di
-                anteprime con i gestori che esistono. ── */}
-            <div data-testid="elements-cats" className="pb-6">
-              {ORDINE_ELEMENTI.map((voce) => (
-                <div key={voce.id} data-testid={voce.testid}>
-                  <div className="flex items-center justify-between gap-2 px-4 pt-4 pb-2">
-                    <SectionTitle>{t(voce.etichetta)}</SectionTitle>
-                    <button
-                      type="button"
-                      data-testid={voce.catCard}
-                      onClick={() => vediTuttoDi(voce)}
-                      className="shrink-0 text-[12px] font-medium text-primary hover:underline"
-                    >
-                      {t("elements.seeAll")}
-                    </button>
-                  </div>
-                  <div className="flex gap-2 px-4 overflow-x-auto pb-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
-                    {voce.id === "forme" && (
-                      <>
-                        {Object.keys(BASIC).slice(0, 5).map((id) => {
-                          const B = BASIC[id];
-                          const I = B.icon as ComponentType<{ className?: string }>;
-                          return (
-                            <button
-                              key={id}
-                              onClick={() => addBasic(id)}
-                              aria-label={id}
-                              className="grid h-[68px] w-[68px] shrink-0 place-items-center border rounded-xl p-3 hover:border-primary/60 hover:bg-primary/5 transition text-[#453F5C]"
-                            >
-                              <I className={cn("h-full w-full", B.cls)} />
-                            </button>
-                          );
-                        })}
-                        {SHAPE_CATALOG.slice(0, 3).map((s) => (
-                          <button
-                            key={s.id}
-                            onClick={() => addShape(s.id)}
-                            aria-label={s.id}
-                            data-testid={testidDi(s.id)}
-                            className="grid h-[68px] w-[68px] shrink-0 place-items-center border rounded-xl p-2.5 hover:border-primary/60 hover:bg-primary/5 transition text-[#453F5C]"
-                          >
-                            <span className="grid h-full w-full place-items-center">
-                              <CatalogShapePreview id={s.id} />
-                            </span>
-                          </button>
-                        ))}
-                      </>
+            {/* ── LA GRIGLIA (Marco, 14/9): niente righe né strisciate.
+                Ogni macro categoria è UNA tessera; i suoi sottogruppi
+                stanno dentro la vista che la tessera apre. ── */}
+            <div className="grid grid-cols-3 gap-x-3 gap-y-4 px-4 pb-6" data-testid="elements-cats">
+              {TILES_ELEMENTI.map((tessera) => (
+                <button
+                  key={tessera.testid}
+                  type="button"
+                  data-testid={tessera.testid}
+                  onClick={() => {
+                    if (tessera.vista) {
+                      setView(tessera.vista);
+                      return;
+                    }
+                    if (tessera.strumento === "cornici" || tessera.strumento === "collage") {
+                      (window as unknown as { __corniciVista?: string }).__corniciVista =
+                        tessera.strumento;
+                      onChangeActiveTool("frames");
+                      return;
+                    }
+                    if (tessera.strumento === "qr") onChangeActiveTool("qr");
+                  }}
+                  className="group flex flex-col items-center gap-1.5"
+                >
+                  <span
+                    className={cn(
+                      "relative flex aspect-square w-full max-w-[84px] items-center justify-center rounded-2xl shadow-sm transition-transform duration-150 group-hover:scale-105 group-hover:shadow-md",
+                      tessera.fondo,
                     )}
-                    {voce.id === "cornici" && FRAME_CATALOG.slice(0, 6).map((f) => (
-                      <button
-                        key={f.id}
-                        aria-label={f.id}
-                        onClick={() => {
-                          (window as unknown as { __corniciVista?: string }).__corniciVista = "cornici";
-                          onChangeActiveTool("frames");
-                        }}
-                        className="grid h-[68px] w-[68px] shrink-0 place-items-center border rounded-xl p-2 hover:border-primary/60 hover:bg-primary/5 transition [&_svg]:h-auto [&_svg]:max-h-full [&_svg]:max-w-full"
-                      >
-                        <FramePrev id={f.id} />
-                      </button>
-                    ))}
-                    {(voce.id === "tabelle" || voce.id === "grafici" || voce.id === "numeri") && (
-                      <button
-                        aria-label={t(voce.etichetta)}
-                        onClick={() => setView(voce.vediTutto as VistaElementi)}
-                        className="grid h-[68px] w-[68px] shrink-0 place-items-center border rounded-xl hover:border-primary/60 hover:bg-primary/5 transition"
-                      >
-                        {voce.id === "tabelle" && <Table className="size-7" />}
-                        {voce.id === "grafici" && <BarChart3 className="size-7" />}
-                        {voce.id === "numeri" && <Hash className="size-7" />}
-                      </button>
+                  >
+                    <tessera.icona className="size-8" />
+                    {tessera.contatore && (
+                      <span className="absolute right-1.5 top-1.5 rounded-full bg-card/90 px-1.5 py-0.5 text-[10px] font-semibold leading-none text-foreground shadow-sm">
+                        {tessera.contatore}
+                      </span>
                     )}
-                    {voce.id === "icone" && ICONS.slice(0, 8).map((Icon, i) => (
-                      <button
-                        key={i}
-                        title={ICON_LABELS[i]}
-                        aria-label={ICON_LABELS[i]}
-                        data-testid={`icon-${i}`}
-                        onClick={() => addIconAt(i)}
-                        className="grid h-[68px] w-[68px] shrink-0 place-items-center border rounded-xl p-2.5 hover:border-primary/60 hover:bg-primary/5 transition text-[#453F5C]"
-                      >
-                        <Icon className="h-full w-full" />
-                      </button>
-                    ))}
-                    {voce.id === "stelle" && SHAPE_CATALOG.filter((f) => f.categoria === "stelle-poligoni").slice(0, 8).map((s) => (
-                      <button
-                        key={s.id}
-                        onClick={() => addShape(s.id)}
-                        aria-label={s.id}
-                        data-testid={testidDi(s.id)}
-                        className="grid h-[68px] w-[68px] shrink-0 place-items-center border rounded-xl p-2.5 hover:border-primary/60 hover:bg-primary/5 transition text-[#453F5C]"
-                      >
-                        <span className="grid h-full w-full place-items-center">
-                          <CatalogShapePreview id={s.id} />
-                        </span>
-                      </button>
-                    ))}
-                    {voce.id === "frecce" && arrowMatches.slice(0, 8).map((def) => (
-                      <button
-                        key={def.id}
-                        type="button"
-                        aria-label={def.id}
-                        data-arrow-id={def.id}
-                        onClick={() => addArrowEl(def.id)}
-                        className="grid h-[68px] w-[96px] shrink-0 place-items-center border rounded-xl p-2.5 text-[#1A1533] hover:border-primary/60 hover:bg-primary/5 transition items-center"
-                      >
-                        <ArrowPrev def={def} />
-                      </button>
-                    ))}
-                    {voce.id === "nuvole" && (
-                      <button
-                        aria-label={t(voce.etichetta)}
-                        onClick={() => setQ(voce.ricerca ?? "nuvola")}
-                        className="grid h-[68px] w-[68px] shrink-0 place-items-center border rounded-xl p-3 hover:border-primary/60 hover:bg-primary/5 transition text-[#453F5C]"
-                      >
-                        <FaCloud className="h-full w-full" />
-                      </button>
-                    )}
-                    {voce.id === "bottoni" && buttonMatches.slice(0, 6).map((def) => (
-                      <button
-                        key={def.id}
-                        type="button"
-                        aria-label={def.id}
-                        onClick={() => addButton(def.id)}
-                        className="grid h-[68px] w-[104px] shrink-0 place-items-center border rounded-xl p-2 bg-card hover:border-primary/40 hover:bg-muted transition"
-                      >
-                        <ButtonPrev def={def} />
-                      </button>
-                    ))}
-                    {voce.id === "decori" && decorMatches.slice(0, 8).map((def) => (
-                      <button
-                        key={def.id}
-                        type="button"
-                        aria-label={def.id}
-                        onClick={() => addDecor(def.id)}
-                        className="grid h-[68px] w-[68px] shrink-0 place-items-center border rounded-xl p-2 bg-card hover:border-primary/40 hover:bg-muted transition"
-                      >
-                        <DecorPrev def={def} />
-                      </button>
-                    ))}
-                    {voce.id === "adesivi" && STICKERS.slice(0, 8).map((s) => (
-                      <button
-                        key={s.file}
-                        type="button"
-                        aria-label={s.label}
-                        title={s.label}
-                        onClick={() => addSticker(s.file)}
-                        className="grid h-[68px] w-[68px] shrink-0 place-items-center border rounded-xl p-1.5 bg-card hover:border-primary/40 hover:bg-muted transition"
-                      >
-                    <ImgSticker file={s.file} alt={s.label} />
-                      </button>
-                    ))}
-                    {voce.id === "collage" && (
-                      <button
-                        aria-label={t(voce.etichetta)}
-                        onClick={() => {
-                          (window as unknown as { __corniciVista?: string }).__corniciVista = "collage";
-                          onChangeActiveTool("frames");
-                        }}
-                        className="grid h-[68px] w-[68px] shrink-0 place-items-center border rounded-xl hover:border-primary/60 hover:bg-primary/5 transition text-cyan-700 bg-cyan-100"
-                      >
-                        <LayoutGrid className="size-7" />
-                      </button>
-                    )}
-                    {voce.id === "qr" && (
-                      <button
-                        aria-label={t(voce.etichetta)}
-                        onClick={() => onChangeActiveTool("qr")}
-                        className="grid h-[68px] w-[68px] shrink-0 place-items-center border rounded-xl hover:border-primary/60 hover:bg-primary/5 transition text-foreground bg-muted"
-                      >
-                        <QrCode className="size-7" />
-                      </button>
-                    )}
-                  </div>
-                </div>
+                  </span>
+                  <span className="text-[13px] font-medium text-foreground leading-tight">
+                    {t(tessera.etichetta)}
+                  </span>
+                </button>
               ))}
             </div>
           </div>

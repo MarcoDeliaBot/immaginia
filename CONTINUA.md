@@ -33,6 +33,31 @@
 > estratta per verificare che non compaia una chiave grezza al posto del testo.
 
 
+## 14 settembre 2026 — La home di Elementi torna GRIGLIA di tessere, su foto di Canva portata da Marco
+
+Marco porta lo screenshot di Canva e la parola chiara: «Elementi lo voglio
+così, con le icone che racchiudono i vari sotto gruppi. Non deve essere un
+elenco ma le macro categorie». E ha ragione due volte: l'archeologia conferma
+che la griglia di 12 card c'ERA (fusa a luglio-agosto) e la LETTERA 202 del
+7/9 l'aveva sostituita con le righe — la misura della 202 era l'ordine, non la
+forma. **La forma torna**: `TILES_ELEMENTI` in `shape-sidebar.tsx` — dodici
+tessere colorate su 3 colonne (arrotondate, icona, contatore, nome sotto,
+come Canva), nell'ordine del 7/9: Forme, Cornici (44), Tabelle, Icone (12k+),
+Linee e frecce, Bottoni, Decori, Adesivi (101), Grafici (9), Numeri, Collage
+fotografico, QR. **I sottogruppi stanno dentro la tessera che li
+rappresenta**: stelle e poligoni nei gruppi di Forme (voce 188), frecce in
+«Linee e frecce» (una tessera sola, decisione di Marco del 19/7), nuvole in
+Icone (ricerca «nuvola»). I gesti e i testid `cat-card-*` storici tornano;
+`vediTuttoDi`, l'effetto di scorrimento e le strisciate escono. La smoke
+299 è riscritta per la griglia: 25 PASS (ordine dal sorgente, 3 colonne,
+tessere quadrate, zero scorrimento orizzontale a 1440/390 nei due temi,
+Forme apre la vista col gruppo stelle dentro, Cornici apre la corsia,
+indietro riporta). ⚠️ Nota di banco: la porta 3200 era occupata da un
+`next start` di un'altra sessione (clone C:\immaginia) — la smoke batteva
+un server vecchio; sulla 3300 col build `NEXT_PUBLIC_E2E=true` tutto vero.
+Cancelli: typecheck 0, lint 0, chiavi-morte e orfani verdi, coerenza
+1047/1047; libreria-creativa e ordine-elementi adattati al sorgente nuovo.
+
 ## 14 settembre 2026 — Seconda ondata del giro: la pillola del tema sulla home e le quattro verifiche, i registri messi a punto
 
 Fuse **379, 380, 381, 384, 386**. La **379** (la 376 sbloccata) porta la

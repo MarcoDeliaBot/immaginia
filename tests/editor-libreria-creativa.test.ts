@@ -13,8 +13,8 @@ const dato = readFileSync(
 
 describe("libreria creativa: il valore esistente non resta nascosto", () => {
   it("offre il collage dalla home Elementi e apre il pannello completo", () => {
-    // Voce 299 (incarico 202): la home è a righe — la voce «collage» sta nel
-    // DATO (ordine-elementi.ts) e il gesto sta nella riga del pannello.
+    // La griglia delle macro categorie (Marco, 14/9): la voce «collage» sta
+    // nel DATO (ordine-elementi.ts) e il gesto sta nella TESSERA del pannello.
     const inizio = dato.indexOf('id: "collage"');
     const fine = dato.indexOf('id: "qr"', inizio);
     assert.ok(inizio > 0);
@@ -25,9 +25,9 @@ describe("libreria creativa: il valore esistente non resta nascosto", () => {
     assert.ok(voce.includes("collage.title"));
     assert.ok(voce.includes('vediTutto: "frames"'));
 
-    // la riga del pannello apre lo strumento vero, con la vista giusta
-    assert.ok(sorgente.includes('voce.id === "collage"'));
-    assert.ok(sorgente.includes('__corniciVista = "collage"'));
+    // la tessera del pannello apre lo strumento vero, con la vista giusta
+    assert.ok(sorgente.includes("cat-card-collage"));
+    assert.ok(sorgente.includes('__corniciVista ='));
     assert.ok(sorgente.includes("LayoutGrid"));
   });
 
@@ -36,7 +36,7 @@ describe("libreria creativa: il valore esistente non resta nascosto", () => {
     // striscia cornici dichiarano la dimensione col catalogo, senza duplicarlo.
     assert.ok(sorgente.includes('count: "12k+"'));
     assert.ok(sorgente.includes("count: String(STICKERS.length)"));
-    assert.ok(sorgente.includes("FRAME_CATALOG.slice(0, 6)"));
+    assert.ok(sorgente.includes("String(FRAME_CATALOG.length)"));
     assert.ok(sorgente.includes('count: "9"'));
 
     // Le tre librerie restano differite: la nuova presentazione non deve
