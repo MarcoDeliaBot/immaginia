@@ -34,6 +34,13 @@ const requestSchema = z.object({
 interface VettorialeRouteDependencies {
   authenticate?: ReturnType<typeof verifyAuth>;
   hasPro?: (userId: string, email?: string | null) => Promise<boolean>;
+  /** Il freno a raffica, iniettabile per le prove (idioma 387): il valore
+   *  predefinito È il binario condiviso di `ai.ts` — nessuna strada parallela. */
+  raffica?: (
+    c: Context,
+    nome: string,
+    quante: number,
+  ) => Promise<Response | null>;
   fetcher?: typeof fetch;
   conto?: typeof statoQuota;
   /** La lettura piano+usate+usateOggi, iniettabile: nelle prove il database non c'è. */
@@ -56,6 +63,7 @@ const userOf = (c: {
 export const createVettorialeRoute = (dependencies: VettorialeRouteDependencies = {}) => {
   const authenticate = dependencies.authenticate ?? verifyAuth();
   const hasPro = dependencies.hasPro ?? puoUsareIlPro;
+  const freno = dependencies.raffica ?? enforceAiRateLimit;
   const fetcher = dependencies.fetcher ?? fetch;
   const conto = dependencies.conto ?? statoQuota;
   const segna = dependencies.segna ?? (async (userId: string, operazione: OperazioneAi) => {
@@ -80,7 +88,7 @@ export const createVettorialeRoute = (dependencies: VettorialeRouteDependencies 
         return c.json({ error: "premium-required", requiredPlan: "pro" }, 403);
       }
 
-      const blocked = await enforceAiRateLimit(c, "vettoriale", 5);
+      const blocked = await freno(c, "vettoriale", 5);
       if (blocked) return blocked;
 
       const fuoriQuota = await bloccoQuota(c, "vettoriale", dependencies.letturaQuota
