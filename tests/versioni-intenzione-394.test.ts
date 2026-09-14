@@ -15,7 +15,7 @@ import { intenzioneDi } from "../src/lib/server/versioni-intenzione";
 // aperta anni dopo si presenta con l'intenzione che aveva. Le versioni
 // vecchie (NULL) ereditano quella attuale del progetto — dichiarato.
 //
-// Le prove: (a) la migrazione 0018 gira DUE VOLTE su un banco PGlite con la
+// Le prove: (a) la migrazione 0020 gira DUE VOLTE su un banco PGlite con la
 // tabella vecchia — idempotente, e le colonne ci restano; (b) l'apertura di
 // una versione VECCHIA eredita l'intenzione attuale, quella NUOVA resta
 // fedele alla sua; (c) la lettura nella rotta passa dall'eredità (sorgente).
@@ -25,16 +25,16 @@ const QUI = path.dirname(fileURLToPath(import.meta.url));
 const RADICE = path.resolve(QUI, "..");
 
 const SQL_0018 = readFileSync(
-  path.join(RADICE, "drizzle", "0018_versioni_intenzione.sql"),
+  path.join(RADICE, "drizzle", "0020_versioni_intenzione.sql"),
   "utf8",
 );
 
-describe("394: la migrazione 0018 è idempotente (su banco vero PGlite)", () => {
+describe("394: la migrazione 0020 è idempotente (su banco vero PGlite)", () => {
   test("due corse di fila su tabella vecchia: niente errori, colonne presenti", async () => {
     const db = new PGlite();
     await db.waitReady;
     try {
-      // la tabella COM'ERA prima della 0018 (senza intenzione)
+      // la tabella COM'ERA prima della 0020 (senza intenzione)
       await db.exec(`CREATE TABLE "project_version" (
         "id" text PRIMARY KEY, "projectId" text NOT NULL, "userId" text NOT NULL,
         "name" text NOT NULL, "json" text NOT NULL, "width" integer NOT NULL,
