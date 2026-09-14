@@ -33,6 +33,33 @@
 > estratta per verificare che non compaia una chiave grezza al posto del testo.
 
 
+## 14 settembre 2026 — Il giro 377-404 fuso: nove lettere, tre migrazioni in produzione, il rito del risigillo
+
+Fuse **387, 389, 390, 391, 392, 393, 394, 395, 396, 398, 377, 378** (tutte le
+ricevute del 14/9, verificate al ramo: basi come dichiarato, spot verdi prima
+dei cancelli). **Le tre migrazioni sono in produzione col rito 194**: 0018
+libri collaborativi, 0019 pubblicazione-provenienza, 0020 versioni-intenzione
+— rinumerate alla fusione (regola 6: tre rami portavano tutti «0018»),
+snapshot incatenati e cumulativi, conti misurati su PGlite **21 pendenti /
+194 istruzioni / 21 ricevute / 513 colonne**. Sul box il rito ha trovato due
+ostacoli nuovi e li ha risolti nel codice: `aggiorna-manifesto` non era mai
+girato per davvero (psql assente, `pathToFileURL` non importato) e — scoperta
+vera — **la firma del manifest è legata alle ricevute già scritte**: il
+comando ora fa il **RISIGILLO** transazionale (riga di adozione + 11 ricevute
+ri-legittimate alla nuova firma f207d68c, gli hash del SQL intatti). Secco →
+applica (codice 0, 4 istruzioni, 7 scritture, confermato) → controllo (zero
+pendenti). Conflitti di fusione: 389+390 sulle stesse due righe (unione, enum
+a quattro sorgenti), 36 dizionari 396×398 (unione), package.json (le due
+gemelle avevano attaccato le loro e2e alla riga di 374: la riga torna sua, le
+e2e sono nella catena smoke dove le ricevute le dichiarano). Cura 387↔398: la
+descrizione della proposta torna una chiave (`aiCanvas.sugDentroMolti` col
+conteggio). La CURE-3 della 392 è **dissolta** dal revert della 375 (le e2e
+che aspettavano la lista non esistono più); restano aperte CURE-1/2/4 e le
+tre BANCO (275, 261, 292 — serve il banco di sviluppo Neon). **Sbloccati**:
+la 388 (Sessione 2 del canvas AI, la 387 è su main) e la 397 (il cancello
+notturno, 377+378 sono su main). Cancelli: typecheck 0, lint 0, i18n 0
+difetti, orfani e gruppi verdi, coerenza **1047/1047**, suite al commit.
+
 ## 14 settembre 2026 — REVERT integrale della 375: il pannello Elementi torna COME ERA, su ordine di Marco
 
 Marco ha visto il pannello pubblicato e la sua parola è: «non è lontanamente
