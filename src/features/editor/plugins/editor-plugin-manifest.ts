@@ -1,3 +1,4 @@
+import type { PermessiPlugin } from "./plugin-permessi";
 import {
   Clapperboard,
   Crop,
@@ -35,6 +36,7 @@ export interface EditorRailPlugin {
 
 export interface EditorPluginDefinition {
   id: string;
+  permessi: PermessiPlugin;
   panel: boolean;
   requiresSelection?: boolean;
   canvasMode?: "draw";
@@ -62,9 +64,10 @@ export interface EditorPluginDefinition {
 // È la fonte unica per tipo ActiveTool, barra, preferenze, lifecycle leggero
 // e renderer dei pannelli. Nuovi strumenti entrano qui + nel mapping React.
 export const EDITOR_PLUGIN_MANIFEST = [
-  { id: "select", panel: false },
+  { id: "select", permessi: {"scopes": ["read:canvas"]}, panel: false },
   {
     id: "templates",
+    permessi: {"scopes": ["read:canvas", "ui:panel", "ui:rail"]},
     panel: true,
     rail: {
       key: "templates",
@@ -76,6 +79,7 @@ export const EDITOR_PLUGIN_MANIFEST = [
   },
   {
     id: "images",
+    permessi: {"scopes": ["read:canvas", "write:canvas", "network", "storage:local", "ui:panel", "ui:rail"]},
     panel: true,
     lento: "pannello",
     rail: {
@@ -88,6 +92,7 @@ export const EDITOR_PLUGIN_MANIFEST = [
   },
   {
     id: "background",
+    permessi: {"scopes": ["read:canvas", "write:canvas", "ui:panel", "ui:rail"]},
     panel: true,
     rail: {
       key: "background",
@@ -100,6 +105,7 @@ export const EDITOR_PLUGIN_MANIFEST = [
   },
   {
     id: "text",
+    permessi: {"scopes": ["read:canvas", "write:canvas", "ui:panel", "ui:rail"]},
     panel: true,
     rail: {
       key: "text",
@@ -115,6 +121,7 @@ export const EDITOR_PLUGIN_MANIFEST = [
   },
   {
     id: "shapes",
+    permessi: {"scopes": ["read:canvas", "write:canvas", "ui:panel", "ui:rail"]},
     panel: true,
     rail: {
       key: "shapes",
@@ -127,6 +134,7 @@ export const EDITOR_PLUGIN_MANIFEST = [
   },
   {
     id: "styles",
+    permessi: {"scopes": ["read:canvas", "write:canvas", "ui:panel", "ui:rail"]},
     panel: true,
     rail: {
       key: "styles",
@@ -138,6 +146,7 @@ export const EDITOR_PLUGIN_MANIFEST = [
   },
   {
     id: "frames",
+    permessi: {"scopes": ["read:canvas", "write:canvas", "ui:panel", "ui:rail"]},
     panel: true,
     rail: {
       key: "frames",
@@ -149,6 +158,7 @@ export const EDITOR_PLUGIN_MANIFEST = [
   },
   {
     id: "stickers",
+    permessi: {"scopes": ["read:canvas", "write:canvas", "storage:local", "ui:panel", "ui:rail"]},
     panel: true,
     rail: {
       key: "stickers",
@@ -160,6 +170,7 @@ export const EDITOR_PLUGIN_MANIFEST = [
   },
   {
     id: "draw",
+    permessi: {"scopes": ["read:canvas", "write:canvas", "ui:panel", "ui:rail"]},
     panel: true,
     canvasMode: "draw",
     rail: {
@@ -172,6 +183,7 @@ export const EDITOR_PLUGIN_MANIFEST = [
   },
   {
     id: "layers",
+    permessi: {"scopes": ["read:canvas", "write:canvas", "ui:panel", "ui:rail"]},
     panel: true,
     rail: {
       key: "layers",
@@ -183,6 +195,7 @@ export const EDITOR_PLUGIN_MANIFEST = [
   },
   {
     id: "qr",
+    permessi: {"scopes": ["write:canvas", "ui:panel", "ui:rail"]},
     panel: true,
     rail: {
       key: "qr",
@@ -194,6 +207,7 @@ export const EDITOR_PLUGIN_MANIFEST = [
   },
   {
     id: "ai",
+    permessi: {"scopes": ["read:canvas", "write:canvas", "network", "ui:panel", "ui:rail"]},
     panel: true,
     lento: "pannello",
     rail: {
@@ -207,6 +221,7 @@ export const EDITOR_PLUGIN_MANIFEST = [
   },
   {
     id: "diagram",
+    permessi: {"scopes": ["read:canvas", "write:canvas", "ui:panel", "ui:rail"]},
     panel: true,
     rail: {
       key: "diagram",
@@ -231,6 +246,7 @@ export const EDITOR_PLUGIN_MANIFEST = [
   // la vuole la spegne; chi non sa che esiste non la cerchera' mai.
   {
     id: "hero",
+    permessi: {"scopes": ["read:canvas", "write:canvas", "ui:panel", "ui:rail"]},
     panel: true,
     rail: {
       key: "hero",
@@ -246,6 +262,7 @@ export const EDITOR_PLUGIN_MANIFEST = [
   // (voce 152) acceso per default.
   {
     id: "resize",
+    permessi: {"scopes": ["read:canvas", "write:canvas", "read:project", "write:project", "ui:panel", "ui:rail"]},
     panel: true,
     rail: {
       key: "resize",
@@ -263,34 +280,34 @@ export const EDITOR_PLUGIN_MANIFEST = [
   // — il grafico selezionato — cioè dalla barra in alto, come per «Ritocco» e
   // «Carattere». `requiresSelection` lo richiude da sé quando la selezione
   // cade, che è ciò che deve succedere: il pannello parla di QUEL grafico.
-  { id: "chart", panel: true, requiresSelection: true },
+  { id: "chart", permessi: {"scopes": ["read:canvas", "write:canvas", "ui:panel"]}, panel: true, requiresSelection: true },
   // Le tabelle (voce 154): stesso ragionamento del grafico qui sopra. Ci si
   // arriva dalla barra in alto con la tabella selezionata, e `requiresSelection`
   // richiude il pannello quando la selezione cade — perché il pannello parla di
   // QUELLA tabella, e su nessuna non avrebbe niente da dire.
-  { id: "table", panel: true, requiresSelection: true },
-  { id: "fill", panel: true, requiresSelection: true },
-  { id: "stroke-color", panel: true, requiresSelection: true },
-  { id: "stroke-width", panel: true, requiresSelection: true },
-  { id: "font", panel: true, requiresSelection: true },
-  { id: "opacity", panel: true, requiresSelection: true },
+  { id: "table", permessi: {"scopes": ["read:canvas", "write:canvas", "ui:panel"]}, panel: true, requiresSelection: true },
+  { id: "fill", permessi: {"scopes": ["read:canvas", "write:canvas", "ui:panel"]}, panel: true, requiresSelection: true },
+  { id: "stroke-color", permessi: {"scopes": ["read:canvas", "write:canvas", "ui:panel"]}, panel: true, requiresSelection: true },
+  { id: "stroke-width", permessi: {"scopes": ["read:canvas", "write:canvas", "ui:panel"]}, panel: true, requiresSelection: true },
+  { id: "font", permessi: {"scopes": ["read:canvas", "write:canvas", "ui:panel"]}, panel: true, requiresSelection: true },
+  { id: "opacity", permessi: {"scopes": ["read:canvas", "write:canvas", "ui:panel"]}, panel: true, requiresSelection: true },
   // Effetti (voce 95): Marco li ha nominati — «filtri complessi» — fra le
   // operazioni che devono avere i tre stati. Lavorano su una foto che è già sul
   // foglio, quindi la famiglia è `"oggetto"` e non `"pannello"`. ⚠️ Il lavoro è
   // SINCRONO: il collegamento serve all'errore e alla fila unica del canvas, non
   // a far comparire la banda — il perché sta scritto in `filter-sidebar.tsx`.
-  { id: "filter", panel: true, requiresSelection: true, lento: "oggetto" },
-  { id: "remove-bg", panel: true, requiresSelection: true, lento: "oggetto" },
-  { id: "magic-layers", panel: true, lento: "oggetto" },
-  { id: "magic-eraser", panel: true, requiresSelection: true, lento: "oggetto" },
+  { id: "filter", permessi: {"scopes": ["read:canvas", "write:canvas", "network", "ui:panel"]}, panel: true, requiresSelection: true, lento: "oggetto" },
+  { id: "remove-bg", permessi: {"scopes": ["read:canvas", "write:canvas", "network", "ui:panel"]}, panel: true, requiresSelection: true, lento: "oggetto" },
+  { id: "magic-layers", permessi: {"scopes": ["read:canvas", "write:canvas", "network", "ui:panel"]}, panel: true, lento: "oggetto" },
+  { id: "magic-eraser", permessi: {"scopes": ["read:canvas", "write:canvas", "network", "ui:panel"]}, panel: true, requiresSelection: true, lento: "oggetto" },
   // Bacchetta magica (26/7): serve un'immagine selezionata, come la gomma.
-  { id: "magic-wand", panel: true, requiresSelection: true },
+  { id: "magic-wand", permessi: {"scopes": ["read:canvas", "write:canvas", "ui:panel"]}, panel: true, requiresSelection: true },
   // Timbro clone (26/7): come la bacchetta, lavora sui pixel di un'immagine,
   // quindi senza immagine selezionata non ha su cosa lavorare.
-  { id: "clone-stamp", panel: true, requiresSelection: true },
+  { id: "clone-stamp", permessi: {"scopes": ["read:canvas", "write:canvas", "ui:panel"]}, panel: true, requiresSelection: true },
   // Maschere sui livelli (26/7, B1): serve un livello selezionato — o una
   // forma e un livello insieme.
-  { id: "mask", panel: true, requiresSelection: true },
+  { id: "mask", permessi: {"scopes": ["read:canvas", "write:canvas", "ui:panel"]}, panel: true, requiresSelection: true },
   // Penna Bézier (27/7, A4): non dipende dalla selezione — si disegna sul
   // foglio vuoto — quindi ha la sua voce nella barra, come Forme o Testo. La
   // roadmap la chiamava «l'unica cosa per cui un utente deve uscire da
@@ -298,6 +315,7 @@ export const EDITOR_PLUGIN_MANIFEST = [
   // senso.
   {
     id: "pen",
+    permessi: {"scopes": ["write:canvas", "ui:panel", "ui:rail"]},
     panel: true,
     rail: {
       key: "pen",
@@ -312,6 +330,7 @@ export const EDITOR_PLUGIN_MANIFEST = [
   // selezione — fotografa quello che c'e' e lo stampa sul prodotto.
   {
     id: "mockup",
+    permessi: {"scopes": ["read:canvas", "write:canvas", "ui:panel", "ui:rail"]},
     panel: true,
     lento: "pannello",
     rail: {
@@ -331,6 +350,7 @@ export const EDITOR_PLUGIN_MANIFEST = [
   // selezionare un elemento SOLO per la parte che riguarda quell'elemento.
   {
     id: "animate",
+    permessi: {"scopes": ["read:canvas", "write:canvas", "ui:panel", "ui:rail"]},
     panel: true,
     lento: "oggetto",
     rail: {
@@ -346,6 +366,7 @@ export const EDITOR_PLUGIN_MANIFEST = [
   // pagina intera — quindi sta nella barra laterale come Modelli o Livelli.
   {
     id: "bulk",
+    permessi: {"scopes": ["read:canvas", "write:canvas", "read:project", "ui:panel", "ui:rail"]},
     panel: true,
     lento: "pannello",
     rail: {
@@ -365,6 +386,7 @@ export const EDITOR_PLUGIN_MANIFEST = [
   // (e2e/test-editor-plugin-contract.ts) conserva i conteggi per ricordarlo.
   {
     id: "apps",
+    permessi: {"scopes": ["read:canvas", "ui:panel", "ui:rail"]},
     panel: true,
     rail: {
       key: "apps",
@@ -380,6 +402,7 @@ export const EDITOR_PLUGIN_MANIFEST = [
   // di Marco 10/9 (P18): una voce sola si muove, le altre non cambiano posto.
     {
     id: "settings",
+    permessi: {"scopes": ["read:project", "write:project", "ui:panel", "ui:rail"]},
     panel: true,
     rail: {
       key: "settings",
@@ -471,6 +494,14 @@ export const editorPluginRequiresSelection = (id: EditorPluginId) =>
 
 export const validateEditorPluginManifest = (): string[] => {
   const errors: string[] = [];
+  // VOCE 9-A1 (401): un plugin senza permessi è RIFIUTATO. Questo è il
+  // cancello del modello dei permessi: non è una difesa runtime (l'isolamento
+  // è della tranche successiva), ma è il contratto che il runtime verificherà.
+  for (const definition of EDITOR_PLUGIN_MANIFEST) {
+    if (!definition.permessi || !definition.permessi.scopes?.length) {
+      errors.push(`plugin senza permessi dichiarati: ${definition.id}`);
+    }
+  }
   const definitions: readonly EditorPluginDefinition[] = EDITOR_PLUGIN_MANIFEST;
   const ids = EDITOR_PLUGIN_MANIFEST.map(({ id }) => id);
   const railKeys = EDITOR_RAIL_PLUGINS.map(({ rail }) => rail.key);
