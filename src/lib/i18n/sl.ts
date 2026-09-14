@@ -3302,6 +3302,6 @@ export const sl: Record<TranslationKey, string> = {
   "resize.dpiNota": "Spremenite DPI: piksle se prerazredejo, fizična velikost dokumenta ostane.",
   "drop.notEntered": "Slika se ni naložila: oblika ostane kot prazen okvir.",
   "navbar.menuLibro": "Skupna knjiga",
-  "libro.effimera": "Začasno: spremembe živijo v pomnilniku te seje in se ne shranijo (pravo shranjevanje pride kasneje).",
   "libro.annulla": "Razveljavi zadnjo spremembo",
+  "libro.persistente": "Shranjeno: spremembe živijo s knjigo in preživijo sejo.",
 };

@@ -3302,6 +3302,6 @@ export const it: Record<TranslationKey, string> = {
   "resize.dpiNota": "Cambi DPI: i pixel si riscalano, la misura fisica del documento resta quella.",
   "drop.notEntered": "La foto non si è caricata: la forma resta cornice vuota.",
   "navbar.menuLibro": "Il libro collaborativo",
-  "libro.effimera": "Provvisorio: le modifiche vivono in memoria per questa sessione e non restano salvate (il salvataggio vero arriva più avanti).",
   "libro.annulla": "Annulla l'ultima modifica",
+  "libro.persistente": "Salvato: le modifiche vivono col libro e sopravvivono alla sessione.",
 };

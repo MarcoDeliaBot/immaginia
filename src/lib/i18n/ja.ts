@@ -3309,6 +3309,6 @@ export const ja: Record<TranslationKey, string> = {
   "resize.dpiNota": "DPIを変更すると：ピクセルは再計算され、ドキュメントの物理サイズは変わりません。",
   "drop.notEntered": "画像が読み込めませんでした:図形は空のフレームのままです。",
   "navbar.menuLibro": "共同作業ブック",
-  "libro.effimera": "仮版：変更はこのセッションのメモリ上にあり保存されません（本格的な保存は後日）。",
   "libro.annulla": "最後の変更を元に戻す",
+  "libro.persistente": "保存済み：変更はブックとともに保存され、セッションを超えて残ります。",
 };

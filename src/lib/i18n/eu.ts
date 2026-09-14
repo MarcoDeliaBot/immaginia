@@ -3302,6 +3302,6 @@ export const eu: Record<TranslationKey, string> = {
   "resize.dpiNota": "Aldatu DPI: pixelak bereskalatzen dira, dokumentuaren tamaina fisikoa mantendu egiten da.",
   "drop.notEntered": "Ez da irudia kargatu: forma marko huts gisa geratzen da.",
   "navbar.menuLibro": "Liburu kolaboratiboa",
-  "libro.effimera": "Aldi baterako: aldaketak saio honen memorian bizi dira eta ez dira gordetzen (benetako iraunkortasuna geroago iritsiko da).",
   "libro.annulla": "Desegin azken aldaketa",
+  "libro.persistente": "Gordeta: aldaketak liburuarekin bizi dira eta saiotik bizirik irauten dute.",
 };

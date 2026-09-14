@@ -3302,6 +3302,6 @@ export const sv: Record<TranslationKey, string> = {
   "resize.dpiNota": "Ändra DPI: pixlar skalas om, dokumentets fysiska storlek förblir.",
   "drop.notEntered": "Bilden lästes inte in: formen förblir som en tom ram.",
   "navbar.menuLibro": "Den gemensamma boken",
-  "libro.effimera": "Tillfälligt: ändringar lever i minnet för den här sessionen och sparas inte (den riktiga lagringen kommer senare).",
   "libro.annulla": "Ångra den senaste ändringen",
+  "libro.persistente": "Sparat: ändringar lever med boken och överlever sessionen.",
 };

@@ -3302,6 +3302,6 @@ export const lv: Record<TranslationKey, string> = {
   "resize.dpiNota": "Mainot DPI: pikseļi tiek pārrēķināti, dokumenta fiziskais izmērs paliek.",
   "drop.notEntered": "Attēls netika ielādēts: forma paliek kā tukšs rāmis.",
   "navbar.menuLibro": "Kopīgā grāmata",
-  "libro.effimera": "Pagaidu: izmaiņas dzīvo šīs sesijas atmiņā un netiek saglabātas (īstā saglabāšana būs vēlāk).",
   "libro.annulla": "Atsaukt pēdējo izmaiņu",
+  "libro.persistente": "Saglabāts: izmaiņas dzīvo ar grāmatu un pārdzīvo sesiju.",
 };

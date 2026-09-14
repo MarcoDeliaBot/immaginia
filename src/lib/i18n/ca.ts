@@ -3302,6 +3302,6 @@ export const ca: Record<TranslationKey, string> = {
   "resize.dpiNota": "Canvia els DPI: els píxels es reescalen, la mida física del document es manté.",
   "drop.notEntered": "La imatge no s'ha carregat: la forma queda com un marc buit.",
   "navbar.menuLibro": "El llibre col·laboratiu",
-  "libro.effimera": "Provisional: els canvis viuen en memòria durant aquesta sessió i no es desen (la persistència real arribarà més endavant).",
   "libro.annulla": "Desfés l'últim canvi",
+  "libro.persistente": "Desat: els canvis viuen amb el llibre i sobreviuen a la sessió.",
 };

@@ -3302,6 +3302,6 @@ export const ga: Record<TranslationKey, string> = {
   "resize.dpiNota": "Athraigh an DPI: déantar na picteilíní a athscálú, fanann méid fisiciúil an doiciméid mar atá.",
   "drop.notEntered": "Níor lódáileadh an íomhá: fanann an cruth mar fhráma folamh.",
   "navbar.menuLibro": "An leabhar comhoibríoch",
-  "libro.effimera": "Shealadach: mairann na hathruithe i gcuimhne don seisiún seo agus ní sábháiltear iad (tiocfaidh an sábháil fhíor níos déanaí).",
   "libro.annulla": "Cealaigh an t-athrú is déanaí",
+  "libro.persistente": "Sábháilte: mairann na hathruithe leis an leabhar agus maireann siad thar an seisiún.",
 };

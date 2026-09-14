@@ -485,6 +485,6 @@ export const en = {
   "resize.dpiNota": "Change the DPI: pixels rescale, the physical size of your document stays.",
   "drop.notEntered": "The image didn't load: the shape stays as an empty frame.",
   "navbar.menuLibro": "The collaborative book",
-  "libro.effimera": "Temporary: changes live in memory for this session and are not saved (real persistence comes later).",
   "libro.annulla": "Undo the last change",
+  "libro.persistente": "Saved: changes live with the book and survive the session.",
 } as const;

@@ -3302,6 +3302,6 @@ export const da: Record<TranslationKey, string> = {
   "resize.dpiNota": "Skift DPI: pixels skaleres, dokumentets fysiske størrelse forbliver.",
   "drop.notEntered": "Billedet blev ikke indlæst: formen forbliver som en tom ramme.",
   "navbar.menuLibro": "Den fælles bog",
-  "libro.effimera": "Midlertidigt: ændringer lever i hukommelsen for denne session og gemmes ikke (den rigtige lagring kommer senere).",
   "libro.annulla": "Fortryd den sidste ændring",
+  "libro.persistente": "Gemt: ændringer lever med bogen og overlever sessionen.",
 };

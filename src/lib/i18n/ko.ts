@@ -3309,6 +3309,6 @@ export const ko: Record<TranslationKey, string> = {
   "resize.dpiNota": "DPI를 변경하면: 픽셀이 다시 조정되고 문서의 실제 크기는 그대로 유지됩니다.",
   "drop.notEntered": "이미지를 불러오지 못했습니다: 도형은 빈 프레임으로 남습니다.",
   "navbar.menuLibro": "공동 책",
-  "libro.effimera": "임시: 변경 사항은 이 세션의 메모리에만 있으며 저장되지 않습니다(실제 저장은 나중에).",
   "libro.annulla": "마지막 변경 취소",
+  "libro.persistente": "저장됨: 변경 사항은 책과 함께 저장되어 세션이 끝나도 남습니다.",
 };

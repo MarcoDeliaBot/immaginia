@@ -3302,6 +3302,6 @@ export const fi: Record<TranslationKey, string> = {
   "resize.dpiNota": "Vaihda DPI:ta: pikselit skaalautuvat uudelleen, asiakirjan fyysinen koko pysyy.",
   "drop.notEntered": "Kuvaa ei ladattu: muovi jää tyhjäksi kehykseksi.",
   "navbar.menuLibro": "Yhteinen kirja",
-  "libro.effimera": "Väliaikainen: muutokset elävät tämän istunnon muistissa eivätkä tallennu (oikea tallennus tulee myöhemmin).",
   "libro.annulla": "Kumoa viimeisin muutos",
+  "libro.persistente": "Tallennettu: muutokset elävät kirjan kanssa ja selviävät istunnosta.",
 };

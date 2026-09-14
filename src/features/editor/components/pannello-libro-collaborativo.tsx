@@ -194,10 +194,10 @@ export function PannelloLibroCollaborativo({
       <p className="text-xs text-muted-foreground">
         {t("libro.operazioni")}: {fusa?.operazioni.length ?? 0} · {t("libro.sondaggio")}: 2,5s
       </p>
-      {/* 367/285: la nota EFFIMERA della tappa A, sempre visibile — chi scrive
-          deve sapere che lo stato vive in memoria, non nel database. */}
-      <p className="text-xs italic text-muted-foreground" data-testid="libro-effimera">
-        {t("libro.effimera")}
+      {/* 391: la tappa B persiste — la nota cambia segno: le modifiche
+          sopravvivono al riavvio, lo stato sta in una riga del database. */}
+      <p className="text-xs italic text-muted-foreground" data-testid="libro-nota">
+        {t("libro.persistente")}
       </p>
       {annullabile ? (
         <button

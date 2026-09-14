@@ -102,12 +102,13 @@ const sessione = async (utente) => {
 const anna = await sessione({ id: "anna", nome: "Anna", email: "anna@prova.it" });
 const bruno = await sessione({ id: "bruno", nome: "Bruno", email: "bruno@prova.it" });
 
-// ── la nota effimera è visibile su entrambi ──
+// ── la nota è visibile su entrambi: 391 ha girato il segno — non più
+// «provvisorio», ma «salvato»: le modifiche sopravvivono alla sessione ──
 const nota = async (pg) =>
-  pg.locator('[data-testid="libro-effimera"]').isVisible() &&
-  (await pg.locator('[data-testid="libro-effimera"]').innerText()).length > 20;
-check(await nota(anna.pg), "la nota effimera della tappa A è visibile sul pannello di Anna");
-check(await nota(bruno.pg), "la nota effimera della tappa A è visibile sul pannello di Bruno");
+  pg.locator('[data-testid="libro-nota"]').isVisible() &&
+  (await pg.locator('[data-testid="libro-nota"]').innerText()).length > 20;
+check(await nota(anna.pg), "la nota di persistenza è visibile sul pannello di Anna");
+check(await nota(bruno.pg), "la nota di persistenza è visibile sul pannello di Bruno");
 
 // chi arriva in ritardo vede il libro seminato, non a metà
 const titoloRitardo = await bruno.pg.locator('[data-testid="libro-titolo"]').inputValue();

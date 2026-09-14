@@ -3299,6 +3299,6 @@ export const sq: Record<TranslationKey, string> = {
   "resize.dpiNota": "Ndryshoni DPI: pikselat ri shkallëzohen, madhësia fizike e dokumentit mbetet.",
   "drop.notEntered": "Imazhi nuk u ngarkua: forma mbetet si kornizë e zbrazët.",
   "navbar.menuLibro": "Libri bashkëpunues",
-  "libro.effimera": "Përkohësisht: ndryshimet jetojnë në kujtesën e këtij seanci dhe nuk ruhen (ruajtja e vërtetë vjen më vonë).",
   "libro.annulla": "Zhbëj ndryshimin e fundit",
+  "libro.persistente": "I ruajtur: ndryshimet jetojnë me librin dhe i mbijetojnë sesionit.",
 };

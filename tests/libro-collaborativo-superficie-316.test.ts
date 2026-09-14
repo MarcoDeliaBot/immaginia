@@ -19,6 +19,8 @@ import test from "node:test";
 // filo, non accendere un server).
 // ─────────────────────────────────────────────────────────────────────────────
 
+import type { DipendenzeLibro } from "../src/app/api/[[...route]]/libro-collaborativo";
+
 const LEGGI = (rel: string) =>
   readFileSync(new URL(`../${rel}`, import.meta.url), "utf8");
 
@@ -63,27 +65,34 @@ test("DETERMINISMO: fondi(A,B) e fondi(B,A) danno lo stesso libro al byte", asyn
 });
 
 test("due sessioni simulate convergono allo stesso stato dopo operazioni concorrenti", async () => {
-  const { riceviOperazioni, leggiLibro, libriInMemoria } = await import(
+  // 391: la mappa di processo è una RIGA finta — stesse asserzioni, nuovo
+  // deposito (la convergenza non dipende più dalla memoria del processo)
+  const { riceviOperazioni, leggiLibro } = await import(
     "../src/app/api/[[...route]]/libro-collaborativo"
   );
-  libriInMemoria.clear();
+  const riga = new Map<string, unknown>();
+  const dipendenze: DipendenzeLibro = {
+    lettura: async (id) => (riga.get(id) as never) ?? null,
+    scrittura: async (id, libro) => void riga.set(id, libro),
+  };
   const ruoli = { anna: "autore", bruno: "autore" } as const;
 
   // sessione A scrive il titolo; SESSIONE B, senza aver visto A, scrive il
   // testo E un titolo concorrente sullo stesso campo
-  riceviOperazioni("libro-demo", [op("a1", "anna", 1, "titolo", "Ricetta di Anna")], ruoli);
-  riceviOperazioni(
+  await riceviOperazioni("libro-demo", [op("a1", "anna", 1, "titolo", "Ricetta di Anna")], ruoli, dipendenze);
+  await riceviOperazioni(
     "libro-demo",
     [
       op("b1", "bruno", 1, "testo", "Bruno inizia dal sugo."),
       op("b2", "bruno", 1, "titolo", "Ricetta di Bruno"),
     ],
     ruoli,
+    dipendenze,
   );
 
   // le due sessioni rileggono: devono leggere ESATTAMENTE lo stesso libro
-  const vistaA = leggiLibro("libro-demo");
-  const vistaB = leggiLibro("libro-demo");
+  const vistaA = await leggiLibro("libro-demo", dipendenze);
+  const vistaB = await leggiLibro("libro-demo", dipendenze);
   assert.equal(JSON.stringify(vistaA), JSON.stringify(vistaB));
   const pagine = (vistaA as unknown as { pagine: Record<string, Record<string, { valore: unknown; autore: string }>> }).pagine.p1;
   assert.equal(pagine.titolo.valore, "Ricetta di Anna", "clock a parità, vince l'autore primo in ordine stabile (a<b)");
@@ -96,15 +105,20 @@ test("due sessioni simulate convergono allo stesso stato dopo operazioni concorr
 });
 
 test("l'operazione di un lettore è respinta ALLA FONTE: non entra nella storia", async () => {
-  const { riceviOperazioni, leggiLibro, libriInMemoria } = await import(
+  const { riceviOperazioni, leggiLibro } = await import(
     "../src/app/api/[[...route]]/libro-collaborativo"
   );
-  libriInMemoria.clear();
-  const esito = riceviOperazioni(
+  const riga = new Map<string, unknown>();
+  const dipendenze: DipendenzeLibro = {
+    lettura: async (id) => (riga.get(id) as never) ?? null,
+    scrittura: async (id, libro) => void riga.set(id, libro),
+  };
+  const esito = await riceviOperazioni(
     "libro-demo",
     [op("l1", "carlo", 1, "titolo", "Lo cambio io")],
     { carlo: "lettore" },
+    dipendenze,
   );
   assert.equal(esito.operazioni.length, 0, "l'operazione del lettore non entra nella storia");
-  assert.equal(leggiLibro("libro-demo").operazioni.length, 0);
+  assert.equal((await leggiLibro("libro-demo", dipendenze)).operazioni.length, 0);
 });
