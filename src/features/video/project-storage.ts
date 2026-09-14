@@ -27,12 +27,15 @@
 // documento nel database, che è un lavoro a sé.
 // ─────────────────────────────────────────────────────────────────────────────
 
-import { daMusicaLegacy } from "../durata/audio";
+import { daMusicaLegacy, type TracciaAudio } from "../durata/audio";
 import type { VideoProject } from "./types";
 
 const DB_NAME = "immaginia-video";
-const DB_VERSION = 1;
+// 396: v2 aggiunge lo store del cestino audio (le tracce cestinate
+// sopravvivono alla sessione, con scadenza).
+const DB_VERSION = 2;
 const STORE_ASSETS = "assets";
+const STORE_CESTINO = "cestino_audio";
 const DOC_KEY = "immaginia.video.project";
 
 const openDb = (): Promise<IDBDatabase> =>
@@ -47,19 +50,23 @@ const openDb = (): Promise<IDBDatabase> =>
       if (!db.objectStoreNames.contains(STORE_ASSETS)) {
         db.createObjectStore(STORE_ASSETS);
       }
+      if (!db.objectStoreNames.contains(STORE_CESTINO)) {
+        db.createObjectStore(STORE_CESTINO);
+      }
     };
     req.onsuccess = () => resolve(req.result);
     req.onerror = () => reject(req.error ?? new Error("IndexedDB non apribile"));
   });
 
 const tx = async <T>(
+  store: string,
   mode: IDBTransactionMode,
   fn: (store: IDBObjectStore) => IDBRequest<T>,
 ): Promise<T> => {
   const db = await openDb();
   return new Promise<T>((resolve, reject) => {
-    const t = db.transaction(STORE_ASSETS, mode);
-    const req = fn(t.objectStore(STORE_ASSETS));
+    const t = db.transaction(store, mode);
+    const req = fn(t.objectStore(store));
     req.onsuccess = () => resolve(req.result);
     req.onerror = () => reject(req.error ?? new Error("operazione fallita"));
     t.oncomplete = () => db.close();
@@ -68,12 +75,12 @@ const tx = async <T>(
 
 /** Mette un file nel deposito e torna la chiave con cui ritrovarlo. */
 export const putAsset = async (assetId: string, file: Blob): Promise<void> => {
-  await tx("readwrite", (s) => s.put(file, assetId));
+  await tx(STORE_ASSETS, "readwrite", (s) => s.put(file, assetId));
 };
 
 export const getAsset = async (assetId: string): Promise<Blob | null> => {
   try {
-    const b = await tx<Blob | undefined>("readonly", (s) => s.get(assetId));
+    const b = await tx<Blob | undefined>(STORE_ASSETS, "readonly", (s) => s.get(assetId));
     return b ?? null;
   } catch {
     return null;
@@ -82,9 +89,47 @@ export const getAsset = async (assetId: string): Promise<Blob | null> => {
 
 export const deleteAsset = async (assetId: string): Promise<void> => {
   try {
-    await tx("readwrite", (s) => s.delete(assetId));
+    await tx(STORE_ASSETS, "readwrite", (s) => s.delete(assetId));
   } catch {
     /* un asset che non si cancella non deve impedire di lavorare */
+  }
+};
+
+// ── VOCE 165-t4 (396): IL CESTINO AUDIO PERSISTE ── una riga per traccia
+// cestinata (chiave = traccia.id), con la data del cestinamento per la
+// scadenza. I BYTE restano nello store asset: la riga del cestino è il
+// richiamo, non la copia.
+export interface RigaCestinoAudio {
+  traccia: TracciaAudio;
+  durataSorgente: number;
+  cestinatoAt: number;
+}
+
+export const salvaCestinoAudio = async (
+  traccia: TracciaAudio,
+  durataSorgente: number,
+): Promise<void> => {
+  await tx(STORE_CESTINO, "readwrite", (s) =>
+    s.put({ traccia, durataSorgente, cestinatoAt: Date.now() } satisfies RigaCestinoAudio, traccia.id),
+  );
+};
+
+export const leggiCestinoAudio = async (): Promise<RigaCestinoAudio[]> => {
+  try {
+    const righe = await tx<RigaCestinoAudio[]>(STORE_CESTINO, "readonly", (s) => s.getAll() as IDBRequest<RigaCestinoAudio[]>);
+    return righe ?? [];
+  } catch {
+    // il cestino che non si legge non deve impedire di lavorare: si torna
+    // vuoto (la sessione nasce senza cestino, come prima della 396)
+    return [];
+  }
+};
+
+export const cancellaCestinoAudio = async (id: string): Promise<void> => {
+  try {
+    await tx(STORE_CESTINO, "readwrite", (s) => s.delete(id));
+  } catch {
+    /* una riga che non si cancella riproverà alla prossima apertura */
   }
 };
 
@@ -102,7 +147,7 @@ export const pruneAssets = async (project: VideoProject): Promise<void> => {
     // sono orfani, e cancellarli vorrebbe dire riaprire un progetto muto
     for (const traccia of project.audioTracks ?? []) usati.add(traccia.assetId);
     if (project.music) usati.add(project.music.assetId);
-    const chiavi = await tx<IDBValidKey[]>("readonly", (s) => s.getAllKeys());
+    const chiavi = await tx<IDBValidKey[]>(STORE_ASSETS, "readonly", (s) => s.getAllKeys());
     for (const k of chiavi) {
       if (typeof k === "string" && !usati.has(k)) await deleteAsset(k);
     }
