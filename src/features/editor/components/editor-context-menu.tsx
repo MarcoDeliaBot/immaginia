@@ -38,7 +38,7 @@ import {
 import type { LucideIcon } from "lucide-react";
 import { Frame as FrameIcon } from "lucide-react";
 import { isPictureFrame } from "@/features/editor/utils/editor-frames";
-import { promuovibile } from "@/features/editor/utils/forma-in-cornice";
+import { eGruppoSvgPromuovibile, promuovibile } from "@/features/editor/utils/forma-in-cornice";
 import type { fabric } from "fabric";
 
 import { Editor } from "@/features/editor/types";
@@ -145,8 +145,33 @@ export const EditorContextMenu = ({
       ?.type ?? "",
   );
   const giaCornice = isPictureFrame(editor?.canvas.getActiveObject());
+  // TRANCHE 3 (lettera 384): anche un SVG caricato (gruppo di tracciati
+  // figli, senza archi) è promuovibile — le forme non-tracciato dichiarano
+  // l'SVG fuori portata e la riga non compare.
+  const figliGruppo =
+    tipoTarget === "group"
+      ? ((editor?.canvas.getActiveObject() as unknown as
+          | { getObjects?: () => { type?: string; path?: unknown }[] }
+          | undefined
+        )?.getObjects?.() ?? [])
+      : [];
   const promuovibileLa =
-    hasTarget && !targetIsImage && promuovibile(tipoTarget) && !giaCornice;
+    hasTarget &&
+    !targetIsImage &&
+    !giaCornice &&
+    (promuovibile(tipoTarget) || eGruppoSvgPromuovibile(figliGruppo));
+  if (typeof window !== "undefined" && (window as unknown as { __diag384?: boolean }).__diag384) {
+    const diag = { tipoTarget, hasTarget, targetIsImage, giaCornice: Boolean(giaCornice), figli: figliGruppo.map((f) => ({ t: f.type, pa: Array.isArray(f.path), n: Array.isArray(f.path) ? f.path.length : -1 })), promuovibileLa };
+    setTimeout(() => {
+      let posto = document.querySelector("[data-testid=diag-384]");
+      if (!posto) {
+        posto = document.createElement("div");
+        posto.setAttribute("data-testid", "diag-384");
+        document.body.appendChild(posto);
+      }
+      posto.textContent = JSON.stringify(diag);
+    }, 0);
+  }
 
   /**
    * L'unica porta verso il riempimento: tutte e tre le sorgenti passano di qui,
