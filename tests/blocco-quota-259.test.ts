@@ -70,13 +70,29 @@ interface Rotta {
     request: (req: Request) => Response | Promise<Response>;
   };
   corpo: () => Record<string, unknown>;
+  /** 401: chi non parla fal porta la sua finta del fornitore — l'outpaint
+   * prende `chiamata` (Replicate) e conta i colpi sullo stesso contatore
+   * del fetcher delle altre. */
+  extra?: (colpi: { valore: number }) => Record<string, unknown>;
 }
 
 const ROTTE: Rotta[] = [
   { nome: "ingrandisci", fornitore: true, crea: createIngrandisciRoute, corpo: () => ({ image: IMMAGINE, scale: 2 }) },
   { nome: "segmenta", fornitore: true, crea: createSegmentaRoute, corpo: () => ({ image: IMMAGINE }) },
   { nome: "ricostruisci", fornitore: true, crea: createRicostruisciRoute, corpo: () => ({ image: IMMAGINE, mask: IMMAGINE }) },
-  { nome: "outpaint", fornitore: true, crea: createOutpaintRoute, corpo: () => ({ image: IMMAGINE, direzione: "sinistra", pixel: 256 }) },
+  {
+    nome: "outpaint",
+    fornitore: true,
+    crea: createOutpaintRoute,
+    corpo: () => ({ image: IMMAGINE, direzione: "sinistra", pixel: 256 }),
+    // 401: il fornitore è Replicate e passa da `chiamata`, non dal fetcher fal.
+    extra: (colpi) => ({
+      chiamata: async () => {
+        colpi.valore++;
+        return { url: "https://replicate.delivery/out.png", width: 1, height: 1 };
+      },
+    }),
+  },
   { nome: "schizzo", fornitore: false, crea: createSchizzoRoute, corpo: () => ({ schizzo: IMMAGINE }) },
   { nome: "vettoriale", fornitore: true, crea: createVettorialeRoute, corpo: () => ({ prompt: "un albero stilizzato" }) },
   { nome: "livelli", fornitore: true, crea: createLivelliRoute, corpo: () => ({ image: IMMAGINE, mask: IMMAGINE }) },
@@ -92,18 +108,20 @@ describe("il muro è uguale per tutte le rotte AI (lettera 259)", () => {
   });
 
   for (const rotta of ROTTE) {
-    const app = (lettura: Lettura, fetcher: typeof fetch) => rotta.crea({
+    // 401: il contatore è uno — le rotte fal lo muovono col fetcher, l'outpaint
+    // con la sua `chiamata`. Nessuna prova tocca la rete vera.
+    const app = (lettura: Lettura, colpi: { valore: number }) => rotta.crea({
       authenticate: autenticato,
       hasPro: async () => true,
-      fetcher,
+      fetcher: async () => { colpi.valore++; return new Response("{}", { status: 200 }); },
       consumeLimit: noRateLimit,
       letturaQuota: async () => lettura,
+      ...rotta.extra?.(colpi),
     });
 
-    test(`${rotta.nome}: Free 5/oggi e 5/mese → 429 finestra:"giorno", fal non toccato`, async () => {
-      let chiamate = 0;
-      const fetcher: typeof fetch = async () => { chiamate++; return new Response("{}", { status: 200 }); };
-      const response = await app(LETTURE.giorno, fetcher).request(new Request("http://quota.test/", {
+    test(`${rotta.nome}: Free 5/oggi e 5/mese → 429 finestra:"giorno", fornitore non toccato`, async () => {
+      const colpi = { valore: 0 };
+      const response = await app(LETTURE.giorno, colpi).request(new Request("http://quota.test/", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(rotta.corpo()),
@@ -116,12 +134,11 @@ describe("il muro è uguale per tutte le rotte AI (lettera 259)", () => {
       assert.equal(corpo.quota, 5);
       assert.equal(corpo.piano, "gratis");
       assert.ok(typeof corpo.sbloccaAlle === "string" && !Number.isNaN(Date.parse(String(corpo.sbloccaAlle))), "sbloccaAlle ISO valido");
-      assert.equal(chiamate, 0, "il generatore non deve essere toccato da un muro nostro");
+      assert.equal(colpi.valore, 0, "il generatore non deve essere toccato da un muro nostro");
     });
 
     test(`${rotta.nome}: Free 40/40 → 429 finestra:"mese"`, async () => {
-      const fetcher: typeof fetch = async () => new Response("{}", { status: 200 });
-      const response = await app(LETTURE.mese, fetcher).request(new Request("http://quota.test/", {
+      const response = await app(LETTURE.mese, { valore: 0 }).request(new Request("http://quota.test/", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(rotta.corpo()),
@@ -136,15 +153,14 @@ describe("il muro è uguale per tutte le rotte AI (lettera 259)", () => {
     });
 
     test(`${rotta.nome}: Ultra 999/999 → passa, la chiamata al generatore parte`, async () => {
-      let chiamate = 0;
-      const fetcher: typeof fetch = async () => { chiamate++; return new Response("{}", { status: 200 }); };
-      const response = await app(LETTURE.ultra, fetcher).request(new Request("http://quota.test/", {
+      const colpi = { valore: 0 };
+      const response = await app(LETTURE.ultra, colpi).request(new Request("http://quota.test/", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(rotta.corpo()),
       }));
       assert.notEqual(response.status, 429, "Ultra non ha tetto del giorno e 999 < 1200 al mese");
-      if (rotta.fornitore) assert.equal(chiamate, 1, "il muro non doveva fermare la chiamata");
+      if (rotta.fornitore) assert.equal(colpi.valore, 1, "il muro non doveva fermare la chiamata");
     });
   }
 });

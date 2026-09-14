@@ -11,7 +11,7 @@ import { tettoGlobaleRaggiunto, type DipendenzeTetto } from "@/lib/server/tetto-
 import { consumeRateLimit, getClientIp, type RateLimitDecision } from "@/lib/rate-limit";
 import { puoUsareIlPro } from "@/lib/server/abbonamento";
 import { registraGenerazione } from "@/lib/server/registro-generazioni";
-import { FalApiError, outpaintConFal } from "@/lib/server/fal-client";
+import { outpaintConReplicate, type ReplicateOutpaintResult } from "@/lib/server/replicate-outpaint";
 import {
   preparaOutpaint,
   type OutpaintDirection,
@@ -22,9 +22,14 @@ import {
 // QUOTA DEL MESE COLLEGATA DAL 119; I NUMERI SONO NEL PANNELLO ADMIN
 // (limiti-piani). Stessa sequenza di `ai.ts` per le operazioni care:
 // interruttore → (piano Pro) → limite a raffica → quota del mese → chiamata
-// → consumo segnato SOLO se la chiamata è andata bene. L'outpaint costano
-// crediti veri di fal.ai a ogni chiamata: senza quota, un free poteva chiamare
-// FLUX Fill cinque volte al minuto, tutto il giorno, col conto di Marco.
+// → consumo segnato SOLO se la chiamata è andata bene.
+// ── VOCE 254 (401): IL FORNITORE È REPLICATE (decisione del 30/8) ──
+// FLUX.1 Fill [dev] su Replicate — 0,04 $ a immagine (docs/OUTPAINTING-SCELTA.md).
+// Il 3/9 il merge a5f226d0 mise in produzione fal-ai/flux-pro/v1/fill a 0,05 $
+// senza dichiararlo come cambio fornitore. Questa lettera riporta la produzione
+// alla decisione del 30/8. Le altre rotte che usano fal (segmenta, SAM 2 col
+// punto, ingrandisci, vettoriale) RESTANO SU FAL: questa lettera sposta una
+// funzione, non il fornitore di tutta la casa.
 // ─────────────────────────────────────────────────────────────────────────────
 
 const BODY_LIMIT = 16 * 1024 * 1024;
@@ -40,11 +45,18 @@ type PrepareOutpaint = (
   pixels: number,
 ) => Promise<PreparedOutpaint>;
 
+type ChiamataOutpaint = (input: {
+  image_url: string;
+  mask_url: string;
+  prompt: string;
+}) => Promise<{ url: string; width?: number; height?: number }>;
+
 interface OutpaintRouteDependencies {
   authenticate?: MiddlewareHandler;
+  /** Il chiamata al fornitore: Replicate in produzione, finto nelle prove. */
+  chiamata?: ChiamataOutpaint;
   hasPro?: (userId: string, email?: string | null) => Promise<boolean>;
   prepare?: PrepareOutpaint;
-  fetcher?: typeof fetch;
   consumeLimit?: (key: string, limit: number, windowMs: number) => RateLimitDecision;
   /** Il conto della quota, iniettabile per non toccare il database nelle prove. */
   statoQuota?: typeof statoQuota;
@@ -54,6 +66,8 @@ interface OutpaintRouteDependencies {
   segnaConsumo?: (userId: string, operazione: OperazioneAi) => Promise<void>;
   /** Le dipendenze del tetto globale, finte nelle prove. */
   tetto?: DipendenzeTetto;
+  /** Il registro delle generazioni, iniettabile per le prove. */
+  registra?: typeof registraGenerazione;
 }
 
 const userOf = (c: {
@@ -71,7 +85,15 @@ export const createOutpaintRoute = (dependencies: OutpaintRouteDependencies = {}
   const authenticate = dependencies.authenticate ?? verifyAuth();
   const hasPro = dependencies.hasPro ?? puoUsareIlPro;
   const prepare = dependencies.prepare ?? preparaOutpaint;
-  const fetcher = dependencies.fetcher ?? fetch;
+  const chiamata = dependencies.chiamata ?? (async (input) => {
+    const r = await outpaintConReplicate({
+      image: input.image_url,
+      mask: input.mask_url,
+      prompt: input.prompt,
+    });
+    return r;
+  });
+  const registra = dependencies.registra ?? registraGenerazione;
   const takeRate = dependencies.consumeLimit ?? consumeRateLimit;
   const conto = dependencies.statoQuota ?? statoQuota;
   const segna = dependencies.segnaConsumo ?? (async (userId: string, operazione: OperazioneAi) => {
@@ -102,7 +124,7 @@ export const createOutpaintRoute = (dependencies: OutpaintRouteDependencies = {}
         }
 
         const rate = takeRate(
-          `fal-outpaint:${user.id}:${getClientIp(c.req.raw.headers)}`,
+          `outpaint:${user.id}:${getClientIp(c.req.raw.headers)}`,
           5,
           60_000,
         );
@@ -125,29 +147,25 @@ export const createOutpaintRoute = (dependencies: OutpaintRouteDependencies = {}
         const input = c.req.valid("json");
         try {
           const prepared = await prepare(input.image, input.direzione, input.pixel);
-          const result = await outpaintConFal({
+          const image = await chiamata({
             image_url: prepared.imageDataUrl,
             mask_url: prepared.maskDataUrl,
             prompt: "Seamlessly extend the image into the masked area, preserving its subject, style, lighting, perspective, texture and colors. Do not add text or borders.",
-            num_images: 1,
-            output_format: "png",
-            safety_tolerance: "2",
-          }, { fetcher });
-          const image = result.images?.[0];
+          });
           if (!image?.url) {
-            throw new FalApiError("fal.ai non ha restituito l'immagine espansa.");
+            throw new Error("il fornitore non ha restituito l'immagine espansa.");
           }
           // Il consumo si segna qui e solo qui: una chiamata fallita non
           // mangia la quota (stessa legge di remove-bg).
           await segna(user.id, "outpaint");
           // VOCE 117/331: la cronologia completa — il successo col modello vero
-          await registraGenerazione({
+          await registra({
             userId: user.id,
             operazione: "outpaint",
-            modello: "fal-ai/flux-pro/v1/fill",
+            modello: "black-forest-labs/flux-fill-dev",
             esito: "ok",
             opzioni: { direzione: input.direzione, pixel: input.pixel },
-            dettaglio: "chiamata fal.ai riuscita",
+            dettaglio: "outpaint su Replicate riuscito",
           });
           c.header("Cache-Control", "private, no-store, max-age=0");
           return c.json({
@@ -159,13 +177,13 @@ export const createOutpaintRoute = (dependencies: OutpaintRouteDependencies = {}
           const message = error instanceof Error
             ? error.message
             : "Non sono riuscito a espandere l'immagine.";
-          await registraGenerazione({
+          await registra({
             userId: user.id,
             operazione: "outpaint",
-            modello: "fal-ai/flux-pro/v1/fill",
+            modello: "black-forest-labs/flux-fill-dev",
             esito: "errore",
             opzioni: { direzione: input.direzione, pixel: input.pixel },
-            dettaglio: (error instanceof Error ? error.message : "fal.ai non ha risposto").slice(0, 500),
+            dettaglio: (error instanceof Error ? error.message : "il fornitore non ha risposto").slice(0, 500),
           });
           return c.json({ error: "outpaint-failed", message }, 502);
         }
