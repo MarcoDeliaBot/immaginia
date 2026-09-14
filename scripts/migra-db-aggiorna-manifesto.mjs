@@ -17,7 +17,7 @@
 // ─────────────────────────────────────────────────────────────────────────────
 import fs from 'node:fs';
 import path from 'node:path';
-import { fileURLToPath } from 'node:url';
+import { fileURLToPath, pathToFileURL } from 'node:url';
 
 const RADICE = path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
 const MANIFEST = path.join(RADICE, 'docs', 'migratore-194', 'baseline-2026-09-08.json');
