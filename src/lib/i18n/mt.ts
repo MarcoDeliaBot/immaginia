@@ -3304,4 +3304,13 @@ export const mt: Record<TranslationKey, string> = {
   "navbar.menuLibro": "Il-ktieb kollaborattiv",
   "libro.effimera": "Provviżorju: il-bidliet jgħixu fil-memorja għal din is-sessjoni u ma jinżammux (is-salvaggi ver jibda aktar tard).",
   "libro.annulla": "Neħħi l-aħħar bidla",
+  "aiCanvas.sugTitolo": "Żid it-titlu “{titolo}” bħala saff li jista' jiġi editjat",
+  "aiCanvas.sugSottotitolo": "Żid sottotitlu taħt it-titlu, bħala saff separat",
+  "aiCanvas.sugDentroUno": "Erġa' daħħal fil-format l-oġġett li joħroġ minnu",
+  "aiCanvas.sugDentroMolti": "Erġa' daħħal fil-format l-oġġetti {n} li joħorġu minnu",
+  "aiCanvas.tipoTitolo": "Titlu",
+  "aiCanvas.tipoSottotitolo": "Sottotitlu",
+  "aiCanvas.tipoCorpo": "Test prinċipali",
+  "aiCanvas.tipoForma": "Forma",
+  "aiCanvas.tipoImmagine": "Stampa",
 };

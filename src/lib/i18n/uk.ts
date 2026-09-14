@@ -3304,4 +3304,13 @@ export const uk: Record<TranslationKey, string> = {
   "navbar.menuLibro": "Спільна книга",
   "libro.effimera": "Тимчасово: зміни живуть у пам'яті цієї сесії й не зберігаються (справжнє збереження з'явиться пізніше).",
   "libro.annulla": "Скасувати останню зміну",
+  "aiCanvas.sugTitolo": "Додай заголовок «{titolo}» як шар, який можна редагувати",
+  "aiCanvas.sugSottotitolo": "Додай підзаголовок під заголовком, як окремий шар",
+  "aiCanvas.sugDentroUno": "Поверніть всередину формату об'єкт, що з нього виходить",
+  "aiCanvas.sugDentroMolti": "Поверніть всередину формату {n} об'єктів, що з нього виходять",
+  "aiCanvas.tipoTitolo": "Заголовок",
+  "aiCanvas.tipoSottotitolo": "Підзаголовок",
+  "aiCanvas.tipoCorpo": "Основний текст",
+  "aiCanvas.tipoForma": "Фігура",
+  "aiCanvas.tipoImmagine": "Зображення",
 };

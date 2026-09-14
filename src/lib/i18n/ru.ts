@@ -3301,4 +3301,13 @@ export const ru: Record<TranslationKey, string> = {
   "navbar.menuLibro": "Совместная книга",
   "libro.effimera": "Временно: изменения живут в памяти этой сессии и не сохраняются (настоящее сохранение появится позже).",
   "libro.annulla": "Отменить последнее изменение",
+  "aiCanvas.sugTitolo": "Добавь заголовок «{titolo}» как редактируемый слой",
+  "aiCanvas.sugSottotitolo": "Добавь подзаголовок под заголовком, как отдельный слой",
+  "aiCanvas.sugDentroUno": "Верни внутрь формата объект, который из него выходит",
+  "aiCanvas.sugDentroMolti": "Верни внутрь формата {n} объектов, которые из него выходят",
+  "aiCanvas.tipoTitolo": "Заголовок",
+  "aiCanvas.tipoSottotitolo": "Подзаголовок",
+  "aiCanvas.tipoCorpo": "Основной текст",
+  "aiCanvas.tipoForma": "Фигура",
+  "aiCanvas.tipoImmagine": "Изображение",
 };

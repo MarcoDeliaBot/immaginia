@@ -3304,4 +3304,13 @@ export const pt: Record<TranslationKey, string> = {
   "navbar.menuLibro": "O livro colaborativo",
   "libro.effimera": "Provisório: as alterações vivem na memória desta sessão e não são guardadas (a persistência real vem mais tarde).",
   "libro.annulla": "Desfazer a última alteração",
+  "aiCanvas.sugTitolo": "Adiciona o título «{titolo}» como camada editável",
+  "aiCanvas.sugSottotitolo": "Adiciona um subtítulo sob o título, como camada separada",
+  "aiCanvas.sugDentroUno": "Traz de volta para o formato o objeto que sai dele",
+  "aiCanvas.sugDentroMolti": "Traz de volta para o formato os {n} objetos que saem dele",
+  "aiCanvas.tipoTitolo": "Título",
+  "aiCanvas.tipoSottotitolo": "Subtítulo",
+  "aiCanvas.tipoCorpo": "Corpo",
+  "aiCanvas.tipoForma": "Forma",
+  "aiCanvas.tipoImmagine": "Imagem",
 };

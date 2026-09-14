@@ -3304,4 +3304,13 @@ export const lt: Record<TranslationKey, string> = {
   "navbar.menuLibro": "Bendra knyga",
   "libro.effimera": "Laikina: pakeitimai gyvena šio seanso atmintyje ir neišsaugomi (tikras išsaugojimas atės vėliau).",
   "libro.annulla": "Atšaukti paskutinį pakeitimą",
+  "aiCanvas.sugTitolo": "Pridėk pavadinimą „{titolo}“ kaip redaguojamą sluoksnį",
+  "aiCanvas.sugSottotitolo": "Pridėk paantraštę po antrašte kaip atskirą sluoksnį",
+  "aiCanvas.sugDentroUno": "Gražink į formatą objektą, kuris iš jo išlindo",
+  "aiCanvas.sugDentroMolti": "Gražink į formatą {n} objektus, kurie iš jo išlindo",
+  "aiCanvas.tipoTitolo": "Antraštė",
+  "aiCanvas.tipoSottotitolo": "Paantraštė",
+  "aiCanvas.tipoCorpo": "Pagrindinis tekstas",
+  "aiCanvas.tipoForma": "Forma",
+  "aiCanvas.tipoImmagine": "Vaizdas",
 };

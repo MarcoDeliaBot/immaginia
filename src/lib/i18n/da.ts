@@ -3304,4 +3304,13 @@ export const da: Record<TranslationKey, string> = {
   "navbar.menuLibro": "Den fælles bog",
   "libro.effimera": "Midlertidigt: ændringer lever i hukommelsen for denne session og gemmes ikke (den rigtige lagring kommer senere).",
   "libro.annulla": "Fortryd den sidste ændring",
+  "aiCanvas.sugTitolo": "Tilføj titlen “{titolo}” som et redigerbart lag",
+  "aiCanvas.sugSottotitolo": "Tilføj en undertitel under titlen, som et separat lag",
+  "aiCanvas.sugDentroUno": "Bring objektet, der stikker ud, tilbage inden for formatet",
+  "aiCanvas.sugDentroMolti": "Bring de {n} objekter, der stikker ud, tilbage inden for formatet",
+  "aiCanvas.tipoTitolo": "Titel",
+  "aiCanvas.tipoSottotitolo": "Undertitel",
+  "aiCanvas.tipoCorpo": "Brødtekst",
+  "aiCanvas.tipoForma": "Form",
+  "aiCanvas.tipoImmagine": "Billede",
 };

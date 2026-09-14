@@ -3304,4 +3304,13 @@ export const sv: Record<TranslationKey, string> = {
   "navbar.menuLibro": "Den gemensamma boken",
   "libro.effimera": "Tillfälligt: ändringar lever i minnet för den här sessionen och sparas inte (den riktiga lagringen kommer senare).",
   "libro.annulla": "Ångra den senaste ändringen",
+  "aiCanvas.sugTitolo": "Lägg till rubriken ”{titolo}” som ett redigerbart lager",
+  "aiCanvas.sugSottotitolo": "Lägg till en underrubrik under rubriken, som ett separat lager",
+  "aiCanvas.sugDentroUno": "Flytta tillbaka objektet som sticker ut inom formatet",
+  "aiCanvas.sugDentroMolti": "Flytta tillbaka de {n} objekt som sticker ut inom formatet",
+  "aiCanvas.tipoTitolo": "Rubrik",
+  "aiCanvas.tipoSottotitolo": "Underrubrik",
+  "aiCanvas.tipoCorpo": "Brödtext",
+  "aiCanvas.tipoForma": "Form",
+  "aiCanvas.tipoImmagine": "Bild",
 };

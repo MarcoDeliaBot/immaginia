@@ -3311,4 +3311,13 @@ export const ko: Record<TranslationKey, string> = {
   "navbar.menuLibro": "공동 책",
   "libro.effimera": "임시: 변경 사항은 이 세션의 메모리에만 있으며 저장되지 않습니다(실제 저장은 나중에).",
   "libro.annulla": "마지막 변경 취소",
+  "aiCanvas.sugTitolo": "제목 “{titolo}”을 편집 가능한 레이어로 추가",
+  "aiCanvas.sugSottotitolo": "제목 아래에 부제목을 별도 레이어로 추가",
+  "aiCanvas.sugDentroUno": "형식을 벗어난 개체를 안으로 되돌립니다",
+  "aiCanvas.sugDentroMolti": "벗어난 {n}개의 개체를 형식 안으로 되돌립니다",
+  "aiCanvas.tipoTitolo": "제목",
+  "aiCanvas.tipoSottotitolo": "부제목",
+  "aiCanvas.tipoCorpo": "본문",
+  "aiCanvas.tipoForma": "도형",
+  "aiCanvas.tipoImmagine": "이미지",
 };

@@ -3304,4 +3304,13 @@ export const de: Record<TranslationKey, string> = {
   "navbar.menuLibro": "Das gemeinsame Buch",
   "libro.effimera": "Vorläufig: Änderungen leben im Speicher dieser Sitzung und werden nicht gesichert (die echte Sicherung kommt später).",
   "libro.annulla": "Die letzte Änderung zurücknehmen",
+  "aiCanvas.sugTitolo": "Füge den Titel „{titolo}“ als bearbeitbare Ebene hinzu",
+  "aiCanvas.sugSottotitolo": "Füge einen Untertitel unter dem Titel hinzu, als eigene Ebene",
+  "aiCanvas.sugDentroUno": "Hol das Objekt, das herausragt, wieder ins Format zurück",
+  "aiCanvas.sugDentroMolti": "Hol die {n} Objekte, die herausragen, wieder ins Format zurück",
+  "aiCanvas.tipoTitolo": "Titel",
+  "aiCanvas.tipoSottotitolo": "Untertitel",
+  "aiCanvas.tipoCorpo": "Fließtext",
+  "aiCanvas.tipoForma": "Form",
+  "aiCanvas.tipoImmagine": "Bild",
 };

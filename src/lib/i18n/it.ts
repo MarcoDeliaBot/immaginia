@@ -3304,4 +3304,13 @@ export const it: Record<TranslationKey, string> = {
   "navbar.menuLibro": "Il libro collaborativo",
   "libro.effimera": "Provvisorio: le modifiche vivono in memoria per questa sessione e non restano salvate (il salvataggio vero arriva più avanti).",
   "libro.annulla": "Annulla l'ultima modifica",
+  "aiCanvas.sugTitolo": "Aggiungi il titolo «{titolo}» come livello modificabile",
+  "aiCanvas.sugSottotitolo": "Aggiungi un sottotitolo sotto il titolo, come livello a parte",
+  "aiCanvas.sugDentroUno": "Riporta dentro il formato l'oggetto che ne esce",
+  "aiCanvas.sugDentroMolti": "Riporta dentro il formato i {n} oggetti che ne escono",
+  "aiCanvas.tipoTitolo": "Titolo",
+  "aiCanvas.tipoSottotitolo": "Sottotitolo",
+  "aiCanvas.tipoCorpo": "Corpo",
+  "aiCanvas.tipoForma": "Forma",
+  "aiCanvas.tipoImmagine": "Immagine",
 };

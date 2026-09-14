@@ -487,4 +487,13 @@ export const en = {
   "navbar.menuLibro": "The collaborative book",
   "libro.effimera": "Temporary: changes live in memory for this session and are not saved (real persistence comes later).",
   "libro.annulla": "Undo the last change",
+  "aiCanvas.sugTitolo": "Add the title “{titolo}” as an editable layer",
+  "aiCanvas.sugSottotitolo": "Add a subtitle under the title, as a separate layer",
+  "aiCanvas.sugDentroUno": "Bring the object that sticks out back inside the format",
+  "aiCanvas.sugDentroMolti": "Bring the {n} objects that stick out back inside the format",
+  "aiCanvas.tipoTitolo": "Title",
+  "aiCanvas.tipoSottotitolo": "Subtitle",
+  "aiCanvas.tipoCorpo": "Body",
+  "aiCanvas.tipoForma": "Shape",
+  "aiCanvas.tipoImmagine": "Image",
 } as const;

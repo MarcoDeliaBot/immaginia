@@ -3304,4 +3304,13 @@ export const cs: Record<TranslationKey, string> = {
   "navbar.menuLibro": "Společná kniha",
   "libro.effimera": "Dočasné: změny žijí v paměti této relace a neukládají se (skutečné uložení přijde později).",
   "libro.annulla": "Zpět poslední změnu",
+  "aiCanvas.sugTitolo": "Přidej nadpis „{titolo}“ jako upravitelnou vrstvu",
+  "aiCanvas.sugSottotitolo": "Přidej podtitul pod nadpis, jako samostatnou vrstvu",
+  "aiCanvas.sugDentroUno": "Vrať objekt, který přesahuje, zpět dovnitř formátu",
+  "aiCanvas.sugDentroMolti": "Vrať zpět dovnitř formátu {n} objektů, které přesahují",
+  "aiCanvas.tipoTitolo": "Nadpis",
+  "aiCanvas.tipoSottotitolo": "Podtitul",
+  "aiCanvas.tipoCorpo": "Hlavní text",
+  "aiCanvas.tipoForma": "Tvar",
+  "aiCanvas.tipoImmagine": "Obrázek",
 };

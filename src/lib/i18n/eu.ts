@@ -3304,4 +3304,13 @@ export const eu: Record<TranslationKey, string> = {
   "navbar.menuLibro": "Liburu kolaboratiboa",
   "libro.effimera": "Aldi baterako: aldaketak saio honen memorian bizi dira eta ez dira gordetzen (benetako iraunkortasuna geroago iritsiko da).",
   "libro.annulla": "Desegin azken aldaketa",
+  "aiCanvas.sugTitolo": "Gehitu {titolo} izenburua editagarri den geruza gisa",
+  "aiCanvas.sugSottotitolo": "Gehitu izenburuaren azpian azpititulu bat, geruza bereizi gisa",
+  "aiCanvas.sugDentroUno": "Ekarri formatu barrura kanpo dagoen objektua",
+  "aiCanvas.sugDentroMolti": "Ekarri formatu barrura kanpo dauden {n} objektu",
+  "aiCanvas.tipoTitolo": "Izenburua",
+  "aiCanvas.tipoSottotitolo": "Azpititulua",
+  "aiCanvas.tipoCorpo": "Testu nagusia",
+  "aiCanvas.tipoForma": "Forma",
+  "aiCanvas.tipoImmagine": "Irudia",
 };

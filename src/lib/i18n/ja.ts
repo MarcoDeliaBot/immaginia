@@ -3311,4 +3311,13 @@ export const ja: Record<TranslationKey, string> = {
   "navbar.menuLibro": "共同作業ブック",
   "libro.effimera": "仮版：変更はこのセッションのメモリ上にあり保存されません（本格的な保存は後日）。",
   "libro.annulla": "最後の変更を元に戻す",
+  "aiCanvas.sugTitolo": "タイトル「{titolo}」を編集可能なレイヤーとして追加",
+  "aiCanvas.sugSottotitolo": "タイトルの下にサブタイトルを別レイヤーとして追加",
+  "aiCanvas.sugDentroUno": "フォーマットからはみ出したオブジェクトを中に戻す",
+  "aiCanvas.sugDentroMolti": "はみ出した{n}個のオブジェクトをフォーマット内に戻す",
+  "aiCanvas.tipoTitolo": "タイトル",
+  "aiCanvas.tipoSottotitolo": "サブタイトル",
+  "aiCanvas.tipoCorpo": "本文",
+  "aiCanvas.tipoForma": "図形",
+  "aiCanvas.tipoImmagine": "画像",
 };

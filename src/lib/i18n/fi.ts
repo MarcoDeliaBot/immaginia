@@ -3304,4 +3304,13 @@ export const fi: Record<TranslationKey, string> = {
   "navbar.menuLibro": "Yhteinen kirja",
   "libro.effimera": "Väliaikainen: muutokset elävät tämän istunnon muistissa eivätkä tallennu (oikea tallennus tulee myöhemmin).",
   "libro.annulla": "Kumoa viimeisin muutos",
+  "aiCanvas.sugTitolo": "Lisää otsikko “{titolo}” muokattavana kerroksena",
+  "aiCanvas.sugSottotitolo": "Lisää otsikon alle alaotsikko erillisenä kerroksena",
+  "aiCanvas.sugDentroUno": "Palauta formaatin sisään objekti, joka jää sen ulkopuolelle",
+  "aiCanvas.sugDentroMolti": "Palauta formaatin sisään {n} objektia, jotka jäävät sen ulkopuolelle",
+  "aiCanvas.tipoTitolo": "Otsikko",
+  "aiCanvas.tipoSottotitolo": "Alaotsikko",
+  "aiCanvas.tipoCorpo": "Leipäteksti",
+  "aiCanvas.tipoForma": "Muoto",
+  "aiCanvas.tipoImmagine": "Kuva",
 };

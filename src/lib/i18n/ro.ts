@@ -3304,4 +3304,13 @@ export const ro: Record<TranslationKey, string> = {
   "navbar.menuLibro": "Cartea colaborativă",
   "libro.effimera": "Provizoriu: modificările trăiesc în memoria acestei sesiuni și nu se salvează (salvarea reală vine mai târziu).",
   "libro.annulla": "Anulează ultima modificare",
+  "aiCanvas.sugTitolo": "Adaugă titlul „{titolo}” ca strat editabil",
+  "aiCanvas.sugSottotitolo": "Adaugă un subtitlu sub titlu, ca strat separat",
+  "aiCanvas.sugDentroUno": "Adu înapoi în format obiectul care iese din el",
+  "aiCanvas.sugDentroMolti": "Adu înapoi în format cele {n} obiecte care ies din el",
+  "aiCanvas.tipoTitolo": "Titlu",
+  "aiCanvas.tipoSottotitolo": "Subtitlu",
+  "aiCanvas.tipoCorpo": "Text principal",
+  "aiCanvas.tipoForma": "Formă",
+  "aiCanvas.tipoImmagine": "Imagine",
 };
