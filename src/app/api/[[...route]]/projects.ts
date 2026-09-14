@@ -8,6 +8,7 @@ import { zValidator } from "@hono/zod-validator";
 
 import { db } from "@/db/drizzle";
 import { projectVersions, projects, projectsInsertSchema } from "@/db/schema";
+import { intenzioneDi } from "@/lib/server/versioni-intenzione";
 import { consumeRateLimitCondiviso } from "@/lib/rate-limit-condiviso";
 import { getDbTx } from "@/db/drizzle-tx";
 import { logActivity } from "@/lib/activity";
@@ -802,6 +803,9 @@ const app = new Hono()
           width: projectVersions.width,
           height: projectVersions.height,
           thumbnailUrl: projectVersions.thumbnailUrl,
+          // 394: l'intenzione REGISTRATA nella versione, se c'è
+          unitaMisura: projectVersions.unitaMisura,
+          dpi: projectVersions.dpi,
           createdAt: projectVersions.createdAt,
         })
         .from(projectVersions)
@@ -810,7 +814,18 @@ const app = new Hono()
         )
         .limit(1);
       if (riga.length === 0) return c.json({ error: "Not found" }, 404);
-      return c.json({ data: riga[0] });
+      // 394: le versioni vecchie (NULL) ereditano l'intenzione attuale del
+      // progetto — un'eredità dichiarata, non un silenzio
+      const [attuale] = await db
+        .select({ unitaMisura: projects.unitaMisura, dpi: projects.dpi })
+        .from(projects)
+        .where(eq(projects.id, id))
+        .limit(1);
+      const intenzione = intenzioneDi(riga[0], {
+        unitaMisura: attuale?.unitaMisura ?? "px",
+        dpi: attuale?.dpi ?? 96,
+      });
+      return c.json({ data: { ...riga[0], ...intenzione } });
     },
   )
   .post(
@@ -849,6 +864,9 @@ const app = new Hono()
           width: projects.width,
           height: projects.height,
           thumbnailUrl: projects.thumbnailUrl,
+          // 394: l'istantanea fotografa anche l'intenzione
+          unitaMisura: projects.unitaMisura,
+          dpi: projects.dpi,
         })
         .from(projects)
         .where(and(eq(projects.id, id), eq(projects.userId, auth.token.id)))
@@ -874,6 +892,8 @@ const app = new Hono()
           width: progetto.width,
           height: progetto.height,
           thumbnailUrl: progetto.thumbnailUrl,
+          unitaMisura: progetto.unitaMisura,
+          dpi: progetto.dpi,
           createdAt: new Date(),
         })
         .returning({

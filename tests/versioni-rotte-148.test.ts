@@ -51,7 +51,13 @@ test("GET /:id/versioni/:vid: il where controlla ENTRAMBI gli id", () => {
     /and\(eq\(projectVersions\.id, vid\), eq\(projectVersions\.projectId, id\)\)/,
     "la lettura non lega la versione al suo progetto: un id indovinato cross-project si leggerebbe",
   );
-  assert.match(b, /return c\.json\(\{ data: riga\[0\] \}\)/, "la lettura porta il json: è il suo mestiere");
+  // 394: il mestiere è cresciuto — la lettura porta il json E l'intenzione
+  // del documento (registrata nella versione, o ereditata dalle vecchie)
+  assert.match(
+    b,
+    /return c\.json\(\{ data: \{ \.\.\.riga\[0\], \.\.\.intenzione \} \}\)/,
+    "la lettura porta il json e l'intenzione: è il suo mestiere",
+  );
 });
 
 test("POST /:id/versioni: nome 1–80, json DAL DATABASE, tetto 100, freno condiviso", () => {

@@ -330,6 +330,12 @@ export const projectVersions = pgTable("project_version", {
   width: integer("width").notNull(),
   height: integer("height").notNull(),
   thumbnailUrl: text("thumbnailUrl"),
+  // VOCE 288-r (lettera 394): la versione RICORDA L'INTENZIONE del documento
+  // (unità di misura e densità). NULL = versione vecchia, nata prima che
+  // l'intenzione si registrasse: all'apertura eredita quella attuale del
+  // progetto (dichiarato).
+  unitaMisura: text("unitaMisura"),
+  dpi: integer("dpi"),
   createdAt: timestamp("createdAt", { mode: "date" }).notNull().defaultNow(),
 }, (table) => [
   index("project_version_idx").on(table.projectId, table.createdAt),
