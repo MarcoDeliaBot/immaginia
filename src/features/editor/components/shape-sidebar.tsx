@@ -1020,7 +1020,7 @@ export const ShapeSidebar = ({
     { testid: "cat-card-stickers", etichetta: "elements.cat.stickers", icona: Sticker, fondo: "bg-emerald-100 text-emerald-700", contatore: String(STICKERS.length), vista: "stickers" },
     { testid: "cat-card-charts", etichetta: "shapes.cat.charts", icona: BarChart3, fondo: "bg-violet-100 text-violet-700", contatore: "9", vista: "charts" },
     { testid: "cat-card-numbers", etichetta: "shapes.cat.numbers", icona: Hash, fondo: "bg-lime-100 text-lime-700", vista: "numbers" },
-    { testid: "cat-card-collage", etichetta: "collage.title", icona: LayoutGrid, fondo: "bg-cyan-100 text-cyan-700", strumento: "collage" },
+    { testid: "cat-card-collage", etichetta: "collage.title", icona: LayoutGrid, fondo: "bg-cyan-100 text-cyan-700", contatore: "8", strumento: "collage" },
     { testid: "cat-card-qr", etichetta: "rail.qr", icona: QrCode, fondo: "bg-muted text-foreground", strumento: "qr" },
   ];
 
@@ -1238,6 +1238,9 @@ export const ShapeSidebar = ({
                     if (tessera.strumento === "cornici" || tessera.strumento === "collage") {
                       (window as unknown as { __corniciVista?: string }).__corniciVista =
                         tessera.strumento;
+                      // se il pannello è già montato, l'evento arriva subito;
+                      // se non lo è, resta __corniciVista per l'ingresso
+                      window.dispatchEvent(new Event("cornici-vista-richiesta"));
                       onChangeActiveTool("frames");
                       return;
                     }

@@ -85,28 +85,26 @@ export const FrameSidebar = ({
   // catalogo, Collage sul mosaico. La scelta viaggia su un evento di
   // finestra (stesso rito del bleed, voce 267): chi la manda resta
   // presentation layer e qui non cambia la firma di nessuno.
-  const sezioneCollageRef = useRef<HTMLDivElement>(null);
-  const sezioneCorniciRef = useRef<HTMLDivElement>(null);
-  const vistaRichiestaRef = useRef<"cornici" | "collage">("cornici");
+  // LA SCELTA TRA DUE SCHEDE (Marco, 14/9: «da Elementi clicco CORNICI o
+  // COLLAGE FOTOGRAFICO ed esce la stessa pagina»): ogni tessera apre la SUA
+  // scheda — Cornici vede le sagome, Collage vede le griglie — e le due
+  // linguette lasciano cambiare senza uscire dal pannello. La richiesta
+  // viaggia su window.__corniciVista (stesso rito del 6/9), letta
+  // all'ingresso E all'evento: il pannello è pigro, un solo canale non
+  // bastava. Senza richiesta si apre Collage (era la prima cosa in pagina).
+  const [vista, setVista] = useState<"cornici" | "collage">("collage");
   useEffect(() => {
     if (activeTool !== "frames") return;
-    // la richiesta è scritta dalla card PRIMA che il pannello lazy monti o
-    // riappaia: si legge qui, all'ingresso, e vale un ingresso solo
-    const finestra = window as unknown as { __corniciVista?: "cornici" | "collage" };
-    if (finestra.__corniciVista === "collage" || finestra.__corniciVista === "cornici") {
-      vistaRichiestaRef.current = finestra.__corniciVista;
-      finestra.__corniciVista = undefined;
-    }
-    // il pannello riappare da `hidden`: lo scroll richiede il fotogramma in
-    // cui la misura torna a esistere
-    const id = window.setTimeout(() => {
-      const bersaglio =
-        vistaRichiestaRef.current === "collage"
-          ? sezioneCollageRef.current
-          : sezioneCorniciRef.current;
-      bersaglio?.scrollIntoView({ block: "start" });
-    }, 0);
-    return () => window.clearTimeout(id);
+    const leggi = () => {
+      const finestra = window as unknown as { __corniciVista?: "cornici" | "collage" };
+      if (finestra.__corniciVista === "collage" || finestra.__corniciVista === "cornici") {
+        setVista(finestra.__corniciVista);
+        finestra.__corniciVista = undefined;
+      }
+    };
+    leggi();
+    window.addEventListener("cornici-vista-richiesta", leggi);
+    return () => window.removeEventListener("cornici-vista-richiesta", leggi);
   }, [activeTool]);
   const onClose = () => onChangeActiveTool("select");
   // Formato e spazio del collage: scelte prima di creare, così non serve
@@ -247,11 +245,33 @@ export const FrameSidebar = ({
         description={t("frames.desc")}
       />
 
+      {/* LE DUE SCHEDE: stessa coppia della vista icone (locale/iconify). */}
+      <div className="flex gap-1 px-4 pt-2" data-testid="cornici-tabs">
+        {(["cornici", "collage"] as const).map((v) => (
+          <button
+            key={v}
+            type="button"
+            data-testid={`cornici-tab-${v}`}
+            aria-pressed={vista === v}
+            onClick={() => setVista(v)}
+            className={cn(
+              "min-h-9 rounded-full border px-3 text-[13px] font-medium transition",
+              vista === v
+                ? "border-primary bg-primary text-primary-foreground"
+                : "border-border text-muted-foreground hover:border-primary/50",
+            )}
+          >
+            {v === "cornici" ? t("frames.title") : t("collage.title")}
+          </button>
+        ))}
+      </div>
+
       {/* VOCE 243: il suggerimento del capitolato, in cima al pannello. La
           prima riga dice cosa fare; la seconda insegna la scorciatoia — con
           una cornice selezionata, un clic su una foto della sidebar Immagini
           la riempie senza trascinare niente. */}
       <ScrollArea>
+        {vista === "cornici" && (<>
         {/* INCARICO 74: il suggerimento SCORRE col resto (voce 243 in testa a
             un pannello stretto mangiava spazio a ogni apertura). */}
         <div className="px-4 pt-3">
@@ -262,11 +282,15 @@ export const FrameSidebar = ({
             {t("frame.hintTip")}
           </p>
         </div>
+        </>)}
+
+        {/* ── COLLAGE FOTOGRAFICO (26/7) ── */}
         {/* ── COLLAGE FOTOGRAFICO (26/7) ──
             Sta qui e non in un pannello nuovo perché ogni cella È una cornice
             porta-immagine: la si riempie e la si sposta come le altre. Un
             oggetto in meno da mantenere, e nulla di nuovo da imparare. */}
-        <div ref={sezioneCollageRef} className="border-b px-4 pb-4 pt-3" data-testid="collage-section">
+        {vista === "collage" && (
+        <div className="border-b px-4 pb-4 pt-3" data-testid="collage-section">
           <h3 className="text-[14px] font-semibold text-foreground">
             {t("collage.title")}
           </h3>
@@ -384,12 +408,14 @@ export const FrameSidebar = ({
           </div>
         </div>
 
+        )}
+        {vista === "cornici" && (<>
         {/* ── CONTENITORE VUOTO (26/7) ──
             È il pezzo che mancava per chiamarle cornici come le chiama Adobe:
             prima si disegna il contenitore della misura che serve, poi ci si
             mette dentro la foto. Il catalogo di sagome qui sotto resta: serve
             a chi vuole una forma pronta, non a chi vuole un riquadro suo. */}
-        <div ref={sezioneCorniciRef} className="border-b px-4 pb-4 pt-3" data-testid="empty-frame-section">
+        <div className="border-b px-4 pb-4 pt-3" data-testid="empty-frame-section">
           <h3 className="text-[14px] font-semibold text-foreground">
             {t("frames.empty")}
           </h3>
@@ -608,6 +634,7 @@ export const FrameSidebar = ({
             </button>
           ))}
         </div>
+        </>)}
       </ScrollArea>
       <ToolSidebarClose onClick={onClose} />
     </aside>

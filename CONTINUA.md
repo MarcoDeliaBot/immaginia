@@ -33,6 +33,26 @@
 > estratta per verificare che non compaia una chiave grezza al posto del testo.
 
 
+## 14 settembre 2026 — Cornici e Collage: due tessere, due schede (il doppione visto da Marco)
+
+Marco sul vivo: «da Elementi clicco CORNICI o COLLAGE FOTOGRAFICO ed esce la
+stessa pagina». Era vero: `__corniciVista` faceva solo SCORRERE sulla sezione
+richiesta, ma la pagina restava una — collage in cima, sagome di sotto, tutto
+in un solo flusso. **Ora il pannello delle sagome ha DUE SCHEDE** (le
+linguette dell'idioma icone locale/iconify): **Cornici** = contenitore vuoto +
+catalogo sagome (Forme, Lettere, Numeri); **Collage** = solo le griglie. La
+tessera Cornici apre la scheda Cornici, la tessera Collage apre la scheda
+Collage; senza richiesta si apre Collage (era la prima cosa in pagina, e i
+due ingressi storici — la CTA di /collage e la tavola mobile — la pretendono:
+test-tool-pages 71/71 e tavola-mobile invariati). La richiesta viaggia su
+`__corniciVista` letta all'ingresso E all'evento `cornici-vista-richiesta`
+(il pannello è pigro: un solo canale perdeva il click ripetuto). La smoke 299
+verifica la separazione: Cornici senza collage, Collage senza sagome, flip
+dalle linguette — 33 PASS. Il badge «8» del collage era scappato alla griglia:
+torna (smoke-icone-libreria lo pretende; NOTA: quella smoke su questo banco
+non parte senza sessione/database — muore in apertura, come in corsa 392; il
+badge è verificato con sonda diretta sulla demo).
+
 ## 14 settembre 2026 — La firma dei commit cambia: via l'email di disotturazioni (decisione di Marco)
 
 La pubblicazione di oggi è rimasta bloccata ore su Vercel con un motivo che

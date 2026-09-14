@@ -105,7 +105,25 @@ for (const [larghezza, nome] of [[1440, "1440"], [390, "390"]]) {
 
       await p.locator('[data-testid="cat-card-frames"]').click();
       await p.waitForSelector("text=Seleziona una cornice sul foglio", { timeout: 90000 });
-      check(true, "la tessera Cornici apre la corsia dedicata");
+      check(true, "la tessera Cornici apre la corsia dedicata, scheda Cornici");
+      // IL PROBLEMA DI MARCO (14/9): Cornici e Collage aprivano LA STESSA
+      // pagina. Ora ogni tessera porta alla SUA scheda, senza l'altra.
+      check(!(await p.isVisible('[data-testid="collage-section"]')),
+        "nella scheda Cornici il collage NON c'è");
+      check(await p.isVisible('[data-testid="empty-frame-section"]'),
+        "le sagome da riempire sono nella scheda Cornici");
+      await p.locator('[data-testid="cornici-tab-collage"]').click();
+      await p.waitForSelector('[data-testid="collage-section"]', { timeout: 10000 });
+      check(true, "la linguetta Collage mostra le griglie senza uscire");
+      check(!(await p.isVisible('[data-testid="empty-frame-section"]')),
+        "nella scheda Collage le sagome non ci sono");
+      // ritorno alla griglia e la tessera Collage apre la SUA scheda
+      // (il tasto di chiusura sporge sotto il righello: si passa dal rail)
+      await p.locator('[data-testid="sidebar-shapes"]').click();
+      await p.waitForSelector('[data-testid="elements-cats"]', { timeout: 10000 });
+      await p.locator('[data-testid="cat-card-collage"]').click();
+      await p.waitForSelector('[data-testid="collage-section"]', { timeout: 90000 });
+      check(true, "la tessera Collage fotografico apre la scheda collage");
     }
 
     await p.close();
