@@ -33,6 +33,24 @@
 > estratta per verificare che non compaia una chiave grezza al posto del testo.
 
 
+## 14 settembre 2026 — La firma dei commit cambia: via l'email di disotturazioni (decisione di Marco)
+
+La pubblicazione di oggi è rimasta bloccata ore su Vercel con un motivo che
+vale come regola: **Vercel blocca i deploy il cui commit è firmato con
+un'email non collegata all'account GitHub** («the commit email could not be
+matched to a GitHub account»). I commit di oggi erano firmati con la
+configurazione globale di questo PC (`marco@disotturazionimilano.com`) —
+l'email dell'altra attività di Marco, mai registrata su GitHub. **Marco ha
+deciso che quell'email non si usa più**: la firma dei commit torna
+`MarcoDeliaBot <marco.delia@gmail.com>` (config globale e di repository,
+14/9). Gli Otto commit già spinti con la vecchia firma restano nella storia
+(riscriverli vorrebbe un force-push su main, vietato); ogni commit futuro esce
+con la firma buona. Nota di banco per le pubblicazioni: il collegamento
+GitHub→Vercel perde i push da solo (difetto del 23/8) — dopo il push si chiama
+il **deploy hook** (l'indirizzo in `~/.immaginia-deploy-hook` sul box, formato
+INI: l'URL sta dopo «hook =») e si verifica con `/api/health` che la
+`revision` sia il commit spinto.
+
 ## 14 settembre 2026 — La home di Elementi torna GRIGLIA di tessere, su foto di Canva portata da Marco
 
 Marco porta lo screenshot di Canva e la parola chiara: «Elementi lo voglio
