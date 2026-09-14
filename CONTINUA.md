@@ -33,6 +33,35 @@
 > estratta per verificare che non compaia una chiave grezza al posto del testo.
 
 
+## 14 settembre 2026 — Seconda ondata del giro: la pillola del tema sulla home e le quattro verifiche, i registri messi a punto
+
+Fuse **379, 380, 381, 384, 386**. La **379** (la 376 sbloccata) porta la
+pillola **Automatico · ☀ · ☾** nel topnav della home: isola client col
+portale nel posto server-render, pittura css senza lampo, zero chiavi i18n
+nuove, telefono a sole-icone; la catena landing 377→378→379 chiude il cerchio
+132-A/B/C (prova dal vivo 22/0, unitaria 7/7). La **380** non tocca un pixel:
+il difetto del caret era già curato — entra la garanzia sul PAN (condizioni
+G/H + smoke al vivo, 36/36). La **381** è la tranche 2 del correttore misurata
+sul corpus reale: +67 voci certificate (126.144 → 126.211, provenienza
+dichiarata), 0 falsi positivi, cancello nuovo; la tranche 3 aspetta una fonte
+licenziata che Marco deve scegliere. La **384**: il CRUD degli stili esisteva
+già — il gap erano gli agganci: 9 testidi e la prova del ciclo al vivo (10/0,
+in scripts/ per scelta dichiarata: nei cancelli permanenti solo se la si
+vuole, è una riga in package.json). La **386**: audit delle Impostazioni — 12
+sezioni, 53 verifiche 0 FAIL, con la cura aria-pressed sul Toggle.
+
+Gli arresti con verifica (zero righe, e va bene così): **382** — la voce 238
+era già consegnata dal 29/8, fonte Openverse riverificata al vivo, smoke 7/7
+col controllo che morde; **383** — il censimento richiesto è `docs/
+RICERCA-APPS.md` su main dal 28/8: la riga 246 del TABELLONE diceva 🔴 e
+mentiva, ora dice 🟡 con il consegnato (restano le decisioni di Marco:
+partner di stampa, governance social, peso GPU). **385** — ARRESTATO perché
+la «vista lista» bersaglio è morta col revert della 375: la proposta pronta
+(lista paginata delle 12k icone a peso zero, «pagina 1 di 256») aspetta la
+decisione di Marco. Il «typo divergera» della 381 sta SOLO in commenti di
+codice e HTML (non visibile): nessuna azione. La smoke 238 resta nel gruppo
+storico «da-riparare» dove passa (7/7): il nome è storico, non un rosso.
+
 ## 14 settembre 2026 — Il giro 377-404 fuso: nove lettere, tre migrazioni in produzione, il rito del risigillo
 
 Fuse **387, 389, 390, 391, 392, 393, 394, 395, 396, 398, 377, 378** (tutte le
