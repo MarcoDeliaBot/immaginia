@@ -98,24 +98,46 @@ console.log(`Manifest aggiornato: legacyDdlHash ${vecchioManifestHash} → ${nuo
 // ── RISIGILLO ── la nuova firma del manifest (dopo la modifica)
 const firmaNuova = firma(manifestPrima);
 
-const risigillo = await client.query(
-  `UPDATE drizzle.__immaginia_baseline
-      SET manifest = $1, manifest_hash = $2
-    WHERE singleton = 1 AND manifest_hash = $3`,
-  [JSON.stringify(manifestPrima), firmaNuova, firmaVecchia],
-);
-if (risigillo.rowCount !== 1) {
-  console.error(`Risigillo baseline: ${risigillo.rowCount} righe (attesa 1) — la riga di adozione non era alla firma vecchia: NIENTE scritto nel registro.`);
+// Le ricevute del registro sono legate alla firma della baseline da una FK
+// IMMEDIATA: la transazione cattura le righe, le togli, risigilla la baseline
+// e le rimette IDENTICHE alla nuova firma. Ogni fallimento → rollback: il DB
+// resta al sigillo vecchio.
+try {
+  await client.query('BEGIN');
+  const cattura = await client.query(
+    `SELECT * FROM drizzle.__immaginia_migrations WHERE baseline_hash = $1 ORDER BY position`,
+    [firmaVecchia],
+  );
+  const colonne = cattura.rows[0] ? Object.keys(cattura.rows[0]) : [];
+  if (cattura.rows.length) {
+    await client.query(
+      `DELETE FROM drizzle.__immaginia_migrations WHERE baseline_hash = $1`,
+      [firmaVecchia],
+    );
+  }
+  const risigillo = await client.query(
+    `UPDATE drizzle.__immaginia_baseline
+        SET manifest = $1, manifest_hash = $2
+      WHERE singleton = 1 AND manifest_hash = $3`,
+    [JSON.stringify(manifestPrima), firmaNuova, firmaVecchia],
+  );
+  if (risigillo.rowCount !== 1) throw new Error(`baseline: ${risigillo.rowCount} righe (attesa 1) — rollback`);
+  for (const riga of cattura.rows) {
+    const valori = colonne.map((c) => (c === 'baseline_hash' ? firmaNuova : riga[c]));
+    const segnaposti = colonne.map((_, i) => `$${i + 1}`).join(', ');
+    await client.query(
+      `INSERT INTO drizzle.__immaginia_migrations (${colonne.map((c) => `"${c}"`).join(', ')})
+       VALUES (${segnaposti})`,
+      valori,
+    );
+  }
+  await client.query('COMMIT');
+  console.log(`Risigillo: riga di adozione + ${cattura.rows.length} ricevute del registro ri-legittimate alla nuova firma (gli hash del SQL non cambiano).`);
+} catch (errore) {
+  await client.query('ROLLBACK');
+  console.error(`Risigillo NON riuscito, database al sigillo vecchio: ${String(errore).slice(0, 200)}`);
   await client.end();
   process.exit(1);
 }
-
-const registro = await client.query(
-  `UPDATE drizzle.__immaginia_migrations
-      SET baseline_hash = $1
-    WHERE baseline_hash = $2`,
-  [firmaNuova, firmaVecchia],
-);
-console.log(`Risigillo: riga di adozione + ${registro.rowCount} ricevute del registro ri-legittimate alla nuova firma (gli hash del SQL non cambiano).`);
 console.log('Ricorda di committare il manifest aggiornato.');
 await client.end();
