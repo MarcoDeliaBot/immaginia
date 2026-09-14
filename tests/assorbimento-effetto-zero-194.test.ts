@@ -74,7 +74,13 @@ test('194 T3a G1: su banco drizzle puro la 0012 gira dopo 0008-0011 e completa l
   await db.waitReady;
   try {
     const perTag = migrazioniConTag();
-    for (const [tag, m] of perTag) if (tag !== TAG) await esegui(db, m.statements);
+    // ⚠️ Lo scope di questo subtest è la 0012 e le sue contemporanee: le
+    // migrazioni POSTERIORI (0018 della 393 in poi) possono dipendere dalle
+    // tabelle che la 0012 assorbe (planner_style_publication nasce qui), e
+    // hanno le loro prove — girarle qui sarebbe un ordine falso.
+    const prefisso = (tag: string) => Number(tag.slice(0, 4));
+    const limite = prefisso(TAG);
+    for (const [tag, m] of perTag) if (tag !== TAG && prefisso(tag) <= limite) await esegui(db, m.statements);
     const query = async (sql: string, params: unknown[] = []) => (await db.query<Record<string, unknown>>(sql, params)).rows;
     const prima = await fotografia(query);
     await esegui(db, perTag.get(TAG)!.statements);

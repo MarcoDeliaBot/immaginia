@@ -97,6 +97,8 @@ const decodeStyle = (raw: string): PlannerCustomStyle => {
 const publicResponse = (row: PublicationRow, authorName?: string | null) => ({
   id: row.id,
   sourceStyleId: row.sourceStyleId,
+  // 393: la provenienza è DETTA anche sulle righe pubbliche (voce 190)
+  sourcePublicationId: row.sourcePublicationId ?? null,
   authorId: row.authorId,
   authorName: authorName?.trim() || null,
   title: row.title,
@@ -583,6 +585,7 @@ const app = new Hono()
                    "style" = ${JSON.stringify(snapshot)},
                    "snapshotRevision" = ${style.revision},
                    "revision" = ${existing.revision + 1},
+                   "sourcePublicationId" = ${style.sourcePublicationId ?? existing.sourcePublicationId ?? null},
                    "publishedAt" = ${now},
                    "updatedAt" = ${now},
                    "withdrawnAt" = NULL
@@ -596,10 +599,10 @@ const app = new Hono()
         }
         const created = rowsOf<PublicationRow>(await tx.execute(sql`
           INSERT INTO "planner_style_publication"
-            ("id", "sourceStyleId", "authorId", "title", "description", "license", "style",
+            ("id", "sourceStyleId", "sourcePublicationId", "authorId", "title", "description", "license", "style",
              "snapshotRevision", "revision", "copyCount", "publishedAt", "updatedAt")
           VALUES
-            (${crypto.randomUUID()}, ${styleId}, ${userId}, ${title}, ${description}, ${license},
+            (${crypto.randomUUID()}, ${styleId}, ${style.sourcePublicationId ?? null}, ${userId}, ${title}, ${description}, ${license},
              ${JSON.stringify(snapshot)}, ${style.revision}, 1, 0, ${now}, ${now})
           RETURNING *
         `))[0];

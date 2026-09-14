@@ -3,11 +3,14 @@
 // Il verdetto è (b): la provenienza viene DETTA e registrata su due strati
 // (catalogo con licenza nel tipo + cancello permanente di test; Community con
 // sourceStyleId/sourcePublicationId e licenza dichiarata), mentre il residuo
-// (crescita dinamica, revisioni, licenze verificate) resta dichiarato.
+// (crescita dinamica, licenze verificate) resta dichiarato.
+// Lettera 393: il pezzo «revisioni pubblicate» del residuo è CHIUSO — le
+// revisioni pubblicate di uno stile ereditano la provenienza
+// (sourceStyleId/sourcePublicationId), e il criterio qui sotto le copre.
 export const voce = 190;
 export const titolo = "Il verdetto sulla provenienza Planner";
 export const criterio =
-  "La provenienza del catalogo Planner è DETTA nel tipo (original: true letterale, licenze Immaginia-*, il preset contatore), è SORVEGLIATA da un cancello permanente di test, e i campi dove serve esistono sullo schema Community (sourcePublicationId, sourceStyleId unico, licenza «non-dichiarata» di default) — col verdetto (b) registrato in docs/MISURA-190-planner-provenienza.md";
+  "La provenienza del catalogo Planner è DETTA nel tipo (original: true letterale, licenze Immaginia-*, il preset contatore), è SORVEGLIATA da un cancello permanente di test, e i campi dove serve esistono sullo schema Community (sourcePublicationId, sourceStyleId unico, licenza «non-dichiarata» di default) — col verdetto (b) registrato in docs/MISURA-190-planner-provenienza.md. Le REVISIONI pubblicate ereditano la provenienza: planner_style_publication porta sourcePublicationId, la rotta publish lo scrive alla creazione e a ogni revisione, e la risposta pubblica lo espone (393)";
 
 export const esegui = async () => {
   const { readFile } = await import("node:fs/promises");
@@ -15,6 +18,8 @@ export const esegui = async () => {
   const schema = await readFile("src/db/schema.ts", "utf8");
   const provaCancello = await readFile("tests/planner-catalogo-cresce.test.ts", "utf8");
   const misura = await readFile("docs/MISURA-190-planner-provenienza.md", "utf8");
+  const rotta = await readFile("src/app/api/[[...route]]/planner-styles.ts", "utf8");
+  const modello = await readFile("src/lib/server/planner-style-cloud.ts", "utf8");
 
   const righeCatalogo = catalogo.split("\n");
   const rigaCatalogo = righeCatalogo.findIndex((r) => r.includes("export const PLANNER_CATALOG")) + 1;
@@ -29,6 +34,14 @@ export const esegui = async () => {
   const rigaLicenzaOnesta = righeSchema.findIndex((r) => r.includes('"non-dichiarata"')) + 1;
   const rigaSourceUnique = righeSchema.findIndex((r) => r.includes("sourceUnique")) + 1;
   const rigaCopie = righeSchema.findIndex((r) => r.includes("planner_style_publication_copy")) + 1;
+  // 393: la provenienza sulla PUBBLICAZIONE (colonna, insert, revisione, risposta)
+  const rigaSourcePublicationSuPubblicazione = righeSchema.findIndex(
+    (r) => r.includes("sourcePublicationId") && righeSchema.indexOf(r) > righeSchema.findIndex((r2) => r2.includes("planner_style_publication")),
+  ) + 1;
+  const insertEredita = rotta.includes('${style.sourcePublicationId ?? null}');
+  const revisioneEredita = rotta.includes('"sourcePublicationId" = ${style.sourcePublicationId ?? existing.sourcePublicationId ?? null}');
+  const rispostaEspone = rotta.includes("sourcePublicationId: row.sourcePublicationId ?? null");
+  const modelloEredita = modello.includes("sourcePublicationId: source.sourcePublicationId ?? null");
 
   const cancelloVero =
     provaCancello.includes("cancello permanente") && provaCancello.includes("Immaginia-");
@@ -46,6 +59,11 @@ export const esegui = async () => {
     rigaLicenzaOnesta > 0 &&
     rigaSourceUnique > 0 &&
     rigaCopie > 0 &&
+    rigaSourcePublicationSuPubblicazione > 0 &&
+    insertEredita &&
+    revisioneEredita &&
+    rispostaEspone &&
+    modelloEredita &&
     verdettoRegistrato
   ) {
     return {
@@ -58,7 +76,9 @@ export const esegui = async () => {
         `STRATO 2 — schema.ts: sourcePublicationId a riga ${rigaSourcePublication} (la provenienza segue la copia), ` +
         `sourceStyleId unico a riga ${rigaSourceStyle}/${rigaSourceUnique}, licenza «non-dichiarata» di default a riga ${rigaLicenzaOnesta}, ` +
         `registro copie a riga ${rigaCopie}. VERDETTO (b) registrato: docs/MISURA-190-planner-provenienza.md. ` +
-        `Residuo dichiarato (non parte del verde): crescita dinamica del catalogo, revisioni pubblicate, licenze verificate`,
+        `REVISIONI (393): la pubblicazione eredita la provenienza — colonna a riga ${rigaSourcePublicationSuPubblicazione}, ` +
+        `insert eredita: ${insertEredita}, revisione eredita: ${revisioneEredita}, risposta pubblica: ${rispostaEspone}, modello puro: ${modelloEredita}. ` +
+        `Residuo dichiarato (non parte del verde): crescita dinamica del catalogo, licenze verificate`,
     };
   }
   return {
@@ -67,6 +87,7 @@ export const esegui = async () => {
       `tipo original a riga ${tipoOriginal}; preset ${presetFusi}/7; originalLicense ${licenzeOriginali}; ` +
       `provenienza intatta riga ${provenienzaIntatta}; cancello vero: ${cancelloVero}; ` +
       `schema: sourcePublication ${rigaSourcePublication}, sourceStyle ${rigaSourceStyle}, non-dichiarata ${rigaLicenzaOnesta}, sourceUnique ${rigaSourceUnique}, copie ${rigaCopie}; ` +
+      `revisioni (393): colonna su pubblicazione ${rigaSourcePublicationSuPubblicazione}, insert ${insertEredita}, revisione ${revisioneEredita}, risposta ${rispostaEspone}, modello ${modelloEredita}; ` +
       `verdetto registrato: ${verdettoRegistrato}`,
   };
 };

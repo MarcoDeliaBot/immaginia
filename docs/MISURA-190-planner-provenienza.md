@@ -106,3 +106,12 @@ con moderazione (`planner-community.ts`, voce 125).
   perimetro di questa misura).
 - La correzione della premessa (`codeId` = OAuth, non catalogo) va tracciata:
   chi legge lo schema cercando «provenienza» può fare lo stesso sbaglio.
+
+## Aggiornamento 14/9 (lettera 393): il pezzo «revisioni pubblicate» del residuo è CHIUSO
+
+Le revisioni pubblicate di uno stile ora EREDITANO la provenienza:
+`planner_style_publication` porta `sourcePublicationId` (migrazione 0018 al
+ribase), la rotta publish lo scrive alla creazione e lo ri-eredita a ogni
+revisione dallo stile corrente, e la risposta pubblica lo espone. Il criterio
+voce-190 (criteri/voce-190.mjs) copre la catena. Restano nel residuo:
+crescita dinamica del catalogo, licenze verificate.

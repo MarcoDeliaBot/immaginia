@@ -953,6 +953,13 @@ export const plannerStylePublications = pgTable(
       .default(sql`gen_random_uuid()::text`)
       .$defaultFn(() => crypto.randomUUID()),
     sourceStyleId: text("sourceStyleId").notNull(),
+    // VOCE 190-r (lettera 393): la PROVENIENZA della pubblicazione. Se lo
+    // stile pubblicato nasce da una copia della Community
+    // (planner_style.sourcePublicationId), la pubblicazione — e ogni sua
+    // revisione — EREDITA il legame: la catena «da dove viene questo stile»
+    // resta leggibile sulle righe pubbliche, non solo sulla copia privata.
+    // NULL = stile originale dell'autore.
+    sourcePublicationId: text("sourcePublicationId"),
     authorId: text("authorId").notNull(),
     title: text("title").notNull(),
     description: text("description"),
