@@ -28,6 +28,12 @@ import { BASE_URL } from "./e2e-base.mjs";
 //
 // Lo scarto si riporta in PIXEL DELLO SCHERMO: scarto_oggetto × scaleX × zoom.
 // E' quello che l'utente vede.
+//
+// ── LETTERA 380 (voce 144-C, 14/9): il caret segue il pixel ANCHE A TELA
+// SPASTATA. Aggiunte in coda, stesso metodo: due condizioni con la
+// viewportTransform spostata (G/H, zoom 50% e 200%) e lo SMOKE AL VIVO — il
+// caret DISEGNATO viene cercato nei pixel del canvas superiore, prima e dopo
+// un pan, a due zoom, contro la proiezione oggetto→schermo.
 // ─────────────────────────────────────────────────────────────────────────────
 
 const SOGLIA_PX = 1.0; // un caret fuori di 1 px sullo schermo si vede
@@ -333,6 +339,168 @@ for (const c of CONDIZIONI) {
     }
   } finally {
     await c2.close();
+  }
+}
+
+// ── G/H · IL PAN (lettera 380): il caret segue il pixel anche a tela spostata
+// La differenza caret↔grafema vive nello spazio dell'OGGETTO e la conversione
+// in px schermo usa scala×zoom: sotto un pan il vettore di vista trasla
+// caret e grafemi INSIEME, quindi il punto regge per costruzione — ma non va
+// supposto: si misura, alle stesse condizioni D2/E della matrice, con la tela
+// davvero spostata (viewportTransform con traslazione non nulla, come il gesto
+// della mano) e la stessa soglia di un pixel.
+const CON_PAN = [
+  { nome: "G · pan +250,-120 a zoom 50%", famiglia: "Caveat", peso: 600, zoom: 0.5, pan: [250, -120] },
+  { nome: "H · pan +90,+60 a zoom 200%", famiglia: "Abril Fatface", zoom: 2, pan: [90, 60] },
+];
+
+for (const c of CON_PAN) {
+  console.log(`\n[${c.nome}] famiglia ${c.famiglia}`);
+  const { ctx, pg } = await newEditorPage();
+  try {
+    await creaTesto(pg, { testo: TESTO, famiglia: c.famiglia, peso: c.peso, zoom: c.zoom });
+    const segnale = await attendiSegnale(pg, c.famiglia, c.peso ?? 400);
+    check(segnale.nome === "cura" && segnale.facce > 0,
+      `${c.nome}: cura agganciata e font vero caricato (${segnale.facce} facce)`);
+    // il pan: lo stesso gesto della mano — traslazione nella viewportTransform
+    await pg.evaluate((pan) => {
+      const canvas = window.__ed.canvas;
+      const v = canvas.viewportTransform;
+      canvas.setViewportTransform([v[0], v[1], v[2], v[3], v[4] + pan[0], v[5] + pan[1]]);
+      canvas.renderAll();
+    }, c.pan);
+    const spostata = await pg.evaluate(() => {
+      const v = window.__ed.canvas.viewportTransform;
+      return v[4] !== 0 || v[5] !== 0;
+    });
+    check(spostata, `${c.nome}: la tela è davvero spostata (viewportTransform con offset)`);
+    const m = await misura(pg, INDICE);
+    if (m.errore) {
+      check(false, `${c.nome}: ${m.errore}`);
+      continue;
+    }
+    riporta(c.nome, m);
+    check(m.scorciatoia === true, `${c.nome}: il disegno usa la scorciatoia di riga`);
+    check(
+      Math.abs(m.scartoPx) <= SOGLIA_PX,
+      `${c.nome}: caret entro ${SOGLIA_PX} px dal grafema anche a tela spostata (scarto ${m.scartoPx.toFixed(2)} px)`,
+    );
+  } finally {
+    await ctx.close();
+  }
+}
+
+// ── LO SMOKE AL VIVO A DUE ZOOM (lettera 380) ────────────────────────────────
+// La matematica regge, ma il caret DISEGNATO va visto nei pixel: a zoom 50% e
+// 200%, col testo in modifica, si legge il profilo di scurità delle colonne
+// del canvas superiore e si cerca la colonna del caret — che lampeggia, quindi
+// tre profili a 0/300/600 ms e per ogni colonna il MASSIMO (il caret acceso
+// sta in almeno un profilo, i glifi restano costanti). Atteso: la colonna
+// proiettata oggetto→schermo (origine oggetto × zoom + traslazione della
+// vista), entro ±3 px, PRIMA e DOPO un pan di +140,-80.
+{
+  console.log("\n[SMOKE AL VIVO · il caret disegnato, a zoom 50% e 200%, prima e dopo il pan]");
+  const { ctx, pg } = await newEditorPage();
+  try {
+    const famiglia = "Bangers"; // il controllo della matrice: font già caricato
+    await precaricaFont(pg, famiglia);
+    await creaTesto(pg, { testo: TESTO, famiglia });
+    await attendiSegnale(pg, famiglia, 400);
+    // addText centra l'oggetto: lo porto in angolo con origine esplicita, così
+    // ai due zoom il testo e il caret stanno dentro il canvas visibile
+    await pg.evaluate(() => {
+      const canvas = window.__ed.canvas;
+      const t = canvas.getActiveObject();
+      t.set({ originX: "left", originY: "top", left: 40, top: 40 });
+      t.setCoords();
+      canvas.renderAll();
+    });
+
+    // il profilo delle colonne attorno al punto atteso + il punto atteso stesso
+    const profilo = (indice) =>
+      pg.evaluate((idx) => {
+        const canvas = window.__ed.canvas;
+        const t = canvas.getActiveObject();
+        if (!t.isEditing) t.enterEditing();
+        t.selectionStart = t.selectionEnd = idx;
+        t.cursorOffsetCache = {};
+        const b = t._getCursorBoundaries(idx);
+        const v = canvas.viewportTransform;
+        const zoom = canvas.getZoom();
+        // ⚠️ b.left è nell'ORIGINE CENTRO di Fabric (−larghezza/2): la barra del
+        // caret disegnata sta a larghezza/2 + b.left + b.leftOffset dal bordo
+        // sinistro dell'oggetto, in unità non scalate — poi scala e zoom.
+        const atteso = Math.round(
+          ((t.left ?? 0) +
+            ((t.width ?? 0) / 2 + (b.left ?? 0) + (b.leftOffset ?? 0)) * (t.scaleX ?? 1)) *
+            zoom +
+            v[4],
+        );
+        const raggio = 14;
+        const x0 = Math.max(0, atteso - raggio);
+        const y0 = Math.max(0, Math.round((t.top ?? 0) * zoom + v[5]));
+        const w = raggio * 2;
+        const h = Math.max(10, Math.min(Math.round(50 * zoom), canvas.upperCanvasEl.height - y0 - 2));
+        const leggiProfilo = () => {
+          const dati = canvas.upperCanvasEl.getContext("2d").getImageData(x0, y0, w, h).data;
+          const profilo = new Array(w).fill(0);
+          for (let yy = 0; yy < h; yy++) {
+            for (let xx = 0; xx < w; xx++) {
+              const i = (yy * w + xx) * 4;
+              const a = dati[i + 3];
+              const l = Math.min(dati[i], dati[i + 1], dati[i + 2]);
+              if (a > 10 && l < 230) profilo[xx] += 1;
+            }
+          }
+          return profilo;
+        };
+        const p1 = leggiProfilo();
+        return new Promise((risolvi) => {
+          setTimeout(() => {
+            const p2 = leggiProfilo();
+            setTimeout(() => {
+              const p3 = leggiProfilo();
+              const massimo = new Array(w).fill(0);
+              for (let xx = 0; xx < w; xx++) massimo[xx] = Math.max(p1[xx], p2[xx], p3[xx]);
+              risolvi({ x0, atteso, massimo });
+            }, 300);
+          }, 300);
+        });
+      }, indice);
+
+    let esiti = { ok: 0, ko: 0 };
+    for (const zoom of [0.5, 2]) {
+      await pg.evaluate((z) => {
+        const canvas = window.__ed.canvas;
+        canvas.setZoom(z);
+        canvas.setViewportTransform([z, 0, 0, z, 60, 60]);
+        canvas.renderAll();
+      }, zoom);
+      await pg.waitForTimeout(250);
+      const avanti = async (etichetta) => {
+        const r = await profilo(INDICE);
+        let migliore = -1, colonna = -1;
+        r.massimo.forEach((c, i) => { if (c > migliore) { migliore = c; colonna = r.x0 + i; } });
+        const scarto = colonna - r.atteso;
+        const passa = migliore >= 2 && Math.abs(scarto) <= 3;
+        esiti[passa ? "ok" : "ko"] += 1;
+        void esiti;
+        check(passa, `${etichetta}: il caret disegnato sta a ${colonna} contro l'atteso ${r.atteso} (scarto ${scarto} px)`);
+      };
+      await avanti(`zoom ${Math.round(zoom * 100)}%`);
+      // il pan al vivo: +140,-80 nella viewportTransform
+      await pg.evaluate(() => {
+        const canvas = window.__ed.canvas;
+        const v = canvas.viewportTransform;
+        canvas.setViewportTransform([v[0], v[1], v[2], v[3], v[4] + 140, v[5] - 80]);
+        canvas.renderAll();
+      });
+      await pg.waitForTimeout(250);
+      await avanti(`zoom ${Math.round(zoom * 100)}% dopo pan (+140,-80)`);
+    }
+
+  } finally {
+    await ctx.close();
   }
 }
 
