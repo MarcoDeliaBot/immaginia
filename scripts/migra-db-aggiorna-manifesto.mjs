@@ -84,11 +84,12 @@ if (hashDb === nuovoHash && manifestPrima.legacyDdlHash === nuovoHash) {
   process.exit(0);
 }
 
-// La firma del manifest PRIMA della modifica: è quella a cui sono legate
-// la riga di adozione e le ricevute già scritte nel registro.
-const firmaVecchia = firma(manifestPrima);
+// La firma a cui sono legate la riga di adozione e le ricevute già scritte
+// nel registro è quella CONSERVATA NEL DATABASE (il file su disco può essere
+// già stato aggiornato da una corsa precedente: il sigillo vero è nel DB).
+const firmaVecchia = riga.manifest_hash;
 
-// Il manifest su disco ha il vecchio hash: lo aggiorna col nuovo
+// Il manifest su disco porta il vecchio hash: lo aggiorna col nuovo
 const vecchioManifestHash = manifestPrima.legacyDdlHash;
 manifestPrima.legacyDdlHash = nuovoHash;
 fs.writeFileSync(MANIFEST, JSON.stringify(manifestPrima, null, 2) + '\n');
