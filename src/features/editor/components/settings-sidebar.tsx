@@ -74,6 +74,7 @@ const Toggle = ({
     type="button"
     variant="outline"
     onClick={onClick}
+    aria-pressed={on}
     data-testid={testId}
     className={cn(
       // whitespace-normal + h-auto: le etichette lunghe vanno a capo invece
