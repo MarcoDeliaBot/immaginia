@@ -150,7 +150,7 @@ describe("387: i freni della rotta (idioma 243/286)", () => {
         return JSON_AI_BUONO;
       },
       registra: async (r) => {
-        registri.push({ operazione: r.operazione, opzioni: r.opzioni, esito: r.esito });
+        registri.push({ operazione: r.operazione, opzioni: r.opzioni ?? {}, esito: r.esito });
       },
       segna: async (_userId, op) => {
         consumi.push(op);
