@@ -250,6 +250,7 @@ export const AdminTextStylesSection = ({ adminKey }: { adminKey: string }) => {
             <div className="space-y-2 rounded-lg border bg-background p-3" data-testid="admin-text-styles-form">
               <div className="flex flex-wrap gap-2">
                 <select
+                  data-testid="admin-text-styles-tipo"
                   value={forma.tipo}
                   disabled={Boolean(editId)}
                   onChange={(e) =>
@@ -263,6 +264,7 @@ export const AdminTextStylesSection = ({ adminKey }: { adminKey: string }) => {
                   <option value="composizione">Composizione di testo</option>
                 </select>
                 <input
+                  data-testid="admin-text-styles-nome"
                   value={forma.nome}
                   onChange={(e) => setForma({ ...forma, nome: e.target.value })}
                   placeholder="Nome mostrato in tabella"
@@ -574,6 +576,7 @@ export const AdminTextStylesSection = ({ adminKey }: { adminKey: string }) => {
 
               {forma.tipo !== "composizione" && (
               <textarea
+                data-testid="admin-text-styles-json"
                 value={forma.json}
                 onChange={(e) => {
                   setForma({ ...forma, json: e.target.value });
@@ -597,6 +600,7 @@ export const AdminTextStylesSection = ({ adminKey }: { adminKey: string }) => {
               <div className="flex gap-2">
                 <button
                   type="button"
+                  data-testid="admin-text-styles-salva"
                   onClick={() => void salva()}
                   className="rounded-lg bg-primary px-3 py-2 text-[13px] font-medium text-primary-foreground"
                 >
@@ -604,6 +608,7 @@ export const AdminTextStylesSection = ({ adminKey }: { adminKey: string }) => {
                 </button>
                 <button
                   type="button"
+                  data-testid="admin-text-styles-annulla"
                   onClick={() => { setForma(null); setEditId(null); setRigheComp([]); }}
                   className="rounded-lg border px-3 py-2 text-[13px]"
                 >
@@ -632,7 +637,7 @@ export const AdminTextStylesSection = ({ adminKey }: { adminKey: string }) => {
                   <tr><td colSpan={5} className="py-3 text-muted-foreground">Nessuno stile ancora.</td></tr>
                 )}
                 {righe.map((riga) => (
-                  <tr key={riga.id} className="border-b last:border-0">
+                  <tr key={riga.id} data-testid={`admin-text-styles-riga-${riga.id}`} className="border-b last:border-0">
                     <td className="py-2 pr-3 font-medium">
                       {riga.nome}
                       {riga.modificato && (
@@ -646,7 +651,7 @@ export const AdminTextStylesSection = ({ adminKey }: { adminKey: string }) => {
                     <td className="py-2 pr-3">{riga.origine}</td>
                     <td className="py-2">
                       <div className="flex flex-wrap gap-1.5">
-                        <button type="button" onClick={() => {
+                        <button type="button" data-testid="admin-text-styles-modifica" onClick={() => {
                           setForma({
                             tipo: riga.tipo === "preset" ? "preset" : riga.tipo === "coppia" ? "coppia" : "composizione",
                             nome: riga.nome,
@@ -660,8 +665,8 @@ export const AdminTextStylesSection = ({ adminKey }: { adminKey: string }) => {
                           }
                           setEditId(riga.id);
                         }} className="rounded border px-2 py-1 text-[12px] hover:border-primary/50">Modifica</button>
-                        <button type="button" onClick={() => void duplica(riga.id)} className="rounded border px-2 py-1 text-[12px] hover:border-primary/50">Duplica</button>
-                        <button type="button" onClick={() => void elimina(riga.id)} className="rounded border border-red-200 px-2 py-1 text-[12px] text-red-700 hover:border-red-400">Elimina</button>
+                        <button type="button" data-testid="admin-text-styles-duplica" onClick={() => void duplica(riga.id)} className="rounded border px-2 py-1 text-[12px] hover:border-primary/50">Duplica</button>
+                        <button type="button" data-testid="admin-text-styles-elimina" onClick={() => void elimina(riga.id)} className="rounded border border-red-200 px-2 py-1 text-[12px] text-red-700 hover:border-red-400">Elimina</button>
                       </div>
                     </td>
                   </tr>
