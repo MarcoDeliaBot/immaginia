@@ -10,9 +10,9 @@
 // ── FASE 1: LA PORTA ── chi entra da FUORI senza dichiararne i diritti non
 // passa (422 `licenza-richiesta`, com'era dalla 255: la prova la vuole verde
 // lì). Fabric non cambia: il template della casa è la licenza della casa.
-// ⚠️ La lista è fatta PER CRESCERE (389: entra .yft; la 390 accenderà
-// Gutenberg): una nuova sorgente si scrive qui, non un nuovo if nella rotta.
-const SORGENTI_CON_LICENZA: ReadonlySet<string> = new Set(["elementor", "yft"]);
+// ⚠️ La lista è fatta PER CRESCERE (389: entra .yft; 390: entra Gutenberg):
+// una nuova sorgente si scrive qui, non un nuovo if nella rotta.
+const SORGENTI_CON_LICENZA: ReadonlySet<string> = new Set(["elementor", "yft", "gutenberg"]);
 //
 // ── FASE 2: IL REGISTRO ── la licenza dichiarata viene scritta DUE volte:
 // nella colonna `project.licenza` (jsonb, migrazione 0016 — leggibile accanto
