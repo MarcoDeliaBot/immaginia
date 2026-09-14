@@ -22,6 +22,7 @@ import { miniaturaAccettabile, spiegaMiniatura } from "@/lib/miniatura";
 import { pianoPerLeQuote } from "@/lib/server/abbonamento";
 import { spazioDelPiano } from "@/features/storage/quota";
 import { LICENZE_AMMESSE, traduciElementor } from "@/lib/server/importa-elementor";
+import { traduciYft } from "@/lib/server/importa-yft";
 // ── IL SORVEGLIANTE (voce 296 t2, lettera 291): la porta e la licenza da
 // scrivere nella colonna. Il registro attività resta qui sotto.
 import { laPorta, licenzaColonna, metaLicenza } from "@/lib/server/licenza-ingest";
@@ -60,7 +61,7 @@ const IngestSchema = z.object({
   upsertByName: z.boolean().optional(),
   // VOCE 296 (lettera 255): la sorgente del template. Assente = Fabric
   // (il contratto n8n non cambia di un byte).
-  sorgente: z.enum(["fabric", "elementor"]).optional(),
+  sorgente: z.enum(["fabric", "elementor", "yft"]).optional(),
   licenza: z.object({
     spdx: z.enum(LICENZE_AMMESSE),
     fonte: z.string().max(200).optional(),
@@ -115,6 +116,8 @@ const app = new Hono()
     // ⚠️ Con sorgente assente (o "fabric") nessuna riga cambia per n8n.
     let jsonFinale = body.json;
     let altezzaFinale = body.height;
+    // 389: per il .yft anche la larghezza può vincere dal FILE
+    let larghezzaFinale = body.width;
     // ── IL SORVEGLIANTE: LA PORTA (voce 296 t2). Chi entra da fuori senza
     // dichiararne i diritti non passa — prima di qualunque scrittura.
     const porta = laPorta(body);
@@ -132,6 +135,25 @@ const app = new Hono()
       } catch (errore) {
         return c.json({
           error: "elementor-non-valido",
+          motivo: errore instanceof Error ? errore.message : String(errore).slice(0, 200),
+        }, 422);
+      }
+    }
+    // ── 389: LA STESSA PORTA PER .yft ── il file di yft-design è una
+    // serializzazione Fabric con nomi suoi: il traduttore puro lo rimette
+    // nel nostro vocabolario. Le misure le dice il FILE quando le ha; la
+    // licenza l'ha già chiesta il sorvegliante.
+    else if (body.sorgente === "yft") {
+      try {
+        const parsed = JSON.parse(body.json);
+        const tradotto = traduciYft(parsed, { larghezza: body.width });
+        jsonFinale = tradotto.json;
+        // le misure vincono dal FILE quando il file le dichiara
+        altezzaFinale = tradotto.height;
+        larghezzaFinale = tradotto.width;
+      } catch (errore) {
+        return c.json({
+          error: "yft-non-valido",
           motivo: errore instanceof Error ? errore.message : String(errore).slice(0, 200),
         }, 422);
       }
@@ -170,7 +192,7 @@ const app = new Hono()
       // Il fallimento non blocca mai l'import: lo src originale resta e il
       // conto nella risposta lo dice. ⚠️ Solo per ELEMENTOR: il percorso n8n
       // (Fabric) non cambia di un byte, com'era dalla 255.
-      if (body.sorgente === "elementor") {
+      if (body.sorgente === "elementor" || body.sorgente === "yft") {
         try {
           riospitazione = await riospitaImmagini(jsonFinale, {
             userId: ownerId,
@@ -200,7 +222,7 @@ const app = new Hono()
             .update(projects)
             .set({
               json: jsonFinale,
-              width: body.width,
+              width: larghezzaFinale,
               height: altezzaFinale,
               ...(body.thumbnailUrl ? { thumbnailUrl: body.thumbnailUrl } : {}),
               ...(porta.licenza ? { licenza: licenzaColonna(porta.licenza) } : {}),
@@ -218,7 +240,7 @@ const app = new Hono()
           name: body.name,
           userId: ownerId,
           json: jsonFinale,
-          width: body.width,
+          width: larghezzaFinale,
           height: altezzaFinale,
           thumbnailUrl: body.thumbnailUrl ?? null,
           ...(porta.licenza ? { licenza: licenzaColonna(porta.licenza) } : {}),
@@ -234,11 +256,11 @@ const app = new Hono()
       // con quale licenza — un template importato senza provenienza è un
       // doppione illegale in galleria. ⚠️ Solo per elementor: il percorso n8n
       // non registra l'azione (già ha il suo canale).
-      if (body.sorgente === "elementor") {
+      if (body.sorgente === "elementor" || body.sorgente === "yft") {
         const { logActivity } = await import("@/lib/activity");
         await logActivity(
           ownerId,
-          "template-ingest-elementor",
+          body.sorgente === "yft" ? "template-ingest-yft" : "template-ingest-elementor",
           id,
           metaLicenza(body.licenza),
         );
@@ -249,7 +271,7 @@ const app = new Hono()
           id,
           name: body.name,
           updated: false,
-          ...(body.sorgente === "elementor"
+          ...(body.sorgente === "elementor" || body.sorgente === "yft"
             ? {
                 altezzaCalcolata: altezzaFinale,
                 immagini: {

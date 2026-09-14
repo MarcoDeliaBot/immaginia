@@ -54,6 +54,13 @@ export interface OggettoFabric {
   originY?: string;
   objects?: OggettoFabric[];
   styles?: Record<string, never>;
+  // 389: il .yft porta anche geometrie di linea e percorso native Fabric
+  x1?: number;
+  y1?: number;
+  x2?: number;
+  y2?: number;
+  path?: unknown;
+  stroke?: string;
 }
 
 const MARGINE_SEZIONE = 48;
