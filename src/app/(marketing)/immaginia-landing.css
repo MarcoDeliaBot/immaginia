@@ -663,3 +663,69 @@ h3, .h3 { font-family: var(--font-display); font-weight: 600; font-size: 21px; l
 /* ── 378: le immagini dei page-block hanno una hairline che le tiene nel
    buio, senza spostare un pixel di layout (outline, non border). ── */
 html.dark .page-block__img { outline: 1px solid var(--border); outline-offset: -1px; }
+
+/* ── LA PILLOLA DEL TEMA SULLA HOME (voce 132-C, lettera 376/379) ────────
+   Una pillola sola, tre segmenti: Automatico · ☀︎ · ☾ (il riferimento di
+   Marco). I token sono quelli del foglio: di notte la pillola cambia pelle
+   da sola. Lo stato SCELTO lo dipinge l'attributo `data-scelta-tema` che il
+   server (cookie) o lo script d'avvio hanno già scritto PRIMA del primo
+   disegno: il comando nasce acceso sulla voce giusta, zero lampo. */
+.pillola-tema-posto {
+  display: inline-block;
+  width: 168px;
+  height: 44px;
+}
+.pillola-tema {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 4px;
+  border-radius: var(--radius-pill);
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+}
+.pillola-tema .sel-tema-voce {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 36px;
+  min-width: 38px;
+  padding: 0 12px;
+  border: none;
+  border-radius: var(--radius-pill);
+  background: transparent;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 13px;
+  letter-spacing: -.01em;
+  color: var(--muted);
+  cursor: pointer;
+  transition: background .15s ease, color .15s ease;
+}
+.pillola-tema .sel-tema-voce:hover { color: var(--fg); }
+.pillola-tema .sel-tema-voce:focus-visible {
+  outline: 2px solid var(--magia);
+  outline-offset: 2px;
+}
+/* il segmento acceso: pieno di magia, bianco sopra (5,70), in rilievo */
+:root[data-scelta-tema="giorno"] .pillola-tema .sel-tema-voce[data-scelta="giorno"],
+:root[data-scelta-tema="notte"] .pillola-tema .sel-tema-voce[data-scelta="notte"],
+:root[data-scelta-tema="sistema"] .pillola-tema .sel-tema-voce[data-scelta="sistema"] {
+  background: var(--magia);
+  color: #fff;
+  box-shadow: var(--shadow-1);
+}
+@media (prefers-reduced-motion: reduce) {
+  .pillola-tema .sel-tema-voce { transition: none; }
+}
+/* a 390 la barra ha il posto contato (misurato: senza cure esce di 25-45px
+   con la traduzione russa): la pillola diventa SOLO ICONE (le parole restano
+   in aria-label e title), si accorcia, e il respiro del solo topnav scende a
+   16px — le sezioni della pagina non si muovono di un pixel. */
+@media (max-width: 640px) {
+  .topnav .container { padding-inline: 16px; }
+  .pillola-tema-posto { width: 104px; height: 36px; }
+  .pillola-tema { padding: 2px; gap: 1px; }
+  .pillola-tema .sel-tema-voce { min-height: 30px; min-width: 30px; padding: 0 8px; font-size: 12px; }
+}

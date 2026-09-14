@@ -1,6 +1,7 @@
 "use client";
 
 import { Moon, Sun, SunMoon } from "lucide-react";
+import * as React from "react";
 import { useRef } from "react";
 
 import { SCELTE_TEMA, type SceltaTema } from "@/lib/tema/nucleo";
@@ -92,9 +93,24 @@ export interface SelettoreTemaProps {
    * del mouse ricompare il nome.
    */
   icone?: boolean;
+  /**
+   * L'ordine delle voci. Predefinito: quello del motore (giorno, notte,
+   * sistema), che è l'ordine delle montature esistenti. La pillola della home
+   * (voce 132-C, lettera 376/379) porta «Automatico» prima, come nel
+   * riferimento di Marco: Auto · ☀︎ · ☾.
+   */
+  ordine?: readonly SceltaTema[];
+  /**
+   * Le voci che si disegnano come ICONA (lucide) invece che come parola; la
+   * parola non si perde: diventa `aria-label` + `title`, come fa `icone`.
+   * Compatibile: le montature esistenti non lo passano e non cambiano un
+   * pixel. La pillola della home lo usa per ☀︎ e ☾, restando «Automatico»
+   * come parola (§4.2 della lettera 376).
+   */
+  iconaSu?: readonly SceltaTema[];
 }
 
-/** Le tre voci nell'ordine in cui si mostrano e in cui le frecce le percorrono. */
+/** Le tre voci nell'ordine predefinito: quello del motore. */
 const ORDINE: readonly SceltaTema[] = SCELTE_TEMA;
 
 export const SelettoreTema = ({
@@ -104,12 +120,16 @@ export const SelettoreTema = ({
   className,
   pittura = "tailwind",
   icone = false,
+  ordine,
+  iconaSu,
 }: SelettoreTemaProps) => {
   const gruppo = useRef<HTMLDivElement>(null);
+  /** La sequenza mostrata: quella del motore, se il montatore non la cambia. */
+  const sequenza = ordine ?? ORDINE;
 
   /** Sposta il fuoco sulla voce `indice` e la sceglie, come vuole il pattern. */
   const vaiA = (indice: number) => {
-    const quante = ORDINE.length;
+    const quante = sequenza.length;
     // Il resto sempre positivo: da «Giorno» con freccia sinistra si arriva a
     // «Sistema», non a `-1`.
     const scelta = ORDINE[((indice % quante) + quante) % quante];
@@ -137,7 +157,7 @@ export const SelettoreTema = ({
         break;
       case "End":
         evento.preventDefault();
-        vaiA(ORDINE.length - 1);
+        vaiA(sequenza.length - 1);
         break;
       case " ":
       case "Enter":
@@ -145,7 +165,7 @@ export const SelettoreTema = ({
         // tradotto il tasto in un clic: dichiararlo qui rende il comportamento
         // indipendente da quella traduzione, ed è ciò che la prova esercita.
         evento.preventDefault();
-        onCambia(ORDINE[indice]);
+        onCambia(sequenza[indice]);
         break;
       default:
         break;
@@ -160,9 +180,11 @@ export const SelettoreTema = ({
       className={className}
       data-tocco-comodo
     >
-      {ORDINE.map((scelta, indice) => {
+      {sequenza.map((scelta, indice) => {
         const scelto = scelta === valore;
         const Icona = ICONE[scelta];
+        // La voce-icona: o tutte (prop `icone`) o quelle scelte (`iconaSu`).
+        const comeIcona = icone || (iconaSu?.includes(scelta) ?? false);
         return (
           <button
             key={scelta}
@@ -173,8 +195,8 @@ export const SelettoreTema = ({
             // Nella variante a icone il nome accessibile lo dà `aria-label`
             // (la parola tradotta delle etichette) e `title` lo ridà al
             // passaggio del mouse — come fanno le altre icone della barra.
-            aria-label={icone ? etichette[scelta] : undefined}
-            title={icone ? etichette[scelta] : undefined}
+            aria-label={comeIcona ? etichette[scelta] : undefined}
+            title={comeIcona ? etichette[scelta] : undefined}
             // ⚠️ Il tabindex mobile: fuori dal gruppo si entra sulla voce
             // scelta, non sulla prima. Senza, il Tab si ferma tre volte e il
             // gruppo smette di comportarsi da gruppo.
@@ -193,7 +215,7 @@ export const SelettoreTema = ({
                     "inline-flex min-h-[44px] min-w-[44px] items-center justify-center",
                     // A icona piena il padding orizzontale esce: il quadrato
                     // da 44 lo dà il min-w, non il testo intorno.
-                    icone ? "rounded-full" : "rounded-full px-4 text-sm font-semibold",
+                    comeIcona ? "rounded-full" : "rounded-full px-4 text-sm font-semibold",
                     // Il fuoco si VEDE: `focus-visible` e non `focus`, così il
                     // contorno compare a chi naviga da tastiera e non a chi clicca.
                     "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
@@ -208,7 +230,7 @@ export const SelettoreTema = ({
                 : []),
             ].join(" ")}
           >
-            {icone ? (
+            {comeIcona ? (
               // Solo disegno: la parola per gli screen reader arriva già da
               // `aria-label` e non va letta due volte.
               <Icona className="size-5" aria-hidden="true" />
