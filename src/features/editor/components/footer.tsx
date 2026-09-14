@@ -63,11 +63,21 @@ export const Footer = ({ editor, projectId, demo, dockVisibile }: FooterProps) =
   // su `after:render` (pizzico, Adatta e barra scrivono tutti passando dal
   // render) e lo stato si muove solo se la percentuale arrotondata cambia.
   const [zoom, setZoom] = useState(1);
+  // ── LETTERA 385/298 (voce 298): la maniglia tenuta DALL'UTENTE. Le frecce
+  // da tastiera muovono la barra di un passo fine (1‰ della scala): senza
+  // questo ricordo, l'arrotondamento del round-trip zoom→posizione la
+  // riassorbe e il tasto sembra morto. La maniglia si dimentica quando lo
+  // zoom cambia per altra via (pizzico, Adatta, %) oltre la sua scala:
+  // allora la barra torna a seguire il valore vero.
+  const [maniglia, setManiglia] = useState<number | null>(null);
   useEffect(() => {
     const canvas = editor?.canvas;
     if (!canvas) return;
     const leggi = () => {
       const z = editor?.getZoom() ?? 1;
+      setManiglia((m) =>
+        m !== null && Math.abs(z - zoomDaPosizione(m / 1000)) > 0.01 ? null : m,
+      );
       setZoom((attuale) => (Math.round(attuale * 100) === Math.round(z * 100) ? attuale : z));
     };
     leggi();
@@ -143,10 +153,15 @@ export const Footer = ({ editor, projectId, demo, dockVisibile }: FooterProps) =
         type="range"
         min={0}
         max={1000}
-        value={Math.round(posizioneDaZoom(zoom) * 1000)}
+        value={maniglia ?? Math.round(posizioneDaZoom(zoom) * 1000)}
         aria-label={t("footer.zoomLevel")}
         data-testid="barra-zoom"
-        onChange={(e) => editor?.setZoom(zoomDaPosizione(Number(e.target.value) / 1000))}
+        onChange={(e) => {
+          const t = Number(e.target.value);
+          setManiglia(t);
+          editor?.setZoom(zoomDaPosizione(t / 1000));
+        }}
+        onBlur={() => setManiglia(null)}
         className="hidden h-1.5 w-24 shrink-0 cursor-pointer accent-primary md:block"
       />
       <button
