@@ -20,9 +20,16 @@ export const OPENROUTER_FREE_MODELS = [
   "meta-llama/llama-3.3-70b-instruct:free",
 ] as const;
 
+/** Le opzioni del giro: chi non le passa resta com'era (max 500 token, temperatura di default). */
+export interface OpzioniChat {
+  temperature?: number;
+  maxTokens?: number;
+}
+
 export async function openrouterChat(
   prompt: string,
   system: string,
+  opzioni: OpzioniChat = {},
 ): Promise<string | null> {
   const key = process.env.OPENROUTER_API_KEY;
   if (!key) return null;
@@ -43,7 +50,8 @@ export async function openrouterChat(
               { role: "system", content: system },
               { role: "user", content: prompt },
             ],
-            max_tokens: 500,
+            max_tokens: opzioni.maxTokens ?? 500,
+            ...(opzioni.temperature !== undefined ? { temperature: opzioni.temperature } : {}),
           }),
         },
       );

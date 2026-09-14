@@ -60,6 +60,9 @@ export const COSTI_STIMATI_EURO: Record<OperazioneAi, number> = {
   // 340: livelli magici — UNA ricostruzione FLUX Fill Pro (~0,05 $/MP, stima
   // per chiamata tipica) per N soggetti: il conto non scala con gli oggetti.
   "livelli": 0.06,
+  // 387: il canvas generativo via OpenRouter catena gratuita — zero costo
+  // per noi, come la 286. La QUOTA è il limite, non il denaro.
+  "canvas-ai": 0,
 };
 
 /** Il motore che ha risposto: quello a pagamento o quello gratuito. */

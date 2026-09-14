@@ -52,6 +52,7 @@ export const OPERAZIONI_CARE = [
   "schizzo", // 295: sketch-to-image, modello NON ANCora scelto (Parte A: chiamata stubbata)
   "livelli", // 340: livelli magici generativi — SAM 2 + FLUX Fill Pro, crediti fal.ai veri
   "traduzione-immagine", // 286: il ponte delle traduzioni via OpenRouter — stesso freno delle rotte AI
+  "canvas-ai", // 387: il canvas generativo via OpenRouter catena gratuita (costo 0) — stesso freno delle rotte AI
 ] as const;
 export type OperazioneAi = (typeof OPERAZIONI_CARE)[number];
 

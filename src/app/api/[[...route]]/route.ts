@@ -8,6 +8,7 @@ import { AuthConfig, initAuthConfig } from "@hono/auth-js";
 
 import ai from "./ai";
 import traduzioneImmagine from "./traduzione-immagine";
+import canvasAi from "./canvas-ai";
 import users from "./users";
 import images from "./images";
 import projects from "./projects";
@@ -115,6 +116,7 @@ app.use("*", guardiaProgettoDemo);
 const routes = app
   .route("/ai", ai)
   .route("/traduzione-immagine", traduzioneImmagine)
+  .route("/canvas-ai", canvasAi)
   .route("/users", users)
   .route("/images", images)
   .route("/projects", projects)
