@@ -131,12 +131,16 @@ import {
   velocitaAlterata,
 } from "@/features/video/clip-speed";
 import {
+  cancellaCestinoAudio,
   getAsset,
+  leggiCestinoAudio,
   loadProjectDoc,
   pruneAssets,
   putAsset,
+  salvaCestinoAudio,
   saveProjectDoc,
 } from "@/features/video/project-storage";
+import { riidrataCestino } from "@/features/video/cestino-audio-deposito";
 import {
   INQUADRATURA_PIENA,
   normalizzaInquadratura,
@@ -1553,14 +1557,46 @@ export default function VideoStudioPage() {
       }
       setAudio(riaperteAudio);
       setHistory(initHistory(docOf(ov, riaperte)));
+      // ── VOCE 165, tranche 4 (396): IL CESTINO SOPRAVVIVE ALLA SESSIONE ──
+      // Le tracce cestinate in sessioni precedenti si ri-idratano dal
+      // deposito: i byte tornano per assetId, con un URL fresco. Quelle
+      // scadute (sette giorni) e quelle senza byte si cancellano e si dicono.
+      const cestinoRiaprato = await riidrataCestino(await leggiCestinoAudio(), (assetId) =>
+        getAsset(assetId),
+      );
+      for (const persa of [...cestinoRiaprato.scadute, ...cestinoRiaprato.perse]) {
+        void cancellaCestinoAudio(persa.traccia.id);
+      }
+      for (const vivo of cestinoRiaprato.vivi) cestinoAudio.metti(vivo);
+      // E l'«Annulla» della sessione NUOVA ha il suo passo: se il documento
+      // caricato non nomina una traccia cestinata, quella rimozione è l'unico
+      // passo ricostruibile — lo semino, così «Annulla» riattacca i byte.
+      const rimosseDaRitrovare = cestinoRiaprato.vivi.filter(
+        (v) => !(doc.audioTracks ?? []).some((t) => t.id === v.traccia.id),
+      );
+      if (rimosseDaRitrovare.length) {
+        const docConLeCestinate = documentoDa(
+          "video", "16:9", riaperte.map(salvabile), ov, null, "corrente",
+          [
+            ...riaperteAudio.map((a) => a.traccia),
+            ...rimosseDaRitrovare.map((v) => v.traccia),
+          ],
+        );
+        setHistory(pushHistory(initHistory(docConLeCestinate), docOf(ov, riaperte)));
+      }
       // La pulizia degli asset orfani si fa SOLO qui, all'apertura: farla a
       // ogni salvataggio cancellerebbe i byte di una clip appena tolta, e
       // «Annulla» la riporterebbe indietro senza filmato. La traccia appena
       // riaperta conta come USATA: lo stato React non è ancora arrivato al
       // riferimento, quindi qui si dice esplicitamente chi si tiene.
+      // 396: anche i byte DEL CESTINO si tengono — sono il punto di «Annulla»
+      // delle sessioni che verranno.
       void pruneAssets({
         ...docOf(ov, riaperte),
-        audioTracks: riaperteAudio.map((a) => a.traccia),
+        audioTracks: [
+          ...riaperteAudio.map((a) => a.traccia),
+          ...cestinoRiaprato.vivi.map((v) => v.traccia),
+        ],
       });
     })();
     return () => {
@@ -1902,6 +1938,11 @@ export default function VideoStudioPage() {
     // riattacca dal cestino. La pulizia vera del deposito (i byte cestinati
     // sopravvivono alla sessione in IndexedDB) resta tranche futura.
     cestinoAudio.metti(bersaglio);
+    // VOCE 165, tranche 4 (396): la traccia cestinata si DEPOSITA — il
+    // richiamo sopravvive alla sessione (i byte ci sono già, per assetId).
+    // Il deposito che fallisce non blocca la rimozione: il cestino di
+    // sessione resta la prima rete.
+    void salvaCestinoAudio(bersaglio.traccia, bersaglio.durataSorgente).catch(() => {});
     commitAudio(
       audioStatoRef.current.filter((a) => a.traccia.id !== bersaglio.traccia.id),
     );
