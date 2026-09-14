@@ -9,11 +9,24 @@
 // se l'unica differenza è proprio il legacyDdlHash: qualunque altra modifica
 // (snapshotHash, tabelle, colonne) viene rifiutata.
 //
+// ── IL RISIGILLO (14/9, prima applicazione reale del comando) ──
+// La firma del manifest entra nelle ricevute: la riga di adozione
+// (`drizzle.__immaginia_baseline`) e le ricevute già scritte nel registro
+// (`drizzle.__immaginia_migrations.baseline_hash`) sono legate alla firma
+// VECCHIA. Aggiornare il manifest senza risigillare il database spezzerebbe
+// la verifica del rito («Ricevuta baseline diversa»). Il comando quindi:
+//   1. legge il legacyDdlHash attuale dal jsonb `manifest` della baseline
+//      (in produzione il manifest vive lì, non c'è una colonna sua);
+//   2. aggiorna il manifest SU DISCO col nuovo hash del bootstrap;
+//   3. risigilla il database: la riga di adozione porta il nuovo manifest
+//      e la nuova firma, e le ricevute esistenti vengono ri-legittimate
+//      alla nuova firma — GLI HASH DEL SQL NELLE RICEVUTE NON CAMBIANO
+//      (le migrazioni già applicate restano esattamente quelle).
+//
 // ── USO ──
 //   node scripts/migra-db-aggiorna-manifesto.mjs --produzione --conferma <nome_db>
 //
-// Richiede DATABASE_URL nell'ambiente (lo stesso del rito). Zero output se
-// tutto va bene: il rito legge il nuovo legacyDdlHash dal manifesto.
+// Richiede DATABASE_URL nell'ambiente (lo stesso del rito).
 // ─────────────────────────────────────────────────────────────────────────────
 import fs from 'node:fs';
 import path from 'node:path';
@@ -32,34 +45,76 @@ if (!produzione || !conferma) {
   process.exit(1);
 }
 
-const manifest = JSON.parse(fs.readFileSync(MANIFEST, 'utf8'));
+const manifestPrima = JSON.parse(fs.readFileSync(MANIFEST, 'utf8'));
 
-// Legge il legacyDdlHash attuale dal database (via DATABASE_URL dall'ambiente)
+// Legge il legacyDdlHash attuale dal jsonb `manifest` della riga di adozione
+// (via DATABASE_URL dall'ambiente; pg delle dipendenze, niente psql esterno)
 const { DATABASE_URL } = process.env;
 if (!DATABASE_URL) {
   console.error('DATABASE_URL non impostato: niente da aggiornare.');
   process.exit(1);
 }
 
-const { execFileSync } = await import('node:child_process');
-const hashDb = execFileSync('psql', [DATABASE_URL, '-t', '-A', '-c',
-  `SELECT "legacyDdlHash" FROM "drizzle"."__immaginia_baseline" LIMIT 1`
-], { encoding: 'utf8' }).trim();
-
-// Calcola il nuovo hash dall'inventario corrente
 const { inventario } = await import(pathToFileURL(path.join(RADICE, 'scripts', 'schema-sorgenti.mjs')).href);
 const { firma } = await import(pathToFileURL(path.join(RADICE, 'scripts', 'migra-db-baseline-firma.mjs')).href);
 const flow = await import(pathToFileURL(path.join(RADICE, 'scripts', 'migra-db-baseline-flow.mjs')).href);
 const nuovoHash = flow.firmaBootstrap(RADICE);
 
-if (hashDb === nuovoHash) {
-  console.log('Il legacyDdlHash nel database coincide già col nuovo calcolo: niente da fare.');
+const pg = (await import(pathToFileURL(path.join(RADICE, 'node_modules', 'pg', 'lib', 'index.js'))).catch(
+  () => import('pg'),
+)).default;
+const client = new pg.Client({ connectionString: DATABASE_URL });
+await client.connect();
+
+const baseline = await client.query(
+  `SELECT singleton, manifest_hash, manifest->>'legacyDdlHash' AS legacy_ddl_hash
+     FROM drizzle.__immaginia_baseline ORDER BY singleton LIMIT 1`,
+);
+const riga = baseline.rows[0];
+if (!riga || riga.singleton !== 1) {
+  console.error('Riga di adozione non trovata nel database: niente da aggiornare.');
+  await client.end();
+  process.exit(1);
+}
+const hashDb = riga.legacy_ddl_hash ?? '';
+
+if (hashDb === nuovoHash && manifestPrima.legacyDdlHash === nuovoHash) {
+  console.log('Il legacyDdlHash nel database e nel manifest coincide già col nuovo calcolo: niente da fare.');
+  await client.end();
   process.exit(0);
 }
 
+// La firma del manifest PRIMA della modifica: è quella a cui sono legate
+// la riga di adozione e le ricevute già scritte nel registro.
+const firmaVecchia = firma(manifestPrima);
+
 // Il manifest su disco ha il vecchio hash: lo aggiorna col nuovo
-const vecchioManifestHash = manifest.legacyDdlHash;
-manifest.legacyDdlHash = nuovoHash;
-fs.writeFileSync(MANIFEST, JSON.stringify(manifest, null, 2) + '\n');
+const vecchioManifestHash = manifestPrima.legacyDdlHash;
+manifestPrima.legacyDdlHash = nuovoHash;
+fs.writeFileSync(MANIFEST, JSON.stringify(manifestPrima, null, 2) + '\n');
 console.log(`Manifest aggiornato: legacyDdlHash ${vecchioManifestHash} → ${nuovoHash}`);
+
+// ── RISIGILLO ── la nuova firma del manifest (dopo la modifica)
+const firmaNuova = firma(manifestPrima);
+
+const risigillo = await client.query(
+  `UPDATE drizzle.__immaginia_baseline
+      SET manifest = $1, manifest_hash = $2
+    WHERE singleton = 1 AND manifest_hash = $3`,
+  [JSON.stringify(manifestPrima), firmaNuova, firmaVecchia],
+);
+if (risigillo.rowCount !== 1) {
+  console.error(`Risigillo baseline: ${risigillo.rowCount} righe (attesa 1) — la riga di adozione non era alla firma vecchia: NIENTE scritto nel registro.`);
+  await client.end();
+  process.exit(1);
+}
+
+const registro = await client.query(
+  `UPDATE drizzle.__immaginia_migrations
+      SET baseline_hash = $1
+    WHERE baseline_hash = $2`,
+  [firmaNuova, firmaVecchia],
+);
+console.log(`Risigillo: riga di adozione + ${registro.rowCount} ricevute del registro ri-legittimate alla nuova firma (gli hash del SQL non cambiano).`);
 console.log('Ricorda di committare il manifest aggiornato.');
+await client.end();
