@@ -15,9 +15,20 @@
   gap: 14px;
 }
 
+:root {
+  /* VOCE 294-r (394→399): i colori della pagina dichiarati come TOKEN, così
+     la voce 132 (il tema notte del marketing) li governa senza toccare la
+     pagina. I valori sono ESATTI rispetto a ieri: il vecchio
+     `var(--card, …)` rendeva TRASPARENTE (il --card di globals è un
+     tripletto hsl, invalido come background) e il --bordo inesistente lasciava
+     il fallback. Stessa resa al pixel, ora con un nome che la 132 può accendere. */
+  --onesta-card: transparent;
+  --onesta-bordo: rgba(255, 255, 255, 0.12);
+}
+
 .onesta-elenco > li {
-  background: var(--card, rgba(255, 255, 255, 0.04));
-  border: 1px solid var(--bordo, rgba(255, 255, 255, 0.12));
+  background: var(--onesta-card);
+  border: 1px solid var(--onesta-bordo);
   border-radius: 14px;
   padding: 16px 18px;
 }
