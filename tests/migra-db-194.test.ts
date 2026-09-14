@@ -105,24 +105,23 @@ test('194: database vuoto, applicazione atomica, idempotenza e deriva reale', as
   const f = fixture();
   try {
 
-    await t.test('secco vuoto: venti pendenti, exit 3, nessuna scrittura di metadati', async () => {
+    await t.test('secco vuoto: ventuno pendenti, exit 3, nessuna scrittura di metadati', async () => {
       const before = await fotografia(f.query);
       const r = await f.run();
       assert.equal(r.code, 3, JSON.stringify(r));
-      assert.equal(r.pending.length, 20); // 391+393: 0018 libri, 0019 provenienza
-      assert.equal(r.instructions, 0);
+      assert.equal(r.pending.length, 21); // 391+393+394: 0018 libri, 0019 provenienza, 0020 versioni      assert.equal(r.instructions, 0);
       assert.deepEqual(await fotografia(f.query), before);
       assert.deepEqual(await leggiRegistro(f.query), []);
       assert.equal(f.stats().batches, 0);
     });
 
-    await t.test('applica confermato: 192 istruzioni, venti ricevute nel registro Drizzle', async () => {
+    await t.test('applica confermato: 194 istruzioni, ventuno ricevute nel registro Drizzle', async () => {
       const r = await f.run({ mode: 'applica', confirmation: 'prova194' });
       assert.equal(r.code, 0, JSON.stringify(r));
       assert.equal(r.pending.length, 0);
-      assert.equal(r.instructions, 192);
-      assert.equal((await leggiRegistro(f.query)).length, 20);
-      assert.equal((await fotografia(f.query)).columns.length, 511); // 391 +4 (libro_collaborativo), 393 +1 (sourcePublicationId)
+      assert.equal(r.instructions, 194); // 192 + due ALTER della 0020
+      assert.equal((await leggiRegistro(f.query)).length, 21);
+      assert.equal((await fotografia(f.query)).columns.length, 513); // +4 libri, +1 provenienza, +2 (unitaMisura, dpi)
     });
     await t.test('seconda applicazione: zero istruzioni e zero nuovi batch', async () => {
       const before = await fotografia(f.query), batches = f.stats().batches;

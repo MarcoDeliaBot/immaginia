@@ -160,6 +160,9 @@ const ownProject = async (projectId: string, userId: string) => {
       width: projects.width,
       height: projects.height,
       thumbnailUrl: projects.thumbnailUrl,
+      // 394: le versioni di collaborazione ricordano l'intenzione
+      unitaMisura: projects.unitaMisura,
+      dpi: projects.dpi,
     })
     .from(projects)
     .where(and(eq(projects.id, projectId), eq(projects.userId, userId)))
@@ -410,6 +413,8 @@ const app = new Hono()
           width: project.width,
           height: project.height,
           thumbnailUrl: project.thumbnailUrl,
+          unitaMisura: project.unitaMisura,
+          dpi: project.dpi,
           createdAt: new Date(),
         });
         await db.execute(sql`
@@ -583,6 +588,8 @@ const app = new Hono()
             width: project.width,
             height: project.height,
             thumbnailUrl: project.thumbnailUrl,
+            unitaMisura: project.unitaMisura,
+            dpi: project.dpi,
             createdAt: new Date(),
           })
           // Il disegno NON torna indietro: il client l'ha appena mandato lui.

@@ -141,6 +141,13 @@
       "when": 1789342811314,
       "tag": "0019_publicazione_provenienza",
       "breakpoints": true
+    },
+    {
+      "idx": 20,
+      "version": "7",
+      "when": 1789346662563,
+      "tag": "0020_versioni_intenzione",
+      "breakpoints": true
     }
   ]
 }

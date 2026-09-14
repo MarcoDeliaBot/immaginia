@@ -203,9 +203,14 @@ export const ensureCollaborationTables = async (): Promise<void> => {
         "id" text PRIMARY KEY, "projectId" text NOT NULL, "userId" text NOT NULL,
         "name" text NOT NULL, "json" text NOT NULL, "width" integer NOT NULL,
         "height" integer NOT NULL, "thumbnailUrl" text,
+        "unitaMisura" text, "dpi" integer,
         "createdAt" timestamp NOT NULL DEFAULT now()
       )
     `);
+    // 394: le tabelle nate prima dell'intenzione prendono le colonne nuove
+    // (rete di sicurezza 6/8: ogni colonna dichiarata deve esser creabile qui)
+    await db.execute(sql`ALTER TABLE "project_version" ADD COLUMN IF NOT EXISTS "unitaMisura" text`);
+    await db.execute(sql`ALTER TABLE "project_version" ADD COLUMN IF NOT EXISTS "dpi" integer`);
     await db.execute(sql`CREATE INDEX IF NOT EXISTS "project_version_idx" ON "project_version" ("projectId", "createdAt")`);
     // Voce 134 (tappa A): la storia delle operazioni e la presenza del
     // sondaggio. `seq` è il cursore; `id` unico rende idempotente il rinvio.
