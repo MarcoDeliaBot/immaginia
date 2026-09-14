@@ -282,7 +282,7 @@
   font-weight: 600;
   font-size: 14.5px;
   line-height: 1.4;
-  color: var(--magia);
+  color: var(--magia-testo);
 }
 /* Sul fondo scuro del Pro il viola sparisce: serve il lilla chiaro, che è lo
    stesso già usato dalle voci dell'elenco su quella scheda. */
@@ -349,7 +349,7 @@
   line-height: 1.55;
   color: var(--muted);
 }
-.pz-garanzia strong { color: var(--ink); font-weight: 650; }
+.pz-garanzia strong { color: var(--fg); font-weight: 650; }
 /* ⚠️ L'ICONA HA UNA MISURA FISSA E `flex: none`. Dentro un flex, un `<svg>`
    senza larghezza dichiarata si lascia schiacciare dal testo accanto fino a
    diventare una riga: si vede solo quando il titolo va a capo, cioè su
@@ -363,7 +363,7 @@
   border-radius: 10px;
   background: var(--surface);
   border: 1px solid color-mix(in oklab, var(--ink) 9%, transparent);
-  color: var(--magia);
+  color: var(--magia-testo);
 }
 .pz-garanzia-ic svg { width: 19px; height: 19px; }
 
@@ -388,7 +388,7 @@
   font-weight: 600;
 }
 .pz-tabella td:not(:first-child), .pz-tabella th:not(:first-child) { text-align: center; }
-.pz-tabella tbody th { font-weight: 550; color: var(--ink); }
+.pz-tabella tbody th { font-weight: 550; color: var(--fg); }
 
 /* ── I GRUPPI DEL CONFRONTO ────────────────────────────────────────────────
    Tredici righe di fila si scorrono senza leggerle. Cinque gruppi da due-tre
@@ -413,7 +413,7 @@
 }
 /* Il primo gruppo non ha bisogno dello stacco: sotto l'intestazione ci sta già. */
 .pz-tabella tbody:first-of-type .pz-gruppo th { padding-top: 10px; }
-.pz-tabella .pz-si { color: var(--magia); font-weight: 700; }
+.pz-tabella .pz-si { color: var(--magia-testo); font-weight: 700; }
 .pz-tabella .pz-no { color: color-mix(in oklab, var(--ink) 35%, transparent); }
 
 @media (max-width: 780px) {
@@ -481,7 +481,7 @@
   padding: 12px 18px;
   font-size: 15.5px;
   font-weight: 600;
-  color: var(--ink);
+  color: var(--fg);
 }
 .pz-faq summary::-webkit-details-marker { display: none; }
 .pz-faq summary::after {
@@ -793,7 +793,7 @@
 .pz-canva-copy h2 { margin: 12px 0; }
 .pz-canva-copy .lead { margin-bottom: 0; }
 .pz-canva-testo { margin-top: 24px; font-size: 17px; }
-.pz-canva-testo strong { color: var(--magia); }
+.pz-canva-testo strong { color: var(--magia-testo); }
 
 .pz-canva-tabella .pz-tabella th,
 .pz-canva-tabella .pz-tabella td { padding-block: 18px; }
@@ -908,3 +908,15 @@
 @media (max-width: 620px) {
   .pz-hero .pz-briciole { margin-bottom: 10px; font-size: 13px; }
 }
+
+/* ── LA NOTTE (voce 132-A, lettera 377) ────────────────────────────────
+   Le quattro cure notturne di questa pagina: la card delle FAQ segue la
+   superficie del tema, la pista della pillola del periodo e il trattino
+   «non incluso» si schiariscono con l'inchiostro. Di giorno: identico. */
+html.dark .pz-faq details { background: var(--surface); }
+html.dark .pz-periodo a { color: color-mix(in oklab, var(--fg) 80%, var(--carta)); }
+html.dark .pz-periodo a:hover { color: var(--fg); }
+/* la pillola SCELTA resta bianca anche di notte: il suo inchiostro non segue
+   il tema (17,5 su bianco) — questa riga lo ri-asserisce contro l'override
+   qui sopra, che altrimenti le schiarirebbe il testo sopra il bianco */
+html.dark .pz-periodo a[aria-current="true"] { color: var(--ink); }

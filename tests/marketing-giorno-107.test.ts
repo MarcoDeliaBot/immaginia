@@ -72,10 +72,19 @@ it("di GIORNO ogni testo del marketing fa ≥ 4,5 sulla sua superficie", () => {
   }
 });
 
-it("--faint non è più duplicato nel blocco notte: eredita dal giorno", () => {
-  assert.equal(
+it("--faint ha un gemello notturno, e regge ≥ 4,5 (lettera 377, voce 132-A)", () => {
+  // STORIA: dal 107 al 12/9 il gemello era vietato (strada b: il valore vivo
+  // era quello del giorno, e la notte era la stessa pagina). Dalla lettera
+  // 377 la notte è una palette vera: senza gemello, il grigio diurno sul
+  // fondo notturno scenderebbe a ~3,7.
+  assert.notEqual(
     notteFoglio["--faint"],
     undefined,
-    "html.dark ridichiara --faint: il valore vivo è quello del :root, non duplicarlo",
+    "html.dark non dichiara --faint: di notte il grigio diurno cade sotto 4,5",
+  );
+  const c = contrasto(notteFoglio["--faint"], notteFoglio["--carta"]);
+  assert.ok(
+    c >= 4.5,
+    `il gemello notturno di --faint (${notteFoglio["--faint"]}) su --carta (${notteFoglio["--carta"]}) fa ${c}`,
   );
 });
