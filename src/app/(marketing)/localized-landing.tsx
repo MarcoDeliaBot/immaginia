@@ -21,7 +21,42 @@ import {
   localizeLandingHtml,
 } from "@/lib/landing-locales";
 
+import { PillolaTemaHome } from "./pillola-tema-home";
 import "./immaginia-landing.css";
+
+// ── LE ETICHETTE DELLA PILLOLA (voce 132-C, lettera 376/379) ──
+// Le quattro parole esistono GIÀ nei dizionari (tradotte in 36/36: MISURA-376,
+// §i18n) — duplicarle in CORE_COPY era «l'unico esito peggiore». La risoluzione
+// è lato server e i quattro risultati arrivano all'isola come prop: il
+// pacchetto del browser non vede nemmeno un dizionario. L'inglese porta le
+// sue da `en-dash` (le chiavi dell'aspetto furono estratte da `en`, voce 32).
+import { enDash } from "@/lib/i18n/en-dash";
+import { it } from "@/lib/i18n/it";
+import { pt } from "@/lib/i18n/pt";
+import { ru } from "@/lib/i18n/ru";
+import { ar } from "@/lib/i18n/ar";
+import { zh } from "@/lib/i18n/zh";
+import { ja } from "@/lib/i18n/ja";
+import { ko } from "@/lib/i18n/ko";
+
+type Etichette = { gruppo: string; giorno: string; notte: string; sistema: string };
+const prendi = (d: Record<string, string>): Etichette => ({
+  gruppo: d["tema.aspetto"],
+  giorno: d["tema.chiaro"],
+  notte: d["tema.scuro"],
+  sistema: d["tema.automatico"],
+});
+const ETICHETTE_PER_MERCATO: Record<string, Etichette> = {
+  it_it: prendi(it as Record<string, string>),
+  en_us: prendi(enDash as Record<string, string>),
+  pt_pt: prendi(pt as Record<string, string>),
+  ru_ru: prendi(ru as Record<string, string>),
+  ar_sa: prendi(ar as Record<string, string>),
+  zh_cn: prendi(zh as Record<string, string>),
+  zh_tw: prendi(zh as Record<string, string>),
+  ja_jp: prendi(ja as Record<string, string>),
+  ko_kr: prendi(ko as Record<string, string>),
+};
 
 const NAV_GUEST = `<a href="/sign-in" class="btn btn-quiet hide-mobile">Accedi</a>
       <a href="/sign-up" class="btn btn-magia btn-sm" data-od-id="nav-cta">Crea gratis</a>`;
@@ -202,7 +237,12 @@ export async function LocalizedLandingPage({
     ? (themeToCssVariables(published.theme) as React.CSSProperties)
     : undefined;
 
+  const etichettePillola =
+    ETICHETTE_PER_MERCATO[locale] ?? ETICHETTE_PER_MERCATO.en_us;
+
   return (
+    <>
+    <PillolaTemaHome etichette={etichettePillola} />
     <div
       lang={landingLocale(locale).language}
       dir={landingDirection(locale)}
@@ -224,5 +264,6 @@ export async function LocalizedLandingPage({
       }
       dangerouslySetInnerHTML={{ __html: html }}
     />
+    </>
   );
 }
