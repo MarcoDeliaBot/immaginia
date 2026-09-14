@@ -127,6 +127,13 @@
       "when": 1789215020000,
       "tag": "0017_unita_misura",
       "breakpoints": true
+    },
+    {
+      "idx": 18,
+      "version": "7",
+      "when": 1789342811314,
+      "tag": "0018_publicazione_provenienza",
+      "breakpoints": true
     }
   ]
 }

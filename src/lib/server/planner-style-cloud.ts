@@ -134,6 +134,10 @@ export interface PlannerStyleOwnedRow {
 export interface PlannerStylePublicationSnapshot {
   id: string;
   sourceStyleId: string;
+  /** VOCE 190-r (393): la provenienza EREDITA dallo stile pubblicato — se
+   * questo è una copia di una pubblicazione Community, ogni revisione
+   * pubblicata porta con sé il legame. NULL = stile originale. */
+  sourcePublicationId: string | null;
   authorId: string;
   title: string;
   description: string | null;
@@ -253,6 +257,7 @@ export const createPlannerPublicationSnapshot = (
     revision: number;
     name: string;
     style: PlannerCustomStyle;
+    sourcePublicationId?: string | null;
   },
   now: number,
   options: {
@@ -276,6 +281,9 @@ export const createPlannerPublicationSnapshot = (
   return {
     id: options.id ?? crypto.randomUUID(),
     sourceStyleId: source.id,
+    // 393: la pubblicazione — e ogni sua revisione — eredita la provenienza
+    // dello stile: la catena non si spegne alla prima pubblicazione
+    sourcePublicationId: source.sourcePublicationId ?? null,
     authorId: source.userId,
     title,
     description,

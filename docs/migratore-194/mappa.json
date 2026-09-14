@@ -1,24 +1,24 @@
 {
   "version": 1,
-  "commit": "72c788641fc38df9e64e680aa248979c512241d4",
+  "commit": "a7308ea627931183516c4b78f58a1aa003d1a841",
   "measures": {
     "tables": 100,
-    "columns": 784,
+    "columns": 785,
     "multipleDdl": 436,
     "multipleIncludingSchema": 436,
     "conflictsDdl": 1,
     "conflictsIncludingSchema": 1,
-    "ddlStatements": 497,
+    "ddlStatements": 498,
     "outsideStatements": 307,
-    "outsideStatementsPercent": 61.77062374245473,
+    "outsideStatementsPercent": 61.64658634538153,
     "outsideColumns": 278,
-    "outsideColumnsPercent": 35.45918367346939,
+    "outsideColumnsPercent": 35.4140127388535,
     "futureStatements": 0,
     "invisibleColumns": 278,
     "files": [
       {
         "file": "src/db/schema.ts",
-        "lines": 1533,
+        "lines": 1540,
         "createTableText": 0,
         "alterTableText": 0,
         "addColumnText": 0
@@ -1571,6 +1571,23 @@
             "owner": "0017_unita_misura"
           }
         ]
+      },
+      {
+        "idx": 18,
+        "version": "7",
+        "when": 1789342811314,
+        "tag": "0018_publicazione_provenienza",
+        "breakpoints": true,
+        "hash": "d3d87842d567e3d8045640efe37001282bd36dba42db8d9e4ee17ef51f8d2571",
+        "statements": [
+          {
+            "parent": "A",
+            "file": "drizzle/0018_publicazione_provenienza.sql",
+            "line": 1,
+            "sql": "-- 0018 · voce 190-r (lettera 393): la provenienza delle PUBBLICAZIONI.\n-- Il residuo della 297 (verdetto voce 190): le revisioni pubblicate di uno\n-- stile NON ereditavano la provenienza — la catena «da dove viene» si perdeva\n-- alla prima pubblicazione. La colonna eredita planner_style.sourcePublicationId\n-- alla creazione e a ogni revisione (la scrive la rotta publish). NULL =\n-- stile originale dell'autore. Idempotente. Applicata dal migratore 194.\n-- ⚠️ 0018 al ribase alla fusione (regola 6 del giro): il numero si riassesta\n-- se la fusione porta altre migrazioni prima (la 391 usa 0018 sul SUO ramo).\nALTER TABLE \"planner_style_publication\" ADD COLUMN IF NOT EXISTS \"sourcePublicationId\" text;",
+            "owner": "0018_publicazione_provenienza"
+          }
+        ]
       }
     ],
     "statements": [
@@ -2903,6 +2920,13 @@
         "line": 14,
         "sql": "ALTER TABLE \"project\" ADD COLUMN IF NOT EXISTS \"dpi\" integer NOT NULL DEFAULT 96",
         "owner": "0017_unita_misura"
+      },
+      {
+        "parent": "A",
+        "file": "drizzle/0018_publicazione_provenienza.sql",
+        "line": 1,
+        "sql": "-- 0018 · voce 190-r (lettera 393): la provenienza delle PUBBLICAZIONI.\n-- Il residuo della 297 (verdetto voce 190): le revisioni pubblicate di uno\n-- stile NON ereditavano la provenienza — la catena «da dove viene» si perdeva\n-- alla prima pubblicazione. La colonna eredita planner_style.sourcePublicationId\n-- alla creazione e a ogni revisione (la scrive la rotta publish). NULL =\n-- stile originale dell'autore. Idempotente. Applicata dal migratore 194.\n-- ⚠️ 0018 al ribase alla fusione (regola 6 del giro): il numero si riassesta\n-- se la fusione porta altre migrazioni prima (la 391 usa 0018 sul SUO ramo).\nALTER TABLE \"planner_style_publication\" ADD COLUMN IF NOT EXISTS \"sourcePublicationId\" text;",
+        "owner": "0018_publicazione_provenienza"
       },
       {
         "parent": "B",
@@ -11753,6 +11777,21 @@
         "file": "drizzle/0012_assorbimento_dichiarate.sql",
         "line": 295,
         "owner": "0012_assorbimento_dichiarate"
+      },
+      {
+        "schema": "public",
+        "table": "planner_style_publication",
+        "name": "sourcePublicationId",
+        "type": "text",
+        "declaredType": "text",
+        "nullable": true,
+        "default": null,
+        "constraints": "text",
+        "primary": false,
+        "parent": "A",
+        "file": "drizzle/0018_publicazione_provenienza.sql",
+        "line": 9,
+        "owner": "0018_publicazione_provenienza"
       },
       {
         "schema": "public",
@@ -25345,6 +25384,21 @@
         "file": "drizzle/0017_unita_misura.sql",
         "line": 14,
         "owner": "0017_unita_misura"
+      },
+      {
+        "schema": "public",
+        "table": "planner_style_publication",
+        "name": "sourcePublicationId",
+        "type": "text",
+        "declaredType": "text",
+        "nullable": true,
+        "default": null,
+        "constraints": "text",
+        "primary": false,
+        "parent": "A",
+        "file": "drizzle/0018_publicazione_provenienza.sql",
+        "line": 9,
+        "owner": "0018_publicazione_provenienza"
       },
       {
         "schema": "public",
@@ -51385,6 +51439,28 @@
         "conflict": false
       },
       {
+        "column": "public.planner_style_publication.sourcePublicationId",
+        "parents": [
+          {
+            "schema": "public",
+            "table": "planner_style_publication",
+            "name": "sourcePublicationId",
+            "type": "text",
+            "declaredType": "text",
+            "nullable": true,
+            "default": null,
+            "constraints": "text",
+            "primary": false,
+            "parent": "A",
+            "file": "drizzle/0018_publicazione_provenienza.sql",
+            "line": 9,
+            "owner": "0018_publicazione_provenienza"
+          }
+        ],
+        "multiple": false,
+        "conflict": false
+      },
+      {
         "column": "public.planner_style_publication.sourceStyleId",
         "parents": [
           {
@@ -64001,6 +64077,13 @@
         "line": 14
       },
       {
+        "parent": "A",
+        "requires": "A",
+        "table": "planner_style_publication",
+        "file": "drizzle/0018_publicazione_provenienza.sql",
+        "line": 1
+      },
+      {
         "parent": "B",
         "requires": "A",
         "table": "feedback",
@@ -69032,7 +69115,7 @@
           "primary": false,
           "parent": "A-schema",
           "file": "src/db/schema.ts",
-          "line": 1475,
+          "line": 1482,
           "owner": "schema.ts"
         }
       ],
@@ -69084,7 +69167,7 @@
           "primary": true,
           "parent": "A-schema",
           "file": "src/db/schema.ts",
-          "line": 1472,
+          "line": 1479,
           "owner": "schema.ts"
         }
       ],
@@ -69136,7 +69219,7 @@
           "primary": false,
           "parent": "A-schema",
           "file": "src/db/schema.ts",
-          "line": 1474,
+          "line": 1481,
           "owner": "schema.ts"
         }
       ],
@@ -69188,7 +69271,7 @@
           "primary": true,
           "parent": "A-schema",
           "file": "src/db/schema.ts",
-          "line": 1473,
+          "line": 1480,
           "owner": "schema.ts"
         }
       ],
@@ -69240,7 +69323,7 @@
           "primary": true,
           "parent": "A-schema",
           "file": "src/db/schema.ts",
-          "line": 1471,
+          "line": 1478,
           "owner": "schema.ts"
         }
       ],
@@ -70215,7 +70298,7 @@
           "primary": false,
           "parent": "A-schema",
           "file": "src/db/schema.ts",
-          "line": 1510,
+          "line": 1517,
           "owner": "schema.ts"
         }
       ],
@@ -70282,7 +70365,7 @@
           "primary": false,
           "parent": "A-schema",
           "file": "src/db/schema.ts",
-          "line": 1504,
+          "line": 1511,
           "owner": "schema.ts"
         }
       ],
@@ -70349,7 +70432,7 @@
           "primary": true,
           "parent": "A-schema",
           "file": "src/db/schema.ts",
-          "line": 1492,
+          "line": 1499,
           "owner": "schema.ts"
         }
       ],
@@ -70416,7 +70499,7 @@
           "primary": false,
           "parent": "A-schema",
           "file": "src/db/schema.ts",
-          "line": 1502,
+          "line": 1509,
           "owner": "schema.ts"
         }
       ],
@@ -70483,7 +70566,7 @@
           "primary": false,
           "parent": "A-schema",
           "file": "src/db/schema.ts",
-          "line": 1507,
+          "line": 1514,
           "owner": "schema.ts"
         }
       ],
@@ -70550,7 +70633,7 @@
           "primary": false,
           "parent": "A-schema",
           "file": "src/db/schema.ts",
-          "line": 1500,
+          "line": 1507,
           "owner": "schema.ts"
         }
       ],
@@ -70617,7 +70700,7 @@
           "primary": false,
           "parent": "A-schema",
           "file": "src/db/schema.ts",
-          "line": 1509,
+          "line": 1516,
           "owner": "schema.ts"
         }
       ],
@@ -70684,7 +70767,7 @@
           "primary": false,
           "parent": "A-schema",
           "file": "src/db/schema.ts",
-          "line": 1511,
+          "line": 1518,
           "owner": "schema.ts"
         }
       ],
@@ -70751,7 +70834,7 @@
           "primary": false,
           "parent": "A-schema",
           "file": "src/db/schema.ts",
-          "line": 1498,
+          "line": 1505,
           "owner": "schema.ts"
         }
       ],
@@ -70818,7 +70901,7 @@
           "primary": false,
           "parent": "A-schema",
           "file": "src/db/schema.ts",
-          "line": 1499,
+          "line": 1506,
           "owner": "schema.ts"
         }
       ],
@@ -70885,7 +70968,7 @@
           "primary": false,
           "parent": "A-schema",
           "file": "src/db/schema.ts",
-          "line": 1505,
+          "line": 1512,
           "owner": "schema.ts"
         }
       ],
@@ -72256,7 +72339,7 @@
           "primary": false,
           "parent": "A-schema",
           "file": "src/db/schema.ts",
-          "line": 1441,
+          "line": 1448,
           "owner": "schema.ts"
         }
       ],
@@ -72308,7 +72391,7 @@
           "primary": false,
           "parent": "A-schema",
           "file": "src/db/schema.ts",
-          "line": 1436,
+          "line": 1443,
           "owner": "schema.ts"
         }
       ],
@@ -72360,7 +72443,7 @@
           "primary": false,
           "parent": "A-schema",
           "file": "src/db/schema.ts",
-          "line": 1442,
+          "line": 1449,
           "owner": "schema.ts"
         }
       ],
@@ -72412,7 +72495,7 @@
           "primary": false,
           "parent": "A-schema",
           "file": "src/db/schema.ts",
-          "line": 1440,
+          "line": 1447,
           "owner": "schema.ts"
         }
       ],
@@ -72464,7 +72547,7 @@
           "primary": true,
           "parent": "A-schema",
           "file": "src/db/schema.ts",
-          "line": 1435,
+          "line": 1442,
           "owner": "schema.ts"
         }
       ],
@@ -72516,7 +72599,7 @@
           "primary": false,
           "parent": "A-schema",
           "file": "src/db/schema.ts",
-          "line": 1439,
+          "line": 1446,
           "owner": "schema.ts"
         }
       ],
@@ -72568,7 +72651,7 @@
           "primary": false,
           "parent": "A-schema",
           "file": "src/db/schema.ts",
-          "line": 1438,
+          "line": 1445,
           "owner": "schema.ts"
         }
       ],
@@ -72605,7 +72688,7 @@
           "primary": false,
           "parent": "A-schema",
           "file": "src/db/schema.ts",
-          "line": 1443,
+          "line": 1450,
           "owner": "schema.ts"
         }
       ],
@@ -72657,7 +72740,7 @@
           "primary": false,
           "parent": "A-schema",
           "file": "src/db/schema.ts",
-          "line": 1437,
+          "line": 1444,
           "owner": "schema.ts"
         }
       ],
@@ -72724,7 +72807,7 @@
           "primary": true,
           "parent": "A-schema",
           "file": "src/db/schema.ts",
-          "line": 1523,
+          "line": 1530,
           "owner": "schema.ts"
         }
       ],
@@ -72791,7 +72874,7 @@
           "primary": false,
           "parent": "A-schema",
           "file": "src/db/schema.ts",
-          "line": 1528,
+          "line": 1535,
           "owner": "schema.ts"
         }
       ],
@@ -72858,7 +72941,7 @@
           "primary": false,
           "parent": "A-schema",
           "file": "src/db/schema.ts",
-          "line": 1527,
+          "line": 1534,
           "owner": "schema.ts"
         }
       ],
@@ -72910,7 +72993,7 @@
           "primary": false,
           "parent": "A-schema",
           "file": "src/db/schema.ts",
-          "line": 1530,
+          "line": 1537,
           "owner": "schema.ts"
         }
       ],
@@ -72977,7 +73060,7 @@
           "primary": false,
           "parent": "A-schema",
           "file": "src/db/schema.ts",
-          "line": 1525,
+          "line": 1532,
           "owner": "schema.ts"
         }
       ],
@@ -73029,7 +73112,7 @@
           "primary": false,
           "parent": "A-schema",
           "file": "src/db/schema.ts",
-          "line": 1529,
+          "line": 1536,
           "owner": "schema.ts"
         }
       ],
@@ -73096,7 +73179,7 @@
           "primary": false,
           "parent": "A-schema",
           "file": "src/db/schema.ts",
-          "line": 1524,
+          "line": 1531,
           "owner": "schema.ts"
         }
       ],
@@ -73163,7 +73246,7 @@
           "primary": false,
           "parent": "A-schema",
           "file": "src/db/schema.ts",
-          "line": 1526,
+          "line": 1533,
           "owner": "schema.ts"
         }
       ],
@@ -76400,7 +76483,7 @@
           "primary": false,
           "parent": "A-schema",
           "file": "src/db/schema.ts",
-          "line": 1424,
+          "line": 1431,
           "owner": "schema.ts"
         }
       ],
@@ -76452,7 +76535,7 @@
           "primary": false,
           "parent": "A-schema",
           "file": "src/db/schema.ts",
-          "line": 1423,
+          "line": 1430,
           "owner": "schema.ts"
         }
       ],
@@ -76504,7 +76587,7 @@
           "primary": false,
           "parent": "A-schema",
           "file": "src/db/schema.ts",
-          "line": 1425,
+          "line": 1432,
           "owner": "schema.ts"
         }
       ],
@@ -76556,7 +76639,7 @@
           "primary": true,
           "parent": "A-schema",
           "file": "src/db/schema.ts",
-          "line": 1421,
+          "line": 1428,
           "owner": "schema.ts"
         }
       ],
@@ -76608,7 +76691,7 @@
           "primary": false,
           "parent": "A-schema",
           "file": "src/db/schema.ts",
-          "line": 1422,
+          "line": 1429,
           "owner": "schema.ts"
         }
       ],
@@ -76660,7 +76743,7 @@
           "primary": false,
           "parent": "A-schema",
           "file": "src/db/schema.ts",
-          "line": 1395,
+          "line": 1402,
           "owner": "schema.ts"
         }
       ],
@@ -76712,7 +76795,7 @@
           "primary": false,
           "parent": "A-schema",
           "file": "src/db/schema.ts",
-          "line": 1397,
+          "line": 1404,
           "owner": "schema.ts"
         }
       ],
@@ -76764,7 +76847,7 @@
           "primary": true,
           "parent": "A-schema",
           "file": "src/db/schema.ts",
-          "line": 1388,
+          "line": 1395,
           "owner": "schema.ts"
         }
       ],
@@ -76816,7 +76899,7 @@
           "primary": false,
           "parent": "A-schema",
           "file": "src/db/schema.ts",
-          "line": 1394,
+          "line": 1401,
           "owner": "schema.ts"
         }
       ],
@@ -76868,7 +76951,7 @@
           "primary": false,
           "parent": "A-schema",
           "file": "src/db/schema.ts",
-          "line": 1393,
+          "line": 1400,
           "owner": "schema.ts"
         }
       ],
@@ -76920,7 +77003,7 @@
           "primary": false,
           "parent": "A-schema",
           "file": "src/db/schema.ts",
-          "line": 1396,
+          "line": 1403,
           "owner": "schema.ts"
         }
       ],
@@ -76972,7 +77055,7 @@
           "primary": false,
           "parent": "A-schema",
           "file": "src/db/schema.ts",
-          "line": 1391,
+          "line": 1398,
           "owner": "schema.ts"
         }
       ],
@@ -77024,7 +77107,7 @@
           "primary": false,
           "parent": "A-schema",
           "file": "src/db/schema.ts",
-          "line": 1196,
+          "line": 1203,
           "owner": "schema.ts"
         }
       ],
@@ -77076,7 +77159,7 @@
           "primary": false,
           "parent": "A-schema",
           "file": "src/db/schema.ts",
-          "line": 1198,
+          "line": 1205,
           "owner": "schema.ts"
         }
       ],
@@ -77128,7 +77211,7 @@
           "primary": false,
           "parent": "A-schema",
           "file": "src/db/schema.ts",
-          "line": 1201,
+          "line": 1208,
           "owner": "schema.ts"
         }
       ],
@@ -77180,7 +77263,7 @@
           "primary": true,
           "parent": "A-schema",
           "file": "src/db/schema.ts",
-          "line": 1191,
+          "line": 1198,
           "owner": "schema.ts"
         }
       ],
@@ -77232,7 +77315,7 @@
           "primary": false,
           "parent": "A-schema",
           "file": "src/db/schema.ts",
-          "line": 1195,
+          "line": 1202,
           "owner": "schema.ts"
         }
       ],
@@ -77284,7 +77367,7 @@
           "primary": false,
           "parent": "A-schema",
           "file": "src/db/schema.ts",
-          "line": 1193,
+          "line": 1200,
           "owner": "schema.ts"
         }
       ],
@@ -77336,7 +77419,7 @@
           "primary": false,
           "parent": "A-schema",
           "file": "src/db/schema.ts",
-          "line": 1194,
+          "line": 1201,
           "owner": "schema.ts"
         }
       ],
@@ -77388,7 +77471,7 @@
           "primary": false,
           "parent": "A-schema",
           "file": "src/db/schema.ts",
-          "line": 1197,
+          "line": 1204,
           "owner": "schema.ts"
         }
       ],
@@ -77440,7 +77523,7 @@
           "primary": false,
           "parent": "A-schema",
           "file": "src/db/schema.ts",
-          "line": 1203,
+          "line": 1210,
           "owner": "schema.ts"
         }
       ],
@@ -77492,7 +77575,7 @@
           "primary": false,
           "parent": "A-schema",
           "file": "src/db/schema.ts",
-          "line": 1199,
+          "line": 1206,
           "owner": "schema.ts"
         }
       ],
@@ -77544,7 +77627,7 @@
           "primary": false,
           "parent": "A-schema",
           "file": "src/db/schema.ts",
-          "line": 1200,
+          "line": 1207,
           "owner": "schema.ts"
         }
       ],
@@ -77596,7 +77679,7 @@
           "primary": false,
           "parent": "A-schema",
           "file": "src/db/schema.ts",
-          "line": 1202,
+          "line": 1209,
           "owner": "schema.ts"
         }
       ],
@@ -77648,7 +77731,7 @@
           "primary": false,
           "parent": "A-schema",
           "file": "src/db/schema.ts",
-          "line": 1192,
+          "line": 1199,
           "owner": "schema.ts"
         }
       ],
@@ -77700,7 +77783,7 @@
           "primary": false,
           "parent": "A-schema",
           "file": "src/db/schema.ts",
-          "line": 1231,
+          "line": 1238,
           "owner": "schema.ts"
         }
       ],
@@ -77752,7 +77835,7 @@
           "primary": false,
           "parent": "A-schema",
           "file": "src/db/schema.ts",
-          "line": 1236,
+          "line": 1243,
           "owner": "schema.ts"
         }
       ],
@@ -77804,7 +77887,7 @@
           "primary": false,
           "parent": "A-schema",
           "file": "src/db/schema.ts",
-          "line": 1234,
+          "line": 1241,
           "owner": "schema.ts"
         }
       ],
@@ -77856,7 +77939,7 @@
           "primary": false,
           "parent": "A-schema",
           "file": "src/db/schema.ts",
-          "line": 1233,
+          "line": 1240,
           "owner": "schema.ts"
         }
       ],
@@ -77908,7 +77991,7 @@
           "primary": true,
           "parent": "A-schema",
           "file": "src/db/schema.ts",
-          "line": 1229,
+          "line": 1236,
           "owner": "schema.ts"
         }
       ],
@@ -77960,7 +78043,7 @@
           "primary": false,
           "parent": "A-schema",
           "file": "src/db/schema.ts",
-          "line": 1235,
+          "line": 1242,
           "owner": "schema.ts"
         }
       ],
@@ -78012,7 +78095,7 @@
           "primary": false,
           "parent": "A-schema",
           "file": "src/db/schema.ts",
-          "line": 1230,
+          "line": 1237,
           "owner": "schema.ts"
         }
       ],
@@ -78064,7 +78147,7 @@
           "primary": false,
           "parent": "A-schema",
           "file": "src/db/schema.ts",
-          "line": 1232,
+          "line": 1239,
           "owner": "schema.ts"
         }
       ],
@@ -78116,7 +78199,7 @@
           "primary": false,
           "parent": "A-schema",
           "file": "src/db/schema.ts",
-          "line": 1311,
+          "line": 1318,
           "owner": "schema.ts"
         }
       ],
@@ -78168,7 +78251,7 @@
           "primary": false,
           "parent": "A-schema",
           "file": "src/db/schema.ts",
-          "line": 1312,
+          "line": 1319,
           "owner": "schema.ts"
         }
       ],
@@ -78220,7 +78303,7 @@
           "primary": false,
           "parent": "A-schema",
           "file": "src/db/schema.ts",
-          "line": 1310,
+          "line": 1317,
           "owner": "schema.ts"
         }
       ],
@@ -78272,7 +78355,7 @@
           "primary": false,
           "parent": "A-schema",
           "file": "src/db/schema.ts",
-          "line": 1309,
+          "line": 1316,
           "owner": "schema.ts"
         }
       ],
@@ -78324,7 +78407,7 @@
           "primary": false,
           "parent": "A-schema",
           "file": "src/db/schema.ts",
-          "line": 1313,
+          "line": 1320,
           "owner": "schema.ts"
         }
       ],
@@ -78376,7 +78459,7 @@
           "primary": true,
           "parent": "A-schema",
           "file": "src/db/schema.ts",
-          "line": 1302,
+          "line": 1309,
           "owner": "schema.ts"
         }
       ],
@@ -78428,7 +78511,7 @@
           "primary": false,
           "parent": "A-schema",
           "file": "src/db/schema.ts",
-          "line": 1305,
+          "line": 1312,
           "owner": "schema.ts"
         }
       ],
@@ -78480,7 +78563,7 @@
           "primary": false,
           "parent": "A-schema",
           "file": "src/db/schema.ts",
-          "line": 1306,
+          "line": 1313,
           "owner": "schema.ts"
         }
       ],
@@ -78532,7 +78615,7 @@
           "primary": false,
           "parent": "A-schema",
           "file": "src/db/schema.ts",
-          "line": 1303,
+          "line": 1310,
           "owner": "schema.ts"
         }
       ],
@@ -78584,7 +78667,7 @@
           "primary": false,
           "parent": "A-schema",
           "file": "src/db/schema.ts",
-          "line": 1304,
+          "line": 1311,
           "owner": "schema.ts"
         }
       ],
@@ -78636,7 +78719,7 @@
           "primary": false,
           "parent": "A-schema",
           "file": "src/db/schema.ts",
-          "line": 1256,
+          "line": 1263,
           "owner": "schema.ts"
         }
       ],
@@ -78688,7 +78771,7 @@
           "primary": false,
           "parent": "A-schema",
           "file": "src/db/schema.ts",
-          "line": 1253,
+          "line": 1260,
           "owner": "schema.ts"
         }
       ],
@@ -78740,7 +78823,7 @@
           "primary": false,
           "parent": "A-schema",
           "file": "src/db/schema.ts",
-          "line": 1266,
+          "line": 1273,
           "owner": "schema.ts"
         }
       ],
@@ -78792,7 +78875,7 @@
           "primary": false,
           "parent": "A-schema",
           "file": "src/db/schema.ts",
-          "line": 1261,
+          "line": 1268,
           "owner": "schema.ts"
         }
       ],
@@ -78844,7 +78927,7 @@
           "primary": true,
           "parent": "A-schema",
           "file": "src/db/schema.ts",
-          "line": 1251,
+          "line": 1258,
           "owner": "schema.ts"
         }
       ],
@@ -78896,7 +78979,7 @@
           "primary": false,
           "parent": "A-schema",
           "file": "src/db/schema.ts",
-          "line": 1254,
+          "line": 1261,
           "owner": "schema.ts"
         }
       ],
@@ -78948,7 +79031,7 @@
           "primary": false,
           "parent": "A-schema",
           "file": "src/db/schema.ts",
-          "line": 1265,
+          "line": 1272,
           "owner": "schema.ts"
         }
       ],
@@ -79000,7 +79083,7 @@
           "primary": false,
           "parent": "A-schema",
           "file": "src/db/schema.ts",
-          "line": 1264,
+          "line": 1271,
           "owner": "schema.ts"
         }
       ],
@@ -79052,7 +79135,7 @@
           "primary": false,
           "parent": "A-schema",
           "file": "src/db/schema.ts",
-          "line": 1255,
+          "line": 1262,
           "owner": "schema.ts"
         }
       ],
@@ -79104,7 +79187,7 @@
           "primary": false,
           "parent": "A-schema",
           "file": "src/db/schema.ts",
-          "line": 1258,
+          "line": 1265,
           "owner": "schema.ts"
         }
       ],
@@ -79156,7 +79239,7 @@
           "primary": false,
           "parent": "A-schema",
           "file": "src/db/schema.ts",
-          "line": 1259,
+          "line": 1266,
           "owner": "schema.ts"
         }
       ],
@@ -79208,7 +79291,7 @@
           "primary": false,
           "parent": "A-schema",
           "file": "src/db/schema.ts",
-          "line": 1260,
+          "line": 1267,
           "owner": "schema.ts"
         }
       ],
@@ -79260,7 +79343,7 @@
           "primary": false,
           "parent": "A-schema",
           "file": "src/db/schema.ts",
-          "line": 1262,
+          "line": 1269,
           "owner": "schema.ts"
         }
       ],
@@ -79312,7 +79395,7 @@
           "primary": false,
           "parent": "A-schema",
           "file": "src/db/schema.ts",
-          "line": 1263,
+          "line": 1270,
           "owner": "schema.ts"
         }
       ],
@@ -79364,7 +79447,7 @@
           "primary": false,
           "parent": "A-schema",
           "file": "src/db/schema.ts",
-          "line": 1257,
+          "line": 1264,
           "owner": "schema.ts"
         }
       ],
@@ -79416,7 +79499,7 @@
           "primary": false,
           "parent": "A-schema",
           "file": "src/db/schema.ts",
-          "line": 1267,
+          "line": 1274,
           "owner": "schema.ts"
         }
       ],
@@ -79468,7 +79551,7 @@
           "primary": false,
           "parent": "A-schema",
           "file": "src/db/schema.ts",
-          "line": 1252,
+          "line": 1259,
           "owner": "schema.ts"
         }
       ],
@@ -79520,7 +79603,7 @@
           "primary": false,
           "parent": "A-schema",
           "file": "src/db/schema.ts",
-          "line": 1347,
+          "line": 1354,
           "owner": "schema.ts"
         }
       ],
@@ -79572,7 +79655,7 @@
           "primary": false,
           "parent": "A-schema",
           "file": "src/db/schema.ts",
-          "line": 1346,
+          "line": 1353,
           "owner": "schema.ts"
         }
       ],
@@ -79624,7 +79707,7 @@
           "primary": false,
           "parent": "A-schema",
           "file": "src/db/schema.ts",
-          "line": 1345,
+          "line": 1352,
           "owner": "schema.ts"
         }
       ],
@@ -79676,7 +79759,7 @@
           "primary": false,
           "parent": "A-schema",
           "file": "src/db/schema.ts",
-          "line": 1348,
+          "line": 1355,
           "owner": "schema.ts"
         }
       ],
@@ -79728,7 +79811,7 @@
           "primary": true,
           "parent": "A-schema",
           "file": "src/db/schema.ts",
-          "line": 1339,
+          "line": 1346,
           "owner": "schema.ts"
         }
       ],
@@ -79780,7 +79863,7 @@
           "primary": false,
           "parent": "A-schema",
           "file": "src/db/schema.ts",
-          "line": 1343,
+          "line": 1350,
           "owner": "schema.ts"
         }
       ],
@@ -79832,7 +79915,7 @@
           "primary": false,
           "parent": "A-schema",
           "file": "src/db/schema.ts",
-          "line": 1344,
+          "line": 1351,
           "owner": "schema.ts"
         }
       ],
@@ -79884,7 +79967,7 @@
           "primary": false,
           "parent": "A-schema",
           "file": "src/db/schema.ts",
-          "line": 1341,
+          "line": 1348,
           "owner": "schema.ts"
         }
       ],
@@ -79936,7 +80019,7 @@
           "primary": false,
           "parent": "A-schema",
           "file": "src/db/schema.ts",
-          "line": 1342,
+          "line": 1349,
           "owner": "schema.ts"
         }
       ],
@@ -79988,7 +80071,7 @@
           "primary": false,
           "parent": "A-schema",
           "file": "src/db/schema.ts",
-          "line": 1340,
+          "line": 1347,
           "owner": "schema.ts"
         }
       ],
@@ -80040,7 +80123,7 @@
           "primary": false,
           "parent": "A-schema",
           "file": "src/db/schema.ts",
-          "line": 1079,
+          "line": 1086,
           "owner": "schema.ts"
         }
       ],
@@ -80092,7 +80175,7 @@
           "primary": false,
           "parent": "A-schema",
           "file": "src/db/schema.ts",
-          "line": 1078,
+          "line": 1085,
           "owner": "schema.ts"
         }
       ],
@@ -80144,7 +80227,7 @@
           "primary": false,
           "parent": "A-schema",
           "file": "src/db/schema.ts",
-          "line": 1069,
+          "line": 1076,
           "owner": "schema.ts"
         }
       ],
@@ -80196,7 +80279,7 @@
           "primary": false,
           "parent": "A-schema",
           "file": "src/db/schema.ts",
-          "line": 1070,
+          "line": 1077,
           "owner": "schema.ts"
         }
       ],
@@ -80248,7 +80331,7 @@
           "primary": false,
           "parent": "A-schema",
           "file": "src/db/schema.ts",
-          "line": 1074,
+          "line": 1081,
           "owner": "schema.ts"
         }
       ],
@@ -80300,7 +80383,7 @@
           "primary": false,
           "parent": "A-schema",
           "file": "src/db/schema.ts",
-          "line": 1073,
+          "line": 1080,
           "owner": "schema.ts"
         }
       ],
@@ -80352,7 +80435,7 @@
           "primary": true,
           "parent": "A-schema",
           "file": "src/db/schema.ts",
-          "line": 1061,
+          "line": 1068,
           "owner": "schema.ts"
         }
       ],
@@ -80404,7 +80487,7 @@
           "primary": false,
           "parent": "A-schema",
           "file": "src/db/schema.ts",
-          "line": 1066,
+          "line": 1073,
           "owner": "schema.ts"
         }
       ],
@@ -80456,7 +80539,7 @@
           "primary": false,
           "parent": "A-schema",
           "file": "src/db/schema.ts",
-          "line": 1071,
+          "line": 1078,
           "owner": "schema.ts"
         }
       ],
@@ -80508,7 +80591,7 @@
           "primary": false,
           "parent": "A-schema",
           "file": "src/db/schema.ts",
-          "line": 1072,
+          "line": 1079,
           "owner": "schema.ts"
         }
       ],
@@ -80560,7 +80643,7 @@
           "primary": false,
           "parent": "A-schema",
           "file": "src/db/schema.ts",
-          "line": 1067,
+          "line": 1074,
           "owner": "schema.ts"
         }
       ],
@@ -80612,7 +80695,7 @@
           "primary": false,
           "parent": "A-schema",
           "file": "src/db/schema.ts",
-          "line": 1068,
+          "line": 1075,
           "owner": "schema.ts"
         }
       ],
@@ -80664,7 +80747,7 @@
           "primary": false,
           "parent": "A-schema",
           "file": "src/db/schema.ts",
-          "line": 1076,
+          "line": 1083,
           "owner": "schema.ts"
         }
       ],
@@ -80716,7 +80799,7 @@
           "primary": false,
           "parent": "A-schema",
           "file": "src/db/schema.ts",
-          "line": 1077,
+          "line": 1084,
           "owner": "schema.ts"
         }
       ],
@@ -80768,7 +80851,7 @@
           "primary": false,
           "parent": "A-schema",
           "file": "src/db/schema.ts",
-          "line": 1075,
+          "line": 1082,
           "owner": "schema.ts"
         }
       ],
@@ -80820,7 +80903,7 @@
           "primary": false,
           "parent": "A-schema",
           "file": "src/db/schema.ts",
-          "line": 1080,
+          "line": 1087,
           "owner": "schema.ts"
         }
       ],
@@ -80872,7 +80955,7 @@
           "primary": false,
           "parent": "A-schema",
           "file": "src/db/schema.ts",
-          "line": 1065,
+          "line": 1072,
           "owner": "schema.ts"
         }
       ],
@@ -80924,7 +81007,7 @@
           "primary": false,
           "parent": "A-schema",
           "file": "src/db/schema.ts",
-          "line": 1127,
+          "line": 1134,
           "owner": "schema.ts"
         }
       ],
@@ -80976,7 +81059,7 @@
           "primary": false,
           "parent": "A-schema",
           "file": "src/db/schema.ts",
-          "line": 1126,
+          "line": 1133,
           "owner": "schema.ts"
         }
       ],
@@ -81028,7 +81111,7 @@
           "primary": true,
           "parent": "A-schema",
           "file": "src/db/schema.ts",
-          "line": 1118,
+          "line": 1125,
           "owner": "schema.ts"
         }
       ],
@@ -81080,7 +81163,7 @@
           "primary": false,
           "parent": "A-schema",
           "file": "src/db/schema.ts",
-          "line": 1122,
+          "line": 1129,
           "owner": "schema.ts"
         }
       ],
@@ -81132,7 +81215,7 @@
           "primary": false,
           "parent": "A-schema",
           "file": "src/db/schema.ts",
-          "line": 1123,
+          "line": 1130,
           "owner": "schema.ts"
         }
       ],
@@ -81184,7 +81267,7 @@
           "primary": false,
           "parent": "A-schema",
           "file": "src/db/schema.ts",
-          "line": 1129,
+          "line": 1136,
           "owner": "schema.ts"
         }
       ],
@@ -81236,7 +81319,7 @@
           "primary": false,
           "parent": "A-schema",
           "file": "src/db/schema.ts",
-          "line": 1124,
+          "line": 1131,
           "owner": "schema.ts"
         }
       ],
@@ -81288,7 +81371,7 @@
           "primary": false,
           "parent": "A-schema",
           "file": "src/db/schema.ts",
-          "line": 1125,
+          "line": 1132,
           "owner": "schema.ts"
         }
       ],
@@ -81340,7 +81423,7 @@
           "primary": false,
           "parent": "A-schema",
           "file": "src/db/schema.ts",
-          "line": 1128,
+          "line": 1135,
           "owner": "schema.ts"
         }
       ],
@@ -81392,7 +81475,7 @@
           "primary": false,
           "parent": "A-schema",
           "file": "src/db/schema.ts",
-          "line": 1166,
+          "line": 1173,
           "owner": "schema.ts"
         }
       ],
@@ -81444,7 +81527,7 @@
           "primary": true,
           "parent": "A-schema",
           "file": "src/db/schema.ts",
-          "line": 1159,
+          "line": 1166,
           "owner": "schema.ts"
         }
       ],
@@ -81496,7 +81579,7 @@
           "primary": false,
           "parent": "A-schema",
           "file": "src/db/schema.ts",
-          "line": 1163,
+          "line": 1170,
           "owner": "schema.ts"
         }
       ],
@@ -81548,7 +81631,7 @@
           "primary": false,
           "parent": "A-schema",
           "file": "src/db/schema.ts",
-          "line": 1164,
+          "line": 1171,
           "owner": "schema.ts"
         }
       ],
@@ -81600,7 +81683,7 @@
           "primary": false,
           "parent": "A-schema",
           "file": "src/db/schema.ts",
-          "line": 1165,
+          "line": 1172,
           "owner": "schema.ts"
         }
       ],
@@ -81652,7 +81735,7 @@
           "primary": false,
           "parent": "A-schema",
           "file": "src/db/schema.ts",
-          "line": 1004,
+          "line": 1011,
           "owner": "schema.ts"
         }
       ],
@@ -81704,7 +81787,7 @@
           "primary": true,
           "parent": "A-schema",
           "file": "src/db/schema.ts",
-          "line": 1002,
+          "line": 1009,
           "owner": "schema.ts"
         }
       ],
@@ -81756,7 +81839,7 @@
           "primary": true,
           "parent": "A-schema",
           "file": "src/db/schema.ts",
-          "line": 1003,
+          "line": 1010,
           "owner": "schema.ts"
         }
       ],
@@ -81808,7 +81891,7 @@
           "primary": false,
           "parent": "A-schema",
           "file": "src/db/schema.ts",
-          "line": 1034,
+          "line": 1041,
           "owner": "schema.ts"
         }
       ],
@@ -81860,7 +81943,7 @@
           "primary": true,
           "parent": "A-schema",
           "file": "src/db/schema.ts",
-          "line": 1032,
+          "line": 1039,
           "owner": "schema.ts"
         }
       ],
@@ -81912,7 +81995,7 @@
           "primary": true,
           "parent": "A-schema",
           "file": "src/db/schema.ts",
-          "line": 1033,
+          "line": 1040,
           "owner": "schema.ts"
         }
       ],
@@ -81964,7 +82047,7 @@
           "primary": false,
           "parent": "A-schema",
           "file": "src/db/schema.ts",
-          "line": 943,
+          "line": 950,
           "owner": "schema.ts"
         }
       ],
@@ -82016,7 +82099,7 @@
           "primary": false,
           "parent": "A-schema",
           "file": "src/db/schema.ts",
-          "line": 953,
+          "line": 960,
           "owner": "schema.ts"
         }
       ],
@@ -82068,7 +82151,7 @@
           "primary": false,
           "parent": "A-schema",
           "file": "src/db/schema.ts",
-          "line": 945,
+          "line": 952,
           "owner": "schema.ts"
         }
       ],
@@ -82120,7 +82203,7 @@
           "primary": false,
           "parent": "A-schema",
           "file": "src/db/schema.ts",
-          "line": 954,
+          "line": 961,
           "owner": "schema.ts"
         }
       ],
@@ -82224,7 +82307,7 @@
           "primary": false,
           "parent": "A-schema",
           "file": "src/db/schema.ts",
-          "line": 949,
+          "line": 956,
           "owner": "schema.ts"
         }
       ],
@@ -82276,7 +82359,7 @@
           "primary": false,
           "parent": "A-schema",
           "file": "src/db/schema.ts",
-          "line": 955,
+          "line": 962,
           "owner": "schema.ts"
         }
       ],
@@ -82328,7 +82411,7 @@
           "primary": false,
           "parent": "A-schema",
           "file": "src/db/schema.ts",
-          "line": 952,
+          "line": 959,
           "owner": "schema.ts"
         }
       ],
@@ -82380,11 +82463,48 @@
           "primary": false,
           "parent": "A-schema",
           "file": "src/db/schema.ts",
-          "line": 951,
+          "line": 958,
           "owner": "schema.ts"
         }
       ],
       "multiple": true,
+      "conflict": false
+    },
+    {
+      "column": "public.planner_style_publication.sourcePublicationId",
+      "declarations": [
+        {
+          "schema": "public",
+          "table": "planner_style_publication",
+          "name": "sourcePublicationId",
+          "type": "text",
+          "declaredType": "text",
+          "nullable": true,
+          "default": null,
+          "constraints": "text",
+          "primary": false,
+          "parent": "A",
+          "file": "drizzle/0018_publicazione_provenienza.sql",
+          "line": 9,
+          "owner": "0018_publicazione_provenienza"
+        },
+        {
+          "schema": "public",
+          "table": "planner_style_publication",
+          "name": "sourcePublicationId",
+          "type": "text",
+          "declaredType": "text",
+          "nullable": true,
+          "default": null,
+          "constraints": "text",
+          "primary": false,
+          "parent": "A-schema",
+          "file": "src/db/schema.ts",
+          "line": 949,
+          "owner": "schema.ts"
+        }
+      ],
+      "multiple": false,
       "conflict": false
     },
     {
@@ -82484,7 +82604,7 @@
           "primary": false,
           "parent": "A-schema",
           "file": "src/db/schema.ts",
-          "line": 950,
+          "line": 957,
           "owner": "schema.ts"
         }
       ],
@@ -82536,7 +82656,7 @@
           "primary": false,
           "parent": "A-schema",
           "file": "src/db/schema.ts",
-          "line": 944,
+          "line": 951,
           "owner": "schema.ts"
         }
       ],
@@ -82588,7 +82708,7 @@
           "primary": false,
           "parent": "A-schema",
           "file": "src/db/schema.ts",
-          "line": 956,
+          "line": 963,
           "owner": "schema.ts"
         }
       ],
@@ -82640,7 +82760,7 @@
           "primary": false,
           "parent": "A-schema",
           "file": "src/db/schema.ts",
-          "line": 957,
+          "line": 964,
           "owner": "schema.ts"
         }
       ],
@@ -90029,7 +90149,7 @@
           "primary": false,
           "parent": "A-schema",
           "file": "src/db/schema.ts",
-          "line": 1457,
+          "line": 1464,
           "owner": "schema.ts"
         }
       ],
@@ -90081,7 +90201,7 @@
           "primary": false,
           "parent": "A-schema",
           "file": "src/db/schema.ts",
-          "line": 1459,
+          "line": 1466,
           "owner": "schema.ts"
         }
       ],
@@ -90133,7 +90253,7 @@
           "primary": true,
           "parent": "A-schema",
           "file": "src/db/schema.ts",
-          "line": 1448,
+          "line": 1455,
           "owner": "schema.ts"
         }
       ],
@@ -90185,7 +90305,7 @@
           "primary": false,
           "parent": "A-schema",
           "file": "src/db/schema.ts",
-          "line": 1456,
+          "line": 1463,
           "owner": "schema.ts"
         }
       ],
@@ -90237,7 +90357,7 @@
           "primary": false,
           "parent": "A-schema",
           "file": "src/db/schema.ts",
-          "line": 1458,
+          "line": 1465,
           "owner": "schema.ts"
         }
       ],
@@ -90289,7 +90409,7 @@
           "primary": false,
           "parent": "A-schema",
           "file": "src/db/schema.ts",
-          "line": 1453,
+          "line": 1460,
           "owner": "schema.ts"
         }
       ],
@@ -90341,7 +90461,7 @@
           "primary": false,
           "parent": "A-schema",
           "file": "src/db/schema.ts",
-          "line": 1455,
+          "line": 1462,
           "owner": "schema.ts"
         }
       ],
@@ -90393,7 +90513,7 @@
           "primary": false,
           "parent": "A-schema",
           "file": "src/db/schema.ts",
-          "line": 1451,
+          "line": 1458,
           "owner": "schema.ts"
         }
       ],
@@ -90445,7 +90565,7 @@
           "primary": true,
           "parent": "A-schema",
           "file": "src/db/schema.ts",
-          "line": 1409,
+          "line": 1416,
           "owner": "schema.ts"
         }
       ],
@@ -90497,7 +90617,7 @@
           "primary": false,
           "parent": "A-schema",
           "file": "src/db/schema.ts",
-          "line": 1410,
+          "line": 1417,
           "owner": "schema.ts"
         }
       ],
@@ -90549,7 +90669,7 @@
           "primary": false,
           "parent": "A-schema",
           "file": "src/db/schema.ts",
-          "line": 1411,
+          "line": 1418,
           "owner": "schema.ts"
         }
       ],
@@ -100545,6 +100665,12 @@
       "action": "gia nello snapshot: vedi SQL generato"
     },
     {
+      "column": "public.planner_style_publication.sourcePublicationId",
+      "snapshot": true,
+      "schema": true,
+      "action": "gia nello snapshot: vedi SQL generato"
+    },
+    {
       "column": "public.planner_style_publication.sourceStyleId",
       "snapshot": true,
       "schema": true,
@@ -104860,6 +104986,17 @@
           {
             "file": "drizzle/0017_unita_misura.sql",
             "line": 14
+          }
+        ]
+      },
+      {
+        "parent": "A",
+        "sql": "-- 0018 · voce 190-r (lettera 393): la provenienza delle PUBBLICAZIONI.\n-- Il residuo della 297 (verdetto voce 190): le revisioni pubblicate di uno\n-- stile NON ereditavano la provenienza — la catena «da dove viene» si perdeva\n-- alla prima pubblicazione. La colonna eredita planner_style.sourcePublicationId\n-- alla creazione e a ogni revisione (la scrive la rotta publish). NULL =\n-- stile originale dell'autore. Idempotente. Applicata dal migratore 194.\n-- ⚠️ 0018 al ribase alla fusione (regola 6 del giro): il numero si riassesta\n-- se la fusione porta altre migrazioni prima (la 391 usa 0018 sul SUO ramo).\nALTER TABLE \"planner_style_publication\" ADD COLUMN IF NOT EXISTS \"sourcePublicationId\" text;",
+        "ddl": true,
+        "source": [
+          {
+            "file": "drizzle/0018_publicazione_provenienza.sql",
+            "line": 1
           }
         ]
       },
@@ -114497,6 +114634,23 @@
               "length": null,
               "precision": 32,
               "scale": 0,
+              "datetimePrecision": null,
+              "identity": "NO",
+              "generated": "NEVER",
+              "expression": null,
+              "collation": null
+            },
+            {
+              "schema": "public",
+              "table": "planner_style_publication",
+              "name": "sourcePublicationId",
+              "type": "text",
+              "udt": "text",
+              "nullable": true,
+              "default": null,
+              "length": null,
+              "precision": null,
+              "scale": null,
               "datetimePrecision": null,
               "identity": "NO",
               "generated": "NEVER",
@@ -131776,6 +131930,23 @@
               "length": null,
               "precision": 32,
               "scale": 0,
+              "datetimePrecision": null,
+              "identity": "NO",
+              "generated": "NEVER",
+              "expression": null,
+              "collation": null
+            },
+            {
+              "schema": "public",
+              "table": "planner_style_publication",
+              "name": "sourcePublicationId",
+              "type": "text",
+              "udt": "text",
+              "nullable": true,
+              "default": null,
+              "length": null,
+              "precision": null,
+              "scale": null,
               "datetimePrecision": null,
               "identity": "NO",
               "generated": "NEVER",
@@ -154962,6 +155133,23 @@
               "length": null,
               "precision": 32,
               "scale": 0,
+              "datetimePrecision": null,
+              "identity": "NO",
+              "generated": "NEVER",
+              "expression": null,
+              "collation": null
+            },
+            {
+              "schema": "public",
+              "table": "planner_style_publication",
+              "name": "sourcePublicationId",
+              "type": "text",
+              "udt": "text",
+              "nullable": true,
+              "default": null,
+              "length": null,
+              "precision": null,
+              "scale": null,
               "datetimePrecision": null,
               "identity": "NO",
               "generated": "NEVER",
@@ -178318,6 +178506,23 @@
             {
               "schema": "public",
               "table": "planner_style_publication",
+              "name": "sourcePublicationId",
+              "type": "text",
+              "udt": "text",
+              "nullable": true,
+              "default": null,
+              "length": null,
+              "precision": null,
+              "scale": null,
+              "datetimePrecision": null,
+              "identity": "NO",
+              "generated": "NEVER",
+              "expression": null,
+              "collation": null
+            },
+            {
+              "schema": "public",
+              "table": "planner_style_publication",
               "name": "sourceStyleId",
               "type": "text",
               "udt": "text",
@@ -197603,6 +197808,12 @@
                 "primaryKey": false,
                 "notNull": true
               },
+              "sourcePublicationId": {
+                "name": "sourcePublicationId",
+                "type": "text",
+                "primaryKey": false,
+                "notNull": false
+              },
               "authorId": {
                 "name": "authorId",
                 "type": "text",
@@ -200153,10 +200364,12 @@
           "tables": {},
           "columns": {}
         },
-        "id": "b14be6f9-46c3-4c81-8f1a-ee6b1b237a0a",
+        "id": "97077771-f899-42fe-ab8a-18e31128ab8f",
         "prevId": "00000000-0000-0000-0000-000000000000"
       },
       "previous": {
+        "id": "4a9d1c18-bd8d-4b2c-8477-b3e4db333e27",
+        "prevId": "6f489281-ab7d-4563-bf47-0d8da87b156a",
         "version": "7",
         "dialect": "postgresql",
         "tables": {
@@ -203656,6 +203869,12 @@
                 "primaryKey": false,
                 "notNull": true
               },
+              "sourcePublicationId": {
+                "name": "sourcePublicationId",
+                "type": "text",
+                "primaryKey": false,
+                "notNull": false
+              },
               "authorId": {
                 "name": "authorId",
                 "type": "text",
@@ -206202,12 +206421,10 @@
         "policies": {},
         "views": {},
         "_meta": {
+          "columns": {},
           "schemas": {},
-          "tables": {},
-          "columns": {}
-        },
-        "id": "6f489281-ab7d-4563-bf47-0d8da87b156a",
-        "prevId": "1899159d-b346-48b7-b91e-a551555a0d2d"
+          "tables": {}
+        }
       },
       "sql": [],
       "declarations": [
@@ -207108,7 +207325,7 @@
           "primary": true,
           "parent": "A-schema",
           "file": "src/db/schema.ts",
-          "line": 1471,
+          "line": 1478,
           "owner": "schema.ts"
         },
         {
@@ -207123,7 +207340,7 @@
           "primary": true,
           "parent": "A-schema",
           "file": "src/db/schema.ts",
-          "line": 1472,
+          "line": 1479,
           "owner": "schema.ts"
         },
         {
@@ -207138,7 +207355,7 @@
           "primary": true,
           "parent": "A-schema",
           "file": "src/db/schema.ts",
-          "line": 1473,
+          "line": 1480,
           "owner": "schema.ts"
         },
         {
@@ -207153,7 +207370,7 @@
           "primary": false,
           "parent": "A-schema",
           "file": "src/db/schema.ts",
-          "line": 1474,
+          "line": 1481,
           "owner": "schema.ts"
         },
         {
@@ -207168,7 +207385,7 @@
           "primary": false,
           "parent": "A-schema",
           "file": "src/db/schema.ts",
-          "line": 1475,
+          "line": 1482,
           "owner": "schema.ts"
         },
         {
@@ -207318,7 +207535,7 @@
           "primary": true,
           "parent": "A-schema",
           "file": "src/db/schema.ts",
-          "line": 1492,
+          "line": 1499,
           "owner": "schema.ts"
         },
         {
@@ -207333,7 +207550,7 @@
           "primary": false,
           "parent": "A-schema",
           "file": "src/db/schema.ts",
-          "line": 1498,
+          "line": 1505,
           "owner": "schema.ts"
         },
         {
@@ -207348,7 +207565,7 @@
           "primary": false,
           "parent": "A-schema",
           "file": "src/db/schema.ts",
-          "line": 1499,
+          "line": 1506,
           "owner": "schema.ts"
         },
         {
@@ -207363,7 +207580,7 @@
           "primary": false,
           "parent": "A-schema",
           "file": "src/db/schema.ts",
-          "line": 1500,
+          "line": 1507,
           "owner": "schema.ts"
         },
         {
@@ -207378,7 +207595,7 @@
           "primary": false,
           "parent": "A-schema",
           "file": "src/db/schema.ts",
-          "line": 1502,
+          "line": 1509,
           "owner": "schema.ts"
         },
         {
@@ -207393,7 +207610,7 @@
           "primary": false,
           "parent": "A-schema",
           "file": "src/db/schema.ts",
-          "line": 1504,
+          "line": 1511,
           "owner": "schema.ts"
         },
         {
@@ -207408,7 +207625,7 @@
           "primary": false,
           "parent": "A-schema",
           "file": "src/db/schema.ts",
-          "line": 1505,
+          "line": 1512,
           "owner": "schema.ts"
         },
         {
@@ -207423,7 +207640,7 @@
           "primary": false,
           "parent": "A-schema",
           "file": "src/db/schema.ts",
-          "line": 1507,
+          "line": 1514,
           "owner": "schema.ts"
         },
         {
@@ -207438,7 +207655,7 @@
           "primary": false,
           "parent": "A-schema",
           "file": "src/db/schema.ts",
-          "line": 1509,
+          "line": 1516,
           "owner": "schema.ts"
         },
         {
@@ -207453,7 +207670,7 @@
           "primary": false,
           "parent": "A-schema",
           "file": "src/db/schema.ts",
-          "line": 1510,
+          "line": 1517,
           "owner": "schema.ts"
         },
         {
@@ -207468,7 +207685,7 @@
           "primary": false,
           "parent": "A-schema",
           "file": "src/db/schema.ts",
-          "line": 1511,
+          "line": 1518,
           "owner": "schema.ts"
         },
         {
@@ -207783,7 +208000,7 @@
           "primary": true,
           "parent": "A-schema",
           "file": "src/db/schema.ts",
-          "line": 1435,
+          "line": 1442,
           "owner": "schema.ts"
         },
         {
@@ -207798,7 +208015,7 @@
           "primary": false,
           "parent": "A-schema",
           "file": "src/db/schema.ts",
-          "line": 1436,
+          "line": 1443,
           "owner": "schema.ts"
         },
         {
@@ -207813,7 +208030,7 @@
           "primary": false,
           "parent": "A-schema",
           "file": "src/db/schema.ts",
-          "line": 1437,
+          "line": 1444,
           "owner": "schema.ts"
         },
         {
@@ -207828,7 +208045,7 @@
           "primary": false,
           "parent": "A-schema",
           "file": "src/db/schema.ts",
-          "line": 1438,
+          "line": 1445,
           "owner": "schema.ts"
         },
         {
@@ -207843,7 +208060,7 @@
           "primary": false,
           "parent": "A-schema",
           "file": "src/db/schema.ts",
-          "line": 1439,
+          "line": 1446,
           "owner": "schema.ts"
         },
         {
@@ -207858,7 +208075,7 @@
           "primary": false,
           "parent": "A-schema",
           "file": "src/db/schema.ts",
-          "line": 1440,
+          "line": 1447,
           "owner": "schema.ts"
         },
         {
@@ -207873,7 +208090,7 @@
           "primary": false,
           "parent": "A-schema",
           "file": "src/db/schema.ts",
-          "line": 1441,
+          "line": 1448,
           "owner": "schema.ts"
         },
         {
@@ -207888,7 +208105,7 @@
           "primary": false,
           "parent": "A-schema",
           "file": "src/db/schema.ts",
-          "line": 1442,
+          "line": 1449,
           "owner": "schema.ts"
         },
         {
@@ -207903,7 +208120,7 @@
           "primary": false,
           "parent": "A-schema",
           "file": "src/db/schema.ts",
-          "line": 1443,
+          "line": 1450,
           "owner": "schema.ts"
         },
         {
@@ -207918,7 +208135,7 @@
           "primary": true,
           "parent": "A-schema",
           "file": "src/db/schema.ts",
-          "line": 1523,
+          "line": 1530,
           "owner": "schema.ts"
         },
         {
@@ -207933,7 +208150,7 @@
           "primary": false,
           "parent": "A-schema",
           "file": "src/db/schema.ts",
-          "line": 1524,
+          "line": 1531,
           "owner": "schema.ts"
         },
         {
@@ -207948,7 +208165,7 @@
           "primary": false,
           "parent": "A-schema",
           "file": "src/db/schema.ts",
-          "line": 1525,
+          "line": 1532,
           "owner": "schema.ts"
         },
         {
@@ -207963,7 +208180,7 @@
           "primary": false,
           "parent": "A-schema",
           "file": "src/db/schema.ts",
-          "line": 1526,
+          "line": 1533,
           "owner": "schema.ts"
         },
         {
@@ -207978,7 +208195,7 @@
           "primary": false,
           "parent": "A-schema",
           "file": "src/db/schema.ts",
-          "line": 1527,
+          "line": 1534,
           "owner": "schema.ts"
         },
         {
@@ -207993,7 +208210,7 @@
           "primary": false,
           "parent": "A-schema",
           "file": "src/db/schema.ts",
-          "line": 1528,
+          "line": 1535,
           "owner": "schema.ts"
         },
         {
@@ -208008,7 +208225,7 @@
           "primary": false,
           "parent": "A-schema",
           "file": "src/db/schema.ts",
-          "line": 1529,
+          "line": 1536,
           "owner": "schema.ts"
         },
         {
@@ -208023,7 +208240,7 @@
           "primary": false,
           "parent": "A-schema",
           "file": "src/db/schema.ts",
-          "line": 1530,
+          "line": 1537,
           "owner": "schema.ts"
         },
         {
@@ -208863,7 +209080,7 @@
           "primary": true,
           "parent": "A-schema",
           "file": "src/db/schema.ts",
-          "line": 1421,
+          "line": 1428,
           "owner": "schema.ts"
         },
         {
@@ -208878,7 +209095,7 @@
           "primary": false,
           "parent": "A-schema",
           "file": "src/db/schema.ts",
-          "line": 1422,
+          "line": 1429,
           "owner": "schema.ts"
         },
         {
@@ -208893,7 +209110,7 @@
           "primary": false,
           "parent": "A-schema",
           "file": "src/db/schema.ts",
-          "line": 1423,
+          "line": 1430,
           "owner": "schema.ts"
         },
         {
@@ -208908,7 +209125,7 @@
           "primary": false,
           "parent": "A-schema",
           "file": "src/db/schema.ts",
-          "line": 1424,
+          "line": 1431,
           "owner": "schema.ts"
         },
         {
@@ -208923,7 +209140,7 @@
           "primary": false,
           "parent": "A-schema",
           "file": "src/db/schema.ts",
-          "line": 1425,
+          "line": 1432,
           "owner": "schema.ts"
         },
         {
@@ -208938,7 +209155,7 @@
           "primary": true,
           "parent": "A-schema",
           "file": "src/db/schema.ts",
-          "line": 1388,
+          "line": 1395,
           "owner": "schema.ts"
         },
         {
@@ -208953,7 +209170,7 @@
           "primary": false,
           "parent": "A-schema",
           "file": "src/db/schema.ts",
-          "line": 1391,
+          "line": 1398,
           "owner": "schema.ts"
         },
         {
@@ -208968,7 +209185,7 @@
           "primary": false,
           "parent": "A-schema",
           "file": "src/db/schema.ts",
-          "line": 1393,
+          "line": 1400,
           "owner": "schema.ts"
         },
         {
@@ -208983,7 +209200,7 @@
           "primary": false,
           "parent": "A-schema",
           "file": "src/db/schema.ts",
-          "line": 1394,
+          "line": 1401,
           "owner": "schema.ts"
         },
         {
@@ -208998,7 +209215,7 @@
           "primary": false,
           "parent": "A-schema",
           "file": "src/db/schema.ts",
-          "line": 1395,
+          "line": 1402,
           "owner": "schema.ts"
         },
         {
@@ -209013,7 +209230,7 @@
           "primary": false,
           "parent": "A-schema",
           "file": "src/db/schema.ts",
-          "line": 1396,
+          "line": 1403,
           "owner": "schema.ts"
         },
         {
@@ -209028,7 +209245,7 @@
           "primary": false,
           "parent": "A-schema",
           "file": "src/db/schema.ts",
-          "line": 1397,
+          "line": 1404,
           "owner": "schema.ts"
         },
         {
@@ -209043,118 +209260,13 @@
           "primary": true,
           "parent": "A-schema",
           "file": "src/db/schema.ts",
-          "line": 1191,
-          "owner": "schema.ts"
-        },
-        {
-          "schema": "public",
-          "table": "planner_calendar_connection",
-          "name": "userId",
-          "type": "text",
-          "declaredType": "text",
-          "nullable": false,
-          "default": null,
-          "constraints": "text NOT NULL",
-          "primary": false,
-          "parent": "A-schema",
-          "file": "src/db/schema.ts",
-          "line": 1192,
-          "owner": "schema.ts"
-        },
-        {
-          "schema": "public",
-          "table": "planner_calendar_connection",
-          "name": "provider",
-          "type": "text",
-          "declaredType": "text",
-          "nullable": false,
-          "default": null,
-          "constraints": "text NOT NULL",
-          "primary": false,
-          "parent": "A-schema",
-          "file": "src/db/schema.ts",
-          "line": 1193,
-          "owner": "schema.ts"
-        },
-        {
-          "schema": "public",
-          "table": "planner_calendar_connection",
-          "name": "providerAccountHash",
-          "type": "text",
-          "declaredType": "text",
-          "nullable": false,
-          "default": null,
-          "constraints": "text NOT NULL",
-          "primary": false,
-          "parent": "A-schema",
-          "file": "src/db/schema.ts",
-          "line": 1194,
-          "owner": "schema.ts"
-        },
-        {
-          "schema": "public",
-          "table": "planner_calendar_connection",
-          "name": "label",
-          "type": "text",
-          "declaredType": "text",
-          "nullable": false,
-          "default": null,
-          "constraints": "text NOT NULL",
-          "primary": false,
-          "parent": "A-schema",
-          "file": "src/db/schema.ts",
-          "line": 1195,
-          "owner": "schema.ts"
-        },
-        {
-          "schema": "public",
-          "table": "planner_calendar_connection",
-          "name": "accessTokenEncrypted",
-          "type": "text",
-          "declaredType": "text",
-          "nullable": false,
-          "default": null,
-          "constraints": "text NOT NULL",
-          "primary": false,
-          "parent": "A-schema",
-          "file": "src/db/schema.ts",
-          "line": 1196,
-          "owner": "schema.ts"
-        },
-        {
-          "schema": "public",
-          "table": "planner_calendar_connection",
-          "name": "refreshTokenEncrypted",
-          "type": "text",
-          "declaredType": "text",
-          "nullable": false,
-          "default": "''",
-          "constraints": "text DEFAULT '' NOT NULL",
-          "primary": false,
-          "parent": "A-schema",
-          "file": "src/db/schema.ts",
-          "line": 1197,
-          "owner": "schema.ts"
-        },
-        {
-          "schema": "public",
-          "table": "planner_calendar_connection",
-          "name": "accessTokenExpiresAt",
-          "type": "timestamp without time zone",
-          "declaredType": "timestamp",
-          "nullable": false,
-          "default": null,
-          "constraints": "timestamp NOT NULL",
-          "primary": false,
-          "parent": "A-schema",
-          "file": "src/db/schema.ts",
           "line": 1198,
           "owner": "schema.ts"
         },
         {
           "schema": "public",
           "table": "planner_calendar_connection",
-          "name": "scopes",
+          "name": "userId",
           "type": "text",
           "declaredType": "text",
           "nullable": false,
@@ -209169,6 +209281,111 @@
         {
           "schema": "public",
           "table": "planner_calendar_connection",
+          "name": "provider",
+          "type": "text",
+          "declaredType": "text",
+          "nullable": false,
+          "default": null,
+          "constraints": "text NOT NULL",
+          "primary": false,
+          "parent": "A-schema",
+          "file": "src/db/schema.ts",
+          "line": 1200,
+          "owner": "schema.ts"
+        },
+        {
+          "schema": "public",
+          "table": "planner_calendar_connection",
+          "name": "providerAccountHash",
+          "type": "text",
+          "declaredType": "text",
+          "nullable": false,
+          "default": null,
+          "constraints": "text NOT NULL",
+          "primary": false,
+          "parent": "A-schema",
+          "file": "src/db/schema.ts",
+          "line": 1201,
+          "owner": "schema.ts"
+        },
+        {
+          "schema": "public",
+          "table": "planner_calendar_connection",
+          "name": "label",
+          "type": "text",
+          "declaredType": "text",
+          "nullable": false,
+          "default": null,
+          "constraints": "text NOT NULL",
+          "primary": false,
+          "parent": "A-schema",
+          "file": "src/db/schema.ts",
+          "line": 1202,
+          "owner": "schema.ts"
+        },
+        {
+          "schema": "public",
+          "table": "planner_calendar_connection",
+          "name": "accessTokenEncrypted",
+          "type": "text",
+          "declaredType": "text",
+          "nullable": false,
+          "default": null,
+          "constraints": "text NOT NULL",
+          "primary": false,
+          "parent": "A-schema",
+          "file": "src/db/schema.ts",
+          "line": 1203,
+          "owner": "schema.ts"
+        },
+        {
+          "schema": "public",
+          "table": "planner_calendar_connection",
+          "name": "refreshTokenEncrypted",
+          "type": "text",
+          "declaredType": "text",
+          "nullable": false,
+          "default": "''",
+          "constraints": "text DEFAULT '' NOT NULL",
+          "primary": false,
+          "parent": "A-schema",
+          "file": "src/db/schema.ts",
+          "line": 1204,
+          "owner": "schema.ts"
+        },
+        {
+          "schema": "public",
+          "table": "planner_calendar_connection",
+          "name": "accessTokenExpiresAt",
+          "type": "timestamp without time zone",
+          "declaredType": "timestamp",
+          "nullable": false,
+          "default": null,
+          "constraints": "timestamp NOT NULL",
+          "primary": false,
+          "parent": "A-schema",
+          "file": "src/db/schema.ts",
+          "line": 1205,
+          "owner": "schema.ts"
+        },
+        {
+          "schema": "public",
+          "table": "planner_calendar_connection",
+          "name": "scopes",
+          "type": "text",
+          "declaredType": "text",
+          "nullable": false,
+          "default": null,
+          "constraints": "text NOT NULL",
+          "primary": false,
+          "parent": "A-schema",
+          "file": "src/db/schema.ts",
+          "line": 1206,
+          "owner": "schema.ts"
+        },
+        {
+          "schema": "public",
+          "table": "planner_calendar_connection",
           "name": "status",
           "type": "text",
           "declaredType": "text",
@@ -209178,7 +209395,7 @@
           "primary": false,
           "parent": "A-schema",
           "file": "src/db/schema.ts",
-          "line": 1200,
+          "line": 1207,
           "owner": "schema.ts"
         },
         {
@@ -209193,7 +209410,7 @@
           "primary": false,
           "parent": "A-schema",
           "file": "src/db/schema.ts",
-          "line": 1201,
+          "line": 1208,
           "owner": "schema.ts"
         },
         {
@@ -209208,7 +209425,7 @@
           "primary": false,
           "parent": "A-schema",
           "file": "src/db/schema.ts",
-          "line": 1202,
+          "line": 1209,
           "owner": "schema.ts"
         },
         {
@@ -209223,7 +209440,7 @@
           "primary": false,
           "parent": "A-schema",
           "file": "src/db/schema.ts",
-          "line": 1203,
+          "line": 1210,
           "owner": "schema.ts"
         },
         {
@@ -209238,7 +209455,7 @@
           "primary": true,
           "parent": "A-schema",
           "file": "src/db/schema.ts",
-          "line": 1229,
+          "line": 1236,
           "owner": "schema.ts"
         },
         {
@@ -209253,7 +209470,7 @@
           "primary": false,
           "parent": "A-schema",
           "file": "src/db/schema.ts",
-          "line": 1230,
+          "line": 1237,
           "owner": "schema.ts"
         },
         {
@@ -209268,7 +209485,7 @@
           "primary": false,
           "parent": "A-schema",
           "file": "src/db/schema.ts",
-          "line": 1231,
+          "line": 1238,
           "owner": "schema.ts"
         },
         {
@@ -209283,7 +209500,7 @@
           "primary": false,
           "parent": "A-schema",
           "file": "src/db/schema.ts",
-          "line": 1232,
+          "line": 1239,
           "owner": "schema.ts"
         },
         {
@@ -209298,7 +209515,7 @@
           "primary": false,
           "parent": "A-schema",
           "file": "src/db/schema.ts",
-          "line": 1233,
+          "line": 1240,
           "owner": "schema.ts"
         },
         {
@@ -209313,7 +209530,7 @@
           "primary": false,
           "parent": "A-schema",
           "file": "src/db/schema.ts",
-          "line": 1234,
+          "line": 1241,
           "owner": "schema.ts"
         },
         {
@@ -209328,7 +209545,7 @@
           "primary": false,
           "parent": "A-schema",
           "file": "src/db/schema.ts",
-          "line": 1235,
+          "line": 1242,
           "owner": "schema.ts"
         },
         {
@@ -209343,7 +209560,7 @@
           "primary": false,
           "parent": "A-schema",
           "file": "src/db/schema.ts",
-          "line": 1236,
+          "line": 1243,
           "owner": "schema.ts"
         },
         {
@@ -209358,7 +209575,7 @@
           "primary": true,
           "parent": "A-schema",
           "file": "src/db/schema.ts",
-          "line": 1302,
+          "line": 1309,
           "owner": "schema.ts"
         },
         {
@@ -209373,88 +209590,13 @@
           "primary": false,
           "parent": "A-schema",
           "file": "src/db/schema.ts",
-          "line": 1303,
-          "owner": "schema.ts"
-        },
-        {
-          "schema": "public",
-          "table": "planner_calendar_snapshot",
-          "name": "userId",
-          "type": "text",
-          "declaredType": "text",
-          "nullable": false,
-          "default": null,
-          "constraints": "text NOT NULL",
-          "primary": false,
-          "parent": "A-schema",
-          "file": "src/db/schema.ts",
-          "line": 1304,
-          "owner": "schema.ts"
-        },
-        {
-          "schema": "public",
-          "table": "planner_calendar_snapshot",
-          "name": "rangeFrom",
-          "type": "text",
-          "declaredType": "text",
-          "nullable": false,
-          "default": null,
-          "constraints": "text NOT NULL",
-          "primary": false,
-          "parent": "A-schema",
-          "file": "src/db/schema.ts",
-          "line": 1305,
-          "owner": "schema.ts"
-        },
-        {
-          "schema": "public",
-          "table": "planner_calendar_snapshot",
-          "name": "rangeTo",
-          "type": "text",
-          "declaredType": "text",
-          "nullable": false,
-          "default": null,
-          "constraints": "text NOT NULL",
-          "primary": false,
-          "parent": "A-schema",
-          "file": "src/db/schema.ts",
-          "line": 1306,
-          "owner": "schema.ts"
-        },
-        {
-          "schema": "public",
-          "table": "planner_calendar_snapshot",
-          "name": "eventsEncrypted",
-          "type": "text",
-          "declaredType": "text",
-          "nullable": false,
-          "default": null,
-          "constraints": "text NOT NULL",
-          "primary": false,
-          "parent": "A-schema",
-          "file": "src/db/schema.ts",
-          "line": 1309,
-          "owner": "schema.ts"
-        },
-        {
-          "schema": "public",
-          "table": "planner_calendar_snapshot",
-          "name": "eventCount",
-          "type": "integer",
-          "declaredType": "integer",
-          "nullable": false,
-          "default": null,
-          "constraints": "integer NOT NULL",
-          "primary": false,
-          "parent": "A-schema",
-          "file": "src/db/schema.ts",
           "line": 1310,
           "owner": "schema.ts"
         },
         {
           "schema": "public",
           "table": "planner_calendar_snapshot",
-          "name": "contentHash",
+          "name": "userId",
           "type": "text",
           "declaredType": "text",
           "nullable": false,
@@ -209469,6 +209611,81 @@
         {
           "schema": "public",
           "table": "planner_calendar_snapshot",
+          "name": "rangeFrom",
+          "type": "text",
+          "declaredType": "text",
+          "nullable": false,
+          "default": null,
+          "constraints": "text NOT NULL",
+          "primary": false,
+          "parent": "A-schema",
+          "file": "src/db/schema.ts",
+          "line": 1312,
+          "owner": "schema.ts"
+        },
+        {
+          "schema": "public",
+          "table": "planner_calendar_snapshot",
+          "name": "rangeTo",
+          "type": "text",
+          "declaredType": "text",
+          "nullable": false,
+          "default": null,
+          "constraints": "text NOT NULL",
+          "primary": false,
+          "parent": "A-schema",
+          "file": "src/db/schema.ts",
+          "line": 1313,
+          "owner": "schema.ts"
+        },
+        {
+          "schema": "public",
+          "table": "planner_calendar_snapshot",
+          "name": "eventsEncrypted",
+          "type": "text",
+          "declaredType": "text",
+          "nullable": false,
+          "default": null,
+          "constraints": "text NOT NULL",
+          "primary": false,
+          "parent": "A-schema",
+          "file": "src/db/schema.ts",
+          "line": 1316,
+          "owner": "schema.ts"
+        },
+        {
+          "schema": "public",
+          "table": "planner_calendar_snapshot",
+          "name": "eventCount",
+          "type": "integer",
+          "declaredType": "integer",
+          "nullable": false,
+          "default": null,
+          "constraints": "integer NOT NULL",
+          "primary": false,
+          "parent": "A-schema",
+          "file": "src/db/schema.ts",
+          "line": 1317,
+          "owner": "schema.ts"
+        },
+        {
+          "schema": "public",
+          "table": "planner_calendar_snapshot",
+          "name": "contentHash",
+          "type": "text",
+          "declaredType": "text",
+          "nullable": false,
+          "default": null,
+          "constraints": "text NOT NULL",
+          "primary": false,
+          "parent": "A-schema",
+          "file": "src/db/schema.ts",
+          "line": 1318,
+          "owner": "schema.ts"
+        },
+        {
+          "schema": "public",
+          "table": "planner_calendar_snapshot",
           "name": "createdAt",
           "type": "timestamp without time zone",
           "declaredType": "timestamp",
@@ -209478,7 +209695,7 @@
           "primary": false,
           "parent": "A-schema",
           "file": "src/db/schema.ts",
-          "line": 1312,
+          "line": 1319,
           "owner": "schema.ts"
         },
         {
@@ -209493,7 +209710,7 @@
           "primary": false,
           "parent": "A-schema",
           "file": "src/db/schema.ts",
-          "line": 1313,
+          "line": 1320,
           "owner": "schema.ts"
         },
         {
@@ -209508,7 +209725,7 @@
           "primary": true,
           "parent": "A-schema",
           "file": "src/db/schema.ts",
-          "line": 1251,
+          "line": 1258,
           "owner": "schema.ts"
         },
         {
@@ -209523,7 +209740,7 @@
           "primary": false,
           "parent": "A-schema",
           "file": "src/db/schema.ts",
-          "line": 1252,
+          "line": 1259,
           "owner": "schema.ts"
         },
         {
@@ -209538,7 +209755,7 @@
           "primary": false,
           "parent": "A-schema",
           "file": "src/db/schema.ts",
-          "line": 1253,
+          "line": 1260,
           "owner": "schema.ts"
         },
         {
@@ -209553,7 +209770,7 @@
           "primary": false,
           "parent": "A-schema",
           "file": "src/db/schema.ts",
-          "line": 1254,
+          "line": 1261,
           "owner": "schema.ts"
         },
         {
@@ -209568,7 +209785,7 @@
           "primary": false,
           "parent": "A-schema",
           "file": "src/db/schema.ts",
-          "line": 1255,
+          "line": 1262,
           "owner": "schema.ts"
         },
         {
@@ -209583,7 +209800,7 @@
           "primary": false,
           "parent": "A-schema",
           "file": "src/db/schema.ts",
-          "line": 1256,
+          "line": 1263,
           "owner": "schema.ts"
         },
         {
@@ -209598,7 +209815,7 @@
           "primary": false,
           "parent": "A-schema",
           "file": "src/db/schema.ts",
-          "line": 1257,
+          "line": 1264,
           "owner": "schema.ts"
         },
         {
@@ -209613,7 +209830,7 @@
           "primary": false,
           "parent": "A-schema",
           "file": "src/db/schema.ts",
-          "line": 1258,
+          "line": 1265,
           "owner": "schema.ts"
         },
         {
@@ -209628,7 +209845,7 @@
           "primary": false,
           "parent": "A-schema",
           "file": "src/db/schema.ts",
-          "line": 1259,
+          "line": 1266,
           "owner": "schema.ts"
         },
         {
@@ -209643,7 +209860,7 @@
           "primary": false,
           "parent": "A-schema",
           "file": "src/db/schema.ts",
-          "line": 1260,
+          "line": 1267,
           "owner": "schema.ts"
         },
         {
@@ -209658,7 +209875,7 @@
           "primary": false,
           "parent": "A-schema",
           "file": "src/db/schema.ts",
-          "line": 1261,
+          "line": 1268,
           "owner": "schema.ts"
         },
         {
@@ -209673,7 +209890,7 @@
           "primary": false,
           "parent": "A-schema",
           "file": "src/db/schema.ts",
-          "line": 1262,
+          "line": 1269,
           "owner": "schema.ts"
         },
         {
@@ -209688,7 +209905,7 @@
           "primary": false,
           "parent": "A-schema",
           "file": "src/db/schema.ts",
-          "line": 1263,
+          "line": 1270,
           "owner": "schema.ts"
         },
         {
@@ -209703,7 +209920,7 @@
           "primary": false,
           "parent": "A-schema",
           "file": "src/db/schema.ts",
-          "line": 1264,
+          "line": 1271,
           "owner": "schema.ts"
         },
         {
@@ -209718,7 +209935,7 @@
           "primary": false,
           "parent": "A-schema",
           "file": "src/db/schema.ts",
-          "line": 1265,
+          "line": 1272,
           "owner": "schema.ts"
         },
         {
@@ -209733,7 +209950,7 @@
           "primary": false,
           "parent": "A-schema",
           "file": "src/db/schema.ts",
-          "line": 1266,
+          "line": 1273,
           "owner": "schema.ts"
         },
         {
@@ -209748,7 +209965,7 @@
           "primary": false,
           "parent": "A-schema",
           "file": "src/db/schema.ts",
-          "line": 1267,
+          "line": 1274,
           "owner": "schema.ts"
         },
         {
@@ -209763,7 +209980,7 @@
           "primary": true,
           "parent": "A-schema",
           "file": "src/db/schema.ts",
-          "line": 1339,
+          "line": 1346,
           "owner": "schema.ts"
         },
         {
@@ -209778,7 +209995,7 @@
           "primary": false,
           "parent": "A-schema",
           "file": "src/db/schema.ts",
-          "line": 1340,
+          "line": 1347,
           "owner": "schema.ts"
         },
         {
@@ -209793,7 +210010,7 @@
           "primary": false,
           "parent": "A-schema",
           "file": "src/db/schema.ts",
-          "line": 1341,
+          "line": 1348,
           "owner": "schema.ts"
         },
         {
@@ -209808,7 +210025,7 @@
           "primary": false,
           "parent": "A-schema",
           "file": "src/db/schema.ts",
-          "line": 1342,
+          "line": 1349,
           "owner": "schema.ts"
         },
         {
@@ -209823,7 +210040,7 @@
           "primary": false,
           "parent": "A-schema",
           "file": "src/db/schema.ts",
-          "line": 1343,
+          "line": 1350,
           "owner": "schema.ts"
         },
         {
@@ -209838,7 +210055,7 @@
           "primary": false,
           "parent": "A-schema",
           "file": "src/db/schema.ts",
-          "line": 1344,
+          "line": 1351,
           "owner": "schema.ts"
         },
         {
@@ -209853,7 +210070,7 @@
           "primary": false,
           "parent": "A-schema",
           "file": "src/db/schema.ts",
-          "line": 1345,
+          "line": 1352,
           "owner": "schema.ts"
         },
         {
@@ -209868,7 +210085,7 @@
           "primary": false,
           "parent": "A-schema",
           "file": "src/db/schema.ts",
-          "line": 1346,
+          "line": 1353,
           "owner": "schema.ts"
         },
         {
@@ -209883,7 +210100,7 @@
           "primary": false,
           "parent": "A-schema",
           "file": "src/db/schema.ts",
-          "line": 1347,
+          "line": 1354,
           "owner": "schema.ts"
         },
         {
@@ -209898,7 +210115,7 @@
           "primary": false,
           "parent": "A-schema",
           "file": "src/db/schema.ts",
-          "line": 1348,
+          "line": 1355,
           "owner": "schema.ts"
         },
         {
@@ -209913,118 +210130,13 @@
           "primary": true,
           "parent": "A-schema",
           "file": "src/db/schema.ts",
-          "line": 1061,
-          "owner": "schema.ts"
-        },
-        {
-          "schema": "public",
-          "table": "planner_document",
-          "name": "userId",
-          "type": "text",
-          "declaredType": "text",
-          "nullable": false,
-          "default": null,
-          "constraints": "text NOT NULL",
-          "primary": false,
-          "parent": "A-schema",
-          "file": "src/db/schema.ts",
-          "line": 1065,
-          "owner": "schema.ts"
-        },
-        {
-          "schema": "public",
-          "table": "planner_document",
-          "name": "name",
-          "type": "text",
-          "declaredType": "text",
-          "nullable": false,
-          "default": null,
-          "constraints": "text NOT NULL",
-          "primary": false,
-          "parent": "A-schema",
-          "file": "src/db/schema.ts",
-          "line": 1066,
-          "owner": "schema.ts"
-        },
-        {
-          "schema": "public",
-          "table": "planner_document",
-          "name": "revision",
-          "type": "integer",
-          "declaredType": "integer",
-          "nullable": false,
-          "default": "1",
-          "constraints": "integer DEFAULT 1 NOT NULL",
-          "primary": false,
-          "parent": "A-schema",
-          "file": "src/db/schema.ts",
-          "line": 1067,
-          "owner": "schema.ts"
-        },
-        {
-          "schema": "public",
-          "table": "planner_document",
-          "name": "schemaVersion",
-          "type": "integer",
-          "declaredType": "integer",
-          "nullable": false,
-          "default": "1",
-          "constraints": "integer DEFAULT 1 NOT NULL",
-          "primary": false,
-          "parent": "A-schema",
-          "file": "src/db/schema.ts",
           "line": 1068,
           "owner": "schema.ts"
         },
         {
           "schema": "public",
           "table": "planner_document",
-          "name": "document",
-          "type": "text",
-          "declaredType": "text",
-          "nullable": false,
-          "default": null,
-          "constraints": "text NOT NULL",
-          "primary": false,
-          "parent": "A-schema",
-          "file": "src/db/schema.ts",
-          "line": 1069,
-          "owner": "schema.ts"
-        },
-        {
-          "schema": "public",
-          "table": "planner_document",
-          "name": "documentHash",
-          "type": "text",
-          "declaredType": "text",
-          "nullable": false,
-          "default": null,
-          "constraints": "text NOT NULL",
-          "primary": false,
-          "parent": "A-schema",
-          "file": "src/db/schema.ts",
-          "line": 1070,
-          "owner": "schema.ts"
-        },
-        {
-          "schema": "public",
-          "table": "planner_document",
-          "name": "pageCount",
-          "type": "integer",
-          "declaredType": "integer",
-          "nullable": false,
-          "default": null,
-          "constraints": "integer NOT NULL",
-          "primary": false,
-          "parent": "A-schema",
-          "file": "src/db/schema.ts",
-          "line": 1071,
-          "owner": "schema.ts"
-        },
-        {
-          "schema": "public",
-          "table": "planner_document",
-          "name": "profile",
+          "name": "userId",
           "type": "text",
           "declaredType": "text",
           "nullable": false,
@@ -210039,7 +210151,7 @@
         {
           "schema": "public",
           "table": "planner_document",
-          "name": "format",
+          "name": "name",
           "type": "text",
           "declaredType": "text",
           "nullable": false,
@@ -210054,6 +210166,111 @@
         {
           "schema": "public",
           "table": "planner_document",
+          "name": "revision",
+          "type": "integer",
+          "declaredType": "integer",
+          "nullable": false,
+          "default": "1",
+          "constraints": "integer DEFAULT 1 NOT NULL",
+          "primary": false,
+          "parent": "A-schema",
+          "file": "src/db/schema.ts",
+          "line": 1074,
+          "owner": "schema.ts"
+        },
+        {
+          "schema": "public",
+          "table": "planner_document",
+          "name": "schemaVersion",
+          "type": "integer",
+          "declaredType": "integer",
+          "nullable": false,
+          "default": "1",
+          "constraints": "integer DEFAULT 1 NOT NULL",
+          "primary": false,
+          "parent": "A-schema",
+          "file": "src/db/schema.ts",
+          "line": 1075,
+          "owner": "schema.ts"
+        },
+        {
+          "schema": "public",
+          "table": "planner_document",
+          "name": "document",
+          "type": "text",
+          "declaredType": "text",
+          "nullable": false,
+          "default": null,
+          "constraints": "text NOT NULL",
+          "primary": false,
+          "parent": "A-schema",
+          "file": "src/db/schema.ts",
+          "line": 1076,
+          "owner": "schema.ts"
+        },
+        {
+          "schema": "public",
+          "table": "planner_document",
+          "name": "documentHash",
+          "type": "text",
+          "declaredType": "text",
+          "nullable": false,
+          "default": null,
+          "constraints": "text NOT NULL",
+          "primary": false,
+          "parent": "A-schema",
+          "file": "src/db/schema.ts",
+          "line": 1077,
+          "owner": "schema.ts"
+        },
+        {
+          "schema": "public",
+          "table": "planner_document",
+          "name": "pageCount",
+          "type": "integer",
+          "declaredType": "integer",
+          "nullable": false,
+          "default": null,
+          "constraints": "integer NOT NULL",
+          "primary": false,
+          "parent": "A-schema",
+          "file": "src/db/schema.ts",
+          "line": 1078,
+          "owner": "schema.ts"
+        },
+        {
+          "schema": "public",
+          "table": "planner_document",
+          "name": "profile",
+          "type": "text",
+          "declaredType": "text",
+          "nullable": false,
+          "default": null,
+          "constraints": "text NOT NULL",
+          "primary": false,
+          "parent": "A-schema",
+          "file": "src/db/schema.ts",
+          "line": 1079,
+          "owner": "schema.ts"
+        },
+        {
+          "schema": "public",
+          "table": "planner_document",
+          "name": "format",
+          "type": "text",
+          "declaredType": "text",
+          "nullable": false,
+          "default": null,
+          "constraints": "text NOT NULL",
+          "primary": false,
+          "parent": "A-schema",
+          "file": "src/db/schema.ts",
+          "line": 1080,
+          "owner": "schema.ts"
+        },
+        {
+          "schema": "public",
+          "table": "planner_document",
           "name": "family",
           "type": "text",
           "declaredType": "text",
@@ -210063,7 +210280,7 @@
           "primary": false,
           "parent": "A-schema",
           "file": "src/db/schema.ts",
-          "line": 1074,
+          "line": 1081,
           "owner": "schema.ts"
         },
         {
@@ -210078,7 +210295,7 @@
           "primary": false,
           "parent": "A-schema",
           "file": "src/db/schema.ts",
-          "line": 1075,
+          "line": 1082,
           "owner": "schema.ts"
         },
         {
@@ -210093,7 +210310,7 @@
           "primary": false,
           "parent": "A-schema",
           "file": "src/db/schema.ts",
-          "line": 1076,
+          "line": 1083,
           "owner": "schema.ts"
         },
         {
@@ -210108,7 +210325,7 @@
           "primary": false,
           "parent": "A-schema",
           "file": "src/db/schema.ts",
-          "line": 1077,
+          "line": 1084,
           "owner": "schema.ts"
         },
         {
@@ -210123,7 +210340,7 @@
           "primary": false,
           "parent": "A-schema",
           "file": "src/db/schema.ts",
-          "line": 1078,
+          "line": 1085,
           "owner": "schema.ts"
         },
         {
@@ -210138,7 +210355,7 @@
           "primary": false,
           "parent": "A-schema",
           "file": "src/db/schema.ts",
-          "line": 1079,
+          "line": 1086,
           "owner": "schema.ts"
         },
         {
@@ -210153,7 +210370,7 @@
           "primary": false,
           "parent": "A-schema",
           "file": "src/db/schema.ts",
-          "line": 1080,
+          "line": 1087,
           "owner": "schema.ts"
         },
         {
@@ -210168,7 +210385,7 @@
           "primary": true,
           "parent": "A-schema",
           "file": "src/db/schema.ts",
-          "line": 1118,
+          "line": 1125,
           "owner": "schema.ts"
         },
         {
@@ -210183,7 +210400,7 @@
           "primary": false,
           "parent": "A-schema",
           "file": "src/db/schema.ts",
-          "line": 1122,
+          "line": 1129,
           "owner": "schema.ts"
         },
         {
@@ -210198,7 +210415,7 @@
           "primary": false,
           "parent": "A-schema",
           "file": "src/db/schema.ts",
-          "line": 1123,
+          "line": 1130,
           "owner": "schema.ts"
         },
         {
@@ -210213,7 +210430,7 @@
           "primary": false,
           "parent": "A-schema",
           "file": "src/db/schema.ts",
-          "line": 1124,
+          "line": 1131,
           "owner": "schema.ts"
         },
         {
@@ -210228,7 +210445,7 @@
           "primary": false,
           "parent": "A-schema",
           "file": "src/db/schema.ts",
-          "line": 1125,
+          "line": 1132,
           "owner": "schema.ts"
         },
         {
@@ -210243,7 +210460,7 @@
           "primary": false,
           "parent": "A-schema",
           "file": "src/db/schema.ts",
-          "line": 1126,
+          "line": 1133,
           "owner": "schema.ts"
         },
         {
@@ -210258,7 +210475,7 @@
           "primary": false,
           "parent": "A-schema",
           "file": "src/db/schema.ts",
-          "line": 1127,
+          "line": 1134,
           "owner": "schema.ts"
         },
         {
@@ -210273,7 +210490,7 @@
           "primary": false,
           "parent": "A-schema",
           "file": "src/db/schema.ts",
-          "line": 1128,
+          "line": 1135,
           "owner": "schema.ts"
         },
         {
@@ -210288,7 +210505,7 @@
           "primary": false,
           "parent": "A-schema",
           "file": "src/db/schema.ts",
-          "line": 1129,
+          "line": 1136,
           "owner": "schema.ts"
         },
         {
@@ -210303,7 +210520,7 @@
           "primary": true,
           "parent": "A-schema",
           "file": "src/db/schema.ts",
-          "line": 1159,
+          "line": 1166,
           "owner": "schema.ts"
         },
         {
@@ -210318,7 +210535,7 @@
           "primary": false,
           "parent": "A-schema",
           "file": "src/db/schema.ts",
-          "line": 1163,
+          "line": 1170,
           "owner": "schema.ts"
         },
         {
@@ -210333,7 +210550,7 @@
           "primary": false,
           "parent": "A-schema",
           "file": "src/db/schema.ts",
-          "line": 1164,
+          "line": 1171,
           "owner": "schema.ts"
         },
         {
@@ -210348,7 +210565,7 @@
           "primary": false,
           "parent": "A-schema",
           "file": "src/db/schema.ts",
-          "line": 1165,
+          "line": 1172,
           "owner": "schema.ts"
         },
         {
@@ -210363,7 +210580,7 @@
           "primary": false,
           "parent": "A-schema",
           "file": "src/db/schema.ts",
-          "line": 1166,
+          "line": 1173,
           "owner": "schema.ts"
         },
         {
@@ -210378,7 +210595,7 @@
           "primary": true,
           "parent": "A-schema",
           "file": "src/db/schema.ts",
-          "line": 1002,
+          "line": 1009,
           "owner": "schema.ts"
         },
         {
@@ -210393,7 +210610,7 @@
           "primary": true,
           "parent": "A-schema",
           "file": "src/db/schema.ts",
-          "line": 1003,
+          "line": 1010,
           "owner": "schema.ts"
         },
         {
@@ -210408,7 +210625,7 @@
           "primary": false,
           "parent": "A-schema",
           "file": "src/db/schema.ts",
-          "line": 1004,
+          "line": 1011,
           "owner": "schema.ts"
         },
         {
@@ -210423,7 +210640,7 @@
           "primary": true,
           "parent": "A-schema",
           "file": "src/db/schema.ts",
-          "line": 1032,
+          "line": 1039,
           "owner": "schema.ts"
         },
         {
@@ -210438,7 +210655,7 @@
           "primary": true,
           "parent": "A-schema",
           "file": "src/db/schema.ts",
-          "line": 1033,
+          "line": 1040,
           "owner": "schema.ts"
         },
         {
@@ -210453,7 +210670,7 @@
           "primary": false,
           "parent": "A-schema",
           "file": "src/db/schema.ts",
-          "line": 1034,
+          "line": 1041,
           "owner": "schema.ts"
         },
         {
@@ -210489,57 +210706,12 @@
         {
           "schema": "public",
           "table": "planner_style_publication",
-          "name": "authorId",
-          "type": "text",
-          "declaredType": "text",
-          "nullable": false,
-          "default": null,
-          "constraints": "text NOT NULL",
-          "primary": false,
-          "parent": "A-schema",
-          "file": "src/db/schema.ts",
-          "line": 943,
-          "owner": "schema.ts"
-        },
-        {
-          "schema": "public",
-          "table": "planner_style_publication",
-          "name": "title",
-          "type": "text",
-          "declaredType": "text",
-          "nullable": false,
-          "default": null,
-          "constraints": "text NOT NULL",
-          "primary": false,
-          "parent": "A-schema",
-          "file": "src/db/schema.ts",
-          "line": 944,
-          "owner": "schema.ts"
-        },
-        {
-          "schema": "public",
-          "table": "planner_style_publication",
-          "name": "description",
+          "name": "sourcePublicationId",
           "type": "text",
           "declaredType": "text",
           "nullable": true,
           "default": null,
           "constraints": "text",
-          "primary": false,
-          "parent": "A-schema",
-          "file": "src/db/schema.ts",
-          "line": 945,
-          "owner": "schema.ts"
-        },
-        {
-          "schema": "public",
-          "table": "planner_style_publication",
-          "name": "license",
-          "type": "text",
-          "declaredType": "text",
-          "nullable": false,
-          "default": "'non-dichiarata'",
-          "constraints": "text DEFAULT 'non-dichiarata' NOT NULL",
           "primary": false,
           "parent": "A-schema",
           "file": "src/db/schema.ts",
@@ -210549,7 +210721,7 @@
         {
           "schema": "public",
           "table": "planner_style_publication",
-          "name": "style",
+          "name": "authorId",
           "type": "text",
           "declaredType": "text",
           "nullable": false,
@@ -210564,6 +210736,66 @@
         {
           "schema": "public",
           "table": "planner_style_publication",
+          "name": "title",
+          "type": "text",
+          "declaredType": "text",
+          "nullable": false,
+          "default": null,
+          "constraints": "text NOT NULL",
+          "primary": false,
+          "parent": "A-schema",
+          "file": "src/db/schema.ts",
+          "line": 951,
+          "owner": "schema.ts"
+        },
+        {
+          "schema": "public",
+          "table": "planner_style_publication",
+          "name": "description",
+          "type": "text",
+          "declaredType": "text",
+          "nullable": true,
+          "default": null,
+          "constraints": "text",
+          "primary": false,
+          "parent": "A-schema",
+          "file": "src/db/schema.ts",
+          "line": 952,
+          "owner": "schema.ts"
+        },
+        {
+          "schema": "public",
+          "table": "planner_style_publication",
+          "name": "license",
+          "type": "text",
+          "declaredType": "text",
+          "nullable": false,
+          "default": "'non-dichiarata'",
+          "constraints": "text DEFAULT 'non-dichiarata' NOT NULL",
+          "primary": false,
+          "parent": "A-schema",
+          "file": "src/db/schema.ts",
+          "line": 956,
+          "owner": "schema.ts"
+        },
+        {
+          "schema": "public",
+          "table": "planner_style_publication",
+          "name": "style",
+          "type": "text",
+          "declaredType": "text",
+          "nullable": false,
+          "default": null,
+          "constraints": "text NOT NULL",
+          "primary": false,
+          "parent": "A-schema",
+          "file": "src/db/schema.ts",
+          "line": 957,
+          "owner": "schema.ts"
+        },
+        {
+          "schema": "public",
+          "table": "planner_style_publication",
           "name": "snapshotRevision",
           "type": "integer",
           "declaredType": "integer",
@@ -210573,7 +210805,7 @@
           "primary": false,
           "parent": "A-schema",
           "file": "src/db/schema.ts",
-          "line": 951,
+          "line": 958,
           "owner": "schema.ts"
         },
         {
@@ -210588,7 +210820,7 @@
           "primary": false,
           "parent": "A-schema",
           "file": "src/db/schema.ts",
-          "line": 952,
+          "line": 959,
           "owner": "schema.ts"
         },
         {
@@ -210603,7 +210835,7 @@
           "primary": false,
           "parent": "A-schema",
           "file": "src/db/schema.ts",
-          "line": 953,
+          "line": 960,
           "owner": "schema.ts"
         },
         {
@@ -210618,7 +210850,7 @@
           "primary": false,
           "parent": "A-schema",
           "file": "src/db/schema.ts",
-          "line": 954,
+          "line": 961,
           "owner": "schema.ts"
         },
         {
@@ -210633,7 +210865,7 @@
           "primary": false,
           "parent": "A-schema",
           "file": "src/db/schema.ts",
-          "line": 955,
+          "line": 962,
           "owner": "schema.ts"
         },
         {
@@ -210648,7 +210880,7 @@
           "primary": false,
           "parent": "A-schema",
           "file": "src/db/schema.ts",
-          "line": 956,
+          "line": 963,
           "owner": "schema.ts"
         },
         {
@@ -210663,7 +210895,7 @@
           "primary": false,
           "parent": "A-schema",
           "file": "src/db/schema.ts",
-          "line": 957,
+          "line": 964,
           "owner": "schema.ts"
         },
         {
@@ -212253,7 +212485,7 @@
           "primary": true,
           "parent": "A-schema",
           "file": "src/db/schema.ts",
-          "line": 1448,
+          "line": 1455,
           "owner": "schema.ts"
         },
         {
@@ -212268,7 +212500,7 @@
           "primary": false,
           "parent": "A-schema",
           "file": "src/db/schema.ts",
-          "line": 1451,
+          "line": 1458,
           "owner": "schema.ts"
         },
         {
@@ -212283,7 +212515,7 @@
           "primary": false,
           "parent": "A-schema",
           "file": "src/db/schema.ts",
-          "line": 1453,
+          "line": 1460,
           "owner": "schema.ts"
         },
         {
@@ -212298,7 +212530,7 @@
           "primary": false,
           "parent": "A-schema",
           "file": "src/db/schema.ts",
-          "line": 1455,
+          "line": 1462,
           "owner": "schema.ts"
         },
         {
@@ -212313,7 +212545,7 @@
           "primary": false,
           "parent": "A-schema",
           "file": "src/db/schema.ts",
-          "line": 1456,
+          "line": 1463,
           "owner": "schema.ts"
         },
         {
@@ -212328,7 +212560,7 @@
           "primary": false,
           "parent": "A-schema",
           "file": "src/db/schema.ts",
-          "line": 1457,
+          "line": 1464,
           "owner": "schema.ts"
         },
         {
@@ -212343,7 +212575,7 @@
           "primary": false,
           "parent": "A-schema",
           "file": "src/db/schema.ts",
-          "line": 1458,
+          "line": 1465,
           "owner": "schema.ts"
         },
         {
@@ -212358,7 +212590,7 @@
           "primary": false,
           "parent": "A-schema",
           "file": "src/db/schema.ts",
-          "line": 1459,
+          "line": 1466,
           "owner": "schema.ts"
         },
         {
@@ -212373,7 +212605,7 @@
           "primary": true,
           "parent": "A-schema",
           "file": "src/db/schema.ts",
-          "line": 1409,
+          "line": 1416,
           "owner": "schema.ts"
         },
         {
@@ -212388,7 +212620,7 @@
           "primary": false,
           "parent": "A-schema",
           "file": "src/db/schema.ts",
-          "line": 1410,
+          "line": 1417,
           "owner": "schema.ts"
         },
         {
@@ -212403,7 +212635,7 @@
           "primary": false,
           "parent": "A-schema",
           "file": "src/db/schema.ts",
-          "line": 1411,
+          "line": 1418,
           "owner": "schema.ts"
         },
         {
@@ -221358,6 +221590,23 @@
           "length": null,
           "precision": 32,
           "scale": 0,
+          "datetimePrecision": null,
+          "identity": "NO",
+          "generated": "NEVER",
+          "expression": null,
+          "collation": null
+        },
+        {
+          "schema": "public",
+          "table": "planner_style_publication",
+          "name": "sourcePublicationId",
+          "type": "text",
+          "udt": "text",
+          "nullable": true,
+          "default": null,
+          "length": null,
+          "precision": null,
+          "scale": null,
           "datetimePrecision": null,
           "identity": "NO",
           "generated": "NEVER",

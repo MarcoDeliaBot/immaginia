@@ -475,3 +475,71 @@ describe("contratto Planner account/community", () => {
     assert.equal(copyPlannerPublicationSnapshot(withdrawn, "lettore", 4_000), null);
   });
 });
+
+// ─────────────────────────────────────────────────────────────────────────────
+// VOCE 190-r (LETTERA 393): le REVISIONI pubblicate ereditano la provenienza.
+// Il residuo della 297: una pubblicazione nata da una copia della Community
+// perdeva il legame con la pubblicazione d'origine. Ora il legame è scritto
+// sulla pubblicazione alla CREAZIONE e si ri-eredita a OGNI revisione.
+// ─────────────────────────────────────────────────────────────────────────────
+describe("voce 190-r (393): le revisioni pubblicate ereditano la provenienza", () => {
+  const privataDi = (nome: string, origine?: string | null) => {
+    const stile = createPlannerPrivateSnapshot(style(nome), "utente-anna", 1_000, {
+      sourcePublicationId: origine ?? null,
+    });
+    if (!stile) throw new Error("fixture privata non creata");
+    return stile;
+  };
+
+  const pubblicazioneDi = (stile: ReturnType<typeof privataDi>, revisionePrecedente = 0) => {
+    const pubblicazione = createPlannerPublicationSnapshot(
+      {
+        id: stile.id,
+        userId: stile.userId,
+        revision: stile.revision,
+        name: stile.name,
+        style: stile.style,
+        sourcePublicationId: stile.sourcePublicationId,
+      },
+      2_000,
+      { previousRevision: revisionePrecedente, previousCopyCount: 0 },
+    );
+    if (!pubblicazione) throw new Error("fixture pubblicazione non creata");
+    return pubblicazione;
+  };
+
+  test("uno stile copiato dalla Community pubblica con la provenienza addosso", () => {
+    // Anna copia la pubblicazione «pub-di-bruno»: la sua copia privata porta
+    // il legame, e pubblicandolo la pubblicazione lo eredita
+    const copia = privataDi("Ricetta", "pub-di-bruno");
+    assert.equal(copia.sourcePublicationId, "pub-di-bruno");
+    const pubblicazione = pubblicazioneDi(copia);
+    assert.equal(pubblicazione.sourcePublicationId, "pub-di-bruno");
+  });
+
+  test("la REVISIONE pubblicata ri-eredita la provenienza, non la perde", () => {
+    const copia = privataDi("Ricetta di Anna", "pub-di-bruno");
+    const prima = pubblicazioneDi(copia, 0);
+    assert.equal(prima.revision, 1);
+    // Anna modifica lo stile (revision del privato sale) e ripubblica: la
+    // pubblicazione nuova — revision 2 — porta ANCORA il legame d'origine
+    const stileRivisto = { ...copia, revision: copia.revision + 1 };
+    const seconda = pubblicazioneDi(stileRivisto, prima.revision);
+    assert.equal(seconda.revision, 2, "è una revisione nuova");
+    assert.equal(seconda.sourcePublicationId, "pub-di-bruno", "e eredita la provenienza");
+  });
+
+  test("uno stile originale dell'autore pubblica con provenienza NULL, dichiarata", () => {
+    const propria = privataDi("Mio stile", null);
+    const pubblicazione = pubblicazioneDi(propria);
+    assert.equal(pubblicazione.sourcePublicationId, null, "il NULL è la risposta onesta: non copiato da nessuno");
+  });
+
+  test("la publicResponse della rotta espone la provenienza (strutturale)", () => {
+    const { readFileSync } = require("node:fs");
+    const rotta = readFileSync("src/app/api/[[...route]]/planner-styles.ts", "utf8");
+    assert.ok(rotta.includes("sourcePublicationId: row.sourcePublicationId ?? null"), "la risposta pubblica la dice");
+    assert.ok(rotta.includes('${style.sourcePublicationId ?? null}'), "l'INSERT la scrive");
+    assert.ok(rotta.includes('"sourcePublicationId" = ${style.sourcePublicationId ?? existing.sourcePublicationId ?? null}'), "la revisione la ri-eredita");
+  });
+});
