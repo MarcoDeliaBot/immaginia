@@ -33,6 +33,30 @@
 > estratta per verificare che non compaia una chiave grezza al posto del testo.
 
 
+## 15 settembre 2026 — Quattro fusioni grosse: il generatore di layout, i permessi dei plugin, il photobook, l'outpaint torna su Replicate
+
+Fuse **template-studio-gen, plugin-permessi, photobook-stadio1, outpaint-replicate**
+(ricevute del 15/9, tutti da main fresco). Il **generatore di layout** (voce
+141) porta il cancello di resa costruito insieme: contrasto WCAG contro il
+fondo EFFETTIVO, sovrapposizioni, bordi — una palette inventata a 1,2 fa
+bocciare tutto (12/12). I **permessi dei plugin** (voce 9 A1): 8 scope chiuse,
+manifesto verificato per tutti i 36 plugin (13/13) — ⚠️ è la PROMESSA, non la
+difesa: niente isolamento vero finché Marco non da il via alla tranche
+successiva, e nessun plugin aperto a terzi. Il **photobook** (voce 136 stadio
+1): paginazione deterministica dal motore di collage esistente — due corse,
+JSON identico byte per byte (10/10); PDF e preflight fuori portata. E
+l'**outpaint torna a Replicate** come deciso il 30/8 (voce 254, LETTERA-405):
+client FLUX.1 Fill [dev] nuovo, il fornitore entra per iniezione nella rotta,
+le sette rotte fal intatte, i testi riscritti (6/6 + 8/8 + blocco-quota 24/24
+col contatore unico). ⚠️ **AZIONE DI MARCO: serve REPLICATE_API_TOKEN
+nell'ambiente Vercel** — senza, la rotta risponde 502 col messaggio chiaro.
+Gli arresti onesti: **Hub** (voce 269 — le decisioni d'architettura di Marco
+non sono prese e le app non esistono: nessun nucleo da estrarre), **raster
+permanente** (voce 122 — bloccato sui gesti della voce 250: quali pagine,
+baseline, tolleranza, dove conservare) e **prova 335** (già in main dal
+b1fa2d89, 5/5 riverificato). Suite completa al commit, coerenza
+**1047/1047**.
+
 ## 15 settembre 2026 — Zoom: le frecce da tastiera adesso funzionano; il pulsante Suggerimenti dichiarato chiuso
 
 Fuse **385-misura** e **299-misura** (ricevute del 15/9). La **298**: la
