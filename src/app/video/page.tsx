@@ -2060,14 +2060,15 @@ export default function VideoStudioPage() {
       left.end = taglio;
       right.start = taglio;
     }
-    setClips((prev) => {
-      const next = [...prev];
-      const at = next.findIndex((x) => x.id === c.id);
-      if (at === -1) return prev;
-      next.splice(at, 1, left, right);
-      return next;
-    });
-    setSelId(left.id);
+    // VOCE 165-t1: il taglio è UN gesto, e un gesto è UN passo di «Annulla» —
+    // per l'audio lo era da subito (commitAudio), per la clip no: passava da
+    // `setClips` grezzo e la cronologia non lo vedeva. Stesso bottone, stessa
+    // legge: tutto passa da commitClip, che fotografa il documento e ridisegna.
+    const next = [...clipsRef.current];
+    const at = next.findIndex((x) => x.id === c.id);
+    if (at === -1) return;
+    next.splice(at, 1, left, right);
+    commitClip(next, undefined, left.id);
   };
   // ricalcolato ad ogni render (curTime cambia lo stato → re-render).
   // VOCE 165: con una traccia audio selezionata le forbici dividono L'AUDIO
