@@ -33,6 +33,24 @@
 > estratta per verificare che non compaia una chiave grezza al posto del testo.
 
 
+## 15 settembre 2026 — Zoom: le frecce da tastiera adesso funzionano; il pulsante Suggerimenti dichiarato chiuso
+
+Fuse **385-misura** e **299-misura** (ricevute del 15/9). La **298**: la
+barra di zoom esisteva da incarico 203 — la misura al vivo ha trovato UN
+difetto vero nel vincolo «frecce da tastiera»: ogni pressione muoveva +1‰
+della scala ma il render rileggeva lo zoom e l'arrotondamento riassorbeva il
+passo (6 frecce = zero movimento netto). Cura di 8 righe in footer.tsx: la
+maniglia si tiene in stato locale finché l'utente ci lavora, si dimentica al
+blur e quando lo zoom cambia per altra via (pizzico, Adatta, % — soglia 1%).
+Verificato: 5 frecce accumulano 500→505 con la tela che segue; andata/ritorno
+esatto; zoom-barra-203 5/5; smoke 203 36/36 invariata. La **299**: il
+pulsante viola ✨ (help-fab) era già stato tolto l'8/9 (P11) — la voce si
+chiude con la misura: 8 schermate prima/dopo a 1440/390 nei due temi
+(costruite dal padre della rimozione), l'assistente resta vivo dal menu
+Aiuto. La ricevuta 386 ricevuta oggi era un duplicato: il ramo era già fuso
+ieri (7b375ed5) ed è online. Suite completa al commit, coerenza
+**1047/1047**.
+
 ## 15 settembre 2026 — Quattro fusioni: l'SVG diventa cornice, la prova di rotta del vettoriale, due misure
 
 Fuse **302-t3, 150-prova, 296-misura, 294-ricerca** (ricevute del 15/9). La
