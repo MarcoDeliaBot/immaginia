@@ -29,4 +29,5 @@ export const filters = [
   "duotone-viola",
   "duotone-fucsia",
   "duotone-oro",
+  "ritratto-morbido",
 ];

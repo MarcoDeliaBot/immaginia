@@ -41,6 +41,8 @@ const FILTERS_ATTESI = [
   "blur", "sharpen", "emboss", "removecolor", "blacknwhite", "vibrance",
   "blendcolor", "huerotate", "resize", "saturation", "gamma",
   "duotone-viola", "duotone-fucsia", "duotone-oro",
+  // voce 112-t1 (LETTERA-407): «Ritratto morbido» — blur leggero + calore
+  "ritratto-morbido",
 ];
 
 // ── 1) [struttura] types.ts non porta più material-colors né i cataloghi ─────

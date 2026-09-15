@@ -343,6 +343,7 @@ const FX_ITEMS: { id: FxType; labelKey: TranslationKey }[] = [
   { id: "liquid", labelKey: "fx.liquid" },
   { id: "shifter", labelKey: "fx.shifter" },
   { id: "pixelize", labelKey: "fx.pixelize" },
+  { id: "cartone", labelKey: "fx.cartone" },
 ];
 
 type PreviewImage = fabric.Object & {
