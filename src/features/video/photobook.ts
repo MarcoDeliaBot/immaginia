@@ -70,8 +70,6 @@ export const creaPhotobook = (
   formato: { larghezza: number; altezza: number },
   opzioni: { gap?: number; padding?: number } = {},
 ): PaginaPhotobook[] => {
-  const gap = opzioni.gap ?? 12;
-  const padding = opzioni.padding ?? 0;
   const pagine: PaginaPhotobook[] = [];
   let cursore = 0;
 
@@ -83,35 +81,54 @@ export const creaPhotobook = (
     const layout = LAYOUT_ORDINATI.find((l) => l.slots >= gruppo.length)
       ?? LAYOUT_ORDINATI[LAYOUT_ORDINATI.length - 1];
 
-    const ratio = formato.larghezza / formato.altezza;
-    const riquadro = fitCollage({
-      pageWidth: formato.larghezza,
-      pageHeight: formato.altezza,
-      ratio,
-      marginRatio: 0.04,
-    });
-
-    const rettangoli = collageRects({
-      layout,
-      width: riquadro.width,
-      height: riquadro.height,
-      gap,
-      padding: 0,
-      originX: riquadro.left,
-      originY: riquadro.top,
-    });
-
-    pagine.push({
-      numero: pagine.length,
-      layout,
-      foto: gruppo,
-      riquadri: rettangoli.slice(0, gruppo.length),
-    });
+    pagine.push(costruisciPagina(pagine.length, layout, gruppo, formato, opzioni));
 
     cursore += gruppo.length;
   }
 
   return pagine;
+};
+
+/**
+ * VOCE 136, stadio 2 — costruire UNA pagina: il corpo della paginazione
+ * estratto ed esportato, perché le modifiche dell'utente (spostare una foto,
+ * cambiare il layout) ricostruiscano la pagina toccata con LA STESSA
+ * matematica del generatore. Nessun secondo modo di contare i riquadri.
+ */
+export const costruisciPagina = (
+  numero: number,
+  layout: CollageLayout,
+  gruppo: readonly FotoUtente[],
+  formato: { larghezza: number; altezza: number },
+  opzioni: { gap?: number; padding?: number } = {},
+): PaginaPhotobook => {
+  const gap = opzioni.gap ?? 12;
+  const padding = opzioni.padding ?? 0;
+
+  const ratio = formato.larghezza / formato.altezza;
+  const riquadro = fitCollage({
+    pageWidth: formato.larghezza,
+    pageHeight: formato.altezza,
+    ratio,
+    marginRatio: 0.04,
+  });
+
+  const rettangoli = collageRects({
+    layout,
+    width: riquadro.width,
+    height: riquadro.height,
+    gap,
+    padding: 0,
+    originX: riquadro.left,
+    originY: riquadro.top,
+  });
+
+  return {
+    numero,
+    layout,
+    foto: [...gruppo],
+    riquadri: rettangoli.slice(0, gruppo.length),
+  };
 };
 
 /** La prova del determinismo: due corse sugli stessi dati producono lo stesso libro. */
