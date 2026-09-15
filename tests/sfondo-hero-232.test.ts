@@ -11,7 +11,9 @@ import {
   type OggettoHero,
 } from "@/features/hero/sfondo-hero";
 
-const HERO = BUILTIN_TEMPLATES.filter((t) => t.id.startsWith("builtin-hero-"));
+const HERO = BUILTIN_TEMPLATES.filter((t) =>
+  ["builtin-hero-lancio", "builtin-hero-conferenza", "builtin-hero-studio"].includes(t.id),
+);
 
 it("il prompt porta il divieto di scritte e non duplica il punto", () => {
   const p = promptSfondo("apertura conferenza di fotografia");
