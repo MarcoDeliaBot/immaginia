@@ -33,6 +33,25 @@
 > estratta per verificare che non compaia una chiave grezza al posto del testo.
 
 
+## 15 settembre 2026 — I tre difetti di Magic Start riparati (voce 148): il prompt resta, lo scopo si parla in 36 lingue, il titolo non spreca parole
+
+Fusa la **cura dei tre difetti** del collaudo (ramo claude/magic-start-difetti
+a 60f0d499, base fresca): **(a) il prompt non si svuota più** —
+magic-start-sessione.ts, deposito di sessione iniettabile: cambi strumento,
+rientri, c'è ancora; chiudi la scheda sparisce (come da lettera). **(b) lo
+scopo si riconosce in tutte le 36 lingue dei mercati** (era it+en):
+normalizzazione NFD girata anche sulle parole chiave al caricamento — regge i
+composti tedeschi, chi scrive senza accenti, e il coreano che NFD smonta in
+jamo (difetto colto in prova); canarini scartati con motivo (runo è dentro
+Bruno, tilboð dentro boð, vers dentro version). **(c) il titolo non spreca
+più le parole**: estraiTitoloEAvanzo — le scartate oltre le 6 alimentano il
+sottotitolo (tetto 10 parole dichiarato); prompt corti identici al byte. Il
+quarto difetto (rosso d'invito) resta escluso: decisione di marca di Marco.
+garantisceContrasto e la promessa ≥ 4,5: zero righe toccate. Prove:
+magic-start-difetti-148 **41/41** (una frase d'invito e una di promozione per
+ciascuna delle 36 lingue + canarini), magic-start esistenti verdi non
+modificate, suite **6693/0**, coerenza **1047/1047**.
+
 ## 15 settembre 2026 — I plugin ricevono l'isolamento d'esecuzione (A2); il raster permanente aspetta QUATTRO decisioni di Marco
 
 Fusa la **voce 9 A2** (ramo claude/9-plugin-isolamento-a2 a f78719f3, base
