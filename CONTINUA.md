@@ -33,6 +33,27 @@
 > estratta per verificare che non compaia una chiave grezza al posto del testo.
 
 
+## 15 settembre 2026 — Quattro fusioni: l'SVG diventa cornice, la prova di rotta del vettoriale, due misure
+
+Fuse **302-t3, 150-prova, 296-misura, 294-ricerca** (ricevute del 15/9). La
+**302-t3**: un **SVG caricato dall'utente diventa cornice** — l'impalcatura
+unisciTracciati era morta (mai importata); ora il gruppo-SVG prende il
+percorso di promozione: ogni coppia di coordinate trasformata (le curve
+affini restano curve), sottotracciati uniti, aperti rifiutati col messaggio
+esistente, testo/immagini/non-tracciati fuori portata DICHIARATI (il gruppo
+resta intatto), archi esclusi per costruzione (la matrice affine non
+trasforma un arco in arco). Unitarie 4/4, smoke 11/0, 302 non-regressione
+28/0. Il **150**: la voce 60 era già fusa — ma la sua ricevuta prometteva una
+prova di rotta mai arrivata: scritta ora (freno iniettabile idioma 387 + 7
+verifiche sull'intera sequenza dei cancelli, ZERO chiamate a fal nelle
+teste). Le due misure: **296** (la separazione Cornici/Collage dimostrata al
+vivo 8/0 — l'incarico si chiudeva da solo: era già su main) e **294**
+(genera da schizzo: la misura del 7/9 superata dal catalogo fal — due
+candidati ControlNet con licenza e costo; FERMO: la scelta del modello e il
+tetto sono di Marco — A consigliato z-image/turbo/controlnet ≈ 0,024 \$ per
+A4/150DPI, B flux-lora-canny ≈ 0,13 \$ con il precedente FLUX non-commerciale
+da tenere presente). Suite completa al commit, coerenza **1047/1047**.
+
 ## 15 settembre 2026 — Cinque incarichi verificati: tre misure fuse, due «già consegnato» confermati al vivo
 
 Fuse le tre **tranche 0** (solo documenti, zero codice): **8** (voce 61 — il
