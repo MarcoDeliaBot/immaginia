@@ -87,6 +87,7 @@ import {
 import { SPACE } from "@/lib/fornitori-immagine";
 // La mappa motivo -> frase, condivisa con la barra AI dell'editor.
 import { fraseDiAttesa, spiegaRisposta, type FaseAttesa } from "@/lib/frasi-generazione";
+import { interpretaPromptItaliano } from "@/features/ai/ingresso";
 // Il tetto si legge da dove e' definito: scriverlo «100» qui sarebbe la
 // seconda copia di un numero, e la prima a diventare falsa.
 import { TETTO_IMMAGINI_PRO } from "@/lib/immagini-tenute";
@@ -336,22 +337,10 @@ export const GeneraClient = ({
     if (testo.length < 2 || interpretando) return;
     setInterpretando(true);
     try {
-      const response = await fetch("/api/ai/prompt-italiano", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ prompt: testo }),
-      });
-      if (!response.ok) throw new Error(String(response.status));
-      const body: { preparato?: string; usatoOriginale?: boolean } =
-        await response.json();
-      setInterpretazione({
-        preparato: String(body.preparato ?? testo),
-        usatoOriginale: body.usatoOriginale !== false,
-      });
-    } catch {
-      // Il ripiego del client è lo stesso del server: il testo dell'utente,
-      // così com'è. Un'anteprima che non arriva non deve fermare la generazione.
-      setInterpretazione({ preparato: testo, usatoOriginale: true });
+      // VOCE 61-t1: il condotto porta il ripiego dentro (testo com'è, se il
+      // passaggio linguistico non risponde) — era scritto identico qui e nel
+      // pannello AI.
+      setInterpretazione(await interpretaPromptItaliano(testo));
     } finally {
       setInterpretando(false);
     }

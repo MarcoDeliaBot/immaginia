@@ -187,6 +187,7 @@ import {
   type FormatoUscitaDurata,
   type TracciaAudio,
 } from "@/features/durata/audio";
+import { inviaAi } from "@/features/ai/ingresso";
 
 type FF = any;
 
@@ -2676,14 +2677,17 @@ export default function VideoStudioPage() {
         "montaggio.wav",
       );
       forma.append("lingua", (lang ?? "it").slice(0, 2));
-      const risposta = await fetch("/api/video-trascrivi", {
-        method: "POST",
-        body: forma,
-      });
-      const corpo = (await risposta.json().catch(() => null)) as
-        | { ok?: boolean; segmenti?: Array<{ inizio: number; fine: number | null; testo: string }>; error?: string }
-        | null;
-      if (!risposta.ok || !corpo?.ok || !Array.isArray(corpo.segmenti)) {
+      // VOCE 61-t1: la chiamata passa dal condotto (l'unica rotta in multipart);
+      // il corpo arriva a casa anche sui rifiuti, così i muri di quota restano
+      // leggibili come prima.
+      const esito = await inviaAi<{
+        ok?: boolean;
+        segmenti?: Array<{ inizio: number; fine: number | null; testo: string }>;
+        error?: string;
+      }>("/api/video-trascrivi", forma);
+      const corpo =
+        esito.stato === "ok" || esito.stato === "guasto" ? esito.corpo : null;
+      if (esito.stato !== "ok" || !corpo?.ok || !Array.isArray(corpo.segmenti)) {
         // Il muro quota parla la lingua di chi guarda (voce 162 tranche 2):
         // sia il tetto del mese sia quello del giorno dicono quando si sblocca.
         const muro = messaggioMuro((corpo ?? {}) as Record<string, unknown>);
@@ -2698,7 +2702,9 @@ export default function VideoStudioPage() {
         setAsrStatus(
           corpo?.error === "servizio-assente"
             ? t("video.subsAutoAssente")
-            : risposta.status === 429 || corpo?.error === "quota-ai"
+            : esito.stato === "quota" ||
+                esito.stato === "freno" ||
+                corpo?.error === "quota-ai"
               ? t("video.subsAutoQuota")
               : t("video.subsAutoFailed"),
         );
