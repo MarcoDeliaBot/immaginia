@@ -305,7 +305,11 @@ export function componiProposta(
     oggetti.push({
       tipo: "forma",
       x: larghezza / 2 - 40,
-      y: altezza * 0.65,
+      // VOCE 148, collaudo (incarico 14): a 0,65·h il divisorio nasceva DENTRO
+      // il segnaposto immagine (0,55·h → 0,85·h) e DIETRO ad esso: mai
+      // visibile. Resta tra il sottotitolo (0,45·h + 40px) e l'immagine
+      // (0,55·h), che è il posto che l'indicazione promette.
+      y: altezza * 0.52,
       larghezza: 80,
       altezza: 4,
       coloreSfondo: coloreAccento,
