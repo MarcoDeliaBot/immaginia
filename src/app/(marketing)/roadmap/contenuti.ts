@@ -3470,15 +3470,215 @@ const ga: ContenutiRoadmap = {
   ],
 };
 
+
+// ── ⚠️ BOZZA NON VERIFICATA (voce 186) ───────────────────────────────────────
+// Traduzione assistita generata da scripts/traduci-roadmap.mjs: finché il
+// codice "mt" sta in BOZZE_NON_VERIFICATE, una persona deve rileggerla
+// prima che si consideri definitiva. Verifica con:
+//   npx tsx scripts/traduci-roadmap.mjs verifica mt
+const mt: ContenutiRoadmap = {
+  "metaTitle": "Ir-Roadmap Pubblika · Immaginia",
+  "metaDescription": "X'Immaginia diġà tagħmel, x'qed nissaħħu u x'qed nibnu mbagħad: l-istat, l-prijoritajiet u l-karatteristiċi li ġejjin.",
+  "navNovita": "X'ġdid",
+  "navEsplora": "Esplora",
+  "navBeta": "Ipprova l-beta",
+  "badgePubblicata": "Bini ppubblikat",
+  "badgeAnteprima": "Prevista lokali",
+  "badgeRoadmap": "Roadmap",
+  "badgeAggiornata": "Aġġornata",
+  "dataAggiornamento": "14 ta' Settembru 2026",
+  "titolo": "Prodott kreativ aktar rikk, aktar sempliċi u aktar affidabbli.",
+  "sottotitolo": "Din il-paġna turi r-riżultati, l-prijoritajiet u d-direzzjoni tal-prodott. Mhix tippubblika persuni, dejta finanzjarja interna, kredenzjali, inċidenti operattivi jew dettalji ta' infrastruttura kunfidenzjali.",
+  "revisioneServita": "Reviżjoni moqdija:",
+  "verificaProduzione": "Iċċekkja l-produzzjoni",
+  "colonnaLiveEyebrow": "Live",
+  "colonnaLiveTitolo": "Disponibbli issa",
+  "colonnaCorsoEyebrow": "Priorità",
+  "colonnaCorsoTitolo": "Qed tiġi msaħħa",
+  "consegneEyebrow": "Consegnat",
+  "consegneTitolo": "Consegnat, bil-jiem",
+  "consegneTesto": "Kull linja hawn taħt tiġi ġenerata mill-istess ġurnal tax-xogħol li jmexxi l-proġett — miktuba qatt b'id, biex din il-paġna ma tista' tieħu 'l bogħod mill-verità. Id-data hija d-data tal-konsegna. It-tiswijiet jidhru wkoll: reġistru li jammetti u jissewwi jibni aktar fiduċja minn wieħed li jfakbar biss.",
+  "consegneSenzaData": "qabel",
+  "direzioneEyebrow": "Direzzjoni tal-prodott",
+  "direzioneTitolo": "X'ġejjin",
+  "direzioneTesto": "Aħda dawn il-blokki fi stadji li jistgħu jiġu vverifikati, bħall-prijorità għall-kwalità, is-sigurtà, l-aċċessibbiltà u l-esperjenza konsistenti.",
+  "ticketEyebrow": "Mit-talbiet tiegħek",
+  "ticketTitolo": "Mitlub mill-komunità",
+  "ticketTesto": "It-talbiet ppubblikati huma riscritti u moderati qabel ma jidhru hawn. Nuru l-kontenut tal-proposta, qatt min bagħtha.",
+  "piede": "Immaginia tinsab f'beta miftuħa. L-awditi tekniċi, id-dejta personali, l-informazzjoni finanzjarja interna u d-dettalji tas-sigurtà jibqaw barra mir-roadmap pubblika.",
+  "disponibile": [
+    "Editur viżiv ta' paġni multipli bil-test, stampi, forom, saffi, allinjament, kronoloġija u kopja bejn il-proġetti",
+    "Formati għas-soċjal, it-tipografija, il-preżentazzjonijiet, id-dokumenti, l-eroi tal-web u l-kampjni koordinati",
+    "Esportazzjoni għal PNG, JPG, WebP, PDF, SVG, PPTX u JSON tal-proġett",
+    "Ġenerazzjoni mgħejnuna ta' stampi u proġetti, bl-għodda tat-tiswija u l-kontroll tal-kwalità",
+    "Brand Kit, paletti, tipi, mudelli, karciera, preferiti u librerija personali",
+    "Graff, tabelli, QR u barkodi, diagrammi u kreazzjoni f'data partita",
+    "Video Studio lokali b'linja ta' żmien, mużika, filtri, veloċità u transizzjonijiet",
+    "Bords, kummenti, reviżjonijiet, verżjonijiet u ħoloq protetti biex taħdem flimkien",
+    "Gallerija, portafollju, profili, kritika strutturata u għodda ta' skoperta",
+    "PWA installabbli, interfaċċja għat-telefon, temi skuri u appoġġ multilingwi",
+    "Qsim ta' proġett fuq WhatsApp b'ħolqa ta' reviżjoni lesta, dirett mill-menu Qsim",
+    "Kodiċi QR tal-proġett murija fuq l-iskrin mill-menu Qsim, b'niżżel PNG fakultattiv",
+    "Ismijiet tas-saffi viżibbli fil-pannell tas-Saffi, b'tibdil tal-isem",
+    "Grupp u żarmar dirett mill-pannell tas-Saffi",
+    "Stat tas-salvagwaja f'daqqa: issalvat, qed isalva jew falla, b'riprova f'klik wieħed",
+  ],
+  "inCorso": [
+    "Video Studio: linja ta' żmien b'pisti multipli, importazzjoni ta' awdjo, reels awtomatiċi u pubblikazzjoni diretta fis-soċjal",
+    "Punt ta' dħul wieħel għall-AI fl-editur, blpinelli ta' ritok ikjarati — żid, neħħi, ibdel il-kulur",
+    "Magic Start u canvas AI: minn paġna vojta għall-ewwel proposta magħmula minn saffi veri u li jistgħu jinbidlu — dejkonfermi int",
+    "Kwalità verifikabbli għal renderings 3D, imkejla fuq kollezzjoni fissata ta' xenarji",
+    "Librerija kreativa unifikata: mużajk, grafOffi li jistgħu jerġgħu jinfetħu u jinbidlu, ikoni animati bi preġenza verifikata",
+    "Katalgi ta' mudelli li jikbru: kollezzjonijiet magħżula, katalgu Planner aktar rikk, u mudelli tal-komunità b'kontributuri imsemmija",
+    "Stili riutilizabbli b'katina ta' attribuzzjoni, u kollezzjonijiet ta' memorja privati b'default",
+    "Importazzjoni u reflow aktar intelliġenti: test PSD li jibqa' test, diapositives li jerġgħu lura editabbli, layouts li jadattaw meta jinbidel il-format",
+    "Kura tal-interfaċċja 'l kullimkien: dashboard aktar ħafif, pannelli aktar ordnati",
+    "Titkellem kull lingua li l-paġna ewlenija twiegħed, bla tqila tal-Ingliż",
+    "Komunità li tirritorna: premji li tistgħu tħossuhom, kunatti protetti bejn ħlejjaq u klijenti, feed li japprezza l-kwalità u l-varjetà",
+    "Mudelli AI kummerċjali fil-pjan Pro, bil-limiti ta' użu ġust li jżommuha sostenibbli",
+    "Ritratti veri qedin jaslu fil-mudelli integrati: l-ewwel waħda daħħlet, li jmiss jiġi meta jerġa' jinfetaħ it-tieqa ta' ġenerazzjoni bla ħlas — it-tnaqqis jibqa' f'50",
+  ],
+  "prossimi": [
+    {
+      title: "Ingħedbu u vetturi AI aktar preċiżi",
+      text: "Ingħedbu li jibnu d-dettall minflok jestendi pixxels, u triq minn stampa għal grafika vettorjali editabbli.",
+    },
+    {
+      title: "Disegni AI tal-eroi b'saffi separati",
+      text: "Stampi tal-eroi ġenerati fejn it-titlu, is-sottotitolo, il-buttuna u l-logo jibqgħu editabbli — qatt miktuba fl-istampa.",
+    },
+    {
+      title: "Disinja u istampa 3D die-cut",
+      text: "Disinja mudell die-cut u ħdu għall-istampa.",
+    },
+    {
+      title: "Kalendarju editorjali u soċjali",
+      text: "Ippjana l-kontenut fuq iż-żmien, ħdejn l-għodda li joħolquh.",
+    },
+    {
+      title: "Mill-proġett għall-mudell għall-komunità",
+      text: "Aqsam proġett bħala mudell b'kunsens espliċitu, pubblikazzjoni riveduta u rtir li qatt ma jmessa kopji ta' nies oħra.",
+    },
+    {
+      title: "Tiswijiet awdjo aktar fondi",
+      text: "Tqatà ta' clip fin-nofs, drag preċiż u pisti multipli.",
+    },
+    {
+      title: "Mużika: tara x'inhi tilgħab",
+      text: "Tlejjixa rotanti timmarka l-pista li qied tilgħab, u barra tal-progress li tniżżel imur 'l quddiem jew 'l wara fil-kanzunetta.",
+    },
+  ],
+};
+
+
+// ── ⚠️ BOZZA NON VERIFICATA (voce 186) ───────────────────────────────────────
+// Traduzione assistita generata da scripts/traduci-roadmap.mjs: finché il
+// codice "is" sta in BOZZE_NON_VERIFICATE, una persona deve rileggerla
+// prima che si consideri definitiva. Verifica con:
+//   npx tsx scripts/traduci-roadmap.mjs verifica is
+const is: ContenutiRoadmap = {
+  "metaTitle": "Opinber vegvísir · Immaginia",
+  "metaDescription": "Það sem Immaginia gerir þegar, það sem við erum að styrkja og það sem verður byggt næst: staða, forgangur og væntanlegir eiginleikar.",
+  "navNovita": "Nýtt",
+  "navEsplora": "Kanna",
+  "navBeta": "Prófa beta-útgáfuna",
+  "badgePubblicata": "Útgefin útgáfa",
+  "badgeAnteprima": "Staðbundin forskoðun",
+  "badgeRoadmap": "Vegvísir",
+  "badgeAggiornata": "Uppfært",
+  "dataAggiornamento": "14. september 2026",
+  "titolo": "Skapandi vöra sem er ríkari, einfaldari og áreiðanlegri.",
+  "sottotitolo": "Þessi síða sýnir niðurstöður, forgang og stefnu vörunnar. Hún birtir ekki manneskjur, innri fjármálaupplýsingar, auðkenni, rekstraratvik eða trúnaðarupplýsingar um innviði.",
+  "revisioneServita": "Yfirferð aðgengileg:",
+  "verificaProduzione": "Athugaðu framleiðsluna",
+  "colonnaLiveEyebrow": "Beint",
+  "colonnaLiveTitolo": "Fáanlegt núna",
+  "colonnaCorsoEyebrow": "Forgangur",
+  "colonnaCorsoTitolo": "Í þróun",
+  "consegneEyebrow": "Afhent",
+  "consegneTitolo": "Afhent, með dagsetningum",
+  "consegneTesto": "Sérhver lína hér fyrir neðan er mynduð úr sama vinnubók og reisir verkefninu — aldrei skrifuð í hönd, svo þessi síða getur ekki missti sig frá sannleikanum. Dagsetningarnar eru afhendingardagar. Viðgerðir eru einnig taldar upp: skráning sem viðurkennir og lagar skapar meira traust en sú sem aðeins lofar.",
+  "consegneSenzaData": "fyrr",
+  "direzioneEyebrow": "Stefna vörunnar",
+  "direzioneTitolo": "Hvað kemur næst",
+  "direzioneTesto": "Við takum á þessa kafla í sannanlegum skrefum, með forgang að gæðum, öryggi, aðgengi og samræmdri upplifun.",
+  "ticketEyebrow": "Frá beiðnum ykkar",
+  "ticketTitolo": "Beitt af samfélaginu",
+  "ticketTesto": "Birtar beiðnir eru endurskrifaðar og yfirgnættar áður en þær birtast hér. Við sýnum innihald tillögunnar, aldrei hvern sendi hana.",
+  "piede": "Immaginia er í opinni betaútgáfu. Tæknilegar skoðanir, persónuupplýsingar, innri fjármálaupplýsingar og öryggisupplýsingar halda sig utan á opinbera vegvísinum.",
+  "disponibile": [
+    "Fjölsíðna vinnusvæði með texta, myndum, formum, lögum, jöfnun, ferilskrá og afritun milli verkefna",
+    "Snið fyrir samfélagsmiðla, prentun, kynningar, skjöl, vefhetjur og samræmdar herferðir",
+    "Útflutningur í PNG, JPG, WebP, PDF, SVG, PPTX og verkefnis-JSON",
+    "Aðstoðuð myndun mynda og verkefna, með úrbótum og gæðaeftirliti",
+    "Brand Kit, litaspjöld, letur, sniðmát, möppur, eftirlæti og persónulegt safn",
+    "Grafnið, töflur, QR og strikamerki, skýringarmyndir og magnsköpun úr gögnum",
+    "Staðbundið myndbandsstúdíó með tímalínu, tónlist, síum, hraða og yfirsendingum",
+    "Taflor, athugasemdir, yfirferð, útgáfur og verndaðir tenglar fyrir samvinnu",
+    "Gallerí, eignasafn, prófílar, uppbyggð gagnrýni og uppgötvanartól",
+    "Uppsetjanleg PWA, farsímaviðmót, dökkt þema og fjölmálsþjónusta",
+    "Deiling verkefnis á WhatsApp með tiltökum yfirferðartengli, beint úr deilingarvalmyndinni",
+    "QR-kóði verkefnis sýndur á skjá úr deilingarvalmyndinni, með valkvæðri PNG-niðurhalun",
+    "Nöfn laga sýnileg í lagalistanum, með sérsniðinni endurnefningu",
+    "Hópun og afhópun beint úr lagalistanum",
+    "Vistunarstaða í einu sæti: vistað, í vistun eða bilað, með endurtekningu á einum smelli",
+  ],
+  "inCorso": [
+    "Myndbandsstúdíó: fjölbrautartímalína, hljóðinnflutningur, sjálfvirk myndskeið og bein birting á samfélagsmiðlum",
+    "Einn skýr inngangur að gervigreind í ritlinum, með skýrum úrbótarpenslum — bæta við, fjarlægja, litabreyta",
+    "Magic Start og gervigreindardúkur: frá tómum blaðsíðu til fyrstu tillögu úr raunverulegum, breytanlegum lögum — þú staðfestir alltaf",
+    "Sannanleg gæði fyrir 3D-myndir, mæld á föstum safni aðstæðna",
+    "Sameinað skapandi safn: mósak, töflur sem má opna og breyta, hreyfimyndir með sannanlegum uppruna",
+    "Vaxandi sniðmátasafn: valin söfn, ríkari Planner-safn og samfélags-sniðmát með nefndum höfundum",
+    "Endurnýtanlegir stílar með rekjanlega uppruna, og minningasöfn sem eru einkabyggð sem sjálfgefið",
+    "Snjallari innflutningur og endurflæði: PSD-texti sem helst texti, glærur sem koma til baka breytanlegar, útlit aðlagast þegar sniðið breytist",
+    "Útgáfuviðmót víðsvegar: léttari mælaborð, skipulagðari valmyndir",
+    "Að tala hvert tungumál sem forsíðan lofar, án ensku að leka inn",
+    "Samfélag sem gefur aftur: verðlaun sem finnast, verndað tengsl milli skapara og viðskiptavina, fréttastreymur sem metur gæði og fjölbreytni",
+    "Verslunargervigreindarlíkön í Pro-áskriftinni, með sanngjörnum notkunarmörkum sem gera hana sjálfbæra",
+    "Raunverulegar myndir koma í innbyggðu sniðmátin: fyrsta er komin, næsta kemur þegar hagstæði myndunargluggi opnast — hámarkið er 50",
+  ],
+  "prossimi": [
+    {
+      title: "Betri stækkun og gervigreindarvigur",
+      text: "Stækkun sem endurgerir smáatriði í stað þess að teygja myndir, og leið frá mynd til breytanlegrar vigurmyndar.",
+    },
+    {
+      title: "Gervigreindar hetjuhönnun með aðskilin lög",
+      text: "Mynduð hetjumyndir þar sem titill, undirtitill, hnappur og merki eru breytanleg — aldrei bakuð í myndina.",
+    },
+    {
+      title: "Hönnun og prentun á 3D-snið",
+      text: "Hannaðu sniðmát fyrir 3D-snið og sendu í prentun.",
+    },
+    {
+      title: "Fræðslu- og samfélagsdagatal",
+      text: "Skipulagðu efni yfir tíma, hjá tólum sem búa það til.",
+    },
+    {
+      title: "Frá verkefni til sniðmáts til samfélags",
+      text: "Deildu verkefni sem sniðmát með skýru samþykki, yfirferð útgáfu og tilkall sem aldrei snýr öðrum eintökum.",
+    },
+    {
+      title: "Dýptari hljóðúrbætur",
+      text: "Klipping á miðjum hljóðklippu, nákvæm drátt og margar brautir.",
+    },
+    {
+      title: "Tónlist: þú sérð hvað spilar",
+      text: "Snúnandi glói merkir lag sem spilar, og draganleg framvindustika gerir kleift að fara fram eða til baka í laginu.",
+    },
+  ],
+};
+
 /** Le lingue che hanno un testo scritto a mano. Tutte le altre appoggiano `en`. */
-export const CONTENUTI: Record<string, ContenutiRoadmap> = { en, it, es, fr, de, pt, ru, zh, ar, ja, ko, nl, pl, el, sv, da, no, fi, cs, sk, hu, ro, bg, hr, sl, et, lv, lt, uk, be, sq, ca, eu, ga };
+export const CONTENUTI: Record<string, ContenutiRoadmap> = { en, it, es, fr, de, pt, ru, zh, ar, ja, ko, nl, pl, el, sv, da, no, fi, cs, sk, hu, ro, bg, hr, sl, et, lv, lt, uk, be, sq, ca, eu, ga, mt, is };
 
 /**
  * VOCE 186 — i locale entrati con il meccanismo `scripts/traduci-roadmap.mjs`
  * la cui traduzione ASSISTITA non è ancora stata riletta da una persona.
  * Il comando `verifica <locale>` toglie da qui. La lista vuota = tutto verificato.
  */
-export const BOZZE_NON_VERIFICATE: readonly string[] = ["es","fr","de","pt","ru","zh","ar","ja","ko","nl","pl","el","sv","da","no","fi","cs","sk","hu","ro","bg","hr","sl","et","lv","lt","uk","be","sq","ca","eu","ga"];
+export const BOZZE_NON_VERIFICATE: readonly string[] = ["es","fr","de","pt","ru","zh","ar","ja","ko","nl","pl","el","sv","da","no","fi","cs","sk","hu","ro","bg","hr","sl","et","lv","lt","uk","be","sq","ca","eu","ga","mt","is"];
 
 /** La lingua base. Non e' un ripiego: e' la lingua nativa del prodotto. */
 export const LINGUA_BASE = "en";
