@@ -3328,5 +3328,8 @@ export const zh: Record<TranslationKey, string> = {
   "aiCanvas.tipoCorpo": "正文",
   "aiCanvas.tipoForma": "形状",
   "aiCanvas.tipoImmagine": "图片",
+  "video.anima.nota": "移动的是取景框，不是照片：内部生成的镜头运动，不使用 AI 模型。",
+  "video.anima.zoom.attesa": "缩放暂无法导出：导出的文件暂时只保留平移。",
+  "video.anima.pan.attesa": "这张照片已填满画框宽度：没有可供平移的空间。",
 };
 

@@ -70,7 +70,7 @@ import { messaggioMuro } from "@/features/ai/quota";
 import { Wordmark } from "@/components/brand/wordmark";
 
 // ── REEL AUTOMATICO (voce 4, incarico 339) ──
-import { animaFotoClip, clipReelDa, overlayReelDa, RAPPORTO_REEL } from "@/features/video/generatore-reel";
+import { animaFotoClip, clipReelDa, overlayReelDa, ritaglioPer, RAPPORTO_REEL } from "@/features/video/generatore-reel";
 import {
   dipingiFondoReel,
   miniaturaDa,
@@ -1873,6 +1873,19 @@ export default function VideoStudioPage() {
     );
     updateClip(sel.id, { keyframes });
   };
+
+  // VOCE 22, collaudo: il pan del reel è ORIZZONTALE — se la foto riempie già
+  // la larghezza della cornice (ritaglio w = 1) non c'è strada da percorrere:
+  // i keyframe uscirebbero fermi e l'esportatore li lascerebbe fermi. Il
+  // bottone si disabilita e lo dice, invece di fingere un movimento che né
+  // anteprima né file conterrebbero.
+  const spazioPan =
+    sel && sel.kind === "image"
+      ? ritaglioPer(
+          (sel.sorgW > 0 ? sel.sorgW : 16) / (sel.sorgH > 0 ? sel.sorgH : 9),
+          res.w / res.h,
+        ).w
+      : 1;
 
   const updateClip = (id: string, patch: Partial<Clip>, coalesceKey?: string) => {
     commitClip(
@@ -3919,9 +3932,19 @@ export default function VideoStudioPage() {
                         applicato alla clip, col ritaglio che segue la cornice
                         d'uscita (il lato limitante comanda: niente stirature).
                         Zero modelli, zero rete, zero crediti: a muoversi è
-                        l'inquadratura, i pixel restano quelli della foto. Un
-                        gesto = un passo di «Annulla». Ripremere ricalcola i
-                        keyframe sulla durata attuale. */}
+                        l'inquadratura, i pixel restano quelli della foto — e
+                        la NOTA sotto i bottoni lo dice, perché l'etichetta
+                        da sola poteva far credere a un modello video.
+                        Un gesto = un passo di «Annulla». Ripremere ricalcola
+                        i keyframe sulla durata attuale.
+                        COLLAUDO 15/9: lo ZOOM si disabilita — l'unico
+                        esportatore esistente (il crop di catena-filtri.ts,
+                        voce 6) non sa cucire la misura variabile: premere il
+                        bottone non muoveva nulla né in anteprima
+                        (inquadraturaResaA disegna ciò che si consegna) né nel
+                        file, e il guasto emergeva solo nell'avviso a export
+                        finito. Resta il PAN, che anteprima e file consegnano
+                        davvero. */}
                     <div
                       data-testid="anima-foto"
                       className="flex flex-wrap items-center gap-2"
@@ -3932,11 +3955,12 @@ export default function VideoStudioPage() {
                       <button
                         type="button"
                         data-testid="anima-zoom"
-                        aria-pressed={sel.keyframes?.length ? sel.keyframes[0].v.w < sel.keyframes[1].v.w : false}
-                        onClick={() => animaFoto("zoom-in")}
+                        disabled
+                        aria-disabled="true"
+                        title={t("video.anima.zoom.attesa")}
                         className={cn(
                           "rounded-lg border px-2.5 py-1.5 text-[13px] font-medium transition",
-                          "text-muted-foreground hover:border-primary/50",
+                          "text-muted-foreground disabled:cursor-not-allowed disabled:opacity-50",
                         )}
                       >
                         {t("video.anima.zoom")}
@@ -3944,15 +3968,25 @@ export default function VideoStudioPage() {
                       <button
                         type="button"
                         data-testid="anima-pan"
+                        disabled={spazioPan >= 1}
+                        aria-disabled={spazioPan >= 1 || undefined}
+                        title={spazioPan >= 1 ? t("video.anima.pan.attesa") : undefined}
                         aria-pressed={sel.keyframes?.length ? sel.keyframes[0].v.x === 0 && sel.keyframes[1].v.x > 0 : false}
                         onClick={() => animaFoto("pan")}
                         className={cn(
                           "rounded-lg border px-2.5 py-1.5 text-[13px] font-medium transition",
                           "text-muted-foreground hover:border-primary/50",
+                          "disabled:cursor-not-allowed disabled:opacity-50 disabled:hover:border-border",
                         )}
                       >
                         {t("video.anima.pan")}
                       </button>
+                      <span
+                        data-testid="anima-nota"
+                        className="w-full text-min text-muted-foreground"
+                      >
+                        {t("video.anima.nota")}
+                      </span>
                     </div>
                   </div>
                 ) : (

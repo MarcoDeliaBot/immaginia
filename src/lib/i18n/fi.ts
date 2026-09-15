@@ -3321,5 +3321,8 @@ export const fi: Record<TranslationKey, string> = {
   "aiCanvas.tipoCorpo": "Leipäteksti",
   "aiCanvas.tipoForma": "Muoto",
   "aiCanvas.tipoImmagine": "Kuva",
+  "video.anima.nota": "Kehys liikkuu, ei valokuva: paikan päällä tehty kameran liike, ei AI-mallia.",
+  "video.anima.zoom.attesa": "Zoomausta ei voi vielä viedä tiedostoon: vietystä löytyy toistaiseksi vain panorointi.",
+  "video.anima.pan.attesa": "Tämä valokuva täyttää jo kehyksen leveyden: panorointiin ei ole tilaa.",
 };
 

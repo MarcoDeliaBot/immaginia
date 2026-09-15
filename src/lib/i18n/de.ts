@@ -3321,5 +3321,8 @@ export const de: Record<TranslationKey, string> = {
   "aiCanvas.tipoCorpo": "Fließtext",
   "aiCanvas.tipoForma": "Form",
   "aiCanvas.tipoImmagine": "Bild",
+  "video.anima.nota": "Der Bildausschnitt bewegt sich, nicht das Foto: hauseigene Kamerabewegung, kein KI-Modell.",
+  "video.anima.zoom.attesa": "Zoom ist noch nicht exportierbar: die exportierte Datei enthält vorerst nur den Schwenk.",
+  "video.anima.pan.attesa": "Dieses Foto füllt die Bildbreite bereits: für einen Schwenk bleibt kein Raum.",
 };
 

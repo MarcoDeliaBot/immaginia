@@ -3328,5 +3328,8 @@ export const ko: Record<TranslationKey, string> = {
   "aiCanvas.tipoCorpo": "본문",
   "aiCanvas.tipoForma": "도형",
   "aiCanvas.tipoImmagine": "이미지",
+  "video.anima.nota": "움직이는 것은 프레임이지 사진이 아닙니다: 자체 구현된 카메라 무브로, AI 모델이 없습니다.",
+  "video.anima.zoom.attesa": "줌은 아직 내보낼 수 없습니다: 내보내는 파일에는 당분간 팬만 남습니다.",
+  "video.anima.pan.attesa": "이 사진은 이미 프레임 너비를 채웁니다: 팬으로 움직일 여유가 없습니다.",
 };
 

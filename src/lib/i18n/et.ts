@@ -3321,5 +3321,8 @@ export const et: Record<TranslationKey, string> = {
   "aiCanvas.tipoCorpo": "Põhitekst",
   "aiCanvas.tipoForma": "Kujund",
   "aiCanvas.tipoImmagine": "Pilt",
+  "video.anima.nota": "Liigub kaader, mitte foto: siin valmistatud kaameraliigutus, ilma AI-mudelita.",
+  "video.anima.zoom.attesa": "Suurendust ei saa veel eksportida: eksporditud fail hoiab praegu ainult panoraama.",
+  "video.anima.pan.attesa": "See foto täidab raami laiuse juba: panoreerimiseks ei jää ruumi.",
 };
 

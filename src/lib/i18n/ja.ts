@@ -3328,5 +3328,8 @@ export const ja: Record<TranslationKey, string> = {
   "aiCanvas.tipoCorpo": "本文",
   "aiCanvas.tipoForma": "図形",
   "aiCanvas.tipoImmagine": "画像",
+  "video.anima.nota": "動くのはフレームで、写真ではありません:自社実装のカメラワークで、AIモデルは使いません。",
+  "video.anima.zoom.attesa": "ズームはまだ書き出せません:書き出されるファイルには今のところパンだけが残ります。",
+  "video.anima.pan.attesa": "この写真はすでにフレームの幅を埋めています:パンを動かす余地がありません。",
 };
 

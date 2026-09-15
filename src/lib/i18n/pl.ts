@@ -3321,5 +3321,8 @@ export const pl: Record<TranslationKey, string> = {
   "aiCanvas.tipoCorpo": "Tekst główny",
   "aiCanvas.tipoForma": "Kształt",
   "aiCanvas.tipoImmagine": "Obraz",
+  "video.anima.nota": "Porusza się kadra, nie zdjęcie: ruch kamery robiony na miejscu, bez modelu AI.",
+  "video.anima.zoom.attesa": "Zoomu nie można jeszcze eksportować: eksportowany plik zachowuje na razie tylko panoramę.",
+  "video.anima.pan.attesa": "To zdjęcie już wypełnia szerokość klatki: nie ma miejsca na panoramę.",
 };
 

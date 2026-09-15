@@ -3321,5 +3321,8 @@ export const bg: Record<TranslationKey, string> = {
   "aiCanvas.tipoCorpo": "Основен текст",
   "aiCanvas.tipoForma": "Фигура",
   "aiCanvas.tipoImmagine": "Изображение",
+  "video.anima.nota": "Движи се кадърът, не снимката: движение на камера, направено тук, без AI модел.",
+  "video.anima.zoom.attesa": "Приближаването все още не се експортира: експортираният файл засега пази само панорамирането.",
+  "video.anima.pan.attesa": "Тази снимка вече запълва ширината на кадъра: няма място за панорамиране.",
 };
 

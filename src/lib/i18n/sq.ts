@@ -3318,5 +3318,8 @@ export const sq: Record<TranslationKey, string> = {
   "aiCanvas.tipoCorpo": "Teksti kryesor",
   "aiCanvas.tipoForma": "Formë",
   "aiCanvas.tipoImmagine": "Imazh",
+  "video.anima.nota": "Lëviz kornizimi, jo fotoja: lëvizje kamere e bërë këtu, pa model AI.",
+  "video.anima.zoom.attesa": "Zumi ende nuk eksportohet: skedari i eksportuar mban për tani vetëm panoramimin.",
+  "video.anima.pan.attesa": "Kjo foto e mbush tashmë gjerësinë e kornizës: s'ka hapësirë për panoramim.",
 };
 

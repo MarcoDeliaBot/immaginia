@@ -3321,5 +3321,8 @@ export const be: Record<TranslationKey, string> = {
   "aiCanvas.tipoCorpo": "Асноўны тэкст",
   "aiCanvas.tipoForma": "Фігура",
   "aiCanvas.tipoImmagine": "Выява",
+  "video.anima.nota": "Рухаецца кадр, а не фота: рух камеры, створаны тут, без ІІ-мадэлі.",
+  "video.anima.zoom.attesa": "Зум пакуль не экспартуецца: у экспартаваным файле застаецца толькі панарама.",
+  "video.anima.pan.attesa": "Гэта фота ўжо запаўняе шырыню кадра: няма месца для панарамы.",
 };
 

@@ -3318,5 +3318,8 @@ export const ru: Record<TranslationKey, string> = {
   "aiCanvas.tipoCorpo": "Основной текст",
   "aiCanvas.tipoForma": "Фигура",
   "aiCanvas.tipoImmagine": "Изображение",
+  "video.anima.nota": "Движется кадр, а не фото: движение камеры, созданное у нас, без ИИ-модели.",
+  "video.anima.zoom.attesa": "Зум пока не экспортируется: в экспортированном файле остаётся только панорама.",
+  "video.anima.pan.attesa": "Это фото уже заполняет ширину кадра: места для панорамы нет.",
 };
 

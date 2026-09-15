@@ -3321,5 +3321,8 @@ export const it: Record<TranslationKey, string> = {
   "aiCanvas.tipoCorpo": "Corpo",
   "aiCanvas.tipoForma": "Forma",
   "aiCanvas.tipoImmagine": "Immagine",
+  "video.anima.nota": "Si muove l'inquadratura, non la foto: movimento di camera fatto in casa, nessun modello AI.",
+  "video.anima.zoom.attesa": "Lo zoom non è ancora esportabile: per ora il file esportato mantiene solo la panoramica.",
+  "video.anima.pan.attesa": "Questa foto riempie già la larghezza della cornice: non c'è spazio per la panoramica.",
 };
 

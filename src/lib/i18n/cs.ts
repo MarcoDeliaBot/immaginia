@@ -3321,5 +3321,8 @@ export const cs: Record<TranslationKey, string> = {
   "aiCanvas.tipoCorpo": "Hlavní text",
   "aiCanvas.tipoForma": "Tvar",
   "aiCanvas.tipoImmagine": "Obrázek",
+  "video.anima.nota": "Pohybuje se záběr, ne fotografie: vlastní pohyb kamery, bez modelu AI.",
+  "video.anima.zoom.attesa": "Přiblížení zatím nelze exportovat: exportovaný soubor si ponechá jen posun.",
+  "video.anima.pan.attesa": "Tato fotografie již vyplňuje šířku rámu: na posun není místo.",
 };
 

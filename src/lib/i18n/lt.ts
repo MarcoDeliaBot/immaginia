@@ -3321,5 +3321,8 @@ export const lt: Record<TranslationKey, string> = {
   "aiCanvas.tipoCorpo": "Pagrindinis tekstas",
   "aiCanvas.tipoForma": "Forma",
   "aiCanvas.tipoImmagine": "Vaizdas",
+  "video.anima.nota": "Juda kadras, ne fotografija: kameros judesys sukurtas čia, be AI modelio.",
+  "video.anima.zoom.attesa": "Priartinimo kol kas negalima eksportuoti: eksportuotame faile lieka tik panorama.",
+  "video.anima.pan.attesa": "Ši fotografija jau užpildo kadro plotį: nėra vietos panoramai.",
 };
 

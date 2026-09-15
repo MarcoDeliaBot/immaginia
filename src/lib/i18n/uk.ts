@@ -3321,5 +3321,8 @@ export const uk: Record<TranslationKey, string> = {
   "aiCanvas.tipoCorpo": "Основний текст",
   "aiCanvas.tipoForma": "Фігура",
   "aiCanvas.tipoImmagine": "Зображення",
+  "video.anima.nota": "Рухається кадр, а не фото: рух камери, створений у нас, без ШІ-моделі.",
+  "video.anima.zoom.attesa": "Зум поки не експортується: в експортованому файлі залишається лише панорама.",
+  "video.anima.pan.attesa": "Це фото вже заповнює ширину кадру: місця для панорами немає.",
 };
 

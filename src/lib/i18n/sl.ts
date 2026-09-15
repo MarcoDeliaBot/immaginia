@@ -3321,5 +3321,8 @@ export const sl: Record<TranslationKey, string> = {
   "aiCanvas.tipoCorpo": "Glavno besedilo",
   "aiCanvas.tipoForma": "Oblika",
   "aiCanvas.tipoImmagine": "Slika",
+  "video.anima.nota": "Premika se kadar, ne fotografija: lastno gibanje kamere, brez modela AI.",
+  "video.anima.zoom.attesa": "Povečave še ni mogoče izvoziti: izvožena datoteka za zdaj ohrani samo premikanje.",
+  "video.anima.pan.attesa": "Ta fotografija že izpolnjuje širino okvirja: ni prostora za premikanje.",
 };
 

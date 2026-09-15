@@ -3321,5 +3321,8 @@ export const hr: Record<TranslationKey, string> = {
   "aiCanvas.tipoCorpo": "Glavni tekst",
   "aiCanvas.tipoForma": "Oblik",
   "aiCanvas.tipoImmagine": "Slika",
+  "video.anima.nota": "Miče se kadar, ne fotografija: gibanje kamere napravljeno ovdje, bez AI modela.",
+  "video.anima.zoom.attesa": "Zumiranje se još ne može izvesti: izvezena datoteka za sada čuva samo panoramiranje.",
+  "video.anima.pan.attesa": "Ova fotografija već ispunjava širinu okvira: nema mjesta za panoramu.",
 };
 

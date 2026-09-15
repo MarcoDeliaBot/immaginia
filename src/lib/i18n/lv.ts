@@ -3321,5 +3321,8 @@ export const lv: Record<TranslationKey, string> = {
   "aiCanvas.tipoCorpo": "Pamatteksts",
   "aiCanvas.tipoForma": "Forma",
   "aiCanvas.tipoImmagine": "Attēls",
+  "video.anima.nota": "Kustas kadrs, ne fotogrāfija: kameras kustība, bez AI modeļa.",
+  "video.anima.zoom.attesa": "Tālummaiņu vēl nevar eksportēt: eksportētais fails pagaidām saglabā tikai panoramēšanu.",
+  "video.anima.pan.attesa": "Šī fotogrāfija jau aizpilda kadra platumu: nav vietas panoramēšanai.",
 };
 

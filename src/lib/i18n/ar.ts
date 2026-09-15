@@ -3328,5 +3328,8 @@ export const ar: Record<TranslationKey, string> = {
   "aiCanvas.tipoCorpo": "نص أساسي",
   "aiCanvas.tipoForma": "شكل",
   "aiCanvas.tipoImmagine": "صورة",
+  "video.anima.nota": "يتحرّك الإطار، لا الصورة: حركة كاميرا مصنوعة داخليًا، بلا نموذج ذكاء اصطناعي.",
+  "video.anima.zoom.attesa": "التكبير غير قابل للتصدير بعد: الملف المصدَّر يحتفظ حاليًا بالتحريك الأفقي فقط.",
+  "video.anima.pan.attesa": "هذه الصورة تملأ عرض الإطار بالفعل: لا مساحة للتحريك الأفقي.",
 };
 

@@ -3321,5 +3321,8 @@ export const ca: Record<TranslationKey, string> = {
   "aiCanvas.tipoCorpo": "Cos",
   "aiCanvas.tipoForma": "Forma",
   "aiCanvas.tipoImmagine": "Imatge",
+  "video.anima.nota": "Es mou l'encuadrament, no la foto: moviment de càmera propi, sense model d'IA.",
+  "video.anima.zoom.attesa": "El zoom encara no és exportable: el fitxer exportat manté només la panoràmica.",
+  "video.anima.pan.attesa": "Aquesta foto ja omple l'amplada del marc: no hi ha espai per a la panoràmica.",
 };
 

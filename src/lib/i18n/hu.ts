@@ -3321,5 +3321,8 @@ export const hu: Record<TranslationKey, string> = {
   "aiCanvas.tipoCorpo": "Szövegtörzs",
   "aiCanvas.tipoForma": "Alakzat",
   "aiCanvas.tipoImmagine": "Kép",
+  "video.anima.nota": "A keret mozog, nem a fotó: saját kameramozgás, AI-modell nélkül.",
+  "video.anima.zoom.attesa": "A nagyítást még nem lehet exportálni: az exportált fájl egyelőre csak a panorámát tartja.",
+  "video.anima.pan.attesa": "Ez a fotó már kitölti a keret szélességét: nincs hely a panorámának.",
 };
 

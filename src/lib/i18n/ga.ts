@@ -3321,5 +3321,8 @@ export const ga: Record<TranslationKey, string> = {
   "aiCanvas.tipoCorpo": "Príomhthéacs",
   "aiCanvas.tipoForma": "Cruth",
   "aiCanvas.tipoImmagine": "Íomhá",
+  "video.anima.nota": "Bogann an fráma, ní an ghriangraf: gluaiseacht ceamara déanta anseo, gan múnla AI.",
+  "video.anima.zoom.attesa": "Ní féidir an zúmáil a easpórtáil go fóill: coimeádann an comhad easpórtáilte an pan amháin faoi láthair.",
+  "video.anima.pan.attesa": "Líonann an ghriangraf seo leithead an fhráma cheana féin: níl aon spás le pan a dhéanamh.",
 };
 

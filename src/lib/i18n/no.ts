@@ -3321,5 +3321,8 @@ export const no: Record<TranslationKey, string> = {
   "aiCanvas.tipoCorpo": "Brødtekst",
   "aiCanvas.tipoForma": "Form",
   "aiCanvas.tipoImmagine": "Bilde",
+  "video.anima.nota": "Rammen beveger seg, ikke fotoet: kamerabevegelse bygget her, ingen AI-modell.",
+  "video.anima.zoom.attesa": "Zoom kan ikke eksporteres ennå: den eksporterte filen beholder foreløpig bare panorering.",
+  "video.anima.pan.attesa": "Dette fotoet fyller allerede rammens bredde: det er ikke plass til panorering.",
 };
 
