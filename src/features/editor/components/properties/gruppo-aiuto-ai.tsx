@@ -13,6 +13,7 @@ import {
 } from "@/features/editor/components/properties/property-sections";
 import type { ActiveTool } from "@/features/editor/types";
 import { useI18n } from "@/lib/i18n";
+import { postaAi } from "@/features/ai/ingresso";
 
 // ──────────────────────────────────────────────────────────────────────────
 // AIUTO DALL'AI — riscrivi e traduci sul testo; rimuovi sfondo, ingrandisci,
@@ -120,15 +121,13 @@ export const GruppoAiutoAi = ({
     setVettorialePending(true);
     setVettorialeMsg(t("props.vettorialeAi.generating"));
     try {
-      const risposta = await fetch("/api/vettoriale", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ prompt: prompt.slice(0, 1_000) }),
+      // VOCE 61-t1: la chiamata passa dal condotto (stessa richiesta, stessa
+      // lettura del corpo).
+      const esito = await postaAi<{ url?: string; message?: string }>("/api/vettoriale", {
+        prompt: prompt.slice(0, 1_000),
       });
-      const corpo = (await risposta.json().catch(() => null)) as
-        | { url?: string; message?: string }
-        | null;
-      if (!risposta.ok || !corpo?.url) throw new Error(corpo?.message ?? "");
+      const corpo = esito.stato === "ok" || esito.stato === "guasto" ? esito.corpo : null;
+      if (esito.stato !== "ok" || !corpo?.url) throw new Error(corpo?.message ?? "");
       const illustrazione = await new Promise<fabric.Image>((risolta, rifiutata) =>
         fabric.Image.fromURL(
           corpo.url!,

@@ -43,6 +43,12 @@ import {
   dettaglioDelGuasto,
   useGenerateImage,
 } from "@/features/ai/api/use-generate-image";
+// VOCE 61-t1: il condotto unico — la POST AI, la tassonomia dei rifiuti e il
+// passaggio linguistico del prompt, scritti una volta.
+import {
+  interpretaPromptItaliano,
+  postaAi,
+} from "@/features/ai/ingresso";
 import { useWriteText } from "@/features/ai/api/use-write-text";
 import { useMagicDesign } from "@/features/ai/api/use-magic-design";
 import { useQuotaAi } from "@/app/(dashboard)/account/use-quota-ai";
@@ -343,14 +349,14 @@ export const AiSidebar = ({
         let failed = false;
         for (const o of texts) {
           try {
-            const r = await fetch("/api/ai/translate", {
-              method: "POST",
-              headers: { "Content-Type": "application/json" },
-              body: JSON.stringify({ text: o.text, target: swLang }),
+            // VOCE 61-t1: la chiamata passa dal condotto — stessa richiesta,
+            // stesso scarto di un corpo che non è nostro.
+            const esito = await postaAi<{ data?: unknown }>("/api/ai/translate", {
+              text: o.text,
+              target: swLang,
             });
-            if (!r.ok) { failed = true; break; }
-            const j = await r.json();
-            const out = String(j?.data ?? "").trim();
+            if (esito.stato !== "ok" || !esito.corpo) { failed = true; break; }
+            const out = String(esito.corpo.data ?? "").trim();
             if (out) { o.set("text", out); okCount++; }
           } catch {
             failed = true;
@@ -478,57 +484,59 @@ export const AiSidebar = ({
       const { sorgenteOggettoPerFal } = await import(
         "@/features/editor/utils/fal-image-layers"
       );
-      const response = await fetch("/api/outpaint", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          image: sorgenteOggettoPerFal(image, fallback),
-          direzione: expandDirection,
-          pixel: expandPixels,
-        }),
-      });
-      const body = await response.json().catch(() => null) as {
+      // VOCE 61-t1: il condotto dispiega la tassonomia (403 · 429 quota ·
+      // 429 freno · il resto) e legge l'header della quota — le parole
+      // restano quelle di questo pannello.
+      const esito = await postaAi<{
         url?: string;
         message?: string;
         error?: string;
         usate?: number;
         quota?: number;
-      } | null;
-      if (response.status === 403) {
+      }>("/api/outpaint", {
+        image: sorgenteOggettoPerFal(image, fallback),
+        direzione: expandDirection,
+        pixel: expandPixels,
+      });
+      if (esito.stato === "paywall") {
         fineElaborazione(editor.canvas);
         triggerPaywall();
         return;
       }
       // Voce 254/207: i rifiuti della rotta arrivano con le parole giuste, nel
       // pannello (erroreElaborazione), non come toast generico.
-      if (response.status === 429 && body?.error === "quota-ai") {
+      if (esito.stato === "quota") {
         fineElaborazione(editor.canvas);
         const messaggio = t("ai.expand.quotaEsaurita", {
-          usate: body.usate ?? 0,
-          quota: body.quota ?? 0,
+          usate: esito.usate,
+          quota: esito.quota,
         });
         setEspandiMessaggio(messaggio);
         erroreElaborazione(editor.canvas, messaggio, () => void runExpand());
         return;
       }
-      if (response.status === 429 && body?.error === "outpaint-rate-limit") {
+      if (esito.stato === "freno" && esito.codice === "outpaint-rate-limit") {
         fineElaborazione(editor.canvas);
         const messaggio = t("ai.expand.aspetta");
         setEspandiMessaggio(messaggio);
         erroreElaborazione(editor.canvas, messaggio, () => void runExpand());
         return;
       }
-      if (!response.ok || !body?.url) {
-        throw new Error(body?.message || t("ai.expand.errore"));
+      // Il freno di ALTRA specie resta nel guasto generico, come prima della
+      // tranche: la rotta di oggi ne emette solo «outpaint-rate-limit».
+      const corpo = esito.stato === "ok" || esito.stato === "guasto" ? esito.corpo : null;
+      if (esito.stato !== "ok" || !corpo?.url) {
+        throw new Error(corpo?.message || t("ai.expand.errore"));
       }
       // Criterio di Marco (30/8): la quota che resta SI VEDE. La rotta la
-      // scrive nell'header anche sul 200 — qui la si legge, non la si inventa.
-      const restanti = response.headers.get("X-Quota-AI-Restanti");
+      // scrive nell'header anche sul 200 — il condotto la legge, non la si
+      // inventa.
+      const restanti = esito.quotaRestanti;
       setEspandiMessaggio(
         restanti !== null ? t("ai.expand.restanti", { n: restanti }) : null,
       );
       const expanded = await editor.replaceWithExpandedImage(
-        body.url,
+        corpo.url,
         expandDirection,
         expandPixels,
         image,
@@ -710,20 +718,10 @@ export const AiSidebar = ({
     if (testo.length < 2 || interpretando) return;
     setInterpretando(true);
     try {
-      const response = await fetch("/api/ai/prompt-italiano", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ prompt: testo }),
-      });
-      if (!response.ok) throw new Error(String(response.status));
-      const body: { preparato?: string; usatoOriginale?: boolean } =
-        await response.json();
-      setInterpretazione({
-        preparato: String(body.preparato ?? testo),
-        usatoOriginale: body.usatoOriginale !== false,
-      });
-    } catch {
-      setInterpretazione({ preparato: testo, usatoOriginale: true });
+      // VOCE 61-t1: il condotto porta il ripiego dentro (testo com'è, se il
+      // passaggio linguistico non risponde) — le due porte lo scrivevano
+      // identico.
+      setInterpretazione(await interpretaPromptItaliano(testo));
     } finally {
       setInterpretando(false);
     }

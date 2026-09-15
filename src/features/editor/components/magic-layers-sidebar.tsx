@@ -26,6 +26,7 @@ import { decomposeFlatImage, type MagicLayersResult } from "@/lib/magic-layers";
 import { useQuotaAi } from "@/app/(dashboard)/account/use-quota-ai";
 import { SegnoPro } from "@/components/segno-pro";
 import { usePaywall } from "@/features/subscriptions/hooks/use-paywall";
+import { postaAi } from "@/features/ai/ingresso";
 
 import { Button } from "@/components/ui/button";
 import { ScrollArea } from "@/components/ui/scroll-area";
@@ -401,22 +402,21 @@ export const MagicLayersSidebar = ({
         const { livelliDaMaschereFal } = await import(
           "@/features/editor/utils/fal-image-layers"
         );
-        const response = await fetch("/api/segmenta", {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          // richiesta MIRATA (274): col punto indicato, nelle coordinate della
-          // sorgente. Contratto in magic-punto.ts (RichiestaSegmentaPunto).
-          body: JSON.stringify({
+        // VOCE 61-t1: la chiamata passa dal condotto (stessa richiesta mirata
+        // del 274, stessa lettura sicura del corpo).
+        const esito = await postaAi<{ masks?: { url?: string }[]; message?: string }>(
+          "/api/segmenta",
+          {
             image: baseSrc,
             ...(puntoMirato ? { punto: puntoMirato } : {}),
-          }),
-        });
-        const body = await response.json().catch(() => null) as {
-          masks?: { url?: string }[];
-          message?: string;
-        } | null;
-        if (!response.ok) throw new Error(body?.message || t("magicLayers.error"));
-        const masks = body?.masks?.map((mask) => mask.url).filter((url): url is string => Boolean(url)) ?? [];
+          },
+        );
+        if (esito.stato !== "ok") {
+          throw new Error(
+            (esito.stato === "guasto" && esito.corpo?.message) || t("magicLayers.error"),
+          );
+        }
+        const masks = esito.corpo?.masks?.map((mask) => mask.url).filter((url): url is string => Boolean(url)) ?? [];
         falLayers = await livelliDaMaschereFal(baseSrc, masks);
         // ── VOCE 340 — LO SFONDO DIVENTA GENERATIVO: l'unione di TUTTE le
         // maschere, allargata (la lezione di Giove), va in FLUX Fill Pro via

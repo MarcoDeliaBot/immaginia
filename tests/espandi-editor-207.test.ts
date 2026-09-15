@@ -17,6 +17,11 @@ const sorgente = readFileSync(
   "utf8",
 );
 
+// VOCE 61-t1 (LETTERA-406): la LETTURA dell'header vive nel condotto
+// (`ingresso.ts`), che la consegna alla porta come `quotaRestanti`; la porta
+// la usa, non la reinventa.
+const condotto = readFileSync("src/features/ai/ingresso.ts", "utf8");
+
 const blocco = (() => {
   const inizio = sorgente.indexOf('{mode === "expand" && (');
   assert.ok(inizio > 0, "il pannello expand è in ai-sidebar");
@@ -65,9 +70,16 @@ describe("espandi immagine nell'editor (voce 254, incarico 207)", () => {
   });
 
   test("la quota si legge dalla rotta (header), non si inventa nel client", () => {
+    // VOCE 61-t1: l'header lo legge il CONDOTTO; la porta usa il valore che
+    // arriva nell'esito (`quotaRestanti`) — la legge non è cambiata, è
+    // scritta una volta sola.
     assert.ok(
-      sorgente.includes("X-Quota-AI-Restanti"),
-      "l'header della quota viene letto",
+      condotto.includes("X-Quota-AI-Restanti"),
+      "l'header della quota viene letto dal condotto",
+    );
+    assert.ok(
+      sorgente.includes("esito.quotaRestanti"),
+      "la porta usa la quota letta dal condotto",
     );
     assert.ok(sorgente.includes('"ai.expand.restanti"'));
     assert.ok(sorgente.includes('"ai.expand.quotaEsaurita"'));
