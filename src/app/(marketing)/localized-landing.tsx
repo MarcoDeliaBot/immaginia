@@ -11,6 +11,7 @@ import {
 } from "@/lib/page-content-html";
 import { themeToCssVariables } from "@/lib/page-content";
 import { urlFotoCampagna } from "./foto-campagna-per-lingua";
+import { esempioPromoPerMercato } from "./esempio-per-mercato";
 import { applicaEditorialeCompleto } from "@/lib/landing-editorial";
 import { db } from "@/db/drizzle";
 import { projects } from "@/db/schema";
@@ -230,6 +231,35 @@ export async function LocalizedLandingPage({
     fs.existsSync(path.join(process.cwd(), `public${url}`)),
   );
   const hasCampaign = Boolean(urlCampagna);
+
+  // ── VOCE 25, tranche 2 (incarico 4): IL CONTENUTO DELL'ESEMPIO per mercato ──
+  // L'ec-promo nell'editor showcase («SALDI -40%») era identico in italiano
+  // per tutti i mercati. La sostituzione è a stringa, come per il link alla
+  // roadmap: il ripiego è il testo di oggi, quindi un mercato senza contenuto
+  // dedicato non cambia un pixel.
+  const promo = esempioPromoPerMercato(locale);
+  html = html.replace(
+    '<span class="ec-kick">Solo online</span>',
+    `<span class="ec-kick">${promo.kick}</span>`,
+  );
+  html = html.replace(
+    /<span class="ec-big">SALDI<br>FINO AL<br><b>-40%<\/b><\/span>/,
+    () => `<span class="ec-big">${promo.big}</span>`,
+  );
+  html = html.replaceAll(">Acquista ora</span>", `>${promo.cta}</span>`);
+  html = html.replace(
+    '<span class="ec-fine">Offerta valida fino al 30/06</span>',
+    `<span class="ec-fine">${promo.fine}</span>`,
+  );
+  // il telefono specchia solo il big e la cta
+  html = html.replace(
+    /SALDI<br>FINO AL<br>(<span[^>]*>-40%<\/span>)/,
+    promo.big.replace("<b>", "<span style=\"color:var(--magia,#7C3AED);\">").replace("</b>", "</span>"),
+  );
+  html = html.replace(
+    '>Acquista ora</span>',
+    `>${promo.cta}</span>`,
+  );
 
   // Le variabili del tema come oggetto style: React accetta le custom
   // property, e così non serve iniettare un tag <style> nella pagina.
