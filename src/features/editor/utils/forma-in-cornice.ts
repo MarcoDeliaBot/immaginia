@@ -76,3 +76,70 @@ export const unisciTracciati = (figli: readonly FiglioTracciato[]): string =>
     })
     .join(" ")
     .trim();
+
+// ── TRANCHE 3 (lettera 384): L'SVG CARICATO DALL'UTENTE ────────────────────
+//
+// Un SVG caricato entra come GRUPPO di tracciati figli (loadSVGFromString +
+// groupSVGElements). La promozione a cornice accetta il gruppo solo se TUTTI
+// i figli sono tracciati con i loro comandi: un figlio di altro tipo (testo,
+// immagine, cerchio non convertito) dichiara l'SVG fuori portata — la porta
+// del menu non compare e non si approssima niente in silenzio.
+
+export interface FiglioGruppoSvg {
+  type?: string;
+  /** I comandi del tracciato, come li conserva Fabric: ["M", x, y, ...]. */
+  path?: unknown;
+}
+
+export const eGruppoSvgPromuovibile = (
+  figli: readonly FiglioGruppoSvg[],
+): boolean =>
+  figli.length > 0 &&
+  figli.every(
+    (f) =>
+      f.type === "path" &&
+      Array.isArray(f.path) &&
+      (f.path as unknown[]).length >= 2 &&
+      // gli archi («A») non si trasformano con una matrice affine: un SVG che
+      // li usa resta fuori portata finché la conversione non esiste
+      !(f.path as unknown[]).some(
+        (comando) => String((comando as (string | number)[])[0]).toUpperCase() === "A",
+      ),
+  );
+
+type Comandi = readonly (readonly (string | number)[])[];
+
+/** Applica la matrice [a b c d e f] a OGNI coppia di coordinate di ogni
+ *  comando (anche ai punti di controllo: una curva trasformata affine resta
+ *  la stessa curva — niente approssimazioni a vista). */
+export const applicaMatriceAComandi = (
+  comandi: Comandi,
+  matrice: readonly [number, number, number, number, number, number],
+): Comandi => {
+  const [a, b2, c, d2, e, f] = matrice;
+  return comandi.map((comando) => {
+    const fuori: (string | number)[] = [comando[0]];
+    for (let i = 1; i < comando.length; i += 2) {
+      const x = Number(comando[i]);
+      const y = i + 1 < comando.length ? Number(comando[i + 1]) : 0;
+      fuori.push(a * x + c * y + e);
+      if (i + 1 < comando.length) fuori.push(b2 * x + d2 * y + f);
+    }
+    return fuori;
+  });
+};
+
+/** I figli dell'SVG diventano UN tracciato: i comandi di ogni figlio
+ *  trasformati con la sua matrice, poi concatenati nell'ordine. Il controllo
+ *  «chiuso» resta a `eChiusa`, sul risultato. */
+export const unisciComandiSvg = (
+  figli: readonly { comandi: Comandi; matrice: readonly [number, number, number, number, number, number] }[],
+): string =>
+  figli
+    .map((figlio) =>
+      applicaMatriceAComandi(figlio.comandi, figlio.matrice)
+        .map((comando) => comando.join(" "))
+        .join(" "),
+    )
+    .join(" ")
+    .trim();

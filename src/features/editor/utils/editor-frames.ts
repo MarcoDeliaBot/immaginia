@@ -26,7 +26,13 @@ import { fabric } from "fabric";
 
 import { t } from "@/lib/i18n";
 
-import { promuovibile, tracciatoDaPunti } from "./forma-in-cornice";
+import {
+  eChiusa,
+  eGruppoSvgPromuovibile,
+  promuovibile,
+  tracciatoDaPunti,
+  unisciComandiSvg,
+} from "./forma-in-cornice";
 import { createFrameFillTools } from "@/features/editor/utils/editor-frame-fill";
 import {
   SEGNAPOSTO_SFONDO,
@@ -629,12 +635,85 @@ export const createFrameTools = ({
       const tipo = String(
         (obj as unknown as { type?: string }).type ?? obj.get("type") ?? "",
       );
-      if (!promuovibile(tipo)) return null;
+      let cornice: FrameObject = obj;
+
+      // ── TRANCHE 3 (lettera 384): L'SVG CARICATO DALL'UTENTE ──
+      // Un tracciato SINGOLO aperto (senza Z) è rifiutato con lo stesso
+      // messaggio delle altre porte: null → il toast esistente lo dice.
+      if (tipo === "path") {
+        const comandi = (obj as fabric.Path).path as unknown as readonly (readonly (string | number)[])[];
+        if (
+          Array.isArray(comandi) &&
+          !eChiusa(comandi.map((comando) => comando.join(" ")).join(" "))
+        )
+          return null;
+      }
+
+      // ── TRANCHE 3 (lettera 384): L'SVG CARICATO DALL'UTENTE ──
+      // Un SVG caricato arriva come GRUPPO di tracciati figli. Si promuove
+      // solo se TUTTI i figli sono tracciati puri e senza comandi d'arco
+      // (testo, immagini e altre forme sono fuori portata: dichiarato, non
+      // approssimato — eGruppoSvgPromuovibile lo decide). I comandi di ogni
+      // figlio si trasformano con la SUA matrice composta e si uniscono in
+      // un tracciato unico; se non è chiuso, il ritorno è null: il messaggio
+      // resta quello che esiste già («Questa forma non è chiusa»).
+      if (tipo === "group") {
+        const figli =
+          ((obj as unknown as { getObjects?: () => fabric.Object[] }).getObjects?.() ??
+            []) as fabric.Path[];
+        if (
+          !eGruppoSvgPromuovibile(
+            figli.map((f) => ({
+              type: String(f.type ?? ""),
+              path: (f as fabric.Path).path,
+            })),
+          )
+        )
+          return null;
+        const d = unisciComandiSvg(
+          figli.map((f) => ({
+            comandi: (f as fabric.Path).path as unknown as readonly (readonly (string | number)[])[],
+            matrice: f.calcTransformMatrix() as [
+              number,
+              number,
+              number,
+              number,
+              number,
+              number,
+            ],
+          })),
+        );
+        if (!eChiusa(d)) return null;
+        const rettangolo = obj.getBoundingRect(true, true);
+        const sostituto = new fabric.Path(d, {
+          fill: ((figli[0] as fabric.Path).fill as string) || "#d9d4e3",
+          originX: "left",
+          originY: "top",
+          selectable: obj.selectable,
+          objectCaching: false,
+        });
+        // il tracciato naturale si mappa ESATTAMENTE sul rettangolo del
+        // gruppo (larghezza e altezza per conto loro: le rotazioni dei
+        // gruppi annidati gonfiano l'uno e non l'altro)
+        const naturale = sostituto.getBoundingRect(true, true);
+        sostituto.set({
+          scaleX: rettangolo.width / (naturale.width || 1),
+          scaleY: rettangolo.height / (naturale.height || 1),
+          left: rettangolo.left,
+          top: rettangolo.top,
+        });
+        const indice = canvas.getObjects().indexOf(obj);
+        canvas.remove(obj);
+        canvas.insertAt(sostituto, indice, false);
+        canvas.setActiveObject(sostituto);
+        cornice = sostituto as FrameObject;
+      } else if (!promuovibile(tipo)) {
+        return null;
+      }
       if (obj.name === "clip") return null;
       if (isPictureFrame(obj)) return null;
       if (isLocked(obj)) return null;
 
-      let cornice: FrameObject = obj;
       if (tipo === "polygon") {
         // Fabric conserva i punti come {x, y}: si normalizzano a coppie
         const punti = (
