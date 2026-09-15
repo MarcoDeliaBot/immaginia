@@ -43,29 +43,49 @@ import { NotificationBell } from "@/features/social/notification-bell";
 import { MessagesIcon } from "@/features/social/messages-icon";
 import { SelettoreTema } from "@/components/tema/selettore-tema";
 import { useTema } from "@/components/tema/fornitore-tema";
-import { useI18n } from "@/lib/i18n";
+import { useI18n } from "@/lib/i18n";
+import type { SceltaTema } from "@/lib/tema/nucleo";
 
 import { useDashboardSearch } from "./dashboard-search";
 
 /** Il tema nella barra Dashboard: tre voci, memoria nel browser e account.
- *  Dal 29/8 solo icone (sole, luna, mezzo e mezzo), come le altre della barra:
- *  le parole restano nell'`aria-label` tradotto e nel title. */
+ *  Dal 15/9 la FORMA della pillola della home (Marco: «porta la modifica
+ *  anche nella dashboard»): ordine Automatico · ☀ · ☾, le parole su desktop
+ *  e solo icone su telefono — le stesse della pillola, con le etichette
+ *  tradotte nell'aria-label e nel title. Il motore resta quello della voce
+ *  132 (stessa scelta, stesso account, zero secondo sistema). */
+const ORDINE_PILLOLA: readonly SceltaTema[] = ["sistema", "giorno", "notte"];
 const TemaNellaBarra = () => {
   const { scelta, imposta } = useTema();
   const { t } = useI18n();
+  const etichette = {
+    gruppo: t("tema.aspetto"),
+    giorno: t("tema.chiaro"),
+    notte: t("tema.scuro"),
+    sistema: t("tema.automatico"),
+  };
   return (
-    <SelettoreTema
-      valore={scelta}
-      onCambia={imposta}
-      icone
-      etichette={{
-        gruppo: t("tema.aspetto"),
-        giorno: t("tema.chiaro"),
-        notte: t("tema.scuro"),
-        sistema: t("tema.automatico"),
-      }}
-      className="hidden sm:flex"
-    />
+    <>
+      {/* Telefono: solo icone (la pillola della home fa lo stesso sotto 640px). */}
+      <SelettoreTema
+        className="flex sm:hidden"
+        valore={scelta}
+        onCambia={imposta}
+        icone
+        etichette={etichette}
+        ordine={ORDINE_PILLOLA}
+        iconaSu={ORDINE_PILLOLA}
+      />
+      {/* Desktop: le parole, come la pillola della home. */}
+      <SelettoreTema
+        className="hidden sm:flex"
+        valore={scelta}
+        onCambia={imposta}
+        etichette={etichette}
+        ordine={ORDINE_PILLOLA}
+        iconaSu={["giorno", "notte"]}
+      />
+    </>
   );
 };
 import { enDash } from "@/lib/i18n/en-dash";

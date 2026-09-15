@@ -56,6 +56,20 @@ altri 34 mercati ricadono sul ripiego senza cambiare un pixel (7/7 + 7/7).
 non era fusa: la premessa è INVECCHIATA — la 387 è su main da ieri. La catena
 riparte dalla 388 (sbloccata), poi la 400 si esegue intera.
 
+## 15 settembre 2026 — La pillola del tema arriva anche nella Dashboard (richiesta di Marco)
+
+Marco ha letto il rapporto della pillola sulla home e ha detto: «porta la
+modifica anche nella dashboard». La scoperta: la dashboard AVEVA già un
+selettore del tema nella barra (voce 132, dal 29/8) ma a sole icone e nascosto
+sul telefono — invisibile a chi non lo cerca. La forma è ora quella della
+pillola della home: **Automatico · ☀ · ☾ con le parole** su desktop, solo
+icone su telefono (la stessa legge della pillola sotto 640px), stesso ordine
+(`sistema, giorno, notte`), STESSO motore (voce 132: una scelta sola, cookie +
+script d'avvio, copia sull'account — nessun secondo sistema). Zero cambi al
+motore: solo la forma del comando nella barra. Prove: selettore-tema 23/0,
+tema (cablaggio/motore/conto/persistenza/primo-disegno) 69/0, pillola 379 e
+admin/roadmap-tema verdi.
+
 ## 15 settembre 2026 — Quattro fusioni grosse: il generatore di layout, i permessi dei plugin, il photobook, l'outpaint torna su Replicate
 
 Fuse **template-studio-gen, plugin-permessi, photobook-stadio1, outpaint-replicate**
