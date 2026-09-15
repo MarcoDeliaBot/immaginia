@@ -56,6 +56,25 @@ altri 34 mercati ricadono sul ripiego senza cambiare un pixel (7/7 + 7/7).
 non era fusa: la premessa è INVECCHIATA — la 387 è su main da ieri. La catena
 riparte dalla 388 (sbloccata), poi la 400 si esegue intera.
 
+## 15 settembre 2026 — Il condotto unico AI (voce 61 t1): le porte restano, il tubo è uno
+
+Fusa la **406** (ramo claude/61-condotto-ai a d49d239b, base fresca). È nato
+`src/features/ai/ingresso.ts`: **postaAi / inviaAi** — la POST AI scritta una
+volta (corpo letto come testo e poi capito, la lezione del 22/8; la tassonomia
+dei rifiuti 403/429-quota/429-freno/tutto-il-resto; l'header
+X-Quota-AI-Restanti; il segno di telemetria) e **interpretaPromptItaliano**
+(la duplicazione identica in due porte, assorbita). **Le PAROLE restano alle
+porte**: il condotto dice che COSA è successo, ognuna dice le sue frasi — per
+questo zero differenze per l'utente. 6 call site adattate su 5 file (outpaint,
+traduci, interpreta ×2, segmenta, vettoriale, trascrivi-multipart). **Byte:
+le entrate identiche al byte** (editor 408.431, dashboard 716.006); totale
+rotta editor +1.330 B raw / +512 B gzip su franze differite — tetti non alzati.
+Una prova strutturale adattata alla verità nuova (207: la quota si legge dal
+condotto, 3/3). Al vivo: sottotitoli 16/16, barra-ai 16/16, livelli 9/9,
+magic-start 28/28, e il ripiego dell'interpreta mostra la frase di sempre.
+Tranche 2 dichiarata: la fase tripla di /genera-immagini, admin-blog-ai e gli
+hook /api/ai/*. Suite **6626/6610/0**, coerenza **1047/1047**.
+
 ## 15 settembre 2026 — Sovrapposizione sulla home curata (misurata) e la pillola della dashboard diventa IDENTICA alla home
 
 Marco porta lo screenshot: sulla home (it_it) la pillola scivola sotto «Vai
