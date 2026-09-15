@@ -33,6 +33,34 @@
 > estratta per verificare che non compaia una chiave grezza al posto del testo.
 
 
+## 15 settembre 2026 — I plugin ricevono l'isolamento d'esecuzione (A2); il raster permanente aspetta QUATTRO decisioni di Marco
+
+Fusa la **voce 9 A2** (ramo claude/9-plugin-isolamento-a2 a f78719f3, base
+fresca): `plugin-runtime.ts` — **il plugin non riceve più l'editor intero**:
+riceve un contesto capability-based CONGELATO che espone solo i gesti
+dichiarati, ognuno passato dal cancello A1 prima di toccare l'host; rete
+iniettata (il fetch globale non esiste per lui), storage iniettata;
+violazione → ErroreScopePlugin. Prove 10/10 con controprova (scrivere senza
+scope → l'host non viene MAI toccato; URL fuori rotte → zero fetch; il
+contesto non espone né editor né canvas né window e non si scongela).
+⚠️ L'ONESTÀ OBBLIGATORIA (scritta nel sorgente): i globali del regno
+JavaScript restano raggiungibili a un codice ostile — il confine vero vuole
+regno separato o worker (decisione di Marco, altra architettura); nessuno dei
+36 strumenti corre ancora nel runtime (adozione per-plugin, tranche futura);
+i limiti a runtime sono la A3. ARRESTO assoluto: nessun plugin di terzi.
+Prove: A1 13/13, plugin-contract 13/13, isolamento-a2 10/10, suite
+**6656/6640/0**.
+
+E l'**ARRESTO del raster permanente** (voce 122): il gemello ha scritto la
+frase che mancava — **è una gate di regressione visiva**: le pagine renderizzate
+e confrontate a pixel con immagini-campione, a ogni corsa dei cancelli. Blocca
+su QUATTRO decisioni di Marco: **(1) quali pagine** entrano nel confronto;
+**(2) le baseline** — chi le genera e quando si aggiornano; **(3) la
+tolleranza** — quanti pixel possono differire; **(4) dove conservare** le
+baseline (repository o storage — costo e privacy, l'ARRESTO scritto).
+Appena le quattro risposte ci sono, la gate si scrive in una sessione riusando
+la meccanica a pixel della sonda di contrasto interno.
+
 ## 15 settembre 2026 — Cinque fusioni di localizzazione e vaglio; la 400 riparte perché la sua premessa è invecchiata
 
 Fuse **183-arresto, 73-arresto, vaglio-273, lingue mt/is, home-mercato-t2**
