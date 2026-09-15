@@ -47,6 +47,7 @@
     "test:pannello-scarica-297": "node e2e/test-pannello-scarica-297.mjs",
     "test:pdf-carta-374": "node e2e/test-pdf-carta-374.mjs",
     "test:segnala-292": "node e2e/smoke-segnala-292.mjs",
+    "test:collaudo-planner-community-119": "node e2e/test-collaudo-planner-community-119.mjs",
     "test:e2e:mobile": "node e2e/test-mobile-recovery.mjs && node e2e/test-schermate-telefono.mjs",
     "test:e2e:core": "node e2e/run.mjs e2e/test-video-text.mjs e2e/test-video-timeline.mjs e2e/test-likes.mjs e2e/test-follow.mjs e2e/test-friend.mjs e2e/test-profile.mjs e2e/test-feed.mjs e2e/test-s3.mjs e2e/test-s3b.mjs e2e/test-navbar-publish.mjs e2e/test-langs.mjs e2e/test-langdrop.mjs e2e/test-help.mjs e2e/test-feedback-portal.mjs e2e/test-tranche1.mjs e2e/test-5punti.mjs e2e/test-notes.mjs e2e/test-dock.mjs e2e/test-sidebar.mjs e2e/test-roles.mjs e2e/test-db-round.mjs e2e/test-analisi-link-270.mjs e2e/test-generazione-serie-266.mjs e2e/test-sc-menu-274.mjs e2e/test-stampa-267.mjs e2e/test-voce-201-aiuto.mjs e2e/test-voce-200-continua.mjs e2e/test-angoli-11.mjs",
     "test:e2e:dev-only": "node e2e/run.mjs e2e/test-eyedropper.mjs e2e/test-s1-badge.mjs e2e/test-s4-notif.mjs",
