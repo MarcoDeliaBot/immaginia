@@ -164,6 +164,23 @@ const PAGINE = [
       await apriEditorReale(pagina);
     },
   },
+  // ── VOCE 255, tranche 1: LA SEZIONE APP ENTRA NEL REGISTRO ─────────────────
+  // Il pannello App (apps-sidebar.tsx, `apps-panel`) è una superficie
+  // dell'editor: la sonda lo apre (bottone «App» della barra laterale) e lo
+  // misura nei due temi, come il resto dell'editor. Il percorso porta un
+  // segnaposto nella query solo per distinguere l'etichetta: la rotta è la
+  // stessa pagina, e l'arrivo-check resta valido.
+  {
+    percorso: "/editor/e2e-reale?pannello=app",
+    che: "la sezione App dell'editor, aperta",
+    apri: async (pagina) => {
+      await apriEditorReale(pagina);
+      await pagina.locator('[data-testid="sidebar-apps"]').click();
+      await pagina
+        .locator('[data-testid="apps-panel"]')
+        .waitFor({ state: "visible", timeout: 20_000 });
+    },
+  },
   // La demo è l'unica superficie dell'editor senza account: stesso codice,
   // stato diverso (i divieti della demo accendono cartelli che l'editor vero
   // non mostra mai).
