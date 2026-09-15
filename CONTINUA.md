@@ -33,6 +33,36 @@
 > estratta per verificare che non compaia una chiave grezza al posto del testo.
 
 
+## 15 settembre 2026 — Tre consegne fuse: le corsie video, il taglio in mezzo, il collaudo di Magic Start
+
+Fuse **91-t1, 165-t1, 148-collaudo** (ricevute del 15/9, tutti da main fresco).
+La **91** porta le **corsie video**: il modello puro con l'invariante «corsie =
+segmenti contigui, mai intrecciati», righe da 46 px col tag «Traccia video N»,
+`videoTracks?` nel documento SOLO con più di una corsia (a una corsia il
+documento è byte-identico — provato; storage/export/reel non toccati). La
+montaggio resta la concatenazione delle corsie: la sovrapposizione vera sul
+fotogramma è la decisione di prodotto di Marco per la t2. Cura guadagnata: il
+riordino per trascinamento ora entra in cronologia. La **165**: il taglio in
+mezzo delle tracce audio ESISTEVA (dividiTraccia) — il difetto vero era che
+con la CLIP selezionata le forbici passavano da un setClips grezzo e «Annulla»
+restava spento: ora il taglio clip passa da commitClip, un gesto = un passo.
+Dichiarato: «più tracce fuori dai video» non ha contenitore — costruirlo è
+decisione di Marco (#141 il candidato). Il **collaudo di Magic Start** (fatto
+con le mani, due temi, 1440/390): contrasti ≥ 4,5 ovunque (il nero era entrato
+perché il bianco fermava a 4,47 sul kit grigio); cura col controllo: il
+divisorio d'accento degli inviti nasceva dentro il segnaposto immagine — ora a
+0,52·h, sopra. Prove: corsie 18/18, magic-start 8/8, dividi-traccia 21/0,
+smoke 91 al vivo 15/15 e 165 11/11, collaudo scriptato 30/30, suite completa
+al commit, coerenza **1047/1047**, orfani PASS (STATO rigenerato).
+
+ELICO PER MARCO (dal collaudo 148, non riparato — decisioni di marca/prodotto):
+1) il rosso d'invito non esiste mai (#D9333F su #FFF5F7 fa 4,33: la guardia lo
+sostituisce sempre col nero) — ritoccare la tinta è suo; 2) il prompt di Magic
+Start si svuota al rientro (chi vuole provare le tre vesti riscrive il testo);
+3) lo scopo si riconosce solo da parole italiane/inglesi (russo e tedesco
+cadono su «generale»); 4) il titolo si tronca a 6 parole (le scartate
+potrebbero alimentare il sottotitolo).
+
 ## 14 settembre 2026 — Cornici e Collage: due tessere, due schede (il doppione visto da Marco)
 
 Marco sul vivo: «da Elementi clicco CORNICI o COLLAGE FOTOGRAFICO ed esce la
