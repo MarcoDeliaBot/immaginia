@@ -120,6 +120,8 @@ export const ro: Record<TranslationKey, string> = {
   "elements.browse": "Răsfoiește categoriile",
   "elements.back": "Înapoi",
   "elements.cat.stickers": "Autocolante",
+  "elements.cat.emoji": "Emoji",
+  "elements.emoji.hint": "Dă clic pe un emoji pentru a-l pune pe foaie: rămâne un text modificabil.",
   "elements.cat.frames": "Rame",
   "elements.frames.desc": "Pune o fotografie în orice formă, literă sau cifră",
   "magicEraser.extract": "Preia ca strat (Magic Grab)",

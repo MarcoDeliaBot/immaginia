@@ -120,6 +120,8 @@ export const it: Record<TranslationKey, string> = {
   "elements.browse": "Sfoglia le categorie",
   "elements.back": "Indietro",
   "elements.cat.stickers": "Adesivi",
+  "elements.cat.emoji": "Emoji",
+  "elements.emoji.hint": "Clicca un emoji per inserirlo sul foglio: resta un testo modificabile.",
   "elements.cat.frames": "Cornici",
   "elements.frames.desc": "Metti una foto dentro qualsiasi forma, lettera o numero",
   "magicEraser.extract": "Estrai come livello (Magic Grab)",

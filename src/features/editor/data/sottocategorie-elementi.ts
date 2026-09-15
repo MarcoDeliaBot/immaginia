@@ -27,7 +27,8 @@ export type VistaElementi =
   | "stickers"
   | "charts"
   | "tables"
-  | "numbers";
+  | "numbers"
+  | "emoji";
 
 export interface SottocategoriaElementi {
   /** Nome stabile della sottocategoria (dati di navigazione, non etichette). */
@@ -57,6 +58,8 @@ export const SOTTOCATEGORIE: Record<
   charts: [{ id: "grafici", testid: "charts-section" }],
   tables: [{ id: "tabelle", testid: "tables-section" }],
   numbers: [{ id: "statistiche", testid: "stats-section" }],
+  // voce 246-t2: gli emoji come sticker (censimento app, bucket 1)
+  emoji: [{ id: "emoji", testid: "emoji-section" }],
 };
 
 /** Le sottocategorie ammesse a una vista: mai undefined, mai lista muta. */

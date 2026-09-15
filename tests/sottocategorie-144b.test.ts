@@ -29,6 +29,8 @@ const VISTE_ATTESSE: VistaElementi[] = [
   "charts",
   "tables",
   "numbers",
+  // voce 246-t2: gli emoji come sticker (censimento app, bucket 1)
+  "emoji",
 ];
 
 describe("la mappa vista → sottocategorie è completa", () => {

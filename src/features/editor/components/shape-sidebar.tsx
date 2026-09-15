@@ -87,6 +87,7 @@ import {
   QrCode,
   Shapes,
   Sparkles,
+  Smile,
   Star,
   Sticker,
   Table,
@@ -133,6 +134,9 @@ import {
   ArrowDef,
 } from "@/features/editor/utils/arrows";
 import { STICKERS } from "@/features/editor/data/stickers";
+// Voce 246-t2: gli emoji come sticker (censimento app, bucket 1) — caratteri
+// testuali del font di sistema: zero rete, zero immagini, zero chiave.
+import { EMOJI_GRUPPI, EMOJI_TUTTI } from "@/features/editor/data/emoji";
 import {
   vistaHa,
   type VistaElementi,
@@ -492,6 +496,7 @@ type ElemView =
   | "icons"
   | "decor"
   | "stickers"
+  | "emoji"
   | "charts"
   | "tables"
   // Voce 176 (26/8): "blocks" NON e' piu' una vista di questo pannello. I
@@ -981,6 +986,7 @@ export const ShapeSidebar = ({
     { k: "icons", label: "shapes.cat.icons", icon: Star, tile: "bg-amber-100 text-amber-700", count: "12k+" },
     { k: "decor", label: "shapes.cat.decor", icon: Sparkles, tile: "bg-fuchsia-100 text-fuchsia-700" },
     { k: "stickers", label: "elements.cat.stickers", icon: Sticker, tile: "bg-emerald-100 text-emerald-700", count: String(STICKERS.length) },
+    { k: "emoji", label: "elements.cat.emoji", icon: Smile, tile: "bg-yellow-100 text-yellow-700", count: String(EMOJI_TUTTI.length) },
     { k: "charts", label: "shapes.cat.charts", icon: BarChart3, tile: "bg-violet-100 text-violet-700", count: "9" },
     { k: "tables", label: "shapes.cat.tables", icon: Table, tile: "bg-rose-100 text-rose-700" },
     // ⚠️ NIENTE CARD «Blocchi» QUI (voce 176, 26/8). La 144-A gliene aveva
@@ -1018,6 +1024,7 @@ export const ShapeSidebar = ({
     { testid: "cat-card-buttons", etichetta: "shapes.cat.buttons", icona: MousePointerClick, fondo: "bg-orange-100 text-orange-700", vista: "buttons" },
     { testid: "cat-card-decor", etichetta: "shapes.cat.decor", icona: Sparkles, fondo: "bg-fuchsia-100 text-fuchsia-700", vista: "decor" },
     { testid: "cat-card-stickers", etichetta: "elements.cat.stickers", icona: Sticker, fondo: "bg-emerald-100 text-emerald-700", contatore: String(STICKERS.length), vista: "stickers" },
+    { testid: "cat-card-emoji", etichetta: "elements.cat.emoji", icona: Smile, fondo: "bg-yellow-100 text-yellow-700", contatore: String(EMOJI_TUTTI.length), vista: "emoji" },
     { testid: "cat-card-charts", etichetta: "shapes.cat.charts", icona: BarChart3, fondo: "bg-violet-100 text-violet-700", contatore: "9", vista: "charts" },
     { testid: "cat-card-numbers", etichetta: "shapes.cat.numbers", icona: Hash, fondo: "bg-lime-100 text-lime-700", vista: "numbers" },
     { testid: "cat-card-collage", etichetta: "collage.title", icona: LayoutGrid, fondo: "bg-cyan-100 text-cyan-700", contatore: "8", strumento: "collage" },
@@ -1653,6 +1660,42 @@ export const ShapeSidebar = ({
                   </div>
                 );
               })}
+            </div>
+          </div>
+        )}
+
+        {/* ── VOCE 246-t2: GLI EMOJI COME STICKER (censimento app, bucket 1) ──
+            Caratteri testuali del font di sistema: zero immagini scaricate,
+            zero chiave, zero rete, zero dati fuori dal browser. Inseriti come
+            textbox: modificabili, ingrandibili senza sgranare (sono glifi,
+            non pixel). Il guasto del servizio esterno non esiste: non c'è
+            nessun servizio. */}
+        {inVista("emoji") && (
+          <div data-testid="emoji-section">
+            <div className="px-4 pt-3 pb-1">
+              <SectionTitle>{t("elements.cat.emoji")}</SectionTitle>
+              <p className="text-[12px] leading-snug text-muted-foreground">
+                {t("elements.emoji.hint")}
+              </p>
+            </div>
+            <div className="grid grid-cols-6 gap-1 p-4 pt-2">
+              {EMOJI_TUTTI.map((e, i) => (
+                <button
+                  key={`${e}-${i}`}
+                  type="button"
+                  data-testid={`emoji-${i}`}
+                  aria-label={e}
+                  onClick={() => {
+                    // l'inserimento è un textbox: modificabile e a risoluzione
+                    // di glifo (mai sgranato). Il "recenti" non lo registra:
+                    // la tessera dei RecentTile non conosce la categoria emoji.
+                    editor?.addText(e, { fontSize: 120 });
+                  }}
+                  className="aspect-square w-full rounded-md border bg-card text-[22px] leading-none transition hover:border-primary/40 hover:bg-muted"
+                >
+                  {e}
+                </button>
+              ))}
             </div>
           </div>
         )}

@@ -1049,6 +1049,8 @@ export const zh: Record<TranslationKey, string> = {
   "elements.browse": "浏览分类",
   "elements.back": "返回",
   "elements.cat.stickers": "贴纸",
+  "elements.cat.emoji": "Emoji",
+  "elements.emoji.hint": "点击一个表情符号将它放到画布上：它仍是一段可编辑的文字。",
   "elements.cat.frames": "框架",
   "elements.frames.desc": "把照片放进任意形状、字母或数字里",
   "magicEraser.extract": "提取为图层（Magic Grab）",

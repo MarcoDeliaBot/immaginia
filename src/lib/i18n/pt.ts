@@ -120,6 +120,8 @@ export const pt: Record<TranslationKey, string> = {
   "elements.browse": "Explorar categorias",
   "elements.back": "Voltar",
   "elements.cat.stickers": "Autocolantes",
+  "elements.cat.emoji": "Emoji",
+  "elements.emoji.hint": "Clique num emoji para inseri-lo na folha: continua a ser um texto editável.",
   "elements.cat.frames": "Molduras",
   "elements.frames.desc": "Coloca uma foto dentro de qualquer forma, letra ou número",
   "magicEraser.extract": "Extrair como camada (Magic Grab)",

@@ -120,6 +120,8 @@ export const da: Record<TranslationKey, string> = {
   "elements.browse": "Gennemse kategorier",
   "elements.back": "Tilbage",
   "elements.cat.stickers": "Klistermærker",
+  "elements.cat.emoji": "Emoji",
+  "elements.emoji.hint": "Klik på en emoji for at sætte den på arket: den forbliver en redigerbar tekst.",
   "elements.cat.frames": "Rammer",
   "elements.frames.desc": "Læg et foto ind i en hvilken som helst form, et bogstav eller et tal",
   "magicEraser.extract": "Tag som et lag (Magic Grab)",

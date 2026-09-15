@@ -120,6 +120,8 @@ export const sv: Record<TranslationKey, string> = {
   "elements.browse": "Bläddra bland kategorier",
   "elements.back": "Tillbaka",
   "elements.cat.stickers": "Klistermärken",
+  "elements.cat.emoji": "Emoji",
+  "elements.emoji.hint": "Klicka på en emoji för att sätta den på arket: den förblir en redigerbar text.",
   "elements.cat.frames": "Ramar",
   "elements.frames.desc": "Släpp ett foto i valfri form, bokstav eller siffra",
   "magicEraser.extract": "Fånga som ett lager (Magic Grab)",

@@ -120,6 +120,8 @@ export const nl: Record<TranslationKey, string> = {
   "elements.browse": "Categorieën verkennen",
   "elements.back": "Terug",
   "elements.cat.stickers": "Stickers",
+  "elements.cat.emoji": "Emoji",
+  "elements.emoji.hint": "Klik op een emoji om hem op het vel te plaatsen: het blijft een bewerkbare tekst.",
   "elements.cat.frames": "Kaders",
   "elements.frames.desc": "Plaats een foto in een willekeurige vorm, letter of cijfer",
   "magicEraser.extract": "Als laag pakken (Magic Grab)",

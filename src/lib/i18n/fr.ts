@@ -117,6 +117,8 @@ export const fr: Record<TranslationKey, string> = {
   "elements.browse": "Parcourir les catégories",
   "elements.back": "Retour",
   "elements.cat.stickers": "Autocollants",
+  "elements.cat.emoji": "Emoji",
+  "elements.emoji.hint": "Cliquez sur un emoji pour l'insérer sur la feuille : il reste un texte modifiable.",
   "elements.cat.frames": "Cadres",
   "elements.frames.desc": "Placez une photo dans n'importe quelle forme, lettre ou chiffre",
   "magicEraser.extract": "Récupérer comme calque (Magic Grab)",

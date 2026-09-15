@@ -120,6 +120,8 @@ export const uk: Record<TranslationKey, string> = {
   "elements.browse": "Огляд категорій",
   "elements.back": "Назад",
   "elements.cat.stickers": "Наліпки",
+  "elements.cat.emoji": "Emoji",
+  "elements.emoji.hint": "Натисніть на емодзі, щоб розмістити його на аркуші: він залишається редагованим текстом.",
   "elements.cat.frames": "Рамки",
   "elements.frames.desc": "Помісти фото всередину будь-якої фігури, літери чи цифри",
   "magicEraser.extract": "Захопити як шар (Magic Grab)",

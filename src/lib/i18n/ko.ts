@@ -1049,6 +1049,8 @@ export const ko: Record<TranslationKey, string> = {
   "elements.browse": "카테고리 둘러보기",
   "elements.back": "뒤로",
   "elements.cat.stickers": "스티커",
+  "elements.cat.emoji": "Emoji",
+  "elements.emoji.hint": "이모지를 클릭하면 시트에 놓입니다: 계속 편집 가능한 텍스트로 남습니다.",
   "elements.cat.frames": "프레임",
   "elements.frames.desc": "어떤 도형, 글자, 숫자 안에든 사진을 넣어 보세요",
   "magicEraser.extract": "레이어로 추출 (Magic Grab)",

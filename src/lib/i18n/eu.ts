@@ -120,6 +120,8 @@ export const eu: Record<TranslationKey, string> = {
   "elements.browse": "Arakatu kategoriak",
   "elements.back": "Atzera",
   "elements.cat.stickers": "Eranskailuak",
+  "elements.cat.emoji": "Emoji",
+  "elements.emoji.hint": "Egin klik emoji batean orrialdean jartzeko: editatu daitekeen testua izaten jarraitzen du.",
   "elements.cat.frames": "Markoak",
   "elements.frames.desc": "Jarri argazki bat edozein forma, letra edo zenbakiren barruan",
   "magicEraser.extract": "Hartu geruza gisa (Magic Grab)",

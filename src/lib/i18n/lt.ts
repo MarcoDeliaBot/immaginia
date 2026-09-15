@@ -120,6 +120,8 @@ export const lt: Record<TranslationKey, string> = {
   "elements.browse": "Naršyti kategorijas",
   "elements.back": "Atgal",
   "elements.cat.stickers": "Lipdukai",
+  "elements.cat.emoji": "Emoji",
+  "elements.emoji.hint": "Spustelėk ant emoji, kad įdėtum jį į lapą: jis lieka redaguojamu tekstu.",
   "elements.cat.frames": "Rėmeliai",
   "elements.frames.desc": "Įdėk nuotrauką į bet kokią figūrą, raidę ar skaičių",
   "magicEraser.extract": "Paimti kaip sluoksnį (Magic Grab)",

@@ -120,6 +120,8 @@ export const mt: Record<TranslationKey, string> = {
   "elements.browse": "Esplora l-kategoriji",
   "elements.back": "Lura",
   "elements.cat.stickers": "Stikers",
+  "elements.cat.emoji": "Emoji",
+  "elements.emoji.hint": "Ikklikkja fuq emoji biex itpoġġah fuq il-waraq: jibqa' test editabbli.",
   "elements.cat.frames": "Kwadri",
   "elements.frames.desc": "Poġġi ritratt ġewwa kwalunkwe forma, ittra jew numru",
   "magicEraser.extract": "Aqbad bħala saff (Magic Grab)",
