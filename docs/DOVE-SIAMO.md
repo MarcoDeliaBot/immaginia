@@ -27,7 +27,7 @@
 
 | Totale attivo | Non iniziate | Parziali | In lavorazione | Bloccate | Posso farle io | Condivise/esterne |
 |---:|---:|---:|---:|---:|---:|---:|
-| **118** | **32** | **65** | **2** | **19** | **80** | **38** |
+| **117** | **31** | **65** | **2** | **19** | **79** | **38** |
 
 ## Lista operativa completa, in ordine di priorità
 
@@ -140,20 +140,19 @@
 | **105** | 🔴 **NON INIZIATA** | 🤖 Io | **294** | **La pagina dell'onestà: cosa non abbiamo costruito (e cosa non faremo mai) — *idea di Marco il 10/9 dal video del progetto Pi («What we didn't build»)*** | DUE SEZIONI PUBBLICHE. «Cosa non faremo MAI»: niente pubblicità; non vendiamo i tuoi dati e non ci addestriamo con i tuoi progetti; nessun ostacolo all'uscita — esporti tutto, sempre; le funzioni essenziali restano… |
 | **106** | 🔴 **NON INIZIATA** | 🤖 Io | **295** | **Genera da schizzo — *Parte A consegnata; modello e stile DECISI da Marco il 7/9: fast-sdxl-controlnet-canny, prompt fisso di casa*** | Disegno uno schizzo a mano libera → l’AI lo trasforma in illustrazione finita. Parte A: rotta con le guardie nell’ordine esatto e chiamata al modello STUBBATA (zero fal). Decisioni di Marco (7/9, registrate lo stesso… |
 | **107** | 🔴 **NON INIZIATA** | 🤖 Io | **296** | **Importare template da Elementor e altre sorgenti — AUTOMATIZZATI — *precisata da Marco il 7/9 («coatta» = forzata; «altre sorgenti» = tutte le repo passate; licenza delegata) e la stessa sera: «gli import non si possono automatizzare?» — SÌ*** | Il flusso di Marco per i suoi export: scarica il file da Elementor, lo lascia nella cartella → il resto va da solo. |
-| **108** | 🔴 **NON INIZIATA** | 🤖 Io | **297** | **Pannello Scarica V2: le quattro scelte residue — *schema Pro/gratis CONFERMATO da Marco il 7/9 («Si confermo») sugli screenshot di Canva; la LETTERA-295 del cervello lo chiamava «voce 295»: nel registro canonico è la 297 — la 295 è Genera da schizzo*** | Stato: 🔴 PRONTA PER LA LETTERA — il pannello esiste (voce 290, 989fdbdb) e NON si sovrascrive: si estende riga per riga. Lo schema confermato: PRO: Qualità (raster) · Sfondo trasparente (raster e SVG) · il formato SVG… |
-| **109** | 🔴 **NON INIZIATA** | 🤖 Io | **299** | **La colonna Elementi in una pagina sola, con l’ordine di automo.ai — *da Marco il 7/9 con lo screenshot dell’editor di automo.ai: «mi piaceva tantissimo l’ordine che aveva dato alla colonna... potevamo rubare tantissimo o tutto»*** | Stato: 🔴 NON INIZIATA — l’analisi dei buchi è fatta (7/9). Il progetto GitHub NON esiste: automo.ai è un prodotto commerciale a sorgente chiusa (la parte design è Desygner, licenziata dentro Automo); niente repo… |
-| **110** | 🟡 **PARZIALE** | 🤖 Io | **300** | **I cancelli rossi dei budget: il conto delle feature di oggi — *emersi la sera del 7/9 alla prima pubblicazione dopo il 2/9: la catena dei cancelli era ferma e il conto delle fusioni del pomeriggio è arrivato tutto insieme*** | Resta promesso: la dieta del pacchetto per ri-stringere il tetto, come vuole la tradizione della voce 197 — resta aperta finché quella non è fatta. |
-| **111** | 🔴 **NON INIZIATA** | 🤖 Io | **302** | **Cornici stile Canva — *richiesta P10 di Marco l'8/9 sera col confronto del poster di Canva (mani disegnate con il paesaggio dentro le forme)*** | Il modello «poster personalizzato» (cornice + foto dentro + testi sotto + salva come modello) si costruisce già oggi con cornici, rimuovi-sfondo e vectorizza. |
-| **112** | 🔴 **NON INIZIATA** | 🤖 Io | **305** | **La barra in basso si spacca e si sovrappone sugli schermi piccoli — *segnalata da Marco il 9/9con screenshot*** | Misurata da ZCode sul vivo (9/9): a 1024×700 la barra page-strip cresce da 76 a 123 px — il blocco miniatura+etichetta è un colonna da 122 px che va a capo dentro una barra pensata alta fissa 76 px, e i comandi restano a… |
-| **113** | 🔴 **NON INIZIATA** | 🤖 Io | **306** | **Livelli magici tra le funzioni AI — *richiesta di Marco il 10/9: «Tra le funzioni AI dovrebbe esserci Livelli magici»*** | Il passo 0 misurerà se manca la voce di menu, se è sepolta altrove o se il nome non la fa cercare. |
-| **114** | 🔴 **NON INIZIATA** | 🤖 Io | **307** | **Il «?» della colonna di sinistra è graficamente diverso dalle altre icone — *richiesta di Marco il 10/9, effetto collaterale della P11 (l'aiuto spostato dal pulsante flottante al «?» di colonna)*** | L'icona deve uniformarsi alle altre della colonna: stesso tratto, stesso peso, stesso corpo. |
-| **115** | 🔴 **NON INIZIATA** | 🤖 Io | **308** | **Impostazioni sotto App, penultimo posto — *richiesta di Marco il 10/9*** | Riordino della colonna di sinistra: la voce Impostazioni scende sotto App, penultimo posto. Tocca l'ordine delle voci di menu e le prove che leggono quelle posizioni. Prove: smoke sull'ordine del menu. LETTERA-342… |
-| **116** | 🔴 **NON INIZIATA** | 🤖 Io | **309** | **Zoom a barra di scorrimento, stile Canva — *P12 del 9/9: «togliere la voce con il + e il - e sostituirli con una barra tipo Canva»*** | La barra orizzontale con maniglia trascinabile e percentuale accanto al posto del + e −; rotella, pizzico e doppio clic = 100% restano. Il numero era rimasto per errore alla 298 (moderazione): rettificato il 10/9. La… |
-| **117** | 🔴 **NON INIZIATA** | 🤖 Io | **310** | **Sottolineatura fantasma su «Casa» e etichetta pannello sbagliata — *segnalata da Marco il 7/9 con URL, verificata dal vivo dal Cervello 1 il 7/9*** | Due difetti in uno: col toggle Sottolineato OFF il testo «Casa» resta sottolineato (fantasma), e il pannello mostra «Pippo» invece di «Casa». |
-| **118** | 🔴 **NON INIZIATA** | 🤖 Io | **311** | **Francobollo dentellato deformato su resize non quadrato — *giudizio estetico di Marco del 2/9, alla riga «Due disegni bocciati» — mai avuto voce numerata*** | Il francobollo si deforma se il resize non è quadrato: proporzionalità vincolata al lato corto. Prove: e2e sui resize non quadrati, screenshot prima/dopo. LETTERA da emettere |
+| **108** | 🔴 **NON INIZIATA** | 🤖 Io | **299** | **La colonna Elementi in una pagina sola, con l’ordine di automo.ai — *da Marco il 7/9 con lo screenshot dell’editor di automo.ai: «mi piaceva tantissimo l’ordine che aveva dato alla colonna... potevamo rubare tantissimo o tutto»*** | Stato: 🔴 NON INIZIATA — l’analisi dei buchi è fatta (7/9). Il progetto GitHub NON esiste: automo.ai è un prodotto commerciale a sorgente chiusa (la parte design è Desygner, licenziata dentro Automo); niente repo… |
+| **109** | 🟡 **PARZIALE** | 🤖 Io | **300** | **I cancelli rossi dei budget: il conto delle feature di oggi — *emersi la sera del 7/9 alla prima pubblicazione dopo il 2/9: la catena dei cancelli era ferma e il conto delle fusioni del pomeriggio è arrivato tutto insieme*** | Resta promesso: la dieta del pacchetto per ri-stringere il tetto, come vuole la tradizione della voce 197 — resta aperta finché quella non è fatta. |
+| **110** | 🔴 **NON INIZIATA** | 🤖 Io | **302** | **Cornici stile Canva — *richiesta P10 di Marco l'8/9 sera col confronto del poster di Canva (mani disegnate con il paesaggio dentro le forme)*** | Il modello «poster personalizzato» (cornice + foto dentro + testi sotto + salva come modello) si costruisce già oggi con cornici, rimuovi-sfondo e vectorizza. |
+| **111** | 🔴 **NON INIZIATA** | 🤖 Io | **305** | **La barra in basso si spacca e si sovrappone sugli schermi piccoli — *segnalata da Marco il 9/9con screenshot*** | Misurata da ZCode sul vivo (9/9): a 1024×700 la barra page-strip cresce da 76 a 123 px — il blocco miniatura+etichetta è un colonna da 122 px che va a capo dentro una barra pensata alta fissa 76 px, e i comandi restano a… |
+| **112** | 🔴 **NON INIZIATA** | 🤖 Io | **306** | **Livelli magici tra le funzioni AI — *richiesta di Marco il 10/9: «Tra le funzioni AI dovrebbe esserci Livelli magici»*** | Il passo 0 misurerà se manca la voce di menu, se è sepolta altrove o se il nome non la fa cercare. |
+| **113** | 🔴 **NON INIZIATA** | 🤖 Io | **307** | **Il «?» della colonna di sinistra è graficamente diverso dalle altre icone — *richiesta di Marco il 10/9, effetto collaterale della P11 (l'aiuto spostato dal pulsante flottante al «?» di colonna)*** | L'icona deve uniformarsi alle altre della colonna: stesso tratto, stesso peso, stesso corpo. |
+| **114** | 🔴 **NON INIZIATA** | 🤖 Io | **308** | **Impostazioni sotto App, penultimo posto — *richiesta di Marco il 10/9*** | Riordino della colonna di sinistra: la voce Impostazioni scende sotto App, penultimo posto. Tocca l'ordine delle voci di menu e le prove che leggono quelle posizioni. Prove: smoke sull'ordine del menu. LETTERA-342… |
+| **115** | 🔴 **NON INIZIATA** | 🤖 Io | **309** | **Zoom a barra di scorrimento, stile Canva — *P12 del 9/9: «togliere la voce con il + e il - e sostituirli con una barra tipo Canva»*** | La barra orizzontale con maniglia trascinabile e percentuale accanto al posto del + e −; rotella, pizzico e doppio clic = 100% restano. Il numero era rimasto per errore alla 298 (moderazione): rettificato il 10/9. La… |
+| **116** | 🔴 **NON INIZIATA** | 🤖 Io | **310** | **Sottolineatura fantasma su «Casa» e etichetta pannello sbagliata — *segnalata da Marco il 7/9 con URL, verificata dal vivo dal Cervello 1 il 7/9*** | Due difetti in uno: col toggle Sottolineato OFF il testo «Casa» resta sottolineato (fantasma), e il pannello mostra «Pippo» invece di «Casa». |
+| **117** | 🔴 **NON INIZIATA** | 🤖 Io | **311** | **Francobollo dentellato deformato su resize non quadrato — *giudizio estetico di Marco del 2/9, alla riga «Due disegni bocciati» — mai avuto voce numerata*** | Il francobollo si deforma se il resize non è quadrato: proporzionalità vincolata al lato corto. Prove: e2e sui resize non quadrati, screenshot prima/dopo. LETTERA da emettere |
 
 <details>
-<summary><strong>Apri i dettagli completi delle 118 attività</strong></summary>
+<summary><strong>Apri i dettagli completi delle 117 attività</strong></summary>
 
 ### 1 · 132 · Modalità giorno/notte unica in tutto il sito — *chiesta da Marco il 13/8 dopo il collaudo di /roadmap*
 
@@ -1255,17 +1254,7 @@
 
 ---
 
-### 108 · 297 · Pannello Scarica V2: le quattro scelte residue — *schema Pro/gratis CONFERMATO da Marco il 7/9 («Si confermo») sugli screenshot di Canva; la LETTERA-295 del cervello lo chiamava «voce 295»: nel registro canonico è la 297 — la 295 è Genera da schizzo*
-
-**🔴 NON INIZIATA** · **🤖 Io**
-
-**Prossimo passo:** Stato: 🔴 PRONTA PER LA LETTERA — il pannello esiste (voce 290, 989fdbdb) e NON si sovrascrive: si estende riga per riga. Lo schema confermato: PRO: Qualità (raster) · Sfondo trasparente (raster e SVG) · il formato SVG…
-
-**Confine completo:** Stato: 🔴 PRONTA PER LA LETTERA — il pannello esiste (voce 290, 989fdbdb) e NON si sovrascrive: si estende riga per riga. Lo schema confermato: PRO: Qualità (raster) · Sfondo trasparente (raster e SVG) · il formato SVG stesso · Comprimi PDF · Scarica le pagine come file separati (entrambi i preset PDF). GRATIS: Salva impostazioni di download · Seleziona pagine (con griglia di miniature su Personalizza: selezione singola e multipla + «Seleziona tutto»). I 5 toggle di «Impostazioni avanzate» del PDF-Stampa: gratis per default, dichiarato in ricevuta. PSD e PPTX mantengono il loro stato attuale (solo presenza nel nuovo pannello, la loro logica di gate non si tocca). Pattern Pro da riusare: puoAprire/triggerPaywall del pannello stesso (voce 290), non se ne inventa uno nuovo. Prove: e2e per ogni gate (free: corona + zero download + invito; Pro: scarica), sui casi PNG, PDF-Digitale, PDF-Stampa, SVG.
-
----
-
-### 109 · 299 · La colonna Elementi in una pagina sola, con l’ordine di automo.ai — *da Marco il 7/9 con lo screenshot dell’editor di automo.ai: «mi piaceva tantissimo l’ordine che aveva dato alla colonna... potevamo rubare tantissimo o tutto»*
+### 108 · 299 · La colonna Elementi in una pagina sola, con l’ordine di automo.ai — *da Marco il 7/9 con lo screenshot dell’editor di automo.ai: «mi piaceva tantissimo l’ordine che aveva dato alla colonna... potevamo rubare tantissimo o tutto»*
 
 **🔴 NON INIZIATA** · **🤖 Io**
 
@@ -1275,7 +1264,7 @@
 
 ---
 
-### 110 · 300 · I cancelli rossi dei budget: il conto delle feature di oggi — *emersi la sera del 7/9 alla prima pubblicazione dopo il 2/9: la catena dei cancelli era ferma e il conto delle fusioni del pomeriggio è arrivato tutto insieme*
+### 109 · 300 · I cancelli rossi dei budget: il conto delle feature di oggi — *emersi la sera del 7/9 alla prima pubblicazione dopo il 2/9: la catena dei cancelli era ferma e il conto delle fusioni del pomeriggio è arrivato tutto insieme*
 
 **🟡 PARZIALE** · **🤖 Io**
 
@@ -1285,7 +1274,7 @@
 
 ---
 
-### 111 · 302 · Cornici stile Canva — *richiesta P10 di Marco l'8/9 sera col confronto del poster di Canva (mani disegnate con il paesaggio dentro le forme)*
+### 110 · 302 · Cornici stile Canva — *richiesta P10 di Marco l'8/9 sera col confronto del poster di Canva (mani disegnate con il paesaggio dentro le forme)*
 
 **🔴 NON INIZIATA** · **🤖 Io**
 
@@ -1295,7 +1284,7 @@
 
 ---
 
-### 112 · 305 · La barra in basso si spacca e si sovrappone sugli schermi piccoli — *segnalata da Marco il 9/9con screenshot*
+### 111 · 305 · La barra in basso si spacca e si sovrappone sugli schermi piccoli — *segnalata da Marco il 9/9con screenshot*
 
 **🔴 NON INIZIATA** · **🤖 Io**
 
@@ -1305,7 +1294,7 @@
 
 ---
 
-### 113 · 306 · Livelli magici tra le funzioni AI — *richiesta di Marco il 10/9: «Tra le funzioni AI dovrebbe esserci Livelli magici»*
+### 112 · 306 · Livelli magici tra le funzioni AI — *richiesta di Marco il 10/9: «Tra le funzioni AI dovrebbe esserci Livelli magici»*
 
 **🔴 NON INIZIATA** · **🤖 Io**
 
@@ -1315,7 +1304,7 @@
 
 ---
 
-### 114 · 307 · Il «?» della colonna di sinistra è graficamente diverso dalle altre icone — *richiesta di Marco il 10/9, effetto collaterale della P11 (l'aiuto spostato dal pulsante flottante al «?» di colonna)*
+### 113 · 307 · Il «?» della colonna di sinistra è graficamente diverso dalle altre icone — *richiesta di Marco il 10/9, effetto collaterale della P11 (l'aiuto spostato dal pulsante flottante al «?» di colonna)*
 
 **🔴 NON INIZIATA** · **🤖 Io**
 
@@ -1325,7 +1314,7 @@
 
 ---
 
-### 115 · 308 · Impostazioni sotto App, penultimo posto — *richiesta di Marco il 10/9*
+### 114 · 308 · Impostazioni sotto App, penultimo posto — *richiesta di Marco il 10/9*
 
 **🔴 NON INIZIATA** · **🤖 Io**
 
@@ -1335,7 +1324,7 @@
 
 ---
 
-### 116 · 309 · Zoom a barra di scorrimento, stile Canva — *P12 del 9/9: «togliere la voce con il + e il - e sostituirli con una barra tipo Canva»*
+### 115 · 309 · Zoom a barra di scorrimento, stile Canva — *P12 del 9/9: «togliere la voce con il + e il - e sostituirli con una barra tipo Canva»*
 
 **🔴 NON INIZIATA** · **🤖 Io**
 
@@ -1345,7 +1334,7 @@
 
 ---
 
-### 117 · 310 · Sottolineatura fantasma su «Casa» e etichetta pannello sbagliata — *segnalata da Marco il 7/9 con URL, verificata dal vivo dal Cervello 1 il 7/9*
+### 116 · 310 · Sottolineatura fantasma su «Casa» e etichetta pannello sbagliata — *segnalata da Marco il 7/9 con URL, verificata dal vivo dal Cervello 1 il 7/9*
 
 **🔴 NON INIZIATA** · **🤖 Io**
 
@@ -1355,7 +1344,7 @@
 
 ---
 
-### 118 · 311 · Francobollo dentellato deformato su resize non quadrato — *giudizio estetico di Marco del 2/9, alla riga «Due disegni bocciati» — mai avuto voce numerata*
+### 117 · 311 · Francobollo dentellato deformato su resize non quadrato — *giudizio estetico di Marco del 2/9, alla riga «Due disegni bocciati» — mai avuto voce numerata*
 
 **🔴 NON INIZIATA** · **🤖 Io**
 
@@ -1525,6 +1514,7 @@ posizione a ciò che resta da fare.
 | ✅ **COMPLETATA** | **235** | **chi ha Ultra si vedeva scritto «Pro»** | APERTA E CHIUSA il 26/8 (c06eb6ab). Segnalata da Marco con due schermate: il pannello admin diceva Ultra, /account «Piano Pro — Sei un membro Pro. Grazie!». L'admin diceva il vero: i tre rami della scheda (beta / Pro / gratis) non nominavano «ultra» da nessuna… |
 | ✅ **COMPLETATA** | **275** | **Admin: Gestione template AVANZATA — modifica il contenuto, clona, crea** | CONSEGNATA da Gemello 2, fusa da ZCode il 31/8 (2ffd8b56+e6c4e072): modifica con avviso «stai modificando l'originale», clona con suffisso copia e originale intatto, crea nuovo con categoria; rotte dedicate, i18n ×37; e2e del giro completo VERDE alla verifica… |
 | ✅ **COMPLETATA** | **277** | **Composizioni di testo a più livelli: mini-loghi e titoli composti** | CONSEGNATA da incarico 86 — il resto dei criteri — verificata e fusa da ZCode il 4/9 (63bd6cfd fuso in main): peso, ombra e bordo di RIGA nascono come campi opzionali nel modello (peso 100–900, ombra blur 0–100/offsetY ±100, bordo 0–40), arrivano da… |
+| ✅ **COMPLETATA** | **297** | **Pannello Scarica V2: le quattro scelte residue** | CHIUSA IL 15/9 CON LA VERIFICA DAL VIVO (incarico «è già quello che Marco ha chiesto?» — SÌ, sospetto confermato). Build di produzione + banco DB_LOCALE_FINTO + browser: il pannello fotografato in TUTTI gli stati. Menu Esporta: PNG [CONSIGLIATO], PNG… |
 | ✅ **COMPLETATA** | **X01** | **Migrazione v53 per recesso e rimborso applicata** | Marco ha eseguito la migrazione dal pannello il 12/8. Il risultato è rimasto 74 voci applicate, ed è corretto: non sono 74 sole tabelle, ma l'inventario misto di tabelle, colonne e marcatori dello schema; recesso_richiesta era già compresa nelle 74. La salute… |
 | ✅ **COMPLETATA** | **X04** | **Collegamento Google e GitHub provato su un account reale** | Il 12/8 ho eseguito uscita e rientro prima con Google e poi con GitHub nella sessione autorizzata. Entrambi hanno ricondotto allo stesso account marco.delia@gmail.com, con lo stesso profilo, piano Pro, stato dei due provider e progetto «Progetto senza titolo»… |
 | ✅ **COMPLETATA** | **X13** | **Colore distruttivo più leggibile — applicato** | Approvato da Marco il 19/8 («SÌ, e subito: un colore d'avviso che non si legge è un difetto di sicurezza»). Token chiaro 45%→40%: misurato dipingendo la superficie vera, il testo d'avviso sulla tinta passa da 4,32 a 5,16; il riquadro auth torna al token… |

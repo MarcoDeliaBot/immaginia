@@ -4912,7 +4912,6 @@ const CODA_CANONICA = [
   // reale) aspetta che Marco scelga il modello e il costo.
   { voce: 295, nome: "genera da schizzo", stato: "Genera da schizzo", pubblica: null },
   { voce: 296, nome: "importare template da elementor e altre sorgenti", stato: "Importare template da Elementor e altre sorgenti", pubblica: null },
-  { voce: 297, nome: "pannello scarica scelte residue", stato: "Pannello Scarica V2: le quattro scelte residue", pubblica: null },
   { voce: 299, nome: "colonna elementi una pagina sola", stato: "La colonna Elementi in una pagina sola, con l’ordine di automo.ai", pubblica: null },
   { voce: 300, nome: "cancelli rossi dei budget", stato: "I cancelli rossi dei budget: il conto delle feature di oggi", pubblica: null },
   { voce: 294, nome: "la pagina dell'onestà", stato: "La pagina dell'onestà: cosa non abbiamo costruito", pubblica: null },
@@ -5417,6 +5416,10 @@ for (const voce of CODA_CANONICA) {
 // quella coda sta promettendo il passato. La frase e' scelta corta e propria
 // della voce — non una parola comune che apparirebbe per caso.
 const CHIUSE = [
+  // chiusa il 15/9 con la verifica dal vivo (incarico 7): il pannello Scarica fotografato in tutti
+  // gli stati su build di produzione — le cinque gemme sono i cinque PRO dello schema di Marco del 7/9,
+  // i gratis (Salva impostazioni, Seleziona pagine con miniature) sono gratis. Sospetto confermato.
+  { nome: "pannello scarica scelte residue (297)", frase: "Pannello Scarica V2: le quattro scelte residue" },
   // chiuse l'11/9: la 298 col pulsante Segnala sui messaggi (220 fusa davvero dopo l'errore del changelog 13), la 278 col lettore musica (237 fusa, PR #62)
   { nome: "segnalare alla moderazione i messaggi (298)", frase: "Segnalare alla moderazione i messaggi" },
   { nome: "musica riga viva e barra di progresso (278)", frase: "onda animata" },
