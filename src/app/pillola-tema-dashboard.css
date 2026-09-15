@@ -10,8 +10,15 @@
    ───────────────────────────────────────────────────────────────────────────── */
 .pillola-tema-posto {
   display: inline-block;
-  width: 186px;
+  width: 198px;
   height: 44px;
+  /* il respiro ESTERNO allinea la pillola al passo delle icone della barra
+     (busta → campanella → «?»): 28px visivi da ogni lato (Marco, 15/9:
+     «le distanze differenti, le puoi omogeneizzare»). */
+  margin-right: 10px;
+}
+@media (min-width: 1024px) {
+  .pillola-tema-posto { margin-left: 6px; }
 }
 .pillola-tema {
   /* i token della pillola: giorno (default) e notte (html.dark) — gli stessi
@@ -24,8 +31,11 @@
   --pill-shadow: 0 1px 2px rgba(26, 21, 51, 0.05), 0 2px 8px rgba(26, 21, 51, 0.04);
   display: inline-flex;
   align-items: center;
-  gap: 2px;
-  padding: 4px;
+  /* passo interno UNIFORME: 8 (padding) + 10 (gap) + 8 = 26px fra ogni voce,
+     chip viola compreso — prima la distanza Automatico→☀ era 14 visiva e
+     ☀→☾ 26 (il chip «mangiava» il suo padding). */
+  gap: 10px;
+  padding: 4px 8px;
   border-radius: 999px;
   background: var(--pill-surface);
   border: 1px solid var(--pill-border);
@@ -43,8 +53,8 @@ html.dark .pillola-tema {
   justify-content: center;
   gap: 6px;
   min-height: 36px;
-  min-width: 38px;
-  padding: 0 12px;
+  min-width: 36px;
+  padding: 0 8px;
   border: none;
   border-radius: 999px;
   background: transparent;
@@ -76,7 +86,7 @@ html.dark .pillola-tema {
 /* su telefono la pillola si accorcia come quella della landing (a 390 il
    posto è contato): solo icone, respiro minore. */
 @media (max-width: 640px) {
-  .pillola-tema-posto { width: 104px; height: 36px; }
+  .pillola-tema-posto { width: 104px; height: 36px; margin-right: 6px; margin-left: 0; }
   .pillola-tema { padding: 2px; gap: 1px; }
   .pillola-tema .sel-tema-voce { min-height: 30px; min-width: 30px; padding: 0 8px; font-size: 12px; }
 }

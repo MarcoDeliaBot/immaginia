@@ -95,6 +95,19 @@ magic-start 28/28, e il ripiego dell'interpreta mostra la frase di sempre.
 Tranche 2 dichiarata: la fase tripla di /genera-immagini, admin-blog-ai e gli
 hook /api/ai/*. Suite **6626/6610/0**, coerenza **1047/1047**.
 
+## 15 settembre 2026 — Le distanze della pillola in dashboard, omogeneizzate (secondo segnale di Marco)
+
+Marco sul vivo: «sono le distanze differenti». Due inhomogeneità, calcolate
+dalle classi: (1) DENTRO la pillola il passo Automatico→☀ era 14px visivi e
+☀→☾ 26px — il chip viola «mangia» il suo padding mentre le icone hanno
+padding invisibile per intero; (2) FUORI la pillola stava alla busta a 18px
+mentre le icone della barra hanno un passo di 28px. Cura (solo
+pillola-tema-dashboard.css): padding voci 0 8px + gap 10px → **26px uniformi
+fra tutte le voci** (chip compreso), e margine esterno 10px (+6 a sinistra su
+lg) → **28px visivi** dal passo delle icone. Il posto segue la pillola nuova
+(198px). La home NON è toccata (Marco: «è quella che mi piace di più»). Prove:
+selettore+pillola 30/0.
+
 ## 15 settembre 2026 — Sovrapposizione sulla home curata (misurata) e la pillola della dashboard diventa IDENTICA alla home
 
 Marco porta lo screenshot: sulla home (it_it) la pillola scivola sotto «Vai
