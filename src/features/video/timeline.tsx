@@ -30,7 +30,9 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import {
   ChevronLeft,
   ChevronRight,
+  ChevronUp,
   Copy,
+  Layers,
   MoreHorizontal,
   Music2,
   Plus,
@@ -64,6 +66,7 @@ import {
   timelineWidth,
 } from "./timeline-model";
 import { indiceAllIstante } from "./clip-edit";
+import { corsiaDi, nCorsie as quanteCorsie } from "./corsie-video";
 import type { TextOverlay, VideoClip } from "./types";
 
 const ALTEZZA_TRACCIA = 46;
@@ -75,9 +78,9 @@ const ALTEZZA_TRACCIA = 46;
  * la barra smette di essere proporzionale quando diventare piu' stretta
  * significherebbe diventare inutilizzabile.
  */
-/** Quattro voci da 40 px piu' il bordo del pannello: serve PRIMA di aprirlo,
- *  per sapere da che parte aprirlo. */
-const ALTEZZA_MENU = 168;
+/** Sei voci da 40 px piu' il bordo del pannello: serve PRIMA di aprirlo,
+ *  per sapere da che parte aprirlo (voce 91-t1: due voci in più per le corsie). */
+const ALTEZZA_MENU = 248;
 const LARGHEZZA_MIN_CLIP = 96;
 
 /** La clip vista dalla timeline: il minimo che serve per disegnarla. */
@@ -88,6 +91,11 @@ export interface TimelineClip extends VideoClip {
   thumb?: string | null;
   /** Il filtro colore in CSS: si vede SULLA miniatura, senza riprodurre. */
   cssFilter?: string;
+  /** VOCE 91-t1 — la corsia video (0 = principale). L'invariante del piatto
+   *  sta in `corsie-video.ts`: le corsie sono segmenti contigui, il montaggio
+   *  è la loro concatenazione, quindi gli span GLOBALI restano `clipSpans(clips)`
+   *  sul piatto com'era. */
+  corsia?: number;
 }
 
 interface Props {
@@ -121,8 +129,13 @@ interface Props {
   onRemoveClip: (id: string) => void;
   /** Trascinamento di un estremo della clip: delta in secondi. */
   onTrimClip: (id: string, lato: "inizio" | "fine", deltaSec: number) => void;
-  /** Riordino: la clip va nella posizione `indice` della sequenza. */
+  /** Riordino: la clip va nella posizione `indice` della sequenza, e adotta
+   *  la corsia della clip accanto a cui si posa (voce 91-t1). */
   onReorderClip: (id: string, indice: number) => void;
+  /** VOCE 91-t1: la clip lascia la sua corsia e apre una riga nuova in fondo. */
+  onClipANuovaTraccia: (id: string) => void;
+  /** VOCE 91-t1: la clip torna in coda alla corsia precedente. */
+  onClipATracciaPrecedente: (id: string) => void;
   addLabel: string;
 }
 
@@ -158,6 +171,8 @@ export const VideoTimeline = ({
   onRemoveClip,
   onTrimClip,
   onReorderClip,
+  onClipANuovaTraccia,
+  onClipATracciaPrecedente,
   addLabel,
 }: Props) => {
   const { t } = useI18n();
@@ -231,6 +246,22 @@ export const VideoTimeline = ({
 
   const larghezza = timelineWidth(total, pxPerSec);
   const spans = clipSpans(clips);
+  // ── VOCE 91, tranche 1: LE CORSIE VIDEO ──
+  // Gli span restano quelli del piatto, e sono GIÀ globali: il montaggio è la
+  // concatenazione delle corsie nell'ordine, quindi cambia solo la riga su cui
+  // ogni barra si posa — non il tempo che la barra dice.
+  const corsieVideo = quanteCorsie(clips);
+  const altezzaVideo = ALTEZZA_TRACCIA * corsieVideo;
+  // Posizione DENTRO la propria corsia, per spegnere «sposta» ai bordi di
+  // riga: attraversare il bordo non è un movimento, è un cambio di corsia —
+  // e quello ha le sue due voci di menu.
+  const indiceInCorsia = new Map<string, number>();
+  const conteggioCorsia = new Map<number, number>();
+  for (const c of clips) {
+    const k = corsiaDi(c);
+    indiceInCorsia.set(c.id, conteggioCorsia.get(k) ?? 0);
+    conteggioCorsia.set(k, (conteggioCorsia.get(k) ?? 0) + 1);
+  }
   // VOCE 165, tranche 2 (244): i bordi delle ALTRE tracce audio entrano nei
   // punti notevoli SOLO mentre si trascina una barra (l'esclusione toglie
   // quella che si muove): clip e testi continuano ad agganciarsi come prima,
@@ -498,7 +529,7 @@ export const VideoTimeline = ({
         {/* colonna delle etichette, ferma mentre la pista scorre */}
         <div className="shrink-0" style={{ width: 132 }}>
           <div className="border-b border-r bg-muted/40" style={{ height: 26 }} />
-          <Etichetta icona={VideoIcon} chiave={"video.trackVideo" as TranslationKey} quante={clips.length} />
+          <Etichetta icona={VideoIcon} chiave={"video.trackVideo" as TranslationKey} quante={clips.length} altezza={altezzaVideo} />
           <Etichetta icona={TypeIcon} chiave={"video.trackText" as TranslationKey} quante={overlays.length} altezza={altezzaTesti} />
           <Etichetta icona={Music2} chiave={"video.trackAudio" as TranslationKey} quante={audioTracks.length} />
         </div>
@@ -523,15 +554,27 @@ export const VideoTimeline = ({
               ))}
             </div>
 
-            {/* ── traccia VIDEO ── */}
+            {/* ── traccia VIDEO, a corsie (voce 91-t1): una riga per traccia.
+                    Con una sola corsia è la traccia di sempre, identica. ── */}
             <div
               data-testid="track-video"
               className="relative border-b"
-              style={{ height: ALTEZZA_TRACCIA }}
+              style={{ height: altezzaVideo }}
               onPointerDown={(e) => {
                 if (e.target === e.currentTarget) onSeek(istanteDa(e.clientX));
               }}
             >
+              {/* I tag di corsia stanno SOTTO le barre: primo nel DOM, e non
+                  prendono eventi — servono a leggere la riga, non a cliccarla. */}
+              {corsieVideo > 1 &&
+                Array.from({ length: corsieVideo }, (_, i) => (
+                  <div key={`corsia-${i}`} className="pointer-events-none absolute left-0 right-0" style={{ top: i * ALTEZZA_TRACCIA, height: ALTEZZA_TRACCIA }}>
+                    {i > 0 && <div className="absolute left-0 right-0 top-0 border-t border-border/60" />}
+                    <span className="absolute left-1.5 top-1/2 -translate-y-1/2 rounded bg-muted/60 px-1 text-[10px] font-medium text-muted-foreground">
+                      {t("video.trackVideoN", { n: String(i + 1) })}
+                    </span>
+                  </div>
+                ))}
               {spans.map(({ clip, start, end }, i) => (
                 <div
                   key={clip.id}
@@ -546,7 +589,11 @@ export const VideoTimeline = ({
                   data-trans={clip.transition?.tipo ?? ""}
                   role="button"
                   tabIndex={0}
-                  aria-label={clip.name}
+                  aria-label={
+                    corsieVideo > 1
+                      ? `${clip.name} — ${t("video.trackVideoN", { n: String(corsiaDi(clip) + 1) })}`
+                      : clip.name
+                  }
                   onClick={() => onSelectClip(clip.id)}
                   onPointerDown={(e) => {
                     // Le maniglie e i comandi fermano gia' la propagazione:
@@ -565,7 +612,7 @@ export const VideoTimeline = ({
                     }
                   }}
                   className={cn(
-                    "group absolute top-1 flex items-center overflow-hidden rounded-lg border px-3 text-left text-[12px] font-medium transition-colors",
+                    "group absolute flex items-center overflow-hidden rounded-lg border px-3 text-left text-[12px] font-medium transition-colors",
                     selectedClipId === clip.id
                       ? "border-primary bg-primary/15 text-marchio-testo ring-2 ring-primary/25"
                       : "border-border bg-muted text-foreground hover:bg-muted",
@@ -575,6 +622,9 @@ export const VideoTimeline = ({
                     left: timeToPx(start, pxPerSec),
                     width: Math.max(LARGHEZZA_MIN_CLIP, timeToPx(end - start, pxPerSec) - 2),
                     height: ALTEZZA_TRACCIA - 8,
+                    // VOCE 91-t1: la riga è la corsia. Con una sola corsia
+                    // vale 4 px come il `top-1` di sempre.
+                    top: corsiaDi(clip) * ALTEZZA_TRACCIA + 4,
                   }}
                   title={clip.name}
                 >
@@ -916,7 +966,7 @@ export const VideoTimeline = ({
                 className="pointer-events-none absolute top-0 w-px bg-primary/70"
                 style={{
                   left: timeToPx(aggancio, pxPerSec),
-                  height: 26 + ALTEZZA_TRACCIA * 2 + altezzaTesti + ALTEZZA_TRACCIA * nCorsieAudio,
+                  height: 26 + altezzaVideo + altezzaTesti + ALTEZZA_TRACCIA * nCorsieAudio,
                 }}
               />
             )}
@@ -927,7 +977,7 @@ export const VideoTimeline = ({
               className="pointer-events-none absolute top-0 w-0.5 bg-primary"
               style={{
                 left: timeToPx(playhead, pxPerSec),
-                height: 26 + ALTEZZA_TRACCIA * 2 + altezzaTesti,
+                height: 26 + altezzaVideo + altezzaTesti + ALTEZZA_TRACCIA * nCorsieAudio,
               }}
             >
               <span className="absolute -left-[5px] top-0 size-3 rounded-full bg-primary" />
@@ -949,14 +999,19 @@ export const VideoTimeline = ({
               testid: "clip-move-left",
               icona: ChevronLeft,
               testo: t("pages.moveLeft"),
-              spento: clips.findIndex((c) => c.id === menuClip.id) === 0,
+              // VOCE 91-t1: i bordi sono quelli della PROPRIA corsia — il
+              // movimento attraversa le righe solo con le voci dedicate qui
+              // sotto. Con una corsia sola è il acceso/spento di sempre.
+              spento: (indiceInCorsia.get(menuClip.id) ?? 0) === 0,
               azione: () => onMoveClip(menuClip.id, -1),
             },
             {
               testid: "clip-move-right",
               icona: ChevronRight,
               testo: t("pages.moveRight"),
-              spento: clips.findIndex((c) => c.id === menuClip.id) === clips.length - 1,
+              spento:
+                (indiceInCorsia.get(menuClip.id) ?? 0) >=
+                (conteggioCorsia.get(corsiaDi(clips.find((c) => c.id === menuClip.id) ?? {})) ?? 1) - 1,
               azione: () => onMoveClip(menuClip.id, 1),
             },
             {
@@ -972,6 +1027,24 @@ export const VideoTimeline = ({
               testo: t("pages.delete"),
               spento: false,
               azione: () => onRemoveClip(menuClip.id),
+            },
+            // ── VOCE 91, tranche 1: LE CORSIE ── una riga in fondo si apre
+            // con una clip dentro (mai vuota: una riga che non ha niente non
+            // insegna che esiste), e si richiude da sola quando la clip
+            // torna sopra.
+            {
+              testid: "clip-new-track",
+              icona: Layers,
+              testo: t("video.clipToNewTrack"),
+              spento: false,
+              azione: () => onClipANuovaTraccia(menuClip.id),
+            },
+            {
+              testid: "clip-prev-track",
+              icona: ChevronUp,
+              testo: t("video.clipToPrevTrack"),
+              spento: corsiaDi(clips.find((c) => c.id === menuClip.id) ?? {}) === 0,
+              azione: () => onClipATracciaPrecedente(menuClip.id),
             },
           ].map((voce) => (
             <button

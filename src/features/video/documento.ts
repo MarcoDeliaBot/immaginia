@@ -29,7 +29,7 @@ import type { TracciaAudio } from "../durata/audio";
 import type { Inquadratura } from "./inquadratura";
 import { eInquadraturaPiena, normalizzaInquadratura } from "./inquadratura";
 import type { KeyframeInquadratura } from "./keyframe";
-import type { TextOverlay, VideoClip, VideoFormatId, VideoProject } from "./types";
+import type { TextOverlay, VideoClip, VideoFormatId, VideoProject, VideoTrack } from "./types";
 
 /** Una clip come finisce nel documento: nessun `File`, nessun `blob:`. */
 export type ClipSalvabile = VideoClip;
@@ -90,6 +90,11 @@ export const documentoDa = (
   music: VideoProject["music"],
   id = "corrente",
   audioTracks: readonly TracciaAudio[] = [],
+  // VOCE 91, tranche 1: la struttura delle corsie video, GIA' ridotta a clip
+  // salvabili dal chiamante (che le ha sul vivo). Il piatto resta `clips` — è
+  // la concatenazione delle corsie nell'ordine, cioè la sequenza che
+  // anteprima ed esportazione montano da sempre.
+  videoTracks: readonly VideoTrack[] = [],
 ): VideoProject => ({
   version: 1,
   id,
@@ -103,6 +108,18 @@ export const documentoDa = (
   // taglio, punto d'inizio, volume e dissolvenze attraversano la chiusura
   // della pagina insieme al resto del progetto.
   audioTracks: audioTracks.map((t) => ({ ...t })),
+  // VOCE 91, tranche 1: la struttura delle corsie entra SOLO se sono più di
+  // una. Con una corsia sola `clips` è già tutto: scrivere la struttura
+  // gonfierebbe ogni salvataggio di ogni progetto che non la usa, e farebbe
+  // apparire «modificato» un progetto che nessuno ha toccato.
+  ...(videoTracks.length > 1
+    ? {
+        videoTracks: videoTracks.map((t) => ({
+          ...t,
+          clips: t.clips.map((c) => clipSalvabile(c as ClipViva)),
+        })),
+      }
+    : {}),
   // Lo stampa `saveProjectDoc`. Qui resta zero perche' la cronologia confronta
   // due documenti come stringhe: un orologio dentro li renderebbe sempre
   // diversi, e ogni ridisegno diventerebbe un passo di «Annulla».
