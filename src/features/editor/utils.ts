@@ -229,6 +229,16 @@ export const createFilter = (value: string) => {
         new fabric.Image.filters.Grayscale(),
         new fabric.Image.filters.BlendColor({ color: "#FFB13D", mode: "tint", alpha: 0.8 }),
       ];
+    // VOCE 112-t1: «Ritratto morbido» — blur leggero + calore. Il ritocco
+    // dolce che NON finge di capire la pelle (la maschera pelle è la tranche
+    // 2, strada locale): qui la resa è un fiatone caldo e i contorni che
+    // si addolciscono.
+    case "ritratto-morbido":
+      return [
+        new fabric.Image.filters.Blur({ blur: 0.12 }),
+        new fabric.Image.filters.HueRotation({ rotation: -0.06 }),
+        new fabric.Image.filters.BlendColor({ color: "#FFA864", mode: "tint", alpha: 0.18 }),
+      ];
     default:
       effect = null;
       return;

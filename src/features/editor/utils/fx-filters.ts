@@ -24,6 +24,7 @@ export const FX_CLASS_NAME: Record<Exclude<FxType, "none">, string> = {
   liquid: "ImmLiquid",
   shifter: "ImmShifter",
   pixelize: "ImmPixelize",
+  cartone: "ImmCartone",
 };
 
 const registerFx = (fxKey: Exclude<FxType, "none">) => {
@@ -59,6 +60,7 @@ registerFx("outliner");
 registerFx("liquid");
 registerFx("shifter");
 registerFx("pixelize");
+registerFx("cartone"); // voce 112-t1
 
 /** Crea l'istanza del filtro per un tipo fx (null per "none"). */
 export const makeFxFilter = (type: FxType, amount: number) => {

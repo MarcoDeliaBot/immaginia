@@ -6,11 +6,18 @@ import {
 } from "@/features/editor/types";
 import { filters } from "@/features/editor/catalogs/filters";
 import { CSS_EFFETTI } from "@/features/editor/catalogs/anteprime-filtri";
+
+// ── VOCE 112-t1: le etichette tradotte dei preset ──
+// Solo i preset che ce l'hanno: la chiave mancata non si deve mai vedere
+// («filters.preset.ritrattoMorbido» grezzo nel pannello sarebbe il difetto).
+const ETICHETTE_PRESET: Partial<Record<string, TranslationKey>> = {
+  "ritratto-morbido": "filters.preset.ritrattoMorbido",
+};
 import { ToolSidebarClose } from "@/features/editor/components/tool-sidebar-close";
 import { ToolSidebarHeader } from "@/features/editor/components/tool-sidebar-header";
 
 import { cn } from "@/lib/utils";
-import { useI18n } from "@/lib/i18n";
+import { useI18n, type TranslationKey } from "@/lib/i18n";
 
 import { ScrollArea } from "@/components/ui/scroll-area";
 import { Button } from "@/components/ui/button";
@@ -101,7 +108,12 @@ export const FilterSidebar = ({
                   className="size-12 shrink-0 rounded-md bg-muted object-contain"
                 />
               ) : null}
-              <span className="truncate">{filter}</span>
+              {/* VOCE 112-t1: i preset che hanno un'etichetta tradotta la
+                  mostrano; i nomi Fabric storici restano com'erano — tradurli
+                  tutti è un lavoro i18n a parte, non di questa tranche. */}
+              <span className="truncate">
+                {ETICHETTE_PRESET[filter] ? t(ETICHETTE_PRESET[filter]) : filter}
+              </span>
             </Button>
           ))}
         </div>

@@ -20,7 +20,8 @@ export type FxType =
   | "outliner"
   | "liquid"
   | "shifter"
-  | "pixelize";
+  | "pixelize"
+  | "cartone";
 
 const clampAmount = (a: number) => Math.max(1, Math.min(10, Math.round(a || 5)));
 
@@ -351,6 +352,112 @@ export const fxPixelize = (img: ImageData, amount: number) => {
   }
 };
 
+// ─────────────────────────────────────────────────────────────────────────────
+// VOCE 112, tranche 1 — IL CARTONE: quantizzazione + bordi + il pezzo che non
+// c'è nella fabbrica, il LIVELLAMENTO della luminanza per regioni (lo
+// «sfumato da disegno»: dentro un'area chiusa la grana fotografica si
+// appiattisce, il confine resta nitido e prende inchiostro). Tre passate pure
+// su ImageData, senza canvas né rete: stesso contratto dei dieci fratelli.
+// ─────────────────────────────────────────────────────────────────────────────
+export const fxCartone = (img: ImageData, amount: number) => {
+  const { width: w, height: h, data: d } = img;
+  const A = clampAmount(amount);
+  const src = new Uint8ClampedArray(d);
+  const lumMap = makeLuminanceMap(src);
+
+  // Le bande di luminanza: al minimo sono dieci (cartone appena accennato),
+  // al massimo due (faccia a due tinte).
+  const bande = Math.max(2, 11 - A);
+  const passoBanda = 256 / bande;
+  const banda = new Uint8Array(lumMap.length);
+  for (let p = 0; p < lumMap.length; p++) {
+    banda[p] = Math.min(bande - 1, Math.floor(lumMap[p] / passoBanda));
+  }
+
+  // 1) LIVELLAMENTO per regioni: ogni pixel media SOLO i vicini della propria
+  // banda (finestra 3×3). La grana dentro l'area cade; il confine non partecipa
+  // alla media, quindi non si sposta.
+  for (let y = 0; y < h; y++) {
+    for (let x = 0; x < w; x++) {
+      const p = y * w + x;
+      const mia = banda[p];
+      let r = 0;
+      let g = 0;
+      let b = 0;
+      let n = 0;
+      for (let dy = -1; dy <= 1; dy++) {
+        const yy = Math.min(h - 1, Math.max(0, y + dy));
+        for (let dx = -1; dx <= 1; dx++) {
+          const xx = Math.min(w - 1, Math.max(0, x + dx));
+          const q = yy * w + xx;
+          if (banda[q] !== mia) continue;
+          const si = q * 4;
+          r += src[si];
+          g += src[si + 1];
+          b += src[si + 2];
+          n++;
+        }
+      }
+      const i = p * 4;
+      d[i] = r / n;
+      d[i + 1] = g / n;
+      d[i + 2] = b / n;
+    }
+  }
+
+  // 2) QUANTIZZAZIONE della LUMINANZA, tinta preservata. ⚠️ Non canale per
+  // canale: su un fondo grigio scuro il posterize nudo strappa la tinta
+  // (G=38→0 mentre R=46→85: il grigio diventa magenta) e la grana cambia
+  // banda a pixel alterno — la regione non siappiattisce mai. Qui la
+  // luminanza scende sulla griglia e i canali la seguono in proporzione.
+  const lumLivellata = makeLuminanceMap(d);
+  const step = 255 / (bande - 1);
+  for (let p = 0; p < lumLivellata.length; p++) {
+    const lum = lumLivellata[p];
+    const i = p * 4;
+    const fattore = lum > 8 ? (Math.round(lum / step) * step) / lum : 1;
+    d[i] = d[i] * fattore;
+    d[i + 1] = d[i + 1] * fattore;
+    d[i + 2] = d[i + 2] * fattore;
+  }
+
+  // 3) INCHIOSTRO dei confini: Sobel sulla luminanza quantizzata (dove la
+  // quantizzazione ha fatto un salto, il bordo c'è per costruzione). Non
+  // binarizza: il pixel si fonde verso l'inchiostro in proporzione al bordo,
+  // e l'immagine resta a colori.
+  const lumPiana = makeLuminanceMap(d);
+  const soglia = 150 - A * 9; // a=1 → 141 selettivo, a=10 → 60 quasi ovunque
+  const forza = 0.3 + A * 0.055;
+  for (let y = 0; y < h; y++) {
+    const ym = Math.max(0, y - 1);
+    const yp = Math.min(h - 1, y + 1);
+    for (let x = 0; x < w; x++) {
+      const xm = Math.max(0, x - 1);
+      const xp = Math.min(w - 1, x + 1);
+      const gx =
+        lumPiana[ym * w + xp] +
+        2 * lumPiana[y * w + xp] +
+        lumPiana[yp * w + xp] -
+        lumPiana[ym * w + xm] -
+        2 * lumPiana[y * w + xm] -
+        lumPiana[yp * w + xm];
+      const gy =
+        lumPiana[yp * w + xm] +
+        2 * lumPiana[yp * w + x] +
+        lumPiana[yp * w + xp] -
+        lumPiana[ym * w + xm] -
+        2 * lumPiana[ym * w + x] -
+        lumPiana[ym * w + xp];
+      const bordo = Math.min(1, (Math.abs(gx) + Math.abs(gy)) / (soglia * 2));
+      if (bordo <= 0) continue;
+      const i = (y * w + x) * 4;
+      d[i] = d[i] + (30 - d[i]) * bordo * forza;
+      d[i + 1] = d[i + 1] + (27 - d[i + 1]) * bordo * forza;
+      d[i + 2] = d[i + 2] + (24 - d[i + 2]) * bordo * forza;
+    }
+  }
+};
+
 export const FX_APPLY: Record<Exclude<FxType, "none">, (img: ImageData, amount: number) => void> = {
   posterize: fxPosterize,
   halftone: fxHalftone,
@@ -362,4 +469,5 @@ export const FX_APPLY: Record<Exclude<FxType, "none">, (img: ImageData, amount: 
   liquid: fxLiquid,
   shifter: fxShifter,
   pixelize: fxPixelize,
+  cartone: fxCartone,
 };

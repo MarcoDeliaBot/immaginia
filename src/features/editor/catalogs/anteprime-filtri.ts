@@ -51,4 +51,6 @@ export const CSS_EFFETTI: Record<string, string> = {
   resize: "none",
   saturation: "saturate(1.8)",
   gamma: "brightness(1.15) contrast(1.1)",
+  // voce 112-t1: l'approssimazione CSS del ritratto morbido (blur + calore)
+  "ritratto-morbido": "blur(1.5px) saturate(1.15) sepia(0.18) brightness(1.03)",
 };
