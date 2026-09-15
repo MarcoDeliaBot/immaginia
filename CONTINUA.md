@@ -76,6 +76,33 @@ alpha), suite **6634/6618/0**, i18n 0 difetti, coerenza **1047/1047**. Byte:
 Dichiarato: il contatore «Filtri preset (23)» era stantio prima (catalogo
 28) — contatore dinamico a tranche a parte.
 
+## 15 settembre 2026 — Sezione App nel registro, il primo nucleo dell'Hub; e la REGOLA DEL COSTO MASSIMO (Marco)
+
+Fuse **255-t1** e **269-t1**. La **255**: la sezione App non è una pagina — è
+un pannello dell'editor, quindi entra nell'unico registro che può nominarla
+(contrasto interno, PAGINE 51→52) con l'apertura reale: 160 elementi misurati
+nei due temi, 0 sotto il minimo, i punti ciechi «miniature con foto» stampati
+e non taciuti. La **269**: la condizione dell'Hub era SODDISFATTA (libro e
+Style/Remix a terra, misurato) → estratto il primo nucleo:
+`src/features/hub/permessi-hub.ts` — il contratto PermessiHub +
+PERMESSI_HUB_CHIUSI (nessuna risorsa dell'Hub nasce condivisibile) +
+accendiPermessiHub (il gesto esplicito campo per campo). Prima adozione:
+PermessiStile è ALIAS del contratto (delega per riferimento, provata). Il
+vincolo-che-è-la-prova: libro 5/5, rotte-391 3/3, stile-remix 7/7,
+superficie-315 3/3 — zero righe cambiate. Restano: modello-raccolte,
+provenienza-hub (P2), etichette-hub (P3); il kernel di collaborazione (P5)
+sotto ARRESTO finché non deciso.
+
+📐 **REGOLA NUOVA DI MARCO (15/9), vale per sempre**: ogni rapporto porta
+sempre **quanto può costare al massimo un utente Pro e uno Ultra, TUTTO
+COMPRESO**. I numeri di oggi (listino tetto.ts + quote 40/400/1200 + tetti
+video approvati):
+- **Free** (40 operazioni/mese): max ~3,20 $ (tutte vettoriali, l'operazione più costosa)
+- **Pro** (400 operazioni/mese): max **~32 $** operazioni + **4,50 $** video (20 × 0,225) = **~36,50 $ al massimo teorico** (caso realistico: 6-10 $ + video)
+- **Ultra** (1200 operazioni/mese): max **~96 $** operazioni + **22,50 $** video (100 × 0,225) = **~118,50 $ al massimo teorico** (realistico: 18-25 $ + video)
+L'operazione più costosa è il vettoriale (0,08 $); l'outpaint scende a 0,04 $
+con Replicate appena la chiave è in ambiente.
+
 ## 15 settembre 2026 — Il condotto unico AI (voce 61 t1): le porte restano, il tubo è uno
 
 Fusa la **406** (ramo claude/61-condotto-ai a d49d239b, base fresca). È nato
