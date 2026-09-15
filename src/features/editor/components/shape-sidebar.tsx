@@ -541,7 +541,7 @@ const IconMotionPicker = ({
   <section
     data-testid="icon-motion-picker"
     aria-labelledby="icon-motion-title"
-    className="mx-4 mt-3 rounded-2xl border border-slate-200/80 bg-gradient-to-br from-white via-violet-50/50 to-fuchsia-50/60 p-3.5 shadow-[0_10px_28px_-22px_rgba(76,29,149,0.75)]"
+    className="mx-4 mt-3 rounded-2xl border border-slate-200/80 bg-gradient-to-br from-white via-violet-50/50 to-fuchsia-50/60 dark:border-border dark:from-card dark:via-card dark:to-card p-3.5 shadow-[0_10px_28px_-22px_rgba(76,29,149,0.75)]"
   >
     <div className="mb-3 flex items-center justify-between gap-3">
       <div>
@@ -560,7 +560,7 @@ const IconMotionPicker = ({
           {TOTALE_ICONE.toLocaleString(locale)} · SVG
         </p>
       </div>
-      <span className="grid size-9 place-items-center rounded-xl bg-violet-100 text-violet-600">
+      <span className="grid size-9 place-items-center rounded-xl bg-violet-100 text-violet-600 dark:bg-violet-500/15 dark:text-violet-300">
         <Sparkles className="size-[18px]" aria-hidden="true" />
       </span>
     </div>
@@ -1697,7 +1697,7 @@ export const ShapeSidebar = ({
           <div className="px-4 pb-5 pt-3" data-testid="charts-section">
             <section
               aria-labelledby="chart-builder-title"
-              className="space-y-3 rounded-2xl border border-slate-200/80 bg-gradient-to-b from-white to-slate-50/70 p-3.5 shadow-[0_12px_30px_-24px_rgba(15,23,42,0.65)]"
+              className="space-y-3 rounded-2xl border border-slate-200/80 bg-gradient-to-b from-white to-slate-50/70 dark:border-border dark:from-card dark:to-card p-3.5 shadow-[0_12px_30px_-24px_rgba(15,23,42,0.65)]"
             >
               <div>
                 <h3 id="chart-builder-title" className="text-[14px] font-semibold text-foreground">
