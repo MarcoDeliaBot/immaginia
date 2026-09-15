@@ -95,6 +95,23 @@ magic-start 28/28, e il ripiego dell'interpreta mostra la frase di sempre.
 Tranche 2 dichiarata: la fase tripla di /genera-immagini, admin-blog-ai e gli
 hook /api/ai/*. Suite **6626/6610/0**, coerenza **1047/1047**.
 
+## 15 settembre 2026 — «Anima una foto» è un gesto, a costo zero (voce 22 t1)
+
+Fusa la **408** (ramo claude/22-anima-foto a b070c0dd, base fresca). Zero
+modelli, zero chiamate, zero crediti — la strada (b) Kling/Wan resta la
+tranche 2 non autorizzata. L'ingresso vive **nello Studio Video, sul pannello
+della clip immagine selezionata**: «Anima la foto» con due gesti (Zoom avanti
+/ Panoramica) — perché lì la consegna alla pipeline è un no-op (la foto è già
+nel montaggio): un gesto = updateClip senza chiave di fusione = un passo di
+Annulla. Riuso PER DELEGA: ritaglioPer generalizza la legge del lato
+limitante e **ritaglioReel ne è il caso 9:16, pixel-identico (provato su 6
+rapporti)**; keyframesReel col rapporto cornice opzionale; animaFotoClip puro
+foto→clip. Prove: anima-foto-408 7/7 **con la rete vietata dentro la prova**
+(fetch sostituito da un contatore che lancia), smoke browser 8/8 (Annulla
+toglie, Ripeti rimette, contatore AI/modelli a zero), video smokes verdi.
+Byte: /video +1.284 B raw / +243 B gzip. Suite **6633/6617/0**, coerenza
+**1047/1047**, STATO rigenerato.
+
 ## 15 settembre 2026 — Le distanze della pillola in dashboard, omogeneizzate (secondo segnale di Marco)
 
 Marco sul vivo: «sono le distanze differenti». Due inhomogeneità, calcolate
