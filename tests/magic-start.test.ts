@@ -57,6 +57,31 @@ test("148: la promozione ha la banda di accento in fondo", () => {
   assert.equal(banda!.coloreSfondo, undefined === banda ? "" : banda.coloreSfondo);
 });
 
+// COLLAUDO (incarico 14): a 0,65·h il divisorio nasceva DENTRO il segnaposto
+// immagine (0,55·h → 0,55·h + 0,30·h) e DIETRO ad esso — mai visibile, né
+// sull'anteprima né sulla tela. La controprova pretende il divisorio INTERO
+// sopra il segnaposto, per entrambi gli scopi centrati, a ogni formato che
+// riceve l'immagine.
+test("148: il divisorio dell'invito non sta sotto il segnaposto immagine", () => {
+  for (const scopo of ["invito compleanno bambina", "citazione sulla bellezza"]) {
+    for (const formatoProva of [
+      { larghezza: 1080, altezza: 1080 },
+      { larghezza: 1080, altezza: 1350 },
+      { larghezza: 800, altezza: 600 },
+    ]) {
+      const p = componiProposta({ prompt: scopo, formato: formatoProva });
+      const divisorio = p.oggetti.find((o) => o.tipo === "forma");
+      const immagine = p.oggetti.find((o) => o.tipo === "immagine");
+      assert.ok(divisorio, `${scopo}: c'è il divisorio`);
+      if (!immagine) continue; // sotto 800×600 l'immagine non viene
+      assert.ok(
+        divisorio!.y! + divisorio!.altezza! <= immagine.y,
+        `${scopo} ${formatoProva.larghezza}×${formatoProva.altezza}: il divisorio finisce (${divisorio!.y! + divisorio!.altezza!}) prima che l'immagine cominci (${immagine.y})`,
+      );
+    }
+  }
+});
+
 test("148: il suggerimento dice cosa fare, non è vuoto", () => {
   for (const prompt of ["invito", "saldi", "citazione", "concerto", "cosa"]) {
     const p = componiProposta({ prompt, formato });
