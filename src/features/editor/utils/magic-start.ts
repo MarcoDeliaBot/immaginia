@@ -79,17 +79,239 @@ const PALETTE: Record<ScopoProposta, { sfondo: string; titolo: string; corpo: st
 };
 
 // ── Il riconoscimento dello scopo dal prompt ─────────────────────────────────
+// COLLAUDO 15/9 (difetto b): l'elenco parlava solo italiano e inglese — un
+// prompt russo o tedesco cadeva su «generale»: funzionava, ma senza
+// personalità. Da oggi l'elenco copre le 36 LINGUE DEI MERCATI CONFIGURATI
+// (src/lib/landing-locales.ts): en, it, pt, ru, ar, zh, ja, ko, de, fr, es,
+// nl, pl, el, sv, da, no, fi, cs, sk, hu, ro, bg, hr, sl, et, lv, lt, uk,
+// be, sq, ca, eu, ga, mt, is — le stesse che la home sa parlare.
+//
+// Resta un ELENCO, e resta il confronto `includes`: leggere è gratuito a
+// ogni battitura, capire lo scopo con un'AI costerebbe a ogni tasto (vietato
+// dalla lettera). La normalizzazione toglie il caso e gli accenti
+// combinabili, così le radici reggono le parole composte
+// («Geburtstagsparty», «invitaciones») e chi scrive senza accenti
+// («invitacion», «pozvanka», «έκπτωση» senza tonos) trova lo scopo lo stesso.
+
+const normalizza = (s: string): string =>
+  s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
 
 const RICONOSCIMENTO: ReadonlyArray<{ scopo: ScopoProposta; parole: readonly string[] }> = [
-  { scopo: "invito",     parole: ["invito", "invitare", "compleanno", "festa", "birthday", "party", "matrimonio", "wedding"] },
-  { scopo: "promozione", parole: ["sconto", "offerta", "promo", "sale", "lancio", "saldi", "black friday"] },
-  { scopo: "citazione",  parole: ["citazione", "frase", "aforisma", "quote", "motivazione", "poesia"] },
-  { scopo: "annuncio",   parole: ["annuncio", "evento", "concerto", "apertura", "inaugurazione", "conferenza"] },
+  {
+    scopo: "invito",
+    parole: [
+      // italiano · inglese — le parole di casa
+      "invito", "invitare", "compleanno", "festa", "matrimonio",
+      "birthday", "party", "wedding", "invitation", "invite",
+      // de · fr · es · pt · ca
+      "einladung", "geburtstag", "hochzeit", "feier",
+      "anniversaire", "mariage", "soiree", "fete",
+      "invitacion", "cumpleanos", "boda",
+      "convite", "aniversario", "casamento",
+      "invitacio", "noces",
+      // nl · pl · cs · sk · hu · ro
+      "uitnodiging", "verjaardag", "bruiloft",
+      "zaproszen", "urodzin", "impreza", "wesele",
+      "pozvanka", "narozeniny", "oslava", "svatba",
+      "narodeniny", "svadba",
+      "meghivo", "szuletesnap", "buli", "eskuvo",
+      "invitatie", "aniversare", "petrecere", "nunta",
+      // bg · hr · sl · el
+      "покана", "рожден ден", "сватба",
+      "poziv", "rođendan", "proslava", "vjencanje",
+      "vabilo", "rojstni dan", "zabava", "poroka",
+      "προσκληση", "γενεθλια", "γαμος",
+      // ru · uk · be — «рождения» prende anche il genitivo («дня рождения»)
+      "приглашени", "рождения", "вечеринка", "свадьба",
+      "запрошення", "народження", "весілля",
+      "запрашэнне", "нараджэння", "вяселле",
+      // et · lv · lt
+      "kutse", "sunnipaev", "pulm",
+      "ielugums", "dzimsanas diena", "kazas",
+      "pakvietimas", "gimtadienis", "vestuves",
+      // sv · da · no · fi · is
+      "inbjudan", "fodelsedag", "bröllop",
+      "fodselsdag", "bryllup",
+      "invitasjon", "bursdag",
+      "kutsu", "syntymapaiva", "juhlat", "haat",
+      "boð", "afmæli", "veisla", "bruðkaup",
+      // sq · eu · ga · mt
+      "ftese", "ditelindje", "dasme",
+      "gonbidapena", "urtebetetze", "ezkontza",
+      "cuireadh", "breithla", "coisir", "posadh",
+      "stiedna", "zwieg",
+      // ar · zh · ja · ko
+      "دعوة", "عيد ميلاد", "حفلة", "زفاف",
+      "邀请", "邀請", "生日", "派对", "派對", "婚礼", "婚禮",
+      "招待", "誕生日", "パーティー", "結婚式",
+      "초대", "생일", "파티", "결혼식",
+    ],
+  },
+  {
+    scopo: "promozione",
+    parole: [
+      // italiano · inglese — le parole di casa
+      "sconto", "offerta", "promo", "saldi", "lancio",
+      "sale", "black friday", "discount", "offer", "launch",
+      // de · fr · es · pt · ca
+      "rabatt", "angebot", "aktion", "gutschein",
+      "reduction", "solde", "offre",
+      "descuento", "promocion", "rebajas",
+      "desconto", "promocao",
+      "descompte", "promocio", "rebaixes",
+      // nl · pl · cs · sk · hu · ro
+      "korting", "aanbieding", "uitverkoop",
+      "znizka", "promocja", "wyprzedaz", "rabat",
+      "sleva", "akce", "vyprodej", "nabidka",
+      "zlava", "akcia", "vypredaj", "ponuka",
+      "kedvezmeny", "akcio", "kinalat",
+      "reducere", "oferta", "promotie", "lichidare",
+      // bg · hr · sl · el
+      "отстъпка", "промоция", "разпродажба",
+      "popust", "akcija", "rasprodaja", "ponuda",
+      "razprodaja", "ponudba",
+      "προσφορα", "εκπτωση",
+      // ru · uk · be
+      "скидка", "акция", "распродажа",
+      "знижка", "розпродаж", "пропозиція",
+      "зніжка", "прапанова",
+      // et · lv · lt
+      "allahindlus", "pakkumine",
+      "atlaide", "izpardosana",
+      "nuolaida", "ispardavimas",
+      // sv · da · no · fi · is
+      "rabatt", "erbjudande", "kampanj",
+      "rabat", "tilbud", "udsalg",
+      "tilbud", "salg", "kampanje",
+      "alennus", "tarjous", "myynti",
+      "afslattur", "útsala", // «tilboð» scartata: contiene «boð», l'invito islandese
+      // sq · eu · ga · mt
+      "zbritje", "shitje",
+      "deskonto", "eskaintza", "salmenta",
+      "lascaine", "tairiscint",
+      "skont", "bejgħ",
+      // ar · zh · ja · ko
+      "خصم", "عرض", "تخفيضات", "ترويج",
+      "折扣", "优惠", "優惠", "促销", "促銷", "特价",
+      "割引", "セール", "キャンペーン",
+      "할인", "세일", "프로모션", "특가",
+    ],
+  },
+  {
+    scopo: "citazione",
+    parole: [
+      // italiano · inglese — le parole di casa
+      "citazione", "frase", "aforisma", "motivazione", "poesia",
+      "quote", "motivation", "aphorism", "poem",
+      // de · fr · es · pt · ca
+      "zitat", "aphorismus", "gedicht", "spruch",
+      "aphorisme", "poeme",
+      "aforismo", "motivacion", "poema",
+      "citacao",
+      "aforisme",
+      // nl · pl · cs · sk · hu · ro
+      "citaat", "spreuk", "motivatie", "gedicht",
+      "cytat", "aforyzm", "motywacja", "wiersz",
+      "aforismus", "motivace", "basen",
+      "aforizmus", "motivacia",
+      "idezet", "aforizma", "motivacio",
+      "citat", "aforism", "motivatie", "poezie",
+      // bg · hr · sl · el
+      "цитата", "афоризъм", "стихове",
+      "aforizam", "pjesma",
+      "aforizem", "pesem",
+      "αποφθεγμα", "ποιημα", "κινητρο",
+      // ru · uk · be
+      "афоризм", "стихи",
+      "мотивація", "вірш",
+      "афарызм", "верш",
+      // et · lv · lt
+      "tsitaat", "luuletus",
+      "dzejolis",
+      "eilerastis",
+      // sv · da · no · fi · is — «runo» scartata: sta dentro il nome «Bruno»
+      "dikt",
+      "digt",
+      "sitat", "motivasjon",
+      "sitaatti", "aforismi",
+      "tilvitnun", "ljod",
+      // sq · eu · ga · mt
+      "citim", "poezi", "motivim",
+      "aipua", "esaldi", "olerkia",
+      "sliocht", "filiocht",
+      "kwotazzjoni",
+      // ar · zh · ja · ko
+      "اقتباس", "قصيدة", "تحفيز",
+      "名言", "励志", "勵志", "诗句", "詩句", "引言",
+      "名言", "引用", "詩",
+      "인용", "명언", "동기부여",
+    ],
+  },
+  {
+    scopo: "annuncio",
+    parole: [
+      // italiano · inglese — le parole di casa
+      "annuncio", "evento", "concerto", "apertura", "inaugurazione", "conferenza",
+      "event", "opening", "announcement", "conference", "concert",
+      // de · fr · es · pt · ca
+      "veranstaltung", "konzert", "eroffnung", "ankundigung", "konferenz",
+      "annonce", "evenement", "ouverture", "concert",
+      "anuncio", "concierto",
+      "concerto", "inauguracao",
+      "esdeveniment",
+      // nl · pl · cs · sk · hu · ro
+      "aankondiging", "evenement",
+      "koncert",
+      "ogloszenie", "wydarzenie", "otwarcie",
+      "oznameni", "udalost", "otevreni",
+      "oznamenie", "podujatie", "otvorenie",
+      "esemeny", "megnyito", "bejelentes",
+      "anunt", "concert", "deschidere",
+      // bg · hr · sl · el
+      "събитие", "концерт", "откриване",
+      "koncert",
+      "najava", "događaj", "otvorenje",
+      "dogodek", "otvoritev",
+      "εκδηλωση", "συναυλια", "εγκαινια", "ανακοινωση",
+      // ru · uk · be
+      "анонс", "событие", "открытие", "концерт",
+      "подія", "відкриття", "концерт",
+      "падзея", "адкрыццё", "канцэрт",
+      // et · lv · lt
+      "kuulutus", "üritus", "avamine", "kontsert",
+      "pasakums", "atversana", "koncerts",
+      "renginys", "atidarymas", "koncertas",
+      // sv · da · no · fi · is
+      "tillkannagivande", "evenemang", "oppning", "konsert",
+      "begivenhed", "abning", "meddelelse", "koncert",
+      "arrangement", "apning", "kunngjoring", "konsert",
+      "tapahtuma", "avajaiset", "konsertti",
+      "tonleikar", "syning", "viðburður", "opnun",
+      // sq · eu · ga · mt
+      "njoftim", "hapje", "ngjarje",
+      "iragarpena", "ekitaldia", "kontzertu",
+      "fogra", "ceolchoirm", "oscailt",
+      "avviz", "kuncert", "fetħ", "avveniment",
+      // ar · zh · ja · ko
+      "حفل", "افتتاح", "اعلان", "مؤتمر",
+      "活动", "活動", "音乐会", "音樂會", "演唱会", "开幕", "開幕",
+      "イベント", "コンサート", "開催",
+      "콘서트", "공연", "오픈",
+    ],
+  },
 ];
 
+// Le parole della tabella passano dalla STESSA normalizzazione del prompt:
+// NFD smonta anche le sillabe coreane (생일 → jamo), quindi il confronto
+// giusto è fra prompt e parole preparati allo stesso modo. La preparazione
+// avviene UNA volta al caricamento del modulo: a ogni battitura il costo
+// resta una lettura gratuita.
+const RICONOSCIMENTO_PREPARATO: ReadonlyArray<{ scopo: ScopoProposta; parole: readonly string[] }> =
+  RICONOSCIMENTO.map(({ scopo, parole }) => ({ scopo, parole: parole.map(normalizza) }));
+
 export function riconosciScopo(prompt: string): ScopoProposta {
-  const p = prompt.toLowerCase();
-  for (const { scopo, parole } of RICONOSCIMENTO) {
+  const p = normalizza(prompt);
+  for (const { scopo, parole } of RICONOSCIMENTO_PREPARATO) {
     if (parole.some((parola) => p.includes(parola))) return scopo;
   }
   return "generale";
@@ -101,15 +323,31 @@ export function riconosciScopo(prompt: string): ScopoProposta {
  * Dal prompt della persona, il titolo: la parte che le importa di più,
  * ripulita dalle parole tecniche. «Invito compleanno bambina 5 anni» →
  * «Compleanno Bambina».
+ *
+ * COLLAUDO 15/9 (difetto c): il titolo taglia a 6 parole e le scartate
+ * SPARIVANO — «...di Giulia che compie dieci anni» perdeva la coda per
+ * sempre. Da qui `estraiTitoloEAvanzo`: stesso titolo di sempre, più
+ * l'avanzo che `componiProposta` riporta nel sottotitolo. Il tetto
+ * dell'avanzo è 10 parole: il sottotitolo è una casella di 40px, oltre
+ * non è più «c'è spazio» — è un muro di testo.
  */
-export function estraiTitolo(prompt: string): string {
+export const TETTO_AVANZO = 10;
+
+export function estraiTitoloEAvanzo(prompt: string): { titolo: string; avanzo: string } {
   const daTogliere = /\b(invito|invitare|per|una|un|il|la|di|del|della|da|con|faccia|crea|creare|voglio|fare)\b/gi;
   const ripulito = prompt.replace(daTogliere, " ").replace(/\s+/g, " ").trim();
-  if (!ripulito) return "Il tuo titolo";
-  const parole = ripulito.split(" ").slice(0, 6);
-  return parole
+  if (!ripulito) return { titolo: "Il tuo titolo", avanzo: "" };
+  const parole = ripulito.split(" ");
+  const titolo = parole
+    .slice(0, 6)
     .map((p) => p.charAt(0).toUpperCase() + p.slice(1))
     .join(" ");
+  const avanzo = parole.slice(6, 6 + TETTO_AVANZO).join(" ");
+  return { titolo, avanzo };
+}
+
+export function estraiTitolo(prompt: string): string {
+  return estraiTitoloEAvanzo(prompt).titolo;
 }
 
 // ── Il motore di composizione ────────────────────────────────────────────────
@@ -235,7 +473,12 @@ export function componiProposta(
   const scopo = riconosciScopo(scelte.prompt);
   const palette = PALETTE[scopo];
   const { larghezza, altezza } = scelte.formato;
-  const titolo = estraiTitolo(scelte.prompt);
+  // COLLAUDO 15/9 (difetto c): le parole che non entrano nel titolo tornano
+  // nel sottotitolo. L'avanzo vince sul segnaposto dell'invito («Sabato ·
+  // ore 16:00...»): le parole vere della persona valgono più di un esempio
+  // scritto per essere cancellato. Con prompt corti l'avanzo è vuoto e
+  // l'uscita resta identica al byte.
+  const { titolo, avanzo } = estraiTitoloEAvanzo(scelte.prompt);
 
   // Con una veste i colori vengono da LEI (la veste brand è già costruita
   // col kit); senza veste, il comportamento è quello di sempre — e l'uscita
@@ -275,10 +518,10 @@ export function componiProposta(
     indicazione: "Il titolo: la prima cosa che si legge",
   });
 
-  // il sottotitolo: il contesto (chi, quando, dove)
+  // il sottotitolo: il contesto (chi, quando, dove) — o le parole scartate
   oggetti.push({
     tipo: "sottotitolo",
-    testo: scopo === "invito" ? "Sabato · ore 16:00 · Via della Festa 12" : "",
+    testo: avanzo || (scopo === "invito" ? "Sabato · ore 16:00 · Via della Festa 12" : ""),
     x: larghezza * 0.1,
     y: altezza * (centrato ? 0.45 : 0.35),
     larghezza: larghezza * 0.8,

@@ -36,6 +36,10 @@ import {
   type Veste,
 } from "@/features/editor/utils/magic-start";
 import { disegnaProposta } from "@/features/editor/utils/magic-start-render";
+import {
+  leggiPromptSessione,
+  salvaPromptSessione,
+} from "@/features/editor/utils/magic-start-sessione";
 import { ToolSidebarClose } from "@/features/editor/components/tool-sidebar-close";
 import { ToolSidebarHeader } from "@/features/editor/components/tool-sidebar-header";
 
@@ -180,7 +184,14 @@ export const AiSidebar = ({
   // rotta con le parole giuste. Null = niente da dire.
   const [espandiMessaggio, setEspandiMessaggio] = useState<string | null>(null);
   // VOCE 148 (tranche 2, incarico 205) — MAGIC START: il prompt della persona.
-  const [magicStartPrompt, setMagicStartPrompt] = useState("");
+  // COLLAUDO 15/9 (difetto a): il pannello AI è un pannello pigro — cambiare
+  // strumento lo smonta e lo useState perdeva il testo. Il prompt ora nasce
+  // dal deposito di sessione e ogni battuta lo risalva: rientri e c'è ancora.
+  const [magicStartPrompt, setMagicStartPromptStato] = useState(leggiPromptSessione);
+  const setMagicStartPrompt = (testo: string) => {
+    setMagicStartPromptStato(testo);
+    salvaPromptSessione(testo);
+  };
 
   // ── VOCE 156: TRADUCI IL TESTO DELL'IMMAGINE ──
   // Il ponte (OCR → traduzione → ricomposizione verificata) vive in
