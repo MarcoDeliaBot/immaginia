@@ -48,3 +48,4 @@ export const enOrdine = {
   "ordine.nonAttivo": "Paid plans are not switched on yet: right now nothing can be bought. Everything is free during the open beta.",
   "ordine.senzaScelta": "Choose a plan on the pricing page first.",
 } as const;
+

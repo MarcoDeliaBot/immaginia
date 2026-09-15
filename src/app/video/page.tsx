@@ -70,7 +70,7 @@ import { messaggioMuro } from "@/features/ai/quota";
 import { Wordmark } from "@/components/brand/wordmark";
 
 // ── REEL AUTOMATICO (voce 4, incarico 339) ──
-import { clipReelDa, overlayReelDa, RAPPORTO_REEL } from "@/features/video/generatore-reel";
+import { animaFotoClip, clipReelDa, overlayReelDa, RAPPORTO_REEL } from "@/features/video/generatore-reel";
 import {
   dipingiFondoReel,
   miniaturaDa,
@@ -1852,6 +1852,25 @@ export default function VideoStudioPage() {
     if (!sel?.keyframes?.length) return;
     const rimasti = sel.keyframes.filter((k) => Math.abs(k.t - istante) >= 1e-3);
     updateClip(sel.id, { keyframes: rimasti.length ? rimasti : undefined });
+  };
+
+  // ── VOCE 22-t1 (LETTERA-408): ANIMA UNA FOTO ──
+  // Il Ken Burns del reel applicato alla clip immagine selezionata: i
+  // keyframe nascono da `animaFotoClip` (le STESSE funzioni del reel — nessun
+  // secondo motore che possa divergere), il ritaglio segue la cornice
+  // d'uscita `res` col lato limitante che comanda (niente stirature), e
+  // l'aggiunta è UN passo di «Annulla» (updateClip senza chiave di fusione:
+  // un gesto discreto). Ripremere ricalcola i keyframe sulla durata attuale.
+  // Zero modelli, zero rete, zero crediti: a muoversi è l'inquadratura.
+  const animaFoto = (movimento: "zoom-in" | "pan") => {
+    if (!sel || sel.kind !== "image") return;
+    const keyframes = animaFotoClip(
+      movimento,
+      clipDur(sel),
+      (sel.sorgW > 0 ? sel.sorgW : 16) / (sel.sorgH > 0 ? sel.sorgH : 9),
+      res.w / res.h,
+    );
+    updateClip(sel.id, { keyframes });
   };
 
   const updateClip = (id: string, patch: Partial<Clip>, coalesceKey?: string) => {
@@ -3870,23 +3889,65 @@ export default function VideoStudioPage() {
                 </div>
 
                 {sel.kind === "image" ? (
-                  <div className="mt-2 flex flex-wrap items-center gap-2">
-                    <span className="text-min text-muted-foreground">{t("video.imgDur")}</span>
-                    <Input
-                      type="number"
-                      min={0.5}
-                      max={60}
-                      step={0.5}
-                      value={sel.imgDur}
-                      data-testid="clip-imgdur"
-                      onChange={(e) =>
-                        updateClip(sel.id, {
-                          imgDur: Math.max(0.5, Math.min(60, parseFloat(e.target.value) || 3)),
-                        })
-                      }
-                      className="w-24 text-[14px]"
-                    />
-                    <span className="text-min text-muted-foreground">s</span>
+                  <div className="mt-2 space-y-2">
+                    <div className="flex flex-wrap items-center gap-2">
+                      <span className="text-min text-muted-foreground">{t("video.imgDur")}</span>
+                      <Input
+                        type="number"
+                        min={0.5}
+                        max={60}
+                        step={0.5}
+                        value={sel.imgDur}
+                        data-testid="clip-imgdur"
+                        onChange={(e) =>
+                          updateClip(sel.id, {
+                            imgDur: Math.max(0.5, Math.min(60, parseFloat(e.target.value) || 3)),
+                          })
+                        }
+                        className="w-24 text-[14px]"
+                      />
+                      <span className="text-min text-muted-foreground">s</span>
+                    </div>
+                    {/* ── VOCE 22-t1: ANIMA UNA FOTO ──
+                        Il Ken Burns del reel (keyframesReel, easing morbido)
+                        applicato alla clip, col ritaglio che segue la cornice
+                        d'uscita (il lato limitante comanda: niente stirature).
+                        Zero modelli, zero rete, zero crediti: a muoversi è
+                        l'inquadratura, i pixel restano quelli della foto. Un
+                        gesto = un passo di «Annulla». Ripremere ricalcola i
+                        keyframe sulla durata attuale. */}
+                    <div
+                      data-testid="anima-foto"
+                      className="flex flex-wrap items-center gap-2"
+                    >
+                      <span className="text-min text-muted-foreground">
+                        {t("video.anima")}
+                      </span>
+                      <button
+                        type="button"
+                        data-testid="anima-zoom"
+                        aria-pressed={sel.keyframes?.length ? sel.keyframes[0].v.w < sel.keyframes[1].v.w : false}
+                        onClick={() => animaFoto("zoom-in")}
+                        className={cn(
+                          "rounded-lg border px-2.5 py-1.5 text-[13px] font-medium transition",
+                          "text-muted-foreground hover:border-primary/50",
+                        )}
+                      >
+                        {t("video.anima.zoom")}
+                      </button>
+                      <button
+                        type="button"
+                        data-testid="anima-pan"
+                        aria-pressed={sel.keyframes?.length ? sel.keyframes[0].v.x === 0 && sel.keyframes[1].v.x > 0 : false}
+                        onClick={() => animaFoto("pan")}
+                        className={cn(
+                          "rounded-lg border px-2.5 py-1.5 text-[13px] font-medium transition",
+                          "text-muted-foreground hover:border-primary/50",
+                        )}
+                      >
+                        {t("video.anima.pan")}
+                      </button>
+                    </div>
                   </div>
                 ) : (
                   <div className="mt-2 space-y-2">

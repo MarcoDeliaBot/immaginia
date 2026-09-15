@@ -149,3 +149,4 @@ export const enDash = {
   "dash.trash.domani": "Deleted tomorrow",
   "dash.trash.oggi": "Deleted today",
 } as const;
+

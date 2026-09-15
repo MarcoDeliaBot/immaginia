@@ -104,3 +104,4 @@ export const enQuest = {
   "quest.stat.streak": "Streak",
   "quest.stat.next": "Next goal",
 } as const;
+

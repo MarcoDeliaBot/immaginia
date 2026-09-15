@@ -11,3 +11,4 @@ export const enMockup = {
   "mockup.tote": "Tote bag",
   "mockup.poster": "Framed poster",
 } as const;
+

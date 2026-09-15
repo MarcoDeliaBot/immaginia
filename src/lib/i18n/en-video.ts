@@ -181,6 +181,9 @@ export const enVideo = {
   "video.shareOnlyMobile": "Direct sharing works on phones and tablets: the system sheet opens with Instagram, TikTok and the rest. On a computer, download the file.",
   "video.clipActions": "Clip actions",
   "video.speed": "Speed",
+  "video.anima": "Animate the photo",
+  "video.anima.zoom": "Zoom in",
+  "video.anima.pan": "Pan",
   "video.textAnimReduced": "Baking the animated text at {fps} fps: there was too much animation for full smoothness, so the file will be slightly less fluid than the preview.",
   "video.textAnimSkipped": "{n} texts were left out: past 40 the export command stops working.",
   "video.transition": "Transition from previous clip",
@@ -224,3 +227,4 @@ export const enVideo = {
   "video.reel.scena": "Scene",
   "video.reel.chiudi": "Close",
 };
+

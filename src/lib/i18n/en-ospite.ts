@@ -13,3 +13,4 @@ export const enOspite = {
   "ospite.pianoRichiesto": "The project owner's plan does not allow shared editing at the moment.",
   "ospite.registrati": "Create a free account to save your own projects.",
 } as const;
+

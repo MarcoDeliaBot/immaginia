@@ -2101,6 +2101,9 @@ export const ca: Record<TranslationKey, string> = {
   "billing.expired.toast": "El teu pla ha caducat: renova'l per desbloquejar l'exportació i les funcions Pro.",
   "ai.deck.brand": "Presentació amb la teva marca: {n} canvis",
   "video.speed": "Velocitat",
+  "video.anima": "Anima la foto",
+  "video.anima.zoom": "Zoom endins",
+  "video.anima.pan": "Paneig",
   "board.stagePubblicato": "Publicat",
   "premi.title": "Premis",
   "np.cat.hero": "Hero i bàners web",
@@ -3317,3 +3320,4 @@ export const ca: Record<TranslationKey, string> = {
   "aiCanvas.tipoForma": "Forma",
   "aiCanvas.tipoImmagine": "Imatge",
 };
+

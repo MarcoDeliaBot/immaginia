@@ -29,3 +29,4 @@ export const enTodo = {
   "todo.head.wip": "Unfinished projects",
   "todo.wip": "You have {n} projects edited but not finished yet.",
 } as const;
+

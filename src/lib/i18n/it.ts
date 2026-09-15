@@ -2101,6 +2101,9 @@ export const it: Record<TranslationKey, string> = {
   "billing.expired.toast": "Il tuo piano è scaduto — rinnova per sbloccare l'export e le funzioni Pro.",
   "ai.deck.brand": "Presentazione col tuo brand: {n} modifiche",
   "video.speed": "Velocità",
+  "video.anima": "Anima la foto",
+  "video.anima.zoom": "Zoom avanti",
+  "video.anima.pan": "Panoramica",
   "board.stagePubblicato": "Pubblicato",
   "premi.title": "Premi",
   "np.cat.hero": "Hero e banner web",
@@ -3317,3 +3320,4 @@ export const it: Record<TranslationKey, string> = {
   "aiCanvas.tipoForma": "Forma",
   "aiCanvas.tipoImmagine": "Immagine",
 };
+

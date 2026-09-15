@@ -29,3 +29,4 @@ export const enBoard = {
   "board.stageApprovato": "Approved",
   "board.stagePubblicato": "Published",
 } as const;
+

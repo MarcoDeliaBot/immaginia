@@ -963,3 +963,4 @@ export const enEditor = {
   "ctx.makeFrame": "Turn into frame",
   "ctx.makeFrame.failed": "This shape isn't closed",
 } as const;
+

@@ -31,3 +31,4 @@ export const enAnimate = {
   "animate.kind.rimbalzo": "Bounce",
   "animate.duration": "Duration",
 } as const;
+

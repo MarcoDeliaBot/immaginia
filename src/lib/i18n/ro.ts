@@ -2101,6 +2101,9 @@ export const ro: Record<TranslationKey, string> = {
   "billing.expired.toast": "Planul tău a expirat — reînnoiește-l pentru a debloca exportul și funcțiile Pro.",
   "ai.deck.brand": "Prezentare cu brandul tău: {n} modificări",
   "video.speed": "Viteză",
+  "video.anima": "Animați fotografia",
+  "video.anima.zoom": "Zoom",
+  "video.anima.pan": "Panoramare",
   "board.stagePubblicato": "Publicat",
   "premi.title": "Premii",
   "np.cat.hero": "Hero și bannere web",
@@ -3317,3 +3320,4 @@ export const ro: Record<TranslationKey, string> = {
   "aiCanvas.tipoForma": "Formă",
   "aiCanvas.tipoImmagine": "Imagine",
 };
+

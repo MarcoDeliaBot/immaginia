@@ -2098,6 +2098,9 @@ export const sq: Record<TranslationKey, string> = {
   "billing.expired.toast": "Pakota jote ka skaduar — rinovojeni për të zhbllokuar eksportin dhe funksionet Pro.",
   "ai.deck.brand": "Prezantim me markën tënde: {n} ndryshime",
   "video.speed": "Shpejtësi",
+  "video.anima": "Animo foton",
+  "video.anima.zoom": "Zmadhim",
+  "video.anima.pan": "Panoramikë",
   "board.stagePubblicato": "I publikuar",
   "premi.title": "Shpërblime",
   "np.cat.hero": "Hero dhe banera uebi",
@@ -3314,3 +3317,4 @@ export const sq: Record<TranslationKey, string> = {
   "aiCanvas.tipoForma": "Formë",
   "aiCanvas.tipoImmagine": "Imazh",
 };
+

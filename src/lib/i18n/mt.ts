@@ -2101,6 +2101,9 @@ export const mt: Record<TranslationKey, string> = {
   "billing.expired.toast": "Il-pjan tiegħek skada — ġedded biex tiftaħ l-esportazzjoni u l-karatteristiċi Pro.",
   "ai.deck.brand": "Preżentazzjoni bil-brand tiegħek: {n} tibdiliet",
   "video.speed": "Veloċità",
+  "video.anima": "Anima l-ritratt",
+  "video.anima.zoom": "Żumm",
+  "video.anima.pan": "Panorama",
   "board.stagePubblicato": "Ippubblikat",
   "premi.title": "Premjijiet",
   "np.cat.hero": "Hero u banners tal-web",
@@ -3317,3 +3320,4 @@ export const mt: Record<TranslationKey, string> = {
   "aiCanvas.tipoForma": "Forma",
   "aiCanvas.tipoImmagine": "Stampa",
 };
+

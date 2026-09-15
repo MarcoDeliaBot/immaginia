@@ -2101,6 +2101,9 @@ export const bg: Record<TranslationKey, string> = {
   "billing.expired.toast": "Планът ти изтече — поднови го, за да отключиш експорта и Pro функциите.",
   "ai.deck.brand": "Презентация с твоята марка: {n} промени",
   "video.speed": "Скорост",
+  "video.anima": "Анимирай снимката",
+  "video.anima.zoom": "Приближаване",
+  "video.anima.pan": "Панорамиране",
   "board.stagePubblicato": "Публикувано",
   "premi.title": "Награди",
   "np.cat.hero": "Hero и уеб банери",
@@ -3317,3 +3320,4 @@ export const bg: Record<TranslationKey, string> = {
   "aiCanvas.tipoForma": "Фигура",
   "aiCanvas.tipoImmagine": "Изображение",
 };
+

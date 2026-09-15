@@ -497,3 +497,4 @@ export const en = {
   "aiCanvas.tipoForma": "Shape",
   "aiCanvas.tipoImmagine": "Image",
 } as const;
+

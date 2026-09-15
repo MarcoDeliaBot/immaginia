@@ -27,3 +27,4 @@ export const enWatermark = {
   "watermark.active.export": "Active watermark: export only.",
   "watermark.error": "Couldn't create the watermark. Try another image or setting.",
 } as const;
+

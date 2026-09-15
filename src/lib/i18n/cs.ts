@@ -2101,6 +2101,9 @@ export const cs: Record<TranslationKey, string> = {
   "billing.expired.toast": "Tvé předplatné vypršelo — obnov ho a odemkni export a funkce Pro.",
   "ai.deck.brand": "Prezentace s tvou značkou: {n} změn",
   "video.speed": "Rychlost",
+  "video.anima": "Animovat fotku",
+  "video.anima.zoom": "Přiblížení",
+  "video.anima.pan": "Panování",
   "board.stagePubblicato": "Zveřejněno",
   "premi.title": "Odměny",
   "np.cat.hero": "Hero a webové bannery",
@@ -3317,3 +3320,4 @@ export const cs: Record<TranslationKey, string> = {
   "aiCanvas.tipoForma": "Tvar",
   "aiCanvas.tipoImmagine": "Obrázek",
 };
+

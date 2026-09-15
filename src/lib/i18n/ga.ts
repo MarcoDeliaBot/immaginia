@@ -2101,6 +2101,9 @@ export const ga: Record<TranslationKey, string> = {
   "billing.expired.toast": "Tá do phlean caite — athnuaigh é chun easpórtáil agus gnéithe Pro a dhíghlasáil.",
   "ai.deck.brand": "Cur i láthair le do bhranda: {n} athrú",
   "video.speed": "Luas",
+  "video.anima": "Beochan an ghrianghraif",
+  "video.anima.zoom": "Zúmáil isteach",
+  "video.anima.pan": "Paineáil",
   "board.stagePubblicato": "Foilsithe",
   "premi.title": "Duaiseanna",
   "np.cat.hero": "Hero agus meirgí gréasáin",
@@ -3317,3 +3320,4 @@ export const ga: Record<TranslationKey, string> = {
   "aiCanvas.tipoForma": "Cruth",
   "aiCanvas.tipoImmagine": "Íomhá",
 };
+

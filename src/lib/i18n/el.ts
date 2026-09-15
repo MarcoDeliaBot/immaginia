@@ -2101,6 +2101,9 @@ export const el: Record<TranslationKey, string> = {
   "billing.expired.toast": "Το πλάνο σου έληξε — ανανέωσέ το για να ξεκλειδώσεις την εξαγωγή και τις λειτουργίες Pro.",
   "ai.deck.brand": "Παρουσίαση με το brand σου: {n} αλλαγές",
   "video.speed": "Ταχύτητα",
+  "video.anima": "Ζωντάνεψε τη φωτογραφία",
+  "video.anima.zoom": "Μεγέθυνση",
+  "video.anima.pan": "Πανοραμική κίνηση",
   "board.stagePubblicato": "Δημοσιευμένο",
   "premi.title": "Βραβεία",
   "np.cat.hero": "Hero και διαδικτυακά banner",
@@ -3317,3 +3320,4 @@ export const el: Record<TranslationKey, string> = {
   "aiCanvas.tipoForma": "Σχήμα",
   "aiCanvas.tipoImmagine": "Εικόνα",
 };
+

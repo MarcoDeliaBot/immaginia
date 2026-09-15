@@ -2384,6 +2384,9 @@ export const ar: Record<TranslationKey, string> = {
   "video.shareOnlyMobile": "المشاركة المباشرة تعمل على الهواتف والأجهزة اللوحية: تُفتح لوحة النظام مع Instagram وTikTok وغيرهما. أما على الحاسوب فنزّل الملف.",
   "video.clipActions": "إجراءات المقطع",
   "video.speed": "السرعة",
+  "video.anima": "حرّك الصورة",
+  "video.anima.zoom": "تقريب",
+  "video.anima.pan": "تحريك أفقي",
   "video.textAnimReduced": "أطبع النصوص المتحركة بمعدل {fps} إطارًا في الثانية: كانت الحركة أكثر من أن تسمح بالسلاسة الكاملة، لذا سيكون الملف أقل انسيابية قليلًا من المعاينة.",
   "video.textAnimSkipped": "{n} نصوص بقيت خارج التصدير: بعد 40 يتوقف أمر التصدير عن العمل.",
   "video.transition": "الانتقال من المقطع السابق",
@@ -3324,3 +3327,4 @@ export const ar: Record<TranslationKey, string> = {
   "aiCanvas.tipoForma": "شكل",
   "aiCanvas.tipoImmagine": "صورة",
 };
+

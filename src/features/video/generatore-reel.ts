@@ -57,17 +57,31 @@ export interface OverlayReel {
  * fotogramma 9:16 deve avere ESATTAMENTE quel rapporto, o l'immagine esce
  * stirata. Per questo il lato limitante comanda: su una foto orizzontale è la
  * larghezza a stringersi, su una verticale l'altezza.
+ *
+ * VOCE 22-t1: la legge ora è generalizzata in `ritaglioPer` (qualunque
+ * cornice); questa resta la sua forma 9:16, perché il reel non deve cambiare
+ * di un pixel.
  */
-export const ritaglioReel = (rapportoSorgente: number): Inquadratura => {
+export const ritaglioReel = (rapportoSorgente: number): Inquadratura =>
+  ritaglioPer(rapportoSorgente, 9 / 16);
+
+/**
+ * VOCE 22-t1 — la stessa legge, per QUALUNQUE cornice: il ritaglio pieno e
+ * centrato di rapporto `rapportoCornice` che sta dentro una sorgente di
+ * rapporto `rapportoSorgente`. Il lato limitante comanda (sorgente più larga
+ * della cornice → si stringe la larghezza; più stretta → l'altezza), quindi
+ * il render a quel fotogramma non stira mai. Niente secondo Ken Burns: è il
+ * calcolo del reel con la cornice come parametro.
+ */
+export const ritaglioPer = (
+  rapportoSorgente: number,
+  rapportoCornice: number,
+): Inquadratura => {
   const r = rapportoSorgente > 0 ? rapportoSorgente : 1;
-  const w = Math.min(1, 9 / (16 * r));
-  const h = Math.min(1, w * r * (16 / 9));
-  return {
-    x: (1 - w) / 2,
-    y: (1 - h) / 2,
-    w,
-    h,
-  };
+  const c = rapportoCornice > 0 ? rapportoCornice : 9 / 16;
+  return r > c
+    ? { x: (1 - c / r) / 2, y: 0, w: c / r, h: 1 }
+    : { x: 0, y: (1 - r / c) / 2, w: 1, h: r / c };
 };
 
 /** I due keyframe del movimento, sul tempo LOCALE della clip. */
@@ -75,8 +89,11 @@ export const keyframesReel = (
   movimento: "zoom-out" | "zoom-in" | "pan",
   durata: number,
   rapportoSorgente: number,
+  // VOCE 22-t1: la cornice del progetto (9:16 per il reel, com'era — la
+  // mancanza del parametro non cambia nulla di ciò che esisteva).
+  rapportoCornice = 9 / 16,
 ): KeyframeInquadratura[] => {
-  const piena = ritaglioReel(rapportoSorgente);
+  const piena = ritaglioPer(rapportoSorgente, rapportoCornice);
   const stretta: Inquadratura = {
     x: piena.x + (piena.w * (1 - ZOOM_FINALE)) / 2,
     y: piena.y + (piena.h * (1 - ZOOM_FINALE)) / 2,
@@ -104,6 +121,22 @@ export const keyframesReel = (
       ];
   }
 };
+
+/**
+ * VOCE 22, tranche 1 (LETTERA-408) — IL PERCORSO FOTO→CLIP: da UNA foto e
+ * dalla cornice d'uscita del progetto, i keyframe del reel per la sua clip
+ * immagine. È l'unico pezzo che l'azione «Anima» nello Studio Video chiama:
+ * il movimento è QUELLO del reel (nessun secondo Ken Burns), il ritaglio
+ * segue la cornice (il lato limitante comanda, niente stirature), l'easing
+ * è il morbido di casa. Puro e senza rete: il costo è zero per costruzione.
+ */
+export const animaFotoClip = (
+  movimento: "zoom-in" | "pan",
+  durata: number,
+  rapportoSorgente: number,
+  rapportoCornice: number,
+): KeyframeInquadratura[] =>
+  keyframesReel(movimento, Math.max(0.2, durata), rapportoSorgente, rapportoCornice);
 
 /** Le clip del montaggio, nell'ordine dello storyboard. `rapportiSorgente`
  *  sono i rapporti larghezza/altezza delle sorgenti (i fondi generati dalla

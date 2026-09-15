@@ -2101,6 +2101,9 @@ export const eu: Record<TranslationKey, string> = {
   "billing.expired.toast": "Zure plana iraungi da — berritu esportazioa eta Pro funtzioak desblokeatzeko.",
   "ai.deck.brand": "Aurkezpena zure markarekin: {n} aldaketa",
   "video.speed": "Abiadura",
+  "video.anima": "Argazkia animatu",
+  "video.anima.zoom": "Zooma barrura",
+  "video.anima.pan": "Panoramika",
   "board.stagePubblicato": "Argitaratua",
   "premi.title": "Sariak",
   "np.cat.hero": "Hero eta web bannerrak",
@@ -3317,3 +3320,4 @@ export const eu: Record<TranslationKey, string> = {
   "aiCanvas.tipoForma": "Forma",
   "aiCanvas.tipoImmagine": "Irudia",
 };
+

@@ -2098,6 +2098,9 @@ export const fr: Record<TranslationKey, string> = {
   "billing.expired.toast": "Ton forfait a expiré — renouvelle-le pour débloquer l'export et les fonctions Pro.",
   "ai.deck.brand": "Présentation à ta marque : {n} modifications",
   "video.speed": "Vitesse",
+  "video.anima": "Animer la photo",
+  "video.anima.zoom": "Zoom avant",
+  "video.anima.pan": "Panning",
   "board.stagePubblicato": "Publié",
   "premi.title": "Récompenses",
   "np.cat.hero": "Hero et bannières web",
@@ -3314,3 +3317,4 @@ export const fr: Record<TranslationKey, string> = {
   "aiCanvas.tipoForma": "Forme",
   "aiCanvas.tipoImmagine": "Image",
 };
+

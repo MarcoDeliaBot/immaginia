@@ -2101,6 +2101,9 @@ export const nl: Record<TranslationKey, string> = {
   "billing.expired.toast": "Je abonnement is verlopen — vernieuw het om export en Pro-functies te ontgrendelen.",
   "ai.deck.brand": "Presentatie met jouw merk: {n} wijzigingen",
   "video.speed": "Snelheid",
+  "video.anima": "Foto animeren",
+  "video.anima.zoom": "Inzoomen",
+  "video.anima.pan": "Panorama",
   "board.stagePubblicato": "Gepubliceerd",
   "premi.title": "Beloningen",
   "np.cat.hero": "Hero en webbanners",
@@ -3317,3 +3320,4 @@ export const nl: Record<TranslationKey, string> = {
   "aiCanvas.tipoForma": "Vorm",
   "aiCanvas.tipoImmagine": "Afbeelding",
 };
+

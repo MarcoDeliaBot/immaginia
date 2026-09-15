@@ -30,3 +30,4 @@ export const enBulk = {
   "bulk.asZip.hint.pdf": "One PDF per row inside a zip file. The project stays as it is.",
   "bulk.doneZip.pdf": "Done: {n} PDFs in the zip file.",
 } as const;
+

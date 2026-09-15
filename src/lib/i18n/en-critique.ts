@@ -26,3 +26,4 @@ export const enCritique = {
   "critique.unreliable": "Too few answers for the average to mean much.",
   "critique.login": "Sign in to write a critique.",
 } as const;
+
