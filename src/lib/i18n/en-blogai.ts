@@ -24,3 +24,4 @@ export const enBlogAi = {
   "blogAi.immagineMancata": "One image failed: the draft was saved without it. You can add one by hand.",
   "blogAi.annulla": "Cancel",
 } as const;
+

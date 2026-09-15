@@ -9,3 +9,4 @@ export const enMemories = {
 } as const;
 
 export type enMemories = typeof enMemories;
+

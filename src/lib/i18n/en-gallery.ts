@@ -25,3 +25,4 @@ export const enGallery = {
   "gallery.cat.all": "All",
   "gallery.search.placeholder": "Search designs or creators…",
 } as const;
+

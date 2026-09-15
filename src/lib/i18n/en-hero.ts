@@ -54,3 +54,4 @@ export const enHero = {
   "hero.sfondoGenera": "Generate the background",
   "hero.sfondoNiente": "This canvas has no background to replace",
 } as const;
+

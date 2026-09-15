@@ -2103,6 +2103,9 @@ export const be: Record<TranslationKey, string> = {
   "billing.expired.toast": "Твой план скончыўся — падоўжы яго, каб адкрыць экспарт і Pro-функцыі.",
   "ai.deck.brand": "Прэзентацыя з тваім брэндам: {n} змен",
   "video.speed": "Хуткасць",
+  "video.anima": "Ажывіць фота",
+  "video.anima.zoom": "Набліжэнне",
+  "video.anima.pan": "Панарама",
   "board.stagePubblicato": "Апублікавана",
   "premi.title": "Узнагароды",
   "np.cat.hero": "Hero і вэб-банеры",
@@ -3319,3 +3322,4 @@ export const be: Record<TranslationKey, string> = {
   "aiCanvas.tipoForma": "Фігура",
   "aiCanvas.tipoImmagine": "Выява",
 };
+

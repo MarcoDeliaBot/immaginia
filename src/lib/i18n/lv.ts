@@ -2103,6 +2103,9 @@ export const lv: Record<TranslationKey, string> = {
   "billing.expired.toast": "Tavs plāns ir beidzies — atjauno to, lai atbloķētu eksportu un Pro funkcijas.",
   "ai.deck.brand": "Prezentācija ar tavu zīmolu: {n} izmaiņu",
   "video.speed": "Ātrums",
+  "video.anima": "Animēt fotoattēlu",
+  "video.anima.zoom": "Pietuvināt",
+  "video.anima.pan": "Panorāmēšana",
   "board.stagePubblicato": "Publicēts",
   "premi.title": "Balvas",
   "np.cat.hero": "Hero un tīmekļa baneri",
@@ -3319,3 +3322,4 @@ export const lv: Record<TranslationKey, string> = {
   "aiCanvas.tipoForma": "Forma",
   "aiCanvas.tipoImmagine": "Attēls",
 };
+

@@ -2386,6 +2386,9 @@ export const zh: Record<TranslationKey, string> = {
   "video.shareOnlyMobile": "直接分享在手机和平板上可用：系统分享面板会打开，里面有 Instagram、TikTok 等等。在电脑上请下载文件。",
   "video.clipActions": "片段操作",
   "video.speed": "速度",
+  "video.anima": "让照片动起来",
+  "video.anima.zoom": "推近",
+  "video.anima.pan": "平移",
   "video.textAnimReduced": "动画文字以每秒 {fps} 帧烘焙：动画太多，无法做到完全流畅，因此文件会比预览稍不顺滑。",
   "video.textAnimSkipped": "有 {n} 段文字被略过：超过 40 段，导出命令就不工作了。",
   "video.transition": "与上一个片段之间的转场",
@@ -3326,3 +3329,4 @@ export const zh: Record<TranslationKey, string> = {
   "aiCanvas.tipoForma": "形状",
   "aiCanvas.tipoImmagine": "图片",
 };
+

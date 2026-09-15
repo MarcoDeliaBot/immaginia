@@ -34,3 +34,4 @@ export const enMcp = {
   "mcp.limit": "You can keep up to 5 active keys. Revoke one first.",
   "mcp.confirmRevoke": "Revoke this MCP key? Connected agents will stop working immediately.",
 } as const;
+

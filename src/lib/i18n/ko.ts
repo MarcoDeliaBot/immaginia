@@ -2386,6 +2386,9 @@ export const ko: Record<TranslationKey, string> = {
   "video.shareOnlyMobile": "직접 공유는 휴대폰과 태블릿에서 됩니다. Instagram, TikTok 등이 들어 있는 시스템 공유 창이 열립니다. 컴퓨터에서는 파일을 다운로드하세요.",
   "video.clipActions": "클립 작업",
   "video.speed": "속도",
+  "video.anima": "사진에 생동감",
+  "video.anima.zoom": "줌 인",
+  "video.anima.pan": "팬",
   "video.textAnimReduced": "움직이는 텍스트를 {fps} fps로 굽습니다. 완전히 부드럽게 만들기에는 애니메이션이 너무 많아, 파일이 미리보기보다 조금 덜 부드럽습니다.",
   "video.textAnimSkipped": "텍스트 {n}개가 빠졌습니다. 40개를 넘으면 내보내기 명령이 작동하지 않습니다.",
   "video.transition": "이전 클립에서의 전환",
@@ -3326,3 +3329,4 @@ export const ko: Record<TranslationKey, string> = {
   "aiCanvas.tipoForma": "도형",
   "aiCanvas.tipoImmagine": "이미지",
 };
+

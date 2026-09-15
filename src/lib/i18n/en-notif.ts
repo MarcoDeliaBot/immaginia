@@ -21,3 +21,4 @@ export const enNotif = {
   "notif.contatto_accettato": "{name} accepted your contact request",
   "notif.project_note": "{name} added a note on {title}: '{testo}'",
 } as const;
+

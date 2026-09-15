@@ -138,3 +138,4 @@ export const enBarcode = {
   "bc.artGap": "Distance from the code",
   "bc.artGapZero": "touching",
 } as const;
+

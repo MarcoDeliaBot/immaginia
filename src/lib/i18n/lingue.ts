@@ -39,3 +39,4 @@ export type Lang = (typeof CODICI_LINGUA)[number];
  */
 export const eLingua = (v: unknown): v is Lang =>
   typeof v === "string" && (CODICI_LINGUA as readonly string[]).includes(v);
+

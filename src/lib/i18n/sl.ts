@@ -2103,6 +2103,9 @@ export const sl: Record<TranslationKey, string> = {
   "billing.expired.toast": "Tvoj paket je potekel — obnovi ga, da odkleneš izvoz in funkcije Pro.",
   "ai.deck.brand": "Predstavitev s tvojo znamko: {n} sprememb",
   "video.speed": "Hitrost",
+  "video.anima": "Animiraj fotografijo",
+  "video.anima.zoom": "Približanje",
+  "video.anima.pan": "Zasuk kamere",
   "board.stagePubblicato": "Objavljeno",
   "premi.title": "Nagrade",
   "np.cat.hero": "Hero in spletne pasice",
@@ -3319,3 +3322,4 @@ export const sl: Record<TranslationKey, string> = {
   "aiCanvas.tipoForma": "Oblika",
   "aiCanvas.tipoImmagine": "Slika",
 };
+

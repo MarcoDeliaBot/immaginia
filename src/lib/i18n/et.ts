@@ -2103,6 +2103,9 @@ export const et: Record<TranslationKey, string> = {
   "billing.expired.toast": "Sinu plaan on aegunud — uuenda see, et avada eksport ja Pro-funktsioonid.",
   "ai.deck.brand": "Esitlus sinu brändiga: {n} muudatust",
   "video.speed": "Kiirus",
+  "video.anima": "Animise foto",
+  "video.anima.zoom": "Suumi sisse",
+  "video.anima.pan": "Paneerimine",
   "board.stagePubblicato": "Avaldatud",
   "premi.title": "Auhinnad",
   "np.cat.hero": "Hero ja veebibännerid",
@@ -3319,3 +3322,4 @@ export const et: Record<TranslationKey, string> = {
   "aiCanvas.tipoForma": "Kujund",
   "aiCanvas.tipoImmagine": "Pilt",
 };
+

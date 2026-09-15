@@ -2103,6 +2103,9 @@ export const hu: Record<TranslationKey, string> = {
   "billing.expired.toast": "A csomagod lejárt — újítsd meg az exportálás és a Pro funkciók feloldásához.",
   "ai.deck.brand": "Bemutató a márkáddal: {n} módosítás",
   "video.speed": "Sebesség",
+  "video.anima": "Fotó animálása",
+  "video.anima.zoom": "Nagyítás",
+  "video.anima.pan": "Hasítás",
   "board.stagePubblicato": "Közzétéve",
   "premi.title": "Jutalmak",
   "np.cat.hero": "Hero és webes bannerek",
@@ -3319,3 +3322,4 @@ export const hu: Record<TranslationKey, string> = {
   "aiCanvas.tipoForma": "Alakzat",
   "aiCanvas.tipoImmagine": "Kép",
 };
+

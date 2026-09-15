@@ -2103,6 +2103,9 @@ export const no: Record<TranslationKey, string> = {
   "billing.expired.toast": "Abonnementet ditt har utløpt — forny det for å låse opp eksport og Pro-funksjoner.",
   "ai.deck.brand": "Presentasjon med merkevaren din: {n} endringer",
   "video.speed": "Hastighet",
+  "video.anima": "Animer fotoet",
+  "video.anima.zoom": "Zoom inn",
+  "video.anima.pan": "Panorering",
   "board.stagePubblicato": "Publisert",
   "premi.title": "Belønninger",
   "np.cat.hero": "Hero og nettbannere",
@@ -3319,3 +3322,4 @@ export const no: Record<TranslationKey, string> = {
   "aiCanvas.tipoForma": "Form",
   "aiCanvas.tipoImmagine": "Bilde",
 };
+

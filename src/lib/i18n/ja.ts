@@ -2386,6 +2386,9 @@ export const ja: Record<TranslationKey, string> = {
   "video.shareOnlyMobile": "直接の共有はスマートフォンとタブレットで使えます。Instagram や TikTok などが並ぶシステムの共有シートが開きます。パソコンではファイルをダウンロードしてください。",
   "video.clipActions": "クリップの操作",
   "video.speed": "速度",
+  "video.anima": "写真を動かす",
+  "video.anima.zoom": "ズームイン",
+  "video.anima.pan": "パン",
   "video.textAnimReduced": "アニメーション付きのテキストを {fps} fps で焼き込みます。完全な滑らかさには動きが多すぎたため、ファイルはプレビューより少しだけ滑らかさが落ちます。",
   "video.textAnimSkipped": "{n} 件のテキストが除外されました。40 を超えると書き出しコマンドが動かなくなります。",
   "video.transition": "前のクリップからのトランジション",
@@ -3326,3 +3329,4 @@ export const ja: Record<TranslationKey, string> = {
   "aiCanvas.tipoForma": "図形",
   "aiCanvas.tipoImmagine": "画像",
 };
+

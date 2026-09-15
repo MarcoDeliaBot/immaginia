@@ -48,3 +48,4 @@ export const enCockpit = {
   "cockpit.create.formats": "Or pick a format",
   "cockpit.search.placeholder": "Search your projects, templates and formats…",
 } as const;
+

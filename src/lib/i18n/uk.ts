@@ -2103,6 +2103,9 @@ export const uk: Record<TranslationKey, string> = {
   "billing.expired.toast": "Твій план закінчився — понови його, щоб відкрити експорт і функції Pro.",
   "ai.deck.brand": "Презентація з твоїм брендом: {n} змін",
   "video.speed": "Швидкість",
+  "video.anima": "Оживити фото",
+  "video.anima.zoom": "Наближення",
+  "video.anima.pan": "Панорама",
   "board.stagePubblicato": "Опубліковано",
   "premi.title": "Нагороди",
   "np.cat.hero": "Hero та веббанери",
@@ -3319,3 +3322,4 @@ export const uk: Record<TranslationKey, string> = {
   "aiCanvas.tipoForma": "Фігура",
   "aiCanvas.tipoImmagine": "Зображення",
 };
+

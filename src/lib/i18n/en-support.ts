@@ -75,3 +75,4 @@ export const enSupport = {
   "support.closedTitle": "This request is closed",
   "support.closedDescription": "If you need more help, open a new request.",
 } as const;
+

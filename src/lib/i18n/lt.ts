@@ -2103,6 +2103,9 @@ export const lt: Record<TranslationKey, string> = {
   "billing.expired.toast": "Tavo planas baigėsi — atnaujink jį, kad atrakintum eksportą ir Pro funkcijas.",
   "ai.deck.brand": "Pristatymas su tavo prekės ženklu: {n} pakeitimų",
   "video.speed": "Greitis",
+  "video.anima": "Animuoti nuotrauką",
+  "video.anima.zoom": "Priartinimas",
+  "video.anima.pan": "Panoravimas",
   "board.stagePubblicato": "Paskelbta",
   "premi.title": "Apdovanojimai",
   "np.cat.hero": "Hero ir interneto reklamjuostės",
@@ -3319,3 +3322,4 @@ export const lt: Record<TranslationKey, string> = {
   "aiCanvas.tipoForma": "Forma",
   "aiCanvas.tipoImmagine": "Vaizdas",
 };
+

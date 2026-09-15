@@ -21,3 +21,4 @@ export const enAdmin = {
 } as const;
 
 export type enAdmin = typeof enAdmin;
+

@@ -43,3 +43,4 @@ export const enDiagram = {
   "diagram.rejDupId": "Two boxes came back with the same internal name, so the arrows would have landed on the wrong one. Nothing was drawn.",
   "diagram.rejNoText": "A box came back with no label. An empty box reads as a mistake, so nothing was drawn.",
 } as const;
+

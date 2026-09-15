@@ -46,3 +46,4 @@ export const enCampaign = {
   "campaign.backup": "Download the previous project",
   "campaign.backupHint": "Keep this copy if you want to restore this exact version after closing the editor.",
 } as const;
+

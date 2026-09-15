@@ -48,3 +48,4 @@ export const enDashboard = {
 } as const;
 
 export type enDashboard = typeof enDashboard;
+

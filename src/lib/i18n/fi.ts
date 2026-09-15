@@ -2103,6 +2103,9 @@ export const fi: Record<TranslationKey, string> = {
   "billing.expired.toast": "Suunnitelmasi on päättynyt — uudista se avataksesi viennin ja Pro-ominaisuudet.",
   "ai.deck.brand": "Esitys brändilläsi: {n} muutosta",
   "video.speed": "Nopeus",
+  "video.anima": "Animoi kuva",
+  "video.anima.zoom": "Lähikuvaan",
+  "video.anima.pan": "Kierto",
   "board.stagePubblicato": "Julkaistu",
   "premi.title": "Palkinnot",
   "np.cat.hero": "Hero ja verkkobannerit",
@@ -3319,3 +3322,4 @@ export const fi: Record<TranslationKey, string> = {
   "aiCanvas.tipoForma": "Muoto",
   "aiCanvas.tipoImmagine": "Kuva",
 };
+

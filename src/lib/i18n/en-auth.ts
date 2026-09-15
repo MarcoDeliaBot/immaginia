@@ -104,3 +104,4 @@ export const enAuth = {
   "footer.terms": "Terms",
   "footer.privacy": "Privacy",
 } as const;
+

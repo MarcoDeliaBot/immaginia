@@ -165,7 +165,7 @@
     "test:e2e:da-riparare": "node e2e/run.mjs e2e/test-font-upload-267.mjs e2e/test-note-notifiche-170.mjs e2e/test-serie-266-pannello.mjs e2e/smoke-musica-libera-238.mjs e2e/test-espandi-254.mjs e2e/test-premio-livello-230.mjs e2e/test-musica-lettore-237.mjs e2e/test-community-due-account-226.ts",
     "test:anteprime-design": "node --import tsx --experimental-test-module-mocks --test tests/anteprime-design.mock-test.ts",
     "test:ritiro-anteprime": "node e2e/test-ritiro-anteprime.mjs",
-    "test:e2e:composizioni-277": "node e2e/run.mjs e2e/smoke-composizioni-277-browser.mjs e2e/test-errore-editor-75.mjs e2e/test-media-tabs-73.mjs",
+    "test:e2e:composizioni-277": "node e2e/run.mjs e2e/smoke-composizioni-277-browser.mjs e2e/test-errore-editor-75.mjs e2e/test-media-tabs-73.mjs e2e/smoke-anima-foto-408.mjs",
     "db:nasci": "tsx scripts/nasci-db.mjs",
     "build:tetto": "node scripts/build.mjs",
     "test:nascita-125": "npx tsx --test e2e/test-nascita-pg.ts",

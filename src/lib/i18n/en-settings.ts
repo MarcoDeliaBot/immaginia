@@ -44,3 +44,4 @@ export const enSettings = {
   "settings.spellcheck.desc": "Underlines misspelled words in red. Turn it off to hide the red squiggles.",
   "settings.sheet": "Sheet size",
 } as const;
+
