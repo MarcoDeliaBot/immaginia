@@ -56,6 +56,24 @@ altri 34 mercati ricadono sul ripiego senza cambiare un pixel (7/7 + 7/7).
 non era fusa: la premessa è INVECCHIATA — la 387 è su main da ieri. La catena
 riparte dalla 388 (sbloccata), poi la 400 si esegue intera.
 
+## 15 settembre 2026 — Sovrapposizione sulla home curata (misurata) e la pillola della dashboard diventa IDENTICA alla home
+
+Marco porta lo screenshot: sulla home (it_it) la pillola scivola sotto «Vai
+alla dashboard». Misurato sul vivo: la pillola montata è **186px** ma il posto
+riservato era **168px** (dimensionato per la variante a icone del telefono) —
+sforamento 18px che a 778px finiva esattamente sul CTA (pill 647 > CTA 639).
+**Cura: il posto segue la pillola vera** (186px desktop, 104px sotto 640px
+come già era). E la **dashboard prende la struttura IDENTICA** incollata da
+Marco in ricevuta (span.pillola-tema-posto > div.pillola-tema radiogroup con
+Automatico · ☀ · ☾): le classi sono le stesse della landing, con i valori
+giorno/notte incorporati in un foglio importato SOLO dal layout dashboard
+(`pillola-tema-dashboard.css`) — la landing non vede queste regole. Prove:
+selettore+pillola 30/0, suite 6610/0; la sovrapposizione riverificata sul
+vivo dopo il deploy (posto = pill = 186 a 1440 e 778; niente più contatto col
+CTA). La dashboard autenticata non è fotografabile da questo banco (serve la
+sessione): struttura e foglio verificati da codice e prove, il controllo
+finale è un colpo d'occhio di Marco.
+
 ## 15 settembre 2026 — La pillola del tema arriva anche nella Dashboard (richiesta di Marco)
 
 Marco ha letto il rapporto della pillola sulla home e ha detto: «porta la

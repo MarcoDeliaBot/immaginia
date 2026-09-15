@@ -8,6 +8,9 @@ import { TrialDraftGate } from "@/features/editor/components/trial-draft-gate";
 // anteprime-pagina dei progetti (project-page-preview → StaticCanvas), quindi
 // qui servono tutte le famiglie. Fuori da editor/dashboard non si caricano.
 import "../fonts-design.css";
+/* La pillola del tema (voce 132-C): le stesse classi della landing,
+    con i valori giorno/notte incorporati — solo per la dashboard. */
+import "../pillola-tema-dashboard.css";
 
 interface DashboardLayoutProps {
   children: React.ReactNode;

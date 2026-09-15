@@ -1,0 +1,82 @@
+/* ─────────────────────────────────────────────────────────────────────────────
+   LA PILLOLA DEL TEMA NELLA DASHBOARD (voce 132-C, richiesta di Marco 15/9:
+   «il pulsante giorno/notte nella dashboard deve essere così» — con l'HTML
+   della pillola della home incollato in ricevuta).
+   Le classi sono LE STESSE della landing (.pillola-tema / .sel-tema-voce) ma
+   i valori sono incorporati qui con i token del giorno e di html.dark: nel
+   foglio della landing vivono token che nel resto dell'app non esistono.
+   Questo foglio è importato SOLO dal layout della dashboard: la landing non
+   vede queste regole e la sua pillola resta intoccata.
+   ───────────────────────────────────────────────────────────────────────────── */
+.pillola-tema-posto {
+  display: inline-block;
+  width: 186px;
+  height: 44px;
+}
+.pillola-tema {
+  /* i token della pillola: giorno (default) e notte (html.dark) — gli stessi
+     valori del foglio landing, incorporati perché il resto dell'app non li
+     dichiara. */
+  --pill-surface: #F5F2FB;
+  --pill-border: #ECE7F3;
+  --pill-muted: #6E6A85;
+  --pill-fg: #1A1533;
+  --pill-shadow: 0 1px 2px rgba(26, 21, 51, 0.05), 0 2px 8px rgba(26, 21, 51, 0.04);
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 4px;
+  border-radius: 999px;
+  background: var(--pill-surface);
+  border: 1px solid var(--pill-border);
+}
+html.dark .pillola-tema {
+  --pill-surface: #25203C;
+  --pill-border: #362E4D;
+  --pill-muted: #BDB8CC;
+  --pill-fg: #F4F3F7;
+  --pill-shadow: 0 1px 2px rgba(0, 0, 0, 0.55), 0 2px 8px rgba(0, 0, 0, 0.4);
+}
+.pillola-tema .sel-tema-voce {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 36px;
+  min-width: 38px;
+  padding: 0 12px;
+  border: none;
+  border-radius: 999px;
+  background: transparent;
+  font-family: 'Space Grotesk', 'Segoe UI', system-ui, sans-serif;
+  font-weight: 600;
+  font-size: 13px;
+  letter-spacing: -0.01em;
+  color: var(--pill-muted);
+  cursor: pointer;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+.pillola-tema .sel-tema-voce:hover { color: var(--pill-fg); }
+.pillola-tema .sel-tema-voce:focus-visible {
+  outline: 2px solid #7C3AED;
+  outline-offset: 2px;
+}
+/* il segmento acceso: pieno di magia, bianco sopra (5,70) — le stesse
+   selezioni del foglio landing, via data-scelta-tema sul root. */
+:root[data-scelta-tema="giorno"] .pillola-tema .sel-tema-voce[data-scelta="giorno"],
+:root[data-scelta-tema="notte"] .pillola-tema .sel-tema-voce[data-scelta="notte"],
+:root[data-scelta-tema="sistema"] .pillola-tema .sel-tema-voce[data-scelta="sistema"] {
+  background: #7C3AED;
+  color: #fff;
+  box-shadow: var(--pill-shadow);
+}
+@media (prefers-reduced-motion: reduce) {
+  .pillola-tema .sel-tema-voce { transition: none; }
+}
+/* su telefono la pillola si accorcia come quella della landing (a 390 il
+   posto è contato): solo icone, respiro minore. */
+@media (max-width: 640px) {
+  .pillola-tema-posto { width: 104px; height: 36px; }
+  .pillola-tema { padding: 2px; gap: 1px; }
+  .pillola-tema .sel-tema-voce { min-height: 30px; min-width: 30px; padding: 0 8px; font-size: 12px; }
+}

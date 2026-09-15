@@ -672,7 +672,8 @@ html.dark .page-block__img { outline: 1px solid var(--border); outline-offset: -
    disegno: il comando nasce acceso sulla voce giusta, zero lampo. */
 .pillola-tema-posto {
   display: inline-block;
-  width: 168px;
+  width: 186px; /* la pillola montata misura 186 (10/9: a 168 il bordo
+                    scivolava sotto «Vai alla dashboard» — misurato) */
   height: 44px;
 }
 .pillola-tema {
