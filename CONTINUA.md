@@ -33,6 +33,29 @@
 > estratta per verificare che non compaia una chiave grezza al posto del testo.
 
 
+## 15 settembre 2026 — Cinque fusioni di localizzazione e vaglio; la 400 riparte perché la sua premessa è invecchiata
+
+Fuse **183-arresto, 73-arresto, vaglio-273, lingue mt/is, home-mercato-t2**
+(ricevute del 15/9). I due **ARRESTI con documento**: /prezzi non è una
+pagina di contenuti con qualche prezzo — è una pagina di CONDIZIONI
+COMMERCIALI (20 righe: rinnovi, disdetta, IVA, proration, referral,
+contrassegni) e tradurle in 34 lingue senza l'approvazione di Marco sarebbe
+mentire in 36 lingue — l'elenco è in docs/ARRESTO-183-PREZZI.md, la
+ripartenza è mezza giornata e attende SOLO la sua approvazione delle righe. E
+le pagine modello sono una MIGRAZIONE, non un lavoro: 1.188 URL oggi, sitemap
+che con 36 hreflang supera i limiti del formato (serve una sitemap-index a
+fette che non esiste), build ×36, reindirizzamenti 301 da provare —
+docs/ARRESTO-73-MODELLI.md. Il **vaglio delle 10 idee app** (voce 273): 4
+valide da programmare, 4 già coperte, 2 non ora — ognuna col motivo. **Maltese
+e islandese**: la roadmap pubblica arriva a 36 lingue su 36, come BOZZE
+DICHIARATE in BOZZE_NON_VERIFICATE (nessun umano le ha lette — la marcatura
+resta). La **home per mercato t2**: l'editor showcase non dice più «SALDI
+FINO AL -40%» in italiano a tutti — en_us vede la campagna inglese vera, gli
+altri 34 mercati ricadono sul ripiego senza cambiare un pixel (7/7 + 7/7).
+⚠️ La lettera **400** (ingresso condiviso AI) si era arrestata perché la 387
+non era fusa: la premessa è INVECCHIATA — la 387 è su main da ieri. La catena
+riparte dalla 388 (sbloccata), poi la 400 si esegue intera.
+
 ## 15 settembre 2026 — Quattro fusioni grosse: il generatore di layout, i permessi dei plugin, il photobook, l'outpaint torna su Replicate
 
 Fuse **template-studio-gen, plugin-permessi, photobook-stadio1, outpaint-replicate**
