@@ -165,6 +165,19 @@ export interface VideoClip {
   keyframes?: KeyframeInquadratura[];
 }
 
+/**
+ * Una corsia video della timeline (voce 91, tranche 1). Le corsie NON si
+ * sovrappongono nel filmato: il montaggio è la concatenazione delle corsie
+ * nell'ordine dei loro numeri — quindi `project.clips` resta il PIATTO che
+ * anteprima, esportazione e durata leggono da sempre, e nessun progetto
+ * esistente cambia di un fotogramma.
+ */
+export interface VideoTrack {
+  id: string;
+  name: string;
+  clips: VideoClip[];
+}
+
 /** Il documento del progetto: tutto ciò che serve per ricostruirlo. */
 export interface VideoProject {
   /** Versione dello schema: serve per migrare senza perdere i progetti. */
@@ -188,6 +201,16 @@ export interface VideoProject {
    * documento vecchio deve riaprirsi, non rifiutarsi.
    */
   audioTracks?: import("../durata/audio").TracciaAudio[];
+  /**
+   * La struttura delle corsie video (voce 91, tranche 1). Si scrive SOLO
+   * quando le corsie sono più di una — con una sola, `clips` è già tutto e il
+   * documento resta identico a quello di prima. `clips` è il piatto (la
+   * concatenazione nell'ordine delle corsie): la struttura serve alla timeline
+   * a rimettere ogni clip nella sua riga alla riapertura, perché dal piatto
+   * solo non si ricostruisce chi stava dove. Facoltativa per la stessa legge
+   * di `audioTracks`: un documento vecchio deve riaprirsi, non rifiutarsi.
+   */
+  videoTracks?: VideoTrack[];
   updatedAt: number;
 }
 

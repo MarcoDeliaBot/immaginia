@@ -118,7 +118,17 @@ import {
 import { VideoTextPanel } from "@/features/video/text-panel";
 import { VideoTimeline } from "@/features/video/timeline";
 import { condividiVideo, puoCondividere } from "@/features/video/share";
-import { ridimensionaClip, spostaNellaSequenza } from "@/features/video/clip-edit";
+import { ridimensionaClip } from "@/features/video/clip-edit";
+import {
+  aCorsiaPrecedente,
+  aNuovaCorsia,
+  assegnaCorsie,
+  compatta,
+  riordinaNelPiatto,
+  spostaInCorsia,
+  tracceDa,
+  ultimaCorsia,
+} from "@/features/video/corsie-video";
 import { formattaIstante, PX_PER_SEC_DEFAULT } from "@/features/video/timeline-model";
 import { creaCestinoAudio } from "@/features/video/cestino-audio";
 import {
@@ -222,6 +232,14 @@ interface Clip {
    * sulla clip e non sulla giunzione e' scritto in `types.ts`.
    */
   transition?: import("@/features/video/transizioni").Transizione;
+  /**
+   * VOCE 91, tranche 1 — la corsia video (0 = principale, assente = 0).
+   * Non si salva sulla singola clip: il documento porta il piatto com'è da
+   * sempre più la struttura `videoTracks`, e le corsie tornano sulle clip
+   * all'apertura con `assegnaCorsie`. L'invariante (corsie = segmenti
+   * contigui, montaggio = loro concatenazione) sta in `corsie-video.ts`.
+   */
+  corsia?: number;
 }
 type CaptionPos = "top" | "center" | "bottom";
 // ⚠️ `rotFF` sta in `features/video/catena-filtri.ts` dal 15/8, insieme al
@@ -1164,7 +1182,9 @@ export default function VideoStudioPage() {
       // non salvare, perche' sembrerebbe riuscito.
       await putAsset(assetId, f);
       mediaVivi.current.set(assetId, { file: f, url, thumb: clip.thumb });
-      commitClip([...clipsRef.current, clip], undefined, clip.id);
+      // VOCE 91-t1: una clip aggiunta atterra nella corsia più in basso — è
+      // lì che l'«aggiungi» della timeline guarda, e il piatto resta valido.
+      commitClip([...clipsRef.current, { ...clip, corsia: ultimaCorsia(clipsRef.current) }], undefined, clip.id);
     }
   };
 
@@ -1182,7 +1202,10 @@ export default function VideoStudioPage() {
   // guardasse: adesso c'e', in `tests/video-documento.test.ts`.
   const docOf = (ov: TextOverlay[], cl: Clip[] = clipsRef.current) =>
     documentoDa("video", "16:9", cl.map(salvabile), ov, null, "corrente",
-      audioStatoRef.current.map((a) => a.traccia));
+      audioStatoRef.current.map((a) => a.traccia),
+      // VOCE 91-t1: la struttura delle corsie accompagna il piatto. Dentro
+      // `documentoDa` si scrive solo se le corsie sono più di una.
+      tracceDa(cl).map((t) => ({ ...t, clips: t.clips.map(salvabile) })));
 
   /**
    * Registra una modifica alle CLIP.
@@ -1381,7 +1404,9 @@ export default function VideoStudioPage() {
       });
     }
     if (!nuove.length) return;
-    commitClip([...clipsRef.current, ...nuove]);
+    // VOCE 91-t1: le clip del reel atterrano nella corsia più in basso.
+    const corsia = ultimaCorsia(clipsRef.current);
+    commitClip([...clipsRef.current, ...nuove.map((c) => ({ ...c, corsia }))]);
     const testi = overlayReelDa(sb).map((o) =>
       newTextOverlay({ text: o.testo, start: o.start, end: o.end }),
     );
@@ -1468,7 +1493,10 @@ export default function VideoStudioPage() {
         }
       }
       if (!vivo) return;
-      const riaperte = clipDaDocumento(salvate);
+      // VOCE 91-t1: le corsie tornano dalla struttura del documento, prima che
+      // le dimensioni vengano rilegge sui media (che mutano questi stessi
+      // oggetti: il tag va scritto PRIMA, non dopo).
+      const riaperte = assegnaCorsie(clipDaDocumento(salvate), doc.videoTracks);
       // Le dimensioni della sorgente non stanno nel documento: si rileggono
       // dal media, perche' un numero salvato e un file cambiato sotto sarebbero
       // due verita' diverse.
@@ -1581,6 +1609,9 @@ export default function VideoStudioPage() {
             ...riaperteAudio.map((a) => a.traccia),
             ...rimosseDaRitrovare.map((v) => v.traccia),
           ],
+          // VOCE 91-t1: il passo seminato deve conoscere le corsie, o
+          // «Annulla» riporterebbe le clip tutte in corsia principale.
+          tracceDa(riaperte).map((t) => ({ ...t, clips: t.clips.map(salvabile) })),
         );
         setHistory(pushHistory(initHistory(docConLeCestinate), docOf(ov, riaperte)));
       }
@@ -1645,22 +1676,13 @@ export default function VideoStudioPage() {
     updateClip(id, { start: r.start, end: r.end, imgDur: r.imgDur }, `clip:${id}:taglio-${lato}`);
   };
 
-  /** Riordino per trascinamento: la clip va nella posizione indicata. */
+  /** Riordino per trascinamento: la clip va nella posizione indicata del
+   *  piatto e ADOPTA la corsia della clip accanto a cui si posa (voce 91-t1):
+   *  posarsi accanto a una barra significa entrare nella sua riga. È questa
+   *  regola che tiene l'invariante del piatto per qualunque bersaglio. */
   const riordinaClip = (id: string, indice: number) => {
-    setClips((prev) => {
-      // L'elenco degli id in UNA variabile: `spostaNellaSequenza` restituisce
-      // l'array ricevuto quando non c'e' niente da spostare, e il confronto per
-      // riferimento funziona solo se e' lo stesso oggetto.
-      const ids = prev.map((c) => c.id);
-      const ordine = spostaNellaSequenza(ids, id, indice);
-      if (ordine === ids) return prev;
-      const perId = new Map(prev.map((c) => [c.id, c]));
-      const next = ordine.map((k) => perId.get(k)).filter(Boolean) as Clip[];
-      // Se per qualunque ragione il riordino perdesse una clip, si tiene
-      // l'elenco vecchio: meglio un riordino che non avviene di un montaggio
-      // che perde un pezzo senza dirlo.
-      return next.length === prev.length ? next : prev;
-    });
+    const next = riordinaNelPiatto(clipsRef.current, id, indice);
+    if (next) commitClip(next);
   };
 
   /**
@@ -1694,7 +1716,11 @@ export default function VideoStudioPage() {
     const ov = r.project.overlays ?? [];
     setOverlays(ov);
     overlaysRef.current = ov;
-    const cl = clipDaDocumento((r.project.clips ?? []) as unknown as ClipSalvabile[]);
+    // VOCE 91-t1: le corsie tornano dal documento con le clip.
+    const cl = assegnaCorsie(
+      clipDaDocumento((r.project.clips ?? []) as unknown as ClipSalvabile[]),
+      r.project.videoTracks,
+    );
     setClips(cl);
     clipsRef.current = cl;
     audioDalDocumento(r.project);
@@ -1713,7 +1739,10 @@ export default function VideoStudioPage() {
     const ov = r.project.overlays ?? [];
     setOverlays(ov);
     overlaysRef.current = ov;
-    const cl = clipDaDocumento((r.project.clips ?? []) as unknown as ClipSalvabile[]);
+    const cl = assegnaCorsie(
+      clipDaDocumento((r.project.clips ?? []) as unknown as ClipSalvabile[]),
+      r.project.videoTracks,
+    );
     setClips(cl);
     clipsRef.current = cl;
     audioDalDocumento(r.project);
@@ -1836,7 +1865,10 @@ export default function VideoStudioPage() {
     commitClip(clipsRef.current.map((c) => ({ ...c, filter: filterId })));
   };
   const removeClip = (id: string) => {
-    commitClip(clipsRef.current.filter((c) => c.id !== id));
+    // VOCE 91-t1: una corsia che resta vuota si ritira — i numeri scivolano
+    // giù e la timeline non mostra righe morte. `compatta` torna l'elenco
+    // stesso quando non c'è niente da limare.
+    commitClip(compatta(clipsRef.current.filter((c) => c.id !== id)));
     mediaRef.current.delete(id);
     if (selId === id) setSelId(null);
     seek(0);
@@ -1994,14 +2026,24 @@ export default function VideoStudioPage() {
     commitClip(next);
   };
   const moveClip = (id: string, dir: -1 | 1) => {
-    const prev = clipsRef.current;
-    const i = prev.findIndex((c) => c.id === id);
-    const j = i + dir;
-    if (i === -1 || j < 0 || j >= prev.length) return;
-    const next = [...prev];
-    const [m] = next.splice(i, 1);
-    next.splice(j, 0, m);
-    commitClip(next);
+    // VOCE 91-t1: lo scambio avviene DENTRO la corsia — attraverso il bordo
+    // non è un movimento, è un cambio di riga, e quello ha le sue voci di menu.
+    // `null` = bordo raggiunto (o corsia a una clip sola): niente da fare.
+    const next = spostaInCorsia(clipsRef.current, id, dir);
+    if (next) commitClip(next);
+  };
+
+  // ── LE CORSIE VIDEO (voce 91, tranche 1) ──
+  // Due gesti, entrambi passi di cronologia (discreti: niente da coalescare).
+  // Una riga nuova si apre SEMPRE con una clip dentro; una che resta vuota si
+  // richiude da sola — le corsie si inseguono, non si accumulano.
+  const aNuovaTraccia = (id: string) => {
+    const next = aNuovaCorsia(clipsRef.current, id);
+    if (next) commitClip(next);
+  };
+  const aTracciaPrecedente = (id: string) => {
+    const next = aCorsiaPrecedente(clipsRef.current, id);
+    if (next) commitClip(next);
   };
 
   // ── SPLIT AL PLAYHEAD (stile CapCut): divide la clip corrente in due ──
@@ -3076,6 +3118,7 @@ export default function VideoStudioPage() {
                 hasCaption: Boolean(c.caption.trim()),
                 thumb: c.thumb,
                 cssFilter: cssFilter(c.filter),
+                corsia: c.corsia,
               }))}
               overlays={overlays}
               audioTracks={audio.map((a) => ({
@@ -3116,6 +3159,8 @@ export default function VideoStudioPage() {
               onRemoveClip={removeClip}
               onTrimClip={tagliaClip}
               onReorderClip={riordinaClip}
+              onClipANuovaTraccia={aNuovaTraccia}
+              onClipATracciaPrecedente={aTracciaPrecedente}
               addLabel={t("video.addMedia")}
             />
             {/* ── LA TRACCIA DEI KEYFRAME (15/8, voce 6) ──
