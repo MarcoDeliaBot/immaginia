@@ -11,13 +11,15 @@
 // copiano scelte esplicite con il nome di chi le ha fatte.
 // ─────────────────────────────────────────────────────────────────────────────
 
-/** I permessi nascono SPENTI: condividere e remixare si accendono, non si spengono. */
-export interface PermessiStile {
-  /** Lo stile può essere applicato da altri sul proprio lavoro. */
-  condivisibile: boolean;
-  /** Lo stile può essere modificato e ripubblicato come nuovo stile derivato. */
-  remixabile: boolean;
-}
+// VOCE 269-t1: la forma e il default dei permessi vengono dal contratto dell'Hub.
+import { type PermessiHub, PERMESSI_HUB_CHIUSI } from "@/features/hub/permessi-hub";
+
+/** I permessi nascono SPENTI: condividere e remixare si accendono, non si spengono.
+ *
+ * VOCE 269-t1: la forma e il default vengono dal contratto dell'Hub
+ * (`features/hub/permessi-hub.ts`) — la legge «nasce chiuso, l'autore accende»
+ * scritta una volta sola. Il nome storico resta per chi lo importa. */
+export type PermessiStile = PermessiHub;
 
 /** Un anello della catena: chi ha messo mano, e da quale progetto. */
 export interface AnelloCatena {
@@ -81,7 +83,8 @@ export interface OggettoLeggero {
   altezza?: number;
 }
 
-export const PERMESSI_CHIUSI: PermessiStile = { condivisibile: false, remixabile: false };
+// VOCE 269-t1: il default di nascita È la costante del contratto dell'Hub.
+export const PERMESSI_CHIUSI: PermessiStile = PERMESSI_HUB_CHIUSI;
 
 // ── L'estrazione: scelte misurate, non meditate ──────────────────────────────
 
