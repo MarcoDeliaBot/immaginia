@@ -23,10 +23,23 @@ export interface FileTema {
   kit: BrandKit;
 }
 
+/**
+ * Il SOLO ciò che è tema: nome, colori, font. Il kit dell'account porta anche
+ * i contatti (email, telefono, sito) e il riferimento al logo caricato — dati
+ * di un utente e di un progetto, che nel FILE non viaggiano (voce 126:
+ * «nessun dato personale dentro il file esportato»). Restano nel kit
+ * dell'account, che non cambia; il file dice `null` e la lettura li
+ * ricostituisce vuoti.
+ */
+const temaDiKit = (kit: BrandKit): BrandKit => {
+  const normalizzato = normalizzaKit(kit);
+  return { ...normalizzato, logoUrl: null, email: null, telefono: null, sito: null };
+};
+
 /** Il tema in file: versione in testa, kit normalizzato, data di export. */
 export const serializzaFileTema = (kit: BrandKit, adesso: Date = new Date()): string =>
   JSON.stringify(
-    { versione: VERSIONE_FILE_TEMA, esportatoIl: adesso.toISOString(), kit: normalizzaKit(kit) },
+    { versione: VERSIONE_FILE_TEMA, esportatoIl: adesso.toISOString(), kit: temaDiKit(kit) },
     null,
     2,
   );

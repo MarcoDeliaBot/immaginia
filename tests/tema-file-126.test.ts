@@ -19,14 +19,20 @@ const KIT = normalizzaKit({
   sito: "https://barsole.it",
 });
 
-test("126: esporta → importa round-trip, gli stessi DATI tornano", () => {
+test("126: esporta → importa round-trip: il TEMA torna, i contatti non viaggiano", () => {
   const file = serializzaFileTema(KIT);
   const corpo = JSON.parse(file);
   assert.equal(corpo.versione, 1, "versione in testa al file");
   assert.ok(typeof corpo.esportatoIl === "string" && corpo.esportatoIl.length > 0);
+  // 15/9 (tranche 1): il file è SOLO tema — i contatti dell'account non ci vanno.
+  assert.ok(!file.includes("ciao@barsole.it"), "l'email non viaggia nel file");
   const lettura = leggiFileTema(corpo);
   assert.ok(lettura.ok);
-  assert.deepEqual(lettura.kit, KIT, "il tema rientra identico nei dati");
+  assert.deepEqual(
+    { ...lettura.kit, logoUrl: null, email: null, telefono: null, sito: null },
+    { ...KIT, logoUrl: null, email: null, telefono: null, sito: null },
+    "il tema rientra identico nei dati (contatti esclusi dal file)");
+  assert.equal(lettura.kit.email, null);
   assert.ok(lettura.esportatoIl);
 });
 
