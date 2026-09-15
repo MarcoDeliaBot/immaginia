@@ -56,6 +56,26 @@ altri 34 mercati ricadono sul ripiego senza cambiare un pixel (7/7 + 7/7).
 non era fusa: la premessa è INVECCHIATA — la 387 è su main da ieri. La catena
 riparte dalla 388 (sbloccata), poi la 400 si esegue intera.
 
+## 15 settembre 2026 — L'undicesimo effetto: Cartone + Ritratto morbido, tutto nel browser (voce 112 t1)
+
+Fusa la **407** (ramo claude/112-cartone-ritratto a d8598fac, base fresca).
+⚠️ **La dichiarazione di privacy è la consegna**: zero immagini fuori dal
+browser, zero modelli, zero rete — l'effetto è una funzione pura su ImageData
+e la strada 3 (fal retouch coi volti) resta NON autorizzata e non sfiorata.
+**fxCartone**, l'undicesimo della fabbrica fx-core: livellamento per regioni
+(la grana fotografica cade dentro le aree), quantizzazione della LUMINANZA
+con tinta preservata — il posterize canale-per-canale strappava la tinta (G
+38→0, R 46→85: il grigio diventava magenta; difetto colto e chiuso in
+itinere con la prova che lo pretende) — e inchiostro Sobel sui salti di
+banda. Preset **«Ritratto morbido»** (blur 0.12 + hue −0.06 + tinta pesca)
+col confronto prima/dopo della voce 114. i18n ×36 traduzioni vere
+(fx.cartone, filters.preset.ritrattoMorbido). Prove: fx-cartone 8/8 su
+ImageData sintetica (determinismo, griglia a mano, grana appiattita, clamp,
+alpha), suite **6634/6618/0**, i18n 0 difetti, coerenza **1047/1047**. Byte:
++1.561 raw/+720 gzip nel modulo differito (attesi 2-4 KB ✓), entrate +62 B.
+Dichiarato: il contatore «Filtri preset (23)» era stantio prima (catalogo
+28) — contatore dinamico a tranche a parte.
+
 ## 15 settembre 2026 — Il condotto unico AI (voce 61 t1): le porte restano, il tubo è uno
 
 Fusa la **406** (ramo claude/61-condotto-ai a d49d239b, base fresca). È nato
