@@ -1,6 +1,6 @@
 # CONTINUA.md — Stato del progetto Immaginia (per riprendere il lavoro)
 
-> Aggiornato: **14 settembre 2026** · ultima release numerata: roadmap
+> Aggiornato: **15 settembre 2026** · ultima release numerata: roadmap
 > 2026.08.03-103. Questo file È la memoria del progetto.
 > ⚠️ **La versione è ferma al 3 agosto e la data no, ed è giusto così**: dal 3/8
 > le consegne escono **senza numero di release**, quindi il numero non misura
@@ -32,6 +32,23 @@
 > pretende, e `e2e/smoke-i18n-estratti.mjs` apre in browser ogni superficie
 > estratta per verificare che non compaia una chiave grezza al posto del testo.
 
+
+## 15 settembre 2026 — Cinque incarichi verificati: tre misure fuse, due «già consegnato» confermati al vivo
+
+Fuse le tre **tranche 0** (solo documenti, zero codice): **8** (voce 61 — il
+censimento degli ingressi AI sale a 14 punti, 3 famiglie duplicate nel
+plumbing; proposta di condotto unico che lascia le porte dove sono, giudicata
+anche sulla filosofia d'uso), **10** (voce 112 — manca l'EFFETTO non
+l'infrastruttura: fx-core ha già 10 effetti; tre strade, la 3 manda i VOLTI
+fuori dal browser e aspetta la firma di Marco), **11** (voce 22 — la strada a
+costo zero è quasi costruita: il Ken Burns del reel esiste, manca solo
+l'ingresso «Anima» per una foto singola; il modello immagine-a-video è la
+seconda mossa, con prezzi di oggi). I due arresti-verifica: **7** (voce 12 —
+l'hero AI coi testi modificabili era già consegnata e fusa: riverificata al
+vivo 5/5 e 7/7) e **9** (voce 39 — rotta ingrandisci completa con cancelli e
+quota, prezzo invariato al centesimo, licenza commerciale: 6/6; la voce resta
+🟡 per i criteri oltre la rotta). Le decisioni che aspettano Marco sono nel
+rapporto del giorno.
 
 ## 15 settembre 2026 — Tre consegne fuse: le corsie video, il taglio in mezzo, il collaudo di Magic Start
 
