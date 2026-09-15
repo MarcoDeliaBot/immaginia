@@ -10,6 +10,11 @@ import { BASE_URL, launchOptions } from "./e2e-base.mjs";
 // sono ancora lì. Con la CLIP selezionata le forbici tornano a tagliare la
 // clip, come da sempre.
 //
+// VOCE 165-t1 (incarico 13): il taglio è UN gesto e un gesto è UN passo —
+// «Annulla» e «Ripeti» vengono pretesi qui per ENTRAMBE le metà del gesto:
+// la traccia audio (che li aveva da subito, via commitAudio) e la clip (che
+// passava da un `setClips` grezzo e la cronologia non la vedeva).
+//
 // L'export a N tracce NON si prova qui (ffmpeg.wasm non gira in e2e, vedi
 // smoke-video-transizioni.mjs): la sua matematica è provata in
 // tests/dividi-traccia-165.test.ts (`argomentiMix`).
@@ -136,6 +141,17 @@ try {
     check(attacco <= 2, `la seconda comincia dove finisce la prima (scarto ${attacco.toFixed(1)} px)`);
   }
 
+  // VOCE 165-t1 (incarico 13): il taglio è UN gesto, e un gesto è UN passo:
+  // «Annulla» riattacca la traccia unica, «Ripeti» la ridivide.
+  await pg.locator('[data-testid="video-undo"]').click();
+  await pg.waitForTimeout(500);
+  const annullate = await misuraBarre();
+  check(annullate.length === 1, `Annulla riporta la traccia unica (${annullate.length} barra)`);
+  await pg.locator('[data-testid="video-redo"]').click();
+  await pg.waitForTimeout(500);
+  const ripetute = await misuraBarre();
+  check(ripetute.length === 2, `Ripeti ridivide in due (${ripetute.length} barre)`);
+
   // le schermate per la ricevuta: 1440 e 390, chiaro e scuro
   for (const [larghezza, nome] of [[1440, "1440"], [390, "390"]]) {
     await pg.setViewportSize({ width: larghezza, height: 950 });
@@ -168,6 +184,18 @@ try {
   await pg.waitForTimeout(500);
   const clipDopo = await pg.locator('[data-testid="video-clip"]').count();
   check(clipDopo === clipPrima + 1, `con la clip selezionata le forbici dividono la clip (${clipPrima} → ${clipDopo})`);
+
+  // VOCE 165-t1 (incarico 13): STESSO bottone, STESSA legge — il taglio della
+  // clip non può restare l'unico gesto muto per la cronologia. Prima passava
+  // da un `setClips` grezzo e «Annulla» non lo vedeva.
+  await pg.locator('[data-testid="video-undo"]').click();
+  await pg.waitForTimeout(500);
+  const clipAnnullata = await pg.locator('[data-testid="video-clip"]').count();
+  check(clipAnnullata === clipPrima, `Annulla riporta la clip intera (${clipAnnullata} clip)`);
+  await pg.locator('[data-testid="video-redo"]').click();
+  await pg.waitForTimeout(500);
+  const clipRipetuta = await pg.locator('[data-testid="video-clip"]').count();
+  check(clipRipetuta === clipPrima + 1, `Ripeti la ridivide (${clipRipetuta} clip)`);
 } finally {
   await browser.close();
 }
