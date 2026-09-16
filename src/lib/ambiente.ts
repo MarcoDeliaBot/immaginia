@@ -78,6 +78,16 @@ export const AMBIENTE: VoceAmbiente[] = [
     schema: url,
   },
   {
+    nome: "RILETTURA_CONTENUTI_PERCORSO",
+    classe: "funzione",
+    area: "prove locali",
+    senza:
+      "niente: e' la sovrascrivibile del file dei contenuti per la rilettura delle bozze (voce 186); serve alle prove per non toccare il repository",
+    letta:
+      "src/app/api/[[...route]]/rilettura-roadmap.ts — il file che le rotte di rilettura leggono e riscrivono; solo per le prove",
+    schema: testo,
+  },
+  {
     nome: "AUTH_SECRET",
     classe: "obbligatoria",
     area: "accesso",

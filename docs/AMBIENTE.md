@@ -59,6 +59,7 @@ E la **decisa**: `BETA_OPEN_ACCESS=false` chiude la beta (assente = aperta).
 | `RATE_LIMIT_STORE` | `src/lib/rate-limit-condiviso.ts:29` | no (scelta) | senza: il freno a raffica resta in memoria per istanza; «postgres» attiva il conteggio condiviso | sì per «postgres» | sì |
 | `REPLICATE_API_TOKEN` | `src/app/api/[[...route]]/ai.ts:318` | no (funzione) | senza: le rotte Replicate rispondono non-configurate | sì | sì |
 | `RESEND_API_KEY` | `src/lib/send-email.ts:88` | no (fallback email) | senza: le email passano dallo SMTP configurato | opzionale | sì |
+| `RILETTURA_CONTENUTI_PERCORSO` | `src/app/api/[[...route]]/rilettura-roadmap.ts` | no (solo prove) | senza: la rilettura usa il percorso del repository dei contenuti | sì | sì |
 | `SMTP_ALLOW_SELF_SIGNED` | `src/lib/server/smtp-store.ts:78` | no (opzione) | senza: i certificati self-signed vengono rifiutati | opzionale | sì |
 | `SMTP_HOST` | `src/lib/server/smtp-store.ts:50` | no (bootstrap) | senza: l'SMTP di bootstrap resta spento (prima la configurazione del pannello) | opzionale | sì |
 | `SMTP_PASS` | `src/lib/server/smtp-store.ts:58` | no (bootstrap) | senza: idem | opzionale | sì |
