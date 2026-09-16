@@ -107,6 +107,26 @@ baseline (repository o storage — costo e privacy, l'ARRESTO scritto).
 Appena le quattro risposte ci sono, la gate si scrive in una sessione riusando
 la meccanica a pixel della sonda di contrasto interno.
 
+## 16 settembre 2026 — Sei modelli hero, il piano dei poster, la misura del feed, e l'ultima corona in piedi è caduta
+
+Fuse **hero-15, proposta-97, proposta-38, corone-residue** (ricevute del
+16/9). I **modelli hero** (voce 15 t1): SEI modelli professionali (lancio,
+conferenza, studio, ristorante, palestra, agenzia) costruiti RIUSANDO il
+generatore della 141 (Slide 16:9, quattro pattern, cinque palette) — ognuno
+con 4-5 livelli separati e 3 textbox modificabili; il cancello di resa è di
+costruzione (se una combinazione non passa, il modulo non si carica) e la
+prova lo ri-gira (5/5). Zero immagini e zero font di terzi, guardato da
+prova. Le **tranche 0** di poster (97) e feed (38) sono i documenti che
+tornano a Marco: per i poster, tre letture con consigliata la COLLEZIONE
+editoriale e i due concept di Marco come primi numeri (servono i copy suoi:
+«La pelliccia ha un prezzo…» aspettano l'OK); per il feed, la sorpresa è che
+la popolarità vive in UNA tab sola (Classifica, opt-in) e la macchina
+multi-obiettivo (MUSA) esiste già — manca la MISURA (autori distinti nel top
+20) che consiglio di pubblicare prima di toccare i pesi. Le **corone**: le
+cinque vive sono sostituite col segno nuovo (SegnoPro su Account, Gem nella
+sidebar) e il cricchetto ora pretende ZERO Crown di lucide in tutto src —
+l'ultima corona in piedi è caduta. Suite al commit, coerenza **1047/1047**.
+
 ## 16 settembre 2026 — Il photobook si modifica senza perdere l'anima; 20 template generati entrano nel catalogo
 
 Fuse **136-stadio2** e **141-t2** (ricevute del 16/9). Il **photobook stadio
