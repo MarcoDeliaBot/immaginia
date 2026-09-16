@@ -111,7 +111,7 @@ test("due istanze della rotta condividono SOLO le righe: la fusione sopravvive a
   const { createLibroCollaborativoRoute } = await modulo();
   righe.clear();
   // il banco PRIMA del riavvio: riceve le scritture di due sessioni
-  const bancoVivo = createLibroCollaborativoRoute({ authenticate: autenticazioneFinta as never });
+  const bancoVivo = createLibroCollaborativoRoute({ authenticate: autenticazioneFinta as never, autorizza: async () => true });
   const ricevi = async (corpo: Record<string, unknown>) =>
     bancoVivo.request("/il-mio-progetto/operazioni", {
       method: "POST",
@@ -123,7 +123,7 @@ test("due istanze della rotta condividono SOLO le righe: la fusione sopravvive a
 
   // ── IL RIAVVIO ── una NUOVA istanza della rotta: nessuna memoria in
   // comune col banco vivo, solo le righe del database
-  const bancoRiavviato = createLibroCollaborativoRoute({ authenticate: autenticazioneFinta as never });
+  const bancoRiavviato = createLibroCollaborativoRoute({ authenticate: autenticazioneFinta as never, autorizza: async () => true });
   const risposta = await bancoRiavviato.request("/il-mio-progetto", { method: "GET" });
   assert.equal(risposta.status, 200);
   const stato = (await risposta.json()) as {
@@ -138,7 +138,7 @@ test("due istanze della rotta condividono SOLO le righe: la fusione sopravvive a
 test("il riavvio non perde nemmeno la riconnessione: lo stesso op id non si duplica", async () => {
   const { createLibroCollaborativoRoute } = await modulo();
   righe.clear();
-  const banco = createLibroCollaborativoRoute({ authenticate: autenticazioneFinta as never });
+  const banco = createLibroCollaborativoRoute({ authenticate: autenticazioneFinta as never, autorizza: async () => true });
   const corpo = { operazioni: [op("anna", 1, "titolo", "Capitolo primo")], ruoli: { anna: "autore" } };
   await banco.request("/libro-di-prova/operazioni", {
     method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(corpo),
@@ -161,4 +161,28 @@ test("il sorgente non contiene più la mappa di processo: il riavvio non ha nien
   assert.ok(!sorgente.includes("libriInMemoria"), "la mappa di processo è andata");
   assert.ok(!sorgente.includes("new Map"), "nessun stato di processo nella rotta");
   assert.ok(sorgente.includes("libriCollaborativi"), "lo stato sta nelle righe");
+});
+
+// ── IL TAMPONE D'EMERGENZA (collaudo della voce 151, 15/9) ──
+// Prima: chiunque fosse autenticato leggeva e SCRIVEVA il libro di altri.
+// Ora: chi non è autorizzato prende 404 senza rivelare l'esistenza, e le
+// scritture dell'estraneo non toccano il deposito.
+test("il tampone: un estraneo prende 404 in lettura e in scrittura, il deposito non si tocca", async () => {
+  const { createLibroCollaborativoRoute } = await modulo();
+  const scritte = [];
+  const bancoChiuso = createLibroCollaborativoRoute({
+    authenticate: autenticazioneFinta as never,
+    autorizza: async () => false,
+    scrittura: async (id, libro) => {
+      scritte.push({ id, libro });
+    },
+  });
+  const letto = await bancoChiuso.request("/libro-estraneo", { method: "GET" });
+  assert.equal(letto.status, 404, JSON.stringify(await letto.text()));
+  const scritto = await bancoChiuso.request("/libro-estraneo/operazioni", {
+    method: "POST", headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ operazioni: [{ id: "op-x", autore: "estraneo", clock: 1, pagina: "1", campo: "titolo", valore: "SCRITTO DALL'ESTRANEO" }], ruoli: { estraneo: "autore" } }),
+  });
+  assert.equal(scritto.status, 404, JSON.stringify(await scritto.text()));
+  assert.equal(scritte.length, 0, "il deposito non deve ricevere scritture");
 });

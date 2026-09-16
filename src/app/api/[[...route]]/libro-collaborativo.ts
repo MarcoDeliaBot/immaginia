@@ -30,7 +30,7 @@ import {
   type RuoloLibro,
 } from "@/features/editor/utils/libro-collaborativo";
 import { db } from "@/db/drizzle";
-import { libriCollaborativi } from "@/db/schema";
+import { libriCollaborativi, projects } from "@/db/schema";
 
 const operazioneSchema = z.object({
   id: z.string().min(1).max(120),
@@ -111,14 +111,56 @@ export const leggiLibro = async (
 
 export interface LibroCollaborativoRouteDipendenze extends DipendenzeLibro {
   authenticate?: MiddlewareHandler;
+  /** IL TAMPONE D'EMERGENZA (voce 151, collaudo del 15/9): chi può aprire il
+   *  libro. Default: SOLO il proprietario del progetto — chi altro prende 404
+   *  senza rivelare l'esistenza. Il modello dei partecipanti (chi invita chi,
+   *  dove vive l'invito) è la decisione di Marco che verrà dopo. */
+  autorizza?: (libroId: string, userId: string | null) => Promise<boolean>;
 }
 
 export const createLibroCollaborativoRoute = (
   dipendenze: LibroCollaborativoRouteDipendenze = {},
 ) => {
   const authenticate = dipendenze.authenticate ?? verifyAuth();
+
+  // ── IL TAMPONE D'EMERGENZA (collaudo della voce 151, 15/9) ──
+  // Chiunque fosse autenticato poteva leggere e SCRIVERE il libro di altri:
+  // la rotta aveva solo «loggato», nessun «autorizzato», e i ruoli viaggiavano
+  // nel corpo della richiesta. Finché il modello dei partecipanti non è
+  // deciso da Marco, il libro risponde SOLO al proprietario del progetto.
+  const userOf = (c: {
+    get: (key: "authUser") => { token?: { id?: unknown } } | undefined;
+  }) => {
+    const token = c.get("authUser")?.token;
+    return typeof token?.id === "string" ? token.id : null;
+  };
+  const autorizza =
+    dipendenze.autorizza ??
+    (async (libroId: string, userId: string | null) => {
+      if (!userId) return false;
+      const righe = await db
+        .select({ userId: projects.userId })
+        .from(projects)
+        .where(eq(projects.id, libroId))
+        .limit(1);
+      return righe[0]?.userId === userId;
+    });
+  const bloccoStraniero = async (c: {
+    req: { param: (key: "libro") => string };
+    get: (key: "authUser") => { token?: { id?: unknown } } | undefined;
+    json: (v: { error: string }, status: 404) => Response;
+  }) => {
+    const libro = c.req.param("libro");
+    if (!(await autorizza(libro, userOf(c)))) {
+      return c.json({ error: "non-trovato" }, 404);
+    }
+    return null;
+  };
+
   return new Hono()
     .get("/:libro", authenticate, async (c) => {
+      const negato = await bloccoStraniero(c);
+      if (negato) return negato;
       return c.json(await leggiLibro(c.req.param("libro"), dipendenze));
     })
     .post(
@@ -126,6 +168,8 @@ export const createLibroCollaborativoRoute = (
       authenticate,
       zValidator("json", corpoSchema),
       async (c) => {
+        const negato = await bloccoStraniero(c);
+        if (negato) return negato;
         const id = c.req.param("libro");
         const { operazioni, ruoli } = c.req.valid("json");
         return c.json(
