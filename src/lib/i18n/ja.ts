@@ -1049,6 +1049,8 @@ export const ja: Record<TranslationKey, string> = {
   "elements.browse": "カテゴリーを見る",
   "elements.back": "戻る",
   "elements.cat.stickers": "ステッカー",
+  "elements.cat.emoji": "Emoji",
+  "elements.emoji.hint": "絵文字をクリックするとシートに置かれます。編集できるテキストのままです。",
   "elements.cat.frames": "フレーム",
   "elements.frames.desc": "どんな図形・文字・数字の中にも写真を入れられます",
   "magicEraser.extract": "レイヤーとして抽出（Magic Grab）",

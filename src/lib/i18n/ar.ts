@@ -1049,6 +1049,8 @@ export const ar: Record<TranslationKey, string> = {
   "elements.browse": "تصفّح الفئات",
   "elements.back": "رجوع",
   "elements.cat.stickers": "الملصقات",
+  "elements.cat.emoji": "Emoji",
+  "elements.emoji.hint": "انقر على رمز تعبيري لوضعه على الورقة: يبقى نصًا قابلًا للتعديل.",
   "elements.cat.frames": "الإطارات",
   "elements.frames.desc": "ضع صورة داخل أي شكل أو حرف أو رقم",
   "magicEraser.extract": "التقاط كطبقة (Magic Grab)",

@@ -120,6 +120,8 @@ export const cs: Record<TranslationKey, string> = {
   "elements.browse": "Procházet kategorie",
   "elements.back": "Zpět",
   "elements.cat.stickers": "Samolepky",
+  "elements.cat.emoji": "Emoji",
+  "elements.emoji.hint": "Klikni na emoji a vložíš ho na list: zůstane upravitelným textem.",
   "elements.cat.frames": "Rámečky",
   "elements.frames.desc": "Vlož fotku do libovolného tvaru, písmene nebo čísla",
   "magicEraser.extract": "Získat jako vrstvu (Magic Grab)",

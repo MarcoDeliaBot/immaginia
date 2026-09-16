@@ -120,6 +120,8 @@ export const el: Record<TranslationKey, string> = {
   "elements.browse": "Περιήγηση κατηγοριών",
   "elements.back": "Πίσω",
   "elements.cat.stickers": "Αυτοκόλλητα",
+  "elements.cat.emoji": "Emoji",
+  "elements.emoji.hint": "Κάνε κλικ σε ένα emoji για να το βάλεις στο φύλλο: παραμένει επεξεργάσιμο κείμενο.",
   "elements.cat.frames": "Πλαίσια",
   "elements.frames.desc": "Τοποθέτησε μια φωτογραφία μέσα σε οποιοδήποτε σχήμα, γράμμα ή αριθμό",
   "magicEraser.extract": "Απόσπαση ως επίπεδο (Magic Grab)",

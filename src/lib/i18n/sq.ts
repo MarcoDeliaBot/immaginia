@@ -117,6 +117,8 @@ export const sq: Record<TranslationKey, string> = {
   "elements.browse": "Shfleto kategoritë",
   "elements.back": "Prapa",
   "elements.cat.stickers": "Ngjitëse",
+  "elements.cat.emoji": "Emoji",
+  "elements.emoji.hint": "Kliko një emoji për ta venditur në fletë: mbetet një tekst i modifikueshëm.",
   "elements.cat.frames": "Korniza",
   "elements.frames.desc": "Vendos një foto brenda çdo forme, shkronje ose numri",
   "magicEraser.extract": "Kap si shtresë (Magic Grab)",

@@ -120,6 +120,8 @@ export const is: Record<TranslationKey, string> = {
   "elements.browse": "Skoða flokka",
   "elements.back": "Til baka",
   "elements.cat.stickers": "Límmiðar",
+  "elements.cat.emoji": "Emoji",
+  "elements.emoji.hint": "Smelltu á tjáningarteikn til að setja það á blöðuna: það er breytilegur texti.",
   "elements.cat.frames": "Rammar",
   "elements.frames.desc": "Settu mynd inn í hvaða form, staf eða tölu sem er",
   "magicEraser.extract": "Grípa sem lag (Magic Grab)",

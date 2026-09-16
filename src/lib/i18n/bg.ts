@@ -120,6 +120,8 @@ export const bg: Record<TranslationKey, string> = {
   "elements.browse": "Разгледай категориите",
   "elements.back": "Назад",
   "elements.cat.stickers": "Стикери",
+  "elements.cat.emoji": "Emoji",
+  "elements.emoji.hint": "Кликни върху емотикон, за да го поставиш на листа: той остава редактируем текст.",
   "elements.cat.frames": "Рамки",
   "elements.frames.desc": "Пусни снимка във всяка фигура, буква или цифра",
   "magicEraser.extract": "Вземи като слой (Magic Grab)",

@@ -120,6 +120,8 @@ export const et: Record<TranslationKey, string> = {
   "elements.browse": "Sirvi kategooriaid",
   "elements.back": "Tagasi",
   "elements.cat.stickers": "Kleepsud",
+  "elements.cat.emoji": "Emoji",
+  "elements.emoji.hint": "Klõpsa emojil, et paigutada see lehele: jääb muudetavaks tekstiks.",
   "elements.cat.frames": "Raamid",
   "elements.frames.desc": "Aseta foto ükskõik millise kujundi, tähe või numbri sisse",
   "magicEraser.extract": "Haara kihina (Magic Grab)",

@@ -120,6 +120,8 @@ export const ga: Record<TranslationKey, string> = {
   "elements.browse": "Brabhsáil na catagóirí",
   "elements.back": "Ar ais",
   "elements.cat.stickers": "Greamáin",
+  "elements.cat.emoji": "Emoji",
+  "elements.emoji.hint": "Cliceáil ar emoji chun é a chur ar an mbileog: fanann sé ina théacs inphóirithe.",
   "elements.cat.frames": "Frámaí",
   "elements.frames.desc": "Cuir grianghraf isteach in aon chruth, litir nó uimhir",
   "magicEraser.extract": "Beir mar shraith (Magic Grab)",

@@ -120,6 +120,8 @@ export const fi: Record<TranslationKey, string> = {
   "elements.browse": "Selaa kategorioita",
   "elements.back": "Takaisin",
   "elements.cat.stickers": "Tarrat",
+  "elements.cat.emoji": "Emoji",
+  "elements.emoji.hint": "Napsauta emojia lisätäksesi sen arkille: se säilyy muokattavana tekstinä.",
   "elements.cat.frames": "Kehykset",
   "elements.frames.desc": "Pudota valokuva minkä tahansa muodon, kirjaimen tai numeron sisään",
   "magicEraser.extract": "Poimi tasoksi (Magic Grab)",

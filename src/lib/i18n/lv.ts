@@ -120,6 +120,8 @@ export const lv: Record<TranslationKey, string> = {
   "elements.browse": "Pārlūkot kategorijas",
   "elements.back": "Atpakaļ",
   "elements.cat.stickers": "Uzlīmes",
+  "elements.cat.emoji": "Emoji",
+  "elements.emoji.hint": "Noklikšķini uz emociji, lai ievietotu to lapā: tā paliek rediģējams teksts.",
   "elements.cat.frames": "Rāmji",
   "elements.frames.desc": "Ievieto fotoattēlu jebkurā figūrā, burtā vai ciparā",
   "magicEraser.extract": "Paņemt kā slāni (Magic Grab)",

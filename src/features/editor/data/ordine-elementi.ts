@@ -66,6 +66,7 @@ export const ORDINE_ELEMENTI: readonly VoceOrdineElementi[] = [
   { id: "bottoni", etichetta: "shapes.cat.buttons", testid: "riga-elementi-bottoni", vediTutto: "buttons", catCard: "cat-card-buttons" },
   { id: "decori", etichetta: "shapes.cat.decor", testid: "riga-elementi-decori", vediTutto: "decor", catCard: "cat-card-decor" },
   { id: "adesivi", etichetta: "elements.cat.stickers", testid: "riga-elementi-adesivi", vediTutto: "stickers", catCard: "cat-card-stickers" },
+  { id: "emoji", etichetta: "elements.cat.emoji", testid: "riga-elementi-emoji", vediTutto: "emoji", catCard: "cat-card-emoji" },
   { id: "grafici", etichetta: "shapes.cat.charts", testid: "riga-elementi-grafici", vediTutto: "charts", catCard: "cat-card-charts" },
   { id: "numeri", etichetta: "shapes.cat.numbers", testid: "riga-elementi-numeri", vediTutto: "numbers", catCard: "cat-card-numbers" },
   { id: "collage", etichetta: "collage.title", testid: "riga-elementi-collage", vediTutto: "frames", catCard: "cat-card-collage" },

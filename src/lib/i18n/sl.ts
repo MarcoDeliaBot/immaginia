@@ -120,6 +120,8 @@ export const sl: Record<TranslationKey, string> = {
   "elements.browse": "Prebrskaj kategorije",
   "elements.back": "Nazaj",
   "elements.cat.stickers": "Nalepke",
+  "elements.cat.emoji": "Emoji",
+  "elements.emoji.hint": "Klikni na emotikon, da ga postaviš na list: ostaja uredljivo besedilo.",
   "elements.cat.frames": "Okvirji",
   "elements.frames.desc": "Postavi fotografijo v katero koli obliko, črko ali številko",
   "magicEraser.extract": "Zajemi kot plast (Magic Grab)",

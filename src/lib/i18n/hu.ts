@@ -120,6 +120,8 @@ export const hu: Record<TranslationKey, string> = {
   "elements.browse": "Kategóriák böngészése",
   "elements.back": "Vissza",
   "elements.cat.stickers": "Matricák",
+  "elements.cat.emoji": "Emoji",
+  "elements.emoji.hint": "Kattints egy emojire a lapra helyezéshez: szerkeszthető szöveg marad.",
   "elements.cat.frames": "Keretek",
   "elements.frames.desc": "Helyezz egy fotót bármilyen alakzatba, betűbe vagy számba",
   "magicEraser.extract": "Kiemelés rétegként (Magic Grab)",

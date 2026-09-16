@@ -117,6 +117,8 @@ export const ru: Record<TranslationKey, string> = {
   "elements.browse": "Просмотр категорий",
   "elements.back": "Назад",
   "elements.cat.stickers": "Стикеры",
+  "elements.cat.emoji": "Emoji",
+  "elements.emoji.hint": "Нажмите на эмодзи, чтобы поместить его на лист: он остаётся редактируемым текстом.",
   "elements.cat.frames": "Рамки",
   "elements.frames.desc": "Помести фото в любую фигуру, букву или цифру",
   "magicEraser.extract": "Извлечь как слой (Magic Grab)",

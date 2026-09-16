@@ -97,6 +97,8 @@ export const enEditor = {
   "elements.browse": "Browse categories",
   "elements.back": "Back",
   "elements.cat.stickers": "Stickers",
+  "elements.cat.emoji": "Emoji",
+  "elements.emoji.hint": "Click an emoji to place it on the sheet: it stays an editable text.",
   "elements.cat.frames": "Frames",
   "elements.frames.desc": "Drop a photo inside any shape, letter or number",
   "magicEraser.extract": "Grab as a layer (Magic Grab)",
