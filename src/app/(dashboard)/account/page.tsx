@@ -15,6 +15,7 @@ import { QuotaAiCard } from "./quota-ai-card";
 import { useQuotaAi } from "./use-quota-ai";
 import { schedaPiano } from "./scheda-piano";
 import { MetodiAccesso } from "./metodi-accesso";
+import { SegnoPro } from "@/components/segno-pro";
 import { chiaveErroreAuth } from "@/features/auth/error-key";
 import { useEffect, useRef, useState } from "react";
 import { useSession, signOut } from "next-auth/react";
@@ -24,7 +25,6 @@ import {
   Check,
   ChevronDown,
   CreditCard,
-  Crown,
   Globe,
   Globe2,
   Loader2,
@@ -768,7 +768,12 @@ const AccountPage = () => {
       {/* ── Abbonamento (ex "Billing" della sidebar) ── */}
       <section className="rounded-2xl border bg-card p-4 sm:p-6">
         <h2 className="mb-4 flex items-center gap-2 text-[18px] font-semibold text-foreground">
-          <Crown className={cn("size-5", isPro ? "text-yellow-500 fill-yellow-500" : "text-muted-foreground")} />
+          {/* Voce 132 (15/9): la corona del vecchio segno diventa la gemma.
+              Pro = gemma piena; non-Pro = gemma attenuata: l'informazione
+              resta, il linguaggio è quello del segno unico. */}
+          <span className={cn(isPro ? "" : "opacity-40")}>
+            <SegnoPro taglia="l" />
+          </span>
           {t("account.subscription")}
         </h2>
         <div className="flex flex-wrap items-center justify-between gap-4">
@@ -816,7 +821,7 @@ const AccountPage = () => {
               onClick={() => checkout.mutate({ piano: "pro", periodicita: "mensile" })}
               className="flex items-center gap-2 rounded-xl bg-primary px-4 h-11 text-[15px] font-semibold text-primary-foreground disabled:opacity-50"
             >
-              {checkout.isPending ? <Loader2 className="size-4 animate-spin" /> : <Crown className="size-4" />}
+              {checkout.isPending ? <Loader2 className="size-4 animate-spin" /> : <SegnoPro taglia="s" />}
               {t("dash.upgrade")}
             </button>
           )}

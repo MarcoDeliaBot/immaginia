@@ -3,7 +3,7 @@
 import { useRef, useState, type KeyboardEvent as ReactKeyboardEvent } from "react";
 import {
   Clapperboard,
-  Crown,
+  Gem,
   Home,
   KanbanSquare,
   LayoutTemplate,
@@ -213,7 +213,7 @@ export const SidebarRoutes = ({
   const azioniMobili = (
     <>
       {shouldBlock && !isLoading && (
-        <SidebarItem expanded={false} icon={Crown} label={t("dash.upgrade")} testId="nav-upgrade" onClick={() => { chiudiAltro(); checkout.mutate({ piano: "pro", periodicita: "mensile" }); }} />
+        <SidebarItem expanded={false} icon={Gem} label={t("dash.upgrade")} testId="nav-upgrade" onClick={() => { chiudiAltro(); checkout.mutate({ piano: "pro", periodicita: "mensile" }); }} />
       )}
       <SidebarItem expanded={false} icon={MessageSquareHeart} label={t("feedback.title")} testId="nav-feedback" onClick={() => { chiudiAltro(); setFeedbackOpen(true); }} />
     </>
@@ -248,7 +248,7 @@ export const SidebarRoutes = ({
       <div className="nav-desktop">
         <div className="nav-desktop-list">
           {shouldBlock && !isLoading && (
-            <SidebarItem expanded={expanded} icon={Crown} label={t("dash.upgrade")} testId="sidebar-upgrade" onClick={() => checkout.mutate({ piano: "pro", periodicita: "mensile" })} accent />
+            <SidebarItem expanded={expanded} icon={Gem} label={t("dash.upgrade")} testId="sidebar-upgrade" onClick={() => checkout.mutate({ piano: "pro", periodicita: "mensile" })} accent />
           )}
           {rendi(deskSopra)}
           <div className="nav-desktop-bottom">

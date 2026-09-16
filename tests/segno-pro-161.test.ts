@@ -16,12 +16,9 @@ import { SegnoPro } from "../src/components/segno-pro";
 // ─────────────────────────────────────────────────────────────────────────────
 // IL SEGNO PRO (161): una gemma, un componente solo.
 //
-// ⚠️ Le eccezioni DICHIARATE del cricchetto: `account/page.tsx` resta con la
-// corona perché la 151 (che libera quel file) non è in main; e
-// `sidebar-routes.tsx` usa la Crown come ICONA del pulsante «Passa a Pro» —
-// non è il segno di un contenuto Pro, è un invito: fuori dalla lista della
-// lettera. Le due eccezioni spariscono alla fusione di 151 e alla cura che
-// deciderà il pulsante.
+// 15/9 (incarico «le corone residue»): le due eccezioni dichiarate qui
+// sotto (account e sidebar-routes) sono CHIUSE — il cricchetto non ne
+// ammette più nessuna.
 //
 // La resa è provata con renderToStaticMarkup (react-dom/server): niente
 // browser, niente canvas — il markup della Gem parla da solo.
@@ -43,26 +40,24 @@ function scansiona(dir: string, dentro: Array<string> = []): Array<string> {
 const fileSrc = scansiona(SRC);
 
 describe("segno-pro (161): il cricchetto statico", () => {
-  test("Crown di lucide resta solo nelle due eccezioni dichiarate", () => {
-    // si guarda l'import E l'uso JSX: una corona senza import sarebbe comunque
-    // una corona (e un file che non compila).
+  test("Crown di lucide: ZERO occorrenze in src (le due eccezioni del 6/9 chiuse il 15/9)", () => {
+    // 15/9 (incarico «le corone residue»): le due eccezioni dichiarate qui
+    // sotto — account/page.tsx e sidebar-routes.tsx — sono state CHIUSE:
+    // l'account porta la gemma (SegnoPro) e la sidebar usa Gem per
+    // l'invito «Passa a Pro». Il cricchetto ora non ammette eccezioni:
+    // si guarda l'import E l'uso JSX — una corona senza import sarebbe
+    // comunque una corona.
     const conCrown = fileSrc.filter((f) => {
       const t = readFileSync(f, "utf8");
       return (
         /import \{[^}]*\bCrown\b[^}]*\} from "lucide-react"/.test(t) || /<Crown\b/.test(t)
       );
     });
-    const permessi = [
-      join(SRC, "app", "(dashboard)", "account", "page.tsx"),
-      join(SRC, "app", "(dashboard)", "sidebar-routes.tsx"),
-    ];
-    for (const f of conCrown) {
-      assert.ok(
-        permessi.includes(f),
-        `${f} importa ancora Crown: o è il segno (→ SegnoPro) o un fuorilieta`,
-      );
-    }
-    assert.equal(conCrown.length, 2, `attese 2 eccezioni, trovate ${conCrown.length}`);
+    assert.deepEqual(
+      conCrown,
+      [],
+      "il vecchio segno è ricomparso: sostituirlo con SegnoPro (o Gem per le CTA di invito)",
+    );
   });
 
   test("SegnoPro è il segno: usato in almeno sei file più la sua casa", () => {
