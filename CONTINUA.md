@@ -107,6 +107,26 @@ baseline (repository o storage — costo e privacy, l'ARRESTO scritto).
 Appena le quattro risposte ci sono, la gate si scrive in una sessione riusando
 la meccanica a pixel della sonda di contrasto interno.
 
+## 16 settembre 2026 — Il photobook si modifica senza perdere l'anima; 20 template generati entrano nel catalogo
+
+Fuse **136-stadio2** e **141-t2** (ricevute del 16/9). Il **photobook stadio
+2** (voce 136): il libro diventa guardabile e modificabile SENZA perdere il
+determinismo — le scelte dell'utente sono un DATO (elenco ordinato di gesti,
+photobook-sovrascritti.ts) applicato SOPRA la paginazione deterministica:
+nessun gesto → byte-identico al generato (provato); un gesto sopravvive alla
+rigenerazione; annullare → esattamente lo stato generato. Vista nuova con i
+gesti minimi (sposta foto tra pagine, cambia layout ciclando sui layout che
+le accolgono) e 5 chiavi i18n ×36. I **template generati entrano nel
+catalogo** (voce 141 t2): il cancello di resa gira DUE volte (nel generatore e
+nello script, che muore senza scrivere) e la prova lo ri-gira su ogni JSON
+committato — nessun template bocciato potrà mai entrare; miniature SVG scritte
+dagli oggetti veri del layout; 20 template (4 formati × 5 palette) in testa al
+pannello, verificati al vivo. Byte: corredo 19.965 B nel chunk differito,
+primo schermo ±0. Prove: stadio 2 8/8, stadio 1 10/10 invariato,
+template-generati 5/5 + builtin-differito 6/6. Duplicati registrati: voci
+335 (già in main), 122 (arresto, le 4 decisioni aspettano Marco), 9-A2 (già
+fusa stamani). Suite al commit, coerenza **1047/1047**.
+
 ## 15 settembre 2026 — Cinque fusioni di localizzazione e vaglio; la 400 riparte perché la sua premessa è invecchiata
 
 Fuse **183-arresto, 73-arresto, vaglio-273, lingue mt/is, home-mercato-t2**
