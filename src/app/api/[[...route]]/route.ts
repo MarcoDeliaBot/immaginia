@@ -65,6 +65,7 @@ import adminPublish from "./admin-publish";
 import adminLimitiPiani from "./admin-limiti-piani";
 import publishAgent from "./publish-agent";
 import plannerStyles from "./planner-styles";
+import riletturaRoadmap from "./rilettura-roadmap";
 import plannerCalendar from "./planner-calendar";
 import plannerCalendarSources from "./planner-calendar-sources";
 import planners from "./planners";
@@ -124,6 +125,7 @@ const routes = app
   .route("/subscriptions", subscriptions)
   .route("/recesso", recesso)
   .route("/feedback", feedbackRoute)
+  .route("/rilettura-roadmap", riletturaRoadmap)
   .route("/activity", activity)
   .route("/admin", admin)
   .route("/admin/tickets", adminTicketCiclo)
