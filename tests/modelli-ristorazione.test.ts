@@ -85,6 +85,7 @@ test("ogni file citato da un built-in esiste sotto public/ — miniature e foto"
       if (typeof o.src === "string" && o.src.startsWith("/")) citati.push(o.src);
     }
     for (const url of citati) {
+      if (url.startsWith("data:")) continue; // i data-URI sono autocontenuti
       if (!existsSync(join(process.cwd(), "public", url.replace(/^\//, "")))) {
         mancanti.push(`${t.id} -> ${url}`);
       }

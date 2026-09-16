@@ -45,6 +45,7 @@ import menuRilievo from "./templates/menu-rilievo.json";
 import heroLancio from "./templates/hero-lancio.json";
 import heroConferenza from "./templates/hero-conferenza.json";
 import heroStudio from "./templates/hero-studio.json";
+import { MODELLI_HERO } from "../utils/modelli-hero";
 // ── I TRE DELLA RISTORAZIONE (voce 227, 25/8) ────────────────────────
 // Nati dalle due foto che ha mandato Marco: una margherita e un piatto di
 // spaghetti. UNA foto sola per modello, tutto il resto è testo modificabile:
@@ -320,6 +321,17 @@ export const BUILTIN_TEMPLATES: BuiltinTemplate[] = [
     isPro: false,
     thumbnailUrl: "/templates/hero-studio.png",
   },
+  // ── VOCE 15, tranche 1: SEI MODELLI HERO generati dal generatore parametrico
+  // (voce 141) con il cancello di resa in costruzione — vedi utils/modelli-hero.ts.
+  ...MODELLI_HERO.map((m) => ({
+    id: m.id,
+    name: m.nome,
+    json: m.json,
+    width: m.width,
+    height: m.height,
+    isPro: m.isPro,
+    thumbnailUrl: m.thumbnailUrl,
+  })),
   {
     id: "builtin-margherita-spiegata",
     name: "La margherita spiegata — post",

@@ -57,6 +57,13 @@ const IDS_ATTESI = [
   "18cf1245-12c5-45f1-ba60-898f6691530d",
   "9bb1bc82-cd7d-46c8-a5a2-6dae607fa5b1",
   "505b555e-7481-4618-ad53-1586371aca75",
+  // voce 15, tranche 1 (15/9): i SEI MODELLI HERO generati col cancello di resa
+  "builtin-hero-modello-lancio-prodotto",
+  "builtin-hero-modello-conferenza",
+  "builtin-hero-modello-studio-creativo",
+  "builtin-hero-modello-ristorante",
+  "builtin-hero-modello-palestra",
+  "builtin-hero-modello-agenzia",
   // voce 56 (incarico 137): le tre griglie stampabili — carta, gratis
   "builtin-griglia-quadretti",
   "builtin-griglia-puntinata",
