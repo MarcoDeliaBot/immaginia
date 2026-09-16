@@ -6,7 +6,11 @@ import {
   fontPairingById,
   larghezzaCoppia,
 } from "@/features/editor/utils/font-pairings";
-import { ensureAddedObjectId } from "@/features/editor/utils/object-id";
+import {
+  ensureAddedObjectId,
+  newEditorObjectId,
+} from "@/features/editor/utils/object-id";
+import { separaSottogruppo } from "@/features/editor/utils/svg-sottogruppo";
 import type {
   ChartData,
   ChartLabels,
@@ -60,6 +64,53 @@ export const createCreativeLibraryTools = ({
         animation?: SvgAnimationOptions;
       },
     ) => {
+      // ── VOCE 140, tranche 5 (253): IL SOTTO-GRUPPO ANIMATO ──
+      // Con `animation.gruppo` l'SVG si separa in due file completi (stesso
+      // viewBox), ognuno diventa un gruppo Fabric, e i due fratelli stanno in
+      // UN gruppo di cima. La cima ha identità e NESSUNA animazione: trasporta,
+      // non danza. `parte` ha identità propria e l'anim del preset: è l'unico
+      // figlio che si muove (la regola della 239 fa il resto).
+      const anim = svgOptions?.animation;
+      if (anim?.gruppo) {
+        const separato = separaSottogruppo(svg, anim.gruppo);
+        if (separato) {
+          fabric.loadSVGFromString(separato.resto, (oggettiResto, opzioniResto) => {
+            fabric.loadSVGFromString(separato.parte, (oggettiParte, opzioniParte) => {
+              if (!oggettiResto?.length || !oggettiParte?.length) return;
+              const resto = fabric.util.groupSVGElements(oggettiResto, opzioniResto);
+              const parte = fabric.util.groupSVGElements(oggettiParte, opzioniParte);
+              const cima = new fabric.Group([resto, parte]);
+              cima.scaleToWidth(svgOptions?.width ?? 140);
+              Object.assign(
+                cima,
+                svgOptions?.label ? { label: svgOptions.label } : {},
+                svgOptions?.meta ?? {},
+              );
+              ensureAddedObjectId(canvas, cima);
+              const idParte = newEditorObjectId();
+              Object.assign(parte, {
+                objectId: idParte,
+                anim: {
+                  objectId: idParte,
+                  entry: anim.entry ?? "nessuna",
+                  exit: anim.exit ?? "nessuna",
+                  loop: anim.loop ?? "nessuno",
+                  delay: Math.max(0, anim.delay ?? 0),
+                  duration: Math.max(0.1, anim.duration ?? 0.6),
+                },
+              });
+              addToCanvas(cima);
+            });
+          });
+          return;
+        }
+        // gruppo assente o file sbilanciato: il percorso di oggi, tutto piatto
+        console.warn(
+          "[adesivi] gruppo animato non trovato:",
+          anim.gruppo,
+          "— l'adesivo entra intero, senza sotto-animazione",
+        );
+      }
       fabric.loadSVGFromString(svg, (objects, options) => {
         if (!objects?.length) return;
         const obj = fabric.util.groupSVGElements(objects, options);

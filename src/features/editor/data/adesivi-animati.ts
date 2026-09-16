@@ -49,6 +49,13 @@ export interface AdesivoAnimato {
   src: string;
   /** Preset di animazione consigliato. */
   preset: AdesivoAnimatoPreset;
+  /**
+   * VOCE 140, tranche 5 (253): l'id del `<g>` dentro l'SVG che si muove DA
+   * SOLO nel preset (il resto dell'adesivo sta fermo). Assente = tutto
+   * l'adesivo si anima, com'è oggi. D2: l'id è un dato scelto a occhio sul
+   * file — per il firework, il raggio più alto della scoppio.
+   */
+  gruppoAnimato?: string;
   /** Licenza e origine — sempre presente, sempre leggibile. */
   license: StickerLicense;
 }
@@ -87,6 +94,11 @@ export const ADESIVI_ANIMATI: AdesivoAnimato[] = [
     file: "day35-firework.svg",
     src: "/stickers/day35-firework.svg",
     preset: { loop: "pulsa", duration: 1.1, speed: 1 },
+    // D2: l'id scelto a occhio sui 18 candidati. I gruppi con id del file
+    // sono tutti raggi della scoppio (un `<path>` ciascuno, attorno al centro
+    // 500,320): XMLID_22_ è il raggio PIÙ ALTO (y≈305) — farlo pulsare legge
+    // come uno sfarfallio sulla punta della scoppio, razzo e raggi fermi.
+    gruppoAnimato: "XMLID_22_",
     license: MIT_VIJAY_VERMA,
   },
   {

@@ -42,6 +42,12 @@ export interface SvgAnimationOptions {
   loop?: LoopKind;
   delay?: number;
   duration?: number;
+  /**
+   * VOCE 140, tranche 5 (253): l'id del `<g>` dentro l'SVG che riceve QUESTA
+   * animazione come sotto-gruppo (il resto dell'adesivo sta fermo). Assente =
+   * l'animazione è della cima, com'è oggi.
+   */
+  gruppo?: string;
 }
 
 // Regolazioni foto live (#59) — pannello "Ritocco"
