@@ -33,6 +33,33 @@
 > estratta per verificare che non compaia una chiave grezza al posto del testo.
 
 
+## 16 settembre 2026 — Cinque fusioni: emoji in Elementi, il ciclo di provenienza provato (con UN buco trovato), due collaudi, e lo strumento di rilettura delle lingue
+
+Fuse **246-t2, 127, 120, 119, 186** (ricevute del 16/9, tutti da main fresco
+f76ee005). Gli **EMOJI entrano in Elementi** (voce 246 t2): tessera nuova,
+130+ emoji come TEXTBOX del font di sistema — modificabili e senza sgranare —
+zero chiave, zero rete, zero byte fuori (8/8). La **prova del ciclo completo
+della provenienza** (voce 127): pubblicazione → copia → revisione → la
+catena regge, copia della copia compresa; e ha TROVATO UN BUCO ESATTO:
+cancellare lo stile sorgente porta via in cascata la pubblicazione RITIRATA
+(FK onDelete cascade) e la radice di provenienza delle copie circolanti muore
+— riparazione = decisione di Marco (staccare la cascata per i ritirati o
+storicizzare). Il **collaudo di salva/riapri** (voce 120): nessuna
+corruzione; UN DIFETTO DI PRODOTTO — **due schede sullo stesso progetto:
+vince l'ultima scrittura in silenzio**, senza avviso (il 409 del server
+viene chiuso dal retry automatico del client) — la cura (avviso o scelta
+all'utente) è decisione di Marco. Il **collaudo planner/community**
+(voce 119): privacy a posto (bob su Alice → 404 ovunque, anonimo 401,
+ritirata non copiabile), galleria viva (200), 26/26 + 12/12. Lo **strumento
+di rilettura delle 34 bozze** (voce 186): /admin/rilettura-lingue — chiave
+per chiave con l'italiano accanto, segnaposto protetti (400 se ne perdi
+uno), firma e marca-rivista con la stessa trasformazione del registro;
+diritti provati (401 ad anonimo e non-ruolo, 4/4); migrazione **0021**
+(roadmap_revisione, SQL puro — invisibile agli snapshot per costruzione) con
+journal, snapshot cumulativo, mappa rigenerata e conti migratore aggiornati
+(22 pendenti / 196 istruzioni / 22 ricevute / 521 colonne; 25/25). Suite
+completa al commit.
+
 ## 15 settembre 2026 — I tre difetti di Magic Start riparati (voce 148): il prompt resta, lo scopo si parla in 36 lingue, il titolo non spreca parole
 
 Fusa la **cura dei tre difetti** del collaudo (ramo claude/magic-start-difetti

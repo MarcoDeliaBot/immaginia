@@ -148,6 +148,13 @@
       "when": 1789346662563,
       "tag": "0020_versioni_intenzione",
       "breakpoints": true
+    },
+    {
+      "idx": 21,
+      "version": "7",
+      "when": 1789346722563,
+      "tag": "0021_rilettura_roadmap",
+      "breakpoints": true
     }
   ]
 }

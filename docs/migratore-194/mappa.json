@@ -1,20 +1,20 @@
 {
   "version": 1,
-  "commit": "5ac55d466c26a71faef79ef69635bfe63f305be5",
+  "commit": "9f1e08a5a50963d38296d21333ae268d24db5d01",
   "measures": {
-    "tables": 101,
-    "columns": 791,
+    "tables": 102,
+    "columns": 799,
     "multipleDdl": 438,
     "multipleIncludingSchema": 438,
     "conflictsDdl": 1,
     "conflictsIncludingSchema": 1,
-    "ddlStatements": 503,
+    "ddlStatements": 505,
     "outsideStatements": 309,
-    "outsideStatementsPercent": 61.43141153081511,
+    "outsideStatementsPercent": 61.18811881188119,
     "outsideColumns": 278,
-    "outsideColumnsPercent": 35.145385587863466,
+    "outsideColumnsPercent": 34.79349186483104,
     "futureStatements": 0,
-    "invisibleColumns": 278,
+    "invisibleColumns": 286,
     "files": [
       {
         "file": "src/db/schema.ts",
@@ -1629,6 +1629,30 @@
             "owner": "0020_versioni_intenzione"
           }
         ]
+      },
+      {
+        "idx": 21,
+        "version": "7",
+        "when": 1789346722563,
+        "tag": "0021_rilettura_roadmap",
+        "breakpoints": true,
+        "hash": "ede01924cbabbd00afd0a481ef0ff445a0a4d4a4a72621050c32ef166c53cbbb",
+        "statements": [
+          {
+            "parent": "A",
+            "file": "drizzle/0021_rilettura_roadmap.sql",
+            "line": 1,
+            "sql": "-- 0021 · voce 186 (incarico 14): il taccuino della rilettura delle lingue.\r\n-- Le firme «va bene» / «corretta» del pannello di rilettura delle bozze della\r\n-- roadmap pubblica. NON è il registro delle bozze — quello resta l'elenco\r\n-- BOZZE_NON_VERIFICATE nei contenuti, l'unico modo ammesso di togliere una\r\n-- lingua. Una riga per (locale, chiave), con l'eventuale testo corretto.\r\n-- Idempotente (IF NOT EXISTS). Applicata dal migratore 194.\r\n-- Rinumerata 0021 alla fusione (regola 6).\r\nCREATE TABLE IF NOT EXISTS \"roadmap_revisione\" (\r\n\t\"id\" text PRIMARY KEY,\r\n\t\"locale\" text NOT NULL,\r\n\t\"chiave\" text NOT NULL,\r\n\t\"stato\" text NOT NULL,\r\n\t\"testo\" text,\r\n\t\"autoreId\" text,\r\n\t\"createdAt\" timestamp DEFAULT now() NOT NULL,\r\n\t\"updatedAt\" timestamp DEFAULT now() NOT NULL\r\n);",
+            "owner": "0021_rilettura_roadmap"
+          },
+          {
+            "parent": "A",
+            "file": "drizzle/0021_rilettura_roadmap.sql",
+            "line": 18,
+            "sql": "CREATE UNIQUE INDEX IF NOT EXISTS \"roadmap_revisione_unica\" ON \"roadmap_revisione\" (\"locale\", \"chiave\");",
+            "owner": "0021_rilettura_roadmap"
+          }
+        ]
       }
     ],
     "statements": [
@@ -2989,6 +3013,20 @@
         "line": 8,
         "sql": "ALTER TABLE \"project_version\" ADD COLUMN IF NOT EXISTS \"dpi\" integer;",
         "owner": "0020_versioni_intenzione"
+      },
+      {
+        "parent": "A",
+        "file": "drizzle/0021_rilettura_roadmap.sql",
+        "line": 1,
+        "sql": "-- 0021 · voce 186 (incarico 14): il taccuino della rilettura delle lingue.\r\n-- Le firme «va bene» / «corretta» del pannello di rilettura delle bozze della\r\n-- roadmap pubblica. NON è il registro delle bozze — quello resta l'elenco\r\n-- BOZZE_NON_VERIFICATE nei contenuti, l'unico modo ammesso di togliere una\r\n-- lingua. Una riga per (locale, chiave), con l'eventuale testo corretto.\r\n-- Idempotente (IF NOT EXISTS). Applicata dal migratore 194.\r\n-- Rinumerata 0021 alla fusione (regola 6).\r\nCREATE TABLE IF NOT EXISTS \"roadmap_revisione\" (\r\n\t\"id\" text PRIMARY KEY,\r\n\t\"locale\" text NOT NULL,\r\n\t\"chiave\" text NOT NULL,\r\n\t\"stato\" text NOT NULL,\r\n\t\"testo\" text,\r\n\t\"autoreId\" text,\r\n\t\"createdAt\" timestamp DEFAULT now() NOT NULL,\r\n\t\"updatedAt\" timestamp DEFAULT now() NOT NULL\r\n);",
+        "owner": "0021_rilettura_roadmap"
+      },
+      {
+        "parent": "A",
+        "file": "drizzle/0021_rilettura_roadmap.sql",
+        "line": 18,
+        "sql": "CREATE UNIQUE INDEX IF NOT EXISTS \"roadmap_revisione_unica\" ON \"roadmap_revisione\" (\"locale\", \"chiave\");",
+        "owner": "0021_rilettura_roadmap"
       },
       {
         "parent": "B",
@@ -5470,6 +5508,11 @@
       {
         "schema": "public",
         "name": "libro_collaborativo",
+        "parent": "A"
+      },
+      {
+        "schema": "public",
+        "name": "roadmap_revisione",
         "parent": "A"
       },
       {
@@ -15338,6 +15381,126 @@
         "file": "drizzle/0012_assorbimento_dichiarate.sql",
         "line": 367,
         "owner": "0012_assorbimento_dichiarate"
+      },
+      {
+        "schema": "public",
+        "table": "roadmap_revisione",
+        "name": "autoreId",
+        "type": "text",
+        "declaredType": "text",
+        "nullable": true,
+        "default": null,
+        "constraints": "text",
+        "primary": false,
+        "parent": "A",
+        "file": "drizzle/0021_rilettura_roadmap.sql",
+        "line": 14,
+        "owner": "0021_rilettura_roadmap"
+      },
+      {
+        "schema": "public",
+        "table": "roadmap_revisione",
+        "name": "chiave",
+        "type": "text",
+        "declaredType": "text",
+        "nullable": false,
+        "default": null,
+        "constraints": "text NOT NULL",
+        "primary": false,
+        "parent": "A",
+        "file": "drizzle/0021_rilettura_roadmap.sql",
+        "line": 11,
+        "owner": "0021_rilettura_roadmap"
+      },
+      {
+        "schema": "public",
+        "table": "roadmap_revisione",
+        "name": "createdAt",
+        "type": "timestamp without time zone",
+        "declaredType": "timestamp",
+        "nullable": false,
+        "default": "now()",
+        "constraints": "timestamp DEFAULT now ( ) NOT NULL",
+        "primary": false,
+        "parent": "A",
+        "file": "drizzle/0021_rilettura_roadmap.sql",
+        "line": 15,
+        "owner": "0021_rilettura_roadmap"
+      },
+      {
+        "schema": "public",
+        "table": "roadmap_revisione",
+        "name": "id",
+        "type": "text",
+        "declaredType": "text",
+        "nullable": false,
+        "default": null,
+        "constraints": "text PRIMARY KEY",
+        "primary": true,
+        "parent": "A",
+        "file": "drizzle/0021_rilettura_roadmap.sql",
+        "line": 9,
+        "owner": "0021_rilettura_roadmap"
+      },
+      {
+        "schema": "public",
+        "table": "roadmap_revisione",
+        "name": "locale",
+        "type": "text",
+        "declaredType": "text",
+        "nullable": false,
+        "default": null,
+        "constraints": "text NOT NULL",
+        "primary": false,
+        "parent": "A",
+        "file": "drizzle/0021_rilettura_roadmap.sql",
+        "line": 10,
+        "owner": "0021_rilettura_roadmap"
+      },
+      {
+        "schema": "public",
+        "table": "roadmap_revisione",
+        "name": "stato",
+        "type": "text",
+        "declaredType": "text",
+        "nullable": false,
+        "default": null,
+        "constraints": "text NOT NULL",
+        "primary": false,
+        "parent": "A",
+        "file": "drizzle/0021_rilettura_roadmap.sql",
+        "line": 12,
+        "owner": "0021_rilettura_roadmap"
+      },
+      {
+        "schema": "public",
+        "table": "roadmap_revisione",
+        "name": "testo",
+        "type": "text",
+        "declaredType": "text",
+        "nullable": true,
+        "default": null,
+        "constraints": "text",
+        "primary": false,
+        "parent": "A",
+        "file": "drizzle/0021_rilettura_roadmap.sql",
+        "line": 13,
+        "owner": "0021_rilettura_roadmap"
+      },
+      {
+        "schema": "public",
+        "table": "roadmap_revisione",
+        "name": "updatedAt",
+        "type": "timestamp without time zone",
+        "declaredType": "timestamp",
+        "nullable": false,
+        "default": "now()",
+        "constraints": "timestamp DEFAULT now ( ) NOT NULL",
+        "primary": false,
+        "parent": "A",
+        "file": "drizzle/0021_rilettura_roadmap.sql",
+        "line": 16,
+        "owner": "0021_rilettura_roadmap"
       },
       {
         "schema": "public",
@@ -25660,6 +25823,126 @@
         "file": "drizzle/0020_versioni_intenzione.sql",
         "line": 8,
         "owner": "0020_versioni_intenzione"
+      },
+      {
+        "schema": "public",
+        "table": "roadmap_revisione",
+        "name": "id",
+        "type": "text",
+        "declaredType": "text",
+        "nullable": false,
+        "default": null,
+        "constraints": "text PRIMARY KEY",
+        "primary": true,
+        "parent": "A",
+        "file": "drizzle/0021_rilettura_roadmap.sql",
+        "line": 9,
+        "owner": "0021_rilettura_roadmap"
+      },
+      {
+        "schema": "public",
+        "table": "roadmap_revisione",
+        "name": "locale",
+        "type": "text",
+        "declaredType": "text",
+        "nullable": false,
+        "default": null,
+        "constraints": "text NOT NULL",
+        "primary": false,
+        "parent": "A",
+        "file": "drizzle/0021_rilettura_roadmap.sql",
+        "line": 10,
+        "owner": "0021_rilettura_roadmap"
+      },
+      {
+        "schema": "public",
+        "table": "roadmap_revisione",
+        "name": "chiave",
+        "type": "text",
+        "declaredType": "text",
+        "nullable": false,
+        "default": null,
+        "constraints": "text NOT NULL",
+        "primary": false,
+        "parent": "A",
+        "file": "drizzle/0021_rilettura_roadmap.sql",
+        "line": 11,
+        "owner": "0021_rilettura_roadmap"
+      },
+      {
+        "schema": "public",
+        "table": "roadmap_revisione",
+        "name": "stato",
+        "type": "text",
+        "declaredType": "text",
+        "nullable": false,
+        "default": null,
+        "constraints": "text NOT NULL",
+        "primary": false,
+        "parent": "A",
+        "file": "drizzle/0021_rilettura_roadmap.sql",
+        "line": 12,
+        "owner": "0021_rilettura_roadmap"
+      },
+      {
+        "schema": "public",
+        "table": "roadmap_revisione",
+        "name": "testo",
+        "type": "text",
+        "declaredType": "text",
+        "nullable": true,
+        "default": null,
+        "constraints": "text",
+        "primary": false,
+        "parent": "A",
+        "file": "drizzle/0021_rilettura_roadmap.sql",
+        "line": 13,
+        "owner": "0021_rilettura_roadmap"
+      },
+      {
+        "schema": "public",
+        "table": "roadmap_revisione",
+        "name": "autoreId",
+        "type": "text",
+        "declaredType": "text",
+        "nullable": true,
+        "default": null,
+        "constraints": "text",
+        "primary": false,
+        "parent": "A",
+        "file": "drizzle/0021_rilettura_roadmap.sql",
+        "line": 14,
+        "owner": "0021_rilettura_roadmap"
+      },
+      {
+        "schema": "public",
+        "table": "roadmap_revisione",
+        "name": "createdAt",
+        "type": "timestamp without time zone",
+        "declaredType": "timestamp",
+        "nullable": false,
+        "default": "now()",
+        "constraints": "timestamp DEFAULT now ( ) NOT NULL",
+        "primary": false,
+        "parent": "A",
+        "file": "drizzle/0021_rilettura_roadmap.sql",
+        "line": 15,
+        "owner": "0021_rilettura_roadmap"
+      },
+      {
+        "schema": "public",
+        "table": "roadmap_revisione",
+        "name": "updatedAt",
+        "type": "timestamp without time zone",
+        "declaredType": "timestamp",
+        "nullable": false,
+        "default": "now()",
+        "constraints": "timestamp DEFAULT now ( ) NOT NULL",
+        "primary": false,
+        "parent": "A",
+        "file": "drizzle/0021_rilettura_roadmap.sql",
+        "line": 16,
+        "owner": "0021_rilettura_roadmap"
       },
       {
         "schema": "public",
@@ -59789,6 +60072,182 @@
         "conflict": false
       },
       {
+        "column": "public.roadmap_revisione.autoreId",
+        "parents": [
+          {
+            "schema": "public",
+            "table": "roadmap_revisione",
+            "name": "autoreId",
+            "type": "text",
+            "declaredType": "text",
+            "nullable": true,
+            "default": null,
+            "constraints": "text",
+            "primary": false,
+            "parent": "A",
+            "file": "drizzle/0021_rilettura_roadmap.sql",
+            "line": 14,
+            "owner": "0021_rilettura_roadmap"
+          }
+        ],
+        "multiple": false,
+        "conflict": false
+      },
+      {
+        "column": "public.roadmap_revisione.chiave",
+        "parents": [
+          {
+            "schema": "public",
+            "table": "roadmap_revisione",
+            "name": "chiave",
+            "type": "text",
+            "declaredType": "text",
+            "nullable": false,
+            "default": null,
+            "constraints": "text NOT NULL",
+            "primary": false,
+            "parent": "A",
+            "file": "drizzle/0021_rilettura_roadmap.sql",
+            "line": 11,
+            "owner": "0021_rilettura_roadmap"
+          }
+        ],
+        "multiple": false,
+        "conflict": false
+      },
+      {
+        "column": "public.roadmap_revisione.createdAt",
+        "parents": [
+          {
+            "schema": "public",
+            "table": "roadmap_revisione",
+            "name": "createdAt",
+            "type": "timestamp without time zone",
+            "declaredType": "timestamp",
+            "nullable": false,
+            "default": "now()",
+            "constraints": "timestamp DEFAULT now ( ) NOT NULL",
+            "primary": false,
+            "parent": "A",
+            "file": "drizzle/0021_rilettura_roadmap.sql",
+            "line": 15,
+            "owner": "0021_rilettura_roadmap"
+          }
+        ],
+        "multiple": false,
+        "conflict": false
+      },
+      {
+        "column": "public.roadmap_revisione.id",
+        "parents": [
+          {
+            "schema": "public",
+            "table": "roadmap_revisione",
+            "name": "id",
+            "type": "text",
+            "declaredType": "text",
+            "nullable": false,
+            "default": null,
+            "constraints": "text PRIMARY KEY",
+            "primary": true,
+            "parent": "A",
+            "file": "drizzle/0021_rilettura_roadmap.sql",
+            "line": 9,
+            "owner": "0021_rilettura_roadmap"
+          }
+        ],
+        "multiple": false,
+        "conflict": false
+      },
+      {
+        "column": "public.roadmap_revisione.locale",
+        "parents": [
+          {
+            "schema": "public",
+            "table": "roadmap_revisione",
+            "name": "locale",
+            "type": "text",
+            "declaredType": "text",
+            "nullable": false,
+            "default": null,
+            "constraints": "text NOT NULL",
+            "primary": false,
+            "parent": "A",
+            "file": "drizzle/0021_rilettura_roadmap.sql",
+            "line": 10,
+            "owner": "0021_rilettura_roadmap"
+          }
+        ],
+        "multiple": false,
+        "conflict": false
+      },
+      {
+        "column": "public.roadmap_revisione.stato",
+        "parents": [
+          {
+            "schema": "public",
+            "table": "roadmap_revisione",
+            "name": "stato",
+            "type": "text",
+            "declaredType": "text",
+            "nullable": false,
+            "default": null,
+            "constraints": "text NOT NULL",
+            "primary": false,
+            "parent": "A",
+            "file": "drizzle/0021_rilettura_roadmap.sql",
+            "line": 12,
+            "owner": "0021_rilettura_roadmap"
+          }
+        ],
+        "multiple": false,
+        "conflict": false
+      },
+      {
+        "column": "public.roadmap_revisione.testo",
+        "parents": [
+          {
+            "schema": "public",
+            "table": "roadmap_revisione",
+            "name": "testo",
+            "type": "text",
+            "declaredType": "text",
+            "nullable": true,
+            "default": null,
+            "constraints": "text",
+            "primary": false,
+            "parent": "A",
+            "file": "drizzle/0021_rilettura_roadmap.sql",
+            "line": 13,
+            "owner": "0021_rilettura_roadmap"
+          }
+        ],
+        "multiple": false,
+        "conflict": false
+      },
+      {
+        "column": "public.roadmap_revisione.updatedAt",
+        "parents": [
+          {
+            "schema": "public",
+            "table": "roadmap_revisione",
+            "name": "updatedAt",
+            "type": "timestamp without time zone",
+            "declaredType": "timestamp",
+            "nullable": false,
+            "default": "now()",
+            "constraints": "timestamp DEFAULT now ( ) NOT NULL",
+            "primary": false,
+            "parent": "A",
+            "file": "drizzle/0021_rilettura_roadmap.sql",
+            "line": 16,
+            "owner": "0021_rilettura_roadmap"
+          }
+        ],
+        "multiple": false,
+        "conflict": false
+      },
+      {
         "column": "public.roadmap_vote.createdAt",
         "parents": [
           {
@@ -93351,6 +93810,182 @@
       "conflict": false
     },
     {
+      "column": "public.roadmap_revisione.autoreId",
+      "declarations": [
+        {
+          "schema": "public",
+          "table": "roadmap_revisione",
+          "name": "autoreId",
+          "type": "text",
+          "declaredType": "text",
+          "nullable": true,
+          "default": null,
+          "constraints": "text",
+          "primary": false,
+          "parent": "A",
+          "file": "drizzle/0021_rilettura_roadmap.sql",
+          "line": 14,
+          "owner": "0021_rilettura_roadmap"
+        }
+      ],
+      "multiple": false,
+      "conflict": false
+    },
+    {
+      "column": "public.roadmap_revisione.chiave",
+      "declarations": [
+        {
+          "schema": "public",
+          "table": "roadmap_revisione",
+          "name": "chiave",
+          "type": "text",
+          "declaredType": "text",
+          "nullable": false,
+          "default": null,
+          "constraints": "text NOT NULL",
+          "primary": false,
+          "parent": "A",
+          "file": "drizzle/0021_rilettura_roadmap.sql",
+          "line": 11,
+          "owner": "0021_rilettura_roadmap"
+        }
+      ],
+      "multiple": false,
+      "conflict": false
+    },
+    {
+      "column": "public.roadmap_revisione.createdAt",
+      "declarations": [
+        {
+          "schema": "public",
+          "table": "roadmap_revisione",
+          "name": "createdAt",
+          "type": "timestamp without time zone",
+          "declaredType": "timestamp",
+          "nullable": false,
+          "default": "now()",
+          "constraints": "timestamp DEFAULT now ( ) NOT NULL",
+          "primary": false,
+          "parent": "A",
+          "file": "drizzle/0021_rilettura_roadmap.sql",
+          "line": 15,
+          "owner": "0021_rilettura_roadmap"
+        }
+      ],
+      "multiple": false,
+      "conflict": false
+    },
+    {
+      "column": "public.roadmap_revisione.id",
+      "declarations": [
+        {
+          "schema": "public",
+          "table": "roadmap_revisione",
+          "name": "id",
+          "type": "text",
+          "declaredType": "text",
+          "nullable": false,
+          "default": null,
+          "constraints": "text PRIMARY KEY",
+          "primary": true,
+          "parent": "A",
+          "file": "drizzle/0021_rilettura_roadmap.sql",
+          "line": 9,
+          "owner": "0021_rilettura_roadmap"
+        }
+      ],
+      "multiple": false,
+      "conflict": false
+    },
+    {
+      "column": "public.roadmap_revisione.locale",
+      "declarations": [
+        {
+          "schema": "public",
+          "table": "roadmap_revisione",
+          "name": "locale",
+          "type": "text",
+          "declaredType": "text",
+          "nullable": false,
+          "default": null,
+          "constraints": "text NOT NULL",
+          "primary": false,
+          "parent": "A",
+          "file": "drizzle/0021_rilettura_roadmap.sql",
+          "line": 10,
+          "owner": "0021_rilettura_roadmap"
+        }
+      ],
+      "multiple": false,
+      "conflict": false
+    },
+    {
+      "column": "public.roadmap_revisione.stato",
+      "declarations": [
+        {
+          "schema": "public",
+          "table": "roadmap_revisione",
+          "name": "stato",
+          "type": "text",
+          "declaredType": "text",
+          "nullable": false,
+          "default": null,
+          "constraints": "text NOT NULL",
+          "primary": false,
+          "parent": "A",
+          "file": "drizzle/0021_rilettura_roadmap.sql",
+          "line": 12,
+          "owner": "0021_rilettura_roadmap"
+        }
+      ],
+      "multiple": false,
+      "conflict": false
+    },
+    {
+      "column": "public.roadmap_revisione.testo",
+      "declarations": [
+        {
+          "schema": "public",
+          "table": "roadmap_revisione",
+          "name": "testo",
+          "type": "text",
+          "declaredType": "text",
+          "nullable": true,
+          "default": null,
+          "constraints": "text",
+          "primary": false,
+          "parent": "A",
+          "file": "drizzle/0021_rilettura_roadmap.sql",
+          "line": 13,
+          "owner": "0021_rilettura_roadmap"
+        }
+      ],
+      "multiple": false,
+      "conflict": false
+    },
+    {
+      "column": "public.roadmap_revisione.updatedAt",
+      "declarations": [
+        {
+          "schema": "public",
+          "table": "roadmap_revisione",
+          "name": "updatedAt",
+          "type": "timestamp without time zone",
+          "declaredType": "timestamp",
+          "nullable": false,
+          "default": "now()",
+          "constraints": "timestamp DEFAULT now ( ) NOT NULL",
+          "primary": false,
+          "parent": "A",
+          "file": "drizzle/0021_rilettura_roadmap.sql",
+          "line": 16,
+          "owner": "0021_rilettura_roadmap"
+        }
+      ],
+      "multiple": false,
+      "conflict": false
+    },
+    {
       "column": "public.roadmap_vote.createdAt",
       "declarations": [
         {
@@ -102880,6 +103515,54 @@
       "action": "gia nello snapshot: vedi SQL generato"
     },
     {
+      "column": "public.roadmap_revisione.autoreId",
+      "snapshot": false,
+      "schema": false,
+      "action": "invisibile: nessuna istruzione"
+    },
+    {
+      "column": "public.roadmap_revisione.chiave",
+      "snapshot": false,
+      "schema": false,
+      "action": "invisibile: nessuna istruzione"
+    },
+    {
+      "column": "public.roadmap_revisione.createdAt",
+      "snapshot": false,
+      "schema": false,
+      "action": "invisibile: nessuna istruzione"
+    },
+    {
+      "column": "public.roadmap_revisione.id",
+      "snapshot": false,
+      "schema": false,
+      "action": "invisibile: nessuna istruzione"
+    },
+    {
+      "column": "public.roadmap_revisione.locale",
+      "snapshot": false,
+      "schema": false,
+      "action": "invisibile: nessuna istruzione"
+    },
+    {
+      "column": "public.roadmap_revisione.stato",
+      "snapshot": false,
+      "schema": false,
+      "action": "invisibile: nessuna istruzione"
+    },
+    {
+      "column": "public.roadmap_revisione.testo",
+      "snapshot": false,
+      "schema": false,
+      "action": "invisibile: nessuna istruzione"
+    },
+    {
+      "column": "public.roadmap_revisione.updatedAt",
+      "snapshot": false,
+      "schema": false,
+      "action": "invisibile: nessuna istruzione"
+    },
+    {
       "column": "public.roadmap_vote.createdAt",
       "snapshot": false,
       "schema": false,
@@ -105889,6 +106572,28 @@
           {
             "file": "drizzle/0020_versioni_intenzione.sql",
             "line": 8
+          }
+        ]
+      },
+      {
+        "parent": "A",
+        "sql": "-- 0021 · voce 186 (incarico 14): il taccuino della rilettura delle lingue.\r\n-- Le firme «va bene» / «corretta» del pannello di rilettura delle bozze della\r\n-- roadmap pubblica. NON è il registro delle bozze — quello resta l'elenco\r\n-- BOZZE_NON_VERIFICATE nei contenuti, l'unico modo ammesso di togliere una\r\n-- lingua. Una riga per (locale, chiave), con l'eventuale testo corretto.\r\n-- Idempotente (IF NOT EXISTS). Applicata dal migratore 194.\r\n-- Rinumerata 0021 alla fusione (regola 6).\r\nCREATE TABLE IF NOT EXISTS \"roadmap_revisione\" (\r\n\t\"id\" text PRIMARY KEY,\r\n\t\"locale\" text NOT NULL,\r\n\t\"chiave\" text NOT NULL,\r\n\t\"stato\" text NOT NULL,\r\n\t\"testo\" text,\r\n\t\"autoreId\" text,\r\n\t\"createdAt\" timestamp DEFAULT now() NOT NULL,\r\n\t\"updatedAt\" timestamp DEFAULT now() NOT NULL\r\n);",
+        "ddl": true,
+        "source": [
+          {
+            "file": "drizzle/0021_rilettura_roadmap.sql",
+            "line": 1
+          }
+        ]
+      },
+      {
+        "parent": "A",
+        "sql": "CREATE UNIQUE INDEX IF NOT EXISTS \"roadmap_revisione_unica\" ON \"roadmap_revisione\" (\"locale\", \"chiave\");",
+        "ddl": true,
+        "source": [
+          {
+            "file": "drizzle/0021_rilettura_roadmap.sql",
+            "line": 18
           }
         ]
       },
@@ -110511,6 +111216,11 @@
             },
             {
               "schema": "public",
+              "name": "roadmap_revisione",
+              "kind": "BASE TABLE"
+            },
+            {
+              "schema": "public",
               "name": "session",
               "kind": "BASE TABLE"
             },
@@ -118145,6 +118855,142 @@
             },
             {
               "schema": "public",
+              "table": "roadmap_revisione",
+              "name": "autoreId",
+              "type": "text",
+              "udt": "text",
+              "nullable": true,
+              "default": null,
+              "length": null,
+              "precision": null,
+              "scale": null,
+              "datetimePrecision": null,
+              "identity": "NO",
+              "generated": "NEVER",
+              "expression": null,
+              "collation": null
+            },
+            {
+              "schema": "public",
+              "table": "roadmap_revisione",
+              "name": "chiave",
+              "type": "text",
+              "udt": "text",
+              "nullable": false,
+              "default": null,
+              "length": null,
+              "precision": null,
+              "scale": null,
+              "datetimePrecision": null,
+              "identity": "NO",
+              "generated": "NEVER",
+              "expression": null,
+              "collation": null
+            },
+            {
+              "schema": "public",
+              "table": "roadmap_revisione",
+              "name": "createdAt",
+              "type": "timestamp without time zone",
+              "udt": "timestamp",
+              "nullable": false,
+              "default": "now()",
+              "length": null,
+              "precision": null,
+              "scale": null,
+              "datetimePrecision": 6,
+              "identity": "NO",
+              "generated": "NEVER",
+              "expression": null,
+              "collation": null
+            },
+            {
+              "schema": "public",
+              "table": "roadmap_revisione",
+              "name": "id",
+              "type": "text",
+              "udt": "text",
+              "nullable": false,
+              "default": null,
+              "length": null,
+              "precision": null,
+              "scale": null,
+              "datetimePrecision": null,
+              "identity": "NO",
+              "generated": "NEVER",
+              "expression": null,
+              "collation": null
+            },
+            {
+              "schema": "public",
+              "table": "roadmap_revisione",
+              "name": "locale",
+              "type": "text",
+              "udt": "text",
+              "nullable": false,
+              "default": null,
+              "length": null,
+              "precision": null,
+              "scale": null,
+              "datetimePrecision": null,
+              "identity": "NO",
+              "generated": "NEVER",
+              "expression": null,
+              "collation": null
+            },
+            {
+              "schema": "public",
+              "table": "roadmap_revisione",
+              "name": "stato",
+              "type": "text",
+              "udt": "text",
+              "nullable": false,
+              "default": null,
+              "length": null,
+              "precision": null,
+              "scale": null,
+              "datetimePrecision": null,
+              "identity": "NO",
+              "generated": "NEVER",
+              "expression": null,
+              "collation": null
+            },
+            {
+              "schema": "public",
+              "table": "roadmap_revisione",
+              "name": "testo",
+              "type": "text",
+              "udt": "text",
+              "nullable": true,
+              "default": null,
+              "length": null,
+              "precision": null,
+              "scale": null,
+              "datetimePrecision": null,
+              "identity": "NO",
+              "generated": "NEVER",
+              "expression": null,
+              "collation": null
+            },
+            {
+              "schema": "public",
+              "table": "roadmap_revisione",
+              "name": "updatedAt",
+              "type": "timestamp without time zone",
+              "udt": "timestamp",
+              "nullable": false,
+              "default": "now()",
+              "length": null,
+              "precision": null,
+              "scale": null,
+              "datetimePrecision": 6,
+              "identity": "NO",
+              "generated": "NEVER",
+              "expression": null,
+              "collation": null
+            },
+            {
+              "schema": "public",
               "table": "session",
               "name": "expires",
               "type": "timestamp without time zone",
@@ -123706,6 +124552,76 @@
             },
             {
               "schema": "public",
+              "table": "roadmap_revisione",
+              "name": "roadmap_revisione_chiave_not_null",
+              "kind": "n",
+              "definition": "NOT NULL chiave",
+              "validated": true,
+              "deferrable": false,
+              "deferred": false
+            },
+            {
+              "schema": "public",
+              "table": "roadmap_revisione",
+              "name": "roadmap_revisione_createdAt_not_null",
+              "kind": "n",
+              "definition": "NOT NULL \"createdAt\"",
+              "validated": true,
+              "deferrable": false,
+              "deferred": false
+            },
+            {
+              "schema": "public",
+              "table": "roadmap_revisione",
+              "name": "roadmap_revisione_id_not_null",
+              "kind": "n",
+              "definition": "NOT NULL id",
+              "validated": true,
+              "deferrable": false,
+              "deferred": false
+            },
+            {
+              "schema": "public",
+              "table": "roadmap_revisione",
+              "name": "roadmap_revisione_locale_not_null",
+              "kind": "n",
+              "definition": "NOT NULL locale",
+              "validated": true,
+              "deferrable": false,
+              "deferred": false
+            },
+            {
+              "schema": "public",
+              "table": "roadmap_revisione",
+              "name": "roadmap_revisione_pkey",
+              "kind": "p",
+              "definition": "PRIMARY KEY (id)",
+              "validated": true,
+              "deferrable": false,
+              "deferred": false
+            },
+            {
+              "schema": "public",
+              "table": "roadmap_revisione",
+              "name": "roadmap_revisione_stato_not_null",
+              "kind": "n",
+              "definition": "NOT NULL stato",
+              "validated": true,
+              "deferrable": false,
+              "deferred": false
+            },
+            {
+              "schema": "public",
+              "table": "roadmap_revisione",
+              "name": "roadmap_revisione_updatedAt_not_null",
+              "kind": "n",
+              "definition": "NOT NULL \"updatedAt\"",
+              "validated": true,
+              "deferrable": false,
+              "deferred": false
+            },
+            {
+              "schema": "public",
               "table": "session",
               "name": "session_expires_not_null",
               "kind": "n",
@@ -125288,6 +126204,22 @@
             },
             {
               "schema": "public",
+              "table": "roadmap_revisione",
+              "name": "roadmap_revisione_pkey",
+              "definition": "CREATE UNIQUE INDEX roadmap_revisione_pkey ON public.roadmap_revisione USING btree (id)",
+              "valid": true,
+              "ready": true
+            },
+            {
+              "schema": "public",
+              "table": "roadmap_revisione",
+              "name": "roadmap_revisione_unica",
+              "definition": "CREATE UNIQUE INDEX roadmap_revisione_unica ON public.roadmap_revisione USING btree (locale, chiave)",
+              "valid": true,
+              "ready": true
+            },
+            {
+              "schema": "public",
               "table": "session",
               "name": "session_pkey",
               "definition": "CREATE UNIQUE INDEX session_pkey ON public.session USING btree (\"sessionToken\")",
@@ -125871,6 +126803,11 @@
             {
               "schema": "public",
               "name": "richiesta_contatto",
+              "kind": "BASE TABLE"
+            },
+            {
+              "schema": "public",
+              "name": "roadmap_revisione",
               "kind": "BASE TABLE"
             },
             {
@@ -136932,6 +137869,142 @@
             },
             {
               "schema": "public",
+              "table": "roadmap_revisione",
+              "name": "autoreId",
+              "type": "text",
+              "udt": "text",
+              "nullable": true,
+              "default": null,
+              "length": null,
+              "precision": null,
+              "scale": null,
+              "datetimePrecision": null,
+              "identity": "NO",
+              "generated": "NEVER",
+              "expression": null,
+              "collation": null
+            },
+            {
+              "schema": "public",
+              "table": "roadmap_revisione",
+              "name": "chiave",
+              "type": "text",
+              "udt": "text",
+              "nullable": false,
+              "default": null,
+              "length": null,
+              "precision": null,
+              "scale": null,
+              "datetimePrecision": null,
+              "identity": "NO",
+              "generated": "NEVER",
+              "expression": null,
+              "collation": null
+            },
+            {
+              "schema": "public",
+              "table": "roadmap_revisione",
+              "name": "createdAt",
+              "type": "timestamp without time zone",
+              "udt": "timestamp",
+              "nullable": false,
+              "default": "now()",
+              "length": null,
+              "precision": null,
+              "scale": null,
+              "datetimePrecision": 6,
+              "identity": "NO",
+              "generated": "NEVER",
+              "expression": null,
+              "collation": null
+            },
+            {
+              "schema": "public",
+              "table": "roadmap_revisione",
+              "name": "id",
+              "type": "text",
+              "udt": "text",
+              "nullable": false,
+              "default": null,
+              "length": null,
+              "precision": null,
+              "scale": null,
+              "datetimePrecision": null,
+              "identity": "NO",
+              "generated": "NEVER",
+              "expression": null,
+              "collation": null
+            },
+            {
+              "schema": "public",
+              "table": "roadmap_revisione",
+              "name": "locale",
+              "type": "text",
+              "udt": "text",
+              "nullable": false,
+              "default": null,
+              "length": null,
+              "precision": null,
+              "scale": null,
+              "datetimePrecision": null,
+              "identity": "NO",
+              "generated": "NEVER",
+              "expression": null,
+              "collation": null
+            },
+            {
+              "schema": "public",
+              "table": "roadmap_revisione",
+              "name": "stato",
+              "type": "text",
+              "udt": "text",
+              "nullable": false,
+              "default": null,
+              "length": null,
+              "precision": null,
+              "scale": null,
+              "datetimePrecision": null,
+              "identity": "NO",
+              "generated": "NEVER",
+              "expression": null,
+              "collation": null
+            },
+            {
+              "schema": "public",
+              "table": "roadmap_revisione",
+              "name": "testo",
+              "type": "text",
+              "udt": "text",
+              "nullable": true,
+              "default": null,
+              "length": null,
+              "precision": null,
+              "scale": null,
+              "datetimePrecision": null,
+              "identity": "NO",
+              "generated": "NEVER",
+              "expression": null,
+              "collation": null
+            },
+            {
+              "schema": "public",
+              "table": "roadmap_revisione",
+              "name": "updatedAt",
+              "type": "timestamp without time zone",
+              "udt": "timestamp",
+              "nullable": false,
+              "default": "now()",
+              "length": null,
+              "precision": null,
+              "scale": null,
+              "datetimePrecision": 6,
+              "identity": "NO",
+              "generated": "NEVER",
+              "expression": null,
+              "collation": null
+            },
+            {
+              "schema": "public",
               "table": "roadmap_vote",
               "name": "createdAt",
               "type": "timestamp without time zone",
@@ -145721,6 +146794,76 @@
             },
             {
               "schema": "public",
+              "table": "roadmap_revisione",
+              "name": "roadmap_revisione_chiave_not_null",
+              "kind": "n",
+              "definition": "NOT NULL chiave",
+              "validated": true,
+              "deferrable": false,
+              "deferred": false
+            },
+            {
+              "schema": "public",
+              "table": "roadmap_revisione",
+              "name": "roadmap_revisione_createdAt_not_null",
+              "kind": "n",
+              "definition": "NOT NULL \"createdAt\"",
+              "validated": true,
+              "deferrable": false,
+              "deferred": false
+            },
+            {
+              "schema": "public",
+              "table": "roadmap_revisione",
+              "name": "roadmap_revisione_id_not_null",
+              "kind": "n",
+              "definition": "NOT NULL id",
+              "validated": true,
+              "deferrable": false,
+              "deferred": false
+            },
+            {
+              "schema": "public",
+              "table": "roadmap_revisione",
+              "name": "roadmap_revisione_locale_not_null",
+              "kind": "n",
+              "definition": "NOT NULL locale",
+              "validated": true,
+              "deferrable": false,
+              "deferred": false
+            },
+            {
+              "schema": "public",
+              "table": "roadmap_revisione",
+              "name": "roadmap_revisione_pkey",
+              "kind": "p",
+              "definition": "PRIMARY KEY (id)",
+              "validated": true,
+              "deferrable": false,
+              "deferred": false
+            },
+            {
+              "schema": "public",
+              "table": "roadmap_revisione",
+              "name": "roadmap_revisione_stato_not_null",
+              "kind": "n",
+              "definition": "NOT NULL stato",
+              "validated": true,
+              "deferrable": false,
+              "deferred": false
+            },
+            {
+              "schema": "public",
+              "table": "roadmap_revisione",
+              "name": "roadmap_revisione_updatedAt_not_null",
+              "kind": "n",
+              "definition": "NOT NULL \"updatedAt\"",
+              "validated": true,
+              "deferrable": false,
+              "deferred": false
+            },
+            {
+              "schema": "public",
               "table": "roadmap_vote",
               "name": "roadmap_vote_createdAt_not_null",
               "kind": "n",
@@ -148531,6 +149674,22 @@
             },
             {
               "schema": "public",
+              "table": "roadmap_revisione",
+              "name": "roadmap_revisione_pkey",
+              "definition": "CREATE UNIQUE INDEX roadmap_revisione_pkey ON public.roadmap_revisione USING btree (id)",
+              "valid": true,
+              "ready": true
+            },
+            {
+              "schema": "public",
+              "table": "roadmap_revisione",
+              "name": "roadmap_revisione_unica",
+              "definition": "CREATE UNIQUE INDEX roadmap_revisione_unica ON public.roadmap_revisione USING btree (locale, chiave)",
+              "valid": true,
+              "ready": true
+            },
+            {
+              "schema": "public",
               "table": "roadmap_vote",
               "name": "roadmap_vote_pkey",
               "definition": "CREATE UNIQUE INDEX roadmap_vote_pkey ON public.roadmap_vote USING btree (id)",
@@ -149234,6 +150393,11 @@
             {
               "schema": "public",
               "name": "richiesta_contatto",
+              "kind": "BASE TABLE"
+            },
+            {
+              "schema": "public",
+              "name": "roadmap_revisione",
               "kind": "BASE TABLE"
             },
             {
@@ -160300,6 +161464,142 @@
             },
             {
               "schema": "public",
+              "table": "roadmap_revisione",
+              "name": "autoreId",
+              "type": "text",
+              "udt": "text",
+              "nullable": true,
+              "default": null,
+              "length": null,
+              "precision": null,
+              "scale": null,
+              "datetimePrecision": null,
+              "identity": "NO",
+              "generated": "NEVER",
+              "expression": null,
+              "collation": null
+            },
+            {
+              "schema": "public",
+              "table": "roadmap_revisione",
+              "name": "chiave",
+              "type": "text",
+              "udt": "text",
+              "nullable": false,
+              "default": null,
+              "length": null,
+              "precision": null,
+              "scale": null,
+              "datetimePrecision": null,
+              "identity": "NO",
+              "generated": "NEVER",
+              "expression": null,
+              "collation": null
+            },
+            {
+              "schema": "public",
+              "table": "roadmap_revisione",
+              "name": "createdAt",
+              "type": "timestamp without time zone",
+              "udt": "timestamp",
+              "nullable": false,
+              "default": "now()",
+              "length": null,
+              "precision": null,
+              "scale": null,
+              "datetimePrecision": 6,
+              "identity": "NO",
+              "generated": "NEVER",
+              "expression": null,
+              "collation": null
+            },
+            {
+              "schema": "public",
+              "table": "roadmap_revisione",
+              "name": "id",
+              "type": "text",
+              "udt": "text",
+              "nullable": false,
+              "default": null,
+              "length": null,
+              "precision": null,
+              "scale": null,
+              "datetimePrecision": null,
+              "identity": "NO",
+              "generated": "NEVER",
+              "expression": null,
+              "collation": null
+            },
+            {
+              "schema": "public",
+              "table": "roadmap_revisione",
+              "name": "locale",
+              "type": "text",
+              "udt": "text",
+              "nullable": false,
+              "default": null,
+              "length": null,
+              "precision": null,
+              "scale": null,
+              "datetimePrecision": null,
+              "identity": "NO",
+              "generated": "NEVER",
+              "expression": null,
+              "collation": null
+            },
+            {
+              "schema": "public",
+              "table": "roadmap_revisione",
+              "name": "stato",
+              "type": "text",
+              "udt": "text",
+              "nullable": false,
+              "default": null,
+              "length": null,
+              "precision": null,
+              "scale": null,
+              "datetimePrecision": null,
+              "identity": "NO",
+              "generated": "NEVER",
+              "expression": null,
+              "collation": null
+            },
+            {
+              "schema": "public",
+              "table": "roadmap_revisione",
+              "name": "testo",
+              "type": "text",
+              "udt": "text",
+              "nullable": true,
+              "default": null,
+              "length": null,
+              "precision": null,
+              "scale": null,
+              "datetimePrecision": null,
+              "identity": "NO",
+              "generated": "NEVER",
+              "expression": null,
+              "collation": null
+            },
+            {
+              "schema": "public",
+              "table": "roadmap_revisione",
+              "name": "updatedAt",
+              "type": "timestamp without time zone",
+              "udt": "timestamp",
+              "nullable": false,
+              "default": "now()",
+              "length": null,
+              "precision": null,
+              "scale": null,
+              "datetimePrecision": 6,
+              "identity": "NO",
+              "generated": "NEVER",
+              "expression": null,
+              "collation": null
+            },
+            {
+              "schema": "public",
               "table": "roadmap_vote",
               "name": "createdAt",
               "type": "timestamp without time zone",
@@ -169174,6 +170474,76 @@
             },
             {
               "schema": "public",
+              "table": "roadmap_revisione",
+              "name": "roadmap_revisione_chiave_not_null",
+              "kind": "n",
+              "definition": "NOT NULL chiave",
+              "validated": true,
+              "deferrable": false,
+              "deferred": false
+            },
+            {
+              "schema": "public",
+              "table": "roadmap_revisione",
+              "name": "roadmap_revisione_createdAt_not_null",
+              "kind": "n",
+              "definition": "NOT NULL \"createdAt\"",
+              "validated": true,
+              "deferrable": false,
+              "deferred": false
+            },
+            {
+              "schema": "public",
+              "table": "roadmap_revisione",
+              "name": "roadmap_revisione_id_not_null",
+              "kind": "n",
+              "definition": "NOT NULL id",
+              "validated": true,
+              "deferrable": false,
+              "deferred": false
+            },
+            {
+              "schema": "public",
+              "table": "roadmap_revisione",
+              "name": "roadmap_revisione_locale_not_null",
+              "kind": "n",
+              "definition": "NOT NULL locale",
+              "validated": true,
+              "deferrable": false,
+              "deferred": false
+            },
+            {
+              "schema": "public",
+              "table": "roadmap_revisione",
+              "name": "roadmap_revisione_pkey",
+              "kind": "p",
+              "definition": "PRIMARY KEY (id)",
+              "validated": true,
+              "deferrable": false,
+              "deferred": false
+            },
+            {
+              "schema": "public",
+              "table": "roadmap_revisione",
+              "name": "roadmap_revisione_stato_not_null",
+              "kind": "n",
+              "definition": "NOT NULL stato",
+              "validated": true,
+              "deferrable": false,
+              "deferred": false
+            },
+            {
+              "schema": "public",
+              "table": "roadmap_revisione",
+              "name": "roadmap_revisione_updatedAt_not_null",
+              "kind": "n",
+              "definition": "NOT NULL \"updatedAt\"",
+              "validated": true,
+              "deferrable": false,
+              "deferred": false
+            },
+            {
+              "schema": "public",
               "table": "roadmap_vote",
               "name": "roadmap_vote_createdAt_not_null",
               "kind": "n",
@@ -172039,6 +173409,22 @@
               "table": "richiesta_contatto",
               "name": "richiesta_contatto_pkey",
               "definition": "CREATE UNIQUE INDEX richiesta_contatto_pkey ON public.richiesta_contatto USING btree (id)",
+              "valid": true,
+              "ready": true
+            },
+            {
+              "schema": "public",
+              "table": "roadmap_revisione",
+              "name": "roadmap_revisione_pkey",
+              "definition": "CREATE UNIQUE INDEX roadmap_revisione_pkey ON public.roadmap_revisione USING btree (id)",
+              "valid": true,
+              "ready": true
+            },
+            {
+              "schema": "public",
+              "table": "roadmap_revisione",
+              "name": "roadmap_revisione_unica",
+              "definition": "CREATE UNIQUE INDEX roadmap_revisione_unica ON public.roadmap_revisione USING btree (locale, chiave)",
               "valid": true,
               "ready": true
             },
@@ -172767,6 +174153,11 @@
             },
             {
               "schema": "public",
+              "name": "roadmap_revisione",
+              "kind": "BASE TABLE"
+            },
+            {
+              "schema": "public",
               "name": "roadmap_vote",
               "kind": "BASE TABLE"
             },
@@ -183829,6 +185220,142 @@
             },
             {
               "schema": "public",
+              "table": "roadmap_revisione",
+              "name": "autoreId",
+              "type": "text",
+              "udt": "text",
+              "nullable": true,
+              "default": null,
+              "length": null,
+              "precision": null,
+              "scale": null,
+              "datetimePrecision": null,
+              "identity": "NO",
+              "generated": "NEVER",
+              "expression": null,
+              "collation": null
+            },
+            {
+              "schema": "public",
+              "table": "roadmap_revisione",
+              "name": "chiave",
+              "type": "text",
+              "udt": "text",
+              "nullable": false,
+              "default": null,
+              "length": null,
+              "precision": null,
+              "scale": null,
+              "datetimePrecision": null,
+              "identity": "NO",
+              "generated": "NEVER",
+              "expression": null,
+              "collation": null
+            },
+            {
+              "schema": "public",
+              "table": "roadmap_revisione",
+              "name": "createdAt",
+              "type": "timestamp without time zone",
+              "udt": "timestamp",
+              "nullable": false,
+              "default": "now()",
+              "length": null,
+              "precision": null,
+              "scale": null,
+              "datetimePrecision": 6,
+              "identity": "NO",
+              "generated": "NEVER",
+              "expression": null,
+              "collation": null
+            },
+            {
+              "schema": "public",
+              "table": "roadmap_revisione",
+              "name": "id",
+              "type": "text",
+              "udt": "text",
+              "nullable": false,
+              "default": null,
+              "length": null,
+              "precision": null,
+              "scale": null,
+              "datetimePrecision": null,
+              "identity": "NO",
+              "generated": "NEVER",
+              "expression": null,
+              "collation": null
+            },
+            {
+              "schema": "public",
+              "table": "roadmap_revisione",
+              "name": "locale",
+              "type": "text",
+              "udt": "text",
+              "nullable": false,
+              "default": null,
+              "length": null,
+              "precision": null,
+              "scale": null,
+              "datetimePrecision": null,
+              "identity": "NO",
+              "generated": "NEVER",
+              "expression": null,
+              "collation": null
+            },
+            {
+              "schema": "public",
+              "table": "roadmap_revisione",
+              "name": "stato",
+              "type": "text",
+              "udt": "text",
+              "nullable": false,
+              "default": null,
+              "length": null,
+              "precision": null,
+              "scale": null,
+              "datetimePrecision": null,
+              "identity": "NO",
+              "generated": "NEVER",
+              "expression": null,
+              "collation": null
+            },
+            {
+              "schema": "public",
+              "table": "roadmap_revisione",
+              "name": "testo",
+              "type": "text",
+              "udt": "text",
+              "nullable": true,
+              "default": null,
+              "length": null,
+              "precision": null,
+              "scale": null,
+              "datetimePrecision": null,
+              "identity": "NO",
+              "generated": "NEVER",
+              "expression": null,
+              "collation": null
+            },
+            {
+              "schema": "public",
+              "table": "roadmap_revisione",
+              "name": "updatedAt",
+              "type": "timestamp without time zone",
+              "udt": "timestamp",
+              "nullable": false,
+              "default": "now()",
+              "length": null,
+              "precision": null,
+              "scale": null,
+              "datetimePrecision": 6,
+              "identity": "NO",
+              "generated": "NEVER",
+              "expression": null,
+              "collation": null
+            },
+            {
+              "schema": "public",
               "table": "roadmap_vote",
               "name": "createdAt",
               "type": "timestamp without time zone",
@@ -192703,6 +194230,76 @@
             },
             {
               "schema": "public",
+              "table": "roadmap_revisione",
+              "name": "roadmap_revisione_chiave_not_null",
+              "kind": "n",
+              "definition": "NOT NULL chiave",
+              "validated": true,
+              "deferrable": false,
+              "deferred": false
+            },
+            {
+              "schema": "public",
+              "table": "roadmap_revisione",
+              "name": "roadmap_revisione_createdAt_not_null",
+              "kind": "n",
+              "definition": "NOT NULL \"createdAt\"",
+              "validated": true,
+              "deferrable": false,
+              "deferred": false
+            },
+            {
+              "schema": "public",
+              "table": "roadmap_revisione",
+              "name": "roadmap_revisione_id_not_null",
+              "kind": "n",
+              "definition": "NOT NULL id",
+              "validated": true,
+              "deferrable": false,
+              "deferred": false
+            },
+            {
+              "schema": "public",
+              "table": "roadmap_revisione",
+              "name": "roadmap_revisione_locale_not_null",
+              "kind": "n",
+              "definition": "NOT NULL locale",
+              "validated": true,
+              "deferrable": false,
+              "deferred": false
+            },
+            {
+              "schema": "public",
+              "table": "roadmap_revisione",
+              "name": "roadmap_revisione_pkey",
+              "kind": "p",
+              "definition": "PRIMARY KEY (id)",
+              "validated": true,
+              "deferrable": false,
+              "deferred": false
+            },
+            {
+              "schema": "public",
+              "table": "roadmap_revisione",
+              "name": "roadmap_revisione_stato_not_null",
+              "kind": "n",
+              "definition": "NOT NULL stato",
+              "validated": true,
+              "deferrable": false,
+              "deferred": false
+            },
+            {
+              "schema": "public",
+              "table": "roadmap_revisione",
+              "name": "roadmap_revisione_updatedAt_not_null",
+              "kind": "n",
+              "definition": "NOT NULL \"updatedAt\"",
+              "validated": true,
+              "deferrable": false,
+              "deferred": false
+            },
+            {
+              "schema": "public",
               "table": "roadmap_vote",
               "name": "roadmap_vote_createdAt_not_null",
               "kind": "n",
@@ -195568,6 +197165,22 @@
               "table": "richiesta_contatto",
               "name": "richiesta_contatto_pkey",
               "definition": "CREATE UNIQUE INDEX richiesta_contatto_pkey ON public.richiesta_contatto USING btree (id)",
+              "valid": true,
+              "ready": true
+            },
+            {
+              "schema": "public",
+              "table": "roadmap_revisione",
+              "name": "roadmap_revisione_pkey",
+              "definition": "CREATE UNIQUE INDEX roadmap_revisione_pkey ON public.roadmap_revisione USING btree (id)",
+              "valid": true,
+              "ready": true
+            },
+            {
+              "schema": "public",
+              "table": "roadmap_revisione",
+              "name": "roadmap_revisione_unica",
+              "definition": "CREATE UNIQUE INDEX roadmap_revisione_unica ON public.roadmap_revisione USING btree (locale, chiave)",
               "valid": true,
               "ready": true
             },
@@ -201989,12 +203602,12 @@
           "tables": {},
           "columns": {}
         },
-        "id": "e3eedea1-d6e4-4752-8437-c7037e2c929e",
+        "id": "f297419c-8ea7-4e2c-b508-90e91b6561db",
         "prevId": "00000000-0000-0000-0000-000000000000"
       },
       "previous": {
-        "id": "71cb987f-fbf9-47e3-99b9-f95322a2d5d7",
-        "prevId": "4a9d1c18-bd8d-4b2c-8477-b3e4db333e27",
+        "id": "66f61040-b60b-41f6-8316-124f6f176052",
+        "prevId": "71cb987f-fbf9-47e3-99b9-f95322a2d5d7",
         "version": "7",
         "dialect": "postgresql",
         "tables": {
@@ -216217,6 +217830,11 @@
         },
         {
           "schema": "public",
+          "name": "roadmap_revisione",
+          "kind": "BASE TABLE"
+        },
+        {
+          "schema": "public",
           "name": "roadmap_vote",
           "kind": "BASE TABLE"
         },
@@ -227279,6 +228897,142 @@
         },
         {
           "schema": "public",
+          "table": "roadmap_revisione",
+          "name": "autoreId",
+          "type": "text",
+          "udt": "text",
+          "nullable": true,
+          "default": null,
+          "length": null,
+          "precision": null,
+          "scale": null,
+          "datetimePrecision": null,
+          "identity": "NO",
+          "generated": "NEVER",
+          "expression": null,
+          "collation": null
+        },
+        {
+          "schema": "public",
+          "table": "roadmap_revisione",
+          "name": "chiave",
+          "type": "text",
+          "udt": "text",
+          "nullable": false,
+          "default": null,
+          "length": null,
+          "precision": null,
+          "scale": null,
+          "datetimePrecision": null,
+          "identity": "NO",
+          "generated": "NEVER",
+          "expression": null,
+          "collation": null
+        },
+        {
+          "schema": "public",
+          "table": "roadmap_revisione",
+          "name": "createdAt",
+          "type": "timestamp without time zone",
+          "udt": "timestamp",
+          "nullable": false,
+          "default": "now()",
+          "length": null,
+          "precision": null,
+          "scale": null,
+          "datetimePrecision": 6,
+          "identity": "NO",
+          "generated": "NEVER",
+          "expression": null,
+          "collation": null
+        },
+        {
+          "schema": "public",
+          "table": "roadmap_revisione",
+          "name": "id",
+          "type": "text",
+          "udt": "text",
+          "nullable": false,
+          "default": null,
+          "length": null,
+          "precision": null,
+          "scale": null,
+          "datetimePrecision": null,
+          "identity": "NO",
+          "generated": "NEVER",
+          "expression": null,
+          "collation": null
+        },
+        {
+          "schema": "public",
+          "table": "roadmap_revisione",
+          "name": "locale",
+          "type": "text",
+          "udt": "text",
+          "nullable": false,
+          "default": null,
+          "length": null,
+          "precision": null,
+          "scale": null,
+          "datetimePrecision": null,
+          "identity": "NO",
+          "generated": "NEVER",
+          "expression": null,
+          "collation": null
+        },
+        {
+          "schema": "public",
+          "table": "roadmap_revisione",
+          "name": "stato",
+          "type": "text",
+          "udt": "text",
+          "nullable": false,
+          "default": null,
+          "length": null,
+          "precision": null,
+          "scale": null,
+          "datetimePrecision": null,
+          "identity": "NO",
+          "generated": "NEVER",
+          "expression": null,
+          "collation": null
+        },
+        {
+          "schema": "public",
+          "table": "roadmap_revisione",
+          "name": "testo",
+          "type": "text",
+          "udt": "text",
+          "nullable": true,
+          "default": null,
+          "length": null,
+          "precision": null,
+          "scale": null,
+          "datetimePrecision": null,
+          "identity": "NO",
+          "generated": "NEVER",
+          "expression": null,
+          "collation": null
+        },
+        {
+          "schema": "public",
+          "table": "roadmap_revisione",
+          "name": "updatedAt",
+          "type": "timestamp without time zone",
+          "udt": "timestamp",
+          "nullable": false,
+          "default": "now()",
+          "length": null,
+          "precision": null,
+          "scale": null,
+          "datetimePrecision": 6,
+          "identity": "NO",
+          "generated": "NEVER",
+          "expression": null,
+          "collation": null
+        },
+        {
+          "schema": "public",
           "table": "roadmap_vote",
           "name": "createdAt",
           "type": "timestamp without time zone",
@@ -236153,6 +237907,76 @@
         },
         {
           "schema": "public",
+          "table": "roadmap_revisione",
+          "name": "roadmap_revisione_chiave_not_null",
+          "kind": "n",
+          "definition": "NOT NULL chiave",
+          "validated": true,
+          "deferrable": false,
+          "deferred": false
+        },
+        {
+          "schema": "public",
+          "table": "roadmap_revisione",
+          "name": "roadmap_revisione_createdAt_not_null",
+          "kind": "n",
+          "definition": "NOT NULL \"createdAt\"",
+          "validated": true,
+          "deferrable": false,
+          "deferred": false
+        },
+        {
+          "schema": "public",
+          "table": "roadmap_revisione",
+          "name": "roadmap_revisione_id_not_null",
+          "kind": "n",
+          "definition": "NOT NULL id",
+          "validated": true,
+          "deferrable": false,
+          "deferred": false
+        },
+        {
+          "schema": "public",
+          "table": "roadmap_revisione",
+          "name": "roadmap_revisione_locale_not_null",
+          "kind": "n",
+          "definition": "NOT NULL locale",
+          "validated": true,
+          "deferrable": false,
+          "deferred": false
+        },
+        {
+          "schema": "public",
+          "table": "roadmap_revisione",
+          "name": "roadmap_revisione_pkey",
+          "kind": "p",
+          "definition": "PRIMARY KEY (id)",
+          "validated": true,
+          "deferrable": false,
+          "deferred": false
+        },
+        {
+          "schema": "public",
+          "table": "roadmap_revisione",
+          "name": "roadmap_revisione_stato_not_null",
+          "kind": "n",
+          "definition": "NOT NULL stato",
+          "validated": true,
+          "deferrable": false,
+          "deferred": false
+        },
+        {
+          "schema": "public",
+          "table": "roadmap_revisione",
+          "name": "roadmap_revisione_updatedAt_not_null",
+          "kind": "n",
+          "definition": "NOT NULL \"updatedAt\"",
+          "validated": true,
+          "deferrable": false,
+          "deferred": false
+        },
+        {
+          "schema": "public",
           "table": "roadmap_vote",
           "name": "roadmap_vote_createdAt_not_null",
           "kind": "n",
@@ -239018,6 +240842,22 @@
           "table": "richiesta_contatto",
           "name": "richiesta_contatto_pkey",
           "definition": "CREATE UNIQUE INDEX richiesta_contatto_pkey ON public.richiesta_contatto USING btree (id)",
+          "valid": true,
+          "ready": true
+        },
+        {
+          "schema": "public",
+          "table": "roadmap_revisione",
+          "name": "roadmap_revisione_pkey",
+          "definition": "CREATE UNIQUE INDEX roadmap_revisione_pkey ON public.roadmap_revisione USING btree (id)",
+          "valid": true,
+          "ready": true
+        },
+        {
+          "schema": "public",
+          "table": "roadmap_revisione",
+          "name": "roadmap_revisione_unica",
+          "definition": "CREATE UNIQUE INDEX roadmap_revisione_unica ON public.roadmap_revisione USING btree (locale, chiave)",
           "valid": true,
           "ready": true
         },
