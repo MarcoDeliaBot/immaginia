@@ -185,7 +185,7 @@ export const TextSidebar = ({
         </div>
 
         {/* Coppie curate #138: due testi veri, indipendenti e modificabili. */}
-        <section className="border-t border-slate-100 px-4 py-5" aria-labelledby="font-pairings-title">
+        <section className="border-t border-slate-100 px-4 py-5 dark:border-border" aria-labelledby="font-pairings-title">
           <div>
             <h2 id="font-pairings-title" className="text-[14px] font-semibold text-foreground">
               {t("font.title")} × {t("text.styles")}
@@ -226,7 +226,7 @@ export const TextSidebar = ({
                 data-testid={`font-pairing-${pairing.id}`}
                 aria-label={`${pairing.titleFont} + ${pairing.bodyFont}`}
                 onClick={() => addPairing(pairing.id)}
-                className="group relative min-h-[116px] overflow-hidden rounded-2xl border border-slate-200/80 bg-gradient-to-b from-white to-slate-50/75 p-3.5 text-left shadow-[0_10px_24px_-22px_rgba(15,23,42,0.75)] transition duration-150 hover:-translate-y-0.5 hover:border-primary/50 hover:shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-violet-500 focus-visible:ring-offset-2"
+                className="group relative min-h-[116px] overflow-hidden rounded-2xl border border-slate-200/80 bg-gradient-to-b from-white to-slate-50/75 dark:border-border dark:from-card dark:to-card p-3.5 text-left shadow-[0_10px_24px_-22px_rgba(15,23,42,0.75)] transition duration-150 hover:-translate-y-0.5 hover:border-primary/50 hover:shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-violet-500 focus-visible:ring-offset-2"
               >
                 <span
                   className="absolute inset-x-3 top-0 h-1 rounded-b-full"
@@ -281,7 +281,7 @@ export const TextSidebar = ({
         </section>
 
         {/* ── Stili pronti (#77, parità LidoJS) ── */}
-        <section className="border-t border-slate-100 px-4 py-5" aria-labelledby="text-presets-title">
+        <section className="border-t border-slate-100 px-4 py-5 dark:border-border" aria-labelledby="text-presets-title">
           <div>
             <h2 id="text-presets-title" className="text-[14px] font-semibold text-foreground">
               {t("text.styles")}
@@ -315,7 +315,7 @@ export const TextSidebar = ({
                 type="button"
                 onClick={() => addPreset(p.id)}
                 data-testid={`text-preset-${p.id}`}
-                className="grid min-h-[88px] place-items-center overflow-hidden rounded-2xl border border-slate-200/80 bg-gradient-to-b from-white to-slate-50/75 px-3 py-4 shadow-[0_10px_24px_-22px_rgba(15,23,42,0.65)] transition duration-150 hover:-translate-y-0.5 hover:border-primary/50 hover:shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-violet-500 focus-visible:ring-offset-2"
+                className="grid min-h-[88px] place-items-center overflow-hidden rounded-2xl border border-slate-200/80 bg-gradient-to-b from-white to-slate-50/75 dark:border-border dark:from-card dark:to-card px-3 py-4 shadow-[0_10px_24px_-22px_rgba(15,23,42,0.65)] transition duration-150 hover:-translate-y-0.5 hover:border-primary/50 hover:shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-violet-500 focus-visible:ring-offset-2"
               >
                 <span style={p.previewCss} className="whitespace-nowrap leading-none">
                   {p.text}
@@ -350,7 +350,7 @@ export const TextSidebar = ({
             ne ha, la sezione sparisce: nessun ripiego inventato. */}
         {composizioniFinali.length > 0 && (
           <section
-            className="border-t border-slate-100 px-4 py-5"
+            className="border-t border-slate-100 px-4 py-5 dark:border-border"
             aria-labelledby="text-composizioni-title"
           >
             <div>
@@ -368,7 +368,7 @@ export const TextSidebar = ({
                   type="button"
                   onClick={() => addComposizione(comp)}
                   data-testid={`text-composizione-${comp.id}`}
-                  className="grid min-h-[88px] place-items-center overflow-hidden rounded-2xl border border-slate-200/80 bg-gradient-to-b from-white to-slate-50/75 px-3 py-4 text-center shadow-[0_10px_24px_-22px_rgba(15,23,42,0.65)] transition duration-150 hover:-translate-y-0.5 hover:border-primary/50 hover:shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-violet-500 focus-visible:ring-offset-2"
+                  className="grid min-h-[88px] place-items-center overflow-hidden rounded-2xl border border-slate-200/80 bg-gradient-to-b from-white to-slate-50/75 dark:border-border dark:from-card dark:to-card px-3 py-4 text-center shadow-[0_10px_24px_-22px_rgba(15,23,42,0.65)] transition duration-150 hover:-translate-y-0.5 hover:border-primary/50 hover:shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-violet-500 focus-visible:ring-offset-2"
                 >
                   <span className="flex flex-col items-center gap-1">
                     <span className="text-[13px] font-semibold leading-tight text-foreground">
