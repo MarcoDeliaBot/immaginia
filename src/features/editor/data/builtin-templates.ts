@@ -93,7 +93,49 @@ export type BuiltinTemplate = {
 
 const asJson = (o: unknown) => JSON.stringify(o);
 
+import gen0 from "./templates/gen-post-instagram-centrato-scuro-e-bianco.json";
+import gen1 from "./templates/gen-post-instagram-hero-testo-carta-e-inchiostro.json";
+import gen2 from "./templates/gen-post-instagram-hero-testo-panna-e-rosso.json";
+import gen3 from "./templates/gen-post-instagram-split-alto-basso-verde-e-crema.json";
+import gen4 from "./templates/gen-post-instagram-tre-righe-notte-e-viola.json";
+import gen5 from "./templates/gen-poster-a4-centrato-carta-e-inchiostro.json";
+import gen6 from "./templates/gen-poster-a4-centrato-panna-e-rosso.json";
+import gen7 from "./templates/gen-poster-a4-hero-testo-notte-e-viola.json";
+import gen8 from "./templates/gen-poster-a4-split-alto-basso-scuro-e-bianco.json";
+import gen9 from "./templates/gen-poster-a4-tre-righe-verde-e-crema.json";
+import gen10 from "./templates/gen-slide-16-9-centrato-notte-e-viola.json";
+import gen11 from "./templates/gen-slide-16-9-hero-testo-verde-e-crema.json";
+import gen12 from "./templates/gen-slide-16-9-split-alto-basso-carta-e-inchiostro.json";
+import gen13 from "./templates/gen-slide-16-9-split-alto-basso-panna-e-rosso.json";
+import gen14 from "./templates/gen-slide-16-9-tre-righe-scuro-e-bianco.json";
+import gen15 from "./templates/gen-storia-9-16-centrato-verde-e-crema.json";
+import gen16 from "./templates/gen-storia-9-16-hero-testo-scuro-e-bianco.json";
+import gen17 from "./templates/gen-storia-9-16-split-alto-basso-notte-e-viola.json";
+import gen18 from "./templates/gen-storia-9-16-tre-righe-carta-e-inchiostro.json";
+import gen19 from "./templates/gen-storia-9-16-tre-righe-panna-e-rosso.json";
+
+// ── VOCE 141-t2: IL LOTTO GENERATO (20) — vedi il blocco nel catalogo ──
+const GEN_LARGHEZZE = [1080,1080,1080,1080,1080,1240,1240,1240,1240,1240,1920,1920,1920,1920,1920,1080,1080,1080,1080,1080] as const;
+const GEN_ALTEZZE = [1080,1080,1080,1080,1080,1748,1748,1748,1748,1748,1080,1080,1080,1080,1080,1920,1920,1920,1920,1920] as const;
+const GEN_SLUGS = ["post-instagram-centrato-scuro-e-bianco","post-instagram-hero-testo-carta-e-inchiostro","post-instagram-hero-testo-panna-e-rosso","post-instagram-split-alto-basso-verde-e-crema","post-instagram-tre-righe-notte-e-viola","poster-a4-centrato-carta-e-inchiostro","poster-a4-centrato-panna-e-rosso","poster-a4-hero-testo-notte-e-viola","poster-a4-split-alto-basso-scuro-e-bianco","poster-a4-tre-righe-verde-e-crema","slide-16-9-centrato-notte-e-viola","slide-16-9-hero-testo-verde-e-crema","slide-16-9-split-alto-basso-carta-e-inchiostro","slide-16-9-split-alto-basso-panna-e-rosso","slide-16-9-tre-righe-scuro-e-bianco","storia-9-16-centrato-verde-e-crema","storia-9-16-hero-testo-scuro-e-bianco","storia-9-16-split-alto-basso-notte-e-viola","storia-9-16-tre-righe-carta-e-inchiostro","storia-9-16-tre-righe-panna-e-rosso"] as const;
+const GEN_NOMI = ["Post Instagram · Centrato · Scuro e Bianco","Post Instagram · Hero Testo · Carta e Inchiostro","Post Instagram · Hero Testo · Panna e Rosso","Post Instagram · Split Alto Basso · Verde e Crema","Post Instagram · Tre Righe · Notte e Viola","Poster A4 · Centrato · Carta e Inchiostro","Poster A4 · Centrato · Panna e Rosso","Poster A4 · Hero Testo · Notte e Viola","Poster A4 · Split Alto Basso · Scuro e Bianco","Poster A4 · Tre Righe · Verde e Crema","Slide 16:9 · Centrato · Notte e Viola","Slide 16:9 · Hero Testo · Verde e Crema","Slide 16:9 · Split Alto Basso · Carta e Inchiostro","Slide 16:9 · Split Alto Basso · Panna e Rosso","Slide 16:9 · Tre Righe · Scuro e Bianco","Storia 9 16 · Centrato · Verde e Crema","Storia 9 16 · Hero Testo · Scuro e Bianco","Storia 9 16 · Split Alto Basso · Notte e Viola","Storia 9 16 · Tre Righe · Carta e Inchiostro","Storia 9 16 · Tre Righe · Panna e Rosso"] as const;
+const GEN_JSONS = [gen0,gen1,gen2,gen3,gen4,gen5,gen6,gen7,gen8,gen9,gen10,gen11,gen12,gen13,gen14,gen15,gen16,gen17,gen18,gen19] as const;
+const GEN_GENERATI: BuiltinTemplate[] = GEN_SLUGS.map((slug, i) => ({
+  id: `builtin-gen-${slug}`,
+  name: GEN_NOMI[i],
+  json: asJson(GEN_JSONS[i]),
+  width: GEN_LARGHEZZE[i],
+  height: GEN_ALTEZZE[i],
+  isPro: false,
+  thumbnailUrl: `/templates/gen-${slug}.svg`,
+}));
+
 export const BUILTIN_TEMPLATES: BuiltinTemplate[] = [
+  // ── VOCE 141-t2: I GENERATI (20) — ogni JSON è uscito da generaLayout e ha
+  // passato il cancello di resa (verificaLayout, ri-girato dalla prova): il
+  // lotto è deterministico e le miniature sono render del motore, non disegnate.
+  ...GEN_GENERATI,
+
   // ── CARTA E GRIGLIE STAMPABILI (voce 56, incarico 137) ──
   // Un solo oggetto per modello: rect a piena pagina con fill pattern SVG.
   // Gratis: è carta. La categoria la deriva categorySlugOf dalle misure

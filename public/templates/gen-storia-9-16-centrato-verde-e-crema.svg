@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="1920" viewBox="0 0 1080 1920">
+<rect x="0" y="0" width="1080" height="1920" fill="#0E7A5F"/>
+<text x="108" y="684" font-family="sans-serif" font-size="108" font-weight="bold" fill="#FAF8F5">Il tuo titolo qui</text>
+<text x="162" y="902" font-family="sans-serif" font-size="38" font-weight="normal" fill="#FFF0D9">Un sottotitolo chiaro e visibile</text>
+<text x="216" y="1099" font-family="sans-serif" font-size="43" font-weight="normal" fill="#FAF8F5">Questo è un testo di esempio: cliccalo e scrivi quello che vuoi.</text>
+</svg>
