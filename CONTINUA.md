@@ -127,6 +127,22 @@ cinque vive sono sostituite col segno nuovo (SegnoPro su Account, Gem nella
 sidebar) e il cricchetto ora pretende ZERO Crown di lucide in tutto src —
 l'ultima corona in piedi è caduta. Suite al commit, coerenza **1047/1047**.
 
+## 16 settembre 2026 — Quattro lettere dal gemello 1: la regola dei tetti, le categorie di mercato, il photobook orfano, 60 layout
+
+Fuse **406, 407, 408, 409** (ricevute del 16/9, da main fresco 2deb813c). La
+**406** (regola dei tetti): la scoperta è che la regola ESISTEVA GIÀ (incarico
+49) — il documento consegna il censimento di 15 tetti e i SEI CASI che la
+regola non copre. La **407**: campo `categoriaMercato` sui template — con
+campo vince la categoria di mercato, senza resta la deduzione dal formato
+(14 catalogati: ristorazione ×3, negozi ×7, immobiliare ×1, eventi ×3).
+La **408** è una MISURA con condizione d'arresto: tre file su quattro della
+famiglia photobook NON sono importati da nessuna superficie viva — catena
+orfana, prima si monta poi si costruisce. La **409**: i layout delle
+presentazioni passano da 21 a **60** (10 tipi × 6 stili — aggiunti timeline,
+agenda, contatti; notte, carta, minimale), zero pagine bianche, zero font
+nuovi. Prove: categorie-mercato 5/5, layout-presentazioni 4/4, suite al
+commit, coerenza **1047/1047**.
+
 ## 16 settembre 2026 — ⚡ I NUMERI VERI della beta AI (misurati su produzione)
 
 La lettera 400 (misura: quanto costa davvero la beta) consegnata dal gemello
