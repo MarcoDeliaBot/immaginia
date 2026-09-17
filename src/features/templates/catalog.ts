@@ -21,6 +21,7 @@ import { mercatoDi } from "@/lib/griglia-mercato";
 // cambia una riga, e la fonte unica per le pagine /modelli resta questo file.
 import {
   CATEGORIES,
+  slugCategoriaDi,
   categorySlugOf,
   dimLabel,
   getCategory,
@@ -154,7 +155,7 @@ const buildCatalog = async (): Promise<CatalogTemplate[]> => {
         height: t.height,
         isPro: !!t.isPro,
         thumb: `/api/img/template/${encodeURIComponent(t.id)}`,
-        categorySlug: categorySlugOf(t.width, t.height),
+        categorySlug: slugCategoriaDi(undefined, t.width, t.height),
         slug: slugify(t.name),
         source: "db" as const,
         metaName: t.name,
@@ -180,7 +181,7 @@ const buildCatalog = async (): Promise<CatalogTemplate[]> => {
             thumb:
               riga.thumbPercorso ??
               `/api/img/template/${encodeURIComponent(t.id)}`,
-            categorySlug: categorySlugOf(riga.width, riga.height),
+            categorySlug: slugCategoriaDi(t.categoriaMercato, riga.width, riga.height),
             slug: slugify(riga.name),
             source: "db" as const,
             metaName: riga.name,
@@ -195,7 +196,7 @@ const buildCatalog = async (): Promise<CatalogTemplate[]> => {
             height: t.height,
             isPro: t.isPro,
             thumb: t.thumbnailUrl,
-            categorySlug: categorySlugOf(t.width, t.height),
+            categorySlug: slugCategoriaDi(t.categoriaMercato, t.width, t.height),
             slug: slugify(t.name),
             source: "builtin" as const,
             metaName: t.name,
