@@ -77,7 +77,7 @@ const en: ContenutiRoadmap = {
   badgeAnteprima: "Local preview",
   badgeRoadmap: "Roadmap",
   badgeAggiornata: "Updated",
-  dataAggiornamento: "16 September 2026",
+  dataAggiornamento: "17 September 2026",
   titolo: "A creative product that is richer, simpler and more reliable.",
   sottotitolo:
     "This page shows results, priorities and product direction. It does not publish people, internal financial data, credentials, operational incidents or confidential infrastructure details.",
@@ -121,25 +121,33 @@ const en: ContenutiRoadmap = {
   ],
   inCorso: [
     // ⛔ GENERATO da ROADMAP.md — npm run lavori:pubblici (non scrivere a mano)
-    "Video Studio: a multi-track timeline, audio import, automatic reels and direct publishing to social networks",
+    "Video Studio: a multi-track timeline and direct publishing to social networks",
     "One clear entry point for AI in the editor, with explicit retouch brushes — add, remove, recolour",
-    "Magic Start and an AI canvas: from a blank page to a first proposal made of real, editable layers — you always confirm",
+    "Magic Start: from a blank page to a first proposal made of real, editable layers — you always confirm",
     "Verifiable quality for 3D renders, measured on a fixed collection of scenes",
     "A unified creative library: mosaics, charts you can reopen and edit, animated icons with verified provenance",
     "Growing template catalogues: curated collections, a richer Planner catalogue, and community templates with named contributors",
-    "Reusable styles with a chain of attribution, and memory collections that are private by default",
-    "Smarter import and reflow: PSD text that stays text, slides that come back editable, layouts that adapt when the format changes",
-    "Interface care across the board: a lighter dashboard, tidier panels",
+    "Reusable styles with a chain of attribution",
+    "Smarter import: PSD text that stays text, slides that come back editable",
+    "Interface care across the board: tidier panels",
     "Speaking every language the home page promises, with no English leaking through",
-    "A community that gives back: rewards you can feel, protected contacts between creators and clients, a feed that values quality and variety",
+    "A community that gives back: rewards you can feel, a feed that values quality and variety",
     "Commercial AI models inside the Pro plan, with fair-use limits that keep it sustainable",
     "Real photos are landing in the built-in templates: the first one is in, the next ones arrive as the free generation window reopens — the hard cap stays at 50",
   ],
   prossimi: [
     // ⛔ GENERATO da ROADMAP.md — npm run lavori:pubblici (non scrivere a mano)
     {
-      title: "Sharper upscaling and AI vectors",
-      text: "Upscaling that reconstructs detail instead of stretching pixels, and a path from image to editable vector graphics.",
+      title: "The honesty page",
+      text: "What we will never build — no ads, no selling your data, no traps on the way out — and what we have not built yet, told with the reason.",
+    },
+    {
+      title: "Frames, the Canva way",
+      text: "Any closed shape — including an SVG you bring — becomes a frame you can fill, and dragging a photo onto it clips the photo in place.",
+    },
+    {
+      title: "Sharper upscaling",
+      text: "Upscaling that reconstructs detail instead of stretching pixels.",
     },
     {
       title: "AI hero designs with separate layers",
@@ -154,16 +162,20 @@ const en: ContenutiRoadmap = {
       text: "Planning content over time, next to the tools that create it.",
     },
     {
-      title: "From project to template to community",
-      text: "Share a project as a template with explicit consent, reviewed publication and a withdrawal that never touches other people's copies.",
+      title: "Magic Layers in the AI menu",
+      text: "The magic-layers feature already exists in the editor: it will finally show up among the AI functions, with a name you can find.",
     },
     {
-      title: "Deeper audio editing",
-      text: "Cutting a clip in the middle, precise dragging and multiple tracks.",
+      title: "A tidier help icon",
+      text: "The question mark in the left column will match the style of the other icons: same stroke, same weight, same size.",
     },
     {
-      title: "Music: you can see what is playing",
-      text: "A rotating glow marks the track that is playing, and a draggable progress bar lets you move forward or back inside the song.",
+      title: "Zoom with a scroll bar",
+      text: "A horizontal slider with a draggable handle and a percentage, in place of the plus and minus buttons — wheel, pinch and double-click stay as they are.",
+    },
+    {
+      title: "No more ghost underline",
+      text: "Turning underline off will really turn it off, and the panel will show the right layer name.",
     },
   ],
 };
@@ -179,7 +191,7 @@ const it: ContenutiRoadmap = {
   badgeAnteprima: "Anteprima locale",
   badgeRoadmap: "Roadmap",
   badgeAggiornata: "Aggiornata",
-  dataAggiornamento: "1 settembre 2026",
+  dataAggiornamento: "17 settembre 2026",
   titolo: "Un prodotto creativo più ricco, semplice e affidabile.",
   sottotitolo:
     "Questa pagina mostra risultati, priorità e direzione del prodotto. Non pubblica persone, dati economici interni, credenziali, incidenti operativi o dettagli riservati dell’infrastruttura.",
@@ -223,25 +235,33 @@ const it: ContenutiRoadmap = {
   ],
   inCorso: [
     // ⛔ GENERATO da ROADMAP.md — npm run lavori:pubblici (non scrivere a mano)
-    "Studio Video: timeline a più tracce, importazione dell'audio, reel automatici e pubblicazione diretta sulle reti sociali",
+    "Studio Video: timeline a più tracce e pubblicazione diretta sulle reti sociali",
     "Un ingresso solo per l'AI dentro l'editor, con pennelli di ritocco espliciti — aggiungi, togli, ricolora",
-    "Magic Start e una tela AI: dal foglio bianco a una prima proposta fatta di livelli veri e modificabili — confermi sempre tu",
+    "Magic Start: dal foglio bianco a una prima proposta fatta di livelli veri e modificabili — confermi sempre tu",
     "Qualità verificabile dei render 3D, misurata su una raccolta fissa di scene",
     "Una libreria creativa unificata: mosaici, grafici che si riaprono e si modificano, icone animate con provenienza verificata",
     "Cataloghi di modelli che crescono: collezioni curate, un catalogo Planner più ricco e template della community con i loro autori",
-    "Stili riusabili con la catena di attribuzione, e raccolte di ricordi private per impostazione",
-    "Import e riflusso più intelligenti: i testi dei PSD restano testo, le diapositive tornano modificabili, il layout si riadatta quando cambia il formato",
-    "Cura dell'interfaccia dappertutto: una dashboard più leggera, schermate verificate da telefono, pannelli in ordine, gerarchia del testo più chiara e contrasti misurati",
+    "Stili riusabili con la catena di attribuzione",
+    "Import più intelligenti: i testi dei PSD restano testo, le diapositive tornano modificabili",
+    "Cura dell'interfaccia dappertutto: schermate verificate da telefono, pannelli in ordine, gerarchia del testo più chiara e contrasti misurati",
     "Parlare davvero tutte le lingue che la home promette, senza inglese che sfugge",
-    "Una community che restituisce: ricompense che si sentono, contatti protetti fra chi crea e chi cerca, un feed che premia qualità e varietà",
+    "Una community che restituisce: ricompense che si sentono, un feed che premia qualità e varietà",
     "I modelli AI commerciali dentro il piano Pro, con limiti d'uso equi che lo rendono sostenibile",
     "Le fotografie vere entrano nei template pronti: la prima è dentro, le prossime arrivano appena la finestra gratuita di generazione si riapre — il tetto resta fermo a 50",
   ],
   prossimi: [
     // ⛔ GENERATO da ROADMAP.md — npm run lavori:pubblici (non scrivere a mano)
     {
-      title: "Ingrandimento più nitido e vettoriale AI",
-      text: "Un ingrandimento che ricostruisce il dettaglio invece di stirare i pixel, e la strada dall'immagine alla grafica vettoriale modificabile.",
+      title: "La pagina dell'onestà",
+      text: "Cosa non faremo mai — niente pubblicità, niente vendita dei tuoi dati, niente trappole all'uscita — e cosa non abbiamo ancora, detto col motivo.",
+    },
+    {
+      title: "Cornici alla Canva",
+      text: "Qualsiasi forma chiusa — anche una SVG portata da te — diventa una cornice da riempire, e trascinando la foto sulla forma si incornicia al volo.",
+    },
+    {
+      title: "Ingrandimento più nitido",
+      text: "Un ingrandimento che ricostruisce il dettaglio invece di stirare i pixel.",
     },
     {
       title: "Hero generati con i livelli separati",
@@ -256,16 +276,20 @@ const it: ContenutiRoadmap = {
       text: "Programmare i contenuti nel tempo, accanto agli strumenti che li creano.",
     },
     {
-      title: "Dal progetto al template, dal template alla comunità",
-      text: "Trasformare un progetto in template con un consenso esplicito, una pubblicazione rivista e un ritiro che non tocca mai le copie degli altri.",
+      title: "Livelli magici nel menu AI",
+      text: "La funzione dei livelli magici esiste già nell'editor: comparirà finalmente tra le funzioni AI, con un nome che si riesce a trovare.",
     },
     {
-      title: "Montaggio audio più profondo",
-      text: "Tagliare una clip nel mezzo, trascinare con precisione, più tracce.",
+      title: "Un'icona aiuto in ordine",
+      text: "Il punto interrogativo della colonna di sinistra si uniformerà allo stile delle altre icone: stesso tratto, stesso peso, stessa misura.",
     },
     {
-      title: "Musica: si vede cosa sta suonando",
-      text: "Una luce rotante segna la traccia in riproduzione, e una barra trascinabile ti fa andare avanti e indietro nel brano.",
+      title: "Zoom con barra di scorrimento",
+      text: "Una barra orizzontale con maniglia trascinabile e la percentuale, al posto dei pulsanti più e meno — rotella, pizzico e doppio clic restano.",
+    },
+    {
+      title: "Niente più sottolineatura fantasma",
+      text: "Spegnere la sottolineatura la spegnerà davvero, e il pannello mostrerà il nome giusto del livello.",
     },
   ],
 };
@@ -324,7 +348,8 @@ const es: ContenutiRoadmap = {
     "Estado del guardado de un vistazo: guardado, guardando o fallido, con reintento de un clic",
   ],
   inCorso: [
-    "Video Studio: línea de tiempo multipista, importación de audio, reels automáticos y publicación directa en redes",
+    // ⛔ GENERATO da ROADMAP.md — npm run lavori:pubblici (non scrivere a mano)
+    "Video Studio: línea de tiempo multipista y publicación directa en redes sociales",
     "Un punto de entrada claro para la IA en el editor, con pinceles de retoque explícitos: añadir, quitar, recolorear",
     "Magic Start y un lienzo con IA: de una página en blanco a una primera propuesta de capas reales y editables — tú siempre confirmas",
     "Calidad verificable para renders 3D, medida en una colección fija de escenas",
@@ -340,8 +365,16 @@ const es: ContenutiRoadmap = {
   ],
   prossimi: [
     {
-      title: "Upscaling más nítido y vectores con IA",
-      text: "Un reescalado que reconstruye el detalle en lugar de estirar píxeles, y un camino de imagen a gráficos vectoriales editables.",
+      title: "La página de la honestidad",
+      text: "Lo que nunca haremos — sin publicidad, sin vender tus datos, sin trampas a la salida — y lo que todavía no tenemos, explicando el porqué.",
+    },
+    {
+      title: "Marcos a lo Canva",
+      text: "Cualquier forma cerrada — incluso un SVG que traigas tú — se convierte en un recuadro que puedes rellenar, y al arrastrar una foto encima, la foto se enmarca al instante.",
+    },
+    {
+      title: "Ampliación más nítida",
+      text: "Una ampliación que reconstruye el detalle en lugar de estirar los píxeles.",
     },
     {
       title: "Héroes con IA y capas separadas",
@@ -356,16 +389,20 @@ const es: ContenutiRoadmap = {
       text: "Planificar contenidos en el tiempo, junto a las herramientas que los crean.",
     },
     {
-      title: "Del proyecto a la plantilla a la comunidad",
-      text: "Comparte un proyecto como plantilla con consentimiento explícito, publicación revisada y un retiro que no toca las copias de los demás.",
+      title: "Capas mágicas en el menú de IA",
+      text: "La función de capas mágicas ya existe en el editor: por fin aparecerá entre las funciones de IA, con un nombre que se pueda encontrar.",
     },
     {
-      title: "Edición de audio más profunda",
-      text: "Cortar un clip por la mitad, arrastre preciso y varias pistas.",
+      title: "Un icono de ayuda más ordenado",
+      text: "El signo de interrogación de la columna izquierda se uniformará al estilo de los demás iconos: mismo trazo, mismo grosor, mismo tamaño.",
     },
     {
-      title: "Música: ves qué suena",
-      text: "Un brillo giratorio marca la pista en reproducción, y una barra arrastrable te mueve dentro de la canción.",
+      title: "Zoom con barra de desplazamiento",
+      text: "Una barra horizontal con un tirador arrastrable y el porcentaje, en lugar de los botones de más y menos — la rueda, el pellizco y el doble clic siguen igual.",
+    },
+    {
+      title: "Adiós al subrayado fantasma",
+      text: "Apagar el subrayado lo apagará de verdad, y el panel mostrará el nombre correcto de la capa.",
     },
   ],
 };
@@ -424,7 +461,8 @@ const fr: ContenutiRoadmap = {
     "État de l'enregistrement d'un coup d'œil : enregistré, en cours ou échoué, avec nouvelle tentative en un clic",
   ],
   inCorso: [
-    "Video Studio : timeline multipiste, import audio, reels automatiques et publication directe sur les réseaux",
+    // ⛔ GENERATO da ROADMAP.md — npm run lavori:pubblici (non scrivere a mano)
+    "Video Studio : une timeline multipiste et la publication directe sur les réseaux sociaux",
     "Un point d'entrée clair pour l'IA dans l'éditeur, avec des pinceaux de retouche explicites — ajouter, supprimer, recolorer",
     "Magic Start et un canvas IA : d'une page blanche à une première proposition en calques réels et modifiables — vous confirmez toujours",
     "Qualité vérifiable pour les rendus 3D, mesurée sur une collection fixe de scènes",
@@ -440,8 +478,16 @@ const fr: ContenutiRoadmap = {
   ],
   prossimi: [
     {
-      title: "Upscaling plus net et vecteurs IA",
-      text: "Un agrandissement qui reconstruit le détail au lieu d'étirer les pixels, et un chemin de l'image vers le vectoriel éditable.",
+      title: "La page de l'honnêteté",
+      text: "Ce que nous ne ferons jamais — pas de publicité, pas de vente de tes données, pas de pièges à la sortie — et ce que nous n'avons pas encore, en expliquant pourquoi.",
+    },
+    {
+      title: "Des cadres à la Canva",
+      text: "N'importe quelle forme fermée — y compris un SVG que tu apportes — devient un cadre à remplir, et en glissant une photo dessus, la photo se cale en place aussitôt.",
+    },
+    {
+      title: "Un agrandissement plus net",
+      text: "Un agrandissement qui reconstruit les détails au lieu d'étirer les pixels.",
     },
     {
       title: "Héros IA en calques séparés",
@@ -456,16 +502,20 @@ const fr: ContenutiRoadmap = {
       text: "Planifier les contenus dans le temps, à côté des outils qui les créent.",
     },
     {
-      title: "Du projet au modèle vers la communauté",
-      text: "Partager un projet comme modèle avec consentement explicite, publication revue et un retrait qui ne touche jamais les copies des autres.",
+      title: "Calques magiques dans le menu IA",
+      text: "La fonction des calques magiques existe déjà dans l'éditeur : elle apparaîtra enfin parmi les fonctions IA, avec un nom qu'on arrive à trouver.",
     },
     {
-      title: "Montage audio plus profond",
-      text: "Couper un clip au milieu, glisser précisément et gérer plusieurs pistes.",
+      title: "Une icône d'aide plus soignée",
+      text: "Le point d'interrogation de la colonne de gauche s'alignera sur le style des autres icônes : même trait, même épaisseur, même taille.",
     },
     {
-      title: "Musique : vous voyez ce qui joue",
-      text: "Une lueur tournante marque la piste en lecture, et une barre glissante avance ou recule dans la chanson.",
+      title: "Un zoom avec barre de défilement",
+      text: "Un curseur horizontal avec une poignée à faire glisser et le pourcentage, à la place des boutons plus et moins — la molette, le pincement et le double-clic restent tels quels.",
+    },
+    {
+      title: "Fini le soulignement fantôme",
+      text: "Désactiver le soulignement le désactivera vraiment, et le panneau affichera le bon nom du calque.",
     },
   ],
 };
@@ -524,7 +574,8 @@ const de: ContenutiRoadmap = {
     "Speicherstatus auf einen Blick: gespeichert, speichert oder fehlgeschlagen, mit Klick-Wiederholung",
   ],
   inCorso: [
-    "Video-Studio: Mehrspur-Timeline, Audio-Import, automatische Reels und direktes Veröffentlichen in sozialen Netzwerken",
+    // ⛔ GENERATO da ROADMAP.md — npm run lavori:pubblici (non scrivere a mano)
+    "Video Studio: eine Mehrspur-Zeitleiste und direktes Veröffentlichen in sozialen Netzwerken",
     "Ein klarer KI-Einstieg im Editor, mit deutlichen Retusche-Pinseln — hinzufügen, entfernen, umfärben",
     "Magic Start und eine KI-Leinwand: von der leeren Seite zum ersten Entwurf aus echten, bearbeitbaren Ebenen — Sie bestätigen immer",
     "Überprüfbare Qualität für 3D-Renderings, gemessen an einer festen Szenensammlung",
@@ -540,8 +591,16 @@ const de: ContenutiRoadmap = {
   ],
   prossimi: [
     {
-      title: "Schärferes Upscaling und KI-Vektoren",
-      text: "Ein Upscaling, das Details rekonstruiert statt Pixel zu dehnen, und ein Weg vom Bild zur editierbaren Vektorgrafik.",
+      title: "Die Seite der Ehrlichkeit",
+      text: "Was wir nie bauen werden — keine Werbung, kein Verkauf deiner Daten, keine Fallen beim Ausstieg — und was wir noch nicht haben, mit Begründung erzählt.",
+    },
+    {
+      title: "Rahmen wie bei Canva",
+      text: "Jede geschlossene Form — auch eine SVG, die du mitbringst — wird ein Rahmen zum Füllen, und ziehst du ein Foto darauf, fügt es sich sofort passgenau ein.",
+    },
+    {
+      title: "Schärferes Hochskalieren",
+      text: "Ein Hochskalieren, das Details rekonstruiert, statt Pixel zu dehnen.",
     },
     {
       title: "KI-Hero-Designs mit getrennten Ebenen",
@@ -556,16 +615,20 @@ const de: ContenutiRoadmap = {
       text: "Inhalte über die Zeit planen, neben den Werkzeugen, die sie erzeugen.",
     },
     {
-      title: "Vom Projekt zur Vorlage zur Community",
-      text: "Ein Projekt mit ausdrücklicher Zustimmung als Vorlage teilen — geprüfte Veröffentlichung und ein Widerruf, der die Kopien anderer nie berührt.",
+      title: "Magische Ebenen im KI-Menü",
+      text: "Die Funktion der magischen Ebenen gibt es im Editor schon: Sie taucht endlich unter den KI-Funktionen auf, unter einem Namen, den man auch findet.",
     },
     {
-      title: "Tiefere Audiobearbeitung",
-      text: "Einen Clip in der Mitte schneiden, präzises Ziehen und mehrere Spuren.",
+      title: "Ein aufgeräumteres Hilfe-Symbol",
+      text: "Das Fragezeichen in der linken Spalte passt sich dem Stil der anderen Symbole an: gleicher Strich, gleiches Gewicht, gleiche Größe.",
     },
     {
-      title: "Musik: Sie sehen, was spielt",
-      text: "Ein rotierender Schein markiert den laufenden Titel, und eine ziehbare Leiste springt im Lied vor und zurück.",
+      title: "Zoomen mit einer Bildlaufleiste",
+      text: "Ein horizontaler Schieberegler mit ziehbarem Knopf und einer Prozentzahl, statt der Plus- und Minus-Buttons — Mausrad, Pinch und Doppelklick bleiben, wie sie sind.",
+    },
+    {
+      title: "Schluss mit der Geister-Unterstreichung",
+      text: "Schaltest du die Unterstreichung aus, ist sie wirklich aus, und das Panel zeigt den richtigen Namen der Ebene.",
     },
   ],
 };
@@ -624,7 +687,8 @@ const pt: ContenutiRoadmap = {
     "Estado da gravação num relance: gravado, a gravar ou falhado, com nova tentativa num clique",
   ],
   inCorso: [
-    "Video Studio: linha de tempo multipista, importação de áudio, reels automáticos e publicação direta nas redes",
+    // ⛔ GENERATO da ROADMAP.md — npm run lavori:pubblici (non scrivere a mano)
+    "Video Studio: uma linha do tempo com várias faixas e publicação direta nas redes sociais",
     "Um ponto de entrada claro para a IA no editor, com pincéis de retoque explícitos — adicionar, remover, recolorir",
     "Magic Start e uma tela com IA: de uma página em branco a uma primeira proposta de camadas reais e editáveis — és sempre tu a confirmar",
     "Qualidade verificável para renders 3D, medida numa coleção fixa de cenas",
@@ -640,8 +704,16 @@ const pt: ContenutiRoadmap = {
   ],
   prossimi: [
     {
-      title: "Upscaling mais nítido e vetores com IA",
-      text: "Um aumento que reconstrói o detalhe em vez de esticar píxeis, e um caminho da imagem para gráficos vetoriais editáveis.",
+      title: "A página da honestidade",
+      text: "O que nunca vamos fazer — sem anúncios, sem vender seus dados, sem armadilhas na hora de sair — e o que ainda não temos, contado com o motivo.",
+    },
+    {
+      title: "Molduras à moda Canva",
+      text: "Qualquer forma fechada — inclusive um SVG que você mesmo trouxer — vira uma moldura que você preenche, e ao arrastar uma foto até ela, a foto se encaixa ali na hora.",
+    },
+    {
+      title: "Ampliação mais nítida",
+      text: "Uma ampliação que reconstrói o detalhe em vez de esticar os pixels.",
     },
     {
       title: "Heróis com IA em camadas separadas",
@@ -656,16 +728,20 @@ const pt: ContenutiRoadmap = {
       text: "Planear conteúdos no tempo, ao lado das ferramentas que os criam.",
     },
     {
-      title: "Do projeto ao modelo à comunidade",
-      text: "Partilha um projeto como modelo com consentimento explícito, publicação revista e um retirar que nunca toca nas cópias dos outros.",
+      title: "Camadas mágicas no menu de IA",
+      text: "O recurso de camadas mágicas já existe no editor: ele vai aparecer finalmente entre as funções de IA, com um nome que dá para encontrar.",
     },
     {
-      title: "Edição de áudio mais profunda",
-      text: "Cortar um clipe a meio, arrasto preciso e várias pistas.",
+      title: "Um ícone de ajuda mais arrumado",
+      text: "O ponto de interrogação da coluna da esquerda vai seguir o estilo dos outros ícones: mesmo traço, mesmo peso, mesmo tamanho.",
     },
     {
-      title: "Música: vês o que está a tocar",
-      text: "Um brilho giratório marca a faixa em reprodução, e uma barra arrastável avança ou recua na música.",
+      title: "Zoom com barra de rolagem",
+      text: "Uma barra horizontal com um cabo arrastável e a porcentagem, no lugar dos botões de mais e de menos — roda do mouse, pinça e duplo clique continuam como estão.",
+    },
+    {
+      title: "Chega de sublinhado fantasma",
+      text: "Desligar o sublinhado vai desligá-lo de verdade, e o painel vai mostrar o nome certo da camada.",
     },
   ],
 };
@@ -724,7 +800,8 @@ const ru: ContenutiRoadmap = {
     "Статус сохранения с одного взгляда: сохранено, сохраняется или сбой, с повтором в один клик",
   ],
   inCorso: [
-    "Видеостудия: многодорожечный таймлайн, импорт аудио, автоматические ролики и прямая публикация в соцсети",
+    // ⛔ GENERATO da ROADMAP.md — npm run lavori:pubblici (non scrivere a mano)
+    "Video Studio: многодорожечный таймлайн и публикация прямо в соцсети",
     "Один понятный вход в ИИ редактора, с явными кистями ретуши — добавить, убрать, перекрасить",
     "Magic Start и ИИ-холст: с пустой страницы к первому предложению из настоящих редактируемых слоёв — подтверждаете всегда вы",
     "Проверяемое качество 3D-рендеров, измеренное на фиксированной коллекции сцен",
@@ -740,8 +817,16 @@ const ru: ContenutiRoadmap = {
   ],
   prossimi: [
     {
-      title: "Более чёткий апскейл и ИИ-векторы",
-      text: "Апскейл, который восстанавливает детали, а не растягивает пиксели, и путь от изображения к редактируемой векторной графике.",
+      title: "Страница честности",
+      text: "Чего мы никогда не построим — никакой рекламы, никакой продажи твоих данных, никаких ловушек на выходе — и чего у нас пока нет, с объяснением причин.",
+    },
+    {
+      title: "Рамки как в Canva",
+      text: "Любая замкнутая фигура — даже принесённый тобой SVG — становится рамкой, которую можно заполнить, и перетащенное на неё фото сразу обрезается по месту.",
+    },
+    {
+      title: "Более чёткое увеличение",
+      text: "Увеличение, которое восстанавливает детали, а не растягивает пиксели.",
     },
     {
       title: "ИИ-обложки с раздельными слоями",
@@ -756,16 +841,20 @@ const ru: ContenutiRoadmap = {
       text: "Планирование контента во времени, рядом с инструментами его создания.",
     },
     {
-      title: "Из проекта — в шаблон, из шаблона — в сообщество",
-      text: "Поделитесь проектом как шаблоном с явным согласием, проверяемой публикацией и отзывом, который не трогает чужие копии.",
+      title: "Волшебные слои в меню ИИ",
+      text: "Функция волшебных слоёв уже есть в редакторе: она наконец появится среди функций ИИ — под именем, которое можно найти.",
     },
     {
-      title: "Более глубокое редактирование аудио",
-      text: "Разрез клипа посередине, точное перетаскивание и несколько дорожек.",
+      title: "Более аккуратная иконка помощи",
+      text: "Знак вопроса в левой колонке подстроится под стиль остальных иконок: тот же контур, та же толщина, тот же размер.",
     },
     {
-      title: "Музыка: видно, что играет",
-      text: "Вращающееся свечение отмечает играющую дорожку, а перетаскиваемая полоса двигает вас вперёд и назад по песне.",
+      title: "Масштаб с полосой прокрутки",
+      text: "Горизонтальный ползунок с перетаскиваемой ручкой и процентами вместо кнопок «плюс» и «минус» — колесо мыши, щипок и двойной щелчок остаются как есть.",
+    },
+    {
+      title: "Больше никакого призрачного подчёркивания",
+      text: "Если выключить подчёркивание, оно действительно выключится, а панель покажет правильное имя слоя.",
     },
   ],
 };
@@ -824,7 +913,8 @@ const zh: ContenutiRoadmap = {
     "保存状态一目了然：已保存、保存中或失败，一键重试",
   ],
   inCorso: [
-    "视频工作室：多轨时间线、音频导入、自动短片与直接发布到社交网络",
+    // ⛔ GENERATO da ROADMAP.md — npm run lavori:pubblici (non scrivere a mano)
+    "Video Studio：多轨时间轴，以及直接发布到社交平台",
     "编辑器中清晰统一的 AI 入口，配以明确的修饰笔刷——添加、移除、重新着色",
     "Magic Start 与 AI 画布：从空白页面到第一份由真实可编辑图层组成的建议——始终由你确认",
     "可验证的 3D 渲染质量，在一组固定场景上测量",
@@ -840,8 +930,16 @@ const zh: ContenutiRoadmap = {
   ],
   prossimi: [
     {
-      title: "更锐利的放大与 AI 矢量",
-      text: "放大时重建细节而不是拉伸像素，并提供从图像到可编辑矢量图形的路径。",
+      title: "诚实页面",
+      text: "我们永远不会做的事——不放广告、不出售你的数据、离开时也不设陷阱——以及我们还没做出来的事，连同原因一起告诉你。",
+    },
+    {
+      title: "Canva 式的框架",
+      text: "任何闭合形状——包括你自己带来的 SVG——都会变成可以填充的框架，把照片拖上去，照片立刻被裁进框里。",
+    },
+    {
+      title: "更清晰的放大",
+      text: "放大时重建细节，而不是拉伸像素。",
     },
     {
       title: "分层独立的 AI 主视觉",
@@ -856,16 +954,20 @@ const zh: ContenutiRoadmap = {
       text: "在创作工具旁边，按时间规划内容。",
     },
     {
-      title: "从项目到模板再到社区",
-      text: "经明确同意后把项目分享为模板，发布经过审核，撤回时不会触碰他人的副本。",
+      title: "AI 菜单里的魔法图层",
+      text: "魔法图层功能其实已经在编辑器里：它终于会以一个你找得到的名字，出现在 AI 功能之列。",
     },
     {
-      title: "更深入的音频编辑",
-      text: "从中间剪开片段、精确拖动以及多轨道。",
+      title: "更整齐的帮助图标",
+      text: "左栏的问号图标将与其他图标风格一致：同样的线条、同样的粗细、同样的大小。",
     },
     {
-      title: "音乐：看见正在播放的内容",
-      text: "旋转的光晕标记正在播放的曲目，可拖动的进度条让你在歌曲中前后移动。",
+      title: "用滚动条缩放",
+      text: "用一条带可拖动滑块和百分比的水平滑杆，代替加号和减号按钮——滚轮、双指捏合和双击保持原样。",
+    },
+    {
+      title: "不再有幽灵下划线",
+      text: "关掉下划线就真的关掉了，面板还会显示正确的图层名称。",
     },
   ],
 };
@@ -924,7 +1026,8 @@ const ar: ContenutiRoadmap = {
     "حالة الحفظ بنظرة واحدة: محفوظ أو قيد الحفظ أو فشل، مع إعادة محاولة بنقرة",
   ],
   inCorso: [
-    "استوديو الفيديو: خط زمني متعدد المسارات واستيراد صوت وريلز تلقائية ونشر مباشر على الشبكات",
+    // ⛔ GENERATO da ROADMAP.md — npm run lavori:pubblici (non scrivere a mano)
+    "استوديو الفيديو: خط زمني بمسارات متعددة ونشر مباشر على الشبكات الاجتماعية",
     "نقطة دخول واحدة واضحة للذكاء الاصطناعي في المحرر، مع فرش ريتوش صريحة — إضافة وإزالة وإعادة تلوين",
     "Magic Start ولوحة ذكاء اصطناعي: من صفحة فارغة إلى أول مقترح من طبقات حقيقية قابلة للتعديل — التأكيد دائمًا لك",
     "جودة قابلة للتحقق لعمليات 3D، تُقاس على مجموعة مشاهد ثابتة",
@@ -940,8 +1043,16 @@ const ar: ContenutiRoadmap = {
   ],
   prossimi: [
     {
-      title: "صفحة الصدق",
-      text: "ما لن نبنيه أبدًا — لا إعلانات ولا بيع بياناتك ولا فخاخ عند الخروج — وما لم نبنه بعد، مع ذكر السبب.",
+      title: "صفحة الصراحة",
+      text: "ما لن نبنيه أبدًا — لا إعلانات، لا بيع لبياناتك، لا فخاخ عند الخروج — وما لم نبنيه بعد، نقوله مع السبب.",
+    },
+    {
+      title: "إطارات على طريقة Canva",
+      text: "أي شكل مغلق — حتى ملف SVG تجلبه بنفسك — يصبح إطارًا يمكنك تعبئته، وبسحب الصورة عليه تُقتطع الصورة في مكانها.",
+    },
+    {
+      title: "تكبير أوضح",
+      text: "تكبير يعيد بناء التفاصيل بدلًا من تمديد البكسلات.",
     },
     {
       title: "أبلغ عما يبدو خاطئًا",
@@ -956,16 +1067,20 @@ const ar: ContenutiRoadmap = {
       text: "تكبير يعيد بناء التفاصيل بدل تمديد البكسلات.",
     },
     {
-      title: "تصاميم غلاف بالذكاء الاصطناعي بطبقات منفصلة",
-      text: "مرئيات مولّدة تبقى فيها العنوان والعنوان الفرعي والزر والشعار قابلة للتعديل — لا تُدمج في الصورة.",
+      title: "الطبقات السحرية في قائمة الذكاء الاصطناعي",
+      text: "ميزة الطبقات السحرية موجودة بالفعل في المحرر: ستظهر أخيرًا ضمن وظائف الذكاء الاصطناعي، باسم يمكنك العثور عليه.",
     },
     {
-      title: "صمم واطبع قصاصات 3D",
-      text: "صمم قالب قص وأرسله إلى الطباعة.",
+      title: "أيقونة مساعدة أكثر ترتيبًا",
+      text: "ستتوافق علامة الاستفهام في العمود الأيسر مع أسلوب الأيقونات الأخرى: نفس الخط ونفس السماكة ونفس الحجم.",
     },
     {
-      title: "تقويم تحريري واجتماعي",
-      text: "تخطيط المحتوى عبر الزمن، بجوار الأدوات التي تصنعه.",
+      title: "التكبير بشريط تمرير",
+      text: "شريط أفقي بمقبض قابل للسحب ونسبة مئوية، بدلًا من زرَّي الزائد والناقص — تبقى عجلة التمرير والقرص والنقر المزدوج كما هي.",
+    },
+    {
+      title: "لا مزيد من التسطير الشبح",
+      text: "إيقاف التسطير سيوقفه فعلًا، وستعرض اللوحة اسم الطبقة الصحيح.",
     },
   ],
 };
@@ -1024,7 +1139,8 @@ const ja: ContenutiRoadmap = {
     "保存状態がひと目で分かる：保存済み・保存中・失敗、ワンクリックで再試行",
   ],
   inCorso: [
-    "Video Studio：マルチトラックのタイムライン、オーディオ読み込み、自動リール、SNS への直接公開",
+    // ⛔ GENERATO da ROADMAP.md — npm run lavori:pubblici (non scrivere a mano)
+    "Video Studio：マルチトラックのタイムラインとSNSへの直接投稿",
     "エディターに明確な AI の入り口をひとつ、具体的なレタッチブラシ付き——追加・削除・色替え",
     "Magic Start と AI キャンバス：白紙から、本物の編集可能レイヤーによる最初の提案まで——確認は常にあなたが",
     "固定のシーン集合で測る、検証可能な 3D レンダリング品質",
@@ -1040,8 +1156,16 @@ const ja: ContenutiRoadmap = {
   ],
   prossimi: [
     {
-      title: "誠実さのページ",
-      text: "絶対に作らないもの（広告なし、データ販売なし、解約時の罠なし）と、まだ作っていないものを、理由とともに書きます。",
+      title: "正直さのページ",
+      text: "私たちが絶対に作らないもの——広告はなし、データの販売はなし、やめるときの罠もなし——そしてまだ作れていないものを、その理由とともにお伝えします。",
+    },
+    {
+      title: "Canva流のフレーム",
+      text: "どんな閉じた図形も——持ち込んだSVGも——埋められるフレームに変わります。写真をドラッグすると、その場でフレームに収まります。",
+    },
+    {
+      title: "より鮮明な拡大",
+      text: "ピクセルを引き伸ばすのではなく、ディテールを再構築する拡大です。",
     },
     {
       title: "気になるものを報告",
@@ -1056,16 +1180,20 @@ const ja: ContenutiRoadmap = {
       text: "ピクセルを引き伸ばすのではなく、ディテールを復元するアップスケーリング。",
     },
     {
-      title: "レイヤー分離された AI ヒーローデザイン",
-      text: "生成したヒーロービジュアルで、タイトル・サブタイトル・ボタン・ロゴが編集可能なまま——画像に焼き込まれません。",
+      title: "AIメニューに魔法のレイヤー",
+      text: "魔法のレイヤー機能は、すでにエディターの中にあります。ついにAI機能の並びに、見つけやすい名前で加わります。",
     },
     {
-      title: "3D の打ち抜きをデザインして印刷",
-      text: "打ち抜きテンプレートをデザインして印刷に回します。",
+      title: "きちんと揃ったヘルプアイコン",
+      text: "左の列にある疑問符アイコンは、ほかのアイコンとスタイルがそろいます。同じ線、同じ太さ、同じ大きさです。",
     },
     {
-      title: "編集カレンダーと SNS カレンダー",
-      text: "作る道具のそばで、コンテンツを時間軸で計画。",
+      title: "スクロールバーでのズーム",
+      text: "プラスとマイナスのボタンの代わりに、つまみをドラッグできる横スライダーとパーセント表示に——ホイール、ピンチ、ダブルクリックはこれまでどおりです。",
+    },
+    {
+      title: "幻の下線はもうなし",
+      text: "下線をオフにすれば本当にオフになり、パネルにはレイヤーの正しい名前が表示されます。",
     },
   ],
 };
@@ -1124,7 +1252,8 @@ const ko: ContenutiRoadmap = {
     "저장 상태 한눈에: 저장됨·저장 중·실패, 클릭 한 번으로 재시도",
   ],
   inCorso: [
-    "Video Studio: 멀티트랙 타임라인, 오디오 가져오기, 자동 릴, 소셜 네트워크 직접 게시",
+    // ⛔ GENERATO da ROADMAP.md — npm run lavori:pubblici (non scrivere a mano)
+    "Video Studio: 멀티트랙 타임라인과 SNS 바로 게시",
     "편집기에 명확한 AI 입구 하나, 구체적인 보정 브러시 포함 — 추가·제거·색 변경",
     "Magic Start와 AI 캔버스: 빈 페이지에서 실제 편집 가능한 레이어로 된 첫 제안까지 — 확인은 항상 당신이",
     "고정된 장면 모음으로 측정하는, 검증 가능한 3D 렌더링 품질",
@@ -1141,7 +1270,15 @@ const ko: ContenutiRoadmap = {
   prossimi: [
     {
       title: "정직의 페이지",
-      text: "절대 만들지 않을 것(광고 없음, 데이터 판매 없음, 해지 함정 없음)과 아직 만들지 못한 것을, 이유와 함께 씁니다.",
+      text: "우리가 절대 만들지 않을 것들——광고 없음, 데이터 판매 없음, 떠날 때의 함정 없음——그리고 아직 만들지 못한 것들을, 이유와 함께 이야기합니다.",
+    },
+    {
+      title: "Canva식 프레임",
+      text: "닫힌 도형이라면 무엇이든——직접 가져온 SVG도——채워 넣는 프레임이 되고, 사진을 끌어다 놓으면 그 자리에 바로 맞춰집니다.",
+    },
+    {
+      title: "더 선명한 확대",
+      text: "픽셀을 늘리는 대신 디테일을 다시 그려내는 확대입니다.",
     },
     {
       title: "이상한 점 신고",
@@ -1156,16 +1293,20 @@ const ko: ContenutiRoadmap = {
       text: "픽셀을 늘리지 않고 디테일을 복원하는 업스케일링.",
     },
     {
-      title: "레이어가 분리된 AI 히어로 디자인",
-      text: "생성된 히어로 비주얼에서 제목·부제목·버튼·로고가 편집 가능한 채로 남습니다 — 이미지에 구워지지 않습니다.",
+      title: "AI 메뉴 속 매직 레이어",
+      text: "매직 레이어 기능은 이미 에디터 안에 있습니다. 드디어 찾을 수 있는 이름으로 AI 기능 사이에 나타납니다.",
     },
     {
-      title: "3D 오려내기 디자인과 인쇄",
-      text: "오려내기 템플릿을 디자인해 인쇄로 보냅니다.",
+      title: "더 가지런한 도움말 아이콘",
+      text: "왼쪽 줄의 물음표 아이콘이 다른 아이콘과 같은 스타일이 됩니다. 같은 선, 같은 굵기, 같은 크기입니다.",
     },
     {
-      title: "편집 캘린더와 소셜 캘린더",
-      text: "만드는 도구 옆에서, 콘텐츠를 시간 축으로 계획합니다.",
+      title: "스크롤 바로 확대/축소",
+      text: "더하기·빼기 버튼 대신, 손잡이를 끌 수 있는 가로 슬라이더와 백분율이 생깁니다——휠, 핀치, 더블클릭은 그대로입니다.",
+    },
+    {
+      title: "유령 밑줄은 이제 끝",
+      text: "밑줄을 끄면 정말로 꺼지고, 패널에는 레이어의 올바른 이름이 표시됩니다.",
     },
   ],
 };
@@ -1224,7 +1365,8 @@ const nl: ContenutiRoadmap = {
     "Bewaarstatus in één oogopslag: bewaard, aan het bewaren of mislukt, met hertryk in één klik",
   ],
   inCorso: [
-    "Video Studio: meersporige timeline, audio-import, automatische reels en direct publiceren op sociale netwerken",
+    // ⛔ GENERATO da ROADMAP.md — npm run lavori:pubblici (non scrivere a mano)
+    "Video Studio: een tijdlijn met meerdere sporen en direct publiceren op sociale netwerken",
     "Eén duidelijk AI-ingangspunt in de editor, met expliciete retoucheerpenselen — toevoegen, verwijderen, herkleuren",
     "Magic Start en een AI-canvas: van een lege pagina naar een eerste voorstel van echte, bewerkbare lagen — jij bevestigt altijd",
     "Verifieerbare kwaliteit voor 3D-renders, gemeten op een vaste verzameling scènes",
@@ -1240,8 +1382,16 @@ const nl: ContenutiRoadmap = {
   ],
   prossimi: [
     {
-      title: "De eerlijkheidspagina",
-      text: "Wat we nooit zullen bouwen — geen advertenties, geen verkoop van je data, geen valkuilen bij het opzeggen — en wat nog niet af is, met de reden erbij.",
+      title: "De pagina van eerlijkheid",
+      text: "Wat we nooit zullen bouwen — geen advertenties, geen verkoop van je gegevens, geen valstrikken bij het vertrek — en wat we nog niet hebben, verteld met de reden.",
+    },
+    {
+      title: "Kaders à la Canva",
+      text: "Elke gesloten vorm — ook een SVG die je zelf aanlevert — wordt een kader dat je kunt vullen, en sleep je er een foto op, dan wordt de foto meteen op zijn plek bijgesneden.",
+    },
+    {
+      title: "Scherper vergroten",
+      text: "Een vergroting die detail reconstrueert in plaats van pixels uit te rekken.",
     },
     {
       title: "Meld wat niet klopt",
@@ -1256,16 +1406,20 @@ const nl: ContenutiRoadmap = {
       text: "Upscaling die detail reconstrueert in plaats van pixels uit te rekken.",
     },
     {
-      title: "AI-hero's met losse lagen",
-      text: "Gegenereerde hero-visuals waar titel, ondertitel, knop en logo bewerkbaar blijven — nooit in de afbeelding gebakken.",
+      title: "Magische lagen in het AI-menu",
+      text: "De functie met magische lagen bestaat al in de editor: hij verschijnt eindelijk tussen de AI-functies, onder een naam die je kunt vinden.",
     },
     {
-      title: "Ontwerp en druk 3D-stansvormen",
-      text: "Ontwerp een stanssjabloon en stuur het naar de drukker.",
+      title: "Een netter hulp-icoontje",
+      text: "Het vraagteken in de linkerkolom gaat gelijklopen met de stijl van de andere iconen: dezelfde lijn, hetzelfde gewicht, dezelfde grootte.",
     },
     {
-      title: "Redactionele en sociale kalender",
-      text: "Inhoud plannen over de tijd, naast de tools die het maken.",
+      title: "Zoomen met een schuifbalk",
+      text: "Een horizontale schuifregelaar met een versleepbaar handvat en een percentage, in plaats van de plus- en minknoppen — muiswiel, knijpen en dubbelklikken blijven zoals ze zijn.",
+    },
+    {
+      title: "Geen spookonderstreping meer",
+      text: "Zet je de onderstreping uit, dan gaat hij echt uit, en het paneel toont de juiste naam van de laag.",
     },
   ],
 };
@@ -1324,7 +1478,8 @@ const pl: ContenutiRoadmap = {
     "Stan zapisu na pierwszy rzut oka: zapisano, zapisuje się lub nie powiodło, z ponowieniem jednym kliknięciem",
   ],
   inCorso: [
-    "Video Studio: wielościeżkowa oś czasu, import audio, automatyczne role i bezpośrednia publikacja w sieciach społecznościowych",
+    // ⛔ GENERATO da ROADMAP.md — npm run lavori:pubblici (non scrivere a mano)
+    "Studio wideo: oś czasu z wieloma ścieżkami i bezpośrednie publikowanie w mediach społecznościowych",
     "Jedno jasne wejście do AI w edytorze, z wyraźnymi pędzlami retuszu — dodaj, usuń, przemaluj",
     "Magic Start i płótno AI: z pustej strony do pierwszej propozycji z prawdziwych, edytowalnych warstw — potwierdza zawsze użytkownik",
     "Weryfikowalna jakość renderów 3D, mierzona na stałej kolekcji scen",
@@ -1341,7 +1496,15 @@ const pl: ContenutiRoadmap = {
   prossimi: [
     {
       title: "Strona uczciwości",
-      text: "Czego nigdy nie zbudujemy — bez reklam, bez sprzedaży twoich danych, bez pułapek przy wyjściu — i czego jeszcze nie zbudowaliśmy, z podaniem powodu.",
+      text: "Czego nigdy nie zbudujemy — żadnych reklam, żadnego sprzedawania twoich danych, żadnych pułapek przy rezygnacji — i czego jeszcze nie zbudowaliśmy, z wyjaśnieniem dlaczego.",
+    },
+    {
+      title: "Ramki jak w Canvie",
+      text: "Dowolny zamknięty kształt — także SVG, który przyniesiesz ze sobą — staje się ramką do wypełnienia, a przeciągnięcie zdjęcia na niego natychmiast przycina je do jego kształtu.",
+    },
+    {
+      title: "Ostrzejsze powiększanie",
+      text: "Powiększanie, które odtwarza detale, zamiast rozciągać piksele.",
     },
     {
       title: "Zgłoś, co wydaje się złe",
@@ -1356,16 +1519,20 @@ const pl: ContenutiRoadmap = {
       text: "Powiększanie, które odtwarza detale zamiast rozciągać piksele.",
     },
     {
-      title: "AI-nagłówki z oddzielnymi warstwami",
-      text: "Generowane grafiki hero, w których tytuł, podtytuł, przycisk i logo pozostają edytowalne — nigdy wypieczone w obrazie.",
+      title: "Magiczne warstwy w menu AI",
+      text: "Funkcja magicznych warstw już istnieje w edytorze: w końcu pojawi się wśród funkcji AI, pod nazwą, którą łatwo znaleźć.",
     },
     {
-      title: "Projektuj i drukuj wycinki 3D",
-      text: "Zaprojektuj szablon wycinanki i wyślij go do druku.",
+      title: "Uporządkowana ikona pomocy",
+      text: "Znak zapytania w lewej kolumnie będzie w tym samym stylu co pozostałe ikony: ten sam obrys, ta sama grubość, ten sam rozmiar.",
     },
     {
-      title: "Kalendarz redakcyjny i społecznościowy",
-      text: "Planowanie treści w czasie, obok narzędzi, które je tworzą.",
+      title: "Powiększanie paskiem przewijania",
+      text: "Poziomy suwak z przeciąganym uchwytem i procentami zamiast przycisków plus i minus — kółko myszy, szczypnięcie i podwójne kliknięcie pozostają bez zmian.",
+    },
+    {
+      title: "Koniec z podkreśleniem-widmo",
+      text: "Wyłączenie podkreślenia naprawdę je wyłączy, a panel pokaże właściwą nazwę warstwy.",
     },
   ],
 };
@@ -1424,7 +1591,8 @@ const el: ContenutiRoadmap = {
     "Κατάσταση αποθήκευσης με μια ματιά: αποθηκεύτηκε, αποθηκεύεται ή απέτυχε, με επανάληψη ενός κλικ",
   ],
   inCorso: [
-    "Video Studio: χρονογραμμή πολλαπλών κομματιών, εισαγωγή ήχου, αυτόματα reels και απευθείας δημοσίευση στα social",
+    // ⛔ GENERATO da ROADMAP.md — npm run lavori:pubblici (non scrivere a mano)
+    "Στούντιο βίντεο: γραμμή χρόνου με πολλά κομμάτια και απευθείας δημοσίευση στα κοινωνικά δίκτυα",
     "Ένα σαφές σημείο εισόδου AI στον επεξεργαστή, με ρητά πινέλα retouch — προσθήκη, αφαίρεση, επαναχρωματισμός",
     "Magic Start και καμβάς AI: από κενή σελίδα σε πρώτη πρόταση από πραγματικά, επεξεργάσιμα layers — επιβεβαιώνετε πάντα εσείς",
     "Επαληθεύσιμη ποιότητα για 3D renders, μετρημένη σε σταθερή συλλογή σκηνών",
@@ -1441,7 +1609,15 @@ const el: ContenutiRoadmap = {
   prossimi: [
     {
       title: "Η σελίδα της ειλικρίνειας",
-      text: "Τι δεν θα χτίσουμε ποτέ — χωρίς διαφημίσεις, χωρίς πώληση των δεδομένων σας, χωρίς παγίδες στην έξοδο — και τι δεν έχουμε χτίσει ακόμα, με την αιτιολογία.",
+      text: "Τι δεν θα φτιάξουμε ποτέ — καμία διαφήμιση, καμία πώληση των δεδομένων σου, καμία παγίδα στην έξοδο — και τι δεν έχουμε ακόμα φτιάξει, μαζί με τον λόγο.",
+    },
+    {
+      title: "Κορνίζες όπως στη Canva",
+      text: "Οποιοδήποτε κλειστό σχήμα — ακόμα και ένα δικό σου SVG — γίνεται κορνίζα που μπορείς να γεμίσεις, και σύροντας μια φωτογραφία πάνω της, η φωτογραφία κόβεται αμέσως στη θέση της.",
+    },
+    {
+      title: "Πιο ευκρινής μεγέθυνση",
+      text: "Μεγέθυνση που αναδομεί τη λεπτομέρεια αντί να τεντώνει τα πίξελ.",
     },
     {
       title: "Αναφέρετε ό,τι φαίνεται λάθος",
@@ -1456,16 +1632,20 @@ const el: ContenutiRoadmap = {
       text: "Ανάλυση που ανακατασκευάζει τη λεπτομέρεια αντί να τεντώνει pixels.",
     },
     {
-      title: "AI heroes με χωριστές στρώσεις",
-      text: "Δημιουργούμενα hero οπτικά όπου τίτλος, υπότιτλος, κουμπί και λογότυπο μένουν επεξεργάσιμα — ποτέ ψημένα στην εικόνα.",
+      title: "Μαγικά επίπεδα στο μενού AI",
+      text: "Η λειτουργία των μαγικών επιπέδων υπάρχει ήδη στον επεξεργαστή: θα εμφανιστεί επιτέλους ανάμεσα στις λειτουργίες AI, με ένα όνομα που μπορείς να βρεις.",
     },
     {
-      title: "Σχεδιάστε και τυπώστε 3D κόψεις",
-      text: "Σχεδιάστε πρότυπο κοπής και στείλτε το στην εκτύπωση.",
+      title: "Πιο τακτοποιημένο εικονίδιο βοήθειας",
+      text: "Το ερωτηματικό της αριστερής στήλης θα ακολουθεί το στυλ των υπόλοιπων εικονιδίων: ίδιο περίγραμμα, ίδιο πάχος, ίδιο μέγεθος.",
     },
     {
-      title: "Σύνταξη και social ημερολόγιο",
-      text: "Σχεδιασμός περιεχομένου στον χρόνο, δίπλα στα εργαλεία που το δημιουργούν.",
+      title: "Μεγέθυνση με γραμμή κύλισης",
+      text: "Ένας οριζόντιος δείκτης ρύθμισης με λαβή που σύρεται και ένα ποσοστό, στη θέση των κουμπιών συν και πλην — η ροδέλα, το τσίμπημα και το διπλό κλικ μένουν όπως είναι.",
+    },
+    {
+      title: "Τέλος το υπογράμμισμα-φάντασμα",
+      text: "Όταν απενεργοποιείς την υπογράμμιση, θα απενεργοποιείται πραγματικά, και ο πίνακας θα δείχνει το σωστό όνομα του επιπέδου.",
     },
   ],
 };
@@ -1524,7 +1704,8 @@ const sv: ContenutiRoadmap = {
     "Sparstatus på en glimt: sparad, sparar eller misslyckades, med försök igen i ett klick",
   ],
   inCorso: [
-    "Videostudio: flerspårig tidslinje, audioimport, automatiska reels och direktpublicering i sociala nätverk",
+    // ⛔ GENERATO da ROADMAP.md — npm run lavori:pubblici (non scrivere a mano)
+    "Videostudio: en tidslinje med flera spår och direkt publicering till sociala nätverk",
     "En tydlig AI-ingång i editorn, med tydliga retuschpenslar — lägga till, ta bort, byta färg",
     "Magic Start och en AI-canvas: från en tom sida till ett första förslag av verkliga, redigerbara lager — du bekräftar alltid",
     "Verifierbar kvalitet för 3D-renderingar, mätt på en fast samling scener",
@@ -1540,8 +1721,16 @@ const sv: ContenutiRoadmap = {
   ],
   prossimi: [
     {
-      title: "Ärlighetens sida",
-      text: "Vad vi aldrig kommer att bygga — inga annonser, ingen försäljning av din data, inga fällor vid uppsägning — och vad vi ännu inte byggt, med anledningen.",
+      title: "Ärlighetssidan",
+      text: "Vad vi aldrig kommer att bygga — ingen reklam, ingen försäljning av din data, inga fällor på vägen ut — och vad vi ännu inte har byggt, berättat med skälet.",
+    },
+    {
+      title: "Ramar som i Canva",
+      text: "Valfri sluten form — även en SVG du tar med själv — blir en ram som går att fylla, och drar du ett foto på den klipps fotot på plats direkt.",
+    },
+    {
+      title: "Skarpare uppskalning",
+      text: "Uppskalning som återskapar detaljer i stället för att töja pixlar.",
     },
     {
       title: "Anmäl det som känns fel",
@@ -1556,16 +1745,20 @@ const sv: ContenutiRoadmap = {
       text: "Uppskalning som återskapar detalj istället för att tänja pixlar.",
     },
     {
-      title: "AI-heroer med separata lager",
-      text: "Genererade hero-visuals där titel, underrubrik, knapp och logotyp förblir redigerbara — aldrig inbakade i bilden.",
+      title: "Magiska lager i AI-menyn",
+      text: "Funktionen magiska lager finns redan i redigeraren: den kommer äntligen att synas bland AI-funktionerna, med ett namn som går att hitta.",
     },
     {
-      title: "Designa och skriv ut 3D-stansar",
-      text: "Designa en stansmall och skicka den till trycket.",
+      title: "En prydligare hjälpikon",
+      text: "Frågetecknet i den vänstra kolumnen kommer att matcha de andra ikonernas stil: samma streck, samma tjocklek, samma storlek.",
     },
     {
-      title: "Redaktionell och social kalender",
-      text: "Planera innehåll över tid, bredvid verktygen som skapar det.",
+      title: "Zoom med rullningslist",
+      text: "Ett horisontellt reglage med ett dragbart handtag och en procentsats, i stället för plus- och minusknapparna — hjul, nypning och dubbelklick förblir som de är.",
+    },
+    {
+      title: "Ingen mer spökunderstrykning",
+      text: "Att stänga av understrykningen stänger verkligen av den, och panelen visar rätt lagernamn.",
     },
   ],
 };
@@ -1624,7 +1817,8 @@ const da: ContenutiRoadmap = {
     "Gemstatus med et blik: gemt, gemmer eller fejlede, med forsøg igen i ét klik",
   ],
   inCorso: [
-    "Videostudie: multibanet tidslinje, lydimport, automatiske reels og direkte udgivelse på sociale netværk",
+    // ⛔ GENERATO da ROADMAP.md — npm run lavori:pubblici (non scrivere a mano)
+    "Videostudie: en tidslinje med flere spor og direkte udgivelse på de sociale netværk",
     "Ét klart AI-indgangspunkt i editoren, med tydelige retuschebørster — tilføj, fjern, farv om",
     "Magic Start og et AI-lærred: fra en tom side til et første forslag af ægte, redigerbare lag — det er altid dig, der bekræfter",
     "Verificerbar kvalitet for 3D-renders, målt på en fast samling scener",
@@ -1640,8 +1834,16 @@ const da: ContenutiRoadmap = {
   ],
   prossimi: [
     {
-      title: "Ærlighedens side",
-      text: "Hvad vi aldrig vil bygge — ingen reklamer, intet salg af dine data, ingen fælder ved opsigelse — og hvad vi endnu ikke har bygget, med begrundelsen.",
+      title: "Ærlighedssiden",
+      text: "Hvad vi aldrig kommer til at bygge — ingen reklamer, ingen salg af dine data, ingen fælder på vejen ud — og hvad vi endnu ikke har bygget, fortalt med begrundelsen.",
+    },
+    {
+      title: "Rammer à la Canva",
+      text: "Enhver lukket form — også en SVG, du selv tager med — bliver en ramme, du kan fylde, og trækker du et foto hen på den, klippes fotoet med det samme på plads.",
+    },
+    {
+      title: "Skarpere opskalering",
+      text: "Opskalering, der genopbygger detaljen i stedet for at strække pixels.",
     },
     {
       title: "Rapportér det, der føles forkert",
@@ -1656,16 +1858,20 @@ const da: ContenutiRoadmap = {
       text: "Opskalering, der rekonstruerer detaljen i stedet for at strække pixels.",
     },
     {
-      title: "AI-heroer med adskilte lag",
-      text: "Genererede hero-visuals, hvor titel, undertekst, knap og logo forbliver redigerbare — aldrig bagt ind i billedet.",
+      title: "Magiske lag i AI-menuen",
+      text: "Funktionen magiske lag findes allerede i editoren: den dukker endelig op blandt AI-funktionerne, med et navn, man kan finde.",
     },
     {
-      title: "Design og print 3D-stans",
-      text: "Design et stanseskabelon og send det til tryk.",
+      title: "Et ryddeligere hjælpeikon",
+      text: "Spørgsmålstegnet i venstre kolonne kommer til at matche de andre ikoners stil: samme streg, samme vægt, samme størrelse.",
     },
     {
-      title: "Redaktionel og social kalender",
-      text: "Planlæg indhold over tid, ved siden af værktøjerne, der skaber det.",
+      title: "Zoom med rullebjælke",
+      text: "En vandret skyder med et håndtag, der kan trækkes, og et procenttal i stedet for plus- og minusknapperne — hjul, knib og dobbeltklik bliver, som de er.",
+    },
+    {
+      title: "Ikke mere spøgelsesunderstregning",
+      text: "Slår du understregning fra, slås den for alvor fra, og panelet viser det rigtige lagnavn.",
     },
   ],
 };
@@ -1724,7 +1930,8 @@ const no: ContenutiRoadmap = {
     "Lagrestatus med et blikk: lagret, lagrer eller feilet, med nytt forsøk i ett klikk",
   ],
   inCorso: [
-    "Videostudio: flersporet tidslinje, lydimport, automatiske reels og direktpublisering på sosiale nettverk",
+    // ⛔ GENERATO da ROADMAP.md — npm run lavori:pubblici (non scrivere a mano)
+    "Videostudio: en tidslinje med flere spor og direkte publisering til sosiale nettverk",
     "Ett tydelig AI-inngangspunkt i editoren, med tydelige retusjpensler — legge til, fjerne, farge på nytt",
     "Magic Start og et AI-lerret: fra en tom side til et første forslag av ekte, redigerbare lag — det er alltid du som bekrefter",
     "Verifiserbar kvalitet for 3D-renders, målt på en fast samling scener",
@@ -1741,7 +1948,15 @@ const no: ContenutiRoadmap = {
   prossimi: [
     {
       title: "Ærlighetssiden",
-      text: "Hva vi aldri vil bygge — ingen annonser, intet salg av dataene dine, ingen fellen ved oppsigelse — og hva vi ennå ikke har bygget, med begrunnelsen.",
+      text: "Hva vi aldri kommer til å bygge — ingen reklame, ingen salg av dataene dine, ingen feller på veien ut — og hva vi ennå ikke har bygget, fortalt med begrunnelsen.",
+    },
+    {
+      title: "Rammer à la Canva",
+      text: "Hvilken som helst lukket form — også en SVG du selv tar med — blir en ramme du kan fylle, og drar du et bilde opp på den, klippes bildet med en gang på plass.",
+    },
+    {
+      title: "Skarpere oppskalering",
+      text: "Oppskalering som gjenoppbygger detaljene i stedet for å strekke pikslene.",
     },
     {
       title: "Rapporter det som føles galt",
@@ -1756,16 +1971,20 @@ const no: ContenutiRoadmap = {
       text: "Oppskalering som rekonstruerer detalj i stedet for å strekke piksler.",
     },
     {
-      title: "AI-heroer med separate lag",
-      text: "Genererte hero-visualer der tittel, undertittel, knapp og logo forblir redigerbare — aldri bakt inn i bildet.",
+      title: "Magiske lag i AI-menyen",
+      text: "Funksjonen magiske lag finnes allerede i editoren: den dukker endelig opp blant AI-funksjonene, med et navn man faktisk finner.",
     },
     {
-      title: "Design og print 3D-stans",
-      text: "Design en stansmal og send den til trykk.",
+      title: "Et ryddigere hjelpeikon",
+      text: "Spørsmålstegnet i venstre kolonne skal matche de andre ikonenes stil: samme strek, samme tykkelse, samme størrelse.",
     },
     {
-      title: "Redaksjonell og sosial kalender",
-      text: "Planlegge innhold over tid, ved siden av verktøyene som skaper det.",
+      title: "Zoom med rullefelt",
+      text: "En horisontal glider med et håndtak som kan dras, og en prosent, i stedet for pluss- og minusknappene — hjul, klyp og dobbeltklikk forblir som de er.",
+    },
+    {
+      title: "Ikke mer spøkelsesunderstrekning",
+      text: "Slår du av understreken, slås den virkelig av, og panelet viser riktig lagnavn.",
     },
   ],
 };
@@ -1824,7 +2043,8 @@ const fi: ContenutiRoadmap = {
     "Tallennuksen tila yhdellä silmäyksellä: tallennettu, tallennetaan tai epäonnistui, uudelleenyritys yhdellä klikkauksella",
   ],
   inCorso: [
-    "Videostudio: moniraitainen aikajana, äänen tuonti, automaattiset reelit ja suora julkaisu someen",
+    // ⛔ GENERATO da ROADMAP.md — npm run lavori:pubblici (non scrivere a mano)
+    "Videostudio: moniraitainen aikajana ja suora julkaisu sosiaalisiin verkostoihin",
     "Yksi selkeä tekoälyn sisääntulo editoriin, selkeillä retusointisiveltimillä — lisää, poista, väritä uudelleen",
     "Magic Start ja AI-kangas: tyhjästä sivusta ensimmäiseen ehdotukseen aidosta, muokattavista tasoista — vahvistaa aina käyttäjä",
     "Todennettavissa oleva 3D-renderöinnin laatu, mitattuna kiinteällä kohtauskokoelmalla",
@@ -1841,7 +2061,15 @@ const fi: ContenutiRoadmap = {
   prossimi: [
     {
       title: "Rehellisyyden sivu",
-      text: "Mitä emme koskaan rakenna — ei mainoksia, ei tietojesi myyntiä, ei ansoja irtisanoutumisessa — ja mitä emme ole vielä rakentaneet, syy kerrottuna.",
+      text: "Mitä emme koskaan rakenna — ei mainoksia, ei tietojesi myyntiä, ei ansakuoppia ulos lähtiessä — ja mitä emme vielä ole rakentaneet, perusteluineen.",
+    },
+    {
+      title: "Kehykset Canvan tapaan",
+      text: "Mikä tahansa suljettu muoto — myös itse tuomasi SVG — muuttuu kehykseksi, jonka voit täyttää, ja kun raahaat valokuvan sen päälle, kuva rajautuu heti paikalleen.",
+    },
+    {
+      title: "Terävämpi suurennus",
+      text: "Suurennus, joka rakentaa yksityiskohdat uudelleen sen sijaan, että venyttäisi pikseleitä.",
     },
     {
       title: "Ilmoita, mikä tuntuu väärältä",
@@ -1856,16 +2084,20 @@ const fi: ContenutiRoadmap = {
       text: "Skaalaus, joka rakentaa yksityiskohdat uudelleen pikseleitä venyttämättä.",
     },
     {
-      title: "Tekoälyheroit erillisillä tasoilla",
-      text: "Luodut hero-visualsit, joissa otsikko, alaotsikko, painike ja logo pysyvät muokattavina — ei koskaan poltettu kuvaan.",
+      title: "Taikatasot AI-valikossa",
+      text: "Taikatasot-ominaisuus on jo olemassa editorissa: se näkyy vihdoin AI-toimintojen joukossa, nimellä jonka löytää.",
     },
     {
-      title: "Suunnittele ja tulosta 3D-leikkaukset",
-      text: "Suunnittele leikkauspohja ja vie se painoon.",
+      title: "Siistimpi ohjekuvake",
+      text: "Vasemmassa sarakkeessa oleva kysymysmerkki mukautuu muiden kuvakkeiden tyyliin: sama viiva, sama paksuus, sama koko.",
     },
     {
-      title: "Toimituksellinen ja somekalenteri",
-      text: "Sisällön suunnittelu ajan yli, niiden työkalujen vieressä, joilla sitä luodaan.",
+      title: "Zoomaus vierityspalkilla",
+      text: "Vaakasuora liukusäädin, jossa on vedettävä kahva ja prosenttiluku, plus- ja miinuspainikkeiden tilalla — rulla, nipistys ja kaksoisnapsautus pysyvät ennallaan.",
+    },
+    {
+      title: "Ei enää kummitusalleviivausta",
+      text: "Alleviivauksen pois kytkeminen kytkee sen varmasti pois, ja paneeli näyttää tason oikean nimen.",
     },
   ],
 };
@@ -1924,7 +2156,8 @@ const cs: ContenutiRoadmap = {
     "Stav ukládání na první pohled: uloženo, ukládá se nebo selhalo, s opakováním na jedno kliknutí",
   ],
   inCorso: [
-    "Video Studio: vícedrážková časová osa, import zvuku, automatické reely a přímé publikování na sociální sítě",
+    // ⛔ GENERATO da ROADMAP.md — npm run lavori:pubblici (non scrivere a mano)
+    "Videostudio: časová osa s více stopami a přímé publikování na sociálních sítích",
     "Jeden jasný vstup pro AI v editoru, s výraznými štětci retuše — přidat, odebrat, přebarvit",
     "Magic Start a AI plátno: z prázdné stránky k prvnímu návrhu z opravdových, upravitelných vrstev — potvrzujete vždy vy",
     "Ověřitelná kvalita 3D renderů, měřená na pevné sbírce scén",
@@ -1940,8 +2173,16 @@ const cs: ContenutiRoadmap = {
   ],
   prossimi: [
     {
-      title: "Stránka poctivosti",
-      text: "Co nikdy nevybudujeme — žádné reklamy, žádný prodej vašich dat, žádné pasti při odchodu — a co jsme ještě nevybudovali, s uvedením důvodu.",
+      title: "Stránka upřímnosti",
+      text: "Co nikdy nevytvoříme — žádné reklamy, žádné prodávání tvých dat, žádné pasti při odchodu — a co ještě nemáme, včetně vysvětlení proč.",
+    },
+    {
+      title: "Rámce jako v Canvě",
+      text: "Libovolný uzavřený tvar — i SVG, který přineseš sám — se stane rámcem, který můžeš vyplnit, a když na něj přetáhneš fotografii, okamžitě se do něj zakadruje.",
+    },
+    {
+      title: "Ostřejší zvětšování",
+      text: "Zvětšování, které detail obnovuje, místo aby natahoval pixely.",
     },
     {
       title: "Nahlaste, co působí špatně",
@@ -1956,16 +2197,20 @@ const cs: ContenutiRoadmap = {
       text: "Zvětšování, které rekonstruuje detail místo roztahování pixelů.",
     },
     {
-      title: "AI titulky s oddělenými vrstvami",
-      text: "Generované hero vizuály, kde titulek, podtitulek, tlačítko a logo zůstávají upravitelné — nikdy zapečené v obrázku.",
+      title: "Kouzelné vrstvy v nabídce AI",
+      text: "Funkce kouzelných vrstev už v editoru existuje: konečně se objeví mezi funkcemi AI, pod názvem, který najdeš.",
     },
     {
-      title: "Navrhněte a vytiskněte 3D vyřezávání",
-      text: "Navrhněte šablonu vyřezávání a pošlete ji do tisku.",
+      title: "Uklizenější ikona nápovědy",
+      text: "Otazník v levém sloupci se přizpůsobí stylu ostatních ikon: stejný tah, stejná tloušťka, stejná velikost.",
     },
     {
-      title: "Redakční a sociální kalendář",
-      text: "Plánování obsahu v čase, vedle nástrojů, které ho tvoří.",
+      title: "Přibližování posuvníkem",
+      text: "Vodorovný posuvník s tažitelnou rukojetí a s procenty místo tlačítek plus a mínus — kolečko, štípnutí a dvojklik zůstávají, jak jsou.",
+    },
+    {
+      title: "Konec fantomového podtržení",
+      text: "Když podtržení vypneš, opravdu se vypne, a panel zobrazí správný název vrstvy.",
     },
   ],
 };
@@ -2024,7 +2269,8 @@ const sk: ContenutiRoadmap = {
     "Stav ukladania na prvý pohľad: uložené, ukladá sa alebo zlyhalo, s opakovaním na jedno kliknutie",
   ],
   inCorso: [
-    "Video Studio: viacstopová časová osa, import zvuku, automatické reely a priame publikovanie na sociálne siete",
+    // ⛔ GENERATO da ROADMAP.md — npm run lavori:pubblici (non scrivere a mano)
+    "Videostudio: časová osa s viacerými stopami a priame publikovanie na sociálnych sieťach",
     "Jasný vstup pre AI v editore, s výraznými štetcami retuše — pridať, odobrať, prefarbiť",
     "Magic Start a AI plátno: z prázdnej stránky k prvej ponuke z pravých, upraviteľných vrstiev — potvrdzujete vždy vy",
     "Overiteľná kvalita 3D renderov, meraná na pevnej zbierke scén",
@@ -2040,8 +2286,16 @@ const sk: ContenutiRoadmap = {
   ],
   prossimi: [
     {
-      title: "Stránka poctivosti",
-      text: "Čo nikdy nevybudujeme — žiadne reklamy, žiadny predaj vašich dát, žiadne pasce pri odchode — a čo sme ešte nevybudovali, s uvedením dôvodu.",
+      title: "Stránka úprimnosti",
+      text: "Čo nikdy nevytvoríme — žiadne reklamy, žiadne predávanie tvojich údajov, žiadne pasce pri odchode — a čo ešte nemáme, vrátane vysvetlenia prečo.",
+    },
+    {
+      title: "Rámce ako v Canve",
+      text: "Ľubovoľný uzavretý tvar — aj SVG, ktorý prinesieš sám — sa stane rámcom, ktorý môžeš vyplniť, a keď naň pretiahneš fotografiu, okamžite sa doň zakadruje.",
+    },
+    {
+      title: "Ostrejšie zväčšovanie",
+      text: "Zväčšovanie, ktoré detail obnovuje, namiesto toho, aby naťahoval pixely.",
     },
     {
       title: "Nahláste, čo pôsobí zle",
@@ -2056,16 +2310,20 @@ const sk: ContenutiRoadmap = {
       text: "Zväčšovanie, ktoré rekonštruuje detail namiesto naťahovania pixelov.",
     },
     {
-      title: "AI titulky s oddelenými vrstvami",
-      text: "Generované hero vizuály, kde titulok, podtitulok, tlačidlo a logo zostávajú upraviteľné — nikdy zapékané v obrázku.",
+      title: "Kúzelné vrstvy v ponuke AI",
+      text: "Funkcia kúzelných vrstiev už v editore existuje: konečne sa objaví medzi funkciami AI, pod názvom, ktorý nájdeš.",
     },
     {
-      title: "Navrhnite a vytlačte 3D výrezy",
-      text: "Navrhnite šablónu výrezu a pošlite ju do tlače.",
+      title: "Poriadnejšia ikona pomocníka",
+      text: "Otáznik v ľavom stĺpci sa prispôsobí štýlu ostatných ikôn: rovnaký ťah, rovnaká hrúbka, rovnaká veľkosť.",
     },
     {
-      title: "Redakčný a sociálny kalendár",
-      text: "Plánovanie obsahu v čase, vedľa nástrojov, ktoré ho tvoria.",
+      title: "Približovanie posuvníkom",
+      text: "Vodorovný posuvník s ťahateľnou rukoväťou a percentami namiesto tlaidiel plus a mínus — koliesko, štípnutie a dvojklik zostávajú také, aké sú.",
+    },
+    {
+      title: "Koniec fantómového podčiarknutia",
+      text: "Keď podčiarknutie vypneš, naozaj sa vypne, a panel zobrazí správny názov vrstvy.",
     },
   ],
 };
@@ -2124,7 +2382,8 @@ const hu: ContenutiRoadmap = {
     "Mentési állapot egy ránézésre: mentve, mentés alatt vagy sikertelen, egy kattintásos újrapróbálással",
   ],
   inCorso: [
-    "Video Studio: többsávos idővonal, audioimport, automatikus reelek és közvetlen közzététel közösségi hálózatokon",
+    // ⛔ GENERATO da ROADMAP.md — npm run lavori:pubblici (non scrivere a mano)
+    "Videóstúdió: többsávos idővonal és közvetlen közzététel a közösségi hálózatokon",
     "Egy világos AI-belépő az szerkesztőben, konkrét retusáló ecsetekkel — hozzáadás, eltávolítás, átszínezés",
     "Magic Start és AI-vászon: üres lapból az első javaslat valódi, szerkeszthető rétegekből — mindig Ön erősíti meg",
     "Ellenőrizhető minőség a 3D rendereléseknél, rögzített jelenetgyűjteményen mérve",
@@ -2141,7 +2400,15 @@ const hu: ContenutiRoadmap = {
   prossimi: [
     {
       title: "Az őszinteség oldala",
-      text: "Amit sosem építünk meg — nincs reklám, nincs adateladás, nincs csapda a kilépéskor — és amit még nem építettünk meg, az okkal együtt.",
+      text: "Amit sosem építünk meg — nincs reklám, nincs az adataid eladása, nincs csapda a kijáratnál — és amit még nem építettünk meg, elmondva azzal, miért.",
+    },
+    {
+      title: "Keretek, Canva-módra",
+      text: "Bármely zárt alakzat — akár egy általad hozott SVG is — keretté válik, amit kitölthetsz, és ha egy fotót ráhúzol, a fotó azonnal a helyére vágódik.",
+    },
+    {
+      title: "Élesebb nagyítás",
+      text: "Nagyítás, amely újraépíti a részleteket ahelyett, hogy nyújtaná a pixeleket.",
     },
     {
       title: "Jelentse, ami zavaró",
@@ -2156,16 +2423,20 @@ const hu: ContenutiRoadmap = {
       text: "Nagyítás, amely újjáépíti a részleteket pixelek nyújtása helyett.",
     },
     {
-      title: "AI-hősök külön rétegekkel",
-      text: "Generált hero-vizuálok, ahol a cím, alcím, gomb és logó szerkeszthető marad — sosem a képbe sütve.",
+      title: "Varázsrétegek az AI-menüben",
+      text: "A varázsrétegek funkció már létezik a szerkesztőben: végre megjelenik az AI-funkciók között, egy olyan néven, amit meg lehet találni.",
     },
     {
-      title: "3D-kivágások tervezése és nyomtatása",
-      text: "Tervezzen kivágási sablont, és vigye nyomtatásba.",
+      title: "Rendezettebb súgóikon",
+      text: "A kérdőjel a bal oldali oszlopban a többi ikon stílusához igazodik: ugyanolyan körvonal, ugyanolyan vastagság, ugyanolyan méret.",
     },
     {
-      title: "Szerkesztőségi és közösségi naptár",
-      text: "Tartalomtervezés időben, a létrehozó eszközök mellett.",
+      title: "Nagyítás görgetősávval",
+      text: "Vízszintes csúszka húzható fogantyúval és százalékos kijelzéssel a plusz és mínusz gombok helyett — görgő, csippentés és dupla kattintás marad, ahogy van.",
+    },
+    {
+      title: "Nincs több szellemaláhúzás",
+      text: "Az aláhúzás kikapcsolása tényleg kikapcsolja, és a panel a réteg helyes nevét mutatja.",
     },
   ],
 };
@@ -2224,7 +2495,8 @@ const ro: ContenutiRoadmap = {
     "Stadiul salvării dintr-o privire: salvat, se salvează sau a eșuat, cu reîncercare dintr-un clic",
   ],
   inCorso: [
-    "Video Studio: cronologie multitrack, import audio, reeluri automate și publicare directă în rețelele sociale",
+    // ⛔ GENERATO da ROADMAP.md — npm run lavori:pubblici (non scrivere a mano)
+    "Video Studio: o cronologie cu mai multe piste și publicare directă pe rețelele sociale",
     "Un punct de intrare clar pentru AI în editor, cu pensule de retuș explicite — adaugă, elimină, recolorează",
     "Magic Start și un canvas AI: din pagină goală la o primă propunere din straturi reale, editabile — confirmi mereu tu",
     "Calitate verificabilă pentru randările 3D, măsurată pe o colecție fixă de scene",
@@ -2241,7 +2513,15 @@ const ro: ContenutiRoadmap = {
   prossimi: [
     {
       title: "Pagina onestității",
-      text: "Ce nu vom construi niciodată — fără reclame, fără vânzarea datelor tale, fără capcane la plecare — și ce nu am construit încă, cu motivul spus.",
+      text: "Ce nu vom construi niciodată — fără reclame, fără să-ți vindem datele, fără capcane la ieșire — și ce nu avem încă, spus împreună cu motivul.",
+    },
+    {
+      title: "Cadre, ca în Canva",
+      text: "Orice formă închisă — inclusiv un SVG adus de tine — devine un cadru pe care îl poți umple, iar dacă tragi o fotografie peste el, fotografia se încadrează în formă pe loc.",
+    },
+    {
+      title: "Mărire mai clară",
+      text: "O mărire care reconstruiește detaliul în loc să întindă pixelii.",
     },
     {
       title: "Raportează ce pare greșit",
@@ -2256,16 +2536,20 @@ const ro: ContenutiRoadmap = {
       text: "Mărire care reconstruiește detaliul în loc să întindă pixelii.",
     },
     {
-      title: "Hero-uri AI cu straturi separate",
-      text: "Vizualuri generate în care titlul, subtitlul, butonul și logo-ul rămân editabile — niciodată coapte în imagine.",
+      title: "Straturi magice în meniul AI",
+      text: "Funcția de straturi magice există deja în editor: va apărea în sfârșit printre funcțiile AI, cu un nume pe care îl găsești.",
     },
     {
-      title: "Proiectează și tipărește decupaje 3D",
-      text: "Proiectează un șablon de decupare și trimite-l spre tipar.",
+      title: "O pictogramă de ajutor mai îngrijită",
+      text: "Semnul de întrebare din coloana din stânga se va potrivi cu stilul celorlalte pictograme: același desen, aceeași grosime, aceeași mărime.",
     },
     {
-      title: "Calendar editorial și social",
-      text: "Planificarea conținutului în timp, lângă uneltele care îl creează.",
+      title: "Zoom cu bară de derulare",
+      text: "O bară orizontală cu mâner trăgabil și cu procent, în locul butoanelor plus și minus — roata mouse-ului, gestul de ciupire și dublu clic rămân cum sunt.",
+    },
+    {
+      title: "Gata cu sublinierea-fantomă",
+      text: "Dacă oprești sublinierea, se oprește cu adevărat, iar panoul va arăta numele corect al stratului.",
     },
   ],
 };
@@ -2324,7 +2608,8 @@ const bg: ContenutiRoadmap = {
     "Статус на записа с един поглед: запазено, записва се или неуспяло, с повторение с едно кликване",
   ],
   inCorso: [
-    "Видео студио: многопистова времева линия, импорт на аудио, автоматични рийли и директно публикуване в социалните мрежи",
+    // ⛔ GENERATO da ROADMAP.md — npm run lavori:pubblici (non scrivere a mano)
+    "Video Studio: времева линия с няколко писти и директно публикуване в социалните мрежи",
     "Един ясен вход за ИИ в редактора, с ясни четки за ретуширане — добавяне, премахване, преоцветяване",
     "Magic Start и AI-платно: от празна страница до първо предложение от истински, редактируеми слоя — винаги вие потвърждавате",
     "Проверяемо качество за 3D рендери, измервано върху фиксирана колекция сцени",
@@ -2341,7 +2626,15 @@ const bg: ContenutiRoadmap = {
   prossimi: [
     {
       title: "Страницата на честността",
-      text: "Какво никога няма да построим — без реклами, без продажба на вашите данни, без капани при изход — и какво още не сме построили, с причината.",
+      text: "Какво никога няма да направим — никакви реклами, никаква продажба на данните ти, никакви капани при излизане — и какво все още нямаме, казано с причината.",
+    },
+    {
+      title: "Рамки като в Canva",
+      text: "Всяка затворена форма — включително SVG, донесен от теб — става рамка, която можеш да запълниш, и като издърпаш снимка върху нея, снимката се врязва във формата на място.",
+    },
+    {
+      title: "По-ясно увеличение",
+      text: "Увеличение, което възстановява детайла, вместо да разтега пикселите.",
     },
     {
       title: "Докладвайте какво виждасте като грешно",
@@ -2356,16 +2649,20 @@ const bg: ContenutiRoadmap = {
       text: "Увеличение, което възстановява детайла вместо да разтегля пиксели.",
     },
     {
-      title: "AI-херои с отделни слоеве",
-      text: "Генерирани hero-визуали, където заглавие, подзаглавие, бутон и лого остават редактируеми — никога вградени в изображението.",
+      title: "Магически слоеве в AI менюто",
+      text: "Функцията за магически слоеве вече съществува в редактора: най-накрая ще се появи сред AI функциите, с име, което можеш да намериш.",
     },
     {
-      title: "Дизайн и печат на 3D изрязвания",
-      text: "Проектирайте шаблон за изрязване и го изпратете за печат.",
+      title: "По-подредена иконка за помощ",
+      text: "Знакът за въпрос в лявата колона ще съвпадне със стила на другите иконки: същият щрих, същата дебелина, същият размер.",
     },
     {
-      title: "Редакционен и социален календар",
-      text: "Планиране на съдържание във времето, до инструментите, които го създават.",
+      title: "Увеличение с лента за превъртане",
+      text: "Хоризонтален плъзгач с дръжка за влачене и процент, вместо бутоните плюс и минус — колелцето, щипката с два пръста и двойното кликване остават както са.",
+    },
+    {
+      title: "Край на призрачното подчертаване",
+      text: "Като изключиш подчертаването, то наистина ще се изключи, а панелът ще показва правилното име на слоя.",
     },
   ],
 };
@@ -2424,7 +2721,8 @@ const hr: ContenutiRoadmap = {
     "Status spremanja jednim pogledom: spremljeno, sprema se ili nije uspjelo, s ponovnim pokušajem u jednom kliku",
   ],
   inCorso: [
-    "Video Studio: višekanalna vremenska crta, uvoz zvuka, automatski reelovi i izravno objavljivanje na društvene mreže",
+    // ⛔ GENERATO da ROADMAP.md — npm run lavori:pubblici (non scrivere a mano)
+    "Video Studio: vremenska crta s više traka i izravno objavljivanje na društvenim mrežama",
     "Jasan ulaz za AI u uređivaču, s izričitim kistovima za retuš — dodaj, ukloni, preboji",
     "Magic Start i AI-platno: s prazne stranice do prvog prijedloga od pravih, uredivih slojeva — uvijek potvrđujete vi",
     "Provjeriva kvaliteta 3D prikaza, mjerena na fiksnoj zbirci scena",
@@ -2441,7 +2739,15 @@ const hr: ContenutiRoadmap = {
   prossimi: [
     {
       title: "Stranica iskrenosti",
-      text: "Što nikada nećemo graditi — bez reklama, bez prodaje vaših podataka, bez zamki pri izlasku — i što još nismo sagradili, s razlogom.",
+      text: "Što nikada nećemo izgraditi — bez reklama, bez prodaje tvojih podataka, bez zamki na izlasku — i što još nismo izgradili, s objašnjenjem zašto.",
+    },
+    {
+      title: "Okviri kao u Canvi",
+      text: "Svaki zatvoreni oblik — uključujući SVG koji doneseš — postaje okvir koji možeš ispuniti, i kad na nj povučeš fotografiju, ona se odmah uokviri u taj oblik.",
+    },
+    {
+      title: "Oštrije uvećanje",
+      text: "Uvećanje koje obnavlja detalje umjesto da razvlači piksele.",
     },
     {
       title: "Prijavite što djeluje loše",
@@ -2456,16 +2762,20 @@ const hr: ContenutiRoadmap = {
       text: "Uvećanje koje rekonstruira detalj umjesto razvlačenja piksela.",
     },
     {
-      title: "AI-naslovnice s odvojenim slojevima",
-      text: "Generirani hero-vizuali gdje naslov, podnaslov, gumb i logo ostaju uredivi — nikad ispečeni u sliku.",
+      title: "Čarobni slojevi u AI izborniku",
+      text: "Funkcija čarobnih slojeva već postoji u uređivaču: konačno će se pojaviti među AI funkcijama, pod imenom koje se da pronaći.",
     },
     {
-      title: "Dizajnirajte i tiskajte 3D izreze",
-      text: "Dizajnirajte predložak za izrez i pošaljite ga u tisak.",
+      title: "Uređenija ikona pomoći",
+      text: "Upitnik u lijevom stupcu prilagodit će se stilu ostalih ikona: isti potez, ista debljina, ista veličina.",
     },
     {
-      title: "Urednički i društveni kalendar",
-      text: "Planiranje sadržaja kroz vrijeme, uz alate koji ga stvaraju.",
+      title: "Zumiranje s trakom za pomak",
+      text: "Vodoravni klizač s ručicom za povlačenje i postotkom, umjesto gumba plus i minus — kotačić, štipanje prstima i dvoklik ostaju kako jesu.",
+    },
+    {
+      title: "Nema više fantomskog podcrtavanja",
+      text: "Ako isključiš podcrtavanje, ono će se zaista isključiti, a ploča će pokazivati pravo ime sloja.",
     },
   ],
 };
@@ -2524,7 +2834,8 @@ const sl: ContenutiRoadmap = {
     "Stanje shranjevanja na prvi pogled: shranjeno, shranjuje se ali spodletelo, z ponovnim poskusom v enem kliku",
   ],
   inCorso: [
-    "Video Studio: večsledna časovnica, uvoz zvoka, samodejni reeliji in neposredna objava na družbenih omrežjih",
+    // ⛔ GENERATO da ROADMAP.md — npm run lavori:pubblici (non scrivere a mano)
+    "Video Studio: časovni trak z več sledmi in neposredno objavljanje na družabnih omrežjih",
     "En jasen vhod za UI v urejevalniku, z izrazitimi čopki za retušo — dodajanje, odstranjevanje, prebarvanje",
     "Magic Start in platno z UI: iz prazne strani do prvega predloga iz pravih, uredevnih plasti — potrditev je vedno vaša",
     "Preverljiva kakovost za 3D izrisovanje, merjena na fiksni zbirki prizorov",
@@ -2541,7 +2852,15 @@ const sl: ContenutiRoadmap = {
   prossimi: [
     {
       title: "Stran iskrenosti",
-      text: "Česa ne bomo nikoli gradili — brez oglasov, brez prodaje vaših podatkov, brez pasti ob izstopu — in česar še nismo, z razlogom.",
+      text: "Kaj nikoli ne bomo zgradili — brez oglasov, brez prodaje tvojih podatkov, brez pasti ob izhodu — in kaj še nismo zgradili, povedano skupaj z razlogom.",
+    },
+    {
+      title: "Okvirji kot v Canvi",
+      text: "Vsaka zaprta oblika — tudi SVG, ki ga prineseš sam — postane okvir, ki ga lahko napolniš, in če nanj povlečeš fotografijo, se ta takoj obreže v obliko okvirja.",
+    },
+    {
+      title: "Bolj ostro povečevanje",
+      text: "Povečava, ki znova zgradi detajle, namesto da razteguje piksle.",
     },
     {
       title: "Prijavite, kar zveni napačno",
@@ -2556,16 +2875,20 @@ const sl: ContenutiRoadmap = {
       text: "Povečava, ki obnovi podrobnosti namesto raztegovanja pikslov.",
     },
     {
-      title: "UI-heroyi z ločenimi plasti",
-      text: "Ustvarjeni hero-vizualiji, kjer naslov, podnaslov, gumb in logo ostanejo uredevni — nikoli pečeni v sliko.",
+      title: "Čarobni sloji v meniju AI",
+      text: "Funkcija čarobnih slojev že obstaja v urejevalniku: končno se bo pojavila med funkcijami AI, pod imenom, ki ga najdeš.",
     },
     {
-      title: "Oblikujte in natisnite 3D izreze",
-      text: "Oblikujte predlogo izreza in pošljite jo v tisk.",
+      title: "Bolj urejena ikona za pomoč",
+      text: "Vprašaj v levem stolpcu se bo ujel s slogom ostalih ikon: enak potez, enaka debelina, enaka velikost.",
     },
     {
-      title: "Uredniški in družbeni koledar",
-      text: "Načrtovanje vsebine skozi čas, poleg orodij, ki jo ustvarjajo.",
+      title: "Povečava z drsnim trakom",
+      text: "Vodoravni drsnik z vlečnim ročajem in odstotkom, namesto gumbov plus in minus — kolesce, stiskanje s prsti in dvoklik ostanejo, kot so.",
+    },
+    {
+      title: "Ni več fantomskega podčrtavanja",
+      text: "Če podčrtavanje izklopiš, se zares izklopi, pladenj pa bo pokazal pravo ime sloja.",
     },
   ],
 };
@@ -2624,7 +2947,8 @@ const et: ContenutiRoadmap = {
     "Salvestamise olek ühe pilguga: salvestatud, salvestatakse või ebaõnnestus, ühe klõpsiga uuesti",
   ],
   inCorso: [
-    "Videostuudio: mitme rajaga ajajoon, heli import, automaatsed reelid ja otsene avaldamine sotsiaalvõrgustikes",
+    // ⛔ GENERATO da ROADMAP.md — npm run lavori:pubblici (non scrivere a mano)
+    "Video Studio: ajajoon mitme rööpega ja otsepostitamine sotsiaalvõrgustikesse",
     "Üks selge AI-sisenemispunkt redaktoris, selgete retušiharjadega — lisamine, eemaldamine, värvimuutus",
     "Magic Start ja AI-lõuend: tühjalt lehelt esimese ettepanekuni päris, muudetavatest kihtidest — kinnitab alati sina",
     "Kontrollitav kvaliteet 3D-renderdamisel, mõõdetuna fikseeritud stseenikogul",
@@ -2640,8 +2964,16 @@ const et: ContenutiRoadmap = {
   ],
   prossimi: [
     {
-      title: "Aususe leht",
-      text: "Mida me kunagi ei ehita — ilma reklaamideta, ilma teie andmete müügita, ilma lõksudeta lahkumisel — ja mida me veel ei ole ehitannud, koos põhjusega.",
+      title: "Aususe lehekülg",
+      text: "Mida me kunagi ei ehita — mitte reklaame, mitte sinu andmete müüki, mitte lõkse väljumisteel — ja mida me veel pole ehitanud, koos põhjendusega.",
+    },
+    {
+      title: "Raamid nagu Canvas",
+      text: "Iga kinnine kuju — ka sinu ise toodud SVG — saab raamiks, mida saad täita, ja kui tõmbad foto peale, lõigatakse foto kohe raami kujule.",
+    },
+    {
+      title: "Teravam suurendus",
+      text: "Suurendus, mis taastab detaili, selle asemel et piksleid venitada.",
     },
     {
       title: "Teavita, mis tundub vale",
@@ -2656,16 +2988,20 @@ const et: ContenutiRoadmap = {
       text: "Suurendus, mis taastab detaili pigem kui piksleid venitades.",
     },
     {
-      title: "AI-ülesanded eraldi kihtidena",
-      text: "Loodud hero-viisualid, kus pealkiri, alapealkiri, nupp ja logo jäävad muudetavaks — mitte kunagi pildiks küpsetatud.",
+      title: "Võlukihid AI-menüüs",
+      text: "Võlukihitude funktsioon on redaktoris juba olemas: see ilmub lõpuks AI-funktsioonide hulka nime all, mida saab leida.",
     },
     {
-      title: "Kujunda ja prindi 3D-lõiked",
-      text: "Kujunda lõikepaber ja saada see trükki.",
+      title: "Korralikum abiikoon",
+      text: "Küsimärk vasakus veerus sobitub teiste ikoonide stiiliga: sama joon, sama paksus, sama suurus.",
     },
     {
-      title: "Toimetuse ja sotsiaalmeedia kalender",
-      text: "Sisu planeerimine ajas, tööriistade kõrval, mis seda loovad.",
+      title: "Suurendus kerimisribaga",
+      text: "Horisontaalne liugur liigutatava käepideme ja protsendiga pluss- ja miinusnuppude asemel — ratas, näppimine ja topeltklõps jäävad, nagu nad on.",
+    },
+    {
+      title: "Kummituslikku alljoont enam ei ole",
+      text: "Kui allajoonimise välja lülitad, lülitub see tõesti välja, ja paneel näitab õiget kihi nime.",
     },
   ],
 };
@@ -2724,7 +3060,8 @@ const lv: ContenutiRoadmap = {
     "Saglabāšanas statuss vienā mirklī: saglabāts, saglabā vai neizdevās, ar atkārtotu mēģinājumu vienā klikšķī",
   ],
   inCorso: [
-    "Video studija: vairāku celiņu laika līnija, audio importēšana, automātiskie reelji un tieša publicēšana sociālajos tīklos",
+    // ⛔ GENERATO da ROADMAP.md — npm run lavori:pubblici (non scrivere a mano)
+    "Video Studio: laika lente ar vairākiem celiņiem un tieša publicēšana sociālajos tīklos",
     "Viens skaidrs AI ieejas punkts redaktorā, ar skaidrām retušas otām — pievienot, noņemt, pārkrāsot",
     "Magic Start un AI audekls: no tukšas lapas līdz pirmajam priekšlikumam no īstiem, rediģējamiem slāņiem — apstiprina vienmēr jūs",
     "Pārbaudāma 3D renderu kvalitāte, mērīta uz fiksētu ainu kolekciju",
@@ -2741,7 +3078,15 @@ const lv: ContenutiRoadmap = {
   prossimi: [
     {
       title: "Godīguma lapa",
-      text: "Ko mēs nekad neuzbūvēsim — bez reklāmām, bez jūsu datu pārdošanas, bez lamatām iziešanas brīdī — un ko vēl neesam uzbūvējuši, ar iemeslu.",
+      text: "Ko mēs nekad neizveidosim — bez reklāmām, bez tavu datu pārdošanas, bez lamatām ceļā ārā — un ko vēl neesam izveidojuši, pastāstot arī kāpēc.",
+    },
+    {
+      title: "Rāmji Canva veidā",
+      text: "Jebkura slēgta forma — arī SVG, ko pats atnesi — kļūst par rāmi, ko vari aizpildīt, un, uzvelkot fotogrāfiju uz tā, tā uzreiz nogriežas pēc formas.",
+    },
+    {
+      title: "Skaidrāka palielināšana",
+      text: "Palielināšana, kas atjauno detaļas, nevis izstiep pikseļus.",
     },
     {
       title: "Ziņojiet par to, kas šķiet nepareizi",
@@ -2756,16 +3101,20 @@ const lv: ContenutiRoadmap = {
       text: "Palielinājums, kas atjauno detaļu, nevis stiepj pikseļus.",
     },
     {
-      title: "AI-heroes ar atsevišķiem slāņiem",
-      text: "Ģenerēti hero vizuāli, kur virsraksts, apakšvirsraksts, poga un logo paliek rediģējami — nekad iestrādāti attēlā.",
+      title: "Maģiskie slāņi AI izvēlnē",
+      text: "Maģisko slāņu funkcija redaktorā jau ir: tā beidzot parādīsies starp AI funkcijām ar nosaukumu, ko vari atrast.",
     },
     {
-      title: "Dizainē un drukā 3D izgriezumus",
-      text: "Dizainē izgriezuma veidni un sūta to drukā.",
+      title: "Kārtīgāka palīdzības ikona",
+      text: "Jautājuma zīme kreisajā kolonnā pielāgosies pārējo ikonu stilam: tā pati līnija, tāds pats biezums, tāds pats lielums.",
     },
     {
-      title: "Redakcijas un sociālais kalendārs",
-      text: "Satura plānošana laikā, blakus rīkiem, kas to veido.",
+      title: "Tālummaiņa ar ritjoslu",
+      text: "Horizontāls slīdnis ar pārvietojamu rokturi un procentu plusa un mīnusa pogu vietā — ritenītis, saspiešana ar pirkstiem un dubultklikšķis paliek, kā ir.",
+    },
+    {
+      title: "Vairs nekāda fantoma pasvītrojuma",
+      text: "Izslēdzot pasvītrojumu, tas patiešām izslēgsies, un panelis rādīs pareizo slāņa nosaukumu.",
     },
   ],
 };
@@ -2824,7 +3173,8 @@ const lt: ContenutiRoadmap = {
     "Išsaugojimo būsena vienu žvilgsniu: išsaugota, išsaugojama ar nepavyko, su pakartojimu vienu spustelėjimu",
   ],
   inCorso: [
-    "Video studija: daugiataisė laiko juosta, garso importas, automatiniai reelai ir tiesioginis publikavimas socialiniuose tinkluose",
+    // ⛔ GENERATO da ROADMAP.md — npm run lavori:pubblici (non scrivere a mano)
+    "Video Studio: kelių takelių laiko juosta ir tiesioginis publikavimas socialiniuose tinkluose",
     "Vienas aiškus AI įėjimas į redaktorių, su aiškiais retušo teptukais — pridėti, pašalinti, pakeisti spalvą",
     "Magic Start ir AI drobė: nuo tuščio lapo iki pirmojo pasiūlymo iš tikrų, redaguotinų sluoksnių — visada patvirtinate jūs",
     "Patikrinama 3D atvaizdavimo kokybė, matuota ant fiksuotos scenų kolekcijos",
@@ -2841,7 +3191,15 @@ const lt: ContenutiRoadmap = {
   prossimi: [
     {
       title: "Sąžiningumo puslapis",
-      text: "Ko mes niekada nekursime — be reklamų, be jūsų duomenų pardavimo, be spąstų išeinant — ir ko dar nesukūrėme, su priežastimi.",
+      text: "Ko niekada nesukursime — jokių reklamų, jokių tavų duomenų pardavimo, jokių spąstų išeinant — ir ko dar neturime, pasakyta kartu su priežastimi.",
+    },
+    {
+      title: "Rėmeliai, kaip Canvoje",
+      text: "Bet kuri uždara forma — įskaitant paties atneštą SVG — tampa rėmeliu, kurį gali užpildyti, ir užtempus ant jo nuotrauką, ji iškart įsikerpa į tą formą.",
+    },
+    {
+      title: "Raiškesnis didinimas",
+      text: "Didinimas, kuris atkuria detales, o ne tempia pikselius.",
     },
     {
       title: "Praneškite, kas atrodo blogai",
@@ -2856,16 +3214,20 @@ const lt: ContenutiRoadmap = {
       text: "Didinimas, kuris atkuria smulkmenas, o ne tempia pikselius.",
     },
     {
-      title: "AI hero dizainai su atskirtais sluoksniais",
-      text: "Sugeneruoti hero vaizdai, kuriuose pavadinimas, paantraštė, mygtukas ir logotipas lieka redaguotini — niekada įkaitę į vaizdą.",
+      title: "Magiški sluoksniai AI meniu",
+      text: "Magiškųjų sluoksnių funkcija redaktoriuje jau yra: ji galiausiai pasirodys tarp AI funkcijų, tokiu pavadinimu, kurį įmanoma rasti.",
     },
     {
-      title: "Dizainuokite ir spausdinkite 3D iškarpas",
-      text: "Sukurkite iškirpimo šabloną ir išsiųskite jį spaudai.",
+      title: "Tvarkingesnė pagalbos piktograma",
+      text: "Klaustukas kairiajame stulpelyje atitiks kitų piktogramų stilių: tas pats brūkšnys, tas pats storis, toks pat dydis.",
     },
     {
-      title: "Redakcinis ir socialinis kalendorius",
-      text: "Turinio planavimas laike, šalia įrankių, kurie jį kuria.",
+      title: "Mastelio keitimas slinkties juosta",
+      text: "Horizontalus slankiklis su tempiama rankenėle ir procentu, vietoj plius ir minus mygtukų — ratukas, žnyplėjimas ir dvigubas spustelėjimas lieka kaip yra.",
+    },
+    {
+      title: "Vaideniško pabraukimo nebebus",
+      text: "Išjungus pabraukimą, jis tikrai išsijungs, o skydelis rodys tinkamą sluoksnio pavadinimą.",
     },
   ],
 };
@@ -2924,7 +3286,8 @@ const uk: ContenutiRoadmap = {
     "Стан збереження з першого погляду: збережено, зберігається або невдача, з повторенням одним кліком",
   ],
   inCorso: [
-    "Video Studio: багатодоріжкова шкала часу, імпорт аудіо, автоматичні reels і пряма публікація в соцмережі",
+    // ⛔ GENERATO da ROADMAP.md — npm run lavori:pubblici (non scrivere a mano)
+    "Video Studio: монтажна лінія з кількома доріжками й публікація напряму в соціальні мережі",
     "Один зрозумілий вхід до ШІ в редакторі, з явними пензлями ретуші — додати, вилучити, перефарбувати",
     "Magic Start і AI-полотно: з порожньої сторінки до першої пропозиції з справжніх, редагованих шарів — підтверджуєте завжди ви",
     "Перевірювана якість 3D-рендерів, виміряна на фіксованій колекції сцен",
@@ -2941,7 +3304,15 @@ const uk: ContenutiRoadmap = {
   prossimi: [
     {
       title: "Сторінка чесності",
-      text: "Чого ми ніколи не будуватимемо — без реклам, без продажу ваших даних, без пасток на виході — і чого ще не збудували, з причиною.",
+      text: "Чого ми ніколи не робитимемо — жодної реклами, жодного продажу твоїх даних, жодних пасток на виході — і чого в нас ще немає, із поясненням чому.",
+    },
+    {
+      title: "Рамки як у Canva",
+      text: "Будь-яка замкнена форма — зокрема SVG, який ти сам додаєш — стає рамкою, яку можна заповнити, і варто перетягнути на неї фото, як воно одразу врізається в цю форму.",
+    },
+    {
+      title: "Чіткіше збільшення",
+      text: "Збільшення, яке відбудовує деталі, замість того щоб розтягувати пікселі.",
     },
     {
       title: "Повідомте про те, що здається неправильним",
@@ -2956,16 +3327,20 @@ const uk: ContenutiRoadmap = {
       text: "Збільшення, яке відновлює деталі замість розтягування пікселів.",
     },
     {
-      title: "AI-герої з окремими шарами",
-      text: "Згенеровані hero-візуали, де заголовок, підзаголовок, кнопка та логотип залишаються редагованими — ніколи не запечені в зображення.",
+      title: "Чарівні шари в меню AI",
+      text: "Функція чарівних шарів у редакторі вже є: вона нарешті з'явиться серед функцій AI, під назвою, яку легко знайти.",
     },
     {
-      title: "Проєктування та друк 3D-виробів",
-      text: "Спроектуйте шаблон вирізування та відправте його в друк.",
+      title: "Охайніша іконка довідки",
+      text: "Знак питання в лівій колонці буде в одному стилі з іншими іконками: той самий штрих, та сама товщина, той самий розмір.",
     },
     {
-      title: "Редакційний і соціальний календар",
-      text: "Планування вмісту в часі, поруч з інструментами, які його створюють.",
+      title: "Масштаб зі смугою прокрутки",
+      text: "Горизонтальний повзунок із рухомою ручкою та відсотками замість кнопок плюс і мінус — коліщатко, щипок і подвійний клац лишаються як є.",
+    },
+    {
+      title: "Жодного примарного підкреслення",
+      text: "Коли вимикаєш підкреслення, воно справді вимикається, а панель показуватиме правильну назву шару.",
     },
   ],
 };
@@ -3024,7 +3399,8 @@ const be: ContenutiRoadmap = {
     "Стан захавання з аднаго погляду: захавана, захоўваецца або не ўдалося, з паўторам адным націскам",
   ],
   inCorso: [
-    "Відэастудыя: шматдарожкавы таймлайн, імпарт аўдыё, аўтаматычныя рилы і прамая публікацыя ў сацыяльныя сеткі",
+    // ⛔ GENERATO da ROADMAP.md — npm run lavori:pubblici (non scrivere a mano)
+    "Відэастудыя: таймлайн з некалькімі дарожкамі і публікацыя напростую ў сацыяльныя сеткі",
     "Адзін ясны ўваход для ШІ ў рэдактары, з выразнымі пэндзлямі рэтушы — дадаць, выдаліць, перафарбаваць",
     "Magic Start і AI-палатно: з пустой старонкі да першай прапановы з сапраўдных, рэдагуемых слаёў — пацвярджае заўсёды вы",
     "Правяраемая якасць 3D-рэндэраў, вымераная на фіксаванай калекцыі сцэн",
@@ -3041,7 +3417,15 @@ const be: ContenutiRoadmap = {
   prossimi: [
     {
       title: "Старонка шчырасці",
-      text: "Чаго мы ніколі не пабудуем — без рэкламы, без продажу вашых даных, без пастак пры выхадзе — і чаго яшчэ не пабудавалі, з прычынай.",
+      text: "Чаго мы ніколі не будзем рабіць — ні рэкламы, ні продажу тваіх даных, ні пастак на выхадзе — і чаго ў нас яшчэ няма, з тлумачэннем прычыны.",
+    },
+    {
+      title: "Рамкі як у Canva",
+      text: "Любы замкнёны контур — нават SVG, які ты прынесеш сам — становіцца рамкай, якую можна запоўніць, і калі пацягнеш на яе фота, яно адразу абразаецца па форме.",
+    },
+    {
+      title: "Больш выразнае павелічэнне",
+      text: "Павелічэнне, якое аднаўляе дэталі, а не расцягвае пікселі.",
     },
     {
       title: "Паведамляйце пра тое, што здаецца дрэнным",
@@ -3056,16 +3440,20 @@ const be: ContenutiRoadmap = {
       text: "Павелічэнне, якое рэканструюе дэталь, а не расцягвае пікселі.",
     },
     {
-      title: "AI-героі з асобнымі слаямі",
-      text: "Генерыраваныя hero-візуалы, дзе загаловак, падзагаловак, кнопка і лагатып застаюцца рэдагуемымі — ніколі не запечаныя ў выяву.",
+      title: "Магічныя слаі ў меню AI",
+      text: "Функцыя магічных слаёў ужо ёсць у рэдактары: яна нарэшце з'явіцца сярод функцый AI, пад назвай, якую можна знайсці.",
     },
     {
-      title: "Дызайн і друк 3D-выразак",
-      text: "Праектуйце шаблон выразкі і адпраўляйце яго ў друк.",
+      title: "Больш ахайная значка дапамогі",
+      text: "Знак пытання ў левай калонцы будзе ў адным стылі з астатнімі значкамі: той самы рысак, тая самая таўшчыня, той самы памер.",
     },
     {
-      title: "Рэдакцыйны і сацыяльны каляндар",
-      text: "Планаванне зместу ў часе, побач з інструментамі, што яго ствараюць.",
+      title: "Маштабаванне з паласой пракруткі",
+      text: "Гарызантальны паўзунок з ручкай, якую можна цягнуць, і з адсоткам, замест кнопак «плюс» і «мінус» — колас мышкі, шчыпок і падвойны клік застаюцца як былі.",
+    },
+    {
+      title: "Больш ніякага прызрачнага падкрэслівання",
+      text: "Калі выключыш падкрэсліванне, яно сапраўды выключыцца, а панэль пакажа правільную назву слоя.",
     },
   ],
 };
@@ -3124,7 +3512,8 @@ const sq: ContenutiRoadmap = {
     "Gjendja e ruajtjes me një vështrim: ruajtur, duke u ruajtur ose dështoi, me riprovim me një klik",
   ],
   inCorso: [
-    "Video Studio: kohëzim me shumë pista, import zeri, reel automatik dhe publikim i drejtpërdrejtë në rrjete sociale",
+    // ⛔ GENERATO da ROADMAP.md — npm run lavori:pubblici (non scrivere a mano)
+    "Studio Video: një vijë kohe me shumë pista dhe botim i drejtpërdrejtë në rrjetet sociale",
     "Një hyrje e qartë për AI-në në redaktues, me furça retushe të qarta — shto, hiq, ringjyros",
     "Magic Start dhe kanvas me AI: nga një faqe boshe në një propozim të parë me shtresa reale, të modifikueshme — e konfirmon gjithmonë ti",
     "Cilësi e verifikueshme për renderime 3D, e matur në një koleksion fiksed skenash",
@@ -3140,8 +3529,16 @@ const sq: ContenutiRoadmap = {
   ],
   prossimi: [
     {
-      title: "Faqja e sinqeritetit",
-      text: "Çfarë nuk do të ndërtojmë kurrë — pa reklama, pa shitjen e të dhënave tuaja, pa kurtha në dalje — dhe çfarë nuk kemi ndërtuar ende, me arsyen.",
+      title: "Faqja e ndershmërisë",
+      text: "Çfarë nuk do të ndërtojmë kurrë — as reklama, as shitje të të dhënave të tua, as kurtha në dalje — dhe çfarë nuk kemi ndërtuar ende, të treguar me arsyen.",
+    },
+    {
+      title: "Korniza, si në Canva",
+      text: "Çdo figurë e mbyllur — përfshirë një SVG që e sjell vetë — bëhet një kornizë që mund ta mbushësh: tërheq një foto mbi të dhe ajo pritet e fiksuar në vend.",
+    },
+    {
+      title: "Zmadhim më i mprehtë",
+      text: "Një zmadhim që rindërton detajet në vend që të shtrijë pikselat.",
     },
     {
       title: "Raporto çfarë duket keq",
@@ -3156,16 +3553,20 @@ const sq: ContenutiRoadmap = {
       text: "Zmadhim që rindërton detajin në vend të shtrirjes së pikselave.",
     },
     {
-      title: "Hero me AI dhe shtresa të veçanta",
-      text: "Vizualë hero të prodhuar ku titulli, nëntitulli, butoni dhe logotë qëndrojnë të modifikueshme — kurrë të pjekura në imazh.",
+      title: "Shtresat magjike në menynë AI",
+      text: "Funksioni i shtresave magjike ekziston tashmë në redaktues: do të shfaqet më në fund mes funksioneve të AI, me një emër që e gjen dot.",
     },
     {
-      title: "Dizajno dhe printo prerje 3D",
-      text: "Dizajno një shabllon prerjeje dhe dërgoje në shtyp.",
+      title: "Një ikonë ndihme më e rregullt",
+      text: "Pikëpytja në shtyllën e majtë do t'i përshtatet stilit të ikonave të tjera: i njëjti vizatim, e njëjta trashësi, e njëjta madhësi.",
     },
     {
-      title: "Kalendari editorial dhe social",
-      text: "Planifikimi i përmbajtjes në kohë, pranë mjeteve që e krijojnë.",
+      title: "Zmadhim me shirit rrëshqitës",
+      text: "Një rrëshqitës horizontal me një dorezë që tërhiqet dhe me përqindjen, në vend të butonave plus dhe minus — rrota, shtrëngimi me dy gishta dhe klikimi i dyfishtë mbeten siç janë.",
+    },
+    {
+      title: "Më asnjë nënvizim fantazmë",
+      text: "Kur ta fikësh nënvizimin, ai do të fiket me të vërtetë, dhe paneli do të shfaqë emrin e saktë të shtresës.",
     },
   ],
 };
@@ -3224,7 +3625,8 @@ const ca: ContenutiRoadmap = {
     "Estat del desat d'una ullada: desat, desant o fallat, amb reintent d'un clic",
   ],
   inCorso: [
-    "Video Studio: línia de temps multipista, importació d'àudio, reels automàtics i publicació directa a xarxes",
+    // ⛔ GENERATO da ROADMAP.md — npm run lavori:pubblici (non scrivere a mano)
+    "Estudi de vídeo: una línia de temps amb diverses pistes i publicació directa a les xarxes socials",
     "Un punt d'entrada clar per a la IA a l'editor, amb pinzells de retoc explícits — afegir, treure, recolorejar",
     "Magic Start i un llenç amb IA: d'una pàgina en blanc a una primera proposta de capes reals i editables — sempre confirmes tu",
     "Qualitat verificable per als renders 3D, mesurada en una col·lecció fixa d'escenes",
@@ -3241,14 +3643,22 @@ const ca: ContenutiRoadmap = {
   prossimi: [
     {
       title: "La pàgina de l'honestedat",
-      text: "El que no construiríem mai — sense anuncis, sense vendre les teves dades, sense trampes en sortir — i el que encara no hem construït, amb el motiu.",
+      text: "Què no farem mai — ni publicitat, ni venda de les teves dades, ni trampes a la sortida — i què encara no tenim, dit amb el motiu.",
+    },
+    {
+      title: "Marcs a la manera de Canva",
+      text: "Qualsevol forma tancada — també un SVG que hi portis — es converteix en un marc que pots emplenar, i en arrossegar-hi una foto, la foto queda retallada al seu lloc.",
+    },
+    {
+      title: "Ampliació més nítida",
+      text: "Una ampliació que reconstrueix el detall en comptes d'estirar píxels.",
     },
     {
       title: "Informa del que sembli incorrecte",
       text: "Un botó d'informe a les peticions de contacte i missatges: la moderació hi entra, i qui ho informa rep resposta.",
     },
     {
-      title: "Marcos a la manera Canva",
+      title: "Marcs a la manera de Canva",
       text: "Qualsevol forma tancada — inclosa una SVG que portis — es converteix en un marc que pots omplir, i arrossegar-hi una foto la retalla al lloc.",
     },
     {
@@ -3256,16 +3666,20 @@ const ca: ContenutiRoadmap = {
       text: "Una ampliació que reconstrueix el detall en comptes d'estirar píxels.",
     },
     {
-      title: "Herois amb IA i capes separades",
-      text: "Visuals generats on el títol, el subtítol, el botó i el logotip segueixen editables — mai cuits a la imatge.",
+      title: "Capes màgiques al menú AI",
+      text: "La funció de capes màgiques ja existeix a l'editor: apareixerà finalment entre les funcions d'AI, amb un nom que es pot trobar.",
     },
     {
-      title: "Disseny i impressió de retalls 3D",
-      text: "Dissenyar una plantilla de retall i enviar-la a imprimir.",
+      title: "Una icona d'ajuda més ordenada",
+      text: "El signe d'interrogació de la columna esquerra s'ajustarà a l'estil de les altres icones: mateix traç, mateix gruix, mateixa mida.",
     },
     {
-      title: "Calendari editorial i social",
-      text: "Planificar contingut en el temps, al costat de les eines que el creen.",
+      title: "Zoom amb barra de desplaçament",
+      text: "Una barra horitzontal amb un comandament arrossegable i el percentatge, en lloc dels botons de més i de menys — roda, pessic i doble clic es queden com són.",
+    },
+    {
+      title: "Prou subratllat fantasma",
+      text: "En apagar el subratllat s'apagarà de debò, i el panell mostrarà el nom correcte de la capa.",
     },
   ],
 };
@@ -3324,7 +3738,8 @@ const eu: ContenutiRoadmap = {
     "Gordetzeko egoera begi batez: gordeta, gordetzen edo huts egin du, klik batekin berriro saiatuz",
   ],
   inCorso: [
-    "Video Studio: hainbat pistatako denbora-lerroa, audio inportazioa, reel automatikoak eta zuzeneko argitalpena sare sozialetan",
+    // ⛔ GENERATO da ROADMAP.md — npm run lavori:pubblici (non scrivere a mano)
+    "Bideo-estudioa: pista anitzeko denbora-lerroa eta argitalpen zuzena sare sozialetan",
     "AIrako sarrera argi bat editorean, retushe-pintzel esplizituekin — gehitu, kendu, koloreztatu berriro",
     "Magic Start eta AI oihala: orrialde huts batetik benetako, editagarri diren geruzez osatutako lehen proposamen batera — beti zu baieztatzen duzu",
     "3D errendatzeen kalitate egiaztagarria, eszena-bilkura finko batean neurtua",
@@ -3340,8 +3755,16 @@ const eu: ContenutiRoadmap = {
   ],
   prossimi: [
     {
-      title: "Zintzasunaren orria",
-      text: "Ez dugu inoiz eraikiko — iragarkirik gabe, zure datuen salmentarik gabe, irteerako amarrurik gabe — eta oraindik eraiki ez duguna, arrazoia esanda.",
+      title: "Zintzotasunaren orria",
+      text: "Inoiz eraikiko ez duguna — iragarkirik ez, zure datuen salmentarik ez, irteerako tranparik ez — eta oraindik egin ez duguna, arrazoia azalduta.",
+    },
+    {
+      title: "Markoak, Canva erara",
+      text: "Itxitako figura oro — zuk ekarritako SVG bat barne — bete dezakezun marko bihurtzen da, eta argazki bat gainean arrastatzean, argazkia lekuan bertan mozten da.",
+    },
+    {
+      title: "Handitze zorrotzagoa",
+      text: "Pixelak luzatu beharrean, xehetasuna berriro eraikitzen duen handitzea.",
     },
     {
       title: "Salatu oker dudala iruditzen zaizuna",
@@ -3356,16 +3779,20 @@ const eu: ContenutiRoadmap = {
       text: "Xehetasuna berreraikitzen duen handitzea, pixelei tira egin beharrean.",
     },
     {
-      title: "AI-heroiak geruza bananduekin",
-      text: "Sortutako hero-bisualak, non izenburua, azpititulua, botoia eta logotipoa editagarri mantentzen diren — inoiz irudian eginda.",
+      title: "Geruza magikoak AI menuan",
+      text: "Geruza magikoen funtzioa badago dagoeneko editorean: azkenik AI funtzioen artean agertuko da, bilatu daitekeen izen batekin.",
     },
     {
-      title: "3D mozketak diseinatu eta inprimatu",
-      text: "Mozketa-txantiloi bat diseinatu eta inprimatzera bidali.",
+      title: "Laguntza-ikono txukunago bat",
+      text: "Ezkerreko zutabeko galdera-ikurrak beste ikonoen estiloa izango du: trazatu bera, lodiera bera, tamaina bera.",
     },
     {
-      title: "Argitalpen eta gizarte-egutegia",
-      text: "Edukiak denboran zehar planifikatzea, sortzen duten tresnen ondoan.",
+      title: "Zooma korritze-barrarekin",
+      text: "Mangarran horizontal bat, tiratu daitekeen heldulekuarekin eta ehunekoarekin, batu eta ken botoien ordez — gurpila, hatzekin estutzea eta klik bikoitza bere horretan geratzen dira.",
+    },
+    {
+      title: "Azpimarratze mamuari agur",
+      text: "Azpimarratzea itzaltzean benetan itzaliko da, eta panelak geruzaren izen zuzena erakutsiko du.",
     },
   ],
 };
@@ -3424,7 +3851,8 @@ const ga: ContenutiRoadmap = {
     "Stádas sábhála ar an gcéad spléach: sábháilte, á shábháil nó theip air, le triail arís i gceann cliceáil",
   ],
   inCorso: [
-    "Video Studio: líne ama il-rian, allmhairí fuaime, reels uathoibríocha agus foilsitheoireacht dhireach ar na líonraí sóisialta",
+    // ⛔ GENERATO da ROADMAP.md — npm run lavori:pubblici (non scrivere a mano)
+    "Stúideo Físeáin: líne ama ilrianta agus foilsiú díreach chuig na líonraí sóisialta",
     "Ionad isteach amháin soiléir do AI san eagarthóir, le scuaba retouching follasaí — cuir leis, bain, athdhath",
     "Magic Start agus AI-canbhás: ó leathanach folamh go dtí an chéad mholadh de chisealaí fíor, in-eagarthóir — deimhníonn tusa i gcónaí",
     "Cáilíocht dheimhnitheach do 3D-renders, tástáilte ar bhailiúchán seasta radharcanna",
@@ -3441,7 +3869,15 @@ const ga: ContenutiRoadmap = {
   prossimi: [
     {
       title: "An leathanach ionracais",
-      text: "Cad nach dtógfaimid riamh — gan fógraí, gan do shonraí a dhíol, gan gialla ar an mbealach amach — agus cad nach bhfuil tógtha againn fós, leis an bhfáth.",
+      text: "An rud nach dtógfaidh muid riamh — gan fógraí, gan do chuid sonraí a dhíol, gan gaibhléi ar an slí amach — agus an méid nach bhfuil tógtha againn fós, le míniú ar an bhfáth.",
+    },
+    {
+      title: "Frámaí, ar bhealach Canva",
+      text: "Téann cruth dúnta ar bith — SVG a thugann tú féin san áireamh — i bhfráma ar féidir leat a líonadh, agus nuair a tharraingíonn tú grianghraf air, gearrtear an grianghraf ina áit ar an toirt.",
+    },
+    {
+      title: "Méadú níos géire",
+      text: "Méadú a atógann na mionsonraí seachas na picteilíní a shíneadh.",
     },
     {
       title: "Tuairiscigh a mhothaíonn mícheart",
@@ -3456,16 +3892,20 @@ const ga: ContenutiRoadmap = {
       text: "Méadú a atógann an mioneilimint in áirt a shíneadh picteilíní.",
     },
     {
-      title: "AI-heroí le ciseail ar leithligh",
-      text: "Amharchaipéisí ginte áit a bhfanann teideal, fotheidil, cnaipe agus lógó in-eagarthóir — riamh bácáilte sa pictiúr.",
+      title: "Ciseanna draíochta sa roghchlár AI",
+      text: "Tá an ghné ciseán draíochta sa heagarthóir cheana féin: tiocfaidh sí amach ar deireadh i measc na bhfeidhmeanna AI, le hainm a gheobhaidh tú.",
     },
     {
-      title: "Dear agus print 3D gearrthóga",
-      text: "Dear teimpléad gearrtha agus seol é go cló.",
+      title: "Deilbhín cabhrach níos slachtmhaire",
+      text: "Comhoiriúnóidh an comhartha ceiste sa cholún ar chlé stíl na ndeilbhíní eile: an stróc céanna, an tiús céanna, an méid céanna.",
     },
     {
-      title: "Féilire eagarthóireachta agus sóisialta",
-      text: "Pleanáil ábhar thar am, in aice leis na huirlisí a chruthaíonn é.",
+      title: "Súmáil le barra scrollála",
+      text: "Sleamhnán cothrománach le cnaipín a tharraingítear agus leis an gcéatadán, in áit na gcnaipe móide agus lúide — fanann an roth, an pionc le dhá mhéar agus an cliceáil dhúbailte mar atá siad.",
+    },
+    {
+      title: "Slán leis an bhfolíne thaibhseach",
+      text: "Nuair a mhúchann tú an fholíne, múchtar í i ndáiríre, agus taispeánfaidh an painéal ainm ceart na ciseáin.",
     },
   ],
 };
@@ -3523,8 +3963,9 @@ const mt: ContenutiRoadmap = {
     "Grupp u żarmar dirett mill-pannell tas-Saffi",
     "Stat tas-salvagwaja f'daqqa: issalvat, qed isalva jew falla, b'riprova f'klik wieħed",
   ],
-  "inCorso": [
-    "Video Studio: linja ta' żmien b'pisti multipli, importazzjoni ta' awdjo, reels awtomatiċi u pubblikazzjoni diretta fis-soċjal",
+  inCorso: [
+    // ⛔ GENERATO da ROADMAP.md — npm run lavori:pubblici (non scrivere a mano)
+    "Studio tal-Vidjow: linja tal-ħin b'diversi pisti u pubblikazzjoni diretta fuq in-netwerks soċjali",
     "Punt ta' dħul wieħel għall-AI fl-editur, blpinelli ta' ritok ikjarati — żid, neħħi, ibdel il-kulur",
     "Magic Start u canvas AI: minn paġna vojta għall-ewwel proposta magħmula minn saffi veri u li jistgħu jinbidlu — dejkonfermi int",
     "Kwalità verifikabbli għal renderings 3D, imkejla fuq kollezzjoni fissata ta' xenarji",
@@ -3538,10 +3979,18 @@ const mt: ContenutiRoadmap = {
     "Mudelli AI kummerċjali fil-pjan Pro, bil-limiti ta' użu ġust li jżommuha sostenibbli",
     "Ritratti veri qedin jaslu fil-mudelli integrati: l-ewwel waħda daħħlet, li jmiss jiġi meta jerġa' jinfetaħ it-tieqa ta' ġenerazzjoni bla ħlas — it-tnaqqis jibqa' f'50",
   ],
-  "prossimi": [
+  prossimi: [
     {
-      title: "Ingħedbu u vetturi AI aktar preċiżi",
-      text: "Ingħedbu li jibnu d-dettall minflok jestendi pixxels, u triq minn stampa għal grafika vettorjali editabbli.",
+      title: "Il-paġna tal-onestà",
+      text: "X'ma nibnux qatt — l-ebda reklami, l-ebda bejgħ tad-dejta tiegħek, l-ebda nassa meta toħroġ — u x'għadna ma bninax, spjegata bir-raġuni.",
+    },
+    {
+      title: "Frejms fl-istil ta' Canva",
+      text: "Kwalunkwe forma magħluqa — inkluż SVG li ġġib int — issir frejm li tista' timla, u meta tiġbed foto fuqu, il-foto tinqata' skont il-forma mill-ewwel.",
+    },
+    {
+      title: "Tkabbir b'aktar nitfa",
+      text: "Tkabbir li jerġa' jibni d-dettall minflok ma jiġbed il-pixelli.",
     },
     {
       title: "Disegni AI tal-eroi b'saffi separati",
@@ -3556,16 +4005,20 @@ const mt: ContenutiRoadmap = {
       text: "Ippjana l-kontenut fuq iż-żmien, ħdejn l-għodda li joħolquh.",
     },
     {
-      title: "Mill-proġett għall-mudell għall-komunità",
-      text: "Aqsam proġett bħala mudell b'kunsens espliċitu, pubblikazzjoni riveduta u rtir li qatt ma jmessa kopji ta' nies oħra.",
+      title: "Is-saffi maġiċi fil-menu AI",
+      text: "Il-funzjoni tas-saffi maġiċi diġà teżisti fl-editur: fl-aħħar se tidher fost il-funzjonijiet AI, b'isem li ssib.",
     },
     {
-      title: "Tiswijiet awdjo aktar fondi",
-      text: "Tqatà ta' clip fin-nofs, drag preċiż u pisti multipli.",
+      title: "Ikona ta' għajnuna iktar f'ordni",
+      text: "Is-sinjal tal-mistoqsija fil-kolonna tax-xellug se jkun fl-istess stil tal-ikoni l-oħra: l-istess trazz, l-istess oħxonija, l-istess daqs.",
     },
     {
-      title: "Mużika: tara x'inhi tilgħab",
-      text: "Tlejjixa rotanti timmarka l-pista li qied tilgħab, u barra tal-progress li tniżżel imur 'l quddiem jew 'l wara fil-kanzunetta.",
+      title: "Żumm b'strixxa ta' skroll",
+      text: "Strixxa orizzontali b'buttuna li tista' tiġbed u bil-perċentwali, minflok il-buttuni tal-pluss u tat-tnaqqas — ir-rota, il-pinċjar u l-ikklikkjar darbtejn jibqgħu kif inhuma.",
+    },
+    {
+      title: "L-ebda linja fantasma taħt it-test iktar",
+      text: "Meta titfi l-linja taħt it-test, tkun tintfef verament, u l-pannell se juri l-isem korrett tas-saff.",
     },
   ],
 };
@@ -3623,8 +4076,9 @@ const is: ContenutiRoadmap = {
     "Hópun og afhópun beint úr lagalistanum",
     "Vistunarstaða í einu sæti: vistað, í vistun eða bilað, með endurtekningu á einum smelli",
   ],
-  "inCorso": [
-    "Myndbandsstúdíó: fjölbrautartímalína, hljóðinnflutningur, sjálfvirk myndskeið og bein birting á samfélagsmiðlum",
+  inCorso: [
+    // ⛔ GENERATO da ROADMAP.md — npm run lavori:pubblici (non scrivere a mano)
+    "Myndbandsstúdíó: tímalína með mörgum sporum og bein birting á samfélagsmiðlum",
     "Einn skýr inngangur að gervigreind í ritlinum, með skýrum úrbótarpenslum — bæta við, fjarlægja, litabreyta",
     "Magic Start og gervigreindardúkur: frá tómum blaðsíðu til fyrstu tillögu úr raunverulegum, breytanlegum lögum — þú staðfestir alltaf",
     "Sannanleg gæði fyrir 3D-myndir, mæld á föstum safni aðstæðna",
@@ -3638,10 +4092,18 @@ const is: ContenutiRoadmap = {
     "Verslunargervigreindarlíkön í Pro-áskriftinni, með sanngjörnum notkunarmörkum sem gera hana sjálfbæra",
     "Raunverulegar myndir koma í innbyggðu sniðmátin: fyrsta er komin, næsta kemur þegar hagstæði myndunargluggi opnast — hámarkið er 50",
   ],
-  "prossimi": [
+  prossimi: [
     {
-      title: "Betri stækkun og gervigreindarvigur",
-      text: "Stækkun sem endurgerir smáatriði í stað þess að teygja myndir, og leið frá mynd til breytanlegrar vigurmyndar.",
+      title: "Heiðarleikasíðan",
+      text: "Það sem við munum aldrei útbúa — engar auglýsingar, engin sala á gögnunum þínum, engar gildrur á leið út — og það sem við höfum ekki útbúið enn, sagt með ástæðunni.",
+    },
+    {
+      title: "Rammar á Canva-máta",
+      text: "Hvert lokað form — þar á meðal SVG sem þú flytur inn sjálf(ur) — verður að ramma sem þú getur fyllt, og drögur þú mynd ofan á hann skerst hún strax að formnum.",
+    },
+    {
+      title: "Skerpari stækkun",
+      text: "Stækkun sem endurskapar smáatriðin í stað þess að teygja á pixlum.",
     },
     {
       title: "Gervigreindar hetjuhönnun með aðskilin lög",
@@ -3656,16 +4118,20 @@ const is: ContenutiRoadmap = {
       text: "Skipulagðu efni yfir tíma, hjá tólum sem búa það til.",
     },
     {
-      title: "Frá verkefni til sniðmáts til samfélags",
-      text: "Deildu verkefni sem sniðmát með skýru samþykki, yfirferð útgáfu og tilkall sem aldrei snýr öðrum eintökum.",
+      title: "Töfralög í AI-valmyndinni",
+      text: "Eiginleikinn töfralög er þegar til í ritlinum: hann mun birtast að lokum meðal AI-eiginlekanna, undir nafni sem hægt er að finna.",
     },
     {
-      title: "Dýptari hljóðúrbætur",
-      text: "Klipping á miðjum hljóðklippu, nákvæm drátt og margar brautir.",
+      title: "Betra skipulagt hjálpartákn",
+      text: "Spurningarmerkið í vinstra dálki verður í sömu stíl og hin táknin: sama strik, sama þykkt, sama stærð.",
     },
     {
-      title: "Tónlist: þú sérð hvað spilar",
-      text: "Snúnandi glói merkir lag sem spilar, og draganleg framvindustika gerir kleift að fara fram eða til baka í laginu.",
+      title: "Aðdráttur með skrunslá",
+      text: "Láréttur sleði með handfangi sem má draga og prósentutölu, í stað plus- og mínus-hnappanna — skrunhjólið, klípið með tveimur fingrum og tvísmellið standa óbreytt.",
+    },
+    {
+      title: "Undirstrikadraugurinn er horfinn",
+      text: "Þegar þú slekkur á undirstrikið slekkst það í alvöru, og spjaldið sýnir rétt heiti lagsins.",
     },
   ],
 };

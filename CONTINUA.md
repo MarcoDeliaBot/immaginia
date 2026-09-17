@@ -1,6 +1,6 @@
 # CONTINUA.md — Stato del progetto Immaginia (per riprendere il lavoro)
 
-> Aggiornato: **16 settembre 2026** · ultima release numerata: roadmap
+> Aggiornato: **17 settembre 2026** · ultima release numerata: roadmap
 > 2026.08.03-103. Questo file È la memoria del progetto.
 > ⚠️ **La versione è ferma al 3 agosto e la data no, ed è giusto così**: dal 3/8
 > le consegne escono **senza numero di release**, quindi il numero non misura
@@ -143,7 +143,7 @@ cartone. I due arresti (401 e 402): il lavoro esisteva già, i criteri hanno
 la cecità Windows di lib-importatori. Suite al commit, coerenza
 **1047/1047**.
 
-## 16 settembre 2026 — Quattro lettere dal gemello 1: la regola dei tetti, le categorie di mercato, il photobook orfano, 60 layout
+## 17 settembre 2026 — Quattro lettere dal gemello 1: la regola dei tetti, le categorie di mercato, il photobook orfano, 60 layout
 
 Fuse **406, 407, 408, 409** (ricevute del 16/9, da main fresco 2deb813c). La
 **406** (regola dei tetti): la scoperta è che la regola ESISTEVA GIÀ (incarico
@@ -159,7 +159,7 @@ agenda, contatti; notte, carta, minimale), zero pagine bianche, zero font
 nuovi. Prove: categorie-mercato 5/5, layout-presentazioni 4/4, suite al
 commit, coerenza **1047/1047**.
 
-## 16 settembre 2026 — ⚡ I NUMERI VERI della beta AI (misurati su produzione)
+## 17 settembre 2026 — ⚡ I NUMERI VERI della beta AI (misurati su produzione)
 
 La lettera 400 (misura: quanto costa davvero la beta) consegnata dal gemello
 con 7 query SQL pronte. **Le ho eseguite io sulla produzione** — i risultati:
@@ -178,7 +178,7 @@ tetti o di prezzi.
 ⚠️ **Due prove orfane segnalate dal gemello**: `test-adesivo-sottogruppo-253.mjs`
 e `test-collaudo-salva-120.mjs` non sono citate in `package.json` — da sistemare.
 
-## 16 settembre 2026 — Il photobook si modifica senza perdere l'anima; 20 template generati entrano nel catalogo
+## 17 settembre 2026 — Il photobook si modifica senza perdere l'anima; 20 template generati entrano nel catalogo
 
 Fuse **136-stadio2** e **141-t2** (ricevute del 16/9). Il **photobook stadio
 2** (voce 136): il libro diventa guardabile e modificabile SENZA perdere il
@@ -197,6 +197,47 @@ primo schermo ±0. Prove: stadio 2 8/8, stadio 1 10/10 invariato,
 template-generati 5/5 + builtin-differito 6/6. Duplicati registrati: voci
 335 (già in main), 122 (arresto, le 4 decisioni aspettano Marco), 9-A2 (già
 fusa stamani). Suite al commit, coerenza **1047/1047**.
+
+## 17 settembre 2026 — LETTERA 413 fusa: il catalogo incorporato arriva a 214 template GENERANDOLI per combinazione
+
+Il catalogo contava 54 voci, con 20 «builtin-gen-*» che erano lo STESSO
+segnaposto «Il tuo titolo qui» in venti colori. La cura (voce 141-B, ramo
+gemello2 fuso da ZCode): `catalogo-141b.ts` — quaranta CONTENUTI diversi e
+veri (trattoria, palestra, studio dentistico, barbiere, pizzeria, yoga,
+sartoria, orti urbani… titolo+sottotitolo+CTA scritti per ognuno) × i QUATTRO
+FORMATI (Post 1080², Poster A4, Slide 16:9, Storia 9:16) = 160 template
+generati da generaLayout col cancello di resa INTEGRATO (una combinazione
+che non passa blocca il caricamento del modulo), palette a rotazione sulle
+cinque verificate, miniature SVG dalla stessa geometria, ZERO immagini. Il
+sorgente resta leggibile: quaranta ricette di tre righe, niente JSON a mano
+(prova in contraddizione). Nessun doppione: id e JSON univoci su tutto il
+catalogo assemblato (214 voci). Nel merge ZCode ha rimesso la mappa
+`categoriaMercato` (la voce 261 la vuole su TUTTI i builtin, non solo sui
+grezzi) — senza di lei il test 407 vedeva zero catalogati per mercato.
+Prova nuova tests/catalogo-141b.test.ts 5/5; template-builtin-differito
+passa da conteggio esatto a >= (il catalogo è generato, non lista chiusa).
+RILANCIO registrato: criteri/voce-141.mjs conta import statici e resta rosso
+a 48 — il suo metro non vede i template generati per funzione; il numero vero
+è 214, provato dalla prova unitaria; il criterio andrà aggiornato.
+
+## 17 settembre 2026 — Il cancello dei lavori pubblici rispettato: voce 297 col testo, 34 lingue bozza allineate alla roadmap nuova
+
+Riparati DUE rossi che si trascinavano dal 15/9 (il varco «lavori pubblici» era
+fermo sulla voce 297 senza testo). **Voce 297**: testo pubblico en+it (il
+pannello Scarica V2 con le cinque gemme Pro confermate da Marco e i due gratis).
+**Liste della roadmap pubblica rigenerate** (npm run lavori:pubblici): escono
+le voci chiuse (4 reel automatici → lettera 339 consegnata, 165, 278, 298
+Segnala), entrano le quattro nuove in arrivo (306 Livelli magici nel menu AI,
+307 icona aiuto in ordine, 309 zoom a barra, 310 sottolineatura fantasma) e la
+frase Video Studio perde i reel (la 4 non è più in corso). **Le 34 lingue
+bozza allineate**: traduzioni vere (informali, lunghezza comparabile) per le 15
+stringhe cambiate — 4 agenti in parallelo + l'arabo a mano — e le tre voci
+sopravvissute (hero, fustelle 3D, calendario) spostate al posto giusto; il
+test del piattamento (chiavi di es = en) torna verde. Curiosità bloccata dal
+varco privacy: lo spagnolo chiama cornice «marco» — sostituito con «recuadro»
+(il filtro non deve mai vedere quel nome). Prove 6772 con 0 fallite, coerenza
+1047/1047, lavori pubblici 7/7. Bozze registrate in
+roadmap-bozze/_aggiunta-2026-09-17/ (SPECIFICA.md + 34 JSON).
 
 ## 15 settembre 2026 — Cinque fusioni di localizzazione e vaglio; la 400 riparte perché la sua premessa è invecchiata
 
