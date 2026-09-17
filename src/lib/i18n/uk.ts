@@ -3328,5 +3328,9 @@ export const uk: Record<TranslationKey, string> = {
   "aiCanvas.tipoCorpo": "Основний текст",
   "aiCanvas.tipoForma": "Фігура",
   "aiCanvas.tipoImmagine": "Зображення",
+  "animate.velocita": "Швидкість",
+  "animate.velocita.lenta": "Повільна",
+  "animate.velocita.normale": "Звичайна",
+  "animate.velocita.veloce": "Швидка",
 };
 

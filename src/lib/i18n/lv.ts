@@ -3328,5 +3328,9 @@ export const lv: Record<TranslationKey, string> = {
   "aiCanvas.tipoCorpo": "Pamatteksts",
   "aiCanvas.tipoForma": "Forma",
   "aiCanvas.tipoImmagine": "Attēls",
+  "animate.velocita": "Ātrums",
+  "animate.velocita.lenta": "Lēna",
+  "animate.velocita.normale": "Parasta",
+  "animate.velocita.veloce": "Ātra",
 };
 

@@ -98,7 +98,7 @@ import { useEffect, useRef, useState } from "react";
 import type { ComponentType } from "react";
 import type { IconType } from "react-icons";
 
-import { ActiveTool, Editor } from "@/features/editor/types";
+import { ActiveTool, Editor, VelocitaMovimento } from "@/features/editor/types";
 import { SegnapostoSvg } from "@/features/editor/components/segnaposto-svg";
 import type { LoopKind } from "@/features/editor/utils/animation";
 import {
@@ -515,6 +515,19 @@ const ICON_MOTIONS: {
   { value: "ruota", label: "animate.loop.ruota" },
 ];
 
+/** LETTERA 404 (voce 140): i tre passi della velocità del movimento. Tre,
+ *  non di più: lenta, normale, veloce. Il valore è il MOLTIPLICATORE del tempo
+ *  del ciclo che viaggia nel dato dell'oggetto (dentro `anim`), non solo nella
+ *  vista. Esportato per la prova: il conteggio è contratto. */
+export const VELOCITA_MOVIMENTO: {
+  value: VelocitaMovimento;
+  label: TranslationKey;
+}[] = [
+  { value: 0.5, label: "animate.velocita.lenta" },
+  { value: 1, label: "animate.velocita.normale" },
+  { value: 2, label: "animate.velocita.veloce" },
+];
+
 const CHART_TYPES: { value: ChartType; label: TranslationKey }[] = [
   { value: "bar", label: "shapes.charts.bar" },
   { value: "grouped-bar", label: "shapes.charts.groupedBar" },
@@ -530,6 +543,9 @@ const CHART_TYPES: { value: ChartType; label: TranslationKey }[] = [
 type IconMotionPickerProps = {
   value: LoopKind;
   onChange: (value: LoopKind) => void;
+  /** LETTERA 404: la velocità scelta per il movimento (moltiplicatore). */
+  velocita: VelocitaMovimento;
+  onVelocitaChange: (value: VelocitaMovimento) => void;
   translate: (key: TranslationKey) => string;
   /** La lingua attiva, passata esplicitamente: qui non si legge nessuna
    *  globale, cosi' il componente resta rendibile e misurabile da solo. */
@@ -540,6 +556,8 @@ type IconMotionPickerProps = {
 const IconMotionPicker = ({
   value,
   onChange,
+  velocita,
+  onVelocitaChange,
   translate,
   locale,
 }: IconMotionPickerProps) => (
@@ -587,6 +605,32 @@ const IconMotionPicker = ({
           {translate(motion.label)}
         </button>
       ))}
+      {value !== "nessuno" ? (
+        <div className="col-span-2 mt-1" data-testid="icon-velocita-picker">
+          <p className="mb-1.5 text-[12px] font-semibold text-muted-foreground">
+            {translate("animate.velocita")}
+          </p>
+          <div className="grid grid-cols-3 gap-2">
+            {VELOCITA_MOVIMENTO.map((passo) => (
+              <button
+                key={passo.value}
+                type="button"
+                data-testid={`icon-velocita-${passo.value}`}
+                aria-pressed={velocita === passo.value}
+                onClick={() => onVelocitaChange(passo.value)}
+                className={cn(
+                  "min-h-10 rounded-xl border px-2 py-1.5 text-[12px] font-medium transition duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-violet-500 focus-visible:ring-offset-2",
+                  velocita === passo.value
+                    ? "border-primary bg-primary text-primary-foreground shadow-sm"
+                    : "border-border bg-card text-foreground hover:border-primary/50 hover:bg-primary/10",
+                )}
+              >
+                {translate(passo.label)}
+              </button>
+            ))}
+          </div>
+        </div>
+      ) : null}
     </div>
   </section>
 );
@@ -598,6 +642,9 @@ export const ShapeSidebar = ({
 }: ShapeSidebarProps) => {
   const { t, lang } = useI18n();
   const [iconMotion, setIconMotion] = useState<LoopKind>("nessuno");
+  // LETTERA 404: la velocità scelta accompagna il movimento nel dato
+  // dell'oggetto (dentro `anim`): al salvataggio viaggia con lui.
+  const [iconVelocita, setIconVelocita] = useState<VelocitaMovimento>(1);
 
   const onClose = () => {
     onChangeActiveTool("select");
@@ -617,6 +664,7 @@ export const ShapeSidebar = ({
               exit: "dissolvenza",
               loop: iconMotion,
               duration: 0.6,
+              velocita: iconVelocita,
             },
     });
   };
@@ -1420,6 +1468,8 @@ export const ShapeSidebar = ({
             <IconMotionPicker
               value={iconMotion}
               onChange={setIconMotion}
+              velocita={iconVelocita}
+              onVelocitaChange={setIconVelocita}
               translate={t}
               locale={lang}
             />

@@ -3328,5 +3328,9 @@ export const ga: Record<TranslationKey, string> = {
   "aiCanvas.tipoCorpo": "Príomhthéacs",
   "aiCanvas.tipoForma": "Cruth",
   "aiCanvas.tipoImmagine": "Íomhá",
+  "animate.velocita": "Luas",
+  "animate.velocita.lenta": "Mall",
+  "animate.velocita.normale": "Gnáth",
+  "animate.velocita.veloce": "Mear",
 };
 

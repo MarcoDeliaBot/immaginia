@@ -3335,5 +3335,9 @@ export const zh: Record<TranslationKey, string> = {
   "aiCanvas.tipoCorpo": "正文",
   "aiCanvas.tipoForma": "形状",
   "aiCanvas.tipoImmagine": "图片",
+  "animate.velocita": "速度",
+  "animate.velocita.lenta": "慢",
+  "animate.velocita.normale": "正常",
+  "animate.velocita.veloce": "快",
 };
 

@@ -3335,5 +3335,9 @@ export const ja: Record<TranslationKey, string> = {
   "aiCanvas.tipoCorpo": "本文",
   "aiCanvas.tipoForma": "図形",
   "aiCanvas.tipoImmagine": "画像",
+  "animate.velocita": "速度",
+  "animate.velocita.lenta": "ゆっくり",
+  "animate.velocita.normale": "標準",
+  "animate.velocita.veloce": "はやい",
 };
 

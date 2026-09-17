@@ -97,6 +97,8 @@ export const createCreativeLibraryTools = ({
                   loop: anim.loop ?? "nessuno",
                   delay: Math.max(0, anim.delay ?? 0),
                   duration: Math.max(0.1, anim.duration ?? 0.6),
+                  // LETTERA 404: la velocità viaggia nel dato dell'oggetto.
+                  velocita: anim.velocita ?? 1,
                 },
               });
               addToCanvas(cima);
@@ -131,6 +133,8 @@ export const createCreativeLibraryTools = ({
               loop: animation.loop ?? "nessuno",
               delay: Math.max(0, animation.delay ?? 0),
               duration: Math.max(0.1, animation.duration ?? 0.6),
+              // LETTERA 404: la velocità viaggia nel dato dell'oggetto.
+              velocita: animation.velocita ?? 1,
             },
           });
         }

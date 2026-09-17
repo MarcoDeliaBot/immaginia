@@ -3335,5 +3335,9 @@ export const ar: Record<TranslationKey, string> = {
   "aiCanvas.tipoCorpo": "نص أساسي",
   "aiCanvas.tipoForma": "شكل",
   "aiCanvas.tipoImmagine": "صورة",
+  "animate.velocita": "السرعة",
+  "animate.velocita.lenta": "بطيئة",
+  "animate.velocita.normale": "عادية",
+  "animate.velocita.veloce": "سريعة",
 };
 

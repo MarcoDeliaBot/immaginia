@@ -3325,5 +3325,9 @@ export const ru: Record<TranslationKey, string> = {
   "aiCanvas.tipoCorpo": "Основной текст",
   "aiCanvas.tipoForma": "Фигура",
   "aiCanvas.tipoImmagine": "Изображение",
+  "animate.velocita": "Скорость",
+  "animate.velocita.lenta": "Медленная",
+  "animate.velocita.normale": "Обычная",
+  "animate.velocita.veloce": "Быстрая",
 };
 

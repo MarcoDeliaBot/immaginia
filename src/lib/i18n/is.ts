@@ -3328,5 +3328,9 @@ export const is: Record<TranslationKey, string> = {
   "aiCanvas.tipoCorpo": "Meginmál",
   "aiCanvas.tipoForma": "Lögun",
   "aiCanvas.tipoImmagine": "Mynd",
+  "animate.velocita": "Hraði",
+  "animate.velocita.lenta": "Hæg",
+  "animate.velocita.normale": "Venjuleg",
+  "animate.velocita.veloce": "Hrað",
 };
 

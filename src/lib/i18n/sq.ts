@@ -3325,5 +3325,9 @@ export const sq: Record<TranslationKey, string> = {
   "aiCanvas.tipoCorpo": "Teksti kryesor",
   "aiCanvas.tipoForma": "Formë",
   "aiCanvas.tipoImmagine": "Imazh",
+  "animate.velocita": "Shpejtësia",
+  "animate.velocita.lenta": "E ngadaltë",
+  "animate.velocita.normale": "Normale",
+  "animate.velocita.veloce": "E shpejtë",
 };
 

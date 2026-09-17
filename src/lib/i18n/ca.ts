@@ -3328,5 +3328,9 @@ export const ca: Record<TranslationKey, string> = {
   "aiCanvas.tipoCorpo": "Cos",
   "aiCanvas.tipoForma": "Forma",
   "aiCanvas.tipoImmagine": "Imatge",
+  "animate.velocita": "Velocitat",
+  "animate.velocita.lenta": "Lenta",
+  "animate.velocita.normale": "Normal",
+  "animate.velocita.veloce": "Ràpida",
 };
 

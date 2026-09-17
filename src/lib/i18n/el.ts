@@ -3328,5 +3328,9 @@ export const el: Record<TranslationKey, string> = {
   "aiCanvas.tipoCorpo": "Κείμενο",
   "aiCanvas.tipoForma": "Σχήμα",
   "aiCanvas.tipoImmagine": "Εικόνα",
+  "animate.velocita": "Ταχύτητα",
+  "animate.velocita.lenta": "Αργή",
+  "animate.velocita.normale": "Κανονική",
+  "animate.velocita.veloce": "Γρήγορη",
 };
 

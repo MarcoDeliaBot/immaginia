@@ -30,5 +30,9 @@ export const enAnimate = {
   "animate.gifDone": "GIF ready: {n} frames, {mb} MB",
   "animate.kind.rimbalzo": "Bounce",
   "animate.duration": "Duration",
+  "animate.velocita": "Speed",
+  "animate.velocita.lenta": "Slow",
+  "animate.velocita.normale": "Normal",
+  "animate.velocita.veloce": "Fast",
 } as const;
 
