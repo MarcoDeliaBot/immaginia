@@ -3335,5 +3335,9 @@ export const ko: Record<TranslationKey, string> = {
   "aiCanvas.tipoCorpo": "본문",
   "aiCanvas.tipoForma": "도형",
   "aiCanvas.tipoImmagine": "이미지",
+  "animate.velocita": "속도",
+  "animate.velocita.lenta": "느리게",
+  "animate.velocita.normale": "보통",
+  "animate.velocita.veloce": "빠르게",
 };
 

@@ -3328,5 +3328,9 @@ export const fi: Record<TranslationKey, string> = {
   "aiCanvas.tipoCorpo": "Leipäteksti",
   "aiCanvas.tipoForma": "Muoto",
   "aiCanvas.tipoImmagine": "Kuva",
+  "animate.velocita": "Nopeus",
+  "animate.velocita.lenta": "Hidas",
+  "animate.velocita.normale": "Normaali",
+  "animate.velocita.veloce": "Nopea",
 };
 

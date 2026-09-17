@@ -3328,5 +3328,9 @@ export const da: Record<TranslationKey, string> = {
   "aiCanvas.tipoCorpo": "Brødtekst",
   "aiCanvas.tipoForma": "Form",
   "aiCanvas.tipoImmagine": "Billede",
+  "animate.velocita": "Hastighed",
+  "animate.velocita.lenta": "Langsom",
+  "animate.velocita.normale": "Normal",
+  "animate.velocita.veloce": "Hurtig",
 };
 

@@ -48,7 +48,17 @@ export interface SvgAnimationOptions {
    * l'animazione è della cima, com'è oggi.
    */
   gruppo?: string;
+  /**
+   * LETTERA 404 (voce 140): quanto è veloce il movimento, come moltiplicatore
+   * del tempo del ciclo (0,5 = lenta, 1 = normale, 2 = veloce). Assente = 1.
+   * Viaggia DENTRO `anim` al salvataggio: la whitelist porta la chiave «anim»
+   * intera, quindi la velocità sopravvive alla riapertura senza schema nuovo.
+   */
+  velocita?: VelocitaMovimento;
 }
+
+/** I tre passi del controllo di velocità (lettera 404): tre, non di più. */
+export type VelocitaMovimento = 0.5 | 1 | 2;
 
 // Regolazioni foto live (#59) — pannello "Ritocco"
 export interface ImageAdjust {

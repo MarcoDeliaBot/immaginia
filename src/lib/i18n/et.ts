@@ -3328,5 +3328,9 @@ export const et: Record<TranslationKey, string> = {
   "aiCanvas.tipoCorpo": "Põhitekst",
   "aiCanvas.tipoForma": "Kujund",
   "aiCanvas.tipoImmagine": "Pilt",
+  "animate.velocita": "Kiirus",
+  "animate.velocita.lenta": "Aeglane",
+  "animate.velocita.normale": "Tavaline",
+  "animate.velocita.veloce": "Kiire",
 };
 

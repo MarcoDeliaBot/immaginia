@@ -3328,5 +3328,9 @@ export const mt: Record<TranslationKey, string> = {
   "aiCanvas.tipoCorpo": "Test prinċipali",
   "aiCanvas.tipoForma": "Forma",
   "aiCanvas.tipoImmagine": "Stampa",
+  "animate.velocita": "Veloċità",
+  "animate.velocita.lenta": "Mtatta'",
+  "animate.velocita.normale": "Normali",
+  "animate.velocita.veloce": "Mgħaġġla",
 };
 

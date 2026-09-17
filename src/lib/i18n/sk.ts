@@ -3328,5 +3328,9 @@ export const sk: Record<TranslationKey, string> = {
   "aiCanvas.tipoCorpo": "Hlavný text",
   "aiCanvas.tipoForma": "Tvar",
   "aiCanvas.tipoImmagine": "Obrázok",
+  "animate.velocita": "Rýchlosť",
+  "animate.velocita.lenta": "Pomalá",
+  "animate.velocita.normale": "Normálna",
+  "animate.velocita.veloce": "Rýchla",
 };
 

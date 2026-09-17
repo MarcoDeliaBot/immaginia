@@ -3328,5 +3328,9 @@ export const lt: Record<TranslationKey, string> = {
   "aiCanvas.tipoCorpo": "Pagrindinis tekstas",
   "aiCanvas.tipoForma": "Forma",
   "aiCanvas.tipoImmagine": "Vaizdas",
+  "animate.velocita": "Greitis",
+  "animate.velocita.lenta": "Lėta",
+  "animate.velocita.normale": "Įprasta",
+  "animate.velocita.veloce": "Greita",
 };
 

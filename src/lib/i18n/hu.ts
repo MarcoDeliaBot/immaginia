@@ -3328,5 +3328,9 @@ export const hu: Record<TranslationKey, string> = {
   "aiCanvas.tipoCorpo": "Szövegtörzs",
   "aiCanvas.tipoForma": "Alakzat",
   "aiCanvas.tipoImmagine": "Kép",
+  "animate.velocita": "Sebesség",
+  "animate.velocita.lenta": "Lassú",
+  "animate.velocita.normale": "Normál",
+  "animate.velocita.veloce": "Gyors",
 };
 
