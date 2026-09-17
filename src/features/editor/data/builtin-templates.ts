@@ -82,6 +82,15 @@ import grigliaQuadretti from "./templates/griglia-quadretti.json";
 import grigliaPuntinata from "./templates/griglia-puntinata.json";
 import grigliaIsometrica from "./templates/griglia-isometrica.json";
 
+// ── LETTERA 407 (voce 261): LA CATEGORIA DI MERCATO DEI BUILT-IN ────────────
+// CRITERIO (scritto, non implicito): la categoria si assegna SOLO quando il
+// NOME del template dichiara un mestiere presente nelle categorie di mercato
+// (ristorazione, negozi, immobiliare, eventi — vedi CATEGORIE_MERCATO della
+// griglia voce 261). I template GENERICI — la carta stampabile, le citazioni,
+// i lotti generati per formato, gli hero neutri — NON portano il campo e
+// restano nel gruppo di FORMATO: il ripiego è il comportamento di oggi e non
+// fa sparire nessuno dal catalogo.
+
 export type BuiltinTemplate = {
   id: string;
   name: string;
@@ -90,6 +99,14 @@ export type BuiltinTemplate = {
   height: number;
   isPro: boolean;
   thumbnailUrl: string;
+  /**
+   * LETTERA 407 (voce 261): la CATEGORIA DI MERCATO del template, quando il
+   * nome dichiara un mestiere (ristorazione, negozi, eventi…). Assente = il
+   * template resta nel gruppo di FORMATO (categorySlugOf), com'è sempre stato:
+   * nessun template sparisce dal catalogo. Gli slug validi sono quelli di
+   * CATEGORIES in `src/features/templates/categorie.ts`.
+   */
+  categoriaMercato?: string;
 };
 
 const asJson = (o: unknown) => JSON.stringify(o);
@@ -131,7 +148,24 @@ const GEN_GENERATI: BuiltinTemplate[] = GEN_SLUGS.map((slug, i) => ({
   thumbnailUrl: `/templates/gen-${slug}.svg`,
 }));
 
-export const BUILTIN_TEMPLATES: BuiltinTemplate[] = [
+const MERCATO_DEI_BUILTIN: Record<string, string> = {
+  "builtin-coffee-menu": "ristorazione",
+  "builtin-menu-rilievo": "ristorazione",
+  "builtin-spaghetti-pomodoro": "ristorazione",
+  "builtin-mega-sale": "negozi",
+  "builtin-dv-flash-sale": "negozi",
+  "builtin-dv-car-sale": "negozi",
+  "builtin-saldi-blocco": "negozi",
+  "builtin-offerta-martedi": "negozi",
+  "builtin-hero-lancio": "negozi",
+  "builtin-grow-business": "negozi",
+  "builtin-modern-living": "immobiliare",
+  "builtin-summer-fest": "eventi",
+  "builtin-festival-arco": "eventi",
+  "builtin-hero-conferenza": "eventi",
+};
+
+const BUILTIN_TEMPLATES_GREZZI: BuiltinTemplate[] = [
   // ── VOCE 141-t2: I GENERATI (20) — ogni JSON è uscito da generaLayout e ha
   // passato il cancello di resa (verificaLayout, ri-girato dalla prova): il
   // lotto è deterministico e le miniature sono render del motore, non disegnate.
@@ -405,3 +439,7 @@ export const BUILTIN_TEMPLATES: BuiltinTemplate[] = [
     thumbnailUrl: "/templates/menu-del-giorno-a4.jpg",
   },
 ];
+
+export const BUILTIN_TEMPLATES: BuiltinTemplate[] = BUILTIN_TEMPLATES_GREZZI.map(
+  (t) => ({ ...t, categoriaMercato: MERCATO_DEI_BUILTIN[t.id] }),
+);

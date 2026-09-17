@@ -96,8 +96,85 @@ export const CATEGORIES: Category[] = [
   },
 ];
 
+/**
+ * LETTERA 407 (voce 261): le categorie DI MERCATO, come pagine vere (h1,
+ * meta, FAQ) ma in lista LORO. `CATEGORIES` resta l'elenco delle quattro di
+ * formato — è il contratto che «Crea nuovo» dell'Admin offre e che la prova
+ * `admin-template-avanzata` protegge. `getCategory` le trova ENTRAMBE: la
+ * pagina /modelli/[slug] di un gruppo di mercato deve rendere come le altre.
+ */
+export const CATEGORIE_MERCATO: Category[] = [
+  {
+    slug: "ristorazione",
+    title: "Ristorazione",
+    h1: "Modelli gratis per ristoranti, pizzerie e bar",
+    metaTitle: "Modelli gratis per ristoranti e pizzerie · Immaginia",
+    metaDescription:
+      "Modelli gratis per ristorazione: menu, volantini del giorno e post per social di ristoranti e pizzerie, da modificare online e stampare. Senza filigrana, con Immaginia.",
+    intro:
+      "Fai vedere i tuoi piatti ai clienti giusti: menu, menù del giorno, volantini e post per i social pensati per ristoranti, pizzerie e bar. Personalizza testi, colori e foto nell'editor gratuito di Immaginia e scarica il risultato pronto per la stampa o per il feed.",
+    faq: [FAQ_GRATIS, FAQ_STAMPA, FAQ_BUSINESS],
+  },
+  {
+    slug: "palestra",
+    title: "Palestra e Sport",
+    h1: "Modelli gratis per palestre e sport",
+    metaTitle: "Modelli gratis per palestre e sport · Immaginia",
+    metaDescription:
+      "Modelli gratis per palestre e centri sportivi: promozioni, orari e post motivazionali da modificare online in pochi minuti. Senza filigrana, con Immaginia.",
+    intro:
+      "Promuovi la tua palestra o il tuo centro sportivo con modelli pronti: offerte d'iscrizione, orari dei corsi e post motivazionali. Cambia testi, colori e immagini nell'editor gratuito di Immaginia e pubblica in pochi minuti.",
+    faq: [FAQ_GRATIS, FAQ_INSTALL, FAQ_BUSINESS],
+  },
+  {
+    slug: "immobiliare",
+    title: "Immobiliare",
+    h1: "Modelli gratis per il settore immobiliare",
+    metaTitle: "Modelli gratis per agenzie immobiliari · Immaginia",
+    metaDescription:
+      "Modelli gratis per il settore immobiliare: annunci di case, vetrine di agenzia e post social da modificare online. Senza filigrana, con Immaginia.",
+    intro:
+      "Metti in luce l'immobile giusto: annunci, vetrine e post social per agenzie immobiliari, pronti da personalizzare con foto, prezzi e contatti nell'editor gratuito di Immaginia.",
+    faq: [FAQ_GRATIS, FAQ_BUSINESS],
+  },
+  {
+    slug: "bellezza",
+    title: "Bellezza e benessere",
+    h1: "Modelli gratis per parrucchieri, estetica e benessere",
+    metaTitle: "Modelli gratis per bellezza e benessere · Immaginia",
+    metaDescription:
+      "Modelli gratis per parrucchieri, centri estetici e benessere: promozioni, listini e post social da modificare online. Senza filigrana, con Immaginia.",
+    intro:
+      "Fai conoscere il tuo salone o centro benessere: promozioni, listini e post social pensati per la bellezza, pronti da personalizzare nell'editor gratuito di Immaginia e scaricare in alta qualità.",
+    faq: [FAQ_GRATIS, FAQ_BUSINESS],
+  },
+  {
+    slug: "eventi",
+    title: "Eventi e matrimoni",
+    h1: "Modelli gratis per eventi, feste e matrimoni",
+    metaTitle: "Modelli gratis per eventi e matrimoni · Immaginia",
+    metaDescription:
+      "Modelli gratis per eventi, feste e matrimoni: inviti, manifesti e annunci da modificare online e stampare. Senza filigrana, con Immaginia.",
+    intro:
+      "Dall'inaugurazione al matrimonio: inviti, manifesti e annunci per eventi di ogni tipo, pronti da personalizzare con data, luogo e colori nell'editor gratuito di Immaginia.",
+    faq: [FAQ_GRATIS, FAQ_STAMPA],
+  },
+  {
+    slug: "negozi",
+    title: "Negozi e promozioni",
+    h1: "Modelli gratis per negozi e promozioni",
+    metaTitle: "Modelli gratis per negozi e promozioni · Immaginia",
+    metaDescription:
+      "Modelli gratis per negozi: saldi, sconti, aperture e promozioni da modificare online e stampare. Senza filigrana, senza abbonamento, con Immaginia.",
+    intro:
+      "Annuncia saldi, aperture e offerte del giorno con modelli pensati per i negozi: personalizza testi, colori e immagini nell'editor gratuito di Immaginia e fai correre la voce — in strada e sui social.",
+    faq: [FAQ_GRATIS, FAQ_STAMPA, FAQ_BUSINESS],
+  },
+];
+
 export const getCategory = (slug: string): Category | undefined =>
-  CATEGORIES.find((c) => c.slug === slug);
+  CATEGORIES.find((c) => c.slug === slug) ??
+  CATEGORIE_MERCATO.find((c) => c.slug === slug);
 
 // ── categoria dedotta dal formato (rapporto largh/alt) ────────────────
 export const categorySlugOf = (width: number, height: number): string => {
@@ -107,6 +184,20 @@ export const categorySlugOf = (width: number, height: number): string => {
   if (r <= 0.62) return "storie-e-reel"; // verticale alto (9:16)
   return "poster-e-volantini"; // verticale (A4, 3:4, 4:5)
 };
+
+/**
+ * LETTERA 407 (voce 261): lo slug del gruppo di un template. Se il template
+ * porta una CATEGORIA DI MERCATO che esiste, quella vince — un volantino di
+ * pizzeria non deve finire nella stessa pagina di un manifesto solo perché
+ * hanno la stessa larghezza. Senza campo, o con una categoria che non esiste,
+ * resta il comportamento di oggi: la deduzione dal formato.
+ */
+export const slugCategoriaDi = (
+  mercato: string | undefined,
+  width: number,
+  height: number,
+): string =>
+  (mercato && CATEGORIE_MERCATO.some((c) => c.slug === mercato) ? mercato : categorySlugOf(width, height));
 
 // ── slug leggibile e accent-safe dal nome ─────────────────────────────
 export const slugify = (s: string): string =>
