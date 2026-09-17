@@ -127,6 +127,25 @@ cinque vive sono sostituite col segno nuovo (SegnoPro su Account, Gem nella
 sidebar) e il cricchetto ora pretende ZERO Crown di lucide in tutto src —
 l'ultima corona in piedi è caduta. Suite al commit, coerenza **1047/1047**.
 
+## 16 settembre 2026 — ⚡ I NUMERI VERI della beta AI (misurati su produzione)
+
+La lettera 400 (misura: quanto costa davvero la beta) consegnata dal gemello
+con 7 query SQL pronte. **Le ho eseguite io sulla produzione** — i risultati:
+
+- **2 utenti distinti** hanno usato l'AI negli ultimi 4 mesi
+- **Settembre**: 11 operazioni, **€0,26** · **Agosto**: **€0,71**
+- **Tutto da un solo utente Ultra** (probabilmente Marco stesso)
+- Operazioni: 5 segmenta, 3 voce, 2 livelli, 1 generate-image
+- Top spender: 56 operazioni totali, **€0,93** dall'inizio
+- **Il costo beta AI totale da sempre: meno di 1 euro.**
+
+I massimi teorici (Pro ~36,50 $, Ultra ~118,50 $) sono lontani Kilometri.
+Il prodotto costa poco perché poche persone lo usano — non è un problema di
+tetti o di prezzi.
+
+⚠️ **Due prove orfane segnalate dal gemello**: `test-adesivo-sottogruppo-253.mjs`
+e `test-collaudo-salva-120.mjs` non sono citate in `package.json` — da sistemare.
+
 ## 16 settembre 2026 — Il photobook si modifica senza perdere l'anima; 20 template generati entrano nel catalogo
 
 Fuse **136-stadio2** e **141-t2** (ricevute del 16/9). Il **photobook stadio
