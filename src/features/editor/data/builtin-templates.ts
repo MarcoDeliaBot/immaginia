@@ -16,6 +16,7 @@ import quotePost from "./templates/quote-post.json";
 // (hostata sull'account UploadThing dell'autore, non affidabile) è stata
 // sostituita con una nostra cornice porta-foto full-page.
 import dvCarSale from "./templates/davronov-car-sale.json";
+import { CATALOGO_141B } from "./catalogo-141b";
 import dvComingSoon from "./templates/davronov-coming-soon.json";
 import dvFlashSale from "./templates/davronov-flash-sale.json";
 import dvTravel from "./templates/davronov-travel.json";
@@ -440,6 +441,7 @@ const BUILTIN_TEMPLATES_GREZZI: BuiltinTemplate[] = [
   },
 ];
 
-export const BUILTIN_TEMPLATES: BuiltinTemplate[] = BUILTIN_TEMPLATES_GREZZI.map(
-  (t) => ({ ...t, categoriaMercato: MERCATO_DEI_BUILTIN[t.id] }),
-);
+export const BUILTIN_TEMPLATES: BuiltinTemplate[] = [
+  ...BUILTIN_TEMPLATES_GREZZI,
+  ...CATALOGO_141B,
+].map((t) => ({ ...t, categoriaMercato: MERCATO_DEI_BUILTIN[t.id] }));

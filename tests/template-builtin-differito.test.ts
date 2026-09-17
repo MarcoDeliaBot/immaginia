@@ -103,7 +103,9 @@ test("loadBuiltinTemplates risolve il catalogo built-in completo e lo mette in c
   // È esattamente lo stesso array del modulo dati: stessi oggetti, non una
   // copia parziale — nessun template duplicato o omesso dal differimento.
   assert.equal(catalogo, dati.BUILTIN_TEMPLATES, "il catalogo differito deve essere quello vero");
-  assert.equal(catalogo.length, IDS_ATTESI.length, "conteggio template inatteso");
+  // 141-B (16/9): il catalogo include anche i GENERATI per combinazione
+  // (catalogo-141b.ts): il conteggio è almeno gli id storici, non esatto.
+  assert.ok(catalogo.length >= IDS_ATTESI.length, "conteggio template inatteso");
 
   const ids = catalogo.map((t) => t.id);
   for (const atteso of IDS_ATTESI) {
@@ -205,7 +207,7 @@ test("loadBuiltinTemplates risolve il catalogo built-in completo e lo mette in c
   // È esattamente lo stesso array del modulo dati: stessi oggetti, non una
   // copia parziale — nessun template duplicato o omesso dal differimento.
   assert.equal(catalogo, dati.BUILTIN_TEMPLATES, "il catalogo differito deve essere quello vero");
-  assert.equal(catalogo.length, IDS_ATTESI.length, "conteggio template inatteso");
+  assert.ok(catalogo.length >= IDS_ATTESI.length, "conteggio template inatteso");
 
   const ids = catalogo.map((t) => t.id);
   for (const atteso of IDS_ATTESI) {
