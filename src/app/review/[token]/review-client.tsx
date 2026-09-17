@@ -357,7 +357,7 @@ export const ReviewClient = () => {
                       <Image src={confronto.base} alt={t("review.currentVersion")} fill unoptimized className="object-contain" />
                     </div>
                   </div>
-                  <div className="absolute inset-y-0 w-0.5 bg-white shadow" style={{ left: `${slider}%` }} />
+                  <div className="absolute inset-y-0 w-0.5 bg-white shadow dark:bg-white" style={{ left: `${slider}%` }} />
                 </div>
                 <input
                   type="range"
