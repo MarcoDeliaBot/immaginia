@@ -198,6 +198,35 @@ template-generati 5/5 + builtin-differito 6/6. Duplicati registrati: voci
 335 (già in main), 122 (arresto, le 4 decisioni aspettano Marco), 9-A2 (già
 fusa stamani). Suite al commit, coerenza **1047/1047**.
 
+## 17 settembre 2026 — Tre misure dal gemello 2 (410 crediti, 411 budget di prodotto, 412 vendere fuori): zero codice, tre decisioni ora sul tavolo di Marco
+
+Fuse le tre tranche 0 (rami gemello2, ricevute del 16/9, un documento a
+testa, ZCode ha verificato gli arresti prima di fondere). **410 — dai pezzi
+al denaro**: docs/MISURA-410-crediti.md mappa la catena della quota in 8
+passi e i NOVE punti da cambiare per passare da «chiamate» a «crediti»
+(SUM pesata in lettura: segnaConsumo invariato, nessuna migrazione —
+consumo_ai ha già operazione, i crediti si derivano). ⚠️ Arresto parziale
+CONFERMATO da ZCode: `usate` esiste anche per le canzoni (musica.ts:86) —
+stesso nome, sottosistema diverso; regola: la cura dei crediti non sfiora il
+percorso canzoni. Correzione alla lettera verificata: le chiamate in ai.ts
+sono 10+, non 4. Tavola crediti (1 credito = 0,015 €, arrotondato per
+eccesso): vettoriale 6, outpaint 4, livelli 4, voce 3, schizzo 2, remove-bg
+2, generate-image/magic-eraser/ingrandisci 1, segmenta 1 (sovrastima ~19×
+dichiarata), trascrivi/traduzione/canvas-ai 0. **411 — la valvola del
+totale**: docs/MISURA-411-budget-globale.md — non esiste nessun tetto di
+prodotto (l'interruttore-ai è on/off, non una soglia: la lettera serve); la
+valvola sta dentro statoTetto dove passa tutto il funnel, memoria breve 60 s
+col rischio dichiarato, a budget pieno il gratis ripiega sul motore gratuito
+e i paganti proseguono SEMPRE; il numero si cambia nel documento limiti già
+Admin-governato senza deploy. **412 — vendere fuori**: docs/MISURA-412-mercati.md
+— nove ancoraggi euro-Italia a file:riga; IVA CON FONTE (portale UE): sopra
+i 10.000 € annui intra-UE vale l'IVA del paese del CLIENTE — il listino
+IVA-inclusa unico regge finché la soglia non si supera (da confermare col
+commercialista); lavoro minimo per un secondo mercato in 5 passi; cosa NON
+fare dichiarato. Le domande aperte sono di Marco: minimo 1 credito e
+operazioni a costo zero illimitate?; la cifra del budget di prodotto; se e
+quando aprire un secondo mercato.
+
 ## 17 settembre 2026 — LETTERA 413 fusa: il catalogo incorporato arriva a 214 template GENERANDOLI per combinazione
 
 Il catalogo contava 54 voci, con 20 «builtin-gen-*» che erano lo STESSO
