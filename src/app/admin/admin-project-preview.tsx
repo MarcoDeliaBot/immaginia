@@ -177,7 +177,7 @@ export const AdminProjectPreview = ({
           data-testid="admin-project-preview-close"
           aria-label="Chiudi anteprima"
           onClick={onClose}
-          className="grid size-11 shrink-0 place-items-center rounded-xl border border-white/15 bg-white/5 text-white/75 transition hover:bg-white/15 hover:text-adm-su-accento"
+          className="grid size-11 shrink-0 place-items-center rounded-xl border border-white/15 bg-white/5 text-white/75 transition hover:bg-white/15 dark:hover:bg-white/15 hover:text-adm-su-accento"
         >
           <X className="size-5" />
         </button>

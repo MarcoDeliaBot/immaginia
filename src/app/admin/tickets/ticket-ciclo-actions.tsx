@@ -69,7 +69,7 @@ export const TicketCicloActions = ({ ticket, adminKey, onChanged }: {
   };
 
   return (
-    <div className="space-y-3 rounded-xl border bg-white p-4">
+    <div className="space-y-3 rounded-xl border bg-white dark:bg-card p-4">
       <div className="flex flex-wrap items-center gap-2">
         <p className="mr-auto text-sm font-semibold">Ciclo del ticket</p>
         {ticket.status !== "chiuso" ? (
@@ -93,9 +93,9 @@ export const TicketCicloActions = ({ ticket, adminKey, onChanged }: {
           {dialog === "roadmap" ? (
             <>
               <label className="text-sm font-medium">Titolo pubblico<input data-testid="admin-roadmap-close-title" value={titolo} onChange={(e) => setTitolo(e.target.value)} maxLength={TITOLO_MAX} className="mt-1 h-10 w-full rounded-xl border px-3" /></label>
-              <label className="text-sm font-medium">Stato<select value={roadmapStatus} onChange={(e) => { const value = e.target.value as "proposto" | "in-arrivo"; setRoadmapStatus(value); setMessaggio(copyRoadmap(value)); }} className="mt-1 h-10 w-full rounded-xl border bg-white px-3"><option value="proposto">Proposto</option><option value="in-arrivo">In arrivo</option></select></label>
+              <label className="text-sm font-medium">Stato<select value={roadmapStatus} onChange={(e) => { const value = e.target.value as "proposto" | "in-arrivo"; setRoadmapStatus(value); setMessaggio(copyRoadmap(value)); }} className="mt-1 h-10 w-full rounded-xl border bg-white dark:bg-card px-3"><option value="proposto">Proposto</option><option value="in-arrivo">In arrivo</option></select></label>
             </>
-          ) : <label className="text-sm font-medium">Motivo<select value={motivo} onChange={(e) => setMotivo(e.target.value)} className="mt-1 h-10 w-full rounded-xl border bg-white px-3"><option value="risolto">Risolto</option><option value="duplicato">Duplicato</option><option value="nessuna_risposta">Nessuna risposta</option><option value="altro">Altro</option></select></label>}
+          ) : <label className="text-sm font-medium">Motivo<select value={motivo} onChange={(e) => setMotivo(e.target.value)} className="mt-1 h-10 w-full rounded-xl border bg-white dark:bg-card px-3"><option value="risolto">Risolto</option><option value="duplicato">Duplicato</option><option value="nessuna_risposta">Nessuna risposta</option><option value="altro">Altro</option></select></label>}
           <label className="text-sm font-medium">Messaggio finale<textarea data-testid="admin-close-message" value={messaggio} onChange={(e) => setMessaggio(e.target.value)} rows={5} maxLength={8000} className="mt-1 w-full resize-y rounded-xl border p-3" /></label>
           <DialogFooter>
             <button type="button" onClick={() => setDialog(null)} className="h-10 rounded-xl border px-4 font-medium">Annulla</button>

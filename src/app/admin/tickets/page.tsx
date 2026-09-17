@@ -244,7 +244,7 @@ export default function AdminTicketsPage() {
   if (!authorized) {
     return (
       <main className="grid min-h-screen place-items-center bg-slate-50 p-6">
-        <form onSubmit={authenticate} className="w-full max-w-sm space-y-4 rounded-2xl border bg-white p-7 shadow-sm">
+        <form onSubmit={authenticate} className="w-full max-w-sm space-y-4 rounded-2xl border bg-white dark:bg-card p-7 shadow-sm">
           <LifeBuoy className="size-8 text-primary" />
           <h1 className="text-2xl font-bold">Coda ticket</h1>
           <p className="text-sm text-muted-foreground">Accedi con una sessione admin oppure con la chiave di configurazione.</p>
@@ -262,25 +262,25 @@ export default function AdminTicketsPage() {
     <main className="min-h-screen bg-slate-50 p-4 md:p-8">
       <div className="mx-auto max-w-[1500px] space-y-5">
         <header className="flex flex-wrap items-center gap-3">
-          <Link href="/admin" className="grid size-11 place-items-center rounded-xl border bg-white"><ArrowLeft className="size-5" /></Link>
+          <Link href="/admin" className="grid size-11 place-items-center rounded-xl border bg-white dark:bg-card"><ArrowLeft className="size-5" /></Link>
           <div className="mr-auto">
             <h1 className="flex items-center gap-2 text-2xl font-bold"><LifeBuoy className="size-6 text-primary" /> Centro assistenza</h1>
             <p className="text-sm text-muted-foreground">{activeCount} ticket attivi su {tickets.length}</p>
           </div>
-          <button type="button" onClick={() => void load(key)} disabled={loading} className="inline-flex h-11 items-center gap-2 rounded-xl border bg-white px-4 font-medium">
+          <button type="button" onClick={() => void load(key)} disabled={loading} className="inline-flex h-11 items-center gap-2 rounded-xl border bg-white dark:bg-card px-4 font-medium">
             <RefreshCw className={cn("size-4", loading && "animate-spin")} /> Aggiorna
           </button>
         </header>
 
-        <div className="grid min-h-[720px] overflow-hidden rounded-2xl border bg-white xl:grid-cols-[430px_1fr]">
+        <div className="grid min-h-[720px] overflow-hidden rounded-2xl border bg-white dark:bg-card xl:grid-cols-[430px_1fr]">
           <aside className={cn("border-r", selected && "hidden xl:block")}>
             <div className="space-y-3 border-b p-4">
               <div className="relative"><Search className="absolute left-3 top-3 size-4 text-muted-foreground" /><input value={query} onChange={(e) => setQuery(e.target.value)} placeholder="Cerca oggetto, email o ID" className="h-10 w-full rounded-xl border pl-9 pr-3 text-sm" /></div>
               <div className="grid grid-cols-2 gap-2">
-                <select value={statusFilter} onChange={(e) => setStatusFilter(e.target.value)} className="h-10 rounded-xl border bg-white px-2 text-sm">
+                <select value={statusFilter} onChange={(e) => setStatusFilter(e.target.value)} className="h-10 rounded-xl border bg-white dark:bg-card px-2 text-sm">
                   <option value="attivi">Attivi</option><option value="tutti">Tutti gli stati</option><option value="aperto">Aperti</option><option value="in_lavorazione">In lavorazione</option><option value="risolto">Risolti</option><option value="chiuso">Chiusi</option><option value="archiviati">Archivio</option><option value="cestino">Cestino</option>
                 </select>
-                <select value={categoryFilter} onChange={(e) => setCategoryFilter(e.target.value)} className="h-10 rounded-xl border bg-white px-2 text-sm">
+                <select value={categoryFilter} onChange={(e) => setCategoryFilter(e.target.value)} className="h-10 rounded-xl border bg-white dark:bg-card px-2 text-sm">
                   <option value="tutte">Tutte le categorie</option><option value="bug">Bug</option><option value="suggerimento">Suggerimenti</option><option value="segnalazione">Segnalazioni</option><option value="account">Account</option><option value="altro">Altro</option>
                 </select>
               </div>
@@ -313,9 +313,9 @@ export default function AdminTicketsPage() {
                   <button type="button" onClick={() => setSelected(null)} className="inline-flex items-center gap-1 text-sm text-muted-foreground xl:hidden"><ArrowLeft className="size-4" />Coda</button>
                   <div className="flex flex-wrap items-start gap-3"><div className="mr-auto"><h2 className="text-xl font-bold">{current.subject}</h2><p className="mt-1 text-xs text-muted-foreground">#{current.id} · {current.source}{current.refId ? ` · rif. ${current.refId}` : ""}</p></div><span className={cn("rounded-full px-2.5 py-1 text-xs font-semibold", statusStyle[current.status])}>{current.status.replace("_", " ")}</span></div>
                   <div className="grid gap-3 sm:grid-cols-3">
-                    <label className="text-xs font-medium text-muted-foreground">Stato{current.status === "chiuso" ? <span className="mt-1 flex h-10 items-center rounded-xl border bg-slate-50 px-3 text-sm text-slate-900">Chiuso</span> : <select disabled={saving} value={current.status} onChange={(e) => void patchTicket({ status: e.target.value })} className="mt-1 h-10 w-full rounded-xl border bg-white px-2 text-sm text-slate-900"><option value="aperto">Aperto</option><option value="in_lavorazione">In lavorazione</option><option value="risolto">Risolto</option></select>}</label>
-                    <label className="text-xs font-medium text-muted-foreground">Priorità<select disabled={saving} value={current.priority} onChange={(e) => void patchTicket({ priority: e.target.value })} className="mt-1 h-10 w-full rounded-xl border bg-white px-2 text-sm text-slate-900"><option value="bassa">Bassa</option><option value="media">Media</option><option value="alta">Alta</option></select></label>
-                    <label className="text-xs font-medium text-muted-foreground">Categoria<select disabled={saving} value={current.category} onChange={(e) => void patchTicket({ category: e.target.value })} className="mt-1 h-10 w-full rounded-xl border bg-white px-2 text-sm text-slate-900"><option value="bug">Bug</option><option value="suggerimento">Suggerimento</option><option value="segnalazione">Segnalazione</option><option value="account">Account</option><option value="altro">Altro</option></select></label>
+                    <label className="text-xs font-medium text-muted-foreground">Stato{current.status === "chiuso" ? <span className="mt-1 flex h-10 items-center rounded-xl border bg-slate-50 px-3 text-sm text-slate-900">Chiuso</span> : <select disabled={saving} value={current.status} onChange={(e) => void patchTicket({ status: e.target.value })} className="mt-1 h-10 w-full rounded-xl border bg-white dark:bg-card px-2 text-sm text-slate-900"><option value="aperto">Aperto</option><option value="in_lavorazione">In lavorazione</option><option value="risolto">Risolto</option></select>}</label>
+                    <label className="text-xs font-medium text-muted-foreground">Priorità<select disabled={saving} value={current.priority} onChange={(e) => void patchTicket({ priority: e.target.value })} className="mt-1 h-10 w-full rounded-xl border bg-white dark:bg-card px-2 text-sm text-slate-900"><option value="bassa">Bassa</option><option value="media">Media</option><option value="alta">Alta</option></select></label>
+                    <label className="text-xs font-medium text-muted-foreground">Categoria<select disabled={saving} value={current.category} onChange={(e) => void patchTicket({ category: e.target.value })} className="mt-1 h-10 w-full rounded-xl border bg-white dark:bg-card px-2 text-sm text-slate-900"><option value="bug">Bug</option><option value="suggerimento">Suggerimento</option><option value="segnalazione">Segnalazione</option><option value="account">Account</option><option value="altro">Altro</option></select></label>
                   </div>
 
                   <TicketCicloActions
@@ -357,7 +357,7 @@ export default function AdminTicketsPage() {
                           const v = e.target.value.trim();
                           if (v !== (current.roadmapTitolo ?? "")) void patchTicket({ roadmapTitolo: v || null });
                         }}
-                        className="h-10 w-full rounded-xl border bg-white px-3 text-sm text-slate-900"
+                        className="h-10 w-full rounded-xl border bg-white dark:bg-card px-3 text-sm text-slate-900"
                       />
                       {!titoloPubblicabile(current.roadmapTitolo) && (
                         <span className="mt-1 block text-xs text-amber-700">
@@ -389,7 +389,7 @@ export default function AdminTicketsPage() {
                         })}
                         className={cn(
                           "inline-flex h-10 items-center gap-2 rounded-xl px-4 text-sm font-semibold disabled:opacity-40",
-                          current.roadmapPublic ? "border border-violet-300 bg-white text-violet-700" : "bg-violet-600 text-white",
+                          current.roadmapPublic ? "border border-violet-300 bg-white dark:bg-card text-violet-700" : "bg-violet-600 text-white",
                         )}
                       >
                         {current.roadmapPublic ? "Rimuovi dalla roadmap" : "Pubblica sulla roadmap"}
@@ -404,7 +404,7 @@ export default function AdminTicketsPage() {
                             disabled={saving}
                             value={current.roadmapStatus ?? "proposto"}
                             onChange={(e) => void patchTicket({ roadmapStatus: e.target.value })}
-                            className="h-10 rounded-xl border bg-white px-2 text-sm text-slate-900"
+                            className="h-10 rounded-xl border bg-white dark:bg-card px-2 text-sm text-slate-900"
                           >
                             <option value="proposto">Proposto</option>
                             <option value="in-arrivo">In arrivo</option>
@@ -440,7 +440,7 @@ export default function AdminTicketsPage() {
                         </div>
                       </div>
                     ) : (
-                    <div key={item.id} className={cn("flex", item.fromAdmin ? "justify-end" : "justify-start")}><div className={cn("max-w-[85%] rounded-2xl px-4 py-3 text-sm shadow-sm", item.fromAdmin ? "bg-primary text-white" : "bg-white")}><p className="whitespace-pre-wrap">{item.text}</p><p className={cn("mt-2 text-[11px]", item.fromAdmin ? "text-white/70" : "text-muted-foreground")}>{item.fromAdmin ? "Supporto" : "Utente"} · {date(item.createdAt)}</p></div></div>
+                    <div key={item.id} className={cn("flex", item.fromAdmin ? "justify-end" : "justify-start")}><div className={cn("max-w-[85%] rounded-2xl px-4 py-3 text-sm shadow-sm", item.fromAdmin ? "bg-primary text-white" : "bg-white dark:bg-muted")}><p className="whitespace-pre-wrap">{item.text}</p><p className={cn("mt-2 text-[11px]", item.fromAdmin ? "text-white/70" : "text-muted-foreground")}>{item.fromAdmin ? "Supporto" : "Utente"} · {date(item.createdAt)}</p></div></div>
                     )
                   ))}
                 </div>
