@@ -13,6 +13,10 @@ import { Editor } from "@/features/editor/types";
 
 // V2: aggiunti "two-col" (elenco su due colonne), "quote" (citazione
 // grande), "stats" (numeri in evidenza, bullets in formato "valore|etichetta")
+// V3 (lettera 409, voce 141-A): aggiunti "timeline" (cronologia, bullets
+// "data|evento"), "agenda" (sommario numerato) e "contatti" (chiusura con i
+// contatti, bullets "etichetta|valore"). Da 7 a 10 tipi: la griglia sale a
+// 10 × 6 stili = 60 layout, la soglia che la voce 141 pretende.
 export type SlideType =
   | "title"
   | "content"
@@ -20,10 +24,14 @@ export type SlideType =
   | "closing"
   | "two-col"
   | "quote"
-  | "stats";
+  | "stats"
+  | "timeline"
+  | "agenda"
+  | "contatti";
 
 export const SLIDE_TYPES: SlideType[] = [
   "title", "content", "section", "closing", "two-col", "quote", "stats",
+  "timeline", "agenda", "contatti",
 ];
 
 export interface DeckSlide {
@@ -38,7 +46,13 @@ export interface DeckSpec {
   subtitle: string;
   slides: DeckSlide[];
   palette: { bg: string; surface: string; primary: string; accent: string; text: string; muted: string };
-  style: "corporate" | "vibrant" | "editorial";
+  style:
+    | "corporate"
+    | "vibrant"
+    | "editorial"
+    | "notte"
+    | "carta"
+    | "minimale";
   /**
    * Caratteri imposti da fuori (30/7): servono al Brand Kit, che ha i suoi e
    * non quelli dello stile. Assenti, valgono quelli dello stile come prima.
@@ -53,7 +67,9 @@ const PALETTES: DeckSpec["palette"][] = [
   { bg: "#12101F", surface: "#221C3A", primary: "#A855F7", accent: "#F472B6", text: "#F7F3FF", muted: "#C4B6E6" },
 ];
 
-const STYLES: DeckSpec["style"][] = ["corporate", "vibrant", "editorial"];
+export const STYLES: DeckSpec["style"][] = [
+  "corporate", "vibrant", "editorial", "notte", "carta", "minimale",
+];
 
 const hash = (s: string) => {
   let h = 0;
@@ -69,7 +85,16 @@ export const fontForStyle = (style: DeckSpec["style"]) =>
     ? { head: "Playfair Display", body: "Inter" }
     : style === "vibrant"
       ? { head: "Poppins", body: "Inter" }
-      : { head: "Space Grotesk", body: "Inter" };
+      // V3 (lettera 409): i tre stili nuovi NON aggiungono font né colori —
+      // riusano i quattro font già in casa in accoppiate nuove; i colori
+      // restano i sei token della palette (bg/surface/primary/accent/text/muted).
+      : style === "notte"
+        ? { head: "Poppins", body: "Playfair Display" }
+        : style === "carta"
+          ? { head: "Space Grotesk", body: "Playfair Display" }
+          : style === "minimale"
+            ? { head: "Inter", body: "Inter" }
+            : { head: "Space Grotesk", body: "Inter" };
 
 /** Outline deterministico dal prompt: sempre disponibile, anche offline. */
 export const fallbackDeck = (prompt: string): DeckSpec => {
@@ -122,9 +147,24 @@ export const fallbackDeck = (prompt: string): DeckSpec => {
       ],
     },
     {
+      type: "timeline",
+      heading: "La nostra storia",
+      bullets: ["2024|Nasce l'idea", "2025|Primo rilascio pubblico", "2026|Mille utenti raggiunti"],
+    },
+    {
+      type: "agenda",
+      heading: "Agenda di oggi",
+      bullets: ["Il contesto in tre minuti", "I risultati che contano", "Cosa facciamo adesso"],
+    },
+    {
       type: "quote",
       heading: "La semplicità è la sofisticazione suprema",
       subheading: "Leonardo da Vinci",
+    },
+    {
+      type: "contatti",
+      heading: "Restiamo in contatto",
+      bullets: ["email|ciao@esempio.it", "web|www.esempio.it", "social|@esempio"],
     },
     {
       type: "closing",
@@ -194,7 +234,7 @@ export const sanitizeDeck = (raw: any, prompt: string): DeckSpec => {
 const DECK_W = 1920;
 const DECK_H = 1080;
 
-const buildSlide = (
+export const buildSlide = (
   editor: Editor,
   slide: DeckSlide,
   spec: DeckSpec,
@@ -401,6 +441,78 @@ const buildSlide = (
     objs.push(
       new fabric.Rect({ left: L + W * 0.5, top: T + H * 0.34, width: 2, height: H * 0.44, fill: p.muted, opacity: 0.35 }),
     );
+  } else if (slide.type === "timeline") {
+    // cronologia: riga del tempo orizzontale, un pallino per tappa,
+    // la data sopra (accent) e l'evento sotto (bullets "data|evento")
+    objs.push(
+      tb(slide.heading, {
+        left: L + W * 0.06, top: T + H * 0.16, width: W * 0.88,
+        fontFamily: f.head, fontWeight: 700, fontSize: Math.round(W * 0.044), fill: p.text,
+      }),
+      new fabric.Rect({
+        left: L + W * 0.08, top: T + H * 0.55, width: W * 0.84, height: 4, fill: p.muted,
+      }),
+    );
+    const tappe = (slide.bullets ?? []).slice(0, 5);
+    const n = Math.max(1, tappe.length);
+    const passo = (W * 0.84) / Math.max(1, n - 1 || 1);
+    tappe.forEach((b, i) => {
+      const [data, ...rest] = b.split("|");
+      const cx = L + W * 0.08 + i * passo;
+      objs.push(
+        new fabric.Circle({ left: cx - W * 0.009, top: T + H * 0.55 - W * 0.009 + 2, radius: W * 0.009, fill: p.accent }),
+        tb((data || "").trim(), {
+          left: cx - W * 0.08, top: T + H * 0.44, width: W * 0.16,
+          fontFamily: f.head, fontWeight: 700, fontSize: Math.round(W * 0.02), fill: p.accent, textAlign: "center",
+        }),
+        tb((rest.join("|") || " ").trim(), {
+          left: cx - W * 0.08, top: T + H * 0.6, width: W * 0.16,
+          fontSize: Math.round(W * 0.016), fill: p.text, textAlign: "center",
+        }),
+      );
+    });
+  } else if (slide.type === "agenda") {
+    // sommario numerato: il numero grande in accent semi-trasparente guida l'occhio
+    objs.push(
+      new fabric.Rect({ left: L + W * 0.06, top: T + H * 0.12, width: W * 0.06, height: 10, fill: p.accent }),
+      tb(slide.heading, {
+        left: L + W * 0.06, top: T + H * 0.16, width: W * 0.88,
+        fontFamily: f.head, fontWeight: 700, fontSize: Math.round(W * 0.044), fill: p.text,
+      }),
+    );
+    (slide.bullets ?? []).slice(0, 6).forEach((b, i) => {
+      const y = T + H * (0.32 + i * 0.1);
+      objs.push(
+        tb(String(i + 1), {
+          left: L + W * 0.07, top: y, width: W * 0.05,
+          fontFamily: f.head, fontWeight: 700, fontSize: Math.round(W * 0.036), fill: p.accent, opacity: 0.55,
+        }),
+        tb(b, {
+          left: L + W * 0.14, top: y + H * 0.008, width: W * 0.78,
+          fontSize: Math.round(W * 0.026), fill: p.text,
+        }),
+      );
+    });
+  } else if (slide.type === "contatti") {
+    // chiusura con i contatti: heading grande e righe "etichetta|valore"
+    objs.push(
+      new fabric.Circle({ left: L + W * 0.7, top: T + H * 0.12, radius: W * 0.16, fill: p.accent, opacity: 0.85 }),
+      tb(slide.heading, {
+        left: L + W * 0.08, top: T + H * 0.3, width: W * 0.6,
+        fontFamily: f.head, fontWeight: 700, fontSize: Math.round(W * 0.056), fill: p.text,
+      }),
+    );
+    (slide.bullets ?? []).slice(0, 4).forEach((b, i) => {
+      const [etichetta, ...rest] = b.split("|");
+      const y = T + H * (0.56 + i * 0.09);
+      objs.push(
+        new fabric.Circle({ left: L + W * 0.08, top: y + H * 0.014, radius: W * 0.007, fill: p.accent }),
+        tb(`${(etichetta || "").trim()}: ${(rest.join("|") || "").trim()}`, {
+          left: L + W * 0.11, top: y, width: W * 0.7,
+          fontSize: Math.round(W * 0.024), fill: p.text,
+        }),
+      );
+    });
   } else {
     // content: titolo + elenco puntato
     objs.push(
