@@ -127,6 +127,22 @@ cinque vive sono sostituite col segno nuovo (SegnoPro su Account, Gem nella
 sidebar) e il cricchetto ora pretende ZERO Crown di lucide in tutto src —
 l'ultima corona in piedi è caduta. Suite al commit, coerenza **1047/1047**.
 
+## 17 settembre 2026 — Tre lettere dal gemello 1: le macchie bianche, la velocità degli adesivi, la misura dei modelli volto
+
+Fuse **403, 404, 405** (ricevute del 17/9, da main fresco 2deb813c). La
+**403**: 18 macchie bianche scurite con varianti dark: (13 su admin tickets,
+3 su ticket-actions, 1 su admin-project-preview, 1 su review-client) — 1
+esclusa per la regola della landing. Di giorno zero cambia. La **404**: il
+controllo di velocità degli adesivi animati (lenta/normale/veloce) — tre
+valori che finiscono nel dato dell'oggetto e sopravvivono a salvo/riapri;
+«riduci movimento» vince sempre; criterio voce-140 VERDE. La **405**: la
+misura dei modelli volto/cartone — tre candidati con licenza e prezzo
+(face-enhancement 0,04 $, style-transfer 0,04 $, cartoonify 0,10 $); la
+raccomandazione: face-enhancement per il volto, style-transfer per il
+cartone. I due arresti (401 e 402): il lavoro esisteva già, i criteri hanno
+la cecità Windows di lib-importatori. Suite al commit, coerenza
+**1047/1047**.
+
 ## 16 settembre 2026 — Quattro lettere dal gemello 1: la regola dei tetti, le categorie di mercato, il photobook orfano, 60 layout
 
 Fuse **406, 407, 408, 409** (ricevute del 16/9, da main fresco 2deb813c). La
