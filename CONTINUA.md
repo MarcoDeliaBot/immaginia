@@ -1,6 +1,6 @@
 # CONTINUA.md — Stato del progetto Immaginia (per riprendere il lavoro)
 
-> Aggiornato: **17 settembre 2026** · ultima release numerata: roadmap
+> Aggiornato: **18 settembre 2026** · ultima release numerata: roadmap
 > 2026.08.03-103. Questo file È la memoria del progetto.
 > ⚠️ **La versione è ferma al 3 agosto e la data no, ed è giusto così**: dal 3/8
 > le consegne escono **senza numero di release**, quindi il numero non misura
@@ -197,6 +197,10 @@ primo schermo ±0. Prove: stadio 2 8/8, stadio 1 10/10 invariato,
 template-generati 5/5 + builtin-differito 6/6. Duplicati registrati: voci
 335 (già in main), 122 (arresto, le 4 decisioni aspettano Marco), 9-A2 (già
 fusa stamani). Suite al commit, coerenza **1047/1047**.
+
+## 18 settembre 2026 — Marco risponde a DODICI domande: le decisioni sono legge, sette lettere partono (414-420)
+
+Risposte date in chat il 18/9, registrate qui e dentro le lettere (docs/LETTERA-414…420): **1a** crediti: minimo SEMPRE 1 credito per operazione a consumo · **1b** operazioni a costo zero (trascrivi-audio, traduzione-immagine, canvas-ai): 0 crediti, illimitate MA freno 500/giorno per utente · **1** il valore resta 1 credito = 0,015 €, le quote 40/400/1200 diventano «crediti al mese» → **LETTERA 414** (gemello 2). **2** budget di prodotto: **100 € al mese** (paganti mai bloccati, si cambia da Admin senza deploy) → **LETTERA 415** (gemello 2). **3** secondo mercato: **NO**, resta l'euro-Italia (la misura 412 resta in cassaforte). **4** raster permanente (voce 122): basi esistenti / cancello su main / tolleranza 0,1% / basi nel repo → **LETTERA 416** (gemello 1). **5** buco di provenienza (voce 127): **sì, STORICIZZARE** — la pubblicazione ritirata non muore più a cascata → **LETTERA 417** (gemello 2, migrazione 0022, applicazione col rito 194 di ZCode). **6** due schede (voce 120): **sì all'avviso, minimo** (Ricarica / Salva comunque, il 409 smette di essere chiuso in silenzio) → **LETTERA 418** (gemello 1). **7** photobook: **sì, si monta** (foto + vista + nav; prima si monta, poi si costruisce) → **LETTERA 420** (gemello 1). **8** contatore filtri dinamico: **sì, come parametro** — cura diretta di ZCode (non ancora fatta). **9** poster foca/cieco (voce 97): Marco LEGGE le bozze di copy in docs/PROPOSTA-97.md (§4) — servono ok/riscrittura + nome collezione. **10** REPLICATE_API_TOKEN: Marco fa il gesto su Vercel. **11** modelli (voce 73): **5 lingue (it/en/es/fr/de), biglietto di trasloco 301 sì, catalogo UNITO** → **LETTERA 419** (gemello 1). **12** ramo claude/137-griglie-stampabili: **già fuso** (verificato: antenato di main). Restano da scrivere: la lettera tranche 2 anima foto (Kling/Wan, tetti già approvati) e la ripartenza prezzi 36 lingue (prompt già pronto).
 
 ## 17 settembre 2026 — Tre misure dal gemello 2 (410 crediti, 411 budget di prodotto, 412 vendere fuori): zero codice, tre decisioni ora sul tavolo di Marco
 
