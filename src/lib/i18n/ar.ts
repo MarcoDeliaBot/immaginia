@@ -3339,5 +3339,8 @@ export const ar: Record<TranslationKey, string> = {
   "animate.velocita.lenta": "بطيئة",
   "animate.velocita.normale": "عادية",
   "animate.velocita.veloce": "سريعة",
+  "video.anima.nota": "يتحرّك الإطار، لا الصورة: حركة كاميرا مصنوعة داخليًا، بلا نموذج ذكاء اصطناعي.",
+  "video.anima.zoom.attesa": "التكبير غير قابل للتصدير بعد: الملف المصدَّر يحتفظ حاليًا بالتحريك الأفقي فقط.",
+  "video.anima.pan.attesa": "هذه الصورة تملأ عرض الإطار بالفعل: لا مساحة للتحريك الأفقي.",
 };
 

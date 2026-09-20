@@ -3332,5 +3332,8 @@ export const uk: Record<TranslationKey, string> = {
   "animate.velocita.lenta": "Повільна",
   "animate.velocita.normale": "Звичайна",
   "animate.velocita.veloce": "Швидка",
+  "video.anima.nota": "Рухається кадр, а не фото: рух камери, створений у нас, без ШІ-моделі.",
+  "video.anima.zoom.attesa": "Зум поки не експортується: в експортованому файлі залишається лише панорама.",
+  "video.anima.pan.attesa": "Це фото вже заповнює ширину кадру: місця для панорами немає.",
 };
 

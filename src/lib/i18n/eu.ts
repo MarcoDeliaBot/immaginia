@@ -3332,5 +3332,8 @@ export const eu: Record<TranslationKey, string> = {
   "animate.velocita.lenta": "Mantso",
   "animate.velocita.normale": "Normala",
   "animate.velocita.veloce": "Azkar",
+  "video.anima.nota": "Markoa mugitzen da, ez argazkia: bertan egindako kamera-mugimendua, AA modelorik gabe.",
+  "video.anima.zoom.attesa": "Zooma oraindik ezin da esportatu: esportatutako fitxategiak panoramika bakarrik gordetzen du.",
+  "video.anima.pan.attesa": "Argazki honek markoaren zabalera betetzen du dagoeneko: ez dago lekurik panoramikarako.",
 };
 

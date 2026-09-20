@@ -3332,5 +3332,8 @@ export const is: Record<TranslationKey, string> = {
   "animate.velocita.lenta": "Hæg",
   "animate.velocita.normale": "Venjuleg",
   "animate.velocita.veloce": "Hrað",
+  "video.anima.nota": "Það er ramminn sem hreyfist, ekki ljósmyndin: kameruhreyfing gerð hér, engu AI-líkani.",
+  "video.anima.zoom.attesa": "Ekki er enn hægt að flytja aðdráttinn út: sú skrá sem fæst út heldur aðeins panoreringu í bili.",
+  "video.anima.pan.attesa": "Þetta ljósmynd fyllir nú þegar breidd rammans: ekkert rúm er fyrir panoreringu.",
 };
 

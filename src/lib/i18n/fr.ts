@@ -3329,5 +3329,8 @@ export const fr: Record<TranslationKey, string> = {
   "animate.velocita.lenta": "Lente",
   "animate.velocita.normale": "Normale",
   "animate.velocita.veloce": "Rapide",
+  "video.anima.nota": "C'est le cadrage qui bouge, pas la photo : mouvement de caméra maison, sans modèle d'IA.",
+  "video.anima.zoom.attesa": "Le zoom n'est pas encore exportable : le fichier exporté ne garde pour l'instant que le panoramique.",
+  "video.anima.pan.attesa": "Cette photo remplit déjà la largeur du cadre : pas de place pour un panoramique.",
 };
 

@@ -3332,5 +3332,8 @@ export const bg: Record<TranslationKey, string> = {
   "animate.velocita.lenta": "Бавна",
   "animate.velocita.normale": "Нормална",
   "animate.velocita.veloce": "Бърза",
+  "video.anima.nota": "Движи се кадърът, не снимката: движение на камера, направено тук, без AI модел.",
+  "video.anima.zoom.attesa": "Приближаването все още не се експортира: експортираният файл засега пази само панорамирането.",
+  "video.anima.pan.attesa": "Тази снимка вече запълва ширината на кадъра: няма място за панорамиране.",
 };
 

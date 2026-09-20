@@ -3332,5 +3332,8 @@ export const sk: Record<TranslationKey, string> = {
   "animate.velocita.lenta": "Pomalá",
   "animate.velocita.normale": "Normálna",
   "animate.velocita.veloce": "Rýchla",
+  "video.anima.nota": "Pohybuje sa záber, nie fotografia: vlastný pohyb kamery, bez modelu AI.",
+  "video.anima.zoom.attesa": "Priblíženie sa zatiaľ nedá exportovať: exportovaný súbor si ponechá len posun.",
+  "video.anima.pan.attesa": "Táto fotografia už vyplňuje šírku rámu: na posun nie je miesto.",
 };
 

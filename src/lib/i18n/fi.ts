@@ -3332,5 +3332,8 @@ export const fi: Record<TranslationKey, string> = {
   "animate.velocita.lenta": "Hidas",
   "animate.velocita.normale": "Normaali",
   "animate.velocita.veloce": "Nopea",
+  "video.anima.nota": "Kehys liikkuu, ei valokuva: paikan päällä tehty kameran liike, ei AI-mallia.",
+  "video.anima.zoom.attesa": "Zoomausta ei voi vielä viedä tiedostoon: vietystä löytyy toistaiseksi vain panorointi.",
+  "video.anima.pan.attesa": "Tämä valokuva täyttää jo kehyksen leveyden: panorointiin ei ole tilaa.",
 };
 

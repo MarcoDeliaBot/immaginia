@@ -3332,5 +3332,8 @@ export const da: Record<TranslationKey, string> = {
   "animate.velocita.lenta": "Langsom",
   "animate.velocita.normale": "Normal",
   "animate.velocita.veloce": "Hurtig",
+  "video.anima.nota": "Rammen bevæger sig, ikke fotoet: kamerabevægelse bygget her, ingen AI-model.",
+  "video.anima.zoom.attesa": "Zoom kan endnu ikke eksporteres: den eksporterede fil indeholder foreløbig kun panorering.",
+  "video.anima.pan.attesa": "Dette foto fylder allerede ramens bredde: der er ikke plads til panorering.",
 };
 

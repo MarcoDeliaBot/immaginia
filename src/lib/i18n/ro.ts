@@ -3332,5 +3332,8 @@ export const ro: Record<TranslationKey, string> = {
   "animate.velocita.lenta": "Lentă",
   "animate.velocita.normale": "Normală",
   "animate.velocita.veloce": "Rapidă",
+  "video.anima.nota": "Se mișcă încadrarea, nu fotografia: mișcare de cameră făcută aici, fără model AI.",
+  "video.anima.zoom.attesa": "Zoom-ul nu se poate încă exporta: fișierul exportat păstrează deocamdată doar panoramica.",
+  "video.anima.pan.attesa": "Această fotografie umple deja lățimea cadrului: nu există spațiu pentru panoramica.",
 };
 

@@ -3332,5 +3332,8 @@ export const de: Record<TranslationKey, string> = {
   "animate.velocita.lenta": "Langsam",
   "animate.velocita.normale": "Normal",
   "animate.velocita.veloce": "Schnell",
+  "video.anima.nota": "Der Bildausschnitt bewegt sich, nicht das Foto: hauseigene Kamerabewegung, kein KI-Modell.",
+  "video.anima.zoom.attesa": "Zoom ist noch nicht exportierbar: die exportierte Datei enthält vorerst nur den Schwenk.",
+  "video.anima.pan.attesa": "Dieses Foto füllt die Bildbreite bereits: für einen Schwenk bleibt kein Raum.",
 };
 

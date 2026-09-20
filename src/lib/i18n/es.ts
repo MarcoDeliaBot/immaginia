@@ -3332,5 +3332,8 @@ export const es: Record<TranslationKey, string> = {
   "animate.velocita.lenta": "Lenta",
   "animate.velocita.normale": "Normal",
   "animate.velocita.veloce": "Rápida",
+  "video.anima.nota": "Se mueve el encuadre, no la foto: movimiento de cámara propio, sin modelo de IA.",
+  "video.anima.zoom.attesa": "El zoom aún no se puede exportar: el archivo exportado conserva solo la panorámica.",
+  "video.anima.pan.attesa": "Esta foto ya llena el ancho del encuadre: no hay espacio para la panorámica.",
 };
 

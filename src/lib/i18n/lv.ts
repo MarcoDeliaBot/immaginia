@@ -3332,5 +3332,8 @@ export const lv: Record<TranslationKey, string> = {
   "animate.velocita.lenta": "Lēna",
   "animate.velocita.normale": "Parasta",
   "animate.velocita.veloce": "Ātra",
+  "video.anima.nota": "Kustas kadrs, ne fotogrāfija: kameras kustība, bez AI modeļa.",
+  "video.anima.zoom.attesa": "Tālummaiņu vēl nevar eksportēt: eksportētais fails pagaidām saglabā tikai panoramēšanu.",
+  "video.anima.pan.attesa": "Šī fotogrāfija jau aizpilda kadra platumu: nav vietas panoramēšanai.",
 };
 

@@ -3332,5 +3332,8 @@ export const el: Record<TranslationKey, string> = {
   "animate.velocita.lenta": "Αργή",
   "animate.velocita.normale": "Κανονική",
   "animate.velocita.veloce": "Γρήγορη",
+  "video.anima.nota": "Κινείται το κάδρο, όχι η φωτογραφία: κίνηση κάμερας φτιαγμένη εδώ, χωρίς μοντέλο AI.",
+  "video.anima.zoom.attesa": "Το ζουμ δεν εξάγεται ακόμη: το εξαγόμενο αρχείο κρατά προς το παρόν μόνο την πανοραμική κίνηση.",
+  "video.anima.pan.attesa": "Αυτή η φωτογραφία γεμίζει ήδη το πλάτος του κάδρου: δεν υπάρχει χώρος για πανοραμική κίνηση.",
 };
 

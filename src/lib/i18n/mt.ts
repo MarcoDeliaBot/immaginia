@@ -3332,5 +3332,8 @@ export const mt: Record<TranslationKey, string> = {
   "animate.velocita.lenta": "Mtatta'",
   "animate.velocita.normale": "Normali",
   "animate.velocita.veloce": "Mgħaġġla",
+  "video.anima.nota": "Imiss il-panoramika, mhux il-foto: moviment ta' kamera magħmul hawn, bla mudell ta' AI.",
+  "video.anima.zoom.attesa": "Iż-żoom għadu ma jistax jiġi esportat: il-fajl esportat għalissa jżomm biss il-pan.",
+  "video.anima.pan.attesa": "Din il-foto timla diġà l-wisa' tal-qafas: m'hemmx spazju għall-pan.",
 };
 

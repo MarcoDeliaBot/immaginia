@@ -3332,5 +3332,8 @@ export const nl: Record<TranslationKey, string> = {
   "animate.velocita.lenta": "Traag",
   "animate.velocita.normale": "Normaal",
   "animate.velocita.veloce": "Snel",
+  "video.anima.nota": "Het kader beweegt, niet de foto: eigen camerabeweging, geen AI-model.",
+  "video.anima.zoom.attesa": "Zoom is nog niet exporteerbaar: het geëxporteerde bestand bevat voorlopig alleen de pan.",
+  "video.anima.pan.attesa": "Deze foto vult de framebreedte al: er is geen ruimte om te pannen.",
 };
 

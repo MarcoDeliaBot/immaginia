@@ -3332,5 +3332,8 @@ export const pl: Record<TranslationKey, string> = {
   "animate.velocita.lenta": "Wolna",
   "animate.velocita.normale": "Normalna",
   "animate.velocita.veloce": "Szybka",
+  "video.anima.nota": "Porusza się kadra, nie zdjęcie: ruch kamery robiony na miejscu, bez modelu AI.",
+  "video.anima.zoom.attesa": "Zoomu nie można jeszcze eksportować: eksportowany plik zachowuje na razie tylko panoramę.",
+  "video.anima.pan.attesa": "To zdjęcie już wypełnia szerokość klatki: nie ma miejsca na panoramę.",
 };
 
