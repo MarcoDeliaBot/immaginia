@@ -15,3 +15,5 @@ Dal 20 settembre, leggere anche il [filtro commerciale di Marco](PRINCIPIO-COMME
 - [Protocollo di controllo, supporto Fable e risparmio token](IMMAGINIA-FOTO-PROTOCOLLO-ESECUTORI.md).
 
 **P26, 20 settembre:** il Cervello cura anche la [direzione grafica](IMMAGINIA-FOTO-DIREZIONE-GRAFICA.md) e segue gli [aggiornamenti di Compositor](IMMAGINIA-FOTO-UPSTREAM.md). Controllo giornaliero attivo; novità fino a v1.1.3 registrate, nessuna integrazione nel futuro programma ancora eseguita.
+
+**P27, avvio:** creata la repository privata [Immaginia Foto](https://github.com/MarcoDeliaBot/immaginia-foto), con regole, inventario Windows e prompt operativo `INIZIA-QUI-ZCODE.md`. Gli incarichi esecutivi del nuovo prodotto vivono lì; questo dossier conserva la motivazione iniziale. Il monitor upstream resta nella task originaria, senza duplicati.
