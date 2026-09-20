@@ -200,7 +200,7 @@ fusa stamani). Suite al commit, coerenza **1047/1047**.
 
 ## 18 settembre 2026 — TRIAGE dei rami: 41 non-fusi esaminati uno a uno — 15 morti (con prova), 26 vivi (la coda vera del cantiere)
 
-**MORTI — contenuto già su main o superati, ramo eliminato (15):**
+**MORTI — contenuto già su main o superati, ramo eliminato (16 dopo il confronto):**
 413-template-incorporati (contenuto fuso a mano in b3f3a394: il reset aveva
 smontato lo stato di merge e il commit è uscito con un solo genitore — il
 catalogo 214 e le prove sono su main, la storia del ramo no) ·
@@ -221,22 +221,27 @@ ff57bb0b, provata da Marco su produzione) · claude/pulizia-roadmap-31-8
 (annotazione storica) · cervello/scheda-cantiere (tip stantio: main 13/9 >
 ramo 12/9) · zcode/lavoro (REGOLA 22 su main, 5d5fc236).
 
-**VIVI — mai arrivati su main, la coda vera (26):**
+**VIVI — mai arrivati su main, la coda vera (25, dopo il confronto):**
 CONSEGNE DA FONDERE: gemello2/414-419 (le sei del 17/9, in testa) ·
 gemello2/290-prezzi-localizzate (voce 183 t4: la base delle lingue di
 /prezzi — su main la pagina ha ZERO chiavi di lingua) · gemello2/323-libreria
 -creativa (voce 138, 40 file: preferiti + due pezzi) ·
 claude/246-template-studio-ricerca (voce 141 t1, 41 file: ricerca nel
 pannello Modelli — su main non c'è) · claude/283-griglie-preset
-(355/283, 42 file: margini/12 colonne/righe) · claude/anima-foto-sola
-(voce 22, 38 file: ingresso onesto — DA CONFRONTARE con la t1 già fusa,
-possibile doppione) · gemello2/271-coda-moderazione (voce 163 t2, 9 file) ·
+(355/283, 42 file: margini/12 colonne/righe) · claude/anima-foto-sola (CONFRONTO FATTO: NON è un doppione — è la
+  COLLAUDO-CURA della t1 già fusa: trovati zoom e pan MUTI — il bottone non
+  muoveva niente e il guasto emergeva solo nell'avviso a export finito;
+  zoom disabilitato col motivo, pan disattivo SOLO quando non c'è strada,
+  nota veritiera «Si muove l'inquadratura, non la foto», durata dichiarata,
+  un gesto = un Annulla, zero righe del generatore toccate, 3 chiavi ×36,
+  14 controprove; su main c'è il CONCETTO (inquadraturaResaA) ma NON la cura) · gemello2/271-coda-moderazione (voce 163 t2, 9 file) ·
 claude/399-onesta-notte (voce 294 notte: css + prove — su main la pagina
 c'è, la notte no) · gemello2/262-community-due-account (arresto require
 .cache, 2 file) · gemello2/326-traduzione-roadmap (il test del registro
 bozze, 3 file) · gemello2/295-smoke-next-start (il documento del difetto,
-1 file) · six/riparazioni-2026-09-07 (da confrontare: ramo di integrazione,
-42 file). MISURE/DOCUMENTI: claude/178-timeline (voce 91) ·
+1 file) · six/riparazioni-2026-09-07 (CONFRONTO FATTO: MORTO — assorbito: il «?»
+  è arrivato col Recupero 0a2f96ca, i documenti dei sei percorsi e le tre
+  prove distinctive sono su main e main è andato OLTRE; eliminato). MISURE/DOCUMENTI: claude/178-timeline (voce 91) ·
 claude/179-hero-ai (voce 12) · claude/188-feed (voce 38) ·
 claude/191-gallery-prompt (voce 129) · claude/192-zerogpu-backoff (voce 258,
 con lo script) · claude/272-indurimento (da confrontare, probabilmente
