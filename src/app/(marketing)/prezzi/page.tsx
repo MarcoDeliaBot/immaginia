@@ -37,6 +37,15 @@ import {
   riscrittura,
 } from "@/lib/page-content-react";
 import { venditeAperteAlPubblico } from "@/lib/server/modalita-vendite";
+import { alternativePerPagina } from "@/lib/percorso-lingua";
+import {
+  contenutiPerLingua,
+  BOZZE_NON_VERIFICATE,
+  type ContenutiLanding,
+} from "@/features/marketing/landing-contenuti";
+import { AvvisoBozza } from "@/features/marketing/avviso-bozza";
+import { cookies, headers } from "next/headers";
+import { PATHNAME_HEADER, htmlLangDaCookie } from "@/lib/request-locale";
 
 import { BadgeScontoAnnuale } from "./badge-sconto-annuale";
 
@@ -83,9 +92,12 @@ import "./page.css";
 // ── I NUMERI NON SONO QUI DENTRO ──
 // Nemmeno uno. Vengono tutti da `features/prezzi/listino.ts`, che dal 8/8 è la
 // fonte unica del listino, e il cancello `check-roadmap-consistency.mjs`
-// (righe 2172-2197) diventa rosso se in questo file compare una cifra scritta
-// a mano. Il motivo l'ha pagato la home: contiene ancora 4,90 e 9,90 di un
-// listino di due mesi fa, sopravvissuti perché erano testo.
+// diventa rosso se in questo file compare una cifra scritta a mano. Il motivo
+// l'ha pagato la home: contiene ancora 4,90 e 9,90 di un listino di due mesi
+// fa, sopravvissuti perché erano testo. Dalla t4 (lettera 290) il vincolo è
+// più forte ancora: i TESTI non sono più nemmeno qui — sono in
+// `landing-contenuti.ts` per lingua, e i numeri vi entrano come segnaposto
+// riempiti al render.
 //
 // ── STATICA RISPETTO AL DATABASE ──
 // L'unica lettura è `postiPromo()`, ed è in cache: è una pagina pubblica, e
@@ -131,13 +143,47 @@ import "./page.css";
 // rifiuta di fare trenta righe più sotto, dove il contatore «restano N posti»
 // resta nascosto durante la beta perché sarebbe un numero inventato. Adesso si
 // deriva: «Consigliato» finché non si vende, «Il più scelto» quando si venderà.
+//
+// ── VOCE 183 T4 (lettera 290): LA PAGINA PARLA LA LINGUA DEL PERCORSO ──
+// Come `/beta` e `/rimuovi-sfondo` della t3: `/{locale}/prezzi` riscrive qui,
+// i testi vengono da `landing-contenuti.ts` e l'hreflang da
+// `alternativePerPagina`. I numeri restano calcolati qui da `listino.ts`
+// (fonte unica) e riempiono i segnaposto al render.
 // ─────────────────────────────────────────────────────────────────────────────
 
-export const metadata: Metadata = {
-  title: "Prezzi — Immaginia",
-  description: `Immaginia Pro costa ${euro(PREZZO_MESE)} € al mese o ${PREZZO_ANNO} € all'anno, il ${scontoSuCanva()}% meno di Canva. L'editor, i template e i font restano gratis.`,
-  alternates: { canonical: "https://www.immaginia.com/prezzi" },
+// La stessa lettura della roadmap: percorso, poi cookie, poi inglese.
+const linguaRichiesta = async () => {
+  const intestazioni = await headers();
+  const biscotti = await cookies();
+  return htmlLangDaCookie(
+    intestazioni.get(PATHNAME_HEADER),
+    biscotti.get("immaginia.lang")?.value,
+  );
 };
+
+// I segnaposto della lingua: stessa sostituzione di `i18n/index.ts`.
+const riempi = (s: string, valori: Record<string, string | number>): string =>
+  Object.entries(valori).reduce(
+    (testo, [k, v]) => testo.replaceAll(`{${k}}`, String(v)),
+    s,
+  );
+
+export async function generateMetadata(): Promise<Metadata> {
+  const lingua = await linguaRichiesta();
+  const t = contenutiPerLingua(lingua);
+  return {
+    title: t["prezzi.meta.title"],
+    description: riempi(t["prezzi.meta.description"], {
+      meseEuro: euro(PREZZO_MESE),
+      annoEuro: String(PREZZO_ANNO),
+      sconto: scontoSuCanva(),
+    }),
+    alternates: {
+      canonical: "https://www.immaginia.com/prezzi",
+      languages: alternativePerPagina("prezzi"),
+    },
+  };
+}
 
 /** I due periodi, e il verso in cui si scrivono nell'indirizzo. */
 type Periodo = "mensile" | "annuale";
@@ -182,6 +228,31 @@ export default async function PrezziPage({
   const proAnno = promoInVetrina ? promo.annualeCent : LISTINO.pro.primoAnno.annuale;
   const proRegalo = mesiRegalati(proMese, proAnno);
 
+  // La lingua della pagina (voce 183 t4): percorso, poi cookie, poi inglese.
+  const lingua = await linguaRichiesta();
+  const t = contenutiPerLingua(lingua);
+  const corta = String(lingua ?? "").trim().toLowerCase().slice(0, 2);
+  const èBozza = BOZZE_NON_VERIFICATE.includes(corta);
+  /** Le chiavi stringa del registro (le liste si mappano a parte). */
+  const ri = (
+    chiave: {
+      [K in keyof ContenutiLanding]: ContenutiLanding[K] extends string ? K : never;
+    }[keyof ContenutiLanding],
+    valori: Record<string, string | number> = {},
+  ): string => riempi(t[chiave], valori);
+
+  /** I valori che le frasi della promozione portano dentro, tutti veri. */
+  const valoriPromo = { tot: POSTI_PROMO, rimasti: promo.rimasti };
+  /** Le frasi dei punti, con le quote di `listino.ts` dentro. */
+  const puntiDi = (piano: "gratis" | "pro" | "ultra") =>
+    t[`prezzi.punti.${piano}`].map((riga) =>
+      riempi(riga, {
+        ai: migliaia(QUOTE[piano].aiMese),
+        brand: QUOTE[piano].brandKit,
+        spazio: spazio(QUOTE[piano].spazioMB),
+      }),
+    );
+
   // Il link all'altro periodo conserva tutto il resto dell'indirizzo? No: qui
   // non c'è altro. Se un giorno arrivassero altri parametri (una campagna, un
   // codice), andranno ricopiati — ed è il momento in cui questa riga va
@@ -210,21 +281,31 @@ export default async function PrezziPage({
           className="amt"
           data-testid={annuale ? testidAnno : testidMese}
         >
-          {annuale ? euroDaCentesimi(annoCent) : euroDaCentesimi(meseCent)} €
+          {euroDaCentesimi(annuale ? annoCent : meseCent)} €
         </span>
-        <span className="per">{annuale ? " all'anno" : " al mese"}</span>
+        <span className="per">{annuale ? t["prezzi.per.anno"] : t["prezzi.per.mese"]}</span>
       </div>
       <p className="yr">
         {annuale ? (
           <>
-            Equivale a <strong>{euroDaCentesimi(Math.round(annoCent / 12))} € al mese</strong>.
-            Mese per mese costa{" "}
-            <strong data-testid={testidMese}>{euroDaCentesimi(meseCent)} €</strong>.
+            {t["prezzi.anno.intro"]}
+            <strong>
+              {riempi(t["prezzi.anno.primoMese"], {
+                euro: euroDaCentesimi(Math.round(annoCent / 12)),
+              })}
+            </strong>
+            {t["prezzi.anno.confronto"]}
+            <strong data-testid={testidMese}>
+              {riempi(t["prezzi.anno.puroMese"], { euro: euroDaCentesimi(meseCent) })}
+            </strong>.
           </>
         ) : (
           <>
-            Oppure <strong data-testid={testidAnno}>{euroDaCentesimi(annoCent)} € all&apos;anno</strong>, e
-            paghi {euroDaCentesimi(meseCent)} € al mese solo se resti mese per mese.
+            {t["prezzi.mese.intro"]}
+            <strong data-testid={testidAnno}>
+              {riempi(t["prezzi.mese.anno"], { euro: euroDaCentesimi(annoCent) })}
+            </strong>
+            {riempi(t["prezzi.mese.coda"], { euro: euroDaCentesimi(meseCent) })}
           </>
         )}
       </p>
@@ -236,6 +317,8 @@ export default async function PrezziPage({
       <SiteHeader />
 
       <main data-testid="pagina-prezzi">
+        {èBozza && <AvvisoBozza testo={t["avvisoBozza"]} />}
+
         {/* ⚠️ Le domande sono anche dati strutturati, con la stessa convenzione
             già usata da `/immaginia-vs-canva`. Le risposte NON sono riscritte
             per Google: `mainEntity` legge lo stesso array che rende i
@@ -247,10 +330,10 @@ export default async function PrezziPage({
           data={{
             "@context": "https://schema.org",
             "@type": "FAQPage",
-            mainEntity: DOMANDE.map((voce) => ({
+            mainEntity: t["prezzi.faq.domande"].map((domanda, i) => ({
               "@type": "Question",
-              name: voce.d,
-              acceptedAnswer: { "@type": "Answer", text: voce.r },
+              name: domanda,
+              acceptedAnswer: { "@type": "Answer", text: t["prezzi.faq.risposte"][i] },
             })),
           }}
         />
@@ -276,20 +359,12 @@ export default async function PrezziPage({
                 Restano l'obiezione («gratis finché non ti serve qualcosa») e le
                 tre cose che si pagano: è tutto quello che quella riga faceva. */}
             <div className="sec-head pz-intro">
-              <p className="eyebrow">Prezzi</p>
+              <p className="eyebrow">{t["prezzi.eyebrow"]}</p>
               <h1>
-                {riscrittura(contenuto, "hero", "heading") ?? (
-                  <>L&apos;editor è gratis. Per sempre, davvero.</>
-                )}
+                {riscrittura(contenuto, "hero", "heading") ?? t["prezzi.h1"]}
               </h1>
               <p className="lead">
-                {riscrittura(contenuto, "hero", "body") ?? (
-                  <>
-                    Non «gratis finché non ti serve qualcosa»: sfondo, formati,
-                    font e modelli sono inclusi. Si paga solo per l&apos;AI di
-                    tutti i giorni, lo spazio e il lavoro in più persone.
-                  </>
-                )}
+                {riscrittura(contenuto, "hero", "body") ?? t["prezzi.lead"]}
               </p>
             </div>
 
@@ -311,16 +386,16 @@ export default async function PrezziPage({
                   </svg>
                 </span>
                 <div>
-                  <p className="pz-beta-titolo">Oggi è tutto gratis in beta</p>
+                  <p className="pz-beta-titolo">{t["prezzi.beta.titolo"]}</p>
                   {/* ⚠️ CORTA DI PROPOSITO. La prima stesura diceva la stessa
                       cosa in tre frasi e su un telefono occupava sei righe: un
                       avviso lungo si salta, e questo è l'unico che non si può
                       saltare. Restano i tre fatti — quando valgono i prezzi,
                       che oggi non si compra, che non serve la carta. */}
                   <p className="pz-beta-riga" data-testid="prezzi-avviso-beta">
-                    Questi sono i prezzi dal lancio:{" "}
-                    <strong>oggi non si può comprare nulla</strong> e non serve
-                    la carta. Tutto quello che vedi qui sotto è già incluso.
+                    {t["prezzi.beta.riga.a"]}
+                    <strong>{t["prezzi.beta.riga.strong"]}</strong>
+                    {t["prezzi.beta.riga.b"]}
                   </p>
                 </div>
               </div>
@@ -344,14 +419,14 @@ export default async function PrezziPage({
                 link, «2 mesi gratis» da solo non direbbe più a quale dei due
                 periodi si riferisce. */}
             <div className="pz-periodo-riga">
-              <nav className="pz-periodo" aria-label="Periodo di pagamento" data-testid="prezzi-periodo">
+              <nav className="pz-periodo" aria-label={t["prezzi.periodo.aria"]} data-testid="prezzi-periodo">
                 <Link
                   href={linkPeriodo("annuale")}
                   scroll={false}
                   aria-current={annuale ? "true" : undefined}
                   data-testid="periodo-annuale"
                 >
-                  Annuale
+                  {t["prezzi.periodo.annuale"]}
                 </Link>
                 <Link
                   href={linkPeriodo("mensile")}
@@ -359,10 +434,15 @@ export default async function PrezziPage({
                   aria-current={annuale ? undefined : "true"}
                   data-testid="periodo-mensile"
                 >
-                  Mensile
+                  {t["prezzi.periodo.mensile"]}
                 </Link>
               </nav>
-              <BadgeScontoAnnuale annuale={annuale} mesiGratis={proRegalo} />
+              <BadgeScontoAnnuale
+                annuale={annuale}
+                mesiGratis={proRegalo}
+                testo={ri("prezzi.sconto.mesi", { n: proRegalo })}
+                coda={t["prezzi.sconto.coda"]}
+              />
             </div>
 
             {/* ── LE TRE SCHEDE ──────────────────────────────────────────── */}
@@ -377,23 +457,23 @@ export default async function PrezziPage({
                 </header>
                 <div className="price">
                   <span className="amt">0 €</span>
-                  <span className="per"> per sempre</span>
+                  <span className="per">{t["prezzi.per.sempre"]}</span>
                 </div>
-                <p className="yr">Senza carta di credito. Non te la chiediamo nemmeno dopo.</p>
+                <p className="yr">{t["prezzi.gratis.cartacredito"]}</p>
                 {/* ⚠️ «Per iniziare con l'editor completo», e NON «senza
                     limiti»: l'AI ha 40 operazioni al mese e lo spazio 500 MB.
                     La riga sotto le elenca entrambe — una promessa di
                     illimitatezza tre righe sopra le proprie quote è il modo
                     più veloce di farsi dare del bugiardo. */}
-                <p className="pz-perche">Per iniziare con l&apos;editor completo</p>
+                <p className="pz-perche">{t["prezzi.gratis.perche"]}</p>
                 <ul className="pz-punti">
-                  {PUNTI_GRATIS.map((r) => (
+                  {puntiDi("gratis").map((r) => (
                     <li key={r}>{r}</li>
                   ))}
                 </ul>
                 <div className="pz-cta">
                   <Link href="/sign-up" className="btn btn-ghost btn-block">
-                    Comincia gratis
+                    {t["prezzi.gratis.cta"]}
                   </Link>
                 </div>
               </article>
@@ -417,7 +497,7 @@ export default async function PrezziPage({
                       sua autorizzazione esplicita. Non è una costante che la
                       sblocca: è una decisione, e le decisioni non si automatizzano.
                       «Consigliato» invece è vero sempre — lo consigliamo noi. */}
-                  <span className="pro-badge">Consigliato</span>
+                  <span className="pro-badge">{t["prezzi.pro.badge"]}</span>
                 </header>
 
                 {/* ⚠️ IL CONTRASSEGNO SI DERIVA, NON SI SCRIVE (3/8).
@@ -428,14 +508,14 @@ export default async function PrezziPage({
                     prova che gira in CI a garantirlo. */}
                 {!PIANI_A_PAGAMENTO_ATTIVI && (
                   <span className="pill" data-testid="prezzi-non-acquistabile">
-                    In arrivo — non ancora acquistabile
+                    {t["prezzi.pro.nonAcquistabile"]}
                   </span>
                 )}
                 {PIANI_A_PAGAMENTO_ATTIVI && (
                   <span className="pill pill-scintilla" data-testid="prezzi-promo">
                     {promo.attiva
-                      ? `Primi ${POSTI_PROMO}: restano ${promo.rimasti} posti`
-                      : `Promozione finita: ${POSTI_PROMO} posti esauriti`}
+                      ? ri("prezzi.pro.postiRestanti", valoriPromo)
+                      : ri("prezzi.pro.postiFiniti", valoriPromo)}
                   </span>
                 )}
 
@@ -452,23 +532,28 @@ export default async function PrezziPage({
                     sembrare un rincaro una cosa che era scritta dall'inizio. */}
                 {promoInVetrina && (
                   <p className="pz-dopo">
-                    Questo prezzo <strong>resta il tuo</strong> a ogni rinnovo, finché non
-                    interrompi. Dopo i primi {POSTI_PROMO} posti si entra a{" "}
-                    {euroDaCentesimi(LISTINO.pro.primoAnno.mensile)} € al mese.
+                    {t["prezzi.pro.dopoPromo.a"]}
+                    <strong>{t["prezzi.pro.dopoPromo.strong"]}</strong>
+                    {riempi(t["prezzi.pro.dopoPromo.b"], {
+                      tot: POSTI_PROMO,
+                      euro: euroDaCentesimi(LISTINO.pro.primoAnno.mensile),
+                    })}
                   </p>
                 )}
                 {!promoInVetrina && (
                   <p className="pz-dopo">
-                    <strong>Rinnovo dal secondo anno:</strong>{" "}
-                    {euroDaCentesimi(LISTINO.pro.rinnovo.annuale)} € all&apos;anno
-                    ({euroDaCentesimi(LISTINO.pro.rinnovo.mensile)} € al mese).
+                    <strong>{t["prezzi.pro.rinnovo.label"]}</strong>
+                    {riempi(t["prezzi.pro.rinnovo.testo"], {
+                      anno: euroDaCentesimi(LISTINO.pro.rinnovo.annuale),
+                      mese: euroDaCentesimi(LISTINO.pro.rinnovo.mensile),
+                    })}
                   </p>
                 )}
 
-                <p className="pz-perche">Per creator e piccoli studi</p>
+                <p className="pz-perche">{t["prezzi.pro.perche"]}</p>
 
                 <ul className="pz-punti">
-                  {PUNTI_PRO.map((r) => (
+                  {puntiDi("pro").map((r) => (
                     <li key={r}>{r}</li>
                   ))}
                 </ul>
@@ -494,7 +579,7 @@ export default async function PrezziPage({
                     data-testid="prezzi-cta-pro"
                     className="btn btn-magia btn-block btn-lg"
                   >
-                    {PIANI_A_PAGAMENTO_ATTIVI ? "Passa a Pro" : "Entra nella beta — è gratis"}
+                    {PIANI_A_PAGAMENTO_ATTIVI ? t["prezzi.pro.cta"] : t["prezzi.cta.beta"]}
                   </Link>
                   {/* ⚠️ L'AVVISO ESTESO NON È SPARITO: è salito nella fascia in
                       cima alla pagina (`prezzi-fascia-beta`), dove lo si legge
@@ -502,9 +587,7 @@ export default async function PrezziPage({
                       una riga sola, perché chi ha appena letto il pulsante deve
                       poter sapere dov'è finito il pagamento senza risalire. */}
                   {!PIANI_A_PAGAMENTO_ATTIVI && (
-                    <p className="pz-dopo mt-3">
-                      Ti iscrivi alla beta: nessun addebito, nessuna carta.
-                    </p>
+                    <p className="pz-dopo mt-3">{t["prezzi.beta.nota"]}</p>
                   )}
                 </div>
               </article>
@@ -525,14 +608,11 @@ export default async function PrezziPage({
                   <h2>Ultra</h2>
                 </header>
                 <Prezzo meseCent={LISTINO.ultra.mensile} annoCent={LISTINO.ultra.annuale} />
-                <p className="pz-dopo">
-                  Nessun aumento programmato: l&apos;Ultra costa così anche al
-                  rinnovo.
-                </p>
-                <p className="pz-perche">Per chi usa molta AI e gestisce più brand</p>
+                <p className="pz-dopo">{t["prezzi.ultra.dopo"]}</p>
+                <p className="pz-perche">{t["prezzi.ultra.perche"]}</p>
 
                 <ul className="pz-punti">
-                  {PUNTI_ULTRA.map((r) => (
+                  {puntiDi("ultra").map((r) => (
                     <li key={r}>{r}</li>
                   ))}
                 </ul>
@@ -558,7 +638,7 @@ export default async function PrezziPage({
                       className="btn btn-ghost btn-block"
                       aria-describedby="ultra-non-acquistabile"
                     >
-                      Non ancora acquistabile
+                      {t["prezzi.ultra.cta"]}
                     </button>
                   ) : (
                     <Link
@@ -566,7 +646,7 @@ export default async function PrezziPage({
                       data-testid="prezzi-cta-ultra"
                       className="btn btn-ghost btn-block"
                     >
-                      Entra nella beta — è gratis
+                      {t["prezzi.cta.beta"]}
                     </Link>
                   )}
                   <p
@@ -574,8 +654,9 @@ export default async function PrezziPage({
                     data-testid="prezzi-ultra-non-acquistabile"
                     className="pz-dopo mt-3"
                   >
-                    L&apos;Ultra <strong>non è ancora in vendita</strong>. Durante la
-                    beta le funzioni sono già incluse gratis.
+                    {t["prezzi.ultra.nota.a"]}
+                    <strong>{t["prezzi.ultra.nota.strong"]}</strong>
+                    {t["prezzi.ultra.nota.b"]}
                   </p>
                 </div>
               </article>
@@ -589,7 +670,7 @@ export default async function PrezziPage({
                 a mano con `stroke: currentColor` — nessun file, nessuna
                 richiesta di rete, e il colore lo eredita dal testo. */}
             <div className="pz-garanzie">
-              {GARANZIE.map((g) => (
+              {garanzie(t).map((g) => (
                 <p className="pz-garanzia" key={g.titolo}>
                   <span className="pz-garanzia-ic" aria-hidden="true">
                     <Icona nome={g.icona} />
@@ -610,21 +691,16 @@ export default async function PrezziPage({
         <section className="sec pz-confronto-sec" data-testid="prezzi-confronto">
           <div className="container">
             <div className="sec-head">
-              <h2>Cosa cambia fra i piani</h2>
-              <p className="lead">
-                Le righe che contano davvero. Tutto il resto è uguale nei tre
-                piani.
-              </p>
+              <h2>{t["prezzi.confronto.h2"]}</h2>
+              <p className="lead">{t["prezzi.confronto.lead"]}</p>
             </div>
 
             <div className="pz-tabella-wrap">
               <table className="pz-tabella">
-                <caption className="sr-only">
-                  Confronto delle funzioni fra i piani Gratis, Pro e Ultra
-                </caption>
+                <caption className="sr-only">{t["prezzi.confronto.caption"]}</caption>
                 <thead>
                   <tr>
-                    <th scope="col">Funzione</th>
+                    <th scope="col">{t["prezzi.confronto.funzione"]}</th>
                     <th scope="col">Gratis</th>
                     <th scope="col" className="pz-col-pro">Pro</th>
                     <th scope="col">Ultra</th>
@@ -639,7 +715,7 @@ export default async function PrezziPage({
                     vuota. Su telefono la tabella diventa un elenco di blocchi e
                     il gruppo resta il suo separatore: senza, tredici righe
                     sciolte non dicono più a che cosa appartengono. */}
-                {GRUPPI_CONFRONTO.map((gruppo) => (
+                {gruppiConfronto(t).map((gruppo) => (
                   <tbody key={gruppo.nome}>
                     <tr className="pz-gruppo">
                       <th scope="colgroup" colSpan={4}>
@@ -650,13 +726,13 @@ export default async function PrezziPage({
                       <tr key={riga.cosa}>
                         <th scope="row">{riga.cosa}</th>
                         <td data-piano="Gratis">
-                          <Cella valore={riga.gratis} />
+                          <Cella valore={riga.gratis} si={t["prezzi.incluso"]} no={t["prezzi.nonIncluso"]} />
                         </td>
                         <td data-piano="Pro" className="pz-col-pro">
-                          <Cella valore={riga.pro} />
+                          <Cella valore={riga.pro} si={t["prezzi.incluso"]} no={t["prezzi.nonIncluso"]} />
                         </td>
                         <td data-piano="Ultra">
-                          <Cella valore={riga.ultra} />
+                          <Cella valore={riga.ultra} si={t["prezzi.incluso"]} no={t["prezzi.nonIncluso"]} />
                         </td>
                       </tr>
                     ))}
@@ -667,39 +743,35 @@ export default async function PrezziPage({
 
             <div className="pz-canva">
               <div className="sec-head pz-canva-copy">
-                <p className="eyebrow">Confronto diretto</p>
-                <h2>E rispetto a Canva</h2>
-                <p className="lead">
-                  Prezzi di listino italiani, all&apos;anno. Listino Canva verificato il
-                  9 agosto 2026.
-                </p>
+                <p className="eyebrow">{t["prezzi.canva.eyebrow"]}</p>
+                <h2>{t["prezzi.canva.h2"]}</h2>
+                <p className="lead">{t["prezzi.canva.lead"]}</p>
                 <p className="lead pz-canva-testo">
-                  Siamo il <strong>{scontoSuCanva(proAnno / 100)}% in meno</strong> di
-                  Canva Pro. Ma la differenza vera non è il prezzo: rimuovere lo
-                  sfondo, ridimensionare un disegno e tenere un Brand Kit da loro
-                  sono funzioni a pagamento — da noi l&apos;editor completo è gratis. {" "}
-                  <Link href="/immaginia-vs-canva">Il confronto riga per riga</Link>.
+                  {t["prezzi.canva.testo.a"]}
+                  <strong>
+                    {riempi(t["prezzi.canva.testo.strong"], { sconto: scontoSuCanva(proAnno / 100) })}
+                  </strong>
+                  {t["prezzi.canva.testo.b"]}
+                  <Link href="/immaginia-vs-canva">{t["prezzi.canva.link"]}</Link>.
                 </p>
               </div>
 
               <div className="pz-tabella-wrap pz-canva-tabella">
                 <table className="pz-tabella">
-                <caption className="sr-only">
-                  Confronto del prezzo annuale con i piani di Canva
-                </caption>
+                <caption className="sr-only">{t["prezzi.canva.caption"]}</caption>
                 <tbody>
                   <tr>
-                    <th scope="row">Immaginia Pro</th>
+                    <th scope="row">{t["prezzi.canva.immaginia"]}</th>
                     <td data-piano="All'anno">
                       <strong className="pz-si">{euroDaCentesimi(proAnno)} €</strong>
                     </td>
                   </tr>
                   <tr>
-                    <th scope="row">Canva Pro</th>
+                    <th scope="row">{t["prezzi.canva.pro"]}</th>
                     <td data-piano="All'anno">{CANVA_PRO_ANNO} €</td>
                   </tr>
                   <tr>
-                    <th scope="row">Canva Business</th>
+                    <th scope="row">{t["prezzi.canva.business"]}</th>
                     <td data-piano="All'anno">{CANVA_BUSINESS_ANNO} €</td>
                   </tr>
                 </tbody>
@@ -724,18 +796,15 @@ export default async function PrezziPage({
         <section className="sec pz-codici-sec" data-testid="prezzi-codici">
           <div className="container">
             <div className="sec-head">
-              <h2>Codici sconto e passaparola</h2>
+              <h2>{t["prezzi.codici.h2"]}</h2>
             </div>
             <div className="pz-codici">
               <div className="card">
-                <h3>Hai un codice sconto?</h3>
-                <p className="lead">
-                  Si inserisce alla cassa, prima di pagare: lo sconto compare nel
-                  totale, e vedi quanto paghi davvero prima di confermare.
-                </p>
+                <h3>{t["prezzi.codici.sconto.h3"]}</h3>
+                <p className="lead">{t["prezzi.codici.sconto.testo"]}</p>
               </div>
               <div className="card">
-                <h3>Porta un amico</h3>
+                <h3>{t["prezzi.codici.amico.h3"]}</h3>
                 <p className="lead">
                   {/* ⚠️ «Chi lo usa parte con uno sconto» era MEZZA FALSA, e stava
                       su una pagina che vende (corretta il 9/8). Nel codice chi usa un
@@ -743,10 +812,9 @@ export default async function PrezziPage({
                       premia chi invita. Quanto dare a chi lo usa e' una decisione di
                       Marco, non un lavoro — finche' non c'e' quel numero, la pagina
                       dice quello che succede davvero. */}
-                  Ogni account ha un codice personale: quando chi lo usa paga la sua
-                  prima mensilità, tu ricevi <strong>un mese di Pro gratis</strong>.
-                  Alla mensilità incassata e non alla registrazione, così nessuno può
-                  fabbricarsi mesi da solo.
+                  {t["prezzi.codici.amico.a"]}
+                  <strong>{t["prezzi.codici.amico.strong"]}</strong>
+                  {t["prezzi.codici.amico.b"]}
                 </p>
               </div>
             </div>
@@ -757,13 +825,13 @@ export default async function PrezziPage({
         <section className="sec pz-faq-sec" data-testid="prezzi-faq">
           <div className="container">
             <div className="sec-head">
-              <h2>Domande che fanno tutti</h2>
+              <h2>{t["prezzi.faq.h2"]}</h2>
             </div>
             <div className="pz-faq">
-              {DOMANDE.map((d) => (
-                <details key={d.d}>
-                  <summary>{d.d}</summary>
-                  <p>{d.r}</p>
+              {t["prezzi.faq.domande"].map((domanda, i) => (
+                <details key={domanda}>
+                  <summary>{domanda}</summary>
+                  <p>{t["prezzi.faq.risposte"][i]}</p>
                 </details>
               ))}
             </div>
@@ -775,19 +843,16 @@ export default async function PrezziPage({
           <div className="container">
             <div className="pz-finale">
               <div>
-                <p className="eyebrow">Pronto quando vuoi</p>
-                <h2>Si comincia dal piano gratuito</h2>
-                <p className="lead">
-                  Non serve la carta, e non c&apos;è una prova che scade: il piano
-                  gratuito è un piano, non un assaggio.
-                </p>
+                <p className="eyebrow">{t["prezzi.finale.eyebrow"]}</p>
+                <h2>{t["prezzi.finale.h2"]}</h2>
+                <p className="lead">{t["prezzi.finale.lead"]}</p>
               </div>
               <div className="pz-finale-azioni">
                 <Link href="/sign-up" className="btn btn-magia btn-lg">
-                  Crea il tuo account
+                  {t["prezzi.finale.account"]}
                 </Link>
                 <Link href="/modelli" className="btn btn-ghost btn-lg">
-                  Guarda i modelli
+                  {t["prezzi.finale.modelli"]}
                 </Link>
               </div>
             </div>
@@ -805,13 +870,24 @@ export default async function PrezziPage({
 // I DATI DELLA PAGINA
 //
 // Stanno in fondo perché non si leggono: si consultano. In cima ci va ciò che
-// spiega la pagina, non ciò che la riempie.
+// spiega la pagina, non ciò che la riempie. Dalla t4 (lettera 290) i TESTI
+// arrivano da `landing-contenuti.ts` per lingua; qui restano le FORME che li
+// dispongono e i numeri che `listino.ts` calcola.
 // ─────────────────────────────────────────────────────────────────────────────
 
 /** `true` = c'è, `false` = non c'è, una stringa = c'è, con un limite. */
 type Valore = boolean | string;
 
-const Cella = ({ valore }: { valore: Valore }) => {
+const Cella = ({
+  valore,
+  si = "incluso",
+  no = "non incluso",
+}: {
+  valore: Valore;
+  /** La parola per il lettore di schermo, nella lingua della pagina. */
+  si?: string;
+  no?: string;
+}) => {
   if (valore === true) {
     // ⚠️ Il segno di spunta ha un testo per chi ascolta. Un `✓` nudo viene
     // letto «segno di spunta» o, a seconda della voce, saltato del tutto: la
@@ -821,7 +897,7 @@ const Cella = ({ valore }: { valore: Valore }) => {
         <span aria-hidden="true" className="pz-si">
           ✓
         </span>
-        <span className="sr-only">incluso</span>
+        <span className="sr-only">{si}</span>
       </>
     );
   }
@@ -831,7 +907,7 @@ const Cella = ({ valore }: { valore: Valore }) => {
         <span aria-hidden="true" className="pz-no">
           —
         </span>
-        <span className="sr-only">non incluso</span>
+        <span className="sr-only">{no}</span>
       </>
     );
   }
@@ -856,34 +932,6 @@ const spazio = (mb: number): string => (mb >= 1_000 ? `${mb / 1_000} GB` : `${mb
 
 /** `1500` → `«1.200»`. Il punto delle migliaia è quello italiano. */
 const migliaia = (n: number): string => String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ".");
-
-/**
- * Le schede servono a scegliere, la tabella sotto a controllare ogni dettaglio.
- * Per questo mostrano solo le differenze decisive, tutte derivate dal listino:
- * niente numeri duplicati e niente muri di testo prima del pulsante.
- */
-const PUNTI_GRATIS = [
-  "Editor completo e progetti illimitati",
-  `${migliaia(QUOTE.gratis.aiMese)} operazioni AI al mese`,
-  `${QUOTE.gratis.brandKit} Brand Kit`,
-  `${spazio(QUOTE.gratis.spazioMB)} per i progetti`,
-];
-
-const PUNTI_PRO = [
-  "Tutto il piano Gratis, più i modelli riservati",
-  `${migliaia(QUOTE.pro.aiMese)} operazioni AI al mese`,
-  `${QUOTE.pro.brandKit} Brand Kit`,
-  `${spazio(QUOTE.pro.spazioMB)} per i progetti`,
-  "Immagini salvate e collaborazione — in arrivo",
-];
-
-const PUNTI_ULTRA = [
-  "Tutto il piano Pro, senza eccezioni",
-  `${migliaia(QUOTE.ultra.aiMese)} operazioni AI al mese`,
-  `${QUOTE.ultra.brandKit} Brand Kit`,
-  `${spazio(QUOTE.ultra.spazioMB)} per i progetti`,
-  "Musica con voce e accesso anticipato — in arrivo",
-];
 
 type NomeIconaPiano = "gratis" | "pro" | "ultra";
 
@@ -920,54 +968,51 @@ const IconaPiano = ({ nome }: { nome: NomeIconaPiano }) => {
  * ⚠️ «Operazioni AI al mese» è una RIGA NUOVA, e mancava: era il vantaggio
  * principale del Pro (dieci volte il gratuito) e nel confronto non compariva.
  */
-const GRUPPI_CONFRONTO: {
-  nome: string;
-  righe: { cosa: string; gratis: Valore; pro: Valore; ultra: Valore }[];
-}[] = [
+const gruppiConfronto = (t: ReturnType<typeof contenutiPerLingua>) => [
   {
-    nome: "Crea e modifica",
+    nome: t["prezzi.gruppo.crea"],
     righe: [
-      { cosa: "Editor completo, progetti illimitati", gratis: true, pro: true, ultra: true },
+      { cosa: t["prezzi.riga.editor"], gratis: true, pro: true, ultra: true },
       {
-        cosa: "Rimuovere lo sfondo, ridimensionare, tutti i font",
+        cosa: t["prezzi.riga.sfondo"],
         gratis: true,
         pro: true,
         ultra: true,
       },
-      { cosa: "Modelli del catalogo libero", gratis: true, pro: true, ultra: true },
-      { cosa: "Modelli riservati agli abbonati", gratis: false, pro: true, ultra: true },
+      { cosa: t["prezzi.riga.modelliLiberi"], gratis: true, pro: true, ultra: true },
+      { cosa: t["prezzi.riga.modelliRiservati"], gratis: false, pro: true, ultra: true },
     ],
   },
   {
-    nome: "Intelligenza artificiale",
+    nome: t["prezzi.gruppo.ai"],
     righe: [
       {
-        cosa: "Operazioni AI al mese",
+        cosa: t["prezzi.riga.aiMese"],
         gratis: migliaia(QUOTE.gratis.aiMese),
         pro: migliaia(QUOTE.pro.aiMese),
         ultra: migliaia(QUOTE.ultra.aiMese),
       },
-      { cosa: "Immagini AI che restano salvate", gratis: false, pro: "in arrivo", ultra: "in arrivo" },
-      { cosa: "Canzoni con voce, ogni mese", gratis: false, pro: false, ultra: "in arrivo" },
+      { cosa: t["prezzi.riga.immaginiSalvate"], gratis: false, pro: t["prezzi.inArrivo"], ultra: t["prezzi.inArrivo"] },
+      { cosa: t["prezzi.riga.canzoni"], gratis: false, pro: false, ultra: t["prezzi.inArrivo"] },
     ],
   },
   {
-    nome: "Brand e collaborazione",
+    nome: t["prezzi.gruppo.brand"],
     righe: [
       {
-        cosa: "Brand Kit",
+        cosa: t["prezzi.riga.brandKit"],
         gratis: String(QUOTE.gratis.brandKit),
         pro: String(QUOTE.pro.brandKit),
         ultra: String(QUOTE.ultra.brandKit),
       },
-      { cosa: "Bacheche condivise col team", gratis: false, pro: "in arrivo", ultra: "in arrivo" },
+      { cosa: t["prezzi.riga.bacheche"], gratis: false, pro: t["prezzi.inArrivo"], ultra: t["prezzi.inArrivo"] },
     ],
   },
   {
-    nome: "Spazio e progetti",
+    nome: t["prezzi.gruppo.spazio"],
     righe: [
       {
-        cosa: "Spazio per i progetti",
+        cosa: t["prezzi.riga.spazio"],
         gratis: spazio(QUOTE.gratis.spazioMB),
         pro: spazio(QUOTE.pro.spazioMB),
         ultra: spazio(QUOTE.ultra.spazioMB),
@@ -975,13 +1020,15 @@ const GRUPPI_CONFRONTO: {
     ],
   },
   {
-    nome: "Video e community",
+    nome: t["prezzi.gruppo.video"],
     righe: [
-      { cosa: "Sottotitoli automatici ai video", gratis: true, pro: true, ultra: true },
-      { cosa: "Profilo pubblico e galleria", gratis: true, pro: true, ultra: true },
+      { cosa: t["prezzi.riga.sottotitoli"], gratis: true, pro: true, ultra: true },
+      { cosa: t["prezzi.riga.profilo"], gratis: true, pro: true, ultra: true },
     ],
   },
 ];
+
+type NomeIcona = "scudo" | "ciclo" | "cartella";
 
 /**
  * Le tre obiezioni di chi sta per pagare, con un'icona ciascuna.
@@ -989,27 +1036,18 @@ const GRUPPI_CONFRONTO: {
  * ⚠️ L'ORDINE È QUELLO DELLE DOMANDE VERE: prima quanto pago davvero (l'IVA),
  * poi come esco (la disdetta), poi cosa mi resta se esco (i progetti). È la
  * sequenza in cui le obiezioni arrivano, non l'ordine in cui fa comodo a noi.
+ * L'icona segue la POSIZIONE, non una chiave: le tre frasi sono una lista nel
+ * modulo dei contenuti (la forma che il generatore sa copiare), quindi
+ * l'ordine della lista È il contratto.
  */
-const GARANZIE: { icona: NomeIcona; titolo: string; testo: string }[] = [
-  {
-    icona: "scudo",
-    titolo: "Prezzi IVA inclusa.",
-    testo: "Quello che vedi è quello che paghi — niente sorprese alla cassa.",
-  },
-  {
-    icona: "ciclo",
-    titolo: "Si disdice quando vuoi.",
-    testo: "Un clic dalle impostazioni, senza scrivere a nessuno e senza spiegare perché.",
-  },
-  {
-    icona: "cartella",
-    titolo: "I progetti restano tuoi.",
-    testo:
-      "Anche senza abbonamento puoi aprirli, modificarli e scaricarli: non si chiudono a chiave.",
-  },
-];
+const ICONE_GARANZIA = ["scudo", "ciclo", "cartella"] as const;
 
-type NomeIcona = "scudo" | "ciclo" | "cartella";
+const garanzie = (t: ReturnType<typeof contenutiPerLingua>) =>
+  t["prezzi.garanzie"].map((g, i) => ({
+    icona: ICONE_GARANZIA[i % ICONE_GARANZIA.length],
+    titolo: g.title,
+    testo: g.text,
+  }));
 
 /**
  * Le tre icone delle garanzie, disegnate qui.
@@ -1042,40 +1080,3 @@ const Icona = ({ nome }: { nome: NomeIcona }) => {
     </svg>
   );
 };
-
-/**
- * Le domande sono quelle vere. ⚠️ Cinque delle sette vengono dai ticket
- * arrivati davvero al pannello di assistenza fra il 30/7 e l'8/8 — non da un
- * elenco di «domande frequenti» inventato a tavolino, che è il modo più
- * efficace di rispondere a domande che nessuno ha fatto.
- */
-const DOMANDE: { d: string; r: string }[] = [
-  {
-    d: "Il piano gratuito scade?",
-    r: "No. Non è una prova di quattordici giorni con un conto alla rovescia: è un piano. Puoi restarci per sempre, e non ti chiediamo la carta nemmeno per iscriverti.",
-  },
-  {
-    d: "Se disdico, perdo i miei progetti?",
-    r: "No. I progetti restano tuoi: puoi aprirli, modificarli e scaricarli anche dal piano gratuito. Quello che cambia sono le quote — lo spazio e il numero di Brand Kit — non l'accesso a ciò che hai già fatto.",
-  },
-  {
-    d: "Che differenza c'è fra pagare al mese e pagare all'anno?",
-    r: "Solo il prezzo e la frequenza dell'addebito: le funzioni sono identiche. L'annuale costa meno perché si paga una volta sola, e la differenza è di due mesi.",
-  },
-  {
-    d: "Posso passare da Pro a Ultra, o tornare indietro?",
-    r: "Sì, quando vuoi. Passando a un piano superiore paghi solo la differenza per i giorni che restano; tornando indietro il cambio ha effetto dal rinnovo successivo, senza perdere i giorni già pagati.",
-  },
-  {
-    d: "I prezzi sono IVA inclusa?",
-    r: "Sì. Quello scritto qui sopra è quello che paghi: non ci sono importi che compaiono solo alla cassa.",
-  },
-  {
-    d: "Serve la partita IVA per la fattura?",
-    r: "No. La ricevuta arriva per email a chiunque; se inserisci i dati fiscali riceverai una fattura intestata, ma non è obbligatorio per abbonarsi.",
-  },
-  {
-    d: "Perché oggi non riesco a pagare?",
-    r: "Perché i pagamenti non sono ancora accesi: siamo in beta e ogni funzione elencata qui è già inclusa, gratis. Questi prezzi dicono quanto costerà, non quanto costa oggi.",
-  },
-];

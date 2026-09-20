@@ -58,12 +58,12 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     // e' rimasto fuori dai motori per giorni perche' l'audit SEO legge questo
     // elenco, e cio' che non c'e' qui non viene mai controllato.
     // `/beta` è entrata in PAGINE_LOCALIZZATE (voce 183 t3, lettera 266): le
-    // sue 37 voci vengono dal flatMap qui sotto. `/prezzi` resta SINGOLA a 0,9:
-    // i suoi testi sono ancora italiani — un hreflang che punta a una pagina
-    // in italiano mente (lettera 266: la misura consegna, l'estrazione è la
-    // prossima tranche).
+    // sue 37 voci vengono dal flatMap qui sotto.
+    // `/prezzi` è entrata nel gruppo TOO (voce 183 t4, lettera 290): i suoi
+    // testi ora esistono per lingua in `landing-contenuti.ts`, e la voce
+    // singola a 0,9 — che prima mentiva con un hreflang assente — esce: la
+    // priorità 0,9 resta nel map `PRIORITA` qui sopra.
     { url: `${SITE}/immaginia-vs-canva`, lastModified: now, changeFrequency: "monthly", priority: 0.8 },
-    { url: `${SITE}/prezzi`, lastModified: now, changeFrequency: "monthly", priority: 0.9 },
     ...PAGINE_LOCALIZZATE.flatMap((slug) =>
       LANDING_LOCALE_CODES.map((locale) => ({
         url: `${SITE}/${locale}/${slug}`,
