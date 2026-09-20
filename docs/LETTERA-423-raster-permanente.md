@@ -1,5 +1,5 @@
-# LETTERA 416 — IL RASTER DIVENTA CANCELLO (voce 122)
-**Cancelli · ramo `gemello1/416-raster-permanente` · base: main fresco**
+# LETTERA 423 — IL RASTER DIVENTA CANCELLO (voce 122)
+**Cancelli · ramo `gemello1/423-raster-permanente` · base: main fresco**
 
 ## PERCHÉ ESISTE QUESTA LETTERA
 L'ARRESTO della voce 122 (registrato in CONTINUA, 15/9) dice: il raster permanente è una **gate di regressione visiva** — le pagine renderizzate e confrontate a pixel con immagini-campione, a ogni corsa dei cancelli. Bloccava su quattro decisioni di Marco. **Marco ha deciso il 18/9**:

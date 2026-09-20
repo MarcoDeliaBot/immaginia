@@ -1,5 +1,5 @@
-# LETTERA 418 — L'AVVISO MINIMO DELLE DUE SCHEDE (voce 120)
-**Editor · ramo `gemello1/418-avviso-due-schede` · base: main fresco**
+# LETTERA 425 — L'AVVISO MINIMO DELLE DUE SCHEDE (voce 120)
+**Editor · ramo `gemello1/425-avviso-due-schede` · base: main fresco**
 
 ## PERCHÉ ESISTE QUESTA LETTERA
 Il collaudo di salva/riapri (voce 120, fuso il 16/9) trovò UN difetto di prodotto, dichiarato nei blocchi di CONTINUA:

@@ -1,5 +1,5 @@
-# LETTERA 417 — LA PROVENIENZA NON MUORE (voce 127, il buco)
-**Dati · ramo `gemello2/417-provenienza-storicizza` · base: main fresco**
+# LETTERA 424 — LA PROVENIENZA NON MUORE (voce 127, il buco)
+**Dati · ramo `gemello2/424-provenienza-storicizza` · base: main fresco**
 
 ## PERCHÉ ESISTE QUESTA LETTERA
 Il collaudo del ciclo completo della provenienza (voce 127, fuso il 16/9, blocchi «Cinque fusioni» di CONTINUA) ha trovato UN buco esatto, verificato riga per riga:

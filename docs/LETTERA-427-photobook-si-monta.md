@@ -1,5 +1,5 @@
-# LETTERA 420 — IL PHOTOBOOK ESCE DALL'ARMADIO (voce 136: si monta)
-**Editor · ramo `gemello1/420-photobook-si-monta` · base: main fresco**
+# LETTERA 427 — IL PHOTOBOOK ESCE DALL'ARMADIO (voce 136: si monta)
+**Editor · ramo `gemello1/427-photobook-si-monta` · base: main fresco**
 
 ## PERCHÉ ESISTE QUESTA LETTERA
 Due misure lo hanno detto due volte (408 del 16/9, stadio 2 del 17/9): la famiglia photobook è **quasi tutta orfana** —

@@ -1,5 +1,5 @@
-# LETTERA 415 — LA VALVOLA DA 100 € (budget di prodotto)
-**Codice · ramo `gemello2/415-budget-prodotto` · base: main fresco**
+# LETTERA 422 — LA VALVOLA DA 100 € (budget di prodotto)
+**Codice · ramo `gemello2/422-budget-prodotto` · base: main fresco**
 
 ## PERCHÉ ESISTE QUESTA LETTERA
 La misura è fusa (`docs/MISURA-411-budget-globale.md`, lettera 411). Marco ha DECISO il 18/9:

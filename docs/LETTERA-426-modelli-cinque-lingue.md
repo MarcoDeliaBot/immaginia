@@ -1,5 +1,5 @@
-# LETTERA 419 — LE PAGINE MODELLO IN CINQUE LINGUE, COL BIGLIETTO DI TRASLOCO (voce 73)
-**Superfici · ramo `gemello1/419-modelli-cinque-lingue` · base: main fresco**
+# LETTERA 426 — LE PAGINE MODELLO IN CINQUE LINGUE, COL BIGLIETTO DI TRASLOCO (voce 73)
+**Superfici · ramo `gemello1/426-modelli-cinque-lingue` · base: main fresco**
 
 ## PERCHÉ ESISTE QUESTA LETTERA
 L'ARRESTO 73 (`docs/ARRESTO-73-MODELLI.md`, 14/9) misurò: l'albero `/modelli` è **senza prefisso di lingua** — indice (1) + categorie (4) + template (28 a build, ~82 in produzione col banco, tetto 500) e ogni URL che nasce oggi nascerà due volte. Bloccava su tre decisioni. **Marco ha deciso il 18/9**:
