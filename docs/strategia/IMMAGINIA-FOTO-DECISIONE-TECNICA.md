@@ -93,3 +93,5 @@ Il costo architetturale accettato è una seconda catena di sviluppo Dart/C++, pi
 Una piattaforma senza prova resta **non verificata**. Se fallisce FOTO-001, separare causa nel motore, ponte o driver. Provare un presenter Tauri minimo soltanto se il problema è nel collegamento Flutter; non costruire due app intere. Non attendere un motore enorme «finito» prima di provare lo schermo.
 
 Esecuzione: [incarico FOTO-000](IMMAGINIA-FOTO-INCARICO-000.md). Controllo e risparmio token: [protocollo degli esecutori](IMMAGINIA-FOTO-PROTOCOLLO-ESECUTORI.md). Questa decisione non modifica prezzi o posizionamento approvato; il [filtro commerciale](PRINCIPIO-COMMERCIALE-MARCO.md) resta il riferimento.
+
+**Aggiornamento P26, 20 settembre sera:** Marco assegna al Cervello anche la [grafica](IMMAGINIA-FOTO-DIREZIONE-GRAFICA.md). Attivato il [monitor Compositor](IMMAGINIA-FOTO-UPSTREAM.md): trovate v1.1–v1.1.3, con testo modificabile, effetti e altre novità. La misura P21 qui sopra resta storica, fissata ad a19db901; il nuovo triage è separato e non cambia la scelta tecnica.
