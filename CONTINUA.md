@@ -198,6 +198,54 @@ template-generati 5/5 + builtin-differito 6/6. Duplicati registrati: voci
 335 (già in main), 122 (arresto, le 4 decisioni aspettano Marco), 9-A2 (già
 fusa stamani). Suite al commit, coerenza **1047/1047**.
 
+## 18 settembre 2026 — TRIAGE dei rami: 41 non-fusi esaminati uno a uno — 15 morti (con prova), 26 vivi (la coda vera del cantiere)
+
+**MORTI — contenuto già su main o superati, ramo eliminato (15):**
+413-template-incorporati (contenuto fuso a mano in b3f3a394: il reset aveva
+smontato lo stato di merge e il commit è uscito con un solo genitore — il
+catalogo 214 e le prove sono su main, la storia del ramo no) ·
+claude/162-lucchetto (la correzione isLocked → !!o.locked è su main,
+lock.ts:14) · claude/177-reel-misura (voce 4 consegnata dall'incarico 339,
+f74e2e3c: misura superata) · claude/190-planner-provenienza (verdetto su
+main, criteri/voce-190.mjs, gate verde) · claude/193-anima-foto (misura
+voce 22 superata dalla t1 fusa, ramo claude/22-anima-foto) ·
+claude/196-build-rossa-pagina-admin (il test è su main) ·
+claude/281-catalogo-hero (superato: i hero sono arrivati GENERATI col
+generatore 141, 7c6785e7, non a PNG) · gemello/278-musica-player (voce 278
+fusa dalla LETTERA 237, PR #62) · gemello2/268-registro-generazioni-opzioni
+(MISURA-268 e 0014 su main, il tema fuso dalla 288) · claude/278-zigzag
+(poligono fuso in 2bc24567, «fusioni da rami storici») ·
+claude/331-registro-generazioni («Leggi ad alta voce»/338 fusa e chiusa,
+ff57bb0b, provata da Marco su produzione) · claude/pulizia-roadmap-31-8
+(ROADMAP rifatta più volte dal 31/8) · claude/revisione-sicurezza-30-8
+(annotazione storica) · cervello/scheda-cantiere (tip stantio: main 13/9 >
+ramo 12/9) · zcode/lavoro (REGOLA 22 su main, 5d5fc236).
+
+**VIVI — mai arrivati su main, la coda vera (26):**
+CONSEGNE DA FONDERE: gemello2/414-419 (le sei del 17/9, in testa) ·
+gemello2/290-prezzi-localizzate (voce 183 t4: la base delle lingue di
+/prezzi — su main la pagina ha ZERO chiavi di lingua) · gemello2/323-libreria
+-creativa (voce 138, 40 file: preferiti + due pezzi) ·
+claude/246-template-studio-ricerca (voce 141 t1, 41 file: ricerca nel
+pannello Modelli — su main non c'è) · claude/283-griglie-preset
+(355/283, 42 file: margini/12 colonne/righe) · claude/anima-foto-sola
+(voce 22, 38 file: ingresso onesto — DA CONFRONTARE con la t1 già fusa,
+possibile doppione) · gemello2/271-coda-moderazione (voce 163 t2, 9 file) ·
+claude/399-onesta-notte (voce 294 notte: css + prove — su main la pagina
+c'è, la notte no) · gemello2/262-community-due-account (arresto require
+.cache, 2 file) · gemello2/326-traduzione-roadmap (il test del registro
+bozze, 3 file) · gemello2/295-smoke-next-start (il documento del difetto,
+1 file) · six/riparazioni-2026-09-07 (da confrontare: ramo di integrazione,
+42 file). MISURE/DOCUMENTI: claude/178-timeline (voce 91) ·
+claude/179-hero-ai (voce 12) · claude/188-feed (voce 38) ·
+claude/191-gallery-prompt (voce 129) · claude/192-zerogpu-backoff (voce 258,
+con lo script) · claude/272-indurimento (da confrontare, probabilmente
+superato) · gemello2/237-t3a-arresto (voce 194) · claude/verifica-149 ·
+claude/verifica-155 (le chiusure verificate non sono nel registro di main).
+
+Regola del triage: eliminato SOLO con prova solida (contenuto verificato su
+main o superamento documentato); nel dubbio si conserva.
+
 ## 18 settembre 2026 — Marco risponde a DODICI domande: le decisioni sono legge, sette lettere partono (421-427)
 
 Risposte date in chat il 18/9, registrate qui e dentro le lettere (docs/LETTERA-421…427): **1a** crediti: minimo SEMPRE 1 credito per operazione a consumo · **1b** operazioni a costo zero (trascrivi-audio, traduzione-immagine, canvas-ai): 0 crediti, illimitate MA freno 500/giorno per utente · **1** il valore resta 1 credito = 0,015 €, le quote 40/400/1200 diventano «crediti al mese» → **LETTERA 421** (gemello 2). **2** budget di prodotto: **100 € al mese** (paganti mai bloccati, si cambia da Admin senza deploy) → **LETTERA 422** (gemello 2). **3** secondo mercato: **NO**, resta l'euro-Italia (la misura 412 resta in cassaforte). **4** raster permanente (voce 122): basi esistenti / cancello su main / tolleranza 0,1% / basi nel repo → **LETTERA 423** (gemello 1). **5** buco di provenienza (voce 127): **sì, STORICIZZARE** — la pubblicazione ritirata non muore più a cascata → **LETTERA 424** (gemello 2, migrazione 0022, applicazione col rito 194 di ZCode). **6** due schede (voce 120): **sì all'avviso, minimo** (Ricarica / Salva comunque, il 409 smette di essere chiuso in silenzio) → **LETTERA 425** (gemello 1). **7** photobook: **sì, si monta** (foto + vista + nav; prima si monta, poi si costruisce) → **LETTERA 427** (gemello 1). **8** contatore filtri dinamico: **sì, come parametro** — cura diretta di ZCode (non ancora fatta). **9** poster foca/cieco (voce 97): Marco LEGGE le bozze di copy in docs/PROPOSTA-97.md (§4) — servono ok/riscrittura + nome collezione. **10** REPLICATE_API_TOKEN: Marco fa il gesto su Vercel. **11** modelli (voce 73): **5 lingue (it/en/es/fr/de), biglietto di trasloco 301 sì, catalogo UNITO** → **LETTERA 426** (gemello 1). **12** ramo claude/137-griglie-stampabili: **già fuso** (verificato: antenato di main). ⚠️ COLLISIONE DI NUMERI trovata e corretta: i rami gemello2/414…419 esistono GIÀ sul server (sei consegne del 17/9 mai passate da ricevuta: misura foto-template con ARRESTO, prova-sociale, contatti con premessa caduta, prova voce 335 ritrovata, ricompense in euro, prova Unicode/KDP voce 121) — le lettere di ZCode rinumerate 421-427; le sei consegne aspettano verifica e fusione. Restano da scrivere: la lettera tranche 2 anima foto (Kling/Wan, tetti già approvati) e la ripartenza prezzi 36 lingue (prompt già pronto).
