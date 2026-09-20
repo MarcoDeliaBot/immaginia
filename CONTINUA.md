@@ -198,6 +198,40 @@ template-generati 5/5 + builtin-differito 6/6. Duplicati registrati: voci
 335 (già in main), 122 (arresto, le 4 decisioni aspettano Marco), 9-A2 (già
 fusa stamani). Suite al commit, coerenza **1047/1047**.
 
+## 18 settembre 2026 — IL GIRO DELLE FUSIONI: 14 rami vivi entrano in main, 2 superati eliminati — la coda scende da 41 a 6
+
+Fusi e verificati su main odierno (ZCode). **La cura dell'onestà dell'anima
+foto** (voce 22, anima-foto-sola): zoom e pan erano bottoni MUTI (il guasto
+emergeva solo nell'avviso a export finito) — ora zoom è disabilitato col
+motivo, pan si spegne SOLO quando non c'è strada (spazioPan >= 1), la nota
+veritiera «Si muove l'inquadratura, non la foto» è visibile; 3 chiavi ×36
+(video.anima.*), conflitti i18n risolti tenendo ENTRAMBE le famiglie
+(animate.velocita* della 404 + video.anima* di questo ramo); prove onesta
+7/7. **/prezzi parla le lingue** (voce 183 t4, lettera 290: +5.628 righe di
+contenuti localizzati, percorso-lingua esteso) — fusa PULITA, prove
+localizzate 23/23: la base delle 36 lingue dei prezzi c'è ora, la ripartenza
+serve solo per le frasi mancanti. **La cura finale della coda di
+moderazione** (voce 163 t2, 271: coda-moderazione.ts + tempo-promesso.ts,
+prove 9/9 — convive col redesign 219). **La notte della pagina
+dell'onestà** (voce 294, 399: prove 8/8). **Le sei misure del 17/9**
+(414-419: foto-template CON ARRESTO, prova-sociale, contatti con premessa
+caduta, prova 335 ritrovata, ricompense in euro, e la prova Unicode dei
+font dell'export — 34 lingue coperte, 3 famiglie CJK scoperte mancanti,
+verde 4/4). **Le sei misure rimaste indietro dal 5-12/9** (178 timeline
+voce 91, 179 hero-ai voce 12, 188 feed voce 38, 191 gallery voce 129, 192
+backoff voce 258 col suo script, 237-t3a voce 194) e la ricevuta del
+difetto next-start (295). SUPERATI ed eliminati: **326** (la sua prova
+era l'antenata a 8 lingue della prova a 34 già su main, fantocci inclusi)
+e **262** (le sue prove parlavano l'API vecchia della moderazione: il
+redesign 219, fuso il 13/9, ha cambiato le rotte — revert del merge;
+l'arresto require.cache resta registrato per la lettera 423-raster).
+Restano 6 rami per il prossimo giro: **323-libreria-creativa** (40 file),
+**246-template-studio-ricerca** (41), **283-griglie-preset** (42) — i tre
+grosse che vogliono la loro verifica piena — più **272-indurimento** (da
+confrontare) e **verifica-149/155** (le chiusure verificate vanno
+registrate a mano nel registro di oggi, non fuse per via git). Suite al
+giorno: 6.783 prove, 0 fallite.
+
 ## 18 settembre 2026 — TRIAGE dei rami: 41 non-fusi esaminati uno a uno — 15 morti (con prova), 26 vivi (la coda vera del cantiere)
 
 **MORTI — contenuto già su main o superati, ramo eliminato (16 dopo il confronto):**
