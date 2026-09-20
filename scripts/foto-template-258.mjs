@@ -32,6 +32,12 @@ import { createHash } from "node:crypto";
 
 import sharp from "sharp";
 
+import {
+  ATTESA_BASE_MS as ATTESA_BASE_PREDEFINITA,
+  ATTESA_MAX_MS as ATTESA_MAX_PREDEFINITA,
+  prossimaAttesa,
+} from "./backoff-foto-258.mjs";
+
 const CONTATORE = "scripts/foto-258-uso.json";
 const CARTELLA_FOTO = "public/templates/foto";
 const TETTO = 50; // la parola data a Marco: al limite STOP e report
@@ -186,9 +192,17 @@ const genera = async (fermoAlPrimoGuasto = false, manifesto = MANIFESTO) => {
 // finestra si ricarica da sola, quindi si aspetta e si riprova. Le foto fatte
 // non si rifanno (il giro è riprendibile), il tetto vale SEMPRE, e il numero
 // di tentativi per foto è limitato: il report alla fine dice cosa è mancata.
+//
+// Il ritmo è un BACKOFF, non un metronomo (cura 192): attesa base 15', che
+// raddoppia a ogni finestra chiusa di fila fino al tetto di 2 ore, e torna
+// alla base al primo progresso. I numeri e il perché stanno in
+// scripts/backoff-foto-258.mjs (la stessa funzione provata con orologio finto,
+// non una copia scritta a mano che diverge).
 const ritenta = async () => {
   const MAX_GIRI = Number(process.argv[3] ?? 60);
-  const PAUSA_MS = Number(process.argv[4] ?? 900_000); // la finestra anonima non si ricarica in fretta
+  const ATTESA_BASE_MS = Number(process.argv[4] ?? ATTESA_BASE_PREDEFINITA);
+  const ATTESA_MAX_MS = Number(process.argv[5] ?? ATTESA_MAX_PREDEFINITA);
+  let chiusi = 0;
   for (let giro = 1; giro <= MAX_GIRI; giro++) {
     const mancanti = MANIFESTO.filter((v) => !existsSync(`${CARTELLA_FOTO}/${v.file}`));
     if (mancanti.length === 0) break;
@@ -199,12 +213,14 @@ const ritenta = async () => {
     console.log(`── giro ${giro}/${MAX_GIRI}: ${mancanti.length} foto mancanti ──`);
     // un tentativo per giro: se la quota è chiusa, inutili altre richieste;
     // se si apre, la foto prodotta è subito una vera del manifesto
+    const prima = mancanti.length;
     await genera(true);
     const restano = MANIFESTO.filter((v) => !existsSync(`${CARTELLA_FOTO}/${v.file}`)).length;
-    if (restano > 0 && giro < MAX_GIRI) {
-      console.log(`pausa ${PAUSA_MS / 1000}s prima del giro successivo (quota anonima)`);
-      await new Promise((r) => setTimeout(r, PAUSA_MS));
-    }
+    if (restano === 0 || giro >= MAX_GIRI) break;
+    const passo = prossimaAttesa(prima, restano, chiusi, ATTESA_BASE_MS, ATTESA_MAX_MS);
+    chiusi = passo.chiusi;
+    console.log(`pausa ${passo.attesa / 1000}s prima del giro successivo (backoff: ${chiusi} finestre chiuse di fila, tetto ${ATTESA_MAX_MS / 1000}s)`);
+    await new Promise((r) => setTimeout(r, passo.attesa));
   }
   report();
 };
