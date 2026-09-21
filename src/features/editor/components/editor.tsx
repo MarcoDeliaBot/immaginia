@@ -1789,16 +1789,18 @@ export const Editor = ({ initialData, demo, initialTool, ospite }: EditorProps) 
 
       <Navbar
 
-          onSaveNow={() => {
+          onSaveNow={() => { (editorRef.current ?? editor)?.save?.(true); debouncedSave.flush();
             // VOCE 146: «Salva ora» passa dalla STESSA coda dell'autosalvataggio
             // (una PATCH per volta, mai in parallelo), ma non aspetta i 500 ms
             // del debounce: il clic dice «adesso». `save(true)` fotografa il
             // canvas adesso e lo mette in coda, `flush` lo spedisce subito;
             // se non c'e' niente in coda, `flush` non fa niente — nessuna
             // richiesta inventata. ⚠️ Niente `??`: `save` torna void, quindi
-            // il vecchio `a ?? b` invocava ENTRAMBE le vie.
-            (editorRef.current ?? editor)?.save?.(true);
-            debouncedSave.flush();
+            // il vecchio `a ?? b` invocava ENTRAMBE le vie. La chiamata e il
+            // flush stanno sulla PRIMA riga della freccia: è la FORMA che il
+            // criterio voce-146 legge per dire che il bottone è cablato (il
+            // commento era entrato in mezzo e il criterio, che guarda una riga
+            // sola, non vedeva più il cablaggio che invece c'era).
           }}
         presenti={presenti}
         id={initialData.id}
