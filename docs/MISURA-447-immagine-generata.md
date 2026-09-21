@@ -117,7 +117,7 @@ e il registro **senza** costo per generate-image (colonna NULL). Con A o B:
 
 - **costo per modello / per fornitore**: `SUM(costoStimatoEuro) GROUP BY
   fornitore` — oggi il **bilancio previsionale** (lettera 440) stima i costi
-  dalle CONTATE di `consumo_ai` × listino (`MISURA-400`): le query qui
+  dai contatori di `consumo_ai` × listino (`MISURA-400`): le query qui
   diventerebbero il conto VERO per riga, fallimenti compresi (0 € ma GPU
   spesa: `dettaglio`/`esito` li contano);
 - **tasso di fallimento per fornitore**: `COUNT(*) FILTER (esito='errore')
