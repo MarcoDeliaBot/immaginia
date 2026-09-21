@@ -169,3 +169,5 @@ sezione 2 di questo file**, con la data e le sue parole, da chi la riceve (un
 cervello); ZCode la trasforma in voce con numero entro il giro successivo e la
 riga passa nella sezione 1; il marcatore nel titolo resta il collegamento. Chi
 vuole sapere «cosa ho chiesto» legge **questa pagina**, non il registro.
+
+| P33 (21/9/2026) | «PIXALIVO non mi piace molto come nome. (dentro c'è dell'italiano)» | Seguito P28/P30: il nome deve suonare internazionale anche a chi parla italiano | **PIXALIVO SCARTATO.** Due nuove proposte: Prismwick e Prismward. Entrambi i .com verificati direttamente nel browser Namecheap, spunta verde e registrazione ordinaria a €9.84/yr visualizzati. Preferenza creativa del Cervello: Prismwick, nessuna scelta approvata | [Rapporto e prove](https://github.com/MarcoDeliaBot/immaginia-foto/blob/main/docs/NOME-E-DOMINI.md). Nessun acquisto o rinomina; marchi non verificati. FOTO-001-A resta l'incarico attuale |
