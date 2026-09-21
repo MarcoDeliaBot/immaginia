@@ -72,10 +72,10 @@
     },
     {
       "id": "pomello-dell-interruttore",
-      "motivo": "il dischetto bianco che scorre dentro un interruttore. Da acceso sta DAVVERO sopra --primary, quindi il nome e' corretto; da spento sta sopra bg-muted-foreground/30, che di notte e' un grigio chiaro — e il bianco sopra si vede lo stesso. ⚠️ Il ruolo apparentemente «giusto», bg-background, sarebbe un PEGGIORAMENTO: di notte --background e' inchiostro, e il pomello diventerebbe un dischetto scuro su una pista grigia. Non si tocca finche' non esiste un ruolo per «il pomello di un interruttore».",
+      "motivo": "il dischetto bianco che scorre dentro un interruttore. Da acceso sta DAVVERO sopra --primary; da spento sta sopra bg-muted-foreground/30, che di notte e' un grigio chiaro — e il bianco sopra si vede lo stesso. ⚠️ Il ruolo apparentemente «giusto», bg-background, sarebbe un PEGGIORAMENTO: di notte --background e' inchiostro, e il pomello diventerebbe un dischetto scuro su una pista grigia. ⚠️ Dal 21/9 (lettera 433, voce 202) il pomello porta il nome vero del ruolo: bg-su-scuro (bianco puro fisso nei due temi, lo stesso valore che bg-primary-foreground prestava) — cambia il nome che dice la condizione, zero pixel.",
       "premessa": "bg-muted-foreground/30",
       "classi": [
-        "bg-primary-foreground"
+        "bg-su-scuro"
       ],
       "file": {
         "src/app/video/page.tsx": 2,
