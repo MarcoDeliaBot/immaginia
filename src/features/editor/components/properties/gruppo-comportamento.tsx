@@ -123,7 +123,7 @@ export const GruppoComportamento = ({
           >
             <span
               className={cn(
-                "absolute top-0.5 size-5 rounded-full bg-primary-foreground shadow-sm transition-transform",
+                "absolute top-0.5 size-5 rounded-full bg-su-scuro shadow-sm transition-transform",
                 showInExport ? "translate-x-[22px]" : "translate-x-0.5",
               )}
             />
