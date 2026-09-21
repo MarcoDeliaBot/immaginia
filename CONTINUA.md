@@ -198,6 +198,41 @@ template-generati 5/5 + builtin-differito 6/6. Duplicati registrati: voci
 335 (già in main), 122 (arresto, le 4 decisioni aspettano Marco), 9-A2 (già
 fusa stamani). Suite al commit, coerenza **1047/1047**.
 
+## 21 settembre 2026 — Ancora tre consegne fuse (446 collaudo in tre alfabeti, 447 misura voce 117, 448 arresto-misura CJK); la 449 aspetta il sì; CINQUE decisioni ora sul tavolo di Marco
+
+**446 — la traduzione delle immagini collaudata DAL VIVO in tre alfabeti**
+(voce 156): il costo zero è PROVATO (OCR Paddle nel browser onnx locale + UNA
+POST a giro coi sei slug tutti :free; nessun ripiego a pagamento esiste nel
+codice; servizio muto → originale col toast onesto). Il giro non si poteva
+nemmeno cominciare: QUATTRO cure sotto le venti righe — arabo e giapponese
+erano irraggiungibili dal selettore lingue; la fedeltà era solamente latina
+(«لا» e «ない/なく/ません» fedeli respinte, coi falsi amici «む/ず/ما»
+puliti); il nome fantasma «Iofferta» (l'OCR legge «l'offerta» così e bocciava
+ogni traduzione fedele); i glifi CJK pesano un em e la riga prezzo giapponese
+usciva di 19 px dichiarandosi «entra» — ora fattore 1,0 e singolo carattere
+come unità per le lingue senza spazi. Giro utente 16/16, unitarie 15/15,
+e2e-156 verde. Nota di fusione: il collaudo dichiarava rosso «template
+generati 141» preesistente — sul main di ZCode la prova è 5/5 (differenza
+d'ambiente del worktree). Reperti NON curati (decisioni di Marco): rumore
+OCR nelle caselle, cifre arabo-indiche bocciate, qualità dei modelli veri in
+attesa di chiave OpenRouter. **447 — misura voce 117**: metà del registro
+esiste già (generazione_ai ha modello, esito e costo) — manca il LEGAME;
+la migrazione descritta in due strade NON scritta: (A) 4 campi in giacenza,
+(B) RACCOMANDATA generazione_ai.chiave + costo dal listino (un JOIN invece
+del duplicato). **448 — arresto-misura voce 121**: nessun font CJK fra le
+294 famiglie installate; chiudere i quadratini richiede 3 devDependencies
+(@fontsource/noto-sans-jp/kr/sc): 448 KB a fette del dizionario (la strada a
+richiesta della voce 37 esiste già: pacchetto iniziale +0 per costruzione;
+il vero costo ~197 MB di node_modules). **449 (Compositor, kernel C)**: in
+CASSETTO per decreto della lettera stessa — parte solo col sì di Marco alla
+tranche 0 del documento «Immaginia Foto». LE CINQUE DECISIONI: (1) voce 117,
+strada A o B (B raccomandata); (2) voce 121, sì/no alle tre devDependencies;
+(3) voce 156, la chiave OpenRouter per collaudare i modelli veri su
+arabo/giapponese; (4) voce 151, il modello di autorizzazione del libro
+collaborativo (il buco è tampinato ma il modello vero manca); (5) voce 449,
+il sì alla tranche 0 Immaginia Foto. Più le in sospeso: i due poster,
+REPLICATE_API_TOKEN, le lettere 421-427.
+
 ## 21 settembre 2026 — Sette consegne del gemello 1 fuse (431, 433, 434, 436, 437, 438, 439) e tre ARRESTI registrati (430, 432, 435): la malattia ricorrente ora ha un nome — i criteri che misurano la FORMA
 
 Fuse a base fresca 09b20a3e, tip verificati uno a uno, prove per ciascuno.
