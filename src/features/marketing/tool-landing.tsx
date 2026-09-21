@@ -169,13 +169,13 @@ export const ToolLanding = async ({
             in cui una persona la cerca, ed e' anche l'ordine di lettura di uno
             screen reader. Le pagine-strumento stanno a un livello solo perche'
             `/strumenti` non esiste — il perche' e' in `lib/briciole.ts`. */}
-        <Briciole percorso={current} className="mt-6 flex flex-wrap items-center gap-1.5 text-[14px] text-su-palcoscenico" />
+        <Briciole percorso={current} className="mt-6 flex flex-wrap items-center gap-1.5 text-[14px] text-[color:var(--su-palcoscenico-terziario)]" />
 
         <section className="py-12 sm:py-14">
           <h1 className="text-4xl font-extrabold leading-tight sm:text-5xl">
             {testoSezione(contenuto, "hero", "heading", h1Finale)}
           </h1>
-          <p className="mt-4 max-w-2xl text-[18px] leading-8 text-su-palcoscenico">
+          <p className="mt-4 max-w-2xl text-[18px] leading-8 text-[color:var(--su-palcoscenico-secondario)]">
             {testoSezione(contenuto, "hero", "body", leadFinale)}
           </p>
 
@@ -187,7 +187,7 @@ export const ToolLanding = async ({
             >
               {ctaFinale.label}
             </Link>
-            <p className="text-[15px] text-su-palcoscenico">{ctaFinale.note}</p>
+            <p className="text-[15px] text-[color:var(--su-palcoscenico-terziario)]">{ctaFinale.note}</p>
           </div>
         </section>
 
@@ -202,7 +202,7 @@ export const ToolLanding = async ({
                 className="rounded-2xl border border-white/10 bg-su-scuro/[0.03] p-6"
               >
                 <h3 className="text-[17px] font-bold">{feature.title}</h3>
-                <p className="mt-2 text-[15px] leading-7 text-su-palcoscenico">{feature.text}</p>
+                <p className="mt-2 text-[15px] leading-7 text-[color:var(--su-palcoscenico-secondario)]">{feature.text}</p>
               </article>
             ))}
           </div>
@@ -212,14 +212,14 @@ export const ToolLanding = async ({
           <h2 id="limiti" className="text-2xl font-bold sm:text-3xl">
             I limiti, scritti qui
           </h2>
-          <p className="mt-3 max-w-2xl text-[15px] leading-7 text-su-palcoscenico">
+          <p className="mt-3 max-w-2xl text-[15px] leading-7 text-[color:var(--su-palcoscenico-secondario)]">
             Dichiarati prima, non scoperti dopo.
           </p>
           <ul data-testid="tool-limits" className="mt-6 grid gap-3">
             {limitsFinali.map((limit) => (
               <li
                 key={limit}
-                className="rounded-xl border border-white/10 bg-su-scuro/[0.02] px-5 py-4 text-[15px] leading-7 text-su-palcoscenico"
+                className="rounded-xl border border-white/10 bg-su-scuro/[0.02] px-5 py-4 text-[15px] leading-7 text-[color:var(--su-palcoscenico-terziario)]"
               >
                 {limit}
               </li>
@@ -229,7 +229,7 @@ export const ToolLanding = async ({
 
         <BlocchiPagina contenuto={contenuto} />
 
-        <footer className="mt-14 flex flex-wrap gap-x-6 gap-y-3 border-t border-white/10 pt-8 text-[15px] font-semibold text-su-palcoscenico">
+        <footer className="mt-14 flex flex-wrap gap-x-6 gap-y-3 border-t border-white/10 pt-8 text-[15px] font-semibold text-[color:var(--su-palcoscenico-terziario)]">
           <Link href="/" className="transition hover:text-primary-foreground">
             Immaginia
           </Link>
