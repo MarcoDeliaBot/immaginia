@@ -1,0 +1,106 @@
+{
+  "schema_version": 1,
+  "writer_version": "1.2.0",
+  "created_at": "2026-09-20T21:47:43.601216+00:00",
+  "project": "C:\\Users\\Marco\\ZCodeProject\\immaginia",
+  "run": "codex-20260920-immaginia-opportunita",
+  "agent": "Codex",
+  "phase": "in-progress",
+  "state": {
+    "objective": "P29: verificare indipendentemente la consegna FOTO-000 PR #1 al commit 74491dd6b6c2281629601ed60ea34a3738ea9017",
+    "constraints": [
+      "Italiano breve; criteri B01-B10 immutati, nessun merge prima dell'accettazione",
+      "Preservare main e worktree GLM; nessuna installazione SDK, nessuna prestazione inventata",
+      "Registrare anche richiesta nome non italiano P28: Prism solo proposta, non approvata né verificata"
+    ],
+    "completed": [
+      "Letti skill, AGENTS, checkpoint e PR #1: draft aperta, main/base 47dee28b, testa remota 74491dd6",
+      "Letto codice completo: nessun download né accesso segreti; ambiente Python coincide con quello dichiarato.",
+      "Prove indipendenti su checkout pulito: generazione doppia identica al manifest versionato, 58/58 e negativi 5/5 (UTF-8). PNG16 letto indipendentemente preserva valori; alfa alterata viene rifiutata.",
+      "Scritte revisione R1, lettera correttiva e aggiornati ingresso/STATO; copiati audit JSON e script storico. PR #1 vista online in Chrome, draft e candidato confermati.",
+      "Registrate P28/P29 nel registro web e copia locale. Revisione della lettera indipendente conclusa; precisata alterazione dei byte asset con hash attesi invariati.",
+      "Documenti di revisione e incarico R1 committati e spinti su main Foto: c8ead4e. Codice PR1 non fuso né modificato.",
+      "Main Foto c8ead4ef1163d58d7f5b37cc0a561a741d9cca99 pubblicato e letto online in Chrome; screenshot outputs/P29-ricevuta-github.png salvato e ispezionato.",
+      "Registro P28/P29 pubblicato nel ramo PR72 al commit ed522235d59dea3691db854d0bb7dca961dc397c e letto online; gate1047/1047. PR1 resta aperta draft, head74491dd6; tagbase47dee28b intatto."
+    ],
+    "decisions": [
+      "Controllo indipendente del codice e prove in worktree detached; revisione documenti/licenze delegata in sola lettura",
+      "Sospetto da provare: verifica usa solo manifest generato, non quello congelato; lista fixtures vuota può dare PASS.",
+      "FOTO-000 non accettato sul candidato 74491dd6. Scrivere ricevuta R1 e incarico di correzione stessa PR; nessun FOTO001, nessun merge."
+    ],
+    "in_progress": [
+      "FOTO-000 attende correzione R1 da GLM/ZCode sulla stessa PR1; istruzioni pronte, non inviate automaticamente.",
+      "Prerequisiti C++ Windows ancora irrisolti; nessuna app implementata. Nome Prism soltanto proposto."
+    ],
+    "changed_files": [],
+    "verification": [
+      "Test riferiti dall'esecutore non ancora ripetuti dal Cervello",
+      "Base/tag/PR remoti confermati; diff entro 15 file ammessi. Diff-check segnala soli spazi finali nei testi di licenza upstream, non difetto funzionale.",
+      "Difetti riprodotti: fixtures vuoto PASS 0 controlli; PNG16 omessa PASS 37 controlli; regressione generatore 1→0 PASS 58 perché attesi rigenerati. Sostituendo il manifest con il congelato fallisce.",
+      "negative_tests.py da PowerShell cp1252 fallisce su freccia Unicode; ripetizione con PYTHONUTF8/PYTHONIOENCODING utf8 supera 5/5.",
+      "Revisione indipendente documentale: ICC/font byte identici agli originali ufficiali, licenze presenti. Piano Wayland assume CLOCK_MONOTONIC: protocollo comunica clock_id.",
+      "Correzione della bozza del rapporto: la prova senza PNG16 conta37 controlli (non35); riferimenti sorgente verificati 389/452/455.",
+      "10 link locali validi, JSON audit e SHA controllati, diff-check pulito per i file del Cervello; gate web 1047/1047, log outputs/P29-roadmap-consistency.log.",
+      "Repo Foto main pulito. Worktree revisione pulito (prove sotto work ignorato). Worktree dossier conserva solo stato storico DOVE-SIAMO LF/CRLF senza diff; lavoro web originale preservato."
+    ],
+    "blockers": [],
+    "next_steps": [
+      "Marco incolla a ZCode: apri C:/Users/Marco/ZCodeProject/immaginia-foto, leggi INIZIA-QUI-ZCODE.md aggiornato ed esegui FOTO-000-R1 sulla PR1.",
+      "Al nuovo candidato: fetch e verifica esattaSHA, baseline congelata e falsi verdi corretti, clockLinux e comandiUTF8; prove indipendenti, senza indebolire B01-B10.",
+      "Solo dopo accettazione e prerequisiti, contratto FOTO001. Non fare merge PR1 ora."
+    ]
+  },
+  "git": {
+    "available": true,
+    "repository": "C:/Users/Marco/ZCodeProject/immaginia",
+    "branch": "main",
+    "head": "09b20a3e78867f893186432c41bf585f28cb40e9",
+    "status_available": true,
+    "changed_files": [
+      {
+        "status": " M",
+        "path": "docs/RICHIESTE-DI-MARCO.md"
+      },
+      {
+        "status": " M",
+        "path": "docs/strategia/LEGGIMI.md"
+      },
+      {
+        "status": "??",
+        "path": ".ai/upstream/compositor/state.json"
+      },
+      {
+        "status": "??",
+        "path": "docs/strategia/IMMAGINIA-FOTO-DECISIONE-TECNICA.md"
+      },
+      {
+        "status": "??",
+        "path": "docs/strategia/IMMAGINIA-FOTO-DIREZIONE-GRAFICA.md"
+      },
+      {
+        "status": "??",
+        "path": "docs/strategia/IMMAGINIA-FOTO-INCARICO-000.md"
+      },
+      {
+        "status": "??",
+        "path": "docs/strategia/IMMAGINIA-FOTO-PROTOCOLLO-ESECUTORI.md"
+      },
+      {
+        "status": "??",
+        "path": "docs/strategia/IMMAGINIA-FOTO-UPSTREAM.md"
+      },
+      {
+        "status": "??",
+        "path": "docs/strategia/PRINCIPIO-COMMERCIALE-MARCO.md"
+      },
+      {
+        "status": "??",
+        "path": "docs/strategia/compositor-upstream.json"
+      },
+      {
+        "status": "??",
+        "path": "work/P25-executor-review.md"
+      }
+    ]
+  }
+}

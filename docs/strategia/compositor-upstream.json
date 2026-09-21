@@ -1,0 +1,181 @@
+{
+  "schema_version": 1,
+  "repository": "https://github.com/robbietilton/Compositor",
+  "default_branch": "main",
+  "checked_at_utc": "2026-09-20T20:36:19Z",
+  "baseline_audit_sha": "a19db9011282399785dc18efcfded904627bdcc2",
+  "observed_sha": "37dbe59b3cf71184b016e4f2f4aa74eada533aec",
+  "triaged_through_sha": "37dbe59b3cf71184b016e4f2f4aa74eada533aec",
+  "triage_depth": "Classificazione di tutti gli otto commit e lettura dei diff pertinenti; non collaudo completo",
+  "main_license_blob": "cf9b2a73140b85804e2aeb51cc3db6fa80fc2f0c",
+  "main_license_changed": false,
+  "direct_c_or_header_changes": [],
+  "releases": [
+    {
+      "id": 392560775,
+      "tag": "v1.1.3",
+      "tag_commit": "827847c23d1d6477ae7d6811d609e62cdbb4278d",
+      "published_at": "2026-09-20T20:17:11Z",
+      "updated_at": "2026-09-20T20:17:11Z",
+      "prerelease": false,
+      "body_sha256": "f91674dd21bd8409e207cc1ea086e51a658283ecfd2cf2c9d38704fc4420f088"
+    },
+    {
+      "id": 392548134,
+      "tag": "v1.1.2",
+      "tag_commit": "e521ca0cb633c499b028deca5413798133e7dfa6",
+      "published_at": "2026-09-20T19:31:32Z",
+      "updated_at": "2026-09-20T19:31:32Z",
+      "prerelease": false,
+      "body_sha256": "cd3bf4e253f2080b0f31d8ef9f40eb7cfaca7dee5bf4a3bbe123b6658bcfe200"
+    },
+    {
+      "id": 392543726,
+      "tag": "v1.1.1",
+      "tag_commit": "2e8ebd7f858631c16ba401e0b1fd20d02a47786c",
+      "published_at": "2026-09-20T19:13:26Z",
+      "updated_at": "2026-09-20T19:13:26Z",
+      "prerelease": false,
+      "body_sha256": "475c92dec795b4d7b3f6a6c6b22e7e59d84fea8abd8da4c08561b6f13d13067c"
+    },
+    {
+      "id": 392498398,
+      "tag": "v1.1",
+      "tag_commit": "cdd8eb6a075e0c746cce551365d1e8a03ef7e9a0",
+      "published_at": "2026-09-20T16:38:08Z",
+      "updated_at": "2026-09-20T16:38:08Z",
+      "prerelease": false,
+      "body_sha256": "620d8260955841fcae5cbc091c1d07295200e76deef098ccd7db3560ceef8bf9"
+    },
+    {
+      "id": 391509014,
+      "tag": "v1.0.4",
+      "tag_commit": "8fed2e77b7b16026f2d951759fa40ab68bf2aa11",
+      "published_at": "2026-09-18T13:45:44Z",
+      "updated_at": "2026-09-18T13:45:44Z",
+      "prerelease": false,
+      "body_sha256": "67a20d3aaa312539aed3a17ee1e015195995f4a1fe93b09419065e95b0fc62b7"
+    },
+    {
+      "id": 390869445,
+      "tag": "v1.0.3",
+      "tag_commit": "89dfb565a91f1dee4bc0830e43869a1cd2208166",
+      "published_at": "2026-09-17T16:12:06Z",
+      "updated_at": "2026-09-17T16:12:06Z",
+      "prerelease": false,
+      "body_sha256": "4dc3e1d0270209c111f461acd16de6dcb5aa93fd86599e55bf2ce51a002502b6"
+    },
+    {
+      "id": 390329673,
+      "tag": "v1.0.2",
+      "tag_commit": "2ef78cfc9d71ffb67a0bccaae7a64c15117b6a94",
+      "published_at": "2026-09-16T23:07:09Z",
+      "updated_at": "2026-09-16T23:07:09Z",
+      "prerelease": false,
+      "body_sha256": "0593dedc2a43e35172cb930500911d85881d3782d305322a34aa7ed29cda83ad"
+    },
+    {
+      "id": 390309320,
+      "tag": "v1.0.1",
+      "tag_commit": "77a301877404b347db1ddfcbf773ddb9c55135f3",
+      "published_at": "2026-09-16T22:14:35Z",
+      "updated_at": "2026-09-16T22:14:35Z",
+      "prerelease": false,
+      "body_sha256": "09677d0ee5e90079ab37aa2c6b031dd7a23ba43a42960f811633b1312c3a5739"
+    },
+    {
+      "id": 390300201,
+      "tag": "v1.0",
+      "tag_commit": "5165e1b1d40a893b5322cb228ca7bfdf50581d77",
+      "published_at": "2026-09-16T21:57:34Z",
+      "updated_at": "2026-09-16T21:57:34Z",
+      "prerelease": false,
+      "body_sha256": "540dd9af3399cf530c728fa72d01f88666f92362bc2e82a17a435bbaebbf3b75"
+    }
+  ],
+  "decisions": [
+    {
+      "source_sha": "37dbe59b3cf71184b016e4f2f4aa74eada533aec",
+      "status": "esclusa",
+      "summary": "Aggiornamento feed della release",
+      "destination": "Solo tracciamento, nessun componente pertinente da importare",
+      "verification": "Triage sorgenti e metadati; nessuna prova runtime della nuova app",
+      "our_commit": null,
+      "evidence": "IMMAGINIA-FOTO-UPSTREAM.md"
+    },
+    {
+      "source_sha": "827847c23d1d6477ae7d6811d609e62cdbb4278d",
+      "status": "da_adattare",
+      "summary": "Reattivita testo e menu font caricato quando serve",
+      "destination": "Contratto testo FOTO-002 e prestazioni UI",
+      "verification": "Triage sorgenti e metadati; nessuna prova runtime della nuova app",
+      "our_commit": null,
+      "evidence": "IMMAGINIA-FOTO-UPSTREAM.md"
+    },
+    {
+      "source_sha": "01affeb46c6155c0ef96b8f48f23a230ce403826",
+      "status": "esclusa",
+      "summary": "Aggiornamento feed della release",
+      "destination": "Solo tracciamento, nessun componente pertinente da importare",
+      "verification": "Triage sorgenti e metadati; nessuna prova runtime della nuova app",
+      "our_commit": null,
+      "evidence": "IMMAGINIA-FOTO-UPSTREAM.md"
+    },
+    {
+      "source_sha": "e521ca0cb633c499b028deca5413798133e7dfa6",
+      "status": "rinviata",
+      "summary": "Soft Light e selettore fusione senza sfarfallio",
+      "destination": "Futuro incarico fusioni e verifica UI",
+      "verification": "Triage sorgenti e metadati; nessuna prova runtime della nuova app",
+      "our_commit": null,
+      "evidence": "IMMAGINIA-FOTO-UPSTREAM.md"
+    },
+    {
+      "source_sha": "6d22f5c9f57bfc7fad6218a502e45892f949ad02",
+      "status": "esclusa",
+      "summary": "Aggiornamento feed della release",
+      "destination": "Solo tracciamento, nessun componente pertinente da importare",
+      "verification": "Triage sorgenti e metadati; nessuna prova runtime della nuova app",
+      "our_commit": null,
+      "evidence": "IMMAGINIA-FOTO-UPSTREAM.md"
+    },
+    {
+      "source_sha": "2e8ebd7f858631c16ba401e0b1fd20d02a47786c",
+      "status": "da_adattare",
+      "summary": "Selezioni sfumate, espandi e contrai",
+      "destination": "Futuro incarico selezioni, casi di prova bordi",
+      "verification": "Triage sorgenti e metadati; nessuna prova runtime della nuova app",
+      "our_commit": null,
+      "evidence": "IMMAGINIA-FOTO-UPSTREAM.md"
+    },
+    {
+      "source_sha": "7451cef4598fc908004d4cc0573dd8f8a6c8cf8c",
+      "status": "esclusa",
+      "summary": "Aggiornamento feed della release",
+      "destination": "Solo tracciamento, nessun componente pertinente da importare",
+      "verification": "Triage sorgenti e metadati; nessuna prova runtime della nuova app",
+      "our_commit": null,
+      "evidence": "IMMAGINIA-FOTO-UPSTREAM.md"
+    },
+    {
+      "source_sha": "cdd8eb6a075e0c746cce551365d1e8a03ef7e9a0",
+      "status": "da_adattare",
+      "summary": "Testo modificabile, linea, effetti e rendering GPU",
+      "destination": "Contratto testo FOTO-002; effetti dopo il nucleo",
+      "verification": "Triage sorgenti e metadati; nessuna prova runtime della nuova app",
+      "our_commit": null,
+      "evidence": "IMMAGINIA-FOTO-UPSTREAM.md"
+    }
+  ],
+  "integrated_modules": [],
+  "last_notified_commits": [
+    "37dbe59b3cf71184b016e4f2f4aa74eada533aec",
+    "827847c23d1d6477ae7d6811d609e62cdbb4278d",
+    "01affeb46c6155c0ef96b8f48f23a230ce403826",
+    "e521ca0cb633c499b028deca5413798133e7dfa6",
+    "6d22f5c9f57bfc7fad6218a502e45892f949ad02",
+    "2e8ebd7f858631c16ba401e0b1fd20d02a47786c",
+    "7451cef4598fc908004d4cc0573dd8f8a6c8cf8c",
+    "cdd8eb6a075e0c746cce551365d1e8a03ef7e9a0"
+  ]
+}

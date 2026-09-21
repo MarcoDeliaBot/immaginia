@@ -1,0 +1,56 @@
+{
+  "schema_version": 1,
+  "writer_version": "1.2.0",
+  "created_at": "2026-09-20T16:35:22.436643+00:00",
+  "project": "C:\\Users\\Marco\\ZCodeProject\\immaginia",
+  "run": "codex-20260920-immaginia-opportunita",
+  "agent": "Codex",
+  "phase": "planned",
+  "state": {
+    "objective": "Cercare repository migliori di Compositor per un'app Immaginia autonoma che includa foto, grafica vettoriale tipo Illustrator e impaginazione tipo Affinity; confrontare riuso, maturita, licenze e piattaforme.",
+    "constraints": [
+      "Marco vuole risposte molto brevi e schematiche. Conservare i dettagli in un rapporto separato.",
+      "Visione accolta: stesso account Immaginia, condivisione dei lavori, strumenti magici locali e cloud; queste funzioni nell'app futura non sono ancora costruite.",
+      "Solo ricerca e analisi, senza avviare implementazioni o pubblicazioni. Preservare P20/P21 locali.",
+      "Distinguere funzioni presenti, roadmap futura, app web, pacchetti desktop e supporto mobile.",
+      "Skill project-continuity riletta e checkpoint precedente recuperato. Non creare servizi o registrazioni automatiche."
+    ],
+    "completed": [
+      "Letta e conclusa P21: Compositor a19db901, otto kernel C compilati su Linux e nove casi sintetici superati; app originale legata ad Apple, non suite completa di vettori e impaginazione.",
+      "Verificato checkout Immaginia main09b20a3e; unico file versionato modificato docs/RICHIESTE-DI-MARCO.md per le precedenti P20/P21.",
+      "Prima ricerca ufficiale: Graphite MIT/Apache, motore Rust con vettori e raster limitato; sito distingue web alpha, desktop release candidate e raster/impaginazione ancora in sviluppo.",
+      "Delegati confronto applicazioni mature a staging_editor e alternative permissive a piattaforme_foto."
+    ],
+    "decisions": [
+      "La nuova richiesta amplia il prodotto rispetto al solo ritocco: serve valutare il motore unificato, non cercare soltanto pennelli migliori.",
+      "Graphite merita verifica del codice; non presentare le sue promesse come equivalenza gia pronta ad Affinity.",
+      "GPL consente uso commerciale ma ha obblighi per la distribuzione di derivati; non trattarla come divieto generico."
+    ],
+    "in_progress": [
+      "Registrare P22 e leggere una copia isolata di Graphite; completare confronto fra pochi candidati."
+    ],
+    "changed_files": [
+      "Solo bozza checkpoint; modifiche precedenti P20/P21 preservate."
+    ],
+    "verification": [
+      "Fonti ufficiali GitHub/Graphite/Penpot consultate; nessuna applicazione alternativa collaudata in esecuzione."
+    ],
+    "blockers": [],
+    "next_steps": [
+      "Verificare Graphite nel codice, raccogliere fonti delle altre alternative, consegnare tabella breve e raccomandazione motivata."
+    ]
+  },
+  "git": {
+    "available": true,
+    "repository": "C:/Users/Marco/ZCodeProject/immaginia",
+    "branch": "main",
+    "head": "09b20a3e78867f893186432c41bf585f28cb40e9",
+    "status_available": true,
+    "changed_files": [
+      {
+        "status": " M",
+        "path": "docs/RICHIESTE-DI-MARCO.md"
+      }
+    ]
+  }
+}

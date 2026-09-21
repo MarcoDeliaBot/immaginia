@@ -1,0 +1,65 @@
+{
+  "schema_version": 1,
+  "writer_version": "1.2.0",
+  "created_at": "2026-09-20T16:39:27.984254+00:00",
+  "project": "C:\\Users\\Marco\\ZCodeProject\\immaginia",
+  "run": "codex-20260920-immaginia-opportunita",
+  "agent": "codex",
+  "phase": "planned",
+  "state": {
+    "objective": "Cercare repository migliori di Compositor per un'app Immaginia autonoma che includa foto, grafica vettoriale tipo Illustrator e impaginazione tipo Affinity; confrontare riuso, maturita, licenze e piattaforme.",
+    "constraints": [
+      "Marco vuole risposte molto brevi e schematiche. Conservare i dettagli in un rapporto separato.",
+      "Visione accolta: stesso account Immaginia, condivisione dei lavori, strumenti magici locali e cloud; queste funzioni nell'app futura non sono ancora costruite.",
+      "Solo ricerca e analisi, senza avviare implementazioni o pubblicazioni. Preservare P20/P21 locali.",
+      "Distinguere funzioni presenti, roadmap futura, app web, pacchetti desktop e supporto mobile.",
+      "Skill project-continuity riletta e checkpoint precedente recuperato. Non creare servizi o registrazioni automatiche."
+    ],
+    "completed": [
+      "Letta e conclusa P21: Compositor a19db901, otto kernel C compilati su Linux e nove casi sintetici superati; app originale legata ad Apple, non suite completa di vettori e impaginazione.",
+      "Verificato checkout Immaginia main09b20a3e; unico file versionato modificato docs/RICHIESTE-DI-MARCO.md per le precedenti P20/P21.",
+      "Prima ricerca ufficiale: Graphite MIT/Apache, motore Rust con vettori e raster limitato; sito distingue web alpha, desktop release candidate e raster/impaginazione ancora in sviluppo.",
+      "Delegati confronto applicazioni mature a staging_editor e alternative permissive a piattaforme_foto.",
+      "P22 registrata il 20/9 nel registro richieste locale, preservando P20/P21.",
+      "Clonato Graphite in work/graphite-audit-20260920, HEAD 4813fe39b0b2fcb93946c4a095bc48a3da9fa7cb del 20/9. Lettura diretta di licenze, workspace, frontend, desktop, wrapper nativo e strumenti.",
+      "Graphite verificato Rust+Svelte/TypeScript; desktop usa CEF+winit+wgpu e istanzia Editor Rust nativo, non Tauri. Windows/macOS/Linux in release candidate dichiarata, mobile solo roadmap. Raster e impaginazione incompleti.",
+      "Ricevuti confronti agenti: GIMP 3.2 ha livelli vettoriali e collegati; Krita pittura+vettori Android beta senza iOS; Inkscape vettori; Scribus stampa; BitMappery raster MIT, SVG-Edit vettori MIT, Penpot UI/UX MPL2 con backend."
+    ],
+    "decisions": [
+      "La nuova richiesta amplia il prodotto rispetto al solo ritocco: serve valutare il motore unificato, non cercare soltanto pennelli migliori.",
+      "Graphite merita verifica del codice; non presentare le sue promesse come equivalenza gia pronta ad Affinity.",
+      "GPL consente uso commerciale ma ha obblighi per la distribuzione di derivati; non trattarla come divieto generico.",
+      "Prima candidata da provare per una suite unica: Graphite, scelta da validare con uso reale. Non e una sostituzione Affinity pronta e non e piu maturo dei programmi specializzati.",
+      "La scelta del motore deve precedere quella Flutter/Tauri: Graphite ha gia una propria architettura desktop, sostituirla prima della prova annullerebbe parte del riuso."
+    ],
+    "in_progress": [
+      "Preparare rapporto con fonti e limiti, aggiornare esito P22, verificare modifiche locali."
+    ],
+    "changed_files": [
+      "docs/RICHIESTE-DI-MARCO.md: P22 aggiunta locale.",
+      "work/graphite-audit-20260920: clone isolato per sola lettura.",
+      "work/P22-alternative-repo-piattaforme.md: memo agente."
+    ],
+    "verification": [
+      "Fonti ufficiali aperte e codice Graphite ispezionato a SHA fissato; nessuna build o prova funzionale di Graphite o delle altre alternative.",
+      "Alcune pagine Inkscape/GNU non aperte dal browser tool; informazioni disponibili nelle altre pagine ufficiali e nelle fonti degli agenti."
+    ],
+    "blockers": [],
+    "next_steps": [
+      "Salvare rapporto, chiudere P22 come analisi, dare confronto breve a Marco."
+    ]
+  },
+  "git": {
+    "available": true,
+    "repository": "C:/Users/Marco/ZCodeProject/immaginia",
+    "branch": "main",
+    "head": "09b20a3e78867f893186432c41bf585f28cb40e9",
+    "status_available": true,
+    "changed_files": [
+      {
+        "status": " M",
+        "path": "docs/RICHIESTE-DI-MARCO.md"
+      }
+    ]
+  }
+}

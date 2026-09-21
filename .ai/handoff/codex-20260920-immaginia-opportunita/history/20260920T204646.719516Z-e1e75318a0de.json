@@ -1,0 +1,90 @@
+{
+  "schema_version": 1,
+  "writer_version": "1.2.0",
+  "created_at": "2026-09-20T20:46:46.719516+00:00",
+  "project": "C:\\Users\\Marco\\ZCodeProject\\immaginia",
+  "run": "codex-20260920-immaginia-opportunita",
+  "agent": "Codex",
+  "phase": "planned",
+  "state": {
+    "completed": [
+      "Recuperati P25/P26 e primo incarico; niente repositoryFoto nella listaGitHub né cartella omonima nel workspace; verifica esatta in corso",
+      "Delegato inventario toolchainWindows in sola lettura"
+    ],
+    "objective": "P27: mettere la bandiera del nuovo progetto Immaginia Foto e consegnare un prompt dettagliato eseguibile per GLM/ZCode",
+    "changed_files": [],
+    "decisions": [
+      "Mettere base separata e prompt concreto; non altro giro di sceltaFlutter/Tauri",
+      "Completare ricognizione prerequisiti prima del primo incarico codice; nuova repo immaginia-foto se non esiste"
+    ],
+    "verification": [
+      "Repo webmain09b20a3e, PR72cf3f49af aperta; stato locale preservato"
+    ],
+    "in_progress": [
+      "Preparare struttura iniziale, documenti di ingresso e contratto FOTO-000 preciso con fatti noti"
+    ],
+    "next_steps": [
+      "Creare base repo e checkpointprimaedit, attenderepreflight, scrivere prompt dettagliato, push e verificaonline; registrareP27"
+    ],
+    "constraints": [
+      "Cervello architettura,grafica e verifica; mani GLM/ZCode,Fable; non costruire tutto il programma in questa preparazione",
+      "Nessun doppione repository, preservare checkout immaginia web e PR72",
+      "Nuova repo privata e documenti operativi, continuita locale, nessuna registrazione monitor implicita",
+      "Risposta finale breve; prompt dettagliato in file con percorso accessibile"
+    ],
+    "blockers": []
+  },
+  "git": {
+    "available": true,
+    "repository": "C:/Users/Marco/ZCodeProject/immaginia",
+    "branch": "main",
+    "head": "09b20a3e78867f893186432c41bf585f28cb40e9",
+    "status_available": true,
+    "changed_files": [
+      {
+        "status": " M",
+        "path": "docs/RICHIESTE-DI-MARCO.md"
+      },
+      {
+        "status": " M",
+        "path": "docs/strategia/LEGGIMI.md"
+      },
+      {
+        "status": "??",
+        "path": ".ai/upstream/compositor/state.json"
+      },
+      {
+        "status": "??",
+        "path": "docs/strategia/IMMAGINIA-FOTO-DECISIONE-TECNICA.md"
+      },
+      {
+        "status": "??",
+        "path": "docs/strategia/IMMAGINIA-FOTO-DIREZIONE-GRAFICA.md"
+      },
+      {
+        "status": "??",
+        "path": "docs/strategia/IMMAGINIA-FOTO-INCARICO-000.md"
+      },
+      {
+        "status": "??",
+        "path": "docs/strategia/IMMAGINIA-FOTO-PROTOCOLLO-ESECUTORI.md"
+      },
+      {
+        "status": "??",
+        "path": "docs/strategia/IMMAGINIA-FOTO-UPSTREAM.md"
+      },
+      {
+        "status": "??",
+        "path": "docs/strategia/PRINCIPIO-COMMERCIALE-MARCO.md"
+      },
+      {
+        "status": "??",
+        "path": "docs/strategia/compositor-upstream.json"
+      },
+      {
+        "status": "??",
+        "path": "work/P25-executor-review.md"
+      }
+    ]
+  }
+}

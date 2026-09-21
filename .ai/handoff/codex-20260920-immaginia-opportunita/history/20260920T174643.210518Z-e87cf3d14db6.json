@@ -1,0 +1,105 @@
+{
+  "schema_version": 1,
+  "writer_version": "1.2.0",
+  "created_at": "2026-09-20T17:46:43.210518+00:00",
+  "project": "C:\\Users\\Marco\\ZCodeProject\\immaginia",
+  "run": "codex-20260920-immaginia-opportunita",
+  "agent": "Codex",
+  "phase": "planned",
+  "state": {
+    "blockers": [],
+    "objective": "P25: assumere la scelta tecnica e la supervisione di Immaginia Foto basata su Compositor; analisi approfondita, protocollo incarichi/verifiche per GLM ZCode e Fable 5.1, continuita e consumo token contenuto.",
+    "next_steps": [
+      "Concludere confronti indipendenti, fissare architettura e tranche0, scrivere protocollo ricezione/verifica e P25, controllo finale."
+    ],
+    "completed": [
+      "Lette skill locale e copia remota autenticata di MarcoDeliaBot/ai-continuity: protocollo coerente. GitHub pubblico404 per repo privata; accesso connector riuscito.",
+      "Installazione C:/contesto/continuita presente, non checkout Git; letti PROTOCOL e README e comandi di trasferimento. Nessun START/STATUS registrazione nel checkout progetto: checkpoint manuali gia operativi, monitor non rivendicato.",
+      "Rilette prove P21 e istruzioni cantiere/lettere423422. StatoGitmain09b20a3e con sole annotazioni documentali nostre.",
+      "Flutter locale3.41.2: SDK diverso dalla documentazione3.47 citata. Rust/cargo non rilevati suPATH ne rustc nella posizione utente standard. Nessun aggiornamento effettuato.",
+      "Delegati tre controlli indipendenti: UI Flutter/Tauri, motore raster-vettori, protocollo esecutori.",
+      "Tre revisioni indipendenti concluse: UI Flutter prima candidata con texture native per sistema; motore C++Skia; controllo esecutori sullo SHA e prove indipendenti.",
+      "Verificati Skia multipiattaforma e primitive2D/testo, FFI Flutter, limiti texture, precisione16bit, SQLite commit atomico e snapshotbackup.",
+      "AI Continuity2.2.0 monitor vivo solo per C:/contesto; Immaginia non registrata automaticamente. Checkpoint manuali presenti e recuperabili.",
+      "Inventario locale: PC Ryzen9 9950X3D e circa128GB, non portatile medio; Flutter3.41.2 installato vsdocsufficiali3.47.2.",
+      "Scritti tre documenti P25: decisione Flutter/C++Skia, FOTO-000 limitata al banco, protocollo con verifiche indipendenti e continuita.",
+      "Aggiornati indice e P25; roadmap consistency1047/1047, diffchecksenzaerrori; GitHubmain ancora09b20a3e.",
+      "Worktree isolato creato, sei soli documenti copiati; checkoutmain preservato.",
+      "Revisione finale indipendente: nessun blocco, precisati pixel fisici/DPR e pressione penna effettivamente variabile.",
+      "Browser interno GitHub404 per loginassente; Chrome gia autenticato verificato, ricevuta visiva possibile senza richieste utente.",
+      "Sei documenti committati nel worktree isolato; coerenza1047/1047 e10linklocaliverdi. Nessuna modifica semantica a DOVE-SIAMO; solo LF nel worktree per controllo compatibile."
+    ],
+    "decisions": [
+      "La delega attuale supera la precedente attesa di scelta tecnica da Marco. Decidere con motivazioni e condizioni verificabili; non chiedergli di scegliere linguaggi.",
+      "Serve una prova verticale con presentazione sullo schermo, salvataggio e penna: i benchmark kernel P21 non bastano.",
+      "Valutare C++/Skia come motore concreto oltre a Rust/wgpu; accesso GPU non equivale a libreria2D.",
+      "Scelta del Cervello: Flutter/Dart UI, C++Skia motore con C ABI, riuso CCompositor selettivo; documento unico raster/vettori/testo con salvataggio locale transazionale. Nessun benchmark nuovo della combinazione.",
+      "Tauri resta alternativa mirata al presenter solo se la prima soluzione fallisce i cancelli; non costruire due editor o aggiungere Rust senza bisogno.",
+      "Prima passare texture/input WindowsLinuxpoiMac e sonda mobile minima, poi strumenti estesi. Nessun agente modifica criteri/baseline per far passare il proprio lavoro.",
+      "Preparare dossier e incarico0 documentali; mantenerli separati dalle consegne di codice. Se pubblicati, ramo dedicato e PR senza merge/deploy, rispettando la ricevuta online."
+    ],
+    "in_progress": [
+      "Pushramodocs, PRdraft e ispezione visiva Chrome del commit e documento; ultimo checkpoint."
+    ],
+    "constraints": [
+      "Compositor e la preferenza esplicita di Marco. Obiettivo programma installabile offline, Windows/macOS/Linux e poi mobile; foto, vettori e layout in tranche, account/lavori/AI Immaginia.",
+      "Risposta finale breve in italiano; analisi e istruzioni dettagliate in documenti recuperabili.",
+      "Cervello decide e verifica; ZCode GLM e Fable 5.1 scrivono codice. Non confondere nomi dichiarati da Marco con tool o modelli gia collegati.",
+      "Riutilizzare misure P21-P24, fonti primarie per nuove decisioni. Nessuna promessa di prestazioni non misurate o scadenze inventate.",
+      "Nessuna modifica al prodotto, nessun deploy, nessuna installazione o aggiornamento SDK globale implicito. Skill modificabile se serve, non per rituale."
+    ],
+    "verification": [
+      "Finora solo letture/ispezione; nessun prototipo nuovo o prestazione dell architettura misurata.",
+      "Skill letta anche nella repo privata via connector; nessuna necessita concreta di modificarla rilevata.",
+      "I confronti aggiunti sono da fonti e codice, senza prestazioni dichiarate. BenchmarkP21 restano gli unici kernel misurati.",
+      "Ricerca .husky con argomentoPowerShell passato a rg ha fallito; ripetizione corretta mostra nessun hooksversionato, nessunfilealterato.",
+      "node scripts/check-roadmap-consistency.mjs:1047/1047. Nessuna build prodotto necessaria per documenti. Revisione indipendente finale dossier richiesta.",
+      "Prima esecuzione gate nel nuovo worktree fallita prima dei controlli: ERR_MODULE_NOT_FOUND typescript, node_modules assente. Nessun gate indebolito. Usare dipendenze gia installate del checkout originale tramite junction locale, poi ripetere.",
+      "Worktree con dipendenze:1046/1047. Diagnosi: core.autocrlftrue genera CRLF in DOVE-SIAMO, regex conteggio non normalizza CRLF; file identico al main ignorando CRLF. Ripristinare gli stessi byte LF dal main, nessuna modifica al gate o al conteggio.",
+      "Verifica finale nel worktree codice0:1047/1047, gitdiffcachedcheck0,10linklocaliesistenti. Commit creato, push e ispezione online ancora da eseguire."
+    ],
+    "changed_files": [
+      "docs/RICHIESTE-DI-MARCO.md: P25 in corso",
+      "docs/strategia/IMMAGINIA-FOTO-DECISIONE-TECNICA.md",
+      "docs/strategia/IMMAGINIA-FOTO-INCARICO-000.md",
+      "docs/strategia/IMMAGINIA-FOTO-PROTOCOLLO-ESECUTORI.md"
+    ]
+  },
+  "git": {
+    "available": true,
+    "repository": "C:/Users/Marco/ZCodeProject/immaginia",
+    "branch": "main",
+    "head": "09b20a3e78867f893186432c41bf585f28cb40e9",
+    "status_available": true,
+    "changed_files": [
+      {
+        "status": " M",
+        "path": "docs/RICHIESTE-DI-MARCO.md"
+      },
+      {
+        "status": " M",
+        "path": "docs/strategia/LEGGIMI.md"
+      },
+      {
+        "status": "??",
+        "path": "docs/strategia/IMMAGINIA-FOTO-DECISIONE-TECNICA.md"
+      },
+      {
+        "status": "??",
+        "path": "docs/strategia/IMMAGINIA-FOTO-INCARICO-000.md"
+      },
+      {
+        "status": "??",
+        "path": "docs/strategia/IMMAGINIA-FOTO-PROTOCOLLO-ESECUTORI.md"
+      },
+      {
+        "status": "??",
+        "path": "docs/strategia/PRINCIPIO-COMMERCIALE-MARCO.md"
+      },
+      {
+        "status": "??",
+        "path": "work/P25-executor-review.md"
+      }
+    ]
+  }
+}

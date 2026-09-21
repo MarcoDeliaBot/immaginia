@@ -1,0 +1,56 @@
+{
+  "schema_version": 1,
+  "writer_version": "1.2.0",
+  "created_at": "2026-09-20T17:20:23.061692+00:00",
+  "project": "C:\\Users\\Marco\\ZCodeProject\\immaginia",
+  "run": "codex-20260920-immaginia-opportunita",
+  "agent": "codex",
+  "phase": "complete",
+  "state": {
+    "next_steps": [],
+    "changed_files": [
+      "docs/RICHIESTE-DI-MARCO.md: P24 aggiunta, precedenti annotazioni preservate."
+    ],
+    "decisions": [
+      "Marco dichiara: preferisco Compositor. Questa preferenza supera la proposta di provare prima Graphite come direzione del confronto.",
+      "Restano da scegliere le tecnologie per realizzare Windows/Linux/mobile partendo dal prodotto Compositor: la UI Apple non e portabile automaticamente."
+    ],
+    "in_progress": [],
+    "completed": [
+      "Recuperati P23 e stato Git main09b20a3e con sole modifiche documentali precedenti.",
+      "Fatti gia verificati nei cloni: Compositor Swift/SwiftUI/AppKit e kernel C, rendering Apple; Graphite Rust e Svelte/TypeScript con desktop CEF/wgpu e motore Rust nativo, web WASM.",
+      "P24 aggiunta al registro, riletta; preferenza Compositor esplicita, tecnologia multipiattaforma ancora aperta."
+    ],
+    "constraints": [
+      "Italiano semplice e schematico. Nessuna implementazione o scelta automatica Flutter/Tauri.",
+      "Preservare le annotazioni P20-P23 e non presentare la registrazione locale come pubblicazione."
+    ],
+    "verification": [
+      "Nessun nuovo test applicativo necessario per registrazione e spiegazione basata sulle letture P21/P22.",
+      "git diff --check superato; nessun commit o deploy."
+    ],
+    "blockers": [],
+    "objective": "P24: registrare la preferenza esplicita di Marco per Compositor e spiegare brevemente le diverse tecnologie rispetto a Graphite."
+  },
+  "git": {
+    "available": true,
+    "repository": "C:/Users/Marco/ZCodeProject/immaginia",
+    "branch": "main",
+    "head": "09b20a3e78867f893186432c41bf585f28cb40e9",
+    "status_available": true,
+    "changed_files": [
+      {
+        "status": " M",
+        "path": "docs/RICHIESTE-DI-MARCO.md"
+      },
+      {
+        "status": " M",
+        "path": "docs/strategia/LEGGIMI.md"
+      },
+      {
+        "status": "??",
+        "path": "docs/strategia/PRINCIPIO-COMMERCIALE-MARCO.md"
+      }
+    ]
+  }
+}

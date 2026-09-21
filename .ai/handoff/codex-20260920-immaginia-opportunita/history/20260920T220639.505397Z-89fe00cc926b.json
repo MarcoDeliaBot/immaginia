@@ -1,0 +1,107 @@
+{
+  "schema_version": 1,
+  "writer_version": "1.2.0",
+  "created_at": "2026-09-20T22:06:39.505397+00:00",
+  "project": "C:\\Users\\Marco\\ZCodeProject\\immaginia",
+  "run": "codex-20260920-immaginia-opportunita",
+  "agent": "Codex",
+  "phase": "in-progress",
+  "state": {
+    "objective": "P30: trovare un nome internazionale per Immaginia Foto con dominio .com libero, verificato al momento",
+    "constraints": [
+      "Risposta italiana breve, ADHD/dislessia; nomi semplici",
+      "Nessun acquisto né registrazione, nessuna rinomina progetto senza scelta di Marco",
+      "Non confondere assenza sito/DNS con dominio libero; distinguere RDAP404, registrar e marchi",
+      "FOTO-000 R1 resta in attesa; lavoro qui è naming, non accettazione codice"
+    ],
+    "completed": [
+      "Prism.com già registrato; sito chiede licenza annuale500000USD, proposta precedente da rivedere",
+      "PhotoPrism software già esistente; prima ricerca rileva anche diversi PhotoFlow",
+      "Esaminati34 domini: molti registrati; nove risposte404 senza corpoJSON, conservate come non concluse. PhotoFlow/PhotoPrism confermati esistenti da fonti ufficiali.",
+      "Namecheap nel browser mostra photoveya.com registrabile con Add to cart, prezzo11.28EUR/yr (nessun acquisto). Ricerca preliminare sul nome senza corrispondenze evidenti.",
+      "Confermati visivamente tre domini Namecheap con spunta verde e Add to cart: pixalivo.com9.84EUR/yr, prismavelo.com9.84EUR/yr, photoveya.com11.28EUR/yr. Screenshot e JSON in outputs/P30-*.",
+      "Scritti rapporto NOME-E-DOMINI e proveJSON nel repoFoto, aggiornatoSTATO; registrataP30 nelle duecopie delregistro canonico.",
+      "Rapporto naming e prove spinti su main Foto1847f09cc20fb4b00b208dcdff285ce9d17bdd11.",
+      "RegistroP30 spinto su PR72:884ed71b8e0b8aa4caa234e43b04e6f0eabf2bd0. Rapporto1847f09 letto online nel browser alcommit esatto."
+    ],
+    "decisions": [
+      "Ricercare candidati inventati con controllo RDAP .com e conferma registrar; breve ricerca collisioni prima della proposta",
+      "Preferenza da proporre: Pixalivo, breve e adatto anche a vettori/grafica. Photoveya/Prismavelo alternative; nessun nome approvato."
+    ],
+    "in_progress": [
+      "Scelta del nome ancora aperta; nessun acquisto richiesto o effettuato.",
+      "FOTO-000-R1 resta in attesa della riconsegna GLM; nessuna accettazione in questa ricerca."
+    ],
+    "changed_files": [
+      "immaginia-foto/docs/NOME-E-DOMINI.md",
+      "immaginia-foto/docs/nome-domini-evidenza.json",
+      "immaginia-foto/docs/STATO.md",
+      "immaginia/docs/RICHIESTE-DI-MARCO.md"
+    ],
+    "verification": [
+      "Connettore Vercel: prima chiamata parametro errato corretto; chiamata con names valida restituisce Tool not found, fallback alla UI Namecheap.",
+      "RDAP 404 ricevuto, ma senza corpoJSON: non usato da solo come disponibilita certificata. curl chiusuraTLS anomala; nessuna deduzione basata su DNS.",
+      "Ricerca preliminare nomi esatti: nessun editor omonimo evidente per i tre finalisti; nessuna visura marchi. Pixoryn/Prismello/Artovela scartati per usi emersi. Nessun dominio aggiunto al carrello o acquistato.",
+      "Tre ricevute JSON coerenti con DOM Add to cart; diff-check pulito. Gate roadmap1047/1047, logP30."
+    ],
+    "blockers": [],
+    "next_steps": [
+      "Presentare tre domini verificati e preferenzaPixalivo, con prezzi delmomento e distinzione dalla verifica marchio.",
+      "Se Marco sceglie, controllare collisioni/marchi e disponibilita aggiornata prima di qualunque acquisto; non rinominare automaticamente.",
+      "Alla riconsegnaZCode riprendereFOTO000R1 e criteriB01-B10 dalrapportoc8ead4e."
+    ]
+  },
+  "git": {
+    "available": true,
+    "repository": "C:/Users/Marco/ZCodeProject/immaginia",
+    "branch": "main",
+    "head": "09b20a3e78867f893186432c41bf585f28cb40e9",
+    "status_available": true,
+    "changed_files": [
+      {
+        "status": " M",
+        "path": "docs/RICHIESTE-DI-MARCO.md"
+      },
+      {
+        "status": " M",
+        "path": "docs/strategia/LEGGIMI.md"
+      },
+      {
+        "status": "??",
+        "path": ".ai/upstream/compositor/state.json"
+      },
+      {
+        "status": "??",
+        "path": "docs/strategia/IMMAGINIA-FOTO-DECISIONE-TECNICA.md"
+      },
+      {
+        "status": "??",
+        "path": "docs/strategia/IMMAGINIA-FOTO-DIREZIONE-GRAFICA.md"
+      },
+      {
+        "status": "??",
+        "path": "docs/strategia/IMMAGINIA-FOTO-INCARICO-000.md"
+      },
+      {
+        "status": "??",
+        "path": "docs/strategia/IMMAGINIA-FOTO-PROTOCOLLO-ESECUTORI.md"
+      },
+      {
+        "status": "??",
+        "path": "docs/strategia/IMMAGINIA-FOTO-UPSTREAM.md"
+      },
+      {
+        "status": "??",
+        "path": "docs/strategia/PRINCIPIO-COMMERCIALE-MARCO.md"
+      },
+      {
+        "status": "??",
+        "path": "docs/strategia/compositor-upstream.json"
+      },
+      {
+        "status": "??",
+        "path": "work/P25-executor-review.md"
+      }
+    ]
+  }
+}

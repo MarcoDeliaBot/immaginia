@@ -1,0 +1,101 @@
+{
+  "schema_version": 1,
+  "writer_version": "1.2.0",
+  "created_at": "2026-09-21T04:54:20.467678+00:00",
+  "project": "C:\\Users\\Marco\\ZCodeProject\\immaginia",
+  "run": "codex-20260920-immaginia-opportunita",
+  "agent": "Codex",
+  "phase": "planned",
+  "state": {
+    "objective": "P32: consegnare subito a Marco il prossimo incarico eseguibile per ZCode dopo accettazione FOTO-000",
+    "constraints": [
+      "Italiano breve, testo da incollare e ricevuta online",
+      "Preservare lavoro GLM e progetto web; nessuna app implementata dal Cervello in questa assegnazione",
+      "FOTO-001 complessivo e soglie restano aperti fino al vero ponte Skia/schermo,24MP,penna e misure",
+      "Usare project-continuity prima/dopo blocchi; niente nuova registrazione o monitor"
+    ],
+    "completed": [
+      "Letti stato261a382 pulito e contratto prodotto, prerequisiti e checkpoint P31; fetch nessun nuovo commit",
+      "Verificato Flutter locale3.41.2: visual_studio.dart accetta sia NativeDesktop sia VCTools. Fonti Microsoft/Flutter consultate",
+      "Lettera FOTO001A scritta con8criteri, installazione toolchain, sonda a2fasi e grafica minima. Aggiornati ingresso, stato e regolaP32 inAGENTS."
+    ],
+    "decisions": [
+      "Emettere FOTO-001-A: toolchain Windows, release Flutter e sonda C ABI con pixel nativi visibili; prova della catena, non motore o benchmark",
+      "Installazione necessaria Build Tools2022 inclusa nel territorio della lettera, senza cambiare Flutter o riavviare automaticamente",
+      "Aggiornare ingresso e protocollo: il Cervello lascia sempre il prossimo incarico concreto dopo accettazione, salvo decisione di prodotto mancante",
+      "Revisione indipendente conferma il sottopasso; usare input variabile e negativo DLL obbligatorio per evitare una schermata verde simulata."
+    ],
+    "in_progress": [
+      "Verifica finale della lettera delegata; registro P32 e preparazione tagbase/commit."
+    ],
+    "changed_files": [
+      "AGENTS.md",
+      "INIZIA-QUI-ZCODE.md",
+      "docs/STATO.md",
+      "docs/incarichi/FOTO-001-A-AVVIO-WINDOWS.md"
+    ],
+    "verification": [
+      "Solo letture e fetch; nessuna installazione o implementazione ancora eseguita",
+      "Primo apply_patch respinto per due operazioni sullo stesso file: nessuna modifica applicata. Ripresa con una sola operazione per file."
+    ],
+    "blockers": [],
+    "next_steps": [
+      "Scrivere lettera FOTO001A, ingresso, stato, regola operativa e registroP32",
+      "Revisione documento, commit/push e tagbase immutabile",
+      "Browser receipt e testo corto da incollare a ZCode"
+    ]
+  },
+  "git": {
+    "available": true,
+    "repository": "C:/Users/Marco/ZCodeProject/immaginia",
+    "branch": "main",
+    "head": "09b20a3e78867f893186432c41bf585f28cb40e9",
+    "status_available": true,
+    "changed_files": [
+      {
+        "status": " M",
+        "path": "docs/RICHIESTE-DI-MARCO.md"
+      },
+      {
+        "status": " M",
+        "path": "docs/strategia/LEGGIMI.md"
+      },
+      {
+        "status": "??",
+        "path": ".ai/upstream/compositor/state.json"
+      },
+      {
+        "status": "??",
+        "path": "docs/strategia/IMMAGINIA-FOTO-DECISIONE-TECNICA.md"
+      },
+      {
+        "status": "??",
+        "path": "docs/strategia/IMMAGINIA-FOTO-DIREZIONE-GRAFICA.md"
+      },
+      {
+        "status": "??",
+        "path": "docs/strategia/IMMAGINIA-FOTO-INCARICO-000.md"
+      },
+      {
+        "status": "??",
+        "path": "docs/strategia/IMMAGINIA-FOTO-PROTOCOLLO-ESECUTORI.md"
+      },
+      {
+        "status": "??",
+        "path": "docs/strategia/IMMAGINIA-FOTO-UPSTREAM.md"
+      },
+      {
+        "status": "??",
+        "path": "docs/strategia/PRINCIPIO-COMMERCIALE-MARCO.md"
+      },
+      {
+        "status": "??",
+        "path": "docs/strategia/compositor-upstream.json"
+      },
+      {
+        "status": "??",
+        "path": "work/P25-executor-review.md"
+      }
+    ]
+  }
+}

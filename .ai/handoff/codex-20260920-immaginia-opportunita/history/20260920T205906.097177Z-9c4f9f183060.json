@@ -1,0 +1,126 @@
+{
+  "schema_version": 1,
+  "writer_version": "1.2.0",
+  "created_at": "2026-09-20T20:59:06.097177+00:00",
+  "project": "C:\\Users\\Marco\\ZCodeProject\\immaginia",
+  "run": "codex-20260920-immaginia-opportunita",
+  "agent": "Codex",
+  "phase": "in-progress",
+  "state": {
+    "completed": [
+      "Recuperati P25/P26 e primo incarico; niente repositoryFoto nella listaGitHub né cartella omonima nel workspace; verifica esatta in corso",
+      "Delegato inventario toolchainWindows in sola lettura",
+      "Inizializzata repositorylocale C:/Users/Marco/ZCodeProject/immaginia-foto; cartellanonpreesistente. Regole,continuita,README,contratto eSTATO scritti.",
+      "Preflightindipendente: Flutter3.41.2/Dart3.11.0 funzionanti; MSVC,vswhere,CMake/Ninja e AndroidSDK non rilevati. Windows11Insiderbuild26220, Radeon7900XTX e circa126GiB.",
+      "Importati inventarioWindowsJSON e logsanitizzato nel nuovorepo, scritta sintesibench conbloccoC++ e doctor0 nonconfuso conbuildverde.",
+      "Fondazione committata:5046e21586026e360cf70d5c1d8280760af8550f,10file,nessunmotoreapp. Prossimo push nuova repo privata.",
+      "Repositoryprivata MarcoDeliaBot/immaginia-foto creata e fondazione5046e215spinta;nessunaapppubblicata.",
+      "Prompt di avvio e contrattoFOTO000 scritti:completare fixture/verificatore/matrice/pianoprove, noUI oinstallazioniglobali, B01-B10. Baseimmobile tagfoto000dafissarealcommit.",
+      "Prompt committato47dee28b8b36d3ed2526fc8d886233519d99b04e, tagfoto-000-base creatosullo stessoSHA.",
+      "Nuovarepo main e tagfoto-000-base spinti atomicamente e verificati conls-remote, entrambi47dee28b. Gitstato nuovo progettopulito.",
+      "RegistroP27e indicecommittati858bf5144661899200a8571cb14ee2e4765f4464nelramoPR72; coerenza1047/1047 e diffcheck0.",
+      "P27 conclusa per fondazione e prompt: nuova repo privatahttps://github.com/MarcoDeliaBot/immaginia-foto,main47dee28b8b36d3ed2526fc8d886233519d99b04e,tagfoto-000-baseidentico.",
+      "Prompt onlineletto inChrome alcommit47dee28b,screenshotoutputs/P27-ricevuta-github.png visto e salvato; filelocale apertonelpannelloCodex.",
+      "RegistroP27eindicepubblicati inImmaginiaPR72,commit858bf5144661899200a8571cb14ee2e4765f4464; nessunmergesuImmaginiaweb."
+    ],
+    "objective": "P27: mettere la bandiera del nuovo progetto Immaginia Foto e consegnare un prompt dettagliato eseguibile per GLM/ZCode",
+    "changed_files": [
+      "immaginia-foto/README.md",
+      "immaginia-foto/AGENTS.md",
+      "immaginia-foto/.ai/START.md",
+      "immaginia-foto/.gitignore",
+      "immaginia-foto/.gitattributes",
+      "immaginia-foto/docs/CONTRATTO-PRODOTTO.md",
+      "immaginia-foto/docs/STATO.md",
+      "immaginia-foto/INIZIA-QUI-ZCODE.md",
+      "immaginia-foto/docs/incarichi/FOTO-000-BANCO.md",
+      "immaginia-foto/docs/banco/LEGGIMI.md",
+      "immaginia-foto/docs/banco/windows-preflight.json",
+      "immaginia-foto/docs/banco/flutter-doctor-sanitized.txt",
+      "immaginia/docs/RICHIESTE-DI-MARCO.md",
+      "immaginia/docs/strategia/LEGGIMI.md"
+    ],
+    "decisions": [
+      "Mettere base separata e prompt concreto; non altro giro di sceltaFlutter/Tauri",
+      "Completare ricognizione prerequisiti prima del primo incarico codice; nuova repo immaginia-foto se non esiste",
+      "Primo prompt FOTO-000 completa fixture e banco riproducibile usando fatti gia misurati; nessunaUI o installazione globale implicita, prerequisitiWin dichiarati."
+    ],
+    "verification": [
+      "Repo webmain09b20a3e, PR72cf3f49af aperta; stato locale preservato",
+      "Diffcheck iniziale ha fermato commit per uno spaziofinale nel logsanitizzato Flutter riga71; rimosso solo lo spazio, nessunesitocambiato.",
+      "Revisione indipendenteprompt: eseguibile senzaMSVC, nonduplicainventario; chiarite dipendenzePythonlocali vsinstallazioneSDK vietata, offline inambientePythonpredisposto. Sette linkverificati; CompositorHEAD invariato37dbe59b.",
+      "Nuovoprogettogitstatuspulito,main/tagremotiverificati;7collegamentilocali,diffcheck0,revisionepromptindipendentecompletata.",
+      "Osservazioniprerequisiti: WindowsFlutterdoctor0 ma2categorieproblemi; nessuna buildFoto eseguita, nessunaUI/Skiaimplementata, nessunaprestazionenuovaprogramma.",
+      "SorgenteCompositor controllataallavvio delcontratto:37dbe59b invariato; monitorrestaunico eattivo."
+    ],
+    "in_progress": [
+      "Primo incarico FOTO-000 pronto da eseguire inZCode; nontrasmesso automaticamente a GLM/Fable. Programma ancora daimplementare.",
+      "CompilazioneWindowsfutura richiedetoolchainC++/SDK; ilcontrattoFOTO000puo procedere confixture e misuresenzaMSVC."
+    ],
+    "next_steps": [
+      "Aprire inZCode C:/Users/Marco/ZCodeProject/immaginia-foto, dareINIZIA-QUI-ZCODE.md. Esecutorecreaworktree dal tagfoto-000-base e svolgesolodocs/incarichi/FOTO-000-BANCO.md.",
+      "Cervelloverifica PR/test B01-B10 sul candidatoeffettivo; poi risolvereprerequisiti edemettereFOTO001. Nongenerareuneditorcompletodalpromptiniziale.",
+      "GraficaaCodex,monitorCompositorimmutato,checkpointdistinti peresecutore e preservarebaseSHA."
+    ],
+    "constraints": [
+      "Cervello architettura,grafica e verifica; mani GLM/ZCode,Fable; non costruire tutto il programma in questa preparazione",
+      "Nessun doppione repository, preservare checkout immaginia web e PR72",
+      "Nuova repo privata e documenti operativi, continuita locale, nessuna registrazione monitor implicita",
+      "Risposta finale breve; prompt dettagliato in file con percorso accessibile"
+    ],
+    "blockers": []
+  },
+  "git": {
+    "available": true,
+    "repository": "C:/Users/Marco/ZCodeProject/immaginia",
+    "branch": "main",
+    "head": "09b20a3e78867f893186432c41bf585f28cb40e9",
+    "status_available": true,
+    "changed_files": [
+      {
+        "status": " M",
+        "path": "docs/RICHIESTE-DI-MARCO.md"
+      },
+      {
+        "status": " M",
+        "path": "docs/strategia/LEGGIMI.md"
+      },
+      {
+        "status": "??",
+        "path": ".ai/upstream/compositor/state.json"
+      },
+      {
+        "status": "??",
+        "path": "docs/strategia/IMMAGINIA-FOTO-DECISIONE-TECNICA.md"
+      },
+      {
+        "status": "??",
+        "path": "docs/strategia/IMMAGINIA-FOTO-DIREZIONE-GRAFICA.md"
+      },
+      {
+        "status": "??",
+        "path": "docs/strategia/IMMAGINIA-FOTO-INCARICO-000.md"
+      },
+      {
+        "status": "??",
+        "path": "docs/strategia/IMMAGINIA-FOTO-PROTOCOLLO-ESECUTORI.md"
+      },
+      {
+        "status": "??",
+        "path": "docs/strategia/IMMAGINIA-FOTO-UPSTREAM.md"
+      },
+      {
+        "status": "??",
+        "path": "docs/strategia/PRINCIPIO-COMMERCIALE-MARCO.md"
+      },
+      {
+        "status": "??",
+        "path": "docs/strategia/compositor-upstream.json"
+      },
+      {
+        "status": "??",
+        "path": "work/P25-executor-review.md"
+      }
+    ]
+  }
+}

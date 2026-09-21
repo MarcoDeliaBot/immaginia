@@ -1,0 +1,50 @@
+{
+  "schema_version": 1,
+  "writer_version": "1.2.0",
+  "created_at": "2026-09-20T17:10:22.315407+00:00",
+  "project": "C:\\Users\\Marco\\ZCodeProject\\immaginia",
+  "run": "codex-20260920-immaginia-opportunita",
+  "agent": "codex",
+  "phase": "planned",
+  "state": {
+    "next_steps": [
+      "Vedere le interfacce, raccogliere licenze, salvare P23 e frase proposta."
+    ],
+    "decisions": [
+      "Valutare indipendentemente permesso di riuso, aspetto visivo e base tecnica.",
+      "Le tre leve diventano un filtro operativo richiesto da Marco, senza presentare la tesi come legge universale del mercato."
+    ],
+    "completed": [
+      "Recuperati checkpoint P22 e stato main09b20a3e; letto brief grafico e indice strategia.",
+      "Delegata verifica delle due licenze; collegato browser per esame visivo."
+    ],
+    "blockers": [],
+    "verification": [
+      "Nessuna UI ancora osservata in questo turno; nessuna conclusione estetica anticipata."
+    ],
+    "changed_files": [],
+    "in_progress": [
+      "Esaminare Graphite dal vivo e cercare immagini ufficiali della UI Compositor; scrivere regola stabile e confronto."
+    ],
+    "constraints": [
+      "Risposta italiana breve e schematica per ADHD/dislessia.",
+      "Giudizio estetico esplicitamente soggettivo; non confondere estetica, prestazioni o accessibilita collaudata.",
+      "Registrare P23 e principio stabile nelle informazioni del progetto; proposta leva attrito distinta da decisione approvata di Marco.",
+      "Nessun cambiamento di app, prezzo, deploy o servizi. Preservare P20/P21/P22 locali."
+    ],
+    "objective": "P23: chiarire licenze commerciali di Compositor e Graphite, confrontare le interfacce guardandole e registrare il filtro commerciale di Marco: problema, attrito, esperienza, con una leva principale."
+  },
+  "git": {
+    "available": true,
+    "repository": "C:/Users/Marco/ZCodeProject/immaginia",
+    "branch": "main",
+    "head": "09b20a3e78867f893186432c41bf585f28cb40e9",
+    "status_available": true,
+    "changed_files": [
+      {
+        "status": " M",
+        "path": "docs/RICHIESTE-DI-MARCO.md"
+      }
+    ]
+  }
+}

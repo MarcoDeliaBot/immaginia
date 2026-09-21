@@ -1,0 +1,31 @@
+{
+  "objective": "P22: confrontare Krita, Inkscape, GIMP, Scribus come basi per Foto/Studio offline; sola ricerca primaria",
+  "constraints": [
+    "Nessuna modifica prodotto o RICHIESTE; nessun DB, test, clone, build, commit o deploy",
+    "Non toccare checkpoint root; risposta massimo cinque punti sintetici"
+  ],
+  "completed": [
+    "Lette fonti primarie Krita FAQ/licenza/download, GIMP FAQ e rilascio3.2, Inkscape licenza e notizie sviluppatori, progetto ufficiale Scribus su SourceForge",
+    "Verificato GIMP3.2 gia con livelli vettoriali e collegati non distruttivi: FAQ sul futuro vettoriale superata",
+    "Krita Android beta, no iOS/iPadOS ufficiale; GIMP punta desktop e non promette mobile; Inkscape/Scribus piattaforme ufficiali desktop",
+    "Confrontati applicazioni intere GPL e framework C++/Qt o GTK rispetto al riuso diretto TypeScript"
+  ],
+  "decisions": [
+    "Valutazione: quattro applicazioni specializzate, non motore unico pronto Foto+Vettori+Impaginazione; riferimenti/donatori selettivi con licenze da rispettare",
+    "GPL consente vendita ma fork distribuiti devono mantenere obblighi sorgente/licenza; non implica che file utente siano GPL",
+    "Sito Scribus e alcune pagine Inkscape bloccano il lettore: usate fonti primarie alternative, nessun tentativo di aggiramento"
+  ],
+  "in_progress": [],
+  "changed_files": [
+    "Solo checkpoint proprio codex-staging-editor-20260920-p22-opensource e indice continuity generato"
+  ],
+  "verification": [
+    "Fonti web ufficiali consultate20/9/2026; nessuna prova runtime",
+    "https://www.gimp.org/news/2026/03/14/gimp-3-2-released/",
+    "https://docs.krita.org/en/KritaFAQ.html",
+    "https://inkscape.org/en/about/license/",
+    "https://sourceforge.net/projects/scribus/"
+  ],
+  "blockers": [],
+  "next_steps": []
+}

@@ -1,0 +1,48 @@
+{
+  "schema_version": 1,
+  "writer_version": "1.2.0",
+  "created_at": "2026-09-20T14:19:03.809033+00:00",
+  "project": "C:\\Users\\Marco\\ZCodeProject\\immaginia",
+  "run": "codex-staging-editor-20260920-hd",
+  "agent": "Codex-staging-editor",
+  "phase": "planned",
+  "state": {
+    "in_progress": [
+      "Leggere decisioni, coda e progressi dopo9/9 nei registri del checkout corrente"
+    ],
+    "decisions": [
+      "Usare ZCodeProject/immaginia come fonte Windows piu recente; non scambiare C:/immaginia per il canonico Linux",
+      "Nessun .ai/START.md o STATUS.md e nessun checkpoint preesistente nei due checkout; usare checkpoint locale senza registrazioni o servizi"
+    ],
+    "constraints": [
+      "Sola lettura del prodotto; soltanto checkpoint propri consentiti",
+      "Root segue Linux e GitHub; nessun test, servizio, commit, push o deploy",
+      "Non leggere o riportare segreti"
+    ],
+    "blockers": [],
+    "objective": "Ricostruire lo stato di Immaginia dai documenti Windows per la discussione di Marco del20/9, senza intervenire sul prodotto",
+    "verification": [
+      "checkpoint inspect: main09b20a3e78867f893186432c41bf585f28cb40e9, albero pulito prima del checkpoint",
+      "Date file: CONTINUA20/9, ROADMAP18/9, SCHEDA-CANTIERE13/9; la scheda dichiara internamente12/9 15:40"
+    ],
+    "completed": [
+      "Letta skill project-continuity",
+      "Cercati ROADMAP/CANTIERE/CONTINUA nei percorsi autorizzati",
+      "Checkout corrente Windows trovato in ZCodeProject/immaginia: main09b20a3e del20/9 10:35, pulito",
+      "Confrontata copia C:/immaginia: branch gemello2/194-migratore-t2 bec1fdef, registri11/9, modifiche preesistenti"
+    ],
+    "next_steps": [
+      "Leggere sezioni recenti e confrontarle con vecchie copie",
+      "Inviare a root priorita, decisioni, limiti e fonti precise"
+    ],
+    "changed_files": []
+  },
+  "git": {
+    "available": true,
+    "repository": "C:/Users/Marco/ZCodeProject/immaginia",
+    "branch": "main",
+    "head": "09b20a3e78867f893186432c41bf585f28cb40e9",
+    "status_available": true,
+    "changed_files": []
+  }
+}

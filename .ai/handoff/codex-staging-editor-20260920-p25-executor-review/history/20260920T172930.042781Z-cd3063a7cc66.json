@@ -1,0 +1,39 @@
+{
+  "schema_version": 1,
+  "writer_version": "1.2.0",
+  "created_at": "2026-09-20T17:29:30.042781+00:00",
+  "project": "C:\\Users\\Marco\\ZCodeProject\\immaginia",
+  "run": "codex-staging-editor-20260920-p25-executor-review",
+  "agent": "Codex-staging-editor",
+  "phase": "planned",
+  "state": {
+    "objective": "P25: proporre un protocollo breve e indipendente di controllo degli esecutori, a basso consumo token",
+    "constraints": [
+      "Solo letture mirate dei documenti421-427, prompt e blocchi400-419; non leggere CONTINUA intero",
+      "Nessuna modifica prodotto, registri o memoria condivisa; autorizzati memo work e checkpoint proprio",
+      "Nessun test, DB, clone, esecutore esterno, commit, push o deploy"
+    ],
+    "completed": [
+      "Lette tutte le lettere421-427, promptCervello/Gemelli/Qwen e regola tetti",
+      "Letti soli blocchi mirati CONTINUA130-160,195-233,288-318,362-385 e misure414/416/417",
+      "Verificati precedenti premesse false, codice orfano, prove gia fuse e prove su API vecchie"
+    ],
+    "decisions": [
+      "Distinguere regole gia vigenti da proposte P25",
+      "Non usare checkpoint.py save perche riscrive indice condiviso, vietato dal perimetro; checkpoint personale scritto direttamente",
+      "Protocollo su contratto breve, versione base, runner indipendente, controllo alterazioni criteri, prova reale e ricevuta vincolata al commit"
+    ],
+    "in_progress": [
+      "Scrivere memo autorizzato e conclusioni massimo7punti"
+    ],
+    "changed_files": [],
+    "verification": [
+      "Analisi documentale soltanto; nessuna esecuzione delle prove descritte nelle fonti"
+    ],
+    "blockers": [],
+    "next_steps": [
+      "Salvare memo work/P25-executor-review.md e checkpoint finale personale",
+      "Consegna sintetica al root"
+    ]
+  }
+}

@@ -1,0 +1,80 @@
+{
+  "schema_version": 1,
+  "writer_version": "1.2.0",
+  "created_at": "2026-09-20T14:46:21.120967+00:00",
+  "project": "C:\\Users\\Marco\\ZCodeProject\\immaginia",
+  "run": "codex-20260920-immaginia-opportunita",
+  "agent": "Codex",
+  "phase": "complete",
+  "state": {
+    "objective": "Analizzare Compositor e valutare Immaginia Foto: editor raster installabile, offline, Windows/macOS/Linux e poi mobile, integrato nell'ecosistema Immaginia. Verificare criticamente l'analisi di Claude prima di consigliare tecnologia e perimetro.",
+    "constraints": [
+      "Analisi autorizzata, non avvio dello sviluppo del nuovo prodotto o pubblicazione.",
+      "Italiano semplice. Distinguere codice letto, prove eseguite, caratteristiche dichiarate e stime.",
+      "Preservare la precedente annotazione P20; registrare questa richiesta come P21 il 20/9.",
+      "Nessun segreto, database di produzione o servizio Immaginia toccato; esperimenti soltanto in cartelle isolate.",
+      "Skill project-continuity gia letta: stessa conversazione, checkpoint prima e dopo blocchi importanti."
+    ],
+    "completed": [
+      "Recuperato checkpoint del contesto Immaginia: Windows/GitHub 09b20a3e7, documenti e decisioni del18/9, main Linux fermo2443776b1.",
+      "Aperta direttamente la repository pubblica Compositor: README dichiara macOS26 e Xcode26, MIT, funzioni raster; nessuna verifica eseguibile Mac svolta.",
+      "Delegata verifica piattaforme a piattaforme_foto e riuso Immaginia a staging_editor.",
+      "Compositor clonato isolato a a19db9011282399785dc18efcfded904627bdcc2, v1.0.4, 26 commit dal16/9. Licenza MIT Wonder Assembly LLC letta.",
+      "Letti tutti gli otto kernel C e gli header dei tre principali. Nessuna dipendenza Apple nei kernel; HealPixels usa M_PI, da verificare C11 rigoroso.",
+      "Confermata in documentazione BitMappery la cifra omessa da Claude: benchmark JS Worker484ms contro WASM Worker603ms; WASM disabilitato per default. Non e prova universale di velocita.",
+      "GCC disponibile sul Linux. Nessun compilatore C o emcc nel PATH Windows, nessun emcc nel PATH Linux.",
+      "Compilati tutti8kernel C invariati suLinux con GCC15.2 GNU11. C11rigoroso7/8: HealPixels.c usa M_PI non standard; differenza minore da rendere portabile, non dipendenzaApple.",
+      "Nove casi sintetici (trekernel x2/12/24MP), tre ripetizioni ciascuno: tutti controlli invarianti passati. A24MP mediane: bacchetta107,8ms, cura64x64=19,0ms, fill64x64=659,3ms. Inputuniformi RGBA8, nessuna prova qualitàfotografica oUI; non confrontoWASM.",
+      "Risultati salvati outputs/compositor-kernel-audit-results.json; sorgenti/harness isolati inwork e /tmp/immaginia-compositor-audit-20260920-codex. Nessun servizio di prodotto toccato.",
+      "Verifiche ufficiali piattaforme completate: Impellerdesktop3.47 confermato, multiwindowFlutter sperimentale; Tauri consenteRustnativo e frontendstatico, noNextSSRofflineautomatico; FlutterFFI non garantisce zerocopie finoallaschermata; traduzioni riutilizzabili ancheDart.",
+      "Costi ufficiali: Apple99USD/anno, GooglePlay25USD unavolta, MicrosoftStore nuovoingresso gratuito; aggiornamento e firma lavoriricorrenti, non azioneunavolta.",
+      "Verificata paginaufficiale Affinity: gratisperindividuali, AIpremiumcolpianoCanva; Mac/Windows presenti, nuova versione iPad ancoraindicata inarrivo. Implicazione: sola gratuitanon differenzia ImmaginiaFoto.",
+      "Ricevuti rapporti finali dei tre agenti: piattaforme, motore Swift e integrazione Immaginia. Motore Compositor8bit/sRGB,100MPcumulo immagini, noPSD/RAW oinputpressionetrovato; testSwiftpresenti ma noneseguiti.",
+      "Prodottoattuale: OAuthPKCE gia presente perMCP ma non sincronizzazione completa documenti;36dizionariTS convertibili; clone/gomma/maschere/PSDparziale/BiRefNetlocali presenti e collegati.",
+      "Scritto outputs/ANALISI-IMMAGINIA-FOTO-COMPOSITOR-2026-09-20.md con fonti primarie e distinzione misure/ipotesi; creato outputs/compositor-verifica-riproducibile.zip con sorgentiMIT/harness/hash/risultati.",
+      "Archivio ZIP testzip valido; risultatiJSON nove casi tutti passati, tre campioni ciascuno.",
+      "P21 aggiornata ad analisi conclusa nel registro locale, con SHA, prove, raccomandazione e distinzione da avvio sviluppo.",
+      "Rapporto finale verificato insieme ai risultati: nove casi sintetici con successo; 8Ccompilati GNU11 senza modifica; fallimentoC11M_PI dichiarato; nessunbenchmarkFlutter/Tauri/WASM oappMac eseguito.",
+      "Diff finale Immaginia: solo docs/RICHIESTE-DI-MARCO.md, quattro righe aggiunte totali perP20+P21; diffcheck riuscito. CloneCompositor rimasto pulito.",
+      "Consegna preparata: rapportoMarkdown, JSONrisultati, ZIP22.255byte con sorgentiMIT/harness/ricevuta riproducibile."
+    ],
+    "decisions": [
+      "La relazione di Claude e materiale da verificare, non un ordine di implementare Flutter o una proibizione di altre architetture.",
+      "Valutare il motore raster separatamente dalla UI, con misure di qualita e memoria oltre ai tempi.",
+      "Nessun timing del solo kernel decide FluttercontroTauri. Prima prova deve includere motore, memoria, trasferimento immagine, inputpenna e salvataggio offline.",
+      "Tauri+React e candidato iniziale ragionevole per riuso Immaginia; non architettura approvata. Flutterrestacandidato concreto. AncheQt e multipiattaforma, non soloLinux.",
+      "Raccomandazione da discutere conMarco: ImmaginiaFoto autonomo offline, motoremodulare separato, primo candidatoTauriReact perriuso, confrontoFlutter su unpercorso completo. Nessunavvio sviluppo, scelta finaleframework o moneti zzazione decisi dall analisi.",
+      "Il requisito principale e l esperienza Photoshop/Affinity-like confilelocali econnessioneopzionale all ecosistema; costoAPIcalcolo locale0 non significa prodottoacostozero. Valoreda verificare: semplicita econtinuita conprogetti, oltreallagratuitaAffinity."
+    ],
+    "in_progress": [],
+    "changed_files": [
+      "Solo draft/checkpoint; nel progetto resta la precedente P20 locale.",
+      "docs/RICHIESTE-DI-MARCO.md: aggiuntaP21 di fattibilita, preservataP20.",
+      "work/compositor-audit-20260920 clone immutato; script prepara metriche e archivio kernel isolato.",
+      "outputs/ANALISI-IMMAGINIA-FOTO-COMPOSITOR-2026-09-20.md",
+      "outputs/compositor-kernel-audit-results.json",
+      "outputs/compositor-verifica-riproducibile.zip"
+    ],
+    "verification": [
+      "Windows: git e Node disponibili; clang/gcc/emcc non trovati nel PATH. Nessuna installazione tentata.",
+      "GCCGNU11 buildexit0, benchmark9/9 controlli passati; corpus sintetico, Linux i5-1135G7. C11rigoroso fallimentoM_PI documentato.",
+      "Lettura codice content_fill: scratch16byte/pixel oltreRGBAeMask su32bitint;20livelli24MP RGBA8=1,92GBsoloimmagini. APIentrano/esconopixel e insufficiente.",
+      "Analisi terminata; nessuncommit o push e nessuna pubblicazione: la ricevuta qui riguarda analisi/prove isolate, non unrilascio diFoto."
+    ],
+    "blockers": [],
+    "next_steps": []
+  },
+  "git": {
+    "available": true,
+    "repository": "C:/Users/Marco/ZCodeProject/immaginia",
+    "branch": "main",
+    "head": "09b20a3e78867f893186432c41bf585f28cb40e9",
+    "status_available": true,
+    "changed_files": [
+      {
+        "status": " M",
+        "path": "docs/RICHIESTE-DI-MARCO.md"
+      }
+    ]
+  }
+}

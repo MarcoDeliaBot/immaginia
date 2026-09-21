@@ -1,0 +1,62 @@
+{
+  "schema_version": 1,
+  "writer_version": "1.2.0",
+  "created_at": "2026-09-20T14:35:10.409388+00:00",
+  "project": "C:\\Users\\Marco\\ZCodeProject\\immaginia",
+  "run": "codex-20260920-immaginia-opportunita",
+  "agent": "Codex",
+  "phase": "planned",
+  "state": {
+    "objective": "Analizzare Compositor e valutare Immaginia Foto: editor raster installabile, offline, Windows/macOS/Linux e poi mobile, integrato nell'ecosistema Immaginia. Verificare criticamente l'analisi di Claude prima di consigliare tecnologia e perimetro.",
+    "constraints": [
+      "Analisi autorizzata, non avvio dello sviluppo del nuovo prodotto o pubblicazione.",
+      "Italiano semplice. Distinguere codice letto, prove eseguite, caratteristiche dichiarate e stime.",
+      "Preservare la precedente annotazione P20; registrare questa richiesta come P21 il 20/9.",
+      "Nessun segreto, database di produzione o servizio Immaginia toccato; esperimenti soltanto in cartelle isolate.",
+      "Skill project-continuity gia letta: stessa conversazione, checkpoint prima e dopo blocchi importanti."
+    ],
+    "completed": [
+      "Recuperato checkpoint del contesto Immaginia: Windows/GitHub 09b20a3e7, documenti e decisioni del18/9, main Linux fermo2443776b1.",
+      "Aperta direttamente la repository pubblica Compositor: README dichiara macOS26 e Xcode26, MIT, funzioni raster; nessuna verifica eseguibile Mac svolta.",
+      "Delegata verifica piattaforme a piattaforme_foto e riuso Immaginia a staging_editor.",
+      "Compositor clonato isolato a a19db9011282399785dc18efcfded904627bdcc2, v1.0.4, 26 commit dal16/9. Licenza MIT Wonder Assembly LLC letta.",
+      "Letti tutti gli otto kernel C e gli header dei tre principali. Nessuna dipendenza Apple nei kernel; HealPixels usa M_PI, da verificare C11 rigoroso.",
+      "Confermata in documentazione BitMappery la cifra omessa da Claude: benchmark JS Worker484ms contro WASM Worker603ms; WASM disabilitato per default. Non e prova universale di velocita.",
+      "GCC disponibile sul Linux. Nessun compilatore C o emcc nel PATH Windows, nessun emcc nel PATH Linux."
+    ],
+    "decisions": [
+      "La relazione di Claude e materiale da verificare, non un ordine di implementare Flutter o una proibizione di altre architetture.",
+      "Valutare il motore raster separatamente dalla UI, con misure di qualita e memoria oltre ai tempi."
+    ],
+    "in_progress": [
+      "Preparare compilazione e test di portabilita con GCC sul Linux in /tmp isolato. Nessuna modifica al workspace Immaginia.",
+      "Agenti analizzano motore Swift, piattaforme ufficiali e riuso Immaginia."
+    ],
+    "changed_files": [
+      "Solo draft/checkpoint; nel progetto resta la precedente P20 locale.",
+      "docs/RICHIESTE-DI-MARCO.md: aggiuntaP21 di fattibilita, preservataP20.",
+      "work/compositor-audit-20260920 clone immutato; script prepara metriche e archivio kernel isolato."
+    ],
+    "verification": [
+      "Windows: git e Node disponibili; clang/gcc/emcc non trovati nel PATH. Nessuna installazione tentata."
+    ],
+    "blockers": [],
+    "next_steps": [
+      "Salvare P21, clonare Compositor in work, leggere sorgenti e fare prove isolate se toolchain disponibile.",
+      "Confrontare risultati e fonti ufficiali; consegnare raccomandazione comprensibile con limiti e prima prova concreta."
+    ]
+  },
+  "git": {
+    "available": true,
+    "repository": "C:/Users/Marco/ZCodeProject/immaginia",
+    "branch": "main",
+    "head": "09b20a3e78867f893186432c41bf585f28cb40e9",
+    "status_available": true,
+    "changed_files": [
+      {
+        "status": " M",
+        "path": "docs/RICHIESTE-DI-MARCO.md"
+      }
+    ]
+  }
+}

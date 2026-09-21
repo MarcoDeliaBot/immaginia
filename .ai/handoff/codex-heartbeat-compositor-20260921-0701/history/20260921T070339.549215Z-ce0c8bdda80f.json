@@ -1,0 +1,93 @@
+{
+  "schema_version": 1,
+  "writer_version": "1.2.0",
+  "created_at": "2026-09-21T07:03:39.549215+00:00",
+  "project": "C:\\Users\\Marco\\ZCodeProject\\immaginia",
+  "run": "codex-heartbeat-compositor-20260921-0701",
+  "agent": "Codex",
+  "phase": "planned",
+  "state": {
+    "objective": "Controllo programmato Compositor 21/9/2026: metadati, novita, coda persistente e avviso solo se utile",
+    "constraints": [
+      "Automazione immaginia-foto-novit-compositor; stato atomico in .ai/upstream/compositor/state.json",
+      "Nessuno script upstream, build, import, modifica prodotto, commit/push/deploy o incarico esterno",
+      "Non duplicare otto commit gia notificati; mantenere osservato/valutato/integrato separati",
+      "Preservare checkout storico clone a19db901 e code gia registrate"
+    ],
+    "completed": [
+      "Letti stato operativo37dbe59b e documenti upstream/grafica; nessun checkpoint precedente di questa automazione",
+      "Metadati live repo disponibili; ls-remote completo mostra nuove tag1.1.4 fino1.1.8 e vecchie taginvariate"
+    ],
+    "decisions": [
+      "Analizzare tutti i commit successivi al cursore37dbe59b; non basta il nome delle release"
+    ],
+    "in_progress": [
+      "Raccolta metadati completi e fetch senza modificare checkout"
+    ],
+    "changed_files": [],
+    "verification": [
+      "Clone pulito a19db901",
+      "gh --slurp combinato con --jq respinto dalla CLI; nessun cursore avanzato, correzione a paginate con jq per pagina",
+      "Immaginia .ai/START.md e .ai/continuity/STATUS.md assenti; recuperati checkpoint manuali e stato del monitor"
+    ],
+    "blockers": [],
+    "next_steps": [
+      "Leggere tutte release/tag/branch live, fetch e verificare antenati",
+      "Classificare ogni commit e leggere diff pertinenti, segnalare anomalie",
+      "Scrivere evidenza e stato atomicamente, checkpoint finale, avviso breve per novitaimportanti"
+    ]
+  },
+  "git": {
+    "available": true,
+    "repository": "C:/Users/Marco/ZCodeProject/immaginia",
+    "branch": "main",
+    "head": "09b20a3e78867f893186432c41bf585f28cb40e9",
+    "status_available": true,
+    "changed_files": [
+      {
+        "status": " M",
+        "path": "docs/RICHIESTE-DI-MARCO.md"
+      },
+      {
+        "status": " M",
+        "path": "docs/strategia/LEGGIMI.md"
+      },
+      {
+        "status": "??",
+        "path": ".ai/upstream/compositor/state.json"
+      },
+      {
+        "status": "??",
+        "path": "docs/strategia/IMMAGINIA-FOTO-DECISIONE-TECNICA.md"
+      },
+      {
+        "status": "??",
+        "path": "docs/strategia/IMMAGINIA-FOTO-DIREZIONE-GRAFICA.md"
+      },
+      {
+        "status": "??",
+        "path": "docs/strategia/IMMAGINIA-FOTO-INCARICO-000.md"
+      },
+      {
+        "status": "??",
+        "path": "docs/strategia/IMMAGINIA-FOTO-PROTOCOLLO-ESECUTORI.md"
+      },
+      {
+        "status": "??",
+        "path": "docs/strategia/IMMAGINIA-FOTO-UPSTREAM.md"
+      },
+      {
+        "status": "??",
+        "path": "docs/strategia/PRINCIPIO-COMMERCIALE-MARCO.md"
+      },
+      {
+        "status": "??",
+        "path": "docs/strategia/compositor-upstream.json"
+      },
+      {
+        "status": "??",
+        "path": "work/P25-executor-review.md"
+      }
+    ]
+  }
+}

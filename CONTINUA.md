@@ -1,6 +1,6 @@
 # CONTINUA.md — Stato del progetto Immaginia (per riprendere il lavoro)
 
-> Aggiornato: **18 settembre 2026** · ultima release numerata: roadmap
+> Aggiornato: **21 settembre 2026** · ultima release numerata: roadmap
 > 2026.08.03-103. Questo file È la memoria del progetto.
 > ⚠️ **La versione è ferma al 3 agosto e la data no, ed è giusto così**: dal 3/8
 > le consegne escono **senza numero di release**, quindi il numero non misura
@@ -197,6 +197,40 @@ primo schermo ±0. Prove: stadio 2 8/8, stadio 1 10/10 invariato,
 template-generati 5/5 + builtin-differito 6/6. Duplicati registrati: voci
 335 (già in main), 122 (arresto, le 4 decisioni aspettano Marco), 9-A2 (già
 fusa stamani). Suite al commit, coerenza **1047/1047**.
+
+## 21 settembre 2026 — Sette consegne del gemello 1 fuse (431, 433, 434, 436, 437, 438, 439) e tre ARRESTI registrati (430, 432, 435): la malattia ricorrente ora ha un nome — i criteri che misurano la FORMA
+
+Fuse a base fresca 09b20a3e, tip verificati uno a uno, prove per ciascuno.
+**431** (voce 146): il cablaggio di «Salva ora» c'era già ma un blocco di
+commento era entrato in mezzo alla freccia e il criterio legge a riga sola —
+rosso per FORMA, non per funzione; riallineata (editor.tsx:1803), prove 4/4.
+**433** (voce 202): otto pomelli da bg-primary-foreground a bg-su-scuro —
+zero pixel, cambia il nome che dice la condizione; criterio VERDE. **434**
+(voce 198): la gerarchia del testo sul palcoscenico con due soli token nuovi
+(secondario 10,53:1, terziario 5,28:1 — prima tre livelli tutti a 7,37
+identico); criterio VERDE. **436** (voce 25): i numeri veri sulla home,
+calcolati al render dalle fonti della misura 415 (54 template, 36+en lingue,
+108 coppie, 13 operazioni AI) — nessuna cifra nel JSX, la prova cade su un
+numero scritto a mano (numeri-fantasma 111/222/333/444); i18n gate riportato
+a 0 con la registrazione delle 34 lingue in appoggio. **437** (voce 188,
+misura): i due rami sospetti delle cornici sono antenati di main — le 32
+forme non sono mai state scritte; verso 40: ~4% del tetto editor, piano
+parametrico+JSON. **438 e 439, i due COLLAUDI DAL VIVO**: Magic Start
+(10 passi, proposta istantanea, reload senza perdite, zero difetti) e le
+TABELLE (12 passi, SALVA-RIAPRI: 19.001 byte identici, PNG 1080² e PDF-1.3
+verificati per firma, zero difetti) — con screenshot e script riproducibili
+in docs/prove/. **Gli arresti**: 430 (voce 90 già verde: la tranche 267
+aveva già collegato le 14 pagine — la misura della lettera precedeva
+l'incasso), 432 (voce 201 già chiusa dal 1/9: il grep del criterio vede il
+COMMENTO che documenta la cura, non il codice), 435 (voce 170 già fatta: il
+tipo si chiama project_note e la catena è completa in 36 lingue — il
+criterio cerca la parola «nota»). ⚠️ LA MALATTIA: quattro criteri falsi-rossi
+in sei lettere (401 lib-importatori cieco su Windows, 409/141 nomi vecchi,
+148/154 stesso contatore, 432 prosa-ceco, 435 nome sbagliato) — i criteri
+misurano la forma e non il fatto. Da fare (proposto dal gemello, condiviso):
+una PASSATA DI ALLINEAMENTO dei criteri — lettera da scrivere. Le tre
+lettere d'arresto NON hanno prodotto rami: niente da fondere, tutto già a
+posto nel prodotto.
 
 ## 18 settembre 2026 — IL GIRO DELLE FUSIONI: 14 rami vivi entrano in main, 2 superati eliminati — la coda scende da 41 a 6
 

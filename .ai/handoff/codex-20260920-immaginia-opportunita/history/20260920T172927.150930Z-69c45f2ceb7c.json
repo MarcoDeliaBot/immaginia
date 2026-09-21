@@ -1,0 +1,65 @@
+{
+  "schema_version": 1,
+  "writer_version": "1.2.0",
+  "created_at": "2026-09-20T17:29:27.150930+00:00",
+  "project": "C:\\Users\\Marco\\ZCodeProject\\immaginia",
+  "run": "codex-20260920-immaginia-opportunita",
+  "agent": "codex",
+  "phase": "planned",
+  "state": {
+    "blockers": [],
+    "objective": "P25: assumere la scelta tecnica e la supervisione di Immaginia Foto basata su Compositor; analisi approfondita, protocollo incarichi/verifiche per GLM ZCode e Fable 5.1, continuita e consumo token contenuto.",
+    "next_steps": [
+      "Concludere confronti indipendenti, fissare architettura e tranche0, scrivere protocollo ricezione/verifica e P25, controllo finale."
+    ],
+    "completed": [
+      "Lette skill locale e copia remota autenticata di MarcoDeliaBot/ai-continuity: protocollo coerente. GitHub pubblico404 per repo privata; accesso connector riuscito.",
+      "Installazione C:/contesto/continuita presente, non checkout Git; letti PROTOCOL e README e comandi di trasferimento. Nessun START/STATUS registrazione nel checkout progetto: checkpoint manuali gia operativi, monitor non rivendicato.",
+      "Rilette prove P21 e istruzioni cantiere/lettere423422. StatoGitmain09b20a3e con sole annotazioni documentali nostre.",
+      "Flutter locale3.41.2: SDK diverso dalla documentazione3.47 citata. Rust/cargo non rilevati suPATH ne rustc nella posizione utente standard. Nessun aggiornamento effettuato.",
+      "Delegati tre controlli indipendenti: UI Flutter/Tauri, motore raster-vettori, protocollo esecutori."
+    ],
+    "decisions": [
+      "La delega attuale supera la precedente attesa di scelta tecnica da Marco. Decidere con motivazioni e condizioni verificabili; non chiedergli di scegliere linguaggi.",
+      "Serve una prova verticale con presentazione sullo schermo, salvataggio e penna: i benchmark kernel P21 non bastano.",
+      "Valutare C++/Skia come motore concreto oltre a Rust/wgpu; accesso GPU non equivale a libreria2D."
+    ],
+    "in_progress": [
+      "Consolidare scelta UI e motore, preparare documento decisione e incarico0 con criteri di accettazione.",
+      "Registrare P25 e garantire prompt ripresa per altreAI attraverso gli stessi checkpoint."
+    ],
+    "constraints": [
+      "Compositor e la preferenza esplicita di Marco. Obiettivo programma installabile offline, Windows/macOS/Linux e poi mobile; foto, vettori e layout in tranche, account/lavori/AI Immaginia.",
+      "Risposta finale breve in italiano; analisi e istruzioni dettagliate in documenti recuperabili.",
+      "Cervello decide e verifica; ZCode GLM e Fable 5.1 scrivono codice. Non confondere nomi dichiarati da Marco con tool o modelli gia collegati.",
+      "Riutilizzare misure P21-P24, fonti primarie per nuove decisioni. Nessuna promessa di prestazioni non misurate o scadenze inventate.",
+      "Nessuna modifica al prodotto, nessun deploy, nessuna installazione o aggiornamento SDK globale implicito. Skill modificabile se serve, non per rituale."
+    ],
+    "verification": [
+      "Finora solo letture/ispezione; nessun prototipo nuovo o prestazione dell architettura misurata.",
+      "Skill letta anche nella repo privata via connector; nessuna necessita concreta di modificarla rilevata."
+    ],
+    "changed_files": []
+  },
+  "git": {
+    "available": true,
+    "repository": "C:/Users/Marco/ZCodeProject/immaginia",
+    "branch": "main",
+    "head": "09b20a3e78867f893186432c41bf585f28cb40e9",
+    "status_available": true,
+    "changed_files": [
+      {
+        "status": " M",
+        "path": "docs/RICHIESTE-DI-MARCO.md"
+      },
+      {
+        "status": " M",
+        "path": "docs/strategia/LEGGIMI.md"
+      },
+      {
+        "status": "??",
+        "path": "docs/strategia/PRINCIPIO-COMMERCIALE-MARCO.md"
+      }
+    ]
+  }
+}

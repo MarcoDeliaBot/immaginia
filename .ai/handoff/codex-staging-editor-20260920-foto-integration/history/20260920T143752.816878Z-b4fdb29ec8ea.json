@@ -1,0 +1,60 @@
+{
+  "schema_version": 1,
+  "writer_version": "1.2.0",
+  "created_at": "2026-09-20T14:37:52.816878+00:00",
+  "project": "C:\\Users\\Marco\\ZCodeProject\\immaginia",
+  "run": "codex-staging-editor-20260920-foto-integration",
+  "agent": "Codex-staging-editor",
+  "phase": "in-progress",
+  "state": {
+    "objective": "Analizzare quali parti di Immaginia siano riusabili da una app Foto autonoma offline, senza sviluppare",
+    "next_steps": [
+      "Completare letture mirate MCP/file export e salvare checkpoint finale",
+      "Consegnare a root risultati e confine di integrazione proposto"
+    ],
+    "completed": [
+      "Skill project-continuity gia letta; inspect aggiornato",
+      "Checkout main09b20a3e; unica modifica versionata preesistente: registro richieste di root",
+      "Ricerca iniziale conferma OAuth PKCE, bearer PAT/OAT e moduli clone, mask, PSD esistenti",
+      "Letti OAuth PKCE S256 e rotazione refresh; redirect HTTPS o HTTP loopback esatte, risorsa protetta MCP; REST progetti usa Auth.js cookie",
+      "Verificato aggancio createPixelTools in use-editor.ts:1468; clone su ritocco separato, gomma sul ritocco, bacchetta e clipPath non distruttivi esistono",
+      "Letti import/export PSD: livelli e testo esistono, 8 bit import, PSB rifiutato, gruppi spianati e livelli non rappresentabili saltati; maschera export derivata dal raster gia tagliato",
+      "Verificata PWA offline minima: cache asset e pagina offline, nessuna cache API/progetti; bozze demo IndexedDB presenti",
+      "Verificate 36 lingue in dizionari TypeScript, non JSON pronto Dart; motore i18n React separato dai dati",
+      "Verificati inpainting locale e BiRefNet nel browser: modello scaricato e verificato al primo uso; distinta azione cloud ricostruisci esplicita"
+    ],
+    "verification": [
+      "Nessuna prova eseguita; analisi statica e letture soltanto",
+      "Letture statiche con righe; nessun test o modifica prodotto",
+      "Prima stampa Python cp1252 ha fallito su caratteri Unicode: ripetuta con python -X utf8, letture riuscite; alcune ricerche su nomi ipotizzati mancanti corrette usando rg --files"
+    ],
+    "decisions": [
+      "Verificare moduli e chiamanti reali prima di dichiarare funzioni mancanti",
+      "Separare riuso di contratti e algoritmi dal riuso diretto di codice React/Next/Fabric in Dart"
+    ],
+    "changed_files": [],
+    "blockers": [],
+    "in_progress": [
+      "Verificare contenuto API MCP e portabilita degli asset; preparare massimo otto conclusioni con fonti"
+    ],
+    "constraints": [
+      "Prodotto in sola lettura; nessun DB, test, servizio, commit, push o deploy",
+      "Root analizza Compositor; altro agente analizza Flutter e Tauri",
+      "Preservare le modifiche P20/P21 di root in docs/RICHIESTE-DI-MARCO.md",
+      "Scrivere soltanto checkpoint propri distinti"
+    ]
+  },
+  "git": {
+    "available": true,
+    "repository": "C:/Users/Marco/ZCodeProject/immaginia",
+    "branch": "main",
+    "head": "09b20a3e78867f893186432c41bf585f28cb40e9",
+    "status_available": true,
+    "changed_files": [
+      {
+        "status": " M",
+        "path": "docs/RICHIESTE-DI-MARCO.md"
+      }
+    ]
+  }
+}

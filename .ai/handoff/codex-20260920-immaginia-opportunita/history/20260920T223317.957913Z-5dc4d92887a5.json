@@ -1,0 +1,115 @@
+{
+  "schema_version": 1,
+  "writer_version": "1.2.0",
+  "created_at": "2026-09-20T22:33:17.957913+00:00",
+  "project": "C:\\Users\\Marco\\ZCodeProject\\immaginia",
+  "run": "codex-20260920-immaginia-opportunita",
+  "agent": "Codex",
+  "phase": "planned",
+  "state": {
+    "objective": "P31: verificare indipendentemente FOTO-000-R1 sul candidato ea1e3e19bf0d7685e6a066235a579b6f7801d067 e decidere accettazione",
+    "constraints": [
+      "R1 e B01-B10 restano immutati; scope fixture/doc, non app",
+      "Preservare worktree GLM, main e altremodifiche; nessuna installazione SDK",
+      "Italiano breve, nessuna promozione del PASS dello script storico a prova esaustiva",
+      "La scelta del nome è ancora aperta; namingP30 non altera questa revisione"
+    ],
+    "completed": [
+      "Recuperati skill, regole, letteraR1 e PR1. Nuovo head remotoea1e3e19, draft aperta; main1847f09 pulito",
+      "Fetch e checkout separato ea1e3e19 creato; diffR1 limitato a5file. Generatore/test-data immutati; tagbase remoto47dee28b intatto.",
+      "Letto codice: verificatore usa contratto versionato, controllaasset/output e decodifica tutti i file; nessun accessorete.",
+      "Da checkout pulito PowerShell cp1252: generazione0, verifica60/60, negativi13/13 e ricontrollo finale0. Nessuna installazione, risorse originali intatte.",
+      "Audit nuovo del Cervello: 7 casi PASS; pixel non campionato alterato rifiutato anche riscrivendo il rapporto. Ricompressione equivalente accettata con nota.",
+      "Audit storico reproduce.py invariato: PASS, due generazioni byte-identiche, baseline uguale al contratto. Checkout test pulito.",
+      "Correzione documentale del Cervello commit1bb22b3ea1b40c14062e7ab7e3e28dd5fa3c2a8f spinta fast-forward sulla stessa PR1; diff unico documento, git diff --check verde.",
+      "Secondo controllo indipendente: residuo B08 risolto dal commit1bb22b3. Codice e test-data identici al candidato provato.",
+      "PR1 accettata e fusa con controllo SHA esatto: merge265aaeaa5c72facc873525686692849a82d13dc3. Main locale aggiornato fast-forward pulito.",
+      "Browser Chrome aperto sulla PR1: Merged e commit265aaea visti direttamente.",
+      "Scritti report di accettazione, copie esatte degli audit JSON/script e report positivo; aggiornati docs/STATO e INIZIA-QUI-ZCODE per chiudere R1 senza attivare FOTO001."
+    ],
+    "decisions": [
+      "Checkout detached separato per prove; analisi statica indipendente delegata; root ripete comandi e sceglie nuova alterazione",
+      "PianoLinux conserva imprecisioni: clock_id viene dawp_presentation albind, nonfeedback; manca trattamento flaghardware. Da valutare correzione documentale puntuale del Cervello.",
+      "Completare personalmente il solo paragrafo Wayland: non serve un altro giro GLM per precisazioni della specifica. Accettazione subordinata alle prove proprie ancora in corso.",
+      "Cervello completa solo precisazioni documentali Linux e accetta il banco dopo controllo del diff. Merge consentito al Cervello, vietato agli esecutori da AGENTS."
+    ],
+    "in_progress": [
+      "Registrazione P31 e commit/push delle ricevute; controllo link/dati e browser finali."
+    ],
+    "changed_files": [
+      "docs/banco/FOTO-000/PIANO-MISURE.md",
+      "INIZIA-QUI-ZCODE.md",
+      "docs/STATO.md",
+      "docs/revisioni/FOTO-000-ACCETTAZIONE.md",
+      "docs/revisioni/FOTO-000-ACCETTAZIONE/*"
+    ],
+    "verification": [
+      "Scope: 5file ammessi; generate.py/test-data invariati rispetto a74491dd6",
+      "Baseline e13negativi ripetuti dal Cervello su ea1e3e19 inPowerShell cp1252, esito0",
+      "Revisione statica indipendente positiva sulcodice; residuo documentale Waylandconfermato (evento clock_id albind, campiTV/seq, flags qualità).",
+      "Prove runtime concluse: 60/60, 13/13 e audit proprio 7/7, storico PASS. Nessun codice da correggere.",
+      "Specifiche Wayland ufficiali rilette: clock_id al bind, campi tv_sec_hi/lo e tv_nsec, seq_hi/lo, hw_clock/hw_completion.",
+      "git diff ea1e3e19..1bb22b3 tools/test-data vuoto, prima del merge.",
+      "Due comandi Git informativi lanciati per errore nel cwd non-repository; falliti senza mutazioni, ripetuti nel worktree corretto con successo."
+    ],
+    "blockers": [],
+    "next_steps": [
+      "Pubblicare report e prove del Cervello, stato e ingresso corretti",
+      "Aggiornare registroP31 nella copia principale e worktreePR72, gate e push",
+      "Browser e checkpoint finali"
+    ]
+  },
+  "git": {
+    "available": true,
+    "repository": "C:/Users/Marco/ZCodeProject/immaginia",
+    "branch": "main",
+    "head": "09b20a3e78867f893186432c41bf585f28cb40e9",
+    "status_available": true,
+    "changed_files": [
+      {
+        "status": " M",
+        "path": "docs/RICHIESTE-DI-MARCO.md"
+      },
+      {
+        "status": " M",
+        "path": "docs/strategia/LEGGIMI.md"
+      },
+      {
+        "status": "??",
+        "path": ".ai/upstream/compositor/state.json"
+      },
+      {
+        "status": "??",
+        "path": "docs/strategia/IMMAGINIA-FOTO-DECISIONE-TECNICA.md"
+      },
+      {
+        "status": "??",
+        "path": "docs/strategia/IMMAGINIA-FOTO-DIREZIONE-GRAFICA.md"
+      },
+      {
+        "status": "??",
+        "path": "docs/strategia/IMMAGINIA-FOTO-INCARICO-000.md"
+      },
+      {
+        "status": "??",
+        "path": "docs/strategia/IMMAGINIA-FOTO-PROTOCOLLO-ESECUTORI.md"
+      },
+      {
+        "status": "??",
+        "path": "docs/strategia/IMMAGINIA-FOTO-UPSTREAM.md"
+      },
+      {
+        "status": "??",
+        "path": "docs/strategia/PRINCIPIO-COMMERCIALE-MARCO.md"
+      },
+      {
+        "status": "??",
+        "path": "docs/strategia/compositor-upstream.json"
+      },
+      {
+        "status": "??",
+        "path": "work/P25-executor-review.md"
+      }
+    ]
+  }
+}

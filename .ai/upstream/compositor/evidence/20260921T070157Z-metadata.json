@@ -1,0 +1,276 @@
+{
+  "checked_at_utc": "2026-09-21T07:05:19.007Z",
+  "repository": {
+    "archived": false,
+    "default_branch": "main",
+    "pushed_at": "2026-09-21T05:34:18Z",
+    "updated_at": "2026-09-21T07:01:04Z"
+  },
+  "default_branch_ref": {
+    "object": {
+      "sha": "c39da13b5db11bc8678ec04a7a748e1e0a589244",
+      "type": "commit",
+      "url": "https://api.github.com/repos/robbietilton/Compositor/git/commits/c39da13b5db11bc8678ec04a7a748e1e0a589244"
+    },
+    "ref": "refs/heads/main"
+  },
+  "tags": [
+    {
+      "name": "v1.1.8",
+      "sha": "886d178fedf806712ff26bf479c9b26dbef3ead7"
+    },
+    {
+      "name": "v1.1.7",
+      "sha": "3e4fd6aee68a27616982082e61e4ea5670ff5d33"
+    },
+    {
+      "name": "v1.1.6",
+      "sha": "391042d941e5d31eef2000186e29379c604326e7"
+    },
+    {
+      "name": "v1.1.5",
+      "sha": "9f49d67f58b93411c103769511111dbda3031dd4"
+    },
+    {
+      "name": "v1.1.4",
+      "sha": "f8e54b3bdcd05ae7142cb202c201488d06254dd9"
+    },
+    {
+      "name": "v1.1.3",
+      "sha": "827847c23d1d6477ae7d6811d609e62cdbb4278d"
+    },
+    {
+      "name": "v1.1.2",
+      "sha": "e521ca0cb633c499b028deca5413798133e7dfa6"
+    },
+    {
+      "name": "v1.1.1",
+      "sha": "2e8ebd7f858631c16ba401e0b1fd20d02a47786c"
+    },
+    {
+      "name": "v1.1",
+      "sha": "cdd8eb6a075e0c746cce551365d1e8a03ef7e9a0"
+    },
+    {
+      "name": "v1.0.4",
+      "sha": "8fed2e77b7b16026f2d951759fa40ab68bf2aa11"
+    },
+    {
+      "name": "v1.0.3",
+      "sha": "89dfb565a91f1dee4bc0830e43869a1cd2208166"
+    },
+    {
+      "name": "v1.0.2",
+      "sha": "2ef78cfc9d71ffb67a0bccaae7a64c15117b6a94"
+    },
+    {
+      "name": "v1.0.1",
+      "sha": "77a301877404b347db1ddfcbf773ddb9c55135f3"
+    },
+    {
+      "name": "v1.0",
+      "sha": "5165e1b1d40a893b5322cb228ca7bfdf50581d77"
+    }
+  ],
+  "releases": [
+    {
+      "body": "The Magic Wand is now the Magic tool, with two modes: Wand selects by color as before, and Object traces the outline of whatever you click. Press Tab to switch. Thanks to phototablet for contributing the object selection.",
+      "created_at": "2026-09-21T05:31:36Z",
+      "draft": false,
+      "html_url": "https://github.com/robbietilton/Compositor/releases/tag/v1.1.8",
+      "id": 392716068,
+      "name": "Compositor 1.1.8",
+      "prerelease": false,
+      "published_at": "2026-09-21T05:34:17Z",
+      "tag_name": "v1.1.8",
+      "target_commitish": "main",
+      "updated_at": "2026-09-21T05:34:17Z"
+    },
+    {
+      "body": "Rulers, guides, a layout grid, and snapping. Press Cmd-R for rulers, then drag a guide out of one; View > Snap To chooses what layers snap to. Guides save with the project. Thanks to Ted Lee for contributing this feature.",
+      "created_at": "2026-09-21T04:14:39Z",
+      "draft": false,
+      "html_url": "https://github.com/robbietilton/Compositor/releases/tag/v1.1.7",
+      "id": 392692010,
+      "name": "Compositor 1.1.7",
+      "prerelease": false,
+      "published_at": "2026-09-21T04:17:03Z",
+      "tag_name": "v1.1.7",
+      "target_commitish": "main",
+      "updated_at": "2026-09-21T04:17:03Z"
+    },
+    {
+      "body": "Folders now have their own opacity, which dims everything inside them, and Edit > Keyboard Shortcuts lets you remap the tools.",
+      "created_at": "2026-09-21T01:33:42Z",
+      "draft": false,
+      "html_url": "https://github.com/robbietilton/Compositor/releases/tag/v1.1.6",
+      "id": 392643855,
+      "name": "Compositor 1.1.6",
+      "prerelease": false,
+      "published_at": "2026-09-21T01:35:56Z",
+      "tag_name": "v1.1.6",
+      "target_commitish": "main",
+      "updated_at": "2026-09-21T01:35:56Z"
+    },
+    {
+      "body": "Adds Option-drag duplication of folders and their contents in the Layers panel and on canvas. Refines layer-effect slider ranges while allowing larger typed values, improves effect color swatches, simplifies text-layer labels, and cleans up transform outlines.",
+      "created_at": "2026-09-21T00:43:49Z",
+      "draft": false,
+      "html_url": "https://github.com/robbietilton/Compositor/releases/tag/v1.1.5",
+      "id": 392630123,
+      "name": "Compositor 1.1.5",
+      "prerelease": false,
+      "published_at": "2026-09-21T00:46:23Z",
+      "tag_name": "v1.1.5",
+      "target_commitish": "main",
+      "updated_at": "2026-09-21T00:46:23Z"
+    },
+    {
+      "body": "Compositor 1.1.4",
+      "created_at": "2026-09-20T22:30:52Z",
+      "draft": false,
+      "html_url": "https://github.com/robbietilton/Compositor/releases/tag/v1.1.4",
+      "id": 392596556,
+      "name": "Compositor 1.1.4",
+      "prerelease": false,
+      "published_at": "2026-09-20T22:33:03Z",
+      "tag_name": "v1.1.4",
+      "target_commitish": "main",
+      "updated_at": "2026-09-20T22:33:03Z"
+    },
+    {
+      "body": "Improves Type tool activation and typing performance, including on M1 Macs. Loads the font menu on demand and avoids unnecessary text layout updates while typing.",
+      "created_at": "2026-09-20T20:14:37Z",
+      "draft": false,
+      "html_url": "https://github.com/robbietilton/Compositor/releases/tag/v1.1.3",
+      "id": 392560775,
+      "name": "Compositor 1.1.3",
+      "prerelease": false,
+      "published_at": "2026-09-20T20:17:11Z",
+      "tag_name": "v1.1.3",
+      "target_commitish": "main",
+      "updated_at": "2026-09-20T20:17:11Z"
+    },
+    {
+      "body": "Adds the Soft Light layer blend mode and removes the visual flicker when choosing blend modes from the dropdown.",
+      "created_at": "2026-09-20T19:29:00Z",
+      "draft": false,
+      "html_url": "https://github.com/robbietilton/Compositor/releases/tag/v1.1.2",
+      "id": 392548134,
+      "name": "Compositor 1.1.2",
+      "prerelease": false,
+      "published_at": "2026-09-20T19:31:32Z",
+      "tag_name": "v1.1.2",
+      "target_commitish": "main",
+      "updated_at": "2026-09-20T19:31:32Z"
+    },
+    {
+      "body": "Adds feathered selections with soft edge falloff, adjustable Expand, Contract, and Feather dialogs, and improved selection workflows.",
+      "created_at": "2026-09-20T19:10:28Z",
+      "draft": false,
+      "html_url": "https://github.com/robbietilton/Compositor/releases/tag/v1.1.1",
+      "id": 392543726,
+      "name": "Compositor 1.1.1",
+      "prerelease": false,
+      "published_at": "2026-09-20T19:13:26Z",
+      "tag_name": "v1.1.1",
+      "target_commitish": "main",
+      "updated_at": "2026-09-20T19:13:26Z"
+    },
+    {
+      "body": "Compositor 1.1",
+      "created_at": "2026-09-20T16:35:43Z",
+      "draft": false,
+      "html_url": "https://github.com/robbietilton/Compositor/releases/tag/v1.1",
+      "id": 392498398,
+      "name": "Compositor 1.1",
+      "prerelease": false,
+      "published_at": "2026-09-20T16:38:08Z",
+      "tag_name": "v1.1",
+      "target_commitish": "main",
+      "updated_at": "2026-09-20T16:38:08Z"
+    },
+    {
+      "body": "Compositor 1.0.4",
+      "created_at": "2026-09-18T13:43:49Z",
+      "draft": false,
+      "html_url": "https://github.com/robbietilton/Compositor/releases/tag/v1.0.4",
+      "id": 391509014,
+      "name": "Compositor 1.0.4",
+      "prerelease": false,
+      "published_at": "2026-09-18T13:45:44Z",
+      "tag_name": "v1.0.4",
+      "target_commitish": "main",
+      "updated_at": "2026-09-18T13:45:44Z"
+    },
+    {
+      "body": "Compositor 1.0.3",
+      "created_at": "2026-09-17T16:10:55Z",
+      "draft": false,
+      "html_url": "https://github.com/robbietilton/Compositor/releases/tag/v1.0.3",
+      "id": 390869445,
+      "name": "Compositor 1.0.3",
+      "prerelease": false,
+      "published_at": "2026-09-17T16:12:06Z",
+      "tag_name": "v1.0.3",
+      "target_commitish": "main",
+      "updated_at": "2026-09-17T16:12:06Z"
+    },
+    {
+      "body": "Compositor 1.0.2",
+      "created_at": "2026-09-16T23:05:08Z",
+      "draft": false,
+      "html_url": "https://github.com/robbietilton/Compositor/releases/tag/v1.0.2",
+      "id": 390329673,
+      "name": "Compositor 1.0.2",
+      "prerelease": false,
+      "published_at": "2026-09-16T23:07:09Z",
+      "tag_name": "v1.0.2",
+      "target_commitish": "main",
+      "updated_at": "2026-09-16T23:07:09Z"
+    },
+    {
+      "body": "Compositor 1.0.1",
+      "created_at": "2026-09-16T22:12:35Z",
+      "draft": false,
+      "html_url": "https://github.com/robbietilton/Compositor/releases/tag/v1.0.1",
+      "id": 390309320,
+      "name": "Compositor 1.0.1",
+      "prerelease": false,
+      "published_at": "2026-09-16T22:14:35Z",
+      "tag_name": "v1.0.1",
+      "target_commitish": "main",
+      "updated_at": "2026-09-16T22:14:35Z"
+    },
+    {
+      "body": "Compositor 1.0",
+      "created_at": "2026-09-16T21:57:26Z",
+      "draft": false,
+      "html_url": "https://github.com/robbietilton/Compositor/releases/tag/v1.0",
+      "id": 390300201,
+      "name": "Compositor 1.0",
+      "prerelease": false,
+      "published_at": "2026-09-16T21:57:34Z",
+      "tag_name": "v1.0",
+      "target_commitish": "main",
+      "updated_at": "2026-09-16T21:57:34Z"
+    }
+  ],
+  "tag_refs": [
+    "5165e1b1d40a893b5322cb228ca7bfdf50581d77\trefs/tags/v1.0",
+    "77a301877404b347db1ddfcbf773ddb9c55135f3\trefs/tags/v1.0.1",
+    "2ef78cfc9d71ffb67a0bccaae7a64c15117b6a94\trefs/tags/v1.0.2",
+    "89dfb565a91f1dee4bc0830e43869a1cd2208166\trefs/tags/v1.0.3",
+    "8fed2e77b7b16026f2d951759fa40ab68bf2aa11\trefs/tags/v1.0.4",
+    "cdd8eb6a075e0c746cce551365d1e8a03ef7e9a0\trefs/tags/v1.1",
+    "2e8ebd7f858631c16ba401e0b1fd20d02a47786c\trefs/tags/v1.1.1",
+    "e521ca0cb633c499b028deca5413798133e7dfa6\trefs/tags/v1.1.2",
+    "827847c23d1d6477ae7d6811d609e62cdbb4278d\trefs/tags/v1.1.3",
+    "f8e54b3bdcd05ae7142cb202c201488d06254dd9\trefs/tags/v1.1.4",
+    "9f49d67f58b93411c103769511111dbda3031dd4\trefs/tags/v1.1.5",
+    "391042d941e5d31eef2000186e29379c604326e7\trefs/tags/v1.1.6",
+    "3e4fd6aee68a27616982082e61e4ea5670ff5d33\trefs/tags/v1.1.7",
+    "886d178fedf806712ff26bf479c9b26dbef3ead7\trefs/tags/v1.1.8"
+  ],
+  "pagination": "gh api --paginate, per_page100, exit0 su release e tag; ls-remote completo come confronto indipendente"
+}

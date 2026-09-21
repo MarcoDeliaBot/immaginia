@@ -1,0 +1,76 @@
+{
+  "schema_version": 1,
+  "writer_version": "1.2.0",
+  "created_at": "2026-09-20T14:27:07.392753+00:00",
+  "project": "C:\\Users\\Marco\\ZCodeProject\\immaginia",
+  "run": "codex-20260920-immaginia-opportunita",
+  "agent": "Codex",
+  "phase": "in-progress",
+  "state": {
+    "objective": "Aggiornare la conoscenza di Immaginia leggendo GitHub, i documenti sul disco, la roadmap e il cantiere, per discutere poi con Marco una sua opportunita.",
+    "constraints": [
+      "La richiesta attuale riguarda la comprensione del progetto: nessun intervento sul prodotto o pubblicazione.",
+      "Rispondere in italiano semplice; non anticipare una proposta prima che Marco descriva l'opportunita.",
+      "Registrare la richiesta del giorno in docs/RICHIESTE-DI-MARCO.md con identificativo P20; non inventare una nuova funzione di roadmap.",
+      "Nessun segreto letto, nessuna interrogazione del database, nessun test o servizio avviato."
+    ],
+    "completed": [
+      "Letta la skill project-continuity; checkpoint iniziale salvato nella directory della conversazione prima del fetch.",
+      "Individuata la copia attuale Windows C:/Users/Marco/ZCodeProject/immaginia: main pulito a 09b20a3e78867f893186432c41bf585f28cb40e9.",
+      "Git fetch sul Linux: origin/main 09b20a3e7; main locale Linux ancora 2443776b1 del 16/9, non aggiornato o modificato.",
+      "Verificato personalmente api/health della produzione il 20/9 alle 14:18:42 UTC: status ok, revision 09b20a3e7886, uguale a GitHub e Windows.",
+      "Letti diario CONTINUA, indice documenti, storia recente di GitHub, decisioni del 18/9 e registro richieste; agenti leggono roadmap, cantiere e strategia.",
+      "Recuperato il checkpoint completo dell'agente codex-staging-editor-20260920-hd nella copia Windows.",
+      "Registrata P20 del 20/9/2026 nel registro Windows, come richiesta conoscitiva senza nuova voce di sviluppo; annotazione locale non pubblicata.",
+      "Lettura del codice: piani Gratis/Pro/Ultra, listino e quote 40/400/1200 ancora per operazione; consumo-ai.ts somma n senza pesi, confermando che la decisione crediti del 18/9 non e ancora implementata in questo main.",
+      "Letto il primo nucleo Hub con permessi chiusi di default e runtime plugin: controllo dei gesti dichiarati, non isolamento da JavaScript ostile.",
+      "Letti i principi grafici e strategici: minimalismo funzionale, opzioni progressive; strategia del 6/9 propone freelance/piccoli studi come ipotesi, non segmento gia scelto.",
+      "Confermati dagli agenti: cantiere del 12/9, diario fino al 18/9 aggiornato il 20/9; lettere 421-427 con decisioni recenti; sei rami residui nel giro fusioni; DOVE-SIAMO dichiara 117 attivita attive ma contiene righe storiche.",
+      "Ricognizione richiesta conclusa. P20 aggiornata con esito della lettura; verificato nuovamente git diff --check.",
+      "Acquisita sintesi agente foto_template: roadmap e cantiere hanno righe superate (Magic Start gia montato, dialoghi Remix presenti, quota Ultra 1200 nel codice). Non usare vecchie celle come elenco di funzioni da rifare.",
+      "Strategia del 6/9: 40 opportunita, sei percorsi e pilota qualitativo di 12 persone sono proposte. Ipotesi freelance/piccoli studi: brief, varianti, revisione, consegna e aggiornamento. Nessuna convalida commerciale ricavabile da quella lettura.",
+      "Funzioni e progressi riportati nel diario recente: 214 template generati, 60 layout, sei hero, emoji, Magic Start in 36 lingue, migliorie video, cornici, stampa e prezzi localizzati. Test citati nei documenti non rieseguiti.",
+      "Decisioni 18/9: crediti 0,015 euro e quote 40/400/1200, minimo 1 per operazione a consumo; gratis costo zero con freno 500 al giorno; budget prodotto 100 euro mensili; storicizzazione provenienza, avviso conflitto fra due schede, Photobook da montare, catalogo cinque lingue e raster permanente. Sono incarichi, non ricevute di esecuzione.",
+      "GitHub e sito oggi allineati. Solo il workspace Linux e indietro; lasciato intatto. Nessuna vecchia consegna e stata ripetuta."
+    ],
+    "decisions": [
+      "La scheda cantiere e del 12/9: le attese vanno confrontate con le decisioni del 18/9, lettere 421-427.",
+      "Le decisioni approvate non dimostrano esecuzione. La risposta health dimostra la revisione servita, non il collaudo di tutte le funzioni.",
+      "Non rifare la rimozione del pulsante flottante: gia consegnata e verificata online nella precedente fase del 9/9.",
+      "Distinguere ambizione internazionale dal perimetro commerciale attuale: la roadmap dice mercato mondiale; il 18/9 Marco rifiuta il secondo mercato e mantiene euro-Italia per ora.",
+      "Il basso uso AI citato dal diario del 17/9 (due utenti in quattro mesi) e una misura storica riferita da ZCode; non e una nuova analisi svolta qui e non descrive tutti gli utenti del sito.",
+      "Il prossimo intervento e una conversazione: ascoltare l opportunita di Marco prima di suggerire azioni o cambiare prodotto."
+    ],
+    "in_progress": [
+      "Aggiornamento del contesto completato; attesa della descrizione dell opportunita da parte di Marco."
+    ],
+    "changed_files": [
+      "docs/RICHIESTE-DI-MARCO.md: aggiunta soltanto P20 (due righe nel diff).",
+      ".ai/handoff/codex-20260920-immaginia-opportunita/ e viste generate; checkpoint agente distinto preservato."
+    ],
+    "verification": [
+      "checkpoint inspect sulla copia Windows: ramo main, HEAD 09b20a3e78867f893186432c41bf585f28cb40e9, changed_files vuoto.",
+      "API health produzione letta direttamente. Nessun nuovo screenshot o test funzionale in questa ricognizione.",
+      "git diff --check riuscito dopo P20; unica differenza versionata docs/RICHIESTE-DI-MARCO.md, 2 inserimenti. Avviso Git LF/CRLF, nessun errore nel contenuto.",
+      "Ricerca iniziale quota-ai.ts lato server: percorso assente. Ritrovato il modulo corretto src/lib/server/consumo-ai.ts con rg e letto; nessuna modifica necessaria.",
+      "Stato finale: main 09b20a3e7; modificato soltanto docs/RICHIESTE-DI-MARCO.md con P20; directory .ai non versionata. Nessun commit o push eseguito, nessun servizio o test avviato."
+    ],
+    "blockers": [],
+    "next_steps": [
+      "Ascoltare l opportunita e ragionare con Marco usando il contesto verificato. Nessuna pubblicazione o modifica di prodotto in coda da questa richiesta."
+    ]
+  },
+  "git": {
+    "available": true,
+    "repository": "C:/Users/Marco/ZCodeProject/immaginia",
+    "branch": "main",
+    "head": "09b20a3e78867f893186432c41bf585f28cb40e9",
+    "status_available": true,
+    "changed_files": [
+      {
+        "status": " M",
+        "path": "docs/RICHIESTE-DI-MARCO.md"
+      }
+    ]
+  }
+}
