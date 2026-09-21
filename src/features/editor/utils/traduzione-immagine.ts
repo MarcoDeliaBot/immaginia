@@ -56,6 +56,16 @@ export const MIN_DIMENSIONE = 13;
 
 const NEGAZIONI = ["non", "not", "no", "nicht", "nie", "sin", "senza", "without", "jamais", "aucun"];
 
+// 446, collaudo it→ar→ja: le negazioni degli ALFABETI fuori dal latino non
+// sono parole staccate (il giapponese non ha spazi) o non erano in lista
+// (l'arabo): una traduzione FEDELE veniva respinta come «negazione persa».
+// Si cercano dentro il testo compatto — solo quando l'ORIGINALE negava.
+const NEGAZIONI_SENZA_SPAZI = [
+  "ない", "なく", "ません", "なかった", "ぬ",
+  "不", "没", "无", "非",
+  "لا", "ليس", "لست", "لم", "لن", "بدون",
+];
+
 function numeriDi(testo: string): string[] {
   return testo.match(/\d+(?:[.,]\d+)?/g) ?? [];
 }
@@ -78,6 +88,10 @@ function nomiPropriDi(testo: string): string[] {
   const parole = testo.split(/\s+/);
   const nomi: string[] = [];
   parole.forEach((p, i) => {
+    // 446: l'articolo apostrofato («l'offerta») letto dall'OCR con la
+    // maiuscola («I'offerta») non è un nome proprio — altrimenti il fantasma
+    // «Iofferta» respinge ogni traduzione fedele di quella casella.
+    if (/^[\p{Lu}]['’]/u.test(p)) return;
     const pulita = p.replace(/[^\p{L}\p{N}'-]/gu, "");
     if (i > 0 && pulita.length >= 2 && /^\p{Lu}/u.test(pulita)) {
       nomi.push(pulita);
@@ -88,7 +102,9 @@ function nomiPropriDi(testo: string): string[] {
 
 function haNegazione(testo: string): boolean {
   const parole = testo.toLowerCase().split(/[^\p{L}]+/u).filter(Boolean);
-  return parole.some((p) => NEGAZIONI.includes(p));
+  if (parole.some((p) => NEGAZIONI.includes(p))) return true;
+  const compatto = testo.toLowerCase().replace(/\s+/g, "");
+  return NEGAZIONI_SENZA_SPAZI.some((n) => compatto.includes(n));
 }
 
 /**
@@ -133,10 +149,16 @@ export function adattaDimensione(
   box: CasellaRilevata["box"],
   dimensioneBase: number,
 ): { dimensione: number; esito: "entra" | "stringendo" | "non-entra" } {
+  // 446, collaudo it→ja: i glifi CJK (e i kana) occupano circa UN em, i
+  // latini ~0,55 — la stima con un solo fattore diceva «entra» al giapponese
+  // che invece sporgeva oltre il bordo dello sfondo.
+  const fattura = /[\u3040-\u30FF\u3400-\u9FFF\uF900-\uFAFF\uAC00-\uD7AF]/u.test(testo) ? 1.0 : 0.55;
   const misura = (d: number) => {
     const righeDisponibili = Math.max(1, Math.floor(box.altezza / (d * 1.2)));
-    const perRiga = Math.max(4, Math.floor(box.larghezza / (d * 0.55)));
-    const parole = testo.split(/\s+/).filter(Boolean);
+    const perRiga = Math.max(4, Math.floor(box.larghezza / (d * fattura)));
+    // Il giapponese (e il cinese) non ha spazi: una «parola» unica lunga
+    // quanto il testo sembrava sempre entrare. Lì l'unità è il carattere.
+    const parole = fattura === 1.0 ? Array.from(testo) : testo.split(/\s+/).filter(Boolean);
     let righe = 1;
     let corrente = 0;
     for (const parola of parole) {
