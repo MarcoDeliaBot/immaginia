@@ -198,6 +198,44 @@ template-generati 5/5 + builtin-differito 6/6. Duplicati registrati: voci
 335 (già in main), 122 (arresto, le 4 decisioni aspettano Marco), 9-A2 (già
 fusa stamani). Suite al commit, coerenza **1047/1047**.
 
+## 21 settembre 2026 — Sei consegne del gemello 2 fuse (440-445): il bilancio dice che Ultra è in perdita in ogni scenario, il limitatore distribuito è già costruito, e TRE notizie che cambiano le premesse
+
+**440 — BILANCIO PREVISIONALE** (voce 69: il documento che nessuno aveva mai
+scritto, ogni numero con la fonte). Contraddizione dichiarata in cima
+(quote 40/160/400 della lettera contro la decisione 18/9 40/400/1200 — usati
+entrambi, come chiesto). I numeri: margine Free sempre negativo; Pro rinnovo
++1,42 € realistico senza video, NEGATIVO con video; **Ultra in perdita in
+OGNI scenario** (−4,70 realistico senza video, −104,84 peggior caso). A N
+utenti ogni mix è in perdita a ogni scala col video acceso (mix A a 10.000:
+−21.188 €) — il freno video e la valvola 100 € tengono il danno entro tetto.
+PAREGGIO: 13 utenti Pro (oggi) o 5 (crediti 40/160/400). **441 — il
+limitatore distribuito è GIÀ TUTTO IN MAIN**: i tre rami sospetti assorbiti
+(127 fusa, 258 superata e rinumerata 0013, 228 ortogonale) — si accende in
+produzione con RATE_LIMIT_STORE=postgres senza deploy; il rosso residuo
+chiede un adapter redis/upstash: dipendenza nuova, decisione di Marco.
+**442 — l'import PPTX c'è e vive**: il ramo 314 è già antenato di main
+(fuso nel giro del 18/9), prova a mano riuscita (testi, forme; tabelle e
+grafici scartati con avviso onesto), zero dipendenze, budget PASS — da
+chiudere la riga «reintegrare» nel registro. **443 — la cattura delle
+campagne consegna CON ARRESTO**: campagna-cattura.ts (utm+ref puliti, tetto
+200 caratteri, null senza campagna) + prove 8/8; la REGISTRAZIONE aspetta la
+colonna (proposta: tabella user_campagna) e il riquadro Admin la aspetta —
+la migrazione tocca al rito 194. Cookie dichiarato al carattere: nessun
+identificativo, 30 giorni, SameSite=Lax. **444 — anche i due rami della
+voce 61 sono già in main** (trappola: ref locale invecchiato — regola
+nuova: si misura contro origin/main fetchato); la tranche 2 è definita dal
+codice (fase tripla, 7 hook su client RPC Hono, residui); il criterio rosso
+misura una quinta cosa MAI iniziata. **445 — il riflusso di formato
+collaudato dal vivo**: tre cambi formato (9:16, 16:9, A4) tutti within-bounds,
+zero sovrapposizioni, zero cure; quinto criterio falso-negativo per i
+percorsi Windows. LE DECISIONI CUMULATIVE per Marco: (1) voce 117 A/B
+(raccomandata B); (2) voce 121 tre devDependencies CJK; (3) voce 156 chiave
+OpenRouter; (4) voce 151 modello autorizzativo; (5) Immaginia Foto tranche 0
+(sblocca la 449); (6) voce 10 adapter redis/upstash — e in ogni caso
+l'env RATE_LIMIT_STORE=postgres su Vercel per accendere il limitatore;
+(7) voce 61: criterio staccato o tranche 3, e Hono RPC legittimo o delega;
+(8) voce 89: sì alla tabella user_campagna (migrazione + riquadro Admin).
+
 ## 21 settembre 2026 — Ancora tre consegne fuse (446 collaudo in tre alfabeti, 447 misura voce 117, 448 arresto-misura CJK); la 449 aspetta il sì; CINQUE decisioni ora sul tavolo di Marco
 
 **446 — la traduzione delle immagini collaudata DAL VIVO in tre alfabeti**
