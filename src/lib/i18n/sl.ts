@@ -3335,5 +3335,10 @@ export const sl: Record<TranslationKey, string> = {
   "video.anima.nota": "Premika se kadar, ne fotografija: lastno gibanje kamere, brez modela AI.",
   "video.anima.zoom.attesa": "Povečave še ni mogoče izvoziti: izvožena datoteka za zdaj ohrani samo premikanje.",
   "video.anima.pan.attesa": "Ta fotografija že izpolnjuje širino okvirja: ni prostora za premikanje.",
+  "home.numeri.titolo": "Immaginia in numbers",
+  "home.numeri.template": "{n} ready-to-edit templates",
+  "home.numeri.lingue": "{n} interface languages",
+  "home.numeri.coppie": "{n} typographic pairings",
+  "home.numeri.operazioni": "{n} AI operations",
 };
 

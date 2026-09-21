@@ -3335,5 +3335,10 @@ export const be: Record<TranslationKey, string> = {
   "video.anima.nota": "Рухаецца кадр, а не фота: рух камеры, створаны тут, без ІІ-мадэлі.",
   "video.anima.zoom.attesa": "Зум пакуль не экспартуецца: у экспартаваным файле застаецца толькі панарама.",
   "video.anima.pan.attesa": "Гэта фота ўжо запаўняе шырыню кадра: няма месца для панарамы.",
+  "home.numeri.titolo": "Immaginia in numbers",
+  "home.numeri.template": "{n} ready-to-edit templates",
+  "home.numeri.lingue": "{n} interface languages",
+  "home.numeri.coppie": "{n} typographic pairings",
+  "home.numeri.operazioni": "{n} AI operations",
 };
 

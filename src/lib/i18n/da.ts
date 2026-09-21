@@ -3335,5 +3335,10 @@ export const da: Record<TranslationKey, string> = {
   "video.anima.nota": "Rammen bevæger sig, ikke fotoet: kamerabevægelse bygget her, ingen AI-model.",
   "video.anima.zoom.attesa": "Zoom kan endnu ikke eksporteres: den eksporterede fil indeholder foreløbig kun panorering.",
   "video.anima.pan.attesa": "Dette foto fylder allerede ramens bredde: der er ikke plads til panorering.",
+  "home.numeri.titolo": "Immaginia in numbers",
+  "home.numeri.template": "{n} ready-to-edit templates",
+  "home.numeri.lingue": "{n} interface languages",
+  "home.numeri.coppie": "{n} typographic pairings",
+  "home.numeri.operazioni": "{n} AI operations",
 };
 

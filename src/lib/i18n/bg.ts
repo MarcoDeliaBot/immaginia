@@ -3335,5 +3335,10 @@ export const bg: Record<TranslationKey, string> = {
   "video.anima.nota": "Движи се кадърът, не снимката: движение на камера, направено тук, без AI модел.",
   "video.anima.zoom.attesa": "Приближаването все още не се експортира: експортираният файл засега пази само панорамирането.",
   "video.anima.pan.attesa": "Тази снимка вече запълва ширината на кадъра: няма място за панорамиране.",
+  "home.numeri.titolo": "Immaginia in numbers",
+  "home.numeri.template": "{n} ready-to-edit templates",
+  "home.numeri.lingue": "{n} interface languages",
+  "home.numeri.coppie": "{n} typographic pairings",
+  "home.numeri.operazioni": "{n} AI operations",
 };
 

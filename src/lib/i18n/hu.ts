@@ -3335,5 +3335,10 @@ export const hu: Record<TranslationKey, string> = {
   "video.anima.nota": "A keret mozog, nem a fotó: saját kameramozgás, AI-modell nélkül.",
   "video.anima.zoom.attesa": "A nagyítást még nem lehet exportálni: az exportált fájl egyelőre csak a panorámát tartja.",
   "video.anima.pan.attesa": "Ez a fotó már kitölti a keret szélességét: nincs hely a panorámának.",
+  "home.numeri.titolo": "Immaginia in numbers",
+  "home.numeri.template": "{n} ready-to-edit templates",
+  "home.numeri.lingue": "{n} interface languages",
+  "home.numeri.coppie": "{n} typographic pairings",
+  "home.numeri.operazioni": "{n} AI operations",
 };
 

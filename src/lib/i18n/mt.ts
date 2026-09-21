@@ -3335,5 +3335,10 @@ export const mt: Record<TranslationKey, string> = {
   "video.anima.nota": "Imiss il-panoramika, mhux il-foto: moviment ta' kamera magħmul hawn, bla mudell ta' AI.",
   "video.anima.zoom.attesa": "Iż-żoom għadu ma jistax jiġi esportat: il-fajl esportat għalissa jżomm biss il-pan.",
   "video.anima.pan.attesa": "Din il-foto timla diġà l-wisa' tal-qafas: m'hemmx spazju għall-pan.",
+  "home.numeri.titolo": "Immaginia in numbers",
+  "home.numeri.template": "{n} ready-to-edit templates",
+  "home.numeri.lingue": "{n} interface languages",
+  "home.numeri.coppie": "{n} typographic pairings",
+  "home.numeri.operazioni": "{n} AI operations",
 };
 

@@ -3335,5 +3335,10 @@ export const ga: Record<TranslationKey, string> = {
   "video.anima.nota": "Bogann an fráma, ní an ghriangraf: gluaiseacht ceamara déanta anseo, gan múnla AI.",
   "video.anima.zoom.attesa": "Ní féidir an zúmáil a easpórtáil go fóill: coimeádann an comhad easpórtáilte an pan amháin faoi láthair.",
   "video.anima.pan.attesa": "Líonann an ghriangraf seo leithead an fhráma cheana féin: níl aon spás le pan a dhéanamh.",
+  "home.numeri.titolo": "Immaginia in numbers",
+  "home.numeri.template": "{n} ready-to-edit templates",
+  "home.numeri.lingue": "{n} interface languages",
+  "home.numeri.coppie": "{n} typographic pairings",
+  "home.numeri.operazioni": "{n} AI operations",
 };
 

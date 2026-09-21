@@ -496,5 +496,10 @@ export const en = {
   "aiCanvas.tipoCorpo": "Body",
   "aiCanvas.tipoForma": "Shape",
   "aiCanvas.tipoImmagine": "Image",
+  "home.numeri.titolo": "Immaginia in numbers",
+  "home.numeri.template": "{n} ready-to-edit templates",
+  "home.numeri.lingue": "{n} interface languages",
+  "home.numeri.coppie": "{n} typographic pairings",
+  "home.numeri.operazioni": "{n} AI operations",
 } as const;
 

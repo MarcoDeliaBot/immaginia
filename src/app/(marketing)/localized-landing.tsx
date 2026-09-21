@@ -16,6 +16,7 @@ import { applicaEditorialeCompleto } from "@/lib/landing-editorial";
 import { db } from "@/db/drizzle";
 import { projects } from "@/db/schema";
 import { BUILTIN_TEMPLATES } from "@/features/editor/data/builtin-templates";
+import { sezioneNumeriVeri } from "@/features/marketing/numeri-veri-home";
 import {
   landingDirection,
   landingLocale,
@@ -196,6 +197,13 @@ export async function LocalizedLandingPage({
   html = html.replace(
     /<section class="sec container" id="template"[\s\S]*?<\/section>/,
     () => renderTemplateSection(templates, templateDestination),
+  );
+  // VOCE 25 (lettera 436): il blocco «I numeri di Immaginia» — quattro cifre
+  // contate dalle fonti del prodotto (mai scritte a mano), subito prima dei
+  // template che le dimostrano.
+  html = html.replace(
+    /<section class="sec container" id="template"/,
+    () => `${sezioneNumeriVeri(locale)}<section class="sec container" id="template"`,
   );
   html = html.replaceAll("4.000+ template", `${templates.count} template reali`);
   html = localizeLandingHtml(html, locale, templates.count);
