@@ -46,6 +46,14 @@ body {
        il grigio chiaro del tema e cadrebbe a 3,35. Misurato: 6,70. */
     --palcoscenico: #1B1B1F;
     --su-palcoscenico: #94A3B8;
+    /* LETTERA 434 (voce 201→198): le due gradazioni del testo sul
+       palcoscenico, per dare gerarchia a secondoario e terziario che oggi
+       condividono lo stesso grigio. Stessa famiglia e stessa condizione del
+       token sopra: fissi fuori dai due temi,consumati come colore intero
+       (var(--...)), contrasto misurato ≥ 4,5 sul fondo delle pagine
+       strumento (#0f1115): secondario 10,53, terziario 5,28. */
+    --su-palcoscenico-secondario: #B8C2D4;
+    --su-palcoscenico-terziario: #7E8899;
 
     /* ── LA CARTA SOTTO UN CODICE DA LEGGERE (voce 132) ──
      * Il bianco che un QR o un codice a barre PRETENDE sotto e attorno a se'
