@@ -3696,7 +3696,7 @@ export default function VideoStudioPage() {
                   >
                     <span
                       className={cn(
-                        "absolute top-0.5 size-5 rounded-full bg-primary-foreground shadow transition-all",
+                        "absolute top-0.5 size-5 rounded-full bg-su-scuro shadow transition-all",
                         sel.fade ? "left-[22px]" : "left-0.5",
                       )}
                     />
@@ -3731,7 +3731,7 @@ export default function VideoStudioPage() {
                       >
                         <span
                           className={cn(
-                            "absolute top-0.5 size-5 rounded-full bg-primary-foreground shadow transition-all",
+                            "absolute top-0.5 size-5 rounded-full bg-su-scuro shadow transition-all",
                             sel.transition ? "left-[22px]" : "left-0.5",
                           )}
                         />

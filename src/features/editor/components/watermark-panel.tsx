@@ -247,7 +247,7 @@ export const WatermarkPanel = ({ editor }: { editor: Editor | undefined }) => {
         <Repeat2 className="size-4" />
         <span className="flex-1 text-left">{t("watermark.repeat")}</span>
         <span className={cn("h-5 w-9 rounded-full p-0.5 transition", repeat ? "bg-primary" : "bg-muted-foreground/30")}>
-          <span className={cn("block size-4 rounded-full bg-primary-foreground transition", repeat && "translate-x-4")} />
+          <span className={cn("block size-4 rounded-full bg-su-scuro transition", repeat && "translate-x-4")} />
         </span>
       </button>
 

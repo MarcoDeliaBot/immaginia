@@ -333,7 +333,7 @@ export const SubtitlesPanel = ({
         >
           <span
             className={cn(
-              "absolute top-0.5 size-5 rounded-full bg-primary-foreground shadow transition-all",
+              "absolute top-0.5 size-5 rounded-full bg-su-scuro shadow transition-all",
               burn ? "left-[22px]" : "left-0.5",
             )}
           />
