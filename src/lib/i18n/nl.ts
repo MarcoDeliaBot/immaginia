@@ -3335,5 +3335,10 @@ export const nl: Record<TranslationKey, string> = {
   "video.anima.nota": "Het kader beweegt, niet de foto: eigen camerabeweging, geen AI-model.",
   "video.anima.zoom.attesa": "Zoom is nog niet exporteerbaar: het geëxporteerde bestand bevat voorlopig alleen de pan.",
   "video.anima.pan.attesa": "Deze foto vult de framebreedte al: er is geen ruimte om te pannen.",
+  "home.numeri.titolo": "Immaginia in numbers",
+  "home.numeri.template": "{n} ready-to-edit templates",
+  "home.numeri.lingue": "{n} interface languages",
+  "home.numeri.coppie": "{n} typographic pairings",
+  "home.numeri.operazioni": "{n} AI operations",
 };
 

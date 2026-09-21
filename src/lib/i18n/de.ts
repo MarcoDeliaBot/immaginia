@@ -3335,5 +3335,10 @@ export const de: Record<TranslationKey, string> = {
   "video.anima.nota": "Der Bildausschnitt bewegt sich, nicht das Foto: hauseigene Kamerabewegung, kein KI-Modell.",
   "video.anima.zoom.attesa": "Zoom ist noch nicht exportierbar: die exportierte Datei enthält vorerst nur den Schwenk.",
   "video.anima.pan.attesa": "Dieses Foto füllt die Bildbreite bereits: für einen Schwenk bleibt kein Raum.",
+  "home.numeri.titolo": "Immaginia in numbers",
+  "home.numeri.template": "{n} ready-to-edit templates",
+  "home.numeri.lingue": "{n} interface languages",
+  "home.numeri.coppie": "{n} typographic pairings",
+  "home.numeri.operazioni": "{n} AI operations",
 };
 

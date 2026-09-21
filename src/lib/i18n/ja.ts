@@ -3342,5 +3342,10 @@ export const ja: Record<TranslationKey, string> = {
   "video.anima.nota": "動くのはフレームで、写真ではありません:自社実装のカメラワークで、AIモデルは使いません。",
   "video.anima.zoom.attesa": "ズームはまだ書き出せません:書き出されるファイルには今のところパンだけが残ります。",
   "video.anima.pan.attesa": "この写真はすでにフレームの幅を埋めています:パンを動かす余地がありません。",
+  "home.numeri.titolo": "Immaginia in numbers",
+  "home.numeri.template": "{n} ready-to-edit templates",
+  "home.numeri.lingue": "{n} interface languages",
+  "home.numeri.coppie": "{n} typographic pairings",
+  "home.numeri.operazioni": "{n} AI operations",
 };
 

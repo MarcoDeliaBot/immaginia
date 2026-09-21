@@ -3332,5 +3332,10 @@ export const sq: Record<TranslationKey, string> = {
   "video.anima.nota": "Lëviz kornizimi, jo fotoja: lëvizje kamere e bërë këtu, pa model AI.",
   "video.anima.zoom.attesa": "Zumi ende nuk eksportohet: skedari i eksportuar mban për tani vetëm panoramimin.",
   "video.anima.pan.attesa": "Kjo foto e mbush tashmë gjerësinë e kornizës: s'ka hapësirë për panoramim.",
+  "home.numeri.titolo": "Immaginia in numbers",
+  "home.numeri.template": "{n} ready-to-edit templates",
+  "home.numeri.lingue": "{n} interface languages",
+  "home.numeri.coppie": "{n} typographic pairings",
+  "home.numeri.operazioni": "{n} AI operations",
 };
 

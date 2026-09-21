@@ -3335,5 +3335,10 @@ export const lv: Record<TranslationKey, string> = {
   "video.anima.nota": "Kustas kadrs, ne fotogrāfija: kameras kustība, bez AI modeļa.",
   "video.anima.zoom.attesa": "Tālummaiņu vēl nevar eksportēt: eksportētais fails pagaidām saglabā tikai panoramēšanu.",
   "video.anima.pan.attesa": "Šī fotogrāfija jau aizpilda kadra platumu: nav vietas panoramēšanai.",
+  "home.numeri.titolo": "Immaginia in numbers",
+  "home.numeri.template": "{n} ready-to-edit templates",
+  "home.numeri.lingue": "{n} interface languages",
+  "home.numeri.coppie": "{n} typographic pairings",
+  "home.numeri.operazioni": "{n} AI operations",
 };
 

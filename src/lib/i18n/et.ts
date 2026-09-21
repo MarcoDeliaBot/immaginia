@@ -3335,5 +3335,10 @@ export const et: Record<TranslationKey, string> = {
   "video.anima.nota": "Liigub kaader, mitte foto: siin valmistatud kaameraliigutus, ilma AI-mudelita.",
   "video.anima.zoom.attesa": "Suurendust ei saa veel eksportida: eksporditud fail hoiab praegu ainult panoraama.",
   "video.anima.pan.attesa": "See foto täidab raami laiuse juba: panoreerimiseks ei jää ruumi.",
+  "home.numeri.titolo": "Immaginia in numbers",
+  "home.numeri.template": "{n} ready-to-edit templates",
+  "home.numeri.lingue": "{n} interface languages",
+  "home.numeri.coppie": "{n} typographic pairings",
+  "home.numeri.operazioni": "{n} AI operations",
 };
 

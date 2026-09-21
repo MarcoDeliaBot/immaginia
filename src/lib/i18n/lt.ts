@@ -3335,5 +3335,10 @@ export const lt: Record<TranslationKey, string> = {
   "video.anima.nota": "Juda kadras, ne fotografija: kameros judesys sukurtas čia, be AI modelio.",
   "video.anima.zoom.attesa": "Priartinimo kol kas negalima eksportuoti: eksportuotame faile lieka tik panorama.",
   "video.anima.pan.attesa": "Ši fotografija jau užpildo kadro plotį: nėra vietos panoramai.",
+  "home.numeri.titolo": "Immaginia in numbers",
+  "home.numeri.template": "{n} ready-to-edit templates",
+  "home.numeri.lingue": "{n} interface languages",
+  "home.numeri.coppie": "{n} typographic pairings",
+  "home.numeri.operazioni": "{n} AI operations",
 };
 

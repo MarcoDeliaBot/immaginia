@@ -3335,5 +3335,10 @@ export const is: Record<TranslationKey, string> = {
   "video.anima.nota": "Það er ramminn sem hreyfist, ekki ljósmyndin: kameruhreyfing gerð hér, engu AI-líkani.",
   "video.anima.zoom.attesa": "Ekki er enn hægt að flytja aðdráttinn út: sú skrá sem fæst út heldur aðeins panoreringu í bili.",
   "video.anima.pan.attesa": "Þetta ljósmynd fyllir nú þegar breidd rammans: ekkert rúm er fyrir panoreringu.",
+  "home.numeri.titolo": "Immaginia in numbers",
+  "home.numeri.template": "{n} ready-to-edit templates",
+  "home.numeri.lingue": "{n} interface languages",
+  "home.numeri.coppie": "{n} typographic pairings",
+  "home.numeri.operazioni": "{n} AI operations",
 };
 

@@ -3342,5 +3342,10 @@ export const zh: Record<TranslationKey, string> = {
   "video.anima.nota": "移动的是取景框，不是照片：内部生成的镜头运动，不使用 AI 模型。",
   "video.anima.zoom.attesa": "缩放暂无法导出：导出的文件暂时只保留平移。",
   "video.anima.pan.attesa": "这张照片已填满画框宽度：没有可供平移的空间。",
+  "home.numeri.titolo": "Immaginia in numbers",
+  "home.numeri.template": "{n} ready-to-edit templates",
+  "home.numeri.lingue": "{n} interface languages",
+  "home.numeri.coppie": "{n} typographic pairings",
+  "home.numeri.operazioni": "{n} AI operations",
 };
 

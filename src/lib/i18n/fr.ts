@@ -3332,5 +3332,10 @@ export const fr: Record<TranslationKey, string> = {
   "video.anima.nota": "C'est le cadrage qui bouge, pas la photo : mouvement de caméra maison, sans modèle d'IA.",
   "video.anima.zoom.attesa": "Le zoom n'est pas encore exportable : le fichier exporté ne garde pour l'instant que le panoramique.",
   "video.anima.pan.attesa": "Cette photo remplit déjà la largeur du cadre : pas de place pour un panoramique.",
+  "home.numeri.titolo": "Immaginia in numbers",
+  "home.numeri.template": "{n} ready-to-edit templates",
+  "home.numeri.lingue": "{n} interface languages",
+  "home.numeri.coppie": "{n} typographic pairings",
+  "home.numeri.operazioni": "{n} AI operations",
 };
 

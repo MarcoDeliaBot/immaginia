@@ -3335,5 +3335,10 @@ export const it: Record<TranslationKey, string> = {
   "video.anima.nota": "Si muove l'inquadratura, non la foto: movimento di camera fatto in casa, nessun modello AI.",
   "video.anima.zoom.attesa": "Lo zoom non è ancora esportabile: per ora il file esportato mantiene solo la panoramica.",
   "video.anima.pan.attesa": "Questa foto riempie già la larghezza della cornice: non c'è spazio per la panoramica.",
+  "home.numeri.titolo": "I numeri di Immaginia",
+  "home.numeri.template": "{n} template modificabili",
+  "home.numeri.lingue": "{n} lingue dell'interfaccia",
+  "home.numeri.coppie": "{n} coppie tipografiche",
+  "home.numeri.operazioni": "{n} operazioni AI",
 };
 

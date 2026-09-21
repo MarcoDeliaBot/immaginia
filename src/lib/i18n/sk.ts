@@ -3335,5 +3335,10 @@ export const sk: Record<TranslationKey, string> = {
   "video.anima.nota": "Pohybuje sa záber, nie fotografia: vlastný pohyb kamery, bez modelu AI.",
   "video.anima.zoom.attesa": "Priblíženie sa zatiaľ nedá exportovať: exportovaný súbor si ponechá len posun.",
   "video.anima.pan.attesa": "Táto fotografia už vyplňuje šírku rámu: na posun nie je miesto.",
+  "home.numeri.titolo": "Immaginia in numbers",
+  "home.numeri.template": "{n} ready-to-edit templates",
+  "home.numeri.lingue": "{n} interface languages",
+  "home.numeri.coppie": "{n} typographic pairings",
+  "home.numeri.operazioni": "{n} AI operations",
 };
 

@@ -3335,5 +3335,10 @@ export const eu: Record<TranslationKey, string> = {
   "video.anima.nota": "Markoa mugitzen da, ez argazkia: bertan egindako kamera-mugimendua, AA modelorik gabe.",
   "video.anima.zoom.attesa": "Zooma oraindik ezin da esportatu: esportatutako fitxategiak panoramika bakarrik gordetzen du.",
   "video.anima.pan.attesa": "Argazki honek markoaren zabalera betetzen du dagoeneko: ez dago lekurik panoramikarako.",
+  "home.numeri.titolo": "Immaginia in numbers",
+  "home.numeri.template": "{n} ready-to-edit templates",
+  "home.numeri.lingue": "{n} interface languages",
+  "home.numeri.coppie": "{n} typographic pairings",
+  "home.numeri.operazioni": "{n} AI operations",
 };
 

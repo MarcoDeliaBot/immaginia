@@ -3342,5 +3342,10 @@ export const ar: Record<TranslationKey, string> = {
   "video.anima.nota": "يتحرّك الإطار، لا الصورة: حركة كاميرا مصنوعة داخليًا، بلا نموذج ذكاء اصطناعي.",
   "video.anima.zoom.attesa": "التكبير غير قابل للتصدير بعد: الملف المصدَّر يحتفظ حاليًا بالتحريك الأفقي فقط.",
   "video.anima.pan.attesa": "هذه الصورة تملأ عرض الإطار بالفعل: لا مساحة للتحريك الأفقي.",
+  "home.numeri.titolo": "Immaginia in numbers",
+  "home.numeri.template": "{n} ready-to-edit templates",
+  "home.numeri.lingue": "{n} interface languages",
+  "home.numeri.coppie": "{n} typographic pairings",
+  "home.numeri.operazioni": "{n} AI operations",
 };
 

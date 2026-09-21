@@ -3335,5 +3335,10 @@ export const uk: Record<TranslationKey, string> = {
   "video.anima.nota": "Рухається кадр, а не фото: рух камери, створений у нас, без ШІ-моделі.",
   "video.anima.zoom.attesa": "Зум поки не експортується: в експортованому файлі залишається лише панорама.",
   "video.anima.pan.attesa": "Це фото вже заповнює ширину кадру: місця для панорами немає.",
+  "home.numeri.titolo": "Immaginia in numbers",
+  "home.numeri.template": "{n} ready-to-edit templates",
+  "home.numeri.lingue": "{n} interface languages",
+  "home.numeri.coppie": "{n} typographic pairings",
+  "home.numeri.operazioni": "{n} AI operations",
 };
 

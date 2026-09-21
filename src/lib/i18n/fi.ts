@@ -3335,5 +3335,10 @@ export const fi: Record<TranslationKey, string> = {
   "video.anima.nota": "Kehys liikkuu, ei valokuva: paikan päällä tehty kameran liike, ei AI-mallia.",
   "video.anima.zoom.attesa": "Zoomausta ei voi vielä viedä tiedostoon: vietystä löytyy toistaiseksi vain panorointi.",
   "video.anima.pan.attesa": "Tämä valokuva täyttää jo kehyksen leveyden: panorointiin ei ole tilaa.",
+  "home.numeri.titolo": "Immaginia in numbers",
+  "home.numeri.template": "{n} ready-to-edit templates",
+  "home.numeri.lingue": "{n} interface languages",
+  "home.numeri.coppie": "{n} typographic pairings",
+  "home.numeri.operazioni": "{n} AI operations",
 };
 

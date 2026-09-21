@@ -3335,5 +3335,10 @@ export const hr: Record<TranslationKey, string> = {
   "video.anima.nota": "Miče se kadar, ne fotografija: gibanje kamere napravljeno ovdje, bez AI modela.",
   "video.anima.zoom.attesa": "Zumiranje se još ne može izvesti: izvezena datoteka za sada čuva samo panoramiranje.",
   "video.anima.pan.attesa": "Ova fotografija već ispunjava širinu okvira: nema mjesta za panoramu.",
+  "home.numeri.titolo": "Immaginia in numbers",
+  "home.numeri.template": "{n} ready-to-edit templates",
+  "home.numeri.lingue": "{n} interface languages",
+  "home.numeri.coppie": "{n} typographic pairings",
+  "home.numeri.operazioni": "{n} AI operations",
 };
 
