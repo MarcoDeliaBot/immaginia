@@ -1,0 +1,25 @@
+{
+ "prima": [
+  "\"text\":\"5 €\"",
+  "\"text\":\"7 €\"",
+  "\"text\":\"Diavola\"",
+  "\"text\":\"Margherita\"",
+  "\"text\":\"Piatto\"",
+  "\"text\":\"Prezzo\"",
+  "\"text\":\"Testo\"",
+  "\"text\":\"Testo\"",
+  "\"text\":\"Titolo 3\""
+ ],
+ "dopo": [
+  "\"text\":\"5 €\"",
+  "\"text\":\"7 €\"",
+  "\"text\":\"Diavola\"",
+  "\"text\":\"Margherita\"",
+  "\"text\":\"Piatto\"",
+  "\"text\":\"Prezzo\"",
+  "\"text\":\"Testo\"",
+  "\"text\":\"Testo\"",
+  "\"text\":\"Titolo 3\""
+ ],
+ "persi": []
+}
