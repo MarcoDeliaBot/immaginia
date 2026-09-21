@@ -917,6 +917,10 @@ export const AiSidebar = ({
                 <option value="spagnolo">Español</option>
                 <option value="francese">Français</option>
                 <option value="tedesco">Deutsch</option>
+                {/* 446: gli alfabeti fuori dal latino — la rotta prende il nome
+                    della lingua in italiano, il motore traduce ugualmente */}
+                <option value="arabo">العربية</option>
+                <option value="giapponese">日本語</option>
               </select>
             </label>
             {trEsito && (
