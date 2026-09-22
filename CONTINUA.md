@@ -198,6 +198,30 @@ template-generati 5/5 + builtin-differito 6/6. Duplicati registrati: voci
 335 (già in main), 122 (arresto, le 4 decisioni aspettano Marco), 9-A2 (già
 fusa stamani). Suite al commit, coerenza **1047/1047**.
 
+## 21 settembre 2026 — Marco risponde a OTTO decisioni: tutte registrate, cinque lettere partono (450-454), la 449 è sbloccata
+
+Risposte del 21/9: **(1)** voce 117 → strada **B** CON il costo congelato AL
+MOMENTO della generazione → LETTERA 450 · **(2)** voce 121 → SÌ alle tre
+devDependencies CJK → LETTERA 451 (la proposta in 3 gesti della misura 448)
+· **(3)** voce 156 → SÌ alla chiave OpenRouter (gesto di Marco su Vercel;
+poi il collaudo dei modelli veri su arabo/giapponese chiude la voce) ·
+**(4)** voce 151 → il modello è **proprietario + invitati** → LETTERA 452 ·
+**(5)** Immaginia Foto tranche 0 → **GIÀ DECISA il 20/9** (registrata ora):
+la 449 (kernel Compositor) è SBLOCCATA — da incollare · **(6)** voce 10 →
+**Postgres basta**, niente redis/upstash: il rosso del criterio va
+rialineato alla realtà (store PG è la soluzione scelta) — e il gesto su
+Vercel è RATE_LIMIT_STORE=postgres · **(7)** voce 61 → il criterio resta in
+voce 61 come **tranche 3 dichiarata**, e i 7 hook **delegano al condotto**
+(il client RPC di Hono non è trasporto legittimo) → LETTERA 453 (tranche
+2+3: fase tripla, hook al condotto, residui) · **(8)** voce 89 → SÌ alla
+tabella user_campagna → LETTERA 454 (registrazione all'iscrizione + riquadro
+Admin «Da dove arrivano» + migrazione: la scrive il gemello, la applica
+ZCode col rito 194). Restano a me: lettera allineamento-criteri, lettera
+tranche 2 anima foto (Kling/Wan), i 3 rami grossi, la chiusura «reintegrare»
+della voce 115, il contatore filtri. Gesti di Marco su Vercel:
+OPENROUTER (voce 156), RATE_LIMIT_STORE=postgres (voce 10),
+REPLICATE_API_TOKEN (outpaint).
+
 ## 21 settembre 2026 — Sei consegne del gemello 2 fuse (440-445): il bilancio dice che Ultra è in perdita in ogni scenario, il limitatore distribuito è già costruito, e TRE notizie che cambiano le premesse
 
 **440 — BILANCIO PREVISIONALE** (voce 69: il documento che nessuno aveva mai
