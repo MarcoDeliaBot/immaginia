@@ -198,6 +198,28 @@ template-generati 5/5 + builtin-differito 6/6. Duplicati registrati: voci
 335 (già in main), 122 (arresto, le 4 decisioni aspettano Marco), 9-A2 (già
 fusa stamani). Suite al commit, coerenza **1047/1047**.
 
+## 25 settembre 2026 — LETTERA 461-BIS fusa: i tre rossi della 461 chiusi, la prova della quota è strutturale (36/36 su entrambe le versioni) — sul tabellone dei budget restano SOLO i due totali (la decisione di Marco)
+
+Giro ufficiale sul box Linux Node 22, quattro commit da base fresca.
+**Le tre cure**: la pagina dev livelli-pro-preview registra en-editor (e la
+propagazione della copertura chiude ai-sidebar, magic-layers-sidebar,
+tool-sidebar-close, ordine-elementi); photobook-vista registra en-video; la
+regex di campagna-cattura torna senza disattivazione (eslint 50/50).
+**La prova della quota rinforzata** (blocco-quota-259 riscritta): controlla
+la STRUTTURA e non i numeri — la prova di mutazione sostituisce la delega
+di ai.ts con un 429 scritto a mano e cade col messaggio giusto («quotaEsaurita
+non è più la delega»); 36/36 su Node 22 E Node 24 (il rosso di versione è
+morto). Budget sul box: 131/6 (i sei erano della 462, territorio altrui).
+**Stato budget dopo fusione + build fresca Windows: SOLO I DUE TOTALI**
+(1.710.003/1.701.500 raw, 525.222/524.500 gzip) — la decisione «rialzo
+motivato o dieta-per-feature» è l'unica cosa che resta aperta sul
+tabellone. Il rosso 141 resta NON ermetico (0 falliti sul mio checkout,
+1 nel loro Windows — stesso Node: cause checkout-dipendenti, in corso al
+giro allineamento). Riconoscimento del gemello: la guardia del verde falso
+lavora contro l'autore durante lo sviluppo (esige la build prima di fidarsi
+dei numeri) — è la disciplina voluta. Suite 6842/0 sul mio checkout,
+typecheck 0, 259 a 36/36.
+
 ## 24 settembre 2026 — LETTERA 462 fusa (la dieta, dal BOX LINUX con Node 22): tre controlli scesi e verdi, il peso totale resta rosso PER DECRETO — resta UNA decisione a Marco
 
 Il giro ufficiale sul box (marco-Inspiron-7706-AIO, Node v22.22.3, build
