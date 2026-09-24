@@ -645,10 +645,15 @@ check(
 // raccolta dei dati del profilo e' andata in `lib/server/social-profile.ts`, e
 // il tetto e' scESO con lei — che e' l'unico modo in cui un budget resta un
 // budget invece di diventare un promemoria.
+// 1.075 dal 24/9 (−7): la cancellazione dei commenti con le sue segnalazioni,
+// arrivata con la 460 (4 righe sul file), esce dal gestore e va in
+// `lib/server/social-segnalazioni.ts` — perché: estratta la cancellazione dei
+// commenti (lettera 462). La regola di casa vale identica: si ESTRAE, non si
+// alza; il tetto scende al nuovo conteggio nello stesso commit della cura.
 check(
   "dimensione API social.ts",
   lines("src/app/api/[[...route]]/social.ts"),
-  1_082,
+  1_075,
   " righe",
 );
 // 1.146 dal 31/7 (−44): le rotte della moderazione (voce 2) l'avevano portato a

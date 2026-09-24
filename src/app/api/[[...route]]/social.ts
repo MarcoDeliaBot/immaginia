@@ -27,7 +27,10 @@ import { statoModerazione } from "@/lib/server/moderazione";
 import { ritiraPubblicazione } from "@/lib/server/ritiro-pubblicazione";
 import { guardiaScritturaSocial, anonIdDa } from "@/lib/server/social-write-guard";
 import { statoPubblicazioneDi } from "@/lib/server/social-stato";
-import { registraSegnalazione } from "@/lib/server/social-segnalazioni";
+import {
+  cancellaCommentoESueSegnalazioni,
+  registraSegnalazione,
+} from "@/lib/server/social-segnalazioni";
 import {
   notificheDaLeggere,
   notifichePerUtente,
@@ -897,27 +900,13 @@ app.delete(
     if (await commentoSuDesignDemo(commentId)) {
       return c.json({ error: "not-found" }, 404);
     }
-    try {
-      // LETTERA 440: prima si cancella il COMMENTO (l'autore è nella WHERE) e
-      // si leggono le righe tolte con RETURNING; le segnalazioni si tolgono
-      // SOLO se il commento è davvero andato via. Prima, la seconda DELETE
-      // non guardava chi chiamava: un estraneo, col commentId pubblico,
-      // svuotava la coda di moderazione di un commento altrui lasciandolo
-      // online (e riceveva 200).
-      const tolte = rowsOf(
-        await db.execute(sql`
-          DELETE FROM "design_comment" WHERE "id" = ${commentId} AND "userId" = ${me}
-          RETURNING "id"
-        `),
-      );
-      if (tolte.length === 0) {
-        return c.json({ error: "not-found" }, 404);
-      }
-      await db.execute(sql`DELETE FROM "comment_report" WHERE "commentId" = ${commentId}`);
-      return c.json({ ok: true });
-    } catch {
-      return c.json({ error: "unavailable" }, 503);
-    }
+    // La scrittura vive in `lib/server/social-segnalazioni.ts` (lettera 462:
+    // il tetto si stringe con lei — qui restano accesso e difese, là cosa
+    // viene cancellata e in quale ordine).
+    const esito = await cancellaCommentoESueSegnalazioni(me, commentId);
+    if (esito === "not-found") return c.json({ error: "not-found" }, 404);
+    if (esito === "non-disponibile") return c.json({ error: "unavailable" }, 503);
+    return c.json({ ok: true });
   },
 );
 

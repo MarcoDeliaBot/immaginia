@@ -90,3 +90,34 @@ export const registraSegnalazione = async (
     return false;
   }
 };
+
+/**
+ * La cancellazione di un commento e delle sue segnalazioni (lettera 462:
+ * estratta dal gestore DELETE /comment/:commentId, arrivato con la 460).
+ * Prima si cancella il COMMENTO — l'autore è nella WHERE — e si leggono le
+ * righe tolte con RETURNING; le segnalazioni si tolgono SOLO se il commento
+ * è davvero andato via. Prima della 460 la seconda DELETE non guardava chi
+ * chiamava: un estraneo, col commentId pubblico, svuotava la coda di
+ * moderazione di un commento altrui lasciandolo online (e riceveva 200).
+ * Esito: «andata» se il commento è stato tolto, «not-found» se non c'era
+ * nessun commento di questo autore, «non-disponibile» se il database tace
+ * (la rotta dice 503, come per le altre scritture di questo modulo).
+ */
+export const cancellaCommentoESueSegnalazioni = async (
+  userId: string,
+  commentId: string,
+): Promise<"andata" | "not-found" | "non-disponibile"> => {
+  try {
+    const tolte = rowsOf(
+      await db.execute(sql`
+        DELETE FROM "design_comment" WHERE "id" = ${commentId} AND "userId" = ${userId}
+        RETURNING "id"
+      `),
+    );
+    if (tolte.length === 0) return "not-found";
+    await db.execute(sql`DELETE FROM "comment_report" WHERE "commentId" = ${commentId}`);
+    return "andata";
+  } catch {
+    return "non-disponibile";
+  }
+};
