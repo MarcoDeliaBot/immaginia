@@ -1478,7 +1478,12 @@ if (!existsSync(manifestPath)) {
     check("moduli client dichiarati dalla rotta editor (raw)", rawBytes, 397_252 + 512, " B");
     // tetto: moduli client editor gzip 148.500 → 147.000 — perché: stesso scatto (voce 32/292)
     // tetto: moduli client editor gzip 147.000 → 141.896 — perché: stesso scatto (lettera 462)
-    check("moduli client dichiarati dalla rotta editor (gzip)", gzipBytes, 141_896, " B");
+    // tetto: moduli client editor gzip 141.896 → 142.220 — perché: margine d'oscillazione
+    // mancante (regola 3), deciso da Marco il 24/9 (lettera 463). Le due misure della
+    // stessa cura: box Linux 141.894, Windows 141.893; lo scarto più grande osservato fra
+    // build consecutive è 163 B (142.056 del Cervello su 7b33b9a4 contro 141.893); il
+    // tetto è la misura più alta più il doppio dello scarto: 141.894 + 2×163 = 142.220.
+    check("moduli client dichiarati dalla rotta editor (gzip)", gzipBytes, 142_220, " B");
   }
 }
 
@@ -1775,7 +1780,9 @@ if (!existsSync(percorsoLoadable) || !existsSync(percorsoApp)) {
   // NON scende: il primo carico paga funzioni vere. 518.000 → 520.000. La
   // discesa resta promessa nella voce di ottimizzazione (292).
   // tetto: peso totale editor gzip 527.500 → 524.500 — perché: stesso scatto (voce 32/292)
-  check("Peso totale per aprire l'editor (gzip)", gzipTot, 524_500, " B");
+  // tetto: peso totale editor gzip 524.500 → 522.477 — perché: il motore delle
+  // cornici esce dal pacchetto principale (lettera 463, regola 1: scende col misurato)
+  check("Peso totale per aprire l'editor (gzip)", gzipTot, 522_477, " B");
 
       // ── ⚠️ I TRE NUMERI CHE NESSUNO GUARDAVA (7/8) ───────────────────────
       //
