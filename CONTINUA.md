@@ -198,6 +198,44 @@ template-generati 5/5 + builtin-differito 6/6. Duplicati registrati: voci
 335 (già in main), 122 (arresto, le 4 decisioni aspettano Marco), 9-A2 (già
 fusa stamani). Suite al commit, coerenza **1047/1047**.
 
+## 24 settembre 2026 — LETTERA 462 fusa (la dieta, dal BOX LINUX con Node 22): tre controlli scesi e verdi, il peso totale resta rosso PER DECRETO — resta UNA decisione a Marco
+
+Il giro ufficiale sul box (marco-Inspiron-7706-AIO, Node v22.22.3, build
+fresca) — che di fatto risponde SÌ alla decisione «Node 22». **Scesi e
+verdi coi tetti abbassati al misurato (regola 1)**: moduli client editor
+397.252 (da 412.004), JS iniziale editor 394.302 (da 408.959), dashboard
+691.126 (da 716.754), social.ts 1.075 righe (l'estrazione di
+social-segnalazioni.ts chiude il rosso nato con la 460). **Restati rossi
+PER DECRETO della lettera** (l'arresto scritto): peso totale editor
++8.453 raw / +695 gzip — la misura (docs/MISURA-462-peso.md) prova che i
+tetti erano già superati il 16/9 (build del 12/9 verde a 1.699.247) e
+l'eccesso è FEATURE VERA nei 322 commit fra il 12/9 e il 16/9 (magic-start,
+Scarica V2, generatore-layout, cornici, ai-sidebar, pillola tema...), tutta
+GIÀ a caricamento differito; l'aggregazione dei manifesti Next è
+TRANSITIVA (provato: la seconda ondata su editor-tool-panels ha tolto 7,5
+KB e i 22 pannelli sono restati contati) — differire di più non toglie un
+byte, e tagliare funzioni è vietato. **LA SCOPERTA**: «differito» nel peso
+totale è un impegno, non un trick; l'unica cura lazy che abbassa davvero è
+togliere dalla PAGINA codice che l'editor portava per sbaglio — il manifest
+dei quaranta strumenti era nell'iniziale solo perché la pagina lo importava
+per leggere un parametro URL: fatto validare all'editor, caduti 14,7 KB e
+due controlli tornati verdi da soli. **La cura di ZCode alla fusione**: la
+regola «tetto = misurato esatto del box» non viaggia — la build Windows
+sforava i tre nuovi tetti di +4/+50/+48 byte; aggiunto il MARGINE
+D'OSCILLAZIONE dichiarato (+512 B, misure di entrambe le piattaforme nel
+commento; la regola dei tetti e la sua prova restano verdi). Stato attuale
+dei budget (build fresca Windows): VERDI i tre scesi + social; ROSSI i due
+totali (+8.503/+724) e i tre della 461-bis (en-editor 4 file, en-video
+photobook-vista, eslint 51/50 — cure già disegnate, in attesa della
+lettera riaccesa). **LA DECISIONE FINALE a Marco sui due totali**:
+RIALZO MOTIVATO (il misurato delle due piattaforme + margine, col perché:
+feature vera, tutto differito, aggregazione transitiva — raccomandato) o
+DIETA-PER-FEATURE (una lettera per far dimagrire il codice delle feature
+stesse: lavoro più pesante e a rendimento incerto). Prove dal vivo in
+docs/prove/462/ (8 schermate prima/dopo + i tre pezzi per pezzo); typecheck
+OK, lint OK, suite 6839/0 su Node 24 (il rosso 259 è solo-Node-22, curato
+dalla 461-bis); debug-dash.png dichiarato dal gemello e lasciato.
+
 ## 24 settembre 2026 — La LETTERA 461 si ferma giusta e smaschera il VERDE FALSO dei budget: build fresca = NOVE rossi veri (i 5 di peso + 3 della lettera + social.ts cresciuta con la 460) — ZCode conferma tutto parola per parola e mette la guardia
 
 L'arresto del gemello (461-verde-vero, ZERO file toccati) aveva due motivi:

@@ -1,0 +1,48 @@
+{
+  "schema_version": 1,
+  "writer_version": "1.2.0",
+  "created_at": "2026-09-24T07:02:59.794768+00:00",
+  "project": "C:\\Users\\Marco\\ZCodeProject\\immaginia",
+  "run": "codex-heartbeat-compositor-20260924-0700",
+  "agent": "codex",
+  "phase": "planned",
+  "state": {
+    "objective": "Controllo ricorrente Compositor per PrismWick del 24 settembre 2026 alle 07 UTC, dal cursore autorevole 43062069.",
+    "constraints": [
+      "Silenzio se invariato; niente push merge deploy build GUI o incarichi esterni",
+      "Stato atomico con controllo concorrenza; preservare roadmap P55 e coda",
+      "Distinguere codice letto, runtime e integrazione"
+    ],
+    "completed": [
+      "Letti protocolli upstream e grafica, stato autorevole e roadmap con fonte Compositor unica",
+      "Recuperato checkpoint heartbeat23/9 e successiva pubblicazione P53 dallo stato; 164 decisioni, 25 tag/release, PW-U01-17, zero integrazioni",
+      "Git main Foto pulito; HEAD upstream API preliminare invariato a43062069"
+    ],
+    "decisions": [
+      "Confrontare tutte le pagine release/tag, hash note e target prima di decidere se serve fetch",
+      "Non ripartire da baseline vecchia; non duplicare segnalazione manuale P53"
+    ],
+    "in_progress": [
+      "Controllo metadati completo e verifica indipendente copertura roadmap"
+    ],
+    "changed_files": [],
+    "verification": [
+      "I file .ai/START e AGENTS nella copia web non esistono; istruzioni della conversazione e protocolli disponibili letti. Nessun blocco.",
+      "Nessuna analisi sorgenti o collaudo nuovo"
+    ],
+    "blockers": [],
+    "next_steps": [
+      "Confrontare metadati e arretrati",
+      "Aggiornare atomicamente soltanto data/esito se invariato",
+      "Salvare checkpoint e risposta heartbeat senza duplicati"
+    ]
+  },
+  "git": {
+    "available": true,
+    "repository": "C:/Users/Marco/ZCodeProject/immaginia",
+    "branch": "main",
+    "head": "6c0dc367a61b449237305bd0aa028c4c7f29ef46",
+    "status_available": true,
+    "changed_files": []
+  }
+}
