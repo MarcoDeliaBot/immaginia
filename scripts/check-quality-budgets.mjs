@@ -1474,9 +1474,11 @@ if (!existsSync(manifestPath)) {
     // legge lo può verificare: 408.163 (cieco) + 12.476 (il chunk della pagina
     // editor) = 420.639 (misurato), più i 2.361 di margine di sempre.
     // tetto: moduli client editor raw 423.000 → 409.000 — perché: en.ts esce dal pacchetto iniziale (voce 32/292)
-    check("moduli client dichiarati dalla rotta editor (raw)", rawBytes, 409_000, " B");
+    // tetto: moduli client editor raw 409.000 → 397.252 — perché: il manifest dei plugin e il sistema dei pannelli escono dall'iniziale (lettera 462)
+    check("moduli client dichiarati dalla rotta editor (raw)", rawBytes, 397_252, " B");
     // tetto: moduli client editor gzip 148.500 → 147.000 — perché: stesso scatto (voce 32/292)
-    check("moduli client dichiarati dalla rotta editor (gzip)", gzipBytes, 147_000, " B");
+    // tetto: moduli client editor gzip 147.000 → 141.896 — perché: stesso scatto (lettera 462)
+    check("moduli client dichiarati dalla rotta editor (gzip)", gzipBytes, 141_896, " B");
   }
 }
 
@@ -1819,7 +1821,8 @@ if (!existsSync(percorsoLoadable) || !existsSync(percorsoApp)) {
       const cssEditor = pesoDi("/editor/[projectId]/page", ".css");
       const jsDashboard = pesoDi("/(dashboard)/dashboard/page", ".js");
       // tetto: JS iniziale VERO editor raw 436.000 → 408.000 — perché: il chunk del dizionario non è più nell'iniziale (voce 32/292)
-      check("JavaScript iniziale VERO della rotta editor (raw)", jsEditor.raw, 408_000, " B");
+      // tetto: JS iniziale VERO editor raw 408.000 → 394.302 — perché: il manifest dei plugin e il sistema dei pannelli escono dall'iniziale (lettera 462)
+      check("JavaScript iniziale VERO della rotta editor (raw)", jsEditor.raw, 394_302, " B");
       check("CSS iniziale della rotta editor (gzip)", cssEditor.gz, 30_000, " B");
       check("CSS iniziale della rotta editor (raw)", cssEditor.raw, 368_000, " B");
       // ⚠️ 7/8 sera: il tetto SCENDE da 801.000 a 752.500, ed è il lavoro della
@@ -1859,7 +1862,8 @@ if (!existsSync(percorsoLoadable) || !existsSync(percorsoApp)) {
       // esiste già ed è la voce 32 — restano gruppi da estrarre.
       // 1/9: misurato 722.237 dopo le fusioni del weekend — tetto a 725.000 (voci di ottimizzazione 82/144 in coda).
   // tetto: JS iniziale dashboard raw 725.000 → 715.500 — sceso anch'esso: le chiavi le pagava già via en.ts, ora en.ts è più leggero (voce 32/292)
-  check("JavaScript iniziale della rotta dashboard (raw)", jsDashboard.raw, 715_500, " B");
+  // tetto: JS iniziale dashboard raw 715.500 → 691.126 — perché: la sezione Modelli arriva dopo la prima vernice (lettera 462)
+  check("JavaScript iniziale della rotta dashboard (raw)", jsDashboard.raw, 691_126, " B");
     }
   }
 }
