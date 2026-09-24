@@ -26,10 +26,17 @@ import { fabric } from "fabric";
 
 import { t } from "@/lib/i18n";
 
+// LETTERA 463: i predicati vivono nella parte leggera (`cornici-leggero.ts`)
+// — il menu contestuale e il trascinamento li chiamano senza scaricare questo
+// modulo. `promuovibile`/`eGruppoSvgPromuovibile` sono usciti da
+// `forma-in-cornice.ts` con lo stesso motivo.
+import {
+  eGruppoSvgPromuovibile,
+  isPictureFrame,
+  promuovibile,
+} from "./cornici-leggero";
 import {
   eChiusa,
-  eGruppoSvgPromuovibile,
-  promuovibile,
   tracciatoDaPunti,
   unisciComandiSvg,
 } from "./forma-in-cornice";
@@ -68,8 +75,9 @@ type FrameObject = fabric.Object & {
   frameImageSize?: Box;
 };
 
-export const isPictureFrame = (object: fabric.Object | null | undefined): boolean =>
-  Boolean((object as FrameObject | null | undefined)?.isFrame);
+// Il predicato resta esportato da qui per chi lo importava dal motore (le
+// prove, i vecchi import): la definizione è nella parte leggera.
+export { isPictureFrame } from "./cornici-leggero";
 
 /** Le misure vere della cornice, scala già inclusa. */
 const frameBox = (frame: fabric.Object): Box => ({

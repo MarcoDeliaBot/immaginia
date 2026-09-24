@@ -37,8 +37,9 @@ import {
 } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
 import { Frame as FrameIcon } from "lucide-react";
-import { isPictureFrame } from "@/features/editor/utils/editor-frames";
-import { eGruppoSvgPromuovibile, promuovibile } from "@/features/editor/utils/forma-in-cornice";
+// LETTERA 463: i predicati arrivano dalla parte leggera delle cornici — il
+// menu deve sapere SUBITO cosa proporre, senza scaricare il motore.
+import { eGruppoSvgPromuovibile, isPictureFrame, promuovibile } from "@/features/editor/utils/cornici-leggero";
 import type { fabric } from "fabric";
 
 import { Editor } from "@/features/editor/types";
@@ -474,8 +475,12 @@ export const EditorContextMenu = ({
               label={t("ctx.makeFrame")}
               testid="ctx-make-frame"
               onClick={() => {
-                const cornice = editor?.trasformaInCornice();
-                if (!cornice) toast.error(t("ctx.makeFrame.failed"));
+                // LETTERA 463: l'azione aspetta il motore (scaricato al primo
+                // gesto) e POI agisce; l'esito annuncia il fallimento come
+                // prima. Niente valore usato fuori: il gesto è qui.
+                void editor?.trasformaInCornice().then((cornice) => {
+                  if (!cornice) toast.error(t("ctx.makeFrame.failed"));
+                });
               }}
             />
           )}

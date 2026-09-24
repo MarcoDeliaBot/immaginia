@@ -5,11 +5,13 @@ import { ensureAddedObjectId } from "@/features/editor/utils/object-id";
 import { attachConnectorSync } from "@/features/editor/utils/connector-links";
 import { ricomponiFrancobollo } from "@/features/editor/utils/editor-francobollo";
 import { compensaAngoli } from "@/features/editor/utils/angoli-scaling";
+// LETTERA 463 (cornici a richiesta): qui arriva solo il predicato leggero e
+// il caricatore unico — il motore delle cornici si scarica se il progetto ha
+// cornici (all'apertura, per agganciare il pan) o al primo gesto su una.
 import {
-  assorbiFotoNellaCella,
-  attachFramePan,
-  bakeFrameResize,
-} from "@/features/editor/utils/editor-frames";
+  caricaCornici,
+  isPictureFrame,
+} from "@/features/editor/utils/cornici-leggero";
 import { attachRetouchSync } from "@/features/editor/utils/editor-stamp";
 import { attachSelezioneCad } from "@/features/editor/utils/editor-selezione-cad";
 import { attachSfondoModifica } from "@/features/editor/utils/page-background";
@@ -82,10 +84,29 @@ export const useCanvasEvents = ({
       };
 
       const onObjectAdded = (event: fabric.IEvent) => {
-        if (event.target) ensureAddedObjectId(canvas, event.target);
+        if (event.target) {
+          ensureAddedObjectId(canvas, event.target);
+          // CORNICI (lettera 463): la PRIMA cornice del progetto aggancia
+          // anche il pan della foto dentro la cornice — e porta con sé il
+          // modulo pesante, che da qui in avanti serve davvero.
+          if (!detachFramePan && isPictureFrame(event.target)) {
+            void caricaCornici().then((m) => {
+              detachFramePan = m.attachFramePan(canvas, save);
+            });
+          }
+        }
         save();
       };
       const onObjectRemoved = () => save();
+      // LETTERA 463: il distacco del pan cornici ora arriva in ritardo (il
+      // modulo pesante si scarica solo se ci sono cornici), quindi il
+      // contenitore dichiara il posto prima di chi lo riempie.
+      let detachFramePan: (() => void) | null = null;
+      // Il progetto ha almeno una cornice? Lettura leggera: è la bandierina
+      // sull'oggetto. Se NON le ha, i due rami cornici qui sotto non partono
+      // mai e il modulo pesante non si scarica mai.
+      const progettoHaCornici = (): boolean =>
+        canvas.getObjects().some((oggetto) => isPictureFrame(oggetto));
       // CORNICI (26/7): ridimensionando, Fabric cambia la scala, non le misure,
       // e la foto dentro si allunga col contenitore. La scala va incorporata
       // subito, e il salvataggio aspetta il ridisegno: salvando prima, nel
@@ -93,13 +114,46 @@ export const useCanvasEvents = ({
       // tornerebbe stirata. Sta qui e non nel pannello perché deve valere
       // sempre, anche trascinando una maniglia senza aprire le cornici.
       const onObjectModified = (event: fabric.IEvent) => {
-        if (bakeFrameResize(canvas, event.target, save)) return;
+        // CORNICI (26/7): ridimensionando, Fabric cambia la scala, non le
+        // misure, e la foto dentro si allunga col contenitore. La scala va
+        // incorporata subito, e il salvataggio aspetta il ridisegno: salvando
+        // prima, nel progetto finirebbe la trasformazione vecchia e alla
+        // riapertura la foto tornerebbe stirata. Sta qui e non nel pannello
+        // perché deve valere sempre, anche trascinando una maniglia senza
+        // aprire le cornici.
+        //
+        // LETTERA 463: prima il PREDICATO leggero — se il bersaglio è una
+        // cornice il modulo pesante arriva ora (memoizzato: una volta sola) e
+        // incorpora la scala, salvando da sé come prima. Se il progetto non
+        // ha cornici, questo ramo non parte e il modulo non si scarica mai.
+        if (isPictureFrame(event.target)) {
+          void caricaCornici().then(
+            (m) => void m.bakeFrameResize(canvas, event.target, save),
+          );
+          return;
+        }
         // CORNICI, seconda via (16/8): una foto lasciata sopra una cella vuota
         // ci entra. Sta qui e non nel pannello per la stessa ragione delle due
         // righe qui sopra — è il GESTO, e deve valere col pannello chiuso.
         // Salva da sé dopo il ridisegno, esattamente come `bakeFrameResize`:
         // per questo si esce invece di salvare due volte.
-        if (assorbiFotoNellaCella(canvas, event.target, save)) return;
+        //
+        // LETTERA 463: il tentativo ha senso solo se il progetto HA cornici —
+        // e allora il modulo è già qui (scaricato all'apertura o al primo
+        // gesto). Senza cornici la catena sincrona prosegue com'era, e il
+        // modulo pesante non viene mai chiamato per una foto di troppo.
+        if (progettoHaCornici() && event.target?.type === "image") {
+          void caricaCornici().then((m) => {
+            if (m.assorbiFotoNellaCella(canvas, event.target, save)) return;
+            continuaModificato(event);
+          });
+          return;
+        }
+        continuaModificato(event);
+      };
+      // La coda della catena di `object:modified`: ciò che resta quando i due
+      // rami cornici non prendono la mano. Stesso ordine di prima.
+      const continuaModificato = (event: fabric.IEvent) => {
         // FRANCOBOLLO (voce 311, incarico 239): il dentellato si ricompone a
         // fine gesto con le proporzioni legate al lato corto — durante il
         // gesto i denti si stirano e al rilascio tornano giusti (l'idioma
@@ -151,7 +205,15 @@ export const useCanvasEvents = ({
       // CORNICI (26/7): doppio clic e la foto si sposta DENTRO col mouse. Sta
       // qui per la stessa ragione dei connettori — deve valere anche col
       // pannello chiuso, perché è il gesto, non un comando.
-      const detachFramePan = attachFramePan(canvas, save);
+      // LETTERA 463: l'aggancio parte SOLO se il progetto ha cornici — e solo
+      // allora arriva il modulo pesante. Chi apre un progetto senza cornici
+      // non lo scarica; chi lo inserisce dopo lo paga al primo `object:added`
+      // di una cornice (vedi `onObjectAdded`).
+      if (progettoHaCornici()) {
+        void caricaCornici().then((m) => {
+          detachFramePan = m.attachFramePan(canvas, save);
+        });
+      }
 
       // TIMBRO (26/7): il livello di ritocco segue la sua foto. Anche questo
       // deve valere col pannello chiuso — una foto si sposta molto più spesso
@@ -176,7 +238,7 @@ export const useCanvasEvents = ({
 
       return () => {
         detachConnectors();
-        detachFramePan();
+        detachFramePan?.();
         detachRetouch();
         detachSelezioneCad();
         detachSfondoModifica();
