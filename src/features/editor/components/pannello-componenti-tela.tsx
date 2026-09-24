@@ -70,10 +70,20 @@ const tipoDi = (o: Record<string, unknown>): PezzoComponente["tipo"] => {
   return "forma";
 };
 
-/** La selezione (JSON fabric) diventa definizione relativa all'ancora. */
-const selezioneAPezzi = (json: string): readonly PezzoComponente[] => {
-  const parsed = JSON.parse(json || "{}") as { objects?: Record<string, unknown>[] };
-  const oggetti = parsed.objects ?? [];
+/** La selezione (JSON fabric) diventa definizione relativa all'ancora.
+ *
+ *  LETTERA (voce 155): `getSelectionJson` restituisce un ELENCO nudo
+ *  (`JSON.stringify` di un array di oggetti fabric), non un oggetto con
+ *  `objects` — prima questa funzione leggeva solo `parsed.objects` e la
+ *  selezione diventava SEMPRE zero pezzi («Componente creato: 0 pezzi»).
+ *  Ora accetta entrambe le forme: l'elenco nudo (la forma vera di oggi) e
+ *  `{ objects: [...] }` (robustezza su dati storici). Esportata per la prova.
+ */
+export const selezioneAPezzi = (json: string): readonly PezzoComponente[] => {
+  const parsed = JSON.parse(json || "[]") as
+    | Record<string, unknown>[]
+    | { objects?: Record<string, unknown>[] };
+  const oggetti = Array.isArray(parsed) ? parsed : (parsed.objects ?? []);
   const ax = Math.min(...oggetti.map((o) => Number(o.left) || 0));
   const ay = Math.min(...oggetti.map((o) => Number(o.top) || 0));
   return oggetti.map((o, i) => ({
