@@ -1,0 +1,723 @@
+{
+  "from_sha": "c39da13b5db11bc8678ec04a7a748e1e0a589244",
+  "through_sha": "609dbeae2ef68ef4fc82d67e4981a49852eb6e13",
+  "count": 49,
+  "complete": true,
+  "commits": [
+    {
+      "sha": "ac5aa881ced3711acca2becfa3cdb0108c0884f2",
+      "parents": [
+        "c39da13b5db11bc8678ec04a7a748e1e0a589244"
+      ],
+      "author_date": "2026-09-21T08:48:56+02:00",
+      "commit_date": "2026-09-21T08:49:11+02:00",
+      "message": "Add Photoshop PSD import as an interchange format\n\n.comp remains the working save format. Opening a PSD rebuilds an editable document after a conversion report for text, unsupported blends, and other features that cannot be represented live.",
+      "changed_paths_against_first_parent": [
+        "Compositor/ContentView.swift",
+        "Compositor/Document/EditorSession.swift",
+        "Compositor/Document/ShapeTool.swift",
+        "Compositor/IO/ImageFileDrop.swift",
+        "Compositor/IO/ImageImporter.swift",
+        "Compositor/IO/PSD/PSDChannelCoder.swift",
+        "Compositor/IO/PSD/PSDDocumentBuilder.swift",
+        "Compositor/IO/PSD/PSDReader.swift",
+        "Compositor/IO/PSD/PSDTypes.swift",
+        "Compositor/IO/PSD/PSDVector.swift",
+        "Compositor/IO/ProjectStore.swift",
+        "Compositor/UI/PSDConversionSheet.swift",
+        "Compositor/UI/ProjectTabs.swift",
+        "CompositorTests/PSDFixture.swift",
+        "CompositorTests/PSDRoundTripTests.swift",
+        "CompositorTests/PSDVectorFixtures.swift",
+        "Config/Info.plist",
+        "README.md"
+      ]
+    },
+    {
+      "sha": "9075348b636eb8317974f22a48eb6ebe99d424ef",
+      "parents": [
+        "ac5aa881ced3711acca2becfa3cdb0108c0884f2"
+      ],
+      "author_date": "2026-09-21T09:23:54+02:00",
+      "commit_date": "2026-09-21T09:23:54+02:00",
+      "message": "Cite Adobe’s 2019 Photoshop File Formats Specification in the PSD importer\n\nThe reader, channel coder, and vector extras are original work from that published spec, not adapted from GPL-licensed PSD readers.",
+      "changed_paths_against_first_parent": [
+        "Compositor/IO/PSD/PSDChannelCoder.swift",
+        "Compositor/IO/PSD/PSDReader.swift",
+        "Compositor/IO/PSD/PSDVector.swift"
+      ]
+    },
+    {
+      "sha": "f833288754ad38dcb0b6e75902f13629a39881f9",
+      "parents": [
+        "9075348b636eb8317974f22a48eb6ebe99d424ef"
+      ],
+      "author_date": "2026-09-21T09:29:51+02:00",
+      "commit_date": "2026-09-21T09:29:51+02:00",
+      "message": "Skip unused Photoshop channel IDs before RLE or raw decode\n\nOnly transparency, RGB, and the user mask are unpacked, so extra spot planes cannot multiply the pixel budget.",
+      "changed_paths_against_first_parent": [
+        "Compositor/IO/PSD/PSDReader.swift",
+        "CompositorTests/PSDRoundTripTests.swift"
+      ]
+    },
+    {
+      "sha": "feedc263fc6d4d17628d616dbb0b1a9aa9a4ab83",
+      "parents": [
+        "f833288754ad38dcb0b6e75902f13629a39881f9"
+      ],
+      "author_date": "2026-09-21T09:32:40+02:00",
+      "commit_date": "2026-09-21T09:32:40+02:00",
+      "message": "Reject oversized Photoshop shape descriptors before converting them to Int\n\nFinite values that do not fit the 30,000 px budget now fail the import instead of trapping on integer conversion.",
+      "changed_paths_against_first_parent": [
+        "Compositor/IO/PSD/PSDVector.swift",
+        "CompositorTests/PSDRoundTripTests.swift"
+      ]
+    },
+    {
+      "sha": "8b6b484499ec975eee5b96420db52fe3a31e0029",
+      "parents": [
+        "feedc263fc6d4d17628d616dbb0b1a9aa9a4ab83"
+      ],
+      "author_date": "2026-09-21T09:34:11+02:00",
+      "commit_date": "2026-09-21T09:34:11+02:00",
+      "message": "Move Photoshop PackBits encoding out of the app target\n\nFixture tests still synthesize PSD bytes; the shipped importer only unpacks channels.",
+      "changed_paths_against_first_parent": [
+        "Compositor/IO/PSD/PSDChannelCoder.swift",
+        "CompositorTests/PSDFixture.swift"
+      ]
+    },
+    {
+      "sha": "fe90f1f528e6964cc641e972589c0711a50d59d1",
+      "parents": [
+        "8b6b484499ec975eee5b96420db52fe3a31e0029"
+      ],
+      "author_date": "2026-09-21T09:40:23+02:00",
+      "commit_date": "2026-09-21T09:40:23+02:00",
+      "message": "Split the Gradient Map lookup table so Xcode can type-check it\n\nThe nested flatMap timed out the compiler and blocked building the importer.",
+      "changed_paths_against_first_parent": [
+        "Compositor/Document/ImageAdjustments.swift"
+      ]
+    },
+    {
+      "sha": "f22847d142ace1b522d6537793a4641816a2a92f",
+      "parents": [
+        "fe90f1f528e6964cc641e972589c0711a50d59d1"
+      ],
+      "author_date": "2026-09-21T09:41:36+02:00",
+      "commit_date": "2026-09-21T09:41:36+02:00",
+      "message": "Revert the Gradient Map lookup-table split\n\nThat compile workaround belongs in a separate change, not this PSD import branch.",
+      "changed_paths_against_first_parent": [
+        "Compositor/Document/ImageAdjustments.swift"
+      ]
+    },
+    {
+      "sha": "a642165d9c829ad6672cffee5a1852a9c9585717",
+      "parents": [
+        "c39da13b5db11bc8678ec04a7a748e1e0a589244"
+      ],
+      "author_date": "2026-09-21T10:02:21+02:00",
+      "commit_date": "2026-09-21T10:07:45+02:00",
+      "message": "Make the test suite compile again\n\nThe test target does not build, for two reasons.\n\nLayerTests calls NativeLayerList.Coordinator.moveLayer, which does not\nexist. The reorder decision lives inside the NSTableView drop handler and\nis only reachable through an NSDraggingInfo, which a test cannot make.\nThe handler's body moves into place(_:at:intoFolder:copying:) and\nmoveLayer(_:to:) calls it, so the drop path and the test now go through\nthe same code. No behaviour changes: the drop handler computes the same\nintoFolder it did before and passes it down, and moveLayer accepts and\nrejects exactly the rows validateDrop does.\n\nSelectionTests reads NavigationTool.objectSelection, which #26 turned\ninto the Magic tool's Object mode. The tool that carries it is .wand.\n\nThe suite's other compile errors are already fixed on main, in commits\nthat landed since this branch was first written - and the objectSelection\none arrived in the same window, which is the argument for this pull\nrequest in one line: nothing builds the test target, so it breaks again\nas fast as it is fixed.\n\nCo-Authored-By: Claude Opus 5 <noreply@anthropic.com>",
+      "changed_paths_against_first_parent": [
+        "Compositor/UI/NativeLayerList.swift",
+        "CompositorTests/SelectionTests.swift"
+      ]
+    },
+    {
+      "sha": "121a15f08b2d0dedd143512cda079f8846d08339",
+      "parents": [
+        "a642165d9c829ad6672cffee5a1852a9c9585717"
+      ],
+      "author_date": "2026-09-21T10:02:28+02:00",
+      "commit_date": "2026-09-21T10:07:45+02:00",
+      "message": "Blend Color Dodge and Color Burn in sRGB, not in a linear space\n\nBoth modes go through Core Image, and a CIContext works in a linear\ncolour space unless it is told otherwise. Neither mode is separable from\nthe gamma it is computed in, so the canvas is sRGB and the blend was not:\nover 40% grey, an 80% grey layer dodged to 62% instead of Photoshop's\n100%, and burned to 0% instead of 25%. Setting .workingColorSpace to the\nsRGB the rest of SeparableBlend already uses puts them back.\n\nThe context is private to SeparableBlend and has one use, inside a\nfunction that returns early unless the mode is Color Dodge or Color Burn,\nso nothing else renders differently.\n\nblendModesAndOpacityMatchKnownPixels in LayerAppearanceTests catches this\n- it is where the numbers above come from, as 0.384 and 0.25 off. Take\nthe option back out and it is red again. Its expectation now prints the\nmode and both values, so the next failure says which mode drifted and by\nhow much instead of only that one did.\n\nCo-Authored-By: Claude Opus 5 <noreply@anthropic.com>",
+      "changed_paths_against_first_parent": [
+        "Compositor/Rendering/SeparableBlend.swift",
+        "CompositorTests/LayerAppearanceTests.swift"
+      ]
+    },
+    {
+      "sha": "f6a74c974a2fc054cb501c6b075be99ccecea74c",
+      "parents": [
+        "121a15f08b2d0dedd143512cda079f8846d08339"
+      ],
+      "author_date": "2026-09-21T10:02:34+02:00",
+      "commit_date": "2026-09-21T10:07:45+02:00",
+      "message": "Stop Levels converting semi-transparent pixels twice\n\nLevelsFilter.run divides each channel by its alpha before the lookup and\nmultiplies it back after, so that a soft edge is adjusted like the colour\nit is rather than the colour times its alpha. levels_apply in\nLevelsPixels.c already does exactly that, so every semi-transparent pixel\nwent through the conversion twice and came out too dark. Both Swift loops\nare gone; the C routine was always the one doing it correctly, and it is\nwhat Curves and the other adjustments already call on their own.\n\nThe boundary cases are unchanged: the C routine skips alpha == 0, which\nthe Swift loops also skipped, and at alpha == 255 its divide and multiply\nare the identity. Only 0 < alpha < 255 is affected - which is why this\nsurvived, since it shows only on soft edges, feathered masks and\nanti-aliased text.\n\ninputClippingGammaOutputInversionAndAlpha in LevelsTests catches it. The\npremultiplied pixel [64,32,0,128] came out [0,32,64,128] and the test\nexpected [64,96,128,128], which is what the C routine alone produces. Put\neither loop back and it is red. Its expectation now prints the four bytes\nit read.\n\nCo-Authored-By: Claude Opus 5 <noreply@anthropic.com>",
+      "changed_paths_against_first_parent": [
+        "Compositor/Document/Levels.swift",
+        "CompositorTests/LevelsTests.swift"
+      ]
+    },
+    {
+      "sha": "7c4512a2dac900280c30fa538830374df75d309c",
+      "parents": [
+        "f6a74c974a2fc054cb501c6b075be99ccecea74c"
+      ],
+      "author_date": "2026-09-21T10:03:22+02:00",
+      "commit_date": "2026-09-21T10:07:45+02:00",
+      "message": "Update the tests that outlived the rules they assert\n\nWith the suite compiling, these fail against the rules the source states\ntoday. Each is rewritten to what the code does now, with a comment\nrecording what it used to assert.\n\n- SelectionTests, mKeyChoosesTheMarquee… / lKeyChoosesTheLasso…: M and L\n  no longer cycle Rectangle/Ellipse and Freehand/Polygonal. pressMarqueeKey\n  and pressLassoKey pick the tool in whichever kind it was last set to, and\n  the kind is switched in the tool bar. Two comments in EditorCanvas still\n  promised the old rule, which is what made the old tests look right.\n\n  These also asserted that holding the key down did not keep switching.\n  That is gone rather than moved, and the comment says why: pressMarqueeKey\n  is selectTool(.marquee), and selectTool returns early once that tool is\n  current, so removing the !event.isARepeat guard would change nothing a\n  test could observe. An assertion for it would pass either way.\n\n- FilterTests, gaussianBlurSoftensAHardEdge…: a blur is no longer clamped\n  at the layer's edge. growForBlur gives the layer room, the blur spreads\n  into it, and PixelFilter.trimmed cuts away whatever stays empty, so the\n  40 x 20 layer comes out 36 x 36 at (-8, -8). The old assertions read\n  three fixed columns of a 40-wide result and asserted that the border did\n  not fade - and the test's name said so too, so the name changes with\n  them. What it asserts now is that the layer grew on every side, that it\n  is taller than the 20 it was (it was opaque top to bottom, so it could\n  only grow if the blur left the layer), that the half which stayed empty\n  was trimmed, and that the edge is soft.\n\n- TransformPressTests: a move snaps to the canvas and to other layers\n  within TransformSnap.distance, which is 10 points. A 20 x 10 drag from\n  the middle of a 400 x 300 canvas lands inside that and springs back -\n  the layer arrived at (170, 100) where the test wanted (170, 110), which\n  is the snapping working, not the press failing. The drags hold Control,\n  which is what drags freely, since what these tests are about is that\n  the press drags at all.\n\n- CursorTests: over a thumbnail the list offers to duplicate, as it does\n  over the rest of the row - clippingCursor(at:) keeps the clipping cursor\n  for the bottom quarter of a row, and the thumbnail's centre is not in\n  it. The test asserted the opposite, and its name and doc comment said\n  so; all three now match the code.\n\n- BlendShortcutTests: stepping back past Normal wraps to the last mode.\n  The list has grown since, so that is no longer Color Burn. It names the\n  claim - LayerBlendMode.allCases.last - rather than spelling out a case.\n  The comment states that assertion's blind spot: cycleBlendMode reads\n  allCases too, so the step to .multiply above is what pins the order.\n\n- BrushTests: this one was never about the code. It built key events from\n  virtual key codes while the canvas matches on the character, so it\n  measured whichever keyboard layout the machine had active.\n\n- SelectionEditTests: this held a 1.5 s budget for inverting a 4000 x 3000\n  layer. It cannot measure the code from inside this suite: the tests run\n  in parallel and this is the biggest image in the run. Against the full\n  suite the whole-image invert took 0.19 s and the selection path 41.5 s,\n  so the assertion reported the machine's load. This is the one rewrite\n  that is weaker than what it replaced - there is now no guard against a\n  performance regression in invertPixels, and the doc comment says how to\n  measure it.\n\nCo-Authored-By: Claude Opus 5 <noreply@anthropic.com>",
+      "changed_paths_against_first_parent": [
+        "Compositor/Rendering/EditorCanvas.swift",
+        "CompositorTests/BlendShortcutTests.swift",
+        "CompositorTests/BrushTests.swift",
+        "CompositorTests/CursorTests.swift",
+        "CompositorTests/FilterTests.swift",
+        "CompositorTests/SelectionEditTests.swift",
+        "CompositorTests/SelectionTests.swift",
+        "CompositorTests/TransformPressTests.swift"
+      ]
+    },
+    {
+      "sha": "362dde5379a0881db3e8d83a043cdd1fe84db55c",
+      "parents": [
+        "c39da13b5db11bc8678ec04a7a748e1e0a589244"
+      ],
+      "author_date": "2026-09-21T11:41:05+01:00",
+      "commit_date": "2026-09-21T11:41:05+01:00",
+      "message": "Split three expressions that exceed the type checker's limit\n\nOn Xcode 26.1 (Swift 6.2.1) the Release build fails with 'the compiler is\nunable to type-check this expression in reasonable time':\n\n  Document/ImageAdjustments.swift  GradientMapSettings.apply\n  ContentView.swift                var body, twice\n\nThe gradient map's lookup table is built in explicitly typed steps\ninstead of one nested flatMap/map over mixed literals. ContentView's body\nis split into toolHeaders, editorStack and editorChrome; 1.1 added enough\nmodifiers that one split was no longer enough. No behaviour changes.\n\nAssisted-by: Claude Code (claude-opus-5)",
+      "changed_paths_against_first_parent": [
+        "Compositor/ContentView.swift",
+        "Compositor/Document/ImageAdjustments.swift"
+      ]
+    },
+    {
+      "sha": "6230e417cdddf05bb6df698055efcf968429fdb4",
+      "parents": [
+        "c39da13b5db11bc8678ec04a7a748e1e0a589244"
+      ],
+      "author_date": "2026-09-21T20:37:10+07:00",
+      "commit_date": "2026-09-21T21:47:43+07:00",
+      "message": "fix: persist layer effects through project snapshots\n\nLayer effects were already supported by ProjectStore, but the snapshot\nconversion omitted effects when creating ProjectLayerRecord and when\nreconstructing ImageLayer instances.\n\nPass effects through both mappings and add save/reopen and export\nregression coverage.",
+      "changed_paths_against_first_parent": [
+        "Compositor/Document/EditorSession+Projects.swift",
+        "CompositorTests/ProjectTests.swift",
+        "docs/changelog.md"
+      ]
+    },
+    {
+      "sha": "f11017aa5e30dbadef8be82bf020be8c89986239",
+      "parents": [
+        "c39da13b5db11bc8678ec04a7a748e1e0a589244"
+      ],
+      "author_date": "2026-09-21T22:15:50+07:00",
+      "commit_date": "2026-09-21T22:15:50+07:00",
+      "message": "Add native Outer Glow layer effect with Metal and CPU rendering",
+      "changed_paths_against_first_parent": [
+        "Compositor/Document/LayerEffects.swift",
+        "Compositor/Rendering/LayerEffectsSurface.swift",
+        "Compositor/Rendering/MetalLayerEffects.swift",
+        "Compositor/UI/EffectsSheet.swift",
+        "CompositorTests/OuterGlowTests.swift"
+      ]
+    },
+    {
+      "sha": "494e1c08a5f094c8fadd959c6b574558d77147c6",
+      "parents": [
+        "c39da13b5db11bc8678ec04a7a748e1e0a589244",
+        "362dde5379a0881db3e8d83a043cdd1fe84db55c"
+      ],
+      "author_date": "2026-09-21T08:20:25-07:00",
+      "commit_date": "2026-09-21T08:20:25-07:00",
+      "message": "Split two expressions that exceed the type checker's limit (#24)\n\nmarcushorndt's fix so the project builds on Xcode 26.x, where ContentView.body\nand the Gradient Map lookup table both hit \"unable to type-check this expression\nin reasonable time\". Same view tree, same 768-byte table.\n\nCo-Authored-By: Claude Opus 5 <noreply@anthropic.com>",
+      "changed_paths_against_first_parent": [
+        "Compositor/ContentView.swift",
+        "Compositor/Document/ImageAdjustments.swift"
+      ]
+    },
+    {
+      "sha": "b5cb4facf6b7ff15d9904e935dbe0203577cbb03",
+      "parents": [
+        "494e1c08a5f094c8fadd959c6b574558d77147c6",
+        "7c4512a2dac900280c30fa538830374df75d309c"
+      ],
+      "author_date": "2026-09-21T08:21:30-07:00",
+      "commit_date": "2026-09-21T08:21:30-07:00",
+      "message": "Get the test suite compiling again, and fix two defects it finds (#34)\n\nZirkman's branch: restores the test target's build (the layer reorder decision\nmoves into moveLayer so drops and tests share it; SelectionTests follows #26's\nObject mode onto the Magic tool), fixes Color Dodge and Color Burn blending in a\nlinear space rather than sRGB, removes a double alpha conversion in Levels, and\nrewrites nine tests that outlived the rules they asserted.\n\nCo-Authored-By: Claude Opus 5 <noreply@anthropic.com>",
+      "changed_paths_against_first_parent": [
+        "Compositor/Document/Levels.swift",
+        "Compositor/Rendering/EditorCanvas.swift",
+        "Compositor/Rendering/SeparableBlend.swift",
+        "Compositor/UI/NativeLayerList.swift",
+        "CompositorTests/BlendShortcutTests.swift",
+        "CompositorTests/BrushTests.swift",
+        "CompositorTests/CursorTests.swift",
+        "CompositorTests/FilterTests.swift",
+        "CompositorTests/LayerAppearanceTests.swift",
+        "CompositorTests/LevelsTests.swift",
+        "CompositorTests/SelectionEditTests.swift",
+        "CompositorTests/SelectionTests.swift",
+        "CompositorTests/TransformPressTests.swift"
+      ]
+    },
+    {
+      "sha": "5a3453837bd55b1a25006f8f256a6927fc91bfa8",
+      "parents": [
+        "b5cb4facf6b7ff15d9904e935dbe0203577cbb03"
+      ],
+      "author_date": "2026-09-21T08:25:16-07:00",
+      "commit_date": "2026-09-21T08:25:16-07:00",
+      "message": "Update two tests to the rules 1.1.5 and 1.1.6 shipped\n\nFolder duplication and folder opacity both changed behaviour these tests still\nasserted: a dragged folder now copies itself and its contents, and a selected\nfolder takes the opacity the number keys type.\n\nCo-Authored-By: Claude Opus 5 <noreply@anthropic.com>",
+      "changed_paths_against_first_parent": [
+        "CompositorTests/LayerAppearanceTests.swift",
+        "CompositorTests/LayerTests.swift"
+      ]
+    },
+    {
+      "sha": "2f43756c81f1953ca3fe8440d48b00f5d4775d02",
+      "parents": [
+        "5a3453837bd55b1a25006f8f256a6927fc91bfa8",
+        "f22847d142ace1b522d6537793a4641816a2a92f"
+      ],
+      "author_date": "2026-09-21T09:08:32-07:00",
+      "commit_date": "2026-09-21T09:08:32-07:00",
+      "message": "Merge Photoshop PSD import (#39)\n\nCengokill's reader, split to import only at my request: no PSDWriter, no Export\nPSD command, and the PackBits encoder lives in the test fixtures rather than the\napp. Opening a PSD rebuilds layers, folders, masks, clipping, opacity, supported\nblend modes and live fill shapes, behind a conversion report the user confirms.\n\nThe only conflict was ContentView: his branch carried a type-checker workaround\nfor Xcode 26, which #24 has now made unnecessary, so ours is kept whole. The\nconversion sheet is presented from ProjectTabs, so nothing was lost with it.\n\nCo-Authored-By: Claude Opus 5 <noreply@anthropic.com>",
+      "changed_paths_against_first_parent": [
+        "Compositor/Document/EditorSession.swift",
+        "Compositor/Document/ShapeTool.swift",
+        "Compositor/IO/ImageFileDrop.swift",
+        "Compositor/IO/ImageImporter.swift",
+        "Compositor/IO/PSD/PSDChannelCoder.swift",
+        "Compositor/IO/PSD/PSDDocumentBuilder.swift",
+        "Compositor/IO/PSD/PSDReader.swift",
+        "Compositor/IO/PSD/PSDTypes.swift",
+        "Compositor/IO/PSD/PSDVector.swift",
+        "Compositor/IO/ProjectStore.swift",
+        "Compositor/UI/PSDConversionSheet.swift",
+        "Compositor/UI/ProjectTabs.swift",
+        "CompositorTests/PSDFixture.swift",
+        "CompositorTests/PSDRoundTripTests.swift",
+        "CompositorTests/PSDVectorFixtures.swift",
+        "Config/Info.plist",
+        "README.md"
+      ]
+    },
+    {
+      "sha": "16a07078dbd7d47fb5a15d63cee357af56f5a487",
+      "parents": [
+        "2f43756c81f1953ca3fe8440d48b00f5d4775d02"
+      ],
+      "author_date": "2026-09-21T09:10:35-07:00",
+      "commit_date": "2026-09-21T09:10:35-07:00",
+      "message": "Import Photoshop group opacity onto the folder\n\nThe importer dropped a PSD group's opacity and reported it as unsupported,\nwhich was true when it was written: folders took an opacity of their own a few\nhours earlier, in 1.1.6. A half-opaque Photoshop group now arrives as a\nhalf-opaque folder, which multiplies into its contents the same way.\n\nCo-Authored-By: Claude Opus 5 <noreply@anthropic.com>",
+      "changed_paths_against_first_parent": [
+        "Compositor/IO/PSD/PSDDocumentBuilder.swift",
+        "CompositorTests/PSDRoundTripTests.swift"
+      ]
+    },
+    {
+      "sha": "f1378143a3aa981c27a15148f92594e82e061134",
+      "parents": [
+        "16a07078dbd7d47fb5a15d63cee357af56f5a487"
+      ],
+      "author_date": "2026-09-21T09:14:53-07:00",
+      "commit_date": "2026-09-21T09:14:53-07:00",
+      "message": "Offer Photoshop files in Import Images\n\nThe merge of #39 kept main's hardcoded type list on the importer, so the menu\npath refused .psd while the Dock and drag-and-drop paths accepted it. Both now\nuse UTType.importableImages.\n\nCo-Authored-By: Claude Opus 5 <noreply@anthropic.com>",
+      "changed_paths_against_first_parent": [
+        "Compositor/ContentView.swift"
+      ]
+    },
+    {
+      "sha": "54dc7bab4f062c615f0b88b535fbf66ddfefe502",
+      "parents": [
+        "f1378143a3aa981c27a15148f92594e82e061134"
+      ],
+      "author_date": "2026-09-21T09:18:24-07:00",
+      "commit_date": "2026-09-21T09:18:24-07:00",
+      "message": "Keep a dropped file's own name\n\nA dropped file was copied to a temporary name with a UUID appended, so the\nimport sheet asked about \"test-9E3181B4-….psd\" where the same file chosen from\nImport Images read \"test.psd\". The copy goes in a unique folder instead and\nkeeps its name.\n\nCo-Authored-By: Claude Opus 5 <noreply@anthropic.com>",
+      "changed_paths_against_first_parent": [
+        "Compositor/IO/ImageFileDrop.swift"
+      ]
+    },
+    {
+      "sha": "cf1ae1d5e29a67107ee95e09e9d7987ee18d5790",
+      "parents": [
+        "54dc7bab4f062c615f0b88b535fbf66ddfefe502"
+      ],
+      "author_date": "2026-09-21T09:21:51-07:00",
+      "commit_date": "2026-09-21T09:21:51-07:00",
+      "message": "Show the Photoshop import sheet while the file is still being read\n\nA large PSD left the click unanswered for as long as the parse took. The sheet\nnow goes up immediately with a spinner, and fills in with the conversion list\nonce the file has been read — or takes itself away when there is nothing to\nreport. Cancel during the read is remembered, so the result is dropped.\n\nCo-Authored-By: Claude Opus 5 <noreply@anthropic.com>",
+      "changed_paths_against_first_parent": [
+        "Compositor/Document/EditorSession.swift",
+        "Compositor/UI/PSDConversionSheet.swift"
+      ]
+    },
+    {
+      "sha": "5775dd1e98a061c7e723a3c2918e51e48b8d48dd",
+      "parents": [
+        "cf1ae1d5e29a67107ee95e09e9d7987ee18d5790",
+        "6230e417cdddf05bb6df698055efcf968429fdb4"
+      ],
+      "author_date": "2026-09-21T09:27:44-07:00",
+      "commit_date": "2026-09-21T09:27:44-07:00",
+      "message": "Keep layer effects through a project's snapshot (#54)\n\nkaivyy's fix: the project format carried an effects field, but the snapshot\nmapping never wrote it and installProject never read it, so every stroke, drop\nshadow, colour overlay and inner shadow was lost on save and reopen.\n\nCo-Authored-By: Claude Opus 5 <noreply@anthropic.com>",
+      "changed_paths_against_first_parent": [
+        "Compositor/Document/EditorSession+Projects.swift",
+        "CompositorTests/ProjectTests.swift",
+        "docs/changelog.md"
+      ]
+    },
+    {
+      "sha": "2bb20ea95659813247b59c712d6822a0e3a49c58",
+      "parents": [
+        "5775dd1e98a061c7e723a3c2918e51e48b8d48dd"
+      ],
+      "author_date": "2026-09-21T09:30:25-07:00",
+      "commit_date": "2026-09-21T09:30:25-07:00",
+      "message": "Describe every layer effect in the format notes, and drop the added changelog\n\nThe format notes still described effects as a stroke and a shadow, which\npredates colour overlay and inner shadow. The changelog file #54 introduced\nnarrated its own diff; the release notes already cover that ground.\n\nCo-Authored-By: Claude Opus 5 <noreply@anthropic.com>",
+      "changed_paths_against_first_parent": [
+        "docs/changelog.md",
+        "docs/project-format.md"
+      ]
+    },
+    {
+      "sha": "eff962408ded4a1bf2f6f2b09fcc9ef52154c23c",
+      "parents": [
+        "2bb20ea95659813247b59c712d6822a0e3a49c58",
+        "f11017aa5e30dbadef8be82bf020be8c89986239"
+      ],
+      "author_date": "2026-09-21T09:32:16-07:00",
+      "commit_date": "2026-09-21T09:32:16-07:00",
+      "message": "Add a native Outer Glow layer effect (#55)\n\nkaivyy's Outer Glow: model, Metal and CPU rendering, bounds expansion so the\nglow isn't clipped, preview cache integration and controls in the effects sheet.\n\nCo-Authored-By: Claude Opus 5 <noreply@anthropic.com>",
+      "changed_paths_against_first_parent": [
+        "Compositor/Document/LayerEffects.swift",
+        "Compositor/Rendering/LayerEffectsSurface.swift",
+        "Compositor/Rendering/MetalLayerEffects.swift",
+        "Compositor/UI/EffectsSheet.swift",
+        "CompositorTests/OuterGlowTests.swift"
+      ]
+    },
+    {
+      "sha": "7c9f821d7e7ce202768e4053ce2f02d83780f50d",
+      "parents": [
+        "eff962408ded4a1bf2f6f2b09fcc9ef52154c23c"
+      ],
+      "author_date": "2026-09-21T09:33:29-07:00",
+      "commit_date": "2026-09-21T09:33:29-07:00",
+      "message": "Note outer glow in the format documentation\n\nCo-Authored-By: Claude Opus 5 <noreply@anthropic.com>",
+      "changed_paths_against_first_parent": [
+        "docs/project-format.md"
+      ]
+    },
+    {
+      "sha": "1a96d48df30b1c64e292e79aef6097c974973c2a",
+      "parents": [
+        "7c9f821d7e7ce202768e4053ce2f02d83780f50d"
+      ],
+      "author_date": "2026-09-21T09:37:03-07:00",
+      "commit_date": "2026-09-21T09:37:03-07:00",
+      "message": "Default Outer Glow to white\n\nA cyan glow is a choice; white is the neutral starting point the other effects\ntake, and it reads on any artwork.\n\nCo-Authored-By: Claude Opus 5 <noreply@anthropic.com>",
+      "changed_paths_against_first_parent": [
+        "Compositor/Document/LayerEffects.swift"
+      ]
+    },
+    {
+      "sha": "dbe82b0de7a9a9ff08e17929dba6d9db45ba9127",
+      "parents": [
+        "1a96d48df30b1c64e292e79aef6097c974973c2a"
+      ],
+      "author_date": "2026-09-21T09:43:44-07:00",
+      "commit_date": "2026-09-21T09:43:44-07:00",
+      "message": "Keep the effects that stay visible on screen while one is hidden\n\nHiding one of several layer effects changed which kinds were visible, which\nfailed the cache's test for carrying the last preview over, so every effect on\nthe layer blinked off for the debounce plus the render. The pixels underneath\nhaven't changed, so the last preview now stands in: one effect too many for a\nfew frames rather than none at all.\n\nCo-Authored-By: Claude Opus 5 <noreply@anthropic.com>",
+      "changed_paths_against_first_parent": [
+        "Compositor/Rendering/EffectsPreviewCache.swift"
+      ]
+    },
+    {
+      "sha": "d9b3f9edc265dca1bb361818126e9fca1c85d417",
+      "parents": [
+        "dbe82b0de7a9a9ff08e17929dba6d9db45ba9127"
+      ],
+      "author_date": "2026-09-21T09:50:16-07:00",
+      "commit_date": "2026-09-21T09:50:16-07:00",
+      "message": "Let a project save with a dimmed folder\n\nFolders took an opacity of their own in 1.1.6, but project validation still\nrequired every folder to be fully opaque, so a document with one could not be\nsaved at all — it failed with \"not a valid Compositor project\". Importing a\nPhotoshop file made this easy to hit, since a group's opacity now comes across.\nA folder's blend mode stays Normal, because folders are pass-through.\n\nCo-Authored-By: Claude Opus 5 <noreply@anthropic.com>",
+      "changed_paths_against_first_parent": [
+        "Compositor/IO/ProjectStore.swift",
+        "CompositorTests/ProjectTests.swift",
+        "docs/project-format.md"
+      ]
+    },
+    {
+      "sha": "90ee29f6ac390976c10ec03d03be2d649d06b3ba",
+      "parents": [
+        "d9b3f9edc265dca1bb361818126e9fca1c85d417"
+      ],
+      "author_date": "2026-09-21T09:59:24-07:00",
+      "commit_date": "2026-09-21T09:59:24-07:00",
+      "message": "Let text fields keep Select All\n\nCmd-A did nothing in the New Canvas width and height fields. On macOS the Edit\nmenu's Select All item is what binds Cmd-A to selectAll:, so disabling it with\nno document open took Select All away from every text field too. The item now\nstays enabled and offers the action to whatever has focus, falling back to the\ncanvas only when no field wanted it. Offering it through the responder chain\nalso covers SwiftUI's own field editors, which are not NSTextView.\n\nCo-Authored-By: Claude Opus 5 <noreply@anthropic.com>",
+      "changed_paths_against_first_parent": [
+        "Compositor/CompositorApp.swift"
+      ]
+    },
+    {
+      "sha": "8b0215e52150453d790c31ecb87e88f50037612a",
+      "parents": [
+        "90ee29f6ac390976c10ec03d03be2d649d06b3ba"
+      ],
+      "author_date": "2026-09-21T10:05:54-07:00",
+      "commit_date": "2026-09-21T10:05:54-07:00",
+      "message": "Add Smoothing to the brush\n\nThe brush trails the pointer on a string of the set length and only moves once\nthe pointer pulls it taut, so a shaky hand still draws a smooth line — the model\nPhotoshop uses. The length is in screen points, so it feels the same at any\nzoom, and the stroke catches up to the pointer on release so it ends where the\nhand did. Default 0, which follows the pointer exactly as before. Offered for\nPaint and Erase; healing, cloning and smearing keep their own feel.\n\nCo-Authored-By: Claude Opus 5 <noreply@anthropic.com>",
+      "changed_paths_against_first_parent": [
+        "Compositor/Document/BrushStroke.swift",
+        "Compositor/Document/EditorSession+Brush.swift",
+        "Compositor/Document/EditorSession.swift",
+        "Compositor/UI/BrushControls.swift"
+      ]
+    },
+    {
+      "sha": "1daf13367c0b8209786c3a0b26d6d42df57caba7",
+      "parents": [
+        "8b0215e52150453d790c31ecb87e88f50037612a"
+      ],
+      "author_date": "2026-09-21T10:10:50-07:00",
+      "commit_date": "2026-09-21T10:10:50-07:00",
+      "message": "List the features added since launch in the README\n\nCo-Authored-By: Claude Opus 5 <noreply@anthropic.com>",
+      "changed_paths_against_first_parent": [
+        "README.md"
+      ]
+    },
+    {
+      "sha": "3384e5232d3145048508368e80759f88d6e8ac8e",
+      "parents": [
+        "1daf13367c0b8209786c3a0b26d6d42df57caba7"
+      ],
+      "author_date": "2026-09-21T10:13:46-07:00",
+      "commit_date": "2026-09-21T10:13:46-07:00",
+      "message": "Use American spelling for color throughout\n\nCo-Authored-By: Claude Opus 5 <noreply@anthropic.com>",
+      "changed_paths_against_first_parent": [
+        "Compositor/Rendering/EditorCanvas.swift",
+        "Compositor/Rendering/MetalLayerEffects.swift",
+        "README.md",
+        "docs/project-format.md"
+      ]
+    },
+    {
+      "sha": "28855e684d0b99dd23f6505af718a342cb3af3d2",
+      "parents": [
+        "3384e5232d3145048508368e80759f88d6e8ac8e"
+      ],
+      "author_date": "2026-09-21T10:15:18-07:00",
+      "commit_date": "2026-09-21T10:15:18-07:00",
+      "message": "PSD import, Outer Glow, rulers and guides; version 1.2.0\n\nCo-Authored-By: Claude Opus 5 <noreply@anthropic.com>",
+      "changed_paths_against_first_parent": [
+        "Compositor.xcodeproj/project.pbxproj"
+      ]
+    },
+    {
+      "sha": "0a7342442223526fe7ac0bed7284f4c237d7d783",
+      "parents": [
+        "28855e684d0b99dd23f6505af718a342cb3af3d2"
+      ],
+      "author_date": "2026-09-21T10:17:45-07:00",
+      "commit_date": "2026-09-21T10:17:45-07:00",
+      "message": "Publish update feed for Compositor 1.2.0",
+      "changed_paths_against_first_parent": [
+        "appcast.xml"
+      ]
+    },
+    {
+      "sha": "691bfd4caa5207ad8aa80f96dbeb65ca7a95501d",
+      "parents": [
+        "0a7342442223526fe7ac0bed7284f4c237d7d783"
+      ],
+      "author_date": "2026-09-21T22:55:47+02:00",
+      "commit_date": "2026-09-21T22:55:47+02:00",
+      "message": "Select the foreground layer when Auto Select clicks a stack\n\nA selected background that covers the canvas contains every press, so\nAuto Select kept it instead of the layer painted on top. A press now\npicks that higher layer.",
+      "changed_paths_against_first_parent": [
+        "Compositor/Rendering/EditorCanvas.swift",
+        "CompositorTests/TransformTests.swift"
+      ]
+    },
+    {
+      "sha": "26acd897118103a27ed01f68a7518d3672ce7d8d",
+      "parents": [
+        "691bfd4caa5207ad8aa80f96dbeb65ca7a95501d"
+      ],
+      "author_date": "2026-09-21T23:12:18+02:00",
+      "commit_date": "2026-09-21T23:12:18+02:00",
+      "message": "Select the layer under the pointer by default\n\nAuto Select started off, so a click on the canvas kept the active layer\nand the layer had to be chosen from the list. A Move-tool press now\npicks the layer under the pointer until Auto Select is turned off.",
+      "changed_paths_against_first_parent": [
+        "Compositor/Document/EditorSession.swift",
+        "CompositorTests/TransformTests.swift"
+      ]
+    },
+    {
+      "sha": "71118854c6e5df553cb2ba3f11818bc7f4b6467a",
+      "parents": [
+        "0a7342442223526fe7ac0bed7284f4c237d7d783"
+      ],
+      "author_date": "2026-09-21T14:14:57-07:00",
+      "commit_date": "2026-09-21T14:14:57-07:00",
+      "message": "Update the distort tests to the folding they assert against\n\nBoth tests asserted that a folded shape — a corner dragged past its neighbours —\nis refused. Folding became a supported distortion in 1.1, with warpFolded taking\neach half there as its own triangle, so previewCorners accepts it on purpose.\nThe tests now cover the distinction: a bow-tie is usable and draws folded but is\nnot convex, while a collapsed corner leaves nothing to draw and is refused by\nboth.\n\nCo-Authored-By: Claude Opus 5 <noreply@anthropic.com>",
+      "changed_paths_against_first_parent": [
+        "CompositorTests/DistortTests.swift"
+      ]
+    },
+    {
+      "sha": "392b34f2d75ee63cad9392edab7f5da7dc13e627",
+      "parents": [
+        "71118854c6e5df553cb2ba3f11818bc7f4b6467a",
+        "26acd897118103a27ed01f68a7518d3672ce7d8d"
+      ],
+      "author_date": "2026-09-21T14:31:33-07:00",
+      "commit_date": "2026-09-21T14:31:33-07:00",
+      "message": "Merge Auto Select picking the foreground layer (#59), and keep tool toggles\n\nCengokill's fix: a full-canvas background contains every press, so it kept\nwinning over a layer stacked above it and that layer could not be selected.\nAuto Select now prefers whichever layer under the pointer is painted higher.\n\nHis change of Auto Select to on by default is left out — that is a separate\ndecision, and the answer to it is that the toggle now persists. Auto Select,\nShow Controls, the pixel grid, grid, guides, rulers, Snap, the four Snap To\noptions and Lock Guides all keep what they were last set to across launches,\nwhich is issue #2. Tests get the compiled defaults, so one cannot leak into\nanother or into the installed app.\n\nCo-Authored-By: Claude Opus 5 <noreply@anthropic.com>",
+      "changed_paths_against_first_parent": [
+        "Compositor/Document/EditorSession.swift",
+        "Compositor/Document/ToolDefaults.swift",
+        "Compositor/Rendering/EditorCanvas.swift",
+        "CompositorTests/TransformTests.swift"
+      ]
+    },
+    {
+      "sha": "30a86948732c9c8e571b3e5cb28c54cbfd04a56f",
+      "parents": [
+        "392b34f2d75ee63cad9392edab7f5da7dc13e627"
+      ],
+      "author_date": "2026-09-21T14:39:31-07:00",
+      "commit_date": "2026-09-21T14:39:31-07:00",
+      "message": "Pan with the middle button\n\nHeld and dragged, the middle button pans from any tool, without reaching for\nSpace or the Hand tool — the gesture people bring from Blender and from a\ntablet's barrel button. It keeps its own drag point so it cannot disturb what\nthe left button is doing, and the brush's size ring hides for the duration,\nsince the canvas moves under it.\n\nCloses #3.\n\nCo-Authored-By: Claude Opus 5 <noreply@anthropic.com>",
+      "changed_paths_against_first_parent": [
+        "Compositor/Rendering/EditorCanvas.swift"
+      ]
+    },
+    {
+      "sha": "45ab8fdde6d98191eba29b9d5a13cb6db1f9385c",
+      "parents": [
+        "30a86948732c9c8e571b3e5cb28c54cbfd04a56f"
+      ],
+      "author_date": "2026-09-21T15:01:03-07:00",
+      "commit_date": "2026-09-21T15:01:03-07:00",
+      "message": "Reshape the app icon onto Apple's grid\n\nThe icon was a full-bleed square with opaque corners and no margin; macOS icons\nare shaped artwork with about 8% margins and more room at the bottom for the\ndrop shadow. Same design, redrawn on the standard grid by gingerbeardman (#7).\n\nCo-Authored-By: Claude Opus 5 <noreply@anthropic.com>",
+      "changed_paths_against_first_parent": [
+        "Compositor/Assets.xcassets/AppIcon.appiconset/app-icon-1024.png",
+        "Compositor/Assets.xcassets/AppIcon.appiconset/app-icon-128.png",
+        "Compositor/Assets.xcassets/AppIcon.appiconset/app-icon-16.png",
+        "Compositor/Assets.xcassets/AppIcon.appiconset/app-icon-256.png",
+        "Compositor/Assets.xcassets/AppIcon.appiconset/app-icon-32.png",
+        "Compositor/Assets.xcassets/AppIcon.appiconset/app-icon-512.png",
+        "Compositor/Assets.xcassets/AppIcon.appiconset/app-icon-64.png"
+      ]
+    },
+    {
+      "sha": "0555d62f7670717fd448852f4292e4c8c1dece96",
+      "parents": [
+        "45ab8fdde6d98191eba29b9d5a13cb6db1f9385c"
+      ],
+      "author_date": "2026-09-21T15:23:41-07:00",
+      "commit_date": "2026-09-21T15:23:41-07:00",
+      "message": "Open camera RAW files, with a develop step\n\nmacOS decodes thirty RAW formats through ImageIO, and Compositor already builds\non it, so opening them needed little more than letting them through. What needed\ndeciding was the range: a RAW holds 12–14 bits and a layer holds 8, so importing\none straight to 8-bit throws away the latitude that makes it a RAW.\n\nSo a RAW opens a develop sheet first — exposure, temperature, tint and Apple's\ntone boost, starting from what the camera recorded — and the frame is developed\nat full resolution only once the choice is made. The preview keeps its decoded\nfilter between renders, which is what makes the sliders feel live: rebuilding it\ndecodes the file again at about 1.5s, while changing a setting on a warm one\ncosts nothing measurable.\n\nCo-Authored-By: Claude Opus 5 <noreply@anthropic.com>",
+      "changed_paths_against_first_parent": [
+        "Compositor/Document/EditorSession.swift",
+        "Compositor/IO/ImageFileDrop.swift",
+        "Compositor/IO/ProjectStore.swift",
+        "Compositor/IO/RawImporter.swift",
+        "Compositor/UI/ProjectTabs.swift",
+        "Compositor/UI/RawDevelopSheet.swift",
+        "Config/Info.plist"
+      ]
+    },
+    {
+      "sha": "12bb77c6fd92e0204ac2b2da0d511f82d18619e5",
+      "parents": [
+        "0555d62f7670717fd448852f4292e4c8c1dece96"
+      ],
+      "author_date": "2026-09-21T15:23:41-07:00",
+      "commit_date": "2026-09-21T15:23:41-07:00",
+      "message": "RAW import, middle-click pan, persistent tool settings; version 1.2.1\n\nCo-Authored-By: Claude Opus 5 <noreply@anthropic.com>",
+      "changed_paths_against_first_parent": [
+        "Compositor.xcodeproj/project.pbxproj"
+      ]
+    },
+    {
+      "sha": "b7f3b7fa5cf0977cffb73264764364aacb1562d6",
+      "parents": [
+        "12bb77c6fd92e0204ac2b2da0d511f82d18619e5"
+      ],
+      "author_date": "2026-09-21T15:31:55-07:00",
+      "commit_date": "2026-09-21T15:31:55-07:00",
+      "message": "Publish update feed for Compositor 1.2.1",
+      "changed_paths_against_first_parent": [
+        "appcast.xml"
+      ]
+    },
+    {
+      "sha": "0d31ccb7fc1bf5e1e4055fdc9528ccc6fc18e7da",
+      "parents": [
+        "b7f3b7fa5cf0977cffb73264764364aacb1562d6"
+      ],
+      "author_date": "2026-09-21T19:24:21-07:00",
+      "commit_date": "2026-09-21T19:24:21-07:00",
+      "message": "Add Invert, Black & White and Color Balance adjustments\n\nAll three work as live adjustment layers; Black & White and Color Balance also\napply to pixels from the Image menu, as Exposure and Gradient Map do.\n\nBlack & White follows Photoshop rather than desaturating: a color is split into\nthe gray it holds, the secondary between its two brightest channels and the\nprimary of its brightest, each with its own weight. Pure red at the default 40%\ncomes out 40% gray where a desaturation gives 30%, which is why skin and\nfoliage stay apart. Optional tint for sepia and cyanotype.\n\nColor Balance shifts each opposing pair separately across shadows, midtones and\nhighlights, with overlapping curves so a shift fades rather than banding, and\nPreserve Luminosity puts each pixel's brightness back so only color moves.\n\nInvert has no settings, so it applies on add instead of opening an editor.\n\nCo-Authored-By: Claude Opus 5 <noreply@anthropic.com>",
+      "changed_paths_against_first_parent": [
+        "Compositor/CompositorApp.swift",
+        "Compositor/Document/AdjustmentEditing.swift",
+        "Compositor/Document/Filters.swift",
+        "Compositor/Document/ImageAdjustments.swift",
+        "Compositor/Document/LayerAdjustment.swift",
+        "Compositor/Rendering/AdjustPixels.c",
+        "Compositor/Rendering/AdjustPixels.h",
+        "Compositor/UI/FilterSheet.swift",
+        "Compositor/UI/NativeLayerList.swift",
+        "CompositorTests/AdjustmentLayerTests.swift",
+        "CompositorTests/FloatingPanelTests.swift"
+      ]
+    },
+    {
+      "sha": "09a65dbff5a9b3da666da467bea187537fbb1b9a",
+      "parents": [
+        "0d31ccb7fc1bf5e1e4055fdc9528ccc6fc18e7da"
+      ],
+      "author_date": "2026-09-21T19:37:42-07:00",
+      "commit_date": "2026-09-21T19:37:42-07:00",
+      "message": "Add Photoshop's remaining blend modes, grouped as it groups them\n\nTen more: Linear Burn, Linear Dodge (Add), Hard Light, Vivid Light, Linear\nLight, Pin Light, Hard Mix, Exclusion, Subtract and Divide. Each was checked\nagainst Photoshop's formula — 80% over 40% gives Linear Burn 0.200, Pin Light\n0.600, Hard Light 0.761, Exclusion 0.561, Divide 0.502 — and Subtract and\nDivide were checked with asymmetric values, since Core Image's Subtract takes\nits operands in the order this project has been caught by before.\n\nCore Graphics has no equivalent for most of them, so they take the surface\nroute that Color Burn and Color Dodge already took; `isCoreGraphicsWrong`\nbecomes `needsSurface`, which is what it was really asking.\n\nThe menu now follows Photoshop's order with a line between each group, and the\nPSD importer reads all ten keys. Dissolve, Darker Color and Lighter Color stay\nunsupported — the first scatters pixels rather than blending, the other two\ncompare a pixel's whole brightness and neither framework implements them — so\nthey arrive as Normal and are named in the conversion report.\n\nCo-Authored-By: Claude Opus 5 <noreply@anthropic.com>",
+      "changed_paths_against_first_parent": [
+        "Compositor/Document/LayerAppearance.swift",
+        "Compositor/Document/LiveLayerMask.swift",
+        "Compositor/IO/ImageExporter.swift",
+        "Compositor/IO/PSD/PSDTypes.swift",
+        "Compositor/Rendering/EditorCanvas.swift",
+        "Compositor/Rendering/SeparableBlend.swift",
+        "Compositor/UI/BlendModePicker.swift",
+        "CompositorTests/BlendShortcutTests.swift",
+        "CompositorTests/PSDRoundTripTests.swift"
+      ]
+    },
+    {
+      "sha": "e3fbdd1715500d965e15c7701099f146cdde1c1d",
+      "parents": [
+        "09a65dbff5a9b3da666da467bea187537fbb1b9a"
+      ],
+      "author_date": "2026-09-21T19:37:42-07:00",
+      "commit_date": "2026-09-21T19:37:42-07:00",
+      "message": "Blend modes, Black & White, Color Balance and Invert; version 1.2.2\n\nCo-Authored-By: Claude Opus 5 <noreply@anthropic.com>",
+      "changed_paths_against_first_parent": [
+        "Compositor.xcodeproj/project.pbxproj"
+      ]
+    },
+    {
+      "sha": "1e6cdbc2a294abc1416fdc390282f3e776f69e44",
+      "parents": [
+        "e3fbdd1715500d965e15c7701099f146cdde1c1d"
+      ],
+      "author_date": "2026-09-21T19:40:06-07:00",
+      "commit_date": "2026-09-21T19:40:06-07:00",
+      "message": "Publish update feed for Compositor 1.2.2",
+      "changed_paths_against_first_parent": [
+        "appcast.xml"
+      ]
+    },
+    {
+      "sha": "609dbeae2ef68ef4fc82d67e4981a49852eb6e13",
+      "parents": [
+        "1e6cdbc2a294abc1416fdc390282f3e776f69e44"
+      ],
+      "author_date": "2026-09-21T21:36:30-07:00",
+      "commit_date": "2026-09-21T21:36:30-07:00",
+      "message": "Say 'or later' on the macOS requirement\n\nFrom #66, which caught that the README understated the deployment target; the\nnumber itself was already corrected, but this phrasing leaves no doubt that a\nnewer macOS is fine.\n\nCo-Authored-By: Claude Opus 5 <noreply@anthropic.com>",
+      "changed_paths_against_first_parent": [
+        "README.md"
+      ]
+    }
+  ]
+}

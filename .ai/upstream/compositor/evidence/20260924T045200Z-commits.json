@@ -1,0 +1,500 @@
+{
+  "from_sha": "5d6be3936d8edbf06d20eff0271f2ce8d8e7c4e4",
+  "through_sha": "430620694ab001d80448e0dad44342f108ebbfde",
+  "commits": [
+    {
+      "sha": "f0ccb6eeae34ccdfb8029205ddb94cbf8e6e9319",
+      "message": "Run the unit tests on every push\n\nUnit tests only. Most suites run in parallel; the two that show real windows and time them run alone afterwards. The shared scheme lists just CompositorTests, so a local test run no longer launches the UI tests.",
+      "files": [
+        ".github/workflows/verify.yml",
+        "Compositor.xcodeproj/xcshareddata/xcschemes/Compositor.xcscheme"
+      ],
+      "parents": [
+        "5d6be3936d8edbf06d20eff0271f2ce8d8e7c4e4"
+      ]
+    },
+    {
+      "sha": "3317d022d3ef07812d00a05d83da0f47b4fd8845",
+      "message": "Preview text color changes while the color picker is open\n\nSummary\n\nUpdate the active text draft as the color picker’s working color changes, so text previews the new color directly on the canvas.\n\nRestore the original draft color when the picker is canceled; keep the selected color and update the foreground swatch when confirmed.\n\nLimit preview updates to the text draft that opened the picker.\n\nTesting\n\nPassed the focused TypeToolTests suite, including a new test for preview, Cancel, and OK.\n\nManually confirmed the live preview works in the app.",
+      "files": [
+        "Compositor/Document/ColorPalette.swift",
+        "Compositor/UI/TypeControls.swift",
+        "CompositorTests/TypeToolTests.swift"
+      ],
+      "parents": [
+        "5d6be3936d8edbf06d20eff0271f2ce8d8e7c4e4"
+      ]
+    },
+    {
+      "sha": "156c38c56b02f8aa8de6d4d32963dd78738f4878",
+      "message": "Document project format versions 7–9 and the additive layer fields\n\nThe format doc stopped at version 6 while the app writes 9. Add the\nadjustment layers of version 7, the folder opacity and guides of version 8,\nthe blur and noise adjustments of version 9, plus the version-independent\nmaskPlacement/maskLinked and shape fields and the inner glow effect, all\ntaken from ProjectStore.swift and the Document models.",
+      "files": [
+        "docs/project-format.md"
+      ],
+      "parents": [
+        "5d6be3936d8edbf06d20eff0271f2ce8d8e7c4e4"
+      ]
+    },
+    {
+      "sha": "e8ed83b928109056aef0d918da1bfa13ed23cdc8",
+      "message": "Let the title bar's free space drag the window again\n\nThe tab strip fills its toolbar slot, and on macOS 26.5 a scroll view\nkeeps the mouse-down across that whole frame, so a press in the empty\ntitle bar never moves the window. Size the strip to its tabs and give\nthe remainder a drag surface. Fade the trailing edge only when the\ntabs actually overflow.",
+      "files": [
+        "Compositor/UI/ProjectTabs.swift",
+        "CompositorTests/TitleBarDragTests.swift"
+      ],
+      "parents": [
+        "5d6be3936d8edbf06d20eff0271f2ce8d8e7c4e4"
+      ]
+    },
+    {
+      "sha": "f67b46b4dea95ccc02d6103cb578eea093264bb0",
+      "message": "Merge pull request #105 from Cengokill/fix/titlebar-drag\n\nLet the whole title bar drag the window, not just its edges",
+      "files": [
+        "Compositor/UI/ProjectTabs.swift",
+        "CompositorTests/TitleBarDragTests.swift"
+      ],
+      "parents": [
+        "5d6be3936d8edbf06d20eff0271f2ce8d8e7c4e4",
+        "e8ed83b928109056aef0d918da1bfa13ed23cdc8"
+      ]
+    },
+    {
+      "sha": "1fb6a3f3fde551bf92dfc1878e8adad3db4c0766",
+      "message": "Keep the tab strip's edge fade steady when a new tab opens\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+      "files": [
+        "Compositor/UI/ProjectTabs.swift"
+      ],
+      "parents": [
+        "f67b46b4dea95ccc02d6103cb578eea093264bb0"
+      ]
+    },
+    {
+      "sha": "8f19b48951e9935c837cfadf8b583b156ab9ee65",
+      "message": "Merge pull request #98 from Cengokill/ci/unit-tests-on-push\n\nRun the unit tests on every push (leaner take on #67)",
+      "files": [
+        ".github/workflows/verify.yml",
+        "Compositor.xcodeproj/xcshareddata/xcschemes/Compositor.xcscheme"
+      ],
+      "parents": [
+        "1fb6a3f3fde551bf92dfc1878e8adad3db4c0766",
+        "f0ccb6eeae34ccdfb8029205ddb94cbf8e6e9319"
+      ]
+    },
+    {
+      "sha": "580910bf5a1854ab20844ac95018855401e35ee8",
+      "message": "Merge pull request #104 from Josusanz/docs/project-format-7-9\n\nDocument project format versions 7–9",
+      "files": [
+        "docs/project-format.md"
+      ],
+      "parents": [
+        "8f19b48951e9935c837cfadf8b583b156ab9ee65",
+        "156c38c56b02f8aa8de6d4d32963dd78738f4878"
+      ]
+    },
+    {
+      "sha": "4455a72b6be93a08c2a414aa6ebd618e7ee6ad11",
+      "message": "Use American spelling in the project format doc\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+      "files": [
+        "docs/project-format.md"
+      ],
+      "parents": [
+        "580910bf5a1854ab20844ac95018855401e35ee8"
+      ]
+    },
+    {
+      "sha": "458f9945cefd5a10a41feb3f2ac25d1ea2f6c3fb",
+      "message": "Merge pull request #99 from Fe4rlessCloak/preview-text-color\n\nPreview text color changes while the color picker is open",
+      "files": [
+        "Compositor/Document/ColorPalette.swift",
+        "Compositor/UI/TypeControls.swift",
+        "CompositorTests/TypeToolTests.swift"
+      ],
+      "parents": [
+        "4455a72b6be93a08c2a414aa6ebd618e7ee6ad11",
+        "3317d022d3ef07812d00a05d83da0f47b4fd8845"
+      ]
+    },
+    {
+      "sha": "4e5f4ec2c7c4d0e3b022719d2314083b62004c4c",
+      "message": "Preview text color from the foreground color picker too\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+      "files": [
+        "Compositor/Document/ColorPalette.swift"
+      ],
+      "parents": [
+        "458f9945cefd5a10a41feb3f2ac25d1ea2f6c3fb"
+      ]
+    },
+    {
+      "sha": "d3022141fa1ed8f7ae9817536a01acd8c8e70a5f",
+      "message": "Compositor 1.2.7\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+      "files": [
+        "Compositor.xcodeproj/project.pbxproj"
+      ],
+      "parents": [
+        "4e5f4ec2c7c4d0e3b022719d2314083b62004c4c"
+      ]
+    },
+    {
+      "sha": "44a1c7641896181262c7404f9fc95428ac1a7222",
+      "message": "Publish update feed for Compositor 1.2.7",
+      "files": [
+        "appcast.xml"
+      ],
+      "parents": [
+        "d3022141fa1ed8f7ae9817536a01acd8c8e70a5f"
+      ]
+    },
+    {
+      "sha": "7dadc88ab209bca5ab1cd200b2fabf870a1c96cd",
+      "message": "Give a document's total raster its own budget, separate from one surface\n\nThe 30,000-pixel side limit and the 100-megapixel area limit were repeated as\nliterals across 26 files, so they could not be reasoned about or changed\ntogether. Two different ideas had also collapsed onto the same number: how\nlarge a single surface may be, and how much raster a whole document may hold\nacross all of its layers.\n\nThat second conflation is what rejects ordinary print work. A 10,800 x 5,400\nbanner is only 58 megapixels of canvas, well inside the limit, but its 29\nlayers total 486 megapixels and one of them is 154 megapixels on its own, so\nimporting it failed against a budget meant to describe a single surface.\n\nDocumentLimits names the ceilings and gives the document budget its own, larger\nvalue. Surfaces stay at a size one allocation can reasonably hold. Both area\nceilings stay below maxSide squared, so a square at the side limit is still\nrejected as oversized, which is how several tests express \"too large\". The\nmessages that quote these numbers now read them from the constants instead of\nrepeating them.",
+      "files": [
+        "Compositor/Document/BrushStroke.swift",
+        "Compositor/Document/CanvasSize.swift",
+        "Compositor/Document/Crop.swift",
+        "Compositor/Document/Distort.swift",
+        "Compositor/Document/DocumentLimits.swift",
+        "Compositor/Document/EditorSession+Brush.swift",
+        "Compositor/Document/EditorSession+Projects.swift",
+        "Compositor/Document/EditorSession.swift",
+        "Compositor/Document/Filters.swift",
+        "Compositor/Document/FloatingSelection.swift",
+        "Compositor/Document/LayerEffects.swift",
+        "Compositor/Document/LayerMask.swift",
+        "Compositor/Document/ProjectWorkspace.swift",
+        "Compositor/Document/SelectionEdits.swift",
+        "Compositor/Document/ShapeTool.swift",
+        "Compositor/Document/TypeTool.swift",
+        "Compositor/IO/CanvasResizer.swift",
+        "Compositor/IO/ImageExporter.swift",
+        "Compositor/IO/ImageImporter.swift",
+        "Compositor/IO/ImageResizer.swift",
+        "Compositor/IO/PSD/PSDReader.swift",
+        "Compositor/IO/PSD/PSDVector.swift",
+        "Compositor/IO/ProjectStore.swift",
+        "Compositor/Rendering/AdjustmentSurface.swift",
+        "Compositor/Rendering/DownsampleCache.swift",
+        "Compositor/Rendering/LiveMaskRenderer.swift",
+        "Compositor/UI/CanvasSizeSheet.swift",
+        "Compositor/UI/ImageSizeSheet.swift",
+        "Compositor/UI/NewCanvasSheet.swift"
+      ],
+      "parents": [
+        "44a1c7641896181262c7404f9fc95428ac1a7222"
+      ]
+    },
+    {
+      "sha": "238bb11030f530996ab96d813782121e73862dff",
+      "message": "Merge pull request #108 from MyronKoch/feat/large-document-budget\n\nSeparate a document's total raster budget from the single-surface limit",
+      "files": [
+        "Compositor/Document/BrushStroke.swift",
+        "Compositor/Document/CanvasSize.swift",
+        "Compositor/Document/Crop.swift",
+        "Compositor/Document/Distort.swift",
+        "Compositor/Document/DocumentLimits.swift",
+        "Compositor/Document/EditorSession+Brush.swift",
+        "Compositor/Document/EditorSession+Projects.swift",
+        "Compositor/Document/EditorSession.swift",
+        "Compositor/Document/Filters.swift",
+        "Compositor/Document/FloatingSelection.swift",
+        "Compositor/Document/LayerEffects.swift",
+        "Compositor/Document/LayerMask.swift",
+        "Compositor/Document/ProjectWorkspace.swift",
+        "Compositor/Document/SelectionEdits.swift",
+        "Compositor/Document/ShapeTool.swift",
+        "Compositor/Document/TypeTool.swift",
+        "Compositor/IO/CanvasResizer.swift",
+        "Compositor/IO/ImageExporter.swift",
+        "Compositor/IO/ImageImporter.swift",
+        "Compositor/IO/ImageResizer.swift",
+        "Compositor/IO/PSD/PSDReader.swift",
+        "Compositor/IO/PSD/PSDVector.swift",
+        "Compositor/IO/ProjectStore.swift",
+        "Compositor/Rendering/AdjustmentSurface.swift",
+        "Compositor/Rendering/DownsampleCache.swift",
+        "Compositor/Rendering/LiveMaskRenderer.swift",
+        "Compositor/UI/CanvasSizeSheet.swift",
+        "Compositor/UI/ImageSizeSheet.swift",
+        "Compositor/UI/NewCanvasSheet.swift"
+      ],
+      "parents": [
+        "44a1c7641896181262c7404f9fc95428ac1a7222",
+        "7dadc88ab209bca5ab1cd200b2fabf870a1c96cd"
+      ]
+    },
+    {
+      "sha": "bc865fb8ce2a5030c21891c98c06257fb7238d80",
+      "message": "Scale the document pixel budget to the Mac's memory; cap one surface at 200 MP\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+      "files": [
+        "Compositor/Document/DocumentLimits.swift"
+      ],
+      "parents": [
+        "238bb11030f530996ab96d813782121e73862dff"
+      ]
+    },
+    {
+      "sha": "092146a4d2ce0e97c1ae827302b6159b437a05e2",
+      "message": "Compositor 1.2.8\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+      "files": [
+        "Compositor.xcodeproj/project.pbxproj"
+      ],
+      "parents": [
+        "bc865fb8ce2a5030c21891c98c06257fb7238d80"
+      ]
+    },
+    {
+      "sha": "092d0309e21d74fa1c2faa622b8abfb7fb525a30",
+      "message": "Publish update feed for Compositor 1.2.8",
+      "files": [
+        "appcast.xml"
+      ],
+      "parents": [
+        "092146a4d2ce0e97c1ae827302b6159b437a05e2"
+      ]
+    },
+    {
+      "sha": "b8e3cd1107cc83f67ace2d4c383510fb8ed1cf11",
+      "message": "Read Photoshop Large Document (.psb) files through the PSD importer\n\nA PSB is the same format as a PSD with a handful of fields widened: the\nlayer and mask section length, the layer info length and each channel's\ndata length become 8 bytes, PackBits row counts become 4 bytes, and a\nfixed set of additional-layer-info keys carry 8-byte lengths even under\nan 8BIM signature. The reader now accepts header version 2 and reads\nthose fields at their PSB widths; every PSD path is unchanged.\n\nThe .psb type (com.adobe.photoshop-large-image) is declared and added to\nthe importable types, so the Import panel and drag and drop accept it.\n\nA PSB is still held to DocumentLimits, so one that exceeds the side limit\nor the pixel budget is refused as too large, exactly like a PSD. The old\n\"version 2 is unsupported\" assertion now uses version 3, keeping its\nintent that an unknown version is rejected.",
+      "files": [
+        "Compositor/IO/ImageFileDrop.swift",
+        "Compositor/IO/PSD/PSDChannelCoder.swift",
+        "Compositor/IO/PSD/PSDReader.swift",
+        "Compositor/IO/PSD/PSDTypes.swift",
+        "Compositor/IO/ProjectStore.swift",
+        "CompositorTests/PSBImportTests.swift",
+        "CompositorTests/PSDFixture.swift",
+        "CompositorTests/PSDRoundTripTests.swift",
+        "Config/Info.plist"
+      ],
+      "parents": [
+        "092d0309e21d74fa1c2faa622b8abfb7fb525a30"
+      ]
+    },
+    {
+      "sha": "b8cce6e10e6e11326510e3123490615649291812",
+      "message": "Import simple Photoshop text as editable text.\n\nHorizontal type layers keep their wording, font, size, color, alignment, tracking and leading so they can be retyped. Vertical text, shear and uneven scale stay pixels, and the conversion report names what was dropped.",
+      "files": [
+        "Compositor/IO/PSD/PSDDocumentBuilder.swift",
+        "Compositor/IO/PSD/PSDReader.swift",
+        "Compositor/IO/PSD/PSDText.swift",
+        "Compositor/IO/PSD/PSDTypes.swift",
+        "CompositorTests/PSDFixture.swift",
+        "CompositorTests/PSDRoundTripTests.swift",
+        "README.md"
+      ],
+      "parents": [
+        "092d0309e21d74fa1c2faa622b8abfb7fb525a30"
+      ]
+    },
+    {
+      "sha": "fa2b34277ed9b62890b587fef4b6fdf084162708",
+      "message": "Fix PSD text import scale and conversion edge cases\n\nStop multiplying text size by document PPI; matrix scale alone maps engine units to pixels. Extend style signature for leading and horizontal/vertical scale. Reject oversized paragraph frames instead of importing invalid box text.",
+      "files": [
+        "Compositor/IO/PSD/PSDReader.swift",
+        "Compositor/IO/PSD/PSDText.swift",
+        "CompositorTests/PSDFixture.swift",
+        "CompositorTests/PSDRoundTripTests.swift"
+      ],
+      "parents": [
+        "b8cce6e10e6e11326510e3123490615649291812"
+      ]
+    },
+    {
+      "sha": "a5721b220ca99854bf6f06f458584455c8fc2e4a",
+      "message": "Open editable text on double-click\n\nMove tool double-click on live text opens the type editor. Layer list double-click on text layers edits wording; hint updated in the dimensions column.",
+      "files": [
+        "Compositor/Rendering/EditorCanvas.swift",
+        "Compositor/UI/NativeLayerList.swift"
+      ],
+      "parents": [
+        "fa2b34277ed9b62890b587fef4b6fdf084162708"
+      ]
+    },
+    {
+      "sha": "96edd5fa75cdbd520f7d3f8be916c80a10739ba9",
+      "message": "Draw Camera Raw's grading wheels in the direction their hue runs\n\nThe rainbow was drawn clockwise while hue is measured counterclockwise, so the wheel was mirrored:\ndragging onto yellow set magenta.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+      "files": [
+        "Compositor/UI/CameraRawColorControls.swift"
+      ],
+      "parents": [
+        "092d0309e21d74fa1c2faa622b8abfb7fb525a30"
+      ]
+    },
+    {
+      "sha": "9149220b66625caa4cf30f022ca46ce29ef55905",
+      "message": "Merge pull request #109 from MyronKoch/feat/psb-import\n\nImport Photoshop Large Document (.psb) files",
+      "files": [
+        "Compositor/IO/ImageFileDrop.swift",
+        "Compositor/IO/PSD/PSDChannelCoder.swift",
+        "Compositor/IO/PSD/PSDReader.swift",
+        "Compositor/IO/PSD/PSDTypes.swift",
+        "Compositor/IO/ProjectStore.swift",
+        "CompositorTests/PSBImportTests.swift",
+        "CompositorTests/PSDFixture.swift",
+        "CompositorTests/PSDRoundTripTests.swift",
+        "Config/Info.plist"
+      ],
+      "parents": [
+        "96edd5fa75cdbd520f7d3f8be916c80a10739ba9",
+        "b8e3cd1107cc83f67ace2d4c383510fb8ed1cf11"
+      ]
+    },
+    {
+      "sha": "e6bcfa102507fb632ff661e37e30e4a861a94e67",
+      "message": "Import a background-only PSD or PSB from its merged image\n\nPhotoshop writes no layer records when a file holds only its Background, so the import found nothing.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+      "files": [
+        "Compositor/Document/EditorSession.swift",
+        "Compositor/IO/ImageImporter.swift"
+      ],
+      "parents": [
+        "9149220b66625caa4cf30f022ca46ce29ef55905"
+      ]
+    },
+    {
+      "sha": "3258c66c65ec9a41a03797b5c582451ee6d5a1c7",
+      "message": "Merge pull request #110 from Cengokill: import simple Photoshop text as editable text\n\nResolved the test fixture against PSB support. On main: double-clicking a text layer's name still\nrenames it (its thumbnail edits the text), and opening existing text puts the cursor at the end.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+      "files": [
+        "Compositor/IO/PSD/PSDDocumentBuilder.swift",
+        "Compositor/IO/PSD/PSDReader.swift",
+        "Compositor/IO/PSD/PSDText.swift",
+        "Compositor/IO/PSD/PSDTypes.swift",
+        "Compositor/Rendering/EditorCanvas.swift",
+        "Compositor/Rendering/InlineTextEditor.swift",
+        "Compositor/UI/NativeLayerList.swift",
+        "CompositorTests/PSDFixture.swift",
+        "CompositorTests/PSDRoundTripTests.swift",
+        "README.md"
+      ],
+      "parents": [
+        "e6bcfa102507fb632ff661e37e30e4a861a94e67",
+        "a5721b220ca99854bf6f06f458584455c8fc2e4a"
+      ]
+    },
+    {
+      "sha": "a2160fad546b795c967c08460a9eceec9517b342",
+      "message": "Compositor 1.2.9\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+      "files": [
+        "Compositor.xcodeproj/project.pbxproj"
+      ],
+      "parents": [
+        "3258c66c65ec9a41a03797b5c582451ee6d5a1c7"
+      ]
+    },
+    {
+      "sha": "292cb6b0808bb78953a9563b13ace347a5594748",
+      "message": "Start clicked text on its first baseline at the pointer; keep the pointer visible while typing\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+      "files": [
+        "Compositor/Document/TypeTool.swift",
+        "Compositor/Rendering/InlineTextEditor.swift"
+      ],
+      "parents": [
+        "a2160fad546b795c967c08460a9eceec9517b342"
+      ]
+    },
+    {
+      "sha": "a0eb31cf637332d7b4f2dc8e829d27eda5434d70",
+      "message": "Publish update feed for Compositor 1.2.9",
+      "files": [
+        "appcast.xml"
+      ],
+      "parents": [
+        "292cb6b0808bb78953a9563b13ace347a5594748"
+      ]
+    },
+    {
+      "sha": "01e8e5228af84229923b3a0dc66b40498a3e2dc1",
+      "message": "List the features added since launch in the README\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+      "files": [
+        "README.md"
+      ],
+      "parents": [
+        "a0eb31cf637332d7b4f2dc8e829d27eda5434d70"
+      ]
+    },
+    {
+      "sha": "1fcf854db1b798110b39773b6fdfa14bbbcc7c66",
+      "message": "Crop oversized layers to the canvas when a Photoshop file would not fit\n\nA file whose layers fit the pixel budget still imports exactly as before,\nevery pixel kept. Only a file that would be refused falls back: each layer\nor mask extending past the canvas is cropped to it, the budget is checked\nagain, and the file is refused only if it still does not fit.\n\nThe decision is made from the layer records before any pixels are read,\nusing the same budget check the decoder applies, so the two cannot\ndisagree. Cropped channels are decoded straight into the cropped region:\nraw rows are copied in part, and PackBits rows outside the crop are\nskipped by their byte counts, so the off-canvas pixels never cost memory.\n\nEach cropped layer is listed in the import report.\n\nThe 30,000 x 30,000 oversized-layer assertion now passes a 50-pixel budget:\ncropped to its 8 x 8 canvas the layer would otherwise fit, and the point of\nthe assertion is a layer still too large after cropping.\n\nClaude-Session: https://claude.ai/code/session_01WC9aF7W8inTF7p9LZbNXRe",
+      "files": [
+        "Compositor/IO/PSD/PSDChannelCoder.swift",
+        "Compositor/IO/PSD/PSDDocumentBuilder.swift",
+        "Compositor/IO/PSD/PSDReader.swift",
+        "Compositor/IO/PSD/PSDTypes.swift",
+        "CompositorTests/CropToCanvasImportTests.swift",
+        "CompositorTests/PSDRoundTripTests.swift"
+      ],
+      "parents": [
+        "01e8e5228af84229923b3a0dc66b40498a3e2dc1"
+      ]
+    },
+    {
+      "sha": "072fa08f8eb30bb0a3797e405da6065c269694b5",
+      "message": "Update the text tests for text that starts on its first baseline at the click\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+      "files": [
+        "CompositorTests/TypeToolTests.swift"
+      ],
+      "parents": [
+        "01e8e5228af84229923b3a0dc66b40498a3e2dc1"
+      ]
+    },
+    {
+      "sha": "25d7ca144f64c49647693f8296ac794961dfee86",
+      "message": "Merge pull request #111 from MyronKoch/feat/crop-oversized-layers",
+      "files": [
+        "Compositor/IO/PSD/PSDChannelCoder.swift",
+        "Compositor/IO/PSD/PSDDocumentBuilder.swift",
+        "Compositor/IO/PSD/PSDReader.swift",
+        "Compositor/IO/PSD/PSDTypes.swift",
+        "CompositorTests/CropToCanvasImportTests.swift",
+        "CompositorTests/PSDRoundTripTests.swift"
+      ],
+      "parents": [
+        "072fa08f8eb30bb0a3797e405da6065c269694b5",
+        "1fcf854db1b798110b39773b6fdfa14bbbcc7c66"
+      ]
+    },
+    {
+      "sha": "8eba077b82fbe232d7a82f158fe4dcdcd110d98d",
+      "message": "Draw marching ants from a screen-resolution outline when zoomed out (#112)\n\nA detailed Magic Wand outline stroked in full every tick could take seconds per redraw zoomed out,\nand the ants timer queued redraws faster than they finished. Complex outlines below 1:1 are now\ntraced at screen resolution in the background and cached per zoom step, and a tick is skipped while\na redraw is still pending.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+      "files": [
+        "Compositor/Rendering/EditorCanvas.swift",
+        "Compositor/Rendering/TransformOverlay.swift"
+      ],
+      "parents": [
+        "25d7ca144f64c49647693f8296ac794961dfee86"
+      ]
+    },
+    {
+      "sha": "0534e008a097331b3e987d6ad6c805bbecc8f7de",
+      "message": "Import SVG files as image layers (#102)\n\nRendered once by macOS's own SVG renderer, fitted to the canvas (or at its declared size with no\ndocument open), so a small icon still comes in sharp.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+      "files": [
+        "Compositor/Document/EditorSession.swift",
+        "Compositor/IO/ImageImporter.swift",
+        "Compositor/IO/ProjectStore.swift",
+        "Config/Info.plist"
+      ],
+      "parents": [
+        "8eba077b82fbe232d7a82f158fe4dcdcd110d98d"
+      ]
+    },
+    {
+      "sha": "17d24547ab2a73c884279aef0aee877522b26b74",
+      "message": "Compositor 1.2.10\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+      "files": [
+        "Compositor.xcodeproj/project.pbxproj",
+        "README.md"
+      ],
+      "parents": [
+        "0534e008a097331b3e987d6ad6c805bbecc8f7de"
+      ]
+    },
+    {
+      "sha": "430620694ab001d80448e0dad44342f108ebbfde",
+      "message": "Publish update feed for Compositor 1.2.10",
+      "files": [
+        "appcast.xml"
+      ],
+      "parents": [
+        "17d24547ab2a73c884279aef0aee877522b26b74"
+      ]
+    }
+  ]
+}

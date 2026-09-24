@@ -1,0 +1,211 @@
+{
+  "schema_version": 1,
+  "date": "2026-09-23",
+  "topic": "Effetti, regolazioni e kernel colore: sei commit mirati",
+  "repository": "https://github.com/robbietilton/Compositor",
+  "interval": {
+    "from_exclusive": "609dbeae2ef68ef4fc82d67e4981a49852eb6e13",
+    "to_inclusive": "5d6be3936d8edbf06d20eff0271f2ce8d8e7c4e4"
+  },
+  "checkout_preserved": "a19db9011282399785dc18efcfded904627bdcc2",
+  "method": "Lettura statica git show/diff/grep di commit, header C, chiamanti Swift, persistenza e test al finalhead. Nessuna build, test, esecuzione upstream, GUI o import.",
+  "source_reference_convention": "Tutti i file:riga si riferiscono a5d6be3936d8edbf06d20eff0271f2ce8d8e7c4e4; source_sha identifica il commit introduttivo.",
+  "imported": false,
+  "architecture_changed": false,
+  "commits": [
+    {
+      "source_sha": "98ad81715ba036c5558e9b95932c6f48d2952bb3",
+      "summary": "Gaussian Blur e Motion Blur diventano livelli di regolazione modificabili; formato progetto v9 e margine extra per ridisegni parziali.",
+      "status": "rinviata",
+      "priority": "P2 dopo il contratto di livelli/regolazioni",
+      "roadmap_ids": [
+        "PW-U03",
+        "PW-U01",
+        "PW-U06"
+      ],
+      "reason": "Funzione presente in Swift/CoreImage, non nuovo kernel C portabile. Utile il contratto parametrico e il margine di campionamento, da adattare al motore futuro. Nel commit singolo il writer passava a9 mentre un controllo di load restava a8; al finalhead entrambi i gate sono corretti e centralizzati dai commit a3619017/67336d3f.",
+      "next_step": "Nella tranche regolazioni provare save/load e nuova sessione, parametri/maschere/undo, immagine intera contro dirty region e due blur sovrapposti; stabilire margini cumulativi e budget per tile prima del riuso.",
+      "verification": {
+        "declared": "Livelli Gaussian/Motion Blur aggiunti.",
+        "read": "Campi opzionali Codable; range raggio0.1–250, angolo−90…90, distanza1–2000; CoreImage con scala; test editor generico esteso a blur.",
+        "runtime": "Non eseguito: nessun build, test, GUI o script upstream.",
+        "limits": "Il margine del canvas è il massimo tra le regolazioni, non una somma lungo le dipendenze: rischio da misurare con filtri spaziali concatenati. Superfici piene della regione con limite100MP; nessuna garanzia di budget RAM."
+      },
+      "sources": [
+        "Compositor/Document/LayerAdjustment.swift:59",
+        "Compositor/Document/LayerAdjustment.swift:121",
+        "Compositor/Document/LayerAdjustment.swift:159",
+        "Compositor/Document/Filters.swift:199",
+        "Compositor/Rendering/EditorCanvas.swift:803",
+        "Compositor/Rendering/AdjustmentSurface.swift:4",
+        "Compositor/IO/ProjectStore.swift:14",
+        "Compositor/IO/ProjectStore.swift:148",
+        "Compositor/IO/ProjectStore.swift:199",
+        "CompositorTests/AdjustmentLayerTests.swift:157"
+      ]
+    },
+    {
+      "source_sha": "24052b59216bb671d4d9044011a67ed56795b5ec",
+      "summary": "Add Noise diventa regolazione con seed persistente; noise_add_at usa coordinate assolute invece dell'indice lineare dipendente dalla larghezza.",
+      "status": "da adattare",
+      "priority": "P2 degli adattatori colore/regolazioni",
+      "roadmap_ids": [
+        "PW-U02",
+        "PW-U03",
+        "PW-U01"
+      ],
+      "reason": "Il piccolo nucleo C è un candidato reale: rumore uniforme/Gaussiano, mono o RGB, seed deterministico e alfa conservata. Il modello e l'editor sono Swift; firma e chiamante restano RGBA8 premoltiplicato. Il cambio dell'hash cambia il risultato anche della vecchia noise_add a parità di seed: il seed da solo non identifica la versione dell'algoritmo.",
+      "next_step": "Prima del futuro riuso, golden indipendenti per seed e alfa0/64/128/255, stride/padding, frame intero contro porzioni, coordinate negative, zoom/pan ed export; documentare versione dell'algoritmo e adattatore 16bit senza conversione silenziosa del master.",
+      "verification": {
+        "declared": "Add Noise non distruttivo con pattern coerente nei ridisegni parziali.",
+        "read": "noise_add delega alla nuova noise_add_at; hashing x/y/seed, de-premoltiplica RGB e ripremoltiplica senza cambiare p[3]. Seed casuale una volta alla creazione, serializzato in LayerAdjustment; campi opzionali e gate v9.",
+        "runtime": "Non eseguito.",
+        "limits": "Le aggiunte ai test verificano impostazioni, cancel, Codable e undo/redo. Non ho trovato una controprova nuova specifica di Add Noise frame/porzioni: il chiamante passa origine intera ma non unitsPerPixel al C. Non deduco da questo un difetto runtime; la fedeltà documento/zoom/export resta da provare."
+      },
+      "sources": [
+        "Compositor/Rendering/NoisePixels.h:8",
+        "Compositor/Rendering/NoisePixels.c:15",
+        "Compositor/Rendering/NoisePixels.c:20",
+        "Compositor/Rendering/NoisePixels.c:43",
+        "Compositor/Document/LayerAdjustment.swift:65",
+        "Compositor/Document/LayerAdjustment.swift:168",
+        "Compositor/Document/LayerAdjustment.swift:194",
+        "Compositor/Document/Filters.swift:209",
+        "Compositor/Rendering/LiveMaskRenderer.swift:21",
+        "CompositorTests/AdjustmentLayerTests.swift:202",
+        "CompositorTests/AdjustmentLayerTests.swift:228"
+      ]
+    },
+    {
+      "source_sha": "59b5040b4e7f8acd2f0183b05a11aa0be2ad4ffb",
+      "summary": "La dimensione della grana resta significativa anche con Roughness alta: campo fine scalato rispetto alla dimensione principale.",
+      "status": "da adattare",
+      "priority": "P2 degli adattatori colore",
+      "roadmap_ids": [
+        "PW-U02",
+        "PW-U03"
+      ],
+      "reason": "Modifica C delimitata, senza allocazioni interne: interpolazione di due campi deterministici in coordinate documento. Mantiene alfa e storage premoltiplicato8bit; non aggiunge un percorso16bit/ICC. Cambia il pattern per stessi parametri/seed rispetto alla versione precedente.",
+      "next_step": "Conservare il criterio dimensione/roughness e i test frame/porzioni; aggiungere golden indipendenti e scala preview/export. Prima della persistenza parametrica stabilire come versionare il rendering della grana.",
+      "verification": {
+        "declared": "Size più leggibile a ogni Roughness.",
+        "read": "grain_field usa lattice e interpolazione smussata; detailSize=max(0.5,size*0.35). Origine e unitsPerPixel restano argomenti; test size1 contro12 a roughness70 richiede differenza tra vicini minore del70%. Test preesistente controlla crop equivalente, cambio seed e trasparenza.",
+        "runtime": "Non eseguito.",
+        "limits": "Prove lette, non passate qui. Il confronto statistico non è un oracolo di equivalenza Photoshop; quantizzazione e clipping sono8bit."
+      },
+      "sources": [
+        "Compositor/Rendering/AdjustPixels.h:9",
+        "Compositor/Rendering/AdjustPixels.c:49",
+        "Compositor/Rendering/AdjustPixels.c:64",
+        "Compositor/Rendering/AdjustPixels.c:78",
+        "Compositor/Document/ImageAdjustments.swift:184",
+        "Compositor/Document/ImageAdjustments.swift:201",
+        "CompositorTests/ImageAdjustmentTests.swift:70",
+        "CompositorTests/ImageAdjustmentTests.swift:89"
+      ]
+    },
+    {
+      "source_sha": "cd0ca3c55fa08f76ae56763f45adfccb8b017783",
+      "summary": "Inner Glow aggiunto al modello effetti, pannello, rendering CoreGraphics/CoreImage e shader Metal, inclusi colore/visibilità/undo.",
+      "status": "rinviata",
+      "priority": "P2 del motore effetti",
+      "roadmap_ids": [
+        "PW-U06",
+        "PW-U01",
+        "PW-U02"
+      ],
+      "reason": "Implementazione Apple, non kernel C importabile. Campo opzionale Codable conservato insieme a LayerEffects; resta da verificare roundtrip completo e fedeltà preview/export. Eredita il raggio non scalato nella preview e una prova di parità che non impone due backend distinti.",
+      "next_step": "Nella tranche effetti definire alfa/ordine di compositing, raggio in unità documento, downscale e margini; forzare backend separati nelle prove, save/load nuova sessione, superficie/tile e picco memoria.",
+      "verification": {
+        "declared": "Glow interno non distruttivo, dentro il bordo del livello.",
+        "read": "Otto test coprono default/validazione, Codable/compatibilità, integrazione, forma/testo, export e parità dichiarata. Render cerca Metal e può ripiegare sul percorso CPU; shader usa copertura e source-over. effects è campo opzionale del modello esistente.",
+        "runtime": "Non eseguito.",
+        "limits": "EffectsPreviewCache scala stroke/shadow ma non innerGlow.size né outerGlow.size. La prova CPU/Metal chiama direttamente Metal e poi LayerEffectsRenderer.render, che può usare Metal ancora. Metal alloca tre nuovi piani Float quando InnerGlow è attivo:12byte/pixel aggiuntivi, circa288MB a24MP, oltre buffer esistenti; è una lettura delle allocazioni, non una misura del picco. Cap Metal80MP e render100MP non sono un budget RAM."
+      },
+      "sources": [
+        "Compositor/Document/LayerEffects.swift:109",
+        "Compositor/Document/LayerEffects.swift:133",
+        "Compositor/Document/LayerEffects.swift:436",
+        "Compositor/Document/LayerEffects.swift:498",
+        "Compositor/Rendering/EffectsPreviewCache.swift:115",
+        "Compositor/Rendering/MetalLayerEffects.swift:58",
+        "Compositor/Rendering/MetalLayerEffects.swift:155",
+        "Compositor/Rendering/LayerEffectsSurface.swift:104",
+        "CompositorTests/InnerGlowTests.swift:34",
+        "CompositorTests/InnerGlowTests.swift:181",
+        "CompositorTests/InnerGlowTests.swift:219"
+      ]
+    },
+    {
+      "source_sha": "e08dd8c41806f3056308251894bed18a5dbdae65",
+      "summary": "Filtri finali Vignette colorata, Bloom/Glow e Tonal Contrast, controlli e cinque prove dedicate; versione dichiarata1.2.4.",
+      "status": "da adattare",
+      "priority": "P2 dopo il contratto regolazioni/colore",
+      "roadmap_ids": [
+        "PW-U03",
+        "PW-U02",
+        "PW-U06"
+      ],
+      "reason": "Vignette e contrasto locale hanno funzioni C candidate; Bloom e la base sfocata del contrasto dipendono da CoreImage. Sono filtri applicati ai pixel con un passo undo, non nuove regolazioni persistenti della pila. RGBA8/sRGB e precisione del master futuro richiedono un adattatore esplicito.",
+      "next_step": "Valutare separatamente i due kernel C dal percorso Apple; golden alfa/colore/stride e bordi, semantica della copertura Bloom, coerenza anteprima/export e costo delle superfici. Decidere solo in una futura tranche se renderli parametrico-persistenti.",
+      "verification": {
+        "declared": "Tre finishing filters e controlli dedicati.",
+        "read": "C vignette interpola colore in sRGB non premoltiplicato e conserva alfa nel caso normale; tonalContrast confronta luminanza con immagine sfocata e riscrive RGB conservando alfa. Bloom usa CIBloom e può estendere copertura su trasparenza. commitFilter sostituisce asset mantenendo effetti e un edit undo.",
+        "runtime": "Non eseguito.",
+        "limits": "Cinque test letti: centro/angoli/colore, Bloom su opaco e trasparente, contrasto/alfa, un passo undo con effetti intatti. Non attestano equivalenza visiva con prodotti terzi,16bit o picco memoria. TonalContrast usa almeno due contesti RGBA pieni oltre sorgente e base sfocata."
+      },
+      "sources": [
+        "Compositor/Document/Filters.swift:11",
+        "Compositor/Document/Filters.swift:219",
+        "Compositor/Document/Filters.swift:232",
+        "Compositor/Document/Filters.swift:238",
+        "Compositor/Document/Filters.swift:600",
+        "Compositor/Document/Filters.swift:635",
+        "Compositor/Rendering/AdjustPixels.h:65",
+        "Compositor/Rendering/AdjustPixels.c:461",
+        "Compositor/Rendering/AdjustPixels.c:641",
+        "CompositorTests/FinishingFilterTests.swift:23",
+        "CompositorTests/FinishingFilterTests.swift:54",
+        "CompositorTests/FinishingFilterTests.swift:79",
+        "CompositorTests/FinishingFilterTests.swift:101"
+      ]
+    },
+    {
+      "source_sha": "0488cab16763c4dcce9b3d8424edf7e171b9f63e",
+      "summary": "Vignetta rotonda di default e applicabile a un livello senza asset: incornicia e dipinge la tela anche nei pixel trasparenti.",
+      "status": "rinviata",
+      "priority": "P2 dell'interazione e contratto effetti",
+      "roadmap_ids": [
+        "PW-U03",
+        "PW-U02"
+      ],
+      "reason": "Decisione di comportamento utile ma non urgente per il ponte raster. Cambia la firma C di adjust_colored_vignette aggiungendo frame/fillsClear: non è una sostituzione binaria compatibile con il kernel precedente. In modalità livello vuoto l'alfa cresce intenzionalmente; sul livello con pixel resta conservata.",
+      "next_step": "Prima di adottare il comportamento, specificare livello senza asset rispetto a immagine tutta trasparente, frame trasformato/selezione, undo/cancel e clipping. Aggiungere prova specifica del nuovo ramo vuoto e aggiornare insieme header/chiamanti/adattatore.",
+      "verification": {
+        "declared": "Forma rotonda di default; livello vuoto riempito sulla tela.",
+        "read": "canVignette abilita solo livelli vuoti non gruppo/regolazione; beginFilter crea asset trasparente provvisorio, cresce alla tela e passa canvas tramite mapping inverso; commit riconosce startedEmpty. C con fillsClear compone nuovo colore e aggiorna p[3].",
+        "runtime": "Non eseguito.",
+        "limits": "Il commit non modifica o aggiunge test; le prove FinishingFilterTests preesistenti applicano la vignetta a immagini dotate di pixel. Il commento header che dice conserva alfa va letto con la successiva eccezione fillsClear; non è una promessa valida per il nuovo ramo."
+      },
+      "sources": [
+        "Compositor/Document/HueSaturation.swift:415",
+        "Compositor/Document/Filters.swift:57",
+        "Compositor/Document/Filters.swift:219",
+        "Compositor/Document/Filters.swift:471",
+        "Compositor/Document/Filters.swift:481",
+        "Compositor/Document/Filters.swift:623",
+        "Compositor/Rendering/AdjustPixels.h:65",
+        "Compositor/Rendering/AdjustPixels.c:461",
+        "Compositor/Rendering/AdjustPixels.c:485",
+        "Compositor/Rendering/EditorCanvas.swift:827",
+        "CompositorTests/FinishingFilterTests.swift:23"
+      ]
+    }
+  ],
+  "common_constraints": {
+    "pixel_contract": "BrushRaster.context: RGBA8 premultipliedLast in sRGB; funzioni C uint8_t*. Nessun nuovo percorso master16bit/ICC in questi commit.",
+    "source": "Compositor/Document/BrushStroke.swift:34",
+    "runtime_verified": false,
+    "decision_scope": "Decisioni per il monitor e future tranche PW-U01/U02/U03/U06; nessuna modifica a roadmap o stato centrale."
+  }
+}

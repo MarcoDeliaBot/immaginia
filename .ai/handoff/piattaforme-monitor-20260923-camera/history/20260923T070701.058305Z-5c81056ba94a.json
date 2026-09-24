@@ -1,0 +1,167 @@
+{
+  "schema_version": 1,
+  "writer_version": "1.2.0",
+  "created_at": "2026-09-23T07:07:01.058305+00:00",
+  "project": "C:\\Users\\Marco\\ZCodeProject\\immaginia",
+  "run": "piattaforme-monitor-20260923-camera",
+  "agent": "Codex-subagent",
+  "phase": "planned",
+  "state": {
+    "objective": "Monitor Compositor23/9: audit statico14commit CameraRaw/C/chiamanti/test/UI",
+    "completed": [
+      "HEAD storico a19db901 e clone pulito verificati",
+      "Letta lista14commit completi da evidence/20260923T070256Z-commits.json",
+      "AGENTS/.ai START/continuitySTATUS assenti nella root monitor, istruzioni sessione applicate"
+    ],
+    "next_steps": [
+      "Completare audit sorgenti C/Swift e test",
+      "Salvare14decisioni con SHA/fonti e limiti nelle evidenze dedicate"
+    ],
+    "decisions": [
+      "Separare sviluppo RAW reale da filtroRGB, fatti statici da runtime non eseguito",
+      "Deduplicare merge ed evoluzione pannello dock/non-dock/dock"
+    ],
+    "constraints": [
+      "Clone checkout storico a19db901 intoccabile; usare git show/diff SHA",
+      "Nessuna esecuzione upstream/build/GUI/import/push o cambi prodotto",
+      "Scrivere solo evidenze camera.json/md e checkpoint distinto, non stato/roadmap"
+    ],
+    "verification": [
+      "Nessuna modifica LICENSE/Package/resolved nel delta osservato"
+    ],
+    "in_progress": [
+      "Lettura diff e implementazione finale al5d6be393"
+    ],
+    "changed_files": [],
+    "blockers": []
+  },
+  "git": {
+    "available": true,
+    "repository": "C:/Users/Marco/ZCodeProject/immaginia",
+    "branch": "main",
+    "head": "05f153619e85a92c31893e6bb899b49fa1bf14b5",
+    "status_available": true,
+    "changed_files": [
+      {
+        "status": " M",
+        "path": ".ai/upstream/compositor/state.json"
+      },
+      {
+        "status": " M",
+        "path": "docs/RICHIESTE-DI-MARCO.md"
+      },
+      {
+        "status": "??",
+        "path": ".ai/upstream/compositor/.ai/STATE.md"
+      },
+      {
+        "status": "??",
+        "path": ".ai/upstream/compositor/.ai/handoff/piattaforme-monitor-20260922-colore/HANDOFF.md"
+      },
+      {
+        "status": "??",
+        "path": ".ai/upstream/compositor/.ai/handoff/piattaforme-monitor-20260922-colore/draft.json"
+      },
+      {
+        "status": "??",
+        "path": ".ai/upstream/compositor/.ai/handoff/piattaforme-monitor-20260922-colore/history/20260922T072239.933680Z-e63e057f8148.json"
+      },
+      {
+        "status": "??",
+        "path": ".ai/upstream/compositor/.ai/handoff/piattaforme-monitor-20260922-colore/history/20260922T072531.524561Z-fd874f4dee2f.json"
+      },
+      {
+        "status": "??",
+        "path": ".ai/upstream/compositor/evidence/.ai/STATE.md"
+      },
+      {
+        "status": "??",
+        "path": ".ai/upstream/compositor/evidence/.ai/handoff/codex-compositor-20260922-effects/HANDOFF.md"
+      },
+      {
+        "status": "??",
+        "path": ".ai/upstream/compositor/evidence/.ai/handoff/codex-compositor-20260922-effects/history/20260922T072439.364803Z-7fffba23a125.json"
+      },
+      {
+        "status": "??",
+        "path": ".ai/upstream/compositor/evidence/.ai/handoff/codex-compositor-20260922-effects/history/20260922T072751.530841Z-bb07a2c51359.json"
+      },
+      {
+        "status": "??",
+        "path": ".ai/upstream/compositor/evidence/.ai/handoff/codex-compositor-20260922-effects/input.json"
+      },
+      {
+        "status": "??",
+        "path": ".ai/upstream/compositor/evidence/20260922-colore.json"
+      },
+      {
+        "status": "??",
+        "path": ".ai/upstream/compositor/evidence/20260922-colore.md"
+      },
+      {
+        "status": "??",
+        "path": ".ai/upstream/compositor/evidence/20260922-effetti.json"
+      },
+      {
+        "status": "??",
+        "path": ".ai/upstream/compositor/evidence/20260922-effetti.md"
+      },
+      {
+        "status": "??",
+        "path": ".ai/upstream/compositor/evidence/20260922-io.json"
+      },
+      {
+        "status": "??",
+        "path": ".ai/upstream/compositor/evidence/20260922-io.md"
+      },
+      {
+        "status": "??",
+        "path": ".ai/upstream/compositor/evidence/20260922-root.json"
+      },
+      {
+        "status": "??",
+        "path": ".ai/upstream/compositor/evidence/20260922T071647Z-commits.json"
+      },
+      {
+        "status": "??",
+        "path": ".ai/upstream/compositor/evidence/20260922T071647Z-metadata.json"
+      },
+      {
+        "status": "??",
+        "path": ".ai/upstream/compositor/evidence/20260922T071647Z-state-before.json"
+      },
+      {
+        "status": "??",
+        "path": ".ai/upstream/compositor/evidence/20260922T071647Z-state-proposed.json"
+      },
+      {
+        "status": "??",
+        "path": ".ai/upstream/compositor/evidence/20260922T071647Z-triage.json"
+      },
+      {
+        "status": "??",
+        "path": ".ai/upstream/compositor/evidence/20260922T071647Z-triage.md"
+      },
+      {
+        "status": "??",
+        "path": ".ai/upstream/compositor/evidence/20260923-camera-checkpoint/state.json"
+      },
+      {
+        "status": "??",
+        "path": ".ai/upstream/compositor/evidence/20260923T070256Z-commits.json"
+      },
+      {
+        "status": "??",
+        "path": ".ai/upstream/compositor/evidence/20260923T070256Z-metadata.json"
+      },
+      {
+        "status": "??",
+        "path": ".ai/upstream/compositor/evidence/20260923T070256Z-roadmap-before.md"
+      },
+      {
+        "status": "??",
+        "path": ".ai/upstream/compositor/evidence/20260923T070256Z-state-before.json"
+      }
+    ]
+  }
+}

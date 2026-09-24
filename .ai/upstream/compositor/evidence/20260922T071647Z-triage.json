@@ -1,0 +1,1185 @@
+{
+  "schema_version": 1,
+  "evaluated_at_utc": "2026-09-22T07:31:31.109715Z",
+  "repository": "https://github.com/robbietilton/Compositor",
+  "from_sha": "c39da13b5db11bc8678ec04a7a748e1e0a589244",
+  "through_sha": "609dbeae2ef68ef4fc82d67e4981a49852eb6e13",
+  "new_commits": 49,
+  "all_commits_evaluated": true,
+  "decisions": [
+    {
+      "source_sha": "ac5aa881ced3711acca2becfa3cdb0108c0884f2",
+      "source_url": "https://github.com/robbietilton/Compositor/commit/ac5aa881ced3711acca2becfa3cdb0108c0884f2",
+      "status": "da_adattare",
+      "summary": "Importatore utile come riferimento, ma RGB8/raw+PackBits, modello Apple e conversioni lossy; limiti su colore/composito/maschere/bounds.",
+      "destination": "psd-import",
+      "priority": "alto",
+      "next_step": "Definire sottoinsieme PSD supportato e corpus indipendente prima di portare codice.",
+      "verification": "Analisi statica del codice, chiamanti, test e formato; nessuna compilazione o prova runtime.",
+      "our_commit": null,
+      "evidence": "evidence/20260922-io.md",
+      "review_details": {
+        "commit": "ac5aa881ced3711acca2becfa3cdb0108c0884f2",
+        "title": "Add Photoshop PSD import as an interchange format",
+        "status": "da_adattare",
+        "group": "psd-import",
+        "reason": "Importatore utile come riferimento, ma RGB8/raw+PackBits, modello Apple e conversioni lossy; limiti su colore/composito/maschere/bounds.",
+        "next_step": "Definire sottoinsieme PSD supportato e corpus indipendente prima di portare codice.",
+        "finding_ids": [
+          "psd-color-precision",
+          "psd-composite-not-read",
+          "psd-mask-placement",
+          "psd-section-bounds",
+          "io-test-scope"
+        ],
+        "read": true,
+        "tested": false,
+        "integrated": false,
+        "deduplicated_merge": false
+      }
+    },
+    {
+      "source_sha": "9075348b636eb8317974f22a48eb6ebe99d424ef",
+      "source_url": "https://github.com/robbietilton/Compositor/commit/9075348b636eb8317974f22a48eb6ebe99d424ef",
+      "status": "da_adattare",
+      "summary": "Aggiunge provenienza dichiarata del parser e riferimento alla specifica Adobe; dichiarazione non equivale ad audit completo della provenienza.",
+      "destination": "psd-import",
+      "priority": "medio",
+      "next_step": "Conservare licenza MIT/attribuzioni e specifica/versione nelle eventuali parti riusate.",
+      "verification": "Analisi statica del codice, chiamanti, test e formato; nessuna compilazione o prova runtime.",
+      "our_commit": null,
+      "evidence": "evidence/20260922-io.md",
+      "review_details": {
+        "commit": "9075348b636eb8317974f22a48eb6ebe99d424ef",
+        "title": "Cite Adobe’s 2019 Photoshop File Formats Specification in the PSD importer",
+        "status": "da_adattare",
+        "group": "psd-import",
+        "reason": "Aggiunge provenienza dichiarata del parser e riferimento alla specifica Adobe; dichiarazione non equivale ad audit completo della provenienza.",
+        "next_step": "Conservare licenza MIT/attribuzioni e specifica/versione nelle eventuali parti riusate.",
+        "finding_ids": [],
+        "read": true,
+        "tested": false,
+        "integrated": false,
+        "deduplicated_merge": false
+      }
+    },
+    {
+      "source_sha": "f833288754ad38dcb0b6e75902f13629a39881f9",
+      "source_url": "https://github.com/robbietilton/Compositor/commit/f833288754ad38dcb0b6e75902f13629a39881f9",
+      "status": "da_adattare",
+      "summary": "Riduce decodifiche inutili: conserva solo alfa/R/G/B/maschera; i canali spot esclusi non vengono preservati.",
+      "destination": "psd-import",
+      "priority": "alto",
+      "next_step": "Riprendere guardia e negativi di compressione, con avviso esplicito per canali non supportati.",
+      "verification": "Analisi statica del codice, chiamanti, test e formato; nessuna compilazione o prova runtime.",
+      "our_commit": null,
+      "evidence": "evidence/20260922-io.md",
+      "review_details": {
+        "commit": "f833288754ad38dcb0b6e75902f13629a39881f9",
+        "title": "Skip unused Photoshop channel IDs before RLE or raw decode",
+        "status": "da_adattare",
+        "group": "psd-import",
+        "reason": "Riduce decodifiche inutili: conserva solo alfa/R/G/B/maschera; i canali spot esclusi non vengono preservati.",
+        "next_step": "Riprendere guardia e negativi di compressione, con avviso esplicito per canali non supportati.",
+        "finding_ids": [
+          "io-test-scope"
+        ],
+        "read": true,
+        "tested": false,
+        "integrated": false,
+        "deduplicated_merge": false
+      }
+    },
+    {
+      "source_sha": "feedc263fc6d4d17628d616dbb0b1a9aa9a4ab83",
+      "source_url": "https://github.com/robbietilton/Compositor/commit/feedc263fc6d4d17628d616dbb0b1a9aa9a4ab83",
+      "status": "da_adattare",
+      "summary": "Buona guardia finite/dimensioni/budget prima della conversione intera delle forme; non risolve tutti i limiti del cursore binario.",
+      "destination": "psd-import",
+      "priority": "alto",
+      "next_step": "Usare lo stesso principio nei parser futuri, con test limiti/NaN/infinito e overflow delle sezioni.",
+      "verification": "Analisi statica del codice, chiamanti, test e formato; nessuna compilazione o prova runtime.",
+      "our_commit": null,
+      "evidence": "evidence/20260922-io.md",
+      "review_details": {
+        "commit": "feedc263fc6d4d17628d616dbb0b1a9aa9a4ab83",
+        "title": "Reject oversized Photoshop shape descriptors before converting them to Int",
+        "status": "da_adattare",
+        "group": "psd-import",
+        "reason": "Buona guardia finite/dimensioni/budget prima della conversione intera delle forme; non risolve tutti i limiti del cursore binario.",
+        "next_step": "Usare lo stesso principio nei parser futuri, con test limiti/NaN/infinito e overflow delle sezioni.",
+        "finding_ids": [
+          "psd-section-bounds"
+        ],
+        "read": true,
+        "tested": false,
+        "integrated": false,
+        "deduplicated_merge": false
+      }
+    },
+    {
+      "source_sha": "8b6b484499ec975eee5b96420db52fe3a31e0029",
+      "source_url": "https://github.com/robbietilton/Compositor/commit/8b6b484499ec975eee5b96420db52fe3a31e0029",
+      "status": "da_adattare",
+      "summary": "Separazione corretta fixture/prodotto: nessun esportatore PSD applicativo consegnato.",
+      "destination": "psd-import",
+      "priority": "alto",
+      "next_step": "Mantenere encoder sintetico isolato e non presentare i test come compatibilità roundtrip esterna.",
+      "verification": "Analisi statica del codice, chiamanti, test e formato; nessuna compilazione o prova runtime.",
+      "our_commit": null,
+      "evidence": "evidence/20260922-io.md",
+      "review_details": {
+        "commit": "8b6b484499ec975eee5b96420db52fe3a31e0029",
+        "title": "Move Photoshop PackBits encoding out of the app target",
+        "status": "da_adattare",
+        "group": "psd-import",
+        "reason": "Separazione corretta fixture/prodotto: nessun esportatore PSD applicativo consegnato.",
+        "next_step": "Mantenere encoder sintetico isolato e non presentare i test come compatibilità roundtrip esterna.",
+        "finding_ids": [
+          "io-test-scope"
+        ],
+        "read": true,
+        "tested": false,
+        "integrated": false,
+        "deduplicated_merge": false
+      }
+    },
+    {
+      "source_sha": "fe90f1f528e6964cc641e972589c0711a50d59d1",
+      "source_url": "https://github.com/robbietilton/Compositor/commit/fe90f1f528e6964cc641e972589c0711a50d59d1",
+      "status": "esclusa",
+      "summary": "Tentativo LUT tipizzata poi annullato",
+      "destination": "Compilazione Swift",
+      "priority": "basso",
+      "next_step": "Nessun trapianto: superseduto dal revert e dalla correzione 362dde5/494e1c0.",
+      "verification": "Lettura codice, chiamanti e test pertinenti; nessuna compilazione o prova runtime.",
+      "our_commit": null,
+      "evidence": "evidence/20260922T071647Z-triage.md"
+    },
+    {
+      "source_sha": "f22847d142ace1b522d6537793a4641816a2a92f",
+      "source_url": "https://github.com/robbietilton/Compositor/commit/f22847d142ace1b522d6537793a4641816a2a92f",
+      "status": "esclusa",
+      "summary": "Revert del tentativo LUT",
+      "destination": "Compilazione Swift",
+      "priority": "basso",
+      "next_step": "Conservare la storia; considerare solo il risultato netto successivo.",
+      "verification": "Lettura codice, chiamanti e test pertinenti; nessuna compilazione o prova runtime.",
+      "our_commit": null,
+      "evidence": "evidence/20260922T071647Z-triage.md"
+    },
+    {
+      "source_sha": "a642165d9c829ad6672cffee5a1852a9c9585717",
+      "source_url": "https://github.com/robbietilton/Compositor/commit/a642165d9c829ad6672cffee5a1852a9c9585717",
+      "status": "da_adattare",
+      "summary": "Target test: moveLayer raggiungibile e enum selezione corretto",
+      "destination": "Test e comandi livelli",
+      "priority": "alto",
+      "next_step": "Riprendere il principio di testare lo stesso comando del trascinamento; compilare su Mac prima di dichiarare suite sana. Corregge staticamente object-selection-test-enum-e5dbbca.",
+      "verification": "Lettura codice, chiamanti e test pertinenti; nessuna compilazione o prova runtime.",
+      "our_commit": null,
+      "evidence": "evidence/20260922T071647Z-triage.md"
+    },
+    {
+      "source_sha": "121a15f08b2d0dedd143512cda079f8846d08339",
+      "source_url": "https://github.com/robbietilton/Compositor/commit/121a15f08b2d0dedd143512cda079f8846d08339",
+      "status": "da_adattare",
+      "summary": "Color Dodge e Color Burn nello spazio sRGB",
+      "destination": "Colore e compositing",
+      "priority": "alto",
+      "next_step": "Prima di assegnare le fusioni, congelare casi sRGB opachi e alfa parziale, incluso source0.8/backdrop0.4: Dodge1 e Burn0.25. Nessuna modifica al banco C attuale.",
+      "verification": "Analisi statica del codice, chiamanti, test e formato; nessuna compilazione o prova runtime.",
+      "our_commit": null,
+      "evidence": "evidence/20260922-colore.md",
+      "review_details": {
+        "sha": "121a15f08b2d0dedd143512cda079f8846d08339",
+        "title": "Color Dodge e Color Burn nello spazio sRGB",
+        "classification": "da adattare",
+        "priority": "P1 quando si introduce il compositing",
+        "dedup_key": "blend-dodge-burn-srgb",
+        "sources": [
+          "https://github.com/robbietilton/Compositor/commit/121a15f08b2d0dedd143512cda079f8846d08339",
+          "https://github.com/robbietilton/Compositor/blob/609dbeae2ef68ef4fc82d67e4981a49852eb6e13/Compositor/Rendering/SeparableBlend.swift",
+          "https://github.com/robbietilton/Compositor/blob/609dbeae2ef68ef4fc82d67e4981a49852eb6e13/CompositorTests/LayerAppearanceTests.swift#L71"
+        ],
+        "observed": [
+          "CIContext ora imposta workingColorSpace allo stesso sRGB dei buffer; cambiamento Swift/CoreImage, nessun kernel C nuovo.",
+          "Test numerico preesistente per nove modi, inclusi Dodge/Burn, mantiene gli attesi e aggiunge solo diagnosi più chiara."
+        ],
+        "portability": "Trasferire la scelta esplicita dello spazio e le regressioni al compositing C++/Skia; CoreImage/CGContext non sono riusabili multipiattaforma.",
+        "risks": [
+          "Non basta lo stesso nome del modo: spazio, alfa e ordine backdrop/source devono coincidere.",
+          "I test esistenti usano grigi opachi per Dodge/Burn: non dimostrano tutta la casistica colore/alfa."
+        ],
+        "next_step": "Prima di assegnare le fusioni, congelare casi sRGB opachi e alfa parziale, incluso source0.8/backdrop0.4: Dodge1 e Burn0.25. Nessuna modifica al banco C attuale."
+      }
+    },
+    {
+      "source_sha": "f6a74c974a2fc054cb501c6b075be99ccecea74c",
+      "source_url": "https://github.com/robbietilton/Compositor/commit/f6a74c974a2fc054cb501c6b075be99ccecea74c",
+      "status": "da_adattare",
+      "summary": "Levels elimina doppia conversione alfa Swift+C",
+      "destination": "Colore e compositing",
+      "priority": "alto",
+      "next_step": "Associare al futuro adattatore un test indipendente alfa0/64/128/255 e inversione; dichiarare un solo proprietario della conversione e preservare l'originale.",
+      "verification": "Analisi statica del codice, chiamanti, test e formato; nessuna compilazione o prova runtime.",
+      "our_commit": null,
+      "evidence": "evidence/20260922-colore.md",
+      "review_details": {
+        "sha": "f6a74c974a2fc054cb501c6b075be99ccecea74c",
+        "title": "Levels elimina doppia conversione alfa Swift+C",
+        "classification": "da adattare",
+        "priority": "P1 al confine dei futuri kernel",
+        "dedup_key": "levels-single-alpha-conversion",
+        "sources": [
+          "https://github.com/robbietilton/Compositor/commit/f6a74c974a2fc054cb501c6b075be99ccecea74c",
+          "https://github.com/robbietilton/Compositor/blob/609dbeae2ef68ef4fc82d67e4981a49852eb6e13/Compositor/Document/Levels.swift",
+          "https://github.com/robbietilton/Compositor/blob/609dbeae2ef68ef4fc82d67e4981a49852eb6e13/Compositor/Rendering/LevelsPixels.c"
+        ],
+        "observed": [
+          "Rimossi due cicli Swift di divisione/moltiplicazione alfa: levels_apply li esegue già.",
+          "LevelsPixels.c non cambia in questo fix. Il test mantiene atteso [64,96,128,128] per inversione del premoltiplicato [64,32,0,128], aggiungendo messaggio."
+        ],
+        "portability": "Il kernel C resta candidato portabile; il fix è una regola del chiamante, non un nuovo algoritmo da incollare.",
+        "risks": [
+          "Duplicare unpremultiply/premultiply nell'adattatore ricrea il difetto sui bordi semitrasparenti.",
+          "Il kernel lavora su RGBA8 premoltiplicato: non applicarlo direttamente agli originali straight/16bit."
+        ],
+        "next_step": "Associare al futuro adattatore un test indipendente alfa0/64/128/255 e inversione; dichiarare un solo proprietario della conversione e preservare l'originale."
+      }
+    },
+    {
+      "source_sha": "7c4512a2dac900280c30fa538830374df75d309c",
+      "source_url": "https://github.com/robbietilton/Compositor/commit/7c4512a2dac900280c30fa538830374df75d309c",
+      "status": "da_adattare",
+      "summary": "Test aggiornati a duplicazione cartelle e tasti M/L senza alternanza",
+      "destination": "Test interazione",
+      "priority": "medio",
+      "next_step": "Portare casi descritti nel nostro contratto, non copiare assert per ottenere verde; chiedere prove positive/negative/undo.",
+      "verification": "Lettura codice, chiamanti e test pertinenti; nessuna compilazione o prova runtime.",
+      "our_commit": null,
+      "evidence": "evidence/20260922T071647Z-triage.md"
+    },
+    {
+      "source_sha": "362dde5379a0881db3e8d83a043cdd1fe84db55c",
+      "source_url": "https://github.com/robbietilton/Compositor/commit/362dde5379a0881db3e8d83a043cdd1fe84db55c",
+      "status": "esclusa",
+      "summary": "Espressioni SwiftUI e LUT divise per il type checker",
+      "destination": "Compilazione Swift",
+      "priority": "basso",
+      "next_step": "Specifico Swift/Xcode; registrare provenienza del merge 494e1c0 senza introdurre dipendenze Apple.",
+      "verification": "Lettura codice, chiamanti e test pertinenti; nessuna compilazione o prova runtime.",
+      "our_commit": null,
+      "evidence": "evidence/20260922T071647Z-triage.md"
+    },
+    {
+      "source_sha": "6230e417cdddf05bb6df698055efcf968429fdb4",
+      "source_url": "https://github.com/robbietilton/Compositor/commit/6230e417cdddf05bb6df698055efcf968429fdb4",
+      "status": "da_adattare",
+      "summary": "Conserva effects nelle due conversioni sessione → snapshot e snapshot → sessione.",
+      "destination": "Effetti e formato progetto",
+      "priority": "alto",
+      "next_step": "Quando si introduce il documento con effetti, provare salvataggio, apertura in una nuova sessione, parametri/visibilità e immagine esportata.",
+      "verification": "Analisi statica del codice, chiamanti, test e formato; nessuna compilazione o prova runtime.",
+      "our_commit": null,
+      "evidence": "evidence/20260922-effetti.md",
+      "review_details": {
+        "sha": "6230e417cdddf05bb6df698055efcf968429fdb4",
+        "classification": "da adattare",
+        "change": "Conserva effects nelle due conversioni sessione → snapshot e snapshot → sessione.",
+        "reason": "Criterio necessario per il futuro formato originale di Immaginia Foto; non basta aggiungere un campo al JSON se le conversioni lo perdono.",
+        "next_step": "Quando si introduce il documento con effetti, provare salvataggio, apertura in una nuova sessione, parametri/visibilità e immagine esportata.",
+        "sources": [
+          "Compositor/Document/EditorSession+Projects.swift:12",
+          "Compositor/Document/EditorSession+Projects.swift:32",
+          "CompositorTests/ProjectTests.swift:204",
+          "CompositorTests/ProjectTests.swift:263"
+        ]
+      }
+    },
+    {
+      "source_sha": "f11017aa5e30dbadef8be82bf020be8c89986239",
+      "source_url": "https://github.com/robbietilton/Compositor/commit/f11017aa5e30dbadef8be82bf020be8c89986239",
+      "status": "rinviata",
+      "summary": "Aggiunge Outer Glow a modello, pannello, margini, rendering Metal e percorso CoreGraphics/CoreImage.",
+      "destination": "Effetti e formato progetto",
+      "priority": "medio",
+      "next_step": "Nella tranche futura degli effetti definire unità/raggio/margini, ridimensionamento coerente, tile e memoria; provare anteprima/export e backend distinti.",
+      "verification": "Analisi statica del codice, chiamanti, test e formato; nessuna compilazione o prova runtime.",
+      "our_commit": null,
+      "evidence": "evidence/20260922-effetti.md",
+      "review_details": {
+        "sha": "f11017aa5e30dbadef8be82bf020be8c89986239",
+        "classification": "rinviata",
+        "change": "Aggiunge Outer Glow a modello, pannello, margini, rendering Metal e percorso CoreGraphics/CoreImage.",
+        "reason": "Dipende dal motore Swift/Apple e dalle immagini intere; non è un kernel C portabile. La scala del glow nelle anteprime ridotte non viene adeguata e la prova di parità non impone il backend Metal.",
+        "next_step": "Nella tranche futura degli effetti definire unità/raggio/margini, ridimensionamento coerente, tile e memoria; provare anteprima/export e backend distinti.",
+        "sources": [
+          "Compositor/Document/LayerEffects.swift:92",
+          "Compositor/Document/LayerEffects.swift:392",
+          "Compositor/Document/LayerEffects.swift:498",
+          "Compositor/Rendering/MetalLayerEffects.swift:136",
+          "Compositor/Rendering/EffectsPreviewCache.swift:115",
+          "CompositorTests/OuterGlowTests.swift:301"
+        ]
+      }
+    },
+    {
+      "source_sha": "494e1c08a5f094c8fadd959c6b574558d77147c6",
+      "source_url": "https://github.com/robbietilton/Compositor/commit/494e1c08a5f094c8fadd959c6b574558d77147c6",
+      "status": "esclusa",
+      "summary": "Merge della correzione type checker",
+      "destination": "Compilazione Swift",
+      "priority": "basso",
+      "next_step": "Stesso lavoro di 362dde5, nessun modulo aggiuntivo da importare.",
+      "verification": "Lettura codice, chiamanti e test pertinenti; nessuna compilazione o prova runtime.",
+      "our_commit": null,
+      "evidence": "evidence/20260922T071647Z-triage.md"
+    },
+    {
+      "source_sha": "b5cb4facf6b7ff15d9904e935dbe0203577cbb03",
+      "source_url": "https://github.com/robbietilton/Compositor/commit/b5cb4facf6b7ff15d9904e935dbe0203577cbb03",
+      "status": "esclusa",
+      "summary": "Merge PR34 ripristino test e due cure",
+      "destination": "Colore e compositing",
+      "priority": "medio",
+      "next_step": "Conservare come provenienza, senza raddoppiare coda o conteggio integrazioni.",
+      "verification": "Analisi statica del codice, chiamanti, test e formato; nessuna compilazione o prova runtime.",
+      "our_commit": null,
+      "evidence": "evidence/20260922-colore.md",
+      "review_details": {
+        "sha": "b5cb4facf6b7ff15d9904e935dbe0203577cbb03",
+        "title": "Merge PR34 ripristino test e due cure",
+        "classification": "esclusa",
+        "priority": "nessuna voce funzionale duplicata",
+        "dedup_key": "merge-pr34-container",
+        "sources": [
+          "https://github.com/robbietilton/Compositor/commit/b5cb4facf6b7ff15d9904e935dbe0203577cbb03",
+          "https://github.com/robbietilton/Compositor/pull/34"
+        ],
+        "observed": [
+          "È merge dei fix121a15f/f6a74c9 più compilazione/adeguamenti test a642165 e7c4512a.",
+          "Nel territorio colore non è una terza cura indipendente."
+        ],
+        "duplicate_of": [
+          "121a15f08b2d0dedd143512cda079f8846d08339",
+          "f6a74c974a2fc054cb501c6b075be99ccecea74c"
+        ],
+        "portability": "Nessun riuso separato del merge.",
+        "risks": [
+          "La descrizione della PR non certifica un'esecuzione locale della suite."
+        ],
+        "next_step": "Conservare come provenienza, senza raddoppiare coda o conteggio integrazioni."
+      }
+    },
+    {
+      "source_sha": "5a3453837bd55b1a25006f8f256a6927fc91bfa8",
+      "source_url": "https://github.com/robbietilton/Compositor/commit/5a3453837bd55b1a25006f8f256a6927fc91bfa8",
+      "status": "da_adattare",
+      "summary": "Riallineati test cartelle e scorciatoie alla versione pubblicata",
+      "destination": "Test interazione",
+      "priority": "medio",
+      "next_step": "Chiusura statica del vecchio test di duplicazione cartelle; resta da collaudare su Mac, accorpare a 7c4512a.",
+      "verification": "Lettura codice, chiamanti e test pertinenti; nessuna compilazione o prova runtime.",
+      "our_commit": null,
+      "evidence": "evidence/20260922T071647Z-triage.md"
+    },
+    {
+      "source_sha": "2f43756c81f1953ca3fe8440d48b00f5d4775d02",
+      "source_url": "https://github.com/robbietilton/Compositor/commit/2f43756c81f1953ca3fe8440d48b00f5d4775d02",
+      "status": "esclusa",
+      "summary": "Commit contenitore duplicato: il sottoalbero PSD/test coincide col secondo genitore; registra il merge, non una seconda funzione.",
+      "destination": "psd-import",
+      "priority": "medio",
+      "next_step": "Riferirsi alle decisioni dei commit sorgente e alle correzioni successive; nessun doppio candidato.",
+      "verification": "Analisi statica del codice, chiamanti, test e formato; nessuna compilazione o prova runtime.",
+      "our_commit": null,
+      "evidence": "evidence/20260922-io.md",
+      "review_details": {
+        "commit": "2f43756c81f1953ca3fe8440d48b00f5d4775d02",
+        "title": "Merge Photoshop PSD import (#39)",
+        "status": "esclusa",
+        "group": "psd-import",
+        "reason": "Commit contenitore duplicato: il sottoalbero PSD/test coincide col secondo genitore; registra il merge, non una seconda funzione.",
+        "next_step": "Riferirsi alle decisioni dei commit sorgente e alle correzioni successive; nessun doppio candidato.",
+        "finding_ids": [],
+        "read": true,
+        "tested": false,
+        "integrated": false,
+        "deduplicated_merge": true
+      }
+    },
+    {
+      "source_sha": "16a07078dbd7d47fb5a15d63cee357af56f5a487",
+      "source_url": "https://github.com/robbietilton/Compositor/commit/16a07078dbd7d47fb5a15d63cee357af56f5a487",
+      "status": "da_adattare",
+      "summary": "Conserva il valore di opacità nella cartella, ma il rendering moltiplica i figli e normalizza norm a pass senza avviso.",
+      "destination": "psd-group-opacity",
+      "priority": "alto",
+      "next_step": "Verificare gruppi isolati/pass-through e figli sovrapposti prima di affermare equivalenza Photoshop.",
+      "verification": "Analisi statica del codice, chiamanti, test e formato; nessuna compilazione o prova runtime.",
+      "our_commit": null,
+      "evidence": "evidence/20260922-io.md",
+      "review_details": {
+        "commit": "16a07078dbd7d47fb5a15d63cee357af56f5a487",
+        "title": "Import Photoshop group opacity onto the folder",
+        "status": "da_adattare",
+        "group": "psd-group-opacity",
+        "reason": "Conserva il valore di opacità nella cartella, ma il rendering moltiplica i figli e normalizza norm a pass senza avviso.",
+        "next_step": "Verificare gruppi isolati/pass-through e figli sovrapposti prima di affermare equivalenza Photoshop.",
+        "finding_ids": [
+          "psd-folder-compositing"
+        ],
+        "read": true,
+        "tested": false,
+        "integrated": false,
+        "deduplicated_merge": false
+      }
+    },
+    {
+      "source_sha": "f1378143a3aa981c27a15148f92594e82e061134",
+      "source_url": "https://github.com/robbietilton/Compositor/commit/f1378143a3aa981c27a15148f92594e82e061134",
+      "status": "da_adattare",
+      "summary": "Rende raggiungibile l'import dal selettore; è aggancio UI/UTType SwiftUI, non capacità portabile già pronta.",
+      "destination": "psd-import-entrypoints",
+      "priority": "medio",
+      "next_step": "Replicare solo il requisito di accesso coerente quando l'import PSD sarà approvato.",
+      "verification": "Analisi statica del codice, chiamanti, test e formato; nessuna compilazione o prova runtime.",
+      "our_commit": null,
+      "evidence": "evidence/20260922-io.md",
+      "review_details": {
+        "commit": "f1378143a3aa981c27a15148f92594e82e061134",
+        "title": "Offer Photoshop files in Import Images",
+        "status": "da_adattare",
+        "group": "psd-import-entrypoints",
+        "reason": "Rende raggiungibile l'import dal selettore; è aggancio UI/UTType SwiftUI, non capacità portabile già pronta.",
+        "next_step": "Replicare solo il requisito di accesso coerente quando l'import PSD sarà approvato.",
+        "finding_ids": [],
+        "read": true,
+        "tested": false,
+        "integrated": false,
+        "deduplicated_merge": false
+      }
+    },
+    {
+      "source_sha": "54dc7bab4f062c615f0b88b535fbf66ddfefe502",
+      "source_url": "https://github.com/robbietilton/Compositor/commit/54dc7bab4f062c615f0b88b535fbf66ddfefe502",
+      "status": "da_adattare",
+      "summary": "Cartella temporanea univoca, nome originale conservato: utile per etichette leggibili senza usare il nome come identità.",
+      "destination": "import-display-name",
+      "priority": "medio",
+      "next_step": "Conservare nome visuale separato da ID/path univoco e definire pulizia dei temporanei.",
+      "verification": "Analisi statica del codice, chiamanti, test e formato; nessuna compilazione o prova runtime.",
+      "our_commit": null,
+      "evidence": "evidence/20260922-io.md",
+      "review_details": {
+        "commit": "54dc7bab4f062c615f0b88b535fbf66ddfefe502",
+        "title": "Keep a dropped file's own name",
+        "status": "da_adattare",
+        "group": "import-display-name",
+        "reason": "Cartella temporanea univoca, nome originale conservato: utile per etichette leggibili senza usare il nome come identità.",
+        "next_step": "Conservare nome visuale separato da ID/path univoco e definire pulizia dei temporanei.",
+        "finding_ids": [],
+        "read": true,
+        "tested": false,
+        "integrated": false,
+        "deduplicated_merge": false
+      }
+    },
+    {
+      "source_sha": "cf1ae1d5e29a67107ee95e09e9d7987ee18d5790",
+      "source_url": "https://github.com/robbietilton/Compositor/commit/cf1ae1d5e29a67107ee95e09e9d7987ee18d5790",
+      "status": "da_adattare",
+      "summary": "Dialogo anticipato e conferma prima dell'installazione; annullamento impedisce l'inserimento ma non interrompe necessariamente il parsing già partito.",
+      "destination": "psd-import-progress",
+      "priority": "medio",
+      "next_step": "Adattare stato lettura/pronto/annullato e provare annullamento tardivo senza modificare il documento.",
+      "verification": "Analisi statica del codice, chiamanti, test e formato; nessuna compilazione o prova runtime.",
+      "our_commit": null,
+      "evidence": "evidence/20260922-io.md",
+      "review_details": {
+        "commit": "cf1ae1d5e29a67107ee95e09e9d7987ee18d5790",
+        "title": "Show the Photoshop import sheet while the file is still being read",
+        "status": "da_adattare",
+        "group": "psd-import-progress",
+        "reason": "Dialogo anticipato e conferma prima dell'installazione; annullamento impedisce l'inserimento ma non interrompe necessariamente il parsing già partito.",
+        "next_step": "Adattare stato lettura/pronto/annullato e provare annullamento tardivo senza modificare il documento.",
+        "finding_ids": [],
+        "read": true,
+        "tested": false,
+        "integrated": false,
+        "deduplicated_merge": false
+      }
+    },
+    {
+      "source_sha": "5775dd1e98a061c7e723a3c2918e51e48b8d48dd",
+      "source_url": "https://github.com/robbietilton/Compositor/commit/5775dd1e98a061c7e723a3c2918e51e48b8d48dd",
+      "status": "esclusa",
+      "summary": "Merge della PR54, già rappresentato da 6230e41.",
+      "destination": "Effetti e formato progetto",
+      "priority": "medio",
+      "next_step": "Conservare il collegamento alla correzione 6230e41; nessuna importazione separata.",
+      "verification": "Analisi statica del codice, chiamanti, test e formato; nessuna compilazione o prova runtime.",
+      "our_commit": null,
+      "evidence": "evidence/20260922-effetti.md",
+      "review_details": {
+        "sha": "5775dd1e98a061c7e723a3c2918e51e48b8d48dd",
+        "classification": "esclusa",
+        "change": "Merge della PR54, già rappresentato da 6230e41.",
+        "reason": "Escluso come candidato autonomo per evitare doppio conteggio della stessa correzione.",
+        "next_step": "Conservare il collegamento alla correzione 6230e41; nessuna importazione separata.",
+        "sources": [
+          "commit:6230e417cdddf05bb6df698055efcf968429fdb4"
+        ]
+      }
+    },
+    {
+      "source_sha": "2bb20ea95659813247b59c712d6822a0e3a49c58",
+      "source_url": "https://github.com/robbietilton/Compositor/commit/2bb20ea95659813247b59c712d6822a0e3a49c58",
+      "status": "da_adattare",
+      "summary": "Descrive tutti gli effetti nel formato; elimina il changelog aggiunto.",
+      "destination": "Effetti e formato progetto",
+      "priority": "medio",
+      "next_step": "Nel nostro formato stabilire esplicitamente se preservare campi sconosciuti o rifiutare l'apertura modificabile; verificare salvataggio con lettori vecchi.",
+      "verification": "Analisi statica del codice, chiamanti, test e formato; nessuna compilazione o prova runtime.",
+      "our_commit": null,
+      "evidence": "evidence/20260922-effetti.md",
+      "review_details": {
+        "sha": "2bb20ea95659813247b59c712d6822a0e3a49c58",
+        "classification": "da adattare",
+        "change": "Descrive tutti gli effetti nel formato; elimina il changelog aggiunto.",
+        "reason": "Utile il criterio di documentare parametri, visibilità e persistenza. La compatibilità che ignora campi sconosciuti non equivale a conservarli.",
+        "next_step": "Nel nostro formato stabilire esplicitamente se preservare campi sconosciuti o rifiutare l'apertura modificabile; verificare salvataggio con lettori vecchi.",
+        "sources": [
+          "docs/project-format.md:35",
+          "Compositor/IO/ProjectStore.swift:26",
+          "Compositor/IO/ProjectStore.swift:101"
+        ]
+      }
+    },
+    {
+      "source_sha": "eff962408ded4a1bf2f6f2b09fcc9ef52154c23c",
+      "source_url": "https://github.com/robbietilton/Compositor/commit/eff962408ded4a1bf2f6f2b09fcc9ef52154c23c",
+      "status": "esclusa",
+      "summary": "Merge della PR55, già rappresentato da f11017a.",
+      "destination": "Effetti e formato progetto",
+      "priority": "medio",
+      "next_step": "Conservare la provenienza; seguire la decisione sul commit f11017a.",
+      "verification": "Analisi statica del codice, chiamanti, test e formato; nessuna compilazione o prova runtime.",
+      "our_commit": null,
+      "evidence": "evidence/20260922-effetti.md",
+      "review_details": {
+        "sha": "eff962408ded4a1bf2f6f2b09fcc9ef52154c23c",
+        "classification": "esclusa",
+        "change": "Merge della PR55, già rappresentato da f11017a.",
+        "reason": "Escluso come candidato autonomo: non è un secondo motore glow.",
+        "next_step": "Conservare la provenienza; seguire la decisione sul commit f11017a.",
+        "sources": [
+          "commit:f11017aa5e30dbadef8be82bf020be8c89986239"
+        ]
+      }
+    },
+    {
+      "source_sha": "7c9f821d7e7ce202768e4053ce2f02d83780f50d",
+      "source_url": "https://github.com/robbietilton/Compositor/commit/7c9f821d7e7ce202768e4053ce2f02d83780f50d",
+      "status": "da_adattare",
+      "summary": "Aggiunge outerGlow e i suoi parametri alle note del formato.",
+      "destination": "Effetti e formato progetto",
+      "priority": "medio",
+      "next_step": "Quando si introduce l'effetto, aggiungere schema e prove di round-trip; non copiare come specifica l'intestazione attuale ancora ferma a v1–6.",
+      "verification": "Analisi statica del codice, chiamanti, test e formato; nessuna compilazione o prova runtime.",
+      "our_commit": null,
+      "evidence": "evidence/20260922-effetti.md",
+      "review_details": {
+        "sha": "7c9f821d7e7ce202768e4053ce2f02d83780f50d",
+        "classification": "da adattare",
+        "change": "Aggiunge outerGlow e i suoi parametri alle note del formato.",
+        "reason": "La documentazione del formato deve seguire le funzioni effettivamente salvate.",
+        "next_step": "Quando si introduce l'effetto, aggiungere schema e prove di round-trip; non copiare come specifica l'intestazione attuale ancora ferma a v1–6.",
+        "sources": [
+          "docs/project-format.md:1",
+          "docs/project-format.md:35",
+          "Compositor/IO/ProjectStore.swift:14"
+        ]
+      }
+    },
+    {
+      "source_sha": "1a96d48df30b1c64e292e79aef6097c974973c2a",
+      "source_url": "https://github.com/robbietilton/Compositor/commit/1a96d48df30b1c64e292e79aef6097c974973c2a",
+      "status": "rinviata",
+      "summary": "Il colore predefinito di Outer Glow passa al bianco.",
+      "destination": "Effetti e formato progetto",
+      "priority": "medio",
+      "next_step": "Decidere i valori predefiniti insieme ai controlli dell'effetto, quando sarà nel perimetro prodotto.",
+      "verification": "Analisi statica del codice, chiamanti, test e formato; nessuna compilazione o prova runtime.",
+      "our_commit": null,
+      "evidence": "evidence/20260922-effetti.md",
+      "review_details": {
+        "sha": "1a96d48df30b1c64e292e79aef6097c974973c2a",
+        "classification": "rinviata",
+        "change": "Il colore predefinito di Outer Glow passa al bianco.",
+        "reason": "Scelta visiva locale, senza necessità per le tranche attuali del motore.",
+        "next_step": "Decidere i valori predefiniti insieme ai controlli dell'effetto, quando sarà nel perimetro prodotto.",
+        "sources": [
+          "Compositor/Document/LayerEffects.swift:92"
+        ]
+      }
+    },
+    {
+      "source_sha": "dbe82b0de7a9a9ff08e17929dba6d9db45ba9127",
+      "source_url": "https://github.com/robbietilton/Compositor/commit/dbe82b0de7a9a9ff08e17929dba6d9db45ba9127",
+      "status": "rinviata",
+      "summary": "Quando si nasconde un effetto conserva l'anteprima precedente durante la ricostruzione, anche se cambia l'insieme degli effetti visibili.",
+      "destination": "Effetti e formato progetto",
+      "priority": "medio",
+      "next_step": "Definire nel nostro renderer quando una preview precedente sia accettabile e provare annullamento/richieste superate; nessun riuso diretto.",
+      "verification": "Analisi statica del codice, chiamanti, test e formato; nessuna compilazione o prova runtime.",
+      "our_commit": null,
+      "evidence": "evidence/20260922-effetti.md",
+      "review_details": {
+        "sha": "dbe82b0de7a9a9ff08e17929dba6d9db45ba9127",
+        "classification": "rinviata",
+        "change": "Quando si nasconde un effetto conserva l'anteprima precedente durante la ricostruzione, anche se cambia l'insieme degli effetti visibili.",
+        "reason": "Evita che spariscano temporaneamente tutti gli effetti, ma mostra intenzionalmente per qualche fotogramma quello appena nascosto. Riguarda la cache asincrona Swift; l'export usa un'altra cache.",
+        "next_step": "Definire nel nostro renderer quando una preview precedente sia accettabile e provare annullamento/richieste superate; nessun riuso diretto.",
+        "sources": [
+          "Compositor/Rendering/EffectsPreviewCache.swift:89",
+          "Compositor/Rendering/EffectsPreviewCache.swift:101",
+          "Compositor/IO/ImageExporter.swift:44"
+        ]
+      }
+    },
+    {
+      "source_sha": "d9b3f9edc265dca1bb361818126e9fca1c85d417",
+      "source_url": "https://github.com/robbietilton/Compositor/commit/d9b3f9edc265dca1bb361818126e9fca1c85d417",
+      "status": "da_adattare",
+      "summary": "Il validatore consente opacità di gruppo 0…1 nel formato v8, mantenendo il blend Normal e il vincolo precedente nelle versioni più vecchie.",
+      "destination": "Effetti e formato progetto",
+      "priority": "alto",
+      "next_step": "Conservare il caso gruppo0.5 → save/load e aggiungere installazione della sessione e confronto visivo nel nostro motore, chiarendo la semantica pass-through.",
+      "verification": "Analisi statica del codice, chiamanti, test e formato; nessuna compilazione o prova runtime.",
+      "our_commit": null,
+      "evidence": "evidence/20260922-effetti.md",
+      "review_details": {
+        "sha": "d9b3f9edc265dca1bb361818126e9fca1c85d417",
+        "classification": "da adattare",
+        "change": "Il validatore consente opacità di gruppo 0…1 nel formato v8, mantenendo il blend Normal e il vincolo precedente nelle versioni più vecchie.",
+        "reason": "Chiude staticamente il difetto segnalato il21/9: la UI consentiva il gruppo attenuato ma save() lo respingeva.",
+        "next_step": "Conservare il caso gruppo0.5 → save/load e aggiungere installazione della sessione e confronto visivo nel nostro motore, chiarendo la semantica pass-through.",
+        "sources": [
+          "Compositor/IO/ProjectStore.swift:77",
+          "Compositor/IO/ProjectStore.swift:203",
+          "CompositorTests/ProjectTests.swift:69",
+          "Compositor/IO/ImageExporter.swift:42",
+          "docs/project-format.md:17"
+        ]
+      }
+    },
+    {
+      "source_sha": "90ee29f6ac390976c10ec03d03be2d649d06b3ba",
+      "source_url": "https://github.com/robbietilton/Compositor/commit/90ee29f6ac390976c10ec03d03be2d649d06b3ba",
+      "status": "da_adattare",
+      "summary": "Select All lasciato prima ai campi testo",
+      "destination": "Comandi e focus",
+      "priority": "medio",
+      "next_step": "Nel futuro guscio applicare priorita al controllo con focus e provare testo/canvas/senza documento; UI definita dal Cervello.",
+      "verification": "Lettura codice, chiamanti e test pertinenti; nessuna compilazione o prova runtime.",
+      "our_commit": null,
+      "evidence": "evidence/20260922T071647Z-triage.md"
+    },
+    {
+      "source_sha": "8b0215e52150453d790c31ecb87e88f50037612a",
+      "source_url": "https://github.com/robbietilton/Compositor/commit/8b0215e52150453d790c31ecb87e88f50037612a",
+      "status": "da_adattare",
+      "summary": "Stabilizzazione pennello con distanza del puntatore e recupero finale",
+      "destination": "Pennello",
+      "priority": "medio",
+      "next_step": "Benchmark futuro penna/mouse a vari zoom e controllo del segmento finale; non e filtro C riusabile direttamente e non e misura di latenza.",
+      "verification": "Lettura codice, chiamanti e test pertinenti; nessuna compilazione o prova runtime.",
+      "our_commit": null,
+      "evidence": "evidence/20260922T071647Z-triage.md"
+    },
+    {
+      "source_sha": "1daf13367c0b8209786c3a0b26d6d42df57caba7",
+      "source_url": "https://github.com/robbietilton/Compositor/commit/1daf13367c0b8209786c3a0b26d6d42df57caba7",
+      "status": "esclusa",
+      "summary": "README elenca funzioni gia individuate nei commit",
+      "destination": "Documentazione upstream",
+      "priority": "basso",
+      "next_step": "Riferimento di capitolato, non prova di funzionamento e nessuna importazione.",
+      "verification": "Lettura codice, chiamanti e test pertinenti; nessuna compilazione o prova runtime.",
+      "our_commit": null,
+      "evidence": "evidence/20260922T071647Z-triage.md"
+    },
+    {
+      "source_sha": "3384e5232d3145048508368e80759f88d6e8ac8e",
+      "source_url": "https://github.com/robbietilton/Compositor/commit/3384e5232d3145048508368e80759f88d6e8ac8e",
+      "status": "esclusa",
+      "summary": "Uniformata grafia inglese color nei commenti e shader",
+      "destination": "Nomenclatura upstream",
+      "priority": "basso",
+      "next_step": "Delta lessicale senza algoritmo nuovo; nessuna adozione richiesta.",
+      "verification": "Lettura codice, chiamanti e test pertinenti; nessuna compilazione o prova runtime.",
+      "our_commit": null,
+      "evidence": "evidence/20260922T071647Z-triage.md"
+    },
+    {
+      "source_sha": "28855e684d0b99dd23f6505af718a342cb3af3d2",
+      "source_url": "https://github.com/robbietilton/Compositor/commit/28855e684d0b99dd23f6505af718a342cb3af3d2",
+      "status": "esclusa",
+      "summary": "Versione 1.2.0 e dichiarazioni formato PSD",
+      "destination": "Metadati release",
+      "priority": "basso",
+      "next_step": "Tracciare la release; funzioni valutate nei rispettivi commit.",
+      "verification": "Lettura codice, chiamanti e test pertinenti; nessuna compilazione o prova runtime.",
+      "our_commit": null,
+      "evidence": "evidence/20260922T071647Z-triage.md"
+    },
+    {
+      "source_sha": "0a7342442223526fe7ac0bed7284f4c237d7d783",
+      "source_url": "https://github.com/robbietilton/Compositor/commit/0a7342442223526fe7ac0bed7284f4c237d7d783",
+      "status": "esclusa",
+      "summary": "Feed aggiornamenti 1.2.0",
+      "destination": "Metadati release",
+      "priority": "basso",
+      "next_step": "Conservare versione e impronta note; nessun updater Apple da copiare.",
+      "verification": "Lettura codice, chiamanti e test pertinenti; nessuna compilazione o prova runtime.",
+      "our_commit": null,
+      "evidence": "evidence/20260922T071647Z-triage.md"
+    },
+    {
+      "source_sha": "691bfd4caa5207ad8aa80f96dbeb65ca7a95501d",
+      "source_url": "https://github.com/robbietilton/Compositor/commit/691bfd4caa5207ad8aa80f96dbeb65ca7a95501d",
+      "status": "da_adattare",
+      "summary": "Auto Select preferisce il livello davanti alla selezione di sfondo",
+      "destination": "Selezione livelli",
+      "priority": "medio",
+      "next_step": "Provare stack, livelli trasparenti, gruppi e modificatori: la ricerca attuale usa bounding box, non alfa.",
+      "verification": "Lettura codice, chiamanti e test pertinenti; nessuna compilazione o prova runtime.",
+      "our_commit": null,
+      "evidence": "evidence/20260922T071647Z-triage.md"
+    },
+    {
+      "source_sha": "26acd897118103a27ed01f68a7518d3672ce7d8d",
+      "source_url": "https://github.com/robbietilton/Compositor/commit/26acd897118103a27ed01f68a7518d3672ce7d8d",
+      "status": "rinviata",
+      "summary": "Auto Select attivo per impostazione iniziale",
+      "destination": "Disegno interazione",
+      "priority": "basso",
+      "next_step": "La scelta UX resta del Cervello; valutare con utenti e opzione ricordata.",
+      "verification": "Lettura codice, chiamanti e test pertinenti; nessuna compilazione o prova runtime.",
+      "our_commit": null,
+      "evidence": "evidence/20260922T071647Z-triage.md"
+    },
+    {
+      "source_sha": "71118854c6e5df553cb2ba3f11818bc7f4b6467a",
+      "source_url": "https://github.com/robbietilton/Compositor/commit/71118854c6e5df553cb2ba3f11818bc7f4b6467a",
+      "status": "da_adattare",
+      "summary": "Test distorsione riconoscono pieghe valide e angoli degeneri",
+      "destination": "Test geometria",
+      "priority": "medio",
+      "next_step": "Usare casi di piega e degenerazione nel banco futuro; le aspettative da sole non provano il rendering.",
+      "verification": "Lettura codice, chiamanti e test pertinenti; nessuna compilazione o prova runtime.",
+      "our_commit": null,
+      "evidence": "evidence/20260922T071647Z-triage.md"
+    },
+    {
+      "source_sha": "392b34f2d75ee63cad9392edab7f5da7dc13e627",
+      "source_url": "https://github.com/robbietilton/Compositor/commit/392b34f2d75ee63cad9392edab7f5da7dc13e627",
+      "status": "da_adattare",
+      "summary": "Merge Auto Select e nuove preferenze persistenti degli strumenti",
+      "destination": "Preferenze guscio",
+      "priority": "medio",
+      "next_step": "Accorpare 691bfd4; migrare preferenze con isolamento nei test. Restano due Snap: snappingEnabled per crop e snapEnabled per guide, solo il secondo e persistito.",
+      "verification": "Lettura codice, chiamanti e test pertinenti; nessuna compilazione o prova runtime.",
+      "our_commit": null,
+      "evidence": "evidence/20260922T071647Z-triage.md"
+    },
+    {
+      "source_sha": "30a86948732c9c8e571b3e5cb28c54cbfd04a56f",
+      "source_url": "https://github.com/robbietilton/Compositor/commit/30a86948732c9c8e571b3e5cb28c54cbfd04a56f",
+      "status": "da_adattare",
+      "summary": "Spostamento vista col tasto centrale",
+      "destination": "Input multipiattaforma",
+      "priority": "medio",
+      "next_step": "Tradurre nel contratto mouse/penna con prove di trascinamenti simultanei e cursore; non copiare AppKit.",
+      "verification": "Lettura codice, chiamanti e test pertinenti; nessuna compilazione o prova runtime.",
+      "our_commit": null,
+      "evidence": "evidence/20260922T071647Z-triage.md"
+    },
+    {
+      "source_sha": "45ab8fdde6d98191eba29b9d5a13cb6db1f9385c",
+      "source_url": "https://github.com/robbietilton/Compositor/commit/45ab8fdde6d98191eba29b9d5a13cb6db1f9385c",
+      "status": "esclusa",
+      "summary": "Icona Mac ridisegnata sulla griglia Apple",
+      "destination": "Grafica upstream",
+      "priority": "basso",
+      "next_step": "Non adottare il marchio o la nuova icona: identita e grafica nostre restano al Cervello.",
+      "verification": "Lettura codice, chiamanti e test pertinenti; nessuna compilazione o prova runtime.",
+      "our_commit": null,
+      "evidence": "evidence/20260922T071647Z-triage.md"
+    },
+    {
+      "source_sha": "0555d62f7670717fd448852f4292e4c8c1dece96",
+      "source_url": "https://github.com/robbietilton/Compositor/commit/0555d62f7670717fd448852f4292e4c8c1dece96",
+      "status": "rinviata",
+      "summary": "Sviluppo Apple con anteprima serializzata e controlli WB/esposizione, uscita RGBA8 sRGB; non fornisce RAW non distruttivo né backend Windows/Linux.",
+      "destination": "raw-develop",
+      "priority": "alto",
+      "next_step": "Conservare come riferimento UX; prima di sviluppo servono contratto master/ricetta/precisione e backend portabile.",
+      "verification": "Analisi statica del codice, chiamanti, test e formato; nessuna compilazione o prova runtime.",
+      "our_commit": null,
+      "evidence": "evidence/20260922-io.md",
+      "review_details": {
+        "commit": "0555d62f7670717fd448852f4292e4c8c1dece96",
+        "title": "Open camera RAW files, with a develop step",
+        "status": "rinviata",
+        "group": "raw-develop",
+        "reason": "Sviluppo Apple con anteprima serializzata e controlli WB/esposizione, uscita RGBA8 sRGB; non fornisce RAW non distruttivo né backend Windows/Linux.",
+        "next_step": "Conservare come riferimento UX; prima di sviluppo servono contratto master/ricetta/precisione e backend portabile.",
+        "finding_ids": [
+          "raw-nonportable-developed-only",
+          "io-test-scope"
+        ],
+        "read": true,
+        "tested": false,
+        "integrated": false,
+        "deduplicated_merge": false
+      }
+    },
+    {
+      "source_sha": "12bb77c6fd92e0204ac2b2da0d511f82d18619e5",
+      "source_url": "https://github.com/robbietilton/Compositor/commit/12bb77c6fd92e0204ac2b2da0d511f82d18619e5",
+      "status": "esclusa",
+      "summary": "Versione 1.2.1 e tipi file RAW",
+      "destination": "Metadati release",
+      "priority": "basso",
+      "next_step": "Tracciare release; RAW e dipendenze valutati in 0555d62.",
+      "verification": "Lettura codice, chiamanti e test pertinenti; nessuna compilazione o prova runtime.",
+      "our_commit": null,
+      "evidence": "evidence/20260922T071647Z-triage.md"
+    },
+    {
+      "source_sha": "b7f3b7fa5cf0977cffb73264764364aacb1562d6",
+      "source_url": "https://github.com/robbietilton/Compositor/commit/b7f3b7fa5cf0977cffb73264764364aacb1562d6",
+      "status": "esclusa",
+      "summary": "Feed aggiornamenti 1.2.1",
+      "destination": "Metadati release",
+      "priority": "basso",
+      "next_step": "Solo monitoraggio note, tag e destinazioni.",
+      "verification": "Lettura codice, chiamanti e test pertinenti; nessuna compilazione o prova runtime.",
+      "our_commit": null,
+      "evidence": "evidence/20260922T071647Z-triage.md"
+    },
+    {
+      "source_sha": "0d31ccb7fc1bf5e1e4055fdc9528ccc6fc18e7da",
+      "source_url": "https://github.com/robbietilton/Compositor/commit/0d31ccb7fc1bf5e1e4055fdc9528ccc6fc18e7da",
+      "status": "da_valutare",
+      "summary": "Invert, Black & White e Color Balance",
+      "destination": "Colore e compositing",
+      "priority": "medio",
+      "next_step": "Un futuro banco kernel indipendente: RGB primari/secondari/grigi, tinta0/360, alfa0/64/128/255, padding, estremi pesi e preservazione luminosità. Poi decidere algoritmo e adattatore; nessuna attività al ponte FOTO001C.",
+      "verification": "Analisi statica del codice, chiamanti, test e formato; nessuna compilazione o prova runtime.",
+      "our_commit": null,
+      "evidence": "evidence/20260922-colore.md",
+      "review_details": {
+        "sha": "0d31ccb7fc1bf5e1e4055fdc9528ccc6fc18e7da",
+        "title": "Invert, Black & White e Color Balance",
+        "classification": "da valutare",
+        "priority": "P2, dopo il ponte raster e con incarico regolazioni",
+        "dedup_key": "adjustments-bw-colorbalance-invert",
+        "sources": [
+          "https://github.com/robbietilton/Compositor/commit/0d31ccb7fc1bf5e1e4055fdc9528ccc6fc18e7da",
+          "https://github.com/robbietilton/Compositor/blob/609dbeae2ef68ef4fc82d67e4981a49852eb6e13/Compositor/Rendering/AdjustPixels.c#L101",
+          "https://github.com/robbietilton/Compositor/blob/609dbeae2ef68ef4fc82d67e4981a49852eb6e13/Compositor/Rendering/AdjustPixels.c#L160",
+          "https://github.com/robbietilton/Compositor/blob/609dbeae2ef68ef4fc82d67e4981a49852eb6e13/Compositor/Document/LayerAdjustment.swift",
+          "https://github.com/robbietilton/Compositor/blob/609dbeae2ef68ef4fc82d67e4981a49852eb6e13/CompositorTests/AdjustmentLayerTests.swift#L119"
+        ],
+        "observed": [
+          "Due nuove funzioni C,91 righe aggiunte a AdjustPixels.c e14 all'header: bianco/nero a6 famiglie con tinta e bilanciamento ombre/mezzi toni/luci; solo math.h/stdint/stddef, nessuna API Apple nel C.",
+          "Invert usa il percorso PixelInvert già esistente; tre tipi di livello live, B/W e Balance anche come filtri sui pixel.",
+          "Swift valida parametri finiti/intervalli e costruisce un buffer premoltiplicato mediante CGContext. I due kernel cambiano in-place RGB e mantengono alfa; alfa0 viene saltata.",
+          "Nuove impostazioni Codable opzionali con default; nuovi casi enum a stringa. Test nuovi per Invert e editor/annulla/serializzazione impostazioni; non trovati golden numerici dei due nuovi kernel."
+        ],
+        "portability": "C riusabile selettivamente dopo wrapper con stride/capacità/overflow/parametri controllati. UI, CGImage e integrazione livelli Swift vanno adattati, non importati.",
+        "risks": [
+          {
+            "kind": "deduzione statica non eseguita",
+            "detail": "Preserve Luminosity usa rapporto prima/dopo poi clipping: sul bianco con highlightCyanRed=-100 si ottiene circa RGB[97,255,255], luminosità pesata circa0.815 anziché1. La promessa assoluta non è garantita; serve riproduzione prima di adottare."
+          },
+          {
+            "kind": "copertura",
+            "detail": "Equivalenza Photoshop dichiarata nei commenti, non dimostrata da golden versionati individuati per BW/Balance."
+          },
+          {
+            "kind": "ABI",
+            "detail": "Funzioni C interne senza capacità buffer, guardie null/overflow o validazione NaN proprie; la validazione Swift non si trasferisce automaticamente."
+          },
+          {
+            "kind": "persistenza",
+            "detail": "Il formato progetto resta versione8: il nuovo lettore può usare default dei campi opzionali, ma vecchi lettori non conoscono nuovi valori enum. Non copiare questa strategia senza politica di compatibilità."
+          }
+        ],
+        "parts": [
+          {
+            "feature": "Black & White",
+            "classification": "da adattare dopo prove"
+          },
+          {
+            "feature": "Color Balance",
+            "classification": "da valutare: conservazione luminosità da verificare"
+          },
+          {
+            "feature": "Invert live",
+            "classification": "rinviata al modello livelli/regolazioni"
+          }
+        ],
+        "next_step": "Un futuro banco kernel indipendente: RGB primari/secondari/grigi, tinta0/360, alfa0/64/128/255, padding, estremi pesi e preservazione luminosità. Poi decidere algoritmo e adattatore; nessuna attività al ponte FOTO001C."
+      }
+    },
+    {
+      "source_sha": "09a65dbff5a9b3da666da467bea187537fbb1b9a",
+      "source_url": "https://github.com/robbietilton/Compositor/commit/09a65dbff5a9b3da666da467bea187537fbb1b9a",
+      "status": "rinviata",
+      "summary": "Dieci nuove fusioni, gruppi menu e chiavi PSD",
+      "destination": "Colore e compositing",
+      "priority": "medio",
+      "next_step": "Rinviare implementazione; al momento delle fusioni fissare sRGB/alfa/ordine operandi, golden per tutti10 e politica di errore senza Normal nascosto; riferimenti PSD da coordinare con il relativo audit.",
+      "verification": "Analisi statica del codice, chiamanti, test e formato; nessuna compilazione o prova runtime.",
+      "our_commit": null,
+      "evidence": "evidence/20260922-colore.md",
+      "review_details": {
+        "sha": "09a65dbff5a9b3da666da467bea187537fbb1b9a",
+        "title": "Dieci nuove fusioni, gruppi menu e chiavi PSD",
+        "classification": "rinviata",
+        "priority": "P2 quando esiste il compositing multilivello",
+        "dedup_key": "ten-blend-modes-and-psd-keys",
+        "sources": [
+          "https://github.com/robbietilton/Compositor/commit/09a65dbff5a9b3da666da467bea187537fbb1b9a",
+          "https://github.com/robbietilton/Compositor/blob/609dbeae2ef68ef4fc82d67e4981a49852eb6e13/Compositor/Document/LayerAppearance.swift",
+          "https://github.com/robbietilton/Compositor/blob/609dbeae2ef68ef4fc82d67e4981a49852eb6e13/Compositor/Rendering/SeparableBlend.swift",
+          "https://github.com/robbietilton/Compositor/blob/609dbeae2ef68ef4fc82d67e4981a49852eb6e13/Compositor/IO/PSD/PSDTypes.swift",
+          "https://github.com/robbietilton/Compositor/blob/609dbeae2ef68ef4fc82d67e4981a49852eb6e13/CompositorTests/LayerAppearanceTests.swift#L71"
+        ],
+        "observed": [
+          "Linear Burn, Linear Dodge(Add), Hard Light, Vivid Light, Linear Light, Pin Light, Hard Mix, Exclusion, Subtract e Divide; i primi dati persistono tramite enum Codable a stringa.",
+          "Hard Light/Exclusion usano CoreGraphics; otto nuovi modi vanno a CoreImage attraverso needsSurface. Canvas, export e maschere live aggiornano il chiamante.",
+          "Menu AppKit raggruppato; dieci chiavi PSD riconosciute. Dissolve/Darker Color/Lighter Color restano non supportati e producono conversione Normal segnalata.",
+          "La lista numerica di LayerAppearanceTests resta quella dei nove modi precedenti. I test PSD sostituiscono Vivid Light con Dissolve per continuare a provare il fallback; non certificano numericamente tutti i nuovi modi."
+        ],
+        "portability": "Elenco, formule/semantica e codici PSD sono riferimenti. L'implementazione CoreImage/CGContext va riscritta in C++/Skia; nessun nuovo kernel C per le fusioni.",
+        "risks": [
+          "Se SeparableBlend.draw fallisce per contesto non bitmap/filtro/superficie, i chiamanti proseguono; per gli otto nuovi modi cgMode è Normal. È un fallback silenzioso dedotto dal codice, non un crash riprodotto.",
+          "Il percorso crea snapshot e superficie dell'intero canvas per livello: non adottarlo come architettura a tessere/budget senza misure.",
+          "Le verifiche numeriche nel messaggio commit non equivalgono a test eseguiti dal monitor; aggiungere colori asimmetrici, alfa e divisore0 prima di riuso.",
+          "Nuovi enum dentro formato8: compatibilità dei lettori precedenti da gestire esplicitamente."
+        ],
+        "next_step": "Rinviare implementazione; al momento delle fusioni fissare sRGB/alfa/ordine operandi, golden per tutti10 e politica di errore senza Normal nascosto; riferimenti PSD da coordinare con il relativo audit."
+      }
+    },
+    {
+      "source_sha": "e3fbdd1715500d965e15c7701099f146cdde1c1d",
+      "source_url": "https://github.com/robbietilton/Compositor/commit/e3fbdd1715500d965e15c7701099f146cdde1c1d",
+      "status": "esclusa",
+      "summary": "Versione 1.2.2 e descrizione nuovi blend/adjustment",
+      "destination": "Metadati release",
+      "priority": "basso",
+      "next_step": "Funzioni e limiti valutati in 0d31ccb e 09a65db; evitare doppioni in coda.",
+      "verification": "Lettura codice, chiamanti e test pertinenti; nessuna compilazione o prova runtime.",
+      "our_commit": null,
+      "evidence": "evidence/20260922T071647Z-triage.md"
+    },
+    {
+      "source_sha": "1e6cdbc2a294abc1416fdc390282f3e776f69e44",
+      "source_url": "https://github.com/robbietilton/Compositor/commit/1e6cdbc2a294abc1416fdc390282f3e776f69e44",
+      "status": "esclusa",
+      "summary": "Feed aggiornamenti 1.2.2",
+      "destination": "Metadati release",
+      "priority": "basso",
+      "next_step": "Solo monitoraggio note, tag e destinazioni.",
+      "verification": "Lettura codice, chiamanti e test pertinenti; nessuna compilazione o prova runtime.",
+      "our_commit": null,
+      "evidence": "evidence/20260922T071647Z-triage.md"
+    },
+    {
+      "source_sha": "609dbeae2ef68ef4fc82d67e4981a49852eb6e13",
+      "source_url": "https://github.com/robbietilton/Compositor/commit/609dbeae2ef68ef4fc82d67e4981a49852eb6e13",
+      "status": "esclusa",
+      "summary": "README precisa macOS richiesto o successivo",
+      "destination": "Documentazione piattaforme",
+      "priority": "basso",
+      "next_step": "Nessun supporto Windows/Linux aggiunto; nessuna riapertura della scelta tecnica.",
+      "verification": "Lettura codice, chiamanti e test pertinenti; nessuna compilazione o prova runtime.",
+      "our_commit": null,
+      "evidence": "evidence/20260922T071647Z-triage.md"
+    }
+  ],
+  "new_issues": [
+    {
+      "id": "psd-color-precision-ac5aa88",
+      "priority": "alto",
+      "status": "da_riprodurre",
+      "summary": "L'import PSD ignora i profili colore e assegna sRGB ai campioni; premoltiplica RGB in 8 bit, perdendo i colori sotto alfa zero.",
+      "verification": "Deduzione statica documentata; non esecuzione, non prova di alterazione del file sorgente.",
+      "source_sha": "609dbeae2ef68ef4fc82d67e4981a49852eb6e13",
+      "source_paths": [
+        "Compositor/IO/PSD/PSDReader.swift:46",
+        "Compositor/IO/PSD/PSDChannelCoder.swift:21"
+      ],
+      "next_step": "Prima del riuso confrontare PSD sRGB/AdobeRGB/profilo incorporato e pixel semitrasparenti con un riferimento indipendente; conservare campioni originali e rendere esplicite le conversioni.",
+      "evidence": "evidence/20260922-io.json",
+      "our_commit": null
+    },
+    {
+      "id": "psd-composite-not-read-ac5aa88",
+      "priority": "alto",
+      "status": "da_riprodurre",
+      "summary": "Una sezione livelli più corta di 4 restituisce un documento con layers vuoto; la sezione composita finale non viene decodificata. Il chiamante può creare un documento vuoto senza avviso di conversione.",
+      "verification": "Deduzione statica documentata; non esecuzione, non prova di alterazione del file sorgente.",
+      "source_sha": "609dbeae2ef68ef4fc82d67e4981a49852eb6e13",
+      "source_paths": [
+        "Compositor/IO/PSD/PSDReader.swift:68",
+        "Compositor/Document/EditorSession.swift:818"
+      ],
+      "next_step": "Fixture PSD appiattito senza record livelli: definire fallback al composito oppure rifiuto esplicito prima di installare il documento. Non è stata dimostrata perdita del file sorgente.",
+      "evidence": "evidence/20260922-io.json",
+      "our_commit": null
+    },
+    {
+      "id": "psd-mask-placement-ac5aa88",
+      "priority": "alto",
+      "status": "da_riprodurre",
+      "summary": "Il parser legge coordinate e valore esterno della maschera ma trasferisce solo immagine/enabled/linked; il builder crea LayerMask senza placement. Maschere ritagliate/spostate e default nero/bianco possono cambiare copertura.",
+      "verification": "Deduzione statica documentata; non esecuzione, non prova di alterazione del file sorgente.",
+      "source_sha": "609dbeae2ef68ef4fc82d67e4981a49852eb6e13",
+      "source_paths": [
+        "Compositor/IO/PSD/PSDReader.swift:137",
+        "Compositor/IO/PSD/PSDReader.swift:286",
+        "Compositor/IO/PSD/PSDDocumentBuilder.swift:95",
+        "Compositor/Document/LayerMask.swift:4"
+      ],
+      "next_step": "Fixture indipendenti con bounds maschera diversi dal livello, default 0/255 e linked/unlinked; trasferire trasformazione e valore esterno senza inferirli dall'immagine.",
+      "evidence": "evidence/20260922-io.json",
+      "our_commit": null
+    },
+    {
+      "id": "psd-section-bounds-ac5aa88",
+      "priority": "alto",
+      "status": "da_riprodurre",
+      "summary": "Le lunghezze delle sezioni non sono usate come sottolimiti del cursore. Per extra 8B64 è accettato raw<=Int.max, poi need calcola offset+count: un valore Int.max a offset positivo può mandare in overflow l'addizione prima del guard.",
+      "verification": "Deduzione statica documentata; non esecuzione, non prova di alterazione del file sorgente.",
+      "source_sha": "609dbeae2ef68ef4fc82d67e4981a49852eb6e13",
+      "source_paths": [
+        "Compositor/IO/PSD/PSDReader.swift:157",
+        "Compositor/IO/PSD/PSDReader.swift:321"
+      ],
+      "next_step": "Prima di portare il parser: confronti count<=end-offset, sottocursori per ogni sezione, corpus troncato/8B64 e fuzzing. Nessun file malformato è stato eseguito in questo audit.",
+      "evidence": "evidence/20260922-io.json",
+      "our_commit": null
+    },
+    {
+      "id": "psd-folder-compositing-ac5aa88",
+      "priority": "alto",
+      "status": "da_riprodurre",
+      "summary": "Gruppi norm e pass diventano pass-through; l'opacità del gruppo è moltiplicata per figlio. Non equivale in generale a compositare il gruppo isolato e applicarne l'opacità, e per norm il report non avvisa.",
+      "verification": "Deduzione statica documentata; non esecuzione, non prova di alterazione del file sorgente.",
+      "source_sha": "609dbeae2ef68ef4fc82d67e4981a49852eb6e13",
+      "source_paths": [
+        "Compositor/IO/PSD/PSDReader.swift:253",
+        "Compositor/IO/PSD/PSDDocumentBuilder.swift:48",
+        "Compositor/Document/LayerGroups.swift:58"
+      ],
+      "next_step": "Confronto con gruppi isolati/pass-through, figli sovrapposti, blending e opacità; mantenere distinto dal problema di salvataggio gruppi già monitorato.",
+      "evidence": "evidence/20260922-io.json",
+      "our_commit": null
+    },
+    {
+      "id": "outer-glow-preview-scale-f11017a",
+      "priority": "medio",
+      "status": "da_riprodurre",
+      "summary": "Anteprima ridotta scala stroke/shadow ma non outerGlow.size: possibile differenza da export e margine eccedente il budget.",
+      "verification": "Root e agente hanno letto EffectsPreviewCache; nessuna prova visiva o misura.",
+      "source_sha": "609dbeae2ef68ef4fc82d67e4981a49852eb6e13",
+      "source_paths": [
+        "Compositor/Rendering/EffectsPreviewCache.swift:117",
+        "Compositor/Rendering/EffectsPreviewCache.swift:132",
+        "Compositor/Rendering/EffectsPreviewCache.swift:135",
+        "Compositor/Rendering/EditorCanvas.swift:840",
+        "Compositor/IO/ImageExporter.swift:44"
+      ],
+      "next_step": "Prima di riuso confrontare immagine grande con glow a due zoom ed export; scalare tutte le grandezze geometriche.",
+      "evidence": "evidence/20260922-effetti.json",
+      "our_commit": null
+    },
+    {
+      "id": "color-balance-luminosity-clipping-0d31ccb",
+      "priority": "medio",
+      "status": "da_riprodurre",
+      "summary": "Preserve Luminosity applica rapporto e poi clipping: non garantisce conservazione della luminanza in tutti i casi.",
+      "verification": "Deduzione algebrica dal C, non kernel eseguito; caso bianco con highlights rosso -100 documentato nell audit.",
+      "source_sha": "609dbeae2ef68ef4fc82d67e4981a49852eb6e13",
+      "source_paths": [
+        "Compositor/Rendering/AdjustPixels.c:160"
+      ],
+      "next_step": "Riprodurre con golden indipendente, definire semantica e range prima del riuso.",
+      "evidence": "evidence/20260922-colore.json",
+      "our_commit": null
+    },
+    {
+      "id": "blend-silent-normal-fallback-09a65db",
+      "priority": "medio",
+      "status": "da_riprodurre",
+      "summary": "Al fallimento di SeparableBlend.draw, alcuni nuovi modi proseguono con cgMode Normal senza errore visibile.",
+      "verification": "Deduzione dai rami renderer/chiamanti, nessun fallimento indotto.",
+      "source_sha": "609dbeae2ef68ef4fc82d67e4981a49852eb6e13",
+      "source_paths": [
+        "Compositor/Rendering/SeparableBlend.swift",
+        "Compositor/Document/LayerAppearance.swift",
+        "Compositor/Rendering/EditorCanvas.swift",
+        "Compositor/IO/ImageExporter.swift"
+      ],
+      "next_step": "Nel futuro compositing introdurre fallimenti controllati e vietare il fallback silenzioso a Normal.",
+      "evidence": "evidence/20260922-colore.json",
+      "our_commit": null
+    }
+  ],
+  "resolved_upstream_by_static_read": {
+    "folder-opacity-save-rejected-391042d": [
+      "d9b3f9edc265dca1bb361818126e9fca1c85d417",
+      "Validatore v8 accetta opacita di gruppo 0..1; test di salvataggio/caricamento presente, non eseguito."
+    ],
+    "object-selection-test-enum-e5dbbca": [
+      "a642165d9c829ad6672cffee5a1852a9c9585717",
+      "Riferimento inesistente sostituito con NavigationTool.wand; target Mac non compilato dal monitor."
+    ],
+    "folder-duplicate-test-stale-9f49d67": [
+      "5a3453837bd55b1a25006f8f256a6927fc91bfa8",
+      "LayerTests si aspetta ora duplicazione riuscita; assert letto, non eseguito."
+    ]
+  },
+  "limitations": {
+    "raw": "CIRAWFilter Apple, uscita RGBA8 sRGB; master/ricetta non conservati nel progetto. Rinvio backend multipiattaforma.",
+    "tests": "Test upstream letti, non eseguiti. Golden indipendenti mancanti per nuovi kernel; parita CPU/Metal non impone Metal; PSD sintetici non equivalgono a compatibilita Photoshop.",
+    "format": "Codice salva v8, introduzione delle note riporta ancora v6; nuovi enum v8 non implicano compatibilita con vecchi lettori.",
+    "performance": "Nessuna misura; copie dell intero canvas nei percorsi Apple non sono architettura approvata del nostro motore.",
+    "license": "Blob LICENSE MIT invariato; questo controllo non e un audit legale generale degli asset."
+  },
+  "metadata_evidence": "evidence/20260922T071647Z-metadata.json",
+  "history_evidence": "evidence/20260922T071647Z-commits.json",
+  "detailed_audits": [
+    "evidence/20260922-root.json",
+    "evidence/20260922-io.json",
+    "evidence/20260922-colore.json",
+    "evidence/20260922-effetti.json"
+  ],
+  "runtime_tested": false,
+  "integrations_performed": false,
+  "history_diverged": false,
+  "checkout_preserved": "a19db9011282399785dc18efcfded904627bdcc2",
+  "main_license_blob": "cf9b2a73140b85804e2aeb51cc3db6fa80fc2f0c",
+  "main_license_changed": false,
+  "direct_c_or_header_changes": [
+    "Compositor/Rendering/AdjustPixels.c",
+    "Compositor/Rendering/AdjustPixels.h"
+  ]
+}

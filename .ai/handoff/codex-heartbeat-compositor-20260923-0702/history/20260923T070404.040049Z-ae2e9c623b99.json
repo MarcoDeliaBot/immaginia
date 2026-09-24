@@ -1,0 +1,146 @@
+{
+  "schema_version": 1,
+  "writer_version": "1.2.0",
+  "created_at": "2026-09-23T07:04:04.040049+00:00",
+  "project": "C:\\Users\\Marco\\ZCodeProject\\immaginia",
+  "run": "codex-heartbeat-compositor-20260923-0702",
+  "agent": "Codex",
+  "phase": "planned",
+  "state": {
+    "objective": "Heartbeat23/9: valutare novita Compositor per PrismWick e inserirle realmente nella roadmap locale",
+    "decisions": [
+      "Recuperare metadati completi e diff dalcursore, nonvecchiabaseline"
+    ],
+    "completed": [
+      "Letti protocolli,roadmapP46 echeckpoint22/9;statoautorevole609dbeae release1.2.2,74decisioni",
+      "Livehead5d6be3936d8edbf06d20eff0271f2ce8d8e7c4e4 feed1.2.6, modifiche presenti"
+    ],
+    "next_steps": [
+      "Triage completo dei nuovi commit e backlog pertinente",
+      "Aggiornare roadmaplocale con PW-Uxx e statoatomico dopoCAS",
+      "Avviso solo importante con limiti lettura/collaudo/integrazione/pubblicazione"
+    ],
+    "verification": [
+      "Clone pulito;mainFoto pulito al controllo iniziale"
+    ],
+    "blockers": [],
+    "constraints": [
+      "Silenzio salvo novitaimportanti; nessuna build/esecuzioneupstream/import/codice/merge/push/deploy/incaricoesterno",
+      "Checkoutclone a19db901 invariato; stato atomico con confronto concorrenza e cursore solo analisi completa",
+      "Roadmap main preservareP46 e modifiche concorrenti; locale non equivalepubblicato"
+    ],
+    "in_progress": [
+      "Snapshot iniziali/metadati/fetch poi analisi"
+    ],
+    "changed_files": []
+  },
+  "git": {
+    "available": true,
+    "repository": "C:/Users/Marco/ZCodeProject/immaginia",
+    "branch": "main",
+    "head": "05f153619e85a92c31893e6bb899b49fa1bf14b5",
+    "status_available": true,
+    "changed_files": [
+      {
+        "status": " M",
+        "path": ".ai/upstream/compositor/state.json"
+      },
+      {
+        "status": " M",
+        "path": "docs/RICHIESTE-DI-MARCO.md"
+      },
+      {
+        "status": "??",
+        "path": ".ai/upstream/compositor/.ai/STATE.md"
+      },
+      {
+        "status": "??",
+        "path": ".ai/upstream/compositor/.ai/handoff/piattaforme-monitor-20260922-colore/HANDOFF.md"
+      },
+      {
+        "status": "??",
+        "path": ".ai/upstream/compositor/.ai/handoff/piattaforme-monitor-20260922-colore/draft.json"
+      },
+      {
+        "status": "??",
+        "path": ".ai/upstream/compositor/.ai/handoff/piattaforme-monitor-20260922-colore/history/20260922T072239.933680Z-e63e057f8148.json"
+      },
+      {
+        "status": "??",
+        "path": ".ai/upstream/compositor/.ai/handoff/piattaforme-monitor-20260922-colore/history/20260922T072531.524561Z-fd874f4dee2f.json"
+      },
+      {
+        "status": "??",
+        "path": ".ai/upstream/compositor/evidence/.ai/STATE.md"
+      },
+      {
+        "status": "??",
+        "path": ".ai/upstream/compositor/evidence/.ai/handoff/codex-compositor-20260922-effects/HANDOFF.md"
+      },
+      {
+        "status": "??",
+        "path": ".ai/upstream/compositor/evidence/.ai/handoff/codex-compositor-20260922-effects/history/20260922T072439.364803Z-7fffba23a125.json"
+      },
+      {
+        "status": "??",
+        "path": ".ai/upstream/compositor/evidence/.ai/handoff/codex-compositor-20260922-effects/history/20260922T072751.530841Z-bb07a2c51359.json"
+      },
+      {
+        "status": "??",
+        "path": ".ai/upstream/compositor/evidence/.ai/handoff/codex-compositor-20260922-effects/input.json"
+      },
+      {
+        "status": "??",
+        "path": ".ai/upstream/compositor/evidence/20260922-colore.json"
+      },
+      {
+        "status": "??",
+        "path": ".ai/upstream/compositor/evidence/20260922-colore.md"
+      },
+      {
+        "status": "??",
+        "path": ".ai/upstream/compositor/evidence/20260922-effetti.json"
+      },
+      {
+        "status": "??",
+        "path": ".ai/upstream/compositor/evidence/20260922-effetti.md"
+      },
+      {
+        "status": "??",
+        "path": ".ai/upstream/compositor/evidence/20260922-io.json"
+      },
+      {
+        "status": "??",
+        "path": ".ai/upstream/compositor/evidence/20260922-io.md"
+      },
+      {
+        "status": "??",
+        "path": ".ai/upstream/compositor/evidence/20260922-root.json"
+      },
+      {
+        "status": "??",
+        "path": ".ai/upstream/compositor/evidence/20260922T071647Z-commits.json"
+      },
+      {
+        "status": "??",
+        "path": ".ai/upstream/compositor/evidence/20260922T071647Z-metadata.json"
+      },
+      {
+        "status": "??",
+        "path": ".ai/upstream/compositor/evidence/20260922T071647Z-state-before.json"
+      },
+      {
+        "status": "??",
+        "path": ".ai/upstream/compositor/evidence/20260922T071647Z-state-proposed.json"
+      },
+      {
+        "status": "??",
+        "path": ".ai/upstream/compositor/evidence/20260922T071647Z-triage.json"
+      },
+      {
+        "status": "??",
+        "path": ".ai/upstream/compositor/evidence/20260922T071647Z-triage.md"
+      }
+    ]
+  }
+}

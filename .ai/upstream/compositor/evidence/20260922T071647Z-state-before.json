@@ -1,0 +1,667 @@
+{
+  "schema_version": 1,
+  "repository": "https://github.com/robbietilton/Compositor",
+  "default_branch": "main",
+  "checked_at_utc": "2026-09-21T07:05:19.007Z",
+  "baseline_audit_sha": "a19db9011282399785dc18efcfded904627bdcc2",
+  "observed_sha": "c39da13b5db11bc8678ec04a7a748e1e0a589244",
+  "triaged_through_sha": "c39da13b5db11bc8678ec04a7a748e1e0a589244",
+  "triage_depth": "Tutti i 17 nuovi commit classificati; diff, chiamanti Swift, test, formato e licenza letti. Nessuna build o prova runtime.",
+  "main_license_blob": "cf9b2a73140b85804e2aeb51cc3db6fa80fc2f0c",
+  "main_license_changed": false,
+  "direct_c_or_header_changes": [],
+  "releases": [
+    {
+      "id": 392716068,
+      "tag": "v1.1.8",
+      "tag_commit": "886d178fedf806712ff26bf479c9b26dbef3ead7",
+      "name": "Compositor 1.1.8",
+      "created_at": "2026-09-21T05:31:36Z",
+      "published_at": "2026-09-21T05:34:17Z",
+      "updated_at": "2026-09-21T05:34:17Z",
+      "prerelease": false,
+      "draft": false,
+      "target_commitish": "main",
+      "body_sha256": "ad1b166ccd99b91f748b6101e0ac2e2d2e18dda4d6580f03593fa83200a97724"
+    },
+    {
+      "id": 392692010,
+      "tag": "v1.1.7",
+      "tag_commit": "3e4fd6aee68a27616982082e61e4ea5670ff5d33",
+      "name": "Compositor 1.1.7",
+      "created_at": "2026-09-21T04:14:39Z",
+      "published_at": "2026-09-21T04:17:03Z",
+      "updated_at": "2026-09-21T04:17:03Z",
+      "prerelease": false,
+      "draft": false,
+      "target_commitish": "main",
+      "body_sha256": "b754376c81c47e06347ee373bf015a8ce60d90b4779492c92d90b4156e7e7a56"
+    },
+    {
+      "id": 392643855,
+      "tag": "v1.1.6",
+      "tag_commit": "391042d941e5d31eef2000186e29379c604326e7",
+      "name": "Compositor 1.1.6",
+      "created_at": "2026-09-21T01:33:42Z",
+      "published_at": "2026-09-21T01:35:56Z",
+      "updated_at": "2026-09-21T01:35:56Z",
+      "prerelease": false,
+      "draft": false,
+      "target_commitish": "main",
+      "body_sha256": "7208022ca4ef5c5d541e73e7debc14c5209ddf5ec07c8cd6a971f7fdb89ad8f9"
+    },
+    {
+      "id": 392630123,
+      "tag": "v1.1.5",
+      "tag_commit": "9f49d67f58b93411c103769511111dbda3031dd4",
+      "name": "Compositor 1.1.5",
+      "created_at": "2026-09-21T00:43:49Z",
+      "published_at": "2026-09-21T00:46:23Z",
+      "updated_at": "2026-09-21T00:46:23Z",
+      "prerelease": false,
+      "draft": false,
+      "target_commitish": "main",
+      "body_sha256": "5e5c9dbf15048532d6dbdaddeadf8e6becbd0a9da79629fb01a8afc1b2fdb399"
+    },
+    {
+      "id": 392596556,
+      "tag": "v1.1.4",
+      "tag_commit": "f8e54b3bdcd05ae7142cb202c201488d06254dd9",
+      "name": "Compositor 1.1.4",
+      "created_at": "2026-09-20T22:30:52Z",
+      "published_at": "2026-09-20T22:33:03Z",
+      "updated_at": "2026-09-20T22:33:03Z",
+      "prerelease": false,
+      "draft": false,
+      "target_commitish": "main",
+      "body_sha256": "6674276df6f6754642b6170688e3132b55a93e3a39e69fddf5f0ba18e12cc14c"
+    },
+    {
+      "id": 392560775,
+      "tag": "v1.1.3",
+      "tag_commit": "827847c23d1d6477ae7d6811d609e62cdbb4278d",
+      "name": "Compositor 1.1.3",
+      "created_at": "2026-09-20T20:14:37Z",
+      "published_at": "2026-09-20T20:17:11Z",
+      "updated_at": "2026-09-20T20:17:11Z",
+      "prerelease": false,
+      "draft": false,
+      "target_commitish": "main",
+      "body_sha256": "f91674dd21bd8409e207cc1ea086e51a658283ecfd2cf2c9d38704fc4420f088"
+    },
+    {
+      "id": 392548134,
+      "tag": "v1.1.2",
+      "tag_commit": "e521ca0cb633c499b028deca5413798133e7dfa6",
+      "name": "Compositor 1.1.2",
+      "created_at": "2026-09-20T19:29:00Z",
+      "published_at": "2026-09-20T19:31:32Z",
+      "updated_at": "2026-09-20T19:31:32Z",
+      "prerelease": false,
+      "draft": false,
+      "target_commitish": "main",
+      "body_sha256": "cd3bf4e253f2080b0f31d8ef9f40eb7cfaca7dee5bf4a3bbe123b6658bcfe200"
+    },
+    {
+      "id": 392543726,
+      "tag": "v1.1.1",
+      "tag_commit": "2e8ebd7f858631c16ba401e0b1fd20d02a47786c",
+      "name": "Compositor 1.1.1",
+      "created_at": "2026-09-20T19:10:28Z",
+      "published_at": "2026-09-20T19:13:26Z",
+      "updated_at": "2026-09-20T19:13:26Z",
+      "prerelease": false,
+      "draft": false,
+      "target_commitish": "main",
+      "body_sha256": "475c92dec795b4d7b3f6a6c6b22e7e59d84fea8abd8da4c08561b6f13d13067c"
+    },
+    {
+      "id": 392498398,
+      "tag": "v1.1",
+      "tag_commit": "cdd8eb6a075e0c746cce551365d1e8a03ef7e9a0",
+      "name": "Compositor 1.1",
+      "created_at": "2026-09-20T16:35:43Z",
+      "published_at": "2026-09-20T16:38:08Z",
+      "updated_at": "2026-09-20T16:38:08Z",
+      "prerelease": false,
+      "draft": false,
+      "target_commitish": "main",
+      "body_sha256": "620d8260955841fcae5cbc091c1d07295200e76deef098ccd7db3560ceef8bf9"
+    },
+    {
+      "id": 391509014,
+      "tag": "v1.0.4",
+      "tag_commit": "8fed2e77b7b16026f2d951759fa40ab68bf2aa11",
+      "name": "Compositor 1.0.4",
+      "created_at": "2026-09-18T13:43:49Z",
+      "published_at": "2026-09-18T13:45:44Z",
+      "updated_at": "2026-09-18T13:45:44Z",
+      "prerelease": false,
+      "draft": false,
+      "target_commitish": "main",
+      "body_sha256": "67a20d3aaa312539aed3a17ee1e015195995f4a1fe93b09419065e95b0fc62b7"
+    },
+    {
+      "id": 390869445,
+      "tag": "v1.0.3",
+      "tag_commit": "89dfb565a91f1dee4bc0830e43869a1cd2208166",
+      "name": "Compositor 1.0.3",
+      "created_at": "2026-09-17T16:10:55Z",
+      "published_at": "2026-09-17T16:12:06Z",
+      "updated_at": "2026-09-17T16:12:06Z",
+      "prerelease": false,
+      "draft": false,
+      "target_commitish": "main",
+      "body_sha256": "4dc3e1d0270209c111f461acd16de6dcb5aa93fd86599e55bf2ce51a002502b6"
+    },
+    {
+      "id": 390329673,
+      "tag": "v1.0.2",
+      "tag_commit": "2ef78cfc9d71ffb67a0bccaae7a64c15117b6a94",
+      "name": "Compositor 1.0.2",
+      "created_at": "2026-09-16T23:05:08Z",
+      "published_at": "2026-09-16T23:07:09Z",
+      "updated_at": "2026-09-16T23:07:09Z",
+      "prerelease": false,
+      "draft": false,
+      "target_commitish": "main",
+      "body_sha256": "0593dedc2a43e35172cb930500911d85881d3782d305322a34aa7ed29cda83ad"
+    },
+    {
+      "id": 390309320,
+      "tag": "v1.0.1",
+      "tag_commit": "77a301877404b347db1ddfcbf773ddb9c55135f3",
+      "name": "Compositor 1.0.1",
+      "created_at": "2026-09-16T22:12:35Z",
+      "published_at": "2026-09-16T22:14:35Z",
+      "updated_at": "2026-09-16T22:14:35Z",
+      "prerelease": false,
+      "draft": false,
+      "target_commitish": "main",
+      "body_sha256": "09677d0ee5e90079ab37aa2c6b031dd7a23ba43a42960f811633b1312c3a5739"
+    },
+    {
+      "id": 390300201,
+      "tag": "v1.0",
+      "tag_commit": "5165e1b1d40a893b5322cb228ca7bfdf50581d77",
+      "name": "Compositor 1.0",
+      "created_at": "2026-09-16T21:57:26Z",
+      "published_at": "2026-09-16T21:57:34Z",
+      "updated_at": "2026-09-16T21:57:34Z",
+      "prerelease": false,
+      "draft": false,
+      "target_commitish": "main",
+      "body_sha256": "540dd9af3399cf530c728fa72d01f88666f92362bc2e82a17a435bbaebbf3b75"
+    }
+  ],
+  "decisions": [
+    {
+      "source_sha": "37dbe59b3cf71184b016e4f2f4aa74eada533aec",
+      "status": "esclusa",
+      "summary": "Aggiornamento feed della release",
+      "destination": "Solo tracciamento, nessun componente pertinente da importare",
+      "verification": "Triage sorgenti e metadati; nessuna prova runtime della nuova app",
+      "our_commit": null,
+      "evidence": "IMMAGINIA-FOTO-UPSTREAM.md"
+    },
+    {
+      "source_sha": "827847c23d1d6477ae7d6811d609e62cdbb4278d",
+      "status": "da_adattare",
+      "summary": "Reattivita testo e menu font caricato quando serve",
+      "destination": "Contratto testo FOTO-002 e prestazioni UI",
+      "verification": "Triage sorgenti e metadati; nessuna prova runtime della nuova app",
+      "our_commit": null,
+      "evidence": "IMMAGINIA-FOTO-UPSTREAM.md"
+    },
+    {
+      "source_sha": "01affeb46c6155c0ef96b8f48f23a230ce403826",
+      "status": "esclusa",
+      "summary": "Aggiornamento feed della release",
+      "destination": "Solo tracciamento, nessun componente pertinente da importare",
+      "verification": "Triage sorgenti e metadati; nessuna prova runtime della nuova app",
+      "our_commit": null,
+      "evidence": "IMMAGINIA-FOTO-UPSTREAM.md"
+    },
+    {
+      "source_sha": "e521ca0cb633c499b028deca5413798133e7dfa6",
+      "status": "rinviata",
+      "summary": "Soft Light e selettore fusione senza sfarfallio",
+      "destination": "Futuro incarico fusioni e verifica UI",
+      "verification": "Triage sorgenti e metadati; nessuna prova runtime della nuova app",
+      "our_commit": null,
+      "evidence": "IMMAGINIA-FOTO-UPSTREAM.md"
+    },
+    {
+      "source_sha": "6d22f5c9f57bfc7fad6218a502e45892f949ad02",
+      "status": "esclusa",
+      "summary": "Aggiornamento feed della release",
+      "destination": "Solo tracciamento, nessun componente pertinente da importare",
+      "verification": "Triage sorgenti e metadati; nessuna prova runtime della nuova app",
+      "our_commit": null,
+      "evidence": "IMMAGINIA-FOTO-UPSTREAM.md"
+    },
+    {
+      "source_sha": "2e8ebd7f858631c16ba401e0b1fd20d02a47786c",
+      "status": "da_adattare",
+      "summary": "Selezioni sfumate, espandi e contrai",
+      "destination": "Futuro incarico selezioni, casi di prova bordi",
+      "verification": "Triage sorgenti e metadati; nessuna prova runtime della nuova app",
+      "our_commit": null,
+      "evidence": "IMMAGINIA-FOTO-UPSTREAM.md"
+    },
+    {
+      "source_sha": "7451cef4598fc908004d4cc0573dd8f8a6c8cf8c",
+      "status": "esclusa",
+      "summary": "Aggiornamento feed della release",
+      "destination": "Solo tracciamento, nessun componente pertinente da importare",
+      "verification": "Triage sorgenti e metadati; nessuna prova runtime della nuova app",
+      "our_commit": null,
+      "evidence": "IMMAGINIA-FOTO-UPSTREAM.md"
+    },
+    {
+      "source_sha": "cdd8eb6a075e0c746cce551365d1e8a03ef7e9a0",
+      "status": "da_adattare",
+      "summary": "Testo modificabile, linea, effetti e rendering GPU",
+      "destination": "Contratto testo FOTO-002; effetti dopo il nucleo",
+      "verification": "Triage sorgenti e metadati; nessuna prova runtime della nuova app",
+      "our_commit": null,
+      "evidence": "IMMAGINIA-FOTO-UPSTREAM.md"
+    },
+    {
+      "source_sha": "e3a474a585703ac95cf06db8d526cf51256149b4",
+      "source_url": "https://github.com/robbietilton/Compositor/commit/e3a474a585703ac95cf06db8d526cf51256149b4",
+      "status": "da_adattare",
+      "summary": "Righelli, guide, griglia e agganci; formato8",
+      "destination": "Guide e geometria del documento dopo il ponte grafico",
+      "priority": "medio",
+      "next_step": "Portare geometria e nove casi guida; unificare il comando Snap e definire unita oltre ai pixel",
+      "verification": "Analisi statica del delta pertinente; non collaudo runtime",
+      "our_commit": null,
+      "evidence": "evidence/20260921T070157Z-triage.md"
+    },
+    {
+      "source_sha": "8ccfcf0287409a93dc314ef2fc958012c38f3c95",
+      "source_url": "https://github.com/robbietilton/Compositor/commit/8ccfcf0287409a93dc314ef2fc958012c38f3c95",
+      "status": "da_adattare",
+      "summary": "Prototipo selezione oggetti con Apple Vision",
+      "destination": "Futuro strumento selezione oggetto",
+      "priority": "medio",
+      "next_step": "Usare la versione risolta nel merge e5dbbca; confrontare backend offline multipiattaforma, non importare API Apple",
+      "verification": "Analisi statica del delta pertinente; non collaudo runtime",
+      "our_commit": null,
+      "evidence": "evidence/20260921T070157Z-triage.md"
+    },
+    {
+      "source_sha": "3c322c7273f0694df9a269399fab2000c5265691",
+      "source_url": "https://github.com/robbietilton/Compositor/commit/3c322c7273f0694df9a269399fab2000c5265691",
+      "status": "da_adattare",
+      "summary": "Rifinitura contorni della selezione oggetto",
+      "destination": "Futuro strumento selezione oggetto",
+      "priority": "medio",
+      "next_step": "Prove capelli/fori/dettagli e memoria; maschera binaria non certifica bordi morbidi",
+      "verification": "Analisi statica del delta pertinente; non collaudo runtime",
+      "our_commit": null,
+      "evidence": "evidence/20260921T070157Z-triage.md"
+    },
+    {
+      "source_sha": "f8e54b3bdcd05ae7142cb202c201488d06254dd9",
+      "source_url": "https://github.com/robbietilton/Compositor/commit/f8e54b3bdcd05ae7142cb202c201488d06254dd9",
+      "status": "rinviata",
+      "summary": "Menu font a larghezza fissa; release1.1.4",
+      "destination": "Grafica controlli testo FOTO-002",
+      "priority": "basso",
+      "next_step": "Conservare caso font lungo e accessibilita; implementare con grafica del Cervello",
+      "verification": "Analisi statica del delta pertinente; non collaudo runtime",
+      "our_commit": null,
+      "evidence": "evidence/20260921T070157Z-triage.md"
+    },
+    {
+      "source_sha": "611894a78b6feacd3e905e27c088e3e450a20960",
+      "source_url": "https://github.com/robbietilton/Compositor/commit/611894a78b6feacd3e905e27c088e3e450a20960",
+      "status": "esclusa",
+      "summary": "Feed release1.1.4",
+      "destination": "Tracciamento release",
+      "priority": "basso",
+      "next_step": "Nessun componente di prodotto da importare; conservare destinazione tag e note",
+      "verification": "Analisi statica del delta pertinente; non collaudo runtime",
+      "our_commit": null,
+      "evidence": "evidence/20260921T070157Z-triage.md"
+    },
+    {
+      "source_sha": "9f49d67f58b93411c103769511111dbda3031dd4",
+      "source_url": "https://github.com/robbietilton/Compositor/commit/9f49d67f58b93411c103769511111dbda3031dd4",
+      "status": "da_adattare",
+      "summary": "Duplicazione gruppi con discendenti e miglioramenti controlli effetti",
+      "destination": "Modello gruppi e futuro pannello effetti",
+      "priority": "medio",
+      "next_step": "Provare ID/maskSource rimappati, annulla duplicazione e limite10000; vecchio test sui gruppi non aggiornato",
+      "verification": "Analisi statica del delta pertinente; non collaudo runtime",
+      "our_commit": null,
+      "evidence": "evidence/20260921T070157Z-triage.md"
+    },
+    {
+      "source_sha": "6f32adf3f7bfecb4d27177bc58111064f67f1809",
+      "source_url": "https://github.com/robbietilton/Compositor/commit/6f32adf3f7bfecb4d27177bc58111064f67f1809",
+      "status": "esclusa",
+      "summary": "Feed release1.1.5",
+      "destination": "Tracciamento release",
+      "priority": "basso",
+      "next_step": "Solo metadati, nessun componente da importare",
+      "verification": "Analisi statica del delta pertinente; non collaudo runtime",
+      "our_commit": null,
+      "evidence": "evidence/20260921T070157Z-triage.md"
+    },
+    {
+      "source_sha": "391042d941e5d31eef2000186e29379c604326e7",
+      "source_url": "https://github.com/robbietilton/Compositor/commit/391042d941e5d31eef2000186e29379c604326e7",
+      "status": "da_adattare",
+      "summary": "Opacita gruppi pass-through e rimappatura scorciatoie",
+      "destination": "Contratto gruppi/salvataggio e comandi UI",
+      "priority": "alto",
+      "next_step": "Prima risolvere incoerenza UI/validatore salvataggio; distinguere opacita isolata da applicazione per figlio; test rimappatura con focus testo",
+      "verification": "Analisi statica del delta pertinente; non collaudo runtime",
+      "our_commit": null,
+      "evidence": "evidence/20260921T070157Z-triage.md"
+    },
+    {
+      "source_sha": "9d5582dc59429501e270828b27879de9ca30a853",
+      "source_url": "https://github.com/robbietilton/Compositor/commit/9d5582dc59429501e270828b27879de9ca30a853",
+      "status": "esclusa",
+      "summary": "Feed release1.1.6",
+      "destination": "Tracciamento release",
+      "priority": "basso",
+      "next_step": "Solo metadati, nessun componente da importare",
+      "verification": "Analisi statica del delta pertinente; non collaudo runtime",
+      "our_commit": null,
+      "evidence": "evidence/20260921T070157Z-triage.md"
+    },
+    {
+      "source_sha": "66c3a375dec77c610ff9d7e25f847c3c4788338b",
+      "source_url": "https://github.com/robbietilton/Compositor/commit/66c3a375dec77c610ff9d7e25f847c3c4788338b",
+      "status": "esclusa",
+      "summary": "Merge del contributo guide gia registrato in e3a474a",
+      "destination": "Tracciamento origine",
+      "priority": "medio",
+      "next_step": "Effetto funzionale conservato nella voce guide; evitare importazione duplicata e correggere doppio Snap",
+      "verification": "Analisi statica del delta pertinente; non collaudo runtime",
+      "our_commit": null,
+      "evidence": "evidence/20260921T070157Z-triage.md"
+    },
+    {
+      "source_sha": "3e4fd6aee68a27616982082e61e4ea5670ff5d33",
+      "source_url": "https://github.com/robbietilton/Compositor/commit/3e4fd6aee68a27616982082e61e4ea5670ff5d33",
+      "status": "esclusa",
+      "summary": "Numero release1.1.7",
+      "destination": "Tracciamento release",
+      "priority": "basso",
+      "next_step": "Nessun ulteriore algoritmo; funzionalita nel contributo guide",
+      "verification": "Analisi statica del delta pertinente; non collaudo runtime",
+      "our_commit": null,
+      "evidence": "evidence/20260921T070157Z-triage.md"
+    },
+    {
+      "source_sha": "08af9b06ad3a632931db338b1046311dc7c87d50",
+      "source_url": "https://github.com/robbietilton/Compositor/commit/08af9b06ad3a632931db338b1046311dc7c87d50",
+      "status": "esclusa",
+      "summary": "Feed release1.1.7",
+      "destination": "Tracciamento release",
+      "priority": "basso",
+      "next_step": "Solo metadati, nessun componente da importare",
+      "verification": "Analisi statica del delta pertinente; non collaudo runtime",
+      "our_commit": null,
+      "evidence": "evidence/20260921T070157Z-triage.md"
+    },
+    {
+      "source_sha": "e5dbbca270a21a753c855a07398bea2d8b8e55b4",
+      "source_url": "https://github.com/robbietilton/Compositor/commit/e5dbbca270a21a753c855a07398bea2d8b8e55b4",
+      "status": "da_adattare",
+      "summary": "Merge oggetti come secondo modo dello strumento Magic",
+      "destination": "Futuro strumento selezione oggetto",
+      "priority": "alto",
+      "next_step": "Correggere riferimento enum inesistente nel test; backend Apple da sostituire sulle altre piattaforme e verifiche visive dedicate",
+      "verification": "Analisi statica del delta pertinente; non collaudo runtime",
+      "our_commit": null,
+      "evidence": "evidence/20260921T070157Z-triage.md"
+    },
+    {
+      "source_sha": "376e02a40021c77af7da8f75399c429fba16c2e8",
+      "source_url": "https://github.com/robbietilton/Compositor/commit/376e02a40021c77af7da8f75399c429fba16c2e8",
+      "status": "esclusa",
+      "summary": "Merge contenente la stessa tree di e5dbbca",
+      "destination": "Tracciamento origine",
+      "priority": "basso",
+      "next_step": "Nessun delta rispetto a e5dbbca: evitare duplicazione della stessa novita",
+      "verification": "Analisi statica del delta pertinente; non collaudo runtime",
+      "our_commit": null,
+      "evidence": "evidence/20260921T070157Z-triage.md"
+    },
+    {
+      "source_sha": "8c5fade814bd293408f890760b971c14b3c5b17e",
+      "source_url": "https://github.com/robbietilton/Compositor/commit/8c5fade814bd293408f890760b971c14b3c5b17e",
+      "status": "da_adattare",
+      "summary": "Click Object eseguito prima del ramo bacchetta colore",
+      "destination": "Instradamento comandi selezione",
+      "priority": "medio",
+      "next_step": "Conservare caso Object attivo e click canvas: non deve eseguire prima Wand; prova interattiva futura",
+      "verification": "Analisi statica del delta pertinente; non collaudo runtime",
+      "our_commit": null,
+      "evidence": "evidence/20260921T070157Z-triage.md"
+    },
+    {
+      "source_sha": "886d178fedf806712ff26bf479c9b26dbef3ead7",
+      "source_url": "https://github.com/robbietilton/Compositor/commit/886d178fedf806712ff26bf479c9b26dbef3ead7",
+      "status": "rinviata",
+      "summary": "Release1.1.8 e testo UI del modo Object",
+      "destination": "Grafica futura selezioni",
+      "priority": "basso",
+      "next_step": "Etichette e supporto tastiera secondo specifica del Cervello, niente copia cieca della UI Mac",
+      "verification": "Analisi statica del delta pertinente; non collaudo runtime",
+      "our_commit": null,
+      "evidence": "evidence/20260921T070157Z-triage.md"
+    },
+    {
+      "source_sha": "c39da13b5db11bc8678ec04a7a748e1e0a589244",
+      "source_url": "https://github.com/robbietilton/Compositor/commit/c39da13b5db11bc8678ec04a7a748e1e0a589244",
+      "status": "esclusa",
+      "summary": "Feed release1.1.8",
+      "destination": "Tracciamento release",
+      "priority": "basso",
+      "next_step": "Solo metadati; mantiene il cursore dell'intervallo esaminato",
+      "verification": "Analisi statica del delta pertinente; non collaudo runtime",
+      "our_commit": null,
+      "evidence": "evidence/20260921T070157Z-triage.md"
+    }
+  ],
+  "integrated_modules": [],
+  "last_notified_commits": [
+    "37dbe59b3cf71184b016e4f2f4aa74eada533aec",
+    "827847c23d1d6477ae7d6811d609e62cdbb4278d",
+    "01affeb46c6155c0ef96b8f48f23a230ce403826",
+    "e521ca0cb633c499b028deca5413798133e7dfa6",
+    "6d22f5c9f57bfc7fad6218a502e45892f949ad02",
+    "2e8ebd7f858631c16ba401e0b1fd20d02a47786c",
+    "7451cef4598fc908004d4cc0573dd8f8a6c8cf8c",
+    "cdd8eb6a075e0c746cce551365d1e8a03ef7e9a0"
+  ],
+  "evaluation_completed_at_utc": "2026-09-21T07:14:08.771733Z",
+  "tags": [
+    {
+      "name": "v1.1.8",
+      "commit_sha": "886d178fedf806712ff26bf479c9b26dbef3ead7",
+      "ref_sha": "886d178fedf806712ff26bf479c9b26dbef3ead7"
+    },
+    {
+      "name": "v1.1.7",
+      "commit_sha": "3e4fd6aee68a27616982082e61e4ea5670ff5d33",
+      "ref_sha": "3e4fd6aee68a27616982082e61e4ea5670ff5d33"
+    },
+    {
+      "name": "v1.1.6",
+      "commit_sha": "391042d941e5d31eef2000186e29379c604326e7",
+      "ref_sha": "391042d941e5d31eef2000186e29379c604326e7"
+    },
+    {
+      "name": "v1.1.5",
+      "commit_sha": "9f49d67f58b93411c103769511111dbda3031dd4",
+      "ref_sha": "9f49d67f58b93411c103769511111dbda3031dd4"
+    },
+    {
+      "name": "v1.1.4",
+      "commit_sha": "f8e54b3bdcd05ae7142cb202c201488d06254dd9",
+      "ref_sha": "f8e54b3bdcd05ae7142cb202c201488d06254dd9"
+    },
+    {
+      "name": "v1.1.3",
+      "commit_sha": "827847c23d1d6477ae7d6811d609e62cdbb4278d",
+      "ref_sha": "827847c23d1d6477ae7d6811d609e62cdbb4278d"
+    },
+    {
+      "name": "v1.1.2",
+      "commit_sha": "e521ca0cb633c499b028deca5413798133e7dfa6",
+      "ref_sha": "e521ca0cb633c499b028deca5413798133e7dfa6"
+    },
+    {
+      "name": "v1.1.1",
+      "commit_sha": "2e8ebd7f858631c16ba401e0b1fd20d02a47786c",
+      "ref_sha": "2e8ebd7f858631c16ba401e0b1fd20d02a47786c"
+    },
+    {
+      "name": "v1.1",
+      "commit_sha": "cdd8eb6a075e0c746cce551365d1e8a03ef7e9a0",
+      "ref_sha": "cdd8eb6a075e0c746cce551365d1e8a03ef7e9a0"
+    },
+    {
+      "name": "v1.0.4",
+      "commit_sha": "8fed2e77b7b16026f2d951759fa40ab68bf2aa11",
+      "ref_sha": "8fed2e77b7b16026f2d951759fa40ab68bf2aa11"
+    },
+    {
+      "name": "v1.0.3",
+      "commit_sha": "89dfb565a91f1dee4bc0830e43869a1cd2208166",
+      "ref_sha": "89dfb565a91f1dee4bc0830e43869a1cd2208166"
+    },
+    {
+      "name": "v1.0.2",
+      "commit_sha": "2ef78cfc9d71ffb67a0bccaae7a64c15117b6a94",
+      "ref_sha": "2ef78cfc9d71ffb67a0bccaae7a64c15117b6a94"
+    },
+    {
+      "name": "v1.0.1",
+      "commit_sha": "77a301877404b347db1ddfcbf773ddb9c55135f3",
+      "ref_sha": "77a301877404b347db1ddfcbf773ddb9c55135f3"
+    },
+    {
+      "name": "v1.0",
+      "commit_sha": "5165e1b1d40a893b5322cb228ca7bfdf50581d77",
+      "ref_sha": "5165e1b1d40a893b5322cb228ca7bfdf50581d77"
+    }
+  ],
+  "repository_metadata": {
+    "archived": false,
+    "default_branch": "main",
+    "pushed_at": "2026-09-21T05:34:18Z",
+    "updated_at": "2026-09-21T07:01:04Z"
+  },
+  "issues": [
+    {
+      "id": "folder-opacity-save-rejected-391042d",
+      "priority": "alto",
+      "status": "aperta",
+      "summary": "Gruppo con opacita diversa da1 non salvabile: UI ammette, snapshot conserva, save chiama validate che rifiuta",
+      "verification": "Deduzione statica confermata da due letture; non riprodotta su Mac. Rifiuto prima della scrittura, nessuna corruzione del vecchiofile dimostrata.",
+      "source_paths": [
+        "Compositor/Document/LayerAppearance.swift:42",
+        "Compositor/Document/EditorSession+Projects.swift:12",
+        "Compositor/IO/ProjectStore.swift:76",
+        "Compositor/IO/ProjectStore.swift:203"
+      ],
+      "source_sha": "c39da13b5db11bc8678ec04a7a748e1e0a589244",
+      "next_step": "Prima di adottare opacita gruppi: contratto render/file coerente e prova crea-gruppo50%-salva-riapri."
+    },
+    {
+      "id": "object-selection-test-enum-e5dbbca",
+      "priority": "alto",
+      "status": "aperta",
+      "summary": "SelectionTests.swift usa NavigationTool.objectSelection inesistente; il modo corrente e WandMode.object",
+      "verification": "Incompatibilita statica di compilazione nel targettest; build non eseguita.",
+      "source_paths": [
+        "CompositorTests/SelectionTests.swift:333",
+        "Compositor/Document/EditorSession.swift:89"
+      ],
+      "source_sha": "c39da13b5db11bc8678ec04a7a748e1e0a589244",
+      "next_step": "Riallineare test e coprire Object al click; non trattare releasepubblicata come suiteverde."
+    },
+    {
+      "id": "double-snap-switch-66c3a375",
+      "priority": "medio",
+      "status": "aperta",
+      "summary": "Due comandi Snap con stati indipendenti: snappingEnabled e snapEnabled",
+      "verification": "Deduzione statica; interazione non provata.",
+      "source_paths": [
+        "Compositor/CompositorApp.swift:95",
+        "Compositor/CompositorApp.swift:111",
+        "Compositor/Document/Guides.swift:223",
+        "Compositor/Document/Crop.swift:123"
+      ],
+      "source_sha": "c39da13b5db11bc8678ec04a7a748e1e0a589244",
+      "next_step": "Un solo comando/stato per movimento, guide e crop; prove incrociate."
+    },
+    {
+      "id": "folder-duplicate-test-stale-9f49d67",
+      "priority": "medio",
+      "status": "aperta",
+      "summary": "LayerTests.swift continua ad attendere rifiuto della duplicazione cartelle ora consentita",
+      "verification": "Test letto, non eseguito.",
+      "source_paths": [
+        "CompositorTests/LayerTests.swift:241",
+        "Compositor/Document/SelectionClipboard.swift:173"
+      ],
+      "source_sha": "c39da13b5db11bc8678ec04a7a748e1e0a589244",
+      "next_step": "Nuove prove duplicazione gruppi, ID/maskSource, undo e cancel."
+    }
+  ],
+  "last_check": {
+    "result": "changed_evaluated",
+    "success": true,
+    "from_sha": "37dbe59b3cf71184b016e4f2f4aa74eada533aec",
+    "through_sha": "c39da13b5db11bc8678ec04a7a748e1e0a589244",
+    "new_commits": 17,
+    "new_releases": 5,
+    "all_pages_received": true,
+    "history_diverged": false,
+    "tag_moves": [],
+    "existing_release_metadata_changes": [],
+    "metadata_evidence": "evidence/20260921T070157Z-metadata.json",
+    "triage_evidence": "evidence/20260921T070157Z-triage.json",
+    "runtime_tested": false,
+    "integrations_performed": false
+  },
+  "pending_notification": {
+    "id": "compositor-20260921-c39da13b",
+    "release_tags": [
+      "v1.1.4",
+      "v1.1.5",
+      "v1.1.6",
+      "v1.1.7",
+      "v1.1.8"
+    ],
+    "topics": [
+      "Selezione oggetti AppleVision da adattare",
+      "Guide/griglia/righelli da adattare",
+      "Salvataggio opacita gruppi e test incoerenti"
+    ],
+    "notified_issue_ids": [
+      "folder-opacity-save-rejected-391042d",
+      "object-selection-test-enum-e5dbbca"
+    ],
+    "message_planned": true,
+    "prepared_at_utc": "2026-09-21T07:14:08.771733Z",
+    "status": "prepared_for_current_heartbeat_reply",
+    "commit_range": [
+      "37dbe59b3cf71184b016e4f2f4aa74eada533aec",
+      "c39da13b5db11bc8678ec04a7a748e1e0a589244"
+    ],
+    "deduplication_id": "compositor-20260921-c39da13b",
+    "note": "Il registro non conferma la consegna UI; questo avviso appartiene alla risposta finale del controllo corrente. Non ripetere in assenza di nuove evidenze."
+  }
+}

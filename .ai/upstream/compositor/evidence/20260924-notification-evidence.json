@@ -1,0 +1,11 @@
+{
+  "automation_id": "immaginia-foto-novit-compositor",
+  "turn_id": "01a0cd13-1b52-7ef2-baaa-a115429b9d12",
+  "status": "completed",
+  "startedAt": 1790146976,
+  "completedAt": 1790148178,
+  "final_message_id": "msg_04a4388697bd67d2016ab37e4a110087d2a16d95ecd8551123",
+  "text": "<heartbeat>\n  <automation_id>immaginia-foto-novit-compositor</automation_id>\n  <decision>NOTIFY</decision>\n  <message>Compositor è arrivato alla **1.2.6**: ho analizzato 53 nuovi commit.\n\nNella [roadmap di PrismWick](C:/Users/Marco/ZCodeProject/immaginia-foto/ROADMAP.md:43) ho registrato:\n\n- **PW-U13:** regolazioni fotografiche Camera Raw.\n- **PW-U14:** copia di livelli completi fra progetti.\n- **PW-U15:** ritaglio automatico dei bordi.\n- Aggiornate anche le voci sui nuovi effetti.\n\nHo individuato problemi nel codice da correggere prima del riuso, soprattutto perdita di effetti e modificabilità durante il ritaglio.\n\n**Roadmap aggiornata localmente. Codice analizzato, non collaudato né integrato. Nessuna pubblicazione online.**</message>\n</heartbeat>",
+  "displayed_to_user": "unknown",
+  "source": "read_thread"
+}

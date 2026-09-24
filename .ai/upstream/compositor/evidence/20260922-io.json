@@ -1,0 +1,452 @@
+{
+  "schema_version": 1,
+  "date": "2026-09-22",
+  "reviewer": "Codex subagent staging_editor",
+  "scope": "PSD e RAW, sola lettura della storia fetchata",
+  "upstream": "https://github.com/robbietilton/Compositor",
+  "from": "c39da13b5db11bc8678ec04a7a748e1e0a589244",
+  "to": "609dbeae2ef68ef4fc82d67e4981a49852eb6e13",
+  "historical_checkout": "a19db9011282399785dc18efcfded904627bdcc2",
+  "verification": {
+    "code_read": true,
+    "tests_executed": false,
+    "build_executed": false,
+    "checkout_changed": false,
+    "product_changed": false,
+    "integrated": false,
+    "observation_is_not_validation": true
+  },
+  "license": {
+    "path": "LICENSE",
+    "license": "MIT",
+    "copyright": "2026 Wonder Assembly LLC",
+    "changed_in_interval": false,
+    "note": "Parser dichiara implementazione originale dalla specifica Adobe 2019; nessuna verifica autonoma completa della provenienza. Dipendenze CoreGraphics/CoreImage/SwiftUI Apple restano vincoli di portabilità."
+  },
+  "findings": [
+    {
+      "id": "psd-color-precision",
+      "kind": "statico",
+      "severity": "rischio_fedelta",
+      "summary": "L'import PSD ignora i profili colore e assegna sRGB ai campioni; premoltiplica RGB in 8 bit, perdendo i colori sotto alfa zero.",
+      "evidence": [
+        {
+          "revision": "609dbeae2ef68ef4fc82d67e4981a49852eb6e13",
+          "path": "Compositor/IO/PSD/PSDReader.swift",
+          "lines": [
+            46,
+            67
+          ],
+          "url": "https://github.com/robbietilton/Compositor/blob/609dbeae2ef68ef4fc82d67e4981a49852eb6e13/Compositor/IO/PSD/PSDReader.swift#L46"
+        },
+        {
+          "revision": "609dbeae2ef68ef4fc82d67e4981a49852eb6e13",
+          "path": "Compositor/IO/PSD/PSDChannelCoder.swift",
+          "lines": [
+            21,
+            42
+          ],
+          "url": "https://github.com/robbietilton/Compositor/blob/609dbeae2ef68ef4fc82d67e4981a49852eb6e13/Compositor/IO/PSD/PSDChannelCoder.swift#L21"
+        }
+      ],
+      "next_step": "Prima del riuso confrontare PSD sRGB/AdobeRGB/profilo incorporato e pixel semitrasparenti con un riferimento indipendente; conservare campioni originali e rendere esplicite le conversioni."
+    },
+    {
+      "id": "psd-composite-not-read",
+      "kind": "statico",
+      "severity": "rischio_perdita_contenuto_importato",
+      "summary": "Una sezione livelli più corta di 4 restituisce un documento con layers vuoto; la sezione composita finale non viene decodificata. Il chiamante può creare un documento vuoto senza avviso di conversione.",
+      "evidence": [
+        {
+          "revision": "609dbeae2ef68ef4fc82d67e4981a49852eb6e13",
+          "path": "Compositor/IO/PSD/PSDReader.swift",
+          "lines": [
+            68,
+            89
+          ],
+          "url": "https://github.com/robbietilton/Compositor/blob/609dbeae2ef68ef4fc82d67e4981a49852eb6e13/Compositor/IO/PSD/PSDReader.swift#L68"
+        },
+        {
+          "revision": "609dbeae2ef68ef4fc82d67e4981a49852eb6e13",
+          "path": "Compositor/Document/EditorSession.swift",
+          "lines": [
+            818,
+            865
+          ],
+          "url": "https://github.com/robbietilton/Compositor/blob/609dbeae2ef68ef4fc82d67e4981a49852eb6e13/Compositor/Document/EditorSession.swift#L818"
+        }
+      ],
+      "next_step": "Fixture PSD appiattito senza record livelli: definire fallback al composito oppure rifiuto esplicito prima di installare il documento. Non è stata dimostrata perdita del file sorgente."
+    },
+    {
+      "id": "psd-mask-placement",
+      "kind": "statico",
+      "severity": "rischio_fedelta",
+      "summary": "Il parser legge coordinate e valore esterno della maschera ma trasferisce solo immagine/enabled/linked; il builder crea LayerMask senza placement. Maschere ritagliate/spostate e default nero/bianco possono cambiare copertura.",
+      "evidence": [
+        {
+          "revision": "609dbeae2ef68ef4fc82d67e4981a49852eb6e13",
+          "path": "Compositor/IO/PSD/PSDReader.swift",
+          "lines": [
+            137,
+            147
+          ],
+          "url": "https://github.com/robbietilton/Compositor/blob/609dbeae2ef68ef4fc82d67e4981a49852eb6e13/Compositor/IO/PSD/PSDReader.swift#L137"
+        },
+        {
+          "revision": "609dbeae2ef68ef4fc82d67e4981a49852eb6e13",
+          "path": "Compositor/IO/PSD/PSDReader.swift",
+          "lines": [
+            286,
+            288
+          ],
+          "url": "https://github.com/robbietilton/Compositor/blob/609dbeae2ef68ef4fc82d67e4981a49852eb6e13/Compositor/IO/PSD/PSDReader.swift#L286"
+        },
+        {
+          "revision": "609dbeae2ef68ef4fc82d67e4981a49852eb6e13",
+          "path": "Compositor/IO/PSD/PSDDocumentBuilder.swift",
+          "lines": [
+            95,
+            98
+          ],
+          "url": "https://github.com/robbietilton/Compositor/blob/609dbeae2ef68ef4fc82d67e4981a49852eb6e13/Compositor/IO/PSD/PSDDocumentBuilder.swift#L95"
+        },
+        {
+          "revision": "609dbeae2ef68ef4fc82d67e4981a49852eb6e13",
+          "path": "Compositor/Document/LayerMask.swift",
+          "lines": [
+            4,
+            13
+          ],
+          "url": "https://github.com/robbietilton/Compositor/blob/609dbeae2ef68ef4fc82d67e4981a49852eb6e13/Compositor/Document/LayerMask.swift#L4"
+        }
+      ],
+      "next_step": "Fixture indipendenti con bounds maschera diversi dal livello, default 0/255 e linked/unlinked; trasferire trasformazione e valore esterno senza inferirli dall'immagine."
+    },
+    {
+      "id": "psd-section-bounds",
+      "kind": "rischio_statico_non_riprodotto",
+      "severity": "robustezza_input",
+      "summary": "Le lunghezze delle sezioni non sono usate come sottolimiti del cursore. Per extra 8B64 è accettato raw<=Int.max, poi need calcola offset+count: un valore Int.max a offset positivo può mandare in overflow l'addizione prima del guard.",
+      "evidence": [
+        {
+          "revision": "609dbeae2ef68ef4fc82d67e4981a49852eb6e13",
+          "path": "Compositor/IO/PSD/PSDReader.swift",
+          "lines": [
+            157,
+            179
+          ],
+          "url": "https://github.com/robbietilton/Compositor/blob/609dbeae2ef68ef4fc82d67e4981a49852eb6e13/Compositor/IO/PSD/PSDReader.swift#L157"
+        },
+        {
+          "revision": "609dbeae2ef68ef4fc82d67e4981a49852eb6e13",
+          "path": "Compositor/IO/PSD/PSDReader.swift",
+          "lines": [
+            321,
+            356
+          ],
+          "url": "https://github.com/robbietilton/Compositor/blob/609dbeae2ef68ef4fc82d67e4981a49852eb6e13/Compositor/IO/PSD/PSDReader.swift#L321"
+        }
+      ],
+      "next_step": "Prima di portare il parser: confronti count<=end-offset, sottocursori per ogni sezione, corpus troncato/8B64 e fuzzing. Nessun file malformato è stato eseguito in questo audit."
+    },
+    {
+      "id": "psd-folder-compositing",
+      "kind": "statico",
+      "severity": "rischio_fedelta",
+      "summary": "Gruppi norm e pass diventano pass-through; l'opacità del gruppo è moltiplicata per figlio. Non equivale in generale a compositare il gruppo isolato e applicarne l'opacità, e per norm il report non avvisa.",
+      "evidence": [
+        {
+          "revision": "609dbeae2ef68ef4fc82d67e4981a49852eb6e13",
+          "path": "Compositor/IO/PSD/PSDReader.swift",
+          "lines": [
+            253,
+            267
+          ],
+          "url": "https://github.com/robbietilton/Compositor/blob/609dbeae2ef68ef4fc82d67e4981a49852eb6e13/Compositor/IO/PSD/PSDReader.swift#L253"
+        },
+        {
+          "revision": "609dbeae2ef68ef4fc82d67e4981a49852eb6e13",
+          "path": "Compositor/IO/PSD/PSDDocumentBuilder.swift",
+          "lines": [
+            48,
+            72
+          ],
+          "url": "https://github.com/robbietilton/Compositor/blob/609dbeae2ef68ef4fc82d67e4981a49852eb6e13/Compositor/IO/PSD/PSDDocumentBuilder.swift#L48"
+        },
+        {
+          "revision": "609dbeae2ef68ef4fc82d67e4981a49852eb6e13",
+          "path": "Compositor/Document/LayerGroups.swift",
+          "lines": [
+            58,
+            69
+          ],
+          "url": "https://github.com/robbietilton/Compositor/blob/609dbeae2ef68ef4fc82d67e4981a49852eb6e13/Compositor/Document/LayerGroups.swift#L58"
+        }
+      ],
+      "next_step": "Confronto con gruppi isolati/pass-through, figli sovrapposti, blending e opacità; mantenere distinto dal problema di salvataggio gruppi già monitorato."
+    },
+    {
+      "id": "raw-nonportable-developed-only",
+      "kind": "statico",
+      "severity": "vincolo_precisione_portabilita",
+      "summary": "RAW usa CIRAWFilter, CIContext e UTType Apple; il risultato importato è RGBA8 sRGB. Il modello salvato contiene immagini PNG sviluppate, non un master RAW con ricetta riapribile.",
+      "evidence": [
+        {
+          "revision": "609dbeae2ef68ef4fc82d67e4981a49852eb6e13",
+          "path": "Compositor/IO/RawImporter.swift",
+          "lines": [
+            34,
+            75
+          ],
+          "url": "https://github.com/robbietilton/Compositor/blob/609dbeae2ef68ef4fc82d67e4981a49852eb6e13/Compositor/IO/RawImporter.swift#L34"
+        },
+        {
+          "revision": "609dbeae2ef68ef4fc82d67e4981a49852eb6e13",
+          "path": "Compositor/IO/RawImporter.swift",
+          "lines": [
+            105,
+            113
+          ],
+          "url": "https://github.com/robbietilton/Compositor/blob/609dbeae2ef68ef4fc82d67e4981a49852eb6e13/Compositor/IO/RawImporter.swift#L105"
+        },
+        {
+          "revision": "609dbeae2ef68ef4fc82d67e4981a49852eb6e13",
+          "path": "Compositor/Document/EditorSession.swift",
+          "lines": [
+            753,
+            763
+          ],
+          "url": "https://github.com/robbietilton/Compositor/blob/609dbeae2ef68ef4fc82d67e4981a49852eb6e13/Compositor/Document/EditorSession.swift#L753"
+        },
+        {
+          "revision": "609dbeae2ef68ef4fc82d67e4981a49852eb6e13",
+          "path": "Compositor/Document/EditorSession+Projects.swift",
+          "lines": [
+            4,
+            16
+          ],
+          "url": "https://github.com/robbietilton/Compositor/blob/609dbeae2ef68ef4fc82d67e4981a49852eb6e13/Compositor/Document/EditorSession+Projects.swift#L4"
+        },
+        {
+          "revision": "609dbeae2ef68ef4fc82d67e4981a49852eb6e13",
+          "path": "Compositor/IO/ProjectStore.swift",
+          "lines": [
+            77,
+            108
+          ],
+          "url": "https://github.com/robbietilton/Compositor/blob/609dbeae2ef68ef4fc82d67e4981a49852eb6e13/Compositor/IO/ProjectStore.swift#L77"
+        }
+      ],
+      "next_step": "Rinviare l'implementazione; quando il contratto RAW sarà assegnato, richiedere backend per piattaforma, master/ricetta conservati, pipeline ad alta precisione e prove con RAW reali autorizzati. L'originale esterno non risulta sovrascritto."
+    },
+    {
+      "id": "io-test-scope",
+      "kind": "limite_verifica",
+      "severity": "copertura",
+      "summary": "I test PSD usano soprattutto PSDFixture e controlli strutturali; il nome RoundTrip non implica export PSD né roundtrip Photoshop. Il writer/PackBits encoder è solo nei test. Nessun test RAW trovato sotto CompositorTests per RawImporter/RawDevelop.",
+      "evidence": [
+        {
+          "revision": "609dbeae2ef68ef4fc82d67e4981a49852eb6e13",
+          "path": "CompositorTests/PSDFixture.swift",
+          "lines": [
+            5,
+            26
+          ],
+          "url": "https://github.com/robbietilton/Compositor/blob/609dbeae2ef68ef4fc82d67e4981a49852eb6e13/CompositorTests/PSDFixture.swift#L5"
+        },
+        {
+          "revision": "609dbeae2ef68ef4fc82d67e4981a49852eb6e13",
+          "path": "CompositorTests/PSDRoundTripTests.swift",
+          "lines": [
+            50,
+            108
+          ],
+          "url": "https://github.com/robbietilton/Compositor/blob/609dbeae2ef68ef4fc82d67e4981a49852eb6e13/CompositorTests/PSDRoundTripTests.swift#L50"
+        },
+        {
+          "revision": "609dbeae2ef68ef4fc82d67e4981a49852eb6e13",
+          "path": "CompositorTests/PSDRoundTripTests.swift",
+          "lines": [
+            211,
+            234
+          ],
+          "url": "https://github.com/robbietilton/Compositor/blob/609dbeae2ef68ef4fc82d67e4981a49852eb6e13/CompositorTests/PSDRoundTripTests.swift#L211"
+        }
+      ],
+      "next_step": "Corpus interoperabile indipendente con oracle visivo/pixel e prove salva-riapri; test RAW specifici. Nessuna suite upstream eseguita da questo revisore."
+    }
+  ],
+  "decisions": [
+    {
+      "commit": "ac5aa881ced3711acca2becfa3cdb0108c0884f2",
+      "title": "Add Photoshop PSD import as an interchange format",
+      "status": "da_adattare",
+      "group": "psd-import",
+      "reason": "Importatore utile come riferimento, ma RGB8/raw+PackBits, modello Apple e conversioni lossy; limiti su colore/composito/maschere/bounds.",
+      "next_step": "Definire sottoinsieme PSD supportato e corpus indipendente prima di portare codice.",
+      "finding_ids": [
+        "psd-color-precision",
+        "psd-composite-not-read",
+        "psd-mask-placement",
+        "psd-section-bounds",
+        "io-test-scope"
+      ],
+      "read": true,
+      "tested": false,
+      "integrated": false,
+      "deduplicated_merge": false
+    },
+    {
+      "commit": "9075348b636eb8317974f22a48eb6ebe99d424ef",
+      "title": "Cite Adobe’s 2019 Photoshop File Formats Specification in the PSD importer",
+      "status": "da_adattare",
+      "group": "psd-import",
+      "reason": "Aggiunge provenienza dichiarata del parser e riferimento alla specifica Adobe; dichiarazione non equivale ad audit completo della provenienza.",
+      "next_step": "Conservare licenza MIT/attribuzioni e specifica/versione nelle eventuali parti riusate.",
+      "finding_ids": [],
+      "read": true,
+      "tested": false,
+      "integrated": false,
+      "deduplicated_merge": false
+    },
+    {
+      "commit": "f833288754ad38dcb0b6e75902f13629a39881f9",
+      "title": "Skip unused Photoshop channel IDs before RLE or raw decode",
+      "status": "da_adattare",
+      "group": "psd-import",
+      "reason": "Riduce decodifiche inutili: conserva solo alfa/R/G/B/maschera; i canali spot esclusi non vengono preservati.",
+      "next_step": "Riprendere guardia e negativi di compressione, con avviso esplicito per canali non supportati.",
+      "finding_ids": [
+        "io-test-scope"
+      ],
+      "read": true,
+      "tested": false,
+      "integrated": false,
+      "deduplicated_merge": false
+    },
+    {
+      "commit": "feedc263fc6d4d17628d616dbb0b1a9aa9a4ab83",
+      "title": "Reject oversized Photoshop shape descriptors before converting them to Int",
+      "status": "da_adattare",
+      "group": "psd-import",
+      "reason": "Buona guardia finite/dimensioni/budget prima della conversione intera delle forme; non risolve tutti i limiti del cursore binario.",
+      "next_step": "Usare lo stesso principio nei parser futuri, con test limiti/NaN/infinito e overflow delle sezioni.",
+      "finding_ids": [
+        "psd-section-bounds"
+      ],
+      "read": true,
+      "tested": false,
+      "integrated": false,
+      "deduplicated_merge": false
+    },
+    {
+      "commit": "8b6b484499ec975eee5b96420db52fe3a31e0029",
+      "title": "Move Photoshop PackBits encoding out of the app target",
+      "status": "da_adattare",
+      "group": "psd-import",
+      "reason": "Separazione corretta fixture/prodotto: nessun esportatore PSD applicativo consegnato.",
+      "next_step": "Mantenere encoder sintetico isolato e non presentare i test come compatibilità roundtrip esterna.",
+      "finding_ids": [
+        "io-test-scope"
+      ],
+      "read": true,
+      "tested": false,
+      "integrated": false,
+      "deduplicated_merge": false
+    },
+    {
+      "commit": "2f43756c81f1953ca3fe8440d48b00f5d4775d02",
+      "title": "Merge Photoshop PSD import (#39)",
+      "status": "esclusa",
+      "group": "psd-import",
+      "reason": "Commit contenitore duplicato: il sottoalbero PSD/test coincide col secondo genitore; registra il merge, non una seconda funzione.",
+      "next_step": "Riferirsi alle decisioni dei commit sorgente e alle correzioni successive; nessun doppio candidato.",
+      "finding_ids": [],
+      "read": true,
+      "tested": false,
+      "integrated": false,
+      "deduplicated_merge": true
+    },
+    {
+      "commit": "16a07078dbd7d47fb5a15d63cee357af56f5a487",
+      "title": "Import Photoshop group opacity onto the folder",
+      "status": "da_adattare",
+      "group": "psd-group-opacity",
+      "reason": "Conserva il valore di opacità nella cartella, ma il rendering moltiplica i figli e normalizza norm a pass senza avviso.",
+      "next_step": "Verificare gruppi isolati/pass-through e figli sovrapposti prima di affermare equivalenza Photoshop.",
+      "finding_ids": [
+        "psd-folder-compositing"
+      ],
+      "read": true,
+      "tested": false,
+      "integrated": false,
+      "deduplicated_merge": false
+    },
+    {
+      "commit": "f1378143a3aa981c27a15148f92594e82e061134",
+      "title": "Offer Photoshop files in Import Images",
+      "status": "da_adattare",
+      "group": "psd-import-entrypoints",
+      "reason": "Rende raggiungibile l'import dal selettore; è aggancio UI/UTType SwiftUI, non capacità portabile già pronta.",
+      "next_step": "Replicare solo il requisito di accesso coerente quando l'import PSD sarà approvato.",
+      "finding_ids": [],
+      "read": true,
+      "tested": false,
+      "integrated": false,
+      "deduplicated_merge": false
+    },
+    {
+      "commit": "54dc7bab4f062c615f0b88b535fbf66ddfefe502",
+      "title": "Keep a dropped file's own name",
+      "status": "da_adattare",
+      "group": "import-display-name",
+      "reason": "Cartella temporanea univoca, nome originale conservato: utile per etichette leggibili senza usare il nome come identità.",
+      "next_step": "Conservare nome visuale separato da ID/path univoco e definire pulizia dei temporanei.",
+      "finding_ids": [],
+      "read": true,
+      "tested": false,
+      "integrated": false,
+      "deduplicated_merge": false
+    },
+    {
+      "commit": "cf1ae1d5e29a67107ee95e09e9d7987ee18d5790",
+      "title": "Show the Photoshop import sheet while the file is still being read",
+      "status": "da_adattare",
+      "group": "psd-import-progress",
+      "reason": "Dialogo anticipato e conferma prima dell'installazione; annullamento impedisce l'inserimento ma non interrompe necessariamente il parsing già partito.",
+      "next_step": "Adattare stato lettura/pronto/annullato e provare annullamento tardivo senza modificare il documento.",
+      "finding_ids": [],
+      "read": true,
+      "tested": false,
+      "integrated": false,
+      "deduplicated_merge": false
+    },
+    {
+      "commit": "0555d62f7670717fd448852f4292e4c8c1dece96",
+      "title": "Open camera RAW files, with a develop step",
+      "status": "rinviata",
+      "group": "raw-develop",
+      "reason": "Sviluppo Apple con anteprima serializzata e controlli WB/esposizione, uscita RGBA8 sRGB; non fornisce RAW non distruttivo né backend Windows/Linux.",
+      "next_step": "Conservare come riferimento UX; prima di sviluppo servono contratto master/ricetta/precisione e backend portabile.",
+      "finding_ids": [
+        "raw-nonportable-developed-only",
+        "io-test-scope"
+      ],
+      "read": true,
+      "tested": false,
+      "integrated": false,
+      "deduplicated_merge": false
+    }
+  ],
+  "merge_dedup": {
+    "commit": "2f43756c81f1953ca3fe8440d48b00f5d4775d02",
+    "parents": [
+      "5a3453837bd55b1a25006f8f256a6927fc91bfa8",
+      "f22847d142ace1b522d6537793a4641816a2a92f"
+    ],
+    "check": "git diff 2f43756^2 2f43756 -- Compositor/IO/PSD CompositorTests/PSD*: vuoto",
+    "canonical_group": "psd-import"
+  },
+  "recommendation": "Nessuna importazione o incarico di sviluppo automatico. PSD da adattare come riferimento; RAW rinviato. Flutter/C++/Skia resta la scelta già data."
+}

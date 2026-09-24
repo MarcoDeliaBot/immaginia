@@ -1,0 +1,107 @@
+{
+  "schema_version": 1,
+  "date": "2026-09-24",
+  "agent": "piattaforme_foto",
+  "scope": "Audit statico di tre commit e chiamanti finali; nessuna esecuzione upstream",
+  "upstream_final_sha": "430620694ab001d80448e0dad44342f108ebbfde",
+  "checkout_sha_unchanged": "a19db9011282399785dc18efcfded904627bdcc2",
+  "runtime_tested": false,
+  "integrations_performed": false,
+  "decisions": [
+    {
+      "source_sha": "7dadc88ab209bca5ab1cd200b2fabf870a1c96cd",
+      "summary": "Centralizza limiti geometrici e separa la superficie singola dal raster totale del documento; elimina soglie duplicate in 29 file.",
+      "paths": [
+        "Compositor/Document/BrushStroke.swift",
+        "Compositor/Document/CanvasSize.swift",
+        "Compositor/Document/Crop.swift",
+        "Compositor/Document/Distort.swift",
+        "Compositor/Document/DocumentLimits.swift",
+        "Compositor/Document/EditorSession+Brush.swift",
+        "Compositor/Document/EditorSession+Projects.swift",
+        "Compositor/Document/EditorSession.swift",
+        "Compositor/Document/Filters.swift",
+        "Compositor/Document/FloatingSelection.swift",
+        "Compositor/Document/LayerEffects.swift",
+        "Compositor/Document/LayerMask.swift",
+        "Compositor/Document/ProjectWorkspace.swift",
+        "Compositor/Document/SelectionEdits.swift",
+        "Compositor/Document/ShapeTool.swift",
+        "Compositor/Document/TypeTool.swift",
+        "Compositor/IO/CanvasResizer.swift",
+        "Compositor/IO/ImageExporter.swift",
+        "Compositor/IO/ImageImporter.swift",
+        "Compositor/IO/ImageResizer.swift",
+        "Compositor/IO/PSD/PSDReader.swift",
+        "Compositor/IO/PSD/PSDVector.swift",
+        "Compositor/IO/ProjectStore.swift",
+        "Compositor/Rendering/AdjustmentSurface.swift",
+        "Compositor/Rendering/DownsampleCache.swift",
+        "Compositor/Rendering/LiveMaskRenderer.swift",
+        "Compositor/UI/CanvasSizeSheet.swift",
+        "Compositor/UI/ImageSizeSheet.swift",
+        "Compositor/UI/NewCanvasSheet.swift"
+      ],
+      "status": "da_adattare",
+      "priority": "alta",
+      "roadmap_ids": [
+        "PW-U16"
+      ],
+      "evidence": [
+        "Diff originale: lato massimo 30.000 px; superficie 512 MP e documento 800 MP. Le due soglie area sono poi sostituite da bc865fb; non contare la prima configurazione come limite attuale.",
+        "Al main finale DocumentLimits.swift:18-37 dichiara 200 MP per superficie e 200-800 MP per documento.",
+        "ImageImporter.swift:34-41,54-75 applica lato e remainingPixels del documento, senza maxSurfacePixels, prima di allocare/decodificare una singola immagine. ProjectStore.swift:249-254 usa analogamente il budget documento. Una superficie 20.000x15.000=300 MP supera il tetto dichiarato di 200 MP ma passa queste guardie se c'e abbastanza budget; non e stato eseguito il decode.",
+        "PSDReader.swift:226-246 somma le immagini nel totale ma verifica le maschere separatamente contro il restante senza sommarle. ProjectWorkspace.swift:192-194 somma asset immagini, non maschere. Queste omissioni di contabilizzazione preesistono alla sostituzione delle costanti: il refactor non le risolve.",
+        "DownsampleCache.swift:15-16 lega la cache al limite superficie; al main finale vale 200 MP (~800 MB RGBA8), oltre al raster del documento. Il commento 400 MB e rimasto vecchio.",
+        "Nessun file di test modificato dal commit. ImageImportTests.swift:62-68 testa un remainingPixels piccolo, non l'indipendenza delle due soglie."
+      ],
+      "next_step": "Nel futuro motore PrismWick adottare budget distinti in byte per superficie, documento e lavoro temporaneo, con conteggio di immagini+maschere e test sulle guardie senza enormi allocazioni. Non alzare ora i limiti B gia approvati.",
+      "verification": "Diff e chiamanti letti al SHA finale; nessuna prova runtime o integrazione; codice Swift/CoreGraphics da riscrivere nel contratto del nostro motore."
+    },
+    {
+      "source_sha": "bc865fb8ce2a5030c21891c98c06257fb7238d80",
+      "summary": "Riduce la superficie a 200 MP e adatta il budget totale alla RAM fisica del Mac, fino a 800 MP.",
+      "paths": [
+        "Compositor/Document/DocumentLimits.swift"
+      ],
+      "status": "da_valutare",
+      "priority": "alta",
+      "roadmap_ids": [
+        "PW-U16"
+      ],
+      "evidence": [
+        "DocumentLimits.swift:25,34-37: maxSurfacePixels=200.000.000; documentPixelBudget=min(800.000.000,max(200.000.000,physicalMemory/16)). A 8 GiB il risultato e 536.870.912 pixel; a 16 GiB si raggiungono 800 MP.",
+        "La formula usa RAM fisica totale, non memoria disponibile o pressione corrente; viene inizializzata come static let. Non misura altre app, documenti simultanei, undo, cache o copie temporanee.",
+        "800 MB per una superficie RGBA8 e 3,2 GB per 800 MP sono solo le dimensioni dei pixel; non un limite RSS o una garanzia contro esaurimento memoria. Il difetto delle guardie importazione annotato per 7dadc88 resta nel codice finale.",
+        "Nessun test aggiunto o modificato dal commit; nessun benchmark RAM letto/eseguito relativo a questa formula."
+      ],
+      "next_step": "Valutare politica multipiattaforma solo con misure di picco sulle operazioni reali e budget dell'intero processo. Usare la separazione concettuale, senza copiare soglie Mac o promettere supporto sicuro a 800 MP.",
+      "verification": "Calcolo statico dalla formula e lettura chiamanti; nessun esaurimento memoria o crash riprodotto."
+    },
+    {
+      "source_sha": "8eba077b82fbe232d7a82f158fe4dcdcd110d98d",
+      "summary": "Disegna il contorno animato delle selezioni complesse a dettaglio ridotto quando si allontana lo zoom; ricalcolo in background e cache per scaglioni di zoom.",
+      "paths": [
+        "Compositor/Rendering/EditorCanvas.swift",
+        "Compositor/Rendering/TransformOverlay.swift"
+      ],
+      "status": "da_adattare",
+      "priority": "media",
+      "roadmap_ids": [
+        "PW-U09",
+        "PW-U16"
+      ],
+      "evidence": [
+        "TransformOverlay.swift:99-138: oltre 20.000 elementi e scale fisica<1, trace asincrono in scaglioni potenza di due; conserva il contorno precedente durante il cambio. Cache legata a identita CGPath e step. Guardie rifiutano risultati obsoleti.",
+        "EditorCanvas.swift:2006-2012: timer 0,12 s salta un tick quando il ridisegno e ancora pending. La selezione reale non viene riscritta: drawSelection usa una copia del percorso visivo, TransformOverlay.swift:283-288.",
+        "TransformOverlay.swift:127-131 annulla il Task wrapper, ma il calcolo parte in Task.detached e traceOutline non osserva cancellazione. Cambi ripetuti possono lasciare calcoli vecchi attivi in parallelo; risultato obsoleto scartato non significa lavoro interrotto. Osservazione statica, nessun sovraccarico riprodotto.",
+        "TransformOverlay.swift:144-169: regione e l'intero bounding box nel canvas, non la sola viewport. Il commento 'al massimo circa 40 MP' non e un tetto: per regione 200 MP e scale=0,75, step=1 e fill=1, quindi mask piena 200 MP, mask small 200 MP e array 200 MB, prima di altri buffer/path. E un esempio aritmetico, non misura RSS.",
+        "Se traceOutline fallisce, try? a riga174 produce nil; righe132-134 svuotano pending ma non memorizzano errore. Il successivo draw puo ritentare lo stesso lavoro. Primo contorno puo restare temporaneamente invisibile. Nessuna garanzia runtime di latenza.",
+        "AppKit/CGContext/CGPath e Task Swift non sono codice portabile diretto. Il tracciatore C richiamato da MagicWand.outline rimane separato; l'ottimizzazione qui modifica solo il disegno.",
+        "Nessun test aggiunto nei due file del commit. MagicWandTests.swift:80 verifica la geometria base del tracciatore, non cache/zoom/cancellazione di questa nuova UI."
+      ],
+      "next_step": "Quando affronteremo le selezioni: adattare il dettaglio del solo contorno con una richiesta attiva e ultima sostituibile, budget temporaneo effettivo e prova di zoom rapido/risposta obsoleta. Confrontare selezione e output immutati, bordi sottili, numero massimo di lavori e picco RAM; nessun incarico ora.",
+      "verification": "Audit statico diff, codice finale e chiamante MagicWand; zero build/test, nessuna prestazione certificata."
+    }
+  ]
+}

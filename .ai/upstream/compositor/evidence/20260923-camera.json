@@ -1,0 +1,305 @@
+{
+  "schema_version": 1,
+  "as_of": "2026-09-23",
+  "project": "PrismWick",
+  "scope": "Camera Raw, 14 commit assegnati; audit statico mirato",
+  "from_sha": "609dbeae2ef68ef4fc82d67e4981a49852eb6e13",
+  "through_sha": "5d6be3936d8edbf06d20eff0271f2ce8d8e7c4e4",
+  "checkout_preserved": "a19db9011282399785dc18efcfded904627bdcc2",
+  "runtime_executed": false,
+  "product_modified": false,
+  "build_executed": false,
+  "upstream_scripts_executed": false,
+  "method": "git show/diff/grep dei commit e sorgenti finali; lettura dei test, senza eseguirli. Nessun import o merge. Licenze/dipendenze: nessun file LICENSE/Package/resolved modificato nel delta, non audit completo.",
+  "roadmap_note": "PW-U13 riservato dal Cervello per Camera Raw RGB; PW-U02/PW-U03 collegamenti suggeriti; PW-U05 riguarda separatamente il RAW reale. Questo audit non modifica roadmap o stato del monitor.",
+  "overall_decision": "Valutare selettivamente il C per le future regolazioni RGB; adattare semantica e test, riscrivere UI/chiamanti Apple. Correggere i difetti sotto prima di riusare. Nessuna variazione dello stack deciso.",
+  "facts": [
+    {
+      "summary": "La pipeline Camera Raw lavora sul livello già renderizzato, in RGBA8 premoltiplicato. Temperatura/tinta sono regolazioni relative; nessun demosaic, sensore, DCP o RAW master persistente.",
+      "sources": [
+        "https://github.com/robbietilton/Compositor/blob/5d6be3936d8edbf06d20eff0271f2ce8d8e7c4e4/Compositor/Document/CameraRaw.swift#L3",
+        "https://github.com/robbietilton/Compositor/blob/5d6be3936d8edbf06d20eff0271f2ce8d8e7c4e4/Compositor/Document/ImageAdjustments.swift#L3",
+        "https://github.com/robbietilton/Compositor/blob/5d6be3936d8edbf06d20eff0271f2ce8d8e7c4e4/Compositor/Rendering/AdjustPixels.c#L299"
+      ]
+    },
+    {
+      "summary": "Il commit applica i pixel in un solo edit/undo; la ricetta CameraRaw non è Codable e filterSettings resta nella sessione. Non è un filtro non distruttivo riapribile dal progetto.",
+      "sources": [
+        "https://github.com/robbietilton/Compositor/blob/5d6be3936d8edbf06d20eff0271f2ce8d8e7c4e4/Compositor/Document/CameraRaw.swift#L47",
+        "https://github.com/robbietilton/Compositor/blob/5d6be3936d8edbf06d20eff0271f2ce8d8e7c4e4/Compositor/Document/Filters.swift#L581",
+        "https://github.com/robbietilton/Compositor/blob/5d6be3936d8edbf06d20eff0271f2ce8d8e7c4e4/Compositor/Document/Filters.swift#L603",
+        "https://github.com/robbietilton/Compositor/blob/5d6be3936d8edbf06d20eff0271f2ce8d8e7c4e4/Compositor/Document/EditorSession.swift#L254"
+      ]
+    },
+    {
+      "summary": "La correzione profilo lente scala correzioni generiche senza metadati/profili reali; Process Version cambia un fattore nel kernel, non prova equivalenza con Adobe. Guided usa euristiche e CoreImage.",
+      "sources": [
+        "https://github.com/robbietilton/Compositor/blob/5d6be3936d8edbf06d20eff0271f2ce8d8e7c4e4/Compositor/Document/CameraRawDetailOptics.swift#L41",
+        "https://github.com/robbietilton/Compositor/blob/5d6be3936d8edbf06d20eff0271f2ce8d8e7c4e4/Compositor/Document/CameraRawGeometryCalibration.swift#L112",
+        "https://github.com/robbietilton/Compositor/blob/5d6be3936d8edbf06d20eff0271f2ce8d8e7c4e4/Compositor/Rendering/AdjustPixels.c#L1111"
+      ]
+    },
+    {
+      "summary": "Preview lunga al massimo 2048 pixel, latest pending render e lavoro detached; il commit torna alla risoluzione originale. Il filtro resta a intero fotogramma; non ci sono misure proprie su 24 MP.",
+      "sources": [
+        "https://github.com/robbietilton/Compositor/blob/5d6be3936d8edbf06d20eff0271f2ce8d8e7c4e4/Compositor/Document/Filters.swift#L351",
+        "https://github.com/robbietilton/Compositor/blob/5d6be3936d8edbf06d20eff0271f2ce8d8e7c4e4/Compositor/Document/Filters.swift#L507",
+        "https://github.com/robbietilton/Compositor/blob/5d6be3936d8edbf06d20eff0271f2ce8d8e7c4e4/Compositor/Document/Filters.swift#L603"
+      ]
+    }
+  ],
+  "findings": [
+    {
+      "id": "CAM-01",
+      "priority": "P1 prima del riuso",
+      "classification": "difetto dimostrato staticamente; runtime non eseguito",
+      "source_sha": "9982fad00b7e1fc56d8318a5f05871a448527571",
+      "summary": "Denoise colore legge memoria non inizializzata quando ci sono pixel completamente trasparenti.",
+      "evidence": "adjust_camera_raw_detail alloca chroma con malloc (934), salta alpha0 (942) senza inizializzarlo e passa l'intero piano a box_blur_plane (949). Il blur legge tutti i campioni, e i risultati entrano nella saturazione dei pixel visibili vicini (961-967). La condizione noiseColor>0 è raggiungibile dalla UI. Il difetto esiste dal commit iniziale e resta al through_sha.",
+      "sources": [
+        "https://github.com/robbietilton/Compositor/blob/5d6be3936d8edbf06d20eff0271f2ce8d8e7c4e4/Compositor/Rendering/AdjustPixels.c#L934",
+        "https://github.com/robbietilton/Compositor/blob/5d6be3936d8edbf06d20eff0271f2ce8d8e7c4e4/Compositor/Rendering/AdjustPixels.c#L358"
+      ],
+      "test_coverage": "detailSharpeningNoiseAndMaskingPreview prova sharpening, noiseLuminance e maschera, non noiseColor con alpha0.",
+      "next_step": "Prima di riusare: definire/inzializzare i campioni trasparenti con politica alpha corretta e aggiungere prova indipendente di determinismo e bordo trasparente; in un banco futuro usare anche analisi memoria. Non affermare qui un crash osservato."
+    },
+    {
+      "id": "CAM-02",
+      "priority": "P1 prima del riuso",
+      "classification": "limite di contratto C osservato staticamente; esaurimento memoria non riprodotto",
+      "summary": "Fallimenti malloc tornano silenziosamente da funzioni void; il chiamante può accettare un risultato senza la regolazione richiesta o parziale.",
+      "evidence": "Allocazioni in effects/detail/optics hanno return silenziosi. ImageAdjustmentPixels.run chiama body e produce CGImage senza stato errore. Non esistono nel kernel controlli generali puntatore/capacità/stride/overflow: oggi si appoggia al chiamante Swift, che non deve essere perso nel porting.",
+      "sources": [
+        "https://github.com/robbietilton/Compositor/blob/5d6be3936d8edbf06d20eff0271f2ce8d8e7c4e4/Compositor/Rendering/AdjustPixels.c#L537",
+        "https://github.com/robbietilton/Compositor/blob/5d6be3936d8edbf06d20eff0271f2ce8d8e7c4e4/Compositor/Rendering/AdjustPixels.c#L934",
+        "https://github.com/robbietilton/Compositor/blob/5d6be3936d8edbf06d20eff0271f2ce8d8e7c4e4/Compositor/Rendering/AdjustPixels.c#L1089",
+        "https://github.com/robbietilton/Compositor/blob/5d6be3936d8edbf06d20eff0271f2ce8d8e7c4e4/Compositor/Document/ImageAdjustments.swift#L6"
+      ],
+      "next_step": "L'adattamento deve rispettare l'API e il budget del motore scelto, riportare errori ed evitare pubblicazione parziale. Non cambiare l'architettura né importare questi entry point così come sono."
+    },
+    {
+      "id": "CAM-03",
+      "priority": "P2",
+      "classification": "costo statico, non benchmark",
+      "summary": "Texture+Clarity+Glow possono tenere sei piani float contemporanei: circa 576 MB a 24 MP, esclusi RGBA, immagini e altri passaggi.",
+      "evidence": "luma, fine, coarse, glowPlane, source e temporaneo di box_blur_plane: 6*24_000_000*4=576_000_000 byte. È conteggio delle allocazioni sul percorso combinato, non RAM misurata né durata del filtro.",
+      "sources": [
+        "https://github.com/robbietilton/Compositor/blob/5d6be3936d8edbf06d20eff0271f2ce8d8e7c4e4/Compositor/Rendering/AdjustPixels.c#L524",
+        "https://github.com/robbietilton/Compositor/blob/5d6be3936d8edbf06d20eff0271f2ce8d8e7c4e4/Compositor/Rendering/AdjustPixels.c#L358"
+      ],
+      "next_step": "Quando la voce regolazioni sarà autorizzata, misurare picco memoria/tempo e abort del worker su fixture proprie. La preview ridotta non dimostra comportamento del commit pieno."
+    }
+  ],
+  "test_summary": {
+    "camera_raw_test_methods": 21,
+    "observed_tests": [
+      "Identità e alfa",
+      "Esposizione/contrasto/toni",
+      "WB Auto su pixel caldo e trasparente",
+      "Gruppi spenti e unico edit undo",
+      "Texture/clarity/dehaze/glow/vignette/grain",
+      "Scope e overlay",
+      "Curve/mixer/grading",
+      "Sharpen/luminance NR/mask",
+      "Ottica/geometry/guided",
+      "Slider mapping e pannello fitting/move/resize"
+    ],
+    "not_proven": [
+      "Undo/redo completo e roundtrip ricetta CameraRaw",
+      "Denoise colore con alpha0",
+      "OOM/budget e overflow C",
+      "Prestazioni 24 MP/precisione master16bit",
+      "Race runtime AutoWB/cancel",
+      "UI, accessibilità e stabilità finestre sulle piattaforme PrismWick"
+    ],
+    "executed": 0
+  },
+  "commits": [
+    {
+      "source_sha": "9982fad00b7e1fc56d8318a5f05871a448527571",
+      "summary": "Aggiunge Camera Raw Filter: dieci gruppi, anteprima, scope, otto funzioni C e commit in un passo undo.",
+      "status": "da_valutare",
+      "reason": "È elaborazione di un livello già rasterizzato RGBA8, non sviluppo RAW. I kernel C sono candidati selettivi; AppKit/CoreImage/SwiftUI richiedono adattamento. Un difetto di memoria non inizializzata impedisce il riuso diretto del denoise colore.",
+      "priority": "P1 per guardie C; funzione P2 dopo ponte e contratto regolazioni",
+      "next_step": "Prima del riuso: correggere chroma alpha0, definire budget/errori e formato colore, golden indipendenti e ricetta persistente propria. Nessuna importazione automatica.",
+      "verification": "Diff e pipeline finali letti; 21 test CameraRaw presenti, non eseguiti. Nessuna prova runtime o prestazione 24 MP.",
+      "roadmap_ids": [
+        "PW-U13",
+        "PW-U02",
+        "PW-U03"
+      ],
+      "source_url": "https://github.com/robbietilton/Compositor/commit/9982fad00b7e1fc56d8318a5f05871a448527571"
+    },
+    {
+      "source_sha": "aa4088b98df855625c0bbdacd2db717b0e72fe12",
+      "summary": "Elimina il documento progettuale camera-raw-filter-feature.md.",
+      "status": "esclusa",
+      "reason": "È rimozione della specifica iniziale: nessun comportamento da integrare; il documento storico non prova le funzioni finali.",
+      "priority": "P3",
+      "next_step": "Conservare soltanto la traccia del commit, usare codice finale e prove come autorità.",
+      "verification": "Diff documentale: 476 righe eliminate; nessun runtime.",
+      "roadmap_ids": [
+        "PW-U13"
+      ],
+      "source_url": "https://github.com/robbietilton/Compositor/commit/aa4088b98df855625c0bbdacd2db717b0e72fe12"
+    },
+    {
+      "source_sha": "f24dd373b3029dcc125878fbc487b8b8ecc2d97a",
+      "summary": "Il pannello Camera Raw non sovrascrive la posizione salvata degli altri filtri.",
+      "status": "da_adattare",
+      "reason": "Regola UX utile; l'implementazione NSPanel/UserDefaults non è portabile direttamente. Considerare il risultato finale a5cd7a6c.",
+      "priority": "P2",
+      "next_step": "Nel futuro pannello verificare che posizione/misure dedicate non alterino quelle degli altri dialoghi.",
+      "verification": "Guardia in remember e test posizione precedente/successiva; test non eseguito.",
+      "roadmap_ids": [
+        "PW-U13"
+      ],
+      "source_url": "https://github.com/robbietilton/Compositor/commit/f24dd373b3029dcc125878fbc487b8b8ecc2d97a"
+    },
+    {
+      "source_sha": "5ddb41e7fe1128408d9809836f68c86e11aca97e",
+      "summary": "Il pannello segue spostamento e ridimensionamento della finestra documento.",
+      "status": "da_adattare",
+      "reason": "Comportamento finale ripristinato da a5cd7a6c; non integrare separatamente i due passaggi. Observer e NSWindow sono Apple.",
+      "priority": "P2",
+      "next_step": "Tradurre la regola di ancoraggio nella UI scelta e verificare move/resize/chiusura senza callback residue.",
+      "verification": "Diff observer move+resize, riferimento weak e cleanup; nessun collaudo finestre.",
+      "roadmap_ids": [
+        "PW-U13"
+      ],
+      "source_url": "https://github.com/robbietilton/Compositor/commit/5ddb41e7fe1128408d9809836f68c86e11aca97e"
+    },
+    {
+      "source_sha": "8837709f7b714eead2aa2a4dd26ab445ab8eadb7",
+      "summary": "Rimuove Auto/Level/Vertical/Full fittizi e mantiene Off/Guided basato sulle guide.",
+      "status": "da_adattare",
+      "reason": "Evita pulsanti automatici che applicavano deformazioni costanti; Guided resta una correzione approssimata, non una soluzione completa delle prospettive dalle linee.",
+      "priority": "P1 per veridicità delle funzioni future",
+      "next_step": "Riprendere solo opzioni con effetto dimostrato e un test indipendente: senza guide nessuna deformazione.",
+      "verification": "Diff elimina warp costanti; test immagini vuote/guide; finale usa angoli delle linee e correzioni ±25, non un solver fotografico.",
+      "roadmap_ids": [
+        "PW-U13"
+      ],
+      "source_url": "https://github.com/robbietilton/Compositor/commit/8837709f7b714eead2aa2a4dd26ab445ab8eadb7"
+    },
+    {
+      "source_sha": "a74e7f58e0ff915b20590d23638159900d136a65",
+      "summary": "OK ricorda soltanto le regolazioni effettivamente visibili; i gruppi spenti restano esclusi alla riapertura.",
+      "status": "da_adattare",
+      "reason": "Corregge lo stato della sessione dopo OK, ma non aggiunge una ricetta modificabile al file progetto.",
+      "priority": "P1 prima di adottare il flusso regolazioni",
+      "next_step": "Testare OK/Annulla/riapertura e gruppi spenti; distinguere ultimo preset di sessione da parametri persistenti per livello.",
+      "verification": "Filtro salva rendered anche nel caso identità; test exposure nascosta/temperature conservata. Nessun roundtrip CameraRaw nel progetto.",
+      "roadmap_ids": [
+        "PW-U13",
+        "PW-U03"
+      ],
+      "source_url": "https://github.com/robbietilton/Compositor/commit/a74e7f58e0ff915b20590d23638159900d136a65"
+    },
+    {
+      "source_sha": "7cadabf5f64c9c59d6ea5572698a1fd743d5363a",
+      "summary": "Bilanciamento del bianco Auto calcola la media fuori dal thread UI e verifica la sessione prima di applicare.",
+      "status": "da_adattare",
+      "reason": "Schema asincrono utile, con risultato scartato se cambia edit o modalità. È gray-world su pixel già sviluppati, non WB da sensore RAW.",
+      "priority": "P2",
+      "next_step": "Adattare il principio al worker esistente; provare chiusura/cambio documento e modalità mentre il calcolo è in corso.",
+      "verification": "Task.detached e guardie edit/committing/whiteBalance; test pixel caldo e immagine trasparente. Race e latenza non collaudate.",
+      "roadmap_ids": [
+        "PW-U13"
+      ],
+      "source_url": "https://github.com/robbietilton/Compositor/commit/7cadabf5f64c9c59d6ea5572698a1fd743d5363a"
+    },
+    {
+      "source_sha": "f1895c736f30ffb65c57149f44d4cf39f1aaf66e",
+      "summary": "Aggiorna un commento: i dieci gruppi del pannello sono ora attivi.",
+      "status": "esclusa",
+      "reason": "Solo commento; non genera una seconda funzione né una prova di completezza.",
+      "priority": "P3",
+      "next_step": "Nessuna integrazione separata.",
+      "verification": "Diff di commento letto.",
+      "roadmap_ids": [
+        "PW-U13"
+      ],
+      "source_url": "https://github.com/robbietilton/Compositor/commit/f1895c736f30ffb65c57149f44d4cf39f1aaf66e"
+    },
+    {
+      "source_sha": "c6b3f5f7507ab4b2c1991b077214c0ead42fa26d",
+      "summary": "Merge della PR Camera Raw nella linea principale.",
+      "status": "esclusa",
+      "reason": "Contenuti già attribuiti ai commit funzionali; la risoluzione conserva anche noiseOrigin già presente sul main. Non contare due volte i kernel.",
+      "priority": "P3",
+      "next_step": "Conservare genealogia e usare la revisione finale come sorgente di eventuali adattamenti.",
+      "verification": "Genitori e diff merge letti; nessuna funzione Camera Raw aggiuntiva da schedulare separatamente.",
+      "roadmap_ids": [
+        "PW-U13"
+      ],
+      "source_url": "https://github.com/robbietilton/Compositor/commit/c6b3f5f7507ab4b2c1991b077214c0ead42fa26d"
+    },
+    {
+      "source_sha": "95c1ddc6aba9d9694da8b77ecb6a35a015486e42",
+      "summary": "Click sulla pista slider: scatto animato al bersaglio, valore pubblicato una volta, RTL e clamp.",
+      "status": "rinviata",
+      "reason": "Riferimento di interazione futuro; AppKit/NSSlider e animazione non sono codice Flutter riutilizzabile. Non serve al ponte raster attuale.",
+      "priority": "P3",
+      "next_step": "Valutare nel disegno UI del Cervello e collaudare mouse, tastiera, RTL e valore finale.",
+      "verification": "Test mapping pista estremi/centro presente; non dimostra animazione o accessibilità end-to-end.",
+      "roadmap_ids": [
+        "PW-U13"
+      ],
+      "source_url": "https://github.com/robbietilton/Compositor/commit/95c1ddc6aba9d9694da8b77ecb6a35a015486e42"
+    },
+    {
+      "source_sha": "8d9d692543453bf6110570c6fda1c847566be248",
+      "summary": "Corregge il segno di Balance nel color grading e rende sensibili i test ottica/geometria.",
+      "status": "da_adattare",
+      "reason": "La direzione highlights/shadows è ora coerente; checkerboard evita il precedente falso verde di una deformazione su immagine che non cambia.",
+      "priority": "P1 prima del riuso del grading C",
+      "next_step": "Portare la correzione solo insieme a golden con attesi indipendenti e pattern deformabili; non accontentarsi di before != after.",
+      "verification": "split passa a 0.5 - balance*0.2; test ottica/geometria usano checkerboard. Numeri nel messaggio commit sono dichiarazioni upstream, non nostre misure.",
+      "roadmap_ids": [
+        "PW-U13",
+        "PW-U03"
+      ],
+      "source_url": "https://github.com/robbietilton/Compositor/commit/8d9d692543453bf6110570c6fda1c847566be248"
+    },
+    {
+      "source_sha": "3e97eb36e45694d9c53a3726ab3a33928e263e55",
+      "summary": "Passaggio temporaneo a pannello aperto a destra ma libero; corregge il setup dei test finestra.",
+      "status": "esclusa",
+      "reason": "Comportamento non-dock superato da a5cd7a6c. Resta utile la lezione: testare la vera finestra del test host, non una seconda finestra artificiale.",
+      "priority": "P3",
+      "next_step": "Non importare la variante superata; registrare solo il percorso di correzione del banco UI.",
+      "verification": "Diff letto; la dichiarazione commit '414 tests, one failure' non è stata verificata.",
+      "roadmap_ids": [
+        "PW-U13"
+      ],
+      "source_url": "https://github.com/robbietilton/Compositor/commit/3e97eb36e45694d9c53a3726ab3a33928e263e55"
+    },
+    {
+      "source_sha": "a5cd7a6c4de838715ff6d604f998e6812382db6a",
+      "summary": "Ripristina il docking con NSHostingView flessibile, fallback della finestra visibile e test sulla finestra reale.",
+      "status": "da_adattare",
+      "reason": "È il comportamento finale del pannello e ingloba f24dd373/5ddb41e7; i dettagli AppKit/hosting non si trasferiscono al prodotto multipiattaforma.",
+      "priority": "P2",
+      "next_step": "Usare come riferimento UX e di test del pannello; verificare misure, spostamento, ridimensionamento e cleanup sulla UI propria.",
+      "verification": "Diff mostra sizingOptions vuoto, autoresizing e osservatori ripristinati; nessuna conferma runtime di assenza crash.",
+      "roadmap_ids": [
+        "PW-U13"
+      ],
+      "source_url": "https://github.com/robbietilton/Compositor/commit/a5cd7a6c4de838715ff6d604f998e6812382db6a"
+    },
+    {
+      "source_sha": "dc26b6d430af29ad1d5a79c9ac58f1b0461e1f2a",
+      "summary": "Color Grading entra nella larghezza del pannello: menu, ruote compatte, costante dockedWidth.",
+      "status": "da_adattare",
+      "reason": "Corregge overflow reale nella struttura dichiarata e aggiunge misura del contenuto. La larghezza 440 è una scelta upstream, non un vincolo grafico PrismWick.",
+      "priority": "P2",
+      "next_step": "Conservare il criterio contenuto <= spazio disponibile, adattandolo alla grafica e ai testi localizzati del prodotto.",
+      "verification": "Test NSHostingView fittingSize <= 440-48-18; non eseguito e non è una verifica visiva multipiattaforma.",
+      "roadmap_ids": [
+        "PW-U13"
+      ],
+      "source_url": "https://github.com/robbietilton/Compositor/commit/dc26b6d430af29ad1d5a79c9ac58f1b0461e1f2a"
+    }
+  ]
+}

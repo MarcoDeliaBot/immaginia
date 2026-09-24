@@ -1,0 +1,658 @@
+{
+  "from_sha": "609dbeae2ef68ef4fc82d67e4981a49852eb6e13",
+  "through_sha": "5d6be3936d8edbf06d20eff0271f2ce8d8e7c4e4",
+  "commits": [
+    {
+      "sha": "682e342224db6e754be34697c32bba0e88acf0a3",
+      "message": "Run the test suite on every push so a broken build shows up before review.",
+      "files": [
+        ".github/workflows/verify.yml",
+        "Compositor.xcodeproj/xcshareddata/xcschemes/Compositor.xcscheme"
+      ],
+      "parents": [
+        "609dbeae2ef68ef4fc82d67e4981a49852eb6e13"
+      ]
+    },
+    {
+      "sha": "9982fad00b7e1fc56d8318a5f05871a448527571",
+      "message": "Add a Camera Raw Filter workspace beside the canvas.\n\nFilter > Camera Raw Filter… docks one adjustment panel to the document window, so tone, color, curves, and the later groups can be edited against the live picture and committed as a single undo step.",
+      "files": [
+        "Compositor/ContentView.swift",
+        "Compositor/Document/CameraRaw.swift",
+        "Compositor/Document/CameraRawColor.swift",
+        "Compositor/Document/CameraRawDetailOptics.swift",
+        "Compositor/Document/CameraRawGeometryCalibration.swift",
+        "Compositor/Document/Filters.swift",
+        "Compositor/Rendering/AdjustPixels.c",
+        "Compositor/Rendering/AdjustPixels.h",
+        "Compositor/Rendering/EditorCanvas.swift",
+        "Compositor/UI/CameraRawColorControls.swift",
+        "Compositor/UI/CameraRawControls.swift",
+        "Compositor/UI/CameraRawDetailOpticsControls.swift",
+        "Compositor/UI/CameraRawGeometryCalibrationControls.swift",
+        "Compositor/UI/CameraRawSlider.swift",
+        "Compositor/UI/FilterSheet.swift",
+        "Compositor/UI/FloatingPanel.swift",
+        "CompositorTests/CameraRawSliderTests.swift",
+        "CompositorTests/CameraRawTests.swift",
+        "docs/camera-raw-filter-feature.md"
+      ],
+      "parents": [
+        "609dbeae2ef68ef4fc82d67e4981a49852eb6e13"
+      ]
+    },
+    {
+      "sha": "aa4088b98df855625c0bbdacd2db717b0e72fe12",
+      "message": "Leave the Camera Raw design notes out of the change.\n\nThe panel and its tests are the reviewable work. The local write-up stays off the branch.",
+      "files": [
+        "docs/camera-raw-filter-feature.md"
+      ],
+      "parents": [
+        "9982fad00b7e1fc56d8318a5f05871a448527571"
+      ]
+    },
+    {
+      "sha": "f24dd373b3029dcc125878fbc487b8b8ecc2d97a",
+      "message": "Keep a docked filter panel from moving the other filters.\n\nThe right-edge frame is copied from the document window, so storing it would reopen Gaussian Blur and every other shared filter there.",
+      "files": [
+        "Compositor/UI/FloatingPanel.swift",
+        "CompositorTests/FloatingPanelTests.swift"
+      ],
+      "parents": [
+        "aa4088b98df855625c0bbdacd2db717b0e72fe12"
+      ]
+    },
+    {
+      "sha": "5ddb41e7fe1128408d9809836f68c86e11aca97e",
+      "message": "Keep a docked filter panel on the document window when that window moves.\n\nA drag posts a move rather than a resize, so the panel was left at the old screen position.",
+      "files": [
+        "Compositor/UI/FloatingPanel.swift",
+        "CompositorTests/FloatingPanelTests.swift"
+      ],
+      "parents": [
+        "f24dd373b3029dcc125878fbc487b8b8ecc2d97a"
+      ]
+    },
+    {
+      "sha": "8837709f7b714eead2aa2a4dd26ab445ab8eadb7",
+      "message": "Remove Camera Raw upright modes that ignore the picture.\n\nAuto, Level, Vertical, and Full applied a fixed warp or none at all. Off and Guided remain, and Guided does nothing until a line is drawn.",
+      "files": [
+        "Compositor/Document/CameraRawGeometryCalibration.swift",
+        "Compositor/UI/CameraRawGeometryCalibrationControls.swift",
+        "CompositorTests/CameraRawTests.swift"
+      ],
+      "parents": [
+        "5ddb41e7fe1128408d9809836f68c86e11aca97e"
+      ]
+    },
+    {
+      "sha": "a74e7f58e0ff915b20590d23638159900d136a65",
+      "message": "Remember the Camera Raw grade that OK actually applied.\n\nA hidden group was left out of the layer but kept in the saved sliders, so the next open put it back.",
+      "files": [
+        "Compositor/Document/Filters.swift",
+        "CompositorTests/CameraRawTests.swift"
+      ],
+      "parents": [
+        "8837709f7b714eead2aa2a4dd26ab445ab8eadb7"
+      ]
+    },
+    {
+      "sha": "7cadabf5f64c9c59d6ea5572698a1fd743d5363a",
+      "message": "Find Camera Raw auto white balance off the main thread.\n\nThe picker switches to Auto immediately. The layer average is taken afterwards, and it is applied only if Auto is still selected.",
+      "files": [
+        "Compositor/Document/CameraRaw.swift",
+        "Compositor/UI/CameraRawControls.swift",
+        "CompositorTests/CameraRawTests.swift"
+      ],
+      "parents": [
+        "a74e7f58e0ff915b20590d23638159900d136a65"
+      ]
+    },
+    {
+      "sha": "f1895c736f30ffb65c57149f44d4cf39f1aaf66e",
+      "message": "Describe every Camera Raw group in the panel comment.\n\nThe note still said the lower groups were only headers, after those groups had gained their own controls.",
+      "files": [
+        "Compositor/UI/CameraRawControls.swift"
+      ],
+      "parents": [
+        "7cadabf5f64c9c59d6ea5572698a1fd743d5363a"
+      ]
+    },
+    {
+      "sha": "98ad81715ba036c5558e9b95932c6f48d2952bb3",
+      "message": "Add Gaussian and motion blur adjustment layers",
+      "files": [
+        "Compositor/Document/AdjustmentEditing.swift",
+        "Compositor/Document/LayerAdjustment.swift",
+        "Compositor/IO/ProjectStore.swift",
+        "Compositor/Rendering/AdjustmentSurface.swift",
+        "Compositor/Rendering/EditorCanvas.swift",
+        "Compositor/Rendering/LiveMaskRenderer.swift",
+        "CompositorTests/AdjustmentLayerTests.swift",
+        "CompositorTests/FloatingPanelTests.swift",
+        "CompositorTests/GroupTests.swift",
+        "CompositorTests/GuideTests.swift",
+        "CompositorTests/LayerAppearanceTests.swift",
+        "CompositorTests/LayerMaskTests.swift"
+      ],
+      "parents": [
+        "609dbeae2ef68ef4fc82d67e4981a49852eb6e13"
+      ]
+    },
+    {
+      "sha": "24052b59216bb671d4d9044011a67ed56795b5ec",
+      "message": "Add noise adjustment layers",
+      "files": [
+        "Compositor/Document/AdjustmentEditing.swift",
+        "Compositor/Document/Filters.swift",
+        "Compositor/Document/LayerAdjustment.swift",
+        "Compositor/IO/ProjectStore.swift",
+        "Compositor/Rendering/NoisePixels.c",
+        "Compositor/Rendering/NoisePixels.h",
+        "CompositorTests/AdjustmentLayerTests.swift",
+        "CompositorTests/FloatingPanelTests.swift"
+      ],
+      "parents": [
+        "98ad81715ba036c5558e9b95932c6f48d2952bb3"
+      ]
+    },
+    {
+      "sha": "59b5040b4e7f8acd2f0183b05a11aa0be2ad4ffb",
+      "message": "Improve grain size behavior",
+      "files": [
+        "Compositor/Document/ImageAdjustments.swift",
+        "Compositor/Document/LayerAdjustment.swift",
+        "Compositor/Rendering/AdjustPixels.c",
+        "Compositor/Rendering/AdjustPixels.h",
+        "CompositorTests/ImageAdjustmentTests.swift"
+      ],
+      "parents": [
+        "24052b59216bb671d4d9044011a67ed56795b5ec"
+      ]
+    },
+    {
+      "sha": "feb39f3a655e9e634c8f8c6aa7267d739669d9ae",
+      "message": "Add Image Trim command",
+      "files": [
+        "Compositor/CompositorApp.swift",
+        "Compositor/Document/ImageTrim.swift",
+        "Compositor/IO/ProjectController.swift",
+        "Compositor/UI/TrimSheet.swift",
+        "CompositorTests/ImageTrimTests.swift"
+      ],
+      "parents": [
+        "59b5040b4e7f8acd2f0183b05a11aa0be2ad4ffb"
+      ]
+    },
+    {
+      "sha": "cd0ca3c55fa08f76ae56763f45adfccb8b017783",
+      "message": "Add native Inner Glow layer effect",
+      "files": [
+        "Compositor/Document/LayerEffects.swift",
+        "Compositor/Rendering/LayerEffectsSurface.swift",
+        "Compositor/Rendering/MetalLayerEffects.swift",
+        "Compositor/UI/EffectsSheet.swift",
+        "CompositorTests/InnerGlowTests.swift"
+      ],
+      "parents": [
+        "feb39f3a655e9e634c8f8c6aa7267d739669d9ae"
+      ]
+    },
+    {
+      "sha": "c6b3f5f7507ab4b2c1991b077214c0ead42fa26d",
+      "message": "Merge pull request #75 from Cengokill/feature/camera-raw-filter",
+      "files": [
+        "Compositor/ContentView.swift",
+        "Compositor/Document/CameraRaw.swift",
+        "Compositor/Document/CameraRawColor.swift",
+        "Compositor/Document/CameraRawDetailOptics.swift",
+        "Compositor/Document/CameraRawGeometryCalibration.swift",
+        "Compositor/Document/Filters.swift",
+        "Compositor/Rendering/AdjustPixels.c",
+        "Compositor/Rendering/AdjustPixels.h",
+        "Compositor/Rendering/EditorCanvas.swift",
+        "Compositor/UI/CameraRawColorControls.swift",
+        "Compositor/UI/CameraRawControls.swift",
+        "Compositor/UI/CameraRawDetailOpticsControls.swift",
+        "Compositor/UI/CameraRawGeometryCalibrationControls.swift",
+        "Compositor/UI/CameraRawSlider.swift",
+        "Compositor/UI/FilterSheet.swift",
+        "Compositor/UI/FloatingPanel.swift",
+        "CompositorTests/CameraRawSliderTests.swift",
+        "CompositorTests/CameraRawTests.swift",
+        "CompositorTests/FloatingPanelTests.swift"
+      ],
+      "parents": [
+        "cd0ca3c55fa08f76ae56763f45adfccb8b017783",
+        "f1895c736f30ffb65c57149f44d4cf39f1aaf66e"
+      ]
+    },
+    {
+      "sha": "95c1ddc6aba9d9694da8b77ecb6a35a015486e42",
+      "message": "Match Camera Raw slider click animation",
+      "files": [
+        "Compositor/UI/CameraRawSlider.swift",
+        "CompositorTests/CameraRawSliderTests.swift"
+      ],
+      "parents": [
+        "c6b3f5f7507ab4b2c1991b077214c0ead42fa26d"
+      ]
+    },
+    {
+      "sha": "4204c098e3b5c0d66974d1d5a20d8e62c0664305",
+      "message": "Merge pull request #67 from Cengokill/feature/verify-tests-on-push",
+      "files": [
+        ".github/workflows/verify.yml",
+        "Compositor.xcodeproj/xcshareddata/xcschemes/Compositor.xcscheme"
+      ],
+      "parents": [
+        "95c1ddc6aba9d9694da8b77ecb6a35a015486e42",
+        "682e342224db6e754be34697c32bba0e88acf0a3"
+      ]
+    },
+    {
+      "sha": "d076c2863b28cba9358e0a67bf4cff0507ba7c84",
+      "message": "Revert \"Merge pull request #67 from Cengokill/feature/verify-tests-on-push\"\n\nThis reverts commit 4204c098e3b5c0d66974d1d5a20d8e62c0664305, reversing\nchanges made to 95c1ddc6aba9d9694da8b77ecb6a35a015486e42.",
+      "files": [
+        ".github/workflows/verify.yml",
+        "Compositor.xcodeproj/xcshareddata/xcschemes/Compositor.xcscheme"
+      ],
+      "parents": [
+        "4204c098e3b5c0d66974d1d5a20d8e62c0664305"
+      ]
+    },
+    {
+      "sha": "a3619017c8fbffd3d7201288deaaac9f1deeef15",
+      "message": "Let the loader open the projects the app now writes\n\nThe blur adjustment layers in 98ad817 bumped the project format to version 9\nand raised the range in `validate`, but the header gate a few lines above still\nstopped at 8 — so every project saved since then was written as 9 and then\nrefused on open, with \"this app supports versions 1–8\". Nineteen tests were\nfailing on that alone.\n\nNothing shipped: 1.2.2 went out before that commit.\n\nCo-Authored-By: Claude Opus 5 <noreply@anthropic.com>",
+      "files": [
+        "Compositor/IO/ProjectStore.swift"
+      ],
+      "parents": [
+        "d076c2863b28cba9358e0a67bf4cff0507ba7c84"
+      ]
+    },
+    {
+      "sha": "8d9d692543453bf6110570c6fda1c847566be248",
+      "message": "Correct the Camera Raw Balance slider, and the fixtures that hid it\n\nBalance moves the crossover between the shadow and highlight grading wheels.\nPushing it toward highlights has to move that crossover down, so more of the\npicture counts as highlight and the shadow wheel loses its hold — the sign was\nthe other way, so it strengthened the very tint it was meant to weaken. The test\nhad this right and the code had it wrong.\n\nThe two geometry and optics tests were failing for a different reason: their\nfixtures could not show what they measured. A warp moves pixels, so a flat fill\ncomes back byte-identical however hard it is bent, and the step image's one edge\nsat at the distortion centre, where radial displacement is zero. Both now use a\ncheckerboard; measured separately, the warps change 1302 and 1440 bytes, so the\nfeatures were working all along.\n\nCo-Authored-By: Claude Opus 5 <noreply@anthropic.com>",
+      "files": [
+        "Compositor/Rendering/AdjustPixels.c",
+        "CompositorTests/CameraRawTests.swift"
+      ],
+      "parents": [
+        "a3619017c8fbffd3d7201288deaaac9f1deeef15"
+      ]
+    },
+    {
+      "sha": "3e97eb36e45694d9c53a3726ab3a33928e263e55",
+      "message": "Open Camera Raw beside the window instead of docking to it\n\nThe docked panel followed the document window through move and resize\nnotifications and resized its hosting view to match. It now opens against the\nwindow's right edge the first time and behaves like any other panel after that,\nwhich drops the observers and the re-measuring entirely. Its frame still does\nnot become the place the other filters reopen.\n\nThe two tests that covered docking were also the source of the crashes: each\nmade its own NSWindow inside the test host, but the host is Compositor, whose\nown editor window is main throughout — so the panel quite correctly attached to\nthat one instead, the placement assertions missed by hundreds of points, and\nthe extra window and panel together took the process down. They now test\nagainst the window the app actually has.\n\n414 tests, one failure: the macOS 27 hosting-view difference in SliderSnapTests.\n\nCo-Authored-By: Claude Opus 5 <noreply@anthropic.com>",
+      "files": [
+        "Compositor/ContentView.swift",
+        "Compositor/UI/FloatingPanel.swift",
+        "CompositorTests/FloatingPanelTests.swift"
+      ],
+      "parents": [
+        "8d9d692543453bf6110570c6fda1c847566be248"
+      ]
+    },
+    {
+      "sha": "6fa115eb56c70bbb2efeddb1fc391af248be936c",
+      "message": "Move layer context menu handling to table-level routing",
+      "files": [
+        "Compositor/UI/NativeLayerList.swift"
+      ],
+      "parents": [
+        "3e97eb36e45694d9c53a3726ab3a33928e263e55"
+      ]
+    },
+    {
+      "sha": "2f1e79636402ca78b456608a9ec7aadedc88a22b",
+      "message": "Add native layer actions to context menu",
+      "files": [
+        "Compositor/UI/NativeLayerList.swift"
+      ],
+      "parents": [
+        "6fa115eb56c70bbb2efeddb1fc391af248be936c"
+      ]
+    },
+    {
+      "sha": "5c5f05b79856243c6e82a4619ca4ae2f89188f8c",
+      "message": "Add context-sensitive menu validation",
+      "files": [
+        "Compositor/UI/NativeLayerList.swift"
+      ],
+      "parents": [
+        "2f1e79636402ca78b456608a9ec7aadedc88a22b"
+      ]
+    },
+    {
+      "sha": "1366f68669c3507c5fd431eb07f477197a5915f5",
+      "message": "Add layer context menu regression tests",
+      "files": [
+        "CompositorTests/LayerTests.swift"
+      ],
+      "parents": [
+        "5c5f05b79856243c6e82a4619ca4ae2f89188f8c"
+      ]
+    },
+    {
+      "sha": "a5cd7a6c4de838715ff6d604f998e6812382db6a",
+      "message": "Dock Camera Raw again, now that its tests hold still\n\nDocking was never the problem. The crashes came from the tests: each built its\nown NSWindow inside a host that is Compositor itself, so the panel attached to\nthe app's own editor window instead, and the two windows together took the\nprocess down. The tests now use the window the app has.\n\nTwo real faults surfaced while proving that. `documentWindow` asked only for\nthe main or key window, and neither is set while the app is in the background,\nso the panel silently centred itself instead of docking. And the tests fixed\ntheir content to 380×500, which a docked panel cannot stretch to the window's\nheight — the test was measuring a panel it had pinned shut.\n\n414 tests, one failure: the macOS 27 hosting-view difference in SliderSnapTests.\n\nCo-Authored-By: Claude Opus 5 <noreply@anthropic.com>",
+      "files": [
+        "Compositor/ContentView.swift",
+        "Compositor/UI/FloatingPanel.swift",
+        "CompositorTests/FloatingPanelTests.swift"
+      ],
+      "parents": [
+        "3e97eb36e45694d9c53a3726ab3a33928e263e55"
+      ]
+    },
+    {
+      "sha": "dc26b6d430af29ad1d5a79c9ac58f1b0461e1f2a",
+      "message": "Fit Camera Raw's colour grading inside its panel\n\nThe grading section ran past the docked panel's edge. The five-segment Grading\npicker was the reason on its own: spelled out, those segments want 453 points\nwhere the panel leaves 374, so the choice is a menu now. With that gone the\nthree wheels were next, each asking for a slider's natural 120; theirs are 96,\nwith more air between the wheels.\n\nA test compares the section's width against what the panel leaves, since\nSwiftUI content that overflows a fixed-width panel just draws past its edge\nwithout complaining.\n\nCo-Authored-By: Claude Opus 5 <noreply@anthropic.com>",
+      "files": [
+        "Compositor/UI/CameraRawColorControls.swift",
+        "Compositor/UI/FilterSheet.swift",
+        "Compositor/UI/FloatingPanel.swift",
+        "CompositorTests/FloatingPanelTests.swift"
+      ],
+      "parents": [
+        "a5cd7a6c4de838715ff6d604f998e6812382db6a"
+      ]
+    },
+    {
+      "sha": "0ecddf65ed5c0cbcc0bde5315d37df213d162d1e",
+      "message": "Check for updates automatically without asking first\n\nSparkle asked on the second launch whether to check automatically, which was\nits default rather than a choice made for Compositor. Checks are now on from\nthe start: at launch when a day has passed, and daily while the app stays open.\nAn update still shows its release notes and waits for a click to install, so\nnothing changes without the person seeing it. Anyone who already said no keeps\nthat answer, since Sparkle's saved preference outranks this default.\n\nFrom #83, by kaivyy; closes #80.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+      "files": [
+        "Config/Info.plist"
+      ],
+      "parents": [
+        "dc26b6d430af29ad1d5a79c9ac58f1b0461e1f2a"
+      ]
+    },
+    {
+      "sha": "db255226af00136b9e7f801db0f2349dbbe5f1dc",
+      "message": "Camera Raw, Inner Glow, Image Trim and blur and noise adjustment layers; version 1.2.3\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+      "files": [
+        "Compositor.xcodeproj/project.pbxproj"
+      ],
+      "parents": [
+        "0ecddf65ed5c0cbcc0bde5315d37df213d162d1e"
+      ]
+    },
+    {
+      "sha": "c802b199b018228be27a031f955ca5e03b184e7c",
+      "message": "Publish update feed for Compositor 1.2.3",
+      "files": [
+        "appcast.xml"
+      ],
+      "parents": [
+        "db255226af00136b9e7f801db0f2349dbbe5f1dc"
+      ]
+    },
+    {
+      "sha": "383548cd72d430995a7e3f7b100777ef57a4400e",
+      "message": "Add stepped keyboard zoom from PR #79\n\nAdopt the centered zoom stops and immediate key repeat without the PR's\nclipboard or shortcut routing changes.\n\nCo-authored-by: vfxbro <faqyouman@gmail.com>",
+      "files": [
+        "Compositor/CompositorApp.swift",
+        "Compositor/ContentView.swift",
+        "Compositor/Document/EditorSession.swift",
+        "Compositor/Rendering/CanvasViewport.swift",
+        "Compositor/Rendering/EditorCanvas.swift",
+        "CompositorTests/CanvasEntryTests.swift",
+        "CompositorTests/CompositorTests.swift"
+      ],
+      "parents": [
+        "c802b199b018228be27a031f955ca5e03b184e7c"
+      ]
+    },
+    {
+      "sha": "8053fb67006cef4d18c29bd61ddb469e57135f2b",
+      "message": "Adjust zoom toolbar button spacing",
+      "files": [
+        "Compositor/ContentView.swift"
+      ],
+      "parents": [
+        "383548cd72d430995a7e3f7b100777ef57a4400e"
+      ]
+    },
+    {
+      "sha": "75c421980ad2d289ea8244c54cfa3a649678d259",
+      "message": "Keep tool rail and project tabs stable while scrolling",
+      "files": [
+        "Compositor/ContentView.swift",
+        "Compositor/UI/IndicatorlessScrollView.swift",
+        "Compositor/UI/ProjectTabs.swift"
+      ],
+      "parents": [
+        "8053fb67006cef4d18c29bd61ddb469e57135f2b"
+      ]
+    },
+    {
+      "sha": "4cc99512d24a467ad212b5fd6a912f29141f18da",
+      "message": "Keep the project format version in one place\n\na361901 fixed the reader after the format moved to 9: the version bump and the\nmanifest check had changed, but the package-header check and the error message\nstill said 8. The version is written in four places, so the next bump needs the\nsame four edits to line up again.\n\nDeclare it once: ProjectManifest.current is what saves write, and\nProjectManifest.supported is what load accepts. `var version`, both checks and\nthe error message read from those. A new test asserts the writer's version is\none the reader accepts, which catches this without touching the disk.\n\nNo behaviour change: the accepted range is still 1...9 and saves still write 9.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+      "files": [
+        "Compositor/IO/ProjectStore.swift",
+        "CompositorTests/ProjectTests.swift"
+      ],
+      "parents": [
+        "75c421980ad2d289ea8244c54cfa3a649678d259"
+      ]
+    },
+    {
+      "sha": "e08dd8c41806f3056308251894bed18a5dbdae65",
+      "message": "Add finishing filters and bump version to 1.2.4",
+      "files": [
+        "Compositor.xcodeproj/project.pbxproj",
+        "Compositor/Document/ColorPalette.swift",
+        "Compositor/Document/Filters.swift",
+        "Compositor/Rendering/AdjustPixels.c",
+        "Compositor/Rendering/AdjustPixels.h",
+        "Compositor/UI/FilterSheet.swift",
+        "CompositorTests/FinishingFilterTests.swift"
+      ],
+      "parents": [
+        "75c421980ad2d289ea8244c54cfa3a649678d259"
+      ]
+    },
+    {
+      "sha": "679e66fe2586e071e4a91e44a5fb0eef9779ad48",
+      "message": "Publish update feed for Compositor 1.2.4",
+      "files": [
+        "appcast.xml"
+      ],
+      "parents": [
+        "e08dd8c41806f3056308251894bed18a5dbdae65"
+      ]
+    },
+    {
+      "sha": "c4244c4b07428a25a12982cb826158e1bea102f7",
+      "message": "Fix text tool undo and redo",
+      "files": [
+        "Compositor/Rendering/InlineTextEditor.swift",
+        "CompositorTests/TypeToolTests.swift"
+      ],
+      "parents": [
+        "679e66fe2586e071e4a91e44a5fb0eef9779ad48"
+      ]
+    },
+    {
+      "sha": "c353fd053cb9d8708e96b07e0ee080af05b5dbfe",
+      "message": "Merge pull request #93 from kaivyy/fix/text-box-undo",
+      "files": [
+        "Compositor/Rendering/InlineTextEditor.swift",
+        "CompositorTests/TypeToolTests.swift"
+      ],
+      "parents": [
+        "679e66fe2586e071e4a91e44a5fb0eef9779ad48",
+        "c4244c4b07428a25a12982cb826158e1bea102f7"
+      ]
+    },
+    {
+      "sha": "67301d21ac117a7bc0ab86fbe5e4c4d3eb35ff68",
+      "message": "Revert \"Merge pull request #93 from kaivyy/fix/text-box-undo\"\n\nThis reverts commit c353fd053cb9d8708e96b07e0ee080af05b5dbfe, reversing\nchanges made to 679e66fe2586e071e4a91e44a5fb0eef9779ad48.",
+      "files": [
+        "Compositor/Rendering/InlineTextEditor.swift",
+        "CompositorTests/TypeToolTests.swift"
+      ],
+      "parents": [
+        "c353fd053cb9d8708e96b07e0ee080af05b5dbfe"
+      ]
+    },
+    {
+      "sha": "5ece82be1e98eaf9d0c8f739cf8d7fe6689a7b5a",
+      "message": "Start the crop box at the selection\n\nWith a selection active, choosing the Crop tool now starts the crop box at the\nselection's bounds, rounded out to whole pixels and clipped to the canvas, as\nPhotoshop's does — so C and then Return crops to it. Without a selection it\nstarts at the full canvas as before.\n\nPrompted by #95, which proposed a separate Image > Crop command for this.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+      "files": [
+        "Compositor/Document/EditorSession.swift"
+      ],
+      "parents": [
+        "67301d21ac117a7bc0ab86fbe5e4c4d3eb35ff68"
+      ]
+    },
+    {
+      "sha": "67336d3f5aae6dd722f0657efb14e3aa6de69e52",
+      "message": "Keep the project format version in one place (#90)\n\nxocialize's follow-up to a361901: the version saves write, both loader checks\nand the error message now all read ProjectManifest.current and .supported, so\nthe next format bump is one edit and cannot leave the reader behind again.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+      "files": [
+        "Compositor/IO/ProjectStore.swift",
+        "CompositorTests/ProjectTests.swift"
+      ],
+      "parents": [
+        "5ece82be1e98eaf9d0c8f739cf8d7fe6689a7b5a",
+        "4cc99512d24a467ad212b5fd6a912f29141f18da"
+      ]
+    },
+    {
+      "sha": "5dd368e269fa2f7929d9b8afc834d221fae89f26",
+      "message": "Merge pull request #88 from kaivyy/feature/layer-context-menu\n\nAdd native layer context menu actions",
+      "files": [
+        "Compositor/UI/NativeLayerList.swift",
+        "CompositorTests/LayerTests.swift"
+      ],
+      "parents": [
+        "67336d3f5aae6dd722f0657efb14e3aa6de69e52",
+        "1366f68669c3507c5fd431eb07f477197a5915f5"
+      ]
+    },
+    {
+      "sha": "5d7adbaa6857ae3738bb81b35851d80b0ee8c62a",
+      "message": "Leave Layer Effects out of the layer context menu\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+      "files": [
+        "Compositor/UI/NativeLayerList.swift"
+      ],
+      "parents": [
+        "5dd368e269fa2f7929d9b8afc834d221fae89f26"
+      ]
+    },
+    {
+      "sha": "8b5a6af355725b1cc4b50b69e1a62abe8c82a8d7",
+      "message": "Add 3:4 and 9:16 crop ratios (#92)\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+      "files": [
+        "Compositor/Document/Crop.swift",
+        "Compositor/UI/CropControls.swift"
+      ],
+      "parents": [
+        "5d7adbaa6857ae3738bb81b35851d80b0ee8c62a"
+      ]
+    },
+    {
+      "sha": "5ef5b0a28458755cfd3e7f86be64abd11cdd222b",
+      "message": "Copy and paste whole layers, within a project and between projects (#86)\n\nWith no selection, Copy now takes the layer itself (folders and adjustments too), and Paste brings it back\ncomplete: a copy above it in the same project, or into another project as dragging it onto that tab does.\nWith a selection, Copy and Paste stay pixels. Also keeps layer effects when copying layers between projects.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+      "files": [
+        "Compositor/CompositorApp.swift",
+        "Compositor/Document/EditorSession.swift",
+        "Compositor/Document/ProjectWorkspace.swift",
+        "Compositor/Document/SelectionClipboard.swift"
+      ],
+      "parents": [
+        "8b5a6af355725b1cc4b50b69e1a62abe8c82a8d7"
+      ]
+    },
+    {
+      "sha": "c873453fcd99791f9fcc754752f6347a00311b08",
+      "message": "Copy and paste every selected layer, not just the active one\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+      "files": [
+        "Compositor/Document/ProjectWorkspace.swift",
+        "Compositor/Document/SelectionClipboard.swift"
+      ],
+      "parents": [
+        "5ef5b0a28458755cfd3e7f86be64abd11cdd222b"
+      ]
+    },
+    {
+      "sha": "245db93547db1c01cf0a8acce6f285a0f1324019",
+      "message": "Duplicate every selected layer with Cmd-J and Duplicate Layer\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+      "files": [
+        "Compositor/Document/SelectionClipboard.swift"
+      ],
+      "parents": [
+        "c873453fcd99791f9fcc754752f6347a00311b08"
+      ]
+    },
+    {
+      "sha": "2f1537fc4593ecf54f14b82fa4507bc44b741230",
+      "message": "Stack duplicates of several layers above the topmost one; Cmd-J duplicates folders\n\nDuplicate Layer, Paste of copied layers and Option-drag on the canvas now put the copies of several\nlayers together, in their order, above the topmost original.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+      "files": [
+        "Compositor/CompositorApp.swift",
+        "Compositor/Document/EditorSession.swift",
+        "Compositor/Document/SelectionClipboard.swift"
+      ],
+      "parents": [
+        "245db93547db1c01cf0a8acce6f285a0f1324019"
+      ]
+    },
+    {
+      "sha": "bff6b8f4f1ab40d5602d6e89f1af1720f585e27e",
+      "message": "Compositor 1.2.5\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+      "files": [
+        "Compositor.xcodeproj/project.pbxproj"
+      ],
+      "parents": [
+        "2f1537fc4593ecf54f14b82fa4507bc44b741230"
+      ]
+    },
+    {
+      "sha": "3133e91fa28dd02c3ad20d8eefb26ebb6be233fd",
+      "message": "Publish update feed for Compositor 1.2.5",
+      "files": [
+        "appcast.xml"
+      ],
+      "parents": [
+        "bff6b8f4f1ab40d5602d6e89f1af1720f585e27e"
+      ]
+    },
+    {
+      "sha": "0488cab16763c4dcce9b3d8424edf7e171b9f63e",
+      "message": "Vignette: round by default, and paint an empty layer across the canvas\n\nOn a layer with pixels it recolors them as before. On an empty layer it frames the canvas and fills it.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+      "files": [
+        "Compositor/CompositorApp.swift",
+        "Compositor/Document/Filters.swift",
+        "Compositor/Document/HueSaturation.swift",
+        "Compositor/Rendering/AdjustPixels.c",
+        "Compositor/Rendering/AdjustPixels.h",
+        "Compositor/Rendering/EditorCanvas.swift"
+      ],
+      "parents": [
+        "3133e91fa28dd02c3ad20d8eefb26ebb6be233fd"
+      ]
+    },
+    {
+      "sha": "cceab20b7df7488c6451f3924b153b7912d1a060",
+      "message": "Compositor 1.2.6\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+      "files": [
+        "Compositor.xcodeproj/project.pbxproj"
+      ],
+      "parents": [
+        "0488cab16763c4dcce9b3d8424edf7e171b9f63e"
+      ]
+    },
+    {
+      "sha": "5d6be3936d8edbf06d20eff0271f2ce8d8e7c4e4",
+      "message": "Publish update feed for Compositor 1.2.6",
+      "files": [
+        "appcast.xml"
+      ],
+      "parents": [
+        "cceab20b7df7488c6451f3924b153b7912d1a060"
+      ]
+    }
+  ]
+}

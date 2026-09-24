@@ -1,0 +1,1131 @@
+{
+  "from_sha": "5d6be3936d8edbf06d20eff0271f2ce8d8e7c4e4",
+  "through_sha": "430620694ab001d80448e0dad44342f108ebbfde",
+  "completed_at_utc": "2026-09-24T05:00:22.474304+00:00",
+  "new_commits": 37,
+  "total_decisions": 164,
+  "decisions": [
+    {
+      "source_sha": "f0ccb6eeae34ccdfb8029205ddb94cbf8e6e9319",
+      "source_paths": [
+        ".github/workflows/verify.yml",
+        "Compositor.xcodeproj/xcshareddata/xcschemes/Compositor.xcscheme"
+      ],
+      "summary": "CI ripristinata: build-for-testing macOS26/Xcode26.6, gruppo parallelo e due suite UI seriali.",
+      "status": "da_adattare",
+      "priority": "P1",
+      "roadmap_ids": [
+        "PW-U12"
+      ],
+      "reason": "Workflow e schema letti; presenza del file non certifica una corsa verde.",
+      "next_step": "Riprendere i principi nella CI della piattaforma pertinente; controllare esiti reali e artefatti, non copiare toolchain Apple.",
+      "verification": "Lettura statica; nessuna compilazione o esecuzione.",
+      "static_evidence": [
+        "Workflow e schema letti; presenza del file non certifica una corsa verde."
+      ],
+      "audit_report": "root.json",
+      "source_url": "https://github.com/robbietilton/Compositor/commit/f0ccb6eeae34ccdfb8029205ddb94cbf8e6e9319",
+      "required_tests": [
+        "Riprendere i principi nella CI della piattaforma pertinente; controllare esiti reali e artefatti, non copiare toolchain Apple."
+      ],
+      "our_commit": null,
+      "runtime_tested": false,
+      "evaluated_at_utc": "2026-09-24T05:00:22.474304+00:00",
+      "evidence": "evidence/20260924-root.json"
+    },
+    {
+      "source_sha": "3317d022d3ef07812d00a05d83da0f47b4fd8845",
+      "source_paths": [
+        "Compositor/Document/ColorPalette.swift",
+        "Compositor/UI/TypeControls.swift",
+        "CompositorTests/TypeToolTests.swift"
+      ],
+      "summary": "Anteprima colore sul testo durante il selettore, con ripristino su Annulla.",
+      "status": "da_adattare",
+      "priority": "P2",
+      "roadmap_ids": [
+        "PW-U08"
+      ],
+      "reason": "ColorPalette verifica draft/tool e aggiorna stile; TypeToolTests copre preview/cancel/ok del selettore testo.",
+      "next_step": "Provare entrambi i selettori, cambio draft/focus, cancel/conferma e un solo undo nella tranche testo.",
+      "verification": "Lettura statica; nessuna compilazione o esecuzione.",
+      "static_evidence": [
+        "ColorPalette verifica draft/tool e aggiorna stile; TypeToolTests copre preview/cancel/ok del selettore testo."
+      ],
+      "audit_report": "root.json",
+      "source_url": "https://github.com/robbietilton/Compositor/commit/3317d022d3ef07812d00a05d83da0f47b4fd8845",
+      "required_tests": [
+        "Provare entrambi i selettori, cambio draft/focus, cancel/conferma e un solo undo nella tranche testo."
+      ],
+      "our_commit": null,
+      "runtime_tested": false,
+      "evaluated_at_utc": "2026-09-24T05:00:22.474304+00:00",
+      "evidence": "evidence/20260924-root.json"
+    },
+    {
+      "source_sha": "156c38c56b02f8aa8de6d4d32963dd78738f4878",
+      "source_paths": [
+        "docs/project-format.md"
+      ],
+      "summary": "Documenta formato7–9, regolazioni, guide, opacita gruppi e campi additivi.",
+      "status": "da_adattare",
+      "priority": "P1",
+      "roadmap_ids": [
+        "PW-U01"
+      ],
+      "reason": "Solo documentazione; non corregge le omissioni di effects/shape/text gia trovate in Trim/CanvasSize.",
+      "next_step": "Usare come inventario del roundtrip FOTO-002, verificando il codice reale e file riaperto.",
+      "verification": "Lettura statica; nessuna compilazione o esecuzione.",
+      "static_evidence": [
+        "Solo documentazione; non corregge le omissioni di effects/shape/text gia trovate in Trim/CanvasSize."
+      ],
+      "audit_report": "root.json",
+      "source_url": "https://github.com/robbietilton/Compositor/commit/156c38c56b02f8aa8de6d4d32963dd78738f4878",
+      "required_tests": [
+        "Usare come inventario del roundtrip FOTO-002, verificando il codice reale e file riaperto."
+      ],
+      "our_commit": null,
+      "runtime_tested": false,
+      "evaluated_at_utc": "2026-09-24T05:00:22.474304+00:00",
+      "evidence": "evidence/20260924-root.json"
+    },
+    {
+      "source_sha": "e8ed83b928109056aef0d918da1bfa13ed23cdc8",
+      "source_paths": [
+        "Compositor/UI/ProjectTabs.swift",
+        "CompositorTests/TitleBarDragTests.swift"
+      ],
+      "summary": "Trascinamento della finestra macOS dalle zone libere del titolo.",
+      "status": "esclusa",
+      "priority": "P2",
+      "roadmap_ids": [
+        "PW-U12"
+      ],
+      "reason": "AppKit performDrag con test NSEvent sintetico e contatore; non prova input fisico.",
+      "next_step": "Nessun porting AppKit; riprendere il caso hit-area quando esistera la barra PrismWick.",
+      "verification": "Lettura statica; nessuna compilazione o esecuzione.",
+      "static_evidence": [
+        "AppKit performDrag con test NSEvent sintetico e contatore; non prova input fisico."
+      ],
+      "audit_report": "root.json",
+      "source_url": "https://github.com/robbietilton/Compositor/commit/e8ed83b928109056aef0d918da1bfa13ed23cdc8",
+      "required_tests": [],
+      "our_commit": null,
+      "runtime_tested": false,
+      "evaluated_at_utc": "2026-09-24T05:00:22.474304+00:00",
+      "evidence": "evidence/20260924-root.json"
+    },
+    {
+      "source_sha": "f67b46b4dea95ccc02d6103cb578eea093264bb0",
+      "source_paths": [
+        "Compositor/UI/ProjectTabs.swift",
+        "CompositorTests/TitleBarDragTests.swift"
+      ],
+      "summary": "Merge pull request #105 from Cengokill/fix/titlebar-drag",
+      "status": "esclusa",
+      "priority": "P3",
+      "roadmap_ids": [
+        "PW-U12"
+      ],
+      "reason": "Merge dei cambiamenti gia valutati separatamente; nessun comportamento ulteriore pertinente nel diff letto.",
+      "next_step": "Seguire le decisioni dei commit integrati; non duplicare incarichi.",
+      "verification": "Lettura statica; nessuna compilazione o esecuzione.",
+      "static_evidence": [
+        "Merge dei cambiamenti gia valutati separatamente; nessun comportamento ulteriore pertinente nel diff letto."
+      ],
+      "audit_report": "root.json",
+      "source_url": "https://github.com/robbietilton/Compositor/commit/f67b46b4dea95ccc02d6103cb578eea093264bb0",
+      "required_tests": [],
+      "our_commit": null,
+      "runtime_tested": false,
+      "evaluated_at_utc": "2026-09-24T05:00:22.474304+00:00",
+      "evidence": "evidence/20260924-root.json"
+    },
+    {
+      "source_sha": "1fb6a3f3fde551bf92dfc1878e8adad3db4c0766",
+      "source_paths": [
+        "Compositor/UI/ProjectTabs.swift"
+      ],
+      "summary": "Mantiene stabile la sfumatura della barra schede durante la misura del layout.",
+      "status": "rinviata",
+      "priority": "P2",
+      "roadmap_ids": [
+        "PW-U12"
+      ],
+      "reason": "ProjectTabs aspetta la larghezza misurata prima di cambiare il fade; nessun nuovo test.",
+      "next_step": "Riprendere con schede complete: titoli lunghi, overflow, apertura/chiusura e scale; identita grafica al Cervello.",
+      "verification": "Lettura statica; nessuna compilazione o esecuzione.",
+      "static_evidence": [
+        "ProjectTabs aspetta la larghezza misurata prima di cambiare il fade; nessun nuovo test."
+      ],
+      "audit_report": "root.json",
+      "source_url": "https://github.com/robbietilton/Compositor/commit/1fb6a3f3fde551bf92dfc1878e8adad3db4c0766",
+      "required_tests": [
+        "Riprendere con schede complete: titoli lunghi, overflow, apertura/chiusura e scale; identita grafica al Cervello."
+      ],
+      "our_commit": null,
+      "runtime_tested": false,
+      "evaluated_at_utc": "2026-09-24T05:00:22.474304+00:00",
+      "evidence": "evidence/20260924-root.json"
+    },
+    {
+      "source_sha": "8f19b48951e9935c837cfadf8b583b156ab9ee65",
+      "source_paths": [
+        ".github/workflows/verify.yml",
+        "Compositor.xcodeproj/xcshareddata/xcschemes/Compositor.xcscheme"
+      ],
+      "summary": "Merge pull request #98 from Cengokill/ci/unit-tests-on-push",
+      "status": "esclusa",
+      "priority": "P3",
+      "roadmap_ids": [
+        "PW-U12"
+      ],
+      "reason": "Merge dei cambiamenti gia valutati separatamente; nessun comportamento ulteriore pertinente nel diff letto.",
+      "next_step": "Seguire le decisioni dei commit integrati; non duplicare incarichi.",
+      "verification": "Lettura statica; nessuna compilazione o esecuzione.",
+      "static_evidence": [
+        "Merge dei cambiamenti gia valutati separatamente; nessun comportamento ulteriore pertinente nel diff letto."
+      ],
+      "audit_report": "root.json",
+      "source_url": "https://github.com/robbietilton/Compositor/commit/8f19b48951e9935c837cfadf8b583b156ab9ee65",
+      "required_tests": [],
+      "our_commit": null,
+      "runtime_tested": false,
+      "evaluated_at_utc": "2026-09-24T05:00:22.474304+00:00",
+      "evidence": "evidence/20260924-root.json"
+    },
+    {
+      "source_sha": "580910bf5a1854ab20844ac95018855401e35ee8",
+      "source_paths": [
+        "docs/project-format.md"
+      ],
+      "summary": "Merge pull request #104 from Josusanz/docs/project-format-7-9",
+      "status": "esclusa",
+      "priority": "P3",
+      "roadmap_ids": [
+        "PW-U01"
+      ],
+      "reason": "Merge dei cambiamenti gia valutati separatamente; nessun comportamento ulteriore pertinente nel diff letto.",
+      "next_step": "Seguire le decisioni dei commit integrati; non duplicare incarichi.",
+      "verification": "Lettura statica; nessuna compilazione o esecuzione.",
+      "static_evidence": [
+        "Merge dei cambiamenti gia valutati separatamente; nessun comportamento ulteriore pertinente nel diff letto."
+      ],
+      "audit_report": "root.json",
+      "source_url": "https://github.com/robbietilton/Compositor/commit/580910bf5a1854ab20844ac95018855401e35ee8",
+      "required_tests": [],
+      "our_commit": null,
+      "runtime_tested": false,
+      "evaluated_at_utc": "2026-09-24T05:00:22.474304+00:00",
+      "evidence": "evidence/20260924-root.json"
+    },
+    {
+      "source_sha": "4455a72b6be93a08c2a414aa6ebd618e7ee6ad11",
+      "source_paths": [
+        "docs/project-format.md"
+      ],
+      "summary": "Ortografia inglese nel documento del formato.",
+      "status": "esclusa",
+      "priority": "P3",
+      "roadmap_ids": [],
+      "reason": "Solo testo, nessuna semantica di formato o comportamento modificata.",
+      "next_step": "Nessun incarico; conservare origine nel registro.",
+      "verification": "Lettura statica; nessuna compilazione o esecuzione.",
+      "static_evidence": [
+        "Solo testo, nessuna semantica di formato o comportamento modificata."
+      ],
+      "audit_report": "root.json",
+      "source_url": "https://github.com/robbietilton/Compositor/commit/4455a72b6be93a08c2a414aa6ebd618e7ee6ad11",
+      "required_tests": [],
+      "our_commit": null,
+      "runtime_tested": false,
+      "evaluated_at_utc": "2026-09-24T05:00:22.474304+00:00",
+      "evidence": "evidence/20260924-root.json"
+    },
+    {
+      "source_sha": "458f9945cefd5a10a41feb3f2ac25d1ea2f6c3fb",
+      "source_paths": [
+        "Compositor/Document/ColorPalette.swift",
+        "Compositor/UI/TypeControls.swift",
+        "CompositorTests/TypeToolTests.swift"
+      ],
+      "summary": "Merge pull request #99 from Fe4rlessCloak/preview-text-color",
+      "status": "esclusa",
+      "priority": "P3",
+      "roadmap_ids": [
+        "PW-U08"
+      ],
+      "reason": "Merge dei cambiamenti gia valutati separatamente; nessun comportamento ulteriore pertinente nel diff letto.",
+      "next_step": "Seguire le decisioni dei commit integrati; non duplicare incarichi.",
+      "verification": "Lettura statica; nessuna compilazione o esecuzione.",
+      "static_evidence": [
+        "Merge dei cambiamenti gia valutati separatamente; nessun comportamento ulteriore pertinente nel diff letto."
+      ],
+      "audit_report": "root.json",
+      "source_url": "https://github.com/robbietilton/Compositor/commit/458f9945cefd5a10a41feb3f2ac25d1ea2f6c3fb",
+      "required_tests": [],
+      "our_commit": null,
+      "runtime_tested": false,
+      "evaluated_at_utc": "2026-09-24T05:00:22.474304+00:00",
+      "evidence": "evidence/20260924-root.json"
+    },
+    {
+      "source_sha": "4e5f4ec2c7c4d0e3b022719d2314083b62004c4c",
+      "source_paths": [
+        "Compositor/Document/ColorPalette.swift"
+      ],
+      "summary": "Estende il colore testo in anteprima al selettore foreground.",
+      "status": "da_adattare",
+      "priority": "P2",
+      "roadmap_ids": [
+        "PW-U08"
+      ],
+      "reason": "Memorizza draft e colore originario; estensione senza nuovo test dedicato nel commit.",
+      "next_step": "Aggiungere prova per questo ingresso distinta dal selettore testo, compresi cancel e cambio draft.",
+      "verification": "Lettura statica; nessuna compilazione o esecuzione.",
+      "static_evidence": [
+        "Memorizza draft e colore originario; estensione senza nuovo test dedicato nel commit."
+      ],
+      "audit_report": "root.json",
+      "source_url": "https://github.com/robbietilton/Compositor/commit/4e5f4ec2c7c4d0e3b022719d2314083b62004c4c",
+      "required_tests": [
+        "Aggiungere prova per questo ingresso distinta dal selettore testo, compresi cancel e cambio draft."
+      ],
+      "our_commit": null,
+      "runtime_tested": false,
+      "evaluated_at_utc": "2026-09-24T05:00:22.474304+00:00",
+      "evidence": "evidence/20260924-root.json"
+    },
+    {
+      "source_sha": "d3022141fa1ed8f7ae9817536a01acd8c8e70a5f",
+      "source_paths": [
+        "Compositor.xcodeproj/project.pbxproj"
+      ],
+      "summary": "Compositor 1.2.7",
+      "status": "esclusa",
+      "priority": "P3",
+      "roadmap_ids": [],
+      "reason": "Versione/feed/distribuzione; metadati e note confrontati separatamente, non nuovo codice da adattare.",
+      "next_step": "Conservare destinazione tag e impronta note; nessun modulo da importare.",
+      "verification": "Lettura statica; nessuna compilazione o esecuzione.",
+      "static_evidence": [
+        "Versione/feed/distribuzione; metadati e note confrontati separatamente, non nuovo codice da adattare."
+      ],
+      "audit_report": "root.json",
+      "source_url": "https://github.com/robbietilton/Compositor/commit/d3022141fa1ed8f7ae9817536a01acd8c8e70a5f",
+      "required_tests": [],
+      "our_commit": null,
+      "runtime_tested": false,
+      "evaluated_at_utc": "2026-09-24T05:00:22.474304+00:00",
+      "evidence": "evidence/20260924-root.json"
+    },
+    {
+      "source_sha": "44a1c7641896181262c7404f9fc95428ac1a7222",
+      "source_paths": [
+        "appcast.xml"
+      ],
+      "summary": "Publish update feed for Compositor 1.2.7",
+      "status": "esclusa",
+      "priority": "P3",
+      "roadmap_ids": [],
+      "reason": "Versione/feed/distribuzione; metadati e note confrontati separatamente, non nuovo codice da adattare.",
+      "next_step": "Conservare destinazione tag e impronta note; nessun modulo da importare.",
+      "verification": "Lettura statica; nessuna compilazione o esecuzione.",
+      "static_evidence": [
+        "Versione/feed/distribuzione; metadati e note confrontati separatamente, non nuovo codice da adattare."
+      ],
+      "audit_report": "root.json",
+      "source_url": "https://github.com/robbietilton/Compositor/commit/44a1c7641896181262c7404f9fc95428ac1a7222",
+      "required_tests": [],
+      "our_commit": null,
+      "runtime_tested": false,
+      "evaluated_at_utc": "2026-09-24T05:00:22.474304+00:00",
+      "evidence": "evidence/20260924-root.json"
+    },
+    {
+      "source_sha": "7dadc88ab209bca5ab1cd200b2fabf870a1c96cd",
+      "summary": "Centralizza limiti geometrici e separa la superficie singola dal raster totale del documento; elimina soglie duplicate in 29 file.",
+      "status": "da_adattare",
+      "priority": "P1",
+      "roadmap_ids": [
+        "PW-U16"
+      ],
+      "next_step": "Nel futuro motore PrismWick adottare budget distinti in byte per superficie, documento e lavoro temporaneo, con conteggio di immagini+maschere e test sulle guardie senza enormi allocazioni. Non alzare ora i limiti B gia approvati.",
+      "verification": "Diff e chiamanti letti al SHA finale; nessuna prova runtime o integrazione; codice Swift/CoreGraphics da riscrivere nel contratto del nostro motore.",
+      "source_paths": [
+        "Compositor/Document/BrushStroke.swift",
+        "Compositor/Document/CanvasSize.swift",
+        "Compositor/Document/Crop.swift",
+        "Compositor/Document/Distort.swift",
+        "Compositor/Document/DocumentLimits.swift",
+        "Compositor/Document/EditorSession+Brush.swift",
+        "Compositor/Document/EditorSession+Projects.swift",
+        "Compositor/Document/EditorSession.swift",
+        "Compositor/Document/Filters.swift",
+        "Compositor/Document/FloatingSelection.swift",
+        "Compositor/Document/LayerEffects.swift",
+        "Compositor/Document/LayerMask.swift",
+        "Compositor/Document/ProjectWorkspace.swift",
+        "Compositor/Document/SelectionEdits.swift",
+        "Compositor/Document/ShapeTool.swift",
+        "Compositor/Document/TypeTool.swift",
+        "Compositor/IO/CanvasResizer.swift",
+        "Compositor/IO/ImageExporter.swift",
+        "Compositor/IO/ImageImporter.swift",
+        "Compositor/IO/ImageResizer.swift",
+        "Compositor/IO/PSD/PSDReader.swift",
+        "Compositor/IO/PSD/PSDVector.swift",
+        "Compositor/IO/ProjectStore.swift",
+        "Compositor/Rendering/AdjustmentSurface.swift",
+        "Compositor/Rendering/DownsampleCache.swift",
+        "Compositor/Rendering/LiveMaskRenderer.swift",
+        "Compositor/UI/CanvasSizeSheet.swift",
+        "Compositor/UI/ImageSizeSheet.swift",
+        "Compositor/UI/NewCanvasSheet.swift"
+      ],
+      "static_evidence": [
+        "Diff originale: lato massimo 30.000 px; superficie 512 MP e documento 800 MP. Le due soglie area sono poi sostituite da bc865fb; non contare la prima configurazione come limite attuale.",
+        "Al main finale DocumentLimits.swift:18-37 dichiara 200 MP per superficie e 200-800 MP per documento.",
+        "ImageImporter.swift:34-41,54-75 applica lato e remainingPixels del documento, senza maxSurfacePixels, prima di allocare/decodificare una singola immagine. ProjectStore.swift:249-254 usa analogamente il budget documento. Una superficie 20.000x15.000=300 MP supera il tetto dichiarato di 200 MP ma passa queste guardie se c'e abbastanza budget; non e stato eseguito il decode.",
+        "PSDReader.swift:226-246 somma le immagini nel totale ma verifica le maschere separatamente contro il restante senza sommarle. ProjectWorkspace.swift:192-194 somma asset immagini, non maschere. Queste omissioni di contabilizzazione preesistono alla sostituzione delle costanti: il refactor non le risolve.",
+        "DownsampleCache.swift:15-16 lega la cache al limite superficie; al main finale vale 200 MP (~800 MB RGBA8), oltre al raster del documento. Il commento 400 MB e rimasto vecchio.",
+        "Nessun file di test modificato dal commit. ImageImportTests.swift:62-68 testa un remainingPixels piccolo, non l'indipendenza delle due soglie."
+      ],
+      "reason": "Centralizza limiti geometrici e separa la superficie singola dal raster totale del documento; elimina soglie duplicate in 29 file.",
+      "audit_report": "budget.json",
+      "source_url": "https://github.com/robbietilton/Compositor/commit/7dadc88ab209bca5ab1cd200b2fabf870a1c96cd",
+      "required_tests": [
+        "Nel futuro motore PrismWick adottare budget distinti in byte per superficie, documento e lavoro temporaneo, con conteggio di immagini+maschere e test sulle guardie senza enormi allocazioni. Non alzare ora i limiti B gia approvati."
+      ],
+      "our_commit": null,
+      "runtime_tested": false,
+      "evaluated_at_utc": "2026-09-24T05:00:22.474304+00:00",
+      "evidence": "evidence/20260924-budget.json"
+    },
+    {
+      "source_sha": "238bb11030f530996ab96d813782121e73862dff",
+      "source_paths": [
+        "Compositor/Document/BrushStroke.swift",
+        "Compositor/Document/CanvasSize.swift",
+        "Compositor/Document/Crop.swift",
+        "Compositor/Document/Distort.swift",
+        "Compositor/Document/DocumentLimits.swift",
+        "Compositor/Document/EditorSession+Brush.swift",
+        "Compositor/Document/EditorSession+Projects.swift",
+        "Compositor/Document/EditorSession.swift",
+        "Compositor/Document/Filters.swift",
+        "Compositor/Document/FloatingSelection.swift",
+        "Compositor/Document/LayerEffects.swift",
+        "Compositor/Document/LayerMask.swift",
+        "Compositor/Document/ProjectWorkspace.swift",
+        "Compositor/Document/SelectionEdits.swift",
+        "Compositor/Document/ShapeTool.swift",
+        "Compositor/Document/TypeTool.swift",
+        "Compositor/IO/CanvasResizer.swift",
+        "Compositor/IO/ImageExporter.swift",
+        "Compositor/IO/ImageImporter.swift",
+        "Compositor/IO/ImageResizer.swift",
+        "Compositor/IO/PSD/PSDReader.swift",
+        "Compositor/IO/PSD/PSDVector.swift",
+        "Compositor/IO/ProjectStore.swift",
+        "Compositor/Rendering/AdjustmentSurface.swift",
+        "Compositor/Rendering/DownsampleCache.swift",
+        "Compositor/Rendering/LiveMaskRenderer.swift",
+        "Compositor/UI/CanvasSizeSheet.swift",
+        "Compositor/UI/ImageSizeSheet.swift",
+        "Compositor/UI/NewCanvasSheet.swift"
+      ],
+      "summary": "Merge pull request #108 from MyronKoch/feat/large-document-budget",
+      "status": "esclusa",
+      "priority": "P3",
+      "roadmap_ids": [
+        "PW-U16"
+      ],
+      "reason": "Merge dei cambiamenti gia valutati separatamente; nessun comportamento ulteriore pertinente nel diff letto.",
+      "next_step": "Seguire le decisioni dei commit integrati; non duplicare incarichi.",
+      "verification": "Lettura statica; nessuna compilazione o esecuzione.",
+      "static_evidence": [
+        "Merge dei cambiamenti gia valutati separatamente; nessun comportamento ulteriore pertinente nel diff letto."
+      ],
+      "audit_report": "root.json",
+      "source_url": "https://github.com/robbietilton/Compositor/commit/238bb11030f530996ab96d813782121e73862dff",
+      "required_tests": [],
+      "our_commit": null,
+      "runtime_tested": false,
+      "evaluated_at_utc": "2026-09-24T05:00:22.474304+00:00",
+      "evidence": "evidence/20260924-root.json"
+    },
+    {
+      "source_sha": "bc865fb8ce2a5030c21891c98c06257fb7238d80",
+      "summary": "Riduce la superficie a 200 MP e adatta il budget totale alla RAM fisica del Mac, fino a 800 MP.",
+      "status": "da_valutare",
+      "priority": "P1",
+      "roadmap_ids": [
+        "PW-U16"
+      ],
+      "next_step": "Valutare politica multipiattaforma solo con misure di picco sulle operazioni reali e budget dell'intero processo. Usare la separazione concettuale, senza copiare soglie Mac o promettere supporto sicuro a 800 MP.",
+      "verification": "Calcolo statico dalla formula e lettura chiamanti; nessun esaurimento memoria o crash riprodotto.",
+      "source_paths": [
+        "Compositor/Document/DocumentLimits.swift"
+      ],
+      "static_evidence": [
+        "DocumentLimits.swift:25,34-37: maxSurfacePixels=200.000.000; documentPixelBudget=min(800.000.000,max(200.000.000,physicalMemory/16)). A 8 GiB il risultato e 536.870.912 pixel; a 16 GiB si raggiungono 800 MP.",
+        "La formula usa RAM fisica totale, non memoria disponibile o pressione corrente; viene inizializzata come static let. Non misura altre app, documenti simultanei, undo, cache o copie temporanee.",
+        "800 MB per una superficie RGBA8 e 3,2 GB per 800 MP sono solo le dimensioni dei pixel; non un limite RSS o una garanzia contro esaurimento memoria. Il difetto delle guardie importazione annotato per 7dadc88 resta nel codice finale.",
+        "Nessun test aggiunto o modificato dal commit; nessun benchmark RAM letto/eseguito relativo a questa formula."
+      ],
+      "reason": "Riduce la superficie a 200 MP e adatta il budget totale alla RAM fisica del Mac, fino a 800 MP.",
+      "audit_report": "budget.json",
+      "source_url": "https://github.com/robbietilton/Compositor/commit/bc865fb8ce2a5030c21891c98c06257fb7238d80",
+      "required_tests": [
+        "Valutare politica multipiattaforma solo con misure di picco sulle operazioni reali e budget dell'intero processo. Usare la separazione concettuale, senza copiare soglie Mac o promettere supporto sicuro a 800 MP."
+      ],
+      "our_commit": null,
+      "runtime_tested": false,
+      "evaluated_at_utc": "2026-09-24T05:00:22.474304+00:00",
+      "evidence": "evidence/20260924-budget.json"
+    },
+    {
+      "source_sha": "092146a4d2ce0e97c1ae827302b6159b437a05e2",
+      "source_paths": [
+        "Compositor.xcodeproj/project.pbxproj"
+      ],
+      "summary": "Compositor 1.2.8",
+      "status": "esclusa",
+      "priority": "P3",
+      "roadmap_ids": [],
+      "reason": "Versione/feed/distribuzione; metadati e note confrontati separatamente, non nuovo codice da adattare.",
+      "next_step": "Conservare destinazione tag e impronta note; nessun modulo da importare.",
+      "verification": "Lettura statica; nessuna compilazione o esecuzione.",
+      "static_evidence": [
+        "Versione/feed/distribuzione; metadati e note confrontati separatamente, non nuovo codice da adattare."
+      ],
+      "audit_report": "root.json",
+      "source_url": "https://github.com/robbietilton/Compositor/commit/092146a4d2ce0e97c1ae827302b6159b437a05e2",
+      "required_tests": [],
+      "our_commit": null,
+      "runtime_tested": false,
+      "evaluated_at_utc": "2026-09-24T05:00:22.474304+00:00",
+      "evidence": "evidence/20260924-root.json"
+    },
+    {
+      "source_sha": "092d0309e21d74fa1c2faa622b8abfb7fb525a30",
+      "source_paths": [
+        "appcast.xml"
+      ],
+      "summary": "Publish update feed for Compositor 1.2.8",
+      "status": "esclusa",
+      "priority": "P3",
+      "roadmap_ids": [],
+      "reason": "Versione/feed/distribuzione; metadati e note confrontati separatamente, non nuovo codice da adattare.",
+      "next_step": "Conservare destinazione tag e impronta note; nessun modulo da importare.",
+      "verification": "Lettura statica; nessuna compilazione o esecuzione.",
+      "static_evidence": [
+        "Versione/feed/distribuzione; metadati e note confrontati separatamente, non nuovo codice da adattare."
+      ],
+      "audit_report": "root.json",
+      "source_url": "https://github.com/robbietilton/Compositor/commit/092d0309e21d74fa1c2faa622b8abfb7fb525a30",
+      "required_tests": [],
+      "our_commit": null,
+      "runtime_tested": false,
+      "evaluated_at_utc": "2026-09-24T05:00:22.474304+00:00",
+      "evidence": "evidence/20260924-root.json"
+    },
+    {
+      "source_sha": "b8e3cd1107cc83f67ace2d4c383510fb8ed1cf11",
+      "summary": "Importazione Photoshop Large Document PSB v2 con lunghezze a 64 bit e contatori PackBits a 32 bit.",
+      "status": "da_adattare",
+      "priority": "P1",
+      "roadmap_ids": [
+        "PW-U04"
+      ],
+      "next_step": "Prima di adattare PW-U04: addizioni di offset controllate e limiti rispetto al file, prove negative 64 bit/troncamento, corpus PSD e PSB reale indipendente con gruppi/maschere; rifiuto esplicito 16/32 bit e compressioni non supportate. Nessuna promessa di roundtrip PSD/PSB in uscita.",
+      "source_paths": [
+        "Compositor/IO/ImageFileDrop.swift",
+        "Compositor/IO/PSD/PSDChannelCoder.swift",
+        "Compositor/IO/PSD/PSDReader.swift",
+        "Compositor/IO/PSD/PSDTypes.swift",
+        "Compositor/IO/ProjectStore.swift",
+        "CompositorTests/PSBImportTests.swift",
+        "CompositorTests/PSDFixture.swift",
+        "CompositorTests/PSDRoundTripTests.swift",
+        "Config/Info.plist"
+      ],
+      "static_evidence": [
+        "PSDReader.swift:32-46 accetta header 1 o 2, ma mantiene soltanto RGB a 8 bit e i limiti di lato/superficie. PSB non equivale a supporto dei grandi documenti senza limiti o dei 16/32 bit.",
+        "Il diff allarga le lunghezze di sezione/layer/channel e le chiavi PSB aggiuntive; PSDChannelCoder mantiene soltanto raw e PackBits, non ZIP/ZIP prediction.",
+        "PSBImportTests.swift:35-62 confronta una fixture PSD/PSB sintetica con tre livelli, pixel e maschera; :65-72 rifiuta un canvas troppo largo; :75-83 verifica LMsk a lunghezza ampia seguito dal nome Unicode. Test letti, non eseguiti; non sono un corpus Adobe indipendente.",
+        "Rischio statico concreto: PSDReader.swift:69 checkedLength ammette un valore fino a Int.max; :70 calcola cursor.offset + layerSection senza addizione controllata o bound sui byte disponibili. Il nuovo campo PSB a 64 bit rende raggiungibile questo estremo. Non è un crash riprodotto; i nuovi test non coprono lunghezze ostili/troncate."
+      ],
+      "reason": "Importazione Photoshop Large Document PSB v2 con lunghezze a 64 bit e contatori PackBits a 32 bit.",
+      "verification": "Lettura statica di diff, chiamanti e test; nessuna esecuzione upstream.",
+      "audit_report": "io.json",
+      "source_url": "https://github.com/robbietilton/Compositor/commit/b8e3cd1107cc83f67ace2d4c383510fb8ed1cf11",
+      "required_tests": [
+        "Prima di adattare PW-U04: addizioni di offset controllate e limiti rispetto al file, prove negative 64 bit/troncamento, corpus PSD e PSB reale indipendente con gruppi/maschere; rifiuto esplicito 16/32 bit e compressioni non supportate. Nessuna promessa di roundtrip PSD/PSB in uscita."
+      ],
+      "our_commit": null,
+      "runtime_tested": false,
+      "evaluated_at_utc": "2026-09-24T05:00:22.474304+00:00",
+      "evidence": "evidence/20260924-io.json"
+    },
+    {
+      "source_sha": "b8cce6e10e6e11326510e3123490615649291812",
+      "summary": "Importa il testo Photoshop orizzontale semplice come testo modificabile, invece di soli pixel.",
+      "status": "da_adattare",
+      "priority": "P1",
+      "roadmap_ids": [
+        "PW-U04",
+        "PW-U08"
+      ],
+      "next_step": "Adattare insieme a fa2b342: corpus indipendente con font disponibili/assenti, testi misti, paragrafi, baseline, tracking, leading e rotazione; confronto visivo/metriche strette; scelta esplicita fra aspetto fedele raster e modificabilità semplificata. Salvare e riaprire nel formato nativo senza perdere metadati.",
+      "source_paths": [
+        "Compositor/IO/PSD/PSDDocumentBuilder.swift",
+        "Compositor/IO/PSD/PSDReader.swift",
+        "Compositor/IO/PSD/PSDText.swift",
+        "Compositor/IO/PSD/PSDTypes.swift",
+        "CompositorTests/PSDFixture.swift",
+        "CompositorTests/PSDRoundTripTests.swift",
+        "README.md"
+      ],
+      "static_evidence": [
+        "PSDText.swift:34-83 legge TySh/EngineData, contenuto, posizione e frame; :108-131 ammette scala uniforme e rotazione, con tolleranza 2%. Verticale, shear/scalatura non uniforme oltre tolleranza e frame non rappresentabili ritornano al raster.",
+        "PSDText.swift:134-178 conserva soltanto il primo stile e il primo allineamento di paragrafo; segnala stili successivi differenti, faux bold/italic, warp omesso e giustificazione convertita a sinistra. :29-31 segnala il font assente, reso col font di sistema. Non è fedeltà tipografica Photoshop completa.",
+        "PSDDocumentBuilder.swift:32-40 e 88-105 prova a renderizzare col motore testo locale e crea LayerText; in caso di fallimento usa il raster originario e aggiunge una nota. Il raster originale del livello non è un riferimento visivo conservato separatamente quando la conversione live riesce.",
+        "PSDRoundTripTests.swift:581-611 costruisce un TySh sintetico, passa nel reader e verifica liveText; il controllo di posizione ammette uno scarto inferiore a 80 pixel, dunque non certifica precisione visiva. :622-707 verifica note, box, fallback, font mancante e rotazione, senza un confronto pixel contro Photoshop."
+      ],
+      "reason": "Importa il testo Photoshop orizzontale semplice come testo modificabile, invece di soli pixel.",
+      "verification": "Lettura statica di diff, chiamanti e test; nessuna esecuzione upstream.",
+      "audit_report": "io.json",
+      "source_url": "https://github.com/robbietilton/Compositor/commit/b8cce6e10e6e11326510e3123490615649291812",
+      "required_tests": [
+        "Adattare insieme a fa2b342: corpus indipendente con font disponibili/assenti, testi misti, paragrafi, baseline, tracking, leading e rotazione; confronto visivo/metriche strette; scelta esplicita fra aspetto fedele raster e modificabilità semplificata. Salvare e riaprire nel formato nativo senza perdere metadati."
+      ],
+      "our_commit": null,
+      "runtime_tested": false,
+      "evaluated_at_utc": "2026-09-24T05:00:22.474304+00:00",
+      "evidence": "evidence/20260924-io.json"
+    },
+    {
+      "source_sha": "fa2b34277ed9b62890b587fef4b6fdf084162708",
+      "summary": "Corregge la dimensione del testo importato: usa la matrice, non moltiplica di nuovo per PPI; migliora le note sui cambi di stile e rifiuta box troppo grandi.",
+      "status": "da_adattare",
+      "priority": "P1",
+      "roadmap_ids": [
+        "PW-U04",
+        "PW-U08"
+      ],
+      "next_step": "Trattare come correzione obbligatoria del donor testo, non come funzione separata: aggiungere file reali identici a 72/300 PPI e matrice scalata, confronto di baseline/frame e prova del fallback senza perdita silenziosa.",
+      "source_paths": [
+        "Compositor/IO/PSD/PSDReader.swift",
+        "Compositor/IO/PSD/PSDText.swift",
+        "CompositorTests/PSDFixture.swift",
+        "CompositorTests/PSDRoundTripTests.swift"
+      ],
+      "static_evidence": [
+        "PSDText.swift:108-123 fissa pixelScale = scaleX e rimuove il parametro resolution; i PPI rimangono metadati di stampa. :70-76 restituisce nil se il frame di paragrafo non può essere conservato, evitando di convertirlo silenziosamente in testo senza box.",
+        "La signature degli stili ora include leading, autoLeading e scale H/V: serve a riconoscere differenze fra run, non a conservare tutte le scale e tutti gli stili.",
+        "PSDRoundTripTests.swift:614-619 prova dimensioni con matrice identità e scala 2; la prova è sul parser TySh, senza un documento completo a 300 PPI nonostante il commento. :633-638 prova note per leading/scale differenti; :649-662 verifica box enorme lasciato raster con nota. Test letti, non eseguiti."
+      ],
+      "reason": "Corregge la dimensione del testo importato: usa la matrice, non moltiplica di nuovo per PPI; migliora le note sui cambi di stile e rifiuta box troppo grandi.",
+      "verification": "Lettura statica di diff, chiamanti e test; nessuna esecuzione upstream.",
+      "audit_report": "io.json",
+      "source_url": "https://github.com/robbietilton/Compositor/commit/fa2b34277ed9b62890b587fef4b6fdf084162708",
+      "required_tests": [
+        "Trattare come correzione obbligatoria del donor testo, non come funzione separata: aggiungere file reali identici a 72/300 PPI e matrice scalata, confronto di baseline/frame e prova del fallback senza perdita silenziosa."
+      ],
+      "our_commit": null,
+      "runtime_tested": false,
+      "evaluated_at_utc": "2026-09-24T05:00:22.474304+00:00",
+      "evidence": "evidence/20260924-io.json"
+    },
+    {
+      "source_sha": "a5721b220ca99854bf6f06f458584455c8fc2e4a",
+      "source_paths": [
+        "Compositor/Rendering/EditorCanvas.swift",
+        "Compositor/UI/NativeLayerList.swift"
+      ],
+      "summary": "Doppio clic apre il testo modificabile nella tela.",
+      "status": "da_adattare",
+      "priority": "P2",
+      "roadmap_ids": [
+        "PW-U08"
+      ],
+      "reason": "EditorCanvas con tool movimento cerca liveText visibile e trasforma il punto; elenco livelli aggiorna hint.",
+      "next_step": "Provare livello sovrapposto, trasformazioni, focus e undo; non allargare la tranche C.",
+      "verification": "Lettura statica; nessuna compilazione o esecuzione.",
+      "static_evidence": [
+        "EditorCanvas con tool movimento cerca liveText visibile e trasforma il punto; elenco livelli aggiorna hint."
+      ],
+      "audit_report": "root.json",
+      "source_url": "https://github.com/robbietilton/Compositor/commit/a5721b220ca99854bf6f06f458584455c8fc2e4a",
+      "required_tests": [
+        "Provare livello sovrapposto, trasformazioni, focus e undo; non allargare la tranche C."
+      ],
+      "our_commit": null,
+      "runtime_tested": false,
+      "evaluated_at_utc": "2026-09-24T05:00:22.474304+00:00",
+      "evidence": "evidence/20260924-root.json"
+    },
+    {
+      "source_sha": "96edd5fa75cdbd520f7d3f8be916c80a10739ba9",
+      "source_paths": [
+        "Compositor/UI/CameraRawColorControls.swift"
+      ],
+      "summary": "Corregge la ruota colori Camera Raw specchiata rispetto al gesto.",
+      "status": "da_adattare",
+      "priority": "P2",
+      "roadmap_ids": [
+        "PW-U13"
+      ],
+      "reason": "AngularGradient usa hue da360 a0 per allineare colore, punto e formula gesto; nessun kernel C modificato.",
+      "next_step": "Golden dei colori cardinali e trascinamento reale quando entra il filtro; nessuna prestazione dedotta.",
+      "verification": "Lettura statica; nessuna compilazione o esecuzione.",
+      "static_evidence": [
+        "AngularGradient usa hue da360 a0 per allineare colore, punto e formula gesto; nessun kernel C modificato."
+      ],
+      "audit_report": "root.json",
+      "source_url": "https://github.com/robbietilton/Compositor/commit/96edd5fa75cdbd520f7d3f8be916c80a10739ba9",
+      "required_tests": [
+        "Golden dei colori cardinali e trascinamento reale quando entra il filtro; nessuna prestazione dedotta."
+      ],
+      "our_commit": null,
+      "runtime_tested": false,
+      "evaluated_at_utc": "2026-09-24T05:00:22.474304+00:00",
+      "evidence": "evidence/20260924-root.json"
+    },
+    {
+      "source_sha": "9149220b66625caa4cf30f022ca46ce29ef55905",
+      "source_paths": [
+        "Compositor/IO/ImageFileDrop.swift",
+        "Compositor/IO/PSD/PSDChannelCoder.swift",
+        "Compositor/IO/PSD/PSDReader.swift",
+        "Compositor/IO/PSD/PSDTypes.swift",
+        "Compositor/IO/ProjectStore.swift",
+        "CompositorTests/PSBImportTests.swift",
+        "CompositorTests/PSDFixture.swift",
+        "CompositorTests/PSDRoundTripTests.swift",
+        "Config/Info.plist"
+      ],
+      "summary": "Merge pull request #109 from MyronKoch/feat/psb-import",
+      "status": "esclusa",
+      "priority": "P3",
+      "roadmap_ids": [
+        "PW-U04"
+      ],
+      "reason": "Merge dei cambiamenti gia valutati separatamente; nessun comportamento ulteriore pertinente nel diff letto.",
+      "next_step": "Seguire le decisioni dei commit integrati; non duplicare incarichi.",
+      "verification": "Lettura statica; nessuna compilazione o esecuzione.",
+      "static_evidence": [
+        "Merge dei cambiamenti gia valutati separatamente; nessun comportamento ulteriore pertinente nel diff letto."
+      ],
+      "audit_report": "root.json",
+      "source_url": "https://github.com/robbietilton/Compositor/commit/9149220b66625caa4cf30f022ca46ce29ef55905",
+      "required_tests": [],
+      "our_commit": null,
+      "runtime_tested": false,
+      "evaluated_at_utc": "2026-09-24T05:00:22.474304+00:00",
+      "evidence": "evidence/20260924-root.json"
+    },
+    {
+      "source_sha": "e6bcfa102507fb632ff661e37e30e4a861a94e67",
+      "summary": "Recupera PSD/PSB con solo Background importando l'immagine composita quando non esistono record di livello.",
+      "status": "da_adattare",
+      "priority": "P1",
+      "roadmap_ids": [
+        "PW-U04"
+      ],
+      "next_step": "Chiudere il precedente caso mancante solo con fixture background-only PSD e PSB reali, dimensioni/alpha/profilo verificati; scegliere decoder portabile e conservare i metadati nel progetto nativo. Non usare composito vuoto come successo generico.",
+      "source_paths": [
+        "Compositor/Document/EditorSession.swift",
+        "Compositor/IO/ImageImporter.swift"
+      ],
+      "static_evidence": [
+        "EditorSession.swift:778-786: dopo il reader, parsed.layers.isEmpty porta a decode(flattenedPhotoshop: true), inserisce un'immagine e prosegue. Colma il caso background-only segnalato nel precedente audit; non ricrea livelli assenti.",
+        "ImageImporter.swift:53-83 permette i tipi Photoshop solo per questo fallback, delega il composito a ImageIO e produce RGBA8 sRGB tramite CoreImage. PSDReader precede il fallback e continua a rifiutare profondità/modalità non ammesse.",
+        "Il commit non aggiunge test. Il supporto concreto del composito PSB da ImageIO e le differenze fra versioni macOS non sono dimostrati da lettura statica. Il codice non fornisce una soluzione portabile Windows/Linux."
+      ],
+      "reason": "Recupera PSD/PSB con solo Background importando l'immagine composita quando non esistono record di livello.",
+      "verification": "Lettura statica di diff, chiamanti e test; nessuna esecuzione upstream.",
+      "audit_report": "io.json",
+      "source_url": "https://github.com/robbietilton/Compositor/commit/e6bcfa102507fb632ff661e37e30e4a861a94e67",
+      "required_tests": [
+        "Chiudere il precedente caso mancante solo con fixture background-only PSD e PSB reali, dimensioni/alpha/profilo verificati; scegliere decoder portabile e conservare i metadati nel progetto nativo. Non usare composito vuoto come successo generico."
+      ],
+      "our_commit": null,
+      "runtime_tested": false,
+      "evaluated_at_utc": "2026-09-24T05:00:22.474304+00:00",
+      "evidence": "evidence/20260924-io.json"
+    },
+    {
+      "source_sha": "3258c66c65ec9a41a03797b5c582451ee6d5a1c7",
+      "source_paths": [
+        "Compositor/IO/PSD/PSDDocumentBuilder.swift",
+        "Compositor/IO/PSD/PSDReader.swift",
+        "Compositor/IO/PSD/PSDText.swift",
+        "Compositor/IO/PSD/PSDTypes.swift",
+        "Compositor/Rendering/EditorCanvas.swift",
+        "Compositor/Rendering/InlineTextEditor.swift",
+        "Compositor/UI/NativeLayerList.swift",
+        "CompositorTests/PSDFixture.swift",
+        "CompositorTests/PSDRoundTripTests.swift",
+        "README.md"
+      ],
+      "summary": "Integra testo PSD e aggiunge il cursore alla fine quando si riapre testo esistente.",
+      "status": "da_adattare",
+      "priority": "P2",
+      "roadmap_ids": [
+        "PW-U04",
+        "PW-U08"
+      ],
+      "reason": "Diff di merge in InlineTextEditor aggiunge selectedRange UTF16 finale, salvo click gia posizionato. Non e solo merge duplicato.",
+      "next_step": "Provare riapertura, selezione, click iniziale, Unicode e focus; import PSD resta coperto dalle decisioni b8cce6e/fa2b342.",
+      "verification": "Lettura statica; nessuna compilazione o esecuzione.",
+      "static_evidence": [
+        "Diff di merge in InlineTextEditor aggiunge selectedRange UTF16 finale, salvo click gia posizionato. Non e solo merge duplicato."
+      ],
+      "audit_report": "root.json",
+      "source_url": "https://github.com/robbietilton/Compositor/commit/3258c66c65ec9a41a03797b5c582451ee6d5a1c7",
+      "required_tests": [
+        "Provare riapertura, selezione, click iniziale, Unicode e focus; import PSD resta coperto dalle decisioni b8cce6e/fa2b342."
+      ],
+      "our_commit": null,
+      "runtime_tested": false,
+      "evaluated_at_utc": "2026-09-24T05:00:22.474304+00:00",
+      "evidence": "evidence/20260924-root.json"
+    },
+    {
+      "source_sha": "a2160fad546b795c967c08460a9eceec9517b342",
+      "source_paths": [
+        "Compositor.xcodeproj/project.pbxproj"
+      ],
+      "summary": "Compositor 1.2.9",
+      "status": "esclusa",
+      "priority": "P3",
+      "roadmap_ids": [],
+      "reason": "Versione/feed/distribuzione; metadati e note confrontati separatamente, non nuovo codice da adattare.",
+      "next_step": "Conservare destinazione tag e impronta note; nessun modulo da importare.",
+      "verification": "Lettura statica; nessuna compilazione o esecuzione.",
+      "static_evidence": [
+        "Versione/feed/distribuzione; metadati e note confrontati separatamente, non nuovo codice da adattare."
+      ],
+      "audit_report": "root.json",
+      "source_url": "https://github.com/robbietilton/Compositor/commit/a2160fad546b795c967c08460a9eceec9517b342",
+      "required_tests": [],
+      "our_commit": null,
+      "runtime_tested": false,
+      "evaluated_at_utc": "2026-09-24T05:00:22.474304+00:00",
+      "evidence": "evidence/20260924-root.json"
+    },
+    {
+      "source_sha": "292cb6b0808bb78953a9563b13ace347a5594748",
+      "source_paths": [
+        "Compositor/Document/TypeTool.swift",
+        "Compositor/Rendering/InlineTextEditor.swift"
+      ],
+      "summary": "Allinea la prima baseline del nuovo testo al clic e mantiene visibile il puntatore.",
+      "status": "da_adattare",
+      "priority": "P2",
+      "roadmap_ids": [
+        "PW-U08",
+        "PW-U12"
+      ],
+      "reason": "TypeTool usa padding,lineHeight e descender; box trascinato resta distinto. InlineTextEditor aggiorna cursore dopo digitazione.",
+      "next_step": "Provare font/fallback, accenti/RTL, testo puntuale e box, DPR; confronto visivo indipendente.",
+      "verification": "Lettura statica; nessuna compilazione o esecuzione.",
+      "static_evidence": [
+        "TypeTool usa padding,lineHeight e descender; box trascinato resta distinto. InlineTextEditor aggiorna cursore dopo digitazione."
+      ],
+      "audit_report": "root.json",
+      "source_url": "https://github.com/robbietilton/Compositor/commit/292cb6b0808bb78953a9563b13ace347a5594748",
+      "required_tests": [
+        "Provare font/fallback, accenti/RTL, testo puntuale e box, DPR; confronto visivo indipendente."
+      ],
+      "our_commit": null,
+      "runtime_tested": false,
+      "evaluated_at_utc": "2026-09-24T05:00:22.474304+00:00",
+      "evidence": "evidence/20260924-root.json"
+    },
+    {
+      "source_sha": "a0eb31cf637332d7b4f2dc8e829d27eda5434d70",
+      "source_paths": [
+        "appcast.xml"
+      ],
+      "summary": "Publish update feed for Compositor 1.2.9",
+      "status": "esclusa",
+      "priority": "P3",
+      "roadmap_ids": [],
+      "reason": "Versione/feed/distribuzione; metadati e note confrontati separatamente, non nuovo codice da adattare.",
+      "next_step": "Conservare destinazione tag e impronta note; nessun modulo da importare.",
+      "verification": "Lettura statica; nessuna compilazione o esecuzione.",
+      "static_evidence": [
+        "Versione/feed/distribuzione; metadati e note confrontati separatamente, non nuovo codice da adattare."
+      ],
+      "audit_report": "root.json",
+      "source_url": "https://github.com/robbietilton/Compositor/commit/a0eb31cf637332d7b4f2dc8e829d27eda5434d70",
+      "required_tests": [],
+      "our_commit": null,
+      "runtime_tested": false,
+      "evaluated_at_utc": "2026-09-24T05:00:22.474304+00:00",
+      "evidence": "evidence/20260924-root.json"
+    },
+    {
+      "source_sha": "01e8e5228af84229923b3a0dc66b40498a3e2dc1",
+      "source_paths": [
+        "README.md"
+      ],
+      "summary": "README riassume funzioni gia introdotte.",
+      "status": "esclusa",
+      "priority": "P3",
+      "roadmap_ids": [],
+      "reason": "Nessun nuovo motore o comportamento; non contare una seconda consegna.",
+      "next_step": "Conservare come indice, usare le decisioni dei commit di codice.",
+      "verification": "Lettura statica; nessuna compilazione o esecuzione.",
+      "static_evidence": [
+        "Nessun nuovo motore o comportamento; non contare una seconda consegna."
+      ],
+      "audit_report": "root.json",
+      "source_url": "https://github.com/robbietilton/Compositor/commit/01e8e5228af84229923b3a0dc66b40498a3e2dc1",
+      "required_tests": [],
+      "our_commit": null,
+      "runtime_tested": false,
+      "evaluated_at_utc": "2026-09-24T05:00:22.474304+00:00",
+      "evidence": "evidence/20260924-root.json"
+    },
+    {
+      "source_sha": "1fcf854db1b798110b39773b6fdfa14bbbcc7c66",
+      "summary": "Se il documento supera il budget, ritaglia livelli e maschere al canvas durante la decodifica e segnala i pixel non importati.",
+      "status": "da_valutare",
+      "priority": "P1",
+      "roadmap_ids": [
+        "PW-U04"
+      ],
+      "next_step": "Decidere prima la politica di Immaginia: rifiutare mantenendo intatto il sorgente oppure chiedere esplicitamente una copia ridotta con perdita. Per l'adattamento confrontare pixel conservati, maschere disallineate, gruppi/clipping, livelli interamente esterni, annullamento e save-reopen; non chiamare questa tecnica master non distruttivo. Limitare anche dimensioni sorgenti, tabella righe e scratch buffer RLE prima delle allocazioni; prove ostili bounded.",
+      "source_paths": [
+        "Compositor/IO/PSD/PSDChannelCoder.swift",
+        "Compositor/IO/PSD/PSDDocumentBuilder.swift",
+        "Compositor/IO/PSD/PSDReader.swift",
+        "Compositor/IO/PSD/PSDTypes.swift",
+        "CompositorTests/CropToCanvasImportTests.swift",
+        "CompositorTests/PSDRoundTripTests.swift"
+      ],
+      "static_evidence": [
+        "PSDReader.swift:82-86: se l'intero batch non passa fitsBudget, ritaglia tutte le immagini/maschere fuori tela e verifica di nuovo. Se il budget passa, il contenuto fuori tela è conservato. Il fallback non equivale a importazione senza perdita.",
+        "PSDChannelCoder produce un piano finale ritagliato raw/PackBits. I pixel eliminati non entrano negli asset: allargando poi il canvas non possono ricomparire; un livello totalmente esterno può rimanere senza immagine.",
+        "PSDDocumentBuilder.swift:28-30 aggiunge una conversione per ciascun livello ritagliato; EditorSession.swift:794 attende finishPSDReading prima di inserire. È quindi una perdita dichiarata nel percorso di conferma conversioni, non un crop silenzioso nel documento già aperto.",
+        "CropToCanvasImportTests.swift:55-104 verifica conservazione senza crop, pixel e maschere ritagliati, rifiuto residuo e livello esterno vuoto; :107-118 confronta slice indipendente dei risultati raw e PackBits PSD/PSB. Sono fixture sintetiche e test letti, non eseguiti.",
+        "Limite memoria statico: unpackRLE(...crop:) crea ancora counts di sourceHeight e rowBuffer di sourceWidth, mentre fitsBudget controlla le dimensioni già ritagliate. Record di layer con dimensioni sorgenti estreme possono quindi richiedere buffer fuori dal budget del crop; non è una garanzia di memoria stretta e non è stato riprodotto un esaurimento RAM."
+      ],
+      "reason": "Se il documento supera il budget, ritaglia livelli e maschere al canvas durante la decodifica e segnala i pixel non importati.",
+      "verification": "Lettura statica di diff, chiamanti e test; nessuna esecuzione upstream.",
+      "audit_report": "io.json",
+      "source_url": "https://github.com/robbietilton/Compositor/commit/1fcf854db1b798110b39773b6fdfa14bbbcc7c66",
+      "required_tests": [
+        "Decidere prima la politica di Immaginia: rifiutare mantenendo intatto il sorgente oppure chiedere esplicitamente una copia ridotta con perdita. Per l'adattamento confrontare pixel conservati, maschere disallineate, gruppi/clipping, livelli interamente esterni, annullamento e save-reopen; non chiamare questa tecnica master non distruttivo. Limitare anche dimensioni sorgenti, tabella righe e scratch buffer RLE prima delle allocazioni; prove ostili bounded."
+      ],
+      "our_commit": null,
+      "runtime_tested": false,
+      "evaluated_at_utc": "2026-09-24T05:00:22.474304+00:00",
+      "evidence": "evidence/20260924-io.json"
+    },
+    {
+      "source_sha": "072fa08f8eb30bb0a3797e405da6065c269694b5",
+      "source_paths": [
+        "CompositorTests/TypeToolTests.swift"
+      ],
+      "summary": "Riallinea i test testo alla baseline sul clic.",
+      "status": "da_adattare",
+      "priority": "P1",
+      "roadmap_ids": [
+        "PW-U08",
+        "PW-U12"
+      ],
+      "reason": "Gli attesi usano metriche font della stessa piattaforma; test letto, non eseguito, non prova visiva indipendente.",
+      "next_step": "Nella tranche testo aggiungere riferimento indipendente e casi font/DPR; non chiamare verde questa lettura.",
+      "verification": "Lettura statica; nessuna compilazione o esecuzione.",
+      "static_evidence": [
+        "Gli attesi usano metriche font della stessa piattaforma; test letto, non eseguito, non prova visiva indipendente."
+      ],
+      "audit_report": "root.json",
+      "source_url": "https://github.com/robbietilton/Compositor/commit/072fa08f8eb30bb0a3797e405da6065c269694b5",
+      "required_tests": [
+        "Nella tranche testo aggiungere riferimento indipendente e casi font/DPR; non chiamare verde questa lettura."
+      ],
+      "our_commit": null,
+      "runtime_tested": false,
+      "evaluated_at_utc": "2026-09-24T05:00:22.474304+00:00",
+      "evidence": "evidence/20260924-root.json"
+    },
+    {
+      "source_sha": "25d7ca144f64c49647693f8296ac794961dfee86",
+      "source_paths": [
+        "Compositor/IO/PSD/PSDChannelCoder.swift",
+        "Compositor/IO/PSD/PSDDocumentBuilder.swift",
+        "Compositor/IO/PSD/PSDReader.swift",
+        "Compositor/IO/PSD/PSDTypes.swift",
+        "CompositorTests/CropToCanvasImportTests.swift",
+        "CompositorTests/PSDRoundTripTests.swift"
+      ],
+      "summary": "Merge pull request #111 from MyronKoch/feat/crop-oversized-layers",
+      "status": "esclusa",
+      "priority": "P3",
+      "roadmap_ids": [
+        "PW-U04"
+      ],
+      "reason": "Merge dei cambiamenti gia valutati separatamente; nessun comportamento ulteriore pertinente nel diff letto.",
+      "next_step": "Seguire le decisioni dei commit integrati; non duplicare incarichi.",
+      "verification": "Lettura statica; nessuna compilazione o esecuzione.",
+      "static_evidence": [
+        "Merge dei cambiamenti gia valutati separatamente; nessun comportamento ulteriore pertinente nel diff letto."
+      ],
+      "audit_report": "root.json",
+      "source_url": "https://github.com/robbietilton/Compositor/commit/25d7ca144f64c49647693f8296ac794961dfee86",
+      "required_tests": [],
+      "our_commit": null,
+      "runtime_tested": false,
+      "evaluated_at_utc": "2026-09-24T05:00:22.474304+00:00",
+      "evidence": "evidence/20260924-root.json"
+    },
+    {
+      "source_sha": "8eba077b82fbe232d7a82f158fe4dcdcd110d98d",
+      "summary": "Disegna il contorno animato delle selezioni complesse a dettaglio ridotto quando si allontana lo zoom; ricalcolo in background e cache per scaglioni di zoom.",
+      "status": "da_adattare",
+      "priority": "P2",
+      "roadmap_ids": [
+        "PW-U09",
+        "PW-U16"
+      ],
+      "next_step": "Quando affronteremo le selezioni: adattare il dettaglio del solo contorno con una richiesta attiva e ultima sostituibile, budget temporaneo effettivo e prova di zoom rapido/risposta obsoleta. Confrontare selezione e output immutati, bordi sottili, numero massimo di lavori e picco RAM; nessun incarico ora.",
+      "verification": "Audit statico diff, codice finale e chiamante MagicWand; zero build/test, nessuna prestazione certificata.",
+      "source_paths": [
+        "Compositor/Rendering/EditorCanvas.swift",
+        "Compositor/Rendering/TransformOverlay.swift"
+      ],
+      "static_evidence": [
+        "TransformOverlay.swift:99-138: oltre 20.000 elementi e scale fisica<1, trace asincrono in scaglioni potenza di due; conserva il contorno precedente durante il cambio. Cache legata a identita CGPath e step. Guardie rifiutano risultati obsoleti.",
+        "EditorCanvas.swift:2006-2012: timer 0,12 s salta un tick quando il ridisegno e ancora pending. La selezione reale non viene riscritta: drawSelection usa una copia del percorso visivo, TransformOverlay.swift:283-288.",
+        "TransformOverlay.swift:127-131 annulla il Task wrapper, ma il calcolo parte in Task.detached e traceOutline non osserva cancellazione. Cambi ripetuti possono lasciare calcoli vecchi attivi in parallelo; risultato obsoleto scartato non significa lavoro interrotto. Osservazione statica, nessun sovraccarico riprodotto.",
+        "TransformOverlay.swift:144-169: regione e l'intero bounding box nel canvas, non la sola viewport. Il commento 'al massimo circa 40 MP' non e un tetto: per regione 200 MP e scale=0,75, step=1 e fill=1, quindi mask piena 200 MP, mask small 200 MP e array 200 MB, prima di altri buffer/path. E un esempio aritmetico, non misura RSS.",
+        "Se traceOutline fallisce, try? a riga174 produce nil; righe132-134 svuotano pending ma non memorizzano errore. Il successivo draw puo ritentare lo stesso lavoro. Primo contorno puo restare temporaneamente invisibile. Nessuna garanzia runtime di latenza.",
+        "AppKit/CGContext/CGPath e Task Swift non sono codice portabile diretto. Il tracciatore C richiamato da MagicWand.outline rimane separato; l'ottimizzazione qui modifica solo il disegno.",
+        "Nessun test aggiunto nei due file del commit. MagicWandTests.swift:80 verifica la geometria base del tracciatore, non cache/zoom/cancellazione di questa nuova UI."
+      ],
+      "reason": "Disegna il contorno animato delle selezioni complesse a dettaglio ridotto quando si allontana lo zoom; ricalcolo in background e cache per scaglioni di zoom.",
+      "audit_report": "budget.json",
+      "source_url": "https://github.com/robbietilton/Compositor/commit/8eba077b82fbe232d7a82f158fe4dcdcd110d98d",
+      "required_tests": [
+        "Quando affronteremo le selezioni: adattare il dettaglio del solo contorno con una richiesta attiva e ultima sostituibile, budget temporaneo effettivo e prova di zoom rapido/risposta obsoleta. Confrontare selezione e output immutati, bordi sottili, numero massimo di lavori e picco RAM; nessun incarico ora."
+      ],
+      "our_commit": null,
+      "runtime_tested": false,
+      "evaluated_at_utc": "2026-09-24T05:00:22.474304+00:00",
+      "evidence": "evidence/20260924-budget.json"
+    },
+    {
+      "source_sha": "0534e008a097331b3e987d6ad6c805bbecc8f7de",
+      "summary": "Importa SVG come un unico livello bitmap, renderizzato alla dimensione del canvas oppure a quella dichiarata dal file.",
+      "status": "da_adattare",
+      "priority": "P2",
+      "roadmap_ids": [
+        "PW-U17"
+      ],
+      "next_step": "PW-U17 deve chiamarsi importazione SVG rasterizzata; scegliere il renderer portabile, limiti verificati prima di conversioni/allocazioni e politica risorse offline. Fixture indipendenti con viewBox/dimensioni malformate, trasparenza, font/filtri e rapporti d'aspetto; oggetti SVG modificabili restano un altro lavoro.",
+      "source_paths": [
+        "Compositor/Document/EditorSession.swift",
+        "Compositor/IO/ImageImporter.swift",
+        "Compositor/IO/ProjectStore.swift",
+        "Config/Info.plist"
+      ],
+      "static_evidence": [
+        "EditorSession.swift:770-773 identifica SVG dall'estensione/tipo e passa document.size a decodeSVG. ImageImporter.swift:34-50 usa NSImage/AppKit, disegna una sola volta in un contesto raster e restituisce ImportedImage, poi insert crea un normale ImageLayer.",
+        "Non conserva tracciati, gruppi, testo, stile o XML SVG per modifiche e nuovo rendering. Il ridimensionamento successivo lavora sulla bitmap: questo non costituisce un editor vettoriale tipo Illustrator.",
+        "L'adattamento al canvas può anche ingrandire un'icona; senza documento usa la dimensione dichiarata. I limiti lato/pixel vengono applicati prima del contesto raster ma dopo NSImage(contentsOf:). Mancano una verifica esplicita isFinite prima di Int e una politica visibile nel wrapper su risorse SVG esterne; il comportamento sottostante di macOS resta da verificare, non è dimostrata una vulnerabilità.",
+        "Nessun test viene aggiunto dal commit. Il renderer è macOS-specifico e la fedeltà di viewBox, font, filtri, trasparenza e risorse esterne non è collaudata in questo audit."
+      ],
+      "reason": "Importa SVG come un unico livello bitmap, renderizzato alla dimensione del canvas oppure a quella dichiarata dal file.",
+      "verification": "Lettura statica di diff, chiamanti e test; nessuna esecuzione upstream.",
+      "audit_report": "io.json",
+      "source_url": "https://github.com/robbietilton/Compositor/commit/0534e008a097331b3e987d6ad6c805bbecc8f7de",
+      "required_tests": [
+        "PW-U17 deve chiamarsi importazione SVG rasterizzata; scegliere il renderer portabile, limiti verificati prima di conversioni/allocazioni e politica risorse offline. Fixture indipendenti con viewBox/dimensioni malformate, trasparenza, font/filtri e rapporti d'aspetto; oggetti SVG modificabili restano un altro lavoro."
+      ],
+      "our_commit": null,
+      "runtime_tested": false,
+      "evaluated_at_utc": "2026-09-24T05:00:22.474304+00:00",
+      "evidence": "evidence/20260924-io.json"
+    },
+    {
+      "source_sha": "17d24547ab2a73c884279aef0aee877522b26b74",
+      "source_paths": [
+        "Compositor.xcodeproj/project.pbxproj",
+        "README.md"
+      ],
+      "summary": "Compositor 1.2.10",
+      "status": "esclusa",
+      "priority": "P3",
+      "roadmap_ids": [],
+      "reason": "Versione/feed/distribuzione; metadati e note confrontati separatamente, non nuovo codice da adattare.",
+      "next_step": "Conservare destinazione tag e impronta note; nessun modulo da importare.",
+      "verification": "Lettura statica; nessuna compilazione o esecuzione.",
+      "static_evidence": [
+        "Versione/feed/distribuzione; metadati e note confrontati separatamente, non nuovo codice da adattare."
+      ],
+      "audit_report": "root.json",
+      "source_url": "https://github.com/robbietilton/Compositor/commit/17d24547ab2a73c884279aef0aee877522b26b74",
+      "required_tests": [],
+      "our_commit": null,
+      "runtime_tested": false,
+      "evaluated_at_utc": "2026-09-24T05:00:22.474304+00:00",
+      "evidence": "evidence/20260924-root.json"
+    },
+    {
+      "source_sha": "430620694ab001d80448e0dad44342f108ebbfde",
+      "source_paths": [
+        "appcast.xml"
+      ],
+      "summary": "Publish update feed for Compositor 1.2.10",
+      "status": "esclusa",
+      "priority": "P3",
+      "roadmap_ids": [],
+      "reason": "Versione/feed/distribuzione; metadati e note confrontati separatamente, non nuovo codice da adattare.",
+      "next_step": "Conservare destinazione tag e impronta note; nessun modulo da importare.",
+      "verification": "Lettura statica; nessuna compilazione o esecuzione.",
+      "static_evidence": [
+        "Versione/feed/distribuzione; metadati e note confrontati separatamente, non nuovo codice da adattare."
+      ],
+      "audit_report": "root.json",
+      "source_url": "https://github.com/robbietilton/Compositor/commit/430620694ab001d80448e0dad44342f108ebbfde",
+      "required_tests": [],
+      "our_commit": null,
+      "runtime_tested": false,
+      "evaluated_at_utc": "2026-09-24T05:00:22.474304+00:00",
+      "evidence": "evidence/20260924-root.json"
+    }
+  ],
+  "roadmap_ids": [
+    "PW-U01",
+    "PW-U02",
+    "PW-U03",
+    "PW-U04",
+    "PW-U05",
+    "PW-U06",
+    "PW-U07",
+    "PW-U08",
+    "PW-U09",
+    "PW-U10",
+    "PW-U11",
+    "PW-U12",
+    "PW-U13",
+    "PW-U14",
+    "PW-U15",
+    "PW-U16",
+    "PW-U17"
+  ],
+  "license_blob": "cf9b2a73140b85804e2aeb51cc3db6fa80fc2f0c",
+  "all_pages_received": true,
+  "history_diverged": false,
+  "tag_moves": [],
+  "old_release_changes": [],
+  "runtime_tested": false,
+  "integrated": false
+}

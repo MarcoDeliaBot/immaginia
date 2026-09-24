@@ -1,0 +1,176 @@
+{
+  "audit": "P53 IO Compositor, 2026-09-24",
+  "from_sha": "5d6be3936d8edbf06d20eff0271f2ce8d8e7c4e4",
+  "through_sha": "430620694ab001d80448e0dad44342f108ebbfde",
+  "preserved_checkout": "a19db9011282399785dc18efcfded904627bdcc2",
+  "verification": "Solo lettura statica di diff, chiamanti, test e codice finale con git show/grep. Nessun test, build, GUI o script upstream eseguito; nessun checkout/fetch/import/push. Nessuna integrazione nel prodotto.",
+  "source_line_revision": "430620694ab001d80448e0dad44342f108ebbfde",
+  "quality_steps": [
+    "PSB v2 passa nello stesso parser dei PSD, mantenendo i limiti del documento.",
+    "Testo Photoshop semplice ora modificabile; la correzione successiva elimina il moltiplicatore PPI erroneo.",
+    "PSD/PSB senza record di livello hanno un percorso per l'immagine composita Background.",
+    "SVG entra come bitmap renderizzata una volta da macOS: nessun oggetto vettoriale modificabile.",
+    "Crop oltre budget è una conversione con perdita dichiarata: i pixel fuori tela non vengono importati."
+  ],
+  "commits": [
+    {
+      "source_sha": "b8e3cd1107cc83f67ace2d4c383510fb8ed1cf11",
+      "summary": "Importazione Photoshop Large Document PSB v2 con lunghezze a 64 bit e contatori PackBits a 32 bit.",
+      "paths": [
+        "Compositor/IO/ImageFileDrop.swift",
+        "Compositor/IO/PSD/PSDChannelCoder.swift",
+        "Compositor/IO/PSD/PSDReader.swift",
+        "Compositor/IO/PSD/PSDTypes.swift",
+        "Compositor/IO/ProjectStore.swift",
+        "CompositorTests/PSBImportTests.swift",
+        "CompositorTests/PSDFixture.swift",
+        "CompositorTests/PSDRoundTripTests.swift",
+        "Config/Info.plist"
+      ],
+      "status": "da_adattare",
+      "priority": "P1",
+      "roadmap_ids": [
+        "PW-U04"
+      ],
+      "evidence": [
+        "PSDReader.swift:32-46 accetta header 1 o 2, ma mantiene soltanto RGB a 8 bit e i limiti di lato/superficie. PSB non equivale a supporto dei grandi documenti senza limiti o dei 16/32 bit.",
+        "Il diff allarga le lunghezze di sezione/layer/channel e le chiavi PSB aggiuntive; PSDChannelCoder mantiene soltanto raw e PackBits, non ZIP/ZIP prediction.",
+        "PSBImportTests.swift:35-62 confronta una fixture PSD/PSB sintetica con tre livelli, pixel e maschera; :65-72 rifiuta un canvas troppo largo; :75-83 verifica LMsk a lunghezza ampia seguito dal nome Unicode. Test letti, non eseguiti; non sono un corpus Adobe indipendente.",
+        "Rischio statico concreto: PSDReader.swift:69 checkedLength ammette un valore fino a Int.max; :70 calcola cursor.offset + layerSection senza addizione controllata o bound sui byte disponibili. Il nuovo campo PSB a 64 bit rende raggiungibile questo estremo. Non è un crash riprodotto; i nuovi test non coprono lunghezze ostili/troncate."
+      ],
+      "next_step": "Prima di adattare PW-U04: addizioni di offset controllate e limiti rispetto al file, prove negative 64 bit/troncamento, corpus PSD e PSB reale indipendente con gruppi/maschere; rifiuto esplicito 16/32 bit e compressioni non supportate. Nessuna promessa di roundtrip PSD/PSB in uscita."
+    },
+    {
+      "source_sha": "b8cce6e10e6e11326510e3123490615649291812",
+      "summary": "Importa il testo Photoshop orizzontale semplice come testo modificabile, invece di soli pixel.",
+      "paths": [
+        "Compositor/IO/PSD/PSDDocumentBuilder.swift",
+        "Compositor/IO/PSD/PSDReader.swift",
+        "Compositor/IO/PSD/PSDText.swift",
+        "Compositor/IO/PSD/PSDTypes.swift",
+        "CompositorTests/PSDFixture.swift",
+        "CompositorTests/PSDRoundTripTests.swift",
+        "README.md"
+      ],
+      "status": "da_adattare",
+      "priority": "P1",
+      "roadmap_ids": [
+        "PW-U04",
+        "PW-U08"
+      ],
+      "evidence": [
+        "PSDText.swift:34-83 legge TySh/EngineData, contenuto, posizione e frame; :108-131 ammette scala uniforme e rotazione, con tolleranza 2%. Verticale, shear/scalatura non uniforme oltre tolleranza e frame non rappresentabili ritornano al raster.",
+        "PSDText.swift:134-178 conserva soltanto il primo stile e il primo allineamento di paragrafo; segnala stili successivi differenti, faux bold/italic, warp omesso e giustificazione convertita a sinistra. :29-31 segnala il font assente, reso col font di sistema. Non è fedeltà tipografica Photoshop completa.",
+        "PSDDocumentBuilder.swift:32-40 e 88-105 prova a renderizzare col motore testo locale e crea LayerText; in caso di fallimento usa il raster originario e aggiunge una nota. Il raster originale del livello non è un riferimento visivo conservato separatamente quando la conversione live riesce.",
+        "PSDRoundTripTests.swift:581-611 costruisce un TySh sintetico, passa nel reader e verifica liveText; il controllo di posizione ammette uno scarto inferiore a 80 pixel, dunque non certifica precisione visiva. :622-707 verifica note, box, fallback, font mancante e rotazione, senza un confronto pixel contro Photoshop."
+      ],
+      "next_step": "Adattare insieme a fa2b342: corpus indipendente con font disponibili/assenti, testi misti, paragrafi, baseline, tracking, leading e rotazione; confronto visivo/metriche strette; scelta esplicita fra aspetto fedele raster e modificabilità semplificata. Salvare e riaprire nel formato nativo senza perdere metadati."
+    },
+    {
+      "source_sha": "fa2b34277ed9b62890b587fef4b6fdf084162708",
+      "summary": "Corregge la dimensione del testo importato: usa la matrice, non moltiplica di nuovo per PPI; migliora le note sui cambi di stile e rifiuta box troppo grandi.",
+      "paths": [
+        "Compositor/IO/PSD/PSDReader.swift",
+        "Compositor/IO/PSD/PSDText.swift",
+        "CompositorTests/PSDFixture.swift",
+        "CompositorTests/PSDRoundTripTests.swift"
+      ],
+      "status": "da_adattare",
+      "priority": "P1",
+      "roadmap_ids": [
+        "PW-U04",
+        "PW-U08"
+      ],
+      "evidence": [
+        "PSDText.swift:108-123 fissa pixelScale = scaleX e rimuove il parametro resolution; i PPI rimangono metadati di stampa. :70-76 restituisce nil se il frame di paragrafo non può essere conservato, evitando di convertirlo silenziosamente in testo senza box.",
+        "La signature degli stili ora include leading, autoLeading e scale H/V: serve a riconoscere differenze fra run, non a conservare tutte le scale e tutti gli stili.",
+        "PSDRoundTripTests.swift:614-619 prova dimensioni con matrice identità e scala 2; la prova è sul parser TySh, senza un documento completo a 300 PPI nonostante il commento. :633-638 prova note per leading/scale differenti; :649-662 verifica box enorme lasciato raster con nota. Test letti, non eseguiti."
+      ],
+      "next_step": "Trattare come correzione obbligatoria del donor testo, non come funzione separata: aggiungere file reali identici a 72/300 PPI e matrice scalata, confronto di baseline/frame e prova del fallback senza perdita silenziosa."
+    },
+    {
+      "source_sha": "e6bcfa102507fb632ff661e37e30e4a861a94e67",
+      "summary": "Recupera PSD/PSB con solo Background importando l'immagine composita quando non esistono record di livello.",
+      "paths": [
+        "Compositor/Document/EditorSession.swift",
+        "Compositor/IO/ImageImporter.swift"
+      ],
+      "status": "da_adattare",
+      "priority": "P1",
+      "roadmap_ids": [
+        "PW-U04"
+      ],
+      "evidence": [
+        "EditorSession.swift:778-786: dopo il reader, parsed.layers.isEmpty porta a decode(flattenedPhotoshop: true), inserisce un'immagine e prosegue. Colma il caso background-only segnalato nel precedente audit; non ricrea livelli assenti.",
+        "ImageImporter.swift:53-83 permette i tipi Photoshop solo per questo fallback, delega il composito a ImageIO e produce RGBA8 sRGB tramite CoreImage. PSDReader precede il fallback e continua a rifiutare profondità/modalità non ammesse.",
+        "Il commit non aggiunge test. Il supporto concreto del composito PSB da ImageIO e le differenze fra versioni macOS non sono dimostrati da lettura statica. Il codice non fornisce una soluzione portabile Windows/Linux."
+      ],
+      "next_step": "Chiudere il precedente caso mancante solo con fixture background-only PSD e PSB reali, dimensioni/alpha/profilo verificati; scegliere decoder portabile e conservare i metadati nel progetto nativo. Non usare composito vuoto come successo generico."
+    },
+    {
+      "source_sha": "1fcf854db1b798110b39773b6fdfa14bbbcc7c66",
+      "summary": "Se il documento supera il budget, ritaglia livelli e maschere al canvas durante la decodifica e segnala i pixel non importati.",
+      "paths": [
+        "Compositor/IO/PSD/PSDChannelCoder.swift",
+        "Compositor/IO/PSD/PSDDocumentBuilder.swift",
+        "Compositor/IO/PSD/PSDReader.swift",
+        "Compositor/IO/PSD/PSDTypes.swift",
+        "CompositorTests/CropToCanvasImportTests.swift",
+        "CompositorTests/PSDRoundTripTests.swift"
+      ],
+      "status": "da_valutare",
+      "priority": "P1",
+      "roadmap_ids": [
+        "PW-U04"
+      ],
+      "evidence": [
+        "PSDReader.swift:82-86: se l'intero batch non passa fitsBudget, ritaglia tutte le immagini/maschere fuori tela e verifica di nuovo. Se il budget passa, il contenuto fuori tela è conservato. Il fallback non equivale a importazione senza perdita.",
+        "PSDChannelCoder produce un piano finale ritagliato raw/PackBits. I pixel eliminati non entrano negli asset: allargando poi il canvas non possono ricomparire; un livello totalmente esterno può rimanere senza immagine.",
+        "PSDDocumentBuilder.swift:28-30 aggiunge una conversione per ciascun livello ritagliato; EditorSession.swift:794 attende finishPSDReading prima di inserire. È quindi una perdita dichiarata nel percorso di conferma conversioni, non un crop silenzioso nel documento già aperto.",
+        "CropToCanvasImportTests.swift:55-104 verifica conservazione senza crop, pixel e maschere ritagliati, rifiuto residuo e livello esterno vuoto; :107-118 confronta slice indipendente dei risultati raw e PackBits PSD/PSB. Sono fixture sintetiche e test letti, non eseguiti.",
+        "Limite memoria statico: unpackRLE(...crop:) crea ancora counts di sourceHeight e rowBuffer di sourceWidth, mentre fitsBudget controlla le dimensioni già ritagliate. Record di layer con dimensioni sorgenti estreme possono quindi richiedere buffer fuori dal budget del crop; non è una garanzia di memoria stretta e non è stato riprodotto un esaurimento RAM."
+      ],
+      "next_step": "Decidere prima la politica di Immaginia: rifiutare mantenendo intatto il sorgente oppure chiedere esplicitamente una copia ridotta con perdita. Per l'adattamento confrontare pixel conservati, maschere disallineate, gruppi/clipping, livelli interamente esterni, annullamento e save-reopen; non chiamare questa tecnica master non distruttivo. Limitare anche dimensioni sorgenti, tabella righe e scratch buffer RLE prima delle allocazioni; prove ostili bounded."
+    },
+    {
+      "source_sha": "0534e008a097331b3e987d6ad6c805bbecc8f7de",
+      "summary": "Importa SVG come un unico livello bitmap, renderizzato alla dimensione del canvas oppure a quella dichiarata dal file.",
+      "paths": [
+        "Compositor/Document/EditorSession.swift",
+        "Compositor/IO/ImageImporter.swift",
+        "Compositor/IO/ProjectStore.swift",
+        "Config/Info.plist"
+      ],
+      "status": "da_adattare",
+      "priority": "P2",
+      "roadmap_ids": [
+        "PW-U17"
+      ],
+      "evidence": [
+        "EditorSession.swift:770-773 identifica SVG dall'estensione/tipo e passa document.size a decodeSVG. ImageImporter.swift:34-50 usa NSImage/AppKit, disegna una sola volta in un contesto raster e restituisce ImportedImage, poi insert crea un normale ImageLayer.",
+        "Non conserva tracciati, gruppi, testo, stile o XML SVG per modifiche e nuovo rendering. Il ridimensionamento successivo lavora sulla bitmap: questo non costituisce un editor vettoriale tipo Illustrator.",
+        "L'adattamento al canvas può anche ingrandire un'icona; senza documento usa la dimensione dichiarata. I limiti lato/pixel vengono applicati prima del contesto raster ma dopo NSImage(contentsOf:). Mancano una verifica esplicita isFinite prima di Int e una politica visibile nel wrapper su risorse SVG esterne; il comportamento sottostante di macOS resta da verificare, non è dimostrata una vulnerabilità.",
+        "Nessun test viene aggiunto dal commit. Il renderer è macOS-specifico e la fedeltà di viewBox, font, filtri, trasparenza e risorse esterne non è collaudata in questo audit."
+      ],
+      "next_step": "PW-U17 deve chiamarsi importazione SVG rasterizzata; scegliere il renderer portabile, limiti verificati prima di conversioni/allocazioni e politica risorse offline. Fixture indipendenti con viewBox/dimensioni malformate, trasparenza, font/filtri e rapporti d'aspetto; oggetti SVG modificabili restano un altro lavoro."
+    }
+  ],
+  "outcome": {
+    "reviewed": 6,
+    "da_adattare": 5,
+    "da_valutare": 1,
+    "runtime_verified": 0,
+    "integrated": 0
+  },
+  "continuity": {
+    "objective": "P53 audit statico bounded dei sei commit IO",
+    "constraints": [
+      "Unico rapporto autorizzato sotto work/p53-compositor/io.json; nessun file prodotto o stato operativo modificato"
+    ],
+    "completed": [
+      "Diff, chiamanti, prove e finale letti",
+      "Limiti SVG, testo e crop descritti separatamente dal collaudo"
+    ],
+    "next_step": "Root integra le decisioni nel monitor e decide la notifica; nessuna implementazione avviata"
+  }
+}

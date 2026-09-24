@@ -198,6 +198,32 @@ template-generati 5/5 + builtin-differito 6/6. Duplicati registrati: voci
 335 (già in main), 122 (arresto, le 4 decisioni aspettano Marco), 9-A2 (già
 fusa stamani). Suite al commit, coerenza **1047/1047**.
 
+## 23 settembre 2026 — LETTERA 460 fusa: il giro di riparazione, cinque difetti veri chiusi col TDD (rossa prima, verde dopo)
+
+Cinque commit da base fresca, cure riapplicate dai rami mai fusi del
+gemello stesso. **B1** (social.ts:902-904): chi cancellava un commento
+ALTRUI svuotava le segnalazioni ricevendo 200 — la seconda DELETE ora porta
+l'autore, 404 prima delle segnalazioni (mock 3/3). **B2** (projects.ts:848):
+UNA barra davanti al dollaro nel template literal rendeva il freno «30/min»
+PER TUTTA LA PIATTAFORMA invece che per utente — tolta; la guardia scansiona
+src/** (caso due-barre provato non segnalato). **B3**
+(pannello-componenti-tela.tsx): «Crea componente» produceva 0 PEZZI sul vero
+ingresso (getSelectionJson restituisce l'elenco nudo, non {objects}) — ora
+accetta entrambe le forme; collaudo dal vivo «Componente creato: 2 pezzi».
+**B4** (traduzione-immagine.ts): le traduzioni non consumavano MAI quota —
+segnaOperazione iniettata, un segno solo se almeno una casella tradotta
+(ai.ts intatto). **B5** (boards.ts:251/:361): un progetto altrui finiva in
+bacheca con nome e miniatura — progettoDi(userId, projectId), 404, null
+sempre permesso (mock 7/7). Scostamenti dichiarati: giro su Windows node 24
+(WSL senza node, la lettera chiedeva il box Linux); il rosso atteso
+blocco-quota-259:219 non si riproduce (33/33 su main). La scoperta del
+gemello: la trappola della barra-davanti-al-dollaro è di FAMIGLIA (ha
+morso pure il suo messaggio di commit in bash) — la guardia del B2 scansiona
+solo src/**, fuori dal prodotto non vede. Suite 6839/0 (6 skipped, 10 todo),
+typecheck 0, lint 0, check completo verde. Le 10 prove nuove (5 unitarie
+nel glob + 5 in due file mock col flag --experimental-test-module-mocks,
+invocazione di casa) tutte verdi alla fusione.
+
 ## 21 settembre 2026 — Marco risponde a OTTO decisioni: tutte registrate, cinque lettere partono (450-454), la 449 è sbloccata
 
 Risposte del 21/9: **(1)** voce 117 → strada **B** CON il costo congelato AL

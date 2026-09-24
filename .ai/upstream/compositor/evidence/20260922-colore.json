@@ -1,0 +1,182 @@
+{
+  "schema_version": 1,
+  "date": "2026-09-22",
+  "scope": "colore, fusioni, regolazioni",
+  "upstream": "https://github.com/robbietilton/Compositor",
+  "baseline": "c39da13b5db11bc8678ec04a7a748e1e0a589244",
+  "observed": "609dbeae2ef68ef4fc82d67e4981a49852eb6e13",
+  "checkout_unchanged": "a19db9011282399785dc18efcfded904627bdcc2",
+  "method": "Solo git show/diff/grep statici sugli SHA; nessuna compilazione, test, app o script upstream eseguiti.",
+  "integration": {
+    "integrated": false,
+    "integrated_sha": null,
+    "product_changed": false,
+    "queue_updated": false
+  },
+  "license": {
+    "observed": "MIT, Copyright(c)2026 Wonder Assembly LLC",
+    "changed_in_delta": false,
+    "new_nonapple_dependencies_in_scoped_C": [],
+    "source": "https://github.com/robbietilton/Compositor/blob/609dbeae2ef68ef4fc82d67e4981a49852eb6e13/LICENSE",
+    "limitation": "Nessun audit esaustivo dipendenze/asset; nessun riuso effettuato."
+  },
+  "summary": {
+    "requested_commits": 5,
+    "independent_changes": 4,
+    "merge_duplicates": 1,
+    "portable_additions": "2 funzioni C,91 righe C aggiunte,14 righe header aggiunte",
+    "local_runtime_verification": false
+  },
+  "commits": [
+    {
+      "sha": "121a15f08b2d0dedd143512cda079f8846d08339",
+      "title": "Color Dodge e Color Burn nello spazio sRGB",
+      "classification": "da adattare",
+      "priority": "P1 quando si introduce il compositing",
+      "dedup_key": "blend-dodge-burn-srgb",
+      "sources": [
+        "https://github.com/robbietilton/Compositor/commit/121a15f08b2d0dedd143512cda079f8846d08339",
+        "https://github.com/robbietilton/Compositor/blob/609dbeae2ef68ef4fc82d67e4981a49852eb6e13/Compositor/Rendering/SeparableBlend.swift",
+        "https://github.com/robbietilton/Compositor/blob/609dbeae2ef68ef4fc82d67e4981a49852eb6e13/CompositorTests/LayerAppearanceTests.swift#L71"
+      ],
+      "observed": [
+        "CIContext ora imposta workingColorSpace allo stesso sRGB dei buffer; cambiamento Swift/CoreImage, nessun kernel C nuovo.",
+        "Test numerico preesistente per nove modi, inclusi Dodge/Burn, mantiene gli attesi e aggiunge solo diagnosi più chiara."
+      ],
+      "portability": "Trasferire la scelta esplicita dello spazio e le regressioni al compositing C++/Skia; CoreImage/CGContext non sono riusabili multipiattaforma.",
+      "risks": [
+        "Non basta lo stesso nome del modo: spazio, alfa e ordine backdrop/source devono coincidere.",
+        "I test esistenti usano grigi opachi per Dodge/Burn: non dimostrano tutta la casistica colore/alfa."
+      ],
+      "next_step": "Prima di assegnare le fusioni, congelare casi sRGB opachi e alfa parziale, incluso source0.8/backdrop0.4: Dodge1 e Burn0.25. Nessuna modifica al banco C attuale."
+    },
+    {
+      "sha": "f6a74c974a2fc054cb501c6b075be99ccecea74c",
+      "title": "Levels elimina doppia conversione alfa Swift+C",
+      "classification": "da adattare",
+      "priority": "P1 al confine dei futuri kernel",
+      "dedup_key": "levels-single-alpha-conversion",
+      "sources": [
+        "https://github.com/robbietilton/Compositor/commit/f6a74c974a2fc054cb501c6b075be99ccecea74c",
+        "https://github.com/robbietilton/Compositor/blob/609dbeae2ef68ef4fc82d67e4981a49852eb6e13/Compositor/Document/Levels.swift",
+        "https://github.com/robbietilton/Compositor/blob/609dbeae2ef68ef4fc82d67e4981a49852eb6e13/Compositor/Rendering/LevelsPixels.c"
+      ],
+      "observed": [
+        "Rimossi due cicli Swift di divisione/moltiplicazione alfa: levels_apply li esegue già.",
+        "LevelsPixels.c non cambia in questo fix. Il test mantiene atteso [64,96,128,128] per inversione del premoltiplicato [64,32,0,128], aggiungendo messaggio."
+      ],
+      "portability": "Il kernel C resta candidato portabile; il fix è una regola del chiamante, non un nuovo algoritmo da incollare.",
+      "risks": [
+        "Duplicare unpremultiply/premultiply nell'adattatore ricrea il difetto sui bordi semitrasparenti.",
+        "Il kernel lavora su RGBA8 premoltiplicato: non applicarlo direttamente agli originali straight/16bit."
+      ],
+      "next_step": "Associare al futuro adattatore un test indipendente alfa0/64/128/255 e inversione; dichiarare un solo proprietario della conversione e preservare l'originale."
+    },
+    {
+      "sha": "b5cb4facf6b7ff15d9904e935dbe0203577cbb03",
+      "title": "Merge PR34 ripristino test e due cure",
+      "classification": "esclusa",
+      "priority": "nessuna voce funzionale duplicata",
+      "dedup_key": "merge-pr34-container",
+      "sources": [
+        "https://github.com/robbietilton/Compositor/commit/b5cb4facf6b7ff15d9904e935dbe0203577cbb03",
+        "https://github.com/robbietilton/Compositor/pull/34"
+      ],
+      "observed": [
+        "È merge dei fix121a15f/f6a74c9 più compilazione/adeguamenti test a642165 e7c4512a.",
+        "Nel territorio colore non è una terza cura indipendente."
+      ],
+      "duplicate_of": [
+        "121a15f08b2d0dedd143512cda079f8846d08339",
+        "f6a74c974a2fc054cb501c6b075be99ccecea74c"
+      ],
+      "portability": "Nessun riuso separato del merge.",
+      "risks": [
+        "La descrizione della PR non certifica un'esecuzione locale della suite."
+      ],
+      "next_step": "Conservare come provenienza, senza raddoppiare coda o conteggio integrazioni."
+    },
+    {
+      "sha": "0d31ccb7fc1bf5e1e4055fdc9528ccc6fc18e7da",
+      "title": "Invert, Black & White e Color Balance",
+      "classification": "da valutare",
+      "priority": "P2, dopo il ponte raster e con incarico regolazioni",
+      "dedup_key": "adjustments-bw-colorbalance-invert",
+      "sources": [
+        "https://github.com/robbietilton/Compositor/commit/0d31ccb7fc1bf5e1e4055fdc9528ccc6fc18e7da",
+        "https://github.com/robbietilton/Compositor/blob/609dbeae2ef68ef4fc82d67e4981a49852eb6e13/Compositor/Rendering/AdjustPixels.c#L101",
+        "https://github.com/robbietilton/Compositor/blob/609dbeae2ef68ef4fc82d67e4981a49852eb6e13/Compositor/Rendering/AdjustPixels.c#L160",
+        "https://github.com/robbietilton/Compositor/blob/609dbeae2ef68ef4fc82d67e4981a49852eb6e13/Compositor/Document/LayerAdjustment.swift",
+        "https://github.com/robbietilton/Compositor/blob/609dbeae2ef68ef4fc82d67e4981a49852eb6e13/CompositorTests/AdjustmentLayerTests.swift#L119"
+      ],
+      "observed": [
+        "Due nuove funzioni C,91 righe aggiunte a AdjustPixels.c e14 all'header: bianco/nero a6 famiglie con tinta e bilanciamento ombre/mezzi toni/luci; solo math.h/stdint/stddef, nessuna API Apple nel C.",
+        "Invert usa il percorso PixelInvert già esistente; tre tipi di livello live, B/W e Balance anche come filtri sui pixel.",
+        "Swift valida parametri finiti/intervalli e costruisce un buffer premoltiplicato mediante CGContext. I due kernel cambiano in-place RGB e mantengono alfa; alfa0 viene saltata.",
+        "Nuove impostazioni Codable opzionali con default; nuovi casi enum a stringa. Test nuovi per Invert e editor/annulla/serializzazione impostazioni; non trovati golden numerici dei due nuovi kernel."
+      ],
+      "portability": "C riusabile selettivamente dopo wrapper con stride/capacità/overflow/parametri controllati. UI, CGImage e integrazione livelli Swift vanno adattati, non importati.",
+      "risks": [
+        {
+          "kind": "deduzione statica non eseguita",
+          "detail": "Preserve Luminosity usa rapporto prima/dopo poi clipping: sul bianco con highlightCyanRed=-100 si ottiene circa RGB[97,255,255], luminosità pesata circa0.815 anziché1. La promessa assoluta non è garantita; serve riproduzione prima di adottare."
+        },
+        {
+          "kind": "copertura",
+          "detail": "Equivalenza Photoshop dichiarata nei commenti, non dimostrata da golden versionati individuati per BW/Balance."
+        },
+        {
+          "kind": "ABI",
+          "detail": "Funzioni C interne senza capacità buffer, guardie null/overflow o validazione NaN proprie; la validazione Swift non si trasferisce automaticamente."
+        },
+        {
+          "kind": "persistenza",
+          "detail": "Il formato progetto resta versione8: il nuovo lettore può usare default dei campi opzionali, ma vecchi lettori non conoscono nuovi valori enum. Non copiare questa strategia senza politica di compatibilità."
+        }
+      ],
+      "parts": [
+        {
+          "feature": "Black & White",
+          "classification": "da adattare dopo prove"
+        },
+        {
+          "feature": "Color Balance",
+          "classification": "da valutare: conservazione luminosità da verificare"
+        },
+        {
+          "feature": "Invert live",
+          "classification": "rinviata al modello livelli/regolazioni"
+        }
+      ],
+      "next_step": "Un futuro banco kernel indipendente: RGB primari/secondari/grigi, tinta0/360, alfa0/64/128/255, padding, estremi pesi e preservazione luminosità. Poi decidere algoritmo e adattatore; nessuna attività al ponte FOTO001C."
+    },
+    {
+      "sha": "09a65dbff5a9b3da666da467bea187537fbb1b9a",
+      "title": "Dieci nuove fusioni, gruppi menu e chiavi PSD",
+      "classification": "rinviata",
+      "priority": "P2 quando esiste il compositing multilivello",
+      "dedup_key": "ten-blend-modes-and-psd-keys",
+      "sources": [
+        "https://github.com/robbietilton/Compositor/commit/09a65dbff5a9b3da666da467bea187537fbb1b9a",
+        "https://github.com/robbietilton/Compositor/blob/609dbeae2ef68ef4fc82d67e4981a49852eb6e13/Compositor/Document/LayerAppearance.swift",
+        "https://github.com/robbietilton/Compositor/blob/609dbeae2ef68ef4fc82d67e4981a49852eb6e13/Compositor/Rendering/SeparableBlend.swift",
+        "https://github.com/robbietilton/Compositor/blob/609dbeae2ef68ef4fc82d67e4981a49852eb6e13/Compositor/IO/PSD/PSDTypes.swift",
+        "https://github.com/robbietilton/Compositor/blob/609dbeae2ef68ef4fc82d67e4981a49852eb6e13/CompositorTests/LayerAppearanceTests.swift#L71"
+      ],
+      "observed": [
+        "Linear Burn, Linear Dodge(Add), Hard Light, Vivid Light, Linear Light, Pin Light, Hard Mix, Exclusion, Subtract e Divide; i primi dati persistono tramite enum Codable a stringa.",
+        "Hard Light/Exclusion usano CoreGraphics; otto nuovi modi vanno a CoreImage attraverso needsSurface. Canvas, export e maschere live aggiornano il chiamante.",
+        "Menu AppKit raggruppato; dieci chiavi PSD riconosciute. Dissolve/Darker Color/Lighter Color restano non supportati e producono conversione Normal segnalata.",
+        "La lista numerica di LayerAppearanceTests resta quella dei nove modi precedenti. I test PSD sostituiscono Vivid Light con Dissolve per continuare a provare il fallback; non certificano numericamente tutti i nuovi modi."
+      ],
+      "portability": "Elenco, formule/semantica e codici PSD sono riferimenti. L'implementazione CoreImage/CGContext va riscritta in C++/Skia; nessun nuovo kernel C per le fusioni.",
+      "risks": [
+        "Se SeparableBlend.draw fallisce per contesto non bitmap/filtro/superficie, i chiamanti proseguono; per gli otto nuovi modi cgMode è Normal. È un fallback silenzioso dedotto dal codice, non un crash riprodotto.",
+        "Il percorso crea snapshot e superficie dell'intero canvas per livello: non adottarlo come architettura a tessere/budget senza misure.",
+        "Le verifiche numeriche nel messaggio commit non equivalgono a test eseguiti dal monitor; aggiungere colori asimmetrici, alfa e divisore0 prima di riuso.",
+        "Nuovi enum dentro formato8: compatibilità dei lettori precedenti da gestire esplicitamente."
+      ],
+      "next_step": "Rinviare implementazione; al momento delle fusioni fissare sRGB/alfa/ordine operandi, golden per tutti10 e politica di errore senza Normal nascosto; riferimenti PSD da coordinare con il relativo audit."
+    }
+  ]
+}

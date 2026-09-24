@@ -1,0 +1,356 @@
+{
+  "observed_at_utc": "2026-09-22T07:18:30.223033+00:00",
+  "default_branch": "main",
+  "observed_sha": "609dbeae2ef68ef4fc82d67e4981a49852eb6e13",
+  "all_pages_received": true,
+  "release_pages": 1,
+  "releases": [
+    {
+      "id": 393420457,
+      "tag": "v1.2.2",
+      "tag_commit": "e3fbdd1715500d965e15c7701099f146cdde1c1d",
+      "name": "Compositor 1.2.2",
+      "created_at": "2026-09-22T02:37:42Z",
+      "published_at": "2026-09-22T02:40:06Z",
+      "updated_at": "2026-09-22T02:40:06Z",
+      "prerelease": false,
+      "draft": false,
+      "target_commitish": "main",
+      "body_sha256": "24d8fafee2fec6ac25a4403966915a32d504eb4dbf92f2492c5af6c708c88265"
+    },
+    {
+      "id": 393338179,
+      "tag": "v1.2.1",
+      "tag_commit": "12bb77c6fd92e0204ac2b2da0d511f82d18619e5",
+      "name": "Compositor 1.2.1",
+      "created_at": "2026-09-21T22:23:41Z",
+      "published_at": "2026-09-21T22:31:55Z",
+      "updated_at": "2026-09-21T22:31:55Z",
+      "prerelease": false,
+      "draft": false,
+      "target_commitish": "main",
+      "body_sha256": "695e3dad336849c4ff9f9a93572a7303999eedc50b91c722b23a2c0f8fa63c4d"
+    },
+    {
+      "id": 393148429,
+      "tag": "v1.2.0",
+      "tag_commit": "28855e684d0b99dd23f6505af718a342cb3af3d2",
+      "name": "Compositor 1.2.0",
+      "created_at": "2026-09-21T17:15:18Z",
+      "published_at": "2026-09-21T17:17:44Z",
+      "updated_at": "2026-09-21T17:17:44Z",
+      "prerelease": false,
+      "draft": false,
+      "target_commitish": "main",
+      "body_sha256": "74b24b42f0cac0a7528310f61490d8cd94e7bcea54e1943d024800b8e6c91ea1"
+    },
+    {
+      "id": 392716068,
+      "tag": "v1.1.8",
+      "tag_commit": "886d178fedf806712ff26bf479c9b26dbef3ead7",
+      "name": "Compositor 1.1.8",
+      "created_at": "2026-09-21T05:31:36Z",
+      "published_at": "2026-09-21T05:34:17Z",
+      "updated_at": "2026-09-21T05:34:17Z",
+      "prerelease": false,
+      "draft": false,
+      "target_commitish": "main",
+      "body_sha256": "ad1b166ccd99b91f748b6101e0ac2e2d2e18dda4d6580f03593fa83200a97724"
+    },
+    {
+      "id": 392692010,
+      "tag": "v1.1.7",
+      "tag_commit": "3e4fd6aee68a27616982082e61e4ea5670ff5d33",
+      "name": "Compositor 1.1.7",
+      "created_at": "2026-09-21T04:14:39Z",
+      "published_at": "2026-09-21T04:17:03Z",
+      "updated_at": "2026-09-21T04:17:03Z",
+      "prerelease": false,
+      "draft": false,
+      "target_commitish": "main",
+      "body_sha256": "b754376c81c47e06347ee373bf015a8ce60d90b4779492c92d90b4156e7e7a56"
+    },
+    {
+      "id": 392643855,
+      "tag": "v1.1.6",
+      "tag_commit": "391042d941e5d31eef2000186e29379c604326e7",
+      "name": "Compositor 1.1.6",
+      "created_at": "2026-09-21T01:33:42Z",
+      "published_at": "2026-09-21T01:35:56Z",
+      "updated_at": "2026-09-21T01:35:56Z",
+      "prerelease": false,
+      "draft": false,
+      "target_commitish": "main",
+      "body_sha256": "7208022ca4ef5c5d541e73e7debc14c5209ddf5ec07c8cd6a971f7fdb89ad8f9"
+    },
+    {
+      "id": 392630123,
+      "tag": "v1.1.5",
+      "tag_commit": "9f49d67f58b93411c103769511111dbda3031dd4",
+      "name": "Compositor 1.1.5",
+      "created_at": "2026-09-21T00:43:49Z",
+      "published_at": "2026-09-21T00:46:23Z",
+      "updated_at": "2026-09-21T00:46:23Z",
+      "prerelease": false,
+      "draft": false,
+      "target_commitish": "main",
+      "body_sha256": "5e5c9dbf15048532d6dbdaddeadf8e6becbd0a9da79629fb01a8afc1b2fdb399"
+    },
+    {
+      "id": 392596556,
+      "tag": "v1.1.4",
+      "tag_commit": "f8e54b3bdcd05ae7142cb202c201488d06254dd9",
+      "name": "Compositor 1.1.4",
+      "created_at": "2026-09-20T22:30:52Z",
+      "published_at": "2026-09-20T22:33:03Z",
+      "updated_at": "2026-09-20T22:33:03Z",
+      "prerelease": false,
+      "draft": false,
+      "target_commitish": "main",
+      "body_sha256": "6674276df6f6754642b6170688e3132b55a93e3a39e69fddf5f0ba18e12cc14c"
+    },
+    {
+      "id": 392560775,
+      "tag": "v1.1.3",
+      "tag_commit": "827847c23d1d6477ae7d6811d609e62cdbb4278d",
+      "name": "Compositor 1.1.3",
+      "created_at": "2026-09-20T20:14:37Z",
+      "published_at": "2026-09-20T20:17:11Z",
+      "updated_at": "2026-09-20T20:17:11Z",
+      "prerelease": false,
+      "draft": false,
+      "target_commitish": "main",
+      "body_sha256": "f91674dd21bd8409e207cc1ea086e51a658283ecfd2cf2c9d38704fc4420f088"
+    },
+    {
+      "id": 392548134,
+      "tag": "v1.1.2",
+      "tag_commit": "e521ca0cb633c499b028deca5413798133e7dfa6",
+      "name": "Compositor 1.1.2",
+      "created_at": "2026-09-20T19:29:00Z",
+      "published_at": "2026-09-20T19:31:32Z",
+      "updated_at": "2026-09-20T19:31:32Z",
+      "prerelease": false,
+      "draft": false,
+      "target_commitish": "main",
+      "body_sha256": "cd3bf4e253f2080b0f31d8ef9f40eb7cfaca7dee5bf4a3bbe123b6658bcfe200"
+    },
+    {
+      "id": 392543726,
+      "tag": "v1.1.1",
+      "tag_commit": "2e8ebd7f858631c16ba401e0b1fd20d02a47786c",
+      "name": "Compositor 1.1.1",
+      "created_at": "2026-09-20T19:10:28Z",
+      "published_at": "2026-09-20T19:13:26Z",
+      "updated_at": "2026-09-20T19:13:26Z",
+      "prerelease": false,
+      "draft": false,
+      "target_commitish": "main",
+      "body_sha256": "475c92dec795b4d7b3f6a6c6b22e7e59d84fea8abd8da4c08561b6f13d13067c"
+    },
+    {
+      "id": 392498398,
+      "tag": "v1.1",
+      "tag_commit": "cdd8eb6a075e0c746cce551365d1e8a03ef7e9a0",
+      "name": "Compositor 1.1",
+      "created_at": "2026-09-20T16:35:43Z",
+      "published_at": "2026-09-20T16:38:08Z",
+      "updated_at": "2026-09-20T16:38:08Z",
+      "prerelease": false,
+      "draft": false,
+      "target_commitish": "main",
+      "body_sha256": "620d8260955841fcae5cbc091c1d07295200e76deef098ccd7db3560ceef8bf9"
+    },
+    {
+      "id": 391509014,
+      "tag": "v1.0.4",
+      "tag_commit": "8fed2e77b7b16026f2d951759fa40ab68bf2aa11",
+      "name": "Compositor 1.0.4",
+      "created_at": "2026-09-18T13:43:49Z",
+      "published_at": "2026-09-18T13:45:44Z",
+      "updated_at": "2026-09-18T13:45:44Z",
+      "prerelease": false,
+      "draft": false,
+      "target_commitish": "main",
+      "body_sha256": "67a20d3aaa312539aed3a17ee1e015195995f4a1fe93b09419065e95b0fc62b7"
+    },
+    {
+      "id": 390869445,
+      "tag": "v1.0.3",
+      "tag_commit": "89dfb565a91f1dee4bc0830e43869a1cd2208166",
+      "name": "Compositor 1.0.3",
+      "created_at": "2026-09-17T16:10:55Z",
+      "published_at": "2026-09-17T16:12:06Z",
+      "updated_at": "2026-09-17T16:12:06Z",
+      "prerelease": false,
+      "draft": false,
+      "target_commitish": "main",
+      "body_sha256": "4dc3e1d0270209c111f461acd16de6dcb5aa93fd86599e55bf2ce51a002502b6"
+    },
+    {
+      "id": 390329673,
+      "tag": "v1.0.2",
+      "tag_commit": "2ef78cfc9d71ffb67a0bccaae7a64c15117b6a94",
+      "name": "Compositor 1.0.2",
+      "created_at": "2026-09-16T23:05:08Z",
+      "published_at": "2026-09-16T23:07:09Z",
+      "updated_at": "2026-09-16T23:07:09Z",
+      "prerelease": false,
+      "draft": false,
+      "target_commitish": "main",
+      "body_sha256": "0593dedc2a43e35172cb930500911d85881d3782d305322a34aa7ed29cda83ad"
+    },
+    {
+      "id": 390309320,
+      "tag": "v1.0.1",
+      "tag_commit": "77a301877404b347db1ddfcbf773ddb9c55135f3",
+      "name": "Compositor 1.0.1",
+      "created_at": "2026-09-16T22:12:35Z",
+      "published_at": "2026-09-16T22:14:35Z",
+      "updated_at": "2026-09-16T22:14:35Z",
+      "prerelease": false,
+      "draft": false,
+      "target_commitish": "main",
+      "body_sha256": "09677d0ee5e90079ab37aa2c6b031dd7a23ba43a42960f811633b1312c3a5739"
+    },
+    {
+      "id": 390300201,
+      "tag": "v1.0",
+      "tag_commit": "5165e1b1d40a893b5322cb228ca7bfdf50581d77",
+      "name": "Compositor 1.0",
+      "created_at": "2026-09-16T21:57:26Z",
+      "published_at": "2026-09-16T21:57:34Z",
+      "updated_at": "2026-09-16T21:57:34Z",
+      "prerelease": false,
+      "draft": false,
+      "target_commitish": "main",
+      "body_sha256": "540dd9af3399cf530c728fa72d01f88666f92362bc2e82a17a435bbaebbf3b75"
+    }
+  ],
+  "release_notes": {
+    "v1.2.2": "Ten more blend modes: Linear Burn, Linear Dodge (Add), Hard Light, Vivid Light, Linear Light, Pin Light, Hard Mix, Exclusion, Subtract and Divide. The blend menu now follows Photoshop's order and grouping, and PSD files using any of these keep their blend modes on import.\n\nThree new adjustments — Black & White, Color Balance and Invert — each available as a live adjustment layer and, for the first two, from the Image menu to apply to pixels.\n\nBlack & White follows Photoshop rather than simply desaturating: each family of colors has its own weight, so reds and greens stay apart instead of flattening into the same gray. Optional tint for sepia and cyanotype. Color Balance shifts shadows, midtones and highlights separately, with Preserve Luminosity.",
+    "v1.2.1": "Open camera RAW files — Canon, Nikon, Sony, Fujifilm, DNG and more. A develop sheet opens first, with exposure, temperature, tint and tone, starting from what the camera recorded, so you choose what to keep before the image becomes an 8-bit layer.\n\nMiddle-click and drag to pan, from any tool.\n\nTool settings now stick: Auto Select, Show Controls, rulers, guides, the grid, Snap and the Snap To options all keep what you last set them to.\n\nFixes: Auto Select now picks a layer stacked on a full-canvas background, hiding one layer effect no longer makes the others flash, Cmd-A works in text fields, and the app icon is drawn on Apple's grid.\n\nThanks to Cengokill, kaivyy and gingerbeardman for contributing to this release.",
+    "v1.2.0": "Open Photoshop files. PSD layers, folders, masks, clipping and fill shapes come in editable, with a report of anything that has to be converted first.\n\nNew Outer Glow layer effect, and layer effects now survive saving and reopening a project — they were being lost.\n\nRulers, guides, a layout grid and Snap To. Press Cmd-R for rulers, then drag a guide out of one.\n\nThe Magic Wand is now the Magic tool: Wand selects by color, Object traces whatever you click. Press Tab to switch.\n\nBrush smoothing, for steadier strokes.\n\nFixes: Color Dodge and Color Burn were blending in the wrong color space, Levels darkened soft edges, and a project containing a dimmed folder could not be saved.\n\nThanks to Cengokill, kaivyy, phototablet, twlatl, Zirkman and marcushorndt for contributing to this release.",
+    "v1.1.8": "The Magic Wand is now the Magic tool, with two modes: Wand selects by color as before, and Object traces the outline of whatever you click. Press Tab to switch. Thanks to phototablet for contributing the object selection.",
+    "v1.1.7": "Rulers, guides, a layout grid, and snapping. Press Cmd-R for rulers, then drag a guide out of one; View > Snap To chooses what layers snap to. Guides save with the project. Thanks to Ted Lee for contributing this feature.",
+    "v1.1.6": "Folders now have their own opacity, which dims everything inside them, and Edit > Keyboard Shortcuts lets you remap the tools.",
+    "v1.1.5": "Adds Option-drag duplication of folders and their contents in the Layers panel and on canvas. Refines layer-effect slider ranges while allowing larger typed values, improves effect color swatches, simplifies text-layer labels, and cleans up transform outlines.",
+    "v1.1.4": "Compositor 1.1.4",
+    "v1.1.3": "Improves Type tool activation and typing performance, including on M1 Macs. Loads the font menu on demand and avoids unnecessary text layout updates while typing.",
+    "v1.1.2": "Adds the Soft Light layer blend mode and removes the visual flicker when choosing blend modes from the dropdown.",
+    "v1.1.1": "Adds feathered selections with soft edge falloff, adjustable Expand, Contract, and Feather dialogs, and improved selection workflows.",
+    "v1.1": "Compositor 1.1",
+    "v1.0.4": "Compositor 1.0.4",
+    "v1.0.3": "Compositor 1.0.3",
+    "v1.0.2": "Compositor 1.0.2",
+    "v1.0.1": "Compositor 1.0.1",
+    "v1.0": "Compositor 1.0"
+  },
+  "tags": [
+    {
+      "name": "v1.0",
+      "ref_sha": "5165e1b1d40a893b5322cb228ca7bfdf50581d77",
+      "commit_sha": "5165e1b1d40a893b5322cb228ca7bfdf50581d77"
+    },
+    {
+      "name": "v1.0.1",
+      "ref_sha": "77a301877404b347db1ddfcbf773ddb9c55135f3",
+      "commit_sha": "77a301877404b347db1ddfcbf773ddb9c55135f3"
+    },
+    {
+      "name": "v1.0.2",
+      "ref_sha": "2ef78cfc9d71ffb67a0bccaae7a64c15117b6a94",
+      "commit_sha": "2ef78cfc9d71ffb67a0bccaae7a64c15117b6a94"
+    },
+    {
+      "name": "v1.0.3",
+      "ref_sha": "89dfb565a91f1dee4bc0830e43869a1cd2208166",
+      "commit_sha": "89dfb565a91f1dee4bc0830e43869a1cd2208166"
+    },
+    {
+      "name": "v1.0.4",
+      "ref_sha": "8fed2e77b7b16026f2d951759fa40ab68bf2aa11",
+      "commit_sha": "8fed2e77b7b16026f2d951759fa40ab68bf2aa11"
+    },
+    {
+      "name": "v1.1",
+      "ref_sha": "cdd8eb6a075e0c746cce551365d1e8a03ef7e9a0",
+      "commit_sha": "cdd8eb6a075e0c746cce551365d1e8a03ef7e9a0"
+    },
+    {
+      "name": "v1.1.1",
+      "ref_sha": "2e8ebd7f858631c16ba401e0b1fd20d02a47786c",
+      "commit_sha": "2e8ebd7f858631c16ba401e0b1fd20d02a47786c"
+    },
+    {
+      "name": "v1.1.2",
+      "ref_sha": "e521ca0cb633c499b028deca5413798133e7dfa6",
+      "commit_sha": "e521ca0cb633c499b028deca5413798133e7dfa6"
+    },
+    {
+      "name": "v1.1.3",
+      "ref_sha": "827847c23d1d6477ae7d6811d609e62cdbb4278d",
+      "commit_sha": "827847c23d1d6477ae7d6811d609e62cdbb4278d"
+    },
+    {
+      "name": "v1.1.4",
+      "ref_sha": "f8e54b3bdcd05ae7142cb202c201488d06254dd9",
+      "commit_sha": "f8e54b3bdcd05ae7142cb202c201488d06254dd9"
+    },
+    {
+      "name": "v1.1.5",
+      "ref_sha": "9f49d67f58b93411c103769511111dbda3031dd4",
+      "commit_sha": "9f49d67f58b93411c103769511111dbda3031dd4"
+    },
+    {
+      "name": "v1.1.6",
+      "ref_sha": "391042d941e5d31eef2000186e29379c604326e7",
+      "commit_sha": "391042d941e5d31eef2000186e29379c604326e7"
+    },
+    {
+      "name": "v1.1.7",
+      "ref_sha": "3e4fd6aee68a27616982082e61e4ea5670ff5d33",
+      "commit_sha": "3e4fd6aee68a27616982082e61e4ea5670ff5d33"
+    },
+    {
+      "name": "v1.1.8",
+      "ref_sha": "886d178fedf806712ff26bf479c9b26dbef3ead7",
+      "commit_sha": "886d178fedf806712ff26bf479c9b26dbef3ead7"
+    },
+    {
+      "name": "v1.2.0",
+      "ref_sha": "28855e684d0b99dd23f6505af718a342cb3af3d2",
+      "commit_sha": "28855e684d0b99dd23f6505af718a342cb3af3d2"
+    },
+    {
+      "name": "v1.2.1",
+      "ref_sha": "12bb77c6fd92e0204ac2b2da0d511f82d18619e5",
+      "commit_sha": "12bb77c6fd92e0204ac2b2da0d511f82d18619e5"
+    },
+    {
+      "name": "v1.2.2",
+      "ref_sha": "e3fbdd1715500d965e15c7701099f146cdde1c1d",
+      "commit_sha": "e3fbdd1715500d965e15c7701099f146cdde1c1d"
+    }
+  ],
+  "changes": {
+    "old_sha": "c39da13b5db11bc8678ec04a7a748e1e0a589244",
+    "new_sha": "609dbeae2ef68ef4fc82d67e4981a49852eb6e13",
+    "branch_changed": false,
+    "new_releases": [
+      "v1.2.2",
+      "v1.2.1",
+      "v1.2.0"
+    ],
+    "changed_releases": [],
+    "removed_releases": [],
+    "new_tags": [
+      "v1.2.0",
+      "v1.2.1",
+      "v1.2.2"
+    ],
+    "tag_moves": [],
+    "removed_tags": []
+  },
+  "state_before_sha256": "65c77960f0d96f49b0b3698efc8f2b2222881425e9dea123388013c3c9fd566e"
+}

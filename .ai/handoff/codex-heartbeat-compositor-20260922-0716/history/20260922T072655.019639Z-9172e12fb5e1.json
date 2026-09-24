@@ -1,0 +1,127 @@
+{
+  "schema_version": 1,
+  "writer_version": "1.2.0",
+  "created_at": "2026-09-22T07:26:55.019639+00:00",
+  "project": "C:\\Users\\Marco\\ZCodeProject\\immaginia",
+  "run": "codex-heartbeat-compositor-20260922-0716",
+  "agent": "codex",
+  "phase": "in-progress",
+  "state": {
+    "objective": "Heartbeat Compositor 22/9/2026: metadati live e triage dei soli cambiamenti, coda persistente e avviso solo se importante",
+    "constraints": [
+      "Nessuna build, script upstream, import, modifica prodotto, merge/push/deploy o incarico esterno",
+      "Stato atomico; nessun avanzamento valutato su errore o dati parziali",
+      "Silenzio su invariato; niente duplicati; conservare checkout storico"
+    ],
+    "completed": [
+      "Letti protocollo upstream, direzione grafica e checkpoint monitor21/9",
+      "Stato operativo piu recente della baseline prompt: osservato/valutato c39da13b,release1.1.8,25decisioni",
+      "Clone storico a19db901 pulito; START/STATUS assenti come nel checkpoint precedente",
+      "Metadati completi:main609dbeae,17release/17tag,nuove1.2.0-1.2.2;nessuncambiamentonote/tagprecedenti",
+      "Fetch completo: 49 commit, 72 file, antenato confermato; checkout a19db901 invariato e pulito",
+      "Root: letti 24 commit UI/test/metadati e salvata storia completa di 49 SHA con messaggi e percorsi"
+    ],
+    "decisions": [
+      "Usare cursore valido21/9, non ripartire da37dbe59b",
+      "Tre rilievi precedenti corretti nel codice upstream; doppio Snap ancora presente. Solo lettura, nessuna prova eseguita"
+    ],
+    "in_progress": [
+      "Incrocio dei tre audit statici; preparazione coda completa e aggiornamento atomico stato"
+    ],
+    "changed_files": [
+      ".ai/upstream/compositor/evidence/20260922T071647Z-metadata.json",
+      ".ai/upstream/compositor/evidence/20260922T071647Z-commits.json",
+      ".ai/upstream/compositor/evidence/20260922-root.json"
+    ],
+    "verification": [
+      "Metadati live completi e storia non divergente; nessuna prova runtime o integrazione"
+    ],
+    "blockers": [],
+    "next_steps": [
+      "Confrontare metadati completi",
+      "Se mutati fetch senza checkout e triage dei nuovi commit",
+      "Salvare stato atomico e checkpoint; avviso soltanto se significativo"
+    ]
+  },
+  "git": {
+    "available": true,
+    "repository": "C:/Users/Marco/ZCodeProject/immaginia",
+    "branch": "main",
+    "head": "05f153619e85a92c31893e6bb899b49fa1bf14b5",
+    "status_available": true,
+    "changed_files": [
+      {
+        "status": " M",
+        "path": "docs/RICHIESTE-DI-MARCO.md"
+      },
+      {
+        "status": "??",
+        "path": ".ai/upstream/compositor/.ai/STATE.md"
+      },
+      {
+        "status": "??",
+        "path": ".ai/upstream/compositor/.ai/handoff/piattaforme-monitor-20260922-colore/HANDOFF.md"
+      },
+      {
+        "status": "??",
+        "path": ".ai/upstream/compositor/.ai/handoff/piattaforme-monitor-20260922-colore/draft.json"
+      },
+      {
+        "status": "??",
+        "path": ".ai/upstream/compositor/.ai/handoff/piattaforme-monitor-20260922-colore/history/20260922T072239.933680Z-e63e057f8148.json"
+      },
+      {
+        "status": "??",
+        "path": ".ai/upstream/compositor/.ai/handoff/piattaforme-monitor-20260922-colore/history/20260922T072531.524561Z-fd874f4dee2f.json"
+      },
+      {
+        "status": "??",
+        "path": ".ai/upstream/compositor/evidence/.ai/STATE.md"
+      },
+      {
+        "status": "??",
+        "path": ".ai/upstream/compositor/evidence/.ai/handoff/codex-compositor-20260922-effects/HANDOFF.md"
+      },
+      {
+        "status": "??",
+        "path": ".ai/upstream/compositor/evidence/.ai/handoff/codex-compositor-20260922-effects/history/20260922T072439.364803Z-7fffba23a125.json"
+      },
+      {
+        "status": "??",
+        "path": ".ai/upstream/compositor/evidence/.ai/handoff/codex-compositor-20260922-effects/input.json"
+      },
+      {
+        "status": "??",
+        "path": ".ai/upstream/compositor/evidence/20260922-colore.json"
+      },
+      {
+        "status": "??",
+        "path": ".ai/upstream/compositor/evidence/20260922-colore.md"
+      },
+      {
+        "status": "??",
+        "path": ".ai/upstream/compositor/evidence/20260922-effetti.json"
+      },
+      {
+        "status": "??",
+        "path": ".ai/upstream/compositor/evidence/20260922-io.json"
+      },
+      {
+        "status": "??",
+        "path": ".ai/upstream/compositor/evidence/20260922-io.md"
+      },
+      {
+        "status": "??",
+        "path": ".ai/upstream/compositor/evidence/20260922-root.json"
+      },
+      {
+        "status": "??",
+        "path": ".ai/upstream/compositor/evidence/20260922T071647Z-commits.json"
+      },
+      {
+        "status": "??",
+        "path": ".ai/upstream/compositor/evidence/20260922T071647Z-metadata.json"
+      }
+    ]
+  }
+}

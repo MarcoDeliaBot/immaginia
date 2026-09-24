@@ -1,0 +1,172 @@
+{
+  "audit_id": "compositor-20260923-io",
+  "date": "2026-09-23",
+  "source_repository": "https://github.com/robbietilton/Compositor",
+  "from_sha": "609dbeae2ef68ef4fc82d67e4981a49852eb6e13",
+  "through_sha": "5d6be3936d8edbf06d20eff0271f2ce8d8e7c4e4",
+  "preserved_checkout": "a19db9011282399785dc18efcfded904627bdcc2",
+  "verification_scope": {
+    "method": "Lettura statica di git diff/show/grep, chiamanti e test; nessun codice upstream eseguito",
+    "tests_executed": false,
+    "build_executed": false,
+    "gui_used": false,
+    "integrated": false,
+    "product_modified": false,
+    "roadmap_modified": false,
+    "state_modified": false,
+    "licensing": "Nessuna modifica a LICENSE, Package.swift o Package.resolved nell'intervallo esaminato; donor ancora legato a Swift/AppKit/CoreGraphics. Il riuso richiede adattamento al contratto Flutter/C++ già deciso."
+  },
+  "roadmap_suggestions": {
+    "existing": [
+      "PW-U01",
+      "PW-U14"
+    ],
+    "cross_check_requested_by_root": [
+      "PW-U15"
+    ],
+    "clipboard_assigned_by_root": "PW-U14"
+  },
+  "commits": [
+    {
+      "source_sha": "a3619017c8fbffd3d7201288deaaac9f1deeef15",
+      "summary": "Il lettore accetta la versione 9 che il programma scrive già.",
+      "status": "da_adattare",
+      "reason": "Corregge il disallineamento del controllo iniziale 1...8 con writer e validatore v9; utile come requisito di compatibilità del formato, non come formato Immaginia già adottato.",
+      "priority": "P1",
+      "next_step": "Nel nostro formato verificare save-close-reopen, file di versioni precedenti e rifiuto delle versioni future; includere payload v9 degli adjustment, senza attribuire alle prove lette un'esecuzione.",
+      "verification": [
+        "Diff letto; nel finale ProjectStore.swift:14-20, 138-151 e 186-203 accettazione e validazione includono 9.",
+        "ProjectTests.swift:21-60 contiene un roundtrip reale già esistente; prove non eseguite."
+      ],
+      "roadmap_ids": [
+        "PW-U01"
+      ]
+    },
+    {
+      "source_sha": "4cc99512d24a467ad212b5fd6a912f29141f18da",
+      "summary": "Una sola definizione della versione corrente e dell'intervallo supportato.",
+      "status": "da_adattare",
+      "reason": "Writer, due guardie e messaggio d'errore leggono current/supported. Riduce i disallineamenti, ma il nuovo test controlla soltanto la relazione fra costanti.",
+      "priority": "P1",
+      "next_step": "Adottare una fonte unica del contratto e affiancare il test delle costanti a file reali prodotti e riaperti da sessioni distinte.",
+      "verification": [
+        "ProjectStore.swift:14-20, 68, 148 e 187; ProjectTests.swift:14-18 letto, non eseguito.",
+        "Gli esistenti test di roundtrip e di versione futura sono stati letti: nessuna nuova copertura runtime dichiarata."
+      ],
+      "roadmap_ids": [
+        "PW-U01"
+      ]
+    },
+    {
+      "source_sha": "67336d3f5aae6dd722f0657efb14e3aa6de69e52",
+      "summary": "Merge della centralizzazione versione, PR upstream #90.",
+      "status": "esclusa",
+      "reason": "Duplicato del contenuto IO di 4cc99512: non è un secondo lavoro da assegnare.",
+      "priority": "P3",
+      "next_step": "Conservare la provenienza senza creare una seconda voce o una seconda integrazione.",
+      "verification": [
+        "git diff 4cc99512 67336d3f -- Compositor/IO/ProjectStore.swift CompositorTests/ProjectTests.swift è vuoto."
+      ],
+      "roadmap_ids": [
+        "PW-U01"
+      ],
+      "duplicate_of": "4cc99512d24a467ad212b5fd6a912f29141f18da"
+    },
+    {
+      "source_sha": "5ef5b0a28458755cfd3e7f86be64abd11cdd222b",
+      "summary": "Copia/incolla livelli interi, gruppi e adjustment; conserva gli effetti nelle copie tra progetti.",
+      "status": "da_adattare",
+      "reason": "Utile interazione strutturata. Il payload privato conserva però ID del documento vivo e paste cerca le schede ancora aperte: non è una fotografia autonoma al momento della copia.",
+      "priority": "P1",
+      "next_step": "Definire un payload immutabile con asset, ID rimappati e dipendenze; provare copia-edit/delete/close del sorgente-paste, effetti e maschere esterne. Separare incolla livelli da incolla pixel.",
+      "verification": [
+        "SelectionClipboard.swift:11-18, 103-128 e ProjectWorkspace.swift:159-172 letti: copia conserva ID/changeCount e incolla usa i dati correnti delle schede.",
+        "ProjectWorkspace.swift:218-224 conserva effects nel percorso cross-project. Nessun test aggiunto dal commit."
+      ],
+      "roadmap_ids": [
+        "PW-U14",
+        "PW-U01"
+      ]
+    },
+    {
+      "source_sha": "c873453fcd99791f9fcc754752f6347a00311b08",
+      "summary": "Copia tutte le radici selezionate con discendenti e mappa ID comune tra progetti.",
+      "status": "da_adattare",
+      "reason": "Elimina la duplicazione dei figli già compresi nel gruppo copiato e mantiene i legami interni. Il percorso cross-project riusato cuoce o stacca dipendenze di maschera esterne e non controlla il limite di 10.000 livelli prima di aggiungerli.",
+      "priority": "P1",
+      "next_step": "Prima del riuso controllare i limiti sull'intero batch e decidere la gestione esplicita delle dipendenze esterne; corpus con gruppi, clipping, maschere, effetti, testo e undo/redo.",
+      "verification": [
+        "SelectionClipboard.swift:173-176 elimina discendenti delle radici selezionate; ProjectWorkspace.swift:179-234 copia con mapping globale e un edit di destinazione.",
+        "ProjectWorkspace.swift:204-208 bake/detach esterno e :226-231 append senza limite di livelli; ProjectStore.swift:193-194 rifiuta salvataggio oltre 10.000. Politiche già presenti nel percorso single-copy, ora riusate per batch.",
+        "ProjectWorkspaceTests.swift:58-75 prova single-copy/undo; nessun nuovo test multi-copy letto nei quattro commit clipboard."
+      ],
+      "roadmap_ids": [
+        "PW-U14",
+        "PW-U01"
+      ]
+    },
+    {
+      "source_sha": "245db93547db1c01cf0a8acce6f285a0f1324019",
+      "summary": "Cmd-J e Duplicate Layer operano sull'insieme dei livelli selezionati.",
+      "status": "da_adattare",
+      "reason": "Comportamento utile, ma il limite è verificato per singola radice e gli insuccessi vengono saltati: un batch può riuscire soltanto in parte senza errore esplicito.",
+      "priority": "P1",
+      "next_step": "Controllare prima il costo dell'intero batch; test con 9.999 livelli e due radici, ID unici, un solo undo/redo e legami clipping tra radici selezionate.",
+      "verification": [
+        "SelectionClipboard.swift:187-209 esegue insertCopy per ogni radice e prosegue dopo nil; :213-216 verifica ogni copia contro 10.000.",
+        "Caso derivato staticamente: 9.999 livelli e due radici semplici -> prima copia a 10.000, seconda saltata. Non riprodotto a runtime.",
+        "DocumentHistory.swift:50-69 supporta edit annidati e una voce undo al termine esterno; test multipli non eseguiti."
+      ],
+      "roadmap_ids": [
+        "PW-U14",
+        "PW-U01"
+      ]
+    },
+    {
+      "source_sha": "2f1537fc4593ecf54f14b82fa4507bc44b741230",
+      "summary": "Raggruppa le copie sopra il livello selezionato più alto, abilita Cmd-J sui gruppi e allinea Option-drag.",
+      "status": "da_adattare",
+      "reason": "Uniforma i comandi. L'impilamento riassegna però le radici copiate al parent della radice più alta: selezioni in cartelle diverse richiedono una politica esplicita per opacità ereditata e clipping.",
+      "priority": "P2",
+      "next_step": "Provare ordine, gruppi annidati e chiusi, radici in cartelle con opacità diverse, maschere tra radici e Option-drag con un solo undo. Decidere la UX prima dell'adattamento.",
+      "verification": [
+        "SelectionClipboard.swift:159-169 e 194-205; EditorSession.swift:408-422 letti.",
+        "LayerGroups.swift:210-228 riordina e richiama adoptClipping/releaseDetachedClipping. La sola lettura non basta a dichiarare un errore di clipping nel risultato."
+      ],
+      "roadmap_ids": [
+        "PW-U14",
+        "PW-U01"
+      ]
+    }
+  ],
+  "cross_check_trim": {
+    "requested_by": "root",
+    "roadmap_id": "PW-U15",
+    "priority": "P1",
+    "verification": "conferma statica, nessuna esecuzione",
+    "finding": "Il nuovo Trim attraversa due ricostruzioni che omettono metadati: CanvasResizer perde effects; applyDocumentSize non ripristina effects, shape o text. Quest'ultima funzione viene chiamata anche quando trim restituisce lo snapshot senza cambiare la dimensione.",
+    "sources": [
+      "Compositor/Document/ImageTrim.swift:178-207",
+      "Compositor/IO/CanvasResizer.swift:24-31",
+      "Compositor/IO/ProjectStore.swift:50-54",
+      "Compositor/IO/ImageResizer.swift:109-115",
+      "Compositor/Document/EditorSession+Projects.swift:29-33",
+      "Compositor/Document/EditorSession.swift:42 (shape/effects/text default nil)"
+    ],
+    "next_step": "Prima del riuso: documento con effetti, testo e forme live; Trim che cambia la dimensione e Trim senza cambiamento; confronto metadati/pixel e undo-redo-save-reopen. Non attribuire questo difetto ai sette commit IO: è un controllo incrociato richiesto dal root.",
+    "root_finding_reference": "trim-drops-effects-feb39f3a",
+    "separate_issue_created": false
+  },
+  "counts": {
+    "reviewed": 7,
+    "da_adattare": 6,
+    "esclusa_duplicate": 1,
+    "integrated": 0
+  },
+  "limits": [
+    "Il formato donor resta sRGB e il lettore rifiuta asset oltre 8 bit: non è prova di un formato master a 16 bit senza perdita.",
+    "Nessuna promessa di portabilità del codice AppKit/CoreGraphics o della clipboard macOS.",
+    "Nessuna evidenza di esecuzione delle nuove interazioni multiple; i test esistenti letti non equivalgono a collaudo indipendente.",
+    "Maschere esterne, limiti e ricostruzione del documento sono stati valutati al commit finale, distinguendo percorsi preesistenti riusati da novità dei singoli commit."
+  ]
+}

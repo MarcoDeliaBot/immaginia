@@ -1,0 +1,33 @@
+{
+  "objective": "Monitor statico Compositor22settembre: colore/fusioni/regolazioni, delta c39da13b..609dbeae",
+  "constraints": [
+    "Nessuna modifica checkout storico a19db901 o prodotto/cache",
+    "Nessuna compilazione o esecuzione codice/script upstream",
+    "Solo report evidence20260922-colore JSON/MD e checkpoint distinto; root gestisce stato/coda",
+    "Silenzio verso utente"
+  ],
+  "completed": [
+    "Verificato checkout clone immutato a19db9011282399785dc18efcfded904627bdcc2",
+    "Letti cinque commit richiesti, C/header aggiornati, Swift chiamanti, rendering, test e persistenza via gitshow alSHA609dbeae",
+    "Merge b5cb4fa deduplicato sui fix121a15f/f6a74c9; MIT invariata nel delta",
+    "AGENTS/START/STATUS assenti nella copia immaginia: applicate istruzioni di sessione e skill già letta; inspect monitor nessun checkpoint precedente",
+    "Salvati evidence/20260922-colore.json e.md con cinque commit,quattro novità e merge deduplicato",
+    "Validato JSON e nuovamente verificato checkout storico pulito e HEAD invariato"
+  ],
+  "decisions": [
+    "Quattro novità logiche, merge contenitore non nuova funzione",
+    "Fix alfa/spazio colore da adattare come contratto/test futuri; due kernel C da valutare con golden; nuove fusioni rinviate alcompositing",
+    "Segnalare rischi statici preserveLuminosity e fallbackNormal, senza etichettarli come crash riprodotti"
+  ],
+  "in_progress": [],
+  "changed_files": [
+    "evidence/20260922-colore.json",
+    "evidence/20260922-colore.md"
+  ],
+  "verification": [
+    "Analisi solo statica; nessun test o prestazione collaudati",
+    "JSON valido,5commit,4novità,integratedfalse; nessuno script/test upstream eseguito"
+  ],
+  "blockers": [],
+  "next_steps": []
+}

@@ -1,0 +1,198 @@
+{
+  "schema_version": 1,
+  "date": "2026-09-22",
+  "topic": "Persistenza effetti, Outer Glow, opacità gruppi",
+  "repository": "https://github.com/robbietilton/Compositor",
+  "interval": {
+    "from_exclusive": "c39da13b5db11bc8678ec04a7a748e1e0a589244",
+    "to_inclusive": "609dbeae2ef68ef4fc82d67e4981a49852eb6e13"
+  },
+  "checkout_preserved": "a19db9011282399785dc18efcfded904627bdcc2",
+  "method": "Lettura git show/diff/grep dei commit e del codice al nuovo head. Nessun runtime, build o script upstream; nessuna modifica del clone.",
+  "source_reference_convention": "I riferimenti file:riga sono riferiti al nuovo head, salvo le voci commit:SHA.",
+  "summary": {
+    "known_group_save_issue": "corretto nel codice, non verificato a runtime",
+    "effects_persistence": "le conversioni ora conservano effects in entrambe le direzioni",
+    "outer_glow": "nuovo effetto completo nel percorso Apple, con residuo statico sulla scala della preview",
+    "imported": false
+  },
+  "commits": [
+    {
+      "sha": "6230e417cdddf05bb6df698055efcf968429fdb4",
+      "classification": "da adattare",
+      "change": "Conserva effects nelle due conversioni sessione → snapshot e snapshot → sessione.",
+      "reason": "Criterio necessario per il futuro formato originale di Immaginia Foto; non basta aggiungere un campo al JSON se le conversioni lo perdono.",
+      "next_step": "Quando si introduce il documento con effetti, provare salvataggio, apertura in una nuova sessione, parametri/visibilità e immagine esportata.",
+      "sources": [
+        "Compositor/Document/EditorSession+Projects.swift:12",
+        "Compositor/Document/EditorSession+Projects.swift:32",
+        "CompositorTests/ProjectTests.swift:204",
+        "CompositorTests/ProjectTests.swift:263"
+      ]
+    },
+    {
+      "sha": "f11017aa5e30dbadef8be82bf020be8c89986239",
+      "classification": "rinviata",
+      "change": "Aggiunge Outer Glow a modello, pannello, margini, rendering Metal e percorso CoreGraphics/CoreImage.",
+      "reason": "Dipende dal motore Swift/Apple e dalle immagini intere; non è un kernel C portabile. La scala del glow nelle anteprime ridotte non viene adeguata e la prova di parità non impone il backend Metal.",
+      "next_step": "Nella tranche futura degli effetti definire unità/raggio/margini, ridimensionamento coerente, tile e memoria; provare anteprima/export e backend distinti.",
+      "sources": [
+        "Compositor/Document/LayerEffects.swift:92",
+        "Compositor/Document/LayerEffects.swift:392",
+        "Compositor/Document/LayerEffects.swift:498",
+        "Compositor/Rendering/MetalLayerEffects.swift:136",
+        "Compositor/Rendering/EffectsPreviewCache.swift:115",
+        "CompositorTests/OuterGlowTests.swift:301"
+      ]
+    },
+    {
+      "sha": "5775dd1e98a061c7e723a3c2918e51e48b8d48dd",
+      "classification": "esclusa",
+      "change": "Merge della PR54, già rappresentato da 6230e41.",
+      "reason": "Escluso come candidato autonomo per evitare doppio conteggio della stessa correzione.",
+      "next_step": "Conservare il collegamento alla correzione 6230e41; nessuna importazione separata.",
+      "sources": [
+        "commit:6230e417cdddf05bb6df698055efcf968429fdb4"
+      ]
+    },
+    {
+      "sha": "2bb20ea95659813247b59c712d6822a0e3a49c58",
+      "classification": "da adattare",
+      "change": "Descrive tutti gli effetti nel formato; elimina il changelog aggiunto.",
+      "reason": "Utile il criterio di documentare parametri, visibilità e persistenza. La compatibilità che ignora campi sconosciuti non equivale a conservarli.",
+      "next_step": "Nel nostro formato stabilire esplicitamente se preservare campi sconosciuti o rifiutare l'apertura modificabile; verificare salvataggio con lettori vecchi.",
+      "sources": [
+        "docs/project-format.md:35",
+        "Compositor/IO/ProjectStore.swift:26",
+        "Compositor/IO/ProjectStore.swift:101"
+      ]
+    },
+    {
+      "sha": "eff962408ded4a1bf2f6f2b09fcc9ef52154c23c",
+      "classification": "esclusa",
+      "change": "Merge della PR55, già rappresentato da f11017a.",
+      "reason": "Escluso come candidato autonomo: non è un secondo motore glow.",
+      "next_step": "Conservare la provenienza; seguire la decisione sul commit f11017a.",
+      "sources": [
+        "commit:f11017aa5e30dbadef8be82bf020be8c89986239"
+      ]
+    },
+    {
+      "sha": "7c9f821d7e7ce202768e4053ce2f02d83780f50d",
+      "classification": "da adattare",
+      "change": "Aggiunge outerGlow e i suoi parametri alle note del formato.",
+      "reason": "La documentazione del formato deve seguire le funzioni effettivamente salvate.",
+      "next_step": "Quando si introduce l'effetto, aggiungere schema e prove di round-trip; non copiare come specifica l'intestazione attuale ancora ferma a v1–6.",
+      "sources": [
+        "docs/project-format.md:1",
+        "docs/project-format.md:35",
+        "Compositor/IO/ProjectStore.swift:14"
+      ]
+    },
+    {
+      "sha": "1a96d48df30b1c64e292e79aef6097c974973c2a",
+      "classification": "rinviata",
+      "change": "Il colore predefinito di Outer Glow passa al bianco.",
+      "reason": "Scelta visiva locale, senza necessità per le tranche attuali del motore.",
+      "next_step": "Decidere i valori predefiniti insieme ai controlli dell'effetto, quando sarà nel perimetro prodotto.",
+      "sources": [
+        "Compositor/Document/LayerEffects.swift:92"
+      ]
+    },
+    {
+      "sha": "dbe82b0de7a9a9ff08e17929dba6d9db45ba9127",
+      "classification": "rinviata",
+      "change": "Quando si nasconde un effetto conserva l'anteprima precedente durante la ricostruzione, anche se cambia l'insieme degli effetti visibili.",
+      "reason": "Evita che spariscano temporaneamente tutti gli effetti, ma mostra intenzionalmente per qualche fotogramma quello appena nascosto. Riguarda la cache asincrona Swift; l'export usa un'altra cache.",
+      "next_step": "Definire nel nostro renderer quando una preview precedente sia accettabile e provare annullamento/richieste superate; nessun riuso diretto.",
+      "sources": [
+        "Compositor/Rendering/EffectsPreviewCache.swift:89",
+        "Compositor/Rendering/EffectsPreviewCache.swift:101",
+        "Compositor/IO/ImageExporter.swift:44"
+      ]
+    },
+    {
+      "sha": "d9b3f9edc265dca1bb361818126e9fca1c85d417",
+      "classification": "da adattare",
+      "change": "Il validatore consente opacità di gruppo 0…1 nel formato v8, mantenendo il blend Normal e il vincolo precedente nelle versioni più vecchie.",
+      "reason": "Chiude staticamente il difetto segnalato il21/9: la UI consentiva il gruppo attenuato ma save() lo respingeva.",
+      "next_step": "Conservare il caso gruppo0.5 → save/load e aggiungere installazione della sessione e confronto visivo nel nostro motore, chiarendo la semantica pass-through.",
+      "sources": [
+        "Compositor/IO/ProjectStore.swift:77",
+        "Compositor/IO/ProjectStore.swift:203",
+        "CompositorTests/ProjectTests.swift:69",
+        "Compositor/IO/ImageExporter.swift:42",
+        "docs/project-format.md:17"
+      ]
+    }
+  ],
+  "findings": [
+    {
+      "id": "E01",
+      "severity": "difetto statico da verificare prima del riuso",
+      "title": "Il glow non segue la scala della preview",
+      "trigger": "Layer ridotto perché la sorgente più margini supera sideLimit, ad esempio una foto4000px con glow20.",
+      "evidence": "EffectsPreviewCache calcola factor e ridimensiona i pixel; moltiplica size dello stroke e distance/blur dello shadow, ma non outerGlow.size. EditorCanvas ingrandisce poi il risultato fino al rettangolo del layer. Export usa pixels ed effetti a risoluzione intera.",
+      "consequence": "Il raggio visualizzato può essere maggiore di quello esportato; il margine ricostruito può superare la dimensione prevista nel budget. Nessuna misura runtime o affermazione di crash.",
+      "sources": [
+        "Compositor/Rendering/EffectsPreviewCache.swift:117",
+        "Compositor/Rendering/EffectsPreviewCache.swift:132",
+        "Compositor/Rendering/EffectsPreviewCache.swift:135",
+        "Compositor/Rendering/EditorCanvas.swift:840",
+        "Compositor/IO/ImageExporter.swift:44"
+      ]
+    },
+    {
+      "id": "E02",
+      "severity": "limite delle prove",
+      "title": "La prova chiamata CPU/Metal non garantisce due backend",
+      "evidence": "Il test invoca LayerEffectsRenderer.render(); questo sceglie Metal solo se disponibile e riuscito, altrimenti usa il percorso CoreGraphics/CoreImage. Il test campiona pochi punti, non forza la disponibilità/esecuzione di Metal.",
+      "sources": [
+        "CompositorTests/OuterGlowTests.swift:301",
+        "Compositor/Document/LayerEffects.swift:417",
+        "Compositor/Document/LayerEffects.swift:425",
+        "Compositor/Document/LayerEffects.swift:523"
+      ]
+    },
+    {
+      "id": "E03",
+      "severity": "copertura da completare prima del riuso",
+      "title": "Il round-trip di progetto non include ancora Outer Glow",
+      "evidence": "La prova ProjectTests del commit6230e41 salva e riapre stroke/shadow/colorOverlay/innerShadow; la nuova suite glow verifica Codable ed export da un record costruito manualmente. Non è una prova completa sessione→file→nuova sessione del glow.",
+      "sources": [
+        "CompositorTests/ProjectTests.swift:213",
+        "CompositorTests/OuterGlowTests.swift:29",
+        "CompositorTests/OuterGlowTests.swift:67",
+        "CompositorTests/OuterGlowTests.swift:275"
+      ]
+    },
+    {
+      "id": "E04",
+      "severity": "contratto di formato",
+      "title": "Il codice salva v8, la parte iniziale delle note è ancora v6",
+      "evidence": "ProjectManifest.version è8; docs/project-format.md intestazione e paragrafo iniziale riportano1–6/version6, mentre il nuovo paragrafo dei gruppi cita v8. Il formato effettivo va ricavato dal codice e dalle prove.",
+      "sources": [
+        "Compositor/IO/ProjectStore.swift:14",
+        "docs/project-format.md:1",
+        "docs/project-format.md:5",
+        "docs/project-format.md:17"
+      ]
+    }
+  ],
+  "tests": {
+    "executed": [],
+    "read": [
+      "ProjectTests.aDimmedFolderSavesAndReopens: save/load di gruppo0.5; non installa il progetto caricato e non confronta il rendering.",
+      "ProjectTests.projectRoundTripPreservesAllLayerEffects: conversioni, save/load, nuova sessione e parametri dei quattro effetti preesistenti.",
+      "ProjectTests.layerEffectsAreRenderedInExport: verifica stroke aggiunto dalla sessione.",
+      "OuterGlowTests:10 prove di modello, Codable, compatibilità, copertura, dimensione/opacità, testo, combinazione, export e parità dichiarata."
+    ],
+    "unproven": [
+      "Risultati su macOS/Metal.",
+      "Persistenza completa del glow dalla sessione alla riapertura.",
+      "Coerenza visiva anteprima ridotta/export.",
+      "Budget di memoria con glow grandi e molti layer."
+    ]
+  },
+  "next_step": "Registrare le decisioni nel monitor centrale; nessuna integrazione. Per una futura tranche effetti, usare questi casi come requisiti di formato/rendering e colmare E01–E03 su un banco adatto."
+}

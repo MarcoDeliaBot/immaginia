@@ -1,0 +1,53 @@
+{
+  "schema_version": 1,
+  "writer_version": "1.2.0",
+  "created_at": "2026-09-22T07:20:39.103824+00:00",
+  "project": "C:\\Users\\Marco\\ZCodeProject\\immaginia",
+  "run": "codex-compositor-io-20260922",
+  "agent": "Codex",
+  "phase": "in-progress",
+  "state": {
+    "objective": "Heartbeat22/9: audit indipendente PSD/RAW Compositor c39da13b..609dbeae",
+    "constraints": [
+      "Solo git show/diff e lettura: nessun checkout/script/build/import/prodotto",
+      "Clone storico a19db901 preservato",
+      "Solo evidenza PSD/RAW e checkpoint distinto; root aggiorna stato/coda"
+    ],
+    "completed": [
+      "Verificato clone storico pulito a19db901",
+      "Recuperati checkpoint monitor e elenco commit PSD/RAW",
+      "Letti parser PSD principale e vettori, licenza MIT"
+    ],
+    "decisions": [
+      "Deduplicare merge PSD2f43756 dal gruppo importazione; nessuna integrazione o collaudo dichiarati"
+    ],
+    "in_progress": [
+      "Lettura mirata builder/chiamanti/test/RAW e valutazione precisione"
+    ],
+    "changed_files": [],
+    "verification": [
+      "Nessun codice upstream eseguito"
+    ],
+    "blockers": [],
+    "next_steps": [
+      "Report JSON e Markdown con stati per commit e fonti a revisionefissa"
+    ]
+  },
+  "git": {
+    "available": true,
+    "repository": "C:/Users/Marco/ZCodeProject/immaginia",
+    "branch": "main",
+    "head": "05f153619e85a92c31893e6bb899b49fa1bf14b5",
+    "status_available": true,
+    "changed_files": [
+      {
+        "status": " M",
+        "path": "docs/RICHIESTE-DI-MARCO.md"
+      },
+      {
+        "status": "??",
+        "path": ".ai/upstream/compositor/evidence/20260922T071647Z-metadata.json"
+      }
+    ]
+  }
+}

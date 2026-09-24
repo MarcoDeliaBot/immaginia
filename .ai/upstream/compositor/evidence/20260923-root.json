@@ -1,0 +1,576 @@
+{
+  "from_sha": "609dbeae2ef68ef4fc82d67e4981a49852eb6e13",
+  "through_sha": "5d6be3936d8edbf06d20eff0271f2ce8d8e7c4e4",
+  "decisions": [
+    {
+      "source_sha": "682e342224db6e754be34697c32bba0e88acf0a3",
+      "source_url": "https://github.com/robbietilton/Compositor/commit/682e342224db6e754be34697c32bba0e88acf0a3",
+      "source_paths": [
+        ".github/workflows/verify.yml",
+        "Compositor.xcodeproj/xcshareddata/xcschemes/Compositor.xcscheme"
+      ],
+      "summary": "Workflow di prove a ogni push",
+      "status": "esclusa",
+      "priority": "P2",
+      "roadmap_ids": [
+        "PW-U12"
+      ],
+      "reason": "Il workflow e lo schema sono aggiunti e poi rimossi; diff finale nullo rispetto al cursore. Nessuna nuova CI attiva da dichiarare.",
+      "next_step": "Conservare il requisito di prove proprie; rivalutare soltanto una successiva reintroduzione upstream.",
+      "required_tests": [
+        "Verificare configurazione e risultati reali della nostra CI; presenza di un file di test non prova esecuzione."
+      ],
+      "verification": "Lettura statica del diff, stato finale e chiamanti/test pertinenti; nessun runtime o build.",
+      "evidence": "evidence/20260923-root.json",
+      "our_commit": null
+    },
+    {
+      "source_sha": "4204c098e3b5c0d66974d1d5a20d8e62c0664305",
+      "source_url": "https://github.com/robbietilton/Compositor/commit/4204c098e3b5c0d66974d1d5a20d8e62c0664305",
+      "source_paths": [
+        ".github/workflows/verify.yml",
+        "Compositor.xcodeproj/xcshareddata/xcschemes/Compositor.xcscheme"
+      ],
+      "summary": "Merge del workflow CI",
+      "status": "esclusa",
+      "priority": "P2",
+      "roadmap_ids": [
+        "PW-U12"
+      ],
+      "reason": "Il workflow e lo schema sono aggiunti e poi rimossi; diff finale nullo rispetto al cursore. Nessuna nuova CI attiva da dichiarare.",
+      "next_step": "Conservare il requisito di prove proprie; rivalutare soltanto una successiva reintroduzione upstream.",
+      "required_tests": [
+        "Verificare configurazione e risultati reali della nostra CI; presenza di un file di test non prova esecuzione."
+      ],
+      "verification": "Lettura statica del diff, stato finale e chiamanti/test pertinenti; nessun runtime o build.",
+      "evidence": "evidence/20260923-root.json",
+      "our_commit": null
+    },
+    {
+      "source_sha": "d076c2863b28cba9358e0a67bf4cff0507ba7c84",
+      "source_url": "https://github.com/robbietilton/Compositor/commit/d076c2863b28cba9358e0a67bf4cff0507ba7c84",
+      "source_paths": [
+        ".github/workflows/verify.yml",
+        "Compositor.xcodeproj/xcshareddata/xcschemes/Compositor.xcscheme"
+      ],
+      "summary": "Ritiro del workflow CI appena aggiunto",
+      "status": "esclusa",
+      "priority": "P2",
+      "roadmap_ids": [
+        "PW-U12"
+      ],
+      "reason": "Il workflow e lo schema sono aggiunti e poi rimossi; diff finale nullo rispetto al cursore. Nessuna nuova CI attiva da dichiarare.",
+      "next_step": "Conservare il requisito di prove proprie; rivalutare soltanto una successiva reintroduzione upstream.",
+      "required_tests": [
+        "Verificare configurazione e risultati reali della nostra CI; presenza di un file di test non prova esecuzione."
+      ],
+      "verification": "Lettura statica del diff, stato finale e chiamanti/test pertinenti; nessun runtime o build.",
+      "evidence": "evidence/20260923-root.json",
+      "our_commit": null
+    },
+    {
+      "source_sha": "feb39f3a655e9e634c8f8c6aa7267d739669d9ae",
+      "source_url": "https://github.com/robbietilton/Compositor/commit/feb39f3a655e9e634c8f8c6aa7267d739669d9ae",
+      "source_paths": [
+        "Compositor/CompositorApp.swift",
+        "Compositor/Document/ImageTrim.swift",
+        "Compositor/IO/ProjectController.swift",
+        "Compositor/UI/TrimSheet.swift",
+        "CompositorTests/ImageTrimTests.swift"
+      ],
+      "summary": "Trim automatico da trasparenza o colore del bordo",
+      "status": "da adattare",
+      "priority": "P1",
+      "roadmap_ids": [
+        "PW-U15",
+        "PW-U01"
+      ],
+      "reason": "Analizza il composito e ridimensiona il documento con CanvasResizer, che omette effects. Inoltre applyDocumentSize in ImageResizer.swift ricrea ImageLayer senza effects, shape e text anche se Trim restituisce dimensioni invariate: perdita di metadati dedotta staticamente; i test aggiunti non coprono questi casi.",
+      "next_step": "FOTO-002 geometria: definire Trim preservando tutto il documento; riprodurre omissione effetti prima di qualsiasi riuso.",
+      "required_tests": [
+        "Documento con effetti, maschere staccate, gruppi e testo: Trim, undo/redo, salvataggio/riapertura con confronto campi e pixel.",
+        "Vuoto/tinta unica, tolleranza, bordi parziali, guide, trasformazioni e memoria 24 MP."
+      ],
+      "verification": "Lettura statica del diff, stato finale e chiamanti/test pertinenti; nessun runtime o build.",
+      "evidence": "evidence/20260923-root.json",
+      "our_commit": null
+    },
+    {
+      "source_sha": "6fa115eb56c70bbb2efeddb1fc391af248be936c",
+      "source_url": "https://github.com/robbietilton/Compositor/commit/6fa115eb56c70bbb2efeddb1fc391af248be936c",
+      "source_paths": [
+        "Compositor/UI/NativeLayerList.swift"
+      ],
+      "summary": "Menu livelli instradato dalla riga realmente cliccata",
+      "status": "da adattare",
+      "priority": "P2",
+      "roadmap_ids": [
+        "PW-U14",
+        "PW-U12"
+      ],
+      "reason": "Riuso delle operazioni di sessione: click fuori selezione cambia bersaglio, click interno conserva selezione. AppKit non portabile; importa il contratto di interazione.",
+      "next_step": "FOTO-002 livelli: integrare nel disegno del Cervello e usare una sola catena comandi per menu e tastiera.",
+      "required_tests": [
+        "Click dentro/fuori multiselezione e miniature immagine/maschera/effetto; comandi disabilitati, documento occupato, undo/redo."
+      ],
+      "verification": "Lettura statica del diff, stato finale e chiamanti/test pertinenti; nessun runtime o build.",
+      "evidence": "evidence/20260923-root.json",
+      "our_commit": null
+    },
+    {
+      "source_sha": "2f1e79636402ca78b456608a9ec7aadedc88a22b",
+      "source_url": "https://github.com/robbietilton/Compositor/commit/2f1e79636402ca78b456608a9ec7aadedc88a22b",
+      "source_paths": [
+        "Compositor/UI/NativeLayerList.swift"
+      ],
+      "summary": "Azioni livelli nel menu contestuale",
+      "status": "da adattare",
+      "priority": "P2",
+      "roadmap_ids": [
+        "PW-U14",
+        "PW-U12"
+      ],
+      "reason": "Riuso delle operazioni di sessione: click fuori selezione cambia bersaglio, click interno conserva selezione. AppKit non portabile; importa il contratto di interazione.",
+      "next_step": "FOTO-002 livelli: integrare nel disegno del Cervello e usare una sola catena comandi per menu e tastiera.",
+      "required_tests": [
+        "Click dentro/fuori multiselezione e miniature immagine/maschera/effetto; comandi disabilitati, documento occupato, undo/redo."
+      ],
+      "verification": "Lettura statica del diff, stato finale e chiamanti/test pertinenti; nessun runtime o build.",
+      "evidence": "evidence/20260923-root.json",
+      "our_commit": null
+    },
+    {
+      "source_sha": "5c5f05b79856243c6e82a4619ca4ae2f89188f8c",
+      "source_url": "https://github.com/robbietilton/Compositor/commit/5c5f05b79856243c6e82a4619ca4ae2f89188f8c",
+      "source_paths": [
+        "Compositor/UI/NativeLayerList.swift"
+      ],
+      "summary": "Azioni abilitate secondo selezione, maschera e stato del documento",
+      "status": "da adattare",
+      "priority": "P2",
+      "roadmap_ids": [
+        "PW-U14",
+        "PW-U12"
+      ],
+      "reason": "Riuso delle operazioni di sessione: click fuori selezione cambia bersaglio, click interno conserva selezione. AppKit non portabile; importa il contratto di interazione.",
+      "next_step": "FOTO-002 livelli: integrare nel disegno del Cervello e usare una sola catena comandi per menu e tastiera.",
+      "required_tests": [
+        "Click dentro/fuori multiselezione e miniature immagine/maschera/effetto; comandi disabilitati, documento occupato, undo/redo."
+      ],
+      "verification": "Lettura statica del diff, stato finale e chiamanti/test pertinenti; nessun runtime o build.",
+      "evidence": "evidence/20260923-root.json",
+      "our_commit": null
+    },
+    {
+      "source_sha": "1366f68669c3507c5fd431eb07f477197a5915f5",
+      "source_url": "https://github.com/robbietilton/Compositor/commit/1366f68669c3507c5fd431eb07f477197a5915f5",
+      "source_paths": [
+        "CompositorTests/LayerTests.swift"
+      ],
+      "summary": "Prove del menu contestuale livelli",
+      "status": "da adattare",
+      "priority": "P1",
+      "roadmap_ids": [
+        "PW-U12",
+        "PW-U14"
+      ],
+      "reason": "Test coprono routing, gerarchia, maschere, duplicazione e undo. Sono letti, non eseguiti; non coprono tutta la nuova clipboard.",
+      "next_step": "Trasferire scenari e attesi indipendenti nella futura lettera livelli.",
+      "required_tests": [
+        "Comando realmente invocato e bersaglio corretto; controprova che scambia riga/selezione; transazione unica e rollback."
+      ],
+      "verification": "Lettura statica del diff, stato finale e chiamanti/test pertinenti; nessun runtime o build.",
+      "evidence": "evidence/20260923-root.json",
+      "our_commit": null
+    },
+    {
+      "source_sha": "5dd368e269fa2f7929d9b8afc834d221fae89f26",
+      "source_url": "https://github.com/robbietilton/Compositor/commit/5dd368e269fa2f7929d9b8afc834d221fae89f26",
+      "source_paths": [
+        "Compositor/UI/NativeLayerList.swift",
+        "CompositorTests/LayerTests.swift"
+      ],
+      "summary": "Merge menu contestuale livelli",
+      "status": "esclusa",
+      "priority": "P3",
+      "roadmap_ids": [
+        "PW-U14"
+      ],
+      "reason": "Riunisce i quattro commit già valutati; non è una funzione aggiuntiva.",
+      "next_step": "Conservare provenienza senza duplicare incarichi.",
+      "required_tests": [],
+      "verification": "Lettura statica del diff, stato finale e chiamanti/test pertinenti; nessun runtime o build.",
+      "evidence": "evidence/20260923-root.json",
+      "our_commit": null
+    },
+    {
+      "source_sha": "5d7adbaa6857ae3738bb81b35851d80b0ee8c62a",
+      "source_url": "https://github.com/robbietilton/Compositor/commit/5d7adbaa6857ae3738bb81b35851d80b0ee8c62a",
+      "source_paths": [
+        "Compositor/UI/NativeLayerList.swift"
+      ],
+      "summary": "Rimozione della voce Layer Effects dal menu",
+      "status": "rinviata",
+      "priority": "P3",
+      "roadmap_ids": [
+        "PW-U14"
+      ],
+      "reason": "Scelta di navigazione upstream; resta il resto del menu. Nessun nuovo effetto rimosso dal motore.",
+      "next_step": "Riprendere quando il Cervello disegna il pannello livelli completo; non copiare la grafica AppKit.",
+      "required_tests": [
+        "Accesso a effetti e tastiera comprensibile nel nostro disegno."
+      ],
+      "verification": "Lettura statica del diff, stato finale e chiamanti/test pertinenti; nessun runtime o build.",
+      "evidence": "evidence/20260923-root.json",
+      "our_commit": null
+    },
+    {
+      "source_sha": "0ecddf65ed5c0cbcc0bde5315d37df213d162d1e",
+      "source_url": "https://github.com/robbietilton/Compositor/commit/0ecddf65ed5c0cbcc0bde5315d37df213d162d1e",
+      "source_paths": [
+        "Config/Info.plist"
+      ],
+      "summary": "Controllo automatico aggiornamenti abilitato in Sparkle",
+      "status": "rinviata",
+      "priority": "P3",
+      "roadmap_ids": [],
+      "reason": "Flag SUEnableAutomaticChecks in Info.plist, specifico della distribuzione macOS; non aggiunge un aggiornatore multipiattaforma.",
+      "next_step": "Riprendere alla tranche distribuzione con contratto aggiornamenti, firma e rollback di PrismWick.",
+      "required_tests": [
+        "Pacchetti firmati, aggiornamento interrotto, mantenimento lavori, consenso e compatibilità piattaforme."
+      ],
+      "verification": "Lettura statica del diff, stato finale e chiamanti/test pertinenti; nessun runtime o build.",
+      "evidence": "evidence/20260923-root.json",
+      "our_commit": null
+    },
+    {
+      "source_sha": "383548cd72d430995a7e3f7b100777ef57a4400e",
+      "source_url": "https://github.com/robbietilton/Compositor/commit/383548cd72d430995a7e3f7b100777ef57a4400e",
+      "source_paths": [
+        "Compositor/CompositorApp.swift",
+        "Compositor/ContentView.swift",
+        "Compositor/Document/EditorSession.swift",
+        "Compositor/Rendering/CanvasViewport.swift",
+        "Compositor/Rendering/EditorCanvas.swift",
+        "CompositorTests/CanvasEntryTests.swift",
+        "CompositorTests/CompositorTests.swift"
+      ],
+      "summary": "Zoom da tastiera a passi stabili, centrato e con ripetizione",
+      "status": "da adattare",
+      "priority": "P2",
+      "roadmap_ids": [
+        "PW-U11",
+        "PW-U12"
+      ],
+      "reason": "Passi discreti da 12.5% a 1600%, ancoraggio al centro, focus testo escluso e ripetizione immediata. I test includono panning e DPR2.",
+      "next_step": "Prossima lettera pan/zoom dopo il ponte C: contratto unico coordinate/ancora; mantenere scorciatoie di PrismWick.",
+      "required_tests": [
+        "Ripetizione tasti, focus nei campi, andata/ritorno senza deriva, canvas piccolo, DPR1/2 e cambio runtime."
+      ],
+      "verification": "Lettura statica del diff, stato finale e chiamanti/test pertinenti; nessun runtime o build.",
+      "evidence": "evidence/20260923-root.json",
+      "our_commit": null
+    },
+    {
+      "source_sha": "8053fb67006cef4d18c29bd61ddb469e57135f2b",
+      "source_url": "https://github.com/robbietilton/Compositor/commit/8053fb67006cef4d18c29bd61ddb469e57135f2b",
+      "source_paths": [
+        "Compositor/ContentView.swift"
+      ],
+      "summary": "Spaziatura della barra zoom",
+      "status": "esclusa",
+      "priority": "P3",
+      "roadmap_ids": [
+        "PW-U11"
+      ],
+      "reason": "Solo padding SwiftUI; l’identità di PrismWick resta disegnata dal Cervello.",
+      "next_step": "Valutare leggibilità dei nostri controlli durante pan/zoom, senza importare pixel o layout upstream.",
+      "required_tests": [],
+      "verification": "Lettura statica del diff, stato finale e chiamanti/test pertinenti; nessun runtime o build.",
+      "evidence": "evidence/20260923-root.json",
+      "our_commit": null
+    },
+    {
+      "source_sha": "75c421980ad2d289ea8244c54cfa3a649678d259",
+      "source_url": "https://github.com/robbietilton/Compositor/commit/75c421980ad2d289ea8244c54cfa3a649678d259",
+      "source_paths": [
+        "Compositor/ContentView.swift",
+        "Compositor/UI/IndicatorlessScrollView.swift",
+        "Compositor/UI/ProjectTabs.swift"
+      ],
+      "summary": "Stabilità della barra strumenti e delle schede durante scorrimento",
+      "status": "rinviata",
+      "priority": "P2",
+      "roadmap_ids": [
+        "PW-U12"
+      ],
+      "reason": "NSScrollView e dimensioni esplicite evitano spostamenti dovuti alle scrollbar sempre visibili; codice AppKit non portabile.",
+      "next_step": "Riprendere quando esistono pannelli completi e più documenti: requisito di usabilità, grafica del Cervello.",
+      "required_tests": [
+        "Titoli lunghi, indicatore non salvato, overflow, ridimensionamento, scorrimento da tastiera/accessibilità e scale diverse."
+      ],
+      "verification": "Lettura statica del diff, stato finale e chiamanti/test pertinenti; nessun runtime o build.",
+      "evidence": "evidence/20260923-root.json",
+      "our_commit": null
+    },
+    {
+      "source_sha": "c4244c4b07428a25a12982cb826158e1bea102f7",
+      "source_url": "https://github.com/robbietilton/Compositor/commit/c4244c4b07428a25a12982cb826158e1bea102f7",
+      "source_paths": [
+        "Compositor/Rendering/InlineTextEditor.swift",
+        "CompositorTests/TypeToolTests.swift"
+      ],
+      "summary": "Tentativo di correggere undo/redo del testo",
+      "status": "esclusa",
+      "priority": "P1",
+      "roadmap_ids": [
+        "PW-U08",
+        "PW-U12"
+      ],
+      "reason": "Modifica e test sono stati ritirati: InlineTextEditor e TypeToolTests finali coincidono col cursore. Non contare come cura disponibile.",
+      "next_step": "FOTO-002 testo mantiene test propri per storia locale e del documento; riaprire il riuso solo con una nuova correzione verificabile.",
+      "required_tests": [
+        "Digitazione Unicode, sostituzione e cancellazione, undo/redo durante modifica e dopo conferma, focus e storia documento separata."
+      ],
+      "verification": "Lettura statica del diff, stato finale e chiamanti/test pertinenti; nessun runtime o build.",
+      "evidence": "evidence/20260923-root.json",
+      "our_commit": null
+    },
+    {
+      "source_sha": "c353fd053cb9d8708e96b07e0ee080af05b5dbfe",
+      "source_url": "https://github.com/robbietilton/Compositor/commit/c353fd053cb9d8708e96b07e0ee080af05b5dbfe",
+      "source_paths": [
+        "Compositor/Rendering/InlineTextEditor.swift",
+        "CompositorTests/TypeToolTests.swift"
+      ],
+      "summary": "Merge della cura undo testo",
+      "status": "esclusa",
+      "priority": "P1",
+      "roadmap_ids": [
+        "PW-U08",
+        "PW-U12"
+      ],
+      "reason": "Modifica e test sono stati ritirati: InlineTextEditor e TypeToolTests finali coincidono col cursore. Non contare come cura disponibile.",
+      "next_step": "FOTO-002 testo mantiene test propri per storia locale e del documento; riaprire il riuso solo con una nuova correzione verificabile.",
+      "required_tests": [
+        "Digitazione Unicode, sostituzione e cancellazione, undo/redo durante modifica e dopo conferma, focus e storia documento separata."
+      ],
+      "verification": "Lettura statica del diff, stato finale e chiamanti/test pertinenti; nessun runtime o build.",
+      "evidence": "evidence/20260923-root.json",
+      "our_commit": null
+    },
+    {
+      "source_sha": "67301d21ac117a7bc0ab86fbe5e4c4d3eb35ff68",
+      "source_url": "https://github.com/robbietilton/Compositor/commit/67301d21ac117a7bc0ab86fbe5e4c4d3eb35ff68",
+      "source_paths": [
+        "Compositor/Rendering/InlineTextEditor.swift",
+        "CompositorTests/TypeToolTests.swift"
+      ],
+      "summary": "Ritiro della cura undo testo",
+      "status": "esclusa",
+      "priority": "P1",
+      "roadmap_ids": [
+        "PW-U08",
+        "PW-U12"
+      ],
+      "reason": "Modifica e test sono stati ritirati: InlineTextEditor e TypeToolTests finali coincidono col cursore. Non contare come cura disponibile.",
+      "next_step": "FOTO-002 testo mantiene test propri per storia locale e del documento; riaprire il riuso solo con una nuova correzione verificabile.",
+      "required_tests": [
+        "Digitazione Unicode, sostituzione e cancellazione, undo/redo durante modifica e dopo conferma, focus e storia documento separata."
+      ],
+      "verification": "Lettura statica del diff, stato finale e chiamanti/test pertinenti; nessun runtime o build.",
+      "evidence": "evidence/20260923-root.json",
+      "our_commit": null
+    },
+    {
+      "source_sha": "5ece82be1e98eaf9d0c8f739cf8d7fe6689a7b5a",
+      "source_url": "https://github.com/robbietilton/Compositor/commit/5ece82be1e98eaf9d0c8f739cf8d7fe6689a7b5a",
+      "source_paths": [
+        "Compositor/Document/EditorSession.swift"
+      ],
+      "summary": "Il ritaglio parte dai limiti della selezione",
+      "status": "da adattare",
+      "priority": "P2",
+      "roadmap_ids": [
+        "PW-U15"
+      ],
+      "reason": "Bounding box arrotondato ai pixel e intersecato col canvas, rapporto Free; non ritaglio della forma esatta della maschera.",
+      "next_step": "FOTO-002 geometria dopo selezioni/undo; definire selezioni vuote e fuori canvas.",
+      "required_tests": [
+        "Selezioni non rettangolari, subpixel e fuori canvas; conferma/annulla, maschere e salvataggio intatti."
+      ],
+      "verification": "Lettura statica del diff, stato finale e chiamanti/test pertinenti; nessun runtime o build.",
+      "evidence": "evidence/20260923-root.json",
+      "our_commit": null
+    },
+    {
+      "source_sha": "8b5a6af355725b1cc4b50b69e1a62abe8c82a8d7",
+      "source_url": "https://github.com/robbietilton/Compositor/commit/8b5a6af355725b1cc4b50b69e1a62abe8c82a8d7",
+      "source_paths": [
+        "Compositor/Document/Crop.swift",
+        "Compositor/UI/CropControls.swift"
+      ],
+      "summary": "Rapporti di ritaglio 3:4 e 9:16",
+      "status": "da adattare",
+      "priority": "P2",
+      "roadmap_ids": [
+        "PW-U15"
+      ],
+      "reason": "Aggiunge rapporti e voci al picker; nessun test nel commit.",
+      "next_step": "Unire al contratto crop dopo geometria documento; non nuovo incarico nel ponte C.",
+      "required_tests": [
+        "Rapporto numerico corretto, scambio orientamento, arrotondamento e limiti immagine."
+      ],
+      "verification": "Lettura statica del diff, stato finale e chiamanti/test pertinenti; nessun runtime o build.",
+      "evidence": "evidence/20260923-root.json",
+      "our_commit": null
+    },
+    {
+      "source_sha": "db255226af00136b9e7f801db0f2349dbbe5f1dc",
+      "source_url": "https://github.com/robbietilton/Compositor/commit/db255226af00136b9e7f801db0f2349dbbe5f1dc",
+      "source_paths": [
+        "Compositor.xcodeproj/project.pbxproj"
+      ],
+      "summary": "Versione 1.2.3",
+      "status": "esclusa",
+      "priority": "P3",
+      "roadmap_ids": [],
+      "reason": "Metadati di distribuzione; funzionalità nei commit di codice già valutati.",
+      "next_step": "Monitorare destinazioni tag, date e impronte note senza duplicare le funzioni.",
+      "required_tests": [],
+      "verification": "Lettura statica del diff, stato finale e chiamanti/test pertinenti; nessun runtime o build.",
+      "evidence": "evidence/20260923-root.json",
+      "our_commit": null
+    },
+    {
+      "source_sha": "c802b199b018228be27a031f955ca5e03b184e7c",
+      "source_url": "https://github.com/robbietilton/Compositor/commit/c802b199b018228be27a031f955ca5e03b184e7c",
+      "source_paths": [
+        "appcast.xml"
+      ],
+      "summary": "Feed 1.2.3",
+      "status": "esclusa",
+      "priority": "P3",
+      "roadmap_ids": [],
+      "reason": "Metadati di distribuzione; funzionalità nei commit di codice già valutati.",
+      "next_step": "Monitorare destinazioni tag, date e impronte note senza duplicare le funzioni.",
+      "required_tests": [],
+      "verification": "Lettura statica del diff, stato finale e chiamanti/test pertinenti; nessun runtime o build.",
+      "evidence": "evidence/20260923-root.json",
+      "our_commit": null
+    },
+    {
+      "source_sha": "679e66fe2586e071e4a91e44a5fb0eef9779ad48",
+      "source_url": "https://github.com/robbietilton/Compositor/commit/679e66fe2586e071e4a91e44a5fb0eef9779ad48",
+      "source_paths": [
+        "appcast.xml"
+      ],
+      "summary": "Feed 1.2.4",
+      "status": "esclusa",
+      "priority": "P3",
+      "roadmap_ids": [],
+      "reason": "Metadati di distribuzione; funzionalità nei commit di codice già valutati.",
+      "next_step": "Monitorare destinazioni tag, date e impronte note senza duplicare le funzioni.",
+      "required_tests": [],
+      "verification": "Lettura statica del diff, stato finale e chiamanti/test pertinenti; nessun runtime o build.",
+      "evidence": "evidence/20260923-root.json",
+      "our_commit": null
+    },
+    {
+      "source_sha": "bff6b8f4f1ab40d5602d6e89f1af1720f585e27e",
+      "source_url": "https://github.com/robbietilton/Compositor/commit/bff6b8f4f1ab40d5602d6e89f1af1720f585e27e",
+      "source_paths": [
+        "Compositor.xcodeproj/project.pbxproj"
+      ],
+      "summary": "Versione 1.2.5",
+      "status": "esclusa",
+      "priority": "P3",
+      "roadmap_ids": [],
+      "reason": "Metadati di distribuzione; funzionalità nei commit di codice già valutati.",
+      "next_step": "Monitorare destinazioni tag, date e impronte note senza duplicare le funzioni.",
+      "required_tests": [],
+      "verification": "Lettura statica del diff, stato finale e chiamanti/test pertinenti; nessun runtime o build.",
+      "evidence": "evidence/20260923-root.json",
+      "our_commit": null
+    },
+    {
+      "source_sha": "3133e91fa28dd02c3ad20d8eefb26ebb6be233fd",
+      "source_url": "https://github.com/robbietilton/Compositor/commit/3133e91fa28dd02c3ad20d8eefb26ebb6be233fd",
+      "source_paths": [
+        "appcast.xml"
+      ],
+      "summary": "Feed 1.2.5",
+      "status": "esclusa",
+      "priority": "P3",
+      "roadmap_ids": [],
+      "reason": "Metadati di distribuzione; funzionalità nei commit di codice già valutati.",
+      "next_step": "Monitorare destinazioni tag, date e impronte note senza duplicare le funzioni.",
+      "required_tests": [],
+      "verification": "Lettura statica del diff, stato finale e chiamanti/test pertinenti; nessun runtime o build.",
+      "evidence": "evidence/20260923-root.json",
+      "our_commit": null
+    },
+    {
+      "source_sha": "cceab20b7df7488c6451f3924b153b7912d1a060",
+      "source_url": "https://github.com/robbietilton/Compositor/commit/cceab20b7df7488c6451f3924b153b7912d1a060",
+      "source_paths": [
+        "Compositor.xcodeproj/project.pbxproj"
+      ],
+      "summary": "Versione 1.2.6",
+      "status": "esclusa",
+      "priority": "P3",
+      "roadmap_ids": [],
+      "reason": "Metadati di distribuzione; funzionalità nei commit di codice già valutati.",
+      "next_step": "Monitorare destinazioni tag, date e impronte note senza duplicare le funzioni.",
+      "required_tests": [],
+      "verification": "Lettura statica del diff, stato finale e chiamanti/test pertinenti; nessun runtime o build.",
+      "evidence": "evidence/20260923-root.json",
+      "our_commit": null
+    },
+    {
+      "source_sha": "5d6be3936d8edbf06d20eff0271f2ce8d8e7c4e4",
+      "source_url": "https://github.com/robbietilton/Compositor/commit/5d6be3936d8edbf06d20eff0271f2ce8d8e7c4e4",
+      "source_paths": [
+        "appcast.xml"
+      ],
+      "summary": "Feed 1.2.6",
+      "status": "esclusa",
+      "priority": "P3",
+      "roadmap_ids": [],
+      "reason": "Metadati di distribuzione; funzionalità nei commit di codice già valutati.",
+      "next_step": "Monitorare destinazioni tag, date e impronte note senza duplicare le funzioni.",
+      "required_tests": [],
+      "verification": "Lettura statica del diff, stato finale e chiamanti/test pertinenti; nessun runtime o build.",
+      "evidence": "evidence/20260923-root.json",
+      "our_commit": null
+    }
+  ],
+  "issues": [
+    {
+      "id": "trim-drops-effects-feb39f3a",
+      "priority": "alto",
+      "status": "da_riprodurre",
+      "summary": "Il nuovo Trim usa CanvasResizer che omette effects; applyDocumentSize ricrea poi ImageLayer senza effects, shape e text, anche se il rettangolo è invariato. Il raster può restare ma si perdono effetti e modificabilità di forme/testo.",
+      "source_sha": "5d6be3936d8edbf06d20eff0271f2ce8d8e7c4e4",
+      "source_paths": [
+        "Compositor/Document/ImageTrim.swift:178",
+        "Compositor/Document/ImageTrim.swift:207",
+        "Compositor/IO/CanvasResizer.swift:24",
+        "Compositor/IO/ProjectStore.swift:53",
+        "Compositor/IO/ImageResizer.swift:109",
+        "Compositor/Document/EditorSession+Projects.swift:29"
+      ],
+      "verification": "Tragitto statico letto e confermato da due lettori, nessun collaudo runtime. Test Trim coprono immagine singola e undo, non effetti/testo/forme.",
+      "next_step": "Riproduttore con effetti, forme e testo e roundtrip completo prima di adattare Trim; preservare tutti i campi nel documento comune anche quando la geometria non cambia.",
+      "roadmap_ids": [
+        "PW-U15",
+        "PW-U01"
+      ],
+      "evidence": "evidence/20260923-root.json",
+      "our_commit": null
+    }
+  ],
+  "license": "LICENSE principale MIT invariata (blob cf9b2a73140b85804e2aeb51cc3db6fa80fc2f0c); nessun file licenze o dipendenze modificato nel delta. Verifica selettiva necessaria prima di futuro riuso.",
+  "runtime_tested": false,
+  "integrated": false
+}
