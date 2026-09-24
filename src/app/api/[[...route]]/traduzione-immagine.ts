@@ -4,7 +4,7 @@ import { Hono, type MiddlewareHandler } from "hono";
 import { verifyAuth } from "@hono/auth-js";
 import { zValidator } from "@hono/zod-validator";
 
-import { enforceAiRateLimit } from "./ai";
+import { enforceAiRateLimit, segnaOperazione } from "./ai";
 import { openrouterChat } from "@/lib/server/openrouter";
 import { tettoGlobaleRaggiunto } from "@/lib/server/tetto-ai";
 import { bloccoQuota } from "@/lib/server/blocco-quota";
@@ -61,6 +61,10 @@ export interface TraduzioneImmagineRouteDependencies {
   gateway?: (testo: string, sistema: string) => Promise<string | null>;
   /** Il freno di raffica, iniettabile (il vero legge IP e finestre reali). */
   raffica?: typeof enforceAiRateLimit;
+  /** BLOCCO 4 (voce 156): il segnatore del consumo, iniettabile per le prove
+   *  (il vero è `segnaOperazione` di ai.ts). Una sola operazione
+   *  «traduzione-immagine» per richiesta riuscita, mai su servizio assente. */
+  segna?: (c: unknown, operazione: OperazioneAi) => Promise<void>;
   /** L'autenticazione, iniettabile: le prove impostano l'utente a mano. */
   autenticazione?: MiddlewareHandler;
 }
@@ -69,6 +73,7 @@ export const createTraduzioneImmagineRoute = (
   dipendenze: TraduzioneImmagineRouteDependencies = {},
 ) => {
 const blocco = dipendenze.blocco ?? bloccoQuota;
+const segna = dipendenze.segna ?? segnaOperazione;
 const gatewayEsterno = dipendenze.gateway ?? null;
 const raffica = dipendenze.raffica ?? enforceAiRateLimit;
 const autenticazione = dipendenze.autenticazione ?? verifyAuth();
@@ -130,6 +135,12 @@ const app = new Hono()
         if (typeof r?.testo !== "string" || r.testo.trim().length === 0) continue;
         const [id] = voci[i - 1]!;
         traduzioni[id] = r.testo.trim().slice(0, 2000);
+      }
+      // BLOCCO 4 (voce 156): almeno una casella tradotta = un consumo che va
+      // segnato, come le altre rotte AI. Prima di oggi la traduzione non
+      // scalava mai la quota e il suo costo sfuggiva al conto del mese.
+      if (Object.keys(traduzioni).length > 0) {
+        await segna(c, "traduzione-immagine");
       }
       return c.json({ traduzioni, servizioAssente: false });
     },
