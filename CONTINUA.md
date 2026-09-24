@@ -1,6 +1,6 @@
 # CONTINUA.md — Stato del progetto Immaginia (per riprendere il lavoro)
 
-> Aggiornato: **23 settembre 2026** · ultima release numerata: roadmap
+> Aggiornato: **24 settembre 2026** · ultima release numerata: roadmap
 > 2026.08.03-103. Questo file È la memoria del progetto.
 > ⚠️ **La versione è ferma al 3 agosto e la data no, ed è giusto così**: dal 3/8
 > le consegne escono **senza numero di release**, quindi il numero non misura
@@ -197,6 +197,37 @@ primo schermo ±0. Prove: stadio 2 8/8, stadio 1 10/10 invariato,
 template-generati 5/5 + builtin-differito 6/6. Duplicati registrati: voci
 335 (già in main), 122 (arresto, le 4 decisioni aspettano Marco), 9-A2 (già
 fusa stamani). Suite al commit, coerenza **1047/1047**.
+
+## 24 settembre 2026 — La LETTERA 461 si ferma giusta e smaschera il VERDE FALSO dei budget: build fresca = NOVE rossi veri (i 5 di peso + 3 della lettera + social.ts cresciuta con la 460) — ZCode conferma tutto parola per parola e mette la guardia
+
+L'arresto del gemello (461-verde-vero, ZERO file toccati) aveva due motivi:
+niente Node 22 da nessuna parte (WSL senza Node, niente nvm) e i budget
+peso rossi «fermati e riporta numeri». ZCode ha RIPRODOTTO tutto sulla sua
+macchina: **build fresca di main → test:budgets = NOVE FAIL**, gli 8 del
+gemello (en-editor 4 file senza registrazione, en-video photobook-vista,
+eslint 51/50, + i CINQUE di peso veri: moduli editor 411.940/409.000,
+totale raw 1.717.463/1.701.500, gzip 527.673/524.500, JS iniziale editor
+408.986/408.000, dashboard 716.787/715.500) PIÙ uno nuovo: **social.ts
+1086/1082 righe** — le +13 della LETTERA 460 hanno superato il tetto
+dell'API. LA LEZIONE: i check «verdi» dei giorni scorsi giravano contro
+manifest di build VECCHI — numeri di un prodotto che non esisteva più. Il
+verde contro una build stantia non vale niente. **La cura subito**: il
+varco budget ora ha la GUARDIA DEL VERDE FALSO — se l'ultimo commit che può
+cambiare il peso (src/**, package.json) è più nuovo della build, FAIL forte
+«rilancia npm run build» (verificata: silenziosa col build fresco di oggi).
+**Il rosso «template generati 141»**: sul main di ZCode è 5/5 stabile da
+giorni (rilanciato 4 volte), ma DUE worktree dei gemelli (446 e 461) lo
+vedono rosso a 4/5 — le miniature sono committate (20/20) e il resto è
+puro: la prova NON è ermetica fra checkout, causa ancora non trovata —
+entra nel giro allineamento-criteri. **LE DUE DECISIONI per Marco**:
+(1) Node 22 — lo fa il box Linux (immaginia-linux) il giro di verifica
+dipendente-dalla-versione, o si accetta Node 24 come riferimento? (2) i
+CINQUE rossi di peso: **DIETA** (lettera al gemello: ~16 KB raw / ~3 KB
+gzip da rimandare con chunk pigri — la strada consigliata) o alzare i tetti
+col perché (precedente: voce 200)? La 461 si riaccende dopo queste due
+risposte; le cure premesse sono tutte verificate vere (la pagina dev senza
+registrazione, photobook senza en-video, la regex a campagna-cattura.ts:42,
+la propagazione della copertura).
 
 ## 23 settembre 2026 — LETTERA 460 fusa: il giro di riparazione, cinque difetti veri chiusi col TDD (rossa prima, verde dopo)
 

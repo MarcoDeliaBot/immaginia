@@ -1064,6 +1064,32 @@ if (!existsSync(manifestPath)) {
   failures.push("manifest prestazioni");
   report.push("FAIL · manifest prestazioni: eseguire `npm run build` prima del budget");
 } else {
+  // ⚠️ LA GUARDIA DEL VERDE FALSO (24/9, la scoperta della lettera 461): un
+  // manifest VECCHIO da numeri vecchi e' un verde che non vale. Se l'ultimo
+  // commit che puo' cambiare il peso (src/** o package.json) e' PIU' NUOVO
+  // della build, i numeri qui sotto descrivono un prodotto che non esiste
+  // piu': FAIL forte, si rilancia la build.
+  try {
+    const { execSync } = await import("node:child_process");
+    const ultimoCambioPeso = new Date(
+      execSync("git log -1 --format=%cI -- src package.json", { cwd: root })
+        .toString()
+        .trim(),
+    );
+    const etaBuild = statSync(manifestPath).mtime;
+    if (etaBuild < ultimoCambioPeso) {
+      failures.push("manifest piu' vecchio del codice");
+      report.push(
+        "FAIL · il manifest della build e' piu' vecchio dell'ultimo cambio a src/ o package.json (" +
+          ultimoCambioPeso.toISOString() +
+          " > " +
+          etaBuild.toISOString() +
+          "): i numeri qui sotto sono di un prodotto vecchio — rilancia `npm run build` prima di fidarti del verde",
+      );
+    }
+  } catch {
+    // niente git o data illeggibile: la corsa prosegue senza la guardia
+  }
   const manifestText = readFileSync(manifestPath, "utf8");
   const marker = '["/editor/[projectId]/page"]=';
   const markerIndex = manifestText.indexOf(marker);
