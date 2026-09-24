@@ -62,6 +62,7 @@ import {
   rinominaBacheca,
   aggiungiMembro,
   permesso,
+  progettoDi,
   rinominaColonna,
   spostaColonna,
   togliMembro,
@@ -245,6 +246,12 @@ const app = new Hono()
       // O e' un progetto, o e' un appunto con un titolo. Una scheda senza
       // nessuno dei due sarebbe un rettangolo vuoto che nessuno sa cos'e'.
       if (!corpo.projectId && !titolo) return c.json({ error: "scheda-vuota" }, 400);
+      // Voce 154-adj: il progetto attaccato alla scheda deve essere di chi usa
+      // la bacheca. Un id altrui (o cestinato) non trova nulla di suo: 404 e
+      // nessuna scheda. `projectId: null` passa: è un appunto, non un progetto.
+      if (corpo.projectId && !(await progettoDi(me, corpo.projectId))) {
+        return c.json({ error: "progetto-non-trovato" }, 404);
+      }
       const carta = await aggiungiCarta({
         boardId: id,
         columnId: corpo.columnId,
@@ -345,6 +352,12 @@ const app = new Hono()
         return c.json({ error: "non-trovata" }, 404);
       }
       const b = c.req.valid("json");
+      // Voce 154-adj, stessa regola delle carte nuove: un progetto altrui non
+      // entra in nessuna scheda. `projectId: null` resta permesso (stacca il
+      // progetto dalla scheda), `projectId` assente non tocca niente.
+      if (b.projectId && !(await progettoDi(me, b.projectId))) {
+        return c.json({ error: "progetto-non-trovato" }, 404);
+      }
       const ok = await aggiornaCarta(id, c.req.param("carta"), {
         ...(b.titolo !== undefined ? { titolo: nomeValido(b.titolo, 140) ?? "" } : {}),
         ...(b.descrizione !== undefined
