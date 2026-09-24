@@ -898,9 +898,21 @@ app.delete(
       return c.json({ error: "not-found" }, 404);
     }
     try {
-      await db.execute(sql`
-        DELETE FROM "design_comment" WHERE "id" = ${commentId} AND "userId" = ${me}
-      `);
+      // LETTERA 440: prima si cancella il COMMENTO (l'autore è nella WHERE) e
+      // si leggono le righe tolte con RETURNING; le segnalazioni si tolgono
+      // SOLO se il commento è davvero andato via. Prima, la seconda DELETE
+      // non guardava chi chiamava: un estraneo, col commentId pubblico,
+      // svuotava la coda di moderazione di un commento altrui lasciandolo
+      // online (e riceveva 200).
+      const tolte = rowsOf(
+        await db.execute(sql`
+          DELETE FROM "design_comment" WHERE "id" = ${commentId} AND "userId" = ${me}
+          RETURNING "id"
+        `),
+      );
+      if (tolte.length === 0) {
+        return c.json({ error: "not-found" }, 404);
+      }
       await db.execute(sql`DELETE FROM "comment_report" WHERE "commentId" = ${commentId}`);
       return c.json({ ok: true });
     } catch {
