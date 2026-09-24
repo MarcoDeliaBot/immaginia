@@ -197,6 +197,29 @@ export const permesso = async (
 export const eMia = async (userId: string, boardId: string): Promise<boolean> =>
   (await ruoloSuBacheca(userId, boardId)) === "proprietario";
 
+/**
+ * Il progetto esiste, è di questa persona e non è nel cestino. È la guardia
+ * dei `projectId` che arrivano dal browser quando si crea o si cambia una
+ * scheda (voce 154-adj): prima di oggi basta l'id di un progetto altrui per
+ * farne comparire nome e miniatura in una bacheca che non è la sua. Come per
+ * le bacheche, il controllo È la query: nessun secondo posto dove ricordarselo.
+ */
+export const progettoDi = async (
+  userId: string,
+  projectId: string,
+): Promise<boolean> => {
+  try {
+    const r = await db.execute(sql`
+      SELECT 1 FROM "project"
+      WHERE "id" = ${projectId} AND "userId" = ${userId} AND "deletedAt" IS NULL
+      LIMIT 1
+    `);
+    return rowsOf(r).length > 0;
+  } catch {
+    return false;
+  }
+};
+
 export interface MembroBacheca {
   userId: string;
   nome: string | null;
