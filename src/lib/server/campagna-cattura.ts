@@ -38,9 +38,17 @@ export interface Campagna {
 
 /** Pulizia: trim, niente caratteri di controllo, tetto a 200 caratteri. */
 export const pulisciValore = (valore: string): string =>
-  valore
-    // eslint-disable-next-line no-control-regex
-    .replace(/[\u0000-\u001f\u007f]/g, "")
+  // Verde vero (lettera 461-bis, punto 3): il filtro sui codici sostituisce la
+  // regex dei caratteri di controllo (era la 51ª disattivazione di ESLint, il
+  // tetto è 50). Stesso comportamento: tiene il carattere se il suo codice è
+  // maggiore di 0x1f e diverso da 0x7f — spazi di controllo e DEL fuori,
+  // tutto il resto (compressioni surrogate comprese) passa.
+  [...valore]
+    .filter((carattere) => {
+      const codice = carattere.codePointAt(0) ?? 0;
+      return codice > 0x1f && codice !== 0x7f;
+    })
+    .join("")
     .trim()
     .slice(0, MASSIMO_VALORE);
 

@@ -31,6 +31,12 @@
 
 import type { TranslationKey } from "@/lib/i18n/chiavi";
 
+// Verde vero (lettera 461-bis, punto 1): le etichette del dato sono chiavi del
+// pezzo en-editor e nessun file di prodotto importa questo modulo (lo leggono
+// le sole prove) — il pezzo lo registra qui, a solo effetto, come fa
+// planner-calendar-settings.tsx.
+import "@/lib/i18n/en-editor";
+
 import type { VistaElementi } from "./sottocategorie-elementi";
 
 /** Dove porta «Vedi tutto»: una vista di Elementi o uno strumento. */

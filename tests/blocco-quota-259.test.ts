@@ -1,11 +1,10 @@
 import assert from "node:assert/strict";
-import { readFileSync, readdirSync, rmSync, mkdtempSync, writeFileSync } from "node:fs";
-import { spawnSync } from "node:child_process";
-import { tmpdir } from "node:os";
+import { readFileSync, readdirSync } from "node:fs";
 import { dirname, join } from "node:path";
-import { fileURLToPath, pathToFileURL } from "node:url";
+import { fileURLToPath } from "node:url";
 import { after, before, describe, test } from "node:test";
 
+import type { Context } from "hono";
 import type { MiddlewareHandler } from "hono";
 
 import {
@@ -14,6 +13,7 @@ import {
   prossimoSbloccoMese,
   statoQuota,
 } from "../src/features/ai/quota";
+import { bloccoQuota } from "../src/lib/server/blocco-quota";
 import { createIngrandisciRoute } from "../src/app/api/[[...route]]/ingrandisci";
 import { createSegmentaRoute } from "../src/app/api/[[...route]]/segmenta";
 import { createRicostruisciRoute } from "../src/app/api/[[...route]]/ricostruisci";
@@ -165,71 +165,80 @@ describe("il muro è uguale per tutte le rotte AI (lettera 259)", () => {
   }
 });
 
-describe("ai.ts risponde come le rotte fal (stesso blocco, db intercettato)", () => {
-  test("quotaEsaurita: giorno → 429 quota-ai-giorno; mese → 429 quota-ai; ultra → null", () => {
-    const cartella = mkdtempSync(join(tmpdir(), "blocco-259-"));
-    const bambino = join(cartella, "bambino.mjs");
-    writeFileSync(bambino, `
-import { mock } from "node:test";
-import { pathToFileURL } from "node:url";
-const radice = ${JSON.stringify(RADICE)};
-const p = (rel) => pathToFileURL(radice + "/" + rel).href;
-const scena = { piano: "gratis", mese: 5, oggi: 5 };
-const M = mock;
-M.module(p("src/lib/server/abbonamento.ts"), { namedExports: { pianoPerLeQuote: async () => scena.piano, puoUsareIlPro: async () => true } });
-M.module(p("src/lib/server/consumo-ai.ts"), { namedExports: { consumoDelMese: async () => scena.mese, consumoDelGiorno: async () => scena.oggi, segnaConsumo: async () => {} } });
-M.module(p("src/lib/server/quota-persona.ts"), { namedExports: { tettoAiDi: async () => undefined, tettoAiGiornoDi: async () => undefined } }); // 269: anche il tetto del giorno
-M.module(p("src/lib/server/interruttore-ai.ts"), { namedExports: { statoAiOra: async () => ({ acceso: true }) } });
-const { quotaEsaurita } = await import(p("src/app/api/[[...route]]/ai.ts"));
-const contesto = () => {
-  const header = {};
-  return {
-    header: (n, v) => { header[n] = v; },
-    headers: header,
-    get: (k) => k === "authUser" ? { token: { id: "u1" } } : undefined,
-    json: (body, status) => ({ body, status }),
+describe("ai.ts risponde come le rotte fal ( Verde vero, lettera 461-bis, punto 4 )", () => {
+  // La suite che stava qui girava un PROCESSO FIGLIO con `mock.module` per
+  // sostituire abbonamento/consumo-ai/quota-persona/interruttore-ai — e su
+  // Node 22 (la versione della produzione) i finti non prendevano: la prova
+  // era rossa lì, verde su Node 24. Il verde che dipende dalla versione non
+  // è un verde. Ora il fatto è dimostrato in due pezzi che non toccano nessun
+  // modulo di prodotto né il database:
+  //
+  //  (a) STRUTTURALE — il corpo di `quotaEsaurita` in ai.ts è la SOLA delega
+  //      `return bloccoQuota(c, operazione);`: chi ci rimette una copia della
+  //      logica fa cadere questa riga;
+  //  (b) COMPORTAMENTALE — `bloccoQuota` con le LETTURE iniettate (lo stesso
+  //      banco delle rotte fal qui sopra) risponde le stesse tre voci: 429
+  //      quota-ai-giorno, 429 quota-ai, null per l'Ultra.
+
+  const corpoDiQuotaEsaurita = (): string => {
+    const sorgente = readFileSync(join(RADICE, "src/app/api/[[...route]]/ai.ts"), "utf8");
+    const blocco = sorgente.match(
+      /export function quotaEsaurita\([^)]*\) \{([\s\S]*?)\n\}/,
+    );
+    assert.ok(blocco, "quotaEsaurita non è più in ai.ts con la forma attesa");
+    return blocco[1].trim();
   };
-};
-const esiti = [];
-for (const scenaCorrente of [
-  { nome: "giorno", piano: "gratis", mese: 5, oggi: 5 },
-  { nome: "mese", piano: "gratis", mese: 40, oggi: 0 },
-  { nome: "ultra", piano: "ultra", mese: 999, oggi: 999 },
-]) {
-  Object.assign(scena, scenaCorrente);
-  const esito = await quotaEsaurita(contesto(), "generate-image");
-  esiti.push({ nome: scenaCorrente.nome, status: esito?.status ?? null, body: esito?.body ?? null });
-}
-console.log("ESITI259 " + JSON.stringify(esiti));
-`);
-    try {
-      const tsx = join(RADICE, "node_modules", process.platform === "win32" ? "tsx/dist/cli.mjs" : ".bin/tsx");
-      const env = { ...process.env };
-      delete env.DATABASE_URL;
-      delete env.DB_LOCALE_FINTO;
-      delete env.NODE_OPTIONS;
-      delete env.NODE_TEST_CONTEXT;
-      const corsa = spawnSync(process.execPath, [tsx, "--experimental-test-module-mocks", bambino], {
-        cwd: RADICE, env, encoding: "utf8", timeout: 120_000, maxBuffer: 8 * 1024 * 1024,
-      });
-      const riga = (corsa.stdout ?? "").split("\n").find((r) => r.startsWith("ESITI259 "));
-      assert.ok(riga, "il bambino non ha risposto: " + (corsa.stderr ?? "").slice(0, 800));
-      const esiti = JSON.parse(riga.slice("ESITI259 ".length)) as Array<{ nome: string; status: number | null; body: Record<string, unknown> | null }>;
-      const giorno = esiti.find((e) => e.nome === "giorno");
-      assert.equal(giorno?.status, 429);
-      assert.equal(giorno?.body?.error, "quota-ai-giorno");
-      assert.equal(giorno?.body?.finestra, "giorno");
-      assert.ok(!Number.isNaN(Date.parse(String(giorno?.body?.sbloccaAlle))), "sbloccaAlle ISO valido");
-      const mese = esiti.find((e) => e.nome === "mese");
-      assert.equal(mese?.status, 429);
-      assert.equal(mese?.body?.error, "quota-ai");
-      assert.equal(mese?.body?.finestra, "mese");
-      assert.equal(mese?.body?.usate, 40);
-      const ultra = esiti.find((e) => e.nome === "ultra");
-      assert.equal(ultra?.status, null, "Ultra passa: quotaEsaurita torna null");
-    } finally {
-      rmSync(cartella, { recursive: true, force: true });
-    }
+
+  test("(a) strutturale: il corpo di quotaEsaurita è la sola delega", () => {
+    assert.equal(
+      corpoDiQuotaEsaurita(),
+      "return bloccoQuota(c, operazione);",
+      "quotaEsaurita non è più la delega: una copia della logica è tornata in ai.ts",
+    );
+  });
+
+  const rispondi = async (lettura: Lettura) => {
+    const header: Record<string, string> = {};
+    const contesto = {
+      header: (nome: string, valore: string) => { header[nome] = valore; },
+      get: (chiave: string) =>
+        chiave === "authUser" ? { token: { id: "u1" } } : undefined,
+      json: async (body: unknown, status?: number) => ({ status, json: async () => body }),
+    } as unknown as Context;
+    const esito = await bloccoQuota(contesto, "generate-image", {
+      lettura: async () => lettura,
+      interruttore: async () => ({ acceso: true }),
+    });
+    return { esito, header };
+  };
+
+  test("(b) Free 5/oggi e 5/mese → 429 quota-ai-giorno, finestra:\"giorno\"", async () => {
+    const { esito, header } = await rispondi(LETTURE.giorno);
+    assert.equal(esito?.status, 429);
+    const corpo = await (esito as unknown as { json: () => Promise<Record<string, unknown>> }).json();
+    assert.equal(corpo.error, "quota-ai-giorno");
+    assert.equal(corpo.finestra, "giorno");
+    assert.equal(corpo.usate, 5);
+    assert.equal(corpo.quota, 5);
+    assert.equal(corpo.piano, "gratis");
+    assert.ok(!Number.isNaN(Date.parse(String(corpo.sbloccaAlle))), "sbloccaAlle ISO valido");
+    assert.equal(header["X-Quota-AI-Restanti-Oggi"], "0");
+  });
+
+  test("(b) Free 40/40 → 429 quota-ai, finestra:\"mese\"", async () => {
+    const { esito } = await rispondi(LETTURE.mese);
+    assert.equal(esito?.status, 429);
+    const corpo = await (esito as unknown as { json: () => Promise<Record<string, unknown>> }).json();
+    assert.equal(corpo.error, "quota-ai");
+    assert.equal(corpo.finestra, "mese");
+    assert.equal(corpo.usate, 40);
+    assert.equal(corpo.quota, 40);
+    assert.ok(!Number.isNaN(Date.parse(String(corpo.sbloccaAlle))), "sbloccaAlle ISO valido");
+  });
+
+  test("(b) Ultra 999/999 → null: quotaEsaurita lascia passare", async () => {
+    const { esito } = await rispondi(LETTURE.ultra);
+    assert.equal(esito ?? null, null, "Ultra non ha tetto del giorno e 999 < 1200 al mese");
   });
 });
 

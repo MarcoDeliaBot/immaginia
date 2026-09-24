@@ -30,9 +30,17 @@ import { useState } from "react";
 import { notFound } from "next/navigation";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 
+// Verde vero (lettera 461-bis, punto 1): la pagina monta due componenti che
+// usano il pezzo en-editor — lo registra, come le pagine dev sorelle.
+import { enEditor } from "@/lib/i18n/en-editor";
+import { registraDizionarioExtra } from "@/lib/i18n/extra";
 import { AiSidebar } from "@/features/editor/components/ai-sidebar";
 import { MagicLayersSidebar } from "@/features/editor/components/magic-layers-sidebar";
 import type { ActiveTool } from "@/features/editor/types";
+
+// lo stesso verso delle pagine dev sorelle: i due pannelli montati qui parlano
+// col pezzo en-editor e senza la registrazione resterebbero in inglese
+registraDizionarioExtra(enEditor);
 
 export default function LivelliProPreviewPage() {
   if (

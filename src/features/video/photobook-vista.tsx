@@ -17,10 +17,16 @@
 import * as React from "react";
 
 import { useI18n } from "@/lib/i18n";
+import { enVideo } from "@/lib/i18n/en-video";
+import { registraDizionarioExtra } from "@/lib/i18n/extra";
 import { cn } from "@/lib/utils";
 import { COLLAGE_LAYOUTS } from "../editor/utils/collage";
 import { libroConSovrascritti, type GestoPhotobook, type SovrascrittiPhotobook } from "./photobook-sovrascritti";
 import type { FotoUtente } from "./photobook";
+
+// Verde vero (lettera 461-bis, punto 2): la vista parla col pezzo en-video e
+// non lo registrava — l'idioma è quello di properties/video-anteprima.tsx.
+registraDizionarioExtra(enVideo);
 
 interface Props {
   foto: readonly FotoUtente[];
