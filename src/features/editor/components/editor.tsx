@@ -61,9 +61,19 @@ import { EditorOnboarding } from "@/features/editor/help/editor-onboarding";
 import { setActiveProject } from "@/lib/activity-client";
 import { useEditor } from "@/features/editor/hooks/use-editor";
 import { applicaCursoriTool } from "@/features/editor/utils/cursori-tool";
+import { isLinkableTool } from "@/features/editor/plugins/editor-tool-link";
 import { Sidebar } from "@/features/editor/components/sidebar";
 import { Toolbar } from "@/features/editor/components/toolbar";
-import { EditorToolPanels } from "@/features/editor/plugins/editor-tool-panels";
+// LETTERA 462 (dieta): il sistema dei pannelli-strumento passa a caricamento
+// differito DI SECONDA ONDATA — il modulo (e i 22 chunk dei pannelli che
+// trascina) arriva solo quando apri un pannello, non quando apri l'editor.
+// Con nessuno strumento attivo il componente rende `null`: la prima schermata
+// non cambia di un pixel (prova in docs/prove/462/). `loading: () => null`:
+// nessuno scheletro alla prima apertura — il pannello vero ha già il suo.
+const EditorToolPanels = dynamic(
+  () => import("@/features/editor/plugins/editor-tool-panels").then((m) => m.EditorToolPanels),
+  { ssr: false, loading: () => null },
+);
 import {
   editorPluginRequiresSelection,
   getEditorPlugin,
@@ -222,6 +232,13 @@ interface EditorProps {
    * la URL — qui arriva già filtrato o `null`. Vedi `editor-tool-link.ts`.
    */
   initialTool?: ActiveTool | null;
+  /**
+   * LETTERA 462 (dieta): il parametro GREZZO di `?strumento=`, quando la
+   * pagina che ci apre non vuole pagare il manifesto dei plugin nel suo
+   * grafico iniziale (la validazione la fa qui, dentro il caricamento
+   * differito — il manifesto è già nostro). Se c'è, vince su `initialTool`.
+   */
+  strumentoDaLink?: string | null;
 };
 
 // ── ANTI-"Save failed" (18/7): le immagini incollate come data: URL giganti
@@ -341,7 +358,17 @@ const BleedOverlay = ({ editor }: { editor: EditorType | undefined }) => {
   );
 };
 
-export const Editor = ({ initialData, demo, initialTool, ospite }: EditorProps) => {
+export const Editor = ({ initialData, demo, initialTool, strumentoDaLink, ospite }: EditorProps) => {
+  // LETTERA 462 (dieta): se la pagina ci passa il parametro grezzo di
+  // `?strumento=`, la validazione avviene qui (il manifesto dei plugin è già
+  // nel grafico dell'editor, non costa niente); `undefined` = la pagina usa
+  // il canale vecchio (`initialTool` già filtrato), come fa /demo.
+  const toolIniziale =
+    strumentoDaLink === undefined
+      ? (initialTool ?? null)
+      : isLinkableTool(strumentoDaLink)
+        ? strumentoDaLink
+        : null;
   // Il riferimento evita di rismontare il sondaggio a ogni render della
   // pagina ospite (l'oggetto cambia identita', il suo contenuto no).
   const ospiteRef = useRef(ospite);
@@ -1308,10 +1335,10 @@ export const Editor = ({ initialData, demo, initialTool, ospite }: EditorProps) 
   // riaprirebbe il pannello che l'utente ha appena chiuso.
   const toolFromUrlDone = useRef(false);
   useEffect(() => {
-    if (toolFromUrlDone.current || !initialTool || !editor) return;
+    if (toolFromUrlDone.current || !toolIniziale || !editor) return;
     toolFromUrlDone.current = true;
-    onChangeActiveTool(initialTool);
-  }, [editor, initialTool, onChangeActiveTool]);
+    onChangeActiveTool(toolIniziale);
+  }, [editor, toolIniziale, onChangeActiveTool]);
 
   // ── Scorciatoie da tastiera per strumenti/pannelli (Marco 19/7) ──────────
   // Le combinazioni con Ctrl (annulla, copia, ordine livelli…) vivono in

@@ -4,7 +4,9 @@ import { LatePaymentBanner } from "@/features/subscriptions/components/late-paym
 import { plannerEntitlementsForUser } from "@/lib/server/planner-entitlements";
 
 import { DashboardClient } from "../dashboard-client";
-import { TemplatesSection } from "../templates-section";
+// LETTERA 462 (dieta): la sezione Modelli arriva dopo la prima vernice
+// (ssr:false, stesso gesto dei pannelli Quest della voce 82).
+import { TemplatesSection } from "../templates-section-lazy";
 import { DashboardFooterRow } from "../dashboard-footer-row";
 
 

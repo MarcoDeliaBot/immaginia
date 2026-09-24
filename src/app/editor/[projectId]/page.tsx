@@ -5,7 +5,12 @@ import { useParams, useSearchParams } from "next/navigation";
 import { Loader } from "lucide-react";
 
 import { useGetProject } from "@/features/projects/api/use-get-project";
-import { readToolFromParams } from "@/features/editor/plugins/editor-tool-link";
+// LETTERA 462 (dieta): qui arriva solo la costante del parametro (dieci
+// caratteri) — il manifest dei quaranta strumenti, che serve solo a VALIDARE
+// il valore, non sta più nel grafico iniziale della pagina: la validazione la
+// fa l'editor (già differito), che lo importa comunque. `editor-tool-link`
+// resta per chi ha già l'editor nel grafico (demo, pagine-strumento).
+import { TOOL_PARAM } from "@/features/editor/plugins/editor-tool-param";
 
 import EditorLoading from "./loading";
 
@@ -40,8 +45,10 @@ const EditorProjectIdPage = () => {
   const params = useParams<{ projectId: string }>();
   // `?strumento=` funziona anche sul progetto vero, non solo in demo (27/7):
   // serve a chi si registra dalla pagina-strumento e vuole ritrovarsi lo stesso
-  // pannello, e a un link mandato a un collega.
-  const initialTool = readToolFromParams(useSearchParams());
+  // pannello, e a un link mandato a un collega. Il parametro passa GREZZO:
+  // la validazione (strumento esiste, ha pannello, non richiede selezione) la
+  // fa l'editor quando arriva — stesso esito, senza il manifesto nell'iniziale.
+  const strumentoDaLink = useSearchParams().get(TOOL_PARAM);
   const {
     data,
     isLoading,
@@ -62,7 +69,7 @@ const EditorProjectIdPage = () => {
     );
   }
 
-  return <Editor initialData={data} initialTool={initialTool} />
+  return <Editor initialData={data} strumentoDaLink={strumentoDaLink} />
 };
  
 export default EditorProjectIdPage;
