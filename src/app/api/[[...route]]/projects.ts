@@ -845,7 +845,7 @@ const app = new Hono()
       // Freno di prodotto: 30 istantanee al minuto per utente (condiviso,
       // voce 10 tranche 0 — lo stesso getDb di contatti.ts).
       const freno = await consumeRateLimitCondiviso(
-        `versioni:\${auth.token.id}`,
+        `versioni:${auth.token.id}`,
         30,
         60_000,
         getDbTx,
