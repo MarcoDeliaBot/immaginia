@@ -805,10 +805,6 @@ export interface Editor extends ReturnType<typeof import("./utils/campaign-bridg
   /** VOCE 302, tranche 1 (incarico 240): una forma chiusa diventa cornice
    *  porta-foto a tutti gli effetti. Torna la cornice promossa, o `null` se
    *  la promozione è rifiutata (immagini, testi, già cornice, bloccati,
-   *  clip del foglio). */
-  /** VOCE 302, tranche 1 (incarico 240): una forma chiusa diventa cornice
-   *  porta-foto a tutti gli effetti. Torna la cornice promossa, o `null` se
-   *  la promozione è rifiutata (immagini, testi, già cornice, bloccati,
    *  clip del foglio).
    *  LETTERA 463: l'azione aspetta il motore delle cornici (caricato al
    *  primo gesto) e POI agisce — la promessa si risolve con l'esito vero. */
