@@ -197,3 +197,102 @@ export const corniciApiLenta = (opts: OpzioniCornici) => {
     ) => strumenti(await caricaCornici()).swapFrameImages(...args),
   };
 };
+
+// ── IL CABLAGGIO DEI GESTI (lettera 463-bis) ────────────────────────────────
+//
+// La logica cornici di `use-canvas-events` vive qui, in forma pura: la tela,
+// il salvataggio, la coda di `object:modified` e il caricatore entrano da
+// fuori (il caricatore si può sostituire nelle prove). Il contratto:
+//
+//   (a) `attachFramePan` gira AL MASSIMO una volta per gancio montato, anche
+//       se N cornici arrivano nello stesso ciclo di `loadFromJSON`: la guardia
+//       si alza in modo SINCRONO alla prima richiesta, non nel `.then`;
+//   (b) dopo `smonta` nessun aggancio tardivo: il `.then` guarda una
+//       bandierina, e `smonta` stacca esattamente ciò che è stato agganciato;
+//   (c) cornice modificata: `bakeFrameResize` true = finito (salva da sé);
+//       false = spostata o ruotata senza ridimensionare → NULLA da incorporare
+//       ma il gesto è accaduto: gira la coda, che salva (com'era su
+//       `7b33b9a4`, difetto 2 della 463);
+//   (d) foto modificata in un progetto con cornici: `assorbiFotoNellaCella`
+//       true = finita; false = gira la coda (com'era e com'è);
+//   (e) progetto senza cornici: aggiungere o modificare oggetti che non sono
+//       cornici non chiama MAI il caricatore.
+import type { fabric } from "fabric";
+
+// Il cablaggio usa solo TRE pezzi del modulo pesante: questo è il suo
+// contratto minimo, e nelle prove un finto modulo con questi tre basta.
+type ModuloCorniciMinimo = Pick<
+  CorniciPesanti,
+  "attachFramePan" | "bakeFrameResize" | "assorbiFotoNellaCella"
+>;
+
+export const cablaCornici = (
+  canvas: Parameters<CorniciPesanti["attachFramePan"]>[0],
+  save: (skip?: boolean) => void,
+  coda: (event: fabric.IEvent) => void,
+  carica: () => Promise<ModuloCorniciMinimo> = caricaCornici as unknown as () => Promise<ModuloCorniciMinimo>,
+) => {
+  // (a) La richiesta del modulo si segna SUBITO, in modo sincrono: il `.then`
+  // non decide più se agganciare, trova solo la risposta.
+  let richiesto = false;
+  // (b) Il gancio può smontarsi prima che il modulo arrivi (cambio pagina):
+  // la bandierina blocca gli agganci tardivi, che non si staccherebbero mai.
+  let smontato = false;
+  let stacca: (() => void) | null = null;
+
+  const agganciaPan = (): void => {
+    if (richiesto || smontato) return;
+    richiesto = true;
+    void carica().then((m) => {
+      if (smontato) return;
+      stacca = m.attachFramePan(canvas, save);
+    });
+  };
+  // Lettura leggera: è la bandierina che `addEmptyFrame`/`trasformaInCornice`
+  // mettono sull'oggetto. Nessun modulo pesante per saperlo.
+  const haCornici = (): boolean => canvas.getObjects().some((o) => isPictureFrame(o));
+
+  return {
+    /** All'apertura del progetto: se ha già cornici, aggancia il pan (e solo
+     *  allora arriva il modulo pesante). */
+    avvia: (): void => {
+      if (haCornici()) agganciaPan();
+    },
+    /** `object:added`: alla prima cornice aggancia il pan (dopo l'id). */
+    suAggiunto: (event: fabric.IEvent): void => {
+      if (event.target && isPictureFrame(event.target)) agganciaPan();
+    },
+    /** `object:modified`: risponde `true` se l'evento è roba delle cornici
+     *  (e allora ha già fatto tutto, coda compresa quando serve); `false` se
+     *  la catena normale deve proseguire. */
+    suModificato: (event: fabric.IEvent): boolean => {
+      // (c) Ridimensionata: la scala si incorpora e il salvataggio aspetta il
+      // ridisegno. Spostata o ruotata (scala 1): `bakeFrameResize` risponde
+      // false → non c'è niente da incorporare, MA il gesto è accaduto: la
+      // coda gira e salva, esattamente come la catena di `7b33b9a4`.
+      if (isPictureFrame(event.target)) {
+        void carica().then((m) => {
+          if (!m.bakeFrameResize(canvas, event.target, save)) coda(event);
+        });
+        return true;
+      }
+      // (d) Una foto in un progetto che ha cornici può essere entrata in una
+      // cella vuota. Se non entra, la coda gira (salva lei).
+      if (haCornici() && (event.target as { type?: string } | undefined)?.type === "image") {
+        void carica().then((m) => {
+          if (!m.assorbiFotoNellaCella(canvas, event.target, save)) coda(event);
+        });
+        return true;
+      }
+      // (e) Niente cornici: niente caricatore, la catena prosegue.
+      return false;
+    },
+    /** Lo smontaggio del gancio: stacca il pan agganciato, e dopo non
+     *  aggancia più niente (nemmeno un `.then` già in volo). */
+    smonta: (): void => {
+      smontato = true;
+      stacca?.();
+      stacca = null;
+    },
+  };
+};
