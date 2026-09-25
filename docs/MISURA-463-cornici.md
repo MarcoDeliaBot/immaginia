@@ -47,10 +47,54 @@ Dal vivo (build del box, browser, tunnel ssh — `docs/prove/463/percorso-463.mj
 | Apertura di un progetto che contiene una cornice → il chunk parte all'apertura | OK (`6-riapertura-progetto-con-cornici.png`) |
 | Foto trascinata sulla cornice / pan della foto nella cornice | NON COMPLETATA IN AUTOMAZIONE — il drop sintetico riceve il toast d'errore dell'app e l'upload delle foto non è disponibile sul banco (nessuno storage). I metodi del modulo pesante sono comunque esercitati dal vivo da inserimento e trasformazione; la geometria è coperta dai 47 test delle cornici (verdi). |
 
-## Cosa resta nel pacchetto principale (per l'arresto dei due raw)
+## Cosa resta nel pacchetto principale (riletto dal Cervello sulla build di `5eb43c73`)
 
-La cura ha tolto dal conto il motore delle cornici (~7,4 KB raw / ~3,3 KB gzip misurati).
-Il residuo +1.087 B raw sul tetto è tenuto dall'ecosistema restante: `frame-placeholder.ts`
-e le collule di riempimento (`frame-fill-run.ts`, `gruppo-cornici-riempimento.ts`) usate
-anche da `editor-drop.ts`, `editor-shape-factories.ts` ed `editor-exporters.ts` — file
-fuori dal territorio di questa lettera. Servirebbe un'altra lettera per diffelarli.
+La prima versione di questo paragrafo attribuiva il residuo alle «collule di riempimento»
+usate da drop/shape-factories/exporters: **era mezzo sbagliato**, alla luce dei dati veri
+del Cervello:
+
+- `gruppo-cornici-riempimento.ts` **non ha nessun importatore** nel prodotto;
+- `frame-fill-run.ts` lo importano solo `frame-sidebar.tsx` ed `editor-frame-fill.ts`, che
+  **non sono nel conto**;
+- nel conto restano invece `frame-placeholder.ts` (20 letterali su 21 in `1413.*.js`) con
+  `frame-fit.ts`, che arrivano da `editor-shape-factories.ts` ed `editor-exporters.ts`, più
+  `frame-shapes.ts`, `frames.ts` e `gruppo-cornici-geometria.ts` (via `editor-drop.ts`).
+
+Il residuo raw (+1.087 B sul tetto) è tenuto da QUESTI file. La dieta per diffarli è la
+**lettera 464** (segnaposto delle cornici), decisa da Marco il 25/9, dopo la fusione della
+463-bis.
+
+## 463-bis — i tre difetti della 463 e le loro cure
+
+Misurate su `5eb43c73` (box, Node 22.22.3, build fresca) e dopo la cura.
+
+| Controllo | `5eb43c73` (box) | Dopo (box) | Dopo (Windows) | Tetto dopo |
+| --- | --- | --- | --- | --- |
+| Moduli client editor (gzip) | 141.894 | 141.894 | 141.893 | **142.202** (max misure + 2×4 B di oscillazione) |
+| Peso totale editor (gzip) | 522.477 | 522.621 | 522.654 | **522.722** (max misure + 2×34 B; ancora discesa vs 524.500) |
+| Peso totale editor (raw) | 1.702.587 | 1.702.780 | 1.702.830 | 1.701.500 — ROSSO di proposito, lo chiude la 464 |
+| Moduli client editor (raw) | 397.249 | 397.249 | 397.249 | 397.764 |
+| JS iniziale VERO editor (raw) | 394.323 | 394.323 | 394.373 | 394.814 |
+| JS iniziale dashboard (raw) | 691.150 | 691.150 | 691.198 | 691.638 |
+
+I tre difetti e le cure:
+
+1. **Il pezzo `en-editor` scoperto** (cancello: 135 PASS / 2 FAIL): `editor-frames.ts` usa
+   chiavi `en-editor` ma dal 463 è raggiunto solo via `import()` dentro un giro chiuso di
+   import. Cura: `import "@/lib/i18n/en-editor"` a solo effetto (il pezzo sta già nel conto
+   via `editor.tsx`/`navbar.tsx`, zero byte nuovi — verificato: il peso contato si muove
+   meno di 100 B).
+2. **Cornice spostata o ruotata non salvata**: il ramo cornici usciva sempre con `return`
+   mentre `bakeFrameResize` risponde false proprio per spostamento/rotazione senza scala.
+   Cura: false → gira la coda (che salva), com'era su `7b33b9a4`.
+3. **Pan agganciato N volte con N cornici**: la guardia si alzava nel `.then`, quindi N
+   `object:added` sincroni di `loadFromJSON` passavano tutti. Cura: `cablaCornici` alza la
+   guardia in modo SINCRONO alla prima richiesta, il `.then` guarda una bandierina
+   «smontato», e `smonta` stacca esattamente ciò che è stato agganciato.
+
+Le correzioni ai tetti: il «163 B» e il «142.056» citati dalla 463 venivano da una copia di
+misura del Cervello con `node_modules` collegato (altri id dei chunk, altri byte). Le
+oscillazioni vere fra build della stessa cura: moduli gzip 4 B, totale gzip 34 B. I nuovi
+tetti (regole 1, 3 e 4): moduli gzip 142.220 → **142.202**; totale gzip 522.477 → **522.722**
+(ancora discesa vs 524.500); totale raw fermo a 1.701.500 (lettera 464). Le righe `tetto:`
+dei pesi nominano ENTRAMBI raw e gzip (regola 4).
