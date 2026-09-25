@@ -1,6 +1,6 @@
-# Immaginia Foto — direzione grafica P26
+# PrismWick — direzione grafica P26, aggiornata P67/P68
 
-20 settembre 2026. Marco assegna al Cervello anche la grafica. **Responsabile: Codex; implementazione: GLM/ZCode e Fable sugli incarichi assegnati.** Questo documento stabilisce responsabilità e metodo; non è una schermata già realizzata.
+25 settembre 2026. Decisione P67/P68 di Marco: **direzione e accettazione al Cervello/Codex; progettazione grafica al Cervello e Claude Code 5.5. GLM 5.3/ZCode è la produzione continua principale; Claude interviene sui problemi tecnici solo dopo difficoltà GLM irrisolte. Fable 5.1 escluso.** Questo documento stabilisce responsabilità e metodo; non è una schermata già realizzata.
 
 ## Identità e risultato
 
@@ -21,6 +21,6 @@ Ogni consegna UI viene confrontata dal Cervello con la specifica, attraverso sch
 
 ## Ordine di lavoro
 
-FOTO-000 e FOTO-001 restano prove tecniche con UI minima: non spendere ora token per rifinire decine di pannelli su un ponte grafico non verificato. Il disegno della schermata principale può avanzare in parallelo; la costruzione dei componenti completi segue l'accettazione del primo percorso tecnico. Il Cervello mantiene insieme qualità visiva e vincoli del motore.
+I banchi FOTO-000 e FOTO-001 conservano la loro UI minima. P68 autorizza una scocca grafica Flutter separata, costruita da Claude in parallelo ai comandi GLM: viewport e comandi sono widget ricevuti dal padre, nessun motore duplicato o banco modificato. La lettera ALPHA-GRAFICA-P68 nel repository PrismWick fissa palette compatibile con P64, spazi, stati, accessibilità e tre anteprime da rendering dei widget. Il collegamento e il controllo nell'app reale restano al Cervello, dopo le accettazioni. Nessuna anteprima viene presentata come beta già pronta.
 
 Le novità grafiche di Compositor entrano nella [valutazione degli aggiornamenti](IMMAGINIA-FOTO-UPSTREAM.md). Non sostituiscono automaticamente il nostro disegno, né devono andare perse.
