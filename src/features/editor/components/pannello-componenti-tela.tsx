@@ -33,11 +33,13 @@ import {
   agganciaOggetto,
   creaComponente,
   grigliaColonne,
+  grigliaRighe,
   guideMargine,
   guideStrutturali,
   istanzia,
   risolvi,
   type Componente,
+  type Guida,
   type IstanzaComponente,
   type PezzoComponente,
 } from "@/features/editor/utils/griglie-guide";
@@ -208,6 +210,9 @@ export function PannelloComponentiTela({
   const altezzaFoglio = Math.round((ws?.getScaledHeight?.() as number) ?? 1080);
   const guide = guideMargine({ larghezza: larghezzaFoglio, altezza: altezzaFoglio });
   const colonne = grigliaColonne({ larghezza: larghezzaFoglio, altezza: altezzaFoglio }, 12);
+  // 355/283: il preset «righe» — la metà orfana che non aveva ancora un
+  // comando. 4 file orizzontali come nell'esempio canone delle prove 155.
+  const righe = grigliaRighe({ larghezza: larghezzaFoglio, altezza: altezzaFoglio }, 4);
   // le guide STRUTTURALI: margini + colonne senza doppioni — sono quelle che
   // il pulsante posa sul foglio e a cui la selezione si aggancia.
   const strutturali = guideStrutturali({ larghezza: larghezzaFoglio, altezza: altezzaFoglio }, 12);
@@ -275,6 +280,44 @@ export function PannelloComponentiTela({
       if (linea) guideLineeRef.current.push(linea);
     }
     setGuideSulFoglio(true);
+  };
+
+  // ── 355/283: i TRE PRESET STRUTTURALI — «margini», «12 colonne», «righe».
+  // Le posizioni le calcolano le funzioni di griglie-guide (la metà orfana),
+  // ma la linea che nasce la fa il motore vecchio: `addGuide` restituisce una
+  // Line name:"guide" qualunque — lo snap, l'export e il PDF non sanno chi
+  // l'ha posata, e vale una sola legge. Ogni preset ricorda SOLO le sue
+  // linee: il secondo clic toglie solo quelle, gli altri gruppi e le guide
+  // a mano restano dove sono (mai clearGuides qui). ──
+  const presetLineeRef = useRef<Record<string, fabric.Line[]>>({});
+  const [presetAttivi, setPresetAttivi] = useState<readonly string[]>([]);
+  const commutaPreset = (chiave: string, gruppo: readonly Guida[]) => {
+    if (!editor) return;
+    if (presetAttivi.includes(chiave)) {
+      const linee = presetLineeRef.current[chiave] ?? [];
+      if (linee.length) {
+        editor.canvas.remove(...linee);
+        editor.canvas.requestRenderAll();
+      }
+      delete presetLineeRef.current[chiave];
+      setPresetAttivi((v) => v.filter((k) => k !== chiave));
+      return;
+    }
+    const foglio = editor.getWorkspace();
+    if (!foglio) return;
+    const sx = foglio.left ?? 0;
+    const sy = foglio.top ?? 0;
+    const linee = gruppo
+      .map((g) =>
+        editor.addGuide(
+          g.orientamento === "verticale" ? "v" : "h",
+          (g.orientamento === "verticale" ? sx : sy) + g.posizione,
+        ),
+      )
+      .filter((l): l is fabric.Line => Boolean(l));
+    presetLineeRef.current[chiave] = linee;
+    setPresetAttivi((v) => (v.includes(chiave) ? v : [...v, chiave]));
+    setMessaggio(`${chiave} · ${linee.length} ${t("componenti.presetNumGuide")}`);
   };
 
   return (
@@ -408,6 +451,29 @@ export function PannelloComponentiTela({
             ? t("componenti.guideFoglioTogli")
             : t("componenti.guideFoglio")}
         </Button>
+        {/* 355/283: i tre preset strutturali, uno a comando e uno a spegnimento */}
+        <div className="mt-2 flex flex-wrap gap-2" data-testid="componenti-preset">
+          {(
+            [
+              ["margini", guide, t("componenti.guideMargine")],
+              ["colonne", colonne, t("componenti.presetColonne12")],
+              ["righe", righe, t("componenti.presetRighe")],
+            ] as const
+          ).map(([chiave, gruppo, etichetta]) => (
+            <Button
+              key={chiave}
+              type="button"
+              size="sm"
+              variant={presetAttivi.includes(chiave) ? "default" : "outline"}
+              className="rounded-xl"
+              aria-pressed={presetAttivi.includes(chiave)}
+              data-testid={`componenti-preset-${chiave}`}
+              onClick={() => commutaPreset(chiave, gruppo)}
+            >
+              {etichetta}
+            </Button>
+          ))}
+        </div>
         <Button
           type="button"
           size="sm"

@@ -2,6 +2,16 @@
 
 Date: 2026-09-24 (sessione ZCode — LETTERA 462, la dieta)
 Run: zcode-462-dieta-20260924 | Agent: ZCode | Phase: complete
+NOTA 24/9 sera: la LETTERA 463 (gemello1/463-cornici-a-richiesta, base 7b33b9a4) CORREGGE la
+conclusione 462 sull'aggregazione transitiva: nel conto non ci sono gli import dinamici
+annidati (hanno chiavi proprie) — la 463 sfrutta proprio questo. La correzione sta in
+docs/MISURA-463-cornici.md (la 462 non si tocca, è storia). Consegna 463: 3 commit
+efeb2bf6/d0cbeba9/5eb43c73, pushata; dopo la cura gzip totale VERDE (522.477, tetto sceso),
+moduli gzip con margine 142.220 (unico rialzo, regola 3), raw +1.087 ROSSO = arresto
+(ecosistema frame-placeholder/fill fuori territorio); prove dal vivo sul box build via
+tunnel ssh (senza cornici = no download ✓, primo clic = scarica ✓, trasforma ✓, riapertura ✓;
+drop sintetico e pan non completati in automazione, dichiarato). unit 6842/0 fail, tsc 0,
+lint 0. Banchi smontati (463t ha residuo cartella lockata Windows, registro pulito).
 Project: C:\Users\Marco\ZCodeProject\immaginia
 Push: gemello1/462-dieta — 6 commit, punta 7ea4345f (+297/−37 su 20 file vs 6c0dc367)
 Banchi 462dt/462prima smontati, server e banco killati (462t del blocco4 INTATTO); ricevuta consegnata

@@ -6,6 +6,48 @@ After an interruption or concurrent work, always check the history.
 Read the full checkpoint for the relevant task before resuming.
 
 
+## compositor-heartbeat-20260929
+
+Agent: codex | Phase: complete | UTC: 2026-09-29T07:10:11.922984+00:00
+Objective: Monitor Compositor 29 settembre: metadati completi e triage delta con roadmap locale
+Next step: No required next step recorded.
+[Full checkpoint](<handoff/compositor-heartbeat-20260929/history/20260929T071011.922984Z-f53368fff9d8.json>)
+
+## codex-heartbeat-compositor-20260928-0702
+
+Agent: codex | Phase: complete | UTC: 2026-09-28T07:08:42.486065+00:00
+Objective: Monitor Compositor 28/9 per PrismWick dal cursore c28f827
+Next step: No required next step recorded.
+[Full checkpoint](<handoff/codex-heartbeat-compositor-20260928-0702/history/20260928T070842.486065Z-57d2a54642fb.json>)
+
+## codex-heartbeat-compositor-20260927-0701
+
+Agent: codex | Phase: complete | UTC: 2026-09-27T07:10:11.844359+00:00
+Objective: Monitorare Compositor per PrismWick dal cursore autorevole senza codice o pubblicazione
+Next step: No required next step recorded.
+[Full checkpoint](<handoff/codex-heartbeat-compositor-20260927-0701/history/20260927T071011.844359Z-fcc25fd0f58b.json>)
+
+## codex-heartbeat-compositor-20260926-0750
+
+Agent: codex | Phase: complete | UTC: 2026-09-26T08:02:57.382971+00:00
+Objective: Monitor Compositor per PrismWick, 26 settembre 2026, dal cursore autorevole cba6efcc218f4e5fd6e12df72ec1ee296d415ee9
+Next step: No required next step recorded.
+[Full checkpoint](<handoff/codex-heartbeat-compositor-20260926-0750/history/20260926T080257.382971Z-2c49959d2b26.json>)
+
+## codex-heartbeat-compositor-20260926-dither
+
+Agent: codex | Phase: complete | UTC: 2026-09-26T07:59:22.121612+00:00
+Objective: Analisi statica Compositor Dither per heartbeat PrismWick 26 settembre: cinque commit assegnati.
+Next step: No required next step recorded.
+[Full checkpoint](<handoff/codex-heartbeat-compositor-20260926-dither/history/20260926T075922.121612Z-7d0137a08413.json>)
+
+## codex-heartbeat-compositor-20260925-0702
+
+Agent: codex | Phase: complete | UTC: 2026-09-25T07:17:46.162789+00:00
+Objective: Controllo Compositor per PrismWick del 25 settembre 2026, dal cursore autorevole 430620694ab001d80448e0dad44342f108ebbfde.
+Next step: No required next step recorded.
+[Full checkpoint](<handoff/codex-heartbeat-compositor-20260925-0702/history/20260925T071746.162789Z-074108c40f67.json>)
+
 ## codex-heartbeat-compositor-20260924-0700
 
 Agent: codex | Phase: complete | UTC: 2026-09-24T07:04:15.858110+00:00
