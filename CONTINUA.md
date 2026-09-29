@@ -1,6 +1,6 @@
 # CONTINUA.md — Stato del progetto Immaginia (per riprendere il lavoro)
 
-> Aggiornato: **25 settembre 2026** · ultima release numerata: roadmap
+> Aggiornato: **29 settembre 2026** · ultima release numerata: roadmap
 > 2026.08.03-103. Questo file È la memoria del progetto.
 > ⚠️ **La versione è ferma al 3 agosto e la data no, ed è giusto così**: dal 3/8
 > le consegne escono **senza numero di release**, quindi il numero non misura
@@ -197,6 +197,33 @@ primo schermo ±0. Prove: stadio 2 8/8, stadio 1 10/10 invariato,
 template-generati 5/5 + builtin-differito 6/6. Duplicati registrati: voci
 335 (già in main), 122 (arresto, le 4 decisioni aspettano Marco), 9-A2 (già
 fusa stamani). Suite al commit, coerenza **1047/1047**.
+
+## 29 settembre 2026 — LETTERE 463 + 463-BIS fuse (le cornici a richiesta), il Cervello fissa il protocollo nuovo, e la 464 è l'ultima cura del peso
+
+Fuse col rebase approvato: il motore delle cornici esce dal pacchetto
+principale (le forme si caricano solo quando servono), il manifest dei
+quaranta strumenti esce dall'iniziale (lo valida l'editor, non la pagina).
+Peso totale gzip sotto tetto col margine VERO (522.722: la regola 3 vale
+anche per chi scende — 522.477 era rosso su Windows); peso totale RAW resta
+rosso di proposito (+1.087 sul box, +1.330 su Windows): **la dieta è la
+decisione di Marco del 25/9 e lo chiude la LETTERA 464** (i segnaposto
+delle cornici, −4.950 B stimati) — già scritta, al Gemello 1 dopo questa
+fusione. TRE messaggi riscritti in fusione per la regola 4 dei tetti (la
+coppia raw/gzip si dichiara nella riga con la freccia: 463-passo-3,
+463-bis-passo-4, e la correzione di conto **142.202 → 141.902** ruling
+Cervello). Verificato alla fusione: **budget 136 PASS / 1 FAIL** (solo
+peso totale raw, come ordinato), **suite 6851 con 0 fallite**, tetti-regola
+3/3, cornici 9/9. **IL PROTOCOLLO NUOVO (Cervello, 29/9)**: le lettere
+vanno committate in UN solo commit per giro (ogni push = una build Vercel);
+la pubblicazione resta sull'ordine di Marco; NO al rialzo del peso;
+**449 FERMA** (decisione Marco 24/9 — rettifica della mia nota «sbloccata»
+del 21/9). **Le tre consegne di Gemello 2**: claude/195-crollo È su origin
+(6c3914cb — il Cervello non l'aveva vista), claude/283-cartella e
+gemello/277-tranche-2b NON ci sono ancora: prima si spingono, poi le
+verifico. **Incarichi 49-51**: non sono nel repository e non sono mai
+passati da ZCode — l'autore lo dichiara chi li ha scritti. **Le mie
+450-454 restano in coda**, valide. Le 15+15 lettere del giro le commetto
+quando il Cervello le passa, un commit solo.
 
 ## 25 settembre 2026 — LETTERA 461-BIS fusa: i tre rossi della 461 chiusi, la prova della quota è strutturale (36/36 su entrambe le versioni) — sul tabellone dei budget restano SOLO i due totali (la decisione di Marco)
 
