@@ -198,6 +198,23 @@ template-generati 5/5 + builtin-differito 6/6. Duplicati registrati: voci
 335 (già in main), 122 (arresto, le 4 decisioni aspettano Marco), 9-A2 (già
 fusa stamani). Suite al commit, coerenza **1047/1047**.
 
+## 30 settembre 2026 — Il doppio della voce 195: la seconda cura (zcode-gemello) è SUPERATA dalla via fusa — i due «scomparsi» erano già in main
+
+Il Gemello 2 ha spinto le sue consegne: **claude/283-cartella e
+gemello/277-tranche-2b sono GIÀ antenati di main** (assorbite da altre vie:
+niente da fondere). **claude/195-crollo-zcode** (797d0d52, la sua cura
+dell'incarico 48): SUPERATA — main ha già l'architettura migliore dalla
+fusione dell'altro esecutore: scripts/build.mjs IMPORTA TETTO_HEAP_BUILD_MB
+da check-build-warnings.mjs (l'UNICO punto, 6144, il valore del box) e
+importa anche firmaOom; il ramo dichiarava 8192 DENTRO build.mjs via
+NODE_OPTIONS — funderlo avrebbe creato i «due tetti che divergono» che il
+commento di main vieta testualmente. Ramo eliminato dopo la registrazione;
+la ricevuta del gemello (due cause con firme diverse: heap exit 134 vs
+segfault SIGSEGV/139, riproduzione a comando, swap campionata) resta
+valida come indagine — il suo contenuto informativo vive nelle evidenze
+log-195/ già fuse. Non è poca cosa riconoscerlo: la sua diagnosi delle DUE
+cause è esattamente la struttura che main usa.
+
 ## 30 settembre 2026 — La fusione dei recupero: 195-crollo e 283-griglie-preset entrano, 277-composizioni era già dentro; le tre chiavi che il ramo aveva promesso e non messo le scrive ZCode ×36
 
 Chiarito il mistero dei nomi (il Gemello 2 li citava a memoria): i rami veri
