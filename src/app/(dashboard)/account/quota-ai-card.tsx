@@ -24,10 +24,14 @@
 // ─────────────────────────────────────────────────────────────────────────────
 // Dal 24/8 la risposta arriva da `useQuotaAi`, condiviso con la scheda del
 // piano: una richiesta sola, e le due schede non possono più contraddirsi.
+// Lettera 421: i numeri si leggono in CREDITI e le scritte entrano in i18n
+// (prima stavano qui hard-coded in italiano, fuori dai 36 dizionari).
+import { useI18n } from "@/lib/i18n";
 import { useQuotaAi } from "./use-quota-ai";
 
 export const QuotaAiCard = () => {
   const { data: dati } = useQuotaAi();
+  const { t } = useI18n();
 
   if (!dati) return null;
 
@@ -38,9 +42,9 @@ export const QuotaAiCard = () => {
 
   return (
     <section className="rounded-2xl border bg-card p-5" data-testid="quota-ai-card">
-      <h2 className="text-[19px] font-bold text-foreground">Operazioni AI</h2>
+      <h2 className="text-[19px] font-bold text-foreground">{t("account.quotaAi.titolo")}</h2>
       <p className="mt-1 text-[15px] text-muted-foreground" data-testid="quota-ai-testo">
-        Questo mese ne hai usate <strong>{dati.usate}</strong> di {dati.quota}.
+        {t("account.quotaAi.testo", { usate: String(dati.usate), quota: String(dati.quota) })}
       </p>
 
       <div className="mt-3 h-2.5 overflow-hidden rounded-full bg-border">
@@ -61,17 +65,14 @@ export const QuotaAiCard = () => {
         >
           {dati.esaurita
             ? dati.piano === "gratis"
-              ? "Le operazioni di questo mese sono finite: riprendono il primo del mese, oppure passa a Pro."
-              : "Le operazioni di questo mese sono finite: riprendono il primo del mese."
-            : "Le operazioni di questo mese stanno finendo."}
+              ? t("account.quotaAi.finitaGratis")
+              : t("account.quotaAi.finita")
+            : t("account.quotaAi.quasi")}
         </p>
       )}
 
       <p className="mt-4 border-t pt-4 text-[14px] leading-6 text-muted-foreground">
-        Contano <strong>generare immagini</strong>, <strong>togliere lo sfondo</strong> e{" "}
-        <strong>la gomma magica</strong>: sono le operazioni che passano da un
-        fornitore a pagamento. Tradurre, scrivere testi e fare diagrammi{" "}
-        <strong>non consumano niente</strong>.
+        {t("account.quotaAi.nota")}
       </p>
     </section>
   );

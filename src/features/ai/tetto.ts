@@ -81,33 +81,64 @@ export interface EsitoTetto<T> {
   ripiego: boolean;
   /** Perché c'è il ripiego — l'interfaccia porta la frase al client. */
   motivo?: MotivoRipiego;
-  /** Il costo stimato, presente solo quando il motore premium ha risposto. */
-  costoStimatoEuro?: number;
+  /** I crediti consumati, presenti solo quando il motore premium ha risposto. */
+  crediti?: number;
 }
 
 /**
  * LA DECISIONE. Al confine (`usate === tetto`) si va sul gratuito: il tetto è
  * un tetto, non una soglia aspirazionale — e sforare di uno nel conto è l'
  * errore giusto da fare, perché protegge il margine e non tocca nessuno.
+ * Dal 18/9 (lettera 421) i due numeri si leggono in CREDITI, non in chiamate.
  */
 export const decidiTetto = (usate: number, tetto: number): MotoreAi =>
   usate >= tetto ? "gratuito" : "premium";
 
 /**
- * Il costo stimato di un mese, dalle stime per operazione sopra. Il contatore
- * (`consumo_ai`) tiene le operazioni per tipo: il costo è una derivazione —
- * nessuna migrazione, nessun numero scritto due volte.
+ * LA TARIFFA (Marco, 18/9): un credito = 0,015 €.
  */
-export const costoStimatoEuro = (
+export const EURO_PER_CREDITO = 0.015;
+
+/**
+ * I CREDITI per operazione (lettera 421, tranche 1): arrotondamento PER
+ * ECCESSO di euro/0,015 — il minimo è legge (ogni operazione che consuma vale
+ * almeno 1 credito), le tre a costo zero valgono 0 e si fermano solo al freno
+ * del giorno (500, vedi `quota.ts`). La tavola che ne esce: vettoriale 6,
+ * outpaint 4, livelli 4, voce 3, schizzo 2, remove-bg 2, generate-image 1,
+ * magic-eraser 1, ingrandisci 1, segmenta 1 (costa 0,0008 € ma il per eccesso
+ * la porta a 1: sovrastima ~19×, dichiarata e accettata da Marco),
+ * trascrivi-audio / traduzione-immagine / canvas-ai 0.
+ *
+ * ⚠️ DERIVATA dal listino vivo: se una stima in `COSTI_STIMATI_EURO` cambia, i
+ * crediti del MESE CORRENTE si ricalcolano retroattivamente (la lettura pesa
+ * le righe esistenti, non c'è uno storico congelato). È voluto: il credito è
+ * una tariffa viva, non un registro storico. Congelarlo per il mese in corso
+ * significherebbe una tavola versionata — decisione di Marco, non di chi
+ * esegue.
+ */
+export const CREDITI_PER_OPERAZIONE: Record<OperazioneAi, number> =
+  Object.fromEntries(
+    Object.entries(COSTI_STIMATI_EURO).map(([operazione, euro]) => [
+      operazione,
+      euro > 0 ? Math.ceil(euro / EURO_PER_CREDITO) : 0,
+    ]),
+  ) as Record<OperazioneAi, number>;
+
+/**
+ * I crediti di un insieme di consumi, dalle righe del contatore
+ * (`consumo_ai` tiene le operazioni per tipo): il peso è una derivazione —
+ * nessuna migrazione, nessun numero scritto due volte. Prende il posto di
+ * `costoStimatoEuro` come UNICO peso della quota.
+ */
+export const creditiDi = (
   uso: Partial<Record<OperazioneAi, number>>,
 ): number => {
   let totale = 0;
   for (const [op, quante] of Object.entries(uso)) {
-    const costo = COSTI_STIMATI_EURO[op as OperazioneAi];
-    if (!costo) continue; // operazione sconosciuta: non inventa costi
+    const peso = CREDITI_PER_OPERAZIONE[op as OperazioneAi];
+    if (!peso) continue; // operazione sconosciuta o a costo zero: non inventa crediti
     if (!Number.isFinite(quante)) continue;
-    totale += costo * Math.max(0, quante as number);
+    totale += peso * Math.max(0, quante as number);
   }
-  // Quattro decimali: i centesimi non bastano a una stima peroperazione.
-  return Math.round(totale * 10000) / 10000;
+  return totale;
 };

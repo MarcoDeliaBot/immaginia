@@ -23,7 +23,7 @@
 import type { OperazioneAi } from "@/features/ai/quota";
 import type { Piano } from "@/features/prezzi/listino";
 import {
-  COSTI_STIMATI_EURO,
+  CREDITI_PER_OPERAZIONE,
   decidiTetto,
   type EsitoTetto,
   type MotoreAi,
@@ -125,7 +125,9 @@ export const eseguiConTetto = async <T>({
     dato,
     motore: "premium",
     ripiego: false,
-    costoStimatoEuro: COSTI_STIMATI_EURO[operazione],
+    // Lettera 421: il peso della risposta premium è in CREDITI (1 credito =
+    // 0,015 €), non più in euro stimati.
+    crediti: CREDITI_PER_OPERAZIONE[operazione],
   };
 };
 

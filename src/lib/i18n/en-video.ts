@@ -220,7 +220,7 @@ export const enVideo = {
   "video.voce.troppoLungo": "The text is {n} characters: the maximum is 2,000.",
   "video.voce.noText": "The text is empty: write something to read",
   "video.voce.pro": "The voice-over requires the Pro plan.",
-  "video.voce.quota": "You've used up this month's AI quota.",
+  "video.voce.quota": "You've used up your AI credits for the month.",
   "video.voce.audioGrande": "The generated voice exceeds the maximum size.",
   "video.voce.fallita": "Voice generation failed — try again.",
   "video.voce.voice": "Voice",

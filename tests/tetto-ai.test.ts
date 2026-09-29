@@ -2,9 +2,11 @@ import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 
 import {
+  CREDITI_PER_OPERAZIONE,
   COSTI_STIMATI_EURO,
-  costoStimatoEuro,
+  creditiDi,
   decidiTetto,
+  EURO_PER_CREDITO,
 } from "@/features/ai/tetto";
 import { fraseRipiegoTetto } from "@/lib/frasi-generazione";
 import {
@@ -43,17 +45,49 @@ describe("decidiTetto — la decisione pura", () => {
   });
 });
 
-describe("costoStimatoEuro — quanto costa, derivato dal conteggio", () => {
-  it("le stime del documento dei costi, moltiplicate per le operazioni", () => {
-    // Il conto del documento: 80 immagini FLUX.2 pro + 30 scontorni PhotoRoom
-    assert.equal(costoStimatoEuro({ "generate-image": 80, "remove-bg": 30 }), 1.8);
+describe("creditiDi — il peso della quota, derivato dal listino (lettera 421)", () => {
+  it("la tavola dei crediti: ceil(euro / 0,015), per eccesso", () => {
+    assert.equal(EURO_PER_CREDITO, 0.015, "la tariffa decisa da Marco il 18/9");
+    const attesi: Record<string, number> = {
+      "vettoriale": 6,
+      "outpaint": 4,
+      "livelli": 4,
+      "voce": 3,
+      "schizzo": 2,
+      "remove-bg": 2,
+      "generate-image": 1,
+      "magic-eraser": 1,
+      "ingrandisci": 1,
+      "segmenta": 1, // 0,0008 € ma il per eccesso la porta a 1: sovrastima ~19×, dichiarata
+      "trascrivi-audio": 0,
+      "traduzione-immagine": 0,
+      "canvas-ai": 0,
+    };
+    for (const [op, credito] of Object.entries(attesi)) {
+      assert.equal(CREDITI_PER_OPERAZIONE[op as keyof typeof CREDITI_PER_OPERAZIONE], credito, `peso di ${op}`);
+    }
   });
-  it("la trascrizione è self-hosted e non pesa sul conto (voce 256)", () => {
+
+  it("il MINIMO-1 è legge: nessuna operazione a consumo vale 0 crediti", () => {
+    for (const [op, euro] of Object.entries(COSTI_STIMATI_EURO)) {
+      if (euro > 0) {
+        assert.ok(
+          CREDITI_PER_OPERAZIONE[op as keyof typeof CREDITI_PER_OPERAZIONE] >= 1,
+          `${op} costa ${euro} € e non può valere 0 crediti`,
+        );
+      }
+    }
+  });
+
+  it("il conto in crediti: 80 immagini + 30 scontorni = 80×1 + 30×2", () => {
+    assert.equal(creditiDi({ "generate-image": 80, "remove-bg": 30 }), 140);
+  });
+  it("la trascrizione vale 0 crediti (il freno 500/giorno la ferma, non la quota)", () => {
     assert.equal(COSTI_STIMATI_EURO["trascrivi-audio"], 0);
-    assert.equal(costoStimatoEuro({ "trascrivi-audio": 1000 }), 0);
+    assert.equal(creditiDi({ "trascrivi-audio": 1000 }), 0);
   });
-  it("nessun consumo: zero euro", () => {
-    assert.equal(costoStimatoEuro({}), 0);
+  it("nessun consumo: zero crediti", () => {
+    assert.equal(creditiDi({}), 0);
   });
 });
 
@@ -99,7 +133,7 @@ describe("eseguiConTetto — il cancello sul server, col fornitore finto", () =>
     assert.equal(esito.motore, "premium");
     assert.equal(esito.ripiego, false);
     assert.equal(esito.dato, "immagine-premium");
-    assert.equal(esito.costoStimatoEuro, 0.015);
+    assert.equal(esito.crediti, 1, "generate-image vale 1 credito");
     assert.equal(f.premiumChiamate, 1);
     assert.equal(f.gratuitoChiamate, 0);
     assert.equal(f.segni, 1, "il consumo va segnato, una volta");
@@ -120,7 +154,7 @@ describe("eseguiConTetto — il cancello sul server, col fornitore finto", () =>
     assert.equal(esito.ripiego, true);
     assert.equal(esito.motivo, "tetto-di-uso");
     assert.equal(esito.dato, "immagine-gratuita");
-    assert.equal(esito.costoStimatoEuro, undefined, "il gratuito non costa: niente costo segnalato");
+    assert.equal(esito.crediti, undefined, "il gratuito non pesa: nessun credito segnalato");
     assert.equal(f.segni, 0, "il gratuito non consuma la quota a pagamento");
   });
 

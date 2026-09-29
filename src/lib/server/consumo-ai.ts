@@ -31,17 +31,39 @@
 import { sql } from "drizzle-orm";
 
 import { db } from "@/db/drizzle";
-import { giornoDi, meseDi, type OperazioneAi } from "@/features/ai/quota";
+import { giornoDi, meseDi, OPERAZIONI_CARE, type OperazioneAi } from "@/features/ai/quota";
+import { CREDITI_PER_OPERAZIONE } from "@/features/ai/tetto";
 import { rowsOf } from "@/lib/server/sql-rows";
 
-/** Quante operazioni care ha fatto questa persona nel mese corrente. */
+// ── IL PESO IN LETTURA (lettera 421, tranche 1) ──
+// Da oggi la quota si conta in CREDITI, non in chiamate: ogni riga pesa
+// `crediti(operazione)` (1 credito = 0,015 €, arrotondamento per eccesso; le
+// tre operazioni a costo zero pesano 0). Il peso si applica QUI, in lettura:
+// la riga scritta da `segnaConsumo` resta un conteggio di chiamate per tipo —
+// `segnaConsumo` NON cambia, nessuna migrazione, nessuno schema toccato.
+//
+// ⚠️ Cambiare i pesi (cioè il listino `COSTI_STIMATI_EURO`) ricalcola il MESE
+// CORRENTE retroattivamente: voluto — il credito è una tariffa viva, non un
+// registro storico.
+const casePesi = (colonna: string): string =>
+  `CASE ${colonna} ${OPERAZIONI_CARE.map(
+    (op) => `WHEN '${op}' THEN ${CREDITI_PER_OPERAZIONE[op]}`,
+  ).join(" ")} ELSE 1 END`;
+
+// Il peso delle righe del MESE e del GIORNO (la colonna si chiama uguale nelle
+// due tabelle). ELSE 1: una riga di un'operazione non nota pesa il minimo
+// della legge, non zero.
+const PESI_MESE = casePesi('"operazione"');
+const PESI_GIORNO = casePesi('"operazione"');
+
+/** Quanti CREDITI ha consumato questa persona nel mese corrente. */
 export const consumoDelMese = async (
   userId: string,
   adesso: Date = new Date(),
 ): Promise<number> => {
   try {
     const r = await db.execute(sql`
-      SELECT COALESCE(SUM("n"), 0)::int AS "tot"
+      SELECT COALESCE(SUM("n" * ${sql.raw(PESI_MESE)}), 0)::int AS "tot"
       FROM "consumo_ai" WHERE "userId" = ${userId} AND "mese" = ${meseDi(adesso)}
     `);
     return Number(rowsOf(r)[0]?.tot ?? 0);
@@ -86,7 +108,7 @@ export const segnaConsumo = async (
   }
 };
 
-/** Le operazioni AI care di OGGI (UTC). Stessa legge del mese, finestra più corta. */
+/** I CREDITI AI di OGGI (UTC): stesso peso del mese, finestra più corta. */
 export const consumoDelGiorno = async (
   userId: string,
   adesso: Date = new Date(),
@@ -94,8 +116,32 @@ export const consumoDelGiorno = async (
   try {
     const giorno = giornoDi(adesso);
     const r = await db.execute(sql`
-      SELECT COALESCE(SUM("n"), 0)::int AS "tot"
+      SELECT COALESCE(SUM("n" * ${sql.raw(PESI_GIORNO)}), 0)::int AS "tot"
       FROM "consumo_ai_giorno" WHERE "userId" = ${userId} AND "giorno" = ${giorno}
+    `);
+    return Number(rowsOf(r)[0]?.tot ?? 0);
+  } catch {
+    return 0;
+  }
+};
+
+/**
+ * Quante chiamate di UNA operazione ha fatto oggi (conteggio piatto, senza
+ * peso). Serve al FRENO DELLE OPERAZIONI A ZERO CREDITI (lettera 421): le
+ * gratuite valgono 0 crediti ma si fermano a 500 al giorno — e per contare
+ * 500 chiamate serve il numero grezzo, non il peso.
+ */
+export const consumoDelGiornoPer = async (
+  userId: string,
+  operazione: OperazioneAi,
+  adesso: Date = new Date(),
+): Promise<number> => {
+  try {
+    const giorno = giornoDi(adesso);
+    const r = await db.execute(sql`
+      SELECT COALESCE("n", 0)::int AS "tot"
+      FROM "consumo_ai_giorno"
+      WHERE "userId" = ${userId} AND "giorno" = ${giorno} AND "operazione" = ${operazione}
     `);
     return Number(rowsOf(r)[0]?.tot ?? 0);
   } catch {

@@ -136,6 +136,15 @@ export const QUOTA_GIORNALIERA: Record<string, number | null> = {
   ultra: null,
 };
 
+/**
+ * IL FRENO DELLE OPERAZIONI A ZERO CREDITI (lettera 421, decisione di Marco
+ * del 18/9): trascrivi-audio, traduzione-immagine e canvas-ai valgono 0
+ * crediti ma non sono illimitate — 500 al giorno per persona. È un conteggio
+ * di CHIAMATE (piatto), non di crediti: contano uguali proprio perché non
+ * pesano.
+ */
+export const FRENO_ZERO_CREDITI_GIORNO = 500;
+
 export interface StatoGiorno {
   usate: number;
   quota: number | null;

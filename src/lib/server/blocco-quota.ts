@@ -9,12 +9,14 @@
 import type { Context } from "hono";
 import type { Piano } from "@/features/prezzi/listino";
 import {
+  FRENO_ZERO_CREDITI_GIORNO,
   prossimoSbloccoGiorno,
   prossimoSbloccoMese,
   statoQuota,
   statoQuotaGiorno,
 } from "@/features/ai/quota";
 import type { OperazioneAi } from "@/features/ai/quota";
+import { CREDITI_PER_OPERAZIONE } from "@/features/ai/tetto";
 
 // ⚠️ Il tipo del risultato NON si annota: `Response | null` cancellerebbe i
 // tipi letterali del corpo 429 (error, finestra, sbloccaAlle) e, attraverso
@@ -51,6 +53,9 @@ export interface DipendenzeBloccoQuota {
   interruttore: () => Promise<{ acceso: boolean; motivo?: string }>;
   /** Chi chiama (per estrarre l'userId dal context). */
   userOf: (c: Context) => string | null;
+  /** Quante chiamate di UNA operazione a zero crediti ha fatto oggi (lettera
+   * 421: il freno 500/giorno). Conta CHIAMATE, non crediti. */
+  conteggioZeroCreditiOggi?: (userId: string, operazione: OperazioneAi) => Promise<number>;
 }
 
 // ── LE DIPENDENZE REALI ── le stesse letture di `ai.ts`, importi dinamici per
@@ -58,6 +63,14 @@ export interface DipendenzeBloccoQuota {
 const interruttoreDiDefault = async (): Promise<{ acceso: boolean; motivo?: string }> => {
   const { statoAiOra } = await import("@/lib/server/interruttore-ai");
   return statoAiOra();
+};
+
+const conteggioZeroCreditiDiDefault = async (
+  userId: string,
+  operazione: OperazioneAi,
+): Promise<number> => {
+  const { consumoDelGiornoPer } = await import("@/lib/server/consumo-ai");
+  return consumoDelGiornoPer(userId, operazione);
 };
 
 const userOfDiDefault = (c: Context): string | null => {
@@ -117,8 +130,12 @@ export const bloccoQuota = async (
     lettura: deps.lettura ?? letturaQuota,
     conto: deps.conto ?? statoQuota,
     contoGiorno: deps.contoGiorno ?? statoQuotaGiorno,
+    conteggioZeroCreditiOggi:
+      deps.conteggioZeroCreditiOggi ?? conteggioZeroCreditiDiDefault,
   };
-  void operazione; // per ora il blocco non distingue tra operazioni care
+  // La LETTERA 421 fa distinguere le operazioni al blocco: quelle a zero
+  // crediti (peso 0) prendono il freno del giorno (500 chiamate), quelle che
+  // consumano pesano in crediti nelle letture (mese e giorno).
   // ── PRIMA L'INTERRUTTORE ──
   try {
     const stato = await d.interruttore();
@@ -169,6 +186,29 @@ export const bloccoQuota = async (
         },
         429,
       );
+    }
+
+    // ── IL FRENO DELLE OPERAZIONI A ZERO CREDITI (lettera 421, Marco 18/9) ──
+    // trascrivi-audio, traduzione-immagine e canvas-ai valgono 0 crediti ma
+    // NON sono illimitate: 500 chiamate al giorno per persona (conteggio
+    // piatto, contano uguali proprio perché non pesano). Oltre: lo stesso
+    // muro del giorno, stessa chiave `ai.muro.giorno`.
+    if ((CREDITI_PER_OPERAZIONE[operazione] ?? 0) === 0) {
+      const fatte = await d.conteggioZeroCreditiOggi(userId, operazione);
+      if (fatte >= FRENO_ZERO_CREDITI_GIORNO) {
+        return c.json(
+          {
+            data: null,
+            error: "quota-ai-giorno",
+            usate: fatte,
+            quota: FRENO_ZERO_CREDITI_GIORNO,
+            piano,
+            finestra: "giorno",
+            sbloccaAlle: prossimoSbloccoGiorno(new Date()).toISOString(),
+          },
+          429,
+        );
+      }
     }
 
     return null;
