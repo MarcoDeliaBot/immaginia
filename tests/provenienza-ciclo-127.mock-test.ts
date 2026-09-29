@@ -172,16 +172,95 @@ test("voce 127: il ciclo completo della provenienza del Planner", async (t) => {
   assert.equal(Boolean(p1DopoRitiro?.ritirata), true, "la riga dell'originale è RITIRATA (withdrawnAt), non cancellata");
 
   // ── CASO BRUTO 2: l'autore cancella lo stile ORFANO (dopo il ritiro) ──
-  // ⚠️ IL BUCO (riferito in ricevuta, NON riparato): la FK
-  // planner_style_publication_sourceStyleId_fkey è onDelete CASCADE —
-  // cancellando lo stile muore anche la pubblicazione RITIRATA, e con lei
-  // la radice della catena di provenienza delle copie esistenti.
+  // LETTERA 424 — LA RIPARAZIONE PER STORICIZZAZIONE: la FK
+  // planner_style_publication_sourceStyleId_fkey resta onDelete CASCADE (le
+  // pubblicazioni attive non arrivano qui: la rotta risponde 409), ma PRIMA
+  // del DELETE la rotta scrive la TOMBSTONE nella tabella
+  // planner_style_publication_tomba — id, nome dello stile al momento della
+  // cancellazione, date, titolo e licenza. La pubblicazione ritirata muore a
+  // cascata COME PRIMA; ciò che serve alle copie circolanti non muore con lei.
   const rDel = await app.request("/planner-styles/" + idS1 + "?expectedRevision=1", {
     method: "DELETE", headers: { cookie: hAutore.cookie },
   });
   assert.equal(rDel.status, 200, "lo stile orfano si cancella");
   const p1DopoDel = await conta(`SELECT count(*)::int AS n FROM "planner_style_publication" WHERE id = '${p1}'`);
-  assert.equal(p1DopoDel, 0, "la pubblicazione ritirata è sparita a cascata con lo stile (il buco)");
+  assert.equal(p1DopoDel, 0, "la cascata porta via la riga della pubblicazione ritirata, com'era");
+
+  // ── LA CATENA COMPLETA DALLA COPIA CIRCOLANTE ──
+  // P3 (terzo) → P2 (copiatore, viva) → P1 (l'originale, RITIRATA e CANCELLATA
+  // a cascata): la radice si ritrova nella tombstone — id, nome storico, date.
+  const tombaP1 = await campo(
+    `SELECT "id", "sourceStyleId", "sourceStyleName", "sourceStyleCancellatoIl",
+            "title", "license", "withdrawnAt" IS NOT NULL AS ritirata
+       FROM "planner_style_publication_tomba" WHERE "id" = '${p1}'`,
+  );
+  assert.ok(tombaP1, "la tombstone dell'originale esiste");
+  assert.equal(String(tombaP1?.sourceStyleId), idS1, "ricorda l'id dello stile sorgente");
+  assert.equal(String(tombaP1?.sourceStyleName), "Tema Origine", "ricorda il NOME al momento della cancellazione");
+  assert.equal(String(tombaP1?.title), "Tema Origine", "ricorda il titolo della pubblicazione");
+  assert.equal(String(tombaP1?.license), "remix-attribuzione", "ricorda la licenza dichiarata");
+  assert.equal(Boolean(tombaP1?.ritirata), true, "ricorda che era RITIRATA");
+  assert.ok(tombaP1?.sourceStyleCancellatoIl, "ricorda QUANDO lo stile è stato cancellato");
+  // la risalita completa, P3 → P2 → P1 → tombstone, in una domanda sola:
+  const risalita = await campo(
+    `SELECT p3."sourcePublicationId" AS p2_id,
+            p2."sourcePublicationId" AS p1_id,
+            t."sourceStyleName" AS nome_storico
+       FROM "planner_style_publication" p3
+       LEFT JOIN "planner_style_publication" p2 ON p2."id" = p3."sourcePublicationId"
+       LEFT JOIN "planner_style_publication_tomba" t ON t."id" = p2."sourcePublicationId"
+      WHERE p3."id" = '${p3}'`,
+  );
+  assert.equal(String(risalita?.p2_id), p2, "P3 punta a P2");
+  assert.equal(String(risalita?.p1_id), p1, "P2 punta a P1");
+  assert.equal(String(risalita?.nome_storico), "Tema Origine", "la radice della catena si ritrova nella tombstone: niente «provenienza sconosciuta»");
+
+  // ── CASO BRUTO 3: cancellare una sorgente SENZA pubblicazioni → nessuna
+  // tombstone inutile ──
+  const stile4 = createPlannerCustomStyle("studio", "botanical", "Mai Pubblicato");
+  const r4 = await app.request("/planner-styles", {
+    method: "POST", headers: { ...hAutore },
+    body: JSON.stringify({ style: stile4 }),
+  });
+  assert.equal(r4.status, 201);
+  const idS4 = ((await r4.json()) as { data: { id: string } }).data.id;
+  await app.request("/planner-styles/" + idS4 + "?expectedRevision=1", {
+    method: "DELETE", headers: { cookie: hAutore.cookie },
+  });
+  const tombeInutili = await conta(
+    `SELECT count(*)::int AS n FROM "planner_style_publication_tomba" WHERE "sourceStyleId" = '${idS4}'`,
+  );
+  assert.equal(tombeInutili, 0, "nessuna tombstone per chi non ha mai pubblicato");
+
+  // ── CASO BRUTO 4: il BACKFILL degli orfani già esistenti ──
+  // Un riferimento a una pubblicazione SPARITA (il buco pre-migrazione):
+  // la migrazione lo ricorda con l'id e con NULL per ciò che non si sa.
+  await pg.query(
+    `UPDATE "planner_style" SET "sourcePublicationId" = 'pub-sparita-424' WHERE "id" = '${idS2}'`,
+  );
+  const sql0022 = readFileSync(path.resolve(RADICE, "drizzle", "0022_provenienza_storicizza.sql"), "utf-8");
+  for (const statement of sql0022.split("--> statement-breakpoint")) {
+    const q = statement.trim();
+    if (q) await pg.exec(q);
+  }
+  const orfana = await campo(
+    `SELECT "sourceStyleName", "sourceStyleCancellatoIl" FROM "planner_style_publication_tomba" WHERE "id" = 'pub-sparita-424'`,
+  );
+  assert.ok(orfana, "la tombstone dell'orfana esiste");
+  assert.equal(orfana?.sourceStyleName, null, "il nome non si sa: NULL, non inventato");
+  assert.equal(orfana?.sourceStyleCancellatoIl, null, "la data non si sa: NULL, non inventata");
+  // idempotente: rilanciata, non doppia
+  await pg.query(
+    `UPDATE "planner_style" SET "sourcePublicationId" = 'pub-sparita-424' WHERE "id" = '${idS3}'`,
+  );
+  for (const statement of sql0022.split("--> statement-breakpoint")) {
+    const q = statement.trim();
+    if (q) await pg.exec(q);
+  }
+  const tombeOrfana = await conta(
+    `SELECT count(*)::int AS n FROM "planner_style_publication_tomba" WHERE "id" = 'pub-sparita-424'`,
+  );
+  assert.equal(tombeOrfana, 1, "il backfill è idempotente");
 
   // ── PASSO 5: pubblicare SENZA dichiarare la licenza ──
   const rSenza = await app.request("/planner-styles/" + idS3 + "/publish", {

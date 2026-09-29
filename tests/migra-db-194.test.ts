@@ -109,19 +109,19 @@ test('194: database vuoto, applicazione atomica, idempotenza e deriva reale', as
       const before = await fotografia(f.query);
       const r = await f.run();
       assert.equal(r.code, 3, JSON.stringify(r));
-      assert.equal(r.pending.length, 22); // 391+393+394+186: 0018 libri, 0019 provenienza, 0020 versioni, 0021 rilettura      assert.equal(r.instructions, 0);
+      assert.equal(r.pending.length, 23); // 391+393+394+186+424: 0018 libri, 0019 provenienza, 0020 versioni, 0021 rilettura, 0022 storicizzazione      assert.equal(r.instructions, 0);
       assert.deepEqual(await fotografia(f.query), before);
       assert.deepEqual(await leggiRegistro(f.query), []);
       assert.equal(f.stats().batches, 0);
     });
 
-    await t.test('applica confermato: 196 istruzioni, ventidue ricevute nel registro Drizzle', async () => {
+    await t.test('applica confermato: 198 istruzioni, ventitré ricevute nel registro Drizzle', async () => {
       const r = await f.run({ mode: 'applica', confirmation: 'prova194' });
       assert.equal(r.code, 0, JSON.stringify(r));
       assert.equal(r.pending.length, 0);
-      assert.equal(r.instructions, 196); // 194 + CREATE TABLE e CREATE UNIQUE INDEX della 0021
-      assert.equal((await leggiRegistro(f.query)).length, 22);
-      assert.equal((await fotografia(f.query)).columns.length, 521); // +4 libri, +1 provenienza, +2 intenzione, +8 roadmap_revisione
+      assert.equal(r.instructions, 198); // 194 + CREATE TABLE e CREATE UNIQUE INDEX della 0021 + CREATE TABLE e INSERT della 0022
+      assert.equal((await leggiRegistro(f.query)).length, 23);
+      assert.equal((await fotografia(f.query)).columns.length, 530); // +4 libri, +1 provenienza, +2 intenzione, +8 roadmap_revisione, +9 tombstone
     });
     await t.test('seconda applicazione: zero istruzioni e zero nuovi batch', async () => {
       const before = await fotografia(f.query), batches = f.stats().batches;

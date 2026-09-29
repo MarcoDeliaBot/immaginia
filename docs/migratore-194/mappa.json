@@ -1,20 +1,20 @@
 {
   "version": 1,
-  "commit": "9f1e08a5a50963d38296d21333ae268d24db5d01",
+  "commit": "90fff048269b47231736c453006a3c8f993616f0",
   "measures": {
-    "tables": 102,
-    "columns": 799,
+    "tables": 103,
+    "columns": 808,
     "multipleDdl": 438,
     "multipleIncludingSchema": 438,
     "conflictsDdl": 1,
     "conflictsIncludingSchema": 1,
-    "ddlStatements": 505,
+    "ddlStatements": 506,
     "outsideStatements": 309,
-    "outsideStatementsPercent": 61.18811881188119,
+    "outsideStatementsPercent": 61.06719367588933,
     "outsideColumns": 278,
-    "outsideColumnsPercent": 34.79349186483104,
+    "outsideColumnsPercent": 34.40594059405941,
     "futureStatements": 0,
-    "invisibleColumns": 286,
+    "invisibleColumns": 295,
     "files": [
       {
         "file": "src/db/schema.ts",
@@ -1578,13 +1578,13 @@
         "when": 1789335395265,
         "tag": "0018_libri_collaborativi",
         "breakpoints": true,
-        "hash": "6290cc6bc8cbafb8f5e1b9f4134fec452095e0ce24b9f133ac7b01af7fa1b117",
+        "hash": "5f5a84f1d7b19a6d825863033f5202f568ee4d0a5cc0d6b04faee6ae633328e7",
         "statements": [
           {
             "parent": "A",
             "file": "drizzle/0018_libri_collaborativi.sql",
             "line": 1,
-            "sql": "-- 0018 · voce 151/316 tB (lettera 391): i LIBRI COLLABORATIVI non muoiono più.\n-- La tappa A (285) teneva i libri in una mappa del processo, dichiarata\n-- effimera: un riavvio li cancellava. La tappa B li mette in riga: una riga\n-- per libro (il projectId È il libro), lo stato fuso {operazioni, pagine}\n-- in jsonb — la fusione resta nel nucleo puro, la riga la scrive la rotta\n-- dopo aver fuso. Idempotente. Applicata dal migratore 194.\n-- ⚠️ 0018 al ribase alla fusione (regola 6 del giro): il numero si riassesta\n-- se la fusione porta altre migrazioni prima.\nCREATE TABLE \"libro_collaborativo\" (\n\t\"id\" text PRIMARY KEY NOT NULL,\n\t\"stato\" jsonb NOT NULL,\n\t\"createdAt\" timestamp DEFAULT now() NOT NULL,\n\t\"updatedAt\" timestamp DEFAULT now() NOT NULL\n);",
+            "sql": "-- 0018 · voce 151/316 tB (lettera 391): i LIBRI COLLABORATIVI non muoiono più.\r\n-- La tappa A (285) teneva i libri in una mappa del processo, dichiarata\r\n-- effimera: un riavvio li cancellava. La tappa B li mette in riga: una riga\r\n-- per libro (il projectId È il libro), lo stato fuso {operazioni, pagine}\r\n-- in jsonb — la fusione resta nel nucleo puro, la riga la scrive la rotta\r\n-- dopo aver fuso. Idempotente. Applicata dal migratore 194.\r\n-- ⚠️ 0018 al ribase alla fusione (regola 6 del giro): il numero si riassesta\r\n-- se la fusione porta altre migrazioni prima.\r\nCREATE TABLE \"libro_collaborativo\" (\r\n\t\"id\" text PRIMARY KEY NOT NULL,\r\n\t\"stato\" jsonb NOT NULL,\r\n\t\"createdAt\" timestamp DEFAULT now() NOT NULL,\r\n\t\"updatedAt\" timestamp DEFAULT now() NOT NULL\r\n);",
             "owner": "0018_libri_collaborativi"
           }
         ]
@@ -1595,13 +1595,13 @@
         "when": 1789342811314,
         "tag": "0019_publicazione_provenienza",
         "breakpoints": true,
-        "hash": "90bc6fe9e4f718726fc73b059fd32a77487a5af1f19bd3eeb7a7827ab49c0e74",
+        "hash": "ba07ca26c6b22216eab003caba18b3691045e8a578ecfd5ad1a8af8c0c0595bc",
         "statements": [
           {
             "parent": "A",
             "file": "drizzle/0019_publicazione_provenienza.sql",
             "line": 1,
-            "sql": "-- 0019 · voce 190-r (lettera 393): la provenienza delle PUBBLICAZIONI.\n-- Il residuo della 297 (verdetto voce 190): le revisioni pubblicate di uno\n-- stile NON ereditavano la provenienza — la catena «da dove viene» si perdeva\n-- alla prima pubblicazione. La colonna eredita planner_style.sourcePublicationId\n-- alla creazione e a ogni revisione (la scrive la rotta publish). NULL =\n-- stile originale dell'autore. Idempotente. Applicata dal migratore 194.\n-- Rinumerata 0019 alla fusione (regola 6 del giro): la 391 è arrivata\n-- prima con la sua 0018 (libri collaborativi); prevId incatenato.\nALTER TABLE \"planner_style_publication\" ADD COLUMN IF NOT EXISTS \"sourcePublicationId\" text;",
+            "sql": "-- 0019 · voce 190-r (lettera 393): la provenienza delle PUBBLICAZIONI.\r\n-- Il residuo della 297 (verdetto voce 190): le revisioni pubblicate di uno\r\n-- stile NON ereditavano la provenienza — la catena «da dove viene» si perdeva\r\n-- alla prima pubblicazione. La colonna eredita planner_style.sourcePublicationId\r\n-- alla creazione e a ogni revisione (la scrive la rotta publish). NULL =\r\n-- stile originale dell'autore. Idempotente. Applicata dal migratore 194.\r\n-- Rinumerata 0019 alla fusione (regola 6 del giro): la 391 è arrivata\r\n-- prima con la sua 0018 (libri collaborativi); prevId incatenato.\r\nALTER TABLE \"planner_style_publication\" ADD COLUMN IF NOT EXISTS \"sourcePublicationId\" text;",
             "owner": "0019_publicazione_provenienza"
           }
         ]
@@ -1612,13 +1612,13 @@
         "when": 1789346662563,
         "tag": "0020_versioni_intenzione",
         "breakpoints": true,
-        "hash": "2cab8aec42009af5433df73aa73095230aab8ee46eb596ab106f038f277eafd7",
+        "hash": "455753ba42207bd34b7165985938534693fb50d1f9bee1f09f822c6e2e51fffe",
         "statements": [
           {
             "parent": "A",
             "file": "drizzle/0020_versioni_intenzione.sql",
             "line": 1,
-            "sql": "-- 0020 · voce 288-r (lettera 394): le VERSIONI ricordano l'intenzione.\n-- project_version salva anche unità di misura e densità: una versione aperta\n-- anni dopo si presenta con l'intenzione che aveva. Le versioni vecchie (NULL)\n-- ereditano l'intenzione attuale del progetto alla lettura — dichiarato.\n-- Idempotente (IF NOT EXISTS). Applicata dal migratore 194.\n-- Rinumerata 0020 alla fusione (regola 6): 0018 libri, 0019 provenienza, 0020 versioni.\nALTER TABLE \"project_version\" ADD COLUMN IF NOT EXISTS \"unitaMisura\" text;",
+            "sql": "-- 0020 · voce 288-r (lettera 394): le VERSIONI ricordano l'intenzione.\r\n-- project_version salva anche unità di misura e densità: una versione aperta\r\n-- anni dopo si presenta con l'intenzione che aveva. Le versioni vecchie (NULL)\r\n-- ereditano l'intenzione attuale del progetto alla lettura — dichiarato.\r\n-- Idempotente (IF NOT EXISTS). Applicata dal migratore 194.\r\n-- Rinumerata 0020 alla fusione (regola 6): 0018 libri, 0019 provenienza, 0020 versioni.\r\nALTER TABLE \"project_version\" ADD COLUMN IF NOT EXISTS \"unitaMisura\" text;",
             "owner": "0020_versioni_intenzione"
           },
           {
@@ -1651,6 +1651,23 @@
             "line": 18,
             "sql": "CREATE UNIQUE INDEX IF NOT EXISTS \"roadmap_revisione_unica\" ON \"roadmap_revisione\" (\"locale\", \"chiave\");",
             "owner": "0021_rilettura_roadmap"
+          }
+        ]
+      },
+      {
+        "idx": 22,
+        "version": "7",
+        "when": 1790724324533,
+        "tag": "0022_provenienza_storicizza",
+        "breakpoints": true,
+        "hash": "4dbb2d6063c260ddef3be130395969c66373ab57bfdc60c09603c766c9518916",
+        "statements": [
+          {
+            "parent": "A",
+            "file": "drizzle/0022_provenienza_storicizza.sql",
+            "line": 1,
+            "sql": "-- 0022 · LETTERA 424 (voce 127): la provenienza NON muore — STORICIZZARE.\n-- Il buco misurato dal collaudo 127 (provenienza-ciclo-127.mock-test.ts):\n-- la FK planner_style_publication_sourceStyleId_fkey è onDelete cascade, e\n-- cancellando lo stile sorgente muore anche la pubblicazione RITIRATA — con\n-- lei la radice della catena di provenienza delle copie circolanti\n-- (planner_style.sourcePublicationId e\n-- planner_style_publication.sourcePublicationId restano appesi a un id che\n-- non c'è più: «provenienza sconosciuta»).\n-- Marco (18/9): sì alla riparazione per STORICIZZARE. La tabella qui sotto è\n-- la TOMBSTONE: ricorda la pubblicazione sorgente che la cascata porterà via\n-- — id, stile sorgente (id e nome AL MOMENTO della cancellazione), date,\n-- titolo e licenza. La scrive la rotta di cancellazione\n-- (planner-styles.ts, rotta DELETE /:id) PRIMA del DELETE, solo per le\n-- pubblicazioni RITIRATE: le attive non arrivano lì (la rotta risponde 409\n-- published-style), quindi «il ciclo pubblico→ritira per i vivi resta com'è».\n-- CHI GUARDA UNA COPIA IN CIRCOLAZIONE risale alla catena COMPLETA:\n-- sorgente (cancellata ma ricordata) → pubblicazione → ritiro → copia.\n-- Idempotente. Applicata dal migratore 194 (rit 194): qui si scrive, NON si\n-- applica — nessuno script corre su produzione da questo ramo.\nCREATE TABLE IF NOT EXISTS \"planner_style_publication_tomba\" (\n  \"id\" text PRIMARY KEY,\n  -- lo stile sorgente: l'id e il NOME che aveva quando è stato cancellato.\n  -- NULL quando non si possono sapere (le tombstone degli orfani già\n  -- esistenti, vedi sotto): ciò che non si sa NON si inventa.\n  \"sourceStyleId\" text,\n  \"sourceStyleName\" text,\n  -- quando lo stile sorgente è stato cancellato. NULL = data non ricordata\n  -- (orfani pre-migrazione): la riga del migratore la mette a now() solo per\n  -- le tombstone scritte dal vivo.\n  \"sourceStyleCancellatoIl\" timestamp,\n  -- la pubblicazione di provenienza che questa tombstone ricorda (la radice\n  -- della catena delle copie: è l'id che le copie portano in\n  -- sourcePublicationId). Qui coincide con \"id\" per le tombstone scritte dal\n  -- vivo; resta la colonna portante anche per gli orfani.\n  \"sourcePublicationId\" text,\n  -- ciò che la pubblicazione era: congelato al momento della tombstone.\n  \"title\" text,\n  \"license\" text,\n  \"withdrawnAt\" timestamp,\n  -- quando la tombstone è nata.\n  \"tombaIl\" timestamp NOT NULL DEFAULT now()\n);\n\n-- ── LE TOMBSTONE DEGLI ORFANI GIÀ ESISTENTI ──\n-- Il buco ha già mangiato qualcosa? I riferimenti a pubblicazioni SPARITE\n-- (presenti nelle copie ma senza riga in planner_style_publication) diventano\n-- righe ricordate: con l'ID che c'è, e con NULL per nome e data di\n-- cancellazione, che non si possono sapere e non si inventano. Idempotente:\n-- un rilancio non doppia nulla.\nINSERT INTO \"planner_style_publication_tomba\"\n  (\"id\", \"sourcePublicationId\", \"sourceStyleCancellatoIl\", \"tombaIl\")\nSELECT r.\"rif\", r.\"rif\", NULL, now()\nFROM (\n  SELECT DISTINCT \"sourcePublicationId\" AS \"rif\"\n    FROM \"planner_style\"\n    WHERE \"sourcePublicationId\" IS NOT NULL\n  UNION\n  SELECT DISTINCT \"sourcePublicationId\" AS \"rif\"\n    FROM \"planner_style_publication\"\n    WHERE \"sourcePublicationId\" IS NOT NULL\n) r\nWHERE NOT EXISTS (\n  SELECT 1 FROM \"planner_style_publication\" p WHERE p.\"id\" = r.\"rif\"\n)\nAND NOT EXISTS (\n  SELECT 1 FROM \"planner_style_publication_tomba\" t WHERE t.\"id\" = r.\"rif\"\n);",
+            "owner": "0022_provenienza_storicizza"
           }
         ]
       }
@@ -2990,21 +3007,21 @@
         "parent": "A",
         "file": "drizzle/0018_libri_collaborativi.sql",
         "line": 1,
-        "sql": "-- 0018 · voce 151/316 tB (lettera 391): i LIBRI COLLABORATIVI non muoiono più.\n-- La tappa A (285) teneva i libri in una mappa del processo, dichiarata\n-- effimera: un riavvio li cancellava. La tappa B li mette in riga: una riga\n-- per libro (il projectId È il libro), lo stato fuso {operazioni, pagine}\n-- in jsonb — la fusione resta nel nucleo puro, la riga la scrive la rotta\n-- dopo aver fuso. Idempotente. Applicata dal migratore 194.\n-- ⚠️ 0018 al ribase alla fusione (regola 6 del giro): il numero si riassesta\n-- se la fusione porta altre migrazioni prima.\nCREATE TABLE \"libro_collaborativo\" (\n\t\"id\" text PRIMARY KEY NOT NULL,\n\t\"stato\" jsonb NOT NULL,\n\t\"createdAt\" timestamp DEFAULT now() NOT NULL,\n\t\"updatedAt\" timestamp DEFAULT now() NOT NULL\n);",
+        "sql": "-- 0018 · voce 151/316 tB (lettera 391): i LIBRI COLLABORATIVI non muoiono più.\r\n-- La tappa A (285) teneva i libri in una mappa del processo, dichiarata\r\n-- effimera: un riavvio li cancellava. La tappa B li mette in riga: una riga\r\n-- per libro (il projectId È il libro), lo stato fuso {operazioni, pagine}\r\n-- in jsonb — la fusione resta nel nucleo puro, la riga la scrive la rotta\r\n-- dopo aver fuso. Idempotente. Applicata dal migratore 194.\r\n-- ⚠️ 0018 al ribase alla fusione (regola 6 del giro): il numero si riassesta\r\n-- se la fusione porta altre migrazioni prima.\r\nCREATE TABLE \"libro_collaborativo\" (\r\n\t\"id\" text PRIMARY KEY NOT NULL,\r\n\t\"stato\" jsonb NOT NULL,\r\n\t\"createdAt\" timestamp DEFAULT now() NOT NULL,\r\n\t\"updatedAt\" timestamp DEFAULT now() NOT NULL\r\n);",
         "owner": "0018_libri_collaborativi"
       },
       {
         "parent": "A",
         "file": "drizzle/0019_publicazione_provenienza.sql",
         "line": 1,
-        "sql": "-- 0019 · voce 190-r (lettera 393): la provenienza delle PUBBLICAZIONI.\n-- Il residuo della 297 (verdetto voce 190): le revisioni pubblicate di uno\n-- stile NON ereditavano la provenienza — la catena «da dove viene» si perdeva\n-- alla prima pubblicazione. La colonna eredita planner_style.sourcePublicationId\n-- alla creazione e a ogni revisione (la scrive la rotta publish). NULL =\n-- stile originale dell'autore. Idempotente. Applicata dal migratore 194.\n-- Rinumerata 0019 alla fusione (regola 6 del giro): la 391 è arrivata\n-- prima con la sua 0018 (libri collaborativi); prevId incatenato.\nALTER TABLE \"planner_style_publication\" ADD COLUMN IF NOT EXISTS \"sourcePublicationId\" text;",
+        "sql": "-- 0019 · voce 190-r (lettera 393): la provenienza delle PUBBLICAZIONI.\r\n-- Il residuo della 297 (verdetto voce 190): le revisioni pubblicate di uno\r\n-- stile NON ereditavano la provenienza — la catena «da dove viene» si perdeva\r\n-- alla prima pubblicazione. La colonna eredita planner_style.sourcePublicationId\r\n-- alla creazione e a ogni revisione (la scrive la rotta publish). NULL =\r\n-- stile originale dell'autore. Idempotente. Applicata dal migratore 194.\r\n-- Rinumerata 0019 alla fusione (regola 6 del giro): la 391 è arrivata\r\n-- prima con la sua 0018 (libri collaborativi); prevId incatenato.\r\nALTER TABLE \"planner_style_publication\" ADD COLUMN IF NOT EXISTS \"sourcePublicationId\" text;",
         "owner": "0019_publicazione_provenienza"
       },
       {
         "parent": "A",
         "file": "drizzle/0020_versioni_intenzione.sql",
         "line": 1,
-        "sql": "-- 0020 · voce 288-r (lettera 394): le VERSIONI ricordano l'intenzione.\n-- project_version salva anche unità di misura e densità: una versione aperta\n-- anni dopo si presenta con l'intenzione che aveva. Le versioni vecchie (NULL)\n-- ereditano l'intenzione attuale del progetto alla lettura — dichiarato.\n-- Idempotente (IF NOT EXISTS). Applicata dal migratore 194.\n-- Rinumerata 0020 alla fusione (regola 6): 0018 libri, 0019 provenienza, 0020 versioni.\nALTER TABLE \"project_version\" ADD COLUMN IF NOT EXISTS \"unitaMisura\" text;",
+        "sql": "-- 0020 · voce 288-r (lettera 394): le VERSIONI ricordano l'intenzione.\r\n-- project_version salva anche unità di misura e densità: una versione aperta\r\n-- anni dopo si presenta con l'intenzione che aveva. Le versioni vecchie (NULL)\r\n-- ereditano l'intenzione attuale del progetto alla lettura — dichiarato.\r\n-- Idempotente (IF NOT EXISTS). Applicata dal migratore 194.\r\n-- Rinumerata 0020 alla fusione (regola 6): 0018 libri, 0019 provenienza, 0020 versioni.\r\nALTER TABLE \"project_version\" ADD COLUMN IF NOT EXISTS \"unitaMisura\" text;",
         "owner": "0020_versioni_intenzione"
       },
       {
@@ -3027,6 +3044,13 @@
         "line": 18,
         "sql": "CREATE UNIQUE INDEX IF NOT EXISTS \"roadmap_revisione_unica\" ON \"roadmap_revisione\" (\"locale\", \"chiave\");",
         "owner": "0021_rilettura_roadmap"
+      },
+      {
+        "parent": "A",
+        "file": "drizzle/0022_provenienza_storicizza.sql",
+        "line": 1,
+        "sql": "-- 0022 · LETTERA 424 (voce 127): la provenienza NON muore — STORICIZZARE.\n-- Il buco misurato dal collaudo 127 (provenienza-ciclo-127.mock-test.ts):\n-- la FK planner_style_publication_sourceStyleId_fkey è onDelete cascade, e\n-- cancellando lo stile sorgente muore anche la pubblicazione RITIRATA — con\n-- lei la radice della catena di provenienza delle copie circolanti\n-- (planner_style.sourcePublicationId e\n-- planner_style_publication.sourcePublicationId restano appesi a un id che\n-- non c'è più: «provenienza sconosciuta»).\n-- Marco (18/9): sì alla riparazione per STORICIZZARE. La tabella qui sotto è\n-- la TOMBSTONE: ricorda la pubblicazione sorgente che la cascata porterà via\n-- — id, stile sorgente (id e nome AL MOMENTO della cancellazione), date,\n-- titolo e licenza. La scrive la rotta di cancellazione\n-- (planner-styles.ts, rotta DELETE /:id) PRIMA del DELETE, solo per le\n-- pubblicazioni RITIRATE: le attive non arrivano lì (la rotta risponde 409\n-- published-style), quindi «il ciclo pubblico→ritira per i vivi resta com'è».\n-- CHI GUARDA UNA COPIA IN CIRCOLAZIONE risale alla catena COMPLETA:\n-- sorgente (cancellata ma ricordata) → pubblicazione → ritiro → copia.\n-- Idempotente. Applicata dal migratore 194 (rit 194): qui si scrive, NON si\n-- applica — nessuno script corre su produzione da questo ramo.\nCREATE TABLE IF NOT EXISTS \"planner_style_publication_tomba\" (\n  \"id\" text PRIMARY KEY,\n  -- lo stile sorgente: l'id e il NOME che aveva quando è stato cancellato.\n  -- NULL quando non si possono sapere (le tombstone degli orfani già\n  -- esistenti, vedi sotto): ciò che non si sa NON si inventa.\n  \"sourceStyleId\" text,\n  \"sourceStyleName\" text,\n  -- quando lo stile sorgente è stato cancellato. NULL = data non ricordata\n  -- (orfani pre-migrazione): la riga del migratore la mette a now() solo per\n  -- le tombstone scritte dal vivo.\n  \"sourceStyleCancellatoIl\" timestamp,\n  -- la pubblicazione di provenienza che questa tombstone ricorda (la radice\n  -- della catena delle copie: è l'id che le copie portano in\n  -- sourcePublicationId). Qui coincide con \"id\" per le tombstone scritte dal\n  -- vivo; resta la colonna portante anche per gli orfani.\n  \"sourcePublicationId\" text,\n  -- ciò che la pubblicazione era: congelato al momento della tombstone.\n  \"title\" text,\n  \"license\" text,\n  \"withdrawnAt\" timestamp,\n  -- quando la tombstone è nata.\n  \"tombaIl\" timestamp NOT NULL DEFAULT now()\n);\n\n-- ── LE TOMBSTONE DEGLI ORFANI GIÀ ESISTENTI ──\n-- Il buco ha già mangiato qualcosa? I riferimenti a pubblicazioni SPARITE\n-- (presenti nelle copie ma senza riga in planner_style_publication) diventano\n-- righe ricordate: con l'ID che c'è, e con NULL per nome e data di\n-- cancellazione, che non si possono sapere e non si inventano. Idempotente:\n-- un rilancio non doppia nulla.\nINSERT INTO \"planner_style_publication_tomba\"\n  (\"id\", \"sourcePublicationId\", \"sourceStyleCancellatoIl\", \"tombaIl\")\nSELECT r.\"rif\", r.\"rif\", NULL, now()\nFROM (\n  SELECT DISTINCT \"sourcePublicationId\" AS \"rif\"\n    FROM \"planner_style\"\n    WHERE \"sourcePublicationId\" IS NOT NULL\n  UNION\n  SELECT DISTINCT \"sourcePublicationId\" AS \"rif\"\n    FROM \"planner_style_publication\"\n    WHERE \"sourcePublicationId\" IS NOT NULL\n) r\nWHERE NOT EXISTS (\n  SELECT 1 FROM \"planner_style_publication\" p WHERE p.\"id\" = r.\"rif\"\n)\nAND NOT EXISTS (\n  SELECT 1 FROM \"planner_style_publication_tomba\" t WHERE t.\"id\" = r.\"rif\"\n);",
+        "owner": "0022_provenienza_storicizza"
       },
       {
         "parent": "B",
@@ -5513,6 +5537,11 @@
       {
         "schema": "public",
         "name": "roadmap_revisione",
+        "parent": "A"
+      },
+      {
+        "schema": "public",
+        "name": "planner_style_publication_tomba",
         "parent": "A"
       },
       {
@@ -11826,6 +11855,141 @@
         "file": "drizzle/0012_assorbimento_dichiarate.sql",
         "line": 281,
         "owner": "0012_assorbimento_dichiarate"
+      },
+      {
+        "schema": "public",
+        "table": "planner_style_publication_tomba",
+        "name": "id",
+        "type": "text",
+        "declaredType": "text",
+        "nullable": false,
+        "default": null,
+        "constraints": "text PRIMARY KEY",
+        "primary": true,
+        "parent": "A",
+        "file": "drizzle/0022_provenienza_storicizza.sql",
+        "line": 21,
+        "owner": "0022_provenienza_storicizza"
+      },
+      {
+        "schema": "public",
+        "table": "planner_style_publication_tomba",
+        "name": "license",
+        "type": "text",
+        "declaredType": "text",
+        "nullable": true,
+        "default": null,
+        "constraints": "text",
+        "primary": false,
+        "parent": "A",
+        "file": "drizzle/0022_provenienza_storicizza.sql",
+        "line": 38,
+        "owner": "0022_provenienza_storicizza"
+      },
+      {
+        "schema": "public",
+        "table": "planner_style_publication_tomba",
+        "name": "sourcePublicationId",
+        "type": "text",
+        "declaredType": "text",
+        "nullable": true,
+        "default": null,
+        "constraints": "text",
+        "primary": false,
+        "parent": "A",
+        "file": "drizzle/0022_provenienza_storicizza.sql",
+        "line": 35,
+        "owner": "0022_provenienza_storicizza"
+      },
+      {
+        "schema": "public",
+        "table": "planner_style_publication_tomba",
+        "name": "sourceStyleCancellatoIl",
+        "type": "timestamp without time zone",
+        "declaredType": "timestamp",
+        "nullable": true,
+        "default": null,
+        "constraints": "timestamp",
+        "primary": false,
+        "parent": "A",
+        "file": "drizzle/0022_provenienza_storicizza.sql",
+        "line": 30,
+        "owner": "0022_provenienza_storicizza"
+      },
+      {
+        "schema": "public",
+        "table": "planner_style_publication_tomba",
+        "name": "sourceStyleId",
+        "type": "text",
+        "declaredType": "text",
+        "nullable": true,
+        "default": null,
+        "constraints": "text",
+        "primary": false,
+        "parent": "A",
+        "file": "drizzle/0022_provenienza_storicizza.sql",
+        "line": 25,
+        "owner": "0022_provenienza_storicizza"
+      },
+      {
+        "schema": "public",
+        "table": "planner_style_publication_tomba",
+        "name": "sourceStyleName",
+        "type": "text",
+        "declaredType": "text",
+        "nullable": true,
+        "default": null,
+        "constraints": "text",
+        "primary": false,
+        "parent": "A",
+        "file": "drizzle/0022_provenienza_storicizza.sql",
+        "line": 26,
+        "owner": "0022_provenienza_storicizza"
+      },
+      {
+        "schema": "public",
+        "table": "planner_style_publication_tomba",
+        "name": "title",
+        "type": "text",
+        "declaredType": "text",
+        "nullable": true,
+        "default": null,
+        "constraints": "text",
+        "primary": false,
+        "parent": "A",
+        "file": "drizzle/0022_provenienza_storicizza.sql",
+        "line": 37,
+        "owner": "0022_provenienza_storicizza"
+      },
+      {
+        "schema": "public",
+        "table": "planner_style_publication_tomba",
+        "name": "tombaIl",
+        "type": "timestamp without time zone",
+        "declaredType": "timestamp",
+        "nullable": false,
+        "default": "now()",
+        "constraints": "timestamp NOT NULL DEFAULT now ( )",
+        "primary": false,
+        "parent": "A",
+        "file": "drizzle/0022_provenienza_storicizza.sql",
+        "line": 41,
+        "owner": "0022_provenienza_storicizza"
+      },
+      {
+        "schema": "public",
+        "table": "planner_style_publication_tomba",
+        "name": "withdrawnAt",
+        "type": "timestamp without time zone",
+        "declaredType": "timestamp",
+        "nullable": true,
+        "default": null,
+        "constraints": "timestamp",
+        "primary": false,
+        "parent": "A",
+        "file": "drizzle/0022_provenienza_storicizza.sql",
+        "line": 39,
+        "owner": "0022_provenienza_storicizza"
       },
       {
         "schema": "public",
@@ -25943,6 +26107,141 @@
         "file": "drizzle/0021_rilettura_roadmap.sql",
         "line": 16,
         "owner": "0021_rilettura_roadmap"
+      },
+      {
+        "schema": "public",
+        "table": "planner_style_publication_tomba",
+        "name": "id",
+        "type": "text",
+        "declaredType": "text",
+        "nullable": false,
+        "default": null,
+        "constraints": "text PRIMARY KEY",
+        "primary": true,
+        "parent": "A",
+        "file": "drizzle/0022_provenienza_storicizza.sql",
+        "line": 21,
+        "owner": "0022_provenienza_storicizza"
+      },
+      {
+        "schema": "public",
+        "table": "planner_style_publication_tomba",
+        "name": "sourceStyleId",
+        "type": "text",
+        "declaredType": "text",
+        "nullable": true,
+        "default": null,
+        "constraints": "text",
+        "primary": false,
+        "parent": "A",
+        "file": "drizzle/0022_provenienza_storicizza.sql",
+        "line": 25,
+        "owner": "0022_provenienza_storicizza"
+      },
+      {
+        "schema": "public",
+        "table": "planner_style_publication_tomba",
+        "name": "sourceStyleName",
+        "type": "text",
+        "declaredType": "text",
+        "nullable": true,
+        "default": null,
+        "constraints": "text",
+        "primary": false,
+        "parent": "A",
+        "file": "drizzle/0022_provenienza_storicizza.sql",
+        "line": 26,
+        "owner": "0022_provenienza_storicizza"
+      },
+      {
+        "schema": "public",
+        "table": "planner_style_publication_tomba",
+        "name": "sourceStyleCancellatoIl",
+        "type": "timestamp without time zone",
+        "declaredType": "timestamp",
+        "nullable": true,
+        "default": null,
+        "constraints": "timestamp",
+        "primary": false,
+        "parent": "A",
+        "file": "drizzle/0022_provenienza_storicizza.sql",
+        "line": 30,
+        "owner": "0022_provenienza_storicizza"
+      },
+      {
+        "schema": "public",
+        "table": "planner_style_publication_tomba",
+        "name": "sourcePublicationId",
+        "type": "text",
+        "declaredType": "text",
+        "nullable": true,
+        "default": null,
+        "constraints": "text",
+        "primary": false,
+        "parent": "A",
+        "file": "drizzle/0022_provenienza_storicizza.sql",
+        "line": 35,
+        "owner": "0022_provenienza_storicizza"
+      },
+      {
+        "schema": "public",
+        "table": "planner_style_publication_tomba",
+        "name": "title",
+        "type": "text",
+        "declaredType": "text",
+        "nullable": true,
+        "default": null,
+        "constraints": "text",
+        "primary": false,
+        "parent": "A",
+        "file": "drizzle/0022_provenienza_storicizza.sql",
+        "line": 37,
+        "owner": "0022_provenienza_storicizza"
+      },
+      {
+        "schema": "public",
+        "table": "planner_style_publication_tomba",
+        "name": "license",
+        "type": "text",
+        "declaredType": "text",
+        "nullable": true,
+        "default": null,
+        "constraints": "text",
+        "primary": false,
+        "parent": "A",
+        "file": "drizzle/0022_provenienza_storicizza.sql",
+        "line": 38,
+        "owner": "0022_provenienza_storicizza"
+      },
+      {
+        "schema": "public",
+        "table": "planner_style_publication_tomba",
+        "name": "withdrawnAt",
+        "type": "timestamp without time zone",
+        "declaredType": "timestamp",
+        "nullable": true,
+        "default": null,
+        "constraints": "timestamp",
+        "primary": false,
+        "parent": "A",
+        "file": "drizzle/0022_provenienza_storicizza.sql",
+        "line": 39,
+        "owner": "0022_provenienza_storicizza"
+      },
+      {
+        "schema": "public",
+        "table": "planner_style_publication_tomba",
+        "name": "tombaIl",
+        "type": "timestamp without time zone",
+        "declaredType": "timestamp",
+        "nullable": false,
+        "default": "now()",
+        "constraints": "timestamp NOT NULL DEFAULT now ( )",
+        "primary": false,
+        "parent": "A",
+        "file": "drizzle/0022_provenienza_storicizza.sql",
+        "line": 41,
+        "owner": "0022_provenienza_storicizza"
       },
       {
         "schema": "public",
@@ -51795,6 +52094,204 @@
           }
         ],
         "multiple": true,
+        "conflict": false
+      },
+      {
+        "column": "public.planner_style_publication_tomba.id",
+        "parents": [
+          {
+            "schema": "public",
+            "table": "planner_style_publication_tomba",
+            "name": "id",
+            "type": "text",
+            "declaredType": "text",
+            "nullable": false,
+            "default": null,
+            "constraints": "text PRIMARY KEY",
+            "primary": true,
+            "parent": "A",
+            "file": "drizzle/0022_provenienza_storicizza.sql",
+            "line": 21,
+            "owner": "0022_provenienza_storicizza"
+          }
+        ],
+        "multiple": false,
+        "conflict": false
+      },
+      {
+        "column": "public.planner_style_publication_tomba.license",
+        "parents": [
+          {
+            "schema": "public",
+            "table": "planner_style_publication_tomba",
+            "name": "license",
+            "type": "text",
+            "declaredType": "text",
+            "nullable": true,
+            "default": null,
+            "constraints": "text",
+            "primary": false,
+            "parent": "A",
+            "file": "drizzle/0022_provenienza_storicizza.sql",
+            "line": 38,
+            "owner": "0022_provenienza_storicizza"
+          }
+        ],
+        "multiple": false,
+        "conflict": false
+      },
+      {
+        "column": "public.planner_style_publication_tomba.sourcePublicationId",
+        "parents": [
+          {
+            "schema": "public",
+            "table": "planner_style_publication_tomba",
+            "name": "sourcePublicationId",
+            "type": "text",
+            "declaredType": "text",
+            "nullable": true,
+            "default": null,
+            "constraints": "text",
+            "primary": false,
+            "parent": "A",
+            "file": "drizzle/0022_provenienza_storicizza.sql",
+            "line": 35,
+            "owner": "0022_provenienza_storicizza"
+          }
+        ],
+        "multiple": false,
+        "conflict": false
+      },
+      {
+        "column": "public.planner_style_publication_tomba.sourceStyleCancellatoIl",
+        "parents": [
+          {
+            "schema": "public",
+            "table": "planner_style_publication_tomba",
+            "name": "sourceStyleCancellatoIl",
+            "type": "timestamp without time zone",
+            "declaredType": "timestamp",
+            "nullable": true,
+            "default": null,
+            "constraints": "timestamp",
+            "primary": false,
+            "parent": "A",
+            "file": "drizzle/0022_provenienza_storicizza.sql",
+            "line": 30,
+            "owner": "0022_provenienza_storicizza"
+          }
+        ],
+        "multiple": false,
+        "conflict": false
+      },
+      {
+        "column": "public.planner_style_publication_tomba.sourceStyleId",
+        "parents": [
+          {
+            "schema": "public",
+            "table": "planner_style_publication_tomba",
+            "name": "sourceStyleId",
+            "type": "text",
+            "declaredType": "text",
+            "nullable": true,
+            "default": null,
+            "constraints": "text",
+            "primary": false,
+            "parent": "A",
+            "file": "drizzle/0022_provenienza_storicizza.sql",
+            "line": 25,
+            "owner": "0022_provenienza_storicizza"
+          }
+        ],
+        "multiple": false,
+        "conflict": false
+      },
+      {
+        "column": "public.planner_style_publication_tomba.sourceStyleName",
+        "parents": [
+          {
+            "schema": "public",
+            "table": "planner_style_publication_tomba",
+            "name": "sourceStyleName",
+            "type": "text",
+            "declaredType": "text",
+            "nullable": true,
+            "default": null,
+            "constraints": "text",
+            "primary": false,
+            "parent": "A",
+            "file": "drizzle/0022_provenienza_storicizza.sql",
+            "line": 26,
+            "owner": "0022_provenienza_storicizza"
+          }
+        ],
+        "multiple": false,
+        "conflict": false
+      },
+      {
+        "column": "public.planner_style_publication_tomba.title",
+        "parents": [
+          {
+            "schema": "public",
+            "table": "planner_style_publication_tomba",
+            "name": "title",
+            "type": "text",
+            "declaredType": "text",
+            "nullable": true,
+            "default": null,
+            "constraints": "text",
+            "primary": false,
+            "parent": "A",
+            "file": "drizzle/0022_provenienza_storicizza.sql",
+            "line": 37,
+            "owner": "0022_provenienza_storicizza"
+          }
+        ],
+        "multiple": false,
+        "conflict": false
+      },
+      {
+        "column": "public.planner_style_publication_tomba.tombaIl",
+        "parents": [
+          {
+            "schema": "public",
+            "table": "planner_style_publication_tomba",
+            "name": "tombaIl",
+            "type": "timestamp without time zone",
+            "declaredType": "timestamp",
+            "nullable": false,
+            "default": "now()",
+            "constraints": "timestamp NOT NULL DEFAULT now ( )",
+            "primary": false,
+            "parent": "A",
+            "file": "drizzle/0022_provenienza_storicizza.sql",
+            "line": 41,
+            "owner": "0022_provenienza_storicizza"
+          }
+        ],
+        "multiple": false,
+        "conflict": false
+      },
+      {
+        "column": "public.planner_style_publication_tomba.withdrawnAt",
+        "parents": [
+          {
+            "schema": "public",
+            "table": "planner_style_publication_tomba",
+            "name": "withdrawnAt",
+            "type": "timestamp without time zone",
+            "declaredType": "timestamp",
+            "nullable": true,
+            "default": null,
+            "constraints": "timestamp",
+            "primary": false,
+            "parent": "A",
+            "file": "drizzle/0022_provenienza_storicizza.sql",
+            "line": 39,
+            "owner": "0022_provenienza_storicizza"
+          }
+        ],
+        "multiple": false,
         "conflict": false
       },
       {
@@ -83151,6 +83648,204 @@
       "conflict": false
     },
     {
+      "column": "public.planner_style_publication_tomba.id",
+      "declarations": [
+        {
+          "schema": "public",
+          "table": "planner_style_publication_tomba",
+          "name": "id",
+          "type": "text",
+          "declaredType": "text",
+          "nullable": false,
+          "default": null,
+          "constraints": "text PRIMARY KEY",
+          "primary": true,
+          "parent": "A",
+          "file": "drizzle/0022_provenienza_storicizza.sql",
+          "line": 21,
+          "owner": "0022_provenienza_storicizza"
+        }
+      ],
+      "multiple": false,
+      "conflict": false
+    },
+    {
+      "column": "public.planner_style_publication_tomba.license",
+      "declarations": [
+        {
+          "schema": "public",
+          "table": "planner_style_publication_tomba",
+          "name": "license",
+          "type": "text",
+          "declaredType": "text",
+          "nullable": true,
+          "default": null,
+          "constraints": "text",
+          "primary": false,
+          "parent": "A",
+          "file": "drizzle/0022_provenienza_storicizza.sql",
+          "line": 38,
+          "owner": "0022_provenienza_storicizza"
+        }
+      ],
+      "multiple": false,
+      "conflict": false
+    },
+    {
+      "column": "public.planner_style_publication_tomba.sourcePublicationId",
+      "declarations": [
+        {
+          "schema": "public",
+          "table": "planner_style_publication_tomba",
+          "name": "sourcePublicationId",
+          "type": "text",
+          "declaredType": "text",
+          "nullable": true,
+          "default": null,
+          "constraints": "text",
+          "primary": false,
+          "parent": "A",
+          "file": "drizzle/0022_provenienza_storicizza.sql",
+          "line": 35,
+          "owner": "0022_provenienza_storicizza"
+        }
+      ],
+      "multiple": false,
+      "conflict": false
+    },
+    {
+      "column": "public.planner_style_publication_tomba.sourceStyleCancellatoIl",
+      "declarations": [
+        {
+          "schema": "public",
+          "table": "planner_style_publication_tomba",
+          "name": "sourceStyleCancellatoIl",
+          "type": "timestamp without time zone",
+          "declaredType": "timestamp",
+          "nullable": true,
+          "default": null,
+          "constraints": "timestamp",
+          "primary": false,
+          "parent": "A",
+          "file": "drizzle/0022_provenienza_storicizza.sql",
+          "line": 30,
+          "owner": "0022_provenienza_storicizza"
+        }
+      ],
+      "multiple": false,
+      "conflict": false
+    },
+    {
+      "column": "public.planner_style_publication_tomba.sourceStyleId",
+      "declarations": [
+        {
+          "schema": "public",
+          "table": "planner_style_publication_tomba",
+          "name": "sourceStyleId",
+          "type": "text",
+          "declaredType": "text",
+          "nullable": true,
+          "default": null,
+          "constraints": "text",
+          "primary": false,
+          "parent": "A",
+          "file": "drizzle/0022_provenienza_storicizza.sql",
+          "line": 25,
+          "owner": "0022_provenienza_storicizza"
+        }
+      ],
+      "multiple": false,
+      "conflict": false
+    },
+    {
+      "column": "public.planner_style_publication_tomba.sourceStyleName",
+      "declarations": [
+        {
+          "schema": "public",
+          "table": "planner_style_publication_tomba",
+          "name": "sourceStyleName",
+          "type": "text",
+          "declaredType": "text",
+          "nullable": true,
+          "default": null,
+          "constraints": "text",
+          "primary": false,
+          "parent": "A",
+          "file": "drizzle/0022_provenienza_storicizza.sql",
+          "line": 26,
+          "owner": "0022_provenienza_storicizza"
+        }
+      ],
+      "multiple": false,
+      "conflict": false
+    },
+    {
+      "column": "public.planner_style_publication_tomba.title",
+      "declarations": [
+        {
+          "schema": "public",
+          "table": "planner_style_publication_tomba",
+          "name": "title",
+          "type": "text",
+          "declaredType": "text",
+          "nullable": true,
+          "default": null,
+          "constraints": "text",
+          "primary": false,
+          "parent": "A",
+          "file": "drizzle/0022_provenienza_storicizza.sql",
+          "line": 37,
+          "owner": "0022_provenienza_storicizza"
+        }
+      ],
+      "multiple": false,
+      "conflict": false
+    },
+    {
+      "column": "public.planner_style_publication_tomba.tombaIl",
+      "declarations": [
+        {
+          "schema": "public",
+          "table": "planner_style_publication_tomba",
+          "name": "tombaIl",
+          "type": "timestamp without time zone",
+          "declaredType": "timestamp",
+          "nullable": false,
+          "default": "now()",
+          "constraints": "timestamp NOT NULL DEFAULT now ( )",
+          "primary": false,
+          "parent": "A",
+          "file": "drizzle/0022_provenienza_storicizza.sql",
+          "line": 41,
+          "owner": "0022_provenienza_storicizza"
+        }
+      ],
+      "multiple": false,
+      "conflict": false
+    },
+    {
+      "column": "public.planner_style_publication_tomba.withdrawnAt",
+      "declarations": [
+        {
+          "schema": "public",
+          "table": "planner_style_publication_tomba",
+          "name": "withdrawnAt",
+          "type": "timestamp without time zone",
+          "declaredType": "timestamp",
+          "nullable": true,
+          "default": null,
+          "constraints": "timestamp",
+          "primary": false,
+          "parent": "A",
+          "file": "drizzle/0022_provenienza_storicizza.sql",
+          "line": 39,
+          "owner": "0022_provenienza_storicizza"
+        }
+      ],
+      "multiple": false,
+      "conflict": false
+    },
+    {
       "column": "public.planner_style_publication.authorId",
       "declarations": [
         {
@@ -102093,6 +102788,60 @@
       "action": "gia nello snapshot: vedi SQL generato"
     },
     {
+      "column": "public.planner_style_publication_tomba.id",
+      "snapshot": false,
+      "schema": false,
+      "action": "invisibile: nessuna istruzione"
+    },
+    {
+      "column": "public.planner_style_publication_tomba.license",
+      "snapshot": false,
+      "schema": false,
+      "action": "invisibile: nessuna istruzione"
+    },
+    {
+      "column": "public.planner_style_publication_tomba.sourcePublicationId",
+      "snapshot": false,
+      "schema": false,
+      "action": "invisibile: nessuna istruzione"
+    },
+    {
+      "column": "public.planner_style_publication_tomba.sourceStyleCancellatoIl",
+      "snapshot": false,
+      "schema": false,
+      "action": "invisibile: nessuna istruzione"
+    },
+    {
+      "column": "public.planner_style_publication_tomba.sourceStyleId",
+      "snapshot": false,
+      "schema": false,
+      "action": "invisibile: nessuna istruzione"
+    },
+    {
+      "column": "public.planner_style_publication_tomba.sourceStyleName",
+      "snapshot": false,
+      "schema": false,
+      "action": "invisibile: nessuna istruzione"
+    },
+    {
+      "column": "public.planner_style_publication_tomba.title",
+      "snapshot": false,
+      "schema": false,
+      "action": "invisibile: nessuna istruzione"
+    },
+    {
+      "column": "public.planner_style_publication_tomba.tombaIl",
+      "snapshot": false,
+      "schema": false,
+      "action": "invisibile: nessuna istruzione"
+    },
+    {
+      "column": "public.planner_style_publication_tomba.withdrawnAt",
+      "snapshot": false,
+      "schema": false,
+      "action": "invisibile: nessuna istruzione"
+    },
+    {
       "column": "public.planner_style_publication.authorId",
       "snapshot": true,
       "schema": true,
@@ -106533,7 +107282,7 @@
       },
       {
         "parent": "A",
-        "sql": "-- 0018 · voce 151/316 tB (lettera 391): i LIBRI COLLABORATIVI non muoiono più.\n-- La tappa A (285) teneva i libri in una mappa del processo, dichiarata\n-- effimera: un riavvio li cancellava. La tappa B li mette in riga: una riga\n-- per libro (il projectId È il libro), lo stato fuso {operazioni, pagine}\n-- in jsonb — la fusione resta nel nucleo puro, la riga la scrive la rotta\n-- dopo aver fuso. Idempotente. Applicata dal migratore 194.\n-- ⚠️ 0018 al ribase alla fusione (regola 6 del giro): il numero si riassesta\n-- se la fusione porta altre migrazioni prima.\nCREATE TABLE \"libro_collaborativo\" (\n\t\"id\" text PRIMARY KEY NOT NULL,\n\t\"stato\" jsonb NOT NULL,\n\t\"createdAt\" timestamp DEFAULT now() NOT NULL,\n\t\"updatedAt\" timestamp DEFAULT now() NOT NULL\n);",
+        "sql": "-- 0018 · voce 151/316 tB (lettera 391): i LIBRI COLLABORATIVI non muoiono più.\r\n-- La tappa A (285) teneva i libri in una mappa del processo, dichiarata\r\n-- effimera: un riavvio li cancellava. La tappa B li mette in riga: una riga\r\n-- per libro (il projectId È il libro), lo stato fuso {operazioni, pagine}\r\n-- in jsonb — la fusione resta nel nucleo puro, la riga la scrive la rotta\r\n-- dopo aver fuso. Idempotente. Applicata dal migratore 194.\r\n-- ⚠️ 0018 al ribase alla fusione (regola 6 del giro): il numero si riassesta\r\n-- se la fusione porta altre migrazioni prima.\r\nCREATE TABLE \"libro_collaborativo\" (\r\n\t\"id\" text PRIMARY KEY NOT NULL,\r\n\t\"stato\" jsonb NOT NULL,\r\n\t\"createdAt\" timestamp DEFAULT now() NOT NULL,\r\n\t\"updatedAt\" timestamp DEFAULT now() NOT NULL\r\n);",
         "ddl": true,
         "source": [
           {
@@ -106544,7 +107293,7 @@
       },
       {
         "parent": "A",
-        "sql": "-- 0019 · voce 190-r (lettera 393): la provenienza delle PUBBLICAZIONI.\n-- Il residuo della 297 (verdetto voce 190): le revisioni pubblicate di uno\n-- stile NON ereditavano la provenienza — la catena «da dove viene» si perdeva\n-- alla prima pubblicazione. La colonna eredita planner_style.sourcePublicationId\n-- alla creazione e a ogni revisione (la scrive la rotta publish). NULL =\n-- stile originale dell'autore. Idempotente. Applicata dal migratore 194.\n-- Rinumerata 0019 alla fusione (regola 6 del giro): la 391 è arrivata\n-- prima con la sua 0018 (libri collaborativi); prevId incatenato.\nALTER TABLE \"planner_style_publication\" ADD COLUMN IF NOT EXISTS \"sourcePublicationId\" text;",
+        "sql": "-- 0019 · voce 190-r (lettera 393): la provenienza delle PUBBLICAZIONI.\r\n-- Il residuo della 297 (verdetto voce 190): le revisioni pubblicate di uno\r\n-- stile NON ereditavano la provenienza — la catena «da dove viene» si perdeva\r\n-- alla prima pubblicazione. La colonna eredita planner_style.sourcePublicationId\r\n-- alla creazione e a ogni revisione (la scrive la rotta publish). NULL =\r\n-- stile originale dell'autore. Idempotente. Applicata dal migratore 194.\r\n-- Rinumerata 0019 alla fusione (regola 6 del giro): la 391 è arrivata\r\n-- prima con la sua 0018 (libri collaborativi); prevId incatenato.\r\nALTER TABLE \"planner_style_publication\" ADD COLUMN IF NOT EXISTS \"sourcePublicationId\" text;",
         "ddl": true,
         "source": [
           {
@@ -106555,7 +107304,7 @@
       },
       {
         "parent": "A",
-        "sql": "-- 0020 · voce 288-r (lettera 394): le VERSIONI ricordano l'intenzione.\n-- project_version salva anche unità di misura e densità: una versione aperta\n-- anni dopo si presenta con l'intenzione che aveva. Le versioni vecchie (NULL)\n-- ereditano l'intenzione attuale del progetto alla lettura — dichiarato.\n-- Idempotente (IF NOT EXISTS). Applicata dal migratore 194.\n-- Rinumerata 0020 alla fusione (regola 6): 0018 libri, 0019 provenienza, 0020 versioni.\nALTER TABLE \"project_version\" ADD COLUMN IF NOT EXISTS \"unitaMisura\" text;",
+        "sql": "-- 0020 · voce 288-r (lettera 394): le VERSIONI ricordano l'intenzione.\r\n-- project_version salva anche unità di misura e densità: una versione aperta\r\n-- anni dopo si presenta con l'intenzione che aveva. Le versioni vecchie (NULL)\r\n-- ereditano l'intenzione attuale del progetto alla lettura — dichiarato.\r\n-- Idempotente (IF NOT EXISTS). Applicata dal migratore 194.\r\n-- Rinumerata 0020 alla fusione (regola 6): 0018 libri, 0019 provenienza, 0020 versioni.\r\nALTER TABLE \"project_version\" ADD COLUMN IF NOT EXISTS \"unitaMisura\" text;",
         "ddl": true,
         "source": [
           {
@@ -106594,6 +107343,17 @@
           {
             "file": "drizzle/0021_rilettura_roadmap.sql",
             "line": 18
+          }
+        ]
+      },
+      {
+        "parent": "A",
+        "sql": "-- 0022 · LETTERA 424 (voce 127): la provenienza NON muore — STORICIZZARE.\n-- Il buco misurato dal collaudo 127 (provenienza-ciclo-127.mock-test.ts):\n-- la FK planner_style_publication_sourceStyleId_fkey è onDelete cascade, e\n-- cancellando lo stile sorgente muore anche la pubblicazione RITIRATA — con\n-- lei la radice della catena di provenienza delle copie circolanti\n-- (planner_style.sourcePublicationId e\n-- planner_style_publication.sourcePublicationId restano appesi a un id che\n-- non c'è più: «provenienza sconosciuta»).\n-- Marco (18/9): sì alla riparazione per STORICIZZARE. La tabella qui sotto è\n-- la TOMBSTONE: ricorda la pubblicazione sorgente che la cascata porterà via\n-- — id, stile sorgente (id e nome AL MOMENTO della cancellazione), date,\n-- titolo e licenza. La scrive la rotta di cancellazione\n-- (planner-styles.ts, rotta DELETE /:id) PRIMA del DELETE, solo per le\n-- pubblicazioni RITIRATE: le attive non arrivano lì (la rotta risponde 409\n-- published-style), quindi «il ciclo pubblico→ritira per i vivi resta com'è».\n-- CHI GUARDA UNA COPIA IN CIRCOLAZIONE risale alla catena COMPLETA:\n-- sorgente (cancellata ma ricordata) → pubblicazione → ritiro → copia.\n-- Idempotente. Applicata dal migratore 194 (rit 194): qui si scrive, NON si\n-- applica — nessuno script corre su produzione da questo ramo.\nCREATE TABLE IF NOT EXISTS \"planner_style_publication_tomba\" (\n  \"id\" text PRIMARY KEY,\n  -- lo stile sorgente: l'id e il NOME che aveva quando è stato cancellato.\n  -- NULL quando non si possono sapere (le tombstone degli orfani già\n  -- esistenti, vedi sotto): ciò che non si sa NON si inventa.\n  \"sourceStyleId\" text,\n  \"sourceStyleName\" text,\n  -- quando lo stile sorgente è stato cancellato. NULL = data non ricordata\n  -- (orfani pre-migrazione): la riga del migratore la mette a now() solo per\n  -- le tombstone scritte dal vivo.\n  \"sourceStyleCancellatoIl\" timestamp,\n  -- la pubblicazione di provenienza che questa tombstone ricorda (la radice\n  -- della catena delle copie: è l'id che le copie portano in\n  -- sourcePublicationId). Qui coincide con \"id\" per le tombstone scritte dal\n  -- vivo; resta la colonna portante anche per gli orfani.\n  \"sourcePublicationId\" text,\n  -- ciò che la pubblicazione era: congelato al momento della tombstone.\n  \"title\" text,\n  \"license\" text,\n  \"withdrawnAt\" timestamp,\n  -- quando la tombstone è nata.\n  \"tombaIl\" timestamp NOT NULL DEFAULT now()\n);\n\n-- ── LE TOMBSTONE DEGLI ORFANI GIÀ ESISTENTI ──\n-- Il buco ha già mangiato qualcosa? I riferimenti a pubblicazioni SPARITE\n-- (presenti nelle copie ma senza riga in planner_style_publication) diventano\n-- righe ricordate: con l'ID che c'è, e con NULL per nome e data di\n-- cancellazione, che non si possono sapere e non si inventano. Idempotente:\n-- un rilancio non doppia nulla.\nINSERT INTO \"planner_style_publication_tomba\"\n  (\"id\", \"sourcePublicationId\", \"sourceStyleCancellatoIl\", \"tombaIl\")\nSELECT r.\"rif\", r.\"rif\", NULL, now()\nFROM (\n  SELECT DISTINCT \"sourcePublicationId\" AS \"rif\"\n    FROM \"planner_style\"\n    WHERE \"sourcePublicationId\" IS NOT NULL\n  UNION\n  SELECT DISTINCT \"sourcePublicationId\" AS \"rif\"\n    FROM \"planner_style_publication\"\n    WHERE \"sourcePublicationId\" IS NOT NULL\n) r\nWHERE NOT EXISTS (\n  SELECT 1 FROM \"planner_style_publication\" p WHERE p.\"id\" = r.\"rif\"\n)\nAND NOT EXISTS (\n  SELECT 1 FROM \"planner_style_publication_tomba\" t WHERE t.\"id\" = r.\"rif\"\n);",
+        "ddl": true,
+        "source": [
+          {
+            "file": "drizzle/0022_provenienza_storicizza.sql",
+            "line": 1
           }
         ]
       },
@@ -111146,6 +111906,11 @@
             },
             {
               "schema": "public",
+              "name": "planner_style_publication_tomba",
+              "kind": "BASE TABLE"
+            },
+            {
+              "schema": "public",
               "name": "product_event",
               "kind": "BASE TABLE"
             },
@@ -116536,6 +117301,159 @@
               "precision": null,
               "scale": null,
               "datetimePrecision": null,
+              "identity": "NO",
+              "generated": "NEVER",
+              "expression": null,
+              "collation": null
+            },
+            {
+              "schema": "public",
+              "table": "planner_style_publication_tomba",
+              "name": "id",
+              "type": "text",
+              "udt": "text",
+              "nullable": false,
+              "default": null,
+              "length": null,
+              "precision": null,
+              "scale": null,
+              "datetimePrecision": null,
+              "identity": "NO",
+              "generated": "NEVER",
+              "expression": null,
+              "collation": null
+            },
+            {
+              "schema": "public",
+              "table": "planner_style_publication_tomba",
+              "name": "license",
+              "type": "text",
+              "udt": "text",
+              "nullable": true,
+              "default": null,
+              "length": null,
+              "precision": null,
+              "scale": null,
+              "datetimePrecision": null,
+              "identity": "NO",
+              "generated": "NEVER",
+              "expression": null,
+              "collation": null
+            },
+            {
+              "schema": "public",
+              "table": "planner_style_publication_tomba",
+              "name": "sourcePublicationId",
+              "type": "text",
+              "udt": "text",
+              "nullable": true,
+              "default": null,
+              "length": null,
+              "precision": null,
+              "scale": null,
+              "datetimePrecision": null,
+              "identity": "NO",
+              "generated": "NEVER",
+              "expression": null,
+              "collation": null
+            },
+            {
+              "schema": "public",
+              "table": "planner_style_publication_tomba",
+              "name": "sourceStyleCancellatoIl",
+              "type": "timestamp without time zone",
+              "udt": "timestamp",
+              "nullable": true,
+              "default": null,
+              "length": null,
+              "precision": null,
+              "scale": null,
+              "datetimePrecision": 6,
+              "identity": "NO",
+              "generated": "NEVER",
+              "expression": null,
+              "collation": null
+            },
+            {
+              "schema": "public",
+              "table": "planner_style_publication_tomba",
+              "name": "sourceStyleId",
+              "type": "text",
+              "udt": "text",
+              "nullable": true,
+              "default": null,
+              "length": null,
+              "precision": null,
+              "scale": null,
+              "datetimePrecision": null,
+              "identity": "NO",
+              "generated": "NEVER",
+              "expression": null,
+              "collation": null
+            },
+            {
+              "schema": "public",
+              "table": "planner_style_publication_tomba",
+              "name": "sourceStyleName",
+              "type": "text",
+              "udt": "text",
+              "nullable": true,
+              "default": null,
+              "length": null,
+              "precision": null,
+              "scale": null,
+              "datetimePrecision": null,
+              "identity": "NO",
+              "generated": "NEVER",
+              "expression": null,
+              "collation": null
+            },
+            {
+              "schema": "public",
+              "table": "planner_style_publication_tomba",
+              "name": "title",
+              "type": "text",
+              "udt": "text",
+              "nullable": true,
+              "default": null,
+              "length": null,
+              "precision": null,
+              "scale": null,
+              "datetimePrecision": null,
+              "identity": "NO",
+              "generated": "NEVER",
+              "expression": null,
+              "collation": null
+            },
+            {
+              "schema": "public",
+              "table": "planner_style_publication_tomba",
+              "name": "tombaIl",
+              "type": "timestamp without time zone",
+              "udt": "timestamp",
+              "nullable": false,
+              "default": "now()",
+              "length": null,
+              "precision": null,
+              "scale": null,
+              "datetimePrecision": 6,
+              "identity": "NO",
+              "generated": "NEVER",
+              "expression": null,
+              "collation": null
+            },
+            {
+              "schema": "public",
+              "table": "planner_style_publication_tomba",
+              "name": "withdrawnAt",
+              "type": "timestamp without time zone",
+              "udt": "timestamp",
+              "nullable": true,
+              "default": null,
+              "length": null,
+              "precision": null,
+              "scale": null,
+              "datetimePrecision": 6,
               "identity": "NO",
               "generated": "NEVER",
               "expression": null,
@@ -123412,6 +124330,36 @@
             },
             {
               "schema": "public",
+              "table": "planner_style_publication_tomba",
+              "name": "planner_style_publication_tomba_id_not_null",
+              "kind": "n",
+              "definition": "NOT NULL id",
+              "validated": true,
+              "deferrable": false,
+              "deferred": false
+            },
+            {
+              "schema": "public",
+              "table": "planner_style_publication_tomba",
+              "name": "planner_style_publication_tomba_pkey",
+              "kind": "p",
+              "definition": "PRIMARY KEY (id)",
+              "validated": true,
+              "deferrable": false,
+              "deferred": false
+            },
+            {
+              "schema": "public",
+              "table": "planner_style_publication_tomba",
+              "name": "planner_style_publication_tomba_tombaIl_not_null",
+              "kind": "n",
+              "definition": "NOT NULL \"tombaIl\"",
+              "validated": true,
+              "deferrable": false,
+              "deferred": false
+            },
+            {
+              "schema": "public",
               "table": "product_event",
               "name": "product_event_id_not_null",
               "kind": "n",
@@ -125940,6 +126888,14 @@
             },
             {
               "schema": "public",
+              "table": "planner_style_publication_tomba",
+              "name": "planner_style_publication_tomba_pkey",
+              "definition": "CREATE UNIQUE INDEX planner_style_publication_tomba_pkey ON public.planner_style_publication_tomba USING btree (id)",
+              "valid": true,
+              "ready": true
+            },
+            {
+              "schema": "public",
               "table": "product_event",
               "name": "product_event_anon_time_idx",
               "definition": "CREATE INDEX product_event_anon_time_idx ON public.product_event USING btree (\"anonymousId\", \"occurredAt\")",
@@ -126673,6 +127629,11 @@
             {
               "schema": "public",
               "name": "planner_style_publication_favorite",
+              "kind": "BASE TABLE"
+            },
+            {
+              "schema": "public",
+              "name": "planner_style_publication_tomba",
               "kind": "BASE TABLE"
             },
             {
@@ -134224,6 +135185,159 @@
               "precision": null,
               "scale": null,
               "datetimePrecision": null,
+              "identity": "NO",
+              "generated": "NEVER",
+              "expression": null,
+              "collation": null
+            },
+            {
+              "schema": "public",
+              "table": "planner_style_publication_tomba",
+              "name": "id",
+              "type": "text",
+              "udt": "text",
+              "nullable": false,
+              "default": null,
+              "length": null,
+              "precision": null,
+              "scale": null,
+              "datetimePrecision": null,
+              "identity": "NO",
+              "generated": "NEVER",
+              "expression": null,
+              "collation": null
+            },
+            {
+              "schema": "public",
+              "table": "planner_style_publication_tomba",
+              "name": "license",
+              "type": "text",
+              "udt": "text",
+              "nullable": true,
+              "default": null,
+              "length": null,
+              "precision": null,
+              "scale": null,
+              "datetimePrecision": null,
+              "identity": "NO",
+              "generated": "NEVER",
+              "expression": null,
+              "collation": null
+            },
+            {
+              "schema": "public",
+              "table": "planner_style_publication_tomba",
+              "name": "sourcePublicationId",
+              "type": "text",
+              "udt": "text",
+              "nullable": true,
+              "default": null,
+              "length": null,
+              "precision": null,
+              "scale": null,
+              "datetimePrecision": null,
+              "identity": "NO",
+              "generated": "NEVER",
+              "expression": null,
+              "collation": null
+            },
+            {
+              "schema": "public",
+              "table": "planner_style_publication_tomba",
+              "name": "sourceStyleCancellatoIl",
+              "type": "timestamp without time zone",
+              "udt": "timestamp",
+              "nullable": true,
+              "default": null,
+              "length": null,
+              "precision": null,
+              "scale": null,
+              "datetimePrecision": 6,
+              "identity": "NO",
+              "generated": "NEVER",
+              "expression": null,
+              "collation": null
+            },
+            {
+              "schema": "public",
+              "table": "planner_style_publication_tomba",
+              "name": "sourceStyleId",
+              "type": "text",
+              "udt": "text",
+              "nullable": true,
+              "default": null,
+              "length": null,
+              "precision": null,
+              "scale": null,
+              "datetimePrecision": null,
+              "identity": "NO",
+              "generated": "NEVER",
+              "expression": null,
+              "collation": null
+            },
+            {
+              "schema": "public",
+              "table": "planner_style_publication_tomba",
+              "name": "sourceStyleName",
+              "type": "text",
+              "udt": "text",
+              "nullable": true,
+              "default": null,
+              "length": null,
+              "precision": null,
+              "scale": null,
+              "datetimePrecision": null,
+              "identity": "NO",
+              "generated": "NEVER",
+              "expression": null,
+              "collation": null
+            },
+            {
+              "schema": "public",
+              "table": "planner_style_publication_tomba",
+              "name": "title",
+              "type": "text",
+              "udt": "text",
+              "nullable": true,
+              "default": null,
+              "length": null,
+              "precision": null,
+              "scale": null,
+              "datetimePrecision": null,
+              "identity": "NO",
+              "generated": "NEVER",
+              "expression": null,
+              "collation": null
+            },
+            {
+              "schema": "public",
+              "table": "planner_style_publication_tomba",
+              "name": "tombaIl",
+              "type": "timestamp without time zone",
+              "udt": "timestamp",
+              "nullable": false,
+              "default": "now()",
+              "length": null,
+              "precision": null,
+              "scale": null,
+              "datetimePrecision": 6,
+              "identity": "NO",
+              "generated": "NEVER",
+              "expression": null,
+              "collation": null
+            },
+            {
+              "schema": "public",
+              "table": "planner_style_publication_tomba",
+              "name": "withdrawnAt",
+              "type": "timestamp without time zone",
+              "udt": "timestamp",
+              "nullable": true,
+              "default": null,
+              "length": null,
+              "precision": null,
+              "scale": null,
+              "datetimePrecision": 6,
               "identity": "NO",
               "generated": "NEVER",
               "expression": null,
@@ -144904,6 +146018,36 @@
             },
             {
               "schema": "public",
+              "table": "planner_style_publication_tomba",
+              "name": "planner_style_publication_tomba_id_not_null",
+              "kind": "n",
+              "definition": "NOT NULL id",
+              "validated": true,
+              "deferrable": false,
+              "deferred": false
+            },
+            {
+              "schema": "public",
+              "table": "planner_style_publication_tomba",
+              "name": "planner_style_publication_tomba_pkey",
+              "kind": "p",
+              "definition": "PRIMARY KEY (id)",
+              "validated": true,
+              "deferrable": false,
+              "deferred": false
+            },
+            {
+              "schema": "public",
+              "table": "planner_style_publication_tomba",
+              "name": "planner_style_publication_tomba_tombaIl_not_null",
+              "kind": "n",
+              "definition": "NOT NULL \"tombaIl\"",
+              "validated": true,
+              "deferrable": false,
+              "deferred": false
+            },
+            {
+              "schema": "public",
               "table": "posto_promo",
               "name": "posto_promo_createdAt_not_null",
               "kind": "n",
@@ -149162,6 +150306,14 @@
             },
             {
               "schema": "public",
+              "table": "planner_style_publication_tomba",
+              "name": "planner_style_publication_tomba_pkey",
+              "definition": "CREATE UNIQUE INDEX planner_style_publication_tomba_pkey ON public.planner_style_publication_tomba USING btree (id)",
+              "valid": true,
+              "ready": true
+            },
+            {
+              "schema": "public",
               "table": "posto_promo",
               "name": "posto_promo_pkey",
               "definition": "CREATE UNIQUE INDEX posto_promo_pkey ON public.posto_promo USING btree (numero)",
@@ -150263,6 +151415,11 @@
             {
               "schema": "public",
               "name": "planner_style_publication_favorite",
+              "kind": "BASE TABLE"
+            },
+            {
+              "schema": "public",
+              "name": "planner_style_publication_tomba",
               "kind": "BASE TABLE"
             },
             {
@@ -157819,6 +158976,159 @@
               "precision": null,
               "scale": null,
               "datetimePrecision": null,
+              "identity": "NO",
+              "generated": "NEVER",
+              "expression": null,
+              "collation": null
+            },
+            {
+              "schema": "public",
+              "table": "planner_style_publication_tomba",
+              "name": "id",
+              "type": "text",
+              "udt": "text",
+              "nullable": false,
+              "default": null,
+              "length": null,
+              "precision": null,
+              "scale": null,
+              "datetimePrecision": null,
+              "identity": "NO",
+              "generated": "NEVER",
+              "expression": null,
+              "collation": null
+            },
+            {
+              "schema": "public",
+              "table": "planner_style_publication_tomba",
+              "name": "license",
+              "type": "text",
+              "udt": "text",
+              "nullable": true,
+              "default": null,
+              "length": null,
+              "precision": null,
+              "scale": null,
+              "datetimePrecision": null,
+              "identity": "NO",
+              "generated": "NEVER",
+              "expression": null,
+              "collation": null
+            },
+            {
+              "schema": "public",
+              "table": "planner_style_publication_tomba",
+              "name": "sourcePublicationId",
+              "type": "text",
+              "udt": "text",
+              "nullable": true,
+              "default": null,
+              "length": null,
+              "precision": null,
+              "scale": null,
+              "datetimePrecision": null,
+              "identity": "NO",
+              "generated": "NEVER",
+              "expression": null,
+              "collation": null
+            },
+            {
+              "schema": "public",
+              "table": "planner_style_publication_tomba",
+              "name": "sourceStyleCancellatoIl",
+              "type": "timestamp without time zone",
+              "udt": "timestamp",
+              "nullable": true,
+              "default": null,
+              "length": null,
+              "precision": null,
+              "scale": null,
+              "datetimePrecision": 6,
+              "identity": "NO",
+              "generated": "NEVER",
+              "expression": null,
+              "collation": null
+            },
+            {
+              "schema": "public",
+              "table": "planner_style_publication_tomba",
+              "name": "sourceStyleId",
+              "type": "text",
+              "udt": "text",
+              "nullable": true,
+              "default": null,
+              "length": null,
+              "precision": null,
+              "scale": null,
+              "datetimePrecision": null,
+              "identity": "NO",
+              "generated": "NEVER",
+              "expression": null,
+              "collation": null
+            },
+            {
+              "schema": "public",
+              "table": "planner_style_publication_tomba",
+              "name": "sourceStyleName",
+              "type": "text",
+              "udt": "text",
+              "nullable": true,
+              "default": null,
+              "length": null,
+              "precision": null,
+              "scale": null,
+              "datetimePrecision": null,
+              "identity": "NO",
+              "generated": "NEVER",
+              "expression": null,
+              "collation": null
+            },
+            {
+              "schema": "public",
+              "table": "planner_style_publication_tomba",
+              "name": "title",
+              "type": "text",
+              "udt": "text",
+              "nullable": true,
+              "default": null,
+              "length": null,
+              "precision": null,
+              "scale": null,
+              "datetimePrecision": null,
+              "identity": "NO",
+              "generated": "NEVER",
+              "expression": null,
+              "collation": null
+            },
+            {
+              "schema": "public",
+              "table": "planner_style_publication_tomba",
+              "name": "tombaIl",
+              "type": "timestamp without time zone",
+              "udt": "timestamp",
+              "nullable": false,
+              "default": "now()",
+              "length": null,
+              "precision": null,
+              "scale": null,
+              "datetimePrecision": 6,
+              "identity": "NO",
+              "generated": "NEVER",
+              "expression": null,
+              "collation": null
+            },
+            {
+              "schema": "public",
+              "table": "planner_style_publication_tomba",
+              "name": "withdrawnAt",
+              "type": "timestamp without time zone",
+              "udt": "timestamp",
+              "nullable": true,
+              "default": null,
+              "length": null,
+              "precision": null,
+              "scale": null,
+              "datetimePrecision": 6,
               "identity": "NO",
               "generated": "NEVER",
               "expression": null,
@@ -168584,6 +169894,36 @@
             },
             {
               "schema": "public",
+              "table": "planner_style_publication_tomba",
+              "name": "planner_style_publication_tomba_id_not_null",
+              "kind": "n",
+              "definition": "NOT NULL id",
+              "validated": true,
+              "deferrable": false,
+              "deferred": false
+            },
+            {
+              "schema": "public",
+              "table": "planner_style_publication_tomba",
+              "name": "planner_style_publication_tomba_pkey",
+              "kind": "p",
+              "definition": "PRIMARY KEY (id)",
+              "validated": true,
+              "deferrable": false,
+              "deferred": false
+            },
+            {
+              "schema": "public",
+              "table": "planner_style_publication_tomba",
+              "name": "planner_style_publication_tomba_tombaIl_not_null",
+              "kind": "n",
+              "definition": "NOT NULL \"tombaIl\"",
+              "validated": true,
+              "deferrable": false,
+              "deferred": false
+            },
+            {
+              "schema": "public",
               "table": "posto_promo",
               "name": "posto_promo_createdAt_not_null",
               "kind": "n",
@@ -172897,6 +174237,14 @@
               "table": "planner_style_publication_favorite",
               "name": "planner_style_publication_favorite_user_idx",
               "definition": "CREATE INDEX planner_style_publication_favorite_user_idx ON public.planner_style_publication_favorite USING btree (\"userId\")",
+              "valid": true,
+              "ready": true
+            },
+            {
+              "schema": "public",
+              "table": "planner_style_publication_tomba",
+              "name": "planner_style_publication_tomba_pkey",
+              "definition": "CREATE UNIQUE INDEX planner_style_publication_tomba_pkey ON public.planner_style_publication_tomba USING btree (id)",
               "valid": true,
               "ready": true
             },
@@ -174023,6 +175371,11 @@
             },
             {
               "schema": "public",
+              "name": "planner_style_publication_tomba",
+              "kind": "BASE TABLE"
+            },
+            {
+              "schema": "public",
               "name": "posto_promo",
               "kind": "BASE TABLE"
             },
@@ -181575,6 +182928,159 @@
               "precision": null,
               "scale": null,
               "datetimePrecision": null,
+              "identity": "NO",
+              "generated": "NEVER",
+              "expression": null,
+              "collation": null
+            },
+            {
+              "schema": "public",
+              "table": "planner_style_publication_tomba",
+              "name": "id",
+              "type": "text",
+              "udt": "text",
+              "nullable": false,
+              "default": null,
+              "length": null,
+              "precision": null,
+              "scale": null,
+              "datetimePrecision": null,
+              "identity": "NO",
+              "generated": "NEVER",
+              "expression": null,
+              "collation": null
+            },
+            {
+              "schema": "public",
+              "table": "planner_style_publication_tomba",
+              "name": "license",
+              "type": "text",
+              "udt": "text",
+              "nullable": true,
+              "default": null,
+              "length": null,
+              "precision": null,
+              "scale": null,
+              "datetimePrecision": null,
+              "identity": "NO",
+              "generated": "NEVER",
+              "expression": null,
+              "collation": null
+            },
+            {
+              "schema": "public",
+              "table": "planner_style_publication_tomba",
+              "name": "sourcePublicationId",
+              "type": "text",
+              "udt": "text",
+              "nullable": true,
+              "default": null,
+              "length": null,
+              "precision": null,
+              "scale": null,
+              "datetimePrecision": null,
+              "identity": "NO",
+              "generated": "NEVER",
+              "expression": null,
+              "collation": null
+            },
+            {
+              "schema": "public",
+              "table": "planner_style_publication_tomba",
+              "name": "sourceStyleCancellatoIl",
+              "type": "timestamp without time zone",
+              "udt": "timestamp",
+              "nullable": true,
+              "default": null,
+              "length": null,
+              "precision": null,
+              "scale": null,
+              "datetimePrecision": 6,
+              "identity": "NO",
+              "generated": "NEVER",
+              "expression": null,
+              "collation": null
+            },
+            {
+              "schema": "public",
+              "table": "planner_style_publication_tomba",
+              "name": "sourceStyleId",
+              "type": "text",
+              "udt": "text",
+              "nullable": true,
+              "default": null,
+              "length": null,
+              "precision": null,
+              "scale": null,
+              "datetimePrecision": null,
+              "identity": "NO",
+              "generated": "NEVER",
+              "expression": null,
+              "collation": null
+            },
+            {
+              "schema": "public",
+              "table": "planner_style_publication_tomba",
+              "name": "sourceStyleName",
+              "type": "text",
+              "udt": "text",
+              "nullable": true,
+              "default": null,
+              "length": null,
+              "precision": null,
+              "scale": null,
+              "datetimePrecision": null,
+              "identity": "NO",
+              "generated": "NEVER",
+              "expression": null,
+              "collation": null
+            },
+            {
+              "schema": "public",
+              "table": "planner_style_publication_tomba",
+              "name": "title",
+              "type": "text",
+              "udt": "text",
+              "nullable": true,
+              "default": null,
+              "length": null,
+              "precision": null,
+              "scale": null,
+              "datetimePrecision": null,
+              "identity": "NO",
+              "generated": "NEVER",
+              "expression": null,
+              "collation": null
+            },
+            {
+              "schema": "public",
+              "table": "planner_style_publication_tomba",
+              "name": "tombaIl",
+              "type": "timestamp without time zone",
+              "udt": "timestamp",
+              "nullable": false,
+              "default": "now()",
+              "length": null,
+              "precision": null,
+              "scale": null,
+              "datetimePrecision": 6,
+              "identity": "NO",
+              "generated": "NEVER",
+              "expression": null,
+              "collation": null
+            },
+            {
+              "schema": "public",
+              "table": "planner_style_publication_tomba",
+              "name": "withdrawnAt",
+              "type": "timestamp without time zone",
+              "udt": "timestamp",
+              "nullable": true,
+              "default": null,
+              "length": null,
+              "precision": null,
+              "scale": null,
+              "datetimePrecision": 6,
               "identity": "NO",
               "generated": "NEVER",
               "expression": null,
@@ -192340,6 +193846,36 @@
             },
             {
               "schema": "public",
+              "table": "planner_style_publication_tomba",
+              "name": "planner_style_publication_tomba_id_not_null",
+              "kind": "n",
+              "definition": "NOT NULL id",
+              "validated": true,
+              "deferrable": false,
+              "deferred": false
+            },
+            {
+              "schema": "public",
+              "table": "planner_style_publication_tomba",
+              "name": "planner_style_publication_tomba_pkey",
+              "kind": "p",
+              "definition": "PRIMARY KEY (id)",
+              "validated": true,
+              "deferrable": false,
+              "deferred": false
+            },
+            {
+              "schema": "public",
+              "table": "planner_style_publication_tomba",
+              "name": "planner_style_publication_tomba_tombaIl_not_null",
+              "kind": "n",
+              "definition": "NOT NULL \"tombaIl\"",
+              "validated": true,
+              "deferrable": false,
+              "deferred": false
+            },
+            {
+              "schema": "public",
               "table": "posto_promo",
               "name": "posto_promo_createdAt_not_null",
               "kind": "n",
@@ -196653,6 +198189,14 @@
               "table": "planner_style_publication_favorite",
               "name": "planner_style_publication_favorite_user_idx",
               "definition": "CREATE INDEX planner_style_publication_favorite_user_idx ON public.planner_style_publication_favorite USING btree (\"userId\")",
+              "valid": true,
+              "ready": true
+            },
+            {
+              "schema": "public",
+              "table": "planner_style_publication_tomba",
+              "name": "planner_style_publication_tomba_pkey",
+              "definition": "CREATE UNIQUE INDEX planner_style_publication_tomba_pkey ON public.planner_style_publication_tomba USING btree (id)",
               "valid": true,
               "ready": true
             },
@@ -203602,12 +205146,12 @@
           "tables": {},
           "columns": {}
         },
-        "id": "f297419c-8ea7-4e2c-b508-90e91b6561db",
+        "id": "84601328-acf1-4264-ad64-c4a5abedb139",
         "prevId": "00000000-0000-0000-0000-000000000000"
       },
       "previous": {
-        "id": "66f61040-b60b-41f6-8316-124f6f176052",
-        "prevId": "71cb987f-fbf9-47e3-99b9-f95322a2d5d7",
+        "id": "7b2e367e-9524-41ca-8e47-3e41b8ecdeaf",
+        "prevId": "66f61040-b60b-41f6-8316-124f6f176052",
         "version": "7",
         "dialect": "postgresql",
         "tables": {
@@ -217700,6 +219244,11 @@
         },
         {
           "schema": "public",
+          "name": "planner_style_publication_tomba",
+          "kind": "BASE TABLE"
+        },
+        {
+          "schema": "public",
           "name": "posto_promo",
           "kind": "BASE TABLE"
         },
@@ -225252,6 +226801,159 @@
           "precision": null,
           "scale": null,
           "datetimePrecision": null,
+          "identity": "NO",
+          "generated": "NEVER",
+          "expression": null,
+          "collation": null
+        },
+        {
+          "schema": "public",
+          "table": "planner_style_publication_tomba",
+          "name": "id",
+          "type": "text",
+          "udt": "text",
+          "nullable": false,
+          "default": null,
+          "length": null,
+          "precision": null,
+          "scale": null,
+          "datetimePrecision": null,
+          "identity": "NO",
+          "generated": "NEVER",
+          "expression": null,
+          "collation": null
+        },
+        {
+          "schema": "public",
+          "table": "planner_style_publication_tomba",
+          "name": "license",
+          "type": "text",
+          "udt": "text",
+          "nullable": true,
+          "default": null,
+          "length": null,
+          "precision": null,
+          "scale": null,
+          "datetimePrecision": null,
+          "identity": "NO",
+          "generated": "NEVER",
+          "expression": null,
+          "collation": null
+        },
+        {
+          "schema": "public",
+          "table": "planner_style_publication_tomba",
+          "name": "sourcePublicationId",
+          "type": "text",
+          "udt": "text",
+          "nullable": true,
+          "default": null,
+          "length": null,
+          "precision": null,
+          "scale": null,
+          "datetimePrecision": null,
+          "identity": "NO",
+          "generated": "NEVER",
+          "expression": null,
+          "collation": null
+        },
+        {
+          "schema": "public",
+          "table": "planner_style_publication_tomba",
+          "name": "sourceStyleCancellatoIl",
+          "type": "timestamp without time zone",
+          "udt": "timestamp",
+          "nullable": true,
+          "default": null,
+          "length": null,
+          "precision": null,
+          "scale": null,
+          "datetimePrecision": 6,
+          "identity": "NO",
+          "generated": "NEVER",
+          "expression": null,
+          "collation": null
+        },
+        {
+          "schema": "public",
+          "table": "planner_style_publication_tomba",
+          "name": "sourceStyleId",
+          "type": "text",
+          "udt": "text",
+          "nullable": true,
+          "default": null,
+          "length": null,
+          "precision": null,
+          "scale": null,
+          "datetimePrecision": null,
+          "identity": "NO",
+          "generated": "NEVER",
+          "expression": null,
+          "collation": null
+        },
+        {
+          "schema": "public",
+          "table": "planner_style_publication_tomba",
+          "name": "sourceStyleName",
+          "type": "text",
+          "udt": "text",
+          "nullable": true,
+          "default": null,
+          "length": null,
+          "precision": null,
+          "scale": null,
+          "datetimePrecision": null,
+          "identity": "NO",
+          "generated": "NEVER",
+          "expression": null,
+          "collation": null
+        },
+        {
+          "schema": "public",
+          "table": "planner_style_publication_tomba",
+          "name": "title",
+          "type": "text",
+          "udt": "text",
+          "nullable": true,
+          "default": null,
+          "length": null,
+          "precision": null,
+          "scale": null,
+          "datetimePrecision": null,
+          "identity": "NO",
+          "generated": "NEVER",
+          "expression": null,
+          "collation": null
+        },
+        {
+          "schema": "public",
+          "table": "planner_style_publication_tomba",
+          "name": "tombaIl",
+          "type": "timestamp without time zone",
+          "udt": "timestamp",
+          "nullable": false,
+          "default": "now()",
+          "length": null,
+          "precision": null,
+          "scale": null,
+          "datetimePrecision": 6,
+          "identity": "NO",
+          "generated": "NEVER",
+          "expression": null,
+          "collation": null
+        },
+        {
+          "schema": "public",
+          "table": "planner_style_publication_tomba",
+          "name": "withdrawnAt",
+          "type": "timestamp without time zone",
+          "udt": "timestamp",
+          "nullable": true,
+          "default": null,
+          "length": null,
+          "precision": null,
+          "scale": null,
+          "datetimePrecision": 6,
           "identity": "NO",
           "generated": "NEVER",
           "expression": null,
@@ -236017,6 +237719,36 @@
         },
         {
           "schema": "public",
+          "table": "planner_style_publication_tomba",
+          "name": "planner_style_publication_tomba_id_not_null",
+          "kind": "n",
+          "definition": "NOT NULL id",
+          "validated": true,
+          "deferrable": false,
+          "deferred": false
+        },
+        {
+          "schema": "public",
+          "table": "planner_style_publication_tomba",
+          "name": "planner_style_publication_tomba_pkey",
+          "kind": "p",
+          "definition": "PRIMARY KEY (id)",
+          "validated": true,
+          "deferrable": false,
+          "deferred": false
+        },
+        {
+          "schema": "public",
+          "table": "planner_style_publication_tomba",
+          "name": "planner_style_publication_tomba_tombaIl_not_null",
+          "kind": "n",
+          "definition": "NOT NULL \"tombaIl\"",
+          "validated": true,
+          "deferrable": false,
+          "deferred": false
+        },
+        {
+          "schema": "public",
           "table": "posto_promo",
           "name": "posto_promo_createdAt_not_null",
           "kind": "n",
@@ -240330,6 +242062,14 @@
           "table": "planner_style_publication_favorite",
           "name": "planner_style_publication_favorite_user_idx",
           "definition": "CREATE INDEX planner_style_publication_favorite_user_idx ON public.planner_style_publication_favorite USING btree (\"userId\")",
+          "valid": true,
+          "ready": true
+        },
+        {
+          "schema": "public",
+          "table": "planner_style_publication_tomba",
+          "name": "planner_style_publication_tomba_pkey",
+          "definition": "CREATE UNIQUE INDEX planner_style_publication_tomba_pkey ON public.planner_style_publication_tomba USING btree (id)",
           "valid": true,
           "ready": true
         },

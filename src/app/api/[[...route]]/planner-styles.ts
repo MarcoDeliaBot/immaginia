@@ -505,6 +505,24 @@ const app = new Hono()
             publication &&
             plannerStyleDeletionDecision(current, publication, userId, expectedRevision) === "published-style"
           ) return { kind: "published-style", publication } as const;
+          // ── LETTERA 424: LA STORICIZZAZIONE ──
+          // Le pubblicazioni RITIRATE di questo stile diventano tombstone
+          // PRIMA del DELETE: la cascata della FK le porterà via come sempre,
+          // ma la catena di provenienza delle copie circolanti le ritrova qui
+          // — id, nome dello stile al momento della cancellazione, date.
+          // Le ATTIVE non arrivano qui: il cancello sopra risponde 409
+          // published-style, quindi «il ciclo pubblico→ritira per i vivi
+          // resta com'è».
+          await tx.execute(sql`
+            INSERT INTO "planner_style_publication_tomba"
+              ("id", "sourceStyleId", "sourceStyleName", "sourceStyleCancellatoIl",
+               "sourcePublicationId", "title", "license", "withdrawnAt", "tombaIl")
+            SELECT p."id", p."sourceStyleId", ${current.name}, now(),
+                   p."sourcePublicationId", p."title", p."license", p."withdrawnAt", now()
+            FROM "planner_style_publication" p
+            WHERE p."sourceStyleId" = ${id} AND p."withdrawnAt" IS NOT NULL
+            ON CONFLICT ("id") DO NOTHING
+          `);
           const deleted = rowsOf<{ id: string }>(await tx.execute(sql`
             DELETE FROM "planner_style"
              WHERE "id" = ${id}
