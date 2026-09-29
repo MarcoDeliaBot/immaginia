@@ -5,11 +5,10 @@ import { ensureAddedObjectId } from "@/features/editor/utils/object-id";
 import { attachConnectorSync } from "@/features/editor/utils/connector-links";
 import { ricomponiFrancobollo } from "@/features/editor/utils/editor-francobollo";
 import { compensaAngoli } from "@/features/editor/utils/angoli-scaling";
-import {
-  assorbiFotoNellaCella,
-  attachFramePan,
-  bakeFrameResize,
-} from "@/features/editor/utils/editor-frames";
+// LETTERA 463-bis: la logica cornici vive in `cornici-leggero.ts` in forma
+// pura (`cablaCornici`): tela, salvataggio, coda e caricatore entrano da
+// fuori. Qui restano i quattro punti d'aggancio.
+import { cablaCornici } from "@/features/editor/utils/cornici-leggero";
 import { attachRetouchSync } from "@/features/editor/utils/editor-stamp";
 import { attachSelezioneCad } from "@/features/editor/utils/editor-selezione-cad";
 import { attachSfondoModifica } from "@/features/editor/utils/page-background";
@@ -83,23 +82,16 @@ export const useCanvasEvents = ({
 
       const onObjectAdded = (event: fabric.IEvent) => {
         if (event.target) ensureAddedObjectId(canvas, event.target);
+        cornici.suAggiunto(event);
         save();
       };
       const onObjectRemoved = () => save();
-      // CORNICI (26/7): ridimensionando, Fabric cambia la scala, non le misure,
-      // e la foto dentro si allunga col contenitore. La scala va incorporata
-      // subito, e il salvataggio aspetta il ridisegno: salvando prima, nel
-      // progetto finirebbe la trasformazione vecchia e alla riapertura la foto
-      // tornerebbe stirata. Sta qui e non nel pannello perché deve valere
-      // sempre, anche trascinando una maniglia senza aprire le cornici.
-      const onObjectModified = (event: fabric.IEvent) => {
-        if (bakeFrameResize(canvas, event.target, save)) return;
-        // CORNICI, seconda via (16/8): una foto lasciata sopra una cella vuota
-        // ci entra. Sta qui e non nel pannello per la stessa ragione delle due
-        // righe qui sopra — è il GESTO, e deve valere col pannello chiuso.
-        // Salva da sé dopo il ridisegno, esattamente come `bakeFrameResize`:
-        // per questo si esce invece di salvare due volte.
-        if (assorbiFotoNellaCella(canvas, event.target, save)) return;
+      // LETTERA 463-bis: tutta la logica cornici (guardia sincrona, smontaggio
+      // che blocca gli agganci tardivi, bake/assorbi con la coda al posto del
+      // `return` secco) sta in `cablaCornici` — qui restano i quattro punti.
+      // La coda della catena di `object:modified`: ciò che resta quando i
+      // rami cornici non prendono la mano. Stesso ordine di sempre.
+      const continuaModificato = (event: fabric.IEvent) => {
         // FRANCOBOLLO (voce 311, incarico 239): il dentellato si ricompone a
         // fine gesto con le proporzioni legate al lato corto — durante il
         // gesto i denti si stirano e al rilascio tornano giusti (l'idioma
@@ -112,8 +104,7 @@ export const useCanvasEvents = ({
         // deformazione in scaleX/scaleY, quindi l’angolo tondo finisce «a
         // goccia». Qui si riscrivono rx/ry perché i raggi visivi tornino
         // uguali — la matematica sta tutta in `angoli-scaling.ts`. Con scala
-        // uniforme torna `null` e qui non succede niente. Sta qui e non nel
-        // pannello per la stessa ragione delle due vie sopra: è il GESTO.
+        // uniforme torna `null` e qui non succede niente.
         const bers = event.target as fabric.Rect | undefined;
         if (bers && bers.type === "rect" && (bers.rx ?? 0) > 0) {
           const c = compensaAngoli(
@@ -129,6 +120,14 @@ export const useCanvasEvents = ({
           }
         }
         save();
+      };
+      // LETTERA 463-bis: tutta la logica cornici (guardia sincrona, smontaggio
+      // che blocca gli agganci tardivi, bake/assorbi con la coda al posto del
+      // `return` secco) sta in `cablaCornici` — qui restano i quattro punti.
+      const cornici = cablaCornici(canvas, save, continuaModificato);
+      const onObjectModified = (event: fabric.IEvent) => {
+        if (cornici.suModificato(event)) return;
+        continuaModificato(event);
       };
       const onSelectionCleared = () => {
         setSelectedObjects([]);
@@ -151,7 +150,10 @@ export const useCanvasEvents = ({
       // CORNICI (26/7): doppio clic e la foto si sposta DENTRO col mouse. Sta
       // qui per la stessa ragione dei connettori — deve valere anche col
       // pannello chiuso, perché è il gesto, non un comando.
-      const detachFramePan = attachFramePan(canvas, save);
+      // LETTERA 463-bis: l'aggancio parte solo se il progetto ha cornici, una
+      // volta sola, e se il gancio si smonta prima che il modulo arrivi non
+      // aggancia più (tutto dentro `cablaCornici`).
+      cornici.avvia();
 
       // TIMBRO (26/7): il livello di ritocco segue la sua foto. Anche questo
       // deve valere col pannello chiuso — una foto si sposta molto più spesso
@@ -176,7 +178,7 @@ export const useCanvasEvents = ({
 
       return () => {
         detachConnectors();
-        detachFramePan();
+        cornici.smonta();
         detachRetouch();
         detachSelezioneCad();
         detachSfondoModifica();

@@ -108,7 +108,12 @@ import { createAlignTools } from "@/features/editor/utils/align-distribute";
 import { createExportBridge } from "@/features/editor/utils/editor-export-bridge";
 import { createImportBridge } from "@/features/editor/utils/editor-import-bridge";
 import { createAnimationBridge } from "@/features/editor/utils/editor-animation-bridge";
-import { createAllFrameTools } from "@/features/editor/utils/editor-frames";
+// LETTERA 463 (cornici a richiesta): qui arriva l'API LENTA — le porte sono
+// le stesse di `createAllFrameTools`, ma le azioni aspettano il caricamento
+// del modulo pesante, che parte solo all'apertura di un progetto con cornici
+// o al primo gesto. I predicati e i lettori restano sincroni e vivano in
+// `utils/cornici-leggero.ts`.
+import { corniciApiLenta } from "@/features/editor/utils/cornici-leggero";
 import { createShapeImageTools } from "@/features/editor/utils/editor-shape-image";
 import { createDecomposeTools } from "@/features/editor/utils/editor-decompose";
 import { createBlendTools } from "@/features/editor/utils/editor-blend";
@@ -1628,10 +1633,12 @@ const buildEditor = ({
     ...createShapeImageTools({ canvas, save, fillColor: () => fillColor }),
     // ── CORNICI PORTA-FOTO → `utils/editor-frames.ts` (26/7) ──
     // Riempimento del collage, scambio fra celle, contenitori vuoti in stile
-    // Adobe e la foto che si sposta DENTRO la cornice. Il riempimento e lo
-    // svuotamento stavano qui: ci facevano gli stessi conti ma senza salvare
-    // dove la foto fosse finita, quindi al primo ridimensionamento si stirava.
-    ...createAllFrameTools({ canvas, save, selectedObjects, isLocked }),
+    // Adobe e la foto che si sposta DENTRO la cornice. LETTERA 463: il motore
+    // ora arriva a richiesta — le azioni scaricandolo al primo uso, i lettori
+    // rispondendo dalla parte leggera. Il riempimento e lo svuotamento stavano
+    // qui: ci facevano gli stessi conti ma senza salvare dove la foto fosse
+    // finita, quindi al primo ridimensionamento si stirava.
+    ...corniciApiLenta({ canvas, save, selectedObjects, isLocked }),
     // ── Preset di testo stilizzati (#77) ──────────────────────────────────
     addTextPreset: (presetId: string, presetOverride?: import("@/features/editor/utils/text-presets").TextPreset) => {
       const preset = presetOverride ?? TEXT_PRESETS.find((p) => p.id === presetId);

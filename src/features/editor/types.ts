@@ -399,7 +399,8 @@ export interface Editor extends ReturnType<typeof import("./utils/campaign-bridg
   updateChart: (
     aggiornamento: import("@/features/editor/utils/editor-chart-tools").ChartUpdate,
   ) => Promise<boolean>;
-  setImageFrame: (name: import("@/features/editor/utils/frames").FrameName) => void;
+  // LETTERA 463: azione a caricamento differito.
+  setImageFrame: (name: import("@/features/editor/utils/frames").FrameName) => Promise<void>;
   getImageFrame: () => import("@/features/editor/utils/frames").FrameName;
   setImageRound: (pct: number) => void;
   getImageRound: () => number;
@@ -804,11 +805,13 @@ export interface Editor extends ReturnType<typeof import("./utils/campaign-bridg
   /** VOCE 302, tranche 1 (incarico 240): una forma chiusa diventa cornice
    *  porta-foto a tutti gli effetti. Torna la cornice promossa, o `null` se
    *  la promozione è rifiutata (immagini, testi, già cornice, bloccati,
-   *  clip del foglio). */
+   *  clip del foglio).
+   *  LETTERA 463: l'azione aspetta il motore delle cornici (caricato al
+   *  primo gesto) e POI agisce — la promessa si risolve con l'esito vero. */
   trasformaInCornice: (
     target?: fabric.Object,
     opzioni?: { salva?: boolean },
-  ) => fabric.Object | null;
+  ) => Promise<fabric.Object | null>;
   /**
    * Riempie le celle vuote del collage in ordine di lettura.
    *
@@ -821,22 +824,27 @@ export interface Editor extends ReturnType<typeof import("./utils/campaign-bridg
    * si è provato: la differenza fra i due è ciò che va detto a chi guarda.
    */
   fillEmptyFrames: (urls: (string | null)[]) => Promise<EsitoCollage>;
-  swapFrameImages: (a: fabric.Object, b: fabric.Object) => boolean;
+  // LETTERA 463: azione a caricamento differito — promessa che si risolve
+  // dopo lo scambio.
+  swapFrameImages: (a: fabric.Object, b: fabric.Object) => Promise<boolean>;
   // ── Cornici in stile Adobe (26/7) ──
+  // LETTERA 463: i predicati e i lettori restano SINCRONI (vanno senza aspettare);
+  // le azioni aspettano il motore delle cornici e poi agiscono — promessa che
+  // si risolve con l'esito vero, mai prima.
   isPictureFrame: (object: fabric.Object | null | undefined) => boolean;
   /** Un contenitore vuoto della misura che serve, da riempire dopo. */
-  addEmptyFrame: (kind?: "rect" | "rounded" | "circle", size?: number) => fabric.Object;
+  addEmptyFrame: (kind?: "rect" | "rounded" | "circle", size?: number) => Promise<fabric.Object>;
   /** Sposta la foto DENTRO la cornice: il contenitore non si muove. */
-  panFrameImage: (dx: number, dy: number) => boolean;
+  panFrameImage: (dx: number, dy: number) => Promise<boolean>;
   /** Ingrandisce la foto dentro la cornice. 1 = coperta esatta. */
-  zoomFrameImage: (factor: number) => boolean;
+  zoomFrameImage: (factor: number) => Promise<boolean>;
   getFrameZoom: () => number;
   /** Identità della cornice selezionata: serve a rimontare i comandi. */
   getFrameKey: () => string;
   getFrameState: () => { frame: boolean; photo: boolean };
   /** Toglie la foto e lascia il contenitore: non cancella la cornice. */
-  clearFrameImage: () => boolean;
-  bakeFrameResize: (target: fabric.Object | undefined) => boolean;
+  clearFrameImage: () => Promise<boolean>;
+  bakeFrameResize: (target: fabric.Object | undefined) => Promise<boolean>;
   /**
    * Mette la foto dentro la forma (o dentro i figli del gruppo). Torna `false`
    * subito se la selezione non e' riempibile; `opzioni.fallito` scatta invece

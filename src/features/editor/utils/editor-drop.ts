@@ -32,9 +32,9 @@
 import { fabric } from "fabric";
 
 import type { Editor } from "@/features/editor/types";
-import { isPictureFrame } from "@/features/editor/utils/editor-frames";
-// Voce 302, tranche 2 (lettera 276): i tipi di forma che possono diventare cornice.
-import { promuovibile } from "@/features/editor/utils/forma-in-cornice";
+// LETTERA 463: i predicati arrivano dalla parte leggera delle cornici — il
+// trascinamento deve sapere SUBITO se l'oggetto è (o può diventare) una cornice.
+import { isPictureFrame, promuovibile } from "@/features/editor/utils/cornici-leggero";
 import { contaCornici } from "@/features/editor/utils/gruppo-cornici-geometria";
 
 /** Che cosa è stato lasciato cadere: un file dal computer, o un indirizzo. */
@@ -244,7 +244,10 @@ export const depositaTrascinata = async (
     // salvataggio lo fa il riempimento: UN GESTO = UN PASSO DI ANNULLA (D1).
     // Se la promozione è rifiutata (non dovrebbe: formaSotto ha già filtrato),
     // la foto va sul foglio come sempre.
-    const cornice = editor.trasformaInCornice(forma, { salva: false });
+    // LETTERA 463: l'azione aspetta il motore (scaricato al primo gesto) e
+    // poi agisce. Il flusso era già promessa-based ( sopra e sotto):
+    // il gesto cambia solo di un attimo di caricamento, il comportamento no.
+    const cornice = await editor.trasformaInCornice(forma, { salva: false });
     console.log("[276-debug] cornice:", cornice ? "ok" : "null");
     if (!cornice) {
       const entrata = await editor.addImage(url);

@@ -3,12 +3,25 @@
 //
 // «Trasforma in cornice» prende una forma chiusa e la consegna al motore
 // delle cornici porta-foto. Le parti di GEOMETRIA stanno qui, pure: le coppie
-// diventano tracciato scalato, i tracciati si dichiarano chiusi o aperti, e
-// i tipi promuovibili sono un elenco che si legge e si discute.
+// diventano tracciato scalato, i tracciati si dichiarano chiusi o aperti.
+//
+// LETTERA 463: i PREDICATI (`promuovibile`, `eGruppoSvgPromuovibile` e i tipi
+// che servono loro) sono usciti in `cornici-leggero.ts` — devono rispondere
+// senza scaricare il motore delle cornici, di cui questo modulo ora fa parte
+// (lo importa solo `editor-frames.ts`). Qui li ri-esportiamo: le prove
+// (`tests/forma-in-cornice-302.test.ts`, `tests/cornice-svg-t3-384.test.ts`)
+// continuano a trovarli al loro indirizzo storico.
 //
 // Zero import da Fabric: stringhe e numeri, provabili senza canvas.
 // Prova: tests/forma-in-cornice-302.test.ts.
 // ─────────────────────────────────────────────────────────────────────────────
+
+export {
+  eGruppoSvgPromuovibile,
+  promuovibile,
+  TIPI_PROMUOVIBILI,
+} from "./cornici-leggero";
+export type { FiglioGruppoSvg } from "./cornici-leggero";
 
 /** Le coppie del poligono diventano comandi di tracciato, scalati: `M` la
  *  prima, `L` le altre, `Z` alla chiusura. Le coordinate sono quelle
@@ -35,33 +48,14 @@ export const eChiusa = (comandi: string): boolean => {
   return pezzi.every((pezzo) => /Z\s*$/i.test(pezzo.trim()));
 };
 
-/** I tipi che possono diventare cornice. Fuori: `image` (è già una foto),
- *  i testi, i gruppi (dove i figli decidono). */
-export const TIPI_PROMUOVIBILI = [
-  "polygon",
-  "path",
-  "rect",
-  "ellipse",
-  "circle",
-] as const;
-
-export const promuovibile = (tipo: string): boolean =>
-  (TIPI_PROMUOVIBILI as readonly string[]).includes(tipo);
-
 // ── L'SVG A PIÙ TRACCIATI (commit 2) ───────────────────────────────────────
-
-/** Un figlio dell'SVG già letto: le coppie del suo contorno in coordinate
- *  DEL FIGLIO e la matrice che lo mette nel sistema del gruppo. */
-export interface FiglioTracciato {
-  coppie: readonly (readonly [number, number])[];
-  /** [a b c d e f] come `transformPath` di Fabric: x' = a·x + c·y + e. */
-  matrice: readonly [number, number, number, number, number, number];
-}
 
 /** Più tracciati figli diventano UN tracciato: ogni figlio trasformato con la
  *  sua matrice, i sottotracciati concatenati e chiusi. I figli con meno di
  *  tre coppie non sono un contorno e vengono ignorati. */
-export const unisciTracciati = (figli: readonly FiglioTracciato[]): string =>
+export const unisciTracciati = (
+  figli: readonly { coppie: readonly (readonly [number, number])[]; matrice: readonly [number, number, number, number, number, number] }[],
+): string =>
   figli
     .filter((figlio) => figlio.coppie.length >= 3)
     .map((figlio) => {
@@ -76,36 +70,6 @@ export const unisciTracciati = (figli: readonly FiglioTracciato[]): string =>
     })
     .join(" ")
     .trim();
-
-// ── TRANCHE 3 (lettera 384): L'SVG CARICATO DALL'UTENTE ────────────────────
-//
-// Un SVG caricato entra come GRUPPO di tracciati figli (loadSVGFromString +
-// groupSVGElements). La promozione a cornice accetta il gruppo solo se TUTTI
-// i figli sono tracciati con i loro comandi: un figlio di altro tipo (testo,
-// immagine, cerchio non convertito) dichiara l'SVG fuori portata — la porta
-// del menu non compare e non si approssima niente in silenzio.
-
-export interface FiglioGruppoSvg {
-  type?: string;
-  /** I comandi del tracciato, come li conserva Fabric: ["M", x, y, ...]. */
-  path?: unknown;
-}
-
-export const eGruppoSvgPromuovibile = (
-  figli: readonly FiglioGruppoSvg[],
-): boolean =>
-  figli.length > 0 &&
-  figli.every(
-    (f) =>
-      f.type === "path" &&
-      Array.isArray(f.path) &&
-      (f.path as unknown[]).length >= 2 &&
-      // gli archi («A») non si trasformano con una matrice affine: un SVG che
-      // li usa resta fuori portata finché la conversione non esiste
-      !(f.path as unknown[]).some(
-        (comando) => String((comando as (string | number)[])[0]).toUpperCase() === "A",
-      ),
-  );
 
 type Comandi = readonly (readonly (string | number)[])[];
 

@@ -1478,7 +1478,14 @@ if (!existsSync(manifestPath)) {
     check("moduli client dichiarati dalla rotta editor (raw)", rawBytes, 397_252 + 512, " B");
     // tetto: moduli client editor gzip 148.500 → 147.000 — perché: stesso scatto (voce 32/292)
     // tetto: moduli client editor gzip 147.000 → 141.896 — perché: stesso scatto (lettera 462)
-    check("moduli client dichiarati dalla rotta editor (gzip)", gzipBytes, 141_896, " B");
+    // tetto: moduli client editor gzip 141.896 → 141.902 — perché: margine d'oscillazione
+    // misurato (regola 3), deciso da Marco il 24/9 (lettera 463), corretto nella lettera
+    // 463-bis. CORREZIONE: il «163 B» e il «142.056» della 463 venivano da una copia di
+    // misura del Cervello con node_modules collegato (altri id dei chunk, altri byte).
+    // Le misure di 5eb43c73: box 141.894, Cervello 141.897, Windows 141.893 — oscillazione
+    // vera 4 B. Le due finali della 463-bis: box 141.894, Windows 141.893 → il tetto è la
+    // più alta più il doppio dell'oscillazione: 141.894 + 2×4 = 141.902 (CORREZIONE DI CONTO del 29/9: 142.202 era l'errore aritmetico).
+    check("moduli client dichiarati dalla rotta editor (gzip)", gzipBytes, 141_902, " B");
   }
 }
 
@@ -1775,7 +1782,14 @@ if (!existsSync(percorsoLoadable) || !existsSync(percorsoApp)) {
   // NON scende: il primo carico paga funzioni vere. 518.000 → 520.000. La
   // discesa resta promessa nella voce di ottimizzazione (292).
   // tetto: peso totale editor gzip 527.500 → 524.500 — perché: stesso scatto (voce 32/292)
-  check("Peso totale per aprire l'editor (gzip)", gzipTot, 524_500, " B");
+  // tetto: peso totale editor gzip 524.500 → 522.477 — perché: il motore delle
+  // cornici esce dal pacchetto principale (lettera 463, regola 1: scende col misurato)
+  // tetto: peso totale editor gzip 522.477 → 522.722 — perché: la regola 3 chiede il
+  // margine anche a chi scende, e 522.477 era rosso sul Windows (lettera 463-bis).
+  // Misure finali della stessa cura: box 522.621, Windows 522.654; oscillazione vera fra
+  // build 34 B (522.476-522.510 su 5eb43c73) → la più alta + il doppio: 522.654 + 2×34.
+  // Ancora una DISCESA rispetto ai 524.500 di main.
+  check("Peso totale per aprire l'editor (gzip)", gzipTot, 522_722, " B");
 
       // ── ⚠️ I TRE NUMERI CHE NESSUNO GUARDAVA (7/8) ───────────────────────
       //

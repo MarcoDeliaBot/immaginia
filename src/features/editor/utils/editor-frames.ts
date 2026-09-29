@@ -25,11 +25,27 @@
 import { fabric } from "fabric";
 
 import { t } from "@/lib/i18n";
+// LETTERA 463-bis (difetto 1): questo modulo usa chiavi del pezzo `en-editor`
+// (le etichette del segnaposto) ma dal 463 lo raggiunge SOLO un `import()` da
+// `cornici-leggero.ts` — che a sua volta è importato da qui e da
+// `forma-in-cornice.ts`: un giro chiuso per cui la regola di copertura dei
+// dizionari non può più dichiarare nessuno dei tre coperto, e il cancello
+// diventava rosso. La registrazione a solo effetto riapre il cerchio: il
+// pezzo `en-editor` sta comunque nel conto (chunk 39956, importato da
+// `editor.tsx` e `navbar.tsx`), qui non entra nessun byte nuovo.
+import "@/lib/i18n/en-editor";
 
+// LETTERA 463: i predicati vivono nella parte leggera (`cornici-leggero.ts`)
+// — il menu contestuale e il trascinamento li chiamano senza scaricare questo
+// modulo. `promuovibile`/`eGruppoSvgPromuovibile` sono usciti da
+// `forma-in-cornice.ts` con lo stesso motivo.
+import {
+  eGruppoSvgPromuovibile,
+  isPictureFrame,
+  promuovibile,
+} from "./cornici-leggero";
 import {
   eChiusa,
-  eGruppoSvgPromuovibile,
-  promuovibile,
   tracciatoDaPunti,
   unisciComandiSvg,
 } from "./forma-in-cornice";
@@ -68,8 +84,9 @@ type FrameObject = fabric.Object & {
   frameImageSize?: Box;
 };
 
-export const isPictureFrame = (object: fabric.Object | null | undefined): boolean =>
-  Boolean((object as FrameObject | null | undefined)?.isFrame);
+// Il predicato resta esportato da qui per chi lo importava dal motore (le
+// prove, i vecchi import): la definizione è nella parte leggera.
+export { isPictureFrame } from "./cornici-leggero";
 
 /** Le misure vere della cornice, scala già inclusa. */
 const frameBox = (frame: fabric.Object): Box => ({
