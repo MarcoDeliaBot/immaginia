@@ -1,6 +1,6 @@
 # CONTINUA.md — Stato del progetto Immaginia (per riprendere il lavoro)
 
-> Aggiornato: **29 settembre 2026** · ultima release numerata: roadmap
+> Aggiornato: **30 settembre 2026** · ultima release numerata: roadmap
 > 2026.08.03-103. Questo file È la memoria del progetto.
 > ⚠️ **La versione è ferma al 3 agosto e la data no, ed è giusto così**: dal 3/8
 > le consegne escono **senza numero di release**, quindi il numero non misura
@@ -197,6 +197,28 @@ primo schermo ±0. Prove: stadio 2 8/8, stadio 1 10/10 invariato,
 template-generati 5/5 + builtin-differito 6/6. Duplicati registrati: voci
 335 (già in main), 122 (arresto, le 4 decisioni aspettano Marco), 9-A2 (già
 fusa stamani). Suite al commit, coerenza **1047/1047**.
+
+## 30 settembre 2026 — La fusione dei recupero: 195-crollo e 283-griglie-preset entrano, 277-composizioni era già dentro; le tre chiavi che il ramo aveva promesso e non messo le scrive ZCode ×36
+
+Chiarito il mistero dei nomi (il Gemello 2 li citava a memoria): i rami veri
+sono claude/195-crollo, claude/283-griglie-preset e gemello/277-composizioni.
+**277**: GIÀ antenato di main — niente da fondere. **195-crollo** (voce 195,
+incarico 48): il crollo della build si racconta — il tetto dell'heap si
+dichiara nel punto legittimo; in fusione QUATTRO conflitti risolti tutti a
+favore di main, che aveva già l'evoluzione migliore (TETTO_HEAP_BUILD_MB
+esportato a 6144 e letto da scripts/build.mjs, firmaOom esportata, messaggio
+d'errore interpolato): il ramo portava la versione non-esportata a 8192.
+**283-griglie-preset** (voce 355): i tre preset strutturali (margini, 12
+colonne, righe) sul pannello componenti — le posizioni le calcolano le
+funzioni orfane di griglie-guide.ts, la linea la fa il motore vecchio (una
+sola legge per snap/export/PDF); ogni preset ricorda solo le sue linee, mai
+clearGuides. 38 conflitti meccanici risolti (36 i18n tieni-entrambi,
+package.json con ENTRAMBI gli script e2e, STATO coi tetti nuovi). SCOPERTA
+E CURA: il ramo diceva «3 chiavi i18n ×36» ma NON le aveva messe da nessuna
+parte — i tre errori di typecheck (TranslationKey) l'ha detto subito;
+scritte da ZCode nelle 36 lingue (basi en/it + 34 bozze con traduzioni
+vere), i18n gate a 0 difetti. Suite 6859/0, typecheck 0. Evidenze: il ramo
+195 porta log-195/ (campionamenti build, firma crollo, controprova).
 
 ## 29 settembre 2026 — LETTERE 463 + 463-BIS fuse (le cornici a richiesta), il Cervello fissa il protocollo nuovo, e la 464 è l'ultima cura del peso
 
