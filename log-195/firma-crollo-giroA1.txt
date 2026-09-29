@@ -1,0 +1,4 @@
+[98992:0000022B4BF99000]    24346 ms: Scavenge 493.9 (506.7) -> 492.6 (516.0) MB, pooled: 0 MB, 0.96 / 0.00 ms  (average mu = 0.257, current mu = 0.238) allocation failure; 
+[98992:0000022B4BF99000]    24438 ms: Mark-Compact (reduce) 503.7 (520.2) -> 496.9 (506.0) MB, pooled: 0 MB, 76.55 / 0.00 ms  (+ 0.5 ms in 160 steps since start of marking, biggest step 0.1 ms, walltime since start of marking 92 ms) (average mu = 0.311, c
+FATAL ERROR: Ineffective mark-compacts near heap limit Allocation failed - JavaScript heap out of memory
+----- Native stack trace -----

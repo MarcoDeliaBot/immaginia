@@ -1,0 +1,11 @@
+15: 000001AA45C453CE 
+
+⚠ IL BUILD È CADUTO PER MEMORIA: heap di Node esaurito — NON è un errore del codice.
+  Il tetto dell'heap della build è dichiarato in UN punto solo: TETTO_HEAP_BUILD_MB = 256 in scripts/check-build-warnings.mjs — alzalo lì e rilancia.
+  (8192 MB sono margine sul picco misurato ~3 GiB: alzare il tetto non è allentare un cancello — indagine 195 §1c.)
+  Se cade ancora col tetto alto, la causa candidata è l'altra della voce 195: la swap satura — rimedio di sistema (svuotare/allargare la swap, vm.swappiness): decisione di Marco, serve root.
+  In questo istante: RAM disponibile 66.1 GB su 125.6 GB.
+  Si rifa' il giro UNA volta, adesso e in chiaro. Se ricrolla, resta rosso macchina.
+
+↻ secondo tentativo di build, dopo il crollo da macchina
+
