@@ -167,6 +167,12 @@ const EDITOR_PANEL_COMPONENTS = {
   table: lazy(() =>
     import("@/features/editor/components/table-sidebar").then((m) => m.TableSidebar),
   ),
+  // Carta stampabile (voce 56, lettera 495): il pannello è un chunk lazy, e
+  // il motore della carta (generatori + dlToFabric) si scarica con import()
+  // solo quando applichi — all'apertura dell'editor non pesa.
+  carta: lazy(() =>
+    import("@/features/carta/pannello-carta").then((m) => m.PannelloCarta),
+  ),
 } satisfies Record<EditorPanelPluginId, ComponentType<EditorToolPanelProps>>;
 
 /** Quanto dura lo scivolamento d'uscita. Sotto i 150 ms si legge come uno scatto. */

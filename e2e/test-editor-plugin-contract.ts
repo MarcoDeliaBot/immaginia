@@ -39,14 +39,18 @@ check(
 // 36 dal 29/8 (Fase 2, richiesta Marco): le App — l'ULTIMA voce della rail.
 // Da qui in poi le funzioni aggiuntive del censimento entrano nel pannello
 // App, NON allungano la barra: questi conteggi sono la contromisura.
-check(EDITOR_PLUGIN_MANIFEST.length === 36, "tutti i 36 strumenti esistenti sono registrati");
+// 37 dal 30/9 (lettera 495, voce 56): la Carta stampabile — una voce della
+// rail CHIESTA dalla lettera (quadretti, puntinata, righe, Cornell), non una
+// funzione del censimento: la barra si allunga di uno, e questo conteggio lo
+// dice.
+check(EDITOR_PLUGIN_MANIFEST.length === 37, "tutti i 37 strumenti esistenti sono registrati");
 check(
-  EDITOR_PLUGIN_MANIFEST.filter(({ panel }) => panel).length === 35,
+  EDITOR_PLUGIN_MANIFEST.filter(({ panel }) => panel).length === 36,
   "ogni strumento tranne Seleziona possiede un pannello dichiarato",
 );
 check(
-  EDITOR_RAIL_PLUGINS.length === 21 && EDITOR_CONFIGURABLE_RAIL_PLUGINS.length === 20,
-  "la rail conserva 19 voci configurabili più Impostazioni sempre accessibile",
+  EDITOR_RAIL_PLUGINS.length === 22 && EDITOR_CONFIGURABLE_RAIL_PLUGINS.length === 21,
+  "la rail conserva le voci configurabili più Impostazioni sempre accessibile, più la Carta",
 );
 check(
   getEditorPlugin("apps")?.rail?.testId === "sidebar-apps" &&
