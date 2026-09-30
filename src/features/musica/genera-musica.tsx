@@ -31,6 +31,7 @@ import {
   byteDaDataUrl,
   nomeCanzone,
 } from "@/features/musica/motore";
+import { postaAi } from "@/features/ai/ingresso";
 
 interface Quota {
   usate: number;
@@ -40,6 +41,13 @@ interface Quota {
   esaurite: boolean;
   fuoriPiano: boolean;
 }
+
+/** Il corpo di una risposta di `/api/musica`, alla forma vecchia: è la forma
+ *  che la mappa MOTIVI e il resto del pannello sanno leggere. */
+type RispostaMusica = {
+  data?: { audio?: unknown; secondi?: number; quota?: Quota } | null;
+  error?: unknown;
+} | null;
 
 interface Props {
   /** Riceve la canzone come file, esattamente come se fosse stata caricata. */
@@ -88,14 +96,27 @@ export const GeneraMusica = ({ onCanzone }: Props) => {
     setOccupato(true);
     setErrore(null);
     try {
-      const r = await fetch("/api/musica", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ descrizione, durata: secondi }),
+      // Voce 61, tranche 2: la POST è del condotto (testo prima, tassonomia
+      // 403/429 poi). `b` torna alla forma vecchia, così la mappa MOTIVI non
+      // sa nulla del cambio: il corpo, quando la tassonomia lo porta; sul 429
+      // del freno il codice del rifiuto È il campo `error` che la mappa legge;
+      // su un corpo assente (pagina della piattaforma) resta `null`, e la
+      // frase generica di prima torna uguale.
+      const esito = await postaAi<RispostaMusica>("/api/musica", {
+        descrizione,
+        durata: secondi,
       });
-      const b = await r.json().catch(() => null);
-      if (!r.ok || !b?.data?.audio) {
-        setErrore(MOTIVI[b?.error] ?? "Non è stato possibile generare la canzone.");
+      const b: RispostaMusica =
+        esito.stato === "ok" || esito.stato === "guasto"
+          ? esito.corpo
+          : esito.stato === "freno"
+            ? { error: esito.codice }
+            : null;
+      if (esito.stato !== "ok" || !b?.data?.audio) {
+        setErrore(
+          MOTIVI[b?.error as string] ??
+            "Non è stato possibile generare la canzone.",
+        );
         await leggiQuota();
         return;
       }

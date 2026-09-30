@@ -34,6 +34,7 @@ import {
   setConnectorLabel,
 } from "@/features/editor/utils/connector-links";
 import { ensureEditorObjectId, getEditorObjectId } from "@/features/editor/utils/object-id";
+import { postaAi } from "@/features/ai/ingresso";
 import { costruisciDiagramma } from "@/features/editor/utils/diagram-build";
 import {
   MAX_NODI,
@@ -141,17 +142,21 @@ export const DiagramSidebar = ({
     if (!canvas) return;
     setInCorso(true);
     try {
-      const risposta = await fetch("/api/ai/diagramma", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ prompt }),
-      });
-      const corpo = (await risposta.json().catch(() => null)) as {
+      // Voce 61, tranche 2: la POST è del condotto (testo prima, tassonomia
+      // 403/429 poi). I rifiuti arrivano qui senza corpo: `!corpo` li prende,
+      // ed è la stessa frase che leggeva i corpi d'errore di quelle rotte —
+      // che non portavano mai un `motivo` riconoscibile. I rifiuti VERI con
+      // motivo viaggiano su 2xx (la rotta risponde ok con `data: null`), e
+      // quelli il condotto li consegna interi.
+      const risposta = await postaAi<{
         data?: unknown;
         motivo?: unknown;
         scartati?: unknown;
-      } | null;
-      if (!risposta.ok || !corpo) {
+      } | null>("/api/ai/diagramma", { prompt });
+      const corpo = risposta.stato === "ok" || risposta.stato === "guasto"
+        ? risposta.corpo
+        : null;
+      if (risposta.stato !== "ok" || !corpo) {
         setMessaggioAi(t("diagram.aiOffline"));
         return;
       }
