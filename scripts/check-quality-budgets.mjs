@@ -4,9 +4,8 @@ import { gzipSync } from "node:zlib";
 // pura in check-build-vecchia.mjs — provabile senza git né build. ──
 import { verdettoGuardiaBuild, fileFuoriCommit } from "./check-build-vecchia.mjs";
 
-// ── LETTERA 493: la guardia della build vecchia, tirata fuori come funzione
-// pura in check-build-vecchia.mjs — provabile senza git né build. ──
-import { verdettoGuardiaBuild, fileFuoriCommit } from "./check-build-vecchia.mjs";
+
+
 import { existsSync, readFileSync, readdirSync, statSync } from "node:fs";
 import path from "node:path";
 
