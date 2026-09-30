@@ -47,17 +47,17 @@ export const WatermarkPanel = ({ editor }: { editor: Editor | undefined }) => {
     const sync = () => {
       const watermark = canvas
         .getObjects()
-        .find((object) => (object as any).isWatermark) as any;
+        .find((object) => object.isWatermark === true);
       setExistingMode(watermark?.watermarkMode ?? null);
     };
     sync();
     canvas.on("object:added", sync);
     canvas.on("object:removed", sync);
-    canvas.on("watermark:changed" as any, sync);
+    canvas.on("watermark:changed", sync);
     return () => {
       canvas.off("object:added", sync);
       canvas.off("object:removed", sync);
-      canvas.off("watermark:changed" as any, sync);
+      canvas.off("watermark:changed", sync);
     };
   }, [editor]);
 

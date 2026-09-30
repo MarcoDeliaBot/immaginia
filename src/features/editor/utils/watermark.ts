@@ -46,11 +46,12 @@ const decorate = (
     evented: !exportOnly,
     objectCaching: false,
   });
-  const custom = object as any;
-  custom.label = label;
-  custom.isWatermark = true;
-  custom.watermarkMode = config.mode;
-  custom.watermarkKind = config.kind;
+  // LETTERA 497: label, isWatermark e watermarkMode sono dichiarati in
+  // fabric-proprieta.d.ts — niente più custom sparsa.
+  object.label = label;
+  object.isWatermark = true;
+  object.watermarkMode = config.mode;
+  object.watermarkKind = config.kind;
   object.setCoords();
   return object;
 };
@@ -210,7 +211,7 @@ export const buildWatermark = async (
 export const normalizeWatermarkStack = (canvas: fabric.StaticCanvas) => {
   const watermarks = canvas
     .getObjects()
-    .filter((object) => (object as any).isWatermark);
+    .filter((object) => object.isWatermark === true);
   watermarks.forEach((watermark) => watermark.bringToFront());
   return watermarks.length;
 };
