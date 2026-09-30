@@ -3343,5 +3343,10 @@ export const lt: Record<TranslationKey, string> = {
   "home.numeri.lingue": "{n} interface languages",
   "home.numeri.coppie": "{n} typographic pairings",
   "home.numeri.operazioni": "{n} AI operations",
+  "libro.invita": "Pakviesti",
+  "libro.invitoPlaceholder": "slapyvardis arba el. paštas",
+  "libro.invitati": "Pakviestieji",
+  "libro.revoca": "Atšaukti",
+  "libro.erroreInvito": "Pakvietimas nepavyko: nežinomas naudotojas arba jau pakviestas.",
 };
 

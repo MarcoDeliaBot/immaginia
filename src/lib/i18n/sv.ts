@@ -3343,5 +3343,10 @@ export const sv: Record<TranslationKey, string> = {
   "home.numeri.lingue": "{n} interface languages",
   "home.numeri.coppie": "{n} typographic pairings",
   "home.numeri.operazioni": "{n} AI operations",
+  "libro.invita": "Bjud in",
+  "libro.invitoPlaceholder": "användarnamn eller e-post",
+  "libro.invitati": "Inbjudna",
+  "libro.revoca": "Återkalla",
+  "libro.erroreInvito": "Inbjudan misslyckades: okänd användare eller redan inbjuden.",
 };
 

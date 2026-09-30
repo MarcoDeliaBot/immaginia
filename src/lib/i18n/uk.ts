@@ -3343,5 +3343,10 @@ export const uk: Record<TranslationKey, string> = {
   "home.numeri.lingue": "{n} interface languages",
   "home.numeri.coppie": "{n} typographic pairings",
   "home.numeri.operazioni": "{n} AI operations",
+  "libro.invita": "Запросити",
+  "libro.invitoPlaceholder": "нік або ел. пошта",
+  "libro.invitati": "Запрошені",
+  "libro.revoca": "Відкликати",
+  "libro.erroreInvito": "Не вдалося запросити: користувача не знайдено або вже запрошено.",
 };
 

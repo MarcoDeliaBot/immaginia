@@ -3343,5 +3343,10 @@ export const ga: Record<TranslationKey, string> = {
   "home.numeri.lingue": "{n} interface languages",
   "home.numeri.coppie": "{n} typographic pairings",
   "home.numeri.operazioni": "{n} AI operations",
+  "libro.invita": "Tabhair cuireadh",
+  "libro.invitoPlaceholder": "láimhseáil nó ríomhphost",
+  "libro.invitati": "Cuireadh tugtha",
+  "libro.revoca": "Cuir ar ceal",
+  "libro.erroreInvito": "Theip ar an gcuireadh: úsáideoir anaithnid nó cuireadh tugtha cheana.",
 };
 

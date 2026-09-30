@@ -3350,5 +3350,10 @@ export const ja: Record<TranslationKey, string> = {
   "home.numeri.lingue": "{n} interface languages",
   "home.numeri.coppie": "{n} typographic pairings",
   "home.numeri.operazioni": "{n} AI operations",
+  "libro.invita": "招待",
+  "libro.invitoPlaceholder": "ハンドルまたはメール",
+  "libro.invitati": "招待済み",
+  "libro.revoca": "取り消す",
+  "libro.erroreInvito": "招待に失敗しました：存在しないユーザーか、すでに招待済みです。",
 };
 

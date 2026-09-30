@@ -3343,5 +3343,10 @@ export const cs: Record<TranslationKey, string> = {
   "home.numeri.lingue": "{n} interface languages",
   "home.numeri.coppie": "{n} typographic pairings",
   "home.numeri.operazioni": "{n} AI operations",
+  "libro.invita": "Pozvat",
+  "libro.invitoPlaceholder": "handle nebo e-mail",
+  "libro.invitati": "Pozvaní",
+  "libro.revoca": "Odvolat",
+  "libro.erroreInvito": "Pozvání se nezdařilo: neznámý uživatel nebo již pozván.",
 };
 

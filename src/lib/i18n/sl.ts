@@ -3343,5 +3343,10 @@ export const sl: Record<TranslationKey, string> = {
   "home.numeri.lingue": "{n} interface languages",
   "home.numeri.coppie": "{n} typographic pairings",
   "home.numeri.operazioni": "{n} AI operations",
+  "libro.invita": "Povabi",
+  "libro.invitoPlaceholder": "vzdevek ali e-pošta",
+  "libro.invitati": "Povabljeni",
+  "libro.revoca": "Prekliči",
+  "libro.erroreInvito": "Povabljanje ni uspelo: neznani uporabnik ali že povabljen.",
 };
 

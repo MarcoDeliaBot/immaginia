@@ -3343,5 +3343,10 @@ export const fi: Record<TranslationKey, string> = {
   "home.numeri.lingue": "{n} interface languages",
   "home.numeri.coppie": "{n} typographic pairings",
   "home.numeri.operazioni": "{n} AI operations",
+  "libro.invita": "Kutsu",
+  "libro.invitoPlaceholder": "tunnus tai sähköposti",
+  "libro.invitati": "Kutsutut",
+  "libro.revoca": "Peru kutsu",
+  "libro.erroreInvito": "Kutsu epäonnistui: tuntematon käyttäjä tai jo kutsuttu.",
 };
 

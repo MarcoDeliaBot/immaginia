@@ -3343,5 +3343,10 @@ export const hu: Record<TranslationKey, string> = {
   "home.numeri.lingue": "{n} interface languages",
   "home.numeri.coppie": "{n} typographic pairings",
   "home.numeri.operazioni": "{n} AI operations",
+  "libro.invita": "Meghívás",
+  "libro.invitoPlaceholder": "felhasználónév vagy e-mail",
+  "libro.invitati": "Meghívottak",
+  "libro.revoca": "Visszavonás",
+  "libro.erroreInvito": "A meghívás sikertelen: ismeretlen felhasználó vagy már meghívva.",
 };
 

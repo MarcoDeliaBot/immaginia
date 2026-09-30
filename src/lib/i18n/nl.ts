@@ -3343,5 +3343,10 @@ export const nl: Record<TranslationKey, string> = {
   "home.numeri.lingue": "{n} interface languages",
   "home.numeri.coppie": "{n} typographic pairings",
   "home.numeri.operazioni": "{n} AI operations",
+  "libro.invita": "Uitnodigen",
+  "libro.invitoPlaceholder": "handle of e-mail",
+  "libro.invitati": "Uitgenodigd",
+  "libro.revoca": "Intrekken",
+  "libro.erroreInvito": "Uitnodiging mislukt: onbekende gebruiker of al uitgenodigd.",
 };
 

@@ -3343,5 +3343,10 @@ export const ca: Record<TranslationKey, string> = {
   "home.numeri.lingue": "{n} interface languages",
   "home.numeri.coppie": "{n} typographic pairings",
   "home.numeri.operazioni": "{n} AI operations",
+  "libro.invita": "Convidar",
+  "libro.invitoPlaceholder": "àlies o correu",
+  "libro.invitati": "Convidats",
+  "libro.revoca": "Revocar",
+  "libro.erroreInvito": "No s'ha pogut convidar: usuari inexistent o ja convidat.",
 };
 

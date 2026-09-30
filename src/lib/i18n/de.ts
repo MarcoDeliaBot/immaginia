@@ -3343,5 +3343,10 @@ export const de: Record<TranslationKey, string> = {
   "home.numeri.lingue": "{n} interface languages",
   "home.numeri.coppie": "{n} typographic pairings",
   "home.numeri.operazioni": "{n} AI operations",
+  "libro.invita": "Einladen",
+  "libro.invitoPlaceholder": "Handle oder E-Mail",
+  "libro.invitati": "Eingeladen",
+  "libro.revoca": "Widerrufen",
+  "libro.erroreInvito": "Einladung fehlgeschlagen: unbekannter Benutzer oder bereits eingeladen.",
 };
 

@@ -3350,5 +3350,10 @@ export const ko: Record<TranslationKey, string> = {
   "home.numeri.lingue": "{n} interface languages",
   "home.numeri.coppie": "{n} typographic pairings",
   "home.numeri.operazioni": "{n} AI operations",
+  "libro.invita": "초대",
+  "libro.invitoPlaceholder": "핸들 또는 이메일",
+  "libro.invitati": "초대됨",
+  "libro.revoca": "철회",
+  "libro.erroreInvito": "초대 실패: 존재하지 않는 사용자이거나 이미 초대되었습니다.",
 };
 

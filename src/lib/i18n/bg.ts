@@ -3343,5 +3343,10 @@ export const bg: Record<TranslationKey, string> = {
   "home.numeri.lingue": "{n} interface languages",
   "home.numeri.coppie": "{n} typographic pairings",
   "home.numeri.operazioni": "{n} AI operations",
+  "libro.invita": "Покани",
+  "libro.invitoPlaceholder": "псевдоним или имейл",
+  "libro.invitati": "Поканени",
+  "libro.revoca": "Отнеми",
+  "libro.erroreInvito": "Поканата не успя: несъществуващ потребител или веч поканен.",
 };
 

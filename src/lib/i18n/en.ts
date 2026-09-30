@@ -504,5 +504,10 @@ export const en = {
   "home.numeri.lingue": "{n} interface languages",
   "home.numeri.coppie": "{n} typographic pairings",
   "home.numeri.operazioni": "{n} AI operations",
+  "libro.invita": "Invite",
+  "libro.invitoPlaceholder": "handle or email",
+  "libro.invitati": "Invited",
+  "libro.revoca": "Revoke",
+  "libro.erroreInvito": "Invite failed: unknown user or already invited.",
 } as const;
 

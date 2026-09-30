@@ -3340,5 +3340,10 @@ export const ru: Record<TranslationKey, string> = {
   "home.numeri.lingue": "{n} interface languages",
   "home.numeri.coppie": "{n} typographic pairings",
   "home.numeri.operazioni": "{n} AI operations",
+  "libro.invita": "Пригласить",
+  "libro.invitoPlaceholder": "ник или эл. почта",
+  "libro.invitati": "Приглашённые",
+  "libro.revoca": "Отозвать",
+  "libro.erroreInvito": "Не удалось пригласить: пользователь не найден или уже приглашён.",
 };
 

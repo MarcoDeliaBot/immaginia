@@ -3343,5 +3343,10 @@ export const mt: Record<TranslationKey, string> = {
   "home.numeri.lingue": "{n} interface languages",
   "home.numeri.coppie": "{n} typographic pairings",
   "home.numeri.operazioni": "{n} AI operations",
+  "libro.invita": "Istedin",
+  "libro.invitoPlaceholder": "livella jew imejl",
+  "libro.invitati": "Mistiedna",
+  "libro.revoca": "Irtira",
+  "libro.erroreInvito": "L-istedin naqas: utent mhux magħruf jew diġà mistieden.",
 };
 

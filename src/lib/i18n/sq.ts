@@ -3340,5 +3340,10 @@ export const sq: Record<TranslationKey, string> = {
   "home.numeri.lingue": "{n} interface languages",
   "home.numeri.coppie": "{n} typographic pairings",
   "home.numeri.operazioni": "{n} AI operations",
+  "libro.invita": "Fto",
+  "libro.invitoPlaceholder": "nofa ose email",
+  "libro.invitati": "Të ftuar",
+  "libro.revoca": "Tërhiq",
+  "libro.erroreInvito": "Ftesa dështoi: përdorues i panjohur ose tashmë i ftuar.",
 };
 

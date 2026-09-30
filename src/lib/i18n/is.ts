@@ -3343,5 +3343,10 @@ export const is: Record<TranslationKey, string> = {
   "home.numeri.lingue": "{n} interface languages",
   "home.numeri.coppie": "{n} typographic pairings",
   "home.numeri.operazioni": "{n} AI operations",
+  "libro.invita": "Bjóða",
+  "libro.invitoPlaceholder": "notandanafn eða tölvupóstur",
+  "libro.invitati": "Boðnir",
+  "libro.revoca": "Afturkalla",
+  "libro.erroreInvito": "Boðun mistókst: óþekktur notandi eða þegar boðinn.",
 };
 

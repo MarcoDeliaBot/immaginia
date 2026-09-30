@@ -3343,5 +3343,10 @@ export const no: Record<TranslationKey, string> = {
   "home.numeri.lingue": "{n} interface languages",
   "home.numeri.coppie": "{n} typographic pairings",
   "home.numeri.operazioni": "{n} AI operations",
+  "libro.invita": "Inviter",
+  "libro.invitoPlaceholder": "brukernavn eller e-post",
+  "libro.invitati": "Inviterte",
+  "libro.revoca": "Tilbakekall",
+  "libro.erroreInvito": "Invitasjonen mislyktes: ukjent bruker eller allerede invitert.",
 };
 

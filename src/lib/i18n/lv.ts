@@ -3343,5 +3343,10 @@ export const lv: Record<TranslationKey, string> = {
   "home.numeri.lingue": "{n} interface languages",
   "home.numeri.coppie": "{n} typographic pairings",
   "home.numeri.operazioni": "{n} AI operations",
+  "libro.invita": "Ielūgt",
+  "libro.invitoPlaceholder": "segvārds vai e-pasts",
+  "libro.invitati": "Ielūgtie",
+  "libro.revoca": "Atsaukt",
+  "libro.erroreInvito": "Ielūgums neizdevās: nezināms lietotājs vai jau ielūgts.",
 };
 

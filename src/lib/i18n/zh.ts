@@ -3350,5 +3350,10 @@ export const zh: Record<TranslationKey, string> = {
   "home.numeri.lingue": "{n} interface languages",
   "home.numeri.coppie": "{n} typographic pairings",
   "home.numeri.operazioni": "{n} AI operations",
+  "libro.invita": "邀请",
+  "libro.invitoPlaceholder": "用户名或邮箱",
+  "libro.invitati": "已邀请",
+  "libro.revoca": "撤销邀请",
+  "libro.erroreInvito": "邀请失败：用户不存在或已被邀请。",
 };
 

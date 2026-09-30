@@ -3343,5 +3343,10 @@ export const el: Record<TranslationKey, string> = {
   "home.numeri.lingue": "{n} interface languages",
   "home.numeri.coppie": "{n} typographic pairings",
   "home.numeri.operazioni": "{n} AI operations",
+  "libro.invita": "Πρόσκληση",
+  "libro.invitoPlaceholder": "όνομα χρήστη ή email",
+  "libro.invitati": "Προσκεκλημένοι",
+  "libro.revoca": "Ανάκληση",
+  "libro.erroreInvito": "Η πρόσκληση απέτυχε: άγνωστος χρήστης ή ήδη προσκεκλημένος.",
 };
 

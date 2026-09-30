@@ -3350,5 +3350,10 @@ export const ar: Record<TranslationKey, string> = {
   "home.numeri.lingue": "{n} interface languages",
   "home.numeri.coppie": "{n} typographic pairings",
   "home.numeri.operazioni": "{n} AI operations",
+  "libro.invita": "دعوة",
+  "libro.invitoPlaceholder": "المعرّف أو البريد الإلكتروني",
+  "libro.invitati": "المدعوون",
+  "libro.revoca": "إلغاء الدعوة",
+  "libro.erroreInvito": "فشل الدعوة: مستخدم غير موجود أو مدعو بالفعل.",
 };
 
