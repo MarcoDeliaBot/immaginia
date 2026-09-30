@@ -109,14 +109,18 @@ describe("la barra AI chiama le DUE rotte, e non più quella unica", () => {
   const sorgente = senzaCommenti(readFileSync(SORGENTE_HOOK, "utf8"));
 
   it("accoda e ritira, tutti e due", () => {
+    // (453) Il MEZZO è cambiato, non la mappa: le due rotte ora si leggono
+    // nelle stringhe che il condotto (`postaAi`) spedisce. `[^()]*` attraversa
+    // il parametro di tipo del generico; l'intenzione della prova resta quella
+    // di sempre: la barra accoda, e poi ritira una volta sola.
     assert.match(
       sorgente,
-      /\["generate-image"\]\.avvia\.\$post/,
+      /postaAi[^()]*\(\s*"\/api\/ai\/generate-image\/avvia"/,
       "la barra AI non accoda: manca la chiamata ad `avvia`",
     );
     assert.match(
       sorgente,
-      /\["generate-image"\]\.ritira\.\$post/,
+      /postaAi[^()]*\(\s*"\/api\/ai\/generate-image\/ritira"/,
       "la barra AI non ritira: manca la chiamata a `ritira`",
     );
   });
@@ -127,7 +131,7 @@ describe("la barra AI chiama le DUE rotte, e non più quella unica", () => {
     // Si cerca la CHIAMATA, non il nome: il nome compare in ogni riga di questo
     // file, comprese le due rotte nuove.
     const chiamateUniche = sorgente.match(
-      /\["generate-image"\]\s*\[\s*"\$post"\s*\]|\["generate-image"\]\.\$post/g,
+      /postaAi[^()]*\(\s*"\/api\/ai\/generate-image",/g,
     );
     assert.equal(
       chiamateUniche,
@@ -137,11 +141,11 @@ describe("la barra AI chiama le DUE rotte, e non più quella unica", () => {
   });
 
   it("CONTROLLO POSITIVO: il corpo si legge come TESTO, in un posto solo", () => {
-    // `.json()` su una pagina d'errore della piattaforma SOLLEVA, e il 22
-    // agosto quell'eccezione è finita in faccia a una persona come
-    // «Unexpected token 'A', "An error o"...». Le fasi sono due: se ognuna
-    // leggesse il corpo per conto suo, una delle due imparerebbe a ingoiare.
-    assert.match(sorgente, /const leggiCorpo = async/, "manca il lettore unico del corpo");
+    // (453) Il «posto solo» è il CONDOTTO: la barra delega (`postaAi`) e non
+    // legge più nessun corpo per conto suo. Il 22/8 resta la storia del perché:
+    // `.json()` su una pagina d'errore della piattaforma SOLLEVA, e
+    // quell'eccezione è finita in faccia a una persona.
+    assert.match(sorgente, /postaAi[^()]*\(/, "la barra non passa dal condotto");
     // ⚠️ CONTROLLO POSITIVO SUL FILTRO, non sul programma: un `senzaCommenti`
     // troppo avido cancellerebbe anche il codice, e allora QUALUNQUE ricerca
     // qui sotto direbbe «non c'è» — cioè verde per il motivo sbagliato.

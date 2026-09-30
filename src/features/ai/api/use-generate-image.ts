@@ -1,7 +1,11 @@
 import { useMutation } from "@tanstack/react-query";
 import { InferRequestType, InferResponseType } from "hono";
 
+// ⚠️ IL CLIENT RPC RESTA SOLO PER I TIPI: le forme di richiesta e risposta
+// continuano a nascere dalle due rotte. Il trasporto è un altro (voce 61,
+// tranche 2): la POST passa dal condotto unico.
 import { client } from "@/lib/hono";
+import { postaAi, type EsitoAi } from "@/features/ai/ingresso";
 import {
   motivoDellaRisposta,
   spiegaRisposta,
@@ -20,7 +24,10 @@ type RequestType = InferRequestType<
 >["json"];
 
 // ──────────────────────────────────────────────────────────────────────────────
-// LA RISPOSTA SI LEGGE COME TESTO, NON COME JSON (22/8/2026).
+// LA RISPOSTA SI LEGGE COME TESTO, NON COME JSON (22/8/2026) — e dal 30/9/2026
+// (voce 61, tranche 2) a leggerlo è il CONDOTTO (`postaAi`), una volta per
+// tutte le porte AI. Qui c'era una copia locale (`leggiCorpo`) nata dalla
+// stessa lezione: la barra ha perso il trasporto, non la cura.
 //
 // ── IL DIFETTO, VISTO DA UNA PERSONA ──
 // Qui c'era `return await response.json()`. Quando la piattaforma spegne la
@@ -33,12 +40,6 @@ type RequestType = InferRequestType<
 // Sono le parole del parser. Non dicono niente a nessuno, e soprattutto non
 // dicono la cosa vera — che l'attesa era finita e il disegno poteva essere
 // ancora in corso dall'altra parte.
-//
-// ── LA FORMA NUOVA ──
-// Si legge il corpo come TESTO — che non solleva mai — e poi si prova a
-// capirlo. Da qui esce una cosa sola di due: i dati, oppure un
-// `ErroreGenerazione` che porta già la frase da mostrare. Il messaggio grezzo
-// dell'eccezione, se c'è, finisce nel registro del browser: è lì che serve.
 //
 // ⚠️ Le frasi si importano STATICAMENTE, non con `import()`. Il caricamento
 // pigro sembrava la cosa educata — quel modulo serve solo quando si fallisce —
@@ -177,24 +178,68 @@ export const dettaglioDelGuasto = (err: unknown): string => {
 const stringa = (v: unknown): string | undefined =>
   typeof v === "string" && v ? v : undefined;
 
+/** Ciò che le frasi condivise leggono: la coppia (codice, corpo). */
+type CorpoFase = Record<string, unknown> | null;
+
+interface RispostaFase {
+  readonly codice: number;
+  readonly corpo: CorpoFase;
+}
+
 /**
- * Il corpo di una risposta, letto come TESTO e poi capito — o `null` se non è
- * una risposta nostra.
+ * Dallo stato del condotto alla coppia che `fallisci` sa leggere.
  *
- * ⚠️ È una funzione, e non due righe ripetute, perché le fasi sono DUE: se ogni
- * fase leggesse il corpo per conto suo, una delle due imparerebbe prima o poi a
- * ingoiare, e sarebbe di nuovo il difetto del 22 agosto.
+ * ⚠️ Su 403 e 429 la tassonomia non porta il corpo. Le frasi su quei codici
+ * non lo leggono (il 429 diventa «limite raggiunto» col numero del contesto,
+ * il 401 passa prima), e le rotte generate-image non emettono 403: nessuna
+ * frase può cambiare per un corpo che manca.
  */
-const leggiCorpo = async (
-  response: Response,
-): Promise<Record<string, unknown> | null> => {
-  const testo = await response.text().catch(() => "");
-  try {
-    return JSON.parse(testo) as Record<string, unknown>;
-  } catch {
-    return null;
+const dalCondotto = (esito: EsitoAi<CorpoFase>): RispostaFase => {
+  switch (esito.stato) {
+    case "ok":
+      // Un 2xx ne vale un altro: la mappa dei motivi non distingue fra i
+      // successi, e un successo senza immagine arriva comunque a `fallisci`
+      // con il suo corpo.
+      return { codice: 200, corpo: esito.corpo };
+    case "guasto":
+      return { codice: esito.statoHttp, corpo: esito.corpo };
+    case "paywall":
+      return { codice: 403, corpo: null };
+    case "quota":
+    case "freno":
+      return { codice: 429, corpo: null };
   }
 };
+
+/**
+ * La sveglia del ritiro, che resta QUI e non nel condotto.
+ *
+ * ⚠️ Il condotto non ha la capacità di abortire una richiesta, e allargarlo
+ * per comodità non era il compito (voce 61, tranche 2): la sveglia è una cosa
+ * del chiamante, e resta tale. `Promise.race` con un rigetto ha la STESSA
+ * semantica osservabile dell'`AbortSignal` che c'era: la corsa si mollano
+ * entro il tetto, con la frase di rete. La differenza è interna: la richiesta
+ * non viene troncata, e se la risposta arriva più tardi il server finisce il
+ * suo lavoro — lo stesso che succede su `/genera-immagini`, che di sveglia non
+ * ne ha mai avute.
+ */
+const conSveglia = <T>(corriere: Promise<T>, tettoMs: number): Promise<T> =>
+  new Promise<T>((risolvi, rifiuta) => {
+    const sveglia = setTimeout(
+      () => rifiuta(new Error("sveglia-del-ritiro")),
+      tettoMs,
+    );
+    corriere.then(
+      (arrivo) => {
+        clearTimeout(sveglia);
+        risolvi(arrivo);
+      },
+      (guasto) => {
+        clearTimeout(sveglia);
+        rifiuta(guasto);
+      },
+    );
+  });
 
 const fallisci = (
   codice: number,
@@ -224,36 +269,42 @@ export const useGenerateImage = () => {
   >({
     mutationFn: async (json) => {
       // ── FASE 1: si accoda ────────────────────────────────────────────────
-      let avvio: Response;
+      // La POST è del condotto (voce 61, tranche 2); le frasi restano qui.
+      let avvio: RispostaFase;
       try {
-        avvio = await client.api.ai["generate-image"].avvia.$post({ json });
+        avvio = dalCondotto(
+          await postaAi<CorpoFase>("/api/ai/generate-image/avvia", json),
+        );
       } catch (err) {
-        // `fetch` solleva quando la richiesta non parte o non torna: non c'è
-        // nessuno stato da leggere, e `0` lo dice.
+        // La richiesta non parte o non torna: non c'è nessuno stato da
+        // leggere, e `0` lo dice.
         return fallisci(0, null, err);
       }
 
-      const corpoAvvio = await leggiCorpo(avvio);
+      const corpoAvvio = avvio.corpo;
       const lavoro = stringa(corpoAvvio?.lavoro);
       // ⚠️ Senza biglietto NON si passa alla seconda fase, e non si finge che
       // sia un guasto della seconda: il rifiuto è dell'accodamento — quota
       // esaurita, limite a raffica, servizio spento — e la frase deve venire
       // dallo stato HTTP di CHI ha rifiutato. Chiamare il ritiro con un
       // biglietto vuoto darebbe una seconda risposta che racconta la prima.
-      if (!lavoro) return fallisci(avvio.status, corpoAvvio, null);
+      if (!lavoro) return fallisci(avvio.codice, corpoAvvio, null);
 
       // ── FASE 2: si ritira ────────────────────────────────────────────────
       // Il tetto lo dice il servitore, e il perché sta su `tettoDelRitiroMs`.
+      // La sveglia sta in `conSveglia`, qui accanto, e non nel condotto.
       const ascolto =
         typeof corpoAvvio?.attesaMassimaMs === "number"
           ? corpoAvvio.attesaMassimaMs
           : undefined;
 
-      let response: Response;
+      let response: RispostaFase;
       try {
-        response = await client.api.ai["generate-image"].ritira.$post(
-          { json: { lavoro } },
-          { init: { signal: AbortSignal.timeout(tettoDelRitiroMs(ascolto)) } },
+        response = dalCondotto(
+          await conSveglia(
+            postaAi<CorpoFase>("/api/ai/generate-image/ritira", { lavoro }),
+            tettoDelRitiroMs(ascolto),
+          ),
         );
       } catch (err) {
         // Rete caduta, rete appesa e sveglia scattata escono tutte da qui, e
@@ -262,7 +313,7 @@ export const useGenerateImage = () => {
         return fallisci(0, null, err);
       }
 
-      const corpo = await leggiCorpo(response);
+      const corpo = response.corpo;
 
       // ⚠️ IL CONTROLLO STA QUI E NON NEL PANNELLO. Prima il pannello faceva
       // `if (!res?.data) throw new Error(...)`, cioè costruiva un'eccezione
@@ -270,7 +321,7 @@ export const useGenerateImage = () => {
       // Chi legge la risposta è l'unico che ha in mano lo stato HTTP: è qui che
       // si decide se è riuscita.
       if (corpo && stringa(corpo.data)) return corpo as unknown as ResponseType;
-      return fallisci(response.status, corpo, null);
+      return fallisci(response.codice, corpo, null);
     },
   });
 
