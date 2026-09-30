@@ -31,7 +31,7 @@ import {
   SEGNAPOSTO_SFONDO_BASSO,
   SEGNAPOSTO_STELLA,
   SEGNAPOSTO_TESTO_MUTO,
-} from "@/features/editor/utils/frame-placeholder";
+} from "@/features/editor/utils/cornici-leggero";
 
 export const SegnapostoSvg = ({
   path,

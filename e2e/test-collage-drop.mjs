@@ -117,8 +117,8 @@ try {
   // `getCenterPoint()` parlano in coordinate DEL GRUPPO. Leggendole cosi' si
   // finisce a cercare la prima cella a (-475, -475) e a puntarci sopra il
   // mouse — cioe' a misurare la sonda invece del prodotto (successo il 16/8).
-  await pg.evaluate(() => {
-    window.__ed.addCollage({ layoutId: "2x2", ratioId: "square", gap: 12 });
+  await pg.evaluate(async () => {
+    await window.__ed.addCollage({ layoutId: "2x2", ratioId: "square", gap: 12 });
     window.__ed.canvas.discardActiveObject();
     window.__ed.canvas.requestRenderAll();
   });

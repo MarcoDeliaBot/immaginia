@@ -26,34 +26,38 @@ import { fabric } from "fabric";
 
 import { frameTransform, initialPlacement, type Box } from "./frame-fit";
 
-// ── LA PALETTE DEL CAPITOLATO (voce 243) — azzurro polveroso, niente grigi ──
-/** Fondo in alto alla sfumatura: quasi bianco, freddo. */
-export const SEGNAPOSTO_SFONDO_ALTO = "#F7FBFF";
-/** Fondo in basso: l'azzurro leggermente più pieno. */
-export const SEGNAPOSTO_SFONDO_BASSO = "#EEF5FF";
-/** Il fondo «piatto» di ripiego (anteprime e primi istanti): metà sfumatura. */
-export const SEGNAPOSTO_SFONDO = "#F3F9FF";
-/** Il bordo tratteggiato della cornice vuota. */
-export const SEGNAPOSTO_BORDO = "#8CB8F5";
-/** L'inchiostro del pittogramma: azzurro medio, leggibile sul quasi-bianco. */
-export const SEGNAPOSTO_INCHIOSTRO = "#7DA8EE";
-/** Il testo forte dell'invito (titolo): navy profondo, mai nero puro. */
-export const SEGNAPOSTO_TESTO_FORTE = "#173A78";
-/** Il testo secondario dell'invito. */
-export const SEGNAPOSTO_TESTO_MUTO = "#667399";
-/** Il riempimento pallido dell'illustrazione. */
-export const SEGNAPOSTO_RIPIENO = "#DCEAFE";
-/** Il «+» del pulsante circolare: il blu della funzione «aggiungi immagine»
-    (il viola resta il colore di selezione, non tocca questa funzione). */
-export const SEGNAPOSTO_PIU = "#3972CB";
-/** Le stelle filanti attorno al gruppo. */
-export const SEGNAPOSTO_STELLA = "#A9C9FA";
+// ── LA PARTE LEGGERA, VISSUTA ALTROVE (lettera 464) ─────────────────────────
+// I dieci colori del capitolato, il tipo e `haSegnaposto` sono usciti da qui:
+// stanno in `cornici-leggero.ts` (il modulo che deve rispondere subito), che
+// NON importa questo file — importarlo sarebbe riportato il disegno nel
+// pacchetto principale dell'editor, cioè annullato la cura. Qui si
+// ri-esportano al loro indirizzo storico: `editor-frames.ts` e chiunque li
+// legge da lì non cambiano una riga.
+import {
+  type CorniceConSegnaposto,
+  SEGNAPOSTO_BORDO,
+  SEGNAPOSTO_PIU,
+  SEGNAPOSTO_SFONDO_ALTO,
+  SEGNAPOSTO_SFONDO_BASSO,
+  SEGNAPOSTO_STELLA,
+  SEGNAPOSTO_TESTO_FORTE,
+  SEGNAPOSTO_TESTO_MUTO,
+} from "./cornici-leggero";
 
-type CorniceConSegnaposto = fabric.Object & { framePlaceholder?: boolean };
-
-/** La cornice sta mostrando il segnaposto (e non una foto)? */
-export const haSegnaposto = (o: fabric.Object | null | undefined): boolean =>
-  Boolean((o as CorniceConSegnaposto | null | undefined)?.framePlaceholder);
+export {
+  type CorniceConSegnaposto,
+  SEGNAPOSTO_BORDO,
+  SEGNAPOSTO_INCHIOSTRO,
+  SEGNAPOSTO_PIU,
+  SEGNAPOSTO_RIPIENO,
+  SEGNAPOSTO_SFONDO,
+  SEGNAPOSTO_SFONDO_ALTO,
+  SEGNAPOSTO_SFONDO_BASSO,
+  SEGNAPOSTO_STELLA,
+  SEGNAPOSTO_TESTO_FORTE,
+  SEGNAPOSTO_TESTO_MUTO,
+  haSegnaposto,
+} from "./cornici-leggero";
 
 /** Sopra questa misura il canvas viene fatto più piccolo e poi ingrandito:
     un pittogramma non perde niente, la memoria sì. */

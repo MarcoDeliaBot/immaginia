@@ -32,8 +32,8 @@ import { DECOR_CATALOG } from "@/features/editor/utils/decor";
 import { getFrameDef } from "@/features/editor/utils/frame-shapes";
 import {
   SEGNAPOSTO_SFONDO,
-  mettiSegnapostoFoto,
-} from "@/features/editor/utils/frame-placeholder";
+  caricaCornici,
+} from "@/features/editor/utils/cornici-leggero";
 import {
   LINE_CATALOG,
   SHAPE_CATALOG,
@@ -82,6 +82,13 @@ interface ShapeFactoryDependencies {
   strokeColor: string;
   strokeWidth: number;
   strokeDashArray: number[];
+  /** Il caricatore del modulo pesante (lettera 464): serve solo alle DUE
+   *  fabbriche che disegnano il segnaposto. Facoltativo perché nelle prove
+   *  entra il finto; il default è il caricatore vero di `cornici-leggero`, e
+   *  `use-editor.ts` non cambia. */
+  caricaCornici?: () => Promise<{
+    mettiSegnapostoFoto: typeof import("./frame-placeholder").mettiSegnapostoFoto;
+  }>;
 }
 
 export const createShapeFactories = ({
@@ -92,6 +99,7 @@ export const createShapeFactories = ({
   strokeColor,
   strokeWidth,
   strokeDashArray,
+  caricaCornici: carica = caricaCornici,
 }: ShapeFactoryDependencies) => ({
   addCircle: () => {
     const object = new fabric.Circle({
@@ -584,7 +592,13 @@ export const createShapeFactories = ({
     addToCanvas(group);
   },
   // ── Cornici porta-immagine (#76, parità LidoJS) ───────────────────────
-  addPictureFrame: (frameId: string) => {
+  // Lettera 464: il DISEGNO del segnaposto viaggia col modulo pesante, che
+  // arriva alla prima cornice con il caricatore. Si aspetta PRIMA di toccare
+  // la tela — il gesto resta un gesto solo, con lo stesso ordine di oggi
+  // (crea, aggiungi, disegna, ridisegna): l'unica differenza visibile
+  // ammessa è l'attesa del primo download in una sessione senza cornici.
+  addPictureFrame: async (frameId: string) => {
+    const m = await carica();
     const def = getFrameDef(frameId);
     if (!def) return;
     const object = new fabric.Path(def.path, {
@@ -608,7 +622,7 @@ export const createShapeFactories = ({
     object.set({ scaleX: s, scaleY: s, name: "picture-frame" });
     Object.assign(object, { isFrame: true, frameId } satisfies FrameMarks);
     addToCanvas(object);
-    mettiSegnapostoFoto(object, () => canvas.requestRenderAll(), {
+    m.mettiSegnapostoFoto(object, () => canvas.requestRenderAll(), {
   titolo: t("frame.dropTitle"),
   sotto: t("frame.dropSub"),
   clicca: t("frame.dropClick"),
@@ -622,7 +636,7 @@ export const createShapeFactories = ({
   //
   // La geometria sta in `utils/collage.ts` (pura, con test). Qui si crea e si
   // posiziona, nient'altro.
-  addCollage: ({
+  addCollage: async ({
     layoutId,
     ratioId = "square",
     gap = 12,
@@ -631,6 +645,9 @@ export const createShapeFactories = ({
     ratioId?: string;
     gap?: number;
   }) => {
+    // Lettera 464: attesa PRIMA della tela, come per `addPictureFrame` — le
+    // quattro celle nascono tutte dopo il download, non a metà gesto.
+    const m = await carica();
     const layout = getCollageLayout(layoutId);
     if (!layout) return;
     const ratio =
@@ -680,7 +697,7 @@ export const createShapeFactories = ({
         frameId: `collage-${layout.id}`,
       } satisfies FrameMarks);
       canvas.add(cell);
-      mettiSegnapostoFoto(cell, undefined, {
+      m.mettiSegnapostoFoto(cell, undefined, {
   titolo: t("frame.dropTitle"),
   sotto: t("frame.dropSub"),
   clicca: t("frame.dropClick"),

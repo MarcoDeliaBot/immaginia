@@ -763,7 +763,7 @@ export interface Editor extends ReturnType<typeof import("./utils/campaign-bridg
     layoutId: string;
     ratioId?: string;
     gap?: number;
-  }) => void;
+  }) => Promise<void>;
   // Angoli arrotondati delle forme (Marco 19/7)
   setShapeRound: (pct: number) => void;
   getShapeRound: () => number;
@@ -783,7 +783,7 @@ export interface Editor extends ReturnType<typeof import("./utils/campaign-bridg
   removeWatermark: () => void;
   hasWatermark: () => boolean;
   // Cornici porta-immagine (#76)
-  addPictureFrame: (frameId: string) => void;
+  addPictureFrame: (frameId: string) => Promise<void>;
   getActiveFrame: () => fabric.Object | null;
   /**
    * Mette una foto dentro una cornice porta-foto. ⚠️ **TORNA UNA PROMESSA, E

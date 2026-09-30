@@ -103,8 +103,8 @@ try {
   await p.waitForTimeout(PASSO_MS * 6); // il riscaldamento del sondaggio
 
   // ── 1 · il collage 3x3 con nove foto vere ────────────────────────────────
-  await p.evaluate(() => {
-    window.__ed.addCollage({ layoutId: "3x3" });
+  await p.evaluate(async () => {
+    await window.__ed.addCollage({ layoutId: "3x3" });
     window.__ed.canvas.discardActiveObject();
     window.__ed.canvas.requestRenderAll();
   });

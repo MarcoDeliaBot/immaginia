@@ -61,6 +61,10 @@ import {
   getFrameName,
   type FrameName,
 } from "@/features/editor/utils/frames";
+// Lettera 464: chi scarica QUESTO modulo (già pesante) porta con sé anche il
+// disegno del segnaposto — `caricaCornici()` lo consegna alle fabbriche, senza
+// un caricatore nuovo e senza un chunk nuovo.
+export { mettiSegnapostoFoto } from "./frame-placeholder";
 import { copreGruppo } from "@/features/editor/utils/gruppo-cornici-geometria";
 import { porzioneCornice } from "@/features/editor/utils/gruppo-cornici-porzioni";
 import {

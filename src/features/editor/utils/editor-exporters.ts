@@ -6,7 +6,9 @@
 // Pagine, dimensioni e qualità entrano nelle FIRME del motore. Non hanno UI
 // ancora: il pannello è l'incarico 106 — chi non passa opzioni ottiene byte
 // per byte il comportamento di prima (default: moltiplicatore 1, qualità 0,92).
-import { haSegnaposto } from "@/features/editor/utils/frame-placeholder";
+// Lettera 464: il predicato sta nella parte leggera — l'esportazione non deve
+// tirarsi dietro il disegno del segnaposto solo per riconoscerlo.
+import { haSegnaposto } from "@/features/editor/utils/cornici-leggero";
 import { fabric } from "fabric";
 import type { MutableRefObject } from "react";
 

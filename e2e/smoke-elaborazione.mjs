@@ -351,7 +351,7 @@ try {
 
   const cornice = await pg.evaluate(async () => {
     const ed = window.__ed;
-    ed.addPictureFrame("circle");
+    await ed.addPictureFrame("circle");
     const telaio = ed.canvas.getObjects().find((o) => o.isFrame === true);
     if (!telaio) return { creata: false };
     const esito = await ed.fillFrameWithImage(
@@ -377,8 +377,8 @@ try {
     async ([buona]) => {
       const ed = window.__ed;
       // Due celle vuote nuove.
-      ed.addPictureFrame("circle");
-      ed.addPictureFrame("circle");
+      await ed.addPictureFrame("circle");
+      await ed.addPictureFrame("circle");
       const vuote = ed.canvas
         .getObjects()
         .filter((o) => o.isFrame === true && !o.frameImageSrc);

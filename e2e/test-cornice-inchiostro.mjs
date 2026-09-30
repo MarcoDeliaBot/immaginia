@@ -95,11 +95,11 @@ const inchiostro = () =>
 
 const nuovaCornice = async (forma, comeNasce) => {
   await page.evaluate(
-    ({ forma, comeNasce }) => {
+    async ({ forma, comeNasce }) => {
       const canvas = window.__ed.canvas;
       canvas.getObjects().filter((o) => o.isFrame).forEach((o) => canvas.remove(o));
       if (comeNasce === "vuota") window.__ed.addEmptyFrame(forma);
-      else window.__ed.addPictureFrame(forma);
+      else await window.__ed.addPictureFrame(forma);
       canvas.requestRenderAll();
     },
     { forma, comeNasce },

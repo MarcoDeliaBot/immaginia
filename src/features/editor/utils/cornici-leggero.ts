@@ -26,6 +26,47 @@
 import { getFrameName } from "@/features/editor/utils/frames";
 // ─────────────────────────────────────────────────────────────────────────────
 
+// ── LA PARTE LEGGERA DEI SEGNAPOSTO (lettera 464 — i segnaposto a richiesta)
+//
+// I dieci colori del capitolato voce 243, il tipo e il predicato sono l'unica
+// cosa che serve FUORI dal gesto «inserisci cornice»: l'esportazione deve
+// sapere quali cornici mostrano il segnaposto (per non stamparlo), il
+// pannello lo disegna in anteprima, il pannello proprietà lo legge. Sono
+// stringhe e una bandierina: zero import runtime, zero Fabric. Il DISEGNO
+// resta nel modulo pesante (`frame-placeholder.ts`), che qui non si tocca —
+// importarlo qui sarebbe rimetterlo nel pacchetto principale.
+//
+// ── LA PALETTE DEL CAPITOLATO (voce 243) — azzurro polveroso, niente grigi ──
+/** Fondo in alto alla sfumatura: quasi bianco, freddo. */
+export const SEGNAPOSTO_SFONDO_ALTO = "#F7FBFF";
+/** Fondo in basso: l'azzurro leggermente più pieno. */
+export const SEGNAPOSTO_SFONDO_BASSO = "#EEF5FF";
+/** Il fondo «piatto» di ripiego (anteprime e primi istanti): metà sfumatura. */
+export const SEGNAPOSTO_SFONDO = "#F3F9FF";
+/** Il bordo tratteggiato della cornice vuota. */
+export const SEGNAPOSTO_BORDO = "#8CB8F5";
+/** L'inchiostro del pittogramma: azzurro medio, leggibile sul quasi-bianco. */
+export const SEGNAPOSTO_INCHIOSTRO = "#7DA8EE";
+/** Il testo forte dell'invito (titolo): navy profondo, mai nero puro. */
+export const SEGNAPOSTO_TESTO_FORTE = "#173A78";
+/** Il testo secondario dell'invito. */
+export const SEGNAPOSTO_TESTO_MUTO = "#667399";
+/** Il riempimento pallido dell'illustrazione. */
+export const SEGNAPOSTO_RIPIENO = "#DCEAFE";
+/** Il «+» del pulsante circolare: il blu della funzione «aggiungi immagine»
+    (il viola resta il colore di selezione, non tocca questa funzione). */
+export const SEGNAPOSTO_PIU = "#3972CB";
+/** Le stelle filanti attorno al gruppo. */
+export const SEGNAPOSTO_STELLA = "#A9C9FA";
+
+export type CorniceConSegnaposto = import("fabric").fabric.Object & {
+  framePlaceholder?: boolean;
+};
+
+/** La cornice sta mostrando il segnaposto (e non una foto)? */
+export const haSegnaposto = (o: unknown): boolean =>
+  Boolean((o as CorniceConSegnaposto | null | undefined)?.framePlaceholder);
+
 /** Riconoscere una cornice è guardare una bandierina che l'oggetto porta
  *  addosso (messa da `addEmptyFrame`/`trasformaInCornice`): niente moduletti,
  *  niente geometria. Il parametro è `unknown` di proposito: ogni oggetto del
@@ -73,12 +114,40 @@ export const eGruppoSvgPromuovibile = (
 
 // ── IL CARICATORE UNICO ─────────────────────────────────────────────────────
 type CorniciPesanti = typeof import("./editor-frames");
-let promessa: Promise<CorniciPesanti> | null = null;
+
+/**
+ * La fabbrica del caricatore: memorizza la promessa del modulo pesante, ma
+ * DIMENTICA un fallimento (lettera 464). Prima il caricatore teneva per sempre
+ * anche una promessa RIFIUTATA: una rete caduta — o una pubblicazione che ha
+ * cambiato il chunk mentre la pagina era aperta — condannava al silenzio ogni
+ * gesto dopo, fino al ricaricamento della pagina. Ora il rigetto torna al
+ * chiamante (il catch qui non ingoia niente: è solo il segno dell'oblio) e il
+ * gesto dopo riprova il download.
+ *
+ * Fabbrica, e non una variabile con dentro l'oblio, perché le prove vogliono
+ * il loro caricatore: `caricaCornici = creaCaricatore(() => import(...))` è
+ * l'unico punto in cui il vero si monta.
+ */
+export const creaCaricatore = <T>(
+  importa: () => Promise<T>,
+): (() => Promise<T>) => {
+  let promessa: Promise<T> | null = null;
+  return () => {
+    if (!promessa) {
+      const tentativo = importa();
+      promessa = tentativo;
+      tentativo.catch(() => {
+        if (promessa === tentativo) promessa = null;
+      });
+    }
+    return promessa;
+  };
+};
 
 /** Il modulo pesante, scaricato UNA volta sola per pagina: primo chiamante
- *  avvia il download, tutti gli altri si agganciano alla stessa promessa. */
-export const caricaCornici = (): Promise<CorniciPesanti> =>
-  (promessa ??= import("./editor-frames"));
+ *  avvia il download, tutti gli altri si agganciano alla stessa promessa —
+ *  salvo che non sia finita male: allora si riscarica. */
+export const caricaCornici = creaCaricatore(() => import("./editor-frames"));
 
 // ── I LETTORI SINCRONI del pannello cornici ─────────────────────────────────
 // Rispondono come `getFrameState`/`getFrameZoom`/`getFrameKey` di

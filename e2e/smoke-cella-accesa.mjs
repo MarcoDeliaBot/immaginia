@@ -64,8 +64,8 @@ try {
   await pg.goto(`${BASE_URL}/demo`, { waitUntil: "domcontentloaded", timeout: 60_000 });
   await pg.waitForFunction(() => Boolean(window.__ed && window.__fabric), undefined, { timeout: 45_000 });
 
-  await pg.evaluate(() => {
-    window.__ed.addCollage({ layoutId: "2x2" });
+  await pg.evaluate(async () => {
+    await window.__ed.addCollage({ layoutId: "2x2" });
     window.__ed.canvas.discardActiveObject();
     window.__ed.canvas.requestRenderAll();
   });
