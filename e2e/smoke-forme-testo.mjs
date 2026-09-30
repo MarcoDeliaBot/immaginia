@@ -432,11 +432,15 @@ try {
     const t = c.getObjects().filter((o) => o.type === "textbox").pop();
     return {
       nome: t?.textTexture ?? null,
-      riempimento: t?.fill
-        ? typeof t.fill === "object"
-          ? t.fill.type ?? "oggetto"
-          : "stringa"
-        : null,
+      // ⚠️ Un Pattern di fabric non ha `.type`: la prova che il riempimento è
+      // un motivo DISEGNATO è la sua `source` (la tela del motivo). Senza
+      // ripristino il fill sarebbe la tinta unita salvata: una stringa.
+      riempimento:
+        t?.fill && typeof t.fill === "object" && Boolean(t.fill.source)
+          ? "motivo"
+          : typeof t.fill === "string"
+            ? "tinta-unita"
+            : "altro",
       risalvato: JSON.stringify(
         c.toJSON(["curve", "textShape", "textTexture"]),
       ),
