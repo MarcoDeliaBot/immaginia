@@ -125,7 +125,7 @@ const distruggi = async (chiave: string): Promise<void> => {
  * la promessa «le ritrovi qui anche domani».
  */
 export type EsitoTenuta =
-  | { stato: "conservata"; url: string }
+  | { stato: "conservata"; url: string; chiave: string }
   | { stato: "non-previsto" }
   | { stato: "spazio" }
   | { stato: "errore"; motivo: string };
@@ -191,7 +191,7 @@ export const salvaImmagineGenerataConEsito = async (
       `);
       if (rowsOf(r).length === 0) {
         // gia' conservata da una riprova precedente: idempotente per davvero
-        return { stato: "conservata", url: indirizzo(chiave) };
+        return { stato: "conservata", url: indirizzo(chiave), chiave };
       }
     } catch (errore) {
       // La riga non c'e': l'oggetto non deve restare orfano nel bucket.
@@ -205,7 +205,7 @@ export const salvaImmagineGenerataConEsito = async (
     }
 
     await potaImmagini(userId);
-    return { stato: "conservata", url: indirizzo(chiave) };
+    return { stato: "conservata", url: indirizzo(chiave), chiave };
   } catch (errore) {
     // Non si propaga MAI: l'immagine e' gia' stata generata e va consegnata.
     // Ma adesso lo si DICE (voce 131), non lo si ingoia in silenzio.

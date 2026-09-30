@@ -5,6 +5,7 @@ import { zValidator } from "@hono/zod-validator";
 
 import { replicate } from "@/lib/replicate";
 import { isImageStyle, RITMO_GENERAZIONE, ratioSize } from "@/lib/image-prompt";
+import { COSTI_STIMATI_EURO } from "@/features/ai/tetto";
 import { registraGenerazione } from "@/lib/server/registro-generazioni";
 import { SPACE, rigaDiEventoAmbiguo, rigaDiRegistro } from "@/lib/fornitori-immagine";
 import {
@@ -135,6 +136,8 @@ const tieni = async (
   contentType: string,
   prompt: string,
   size: { width: number; height: number },
+  // LETTERA 450: chi conserva sa la chiave; chi registra la deve sapere.
+  insegna?: (chiave: string) => void,
 ): Promise<string | null | { stato: "spazio" | "errore"; motivo?: string }> => {
   try {
     const userId = c.get("authUser")?.token?.id;
@@ -161,6 +164,7 @@ const tieni = async (
       );
       return { stato: esito.stato, motivo: "motivo" in esito ? esito.motivo : undefined };
     }
+    if (esito.stato === "conservata") insegna?.(esito.chiave);
     return esito.stato === "conservata" ? esito.url : null;
   } catch {
     return null;
@@ -171,7 +175,10 @@ const tieni = async (
 // `lib/server/consegna-immagine.ts` e l'ordine delle due fasi in
 // `lib/server/genera-immagine.ts`, dove entrano come parametri e si provano.
 // Qui c'è solo quali sono quelle tre cose in produzione.
-const dipendenzeConsegna = (c: Context): DipendenzeConsegna => ({
+const dipendenzeConsegna = (
+  c: Context,
+  insegna?: (chiave: string) => void,
+): DipendenzeConsegna => ({
   // `sharp` si carica solo quando serve: le altre rotte di questo file (testo,
   // diagrammi, sottotitoli) non devono pagarne l'avvio.
   //
@@ -186,7 +193,7 @@ const dipendenzeConsegna = (c: Context): DipendenzeConsegna => ({
         console.error("[immagini] misura non riuscita", errore);
         return null;
       }),
-  conserva: (bytes, tipo, testo, misura) => tieni(c, bytes, tipo, testo, misura),
+  conserva: (bytes, tipo, testo, misura) => tieni(c, bytes, tipo, testo, misura, insegna),
   conta: () => segnaOperazione(c, "generate-image"),
 });
 
@@ -221,6 +228,8 @@ const consegnaGenerazione = async (
     prompt: string;
     chiesta: { width: number; height: number; label: string };
   },
+  // LETTERA 450: l'insegna della chiave, dalla conserva al registro.
+  insegna?: (chiave: string) => void,
 ) => {
   const { generaEConsegna } = await import("@/lib/server/genera-immagine");
   return generaEConsegna(
@@ -244,7 +253,7 @@ const consegnaGenerazione = async (
     // byte ci sono, nessun errore di questa fase può far ripartire una
     // generazione. L'ordine è garantito da `lib/server/genera-immagine.ts`,
     // che è anche dove si prova.
-    dipendenzeConsegna(c),
+    dipendenzeConsegna(c, insegna),
   );
 };
 
@@ -413,6 +422,9 @@ const app = new Hono()
       // `generaEConsegna` cattura l'eccezione e conserva solo la frase. È lo
       // stesso motivo per cui esiste `osservatore`, ed è la stessa forma.
       let ultimoDelloSpace: EsitoSpace | null = null;
+      // LETTERA 450: la conserva insegna la chiave; la riga del registro la
+      // riceve col costo dell'operazione COME VALE OGGI (mai ricalcolato).
+      let chiaveConservata: string | undefined;
 
       const esito = await consegnaGenerazione(
         c,
@@ -467,6 +479,7 @@ const app = new Hono()
         // Come lo sappiamo: dalla traccia dell'invio, non dall'eccezione.
         () => classificaFallimento(osservatore.traccia()),
         { prompt, chiesta: size },
+        (chiave) => { chiaveConservata = chiave; },
       );
       // ⚠️ CHI HA RISPOSTO, NON SOLO CHE COSA. La voce 106 è nata due volte
       // perché la prima ci si era fermati a «una prova viva aveva dato
@@ -494,6 +507,11 @@ const app = new Hono()
         operazione: "generate-image",
         modello: `${SPACE.modello}${esito.stato === "consegnata" && esito.da === "ripiego" ? " (ripiego)" : ""}`,
         esito: esito.codice === 200 ? "ok" : "errore",
+        // LETTERA 450: chiave e costo AL MOMENTO — il costo vale oggi e non si
+        // ricalcola; un fallimento consegna niente e costa 0 (dichiarato).
+        chiave: chiaveConservata,
+        costoEuro:
+          esito.codice === 200 ? COSTI_STIMATI_EURO["generate-image"] : 0,
         dettaglio: `consegna: ${esito.stato}`,
         opzioni: {
           ratio: ratio ?? "quadrato",
@@ -735,6 +753,8 @@ const app = new Hono()
       };
 
       let ultimoDelloSpace: EsitoSpace | null = null;
+      // LETTERA 450: come nella rotta sincrona — chiave e costo al momento.
+      let chiaveConservata: string | undefined;
       const esito = await consegnaGenerazione(
         c,
         async () => {
@@ -753,6 +773,7 @@ const app = new Hono()
         },
         () => classificaFallimento(traccia),
         { prompt: lavoro.prompt, chiesta },
+        (chiave) => { chiaveConservata = chiave; },
       );
 
       const { misureDelloEsito: misure } = await import(
@@ -768,6 +789,10 @@ const app = new Hono()
         operazione: "generate-image",
         modello: SPACE.modello,
         esito: esito.codice === 200 ? "ok" : "errore",
+        // LETTERA 450: chiave e costo al momento, come nella sincrona.
+        chiave: chiaveConservata,
+        costoEuro:
+          esito.codice === 200 ? COSTI_STIMATI_EURO["generate-image"] : 0,
         dettaglio: `ritiro: consegna ${esito.stato}`,
         opzioni: {
           ratio: lavoro.opzioni?.ratio ?? `${lavoro.width}x${lavoro.height}`,

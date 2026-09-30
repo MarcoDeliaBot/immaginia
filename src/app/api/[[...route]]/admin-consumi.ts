@@ -16,8 +16,10 @@
 import { Hono } from "hono";
 import { z } from "zod";
 import { zValidator } from "@hono/zod-validator";
+import { sql } from "drizzle-orm";
 
 import { logActivity } from "@/lib/activity";
+import { db } from "@/db/drizzle";
 import {
   adminAuthUserId as authUserId,
   allowAdminRead as allow,
@@ -25,6 +27,7 @@ import {
   getAdminAuth as authOf,
   type AdminVariables,
 } from "@/lib/server/admin-auth";
+import { rowsOf } from "@/lib/server/sql-rows";
 
 const app = new Hono<{ Variables: AdminVariables }>()
   .get("/", async (c) => {
@@ -40,7 +43,49 @@ const app = new Hono<{ Variables: AdminVariables }>()
       consumi.consumoPerOperazione(),
       consumi.consumiDelMese(new Date(), 10),
     ]);
-    return c.json({ ok: true, stato, config, globale, perOperazione, persone });
+    // ── LETTERA 450 — LE DOMANDE CHE ORA HANNO IL DATO (misura 447 §4) ──
+    // Il costo effective di una generazione è quello scritto AL MOMENTO
+    // (costoEuro); le righe del vecchio registro portano costoStimatoEuro
+    // (solo livelli, 0,06): il COALESCE le onora senza riscrivere la storia.
+    const perModello = rowsOf<{ modello: string; generazioni: number; fallite: number; euro: string }>(
+      await db.execute(sql`
+        SELECT "modello",
+               count(*)::int AS "generazioni",
+               count(*) FILTER (WHERE "esito" = 'errore')::int AS "fallite",
+               COALESCE(SUM(COALESCE("costoEuro", "costoStimatoEuro", 0)), 0)::numeric(10,4) AS "euro"
+        FROM "generazione_ai"
+        WHERE "createdAt" >= date_trunc('month', now())
+        GROUP BY "modello"
+        ORDER BY "euro" DESC
+      `),
+    );
+    const [senzaCosto, conChiave] = await Promise.all([
+      db.execute(sql`SELECT count(*)::int AS n FROM "generazione_ai" WHERE "costoEuro" IS NULL AND "costoStimatoEuro" IS NULL`),
+      db.execute(sql`SELECT count(*)::int AS n FROM "generazione_ai" WHERE "chiave" IS NOT NULL`),
+    ]);
+    const ultime = rowsOf<{ chiave: string; euro: string | null; modello: string }>(
+      await db.execute(sql`
+        SELECT "chiave", "costoEuro"::text AS "euro", "modello"
+        FROM "generazione_ai"
+        WHERE "chiave" IS NOT NULL
+        ORDER BY "createdAt" DESC
+        LIMIT 10
+      `),
+    );
+    return c.json({
+      ok: true,
+      stato,
+      config,
+      globale,
+      perOperazione,
+      persone,
+      generazioni: {
+        perModello,
+        senzaCosto: Number(rowsOf(senzaCosto)[0]?.n ?? 0),
+        conChiave: Number(rowsOf(conChiave)[0]?.n ?? 0),
+        ultime,
+      },
+    });
   })
   .post(
     "/",

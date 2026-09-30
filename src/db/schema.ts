@@ -2,6 +2,7 @@ import { relations, sql } from "drizzle-orm";
 import { createInsertSchema } from "drizzle-zod";
 import {
   boolean,
+  numeric,
   check,
   foreignKey,
   timestamp,
@@ -1459,6 +1460,14 @@ export const pageContent = pgTable("page_content", {
 // jsonb versioneato { v: 1, … }. Lo specchio del DDL di 0007 + 0015.
 export const generazioneAi = pgTable("generazione_ai", {
   id: text("id").primaryKey(),
+  // ── LETTERA 450, STRADA B: il costo al momento ──
+  // chiave: il JOIN alla giacenza. La FK verso immagine_generata.chiave
+  // (ON DELETE SET NULL) sta solo nella 0023: il bersaglio vive nel bootstrap
+  // raw e l'ordine di dichiarazione del file non permette il riferimento qui.
+  chiave: text("chiave"),
+  // il costo DELL'OPERAZIONE COME VALE OGGI, scritto quando avviene e mai
+  // ricalcolato: NULL per le righe vecchie (la storia non si riscrive).
+  costoEuro: numeric("costoEuro"),
   createdAt: timestamp("createdAt", { mode: "date" }).notNull().defaultNow(),
   userId: text("userId"),
   operazione: text("operazione").notNull(),

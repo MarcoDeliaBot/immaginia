@@ -37,6 +37,15 @@ export interface RigaGenerazione {
   dettaglio?: string;
   /** Le opzioni scelte dall'utente, se la rotta le conosce. Versionate ({v: 1}). */
   opzioni?: Record<string, unknown>;
+  // ── LETTERA 450, STRADA B: IL COSTO AL MOMENTO ──
+  /** La chiave della giacenza (`immagine_generata`) quando l'operazione ha
+   * PRODOTTO un'immagine conservata: il JOIN al posto del duplicato. NULL per
+   * le righe senza immagine (fallite) e per tutta la storia pre-migrazione. */
+  chiave?: string;
+  /** Il costo DELL'OPERAZIONE COME VALE OGGI (COSTI_STIMATI_EURO), scritto
+   * quando avviene e mai ricalcolato: la storia non si riscrive. NULL per le
+   * righe vecchie; 0 per un fallimento (niente è stato consegnato). */
+  costoEuro?: number;
 }
 
 /** L'esecuzione iniettabile (idioma quota-persona.ts): le prove passano PGlite. */
@@ -56,7 +65,7 @@ export const registraGenerazione = async (
     const opzioni = JSON.stringify({ v: 1, ...(riga.opzioni ?? {}) });
     await dip.execute(sql`
       INSERT INTO "generazione_ai"
-        ("id", "createdAt", "userId", "operazione", "modello", "esito", "costoStimatoEuro", "dettaglio", "opzioni")
+        ("id", "createdAt", "userId", "operazione", "modello", "esito", "costoStimatoEuro", "dettaglio", "opzioni", "chiave", "costoEuro")
       VALUES (
         ${randomUUID()},
         now(),
@@ -66,7 +75,9 @@ export const registraGenerazione = async (
         ${riga.esito},
         ${riga.costoStimatoEuro ?? null},
         ${(riga.dettaglio ?? "").slice(0, 500)},
-        ${opzioni}::jsonb
+        ${opzioni}::jsonb,
+        ${riga.chiave ?? null},
+        ${riga.costoEuro ?? null}
       )
     `);
   } catch {
