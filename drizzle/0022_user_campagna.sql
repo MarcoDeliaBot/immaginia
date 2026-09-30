@@ -12,15 +12,30 @@
 -- Idempotente. Applicata dal migratore 194 (rit 194): qui si scrive, NON si
 -- applica — nessuno script corre su produzione da questo ramo.
 CREATE TABLE IF NOT EXISTS "user_campagna" (
-  "userId" text PRIMARY KEY REFERENCES "user" ("id") ON DELETE CASCADE,
   -- le quattro valori del cookie, già puliti dalla cattura (trim, niente
   -- caratteri di controllo, 200 caratteri): qui non si ripulisce niente.
+  "userId" text PRIMARY KEY,
   "sorgente" text,
   "medio" text,
   "campagna" text,
   "riferimento" text,
   "creatoIl" timestamp NOT NULL DEFAULT now()
 );
+--> statement-breakpoint
+-- ── LA FK, IN UN DO CON LA GUARDIA ──
+-- Il replay legacy del migratore 194 e i banchi di deriva eseguono questa
+-- storia in un ordine (o su basi) in cui "user" può non esistere: senza la
+-- guardia il CREATE TABLE esplode lì. In produzione la tabella c'è e il
+-- vincolo entra; il nome è quello che Postgres dà al REFERENCES inline.
+DO $$
+BEGIN
+  IF to_regclass('"user"') IS NOT NULL
+     AND to_regclass('"user_campagna"') IS NOT NULL THEN
+    ALTER TABLE "user_campagna" DROP CONSTRAINT IF EXISTS "user_campagna_userId_fkey";
+    ALTER TABLE "user_campagna" ADD CONSTRAINT "user_campagna_userId_fkey"
+      FOREIGN KEY ("userId") REFERENCES "user" ("id") ON DELETE CASCADE;
+  END IF;
+END $$;
 --> statement-breakpoint
 -- Il riquadro chiede «iscritti per sorgente, ultimi 30 giorni»: l'indice è la
 -- sua scansione.

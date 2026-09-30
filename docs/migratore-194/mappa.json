@@ -1,20 +1,20 @@
 {
   "version": 1,
-  "commit": "9f1e08a5a50963d38296d21333ae268d24db5d01",
+  "commit": "cfbe936e096091bf8985d695e67879535f1161e8",
   "measures": {
-    "tables": 102,
-    "columns": 799,
+    "tables": 103,
+    "columns": 805,
     "multipleDdl": 438,
     "multipleIncludingSchema": 438,
     "conflictsDdl": 1,
     "conflictsIncludingSchema": 1,
-    "ddlStatements": 505,
+    "ddlStatements": 508,
     "outsideStatements": 309,
-    "outsideStatementsPercent": 61.18811881188119,
+    "outsideStatementsPercent": 60.826771653543304,
     "outsideColumns": 278,
-    "outsideColumnsPercent": 34.79349186483104,
+    "outsideColumnsPercent": 34.53416149068323,
     "futureStatements": 0,
-    "invisibleColumns": 286,
+    "invisibleColumns": 292,
     "files": [
       {
         "file": "src/db/schema.ts",
@@ -1578,13 +1578,13 @@
         "when": 1789335395265,
         "tag": "0018_libri_collaborativi",
         "breakpoints": true,
-        "hash": "6290cc6bc8cbafb8f5e1b9f4134fec452095e0ce24b9f133ac7b01af7fa1b117",
+        "hash": "5f5a84f1d7b19a6d825863033f5202f568ee4d0a5cc0d6b04faee6ae633328e7",
         "statements": [
           {
             "parent": "A",
             "file": "drizzle/0018_libri_collaborativi.sql",
             "line": 1,
-            "sql": "-- 0018 · voce 151/316 tB (lettera 391): i LIBRI COLLABORATIVI non muoiono più.\n-- La tappa A (285) teneva i libri in una mappa del processo, dichiarata\n-- effimera: un riavvio li cancellava. La tappa B li mette in riga: una riga\n-- per libro (il projectId È il libro), lo stato fuso {operazioni, pagine}\n-- in jsonb — la fusione resta nel nucleo puro, la riga la scrive la rotta\n-- dopo aver fuso. Idempotente. Applicata dal migratore 194.\n-- ⚠️ 0018 al ribase alla fusione (regola 6 del giro): il numero si riassesta\n-- se la fusione porta altre migrazioni prima.\nCREATE TABLE \"libro_collaborativo\" (\n\t\"id\" text PRIMARY KEY NOT NULL,\n\t\"stato\" jsonb NOT NULL,\n\t\"createdAt\" timestamp DEFAULT now() NOT NULL,\n\t\"updatedAt\" timestamp DEFAULT now() NOT NULL\n);",
+            "sql": "-- 0018 · voce 151/316 tB (lettera 391): i LIBRI COLLABORATIVI non muoiono più.\r\n-- La tappa A (285) teneva i libri in una mappa del processo, dichiarata\r\n-- effimera: un riavvio li cancellava. La tappa B li mette in riga: una riga\r\n-- per libro (il projectId È il libro), lo stato fuso {operazioni, pagine}\r\n-- in jsonb — la fusione resta nel nucleo puro, la riga la scrive la rotta\r\n-- dopo aver fuso. Idempotente. Applicata dal migratore 194.\r\n-- ⚠️ 0018 al ribase alla fusione (regola 6 del giro): il numero si riassesta\r\n-- se la fusione porta altre migrazioni prima.\r\nCREATE TABLE \"libro_collaborativo\" (\r\n\t\"id\" text PRIMARY KEY NOT NULL,\r\n\t\"stato\" jsonb NOT NULL,\r\n\t\"createdAt\" timestamp DEFAULT now() NOT NULL,\r\n\t\"updatedAt\" timestamp DEFAULT now() NOT NULL\r\n);",
             "owner": "0018_libri_collaborativi"
           }
         ]
@@ -1595,13 +1595,13 @@
         "when": 1789342811314,
         "tag": "0019_publicazione_provenienza",
         "breakpoints": true,
-        "hash": "90bc6fe9e4f718726fc73b059fd32a77487a5af1f19bd3eeb7a7827ab49c0e74",
+        "hash": "ba07ca26c6b22216eab003caba18b3691045e8a578ecfd5ad1a8af8c0c0595bc",
         "statements": [
           {
             "parent": "A",
             "file": "drizzle/0019_publicazione_provenienza.sql",
             "line": 1,
-            "sql": "-- 0019 · voce 190-r (lettera 393): la provenienza delle PUBBLICAZIONI.\n-- Il residuo della 297 (verdetto voce 190): le revisioni pubblicate di uno\n-- stile NON ereditavano la provenienza — la catena «da dove viene» si perdeva\n-- alla prima pubblicazione. La colonna eredita planner_style.sourcePublicationId\n-- alla creazione e a ogni revisione (la scrive la rotta publish). NULL =\n-- stile originale dell'autore. Idempotente. Applicata dal migratore 194.\n-- Rinumerata 0019 alla fusione (regola 6 del giro): la 391 è arrivata\n-- prima con la sua 0018 (libri collaborativi); prevId incatenato.\nALTER TABLE \"planner_style_publication\" ADD COLUMN IF NOT EXISTS \"sourcePublicationId\" text;",
+            "sql": "-- 0019 · voce 190-r (lettera 393): la provenienza delle PUBBLICAZIONI.\r\n-- Il residuo della 297 (verdetto voce 190): le revisioni pubblicate di uno\r\n-- stile NON ereditavano la provenienza — la catena «da dove viene» si perdeva\r\n-- alla prima pubblicazione. La colonna eredita planner_style.sourcePublicationId\r\n-- alla creazione e a ogni revisione (la scrive la rotta publish). NULL =\r\n-- stile originale dell'autore. Idempotente. Applicata dal migratore 194.\r\n-- Rinumerata 0019 alla fusione (regola 6 del giro): la 391 è arrivata\r\n-- prima con la sua 0018 (libri collaborativi); prevId incatenato.\r\nALTER TABLE \"planner_style_publication\" ADD COLUMN IF NOT EXISTS \"sourcePublicationId\" text;",
             "owner": "0019_publicazione_provenienza"
           }
         ]
@@ -1612,13 +1612,13 @@
         "when": 1789346662563,
         "tag": "0020_versioni_intenzione",
         "breakpoints": true,
-        "hash": "2cab8aec42009af5433df73aa73095230aab8ee46eb596ab106f038f277eafd7",
+        "hash": "455753ba42207bd34b7165985938534693fb50d1f9bee1f09f822c6e2e51fffe",
         "statements": [
           {
             "parent": "A",
             "file": "drizzle/0020_versioni_intenzione.sql",
             "line": 1,
-            "sql": "-- 0020 · voce 288-r (lettera 394): le VERSIONI ricordano l'intenzione.\n-- project_version salva anche unità di misura e densità: una versione aperta\n-- anni dopo si presenta con l'intenzione che aveva. Le versioni vecchie (NULL)\n-- ereditano l'intenzione attuale del progetto alla lettura — dichiarato.\n-- Idempotente (IF NOT EXISTS). Applicata dal migratore 194.\n-- Rinumerata 0020 alla fusione (regola 6): 0018 libri, 0019 provenienza, 0020 versioni.\nALTER TABLE \"project_version\" ADD COLUMN IF NOT EXISTS \"unitaMisura\" text;",
+            "sql": "-- 0020 · voce 288-r (lettera 394): le VERSIONI ricordano l'intenzione.\r\n-- project_version salva anche unità di misura e densità: una versione aperta\r\n-- anni dopo si presenta con l'intenzione che aveva. Le versioni vecchie (NULL)\r\n-- ereditano l'intenzione attuale del progetto alla lettura — dichiarato.\r\n-- Idempotente (IF NOT EXISTS). Applicata dal migratore 194.\r\n-- Rinumerata 0020 alla fusione (regola 6): 0018 libri, 0019 provenienza, 0020 versioni.\r\nALTER TABLE \"project_version\" ADD COLUMN IF NOT EXISTS \"unitaMisura\" text;",
             "owner": "0020_versioni_intenzione"
           },
           {
@@ -1651,6 +1651,37 @@
             "line": 18,
             "sql": "CREATE UNIQUE INDEX IF NOT EXISTS \"roadmap_revisione_unica\" ON \"roadmap_revisione\" (\"locale\", \"chiave\");",
             "owner": "0021_rilettura_roadmap"
+          }
+        ]
+      },
+      {
+        "idx": 22,
+        "version": "7",
+        "when": 1790732572652,
+        "tag": "0022_user_campagna",
+        "breakpoints": true,
+        "hash": "1b4123a41663bad20fc7c459ba7881b16e331df691f1ed64c1fcd2adc4a2af98",
+        "statements": [
+          {
+            "parent": "A",
+            "file": "drizzle/0022_user_campagna.sql",
+            "line": 1,
+            "sql": "-- 0022 · LETTERA 454 — VOCE 89: LA REGISTRAZIONE DELLA CAMPAGNA.\n-- Marco (21/9): SÌ alla tabella `user_campagna` (l'arresto della 443/461-bis).\n-- Una riga per iscritto con la provenienza del cookie: il riquadro Admin\n-- «Da dove arrivano» è una GROUP BY su questa tabella (30 giorni, per sorgente).\n-- I nomi delle colonne sono il mapping dei valori del cookie\n-- (s→sorgente, m→medio, c→campagna, r→riferimento — PROPOSTA-443).\n--\n-- ⚠️ Numero: sulla base di questo ramo il journal è contiguo fino a 0021 e il\n-- validatore esige indici sequenziali, quindi qui è 0022 — lo stesso numero\n-- portato dai rami 424-provenienza e 450-costo (non ancora fusi). Alla fusione\n-- vale la regola 6 del giro: rinumerazione e prevId incatenati.\n-- Idempotente. Applicata dal migratore 194 (rit 194): qui si scrive, NON si\n-- applica — nessuno script corre su produzione da questo ramo.\nCREATE TABLE IF NOT EXISTS \"user_campagna\" (\n  -- le quattro valori del cookie, già puliti dalla cattura (trim, niente\n  -- caratteri di controllo, 200 caratteri): qui non si ripulisce niente.\n  \"userId\" text PRIMARY KEY,\n  \"sorgente\" text,\n  \"medio\" text,\n  \"campagna\" text,\n  \"riferimento\" text,\n  \"creatoIl\" timestamp NOT NULL DEFAULT now()\n);",
+            "owner": "0022_user_campagna"
+          },
+          {
+            "parent": "A",
+            "file": "drizzle/0022_user_campagna.sql",
+            "line": 25,
+            "sql": "-- ── LA FK, IN UN DO CON LA GUARDIA ──\n-- Il replay legacy del migratore 194 e i banchi di deriva eseguono questa\n-- storia in un ordine (o su basi) in cui \"user\" può non esistere: senza la\n-- guardia il CREATE TABLE esplode lì. In produzione la tabella c'è e il\n-- vincolo entra; il nome è quello che Postgres dà al REFERENCES inline.\nDO $$\nBEGIN\n  IF to_regclass('\"user\"') IS NOT NULL\n     AND to_regclass('\"user_campagna\"') IS NOT NULL THEN\n    ALTER TABLE \"user_campagna\" DROP CONSTRAINT IF EXISTS \"user_campagna_userId_fkey\";\n    ALTER TABLE \"user_campagna\" ADD CONSTRAINT \"user_campagna_userId_fkey\"\n      FOREIGN KEY (\"userId\") REFERENCES \"user\" (\"id\") ON DELETE CASCADE;\n  END IF;\nEND $$;",
+            "owner": "0022_user_campagna"
+          },
+          {
+            "parent": "A",
+            "file": "drizzle/0022_user_campagna.sql",
+            "line": 40,
+            "sql": "-- Il riquadro chiede «iscritti per sorgente, ultimi 30 giorni»: l'indice è la\n-- sua scansione.\nCREATE INDEX IF NOT EXISTS \"user_campagna_creato_idx\"\n  ON \"user_campagna\" (\"creatoIl\" DESC);",
+            "owner": "0022_user_campagna"
           }
         ]
       }
@@ -2990,21 +3021,21 @@
         "parent": "A",
         "file": "drizzle/0018_libri_collaborativi.sql",
         "line": 1,
-        "sql": "-- 0018 · voce 151/316 tB (lettera 391): i LIBRI COLLABORATIVI non muoiono più.\n-- La tappa A (285) teneva i libri in una mappa del processo, dichiarata\n-- effimera: un riavvio li cancellava. La tappa B li mette in riga: una riga\n-- per libro (il projectId È il libro), lo stato fuso {operazioni, pagine}\n-- in jsonb — la fusione resta nel nucleo puro, la riga la scrive la rotta\n-- dopo aver fuso. Idempotente. Applicata dal migratore 194.\n-- ⚠️ 0018 al ribase alla fusione (regola 6 del giro): il numero si riassesta\n-- se la fusione porta altre migrazioni prima.\nCREATE TABLE \"libro_collaborativo\" (\n\t\"id\" text PRIMARY KEY NOT NULL,\n\t\"stato\" jsonb NOT NULL,\n\t\"createdAt\" timestamp DEFAULT now() NOT NULL,\n\t\"updatedAt\" timestamp DEFAULT now() NOT NULL\n);",
+        "sql": "-- 0018 · voce 151/316 tB (lettera 391): i LIBRI COLLABORATIVI non muoiono più.\r\n-- La tappa A (285) teneva i libri in una mappa del processo, dichiarata\r\n-- effimera: un riavvio li cancellava. La tappa B li mette in riga: una riga\r\n-- per libro (il projectId È il libro), lo stato fuso {operazioni, pagine}\r\n-- in jsonb — la fusione resta nel nucleo puro, la riga la scrive la rotta\r\n-- dopo aver fuso. Idempotente. Applicata dal migratore 194.\r\n-- ⚠️ 0018 al ribase alla fusione (regola 6 del giro): il numero si riassesta\r\n-- se la fusione porta altre migrazioni prima.\r\nCREATE TABLE \"libro_collaborativo\" (\r\n\t\"id\" text PRIMARY KEY NOT NULL,\r\n\t\"stato\" jsonb NOT NULL,\r\n\t\"createdAt\" timestamp DEFAULT now() NOT NULL,\r\n\t\"updatedAt\" timestamp DEFAULT now() NOT NULL\r\n);",
         "owner": "0018_libri_collaborativi"
       },
       {
         "parent": "A",
         "file": "drizzle/0019_publicazione_provenienza.sql",
         "line": 1,
-        "sql": "-- 0019 · voce 190-r (lettera 393): la provenienza delle PUBBLICAZIONI.\n-- Il residuo della 297 (verdetto voce 190): le revisioni pubblicate di uno\n-- stile NON ereditavano la provenienza — la catena «da dove viene» si perdeva\n-- alla prima pubblicazione. La colonna eredita planner_style.sourcePublicationId\n-- alla creazione e a ogni revisione (la scrive la rotta publish). NULL =\n-- stile originale dell'autore. Idempotente. Applicata dal migratore 194.\n-- Rinumerata 0019 alla fusione (regola 6 del giro): la 391 è arrivata\n-- prima con la sua 0018 (libri collaborativi); prevId incatenato.\nALTER TABLE \"planner_style_publication\" ADD COLUMN IF NOT EXISTS \"sourcePublicationId\" text;",
+        "sql": "-- 0019 · voce 190-r (lettera 393): la provenienza delle PUBBLICAZIONI.\r\n-- Il residuo della 297 (verdetto voce 190): le revisioni pubblicate di uno\r\n-- stile NON ereditavano la provenienza — la catena «da dove viene» si perdeva\r\n-- alla prima pubblicazione. La colonna eredita planner_style.sourcePublicationId\r\n-- alla creazione e a ogni revisione (la scrive la rotta publish). NULL =\r\n-- stile originale dell'autore. Idempotente. Applicata dal migratore 194.\r\n-- Rinumerata 0019 alla fusione (regola 6 del giro): la 391 è arrivata\r\n-- prima con la sua 0018 (libri collaborativi); prevId incatenato.\r\nALTER TABLE \"planner_style_publication\" ADD COLUMN IF NOT EXISTS \"sourcePublicationId\" text;",
         "owner": "0019_publicazione_provenienza"
       },
       {
         "parent": "A",
         "file": "drizzle/0020_versioni_intenzione.sql",
         "line": 1,
-        "sql": "-- 0020 · voce 288-r (lettera 394): le VERSIONI ricordano l'intenzione.\n-- project_version salva anche unità di misura e densità: una versione aperta\n-- anni dopo si presenta con l'intenzione che aveva. Le versioni vecchie (NULL)\n-- ereditano l'intenzione attuale del progetto alla lettura — dichiarato.\n-- Idempotente (IF NOT EXISTS). Applicata dal migratore 194.\n-- Rinumerata 0020 alla fusione (regola 6): 0018 libri, 0019 provenienza, 0020 versioni.\nALTER TABLE \"project_version\" ADD COLUMN IF NOT EXISTS \"unitaMisura\" text;",
+        "sql": "-- 0020 · voce 288-r (lettera 394): le VERSIONI ricordano l'intenzione.\r\n-- project_version salva anche unità di misura e densità: una versione aperta\r\n-- anni dopo si presenta con l'intenzione che aveva. Le versioni vecchie (NULL)\r\n-- ereditano l'intenzione attuale del progetto alla lettura — dichiarato.\r\n-- Idempotente (IF NOT EXISTS). Applicata dal migratore 194.\r\n-- Rinumerata 0020 alla fusione (regola 6): 0018 libri, 0019 provenienza, 0020 versioni.\r\nALTER TABLE \"project_version\" ADD COLUMN IF NOT EXISTS \"unitaMisura\" text;",
         "owner": "0020_versioni_intenzione"
       },
       {
@@ -3027,6 +3058,27 @@
         "line": 18,
         "sql": "CREATE UNIQUE INDEX IF NOT EXISTS \"roadmap_revisione_unica\" ON \"roadmap_revisione\" (\"locale\", \"chiave\");",
         "owner": "0021_rilettura_roadmap"
+      },
+      {
+        "parent": "A",
+        "file": "drizzle/0022_user_campagna.sql",
+        "line": 1,
+        "sql": "-- 0022 · LETTERA 454 — VOCE 89: LA REGISTRAZIONE DELLA CAMPAGNA.\n-- Marco (21/9): SÌ alla tabella `user_campagna` (l'arresto della 443/461-bis).\n-- Una riga per iscritto con la provenienza del cookie: il riquadro Admin\n-- «Da dove arrivano» è una GROUP BY su questa tabella (30 giorni, per sorgente).\n-- I nomi delle colonne sono il mapping dei valori del cookie\n-- (s→sorgente, m→medio, c→campagna, r→riferimento — PROPOSTA-443).\n--\n-- ⚠️ Numero: sulla base di questo ramo il journal è contiguo fino a 0021 e il\n-- validatore esige indici sequenziali, quindi qui è 0022 — lo stesso numero\n-- portato dai rami 424-provenienza e 450-costo (non ancora fusi). Alla fusione\n-- vale la regola 6 del giro: rinumerazione e prevId incatenati.\n-- Idempotente. Applicata dal migratore 194 (rit 194): qui si scrive, NON si\n-- applica — nessuno script corre su produzione da questo ramo.\nCREATE TABLE IF NOT EXISTS \"user_campagna\" (\n  -- le quattro valori del cookie, già puliti dalla cattura (trim, niente\n  -- caratteri di controllo, 200 caratteri): qui non si ripulisce niente.\n  \"userId\" text PRIMARY KEY,\n  \"sorgente\" text,\n  \"medio\" text,\n  \"campagna\" text,\n  \"riferimento\" text,\n  \"creatoIl\" timestamp NOT NULL DEFAULT now()\n);",
+        "owner": "0022_user_campagna"
+      },
+      {
+        "parent": "A",
+        "file": "drizzle/0022_user_campagna.sql",
+        "line": 25,
+        "sql": "-- ── LA FK, IN UN DO CON LA GUARDIA ──\n-- Il replay legacy del migratore 194 e i banchi di deriva eseguono questa\n-- storia in un ordine (o su basi) in cui \"user\" può non esistere: senza la\n-- guardia il CREATE TABLE esplode lì. In produzione la tabella c'è e il\n-- vincolo entra; il nome è quello che Postgres dà al REFERENCES inline.\nDO $$\nBEGIN\n  IF to_regclass('\"user\"') IS NOT NULL\n     AND to_regclass('\"user_campagna\"') IS NOT NULL THEN\n    ALTER TABLE \"user_campagna\" DROP CONSTRAINT IF EXISTS \"user_campagna_userId_fkey\";\n    ALTER TABLE \"user_campagna\" ADD CONSTRAINT \"user_campagna_userId_fkey\"\n      FOREIGN KEY (\"userId\") REFERENCES \"user\" (\"id\") ON DELETE CASCADE;\n  END IF;\nEND $$;",
+        "owner": "0022_user_campagna"
+      },
+      {
+        "parent": "A",
+        "file": "drizzle/0022_user_campagna.sql",
+        "line": 40,
+        "sql": "-- Il riquadro chiede «iscritti per sorgente, ultimi 30 giorni»: l'indice è la\n-- sua scansione.\nCREATE INDEX IF NOT EXISTS \"user_campagna_creato_idx\"\n  ON \"user_campagna\" (\"creatoIl\" DESC);",
+        "owner": "0022_user_campagna"
       },
       {
         "parent": "B",
@@ -5513,6 +5565,11 @@
       {
         "schema": "public",
         "name": "roadmap_revisione",
+        "parent": "A"
+      },
+      {
+        "schema": "public",
+        "name": "user_campagna",
         "parent": "A"
       },
       {
@@ -17184,6 +17241,96 @@
       },
       {
         "schema": "public",
+        "table": "user_campagna",
+        "name": "campagna",
+        "type": "text",
+        "declaredType": "text",
+        "nullable": true,
+        "default": null,
+        "constraints": "text",
+        "primary": false,
+        "parent": "A",
+        "file": "drizzle/0022_user_campagna.sql",
+        "line": 20,
+        "owner": "0022_user_campagna"
+      },
+      {
+        "schema": "public",
+        "table": "user_campagna",
+        "name": "creatoIl",
+        "type": "timestamp without time zone",
+        "declaredType": "timestamp",
+        "nullable": false,
+        "default": "now()",
+        "constraints": "timestamp NOT NULL DEFAULT now ( )",
+        "primary": false,
+        "parent": "A",
+        "file": "drizzle/0022_user_campagna.sql",
+        "line": 22,
+        "owner": "0022_user_campagna"
+      },
+      {
+        "schema": "public",
+        "table": "user_campagna",
+        "name": "medio",
+        "type": "text",
+        "declaredType": "text",
+        "nullable": true,
+        "default": null,
+        "constraints": "text",
+        "primary": false,
+        "parent": "A",
+        "file": "drizzle/0022_user_campagna.sql",
+        "line": 19,
+        "owner": "0022_user_campagna"
+      },
+      {
+        "schema": "public",
+        "table": "user_campagna",
+        "name": "riferimento",
+        "type": "text",
+        "declaredType": "text",
+        "nullable": true,
+        "default": null,
+        "constraints": "text",
+        "primary": false,
+        "parent": "A",
+        "file": "drizzle/0022_user_campagna.sql",
+        "line": 21,
+        "owner": "0022_user_campagna"
+      },
+      {
+        "schema": "public",
+        "table": "user_campagna",
+        "name": "sorgente",
+        "type": "text",
+        "declaredType": "text",
+        "nullable": true,
+        "default": null,
+        "constraints": "text",
+        "primary": false,
+        "parent": "A",
+        "file": "drizzle/0022_user_campagna.sql",
+        "line": 18,
+        "owner": "0022_user_campagna"
+      },
+      {
+        "schema": "public",
+        "table": "user_campagna",
+        "name": "userId",
+        "type": "text",
+        "declaredType": "text",
+        "nullable": false,
+        "default": null,
+        "constraints": "text PRIMARY KEY",
+        "primary": true,
+        "parent": "A",
+        "file": "drizzle/0022_user_campagna.sql",
+        "line": 17,
+        "owner": "0022_user_campagna"
+      },
+      {
+        "schema": "public",
         "table": "user_file",
         "name": "chiave",
         "type": "text",
@@ -25943,6 +26090,96 @@
         "file": "drizzle/0021_rilettura_roadmap.sql",
         "line": 16,
         "owner": "0021_rilettura_roadmap"
+      },
+      {
+        "schema": "public",
+        "table": "user_campagna",
+        "name": "userId",
+        "type": "text",
+        "declaredType": "text",
+        "nullable": false,
+        "default": null,
+        "constraints": "text PRIMARY KEY",
+        "primary": true,
+        "parent": "A",
+        "file": "drizzle/0022_user_campagna.sql",
+        "line": 17,
+        "owner": "0022_user_campagna"
+      },
+      {
+        "schema": "public",
+        "table": "user_campagna",
+        "name": "sorgente",
+        "type": "text",
+        "declaredType": "text",
+        "nullable": true,
+        "default": null,
+        "constraints": "text",
+        "primary": false,
+        "parent": "A",
+        "file": "drizzle/0022_user_campagna.sql",
+        "line": 18,
+        "owner": "0022_user_campagna"
+      },
+      {
+        "schema": "public",
+        "table": "user_campagna",
+        "name": "medio",
+        "type": "text",
+        "declaredType": "text",
+        "nullable": true,
+        "default": null,
+        "constraints": "text",
+        "primary": false,
+        "parent": "A",
+        "file": "drizzle/0022_user_campagna.sql",
+        "line": 19,
+        "owner": "0022_user_campagna"
+      },
+      {
+        "schema": "public",
+        "table": "user_campagna",
+        "name": "campagna",
+        "type": "text",
+        "declaredType": "text",
+        "nullable": true,
+        "default": null,
+        "constraints": "text",
+        "primary": false,
+        "parent": "A",
+        "file": "drizzle/0022_user_campagna.sql",
+        "line": 20,
+        "owner": "0022_user_campagna"
+      },
+      {
+        "schema": "public",
+        "table": "user_campagna",
+        "name": "riferimento",
+        "type": "text",
+        "declaredType": "text",
+        "nullable": true,
+        "default": null,
+        "constraints": "text",
+        "primary": false,
+        "parent": "A",
+        "file": "drizzle/0022_user_campagna.sql",
+        "line": 21,
+        "owner": "0022_user_campagna"
+      },
+      {
+        "schema": "public",
+        "table": "user_campagna",
+        "name": "creatoIl",
+        "type": "timestamp without time zone",
+        "declaredType": "timestamp",
+        "nullable": false,
+        "default": "now()",
+        "constraints": "timestamp NOT NULL DEFAULT now ( )",
+        "primary": false,
+        "parent": "A",
+        "file": "drizzle/0022_user_campagna.sql",
+        "line": 22,
+        "owner": "0022_user_campagna"
       },
       {
         "schema": "public",
@@ -63927,6 +64164,138 @@
         "conflict": false
       },
       {
+        "column": "public.user_campagna.campagna",
+        "parents": [
+          {
+            "schema": "public",
+            "table": "user_campagna",
+            "name": "campagna",
+            "type": "text",
+            "declaredType": "text",
+            "nullable": true,
+            "default": null,
+            "constraints": "text",
+            "primary": false,
+            "parent": "A",
+            "file": "drizzle/0022_user_campagna.sql",
+            "line": 20,
+            "owner": "0022_user_campagna"
+          }
+        ],
+        "multiple": false,
+        "conflict": false
+      },
+      {
+        "column": "public.user_campagna.creatoIl",
+        "parents": [
+          {
+            "schema": "public",
+            "table": "user_campagna",
+            "name": "creatoIl",
+            "type": "timestamp without time zone",
+            "declaredType": "timestamp",
+            "nullable": false,
+            "default": "now()",
+            "constraints": "timestamp NOT NULL DEFAULT now ( )",
+            "primary": false,
+            "parent": "A",
+            "file": "drizzle/0022_user_campagna.sql",
+            "line": 22,
+            "owner": "0022_user_campagna"
+          }
+        ],
+        "multiple": false,
+        "conflict": false
+      },
+      {
+        "column": "public.user_campagna.medio",
+        "parents": [
+          {
+            "schema": "public",
+            "table": "user_campagna",
+            "name": "medio",
+            "type": "text",
+            "declaredType": "text",
+            "nullable": true,
+            "default": null,
+            "constraints": "text",
+            "primary": false,
+            "parent": "A",
+            "file": "drizzle/0022_user_campagna.sql",
+            "line": 19,
+            "owner": "0022_user_campagna"
+          }
+        ],
+        "multiple": false,
+        "conflict": false
+      },
+      {
+        "column": "public.user_campagna.riferimento",
+        "parents": [
+          {
+            "schema": "public",
+            "table": "user_campagna",
+            "name": "riferimento",
+            "type": "text",
+            "declaredType": "text",
+            "nullable": true,
+            "default": null,
+            "constraints": "text",
+            "primary": false,
+            "parent": "A",
+            "file": "drizzle/0022_user_campagna.sql",
+            "line": 21,
+            "owner": "0022_user_campagna"
+          }
+        ],
+        "multiple": false,
+        "conflict": false
+      },
+      {
+        "column": "public.user_campagna.sorgente",
+        "parents": [
+          {
+            "schema": "public",
+            "table": "user_campagna",
+            "name": "sorgente",
+            "type": "text",
+            "declaredType": "text",
+            "nullable": true,
+            "default": null,
+            "constraints": "text",
+            "primary": false,
+            "parent": "A",
+            "file": "drizzle/0022_user_campagna.sql",
+            "line": 18,
+            "owner": "0022_user_campagna"
+          }
+        ],
+        "multiple": false,
+        "conflict": false
+      },
+      {
+        "column": "public.user_campagna.userId",
+        "parents": [
+          {
+            "schema": "public",
+            "table": "user_campagna",
+            "name": "userId",
+            "type": "text",
+            "declaredType": "text",
+            "nullable": false,
+            "default": null,
+            "constraints": "text PRIMARY KEY",
+            "primary": true,
+            "parent": "A",
+            "file": "drizzle/0022_user_campagna.sql",
+            "line": 17,
+            "owner": "0022_user_campagna"
+          }
+        ],
+        "multiple": false,
+        "conflict": false
+      },
+      {
         "column": "public.user_file.chiave",
         "parents": [
           {
@@ -98460,6 +98829,138 @@
       "conflict": false
     },
     {
+      "column": "public.user_campagna.campagna",
+      "declarations": [
+        {
+          "schema": "public",
+          "table": "user_campagna",
+          "name": "campagna",
+          "type": "text",
+          "declaredType": "text",
+          "nullable": true,
+          "default": null,
+          "constraints": "text",
+          "primary": false,
+          "parent": "A",
+          "file": "drizzle/0022_user_campagna.sql",
+          "line": 20,
+          "owner": "0022_user_campagna"
+        }
+      ],
+      "multiple": false,
+      "conflict": false
+    },
+    {
+      "column": "public.user_campagna.creatoIl",
+      "declarations": [
+        {
+          "schema": "public",
+          "table": "user_campagna",
+          "name": "creatoIl",
+          "type": "timestamp without time zone",
+          "declaredType": "timestamp",
+          "nullable": false,
+          "default": "now()",
+          "constraints": "timestamp NOT NULL DEFAULT now ( )",
+          "primary": false,
+          "parent": "A",
+          "file": "drizzle/0022_user_campagna.sql",
+          "line": 22,
+          "owner": "0022_user_campagna"
+        }
+      ],
+      "multiple": false,
+      "conflict": false
+    },
+    {
+      "column": "public.user_campagna.medio",
+      "declarations": [
+        {
+          "schema": "public",
+          "table": "user_campagna",
+          "name": "medio",
+          "type": "text",
+          "declaredType": "text",
+          "nullable": true,
+          "default": null,
+          "constraints": "text",
+          "primary": false,
+          "parent": "A",
+          "file": "drizzle/0022_user_campagna.sql",
+          "line": 19,
+          "owner": "0022_user_campagna"
+        }
+      ],
+      "multiple": false,
+      "conflict": false
+    },
+    {
+      "column": "public.user_campagna.riferimento",
+      "declarations": [
+        {
+          "schema": "public",
+          "table": "user_campagna",
+          "name": "riferimento",
+          "type": "text",
+          "declaredType": "text",
+          "nullable": true,
+          "default": null,
+          "constraints": "text",
+          "primary": false,
+          "parent": "A",
+          "file": "drizzle/0022_user_campagna.sql",
+          "line": 21,
+          "owner": "0022_user_campagna"
+        }
+      ],
+      "multiple": false,
+      "conflict": false
+    },
+    {
+      "column": "public.user_campagna.sorgente",
+      "declarations": [
+        {
+          "schema": "public",
+          "table": "user_campagna",
+          "name": "sorgente",
+          "type": "text",
+          "declaredType": "text",
+          "nullable": true,
+          "default": null,
+          "constraints": "text",
+          "primary": false,
+          "parent": "A",
+          "file": "drizzle/0022_user_campagna.sql",
+          "line": 18,
+          "owner": "0022_user_campagna"
+        }
+      ],
+      "multiple": false,
+      "conflict": false
+    },
+    {
+      "column": "public.user_campagna.userId",
+      "declarations": [
+        {
+          "schema": "public",
+          "table": "user_campagna",
+          "name": "userId",
+          "type": "text",
+          "declaredType": "text",
+          "nullable": false,
+          "default": null,
+          "constraints": "text PRIMARY KEY",
+          "primary": true,
+          "parent": "A",
+          "file": "drizzle/0022_user_campagna.sql",
+          "line": 17,
+          "owner": "0022_user_campagna"
+        }
+      ],
+      "multiple": false,
+      "conflict": false
+    },
+    {
       "column": "public.user_file.chiave",
       "declarations": [
         {
@@ -104235,6 +104736,42 @@
       "action": "gia nello snapshot: vedi SQL generato"
     },
     {
+      "column": "public.user_campagna.campagna",
+      "snapshot": false,
+      "schema": false,
+      "action": "invisibile: nessuna istruzione"
+    },
+    {
+      "column": "public.user_campagna.creatoIl",
+      "snapshot": false,
+      "schema": false,
+      "action": "invisibile: nessuna istruzione"
+    },
+    {
+      "column": "public.user_campagna.medio",
+      "snapshot": false,
+      "schema": false,
+      "action": "invisibile: nessuna istruzione"
+    },
+    {
+      "column": "public.user_campagna.riferimento",
+      "snapshot": false,
+      "schema": false,
+      "action": "invisibile: nessuna istruzione"
+    },
+    {
+      "column": "public.user_campagna.sorgente",
+      "snapshot": false,
+      "schema": false,
+      "action": "invisibile: nessuna istruzione"
+    },
+    {
+      "column": "public.user_campagna.userId",
+      "snapshot": false,
+      "schema": false,
+      "action": "invisibile: nessuna istruzione"
+    },
+    {
       "column": "public.user_file.chiave",
       "snapshot": false,
       "schema": false,
@@ -106533,7 +107070,7 @@
       },
       {
         "parent": "A",
-        "sql": "-- 0018 · voce 151/316 tB (lettera 391): i LIBRI COLLABORATIVI non muoiono più.\n-- La tappa A (285) teneva i libri in una mappa del processo, dichiarata\n-- effimera: un riavvio li cancellava. La tappa B li mette in riga: una riga\n-- per libro (il projectId È il libro), lo stato fuso {operazioni, pagine}\n-- in jsonb — la fusione resta nel nucleo puro, la riga la scrive la rotta\n-- dopo aver fuso. Idempotente. Applicata dal migratore 194.\n-- ⚠️ 0018 al ribase alla fusione (regola 6 del giro): il numero si riassesta\n-- se la fusione porta altre migrazioni prima.\nCREATE TABLE \"libro_collaborativo\" (\n\t\"id\" text PRIMARY KEY NOT NULL,\n\t\"stato\" jsonb NOT NULL,\n\t\"createdAt\" timestamp DEFAULT now() NOT NULL,\n\t\"updatedAt\" timestamp DEFAULT now() NOT NULL\n);",
+        "sql": "-- 0018 · voce 151/316 tB (lettera 391): i LIBRI COLLABORATIVI non muoiono più.\r\n-- La tappa A (285) teneva i libri in una mappa del processo, dichiarata\r\n-- effimera: un riavvio li cancellava. La tappa B li mette in riga: una riga\r\n-- per libro (il projectId È il libro), lo stato fuso {operazioni, pagine}\r\n-- in jsonb — la fusione resta nel nucleo puro, la riga la scrive la rotta\r\n-- dopo aver fuso. Idempotente. Applicata dal migratore 194.\r\n-- ⚠️ 0018 al ribase alla fusione (regola 6 del giro): il numero si riassesta\r\n-- se la fusione porta altre migrazioni prima.\r\nCREATE TABLE \"libro_collaborativo\" (\r\n\t\"id\" text PRIMARY KEY NOT NULL,\r\n\t\"stato\" jsonb NOT NULL,\r\n\t\"createdAt\" timestamp DEFAULT now() NOT NULL,\r\n\t\"updatedAt\" timestamp DEFAULT now() NOT NULL\r\n);",
         "ddl": true,
         "source": [
           {
@@ -106544,7 +107081,7 @@
       },
       {
         "parent": "A",
-        "sql": "-- 0019 · voce 190-r (lettera 393): la provenienza delle PUBBLICAZIONI.\n-- Il residuo della 297 (verdetto voce 190): le revisioni pubblicate di uno\n-- stile NON ereditavano la provenienza — la catena «da dove viene» si perdeva\n-- alla prima pubblicazione. La colonna eredita planner_style.sourcePublicationId\n-- alla creazione e a ogni revisione (la scrive la rotta publish). NULL =\n-- stile originale dell'autore. Idempotente. Applicata dal migratore 194.\n-- Rinumerata 0019 alla fusione (regola 6 del giro): la 391 è arrivata\n-- prima con la sua 0018 (libri collaborativi); prevId incatenato.\nALTER TABLE \"planner_style_publication\" ADD COLUMN IF NOT EXISTS \"sourcePublicationId\" text;",
+        "sql": "-- 0019 · voce 190-r (lettera 393): la provenienza delle PUBBLICAZIONI.\r\n-- Il residuo della 297 (verdetto voce 190): le revisioni pubblicate di uno\r\n-- stile NON ereditavano la provenienza — la catena «da dove viene» si perdeva\r\n-- alla prima pubblicazione. La colonna eredita planner_style.sourcePublicationId\r\n-- alla creazione e a ogni revisione (la scrive la rotta publish). NULL =\r\n-- stile originale dell'autore. Idempotente. Applicata dal migratore 194.\r\n-- Rinumerata 0019 alla fusione (regola 6 del giro): la 391 è arrivata\r\n-- prima con la sua 0018 (libri collaborativi); prevId incatenato.\r\nALTER TABLE \"planner_style_publication\" ADD COLUMN IF NOT EXISTS \"sourcePublicationId\" text;",
         "ddl": true,
         "source": [
           {
@@ -106555,7 +107092,7 @@
       },
       {
         "parent": "A",
-        "sql": "-- 0020 · voce 288-r (lettera 394): le VERSIONI ricordano l'intenzione.\n-- project_version salva anche unità di misura e densità: una versione aperta\n-- anni dopo si presenta con l'intenzione che aveva. Le versioni vecchie (NULL)\n-- ereditano l'intenzione attuale del progetto alla lettura — dichiarato.\n-- Idempotente (IF NOT EXISTS). Applicata dal migratore 194.\n-- Rinumerata 0020 alla fusione (regola 6): 0018 libri, 0019 provenienza, 0020 versioni.\nALTER TABLE \"project_version\" ADD COLUMN IF NOT EXISTS \"unitaMisura\" text;",
+        "sql": "-- 0020 · voce 288-r (lettera 394): le VERSIONI ricordano l'intenzione.\r\n-- project_version salva anche unità di misura e densità: una versione aperta\r\n-- anni dopo si presenta con l'intenzione che aveva. Le versioni vecchie (NULL)\r\n-- ereditano l'intenzione attuale del progetto alla lettura — dichiarato.\r\n-- Idempotente (IF NOT EXISTS). Applicata dal migratore 194.\r\n-- Rinumerata 0020 alla fusione (regola 6): 0018 libri, 0019 provenienza, 0020 versioni.\r\nALTER TABLE \"project_version\" ADD COLUMN IF NOT EXISTS \"unitaMisura\" text;",
         "ddl": true,
         "source": [
           {
@@ -106594,6 +107131,39 @@
           {
             "file": "drizzle/0021_rilettura_roadmap.sql",
             "line": 18
+          }
+        ]
+      },
+      {
+        "parent": "A",
+        "sql": "-- 0022 · LETTERA 454 — VOCE 89: LA REGISTRAZIONE DELLA CAMPAGNA.\n-- Marco (21/9): SÌ alla tabella `user_campagna` (l'arresto della 443/461-bis).\n-- Una riga per iscritto con la provenienza del cookie: il riquadro Admin\n-- «Da dove arrivano» è una GROUP BY su questa tabella (30 giorni, per sorgente).\n-- I nomi delle colonne sono il mapping dei valori del cookie\n-- (s→sorgente, m→medio, c→campagna, r→riferimento — PROPOSTA-443).\n--\n-- ⚠️ Numero: sulla base di questo ramo il journal è contiguo fino a 0021 e il\n-- validatore esige indici sequenziali, quindi qui è 0022 — lo stesso numero\n-- portato dai rami 424-provenienza e 450-costo (non ancora fusi). Alla fusione\n-- vale la regola 6 del giro: rinumerazione e prevId incatenati.\n-- Idempotente. Applicata dal migratore 194 (rit 194): qui si scrive, NON si\n-- applica — nessuno script corre su produzione da questo ramo.\nCREATE TABLE IF NOT EXISTS \"user_campagna\" (\n  -- le quattro valori del cookie, già puliti dalla cattura (trim, niente\n  -- caratteri di controllo, 200 caratteri): qui non si ripulisce niente.\n  \"userId\" text PRIMARY KEY,\n  \"sorgente\" text,\n  \"medio\" text,\n  \"campagna\" text,\n  \"riferimento\" text,\n  \"creatoIl\" timestamp NOT NULL DEFAULT now()\n);",
+        "ddl": true,
+        "source": [
+          {
+            "file": "drizzle/0022_user_campagna.sql",
+            "line": 1
+          }
+        ]
+      },
+      {
+        "parent": "A",
+        "sql": "-- ── LA FK, IN UN DO CON LA GUARDIA ──\n-- Il replay legacy del migratore 194 e i banchi di deriva eseguono questa\n-- storia in un ordine (o su basi) in cui \"user\" può non esistere: senza la\n-- guardia il CREATE TABLE esplode lì. In produzione la tabella c'è e il\n-- vincolo entra; il nome è quello che Postgres dà al REFERENCES inline.\nDO $$\nBEGIN\n  IF to_regclass('\"user\"') IS NOT NULL\n     AND to_regclass('\"user_campagna\"') IS NOT NULL THEN\n    ALTER TABLE \"user_campagna\" DROP CONSTRAINT IF EXISTS \"user_campagna_userId_fkey\";\n    ALTER TABLE \"user_campagna\" ADD CONSTRAINT \"user_campagna_userId_fkey\"\n      FOREIGN KEY (\"userId\") REFERENCES \"user\" (\"id\") ON DELETE CASCADE;\n  END IF;\nEND $$;",
+        "ddl": true,
+        "source": [
+          {
+            "file": "drizzle/0022_user_campagna.sql",
+            "line": 25
+          }
+        ]
+      },
+      {
+        "parent": "A",
+        "sql": "-- Il riquadro chiede «iscritti per sorgente, ultimi 30 giorni»: l'indice è la\n-- sua scansione.\nCREATE INDEX IF NOT EXISTS \"user_campagna_creato_idx\"\n  ON \"user_campagna\" (\"creatoIl\" DESC);",
+        "ddl": true,
+        "source": [
+          {
+            "file": "drizzle/0022_user_campagna.sql",
+            "line": 40
           }
         ]
       },
@@ -111261,6 +111831,11 @@
             },
             {
               "schema": "public",
+              "name": "user_campagna",
+              "kind": "BASE TABLE"
+            },
+            {
+              "schema": "public",
               "name": "user_safety",
               "kind": "BASE TABLE"
             },
@@ -119994,6 +120569,108 @@
             },
             {
               "schema": "public",
+              "table": "user_campagna",
+              "name": "campagna",
+              "type": "text",
+              "udt": "text",
+              "nullable": true,
+              "default": null,
+              "length": null,
+              "precision": null,
+              "scale": null,
+              "datetimePrecision": null,
+              "identity": "NO",
+              "generated": "NEVER",
+              "expression": null,
+              "collation": null
+            },
+            {
+              "schema": "public",
+              "table": "user_campagna",
+              "name": "creatoIl",
+              "type": "timestamp without time zone",
+              "udt": "timestamp",
+              "nullable": false,
+              "default": "now()",
+              "length": null,
+              "precision": null,
+              "scale": null,
+              "datetimePrecision": 6,
+              "identity": "NO",
+              "generated": "NEVER",
+              "expression": null,
+              "collation": null
+            },
+            {
+              "schema": "public",
+              "table": "user_campagna",
+              "name": "medio",
+              "type": "text",
+              "udt": "text",
+              "nullable": true,
+              "default": null,
+              "length": null,
+              "precision": null,
+              "scale": null,
+              "datetimePrecision": null,
+              "identity": "NO",
+              "generated": "NEVER",
+              "expression": null,
+              "collation": null
+            },
+            {
+              "schema": "public",
+              "table": "user_campagna",
+              "name": "riferimento",
+              "type": "text",
+              "udt": "text",
+              "nullable": true,
+              "default": null,
+              "length": null,
+              "precision": null,
+              "scale": null,
+              "datetimePrecision": null,
+              "identity": "NO",
+              "generated": "NEVER",
+              "expression": null,
+              "collation": null
+            },
+            {
+              "schema": "public",
+              "table": "user_campagna",
+              "name": "sorgente",
+              "type": "text",
+              "udt": "text",
+              "nullable": true,
+              "default": null,
+              "length": null,
+              "precision": null,
+              "scale": null,
+              "datetimePrecision": null,
+              "identity": "NO",
+              "generated": "NEVER",
+              "expression": null,
+              "collation": null
+            },
+            {
+              "schema": "public",
+              "table": "user_campagna",
+              "name": "userId",
+              "type": "text",
+              "udt": "text",
+              "nullable": false,
+              "default": null,
+              "length": null,
+              "precision": null,
+              "scale": null,
+              "datetimePrecision": null,
+              "identity": "NO",
+              "generated": "NEVER",
+              "expression": null,
+              "collation": null
+            },
+            {
+              "schema": "public",
               "table": "user_safety",
               "name": "createdAt",
               "type": "timestamp without time zone",
@@ -125142,6 +125819,46 @@
             },
             {
               "schema": "public",
+              "table": "user_campagna",
+              "name": "user_campagna_creatoIl_not_null",
+              "kind": "n",
+              "definition": "NOT NULL \"creatoIl\"",
+              "validated": true,
+              "deferrable": false,
+              "deferred": false
+            },
+            {
+              "schema": "public",
+              "table": "user_campagna",
+              "name": "user_campagna_pkey",
+              "kind": "p",
+              "definition": "PRIMARY KEY (\"userId\")",
+              "validated": true,
+              "deferrable": false,
+              "deferred": false
+            },
+            {
+              "schema": "public",
+              "table": "user_campagna",
+              "name": "user_campagna_userId_fkey",
+              "kind": "f",
+              "definition": "FOREIGN KEY (\"userId\") REFERENCES \"user\"(id) ON DELETE CASCADE",
+              "validated": true,
+              "deferrable": false,
+              "deferred": false
+            },
+            {
+              "schema": "public",
+              "table": "user_campagna",
+              "name": "user_campagna_userId_not_null",
+              "kind": "n",
+              "definition": "NOT NULL \"userId\"",
+              "validated": true,
+              "deferrable": false,
+              "deferred": false
+            },
+            {
+              "schema": "public",
               "table": "user_safety",
               "name": "user_safety_createdAt_not_null",
               "kind": "n",
@@ -126356,6 +127073,22 @@
             },
             {
               "schema": "public",
+              "table": "user_campagna",
+              "name": "user_campagna_creato_idx",
+              "definition": "CREATE INDEX user_campagna_creato_idx ON public.user_campagna USING btree (\"creatoIl\" DESC)",
+              "valid": true,
+              "ready": true
+            },
+            {
+              "schema": "public",
+              "table": "user_campagna",
+              "name": "user_campagna_pkey",
+              "definition": "CREATE UNIQUE INDEX user_campagna_pkey ON public.user_campagna USING btree (\"userId\")",
+              "valid": true,
+              "ready": true
+            },
+            {
+              "schema": "public",
               "table": "user_safety",
               "name": "user_safety_pkey",
               "definition": "CREATE UNIQUE INDEX user_safety_pkey ON public.user_safety USING btree (id)",
@@ -126883,6 +127616,11 @@
             {
               "schema": "public",
               "name": "user",
+              "kind": "BASE TABLE"
+            },
+            {
+              "schema": "public",
+              "name": "user_campagna",
               "kind": "BASE TABLE"
             },
             {
@@ -140147,6 +140885,108 @@
             },
             {
               "schema": "public",
+              "table": "user_campagna",
+              "name": "campagna",
+              "type": "text",
+              "udt": "text",
+              "nullable": true,
+              "default": null,
+              "length": null,
+              "precision": null,
+              "scale": null,
+              "datetimePrecision": null,
+              "identity": "NO",
+              "generated": "NEVER",
+              "expression": null,
+              "collation": null
+            },
+            {
+              "schema": "public",
+              "table": "user_campagna",
+              "name": "creatoIl",
+              "type": "timestamp without time zone",
+              "udt": "timestamp",
+              "nullable": false,
+              "default": "now()",
+              "length": null,
+              "precision": null,
+              "scale": null,
+              "datetimePrecision": 6,
+              "identity": "NO",
+              "generated": "NEVER",
+              "expression": null,
+              "collation": null
+            },
+            {
+              "schema": "public",
+              "table": "user_campagna",
+              "name": "medio",
+              "type": "text",
+              "udt": "text",
+              "nullable": true,
+              "default": null,
+              "length": null,
+              "precision": null,
+              "scale": null,
+              "datetimePrecision": null,
+              "identity": "NO",
+              "generated": "NEVER",
+              "expression": null,
+              "collation": null
+            },
+            {
+              "schema": "public",
+              "table": "user_campagna",
+              "name": "riferimento",
+              "type": "text",
+              "udt": "text",
+              "nullable": true,
+              "default": null,
+              "length": null,
+              "precision": null,
+              "scale": null,
+              "datetimePrecision": null,
+              "identity": "NO",
+              "generated": "NEVER",
+              "expression": null,
+              "collation": null
+            },
+            {
+              "schema": "public",
+              "table": "user_campagna",
+              "name": "sorgente",
+              "type": "text",
+              "udt": "text",
+              "nullable": true,
+              "default": null,
+              "length": null,
+              "precision": null,
+              "scale": null,
+              "datetimePrecision": null,
+              "identity": "NO",
+              "generated": "NEVER",
+              "expression": null,
+              "collation": null
+            },
+            {
+              "schema": "public",
+              "table": "user_campagna",
+              "name": "userId",
+              "type": "text",
+              "udt": "text",
+              "nullable": false,
+              "default": null,
+              "length": null,
+              "precision": null,
+              "scale": null,
+              "datetimePrecision": null,
+              "identity": "NO",
+              "generated": "NEVER",
+              "expression": null,
+              "collation": null
+            },
+            {
+              "schema": "public",
               "table": "user_file",
               "name": "chiave",
               "type": "text",
@@ -148024,6 +148864,46 @@
             },
             {
               "schema": "public",
+              "table": "user_campagna",
+              "name": "user_campagna_creatoIl_not_null",
+              "kind": "n",
+              "definition": "NOT NULL \"creatoIl\"",
+              "validated": true,
+              "deferrable": false,
+              "deferred": false
+            },
+            {
+              "schema": "public",
+              "table": "user_campagna",
+              "name": "user_campagna_pkey",
+              "kind": "p",
+              "definition": "PRIMARY KEY (\"userId\")",
+              "validated": true,
+              "deferrable": false,
+              "deferred": false
+            },
+            {
+              "schema": "public",
+              "table": "user_campagna",
+              "name": "user_campagna_userId_fkey",
+              "kind": "f",
+              "definition": "FOREIGN KEY (\"userId\") REFERENCES \"user\"(id) ON DELETE CASCADE",
+              "validated": true,
+              "deferrable": false,
+              "deferred": false
+            },
+            {
+              "schema": "public",
+              "table": "user_campagna",
+              "name": "user_campagna_userId_not_null",
+              "kind": "n",
+              "definition": "NOT NULL \"userId\"",
+              "validated": true,
+              "deferrable": false,
+              "deferred": false
+            },
+            {
+              "schema": "public",
               "table": "user_file",
               "name": "user_file_chiave_not_null",
               "kind": "n",
@@ -149925,6 +150805,22 @@
               "table": "user",
               "name": "user_pkey",
               "definition": "CREATE UNIQUE INDEX user_pkey ON public.\"user\" USING btree (id)",
+              "valid": true,
+              "ready": true
+            },
+            {
+              "schema": "public",
+              "table": "user_campagna",
+              "name": "user_campagna_creato_idx",
+              "definition": "CREATE INDEX user_campagna_creato_idx ON public.user_campagna USING btree (\"creatoIl\" DESC)",
+              "valid": true,
+              "ready": true
+            },
+            {
+              "schema": "public",
+              "table": "user_campagna",
+              "name": "user_campagna_pkey",
+              "definition": "CREATE UNIQUE INDEX user_campagna_pkey ON public.user_campagna USING btree (\"userId\")",
               "valid": true,
               "ready": true
             },
@@ -150482,6 +151378,11 @@
             },
             {
               "schema": "public",
+              "name": "user_campagna",
+              "kind": "BASE TABLE"
+            },
+            {
+              "schema": "public",
               "name": "user_file",
               "kind": "BASE TABLE"
             },
@@ -163827,6 +164728,108 @@
             },
             {
               "schema": "public",
+              "table": "user_campagna",
+              "name": "campagna",
+              "type": "text",
+              "udt": "text",
+              "nullable": true,
+              "default": null,
+              "length": null,
+              "precision": null,
+              "scale": null,
+              "datetimePrecision": null,
+              "identity": "NO",
+              "generated": "NEVER",
+              "expression": null,
+              "collation": null
+            },
+            {
+              "schema": "public",
+              "table": "user_campagna",
+              "name": "creatoIl",
+              "type": "timestamp without time zone",
+              "udt": "timestamp",
+              "nullable": false,
+              "default": "now()",
+              "length": null,
+              "precision": null,
+              "scale": null,
+              "datetimePrecision": 6,
+              "identity": "NO",
+              "generated": "NEVER",
+              "expression": null,
+              "collation": null
+            },
+            {
+              "schema": "public",
+              "table": "user_campagna",
+              "name": "medio",
+              "type": "text",
+              "udt": "text",
+              "nullable": true,
+              "default": null,
+              "length": null,
+              "precision": null,
+              "scale": null,
+              "datetimePrecision": null,
+              "identity": "NO",
+              "generated": "NEVER",
+              "expression": null,
+              "collation": null
+            },
+            {
+              "schema": "public",
+              "table": "user_campagna",
+              "name": "riferimento",
+              "type": "text",
+              "udt": "text",
+              "nullable": true,
+              "default": null,
+              "length": null,
+              "precision": null,
+              "scale": null,
+              "datetimePrecision": null,
+              "identity": "NO",
+              "generated": "NEVER",
+              "expression": null,
+              "collation": null
+            },
+            {
+              "schema": "public",
+              "table": "user_campagna",
+              "name": "sorgente",
+              "type": "text",
+              "udt": "text",
+              "nullable": true,
+              "default": null,
+              "length": null,
+              "precision": null,
+              "scale": null,
+              "datetimePrecision": null,
+              "identity": "NO",
+              "generated": "NEVER",
+              "expression": null,
+              "collation": null
+            },
+            {
+              "schema": "public",
+              "table": "user_campagna",
+              "name": "userId",
+              "type": "text",
+              "udt": "text",
+              "nullable": false,
+              "default": null,
+              "length": null,
+              "precision": null,
+              "scale": null,
+              "datetimePrecision": null,
+              "identity": "NO",
+              "generated": "NEVER",
+              "expression": null,
+              "collation": null
+            },
+            {
+              "schema": "public",
               "table": "user_file",
               "name": "chiave",
               "type": "text",
@@ -171764,6 +172767,46 @@
             },
             {
               "schema": "public",
+              "table": "user_campagna",
+              "name": "user_campagna_creatoIl_not_null",
+              "kind": "n",
+              "definition": "NOT NULL \"creatoIl\"",
+              "validated": true,
+              "deferrable": false,
+              "deferred": false
+            },
+            {
+              "schema": "public",
+              "table": "user_campagna",
+              "name": "user_campagna_pkey",
+              "kind": "p",
+              "definition": "PRIMARY KEY (\"userId\")",
+              "validated": true,
+              "deferrable": false,
+              "deferred": false
+            },
+            {
+              "schema": "public",
+              "table": "user_campagna",
+              "name": "user_campagna_userId_fkey",
+              "kind": "f",
+              "definition": "FOREIGN KEY (\"userId\") REFERENCES \"user\"(id) ON DELETE CASCADE",
+              "validated": true,
+              "deferrable": false,
+              "deferred": false
+            },
+            {
+              "schema": "public",
+              "table": "user_campagna",
+              "name": "user_campagna_userId_not_null",
+              "kind": "n",
+              "definition": "NOT NULL \"userId\"",
+              "validated": true,
+              "deferrable": false,
+              "deferred": false
+            },
+            {
+              "schema": "public",
               "table": "user_file",
               "name": "user_file_chiave_not_null",
               "kind": "n",
@@ -173681,6 +174724,22 @@
               "table": "user",
               "name": "user_pkey",
               "definition": "CREATE UNIQUE INDEX user_pkey ON public.\"user\" USING btree (id)",
+              "valid": true,
+              "ready": true
+            },
+            {
+              "schema": "public",
+              "table": "user_campagna",
+              "name": "user_campagna_creato_idx",
+              "definition": "CREATE INDEX user_campagna_creato_idx ON public.user_campagna USING btree (\"creatoIl\" DESC)",
+              "valid": true,
+              "ready": true
+            },
+            {
+              "schema": "public",
+              "table": "user_campagna",
+              "name": "user_campagna_pkey",
+              "definition": "CREATE UNIQUE INDEX user_campagna_pkey ON public.user_campagna USING btree (\"userId\")",
               "valid": true,
               "ready": true
             },
@@ -174238,6 +175297,11 @@
             },
             {
               "schema": "public",
+              "name": "user_campagna",
+              "kind": "BASE TABLE"
+            },
+            {
+              "schema": "public",
               "name": "user_file",
               "kind": "BASE TABLE"
             },
@@ -187583,6 +188647,108 @@
             },
             {
               "schema": "public",
+              "table": "user_campagna",
+              "name": "campagna",
+              "type": "text",
+              "udt": "text",
+              "nullable": true,
+              "default": null,
+              "length": null,
+              "precision": null,
+              "scale": null,
+              "datetimePrecision": null,
+              "identity": "NO",
+              "generated": "NEVER",
+              "expression": null,
+              "collation": null
+            },
+            {
+              "schema": "public",
+              "table": "user_campagna",
+              "name": "creatoIl",
+              "type": "timestamp without time zone",
+              "udt": "timestamp",
+              "nullable": false,
+              "default": "now()",
+              "length": null,
+              "precision": null,
+              "scale": null,
+              "datetimePrecision": 6,
+              "identity": "NO",
+              "generated": "NEVER",
+              "expression": null,
+              "collation": null
+            },
+            {
+              "schema": "public",
+              "table": "user_campagna",
+              "name": "medio",
+              "type": "text",
+              "udt": "text",
+              "nullable": true,
+              "default": null,
+              "length": null,
+              "precision": null,
+              "scale": null,
+              "datetimePrecision": null,
+              "identity": "NO",
+              "generated": "NEVER",
+              "expression": null,
+              "collation": null
+            },
+            {
+              "schema": "public",
+              "table": "user_campagna",
+              "name": "riferimento",
+              "type": "text",
+              "udt": "text",
+              "nullable": true,
+              "default": null,
+              "length": null,
+              "precision": null,
+              "scale": null,
+              "datetimePrecision": null,
+              "identity": "NO",
+              "generated": "NEVER",
+              "expression": null,
+              "collation": null
+            },
+            {
+              "schema": "public",
+              "table": "user_campagna",
+              "name": "sorgente",
+              "type": "text",
+              "udt": "text",
+              "nullable": true,
+              "default": null,
+              "length": null,
+              "precision": null,
+              "scale": null,
+              "datetimePrecision": null,
+              "identity": "NO",
+              "generated": "NEVER",
+              "expression": null,
+              "collation": null
+            },
+            {
+              "schema": "public",
+              "table": "user_campagna",
+              "name": "userId",
+              "type": "text",
+              "udt": "text",
+              "nullable": false,
+              "default": null,
+              "length": null,
+              "precision": null,
+              "scale": null,
+              "datetimePrecision": null,
+              "identity": "NO",
+              "generated": "NEVER",
+              "expression": null,
+              "collation": null
+            },
+            {
+              "schema": "public",
               "table": "user_file",
               "name": "chiave",
               "type": "text",
@@ -195520,6 +196686,46 @@
             },
             {
               "schema": "public",
+              "table": "user_campagna",
+              "name": "user_campagna_creatoIl_not_null",
+              "kind": "n",
+              "definition": "NOT NULL \"creatoIl\"",
+              "validated": true,
+              "deferrable": false,
+              "deferred": false
+            },
+            {
+              "schema": "public",
+              "table": "user_campagna",
+              "name": "user_campagna_pkey",
+              "kind": "p",
+              "definition": "PRIMARY KEY (\"userId\")",
+              "validated": true,
+              "deferrable": false,
+              "deferred": false
+            },
+            {
+              "schema": "public",
+              "table": "user_campagna",
+              "name": "user_campagna_userId_fkey",
+              "kind": "f",
+              "definition": "FOREIGN KEY (\"userId\") REFERENCES \"user\"(id) ON DELETE CASCADE",
+              "validated": true,
+              "deferrable": false,
+              "deferred": false
+            },
+            {
+              "schema": "public",
+              "table": "user_campagna",
+              "name": "user_campagna_userId_not_null",
+              "kind": "n",
+              "definition": "NOT NULL \"userId\"",
+              "validated": true,
+              "deferrable": false,
+              "deferred": false
+            },
+            {
+              "schema": "public",
               "table": "user_file",
               "name": "user_file_chiave_not_null",
               "kind": "n",
@@ -197437,6 +198643,22 @@
               "table": "user",
               "name": "user_pkey",
               "definition": "CREATE UNIQUE INDEX user_pkey ON public.\"user\" USING btree (id)",
+              "valid": true,
+              "ready": true
+            },
+            {
+              "schema": "public",
+              "table": "user_campagna",
+              "name": "user_campagna_creato_idx",
+              "definition": "CREATE INDEX user_campagna_creato_idx ON public.user_campagna USING btree (\"creatoIl\" DESC)",
+              "valid": true,
+              "ready": true
+            },
+            {
+              "schema": "public",
+              "table": "user_campagna",
+              "name": "user_campagna_pkey",
+              "definition": "CREATE UNIQUE INDEX user_campagna_pkey ON public.user_campagna USING btree (\"userId\")",
               "valid": true,
               "ready": true
             },
@@ -203602,12 +204824,12 @@
           "tables": {},
           "columns": {}
         },
-        "id": "f297419c-8ea7-4e2c-b508-90e91b6561db",
+        "id": "d6ba3a6e-349e-49df-afd1-1de7c6101db5",
         "prevId": "00000000-0000-0000-0000-000000000000"
       },
       "previous": {
-        "id": "66f61040-b60b-41f6-8316-124f6f176052",
-        "prevId": "71cb987f-fbf9-47e3-99b9-f95322a2d5d7",
+        "id": "c8c26646-1180-451b-89eb-b873fa7a6708",
+        "prevId": "66f61040-b60b-41f6-8316-124f6f176052",
         "version": "7",
         "dialect": "postgresql",
         "tables": {
@@ -204069,6 +205291,60 @@
             "checkConstraints": {},
             "isRLSEnabled": false
           },
+          "public.collection": {
+            "name": "collection",
+            "schema": "",
+            "columns": {
+              "id": {
+                "name": "id",
+                "type": "text",
+                "primaryKey": true,
+                "notNull": true
+              },
+              "userId": {
+                "name": "userId",
+                "type": "text",
+                "primaryKey": false,
+                "notNull": true
+              },
+              "name": {
+                "name": "name",
+                "type": "text",
+                "primaryKey": false,
+                "notNull": true
+              },
+              "createdAt": {
+                "name": "createdAt",
+                "type": "timestamp",
+                "primaryKey": false,
+                "notNull": true,
+                "default": "now()"
+              }
+            },
+            "indexes": {
+              "collection_user_idx": {
+                "name": "collection_user_idx",
+                "columns": [
+                  {
+                    "expression": "userId",
+                    "isExpression": false,
+                    "asc": true,
+                    "nulls": "last"
+                  }
+                ],
+                "isUnique": false,
+                "concurrently": false,
+                "method": "btree",
+                "with": {}
+              }
+            },
+            "foreignKeys": {},
+            "compositePrimaryKeys": {},
+            "uniqueConstraints": {},
+            "policies": {},
+            "checkConstraints": {},
+            "isRLSEnabled": false
+          },
           "public.collection_item": {
             "name": "collection_item",
             "schema": "",
@@ -204117,60 +205393,6 @@
                   }
                 ],
                 "isUnique": true,
-                "concurrently": false,
-                "method": "btree",
-                "with": {}
-              }
-            },
-            "foreignKeys": {},
-            "compositePrimaryKeys": {},
-            "uniqueConstraints": {},
-            "policies": {},
-            "checkConstraints": {},
-            "isRLSEnabled": false
-          },
-          "public.collection": {
-            "name": "collection",
-            "schema": "",
-            "columns": {
-              "id": {
-                "name": "id",
-                "type": "text",
-                "primaryKey": true,
-                "notNull": true
-              },
-              "userId": {
-                "name": "userId",
-                "type": "text",
-                "primaryKey": false,
-                "notNull": true
-              },
-              "name": {
-                "name": "name",
-                "type": "text",
-                "primaryKey": false,
-                "notNull": true
-              },
-              "createdAt": {
-                "name": "createdAt",
-                "type": "timestamp",
-                "primaryKey": false,
-                "notNull": true,
-                "default": "now()"
-              }
-            },
-            "indexes": {
-              "collection_user_idx": {
-                "name": "collection_user_idx",
-                "columns": [
-                  {
-                    "expression": "userId",
-                    "isExpression": false,
-                    "asc": true,
-                    "nulls": "last"
-                  }
-                ],
-                "isUnique": false,
                 "concurrently": false,
                 "method": "btree",
                 "with": {}
@@ -204989,6 +206211,45 @@
                 "with": {}
               }
             },
+            "foreignKeys": {},
+            "compositePrimaryKeys": {},
+            "uniqueConstraints": {},
+            "policies": {},
+            "checkConstraints": {},
+            "isRLSEnabled": false
+          },
+          "public.libro_collaborativo": {
+            "name": "libro_collaborativo",
+            "schema": "",
+            "columns": {
+              "id": {
+                "name": "id",
+                "type": "text",
+                "primaryKey": true,
+                "notNull": true
+              },
+              "stato": {
+                "name": "stato",
+                "type": "jsonb",
+                "primaryKey": false,
+                "notNull": true
+              },
+              "createdAt": {
+                "name": "createdAt",
+                "type": "timestamp",
+                "primaryKey": false,
+                "notNull": true,
+                "default": "now()"
+              },
+              "updatedAt": {
+                "name": "updatedAt",
+                "type": "timestamp",
+                "primaryKey": false,
+                "notNull": true,
+                "default": "now()"
+              }
+            },
+            "indexes": {},
             "foreignKeys": {},
             "compositePrimaryKeys": {},
             "uniqueConstraints": {},
@@ -206940,15 +208201,16 @@
             },
             "isRLSEnabled": false
           },
-          "public.planner_style_publication_copy": {
-            "name": "planner_style_publication_copy",
+          "public.planner_style": {
+            "name": "planner_style",
             "schema": "",
             "columns": {
-              "publicationId": {
-                "name": "publicationId",
+              "id": {
+                "name": "id",
                 "type": "text",
-                "primaryKey": false,
-                "notNull": true
+                "primaryKey": true,
+                "notNull": true,
+                "default": "gen_random_uuid()::text"
               },
               "userId": {
                 "name": "userId",
@@ -206956,72 +208218,30 @@
                 "primaryKey": false,
                 "notNull": true
               },
-              "firstCopiedAt": {
-                "name": "firstCopiedAt",
-                "type": "timestamp",
+              "name": {
+                "name": "name",
+                "type": "text",
+                "primaryKey": false,
+                "notNull": true
+              },
+              "revision": {
+                "name": "revision",
+                "type": "integer",
                 "primaryKey": false,
                 "notNull": true,
-                "default": "now()"
-              }
-            },
-            "indexes": {},
-            "foreignKeys": {
-              "planner_style_publication_copy_publicationId_fkey": {
-                "name": "planner_style_publication_copy_publicationId_fkey",
-                "tableFrom": "planner_style_publication_copy",
-                "tableTo": "planner_style_publication",
-                "columnsFrom": [
-                  "publicationId"
-                ],
-                "columnsTo": [
-                  "id"
-                ],
-                "onDelete": "cascade",
-                "onUpdate": "no action"
+                "default": 1
               },
-              "planner_style_publication_copy_userId_fkey": {
-                "name": "planner_style_publication_copy_userId_fkey",
-                "tableFrom": "planner_style_publication_copy",
-                "tableTo": "user",
-                "columnsFrom": [
-                  "userId"
-                ],
-                "columnsTo": [
-                  "id"
-                ],
-                "onDelete": "cascade",
-                "onUpdate": "no action"
-              }
-            },
-            "compositePrimaryKeys": {
-              "planner_style_publication_copy_pkey": {
-                "name": "planner_style_publication_copy_pkey",
-                "columns": [
-                  "publicationId",
-                  "userId"
-                ]
-              }
-            },
-            "uniqueConstraints": {},
-            "policies": {},
-            "checkConstraints": {},
-            "isRLSEnabled": false
-          },
-          "public.planner_style_publication_favorite": {
-            "name": "planner_style_publication_favorite",
-            "schema": "",
-            "columns": {
-              "publicationId": {
-                "name": "publicationId",
+              "style": {
+                "name": "style",
                 "type": "text",
                 "primaryKey": false,
                 "notNull": true
               },
-              "userId": {
-                "name": "userId",
+              "sourcePublicationId": {
+                "name": "sourcePublicationId",
                 "type": "text",
                 "primaryKey": false,
-                "notNull": true
+                "notNull": false
               },
               "createdAt": {
                 "name": "createdAt",
@@ -207029,14 +208249,27 @@
                 "primaryKey": false,
                 "notNull": true,
                 "default": "now()"
+              },
+              "updatedAt": {
+                "name": "updatedAt",
+                "type": "timestamp",
+                "primaryKey": false,
+                "notNull": true,
+                "default": "now()"
               }
             },
             "indexes": {
-              "planner_style_publication_favorite_user_idx": {
-                "name": "planner_style_publication_favorite_user_idx",
+              "planner_style_user_updated_idx": {
+                "name": "planner_style_user_updated_idx",
                 "columns": [
                   {
                     "expression": "userId",
+                    "isExpression": false,
+                    "asc": true,
+                    "nulls": "last"
+                  },
+                  {
+                    "expression": "updatedAt",
                     "isExpression": false,
                     "asc": true,
                     "nulls": "last"
@@ -207049,22 +208282,9 @@
               }
             },
             "foreignKeys": {
-              "planner_style_publication_favorite_publicationId_fkey": {
-                "name": "planner_style_publication_favorite_publicationId_fkey",
-                "tableFrom": "planner_style_publication_favorite",
-                "tableTo": "planner_style_publication",
-                "columnsFrom": [
-                  "publicationId"
-                ],
-                "columnsTo": [
-                  "id"
-                ],
-                "onDelete": "cascade",
-                "onUpdate": "no action"
-              },
-              "planner_style_publication_favorite_userId_fkey": {
-                "name": "planner_style_publication_favorite_userId_fkey",
-                "tableFrom": "planner_style_publication_favorite",
+              "planner_style_userId_fkey": {
+                "name": "planner_style_userId_fkey",
+                "tableFrom": "planner_style",
                 "tableTo": "user",
                 "columnsFrom": [
                   "userId"
@@ -207076,18 +208296,15 @@
                 "onUpdate": "no action"
               }
             },
-            "compositePrimaryKeys": {
-              "planner_style_publication_favorite_pkey": {
-                "name": "planner_style_publication_favorite_pkey",
-                "columns": [
-                  "publicationId",
-                  "userId"
-                ]
-              }
-            },
+            "compositePrimaryKeys": {},
             "uniqueConstraints": {},
             "policies": {},
-            "checkConstraints": {},
+            "checkConstraints": {
+              "planner_style_revision_positive": {
+                "name": "planner_style_revision_positive",
+                "value": "\"revision\" > 0"
+              }
+            },
             "isRLSEnabled": false
           },
           "public.planner_style_publication": {
@@ -207281,16 +208498,15 @@
             },
             "isRLSEnabled": false
           },
-          "public.planner_style": {
-            "name": "planner_style",
+          "public.planner_style_publication_copy": {
+            "name": "planner_style_publication_copy",
             "schema": "",
             "columns": {
-              "id": {
-                "name": "id",
+              "publicationId": {
+                "name": "publicationId",
                 "type": "text",
-                "primaryKey": true,
-                "notNull": true,
-                "default": "gen_random_uuid()::text"
+                "primaryKey": false,
+                "notNull": true
               },
               "userId": {
                 "name": "userId",
@@ -207298,30 +208514,72 @@
                 "primaryKey": false,
                 "notNull": true
               },
-              "name": {
-                "name": "name",
-                "type": "text",
-                "primaryKey": false,
-                "notNull": true
-              },
-              "revision": {
-                "name": "revision",
-                "type": "integer",
+              "firstCopiedAt": {
+                "name": "firstCopiedAt",
+                "type": "timestamp",
                 "primaryKey": false,
                 "notNull": true,
-                "default": 1
+                "default": "now()"
+              }
+            },
+            "indexes": {},
+            "foreignKeys": {
+              "planner_style_publication_copy_publicationId_fkey": {
+                "name": "planner_style_publication_copy_publicationId_fkey",
+                "tableFrom": "planner_style_publication_copy",
+                "tableTo": "planner_style_publication",
+                "columnsFrom": [
+                  "publicationId"
+                ],
+                "columnsTo": [
+                  "id"
+                ],
+                "onDelete": "cascade",
+                "onUpdate": "no action"
               },
-              "style": {
-                "name": "style",
+              "planner_style_publication_copy_userId_fkey": {
+                "name": "planner_style_publication_copy_userId_fkey",
+                "tableFrom": "planner_style_publication_copy",
+                "tableTo": "user",
+                "columnsFrom": [
+                  "userId"
+                ],
+                "columnsTo": [
+                  "id"
+                ],
+                "onDelete": "cascade",
+                "onUpdate": "no action"
+              }
+            },
+            "compositePrimaryKeys": {
+              "planner_style_publication_copy_pkey": {
+                "name": "planner_style_publication_copy_pkey",
+                "columns": [
+                  "publicationId",
+                  "userId"
+                ]
+              }
+            },
+            "uniqueConstraints": {},
+            "policies": {},
+            "checkConstraints": {},
+            "isRLSEnabled": false
+          },
+          "public.planner_style_publication_favorite": {
+            "name": "planner_style_publication_favorite",
+            "schema": "",
+            "columns": {
+              "publicationId": {
+                "name": "publicationId",
                 "type": "text",
                 "primaryKey": false,
                 "notNull": true
               },
-              "sourcePublicationId": {
-                "name": "sourcePublicationId",
+              "userId": {
+                "name": "userId",
                 "type": "text",
                 "primaryKey": false,
-                "notNull": false
+                "notNull": true
               },
               "createdAt": {
                 "name": "createdAt",
@@ -207329,27 +208587,14 @@
                 "primaryKey": false,
                 "notNull": true,
                 "default": "now()"
-              },
-              "updatedAt": {
-                "name": "updatedAt",
-                "type": "timestamp",
-                "primaryKey": false,
-                "notNull": true,
-                "default": "now()"
               }
             },
             "indexes": {
-              "planner_style_user_updated_idx": {
-                "name": "planner_style_user_updated_idx",
+              "planner_style_publication_favorite_user_idx": {
+                "name": "planner_style_publication_favorite_user_idx",
                 "columns": [
                   {
                     "expression": "userId",
-                    "isExpression": false,
-                    "asc": true,
-                    "nulls": "last"
-                  },
-                  {
-                    "expression": "updatedAt",
                     "isExpression": false,
                     "asc": true,
                     "nulls": "last"
@@ -207362,9 +208607,22 @@
               }
             },
             "foreignKeys": {
-              "planner_style_userId_fkey": {
-                "name": "planner_style_userId_fkey",
-                "tableFrom": "planner_style",
+              "planner_style_publication_favorite_publicationId_fkey": {
+                "name": "planner_style_publication_favorite_publicationId_fkey",
+                "tableFrom": "planner_style_publication_favorite",
+                "tableTo": "planner_style_publication",
+                "columnsFrom": [
+                  "publicationId"
+                ],
+                "columnsTo": [
+                  "id"
+                ],
+                "onDelete": "cascade",
+                "onUpdate": "no action"
+              },
+              "planner_style_publication_favorite_userId_fkey": {
+                "name": "planner_style_publication_favorite_userId_fkey",
+                "tableFrom": "planner_style_publication_favorite",
                 "tableTo": "user",
                 "columnsFrom": [
                   "userId"
@@ -207376,15 +208634,18 @@
                 "onUpdate": "no action"
               }
             },
-            "compositePrimaryKeys": {},
-            "uniqueConstraints": {},
-            "policies": {},
-            "checkConstraints": {
-              "planner_style_revision_positive": {
-                "name": "planner_style_revision_positive",
-                "value": "\"revision\" > 0"
+            "compositePrimaryKeys": {
+              "planner_style_publication_favorite_pkey": {
+                "name": "planner_style_publication_favorite_pkey",
+                "columns": [
+                  "publicationId",
+                  "userId"
+                ]
               }
             },
+            "uniqueConstraints": {},
+            "policies": {},
+            "checkConstraints": {},
             "isRLSEnabled": false
           },
           "public.product_event": {
@@ -207558,6 +208819,151 @@
               }
             },
             "foreignKeys": {},
+            "compositePrimaryKeys": {},
+            "uniqueConstraints": {},
+            "policies": {},
+            "checkConstraints": {},
+            "isRLSEnabled": false
+          },
+          "public.project": {
+            "name": "project",
+            "schema": "",
+            "columns": {
+              "id": {
+                "name": "id",
+                "type": "text",
+                "primaryKey": true,
+                "notNull": true
+              },
+              "name": {
+                "name": "name",
+                "type": "text",
+                "primaryKey": false,
+                "notNull": true
+              },
+              "userId": {
+                "name": "userId",
+                "type": "text",
+                "primaryKey": false,
+                "notNull": true
+              },
+              "json": {
+                "name": "json",
+                "type": "text",
+                "primaryKey": false,
+                "notNull": true
+              },
+              "height": {
+                "name": "height",
+                "type": "integer",
+                "primaryKey": false,
+                "notNull": true
+              },
+              "width": {
+                "name": "width",
+                "type": "integer",
+                "primaryKey": false,
+                "notNull": true
+              },
+              "thumbnailUrl": {
+                "name": "thumbnailUrl",
+                "type": "text",
+                "primaryKey": false,
+                "notNull": false
+              },
+              "isTemplate": {
+                "name": "isTemplate",
+                "type": "boolean",
+                "primaryKey": false,
+                "notNull": false
+              },
+              "isPro": {
+                "name": "isPro",
+                "type": "boolean",
+                "primaryKey": false,
+                "notNull": false
+              },
+              "archived": {
+                "name": "archived",
+                "type": "boolean",
+                "primaryKey": false,
+                "notNull": true,
+                "default": false
+              },
+              "folderId": {
+                "name": "folderId",
+                "type": "text",
+                "primaryKey": false,
+                "notNull": false
+              },
+              "note": {
+                "name": "note",
+                "type": "text",
+                "primaryKey": false,
+                "notNull": false
+              },
+              "starred": {
+                "name": "starred",
+                "type": "boolean",
+                "primaryKey": false,
+                "notNull": true,
+                "default": false
+              },
+              "deletedAt": {
+                "name": "deletedAt",
+                "type": "timestamp",
+                "primaryKey": false,
+                "notNull": false
+              },
+              "createdAt": {
+                "name": "createdAt",
+                "type": "timestamp",
+                "primaryKey": false,
+                "notNull": true
+              },
+              "updatedAt": {
+                "name": "updatedAt",
+                "type": "timestamp",
+                "primaryKey": false,
+                "notNull": true
+              },
+              "licenza": {
+                "name": "licenza",
+                "type": "jsonb",
+                "primaryKey": false,
+                "notNull": false
+              },
+              "unitaMisura": {
+                "name": "unitaMisura",
+                "type": "text",
+                "primaryKey": false,
+                "notNull": true,
+                "default": "'px'"
+              },
+              "dpi": {
+                "name": "dpi",
+                "type": "integer",
+                "primaryKey": false,
+                "notNull": true,
+                "default": 96
+              }
+            },
+            "indexes": {},
+            "foreignKeys": {
+              "project_userId_user_id_fk": {
+                "name": "project_userId_user_id_fk",
+                "tableFrom": "project",
+                "tableTo": "user",
+                "columnsFrom": [
+                  "userId"
+                ],
+                "columnsTo": [
+                  "id"
+                ],
+                "onDelete": "cascade",
+                "onUpdate": "no action"
+              }
+            },
             "compositePrimaryKeys": {},
             "uniqueConstraints": {},
             "policies": {},
@@ -208171,151 +209577,6 @@
               }
             },
             "foreignKeys": {},
-            "compositePrimaryKeys": {},
-            "uniqueConstraints": {},
-            "policies": {},
-            "checkConstraints": {},
-            "isRLSEnabled": false
-          },
-          "public.project": {
-            "name": "project",
-            "schema": "",
-            "columns": {
-              "id": {
-                "name": "id",
-                "type": "text",
-                "primaryKey": true,
-                "notNull": true
-              },
-              "name": {
-                "name": "name",
-                "type": "text",
-                "primaryKey": false,
-                "notNull": true
-              },
-              "userId": {
-                "name": "userId",
-                "type": "text",
-                "primaryKey": false,
-                "notNull": true
-              },
-              "json": {
-                "name": "json",
-                "type": "text",
-                "primaryKey": false,
-                "notNull": true
-              },
-              "height": {
-                "name": "height",
-                "type": "integer",
-                "primaryKey": false,
-                "notNull": true
-              },
-              "width": {
-                "name": "width",
-                "type": "integer",
-                "primaryKey": false,
-                "notNull": true
-              },
-              "thumbnailUrl": {
-                "name": "thumbnailUrl",
-                "type": "text",
-                "primaryKey": false,
-                "notNull": false
-              },
-              "isTemplate": {
-                "name": "isTemplate",
-                "type": "boolean",
-                "primaryKey": false,
-                "notNull": false
-              },
-              "isPro": {
-                "name": "isPro",
-                "type": "boolean",
-                "primaryKey": false,
-                "notNull": false
-              },
-              "archived": {
-                "name": "archived",
-                "type": "boolean",
-                "primaryKey": false,
-                "notNull": true,
-                "default": false
-              },
-              "folderId": {
-                "name": "folderId",
-                "type": "text",
-                "primaryKey": false,
-                "notNull": false
-              },
-              "note": {
-                "name": "note",
-                "type": "text",
-                "primaryKey": false,
-                "notNull": false
-              },
-              "starred": {
-                "name": "starred",
-                "type": "boolean",
-                "primaryKey": false,
-                "notNull": true,
-                "default": false
-              },
-              "deletedAt": {
-                "name": "deletedAt",
-                "type": "timestamp",
-                "primaryKey": false,
-                "notNull": false
-              },
-              "createdAt": {
-                "name": "createdAt",
-                "type": "timestamp",
-                "primaryKey": false,
-                "notNull": true
-              },
-              "updatedAt": {
-                "name": "updatedAt",
-                "type": "timestamp",
-                "primaryKey": false,
-                "notNull": true
-              },
-              "licenza": {
-                "name": "licenza",
-                "type": "jsonb",
-                "primaryKey": false,
-                "notNull": false
-              },
-              "unitaMisura": {
-                "name": "unitaMisura",
-                "type": "text",
-                "primaryKey": false,
-                "notNull": true,
-                "default": "'px'"
-              },
-              "dpi": {
-                "name": "dpi",
-                "type": "integer",
-                "primaryKey": false,
-                "notNull": true,
-                "default": 96
-              }
-            },
-            "indexes": {},
-            "foreignKeys": {
-              "project_userId_user_id_fk": {
-                "name": "project_userId_user_id_fk",
-                "tableFrom": "project",
-                "tableTo": "user",
-                "columnsFrom": [
-                  "userId"
-                ],
-                "columnsTo": [
-                  "id"
-                ],
-                "onDelete": "cascade",
-                "onUpdate": "no action"
-              }
-            },
             "compositePrimaryKeys": {},
             "uniqueConstraints": {},
             "policies": {},
@@ -209055,6 +210316,186 @@
             "checkConstraints": {},
             "isRLSEnabled": false
           },
+          "public.ticket": {
+            "name": "ticket",
+            "schema": "",
+            "columns": {
+              "id": {
+                "name": "id",
+                "type": "text",
+                "primaryKey": true,
+                "notNull": true
+              },
+              "userId": {
+                "name": "userId",
+                "type": "text",
+                "primaryKey": false,
+                "notNull": false
+              },
+              "email": {
+                "name": "email",
+                "type": "text",
+                "primaryKey": false,
+                "notNull": false
+              },
+              "subject": {
+                "name": "subject",
+                "type": "text",
+                "primaryKey": false,
+                "notNull": true
+              },
+              "category": {
+                "name": "category",
+                "type": "text",
+                "primaryKey": false,
+                "notNull": true,
+                "default": "'altro'"
+              },
+              "status": {
+                "name": "status",
+                "type": "text",
+                "primaryKey": false,
+                "notNull": true,
+                "default": "'aperto'"
+              },
+              "priority": {
+                "name": "priority",
+                "type": "text",
+                "primaryKey": false,
+                "notNull": true,
+                "default": "'media'"
+              },
+              "assigneeId": {
+                "name": "assigneeId",
+                "type": "text",
+                "primaryKey": false,
+                "notNull": false
+              },
+              "source": {
+                "name": "source",
+                "type": "text",
+                "primaryKey": false,
+                "notNull": true,
+                "default": "'supporto'"
+              },
+              "refId": {
+                "name": "refId",
+                "type": "text",
+                "primaryKey": false,
+                "notNull": false
+              },
+              "roadmapPublic": {
+                "name": "roadmapPublic",
+                "type": "boolean",
+                "primaryKey": false,
+                "notNull": true,
+                "default": false
+              },
+              "roadmapStatus": {
+                "name": "roadmapStatus",
+                "type": "text",
+                "primaryKey": false,
+                "notNull": false
+              },
+              "roadmapTitolo": {
+                "name": "roadmapTitolo",
+                "type": "text",
+                "primaryKey": false,
+                "notNull": false
+              },
+              "createdAt": {
+                "name": "createdAt",
+                "type": "timestamp",
+                "primaryKey": false,
+                "notNull": true,
+                "default": "now()"
+              },
+              "updatedAt": {
+                "name": "updatedAt",
+                "type": "timestamp",
+                "primaryKey": false,
+                "notNull": true,
+                "default": "now()"
+              }
+            },
+            "indexes": {
+              "ticket_user_idx": {
+                "name": "ticket_user_idx",
+                "columns": [
+                  {
+                    "expression": "userId",
+                    "isExpression": false,
+                    "asc": true,
+                    "nulls": "last"
+                  },
+                  {
+                    "expression": "updatedAt",
+                    "isExpression": false,
+                    "asc": true,
+                    "nulls": "last"
+                  }
+                ],
+                "isUnique": false,
+                "concurrently": false,
+                "method": "btree",
+                "with": {}
+              },
+              "ticket_queue_idx": {
+                "name": "ticket_queue_idx",
+                "columns": [
+                  {
+                    "expression": "status",
+                    "isExpression": false,
+                    "asc": true,
+                    "nulls": "last"
+                  },
+                  {
+                    "expression": "priority",
+                    "isExpression": false,
+                    "asc": true,
+                    "nulls": "last"
+                  },
+                  {
+                    "expression": "updatedAt",
+                    "isExpression": false,
+                    "asc": true,
+                    "nulls": "last"
+                  }
+                ],
+                "isUnique": false,
+                "concurrently": false,
+                "method": "btree",
+                "with": {}
+              },
+              "ticket_source_unique": {
+                "name": "ticket_source_unique",
+                "columns": [
+                  {
+                    "expression": "source",
+                    "isExpression": false,
+                    "asc": true,
+                    "nulls": "last"
+                  },
+                  {
+                    "expression": "refId",
+                    "isExpression": false,
+                    "asc": true,
+                    "nulls": "last"
+                  }
+                ],
+                "isUnique": true,
+                "concurrently": false,
+                "method": "btree",
+                "with": {}
+              }
+            },
+            "foreignKeys": {},
+            "compositePrimaryKeys": {},
+            "uniqueConstraints": {},
+            "policies": {},
+            "checkConstraints": {},
+            "isRLSEnabled": false
+          },
           "public.ticket_event": {
             "name": "ticket_event",
             "schema": "",
@@ -209286,8 +210727,8 @@
             "checkConstraints": {},
             "isRLSEnabled": false
           },
-          "public.ticket": {
-            "name": "ticket",
+          "public.user": {
+            "name": "user",
             "schema": "",
             "columns": {
               "id": {
@@ -209296,8 +210737,8 @@
                 "primaryKey": true,
                 "notNull": true
               },
-              "userId": {
-                "name": "userId",
+              "name": {
+                "name": "name",
                 "type": "text",
                 "primaryKey": false,
                 "notNull": false
@@ -209306,150 +210747,35 @@
                 "name": "email",
                 "type": "text",
                 "primaryKey": false,
-                "notNull": false
-              },
-              "subject": {
-                "name": "subject",
-                "type": "text",
-                "primaryKey": false,
                 "notNull": true
               },
-              "category": {
-                "name": "category",
-                "type": "text",
-                "primaryKey": false,
-                "notNull": true,
-                "default": "'altro'"
-              },
-              "status": {
-                "name": "status",
-                "type": "text",
-                "primaryKey": false,
-                "notNull": true,
-                "default": "'aperto'"
-              },
-              "priority": {
-                "name": "priority",
-                "type": "text",
-                "primaryKey": false,
-                "notNull": true,
-                "default": "'media'"
-              },
-              "assigneeId": {
-                "name": "assigneeId",
-                "type": "text",
-                "primaryKey": false,
-                "notNull": false
-              },
-              "source": {
-                "name": "source",
-                "type": "text",
-                "primaryKey": false,
-                "notNull": true,
-                "default": "'supporto'"
-              },
-              "refId": {
-                "name": "refId",
-                "type": "text",
-                "primaryKey": false,
-                "notNull": false
-              },
-              "roadmapPublic": {
-                "name": "roadmapPublic",
-                "type": "boolean",
-                "primaryKey": false,
-                "notNull": true,
-                "default": false
-              },
-              "roadmapStatus": {
-                "name": "roadmapStatus",
-                "type": "text",
-                "primaryKey": false,
-                "notNull": false
-              },
-              "roadmapTitolo": {
-                "name": "roadmapTitolo",
-                "type": "text",
-                "primaryKey": false,
-                "notNull": false
-              },
-              "createdAt": {
-                "name": "createdAt",
+              "emailVerified": {
+                "name": "emailVerified",
                 "type": "timestamp",
                 "primaryKey": false,
-                "notNull": true,
-                "default": "now()"
+                "notNull": false
               },
-              "updatedAt": {
-                "name": "updatedAt",
-                "type": "timestamp",
+              "image": {
+                "name": "image",
+                "type": "text",
                 "primaryKey": false,
-                "notNull": true,
-                "default": "now()"
+                "notNull": false
+              },
+              "password": {
+                "name": "password",
+                "type": "text",
+                "primaryKey": false,
+                "notNull": false
               }
             },
             "indexes": {
-              "ticket_user_idx": {
-                "name": "ticket_user_idx",
+              "user_email_unique": {
+                "name": "user_email_unique",
                 "columns": [
                   {
-                    "expression": "userId",
-                    "isExpression": false,
+                    "expression": "lower(\"email\")",
                     "asc": true,
-                    "nulls": "last"
-                  },
-                  {
-                    "expression": "updatedAt",
-                    "isExpression": false,
-                    "asc": true,
-                    "nulls": "last"
-                  }
-                ],
-                "isUnique": false,
-                "concurrently": false,
-                "method": "btree",
-                "with": {}
-              },
-              "ticket_queue_idx": {
-                "name": "ticket_queue_idx",
-                "columns": [
-                  {
-                    "expression": "status",
-                    "isExpression": false,
-                    "asc": true,
-                    "nulls": "last"
-                  },
-                  {
-                    "expression": "priority",
-                    "isExpression": false,
-                    "asc": true,
-                    "nulls": "last"
-                  },
-                  {
-                    "expression": "updatedAt",
-                    "isExpression": false,
-                    "asc": true,
-                    "nulls": "last"
-                  }
-                ],
-                "isUnique": false,
-                "concurrently": false,
-                "method": "btree",
-                "with": {}
-              },
-              "ticket_source_unique": {
-                "name": "ticket_source_unique",
-                "columns": [
-                  {
-                    "expression": "source",
-                    "isExpression": false,
-                    "asc": true,
-                    "nulls": "last"
-                  },
-                  {
-                    "expression": "refId",
-                    "isExpression": false,
-                    "asc": true,
+                    "isExpression": true,
                     "nulls": "last"
                   }
                 ],
@@ -209559,71 +210885,6 @@
             "checkConstraints": {},
             "isRLSEnabled": false
           },
-          "public.user": {
-            "name": "user",
-            "schema": "",
-            "columns": {
-              "id": {
-                "name": "id",
-                "type": "text",
-                "primaryKey": true,
-                "notNull": true
-              },
-              "name": {
-                "name": "name",
-                "type": "text",
-                "primaryKey": false,
-                "notNull": false
-              },
-              "email": {
-                "name": "email",
-                "type": "text",
-                "primaryKey": false,
-                "notNull": true
-              },
-              "emailVerified": {
-                "name": "emailVerified",
-                "type": "timestamp",
-                "primaryKey": false,
-                "notNull": false
-              },
-              "image": {
-                "name": "image",
-                "type": "text",
-                "primaryKey": false,
-                "notNull": false
-              },
-              "password": {
-                "name": "password",
-                "type": "text",
-                "primaryKey": false,
-                "notNull": false
-              }
-            },
-            "indexes": {
-              "user_email_unique": {
-                "name": "user_email_unique",
-                "columns": [
-                  {
-                    "expression": "lower(\"email\")",
-                    "asc": true,
-                    "isExpression": true,
-                    "nulls": "last"
-                  }
-                ],
-                "isUnique": true,
-                "concurrently": false,
-                "method": "btree",
-                "with": {}
-              }
-            },
-            "foreignKeys": {},
-            "compositePrimaryKeys": {},
-            "uniqueConstraints": {},
-            "policies": {},
-            "checkConstraints": {},
-            "isRLSEnabled": false
-          },
           "public.verificationToken": {
             "name": "verificationToken",
             "schema": "",
@@ -209658,45 +210919,6 @@
                 ]
               }
             },
-            "uniqueConstraints": {},
-            "policies": {},
-            "checkConstraints": {},
-            "isRLSEnabled": false
-          },
-          "public.libro_collaborativo": {
-            "name": "libro_collaborativo",
-            "schema": "",
-            "columns": {
-              "id": {
-                "name": "id",
-                "type": "text",
-                "primaryKey": true,
-                "notNull": true
-              },
-              "stato": {
-                "name": "stato",
-                "type": "jsonb",
-                "primaryKey": false,
-                "notNull": true
-              },
-              "createdAt": {
-                "name": "createdAt",
-                "type": "timestamp",
-                "primaryKey": false,
-                "notNull": true,
-                "default": "now()"
-              },
-              "updatedAt": {
-                "name": "updatedAt",
-                "type": "timestamp",
-                "primaryKey": false,
-                "notNull": true,
-                "default": "now()"
-              }
-            },
-            "indexes": {},
-            "foreignKeys": {},
-            "compositePrimaryKeys": {},
             "uniqueConstraints": {},
             "policies": {},
             "checkConstraints": {},
@@ -217911,6 +219133,11 @@
         {
           "schema": "public",
           "name": "user",
+          "kind": "BASE TABLE"
+        },
+        {
+          "schema": "public",
+          "name": "user_campagna",
           "kind": "BASE TABLE"
         },
         {
@@ -231260,6 +232487,108 @@
         },
         {
           "schema": "public",
+          "table": "user_campagna",
+          "name": "campagna",
+          "type": "text",
+          "udt": "text",
+          "nullable": true,
+          "default": null,
+          "length": null,
+          "precision": null,
+          "scale": null,
+          "datetimePrecision": null,
+          "identity": "NO",
+          "generated": "NEVER",
+          "expression": null,
+          "collation": null
+        },
+        {
+          "schema": "public",
+          "table": "user_campagna",
+          "name": "creatoIl",
+          "type": "timestamp without time zone",
+          "udt": "timestamp",
+          "nullable": false,
+          "default": "now()",
+          "length": null,
+          "precision": null,
+          "scale": null,
+          "datetimePrecision": 6,
+          "identity": "NO",
+          "generated": "NEVER",
+          "expression": null,
+          "collation": null
+        },
+        {
+          "schema": "public",
+          "table": "user_campagna",
+          "name": "medio",
+          "type": "text",
+          "udt": "text",
+          "nullable": true,
+          "default": null,
+          "length": null,
+          "precision": null,
+          "scale": null,
+          "datetimePrecision": null,
+          "identity": "NO",
+          "generated": "NEVER",
+          "expression": null,
+          "collation": null
+        },
+        {
+          "schema": "public",
+          "table": "user_campagna",
+          "name": "riferimento",
+          "type": "text",
+          "udt": "text",
+          "nullable": true,
+          "default": null,
+          "length": null,
+          "precision": null,
+          "scale": null,
+          "datetimePrecision": null,
+          "identity": "NO",
+          "generated": "NEVER",
+          "expression": null,
+          "collation": null
+        },
+        {
+          "schema": "public",
+          "table": "user_campagna",
+          "name": "sorgente",
+          "type": "text",
+          "udt": "text",
+          "nullable": true,
+          "default": null,
+          "length": null,
+          "precision": null,
+          "scale": null,
+          "datetimePrecision": null,
+          "identity": "NO",
+          "generated": "NEVER",
+          "expression": null,
+          "collation": null
+        },
+        {
+          "schema": "public",
+          "table": "user_campagna",
+          "name": "userId",
+          "type": "text",
+          "udt": "text",
+          "nullable": false,
+          "default": null,
+          "length": null,
+          "precision": null,
+          "scale": null,
+          "datetimePrecision": null,
+          "identity": "NO",
+          "generated": "NEVER",
+          "expression": null,
+          "collation": null
+        },
+        {
+          "schema": "public",
           "table": "user_file",
           "name": "chiave",
           "type": "text",
@@ -239197,6 +240526,46 @@
         },
         {
           "schema": "public",
+          "table": "user_campagna",
+          "name": "user_campagna_creatoIl_not_null",
+          "kind": "n",
+          "definition": "NOT NULL \"creatoIl\"",
+          "validated": true,
+          "deferrable": false,
+          "deferred": false
+        },
+        {
+          "schema": "public",
+          "table": "user_campagna",
+          "name": "user_campagna_pkey",
+          "kind": "p",
+          "definition": "PRIMARY KEY (\"userId\")",
+          "validated": true,
+          "deferrable": false,
+          "deferred": false
+        },
+        {
+          "schema": "public",
+          "table": "user_campagna",
+          "name": "user_campagna_userId_fkey",
+          "kind": "f",
+          "definition": "FOREIGN KEY (\"userId\") REFERENCES \"user\"(id) ON DELETE CASCADE",
+          "validated": true,
+          "deferrable": false,
+          "deferred": false
+        },
+        {
+          "schema": "public",
+          "table": "user_campagna",
+          "name": "user_campagna_userId_not_null",
+          "kind": "n",
+          "definition": "NOT NULL \"userId\"",
+          "validated": true,
+          "deferrable": false,
+          "deferred": false
+        },
+        {
+          "schema": "public",
           "table": "user_file",
           "name": "user_file_chiave_not_null",
           "kind": "n",
@@ -241114,6 +242483,22 @@
           "table": "user",
           "name": "user_pkey",
           "definition": "CREATE UNIQUE INDEX user_pkey ON public.\"user\" USING btree (id)",
+          "valid": true,
+          "ready": true
+        },
+        {
+          "schema": "public",
+          "table": "user_campagna",
+          "name": "user_campagna_creato_idx",
+          "definition": "CREATE INDEX user_campagna_creato_idx ON public.user_campagna USING btree (\"creatoIl\" DESC)",
+          "valid": true,
+          "ready": true
+        },
+        {
+          "schema": "public",
+          "table": "user_campagna",
+          "name": "user_campagna_pkey",
+          "definition": "CREATE UNIQUE INDEX user_campagna_pkey ON public.user_campagna USING btree (\"userId\")",
           "valid": true,
           "ready": true
         },
