@@ -1,4 +1,12 @@
 import { gzipSync } from "node:zlib";
+
+// ── LETTERA 493: la guardia della build vecchia, tirata fuori come funzione
+// pura in check-build-vecchia.mjs — provabile senza git né build. ──
+import { verdettoGuardiaBuild, fileFuoriCommit } from "./check-build-vecchia.mjs";
+
+// ── LETTERA 493: la guardia della build vecchia, tirata fuori come funzione
+// pura in check-build-vecchia.mjs — provabile senza git né build. ──
+import { verdettoGuardiaBuild, fileFuoriCommit } from "./check-build-vecchia.mjs";
 import { existsSync, readFileSync, readdirSync, statSync } from "node:fs";
 import path from "node:path";
 
@@ -1082,14 +1090,23 @@ if (!existsSync(manifestPath)) {
         .trim(),
     );
     const etaBuild = statSync(manifestPath).mtime;
-    if (etaBuild < ultimoCambioPeso) {
+    // LETTERA 493: oltre all'ultimo commit, i file modificati o nuovi NON
+    // committati (git status --porcelain) con mtime più recente della build
+    // descrivono un prodotto che non corrisponde al codice scritto.
+    const porcellana = execSync("git status --porcelain -- src package.json", { cwd: root })
+      .toString()
+      .split("\n");
+    const fuoriCommit = fileFuoriCommit(porcellana, root, statSync, path.join);
+    const verdetto = verdettoGuardiaBuild({
+      manifestMtime: etaBuild,
+      ultimoCommitPeso,
+      fuoriCommit,
+    });
+    if (verdetto) {
       failures.push("manifest piu' vecchio del codice");
       report.push(
-        "FAIL · il manifest della build e' piu' vecchio dell'ultimo cambio a src/ o package.json (" +
-          ultimoCambioPeso.toISOString() +
-          " > " +
-          etaBuild.toISOString() +
-          "): i numeri qui sotto sono di un prodotto vecchio — rilancia `npm run build` prima di fidarti del verde",
+        "FAIL · " + verdetto +
+          ": i numeri qui sotto sono di un prodotto vecchio — rilancia `npm run build` prima di fidarti del verde",
       );
     }
   } catch {
