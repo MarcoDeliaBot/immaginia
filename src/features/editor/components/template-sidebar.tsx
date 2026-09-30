@@ -1,13 +1,18 @@
 "use client";
 
 import Image from "next/image";
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import {AlertTriangle, Gift, Loader, Lock, X} from "lucide-react";
 import { SegnoPro } from "@/components/segno-pro";
 
 import { usePaywall } from "@/features/subscriptions/hooks/use-paywall";
 import { useQuestXp } from "@/features/editor/hooks/use-quest-xp";
 import { premioDelModello } from "@/features/editor/utils/premi-livello";
+import {
+  contaPerCategoria,
+  filtraTemplate,
+  SLUG_TUTTI,
+} from "@/features/editor/utils/template-filtro";
 
 import {
   ActiveTool,
@@ -32,6 +37,27 @@ import { logClientActivity } from "@/lib/activity-client";
 // Quest, fuori dal pacchetto iniziale (voce 32): chi lo mostra lo registra —
 // stessa via della scheda Quest.
 registraDizionarioExtra(enQuest);
+
+// ── VOCE 141, tranche 1 (246) ──
+// Le categorie del pannello: gli STESSI slug di /modelli, con le etichette
+// del dizionario (i `title` di categorie.ts restano al sito: sono italiano
+// fisso). La categoria della singola voce NON si salva da nessuna parte: la
+// deduce il filtro dal formato, una sola regola per sito ed editor.
+const CATEGORIE_PANELLO: { slug: string; chiave: TranslationKey }[] = [
+  { slug: "post-instagram", chiave: "templates.cat.postInstagram" },
+  { slug: "storie-e-reel", chiave: "templates.cat.storieReel" },
+  { slug: "poster-e-volantini", chiave: "templates.cat.posterVolantini" },
+  { slug: "presentazioni-e-banner", chiave: "templates.cat.presentazioniBanner" },
+];
+
+// h-11 = 44 px: il minimo toccabile, la misura che tiene a 390 px.
+const classeChip = (attivo: boolean) =>
+  cn(
+    "inline-flex h-11 items-center rounded-full border px-3.5 text-[13px] font-medium transition-colors",
+    attivo
+      ? "border-primary bg-primary text-primary-foreground"
+      : "border-border bg-background text-muted-foreground hover:bg-muted",
+  );
 
 interface TemplateSidebarProps {
   editor: Editor | undefined;
@@ -58,6 +84,11 @@ export const TemplateSidebar = ({
     { json: string; daTemplatePro: boolean } | null
   >(null);
   const [remember, setRemember] = useState(false);
+  // VOCE 141, tranche 1 (246): la ricerca e la categoria corrente. D2: il
+  // filtro vive sul catalogo GIÀ CARICATO (28 built-in + 20 remoti) e il
+  // conteggio lo dice; la ricerca nel database è di Gemello 2 (projects.ts).
+  const [ricerca, setRicerca] = useState("");
+  const [categoria, setCategoria] = useState(SLUG_TUTTI);
 
   // ⚠️ IL FLAG È DICHIARATO DAL CHIAMANTE (voce 35, incarico 230), non letto
   // da una variabile globale: `applicaVincoliPro` (editor-file-io) lo riceve
@@ -126,25 +157,35 @@ export const TemplateSidebar = ({
   // doppioni per id. Finché `builtins` è null la lista built-in è vuota e in
   // coda compare il loader: nessuna card built-in è cliccabile prima di essere
   // caricata, quindi nessun "primo clic" può andare perso.
-  const loadedBuiltins = builtins ?? [];
+  const loadedBuiltins = useMemo(() => builtins ?? [], [builtins]);
   // ── VOCE 192: LA RIGA GOVERNA ANCHE QUESTO PANNELLO ──
   // Era il limite dichiarato: un template rinominato in Gestione
   // template compariva qui col nome del file. Ora la riga del database
   // vince su nome e riserva; il json resta quello locale finché il modello
   // non viene aperto (resolveJson passa per la rotta, che legge la riga),
   // e la miniatura resta il file /templates/* versionato che già funziona.
-  const remoti = data ?? [];
-  const templates = [
-    ...loadedBuiltins.map((b) => {
-      const riga = remoti.find((r) => r.id === b.id);
-      return riga
-        ? { ...b, name: riga.name || b.name, isPro: riga.isPro ?? b.isPro }
-        : b;
-    }),
-    ...remoti.filter(
-      (remote) => !loadedBuiltins.some((b) => b.id === remote.id),
-    ),
-  ];
+  const remoti = useMemo(() => data ?? [], [data]);
+  const templates = useMemo(
+    () => [
+      ...loadedBuiltins.map((b) => {
+        const riga = remoti.find((r) => r.id === b.id);
+        return riga
+          ? { ...b, name: riga.name || b.name, isPro: riga.isPro ?? b.isPro }
+          : b;
+      }),
+      ...remoti.filter(
+        (remote) => !loadedBuiltins.some((b) => b.id === remote.id),
+      ),
+    ],
+    [loadedBuiltins, remoti],
+  );
+  // VOCE 141, tranche 1 (246): il catalogo passa per il filtro puro; i chip
+  // mostrano i conteggi sul catalogo INTERO, così si vede quanto resta fuori.
+  const filtrati = useMemo(
+    () => filtraTemplate(templates, { q: ricerca, categoria }),
+    [templates, ricerca, categoria],
+  );
+  const conteggi = useMemo(() => contaPerCategoria(templates), [templates]);
 
   const onClose = () => {
     onChangeActiveTool("select");
@@ -279,12 +320,51 @@ export const TemplateSidebar = ({
       {/* I built-in ci sono sempre: loader/errore solo come nota in coda */}
       <ScrollArea>
         <div className="p-4">
+          <input
+            type="search"
+            value={ricerca}
+            onChange={(e) => setRicerca(e.target.value)}
+            placeholder={t("templates.search")}
+            aria-label={t("templates.search")}
+            data-testid="template-search"
+            className="h-10 w-full rounded-lg border border-border bg-background px-3 text-[16px] outline-none transition focus:border-primary/50"
+          />
+          <div className="mt-2 flex flex-wrap items-center gap-1.5">
+            <button
+              type="button"
+              data-testid="template-cat-tutti"
+              aria-pressed={categoria === SLUG_TUTTI}
+              onClick={() => setCategoria(SLUG_TUTTI)}
+              className={classeChip(categoria === SLUG_TUTTI)}
+            >
+              {t("templates.cat.tutti")} ({templates.length})
+            </button>
+            {CATEGORIE_PANELLO.filter((c) => (conteggi[c.slug] ?? 0) > 0).map((c) => (
+              <button
+                key={c.slug}
+                type="button"
+                data-testid={`template-cat-${c.slug}`}
+                aria-pressed={categoria === c.slug}
+                onClick={() => setCategoria(categoria === c.slug ? SLUG_TUTTI : c.slug)}
+                className={classeChip(categoria === c.slug)}
+              >
+                {t(c.chiave)} ({conteggi[c.slug] ?? 0})
+              </button>
+            ))}
+          </div>
+          <p
+            data-testid="template-count"
+            className="mt-2 text-min text-muted-foreground"
+          >
+            {t("templates.count", { n: filtrati.length })}
+          </p>
           <div className="grid grid-cols-2 gap-4">
-            {templates.map((template) => {
+            {filtrati.map((template) => {
               // VOCE 35 (incarico 230): il premio si calcola qui e nel clic
               // dalla STESSA funzione pura — due strade, una regola.
               const premio = premioDelModello(template.id, xp);
               return (
+                <div key={template.id}>
                 <button
                   // ⚠️ Un nome stabile per la card: le prove la cercavano per
                   // forma o per posizione, e qualunque ritocco al riquadro le
@@ -296,7 +376,6 @@ export const TemplateSidebar = ({
                   }}
                   onClick={() => onClick(template)}
                   disabled={busyId !== null}
-                  key={template.id}
                   className="relative w-full group hover:opacity-75 transition bg-muted rounded-sm overflow-hidden border disabled:cursor-wait"
                 >
                   <TemplateThumb
@@ -334,15 +413,28 @@ export const TemplateSidebar = ({
                       </span>
                     </div>
                   )}
-                  <div
-                    className="opacity-0 group-hover:opacity-100 absolute left-0 bottom-0 w-full text-min truncate text-primary-foreground p-1 bg-palcoscenico/50 text-left"
-                  >
-                    {template.name}
-                  </div>
                 </button>
+                {/* VOCE 141, tranche 1 (246): il nome sotto la card, SEMPRE
+                    visibile — la striscia al passaggio era muta da telefono,
+                    dove il passaggio del mouse non esiste. Una riga, troncata. */}
+                <div
+                  data-testid="template-name"
+                  className="mt-1 truncate text-min text-muted-foreground"
+                >
+                  {template.name}
+                </div>
+                </div>
               )
             })}
           </div>
+          {filtrati.length === 0 && templates.length > 0 && (
+            <p
+              data-testid="template-empty"
+              className="py-6 text-center text-min text-muted-foreground"
+            >
+              {t("templates.empty")}
+            </p>
+          )}
           {(isLoading || builtins === null) && (
             <div className="flex items-center justify-center py-4">
               <Loader className="size-4 text-muted-foreground animate-spin" />
