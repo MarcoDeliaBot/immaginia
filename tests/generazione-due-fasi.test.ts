@@ -513,10 +513,16 @@ describe("che cosa legge chi aspetta", () => {
       "src/app/(marketing)/genera-immagini/genera-client.tsx",
       "utf8",
     );
-    assert.match(client, /fetch\("\/api\/ai\/generate-image\/avvia"/);
-    assert.match(client, /fetch\("\/api\/ai\/generate-image\/ritira"/);
+    // (453) Il MEZZO è cambiato, non la mappa: le due rotte ora si leggono
+    // nelle stringhe che il condotto (`postaAi`) spedisce. `[^()]*` attraversa
+    // il parametro di tipo del generico; l'intenzione della prova resta quella
+    // di sempre: due rotte, non la rotta unica.
+    assert.match(client, /postaAi[^()]*\(\s*"\/api\/ai\/generate-image\/avvia"/);
+    assert.match(client, /postaAi[^()]*\(\s*"\/api\/ai\/generate-image\/ritira"/);
     // ⚠️ Non deve restare la chiamata vecchia: quella sbatte contro il muro, e
     // due strade per la stessa cosa vorrebbero dire che una delle due mente.
-    assert.doesNotMatch(client, /fetch\("\/api\/ai\/generate-image",/);
+    assert.doesNotMatch(client, /postaAi[^()]*\(\s*"\/api\/ai\/generate-image",/);
+    // E nessun fetch grezzo alle due fasi: il trasporto è del condotto.
+    assert.doesNotMatch(client, /fetch\("\/api\/ai\/generate-image/);
   });
 });

@@ -87,7 +87,10 @@ import {
 import { SPACE } from "@/lib/fornitori-immagine";
 // La mappa motivo -> frase, condivisa con la barra AI dell'editor.
 import { fraseDiAttesa, spiegaRisposta, type FaseAttesa } from "@/lib/frasi-generazione";
-import { interpretaPromptItaliano } from "@/features/ai/ingresso";
+// Voce 61, tranche 2: anche la generazione passa dal condotto — la POST col
+// corpo letto come TESTO, la tassonomia dei rifiuti, la telemetria. Restano
+// qui le frasi (frasi-generazione) e la gestione delle due fasi.
+import { interpretaPromptItaliano, postaAi, type EsitoAi } from "@/features/ai/ingresso";
 // Il tetto si legge da dove e' definito: scriverlo «100» qui sarebbe la
 // seconda copia di un numero, e la prima a diventare falsa.
 import { TETTO_IMMAGINI_PRO } from "@/lib/immagini-tenute";
@@ -542,31 +545,34 @@ const size = ratioSize(ratio);
     }
   };
 
-  // ⚠️ IL CORPO SI LEGGE COME TESTO, POI SI PROVA A CAPIRLO (22/8/2026).
-  //
-  // Qui c'era `response.json().catch(() => ({}))`. Sembra prudente e invece
-  // cancella l'informazione che conta: quando la piattaforma spegne la funzione
-  // a 60 secondi manda la SUA pagina d'errore, che non è JSON, e quel `catch`
-  // la trasformava in un oggetto vuoto — indistinguibile da una risposta nostra
-  // senza contenuto. Senza `data`, senza `messaggio` e senza `error` restava
-  // l'ultima frase scritta a mano, che AFFERMAVA una causa mai verificata: «il
-  // servizio gratuito è occupato». Il 22 agosto era falsa dieci volte su dieci.
-  //
-  // `text()` non solleva mai. `JSON.parse` che fallisce non è più un incidente
-  // da ingoiare: è il dato — «questa risposta non è nostra».
-  //
-  // ⚠️ Adesso è una funzione invece di due righe in linea perché le fasi sono
-  // DUE, e la seconda non deve poter leggere la risposta in un modo diverso
-  // dalla prima: una delle due imparerebbe a ingoiare, e sarebbe di nuovo il
-  // difetto di partenza.
-  const leggiCorpo = async (
-    response: Response,
-  ): Promise<Record<string, unknown> | null> => {
-    const testo = await response.text().catch(() => "");
-    try {
-      return JSON.parse(testo) as Record<string, unknown>;
-    } catch {
-      return null;
+  // ⚠️ IL CORPO SI LEGGE COME TESTO, POI SI PROVA A CAPIRLO (22/8/2026) —
+  // e dal 30/9/2026 lo legge il CONDOTTO (`postaAi`), una volta per tutte le
+  // porte: qui c'era una copia locale (`leggiCorpo`) nata dalla stessa lezione.
+  // La pagina ha perso il trasporto, non la cura.
+
+  /** La coppia (codice, corpo) che `nonRiuscita` sa leggere, ricavata dallo
+   *  stato del condotto.
+   *
+   * ⚠️ Su 403 e 429 la tassonomia non porta il corpo. Le frasi condivise su
+   * quei codici non lo leggono (il 429 prende il suo numero dal contesto, non
+   * dalla risposta; il 401 passa prima), e le rotte generate-image non
+   * emettono 403: nessuna frase può cambiare per un corpo che manca. */
+  const dalCondotto = (
+    esito: EsitoAi<Record<string, unknown> | null>,
+  ): { codice: number; corpo: Record<string, unknown> | null } => {
+    switch (esito.stato) {
+      case "ok":
+        // Un 2xx ne vale un altro: la mappa dei motivi non distingue fra i
+        // successi, e qui un successo senza immagine arriva comunque a
+        // `nonRiuscita` con il suo corpo.
+        return { codice: 200, corpo: esito.corpo };
+      case "guasto":
+        return { codice: esito.statoHttp, corpo: esito.corpo };
+      case "paywall":
+        return { codice: 403, corpo: null };
+      case "quota":
+      case "freno":
+        return { codice: 429, corpo: null };
     }
   };
 
@@ -628,16 +634,20 @@ const size = ratioSize(ratio);
     const chiesta = ratioSize(ratio);
     try {
       // ── FASE 1: si accoda ──────────────────────────────────────────────
-      const avvio = await fetch("/api/ai/generate-image/avvia", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ prompt: buildImagePrompt(prompt, style), ratio, stile: style }),
-      });
-      const corpoAvvio = await leggiCorpo(avvio);
+      // La POST è del condotto (voce 61, tranche 2). Se la rete cade, `postaAi`
+      // solleva come faceva `fetch`, e il `catch` in fondo scrive la stessa
+      // frase di sempre.
+      const avvio = dalCondotto(
+        await postaAi<Record<string, unknown> | null>(
+          "/api/ai/generate-image/avvia",
+          { prompt: buildImagePrompt(prompt, style), ratio, stile: style },
+        ),
+      );
+      const corpoAvvio = avvio.corpo;
       const lavoro =
         typeof corpoAvvio?.lavoro === "string" ? corpoAvvio.lavoro : "";
       if (!lavoro) {
-        setError(nonRiuscita(avvio.status, corpoAvvio));
+        setError(nonRiuscita(avvio.codice, corpoAvvio));
         return;
       }
       // ⚠️ Il numero viene da chi lo conosce. Al suo posto c'era «di solito
@@ -649,14 +659,16 @@ const size = ratioSize(ratio);
       setFase("in-attesa");
 
       // ── FASE 2: si ritira ──────────────────────────────────────────────
-      const response = await fetch("/api/ai/generate-image/ritira", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ lavoro }),
-      });
       // Il corpo si legge come TESTO e poi si prova a capirlo: il perché — e il
-      // difetto del 22/8 da cui nasce — sta sopra `leggiCorpo`.
-      const corpo = await leggiCorpo(response);
+      // difetto del 22/8 da cui nasce — sta nel condotto, che è l'unico
+      // lettore rimasto.
+      const ritiro = dalCondotto(
+        await postaAi<Record<string, unknown> | null>(
+          "/api/ai/generate-image/ritira",
+          { lavoro },
+        ),
+      );
+      const corpo = ritiro.corpo;
       const body = corpo as {
         data?: string;
         error?: string;
@@ -669,7 +681,7 @@ const size = ratioSize(ratio);
         // STESSA che usa la barra dell'editor: due superfici che raccontano lo
         // stesso guasto in due modi diversi erano metà del difetto del 22/8.
         // Le sue prove stanno in `tests/frasi-generazione.test.ts`.
-        setError(nonRiuscita(response.status, corpo));
+        setError(nonRiuscita(ritiro.codice, corpo));
         return;
       }
       // Le misure vere: dal server, che le ha lette sul file. Se mancassero si
@@ -747,24 +759,43 @@ const size = ratioSize(ratio);
     if (!tenutaAvviso || tenutaRiprova) return;
     setTenutaRiprova(true);
     try {
-      const r = await fetch("/api/ai/generate-image/conserva", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
+      // La POST è del condotto (voce 61, tranche 2). Le frasi qui sotto sono
+      // quelle di prima, una per una — la matrice conta anche i casi in cui la
+      // risposta ESISTE ma non porta `stato`:
+      //  · corpo presente senza `conservata`/`spazio` (un 5xx JSON, o un 429
+      //    del freno: la tassonomia non porta il corpo, ma una risposta nostra
+      //    c'è stata) → «il servizio non ha risposto», come prima;
+      //  · corpo ASSENTE (la pagina non-JSON della piattaforma, che il vecchio
+      //    `.json()` mandava nel `catch`) → «rete non raggiungibile», come
+      //    prima; la rete davvero caduta esce dal `catch` qui sotto.
+      const esitoConserva = await postaAi<Record<string, unknown> | null>(
+        "/api/ai/generate-image/conserva",
+        {
           immagine: tenutaAvviso.immagine,
           prompt: tenutaAvviso.prompt,
           width: tenutaAvviso.width,
           height: tenutaAvviso.height,
-        }),
-      });
-      const body = (await r.json()) as { stato?: string };
-      if (r.ok && body.stato === "conservata") {
+        },
+      );
+      const body =
+        esitoConserva.stato === "ok" || esitoConserva.stato === "guasto"
+          ? (esitoConserva.corpo as { stato?: string } | null)
+          : null;
+      const rifiutoSenzaCorpo =
+        esitoConserva.stato === "paywall" ||
+        esitoConserva.stato === "quota" ||
+        esitoConserva.stato === "freno";
+      if (esitoConserva.stato === "ok" && body?.stato === "conservata") {
         setTenutaAvviso(null);
         setRiprovaEsito(null);
         void caricaTenute();
-      } else if (body.stato === "spazio") {
+      } else if (body?.stato === "spazio") {
         setTenutaAvviso({ ...tenutaAvviso, stato: "spazio" });
         setRiprovaEsito("Ci ho riprovato: lo spazio del piano è ancora pieno.");
+      } else if (body === null && !rifiutoSenzaCorpo) {
+        setRiprovaEsito(
+          "Ci ho riprovato e non è andata: rete non raggiungibile. Puoi riprovare ancora quando vuoi.",
+        );
       } else {
         setRiprovaEsito(
           "Ci ho riprovato e non è andata: il servizio non ha risposto. Puoi riprovare ancora quando vuoi.",

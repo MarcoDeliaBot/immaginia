@@ -102,8 +102,10 @@ test("131 residuo: la riprova chiama la rotta GIUSTA e dice l'esito dei suoi fal
   // puntava a /api/generate-image/conserva, che non esiste — la rotta sta
   // sotto /api/ai, come la generazione. Con l'URL sbagliato la riprova
   // partiva MAI: 404 nel silenzio.
-  assert.match(client, /fetch\(\"\/api\/ai\/generate-image\/conserva\"/);
-  assert.doesNotMatch(client, /fetch\(\"\/api\/generate-image\/conserva\"\)/);
+  // (453) Il MEZZO è cambiato: la rotta giusta ora si legge nella stringa
+  // che il condotto (`postaAi`) spedisce; l'intenzione della prova è intatta.
+  assert.match(client, /postaAi[^()]*\(\s*\"\/api\/ai\/generate-image\/conserva\"/);
+  assert.doesNotMatch(client, /postaAi[^()]*\(\s*\"\/api\/generate-image\/conserva\"/);
   // l'esito dell'ultima riprova, detto a parole: il silenzio faceva
   // sembrare il clic inutile
   assert.match(client, /genera-tenuta-riprova-esito/);

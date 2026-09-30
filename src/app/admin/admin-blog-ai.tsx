@@ -27,6 +27,7 @@ import type { Articolo, BlocoArticolo } from "@/lib/blog";
 import { useI18n } from "@/lib/i18n";
 import { registraDizionarioExtra } from "@/lib/i18n/extra";
 import { enBlogAi } from "@/lib/i18n/en-blogai";
+import { postaAi } from "@/features/ai/ingresso";
 
 registraDizionarioExtra(enBlogAi);
 
@@ -36,45 +37,86 @@ type Fase = null | "testo" | "immagini" | "salvataggio";
 const LARGHEZZA = 1216;
 const ALTEZZA = 688;
 
+type CorpoFase = {
+  lavoro?: unknown;
+  data?: unknown;
+  stato?: unknown;
+  url?: unknown;
+} | null;
+
+/**
+ * La sveglia che il condotto non ha: se il corriere non torna entro il tetto,
+ * la corsa si molla con un RIGETTO — la stessa semantica dell'`AbortSignal`
+ * che c'era qui (90 s). La differenza, interna: la richiesta non viene
+ * troncata, e se la risposta arriva più tardi il server finisce il suo lavoro.
+ */
+const conSveglia = <T,>(corriere: Promise<T>, tettoMs: number): Promise<T> =>
+  new Promise<T>((risolvi, rifiuta) => {
+    const sveglia = setTimeout(
+      () => rifiuta(new Error("sveglia-del-ritiro")),
+      tettoMs,
+    );
+    corriere.then(
+      (arrivo) => {
+        clearTimeout(sveglia);
+        risolvi(arrivo);
+      },
+      (guasto) => {
+        clearTimeout(sveglia);
+        rifiuta(guasto);
+      },
+    );
+  });
+
 /**
  * Un'immagine, per intero: coda, ritiro (UNA volta sola — il perché sta in
  * `use-generate-image.ts`: riaprire il flusso non lo ritroverebbe) e
  * conservazione. Torna l'indirizzo interno, o `null` se una delle tre tappe
  * non ce l'ha fatta — chi chiama lo dice, invece di fingere.
+ *
+ * Voce 61, tranche 2: il trasporto è del condotto (testo prima, tassonomia
+ * 403/429 poi). Questa porta non ha frasi sue: ogni guasto resta `null`, e i
+ * rifiuti che il condotto consegna senza corpo finiscono lì come finivano i
+ * corpi d'errore che non portavano i campi letti.
  */
 const generaImmagine = async (prompt: string): Promise<string | null> => {
-  const json = { "Content-Type": "application/json" };
-  const avvio = await fetch("/api/ai/generate-image/avvia", {
-    method: "POST",
-    headers: json,
-    body: JSON.stringify({ prompt, ratio: "orizzontale" }),
+  const avvio = await postaAi<CorpoFase>("/api/ai/generate-image/avvia", {
+    prompt,
+    ratio: "orizzontale",
   });
-  const corpoAvvio = await avvio.json().catch(() => null);
+  const corpoAvvio =
+    avvio.stato === "ok" || avvio.stato === "guasto" ? avvio.corpo : null;
   const lavoro = corpoAvvio?.lavoro;
-  if (!avvio.ok || typeof lavoro !== "string" || !lavoro) return null;
-
-  const ritiro = await fetch("/api/ai/generate-image/ritira", {
-    method: "POST",
-    headers: json,
-    body: JSON.stringify({ lavoro }),
-    signal: AbortSignal.timeout(90_000),
-  });
-  const corpoRitiro = await ritiro.json().catch(() => null);
-  const immagine = corpoRitiro?.data;
-  if (!ritiro.ok || typeof immagine !== "string" || !immagine.startsWith("data:"))
+  if (avvio.stato !== "ok" || typeof lavoro !== "string" || !lavoro)
     return null;
 
-  const conservata = await fetch("/api/ai/generate-image/conserva", {
-    method: "POST",
-    headers: json,
-    body: JSON.stringify({
+  const ritiro = await conSveglia(
+    postaAi<CorpoFase>("/api/ai/generate-image/ritira", { lavoro }),
+    90_000,
+  );
+  const corpoRitiro =
+    ritiro.stato === "ok" || ritiro.stato === "guasto" ? ritiro.corpo : null;
+  const immagine = corpoRitiro?.data;
+  if (
+    ritiro.stato !== "ok" ||
+    typeof immagine !== "string" ||
+    !immagine.startsWith("data:")
+  )
+    return null;
+
+  const conservata = await postaAi<CorpoFase>(
+    "/api/ai/generate-image/conserva",
+    {
       immagine,
       prompt,
       width: LARGHEZZA,
       height: ALTEZZA,
-    }),
-  });
-  const corpoConserva = await conservata.json().catch(() => null);
+    },
+  );
+  const corpoConserva =
+    conservata.stato === "ok" || conservata.stato === "guasto"
+      ? conservata.corpo
+      : null;
   return corpoConserva?.stato === "conservata" &&
     typeof corpoConserva.url === "string"
     ? corpoConserva.url
