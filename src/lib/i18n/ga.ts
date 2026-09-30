@@ -3343,5 +3343,16 @@ export const ga: Record<TranslationKey, string> = {
   "home.numeri.lingue": "{n} interface languages",
   "home.numeri.coppie": "{n} typographic pairings",
   "home.numeri.operazioni": "{n} AI operations",
+  "rail.carta": "Páipéar",
+  "carta.titolo": "Páipéar inphriontáilte",
+  "carta.tipo": "Cineál an pháipéir",
+  "carta.passo": "Céim (mm)",
+  "carta.applica": "Cuir i bhfeidhm ar an leathanach",
+  "carta.applicata": "Páipéar curtha i bhfeidhm: líonann sé an leathanach, faoi ghlas ag an mbun.",
+  "carta.quadretti": "Cearnóga",
+  "carta.puntinata": "Poncanna",
+  "carta.righe": "Línte",
+  "carta.cornell": "Cornell",
+  "carta.fonte": "Gineadóirí ó incompetech.com/graphpaper · CC0 (maoine poiblí)",
 };
 

@@ -3340,5 +3340,16 @@ export const ru: Record<TranslationKey, string> = {
   "home.numeri.lingue": "{n} interface languages",
   "home.numeri.coppie": "{n} typographic pairings",
   "home.numeri.operazioni": "{n} AI operations",
+  "rail.carta": "Бумага",
+  "carta.titolo": "Печатная бумага",
+  "carta.tipo": "Тип бумаги",
+  "carta.passo": "Шаг (мм)",
+  "carta.applica": "Применить к странице",
+  "carta.applicata": "Бумага применена: заполняет страницу, закреплена на заднем плане.",
+  "carta.quadretti": "Клетка",
+  "carta.puntinata": "Точки",
+  "carta.righe": "Линейка",
+  "carta.cornell": "Корнелл",
+  "carta.fonte": "Генераторы с incompetech.com/graphpaper · CC0 (общественное достояние)",
 };
 

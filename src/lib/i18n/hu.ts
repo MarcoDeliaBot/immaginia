@@ -3343,5 +3343,16 @@ export const hu: Record<TranslationKey, string> = {
   "home.numeri.lingue": "{n} interface languages",
   "home.numeri.coppie": "{n} typographic pairings",
   "home.numeri.operazioni": "{n} AI operations",
+  "rail.carta": "Papír",
+  "carta.titolo": "Nyomtatható papír",
+  "carta.tipo": "Papírtípus",
+  "carta.passo": "Lépés (mm)",
+  "carta.applica": "Alkalmazás az oldalra",
+  "carta.applicata": "Papír alkalmazva: kitölti az oldalt, az aljára zárolva.",
+  "carta.quadretti": "Négyzetháló",
+  "carta.puntinata": "Pontozott",
+  "carta.righe": "Vonalas",
+  "carta.cornell": "Cornell",
+  "carta.fonte": "Generátorok forrása: incompetech.com/graphpaper · CC0 (közkinccsé tett)",
 };
 

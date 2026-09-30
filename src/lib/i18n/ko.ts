@@ -3350,5 +3350,16 @@ export const ko: Record<TranslationKey, string> = {
   "home.numeri.lingue": "{n} interface languages",
   "home.numeri.coppie": "{n} typographic pairings",
   "home.numeri.operazioni": "{n} AI operations",
+  "rail.carta": "용지",
+  "carta.titolo": "인쇄 가능한 용지",
+  "carta.tipo": "용지 종류",
+  "carta.passo": "간격 (mm)",
+  "carta.applica": "페이지에 적용",
+  "carta.applicata": "용지가 적용되었습니다: 페이지를 채우고 맨 뒤에 고정됩니다.",
+  "carta.quadretti": "모눈",
+  "carta.puntinata": "점",
+  "carta.righe": "줄",
+  "carta.cornell": "코넬",
+  "carta.fonte": "생성기 출처: incompetech.com/graphpaper · CC0(퍼블릭 도메인)",
 };
 

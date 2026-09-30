@@ -3343,5 +3343,16 @@ export const mt: Record<TranslationKey, string> = {
   "home.numeri.lingue": "{n} interface languages",
   "home.numeri.coppie": "{n} typographic pairings",
   "home.numeri.operazioni": "{n} AI operations",
+  "rail.carta": "Karta",
+  "carta.titolo": "Karta stampabbli",
+  "carta.tipo": "Tip ta' karta",
+  "carta.passo": "Pass (mm)",
+  "carta.applica": "Applika fuq il-paġna",
+  "carta.applicata": "Karta applikata: timla l-paġna, imblukkata fil-fond.",
+  "carta.quadretti": "Kwadri",
+  "carta.puntinata": "Punti",
+  "carta.righe": "Linji",
+  "carta.cornell": "Cornell",
+  "carta.fonte": "Ġeneraturi minn incompetech.com/graphpaper · CC0 (domen pubbliku)",
 };
 

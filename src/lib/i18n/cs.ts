@@ -3343,5 +3343,16 @@ export const cs: Record<TranslationKey, string> = {
   "home.numeri.lingue": "{n} interface languages",
   "home.numeri.coppie": "{n} typographic pairings",
   "home.numeri.operazioni": "{n} AI operations",
+  "rail.carta": "Papír",
+  "carta.titolo": "Tisknutelný papír",
+  "carta.tipo": "Typ papíru",
+  "carta.passo": "Krok (mm)",
+  "carta.applica": "Použít na stránku",
+  "carta.applicata": "Papír použit: vyplní stránku, uzamčen dole.",
+  "carta.quadretti": "Čtvercový",
+  "carta.puntinata": "Tečkovaný",
+  "carta.righe": "Řádky",
+  "carta.cornell": "Cornell",
+  "carta.fonte": "Generátory z incompetech.com/graphpaper · CC0 (volné dílo)",
 };
 

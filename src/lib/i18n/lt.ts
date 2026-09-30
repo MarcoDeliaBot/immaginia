@@ -3343,5 +3343,16 @@ export const lt: Record<TranslationKey, string> = {
   "home.numeri.lingue": "{n} interface languages",
   "home.numeri.coppie": "{n} typographic pairings",
   "home.numeri.operazioni": "{n} AI operations",
+  "rail.carta": "Popierius",
+  "carta.titolo": "Spausdinamas popierius",
+  "carta.tipo": "Popieriaus rūšis",
+  "carta.passo": "Žingsnis (mm)",
+  "carta.applica": "Taikyti puslapyje",
+  "carta.applicata": "Popierius pritaikytas: užpildo puslapį, užrakintas apačioje.",
+  "carta.quadretti": "Kvadratėliai",
+  "carta.puntinata": "Taškai",
+  "carta.righe": "Eilutės",
+  "carta.cornell": "Kornelio",
+  "carta.fonte": "Generatoriai iš incompetech.com/graphpaper · CC0 (viešoji nuosavybė)",
 };
 

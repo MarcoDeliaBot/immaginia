@@ -3343,5 +3343,16 @@ export const eu: Record<TranslationKey, string> = {
   "home.numeri.lingue": "{n} interface languages",
   "home.numeri.coppie": "{n} typographic pairings",
   "home.numeri.operazioni": "{n} AI operations",
+  "rail.carta": "Papera",
+  "carta.titolo": "Inprimatzeko papera",
+  "carta.tipo": "Paper mota",
+  "carta.passo": "Urratsa (mm)",
+  "carta.applica": "Aplikatu orrialdeari",
+  "carta.applicata": "Papera aplikatu da: orrialdea betetzen du, behean blokeatuta.",
+  "carta.quadretti": "Koadrikula",
+  "carta.puntinata": "Puntuak",
+  "carta.righe": "Lerroak",
+  "carta.cornell": "Cornell",
+  "carta.fonte": "Sortzaileak incompetech.com/graphpaper · CC0 (jabetza publikoa)",
 };
 

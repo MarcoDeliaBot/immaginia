@@ -3350,5 +3350,16 @@ export const zh: Record<TranslationKey, string> = {
   "home.numeri.lingue": "{n} interface languages",
   "home.numeri.coppie": "{n} typographic pairings",
   "home.numeri.operazioni": "{n} AI operations",
+  "rail.carta": "纸张",
+  "carta.titolo": "可打印纸张",
+  "carta.tipo": "纸张类型",
+  "carta.passo": "步长 (毫米)",
+  "carta.applica": "应用到页面",
+  "carta.applicata": "已应用纸张：填满页面并锁定在底层。",
+  "carta.quadretti": "方格",
+  "carta.puntinata": "点阵",
+  "carta.righe": "横线",
+  "carta.cornell": "康奈尔",
+  "carta.fonte": "生成器来自 incompetech.com/graphpaper · CC0（公有领域）",
 };
 

@@ -3343,5 +3343,16 @@ export const ro: Record<TranslationKey, string> = {
   "home.numeri.lingue": "{n} interface languages",
   "home.numeri.coppie": "{n} typographic pairings",
   "home.numeri.operazioni": "{n} AI operations",
+  "rail.carta": "Hârtie",
+  "carta.titolo": "Hârtie printabilă",
+  "carta.tipo": "Tipul hârtiei",
+  "carta.passo": "Pas (mm)",
+  "carta.applica": "Aplică pe pagină",
+  "carta.applicata": "Hârtie aplicată: umple pagina, blocată jos.",
+  "carta.quadretti": "Cu pătrățele",
+  "carta.puntinata": "Punctat",
+  "carta.righe": "Liniat",
+  "carta.cornell": "Cornell",
+  "carta.fonte": "Generatoare de la incompetech.com/graphpaper · CC0 (domeniu public)",
 };
 

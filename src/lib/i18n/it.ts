@@ -3343,5 +3343,16 @@ export const it: Record<TranslationKey, string> = {
   "home.numeri.lingue": "{n} lingue dell'interfaccia",
   "home.numeri.coppie": "{n} coppie tipografiche",
   "home.numeri.operazioni": "{n} operazioni AI",
+  "rail.carta": "Carta",
+  "carta.titolo": "Carta stampabile",
+  "carta.tipo": "Tipo di carta",
+  "carta.passo": "Passo (mm)",
+  "carta.applica": "Applica alla pagina",
+  "carta.applicata": "Carta applicata: riempie la pagina, bloccata sul fondo.",
+  "carta.quadretti": "Quadretti",
+  "carta.puntinata": "Puntinata",
+  "carta.righe": "Righe",
+  "carta.cornell": "Cornell",
+  "carta.fonte": "Generatori da incompetech.com/graphpaper · CC0 (pubblico dominio)",
 };
 

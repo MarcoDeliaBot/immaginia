@@ -3343,5 +3343,16 @@ export const nl: Record<TranslationKey, string> = {
   "home.numeri.lingue": "{n} interface languages",
   "home.numeri.coppie": "{n} typographic pairings",
   "home.numeri.operazioni": "{n} AI operations",
+  "rail.carta": "Papier",
+  "carta.titolo": "Printbaar papier",
+  "carta.tipo": "Papiersoort",
+  "carta.passo": "Stap (mm)",
+  "carta.applica": "Toepassen op pagina",
+  "carta.applicata": "Papier toegepast: vult de pagina, onderaan vergrendeld.",
+  "carta.quadretti": "Ruitjes",
+  "carta.puntinata": "Punten",
+  "carta.righe": "Lijnen",
+  "carta.cornell": "Cornell",
+  "carta.fonte": "Generatoren van incompetech.com/graphpaper · CC0 (publiek domein)",
 };
 

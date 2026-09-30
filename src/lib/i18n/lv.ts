@@ -3343,5 +3343,16 @@ export const lv: Record<TranslationKey, string> = {
   "home.numeri.lingue": "{n} interface languages",
   "home.numeri.coppie": "{n} typographic pairings",
   "home.numeri.operazioni": "{n} AI operations",
+  "rail.carta": "Papīrs",
+  "carta.titolo": "Drukājams papīrs",
+  "carta.tipo": "Papīra veids",
+  "carta.passo": "Solis (mm)",
+  "carta.applica": "Lietot lapā",
+  "carta.applicata": "Papīrs izmantots: aizpilda lapu, fiksēts apakšā.",
+  "carta.quadretti": "Rūtiņas",
+  "carta.puntinata": "Punkti",
+  "carta.righe": "Līnijas",
+  "carta.cornell": "Kornela",
+  "carta.fonte": "Ģeneratori no incompetech.com/graphpaper · CC0 (publiskais īpaums)",
 };
 

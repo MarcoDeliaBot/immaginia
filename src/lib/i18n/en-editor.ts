@@ -966,5 +966,15 @@ export const enEditor = {
   "ai.schizzo.stub": "Part A: the model has not been chosen yet — Marco's decision.",
   "ctx.makeFrame": "Turn into frame",
   "ctx.makeFrame.failed": "This shape isn't closed",
+  "carta.titolo": "Printable paper",
+  "carta.tipo": "Paper type",
+  "carta.passo": "Step (mm)",
+  "carta.applica": "Apply to page",
+  "carta.applicata": "Paper applied: it fills the page, locked at the bottom.",
+  "carta.quadretti": "Squared",
+  "carta.puntinata": "Dotted",
+  "carta.righe": "Lined",
+  "carta.cornell": "Cornell",
+  "carta.fonte": "Generators from incompetech.com/graphpaper · CC0 (public domain)",
 } as const;
 

@@ -3343,5 +3343,16 @@ export const el: Record<TranslationKey, string> = {
   "home.numeri.lingue": "{n} interface languages",
   "home.numeri.coppie": "{n} typographic pairings",
   "home.numeri.operazioni": "{n} AI operations",
+  "rail.carta": "Χαρτί",
+  "carta.titolo": "Εκτυπώσιμο χαρτί",
+  "carta.tipo": "Τύπος χαρτιού",
+  "carta.passo": "Βήμα (mm)",
+  "carta.applica": "Εφαρμογή στη σελίδα",
+  "carta.applicata": "Το χαρτί εφαρμόστηκε: γεμίζει τη σελίδα, κλειδωμένο στο βάθος.",
+  "carta.quadretti": "Τετράγωνα",
+  "carta.puntinata": "Κουκκίδες",
+  "carta.righe": "Γραμμές",
+  "carta.cornell": "Cornell",
+  "carta.fonte": "Γεννήτριες από incompetech.com/graphpaper · CC0 (κοινό κτήμα)",
 };
 

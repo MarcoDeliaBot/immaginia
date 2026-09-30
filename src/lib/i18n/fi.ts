@@ -3343,5 +3343,16 @@ export const fi: Record<TranslationKey, string> = {
   "home.numeri.lingue": "{n} interface languages",
   "home.numeri.coppie": "{n} typographic pairings",
   "home.numeri.operazioni": "{n} AI operations",
+  "rail.carta": "Paperi",
+  "carta.titolo": "Tulostettava paperi",
+  "carta.tipo": "Paperityyppi",
+  "carta.passo": "Väli (mm)",
+  "carta.applica": "Käytä sivulla",
+  "carta.applicata": "Paperi käytetty: täyttää sivun, lukittuna alimmaiseksi.",
+  "carta.quadretti": "Ruudukko",
+  "carta.puntinata": "Pisteet",
+  "carta.righe": "Viivasto",
+  "carta.cornell": "Cornell",
+  "carta.fonte": "Generaattorit lähteestä incompetech.com/graphpaper · CC0 (public domain)",
 };
 

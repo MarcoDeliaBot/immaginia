@@ -3343,5 +3343,16 @@ export const uk: Record<TranslationKey, string> = {
   "home.numeri.lingue": "{n} interface languages",
   "home.numeri.coppie": "{n} typographic pairings",
   "home.numeri.operazioni": "{n} AI operations",
+  "rail.carta": "Папір",
+  "carta.titolo": "Друкований папір",
+  "carta.tipo": "Тип паперу",
+  "carta.passo": "Крок (мм)",
+  "carta.applica": "Застосувати до сторінки",
+  "carta.applicata": "Папір застосовано: заповнює сторінку, закріплений на фоні.",
+  "carta.quadretti": "Клітинка",
+  "carta.puntinata": "Крапки",
+  "carta.righe": "Лінійка",
+  "carta.cornell": "Корнелл",
+  "carta.fonte": "Генератори з incompetech.com/graphpaper · CC0 (суспільне надбання)",
 };
 

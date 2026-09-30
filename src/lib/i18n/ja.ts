@@ -3350,5 +3350,16 @@ export const ja: Record<TranslationKey, string> = {
   "home.numeri.lingue": "{n} interface languages",
   "home.numeri.coppie": "{n} typographic pairings",
   "home.numeri.operazioni": "{n} AI operations",
+  "rail.carta": "用紙",
+  "carta.titolo": "印刷できる用紙",
+  "carta.tipo": "用紙の種類",
+  "carta.passo": "間隔 (mm)",
+  "carta.applica": "ページに適用",
+  "carta.applicata": "用紙を適用しました：ページを埋め、最背面で固定されています。",
+  "carta.quadretti": "方眼",
+  "carta.puntinata": "ドット",
+  "carta.righe": "横罫",
+  "carta.cornell": "コーネル",
+  "carta.fonte": "ジェネレーター：incompetech.com/graphpaper · CC0（パブリックドメイン）",
 };
 
