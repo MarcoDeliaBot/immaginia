@@ -395,6 +395,67 @@ try {
     "e l'immagine del motivo NON ci entra",
   );
 
+  // ── 6-bis · SALVA → CHIUDI → RIAPRI: la trama torna (voce 213, lettera 482)
+  //
+  // Il 22/8 Marco ha segnalato esattamente questo giro. Qui si percorre la
+  // STRADA DELL'APERTURA VERA: il JSON del progetto entra da `loadJson`,
+  // che passa per carica-pagina e chiude con `normalizzaFormeTesto` (voce
+  // 222) — il ripristino del motivo è lì, ed è differito (`void
+  // applyTextTexture`). Tre cose devono essere vere dopo la riapertura: il
+  // NOME del motivo c'è ancora; il riempimento è di nuovo un MOTIVO e non
+  // una tinta unita; e un salvataggio fatto SUBITO dopo contiene ancora il
+  // motivo (il ridisegno non lo perde).
+  await p.evaluate(() => {
+    const ed = window.__ed;
+    const t = ed.canvas.getObjects().filter((o) => o.type === "textbox").pop();
+    ed.canvas.setActiveObject(t);
+    ed.setTextTexture("puntini");
+    ed.canvas.requestRenderAll();
+  });
+  await p.waitForTimeout(700);
+  await p.screenshot({ path: "docs/prove/482/trama-prima-riapertura.png" });
+
+  const jsonRiaperto = await p.evaluate(() => {
+    const ed = window.__ed;
+    return JSON.stringify(
+      ed.canvas.toJSON(["curve", "textShape", "textTexture", "textMesh"]),
+    );
+  });
+  await p.evaluate((j) => window.__ed.loadJson(j), jsonRiaperto);
+  // il ripristino è differito di proposito: si dà il tempo al motivo di
+  // arrivare, che è esattamente il comportamento documentato («compare a
+  // tinta unita per un lampo e poi si riempie»)
+  await p.waitForTimeout(1500);
+
+  const riaperto = await p.evaluate(() => {
+    const c = window.__ed.canvas;
+    const t = c.getObjects().filter((o) => o.type === "textbox").pop();
+    return {
+      nome: t?.textTexture ?? null,
+      riempimento: t?.fill
+        ? typeof t.fill === "object"
+          ? t.fill.type ?? "oggetto"
+          : "stringa"
+        : null,
+      risalvato: JSON.stringify(
+        c.toJSON(["curve", "textShape", "textTexture"]),
+      ),
+    };
+  });
+  check(
+    riaperto.nome === "puntini",
+    `riaperto: il NOME del motivo c'è ancora (${riaperto.nome})`,
+  );
+  check(
+    riaperto.riempimento === "pattern",
+    `riaperto: il riempimento è di nuovo un MOTIVO, non una tinta unita (${riaperto.riempimento})`,
+  );
+  check(
+    /"textTexture":"puntini"/.test(riaperto.risalvato),
+    "riaperto: un salvataggio SUBITO dopo contiene ancora il motivo",
+  );
+  await p.screenshot({ path: "docs/prove/482/trama-dopo-riapertura.png" });
+
   // ── 7 · LA MESH: la lettera cambia FORMA (voce 62, 8/8) ──────────────────
   // ⚠️ Si misura l'ALTEZZA dell'inchiostro, non una proprietà: la mesh deforma
   // il disegno, quindi l'effetto è che la scritta occupa più righe di pixel di
