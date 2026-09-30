@@ -70,6 +70,14 @@ import { Toolbar } from "@/features/editor/components/toolbar";
 // Con nessuno strumento attivo il componente rende `null`: la prima schermata
 // non cambia di un pixel (prova in docs/prove/462/). `loading: () => null`:
 // nessuno scheletro alla prima apertura — il pannello vero ha già il suo.
+// VOCE 138 (lettera 488): il foglio vuoto guidato entra A CARICAMENTO
+// DIFFERITO — ogni riga statica qui la paga chi apre l'editor, e il
+// suggerimento appare solo su un foglio senza oggetti.
+const FoglioVuotoGuidato = dynamic(
+  () => import("@/features/editor/components/foglio-vuoto-guidato").then(
+    (m) => m.FoglioVuotoGuidato,
+  ),
+);
 const EditorToolPanels = dynamic(
   () => import("@/features/editor/plugins/editor-tool-panels").then((m) => m.EditorToolPanels),
   { ssr: false, loading: () => null },
@@ -2015,6 +2023,10 @@ export const Editor = ({ initialData, demo, initialTool, strumentoDaLink, ospite
                 È l'operazione appena finita che lo accende, non un pannello. */}
             <ConfrontoPrimaDopo canvas={editor?.canvas} />
             <Rulers editor={editor} />
+            {/* VOCE 138 — il foglio vuoto guidato: tre porte, solo mentre la
+                pagina non ha oggetti; si chiude e non torna finché il foglio
+                non torna vuoto. */}
+            <FoglioVuotoGuidato editor={editor} onChangeActiveTool={onChangeActiveTool} />
             <FloatingToolbar editor={editor} onChangeActiveTool={onChangeActiveTool} />
             {/* Lettera 200: il dock e' entrato nella barra delle pagine
                 (PageStrip riceve le sue props, l'interruttore 226 resta). */}
