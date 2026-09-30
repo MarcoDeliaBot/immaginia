@@ -1,20 +1,20 @@
 {
   "version": 1,
-  "commit": "9f1e08a5a50963d38296d21333ae268d24db5d01",
+  "commit": "706b8af0e09a3d9cef6e22e81ed1c84d9853c634",
   "measures": {
-    "tables": 102,
-    "columns": 799,
+    "tables": 103,
+    "columns": 803,
     "multipleDdl": 438,
     "multipleIncludingSchema": 438,
     "conflictsDdl": 1,
     "conflictsIncludingSchema": 1,
-    "ddlStatements": 505,
+    "ddlStatements": 507,
     "outsideStatements": 309,
-    "outsideStatementsPercent": 61.18811881188119,
+    "outsideStatementsPercent": 60.946745562130175,
     "outsideColumns": 278,
-    "outsideColumnsPercent": 34.79349186483104,
+    "outsideColumnsPercent": 34.62017434620174,
     "futureStatements": 0,
-    "invisibleColumns": 286,
+    "invisibleColumns": 290,
     "files": [
       {
         "file": "src/db/schema.ts",
@@ -1578,13 +1578,13 @@
         "when": 1789335395265,
         "tag": "0018_libri_collaborativi",
         "breakpoints": true,
-        "hash": "6290cc6bc8cbafb8f5e1b9f4134fec452095e0ce24b9f133ac7b01af7fa1b117",
+        "hash": "5f5a84f1d7b19a6d825863033f5202f568ee4d0a5cc0d6b04faee6ae633328e7",
         "statements": [
           {
             "parent": "A",
             "file": "drizzle/0018_libri_collaborativi.sql",
             "line": 1,
-            "sql": "-- 0018 · voce 151/316 tB (lettera 391): i LIBRI COLLABORATIVI non muoiono più.\n-- La tappa A (285) teneva i libri in una mappa del processo, dichiarata\n-- effimera: un riavvio li cancellava. La tappa B li mette in riga: una riga\n-- per libro (il projectId È il libro), lo stato fuso {operazioni, pagine}\n-- in jsonb — la fusione resta nel nucleo puro, la riga la scrive la rotta\n-- dopo aver fuso. Idempotente. Applicata dal migratore 194.\n-- ⚠️ 0018 al ribase alla fusione (regola 6 del giro): il numero si riassesta\n-- se la fusione porta altre migrazioni prima.\nCREATE TABLE \"libro_collaborativo\" (\n\t\"id\" text PRIMARY KEY NOT NULL,\n\t\"stato\" jsonb NOT NULL,\n\t\"createdAt\" timestamp DEFAULT now() NOT NULL,\n\t\"updatedAt\" timestamp DEFAULT now() NOT NULL\n);",
+            "sql": "-- 0018 · voce 151/316 tB (lettera 391): i LIBRI COLLABORATIVI non muoiono più.\r\n-- La tappa A (285) teneva i libri in una mappa del processo, dichiarata\r\n-- effimera: un riavvio li cancellava. La tappa B li mette in riga: una riga\r\n-- per libro (il projectId È il libro), lo stato fuso {operazioni, pagine}\r\n-- in jsonb — la fusione resta nel nucleo puro, la riga la scrive la rotta\r\n-- dopo aver fuso. Idempotente. Applicata dal migratore 194.\r\n-- ⚠️ 0018 al ribase alla fusione (regola 6 del giro): il numero si riassesta\r\n-- se la fusione porta altre migrazioni prima.\r\nCREATE TABLE \"libro_collaborativo\" (\r\n\t\"id\" text PRIMARY KEY NOT NULL,\r\n\t\"stato\" jsonb NOT NULL,\r\n\t\"createdAt\" timestamp DEFAULT now() NOT NULL,\r\n\t\"updatedAt\" timestamp DEFAULT now() NOT NULL\r\n);",
             "owner": "0018_libri_collaborativi"
           }
         ]
@@ -1595,13 +1595,13 @@
         "when": 1789342811314,
         "tag": "0019_publicazione_provenienza",
         "breakpoints": true,
-        "hash": "90bc6fe9e4f718726fc73b059fd32a77487a5af1f19bd3eeb7a7827ab49c0e74",
+        "hash": "ba07ca26c6b22216eab003caba18b3691045e8a578ecfd5ad1a8af8c0c0595bc",
         "statements": [
           {
             "parent": "A",
             "file": "drizzle/0019_publicazione_provenienza.sql",
             "line": 1,
-            "sql": "-- 0019 · voce 190-r (lettera 393): la provenienza delle PUBBLICAZIONI.\n-- Il residuo della 297 (verdetto voce 190): le revisioni pubblicate di uno\n-- stile NON ereditavano la provenienza — la catena «da dove viene» si perdeva\n-- alla prima pubblicazione. La colonna eredita planner_style.sourcePublicationId\n-- alla creazione e a ogni revisione (la scrive la rotta publish). NULL =\n-- stile originale dell'autore. Idempotente. Applicata dal migratore 194.\n-- Rinumerata 0019 alla fusione (regola 6 del giro): la 391 è arrivata\n-- prima con la sua 0018 (libri collaborativi); prevId incatenato.\nALTER TABLE \"planner_style_publication\" ADD COLUMN IF NOT EXISTS \"sourcePublicationId\" text;",
+            "sql": "-- 0019 · voce 190-r (lettera 393): la provenienza delle PUBBLICAZIONI.\r\n-- Il residuo della 297 (verdetto voce 190): le revisioni pubblicate di uno\r\n-- stile NON ereditavano la provenienza — la catena «da dove viene» si perdeva\r\n-- alla prima pubblicazione. La colonna eredita planner_style.sourcePublicationId\r\n-- alla creazione e a ogni revisione (la scrive la rotta publish). NULL =\r\n-- stile originale dell'autore. Idempotente. Applicata dal migratore 194.\r\n-- Rinumerata 0019 alla fusione (regola 6 del giro): la 391 è arrivata\r\n-- prima con la sua 0018 (libri collaborativi); prevId incatenato.\r\nALTER TABLE \"planner_style_publication\" ADD COLUMN IF NOT EXISTS \"sourcePublicationId\" text;",
             "owner": "0019_publicazione_provenienza"
           }
         ]
@@ -1612,13 +1612,13 @@
         "when": 1789346662563,
         "tag": "0020_versioni_intenzione",
         "breakpoints": true,
-        "hash": "2cab8aec42009af5433df73aa73095230aab8ee46eb596ab106f038f277eafd7",
+        "hash": "455753ba42207bd34b7165985938534693fb50d1f9bee1f09f822c6e2e51fffe",
         "statements": [
           {
             "parent": "A",
             "file": "drizzle/0020_versioni_intenzione.sql",
             "line": 1,
-            "sql": "-- 0020 · voce 288-r (lettera 394): le VERSIONI ricordano l'intenzione.\n-- project_version salva anche unità di misura e densità: una versione aperta\n-- anni dopo si presenta con l'intenzione che aveva. Le versioni vecchie (NULL)\n-- ereditano l'intenzione attuale del progetto alla lettura — dichiarato.\n-- Idempotente (IF NOT EXISTS). Applicata dal migratore 194.\n-- Rinumerata 0020 alla fusione (regola 6): 0018 libri, 0019 provenienza, 0020 versioni.\nALTER TABLE \"project_version\" ADD COLUMN IF NOT EXISTS \"unitaMisura\" text;",
+            "sql": "-- 0020 · voce 288-r (lettera 394): le VERSIONI ricordano l'intenzione.\r\n-- project_version salva anche unità di misura e densità: una versione aperta\r\n-- anni dopo si presenta con l'intenzione che aveva. Le versioni vecchie (NULL)\r\n-- ereditano l'intenzione attuale del progetto alla lettura — dichiarato.\r\n-- Idempotente (IF NOT EXISTS). Applicata dal migratore 194.\r\n-- Rinumerata 0020 alla fusione (regola 6): 0018 libri, 0019 provenienza, 0020 versioni.\r\nALTER TABLE \"project_version\" ADD COLUMN IF NOT EXISTS \"unitaMisura\" text;",
             "owner": "0020_versioni_intenzione"
           },
           {
@@ -1651,6 +1651,30 @@
             "line": 18,
             "sql": "CREATE UNIQUE INDEX IF NOT EXISTS \"roadmap_revisione_unica\" ON \"roadmap_revisione\" (\"locale\", \"chiave\");",
             "owner": "0021_rilettura_roadmap"
+          }
+        ]
+      },
+      {
+        "idx": 22,
+        "version": "7",
+        "when": 1790806639794,
+        "tag": "0022_invito_libro",
+        "breakpoints": true,
+        "hash": "38e2a23ef3a086710ccf02b3ba16dda663eba9346ea5de3435bfbbbcd5859c40",
+        "statements": [
+          {
+            "parent": "A",
+            "file": "drizzle/0022_invito_libro.sql",
+            "line": 1,
+            "sql": "-- 0022 · LETTERA 452 — VOCE 151: IL LIBRO È DEL PROPRIETARIO + GLI INVITATI.\n-- Marco (21/9): il modello è binario, dentro/fuori — niente ruoli a gradi.\n-- Una riga per invito: chi compare in `invito_libro` vede e scrive il libro\n-- (dopo il proprietario, che c'è sempre); chi non c'è prende 404 senza\n-- sapere che il libro esiste — il tampone del 15/9 resta il muro, il\n-- verdetto non si sposta: resta l'UNICO punto di `libro-collaborativo.ts`.\n-- PK doppia: lo stesso utente non si invita due volte allo stesso libro.\n-- Il proprietario non ha riga qui: il suo diritto passa da `projects.userId`.\n--\n-- ⚠️ Numero: sulla base di questo ramo il journal è contiguo fino a 0021 e il\n-- validatore esige indici sequenziali, quindi qui è 0022 — lo stesso numero\n-- portato dai rami 424, 450 e 454 (non ancora fusi). Alla fusione vale la\n-- regola 6 del giro: rinumerazione e prevId incatenati.\n-- DOTTRINA RAW (0021/424/450/454): la tabella vive SOLO in questo SQL, non è\n-- dichiarata in schema.ts — il tentativo spezzava il replay dello stage B del\n-- banco. Snapshot = copia secca della precedente (id nuovo + prevId).\n-- Idempotente. Applicata dal migratore (rito 194): qui si scrive, NON si\n-- applica — nessuno script corre su produzione da questo ramo.\nCREATE TABLE IF NOT EXISTS \"invito_libro\" (\n\t\"libroId\" text NOT NULL,\n\t\"userId\" text NOT NULL,\n\t\"invitatoDa\" text NOT NULL,\n\t\"creatoIl\" timestamp DEFAULT now() NOT NULL,\n\tCONSTRAINT \"invito_libro_libroId_userId_pk\" PRIMARY KEY (\"libroId\", \"userId\")\n);",
+            "owner": "0022_invito_libro"
+          },
+          {
+            "parent": "A",
+            "file": "drizzle/0022_invito_libro.sql",
+            "line": 27,
+            "sql": "-- ── LE FK, IN UN DO CON LA GUARDIA ──\n-- Il replay legacy del migratore e i banchi di deriva eseguono questa storia\n-- in un ordine (o su basi) dove \"user\" o \"projects\" possono non esistere:\n-- senza la guardia il blocco esplode lì (l'errore «relation does not exist»\n-- smascherato dalla 454). In produzione le tabelle ci sono e i vincoli\n-- entrano; il nome è quello che Postgres dà al REFERENCES inline.\nDO $$\nBEGIN\n  IF to_regclass('\"projects\"') IS NOT NULL\n     AND to_regclass('\"invito_libro\"') IS NOT NULL THEN\n    ALTER TABLE \"invito_libro\" DROP CONSTRAINT IF EXISTS \"invito_libro_libroId_fkey\";\n    ALTER TABLE \"invito_libro\" ADD CONSTRAINT \"invito_libro_libroId_fkey\"\n      FOREIGN KEY (\"libroId\") REFERENCES \"projects\" (\"id\") ON DELETE CASCADE;\n  END IF;\n  IF to_regclass('\"user\"') IS NOT NULL\n     AND to_regclass('\"invito_libro\"') IS NOT NULL THEN\n    ALTER TABLE \"invito_libro\" DROP CONSTRAINT IF EXISTS \"invito_libro_userId_fkey\";\n    ALTER TABLE \"invito_libro\" ADD CONSTRAINT \"invito_libro_userId_fkey\"\n      FOREIGN KEY (\"userId\") REFERENCES \"user\" (\"id\") ON DELETE CASCADE;\n  END IF;\nEND $$;",
+            "owner": "0022_invito_libro"
           }
         ]
       }
@@ -2990,21 +3014,21 @@
         "parent": "A",
         "file": "drizzle/0018_libri_collaborativi.sql",
         "line": 1,
-        "sql": "-- 0018 · voce 151/316 tB (lettera 391): i LIBRI COLLABORATIVI non muoiono più.\n-- La tappa A (285) teneva i libri in una mappa del processo, dichiarata\n-- effimera: un riavvio li cancellava. La tappa B li mette in riga: una riga\n-- per libro (il projectId È il libro), lo stato fuso {operazioni, pagine}\n-- in jsonb — la fusione resta nel nucleo puro, la riga la scrive la rotta\n-- dopo aver fuso. Idempotente. Applicata dal migratore 194.\n-- ⚠️ 0018 al ribase alla fusione (regola 6 del giro): il numero si riassesta\n-- se la fusione porta altre migrazioni prima.\nCREATE TABLE \"libro_collaborativo\" (\n\t\"id\" text PRIMARY KEY NOT NULL,\n\t\"stato\" jsonb NOT NULL,\n\t\"createdAt\" timestamp DEFAULT now() NOT NULL,\n\t\"updatedAt\" timestamp DEFAULT now() NOT NULL\n);",
+        "sql": "-- 0018 · voce 151/316 tB (lettera 391): i LIBRI COLLABORATIVI non muoiono più.\r\n-- La tappa A (285) teneva i libri in una mappa del processo, dichiarata\r\n-- effimera: un riavvio li cancellava. La tappa B li mette in riga: una riga\r\n-- per libro (il projectId È il libro), lo stato fuso {operazioni, pagine}\r\n-- in jsonb — la fusione resta nel nucleo puro, la riga la scrive la rotta\r\n-- dopo aver fuso. Idempotente. Applicata dal migratore 194.\r\n-- ⚠️ 0018 al ribase alla fusione (regola 6 del giro): il numero si riassesta\r\n-- se la fusione porta altre migrazioni prima.\r\nCREATE TABLE \"libro_collaborativo\" (\r\n\t\"id\" text PRIMARY KEY NOT NULL,\r\n\t\"stato\" jsonb NOT NULL,\r\n\t\"createdAt\" timestamp DEFAULT now() NOT NULL,\r\n\t\"updatedAt\" timestamp DEFAULT now() NOT NULL\r\n);",
         "owner": "0018_libri_collaborativi"
       },
       {
         "parent": "A",
         "file": "drizzle/0019_publicazione_provenienza.sql",
         "line": 1,
-        "sql": "-- 0019 · voce 190-r (lettera 393): la provenienza delle PUBBLICAZIONI.\n-- Il residuo della 297 (verdetto voce 190): le revisioni pubblicate di uno\n-- stile NON ereditavano la provenienza — la catena «da dove viene» si perdeva\n-- alla prima pubblicazione. La colonna eredita planner_style.sourcePublicationId\n-- alla creazione e a ogni revisione (la scrive la rotta publish). NULL =\n-- stile originale dell'autore. Idempotente. Applicata dal migratore 194.\n-- Rinumerata 0019 alla fusione (regola 6 del giro): la 391 è arrivata\n-- prima con la sua 0018 (libri collaborativi); prevId incatenato.\nALTER TABLE \"planner_style_publication\" ADD COLUMN IF NOT EXISTS \"sourcePublicationId\" text;",
+        "sql": "-- 0019 · voce 190-r (lettera 393): la provenienza delle PUBBLICAZIONI.\r\n-- Il residuo della 297 (verdetto voce 190): le revisioni pubblicate di uno\r\n-- stile NON ereditavano la provenienza — la catena «da dove viene» si perdeva\r\n-- alla prima pubblicazione. La colonna eredita planner_style.sourcePublicationId\r\n-- alla creazione e a ogni revisione (la scrive la rotta publish). NULL =\r\n-- stile originale dell'autore. Idempotente. Applicata dal migratore 194.\r\n-- Rinumerata 0019 alla fusione (regola 6 del giro): la 391 è arrivata\r\n-- prima con la sua 0018 (libri collaborativi); prevId incatenato.\r\nALTER TABLE \"planner_style_publication\" ADD COLUMN IF NOT EXISTS \"sourcePublicationId\" text;",
         "owner": "0019_publicazione_provenienza"
       },
       {
         "parent": "A",
         "file": "drizzle/0020_versioni_intenzione.sql",
         "line": 1,
-        "sql": "-- 0020 · voce 288-r (lettera 394): le VERSIONI ricordano l'intenzione.\n-- project_version salva anche unità di misura e densità: una versione aperta\n-- anni dopo si presenta con l'intenzione che aveva. Le versioni vecchie (NULL)\n-- ereditano l'intenzione attuale del progetto alla lettura — dichiarato.\n-- Idempotente (IF NOT EXISTS). Applicata dal migratore 194.\n-- Rinumerata 0020 alla fusione (regola 6): 0018 libri, 0019 provenienza, 0020 versioni.\nALTER TABLE \"project_version\" ADD COLUMN IF NOT EXISTS \"unitaMisura\" text;",
+        "sql": "-- 0020 · voce 288-r (lettera 394): le VERSIONI ricordano l'intenzione.\r\n-- project_version salva anche unità di misura e densità: una versione aperta\r\n-- anni dopo si presenta con l'intenzione che aveva. Le versioni vecchie (NULL)\r\n-- ereditano l'intenzione attuale del progetto alla lettura — dichiarato.\r\n-- Idempotente (IF NOT EXISTS). Applicata dal migratore 194.\r\n-- Rinumerata 0020 alla fusione (regola 6): 0018 libri, 0019 provenienza, 0020 versioni.\r\nALTER TABLE \"project_version\" ADD COLUMN IF NOT EXISTS \"unitaMisura\" text;",
         "owner": "0020_versioni_intenzione"
       },
       {
@@ -3027,6 +3051,20 @@
         "line": 18,
         "sql": "CREATE UNIQUE INDEX IF NOT EXISTS \"roadmap_revisione_unica\" ON \"roadmap_revisione\" (\"locale\", \"chiave\");",
         "owner": "0021_rilettura_roadmap"
+      },
+      {
+        "parent": "A",
+        "file": "drizzle/0022_invito_libro.sql",
+        "line": 1,
+        "sql": "-- 0022 · LETTERA 452 — VOCE 151: IL LIBRO È DEL PROPRIETARIO + GLI INVITATI.\n-- Marco (21/9): il modello è binario, dentro/fuori — niente ruoli a gradi.\n-- Una riga per invito: chi compare in `invito_libro` vede e scrive il libro\n-- (dopo il proprietario, che c'è sempre); chi non c'è prende 404 senza\n-- sapere che il libro esiste — il tampone del 15/9 resta il muro, il\n-- verdetto non si sposta: resta l'UNICO punto di `libro-collaborativo.ts`.\n-- PK doppia: lo stesso utente non si invita due volte allo stesso libro.\n-- Il proprietario non ha riga qui: il suo diritto passa da `projects.userId`.\n--\n-- ⚠️ Numero: sulla base di questo ramo il journal è contiguo fino a 0021 e il\n-- validatore esige indici sequenziali, quindi qui è 0022 — lo stesso numero\n-- portato dai rami 424, 450 e 454 (non ancora fusi). Alla fusione vale la\n-- regola 6 del giro: rinumerazione e prevId incatenati.\n-- DOTTRINA RAW (0021/424/450/454): la tabella vive SOLO in questo SQL, non è\n-- dichiarata in schema.ts — il tentativo spezzava il replay dello stage B del\n-- banco. Snapshot = copia secca della precedente (id nuovo + prevId).\n-- Idempotente. Applicata dal migratore (rito 194): qui si scrive, NON si\n-- applica — nessuno script corre su produzione da questo ramo.\nCREATE TABLE IF NOT EXISTS \"invito_libro\" (\n\t\"libroId\" text NOT NULL,\n\t\"userId\" text NOT NULL,\n\t\"invitatoDa\" text NOT NULL,\n\t\"creatoIl\" timestamp DEFAULT now() NOT NULL,\n\tCONSTRAINT \"invito_libro_libroId_userId_pk\" PRIMARY KEY (\"libroId\", \"userId\")\n);",
+        "owner": "0022_invito_libro"
+      },
+      {
+        "parent": "A",
+        "file": "drizzle/0022_invito_libro.sql",
+        "line": 27,
+        "sql": "-- ── LE FK, IN UN DO CON LA GUARDIA ──\n-- Il replay legacy del migratore e i banchi di deriva eseguono questa storia\n-- in un ordine (o su basi) dove \"user\" o \"projects\" possono non esistere:\n-- senza la guardia il blocco esplode lì (l'errore «relation does not exist»\n-- smascherato dalla 454). In produzione le tabelle ci sono e i vincoli\n-- entrano; il nome è quello che Postgres dà al REFERENCES inline.\nDO $$\nBEGIN\n  IF to_regclass('\"projects\"') IS NOT NULL\n     AND to_regclass('\"invito_libro\"') IS NOT NULL THEN\n    ALTER TABLE \"invito_libro\" DROP CONSTRAINT IF EXISTS \"invito_libro_libroId_fkey\";\n    ALTER TABLE \"invito_libro\" ADD CONSTRAINT \"invito_libro_libroId_fkey\"\n      FOREIGN KEY (\"libroId\") REFERENCES \"projects\" (\"id\") ON DELETE CASCADE;\n  END IF;\n  IF to_regclass('\"user\"') IS NOT NULL\n     AND to_regclass('\"invito_libro\"') IS NOT NULL THEN\n    ALTER TABLE \"invito_libro\" DROP CONSTRAINT IF EXISTS \"invito_libro_userId_fkey\";\n    ALTER TABLE \"invito_libro\" ADD CONSTRAINT \"invito_libro_userId_fkey\"\n      FOREIGN KEY (\"userId\") REFERENCES \"user\" (\"id\") ON DELETE CASCADE;\n  END IF;\nEND $$;",
+        "owner": "0022_invito_libro"
       },
       {
         "parent": "B",
@@ -5513,6 +5551,11 @@
       {
         "schema": "public",
         "name": "roadmap_revisione",
+        "parent": "A"
+      },
+      {
+        "schema": "public",
+        "name": "invito_libro",
         "parent": "A"
       },
       {
@@ -9186,6 +9229,66 @@
         "file": "drizzle/0011_rimozione_raccolta.sql",
         "line": 19,
         "owner": "0011_rimozione_raccolta"
+      },
+      {
+        "schema": "public",
+        "table": "invito_libro",
+        "name": "creatoIl",
+        "type": "timestamp without time zone",
+        "declaredType": "timestamp",
+        "nullable": false,
+        "default": "now()",
+        "constraints": "timestamp DEFAULT now ( ) NOT NULL",
+        "primary": false,
+        "parent": "A",
+        "file": "drizzle/0022_invito_libro.sql",
+        "line": 23,
+        "owner": "0022_invito_libro"
+      },
+      {
+        "schema": "public",
+        "table": "invito_libro",
+        "name": "invitatoDa",
+        "type": "text",
+        "declaredType": "text",
+        "nullable": false,
+        "default": null,
+        "constraints": "text NOT NULL",
+        "primary": false,
+        "parent": "A",
+        "file": "drizzle/0022_invito_libro.sql",
+        "line": 22,
+        "owner": "0022_invito_libro"
+      },
+      {
+        "schema": "public",
+        "table": "invito_libro",
+        "name": "libroId",
+        "type": "text",
+        "declaredType": "text",
+        "nullable": false,
+        "default": null,
+        "constraints": "text NOT NULL",
+        "primary": true,
+        "parent": "A",
+        "file": "drizzle/0022_invito_libro.sql",
+        "line": 20,
+        "owner": "0022_invito_libro"
+      },
+      {
+        "schema": "public",
+        "table": "invito_libro",
+        "name": "userId",
+        "type": "text",
+        "declaredType": "text",
+        "nullable": false,
+        "default": null,
+        "constraints": "text NOT NULL",
+        "primary": true,
+        "parent": "A",
+        "file": "drizzle/0022_invito_libro.sql",
+        "line": 21,
+        "owner": "0022_invito_libro"
       },
       {
         "schema": "public",
@@ -25943,6 +26046,66 @@
         "file": "drizzle/0021_rilettura_roadmap.sql",
         "line": 16,
         "owner": "0021_rilettura_roadmap"
+      },
+      {
+        "schema": "public",
+        "table": "invito_libro",
+        "name": "libroId",
+        "type": "text",
+        "declaredType": "text",
+        "nullable": false,
+        "default": null,
+        "constraints": "text NOT NULL",
+        "primary": true,
+        "parent": "A",
+        "file": "drizzle/0022_invito_libro.sql",
+        "line": 20,
+        "owner": "0022_invito_libro"
+      },
+      {
+        "schema": "public",
+        "table": "invito_libro",
+        "name": "userId",
+        "type": "text",
+        "declaredType": "text",
+        "nullable": false,
+        "default": null,
+        "constraints": "text NOT NULL",
+        "primary": true,
+        "parent": "A",
+        "file": "drizzle/0022_invito_libro.sql",
+        "line": 21,
+        "owner": "0022_invito_libro"
+      },
+      {
+        "schema": "public",
+        "table": "invito_libro",
+        "name": "invitatoDa",
+        "type": "text",
+        "declaredType": "text",
+        "nullable": false,
+        "default": null,
+        "constraints": "text NOT NULL",
+        "primary": false,
+        "parent": "A",
+        "file": "drizzle/0022_invito_libro.sql",
+        "line": 22,
+        "owner": "0022_invito_libro"
+      },
+      {
+        "schema": "public",
+        "table": "invito_libro",
+        "name": "creatoIl",
+        "type": "timestamp without time zone",
+        "declaredType": "timestamp",
+        "nullable": false,
+        "default": "now()",
+        "constraints": "timestamp DEFAULT now ( ) NOT NULL",
+        "primary": false,
+        "parent": "A",
+        "file": "drizzle/0022_invito_libro.sql",
+        "line": 23,
+        "owner": "0022_invito_libro"
       },
       {
         "schema": "public",
@@ -45388,6 +45551,94 @@
           }
         ],
         "multiple": true,
+        "conflict": false
+      },
+      {
+        "column": "public.invito_libro.creatoIl",
+        "parents": [
+          {
+            "schema": "public",
+            "table": "invito_libro",
+            "name": "creatoIl",
+            "type": "timestamp without time zone",
+            "declaredType": "timestamp",
+            "nullable": false,
+            "default": "now()",
+            "constraints": "timestamp DEFAULT now ( ) NOT NULL",
+            "primary": false,
+            "parent": "A",
+            "file": "drizzle/0022_invito_libro.sql",
+            "line": 23,
+            "owner": "0022_invito_libro"
+          }
+        ],
+        "multiple": false,
+        "conflict": false
+      },
+      {
+        "column": "public.invito_libro.invitatoDa",
+        "parents": [
+          {
+            "schema": "public",
+            "table": "invito_libro",
+            "name": "invitatoDa",
+            "type": "text",
+            "declaredType": "text",
+            "nullable": false,
+            "default": null,
+            "constraints": "text NOT NULL",
+            "primary": false,
+            "parent": "A",
+            "file": "drizzle/0022_invito_libro.sql",
+            "line": 22,
+            "owner": "0022_invito_libro"
+          }
+        ],
+        "multiple": false,
+        "conflict": false
+      },
+      {
+        "column": "public.invito_libro.libroId",
+        "parents": [
+          {
+            "schema": "public",
+            "table": "invito_libro",
+            "name": "libroId",
+            "type": "text",
+            "declaredType": "text",
+            "nullable": false,
+            "default": null,
+            "constraints": "text NOT NULL",
+            "primary": true,
+            "parent": "A",
+            "file": "drizzle/0022_invito_libro.sql",
+            "line": 20,
+            "owner": "0022_invito_libro"
+          }
+        ],
+        "multiple": false,
+        "conflict": false
+      },
+      {
+        "column": "public.invito_libro.userId",
+        "parents": [
+          {
+            "schema": "public",
+            "table": "invito_libro",
+            "name": "userId",
+            "type": "text",
+            "declaredType": "text",
+            "nullable": false,
+            "default": null,
+            "constraints": "text NOT NULL",
+            "primary": true,
+            "parent": "A",
+            "file": "drizzle/0022_invito_libro.sql",
+            "line": 21,
+            "owner": "0022_invito_libro"
+          }
+        ],
+        "multiple": false,
         "conflict": false
       },
       {
@@ -74254,6 +74505,94 @@
       "conflict": false
     },
     {
+      "column": "public.invito_libro.creatoIl",
+      "declarations": [
+        {
+          "schema": "public",
+          "table": "invito_libro",
+          "name": "creatoIl",
+          "type": "timestamp without time zone",
+          "declaredType": "timestamp",
+          "nullable": false,
+          "default": "now()",
+          "constraints": "timestamp DEFAULT now ( ) NOT NULL",
+          "primary": false,
+          "parent": "A",
+          "file": "drizzle/0022_invito_libro.sql",
+          "line": 23,
+          "owner": "0022_invito_libro"
+        }
+      ],
+      "multiple": false,
+      "conflict": false
+    },
+    {
+      "column": "public.invito_libro.invitatoDa",
+      "declarations": [
+        {
+          "schema": "public",
+          "table": "invito_libro",
+          "name": "invitatoDa",
+          "type": "text",
+          "declaredType": "text",
+          "nullable": false,
+          "default": null,
+          "constraints": "text NOT NULL",
+          "primary": false,
+          "parent": "A",
+          "file": "drizzle/0022_invito_libro.sql",
+          "line": 22,
+          "owner": "0022_invito_libro"
+        }
+      ],
+      "multiple": false,
+      "conflict": false
+    },
+    {
+      "column": "public.invito_libro.libroId",
+      "declarations": [
+        {
+          "schema": "public",
+          "table": "invito_libro",
+          "name": "libroId",
+          "type": "text",
+          "declaredType": "text",
+          "nullable": false,
+          "default": null,
+          "constraints": "text NOT NULL",
+          "primary": true,
+          "parent": "A",
+          "file": "drizzle/0022_invito_libro.sql",
+          "line": 20,
+          "owner": "0022_invito_libro"
+        }
+      ],
+      "multiple": false,
+      "conflict": false
+    },
+    {
+      "column": "public.invito_libro.userId",
+      "declarations": [
+        {
+          "schema": "public",
+          "table": "invito_libro",
+          "name": "userId",
+          "type": "text",
+          "declaredType": "text",
+          "nullable": false,
+          "default": null,
+          "constraints": "text NOT NULL",
+          "primary": true,
+          "parent": "A",
+          "file": "drizzle/0022_invito_libro.sql",
+          "line": 21,
+          "owner": "0022_invito_libro"
+        }
+      ],
+      "multiple": false,
+      "conflict": false
+    },
+    {
       "column": "public.libro_collaborativo.createdAt",
       "declarations": [
         {
@@ -101037,6 +101376,30 @@
       "action": "gia nello snapshot: vedi SQL generato"
     },
     {
+      "column": "public.invito_libro.creatoIl",
+      "snapshot": false,
+      "schema": false,
+      "action": "invisibile: nessuna istruzione"
+    },
+    {
+      "column": "public.invito_libro.invitatoDa",
+      "snapshot": false,
+      "schema": false,
+      "action": "invisibile: nessuna istruzione"
+    },
+    {
+      "column": "public.invito_libro.libroId",
+      "snapshot": false,
+      "schema": false,
+      "action": "invisibile: nessuna istruzione"
+    },
+    {
+      "column": "public.invito_libro.userId",
+      "snapshot": false,
+      "schema": false,
+      "action": "invisibile: nessuna istruzione"
+    },
+    {
       "column": "public.libro_collaborativo.createdAt",
       "snapshot": true,
       "schema": true,
@@ -106533,7 +106896,7 @@
       },
       {
         "parent": "A",
-        "sql": "-- 0018 · voce 151/316 tB (lettera 391): i LIBRI COLLABORATIVI non muoiono più.\n-- La tappa A (285) teneva i libri in una mappa del processo, dichiarata\n-- effimera: un riavvio li cancellava. La tappa B li mette in riga: una riga\n-- per libro (il projectId È il libro), lo stato fuso {operazioni, pagine}\n-- in jsonb — la fusione resta nel nucleo puro, la riga la scrive la rotta\n-- dopo aver fuso. Idempotente. Applicata dal migratore 194.\n-- ⚠️ 0018 al ribase alla fusione (regola 6 del giro): il numero si riassesta\n-- se la fusione porta altre migrazioni prima.\nCREATE TABLE \"libro_collaborativo\" (\n\t\"id\" text PRIMARY KEY NOT NULL,\n\t\"stato\" jsonb NOT NULL,\n\t\"createdAt\" timestamp DEFAULT now() NOT NULL,\n\t\"updatedAt\" timestamp DEFAULT now() NOT NULL\n);",
+        "sql": "-- 0018 · voce 151/316 tB (lettera 391): i LIBRI COLLABORATIVI non muoiono più.\r\n-- La tappa A (285) teneva i libri in una mappa del processo, dichiarata\r\n-- effimera: un riavvio li cancellava. La tappa B li mette in riga: una riga\r\n-- per libro (il projectId È il libro), lo stato fuso {operazioni, pagine}\r\n-- in jsonb — la fusione resta nel nucleo puro, la riga la scrive la rotta\r\n-- dopo aver fuso. Idempotente. Applicata dal migratore 194.\r\n-- ⚠️ 0018 al ribase alla fusione (regola 6 del giro): il numero si riassesta\r\n-- se la fusione porta altre migrazioni prima.\r\nCREATE TABLE \"libro_collaborativo\" (\r\n\t\"id\" text PRIMARY KEY NOT NULL,\r\n\t\"stato\" jsonb NOT NULL,\r\n\t\"createdAt\" timestamp DEFAULT now() NOT NULL,\r\n\t\"updatedAt\" timestamp DEFAULT now() NOT NULL\r\n);",
         "ddl": true,
         "source": [
           {
@@ -106544,7 +106907,7 @@
       },
       {
         "parent": "A",
-        "sql": "-- 0019 · voce 190-r (lettera 393): la provenienza delle PUBBLICAZIONI.\n-- Il residuo della 297 (verdetto voce 190): le revisioni pubblicate di uno\n-- stile NON ereditavano la provenienza — la catena «da dove viene» si perdeva\n-- alla prima pubblicazione. La colonna eredita planner_style.sourcePublicationId\n-- alla creazione e a ogni revisione (la scrive la rotta publish). NULL =\n-- stile originale dell'autore. Idempotente. Applicata dal migratore 194.\n-- Rinumerata 0019 alla fusione (regola 6 del giro): la 391 è arrivata\n-- prima con la sua 0018 (libri collaborativi); prevId incatenato.\nALTER TABLE \"planner_style_publication\" ADD COLUMN IF NOT EXISTS \"sourcePublicationId\" text;",
+        "sql": "-- 0019 · voce 190-r (lettera 393): la provenienza delle PUBBLICAZIONI.\r\n-- Il residuo della 297 (verdetto voce 190): le revisioni pubblicate di uno\r\n-- stile NON ereditavano la provenienza — la catena «da dove viene» si perdeva\r\n-- alla prima pubblicazione. La colonna eredita planner_style.sourcePublicationId\r\n-- alla creazione e a ogni revisione (la scrive la rotta publish). NULL =\r\n-- stile originale dell'autore. Idempotente. Applicata dal migratore 194.\r\n-- Rinumerata 0019 alla fusione (regola 6 del giro): la 391 è arrivata\r\n-- prima con la sua 0018 (libri collaborativi); prevId incatenato.\r\nALTER TABLE \"planner_style_publication\" ADD COLUMN IF NOT EXISTS \"sourcePublicationId\" text;",
         "ddl": true,
         "source": [
           {
@@ -106555,7 +106918,7 @@
       },
       {
         "parent": "A",
-        "sql": "-- 0020 · voce 288-r (lettera 394): le VERSIONI ricordano l'intenzione.\n-- project_version salva anche unità di misura e densità: una versione aperta\n-- anni dopo si presenta con l'intenzione che aveva. Le versioni vecchie (NULL)\n-- ereditano l'intenzione attuale del progetto alla lettura — dichiarato.\n-- Idempotente (IF NOT EXISTS). Applicata dal migratore 194.\n-- Rinumerata 0020 alla fusione (regola 6): 0018 libri, 0019 provenienza, 0020 versioni.\nALTER TABLE \"project_version\" ADD COLUMN IF NOT EXISTS \"unitaMisura\" text;",
+        "sql": "-- 0020 · voce 288-r (lettera 394): le VERSIONI ricordano l'intenzione.\r\n-- project_version salva anche unità di misura e densità: una versione aperta\r\n-- anni dopo si presenta con l'intenzione che aveva. Le versioni vecchie (NULL)\r\n-- ereditano l'intenzione attuale del progetto alla lettura — dichiarato.\r\n-- Idempotente (IF NOT EXISTS). Applicata dal migratore 194.\r\n-- Rinumerata 0020 alla fusione (regola 6): 0018 libri, 0019 provenienza, 0020 versioni.\r\nALTER TABLE \"project_version\" ADD COLUMN IF NOT EXISTS \"unitaMisura\" text;",
         "ddl": true,
         "source": [
           {
@@ -106594,6 +106957,28 @@
           {
             "file": "drizzle/0021_rilettura_roadmap.sql",
             "line": 18
+          }
+        ]
+      },
+      {
+        "parent": "A",
+        "sql": "-- 0022 · LETTERA 452 — VOCE 151: IL LIBRO È DEL PROPRIETARIO + GLI INVITATI.\n-- Marco (21/9): il modello è binario, dentro/fuori — niente ruoli a gradi.\n-- Una riga per invito: chi compare in `invito_libro` vede e scrive il libro\n-- (dopo il proprietario, che c'è sempre); chi non c'è prende 404 senza\n-- sapere che il libro esiste — il tampone del 15/9 resta il muro, il\n-- verdetto non si sposta: resta l'UNICO punto di `libro-collaborativo.ts`.\n-- PK doppia: lo stesso utente non si invita due volte allo stesso libro.\n-- Il proprietario non ha riga qui: il suo diritto passa da `projects.userId`.\n--\n-- ⚠️ Numero: sulla base di questo ramo il journal è contiguo fino a 0021 e il\n-- validatore esige indici sequenziali, quindi qui è 0022 — lo stesso numero\n-- portato dai rami 424, 450 e 454 (non ancora fusi). Alla fusione vale la\n-- regola 6 del giro: rinumerazione e prevId incatenati.\n-- DOTTRINA RAW (0021/424/450/454): la tabella vive SOLO in questo SQL, non è\n-- dichiarata in schema.ts — il tentativo spezzava il replay dello stage B del\n-- banco. Snapshot = copia secca della precedente (id nuovo + prevId).\n-- Idempotente. Applicata dal migratore (rito 194): qui si scrive, NON si\n-- applica — nessuno script corre su produzione da questo ramo.\nCREATE TABLE IF NOT EXISTS \"invito_libro\" (\n\t\"libroId\" text NOT NULL,\n\t\"userId\" text NOT NULL,\n\t\"invitatoDa\" text NOT NULL,\n\t\"creatoIl\" timestamp DEFAULT now() NOT NULL,\n\tCONSTRAINT \"invito_libro_libroId_userId_pk\" PRIMARY KEY (\"libroId\", \"userId\")\n);",
+        "ddl": true,
+        "source": [
+          {
+            "file": "drizzle/0022_invito_libro.sql",
+            "line": 1
+          }
+        ]
+      },
+      {
+        "parent": "A",
+        "sql": "-- ── LE FK, IN UN DO CON LA GUARDIA ──\n-- Il replay legacy del migratore e i banchi di deriva eseguono questa storia\n-- in un ordine (o su basi) dove \"user\" o \"projects\" possono non esistere:\n-- senza la guardia il blocco esplode lì (l'errore «relation does not exist»\n-- smascherato dalla 454). In produzione le tabelle ci sono e i vincoli\n-- entrano; il nome è quello che Postgres dà al REFERENCES inline.\nDO $$\nBEGIN\n  IF to_regclass('\"projects\"') IS NOT NULL\n     AND to_regclass('\"invito_libro\"') IS NOT NULL THEN\n    ALTER TABLE \"invito_libro\" DROP CONSTRAINT IF EXISTS \"invito_libro_libroId_fkey\";\n    ALTER TABLE \"invito_libro\" ADD CONSTRAINT \"invito_libro_libroId_fkey\"\n      FOREIGN KEY (\"libroId\") REFERENCES \"projects\" (\"id\") ON DELETE CASCADE;\n  END IF;\n  IF to_regclass('\"user\"') IS NOT NULL\n     AND to_regclass('\"invito_libro\"') IS NOT NULL THEN\n    ALTER TABLE \"invito_libro\" DROP CONSTRAINT IF EXISTS \"invito_libro_userId_fkey\";\n    ALTER TABLE \"invito_libro\" ADD CONSTRAINT \"invito_libro_userId_fkey\"\n      FOREIGN KEY (\"userId\") REFERENCES \"user\" (\"id\") ON DELETE CASCADE;\n  END IF;\nEND $$;",
+        "ddl": true,
+        "source": [
+          {
+            "file": "drizzle/0022_invito_libro.sql",
+            "line": 27
           }
         ]
       },
@@ -111041,6 +111426,11 @@
             },
             {
               "schema": "public",
+              "name": "invito_libro",
+              "kind": "BASE TABLE"
+            },
+            {
+              "schema": "public",
               "name": "libro_collaborativo",
               "kind": "BASE TABLE"
             },
@@ -113322,6 +113712,74 @@
               "length": null,
               "precision": 32,
               "scale": 0,
+              "datetimePrecision": null,
+              "identity": "NO",
+              "generated": "NEVER",
+              "expression": null,
+              "collation": null
+            },
+            {
+              "schema": "public",
+              "table": "invito_libro",
+              "name": "creatoIl",
+              "type": "timestamp without time zone",
+              "udt": "timestamp",
+              "nullable": false,
+              "default": "now()",
+              "length": null,
+              "precision": null,
+              "scale": null,
+              "datetimePrecision": 6,
+              "identity": "NO",
+              "generated": "NEVER",
+              "expression": null,
+              "collation": null
+            },
+            {
+              "schema": "public",
+              "table": "invito_libro",
+              "name": "invitatoDa",
+              "type": "text",
+              "udt": "text",
+              "nullable": false,
+              "default": null,
+              "length": null,
+              "precision": null,
+              "scale": null,
+              "datetimePrecision": null,
+              "identity": "NO",
+              "generated": "NEVER",
+              "expression": null,
+              "collation": null
+            },
+            {
+              "schema": "public",
+              "table": "invito_libro",
+              "name": "libroId",
+              "type": "text",
+              "udt": "text",
+              "nullable": false,
+              "default": null,
+              "length": null,
+              "precision": null,
+              "scale": null,
+              "datetimePrecision": null,
+              "identity": "NO",
+              "generated": "NEVER",
+              "expression": null,
+              "collation": null
+            },
+            {
+              "schema": "public",
+              "table": "invito_libro",
+              "name": "userId",
+              "type": "text",
+              "udt": "text",
+              "nullable": false,
+              "default": null,
+              "length": null,
+              "precision": null,
+              "scale": null,
               "datetimePrecision": null,
               "identity": "NO",
               "generated": "NEVER",
@@ -121302,6 +121760,66 @@
             },
             {
               "schema": "public",
+              "table": "invito_libro",
+              "name": "invito_libro_creatoIl_not_null",
+              "kind": "n",
+              "definition": "NOT NULL \"creatoIl\"",
+              "validated": true,
+              "deferrable": false,
+              "deferred": false
+            },
+            {
+              "schema": "public",
+              "table": "invito_libro",
+              "name": "invito_libro_invitatoDa_not_null",
+              "kind": "n",
+              "definition": "NOT NULL \"invitatoDa\"",
+              "validated": true,
+              "deferrable": false,
+              "deferred": false
+            },
+            {
+              "schema": "public",
+              "table": "invito_libro",
+              "name": "invito_libro_libroId_not_null",
+              "kind": "n",
+              "definition": "NOT NULL \"libroId\"",
+              "validated": true,
+              "deferrable": false,
+              "deferred": false
+            },
+            {
+              "schema": "public",
+              "table": "invito_libro",
+              "name": "invito_libro_libroId_userId_pk",
+              "kind": "p",
+              "definition": "PRIMARY KEY (\"libroId\", \"userId\")",
+              "validated": true,
+              "deferrable": false,
+              "deferred": false
+            },
+            {
+              "schema": "public",
+              "table": "invito_libro",
+              "name": "invito_libro_userId_fkey",
+              "kind": "f",
+              "definition": "FOREIGN KEY (\"userId\") REFERENCES \"user\"(id) ON DELETE CASCADE",
+              "validated": true,
+              "deferrable": false,
+              "deferred": false
+            },
+            {
+              "schema": "public",
+              "table": "invito_libro",
+              "name": "invito_libro_userId_not_null",
+              "kind": "n",
+              "definition": "NOT NULL \"userId\"",
+              "validated": true,
+              "deferrable": false,
+              "deferred": false
+            },
+            {
+              "schema": "public",
               "table": "libro_collaborativo",
               "name": "libro_collaborativo_createdAt_not_null",
               "kind": "n",
@@ -125540,6 +126058,14 @@
             },
             {
               "schema": "public",
+              "table": "invito_libro",
+              "name": "invito_libro_libroId_userId_pk",
+              "definition": "CREATE UNIQUE INDEX \"invito_libro_libroId_userId_pk\" ON public.invito_libro USING btree (\"libroId\", \"userId\")",
+              "valid": true,
+              "ready": true
+            },
+            {
+              "schema": "public",
               "table": "libro_collaborativo",
               "name": "libro_collaborativo_pkey",
               "definition": "CREATE UNIQUE INDEX libro_collaborativo_pkey ON public.libro_collaborativo USING btree (id)",
@@ -126558,6 +127084,11 @@
             {
               "schema": "public",
               "name": "immagine_generata",
+              "kind": "BASE TABLE"
+            },
+            {
+              "schema": "public",
+              "name": "invito_libro",
               "kind": "BASE TABLE"
             },
             {
@@ -130840,6 +131371,74 @@
               "length": null,
               "precision": 32,
               "scale": 0,
+              "datetimePrecision": null,
+              "identity": "NO",
+              "generated": "NEVER",
+              "expression": null,
+              "collation": null
+            },
+            {
+              "schema": "public",
+              "table": "invito_libro",
+              "name": "creatoIl",
+              "type": "timestamp without time zone",
+              "udt": "timestamp",
+              "nullable": false,
+              "default": "now()",
+              "length": null,
+              "precision": null,
+              "scale": null,
+              "datetimePrecision": 6,
+              "identity": "NO",
+              "generated": "NEVER",
+              "expression": null,
+              "collation": null
+            },
+            {
+              "schema": "public",
+              "table": "invito_libro",
+              "name": "invitatoDa",
+              "type": "text",
+              "udt": "text",
+              "nullable": false,
+              "default": null,
+              "length": null,
+              "precision": null,
+              "scale": null,
+              "datetimePrecision": null,
+              "identity": "NO",
+              "generated": "NEVER",
+              "expression": null,
+              "collation": null
+            },
+            {
+              "schema": "public",
+              "table": "invito_libro",
+              "name": "libroId",
+              "type": "text",
+              "udt": "text",
+              "nullable": false,
+              "default": null,
+              "length": null,
+              "precision": null,
+              "scale": null,
+              "datetimePrecision": null,
+              "identity": "NO",
+              "generated": "NEVER",
+              "expression": null,
+              "collation": null
+            },
+            {
+              "schema": "public",
+              "table": "invito_libro",
+              "name": "userId",
+              "type": "text",
+              "udt": "text",
+              "nullable": false,
+              "default": null,
+              "length": null,
+              "precision": null,
+              "scale": null,
               "datetimePrecision": null,
               "identity": "NO",
               "generated": "NEVER",
@@ -142684,6 +143283,66 @@
             },
             {
               "schema": "public",
+              "table": "invito_libro",
+              "name": "invito_libro_creatoIl_not_null",
+              "kind": "n",
+              "definition": "NOT NULL \"creatoIl\"",
+              "validated": true,
+              "deferrable": false,
+              "deferred": false
+            },
+            {
+              "schema": "public",
+              "table": "invito_libro",
+              "name": "invito_libro_invitatoDa_not_null",
+              "kind": "n",
+              "definition": "NOT NULL \"invitatoDa\"",
+              "validated": true,
+              "deferrable": false,
+              "deferred": false
+            },
+            {
+              "schema": "public",
+              "table": "invito_libro",
+              "name": "invito_libro_libroId_not_null",
+              "kind": "n",
+              "definition": "NOT NULL \"libroId\"",
+              "validated": true,
+              "deferrable": false,
+              "deferred": false
+            },
+            {
+              "schema": "public",
+              "table": "invito_libro",
+              "name": "invito_libro_libroId_userId_pk",
+              "kind": "p",
+              "definition": "PRIMARY KEY (\"libroId\", \"userId\")",
+              "validated": true,
+              "deferrable": false,
+              "deferred": false
+            },
+            {
+              "schema": "public",
+              "table": "invito_libro",
+              "name": "invito_libro_userId_fkey",
+              "kind": "f",
+              "definition": "FOREIGN KEY (\"userId\") REFERENCES \"user\"(id) ON DELETE CASCADE",
+              "validated": true,
+              "deferrable": false,
+              "deferred": false
+            },
+            {
+              "schema": "public",
+              "table": "invito_libro",
+              "name": "invito_libro_userId_not_null",
+              "kind": "n",
+              "definition": "NOT NULL \"userId\"",
+              "validated": true,
+              "deferrable": false,
+              "deferred": false
+            },
+            {
+              "schema": "public",
               "table": "libro_collaborativo",
               "name": "libro_collaborativo_createdAt_not_null",
               "kind": "n",
@@ -148722,6 +149381,14 @@
             },
             {
               "schema": "public",
+              "table": "invito_libro",
+              "name": "invito_libro_libroId_userId_pk",
+              "definition": "CREATE UNIQUE INDEX \"invito_libro_libroId_userId_pk\" ON public.invito_libro USING btree (\"libroId\", \"userId\")",
+              "valid": true,
+              "ready": true
+            },
+            {
+              "schema": "public",
               "table": "libro_collaborativo",
               "name": "libro_collaborativo_pkey",
               "definition": "CREATE UNIQUE INDEX libro_collaborativo_pkey ON public.libro_collaborativo USING btree (id)",
@@ -150148,6 +150815,11 @@
             {
               "schema": "public",
               "name": "immagine_generata",
+              "kind": "BASE TABLE"
+            },
+            {
+              "schema": "public",
+              "name": "invito_libro",
               "kind": "BASE TABLE"
             },
             {
@@ -154435,6 +155107,74 @@
               "length": null,
               "precision": 32,
               "scale": 0,
+              "datetimePrecision": null,
+              "identity": "NO",
+              "generated": "NEVER",
+              "expression": null,
+              "collation": null
+            },
+            {
+              "schema": "public",
+              "table": "invito_libro",
+              "name": "creatoIl",
+              "type": "timestamp without time zone",
+              "udt": "timestamp",
+              "nullable": false,
+              "default": "now()",
+              "length": null,
+              "precision": null,
+              "scale": null,
+              "datetimePrecision": 6,
+              "identity": "NO",
+              "generated": "NEVER",
+              "expression": null,
+              "collation": null
+            },
+            {
+              "schema": "public",
+              "table": "invito_libro",
+              "name": "invitatoDa",
+              "type": "text",
+              "udt": "text",
+              "nullable": false,
+              "default": null,
+              "length": null,
+              "precision": null,
+              "scale": null,
+              "datetimePrecision": null,
+              "identity": "NO",
+              "generated": "NEVER",
+              "expression": null,
+              "collation": null
+            },
+            {
+              "schema": "public",
+              "table": "invito_libro",
+              "name": "libroId",
+              "type": "text",
+              "udt": "text",
+              "nullable": false,
+              "default": null,
+              "length": null,
+              "precision": null,
+              "scale": null,
+              "datetimePrecision": null,
+              "identity": "NO",
+              "generated": "NEVER",
+              "expression": null,
+              "collation": null
+            },
+            {
+              "schema": "public",
+              "table": "invito_libro",
+              "name": "userId",
+              "type": "text",
+              "udt": "text",
+              "nullable": false,
+              "default": null,
+              "length": null,
+              "precision": null,
+              "scale": null,
               "datetimePrecision": null,
               "identity": "NO",
               "generated": "NEVER",
@@ -166364,6 +167104,66 @@
             },
             {
               "schema": "public",
+              "table": "invito_libro",
+              "name": "invito_libro_creatoIl_not_null",
+              "kind": "n",
+              "definition": "NOT NULL \"creatoIl\"",
+              "validated": true,
+              "deferrable": false,
+              "deferred": false
+            },
+            {
+              "schema": "public",
+              "table": "invito_libro",
+              "name": "invito_libro_invitatoDa_not_null",
+              "kind": "n",
+              "definition": "NOT NULL \"invitatoDa\"",
+              "validated": true,
+              "deferrable": false,
+              "deferred": false
+            },
+            {
+              "schema": "public",
+              "table": "invito_libro",
+              "name": "invito_libro_libroId_not_null",
+              "kind": "n",
+              "definition": "NOT NULL \"libroId\"",
+              "validated": true,
+              "deferrable": false,
+              "deferred": false
+            },
+            {
+              "schema": "public",
+              "table": "invito_libro",
+              "name": "invito_libro_libroId_userId_pk",
+              "kind": "p",
+              "definition": "PRIMARY KEY (\"libroId\", \"userId\")",
+              "validated": true,
+              "deferrable": false,
+              "deferred": false
+            },
+            {
+              "schema": "public",
+              "table": "invito_libro",
+              "name": "invito_libro_userId_fkey",
+              "kind": "f",
+              "definition": "FOREIGN KEY (\"userId\") REFERENCES \"user\"(id) ON DELETE CASCADE",
+              "validated": true,
+              "deferrable": false,
+              "deferred": false
+            },
+            {
+              "schema": "public",
+              "table": "invito_libro",
+              "name": "invito_libro_userId_not_null",
+              "kind": "n",
+              "definition": "NOT NULL \"userId\"",
+              "validated": true,
+              "deferrable": false,
+              "deferred": false
+            },
+            {
+              "schema": "public",
               "table": "libro_collaborativo",
               "name": "libro_collaborativo_createdAt_not_null",
               "kind": "n",
@@ -172457,6 +173257,14 @@
               "table": "immagine_generata",
               "name": "immagine_generata_user_idx",
               "definition": "CREATE INDEX immagine_generata_user_idx ON public.immagine_generata USING btree (\"userId\", \"createdAt\" DESC)",
+              "valid": true,
+              "ready": true
+            },
+            {
+              "schema": "public",
+              "table": "invito_libro",
+              "name": "invito_libro_libroId_userId_pk",
+              "definition": "CREATE UNIQUE INDEX \"invito_libro_libroId_userId_pk\" ON public.invito_libro USING btree (\"libroId\", \"userId\")",
               "valid": true,
               "ready": true
             },
@@ -173908,6 +174716,11 @@
             },
             {
               "schema": "public",
+              "name": "invito_libro",
+              "kind": "BASE TABLE"
+            },
+            {
+              "schema": "public",
               "name": "libro_collaborativo",
               "kind": "BASE TABLE"
             },
@@ -178191,6 +179004,74 @@
               "length": null,
               "precision": 32,
               "scale": 0,
+              "datetimePrecision": null,
+              "identity": "NO",
+              "generated": "NEVER",
+              "expression": null,
+              "collation": null
+            },
+            {
+              "schema": "public",
+              "table": "invito_libro",
+              "name": "creatoIl",
+              "type": "timestamp without time zone",
+              "udt": "timestamp",
+              "nullable": false,
+              "default": "now()",
+              "length": null,
+              "precision": null,
+              "scale": null,
+              "datetimePrecision": 6,
+              "identity": "NO",
+              "generated": "NEVER",
+              "expression": null,
+              "collation": null
+            },
+            {
+              "schema": "public",
+              "table": "invito_libro",
+              "name": "invitatoDa",
+              "type": "text",
+              "udt": "text",
+              "nullable": false,
+              "default": null,
+              "length": null,
+              "precision": null,
+              "scale": null,
+              "datetimePrecision": null,
+              "identity": "NO",
+              "generated": "NEVER",
+              "expression": null,
+              "collation": null
+            },
+            {
+              "schema": "public",
+              "table": "invito_libro",
+              "name": "libroId",
+              "type": "text",
+              "udt": "text",
+              "nullable": false,
+              "default": null,
+              "length": null,
+              "precision": null,
+              "scale": null,
+              "datetimePrecision": null,
+              "identity": "NO",
+              "generated": "NEVER",
+              "expression": null,
+              "collation": null
+            },
+            {
+              "schema": "public",
+              "table": "invito_libro",
+              "name": "userId",
+              "type": "text",
+              "udt": "text",
+              "nullable": false,
+              "default": null,
+              "length": null,
+              "precision": null,
+              "scale": null,
               "datetimePrecision": null,
               "identity": "NO",
               "generated": "NEVER",
@@ -190120,6 +191001,66 @@
             },
             {
               "schema": "public",
+              "table": "invito_libro",
+              "name": "invito_libro_creatoIl_not_null",
+              "kind": "n",
+              "definition": "NOT NULL \"creatoIl\"",
+              "validated": true,
+              "deferrable": false,
+              "deferred": false
+            },
+            {
+              "schema": "public",
+              "table": "invito_libro",
+              "name": "invito_libro_invitatoDa_not_null",
+              "kind": "n",
+              "definition": "NOT NULL \"invitatoDa\"",
+              "validated": true,
+              "deferrable": false,
+              "deferred": false
+            },
+            {
+              "schema": "public",
+              "table": "invito_libro",
+              "name": "invito_libro_libroId_not_null",
+              "kind": "n",
+              "definition": "NOT NULL \"libroId\"",
+              "validated": true,
+              "deferrable": false,
+              "deferred": false
+            },
+            {
+              "schema": "public",
+              "table": "invito_libro",
+              "name": "invito_libro_libroId_userId_pk",
+              "kind": "p",
+              "definition": "PRIMARY KEY (\"libroId\", \"userId\")",
+              "validated": true,
+              "deferrable": false,
+              "deferred": false
+            },
+            {
+              "schema": "public",
+              "table": "invito_libro",
+              "name": "invito_libro_userId_fkey",
+              "kind": "f",
+              "definition": "FOREIGN KEY (\"userId\") REFERENCES \"user\"(id) ON DELETE CASCADE",
+              "validated": true,
+              "deferrable": false,
+              "deferred": false
+            },
+            {
+              "schema": "public",
+              "table": "invito_libro",
+              "name": "invito_libro_userId_not_null",
+              "kind": "n",
+              "definition": "NOT NULL \"userId\"",
+              "validated": true,
+              "deferrable": false,
+              "deferred": false
+            },
+            {
+              "schema": "public",
               "table": "libro_collaborativo",
               "name": "libro_collaborativo_createdAt_not_null",
               "kind": "n",
@@ -196213,6 +197154,14 @@
               "table": "immagine_generata",
               "name": "immagine_generata_user_idx",
               "definition": "CREATE INDEX immagine_generata_user_idx ON public.immagine_generata USING btree (\"userId\", \"createdAt\" DESC)",
+              "valid": true,
+              "ready": true
+            },
+            {
+              "schema": "public",
+              "table": "invito_libro",
+              "name": "invito_libro_libroId_userId_pk",
+              "definition": "CREATE UNIQUE INDEX \"invito_libro_libroId_userId_pk\" ON public.invito_libro USING btree (\"libroId\", \"userId\")",
               "valid": true,
               "ready": true
             },
@@ -203602,12 +204551,12 @@
           "tables": {},
           "columns": {}
         },
-        "id": "f297419c-8ea7-4e2c-b508-90e91b6561db",
+        "id": "343615f2-5bcb-4332-b23a-f962403934bf",
         "prevId": "00000000-0000-0000-0000-000000000000"
       },
       "previous": {
-        "id": "66f61040-b60b-41f6-8316-124f6f176052",
-        "prevId": "71cb987f-fbf9-47e3-99b9-f95322a2d5d7",
+        "id": "6379ad83-01e8-44f5-b2f1-160eaaf8b893",
+        "prevId": "66f61040-b60b-41f6-8316-124f6f176052",
         "version": "7",
         "dialect": "postgresql",
         "tables": {
@@ -217585,6 +218534,11 @@
         },
         {
           "schema": "public",
+          "name": "invito_libro",
+          "kind": "BASE TABLE"
+        },
+        {
+          "schema": "public",
           "name": "libro_collaborativo",
           "kind": "BASE TABLE"
         },
@@ -221868,6 +222822,74 @@
           "length": null,
           "precision": 32,
           "scale": 0,
+          "datetimePrecision": null,
+          "identity": "NO",
+          "generated": "NEVER",
+          "expression": null,
+          "collation": null
+        },
+        {
+          "schema": "public",
+          "table": "invito_libro",
+          "name": "creatoIl",
+          "type": "timestamp without time zone",
+          "udt": "timestamp",
+          "nullable": false,
+          "default": "now()",
+          "length": null,
+          "precision": null,
+          "scale": null,
+          "datetimePrecision": 6,
+          "identity": "NO",
+          "generated": "NEVER",
+          "expression": null,
+          "collation": null
+        },
+        {
+          "schema": "public",
+          "table": "invito_libro",
+          "name": "invitatoDa",
+          "type": "text",
+          "udt": "text",
+          "nullable": false,
+          "default": null,
+          "length": null,
+          "precision": null,
+          "scale": null,
+          "datetimePrecision": null,
+          "identity": "NO",
+          "generated": "NEVER",
+          "expression": null,
+          "collation": null
+        },
+        {
+          "schema": "public",
+          "table": "invito_libro",
+          "name": "libroId",
+          "type": "text",
+          "udt": "text",
+          "nullable": false,
+          "default": null,
+          "length": null,
+          "precision": null,
+          "scale": null,
+          "datetimePrecision": null,
+          "identity": "NO",
+          "generated": "NEVER",
+          "expression": null,
+          "collation": null
+        },
+        {
+          "schema": "public",
+          "table": "invito_libro",
+          "name": "userId",
+          "type": "text",
+          "udt": "text",
+          "nullable": false,
+          "default": null,
+          "length": null,
+          "precision": null,
+          "scale": null,
           "datetimePrecision": null,
           "identity": "NO",
           "generated": "NEVER",
@@ -233797,6 +234819,66 @@
         },
         {
           "schema": "public",
+          "table": "invito_libro",
+          "name": "invito_libro_creatoIl_not_null",
+          "kind": "n",
+          "definition": "NOT NULL \"creatoIl\"",
+          "validated": true,
+          "deferrable": false,
+          "deferred": false
+        },
+        {
+          "schema": "public",
+          "table": "invito_libro",
+          "name": "invito_libro_invitatoDa_not_null",
+          "kind": "n",
+          "definition": "NOT NULL \"invitatoDa\"",
+          "validated": true,
+          "deferrable": false,
+          "deferred": false
+        },
+        {
+          "schema": "public",
+          "table": "invito_libro",
+          "name": "invito_libro_libroId_not_null",
+          "kind": "n",
+          "definition": "NOT NULL \"libroId\"",
+          "validated": true,
+          "deferrable": false,
+          "deferred": false
+        },
+        {
+          "schema": "public",
+          "table": "invito_libro",
+          "name": "invito_libro_libroId_userId_pk",
+          "kind": "p",
+          "definition": "PRIMARY KEY (\"libroId\", \"userId\")",
+          "validated": true,
+          "deferrable": false,
+          "deferred": false
+        },
+        {
+          "schema": "public",
+          "table": "invito_libro",
+          "name": "invito_libro_userId_fkey",
+          "kind": "f",
+          "definition": "FOREIGN KEY (\"userId\") REFERENCES \"user\"(id) ON DELETE CASCADE",
+          "validated": true,
+          "deferrable": false,
+          "deferred": false
+        },
+        {
+          "schema": "public",
+          "table": "invito_libro",
+          "name": "invito_libro_userId_not_null",
+          "kind": "n",
+          "definition": "NOT NULL \"userId\"",
+          "validated": true,
+          "deferrable": false,
+          "deferred": false
+        },
+        {
+          "schema": "public",
           "table": "libro_collaborativo",
           "name": "libro_collaborativo_createdAt_not_null",
           "kind": "n",
@@ -239890,6 +240972,14 @@
           "table": "immagine_generata",
           "name": "immagine_generata_user_idx",
           "definition": "CREATE INDEX immagine_generata_user_idx ON public.immagine_generata USING btree (\"userId\", \"createdAt\" DESC)",
+          "valid": true,
+          "ready": true
+        },
+        {
+          "schema": "public",
+          "table": "invito_libro",
+          "name": "invito_libro_libroId_userId_pk",
+          "definition": "CREATE UNIQUE INDEX \"invito_libro_libroId_userId_pk\" ON public.invito_libro USING btree (\"libroId\", \"userId\")",
           "valid": true,
           "ready": true
         },
