@@ -196,14 +196,14 @@ export const Rulers = ({ editor }: RulersProps) => {
     };
 
     canvas.on("after:render", onRender);
-    (canvas as any).on("gridguides:changed", onToggle);
+    canvas.on("gridguides:changed", onToggle);
     window.addEventListener("resize", onRender);
     onToggle();
     draw();
 
     return () => {
       canvas.off("after:render", onRender);
-      (canvas as any).off("gridguides:changed", onToggle);
+      canvas.off("gridguides:changed", onToggle);
       window.removeEventListener("resize", onRender);
     };
   }, [editor, draw]);

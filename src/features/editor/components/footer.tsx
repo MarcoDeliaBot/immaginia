@@ -53,9 +53,9 @@ export const Footer = ({ editor, projectId, demo, dockVisibile }: FooterProps) =
     const canvas = editor?.canvas;
     if (!canvas) return;
     const bump = () => setTick((t) => t + 1);
-    (canvas as any).on("gridguides:changed", bump);
+    canvas.on("gridguides:changed", bump);
     return () => {
-      (canvas as any).off("gridguides:changed", bump);
+      canvas.off("gridguides:changed", bump);
     };
   }, [editor]);
 
@@ -81,9 +81,9 @@ export const Footer = ({ editor, projectId, demo, dockVisibile }: FooterProps) =
       setZoom((attuale) => (Math.round(attuale * 100) === Math.round(z * 100) ? attuale : z));
     };
     leggi();
-    (canvas as any).on("after:render", leggi);
+    canvas.on("after:render", leggi);
     return () => {
-      (canvas as any).off("after:render", leggi);
+      canvas.off("after:render", leggi);
     };
   }, [editor]);
 

@@ -147,9 +147,9 @@ export const SettingsSidebar = ({
     const canvas = editor?.canvas;
     if (!canvas) return;
     const bump = () => setTick((n) => n + 1);
-    (canvas as any).on("gridguides:changed", bump);
+    canvas.on("gridguides:changed", bump);
     return () => {
-      (canvas as any).off("gridguides:changed", bump);
+      canvas.off("gridguides:changed", bump);
     };
   }, [editor]);
 
