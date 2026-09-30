@@ -62,7 +62,7 @@ const aspetta = async (url, tentativi = 40) => {
   return false;
 };
 
-const BASE = `http://localhost:${PORTA}`;
+const BASE = `http://127.0.0.1:${PORTA}`;
 if (!(await aspetta(BASE))) {
   console.error("il server non si è mai visto");
   process.exit(1);

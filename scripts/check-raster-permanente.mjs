@@ -87,7 +87,7 @@ const browser = await chromium.launch({
 
 try {
   avviaServer();
-  const BASE = `http://localhost:${PORTA}`;
+  const BASE = `http://127.0.0.1:${PORTA}`;
   if (!(await aspettaServer(BASE))) {
     console.error("il server di produzione non si è mai visto: la gate non può girare senza build (npm run build prima)");
     process.exit(1);
