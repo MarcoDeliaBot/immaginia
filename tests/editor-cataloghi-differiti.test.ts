@@ -116,8 +116,9 @@ test("[struttura+valori] filters vive in un modulo stretto, valori e ordine esat
 test("[struttura+valori] fonts vive in un modulo stretto, valori preservati", async () => {
   const mod = await import("../src/features/editor/catalogs/fonts");
   assert.ok(Array.isArray(mod.fonts));
-  // voce 37, tranche 2: il catalogo cresce a 312 famiglie curate per categorie
-  assert.equal(mod.fonts.length, 312, "conteggio famiglie font inatteso");
+  // voce 37, tranche 2: 312 famiglie curate; lettera 451: +3 Noto Sans CJK
+  // (JP/KR/SC, categoria «mondo») = 315
+  assert.equal(mod.fonts.length, 315, "conteggio famiglie font inatteso");
   assert.equal(new Set(mod.fonts).size, mod.fonts.length, "font duplicati");
   assert.equal(mod.fonts[0], "Arial", "primo font non preservato (ordine)");
   for (const f of ["Space Grotesk", "Fraunces", "Bebas Neue", "Lucida Console"]) {
