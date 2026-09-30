@@ -13,7 +13,8 @@
     "viewport": "1280x900",
     "tema": "giorno",
     "data": "2026-09-30",
-    "perché": "la pagina dei piani: il testo commerciale più guardato prima dell'acquisto (stessa eredità)"
+    "perché": "la pagina dei piani: il testo commerciale più guardato prima dell'acquisto (stessa eredità)",
+    "nota": "INSTABILE per la gate a pixel: contiene il contatore VERO dei posti promo (postiPromo, in cache) — cambia da solo fra sessioni e supera lo 0,1%. La gate lo segnala correttamente: la stabilizzazione (congelare il contatore nella resa) tocca il prodotto ed è fuori territorio."
   },
   {
     "id": "termini",
