@@ -1,0 +1,34 @@
+[
+  {
+    "id": "accesso",
+    "pagina": "/sign-in",
+    "viewport": "1280x900",
+    "tema": "giorno",
+    "data": "2026-09-30",
+    "perché": "la porta di accesso: il modulo che ogni visitatore vede (basi ereditate dai collaudi raster del 17/8, data di cattura originale non registrata)"
+  },
+  {
+    "id": "prezzi",
+    "pagina": "/prezzi",
+    "viewport": "1280x900",
+    "tema": "giorno",
+    "data": "2026-09-30",
+    "perché": "la pagina dei piani: il testo commerciale più guardato prima dell'acquisto (stessa eredità)"
+  },
+  {
+    "id": "termini",
+    "pagina": "/termini",
+    "viewport": "1280x900",
+    "tema": "giorno",
+    "data": "2026-09-30",
+    "perché": "il testo legale più lungo del sito: qualunque ricaduta di layout si vede qui (stessa eredità)"
+  },
+  {
+    "id": "strumento-audio",
+    "pagina": "/converti-video-audio",
+    "viewport": "1280x900",
+    "tema": "giorno",
+    "data": "2026-09-30",
+    "perché": "la pagina-strumento pubblica: la vetrina dello Studio Video fuori dall'editor (stessa eredità)"
+  }
+]
