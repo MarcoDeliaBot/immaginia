@@ -1470,6 +1470,28 @@ export const generazioneAi = pgTable("generazione_ai", {
 }, (table) => [
   index("generazione_ai_created_idx").on(table.createdAt.desc().nullsFirst()),
 ]);
+/** ── LETTERA 454 (voce 89): LA PROVENIENZA DELL'ISCRIZIONE ──
+ * Una riga per utente, scritta alla registrazione dal cookie di campagna
+ * (best-effort: il cookie assente È il dato — iscrizione organica). La FK a
+ * users CASCADE: l'utente cancellato porta via la sua provenienza.
+ */
+export const userCampagna = pgTable(
+  "user_campagna",
+  {
+    userId: text("userId")
+      .primaryKey()
+      .references(() => users.id, { onDelete: "cascade" }),
+    sorgente: text("sorgente"),
+    medio: text("medio"),
+    campagna: text("campagna"),
+    riferimento: text("riferimento"),
+    creatoIl: timestamp("creatoIl", { mode: "date" }).notNull().defaultNow(),
+  },
+  (table) => [
+    index("user_campagna_creato_idx").on(table.creatoIl.desc().nullsFirst()),
+  ],
+);
+
 export const quotePersona = pgTable("quota_persona", {
   id: text("id")
     .primaryKey()

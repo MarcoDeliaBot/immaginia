@@ -5,6 +5,7 @@ import authConfig from "@/auth.config";
 import { PATHNAME_HEADER } from "@/lib/request-locale";
 import { isLandingLocale } from "@/lib/landing-locales";
 import { decisionePercorso } from "@/lib/percorso-lingua";
+import { catturaCampagna, intestazioneCookieCampagna } from "@/lib/server/campagna-cattura";
 
 // Il middleware usa soltanto la configurazione edge-safe. Il setup completo
 // (adapter DB, bcrypt, Credentials) resta in auth.ts nel runtime Node.
@@ -19,6 +20,12 @@ const { auth } = NextAuth(authConfig);
 // eseguiva né esegue redirect: avvolgerlo aggiunge l'header senza toccare il
 // comportamento di autenticazione.
 export const middleware = auth((request) => {
+  // ── LETTERA 454 (voce 89): LA CATTURA ALLA PRIMA VISITA ──
+  // I parametri utm_* / ref diventano il cookie di prima parte dichiarato
+  // dalla 443 (stesso formato, stesso Max-Age). Se non c'è campagna, nessun
+  // cookie: il middleware di lingua resta com'era, avvolto qui sotto.
+  const campagna = catturaCampagna(request.nextUrl.searchParams);
+  const costruisci = (): NextResponse => {
   const headers = new Headers(request.headers);
   headers.set(PATHNAME_HEADER, request.nextUrl.pathname);
   const percorso = request.nextUrl.pathname;
@@ -83,7 +90,14 @@ export const middleware = auth((request) => {
     return risposta;
   }
 
-  return NextResponse.next({ request: { headers } });
+    return NextResponse.next({ request: { headers } });
+  };
+
+  const risposta = costruisci();
+  if (campagna && risposta) {
+    risposta.headers.append("set-cookie", intestazioneCookieCampagna(campagna));
+  }
+  return risposta;
 });
 
 // Next 15.5 supporta stabilmente il runtime Node nel middleware: Auth.js/Jose

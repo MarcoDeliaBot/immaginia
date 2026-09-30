@@ -18,6 +18,12 @@ export const enAdmin = {
   "admin.tpl.cat.poster-e-volantini": "Posters and Flyers",
   "admin.tpl.cat.presentazioni-e-banner": "Presentations and Banners",
   "admin.tpl.modificaAltrui": "Owned by {proprietario}: the editor only opens your own projects.",
+  "admin.campagna.titolo": "Where people come from",
+  "admin.campagna.sorgente": "Source",
+  "admin.campagna.iscritti": "Sign-ups",
+  "admin.campagna.finestra": "Sign-ups with a campaign: {n} in the last 30 days ({s} in total).",
+  "admin.campagna.vuoto": "No campaigns in the last 30 days.",
+  "admin.campagna.senzasorgente": "(no source)",
 } as const;
 
 export type enAdmin = typeof enAdmin;

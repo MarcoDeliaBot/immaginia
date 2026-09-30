@@ -17,6 +17,7 @@ import {
 } from "@/lib/rate-limit";
 import { registraAccesso } from "@/lib/server/last-seen";
 import { segnaBetaStorica } from "@/lib/server/abbonamento";
+import { registraCampagnaDaTestata } from "@/lib/server/campagna-registrazione";
 
 const CredentialsSchema = z.object({
   email: z.string().email(),
@@ -45,6 +46,17 @@ export const { handlers, signIn, signOut, auth } = NextAuth({
       ? async (data) => {
           const utente = await creaUtenteBase(data);
           await segnaBetaStorica(utente.id);
+          // ── LETTERA 454 (voce 89): la provenienza anche per OAuth ──
+          // L'adapter non vede la richiesta: la testata Cookie arriva da
+          // next/headers (siamo in una richiesta viva). Best-effort: fuori
+          // da una richiesta (o cookie assente) = nessuna riga, è un dato.
+          try {
+            const { headers } = await import("next/headers");
+            const testata = await headers();
+            await registraCampagnaDaTestata(utente.id, testata.get("cookie"));
+          } catch {
+            /* fuori richiesta: niente campagna, la registrazione è fatta */
+          }
           return utente;
         }
       : undefined,

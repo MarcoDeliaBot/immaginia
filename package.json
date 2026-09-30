@@ -32,6 +32,7 @@
     "test:unit": "node scripts/prove-unita.mjs",
     "test:tabelle": "node --import tsx --test tests/tabelle-modello.test.ts",
     "test:chiavi-ambiti": "node --import tsx --experimental-test-module-mocks --test tests/chiavi-ambiti-ruolo.mock-test.ts",
+    "test:campagna-registrazione-454": "node --import tsx --experimental-test-module-mocks --test tests/campagna-registrazione-454.mock-test.ts",
     "test:libro-persistenti-391": "node --import tsx --experimental-test-module-mocks --test tests/rotte-libro-persistenti-391.mock-test.ts",
     "test:contatti-politica": "node --import tsx --experimental-test-module-mocks --test tests/contatti-politica.mock-test.ts",
     "test:contatti-quota": "node --import tsx --experimental-test-module-mocks --test tests/contatti-quota.mock-test.ts",

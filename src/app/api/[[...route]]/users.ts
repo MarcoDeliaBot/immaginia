@@ -17,6 +17,7 @@ import { createVerifyToken, verifyVerifyToken } from "@/lib/verify-token";
 import { controllaAvatar, valoreAvatar } from "@/lib/avatar-source";
 import { scollegaProvider } from "@/lib/server/scollega-provider";
 import { segnaBetaStorica } from "@/lib/server/abbonamento";
+import { registraCampagnaDaTestata } from "@/lib/server/campagna-registrazione";
 import { getClientIp } from "@/lib/rate-limit";
 import { consumeRateLimitCondiviso } from "@/lib/rate-limit-condiviso";
 import { getDbTx } from "@/db/drizzle-tx";
@@ -259,6 +260,9 @@ const app = new Hono()
       // registrazione NON fallisce (l'account è già creato).
       if (creato?.id) {
         await segnaBetaStorica(creato.id);
+        // ── LETTERA 454 (voce 89): la provenienza del cookie, best-effort ──
+        // Iscrizione organica (nessun cookie) = nessuna riga: è un dato.
+        await registraCampagnaDaTestata(creato.id, c.req.header("cookie"));
       }
       
       return c.json(null, 200);
