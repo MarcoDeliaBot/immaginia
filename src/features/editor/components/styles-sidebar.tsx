@@ -93,10 +93,10 @@ export const StylesSidebar = ({
     void appliedPal;
     const canvas = editor?.canvas;
     if (!canvas) return [];
-    const ws = editor?.getWorkspace() as any;
+    const ws = editor?.getWorkspace();
     const set = new Set<string>();
     if (typeof ws?.fill === "string") set.add(ws.fill);
-    canvas.getObjects().forEach((o: any) => {
+    canvas.getObjects().forEach((o) => {
       if (o.name === "clip" || o.name === "guide") return;
       if (typeof o.fill === "string" && o.fill.startsWith("#")) set.add(o.fill);
     });
@@ -107,17 +107,17 @@ export const StylesSidebar = ({
   const applyPalette = (pal: { id: string; colors: string[] }) => {
     const canvas = editor?.canvas;
     if (!canvas) return;
-    const ws = editor?.getWorkspace() as any;
+    const ws = editor?.getWorkspace();
     const sorted = [...pal.colors].sort((a, b) => lum(b) - lum(a)); // chiaro → scuro
 
     // fill in uso (oggetti veri, non guide/workspace), ordinati per luminanza
     const objs = canvas
       .getObjects()
-      .filter((o: any) => o.name !== "clip" && o.name !== "guide");
+      .filter((o) => o.name !== "clip" && o.name !== "guide");
     const distinct = Array.from(
       new Set(
         objs
-          .map((o: any) => (typeof o.fill === "string" && o.fill.startsWith("#") ? o.fill : null))
+          .map((o) => (typeof o.fill === "string" && o.fill.startsWith("#") ? o.fill : null))
           .filter(Boolean) as string[],
       ),
     ).sort((a, b) => lum(b) - lum(a));
@@ -131,7 +131,7 @@ export const StylesSidebar = ({
     });
 
     const bgLum = lum(sorted[0]);
-    objs.forEach((o: any) => {
+    objs.forEach((o) => {
       if (typeof o.fill !== "string" || !map.has(o.fill)) return;
       let next = map.get(o.fill)!;
       // i testi non devono mai sparire sullo sfondo nuovo
@@ -151,7 +151,9 @@ export const StylesSidebar = ({
   const applyFontPair = (pair: [string, string], idx: number) => {
     const canvas = editor?.canvas;
     if (!canvas) return;
-    const texts = canvas.getObjects().filter((o: any) => isTextT(o.type)) as any[];
+    const texts = canvas
+      .getObjects()
+      .filter((o): o is fabric.Text => isTextT(o.type));
     if (!texts.length) return;
     const maxSize = Math.max(...texts.map((tx) => (tx.fontSize ?? 32) * (tx.scaleY || 1)));
     texts.forEach((tx) => {

@@ -351,15 +351,10 @@ export const LayersSidebar = ({
     let style: CSSProperties;
     if (typeof fill === "string" && fill) {
       style = { background: fill };
-    } else if (
-      fill &&
-      typeof fill === "object" &&
-      Array.isArray((fill as any).colorStops) &&
-      (fill as any).colorStops.length
-    ) {
-      const stops = [...(fill as any).colorStops]
-        .sort((a: any, b: any) => (a.offset ?? 0) - (b.offset ?? 0))
-        .map((s: any) => `${s.color} ${Math.round((s.offset ?? 0) * 100)}%`)
+    } else if (fill instanceof fabric.Gradient && (fill.colorStops?.length ?? 0) > 0) {
+      const stops = [...(fill.colorStops ?? [])]
+        .sort((a, b) => (a.offset ?? 0) - (b.offset ?? 0))
+        .map((s) => `${s.color} ${Math.round((s.offset ?? 0) * 100)}%`)
         .join(", ");
       style = { backgroundImage: `linear-gradient(135deg, ${stops})` };
     } else {
