@@ -500,7 +500,10 @@ const lines = (relativePath) =>
 // veri nei sei file piu' carichi dell'editor (shape-sidebar, ai-sidebar,
 // properties-panel, page-strip, pptx-export; text-effects solo in parte).
 // Misurato 107: il tetto segue il numero raggiunto.
-check("asserzioni TypeScript `as any`", count(/\bas any\b/g), 110);
+// perché: 82 dalla tranche 4 della voce 42 (lettera 497): 27 cast tolti con
+// tipi veri in 10 file (eventi, filigrana, gradient, objectId/tabella,
+// registro filtri). Misurato 82: il tetto segue il numero raggiunto.
+check("asserzioni TypeScript `as any`", count(/\bas any\b/g), 82);
 check("soppressioni TypeScript `@ts-ignore`", count(/@ts-ignore/g), 0);
 // 46 dal 27/7 (−1). Il Cockpit aggiungeva una miniatura, cioè un `<img>` grezzo
 // in più: 48 su 47, e questo budget **ha bloccato la consegna**. Ha fatto bene.
