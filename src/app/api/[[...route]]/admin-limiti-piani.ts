@@ -27,6 +27,9 @@ const corpo = z.object({
       aiGiorno: z.number().int().positive().optional(),
     }),
   ),
+  // LETTERA 422: il budget di prodotto del mese, in euro. Assente = si
+  // conserva quello che c'era (o il predefinito di 100 €).
+  budgetMensileEuro: z.number().positive().optional(),
 });
 
 const app = new Hono<{ Variables: AdminVariables }>()
@@ -44,6 +47,7 @@ const app = new Hono<{ Variables: AdminVariables }>()
     const esito = await salvaLimiti(
       c.req.valid("json").sovrascritture,
       aggiornatoDa,
+      c.req.valid("json").budgetMensileEuro,
     );
     return esito.ok
       ? c.json({ ok: true, versione: esito.versione })

@@ -30,6 +30,7 @@ import {
 } from "@/features/ai/tetto";
 import { pianoPerLeQuote } from "@/lib/server/abbonamento";
 import { consumoDelMese, segnaConsumo } from "@/lib/server/consumo-ai";
+import { leggiLimiti } from "@/lib/server/limiti-piani";
 
 /**
  * Le dipendenze del cancello, iniettate. Le REALI leggono il database; le
@@ -44,6 +45,14 @@ export interface DipendenzeTetto {
   tettoDi: (piano: Piano, userId: string) => Promise<number>;
   usateDi: (userId: string) => Promise<number>;
   segna: (userId: string, operazione: OperazioneAi) => Promise<void>;
+  /** LETTERA 422 — il budget di prodotto del mese, in euro (dal documento
+   * dei limiti che l'Admin cambia senza deploy). Assente = il predefinito. */
+  budgetDi?: () => Promise<number>;
+  /** LETTERA 422 — il costo stimato di TUTTO il prodotto nel mese corrente,
+   * in euro (la query §1 della misura 411, dietro la memoria breve). */
+  costoProdottoDi?: () => Promise<number>;
+  /** Il clock della memoria breve: le prove non dormono. */
+  ora?: () => number;
 }
 
 const reali: DipendenzeTetto = {
@@ -54,6 +63,63 @@ const reali: DipendenzeTetto = {
   },
   usateDi: (userId) => consumoDelMese(userId),
   segna: (userId, operazione) => segnaConsumo(userId, operazione),
+};
+
+// ── LA MEMORIA BREVE DEL BUDGET (lettera 422, misura 411 §3) ──
+// Il totale euro del prodotto si chiede al database al più una volta al
+// minuto (lazy: solo quando qualcuno entra nello stato del tetto); fra una
+// scansione e l'altra si usa il valore in memoria, budget dell'Admin
+// compreso — che arriva così «alla scansione dopo», senza deploy. Il rischio
+// dichiarato: fra due letture la valvola può sforare di 60 secondi di
+// traffico per istanza — accettabile perché la valvola NON ferma mai i
+// paganti.
+interface MemoriaProdotto {
+  euro: number;
+  budget: number;
+  scade: number;
+}
+let memoriaProdotto: MemoriaProdotto | null = null;
+
+const TTL_MEMORIA_PRODOTTO = 60_000;
+
+/** Dimentica la memoria breve: lo usano le prove (e un domani un pannello). */
+export const dimenticaMemoriaProdotto = (): void => {
+  memoriaProdotto = null;
+};
+
+const statoBudgetProdotto = async (
+  deps: Pick<DipendenzeTetto, "budgetDi" | "costoProdottoDi" | "ora">,
+): Promise<MemoriaProdotto> => {
+  const ora = deps.ora ?? Date.now;
+  if (memoriaProdotto && ora() < memoriaProdotto.scade) return memoriaProdotto;
+  const leggiEuro = deps.costoProdottoDi ?? costoProdottoDelMeseReale;
+  const leggiBudget =
+    deps.budgetDi ?? (() => leggiLimiti().then((l) => l.budgetMensileEuro));
+  // Il conto illeggibile non chiude la valvola (euro 0) e il budget illeggibile
+  // non inventa cifre (il predefinito): le regole di casa, entrambe.
+  const [euro, budget] = await Promise.all([
+    leggiEuro().catch(() => 0),
+    leggiBudget().catch(() => 100),
+  ]);
+  memoriaProdotto = { euro, budget, scade: ora() + TTL_MEMORIA_PRODOTTO };
+  return memoriaProdotto;
+};
+
+/** Il costo stimato di TUTTO il prodotto nel mese corrente (misura 411 §1). */
+const costoProdottoDelMeseReale = async (): Promise<number> => {
+  const { db } = await import("@/db/drizzle");
+  const { sql } = await import("drizzle-orm");
+  const pesi = Object.entries(COSTI_STIMATI_EURO)
+    .map(([operazione, euro]) => `('${operazione}', ${euro})`)
+    .join(", ");
+  const r = await db.execute(sql`
+    SELECT COALESCE(SUM(c."n" * p.euro), 0)::numeric(10,4) AS "euro_prodotto"
+    FROM "consumo_ai" c
+    JOIN (VALUES ${sql.raw(pesi)}) AS p(operazione, euro)
+      ON p.operazione = c."operazione"
+    WHERE c."mese" = to_char(now() AT TIME ZONE 'UTC', 'YYYY-MM')
+  `);
+  return Number((r as { rows?: Array<Record<string, unknown>> }).rows?.[0]?.euro_prodotto ?? 0);
 };
 
 /**
@@ -71,7 +137,23 @@ export const statoTetto = async (
 }> => {
   const piano = await deps.pianoDi(userId);
   const [tetto, usate] = await Promise.all([deps.tettoDi(piano, userId), deps.usateDi(userId)]);
-  return { piano, usate, tetto, decisione: decidiTetto(usate, tetto) };
+  let decisione = decidiTetto(usate, tetto);
+  // ── LA VALVOLA DI PRODOTTO (lettera 422, decisione di Marco del 18/9) ──
+  // A budget mensile raggiunto, i NON paganti (piano gratis) prendono il
+  // ripiego sul motore gratuito — lo stesso motivo «tetto-di-uso» che esiste
+  // già, nessun errore nuovo. I PAGANTI (pro/ultra) proseguono SEMPRE col
+  // premium: il prodotto non si spegne mai, nessun 429 di prodotto, nessun
+  // 503. Il tetto personale resta la legge di ciascuno: se lui blocca prima,
+  // la valvola non aggiunge né toglie nulla.
+  if (decisione === "premium" && piano === "gratis") {
+    try {
+      const { euro, budget } = await statoBudgetProdotto(deps);
+      if (euro >= budget) decisione = "gratuito";
+    } catch {
+      /* il conto illeggibile non chiude la valvola: passa, come casa vuole */
+    }
+  }
+  return { piano, usate, tetto, decisione };
 };
 
 /**

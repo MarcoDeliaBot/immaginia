@@ -23,6 +23,16 @@ import { QUOTA_GIORNALIERA } from "@/features/ai/quota";
 
 export const CHIAVE_LIMITI = "limiti.piani.v1";
 
+/**
+ * IL BUDGET DI PRODOTTO (lettera 422, decisione di Marco del 18/9): 100 € al
+ * mese. Quando il costo stimato del mese raggiunge questa cifra, i NON
+ * paganti prendono il ripiego sul motore gratuito; i paganti proseguono
+ * sempre. Il numero vive nel documento dei limiti (`CHIAVE_LIMITI`): Marco lo
+ * cambia dalla rotta Admin senza deploy, e la memoria breve di `tetto-ai.ts`
+ * lo rilegge alla scansione dopo.
+ */
+export const DEFAULT_BUDGET_MENSILE_EURO = 100;
+
 export interface QuotePiano {
   spazioMB: number;
   brandKit: number;
@@ -39,6 +49,8 @@ export interface LimitiSalvati {
   aggiornatoIl: string;
   aggiornatoDa: string | null;
   sovrascritture: Partial<Record<Piano, SovrascritturaPiano>>;
+  /** Il budget di prodotto del mese, in euro. Assente = il predefinito. */
+  budgetMensileEuro?: number;
 }
 
 export interface LimitiEffettivi {
@@ -48,6 +60,7 @@ export interface LimitiEffettivi {
   versione: number;
   aggiornatoIl: string | null;
   aggiornatoDa: string | null;
+  budgetMensileEuro: number;
 }
 
 const CAMPI: (keyof QuotePiano)[] = [
@@ -162,11 +175,19 @@ const daImpostazioni = (raw: string | undefined): LimitiSalvati | null => {
     // scrittura; rileggere qui serve solo a non credere a un JSON rotto.
     const riesame = validaSovrascritture(valore.sovrascritture);
     if (!riesame.ok) return null;
+    // Il budget malformato non butta via il documento: ricade sul predefinito.
+    const budget =
+      typeof valore.budgetMensileEuro === "number" &&
+      Number.isFinite(valore.budgetMensileEuro) &&
+      valore.budgetMensileEuro > 0
+        ? valore.budgetMensileEuro
+        : undefined;
     return {
       versione: valore.versione,
       aggiornatoIl: valore.aggiornatoIl,
       aggiornatoDa: typeof valore.aggiornatoDa === "string" ? valore.aggiornatoDa : null,
       sovrascritture: riesame.valore,
+      budgetMensileEuro: budget,
     };
   } catch {
     return null;
@@ -186,6 +207,7 @@ export const leggiLimiti = async (): Promise<LimitiEffettivi> => {
     versione: salvati?.versione ?? 0,
     aggiornatoIl: salvati?.aggiornatoIl ?? null,
     aggiornatoDa: salvati?.aggiornatoDa ?? null,
+    budgetMensileEuro: salvati?.budgetMensileEuro ?? DEFAULT_BUDGET_MENSILE_EURO,
   };
 };
 
@@ -206,17 +228,28 @@ export const limiteDi = async <K extends keyof QuotePiano>(
 export const salvaLimiti = async (
   sovrascritture: unknown,
   aggiornatoDa: string | null,
+  budgetMensileEuro?: number,
 ): Promise<{ ok: true; versione: number } | { ok: false; errore: string }> => {
-  const validati = validaSovrascritture(sovrascritture);
-  if (!validati.ok) return { ok: false, errore: validati.motivo };
+  const esitoSovra = validaSovrascritture(sovrascritture);
+  if (!esitoSovra.ok) return { ok: false, errore: esitoSovra.motivo };
+  // Il budget: se arriva, deve essere un numero finito e positivo (un euro di
+  // budget non esiste: o è serio o non si tocca). Assente = si conserva quello
+  // che c'era; il documento vive anche senza (vale il predefinito).
+  let budget = budgetMensileEuro;
+  if (budget !== undefined && (!Number.isFinite(budget) || budget <= 0)) {
+    return { ok: false, errore: "budgetMensileEuro deve essere un numero positivo" };
+  }
   const lettura = await readSettings([CHIAVE_LIMITI]);
   const precedenti =
     lettura.stato === "ok" ? daImpostazioni(lettura.values[CHIAVE_LIMITI]) : null;
+  const budgetFinale =
+    budget ?? precedenti?.budgetMensileEuro ?? DEFAULT_BUDGET_MENSILE_EURO;
   const salvati: LimitiSalvati = {
     versione: (precedenti?.versione ?? 0) + 1,
     aggiornatoIl: new Date().toISOString(),
     aggiornatoDa,
-    sovrascritture: validati.valore,
+    sovrascritture: esitoSovra.valore,
+    budgetMensileEuro: budgetFinale,
   };
   const scritto = await writeSettings(
     { [CHIAVE_LIMITI]: JSON.stringify(salvati) },
