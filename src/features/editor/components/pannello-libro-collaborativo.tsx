@@ -25,6 +25,8 @@ const INTERVALLO_SONDAGGIO_MS = 2500;
 
 interface VistaFusa {
   libro: string;
+  // 452: il flag del verdetto — solo il proprietario vede il gesto d'invito
+  proprietario?: boolean;
   operazioni: readonly {
     id: string;
     autore: string;
@@ -36,6 +38,12 @@ interface VistaFusa {
   pagine: Readonly<
     Record<string, Record<"titolo" | "testo" | "immagini", { valore: unknown; autore: string; clock: number }>>
   >;
+}
+
+interface InvitoVista {
+  userId: string;
+  invitatoDa: string;
+  creatoIl: string;
 }
 
 export function PannelloLibroCollaborativo({
@@ -56,6 +64,13 @@ export function PannelloLibroCollaborativo({
   const clockRef = useRef(0);
   const inVoloRef = useRef(false);
   const [messaggio, setMessaggio] = useState("");
+  // 452 — il gesto dell'invito: il proprietario invita per handle o email,
+  // vede la lista e revoca. Solo utenti esistenti: il server non trova
+  // l'utente → errore, niente email esterne.
+  const [proprietario, setProprietario] = useState(false);
+  const [invitati, setInvitati] = useState<InvitoVista[]>([]);
+  const [chiInvito, setChiInvito] = useState("");
+  const [erroreInvito, setErroreInvito] = useState("");
   // 367/285 — UN SOLO passo di Annulla per operazione CONFERMATA: non è uno
   // stack, è la memoria del valore che c'era PRIMA dell'ultima scrittura che
   // il server ha accettato. Usato una volta, sparisce; alla scrittura dopo,
@@ -73,6 +88,7 @@ export function PannelloLibroCollaborativo({
       if (!risposta.ok) return;
       const stato = (await risposta.json()) as VistaFusa;
       setFusa(stato);
+      setProprietario(Boolean(stato.proprietario));
       const pag = stato.pagine[pagina];
       if (pag) {
         setTitolo(String(pag.titolo?.valore ?? ""));
@@ -100,6 +116,68 @@ export function PannelloLibroCollaborativo({
     return () => clearInterval(timer);
   }, [sondaggio]);
 
+  // ── 452 — IL GESTO DELL'INVITO (solo per il proprietario) ──
+  // La lista si ricarica quando arriva il flag dal sondaggio, dopo un invito
+  // e dopo una revoca: niente stato locale che possa divergere, mostra SEMPRE
+  // quello che il server ha in riga.
+  const caricaInviti = useCallback(async () => {
+    if (!proprietario) return;
+    try {
+      const risposta = await fetch(`/api/libro-collaborativo/${encodeURIComponent(libroId)}/inviti`, {
+        cache: "no-store",
+      });
+      if (!risposta.ok) return;
+      const dato = (await risposta.json()) as { invitati: InvitoVista[] };
+      setInvitati(dato.invitati);
+    } catch {
+      // il filo caduto riparte al prossimo giro, come il sondaggio
+    }
+  }, [libroId, proprietario]);
+
+  useEffect(() => {
+    void caricaInviti();
+  }, [caricaInviti]);
+
+  const invitaOra = async () => {
+    const chi = chiInvito.trim();
+    if (!chi) return;
+    setErroreInvito("");
+    try {
+      const risposta = await fetch(`/api/libro-collaborativo/${encodeURIComponent(libroId)}/inviti`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ invito: chi }),
+      });
+      if (!risposta.ok) {
+        setErroreInvito(t("libro.erroreInvito"));
+        return;
+      }
+      setChiInvito("");
+      const dato = (await risposta.json()) as { invitati: InvitoVista[] };
+      setInvitati(dato.invitati);
+    } catch {
+      setErroreInvito(t("libro.erroreInvito"));
+    }
+  };
+
+  const revocaOra = async (utente: string) => {
+    setErroreInvito("");
+    try {
+      const risposta = await fetch(
+        `/api/libro-collaborativo/${encodeURIComponent(libroId)}/inviti/${encodeURIComponent(utente)}`,
+        { method: "DELETE" },
+      );
+      if (!risposta.ok) {
+        setErroreInvito(t("libro.erroreInvito"));
+        return;
+      }
+      const dato = (await risposta.json()) as { invitati: InvitoVista[] };
+      setInvitati(dato.invitati);
+    } catch {
+      setErroreInvito(t("libro.erroreInvito"));
+    }
+  };
+
   /** La scrittura nuda: spedisci, rileggi, di' se il server l'ha accettata. */
   const spedisci = async (campo: "titolo" | "testo", valore: string) => {
     if (!puoScrivere(ruolo, campo)) {
@@ -121,9 +199,10 @@ export function PannelloLibroCollaborativo({
             valore,
           },
         ],
-        // i ruoli veri arriveranno col trasporto della voce 134: qui la mappa
-        // è esplicita e dichiarata nel corpo della richiesta
-        ruoli: { [autore]: ruolo },
+        // postilla 452: niente mappa `ruoli` nel corpo — il modello è binario
+        // (dentro/fuori) e lo decide il server col suo unico verdetto;
+        // l'autore è il nostro id di sessione, il server lo verifica (403
+        // se non coincide)
       }),
     });
     await sondaggio();
@@ -213,6 +292,49 @@ export function PannelloLibroCollaborativo({
         <p className="text-xs text-destructive" data-testid="libro-messaggio">
           {messaggio}
         </p>
+      ) : null}
+      {proprietario ? (
+        <div className="space-y-2 rounded-xl border p-3" data-testid="libro-invitati">
+          <p className="text-xs font-bold">{t("libro.invitati")}</p>
+          <div className="flex gap-2">
+            <input
+              className="w-full rounded-xl border px-3 py-2 text-sm"
+              data-testid="libro-invito-input"
+              placeholder={t("libro.invitoPlaceholder")}
+              value={chiInvito}
+              onChange={(e) => setChiInvito(e.target.value)}
+              onKeyDown={(e) => {
+                if (e.key === "Enter") void invitaOra();
+              }}
+            />
+            <button
+              type="button"
+              className="rounded-xl bg-primary px-3 py-2 text-xs font-black text-primary-foreground"
+              data-testid="libro-invita"
+              onClick={() => void invitaOra()}
+            >
+              {t("libro.invita")}
+            </button>
+          </div>
+          {invitati.map((invito) => (
+            <div key={invito.userId} className="flex items-center justify-between gap-2 text-xs">
+              <span className="truncate">{invito.userId}</span>
+              <button
+                type="button"
+                className="font-bold text-destructive underline underline-offset-2"
+                data-testid="libro-revoca"
+                onClick={() => void revocaOra(invito.userId)}
+              >
+                {t("libro.revoca")}
+              </button>
+            </div>
+          ))}
+          {erroreInvito ? (
+            <p className="text-xs text-destructive" data-testid="libro-errore-invito">
+              {erroreInvito}
+            </p>
+          ) : null}
+        </div>
       ) : null}
     </div>
   );

@@ -91,10 +91,13 @@ const modulo = (): Promise<ModuloLibro> => {
   return caricato;
 };
 
-// l'identità fissa del banco: la sessione non è ciò che si prova qui
+// l'identità del banco: dalla 452 (postilla) il server fissa l'autore
+// dell'operazione dalla sessione, quindi ogni spedizione dichiara CHI sta
+// scrivendo — la sessione non è ciò che si prova qui, è il mittente
+let sessioneCorrente = "lettori-del-banco";
 type Middleware = (c: { set: (chiave: string, valore: unknown) => void }, prossima: () => Promise<void>) => Promise<void>;
 const autenticazioneFinta: Middleware = async (c, prossima) => {
-  c.set("authUser", { token: { id: "lettori-del-banco" } });
+  c.set("authUser", { token: { id: sessioneCorrente } });
   await prossima();
 };
 
@@ -112,14 +115,16 @@ test("due istanze della rotta condividono SOLO le righe: la fusione sopravvive a
   righe.clear();
   // il banco PRIMA del riavvio: riceve le scritture di due sessioni
   const bancoVivo = createLibroCollaborativoRoute({ authenticate: autenticazioneFinta as never, autorizza: async () => true });
-  const ricevi = async (corpo: Record<string, unknown>) =>
-    bancoVivo.request("/il-mio-progetto/operazioni", {
+  const ricevi = async (chi: string, corpo: Record<string, unknown>) => {
+    sessioneCorrente = chi; // 452: il server confronta l'autore colla sessione
+    return bancoVivo.request("/il-mio-progetto/operazioni", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify(corpo),
     });
-  await ricevi({ operazioni: [op("anna", 1, "titolo", "Capitolo primo")], ruoli: { anna: "autore" } });
-  await ricevi({ operazioni: [op("bruno", 1, "testo", "C'era una volta")], ruoli: { bruno: "autore" } });
+  };
+  await ricevi("anna", { operazioni: [op("anna", 1, "titolo", "Capitolo primo")], ruoli: { anna: "autore" } });
+  await ricevi("bruno", { operazioni: [op("bruno", 1, "testo", "C'era una volta")], ruoli: { bruno: "autore" } });
 
   // ── IL RIAVVIO ── una NUOVA istanza della rotta: nessuna memoria in
   // comune col banco vivo, solo le righe del database
@@ -139,6 +144,7 @@ test("il riavvio non perde nemmeno la riconnessione: lo stesso op id non si dupl
   const { createLibroCollaborativoRoute } = await modulo();
   righe.clear();
   const banco = createLibroCollaborativoRoute({ authenticate: autenticazioneFinta as never, autorizza: async () => true });
+  sessioneCorrente = "anna"; // 452: la sessione coincide con l'autore dell'operazione
   const corpo = { operazioni: [op("anna", 1, "titolo", "Capitolo primo")], ruoli: { anna: "autore" } };
   await banco.request("/libro-di-prova/operazioni", {
     method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(corpo),
