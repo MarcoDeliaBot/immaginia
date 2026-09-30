@@ -451,7 +451,7 @@ try {
     `riaperto: il NOME del motivo c'è ancora (${riaperto.nome})`,
   );
   check(
-    riaperto.riempimento === "pattern",
+    riaperto.riempimento === "motivo",
     `riaperto: il riempimento è di nuovo un MOTIVO, non una tinta unita (${riaperto.riempimento})`,
   );
   check(
