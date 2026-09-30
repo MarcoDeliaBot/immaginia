@@ -8,11 +8,7 @@ import { SegnoPro } from "@/components/segno-pro";
 import { usePaywall } from "@/features/subscriptions/hooks/use-paywall";
 import { useQuestXp } from "@/features/editor/hooks/use-quest-xp";
 import { premioDelModello } from "@/features/editor/utils/premi-livello";
-import {
-  contaPerCategoria,
-  filtraTemplate,
-  SLUG_TUTTI,
-} from "@/features/editor/utils/template-filtro";
+
 
 import {
   ActiveTool,
@@ -87,8 +83,26 @@ export const TemplateSidebar = ({
   // VOCE 141, tranche 1 (246): la ricerca e la categoria corrente. D2: il
   // filtro vive sul catalogo GIÀ CARICATO (28 built-in + 20 remoti) e il
   // conteggio lo dice; la ricerca nel database è di Gemello 2 (projects.ts).
+  // Il valore «tutti» lo possiede il modulo del filtro (SLUG_TUTTI): qui una
+  // copia letterale, perché lo stato nasce prima del modulo (che arriva col
+  // gesto — un import statico lo riattaccherebbe all'apertura dell'editor).
+  const SLUG_TUTTI = "tutti";
   const [ricerca, setRicerca] = useState("");
   const [categoria, setCategoria] = useState(SLUG_TUTTI);
+  // (480) Il filtro è codice per un GESTO: arriva con import() quando il
+  // gesto arriva — il primo tocco sulla casella o su un chip — non
+  // all'apertura dell'editor. Finché non c'è: nessun filtro (la lista
+  // intera, com'era) e nessun chip (senza conteggi non si mostrano).
+  const [filtro, setFiltro] = useState<
+    typeof import("@/features/editor/utils/template-filtro") | null
+  >(null);
+  const chiediFiltro = () => {
+    if (!filtro) {
+      import("@/features/editor/utils/template-filtro")
+        .then(setFiltro)
+        .catch(() => {});
+    }
+  };
 
   // ⚠️ IL FLAG È DICHIARATO DAL CHIAMANTE (voce 35, incarico 230), non letto
   // da una variabile globale: `applicaVincoliPro` (editor-file-io) lo riceve
@@ -182,10 +196,16 @@ export const TemplateSidebar = ({
   // VOCE 141, tranche 1 (246): il catalogo passa per il filtro puro; i chip
   // mostrano i conteggi sul catalogo INTERO, così si vede quanto resta fuori.
   const filtrati = useMemo(
-    () => filtraTemplate(templates, { q: ricerca, categoria }),
-    [templates, ricerca, categoria],
+    () =>
+      filtro
+        ? filtro.filtraTemplate(templates, { q: ricerca, categoria })
+        : templates,
+    [filtro, templates, ricerca, categoria],
   );
-  const conteggi = useMemo(() => contaPerCategoria(templates), [templates]);
+  const conteggi = useMemo(
+    () => (filtro ? filtro.contaPerCategoria(templates) : {}),
+    [filtro, templates],
+  );
 
   const onClose = () => {
     onChangeActiveTool("select");
@@ -324,6 +344,7 @@ export const TemplateSidebar = ({
             type="search"
             value={ricerca}
             onChange={(e) => setRicerca(e.target.value)}
+            onFocus={chiediFiltro}
             placeholder={t("templates.search")}
             aria-label={t("templates.search")}
             data-testid="template-search"
@@ -334,18 +355,22 @@ export const TemplateSidebar = ({
               type="button"
               data-testid="template-cat-tutti"
               aria-pressed={categoria === SLUG_TUTTI}
-              onClick={() => setCategoria(SLUG_TUTTI)}
+              onClick={chiediFiltro}
               className={classeChip(categoria === SLUG_TUTTI)}
             >
               {t("templates.cat.tutti")} ({templates.length})
             </button>
-            {CATEGORIE_PANELLO.filter((c) => (conteggi[c.slug] ?? 0) > 0).map((c) => (
+            {filtro &&
+              CATEGORIE_PANELLO.filter((c) => (conteggi[c.slug] ?? 0) > 0).map((c) => (
               <button
                 key={c.slug}
                 type="button"
                 data-testid={`template-cat-${c.slug}`}
                 aria-pressed={categoria === c.slug}
-                onClick={() => setCategoria(categoria === c.slug ? SLUG_TUTTI : c.slug)}
+                onClick={() => {
+                  chiediFiltro();
+                  setCategoria(categoria === c.slug ? SLUG_TUTTI : c.slug);
+                }}
                 className={classeChip(categoria === c.slug)}
               >
                 {t(c.chiave)} ({conteggi[c.slug] ?? 0})
