@@ -38,6 +38,9 @@ const banco = async (conOpzioni: boolean) => {
   await db.waitReady;
   await applica(db, "0007_registro_generazioni");
   if (conOpzioni) await applica(db, "0015_generazione_opzioni");
+  // LETTERA 450: la 0022 porta chiave e costoEuro — l
+  // INSERT del writer le contiene da oggi, quindi il banco le deve avere.
+  await applica(db, "0022_generazione_costo_al_momento");
   const dr = drizzle(db);
   const dip: DipendenzeRegistro = { execute: (q) => dr.execute(q) };
   return { db, dip };
