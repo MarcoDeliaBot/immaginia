@@ -15,7 +15,7 @@ export const newEditorObjectId = (prefix = OBJECT_ID_PREFIX) =>
 export const getEditorObjectId = (
   object: fabric.Object | null | undefined,
 ): string | null => {
-  const value = (object as any)?.objectId;
+  const value = object?.objectId;
   return typeof value === "string" && value.trim() ? value : null;
 };
 
@@ -32,7 +32,7 @@ export const ensureEditorObjectId = (
   const objectId = current && !usedIds.has(current)
     ? current
     : newEditorObjectId();
-  (object as any).objectId = objectId;
+  object.objectId = objectId;
   usedIds.add(objectId);
   return objectId;
 };

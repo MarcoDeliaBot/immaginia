@@ -11,6 +11,7 @@
 import type { TextEffect } from "../features/editor/utils/text-effects";
 import type { ImageAdjust } from "../features/editor/types";
 import type { FxType } from "../features/editor/utils/fx-core";
+import type { TabellaV1 } from "../features/editor/tables-modello";
 
 declare module "fabric/fabric-impl" {
   interface Object {
@@ -63,6 +64,12 @@ declare module "fabric/fabric-impl" {
     _element?: HTMLImageElement | HTMLCanvasElement | HTMLVideoElement;
     /** L'elemento originale non ritoccato dai filtri. */
     _originalElement?: HTMLImageElement | HTMLCanvasElement | HTMLVideoElement;
+    /** Il marcatore del contenuto: "clip", "guide", "watermark", "table". */
+    name?: string;
+    /** LETTERA 454/497: la filigrana del logo o del testo ("text" | "logo"). */
+    watermarkKind?: "text" | "logo";
+    /** LETTERA 497 (voce 154): la tabella che il gruppo rappresenta. */
+    tabella?: TabellaV1;
   }
   interface Canvas {
     /** Il canvas inferiore reale: serve a leggere il pixel sotto il cursore. */
@@ -73,5 +80,28 @@ declare module "fabric/fabric-impl" {
     __measures?: unknown;
     /** Il badge «guide attive» disegnato sul foglio (grid-guides.ts). */
     __guideBadge?: unknown;
+  }
+  /** LETTERA 497: il registro dei filtri fx visti per la prima volta con
+   * un tipo vero — le classi che registerFx (fx-filters.ts) monta a runtime
+   * su fabric.Image.filters con fabric.util.createClass(F.BaseFilter). */
+  interface FiltroFxImm {
+    new (options?: { amount?: number }): IBaseFilter & {
+      type: string;
+      amount: number;
+    };
+    fromObject?(obj?: { amount?: number }): unknown;
+  }
+  interface IAllFilters {
+    ImmPosterize?: FiltroFxImm;
+    ImmHalftone?: FiltroFxImm;
+    ImmDotPattern?: FiltroFxImm;
+    ImmGlitch?: FiltroFxImm;
+    ImmCrossCut?: FiltroFxImm;
+    ImmLinocut?: FiltroFxImm;
+    ImmOutliner?: FiltroFxImm;
+    ImmLiquid?: FiltroFxImm;
+    ImmShifter?: FiltroFxImm;
+    ImmPixelize?: FiltroFxImm;
+    ImmCartone?: FiltroFxImm;
   }
 }

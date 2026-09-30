@@ -13,7 +13,7 @@ import { FX_APPLY, FxType } from "@/features/editor/utils/fx-core";
 // Il backend viene forzato a 2D in use-editor all'init del canvas.
 // ─────────────────────────────────────────────────────────────────────────────
 
-export const FX_CLASS_NAME: Record<Exclude<FxType, "none">, string> = {
+export const FX_CLASS_NAME = {
   posterize: "ImmPosterize",
   halftone: "ImmHalftone",
   dot: "ImmDotPattern",
@@ -25,18 +25,18 @@ export const FX_CLASS_NAME: Record<Exclude<FxType, "none">, string> = {
   shifter: "ImmShifter",
   pixelize: "ImmPixelize",
   cartone: "ImmCartone",
-};
+} as const satisfies Record<Exclude<FxType, "none">, string>;
 
 const registerFx = (fxKey: Exclude<FxType, "none">) => {
   const type = FX_CLASS_NAME[fxKey];
-  const F = fabric.Image.filters as any;
+  const F = fabric.Image.filters;
   if (F[type]) return F[type]; // già registrato (HMR)
   const Klass = fabric.util.createClass(F.BaseFilter, {
     type,
     amount: 5,
-    applyTo2d(options: any) {
+    applyTo2d(opzioni: { imageData: ImageData }) {
       try {
-        FX_APPLY[fxKey](options.imageData, this.amount);
+        FX_APPLY[fxKey](opzioni.imageData, this.amount);
       } catch {
         // mai far morire il render per un effetto
       }
@@ -45,7 +45,7 @@ const registerFx = (fxKey: Exclude<FxType, "none">) => {
       return { type: this.type, amount: this.amount };
     },
   });
-  Klass.fromObject = (obj: any) => new Klass({ amount: obj?.amount ?? 5 });
+  Klass.fromObject = (obj?: { amount?: number }) => new Klass({ amount: obj?.amount ?? 5 });
   F[type] = Klass;
   return Klass;
 };
@@ -65,7 +65,7 @@ registerFx("cartone"); // voce 112-t1
 /** Crea l'istanza del filtro per un tipo fx (null per "none"). */
 export const makeFxFilter = (type: FxType, amount: number) => {
   if (type === "none") return null;
-  const F = fabric.Image.filters as any;
+  const F = fabric.Image.filters;
   const Klass = F[FX_CLASS_NAME[type]];
   return Klass ? new Klass({ amount }) : null;
 };

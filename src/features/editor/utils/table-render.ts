@@ -144,8 +144,8 @@ export const renderTabella = (t: TabellaV1): fabric.Group => {
   }
 
   const group = new fabric.Group(objs, { name: "table" });
-  (group as any).label = "Tabella";
-  (group as any).altText = descriviTabella(t);
-  (group as any).tabella = t;
+  group.label = "Tabella";
+  group.altText = descriviTabella(t);
+  group.tabella = t;
   return group;
 };
