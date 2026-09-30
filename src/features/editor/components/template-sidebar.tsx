@@ -34,18 +34,6 @@ import { logClientActivity } from "@/lib/activity-client";
 // stessa via della scheda Quest.
 registraDizionarioExtra(enQuest);
 
-// ── VOCE 141, tranche 1 (246) ──
-// Le categorie del pannello: gli STESSI slug di /modelli, con le etichette
-// del dizionario (i `title` di categorie.ts restano al sito: sono italiano
-// fisso). La categoria della singola voce NON si salva da nessuna parte: la
-// deduce il filtro dal formato, una sola regola per sito ed editor.
-const CATEGORIE_PANELLO: { slug: string; chiave: TranslationKey }[] = [
-  { slug: "post-instagram", chiave: "templates.cat.postInstagram" },
-  { slug: "storie-e-reel", chiave: "templates.cat.storieReel" },
-  { slug: "poster-e-volantini", chiave: "templates.cat.posterVolantini" },
-  { slug: "presentazioni-e-banner", chiave: "templates.cat.presentazioniBanner" },
-];
-
 // h-11 = 44 px: il minimo toccabile, la misura che tiene a 390 px.
 const classeChip = (attivo: boolean) =>
   cn(
@@ -364,7 +352,7 @@ export const TemplateSidebar = ({
               {t("templates.cat.tutti")} ({templates.length})
             </button>
             {filtro &&
-              CATEGORIE_PANELLO.filter((c) => (conteggi[c.slug] ?? 0) > 0).map((c) => (
+              filtro.CATEGORIE_PANELLO.filter((c) => (conteggi[c.slug] ?? 0) > 0).map((c) => (
               <button
                 key={c.slug}
                 type="button"

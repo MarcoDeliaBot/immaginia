@@ -14,9 +14,24 @@
 // ─────────────────────────────────────────────────────────────────────────────
 
 import { categorySlugOf } from "@/features/templates/categorie";
+import type { TranslationKey } from "@/lib/i18n";
 
 /** Il chip «Tutti»: nessun filtro di categoria. */
 export const SLUG_TUTTI = "tutti";
+
+/**
+ * Le categorie del pannello: gli STESSI slug di /modelli, con le etichette
+ * del dizionario (i `title` di categorie.ts restano al sito: sono italiano
+ * fisso). Sta QUI e non nel pannello perché i chip si mostrano solo quando
+ * il modulo è caricato — e così il suo peso non tocca l'apertura
+ * dell'editor (lettera 480: il codice nuovo arriva col gesto).
+ */
+export const CATEGORIE_PANELLO: { slug: string; chiave: TranslationKey }[] = [
+  { slug: "post-instagram", chiave: "templates.cat.postInstagram" },
+  { slug: "storie-e-reel", chiave: "templates.cat.storieReel" },
+  { slug: "poster-e-volantini", chiave: "templates.cat.posterVolantini" },
+  { slug: "presentazioni-e-banner", chiave: "templates.cat.presentazioniBanner" },
+];
 
 /** Quello che serve a decidere nome e categoria di una voce del catalogo. */
 export interface VoceFiltrabile {
