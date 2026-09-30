@@ -147,7 +147,14 @@ describe("una voce di menu porta a una pagina che esiste", () => {
   });
 
   it("⚠️ ogni indirizzo di DEST ha un page.tsx dietro", () => {
-    const orfane = VOCI.filter((v) => !ROTTE.has(v.href)).map((v) => `${v.id} → ${v.href}`);
+    // LETTERA 426: /modelli non ha più page.tsx proprio — risponde 301
+    // PERMANENTE dal middleware verso la casa linguisticata (/it/modelli o la
+    // lingua negoziata): la voce del menu porta dove deve, con il biglietto
+    // di trasloco dietro.
+    const serviteDalTrasloco = new Set(["/modelli"]);
+    const orfane = VOCI.filter((v) => !ROTTE.has(v.href) && !serviteDalTrasloco.has(v.href)).map(
+      (v) => `${v.id} → ${v.href}`,
+    );
     assert.deepEqual(orfane, [], `voci verso pagine che non esistono: ${orfane.join("; ")}`);
   });
 });

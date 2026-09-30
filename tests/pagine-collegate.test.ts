@@ -295,7 +295,7 @@ type Forma = "diretta" | "tool-landing" | "home";
 
 const CONSUMER: Record<EditablePage, { file: string; forma: Forma }> = {
   home: { file: "src/app/(marketing)/localized-landing.tsx", forma: "home" },
-  modelli: { file: "src/app/(marketing)/modelli/page.tsx", forma: "diretta" },
+  modelli: { file: "src/app/(marketing)/[locale]/modelli/page.tsx", forma: "diretta" },
   prezzi: { file: "src/app/(marketing)/prezzi/page.tsx", forma: "diretta" },
   collage: { file: "src/app/(marketing)/collage/page.tsx", forma: "tool-landing" },
   diagrammi: { file: "src/app/(marketing)/diagrammi/page.tsx", forma: "tool-landing" },
