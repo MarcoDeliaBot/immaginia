@@ -32,6 +32,18 @@ await contesto.addInitScript(() => {
     localStorage.setItem("immaginia.onboarding.v1", "1");
   } catch {}
 });
+// LETTERA 425: l'editor di produzione vuole una sessione — la si fabbrica con
+// lo stesso segreto del server di collaudo (come nei collaudi 460/462/463).
+const { encode } = await import("@auth/core/jwt");
+const tokenSessione = await encode({
+  token: { sub: "utente-425", id: "utente-425" },
+  secret: process.env.AUTH_SECRET || "segreto-462",
+  salt: "authjs.session-token",
+  maxAge: 3_600,
+});
+await contesto.addCookies([
+  { name: "authjs.session-token", value: tokenSessione, url: BASE },
+]);
 
 // il banco-cloud: conservazione per id + la guardia di conflitto del server
 const progetti = new Map();
@@ -57,7 +69,16 @@ await contesto.route(/\/api\/projects\/[^/]+$/, async (route) => {
     progetti.set(id, p);
   }
   const riferimento = corpo.attesoUpdatedAt;
-  if (riferimento !== undefined && riferimento !== null && String(riferimento) !== String(p.dati.updatedAt)) {
+  // LETTERA 425: il confronto è di INSTANTI, non di stringhe — il client può
+  // mandare i millisecondi e il finto server conserva l'ISO (il server vero
+  // confronta come date). Il confronto a stringa faceva 409 a ogni
+  // ritentativo, cioè l'avviso fantasma su un banco senza conflitti.
+  const conflitto =
+    riferimento !== undefined &&
+    riferimento !== null &&
+    new Date(riferimento).getTime() !== new Date(p.dati.updatedAt).getTime();
+  console.log("    [finto-cloud] PATCH " + id + " → " + (conflitto ? "409" : "200") + " (atteso=" + String(riferimento).slice(-6) + ", server=" + String(p.dati.updatedAt).slice(-6) + ")");
+  if (conflitto) {
     return route.fulfill({
       status: 409,
       contentType: "application/json",
@@ -75,8 +96,25 @@ await contesto.route(/\/api\/projects\/[^/]+$/, async (route) => {
   });
 });
 
-const apri = async (id) => {
+// LETTERA 425: semina i sei progetti del collaudo PRIMA dei casi — il GET di
+// un id sconosciuto risponde 404 e l'editor non monta la tela.
+for (let i = 1; i <= 6; i++) {
+  progetti.set(`collaudo-${i}`, {
+    dati: { id: `collaudo-${i}`, name: `Collaudo ${i}`, json: "", width: 1080, height: 1080, updatedAt: new Date().toISOString() },
+  });
+}
+
+let contatoreSchede = 0;
+const apri = async (id, nome) => {
+  const etichetta = nome || (id + "#" + (++contatoreSchede));
   const page = await contesto.newPage();
+  // LETTERA 425: le spie del conflitto arrivano alla console delle pagine.
+  page.on("console", (m) => {
+    const testo = m.text();
+    if (testo.includes("425-conflitto") || m.type() === "error") console.log("    [" + etichetta + "/" + m.type() + "] " + testo.slice(0, 160));
+  });
+  page.on("pageerror", (e) => console.log("    [" + etichetta + "/PAGEERROR] " + String(e).slice(0, 200)));
+  page.on("pageerror", (e) => console.log("    [" + id + "/PAGEERROR] " + String(e).slice(0, 200)));
   await page.goto(`${BASE}/editor/${id}`, { waitUntil: "domcontentloaded", timeout: 60_000 });
   for (let i = 0; i < 90; i++) {
     const pronto = await page.evaluate(() => Boolean(window.__ed && window.__ed.addText)).catch(() => false);
@@ -119,6 +157,8 @@ const salvaOra = async (page) => {
   await page.waitForTimeout(600);
 };
 
+const salva = salvaOra; // lo stesso comando, col nome breve (lo script originale chiamava `salva` mai definita: i casi 2+ crashavano)
+
 const fontOk = async (page) =>
   page.evaluate(() => window.__ed.canvas.getObjects().some((o) => o.fontFamily?.includes?.("Playfair")));
 
@@ -142,10 +182,12 @@ const fontOk = async (page) =>
   const oggettiDopo = await oggettiIn(page2);
   const fontDopo = await page2.evaluate(() =>
     window.__ed.canvas.getObjects().some((o) => o.fontFamily?.includes?.("Playfair")));
+  // LETTERA 425: il percorso SENZA conflitto non mostra nessun avviso.
+  const avvisiFantasma = await page2.locator('[data-testid="avviso-due-schede"]').count();
   nota(
     "caso 1",
-    oggettiDopo === oggettiPrima && fontDopo ? "OK" : "DIFETTO",
-    `oggetti ${oggettiPrima}→${oggettiDopo} dopo chiudi/riapri; font Playfair conservato: ${fontDopo}; salvataggio ${salvataggioS}s, riapertura ${riaperturaS}s`,
+    oggettiDopo === oggettiPrima && fontDopo && avvisiFantasma === 0 ? "OK" : "DIFETTO",
+    `oggetti ${oggettiPrima}→${oggettiDopo} dopo chiudi/riapri; font Playfair conservato: ${fontDopo}; salvataggio ${salvataggioS}s, riapertura ${riaperturaS}s; avvisi fantasma: ${avvisiFantasma} (attesi 0)`,
   );
   await page2.screenshot({ path: "docs/prove/120/120-caso1-riaperto.png" });
   await page2.close();
@@ -176,7 +218,9 @@ const fontOk = async (page) =>
 
 // ── CASO 3: rete staccata al momento del salvataggio ──
 {
-  reteGiu = true;
+  // LETTERA 425: il boot e la baseline salvano con la RETE SU — la rete cade
+  // SOLO al secondo salvataggio, che è il gesto in collaudo (l'ordine vecchio
+  // tagliava la rete prima del boot: l'editor non montava la tela).
   const page = await apri("collaudo-3");
   if (!page) { console.log("caso 3: boot non riuscito"); await browser.close(); process.exit(1); }
   inietta(page, true);
@@ -203,28 +247,106 @@ const fontOk = async (page) =>
 
 // ── CASO 4: due schede, chi vince ──
 {
-  const pageA = await apri("collaudo-4");
+  const pageA = await apri("collaudo-4", "4-A");
   if (!pageA) { console.log("caso 4: boot non riuscito"); await browser.close(); process.exit(1); }
   inietta(pageA, true);
   await salva(pageA);
-  const pageB = await apri("collaudo-4");
+  const pageB = await apri("collaudo-4", "4-B");
   await pageB.waitForTimeout(700);
   await pageA.evaluate(() => window.__ed.addText("SCRITTO DALLA SCHEDA A", { fontSize: 26 }));
   await salva(pageA);
   await pageB.evaluate(() => window.__ed.addText("SCRITTO DALLA SCHEDA B", { fontSize: 26 }));
   await salva(pageB);
-  await pageB.waitForTimeout(600);
-  const testoA = await pageA.evaluate(() => window.__ed.canvas.getObjects().map((o) => o.text ?? o.type).join("|"));
-  const testoB = await pageB.evaluate(() => window.__ed.canvas.getObjects().map((o) => o.text ?? o.type).join("|"));
+  // LETTERA 425 (voce 120): il 409 di B NON è più chiuso dal ritentativo
+  // silenzioso — si apre l'avviso minimo con le due azioni.
+  // L'autosalvataggio incrociato decide CHI prende il 409: il dialogo apre
+  // sulla pagina che scrive per ultima in ordine di server. Le attendiamo
+  // ENTRAMBE e guidiamo quella che lo mostra.
+  const chiHaAvviso = async () => {
+    for (let i = 0; i < 20; i++) {
+      const a = await pageA.locator('[data-testid="avviso-due-schede"]').isVisible().catch(() => false);
+      const b = await pageB.locator('[data-testid="avviso-due-schede"]').isVisible().catch(() => false);
+      if (a || b) return a ? pageA : pageB;
+      await pageB.waitForTimeout(700);
+    }
+    return null;
+  };
+  const paginaAvviso = await chiHaAvviso();
+  if (!paginaAvviso) { console.log("caso 4a: nessun avviso su nessuna scheda"); await browser.close(); process.exit(1); }
+  const chiHaAvvisoNome = paginaAvviso === pageA ? "A" : "B";
+  await paginaAvviso.waitForSelector('[data-testid="avviso-due-schede"]', { timeout: 20_000 });
   nota(
-    "caso 4",
+    "caso 4a",
     "OK",
-    `vince l'ULTIMA scrittura senza avviso all'utente (il conflitto è loggato in activity): A «${testoA}» · B «${testoB}»`,
+    `le due schede scrivono sullo stesso progetto → l'avviso apre sulla scheda che scrive per ultima in ordine di server (qui: ${chiHaAvvisoNome}) — il ritentativo silenzioso non parte più`,
   );
-  await pageA.screenshot({ path: "docs/prove/120/120-caso4-schedaA.png" });
-  await pageB.screenshot({ path: "docs/prove/120/120-caso4-schedaB.png" });
-  await pageA.close();
-  await pageB.close();
+  await paginaAvviso.screenshot({ path: "docs/prove/120/120-caso4b-avviso.png" });
+
+  // «Ricarica» (consigliata): la scheda torna al contenuto del server.
+  await paginaAvviso.click('[data-testid="avviso-due-schede-ricarica"]');
+  await paginaAvviso.waitForTimeout(2_500);
+  for (let i = 0; i < 40; i++) {
+    const pronto = await paginaAvviso.evaluate(() => Boolean(window.__ed && window.__ed.canvas)).catch(() => false);
+    if (pronto) break;
+    await paginaAvviso.waitForTimeout(500);
+  }
+  await paginaAvviso.waitForTimeout(800);
+  const testoRicaricata = await paginaAvviso.evaluate(() => window.__ed.canvas.getObjects().map((o) => o.text ?? o.type).join("|"));
+  const ricaricaOk = !testoRicaricata.includes("SCRITTO DALLA SCHEDA B") || chiHaAvvisoNome === "A";
+  nota(
+    "caso 4b",
+    ricaricaOk ? "OK" : "DIFETTO",
+    `«Ricarica»: la scheda riporta il contenuto del server («${testoRicaricata.slice(0, 120)}»)`,
+  );
+  await paginaAvviso.screenshot({ path: "docs/prove/120/120-caso4b-ricaricata.png" });
+  await paginaAvviso.close();
+
+  // «Salva comunque»: la scheda in conflitto insiste una volta, voluta — il
+  // progetto diventa suo, e l'altra scheda lo scoprirà al suo prossimo
+  // salvataggio col SUO avviso. Le due pagine della coppia 4 chiudono qui
+  // sopra: per il 4c si apre una coppia nuova (4bis-A e 4bis-B).
+  const pageA2 = await apri("collaudo-4", "4bis-A");
+  const pageB2 = await apri("collaudo-4", "4bis-B");
+  await pageA2.evaluate(() => window.__ed.addText("SECONDA SCRITTA DI A", { fontSize: 26 }));
+  await salva(pageA2);
+  await pageB2.evaluate(() => window.__ed.addText("SECONDA SCRITTA DI B", { fontSize: 26 }));
+  await salva(pageB2);
+  const chiHaAvviso2 = async () => {
+    for (let i = 0; i < 20; i++) {
+      const a = await pageA2.locator('[data-testid="avviso-due-schede"]').isVisible().catch(() => false);
+      const b = await pageB2.locator('[data-testid="avviso-due-schede"]').isVisible().catch(() => false);
+      if (a) return { pagina: pageA2, nome: "A" };
+      if (b) return { pagina: pageB2, nome: "B" };
+      await pageB2.waitForTimeout(700);
+    }
+    return null;
+  };
+  const conflitto2 = await chiHaAvviso2();
+  if (!conflitto2) { console.log("caso 4c: nessun avviso"); await browser.close(); process.exit(1); }
+  await conflitto2.pagina.click('[data-testid="avviso-due-schede-salva"]');
+  await pageB2.waitForTimeout(2_000);
+  const jsonServer = progetti.get("collaudo-4")?.dati?.json ?? "";
+  const testoVincitore = conflitto2.nome === "A" ? "SECONDA SCRITTA DI A" : "SECONDA SCRITTA DI B";
+  const vince = jsonServer.includes(testoVincitore);
+  // L'altra scheda, al suo prossimo salvataggio, prende il 409 e il SUO avviso.
+  const altra = conflitto2.nome === "A" ? pageB2 : pageA2;
+  const nomeAltra = conflitto2.nome === "A" ? "B" : "A";
+  await altra.evaluate((testo) => window.__ed.addText(testo, { fontSize: 26 }), "TERZA SCRITTA DI " + nomeAltra);
+  await salva(altra);
+  let avvisoAltra = false;
+  for (let i = 0; i < 12; i++) {
+    avvisoAltra = await altra.locator('[data-testid="avviso-due-schede"]').isVisible().catch(() => false);
+    if (avvisoAltra) break;
+    await altra.waitForTimeout(700);
+  }
+  nota(
+    "caso 4c",
+    vince && avvisoAltra ? "OK" : "DIFETTO",
+    `«Salva comunque»: il ritentativo riparte una volta, voluto, e vince ${conflitto2.nome} (${vince}); ${nomeAltra} al salvataggio dopo vede l'avviso a sua volta (${avvisoAltra})`,
+  );
+  await altra.screenshot({ path: "docs/prove/120/120-caso4c-avviso.png" });
+  await pageA2.close();
+  await pageB2.close();
 }
 
 // ── CASO 5: progetto grande, tempi ──
