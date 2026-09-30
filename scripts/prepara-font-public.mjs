@@ -49,6 +49,11 @@ const SUBSET_FAMIGLIA = {
   "ruslan-display": /cyrillic|latin/,
   cardo: /greek|latin/,
   "gfs-didot": /greek|latin/,
+  // LETTERA 451 (voce 121, decisione di Marco del 21/9): i tre alfabeti CJK
+  // entrano con i PROPRI subset + il latino, a fette del dizionario.
+  "noto-sans-jp": /.+/,
+  "noto-sans-kr": /.+/,
+  "noto-sans-sc": /.+/,
 };
 const ESCLUSIONI_PREDEFINITE =
   /(cyrillic|greek|vietnamese|devanagari|hebrew|arabic|tamil|thai|korean|japanese|chinese)/i;

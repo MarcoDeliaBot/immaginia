@@ -80,10 +80,11 @@ export const DATI_FONT: Record<CategoriaFont, string> = {
   ricorrenze:
     "Creepster|Eater|Nosifer|Jolly Lodger|Mountains of Christmas|UnifrakturMaguntia|Grenze Gotisch|Cinzel Decorative|Berkshire Swash|Special Elite|Train One|Eagle Lake",
   // Ondata 37: le cornici culturali — arabo, devanagari, cirillico, greco.
-  // Il CJK (Noto Sans JP/KR/SC) è stato MISURATO e lasciato fuori: 55-83 MB
-  // a pacchetto anche a due pesi, si decide a parte (peso, non licenza).
+  // Il CJK (Noto Sans JP/KR/SC) era stato MISURATO e lasciato fuori (55-83 MB
+  // a pacchetto): Marco ha deciso il 21/9 (lettera 451) di accoglierlo con la
+  // strada a fette del dizionario — il pacchetto iniziale non cresce.
   mondo:
-    "Cairo|Tajawal|Amiri|Vazirmatn|IBM Plex Sans Arabic|Noto Naskh Arabic|Hind|Rozha One|Eczar|Modak|PT Sans|Ruslan Display|Cardo|GFS Didot",
+    "Cairo|Tajawal|Amiri|Vazirmatn|IBM Plex Sans Arabic|Noto Naskh Arabic|Hind|Rozha One|Eczar|Modak|PT Sans|Ruslan Display|Cardo|GFS Didot|Noto Sans JP|Noto Sans KR|Noto Sans SC",
 };
 
 /** La lista piatta del catalogo, nell'ordine delle categorie. */

@@ -158,8 +158,10 @@ describe("121: i font dell'export coprono le lingue del prodotto", () => {
   // del browser (aspetto diverso, e quadratini sui sistemi senza lo script).
   // ⚠️ Per la lettera NON si aggiungono font: se questo elenco cambia, la
   // prova arrossisce e la misura va rifatta.
-  const COPERTI_ATTESI = ['ar','be','bg','ca','cs','da','de','el','en','es','et','eu','fi','fr','ga','hr','hu','is','it','lt','lv','mt','nl','no','pl','pt','ro','ru','sk','sl','sq','sv','uk'];
-  const SCOPERTI_ATTESI = ['ja','ko','zh'];
+  // LETTERA 451 (voce 121, Marco 21/9): con le tre famiglie Noto Sans
+  // JP/KR/SC a fette del dizionario, ja/ko/zh passano da scoperte a coperte.
+  const COPERTI_ATTESI = ['ar','be','bg','ca','cs','da','de','el','en','es','et','eu','fi','fr','ga','hr','hu','is','it','ja','ko','lt','lv','mt','nl','no','pl','pt','ro','ru','sk','sl','sq','sv','uk','zh'];
+  const SCOPERTI_ATTESI = [];
 
   it('le lingue coperte sono esattamente quelle misurate il 16/9', () => {
     const coperte = LINGUE.filter(({ frase }) => mancantiDi(frase).length === 0).map(({ lingua }) => lingua).sort();
