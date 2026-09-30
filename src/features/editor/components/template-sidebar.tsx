@@ -355,7 +355,10 @@ export const TemplateSidebar = ({
               type="button"
               data-testid="template-cat-tutti"
               aria-pressed={categoria === SLUG_TUTTI}
-              onClick={chiediFiltro}
+              onClick={() => {
+                chiediFiltro();
+                setCategoria(SLUG_TUTTI);
+              }}
               className={classeChip(categoria === SLUG_TUTTI)}
             >
               {t("templates.cat.tutti")} ({templates.length})
