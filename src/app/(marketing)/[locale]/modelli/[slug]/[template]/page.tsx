@@ -1,4 +1,8 @@
-// /modelli/[slug]/[template] — pagina di un SINGOLO modello (foglia SEO).
+// /{locale}/modelli/[slug]/[template] — pagina di un SINGOLO modello (foglia
+// SEO) in cinque lingue (lettera 426). I dati del modello restano quelli del
+// catalogo UNO; le schelette dell'interfaccia parlano la lingua della
+// superficie. Il vecchio /modelli/[slug]/[template] risponde 301 dal
+// middleware.
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -9,7 +13,7 @@ import {
   clampMeta,
 } from "@/lib/seo-meta";
 
-import "../../../immaginia-landing.css";
+import "../../../../immaginia-landing.css";
 import "../../modelli.css";
 import {
   dimLabel,
@@ -21,8 +25,17 @@ import {
 import { OpenTemplateButton } from "@/features/templates/open-template-button";
 import { SiteHeader, SiteFooter, JsonLd } from "../../_chrome";
 import { Briciole } from "@/components/briciole";
+import {
+  LINGUE_MODELLI,
+  TESTI_MODELLI,
+  linguaModelli,
+} from "../../modelli-i18n";
 
 export const revalidate = 300;
+
+// ⚠️ NIENTE dynamicParams=false: come per la categoria sopra — a build il
+// catalogo dal database può essere vuoto, e false avrebbe 404ato TUTTE le
+// pagine modello per sempre senza ISR. I locale estranei li boccia la pagina.
 
 const SITE = process.env.NEXT_PUBLIC_APP_URL || "https://www.immaginia.com";
 
@@ -30,53 +43,79 @@ const abs = (url: string) => (url.startsWith("http") ? url : `${SITE}${url}`);
 
 export async function generateStaticParams() {
   const all = await getAllTemplates(); // a build: solo built-in; il resto via ISR
-  return all.map((t) => ({ slug: t.categorySlug, template: t.slug }));
+  return all.flatMap((t) =>
+    LINGUE_MODELLI.map((locale) => ({
+      locale,
+      slug: t.categorySlug,
+      template: t.slug,
+    })),
+  );
 }
+
+const alternatesLingue = (albero: string) =>
+  Object.fromEntries([
+    ...LINGUE_MODELLI.map((l) => [l, `${SITE}/${l}${albero}`]),
+    // x-default sulla casa italiana: è il ripiego del biglietto di trasloco.
+    ["x-default", `${SITE}/it${albero}`],
+  ]);
 
 export async function generateMetadata({
   params,
 }: {
-  params: Promise<{ slug: string; template: string }>;
+  params: Promise<{ locale: string; slug: string; template: string }>;
 }): Promise<Metadata> {
-  const { slug, template } = await params;
+  const { locale, slug, template } = await params;
+  const testi = TESTI_MODELLI[linguaModelli(locale)];
   const t = await getTemplate(slug, template);
   const cat = getCategory(slug);
-  if (!t || !cat) return { title: "Modello · Immaginia" };
+  if (!t || !cat) return { title: testi.metaTemplateSuffix };
   // Audit SEO 25/7: questi due modelli producevano titoli di 62-75 caratteri e
   // descrizioni di 164-182 su TUTTE le pagine modello — oltre le soglie in cui
   // Google tronca (60 e 160), quindi nei risultati apparivano mozzati a metà
   // parola. `clampMeta` accorcia sul confine di parola e solo quando serve, per
   // non sacrificare i nomi corti che stavano già bene.
+  const titoloSuffisso = testi.h1Suffisso
+    .replace(testi.h1Suffisso.split(" ")[0], "template");
   const title = clampMeta(
-    `${t.metaName} — modello gratis · Immaginia`,
+    `${t.metaName} — ${titoloSuffisso.charAt(0).toUpperCase()}${titoloSuffisso.slice(1)}`,
     SEO_TITLE_MAX,
   );
-  const description = clampMeta(
-    `Personalizza «${t.metaName}» (${dimLabel(t.width, t.height)}): cambia testi, colori e immagini e scarica in alta risoluzione. Senza filigrana.`,
+  const descrizione = clampMeta(
+    testi.metaTemplateDescrizione
+      .replace("{nome}", t.metaName)
+      .replace("{dim}", dimLabel(t.width, t.height)),
     SEO_DESCRIPTION_MAX,
   );
+  const percorso = `/${locale}/modelli/${slug}/${template}`;
   return {
     title,
-    description,
-    alternates: { canonical: `/modelli/${slug}/${template}` },
+    description: descrizione,
+    alternates: {
+      canonical: percorso,
+      languages: alternatesLingue(`/modelli/${slug}/${template}`),
+    },
     openGraph: {
       title,
-      description,
-      url: `${SITE}/modelli/${slug}/${template}`,
+      description: descrizione,
+      url: `${SITE}${percorso}`,
       type: "article",
       images: [{ url: abs(t.thumb), width: t.width, height: t.height, alt: t.name }],
     },
-    twitter: { card: "summary_large_image", title, description, images: [abs(t.thumb)] },
+    twitter: { card: "summary_large_image", title, description: descrizione, images: [abs(t.thumb)] },
   };
 }
 
 export default async function TemplatePage({
   params,
 }: {
-  params: Promise<{ slug: string; template: string }>;
+  params: Promise<{ locale: string; slug: string; template: string }>;
 }) {
-  const { slug, template } = await params;
+  const { locale, slug, template } = await params;
+  const lingua = linguaModelli(locale);
+  const testi = TESTI_MODELLI[lingua];
+  const prefisso = `/${locale}`;
   const t = await getTemplate(slug, template);
+  if (!(LINGUE_MODELLI as readonly string[]).includes(locale)) notFound();
   const cat = getCategory(slug);
   if (!t || !cat) notFound();
 
@@ -86,8 +125,8 @@ export default async function TemplatePage({
 
   const faq = [
     {
-      q: `Come personalizzo il modello «${t.name}»?`,
-      a: "Clicca «Modifica gratis»: si apre l'editor di Immaginia con questo modello. Cambia testi, colori, immagini e font, poi scarica in PNG, JPG o PDF ad alta risoluzione.",
+      q: `${testi.modifica}: ${t.name}?`,
+      a: testi.leadTemplate.replace("{nome}", t.name),
     },
     ...cat.faq,
   ];
@@ -98,10 +137,10 @@ export default async function TemplatePage({
       {
         "@type": "CreativeWork",
         name: t.name,
-        headline: `${t.name} — modello gratis da personalizzare`,
+        headline: `${t.name} — ${testi.h1Suffisso}`,
         image: abs(t.thumb),
-        url: `${SITE}/modelli/${slug}/${template}`,
-        inLanguage: "it",
+        url: `${SITE}${prefisso}/modelli/${slug}/${template}`,
+        inLanguage: locale,
         isAccessibleForFree: true,
         genre: cat.title,
         width: `${t.width}px`,
@@ -127,7 +166,7 @@ export default async function TemplatePage({
       <main className="mod-main">
         <div className="container">
           <Briciole
-            percorso={`/modelli/${slug}/${template}`}
+            percorso={`${prefisso}/modelli/${slug}/${template}`}
             intermedio={cat.title}
             foglia={t.name}
             className="mod-crumbs"
@@ -141,11 +180,9 @@ export default async function TemplatePage({
 
             <div className="tpl-actions">
               <span className="eyebrow">{cat.title}</span>
-              <h1>{t.name} — modello gratis da personalizzare</h1>
+              <h1>{t.name} — {testi.h1Suffisso}</h1>
               <p className="lead">
-                Rendi tuo il modello «{t.name}» in pochi minuti: cambia testi,
-                colori e immagini nell’editor gratuito di Immaginia e scarica in
-                alta risoluzione. Senza filigrana e senza abbonamento.
+                {testi.leadTemplate.replace("{nome}", t.name)}
               </p>
 
               <div className="tpl-cta-row">
@@ -153,35 +190,31 @@ export default async function TemplatePage({
                   templateId={t.id}
                   className="btn btn-magia btn-lg"
                 >
-                  Modifica gratis
+                  {testi.modifica}
                 </OpenTemplateButton>
-                <Link href={`/modelli/${slug}`} className="btn btn-ghost btn-lg">
-                  Altri {cat.title.toLowerCase()}
+                <Link href={`${prefisso}/modelli/${slug}`} className="btn btn-ghost btn-lg">
+                  {testi.altre}: {cat.title}
                 </Link>
               </div>
 
               <div className="tpl-facts">
-                <span className="pill">Formato {dimLabel(t.width, t.height)}</span>
-                <span className="pill pill-magia">Gratis, senza filigrana</span>
-                {t.isPro && <span className="pill pill-scintilla">Contiene elementi PRO</span>}
+                <span className="pill">{testi.formato} {dimLabel(t.width, t.height)}</span>
+                <span className="pill pill-magia">{testi.gratis}</span>
+                {t.isPro && <span className="pill pill-scintilla">{testi.pro}</span>}
               </div>
 
               <div className="tpl-why">
                 <div>
-                  <span className="ok">✓</span> Gratis da modificare e scaricare,
-                  senza abbonamento.
+                  <span className="ok">✓</span> {testi.why1}
                 </div>
                 <div>
-                  <span className="ok">✓</span> Nessuna filigrana sul risultato
-                  finale.
+                  <span className="ok">✓</span> {testi.why2}
                 </div>
                 <div>
-                  <span className="ok">✓</span> Funziona nel browser: niente da
-                  installare.
+                  <span className="ok">✓</span> {testi.why3}
                 </div>
                 <div>
-                  <span className="ok">✓</span> Esporti in alta risoluzione (PNG,
-                  JPG, PDF).
+                  <span className="ok">✓</span> {testi.why4}
                 </div>
               </div>
             </div>
@@ -191,13 +224,13 @@ export default async function TemplatePage({
           {related.length > 0 && (
             <section className="sec" style={{ paddingTop: 0 }}>
               <div className="sec-head">
-                <h2>Modelli correlati</h2>
+                <h2>{testi.correlati}</h2>
               </div>
               <div className="tpl-grid" data-testid="related-grid">
                 {related.map((r) => (
                   <Link
                     key={r.id}
-                    href={`/modelli/${slug}/${r.slug}`}
+                    href={`${prefisso}/modelli/${slug}/${r.slug}`}
                     className="tpl"
                   >
                     {r.isPro && <span className="pro-tag">PRO</span>}
@@ -218,7 +251,7 @@ export default async function TemplatePage({
           {/* FAQ */}
           <section className="sec" style={{ paddingTop: 0 }}>
             <div className="sec-head">
-              <h2>Domande frequenti</h2>
+              <h2>{testi.faq}</h2>
             </div>
             <div className="faq">
               {faq.map((f, i) => (

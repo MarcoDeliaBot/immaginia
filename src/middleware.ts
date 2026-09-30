@@ -43,6 +43,32 @@ export const middleware = auth((request) => {
     return NextResponse.redirect(new URL(decisione.a, request.nextUrl), 308);
   }
 
+  // ── LETTERA 426 (voce 73): IL BIGLIETTO DI TRASLOCO DELL'ALBERO MODELLI ──
+  // Le pagine /modelli vivono ora sotto i cinque prefissi (it, en, es, fr,
+  // de): ogni URL vecchia SENZA prefisso risponde 301 PERMANENTE verso la sua
+  // nuova casa — chi arriva da Google non tocca un 404, per sempre.
+  // La regola è STRUTTURALE (i segmenti dopo «modelli» viaggiano intatti,
+  // qualsiasi profondità): niente liste a mano di centinaia di URL.
+  // La lingua: il negoziatore di casa (cookie immaginia.lang, poi
+  // Accept-Language), con ripiego su «it» — dichiarato in ricevuta.
+  const segmenti = percorsoInChiaro.split("/").filter(Boolean);
+  if (segmenti[0] === "modelli") {
+    const LINGUE_MODELLI = ["it", "en", "es", "fr", "de"];
+    const cookieLang = request.cookies.get("immaginia.lang")?.value ?? "";
+    const accettate = (request.headers.get("accept-language") ?? "")
+      .split(",")
+      .map((parte) => parte.split(";")[0].trim().slice(0, 2).toLowerCase());
+    const lingua =
+      (LINGUE_MODELLI.includes(cookieLang) ? cookieLang : null) ??
+      accettate.find((codice) => LINGUE_MODELLI.includes(codice)) ??
+      "it";
+    const coda = segmenti.slice(1).join("/");
+    return NextResponse.redirect(
+      new URL(`/${lingua}/modelli${coda ? "/" + coda : ""}`, request.nextUrl),
+      301,
+    );
+  }
+
   if (decisione?.tipo === "rewrite") {
     const risposta = NextResponse.rewrite(new URL(decisione.a, request.nextUrl), {
       request: { headers },

@@ -1,8 +1,12 @@
-// /modelli — indice SEO dei modelli (LEVA 1). Categorie navigabili + ricerca.
+// /{locale}/modelli — indice SEO dei modelli (LEVA 1), in cinque lingue
+// (lettera 426, voce 73). Il catalogo è UNO: i nomi restano quelli del
+// catalogo; le schelette dell'interfaccia parlano la lingua della superficie
+// (modelli-i18n.ts). Il vecchio /modelli senza prefisso risponde 301 dal
+// middleware (lettera 426, biglietto di trasloco).
 import type { Metadata } from "next";
 import Link from "next/link";
 
-import "../immaginia-landing.css";
+import "../../immaginia-landing.css";
 import "./modelli.css";
 import {
   CATEGORIES,
@@ -20,35 +24,68 @@ import {
   BlocchiPagina,
   testoSezione,
 } from "@/lib/page-content-react";
+import {
+  LINGUE_MODELLI,
+  TESTI_MODELLI,
+  linguaModelli,
+} from "./modelli-i18n";
 
 export const revalidate = 300; // ISR: la vetrina si aggiorna coi nuovi template
 
+export const dynamicParams = false; // solo le cinque superfici: le altre 404
+
 const SITE = process.env.NEXT_PUBLIC_APP_URL || "https://www.immaginia.com";
 
-export const metadata: Metadata = {
-  // 60 caratteri: oltre, Google tronca nei risultati (audit 25/7)
-  title: "Modelli gratis da personalizzare · Immaginia",
-  description:
-    "Modelli grafici gratis da modificare online: post Instagram, storie, volantini, poster e presentazioni. Senza filigrana e senza abbonamento.",
-  alternates: { canonical: "/modelli" },
-  openGraph: {
-    title: "Modelli gratis da personalizzare · Immaginia",
-    description:
-      "Post, storie, volantini, poster e presentazioni: modelli gratis da modificare online, senza filigrana.",
-    url: `${SITE}/modelli`,
-    type: "website",
-    // Next NON eredita le immagini del layout radice quando la pagina
-    // definisce il proprio openGraph: senza questa riga la condivisione
-    // resta senza anteprima (audit SEO 25/7).
-    images: ["/og.jpg"],
-  },
-};
+export function generateStaticParams() {
+  return LINGUE_MODELLI.map((locale) => ({ locale }));
+}
 
-export default async function ModelliIndex() {
-  // Contenuto pubblicato dal pannello (voce 90, 13/8). Fino a oggi /modelli
-  // era dichiarata modificabile e non leggeva niente: si pubblicava e la
-  // pagina restava identica. `null` = nessun contenuto, e valgono i testi
-  // qui sotto: la pagina non dipende dal database per esistere.
+const alternatesLingue = (albero: string) =>
+  Object.fromEntries([
+    ...LINGUE_MODELLI.map((l) => [l, `${SITE}/${l}${albero}`]),
+    // x-default sulla casa italiana: è il ripiego del biglietto di trasloco.
+    ["x-default", `${SITE}/it${albero}`],
+  ]);
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ locale: string }>;
+}): Promise<Metadata> {
+  const { locale } = await params;
+  const testi = TESTI_MODELLI[linguaModelli(locale)];
+  const percorso = `/${locale}/modelli`;
+  return {
+    title: testi.metaTitolo,
+    description: testi.metaDescrizione,
+    alternates: {
+      canonical: percorso,
+      languages: alternatesLingue("/modelli"),
+    },
+    openGraph: {
+      title: testi.metaTitolo,
+      description: testi.metaDescrizione,
+      url: `${SITE}${percorso}`,
+      type: "website",
+      // Next NON eredita le immagini del layout radice quando la pagina
+      // definisce il proprio openGraph: senza questa riga la condivisione
+      // resta senza anteprima (audit SEO 25/7).
+      images: ["/og.jpg"],
+    },
+  };
+}
+
+export default async function ModelliIndex({
+  params,
+}: {
+  params: Promise<{ locale: string }>;
+}) {
+  const { locale } = await params;
+  const lingua = linguaModelli(locale);
+  const testi = TESTI_MODELLI[lingua];
+  const prefisso = `/${locale}`;
+  // Contenuto pubblicato dal pannello (voce 90, 13/8): il catalogo è UNO per
+  // tutte le lingue — i testi pubblicati restano quelli del catalogo.
   const [all, categories, contenuto] = await Promise.all([
     getAllTemplates(),
     getNonEmptyCategories(),
@@ -64,7 +101,7 @@ export default async function ModelliIndex() {
       id: t.id,
       name: t.name,
       thumb: t.thumb,
-      href: `/modelli/${t.categorySlug}/${t.slug}`,
+      href: `${prefisso}/modelli/${t.categorySlug}/${t.slug}`,
       category: mercatoNome ?? cat?.title ?? "Modello",
       dim: dimLabel(t.width, t.height),
       isPro: t.isPro,
@@ -84,14 +121,13 @@ export default async function ModelliIndex() {
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": "CollectionPage",
-    name: "Modelli gratis da personalizzare",
-    description:
-      "Modelli grafici gratis da modificare online: post, storie, volantini, poster, presentazioni.",
-    url: `${SITE}/modelli`,
+    name: testi.hero,
+    description: testi.metaDescrizione,
+    url: `${SITE}${prefisso}/modelli`,
     hasPart: (categories.length ? categories : CATEGORIES).map((c) => ({
       "@type": "CollectionPage",
       name: c.title,
-      url: `${SITE}/modelli/${c.slug}`,
+      url: `${SITE}${prefisso}/modelli/${c.slug}`,
     })),
   };
 
@@ -101,16 +137,16 @@ export default async function ModelliIndex() {
       <SiteHeader />
       <main className="mod-main">
         <div className="container">
-          <Briciole percorso="/modelli" className="mod-crumbs" />
+          <Briciole percorso={`${prefisso}/modelli`} className="mod-crumbs" />
 
           <header className="mod-head">
-            <span className="eyebrow">Modelli gratis</span>
+            <span className="eyebrow">{testi.eyebrow}</span>
             <h1>
               {testoSezione(
                 contenuto,
                 "hero",
                 "heading",
-                "Modelli gratis da personalizzare",
+                testi.hero,
               )}
             </h1>
             <p className="lead">
@@ -118,7 +154,7 @@ export default async function ModelliIndex() {
                 contenuto,
                 "hero",
                 "body",
-                "Parti da un modello già pronto e rendilo tuo in pochi minuti: post, storie, volantini, poster e presentazioni. Tutto gratis, senza filigrana e senza abbonamento — modifichi online e scarichi in alta risoluzione con Immaginia.",
+                testi.heroLead,
               )}
             </p>
           </header>
@@ -129,11 +165,11 @@ export default async function ModelliIndex() {
               {categories.map((c) => {
                 const n = all.filter((t) => t.categorySlug === c.slug).length;
                 return (
-                  <Link key={c.slug} href={`/modelli/${c.slug}`} className="cat-card">
+                  <Link key={c.slug} href={`${prefisso}/modelli/${c.slug}`} className="cat-card">
                     <h2>{c.title}</h2>
                     <p>{c.metaDescription}</p>
                     <span className="cat-count">
-                      {n} {n === 1 ? "modello" : "modelli"} →
+                      {n} {n === 1 ? testi.modelloUno : testi.modelloMolti} →
                     </span>
                   </Link>
                 );
@@ -144,7 +180,7 @@ export default async function ModelliIndex() {
           {/* ricerca + griglia completa */}
           <section className="sec" style={{ paddingTop: 0 }}>
             <div className="sec-head">
-              <h2>Tutti i modelli</h2>
+              <h2>{testi.tutti}</h2>
             </div>
             <TemplateSearch items={items} chips={chipsMercato} />
           </section>

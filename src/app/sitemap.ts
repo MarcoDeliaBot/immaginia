@@ -52,7 +52,22 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
         ),
       },
     })),
-    { url: `${SITE}/modelli`, lastModified: now, changeFrequency: "daily", priority: 0.9 },
+    // LETTERA 426 (voce 73): l'albero /modelli vive in cinque lingue. Le
+    // vecchie URL senza prefisso ESCONO dalla sitemap e rispondono 301 dal
+    // middleware; le cinque forme canoniche si dichiarano a vicenda
+    // (hreflang) con x-default sulla casa italiana.
+    ...["it", "en", "es", "fr", "de"].map((locale) => ({
+      url: `${SITE}/${locale}/modelli`,
+      lastModified: now,
+      changeFrequency: "daily" as const,
+      priority: 0.9,
+      alternates: {
+        languages: Object.fromEntries([
+          ...["it", "en", "es", "fr", "de"].map((l) => [l, `${SITE}/${l}/modelli`]),
+          ["x-default", `${SITE}/it/modelli`],
+        ]),
+      },
+    })),
     { url: `${SITE}/gallery`, lastModified: now, changeFrequency: "daily", priority: 0.7 },
     // Nella sitemap NELLO STESSO COMMIT della pagina: il 27/7 lo Studio Video
     // e' rimasto fuori dai motori per giorni perche' l'audit SEO legge questo
@@ -136,12 +151,15 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: `${SITE}/termini`, lastModified: now, changeFrequency: "yearly", priority: 0.2 },
   ];
 
-  const categoryPages: MetadataRoute.Sitemap = CATEGORIES.map((c) => ({
-    url: `${SITE}/modelli/${c.slug}`,
-    lastModified: now,
-    changeFrequency: "weekly",
-    priority: 0.8,
-  }));
+  // LETTERA 426: le categorie, cinque superfici ciascuna.
+  const categoryPages: MetadataRoute.Sitemap = CATEGORIES.flatMap((c) =>
+    ["it", "en", "es", "fr", "de"].map((locale) => ({
+      url: `${SITE}/${locale}/modelli/${c.slug}`,
+      lastModified: now,
+      changeFrequency: "weekly" as const,
+      priority: 0.8,
+    })),
+  );
 
   let templatePages: MetadataRoute.Sitemap = [];
   try {
@@ -154,12 +172,15 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     // il giorno in cui un modello cambia DAVVERO non lo distingue da ieri.
     // I built-in restano su `now` perché non hanno una data propria: nascono
     // col codice, e mentire su di loro non aggiungerebbe niente.
-    templatePages = all.map((t) => ({
-      url: `${SITE}/modelli/${t.categorySlug}/${t.slug}`,
-      lastModified: t.aggiornatoIl ? new Date(t.aggiornatoIl) : now,
-      changeFrequency: "weekly",
-      priority: 0.7,
-    }));
+    // LETTERA 426: i template, cinque superfici ciascuno (la data vera resta).
+    templatePages = all.flatMap((t) =>
+      ["it", "en", "es", "fr", "de"].map((locale) => ({
+        url: `${SITE}/${locale}/modelli/${t.categorySlug}/${t.slug}`,
+        lastModified: t.aggiornatoIl ? new Date(t.aggiornatoIl) : now,
+        changeFrequency: "weekly" as const,
+        priority: 0.7,
+      })),
+    );
   } catch {
     // Neon irraggiungibile (build): la sitemap si completa alla prima ISR.
   }

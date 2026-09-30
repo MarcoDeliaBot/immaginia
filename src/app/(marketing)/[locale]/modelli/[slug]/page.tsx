@@ -1,4 +1,8 @@
-// /modelli/[slug] — pagina CATEGORIA (es. /modelli/poster-e-volantini).
+// /{locale}/modelli/[slug] — pagina CATEGORIA in cinque lingue (lettera 426).
+// I testi di catalogo (titolo, h1, intro, FAQ, meta) restano quelli del
+// catalogo UNO; le schelette dell'interfaccia parlano la lingua della
+// superficie (modelli-i18n.ts). Il vecchio /modelli/[slug] risponde 301 dal
+// middleware.
 import type { Metadata } from "next";
 
 import {
@@ -9,7 +13,7 @@ import {
 import Link from "next/link";
 import { notFound } from "next/navigation";
 
-import "../../immaginia-landing.css";
+import "../../../immaginia-landing.css";
 import "../modelli.css";
 import {
   CATEGORIES,
@@ -20,31 +24,57 @@ import {
 } from "@/features/templates/catalog";
 import { SiteHeader, SiteFooter, JsonLd } from "../_chrome";
 import { Briciole } from "@/components/briciole";
+import {
+  LINGUE_MODELLI,
+  TESTI_MODELLI,
+  linguaModelli,
+} from "../modelli-i18n";
 
 export const revalidate = 300;
+
+// ⚠️ NIENTE dynamicParams=false qui: a build il catalogo dal database può
+// essere vuoto (Neon irraggiungibile: il catch della sitemap lo documenta) —
+// con false TUTTE le categorie diventerebbero 404 per sempre, senza ISR.
+// Le pagine costruite a build sono quelle del catalogo di build; le altre
+// nascono a richiesta, com'era prima della lettera. Il locale sconosciuto lo
+// boccia la pagina stessa (linguaModelli + notFound sotto).
 
 const SITE = process.env.NEXT_PUBLIC_APP_URL || "https://www.immaginia.com";
 
 export function generateStaticParams() {
-  return CATEGORIES.map((c) => ({ slug: c.slug }));
+  return CATEGORIES.flatMap((c) =>
+    LINGUE_MODELLI.map((locale) => ({ locale, slug: c.slug })),
+  );
 }
+
+const alternatesLingue = (albero: string) =>
+  Object.fromEntries([
+    ...LINGUE_MODELLI.map((l) => [l, `${SITE}/${l}${albero}`]),
+    // x-default sulla casa italiana: è il ripiego del biglietto di trasloco.
+    ["x-default", `${SITE}/it${albero}`],
+  ]);
 
 export async function generateMetadata({
   params,
 }: {
-  params: Promise<{ slug: string }>;
+  params: Promise<{ locale: string; slug: string }>;
 }): Promise<Metadata> {
-  const { slug } = await params;
+  const { locale, slug } = await params;
+  const testi = TESTI_MODELLI[linguaModelli(locale)];
   const cat = getCategory(slug);
-  if (!cat) return { title: "Modelli · Immaginia" };
+  if (!cat) return { title: testi.metaTitolo };
+  const percorso = `/${locale}/modelli/${cat.slug}`;
   return {
     title: clampMeta(cat.metaTitle, SEO_TITLE_MAX),
     description: clampMeta(cat.metaDescription, SEO_DESCRIPTION_MAX),
-    alternates: { canonical: `/modelli/${cat.slug}` },
+    alternates: {
+      canonical: percorso,
+      languages: alternatesLingue(`/modelli/${cat.slug}`),
+    },
     openGraph: {
       title: clampMeta(cat.metaTitle, SEO_TITLE_MAX),
       description: clampMeta(cat.metaDescription, SEO_DESCRIPTION_MAX),
-      url: `${SITE}/modelli/${cat.slug}`,
+      url: `${SITE}${percorso}`,
       type: "website",
       // Next non eredita le immagini del layout radice quando la pagina
       // definisce il proprio openGraph: senza, condividere una categoria di
@@ -57,9 +87,13 @@ export async function generateMetadata({
 export default async function CategoryPage({
   params,
 }: {
-  params: Promise<{ slug: string }>;
+  params: Promise<{ locale: string; slug: string }>;
 }) {
-  const { slug } = await params;
+  const { locale, slug } = await params;
+  const lingua = linguaModelli(locale);
+  const testi = TESTI_MODELLI[lingua];
+  const prefisso = `/${locale}`;
+  if (!(LINGUE_MODELLI as readonly string[]).includes(locale)) notFound();
   const cat = getCategory(slug);
   if (!cat) notFound();
 
@@ -89,7 +123,7 @@ export default async function CategoryPage({
       <main className="mod-main">
         <div className="container">
           <Briciole
-            percorso={`/modelli/${cat.slug}`}
+            percorso={`${prefisso}/modelli/${cat.slug}`}
             foglia={cat.title}
             className="mod-crumbs"
           />
@@ -103,9 +137,9 @@ export default async function CategoryPage({
           <section className="sec" style={{ paddingTop: 20 }}>
             {templates.length === 0 ? (
               <p className="mod-empty">
-                Presto nuovi modelli in questa categoria. Intanto{" "}
-                <Link href="/modelli" className="text-magia">
-                  esplora tutti i modelli
+                {testi.vuoto}
+                <Link href={`${prefisso}/modelli`} className="text-magia">
+                  {testi.vuotoLink}
                 </Link>
                 .
               </p>
@@ -114,7 +148,7 @@ export default async function CategoryPage({
                 {templates.map((t) => (
                   <Link
                     key={t.id}
-                    href={`/modelli/${cat.slug}/${t.slug}`}
+                    href={`${prefisso}/modelli/${cat.slug}/${t.slug}`}
                     className="tpl"
                     data-testid="category-card"
                   >
@@ -136,7 +170,7 @@ export default async function CategoryPage({
           {/* FAQ */}
           <section className="sec" style={{ paddingTop: 0 }}>
             <div className="sec-head">
-              <h2>Domande frequenti</h2>
+              <h2>{testi.faq}</h2>
             </div>
             <div className="faq">
               {cat.faq.map((f, i) => (
@@ -151,13 +185,13 @@ export default async function CategoryPage({
           {/* altre categorie (link interni) */}
           <section className="sec" style={{ paddingTop: 0 }}>
             <div className="sec-head">
-              <h2>Altre categorie</h2>
+              <h2>{testi.altre}</h2>
             </div>
             <div className="row" style={{ flexWrap: "wrap", gap: 12 }}>
               {otherCats
                 .filter((c) => c.slug !== cat.slug)
                 .map((c) => (
-                  <Link key={c.slug} href={`/modelli/${c.slug}`} className="pill pill-magia">
+                  <Link key={c.slug} href={`${prefisso}/modelli/${c.slug}`} className="pill pill-magia">
                     {c.title}
                   </Link>
                 ))}
