@@ -43,14 +43,13 @@ if (!base) {
 const percorsoBase = path.join(BASI, id + ".png");
 const vecchia = existsSync(percorsoBase) ? sharp(readFileSync(percorsoBase)) : null;
 
-// ⚠️ Windows: spawn("npx") non risolve npx.cmd — il binario locale di Next.
-const binario = process.platform === "win32"
-  ? path.join(RADICE, "node_modules", "next", "dist", "bin", "next")
-  : "npx";
-const argomenti = process.platform === "win32"
-  ? ["start", "-p", String(PORTA)]
-  : ["next", "start", "-p", String(PORTA)];
-const server = spawn(process.execPath, [binario, ...argomenti], { cwd: RADICE, stdio: "ignore" });
+// ⚠️ NESSUNA ricerca su PATH (npx spariva nelle sessioni sudo non-login):
+// il nodo corrente (percorso assoluto) lancia il bin di Next del progetto.
+const binarioNext = path.join(RADICE, "node_modules", "next", "dist", "bin", "next");
+const server = spawn(process.execPath, [binarioNext, "start", "-p", String(PORTA)], {
+  cwd: RADICE,
+  stdio: "ignore",
+});
 const aspetta = async (url, tentativi = 40) => {
   for (let i = 0; i < tentativi; i++) {
     try {

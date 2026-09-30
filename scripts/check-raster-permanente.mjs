@@ -52,15 +52,11 @@ const aspettaServer = async (url, tentativi = 40) => {
 let server = null;
 const avviaServer = () => {
   console.log(`  avvio di produzione su :${PORTA} (build esistente, niente DB)`);
-  // ⚠️ Windows: spawn("npx") non risolve npx.cmd — si passa dal cmd locale
-  // di Next (node node_modules/next/dist/bin/next), come fa il collaudo 120.
-  const binario = process.platform === "win32"
-    ? path.join(RADICE, "node_modules", "next", "dist", "bin", "next")
-    : "npx";
-  const argomenti = process.platform === "win32"
-    ? ["start", "-p", String(PORTA)]
-    : ["next", "start", "-p", String(PORTA)];
-  server = spawn(process.execPath, [binario, ...argomenti], {
+  // ⚠️ NESSUNA ricerca su PATH (npx spariva nelle sessioni sudo non-login):
+  // il nodo corrente (process.execPath, percorso assoluto) lancia il bin di
+  // Next del progetto (percorso assoluto). Funziona identico su Windows e Linux.
+  const binarioNext = path.join(RADICE, "node_modules", "next", "dist", "bin", "next");
+  server = spawn(process.execPath, [binarioNext, "start", "-p", String(PORTA)], {
     cwd: RADICE,
     stdio: "ignore",
   });
