@@ -6,6 +6,11 @@
 // nelle altre lingue dell'admin, come tutto il prodotto.
 // ─────────────────────────────────────────────────────────────────────────────
 import { useI18n } from "@/lib/i18n";
+import { enAdmin } from "@/lib/i18n/en-admin";
+import { registraDizionarioExtra } from "@/lib/i18n/extra";
+
+// il pezzo en-admin va registrato chi lo usa (regola dei pezzi di dizionario)
+registraDizionarioExtra(enAdmin);
 
 export interface RigaSorgente {
   sorgente: string | null;
