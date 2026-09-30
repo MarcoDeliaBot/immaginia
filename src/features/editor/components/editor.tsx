@@ -15,6 +15,7 @@ import {
   eConflitto,
   riferimentoInMillisecondi,
 } from "@/features/editor/utils/salvataggio-concorrente";
+import { AvvisoDueSchede, chiediAvvisoDueSchede } from "@/features/editor/components/avviso-due-schede";
 import {
   decidiSuIndietro,
   eSporcoInsieme,
@@ -493,6 +494,11 @@ export const Editor = ({ initialData, demo, initialTool, strumentoDaLink, ospite
   // Ogni lavoro si porta dietro l'epoca in cui e' stato messo in fila: se
   // quando tocca a lui l'epoca e' cambiata, non parte affatto.
   const epocaRef = useRef(0);
+  // LETTERA 425: quando il 409 apre l'avviso delle due schede, la scelta è
+  // pendente e NESSUN altro salvataggio può partire (né l'autosalvataggio né
+  // un secondo Ctrl+S): partirebbero col riferimento aggiornato dal gestore
+  // del conflitto e vincerebbero in silenzio, che è il difetto chiuso.
+  const sceltaDueSchedeRef = useRef(false);
   const catenaRef = useRef<Promise<unknown>>(Promise.resolve());
   const inCatena = useCallback(<T,>(lavoro: () => Promise<T>): Promise<T> => {
     // `then(lavoro, lavoro)`: la fila prosegue anche se chi c'era prima ha
@@ -792,9 +798,24 @@ export const Editor = ({ initialData, demo, initialTool, strumentoDaLink, ospite
               toast.warning(t("editor.saveConflict"));
               return;
             }
-            // C'e' il disegno di una persona: ha la precedenza su
-            // un'automazione, che puo' rifare. Ma lo si dice.
-            toast.warning(t("editor.saveConflictOverwrite"));
+            // LETTERA 425 (voce 120): il ritentativo SILENZIOSO muore. C'è il
+            // disegno di una persona: la scelta non la fa più l'automazione
+            // ricostrando il riferimento e riscrivendo — la fa chi ci ha
+            // lavorato, davanti a un avviso che dice le due strade.
+            sceltaDueSchedeRef.current = true;
+            console.error("[425-conflitto] 409 con lavoro da difendere: apro l'avviso");
+            const scelta = await chiediAvvisoDueSchede();
+            if (scelta === "ricarica") {
+              // «Ricarica»: la pagina torna dal server — quello che c'era in
+              // questa scheda si perde, e l'avviso lo dice chiaro.
+              window.location.reload();
+              return;
+            }
+            // «Salva comunque»: il ritentativo riparte UNA volta, voluto.
+            // Vince questa scheda; l'altra lo scoprirà al suo prossimo
+            // salvataggio, col suo 409 e il suo avviso. La strada è di nuovo
+            // libera per i salvataggi che vengono dopo.
+            sceltaDueSchedeRef.current = false;
             // ── ⚠️ IL RITENTATIVO PARTE CON IL RIFERIMENTO DI ADESSO ───────
             // Non con quello che il 409 ci aveva dato: fra il rifiuto e il
             // ritentativo puo' essere atterrata una RINOMINA, che sposta
@@ -819,6 +840,12 @@ export const Editor = ({ initialData, demo, initialTool, strumentoDaLink, ospite
         // salvare, questo lavoro non deve partire piu'.
         const epoca = epocaRef.current;
         void inCatena(async () => {
+          // LETTERA 425: l'avviso delle due schede aspetta una scelta — questo
+          // salvataggio non parte (chi decide deciderà per tutti).
+          if (sceltaDueSchedeRef.current) {
+            rinuncia(seq);
+            return;
+          }
           if (epoca !== epocaRef.current) {
             rinuncia(seq);
             return;
@@ -2002,6 +2029,7 @@ export const Editor = ({ initialData, demo, initialTool, strumentoDaLink, ospite
                 lo stesso ancoraggio della barra flottante. Fuori da questo
                 contenitore le coordinate non tornerebbero. */}
             <StatoElaborazioneAllaBisogna canvas={editor?.canvas} />
+            <AvvisoDueSchede />
             {/* ── IL RIQUADRO CHE SI ACCENDE (voce 224) ──
                 Trascinando una foto, la cella di destinazione; col pannello
                 Immagini aperto e una cornice scelta, la stessa cella — e' la
