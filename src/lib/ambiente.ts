@@ -538,6 +538,19 @@ export const AMBIENTE: VoceAmbiente[] = [
       "src/lib/rate-limit-condiviso.ts — la scelta dello store del freno (memoria | postgres)",
     schema: testo,
   },
+  // ── La porta delle prove nel browser (lettera 487: dichiarata, perché 44
+  // file di prodotto la leggono e il registro non la nominava) ──────────
+  // Si imposta SOLO sui build per i banchi in browser: senza, il prodotto non
+  // cambia nulla — l'editor non espone window.__ed/__fabric e le prove non
+  // possono guidarlo.
+  {
+    nome: "NEXT_PUBLIC_E2E",
+    classe: "funzione",
+    area: "prove nel browser (e2e)",
+    senza: "l'editor non espone window.__ed/__fabric: i banchi in browser non possono guidare l'editor e il prodotto resta identico",
+    schema: testo,
+  },
+
 ];
 
 export const NOMI_AMBIENTE: string[] = AMBIENTE.map((v) => v.nome);
