@@ -1748,7 +1748,16 @@ if (!existsSync(percorsoLoadable) || !existsSync(percorsoApp)) {
       // scende a 2.059 righe sotto il tetto 2.110), select esplicita e chiavi
       // navbar registrate; la dieta del pacchetto resta promessa in voce 300.
   // tetto: peso totale editor raw 1.720.000 → 1.701.500 — perché: la coda lunga della 32 è uscita (voce 32/292)
-  check("Peso totale per aprire l'editor (raw)", rawTot, 1_701_500, " B");
+  // 30/9 (lettera 464): la cura dei segnaposto a richiesta — il DISEGNO del
+  // segnaposto esce dal pacchetto principale e viaggia col modulo pesante
+  // delle cornici (scaricato alla prima cornice). Base misurata sul box
+  // (706b8af0): 1.702.899; dopo la cura: box 1.698.174, Windows 1.698.270 —
+  // dieta di 4.725 B sul box (1.702.899 − 1.698.174 = 4.725), sopra la
+  // soglia dei 3.000 B della lettera. Regola 1: il tetto scende alla più
+  // alta delle due misure + il doppio dell'oscillazione (50 B):
+  // 1.698.270 + 100 = 1.698.370 — perché: i segnaposto delle cornici escono
+  // dal pacchetto principale (lettera 464, regola 1), deciso da Marco il 25/9.
+  check("Peso totale per aprire l'editor (raw)", rawTot, 1_698_370, " B");
 // 30/8 (voce 266, igiene): il ramo era GIA' sopra il tetto prima della voce
 // — le fusioni della gemella (263 toast con id nella rotta, 260 GIF nel menu
 // Esporta) hanno speso il margine che era rimasto: misurato a 508.048 B sul
@@ -1789,7 +1798,12 @@ if (!existsSync(percorsoLoadable) || !existsSync(percorsoApp)) {
   // Misure finali della stessa cura: box 522.621, Windows 522.654; oscillazione vera fra
   // build 34 B (522.476-522.510 su 5eb43c73) → la più alta + il doppio: 522.654 + 2×34.
   // Ancora una DISCESA rispetto ai 524.500 di main.
-  check("Peso totale per aprire l'editor (gzip)", gzipTot, 522_722, " B");
+  // 30/9 (lettera 464): dopo i segnaposto a richiesta — box 521.007, Windows
+  // 521.510. Regola 1 anche qui: la più alta + il doppio dell'oscillazione
+  // (35 B): 521.510 + 70 = 521.580 — perché: i segnaposto delle cornici
+  // escono dal pacchetto principale (lettera 464, regola 1), deciso da Marco
+  // il 25/9.
+  check("Peso totale per aprire l'editor (gzip)", gzipTot, 521_580, " B");
 
       // ── ⚠️ I TRE NUMERI CHE NESSUNO GUARDAVA (7/8) ───────────────────────
       //
