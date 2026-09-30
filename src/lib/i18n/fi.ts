@@ -924,6 +924,8 @@ export const fi: Record<TranslationKey, string> = {
   "dash.account": "Tilin asetukset",
   "account.profile": "Profiili",
   "account.subscription": "Tilaus",
+  "account.preavviso.titolo": "Hintasi muuttuu pian",
+  "account.preavviso.riga": "{data} alkaen tilauksesi hinta muuttuu arvosta {vecchio} arvoon {nuovo}.",
   "account.language": "Kieli",
   "mcp.title": "MCP-käyttöavaimet",
   "mcp.desc": "Luo 90 päivän avain Immaginian MCP-palvelimelle, tiedostolla määritettäville asiakkaille (Claude Desktop, Cursor, Codex — ChatGPT yhdistyy itse OAuthin kautta). Avain lukee ja luo projektejasi, lataa kuviasi, laittaa jonoon validoituja editorikomentoja ja sisältää paneelin työkalut. Voit perua sen milloin tahansa.",

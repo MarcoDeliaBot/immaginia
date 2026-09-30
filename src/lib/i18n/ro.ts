@@ -924,6 +924,8 @@ export const ro: Record<TranslationKey, string> = {
   "dash.account": "Setări cont",
   "account.profile": "Profil",
   "account.subscription": "Abonament",
+  "account.preavviso.titolo": "Prețul tău se va schimba în curând",
+  "account.preavviso.riga": "Din {data} prețul planului tău va trece de la {vecchio} la {nuovo}.",
   "account.language": "Limbă",
   "mcp.title": "Chei de acces MCP",
   "mcp.desc": "Creează o cheie de 90 de zile pentru serverul MCP al Immaginiei, pentru clienții configurați cu un fișier (Claude Desktop, Cursor, Codex — ChatGPT se conectează singur prin OAuth). Cheia citește și creează proiectele tale, încarcă imaginile tale, pune la coadă comenzi de editor validate și include instrumentele panoului. O poți revoca oricând.",

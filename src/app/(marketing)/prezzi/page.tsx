@@ -51,6 +51,7 @@ import { BadgeScontoAnnuale } from "./badge-sconto-annuale";
 
 import "../immaginia-landing.css"; // sistema visivo condiviso
 import "./page.css";
+import { AvvisoRincaroDalVivo } from "@/features/prezzi/avviso-rincaro";
 
 // ─────────────────────────────────────────────────────────────────────────────
 // QUANTO COSTA — RIFATTA L'8/8 (blocco 2 del mandato di lancio).
@@ -499,6 +500,13 @@ export default async function PrezziPage({
                       «Consigliato» invece è vero sempre — lo consigliamo noi. */}
                   <span className="pro-badge">{t["prezzi.pro.badge"]}</span>
                 </header>
+
+                {/* VOCE 102, lettera 483: l'avviso del rincaro accanto al piano
+                    che sta per aumentare (il checkout lo disegna Stripe, noi
+                    no). Il componente pesca da /subscriptions/current: chi non
+                    ha un aumento in arrivo non vede nulla, e chi naviga senza
+                    sessione nemmeno — la pagina resta chiara e muta su questo. */}
+                <AvvisoRincaroDalVivo />
 
                 {/* ⚠️ IL CONTRASSEGNO SI DERIVA, NON SI SCRIVE (3/8).
                     `PIANI_A_PAGAMENTO_ATTIVI` è esistita per un giorno senza

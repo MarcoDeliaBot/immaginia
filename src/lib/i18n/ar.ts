@@ -563,6 +563,8 @@ export const ar: Record<TranslationKey, string> = {
   "pro.elementoBloccato": "عنصر Pro: يمكنك تعديله فقط مع اشتراك نشط",
   "account.profile": "الملف الشخصي",
   "account.subscription": "الاشتراك",
+  "account.preavviso.titolo": "سيتغيّر سعرك قريبًا",
+  "account.preavviso.riga": "من {data} سيتغيّر سعر خطتك من {vecchio} إلى {nuovo}.",
   "account.language": "اللغة",
   "mcp.title": "مفاتيح الوصول MCP",
   "mcp.desc": "أنشئ مفتاحًا صالحًا لمدة 90 يومًا لخادم MCP الخاص بـ Immaginia، للعملاء الذين يُعدّون عبر ملف (Claude Desktop وCursor وCodex — أما ChatGPT فيتصل بنفسه عبر OAuth). يقرأ المفتاح مشاريعك وينشئها، ويرفع صورك، ويضع أوامر المحرر المتحقق منها في قائمة الانتظار، ويشمل أدوات لوحة التحكم. يمكنك إلغاؤه في أي وقت.",

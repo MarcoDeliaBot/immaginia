@@ -924,6 +924,8 @@ export const hu: Record<TranslationKey, string> = {
   "dash.account": "Fiókbeállítások",
   "account.profile": "Profil",
   "account.subscription": "Előfizetés",
+  "account.preavviso.titolo": "Az ára hamarosan változik",
+  "account.preavviso.riga": "{data} napjától a csomagja ára {vecchio} helyett {nuovo} lesz.",
   "account.language": "Nyelv",
   "mcp.title": "MCP hozzáférési kulcsok",
   "mcp.desc": "Hozz létre egy 90 napos kulcsot az Immaginia MCP-szerveréhez, a fájllal beállítható kliensekhez (Claude Desktop, Cursor, Codex — a ChatGPT magától kapcsolódik OAuthon keresztül). A kulcs olvassa és létrehozza a projektjeidet, feltölti a képeidet, sorba állítja az ellenőrzött szerkesztőparancsokat, és tartalmazza a vezérlőpult eszközeit. Bármikor visszavonhatod.",

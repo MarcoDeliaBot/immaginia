@@ -924,6 +924,8 @@ export const mt: Record<TranslationKey, string> = {
   "dash.account": "Settings tal-kont",
   "account.profile": "Profil",
   "account.subscription": "Abbonament",
+  "account.preavviso.titolo": "Il-prezz tiegħek se jibdel dalwaqt",
+  "account.preavviso.riga": "Mill-{data} il-prezz tal-pjan tiegħek se jgħaddi minn {vecchio} għal {nuovo}.",
   "account.language": "Lingwa",
   "mcp.title": "Ċwievet ta' aċċess MCP",
   "mcp.desc": "Oħloq ċavetta ta' 90 jum għas-server MCP ta' Immaginia, għall-klijenti kkonfigurati b'fajl (Claude Desktop, Cursor, Codex — ChatGPT jaqbad waħdu permezz ta' OAuth). Iċ-ċavetta taqra u toħloq il-proġetti tiegħek, ittella' l-istampi tiegħek, tpoġġi fil-kju kmandi validati tal-editur u ġġib magħha l-għodod tal-pannell. Tista' tirrevokaha meta trid.",

@@ -924,6 +924,8 @@ export const el: Record<TranslationKey, string> = {
   "dash.account": "Ρυθμίσεις λογαριασμού",
   "account.profile": "Προφίλ",
   "account.subscription": "Συνδρομή",
+  "account.preavviso.titolo": "Η τιμή σας θα αλλάξει σύντομα",
+  "account.preavviso.riga": "Από {data} η τιμή του προγράμματός σας θα περάσει από {vecchio} σε {nuovo}.",
   "account.language": "Γλώσσα",
   "mcp.title": "Κλειδιά πρόσβασης MCP",
   "mcp.desc": "Δημιούργησε ένα κλειδί 90 ημερών για τον διακομιστή MCP της Immaginia, για προγράμματα-πελάτες που ρυθμίζονται με αρχείο (Claude Desktop, Cursor, Codex — το ChatGPT συνδέεται μόνο του μέσω OAuth). Το κλειδί διαβάζει και δημιουργεί τα έργα σου, ανεβάζει τις εικόνες σου, βάζει σε ουρά επικυρωμένες εντολές του επεξεργαστή και περιλαμβάνει τα εργαλεία του πίνακα. Μπορείς να το ανακαλέσεις όποτε θέλεις.",

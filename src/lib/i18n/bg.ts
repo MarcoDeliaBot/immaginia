@@ -924,6 +924,8 @@ export const bg: Record<TranslationKey, string> = {
   "dash.account": "Настройки на акаунта",
   "account.profile": "Профил",
   "account.subscription": "Абонамент",
+  "account.preavviso.titolo": "Цената ви скоро ще се промени",
+  "account.preavviso.riga": "От {data} цената на вашия план ще премине от {vecchio} на {nuovo}.",
   "account.language": "Език",
   "mcp.title": "Ключове за достъп MCP",
   "mcp.desc": "Създай ключ за 90 дни за MCP сървъра на Immaginia — за клиенти, настройвани с файл (Claude Desktop, Cursor, Codex; ChatGPT се свързва сам чрез OAuth). Ключът чете и създава твоите проекти, качва твоите изображения, нарежда на опашка валидирани команди на редактора и включва инструментите на панела. Можеш да го отмениш по всяко време.",

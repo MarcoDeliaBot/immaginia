@@ -563,6 +563,8 @@ export const ko: Record<TranslationKey, string> = {
   "pro.elementoBloccato": "Pro 요소는 활성 플랜에서만 편집할 수 있어요",
   "account.profile": "프로필",
   "account.subscription": "구독",
+  "account.preavviso.titolo": "곧 가격이 변경됩니다",
+  "account.preavviso.riga": "{data}부터 플랜 가격이 {vecchio}에서 {nuovo}로 변경됩니다.",
   "account.language": "언어",
   "mcp.title": "MCP 액세스 키",
   "mcp.desc": "파일로 설정하는 클라이언트(Claude Desktop, Cursor, Codex — ChatGPT는 OAuth로 스스로 연결됩니다)를 위해 Immaginia MCP 서버용 90일 키를 만드세요. 키는 내 프로젝트를 읽고 만들고, 이미지를 업로드하고, 검증된 편집기 명령을 대기열에 넣으며, 관리 패널 도구도 포함합니다. 언제든지 취소할 수 있습니다.",

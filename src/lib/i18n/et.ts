@@ -924,6 +924,8 @@ export const et: Record<TranslationKey, string> = {
   "dash.account": "Konto seaded",
   "account.profile": "Profiil",
   "account.subscription": "Tellimus",
+  "account.preavviso.titolo": "Teie hind muutub varsti",
+  "account.preavviso.riga": "Alates {data} muutub teie plaani hind väärtusest {vecchio} väärtusele {nuovo}.",
   "account.language": "Keel",
   "mcp.title": "MCP juurdepääsuvõtmed",
   "mcp.desc": "Loo Immaginia MCP-serveri jaoks 90-päevane võti, failiga seadistatavatele klientidele (Claude Desktop, Cursor, Codex — ChatGPT ühendub ise OAuthi kaudu). Võti loeb ja loob sinu projekte, laadib üles sinu pilte, paneb järjekorda valideeritud redaktorikäske ja sisaldab paneeli tööriistu. Võid selle igal ajal tühistada.",

@@ -38,6 +38,7 @@ import { usePaywall } from "@/features/subscriptions/hooks/use-paywall";
 import { useBilling } from "@/features/subscriptions/api/use-billing";
 import { useCheckout } from "@/features/subscriptions/api/use-checkout";
 import { useGetSubscription } from "@/features/subscriptions/api/use-get-subscription";
+import { AvvisoRincaroDalVivo } from "@/features/prezzi/avviso-rincaro";
 import { EmailVerifyPrompt } from "@/features/auth/components/email-verify-prompt";
 import { enAccount } from "@/lib/i18n/en-account";
 import { enAuth } from "@/lib/i18n/en-auth";
@@ -776,7 +777,11 @@ const AccountPage = () => {
           </span>
           {t("account.subscription")}
         </h2>
-        <div className="flex flex-wrap items-center justify-between gap-4">
+        {/* VOCE 102, lettera 483: il preavviso dell'aumento si Vede — la data
+            e il prezzo nuovo vengono da /subscriptions/current, che li porta
+            dalla voce 222. Senza preavviso la riga non esiste. */}
+        <AvvisoRincaroDalVivo />
+        <div className="mt-3 flex flex-wrap items-center justify-between gap-4">
           <div>
             <p className="text-[17px] font-semibold text-foreground" data-testid="piano-titolo">
               {t(scheda.titolo)}

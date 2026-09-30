@@ -924,6 +924,8 @@ export const nl: Record<TranslationKey, string> = {
   "dash.account": "Accountinstellingen",
   "account.profile": "Profiel",
   "account.subscription": "Abonnement",
+  "account.preavviso.titolo": "Uw prijs verandert binnenkort",
+  "account.preavviso.riga": "Vanaf {data} verandert de prijs van uw abonnement van {vecchio} naar {nuovo}.",
   "account.language": "Taal",
   "mcp.title": "MCP-toegangssleutels",
   "mcp.desc": "Maak een sleutel van 90 dagen voor de MCP-server van Immaginia, voor clients met een configuratiebestand (Claude Desktop, Cursor, Codex — ChatGPT verbindt zichzelf via OAuth). De sleutel leest en maakt je projecten, uploadt je afbeeldingen, zet gevalideerde editoropdrachten in de wachtrij en bevat de consolehulpmiddelen. Je kunt hem altijd intrekken.",

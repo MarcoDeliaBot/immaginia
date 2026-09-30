@@ -924,6 +924,8 @@ export const uk: Record<TranslationKey, string> = {
   "dash.account": "Налаштування акаунта",
   "account.profile": "Профіль",
   "account.subscription": "Підписка",
+  "account.preavviso.titolo": "Ваша ціна скоро зміниться",
+  "account.preavviso.riga": "З {data} ціна вашого тарифу зміниться з {vecchio} на {nuovo}.",
   "account.language": "Мова",
   "mcp.title": "Ключі доступу MCP",
   "mcp.desc": "Створи ключ на 90 днів для сервера MCP Immaginia — для клієнтів, які налаштовуються файлом (Claude Desktop, Cursor, Codex; ChatGPT під'єднується сам через OAuth). Ключ читає і створює твої проєкти, завантажує твої зображення, ставить у чергу перевірені команди редактора та містить інструменти панелі керування. Ти можеш відкликати його будь-коли.",
