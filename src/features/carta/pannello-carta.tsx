@@ -14,6 +14,12 @@ import { fabric } from "fabric";
 
 import type { EditorToolPanelProps } from "@/features/editor/plugins/editor-tool-panels";
 import { useI18n, type TranslationKey } from "@/lib/i18n";
+import { registraDizionarioExtra } from "@/lib/i18n/extra";
+import { enCarta } from "@/lib/i18n/en-carta";
+
+// il pezzo del dizionario del pannello si registra qui, dentro il chunk lazy:
+// le sue chiavi non pagano l'apertura dell'editor (voce 32, come en-diagram)
+registraDizionarioExtra(enCarta);
 
 // le quattro famiglie della prima parte: i tipi come chiavi i18n, il motore
 // resta di là (importato a richiesta)

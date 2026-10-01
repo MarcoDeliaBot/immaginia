@@ -379,6 +379,26 @@ export const EDITOR_PLUGIN_MANIFEST = [
       testId: "sidebar-bulk",
     },
   },
+  // Carta stampabile (voce 56, lettera 495 — prima parte): quadretti,
+  // puntinata, righe, Cornell applicati alla pagina come gruppo bloccato sul
+  // fondo. Il pannello è lazy e il motore della carta si scarica con import()
+  // alla prima applicazione: all'apertura dell'editor questa voce è l'unico
+  // peso nuovo (lettera 495: al massimo 300 B raw). Il posto è PRIMA delle
+  // App: Impostazioni resta l'ultima voce della colonna (voce 308, il
+  // contratto di ordine-rail-342), e la coda della rail non si tocca.
+  {
+    id: "carta",
+    permessi: {"scopes": ["read:canvas", "write:canvas", "ui:panel", "ui:rail"]},
+    panel: true,
+    rail: {
+      key: "carta",
+      labelKey: "rail.carta",
+      icon: Grid3x3,
+      defaultVisible: true,
+      configurable: true,
+      testId: "sidebar-carta",
+    },
+  },
   // LE APP (richiesta Marco, 29/8): «un punto d'ingresso unico per tutte le
   // funzioni aggiuntive. La barra non si allarga: le funzioni nuove entrano
   // nelle App». ⚠️ QUESTA e` l'ultima voce che la barra si prende: ogni
@@ -412,24 +432,6 @@ export const EDITOR_PLUGIN_MANIFEST = [
       defaultVisible: true,
       configurable: false,
       testId: "sidebar-settings",
-    },
-  },
-  // Carta stampabile (voce 56, lettera 495 — prima parte): quadretti,
-  // puntinata, righe, Cornell applicati alla pagina come gruppo bloccato sul
-  // fondo. Il pannello è lazy e il motore della carta si scarica con import()
-  // alla prima applicazione: all'apertura dell'editor questa voce è l'unico
-  // peso nuovo (lettera 495: al massimo 300 B raw).
-  {
-    id: "carta",
-    permessi: {"scopes": ["read:canvas", "write:canvas", "ui:panel", "ui:rail"]},
-    panel: true,
-    rail: {
-      key: "carta",
-      labelKey: "rail.carta",
-      icon: Grid3x3,
-      defaultVisible: true,
-      configurable: true,
-      testId: "sidebar-carta",
     },
   },
 ] as const satisfies readonly EditorPluginDefinition[];

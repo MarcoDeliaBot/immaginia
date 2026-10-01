@@ -39,6 +39,11 @@ describe("l'ordine della colonna di sinistra (voce 308 — 342)", () => {
       "mockup",
       "animate",
       "bulk",
+      // Carta stampabile (voce 56, lettera 495, 30/9): la rail si allunga di
+      // una voce CHIESTA dalla lettera — prima delle App, che restano a un
+      // posto dalla coda, e Impostazioni resta l'ultima (il contratto qui
+      // sopra non si tocca).
+      "carta",
       "apps",
       "settings",
     ]);
