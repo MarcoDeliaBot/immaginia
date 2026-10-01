@@ -1,6 +1,6 @@
 # CONTINUA.md — Stato del progetto Immaginia (per riprendere il lavoro)
 
-> Aggiornato: **30 settembre 2026** · ultima release numerata: roadmap
+> Aggiornato: **1 ottobre 2026** · ultima release numerata: roadmap
 > 2026.08.03-103. Questo file È la memoria del progetto.
 > ⚠️ **La versione è ferma al 3 agosto e la data no, ed è giusto così**: dal 3/8
 > le consegne escono **senza numero di release**, quindi il numero non misura
@@ -197,6 +197,34 @@ primo schermo ±0. Prove: stadio 2 8/8, stadio 1 10/10 invariato,
 template-generati 5/5 + builtin-differito 6/6. Duplicati registrati: voci
 335 (già in main), 122 (arresto, le 4 decisioni aspettano Marco), 9-A2 (già
 fusa stamani). Suite al commit, coerenza **1047/1047**.
+
+## 1 ottobre 2026 — CINQUE consegne fuse in un solo giro (483, 485, 487, 494, 495): il preavviso si vede, la carta stampabile entra, e otto rami fermi sono condannati dal loro stesso strumento
+
+Zero conflitti su cinque fusioni (il «terreno degli altri» delle lettere ha
+funzionato). **483** (voce 102): il preavviso di 30 giorni SI VEDE —
+componente avviso-rincaro su /account e /prezzi, data e prezzo dal listino
+(nessun prezzo a mano), l'email NON si manda: PROPOSTA-483 con mittente,
+cron mancante e testo — decisione di Marco. **487**: tre pulizie (ambiente
+registrata, doppia montatura /vettoriale tolta, commento boards vero) +3
+prove. **485** (solo misura): sei moduli mai montati — TENERE cinque,
+TOGLIERE unita-stampa.ts (doppione PX_PER_MM): cancellazione = decisione di
+Marco. **494** (solo misura): verdetto 8/8 CHIUDERE sui rami fermi —
+eseguito: eliminati 272-indurimento, 440, 441, 470, blocco3, blocco4,
+verifica-149, verifica-155 (le cure dei primi sei sono in main con la 460).
+**495** (voce 56): la carta stampabile entra — quattro famiglie (quadretti,
+puntinata, righe, Cornell) con licenza CC0 dichiarata, manifest, pannello,
+contratto plugin 13/13, i18n ×36, prove 10/10, en-carta fuori dall'entry
+chunk. **I budget dopo build fresca Windows: 3 FAIL, tutti conto fatto** —
+raw totale +1.882 (preesistente, lo chiude la 464), gzip totale +97 (i
+cinque lavori insieme hanno superato il margine: morte a mille tagli — la
+464 taglia −2.070 gzip stimati e lo riapre), gzip moduli +104 (preesistente
+in base, +62: cura con la regola 3 o taglio in coda). Suite **6876 con 0
+fallite** (il flake di bordo-mese quota-persona-218 NON e' saltato sul mio
+checkout; i gemelli lo hanno provato preesistente sul loro), typecheck 0,
+prove nuove 17/17. La 484 di Gemello 1 e' un ARRESTO legittimo: la rotta
+vettoriale ha output_format png scritto fisso (vettoriale.ts:110) — la
+premessa della lettera era caduta, zero commit; la cura indicata (svg su
+Recraft, ~1 riga) aspetta coordinamento con la 487 gia' fusa.
 
 ## 30 settembre 2026 — Il doppio della voce 195: la seconda cura (zcode-gemello) è SUPERATA dalla via fusa — i due «scomparsi» erano già in main
 
