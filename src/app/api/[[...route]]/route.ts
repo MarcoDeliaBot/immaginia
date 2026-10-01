@@ -161,7 +161,6 @@ const routes = app
   .route("/preferenze", preferenze)
   .route("/brand", brand)
   .route("/quality", quality)
-  .route("/vettoriale", vettoriale)
   .route("/genera-da-schizzo", generaDaSchizzo)
   .route("/moderazione-ricorso", moderazioneRicorso)
   // voce 163 t2 (lettera 271): la coda senza email per moderatore/revisore.

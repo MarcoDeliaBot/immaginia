@@ -8,8 +8,9 @@
 // più quale delle due si sta leggendo.
 //
 // ── LA PROPRIETÀ SI CONTROLLA UNA VOLTA, ALL'INGRESSO ──
-// Ogni rotta che scrive comincia con `eMia`. Non è una ripetizione da togliere:
-// è l'unico punto in cui si decide, e si vede in tre righe che c'è su tutte.
+// Ogni rotta che scrive comincia con `permesso(me, id, "proprietario")`. Non è
+// una ripetizione da togliere: è l'unico punto in cui si decide, e si vede in
+// tre righe che c'è su tutte.
 // ─────────────────────────────────────────────────────────────────────────────
 import { z } from "zod";
 import { Hono } from "hono";
