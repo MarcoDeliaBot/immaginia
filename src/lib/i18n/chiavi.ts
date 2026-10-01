@@ -16,6 +16,7 @@
 // Qui dentro non c'e' nessun valore: solo `import type`, che sparisce in
 // compilazione. Questo file non esiste a runtime.
 // ─────────────────────────────────────────────────────────────────────────────
+import type { enCarta } from "./en-carta";
 import type { enDiagram } from "./en-diagram";
 import type { enBulk } from "./en-bulk";
 import type { enWatermark } from "./en-watermark";
@@ -91,6 +92,7 @@ export type TranslationKey =
   | keyof typeof enTodo
   | keyof typeof enCritique
   | keyof typeof enGallery
+  | keyof typeof enCarta
   | keyof typeof enEditor
   | keyof typeof enQuest
   | keyof typeof enHero

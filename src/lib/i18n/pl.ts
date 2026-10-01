@@ -3345,5 +3345,16 @@ export const pl: Record<TranslationKey, string> = {
   "home.numeri.lingue": "{n} interface languages",
   "home.numeri.coppie": "{n} typographic pairings",
   "home.numeri.operazioni": "{n} AI operations",
+  "rail.carta": "Papier",
+  "carta.titolo": "Papier do druku",
+  "carta.tipo": "Rodzaj papieru",
+  "carta.passo": "Krok (mm)",
+  "carta.applica": "Zastosuj do strony",
+  "carta.applicata": "Papier zastosowany: wypełnia stronę, zablokowany na spodzie.",
+  "carta.quadretti": "Kratka",
+  "carta.puntinata": "Kropki",
+  "carta.righe": "Linie",
+  "carta.cornell": "Cornell",
+  "carta.fonte": "Generatory z incompetech.com/graphpaper · CC0 (domena publiczna)",
 };
 

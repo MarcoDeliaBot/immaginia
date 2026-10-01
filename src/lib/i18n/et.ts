@@ -3345,5 +3345,16 @@ export const et: Record<TranslationKey, string> = {
   "home.numeri.lingue": "{n} interface languages",
   "home.numeri.coppie": "{n} typographic pairings",
   "home.numeri.operazioni": "{n} AI operations",
+  "rail.carta": "Paber",
+  "carta.titolo": "Prinditav paber",
+  "carta.tipo": "Paberi liik",
+  "carta.passo": "Samm (mm)",
+  "carta.applica": "Rakenda lehel",
+  "carta.applicata": "Paber rakendatud: täidab lehe, lukus põhjas.",
+  "carta.quadretti": "Ruuduline",
+  "carta.puntinata": "Täpiline",
+  "carta.righe": "Joonega",
+  "carta.cornell": "Cornell",
+  "carta.fonte": "Generaatorid allikast incompetech.com/graphpaper · CC0 (avalik omand)",
 };
 

@@ -3345,5 +3345,16 @@ export const hr: Record<TranslationKey, string> = {
   "home.numeri.lingue": "{n} interface languages",
   "home.numeri.coppie": "{n} typographic pairings",
   "home.numeri.operazioni": "{n} AI operations",
+  "rail.carta": "Papir",
+  "carta.titolo": "Papir za ispis",
+  "carta.tipo": "Vrsta papira",
+  "carta.passo": "Korak (mm)",
+  "carta.applica": "Primijeni na stranicu",
+  "carta.applicata": "Papir primijenjen: ispunjava stranicu, zaključan na dnu.",
+  "carta.quadretti": "Kvadratići",
+  "carta.puntinata": "Točke",
+  "carta.righe": "Retci",
+  "carta.cornell": "Cornell",
+  "carta.fonte": "Generatori s incompetech.com/graphpaper · CC0 (javno dobro)",
 };
 

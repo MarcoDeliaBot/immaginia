@@ -3352,5 +3352,16 @@ export const ar: Record<TranslationKey, string> = {
   "home.numeri.lingue": "{n} interface languages",
   "home.numeri.coppie": "{n} typographic pairings",
   "home.numeri.operazioni": "{n} AI operations",
+  "rail.carta": "ورق",
+  "carta.titolo": "ورق قابل للطباعة",
+  "carta.tipo": "نوع الورق",
+  "carta.passo": "الخطوة (مم)",
+  "carta.applica": "تطبيق على الصفحة",
+  "carta.applicata": "تم تطبيق الورق: يملأ الصفحة، مقفل في الخلف.",
+  "carta.quadretti": "مربعات",
+  "carta.puntinata": "نقاط",
+  "carta.righe": "سطور",
+  "carta.cornell": "كورنيل",
+  "carta.fonte": "مولدات من incompetech.com/graphpaper · رخصة CC0 (ملك عام)",
 };
 

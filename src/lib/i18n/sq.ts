@@ -3342,5 +3342,16 @@ export const sq: Record<TranslationKey, string> = {
   "home.numeri.lingue": "{n} interface languages",
   "home.numeri.coppie": "{n} typographic pairings",
   "home.numeri.operazioni": "{n} AI operations",
+  "rail.carta": "Letër",
+  "carta.titolo": "Letër e printueshme",
+  "carta.tipo": "Lloji i letrës",
+  "carta.passo": "Hapi (mm)",
+  "carta.applica": "Apliko në faqe",
+  "carta.applicata": "Letra u aplikua: mbush faqen, e bllokuar në fund.",
+  "carta.quadretti": "Katrorë",
+  "carta.puntinata": "Pika",
+  "carta.righe": "Vija",
+  "carta.cornell": "Cornell",
+  "carta.fonte": "Gjeneratorë nga incompetech.com/graphpaper · CC0 (domen publik)",
 };
 

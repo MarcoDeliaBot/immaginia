@@ -3345,5 +3345,16 @@ export const ca: Record<TranslationKey, string> = {
   "home.numeri.lingue": "{n} interface languages",
   "home.numeri.coppie": "{n} typographic pairings",
   "home.numeri.operazioni": "{n} AI operations",
+  "rail.carta": "Paper",
+  "carta.titolo": "Paper imprimible",
+  "carta.tipo": "Tipus de paper",
+  "carta.passo": "Pas (mm)",
+  "carta.applica": "Aplica a la pàgina",
+  "carta.applicata": "Paper aplicat: omple la pàgina, bloquejat al fons.",
+  "carta.quadretti": "Quadrícula",
+  "carta.puntinata": "Puntejada",
+  "carta.righe": "Línies",
+  "carta.cornell": "Cornell",
+  "carta.fonte": "Generadors d'incompetech.com/graphpaper · CC0 (domini públic)",
 };
 
