@@ -158,6 +158,8 @@ export const en = {
   "billing.late.title": "We couldn't renew your subscription",
   "billing.late.body": "Your projects stay open and downloadable for {n} more days. Pro features are paused until the payment goes through — usually it's just an expired card.",
   "billing.late.action": "Update payment method",
+  "account.preavviso.titolo": "Your price is changing soon",
+  "account.preavviso.riga": "From {data} your plan's price will change from {vecchio} to {nuovo}.",
   "elab.sfondo": "Removing the background…",
   "elab.migliora": "Improving the image…",
   "elab.generico": "Working on it…",

@@ -924,6 +924,8 @@ export const is: Record<TranslationKey, string> = {
   "dash.account": "Reikningsstillingar",
   "account.profile": "Notandasnið",
   "account.subscription": "Áskrift",
+  "account.preavviso.titolo": "Verðið þitt breytist fljótlega",
+  "account.preavviso.riga": "Frá {data} breytist verðið á plani þínu frá {vecchio} í {nuovo}.",
   "account.language": "Tungumál",
   "mcp.title": "MCP aðgangslyklar",
   "mcp.desc": "Búðu til 90 daga lykil fyrir MCP-þjón Immaginia, fyrir biðlara sem eru stilltir með skrá (Claude Desktop, Cursor, Codex — ChatGPT tengist sjálft í gegnum OAuth). Lykillinn les og býr til verkefnin þín, hleður upp myndunum þínum, setur staðfestar skipanir ritilsins í biðröð og honum fylgja verkfæri stjórnborðsins. Þú getur afturkallað hann hvenær sem er.",

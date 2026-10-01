@@ -563,6 +563,8 @@ export const zh: Record<TranslationKey, string> = {
   "pro.elementoBloccato": "Pro 元素：只有订阅有效时才能编辑",
   "account.profile": "个人资料",
   "account.subscription": "订阅",
+  "account.preavviso.titolo": "您的价格即将调整",
+  "account.preavviso.riga": "自{data}起，您的方案价格将从{vecchio}调整为{nuovo}。",
   "account.language": "语言",
   "mcp.title": "MCP 访问密钥",
   "mcp.desc": "为使用配置文件的客户端（Claude Desktop、Cursor、Codex——ChatGPT 会通过 OAuth 自行连接）创建一把 90 天有效的 Immaginia MCP 服务器密钥。密钥可以读取和创建你的项目、上传你的图片、将经过验证的编辑器命令加入队列，并包含控制面板工具。你可以随时撤销它。",

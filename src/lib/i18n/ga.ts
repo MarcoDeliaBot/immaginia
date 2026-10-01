@@ -924,6 +924,8 @@ export const ga: Record<TranslationKey, string> = {
   "dash.account": "Socruithe cuntais",
   "account.profile": "Próifíl",
   "account.subscription": "Síntiús",
+  "account.preavviso.titolo": "Athróidh do phraghas go luath",
+  "account.preavviso.riga": "Ó {data}, athróidh praghas do phlean ó {vecchio} go {nuovo}.",
   "account.language": "Teanga",
   "mcp.title": "Eochracha rochtana MCP",
   "mcp.desc": "Cruthaigh eochair 90 lá d'fhreastalaí MCP Immaginia, do chliaint a chumraítear le comhad (Claude Desktop, Cursor, Codex — nascann ChatGPT leis féin trí OAuth). Léann agus cruthaíonn an eochair do thionscadail, uaslódálann sí do chuid íomhánna, cuireann sí orduithe bailíochtaithe an eagarthóra i scuaine agus tugann sí uirlisí an phainéil léi. Is féidir leat í a chúlghairm am ar bith.",

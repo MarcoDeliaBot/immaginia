@@ -924,6 +924,8 @@ export const sl: Record<TranslationKey, string> = {
   "dash.account": "Nastavitve računa",
   "account.profile": "Profil",
   "account.subscription": "Naročnina",
+  "account.preavviso.titolo": "Vaša cena se kmalu spremeni",
+  "account.preavviso.riga": "Od {data} se cena vašega načrta spremeni iz {vecchio} na {nuovo}.",
   "account.language": "Jezik",
   "mcp.title": "Dostopni ključi MCP",
   "mcp.desc": "Ustvari 90-dnevni ključ za Immaginiin strežnik MCP, za odjemalce, ki se nastavijo z datoteko (Claude Desktop, Cursor, Codex — ChatGPT se poveže sam prek OAutha). Ključ bere in ustvarja tvoje projekte, nalaga tvoje slike, uvršča v vrsto preverjene ukaze urejevalnika in vključuje orodja nadzorne plošče. Kadar koli ga lahko prekličeš.",

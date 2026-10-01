@@ -924,6 +924,8 @@ export const eu: Record<TranslationKey, string> = {
   "dash.account": "Kontuaren ezarpenak",
   "account.profile": "Profila",
   "account.subscription": "Harpidetza",
+  "account.preavviso.titolo": "Zure prezioa laster aldatuko da",
+  "account.preavviso.riga": "{data}(e)tik aurrera zure planaren prezioa {vecchio}(e)tik {nuovo}(e)ra pasako da.",
   "account.language": "Hizkuntza",
   "mcp.title": "MCP sarbide-gakoak",
   "mcp.desc": "Sortu 90 eguneko gako bat Immaginiaren MCP zerbitzarirako, fitxategi batekin konfiguratzen diren bezeroentzat (Claude Desktop, Cursor, Codex — ChatGPT berez konektatzen da OAuth bidez). Gakoak zure proiektuak irakurri eta sortzen ditu, zure irudiak igotzen ditu, baliozkotutako editore-komandoak ilaran jartzen ditu eta panelaren tresnak dakartza. Edonoiz baliogabetu dezakezu.",

@@ -924,6 +924,8 @@ export const cs: Record<TranslationKey, string> = {
   "dash.account": "Nastavení účtu",
   "account.profile": "Profil",
   "account.subscription": "Předplatné",
+  "account.preavviso.titolo": "Vaše cena se brzy změní",
+  "account.preavviso.riga": "Od {data} se cena vašeho plánu změní z {vecchio} na {nuovo}.",
   "account.language": "Jazyk",
   "mcp.title": "Přístupové klíče MCP",
   "mcp.desc": "Vytvoř klíč na 90 dní pro MCP server Immaginie, pro klienty nastavované souborem (Claude Desktop, Cursor, Codex — ChatGPT se připojuje sám přes OAuth). Klíč čte a vytváří tvé projekty, nahrává tvé obrázky, řadí do fronty ověřené příkazy editoru a obsahuje nástroje panelu. Můžeš ho kdykoli odvolat.",

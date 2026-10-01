@@ -924,6 +924,8 @@ export const lv: Record<TranslationKey, string> = {
   "dash.account": "Konta iestatījumi",
   "account.profile": "Profils",
   "account.subscription": "Abonements",
+  "account.preavviso.titolo": "Jūsu cena drīz mainīsies",
+  "account.preavviso.riga": "No {data} jūsu plāna cena mainīsies no {vecchio} uz {nuovo}.",
   "account.language": "Valoda",
   "mcp.title": "MCP piekļuves atslēgas",
   "mcp.desc": "Izveido 90 dienu atslēgu Immaginia MCP serverim — klientiem, ko konfigurē ar failu (Claude Desktop, Cursor, Codex — ChatGPT pieslēdzas pats caur OAuth). Atslēga lasa un veido tavus projektus, augšupielādē tavus attēlus, ievieto rindā apstiprinātas redaktora komandas un ietver paneļa rīkus. Vari to jebkurā brīdī atsaukt.",

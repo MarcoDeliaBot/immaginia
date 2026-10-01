@@ -921,6 +921,8 @@ export const sq: Record<TranslationKey, string> = {
   "dash.account": "Cilësimet e llogarisë",
   "account.profile": "Profili",
   "account.subscription": "Abonimi",
+  "account.preavviso.titolo": "Çmimi juaj do të ndryshojë së shpejti",
+  "account.preavviso.riga": "Nga {data} çmimi i planit tuaj do të kalojë nga {vecchio} në {nuovo}.",
   "account.language": "Gjuha",
   "mcp.title": "Çelësat e qasjes MCP",
   "mcp.desc": "Krijo një çelës 90-ditor për serverin MCP të Immaginia-s, për klientët që konfigurohen me skedar (Claude Desktop, Cursor, Codex — ChatGPT lidhet vetë përmes OAuth). Çelësi lexon dhe krijon projektet e tua, ngarkon imazhet e tua, vë në radhë komanda të vlefshme të redaktorit dhe përfshin veglat e panelit. Mund ta revokosh në çdo kohë.",
